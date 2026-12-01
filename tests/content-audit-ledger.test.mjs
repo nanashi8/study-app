@@ -20,10 +20,12 @@ test('全教材監査台帳は25カテゴリの母数・ゲート・ハッシュ
   // 2026-11-04、地理総合・歴史総合の語句と問題を足し、地理探究・日本史探究を加えて 21,632 から 24,195 項目になった。
   // 2026-11-13、文法の前置詞の3単元に選択問題54問を足して 24,249 項目・24,468 問になった（requests/2026-11-13-grammar-small-units.json）。
   // 2026-11-28、中学の入試の段に実際の公立高校入試をもとにした問題1998問を足した（requests/2026-11-28-junior-exam-questions.json）。
-  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998)
+  // 2026-12-01、中学の社会の文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
+  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255)
   // 2026-10-25、数学の歴史のテスト252問を削除した。2026-10-28、基礎長文のルールの問題150問を足した。
   // 2026-11-04、社会の語句（1,417）と演習（1,146）を足して 21,851 から 24,414 問になった。
-  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998)
+  // 2026-12-01、中学の社会の文で書く問題580問と語句テスト2,255問を足した。
+  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255)
   assert.ok(ledger.scope.overallContentSha256)
   assert.ok(ledger.auditImplementation.sha256)
   for (const category of ledger.categories) {
@@ -63,10 +65,11 @@ test('問題別解説と選択肢別根拠を混同せず、記録済み台帳�
   assert.equal(subjectPractice.choiceSpecificRationaleCount, 9_268 + 6_876)
   assert.equal(subjectPractice.failureCount, 0)
   const subjectTerms = ledger.questionBanks.find((bank) => bank.id === 'subject-terms')
-  assert.equal(subjectTerms.questionCount, 3_135)
-  assert.equal(subjectTerms.choiceCount, 12_540)
-  assert.equal(subjectTerms.generalRationaleCount, 3_135)
-  assert.equal(subjectTerms.choiceSpecificRationaleCount, 12_540)
+  // 2026-12-01、中学の社会の語句2,255語（9,020択）を足した。
+  assert.equal(subjectTerms.questionCount, 3_135 + 2_255)
+  assert.equal(subjectTerms.choiceCount, 12_540 + 9_020)
+  assert.equal(subjectTerms.generalRationaleCount, 3_135 + 2_255)
+  assert.equal(subjectTerms.choiceSpecificRationaleCount, 12_540 + 9_020)
   assert.equal(subjectTerms.failureCount, 0)
   assert.equal(grammar.questionCount, 3_450)
   assert.equal(grammar.choiceCount, 13_800)
