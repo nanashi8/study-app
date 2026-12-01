@@ -20,6 +20,8 @@
 //   問題（選ぶ）   = { level, text, figure?, choices: [[選択肢, その選択肢の説明], …4つ。先頭が正解], explanation }
 //   問題（数を入れる）= { level, kind: 'number', text, figure?, answer: 2.7, unit: 'g/cm³', steps: [解き方の文], explanation }
 //   問題（並べる） = { level, kind: 'order', text, items: [[並べるもの, そこに置く理由], …正しい順], explanation }
+//   問題（文で書く）= { level, kind: 'written', text, figure?, model: '模範解答', rubric: [[採点の観点, 観点の説明], …2〜4つ], explanation }
+//                    書いた答えを模範解答と見比べ、観点ごとに自分で採点する。観点をすべて満たせば正解。
 //   単元には、高校の4冊（地理総合・歴史総合・地理探究・日本史探究）だけ exam（共通テストでの出方、1〜2文）を足す。冊には examTrend（出題傾向）を持たせる。
 //   level は 'basic'（基礎）・'standard'（標準）・'exam'（入試）。
 
@@ -124,11 +126,12 @@ export const PRACTICE_LEVELS = Object.freeze({
 
 export const PRACTICE_LEVEL_IDS = Object.freeze(Object.keys(PRACTICE_LEVELS))
 
-// 問題の形。選ぶ（4択）・数を入れる（計算）・並べる（年代順・手順）。
+// 問題の形。選ぶ（4択）・数を入れる（計算）・並べる（年代順・手順）・文で書く（記述。模範解答と観点で自分で採点）。
 export const PRACTICE_KINDS = Object.freeze({
   choice: Object.freeze({ id: 'choice', label: '選ぶ' }),
   number: Object.freeze({ id: 'number', label: '数を入れる' }),
   order: Object.freeze({ id: 'order', label: '並べる' }),
+  written: Object.freeze({ id: 'written', label: '文で書く' }),
 })
 
 // 1つの単元に置く問題の数（段階ごと）。基礎・標準は3問。入試は3問に、実際の公立高校入試の問題をもとにした問題を足す
@@ -138,8 +141,10 @@ export const HIGH_SCHOOL_QUESTIONS_PER_LEVEL = Object.freeze({ basic: 4, standar
 export const HIGH_SCHOOL_BOOK_IDS = Object.freeze(['geoSogo', 'hisSogo', 'geoTankyu', 'jhsTankyu'])
 // 中学の1単元に、実際の公立高校入試の問題をもとに足す問題の数（冊ごと。tests/junior-exam-questions.test.mjs）。
 export const EXAM_BASED_QUESTIONS_PER_UNIT = Object.freeze({ geography: 17, history: 17, civics: 17, science1: 23, science2: 23, science3: 23 })
+// 中学の社会の1単元に置く「文で書く」入試の段の問題の数（入試をもとにした問題のあとに続く。tests/junior-social-written.test.mjs）。
+export const WRITTEN_QUESTIONS_PER_UNIT = Object.freeze({ geography: 10, history: 10, civics: 10 })
 
 /** 冊の1単元あたりの問題の数（段階ごと）。 */
 export const questionsPerLevel = (bookId) => (HIGH_SCHOOL_BOOK_IDS.includes(bookId)
   ? HIGH_SCHOOL_QUESTIONS_PER_LEVEL
-  : Object.freeze({ ...QUESTIONS_PER_LEVEL, exam: QUESTIONS_PER_LEVEL.exam + (EXAM_BASED_QUESTIONS_PER_UNIT[bookId] ?? 0) }))
+  : Object.freeze({ ...QUESTIONS_PER_LEVEL, exam: QUESTIONS_PER_LEVEL.exam + (EXAM_BASED_QUESTIONS_PER_UNIT[bookId] ?? 0) + (WRITTEN_QUESTIONS_PER_UNIT[bookId] ?? 0) }))

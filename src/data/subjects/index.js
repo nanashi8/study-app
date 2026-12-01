@@ -16,6 +16,12 @@ import { CIVICS_EXAM_QUESTIONS } from './civicsExam.js'
 import { SCIENCE1_EXAM_QUESTIONS } from './science1Exam.js'
 import { SCIENCE2_EXAM_QUESTIONS } from './science2Exam.js'
 import { SCIENCE3_EXAM_QUESTIONS } from './science3Exam.js'
+import { GEOGRAPHY_WRITTEN_QUESTIONS } from './geographyWritten.js'
+import { HISTORY_WRITTEN_QUESTIONS } from './historyWritten.js'
+import { CIVICS_WRITTEN_QUESTIONS } from './civicsWritten.js'
+import { GEOGRAPHY_EXTRA_TERMS } from './geographyTerms.js'
+import { HISTORY_EXTRA_TERMS } from './historyTerms.js'
+import { CIVICS_EXTRA_TERMS } from './civicsTerms.js'
 import { SUBJECTS, SUBJECT_IDS, PRACTICE_LEVEL_IDS } from './meta.js'
 import { orderForStudy, pickInStudyOrder, rankQuestionsForStudy } from '../../lib/studyOrder.js'
 import { mixItemsForStudy, mixRankedForStudy, questionMixStockOf } from '../../lib/studyMix.js'
@@ -50,6 +56,26 @@ const EXAM_SOURCES = Object.freeze({
 /** 入試をもとに足した問題がある単元の ID と、その問題の並び。 */
 export const examSourceQuestions = (unitId) => EXAM_SOURCES[unitId] ?? []
 
+// 中学の社会の「文で書く」問題（単元ID → 問題の並び）。入試をもとにした問題のあとに続ける（足すときは末尾へ）。
+const WRITTEN_SOURCES = Object.freeze({
+  ...GEOGRAPHY_WRITTEN_QUESTIONS,
+  ...HISTORY_WRITTEN_QUESTIONS,
+  ...CIVICS_WRITTEN_QUESTIONS,
+})
+
+// 中学の社会の重要語句の続き（単元ID → 語句の並び）。単元の語句のあとに続ける（足すときは末尾へ）。
+const EXTRA_TERM_SOURCES = Object.freeze({
+  ...GEOGRAPHY_EXTRA_TERMS,
+  ...HISTORY_EXTRA_TERMS,
+  ...CIVICS_EXTRA_TERMS,
+})
+
+/** 単元の重要語句の続き。 */
+export const extraSourceTerms = (unitId) => EXTRA_TERM_SOURCES[unitId] ?? []
+
+/** 単元の「文で書く」問題の並び。 */
+export const writtenSourceQuestions = (unitId) => WRITTEN_SOURCES[unitId] ?? []
+
 const pad2 = (number) => String(number).padStart(2, '0')
 
 function finalizeTerm(unit, entry, index) {
@@ -62,6 +88,8 @@ function finalizeTerm(unit, entry, index) {
     term,
     meaning,
     note: extra.note ?? '',
+    // 語句を書いて答えるときに正解にする別の書き方（略称・別の呼び名）。
+    accept: Object.freeze([...(extra.accept ?? [])]),
   })
 }
 
@@ -87,6 +115,13 @@ function finalizeQuestion(unit, question, index) {
       choices: Object.freeze(choices),
       answer: choices[0],
       notes: Object.freeze(Object.fromEntries(question.choices.map(([text, note]) => [text, note]))),
+    })
+  }
+  if (kind === 'written') {
+    return Object.freeze({
+      ...base,
+      model: question.model,
+      rubric: Object.freeze(question.rubric.map(([point, note]) => Object.freeze([point, note]))),
     })
   }
   if (kind === 'number') {
@@ -118,8 +153,8 @@ function finalizeUnit(subject, bookId, source, order) {
     exam: source.exam ?? '',
     points: Object.freeze((source.points ?? []).map((point) => Object.freeze({ ...point }))),
   }
-  unit.terms = Object.freeze((source.terms ?? []).map((entry, index) => finalizeTerm(unit, entry, index)))
-  unit.questions = Object.freeze([...(source.questions ?? []), ...examSourceQuestions(source.id)].map((question, index) => finalizeQuestion(unit, question, index)))
+  unit.terms = Object.freeze([...(source.terms ?? []), ...extraSourceTerms(source.id)].map((entry, index) => finalizeTerm(unit, entry, index)))
+  unit.questions = Object.freeze([...(source.questions ?? []), ...examSourceQuestions(source.id), ...writtenSourceQuestions(source.id)].map((question, index) => finalizeQuestion(unit, question, index)))
   return Object.freeze(unit)
 }
 
@@ -205,6 +240,30 @@ export function termQuestion(term) {
     notes: Object.freeze(Object.fromEntries(options.map((option) => [option.term, option.meaning]))),
   })
 }
+
+// ── 語句を書いて答える（社会の語句テストの「書く」）。─────────────────────────
+
+/** 書いた語句をくらべる形にそろえる（全角・半角、空白、中黒「・」、かっこの書き方のちがいを無視する）。 */
+export const normalizeWrittenTerm = (text) => String(text ?? '')
+  .normalize('NFKC')
+  .replace(/[\s・･]/g, '')
+  .replace(/[「」『』]/g, '')
+
+/** 語句を書いて答えるときに正解にする書き方（語句そのものと、別の書き方）。 */
+export function termWriteAnswers(term) {
+  if (!term) return []
+  return [...new Set([term.term, ...(term.accept ?? [])])]
+}
+
+/** 書いた答えが語句と合っているか。 */
+export function checkTermWrite(term, text) {
+  const written = normalizeWrittenTerm(text)
+  if (!written) return false
+  return termWriteAnswers(term).some((answer) => normalizeWrittenTerm(answer) === written)
+}
+
+/** 語句を書いて答えられる教科（意味の文に語句が入っていないことを全語句で確かめた教科）。 */
+export const TERM_WRITE_SUBJECTS = Object.freeze(['social'])
 
 // ── 出題の選び方（全教材共通の出題順・出題バランス） ─────────────────────────────
 

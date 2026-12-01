@@ -410,6 +410,13 @@ export const OTHER_PAIRS = {
   'social-science-terms:civ-01-t04|sc3-15-t11': same('社会と理科の両方の教科書に出る語句'), 'social-science-terms:civ-14-t05|sc3-16-t09': same('社会と理科の両方の教科書に出る語句'), 'social-science-terms:civ-14-t07|sc3-16-t10': same('社会と理科の両方の教科書に出る語句'),
   'social-science-terms:civ-14-t08|sc3-16-t11': same('社会と理科の両方の教科書に出る語句'), 'social-science-terms:civ-14-t09|sc3-16-t12': same('社会と理科の両方の教科書に出る語句'), 'social-science-terms:civ-14-t11|sc3-15-t10': same('社会と理科の両方の教科書に出る語句'),
   'social-science-terms:civ-16-t01|sc3-16-t03': same('社会と理科の両方の教科書に出る語句'), 'social-science-terms:civ-16-t02|sc3-16-t02': same('社会と理科の両方の教科書に出る語句'), 'social-science-terms:civ-16-t05|sc3-15-t04': same('社会と理科の両方の教科書に出る語句'),
+  // 2026-12-01、中学の社会の語句を足して出た組（requests/2026-12-01-junior-social-80.json）。
+  'social-science-terms:geo-11-t27|sc2-12-t11': same('社会と理科の両方の教科書に出る語句'), 'social-science-terms:geo-11-t45|sc3-15-t05': same('社会と理科の両方の教科書に出る語句'),
+  'social-science-terms:geo-11-t47|sc3-15-t06': same('社会と理科の両方の教科書に出る語句'), 'social-science-terms:geo-19-t21|sc3-15-t08': same('社会と理科の両方の教科書に出る語句'),
+  'social-science-terms:civ-14-t21|sc3-16-t13': same('社会と理科の両方の教科書に出る語句'), 'social-science-terms:civ-16-t31|sc3-16-t01': same('社会と理科の両方の教科書に出る語句'),
+  'social-science-terms:his-11-t29|sc2-14-t12': diff('homograph', '歴史は蒸気機関を改良した人物、理科は電力の単位'),
+  'social-science-terms:civ-10-t13|sc3-13-t05': diff('homograph', '公民は商品を買う人、理科は生態系でほかの生き物を食べる生き物'),
+  'social-science-terms:civ-02-t18|sc3-06-t09': diff('similar', '公民は人々の文化や考え方のちがい、理科は生物の種類や形のちがい'),
 }
 
 /** 物差しを広げた重複の調べの結果。 */

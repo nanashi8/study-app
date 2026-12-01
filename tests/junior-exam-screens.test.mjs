@@ -1,7 +1,7 @@
 // 中学の社会・理科の入試の段の全問を、演習の画面で開いて答える確認（依頼台帳 requests/2026-11-28-junior-exam-questions.json の
 // exam-screens）。全102単元の入試の段の問題（もとの3問と、実際の公立高校入試の問題をもとに足した問題）を、375px の幅の
 // Chromium で10問ずつ開き、正解で答え合わせができて、選ぶ問題は表示した選択肢すべての説明、並べる問題は順の理由、
-// 数を入れる問題は解き方が出ること、図を使う問題は図と図の読み取り方が出ること、横にはみ出さないことを確かめる。
+// 数を入れる問題は解き方が出ること、文で書く問題は模範解答と観点で自分で採点できること、図を使う問題は図と図の読み取り方が出ること、横にはみ出さないことを確かめる。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import net from 'node:net'
@@ -135,9 +135,9 @@ const correctChoice = (answer) => page.locator('[data-subject-choice]').evaluate
 })?.getAttribute('data-subject-choice'), answer)
 
 test('入試の段の全問（中学の全102単元）：開いて正解で答え合わせができ、説明・順の理由・解き方・図の読み取り方まで出る', async () => {
-  // 社会58単元×（3＋17）問、理科44単元×（3＋23）問。
+  // 社会58単元×（3＋17＋文で書く10）問、理科44単元×（3＋23）問。
   assert.equal(juniorUnits.length, 102)
-  assert.equal(examQuestions.length, 58 * (3 + 17) + 44 * (3 + 23))
+  assert.equal(examQuestions.length, 58 * (3 + 17 + 10) + 44 * (3 + 23))
   // 演習は1回に10問までなので、単元ごとに10問ずつ開く。
   const decks = juniorUnits.flatMap((unit) => {
     const all = unit.questions.filter((question) => question.level === 'exam')
@@ -160,6 +160,15 @@ test('入試の段の全問（中学の全102単元）：開いて正解で答�
         const choice = await correctChoice(question.answer)
         assert.ok(choice !== undefined, `${question.id}: 正解の選択肢が見つからない`)
         await page.click(`[data-subject-choice="${choice}"]`)
+      } else if (question.kind === 'written') {
+        // 模範解答を書き写し、見比べて、観点をすべて「書けた」にする。
+        await page.fill('[data-subject-written-input]', question.model)
+        await page.click('[data-subject-written-reveal]')
+        await page.waitForSelector('[data-subject-written-model]')
+        const points = await page.locator('[data-subject-written-check="yes"]').count()
+        if (points !== question.rubric.length) problems.push(`${question.id}: 観点が ${points}/${question.rubric.length}`)
+        for (let point = 0; point < points; point += 1) await page.locator('[data-subject-written-check="yes"]').nth(point).click()
+        await page.click('[data-subject-practice-check]')
       } else if (question.kind === 'number') {
         for (const key of String(question.answer)) await page.click(`[data-subject-number-key="${key}"]`)
         await page.click('[data-subject-practice-check]')
@@ -181,6 +190,11 @@ test('入試の段の全問（中学の全102単元）：開いて正解で答�
       if (question.kind === 'order' && review.explanations !== question.items.length) problems.push(`${question.id}: 順の理由が ${review.explanations}/${question.items.length}`)
       if (question.kind === 'number' && review.steps !== question.steps.length) problems.push(`${question.id}: 解き方が ${review.steps}/${question.steps.length}`)
       if (question.read?.length && review.read !== question.read.length) problems.push(`${question.id}: 図の読み取り方が ${review.read}/${question.read.length}`)
+      if (question.kind === 'written') {
+        const shownModel = await page.evaluate(() => document.querySelector('[data-subject-written-model]')?.innerText ?? '')
+        if (!shownModel.includes('模範解答')) problems.push(`${question.id}: 答え合わせのあとに模範解答が出ない`)
+        if (!/観点 \d+つのうち \d+つを書けた/.test(review.text)) problems.push(`${question.id}: 書けた観点の数が出ない`)
+      }
       if (review.text.trim().length < 20) problems.push(`${question.id}: 解説が出ない`)
       await checkWidth(`演習 ${question.id}`)
       const shown = await page.evaluate(() => document.querySelector('.study-app-content').innerText)

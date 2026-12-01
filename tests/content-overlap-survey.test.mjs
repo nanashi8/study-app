@@ -11,6 +11,9 @@
 //    高校の社会の冊と理科の両方で学ぶ語句は40組から50組（requests/2026-11-04-high-school-social-tankyu.json）。
 // 2026-11-05、地理総合 gso-20 の語句を「引用」から元の「出典」に戻し（requests/2026-11-05-citation-term-in-lessons.json）、
 //    高校の社会の冊どうしで学ぶ「引用」の1組がなくなって、781組から780組（候補は1070組から1069組）。
+// 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足し、全体は24,854件から27,689件になった。中学と高校の社会の冊で
+//    学ぶ語句は780組から1349組、社会と理科の両方で学ぶ語句は50組から56組になり、同じ語で意味がちがう組が3組
+//    （ワット・消費者・多様性）できた（候補は1069組から1647組。requests/2026-12-01-junior-social-80.json）。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
@@ -18,10 +21,10 @@ import { surveyContentOverlaps } from '../scripts/checks/content-overlap-survey.
 
 const result = surveyContentOverlaps()
 
-test('段の作り：17教材24,854件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
+test('段の作り：17教材27,689件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
   assert.deepEqual(result.problems, [])
   assert.equal(result.structure.length, 17)
-  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998)
+  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255)
   for (const content of result.structure) {
     assert.deepEqual(content.duplicateIds, [], `${content.label}: id の重なり`)
     for (const axis of content.axes) assert.deepEqual(axis.bad, [], `${content.label}: ${axis.name}`)
@@ -50,7 +53,7 @@ test('段の作り：17教材24,854件が、どの軸でもちょうど1つの�
   )
 })
 
-test('項目の重複：候補1069組をすべて分けてあり、二重登録3組・別の形11組・社会と理科の両方で学ぶ語句50組・中学と高校の社会の冊、高校の社会の冊どうしで学ぶ語句780組', () => {
+test('項目の重複：候補1647組をすべて分けてあり、二重登録3組・別の形11組・社会と理科の両方で学ぶ語句56組・中学と高校の社会の冊、高校の社会の冊どうしで学ぶ語句1349組', () => {
   const rows = result.overlaps.sets.filter((set) => set.candidates)
     .map((set) => [set.label, set.candidates, set.duplicate.length, set.form.length, set.same.length, set.different])
   assert.deepEqual(rows, [
@@ -58,8 +61,8 @@ test('項目の重複：候補1069組をすべて分けてあり、二重登録3
     ['熟語・構文', 23, 1, 3, 0, 19],
     ['英文法', 5, 2, 1, 0, 2],
     ['語源', 12, 0, 0, 0, 12],
-    ['社会の重要語句', 780, 0, 0, 780, 0],
-    ['社会の語句 × 理科の語句', 50, 0, 0, 50, 0],
+    ['社会の重要語句', 1349, 0, 0, 1349, 0],
+    ['社会の語句 × 理科の語句', 59, 0, 0, 56, 3],
   ])
   const keys = (kind) => result.overlaps.sets.flatMap((set) => set[kind].map((pair) => pair.key)).sort()
   assert.deepEqual(keys('duplicate'), [

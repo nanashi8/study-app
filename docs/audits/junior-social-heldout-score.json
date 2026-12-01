@@ -1,0 +1,1618 @@
+{
+  "readMe": "問題作りに使っていない実際の高校入試（評価用の5回）の全小問。形・配点・答え・解くのに要る語（keys）を書き、scripts/checks/junior-social-heldout.mjs がアプリの中身を機械で引いて見込み点を数える。この5回からは問題も語句も作らない。items は作業前に押した指紋（baseline.fingerprint）で固める。依頼 requests/2026-12-01-junior-social-80.json",
+  "exams": {
+    "saitama-r7": {
+      "pref": "埼玉県",
+      "year": "令和7年度",
+      "name": "埼玉県公立高等学校入学者選抜 学力検査（社会）",
+      "url": "https://www.center.spec.ed.jp/wysiwyg/file/download/134/7172",
+      "answerUrl": "https://www.center.spec.ed.jp/wysiwyg/file/download/134/6628",
+      "pointsSource": "採点の手引（正答と配点）",
+      "items": [
+        {
+          "no": "1-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "南アメリカ大陸",
+          "keys": [],
+          "accept": [
+            "南アメリカ州"
+          ]
+        },
+        {
+          "no": "1-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "地中海性気候"
+          ]
+        },
+        {
+          "no": "1-問3",
+          "points": 5,
+          "form": "written",
+          "answer": "南アジアから出かせぎ労働者が多くきて外国人人口が増えている",
+          "keys": [
+            "出かせぎ"
+          ]
+        },
+        {
+          "no": "1-問4",
+          "points": 3,
+          "form": "read",
+          "answer": "ア，イ，エ",
+          "keys": []
+        },
+        {
+          "no": "2-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "扇状地",
+          "keys": []
+        },
+        {
+          "no": "2-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "カ",
+          "keys": [
+            "中央高地の気候",
+            "日本海側の気候",
+            "太平洋側の気候"
+          ]
+        },
+        {
+          "no": "2-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "オ",
+          "keys": [
+            "千葉県",
+            "近郊農業"
+          ]
+        },
+        {
+          "no": "2-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "兵庫県／愛知県への通勤・通学者が多い",
+          "keys": [
+            "通勤",
+            "通学"
+          ]
+        },
+        {
+          "no": "2-問5",
+          "points": 2,
+          "form": "read",
+          "answer": "ア",
+          "keys": [
+            "地形図"
+          ]
+        },
+        {
+          "no": "3-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "ワカタケル"
+          ]
+        },
+        {
+          "no": "3-問2",
+          "points": 5,
+          "form": "written",
+          "answer": "開墾した土地の私有が一定の期間しか認められなかったから",
+          "keys": [
+            "三世一身法",
+            "墾田永年私財法"
+          ]
+        },
+        {
+          "no": "3-問3",
+          "points": 2,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "院政"
+          ]
+        },
+        {
+          "no": "3-問4",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "歌舞伎",
+            "観阿弥"
+          ]
+        },
+        {
+          "no": "3-問5",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "宗教改革",
+            "清"
+          ]
+        },
+        {
+          "no": "4-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "福沢諭吉",
+          "keys": []
+        },
+        {
+          "no": "4-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "下関条約",
+            "三国干渉"
+          ]
+        },
+        {
+          "no": "4-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "米騒動",
+            "普通選挙法"
+          ]
+        },
+        {
+          "no": "4-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "世界恐慌の影響で失業率が上がったが，公共事業をおこして下がった",
+          "keys": [
+            "世界恐慌",
+            "ニューディール",
+            "失業"
+          ]
+        },
+        {
+          "no": "4-問5",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "石油化学コンビナート",
+            "高度経済成長"
+          ]
+        },
+        {
+          "no": "5-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "平等",
+          "keys": [],
+          "accept": [
+            "法の下の平等",
+            "平等権"
+          ]
+        },
+        {
+          "no": "5-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア，ウ，オ",
+          "keys": [
+            "衆議院の優越"
+          ]
+        },
+        {
+          "no": "5-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "民事裁判"
+          ]
+        },
+        {
+          "no": "5-問4",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "条例",
+            "地方議会"
+          ]
+        },
+        {
+          "no": "5-問5",
+          "points": 5,
+          "form": "written",
+          "answer": "供給量が減ったことで価格が上がった（記号イ）",
+          "keys": [
+            "供給量",
+            "価格"
+          ]
+        },
+        {
+          "no": "5-問6",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "中央銀行",
+            "発券銀行"
+          ]
+        },
+        {
+          "no": "5-問7",
+          "points": 3,
+          "form": "term",
+          "answer": "フェアトレード",
+          "keys": []
+        },
+        {
+          "no": "6-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "惣領"
+          ]
+        },
+        {
+          "no": "6-問2",
+          "points": 3,
+          "form": "term",
+          "answer": "バイオエタノール",
+          "keys": [],
+          "accept": [
+            "バイオ燃料"
+          ]
+        },
+        {
+          "no": "6-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "同一労働同一賃金"
+          ]
+        },
+        {
+          "no": "6-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "国際会議で決められた漁獲量を守ったことで，資源量が増加している（記号エ）",
+          "keys": [
+            "漁獲量"
+          ]
+        }
+      ]
+    },
+    "saitama-r7t": {
+      "pref": "埼玉県",
+      "year": "令和7年度（追検査）",
+      "name": "埼玉県公立高等学校入学者選抜 追検査（社会）",
+      "url": "https://www.center.spec.ed.jp/wysiwyg/file/download/134/7177",
+      "answerUrl": "https://www.center.spec.ed.jp/wysiwyg/file/download/134/6647",
+      "pointsSource": "追検査採点の手引（正答と配点）",
+      "items": [
+        {
+          "no": "1-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "インド洋",
+          "keys": []
+        },
+        {
+          "no": "1-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "ICT",
+            "露天掘り"
+          ]
+        },
+        {
+          "no": "1-問3",
+          "points": 5,
+          "form": "written",
+          "answer": "北半球のアメリカと南半球のチリでは収穫する時期が異なるから",
+          "keys": [
+            "南半球",
+            "季節"
+          ]
+        },
+        {
+          "no": "1-問4",
+          "points": 3,
+          "form": "read",
+          "answer": "ウ，オ",
+          "keys": []
+        },
+        {
+          "no": "2-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "やませ",
+            "日本海側の気候"
+          ]
+        },
+        {
+          "no": "2-問2",
+          "points": 3,
+          "form": "term",
+          "answer": "リアス海岸",
+          "keys": []
+        },
+        {
+          "no": "2-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "オ",
+          "keys": [
+            "近郊農業"
+          ]
+        },
+        {
+          "no": "2-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "0〜14歳の人口が減っている（記号エ）",
+          "keys": [
+            "少子化"
+          ]
+        },
+        {
+          "no": "2-問5",
+          "points": 2,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "ハザードマップ",
+            "津波"
+          ]
+        },
+        {
+          "no": "3-問1",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "風土記"
+          ]
+        },
+        {
+          "no": "3-問2",
+          "points": 5,
+          "form": "written",
+          "answer": "重い税の負担からのがれるため",
+          "keys": [
+            "逃亡"
+          ]
+        },
+        {
+          "no": "3-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "御伽草子",
+            "徒然草",
+            "新古今和歌集"
+          ]
+        },
+        {
+          "no": "3-問4",
+          "points": 3,
+          "form": "term",
+          "answer": "堺",
+          "keys": []
+        },
+        {
+          "no": "3-問5",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "間宮林蔵",
+            "異国船打払令"
+          ]
+        },
+        {
+          "no": "4-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "征韓論",
+            "開拓使",
+            "工場法"
+          ]
+        },
+        {
+          "no": "4-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "カ",
+          "keys": [
+            "三国同盟",
+            "三国協商",
+            "バルカン半島"
+          ]
+        },
+        {
+          "no": "4-問3(1)",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "日ソ中立条約"
+          ]
+        },
+        {
+          "no": "4-問3(2)",
+          "points": 5,
+          "form": "written",
+          "answer": "石油の輸出禁止",
+          "keys": [
+            "石油",
+            "経済封鎖"
+          ]
+        },
+        {
+          "no": "4-問4",
+          "points": 3,
+          "form": "term",
+          "answer": "手塚治虫",
+          "keys": []
+        },
+        {
+          "no": "5-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "公共の福祉",
+          "keys": []
+        },
+        {
+          "no": "5-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア，ウ，オ",
+          "keys": [
+            "常会",
+            "弾劾裁判所",
+            "国政調査権"
+          ]
+        },
+        {
+          "no": "5-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "令状",
+            "黙秘権"
+          ]
+        },
+        {
+          "no": "5-問4(1)",
+          "points": 3,
+          "form": "term",
+          "answer": "インフレーション",
+          "keys": [],
+          "accept": [
+            "インフレ"
+          ]
+        },
+        {
+          "no": "5-問4(2)",
+          "points": 5,
+          "form": "written",
+          "answer": "税金を減らし，消費を活発にする",
+          "keys": [
+            "減税",
+            "消費"
+          ]
+        },
+        {
+          "no": "5-問5",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "リデュース",
+            "リサイクル"
+          ]
+        },
+        {
+          "no": "5-問6",
+          "points": 3,
+          "form": "term",
+          "answer": "政府開発援助",
+          "keys": [],
+          "accept": [
+            "ODA"
+          ]
+        },
+        {
+          "no": "6-問1",
+          "points": 3,
+          "form": "read",
+          "answer": "エ",
+          "keys": [
+            "断面図"
+          ]
+        },
+        {
+          "no": "6-問2",
+          "points": 3,
+          "form": "term",
+          "answer": "自衛隊",
+          "keys": []
+        },
+        {
+          "no": "6-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "空海",
+            "真言宗"
+          ]
+        },
+        {
+          "no": "6-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "養成講習会の開催や情報誌での紹介によって養成数が増えている（記号イ）",
+          "keys": []
+        }
+      ]
+    },
+    "saitama-r8": {
+      "pref": "埼玉県",
+      "year": "令和8年度",
+      "name": "埼玉県公立高等学校入学者選抜 学力検査（社会）",
+      "url": "https://www.center.spec.ed.jp/wysiwyg/file/download/134/7947",
+      "answerUrl": "https://www.center.spec.ed.jp/wysiwyg/file/download/134/7956",
+      "pointsSource": "採点の手引（正答と配点）",
+      "items": [
+        {
+          "no": "1-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "大西洋",
+          "keys": []
+        },
+        {
+          "no": "1-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "熱帯雨林"
+          ]
+        },
+        {
+          "no": "1-問3",
+          "points": 5,
+          "form": "written",
+          "answer": "雨の多い季節と雨の少ない季節（雨季と乾季）",
+          "keys": [
+            "雨季",
+            "乾季"
+          ]
+        },
+        {
+          "no": "1-問4",
+          "points": 3,
+          "form": "read",
+          "answer": "ア，エ，オ",
+          "keys": []
+        },
+        {
+          "no": "2-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "地場産業",
+            "雪"
+          ]
+        },
+        {
+          "no": "2-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "オ",
+          "keys": [
+            "中央高地の気候",
+            "瀬戸内の気候",
+            "太平洋側の気候"
+          ]
+        },
+        {
+          "no": "2-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "静岡県",
+            "長野県"
+          ]
+        },
+        {
+          "no": "2-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "茶／日照時間を長くすることで開花時期を遅らせる",
+          "keys": [
+            "茶",
+            "電照"
+          ]
+        },
+        {
+          "no": "2-問5",
+          "points": 2,
+          "form": "read",
+          "answer": "エ",
+          "keys": [
+            "地形図"
+          ]
+        },
+        {
+          "no": "3-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "金印"
+          ]
+        },
+        {
+          "no": "3-問2",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "白村江",
+            "天智天皇"
+          ]
+        },
+        {
+          "no": "3-問3",
+          "points": 3,
+          "form": "term",
+          "answer": "平清盛",
+          "keys": []
+        },
+        {
+          "no": "3-問4",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "国風文化",
+            "北山文化",
+            "東山文化",
+            "元禄文化",
+            "化政文化"
+          ]
+        },
+        {
+          "no": "3-問5",
+          "points": 5,
+          "form": "written",
+          "answer": "キリスト教を布教しない国と長崎で貿易を行っていた",
+          "keys": [
+            "オランダ",
+            "長崎",
+            "キリスト教"
+          ]
+        },
+        {
+          "no": "4-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "樺太・千島交換条約"
+          ]
+        },
+        {
+          "no": "4-問2",
+          "points": 5,
+          "form": "written",
+          "answer": "死者と戦費が増加し負担が増えているのに賠償金が得られなかったから",
+          "keys": [
+            "賠償金",
+            "ポーツマス条約"
+          ]
+        },
+        {
+          "no": "4-問3",
+          "points": 3,
+          "form": "term",
+          "answer": "平塚らいてう",
+          "keys": [],
+          "accept": [
+            "平塚らいちょう"
+          ]
+        },
+        {
+          "no": "4-問4",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "盧溝橋"
+          ]
+        },
+        {
+          "no": "4-問5",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "朝鮮戦争",
+            "日ソ共同宣言"
+          ]
+        },
+        {
+          "no": "5-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "男女雇用機会均等法"
+          ]
+        },
+        {
+          "no": "5-問2",
+          "points": 3,
+          "form": "read",
+          "answer": "ア，ウ，エ",
+          "keys": [
+            "小選挙区制",
+            "比例代表制"
+          ]
+        },
+        {
+          "no": "5-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "最高裁判所長官"
+          ]
+        },
+        {
+          "no": "5-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "住民が地方議員と首長をそれぞれ選挙で選ぶ",
+          "keys": [
+            "首長",
+            "二元代表制"
+          ]
+        },
+        {
+          "no": "5-問5",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "契約"
+          ]
+        },
+        {
+          "no": "5-問6",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "中小企業",
+            "イノベーション"
+          ]
+        },
+        {
+          "no": "5-問7",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "UNESCO",
+            "世界遺産"
+          ]
+        },
+        {
+          "no": "6-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "東大寺南大門",
+            "枯山水",
+            "錦絵"
+          ]
+        },
+        {
+          "no": "6-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "過疎",
+            "過密"
+          ]
+        },
+        {
+          "no": "6-問3",
+          "points": 3,
+          "form": "term",
+          "answer": "アイヌ民族",
+          "keys": [],
+          "accept": [
+            "アイヌ"
+          ]
+        },
+        {
+          "no": "6-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "農薬散布や水管理にスマート農業を活用し，作業時間が短縮される（記号ウ）",
+          "keys": [
+            "スマート農業"
+          ]
+        }
+      ]
+    },
+    "wakayama-r7": {
+      "pref": "和歌山県",
+      "year": "令和7年度",
+      "name": "和歌山県高等学校入学者選抜 学力検査（社会）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00219722_d/fil/R7_syakai_mon.pdf",
+      "answerUrl": "https://www.pref.wakayama.lg.jp/prefg/500200/d00219722_d/fil/R7_syakai_sai.pdf",
+      "pointsSource": "社会科採点表",
+      "items": [
+        {
+          "no": "1-問1(1)",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "本初子午線",
+            "赤道"
+          ]
+        },
+        {
+          "no": "1-問1(2)",
+          "points": 3,
+          "form": "term",
+          "answer": "サンベルト",
+          "keys": []
+        },
+        {
+          "no": "1-問2",
+          "points": 3,
+          "form": "written",
+          "answer": "人口増加にともなう交通渋滞",
+          "keys": [
+            "人口",
+            "交通渋滞"
+          ]
+        },
+        {
+          "no": "1-問3(1)",
+          "points": 3,
+          "form": "term",
+          "answer": "モンスーン",
+          "keys": []
+        },
+        {
+          "no": "1-問3(2)",
+          "points": 2,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "季節風"
+          ]
+        },
+        {
+          "no": "1-問4",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "マオリ"
+          ]
+        },
+        {
+          "no": "1-問5",
+          "points": 3,
+          "form": "choice",
+          "answer": "Ａ・ウ",
+          "keys": [
+            "イスラム教",
+            "メッカ",
+            "豚"
+          ]
+        },
+        {
+          "no": "2-問1",
+          "points": 3,
+          "form": "read",
+          "answer": "イ",
+          "keys": [
+            "昼夜間人口"
+          ]
+        },
+        {
+          "no": "2-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "▲ウ ◆ア ●イ",
+          "keys": [
+            "水力発電",
+            "原子力発電",
+            "火力発電",
+            "若狭湾"
+          ]
+        },
+        {
+          "no": "2-問3",
+          "points": 3,
+          "form": "term",
+          "answer": "エコツーリズム",
+          "keys": []
+        },
+        {
+          "no": "2-問4(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "阪神工業地帯",
+          "keys": []
+        },
+        {
+          "no": "2-問4(2)",
+          "points": 3,
+          "form": "written",
+          "answer": "冬の降雪量が多いので，信号機に積もる雪の量を少なくするため",
+          "keys": [
+            "日本海側",
+            "雪"
+          ]
+        },
+        {
+          "no": "3-問1",
+          "points": 2,
+          "form": "term",
+          "answer": "ローマ",
+          "keys": [],
+          "accept": [
+            "ローマ帝国"
+          ]
+        },
+        {
+          "no": "3-問2",
+          "points": 2,
+          "form": "term",
+          "answer": "ルネサンス",
+          "keys": []
+        },
+        {
+          "no": "3-問3",
+          "points": 3,
+          "form": "order",
+          "answer": "イ→ウ→ア",
+          "keys": [
+            "日宋貿易",
+            "勘合",
+            "鎖国"
+          ]
+        },
+        {
+          "no": "3-問4",
+          "points": 2,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "坂上田村麻呂"
+          ]
+        },
+        {
+          "no": "3-問5",
+          "points": 2,
+          "form": "term",
+          "answer": "紫式部",
+          "keys": []
+        },
+        {
+          "no": "3-問6",
+          "points": 3,
+          "form": "written",
+          "answer": "町衆による自治が行われていた",
+          "keys": [
+            "町衆",
+            "自治"
+          ]
+        },
+        {
+          "no": "3-問7",
+          "points": 2,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "御成敗式目",
+            "守護"
+          ]
+        },
+        {
+          "no": "3-問8",
+          "points": 3,
+          "form": "written",
+          "answer": "特産物の専売制を行った",
+          "keys": [
+            "専売"
+          ]
+        },
+        {
+          "no": "3-問9",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "特産物"
+          ]
+        },
+        {
+          "no": "4-問1",
+          "points": 2,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "廃藩置県",
+            "中央集権"
+          ]
+        },
+        {
+          "no": "4-問2",
+          "points": 2,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "産業革命",
+            "綿糸"
+          ]
+        },
+        {
+          "no": "4-問3",
+          "points": 2,
+          "form": "term",
+          "answer": "治安維持法",
+          "keys": []
+        },
+        {
+          "no": "4-問4",
+          "points": 3,
+          "form": "order",
+          "answer": "エ→イ→ア→ウ",
+          "keys": [
+            "満州国",
+            "盧溝橋",
+            "真珠湾",
+            "学徒出陣"
+          ]
+        },
+        {
+          "no": "4-問5",
+          "points": 3,
+          "form": "written",
+          "answer": "第二次世界大戦が終結し，植民地や占領地などにいた人々が日本本土に戻ってきたから",
+          "keys": [
+            "引き揚げ"
+          ]
+        },
+        {
+          "no": "5-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "最高裁判所",
+          "keys": []
+        },
+        {
+          "no": "5-問2",
+          "points": 3,
+          "form": "calc",
+          "answer": "小選挙区制2議席・比例代表制2議席",
+          "keys": [
+            "ドント式"
+          ]
+        },
+        {
+          "no": "5-問3",
+          "points": 2,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "内閣不信任"
+          ]
+        },
+        {
+          "no": "5-問4(1)",
+          "points": 3,
+          "form": "read",
+          "answer": "ウ，エ",
+          "keys": []
+        },
+        {
+          "no": "5-問4(2)",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "プライバシーの権利"
+          ]
+        },
+        {
+          "no": "5-問5",
+          "points": 3,
+          "form": "written",
+          "answer": "自主財源だけでは足りない歳入を補って，地方公共団体間の格差を小さくする",
+          "keys": [
+            "地方交付税",
+            "格差"
+          ]
+        },
+        {
+          "no": "6-問1",
+          "points": 2,
+          "form": "term",
+          "answer": "発券銀行",
+          "keys": [],
+          "accept": [
+            "発券"
+          ]
+        },
+        {
+          "no": "6-問2(1)",
+          "points": 3,
+          "form": "term",
+          "answer": "公正取引委員会",
+          "keys": []
+        },
+        {
+          "no": "6-問2(2)",
+          "points": 3,
+          "form": "written",
+          "answer": "企業の利潤が大きくなるので，株式の需要量が供給量を上回り，株価は上がる",
+          "keys": [
+            "株価",
+            "需要量"
+          ]
+        },
+        {
+          "no": "6-問3(1)",
+          "points": 2,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "ODA"
+          ]
+        },
+        {
+          "no": "6-問3(2)",
+          "points": 3,
+          "form": "term",
+          "answer": "健康で文化的な最低限度の生活",
+          "keys": [],
+          "accept": [
+            "生存権"
+          ]
+        },
+        {
+          "no": "6-問4",
+          "points": 3,
+          "form": "read",
+          "answer": "①イ ②イ ③ア",
+          "keys": [
+            "円安",
+            "輸入"
+          ]
+        }
+      ]
+    },
+    "aomori-r7": {
+      "pref": "青森県",
+      "year": "令和7年度",
+      "name": "青森県県立高等学校入学者選抜 学力検査（社会）",
+      "url": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R7syakai-mondai.pdf",
+      "answerUrl": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R7syakai-kaitou.pdf",
+      "pointsSource": "解答用紙の大問ごとの配点（14・15・15・15・15・13・13）。小問の配点は解答用紙の欄の点（2点・3点）から割り振った。正答は公開されていないので、答えはこのアプリの作者が解いたもの",
+      "items": [
+        {
+          "no": "1-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "大西洋",
+          "keys": []
+        },
+        {
+          "no": "1-(2)ア",
+          "points": 2,
+          "form": "term",
+          "answer": "ヒスパニック",
+          "keys": []
+        },
+        {
+          "no": "1-(2)イ",
+          "points": 2,
+          "form": "term",
+          "answer": "シリコンバレー",
+          "keys": []
+        },
+        {
+          "no": "1-(3)ア",
+          "points": 2,
+          "form": "choice",
+          "answer": "オリーブ",
+          "keys": [
+            "オリーブ",
+            "地中海"
+          ]
+        },
+        {
+          "no": "1-(3)イ",
+          "points": 3,
+          "form": "written",
+          "answer": "パスポートなしで国境を自由に通過できる",
+          "keys": [
+            "パスポート",
+            "国境"
+          ]
+        },
+        {
+          "no": "1-(4)",
+          "points": 3,
+          "form": "read",
+          "answer": "アメリカ1・ドイツ4",
+          "keys": [
+            "原子力発電",
+            "再生可能エネルギー"
+          ]
+        },
+        {
+          "no": "2-(1)ア",
+          "points": 2,
+          "form": "term",
+          "answer": "日本アルプス",
+          "keys": []
+        },
+        {
+          "no": "2-(1)イ",
+          "points": 3,
+          "form": "written",
+          "answer": "扇状地／水はけがよい",
+          "keys": [
+            "扇状地",
+            "水はけ"
+          ]
+        },
+        {
+          "no": "2-(1)ウ",
+          "points": 2,
+          "form": "choice",
+          "answer": "Ｂ",
+          "keys": [
+            "日本海側の気候"
+          ]
+        },
+        {
+          "no": "2-(2)ア",
+          "points": 2,
+          "form": "term",
+          "answer": "流氷",
+          "keys": []
+        },
+        {
+          "no": "2-(2)イ",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "根釧台地",
+            "酪農"
+          ]
+        },
+        {
+          "no": "2-(3)",
+          "points": 3,
+          "form": "read",
+          "answer": "北海道1・静岡県4",
+          "keys": [
+            "第1次産業"
+          ]
+        },
+        {
+          "no": "3-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "聖武天皇",
+          "keys": []
+        },
+        {
+          "no": "3-(2)",
+          "points": 2,
+          "form": "term",
+          "answer": "シルクロード",
+          "keys": [],
+          "accept": [
+            "絹の道"
+          ]
+        },
+        {
+          "no": "3-(3)",
+          "points": 3,
+          "form": "choice",
+          "answer": "宋",
+          "keys": [
+            "東大寺南大門",
+            "宋"
+          ]
+        },
+        {
+          "no": "3-(4)",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "バテレン追放令"
+          ]
+        },
+        {
+          "no": "3-(5)",
+          "points": 2,
+          "form": "term",
+          "answer": "本居宣長",
+          "keys": []
+        },
+        {
+          "no": "3-(6)",
+          "points": 3,
+          "form": "written",
+          "answer": "朝廷の許可を得ずに日米修好通商条約を結んだ",
+          "keys": [
+            "朝廷",
+            "日米修好通商条約",
+            "井伊直弼"
+          ]
+        },
+        {
+          "no": "4-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "八幡製鉄所",
+          "keys": []
+        },
+        {
+          "no": "4-(2)",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "大戦景気",
+            "重化学工業"
+          ]
+        },
+        {
+          "no": "4-(3)",
+          "points": 2,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "三種の神器",
+            "吉野作造",
+            "全国水平社"
+          ]
+        },
+        {
+          "no": "4-(4)",
+          "points": 3,
+          "form": "order",
+          "answer": "3→1→2",
+          "keys": [
+            "ワシントン会議",
+            "ニューディール",
+            "ポーランド"
+          ]
+        },
+        {
+          "no": "4-(5)",
+          "points": 2,
+          "form": "term",
+          "answer": "財閥",
+          "keys": []
+        },
+        {
+          "no": "4-(6)",
+          "points": 3,
+          "form": "written",
+          "answer": "アメリカ軍から大量の軍需物資の注文を受け，好景気（特需景気）になった",
+          "keys": [
+            "特需",
+            "軍需"
+          ]
+        },
+        {
+          "no": "5-(1)ア",
+          "points": 3,
+          "form": "term",
+          "answer": "控訴",
+          "keys": [],
+          "accept": [
+            "上告"
+          ]
+        },
+        {
+          "no": "5-(1)イ",
+          "points": 2,
+          "form": "term",
+          "answer": "家庭裁判所",
+          "keys": []
+        },
+        {
+          "no": "5-(2)",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "弁護人",
+            "黙秘権"
+          ]
+        },
+        {
+          "no": "5-(3)",
+          "points": 2,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "法テラス",
+            "裁判員"
+          ]
+        },
+        {
+          "no": "5-(4)",
+          "points": 2,
+          "form": "term",
+          "answer": "国会",
+          "keys": [],
+          "accept": [
+            "弾劾裁判所"
+          ]
+        },
+        {
+          "no": "5-(5)",
+          "points": 3,
+          "form": "written",
+          "answer": "違憲。最高裁判所が最終的な判断を行うから（憲法の番人）",
+          "keys": [
+            "最高裁判所",
+            "憲法の番人"
+          ]
+        },
+        {
+          "no": "6-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "預金",
+          "keys": [],
+          "accept": [
+            "預金通貨"
+          ]
+        },
+        {
+          "no": "6-(2)",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "家計",
+            "企業",
+            "政府"
+          ]
+        },
+        {
+          "no": "6-(3)ア",
+          "points": 2,
+          "form": "calc",
+          "answer": "500万円",
+          "keys": [
+            "利潤"
+          ]
+        },
+        {
+          "no": "6-(3)イ",
+          "points": 3,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "直接金融",
+            "配当"
+          ]
+        },
+        {
+          "no": "6-(4)",
+          "points": 3,
+          "form": "written",
+          "answer": "不作で供給量が需要量を下回ったから",
+          "keys": [
+            "供給量",
+            "需要量"
+          ]
+        },
+        {
+          "no": "7-(1)",
+          "points": 2,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "国家総動員法",
+            "徴兵令",
+            "学制"
+          ]
+        },
+        {
+          "no": "7-(2)",
+          "points": 2,
+          "form": "term",
+          "answer": "工業団地",
+          "keys": []
+        },
+        {
+          "no": "7-(3)",
+          "points": 2,
+          "form": "read",
+          "answer": "人口ピラミッドの順",
+          "keys": [
+            "人口ピラミッド"
+          ]
+        },
+        {
+          "no": "7-(4)",
+          "points": 3,
+          "form": "choice",
+          "answer": "地方自治",
+          "keys": [
+            "民主主義の学校"
+          ]
+        },
+        {
+          "no": "7-(5)",
+          "points": 4,
+          "form": "term",
+          "answer": "選挙管理委員会",
+          "keys": [
+            "直接請求"
+          ]
+        }
+      ]
+    }
+  },
+  "baseline": {
+    "fingerprint": "624c9aac7e35fd25e66f1109097c2fba618062d95565cf471eae9330888c3441",
+    "scores": {
+      "saitama-r7": 61.5,
+      "saitama-r7t": 51,
+      "saitama-r8": 65,
+      "wakayama-r7": 64.8,
+      "aomori-r7": 56.3
+    }
+  }
+}

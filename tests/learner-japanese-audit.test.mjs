@@ -224,7 +224,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 内訳の1つの部品にまとめて 18989 から 18987 になった（requests/2026-11-27-catalog-narrowed-counts.json）。
   // 2026-11-27、一覧を確認の上の部分を2段にまとめ、3つのタブの「済み/母数」の文と、条件の長い文（〜で絞り込んだ・〜に一致する）を
   // 短い条件（narrowedScope）にして 18987 から 18983 になった（requests/2026-11-27-catalog-top-compact.json）。
-  assert.equal(result.learnerJapaneseEntries, 18983)
+  // 演習の「文で書く」形と語句テストの「書いて答える」の文言を足して 19010 になった（requests/2026-12-01-junior-social-80.json）。
+  assert.equal(result.learnerJapaneseEntries, 19010)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -239,7 +240,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （ずれていた間は画面の4つの文も切れ端に含まれていた。requests/2026-11-19-meaning-speech-kana.json）。
   // 2026-11-27、一覧を確認の件数の行を共通の内訳の部品にまとめて、重複なしが 14073 から 14070 になった（requests/2026-11-27-catalog-narrowed-counts.json）。
   // 同じ依頼で、重複なしが 14070 から 14067 になった（requests/2026-11-27-catalog-top-compact.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14067)
+  // 2026-12-01、文で書く形と書いて答える語句テストの文言で、重複なしが 14067 から 14089 になった（requests/2026-12-01-junior-social-80.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14089)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -260,7 +262,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-11-19、英単語の意味の読み上げの台帳（src/data/meaning-speech-kana.js）で 926 ファイルになった（requests/2026-11-19-meaning-speech-kana.json）。
   // 2026-11-28、中学の入試の段の問題の6ファイル（src/data/subjects の geographyExam.js など）で 936 から 942 ファイルになった
   // （requests/2026-11-28-junior-exam-questions.json）。
-  assert.equal(result.sourceFiles, 942)
+  assert.equal(result.sourceFiles, 948)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -287,7 +289,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-11-27、一覧を確認の上の部分を2段にまとめて 298362 から 298358 になった（requests/2026-11-27-catalog-top-compact.json）。
   // 2026-11-28、中学の入試の段の問題1998問（問題文・選択肢・説明・解説・解き方・台帳の読み）と読みの辞書の39語で
   // 298358 から 317541 になった（requests/2026-11-28-junior-exam-questions.json）。
-  assert.equal(result.sourceJapaneseEntries, 317541)
+  // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足し、ソース全体が 942 から 948 ファイル・317541 から 328014 になった
+  // （語句を書いて答えるときの別の書き方66語と読みの辞書の語をふくむ。requests/2026-12-01-junior-social-80.json）。
+  assert.equal(result.sourceJapaneseEntries, 328014)
   assert.equal(result.issues.length, 0)
 })
 

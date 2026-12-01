@@ -13,10 +13,10 @@ import { glossaryLedgerProblems } from '../scripts/checks/junior-social-science-
 const NOTE_MIN = 50
 const ENTRY_MIN = 80
 
-test('全1,151語句（社会649・理科502）に、用語集の程度の解説がある', () => {
+test('全3,406語句（社会2,904・理科502）に、用語集の程度の解説がある', () => {
   const junior = ALL_SUBJECT_TERMS.filter((term) => !/^(gso|hso|gtk|jtk)-/.test(term.unitId))
-  assert.equal(junior.length, 1151)
-  assert.equal(junior.filter((term) => term.subject === 'social').length, 649)
+  assert.equal(junior.length, 3406)
+  assert.equal(junior.filter((term) => term.subject === 'social').length, 2904)
   const problems = []
   for (const term of ALL_SUBJECT_TERMS) {
     const note = term.note?.trim() ?? ''

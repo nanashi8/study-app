@@ -31,7 +31,8 @@ import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components
 import { StudyMixEmptyNotice, currentStudyMixShare, useStudyMixRebuild } from '../components/StudyMix.jsx'
 import { QuestionSessionControls, useIndexedSessionState } from '../components/QuestionSessionControls.jsx'
 
-// 社会・理科の演習。選ぶ（3択＋わからない）・数を入れる（数字キー）・並べる（順に押す）の3つの形。
+// 社会・理科の演習。選ぶ（3択＋わからない）・数を入れる（数字キー）・並べる（順に押す）・文で書く（書いてから模範解答と
+// 採点の観点を見て、観点ごとに自分で採点する）の4つの形。
 // 開き方：1つの単元（unitId、段階 level）・冊（bookId、mixed で単元を混ぜる）・選んだ問題（ids）。
 // 出題の順は、問題ごとの結果（contentQuizResults の social-practice / science-practice）から全教材共通の決まりで組む。
 // 答え合わせのあとは、正解・この問題の解説・出した選択肢すべての説明（計算は解き方、並べる問題は順の理由）を見せる。
@@ -129,6 +130,79 @@ function OrderBoard({ question, order, onChange, disabled }) {
   )
 }
 
+// 文で書く問題の答える欄。書く → 模範解答と見比べる（書いた答えは残す）→ 観点ごとに「書けた／書けていない」を選ぶ。
+function WrittenBoard({ question, draft, onChange, record }) {
+  const text = record ? (record.response?.text ?? '') : draft.text
+  const revealed = Boolean(record) || draft.revealed
+  const checks = record ? (record.response?.checks ?? []) : draft.checks
+  return (
+    <div className="space-y-3" data-subject-written-board>
+      <label className="block">
+        <span className="px-1 text-[11px] font-extrabold text-ink/50">あなたの答え</span>
+        <textarea
+          value={text}
+          readOnly={revealed}
+          onChange={(event) => onChange({ ...draft, text: event.target.value })}
+          rows={4}
+          placeholder="ここに文で書く"
+          className={cx(
+            'mt-1 block w-full resize-none rounded-2xl border-2 px-3 py-2.5 text-sm font-bold leading-relaxed text-ink outline-none',
+            revealed ? 'border-slate-200 bg-paper' : 'border-emerald-300 bg-white focus:border-emerald-500',
+          )}
+          data-subject-written-input
+        />
+        <span className="mt-0.5 block px-1 text-right text-[10px] font-bold text-ink/40">{`${[...text].length}字`}</span>
+      </label>
+      {revealed && (
+        <section className="rounded-2xl bg-white p-4 shadow-card" data-subject-written-model>
+          <p className="text-[10px] font-extrabold text-emerald-600">模範解答</p>
+          <p className="mt-0.5 text-sm font-extrabold leading-relaxed text-emerald-900"><SubjectText>{question.model}</SubjectText></p>
+          <p className="mt-3 text-[11px] font-extrabold text-ink/55">{record ? '採点の観点' : '採点の観点（自分の答えに入っているか選ぶ）'}</p>
+          <ol className="mt-1.5 space-y-2">
+            {question.rubric.map(([point, note], pointIndex) => {
+              const value = checks[pointIndex]
+              const choose = (next) => {
+                if (record) return
+                const nextChecks = [...draft.checks]
+                nextChecks[pointIndex] = next
+                onChange({ ...draft, checks: nextChecks })
+              }
+              return (
+                <li key={pointIndex} className="rounded-xl bg-paper px-3 py-2.5" data-subject-written-point={pointIndex + 1}>
+                  <p className="text-sm font-extrabold leading-relaxed text-ink"><SubjectText>{point}</SubjectText></p>
+                  <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/60"><SubjectText>{note}</SubjectText></p>
+                  <div className="mt-2 grid grid-cols-2 gap-1.5">
+                    {[[true, '書けた'], [false, '書けていない']].map(([option, label]) => (
+                      <button
+                        key={label}
+                        type="button"
+                        disabled={Boolean(record)}
+                        aria-pressed={value === option}
+                        onClick={() => choose(option)}
+                        className={cx(
+                          'min-h-10 rounded-lg border-2 px-2 text-xs font-extrabold',
+                          value === option
+                            ? option ? 'border-emerald-400 bg-correct-soft text-emerald-900' : 'border-rose-300 bg-wrong-soft text-rose-900'
+                            : 'border-transparent bg-white text-ink/55',
+                        )}
+                        data-subject-written-check={option ? 'yes' : 'no'}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+        </section>
+      )}
+    </div>
+  )
+}
+
+const emptyWrittenDraft = (question) => ({ text: '', revealed: false, checks: question.rubric.map(() => null) })
+
 function SubjectPracticeScreen({ subject }) {
   const meta = SUBJECTS[subject]
   const params = useStore((state) => state.params)
@@ -221,7 +295,7 @@ function SubjectPracticeScreen({ subject }) {
     setDone(false)
   }
 
-  const draft = drafts[index] ?? (question.kind === 'order' ? [] : '')
+  const draft = drafts[index] ?? (question.kind === 'order' ? [] : question.kind === 'written' ? emptyWrittenDraft(question) : '')
   const setDraft = (value) => setDrafts((current) => ({ ...current, [index]: value }))
 
   const finish = (response) => {
@@ -303,7 +377,7 @@ function SubjectPracticeScreen({ subject }) {
     ? limitQuizChoices(question.choices, question.answer, { seed: question.id })
     : []
   const resultRow = record ? SUBJECT_PRACTICE_RESULTS[record.result] : null
-  const filled = question.kind === 'number'
+  const filled = question.kind === 'number' || question.kind === 'written'
     ? checkSubjectPractice(question, draft).filled
     : question.kind === 'order'
       ? draft.length === question.items.length
@@ -427,6 +501,10 @@ function SubjectPracticeScreen({ subject }) {
             )
           )}
 
+          {question.kind === 'written' && (
+            <WrittenBoard question={question} draft={draft} onChange={setDraft} record={record} />
+          )}
+
           {question.kind === 'order' && (
             <OrderBoard
               question={question}
@@ -444,6 +522,7 @@ function SubjectPracticeScreen({ subject }) {
               <p className="font-display text-lg font-extrabold" style={{ color: resultRow.color }} data-subject-practice-result-label>
                 {record.result === 'correct' ? '正解！' : record.result === 'wrong' ? 'ここを確かめよう' : '答えを確かめよう'}
               </p>
+              {question.kind !== 'written' && (
               <div className="mt-2 rounded-xl bg-emerald-50 px-3 py-2.5">
                 <p className="text-[10px] font-extrabold text-emerald-600">正解</p>
                 <p className="mt-0.5 text-sm font-extrabold leading-relaxed text-emerald-900">
@@ -456,6 +535,14 @@ function SubjectPracticeScreen({ subject }) {
                   </SubjectText>
                 </p>
               </div>
+              )}
+              {question.kind === 'written' && (
+                <p className="mt-2 text-xs font-bold leading-relaxed text-ink/60" data-subject-written-summary>
+                  {record.response === UNKNOWN_CHOICE_ID
+                    ? '模範解答と採点の観点を読んで、もう一度書いてみよう。'
+                    : `観点 ${question.rubric.length}つのうち ${(record.response?.checks ?? []).filter(Boolean).length}つを書けた。`}
+                </p>
+              )}
               {question.explanation && (
                 <div className="mt-3 rounded-xl bg-white px-3 py-2.5 ring-1 ring-emerald-100" data-subject-practice-explanation>
                   <p className="text-[10px] font-extrabold text-emerald-700">解説</p>
@@ -547,6 +634,19 @@ function SubjectPracticeScreen({ subject }) {
           </Button>
         ) : question.kind === 'choice' ? (
           <p className="py-2 text-center text-xs font-bold text-ink/45">答えを選ぶと、答え合わせをします。</p>
+        ) : question.kind === 'written' && !draft.revealed ? (
+          <div className="grid grid-cols-[auto_1fr] gap-2">
+            <Button variant="secondary" onClick={() => finish(UNKNOWN_CHOICE_ID)} data-subject-practice-unknown>
+              わからない
+            </Button>
+            <Button disabled={!draft.text.trim()} onClick={() => setDraft({ ...draft, revealed: true })} data-subject-written-reveal>
+              模範解答と見比べる
+            </Button>
+          </div>
+        ) : question.kind === 'written' ? (
+          <Button full size="lg" disabled={!filled} onClick={() => finish({ text: draft.text, checks: draft.checks })} data-subject-practice-check>
+            {filled ? '採点する' : '観点ごとに選ぶ'}
+          </Button>
         ) : (
           <div className="grid grid-cols-[auto_1fr] gap-2">
             <Button variant="secondary" onClick={() => finish(UNKNOWN_CHOICE_ID)} data-subject-practice-unknown>

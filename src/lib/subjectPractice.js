@@ -1,4 +1,4 @@
-// 社会・理科の演習：答え合わせ（選ぶ・数を入れる・並べる）、数字キーの入力、問題ごとの記録。
+// 社会・理科の演習：答え合わせ（選ぶ・数を入れる・並べる・文で書く）、数字キーの入力、問題ごとの記録。
 //
 //   記録 log : { [問題ID]: [{ day, result, seconds }, ...] }  古い順。1問あたり新しい10回まで
 //   result は correct（正解）・wrong（不正解）・unknown（わからない）。
@@ -54,6 +54,12 @@ export function checkSubjectPractice(question, response) {
   if (question.kind === 'number') {
     const value = parseNumberEntry(response)
     return { filled: value !== null, correct: value !== null && closeEnough(value, question.answer) }
+  }
+  if (question.kind === 'written') {
+    // 文で書く問題：response は { text: 書いた答え, checks: [観点ごとに満たしたか] }。観点をすべて採点したら答えがそろう。
+    const checks = Array.isArray(response?.checks) ? response.checks : []
+    const filled = checks.length === question.rubric.length && checks.every((value) => typeof value === 'boolean')
+    return { filled, correct: filled && checks.every(Boolean) }
   }
   if (question.kind === 'order') {
     const order = Array.isArray(response) ? response : []

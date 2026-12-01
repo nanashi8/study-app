@@ -13,7 +13,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { ALL_SUBJECT_UNITS, examSourceQuestions } from '../../src/data/subjects/index.js'
+import { ALL_SUBJECT_UNITS, examSourceQuestions, writtenSourceQuestions } from '../../src/data/subjects/index.js'
 
 const ROOT = new URL('../../', import.meta.url)
 export const EXAM_BASIS_PATH = new URL('docs/audits/junior-exam-basis.json', ROOT)
@@ -23,8 +23,11 @@ export const JUNIOR_BOOKS = Object.freeze(['geography', 'history', 'civics', 'sc
 /** 中学の単元。 */
 export const juniorUnits = () => ALL_SUBJECT_UNITS.filter((unit) => JUNIOR_BOOKS.includes(unit.book))
 
-/** 入試をもとに足した問題（単元の問題の後ろに続く分）。 */
-export const examBasedQuestions = (unit) => unit.questions.slice(unit.questions.length - examSourceQuestions(unit.id).length)
+/** 入試をもとに足した問題（単元の問題の後ろに続く分。そのあとに文で書く問題が続く）。 */
+export const examBasedQuestions = (unit) => {
+  const end = unit.questions.length - writtenSourceQuestions(unit.id).length
+  return unit.questions.slice(end - examSourceQuestions(unit.id).length, end)
+}
 
 export const allExamBasedQuestions = () => juniorUnits().flatMap(examBasedQuestions)
 

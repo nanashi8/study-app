@@ -1,6 +1,7 @@
 import { useStore } from '../store/useStore.js'
 import {
   PRACTICE_KINDS,
+  TERM_WRITE_SUBJECTS,
   PRACTICE_LEVELS,
   PRACTICE_LEVEL_IDS,
   SUBJECTS,
@@ -53,9 +54,10 @@ function SubjectUnitScreen({ subject }) {
     preserveOrder: true,
     returnTo,
   })
-  const quiz = () => navigate(meta.screens.quiz, {
+  const quiz = (extra = {}) => navigate(meta.screens.quiz, {
     ids: unit.terms.map((term) => term.id),
     title: `${unit.title}の語句テスト`,
+    ...extra,
     returnTo,
   })
   const practice = (extra) => navigate(meta.screens.practice, { unitId: unit.id, ...extra, returnTo })
@@ -116,9 +118,20 @@ function SubjectUnitScreen({ subject }) {
             <Button onClick={study} disabled={!unit.terms.length} data-subject-unit-study>
               <BookOpen size={16} /> 暗記
             </Button>
-            <Button variant="secondary" onClick={quiz} disabled={!unit.terms.length} data-subject-unit-quiz>
+            <Button variant="secondary" onClick={() => quiz()} disabled={!unit.terms.length} data-subject-unit-quiz>
               <Cards size={16} /> 語句テスト
             </Button>
+            {TERM_WRITE_SUBJECTS.includes(subject) && (
+              <Button
+                variant="secondary"
+                className="col-span-2"
+                onClick={() => quiz({ answerMode: 'write', title: `${unit.title}の語句を書くテスト` })}
+                disabled={!unit.terms.length}
+                data-subject-unit-write-quiz
+              >
+                <Cards size={16} /> 語句を書いて答える
+              </Button>
+            )}
           </div>
           <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl bg-white shadow-card">
             {unit.terms.map((term) => (

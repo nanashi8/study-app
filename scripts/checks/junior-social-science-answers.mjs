@@ -6,6 +6,8 @@
 //   sha256 は読み直したときの問題の指紋（問題文・図・選択肢と説明・並べる項目と理由・解説）。
 //   問題を変えたら、読み直してから --stamp <問題IDか単元ID> で指紋を押し直す（根拠も合わせて直す）。
 //   数を入れる問題は、テストの中で問題文の数から計算し直すので、この記録には入れない。
+//   文で書く問題は、正解が1つに決まらず模範解答と採点の観点で自分で採点するので、この記録には入れない
+//   （模範解答と観点の中身は、単元ごとに読み直す精査の台帳 docs/audits/junior-social-science-review.json が押さえる）。
 //
 //   node scripts/checks/junior-social-science-answers.mjs            … 記録と問題の食いちがいを並べる
 //   node scripts/checks/junior-social-science-answers.mjs --stamp geo-08-q05   … 読み直した問題の指紋を押し直す
@@ -17,8 +19,8 @@ import { ALL_SUBJECT_QUESTIONS } from '../../src/data/subjects/index.js'
 const ROOT = new URL('../../', import.meta.url)
 export const ANSWERS_LEDGER_PATH = new URL('docs/audits/junior-social-science-answers.json', ROOT)
 
-/** 正解の確かめの対象（数を入れる問題は、テストで計算し直すので外す）。 */
-export const reviewedQuestions = () => ALL_SUBJECT_QUESTIONS.filter((question) => question.kind !== 'number')
+/** 正解の確かめの対象（数を入れる問題は、テストで計算し直すので外す。文で書く問題は精査の台帳が押さえる）。 */
+export const reviewedQuestions = () => ALL_SUBJECT_QUESTIONS.filter((question) => question.kind !== 'number' && question.kind !== 'written')
 
 /** 問題の指紋。学習者に見せる中身が1字でも変わると変わる（図の読み取り方は、ある問題だけ指紋に入れる）。 */
 export const questionFingerprint = (question) => createHash('sha256').update(JSON.stringify([

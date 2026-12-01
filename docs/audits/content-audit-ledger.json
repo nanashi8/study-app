@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-11-28T07:43:37.460Z",
+  "auditedAt": "2026-12-01T01:51:59.928Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 25,
-    "learningItemCount": 26247,
-    "quizItemCount": 26466,
-    "storedAndGeneratedQuestionPathCount": 12918,
-    "storedAndGeneratedChoicePathCount": 50353,
-    "overallContentSha256": "1acf9c4ac586754ea760cee8103afefbe20c4f87c25d52b0aaf057052b76b9ce"
+    "learningItemCount": 29082,
+    "quizItemCount": 29301,
+    "storedAndGeneratedQuestionPathCount": 15173,
+    "storedAndGeneratedChoicePathCount": 59373,
+    "overallContentSha256": "d4101b9318bc478b364aa26e8ba1710984251d0e6d1c88d6d5a2932e5c9f4788"
   },
   "completionCriteria": [
     "全25教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -120,7 +120,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "0119eac8d48e78f9ac8f2612d0289a8303a61414dd119f20ef0786483c4e513d",
+    "sha256": "bd9d85e227d1627c9ded532b6722f3eebd2d0b808fa71ae8544eb2b61ed5cb88",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -310,6 +310,8 @@
       "tests/junior-social-science-review.test.mjs",
       "tests/junior-social-science-screens.test.mjs",
       "tests/junior-social-science.test.mjs",
+      "tests/junior-social-terms-coverage.test.mjs",
+      "tests/junior-social-written.test.mjs",
       "tests/kanbun-mark-rendering.test.mjs",
       "tests/kanbun.test.mjs",
       "tests/koten-culture.test.mjs",
@@ -412,6 +414,8 @@
       "tests/study-priority-trend.test.mjs",
       "tests/study-save-quota-browser.test.mjs",
       "tests/study-save-quota.test.mjs",
+      "tests/subject-term-write.test.mjs",
+      "tests/subject-written-kind.test.mjs",
       "tests/syntax-families.test.mjs",
       "tests/teacher-school-life.test.mjs",
       "tests/test-temp-cleanup.test.mjs",
@@ -957,11 +961,11 @@
       "label": "社会の重要語句",
       "learningUnit": "語句",
       "quizUnit": "問",
-      "learningItemCount": 2633,
-      "quizItemCount": 2633,
-      "learningIdOrderSha256": "9c0813f69f7e187c57605fef5a23fd88988440822f7ee8311ec1d9e4d23deae1",
-      "quizIdOrderSha256": "9c0813f69f7e187c57605fef5a23fd88988440822f7ee8311ec1d9e4d23deae1",
-      "contentSha256": "2b59450299b9d48d1a8094d854c56f04720128dd99a0226ff81bca3711dc5d1d",
+      "learningItemCount": 4888,
+      "quizItemCount": 4888,
+      "learningIdOrderSha256": "ca32bff66827602ceb09e18be85f2536325db8991e51e8c2f1e48cc5a4b5d454",
+      "quizIdOrderSha256": "ca32bff66827602ceb09e18be85f2536325db8991e51e8c2f1e48cc5a4b5d454",
+      "contentSha256": "558bd5bfe2ac026823a9ba8659cea455de138b2af93d4acd29deb3af2daa18eb",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -980,11 +984,11 @@
       "label": "社会の演習",
       "learningUnit": "問",
       "quizUnit": "問",
-      "learningItemCount": 3176,
-      "quizItemCount": 3176,
-      "learningIdOrderSha256": "b4999134a9b47f7f252f924958d0440480cdffbff3e4273b6a55e479eaab0a72",
-      "quizIdOrderSha256": "b4999134a9b47f7f252f924958d0440480cdffbff3e4273b6a55e479eaab0a72",
-      "contentSha256": "93c7ef6823de5ef579edfe2a7f4717b2c331aac2034e41d80333cbf742331e30",
+      "learningItemCount": 3756,
+      "quizItemCount": 3756,
+      "learningIdOrderSha256": "28e731daf3fc9e3843f8a63da56d858859c00bd5241494e1b79c80adeb1e569b",
+      "quizIdOrderSha256": "28e731daf3fc9e3843f8a63da56d858859c00bd5241494e1b79c80adeb1e569b",
+      "contentSha256": "93d89614532e335762ed95f4fad822ce24f96cf6f41fdc07712196f0d8916758",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1007,7 +1011,7 @@
       "quizItemCount": 502,
       "learningIdOrderSha256": "e2860bce398af920ad9270dfa5a88c80d29a44c31fb29154471da6da8be395bc",
       "quizIdOrderSha256": "e2860bce398af920ad9270dfa5a88c80d29a44c31fb29154471da6da8be395bc",
-      "contentSha256": "80936ad087cf69a36879105c170d80b7ba5b8d3bbd49f7ab8b2bee86509f6e92",
+      "contentSha256": "23ee101a5851fb2c4870b9e2b066ddedbfa3bbc4eea7bfe4bbb16aab1a0769b6",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1204,11 +1208,11 @@
     {
       "id": "subject-terms",
       "label": "社会・理科の語句テスト",
-      "questionCount": 3135,
-      "choiceCount": 12540,
-      "generalRationaleCount": 3135,
-      "choiceSpecificRationaleCount": 12540,
-      "questionSetSha256": "20f183adca28a40baa26b17d2ec7b3f182944d3bf82b9b1fcaa1327e73085698",
+      "questionCount": 5390,
+      "choiceCount": 21560,
+      "generalRationaleCount": 5390,
+      "choiceSpecificRationaleCount": 21560,
+      "questionSetSha256": "56588bcd83ae23e5c8ec057abe9b7ff32000236baf5567ff9e74141bb18f8984",
       "result": "pass",
       "failureCount": 0,
       "failures": []

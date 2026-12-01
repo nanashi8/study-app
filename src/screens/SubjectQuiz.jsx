@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
-import { SUBJECTS, bookMeta, getSubjectUnit, pickSubjectTermQuestions } from '../data/subjects/index.js'
+import { SUBJECTS, TERM_WRITE_SUBJECTS, bookMeta, checkTermWrite, getSubjectTerm, getSubjectUnit, pickSubjectTermQuestions } from '../data/subjects/index.js'
 import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
@@ -21,6 +21,7 @@ import {
 
 // 社会・理科の語句テスト。意味を読んで語句を選ぶ（教材は4択、出題は3択＋わからない）。
 // 答え合わせでは、出した選択肢それぞれの語句の意味を並べる。
+// 社会は「書く」答え方も選べる（入試の語句を書く問題の練習）。書いた語句が語句そのものか別の書き方と合えば正解。
 const ALL_QUESTIONS = 9999 // 在庫数を数えるための十分大きな上限
 
 function SubjectQuizScreen({ subject }) {
@@ -61,6 +62,10 @@ function SubjectQuizScreen({ subject }) {
   const [done, setDone] = useState(false)
   const carried = useCarriedAnswers()
   const receipts = useAnswerReceipts()
+  const canWrite = TERM_WRITE_SUBJECTS.includes(subject)
+  const [answerMode, setAnswerMode] = useState(() => (canWrite && params.answerMode === 'write' ? 'write' : 'choice'))
+  const writing = answerMode === 'write'
+  const [typed, setTyped] = useState('')
 
   const question = deck[index]
   const choices = question ? limitQuizChoices(question.choices, question.answer, { seed: question.id }) : []
@@ -105,9 +110,12 @@ function SubjectQuizScreen({ subject }) {
     setDone(false)
   }
 
-  const resultOf = (choice) => (
-    choice === UNKNOWN_CHOICE_ID ? 'unknown' : choice === question.answer ? 'correct' : 'wrong'
-  )
+  // 書いて答えたときは、書いた文字を { written } で持つ。
+  const resultOf = (choice) => {
+    if (choice === UNKNOWN_CHOICE_ID) return 'unknown'
+    if (choice && typeof choice === 'object') return checkTermWrite(getSubjectTerm(question.termId), choice.written) ? 'correct' : 'wrong'
+    return choice === question.answer ? 'correct' : 'wrong'
+  }
 
   const choose = (choice) => {
     if (choice === selected || (selected !== null && !reselectable)) return
@@ -137,6 +145,7 @@ function SubjectQuizScreen({ subject }) {
   }
 
   const next = () => {
+    setTyped('')
     if (index + 1 >= deck.length) setDone(true)
     else setIndex((current) => current + 1)
   }
@@ -186,7 +195,8 @@ function SubjectQuizScreen({ subject }) {
 
   const answered = selected !== null
   const answeredIndexes = answeredQuizIndexes(index, selections)
-  const correctPick = selected === question.answer
+  const writtenPick = selected && typeof selected === 'object' ? selected.written : null
+  const correctPick = answered && resultOf(selected) === 'correct'
   const unknownPick = selected === UNKNOWN_CHOICE_ID
 
   return (
@@ -194,7 +204,7 @@ function SubjectQuizScreen({ subject }) {
       <QuestionSessionControls
         index={index}
         total={deck.length}
-        onPrevious={() => setIndex((current) => Math.max(0, current - 1))}
+        onPrevious={() => { setTyped(''); setIndex((current) => Math.max(0, current - 1)) }}
         onNext={next}
         nextDisabled={!answered}
         showAutoAdvance
@@ -243,11 +253,59 @@ function SubjectQuizScreen({ subject }) {
             {book && <Chip color={book.color}>{`${book.emoji} ${book.label}`}</Chip>}
             {unit && <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-extrabold text-slate-500"><SubjectText>{unit.title}</SubjectText></span>}
           </div>
-          <p className="mt-4 text-[11px] font-extrabold text-emerald-700">この説明にあてはまる語句は？</p>
+          {canWrite && (
+            <div className="mt-3 grid grid-cols-2 gap-1 rounded-xl bg-paper p-1" role="group" aria-label="答え方" data-subject-quiz-answer-mode>
+              {[['choice', '選んで答える'], ['write', '書いて答える']].map(([mode, label]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-pressed={answerMode === mode}
+                  disabled={answered}
+                  onClick={() => setAnswerMode(mode)}
+                  className={cx('min-h-9 rounded-lg text-xs font-extrabold', answerMode === mode ? 'bg-white text-emerald-800 shadow-sm' : 'text-ink/50')}
+                  data-subject-quiz-mode={mode}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+          <p className="mt-4 text-[11px] font-extrabold text-emerald-700">{writing ? 'この説明にあてはまる語句を書こう' : 'この説明にあてはまる語句は？'}</p>
           <p className="mt-1 text-base font-extrabold leading-relaxed text-ink"><SubjectText>{question.text}</SubjectText></p>
         </section>
 
-        <div className="mt-4 space-y-2.5">
+        {writing && (
+          <form
+            className="mt-4 space-y-2"
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (typed.trim() && !answered) choose({ written: typed.trim() })
+            }}
+            data-subject-quiz-write
+          >
+            <input
+              type="text"
+              value={answered && writtenPick !== null ? writtenPick : typed}
+              readOnly={answered}
+              onChange={(event) => setTyped(event.target.value)}
+              placeholder="語句を書く（漢字で）"
+              autoComplete="off"
+              className={cx(
+                'block w-full rounded-2xl border-2 px-4 py-3 text-base font-extrabold text-ink outline-none',
+                answered ? (correctPick ? 'border-emerald-400 bg-correct-soft' : 'border-rose-300 bg-wrong-soft') : 'border-emerald-300 bg-white focus:border-emerald-500',
+              )}
+              data-subject-quiz-write-input
+            />
+            {!answered && (
+              <div className="grid grid-cols-[auto_1fr] gap-2">
+                <Button type="button" variant="secondary" onClick={() => choose(UNKNOWN_CHOICE_ID)} data-subject-quiz-write-unknown>わからない</Button>
+                <Button type="submit" disabled={!typed.trim()} data-subject-quiz-write-check>答え合わせ</Button>
+              </div>
+            )}
+          </form>
+        )}
+
+        <div className={cx('mt-4 space-y-2.5', writing && 'hidden')}>
           {reselectable && <ReselectNote />}
           {choices.map((choice, choiceIndex) => {
             const correct = choice === question.answer
@@ -301,7 +359,13 @@ function SubjectQuizScreen({ subject }) {
               <p className="text-[10px] font-extrabold text-emerald-600">正解</p>
               <p className="mt-0.5 text-sm font-extrabold leading-relaxed text-emerald-900"><SubjectText>{question.answer}</SubjectText></p>
             </div>
+            {writtenPick !== null && !correctPick && (
+              <p className="mt-2 text-xs font-bold leading-relaxed text-ink/60" data-subject-quiz-write-yours>
+                {`あなたの答え：${writtenPick}。字のまちがいがないか、正解と1字ずつくらべよう。`}
+              </p>
+            )}
             {/* 出した選択肢それぞれが、どの説明の語句かを並べる。 */}
+            {!writing && (
             <ChoiceExplanations
               title="選択肢解説（3択すべて）"
               name={`${subject}-terms`}
@@ -315,6 +379,10 @@ function SubjectQuizScreen({ subject }) {
                 chosen: selected === choice,
               }))}
             />
+            )}
+            {writing && (
+              <p className="mt-3 text-sm font-bold leading-relaxed text-ink/70" data-subject-quiz-write-meaning><SubjectText>{question.text}</SubjectText></p>
+            )}
           </section>
         )}
       </div>

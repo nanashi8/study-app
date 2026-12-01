@@ -159,7 +159,7 @@ test('全単元に、基礎・標準・入試の演習がそれぞれ決まっ�
 })
 
 // ── all-choices-explained ──
-test('演習の全問に解説があり、選ぶ問題は4択すべてに説明、数を入れる問題は解き方、並べる問題は順の理由がある', () => {
+test('演習の全問に解説があり、選ぶ問題は4択すべてに説明、数を入れる問題は解き方、並べる問題は順の理由、文で書く問題は模範解答と採点の観点がある', () => {
   const failures = []
   for (const question of ALL_SUBJECT_QUESTIONS) {
     const at = question.id
@@ -184,6 +184,11 @@ test('演習の全問に解説があり、選ぶ問題は4択すべてに説明�
       if (question.items.length < 3) failures.push(`${at}: 並べるものが ${question.items.length}`)
       if (new Set(question.items).size !== question.items.length) failures.push(`${at}: 並べるものが重複`)
       for (const item of question.items) if (!question.notes[item]?.trim()) failures.push(`${at}: 「${item}」の理由がない`)
+    } else if (question.kind === 'written') {
+      // 文で書く問題（requests/2026-12-01-junior-social-80.json）：模範解答と、自分で採点するための観点がある。
+      if (!question.model?.trim()) failures.push(`${at}: 模範解答がない`)
+      if (!question.rubric.length) failures.push(`${at}: 採点の観点がない`)
+      for (const [point, note] of question.rubric) if (!point?.trim() || !note?.trim()) failures.push(`${at}: 観点か観点の説明がない`)
     } else failures.push(`${at}: 問題の形 ${question.kind}`)
   }
   assert.deepEqual(failures, [])
