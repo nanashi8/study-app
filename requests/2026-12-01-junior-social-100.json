@@ -49,10 +49,10 @@
     },
     {
       "id": "deployed",
-      "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
+      "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する。結果：手元で npm run audit:all-content が通り（テスト・教材の検査・台帳の書き直し）、da8c5ea6 と f3f30c81 をコミット。クリーンな clone で監査台帳を確かめてから全教材監査を流し、2回目で通った（1回目は監査台帳のテストの固定値が古く、手元ではテストのあとに台帳を書き直すため通っていた。直して f3f30c81）。clone で監査のあとに未コミットの変更は出なかった。main へ push し、Deploy to GitHub Pages の run 46598775663 が success。公開版の main-BuuxBooq.js に資料の問題と「株価」「需要量」の書く問題が入っていることを確かめた。検証用の clone は消した",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/junior-social-material-questions.test.mjs tests/junior-social-material-written.test.mjs",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }
