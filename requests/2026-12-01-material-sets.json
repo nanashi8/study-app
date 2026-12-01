@@ -8,7 +8,7 @@
   "sessions": [
     "14ed8f4c-79f9-4905-9ea6-373fe93e733a"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "every-material-multiple",
@@ -31,7 +31,8 @@
       "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/junior-social-material-sets.test.mjs tests/junior-social-material-sets-screen.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "result": "手元で npm run audit:all-content が通り（監査台帳のテストの固定値も567問の分だけ直した）、c929e463 をコミット。クリーンな clone で監査台帳を確かめてから全教材監査を流して通り、監査のあとに未コミットの変更は出なかった。main へ push し、Deploy to GitHub Pages の run 46622396147 が success。公開版の SubjectUnit・SubjectPractice の画面のファイルに「資料で学ぶ」「資料　設問」と資料の目印が、本体に資料のまとまり（geo-08-m01 など）・緯線の文字を右に置く設定・ASEANの直した解説が入っていることを確かめた。検証用の clone は消した"
     }
   ]
 }
