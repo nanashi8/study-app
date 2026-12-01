@@ -26,6 +26,7 @@ import { GEOGRAPHY_EXTRA_TERMS } from './geographyTerms.js'
 import { HISTORY_EXTRA_TERMS } from './historyTerms.js'
 import { CIVICS_EXTRA_TERMS } from './civicsTerms.js'
 import { SUBJECTS, SUBJECT_IDS, PRACTICE_LEVEL_IDS } from './meta.js'
+import { TERM_KINDS } from './termKinds.js'
 import { orderForStudy, pickInStudyOrder, rankQuestionsForStudy } from '../../lib/studyOrder.js'
 import { mixItemsForStudy, mixRankedForStudy, questionMixStockOf } from '../../lib/studyMix.js'
 
@@ -244,14 +245,19 @@ export function seededShuffle(list, seed) {
     .map(({ item }) => item)
 }
 
-// 誤答の語句は、同じ単元 → 同じ冊の順に、問題ごとに決まった種で選ぶ（同じ語句はいつも同じ選択肢）。
+// 誤答の語句は、正解と同じ種類の語句（人物なら人物。termKinds.js）から、同じ単元 → 同じ冊 → 同じ教科の順に、
+// 問題ごとに決まった種で選ぶ（同じ語句はいつも同じ選択肢。requests/2026-12-01-term-quiz-same-kind.json）。
+export const termKind = (term) => TERM_KINDS[term?.id] ?? null
+
 function distractorTerms(term, count = 3) {
+  const kind = termKind(term)
+  const sameKind = (other) => other.id !== term.id && other.term !== term.term && termKind(other) === kind
   const unit = getSubjectUnit(term.unitId)
-  const sameUnit = (unit?.terms ?? []).filter((other) => other.id !== term.id && other.term !== term.term)
-  const sameBook = subjectTerms(term.subject, term.book)
-    .filter((other) => other.unitId !== term.unitId && other.term !== term.term)
+  const sameUnit = (unit?.terms ?? []).filter(sameKind)
+  const sameBook = subjectTerms(term.subject, term.book).filter((other) => other.unitId !== term.unitId && sameKind(other))
+  const sameSubject = subjectTerms(term.subject).filter((other) => other.book !== term.book && sameKind(other))
   const picked = []
-  for (const pool of [sameUnit, sameBook]) {
+  for (const pool of [sameUnit, sameBook, sameSubject]) {
     for (const other of seededShuffle(pool, term.id)) {
       if (picked.length >= count) break
       if (!picked.some((entry) => entry.term === other.term)) picked.push(other)
@@ -260,7 +266,6 @@ function distractorTerms(term, count = 3) {
   return picked
 }
 
-/** 語句1つから、語句テストの問題を作る（教材は4択。出題は3択＋わからない）。 */
 export function termQuestion(term) {
   if (!term) return null
   const options = [term, ...distractorTerms(term)]

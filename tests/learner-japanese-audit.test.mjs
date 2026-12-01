@@ -270,7 +270,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-01、資料を読む問題のデータ3ファイル（src/data/subjects の geographyMaterial.js・historyMaterial.js・civicsMaterial.js）と
   // 史料と地形図の図の部品（src/components/SubjectSourceFigures.jsx）で 948 から 952 ファイルになった（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、単元ごとの足した設問の数（src/data/subjects/materialAdded.js）で 953 ファイルになった（requests/2026-12-01-material-sets.json）。
-  assert.equal(result.sourceFiles, 953)
+  // 2026-12-01、語句の種類の台帳（src/data/subjects/termKinds.js）で 954 ファイルになった（requests/2026-12-01-term-quiz-same-kind.json）。
+  assert.equal(result.sourceFiles, 954)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -303,7 +304,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 語句2語を足し、328014 から 353757 になった（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、資料ごとに設問を2つ以上にするため選ぶ設問567問（問題文・読み取り方・選択肢の説明・解説）と、図をまとめた資料・
   // 「資料で学ぶ」の画面の文言で 353757 から 364642 になった（requests/2026-12-01-material-sets.json）。
-  assert.equal(result.sourceJapaneseEntries, 364642)
+  // 2026-12-01、語句の種類の名前（TERM_KIND_LABELS）とその説明で 364642 から 364680 になった（requests/2026-12-01-term-quiz-same-kind.json）。
+  assert.equal(result.sourceJapaneseEntries, 364680)
   assert.equal(result.issues.length, 0)
 })
 

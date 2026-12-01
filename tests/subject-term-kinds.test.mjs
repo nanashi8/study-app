@@ -1,0 +1,51 @@
+// 社会・理科の語句テストで、誤りの選択肢を正解と同じ種類の語句から選ぶ（依頼台帳 requests/2026-12-01-term-quiz-same-kind.json の
+// term-kinds-all・same-kind-choices）。
+// 母集団：社会・理科の語句すべて（5,392語：社会4,890語・理科502語）と、その語句テスト5,392問。
+// 2026-12-01 まで、誤りの選択肢は同じ単元の語句から種類を見ずに選んでいて、人物の語句に「識字率」「勘合」のような
+// 人物でない語句がまじっていた（人物の語句279語のうち277語）。
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { ALL_SUBJECT_TERMS, termKind, termQuestion } from '../src/data/subjects/index.js'
+import { TERM_KIND_LABELS } from '../src/data/subjects/termKinds.js'
+import { termKindsProblems } from '../scripts/checks/subject-term-kinds.mjs'
+
+test('社会・理科の語句5,392語すべてに、読んで決めた種類があり、記録と一致する', () => {
+  assert.equal(ALL_SUBJECT_TERMS.length, 5392)
+  assert.equal(ALL_SUBJECT_TERMS.filter((term) => term.subject === 'social').length, 4890)
+  assert.equal(ALL_SUBJECT_TERMS.filter((term) => term.subject === 'science').length, 502)
+  assert.deepEqual(termKindsProblems(), [])
+  for (const term of ALL_SUBJECT_TERMS) assert.ok(TERM_KIND_LABELS[termKind(term)], `${term.id}: 種類`)
+})
+
+test('語句テスト5,392問すべてで、誤りの選択肢3つは正解と同じ教科・同じ種類の語句で、選択肢すべてに説明がある', () => {
+  const byTerm = new Map()
+  for (const term of ALL_SUBJECT_TERMS) {
+    const key = `${term.subject}:${term.term}`
+    if (!byTerm.has(key)) byTerm.set(key, [])
+    byTerm.get(key).push(term)
+  }
+  const problems = []
+  for (const term of ALL_SUBJECT_TERMS) {
+    const question = termQuestion(term)
+    const kind = termKind(term)
+    if (question.choices.length !== 4 || new Set(question.choices).size !== 4) problems.push(`${term.id}（${term.term}）: 選択肢が4つでない`)
+    for (const choice of question.choices.filter((choice) => choice !== term.term)) {
+      const sameKind = (byTerm.get(`${term.subject}:${choice}`) ?? []).some((other) => termKind(other) === kind)
+      if (!sameKind) problems.push(`${term.id}（${term.term}・${TERM_KIND_LABELS[kind]}）: 「${choice}」は種類がちがう`)
+    }
+    for (const choice of question.choices) if (!(question.notes[choice]?.length > 0)) problems.push(`${term.id}: 「${choice}」の説明がない`)
+  }
+  assert.deepEqual(problems.slice(0, 20), [])
+})
+
+test('人物の語句には人物だけが選択肢に出る（報告のあった例）', () => {
+  const choicesOf = (name) => {
+    const term = ALL_SUBJECT_TERMS.find((item) => item.term === name)
+    return termQuestion(term).choices.filter((choice) => choice !== name)
+  }
+  const people = new Set(ALL_SUBJECT_TERMS.filter((term) => termKind(term) === 'person').map((term) => term.term))
+  for (const name of ['マンデラ', '足利義満', 'ザビエル', '田中角栄', '孔子', '始皇帝', 'ムッソリーニ', '野口英世']) {
+    assert.equal(termKind(ALL_SUBJECT_TERMS.find((item) => item.term === name)), 'person', `${name} は人物`)
+    for (const choice of choicesOf(name)) assert.ok(people.has(choice), `${name} の選択肢「${choice}」は人物`)
+  }
+})

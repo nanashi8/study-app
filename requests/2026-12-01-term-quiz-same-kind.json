@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-01-term-quiz-same-kind",
+  "title": "社会・理科の語句テストで、誤りの選択肢を正解と同じ種類の語句（人物なら人物）から選ぶ",
+  "asked": [
+    "人物の問題でそもそも選択肢が人物でない等のミスが多くないか？",
+    "（調べた結果：語句テストの誤りの選択肢は、同じ単元の語句から種類を見ずに選んでいた。人物の語句279語のうち277語に人物でない選択肢がまじる。作った選ぶ問題199問は選択肢がそろっていた。直すなら全語句に種類を1語ずつ決めて台帳にし、同じ種類から選ぶ、と提案）→「直しなさい。」"
+  ],
+  "sessions": [
+    "14ed8f4c-79f9-4905-9ea6-373fe93e733a"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "term-kinds-all",
+      "text": "社会・理科の語句すべてに、語句の種類（人物・時代・できごと・制度・地名など）を1語ずつ読んで決めた台帳を持つ。台帳は語句と説明の指紋を持ち、語句を足したり変えたりしたら種類を決め直すまで止まる",
+      "population": "社会・理科の語句すべて（5,392語：社会4,890語・理科502語。中学・高校の全冊）",
+      "check": "node --test tests/subject-term-kinds.test.mjs",
+      "status": "done",
+      "result": "社会4,890語・理科502語の計5,392語すべてに種類を決めた（src/data/subjects/termKinds.js）。語句の終わりと説明の最初の一文の終わりから候補を出し、全241単元を単元ごとに1語ずつ読んで2,077語の候補を直した（例：執権・太政大臣・征夷大将軍・老中は人物でなく役職、宣教師は人々、ロシア皇帝は役職、租・調・庸は税）。種類は社会27・理科14（人物333語、法・条約・宣言、制度・政策、できごと、地名、地形、器官・細胞、物質など）。記録 docs/audits/subject-term-kinds.json は語句・説明・種類の指紋を持ち、変わると scripts/checks/subject-term-kinds.mjs が止める（tests/subject-term-kinds.test.mjs）"
+    },
+    {
+      "id": "same-kind-choices",
+      "text": "語句テストの誤りの選択肢3つは、どれも正解と同じ種類の語句から選ぶ（同じ単元→同じ冊→同じ教科の順）。種類のちがう語句が選択肢にまじる語句テストは0問",
+      "population": "社会・理科の語句テストすべて（5,392問）",
+      "check": "node --test tests/subject-term-kinds.test.mjs",
+      "status": "done",
+      "result": "語句テストの誤りの選択肢を、同じ種類の語句から同じ単元→同じ冊→同じ教科の順に選ぶようにした（src/data/subjects/index.js の distractorTerms）。5,392問すべてで選択肢が4つそろい、誤りの選択肢はどれも同じ教科・同じ種類、選択肢すべてに説明がある（種類のちがう選択肢 0問）。例：マンデラ→ワシントン／ゴルバチョフ／曲亭馬琴、租→兵役／庸／雑徭、網膜→感覚器官／関節／せきずい（tests/subject-term-kinds.test.mjs）"
+    },
+    {
+      "id": "quiz-screen",
+      "text": "語句テストの画面で、人物の語句には人物だけの選択肢が出て、選択肢すべての説明が出る",
+      "population": "社会・理科の語句テストの画面",
+      "check": "node --test tests/subject-term-kinds-screen.test.mjs",
+      "status": "done",
+      "result": "375pxの画面で、人物の語句5つ（マンデラ・足利義満・ザビエル・田中角栄・孔子）と、税・条約・地形・理科の器官と現象の語句5つの語句テストを開き、答え合わせに出る選択肢の説明3行がどれも正解と同じ種類の語句で、正解の説明もあり、横にはみ出さないことを確かめた（tests/subject-term-kinds-screen.test.mjs）。画面には3択＋わからないが出る"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/subject-term-kinds.test.mjs tests/subject-term-kinds-screen.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
