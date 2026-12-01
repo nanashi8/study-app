@@ -25,6 +25,8 @@
 //   単元には、高校の4冊（地理総合・歴史総合・地理探究・日本史探究）だけ exam（共通テストでの出方、1〜2文）を足す。冊には examTrend（出題傾向）を持たせる。
 //   level は 'basic'（基礎）・'standard'（標準）・'exam'（入試）。
 
+import { MATERIAL_ADDED_PER_UNIT } from './materialAdded.js'
+
 export const SUBJECT_IDS = Object.freeze(['social', 'science'])
 
 const book = (id, label, short, emoji, color, description, examTrend = null) => Object.freeze({ id, label, short, emoji, color, description, examTrend })
@@ -148,8 +150,8 @@ export const WRITTEN_QUESTIONS_PER_UNIT = Object.freeze({ geography: 10, history
 export const MATERIAL_QUESTIONS_PER_UNIT = Object.freeze({ geography: 17, history: 17, civics: 17 })
 export const MATERIAL_WRITTEN_QUESTIONS_PER_UNIT = Object.freeze({ geography: 10, history: 10, civics: 10 })
 
-/** 冊の1単元あたりの問題の数（段階ごと）。 */
-export const questionsPerLevel = (bookId) => (HIGH_SCHOOL_BOOK_IDS.includes(bookId)
+/** 冊の1単元あたりの問題の数（段階ごと）。中学の社会は、単元ごとに資料のまとまりのために足した設問の数（materialAdded.js）も入試の段に入る。 */
+export const questionsPerLevel = (bookId, unitId = null) => (HIGH_SCHOOL_BOOK_IDS.includes(bookId)
   ? HIGH_SCHOOL_QUESTIONS_PER_LEVEL
   : Object.freeze({ ...QUESTIONS_PER_LEVEL, exam: QUESTIONS_PER_LEVEL.exam + (EXAM_BASED_QUESTIONS_PER_UNIT[bookId] ?? 0) + (WRITTEN_QUESTIONS_PER_UNIT[bookId] ?? 0)
-    + (MATERIAL_QUESTIONS_PER_UNIT[bookId] ?? 0) + (MATERIAL_WRITTEN_QUESTIONS_PER_UNIT[bookId] ?? 0) }))
+    + (MATERIAL_QUESTIONS_PER_UNIT[bookId] ?? 0) + (MATERIAL_WRITTEN_QUESTIONS_PER_UNIT[bookId] ?? 0) + (MATERIAL_ADDED_PER_UNIT[unitId] ?? 0) }))

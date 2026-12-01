@@ -24,10 +24,10 @@ import { surveyContentOverlaps } from '../scripts/checks/content-overlap-survey.
 
 const result = surveyContentOverlaps()
 
-test('段の作り：17教材29,257件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
+test('段の作り：17教材29,824件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
   assert.deepEqual(result.problems, [])
   assert.equal(result.structure.length, 17)
-  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2)
+  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567)
   for (const content of result.structure) {
     assert.deepEqual(content.duplicateIds, [], `${content.label}: id の重なり`)
     for (const axis of content.axes) assert.deepEqual(axis.bad, [], `${content.label}: ${axis.name}`)

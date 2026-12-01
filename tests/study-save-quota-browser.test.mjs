@@ -3,7 +3,7 @@
 //   英単語を1回のカード数を100で10問中10問未習からの出題で英検準1級を暗記していたところ、途中から自動で次の単語に
 //   進まなくなる不具合が発生したので、原因を究明して、同様の不具合が発生しないようにしなさい。
 //
-// ・capacity-all-content：全教材30,650項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ。
+// ・capacity-all-content：全教材31,217項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ。
 // ・migrate-local-storage：前の版が localStorage に残した記録を、読み直したときにそのまま引き継ぐ（前の版の読み戻しと全欄が一致）。
 // ・user-scenario：localStorage がいっぱいの端末で、準1級・100枚・未修だけの暗記を100枚とも進め、記録が読み直しても残る。
 // ・save-failure-notice：保存できない端末（IndexedDB なし・localStorage いっぱい）で知らせが出て、カードは進み、空いたら消える。
@@ -125,14 +125,15 @@ const FILL_LOCAL_STORAGE = () => {
   return used
 }
 
-test('全教材30,650項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
+test('全教材31,217項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
   const { state, itemCount, counts } = buildFullLearningState()
   assert.equal(LEARNING_CONTENTS.length, 25)
   // 2026-11-04、地理総合・歴史総合の語句と問題を足し、地理探究・日本史探究を加えて 21,632 から 24,195 項目になった。
   // 2026-11-28、中学の入試の段の問題1998問を足して 24,249 から 26,247 項目になった（requests/2026-11-28-junior-exam-questions.json）。
   // 2026-12-01、中学の社会の文で書く問題580問と語句2,255を足して 29,082 項目になった（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足して 30,650 項目になった（requests/2026-12-01-junior-social-100.json）。
-  assert.equal(itemCount, 24249 + 1998 + 580 + 2255 + 986 + 580 + 2)
+  // 2026-12-01、資料ごとに設問を2つ以上にするため選ぶ設問567問を足して 31,217 項目になった（requests/2026-12-01-material-sets.json）。
+  assert.equal(itemCount, 24249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567)
   const text = JSON.stringify({ state, version: 11 })
 
   const { context, page, errors } = await openPhone()

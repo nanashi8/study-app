@@ -18,7 +18,8 @@ import {
 //            世界地図は西経25.5度（大西洋）で切れているので、その線をまたぐ範囲は切り出せない（テストが止める）。
 //   marks  … 国・県に付ける記号。{ USA: 'A' } / { 'JP-13': 'A' }
 //   fills  … 国・県の色。{ USA: '#fde68a' }
-//   grid   … 緯線・経線を引く間隔（度）。例 30。gridLabels: false で目盛りの文字を出さない。gridLabelEvery: 2 で経線の文字を1本おきに
+//   grid   … 緯線・経線を引く間隔（度）。例 30。gridLabels: false で目盛りの文字を出さない。gridLabelEvery: 2 で経線の文字を1本おきに。
+//            gridLabelSide: 'right' で緯線の文字を右のふちに置く（左のふちの文字が国の記号の下にかくれるとき）
 //   parallels / meridians … 1本ずつ引く緯線・経線。[{ lat: 22, text: '北緯22度', side?: 'right' }] / [{ lon: 25, text: '東経25度' }]
 //   lines  … 特別な緯線・経線（世界地図）。['equator', 'tropicN', 'tropicS', 'primeMeridian', 'meridian180', 'meridian135']
 //   points … 緯度・経度で置く点。[{ lon, lat, label?: 'A', text?: '東京', side?: 'left' | 'right', color?, shape?: 'circle' | 'square' | 'triangle' | 'diamond' }]
@@ -246,7 +247,7 @@ function worldBox(view) {
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }
 }
 
-function WorldGrid({ step, box, u, showLabels = true, labelEvery = 1, skipLat = [], skipLon = [] }) {
+function WorldGrid({ step, box, u, showLabels = true, labelEvery = 1, skipLat = [], skipLon = [], labelSide = 'left' }) {
   const lines = []
   for (let lat = -90 + step; lat < 90; lat += step) {
     if (lat > 84 || lat < -57) continue
@@ -255,7 +256,7 @@ function WorldGrid({ step, box, u, showLabels = true, labelEvery = 1, skipLat = 
     lines.push(
       <g key={`lat-${lat}`}>
         <line x1={box.x} x2={box.x + box.w} y1={y} y2={y} stroke={lat === 0 ? '#475569' : '#94a3b8'} strokeWidth={(lat === 0 ? 1.2 : 0.8) * u} strokeDasharray={lat === 0 ? undefined : `${3 * u} ${2 * u}`} />
-        {showLabels && !skipLat.includes(lat) && <Halo x={box.x + 3 * u} y={y - 2.5 * u} u={u} size={9} color="#334155">{latitudeText(lat)}</Halo>}
+        {showLabels && !skipLat.includes(lat) && <Halo x={labelSide === 'right' ? box.x + box.w - 3 * u : box.x + 3 * u} y={y - 2.5 * u} u={u} size={9} color="#334155" anchor={labelSide === 'right' ? 'end' : undefined}>{latitudeText(lat)}</Halo>}
       </g>,
     )
   }
@@ -305,6 +306,7 @@ export function WorldMapFigure({ figure }) {
               u={u}
               showLabels={figure.gridLabels !== false}
               labelEvery={figure.gridLabelEvery ?? 1}
+              labelSide={figure.gridLabelSide ?? 'left'}
               skipLat={(figure.lines ?? []).includes('equator') ? [0] : []}
               skipLon={(figure.lines ?? []).includes('primeMeridian') ? [0] : []}
             />

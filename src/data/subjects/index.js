@@ -120,6 +120,8 @@ function finalizeQuestion(unit, question, index) {
     explanation: question.explanation ?? '',
     // 図を使う問題の「図の読み取り方」（図のどこを見て、どう判断するか）。答えたあとの解説に出す。
     read: Object.freeze([...(question.read ?? [])]),
+    // 資料つきの問題の資料のまとまり（同じ資料に置いた設問は同じ値。requests/2026-12-01-material-sets.json）。
+    ...(question.set ? { set: question.set } : {}),
   }
   if (kind === 'choice') {
     const choices = question.choices.map(([text]) => text)
@@ -196,6 +198,26 @@ export const getSubjectTerm = (id) => TERM_BY_ID.get(id) ?? null
 export const getSubjectQuestion = (id) => QUESTION_BY_ID.get(id) ?? null
 
 /** 単元の見出し（教科書の編・章と単元名）。 */
+// 単元の資料つきの問題を、資料ごとのまとまりにする。1つの資料に複数の設問・問題箇所を置き、続けて解く
+// （requests/2026-12-01-material-sets.json）。figure は最初の設問の資料（ほかの設問も題を除いて同じ図）。
+const MATERIAL_SETS_BY_UNIT = new Map()
+export function materialSets(unitId) {
+  if (MATERIAL_SETS_BY_UNIT.has(unitId)) return MATERIAL_SETS_BY_UNIT.get(unitId)
+  const sets = []
+  for (const question of getSubjectUnit(unitId)?.questions ?? []) {
+    if (!question.set) continue
+    let set = sets.find((item) => item.id === question.set)
+    if (!set) {
+      set = { id: question.set, unitId, figure: question.figure, questionIds: [] }
+      sets.push(set)
+    }
+    set.questionIds.push(question.id)
+  }
+  const frozen = Object.freeze(sets.map((set) => Object.freeze({ ...set, questionIds: Object.freeze(set.questionIds) })))
+  MATERIAL_SETS_BY_UNIT.set(unitId, frozen)
+  return frozen
+}
+
 export const unitHeading = (unit) => [unit.chapter, unit.title].filter(Boolean).join(' ')
 
 /** 単元の問題（段階を指定すればその段階だけ）。 */

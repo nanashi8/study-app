@@ -8,7 +8,7 @@ import { ALL_SUBJECT_UNITS, MATERIAL_QUESTIONS_PER_UNIT, materialSourceQuestions
 
 const SOCIAL = ['geography', 'history', 'civics']
 const junior = ALL_SUBJECT_UNITS.filter((unit) => SOCIAL.includes(unit.book))
-const figureQuestions = (unit) => materialSourceQuestions(unit.id).filter((question) => question.kind !== 'written')
+const figureQuestions = (unit) => materialSourceQuestions(unit.id).filter((question) => question.kind !== 'written' && !question.added)
 const flat = (figure) => (figure ? [figure, ...(figure.type === 'set' ? figure.items.flatMap(flat) : [])] : [])
 
 test('中学の社会の全58単元（地理19・歴史21・公民18）に、資料を読んで答える問題が17問ずつ、計986問ある', () => {

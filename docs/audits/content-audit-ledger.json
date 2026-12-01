@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-01T07:27:08.112Z",
+  "auditedAt": "2026-12-01T09:58:51.440Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 25,
-    "learningItemCount": 30650,
-    "quizItemCount": 30869,
-    "storedAndGeneratedQuestionPathCount": 16035,
-    "storedAndGeneratedChoicePathCount": 62821,
-    "overallContentSha256": "83f653585805aaf3aef2a7bcc22801ad5950865562db319ccec0c7ccec9194f5"
+    "learningItemCount": 31217,
+    "quizItemCount": 31436,
+    "storedAndGeneratedQuestionPathCount": 16602,
+    "storedAndGeneratedChoicePathCount": 65089,
+    "overallContentSha256": "df224664de95d1578331a2e41bb90d596bd12c2152ec04ca0dfab5ad29d56577"
   },
   "completionCriteria": [
     "全25教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -120,7 +120,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "603eb2eb138f1b3e61e50bda70e017704da179ffcd7759c1d15241b007bd2367",
+    "sha256": "c76d35d42c5d700ce3d239113b12ecf4c9ae82a47147ef0fa1f0884299e4453d",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -304,6 +304,8 @@
       "tests/junior-social-heldout2-baseline.test.mjs",
       "tests/junior-social-heldout2.test.mjs",
       "tests/junior-social-material-questions.test.mjs",
+      "tests/junior-social-material-sets-screen.test.mjs",
+      "tests/junior-social-material-sets.test.mjs",
       "tests/junior-social-material-written.test.mjs",
       "tests/junior-social-science-answers.test.mjs",
       "tests/junior-social-science-figure-enrich.test.mjs",
@@ -989,11 +991,11 @@
       "label": "社会の演習",
       "learningUnit": "問",
       "quizUnit": "問",
-      "learningItemCount": 5322,
-      "quizItemCount": 5322,
-      "learningIdOrderSha256": "eb8e82c6109c9fd672b5d7b441af92791bf386ce7a9313a836bff491a0ab7d09",
-      "quizIdOrderSha256": "eb8e82c6109c9fd672b5d7b441af92791bf386ce7a9313a836bff491a0ab7d09",
-      "contentSha256": "5ba4b957df1b88095e7a0eef1261ef01de6620e1850f0903e6b4d11ec40f7c0f",
+      "learningItemCount": 5889,
+      "quizItemCount": 5889,
+      "learningIdOrderSha256": "5aeb21deba269a8bf3a23e2d0292d87c00d39cb384fd3045a913779674a05627",
+      "quizIdOrderSha256": "5aeb21deba269a8bf3a23e2d0292d87c00d39cb384fd3045a913779674a05627",
+      "contentSha256": "b7a68f0f1f12cc92e54fdff31341e804d6a41f603660923364a4b2d0607f289a",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1201,11 +1203,11 @@
     {
       "id": "subject-practice-choices",
       "label": "社会・理科の演習（選ぶ問題）",
-      "questionCount": 4896,
-      "choiceCount": 19584,
-      "generalRationaleCount": 4896,
-      "choiceSpecificRationaleCount": 19584,
-      "questionSetSha256": "624e3a4fb9dfe3ade4885af854088364b74fcf1a7a77199369c186453526dbe5",
+      "questionCount": 5463,
+      "choiceCount": 21852,
+      "generalRationaleCount": 5463,
+      "choiceSpecificRationaleCount": 21852,
+      "questionSetSha256": "0f75fb7fe1c5af084eac012d955fbc10bae918712d73dd638e1cca7db9ed6072",
       "result": "pass",
       "failureCount": 0,
       "failures": []

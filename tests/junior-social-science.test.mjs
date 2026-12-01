@@ -149,12 +149,12 @@ test('全単元に、基礎・標準・入試の演習がそれぞれ決まっ�
   for (const unit of ALL_SUBJECT_UNITS) {
     for (const level of PRACTICE_LEVEL_IDS) {
       const count = unit.questions.filter((question) => question.level === level).length
-      if (count !== questionsPerLevel(unit.book)[level]) failures.push(`${unit.id}: ${level} が ${count}問`)
+      if (count !== questionsPerLevel(unit.book, unit.id)[level]) failures.push(`${unit.id}: ${level} が ${count}問`)
     }
     if (unit.questions.some((question) => !PRACTICE_LEVEL_IDS.includes(question.level))) failures.push(`${unit.id}: 段階の値が不正`)
   }
   assert.deepEqual(failures, [])
-  const perUnit = (unit) => Object.values(questionsPerLevel(unit.book)).reduce((sum, count) => sum + count, 0)
+  const perUnit = (unit) => Object.values(questionsPerLevel(unit.book, unit.id)).reduce((sum, count) => sum + count, 0)
   assert.equal(ALL_SUBJECT_QUESTIONS.length, ALL_SUBJECT_UNITS.reduce((sum, unit) => sum + perUnit(unit), 0))
 })
 

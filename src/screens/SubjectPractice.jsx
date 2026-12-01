@@ -250,6 +250,8 @@ function SubjectPracticeScreen({ subject }) {
   const carried = useCarriedAnswers()
 
   const question = deck[index] ?? null
+  // 資料のまとまりの設問は、題を除いて同じ図を使う。最初の設問の図を資料として上に出す。
+  const materialFigure = params.materialSet ? deck[0]?.figure ?? null : null
   const unit = question ? getSubjectUnit(question.unitId) : null
   const book = unit ? bookMeta(subject, unit.book) : null
 
@@ -420,6 +422,15 @@ function SubjectPracticeScreen({ subject }) {
       />
 
       <div className="flex-1 overflow-y-auto px-4 pb-4" data-return-scroll="subject-practice">
+        {/* 資料のまとまりで解くとき：資料は設問の上に1回だけ出し、設問を続けて解く（requests/2026-12-01-material-sets.json）。 */}
+        {materialFigure && (
+          <section className="mt-3 rounded-[1.75rem] bg-white p-4 shadow-card" data-subject-material-figure={params.materialSet}>
+            <p className="text-[11px] font-extrabold text-ink/45" data-subject-material-progress>{`資料　設問 ${index + 1}／${deck.length}`}</p>
+            <div className="mt-2 rounded-2xl bg-paper p-2">
+              <SubjectFigure figure={materialFigure} />
+            </div>
+          </section>
+        )}
         <section className="mt-3 rounded-[1.75rem] bg-white p-5 shadow-card" data-subject-practice-question={question.id}>
           <div className="flex flex-wrap items-center gap-2">
             <Chip color={level.color}>{level.label}</Chip>
@@ -436,7 +447,7 @@ function SubjectPracticeScreen({ subject }) {
             </p>
           )}
           <p className="mt-3 text-[15px] font-bold leading-relaxed text-ink"><SubjectText>{question.text}</SubjectText></p>
-          {question.figure && (
+          {question.figure && !materialFigure && (
             <div className="mt-3 rounded-2xl bg-paper p-2">
               <SubjectFigure figure={question.figure} />
             </div>

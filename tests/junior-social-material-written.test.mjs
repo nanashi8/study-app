@@ -6,7 +6,7 @@ import { ALL_SUBJECT_UNITS, MATERIAL_WRITTEN_QUESTIONS_PER_UNIT, materialSourceQ
 
 const SOCIAL = ['geography', 'history', 'civics']
 const junior = ALL_SUBJECT_UNITS.filter((unit) => SOCIAL.includes(unit.book))
-const writtenQuestions = (unit) => materialSourceQuestions(unit.id).filter((question) => question.kind === 'written')
+const writtenQuestions = (unit) => materialSourceQuestions(unit.id).filter((question) => question.kind === 'written' && !question.added)
 
 test('中学の社会の全58単元に、資料を読んで文で書く問題が10問ずつ、計580問ある', () => {
   assert.equal(junior.length, 58)

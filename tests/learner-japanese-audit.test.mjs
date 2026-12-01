@@ -227,7 +227,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 短い条件（narrowedScope）にして 18987 から 18983 になった（requests/2026-11-27-catalog-top-compact.json）。
   // 演習の「文で書く」形と語句テストの「書いて答える」の文言を足して 19010 になった（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、史料と地形図の図の部品の文言（地図記号の名前など）で 19012 になった（requests/2026-12-01-junior-social-100.json）。
-  assert.equal(result.learnerJapaneseEntries, 19012)
+  // 2026-12-01、単元のページの「資料で学ぶ」の一覧と、演習の「資料　設問 k／n」の文言で 19042 になった（requests/2026-12-01-material-sets.json）。
+  assert.equal(result.learnerJapaneseEntries, 19042)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -244,7 +245,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ依頼で、重複なしが 14070 から 14067 になった（requests/2026-11-27-catalog-top-compact.json）。
   // 2026-12-01、文で書く形と書いて答える語句テストの文言で、重複なしが 14067 から 14089 になった（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、史料と地形図の図の部品の文言で、重複なしが 14089 から 14090 になった（requests/2026-12-01-junior-social-100.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14090)
+  // 2026-12-01、「資料で学ぶ」の一覧（資料の型の名前など）と演習の資料の文言で、重複なしが 14090 から 14108 になった（requests/2026-12-01-material-sets.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14108)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -267,7 +269,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-11-28-junior-exam-questions.json）。
   // 2026-12-01、資料を読む問題のデータ3ファイル（src/data/subjects の geographyMaterial.js・historyMaterial.js・civicsMaterial.js）と
   // 史料と地形図の図の部品（src/components/SubjectSourceFigures.jsx）で 948 から 952 ファイルになった（requests/2026-12-01-junior-social-100.json）。
-  assert.equal(result.sourceFiles, 952)
+  // 2026-12-01、単元ごとの足した設問の数（src/data/subjects/materialAdded.js）で 953 ファイルになった（requests/2026-12-01-material-sets.json）。
+  assert.equal(result.sourceFiles, 953)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -298,7 +301,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （語句を書いて答えるときの別の書き方66語と読みの辞書の語をふくむ。requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の全58単元に資料を読む問題986問・資料を読んで書く問題580問（図・読み取り方・選択肢の説明・解説）と
   // 語句2語を足し、328014 から 353757 になった（requests/2026-12-01-junior-social-100.json）。
-  assert.equal(result.sourceJapaneseEntries, 353757)
+  // 2026-12-01、資料ごとに設問を2つ以上にするため選ぶ設問567問（問題文・読み取り方・選択肢の説明・解説）と、図をまとめた資料・
+  // 「資料で学ぶ」の画面の文言で 353757 から 364642 になった（requests/2026-12-01-material-sets.json）。
+  assert.equal(result.sourceJapaneseEntries, 364642)
   assert.equal(result.issues.length, 0)
 })
 

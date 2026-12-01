@@ -22,11 +22,12 @@ test('全教材監査台帳は25カテゴリの母数・ゲート・ハッシュ
   // 2026-11-28、中学の入試の段に実際の公立高校入試をもとにした問題1998問を足した（requests/2026-11-28-junior-exam-questions.json）。
   // 2026-12-01、中学の社会の文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
-  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2)
+  // 2026-12-01、資料ごとに設問を2つ以上にするため、中学の社会に選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
+  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567)
   // 2026-10-25、数学の歴史のテスト252問を削除した。2026-10-28、基礎長文のルールの問題150問を足した。
   // 2026-11-04、社会の語句（1,417）と演習（1,146）を足して 21,851 から 24,414 問になった。
   // 2026-12-01、中学の社会の文で書く問題580問と語句テスト2,255問を足した。
-  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2)
+  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567)
   assert.ok(ledger.scope.overallContentSha256)
   assert.ok(ledger.auditImplementation.sha256)
   for (const category of ledger.categories) {
@@ -61,10 +62,11 @@ test('問題別解説と選択肢別根拠を混同せず、記録済み台帳�
   const subjectPractice = ledger.questionBanks.find((bank) => bank.id === 'subject-practice-choices')
   // 2026-11-28、中学の入試の段に実際の公立高校入試をもとにした選ぶ問題1,719問（6,876択）を足した（requests/2026-11-28-junior-exam-questions.json）。
   // 2026-12-01、中学の社会の資料を読む選ぶ問題860問（3,440択）を足した（requests/2026-12-01-junior-social-100.json）。
-  assert.equal(subjectPractice.questionCount, 2_317 + 1_719 + 860)
-  assert.equal(subjectPractice.choiceCount, 9_268 + 6_876 + 3_440)
-  assert.equal(subjectPractice.generalRationaleCount, 2_317 + 1_719 + 860)
-  assert.equal(subjectPractice.choiceSpecificRationaleCount, 9_268 + 6_876 + 3_440)
+  // 2026-12-01、資料ごとに設問を2つ以上にするため選ぶ設問567問（2,268択）を足した（requests/2026-12-01-material-sets.json）。
+  assert.equal(subjectPractice.questionCount, 2_317 + 1_719 + 860 + 567)
+  assert.equal(subjectPractice.choiceCount, 9_268 + 6_876 + 3_440 + 2_268)
+  assert.equal(subjectPractice.generalRationaleCount, 2_317 + 1_719 + 860 + 567)
+  assert.equal(subjectPractice.choiceSpecificRationaleCount, 9_268 + 6_876 + 3_440 + 2_268)
   assert.equal(subjectPractice.failureCount, 0)
   const subjectTerms = ledger.questionBanks.find((bank) => bank.id === 'subject-terms')
   // 2026-12-01、中学の社会の語句2,255語（9,020択）を足した。

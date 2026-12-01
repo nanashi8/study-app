@@ -164,8 +164,9 @@ test('知識の問題（選ぶ・並べる）はすべて、1問ずつ読み直�
   const ledger = readAnswersLedger()
   assert.equal(Object.keys(ledger.questions).length, reviewedQuestions().length)
   // 中学の選ぶ・並べる問題は、もとの演習の826問と、入試をもとに足した1775問（足した1998問のうち数を入れる223問を除く）と、
-  // 資料を読む問題の918問（足した986問のうち数を入れる68問を除く）。
-  assert.equal(reviewedQuestions().filter((question) => !/^(gso|hso|gtk|jtk)-/.test(question.id)).length, 826 + 1775 + 918)
+  // 資料を読む問題の918問（足した986問のうち数を入れる68問を除く）と、資料ごとに設問を2つ以上にするため足した選ぶ設問567問
+  // （requests/2026-12-01-material-sets.json）。
+  assert.equal(reviewedQuestions().filter((question) => !/^(gso|hso|gtk|jtk)-/.test(question.id)).length, 826 + 1775 + 918 + 567)
   // 高校の4冊（地理総合・歴史総合 58単元×12問、地理探究・日本史探究 81単元×12問。数を入れる5問は上のテストで計算し直す）。
   assert.equal(reviewedQuestions().filter((question) => /^(gso|hso|gtk|jtk)-/.test(question.id)).length, (58 + 81) * 12 - 5)
 })

@@ -11,15 +11,38 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "世界地図（緯線と経線は30度ごと）",
         "grid": 30,
         "gridLabelEvery": 2,
+        "lines": [
+          "equator",
+          "primeMeridian"
+        ],
         "labels": [
           {
             "lon": -150,
             "lat": 5,
             "text": "A"
+          },
+          {
+            "lon": 20,
+            "lat": 5,
+            "text": "B"
+          },
+          {
+            "lon": -100,
+            "lat": 4,
+            "text": "C"
+          },
+          {
+            "lon": 4,
+            "lat": 15,
+            "text": "D"
           }
         ],
-        "lines": [
-          "equator"
+        "points": [
+          {
+            "lon": -60,
+            "lat": -30,
+            "label": "E"
+          }
         ]
       },
       "read": [
@@ -44,25 +67,49 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "北極を中心とする海で、三大洋にはふくめない。"
         ]
       ],
-      "explanation": "三大洋は、広い順に太平洋・大西洋・インド洋である。"
+      "explanation": "三大洋は、広い順に太平洋・大西洋・インド洋である。",
+      "set": "geo-01-m01"
     },
     {
       "level": "exam",
       "text": "地図中のBの大陸を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "世界地図",
+        "caption": "世界地図（緯線と経線は30度ごと）",
         "grid": 30,
         "gridLabelEvery": 2,
+        "lines": [
+          "equator",
+          "primeMeridian"
+        ],
         "labels": [
+          {
+            "lon": -150,
+            "lat": 5,
+            "text": "A"
+          },
           {
             "lon": 20,
             "lat": 5,
             "text": "B"
+          },
+          {
+            "lon": -100,
+            "lat": 4,
+            "text": "C"
+          },
+          {
+            "lon": 4,
+            "lat": 15,
+            "text": "D"
           }
         ],
-        "lines": [
-          "equator"
+        "points": [
+          {
+            "lon": -60,
+            "lat": -30,
+            "label": "E"
+          }
         ]
       },
       "read": [
@@ -87,7 +134,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "インド洋と太平洋の間にある、六大陸で最も小さな大陸。"
         ]
       ],
-      "explanation": "アフリカ大陸は、ユーラシア大陸に次いで2番目に大きな大陸である。"
+      "explanation": "アフリカ大陸は、ユーラシア大陸に次いで2番目に大きな大陸である。",
+      "set": "geo-01-m01"
     },
     {
       "level": "exam",
@@ -148,24 +196,48 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "世界最大の島で、大陸にはふくめない。"
         ]
       ],
-      "explanation": "大陸は大きい順に、ユーラシア・アフリカ・北アメリカ・南アメリカ・南極・オーストラリアである。"
+      "explanation": "大陸は大きい順に、ユーラシア・アフリカ・北アメリカ・南アメリカ・南極・オーストラリアである。",
+      "set": "geo-01-m02"
     },
     {
       "level": "exam",
       "text": "地図中のCの線は、緯度0度の緯線である。この線を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "世界地図",
+        "caption": "世界地図（緯線と経線は30度ごと）",
         "grid": 30,
         "gridLabelEvery": 2,
         "lines": [
-          "equator"
+          "equator",
+          "primeMeridian"
         ],
         "labels": [
+          {
+            "lon": -150,
+            "lat": 5,
+            "text": "A"
+          },
+          {
+            "lon": 20,
+            "lat": 5,
+            "text": "B"
+          },
           {
             "lon": -100,
             "lat": 4,
             "text": "C"
+          },
+          {
+            "lon": 4,
+            "lat": 15,
+            "text": "D"
+          }
+        ],
+        "points": [
+          {
+            "lon": -60,
+            "lat": -30,
+            "label": "E"
           }
         ]
       },
@@ -191,14 +263,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "北緯約23度の緯線で、夏至の日に太陽が真上を通る線。"
         ]
       ],
-      "explanation": "赤道は、アフリカ大陸のビクトリア湖付近や、南アメリカ大陸のアマゾン川の河口付近を通る。"
+      "explanation": "赤道は、アフリカ大陸のビクトリア湖付近や、南アメリカ大陸のアマゾン川の河口付近を通る。",
+      "set": "geo-01-m01"
     },
     {
       "level": "exam",
       "text": "地図中のDの線は、経度0度の経線である。この線が通る都市として、最も適切なものはどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "世界地図",
+        "caption": "世界地図（緯線と経線は30度ごと）",
         "grid": 30,
         "gridLabelEvery": 2,
         "lines": [
@@ -207,9 +280,31 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         "labels": [
           {
+            "lon": -150,
+            "lat": 5,
+            "text": "A"
+          },
+          {
+            "lon": 20,
+            "lat": 5,
+            "text": "B"
+          },
+          {
+            "lon": -100,
+            "lat": 4,
+            "text": "C"
+          },
+          {
             "lon": 4,
             "lat": 15,
             "text": "D"
+          }
+        ],
+        "points": [
+          {
+            "lon": -60,
+            "lat": -30,
+            "label": "E"
           }
         ]
       },
@@ -235,7 +330,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東経約31度にあり、本初子午線より東にある。"
         ]
       ],
-      "explanation": "経度は本初子午線を0度として、東西にそれぞれ180度まで表す。"
+      "explanation": "経度は本初子午線を0度として、東西にそれぞれ180度まで表す。",
+      "set": "geo-01-m01"
     },
     {
       "level": "exam",
@@ -248,6 +344,28 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "lines": [
           "equator",
           "primeMeridian"
+        ],
+        "labels": [
+          {
+            "lon": -150,
+            "lat": 5,
+            "text": "A"
+          },
+          {
+            "lon": 20,
+            "lat": 5,
+            "text": "B"
+          },
+          {
+            "lon": -100,
+            "lat": 4,
+            "text": "C"
+          },
+          {
+            "lon": 4,
+            "lat": 15,
+            "text": "D"
+          }
         ],
         "points": [
           {
@@ -279,7 +397,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "緯度と経度を入れちがえている。"
         ]
       ],
-      "explanation": "南緯30度・西経60度は、南アメリカ大陸のアルゼンチン付近にあたる。"
+      "explanation": "南緯30度・西経60度は、南アメリカ大陸のアルゼンチン付近にあたる。",
+      "set": "geo-01-m01"
     },
     {
       "level": "exam",
@@ -290,6 +409,10 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           {
             "bearing": 315,
             "text": "北西"
+          },
+          {
+            "bearing": 25,
+            "text": "ニューヨークへ"
           }
         ]
       },
@@ -315,7 +438,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東京から見て南西の方位にある。"
         ]
       ],
-      "explanation": "正距方位図法では、中心からの方位と距離が正しく、航空路を考えるときに使われる。"
+      "explanation": "正距方位図法では、中心からの方位と距離が正しく、航空路を考えるときに使われる。",
+      "set": "geo-01-m03"
     },
     {
       "level": "exam",
@@ -346,7 +470,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "赤道付近は、ゆがみが最も小さい。"
         ]
       ],
-      "explanation": "メルカトル図法は、角度が正しいため、昔から海図に使われてきた。"
+      "explanation": "メルカトル図法は、角度が正しいため、昔から海図に使われてきた。",
+      "set": "geo-01-m04"
     },
     {
       "level": "exam",
@@ -399,7 +524,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "人口は世界一だが、面積の上位3か国には入っていない。"
         ]
       ],
-      "explanation": "ロシアやカナダは、寒い地域が広いため、面積の割に人口が少ない。"
+      "explanation": "ロシアやカナダは、寒い地域が広いため、面積の割に人口が少ない。",
+      "set": "geo-01-m05"
     },
     {
       "level": "exam",
@@ -409,16 +535,17 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "世界地図",
         "grid": 30,
         "gridLabelEvery": 2,
-        "gridLabels": false,
+        "gridLabelSide": "right",
+        "lines": [
+          "equator"
+        ],
         "marks": {
           "MNG": "F",
           "JPN": "G",
           "ITA": "H",
-          "CHL": "I"
-        },
-        "lines": [
-          "equator"
-        ]
+          "CHL": "I",
+          "NZL": "K"
+        }
       },
       "read": [
         "Fはユーラシア大陸の内陸、ロシアと中国にはさまれた国である。",
@@ -442,7 +569,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "太平洋に面した、南北に細長い国である。"
         ]
       ],
-      "explanation": "内陸国には、モンゴルのほか、スイスやボリビアなどがある。"
+      "explanation": "内陸国には、モンゴルのほか、スイスやボリビアなどがある。",
+      "set": "geo-01-m06"
     },
     {
       "level": "exam",
@@ -491,7 +619,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "民族の分布とは関係なく引かれた国境が多い。"
         ]
       ],
-      "explanation": "自然の地形を利用した国境には、山脈や川がある。"
+      "explanation": "自然の地形を利用した国境には、山脈や川がある。",
+      "set": "geo-01-m07"
     },
     {
       "level": "exam",
@@ -501,12 +630,17 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "世界地図",
         "grid": 30,
         "gridLabelEvery": 2,
-        "marks": {
-          "NZL": "K"
-        },
+        "gridLabelSide": "right",
         "lines": [
           "equator"
-        ]
+        ],
+        "marks": {
+          "MNG": "F",
+          "JPN": "G",
+          "ITA": "H",
+          "CHL": "I",
+          "NZL": "K"
+        }
       },
       "read": [
         "Kはオーストラリア大陸の南東の海にある島国である。",
@@ -530,7 +664,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ユーラシア大陸の西側の州である。"
         ]
       ],
-      "explanation": "6つの州は、アジア・ヨーロッパ・アフリカ・北アメリカ・南アメリカ・オセアニアである。"
+      "explanation": "6つの州は、アジア・ヨーロッパ・アフリカ・北アメリカ・南アメリカ・オセアニアである。",
+      "set": "geo-01-m06"
     },
     {
       "level": "exam",
@@ -588,7 +723,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "陸地は約1割よりも多い。"
         ]
       ],
-      "explanation": "陸地は北半球に多く、南半球は海洋の割合がさらに大きい。"
+      "explanation": "陸地は北半球に多く、南半球は海洋の割合がさらに大きい。",
+      "set": "geo-01-m08"
     },
     {
       "level": "exam",
@@ -619,7 +755,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "経度の東と西を入れかえていない。"
         ]
       ],
-      "explanation": "日本の反対側は、南アメリカ大陸の東の大西洋（ブラジルやウルグアイの沖）になる。"
+      "explanation": "日本の反対側は、南アメリカ大陸の東の大西洋（ブラジルやウルグアイの沖）になる。",
+      "set": "geo-01-m04"
     },
     {
       "level": "exam",
@@ -630,14 +767,16 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "世界地図",
         "grid": 30,
         "gridLabelEvery": 2,
+        "lines": [
+          "equator"
+        ],
         "marks": {
           "RUS": "L",
           "AUS": "M",
-          "JPN": "N"
-        },
-        "lines": [
-          "equator"
-        ]
+          "JPN": "N",
+          "BOL": "Q",
+          "CHE": "R"
+        }
       },
       "read": [
         "Lはユーラシア大陸の北部に東西に長く広がる国、Mは1つの大陸を1国でしめる国、Nは島国である。",
@@ -657,7 +796,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "面積は約38万km²で、3か国の中で最も小さい。"
         ]
       ],
-      "explanation": "面積の大きさは、地図の上の見かけではなく、実際の面積でくらべる。"
+      "explanation": "面積の大きさは、地図の上の見かけではなく、実際の面積でくらべる。",
+      "set": "geo-01-m09"
     },
     {
       "level": "exam",
@@ -714,7 +854,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "Xの数値は日本の人口と面積に合う。"
         ]
       ],
-      "explanation": "人口密度は人口を面積でわって求め、国や地域の人の集まり具合をくらべるときに使う。"
+      "explanation": "人口密度は人口を面積でわって求め、国や地域の人の集まり具合をくらべるときに使う。",
+      "set": "geo-01-m10"
     },
     {
       "level": "exam",
@@ -749,7 +890,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "2400万÷60万＝40。",
         "答えは40人/km²。"
       ],
-      "explanation": "人口密度が高いほど、同じ広さの土地に多くの人が住んでいることを表す。"
+      "explanation": "人口密度が高いほど、同じ広さの土地に多くの人が住んでいることを表す。",
+      "set": "geo-01-m11"
     },
     {
       "level": "exam",
@@ -788,7 +930,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "グリーンランドが高緯度にあることを書いている。"
         ]
       ],
-      "explanation": "面積を正しくくらべるには、面積が正しい図法の地図か、地球儀を使う。"
+      "explanation": "面積を正しくくらべるには、面積が正しい図法の地図か、地球儀を使う。",
+      "set": "geo-01-m12"
     },
     {
       "level": "exam",
@@ -797,6 +940,10 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "figure": {
         "type": "azimuthalMap",
         "rays": [
+          {
+            "bearing": 315,
+            "text": "北西"
+          },
           {
             "bearing": 25,
             "text": "ニューヨークへ"
@@ -818,7 +965,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "中心から引いた直線が最短の経路になることを書いている。"
         ]
       ],
-      "explanation": "東京からニューヨークへの最短の経路は、アラスカやカナダの北部の上空を通る。"
+      "explanation": "東京からニューヨークへの最短の経路は、アラスカやカナダの北部の上空を通る。",
+      "set": "geo-01-m03"
     },
     {
       "level": "exam",
@@ -880,7 +1028,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "面積の割に人口が少ないことを書いている。"
         ]
       ],
-      "explanation": "オーストラリア大陸の内陸には乾燥した地域が広がり、人口が少ない。"
+      "explanation": "オーストラリア大陸の内陸には乾燥した地域が広がり、人口が少ない。",
+      "set": "geo-01-m13"
     },
     {
       "level": "exam",
@@ -927,7 +1076,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地球が球であることにふれている。"
         ]
       ],
-      "explanation": "同じ経度の差でも、高緯度では東西の距離が短い。"
+      "explanation": "同じ経度の差でも、高緯度では東西の距離が短い。",
+      "set": "geo-01-m14"
     },
     {
       "level": "exam",
@@ -938,13 +1088,16 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "世界地図",
         "grid": 30,
         "gridLabelEvery": 2,
-        "marks": {
-          "BOL": "Q",
-          "CHE": "R"
-        },
         "lines": [
           "equator"
-        ]
+        ],
+        "marks": {
+          "RUS": "L",
+          "AUS": "M",
+          "JPN": "N",
+          "BOL": "Q",
+          "CHE": "R"
+        }
       },
       "read": [
         "Qは南アメリカ大陸の内陸のボリビア、Rはヨーロッパの内陸のスイスである。",
@@ -961,7 +1114,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "となりの国を通って運ぶ必要があることを書いている。"
         ]
       ],
-      "explanation": "内陸国は、鉄道や道路、航空機を使った輸送を工夫している。"
+      "explanation": "内陸国は、鉄道や道路、航空機を使った輸送を工夫している。",
+      "set": "geo-01-m09"
     },
     {
       "level": "exam",
@@ -1005,7 +1159,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "同じ国の中で日付がちがわないようにすることを書いている。"
         ]
       ],
-      "explanation": "日付変更線を西から東へこえるときは、日付を1日おくらせる。東から西へこえるときは1日進める。"
+      "explanation": "日付変更線を西から東へこえるときは、日付を1日おくらせる。東から西へこえるときは1日進める。",
+      "set": "geo-01-m15"
     },
     {
       "level": "exam",
@@ -1044,7 +1199,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "国土より広いことにふれている。"
         ]
       ],
-      "explanation": "日本のように島が多い国は、排他的経済水域が広い。"
+      "explanation": "日本のように島が多い国は、排他的経済水域が広い。",
+      "set": "geo-01-m16"
     },
     {
       "level": "exam",
@@ -1083,27 +1239,32 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地球儀は形や面積をゆがみなく表せることを書いている。"
         ]
       ],
-      "explanation": "平面の地図は持ち運びに便利だが、目的に合った図法を選ぶ必要がある。"
+      "explanation": "平面の地図は持ち運びに便利だが、目的に合った図法を選ぶ必要がある。",
+      "set": "geo-01-m17"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の地図のUの国とVの国は、どちらも国土が南北に長い。南北に長い国では、国内の気候にどのようなちがいが生まれるか、「緯度」という語を使って書きなさい。",
+      "text": "次の地図のIの国とGの国は、どちらも国土が南北に長い。南北に長い国では、国内の気候にどのようなちがいが生まれるか、「緯度」という語を使って書きなさい。",
       "figure": {
         "type": "worldMap",
         "caption": "世界地図",
         "grid": 30,
         "gridLabelEvery": 2,
-        "marks": {
-          "CHL": "U",
-          "JPN": "V"
-        },
+        "gridLabelSide": "right",
         "lines": [
           "equator"
-        ]
+        ],
+        "marks": {
+          "MNG": "F",
+          "JPN": "G",
+          "ITA": "H",
+          "CHL": "I",
+          "NZL": "K"
+        }
       },
       "read": [
-        "Uのチリは南緯約17度から56度まで、Vの日本は北緯約20度から46度まで広がっている。",
+        "Iのチリは南緯約17度から56度まで、Gの日本は北緯約20度から46度まで広がっている。",
         "緯度が大きくちがうと、太陽の光の当たり方がちがい、気温に差が出る。"
       ],
       "model": "国の北と南で緯度が大きくちがうので、同じ国の中でも暑い地域と寒い地域があり、気候が大きくちがう。",
@@ -1117,7 +1278,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "国内で気候がちがうことを書いている。"
         ]
       ],
-      "explanation": "チリでは、北部に砂漠、南部に氷河が見られる。"
+      "explanation": "チリでは、北部に砂漠、南部に氷河が見られる。",
+      "set": "geo-01-m06"
     },
     {
       "level": "exam",
@@ -1164,7 +1326,720 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "それ以前より急に増えていることを書いている。"
         ]
       ],
-      "explanation": "このような急速な人口増加は「人口爆発」とよばれ、アジアやアフリカで特に大きい。"
+      "explanation": "このような急速な人口増加は「人口爆発」とよばれ、アジアやアフリカで特に大きい。",
+      "set": "geo-01-m18"
+    },
+    {
+      "level": "exam",
+      "text": "六大陸の面積の表で、面積が最も大きい大陸はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "六大陸の面積（おおよその値）",
+        "columns": [
+          "大陸",
+          "面積（万km²）"
+        ],
+        "rows": [
+          [
+            "ユーラシア大陸",
+            "5500"
+          ],
+          [
+            "アフリカ大陸",
+            "3000"
+          ],
+          [
+            "北アメリカ大陸",
+            "2400"
+          ],
+          [
+            "X",
+            "1800"
+          ],
+          [
+            "南極大陸",
+            "1400"
+          ],
+          [
+            "オーストラリア大陸",
+            "800"
+          ]
+        ]
+      },
+      "read": [
+        "表の「面積」の列で、最も大きい数を探す。",
+        "ユーラシア大陸の5500万km²が最も大きい。"
+      ],
+      "choices": [
+        [
+          "ユーラシア大陸",
+          "アジアとヨーロッパがのる大陸。"
+        ],
+        [
+          "アフリカ大陸",
+          "3000万km²で2番目。"
+        ],
+        [
+          "北アメリカ大陸",
+          "2400万km²。"
+        ],
+        [
+          "南極大陸",
+          "1400万km²。"
+        ]
+      ],
+      "explanation": "六大陸の中で最も小さいのは、オーストラリア大陸である。",
+      "added": true,
+      "set": "geo-01-m02"
+    },
+    {
+      "level": "exam",
+      "text": "面積と人口の大きい国の表で、人口が最も多い国はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "面積と人口の大きい国（上位3か国）",
+        "columns": [
+          "順位",
+          "面積",
+          "人口"
+        ],
+        "rows": [
+          [
+            "1位",
+            "ロシア",
+            "インド"
+          ],
+          [
+            "2位",
+            "カナダ",
+            "中国"
+          ],
+          [
+            "3位",
+            "アメリカ",
+            "アメリカ"
+          ]
+        ]
+      },
+      "read": [
+        "表の「人口」の列の1位を見る。",
+        "1位はインドである。"
+      ],
+      "choices": [
+        [
+          "インド",
+          "2023年ごろに中国をこえて、人口が世界一になった。"
+        ],
+        [
+          "中国",
+          "表では、人口の2位。"
+        ],
+        [
+          "ロシア",
+          "表では、面積の1位。"
+        ],
+        [
+          "カナダ",
+          "表では、面積の2位。"
+        ]
+      ],
+      "explanation": "面積の大きい国と、人口の多い国は、必ずしも同じではない。",
+      "added": true,
+      "set": "geo-01-m05"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカの国々の地図で、Jの国の首都があり、ナイル川の河口に近い国はどこか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "アフリカの国々",
+        "grid": 30,
+        "gridLabelEvery": 2,
+        "view": {
+          "lon": [
+            -20,
+            55
+          ],
+          "lat": [
+            -36,
+            38
+          ]
+        },
+        "marks": {
+          "EGY": "J"
+        },
+        "lines": [
+          "equator"
+        ]
+      },
+      "read": [
+        "地図のJは、アフリカの北東部の国である。",
+        "ナイル川が地中海に注ぐ国は、エジプトである。"
+      ],
+      "choices": [
+        [
+          "エジプト",
+          "首都はカイロで、ナイル川の流域に人口が集まる。"
+        ],
+        [
+          "南アフリカ共和国",
+          "アフリカの南のはしの国。"
+        ],
+        [
+          "ナイジェリア",
+          "アフリカの西部の国。"
+        ],
+        [
+          "ケニア",
+          "アフリカの東部の、赤道付近の国。"
+        ]
+      ],
+      "explanation": "エジプトの国境の多くは、緯線や経線にそって引かれている。",
+      "added": true,
+      "set": "geo-01-m07"
+    },
+    {
+      "level": "exam",
+      "text": "陸地と海洋の割合の表で、陸地と海洋の割合が同じになっているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "地球の表面の陸と海",
+        "columns": [
+          "",
+          "陸地",
+          "海洋"
+        ],
+        "rows": [
+          [
+            "ア",
+            "約7割",
+            "約3割"
+          ],
+          [
+            "イ",
+            "約5割",
+            "約5割"
+          ],
+          [
+            "ウ",
+            "約3割",
+            "約7割"
+          ],
+          [
+            "エ",
+            "約1割",
+            "約9割"
+          ]
+        ]
+      },
+      "read": [
+        "表で、陸地と海洋が同じ割合の行を探す。",
+        "イは、陸地も海洋も約5割である。"
+      ],
+      "choices": [
+        [
+          "イ",
+          "陸地と海洋が約5割ずつ。実際の地球とはちがう。"
+        ],
+        [
+          "ア",
+          "資料では、陸地が約7割。"
+        ],
+        [
+          "ウ",
+          "陸地が約3割、海洋が約7割で、実際の地球の割合。"
+        ],
+        [
+          "エ",
+          "資料では、陸地が約1割。"
+        ]
+      ],
+      "explanation": "地球の表面の約7割は海洋で、地球は「水の惑星」とよばれる。",
+      "added": true,
+      "set": "geo-01-m08"
+    },
+    {
+      "level": "exam",
+      "text": "3つの国の人口と面積の表で、人口密度が最も低い国はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "3つの国の人口と面積（おおよその値）",
+        "columns": [
+          "国",
+          "人口（万人）",
+          "面積（万km²）",
+          "人口密度（人/km²）"
+        ],
+        "rows": [
+          [
+            "X",
+            "12500",
+            "38",
+            "約330"
+          ],
+          [
+            "Y",
+            "3800",
+            "999",
+            "約4"
+          ],
+          [
+            "Z",
+            "2600",
+            "769",
+            "約3"
+          ]
+        ]
+      },
+      "read": [
+        "表の「人口密度」の列で、最も小さい数を探す。",
+        "Yの約4人/km²が最も低い。"
+      ],
+      "choices": [
+        [
+          "Y",
+          "面積が大きく、人口が少ない国である。"
+        ],
+        [
+          "X",
+          "約330人/km²で最も高い。"
+        ],
+        [
+          "Z",
+          "Yより人口密度が高い。"
+        ],
+        [
+          "3つとも同じ",
+          "表では、ちがう。"
+        ]
+      ],
+      "explanation": "Yのカナダは、国土の北部が寒く、人が住める地域が限られている。",
+      "added": true,
+      "set": "geo-01-m10"
+    },
+    {
+      "level": "exam",
+      "text": "ある国Pの人口と面積の表で、Pの国の人口として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある国Pの人口と面積",
+        "columns": [
+          "",
+          "値"
+        ],
+        "rows": [
+          [
+            "人口",
+            "2400万人"
+          ],
+          [
+            "面積",
+            "60万km²"
+          ]
+        ]
+      },
+      "read": [
+        "表の「人口」の行を見る。",
+        "2400万人と書かれている。"
+      ],
+      "choices": [
+        [
+          "2400万人",
+          "人口密度を求めるときに、面積でわる数。"
+        ],
+        [
+          "60万人",
+          "表では、面積の数（60万km²）。"
+        ],
+        [
+          "40万人",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "2400人",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "人口密度は、人口を面積でわって、1km²あたりの人数として求める。",
+      "added": true,
+      "set": "geo-01-m11"
+    },
+    {
+      "level": "exam",
+      "text": "2つの地図のうち、地図Ⅰについて正しく述べたものはどれか。",
+      "figure": {
+        "type": "set",
+        "items": [
+          {
+            "type": "worldMap",
+            "caption": "地図Ⅰ　緯線と経線が直角に交わる地図",
+            "grid": 30,
+            "gridLabelEvery": 2,
+            "lines": [
+              "equator"
+            ]
+          },
+          {
+            "type": "worldOverview",
+            "caption": "地図Ⅱ　陸と海の全図"
+          }
+        ]
+      },
+      "read": [
+        "地図Ⅰは、緯線と経線が直角に交わる地図である。",
+        "この地図は、高緯度ほど面積が大きく表される。"
+      ],
+      "choices": [
+        [
+          "高緯度ほど、面積が実際より大きく表される",
+          "メルカトル図法の地図の特色。"
+        ],
+        [
+          "面積が正しく表される",
+          "地図Ⅰでは、面積は正しくない。"
+        ],
+        [
+          "中心からの距離と方位が正しい",
+          "正距方位図法の特色。"
+        ],
+        [
+          "赤道付近ほど大きく表される",
+          "高緯度ほど大きく表される。"
+        ]
+      ],
+      "explanation": "目的に合わせて、地図の図法を選ぶことが大切である。",
+      "added": true,
+      "set": "geo-01-m12"
+    },
+    {
+      "level": "exam",
+      "text": "州ごとの面積と人口の割合の表で、人口の割合が最も高い州はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "州ごとの面積と人口の割合（おおよその値）",
+        "columns": [
+          "州",
+          "面積（％）",
+          "人口（％）"
+        ],
+        "rows": [
+          [
+            "アジア州",
+            "24",
+            "59"
+          ],
+          [
+            "アフリカ州",
+            "22",
+            "18"
+          ],
+          [
+            "ヨーロッパ州",
+            "17",
+            "9"
+          ],
+          [
+            "北アメリカ州",
+            "16",
+            "8"
+          ],
+          [
+            "南アメリカ州",
+            "13",
+            "6"
+          ],
+          [
+            "オセアニア州",
+            "6",
+            "0.5"
+          ]
+        ]
+      },
+      "read": [
+        "表の「人口（％）」の列で、最も大きい数を探す。",
+        "アジア州の59％が最も高い。"
+      ],
+      "choices": [
+        [
+          "アジア州",
+          "世界の人口の半分以上がアジア州にくらしている。"
+        ],
+        [
+          "アフリカ州",
+          "資料では、18％。"
+        ],
+        [
+          "ヨーロッパ州",
+          "資料では、9％。"
+        ],
+        [
+          "北アメリカ州",
+          "アジア州より低い。"
+        ]
+      ],
+      "explanation": "アジア州には、人口が10億人をこえる中国とインドがある。",
+      "added": true,
+      "set": "geo-01-m13"
+    },
+    {
+      "level": "exam",
+      "text": "経度1度あたりの東西の長さの表で、緯度60度の長さは、赤道の長さのおよそ何分の1か。",
+      "figure": {
+        "type": "table",
+        "caption": "経度1度あたりの東西の長さ",
+        "columns": [
+          "緯度",
+          "長さ（km）"
+        ],
+        "rows": [
+          [
+            "0度（赤道）",
+            "約111"
+          ],
+          [
+            "30度",
+            "約96"
+          ],
+          [
+            "60度",
+            "約56"
+          ],
+          [
+            "90度（極）",
+            "0"
+          ]
+        ]
+      },
+      "read": [
+        "表から、赤道は約111km、緯度60度は約56kmである。",
+        "56は111のおよそ半分である。"
+      ],
+      "choices": [
+        [
+          "およそ2分の1",
+          "111÷56は約2。"
+        ],
+        [
+          "およそ3分の1",
+          "表の数とちがう。"
+        ],
+        [
+          "およそ4分の1",
+          "表の数とちがう。"
+        ],
+        [
+          "同じ長さ",
+          "表では、短くなっている。"
+        ]
+      ],
+      "explanation": "緯度が高くなるほど、経線と経線の間はせまくなる。",
+      "added": true,
+      "set": "geo-01-m14"
+    },
+    {
+      "level": "exam",
+      "text": "ほぼ経度180度の線の地図で、Sの線（日付変更線）を西から東へこえるとき、日付はどうするか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "太平洋（ほぼ経度180度の線）",
+        "grid": 30,
+        "gridLabelEvery": 2,
+        "view": {
+          "lon": [
+            150,
+            -150
+          ],
+          "lat": [
+            -50,
+            70
+          ]
+        },
+        "lines": [
+          "equator",
+          "meridian180"
+        ],
+        "labels": [
+          {
+            "lon": -174,
+            "lat": 40,
+            "text": "S"
+          }
+        ]
+      },
+      "read": [
+        "日付変更線は、日付を変える基準の線である。",
+        "西から東へこえるときは、日付を1日おくらせる。"
+      ],
+      "choices": [
+        [
+          "1日おくらせる",
+          "東から西へこえるときは、1日進める。"
+        ],
+        [
+          "1日進める",
+          "東から西へこえるときのこと。"
+        ],
+        [
+          "変えない",
+          "日付変更線では日付を変える。"
+        ],
+        [
+          "2日おくらせる",
+          "1日おくらせる。"
+        ]
+      ],
+      "explanation": "日付変更線の西側は、世界で最も早く1日が始まる地域である。",
+      "added": true,
+      "set": "geo-01-m15"
+    },
+    {
+      "level": "exam",
+      "text": "ある島国Tの面積の表で、領海と排他的経済水域の面積は、国土の面積のおよそ何倍か。",
+      "figure": {
+        "type": "table",
+        "caption": "ある島国Tの面積（おおよその値）",
+        "columns": [
+          "",
+          "面積（万km²）"
+        ],
+        "rows": [
+          [
+            "国土",
+            "38"
+          ],
+          [
+            "領海と排他的経済水域",
+            "447"
+          ]
+        ]
+      },
+      "read": [
+        "表から、国土は38万km²、領海と排他的経済水域は447万km²である。",
+        "447を38でわると、およそ12になる。"
+      ],
+      "choices": [
+        [
+          "およそ12倍",
+          "447÷38＝11.7…。"
+        ],
+        [
+          "およそ2倍",
+          "表の数とちがう。"
+        ],
+        [
+          "およそ5倍",
+          "表の数とちがう。"
+        ],
+        [
+          "およそ40倍",
+          "表の数とちがう。"
+        ]
+      ],
+      "explanation": "島国は、国土の面積に比べて、排他的経済水域が広くなりやすい。",
+      "added": true,
+      "set": "geo-01-m16"
+    },
+    {
+      "level": "exam",
+      "text": "地球儀と、緯線と経線が直角に交わる地図をくらべた図で、地球儀の良い点として最も適切なものはどれか。",
+      "figure": {
+        "type": "set",
+        "items": [
+          {
+            "type": "diagram",
+            "name": "globe"
+          },
+          {
+            "type": "worldMap",
+            "caption": "緯線と経線が直角に交わる地図",
+            "grid": 30,
+            "gridLabelEvery": 2,
+            "lines": [
+              "equator"
+            ]
+          }
+        ]
+      },
+      "read": [
+        "地球儀は、地球をそのまま小さくしたものである。",
+        "そのため、形・面積・距離・方位をほぼ正しく表せる。"
+      ],
+      "choices": [
+        [
+          "形や面積をゆがみなく表せる",
+          "地球と同じ球の形をしている。"
+        ],
+        [
+          "世界全体を一度に見わたせる",
+          "地球儀は、裏側が見えない。"
+        ],
+        [
+          "持ち運びやすい",
+          "地図のほうが持ち運びやすい。"
+        ],
+        [
+          "高緯度ほど大きく表される",
+          "直角に交わる地図の特色。"
+        ]
+      ],
+      "explanation": "地図は持ち運びやすく、地球儀はゆがみがないという良い点がある。",
+      "added": true,
+      "set": "geo-01-m17"
+    },
+    {
+      "level": "exam",
+      "text": "世界の人口の表で、2000年の世界の人口として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "世界の人口（おおよその値）",
+        "columns": [
+          "年",
+          "人口（億人）"
+        ],
+        "rows": [
+          [
+            "1900",
+            "16"
+          ],
+          [
+            "1950",
+            "25"
+          ],
+          [
+            "2000",
+            "61"
+          ],
+          [
+            "2020",
+            "78"
+          ]
+        ]
+      },
+      "read": [
+        "表の2000年の行を見る。",
+        "61億人と書かれている。"
+      ],
+      "choices": [
+        [
+          "約61億人",
+          "1950年の約25億人から、大きく増えた。"
+        ],
+        [
+          "約16億人",
+          "1900年の人口。"
+        ],
+        [
+          "約25億人",
+          "1950年の人口。"
+        ],
+        [
+          "約78億人",
+          "2020年の人口。"
+        ]
+      ],
+      "explanation": "急激な人口の増加は「人口爆発」とよばれ、主に発展途上国で起きている。",
+      "added": true,
+      "set": "geo-01-m18"
     }
   ],
   'geo-02': [
@@ -1173,7 +2048,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAの島は、日本の東のはしにある。この島を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "日本の東西南北のはしの島",
+        "caption": "日本の東西南北のはしと南の島々",
         "view": {
           "lon": [
             118,
@@ -1198,6 +2073,18 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lon": 136.08,
             "lat": 20.43,
             "label": "B"
+          },
+          {
+            "lon": 122.93,
+            "lat": 24.45,
+            "label": "W"
+          }
+        ],
+        "labels": [
+          {
+            "lon": 142.2,
+            "lat": 27.1,
+            "text": "R"
           }
         ]
       },
@@ -1223,14 +2110,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "日本の北のはしの島で、北方領土の1つ。"
         ]
       ],
-      "explanation": "日本の東西南北のはしの島は、東が南鳥島、西が与那国島、南が沖ノ鳥島、北が択捉島である。"
+      "explanation": "日本の東西南北のはしの島は、東が南鳥島、西が与那国島、南が沖ノ鳥島、北が択捉島である。",
+      "set": "geo-02-m01"
     },
     {
       "level": "exam",
       "text": "地図中のBの島が波でけずられて沈むのを防ぐため、国が護岸工事を行った。その理由として、最も適切なものはどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "日本の南のはしの島",
+        "caption": "日本の東西南北のはしと南の島々",
         "view": {
           "lon": [
             118,
@@ -1242,11 +2130,31 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           ]
         },
         "grid": 10,
+        "fills": {
+          "JPN": "#fca5a5"
+        },
         "points": [
+          {
+            "lon": 153.98,
+            "lat": 24.28,
+            "label": "A"
+          },
           {
             "lon": 136.08,
             "lat": 20.43,
             "label": "B"
+          },
+          {
+            "lon": 122.93,
+            "lat": 24.45,
+            "label": "W"
+          }
+        ],
+        "labels": [
+          {
+            "lon": 142.2,
+            "lat": 27.1,
+            "text": "R"
           }
         ]
       },
@@ -1272,7 +2180,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "農業ができる土地はない。"
         ]
       ],
-      "explanation": "排他的経済水域は、海岸線から200海里までの、領海をのぞく範囲である。"
+      "explanation": "排他的経済水域は、海岸線から200海里までの、領海をのぞく範囲である。",
+      "set": "geo-02-m01"
     },
     {
       "level": "exam",
@@ -1303,16 +2212,22 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "国の主権が及ぶ陸地。"
         ]
       ],
-      "explanation": "排他的経済水域では、ほかの国の船も自由に通ることができる。"
+      "explanation": "排他的経済水域では、ほかの国の船も自由に通ることができる。",
+      "set": "geo-02-m02"
     },
     {
       "level": "exam",
       "text": "地図中のCの県の県庁所在地はどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "東北地方のCの県",
+        "caption": "いくつかの県",
         "marks": {
-          "JP-03": "C"
+          "JP-03": "C",
+          "JP-17": "D",
+          "JP-21": "E",
+          "JP-27": "F",
+          "JP-40": "G",
+          "JP-10": "I"
         }
       },
       "read": [
@@ -1337,19 +2252,22 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "岩手市という市はない。"
         ]
       ],
-      "explanation": "県名と県庁所在地名がちがう県には、岩手県（盛岡市）のほか、宮城県（仙台市）や群馬県（前橋市）などがある。"
+      "explanation": "県名と県庁所在地名がちがう県には、岩手県（盛岡市）のほか、宮城県（仙台市）や群馬県（前橋市）などがある。",
+      "set": "geo-02-m03"
     },
     {
       "level": "exam",
       "text": "地図中のD〜Gの県のうち、県名と県庁所在地名がちがう県はどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "4つの県",
+        "caption": "いくつかの県",
         "marks": {
+          "JP-03": "C",
           "JP-17": "D",
           "JP-21": "E",
           "JP-27": "F",
-          "JP-40": "G"
+          "JP-40": "G",
+          "JP-10": "I"
         }
       },
       "read": [
@@ -1374,7 +2292,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "福岡県の県庁所在地は福岡市。"
         ]
       ],
-      "explanation": "県名と県庁所在地名がちがう県には、石川県（金沢市）のほか、愛知県（名古屋市）などがある。"
+      "explanation": "県名と県庁所在地名がちがう県には、石川県（金沢市）のほか、愛知県（名古屋市）などがある。",
+      "set": "geo-02-m03"
     },
     {
       "level": "exam",
@@ -1419,7 +2338,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "本州の北部の6県からなる。"
         ]
       ],
-      "explanation": "中部地方は、日本海側の北陸、内陸の中央高地、太平洋側の東海に分けられる。"
+      "explanation": "中部地方は、日本海側の北陸、内陸の中央高地、太平洋側の東海に分けられる。",
+      "set": "geo-02-m04"
     },
     {
       "level": "exam",
@@ -1430,6 +2350,10 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "name": "timeZone",
         "cities": [
           {
+            "name": "ニューヨーク",
+            "lon": -75
+          },
+          {
             "name": "ロンドン",
             "lon": 0
           },
@@ -1439,7 +2363,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           }
         ],
         "showTimes": false,
-        "from": -30,
+        "from": -90,
         "to": 180
       },
       "read": [
@@ -1453,7 +2377,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "時差は135÷15＝9時間。",
         "東にある東京のほうが時刻が進んでいるので、9時−9時間＝午前0時。"
       ],
-      "explanation": "東へ行くほど時刻は進み、西へ行くほど時刻はおくれる。"
+      "explanation": "東へ行くほど時刻は進み、西へ行くほど時刻はおくれる。",
+      "set": "geo-02-m05"
     },
     {
       "level": "exam",
@@ -1466,6 +2391,10 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           {
             "name": "ニューヨーク",
             "lon": -75
+          },
+          {
+            "name": "ロンドン",
+            "lon": 0
           },
           {
             "name": "東京",
@@ -1487,7 +2416,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "時差は210÷15＝14時間。",
         "東京の午後2時（14時）から14時間もどすと、3月1日の0時になる。"
       ],
-      "explanation": "西経と東経の地点の経度の差は、2つの数を足して求める。"
+      "explanation": "西経と東経の地点の経度の差は、2つの数を足して求める。",
+      "set": "geo-02-m05"
     },
     {
       "level": "exam",
@@ -1536,15 +2466,21 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "新潟県の島で、領土の問題はない。"
         ]
       ],
-      "explanation": "北方領土・竹島はいずれも日本固有の領土であり、日本は平和的な解決をめざしている。"
+      "explanation": "北方領土・竹島はいずれも日本固有の領土であり、日本は平和的な解決をめざしている。",
+      "set": "geo-02-m06"
     },
     {
       "level": "exam",
       "text": "地図中のIの県は、海に面していない内陸県である。Iの県はどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "関東地方のIの県",
+        "caption": "いくつかの県",
         "marks": {
+          "JP-03": "C",
+          "JP-17": "D",
+          "JP-21": "E",
+          "JP-27": "F",
+          "JP-40": "G",
           "JP-10": "I"
         }
       },
@@ -1570,7 +2506,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "太平洋と東京湾に面している。"
         ]
       ],
-      "explanation": "日本の内陸県は、群馬・栃木・埼玉・山梨・長野・岐阜・滋賀・奈良の8県である。"
+      "explanation": "日本の内陸県は、群馬・栃木・埼玉・山梨・長野・岐阜・滋賀・奈良の8県である。",
+      "set": "geo-02-m03"
     },
     {
       "level": "exam",
@@ -1628,7 +2565,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ヨーロッパの北部は北緯50度以上で、日本より北にある。"
         ]
       ],
-      "explanation": "日本と同じくらいの経度には、オーストラリアがある。"
+      "explanation": "日本と同じくらいの経度には、オーストラリアがある。",
+      "set": "geo-02-m07"
     },
     {
       "level": "exam",
@@ -1636,7 +2574,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のJ〜Lの都市を、日の出の時刻が早い順に並べなさい。",
       "figure": {
         "type": "japanMap",
-        "caption": "3つの都市",
+        "caption": "日本の都市と海",
         "points": [
           {
             "lon": 141.35,
@@ -1655,6 +2593,21 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lat": 33.59,
             "label": "L",
             "text": "福岡"
+          },
+          {
+            "lon": 143,
+            "lat": 39,
+            "label": "M"
+          },
+          {
+            "lon": 139.69,
+            "lat": 35.69,
+            "text": "東京"
+          },
+          {
+            "lon": 127.68,
+            "lat": 26.21,
+            "text": "那覇"
           }
         ]
       },
@@ -1676,7 +2629,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "最も西にあり、日の出がおそい。"
         ]
       ],
-      "explanation": "日本は東西に長いので、東と西で日の出の時刻に1時間以上の差がある。"
+      "explanation": "日本は東西に長いので、東と西で日の出の時刻に1時間以上の差がある。",
+      "set": "geo-02-m08"
     },
     {
       "level": "exam",
@@ -1734,19 +2688,48 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東京都と鳥取県では20倍以上の差がある。"
         ]
       ],
-      "explanation": "大都市に人口が集中する一方、人口が減り続けている地域もある。"
+      "explanation": "大都市に人口が集中する一方、人口が減り続けている地域もある。",
+      "set": "geo-02-m09"
     },
     {
       "level": "exam",
       "text": "地図中のMの海域は、暖流と寒流がぶつかる潮目（潮境）になっている。Mがよい漁場になる理由として、最も適切なものはどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "日本の周りの海流",
+        "caption": "日本の都市と海",
         "points": [
+          {
+            "lon": 141.35,
+            "lat": 43.06,
+            "label": "J",
+            "text": "札幌"
+          },
+          {
+            "lon": 135.5,
+            "lat": 34.69,
+            "label": "K",
+            "text": "大阪"
+          },
+          {
+            "lon": 130.4,
+            "lat": 33.59,
+            "label": "L",
+            "text": "福岡"
+          },
           {
             "lon": 143,
             "lat": 39,
             "label": "M"
+          },
+          {
+            "lon": 139.69,
+            "lat": 35.69,
+            "text": "東京"
+          },
+          {
+            "lon": 127.68,
+            "lat": 26.21,
+            "text": "那覇"
           }
         ]
       },
@@ -1772,25 +2755,46 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "流氷が見られるのはオホーツク海の冬だけである。"
         ]
       ],
-      "explanation": "三陸海岸の沖は、世界有数の漁場になっている。"
+      "explanation": "三陸海岸の沖は、世界有数の漁場になっている。",
+      "set": "geo-02-m08"
     },
     {
       "level": "exam",
       "text": "次の地図中のRの島々は、日本の東京都に属する島々である。この島々について述べた文として、最も適切なものはどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "日本の南の島々",
+        "caption": "日本の東西南北のはしと南の島々",
         "view": {
           "lon": [
-            130,
+            118,
             160
           ],
           "lat": [
             15,
-            37
+            48
           ]
         },
         "grid": 10,
+        "fills": {
+          "JPN": "#fca5a5"
+        },
+        "points": [
+          {
+            "lon": 153.98,
+            "lat": 24.28,
+            "label": "A"
+          },
+          {
+            "lon": 136.08,
+            "lat": 20.43,
+            "label": "B"
+          },
+          {
+            "lon": 122.93,
+            "lat": 24.45,
+            "label": "W"
+          }
+        ],
         "labels": [
           {
             "lon": 142.2,
@@ -1821,7 +2825,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "北方領土の説明である。"
         ]
       ],
-      "explanation": "小笠原諸島は、2011年に世界自然遺産に登録された。"
+      "explanation": "小笠原諸島は、2011年に世界自然遺産に登録された。",
+      "set": "geo-02-m01"
     },
     {
       "level": "exam",
@@ -1860,7 +2865,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東経約130度にある。"
         ]
       ],
-      "explanation": "日本の時刻は、東経135度の経線を基準にして決めている。"
+      "explanation": "日本の時刻は、東経135度の経線を基準にして決めている。",
+      "set": "geo-02-m10"
     },
     {
       "level": "exam",
@@ -1916,7 +2922,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "関東地方の南部を指す言葉で、中部地方の区分ではない。"
         ]
       ],
-      "explanation": "東海には、岐阜県の南部（美濃）や三重県をふくめることもある。"
+      "explanation": "東海には、岐阜県の南部（美濃）や三重県をふくめることもある。",
+      "set": "geo-02-m11"
     },
     {
       "level": "exam",
@@ -1954,7 +2961,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "135÷15＝9時間と求めている。"
         ]
       ],
-      "explanation": "時差を求めるときは、まず2つの地点の経度の差を求める。"
+      "explanation": "時差を求めるときは、まず2つの地点の経度の差を求める。",
+      "set": "geo-02-m12"
     },
     {
       "level": "exam",
@@ -1996,7 +3004,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "日本が返還を求めていることを書いている。"
         ]
       ],
-      "explanation": "日本は、北方領土の問題の平和的な解決をめざしている。"
+      "explanation": "日本は、北方領土の問題の平和的な解決をめざしている。",
+      "set": "geo-02-m13"
     },
     {
       "level": "exam",
@@ -2048,7 +3057,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東西の広がり（経度）を読み取っている。"
         ]
       ],
-      "explanation": "南北に長い日本では、北と南で気候が大きくちがう。"
+      "explanation": "南北に長い日本では、北と南で気候が大きくちがう。",
+      "set": "geo-02-m14"
     },
     {
       "level": "exam",
@@ -2056,8 +3066,31 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "次の地図の東京と那覇は、どちらも日本の標準時を使っている。2つの都市で同じ時刻でも日の出の時刻がちがう理由を、「経度」という語を使って書きなさい。",
       "figure": {
         "type": "japanMap",
-        "caption": "東京と那覇",
+        "caption": "日本の都市と海",
         "points": [
+          {
+            "lon": 141.35,
+            "lat": 43.06,
+            "label": "J",
+            "text": "札幌"
+          },
+          {
+            "lon": 135.5,
+            "lat": 34.69,
+            "label": "K",
+            "text": "大阪"
+          },
+          {
+            "lon": 130.4,
+            "lat": 33.59,
+            "label": "L",
+            "text": "福岡"
+          },
+          {
+            "lon": 143,
+            "lat": 39,
+            "label": "M"
+          },
           {
             "lon": 139.69,
             "lat": 35.69,
@@ -2085,7 +3118,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東のほうが日の出が早いことを書いている。"
         ]
       ],
-      "explanation": "那覇の日の出は、東京より1時間ほどおそい。"
+      "explanation": "那覇の日の出は、東京より1時間ほどおそい。",
+      "set": "geo-02-m08"
     },
     {
       "level": "exam",
@@ -2142,7 +3176,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地域の中心都市が県庁所在地になったことを書いている。"
         ]
       ],
-      "explanation": "明治時代の廃藩置県のあとに、県の名前と県庁の場所が決められた。"
+      "explanation": "明治時代の廃藩置県のあとに、県の名前と県庁の場所が決められた。",
+      "set": "geo-02-m15"
     },
     {
       "level": "exam",
@@ -2175,7 +3210,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地域の特色をとらえやすくなることを書いている。"
         ]
       ],
-      "explanation": "地域区分には、7地方区分のほか、気候や産業による区分などがある。"
+      "explanation": "地域区分には、7地方区分のほか、気候や産業による区分などがある。",
+      "set": "geo-02-m16"
     },
     {
       "level": "exam",
@@ -2214,15 +3250,16 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "排他的経済水域という語を使っている。"
         ]
       ],
-      "explanation": "排他的経済水域では、ほかの国の船も自由に通ることができる。"
+      "explanation": "排他的経済水域では、ほかの国の船も自由に通ることができる。",
+      "set": "geo-02-m17"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の地図の与那国島と南鳥島は、どちらも日本の領土である。日本の西と東のはしの島の経度の差から、日本の東と西で日の出の時刻にどのくらいの差があるかを、求め方とともに書きなさい。",
+      "text": "次の地図のWの島（与那国島）とAの島（南鳥島）は、どちらも日本の領土である。日本の西と東のはしの島の経度の差から、日本の東と西で日の出の時刻にどのくらいの差があるかを、求め方とともに書きなさい。",
       "figure": {
         "type": "worldMap",
-        "caption": "日本の西と東のはし",
+        "caption": "日本の東西南北のはしと南の島々",
         "view": {
           "lon": [
             118,
@@ -2234,16 +3271,31 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           ]
         },
         "grid": 10,
+        "fills": {
+          "JPN": "#fca5a5"
+        },
         "points": [
-          {
-            "lon": 122.93,
-            "lat": 24.45,
-            "text": "与那国島"
-          },
           {
             "lon": 153.98,
             "lat": 24.28,
-            "text": "南鳥島"
+            "label": "A"
+          },
+          {
+            "lon": 136.08,
+            "lat": 20.43,
+            "label": "B"
+          },
+          {
+            "lon": 122.93,
+            "lat": 24.45,
+            "label": "W"
+          }
+        ],
+        "labels": [
+          {
+            "lon": 142.2,
+            "lat": 27.1,
+            "text": "R"
           }
         ]
       },
@@ -2262,7 +3314,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "15度で1時間として約2時間と求めている。"
         ]
       ],
-      "explanation": "日本の東と西では、太陽の位置に大きな差がある。"
+      "explanation": "日本の東と西では、太陽の位置に大きな差がある。",
+      "set": "geo-02-m01"
     },
     {
       "level": "exam",
@@ -2300,7 +3353,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東京の朝はロンドンでは前の日の夜になることを書いている。"
         ]
       ],
-      "explanation": "国際電話をかけたり、海外のスポーツの中継を見たりするときは、時差に注意する。"
+      "explanation": "国際電話をかけたり、海外のスポーツの中継を見たりするときは、時差に注意する。",
+      "set": "geo-02-m12"
     },
     {
       "level": "exam",
@@ -2351,7 +3405,684 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "面積の割に人口が少なく、人口密度が低いことを書いている。"
         ]
       ],
-      "explanation": "北海道は都道府県で最も面積が広く、香川県は最もせまい。"
+      "explanation": "北海道は都道府県で最も面積が広く、香川県は最もせまい。",
+      "set": "geo-02-m18"
+    },
+    {
+      "level": "exam",
+      "text": "国の領域を表した図で、領海は海岸線から何海里までの範囲か。",
+      "figure": {
+        "type": "diagram",
+        "name": "territory"
+      },
+      "read": [
+        "図は、領土・領海・排他的経済水域などの範囲を表している。",
+        "領海は、海岸線から12海里までの範囲である。"
+      ],
+      "choices": [
+        [
+          "12海里",
+          "資料では、約22km。"
+        ],
+        [
+          "200海里",
+          "排他的経済水域の範囲（領海をふくむ）。"
+        ],
+        [
+          "3海里",
+          "日本の領海は12海里。"
+        ],
+        [
+          "50海里",
+          "領海の範囲ではない。"
+        ]
+      ],
+      "explanation": "領土と領海の上空を領空といい、その国の主権がおよぶ。",
+      "added": true,
+      "set": "geo-02-m02"
+    },
+    {
+      "level": "exam",
+      "text": "日本の7地方区分の地図で、Hの県（長野県）がふくまれる地方は、いくつの県からなるか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "日本の7地方区分",
+        "fills": {
+          "JP-15": "#fde68a",
+          "JP-16": "#fde68a",
+          "JP-17": "#fde68a",
+          "JP-18": "#fde68a",
+          "JP-19": "#fde68a",
+          "JP-20": "#fde68a",
+          "JP-21": "#fde68a",
+          "JP-22": "#fde68a",
+          "JP-23": "#fde68a"
+        },
+        "marks": {
+          "JP-20": "H"
+        }
+      },
+      "read": [
+        "地図で、Hの県と同じ色にぬられた県を数える。",
+        "中部地方は、新潟・富山・石川・福井・山梨・長野・岐阜・静岡・愛知の9県である。"
+      ],
+      "choices": [
+        [
+          "9県",
+          "中部地方は、7地方の中で最も県の数が多い。"
+        ],
+        [
+          "6県",
+          "東北地方の県の数。"
+        ],
+        [
+          "7県",
+          "関東地方の都県の数。"
+        ],
+        [
+          "4県",
+          "四国地方の県の数。"
+        ]
+      ],
+      "explanation": "7地方区分は、都道府県をまとめて地域の特色をとらえるのに使われる。",
+      "added": true,
+      "set": "geo-02-m04"
+    },
+    {
+      "level": "exam",
+      "text": "日本の領土をめぐる問題の表で、ロシアが不法に占拠しているとされる島々はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本の領土をめぐる問題",
+        "columns": [
+          "島",
+          "現在の状況"
+        ],
+        "rows": [
+          [
+            "北方領土",
+            "ロシアが不法に占拠している"
+          ],
+          [
+            "X",
+            "韓国が不法に占拠している"
+          ],
+          [
+            "尖閣諸島",
+            "日本が実効支配しており、領有権の問題は存在しない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「現在の状況」の列から、ロシアの行を探す。",
+        "その行の島は、北方領土である。"
+      ],
+      "choices": [
+        [
+          "北方領土",
+          "択捉島・国後島・色丹島・歯舞群島。"
+        ],
+        [
+          "竹島",
+          "表のXで、韓国が不法に占拠している。"
+        ],
+        [
+          "尖閣諸島",
+          "日本が実効支配している。"
+        ],
+        [
+          "沖ノ鳥島",
+          "日本の南のはしの島で、表にはない。"
+        ]
+      ],
+      "explanation": "日本は、北方領土の返還をロシアに求め続けている。",
+      "added": true,
+      "set": "geo-02-m06"
+    },
+    {
+      "level": "exam",
+      "text": "日本と同じくらいの緯度の都市の表で、アテネがある国はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本と同じくらいの緯度の都市",
+        "columns": [
+          "都市",
+          "国",
+          "緯度"
+        ],
+        "rows": [
+          [
+            "東京",
+            "日本",
+            "北緯約36度"
+          ],
+          [
+            "テヘラン",
+            "イラン",
+            "北緯約36度"
+          ],
+          [
+            "アテネ",
+            "ギリシャ",
+            "北緯約38度"
+          ],
+          [
+            "サンフランシスコ",
+            "アメリカ",
+            "北緯約38度"
+          ]
+        ]
+      },
+      "read": [
+        "表の「アテネ」の行を見る。",
+        "国の列にギリシャと書かれている。"
+      ],
+      "choices": [
+        [
+          "ギリシャ",
+          "ヨーロッパの南部の国。"
+        ],
+        [
+          "イラン",
+          "表では、テヘランの国。"
+        ],
+        [
+          "日本",
+          "表では、東京の国。"
+        ],
+        [
+          "イタリア",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "日本は、地中海の周りの国々とほぼ同じ緯度にある。",
+      "added": true,
+      "set": "geo-02-m07"
+    },
+    {
+      "level": "exam",
+      "text": "人口の多い都道府県と少ない都道府県の表で、人口が2番目に多い都道府県はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "人口の多い都道府県と少ない都道府県（おおよその値）",
+        "columns": [
+          "",
+          "都道府県",
+          "人口（万人）"
+        ],
+        "rows": [
+          [
+            "多い順1位",
+            "東京都",
+            "1400"
+          ],
+          [
+            "多い順2位",
+            "神奈川県",
+            "920"
+          ],
+          [
+            "少ない順1位",
+            "鳥取県",
+            "54"
+          ],
+          [
+            "少ない順2位",
+            "島根県",
+            "66"
+          ]
+        ]
+      },
+      "read": [
+        "表の「多い順2位」の行を見る。",
+        "神奈川県と書かれている。"
+      ],
+      "choices": [
+        [
+          "神奈川県",
+          "東京都のとなりの県で、人口は約920万人。"
+        ],
+        [
+          "東京都",
+          "資料では、多い順の1位。"
+        ],
+        [
+          "大阪府",
+          "表には書かれていない。"
+        ],
+        [
+          "鳥取県",
+          "人口が少ない県で、表の少ない順に入る。"
+        ]
+      ],
+      "explanation": "人口は、東京を中心とする大都市圏に集まっている。",
+      "added": true,
+      "set": "geo-02-m09"
+    },
+    {
+      "level": "exam",
+      "text": "日本の標準時子午線の地図で、Nの線の経度はいくつか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "日本の標準時子午線",
+        "points": [
+          {
+            "lon": 135,
+            "lat": 34.65,
+            "label": "N",
+            "text": "東経135度"
+          }
+        ]
+      },
+      "read": [
+        "地図のNの線には、東経135度と書かれている。",
+        "日本の標準時は、東経135度の経線を基準にしている。"
+      ],
+      "choices": [
+        [
+          "東経135度",
+          "兵庫県明石市を通る経線。"
+        ],
+        [
+          "東経140度",
+          "標準時子午線ではない。"
+        ],
+        [
+          "西経135度",
+          "日本は東経の側にある。"
+        ],
+        [
+          "経度0度",
+          "ロンドンを通る本初子午線。"
+        ]
+      ],
+      "explanation": "地球は24時間で360度回るので、経度15度で1時間の時差が生まれる。",
+      "added": true,
+      "set": "geo-02-m10"
+    },
+    {
+      "level": "exam",
+      "text": "中部地方の3つの地域の地図で、日本海側の地域を何というか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "中部地方の3つの地域",
+        "fills": {
+          "JP-15": "#bfdbfe",
+          "JP-16": "#bfdbfe",
+          "JP-17": "#bfdbfe",
+          "JP-18": "#bfdbfe",
+          "JP-19": "#fde68a",
+          "JP-20": "#fde68a",
+          "JP-21": "#fde68a",
+          "JP-22": "#fecaca",
+          "JP-23": "#fecaca"
+        },
+        "legend": [
+          [
+            "北陸",
+            "#bfdbfe"
+          ],
+          [
+            "中央高地",
+            "#fde68a"
+          ],
+          [
+            "東海",
+            "#fecaca"
+          ]
+        ]
+      },
+      "read": [
+        "地図で、日本海に面した県の地域を探す。",
+        "新潟・富山・石川・福井の4県を北陸という。"
+      ],
+      "choices": [
+        [
+          "北陸",
+          "冬に雪が多い地域。"
+        ],
+        [
+          "東海",
+          "太平洋側の地域。"
+        ],
+        [
+          "中央高地",
+          "資料では、内陸の地域。"
+        ],
+        [
+          "近畿",
+          "中部地方ではない。"
+        ]
+      ],
+      "explanation": "中部地方は、北陸・中央高地・東海の3つに分けられることが多い。",
+      "added": true,
+      "set": "geo-02-m11"
+    },
+    {
+      "level": "exam",
+      "text": "北方領土の地図で、Pの島々にふくまれない島はどれか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "北方領土",
+        "view": {
+          "lon": [
+            139,
+            150
+          ],
+          "lat": [
+            41,
+            46
+          ]
+        },
+        "points": [
+          {
+            "lon": 146.6,
+            "lat": 44,
+            "label": "P"
+          }
+        ]
+      },
+      "read": [
+        "地図のPは、北海道の東にある北方領土である。",
+        "北方領土は、択捉島・国後島・色丹島・歯舞群島である。"
+      ],
+      "choices": [
+        [
+          "竹島",
+          "島根県の島で、北方領土ではない。"
+        ],
+        [
+          "択捉島",
+          "北方領土で、日本の北のはしの島。"
+        ],
+        [
+          "国後島",
+          "資料では、北方領土の島。"
+        ],
+        [
+          "色丹島",
+          "資料では、北方領土の島。"
+        ]
+      ],
+      "explanation": "北方領土は日本固有の領土で、日本は返還を求めている。",
+      "added": true,
+      "set": "geo-02-m13"
+    },
+    {
+      "level": "exam",
+      "text": "日本の東西南北のはしの表で、日本の北のはしの島はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本の東西南北のはし",
+        "columns": [
+          "はし",
+          "島",
+          "緯度・経度"
+        ],
+        "rows": [
+          [
+            "北",
+            "択捉島",
+            "北緯約46度"
+          ],
+          [
+            "南",
+            "沖ノ鳥島",
+            "北緯約20度"
+          ],
+          [
+            "東",
+            "南鳥島",
+            "東経約154度"
+          ],
+          [
+            "西",
+            "与那国島",
+            "東経約123度"
+          ]
+        ]
+      },
+      "read": [
+        "表の「北」の行を見る。",
+        "択捉島と書かれている。"
+      ],
+      "choices": [
+        [
+          "択捉島",
+          "北緯約46度にある。"
+        ],
+        [
+          "沖ノ鳥島",
+          "資料では、南のはしの島。"
+        ],
+        [
+          "南鳥島",
+          "資料では、東のはしの島。"
+        ],
+        [
+          "与那国島",
+          "資料では、西のはしの島。"
+        ]
+      ],
+      "explanation": "日本の南のはしの沖ノ鳥島は、東京都に属している。",
+      "added": true,
+      "set": "geo-02-m14"
+    },
+    {
+      "level": "exam",
+      "text": "県名と県庁所在地名がちがう県の表で、宮城県の県庁所在地はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "県名と県庁所在地名がちがう県（一部）",
+        "columns": [
+          "県",
+          "県庁所在地",
+          "地方"
+        ],
+        "rows": [
+          [
+            "岩手県",
+            "盛岡市",
+            "東北"
+          ],
+          [
+            "宮城県",
+            "仙台市",
+            "東北"
+          ],
+          [
+            "茨城県",
+            "水戸市",
+            "関東"
+          ],
+          [
+            "栃木県",
+            "宇都宮市",
+            "関東"
+          ],
+          [
+            "群馬県",
+            "前橋市",
+            "関東"
+          ]
+        ]
+      },
+      "read": [
+        "表の「宮城県」の行を見る。",
+        "仙台市と書かれている。"
+      ],
+      "choices": [
+        [
+          "仙台市",
+          "東北地方で最も人口の多い都市。"
+        ],
+        [
+          "盛岡市",
+          "表では、岩手県の県庁所在地。"
+        ],
+        [
+          "水戸市",
+          "表では、茨城県の県庁所在地。"
+        ],
+        [
+          "宮城市",
+          "この名前の市はない。"
+        ]
+      ],
+      "explanation": "県名と県庁所在地名がちがう県は、全部で18ある。",
+      "added": true,
+      "set": "geo-02-m15"
+    },
+    {
+      "level": "exam",
+      "text": "日本の7地方区分の地図で、Qの県（愛知県）がふくまれる地方はどれか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "日本の7地方区分",
+        "fills": {
+          "JP-01": "#bfdbfe",
+          "JP-02": "#fde68a",
+          "JP-13": "#fecaca",
+          "JP-23": "#bbf7d0",
+          "JP-27": "#ddd6fe",
+          "JP-34": "#fbcfe8",
+          "JP-40": "#fed7aa"
+        },
+        "marks": {
+          "JP-23": "Q"
+        }
+      },
+      "read": [
+        "地図のQは、愛知県である。",
+        "愛知県は、中部地方にふくまれる。"
+      ],
+      "choices": [
+        [
+          "中部地方",
+          "愛知県は、中部地方の太平洋側の東海にある。"
+        ],
+        [
+          "近畿地方",
+          "大阪府や京都府などがある地方。"
+        ],
+        [
+          "関東地方",
+          "東京都などがある地方。"
+        ],
+        [
+          "中国・四国地方",
+          "広島県などがある地方。"
+        ]
+      ],
+      "explanation": "愛知県の名古屋市は、中部地方の中心の都市である。",
+      "added": true,
+      "set": "geo-02-m16"
+    },
+    {
+      "level": "exam",
+      "text": "海の範囲の表で、排他的経済水域は海岸線から何海里までか。",
+      "figure": {
+        "type": "table",
+        "caption": "海の範囲",
+        "columns": [
+          "範囲",
+          "海岸線からの距離"
+        ],
+        "rows": [
+          [
+            "領海",
+            "12海里（約22km）まで"
+          ],
+          [
+            "排他的経済水域",
+            "200海里（約370km）まで（領海をのぞく）"
+          ]
+        ]
+      },
+      "read": [
+        "表の「排他的経済水域」の行を見る。",
+        "200海里（約370km）までと書かれている。"
+      ],
+      "choices": [
+        [
+          "200海里",
+          "領海をのぞく、海岸線から200海里までの範囲。"
+        ],
+        [
+          "12海里",
+          "表では、領海の範囲。"
+        ],
+        [
+          "22海里",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "370海里",
+          "370は約370kmのことで、海里ではない。"
+        ]
+      ],
+      "explanation": "日本の排他的経済水域は、国土の面積の10倍以上の広さがある。",
+      "added": true,
+      "set": "geo-02-m17"
+    },
+    {
+      "level": "exam",
+      "text": "3つの都道府県の面積と人口の表で、人口密度が最も高い都道府県はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "3つの都道府県の面積と人口（おおよその値）",
+        "columns": [
+          "都道府県",
+          "面積（万km²）",
+          "人口（万人）",
+          "人口密度（人/km²）"
+        ],
+        "rows": [
+          [
+            "北海道",
+            "8.3",
+            "510",
+            "約60"
+          ],
+          [
+            "東京都",
+            "0.2",
+            "1400",
+            "約6400"
+          ],
+          [
+            "香川県",
+            "0.2",
+            "93",
+            "約500"
+          ]
+        ]
+      },
+      "read": [
+        "表の「人口密度」の列で、最も大きい数を探す。",
+        "東京都の人口密度が最も高い。"
+      ],
+      "choices": [
+        [
+          "東京都",
+          "面積がせまく、人口がとても多い。"
+        ],
+        [
+          "北海道",
+          "約60人/km²で最も低い。"
+        ],
+        [
+          "香川県",
+          "面積は最も小さいが、人口密度は東京都より低い。"
+        ],
+        [
+          "3つとも同じ",
+          "表では、ちがう。"
+        ]
+      ],
+      "explanation": "東京都の人口密度は、北海道の100倍以上である。",
+      "added": true,
+      "set": "geo-02-m18"
     }
   ],
   'geo-03': [
@@ -2359,10 +4090,34 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "level": "exam",
       "text": "次の雨温図Aにあてはまる気候帯はどれか。",
       "figure": {
-        "type": "climate",
-        "station": "singapore",
-        "hideName": true,
-        "label": "A"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "singapore",
+            "hideName": true,
+            "label": "A"
+          },
+          {
+            "type": "climate",
+            "station": "riyadh",
+            "hideName": true,
+            "label": "B"
+          },
+          {
+            "type": "climate",
+            "station": "lisbon",
+            "hideName": true,
+            "label": "C"
+          },
+          {
+            "type": "climate",
+            "station": "barrow",
+            "hideName": true,
+            "label": "D"
+          }
+        ],
+        "caption": "4つの地点の雨温図"
       },
       "read": [
         "折れ線（気温）は1年中25℃をこえ、季節による変化がほとんどない。",
@@ -2386,16 +4141,41 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "冷帯なら、冬に気温が0℃を大きく下回る。"
         ]
       ],
-      "explanation": "Aは赤道に近いシンガポールで、1年中高温で雨の多い熱帯雨林気候である。"
+      "explanation": "Aは赤道に近いシンガポールで、1年中高温で雨の多い熱帯雨林気候である。",
+      "set": "geo-03-m01"
     },
     {
       "level": "exam",
       "text": "次の雨温図Bの地点の気候の特色として、最も適切なものはどれか。",
       "figure": {
-        "type": "climate",
-        "station": "riyadh",
-        "hideName": true,
-        "label": "B"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "singapore",
+            "hideName": true,
+            "label": "A"
+          },
+          {
+            "type": "climate",
+            "station": "riyadh",
+            "hideName": true,
+            "label": "B"
+          },
+          {
+            "type": "climate",
+            "station": "lisbon",
+            "hideName": true,
+            "label": "C"
+          },
+          {
+            "type": "climate",
+            "station": "barrow",
+            "hideName": true,
+            "label": "D"
+          }
+        ],
+        "caption": "4つの地点の雨温図"
       },
       "read": [
         "棒（降水量）がほとんど見えず、1年を通して雨がとても少ない。",
@@ -2419,7 +4199,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "熱帯雨林気候の特色である。"
         ]
       ],
-      "explanation": "Bはサウジアラビアのリヤドで、乾燥帯の砂漠気候に属する。"
+      "explanation": "Bはサウジアラビアのリヤドで、乾燥帯の砂漠気候に属する。",
+      "set": "geo-03-m01"
     },
     {
       "level": "exam",
@@ -2469,16 +4250,41 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "Ⅰは冬に大きく冷えこむので、バンコクではない。"
         ]
       ],
-      "explanation": "ヤクーツクは、冬と夏の気温の差が60℃以上になる。"
+      "explanation": "ヤクーツクは、冬と夏の気温の差が60℃以上になる。",
+      "set": "geo-03-m02"
     },
     {
       "level": "exam",
       "text": "次の雨温図Cの地点の、夏と冬の降水量の特色として、最も適切なものはどれか。",
       "figure": {
-        "type": "climate",
-        "station": "lisbon",
-        "hideName": true,
-        "label": "C"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "singapore",
+            "hideName": true,
+            "label": "A"
+          },
+          {
+            "type": "climate",
+            "station": "riyadh",
+            "hideName": true,
+            "label": "B"
+          },
+          {
+            "type": "climate",
+            "station": "lisbon",
+            "hideName": true,
+            "label": "C"
+          },
+          {
+            "type": "climate",
+            "station": "barrow",
+            "hideName": true,
+            "label": "D"
+          }
+        ],
+        "caption": "4つの地点の雨温図"
       },
       "read": [
         "棒（降水量）を見ると、夏の6〜8月はほとんど雨が降らない。",
@@ -2502,16 +4308,41 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "夏と冬で大きな差がある。"
         ]
       ],
-      "explanation": "Cはポルトガルのリスボンで、夏の乾燥に強いオリーブやぶどうの栽培がさかんである。"
+      "explanation": "Cはポルトガルのリスボンで、夏の乾燥に強いオリーブやぶどうの栽培がさかんである。",
+      "set": "geo-03-m01"
     },
     {
       "level": "exam",
       "text": "次の雨温図Dの地点の気候帯はどれか。",
       "figure": {
-        "type": "climate",
-        "station": "barrow",
-        "hideName": true,
-        "label": "D"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "singapore",
+            "hideName": true,
+            "label": "A"
+          },
+          {
+            "type": "climate",
+            "station": "riyadh",
+            "hideName": true,
+            "label": "B"
+          },
+          {
+            "type": "climate",
+            "station": "lisbon",
+            "hideName": true,
+            "label": "C"
+          },
+          {
+            "type": "climate",
+            "station": "barrow",
+            "hideName": true,
+            "label": "D"
+          }
+        ],
+        "caption": "4つの地点の雨温図"
       },
       "read": [
         "折れ線（気温）は、最も暖かい月でも10℃に届かない。",
@@ -2535,7 +4366,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "乾燥帯は、降水量の少なさで決まる。"
         ]
       ],
-      "explanation": "Dはアラスカ北部のウトキアグヴィク（バロー）で、寒帯のツンドラ気候である。"
+      "explanation": "Dはアラスカ北部のウトキアグヴィク（バロー）で、寒帯のツンドラ気候である。",
+      "set": "geo-03-m01"
     },
     {
       "level": "exam",
@@ -2566,7 +4398,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "熱帯なら、最も寒い月でも18℃以上ある。"
         ]
       ],
-      "explanation": "冷帯には、タイガとよばれる針葉樹の森林が広がる。"
+      "explanation": "冷帯には、タイガとよばれる針葉樹の森林が広がる。",
+      "set": "geo-03-m03"
     },
     {
       "level": "exam",
@@ -2615,7 +4448,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "屋根の傾きを急にするなど、雪に備えた家がある。"
         ]
       ],
-      "explanation": "住居の材料や形は、その土地の気候や手に入る材料によってちがう。"
+      "explanation": "住居の材料や形は、その土地の気候や手に入る材料によってちがう。",
+      "set": "geo-03-m04"
     },
     {
       "level": "exam",
@@ -2660,7 +4494,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アンデスの高地は内陸の山の上にある。"
         ]
       ],
-      "explanation": "アンデスの高地では、標高に合わせて、じゃがいもの栽培やリャマ・アルパカの放牧が行われている。"
+      "explanation": "アンデスの高地では、標高に合わせて、じゃがいもの栽培やリャマ・アルパカの放牧が行われている。",
+      "set": "geo-03-m05"
     },
     {
       "level": "exam",
@@ -2713,7 +4548,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表の4行目にすでにある。"
         ]
       ],
-      "explanation": "キリスト教・イスラム教・仏教は、民族をこえて広がり、三大宗教とよばれる。"
+      "explanation": "キリスト教・イスラム教・仏教は、民族をこえて広がり、三大宗教とよばれる。",
+      "set": "geo-03-m06"
     },
     {
       "level": "exam",
@@ -2762,7 +4598,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表の食べ物の行と合う。"
         ]
       ],
-      "explanation": "イスラム教のきまりで食べてよいとされた食品は「ハラール」とよばれる。"
+      "explanation": "イスラム教のきまりで食べてよいとされた食品は「ハラール」とよばれる。",
+      "set": "geo-03-m07"
     },
     {
       "level": "exam",
@@ -2809,16 +4646,41 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "キリスト教（カトリック）の信者が多い。"
         ]
       ],
-      "explanation": "東南アジアでは、国によって主に信仰されている宗教がちがう。"
+      "explanation": "東南アジアでは、国によって主に信仰されている宗教がちがう。",
+      "set": "geo-03-m08"
     },
     {
       "level": "exam",
       "text": "次の雨温図Iは、標高の高い所にある都市のものである。この都市の気候の特色として、最も適切なものはどれか。",
       "figure": {
-        "type": "climate",
-        "station": "lapaz",
-        "hideName": true,
-        "label": "I"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "lapaz",
+            "hideName": true,
+            "label": "I"
+          },
+          {
+            "type": "climate",
+            "station": "kinshasa",
+            "hideName": true,
+            "label": "K"
+          },
+          {
+            "type": "climate",
+            "station": "yakutsk",
+            "hideName": true,
+            "label": "L"
+          },
+          {
+            "type": "climate",
+            "station": "alicesprings",
+            "hideName": true,
+            "label": "N"
+          }
+        ],
+        "caption": "4つの地点の雨温図"
       },
       "read": [
         "折れ線（気温）は1年中5〜10℃ほどで、季節による差が小さい。",
@@ -2842,7 +4704,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "冬（6〜8月）には雨が少なくなる。"
         ]
       ],
-      "explanation": "Iはボリビアのラパスで、アンデス山脈の高地にある。"
+      "explanation": "Iはボリビアのラパスで、アンデス山脈の高地にある。",
+      "set": "geo-03-m09"
     },
     {
       "level": "exam",
@@ -2889,7 +4752,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "冬は0℃を下回る冷帯の地点である。"
         ]
       ],
-      "explanation": "最も寒い月の気温は、熱帯・温帯・冷帯を分ける目安になる。"
+      "explanation": "最も寒い月の気温は、熱帯・温帯・冷帯を分ける目安になる。",
+      "set": "geo-03-m10"
     },
     {
       "level": "exam",
@@ -2928,7 +4792,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "52＋56＋118＝226。",
         "答えは226mm。"
       ],
-      "explanation": "雨温図の棒の高さは、その月の降水量を表している。"
+      "explanation": "雨温図の棒の高さは、その月の降水量を表している。",
+      "set": "geo-03-m11"
     },
     {
       "level": "exam",
@@ -2982,7 +4847,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "小麦やオリーブの栽培が多い気候である。"
         ]
       ],
-      "explanation": "アジアの季節風（モンスーン）の影響を受ける地域では、稲作がさかんである。"
+      "explanation": "アジアの季節風（モンスーン）の影響を受ける地域では、稲作がさかんである。",
+      "set": "geo-03-m12"
     },
     {
       "level": "exam",
@@ -3030,7 +4896,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "温帯のアジアの地域のくらしである。"
         ]
       ],
-      "explanation": "近年は、寒帯の地域でも定住化が進み、くらしが変わってきている。"
+      "explanation": "近年は、寒帯の地域でも定住化が進み、くらしが変わってきている。",
+      "set": "geo-03-m13"
     },
     {
       "level": "exam",
@@ -3079,17 +4946,42 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "冬の寒さに備えた住居が中心になる。"
         ]
       ],
-      "explanation": "東南アジアの熱帯の地域では、高床の住居が多く見られる。"
+      "explanation": "東南アジアの熱帯の地域では、高床の住居が多く見られる。",
+      "set": "geo-03-m14"
     },
     {
       "level": "exam",
       "kind": "written",
       "text": "次の雨温図Kは、アフリカの赤道から少し離れた地域のものである。この地域の降水量の特色を、「雨季」「乾季」という語を使って書きなさい。",
       "figure": {
-        "type": "climate",
-        "station": "kinshasa",
-        "hideName": true,
-        "label": "K"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "lapaz",
+            "hideName": true,
+            "label": "I"
+          },
+          {
+            "type": "climate",
+            "station": "kinshasa",
+            "hideName": true,
+            "label": "K"
+          },
+          {
+            "type": "climate",
+            "station": "yakutsk",
+            "hideName": true,
+            "label": "L"
+          },
+          {
+            "type": "climate",
+            "station": "alicesprings",
+            "hideName": true,
+            "label": "N"
+          }
+        ],
+        "caption": "4つの地点の雨温図"
       },
       "read": [
         "棒（降水量）を見ると、雨の多い月と、ほとんど降らない月がある。",
@@ -3106,7 +4998,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "雨の少ない時期があることを書いている。"
         ]
       ],
-      "explanation": "Kはコンゴ民主共和国のキンシャサで、雨季と乾季のある熱帯のサバナ気候に近い。たけの高い草原にまばらに木が生える。"
+      "explanation": "Kはコンゴ民主共和国のキンシャサで、雨季と乾季のある熱帯のサバナ気候に近い。たけの高い草原にまばらに木が生える。",
+      "set": "geo-03-m09"
     },
     {
       "level": "exam",
@@ -3144,17 +5037,42 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "季節による差が小さいことを書いている。"
         ]
       ],
-      "explanation": "Ⅰは季節風の影響を受ける東京、Ⅱは偏西風の影響を受けるパリである。"
+      "explanation": "Ⅰは季節風の影響を受ける東京、Ⅱは偏西風の影響を受けるパリである。",
+      "set": "geo-03-m15"
     },
     {
       "level": "exam",
       "kind": "written",
       "text": "次の雨温図Lは、シベリアの都市のものである。この地域で、建物を高床にする理由を、「永久凍土」という語を使って書きなさい。",
       "figure": {
-        "type": "climate",
-        "station": "yakutsk",
-        "hideName": true,
-        "label": "L"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "lapaz",
+            "hideName": true,
+            "label": "I"
+          },
+          {
+            "type": "climate",
+            "station": "kinshasa",
+            "hideName": true,
+            "label": "K"
+          },
+          {
+            "type": "climate",
+            "station": "yakutsk",
+            "hideName": true,
+            "label": "L"
+          },
+          {
+            "type": "climate",
+            "station": "alicesprings",
+            "hideName": true,
+            "label": "N"
+          }
+        ],
+        "caption": "4つの地点の雨温図"
       },
       "read": [
         "冬は−40℃近くまで下がり、地面の下は1年中こおっている。",
@@ -3171,7 +5089,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "建物がかたむくのを防ぐことを書いている。"
         ]
       ],
-      "explanation": "永久凍土は、2年以上こおったままの地面である。"
+      "explanation": "永久凍土は、2年以上こおったままの地面である。",
+      "set": "geo-03-m09"
     },
     {
       "level": "exam",
@@ -3214,17 +5133,42 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "標高によって利用がちがうことを書いている。"
         ]
       ],
-      "explanation": "標高が100m上がるごとに、気温はおよそ0.6℃下がる。"
+      "explanation": "標高が100m上がるごとに、気温はおよそ0.6℃下がる。",
+      "set": "geo-03-m16"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の雨温図Mは、地中海の沿岸の都市のものである。この地域でオリーブやぶどうが多く栽培される理由を、雨温図から読み取れる気候の特色にふれて書きなさい。",
+      "text": "次の雨温図Cは、地中海の沿岸の都市のものである。この地域でオリーブやぶどうが多く栽培される理由を、雨温図から読み取れる気候の特色にふれて書きなさい。",
       "figure": {
-        "type": "climate",
-        "station": "lisbon",
-        "hideName": true,
-        "label": "M"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "singapore",
+            "hideName": true,
+            "label": "A"
+          },
+          {
+            "type": "climate",
+            "station": "riyadh",
+            "hideName": true,
+            "label": "B"
+          },
+          {
+            "type": "climate",
+            "station": "lisbon",
+            "hideName": true,
+            "label": "C"
+          },
+          {
+            "type": "climate",
+            "station": "barrow",
+            "hideName": true,
+            "label": "D"
+          }
+        ],
+        "caption": "4つの地点の雨温図"
       },
       "read": [
         "棒（降水量）を見ると、夏はほとんど雨が降らず、冬に雨が多い。",
@@ -3241,7 +5185,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "乾燥に強い作物であることを書いている。"
         ]
       ],
-      "explanation": "地中海性気候の地域では、冬に小麦を育てる農業も行われる。"
+      "explanation": "地中海性気候の地域では、冬に小麦を育てる農業も行われる。",
+      "set": "geo-03-m01"
     },
     {
       "level": "exam",
@@ -3284,7 +5229,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "組み立てや片付けが簡単なことを書いている。"
         ]
       ],
-      "explanation": "モンゴルの草原は乾燥帯のステップ気候で、草は育つが農業はむずかしい。"
+      "explanation": "モンゴルの草原は乾燥帯のステップ気候で、草は育つが農業はむずかしい。",
+      "set": "geo-03-m17"
     },
     {
       "level": "exam",
@@ -3326,17 +5272,42 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "豚肉を食べないことを書いている。"
         ]
       ],
-      "explanation": "宗教は、食事や服装、1日の過ごし方など、くらしの多くの場面に影響している。"
+      "explanation": "宗教は、食事や服装、1日の過ごし方など、くらしの多くの場面に影響している。",
+      "set": "geo-03-m18"
     },
     {
       "level": "exam",
       "kind": "written",
       "text": "次の雨温図Nは、オーストラリアの内陸の都市のものである。この地域で農業がむずかしい理由を、雨温図から読み取って書きなさい。",
       "figure": {
-        "type": "climate",
-        "station": "alicesprings",
-        "hideName": true,
-        "label": "N"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "lapaz",
+            "hideName": true,
+            "label": "I"
+          },
+          {
+            "type": "climate",
+            "station": "kinshasa",
+            "hideName": true,
+            "label": "K"
+          },
+          {
+            "type": "climate",
+            "station": "yakutsk",
+            "hideName": true,
+            "label": "L"
+          },
+          {
+            "type": "climate",
+            "station": "alicesprings",
+            "hideName": true,
+            "label": "N"
+          }
+        ],
+        "caption": "4つの地点の雨温図"
       },
       "read": [
         "棒（降水量）は、どの月も少なく、年降水量は約270mmである。",
@@ -3353,7 +5324,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "水が足りず作物が育ちにくいことを書いている。"
         ]
       ],
-      "explanation": "オーストラリアの内陸では、地下水を利用した牧羊や牧牛が行われている。"
+      "explanation": "オーストラリアの内陸では、地下水を利用した牧羊や牧牛が行われている。",
+      "set": "geo-03-m09"
     },
     {
       "level": "exam",
@@ -3391,7 +5363,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "Ⅰとのちがいにふれている。"
         ]
       ],
-      "explanation": "Ⅰは熱帯雨林気候のシンガポール、Ⅱはサバナ気候のオーストラリア北部のダーウィンである。"
+      "explanation": "Ⅰは熱帯雨林気候のシンガポール、Ⅱはサバナ気候のオーストラリア北部のダーウィンである。",
+      "set": "geo-03-m19"
     },
     {
       "level": "exam",
@@ -3429,7 +5402,896 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "暖流（北大西洋海流）にふれている。"
         ]
       ],
-      "explanation": "ヨーロッパの西部は、高緯度のわりに温暖な西岸海洋性気候である。"
+      "explanation": "ヨーロッパの西部は、高緯度のわりに温暖な西岸海洋性気候である。",
+      "set": "geo-03-m20"
+    },
+    {
+      "level": "exam",
+      "text": "雨温図Ⅰ〜Ⅲのうち、1年中気温が高く、雨季と乾季がある熱帯の地点はどれか。",
+      "figure": {
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "yakutsk",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "bangkok",
+            "hideName": true,
+            "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "london",
+            "hideName": true,
+            "label": "Ⅲ"
+          }
+        ]
+      },
+      "read": [
+        "3つの雨温図の気温の線を見る。",
+        "Ⅱは1年中気温が25℃以上と高く、雨の多い時期と少ない時期がある。"
+      ],
+      "choices": [
+        [
+          "Ⅱ",
+          "バンコクの雨温図。"
+        ],
+        [
+          "Ⅰ",
+          "冬の気温がとても低い。冷帯のヤクーツク。"
+        ],
+        [
+          "Ⅲ",
+          "1年を通して気温の差が小さい温帯のロンドン。"
+        ],
+        [
+          "どれもあてはまらない",
+          "Ⅱがあてはまる。"
+        ]
+      ],
+      "explanation": "バンコクは、夏の季節風の影響で雨季に雨が多い。",
+      "added": true,
+      "set": "geo-03-m02"
+    },
+    {
+      "level": "exam",
+      "text": "気候帯を判断する手順の図で、最も暖かい月の平均気温が10℃未満の地点はどの気候帯か。",
+      "figure": {
+        "type": "diagram",
+        "name": "climateZones"
+      },
+      "read": [
+        "図の手順で、最も暖かい月の平均気温を見る。",
+        "10℃未満なら、樹木が育たない寒帯になる。"
+      ],
+      "choices": [
+        [
+          "寒帯",
+          "夏でも気温が低く、樹木が育たない。"
+        ],
+        [
+          "熱帯",
+          "最も寒い月でも18℃以上。"
+        ],
+        [
+          "温帯",
+          "最も寒い月が−3℃以上18℃未満。"
+        ],
+        [
+          "乾燥帯",
+          "降水量が少ない気候帯。"
+        ]
+      ],
+      "explanation": "気候帯は、気温と降水量をもとに分けられる。",
+      "added": true,
+      "set": "geo-03-m03"
+    },
+    {
+      "level": "exam",
+      "text": "世界の伝統的な住居の表で、シベリアの住居の特色として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "世界の伝統的な住居",
+        "columns": [
+          "地域",
+          "住居の特色"
+        ],
+        "rows": [
+          [
+            "X",
+            "木の少ない土地で、日干しれんがを積んだ、窓の小さい家"
+          ],
+          [
+            "シベリア",
+            "建物の熱で永久凍土がとけないよう、高床にした家"
+          ],
+          [
+            "モンゴル",
+            "移動しやすい、組み立て式のテント（ゲル）"
+          ]
+        ]
+      },
+      "read": [
+        "表の「シベリア」の行を見る。",
+        "建物の熱で永久凍土がとけないようにする工夫が書かれている。"
+      ],
+      "choices": [
+        [
+          "建物の熱で永久凍土がとけないようにする",
+          "高床にして、地面との間をあける。"
+        ],
+        [
+          "日干しれんがを積んだ、窓の小さい家",
+          "表では、Xの地域の住居。"
+        ],
+        [
+          "木と葉でつくった風通しのよい家",
+          "シベリアの住居ではない。"
+        ],
+        [
+          "羊の毛のフェルトでつくった移動式の家",
+          "モンゴルのゲルで、表にはない。"
+        ]
+      ],
+      "explanation": "住居には、その土地の気候に合わせた工夫が見られる。",
+      "added": true,
+      "set": "geo-03-m04"
+    },
+    {
+      "level": "exam",
+      "text": "アンデス山脈の高地の衣服の表で、ポンチョの材料として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アンデス山脈の高地の衣服",
+        "columns": [
+          "衣服",
+          "説明"
+        ],
+        "rows": [
+          [
+            "ポンチョ",
+            "アルパカの毛で作った、頭からかぶる厚い布"
+          ],
+          [
+            "つばの広い帽子",
+            "強い日差しをさえぎる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「ポンチョ」の行を見る。",
+        "アルパカの毛で作ったと書かれている。"
+      ],
+      "choices": [
+        [
+          "アルパカの毛",
+          "アンデスの高地で飼われる家畜の毛。"
+        ],
+        [
+          "綿",
+          "表には書かれていない。"
+        ],
+        [
+          "絹",
+          "表には書かれていない。"
+        ],
+        [
+          "あざらしの毛皮",
+          "寒帯の人々の衣服の材料。"
+        ]
+      ],
+      "explanation": "アンデスの高地では、リャマやアルパカが飼われている。",
+      "added": true,
+      "set": "geo-03-m05"
+    },
+    {
+      "level": "exam",
+      "text": "世界の宗教の信者の数の表で、信者が2番目に多い宗教はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "世界の宗教の信者の数（おおよその値）",
+        "columns": [
+          "宗教",
+          "信者の数（億人）"
+        ],
+        "rows": [
+          [
+            "X",
+            "24"
+          ],
+          [
+            "イスラム教",
+            "19"
+          ],
+          [
+            "ヒンドゥー教",
+            "11"
+          ],
+          [
+            "仏教",
+            "5"
+          ]
+        ]
+      },
+      "read": [
+        "表の「信者の数」の列で、2番目に大きい数を探す。",
+        "イスラム教の19億人が2番目である。"
+      ],
+      "choices": [
+        [
+          "イスラム教",
+          "西アジアや北アフリカ、東南アジアに信者が多い。"
+        ],
+        [
+          "キリスト教",
+          "表のXで、最も多い。"
+        ],
+        [
+          "ヒンドゥー教",
+          "資料では、11億人。"
+        ],
+        [
+          "仏教",
+          "資料では、5億人。"
+        ]
+      ],
+      "explanation": "キリスト教・イスラム教・仏教を、三大宗教という。",
+      "added": true,
+      "set": "geo-03-m06"
+    },
+    {
+      "level": "exam",
+      "text": "イスラム教の生活のきまりの表で、礼拝のきまりとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "イスラム教の生活のきまり（一部）",
+        "columns": [
+          "きまり",
+          "内容"
+        ],
+        "rows": [
+          [
+            "礼拝",
+            "1日5回、聖地メッカの方向に祈る"
+          ],
+          [
+            "断食",
+            "ラマダン（断食月）には、日の出から日の入りまで食べない"
+          ],
+          [
+            "食べ物",
+            "豚肉を食べず、酒を飲まない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「礼拝」の行を見る。",
+        "1日5回、聖地メッカの方向に祈ると書かれている。"
+      ],
+      "choices": [
+        [
+          "1日5回、メッカの方向に祈る",
+          "メッカはサウジアラビアにある聖地。"
+        ],
+        [
+          "週に1回、教会に行く",
+          "キリスト教の習慣。"
+        ],
+        [
+          "年に1回、寺に行く",
+          "表には書かれていない。"
+        ],
+        [
+          "ラマダンの間は食事をしない",
+          "断食のきまりで、礼拝ではない。"
+        ]
+      ],
+      "explanation": "イスラム教の人々のくらしは、きまりと深く結びついている。",
+      "added": true,
+      "set": "geo-03-m07"
+    },
+    {
+      "level": "exam",
+      "text": "アジアの国々の地図で、Fの国で主に信仰されている宗教はどれか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "アジアの国々",
+        "view": {
+          "lon": [
+            40,
+            145
+          ],
+          "lat": [
+            -10,
+            50
+          ]
+        },
+        "marks": {
+          "THA": "E",
+          "SAU": "F",
+          "IND": "G",
+          "PHL": "H"
+        }
+      },
+      "read": [
+        "地図のFは、アラビア半島のサウジアラビアである。",
+        "サウジアラビアには、イスラム教の聖地メッカがある。"
+      ],
+      "choices": [
+        [
+          "イスラム教",
+          "サウジアラビアは、イスラム教の国である。"
+        ],
+        [
+          "仏教",
+          "Eのタイなどで信仰されている。"
+        ],
+        [
+          "ヒンドゥー教",
+          "Gのインドで多く信仰されている。"
+        ],
+        [
+          "キリスト教",
+          "Hのフィリピンで多く信仰されている。"
+        ]
+      ],
+      "explanation": "宗教の分布を知ると、その地域のくらしを理解しやすくなる。",
+      "added": true,
+      "set": "geo-03-m08"
+    },
+    {
+      "level": "exam",
+      "text": "雨温図Ⅰ〜Ⅲのうち、冬の寒さが最もきびしい地点はどれか。",
+      "figure": {
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "tokyo",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "moscow",
+            "hideName": true,
+            "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "singapore",
+            "hideName": true,
+            "label": "Ⅲ"
+          }
+        ]
+      },
+      "read": [
+        "3つの雨温図の、最も寒い月の気温をくらべる。",
+        "Ⅱは冬の気温が−10℃近くまで下がる。"
+      ],
+      "choices": [
+        [
+          "Ⅱ",
+          "モスクワの雨温図で、冷帯にある。"
+        ],
+        [
+          "Ⅰ",
+          "東京で、冬の気温は5℃ほど。"
+        ],
+        [
+          "Ⅲ",
+          "シンガポールで、1年中暑い。"
+        ],
+        [
+          "3つとも同じ",
+          "雨温図では、ちがう。"
+        ]
+      ],
+      "explanation": "冷帯は、冬の寒さがきびしく、夏は比較的気温が上がる。",
+      "added": true,
+      "set": "geo-03-m10"
+    },
+    {
+      "level": "exam",
+      "text": "ある都市の降水量の表で、降水量が最も多い月はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある都市の降水量",
+        "columns": [
+          "月",
+          "降水量（mm）"
+        ],
+        "rows": [
+          [
+            "1月",
+            "52"
+          ],
+          [
+            "2月",
+            "56"
+          ],
+          [
+            "3月",
+            "118"
+          ]
+        ]
+      },
+      "read": [
+        "表の「降水量」の列で、最も大きい数を探す。",
+        "3月の118mmが最も多い。"
+      ],
+      "choices": [
+        [
+          "3月",
+          "1月と2月の2倍ほどの降水量。"
+        ],
+        [
+          "1月",
+          "資料では、52mm。"
+        ],
+        [
+          "2月",
+          "資料では、56mm。"
+        ],
+        [
+          "3つとも同じ",
+          "表では、ちがう。"
+        ]
+      ],
+      "explanation": "雨温図では、降水量を棒グラフ、気温を折れ線グラフで表す。",
+      "added": true,
+      "set": "geo-03-m11"
+    },
+    {
+      "level": "exam",
+      "text": "ある国の主な作物の生産量の割合のグラフで、2番目に多い作物はどれか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "ある国",
+            "parts": [
+              [
+                "米",
+                70
+              ],
+              [
+                "いも類",
+                15
+              ],
+              [
+                "とうもろこし",
+                10
+              ],
+              [
+                "その他",
+                5
+              ]
+            ]
+          }
+        ],
+        "caption": "ある国の主な作物の生産量の割合（例の数値）"
+      },
+      "read": [
+        "グラフの割合を大きい順に見る。",
+        "米が70％、いも類が15％である。"
+      ],
+      "choices": [
+        [
+          "いも類",
+          "15％で、米の次に多い。"
+        ],
+        [
+          "米",
+          "70％で最も多い。"
+        ],
+        [
+          "とうもろこし",
+          "資料では、10％。"
+        ],
+        [
+          "その他",
+          "資料では、5％。"
+        ]
+      ],
+      "explanation": "米は、夏に高温で雨の多い地域でよく育つ。",
+      "added": true,
+      "set": "geo-03-m12"
+    },
+    {
+      "level": "exam",
+      "text": "北極の周りの地域の地図で、Jの地域の気候帯はどれか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "北極の周りの地域",
+        "view": {
+          "lon": [
+            -170,
+            -50
+          ],
+          "lat": [
+            55,
+            80
+          ]
+        },
+        "labels": [
+          {
+            "lon": -110,
+            "lat": 68,
+            "text": "J"
+          }
+        ]
+      },
+      "read": [
+        "地図のJは、北アメリカの北部の、北極海に近い地域である。",
+        "樹木が育たない寒い地域は、寒帯である。"
+      ],
+      "choices": [
+        [
+          "寒帯",
+          "夏の短い間だけ、こけ類が生える。"
+        ],
+        [
+          "熱帯",
+          "赤道付近の気候帯。"
+        ],
+        [
+          "乾燥帯",
+          "雨が少ない気候帯。"
+        ],
+        [
+          "温帯",
+          "四季がはっきりした気候帯。"
+        ]
+      ],
+      "explanation": "寒帯のうち、夏にこけ類が生える地域をツンドラという。",
+      "added": true,
+      "set": "geo-03-m13"
+    },
+    {
+      "level": "exam",
+      "text": "ある地域の住居の工夫の表で、屋根の傾きを急にする理由として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある地域の住居の工夫",
+        "columns": [
+          "工夫",
+          "理由"
+        ],
+        "rows": [
+          [
+            "床を高くする",
+            "湿気がこもらないように、風通しをよくする"
+          ],
+          [
+            "屋根の傾きを急にする",
+            "大雨の水を早く流す"
+          ],
+          [
+            "木や竹、葉を使う",
+            "森林が多く、手に入りやすい"
+          ]
+        ]
+      },
+      "read": [
+        "表の「屋根の傾きを急にする」の行を見る。",
+        "大雨の水を流しやすくするためと書かれている。"
+      ],
+      "choices": [
+        [
+          "大雨の水を流しやすくするため",
+          "熱帯では、短い時間に強い雨が降る。"
+        ],
+        [
+          "雪をつもらせるため",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "湿気がこもらないようにするため",
+          "床を高くする理由。"
+        ],
+        [
+          "日差しを強くするため",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "熱帯の住居は、暑さと湿気、大雨への工夫が見られる。",
+      "added": true,
+      "set": "geo-03-m14"
+    },
+    {
+      "level": "exam",
+      "text": "雨温図Ⅰ・Ⅱのうち、夏に雨が多く冬に少ない地点はどれか。",
+      "figure": {
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "tokyo",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "paris",
+            "hideName": true,
+            "label": "Ⅱ"
+          }
+        ]
+      },
+      "read": [
+        "2つの雨温図の降水量の棒をくらべる。",
+        "Ⅰは夏の棒が高く、冬の棒が低い。"
+      ],
+      "choices": [
+        [
+          "Ⅰ",
+          "東京で、夏の季節風や梅雨・台風の影響を受ける。"
+        ],
+        [
+          "Ⅱ",
+          "1年を通して降水量の差が小さい。"
+        ],
+        [
+          "どちらもあてはまる",
+          "Ⅱはあてはまらない。"
+        ],
+        [
+          "どちらもあてはまらない",
+          "Ⅰがあてはまる。"
+        ]
+      ],
+      "explanation": "同じ温帯でも、地域によって降水量の季節の変化がちがう。",
+      "added": true,
+      "set": "geo-03-m15"
+    },
+    {
+      "level": "exam",
+      "text": "アンデス山脈の高地の土地利用の表で、4000m以上の主な土地利用はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アンデス山脈の高地の土地利用",
+        "columns": [
+          "標高",
+          "主な土地利用"
+        ],
+        "rows": [
+          [
+            "4000m以上",
+            "リャマやアルパカの放牧"
+          ],
+          [
+            "3000〜4000m",
+            "じゃがいもの栽培"
+          ],
+          [
+            "2000〜3000m",
+            "とうもろこしの栽培"
+          ]
+        ]
+      },
+      "read": [
+        "表の「4000m以上」の行を見る。",
+        "リャマやアルパカの放牧と書かれている。"
+      ],
+      "choices": [
+        [
+          "リャマやアルパカの放牧",
+          "寒さで作物が育ちにくい高さでは、家畜を飼う。"
+        ],
+        [
+          "じゃがいもの栽培",
+          "3000〜4000mの土地利用。"
+        ],
+        [
+          "とうもろこしの栽培",
+          "低い所の土地利用。"
+        ],
+        [
+          "米の栽培",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "標高が100m高くなるごとに、気温はおよそ0.6℃下がる。",
+      "added": true,
+      "set": "geo-03-m16"
+    },
+    {
+      "level": "exam",
+      "text": "モンゴルのゲルの表で、ゲルの材料として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "モンゴルのゲル",
+        "columns": [
+          "特色",
+          "内容"
+        ],
+        "rows": [
+          [
+            "材料",
+            "木の骨組みと、羊の毛のフェルト"
+          ],
+          [
+            "組み立て",
+            "数時間で組み立てたり、片付けたりできる"
+          ],
+          [
+            "くらし",
+            "家畜のえさになる草を求めて、季節ごとに移動する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「材料」の行を見る。",
+        "木の骨組みと、羊の毛のフェルトと書かれている。"
+      ],
+      "choices": [
+        [
+          "羊の毛のフェルト",
+          "寒さを防ぎ、運びやすい。"
+        ],
+        [
+          "日干しれんが",
+          "乾燥した地域の固定した家の材料。"
+        ],
+        [
+          "コンクリート",
+          "表には書かれていない。"
+        ],
+        [
+          "氷のブロック",
+          "寒帯のイグルーの材料。"
+        ]
+      ],
+      "explanation": "ゲルは、遊牧のくらしに合わせた移動式の住居である。",
+      "added": true,
+      "set": "geo-03-m17"
+    },
+    {
+      "level": "exam",
+      "text": "2つの国の宗教と食事の表で、インドネシアの主な宗教はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "2つの国の宗教と食事",
+        "columns": [
+          "国",
+          "主な宗教",
+          "食事の習慣"
+        ],
+        "rows": [
+          [
+            "インドネシア",
+            "イスラム教",
+            "豚肉を食べない"
+          ],
+          [
+            "サウジアラビア",
+            "イスラム教",
+            "豚肉を食べず、酒を飲まない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「インドネシア」の行を見る。",
+        "主な宗教はイスラム教と書かれている。"
+      ],
+      "choices": [
+        [
+          "イスラム教",
+          "インドネシアは、イスラム教の信者が世界で最も多い国。"
+        ],
+        [
+          "仏教",
+          "表には書かれていない。"
+        ],
+        [
+          "ヒンドゥー教",
+          "表には書かれていない。"
+        ],
+        [
+          "キリスト教",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "宗教は、国や地域をこえて広がり、人々のくらしに影響している。",
+      "added": true,
+      "set": "geo-03-m18"
+    },
+    {
+      "level": "exam",
+      "text": "雨温図Ⅰ・Ⅱのうち、1年中雨が多い地点はどれか。",
+      "figure": {
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "singapore",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "darwin",
+            "hideName": true,
+            "label": "Ⅱ"
+          }
+        ]
+      },
+      "read": [
+        "2つの雨温図の降水量の棒をくらべる。",
+        "Ⅰは、どの月も降水量が多い。"
+      ],
+      "choices": [
+        [
+          "Ⅰ",
+          "シンガポールで、熱帯雨林気候。"
+        ],
+        [
+          "Ⅱ",
+          "雨の多い時期と少ない時期がある。"
+        ],
+        [
+          "どちらもあてはまる",
+          "Ⅱはあてはまらない。"
+        ],
+        [
+          "どちらもあてはまらない",
+          "Ⅰがあてはまる。"
+        ]
+      ],
+      "explanation": "熱帯には、1年中雨が多い地域と、雨季と乾季がある地域がある。",
+      "added": true,
+      "set": "geo-03-m19"
+    },
+    {
+      "level": "exam",
+      "text": "雨温図Ⅰ・Ⅱのうち、1年の気温の差が小さい地点はどれか。",
+      "figure": {
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "tokyo",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "london",
+            "hideName": true,
+            "label": "Ⅱ"
+          }
+        ]
+      },
+      "read": [
+        "2つの雨温図の気温の線の高低の差をくらべる。",
+        "Ⅱは夏と冬の気温の差が小さい。"
+      ],
+      "choices": [
+        [
+          "Ⅱ",
+          "ロンドンで、西岸海洋性気候。"
+        ],
+        [
+          "Ⅰ",
+          "東京で、夏と冬の気温の差が大きい。"
+        ],
+        [
+          "どちらも同じ",
+          "雨温図では、ちがう。"
+        ],
+        [
+          "どちらも差がない",
+          "雨温図では、差がある。"
+        ]
+      ],
+      "explanation": "西ヨーロッパは、暖流と偏西風の影響で、気温の差が小さい。",
+      "added": true,
+      "set": "geo-03-m20"
     }
   ],
   'geo-04': [
@@ -3506,7 +6368,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東北地方の太平洋側に夏にふく冷たい風。"
         ]
       ],
-      "explanation": "夏の季節風は海から湿った空気を運び、稲作に必要な雨をもたらす。"
+      "explanation": "夏の季節風は海から湿った空気を運び、稲作に必要な雨をもたらす。",
+      "set": "geo-04-m01"
     },
     {
       "level": "exam",
@@ -3563,7 +6426,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "どちらも熱帯や亜熱帯の作物である。"
         ]
       ],
-      "explanation": "中国の農業は、おおよそチンリン山脈とホワイ川を結ぶ線を境に、北の畑作と南の稲作に分かれる。"
+      "explanation": "中国の農業は、おおよそチンリン山脈とホワイ川を結ぶ線を境に、北の畑作と南の稲作に分かれる。",
+      "set": "geo-04-m02"
     },
     {
       "level": "exam",
@@ -3612,7 +6476,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "工場を計画的に集めた土地を指す、一般的な言葉である。"
         ]
       ],
-      "explanation": "経済特区の設置によって、中国は「世界の工場」とよばれるほど工業が発展した。"
+      "explanation": "経済特区の設置によって、中国は「世界の工場」とよばれるほど工業が発展した。",
+      "set": "geo-04-m03"
     },
     {
       "level": "exam",
@@ -3659,7 +6524,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地域によって所得が大きくちがう。"
         ]
       ],
-      "explanation": "中国政府は、内陸部の開発を進める西部大開発を行ってきた。"
+      "explanation": "中国政府は、内陸部の開発を進める西部大開発を行ってきた。",
+      "set": "geo-04-m04"
     },
     {
       "level": "exam",
@@ -3708,7 +6574,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "子どもを増やす取り組みで、1979年ごろの政策とは逆である。"
         ]
       ],
-      "explanation": "一人っ子政策の結果、中国では少子高齢化が急速に進んだ。"
+      "explanation": "一人っ子政策の結果、中国では少子高齢化が急速に進んだ。",
+      "set": "geo-04-m05"
     },
     {
       "level": "exam",
@@ -3768,7 +6635,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "太平洋を囲む国や地域の、より広い協力の枠組みである。"
         ]
       ],
-      "explanation": "ASEANの国々の間では、関税を引き下げるなどして、貿易を活発にしている。"
+      "explanation": "ASEANの国々の間では、関税を引き下げるなどして、貿易を活発にしている。",
+      "set": "geo-04-m06"
     },
     {
       "level": "exam",
@@ -3817,16 +6685,35 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "世界有数の貿易の拠点である。"
         ]
       ],
-      "explanation": "シンガポールは、金融や情報通信の拠点としても発展している。"
+      "explanation": "シンガポールは、金融や情報通信の拠点としても発展している。",
+      "set": "geo-04-m07"
     },
     {
       "level": "exam",
       "text": "次の雨温図Dは、インドの都市のものである。この都市で6〜9月に降水量が多くなる理由として、最も適切なものはどれか。",
       "figure": {
-        "type": "climate",
-        "station": "mumbai",
-        "hideName": true,
-        "label": "D"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "mumbai",
+            "hideName": true,
+            "label": "D"
+          },
+          {
+            "type": "climate",
+            "station": "ulaanbaatar",
+            "hideName": true,
+            "label": "I"
+          },
+          {
+            "type": "climate",
+            "station": "riyadh",
+            "hideName": true,
+            "label": "J"
+          }
+        ],
+        "caption": "アジアの3つの地点の雨温図"
       },
       "read": [
         "棒（降水量）は6〜9月に非常に多く、それ以外の月はとても少ない。",
@@ -3850,7 +6737,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "気温は1年中高い。"
         ]
       ],
-      "explanation": "Dはムンバイで、夏の雨季に年降水量の大部分が集中する。"
+      "explanation": "Dはムンバイで、夏の雨季に年降水量の大部分が集中する。",
+      "set": "geo-04-m08"
     },
     {
       "level": "exam",
@@ -3899,7 +6787,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "主にアメリカとの時差が利点になっている。"
         ]
       ],
-      "explanation": "インドのベンガルールは、ICT産業の中心地になっている。"
+      "explanation": "インドのベンガルールは、ICT産業の中心地になっている。",
+      "set": "geo-04-m09"
     },
     {
       "level": "exam",
@@ -3946,7 +6835,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アラビア海に面しているが、ペルシア湾の産油国ではない。"
         ]
       ],
-      "explanation": "産油国は、石油の価格や生産量を話し合うOPEC（石油輸出国機構）をつくっている。"
+      "explanation": "産油国は、石油の価格や生産量を話し合うOPEC（石油輸出国機構）をつくっている。",
+      "set": "geo-04-m10"
     },
     {
       "level": "exam",
@@ -3999,7 +6889,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "クウェートは1割に満たず、最も多くはない。"
         ]
       ],
-      "explanation": "日本は、原油のほとんどを輸入にたよっており、その9割以上が西アジアからである。"
+      "explanation": "日本は、原油のほとんどを輸入にたよっており、その9割以上が西アジアからである。",
+      "set": "geo-04-m11"
     },
     {
       "level": "exam",
@@ -4045,7 +6936,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "約1.2億人で、3か国の中で最も少ない。"
         ]
       ],
-      "explanation": "アジア州には、世界の人口の約6割が住んでいる。"
+      "explanation": "アジア州には、世界の人口の約6割が住んでいる。",
+      "set": "geo-04-m12"
     },
     {
       "level": "exam",
@@ -4090,7 +6982,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "作物の栽培と家畜の飼育を組み合わせた、ヨーロッパの農業である。"
         ]
       ],
-      "explanation": "油やしからとれるパーム油は、食品やせっけんなどに使われる。"
+      "explanation": "油やしからとれるパーム油は、食品やせっけんなどに使われる。",
+      "set": "geo-04-m13"
     },
     {
       "level": "exam",
@@ -4125,7 +7018,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "小数第1位を四捨五入して1143。",
         "答えは1143人/km²。"
       ],
-      "explanation": "この数値はバングラデシュに近く、世界で最も人口密度の高い国の1つである。"
+      "explanation": "この数値はバングラデシュに近く、世界で最も人口密度の高い国の1つである。",
+      "set": "geo-04-m14"
     },
     {
       "level": "exam",
@@ -4210,16 +7104,35 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "1990年は農村の人口のほうが多い。"
         ]
       ],
-      "explanation": "中国では、農村から都市へ働きに出る人が多い。"
+      "explanation": "中国では、農村から都市へ働きに出る人が多い。",
+      "set": "geo-04-m15"
     },
     {
       "level": "exam",
       "text": "次の雨温図Iは、モンゴルの首都のものである。この地域でさかんな伝統的な産業として、最も適切なものはどれか。",
       "figure": {
-        "type": "climate",
-        "station": "ulaanbaatar",
-        "hideName": true,
-        "label": "I"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "mumbai",
+            "hideName": true,
+            "label": "D"
+          },
+          {
+            "type": "climate",
+            "station": "ulaanbaatar",
+            "hideName": true,
+            "label": "I"
+          },
+          {
+            "type": "climate",
+            "station": "riyadh",
+            "hideName": true,
+            "label": "J"
+          }
+        ],
+        "caption": "アジアの3つの地点の雨温図"
       },
       "read": [
         "棒（降水量）は夏に少しあるが、年降水量は少ない。",
@@ -4243,7 +7156,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地中海性気候の地域の農業である。"
         ]
       ],
-      "explanation": "Iはウランバートルで、乾燥帯と冷帯の性質をあわせもつ気候である。"
+      "explanation": "Iはウランバートルで、乾燥帯と冷帯の性質をあわせもつ気候である。",
+      "set": "geo-04-m08"
     },
     {
       "level": "exam",
@@ -4296,7 +7210,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表には工業製品が並んでいる。"
         ]
       ],
-      "explanation": "韓国は、半導体などの電子工業がさかんである。"
+      "explanation": "韓国は、半導体などの電子工業がさかんである。",
+      "set": "geo-04-m16"
     },
     {
       "level": "exam",
@@ -4353,7 +7268,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "山地や砂漠でくらしにくいことを書いている。"
         ]
       ],
-      "explanation": "中国の西部には、チベット高原やタクラマカン砂漠が広がる。"
+      "explanation": "中国の西部には、チベット高原やタクラマカン砂漠が広がる。",
+      "set": "geo-04-m17"
     },
     {
       "level": "exam",
@@ -4396,7 +7312,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "高温で雨が多い気候が米に合うことを書いている。"
         ]
       ],
-      "explanation": "アジアでは、米が多くの人々の主食になっている。"
+      "explanation": "アジアでは、米が多くの人々の主食になっている。",
+      "set": "geo-04-m18"
     },
     {
       "level": "exam",
@@ -4454,7 +7371,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "高い地域が沿海部、低い地域が内陸部にあることを書いている。"
         ]
       ],
-      "explanation": "沿海部には経済特区が設けられ、工業や貿易が発展した。"
+      "explanation": "沿海部には経済特区が設けられ、工業や貿易が発展した。",
+      "set": "geo-04-m19"
     },
     {
       "level": "exam",
@@ -4492,7 +7410,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "北部は小麦、南部は米と結びつけている。"
         ]
       ],
-      "explanation": "米づくりには、たくさんの水が必要である。"
+      "explanation": "米づくりには、たくさんの水が必要である。",
+      "set": "geo-04-m20"
     },
     {
       "level": "exam",
@@ -4531,7 +7450,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "仕事を引きついで続けられることを書いている。"
         ]
       ],
-      "explanation": "インドでは英語を話せる人が多いことも、ICT産業の発展を支えている。"
+      "explanation": "インドでは英語を話せる人が多いことも、ICT産業の発展を支えている。",
+      "set": "geo-04-m21"
     },
     {
       "level": "exam",
@@ -4578,7 +7498,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "価格が下がると収入が減ることを書いている。"
         ]
       ],
-      "explanation": "産油国では、石油にたよらない産業を育てる取り組みが進められている。"
+      "explanation": "産油国では、石油にたよらない産業を育てる取り組みが進められている。",
+      "set": "geo-04-m22"
     },
     {
       "level": "exam",
@@ -4631,7 +7552,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "日本海で水蒸気をふくみ、山地にぶつかることを書いている。"
         ]
       ],
-      "explanation": "季節風は、日本の気候にも大きな影響をあたえている。"
+      "explanation": "季節風は、日本の気候にも大きな影響をあたえている。",
+      "set": "geo-04-m23"
     },
     {
       "level": "exam",
@@ -4670,7 +7592,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "貿易がさかんになったことを書いている。"
         ]
       ],
-      "explanation": "ASEANの国々は、日本や中国などとも経済の連携を進めている。"
+      "explanation": "ASEANの国々は、日本や中国などとも経済の連携を進めている。",
+      "set": "geo-04-m24"
     },
     {
       "level": "exam",
@@ -4712,17 +7635,36 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "生産量は多いが輸出が少ないことを書いている。"
         ]
       ],
-      "explanation": "インドネシアは約2.8億人の人口をかかえ、米の消費量も多い。"
+      "explanation": "インドネシアは約2.8億人の人口をかかえ、米の消費量も多い。",
+      "set": "geo-04-m25"
     },
     {
       "level": "exam",
       "kind": "written",
       "text": "次の雨温図Jは、西アジアのリヤドのものである。この地域で、なつめやしなどの栽培がオアシスで行われている理由を書きなさい。",
       "figure": {
-        "type": "climate",
-        "station": "riyadh",
-        "hideName": true,
-        "label": "J"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "mumbai",
+            "hideName": true,
+            "label": "D"
+          },
+          {
+            "type": "climate",
+            "station": "ulaanbaatar",
+            "hideName": true,
+            "label": "I"
+          },
+          {
+            "type": "climate",
+            "station": "riyadh",
+            "hideName": true,
+            "label": "J"
+          }
+        ],
+        "caption": "アジアの3つの地点の雨温図"
       },
       "read": [
         "棒（降水量）がほとんど見えず、1年を通して雨がとても少ない。",
@@ -4739,7 +7681,1342 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "オアシスで水が得られることを書いている。"
         ]
       ],
-      "explanation": "なつめやしの実（デーツ）は、乾燥した地域の大切な食べ物である。"
+      "explanation": "なつめやしの実（デーツ）は、乾燥した地域の大切な食べ物である。",
+      "set": "geo-04-m08"
+    },
+    {
+      "level": "exam",
+      "text": "夏の風の向きの地図で、矢印の風はどこからどこへふいているか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "夏の風の向き",
+        "view": {
+          "lon": [
+            35,
+            150
+          ],
+          "lat": [
+            -12,
+            55
+          ]
+        },
+        "arrows": [
+          {
+            "path": [
+              [
+                100,
+                0
+              ],
+              [
+                110,
+                20
+              ],
+              [
+                118,
+                32
+              ]
+            ]
+          },
+          {
+            "path": [
+              [
+                70,
+                5
+              ],
+              [
+                80,
+                15
+              ],
+              [
+                85,
+                25
+              ]
+            ]
+          }
+        ]
+      },
+      "read": [
+        "地図の矢印の始まりと終わりを見る。",
+        "矢印は、南の海から北の大陸へ向かっている。"
+      ],
+      "choices": [
+        [
+          "海から大陸へ",
+          "夏は、海から湿った風がふく。"
+        ],
+        [
+          "大陸から海へ",
+          "冬の季節風の向き。"
+        ],
+        [
+          "東から西へ",
+          "矢印とはちがう。"
+        ],
+        [
+          "北から南へ",
+          "矢印とはちがう。"
+        ]
+      ],
+      "explanation": "夏の季節風は、アジアの東部や南部に多くの雨をもたらす。",
+      "added": true,
+      "set": "geo-04-m01"
+    },
+    {
+      "level": "exam",
+      "text": "中国の東部の地図で、Bの地域を流れる大きな川はどれか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "中国の東部",
+        "view": {
+          "lon": [
+            100,
+            130
+          ],
+          "lat": [
+            20,
+            48
+          ]
+        },
+        "labels": [
+          {
+            "lon": 116,
+            "lat": 40,
+            "text": "A"
+          },
+          {
+            "lon": 115,
+            "lat": 28,
+            "text": "B"
+          }
+        ],
+        "rivers": [
+          "yangtze",
+          "huanghe"
+        ]
+      },
+      "read": [
+        "地図のBは、中国の中部の南寄りにある。",
+        "その近くを流れるのは長江（チャンチアン）である。"
+      ],
+      "choices": [
+        [
+          "長江（チャンチアン）",
+          "中国で最も長い川で、流域では稲作がさかん。"
+        ],
+        [
+          "黄河（ホワンホー）",
+          "Aに近い北部を流れる川。"
+        ],
+        [
+          "メコン川",
+          "東南アジアを流れる川。"
+        ],
+        [
+          "ガンジス川",
+          "インドを流れる川。"
+        ]
+      ],
+      "explanation": "中国の北部では畑作、南部では稲作がさかんである。",
+      "added": true,
+      "set": "geo-04-m02"
+    },
+    {
+      "level": "exam",
+      "text": "中国の沿海部に設けられた地区の表で、地区が設けられた場所の例として示されている都市はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "中国の沿海部に設けられた地区",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "設けられた時期",
+            "1980年ごろから"
+          ],
+          [
+            "場所",
+            "シェンチェンなど、南部の沿海部"
+          ],
+          [
+            "しくみ",
+            "税金を安くするなどして、外国の企業を受け入れる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「場所」の行を見る。",
+        "シェンチェンなど、南部の沿海部と書かれている。"
+      ],
+      "choices": [
+        [
+          "シェンチェン",
+          "ホンコンに近い南部の都市。"
+        ],
+        [
+          "ペキン",
+          "首都で、表にはない。"
+        ],
+        [
+          "ウルムチ",
+          "内陸の都市で、表にはない。"
+        ],
+        [
+          "シャンハイ",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "経済特区の設置で、外国の資本や技術が中国に入ってきた。",
+      "added": true,
+      "set": "geo-04-m03"
+    },
+    {
+      "level": "exam",
+      "text": "中国の沿海部と内陸部の所得のグラフで、所得が最も低いのはどこか。",
+      "figure": {
+        "type": "bars",
+        "unit": "万元",
+        "items": [
+          [
+            "沿海部の都市",
+            8
+          ],
+          [
+            "内陸部の都市",
+            5
+          ],
+          [
+            "内陸部の農村",
+            2
+          ]
+        ],
+        "caption": "中国の沿海部と内陸部の1人あたりの所得（例の数値）",
+        "max": 10
+      },
+      "read": [
+        "グラフの棒の長さをくらべる。",
+        "内陸部の農村の棒が最も短い。"
+      ],
+      "choices": [
+        [
+          "内陸部の農村",
+          "2万元で、沿海部の都市の4分の1。"
+        ],
+        [
+          "沿海部の都市",
+          "8万元で最も高い。"
+        ],
+        [
+          "内陸部の都市",
+          "資料では、5万元。"
+        ],
+        [
+          "3つとも同じ",
+          "グラフでは、ちがう。"
+        ]
+      ],
+      "explanation": "中国は、内陸部の開発を進めて格差を小さくしようとしている。",
+      "added": true,
+      "set": "geo-04-m04"
+    },
+    {
+      "level": "exam",
+      "text": "中国の人口に関する政策の表で、2021年からの政策として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "中国の人口に関する政策",
+        "columns": [
+          "時期",
+          "政策"
+        ],
+        "rows": [
+          [
+            "1979年ごろから",
+            "X"
+          ],
+          [
+            "2016年から",
+            "一組の夫婦が子どもを2人までもてる"
+          ],
+          [
+            "2021年から",
+            "一組の夫婦が子どもを3人までもてる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「2021年から」の行を見る。",
+        "一組の夫婦が子どもを3人までもてると書かれている。"
+      ],
+      "choices": [
+        [
+          "一組の夫婦が子どもを3人までもてる",
+          "少子高齢化に対応するために変えられた。"
+        ],
+        [
+          "一組の夫婦が子どもを2人までもてる",
+          "2016年からの政策。"
+        ],
+        [
+          "一人っ子政策",
+          "1979年ごろからの政策（X）。"
+        ],
+        [
+          "子どもの数の制限をなくす前の政策",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "一人っ子政策の結果、中国でも少子高齢化が急速に進んだ。",
+      "added": true,
+      "set": "geo-04-m05"
+    },
+    {
+      "level": "exam",
+      "text": "東南アジアの国々の地図で、色をぬった国々にふくまれない国はどれか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "東南アジアの国々",
+        "view": {
+          "lon": [
+            90,
+            145
+          ],
+          "lat": [
+            -12,
+            28
+          ]
+        },
+        "fills": {
+          "THA": "#fde68a",
+          "VNM": "#fde68a",
+          "MYS": "#fde68a",
+          "IDN": "#fde68a",
+          "PHL": "#fde68a",
+          "SGP": "#fde68a",
+          "MMR": "#fde68a",
+          "LAO": "#fde68a",
+          "KHM": "#fde68a",
+          "BRN": "#fde68a"
+        },
+        "labels": [
+          {
+            "lon": 104,
+            "lat": 10,
+            "text": "C"
+          }
+        ]
+      },
+      "read": [
+        "地図は、東南アジアの国々を色でぬっている。",
+        "東南アジアの国ではない国は、ぬられていない。"
+      ],
+      "choices": [
+        [
+          "インド",
+          "南アジアの国で、ASEANには加盟していない。"
+        ],
+        [
+          "タイ",
+          "ASEANの加盟国。"
+        ],
+        [
+          "ベトナム",
+          "ASEANの加盟国。"
+        ],
+        [
+          "インドネシア",
+          "ASEANの加盟国。"
+        ]
+      ],
+      "explanation": "ASEANは、1967年に5か国で発足し、2025年に東ティモールが加わって11か国になった。",
+      "added": true,
+      "set": "geo-04-m06"
+    },
+    {
+      "level": "exam",
+      "text": "シンガポールの特色の表で、シンガポールの面積として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "シンガポールの特色",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "面積",
+            "約730km²（東京23区とほぼ同じ）"
+          ],
+          [
+            "位置",
+            "マラッカ海峡の出入り口にあり、多くの船が通る"
+          ],
+          [
+            "港",
+            "コンテナの取りあつかい量が世界有数"
+          ]
+        ]
+      },
+      "read": [
+        "表の「面積」の行を見る。",
+        "約730km²（東京23区とほぼ同じ）と書かれている。"
+      ],
+      "choices": [
+        [
+          "約730km²",
+          "東京23区とほぼ同じ広さ。"
+        ],
+        [
+          "約73万km²",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約7300km²",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約73km²",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "シンガポールは面積は小さいが、港と金融で経済が発展した。",
+      "added": true,
+      "set": "geo-04-m07"
+    },
+    {
+      "level": "exam",
+      "text": "インドでICT産業が発展した理由の表で、「言葉」の理由として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "インドでICT産業が発展した理由",
+        "columns": [
+          "理由",
+          "内容"
+        ],
+        "rows": [
+          [
+            "言葉",
+            "英語を話せる人が多い"
+          ],
+          [
+            "人材",
+            "数学の教育に力を入れ、技術者が多い"
+          ],
+          [
+            "時差",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「言葉」の行を見る。",
+        "英語を話せる人が多いと書かれている。"
+      ],
+      "choices": [
+        [
+          "英語を話せる人が多い",
+          "イギリスの植民地だった歴史による。"
+        ],
+        [
+          "数学の教育に力を入れている",
+          "表では、人材の理由。"
+        ],
+        [
+          "フランス語を話す人が多い",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "アメリカと時差がない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "インドの南部のベンガルールは、ICT産業の中心地である。",
+      "added": true,
+      "set": "geo-04-m09"
+    },
+    {
+      "level": "exam",
+      "text": "西アジアと周りの国々の地図で、Fの国はどこか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "西アジアと周りの国々",
+        "view": {
+          "lon": [
+            30,
+            80
+          ],
+          "lat": [
+            10,
+            45
+          ]
+        },
+        "marks": {
+          "SAU": "E",
+          "TUR": "F",
+          "AFG": "G",
+          "PAK": "H"
+        }
+      },
+      "read": [
+        "地図のFは、アジアとヨーロッパの境にある国である。",
+        "この国はトルコである。"
+      ],
+      "choices": [
+        [
+          "トルコ",
+          "首都はアンカラで、イスタンブールは東西の交易の拠点。"
+        ],
+        [
+          "サウジアラビア",
+          "資料では、地図のEの国。"
+        ],
+        [
+          "アフガニスタン",
+          "資料では、地図のGの国。"
+        ],
+        [
+          "パキスタン",
+          "資料では、地図のHの国。"
+        ]
+      ],
+      "explanation": "トルコは、イスラム教の信者が多い国である。",
+      "added": true,
+      "set": "geo-04-m10"
+    },
+    {
+      "level": "exam",
+      "text": "日本の原油の主な輸入先の表で、サウジアラビアと同じくらいの割合を輸入している国はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本の原油の主な輸入先（2020年代）",
+        "columns": [
+          "輸入先",
+          "輸入量にしめる割合"
+        ],
+        "rows": [
+          [
+            "サウジアラビア",
+            "約4割"
+          ],
+          [
+            "アラブ首長国連邦",
+            "約4割"
+          ],
+          [
+            "クウェート",
+            "1割に満たない"
+          ],
+          [
+            "カタール",
+            "1割に満たない"
+          ]
+        ]
+      },
+      "read": [
+        "表の割合をくらべる。",
+        "サウジアラビアとアラブ首長国連邦が、どちらも約4割である。"
+      ],
+      "choices": [
+        [
+          "アラブ首長国連邦",
+          "ペルシア湾の沿岸の国。"
+        ],
+        [
+          "クウェート",
+          "1割に満たない。"
+        ],
+        [
+          "カタール",
+          "1割に満たない。"
+        ],
+        [
+          "アメリカ",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "原油は、タンカーで西アジアから日本へ運ばれる。",
+      "added": true,
+      "set": "geo-04-m11"
+    },
+    {
+      "level": "exam",
+      "text": "アジアの3つの国の人口の表で、インドの人口はおよそ日本の何倍か。",
+      "figure": {
+        "type": "table",
+        "caption": "アジアの3つの国の人口（おおよその値）",
+        "columns": [
+          "国",
+          "人口"
+        ],
+        "rows": [
+          [
+            "Ⅰ インドネシア",
+            "約2.8億人"
+          ],
+          [
+            "Ⅱ インド",
+            "約14億人"
+          ],
+          [
+            "Ⅲ 日本",
+            "約1.2億人"
+          ]
+        ]
+      },
+      "read": [
+        "表から、インドは約14億人、日本は約1.2億人である。",
+        "14を1.2でわると、およそ12になる。"
+      ],
+      "choices": [
+        [
+          "およそ12倍",
+          "14÷1.2＝11.6…。"
+        ],
+        [
+          "およそ2倍",
+          "表の数とちがう。"
+        ],
+        [
+          "およそ5倍",
+          "インドネシアと日本の差に近い。"
+        ],
+        [
+          "およそ100倍",
+          "表の数とちがう。"
+        ]
+      ],
+      "explanation": "インドと中国は、どちらも人口が14億人ほどの国である。",
+      "added": true,
+      "set": "geo-04-m12"
+    },
+    {
+      "level": "exam",
+      "text": "東南アジアの農業の表で、米について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東南アジアの農業",
+        "columns": [
+          "作物",
+          "特色"
+        ],
+        "rows": [
+          [
+            "米",
+            "1年に2回つくる二期作が行われる地域がある"
+          ],
+          [
+            "天然ゴム・油やし",
+            "植民地時代に開かれた大農園（X）で、輸出用に栽培される"
+          ]
+        ]
+      },
+      "read": [
+        "表の「米」の行を見る。",
+        "1年に2回つくる二期作が行われる地域があると書かれている。"
+      ],
+      "choices": [
+        [
+          "1年に2回つくる二期作が行われる地域がある",
+          "1年中気温が高く、雨が多いため。"
+        ],
+        [
+          "輸出用の大農園で栽培される",
+          "表では、天然ゴムや油やしのこと。"
+        ],
+        [
+          "寒さに強い品種だけを育てる",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "米はまったく栽培されない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "タイやベトナムは、世界有数の米の輸出国である。",
+      "added": true,
+      "set": "geo-04-m13"
+    },
+    {
+      "level": "exam",
+      "text": "ある国の人口と面積の表で、この国の面積として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある国の人口と面積",
+        "columns": [
+          "",
+          "値"
+        ],
+        "rows": [
+          [
+            "人口",
+            "1億6000万人"
+          ],
+          [
+            "面積",
+            "14万km²"
+          ]
+        ]
+      },
+      "read": [
+        "表の「面積」の行を見る。",
+        "14万km²と書かれている。"
+      ],
+      "choices": [
+        [
+          "14万km²",
+          "日本の面積（約38万km²）の半分以下。"
+        ],
+        [
+          "1億6000万km²",
+          "人口の数とまちがえている。"
+        ],
+        [
+          "38万km²",
+          "日本の面積で、表とはちがう。"
+        ],
+        [
+          "140万km²",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "面積がせまく人口が多い国は、人口密度が高くなる。",
+      "added": true,
+      "set": "geo-04-m14"
+    },
+    {
+      "level": "exam",
+      "text": "中国の都市と農村の人口のグラフで、2020年の都市の人口として示されているものはどれか。",
+      "figure": {
+        "type": "lines",
+        "x": {
+          "label": "年"
+        },
+        "y": {
+          "label": "億人",
+          "min": 0,
+          "max": 10,
+          "step": 2
+        },
+        "series": [
+          {
+            "name": "都市",
+            "points": [
+              [
+                1990,
+                3
+              ],
+              [
+                2000,
+                4.6
+              ],
+              [
+                2010,
+                6.7
+              ],
+              [
+                2020,
+                9
+              ]
+            ]
+          },
+          {
+            "name": "農村",
+            "points": [
+              [
+                1990,
+                8.4
+              ],
+              [
+                2000,
+                8
+              ],
+              [
+                2010,
+                6.7
+              ],
+              [
+                2020,
+                5
+              ]
+            ],
+            "dashed": true
+          }
+        ],
+        "caption": "中国の都市と農村の人口（例の数値）"
+      },
+      "read": [
+        "グラフの「都市」の線の2020年を見る。",
+        "9億人のところにある。"
+      ],
+      "choices": [
+        [
+          "約9億人",
+          "1990年の約3倍に増えた。"
+        ],
+        [
+          "約5億人",
+          "2020年の農村の人口。"
+        ],
+        [
+          "約3億人",
+          "1990年の都市の人口。"
+        ],
+        [
+          "約6.7億人",
+          "2010年の人口。"
+        ]
+      ],
+      "explanation": "中国では、農村から都市へ働きに出る人が多い。",
+      "added": true,
+      "set": "geo-04-m15"
+    },
+    {
+      "level": "exam",
+      "text": "韓国の主な輸出品の表で、現在の輸出品の2位はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "韓国の主な輸出品（上位3品目）",
+        "columns": [
+          "順位",
+          "1970年ごろ",
+          "現在"
+        ],
+        "rows": [
+          [
+            "1位",
+            "衣類",
+            "機械類"
+          ],
+          [
+            "2位",
+            "合板（木材の板）",
+            "自動車"
+          ],
+          [
+            "3位",
+            "かつら",
+            "石油製品"
+          ]
+        ]
+      },
+      "read": [
+        "表の「現在」の列の2位を見る。",
+        "自動車と書かれている。"
+      ],
+      "choices": [
+        [
+          "自動車",
+          "重化学工業の製品。"
+        ],
+        [
+          "機械類",
+          "資料では、現在の1位。"
+        ],
+        [
+          "衣類",
+          "1970年ごろの1位。"
+        ],
+        [
+          "かつら",
+          "1970年ごろの3位。"
+        ]
+      ],
+      "explanation": "韓国は、電子機器や自動車の生産がさかんな工業国になった。",
+      "added": true,
+      "set": "geo-04-m16"
+    },
+    {
+      "level": "exam",
+      "text": "中国で人口の多い地域と少ない地域の地図で、人口の少ない地域はどこに広がっているか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "中国で人口の多い地域と少ない地域",
+        "view": {
+          "lon": [
+            75,
+            135
+          ],
+          "lat": [
+            18,
+            53
+          ]
+        },
+        "labels": [
+          {
+            "lon": 116,
+            "lat": 34,
+            "text": "多"
+          },
+          {
+            "lon": 113,
+            "lat": 25,
+            "text": "多"
+          },
+          {
+            "lon": 85,
+            "lat": 33,
+            "text": "少"
+          },
+          {
+            "lon": 90,
+            "lat": 42,
+            "text": "少"
+          }
+        ]
+      },
+      "read": [
+        "地図の「少」の文字の位置を見る。",
+        "「少」は、中国の西部にある。"
+      ],
+      "choices": [
+        [
+          "西部",
+          "高い山や高原、砂漠が広がる。"
+        ],
+        [
+          "東部",
+          "資料では、「多」の地域。"
+        ],
+        [
+          "南東の沿海部",
+          "人口の多い地域。"
+        ],
+        [
+          "首都ペキンの周り",
+          "人口の多い地域。"
+        ]
+      ],
+      "explanation": "中国の西部には、チベット高原やタクラマカン砂漠がある。",
+      "added": true,
+      "set": "geo-04-m17"
+    },
+    {
+      "level": "exam",
+      "text": "米の生産量の割合の表で、アフリカの割合として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "米の生産量の割合（おおよその値）",
+        "columns": [
+          "地域",
+          "世界の生産量にしめる割合"
+        ],
+        "rows": [
+          [
+            "アジア",
+            "約9割"
+          ],
+          [
+            "アフリカ",
+            "約5％"
+          ],
+          [
+            "そのほかの地域",
+            "約5％"
+          ]
+        ]
+      },
+      "read": [
+        "表の「アフリカ」の行を見る。",
+        "約5％と書かれている。"
+      ],
+      "choices": [
+        [
+          "約5％",
+          "アジアにくらべてとても少ない。"
+        ],
+        [
+          "約9割",
+          "資料では、アジアの割合。"
+        ],
+        [
+          "約50％",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約15％",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "米の多くは、生産したアジアの国々で食べられている。",
+      "added": true,
+      "set": "geo-04-m18"
+    },
+    {
+      "level": "exam",
+      "text": "中国で1人あたりの所得の高い地域の地図で、「低」の地域はどこにあるか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "中国で1人あたりの所得の高い地域",
+        "view": {
+          "lon": [
+            75,
+            135
+          ],
+          "lat": [
+            18,
+            53
+          ]
+        },
+        "labels": [
+          {
+            "lon": 121,
+            "lat": 31,
+            "text": "高"
+          },
+          {
+            "lon": 116,
+            "lat": 40,
+            "text": "高"
+          },
+          {
+            "lon": 114,
+            "lat": 23,
+            "text": "高"
+          },
+          {
+            "lon": 88,
+            "lat": 40,
+            "text": "低"
+          },
+          {
+            "lon": 102,
+            "lat": 30,
+            "text": "低"
+          }
+        ]
+      },
+      "read": [
+        "地図の「低」の文字の位置を見る。",
+        "「低」は、中国の西部や内陸部にある。"
+      ],
+      "choices": [
+        [
+          "西部や内陸部",
+          "沿海部にくらべて工業の発展がおくれている。"
+        ],
+        [
+          "東の沿海部",
+          "資料では、「高」の地域。"
+        ],
+        [
+          "南の沿海部",
+          "資料では、「高」の地域。"
+        ],
+        [
+          "首都の周り",
+          "資料では、「高」の地域。"
+        ]
+      ],
+      "explanation": "中国の西部の開発は「西部大開発」とよばれる。",
+      "added": true,
+      "set": "geo-04-m19"
+    },
+    {
+      "level": "exam",
+      "text": "雨温図Ⅰ・Ⅱのうち、夏の降水量が多いのはどちらか。",
+      "figure": {
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "beijing",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "shanghai",
+            "hideName": true,
+            "label": "Ⅱ"
+          }
+        ]
+      },
+      "read": [
+        "2つの雨温図の夏の降水量の棒をくらべる。",
+        "Ⅱの夏の棒が高い。"
+      ],
+      "choices": [
+        [
+          "Ⅱ",
+          "シャンハイで、稲作に向いた気候。"
+        ],
+        [
+          "Ⅰ",
+          "ペキンで、降水量が少ない。"
+        ],
+        [
+          "どちらも同じ",
+          "雨温図では、ちがう。"
+        ],
+        [
+          "どちらも雨がない",
+          "雨温図では、雨がある。"
+        ]
+      ],
+      "explanation": "中国では、降水量のちがいで北の畑作、南の稲作に分かれる。",
+      "added": true,
+      "set": "geo-04-m20"
+    },
+    {
+      "level": "exam",
+      "text": "アメリカとインドの時刻の表で、ニューヨークが午前9時のとき、ベンガルールの時刻はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アメリカとインドの時刻",
+        "columns": [
+          "都市",
+          "午前9時のとき"
+        ],
+        "rows": [
+          [
+            "ニューヨーク",
+            "午前9時"
+          ],
+          [
+            "ベンガルール",
+            "午後7時30分（同じ日）"
+          ]
+        ]
+      },
+      "read": [
+        "表の「ベンガルール」の行を見る。",
+        "午後7時30分（同じ日）と書かれている。"
+      ],
+      "choices": [
+        [
+          "午後7時30分",
+          "ニューヨークより10時間30分進んでいる。"
+        ],
+        [
+          "午前9時",
+          "ニューヨークの時刻。"
+        ],
+        [
+          "午前7時30分",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "午後9時",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "インドの標準時は、30分のはんぱのある時刻を使っている。",
+      "added": true,
+      "set": "geo-04-m21"
+    },
+    {
+      "level": "exam",
+      "text": "ある産油国の輸出品の割合の表で、原油と石油製品を合わせた割合はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある産油国の輸出品の割合（例の数値）",
+        "columns": [
+          "品目",
+          "割合"
+        ],
+        "rows": [
+          [
+            "原油",
+            "68％"
+          ],
+          [
+            "石油製品",
+            "12％"
+          ],
+          [
+            "プラスチック",
+            "7％"
+          ],
+          [
+            "その他",
+            "13％"
+          ]
+        ]
+      },
+      "read": [
+        "表から、原油は68％、石油製品は12％である。",
+        "68と12を足す。"
+      ],
+      "choices": [
+        [
+          "80％",
+          "68＋12＝80。"
+        ],
+        [
+          "68％",
+          "原油だけの割合。"
+        ],
+        [
+          "12％",
+          "石油製品だけの割合。"
+        ],
+        [
+          "87％",
+          "プラスチックまで足した数。"
+        ]
+      ],
+      "explanation": "1つの資源の輸出にたよる経済を、モノカルチャー経済という。",
+      "added": true,
+      "set": "geo-04-m22"
+    },
+    {
+      "level": "exam",
+      "text": "冬の季節風の地図で、矢印の風はどの方位からふいてくるか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "冬の季節風",
+        "view": {
+          "lon": [
+            100,
+            150
+          ],
+          "lat": [
+            25,
+            55
+          ]
+        },
+        "arrows": [
+          {
+            "path": [
+              [
+                115,
+                48
+              ],
+              [
+                128,
+                40
+              ],
+              [
+                138,
+                37
+              ]
+            ]
+          }
+        ]
+      },
+      "read": [
+        "地図の矢印は、大陸の北西から日本へ向かっている。",
+        "冬の季節風は、北西からふく。"
+      ],
+      "choices": [
+        [
+          "北西",
+          "大陸の冷たい空気が日本へ流れこむ。"
+        ],
+        [
+          "南東",
+          "夏の季節風がふいてくる方位。"
+        ],
+        [
+          "南西",
+          "矢印とはちがう。"
+        ],
+        [
+          "東",
+          "矢印とはちがう。"
+        ]
+      ],
+      "explanation": "冬の季節風は、日本海の上で水蒸気をふくみ、日本海側に雪を降らせる。",
+      "added": true,
+      "set": "geo-04-m23"
+    },
+    {
+      "level": "exam",
+      "text": "ASEANの協力のしくみの表で、部品について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ASEANの協力のしくみ",
+        "columns": [
+          "しくみ",
+          "内容"
+        ],
+        "rows": [
+          [
+            "関税",
+            "加盟国の間では、輸入品にかける関税をほとんどなくした"
+          ],
+          [
+            "部品",
+            "国ごとに得意な部品をつくり、たがいに運び合う"
+          ]
+        ]
+      },
+      "read": [
+        "表の「部品」の行を見る。",
+        "国ごとに得意な部品をつくり、たがいに運び合うと書かれている。"
+      ],
+      "choices": [
+        [
+          "国ごとに得意な部品をつくり、たがいに運び合う",
+          "国どうしで分業している。"
+        ],
+        [
+          "輸入品の関税をなくした",
+          "表では、関税のしくみ。"
+        ],
+        [
+          "部品はすべて1つの国でつくる",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "部品の輸入を禁止した",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "ASEANの国々には、日本の企業の工場も多く進出している。",
+      "added": true,
+      "set": "geo-04-m24"
+    },
+    {
+      "level": "exam",
+      "text": "米の生産量と輸出量の表で、タイの米の輸出量として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "米の生産量と輸出量（おおよその値）",
+        "columns": [
+          "国",
+          "生産量（万t）",
+          "輸出量（万t）"
+        ],
+        "rows": [
+          [
+            "タイ",
+            "3000",
+            "700"
+          ],
+          [
+            "インドネシア",
+            "5400",
+            "ほとんどない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「タイ」の行の「輸出量」を見る。",
+        "700万tと書かれている。"
+      ],
+      "choices": [
+        [
+          "700万t",
+          "生産量の4分の1ほどを輸出している。"
+        ],
+        [
+          "3000万t",
+          "資料では、タイの生産量。"
+        ],
+        [
+          "5400万t",
+          "インドネシアの生産量。"
+        ],
+        [
+          "ほとんどない",
+          "インドネシアの輸出量。"
+        ]
+      ],
+      "explanation": "タイは、生産した米の多くを外国へ売る、世界有数の米の輸出国である。",
+      "added": true,
+      "set": "geo-04-m25"
     }
   ],
   'geo-05': [
@@ -4748,7 +9025,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAの山脈を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "ヨーロッパの地形",
+        "caption": "ヨーロッパ",
         "view": {
           "lon": [
             -12,
@@ -4764,8 +9041,36 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lon": 9,
             "lat": 46.3,
             "text": "A"
+          },
+          {
+            "lon": 7.5,
+            "lat": 50.6,
+            "text": "B"
+          },
+          {
+            "lon": 14,
+            "lat": 41.5,
+            "text": "C"
+          },
+          {
+            "lon": 11,
+            "lat": 53,
+            "text": "D"
+          },
+          {
+            "lon": 18,
+            "lat": 64,
+            "text": "E"
+          },
+          {
+            "lon": 35,
+            "lat": 55,
+            "text": "F"
           }
-        ]
+        ],
+        "marks": {
+          "NOR": "G"
+        }
       },
       "read": [
         "Aは、フランス・スイス・イタリア・オーストリアにまたがる、ヨーロッパの中央部の山脈である。",
@@ -4789,14 +9094,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アジアにある、世界で最も高い山脈。"
         ]
       ],
-      "explanation": "アルプス山脈の北には平原が広がり、ライン川などの川が流れ出している。"
+      "explanation": "アルプス山脈の北には平原が広がり、ライン川などの川が流れ出している。",
+      "set": "geo-05-m01"
     },
     {
       "level": "exam",
       "text": "地図中のBの川は、いくつもの国を流れ、条約によって外国の船も自由に航行できる。このような川を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "ヨーロッパの川",
+        "caption": "ヨーロッパ",
         "view": {
           "lon": [
             -12,
@@ -4809,11 +9115,39 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
+            "lon": 9,
+            "lat": 46.3,
+            "text": "A"
+          },
+          {
             "lon": 7.5,
             "lat": 50.6,
             "text": "B"
+          },
+          {
+            "lon": 14,
+            "lat": 41.5,
+            "text": "C"
+          },
+          {
+            "lon": 11,
+            "lat": 53,
+            "text": "D"
+          },
+          {
+            "lon": 18,
+            "lat": 64,
+            "text": "E"
+          },
+          {
+            "lon": 35,
+            "lat": 55,
+            "text": "F"
           }
-        ]
+        ],
+        "marks": {
+          "NOR": "G"
+        }
       },
       "read": [
         "Bは、スイスのアルプスから北へ流れ、ドイツやオランダを通って北海に注ぐライン川である。",
@@ -4837,7 +9171,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "氷河がけずった谷に海水が入りこんだ地形。"
         ]
       ],
-      "explanation": "ライン川の流域には、重工業がさかんなルール工業地域がある。"
+      "explanation": "ライン川の流域には、重工業がさかんなルール工業地域がある。",
+      "set": "geo-05-m01"
     },
     {
       "level": "exam",
@@ -4857,7 +9192,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "hideName": true,
             "label": "Ⅱ"
           }
-        ]
+        ],
+        "caption": "ヨーロッパの2つの都市の雨温図"
       },
       "read": [
         "Ⅰは、毎月ほぼ同じくらいの降水量があり、夏もすずしい。",
@@ -4881,7 +9217,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "2つの雨温図の降水量の特色は大きくちがう。"
         ]
       ],
-      "explanation": "ヨーロッパの西部は、偏西風と暖流の影響で、高緯度の割に温暖である。"
+      "explanation": "ヨーロッパの西部は、偏西風と暖流の影響で、高緯度の割に温暖である。",
+      "set": "geo-05-m02"
     },
     {
       "level": "exam",
@@ -4930,7 +9267,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表の3行目にすでにある。"
         ]
       ],
-      "explanation": "言語の系統は、キリスト教の宗派の分布とも重なっている。"
+      "explanation": "言語の系統は、キリスト教の宗派の分布とも重なっている。",
+      "set": "geo-05-m03"
     },
     {
       "level": "exam",
@@ -4979,7 +9317,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "プロテスタントは北西部に多い。"
         ]
       ],
-      "explanation": "ヨーロッパの人々のくらしや文化には、キリスト教が深く結びついている。"
+      "explanation": "ヨーロッパの人々のくらしや文化には、キリスト教が深く結びついている。",
+      "set": "geo-05-m04"
     },
     {
       "level": "exam",
@@ -5042,7 +9381,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "産油国の組織である。"
         ]
       ],
-      "explanation": "EUの多くの国では、共通の通貨ユーロが使われている。"
+      "explanation": "EUの多くの国では、共通の通貨ユーロが使われている。",
+      "set": "geo-05-m05"
     },
     {
       "level": "exam",
@@ -5091,7 +9431,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表の関税の行と合う。"
         ]
       ],
-      "explanation": "EUでは、24の言語が公用語として認められている。"
+      "explanation": "EUでは、24の言語が公用語として認められている。",
+      "set": "geo-05-m06"
     },
     {
       "level": "exam",
@@ -5142,7 +9483,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "4倍以上の差がある。"
         ]
       ],
-      "explanation": "所得の低い東の国々から、所得の高い西の国々へ働きに出る人が多い。"
+      "explanation": "所得の低い東の国々から、所得の高い西の国々へ働きに出る人が多い。",
+      "set": "geo-05-m07"
     },
     {
       "level": "exam",
@@ -5191,14 +9533,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "天然ガスや風力の割合が大きい。"
         ]
       ],
-      "explanation": "ヨーロッパでは、地球温暖化を防ぐため、再生可能エネルギーの利用が進んでいる。"
+      "explanation": "ヨーロッパでは、地球温暖化を防ぐため、再生可能エネルギーの利用が進んでいる。",
+      "set": "geo-05-m08"
     },
     {
       "level": "exam",
       "text": "地図中のC〜Fの地域のうち、地中海式農業が行われている地域はどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "ヨーロッパの農業",
+        "caption": "ヨーロッパ",
         "view": {
           "lon": [
             -12,
@@ -5211,13 +9554,23 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
+            "lon": 9,
+            "lat": 46.3,
+            "text": "A"
+          },
+          {
+            "lon": 7.5,
+            "lat": 50.6,
+            "text": "B"
+          },
+          {
             "lon": 14,
             "lat": 41.5,
             "text": "C"
           },
           {
-            "lon": 10,
-            "lat": 52,
+            "lon": 11,
+            "lat": 53,
             "text": "D"
           },
           {
@@ -5230,7 +9583,10 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lat": 55,
             "text": "F"
           }
-        ]
+        ],
+        "marks": {
+          "NOR": "G"
+        }
       },
       "read": [
         "Cはイタリアの南部で、地中海の沿岸にある。",
@@ -5254,7 +9610,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ロシアの西部で、小麦などの畑作が行われる。"
         ]
       ],
-      "explanation": "地中海式農業では、冬に小麦、夏にオリーブやぶどうなどを育てる。"
+      "explanation": "地中海式農業では、冬に小麦、夏にオリーブやぶどうなどを育てる。",
+      "set": "geo-05-m01"
     },
     {
       "level": "exam",
@@ -5307,7 +9664,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "熱帯で輸出用の作物を大規模に栽培する農業。"
         ]
       ],
-      "explanation": "フランスは小麦の輸出が多く、「EUの穀倉」とよばれる。"
+      "explanation": "フランスは小麦の輸出が多く、「EUの穀倉」とよばれる。",
+      "set": "geo-05-m09"
     },
     {
       "level": "exam",
@@ -5360,7 +9718,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表の国はすべてヨーロッパの国である。"
         ]
       ],
-      "explanation": "国境をこえて協力することで、アメリカの企業に対抗できる航空機をつくっている。"
+      "explanation": "国境をこえて協力することで、アメリカの企業に対抗できる航空機をつくっている。",
+      "set": "geo-05-m10"
     },
     {
       "level": "exam",
@@ -5402,14 +9761,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "2020年で、最も新しい。"
         ]
       ],
-      "explanation": "ヨーロッパの国々は、二度の世界大戦の反省から、協力を進めてきた。"
+      "explanation": "ヨーロッパの国々は、二度の世界大戦の反省から、協力を進めてきた。",
+      "set": "geo-05-m11"
     },
     {
       "level": "exam",
       "text": "地図中のGの国の北部の海岸に多く見られる、氷河にけずられた谷に海水が入りこんでできた地形を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "ヨーロッパの北部",
+        "caption": "ヨーロッパ",
         "view": {
           "lon": [
             -12,
@@ -5420,6 +9780,38 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             70
           ]
         },
+        "labels": [
+          {
+            "lon": 9,
+            "lat": 46.3,
+            "text": "A"
+          },
+          {
+            "lon": 7.5,
+            "lat": 50.6,
+            "text": "B"
+          },
+          {
+            "lon": 14,
+            "lat": 41.5,
+            "text": "C"
+          },
+          {
+            "lon": 11,
+            "lat": 53,
+            "text": "D"
+          },
+          {
+            "lon": 18,
+            "lat": 64,
+            "text": "E"
+          },
+          {
+            "lon": 35,
+            "lat": 55,
+            "text": "F"
+          }
+        ],
         "marks": {
           "NOR": "G"
         }
@@ -5446,7 +9838,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "雨の少ない地域の地形。"
         ]
       ],
-      "explanation": "ノルウェーのフィヨルドには、観光客も多く訪れる。"
+      "explanation": "ノルウェーのフィヨルドには、観光客も多く訪れる。",
+      "set": "geo-05-m01"
     },
     {
       "level": "exam",
@@ -5509,7 +9902,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "2020年は16％である。"
         ]
       ],
-      "explanation": "ヨーロッパでは、移民や難民を受け入れる中で、文化のちがいをこえた共生が課題になっている。"
+      "explanation": "ヨーロッパでは、移民や難民を受け入れる中で、文化のちがいをこえた共生が課題になっている。",
+      "set": "geo-05-m12"
     },
     {
       "level": "exam",
@@ -5544,7 +9938,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "200＋20＝220。",
         "答えは220ユーロ。"
       ],
-      "explanation": "EUの加盟国の間では関税がないため、加盟国どうしの貿易がさかんである。"
+      "explanation": "EUの加盟国の間では関税がないため、加盟国どうしの貿易がさかんである。",
+      "set": "geo-05-m13"
     },
     {
       "level": "exam",
@@ -5593,7 +9988,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "都心の人口が減り、郊外の人口が増える現象。"
         ]
       ],
-      "explanation": "自動車の排出ガスを減らすことは、大気汚染や地球温暖化の対策になる。"
+      "explanation": "自動車の排出ガスを減らすことは、大気汚染や地球温暖化の対策になる。",
+      "set": "geo-05-m14"
     },
     {
       "level": "exam",
@@ -5632,7 +10028,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ライン川の水運で原料を運べたことを書いている。"
         ]
       ],
-      "explanation": "現在のルール工業地域では、鉄鋼業にかわって、環境や情報などの新しい産業も育っている。"
+      "explanation": "現在のルール工業地域では、鉄鋼業にかわって、環境や情報などの新しい産業も育っている。",
+      "set": "geo-05-m15"
     },
     {
       "level": "exam",
@@ -5704,7 +10101,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "偏西風が暖かい空気を運ぶことを書いている。"
         ]
       ],
-      "explanation": "パリやロンドンは、日本の北海道より北にあるが、冬の寒さはきびしくない。"
+      "explanation": "パリやロンドンは、日本の北海道より北にあるが、冬の寒さはきびしくない。",
+      "set": "geo-05-m16"
     },
     {
       "level": "exam",
@@ -5746,7 +10144,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "価格をくらべやすくなることにふれている。"
         ]
       ],
-      "explanation": "ユーロは、2002年から紙幣と硬貨が使われ始めた。"
+      "explanation": "ユーロは、2002年から紙幣と硬貨が使われ始めた。",
+      "set": "geo-05-m17"
     },
     {
       "level": "exam",
@@ -5789,7 +10188,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "牧草が育つことと酪農を結びつけている。"
         ]
       ],
-      "explanation": "オランダやデンマークでは、牛乳やチーズ、バターの生産がさかんである。"
+      "explanation": "オランダやデンマークでは、牛乳やチーズ、バターの生産がさかんである。",
+      "set": "geo-05-m18"
     },
     {
       "level": "exam",
@@ -5842,7 +10242,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地球温暖化の対策であることを書いている。"
         ]
       ],
-      "explanation": "ドイツは、2023年に原子力発電所の運転をすべてやめ、再生可能エネルギーをさらに増やそうとしている。"
+      "explanation": "ドイツは、2023年に原子力発電所の運転をすべてやめ、再生可能エネルギーをさらに増やそうとしている。",
+      "set": "geo-05-m19"
     },
     {
       "level": "exam",
@@ -5884,7 +10285,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "EUの中で自由に移動できることにふれている。"
         ]
       ],
-      "explanation": "働き手が流出した東ヨーロッパの国では、人手不足が問題になることもある。"
+      "explanation": "働き手が流出した東ヨーロッパの国では、人手不足が問題になることもある。",
+      "set": "geo-05-m20"
     },
     {
       "level": "exam",
@@ -5923,17 +10325,30 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "負担や移民への不安にふれている。"
         ]
       ],
-      "explanation": "イギリスは国民投票の結果、2020年にEUから離脱した。"
+      "explanation": "イギリスは国民投票の結果、2020年にEUから離脱した。",
+      "set": "geo-05-m21"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の雨温図Hは、地中海の沿岸の都市のものである。この地域の家の壁が白くぬられ、窓が小さい理由を、雨温図から読み取れる夏の気候にふれて書きなさい。",
+      "text": "次の雨温図Ⅱは、地中海の沿岸の都市のものである。この地域の家の壁が白くぬられ、窓が小さい理由を、雨温図から読み取れる夏の気候にふれて書きなさい。",
       "figure": {
-        "type": "climate",
-        "station": "lisbon",
-        "hideName": true,
-        "label": "H"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "london",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "lisbon",
+            "hideName": true,
+            "label": "Ⅱ"
+          }
+        ],
+        "caption": "ヨーロッパの2つの都市の雨温図"
       },
       "read": [
         "棒（降水量）を見ると、夏はほとんど雨が降らない。",
@@ -5950,7 +10365,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "白い壁と小さな窓の役割を書いている。"
         ]
       ],
-      "explanation": "地中海の沿岸は、夏に多くの観光客が訪れるリゾート地でもある。"
+      "explanation": "地中海の沿岸は、夏に多くの観光客が訪れるリゾート地でもある。",
+      "set": "geo-05-m02"
     },
     {
       "level": "exam",
@@ -5988,7 +10404,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "国境で検査がなく自由に行き来できることを書いている。"
         ]
       ],
-      "explanation": "このような取り決めは、シェンゲン協定とよばれる。"
+      "explanation": "このような取り決めは、シェンゲン協定とよばれる。",
+      "set": "geo-05-m22"
     },
     {
       "level": "exam",
@@ -6031,7 +10448,1137 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "自給率が高く輸出していることにふれている。"
         ]
       ],
-      "explanation": "EUでは、農家の所得を支える共通の農業政策が行われてきた。"
+      "explanation": "EUでは、農家の所得を支える共通の農業政策が行われてきた。",
+      "set": "geo-05-m23"
+    },
+    {
+      "level": "exam",
+      "text": "ヨーロッパの言語の系統の表で、ロシア語がふくまれる系統はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ヨーロッパの言語の系統",
+        "columns": [
+          "系統",
+          "主な言語"
+        ],
+        "rows": [
+          [
+            "ゲルマン系",
+            "英語・ドイツ語・オランダ語"
+          ],
+          [
+            "X",
+            "フランス語・イタリア語・スペイン語"
+          ],
+          [
+            "スラブ系",
+            "ロシア語・ポーランド語"
+          ]
+        ]
+      },
+      "read": [
+        "表の「主な言語」の列からロシア語を探す。",
+        "その行の系統は、スラブ系である。"
+      ],
+      "choices": [
+        [
+          "スラブ系",
+          "東ヨーロッパに多い言語の系統。"
+        ],
+        [
+          "ゲルマン系",
+          "英語やドイツ語の系統。"
+        ],
+        [
+          "ラテン系",
+          "表のXで、フランス語などの系統。"
+        ],
+        [
+          "アジア系",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "ヨーロッパの言語は、大きくゲルマン系・ラテン系・スラブ系に分けられる。",
+      "added": true,
+      "set": "geo-05-m03"
+    },
+    {
+      "level": "exam",
+      "text": "ヨーロッパのキリスト教の宗派の表で、プロテスタントが多く信仰されている地域はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "ヨーロッパのキリスト教の宗派",
+        "columns": [
+          "宗派",
+          "多く信仰されている地域"
+        ],
+        "rows": [
+          [
+            "カトリック",
+            "南部（イタリア・スペインなど）"
+          ],
+          [
+            "プロテスタント",
+            "北西部（イギリス・北ヨーロッパなど）"
+          ],
+          [
+            "正教会",
+            "東部（ロシア・ギリシャなど）"
+          ]
+        ]
+      },
+      "read": [
+        "表の「プロテスタント」の行を見る。",
+        "北西部（イギリス・北ヨーロッパなど）と書かれている。"
+      ],
+      "choices": [
+        [
+          "北西部",
+          "イギリスや北ヨーロッパの国々。"
+        ],
+        [
+          "南部",
+          "カトリックが多い地域。"
+        ],
+        [
+          "東部",
+          "正教会が多い地域。"
+        ],
+        [
+          "中東",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "言語の系統と宗派の分布は、よく似ている。",
+      "added": true,
+      "set": "geo-05-m04"
+    },
+    {
+      "level": "exam",
+      "text": "ある組織の加盟国の地図で、色がぬられていない国はどれか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "ある組織の加盟国（2020年以降）",
+        "view": {
+          "lon": [
+            -12,
+            42
+          ],
+          "lat": [
+            34,
+            70
+          ]
+        },
+        "fills": {
+          "FRA": "#bfdbfe",
+          "DEU": "#bfdbfe",
+          "ITA": "#bfdbfe",
+          "ESP": "#bfdbfe",
+          "POL": "#bfdbfe",
+          "NLD": "#bfdbfe",
+          "BEL": "#bfdbfe",
+          "SWE": "#bfdbfe",
+          "AUT": "#bfdbfe",
+          "PRT": "#bfdbfe",
+          "GRC": "#bfdbfe",
+          "CZE": "#bfdbfe",
+          "HUN": "#bfdbfe",
+          "ROU": "#bfdbfe",
+          "BGR": "#bfdbfe",
+          "DNK": "#bfdbfe",
+          "FIN": "#bfdbfe",
+          "IRL": "#bfdbfe",
+          "SVK": "#bfdbfe",
+          "HRV": "#bfdbfe"
+        }
+      },
+      "read": [
+        "地図で、2020年以降の加盟国に色がぬられている。",
+        "イギリスは2020年にEUを離脱したので、色がぬられていない。"
+      ],
+      "choices": [
+        [
+          "イギリス",
+          "2020年にEUを離脱した。"
+        ],
+        [
+          "フランス",
+          "資料では、EUの加盟国。"
+        ],
+        [
+          "ドイツ",
+          "資料では、EUの加盟国。"
+        ],
+        [
+          "イタリア",
+          "資料では、EUの加盟国。"
+        ]
+      ],
+      "explanation": "ノルウェーやスイスも、EUに加盟していない。",
+      "added": true,
+      "set": "geo-05-m05"
+    },
+    {
+      "level": "exam",
+      "text": "EUの加盟国の間で行われていることの表で、国境について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "EUの加盟国の間で行われていること",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "通貨",
+            "多くの国で共通の通貨ユーロを使う"
+          ],
+          [
+            "国境",
+            "多くの国の間で、パスポートなしで国境をこえられる"
+          ],
+          [
+            "関税",
+            "加盟国の間の貿易には関税をかけない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「国境」の行を見る。",
+        "パスポートなしで国境をこえられると書かれている。"
+      ],
+      "choices": [
+        [
+          "パスポートなしで国境をこえられる",
+          "人の移動が自由になった。"
+        ],
+        [
+          "共通の通貨ユーロを使う",
+          "表では、通貨のこと。"
+        ],
+        [
+          "関税をかけない",
+          "表では、関税のこと。"
+        ],
+        [
+          "国境で必ず荷物を調べる",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "人や物、お金が自由に行き来できることが、EUの大きな特色である。",
+      "added": true,
+      "set": "geo-05-m06"
+    },
+    {
+      "level": "exam",
+      "text": "EUの国々の1人あたりの国民総所得のグラフで、西のA国の所得は東のD国のおよそ何倍か。",
+      "figure": {
+        "type": "bars",
+        "unit": "万ドル",
+        "items": [
+          [
+            "西のA国",
+            5.6
+          ],
+          [
+            "西のB国",
+            4.8
+          ],
+          [
+            "東のC国",
+            1.9
+          ],
+          [
+            "東のD国",
+            1.3
+          ]
+        ],
+        "caption": "EUの国々の1人あたりの国民総所得（例の数値。西＝西ヨーロッパ、東＝東ヨーロッパ）",
+        "max": 6
+      },
+      "read": [
+        "グラフから、西のA国は5.6万ドル、東のD国は1.3万ドルである。",
+        "5.6を1.3でわると、およそ4.3になる。"
+      ],
+      "choices": [
+        [
+          "およそ4倍",
+          "5.6÷1.3＝4.3…。"
+        ],
+        [
+          "およそ2倍",
+          "グラフの数とちがう。"
+        ],
+        [
+          "およそ10倍",
+          "グラフの数とちがう。"
+        ],
+        [
+          "同じくらい",
+          "グラフでは、大きな差がある。"
+        ]
+      ],
+      "explanation": "加盟国の間の経済の格差は、EUの大きな課題である。",
+      "added": true,
+      "set": "geo-05-m07"
+    },
+    {
+      "level": "exam",
+      "text": "ヨーロッパの国々の発電の特色の表で、風力発電の割合が大きい国はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "ヨーロッパの国々の発電の特色",
+        "columns": [
+          "国",
+          "特色"
+        ],
+        "rows": [
+          [
+            "X",
+            "原子力発電の割合が最も大きい"
+          ],
+          [
+            "ノルウェー",
+            "水力発電の割合が大きい"
+          ],
+          [
+            "デンマーク",
+            "風力発電の割合が大きい"
+          ]
+        ]
+      },
+      "read": [
+        "表の「特色」の列から風力発電を探す。",
+        "その行の国は、デンマークである。"
+      ],
+      "choices": [
+        [
+          "デンマーク",
+          "平らな土地と強い風を生かしている。"
+        ],
+        [
+          "ノルウェー",
+          "水力発電の割合が大きい。"
+        ],
+        [
+          "フランス",
+          "表のXで、原子力発電の割合が大きい。"
+        ],
+        [
+          "ドイツ",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "国の自然の条件によって、発電の方法の組み合わせがちがう。",
+      "added": true,
+      "set": "geo-05-m08"
+    },
+    {
+      "level": "exam",
+      "text": "ヨーロッパの農業の表で、酪農がさかんな地域として示されているのはどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "ヨーロッパの農業",
+        "columns": [
+          "農業",
+          "内容",
+          "主な地域"
+        ],
+        "rows": [
+          [
+            "X",
+            "小麦などの作物の栽培と、豚や牛の飼育を組み合わせる",
+            "ドイツやフランス"
+          ],
+          [
+            "酪農",
+            "乳牛を飼い、牛乳やチーズをつくる",
+            "アルプスの山地や北海の沿岸"
+          ],
+          [
+            "地中海式農業",
+            "夏にオリーブ、冬に小麦を育てる",
+            "地中海の沿岸"
+          ]
+        ]
+      },
+      "read": [
+        "表の「酪農」の行の「主な地域」を見る。",
+        "アルプスの山地や北海の沿岸と書かれている。"
+      ],
+      "choices": [
+        [
+          "アルプスの山地や北海の沿岸",
+          "すずしく、牧草がよく育つ地域。"
+        ],
+        [
+          "ドイツやフランス",
+          "表では、Xの農業（混合農業）の地域。"
+        ],
+        [
+          "地中海の沿岸",
+          "表では、地中海式農業の地域。"
+        ],
+        [
+          "サハラ砂漠",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "酪農では、牛乳やチーズ、バターがつくられる。",
+      "added": true,
+      "set": "geo-05-m09"
+    },
+    {
+      "level": "exam",
+      "text": "ある航空機メーカーの部品の生産地の表で、組み立てを行う国はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある航空機メーカーの部品の生産地",
+        "columns": [
+          "部品",
+          "生産する国"
+        ],
+        "rows": [
+          [
+            "主翼",
+            "イギリス"
+          ],
+          [
+            "胴体",
+            "ドイツ"
+          ],
+          [
+            "尾翼",
+            "スペイン"
+          ],
+          [
+            "組み立て",
+            "フランス"
+          ]
+        ]
+      },
+      "read": [
+        "表の「組み立て」の行を見る。",
+        "フランスと書かれている。"
+      ],
+      "choices": [
+        [
+          "フランス",
+          "各国でつくった部品を、フランスで組み立てる。"
+        ],
+        [
+          "イギリス",
+          "主翼を生産する国。"
+        ],
+        [
+          "ドイツ",
+          "胴体を生産する国。"
+        ],
+        [
+          "スペイン",
+          "尾翼を生産する国。"
+        ]
+      ],
+      "explanation": "EUの国々は、国境をこえて分業して航空機をつくっている。",
+      "added": true,
+      "set": "geo-05-m10"
+    },
+    {
+      "level": "exam",
+      "text": "ヨーロッパの統合のあゆみの表のできごとのうち、最も新しいものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ヨーロッパの統合のあゆみ",
+        "columns": [
+          "できごと"
+        ],
+        "rows": [
+          [
+            "EUが発足する"
+          ],
+          [
+            "ECが発足する"
+          ],
+          [
+            "イギリスがEUを離脱する"
+          ]
+        ]
+      },
+      "read": [
+        "表の3つのできごとの年を思い出す。",
+        "イギリスのEU離脱は、2020年である。"
+      ],
+      "choices": [
+        [
+          "イギリスがEUを離脱する",
+          "2020年のできごと。"
+        ],
+        [
+          "EUが発足する",
+          "1993年のできごと。"
+        ],
+        [
+          "ECが発足する",
+          "1967年のできごと。"
+        ],
+        [
+          "3つとも同じ年",
+          "それぞれちがう年。"
+        ]
+      ],
+      "explanation": "ECが発展して、1993年にEUが発足した。",
+      "added": true,
+      "set": "geo-05-m11"
+    },
+    {
+      "level": "exam",
+      "text": "ある国の人口にしめる外国出身の人の割合のグラフで、2020年の割合はどれか。",
+      "figure": {
+        "type": "lines",
+        "x": {
+          "label": "年"
+        },
+        "y": {
+          "label": "％",
+          "min": 0,
+          "max": 20,
+          "step": 5
+        },
+        "series": [
+          {
+            "name": "外国出身の人",
+            "points": [
+              [
+                1990,
+                6
+              ],
+              [
+                2000,
+                9
+              ],
+              [
+                2010,
+                12
+              ],
+              [
+                2020,
+                16
+              ]
+            ]
+          }
+        ],
+        "caption": "ある国の人口にしめる外国出身の人の割合（例の数値）"
+      },
+      "read": [
+        "グラフの2020年の点を見る。",
+        "16％のところにある。"
+      ],
+      "choices": [
+        [
+          "16％",
+          "1990年の6％から大きく増えた。"
+        ],
+        [
+          "6％",
+          "1990年の割合。"
+        ],
+        [
+          "9％",
+          "2000年の割合。"
+        ],
+        [
+          "12％",
+          "2010年の割合。"
+        ]
+      ],
+      "explanation": "ヨーロッパの国々には、仕事を求めて外国から多くの人が来ている。",
+      "added": true,
+      "set": "geo-05-m12"
+    },
+    {
+      "level": "exam",
+      "text": "ある商品の価格と関税の表で、EUの外から輸入するときの関税の割合はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある商品の価格と関税",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "商品の価格",
+            "200ユーロ"
+          ],
+          [
+            "EUの外から輸入するときの関税",
+            "価格の10％"
+          ]
+        ]
+      },
+      "read": [
+        "表の「関税」の行を見る。",
+        "価格の10％と書かれている。"
+      ],
+      "choices": [
+        [
+          "価格の10％",
+          "200ユーロの10％は20ユーロ。"
+        ],
+        [
+          "価格の20％",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "関税はかからない",
+          "EUの中の貿易のこと。"
+        ],
+        [
+          "200ユーロ",
+          "資料では、商品の価格。"
+        ]
+      ],
+      "explanation": "EUの国どうしの貿易には、関税がかからない。",
+      "added": true,
+      "set": "geo-05-m13"
+    },
+    {
+      "level": "exam",
+      "text": "ドイツの環境への取り組みの表で、びんや缶について行われている取り組みはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ドイツの環境への取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "X",
+            "自動車の乗り入れを制限し、路面電車やバスを使ってもらう"
+          ],
+          [
+            "再生可能エネルギー",
+            "風力や太陽光による発電を増やす"
+          ],
+          [
+            "リサイクル",
+            "びんや缶にデポジット（預かり金）をかける"
+          ]
+        ]
+      },
+      "read": [
+        "表の「リサイクル」の行を見る。",
+        "びんや缶にデポジット（預かり金）をかけると書かれている。"
+      ],
+      "choices": [
+        [
+          "デポジット（預かり金）をかける",
+          "返すとお金がもどるので、回収が進む。"
+        ],
+        [
+          "自動車の乗り入れを制限する",
+          "表のXの取り組み。"
+        ],
+        [
+          "風力や太陽光で発電する",
+          "再生可能エネルギーの取り組み。"
+        ],
+        [
+          "びんや缶を使わない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "ドイツは、環境への取り組みが進んだ国として知られている。",
+      "added": true,
+      "set": "geo-05-m14"
+    },
+    {
+      "level": "exam",
+      "text": "ルール工業地域が発展した条件の表で、交通の条件として示されている川はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ルール工業地域が発展した条件",
+        "columns": [
+          "条件",
+          "内容"
+        ],
+        "rows": [
+          [
+            "資源",
+            "近くで石炭が多くとれた"
+          ],
+          [
+            "交通",
+            "ライン川を船で行き来でき、鉄鉱石などを運びこめた"
+          ]
+        ]
+      },
+      "read": [
+        "表の「交通」の行を見る。",
+        "ライン川を船で行き来できたと書かれている。"
+      ],
+      "choices": [
+        [
+          "ライン川",
+          "いくつもの国を流れる国際河川。"
+        ],
+        [
+          "ドナウ川",
+          "表には書かれていない。"
+        ],
+        [
+          "テムズ川",
+          "ロンドンを流れる川で、表にはない。"
+        ],
+        [
+          "セーヌ川",
+          "パリを流れる川で、表にはない。"
+        ]
+      ],
+      "explanation": "ルール工業地域は、ヨーロッパ最大級の工業地域として発展した。",
+      "added": true,
+      "set": "geo-05-m15"
+    },
+    {
+      "level": "exam",
+      "text": "ヨーロッパの西部の風と海流の地図で、赤い矢印が表しているものはどれか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "ヨーロッパの西部の風と海流",
+        "view": {
+          "lon": [
+            -12,
+            42
+          ],
+          "lat": [
+            34,
+            70
+          ]
+        },
+        "arrows": [
+          {
+            "path": [
+              [
+                -25,
+                50
+              ],
+              [
+                -12,
+                53
+              ],
+              [
+                2,
+                52
+              ]
+            ],
+            "text": "風"
+          },
+          {
+            "path": [
+              [
+                -30,
+                45
+              ],
+              [
+                -15,
+                55
+              ],
+              [
+                5,
+                65
+              ]
+            ],
+            "color": "#be123c",
+            "text": "暖流"
+          }
+        ]
+      },
+      "read": [
+        "地図の赤い矢印には「暖流」と書かれている。",
+        "ヨーロッパの西の大西洋を流れる暖流は、北大西洋海流である。"
+      ],
+      "choices": [
+        [
+          "北大西洋海流（暖流）",
+          "暖かい海水が高緯度まで流れる。"
+        ],
+        [
+          "偏西風",
+          "矢印の「風」のほう。"
+        ],
+        [
+          "寒流",
+          "赤い矢印は暖流。"
+        ],
+        [
+          "季節風",
+          "アジアでふく風。"
+        ]
+      ],
+      "explanation": "偏西風が暖流の上の暖かい空気を運び、ヨーロッパの西部を温暖にしている。",
+      "added": true,
+      "set": "geo-05-m16"
+    },
+    {
+      "level": "exam",
+      "text": "ユーロを使う利点の表で、ユーロを使う前の旅行で必要だったことはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ユーロを使う利点",
+        "columns": [
+          "場面",
+          "ユーロを使う前",
+          "ユーロを使った後"
+        ],
+        "rows": [
+          [
+            "旅行",
+            "国境をこえるたびに両替が必要",
+            "両替なしで買い物ができる"
+          ],
+          [
+            "貿易",
+            "通貨ごとに価格を計算し直す",
+            "同じ通貨で価格をくらべられる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「旅行」の行の「ユーロを使う前」を見る。",
+        "国境をこえるたびに両替が必要と書かれている。"
+      ],
+      "choices": [
+        [
+          "国境をこえるたびに両替が必要だった",
+          "国ごとにちがう通貨を使っていた。"
+        ],
+        [
+          "両替なしで買い物ができた",
+          "ユーロを使った後のこと。"
+        ],
+        [
+          "同じ通貨で価格をくらべられた",
+          "ユーロを使った後のこと。"
+        ],
+        [
+          "旅行ができなかった",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "ユーロは、2002年から紙幣と硬貨が使われ始めた。",
+      "added": true,
+      "set": "geo-05-m17"
+    },
+    {
+      "level": "exam",
+      "text": "北海の沿岸の地域の特色の表で、草について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北海の沿岸の地域の特色",
+        "columns": [
+          "項目",
+          "特色"
+        ],
+        "rows": [
+          [
+            "気候",
+            "夏もすずしく、作物がよく育たない"
+          ],
+          [
+            "土地",
+            "やせた土地が多い"
+          ],
+          [
+            "草",
+            "牧草はよく育つ"
+          ]
+        ]
+      },
+      "read": [
+        "表の「草」の行を見る。",
+        "牧草はよく育つと書かれている。"
+      ],
+      "choices": [
+        [
+          "牧草はよく育つ",
+          "そのため、乳牛を飼う酪農がさかん。"
+        ],
+        [
+          "夏もすずしく、作物がよく育たない",
+          "表では、気候のこと。"
+        ],
+        [
+          "やせた土地が多い",
+          "表では、土地のこと。"
+        ],
+        [
+          "草は育たない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "自然の条件に合わせて、その土地に合った農業が行われる。",
+      "added": true,
+      "set": "geo-05-m18"
+    },
+    {
+      "level": "exam",
+      "text": "ドイツの発電量にしめる再生可能エネルギーの割合のグラフで、2010年の割合はどれか。",
+      "figure": {
+        "type": "lines",
+        "x": {
+          "label": "年"
+        },
+        "y": {
+          "label": "％",
+          "min": 0,
+          "max": 60,
+          "step": 10
+        },
+        "series": [
+          {
+            "name": "再生可能エネルギー",
+            "points": [
+              [
+                2000,
+                6
+              ],
+              [
+                2010,
+                17
+              ],
+              [
+                2020,
+                45
+              ]
+            ]
+          }
+        ],
+        "caption": "ドイツの発電量にしめる再生可能エネルギーの割合（例の数値）"
+      },
+      "read": [
+        "グラフの2010年の点を見る。",
+        "17％のところにある。"
+      ],
+      "choices": [
+        [
+          "17％",
+          "2000年の6％から増え、2020年には45％になった。"
+        ],
+        [
+          "6％",
+          "2000年の割合。"
+        ],
+        [
+          "45％",
+          "2020年の割合。"
+        ],
+        [
+          "30％",
+          "グラフにはない値。"
+        ]
+      ],
+      "explanation": "ドイツは、原子力発電を減らし、再生可能エネルギーを増やしてきた。",
+      "added": true,
+      "set": "geo-05-m19"
+    },
+    {
+      "level": "exam",
+      "text": "東ヨーロッパと西ヨーロッパの働き手の表で、東ヨーロッパの国の平均の賃金はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東ヨーロッパと西ヨーロッパの働き手",
+        "columns": [
+          "地域",
+          "平均の賃金（月、例の数値）",
+          "EUの中での移動"
+        ],
+        "rows": [
+          [
+            "西ヨーロッパの国",
+            "約3500ユーロ",
+            "自由に働きに行ける"
+          ],
+          [
+            "東ヨーロッパの国",
+            "約1000ユーロ",
+            "自由に働きに行ける"
+          ]
+        ]
+      },
+      "read": [
+        "表の「東ヨーロッパの国」の行を見る。",
+        "約1000ユーロと書かれている。"
+      ],
+      "choices": [
+        [
+          "約1000ユーロ",
+          "西ヨーロッパの国の3分の1ほど。"
+        ],
+        [
+          "約3500ユーロ",
+          "西ヨーロッパの国の賃金。"
+        ],
+        [
+          "約2000ユーロ",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約500ユーロ",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "EUの中では、働く人が国境をこえて自由に移動できる。",
+      "added": true,
+      "set": "geo-05-m20"
+    },
+    {
+      "level": "exam",
+      "text": "EUからの離脱を支持した主な主張の表で、お金に関する主張はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "EUからの離脱を支持した主な主張",
+        "columns": [
+          "主張"
+        ],
+        "rows": [
+          [
+            "自分たちの国のことは、自分たちの国で決めたい"
+          ],
+          [
+            "EUへの分担金の負担が大きい"
+          ],
+          [
+            "移民がふえて、仕事がうばわれる心配がある"
+          ]
+        ]
+      },
+      "read": [
+        "表の3つの主張を読む。",
+        "EUへの分担金の負担が大きいという主張がある。"
+      ],
+      "choices": [
+        [
+          "EUへの分担金の負担が大きい",
+          "加盟国はEUにお金を納めている。"
+        ],
+        [
+          "自分たちの国のことは、自分たちで決めたい",
+          "国の決定についての主張。"
+        ],
+        [
+          "移民がふえて、仕事がうばわれる心配がある",
+          "仕事についての主張。"
+        ],
+        [
+          "EUの通貨を使いたい",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "イギリスは国民投票の結果、2020年にEUを離脱した。",
+      "added": true,
+      "set": "geo-05-m21"
+    },
+    {
+      "level": "exam",
+      "text": "国境をこえた通勤の例の表で、フランスに住む人が働いている国はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "国境をこえた通勤の例",
+        "columns": [
+          "住んでいる国",
+          "働いている国",
+          "国境での手続き"
+        ],
+        "rows": [
+          [
+            "フランス",
+            "ルクセンブルク",
+            "パスポートを見せなくてよい"
+          ],
+          [
+            "ベルギー",
+            "オランダ",
+            "パスポートを見せなくてよい"
+          ]
+        ]
+      },
+      "read": [
+        "表の「フランス」の行を見る。",
+        "働いている国はルクセンブルクと書かれている。"
+      ],
+      "choices": [
+        [
+          "ルクセンブルク",
+          "フランスのとなりの、所得の高い小さな国。"
+        ],
+        [
+          "オランダ",
+          "ベルギーに住む人が働いている国。"
+        ],
+        [
+          "ベルギー",
+          "住んでいる国の例。"
+        ],
+        [
+          "ドイツ",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "EUでは、国境をこえて毎日通勤する人も多い。",
+      "added": true,
+      "set": "geo-05-m22"
+    },
+    {
+      "level": "exam",
+      "text": "フランスの農業の特色の表で、主な作物として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "フランスの農業の特色",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "農地",
+            "国土の約半分が農地"
+          ],
+          [
+            "主な作物",
+            "小麦・とうもろこし"
+          ],
+          [
+            "自給率",
+            "穀物の自給率が100％をこえる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「主な作物」の行を見る。",
+        "小麦・とうもろこしと書かれている。"
+      ],
+      "choices": [
+        [
+          "小麦",
+          "フランスはEU最大の小麦の生産国。"
+        ],
+        [
+          "米",
+          "表には書かれていない。"
+        ],
+        [
+          "天然ゴム",
+          "熱帯の作物で、表にはない。"
+        ],
+        [
+          "カカオ",
+          "熱帯の作物で、表にはない。"
+        ]
+      ],
+      "explanation": "フランスの穀物の自給率は100％をこえ、輸出もしている。",
+      "added": true,
+      "set": "geo-05-m23"
     }
   ],
   'geo-06': [
@@ -6040,7 +11587,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAの砂漠を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "アフリカの地形",
+        "caption": "アフリカ",
         "view": {
           "lon": [
             -20,
@@ -6053,11 +11600,27 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
-            "lon": 8,
-            "lat": 23,
+            "lon": 6,
+            "lat": 25,
             "text": "A"
+          },
+          {
+            "lon": 32.5,
+            "lat": 17,
+            "text": "B"
+          },
+          {
+            "lon": 0,
+            "lat": 14.5,
+            "text": "G"
           }
-        ]
+        ],
+        "marks": {
+          "ZAF": "C",
+          "EGY": "D",
+          "NGA": "E",
+          "KEN": "F"
+        }
       },
       "read": [
         "Aは、アフリカ大陸の北部に東西に広がる砂漠である。",
@@ -6081,14 +11644,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "南アメリカのチリにある砂漠。"
         ]
       ],
-      "explanation": "サハラ砂漠の南のふちの地域をサヘルといい、砂漠化が進んでいる。"
+      "explanation": "サハラ砂漠の南のふちの地域をサヘルといい、砂漠化が進んでいる。",
+      "set": "geo-06-m01"
     },
     {
       "level": "exam",
       "text": "地図中のBの川を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "アフリカの川",
+        "caption": "アフリカ",
         "view": {
           "lon": [
             -20,
@@ -6101,11 +11665,27 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
-            "lon": 31.5,
-            "lat": 22,
+            "lon": 6,
+            "lat": 25,
+            "text": "A"
+          },
+          {
+            "lon": 32.5,
+            "lat": 17,
             "text": "B"
+          },
+          {
+            "lon": 0,
+            "lat": 14.5,
+            "text": "G"
           }
-        ]
+        ],
+        "marks": {
+          "ZAF": "C",
+          "EGY": "D",
+          "NGA": "E",
+          "KEN": "F"
+        }
       },
       "read": [
         "Bは、アフリカ大陸の東部を北へ流れ、地中海に注ぐ川である。",
@@ -6129,7 +11709,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ヨーロッパの国際河川。"
         ]
       ],
-      "explanation": "ナイル川の流域では、古代にエジプト文明が栄えた。"
+      "explanation": "ナイル川の流域では、古代にエジプト文明が栄えた。",
+      "set": "geo-06-m01"
     },
     {
       "level": "exam",
@@ -6154,8 +11735,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "station": "kinshasa",
             "hideName": true,
             "label": "Ⅲ"
+          },
+          {
+            "type": "climate",
+            "station": "nairobi",
+            "hideName": true,
+            "label": "Ⅳ"
           }
-        ]
+        ],
+        "caption": "アフリカの4つの都市の雨温図"
       },
       "read": [
         "Ⅰは1年を通して雨がほとんど降らない。サハラ砂漠に近いエジプトの気候である。",
@@ -6179,7 +11767,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "Ⅱは南半球の冬に雨が多く、熱帯ではない。"
         ]
       ],
-      "explanation": "アフリカ大陸は、赤道を中心に南北にほぼ対称に気候帯が並ぶ。"
+      "explanation": "アフリカ大陸は、赤道を中心に南北にほぼ対称に気候帯が並ぶ。",
+      "set": "geo-06-m02"
     },
     {
       "level": "exam",
@@ -6233,7 +11822,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "外国の企業を受け入れるための地区。"
         ]
       ],
-      "explanation": "モノカルチャー経済の国は、輸出品の価格が下がると、国の収入が大きく減ってしまう。"
+      "explanation": "モノカルチャー経済の国は、輸出品の価格が下がると、国の収入が大きく減ってしまう。",
+      "set": "geo-06-m03"
     },
     {
       "level": "exam",
@@ -6287,14 +11877,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アフリカで世界の7割ほどを生産している。"
         ]
       ],
-      "explanation": "カカオ豆は、植民地時代に開かれたプランテーションで、輸出用に栽培されてきた。"
+      "explanation": "カカオ豆は、植民地時代に開かれたプランテーションで、輸出用に栽培されてきた。",
+      "set": "geo-06-m04"
     },
     {
       "level": "exam",
       "text": "地図中のC〜Fの国のうち、かつてアパルトヘイト（人種隔離政策）が行われていた国はどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "アフリカの国々",
+        "caption": "アフリカ",
         "view": {
           "lon": [
             -20,
@@ -6305,6 +11896,23 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             38
           ]
         },
+        "labels": [
+          {
+            "lon": 6,
+            "lat": 25,
+            "text": "A"
+          },
+          {
+            "lon": 32.5,
+            "lat": 17,
+            "text": "B"
+          },
+          {
+            "lon": 0,
+            "lat": 14.5,
+            "text": "G"
+          }
+        ],
         "marks": {
           "ZAF": "C",
           "EGY": "D",
@@ -6334,7 +11942,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東アフリカの国で、茶や花の栽培がさかん。"
         ]
       ],
-      "explanation": "南アフリカ共和国は、金やダイヤモンド、レアメタルなどの鉱産資源が豊富である。"
+      "explanation": "南アフリカ共和国は、金やダイヤモンド、レアメタルなどの鉱産資源が豊富である。",
+      "set": "geo-06-m01"
     },
     {
       "level": "exam",
@@ -6383,14 +11992,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "国際連合が公用語を決めることはない。"
         ]
       ],
-      "explanation": "アフリカには多くの民族がいて、国の中でも多くの言語が話されている。"
+      "explanation": "アフリカには多くの民族がいて、国の中でも多くの言語が話されている。",
+      "set": "geo-06-m05"
     },
     {
       "level": "exam",
       "text": "地図中のGで示した、サハラ砂漠の南のふちの地域で起きている問題として、最も適切なものはどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "サハラ砂漠の南のふち",
+        "caption": "アフリカ",
         "view": {
           "lon": [
             -20,
@@ -6403,11 +12013,27 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
-            "lon": 5,
+            "lon": 6,
+            "lat": 25,
+            "text": "A"
+          },
+          {
+            "lon": 32.5,
+            "lat": 17,
+            "text": "B"
+          },
+          {
+            "lon": 0,
             "lat": 14.5,
             "text": "G"
           }
-        ]
+        ],
+        "marks": {
+          "ZAF": "C",
+          "EGY": "D",
+          "NGA": "E",
+          "KEN": "F"
+        }
       },
       "read": [
         "Gは、サハラ砂漠の南に東西に続く、サヘルとよばれる地域である。",
@@ -6431,7 +12057,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "主に工業の発達した地域での問題である。"
         ]
       ],
-      "explanation": "砂漠化を防ぐため、木を植える活動などが行われている。"
+      "explanation": "砂漠化を防ぐため、木を植える活動などが行われている。",
+      "set": "geo-06-m01"
     },
     {
       "level": "exam",
@@ -6480,7 +12107,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "世界の人口は約78億人で、アフリカは2割ほどである。"
         ]
       ],
-      "explanation": "アフリカは、これからも人口が増え続けると予測されている。"
+      "explanation": "アフリカは、これからも人口が増え続けると予測されている。",
+      "set": "geo-06-m06"
     },
     {
       "level": "exam",
@@ -6525,7 +12153,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "太平洋を囲む国や地域の協力の枠組み。"
         ]
       ],
-      "explanation": "AUは、EUを手本に、2002年にアフリカ統一機構を発展させてつくられた。"
+      "explanation": "AUは、EUを手本に、2002年にアフリカ統一機構を発展させてつくられた。",
+      "set": "geo-06-m07"
     },
     {
       "level": "exam",
@@ -6618,7 +12247,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "輸出額は大きく変化している。"
         ]
       ],
-      "explanation": "モノカルチャー経済の国は、収入が不安定になりやすい。"
+      "explanation": "モノカルチャー経済の国は、収入が不安定になりやすい。",
+      "set": "geo-06-m08"
     },
     {
       "level": "exam",
@@ -6666,7 +12296,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アフリカで多く生産されている。"
         ]
       ],
-      "explanation": "スマートフォンにも、さまざまなレアメタルが使われている。"
+      "explanation": "スマートフォンにも、さまざまなレアメタルが使われている。",
+      "set": "geo-06-m09"
     },
     {
       "level": "exam",
@@ -6708,7 +12339,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "2002年で、最も新しい。"
         ]
       ],
-      "explanation": "独立後も、植民地時代に引かれた国境が、紛争の原因になることがある。"
+      "explanation": "独立後も、植民地時代に引かれた国境が、紛争の原因になることがある。",
+      "set": "geo-06-m10"
     },
     {
       "level": "exam",
@@ -6757,7 +12389,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "上位の品目はすべて農産物である。"
         ]
       ],
-      "explanation": "ケニアのバラなどの切り花は、ヨーロッパや日本にも輸出されている。"
+      "explanation": "ケニアのバラなどの切り花は、ヨーロッパや日本にも輸出されている。",
+      "set": "geo-06-m11"
     },
     {
       "level": "exam",
@@ -6792,7 +12425,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "小数第1位を四捨五入して93。",
         "答えは93人/km²。"
       ],
-      "explanation": "人口密度は、国や地域の人の集まり具合をくらべるときに使う。"
+      "explanation": "人口密度は、国や地域の人の集まり具合をくらべるときに使う。",
+      "set": "geo-06-m12"
     },
     {
       "level": "exam",
@@ -6837,7 +12471,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "携帯電話の充電には電気が必要である。"
         ]
       ],
-      "explanation": "アフリカでは、固定電話が広まる前に携帯電話が広まった国が多い。"
+      "explanation": "アフリカでは、固定電話が広まる前に携帯電話が広まった国が多い。",
+      "set": "geo-06-m13"
     },
     {
       "level": "exam",
@@ -6912,7 +12547,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地図の矢印はヨーロッパへ向かっている。"
         ]
       ],
-      "explanation": "カカオ豆の生産者は、加工された製品の利益の多くを得られないことが課題である。"
+      "explanation": "カカオ豆の生産者は、加工された製品の利益の多くを得られないことが課題である。",
+      "set": "geo-06-m14"
     },
     {
       "level": "exam",
@@ -6960,7 +12596,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "価格が下がると収入が減ることを書いている。"
         ]
       ],
-      "explanation": "モノカルチャー経済から抜け出すため、さまざまな産業を育てることが課題である。"
+      "explanation": "モノカルチャー経済から抜け出すため、さまざまな産業を育てることが課題である。",
+      "set": "geo-06-m15"
     },
     {
       "level": "exam",
@@ -7000,7 +12637,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "緯線や経線を利用したことを書いている。"
         ]
       ],
-      "explanation": "民族の分布を考えずに引かれた国境は、独立後の紛争の原因にもなった。"
+      "explanation": "民族の分布を考えずに引かれた国境は、独立後の紛争の原因にもなった。",
+      "set": "geo-06-m16"
     },
     {
       "level": "exam",
@@ -7043,7 +12681,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "木の切りすぎや放牧のしすぎを書いている。"
         ]
       ],
-      "explanation": "砂漠化を防ぐため、植林や、かまどの改良などの取り組みが行われている。"
+      "explanation": "砂漠化を防ぐため、植林や、かまどの改良などの取り組みが行われている。",
+      "set": "geo-06-m17"
     },
     {
       "level": "exam",
@@ -7086,17 +12725,42 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "教育や農業などを発展させることにふれている。"
         ]
       ],
-      "explanation": "日本は、アフリカ開発会議（TICAD）を開き、アフリカの国々と協力している。"
+      "explanation": "日本は、アフリカ開発会議（TICAD）を開き、アフリカの国々と協力している。",
+      "set": "geo-06-m18"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の雨温図Hは、ケニアの首都ナイロビのものである。ナイロビは赤道の近くにあるのに、1年中すずしい。その理由を書きなさい。",
+      "text": "次の雨温図Ⅳは、ケニアの首都ナイロビのものである。ナイロビは赤道の近くにあるのに、1年中すずしい。その理由を書きなさい。",
       "figure": {
-        "type": "climate",
-        "station": "nairobi",
-        "hideName": true,
-        "label": "H"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "aswan",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "capetown",
+            "hideName": true,
+            "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "kinshasa",
+            "hideName": true,
+            "label": "Ⅲ"
+          },
+          {
+            "type": "climate",
+            "station": "nairobi",
+            "hideName": true,
+            "label": "Ⅳ"
+          }
+        ],
+        "caption": "アフリカの4つの都市の雨温図"
       },
       "read": [
         "折れ線（気温）は1年中20℃前後で、赤道の近くとしては低い。",
@@ -7109,7 +12773,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "標高が高いことを書いている。"
         ]
       ],
-      "explanation": "すずしい高原の気候を生かして、茶や切り花の栽培がさかんである。"
+      "explanation": "すずしい高原の気候を生かして、茶や切り花の栽培がさかんである。",
+      "set": "geo-06-m02"
     },
     {
       "level": "exam",
@@ -7180,7 +12845,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アフリカのほうが急に増えていることを書いている。"
         ]
       ],
-      "explanation": "人口の急増は、食料や仕事、学校の不足などの課題につながる。"
+      "explanation": "人口の急増は、食料や仕事、学校の不足などの課題につながる。",
+      "set": "geo-06-m19"
     },
     {
       "level": "exam",
@@ -7219,7 +12885,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "廃止され、全人種の選挙が行われたことを書いている。"
         ]
       ],
-      "explanation": "1994年に大統領になったのは、マンデラである。"
+      "explanation": "1994年に大統領になったのは、マンデラである。",
+      "set": "geo-06-m20"
     },
     {
       "level": "exam",
@@ -7266,7 +12933,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "利益の多くがほかの会社に行くことを書いている。"
         ]
       ],
-      "explanation": "生産者に適正な価格を支払うフェアトレードの取り組みが広がっている。"
+      "explanation": "生産者に適正な価格を支払うフェアトレードの取り組みが広がっている。",
+      "set": "geo-06-m21"
     },
     {
       "level": "exam",
@@ -7309,7 +12977,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "経済を安定させることを書いている。"
         ]
       ],
-      "explanation": "ルワンダのように、情報通信の分野で成長している国もある。"
+      "explanation": "ルワンダのように、情報通信の分野で成長している国もある。",
+      "set": "geo-06-m22"
     },
     {
       "level": "exam",
@@ -7373,7 +13042,1193 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "植民地支配をした国の言語であることにふれている。"
         ]
       ],
-      "explanation": "フランス語の国はフランス、英語の国はイギリス、ポルトガル語の国はポルトガルの植民地だった。"
+      "explanation": "フランス語の国はフランス、英語の国はイギリス、ポルトガル語の国はポルトガルの植民地だった。",
+      "set": "geo-06-m23"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカのある国の輸出品の割合のグラフで、輸出の最も多くをしめる品目はどれか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "ある国",
+            "parts": [
+              [
+                "銅",
+                72
+              ],
+              [
+                "その他の鉱産資源",
+                10
+              ],
+              [
+                "農産物",
+                8
+              ],
+              [
+                "その他",
+                10
+              ]
+            ]
+          }
+        ],
+        "caption": "アフリカのある国の輸出品の割合（例の数値）"
+      },
+      "read": [
+        "グラフの割合が最も大きい部分を見る。",
+        "銅が72％をしめている。"
+      ],
+      "choices": [
+        [
+          "銅",
+          "輸出の7割以上が銅である。"
+        ],
+        [
+          "その他の鉱産資源",
+          "資料では、10％。"
+        ],
+        [
+          "農産物",
+          "資料では、8％。"
+        ],
+        [
+          "石油",
+          "グラフにはない。"
+        ]
+      ],
+      "explanation": "この国のように、銅の輸出にたよる国はザンビアなどにある。",
+      "added": true,
+      "set": "geo-06-m03"
+    },
+    {
+      "level": "exam",
+      "text": "カカオ豆の生産量の割合のグラフで、生産量が2番目に多い国はどこか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "カカオ豆",
+            "parts": [
+              [
+                "コートジボワール",
+                40
+              ],
+              [
+                "ガーナ",
+                15
+              ],
+              [
+                "その他のアフリカ",
+                15
+              ],
+              [
+                "その他の地域",
+                30
+              ]
+            ]
+          }
+        ],
+        "caption": "カカオ豆の生産量の割合（おおよその値）"
+      },
+      "read": [
+        "グラフの国ごとの割合をくらべる。",
+        "ガーナが15％で、コートジボワールの次に多い。"
+      ],
+      "choices": [
+        [
+          "ガーナ",
+          "ギニア湾の沿岸の国。"
+        ],
+        [
+          "コートジボワール",
+          "40％で最も多い。"
+        ],
+        [
+          "ナイジェリア",
+          "グラフに名前はない。"
+        ],
+        [
+          "ブラジル",
+          "グラフに名前はない。"
+        ]
+      ],
+      "explanation": "カカオ豆の多くは、ギニア湾の沿岸の国々で生産されている。",
+      "added": true,
+      "set": "geo-06-m04"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカの国々の公用語の例の表で、ナイジェリアの公用語はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アフリカの国々の公用語の例",
+        "columns": [
+          "国",
+          "公用語"
+        ],
+        "rows": [
+          [
+            "コートジボワール",
+            "フランス語"
+          ],
+          [
+            "ナイジェリア",
+            "英語"
+          ],
+          [
+            "アンゴラ",
+            "ポルトガル語"
+          ]
+        ]
+      },
+      "read": [
+        "表の「ナイジェリア」の行を見る。",
+        "英語と書かれている。"
+      ],
+      "choices": [
+        [
+          "英語",
+          "かつてイギリスの植民地だった。"
+        ],
+        [
+          "フランス語",
+          "コートジボワールの公用語。"
+        ],
+        [
+          "ポルトガル語",
+          "アンゴラの公用語。"
+        ],
+        [
+          "アラビア語",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "公用語から、その国をかつて支配していた国が分かることが多い。",
+      "added": true,
+      "set": "geo-06-m05"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカ全体の人口の表で、2020年の人口として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アフリカ全体の人口（おおよその値）",
+        "columns": [
+          "年",
+          "人口（億人）"
+        ],
+        "rows": [
+          [
+            "1960年",
+            "2.8"
+          ],
+          [
+            "1990年",
+            "6.3"
+          ],
+          [
+            "2020年",
+            "13.4"
+          ]
+        ]
+      },
+      "read": [
+        "表の2020年の行を見る。",
+        "13.4億人と書かれている。"
+      ],
+      "choices": [
+        [
+          "約13.4億人",
+          "1960年の約5倍に増えた。"
+        ],
+        [
+          "約2.8億人",
+          "1960年の人口。"
+        ],
+        [
+          "約6.3億人",
+          "1990年の人口。"
+        ],
+        [
+          "約30億人",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "アフリカの人口は、これからも増え続けると予測されている。",
+      "added": true,
+      "set": "geo-06-m06"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカの課題と取り組みの表で、貧困への取り組みとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アフリカの課題と取り組み",
+        "columns": [
+          "課題",
+          "取り組み"
+        ],
+        "rows": [
+          [
+            "紛争",
+            "X が、紛争の解決や平和の維持に取り組む"
+          ],
+          [
+            "貧困",
+            "国際機関やNGOが、学校や井戸をつくる支援を行う"
+          ]
+        ]
+      },
+      "read": [
+        "表の「貧困」の行を見る。",
+        "国際機関やNGOが、学校や井戸をつくる支援を行うと書かれている。"
+      ],
+      "choices": [
+        [
+          "学校や井戸をつくる支援",
+          "国際機関やNGOが行う。"
+        ],
+        [
+          "紛争の解決や平和の維持",
+          "表では、紛争への取り組み。"
+        ],
+        [
+          "軍隊を送る",
+          "表には書かれていない。"
+        ],
+        [
+          "関税を上げる",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "貧困をなくすことは、SDGsの1つ目の目標でもある。",
+      "added": true,
+      "set": "geo-06-m07"
+    },
+    {
+      "level": "exam",
+      "text": "銅の価格と輸出額のグラフで、銅の価格が最も高いのは何年か。",
+      "figure": {
+        "type": "lines",
+        "x": {
+          "label": "年"
+        },
+        "y": {
+          "label": "指数（2000年＝100）",
+          "min": 0,
+          "max": 400,
+          "step": 100
+        },
+        "series": [
+          {
+            "name": "銅の価格",
+            "points": [
+              [
+                2000,
+                100
+              ],
+              [
+                2005,
+                200
+              ],
+              [
+                2010,
+                380
+              ],
+              [
+                2015,
+                250
+              ],
+              [
+                2020,
+                310
+              ]
+            ]
+          },
+          {
+            "name": "国の輸出額",
+            "points": [
+              [
+                2000,
+                100
+              ],
+              [
+                2005,
+                190
+              ],
+              [
+                2010,
+                360
+              ],
+              [
+                2015,
+                230
+              ],
+              [
+                2020,
+                300
+              ]
+            ],
+            "dashed": true
+          }
+        ],
+        "caption": "銅の価格と、銅の輸出にたよる国の輸出額（例の数値）"
+      },
+      "read": [
+        "グラフの「銅の価格」の線が最も上にある年を探す。",
+        "2010年が380で最も高い。"
+      ],
+      "choices": [
+        [
+          "2010年",
+          "この年は、国の輸出額も最も多い。"
+        ],
+        [
+          "2000年",
+          "100で最も低い。"
+        ],
+        [
+          "2015年",
+          "250に下がっている。"
+        ],
+        [
+          "2020年",
+          "資料では、310。"
+        ]
+      ],
+      "explanation": "1つの資源の輸出にたよる国は、価格の変化で収入が大きく変わる。",
+      "added": true,
+      "set": "geo-06-m08"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカで多く生産されるレアメタルの例の表で、コバルトの主な使い道はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アフリカで多く生産されるレアメタルの例",
+        "columns": [
+          "レアメタル",
+          "主な生産国",
+          "主な使い道"
+        ],
+        "rows": [
+          [
+            "コバルト",
+            "コンゴ民主共和国",
+            "電池"
+          ],
+          [
+            "プラチナ（白金）",
+            "南アフリカ共和国",
+            "自動車の部品"
+          ]
+        ]
+      },
+      "read": [
+        "表の「コバルト」の行を見る。",
+        "使い道は電池と書かれている。"
+      ],
+      "choices": [
+        [
+          "電池",
+          "スマートフォンや電気自動車の電池に使われる。"
+        ],
+        [
+          "自動車の部品",
+          "プラチナ（白金）の使い道。"
+        ],
+        [
+          "建物の柱",
+          "表には書かれていない。"
+        ],
+        [
+          "燃料",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "レアメタルは産出地がかたよっており、価格が大きく動きやすい。",
+      "added": true,
+      "set": "geo-06-m09"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカの歴史の表のできごとのうち、「アフリカの年」とよばれたのは何年か。",
+      "figure": {
+        "type": "table",
+        "caption": "アフリカの歴史",
+        "columns": [
+          "できごと"
+        ],
+        "rows": [
+          [
+            "多くの国が独立し、「アフリカの年」とよばれる"
+          ],
+          [
+            "ヨーロッパの国々が、アフリカのほとんどを植民地にする"
+          ],
+          [
+            "アフリカの国々がAU（アフリカ連合）をつくる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「アフリカの年」のできごとを見る。",
+        "多くの国が独立した1960年がアフリカの年とよばれる。"
+      ],
+      "choices": [
+        [
+          "1960年",
+          "17の国が独立した。"
+        ],
+        [
+          "1914年",
+          "第一次世界大戦が始まった年。"
+        ],
+        [
+          "1945年",
+          "第二次世界大戦が終わった年。"
+        ],
+        [
+          "2002年",
+          "AU（アフリカ連合）ができた年。"
+        ]
+      ],
+      "explanation": "独立したあとも、多くの国で政治や経済の課題が残った。",
+      "added": true,
+      "set": "geo-06-m10"
+    },
+    {
+      "level": "exam",
+      "text": "ケニアの主な輸出品の表で、2位の輸出品はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ケニアの主な輸出品（上位3品目）",
+        "columns": [
+          "順位",
+          "品目"
+        ],
+        "rows": [
+          [
+            "1位",
+            "茶"
+          ],
+          [
+            "2位",
+            "切り花"
+          ],
+          [
+            "3位",
+            "野菜・果実"
+          ]
+        ]
+      },
+      "read": [
+        "表の2位の行を見る。",
+        "切り花と書かれている。"
+      ],
+      "choices": [
+        [
+          "切り花",
+          "ヨーロッパなどへ飛行機で運ばれる。"
+        ],
+        [
+          "茶",
+          "資料では、1位の輸出品。"
+        ],
+        [
+          "野菜・果実",
+          "資料では、3位の輸出品。"
+        ],
+        [
+          "銅",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "ケニアの高原は、すずしく茶の栽培に適している。",
+      "added": true,
+      "set": "geo-06-m11"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカのある国の人口と面積の表で、この国の人口として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アフリカのある国の人口と面積（例の数値）",
+        "columns": [
+          "",
+          "値"
+        ],
+        "rows": [
+          [
+            "人口",
+            "5400万人"
+          ],
+          [
+            "面積",
+            "58万km²"
+          ]
+        ]
+      },
+      "read": [
+        "表の「人口」の行を見る。",
+        "5400万人と書かれている。"
+      ],
+      "choices": [
+        [
+          "5400万人",
+          "人口密度を求めるときに、面積でわる数。"
+        ],
+        [
+          "58万人",
+          "面積の数とまちがえている。"
+        ],
+        [
+          "540万人",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "5億4000万人",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "アフリカには、面積が広く人口密度の低い国も多い。",
+      "added": true,
+      "set": "geo-06-m12"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカで携帯電話が広まった理由の表で、使い道として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アフリカで携帯電話が広まった理由",
+        "columns": [
+          "理由",
+          "内容"
+        ],
+        "rows": [
+          [
+            "設備",
+            "X"
+          ],
+          [
+            "使い道",
+            "銀行がない地域でも、携帯電話でお金を送れるサービスがある"
+          ]
+        ]
+      },
+      "read": [
+        "表の「使い道」の行を見る。",
+        "携帯電話でお金を送れるサービスがあると書かれている。"
+      ],
+      "choices": [
+        [
+          "携帯電話でお金を送れる",
+          "銀行がない地域でも使える。"
+        ],
+        [
+          "固定電話の線を引く",
+          "表のXの設備とはちがう。"
+        ],
+        [
+          "テレビを見る",
+          "表には書かれていない。"
+        ],
+        [
+          "手紙を出す",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "固定電話を飛びこして、携帯電話が一気に広まった。",
+      "added": true,
+      "set": "geo-06-m13"
+    },
+    {
+      "level": "exam",
+      "text": "カカオ豆の主な輸出先の地図で、矢印が向かっている地域はどこか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "カカオ豆の主な輸出先",
+        "view": {
+          "lon": [
+            -20,
+            30
+          ],
+          "lat": [
+            0,
+            60
+          ]
+        },
+        "arrows": [
+          {
+            "path": [
+              [
+                -5,
+                6
+              ],
+              [
+                -10,
+                30
+              ],
+              [
+                2,
+                50
+              ]
+            ]
+          },
+          {
+            "path": [
+              [
+                -1,
+                7
+              ],
+              [
+                -8,
+                32
+              ],
+              [
+                8,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "read": [
+        "地図の矢印の終わりを見る。",
+        "矢印は、ヨーロッパに向かっている。"
+      ],
+      "choices": [
+        [
+          "ヨーロッパ",
+          "チョコレートをつくる会社が多い。"
+        ],
+        [
+          "南アメリカ",
+          "矢印とはちがう。"
+        ],
+        [
+          "アジア",
+          "地図の矢印とはちがう。"
+        ],
+        [
+          "アフリカの内陸",
+          "矢印とはちがう。"
+        ]
+      ],
+      "explanation": "カカオ豆は、植民地時代からヨーロッパへ運ばれてきた。",
+      "added": true,
+      "set": "geo-06-m14"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカのある国の輸出品の割合のグラフで、カカオ豆と金を合わせた割合はどれか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "ある国",
+            "parts": [
+              [
+                "カカオ豆",
+                45
+              ],
+              [
+                "金",
+                20
+              ],
+              [
+                "石油",
+                15
+              ],
+              [
+                "その他",
+                20
+              ]
+            ]
+          }
+        ],
+        "caption": "アフリカのある国の輸出品の割合（例の数値）"
+      },
+      "read": [
+        "グラフから、カカオ豆は45％、金は20％である。",
+        "45と20を足す。"
+      ],
+      "choices": [
+        [
+          "65％",
+          "45＋20＝65。"
+        ],
+        [
+          "45％",
+          "カカオ豆だけの割合。"
+        ],
+        [
+          "20％",
+          "資料では、金だけの割合。"
+        ],
+        [
+          "80％",
+          "石油まで足した数。"
+        ]
+      ],
+      "explanation": "輸出品の種類が少ないと、価格の変化の影響を受けやすい。",
+      "added": true,
+      "set": "geo-06-m15"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカの国境の地図で、Ⅰの国はどこか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "アフリカの国境",
+        "view": {
+          "lon": [
+            -20,
+            55
+          ],
+          "lat": [
+            -36,
+            38
+          ]
+        },
+        "marks": {
+          "EGY": "Ⅰ",
+          "LBY": "Ⅱ",
+          "SDN": "Ⅲ"
+        }
+      },
+      "read": [
+        "地図のⅠは、アフリカの北東部の国である。",
+        "ナイル川の下流にあるエジプトである。"
+      ],
+      "choices": [
+        [
+          "エジプト",
+          "国境の多くが直線になっている。"
+        ],
+        [
+          "リビア",
+          "資料では、地図のⅡの国。"
+        ],
+        [
+          "スーダン",
+          "資料では、地図のⅢの国。"
+        ],
+        [
+          "南アフリカ共和国",
+          "資料では、地図にはない。"
+        ]
+      ],
+      "explanation": "エジプトとリビア・スーダンの国境は、緯線や経線にそって引かれている。",
+      "added": true,
+      "set": "geo-06-m16"
+    },
+    {
+      "level": "exam",
+      "text": "サヘルの砂漠化の原因の表で、自然の原因として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "サヘルの砂漠化の原因",
+        "columns": [
+          "原因",
+          "内容"
+        ],
+        "rows": [
+          [
+            "自然",
+            "雨の少ない年が続く"
+          ],
+          [
+            "人口",
+            "人口が増え、食料や燃料が多く必要になった"
+          ],
+          [
+            "くらし",
+            "まきにするための木の切りすぎや、家畜の放牧のしすぎ"
+          ]
+        ]
+      },
+      "read": [
+        "表の「自然」の行を見る。",
+        "雨の少ない年が続くと書かれている。"
+      ],
+      "choices": [
+        [
+          "雨の少ない年が続く",
+          "干ばつが起きやすい。"
+        ],
+        [
+          "人口が増える",
+          "表では、人口の原因。"
+        ],
+        [
+          "木の切りすぎ",
+          "表では、くらしの原因。"
+        ],
+        [
+          "家畜の放牧のしすぎ",
+          "表では、くらしの原因。"
+        ]
+      ],
+      "explanation": "砂漠化には、自然の原因と人間の活動による原因がある。",
+      "added": true,
+      "set": "geo-06-m17"
+    },
+    {
+      "level": "exam",
+      "text": "日本のアフリカへの援助の例の表で、農業の援助として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本のアフリカへの援助の例",
+        "columns": [
+          "分野",
+          "内容"
+        ],
+        "rows": [
+          [
+            "教育",
+            "学校を建て、先生を育てる"
+          ],
+          [
+            "農業",
+            "米づくりの技術を伝える"
+          ],
+          [
+            "保健",
+            "病院の設備を整え、医師を育てる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「農業」の行を見る。",
+        "米づくりの技術を伝えると書かれている。"
+      ],
+      "choices": [
+        [
+          "米づくりの技術を伝える",
+          "日本の経験を生かした援助。"
+        ],
+        [
+          "学校を建てる",
+          "資料では、教育の援助。"
+        ],
+        [
+          "病院の設備を整える",
+          "資料では、保健の援助。"
+        ],
+        [
+          "兵器を売る",
+          "資料では、援助ではない。"
+        ]
+      ],
+      "explanation": "日本は、TICAD（アフリカ開発会議）を開いてアフリカの発展を支えている。",
+      "added": true,
+      "set": "geo-06-m18"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカと世界の人口の増え方のグラフで、2020年のアフリカの指数はどれか。",
+      "figure": {
+        "type": "lines",
+        "x": {
+          "label": "年"
+        },
+        "y": {
+          "label": "指数",
+          "min": 0,
+          "max": 500,
+          "step": 100
+        },
+        "series": [
+          {
+            "name": "アフリカ",
+            "points": [
+              [
+                1960,
+                100
+              ],
+              [
+                1990,
+                225
+              ],
+              [
+                2020,
+                480
+              ]
+            ]
+          },
+          {
+            "name": "世界",
+            "points": [
+              [
+                1960,
+                100
+              ],
+              [
+                1990,
+                175
+              ],
+              [
+                2020,
+                255
+              ]
+            ],
+            "dashed": true
+          }
+        ],
+        "caption": "アフリカと世界の人口の増え方（1960年を100とした指数、おおよその値）"
+      },
+      "read": [
+        "グラフの「アフリカ」の線の2020年を見る。",
+        "480のところにある。"
+      ],
+      "choices": [
+        [
+          "480",
+          "1960年の4.8倍になった。"
+        ],
+        [
+          "255",
+          "世界の2020年の指数。"
+        ],
+        [
+          "225",
+          "アフリカの1990年の指数。"
+        ],
+        [
+          "100",
+          "1960年の指数。"
+        ]
+      ],
+      "explanation": "アフリカの人口は、世界全体よりも速く増えている。",
+      "added": true,
+      "set": "geo-06-m19"
+    },
+    {
+      "level": "exam",
+      "text": "南アフリカ共和国の政策の変化の表で、1994年のできごととして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "南アフリカ共和国の政策の変化",
+        "columns": [
+          "時期",
+          "政策"
+        ],
+        "rows": [
+          [
+            "1991年まで",
+            "白人以外の人々の住む場所や仕事、選挙権を制限した（アパルトヘイト）"
+          ],
+          [
+            "1994年",
+            "全人種が参加した選挙が行われ、黒人の大統領が生まれた"
+          ]
+        ]
+      },
+      "read": [
+        "表の1994年の行を見る。",
+        "全人種が参加した選挙が行われ、黒人の大統領が生まれたと書かれている。"
+      ],
+      "choices": [
+        [
+          "全人種が参加した選挙で、黒人の大統領が生まれた",
+          "マンデラが大統領になった。"
+        ],
+        [
+          "アパルトヘイトが始まった",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "白人以外の選挙権が制限された",
+          "1991年までのこと。"
+        ],
+        [
+          "国が分かれた",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "アパルトヘイトの廃止のあとも、経済の格差などの課題が残っている。",
+      "added": true,
+      "set": "geo-06-m20"
+    },
+    {
+      "level": "exam",
+      "text": "チョコレート1枚の価格の内訳の表で、最も大きい割合を受け取るのはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "チョコレート1枚の価格の内訳（例の数値）",
+        "columns": [
+          "受け取る人",
+          "割合"
+        ],
+        "rows": [
+          [
+            "小売店",
+            "40％"
+          ],
+          [
+            "製造する会社",
+            "35％"
+          ],
+          [
+            "運ぶ・加工する会社",
+            "18％"
+          ],
+          [
+            "カカオ豆の生産者",
+            "7％"
+          ]
+        ]
+      },
+      "read": [
+        "表の割合をくらべる。",
+        "小売店の40％が最も大きい。"
+      ],
+      "choices": [
+        [
+          "小売店",
+          "価格の40％を受け取る。"
+        ],
+        [
+          "製造する会社",
+          "資料では、35％。"
+        ],
+        [
+          "運ぶ・加工する会社",
+          "資料では、18％。"
+        ],
+        [
+          "カカオ豆の生産者",
+          "7％で最も少ない。"
+        ]
+      ],
+      "explanation": "生産者に公正な価格をはらうフェアトレードの取り組みもある。",
+      "added": true,
+      "set": "geo-06-m21"
+    },
+    {
+      "level": "exam",
+      "text": "ある国の新しい産業を育てる取り組みの表で、観光の取り組みとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある国の新しい産業を育てる取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "工業",
+            "外国の企業をまねき、工場をつくる"
+          ],
+          [
+            "観光",
+            "自然公園を整え、観光客をよぶ"
+          ],
+          [
+            "情報通信",
+            "携帯電話を使ったサービスを広げる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「観光」の行を見る。",
+        "自然公園を整え、観光客をよぶと書かれている。"
+      ],
+      "choices": [
+        [
+          "自然公園を整え、観光客をよぶ",
+          "野生の動物を見るツアーなどが人気。"
+        ],
+        [
+          "外国の企業をまねき、工場をつくる",
+          "工業の取り組み。"
+        ],
+        [
+          "携帯電話のサービスを広げる",
+          "情報通信の取り組み。"
+        ],
+        [
+          "銅の輸出を増やす",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "産業を多様にすることで、資源の価格の変化に強い経済をめざしている。",
+      "added": true,
+      "set": "geo-06-m22"
+    },
+    {
+      "level": "exam",
+      "text": "アフリカの国々の主な公用語の地図で、青くぬられた国々の多くの公用語はどれか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "アフリカの国々の主な公用語",
+        "view": {
+          "lon": [
+            -20,
+            55
+          ],
+          "lat": [
+            -36,
+            38
+          ]
+        },
+        "fills": {
+          "SEN": "#bfdbfe",
+          "CIV": "#bfdbfe",
+          "MLI": "#bfdbfe",
+          "NER": "#bfdbfe",
+          "TCD": "#bfdbfe",
+          "CMR": "#bfdbfe",
+          "NGA": "#fecaca",
+          "GHA": "#fecaca",
+          "KEN": "#fecaca",
+          "ZAF": "#fecaca",
+          "UGA": "#fecaca",
+          "AGO": "#bbf7d0",
+          "MOZ": "#bbf7d0"
+        },
+        "legend": [
+          [
+            "フランス語",
+            "#bfdbfe"
+          ],
+          [
+            "英語",
+            "#fecaca"
+          ],
+          [
+            "ポルトガル語",
+            "#bbf7d0"
+          ]
+        ]
+      },
+      "read": [
+        "地図で、青くぬられた国々は、西アフリカなどに多い。",
+        "これらの国々の多くは、かつてフランスの植民地だった。"
+      ],
+      "choices": [
+        [
+          "フランス語",
+          "西アフリカや中部アフリカに多い。"
+        ],
+        [
+          "英語",
+          "赤くぬられた国々に多い公用語。"
+        ],
+        [
+          "アラビア語",
+          "北アフリカの国々の言葉。"
+        ],
+        [
+          "スワヒリ語",
+          "東アフリカで使われる言葉。"
+        ]
+      ],
+      "explanation": "公用語の分布は、植民地の歴史と深く結びついている。",
+      "added": true,
+      "set": "geo-06-m23"
     }
   ],
   'geo-07': [
@@ -7382,7 +14237,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAの、北アメリカ大陸の西部の山脈を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "北アメリカの地形",
+        "caption": "北アメリカ",
         "view": {
           "lon": [
             -130,
@@ -7393,11 +14248,42 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             55
           ]
         },
+        "parallels": [
+          {
+            "lat": 37,
+            "text": "北緯37度"
+          }
+        ],
         "labels": [
           {
-            "lon": -110,
-            "lat": 44,
+            "lon": -112,
+            "lat": 46,
             "text": "A"
+          },
+          {
+            "lon": -91,
+            "lat": 35,
+            "text": "B"
+          },
+          {
+            "lon": -100,
+            "lat": 42,
+            "text": "C"
+          },
+          {
+            "lon": -86,
+            "lat": 41.5,
+            "text": "D"
+          },
+          {
+            "lon": -84,
+            "lat": 32.5,
+            "text": "E"
+          },
+          {
+            "lon": -100,
+            "lat": 30,
+            "text": "F"
           }
         ]
       },
@@ -7423,14 +14309,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ヨーロッパの山脈。"
         ]
       ],
-      "explanation": "ロッキー山脈の東には、グレートプレーンズとよばれる大平原が広がる。"
+      "explanation": "ロッキー山脈の東には、グレートプレーンズとよばれる大平原が広がる。",
+      "set": "geo-07-m01"
     },
     {
       "level": "exam",
       "text": "地図中のBの、アメリカの中央部を南へ流れる川を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "北アメリカの川",
+        "caption": "北アメリカ",
         "view": {
           "lon": [
             -130,
@@ -7441,11 +14328,42 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             55
           ]
         },
+        "parallels": [
+          {
+            "lat": 37,
+            "text": "北緯37度"
+          }
+        ],
         "labels": [
           {
+            "lon": -112,
+            "lat": 46,
+            "text": "A"
+          },
+          {
             "lon": -91,
-            "lat": 36,
+            "lat": 35,
             "text": "B"
+          },
+          {
+            "lon": -100,
+            "lat": 42,
+            "text": "C"
+          },
+          {
+            "lon": -86,
+            "lat": 41.5,
+            "text": "D"
+          },
+          {
+            "lon": -84,
+            "lat": 32.5,
+            "text": "E"
+          },
+          {
+            "lon": -100,
+            "lat": 30,
+            "text": "F"
           }
         ]
       },
@@ -7471,14 +14389,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アメリカの南西部を流れる川。"
         ]
       ],
-      "explanation": "ミシシッピ川の流域には、広い農業地帯が広がっている。"
+      "explanation": "ミシシッピ川の流域には、広い農業地帯が広がっている。",
+      "set": "geo-07-m01"
     },
     {
       "level": "exam",
       "text": "次の地図は、アメリカの農業の主な地域を表している。地図中のCの地域でさかんな農業として、最も適切なものはどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "アメリカの農業地域",
+        "caption": "北アメリカ",
         "view": {
           "lon": [
             -130,
@@ -7489,21 +14408,42 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             55
           ]
         },
+        "parallels": [
+          {
+            "lat": 37,
+            "text": "北緯37度"
+          }
+        ],
         "labels": [
+          {
+            "lon": -112,
+            "lat": 46,
+            "text": "A"
+          },
+          {
+            "lon": -91,
+            "lat": 35,
+            "text": "B"
+          },
           {
             "lon": -100,
             "lat": 42,
             "text": "C"
           },
           {
-            "lon": -88,
-            "lat": 41,
+            "lon": -86,
+            "lat": 41.5,
             "text": "D"
           },
           {
-            "lon": -86,
-            "lat": 33,
+            "lon": -84,
+            "lat": 32.5,
             "text": "E"
+          },
+          {
+            "lon": -100,
+            "lat": 30,
+            "text": "F"
           }
         ]
       },
@@ -7529,7 +14469,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "温暖なフロリダ半島やカリフォルニアでさかんである。"
         ]
       ],
-      "explanation": "その土地の気候や土に合った作物を育てることを、適地適作という。"
+      "explanation": "その土地の気候や土に合った作物を育てることを、適地適作という。",
+      "set": "geo-07-m01"
     },
     {
       "level": "exam",
@@ -7578,7 +14519,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "温暖な気候を利用して、出荷時期を早める栽培。"
         ]
       ],
-      "explanation": "アメリカの農産物は、世界中に輸出されており、「世界の食料庫」とよばれる。"
+      "explanation": "アメリカの農産物は、世界中に輸出されており、「世界の食料庫」とよばれる。",
+      "set": "geo-07-m02"
     },
     {
       "level": "exam",
@@ -7625,14 +14567,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "多くの農産物を輸出している。"
         ]
       ],
-      "explanation": "アメリカは、世界有数の農産物の輸出国である。"
+      "explanation": "アメリカは、世界有数の農産物の輸出国である。",
+      "set": "geo-07-m03"
     },
     {
       "level": "exam",
       "text": "地図中のFの地域は、北緯37度より南の、工業が発達した地域である。この地域を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "アメリカの南部",
+        "caption": "北アメリカ",
         "view": {
           "lon": [
             -130,
@@ -7651,8 +14594,33 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         "labels": [
           {
+            "lon": -112,
+            "lat": 46,
+            "text": "A"
+          },
+          {
+            "lon": -91,
+            "lat": 35,
+            "text": "B"
+          },
+          {
             "lon": -100,
-            "lat": 31,
+            "lat": 42,
+            "text": "C"
+          },
+          {
+            "lon": -86,
+            "lat": 41.5,
+            "text": "D"
+          },
+          {
+            "lon": -84,
+            "lat": 32.5,
+            "text": "E"
+          },
+          {
+            "lon": -100,
+            "lat": 30,
             "text": "F"
           }
         ]
@@ -7679,7 +14647,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "グレートプレーンズの東の草原。"
         ]
       ],
-      "explanation": "サンベルトは、温暖で土地が広く、賃金も比較的安いことから、工場が集まった。"
+      "explanation": "サンベルトは、温暖で土地が広く、賃金も比較的安いことから、工場が集まった。",
+      "set": "geo-07-m01"
     },
     {
       "level": "exam",
@@ -7727,16 +14696,35 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "観光がさかんな島々。"
         ]
       ],
-      "explanation": "五大湖の周辺の工業は、1970年代から外国との競争でおとろえた。"
+      "explanation": "五大湖の周辺の工業は、1970年代から外国との競争でおとろえた。",
+      "set": "geo-07-m04"
     },
     {
       "level": "exam",
-      "text": "次の雨温図Gは、アメリカの東部の都市のものである。この都市の気候として、最も適切なものはどれか。",
+      "text": "次の雨温図Ⅰは、アメリカの東部の都市のものである。この都市の気候として、最も適切なものはどれか。",
       "figure": {
-        "type": "climate",
-        "station": "newyork",
-        "hideName": true,
-        "label": "G"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "newyork",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "denver",
+            "hideName": true,
+            "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "losangeles",
+            "hideName": true,
+            "label": "Ⅲ"
+          }
+        ],
+        "caption": "アメリカの3つの都市の雨温図"
       },
       "read": [
         "折れ線（気温）は、冬は0℃近く、夏は25℃近くまで上がる。",
@@ -7760,7 +14748,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "夏は25℃近くまで上がる。"
         ]
       ],
-      "explanation": "Gはニューヨークで、東京と同じ温暖湿潤気候である。"
+      "explanation": "Ⅰはニューヨークで、東京と同じ温暖湿潤気候である。",
+      "set": "geo-07-m05"
     },
     {
       "level": "exam",
@@ -7819,7 +14808,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "大きく増えている。"
         ]
       ],
-      "explanation": "ヒスパニックの人々は、農場や建設現場など、多くの職場で働いている。"
+      "explanation": "ヒスパニックの人々は、農場や建設現場など、多くの職場で働いている。",
+      "set": "geo-07-m06"
     },
     {
       "level": "exam",
@@ -7864,7 +14854,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "新しい技術や考えで事業を始める企業。"
         ]
       ],
-      "explanation": "アメリカの多国籍企業の商品やサービスは、日本のくらしにも広がっている。"
+      "explanation": "アメリカの多国籍企業の商品やサービスは、日本のくらしにも広がっている。",
+      "set": "geo-07-m07"
     },
     {
       "level": "exam",
@@ -7910,7 +14901,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "西アジアなどの産油国の組織。"
         ]
       ],
-      "explanation": "メキシコには、アメリカの自動車会社などの工場が多くつくられている。"
+      "explanation": "メキシコには、アメリカの自動車会社などの工場が多くつくられている。",
+      "set": "geo-07-m08"
     },
     {
       "level": "exam",
@@ -7959,7 +14951,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "太平洋岸の都市で、南にシリコンバレーがある。"
         ]
       ],
-      "explanation": "ニューヨークのウォール街には、世界の金融機関が集まっている。"
+      "explanation": "ニューヨークのウォール街には、世界の金融機関が集まっている。",
+      "set": "geo-07-m09"
     },
     {
       "level": "exam",
@@ -8005,16 +14998,35 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "約196万km²で、3か国で最も小さい。"
         ]
       ],
-      "explanation": "カナダは面積が広いが、人口はアメリカの約9分の1である。"
+      "explanation": "カナダは面積が広いが、人口はアメリカの約9分の1である。",
+      "set": "geo-07-m10"
     },
     {
       "level": "exam",
-      "text": "次の雨温図Hは、アメリカの西海岸の都市のものである。この都市の降水量の特色として、最も適切なものはどれか。",
+      "text": "次の雨温図Ⅲは、アメリカの西海岸の都市のものである。この都市の降水量の特色として、最も適切なものはどれか。",
       "figure": {
-        "type": "climate",
-        "station": "losangeles",
-        "hideName": true,
-        "label": "H"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "newyork",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "denver",
+            "hideName": true,
+            "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "losangeles",
+            "hideName": true,
+            "label": "Ⅲ"
+          }
+        ],
+        "caption": "アメリカの3つの都市の雨温図"
       },
       "read": [
         "棒（降水量）を見ると、夏の6〜9月はほとんど雨が降らない。",
@@ -8038,7 +15050,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "夏はほとんど降らず、冬と差がある。"
         ]
       ],
-      "explanation": "Hはロサンゼルスで、夏の乾燥した気候を生かして、果物の栽培がさかんである。"
+      "explanation": "Ⅲはロサンゼルスで、夏の乾燥した気候を生かして、果物の栽培がさかんである。",
+      "set": "geo-07-m05"
     },
     {
       "level": "exam",
@@ -8049,16 +15062,19 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "農家1戸あたりの耕地面積（例の数値）",
         "columns": [
           "",
-          "面積"
+          "アメリカ",
+          "日本"
         ],
         "rows": [
           [
-            "アメリカのある農家",
-            "180ha"
+            "農家1戸あたりの耕地面積",
+            "約180ha",
+            "約3ha"
           ],
           [
-            "日本の農家の平均",
-            "3ha"
+            "主な農作業",
+            "大型の機械を使う",
+            "小型の機械を使う"
           ]
         ]
       },
@@ -8072,7 +15088,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "180÷3＝60。",
         "答えは60倍。"
       ],
-      "explanation": "アメリカでは、広い農地で大型の機械を使う農業が行われている。"
+      "explanation": "アメリカでは、広い農地で大型の機械を使う農業が行われている。",
+      "set": "geo-07-m11"
     },
     {
       "level": "exam",
@@ -8121,7 +15138,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表にはそのような理由はない。"
         ]
       ],
-      "explanation": "シリコンバレーは、半導体の材料のシリコンにちなんで名付けられた。"
+      "explanation": "シリコンバレーは、半導体の材料のシリコンにちなんで名付けられた。",
+      "set": "geo-07-m12"
     },
     {
       "level": "exam",
@@ -8166,7 +15184,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "カナダが自分で決めている。"
         ]
       ],
-      "explanation": "カナダは、多くの民族の文化を尊重する多文化主義を進めている。"
+      "explanation": "カナダは、多くの民族の文化を尊重する多文化主義を進めている。",
+      "set": "geo-07-m13"
     },
     {
       "level": "exam",
@@ -8223,7 +15242,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "気候に合った作物を育てることを書いている。"
         ]
       ],
-      "explanation": "アメリカは、適地適作によって、多くの種類の農産物を大量に生産している。"
+      "explanation": "アメリカは、適地適作によって、多くの種類の農産物を大量に生産している。",
+      "set": "geo-07-m14"
     },
     {
       "level": "exam",
@@ -8266,7 +15286,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "気候や賃金にふれている。"
         ]
       ],
-      "explanation": "サンベルトでは、ICT産業や航空宇宙産業などの先端技術産業が発達した。"
+      "explanation": "サンベルトでは、ICT産業や航空宇宙産業などの先端技術産業が発達した。",
+      "set": "geo-07-m15"
     },
     {
       "level": "exam",
@@ -8286,8 +15307,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "station": "denver",
             "hideName": true,
             "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "losangeles",
+            "hideName": true,
+            "label": "Ⅲ"
           }
-        ]
+        ],
+        "caption": "アメリカの3つの都市の雨温図"
       },
       "read": [
         "Ⅰのニューヨークは年降水量が約1150mmあるが、Ⅱのデンバーは約340mmしかない。",
@@ -8304,7 +15332,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "雨が少なく放牧に向くことを書いている。"
         ]
       ],
-      "explanation": "グレートプレーンズでは、地下水をくみ上げて円形の農地をうるおすかんがいも行われている。"
+      "explanation": "グレートプレーンズでは、地下水をくみ上げて円形の農地をうるおすかんがいも行われている。",
+      "set": "geo-07-m05"
     },
     {
       "level": "exam",
@@ -8346,7 +15375,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "大型の機械を使うことを書いている。"
         ]
       ],
-      "explanation": "このような大規模な農業を、企業的な農業という。"
+      "explanation": "このような大規模な農業を、企業的な農業という。",
+      "set": "geo-07-m11"
     },
     {
       "level": "exam",
@@ -8399,7 +15429,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アメリカのほうが賃金が高いことにふれている。"
         ]
       ],
-      "explanation": "アメリカの南西部では、スペイン語の看板や放送も多い。"
+      "explanation": "アメリカの南西部では、スペイン語の看板や放送も多い。",
+      "set": "geo-07-m06"
     },
     {
       "level": "exam",
@@ -8442,7 +15473,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "世界中に店や拠点をつくったことを書いている。"
         ]
       ],
-      "explanation": "アメリカの生活様式は、大量生産・大量消費の考え方とも結びついている。"
+      "explanation": "アメリカの生活様式は、大量生産・大量消費の考え方とも結びついている。",
+      "set": "geo-07-m16"
     },
     {
       "level": "exam",
@@ -8490,7 +15522,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アメリカに近く運びやすいことにふれている。"
         ]
       ],
-      "explanation": "アメリカ・メキシコ・カナダの3か国は、USMCAという協定を結んでいる。"
+      "explanation": "アメリカ・メキシコ・カナダの3か国は、USMCAという協定を結んでいる。",
+      "set": "geo-07-m17"
     },
     {
       "level": "exam",
@@ -8533,7 +15566,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "郊外に広い駐車場をつくれることにふれている。"
         ]
       ],
-      "explanation": "アメリカの生活は自動車に大きくたよっており、車社会とよばれる。"
+      "explanation": "アメリカの生活は自動車に大きくたよっており、車社会とよばれる。",
+      "set": "geo-07-m18"
     },
     {
       "level": "exam",
@@ -8572,7 +15606,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "環境を守り続けられる農業を書いている。"
         ]
       ],
-      "explanation": "同じ畑で作物を順番に変えて育てる輪作は、土を守る工夫の1つである。"
+      "explanation": "同じ畑で作物を順番に変えて育てる輪作は、土を守る工夫の1つである。",
+      "set": "geo-07-m19"
     },
     {
       "level": "exam",
@@ -8614,7 +15649,874 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "北部が寒いことにふれている。"
         ]
       ],
-      "explanation": "カナダの北部には、先住民のイヌイットの人々がくらしている。"
+      "explanation": "カナダの北部には、先住民のイヌイットの人々がくらしている。",
+      "set": "geo-07-m20"
+    },
+    {
+      "level": "exam",
+      "text": "アメリカの農業の特色の表で、「企業」について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アメリカの農業の特色",
+        "columns": [
+          "特色",
+          "内容"
+        ],
+        "rows": [
+          [
+            "規模",
+            "広い農地で、大型の機械を使って大量に生産する"
+          ],
+          [
+            "X",
+            "気候や土に合った作物を、地域ごとに分けて栽培する"
+          ],
+          [
+            "企業",
+            "種や肥料の開発から販売までを大企業が行う"
+          ]
+        ]
+      },
+      "read": [
+        "表の「企業」の行を見る。",
+        "種や肥料の開発から販売までを大企業が行うと書かれている。"
+      ],
+      "choices": [
+        [
+          "種や肥料の開発から販売までを大企業が行う",
+          "このような企業をアグリビジネスという。"
+        ],
+        [
+          "広い農地で大型の機械を使う",
+          "表では、規模のこと。"
+        ],
+        [
+          "地域ごとに分けて栽培する",
+          "表のX（適地適作）のこと。"
+        ],
+        [
+          "家族だけで小さく農業をする",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "アメリカの農業は、企業的な農業として世界に農産物を輸出している。",
+      "added": true,
+      "set": "geo-07-m02"
+    },
+    {
+      "level": "exam",
+      "text": "世界の輸出量にしめるアメリカの割合のグラフで、割合が最も高い農産物はどれか。",
+      "figure": {
+        "type": "bars",
+        "unit": "％",
+        "items": [
+          [
+            "大豆",
+            38
+          ],
+          [
+            "とうもろこし",
+            32
+          ],
+          [
+            "小麦",
+            13
+          ]
+        ],
+        "caption": "世界の輸出量にしめるアメリカの割合（例の数値）",
+        "max": 50
+      },
+      "read": [
+        "グラフの棒の長さをくらべる。",
+        "大豆が38％で最も高い。"
+      ],
+      "choices": [
+        [
+          "大豆",
+          "世界の輸出量の4割近くをしめる。"
+        ],
+        [
+          "とうもろこし",
+          "32％で2番目。"
+        ],
+        [
+          "小麦",
+          "資料では、13％。"
+        ],
+        [
+          "米",
+          "グラフにはない。"
+        ]
+      ],
+      "explanation": "大量の農産物を輸出するアメリカは、「世界の食料庫」とよばれる。",
+      "added": true,
+      "set": "geo-07-m03"
+    },
+    {
+      "level": "exam",
+      "text": "アメリカの工業の中心の移り変わりの表で、サンベルトでさかんな産業として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アメリカの工業の中心の移り変わり",
+        "columns": [
+          "時期",
+          "中心となった地域",
+          "主な工業"
+        ],
+        "rows": [
+          [
+            "20世紀の前半",
+            "X",
+            "鉄鋼業・自動車工業"
+          ],
+          [
+            "1970年代から",
+            "サンベルト",
+            "ICT産業・航空宇宙産業"
+          ]
+        ]
+      },
+      "read": [
+        "表の「1970年代から」の行を見る。",
+        "サンベルトでは、ICT産業や航空宇宙産業がさかんと書かれている。"
+      ],
+      "choices": [
+        [
+          "ICT産業・航空宇宙産業",
+          "先端技術の産業。"
+        ],
+        [
+          "鉄鋼業・自動車工業",
+          "表では、Xの地域（五大湖の周辺）の産業。"
+        ],
+        [
+          "せんい工業",
+          "表には書かれていない。"
+        ],
+        [
+          "漁業",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "サンベルトは、北緯37度より南の温暖な地域である。",
+      "added": true,
+      "set": "geo-07-m04"
+    },
+    {
+      "level": "exam",
+      "text": "世界に広がるアメリカの企業の表で、例として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "世界に広がるアメリカの企業",
+        "columns": [
+          "企業",
+          "特色"
+        ],
+        "rows": [
+          [
+            "X",
+            "世界の多くの国に工場や販売の拠点をもち、国をこえて活動する"
+          ],
+          [
+            "例",
+            "ハンバーガーのチェーン店、コンピューターの会社など"
+          ]
+        ]
+      },
+      "read": [
+        "表の「例」の行を見る。",
+        "ハンバーガーのチェーン店や、コンピューターの会社と書かれている。"
+      ],
+      "choices": [
+        [
+          "ハンバーガーのチェーン店",
+          "世界の多くの国に店がある。"
+        ],
+        [
+          "地元の商店街の店",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "国の役所",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "農家",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "多国籍企業は、国をこえて生産や販売を行う。",
+      "added": true,
+      "set": "geo-07-m07"
+    },
+    {
+      "level": "exam",
+      "text": "北アメリカの3か国の地図で、最も北にある国はどこか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "北アメリカの3か国",
+        "view": {
+          "lon": [
+            -130,
+            -60
+          ],
+          "lat": [
+            15,
+            60
+          ]
+        },
+        "fills": {
+          "USA": "#bfdbfe",
+          "CAN": "#fde68a",
+          "MEX": "#fecaca"
+        }
+      },
+      "read": [
+        "地図の3つの国の位置をくらべる。",
+        "最も北にあるのはカナダである。"
+      ],
+      "choices": [
+        [
+          "カナダ",
+          "面積は世界で2番目に大きい。"
+        ],
+        [
+          "アメリカ",
+          "3か国の中央にある。"
+        ],
+        [
+          "メキシコ",
+          "資料では、最も南にある。"
+        ],
+        [
+          "グリーンランド",
+          "地図の色のついた国ではない。"
+        ]
+      ],
+      "explanation": "3か国は、USMCAという貿易の協定を結んでいる。",
+      "added": true,
+      "set": "geo-07-m08"
+    },
+    {
+      "level": "exam",
+      "text": "アメリカの大都市の表で、アメリカの首都はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "アメリカの大都市",
+        "columns": [
+          "都市",
+          "特色"
+        ],
+        "rows": [
+          [
+            "X",
+            "国際連合の本部があり、世界の金融の中心の1つ"
+          ],
+          [
+            "ワシントンD.C.",
+            "アメリカの首都"
+          ],
+          [
+            "ロサンゼルス",
+            "映画の産業や航空宇宙産業がさかん"
+          ]
+        ]
+      },
+      "read": [
+        "表の「アメリカの首都」の行を見る。",
+        "ワシントンD.C.と書かれている。"
+      ],
+      "choices": [
+        [
+          "ワシントンD.C.",
+          "東部にある首都。"
+        ],
+        [
+          "ニューヨーク",
+          "表のXの都市で、国際連合の本部がある。"
+        ],
+        [
+          "ロサンゼルス",
+          "資料では、西海岸の都市。"
+        ],
+        [
+          "シカゴ",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "アメリカの首都は、最も人口の多い都市ではない。",
+      "added": true,
+      "set": "geo-07-m09"
+    },
+    {
+      "level": "exam",
+      "text": "北アメリカの国の面積の表で、メキシコの面積として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北アメリカの国の面積（おおよその値）",
+        "columns": [
+          "国",
+          "面積（万km²）"
+        ],
+        "rows": [
+          [
+            "Ⅰ アメリカ",
+            "983"
+          ],
+          [
+            "Ⅱ メキシコ",
+            "196"
+          ],
+          [
+            "Ⅲ カナダ",
+            "999"
+          ]
+        ]
+      },
+      "read": [
+        "表の「Ⅱ メキシコ」の行を見る。",
+        "196万km²と書かれている。"
+      ],
+      "choices": [
+        [
+          "196万km²",
+          "日本の約5倍の広さ。"
+        ],
+        [
+          "983万km²",
+          "アメリカの面積。"
+        ],
+        [
+          "999万km²",
+          "資料では、カナダの面積。"
+        ],
+        [
+          "38万km²",
+          "日本の面積で、表にはない。"
+        ]
+      ],
+      "explanation": "カナダとアメリカの面積は、ほぼ同じくらいである。",
+      "added": true,
+      "set": "geo-07-m10"
+    },
+    {
+      "level": "exam",
+      "text": "シリコンバレーに企業が集まる理由の表で、資金について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "シリコンバレーに企業が集まる理由",
+        "columns": [
+          "理由",
+          "内容"
+        ],
+        "rows": [
+          [
+            "大学",
+            "近くに先端技術の研究を行う大学がある"
+          ],
+          [
+            "人材",
+            "世界中から技術者が集まる"
+          ],
+          [
+            "資金",
+            "新しい事業に投資する会社が多い"
+          ]
+        ]
+      },
+      "read": [
+        "表の「資金」の行を見る。",
+        "新しい事業に投資する会社が多いと書かれている。"
+      ],
+      "choices": [
+        [
+          "新しい事業に投資する会社が多い",
+          "新しい企業が育ちやすい。"
+        ],
+        [
+          "近くに大学がある",
+          "表では、大学のこと。"
+        ],
+        [
+          "世界中から技術者が集まる",
+          "表では、人材のこと。"
+        ],
+        [
+          "税金がかからない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "シリコンバレーは、サンフランシスコの南にあるICT産業の中心地である。",
+      "added": true,
+      "set": "geo-07-m12"
+    },
+    {
+      "level": "exam",
+      "text": "カナダの公用語の表で、フランス語が使われている地域はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "カナダの公用語",
+        "columns": [
+          "公用語",
+          "主に話されている地域"
+        ],
+        "rows": [
+          [
+            "英語",
+            "カナダの多くの地域"
+          ],
+          [
+            "フランス語",
+            "ケベック州"
+          ]
+        ]
+      },
+      "read": [
+        "表の「フランス語」の行を見る。",
+        "ケベック州と書かれている。"
+      ],
+      "choices": [
+        [
+          "ケベック州",
+          "フランス系の人々が多くくらす。"
+        ],
+        [
+          "カナダの多くの地域",
+          "英語が使われる地域。"
+        ],
+        [
+          "アメリカとの国境",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "メキシコ",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "カナダは、イギリスとフランスの植民地だった歴史をもつ。",
+      "added": true,
+      "set": "geo-07-m13"
+    },
+    {
+      "level": "exam",
+      "text": "アメリカの農業地域の地図で、綿花の地域はどこにあるか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "アメリカの農業地域",
+        "view": {
+          "lon": [
+            -130,
+            -60
+          ],
+          "lat": [
+            22,
+            55
+          ]
+        },
+        "labels": [
+          {
+            "lon": -100,
+            "lat": 46,
+            "text": "小麦"
+          },
+          {
+            "lon": -90,
+            "lat": 41,
+            "text": "とうもろこし"
+          },
+          {
+            "lon": -86,
+            "lat": 33,
+            "text": "綿花"
+          },
+          {
+            "lon": -102,
+            "lat": 35,
+            "text": "放牧"
+          }
+        ]
+      },
+      "read": [
+        "地図の「綿花」の文字の位置を見る。",
+        "綿花は、アメリカの南東部にある。"
+      ],
+      "choices": [
+        [
+          "南東部",
+          "温暖で雨が多い地域。"
+        ],
+        [
+          "北部",
+          "資料では、小麦の地域。"
+        ],
+        [
+          "中西部の五大湖の南",
+          "とうもろこしの地域。"
+        ],
+        [
+          "西部の乾燥した地域",
+          "資料では、放牧の地域。"
+        ]
+      ],
+      "explanation": "アメリカでは、気候や土に合った作物を地域ごとに栽培している（適地適作）。",
+      "added": true,
+      "set": "geo-07-m14"
+    },
+    {
+      "level": "exam",
+      "text": "サンベルトに工場が集まった理由の表で、土地について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "サンベルトに工場が集まった理由",
+        "columns": [
+          "条件",
+          "内容"
+        ],
+        "rows": [
+          [
+            "気候",
+            "温暖で、くらしやすい"
+          ],
+          [
+            "土地",
+            "広い土地があり、地価が安い"
+          ],
+          [
+            "労働力",
+            "賃金が比較的安い"
+          ]
+        ]
+      },
+      "read": [
+        "表の「土地」の行を見る。",
+        "広い土地があり、地価が安いと書かれている。"
+      ],
+      "choices": [
+        [
+          "広い土地があり、地価が安い",
+          "大きな工場を建てやすい。"
+        ],
+        [
+          "温暖で、くらしやすい",
+          "表では、気候のこと。"
+        ],
+        [
+          "賃金が比較的安い",
+          "表では、労働力のこと。"
+        ],
+        [
+          "石炭が多くとれる",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "1970年代から、工業の中心が五大湖の周辺からサンベルトへ移った。",
+      "added": true,
+      "set": "geo-07-m15"
+    },
+    {
+      "level": "exam",
+      "text": "アメリカと日本の農業の表で、日本の主な農作業として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アメリカと日本の農業（例の数値）",
+        "columns": [
+          "",
+          "アメリカ",
+          "日本"
+        ],
+        "rows": [
+          [
+            "農家1戸あたりの耕地面積",
+            "約180ha",
+            "約3ha"
+          ],
+          [
+            "主な農作業",
+            "大型の機械を使う",
+            "小型の機械を使う"
+          ]
+        ]
+      },
+      "read": [
+        "表の「主な農作業」の行の日本の列を見る。",
+        "小型の機械を使うと書かれている。"
+      ],
+      "choices": [
+        [
+          "小型の機械を使う",
+          "農地がせまいため。"
+        ],
+        [
+          "大型の機械を使う",
+          "アメリカの主な農作業。"
+        ],
+        [
+          "機械を使わない",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "飛行機で種をまく",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "日本の農家1戸あたりの耕地面積は、アメリカよりずっとせまい。",
+      "added": true,
+      "set": "geo-07-m11"
+    },
+    {
+      "level": "exam",
+      "text": "アメリカで生まれ、世界に広まったものの表で、買い物の例として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アメリカで生まれ、世界に広まったもの",
+        "columns": [
+          "もの",
+          "例"
+        ],
+        "rows": [
+          [
+            "食事",
+            "ハンバーガーのチェーン店"
+          ],
+          [
+            "買い物",
+            "郊外の大きなショッピングセンター"
+          ],
+          [
+            "情報",
+            "インターネットの検索や通信販売のサービス"
+          ]
+        ]
+      },
+      "read": [
+        "表の「買い物」の行を見る。",
+        "郊外の大きなショッピングセンターと書かれている。"
+      ],
+      "choices": [
+        [
+          "郊外の大きなショッピングセンター",
+          "車で行き、まとめ買いをする。"
+        ],
+        [
+          "ハンバーガーのチェーン店",
+          "資料では、食事の例。"
+        ],
+        [
+          "インターネットの検索",
+          "資料では、情報の例。"
+        ],
+        [
+          "駅前の小さな商店",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "アメリカの生活様式は、多国籍企業を通じて世界に広まった。",
+      "added": true,
+      "set": "geo-07-m16"
+    },
+    {
+      "level": "exam",
+      "text": "アメリカとメキシコの国境の近くの地図で、工場の多い地域はどこにあるか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "アメリカとメキシコの国境の近く",
+        "view": {
+          "lon": [
+            -120,
+            -90
+          ],
+          "lat": [
+            20,
+            38
+          ]
+        },
+        "points": [
+          {
+            "lon": -106.5,
+            "lat": 31.7,
+            "text": "工場の多い地域"
+          },
+          {
+            "lon": -117,
+            "lat": 32.5,
+            "text": "工場の多い地域",
+            "side": "right"
+          }
+        ]
+      },
+      "read": [
+        "地図の「工場の多い地域」の位置を見る。",
+        "アメリカとメキシコの国境の近くにある。"
+      ],
+      "choices": [
+        [
+          "アメリカとメキシコの国境の近く",
+          "メキシコ側に多くの工場がある。"
+        ],
+        [
+          "カナダとの国境の近く",
+          "地図とはちがう。"
+        ],
+        [
+          "アメリカの東海岸",
+          "地図とはちがう。"
+        ],
+        [
+          "メキシコの南のはし",
+          "地図とはちがう。"
+        ]
+      ],
+      "explanation": "メキシコは賃金が安く、アメリカに近いので、工場が集まった。",
+      "added": true,
+      "set": "geo-07-m17"
+    },
+    {
+      "level": "exam",
+      "text": "アメリカの郊外の大型商業施設の表で、施設がある場所として示されているのはどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "アメリカの郊外の大型商業施設",
+        "columns": [
+          "特色",
+          "内容"
+        ],
+        "rows": [
+          [
+            "場所",
+            "高速道路の出入り口の近く"
+          ],
+          [
+            "駐車場",
+            "数千台の車を止められる"
+          ],
+          [
+            "買い方",
+            "1週間分の食料などをまとめて買う"
+          ]
+        ]
+      },
+      "read": [
+        "表の「場所」の行を見る。",
+        "高速道路の出入り口の近くと書かれている。"
+      ],
+      "choices": [
+        [
+          "高速道路の出入り口の近く",
+          "車で来る客が多い。"
+        ],
+        [
+          "駅の中",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "都心の商店街",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "港の近く",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "アメリカは、車で移動することを前提にした社会になっている。",
+      "added": true,
+      "set": "geo-07-m18"
+    },
+    {
+      "level": "exam",
+      "text": "アメリカの大規模な農業の課題の表で、水の課題として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アメリカの大規模な農業の課題",
+        "columns": [
+          "課題",
+          "内容"
+        ],
+        "rows": [
+          [
+            "土",
+            "同じ作物をつくり続け、土がやせたり風で飛ばされたりする"
+          ],
+          [
+            "水",
+            "地下水をくみ上げすぎて、水が減っている"
+          ]
+        ]
+      },
+      "read": [
+        "表の「水」の行を見る。",
+        "地下水をくみ上げすぎて、水が減っていると書かれている。"
+      ],
+      "choices": [
+        [
+          "地下水をくみ上げすぎて、水が減っている",
+          "かんがいで大量の地下水を使っている。"
+        ],
+        [
+          "同じ作物をつくり続けて土がやせる",
+          "表では、土の課題。"
+        ],
+        [
+          "雨が多すぎる",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "水がまったく使われない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "大規模な農業を続けるには、土や水を守る工夫が必要である。",
+      "added": true,
+      "set": "geo-07-m19"
+    },
+    {
+      "level": "exam",
+      "text": "カナダの人口と気候の表で、北部の気候として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "カナダの人口と気候",
+        "columns": [
+          "地域",
+          "気候",
+          "人口"
+        ],
+        "rows": [
+          [
+            "アメリカとの国境に近い南部",
+            "冷帯で、夏は暖かい",
+            "多い"
+          ],
+          [
+            "北部",
+            "寒帯で、夏もすずしい",
+            "とても少ない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「北部」の行を見る。",
+        "寒帯で、夏もすずしいと書かれている。"
+      ],
+      "choices": [
+        [
+          "寒帯で、夏もすずしい",
+          "人口がとても少ない。"
+        ],
+        [
+          "冷帯で、夏は暖かい",
+          "資料では、南部の気候。"
+        ],
+        [
+          "熱帯で、1年中暑い",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "乾燥帯で、雨が少ない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "カナダの人口の多くは、アメリカとの国境に近い南部に集まっている。",
+      "added": true,
+      "set": "geo-07-m20"
     }
   ],
   'geo-08': [
@@ -8623,7 +16525,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAの川を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "南アメリカの川",
+        "caption": "南アメリカ",
         "view": {
           "lon": [
             -85,
@@ -8634,16 +16536,35 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             14
           ]
         },
+        "lines": [
+          "equator",
+          "tropicS"
+        ],
         "labels": [
           {
             "lon": -60,
             "lat": -2.5,
             "text": "A"
+          },
+          {
+            "lon": -69,
+            "lat": -16,
+            "text": "B"
+          },
+          {
+            "lon": -62,
+            "lat": -35,
+            "text": "D"
+          },
+          {
+            "lon": -50,
+            "lat": -12,
+            "text": "E"
           }
         ],
-        "lines": [
-          "equator"
-        ]
+        "marks": {
+          "CHL": "C"
+        }
       },
       "read": [
         "Aは、赤道の近くを西から東へ流れ、大西洋に注ぐ川である。",
@@ -8667,14 +16588,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アフリカの東部を北へ流れる川。"
         ]
       ],
-      "explanation": "アマゾン川の流域には、世界最大の熱帯雨林が広がる。"
+      "explanation": "アマゾン川の流域には、世界最大の熱帯雨林が広がる。",
+      "set": "geo-08-m01"
     },
     {
       "level": "exam",
       "text": "地図中のBの山脈の高地で、標高に合わせて行われている農業や牧畜として、最も適切なものはどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "南アメリカの地形",
+        "caption": "南アメリカ",
         "view": {
           "lon": [
             -85,
@@ -8685,13 +16607,35 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             14
           ]
         },
+        "lines": [
+          "equator",
+          "tropicS"
+        ],
         "labels": [
+          {
+            "lon": -60,
+            "lat": -2.5,
+            "text": "A"
+          },
           {
             "lon": -69,
             "lat": -16,
             "text": "B"
+          },
+          {
+            "lon": -62,
+            "lat": -35,
+            "text": "D"
+          },
+          {
+            "lon": -50,
+            "lat": -12,
+            "text": "E"
           }
-        ]
+        ],
+        "marks": {
+          "CHL": "C"
+        }
       },
       "read": [
         "Bは、南アメリカ大陸の西部を南北に連なるアンデス山脈である。",
@@ -8715,7 +16659,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "高温で雨の多い低地の農業である。"
         ]
       ],
-      "explanation": "アンデスの高地には、インカ帝国の遺跡のマチュピチュがある。"
+      "explanation": "アンデスの高地には、インカ帝国の遺跡のマチュピチュがある。",
+      "set": "geo-08-m01"
     },
     {
       "level": "exam",
@@ -8778,7 +16723,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "指数は81で、まだ多く残っている。"
         ]
       ],
-      "explanation": "熱帯雨林は、道路や農地、牧場をつくるために切りひらかれている。"
+      "explanation": "熱帯雨林は、道路や農地、牧場をつくるために切りひらかれている。",
+      "set": "geo-08-m02"
     },
     {
       "level": "exam",
@@ -8827,7 +16773,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "熱帯の地域で寒さは原因ではない。"
         ]
       ],
-      "explanation": "熱帯雨林の減少は、地球温暖化や生き物の絶滅につながる。"
+      "explanation": "熱帯雨林の減少は、地球温暖化や生き物の絶滅につながる。",
+      "set": "geo-08-m03"
     },
     {
       "level": "exam",
@@ -8876,7 +16823,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地中からとれる気体の化石燃料。"
         ]
       ],
-      "explanation": "バイオ燃料は、燃やしても二酸化炭素の量は増えないと考えられているが、食料の値上がりの心配もある。"
+      "explanation": "バイオ燃料は、燃やしても二酸化炭素の量は増えないと考えられているが、食料の値上がりの心配もある。",
+      "set": "geo-08-m04"
     },
     {
       "level": "exam",
@@ -8929,7 +16877,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "1970年の1位はコーヒー豆である。"
         ]
       ],
-      "explanation": "ブラジルは、農業も工業も発達し、BRICSの1つとして経済が成長している。"
+      "explanation": "ブラジルは、農業も工業も発達し、BRICSの1つとして経済が成長している。",
+      "set": "geo-08-m05"
     },
     {
       "level": "exam",
@@ -8949,7 +16898,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "hideName": true,
             "label": "Ⅱ"
           }
-        ]
+        ],
+        "caption": "南アメリカの2つの都市の雨温図"
       },
       "read": [
         "Ⅰは1年中27℃前後と暑く、雨がとても多い。赤道に近いマナオスである。",
@@ -8973,14 +16923,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "2つの雨温図の気温の変化は大きくちがう。"
         ]
       ],
-      "explanation": "南半球では、北半球と季節が逆になり、6〜8月が冬になる。"
+      "explanation": "南半球では、北半球と季節が逆になり、6〜8月が冬になる。",
+      "set": "geo-08-m06"
     },
     {
       "level": "exam",
       "text": "地図中のCの国で、北部に砂漠が、南部に氷河が見られる理由として、最も適切なものはどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "南アメリカの国々",
+        "caption": "南アメリカ",
         "view": {
           "lon": [
             -85,
@@ -8991,6 +16942,32 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             14
           ]
         },
+        "lines": [
+          "equator",
+          "tropicS"
+        ],
+        "labels": [
+          {
+            "lon": -60,
+            "lat": -2.5,
+            "text": "A"
+          },
+          {
+            "lon": -69,
+            "lat": -16,
+            "text": "B"
+          },
+          {
+            "lon": -62,
+            "lat": -35,
+            "text": "D"
+          },
+          {
+            "lon": -50,
+            "lat": -12,
+            "text": "E"
+          }
+        ],
         "marks": {
           "CHL": "C"
         }
@@ -9017,7 +16994,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "太平洋に面した長い海岸線がある。"
         ]
       ],
-      "explanation": "チリは、銅の産出量が世界一の国で、日本も多くの銅鉱石を輸入している。"
+      "explanation": "チリは、銅の産出量が世界一の国で、日本も多くの銅鉱石を輸入している。",
+      "set": "geo-08-m01"
     },
     {
       "level": "exam",
@@ -9075,7 +17053,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "チリは約27％である。"
         ]
       ],
-      "explanation": "銅は電線などに使われ、日本はチリから多くの銅鉱石を輸入している。"
+      "explanation": "銅は電線などに使われ、日本はチリから多くの銅鉱石を輸入している。",
+      "set": "geo-08-m07"
     },
     {
       "level": "exam",
@@ -9128,7 +17107,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "国際連合が言語を決めることはない。"
         ]
       ],
-      "explanation": "南アメリカの多くの国では、キリスト教のカトリックが信仰されている。"
+      "explanation": "南アメリカの多くの国では、キリスト教のカトリックが信仰されている。",
+      "set": "geo-08-m08"
     },
     {
       "level": "exam",
@@ -9177,7 +17157,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ブラジルは日本の植民地ではない。"
         ]
       ],
-      "explanation": "ブラジルのサンパウロには、日系人が多く住む地区がある。"
+      "explanation": "ブラジルのサンパウロには、日系人が多く住む地区がある。",
+      "set": "geo-08-m09"
     },
     {
       "level": "exam",
@@ -9223,14 +17204,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "約1900万人で、最も少ない。"
         ]
       ],
-      "explanation": "ブラジルは、南アメリカの面積と人口の約半分をしめる。"
+      "explanation": "ブラジルは、南アメリカの面積と人口の約半分をしめる。",
+      "set": "geo-08-m10"
     },
     {
       "level": "exam",
       "text": "地図中のDの、アルゼンチンに広がる草原で行われている農業として、最も適切なものはどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "アルゼンチンの草原",
+        "caption": "南アメリカ",
         "view": {
           "lon": [
             -85,
@@ -9241,13 +17223,35 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             14
           ]
         },
+        "lines": [
+          "equator",
+          "tropicS"
+        ],
         "labels": [
+          {
+            "lon": -60,
+            "lat": -2.5,
+            "text": "A"
+          },
+          {
+            "lon": -69,
+            "lat": -16,
+            "text": "B"
+          },
           {
             "lon": -62,
             "lat": -35,
             "text": "D"
+          },
+          {
+            "lon": -50,
+            "lat": -12,
+            "text": "E"
           }
-        ]
+        ],
+        "marks": {
+          "CHL": "C"
+        }
       },
       "read": [
         "Dは、アルゼンチンの首都ブエノスアイレスの周りに広がる、パンパとよばれる草原である。",
@@ -9271,7 +17275,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "乾燥した地域のオアシスの農業である。"
         ]
       ],
-      "explanation": "アルゼンチンは、牛肉や小麦の輸出がさかんである。"
+      "explanation": "アルゼンチンは、牛肉や小麦の輸出がさかんである。",
+      "set": "geo-08-m01"
     },
     {
       "level": "exam",
@@ -9305,7 +17310,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "1050÷280＝3.75。",
         "答えは3.75倍。"
       ],
-      "explanation": "大豆の畑は、熱帯雨林やサバナを切りひらいて広げられてきた。"
+      "explanation": "大豆の畑は、熱帯雨林やサバナを切りひらいて広げられてきた。",
+      "set": "geo-08-m11"
     },
     {
       "level": "exam",
@@ -9354,7 +17360,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表に貿易の内容はない。"
         ]
       ],
-      "explanation": "熱帯雨林は、多くの二酸化炭素を吸収し、多くの生き物のすみかになっている。"
+      "explanation": "熱帯雨林は、多くの二酸化炭素を吸収し、多くの生き物のすみかになっている。",
+      "set": "geo-08-m12"
     },
     {
       "level": "exam",
@@ -9403,14 +17410,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "都市に住む人の割合が大きい。"
         ]
       ],
-      "explanation": "大都市の周りには、住宅がたりず、生活環境の整っていない地区が広がっている。"
+      "explanation": "大都市の周りには、住宅がたりず、生活環境の整っていない地区が広がっている。",
+      "set": "geo-08-m13"
     },
     {
       "level": "exam",
       "text": "次の地図は、南アメリカ大陸の、赤道と南回帰線を表している。地図中のEの地域に広がる気候帯として、最も適切なものはどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "南アメリカの気候",
+        "caption": "南アメリカ",
         "view": {
           "lon": [
             -85,
@@ -9428,10 +17436,28 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "labels": [
           {
             "lon": -60,
-            "lat": -5,
+            "lat": -2.5,
+            "text": "A"
+          },
+          {
+            "lon": -69,
+            "lat": -16,
+            "text": "B"
+          },
+          {
+            "lon": -62,
+            "lat": -35,
+            "text": "D"
+          },
+          {
+            "lon": -50,
+            "lat": -12,
             "text": "E"
           }
-        ]
+        ],
+        "marks": {
+          "CHL": "C"
+        }
       },
       "read": [
         "Eは、赤道のすぐ南にある、アマゾン川の流域である。",
@@ -9455,7 +17481,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "雨の少ない地域の気候帯で、アマゾン川の流域にはあてはまらない。"
         ]
       ],
-      "explanation": "アマゾン川の流域には、セルバとよばれる熱帯雨林が広がる。"
+      "explanation": "アマゾン川の流域には、セルバとよばれる熱帯雨林が広がる。",
+      "set": "geo-08-m01"
     },
     {
       "level": "exam",
@@ -9512,7 +17539,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地球温暖化につながることを書いている。"
         ]
       ],
-      "explanation": "熱帯雨林の減少は、そこにすむ多くの生き物の絶滅にもつながる。"
+      "explanation": "熱帯雨林の減少は、そこにすむ多くの生き物の絶滅にもつながる。",
+      "set": "geo-08-m02"
     },
     {
       "level": "exam",
@@ -9555,7 +17583,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "食料の値上がりにふれている。"
         ]
       ],
-      "explanation": "バイオ燃料のために畑を広げることが、森林の減少につながることもある。"
+      "explanation": "バイオ燃料のために畑を広げることが、森林の減少につながることもある。",
+      "set": "geo-08-m14"
     },
     {
       "level": "exam",
@@ -9602,17 +17631,30 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "さまざまな品目を輸出していることを書いている。"
         ]
       ],
-      "explanation": "ブラジルでは、航空機や自動車などの工業も発達している。"
+      "explanation": "ブラジルでは、航空機や自動車などの工業も発達している。",
+      "set": "geo-08-m05"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の雨温図Fは、アマゾン川の流域の都市マナオスのものである。この地域の気候の特色を、気温と降水量の両方にふれて書きなさい。",
+      "text": "次の雨温図Ⅰは、アマゾン川の流域の都市マナオスのものである。この地域の気候の特色を、気温と降水量の両方にふれて書きなさい。",
       "figure": {
-        "type": "climate",
-        "station": "manaus",
-        "hideName": true,
-        "label": "F"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "manaus",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "buenosaires",
+            "hideName": true,
+            "label": "Ⅱ"
+          }
+        ],
+        "caption": "南アメリカの2つの都市の雨温図"
       },
       "read": [
         "折れ線（気温）は1年中27℃前後で、季節による差がほとんどない。",
@@ -9629,7 +17671,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "雨が多いことを書いている。"
         ]
       ],
-      "explanation": "マナオスはアマゾン川の中流の都市で、自由貿易地区がある。"
+      "explanation": "マナオスはアマゾン川の中流の都市で、自由貿易地区がある。",
+      "set": "geo-08-m06"
     },
     {
       "level": "exam",
@@ -9667,7 +17710,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "標高が高いことを書いている。"
         ]
       ],
-      "explanation": "アンデスの高地では、すずしい気候に合わせたくらしが営まれている。"
+      "explanation": "アンデスの高地では、すずしい気候に合わせたくらしが営まれている。",
+      "set": "geo-08-m15"
     },
     {
       "level": "exam",
@@ -9710,7 +17754,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "働く人が不足していたことにふれている。"
         ]
       ],
-      "explanation": "群馬県や静岡県、愛知県などの工業都市には、日系ブラジル人が多く住んでいる。"
+      "explanation": "群馬県や静岡県、愛知県などの工業都市には、日系ブラジル人が多く住んでいる。",
+      "set": "geo-08-m16"
     },
     {
       "level": "exam",
@@ -9749,7 +17794,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "鉱産資源と水産物を挙げている。"
         ]
       ],
-      "explanation": "チリのさけ・ますの養殖には、日本も技術の面で協力してきた。"
+      "explanation": "チリのさけ・ますの養殖には、日本も技術の面で協力してきた。",
+      "set": "geo-08-m17"
     },
     {
       "level": "exam",
@@ -9792,7 +17838,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "土地を移り、森林がもどるのを待つことを書いている。"
         ]
       ],
-      "explanation": "近年は、人口の増加などで、森林がもどる前に焼くようになり、森林が減っている。"
+      "explanation": "近年は、人口の増加などで、森林がもどる前に焼くようになり、森林が減っている。",
+      "set": "geo-08-m18"
     },
     {
       "level": "exam",
@@ -9831,7 +17878,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "農村の仕事が少ないことにふれている。"
         ]
       ],
-      "explanation": "都市の環境を整えることが、南アメリカの国々の課題になっている。"
+      "explanation": "都市の環境を整えることが、南アメリカの国々の課題になっている。",
+      "set": "geo-08-m19"
     },
     {
       "level": "exam",
@@ -9869,7 +17917,827 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "季節が逆になることを書いている。"
         ]
       ],
-      "explanation": "南半球では12月から2月が夏になり、クリスマスは夏の行事になる。"
+      "explanation": "南半球では12月から2月が夏になり、クリスマスは夏の行事になる。",
+      "set": "geo-08-m20"
+    },
+    {
+      "level": "exam",
+      "text": "アマゾンの熱帯雨林が減っている理由の表で、鉱山について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アマゾンの熱帯雨林が減っている理由",
+        "columns": [
+          "理由",
+          "内容"
+        ],
+        "rows": [
+          [
+            "農地",
+            "大豆の畑や牛の牧場をつくる"
+          ],
+          [
+            "道路",
+            "X"
+          ],
+          [
+            "鉱山",
+            "鉄鉱石などをほり出す"
+          ]
+        ]
+      },
+      "read": [
+        "表の「鉱山」の行を見る。",
+        "鉄鉱石などをほり出すと書かれている。"
+      ],
+      "choices": [
+        [
+          "鉄鉱石などをほり出す",
+          "森林を切り開いて鉱山をつくる。"
+        ],
+        [
+          "大豆の畑や牛の牧場をつくる",
+          "表では、農地の理由。"
+        ],
+        [
+          "道路をつくる",
+          "表のXの道路の理由。"
+        ],
+        [
+          "森林を保護区にする",
+          "熱帯雨林を守る取り組み。"
+        ]
+      ],
+      "explanation": "ブラジルは、世界有数の鉄鉱石の産出国である。",
+      "added": true,
+      "set": "geo-08-m03"
+    },
+    {
+      "level": "exam",
+      "text": "ブラジルの主な農産物の表で、大豆の使い道として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ブラジルの主な農産物",
+        "columns": [
+          "作物",
+          "使い道"
+        ],
+        "rows": [
+          [
+            "コーヒー豆",
+            "飲み物"
+          ],
+          [
+            "大豆",
+            "食用油・家畜のえさ"
+          ],
+          [
+            "さとうきび",
+            "砂糖・X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「大豆」の行を見る。",
+        "食用油・家畜のえさと書かれている。"
+      ],
+      "choices": [
+        [
+          "食用油・家畜のえさ",
+          "大豆は、中国などへ多く輸出されている。"
+        ],
+        [
+          "飲み物",
+          "コーヒー豆の使い道。"
+        ],
+        [
+          "砂糖",
+          "さとうきびの使い道。"
+        ],
+        [
+          "自動車の燃料",
+          "さとうきびからつくる、表のXの使い道。"
+        ]
+      ],
+      "explanation": "ブラジルは、コーヒー豆・大豆・さとうきびの生産が世界有数である。",
+      "added": true,
+      "set": "geo-08-m04"
+    },
+    {
+      "level": "exam",
+      "text": "銅の産出量の割合のグラフで、チリの次に割合が高い国はどこか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "銅",
+            "parts": [
+              [
+                "チリ",
+                27
+              ],
+              [
+                "ペルー",
+                10
+              ],
+              [
+                "中国",
+                8
+              ],
+              [
+                "コンゴ民主共和国",
+                8
+              ],
+              [
+                "その他",
+                47
+              ]
+            ]
+          }
+        ],
+        "caption": "銅の産出量の割合（例の数値）"
+      },
+      "read": [
+        "グラフの国ごとの割合をくらべる。",
+        "ペルーが10％で、チリの次に高い。"
+      ],
+      "choices": [
+        [
+          "ペルー",
+          "チリと同じアンデス山脈の国。"
+        ],
+        [
+          "チリ",
+          "27％で最も高い。"
+        ],
+        [
+          "中国",
+          "資料では、8％。"
+        ],
+        [
+          "コンゴ民主共和国",
+          "資料では、8％。"
+        ]
+      ],
+      "explanation": "チリとペルーで、世界の銅の産出量の3分の1以上をしめる。",
+      "added": true,
+      "set": "geo-08-m07"
+    },
+    {
+      "level": "exam",
+      "text": "南アメリカの国々の主な言語の表で、アルゼンチンの主な言語はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "南アメリカの国々の主な言語",
+        "columns": [
+          "国",
+          "主な言語"
+        ],
+        "rows": [
+          [
+            "ブラジル",
+            "ポルトガル語"
+          ],
+          [
+            "アルゼンチン",
+            "スペイン語"
+          ],
+          [
+            "ペルー",
+            "スペイン語"
+          ],
+          [
+            "チリ",
+            "スペイン語"
+          ]
+        ]
+      },
+      "read": [
+        "表の「アルゼンチン」の行を見る。",
+        "スペイン語と書かれている。"
+      ],
+      "choices": [
+        [
+          "スペイン語",
+          "かつてスペインの植民地だった。"
+        ],
+        [
+          "ポルトガル語",
+          "ブラジルの言語。"
+        ],
+        [
+          "英語",
+          "資料では、表にはない。"
+        ],
+        [
+          "フランス語",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "南アメリカの多くの国では、スペイン語が使われている。",
+      "added": true,
+      "set": "geo-08-m08"
+    },
+    {
+      "level": "exam",
+      "text": "ブラジルと日本の結びつきの表で、現在ブラジルに住む日系人の数として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ブラジルと日本の結びつき",
+        "columns": [
+          "時期",
+          "できごと"
+        ],
+        "rows": [
+          [
+            "1908年から",
+            "X"
+          ],
+          [
+            "現在",
+            "ブラジルには、約200万人の日系人が住んでいる"
+          ],
+          [
+            "1990年ごろから",
+            "日系人が日本に働きに来るようになった"
+          ]
+        ]
+      },
+      "read": [
+        "表の「現在」の行を見る。",
+        "約200万人と書かれている。"
+      ],
+      "choices": [
+        [
+          "約200万人",
+          "海外で最も多くの日系人がくらす国。"
+        ],
+        [
+          "約20万人",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約2000万人",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約2万人",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "1908年に、日本からブラジルへの移民が始まった。",
+      "added": true,
+      "set": "geo-08-m09"
+    },
+    {
+      "level": "exam",
+      "text": "南アメリカの国の人口の表で、アルゼンチンの人口として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "南アメリカの国の人口（おおよその値）",
+        "columns": [
+          "国",
+          "人口（万人）"
+        ],
+        "rows": [
+          [
+            "Ⅰ アルゼンチン",
+            "4500"
+          ],
+          [
+            "Ⅱ ブラジル",
+            "21000"
+          ],
+          [
+            "Ⅲ チリ",
+            "1900"
+          ]
+        ]
+      },
+      "read": [
+        "表の「Ⅰ アルゼンチン」の行を見る。",
+        "4500万人と書かれている。"
+      ],
+      "choices": [
+        [
+          "約4500万人",
+          "ブラジルの5分の1ほど。"
+        ],
+        [
+          "約2億1000万人",
+          "ブラジルの人口。"
+        ],
+        [
+          "約1900万人",
+          "資料では、チリの人口。"
+        ],
+        [
+          "約1億2000万人",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "ブラジルは、南アメリカで最も人口の多い国である。",
+      "added": true,
+      "set": "geo-08-m10"
+    },
+    {
+      "level": "exam",
+      "text": "ある州の大豆の畑の面積の表で、2020年の面積として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある州の大豆の畑の面積（例の数値）",
+        "columns": [
+          "年",
+          "面積（万ha）"
+        ],
+        "rows": [
+          [
+            "2000年",
+            "280"
+          ],
+          [
+            "2020年",
+            "1050"
+          ]
+        ]
+      },
+      "read": [
+        "表の2020年の行を見る。",
+        "1050と書かれている。"
+      ],
+      "choices": [
+        [
+          "1050",
+          "2000年の280から大きく増えた。"
+        ],
+        [
+          "280",
+          "2000年の面積。"
+        ],
+        [
+          "770",
+          "資料では、2つの年の差。"
+        ],
+        [
+          "1330",
+          "2つの年を足した数。"
+        ]
+      ],
+      "explanation": "ブラジルでは、森林や草原を切り開いて大豆の畑が広げられた。",
+      "added": true,
+      "set": "geo-08-m11"
+    },
+    {
+      "level": "exam",
+      "text": "熱帯雨林を守る取り組みの表で、監視の取り組みとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "熱帯雨林を守る取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "保護区",
+            "森林の一部を、開発してはいけない区域にする"
+          ],
+          [
+            "監視",
+            "人工衛星の写真で、不法に切られた森林を見つける"
+          ],
+          [
+            "農業",
+            "森林を切らずに、木の下で作物を育てる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「監視」の行を見る。",
+        "人工衛星の写真で、不法に切られた森林を見つけると書かれている。"
+      ],
+      "choices": [
+        [
+          "人工衛星の写真で、不法に切られた森林を見つける",
+          "広い森林を空から見守る。"
+        ],
+        [
+          "開発してはいけない区域にする",
+          "表では、保護区の取り組み。"
+        ],
+        [
+          "木の下で作物を育てる",
+          "表では、農業の取り組み。"
+        ],
+        [
+          "森林をすべて切る",
+          "取り組みとは逆。"
+        ]
+      ],
+      "explanation": "開発と環境の保全を両立させることが、持続可能な開発である。",
+      "added": true,
+      "set": "geo-08-m12"
+    },
+    {
+      "level": "exam",
+      "text": "都市に住む人の割合の表で、割合が最も高い国はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "都市に住む人の割合（おおよその値）",
+        "columns": [
+          "国",
+          "都市に住む人の割合"
+        ],
+        "rows": [
+          [
+            "アルゼンチン",
+            "約92％"
+          ],
+          [
+            "ブラジル",
+            "約87％"
+          ],
+          [
+            "チリ",
+            "約88％"
+          ]
+        ]
+      },
+      "read": [
+        "表の割合をくらべる。",
+        "アルゼンチンの約92％が最も高い。"
+      ],
+      "choices": [
+        [
+          "アルゼンチン",
+          "人口の9割以上が都市に住む。"
+        ],
+        [
+          "ブラジル",
+          "資料では、約87％。"
+        ],
+        [
+          "チリ",
+          "資料では、約88％。"
+        ],
+        [
+          "3つとも同じ",
+          "表では、ちがう。"
+        ]
+      ],
+      "explanation": "南アメリカの国々は、都市に住む人の割合が日本と同じくらい高い。",
+      "added": true,
+      "set": "geo-08-m13"
+    },
+    {
+      "level": "exam",
+      "text": "ブラジルのバイオ燃料の表で、原料として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ブラジルのバイオ燃料",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "原料",
+            "さとうきびやとうもろこし"
+          ],
+          [
+            "利点",
+            "植物が育つときに二酸化炭素を吸収するため、燃やしても大気中の二酸化炭素は増えにくい"
+          ],
+          [
+            "課題",
+            "原料の作物が燃料に使われ、食料の値段が上がることがある"
+          ]
+        ]
+      },
+      "read": [
+        "表の「原料」の行を見る。",
+        "さとうきびやとうもろこしと書かれている。"
+      ],
+      "choices": [
+        [
+          "さとうきび",
+          "ブラジルで多く栽培されている。"
+        ],
+        [
+          "石油",
+          "バイオ燃料の原料ではない。"
+        ],
+        [
+          "石炭",
+          "バイオ燃料の原料ではない。"
+        ],
+        [
+          "鉄鉱石",
+          "燃料の原料ではない。"
+        ]
+      ],
+      "explanation": "バイオ燃料は、植物からつくる燃料である。",
+      "added": true,
+      "set": "geo-08-m14"
+    },
+    {
+      "level": "exam",
+      "text": "ラパスと低地の都市の気温の表で、ラパスの標高として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ラパスと低地の都市の気温（例の数値）",
+        "columns": [
+          "都市",
+          "標高",
+          "年平均気温"
+        ],
+        "rows": [
+          [
+            "ラパス",
+            "約3600m",
+            "約8℃"
+          ],
+          [
+            "低地の都市",
+            "約100m",
+            "約26℃"
+          ]
+        ]
+      },
+      "read": [
+        "表の「ラパス」の行を見る。",
+        "約3600mと書かれている。"
+      ],
+      "choices": [
+        [
+          "約3600m",
+          "富士山とほぼ同じ高さ。"
+        ],
+        [
+          "約100m",
+          "低地の都市の標高。"
+        ],
+        [
+          "約8m",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約1000m",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "標高が100m高くなるごとに、気温はおよそ0.6℃低くなる。",
+      "added": true,
+      "set": "geo-08-m15"
+    },
+    {
+      "level": "exam",
+      "text": "日本とブラジルの結びつきの表で、1990年のできごととして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本とブラジルの結びつき",
+        "columns": [
+          "時期",
+          "できごと"
+        ],
+        "rows": [
+          [
+            "1908年から",
+            "日本人がブラジルへ移り住む"
+          ],
+          [
+            "1990年",
+            "日本の法律が変わり、日系人が日本で働きやすくなる"
+          ],
+          [
+            "1990年代",
+            "日本の工場で働く日系人が増える"
+          ]
+        ]
+      },
+      "read": [
+        "表の1990年の行を見る。",
+        "日本の法律が変わり、日系人が日本で働きやすくなると書かれている。"
+      ],
+      "choices": [
+        [
+          "日本の法律が変わり、日系人が働きやすくなる",
+          "出入国の法律が改められた。"
+        ],
+        [
+          "日本人がブラジルへ移り住む",
+          "1908年からのできごと。"
+        ],
+        [
+          "日本の工場で働く日系人が増える",
+          "1990年代のできごと。"
+        ],
+        [
+          "ブラジルが独立する",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "日本には、ブラジル出身の人が多くくらす町がある。",
+      "added": true,
+      "set": "geo-08-m16"
+    },
+    {
+      "level": "exam",
+      "text": "チリから日本への主な輸出品の表で、2位の輸出品はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "チリから日本への主な輸出品",
+        "columns": [
+          "順位",
+          "品目"
+        ],
+        "rows": [
+          [
+            "1位",
+            "銅鉱"
+          ],
+          [
+            "2位",
+            "さけ・ます"
+          ],
+          [
+            "3位",
+            "モリブデン鉱"
+          ]
+        ]
+      },
+      "read": [
+        "表の2位の行を見る。",
+        "さけ・ますと書かれている。"
+      ],
+      "choices": [
+        [
+          "さけ・ます",
+          "チリの南部で養殖がさかん。"
+        ],
+        [
+          "銅鉱",
+          "資料では、1位の輸出品。"
+        ],
+        [
+          "モリブデン鉱",
+          "資料では、3位の輸出品。"
+        ],
+        [
+          "自動車",
+          "チリから日本への輸出品ではない。"
+        ]
+      ],
+      "explanation": "チリでは、日本の技術協力で、さけの養殖が広まった。",
+      "added": true,
+      "set": "geo-08-m17"
+    },
+    {
+      "level": "exam",
+      "text": "焼畑農業の手順の表で、1番目の手順として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "焼畑農業の手順",
+        "columns": [
+          "順番",
+          "内容"
+        ],
+        "rows": [
+          [
+            "1",
+            "森林の一部を焼き、その灰を肥料にする"
+          ],
+          [
+            "2",
+            "いもなどを数年育てる"
+          ],
+          [
+            "3",
+            "土地がやせたら、別の場所へ移る"
+          ],
+          [
+            "4",
+            "何十年かたって森林がもどったら、また使う"
+          ]
+        ]
+      },
+      "read": [
+        "表の「1」の行を見る。",
+        "森林の一部を焼き、その灰を肥料にすると書かれている。"
+      ],
+      "choices": [
+        [
+          "森林の一部を焼き、灰を肥料にする",
+          "焼いた灰が肥料になる。"
+        ],
+        [
+          "いもなどを数年育てる",
+          "資料では、2番目の手順。"
+        ],
+        [
+          "別の場所へ移る",
+          "資料では、3番目の手順。"
+        ],
+        [
+          "森林がもどったら、また使う",
+          "資料では、4番目の手順。"
+        ]
+      ],
+      "explanation": "焼畑農業は、森林がもどるのを待って、くり返し行われてきた。",
+      "added": true,
+      "set": "geo-08-m18"
+    },
+    {
+      "level": "exam",
+      "text": "南アメリカの大都市の問題の表で、住宅の問題として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "南アメリカの大都市の問題",
+        "columns": [
+          "問題",
+          "内容"
+        ],
+        "rows": [
+          [
+            "住宅",
+            "住宅が足りず、生活環境の悪い地区が広がる"
+          ],
+          [
+            "交通",
+            "道路がこみ合い、渋滞が起きる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「住宅」の行を見る。",
+        "住宅が足りず、生活環境の悪い地区が広がると書かれている。"
+      ],
+      "choices": [
+        [
+          "住宅が足りず、生活環境の悪い地区が広がる",
+          "スラムとよばれる地区ができる。"
+        ],
+        [
+          "道路がこみ合い、渋滞が起きる",
+          "表では、交通の問題。"
+        ],
+        [
+          "住宅があまっている",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "人口が減っている",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "都市に急に人が集まると、住宅や仕事が足りなくなる。",
+      "added": true,
+      "set": "geo-08-m19"
+    },
+    {
+      "level": "exam",
+      "text": "雨温図Ⅰ・Ⅱのうち、1月に気温が最も高くなる都市はどちらか。",
+      "figure": {
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "buenosaires",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "tokyo",
+            "hideName": true,
+            "label": "Ⅱ"
+          }
+        ]
+      },
+      "read": [
+        "2つの雨温図の気温の線を見る。",
+        "Ⅰは1月ごろに気温が高く、7月ごろに低い。"
+      ],
+      "choices": [
+        [
+          "Ⅰ",
+          "南半球のブエノスアイレスで、1月が夏。"
+        ],
+        [
+          "Ⅱ",
+          "北半球の東京で、1月は冬。"
+        ],
+        [
+          "どちらも同じ",
+          "雨温図では、ちがう。"
+        ],
+        [
+          "どちらも1年中同じ気温",
+          "雨温図では、変化がある。"
+        ]
+      ],
+      "explanation": "南半球と北半球では、夏と冬の季節が逆になる。",
+      "added": true,
+      "set": "geo-08-m20"
     }
   ],
   'geo-09': [
@@ -9878,7 +18746,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAの都市は、オーストラリアの首都である。この都市はどれか。",
       "figure": {
         "type": "worldMap",
-        "caption": "オーストラリアの都市",
+        "caption": "オーストラリア",
         "view": {
           "lon": [
             110,
@@ -9900,6 +18768,24 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lat": -33.87,
             "text": "シドニー",
             "side": "right"
+          },
+          {
+            "lon": 144.96,
+            "lat": -37.81,
+            "text": "メルボルン",
+            "side": "left"
+          },
+          {
+            "lon": 115.86,
+            "lat": -31.95,
+            "text": "パース"
+          }
+        ],
+        "labels": [
+          {
+            "lon": 148.5,
+            "lat": -18,
+            "text": "F"
           }
         ]
       },
@@ -9925,16 +18811,35 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "オーストラリアの西部の大都市。"
         ]
       ],
-      "explanation": "オーストラリアの大都市は、すごしやすい南東部や南西部の沿岸に集まっている。"
+      "explanation": "オーストラリアの大都市は、すごしやすい南東部や南西部の沿岸に集まっている。",
+      "set": "geo-09-m01"
     },
     {
       "level": "exam",
-      "text": "雨温図Bは、オーストラリアの内陸の都市のものである。オーストラリアの内陸に広がる気候帯として、最も適切なものはどれか。",
+      "text": "雨温図Ⅲは、オーストラリアの内陸の都市のものである。オーストラリアの内陸に広がる気候帯として、最も適切なものはどれか。",
       "figure": {
-        "type": "climate",
-        "station": "alicesprings",
-        "hideName": true,
-        "label": "B"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "sydney",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "darwin",
+            "hideName": true,
+            "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "alicesprings",
+            "hideName": true,
+            "label": "Ⅲ"
+          }
+        ],
+        "caption": "オーストラリアの3つの都市の雨温図"
       },
       "read": [
         "棒（降水量）は、どの月も少ない。",
@@ -9947,7 +18852,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "熱帯",
-          "熱帯なら、最も寒い月でも18℃以上ある。Bの冬は12℃ほど。"
+          "熱帯なら、最も寒い月でも18℃以上ある。Ⅲの冬は12℃ほど。"
         ],
         [
           "冷帯（亜寒帯）",
@@ -9958,7 +18863,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "夏でも10℃に届かない気候帯。"
         ]
       ],
-      "explanation": "オーストラリアは、国土の約3分の2が乾燥帯である。"
+      "explanation": "オーストラリアは、国土の約3分の2が乾燥帯である。",
+      "set": "geo-09-m02"
     },
     {
       "level": "exam",
@@ -9977,8 +18883,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "station": "darwin",
             "hideName": true,
             "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "alicesprings",
+            "hideName": true,
+            "label": "Ⅲ"
           }
-        ]
+        ],
+        "caption": "オーストラリアの3つの都市の雨温図"
       },
       "read": [
         "Ⅰは、1月ごろが暑く7月ごろがすずしい温帯の気候で、雨は1年を通して降る（7月は約13℃）。",
@@ -10002,7 +18915,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "2つの雨温図の特色は大きくちがう。"
         ]
       ],
-      "explanation": "オーストラリアは南半球にあるので、12〜2月が夏になる。"
+      "explanation": "オーストラリアは南半球にあるので、12〜2月が夏になる。",
+      "set": "geo-09-m02"
     },
     {
       "level": "exam",
@@ -10050,7 +18964,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "チリなどで多く産出される。"
         ]
       ],
-      "explanation": "オーストラリアは、鉄鉱石や石炭を日本や中国などへ多く輸出している。"
+      "explanation": "オーストラリアは、鉄鉱石や石炭を日本や中国などへ多く輸出している。",
+      "set": "geo-09-m03"
     },
     {
       "level": "exam",
@@ -10099,7 +19014,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アジアの国が最大の相手国になっている。"
         ]
       ],
-      "explanation": "オーストラリアは、地理的に近いアジアの国々との結びつきを強めている。"
+      "explanation": "オーストラリアは、地理的に近いアジアの国々との結びつきを強めている。",
+      "set": "geo-09-m04"
     },
     {
       "level": "exam",
@@ -10144,7 +19060,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "そのような政策ではない。"
         ]
       ],
-      "explanation": "現在のオーストラリアでは、アジア系の人々が多くくらしている。"
+      "explanation": "現在のオーストラリアでは、アジア系の人々が多くくらしている。",
+      "set": "geo-09-m05"
     },
     {
       "level": "exam",
@@ -10192,7 +19109,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "海に囲まれた島で、砂漠化の問題ではない。"
         ]
       ],
-      "explanation": "太平洋の島国は、さんご礁の美しい海を生かした観光がさかんである。"
+      "explanation": "太平洋の島国は、さんご礁の美しい海を生かした観光がさかんである。",
+      "set": "geo-09-m06"
     },
     {
       "level": "exam",
@@ -10243,7 +19161,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "多くの羊や牛が飼われている。"
         ]
       ],
-      "explanation": "羊の毛や肉、牛肉は、両国の重要な輸出品である。"
+      "explanation": "羊の毛や肉、牛肉は、両国の重要な輸出品である。",
+      "set": "geo-09-m07"
     },
     {
       "level": "exam",
@@ -10292,7 +19211,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "北海道などに住む先住民族。"
         ]
       ],
-      "explanation": "ニュージーランドでは、先住民のマオリの文化が尊重されている。"
+      "explanation": "ニュージーランドでは、先住民のマオリの文化が尊重されている。",
+      "set": "geo-09-m08"
     },
     {
       "level": "exam",
@@ -10336,7 +19256,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "スペイン語は公用語ではない。"
         ]
       ],
-      "explanation": "ラグビーの試合の前に行われる「ハカ」は、マオリの伝統的な踊りである。"
+      "explanation": "ラグビーの試合の前に行われる「ハカ」は、マオリの伝統的な踊りである。",
+      "set": "geo-09-m09"
     },
     {
       "level": "exam",
@@ -10382,7 +19303,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "約46万人で、首都だが人口は少ない。"
         ]
       ],
-      "explanation": "首都のキャンベラは、政治の中心として計画的につくられた。"
+      "explanation": "首都のキャンベラは、政治の中心として計画的につくられた。",
+      "set": "geo-09-m10"
     },
     {
       "level": "exam",
@@ -10440,7 +19362,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "最も大きいのは鉄鉱石である。"
         ]
       ],
-      "explanation": "オーストラリアの資源は、日本の工業やエネルギーを支えている。"
+      "explanation": "オーストラリアの資源は、日本の工業やエネルギーを支えている。",
+      "set": "geo-09-m11"
     },
     {
       "level": "exam",
@@ -10474,7 +19397,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "769÷38＝20.2…。",
         "整数で答えると約20倍。"
       ],
-      "explanation": "オーストラリアは、1つの大陸を1つの国がしめている。"
+      "explanation": "オーストラリアは、1つの大陸を1つの国がしめている。",
+      "set": "geo-09-m12"
     },
     {
       "level": "exam",
@@ -10519,14 +19443,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "南東部などには冬がある。"
         ]
       ],
-      "explanation": "日本とオーストラリアは時差が小さく、経済の結びつきも強い。"
+      "explanation": "日本とオーストラリアは時差が小さく、経済の結びつきも強い。",
+      "set": "geo-09-m13"
     },
     {
       "level": "exam",
       "text": "地図中のFの海岸ぞいに広がる、世界最大のさんご礁を何というか。",
       "figure": {
         "type": "worldMap",
-        "caption": "オーストラリアの北東部",
+        "caption": "オーストラリア",
         "view": {
           "lon": [
             110,
@@ -10537,6 +19462,30 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             -5
           ]
         },
+        "points": [
+          {
+            "lon": 149.13,
+            "lat": -35.28,
+            "label": "A"
+          },
+          {
+            "lon": 151.21,
+            "lat": -33.87,
+            "text": "シドニー",
+            "side": "right"
+          },
+          {
+            "lon": 144.96,
+            "lat": -37.81,
+            "text": "メルボルン",
+            "side": "left"
+          },
+          {
+            "lon": 115.86,
+            "lat": -31.95,
+            "text": "パース"
+          }
+        ],
         "labels": [
           {
             "lon": 148.5,
@@ -10567,7 +19516,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "陸地の周りの深さ200mまでの浅い海底のことで、さんご礁の名前ではない。"
         ]
       ],
-      "explanation": "グレートバリアリーフは、海水温の上昇によるさんごの白化が心配されている。"
+      "explanation": "グレートバリアリーフは、海水温の上昇によるさんごの白化が心配されている。",
+      "set": "geo-09-m01"
     },
     {
       "level": "exam",
@@ -10625,7 +19575,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "人がほとんど住んでいない。"
         ]
       ],
-      "explanation": "オーストラリアの人口の多くは、大都市に集まっている。"
+      "explanation": "オーストラリアの人口の多くは、大都市に集まっている。",
+      "set": "geo-09-m14"
     },
     {
       "level": "exam",
@@ -10674,7 +19625,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "広い森林のある地域の問題である。"
         ]
       ],
-      "explanation": "ツバルでは、高潮のときに海水が地面からわき出る被害も起きている。"
+      "explanation": "ツバルでは、高潮のときに海水が地面からわき出る被害も起きている。",
+      "set": "geo-09-m15"
     },
     {
       "level": "exam",
@@ -10717,17 +19669,36 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "工業が発達し資源を必要としたことにふれている。"
         ]
       ],
-      "explanation": "イギリスは1973年にEC（現在のEU）に加盟し、オーストラリアとの結びつきが弱まった。"
+      "explanation": "イギリスは1973年にEC（現在のEU）に加盟し、オーストラリアとの結びつきが弱まった。",
+      "set": "geo-09-m04"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の雨温図Eは、オーストラリアの内陸の都市のものである。オーストラリアの内陸で、羊や牛の放牧が行われている理由を、雨温図から読み取って書きなさい。",
+      "text": "次の雨温図Ⅲは、オーストラリアの内陸の都市のものである。オーストラリアの内陸で、羊や牛の放牧が行われている理由を、雨温図から読み取って書きなさい。",
       "figure": {
-        "type": "climate",
-        "station": "alicesprings",
-        "hideName": true,
-        "label": "E"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "sydney",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "darwin",
+            "hideName": true,
+            "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "alicesprings",
+            "hideName": true,
+            "label": "Ⅲ"
+          }
+        ],
+        "caption": "オーストラリアの3つの都市の雨温図"
       },
       "read": [
         "棒（降水量）は、1年を通して少ない。",
@@ -10744,7 +19715,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "放牧が乾燥した土地に合うことを書いている。"
         ]
       ],
-      "explanation": "内陸では、地下水をくみ上げて家畜に飲ませている。"
+      "explanation": "内陸では、地下水をくみ上げて家畜に飲ませている。",
+      "set": "geo-09-m02"
     },
     {
       "level": "exam",
@@ -10787,7 +19759,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "鉄鋼の原料であることにふれている。"
         ]
       ],
-      "explanation": "日本は、石炭や液化天然ガスもオーストラリアから多く輸入している。"
+      "explanation": "日本は、石炭や液化天然ガスもオーストラリアから多く輸入している。",
+      "set": "geo-09-m16"
     },
     {
       "level": "exam",
@@ -10826,7 +19799,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "多くの国から人が移り住んでいることにふれている。"
         ]
       ],
-      "explanation": "オーストラリアは、1970年代に白人以外の移民を制限する政策をやめた。"
+      "explanation": "オーストラリアは、1970年代に白人以外の移民を制限する政策をやめた。",
+      "set": "geo-09-m17"
     },
     {
       "level": "exam",
@@ -10861,7 +19835,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "標高が低く海面上昇の影響を受けることを書いている。"
         ]
       ],
-      "explanation": "温室効果ガスの多くは、工業の発達した国々が出してきた。"
+      "explanation": "温室効果ガスの多くは、工業の発達した国々が出してきた。",
+      "set": "geo-09-m18"
     },
     {
       "level": "exam",
@@ -10899,7 +19874,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "南半球で季節が逆になることを書いている。"
         ]
       ],
-      "explanation": "日本とオーストラリアは時差が小さいので、旅行もしやすい。"
+      "explanation": "日本とオーストラリアは時差が小さいので、旅行もしやすい。",
+      "set": "geo-09-m19"
     },
     {
       "level": "exam",
@@ -10947,7 +19923,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "資源の輸出が多いことを読み取っている。"
         ]
       ],
-      "explanation": "オーストラリアの鉱山では、大型の機械を使った露天掘りが行われている。"
+      "explanation": "オーストラリアの鉱山では、大型の機械を使った露天掘りが行われている。",
+      "set": "geo-09-m20"
     },
     {
       "level": "exam",
@@ -10982,7 +19959,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "先住民の文化を尊重し受けつぐことを書いている。"
         ]
       ],
-      "explanation": "ニュージーランドでは、マオリの文化が国の文化の一部として大切にされている。"
+      "explanation": "ニュージーランドでは、マオリの文化が国の文化の一部として大切にされている。",
+      "set": "geo-09-m21"
     },
     {
       "level": "exam",
@@ -11025,7 +20003,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "乾燥していることや地下水の利用にふれている。"
         ]
       ],
-      "explanation": "オーストラリアは、羊毛の生産量が世界有数である。"
+      "explanation": "オーストラリアは、羊毛の生産量が世界有数である。",
+      "set": "geo-09-m22"
     },
     {
       "level": "exam",
@@ -11033,7 +20012,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "次の地図は、オーストラリアの大都市の位置を表している。大都市が南東部や南西部の沿岸に多い理由を、気候にふれて書きなさい。",
       "figure": {
         "type": "worldMap",
-        "caption": "オーストラリアの大都市",
+        "caption": "オーストラリア",
         "view": {
           "lon": [
             110,
@@ -11046,10 +20025,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "points": [
           {
+            "lon": 149.13,
+            "lat": -35.28,
+            "label": "A"
+          },
+          {
             "lon": 151.21,
             "lat": -33.87,
             "text": "シドニー",
-            "side": "left"
+            "side": "right"
           },
           {
             "lon": 144.96,
@@ -11061,6 +20045,13 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lon": 115.86,
             "lat": -31.95,
             "text": "パース"
+          }
+        ],
+        "labels": [
+          {
+            "lon": 148.5,
+            "lat": -18,
+            "text": "F"
           }
         ]
       },
@@ -11079,7 +20070,974 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "乾燥した内陸などとちがうことにふれている。"
         ]
       ],
-      "explanation": "オーストラリアの人口の多くが、海岸から近い都市に住んでいる。"
+      "explanation": "オーストラリアの人口の多くが、海岸から近い都市に住んでいる。",
+      "set": "geo-09-m01"
+    },
+    {
+      "level": "exam",
+      "text": "オーストラリアの主な鉱産資源の表で、石炭の主な産地として示されているのはどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "オーストラリアの主な鉱産資源",
+        "columns": [
+          "鉱産資源",
+          "主な産地",
+          "ほり方"
+        ],
+        "rows": [
+          [
+            "X",
+            "北西部",
+            "地表から直接ほり進める露天掘り"
+          ],
+          [
+            "石炭",
+            "東部",
+            "露天掘りなど"
+          ]
+        ]
+      },
+      "read": [
+        "表の「石炭」の行を見る。",
+        "東部と書かれている。"
+      ],
+      "choices": [
+        [
+          "東部",
+          "日本へも多く輸出されている。"
+        ],
+        [
+          "北西部",
+          "表のXの鉱産資源（鉄鉱石）の産地。"
+        ],
+        [
+          "南部",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "中央部",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "オーストラリアの鉱山では、地表から直接ほり進める露天掘りが多い。",
+      "added": true,
+      "set": "geo-09-m03"
+    },
+    {
+      "level": "exam",
+      "text": "オーストラリアの移民の政策の表で、1970年代の前半までの政策として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "オーストラリアの移民の政策",
+        "columns": [
+          "時期",
+          "政策"
+        ],
+        "rows": [
+          [
+            "1970年代の前半まで",
+            "ヨーロッパ系の白人以外の移民を制限する"
+          ],
+          [
+            "1970年代から",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「1970年代の前半まで」の行を見る。",
+        "ヨーロッパ系の白人以外の移民を制限すると書かれている。"
+      ],
+      "choices": [
+        [
+          "白人以外の移民を制限する",
+          "白豪主義とよばれた。"
+        ],
+        [
+          "さまざまな国からの移民を受け入れる",
+          "1970年代からの政策（X）。"
+        ],
+        [
+          "移民をまったく受け入れない",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "アジアからの移民だけを受け入れる",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "オーストラリアは、今では多文化社会をめざしている。",
+      "added": true,
+      "set": "geo-09-m05"
+    },
+    {
+      "level": "exam",
+      "text": "太平洋の島国の地図で、Cの島国が位置する大洋はどれか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "太平洋の島国",
+        "view": {
+          "lon": [
+            160,
+            -165
+          ],
+          "lat": [
+            -25,
+            5
+          ]
+        },
+        "labels": [
+          {
+            "lon": 179.2,
+            "lat": -8.5,
+            "text": "C"
+          }
+        ]
+      },
+      "read": [
+        "地図のCは、オーストラリアの北東の海にある。",
+        "この海は太平洋である。"
+      ],
+      "choices": [
+        [
+          "太平洋",
+          "多くの小さな島国がある。"
+        ],
+        [
+          "大西洋",
+          "ヨーロッパとアメリカの間の大洋。"
+        ],
+        [
+          "インド洋",
+          "アフリカとオーストラリアの間の大洋。"
+        ],
+        [
+          "北極海",
+          "北極の周りの海。"
+        ]
+      ],
+      "explanation": "太平洋の島々は、ミクロネシア・メラネシア・ポリネシアに分けられる。",
+      "added": true,
+      "set": "geo-09-m06"
+    },
+    {
+      "level": "exam",
+      "text": "家畜の数と人口の表で、ニュージーランドの人口として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "家畜の数と人口（おおよその値）",
+        "columns": [
+          "国",
+          "羊（万頭）",
+          "牛（万頭）",
+          "人口（万人）"
+        ],
+        "rows": [
+          [
+            "オーストラリア",
+            "6800",
+            "2400",
+            "2600"
+          ],
+          [
+            "ニュージーランド",
+            "2600",
+            "1000",
+            "510"
+          ]
+        ]
+      },
+      "read": [
+        "表の「ニュージーランド」の行の人口を見る。",
+        "510万人と書かれている。"
+      ],
+      "choices": [
+        [
+          "約510万人",
+          "羊の数（2600万頭）の5分の1ほど。"
+        ],
+        [
+          "約2600万人",
+          "資料では、羊の数の数字。"
+        ],
+        [
+          "約1000万人",
+          "資料では、牛の数の数字。"
+        ],
+        [
+          "約2600万人のオーストラリアの人口",
+          "オーストラリアの人口。"
+        ]
+      ],
+      "explanation": "ニュージーランドでは、人口より羊のほうがずっと多い。",
+      "added": true,
+      "set": "geo-09-m07"
+    },
+    {
+      "level": "exam",
+      "text": "オーストラリアの先住民の表で、先住民の聖地として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "オーストラリアの先住民",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "先住民",
+            "X"
+          ],
+          [
+            "聖地",
+            "ウルル（エアーズロック）"
+          ],
+          [
+            "現在",
+            "先住民の文化や権利を守る取り組みが進められている"
+          ]
+        ]
+      },
+      "read": [
+        "表の「聖地」の行を見る。",
+        "ウルル（エアーズロック）と書かれている。"
+      ],
+      "choices": [
+        [
+          "ウルル（エアーズロック）",
+          "大陸の中央にある巨大な岩。"
+        ],
+        [
+          "シドニーのオペラハウス",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "グレートバリアリーフ",
+          "さんご礁で、表とはちがう。"
+        ],
+        [
+          "キャンベラ",
+          "首都で、表とはちがう。"
+        ]
+      ],
+      "explanation": "ウルルは、自然と文化の両方の価値をもつ世界遺産に登録されている。",
+      "added": true,
+      "set": "geo-09-m08"
+    },
+    {
+      "level": "exam",
+      "text": "オセアニアの国の地図で、Dの国の首都はどこか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "オセアニアの国",
+        "view": {
+          "lon": [
+            150,
+            180
+          ],
+          "lat": [
+            -48,
+            -30
+          ]
+        },
+        "marks": {
+          "NZL": "D"
+        }
+      },
+      "read": [
+        "地図のDは、オーストラリアの南東の島国、ニュージーランドである。",
+        "ニュージーランドの首都はウェリントンである。"
+      ],
+      "choices": [
+        [
+          "ウェリントン",
+          "北島の南のはしにある。"
+        ],
+        [
+          "キャンベラ",
+          "オーストラリアの首都。"
+        ],
+        [
+          "シドニー",
+          "オーストラリアの都市。"
+        ],
+        [
+          "オークランド",
+          "ニュージーランド最大の都市だが首都ではない。"
+        ]
+      ],
+      "explanation": "ニュージーランドは、北島と南島を中心とする島国である。",
+      "added": true,
+      "set": "geo-09-m09"
+    },
+    {
+      "level": "exam",
+      "text": "オーストラリアの都市の人口の表で、首都キャンベラの人口として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "オーストラリアの都市の人口（おおよその値）",
+        "columns": [
+          "都市",
+          "人口（万人）"
+        ],
+        "rows": [
+          [
+            "Ⅰ キャンベラ",
+            "46"
+          ],
+          [
+            "Ⅱ シドニー",
+            "530"
+          ],
+          [
+            "Ⅲ パース",
+            "220"
+          ]
+        ]
+      },
+      "read": [
+        "表の「Ⅰ キャンベラ」の行を見る。",
+        "46万人と書かれている。"
+      ],
+      "choices": [
+        [
+          "約46万人",
+          "計画的につくられた首都で、人口は多くない。"
+        ],
+        [
+          "約530万人",
+          "シドニーの人口。"
+        ],
+        [
+          "約220万人",
+          "資料では、パースの人口。"
+        ],
+        [
+          "約1000万人",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "キャンベラは、シドニーとメルボルンの間につくられた首都である。",
+      "added": true,
+      "set": "geo-09-m10"
+    },
+    {
+      "level": "exam",
+      "text": "オーストラリアの輸出品の割合のグラフで、石炭の割合はどれか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "輸出",
+            "parts": [
+              [
+                "鉄鉱石",
+                30
+              ],
+              [
+                "石炭",
+                18
+              ],
+              [
+                "液化天然ガス",
+                12
+              ],
+              [
+                "金",
+                6
+              ],
+              [
+                "その他",
+                34
+              ]
+            ]
+          }
+        ],
+        "caption": "オーストラリアの輸出品の割合（例の数値）"
+      },
+      "read": [
+        "グラフの「石炭」の部分を見る。",
+        "18％と書かれている。"
+      ],
+      "choices": [
+        [
+          "18％",
+          "鉄鉱石の次に多い。"
+        ],
+        [
+          "30％",
+          "資料では、鉄鉱石の割合。"
+        ],
+        [
+          "12％",
+          "液化天然ガスの割合。"
+        ],
+        [
+          "6％",
+          "資料では、金の割合。"
+        ]
+      ],
+      "explanation": "オーストラリアは、鉱産資源の輸出が多い国である。",
+      "added": true,
+      "set": "geo-09-m11"
+    },
+    {
+      "level": "exam",
+      "text": "オーストラリアと日本の面積の表で、オーストラリアの面積として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "オーストラリアと日本の面積（おおよその値）",
+        "columns": [
+          "国",
+          "面積（万km²）"
+        ],
+        "rows": [
+          [
+            "オーストラリア",
+            "769"
+          ],
+          [
+            "日本",
+            "38"
+          ]
+        ]
+      },
+      "read": [
+        "表の「オーストラリア」の行を見る。",
+        "769万km²と書かれている。"
+      ],
+      "choices": [
+        [
+          "約769万km²",
+          "日本の約20倍の広さ。"
+        ],
+        [
+          "約38万km²",
+          "資料では、日本の面積。"
+        ],
+        [
+          "約999万km²",
+          "カナダの面積で、表にはない。"
+        ],
+        [
+          "約76万km²",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "オーストラリアは、1つの大陸がそのまま1つの国になっている。",
+      "added": true,
+      "set": "geo-09-m12"
+    },
+    {
+      "level": "exam",
+      "text": "日本とオーストラリアの結びつきの例の表で、観光の例として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本とオーストラリアの結びつきの例",
+        "columns": [
+          "例",
+          "内容"
+        ],
+        "rows": [
+          [
+            "観光",
+            "日本の夏休みに、オーストラリアのスキー場へ行く"
+          ],
+          [
+            "農産物",
+            "日本で生産の少ない時期に、オーストラリアから野菜を輸入する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「観光」の行を見る。",
+        "日本の夏休みに、オーストラリアのスキー場へ行くと書かれている。"
+      ],
+      "choices": [
+        [
+          "日本の夏休みに、オーストラリアのスキー場へ行く",
+          "南半球では、日本の夏が冬になる。"
+        ],
+        [
+          "日本で生産の少ない時期に野菜を輸入する",
+          "資料では、農産物の例。"
+        ],
+        [
+          "冬にオーストラリアのスキー場へ行く",
+          "日本の冬は、オーストラリアでは夏。"
+        ],
+        [
+          "夏に日本のスキー場へ行く",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "季節が逆であることを生かした結びつきが見られる。",
+      "added": true,
+      "set": "geo-09-m13"
+    },
+    {
+      "level": "exam",
+      "text": "オーストラリアの人口の分布の地図で、「少」が書かれているのはどこか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "オーストラリアの人口の分布",
+        "view": {
+          "lon": [
+            110,
+            180
+          ],
+          "lat": [
+            -48,
+            -5
+          ]
+        },
+        "labels": [
+          {
+            "lon": 150,
+            "lat": -32,
+            "text": "多"
+          },
+          {
+            "lon": 116,
+            "lat": -32,
+            "text": "多"
+          },
+          {
+            "lon": 133,
+            "lat": -25,
+            "text": "少"
+          }
+        ]
+      },
+      "read": [
+        "地図の「少」の文字の位置を見る。",
+        "「少」は大陸の中央部にある。"
+      ],
+      "choices": [
+        [
+          "大陸の中央部",
+          "乾燥した砂漠や草原が広がる。"
+        ],
+        [
+          "南東部の沿岸",
+          "資料では、「多」の地域。"
+        ],
+        [
+          "南西部の沿岸",
+          "資料では、「多」の地域。"
+        ],
+        [
+          "北東部の海",
+          "資料では、さんご礁の海。"
+        ]
+      ],
+      "explanation": "オーストラリアの内陸の大部分は、乾燥帯である。",
+      "added": true,
+      "set": "geo-09-m14"
+    },
+    {
+      "level": "exam",
+      "text": "ツバルの国土の表で、最も高い所の高さとして示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ツバルの国土",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "島",
+            "9つのさんご礁の島"
+          ],
+          [
+            "最も高い所",
+            "海面から約4.6m"
+          ],
+          [
+            "面積",
+            "約26km²"
+          ]
+        ]
+      },
+      "read": [
+        "表の「最も高い所」の行を見る。",
+        "海面から約4.6mと書かれている。"
+      ],
+      "choices": [
+        [
+          "約4.6m",
+          "海面の上昇の影響を受けやすい。"
+        ],
+        [
+          "約26m",
+          "表の面積の数字（26km²）とまちがえている。"
+        ],
+        [
+          "約9m",
+          "島の数（9つ）とまちがえている。"
+        ],
+        [
+          "約460m",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "ツバルのように土地の低い島国は、地球温暖化の影響を強く受ける。",
+      "added": true,
+      "set": "geo-09-m15"
+    },
+    {
+      "level": "exam",
+      "text": "オーストラリアの鉄鉱石の表で、日本の鉄鉱石の輸入にしめる割合として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "オーストラリアの鉄鉱石",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "産地",
+            "北西部の鉱山（露天掘り）"
+          ],
+          [
+            "運び方",
+            "鉄道で港まで運び、大型の船で日本へ"
+          ],
+          [
+            "日本の輸入にしめる割合",
+            "約6割"
+          ]
+        ]
+      },
+      "read": [
+        "表の「日本の輸入にしめる割合」の行を見る。",
+        "約6割と書かれている。"
+      ],
+      "choices": [
+        [
+          "約6割",
+          "日本の鉄鉱石の輸入先で最も多い。"
+        ],
+        [
+          "約1割",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約3割",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約9割",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "オーストラリアの鉄鉱石は、日本の製鉄所で鉄鋼になる。",
+      "added": true,
+      "set": "geo-09-m16"
+    },
+    {
+      "level": "exam",
+      "text": "ある学校の取り組みの表で、言語について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある学校の取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "言語",
+            "英語のほかに、中国語や日本語などの外国語を学ぶ"
+          ],
+          [
+            "行事",
+            "いろいろな国の祭りや料理を紹介する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「言語」の行を見る。",
+        "英語のほかに、中国語や日本語などの外国語を学ぶと書かれている。"
+      ],
+      "choices": [
+        [
+          "英語のほかに、中国語や日本語などを学ぶ",
+          "アジアとの結びつきが強いため。"
+        ],
+        [
+          "英語だけを学ぶ",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "いろいろな国の祭りを紹介する",
+          "表では、行事のこと。"
+        ],
+        [
+          "外国語は学ばない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "オーストラリアは、アジアの国々との結びつきを強めている。",
+      "added": true,
+      "set": "geo-09-m17"
+    },
+    {
+      "level": "exam",
+      "text": "太平洋の島国の取り組みの表で、国際社会への訴えとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "太平洋の島国の取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "護岸",
+            "海岸に石を積み、波を防ぐ"
+          ],
+          [
+            "国際社会への訴え",
+            "温室効果ガスの削減を国際会議で求める"
+          ]
+        ]
+      },
+      "read": [
+        "表の「国際社会への訴え」の行を見る。",
+        "温室効果ガスの削減を国際会議で求めると書かれている。"
+      ],
+      "choices": [
+        [
+          "温室効果ガスの削減を求める",
+          "海面の上昇の原因の地球温暖化を防ぐため。"
+        ],
+        [
+          "海岸に石を積む",
+          "表では、護岸の取り組み。"
+        ],
+        [
+          "島から全員が引っこす",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "海を埋め立てる",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "地球温暖化は、島国だけでは解決できない地球規模の問題である。",
+      "added": true,
+      "set": "geo-09-m18"
+    },
+    {
+      "level": "exam",
+      "text": "季節を利用した観光の表で、日本の12〜2月にオーストラリアで楽しめることとして示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "季節を利用した観光",
+        "columns": [
+          "日本の時期",
+          "オーストラリアの季節",
+          "観光の例"
+        ],
+        "rows": [
+          [
+            "7〜8月（夏）",
+            "冬",
+            "南東部の山でスキー"
+          ],
+          [
+            "12〜2月（冬）",
+            "夏",
+            "海でのマリンスポーツ"
+          ]
+        ]
+      },
+      "read": [
+        "表の「12〜2月（冬）」の行を見る。",
+        "オーストラリアは夏で、海でのマリンスポーツと書かれている。"
+      ],
+      "choices": [
+        [
+          "海でのマリンスポーツ",
+          "オーストラリアは夏の季節。"
+        ],
+        [
+          "南東部の山でスキー",
+          "日本の7〜8月のこと。"
+        ],
+        [
+          "雪まつり",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "紅葉狩り",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "南半球と北半球では、夏と冬の季節が逆になる。",
+      "added": true,
+      "set": "geo-09-m19"
+    },
+    {
+      "level": "exam",
+      "text": "オーストラリアの輸出品の割合のグラフ（資源と肉類）で、肉類の割合はどれか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "輸出",
+            "parts": [
+              [
+                "鉄鉱石",
+                30
+              ],
+              [
+                "石炭",
+                18
+              ],
+              [
+                "液化天然ガス",
+                12
+              ],
+              [
+                "肉類",
+                4
+              ],
+              [
+                "その他",
+                36
+              ]
+            ]
+          }
+        ],
+        "caption": "オーストラリアの輸出品の割合（例の数値、資源と肉類）"
+      },
+      "read": [
+        "グラフの「肉類」の部分を見る。",
+        "4％と書かれている。"
+      ],
+      "choices": [
+        [
+          "4％",
+          "牛肉などが日本へも輸出されている。"
+        ],
+        [
+          "30％",
+          "資料では、鉄鉱石の割合。"
+        ],
+        [
+          "18％",
+          "資料では、石炭の割合。"
+        ],
+        [
+          "12％",
+          "液化天然ガスの割合。"
+        ]
+      ],
+      "explanation": "オーストラリアは、鉱産資源と農畜産物の輸出が多い。",
+      "added": true,
+      "set": "geo-09-m20"
+    },
+    {
+      "level": "exam",
+      "text": "マオリの文化を守る取り組みの表で、地名について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "マオリの文化を守る取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "言語",
+            "マオリ語を公用語にし、学校で教える"
+          ],
+          [
+            "地名",
+            "マオリ語の地名を英語の地名と並べて使う"
+          ]
+        ]
+      },
+      "read": [
+        "表の「地名」の行を見る。",
+        "マオリ語の地名を英語の地名と並べて使うと書かれている。"
+      ],
+      "choices": [
+        [
+          "マオリ語の地名を英語の地名と並べて使う",
+          "先住民の言葉を大切にする。"
+        ],
+        [
+          "マオリ語を公用語にする",
+          "表では、言語のこと。"
+        ],
+        [
+          "英語の地名だけを使う",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "地名をなくす",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "ニュージーランドでは、マオリ語も公用語になっている。",
+      "added": true,
+      "set": "geo-09-m21"
+    },
+    {
+      "level": "exam",
+      "text": "オーストラリアの牧羊の表で、製品について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "オーストラリアの牧羊",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "土地",
+            "1つの牧場が日本の1つの町より広いこともある"
+          ],
+          [
+            "水",
+            "地下水をくみ上げて羊に飲ませる"
+          ],
+          [
+            "製品",
+            "羊毛を多く輸出する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「製品」の行を見る。",
+        "羊毛を多く輸出すると書かれている。"
+      ],
+      "choices": [
+        [
+          "羊毛を多く輸出する",
+          "オーストラリアは世界有数の羊毛の輸出国。"
+        ],
+        [
+          "地下水をくみ上げる",
+          "表では、水のこと。"
+        ],
+        [
+          "牧場が広い",
+          "表では、土地のこと。"
+        ],
+        [
+          "羊毛を輸入する",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "乾燥した広い土地を生かして、大規模な牧羊が行われている。",
+      "added": true,
+      "set": "geo-09-m22"
     }
   ],
   'geo-10': [
@@ -11088,7 +21046,6 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "次の地形図中のAの地図記号が表しているものはどれか。",
       "figure": {
         "type": "topomap",
-        "caption": "ある町の地形図（2万5千分の1）",
         "scale": 25000,
         "contours": [
           {
@@ -12106,6 +22063,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "text": "駅"
           }
         ],
+        "caption": "ある町の地形図（2万5千分の1）",
         "symbols": [
           {
             "x": 60,
@@ -12126,6 +22084,11 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "x": 110,
             "y": 190,
             "s": "rice"
+          },
+          {
+            "x": 210,
+            "y": 182,
+            "s": "disasterMonument"
           }
         ],
         "marks": [
@@ -12133,6 +22096,11 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "x": 60,
             "y": 112,
             "text": "A"
+          },
+          {
+            "x": 210,
+            "y": 166,
+            "text": "C"
           }
         ]
       },
@@ -12158,14 +22126,14 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "二重の丸の記号。"
         ]
       ],
-      "explanation": "地図記号は、建物や土地の使われ方を、形で分かりやすく表している。"
+      "explanation": "地図記号は、建物や土地の使われ方を、形で分かりやすく表している。",
+      "set": "geo-10-m01"
     },
     {
       "level": "exam",
       "text": "次の地形図で、丘の斜面に多く見られる土地利用として、最も適切なものはどれか。",
       "figure": {
         "type": "topomap",
-        "caption": "ある町の地形図（2万5千分の1）",
         "scale": 25000,
         "contours": [
           {
@@ -13183,6 +23151,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "text": "駅"
           }
         ],
+        "caption": "ある町の地形図（2万5千分の1、等高線は10mごと）",
         "symbols": [
           {
             "x": 150,
@@ -13200,13 +23169,23 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "s": "orchard"
           },
           {
-            "x": 40,
-            "y": 185,
+            "x": 30,
+            "y": 186,
             "s": "rice"
           },
           {
-            "x": 120,
-            "y": 188,
+            "x": 110,
+            "y": 190,
+            "s": "rice"
+          },
+          {
+            "x": 190,
+            "y": 182,
+            "s": "rice"
+          },
+          {
+            "x": 270,
+            "y": 182,
             "s": "rice"
           }
         ]
@@ -13233,7 +23212,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "3つの小さな丸の記号で、この地図にはない。"
         ]
       ],
-      "explanation": "田は水を得やすい川の近くの低い土地に、果樹園は水はけのよい斜面に多い。"
+      "explanation": "田は水を得やすい川の近くの低い土地に、果樹園は水はけのよい斜面に多い。",
+      "set": "geo-10-m02"
     },
     {
       "level": "exam",
@@ -13243,7 +23223,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "type": "diagram",
         "name": "mapScale",
         "scales": [
-          25000
+          25000,
+          50000
         ]
       },
       "read": [
@@ -13257,7 +23238,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "4cm×25000＝100000cm。",
         "100000cm＝1000m。"
       ],
-      "explanation": "2万5千分の1の地形図では、4cmが1kmにあたる。"
+      "explanation": "2万5千分の1の地形図では、4cmが1kmにあたる。",
+      "set": "geo-10-m03"
     },
     {
       "level": "exam",
@@ -13267,6 +23249,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "type": "diagram",
         "name": "mapScale",
         "scales": [
+          25000,
           50000
         ]
       },
@@ -13280,7 +23263,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "3cm×50000＝150000cm。",
         "150000cm＝1500m。"
       ],
-      "explanation": "縮尺の分母が大きいほど、広い範囲を表せるが、くわしさは少なくなる。"
+      "explanation": "縮尺の分母が大きいほど、広い範囲を表せるが、くわしさは少なくなる。",
+      "set": "geo-10-m03"
     },
     {
       "level": "exam",
@@ -14340,14 +24324,14 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "AとBは等高線の数がちがう。"
         ]
       ],
-      "explanation": "地形図では、等高線の数字や標高点から、土地の高さを読み取る。"
+      "explanation": "地形図では、等高線の数字や標高点から、土地の高さを読み取る。",
+      "set": "geo-10-m04"
     },
     {
       "level": "exam",
       "text": "次の地形図の丘で、北側（地図の上側）と南側（地図の下側）の斜面をくらべたとき、正しいものはどれか。",
       "figure": {
         "type": "topomap",
-        "caption": "ある町の地形図（2万5千分の1、等高線は10mごと）",
         "scale": 25000,
         "contours": [
           {
@@ -15363,6 +25347,44 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "x": 92,
             "y": 162,
             "text": "駅"
+          }
+        ],
+        "caption": "ある町の地形図（2万5千分の1、等高線は10mごと）",
+        "symbols": [
+          {
+            "x": 150,
+            "y": 95,
+            "s": "orchard"
+          },
+          {
+            "x": 255,
+            "y": 100,
+            "s": "orchard"
+          },
+          {
+            "x": 175,
+            "y": 55,
+            "s": "orchard"
+          },
+          {
+            "x": 30,
+            "y": 186,
+            "s": "rice"
+          },
+          {
+            "x": 110,
+            "y": 190,
+            "s": "rice"
+          },
+          {
+            "x": 190,
+            "y": 182,
+            "s": "rice"
+          },
+          {
+            "x": 270,
+            "y": 182,
+            "s": "rice"
           }
         ]
       },
@@ -15388,14 +25410,14 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "等高線が何本も引かれていて、斜面である。"
         ]
       ],
-      "explanation": "等高線の間かくから、斜面の傾きの急さやゆるやかさが分かる。"
+      "explanation": "等高線の間かくから、斜面の傾きの急さやゆるやかさが分かる。",
+      "set": "geo-10-m02"
     },
     {
       "level": "exam",
       "text": "次の地形図で、駅から見て学校はどの方位にあるか。",
       "figure": {
         "type": "topomap",
-        "caption": "ある町の地形図（2万5千分の1）",
         "scale": 25000,
         "contours": [
           {
@@ -16413,11 +26435,44 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "text": "駅"
           }
         ],
+        "caption": "ある町の地形図（2万5千分の1）",
         "symbols": [
           {
-            "x": 160,
-            "y": 120,
+            "x": 60,
+            "y": 128,
+            "s": "post"
+          },
+          {
+            "x": 140,
+            "y": 128,
             "s": "school"
+          },
+          {
+            "x": 40,
+            "y": 185,
+            "s": "rice"
+          },
+          {
+            "x": 110,
+            "y": 190,
+            "s": "rice"
+          },
+          {
+            "x": 210,
+            "y": 182,
+            "s": "disasterMonument"
+          }
+        ],
+        "marks": [
+          {
+            "x": 60,
+            "y": 112,
+            "text": "A"
+          },
+          {
+            "x": 210,
+            "y": 166,
+            "text": "C"
           }
         ]
       },
@@ -16443,7 +26498,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "駅から見て下と左の間の方位。"
         ]
       ],
-      "explanation": "方位は8方位や16方位で表し、地図の上が北のときは右が東、左が西になる。"
+      "explanation": "方位は8方位や16方位で表し、地図の上が北のときは右が東、左が西になる。",
+      "set": "geo-10-m01"
     },
     {
       "level": "exam",
@@ -16645,14 +26701,14 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "川の位置は変わっていない。"
         ]
       ],
-      "explanation": "新旧の地形図をくらべると、地域の変化を読み取ることができる。"
+      "explanation": "新旧の地形図をくらべると、地域の変化を読み取ることができる。",
+      "set": "geo-10-m05"
     },
     {
       "level": "exam",
       "text": "次の地形図で、田が川の近くの低い土地に多い理由として、最も適切なものはどれか。",
       "figure": {
         "type": "topomap",
-        "caption": "ある町の地形図（2万5千分の1）",
         "scale": 25000,
         "contours": [
           {
@@ -17670,7 +27726,23 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "text": "駅"
           }
         ],
+        "caption": "ある町の地形図（2万5千分の1、等高線は10mごと）",
         "symbols": [
+          {
+            "x": 150,
+            "y": 95,
+            "s": "orchard"
+          },
+          {
+            "x": 255,
+            "y": 100,
+            "s": "orchard"
+          },
+          {
+            "x": 175,
+            "y": 55,
+            "s": "orchard"
+          },
           {
             "x": 30,
             "y": 186,
@@ -17715,7 +27787,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "田の分布の理由ではない。"
         ]
       ],
-      "explanation": "地形図の土地利用は、地形や水の得やすさと結びついている。"
+      "explanation": "地形図の土地利用は、地形や水の得やすさと結びついている。",
+      "set": "geo-10-m02"
     },
     {
       "level": "exam",
@@ -17746,7 +27819,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "5万分の1の地形図の計曲線の間かくである。"
         ]
       ],
-      "explanation": "等高線の間かくは、地形図の縮尺によってちがう。"
+      "explanation": "等高線の間かくは、地形図の縮尺によってちがう。",
+      "set": "geo-10-m06"
     },
     {
       "level": "exam",
@@ -17785,7 +27859,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地図やグラフにまとめ、分かりやすく伝える。"
         ]
       ],
-      "explanation": "調査の結果から、新しい疑問が見つかることもある。"
+      "explanation": "調査の結果から、新しい疑問が見つかることもある。",
+      "set": "geo-10-m07"
     },
     {
       "level": "exam",
@@ -17834,7 +27909,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "野外観察のときに歩く道順を記した地図。"
         ]
       ],
-      "explanation": "聞き取り調査では、事前に約束をして、質問を準備しておく。"
+      "explanation": "聞き取り調査では、事前に約束をして、質問を準備しておく。",
+      "set": "geo-10-m08"
     },
     {
       "level": "exam",
@@ -17865,7 +27941,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "気温と降水量を表す図で、割合には向かない。"
         ]
       ],
-      "explanation": "目的に合ったグラフを選ぶと、伝えたいことが分かりやすくなる。"
+      "explanation": "目的に合ったグラフを選ぶと、伝えたいことが分かりやすくなる。",
+      "set": "geo-10-m09"
     },
     {
       "level": "exam",
@@ -17915,7 +27992,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "沖縄県は色がうすい。"
         ]
       ],
-      "explanation": "数値を色の濃さで表した地図を、階級区分図という。"
+      "explanation": "数値を色の濃さで表した地図を、階級区分図という。",
+      "set": "geo-10-m10"
     },
     {
       "level": "exam",
@@ -18982,7 +29060,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "石碑の形の記号。"
         ]
       ],
-      "explanation": "地図記号の多くは、そのものの形や関係のある物をもとにつくられている。"
+      "explanation": "地図記号の多くは、そのものの形や関係のある物をもとにつくられている。",
+      "set": "geo-10-m11"
     },
     {
       "level": "exam",
@@ -19013,14 +29092,14 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "等高線は同じ高さの地点を結んだ線である。"
         ]
       ],
-      "explanation": "断面図をかくと、土地の起伏が分かりやすくなる。"
+      "explanation": "断面図をかくと、土地の起伏が分かりやすくなる。",
+      "set": "geo-10-m06"
     },
     {
       "level": "exam",
       "text": "次の地形図で、方位の記号が地図の右上にかかれている。この地図で、地図の上はどの方位か。",
       "figure": {
         "type": "topomap",
-        "caption": "ある町の地形図（2万5千分の1）",
         "scale": 25000,
         "contours": [
           {
@@ -20036,6 +30115,44 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "x": 92,
             "y": 162,
             "text": "駅"
+          }
+        ],
+        "caption": "ある町の地形図（2万5千分の1、等高線は10mごと）",
+        "symbols": [
+          {
+            "x": 150,
+            "y": 95,
+            "s": "orchard"
+          },
+          {
+            "x": 255,
+            "y": 100,
+            "s": "orchard"
+          },
+          {
+            "x": 175,
+            "y": 55,
+            "s": "orchard"
+          },
+          {
+            "x": 30,
+            "y": 186,
+            "s": "rice"
+          },
+          {
+            "x": 110,
+            "y": 190,
+            "s": "rice"
+          },
+          {
+            "x": 190,
+            "y": 182,
+            "s": "rice"
+          },
+          {
+            "x": 270,
+            "y": 182,
+            "s": "rice"
           }
         ]
       },
@@ -20061,7 +30178,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "西は地図の左になる。"
         ]
       ],
-      "explanation": "方位の記号がない地図は、ふつう上が北である。"
+      "explanation": "方位の記号がない地図は、ふつう上が北である。",
+      "set": "geo-10-m02"
     },
     {
       "level": "exam",
@@ -20069,7 +30187,6 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "次の地形図の丘の斜面には、果樹園が多く見られる。斜面が果樹の栽培に向いている理由を、「水はけ」という語を使って書きなさい。",
       "figure": {
         "type": "topomap",
-        "caption": "ある町の地形図（2万5千分の1）",
         "scale": 25000,
         "contours": [
           {
@@ -21087,6 +31204,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "text": "駅"
           }
         ],
+        "caption": "ある町の地形図（2万5千分の1、等高線は10mごと）",
         "symbols": [
           {
             "x": 150,
@@ -21104,8 +31222,23 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "s": "orchard"
           },
           {
-            "x": 40,
-            "y": 185,
+            "x": 30,
+            "y": 186,
+            "s": "rice"
+          },
+          {
+            "x": 110,
+            "y": 190,
+            "s": "rice"
+          },
+          {
+            "x": 190,
+            "y": 182,
+            "s": "rice"
+          },
+          {
+            "x": 270,
+            "y": 182,
             "s": "rice"
           }
         ]
@@ -21125,7 +31258,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "果樹の栽培に向くことを書いている。"
         ]
       ],
-      "explanation": "日当たりのよい南向きの斜面も、果樹の栽培に向いている。"
+      "explanation": "日当たりのよい南向きの斜面も、果樹の栽培に向いている。",
+      "set": "geo-10-m02"
     },
     {
       "level": "exam",
@@ -21193,6 +31327,11 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
               {
                 "x": 260,
                 "y": 100,
+                "s": "rice"
+              },
+              {
+                "x": 150,
+                "y": 70,
                 "s": "rice"
               }
             ],
@@ -21276,6 +31415,11 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
                 "s": "elderly"
               },
               {
+                "x": 150,
+                "y": 70,
+                "s": "post"
+              },
+              {
                 "x": 260,
                 "y": 100,
                 "s": "library"
@@ -21288,8 +31432,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
                 "text": "駅"
               },
               {
-                "x": 130,
-                "y": 100,
+                "x": 120,
+                "y": 95,
                 "text": "住宅地"
               }
             ]
@@ -21312,7 +31456,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "住宅地や施設になったことを書いている。"
         ]
       ],
-      "explanation": "駅の近くは通勤や通学に便利なので、住宅地になりやすい。"
+      "explanation": "駅の近くは通勤や通学に便利なので、住宅地になりやすい。",
+      "set": "geo-10-m05"
     },
     {
       "level": "exam",
@@ -21354,7 +31499,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "理由を予想した仮説を書いている。"
         ]
       ],
-      "explanation": "仮説は、調査で確かめられるように、具体的に立てる。"
+      "explanation": "仮説は、調査で確かめられるように、具体的に立てる。",
+      "set": "geo-10-m12"
     },
     {
       "level": "exam",
@@ -21362,7 +31508,6 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "次の地形図で、丘の北側と南側の斜面をくらべたとき、北側の斜面の特色を、「等高線」という語を使って書きなさい。",
       "figure": {
         "type": "topomap",
-        "caption": "丘の北側と南側の等高線",
         "scale": 25000,
         "contours": [
           {
@@ -22379,6 +32524,44 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "y": 162,
             "text": "駅"
           }
+        ],
+        "caption": "ある町の地形図（2万5千分の1、等高線は10mごと）",
+        "symbols": [
+          {
+            "x": 150,
+            "y": 95,
+            "s": "orchard"
+          },
+          {
+            "x": 255,
+            "y": 100,
+            "s": "orchard"
+          },
+          {
+            "x": 175,
+            "y": 55,
+            "s": "orchard"
+          },
+          {
+            "x": 30,
+            "y": 186,
+            "s": "rice"
+          },
+          {
+            "x": 110,
+            "y": 190,
+            "s": "rice"
+          },
+          {
+            "x": 190,
+            "y": 182,
+            "s": "rice"
+          },
+          {
+            "x": 270,
+            "y": 182,
+            "s": "rice"
+          }
         ]
       },
       "read": [
@@ -22396,7 +32579,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "傾きが急であることを書いている。"
         ]
       ],
-      "explanation": "急な斜面は、土砂災害が起きやすいこともある。"
+      "explanation": "急な斜面は、土砂災害が起きやすいこともある。",
+      "set": "geo-10-m02"
     },
     {
       "level": "exam",
@@ -22406,7 +32590,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "type": "diagram",
         "name": "mapScale",
         "scales": [
-          25000
+          25000,
+          50000
         ]
       },
       "read": [
@@ -22424,12 +32609,3489 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "1500m（1.5km）と求めている。"
         ]
       ],
-      "explanation": "単位をcmからmに直すときは、100でわる。"
+      "explanation": "単位をcmからmに直すときは、100でわる。",
+      "set": "geo-10-m03"
     },
     {
       "level": "exam",
       "kind": "written",
       "text": "次の地形図中のCの地図記号は、自然災害伝承碑である。この記号がつくられた目的を書きなさい。",
+      "figure": {
+        "type": "topomap",
+        "scale": 25000,
+        "contours": [
+          {
+            "h": 40,
+            "points": [
+              [
+                300,
+                80
+              ],
+              [
+                297.6,
+                93.8
+              ],
+              [
+                290.6,
+                106.9
+              ],
+              [
+                279.3,
+                118.7
+              ],
+              [
+                264.2,
+                128.5
+              ],
+              [
+                246.2,
+                135.9
+              ],
+              [
+                226.1,
+                140.4
+              ],
+              [
+                205,
+                142
+              ],
+              [
+                183.9,
+                140.4
+              ],
+              [
+                163.8,
+                135.9
+              ],
+              [
+                145.8,
+                128.5
+              ],
+              [
+                130.7,
+                118.7
+              ],
+              [
+                119.4,
+                106.9
+              ],
+              [
+                112.4,
+                93.8
+              ],
+              [
+                110,
+                80
+              ],
+              [
+                112.4,
+                72.4
+              ],
+              [
+                119.4,
+                65.2
+              ],
+              [
+                130.7,
+                58.7
+              ],
+              [
+                145.8,
+                53.3
+              ],
+              [
+                163.8,
+                49.3
+              ],
+              [
+                183.9,
+                46.8
+              ],
+              [
+                205,
+                45.9
+              ],
+              [
+                226.1,
+                46.8
+              ],
+              [
+                246.2,
+                49.3
+              ],
+              [
+                264.2,
+                53.3
+              ],
+              [
+                279.3,
+                58.7
+              ],
+              [
+                290.6,
+                65.2
+              ],
+              [
+                297.6,
+                72.4
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 50,
+            "points": [
+              [
+                288.1,
+                80
+              ],
+              [
+                286,
+                92.1
+              ],
+              [
+                279.9,
+                103.5
+              ],
+              [
+                270,
+                113.8
+              ],
+              [
+                256.8,
+                122.4
+              ],
+              [
+                241.1,
+                128.9
+              ],
+              [
+                223.5,
+                132.9
+              ],
+              [
+                205,
+                134.3
+              ],
+              [
+                186.5,
+                132.9
+              ],
+              [
+                168.9,
+                128.9
+              ],
+              [
+                153.2,
+                122.4
+              ],
+              [
+                140,
+                113.8
+              ],
+              [
+                130.1,
+                103.5
+              ],
+              [
+                124,
+                92.1
+              ],
+              [
+                121.9,
+                80
+              ],
+              [
+                124,
+                73.3
+              ],
+              [
+                130.1,
+                67.1
+              ],
+              [
+                140,
+                61.4
+              ],
+              [
+                153.2,
+                56.7
+              ],
+              [
+                168.9,
+                53.1
+              ],
+              [
+                186.5,
+                50.9
+              ],
+              [
+                205,
+                50.2
+              ],
+              [
+                223.5,
+                50.9
+              ],
+              [
+                241.1,
+                53.1
+              ],
+              [
+                256.8,
+                56.7
+              ],
+              [
+                270,
+                61.4
+              ],
+              [
+                279.9,
+                67.1
+              ],
+              [
+                286,
+                73.3
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 60,
+            "points": [
+              [
+                276.3,
+                80
+              ],
+              [
+                274.5,
+                90.3
+              ],
+              [
+                269.2,
+                100.2
+              ],
+              [
+                260.7,
+                109
+              ],
+              [
+                249.4,
+                116.4
+              ],
+              [
+                235.9,
+                121.9
+              ],
+              [
+                220.9,
+                125.3
+              ],
+              [
+                205,
+                126.5
+              ],
+              [
+                189.1,
+                125.3
+              ],
+              [
+                174.1,
+                121.9
+              ],
+              [
+                160.6,
+                116.4
+              ],
+              [
+                149.3,
+                109
+              ],
+              [
+                140.8,
+                100.2
+              ],
+              [
+                135.5,
+                90.3
+              ],
+              [
+                133.8,
+                80
+              ],
+              [
+                135.5,
+                74.3
+              ],
+              [
+                140.8,
+                68.9
+              ],
+              [
+                149.3,
+                64.1
+              ],
+              [
+                160.6,
+                60
+              ],
+              [
+                174.1,
+                57
+              ],
+              [
+                189.1,
+                55.1
+              ],
+              [
+                205,
+                54.4
+              ],
+              [
+                220.9,
+                55.1
+              ],
+              [
+                235.9,
+                57
+              ],
+              [
+                249.4,
+                60
+              ],
+              [
+                260.7,
+                64.1
+              ],
+              [
+                269.2,
+                68.9
+              ],
+              [
+                274.5,
+                74.3
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 70,
+            "points": [
+              [
+                264.4,
+                80
+              ],
+              [
+                262.9,
+                88.6
+              ],
+              [
+                258.5,
+                96.8
+              ],
+              [
+                251.4,
+                104.2
+              ],
+              [
+                242,
+                110.3
+              ],
+              [
+                230.8,
+                114.9
+              ],
+              [
+                218.2,
+                117.8
+              ],
+              [
+                205,
+                118.8
+              ],
+              [
+                191.8,
+                117.8
+              ],
+              [
+                179.2,
+                114.9
+              ],
+              [
+                168,
+                110.3
+              ],
+              [
+                158.6,
+                104.2
+              ],
+              [
+                151.5,
+                96.8
+              ],
+              [
+                147.1,
+                88.6
+              ],
+              [
+                145.6,
+                80
+              ],
+              [
+                147.1,
+                75.3
+              ],
+              [
+                151.5,
+                70.8
+              ],
+              [
+                158.6,
+                66.7
+              ],
+              [
+                168,
+                63.3
+              ],
+              [
+                179.2,
+                60.8
+              ],
+              [
+                191.8,
+                59.2
+              ],
+              [
+                205,
+                58.7
+              ],
+              [
+                218.2,
+                59.2
+              ],
+              [
+                230.8,
+                60.8
+              ],
+              [
+                242,
+                63.3
+              ],
+              [
+                251.4,
+                66.7
+              ],
+              [
+                258.5,
+                70.8
+              ],
+              [
+                262.9,
+                75.3
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 80,
+            "points": [
+              [
+                252.5,
+                80
+              ],
+              [
+                251.3,
+                86.9
+              ],
+              [
+                247.8,
+                93.5
+              ],
+              [
+                242.1,
+                99.3
+              ],
+              [
+                234.6,
+                104.2
+              ],
+              [
+                225.6,
+                107.9
+              ],
+              [
+                215.6,
+                110.2
+              ],
+              [
+                205,
+                111
+              ],
+              [
+                194.4,
+                110.2
+              ],
+              [
+                184.4,
+                107.9
+              ],
+              [
+                175.4,
+                104.2
+              ],
+              [
+                167.9,
+                99.3
+              ],
+              [
+                162.2,
+                93.5
+              ],
+              [
+                158.7,
+                86.9
+              ],
+              [
+                157.5,
+                80
+              ],
+              [
+                158.7,
+                76.2
+              ],
+              [
+                162.2,
+                72.6
+              ],
+              [
+                167.9,
+                69.4
+              ],
+              [
+                175.4,
+                66.7
+              ],
+              [
+                184.4,
+                64.7
+              ],
+              [
+                194.4,
+                63.4
+              ],
+              [
+                205,
+                63
+              ],
+              [
+                215.6,
+                63.4
+              ],
+              [
+                225.6,
+                64.7
+              ],
+              [
+                234.6,
+                66.7
+              ],
+              [
+                242.1,
+                69.4
+              ],
+              [
+                247.8,
+                72.6
+              ],
+              [
+                251.3,
+                76.2
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 90,
+            "points": [
+              [
+                240.6,
+                80
+              ],
+              [
+                239.7,
+                85.2
+              ],
+              [
+                237.1,
+                90.1
+              ],
+              [
+                232.9,
+                94.5
+              ],
+              [
+                227.2,
+                98.2
+              ],
+              [
+                220.5,
+                100.9
+              ],
+              [
+                212.9,
+                102.7
+              ],
+              [
+                205,
+                103.3
+              ],
+              [
+                197.1,
+                102.7
+              ],
+              [
+                189.5,
+                100.9
+              ],
+              [
+                182.8,
+                98.2
+              ],
+              [
+                177.1,
+                94.5
+              ],
+              [
+                172.9,
+                90.1
+              ],
+              [
+                170.3,
+                85.2
+              ],
+              [
+                169.4,
+                80
+              ],
+              [
+                170.3,
+                77.1
+              ],
+              [
+                172.9,
+                74.4
+              ],
+              [
+                177.1,
+                72
+              ],
+              [
+                182.8,
+                70
+              ],
+              [
+                189.5,
+                68.5
+              ],
+              [
+                197.1,
+                67.5
+              ],
+              [
+                205,
+                67.2
+              ],
+              [
+                212.9,
+                67.5
+              ],
+              [
+                220.5,
+                68.5
+              ],
+              [
+                227.2,
+                70
+              ],
+              [
+                232.9,
+                72
+              ],
+              [
+                237.1,
+                74.4
+              ],
+              [
+                239.7,
+                77.1
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 100,
+            "points": [
+              [
+                228.8,
+                80
+              ],
+              [
+                228.2,
+                83.4
+              ],
+              [
+                226.4,
+                86.7
+              ],
+              [
+                223.6,
+                89.7
+              ],
+              [
+                219.8,
+                92.1
+              ],
+              [
+                215.3,
+                94
+              ],
+              [
+                210.3,
+                95.1
+              ],
+              [
+                205,
+                95.5
+              ],
+              [
+                199.7,
+                95.1
+              ],
+              [
+                194.7,
+                94
+              ],
+              [
+                190.2,
+                92.1
+              ],
+              [
+                186.4,
+                89.7
+              ],
+              [
+                183.6,
+                86.7
+              ],
+              [
+                181.8,
+                83.4
+              ],
+              [
+                181.3,
+                80
+              ],
+              [
+                181.8,
+                78.1
+              ],
+              [
+                183.6,
+                76.3
+              ],
+              [
+                186.4,
+                74.7
+              ],
+              [
+                190.2,
+                73.3
+              ],
+              [
+                194.7,
+                72.3
+              ],
+              [
+                199.7,
+                71.7
+              ],
+              [
+                205,
+                71.5
+              ],
+              [
+                210.3,
+                71.7
+              ],
+              [
+                215.3,
+                72.3
+              ],
+              [
+                219.8,
+                73.3
+              ],
+              [
+                223.6,
+                74.7
+              ],
+              [
+                226.4,
+                76.3
+              ],
+              [
+                228.2,
+                78.1
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 110,
+            "points": [
+              [
+                216.9,
+                80
+              ],
+              [
+                216.6,
+                81.7
+              ],
+              [
+                215.7,
+                83.4
+              ],
+              [
+                214.3,
+                84.8
+              ],
+              [
+                212.4,
+                86.1
+              ],
+              [
+                210.2,
+                87
+              ],
+              [
+                207.6,
+                87.6
+              ],
+              [
+                205,
+                87.8
+              ],
+              [
+                202.4,
+                87.6
+              ],
+              [
+                199.8,
+                87
+              ],
+              [
+                197.6,
+                86.1
+              ],
+              [
+                195.7,
+                84.8
+              ],
+              [
+                194.3,
+                83.4
+              ],
+              [
+                193.4,
+                81.7
+              ],
+              [
+                193.1,
+                80
+              ],
+              [
+                193.4,
+                79.1
+              ],
+              [
+                194.3,
+                78.1
+              ],
+              [
+                195.7,
+                77.4
+              ],
+              [
+                197.6,
+                76.6
+              ],
+              [
+                199.8,
+                76.2
+              ],
+              [
+                202.4,
+                75.8
+              ],
+              [
+                205,
+                75.8
+              ],
+              [
+                207.6,
+                75.8
+              ],
+              [
+                210.2,
+                76.2
+              ],
+              [
+                212.4,
+                76.6
+              ],
+              [
+                214.3,
+                77.4
+              ],
+              [
+                215.7,
+                78.1
+              ],
+              [
+                216.6,
+                79.1
+              ]
+            ],
+            "closed": true
+          }
+        ],
+        "rivers": [
+          [
+            [
+              0,
+              196
+            ],
+            [
+              70,
+              184
+            ],
+            [
+              150,
+              200
+            ],
+            [
+              230,
+              186
+            ],
+            [
+              300,
+              194
+            ]
+          ]
+        ],
+        "roads": [
+          [
+            [
+              0,
+              150
+            ],
+            [
+              110,
+              142
+            ],
+            [
+              190,
+              150
+            ],
+            [
+              300,
+              138
+            ]
+          ]
+        ],
+        "rails": [
+          [
+            [
+              0,
+              172
+            ],
+            [
+              300,
+              166
+            ]
+          ]
+        ],
+        "spots": [
+          {
+            "x": 205,
+            "y": 80,
+            "h": 116
+          }
+        ],
+        "labels": [
+          {
+            "x": 92,
+            "y": 162,
+            "text": "駅"
+          }
+        ],
+        "caption": "ある町の地形図（2万5千分の1）",
+        "symbols": [
+          {
+            "x": 60,
+            "y": 128,
+            "s": "post"
+          },
+          {
+            "x": 140,
+            "y": 128,
+            "s": "school"
+          },
+          {
+            "x": 40,
+            "y": 185,
+            "s": "rice"
+          },
+          {
+            "x": 110,
+            "y": 190,
+            "s": "rice"
+          },
+          {
+            "x": 210,
+            "y": 182,
+            "s": "disasterMonument"
+          }
+        ],
+        "marks": [
+          {
+            "x": 60,
+            "y": 112,
+            "text": "A"
+          },
+          {
+            "x": 210,
+            "y": 166,
+            "text": "C"
+          }
+        ]
+      },
+      "read": [
+        "Cの記号は、記念碑の記号の中に、縦の線を加えた形である。",
+        "この記号は、過去の洪水や津波などの災害を伝える石碑を表す。"
+      ],
+      "model": "過去に起きた自然災害の様子や教訓を伝え、地域の人々が防災に役立てられるようにするため。",
+      "rubric": [
+        [
+          "目的",
+          "過去の災害を伝え、防災に役立てることを書いている。"
+        ]
+      ],
+      "explanation": "自然災害伝承碑の地図記号は、2019年につくられた。",
+      "set": "geo-10-m01"
+    },
+    {
+      "level": "exam",
+      "kind": "written",
+      "text": "次の表は、地域の調査の結果をグラフにまとめるときの例である。ある町の農業で、作物ごとの生産額の割合を表すには、どのグラフがよいか、理由とともに書きなさい。",
+      "figure": {
+        "type": "table",
+        "caption": "ある町の作物ごとの生産額",
+        "columns": [
+          "作物",
+          "生産額（百万円）"
+        ],
+        "rows": [
+          [
+            "米",
+            "320"
+          ],
+          [
+            "野菜",
+            "180"
+          ],
+          [
+            "果物",
+            "60"
+          ],
+          [
+            "その他",
+            "40"
+          ]
+        ]
+      },
+      "read": [
+        "表は、作物ごとの生産額を表している。",
+        "割合を表すには、全体を100とするグラフが向いている。"
+      ],
+      "model": "帯グラフ（または円グラフ）がよい。全体を100としたときの、それぞれの作物の割合が分かりやすいから。",
+      "rubric": [
+        [
+          "グラフ",
+          "帯グラフか円グラフを選んでいる。"
+        ],
+        [
+          "理由",
+          "割合が分かりやすいことを書いている。"
+        ]
+      ],
+      "explanation": "時間による変化を表すときは、折れ線グラフを使う。",
+      "set": "geo-10-m13"
+    },
+    {
+      "level": "exam",
+      "kind": "written",
+      "text": "次の表は、聞き取り調査を行うときの注意をまとめたものである。表のXにあてはまる注意を書きなさい。",
+      "figure": {
+        "type": "table",
+        "caption": "聞き取り調査の注意",
+        "columns": [
+          "時期",
+          "注意"
+        ],
+        "rows": [
+          [
+            "調査の前",
+            "X"
+          ],
+          [
+            "調査の時",
+            "ていねいな言葉で話し、メモをとる"
+          ],
+          [
+            "調査の後",
+            "お礼の手紙を書く"
+          ]
+        ]
+      },
+      "read": [
+        "表の調査の前の行には、事前に準備しておくことが入る。",
+        "相手の都合を確かめ、聞きたいことを整理しておく必要がある。"
+      ],
+      "model": "相手に連絡して約束をとり、聞きたいことを質問としてまとめておく。",
+      "rubric": [
+        [
+          "準備",
+          "事前の連絡や約束を書いている。"
+        ],
+        [
+          "質問",
+          "質問を準備することにふれている。"
+        ]
+      ],
+      "explanation": "聞き取り調査は、資料だけでは分からない地域の様子を知る手がかりになる。",
+      "set": "geo-10-m14"
+    },
+    {
+      "level": "exam",
+      "kind": "written",
+      "text": "次の地形図で、川の近くには田が、丘の斜面には果樹園が見られる。このように土地利用がちがう理由を、地形にふれて書きなさい。",
+      "figure": {
+        "type": "topomap",
+        "scale": 25000,
+        "contours": [
+          {
+            "h": 40,
+            "points": [
+              [
+                300,
+                80
+              ],
+              [
+                297.6,
+                93.8
+              ],
+              [
+                290.6,
+                106.9
+              ],
+              [
+                279.3,
+                118.7
+              ],
+              [
+                264.2,
+                128.5
+              ],
+              [
+                246.2,
+                135.9
+              ],
+              [
+                226.1,
+                140.4
+              ],
+              [
+                205,
+                142
+              ],
+              [
+                183.9,
+                140.4
+              ],
+              [
+                163.8,
+                135.9
+              ],
+              [
+                145.8,
+                128.5
+              ],
+              [
+                130.7,
+                118.7
+              ],
+              [
+                119.4,
+                106.9
+              ],
+              [
+                112.4,
+                93.8
+              ],
+              [
+                110,
+                80
+              ],
+              [
+                112.4,
+                72.4
+              ],
+              [
+                119.4,
+                65.2
+              ],
+              [
+                130.7,
+                58.7
+              ],
+              [
+                145.8,
+                53.3
+              ],
+              [
+                163.8,
+                49.3
+              ],
+              [
+                183.9,
+                46.8
+              ],
+              [
+                205,
+                45.9
+              ],
+              [
+                226.1,
+                46.8
+              ],
+              [
+                246.2,
+                49.3
+              ],
+              [
+                264.2,
+                53.3
+              ],
+              [
+                279.3,
+                58.7
+              ],
+              [
+                290.6,
+                65.2
+              ],
+              [
+                297.6,
+                72.4
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 50,
+            "points": [
+              [
+                288.1,
+                80
+              ],
+              [
+                286,
+                92.1
+              ],
+              [
+                279.9,
+                103.5
+              ],
+              [
+                270,
+                113.8
+              ],
+              [
+                256.8,
+                122.4
+              ],
+              [
+                241.1,
+                128.9
+              ],
+              [
+                223.5,
+                132.9
+              ],
+              [
+                205,
+                134.3
+              ],
+              [
+                186.5,
+                132.9
+              ],
+              [
+                168.9,
+                128.9
+              ],
+              [
+                153.2,
+                122.4
+              ],
+              [
+                140,
+                113.8
+              ],
+              [
+                130.1,
+                103.5
+              ],
+              [
+                124,
+                92.1
+              ],
+              [
+                121.9,
+                80
+              ],
+              [
+                124,
+                73.3
+              ],
+              [
+                130.1,
+                67.1
+              ],
+              [
+                140,
+                61.4
+              ],
+              [
+                153.2,
+                56.7
+              ],
+              [
+                168.9,
+                53.1
+              ],
+              [
+                186.5,
+                50.9
+              ],
+              [
+                205,
+                50.2
+              ],
+              [
+                223.5,
+                50.9
+              ],
+              [
+                241.1,
+                53.1
+              ],
+              [
+                256.8,
+                56.7
+              ],
+              [
+                270,
+                61.4
+              ],
+              [
+                279.9,
+                67.1
+              ],
+              [
+                286,
+                73.3
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 60,
+            "points": [
+              [
+                276.3,
+                80
+              ],
+              [
+                274.5,
+                90.3
+              ],
+              [
+                269.2,
+                100.2
+              ],
+              [
+                260.7,
+                109
+              ],
+              [
+                249.4,
+                116.4
+              ],
+              [
+                235.9,
+                121.9
+              ],
+              [
+                220.9,
+                125.3
+              ],
+              [
+                205,
+                126.5
+              ],
+              [
+                189.1,
+                125.3
+              ],
+              [
+                174.1,
+                121.9
+              ],
+              [
+                160.6,
+                116.4
+              ],
+              [
+                149.3,
+                109
+              ],
+              [
+                140.8,
+                100.2
+              ],
+              [
+                135.5,
+                90.3
+              ],
+              [
+                133.8,
+                80
+              ],
+              [
+                135.5,
+                74.3
+              ],
+              [
+                140.8,
+                68.9
+              ],
+              [
+                149.3,
+                64.1
+              ],
+              [
+                160.6,
+                60
+              ],
+              [
+                174.1,
+                57
+              ],
+              [
+                189.1,
+                55.1
+              ],
+              [
+                205,
+                54.4
+              ],
+              [
+                220.9,
+                55.1
+              ],
+              [
+                235.9,
+                57
+              ],
+              [
+                249.4,
+                60
+              ],
+              [
+                260.7,
+                64.1
+              ],
+              [
+                269.2,
+                68.9
+              ],
+              [
+                274.5,
+                74.3
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 70,
+            "points": [
+              [
+                264.4,
+                80
+              ],
+              [
+                262.9,
+                88.6
+              ],
+              [
+                258.5,
+                96.8
+              ],
+              [
+                251.4,
+                104.2
+              ],
+              [
+                242,
+                110.3
+              ],
+              [
+                230.8,
+                114.9
+              ],
+              [
+                218.2,
+                117.8
+              ],
+              [
+                205,
+                118.8
+              ],
+              [
+                191.8,
+                117.8
+              ],
+              [
+                179.2,
+                114.9
+              ],
+              [
+                168,
+                110.3
+              ],
+              [
+                158.6,
+                104.2
+              ],
+              [
+                151.5,
+                96.8
+              ],
+              [
+                147.1,
+                88.6
+              ],
+              [
+                145.6,
+                80
+              ],
+              [
+                147.1,
+                75.3
+              ],
+              [
+                151.5,
+                70.8
+              ],
+              [
+                158.6,
+                66.7
+              ],
+              [
+                168,
+                63.3
+              ],
+              [
+                179.2,
+                60.8
+              ],
+              [
+                191.8,
+                59.2
+              ],
+              [
+                205,
+                58.7
+              ],
+              [
+                218.2,
+                59.2
+              ],
+              [
+                230.8,
+                60.8
+              ],
+              [
+                242,
+                63.3
+              ],
+              [
+                251.4,
+                66.7
+              ],
+              [
+                258.5,
+                70.8
+              ],
+              [
+                262.9,
+                75.3
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 80,
+            "points": [
+              [
+                252.5,
+                80
+              ],
+              [
+                251.3,
+                86.9
+              ],
+              [
+                247.8,
+                93.5
+              ],
+              [
+                242.1,
+                99.3
+              ],
+              [
+                234.6,
+                104.2
+              ],
+              [
+                225.6,
+                107.9
+              ],
+              [
+                215.6,
+                110.2
+              ],
+              [
+                205,
+                111
+              ],
+              [
+                194.4,
+                110.2
+              ],
+              [
+                184.4,
+                107.9
+              ],
+              [
+                175.4,
+                104.2
+              ],
+              [
+                167.9,
+                99.3
+              ],
+              [
+                162.2,
+                93.5
+              ],
+              [
+                158.7,
+                86.9
+              ],
+              [
+                157.5,
+                80
+              ],
+              [
+                158.7,
+                76.2
+              ],
+              [
+                162.2,
+                72.6
+              ],
+              [
+                167.9,
+                69.4
+              ],
+              [
+                175.4,
+                66.7
+              ],
+              [
+                184.4,
+                64.7
+              ],
+              [
+                194.4,
+                63.4
+              ],
+              [
+                205,
+                63
+              ],
+              [
+                215.6,
+                63.4
+              ],
+              [
+                225.6,
+                64.7
+              ],
+              [
+                234.6,
+                66.7
+              ],
+              [
+                242.1,
+                69.4
+              ],
+              [
+                247.8,
+                72.6
+              ],
+              [
+                251.3,
+                76.2
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 90,
+            "points": [
+              [
+                240.6,
+                80
+              ],
+              [
+                239.7,
+                85.2
+              ],
+              [
+                237.1,
+                90.1
+              ],
+              [
+                232.9,
+                94.5
+              ],
+              [
+                227.2,
+                98.2
+              ],
+              [
+                220.5,
+                100.9
+              ],
+              [
+                212.9,
+                102.7
+              ],
+              [
+                205,
+                103.3
+              ],
+              [
+                197.1,
+                102.7
+              ],
+              [
+                189.5,
+                100.9
+              ],
+              [
+                182.8,
+                98.2
+              ],
+              [
+                177.1,
+                94.5
+              ],
+              [
+                172.9,
+                90.1
+              ],
+              [
+                170.3,
+                85.2
+              ],
+              [
+                169.4,
+                80
+              ],
+              [
+                170.3,
+                77.1
+              ],
+              [
+                172.9,
+                74.4
+              ],
+              [
+                177.1,
+                72
+              ],
+              [
+                182.8,
+                70
+              ],
+              [
+                189.5,
+                68.5
+              ],
+              [
+                197.1,
+                67.5
+              ],
+              [
+                205,
+                67.2
+              ],
+              [
+                212.9,
+                67.5
+              ],
+              [
+                220.5,
+                68.5
+              ],
+              [
+                227.2,
+                70
+              ],
+              [
+                232.9,
+                72
+              ],
+              [
+                237.1,
+                74.4
+              ],
+              [
+                239.7,
+                77.1
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 100,
+            "points": [
+              [
+                228.8,
+                80
+              ],
+              [
+                228.2,
+                83.4
+              ],
+              [
+                226.4,
+                86.7
+              ],
+              [
+                223.6,
+                89.7
+              ],
+              [
+                219.8,
+                92.1
+              ],
+              [
+                215.3,
+                94
+              ],
+              [
+                210.3,
+                95.1
+              ],
+              [
+                205,
+                95.5
+              ],
+              [
+                199.7,
+                95.1
+              ],
+              [
+                194.7,
+                94
+              ],
+              [
+                190.2,
+                92.1
+              ],
+              [
+                186.4,
+                89.7
+              ],
+              [
+                183.6,
+                86.7
+              ],
+              [
+                181.8,
+                83.4
+              ],
+              [
+                181.3,
+                80
+              ],
+              [
+                181.8,
+                78.1
+              ],
+              [
+                183.6,
+                76.3
+              ],
+              [
+                186.4,
+                74.7
+              ],
+              [
+                190.2,
+                73.3
+              ],
+              [
+                194.7,
+                72.3
+              ],
+              [
+                199.7,
+                71.7
+              ],
+              [
+                205,
+                71.5
+              ],
+              [
+                210.3,
+                71.7
+              ],
+              [
+                215.3,
+                72.3
+              ],
+              [
+                219.8,
+                73.3
+              ],
+              [
+                223.6,
+                74.7
+              ],
+              [
+                226.4,
+                76.3
+              ],
+              [
+                228.2,
+                78.1
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 110,
+            "points": [
+              [
+                216.9,
+                80
+              ],
+              [
+                216.6,
+                81.7
+              ],
+              [
+                215.7,
+                83.4
+              ],
+              [
+                214.3,
+                84.8
+              ],
+              [
+                212.4,
+                86.1
+              ],
+              [
+                210.2,
+                87
+              ],
+              [
+                207.6,
+                87.6
+              ],
+              [
+                205,
+                87.8
+              ],
+              [
+                202.4,
+                87.6
+              ],
+              [
+                199.8,
+                87
+              ],
+              [
+                197.6,
+                86.1
+              ],
+              [
+                195.7,
+                84.8
+              ],
+              [
+                194.3,
+                83.4
+              ],
+              [
+                193.4,
+                81.7
+              ],
+              [
+                193.1,
+                80
+              ],
+              [
+                193.4,
+                79.1
+              ],
+              [
+                194.3,
+                78.1
+              ],
+              [
+                195.7,
+                77.4
+              ],
+              [
+                197.6,
+                76.6
+              ],
+              [
+                199.8,
+                76.2
+              ],
+              [
+                202.4,
+                75.8
+              ],
+              [
+                205,
+                75.8
+              ],
+              [
+                207.6,
+                75.8
+              ],
+              [
+                210.2,
+                76.2
+              ],
+              [
+                212.4,
+                76.6
+              ],
+              [
+                214.3,
+                77.4
+              ],
+              [
+                215.7,
+                78.1
+              ],
+              [
+                216.6,
+                79.1
+              ]
+            ],
+            "closed": true
+          }
+        ],
+        "rivers": [
+          [
+            [
+              0,
+              196
+            ],
+            [
+              70,
+              184
+            ],
+            [
+              150,
+              200
+            ],
+            [
+              230,
+              186
+            ],
+            [
+              300,
+              194
+            ]
+          ]
+        ],
+        "roads": [
+          [
+            [
+              0,
+              150
+            ],
+            [
+              110,
+              142
+            ],
+            [
+              190,
+              150
+            ],
+            [
+              300,
+              138
+            ]
+          ]
+        ],
+        "rails": [
+          [
+            [
+              0,
+              172
+            ],
+            [
+              300,
+              166
+            ]
+          ]
+        ],
+        "spots": [
+          {
+            "x": 205,
+            "y": 80,
+            "h": 116
+          }
+        ],
+        "labels": [
+          {
+            "x": 92,
+            "y": 162,
+            "text": "駅"
+          }
+        ],
+        "caption": "ある町の地形図（2万5千分の1、等高線は10mごと）",
+        "symbols": [
+          {
+            "x": 150,
+            "y": 95,
+            "s": "orchard"
+          },
+          {
+            "x": 255,
+            "y": 100,
+            "s": "orchard"
+          },
+          {
+            "x": 175,
+            "y": 55,
+            "s": "orchard"
+          },
+          {
+            "x": 30,
+            "y": 186,
+            "s": "rice"
+          },
+          {
+            "x": 110,
+            "y": 190,
+            "s": "rice"
+          },
+          {
+            "x": 190,
+            "y": 182,
+            "s": "rice"
+          },
+          {
+            "x": 270,
+            "y": 182,
+            "s": "rice"
+          }
+        ]
+      },
+      "read": [
+        "田の記号は、川の近くの平らで低い土地にある。",
+        "果樹園の記号は、等高線のある丘の斜面にある。"
+      ],
+      "model": "川の近くの低く平らな土地は水を得やすいので田に、丘の斜面は水はけがよいので果樹園に利用されている。",
+      "rubric": [
+        [
+          "田",
+          "低く平らで水を得やすいことを書いている。"
+        ],
+        [
+          "果樹園",
+          "斜面で水はけがよいことを書いている。"
+        ]
+      ],
+      "explanation": "地形図の土地利用は、自然の条件を生かして決められていることが多い。",
+      "set": "geo-10-m02"
+    },
+    {
+      "level": "exam",
+      "kind": "written",
+      "text": "次の地図は、都道府県ごとの65歳以上の人の割合を色の濃さで表したものである。このような地図を使う利点を書きなさい。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "色の濃さで表した地図（階級区分図）",
+        "fills": {
+          "JP-05": "#991b1b",
+          "JP-32": "#991b1b",
+          "JP-39": "#991b1b",
+          "JP-13": "#fecaca",
+          "JP-23": "#fecaca",
+          "JP-47": "#fecaca",
+          "JP-14": "#fecaca"
+        },
+        "legend": [
+          [
+            "高い",
+            "#991b1b"
+          ],
+          [
+            "低い",
+            "#fecaca"
+          ]
+        ]
+      },
+      "read": [
+        "地図は、割合の高い県を濃い色、低い県をうすい色でぬっている。",
+        "色の濃さで、地域ごとの差がひと目で分かる。"
+      ],
+      "model": "数値の大きさを色の濃さで表すので、どの地域で割合が高いか低いかが、ひと目で分かる。",
+      "rubric": [
+        [
+          "利点",
+          "地域による差がひと目で分かることを書いている。"
+        ]
+      ],
+      "explanation": "統計の数値を地図に表すと、地域の特色をとらえやすい。",
+      "set": "geo-10-m10"
+    },
+    {
+      "level": "exam",
+      "text": "地形図中のBの地点の標高として、最も適切なものはどれか。",
+      "figure": {
+        "type": "topomap",
+        "caption": "ある町の地形図（2万5千分の1、等高線は10mごと）",
+        "scale": 25000,
+        "contours": [
+          {
+            "h": 40,
+            "points": [
+              [
+                300,
+                80
+              ],
+              [
+                297.6,
+                93.8
+              ],
+              [
+                290.6,
+                106.9
+              ],
+              [
+                279.3,
+                118.7
+              ],
+              [
+                264.2,
+                128.5
+              ],
+              [
+                246.2,
+                135.9
+              ],
+              [
+                226.1,
+                140.4
+              ],
+              [
+                205,
+                142
+              ],
+              [
+                183.9,
+                140.4
+              ],
+              [
+                163.8,
+                135.9
+              ],
+              [
+                145.8,
+                128.5
+              ],
+              [
+                130.7,
+                118.7
+              ],
+              [
+                119.4,
+                106.9
+              ],
+              [
+                112.4,
+                93.8
+              ],
+              [
+                110,
+                80
+              ],
+              [
+                112.4,
+                72.4
+              ],
+              [
+                119.4,
+                65.2
+              ],
+              [
+                130.7,
+                58.7
+              ],
+              [
+                145.8,
+                53.3
+              ],
+              [
+                163.8,
+                49.3
+              ],
+              [
+                183.9,
+                46.8
+              ],
+              [
+                205,
+                45.9
+              ],
+              [
+                226.1,
+                46.8
+              ],
+              [
+                246.2,
+                49.3
+              ],
+              [
+                264.2,
+                53.3
+              ],
+              [
+                279.3,
+                58.7
+              ],
+              [
+                290.6,
+                65.2
+              ],
+              [
+                297.6,
+                72.4
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 50,
+            "points": [
+              [
+                288.1,
+                80
+              ],
+              [
+                286,
+                92.1
+              ],
+              [
+                279.9,
+                103.5
+              ],
+              [
+                270,
+                113.8
+              ],
+              [
+                256.8,
+                122.4
+              ],
+              [
+                241.1,
+                128.9
+              ],
+              [
+                223.5,
+                132.9
+              ],
+              [
+                205,
+                134.3
+              ],
+              [
+                186.5,
+                132.9
+              ],
+              [
+                168.9,
+                128.9
+              ],
+              [
+                153.2,
+                122.4
+              ],
+              [
+                140,
+                113.8
+              ],
+              [
+                130.1,
+                103.5
+              ],
+              [
+                124,
+                92.1
+              ],
+              [
+                121.9,
+                80
+              ],
+              [
+                124,
+                73.3
+              ],
+              [
+                130.1,
+                67.1
+              ],
+              [
+                140,
+                61.4
+              ],
+              [
+                153.2,
+                56.7
+              ],
+              [
+                168.9,
+                53.1
+              ],
+              [
+                186.5,
+                50.9
+              ],
+              [
+                205,
+                50.2
+              ],
+              [
+                223.5,
+                50.9
+              ],
+              [
+                241.1,
+                53.1
+              ],
+              [
+                256.8,
+                56.7
+              ],
+              [
+                270,
+                61.4
+              ],
+              [
+                279.9,
+                67.1
+              ],
+              [
+                286,
+                73.3
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 60,
+            "points": [
+              [
+                276.3,
+                80
+              ],
+              [
+                274.5,
+                90.3
+              ],
+              [
+                269.2,
+                100.2
+              ],
+              [
+                260.7,
+                109
+              ],
+              [
+                249.4,
+                116.4
+              ],
+              [
+                235.9,
+                121.9
+              ],
+              [
+                220.9,
+                125.3
+              ],
+              [
+                205,
+                126.5
+              ],
+              [
+                189.1,
+                125.3
+              ],
+              [
+                174.1,
+                121.9
+              ],
+              [
+                160.6,
+                116.4
+              ],
+              [
+                149.3,
+                109
+              ],
+              [
+                140.8,
+                100.2
+              ],
+              [
+                135.5,
+                90.3
+              ],
+              [
+                133.8,
+                80
+              ],
+              [
+                135.5,
+                74.3
+              ],
+              [
+                140.8,
+                68.9
+              ],
+              [
+                149.3,
+                64.1
+              ],
+              [
+                160.6,
+                60
+              ],
+              [
+                174.1,
+                57
+              ],
+              [
+                189.1,
+                55.1
+              ],
+              [
+                205,
+                54.4
+              ],
+              [
+                220.9,
+                55.1
+              ],
+              [
+                235.9,
+                57
+              ],
+              [
+                249.4,
+                60
+              ],
+              [
+                260.7,
+                64.1
+              ],
+              [
+                269.2,
+                68.9
+              ],
+              [
+                274.5,
+                74.3
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 70,
+            "points": [
+              [
+                264.4,
+                80
+              ],
+              [
+                262.9,
+                88.6
+              ],
+              [
+                258.5,
+                96.8
+              ],
+              [
+                251.4,
+                104.2
+              ],
+              [
+                242,
+                110.3
+              ],
+              [
+                230.8,
+                114.9
+              ],
+              [
+                218.2,
+                117.8
+              ],
+              [
+                205,
+                118.8
+              ],
+              [
+                191.8,
+                117.8
+              ],
+              [
+                179.2,
+                114.9
+              ],
+              [
+                168,
+                110.3
+              ],
+              [
+                158.6,
+                104.2
+              ],
+              [
+                151.5,
+                96.8
+              ],
+              [
+                147.1,
+                88.6
+              ],
+              [
+                145.6,
+                80
+              ],
+              [
+                147.1,
+                75.3
+              ],
+              [
+                151.5,
+                70.8
+              ],
+              [
+                158.6,
+                66.7
+              ],
+              [
+                168,
+                63.3
+              ],
+              [
+                179.2,
+                60.8
+              ],
+              [
+                191.8,
+                59.2
+              ],
+              [
+                205,
+                58.7
+              ],
+              [
+                218.2,
+                59.2
+              ],
+              [
+                230.8,
+                60.8
+              ],
+              [
+                242,
+                63.3
+              ],
+              [
+                251.4,
+                66.7
+              ],
+              [
+                258.5,
+                70.8
+              ],
+              [
+                262.9,
+                75.3
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 80,
+            "points": [
+              [
+                252.5,
+                80
+              ],
+              [
+                251.3,
+                86.9
+              ],
+              [
+                247.8,
+                93.5
+              ],
+              [
+                242.1,
+                99.3
+              ],
+              [
+                234.6,
+                104.2
+              ],
+              [
+                225.6,
+                107.9
+              ],
+              [
+                215.6,
+                110.2
+              ],
+              [
+                205,
+                111
+              ],
+              [
+                194.4,
+                110.2
+              ],
+              [
+                184.4,
+                107.9
+              ],
+              [
+                175.4,
+                104.2
+              ],
+              [
+                167.9,
+                99.3
+              ],
+              [
+                162.2,
+                93.5
+              ],
+              [
+                158.7,
+                86.9
+              ],
+              [
+                157.5,
+                80
+              ],
+              [
+                158.7,
+                76.2
+              ],
+              [
+                162.2,
+                72.6
+              ],
+              [
+                167.9,
+                69.4
+              ],
+              [
+                175.4,
+                66.7
+              ],
+              [
+                184.4,
+                64.7
+              ],
+              [
+                194.4,
+                63.4
+              ],
+              [
+                205,
+                63
+              ],
+              [
+                215.6,
+                63.4
+              ],
+              [
+                225.6,
+                64.7
+              ],
+              [
+                234.6,
+                66.7
+              ],
+              [
+                242.1,
+                69.4
+              ],
+              [
+                247.8,
+                72.6
+              ],
+              [
+                251.3,
+                76.2
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 90,
+            "points": [
+              [
+                240.6,
+                80
+              ],
+              [
+                239.7,
+                85.2
+              ],
+              [
+                237.1,
+                90.1
+              ],
+              [
+                232.9,
+                94.5
+              ],
+              [
+                227.2,
+                98.2
+              ],
+              [
+                220.5,
+                100.9
+              ],
+              [
+                212.9,
+                102.7
+              ],
+              [
+                205,
+                103.3
+              ],
+              [
+                197.1,
+                102.7
+              ],
+              [
+                189.5,
+                100.9
+              ],
+              [
+                182.8,
+                98.2
+              ],
+              [
+                177.1,
+                94.5
+              ],
+              [
+                172.9,
+                90.1
+              ],
+              [
+                170.3,
+                85.2
+              ],
+              [
+                169.4,
+                80
+              ],
+              [
+                170.3,
+                77.1
+              ],
+              [
+                172.9,
+                74.4
+              ],
+              [
+                177.1,
+                72
+              ],
+              [
+                182.8,
+                70
+              ],
+              [
+                189.5,
+                68.5
+              ],
+              [
+                197.1,
+                67.5
+              ],
+              [
+                205,
+                67.2
+              ],
+              [
+                212.9,
+                67.5
+              ],
+              [
+                220.5,
+                68.5
+              ],
+              [
+                227.2,
+                70
+              ],
+              [
+                232.9,
+                72
+              ],
+              [
+                237.1,
+                74.4
+              ],
+              [
+                239.7,
+                77.1
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 100,
+            "points": [
+              [
+                228.8,
+                80
+              ],
+              [
+                228.2,
+                83.4
+              ],
+              [
+                226.4,
+                86.7
+              ],
+              [
+                223.6,
+                89.7
+              ],
+              [
+                219.8,
+                92.1
+              ],
+              [
+                215.3,
+                94
+              ],
+              [
+                210.3,
+                95.1
+              ],
+              [
+                205,
+                95.5
+              ],
+              [
+                199.7,
+                95.1
+              ],
+              [
+                194.7,
+                94
+              ],
+              [
+                190.2,
+                92.1
+              ],
+              [
+                186.4,
+                89.7
+              ],
+              [
+                183.6,
+                86.7
+              ],
+              [
+                181.8,
+                83.4
+              ],
+              [
+                181.3,
+                80
+              ],
+              [
+                181.8,
+                78.1
+              ],
+              [
+                183.6,
+                76.3
+              ],
+              [
+                186.4,
+                74.7
+              ],
+              [
+                190.2,
+                73.3
+              ],
+              [
+                194.7,
+                72.3
+              ],
+              [
+                199.7,
+                71.7
+              ],
+              [
+                205,
+                71.5
+              ],
+              [
+                210.3,
+                71.7
+              ],
+              [
+                215.3,
+                72.3
+              ],
+              [
+                219.8,
+                73.3
+              ],
+              [
+                223.6,
+                74.7
+              ],
+              [
+                226.4,
+                76.3
+              ],
+              [
+                228.2,
+                78.1
+              ]
+            ],
+            "closed": true
+          },
+          {
+            "h": 110,
+            "points": [
+              [
+                216.9,
+                80
+              ],
+              [
+                216.6,
+                81.7
+              ],
+              [
+                215.7,
+                83.4
+              ],
+              [
+                214.3,
+                84.8
+              ],
+              [
+                212.4,
+                86.1
+              ],
+              [
+                210.2,
+                87
+              ],
+              [
+                207.6,
+                87.6
+              ],
+              [
+                205,
+                87.8
+              ],
+              [
+                202.4,
+                87.6
+              ],
+              [
+                199.8,
+                87
+              ],
+              [
+                197.6,
+                86.1
+              ],
+              [
+                195.7,
+                84.8
+              ],
+              [
+                194.3,
+                83.4
+              ],
+              [
+                193.4,
+                81.7
+              ],
+              [
+                193.1,
+                80
+              ],
+              [
+                193.4,
+                79.1
+              ],
+              [
+                194.3,
+                78.1
+              ],
+              [
+                195.7,
+                77.4
+              ],
+              [
+                197.6,
+                76.6
+              ],
+              [
+                199.8,
+                76.2
+              ],
+              [
+                202.4,
+                75.8
+              ],
+              [
+                205,
+                75.8
+              ],
+              [
+                207.6,
+                75.8
+              ],
+              [
+                210.2,
+                76.2
+              ],
+              [
+                212.4,
+                76.6
+              ],
+              [
+                214.3,
+                77.4
+              ],
+              [
+                215.7,
+                78.1
+              ],
+              [
+                216.6,
+                79.1
+              ]
+            ],
+            "closed": true
+          }
+        ],
+        "rivers": [
+          [
+            [
+              0,
+              196
+            ],
+            [
+              70,
+              184
+            ],
+            [
+              150,
+              200
+            ],
+            [
+              230,
+              186
+            ],
+            [
+              300,
+              194
+            ]
+          ]
+        ],
+        "roads": [
+          [
+            [
+              0,
+              150
+            ],
+            [
+              110,
+              142
+            ],
+            [
+              190,
+              150
+            ],
+            [
+              300,
+              138
+            ]
+          ]
+        ],
+        "rails": [
+          [
+            [
+              0,
+              172
+            ],
+            [
+              300,
+              166
+            ]
+          ]
+        ],
+        "spots": [
+          {
+            "x": 205,
+            "y": 80,
+            "h": 116
+          }
+        ],
+        "labels": [
+          {
+            "x": 92,
+            "y": 162,
+            "text": "駅"
+          }
+        ],
+        "marks": [
+          {
+            "x": 198,
+            "y": 73,
+            "text": "A"
+          },
+          {
+            "x": 60,
+            "y": 135,
+            "text": "B"
+          }
+        ]
+      },
+      "read": [
+        "Bは丘のふもとの平地にあり、いちばん外側の40mの等高線より外にある。",
+        "そのため、Bの標高は40mより低い。"
+      ],
+      "choices": [
+        [
+          "40mより低い",
+          "丘のふもとの平地にある。"
+        ],
+        [
+          "116m",
+          "丘の頂上の標高点の高さ。"
+        ],
+        [
+          "80mくらい",
+          "丘の中ほどの高さ。"
+        ],
+        [
+          "100m以上",
+          "Aの地点の高さ。"
+        ]
+      ],
+      "explanation": "等高線は、同じ高さの地点を結んだ線である。",
+      "added": true,
+      "set": "geo-10-m04"
+    },
+    {
+      "level": "exam",
+      "text": "地域の調査の流れで、「仮説を立てる」の次に行うことはどれか。",
+      "figure": {
+        "type": "chain",
+        "caption": "地域の調査の流れ",
+        "items": [
+          "テーマを決める",
+          "仮説を立てる",
+          "調べる",
+          "まとめる",
+          "発表する"
+        ]
+      },
+      "read": [
+        "流れの「仮説を立てる」の次を見る。",
+        "「調べる」が続いている。"
+      ],
+      "choices": [
+        [
+          "調べる",
+          "野外観察や聞き取り、文献で確かめる。"
+        ],
+        [
+          "テーマを決める",
+          "資料では、流れの最初。"
+        ],
+        [
+          "まとめる",
+          "調べたあとに行う。"
+        ],
+        [
+          "発表する",
+          "資料では、流れの最後。"
+        ]
+      ],
+      "explanation": "仮説は、調べる前に「こうではないか」と考えた答えである。",
+      "added": true,
+      "set": "geo-10-m07"
+    },
+    {
+      "level": "exam",
+      "text": "地域の調査の方法の表で、本や統計、インターネットで調べる方法はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "地域の調査の方法",
+        "columns": [
+          "方法",
+          "内容"
+        ],
+        "rows": [
+          [
+            "野外観察",
+            "実際に地域を歩いて、目で見て確かめる"
+          ],
+          [
+            "X",
+            "地域の人や役所の人に直接話を聞く"
+          ],
+          [
+            "文献調査",
+            "本や統計、インターネットで調べる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内容」の列から、その説明を探す。",
+        "その行の方法は、文献調査である。"
+      ],
+      "choices": [
+        [
+          "文献調査",
+          "資料で調べる方法。"
+        ],
+        [
+          "野外観察",
+          "実際に地域を歩いて確かめる方法。"
+        ],
+        [
+          "聞き取り調査",
+          "表のXで、人に直接話を聞く方法。"
+        ],
+        [
+          "実験",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "いくつかの方法を組み合わせると、調査の結果が確かになる。",
+      "added": true,
+      "set": "geo-10-m08"
+    },
+    {
+      "level": "exam",
+      "text": "グラフの種類と使い方の図で、数量の大小を比べるのに適したグラフはどれか。",
+      "figure": {
+        "type": "diagram",
+        "name": "chartTypes"
+      },
+      "read": [
+        "図から、グラフの種類ごとに表すのに適したものが分かる。",
+        "数量の大小を比べるのは棒グラフである。"
+      ],
+      "choices": [
+        [
+          "棒グラフ",
+          "棒の長さで大小を比べる。"
+        ],
+        [
+          "円グラフ",
+          "全体にしめる割合を表す。"
+        ],
+        [
+          "折れ線グラフ",
+          "移り変わりを表す。"
+        ],
+        [
+          "帯グラフ",
+          "資料では、割合を比べる。"
+        ]
+      ],
+      "explanation": "伝えたいことに合わせてグラフを選ぶと、分かりやすい発表になる。",
+      "added": true,
+      "set": "geo-10-m09"
+    },
+    {
+      "level": "exam",
+      "text": "地形図中の、丘の頂上の近くにある鳥居の形の地図記号が表しているものはどれか。",
       "figure": {
         "type": "topomap",
         "caption": "ある町の地形図（2万5千分の1）",
@@ -23452,36 +37114,103 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         "symbols": [
           {
-            "x": 160,
-            "y": 182,
-            "s": "disasterMonument"
+            "x": 230,
+            "y": 40,
+            "s": "shrine"
+          },
+          {
+            "x": 60,
+            "y": 128,
+            "s": "temple"
           }
         ],
         "marks": [
           {
-            "x": 160,
-            "y": 166,
-            "text": "C"
+            "x": 60,
+            "y": 112,
+            "text": "B"
           }
         ]
       },
       "read": [
-        "Cの記号は、記念碑の記号の中に、縦の線を加えた形である。",
-        "この記号は、過去の洪水や津波などの災害を伝える石碑を表す。"
+        "地形図の丘の頂上の近く（右上）に、鳥居の形の記号がある。",
+        "鳥居の形は、神社の地図記号である。"
       ],
-      "model": "過去に起きた自然災害の様子や教訓を伝え、地域の人々が防災に役立てられるようにするため。",
-      "rubric": [
+      "choices": [
         [
-          "目的",
-          "過去の災害を伝え、防災に役立てることを書いている。"
+          "神社",
+          "鳥居の形をかたどった記号。"
+        ],
+        [
+          "寺院",
+          "「卍」の形の記号。"
+        ],
+        [
+          "城跡",
+          "資料では、城の形の記号。"
+        ],
+        [
+          "記念碑",
+          "石碑の形の記号。"
         ]
       ],
-      "explanation": "自然災害伝承碑の地図記号は、2019年につくられた。"
+      "explanation": "地図記号は、建物や施設の形や使い方をもとにつくられている。",
+      "added": true,
+      "set": "geo-10-m11"
     },
     {
       "level": "exam",
-      "kind": "written",
-      "text": "次の表は、地域の調査の結果をグラフにまとめるときの例である。ある町の農業で、作物ごとの生産額の割合を表すには、どのグラフがよいか、理由とともに書きなさい。",
+      "text": "ある町の人口の移り変わりの表で、2020年の65歳以上の人の割合として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある町の人口の移り変わり",
+        "columns": [
+          "年",
+          "人口（人）",
+          "65歳以上の人の割合"
+        ],
+        "rows": [
+          [
+            "1990年",
+            "18000",
+            "15％"
+          ],
+          [
+            "2020年",
+            "13000",
+            "38％"
+          ]
+        ]
+      },
+      "read": [
+        "表の2020年の行を見る。",
+        "65歳以上の割合は38％と書かれている。"
+      ],
+      "choices": [
+        [
+          "38％",
+          "1990年の15％から大きく上がった。"
+        ],
+        [
+          "15％",
+          "1990年の割合。"
+        ],
+        [
+          "13000",
+          "2020年の人口。"
+        ],
+        [
+          "18000",
+          "1990年の人口。"
+        ]
+      ],
+      "explanation": "人口が減り、高齢者の割合が高くなるのは、過疎の地域に多い特色である。",
+      "added": true,
+      "set": "geo-10-m12"
+    },
+    {
+      "level": "exam",
+      "text": "ある町の作物ごとの生産額の表で、生産額が最も多い作物はどれか。",
       "figure": {
         "type": "table",
         "caption": "ある町の作物ごとの生産額",
@@ -23509,26 +37238,34 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ]
       },
       "read": [
-        "表は、作物ごとの生産額を表している。",
-        "割合を表すには、全体を100とするグラフが向いている。"
+        "表の生産額をくらべる。",
+        "米が320で最も多い。"
       ],
-      "model": "帯グラフ（または円グラフ）がよい。全体を100としたときの、それぞれの作物の割合が分かりやすいから。",
-      "rubric": [
+      "choices": [
         [
-          "グラフ",
-          "帯グラフか円グラフを選んでいる。"
+          "米",
+          "生産額の半分以上をしめる。"
         ],
         [
-          "理由",
-          "割合が分かりやすいことを書いている。"
+          "野菜",
+          "資料では、180。"
+        ],
+        [
+          "果物",
+          "資料では、60。"
+        ],
+        [
+          "その他",
+          "資料では、40。"
         ]
       ],
-      "explanation": "時間による変化を表すときは、折れ線グラフを使う。"
+      "explanation": "作物ごとの割合を表すには、円グラフや帯グラフが適している。",
+      "added": true,
+      "set": "geo-10-m13"
     },
     {
       "level": "exam",
-      "kind": "written",
-      "text": "次の表は、聞き取り調査を行うときの注意をまとめたものである。表のXにあてはまる注意を書きなさい。",
+      "text": "聞き取り調査の注意の表で、調査の後に行うこととして示されていることはどれか。",
       "figure": {
         "type": "table",
         "caption": "聞き取り調査の注意",
@@ -23552,1125 +37289,30 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ]
       },
       "read": [
-        "表の調査の前の行には、事前に準備しておくことが入る。",
-        "相手の都合を確かめ、聞きたいことを整理しておく必要がある。"
+        "表の「調査の後」の行を見る。",
+        "お礼の手紙を書くと書かれている。"
       ],
-      "model": "相手に連絡して約束をとり、聞きたいことを質問としてまとめておく。",
-      "rubric": [
+      "choices": [
         [
-          "準備",
-          "事前の連絡や約束を書いている。"
-        ],
-        [
-          "質問",
-          "質問を準備することにふれている。"
-        ]
-      ],
-      "explanation": "聞き取り調査は、資料だけでは分からない地域の様子を知る手がかりになる。"
-    },
-    {
-      "level": "exam",
-      "kind": "written",
-      "text": "次の地形図で、川の近くには田が、丘の斜面には果樹園が見られる。このように土地利用がちがう理由を、地形にふれて書きなさい。",
-      "figure": {
-        "type": "topomap",
-        "caption": "川の近くと丘の斜面の土地利用",
-        "scale": 25000,
-        "contours": [
-          {
-            "h": 40,
-            "points": [
-              [
-                300,
-                80
-              ],
-              [
-                297.6,
-                93.8
-              ],
-              [
-                290.6,
-                106.9
-              ],
-              [
-                279.3,
-                118.7
-              ],
-              [
-                264.2,
-                128.5
-              ],
-              [
-                246.2,
-                135.9
-              ],
-              [
-                226.1,
-                140.4
-              ],
-              [
-                205,
-                142
-              ],
-              [
-                183.9,
-                140.4
-              ],
-              [
-                163.8,
-                135.9
-              ],
-              [
-                145.8,
-                128.5
-              ],
-              [
-                130.7,
-                118.7
-              ],
-              [
-                119.4,
-                106.9
-              ],
-              [
-                112.4,
-                93.8
-              ],
-              [
-                110,
-                80
-              ],
-              [
-                112.4,
-                72.4
-              ],
-              [
-                119.4,
-                65.2
-              ],
-              [
-                130.7,
-                58.7
-              ],
-              [
-                145.8,
-                53.3
-              ],
-              [
-                163.8,
-                49.3
-              ],
-              [
-                183.9,
-                46.8
-              ],
-              [
-                205,
-                45.9
-              ],
-              [
-                226.1,
-                46.8
-              ],
-              [
-                246.2,
-                49.3
-              ],
-              [
-                264.2,
-                53.3
-              ],
-              [
-                279.3,
-                58.7
-              ],
-              [
-                290.6,
-                65.2
-              ],
-              [
-                297.6,
-                72.4
-              ]
-            ],
-            "closed": true
-          },
-          {
-            "h": 50,
-            "points": [
-              [
-                288.1,
-                80
-              ],
-              [
-                286,
-                92.1
-              ],
-              [
-                279.9,
-                103.5
-              ],
-              [
-                270,
-                113.8
-              ],
-              [
-                256.8,
-                122.4
-              ],
-              [
-                241.1,
-                128.9
-              ],
-              [
-                223.5,
-                132.9
-              ],
-              [
-                205,
-                134.3
-              ],
-              [
-                186.5,
-                132.9
-              ],
-              [
-                168.9,
-                128.9
-              ],
-              [
-                153.2,
-                122.4
-              ],
-              [
-                140,
-                113.8
-              ],
-              [
-                130.1,
-                103.5
-              ],
-              [
-                124,
-                92.1
-              ],
-              [
-                121.9,
-                80
-              ],
-              [
-                124,
-                73.3
-              ],
-              [
-                130.1,
-                67.1
-              ],
-              [
-                140,
-                61.4
-              ],
-              [
-                153.2,
-                56.7
-              ],
-              [
-                168.9,
-                53.1
-              ],
-              [
-                186.5,
-                50.9
-              ],
-              [
-                205,
-                50.2
-              ],
-              [
-                223.5,
-                50.9
-              ],
-              [
-                241.1,
-                53.1
-              ],
-              [
-                256.8,
-                56.7
-              ],
-              [
-                270,
-                61.4
-              ],
-              [
-                279.9,
-                67.1
-              ],
-              [
-                286,
-                73.3
-              ]
-            ],
-            "closed": true
-          },
-          {
-            "h": 60,
-            "points": [
-              [
-                276.3,
-                80
-              ],
-              [
-                274.5,
-                90.3
-              ],
-              [
-                269.2,
-                100.2
-              ],
-              [
-                260.7,
-                109
-              ],
-              [
-                249.4,
-                116.4
-              ],
-              [
-                235.9,
-                121.9
-              ],
-              [
-                220.9,
-                125.3
-              ],
-              [
-                205,
-                126.5
-              ],
-              [
-                189.1,
-                125.3
-              ],
-              [
-                174.1,
-                121.9
-              ],
-              [
-                160.6,
-                116.4
-              ],
-              [
-                149.3,
-                109
-              ],
-              [
-                140.8,
-                100.2
-              ],
-              [
-                135.5,
-                90.3
-              ],
-              [
-                133.8,
-                80
-              ],
-              [
-                135.5,
-                74.3
-              ],
-              [
-                140.8,
-                68.9
-              ],
-              [
-                149.3,
-                64.1
-              ],
-              [
-                160.6,
-                60
-              ],
-              [
-                174.1,
-                57
-              ],
-              [
-                189.1,
-                55.1
-              ],
-              [
-                205,
-                54.4
-              ],
-              [
-                220.9,
-                55.1
-              ],
-              [
-                235.9,
-                57
-              ],
-              [
-                249.4,
-                60
-              ],
-              [
-                260.7,
-                64.1
-              ],
-              [
-                269.2,
-                68.9
-              ],
-              [
-                274.5,
-                74.3
-              ]
-            ],
-            "closed": true
-          },
-          {
-            "h": 70,
-            "points": [
-              [
-                264.4,
-                80
-              ],
-              [
-                262.9,
-                88.6
-              ],
-              [
-                258.5,
-                96.8
-              ],
-              [
-                251.4,
-                104.2
-              ],
-              [
-                242,
-                110.3
-              ],
-              [
-                230.8,
-                114.9
-              ],
-              [
-                218.2,
-                117.8
-              ],
-              [
-                205,
-                118.8
-              ],
-              [
-                191.8,
-                117.8
-              ],
-              [
-                179.2,
-                114.9
-              ],
-              [
-                168,
-                110.3
-              ],
-              [
-                158.6,
-                104.2
-              ],
-              [
-                151.5,
-                96.8
-              ],
-              [
-                147.1,
-                88.6
-              ],
-              [
-                145.6,
-                80
-              ],
-              [
-                147.1,
-                75.3
-              ],
-              [
-                151.5,
-                70.8
-              ],
-              [
-                158.6,
-                66.7
-              ],
-              [
-                168,
-                63.3
-              ],
-              [
-                179.2,
-                60.8
-              ],
-              [
-                191.8,
-                59.2
-              ],
-              [
-                205,
-                58.7
-              ],
-              [
-                218.2,
-                59.2
-              ],
-              [
-                230.8,
-                60.8
-              ],
-              [
-                242,
-                63.3
-              ],
-              [
-                251.4,
-                66.7
-              ],
-              [
-                258.5,
-                70.8
-              ],
-              [
-                262.9,
-                75.3
-              ]
-            ],
-            "closed": true
-          },
-          {
-            "h": 80,
-            "points": [
-              [
-                252.5,
-                80
-              ],
-              [
-                251.3,
-                86.9
-              ],
-              [
-                247.8,
-                93.5
-              ],
-              [
-                242.1,
-                99.3
-              ],
-              [
-                234.6,
-                104.2
-              ],
-              [
-                225.6,
-                107.9
-              ],
-              [
-                215.6,
-                110.2
-              ],
-              [
-                205,
-                111
-              ],
-              [
-                194.4,
-                110.2
-              ],
-              [
-                184.4,
-                107.9
-              ],
-              [
-                175.4,
-                104.2
-              ],
-              [
-                167.9,
-                99.3
-              ],
-              [
-                162.2,
-                93.5
-              ],
-              [
-                158.7,
-                86.9
-              ],
-              [
-                157.5,
-                80
-              ],
-              [
-                158.7,
-                76.2
-              ],
-              [
-                162.2,
-                72.6
-              ],
-              [
-                167.9,
-                69.4
-              ],
-              [
-                175.4,
-                66.7
-              ],
-              [
-                184.4,
-                64.7
-              ],
-              [
-                194.4,
-                63.4
-              ],
-              [
-                205,
-                63
-              ],
-              [
-                215.6,
-                63.4
-              ],
-              [
-                225.6,
-                64.7
-              ],
-              [
-                234.6,
-                66.7
-              ],
-              [
-                242.1,
-                69.4
-              ],
-              [
-                247.8,
-                72.6
-              ],
-              [
-                251.3,
-                76.2
-              ]
-            ],
-            "closed": true
-          },
-          {
-            "h": 90,
-            "points": [
-              [
-                240.6,
-                80
-              ],
-              [
-                239.7,
-                85.2
-              ],
-              [
-                237.1,
-                90.1
-              ],
-              [
-                232.9,
-                94.5
-              ],
-              [
-                227.2,
-                98.2
-              ],
-              [
-                220.5,
-                100.9
-              ],
-              [
-                212.9,
-                102.7
-              ],
-              [
-                205,
-                103.3
-              ],
-              [
-                197.1,
-                102.7
-              ],
-              [
-                189.5,
-                100.9
-              ],
-              [
-                182.8,
-                98.2
-              ],
-              [
-                177.1,
-                94.5
-              ],
-              [
-                172.9,
-                90.1
-              ],
-              [
-                170.3,
-                85.2
-              ],
-              [
-                169.4,
-                80
-              ],
-              [
-                170.3,
-                77.1
-              ],
-              [
-                172.9,
-                74.4
-              ],
-              [
-                177.1,
-                72
-              ],
-              [
-                182.8,
-                70
-              ],
-              [
-                189.5,
-                68.5
-              ],
-              [
-                197.1,
-                67.5
-              ],
-              [
-                205,
-                67.2
-              ],
-              [
-                212.9,
-                67.5
-              ],
-              [
-                220.5,
-                68.5
-              ],
-              [
-                227.2,
-                70
-              ],
-              [
-                232.9,
-                72
-              ],
-              [
-                237.1,
-                74.4
-              ],
-              [
-                239.7,
-                77.1
-              ]
-            ],
-            "closed": true
-          },
-          {
-            "h": 100,
-            "points": [
-              [
-                228.8,
-                80
-              ],
-              [
-                228.2,
-                83.4
-              ],
-              [
-                226.4,
-                86.7
-              ],
-              [
-                223.6,
-                89.7
-              ],
-              [
-                219.8,
-                92.1
-              ],
-              [
-                215.3,
-                94
-              ],
-              [
-                210.3,
-                95.1
-              ],
-              [
-                205,
-                95.5
-              ],
-              [
-                199.7,
-                95.1
-              ],
-              [
-                194.7,
-                94
-              ],
-              [
-                190.2,
-                92.1
-              ],
-              [
-                186.4,
-                89.7
-              ],
-              [
-                183.6,
-                86.7
-              ],
-              [
-                181.8,
-                83.4
-              ],
-              [
-                181.3,
-                80
-              ],
-              [
-                181.8,
-                78.1
-              ],
-              [
-                183.6,
-                76.3
-              ],
-              [
-                186.4,
-                74.7
-              ],
-              [
-                190.2,
-                73.3
-              ],
-              [
-                194.7,
-                72.3
-              ],
-              [
-                199.7,
-                71.7
-              ],
-              [
-                205,
-                71.5
-              ],
-              [
-                210.3,
-                71.7
-              ],
-              [
-                215.3,
-                72.3
-              ],
-              [
-                219.8,
-                73.3
-              ],
-              [
-                223.6,
-                74.7
-              ],
-              [
-                226.4,
-                76.3
-              ],
-              [
-                228.2,
-                78.1
-              ]
-            ],
-            "closed": true
-          },
-          {
-            "h": 110,
-            "points": [
-              [
-                216.9,
-                80
-              ],
-              [
-                216.6,
-                81.7
-              ],
-              [
-                215.7,
-                83.4
-              ],
-              [
-                214.3,
-                84.8
-              ],
-              [
-                212.4,
-                86.1
-              ],
-              [
-                210.2,
-                87
-              ],
-              [
-                207.6,
-                87.6
-              ],
-              [
-                205,
-                87.8
-              ],
-              [
-                202.4,
-                87.6
-              ],
-              [
-                199.8,
-                87
-              ],
-              [
-                197.6,
-                86.1
-              ],
-              [
-                195.7,
-                84.8
-              ],
-              [
-                194.3,
-                83.4
-              ],
-              [
-                193.4,
-                81.7
-              ],
-              [
-                193.1,
-                80
-              ],
-              [
-                193.4,
-                79.1
-              ],
-              [
-                194.3,
-                78.1
-              ],
-              [
-                195.7,
-                77.4
-              ],
-              [
-                197.6,
-                76.6
-              ],
-              [
-                199.8,
-                76.2
-              ],
-              [
-                202.4,
-                75.8
-              ],
-              [
-                205,
-                75.8
-              ],
-              [
-                207.6,
-                75.8
-              ],
-              [
-                210.2,
-                76.2
-              ],
-              [
-                212.4,
-                76.6
-              ],
-              [
-                214.3,
-                77.4
-              ],
-              [
-                215.7,
-                78.1
-              ],
-              [
-                216.6,
-                79.1
-              ]
-            ],
-            "closed": true
-          }
-        ],
-        "rivers": [
-          [
-            [
-              0,
-              196
-            ],
-            [
-              70,
-              184
-            ],
-            [
-              150,
-              200
-            ],
-            [
-              230,
-              186
-            ],
-            [
-              300,
-              194
-            ]
-          ]
-        ],
-        "roads": [
-          [
-            [
-              0,
-              150
-            ],
-            [
-              110,
-              142
-            ],
-            [
-              190,
-              150
-            ],
-            [
-              300,
-              138
-            ]
-          ]
-        ],
-        "rails": [
-          [
-            [
-              0,
-              172
-            ],
-            [
-              300,
-              166
-            ]
-          ]
-        ],
-        "spots": [
-          {
-            "x": 205,
-            "y": 80,
-            "h": 116
-          }
-        ],
-        "labels": [
-          {
-            "x": 92,
-            "y": 162,
-            "text": "駅"
-          }
-        ],
-        "symbols": [
-          {
-            "x": 30,
-            "y": 186,
-            "s": "rice"
-          },
-          {
-            "x": 190,
-            "y": 182,
-            "s": "rice"
-          },
-          {
-            "x": 150,
-            "y": 95,
-            "s": "orchard"
-          },
-          {
-            "x": 255,
-            "y": 100,
-            "s": "orchard"
-          }
-        ]
-      },
-      "read": [
-        "田の記号は、川の近くの平らで低い土地にある。",
-        "果樹園の記号は、等高線のある丘の斜面にある。"
-      ],
-      "model": "川の近くの低く平らな土地は水を得やすいので田に、丘の斜面は水はけがよいので果樹園に利用されている。",
-      "rubric": [
-        [
-          "田",
-          "低く平らで水を得やすいことを書いている。"
+          "お礼の手紙を書く",
+          "協力してくれた人への感謝を伝える。"
         ],
         [
-          "果樹園",
-          "斜面で水はけがよいことを書いている。"
-        ]
-      ],
-      "explanation": "地形図の土地利用は、自然の条件を生かして決められていることが多い。"
-    },
-    {
-      "level": "exam",
-      "kind": "written",
-      "text": "次の地図は、都道府県ごとの65歳以上の人の割合を色の濃さで表したものである。このような地図を使う利点を書きなさい。",
-      "figure": {
-        "type": "japanMap",
-        "caption": "色の濃さで表した地図（階級区分図）",
-        "fills": {
-          "JP-05": "#991b1b",
-          "JP-32": "#991b1b",
-          "JP-39": "#991b1b",
-          "JP-13": "#fecaca",
-          "JP-23": "#fecaca",
-          "JP-47": "#fecaca",
-          "JP-14": "#fecaca"
-        },
-        "legend": [
-          [
-            "高い",
-            "#991b1b"
-          ],
-          [
-            "低い",
-            "#fecaca"
-          ]
-        ]
-      },
-      "read": [
-        "地図は、割合の高い県を濃い色、低い県をうすい色でぬっている。",
-        "色の濃さで、地域ごとの差がひと目で分かる。"
-      ],
-      "model": "数値の大きさを色の濃さで表すので、どの地域で割合が高いか低いかが、ひと目で分かる。",
-      "rubric": [
+          "ていねいな言葉で話す",
+          "調査の時の注意。"
+        ],
         [
-          "利点",
-          "地域による差がひと目で分かることを書いている。"
+          "メモをとる",
+          "調査の時の注意。"
+        ],
+        [
+          "何も行わない",
+          "資料では、表とはちがう。"
         ]
       ],
-      "explanation": "統計の数値を地図に表すと、地域の特色をとらえやすい。"
+      "explanation": "調査の前には、相手に連絡して約束をとり、質問を考えておく。",
+      "added": true,
+      "set": "geo-10-m14"
     }
   ],
   'geo-11': [
@@ -24697,8 +37339,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "station": "shionomisaki",
             "hideName": true,
             "label": "Ⅲ"
+          },
+          {
+            "type": "climate",
+            "station": "sapporo",
+            "hideName": true,
+            "label": "Ⅳ"
           }
-        ]
+        ],
+        "caption": "日本の4つの都市の雨温図"
       },
       "read": [
         "Ⅰは冬（12〜2月）に降水量が多い。北西の季節風で雪が多い日本海側の気候である。",
@@ -24722,16 +37371,41 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "Ⅱは雨が少ないので、太平洋側の潮岬ではない。"
         ]
       ],
-      "explanation": "日本の気候は、季節風や山地の影響で、地域によって大きくちがう。"
+      "explanation": "日本の気候は、季節風や山地の影響で、地域によって大きくちがう。",
+      "set": "geo-11-m01"
     },
     {
       "level": "exam",
-      "text": "雨温図Aは、日本のある都市のものである。この都市がふくまれる気候区として、最も適切なものはどれか。",
+      "text": "雨温図Ⅳは、日本のある都市のものである。この都市がふくまれる気候区として、最も適切なものはどれか。",
       "figure": {
-        "type": "climate",
-        "station": "sapporo",
-        "hideName": true,
-        "label": "A"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "joetsu",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "takamatsu",
+            "hideName": true,
+            "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "shionomisaki",
+            "hideName": true,
+            "label": "Ⅲ"
+          },
+          {
+            "type": "climate",
+            "station": "sapporo",
+            "hideName": true,
+            "label": "Ⅳ"
+          }
+        ],
+        "caption": "日本の4つの都市の雨温図"
       },
       "read": [
         "折れ線（気温）を見ると、冬は−3℃ほどまで下がり、夏も20℃ほどにしかならない。",
@@ -24755,19 +37429,55 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "夏に雨が多く、冬は乾燥する気候。"
         ]
       ],
-      "explanation": "Aは札幌で、冷帯（亜寒帯）の気候に属する。"
+      "explanation": "Ⅳは札幌で、冷帯（亜寒帯）の気候に属する。",
+      "set": "geo-11-m01"
     },
     {
       "level": "exam",
       "text": "次の地図中のBの、日本列島をほぼ東西に分ける地溝帯を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "日本の地形",
+        "caption": "日本の地形と工業",
+        "fills": {
+          "JP-13": "#fde68a",
+          "JP-14": "#fde68a",
+          "JP-22": "#fde68a",
+          "JP-23": "#fde68a",
+          "JP-27": "#fde68a",
+          "JP-28": "#fde68a",
+          "JP-33": "#fde68a",
+          "JP-34": "#fde68a",
+          "JP-35": "#fde68a",
+          "JP-40": "#fde68a"
+        },
+        "labels": [
+          {
+            "lon": 136,
+            "lat": 33.4,
+            "text": "C"
+          }
+        ],
         "points": [
           {
             "lon": 138.3,
             "lat": 36.2,
             "label": "B"
+          },
+          {
+            "lon": 139.9,
+            "lat": 35.6,
+            "text": "東京湾"
+          },
+          {
+            "lon": 136.8,
+            "lat": 34.9,
+            "text": "伊勢湾"
+          },
+          {
+            "lon": 135.3,
+            "lat": 34.6,
+            "text": "大阪湾",
+            "side": "left"
           }
         ]
       },
@@ -24793,7 +37503,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "日本で最も広い平野。"
         ]
       ],
-      "explanation": "フォッサマグナの西側には、日本アルプスとよばれる3000m級の山脈が連なる。"
+      "explanation": "フォッサマグナの西側には、日本アルプスとよばれる3000m級の山脈が連なる。",
+      "set": "geo-11-m02"
     },
     {
       "level": "exam",
@@ -24870,7 +37581,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "線の傾きが大きくちがう。"
         ]
       ],
-      "explanation": "日本の川は流れが急なので、大雨のときに一気に水かさが増しやすい。"
+      "explanation": "日本の川は流れが急なので、大雨のときに一気に水かさが増しやすい。",
+      "set": "geo-11-m03"
     },
     {
       "level": "exam",
@@ -24919,7 +37631,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "大雪によって起こる災害。"
         ]
       ],
-      "explanation": "自然災害に備え、国や地方公共団体はハザードマップをつくっている。"
+      "explanation": "自然災害に備え、国や地方公共団体はハザードマップをつくっている。",
+      "set": "geo-11-m04"
     },
     {
       "level": "exam",
@@ -24950,7 +37663,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "周りより高く、浸水しにくい。"
         ]
       ],
-      "explanation": "ハザードマップを見て、避難する場所や道を確かめておくことが大切である。"
+      "explanation": "ハザードマップを見て、避難する場所や道を確かめておくことが大切である。",
+      "set": "geo-11-m05"
     },
     {
       "level": "exam",
@@ -24981,7 +37695,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "人口ピラミッドの型の名前ではない。"
         ]
       ],
-      "explanation": "日本の人口ピラミッドは、富士山型からつりがね型をへて、つぼ型へ変わってきた。"
+      "explanation": "日本の人口ピラミッドは、富士山型からつりがね型をへて、つぼ型へ変わってきた。",
+      "set": "geo-11-m06"
     },
     {
       "level": "exam",
@@ -25030,15 +37745,40 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "再生可能エネルギーにふくまれ、割合は小さい。"
         ]
       ],
-      "explanation": "火力発電は二酸化炭素を多く出すため、再生可能エネルギーを増やすことが課題である。"
+      "explanation": "火力発電は二酸化炭素を多く出すため、再生可能エネルギーを増やすことが課題である。",
+      "set": "geo-11-m07"
     },
     {
       "level": "exam",
       "text": "次の地図は、日本の主な発電所の分布を表している。火力発電所が多く立地する場所として、最も適切なものはどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "日本の主な火力発電所の立地（例）",
+        "caption": "日本の地形と工業",
+        "fills": {
+          "JP-13": "#fde68a",
+          "JP-14": "#fde68a",
+          "JP-22": "#fde68a",
+          "JP-23": "#fde68a",
+          "JP-27": "#fde68a",
+          "JP-28": "#fde68a",
+          "JP-33": "#fde68a",
+          "JP-34": "#fde68a",
+          "JP-35": "#fde68a",
+          "JP-40": "#fde68a"
+        },
+        "labels": [
+          {
+            "lon": 136,
+            "lat": 33.4,
+            "text": "C"
+          }
+        ],
         "points": [
+          {
+            "lon": 138.3,
+            "lat": 36.2,
+            "label": "B"
+          },
           {
             "lon": 139.9,
             "lat": 35.6,
@@ -25079,7 +37819,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地熱発電所の立地である。"
         ]
       ],
-      "explanation": "発電所の立地は、発電の方法によって大きくちがう。"
+      "explanation": "発電所の立地は、発電の方法によって大きくちがう。",
+      "set": "geo-11-m02"
     },
     {
       "level": "exam",
@@ -25134,7 +37875,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "最も低いのは大豆である。"
         ]
       ],
-      "explanation": "日本の食料自給率（カロリーベース）は、約4割にとどまっている。"
+      "explanation": "日本の食料自給率（カロリーベース）は、約4割にとどまっている。",
+      "set": "geo-11-m08"
     },
     {
       "level": "exam",
@@ -25219,14 +37961,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "遠洋漁業が減った理由ではない。"
         ]
       ],
-      "explanation": "近年は、育てる漁業（養殖業・栽培漁業）にも力が入れられている。"
+      "explanation": "近年は、育てる漁業（養殖業・栽培漁業）にも力が入れられている。",
+      "set": "geo-11-m09"
     },
     {
       "level": "exam",
       "text": "次の地図中のCの範囲に、帯のように連なる工業のさかんな地域を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "日本の工業のさかんな地域",
+        "caption": "日本の地形と工業",
         "fills": {
           "JP-13": "#fde68a",
           "JP-14": "#fde68a",
@@ -25244,6 +37987,29 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lon": 136,
             "lat": 33.4,
             "text": "C"
+          }
+        ],
+        "points": [
+          {
+            "lon": 138.3,
+            "lat": 36.2,
+            "label": "B"
+          },
+          {
+            "lon": 139.9,
+            "lat": 35.6,
+            "text": "東京湾"
+          },
+          {
+            "lon": 136.8,
+            "lat": 34.9,
+            "text": "伊勢湾"
+          },
+          {
+            "lon": 135.3,
+            "lat": 34.6,
+            "text": "大阪湾",
+            "side": "left"
           }
         ]
       },
@@ -25269,7 +38035,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アメリカのICT産業の集まる地域。"
         ]
       ],
-      "explanation": "太平洋ベルトには、日本の人口と工業の多くが集まっている。"
+      "explanation": "太平洋ベルトには、日本の人口と工業の多くが集まっている。",
+      "set": "geo-11-m02"
     },
     {
       "level": "exam",
@@ -25318,7 +38085,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "静岡県の工業地域で、楽器やオートバイなどが知られる。"
         ]
       ],
-      "explanation": "工業地帯・地域ごとに、さかんな工業の種類がちがう。"
+      "explanation": "工業地帯・地域ごとに、さかんな工業の種類がちがう。",
+      "set": "geo-11-m10"
     },
     {
       "level": "exam",
@@ -25362,7 +38130,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "1人を運ぶときに出す二酸化炭素が最も多い。"
         ]
       ],
-      "explanation": "二酸化炭素を減らすため、自動車から鉄道や船に輸送を切りかえる取り組み（モーダルシフト）が進められている。"
+      "explanation": "二酸化炭素を減らすため、自動車から鉄道や船に輸送を切りかえる取り組み（モーダルシフト）が進められている。",
+      "set": "geo-11-m11"
     },
     {
       "level": "exam",
@@ -25411,7 +38180,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表の3行目にある。"
         ]
       ],
-      "explanation": "日本の貿易の大部分は、重さで見ると船による輸送である。"
+      "explanation": "日本の貿易の大部分は、重さで見ると船による輸送である。",
+      "set": "geo-11-m12"
     },
     {
       "level": "exam",
@@ -25445,7 +38215,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "1200000÷6000＝200。",
         "答えは200人/km²。"
       ],
-      "explanation": "日本全体の人口密度は、約330人/km²である。"
+      "explanation": "日本全体の人口密度は、約330人/km²である。",
+      "set": "geo-11-m13"
     },
     {
       "level": "exam",
@@ -25493,7 +38264,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "過密の問題である。"
         ]
       ],
-      "explanation": "過疎の地域では、地域おこしの取り組みが行われている。"
+      "explanation": "過疎の地域では、地域おこしの取り組みが行われている。",
+      "set": "geo-11-m14"
     },
     {
       "level": "exam",
@@ -25572,7 +38344,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "魚の資源を守ることにふれている。"
         ]
       ],
-      "explanation": "クロマグロなどは、国際的な会議で漁獲量が決められ、資源が回復しつつある。"
+      "explanation": "クロマグロなどは、国際的な会議で漁獲量が決められ、資源が回復しつつある。",
+      "set": "geo-11-m09"
     },
     {
       "level": "exam",
@@ -25610,7 +38383,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "日本海側は多く、太平洋側は少ないことを説明している。"
         ]
       ],
-      "explanation": "日本海側は、世界でも有数の豪雪地帯である。"
+      "explanation": "日本海側は、世界でも有数の豪雪地帯である。",
+      "set": "geo-11-m15"
     },
     {
       "level": "exam",
@@ -25625,7 +38399,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         "rows": [
           [
-            "火力",
+            "X",
             "約7割"
           ],
           [
@@ -25653,7 +38427,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "影響を受けやすいことや二酸化炭素などの課題を書いている。"
         ]
       ],
-      "explanation": "再生可能エネルギーを増やすことは、エネルギーの自給にもつながる。"
+      "explanation": "再生可能エネルギーを増やすことは、エネルギーの自給にもつながる。",
+      "set": "geo-11-m07"
     },
     {
       "level": "exam",
@@ -25702,7 +38477,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "国内の生産が少ないことにふれている。"
         ]
       ],
-      "explanation": "食料の多くを輸入にたよると、外国の不作や紛争の影響を受けやすい。"
+      "explanation": "食料の多くを輸入にたよると、外国の不作や紛争の影響を受けやすい。",
+      "set": "geo-11-m08"
     },
     {
       "level": "exam",
@@ -25727,7 +38503,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "働く世代の減少や社会保障の負担にふれている。"
         ]
       ],
-      "explanation": "少子高齢化への対策として、子育ての支援や高齢者が働きやすい環境づくりが進められている。"
+      "explanation": "少子高齢化への対策として、子育ての支援や高齢者が働きやすい環境づくりが進められている。",
+      "set": "geo-11-m06"
     },
     {
       "level": "exam",
@@ -25769,7 +38546,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "過疎と過密の両方にふれている。"
         ]
       ],
-      "explanation": "人口の移動のかたよりは、地域ごとにちがう課題を生んでいる。"
+      "explanation": "人口の移動のかたよりは、地域ごとにちがう課題を生んでいる。",
+      "set": "geo-11-m16"
     },
     {
       "level": "exam",
@@ -25840,7 +38618,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "水かさが一気に増すことにふれている。"
         ]
       ],
-      "explanation": "堤防やダム、遊水地などで、洪水を防ぐ工夫がされている。"
+      "explanation": "堤防やダム、遊水地などで、洪水を防ぐ工夫がされている。",
+      "set": "geo-11-m03"
     },
     {
       "level": "exam",
@@ -25883,7 +38662,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地球温暖化の対策であることを書いている。"
         ]
       ],
-      "explanation": "トラックの運転手の不足も、輸送の切りかえを進める理由の1つである。"
+      "explanation": "トラックの運転手の不足も、輸送の切りかえを進める理由の1つである。",
+      "set": "geo-11-m17"
     },
     {
       "level": "exam",
@@ -25926,7 +38706,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "価格の面で不利になることを書いている。"
         ]
       ],
-      "explanation": "日本では、品質の高い農産物をつくって、ブランド化する取り組みが進められている。"
+      "explanation": "日本では、品質の高い農産物をつくって、ブランド化する取り組みが進められている。",
+      "set": "geo-11-m18"
     },
     {
       "level": "exam",
@@ -25951,7 +38732,571 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地震や火山が多いことにふれている。"
         ]
       ],
-      "explanation": "日本は、太平洋を取り囲む環太平洋造山帯の一部で、火山や温泉が多い。"
+      "explanation": "日本は、太平洋を取り囲む環太平洋造山帯の一部で、火山や温泉が多い。",
+      "set": "geo-11-m19"
+    },
+    {
+      "level": "exam",
+      "text": "日本の自然災害の表で、冷害の原因として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本の自然災害",
+        "columns": [
+          "災害",
+          "主な原因"
+        ],
+        "rows": [
+          [
+            "地震・津波",
+            "プレートの境目に位置している"
+          ],
+          [
+            "X",
+            "梅雨や台風による大雨"
+          ],
+          [
+            "冷害",
+            "夏の低温（東北地方のやませなど）"
+          ]
+        ]
+      },
+      "read": [
+        "表の「冷害」の行を見る。",
+        "夏の低温（東北地方のやませなど）と書かれている。"
+      ],
+      "choices": [
+        [
+          "夏の低温",
+          "東北地方の太平洋側では、やませがふくと低温になる。"
+        ],
+        [
+          "梅雨や台風による大雨",
+          "表のXの災害の原因。"
+        ],
+        [
+          "プレートの境目に位置している",
+          "地震・津波の原因。"
+        ],
+        [
+          "冬の大雪",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "やませは、夏に東北地方の太平洋側にふく冷たく湿った風である。",
+      "added": true,
+      "set": "geo-11-m04"
+    },
+    {
+      "level": "exam",
+      "text": "川が山地から海へ流れる間にできる地形の図で、川が山地から平地に出た所にできる、扇の形の地形を何というか。",
+      "figure": {
+        "type": "diagram",
+        "name": "riverLandforms"
+      },
+      "read": [
+        "図で、山地と平地の境目を見る。",
+        "そこに、土砂がつもった扇の形の地形がある。"
+      ],
+      "choices": [
+        [
+          "扇状地",
+          "水はけがよく、果樹園に使われることが多い。"
+        ],
+        [
+          "三角州",
+          "川が海に出る所にできる地形。"
+        ],
+        [
+          "リアス海岸",
+          "山地が海にしずんでできた海岸。"
+        ],
+        [
+          "台地",
+          "図の地形とはちがう。"
+        ]
+      ],
+      "explanation": "扇状地は、山梨県の甲府盆地などで見られる。",
+      "added": true,
+      "set": "geo-11-m05"
+    },
+    {
+      "level": "exam",
+      "text": "主な工業地帯・地域の特色の表で、化学工業の割合が大きいのはどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "主な工業地帯・地域の特色",
+        "columns": [
+          "工業地帯・地域",
+          "特色"
+        ],
+        "rows": [
+          [
+            "X",
+            "自動車工業がさかんで、製造品出荷額が日本一"
+          ],
+          [
+            "阪神工業地帯",
+            "金属工業の割合が比較的大きい"
+          ],
+          [
+            "京葉工業地域",
+            "化学工業の割合が大きい"
+          ]
+        ]
+      },
+      "read": [
+        "表の「特色」の列から、化学工業を探す。",
+        "その行は京葉工業地域である。"
+      ],
+      "choices": [
+        [
+          "京葉工業地域",
+          "千葉県の東京湾岸に石油化学コンビナートがある。"
+        ],
+        [
+          "阪神工業地帯",
+          "金属工業の割合が比較的大きい。"
+        ],
+        [
+          "中京工業地帯",
+          "表のXで、自動車工業がさかん。"
+        ],
+        [
+          "北九州工業地域",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "工業地帯・地域ごとに、さかんな工業の種類がちがう。",
+      "added": true,
+      "set": "geo-11-m10"
+    },
+    {
+      "level": "exam",
+      "text": "1人を1km運ぶときに出す二酸化炭素のグラフで、自家用車は鉄道のおよそ何倍か。",
+      "figure": {
+        "type": "bars",
+        "unit": "g",
+        "items": [
+          [
+            "鉄道",
+            20
+          ],
+          [
+            "バス",
+            70
+          ],
+          [
+            "自家用車",
+            130
+          ]
+        ],
+        "caption": "1人を1km運ぶときに出す二酸化炭素（例の数値）",
+        "max": 150
+      },
+      "read": [
+        "グラフから、自家用車は130、鉄道は20である。",
+        "130を20でわると、6.5になる。"
+      ],
+      "choices": [
+        [
+          "およそ6.5倍",
+          "130÷20＝6.5。"
+        ],
+        [
+          "およそ2倍",
+          "グラフの数とちがう。"
+        ],
+        [
+          "およそ3.5倍",
+          "バスと鉄道の差。"
+        ],
+        [
+          "同じくらい",
+          "グラフでは、大きな差がある。"
+        ]
+      ],
+      "explanation": "鉄道やバスを使うと、二酸化炭素の排出を減らせる。",
+      "added": true,
+      "set": "geo-11-m11"
+    },
+    {
+      "level": "exam",
+      "text": "輸送手段の特色の表で、「戸口から戸口まで運べる」輸送手段はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "輸送手段の特色",
+        "columns": [
+          "輸送手段",
+          "特色"
+        ],
+        "rows": [
+          [
+            "X",
+            "重くてかさばる原料や燃料を、大量に安く運べる"
+          ],
+          [
+            "航空機",
+            "軽くて高価な品物を、速く運べる"
+          ],
+          [
+            "トラック",
+            "戸口から戸口まで運べる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「特色」の列から、その説明を探す。",
+        "その行はトラックである。"
+      ],
+      "choices": [
+        [
+          "トラック",
+          "国内の貨物輸送で最も多く使われる。"
+        ],
+        [
+          "航空機",
+          "軽くて高価な品物を速く運ぶ。"
+        ],
+        [
+          "船",
+          "表のXで、重い原料を大量に安く運ぶ。"
+        ],
+        [
+          "鉄道",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "品物の重さや急ぎぐあいによって、輸送手段を使い分ける。",
+      "added": true,
+      "set": "geo-11-m12"
+    },
+    {
+      "level": "exam",
+      "text": "ある県の人口と面積の表で、この県の面積として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある県の人口と面積（例の数値）",
+        "columns": [
+          "",
+          "値"
+        ],
+        "rows": [
+          [
+            "人口",
+            "120万人"
+          ],
+          [
+            "面積",
+            "6000km²"
+          ]
+        ]
+      },
+      "read": [
+        "表の「面積」の行を見る。",
+        "6000km²と書かれている。"
+      ],
+      "choices": [
+        [
+          "6000km²",
+          "人口密度を求めるときに、人口をわる数。"
+        ],
+        [
+          "120万km²",
+          "人口の数とまちがえている。"
+        ],
+        [
+          "600km²",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "200km²",
+          "人口密度の数とまちがえている。"
+        ]
+      ],
+      "explanation": "人口密度は、人口を面積でわって、1km²あたりの人数として求める。",
+      "added": true,
+      "set": "geo-11-m13"
+    },
+    {
+      "level": "exam",
+      "text": "過密と過疎の表で、過密の問題が起きている場所として示されているのはどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "過密と過疎",
+        "columns": [
+          "",
+          "起こる地域",
+          "主な問題"
+        ],
+        "rows": [
+          [
+            "過密",
+            "大都市",
+            "交通渋滞・住宅の不足・ごみの増加"
+          ],
+          [
+            "過疎",
+            "山間部や離島",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「過密」の行を見る。",
+        "大都市と書かれている。"
+      ],
+      "choices": [
+        [
+          "大都市",
+          "人口が集中しすぎている。"
+        ],
+        [
+          "山間部や離島",
+          "資料では、過疎の地域。"
+        ],
+        [
+          "農村",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "無人島",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "過密の大都市と過疎の地域では、ちがう課題が起きている。",
+      "added": true,
+      "set": "geo-11-m14"
+    },
+    {
+      "level": "exam",
+      "text": "雨温図Ⅰ・Ⅱのうち、冬の降水量が多いのはどちらか。",
+      "figure": {
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "joetsu",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "tokyo",
+            "hideName": true,
+            "label": "Ⅱ"
+          }
+        ]
+      },
+      "read": [
+        "2つの雨温図の冬（12〜2月）の降水量の棒をくらべる。",
+        "Ⅰは冬の棒が高い。"
+      ],
+      "choices": [
+        [
+          "Ⅰ",
+          "日本海側の上越で、冬に雪が多い。"
+        ],
+        [
+          "Ⅱ",
+          "太平洋側の東京で、冬は乾燥する。"
+        ],
+        [
+          "どちらも同じ",
+          "雨温図では、ちがう。"
+        ],
+        [
+          "どちらも冬は雨が降らない",
+          "雨温図とはちがう。"
+        ]
+      ],
+      "explanation": "冬の北西の季節風は、日本海側に雪を降らせる。",
+      "added": true,
+      "set": "geo-11-m15"
+    },
+    {
+      "level": "exam",
+      "text": "山間部の村と大都市の課題の表で、山間部の村の課題として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "山間部の村と大都市の課題",
+        "columns": [
+          "地域",
+          "人口の変化",
+          "課題"
+        ],
+        "rows": [
+          [
+            "山間部の村",
+            "若い人が出ていき、減っている",
+            "学校の統合、バスの減便"
+          ],
+          [
+            "大都市",
+            "人が集まり、増えている",
+            "交通渋滞、住宅の不足"
+          ]
+        ]
+      },
+      "read": [
+        "表の「山間部の村」の行を見る。",
+        "学校の統合、バスの減便と書かれている。"
+      ],
+      "choices": [
+        [
+          "学校の統合、バスの減便",
+          "人口が減り、くらしのサービスを保てなくなる。"
+        ],
+        [
+          "交通渋滞、住宅の不足",
+          "資料では、大都市の課題。"
+        ],
+        [
+          "人が集まり、増えている",
+          "大都市の人口の変化。"
+        ],
+        [
+          "工場が増えすぎる",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "過疎の地域では、地域おこしの取り組みが行われている。",
+      "added": true,
+      "set": "geo-11-m16"
+    },
+    {
+      "level": "exam",
+      "text": "輸送手段と二酸化炭素の表で、二酸化炭素の排出が最も少ない輸送手段はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "輸送手段と二酸化炭素（例の数値）",
+        "columns": [
+          "輸送手段",
+          "1tを1km運ぶときに出す二酸化炭素"
+        ],
+        "rows": [
+          [
+            "トラック",
+            "約200g"
+          ],
+          [
+            "船",
+            "約40g"
+          ],
+          [
+            "鉄道",
+            "約20g"
+          ]
+        ]
+      },
+      "read": [
+        "表の数をくらべる。",
+        "鉄道の約20gが最も少ない。"
+      ],
+      "choices": [
+        [
+          "鉄道",
+          "トラックの約10分の1。"
+        ],
+        [
+          "トラック",
+          "約200gで最も多い。"
+        ],
+        [
+          "船",
+          "資料では、約40g。"
+        ],
+        [
+          "3つとも同じ",
+          "表では、ちがう。"
+        ]
+      ],
+      "explanation": "トラックから鉄道や船へ切りかえることを、モーダルシフトという。",
+      "added": true,
+      "set": "geo-11-m17"
+    },
+    {
+      "level": "exam",
+      "text": "日本と外国の農家1戸あたりの耕地面積の表で、耕地面積が最も広い国はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本と外国の農家1戸あたりの耕地面積（例の数値）",
+        "columns": [
+          "国",
+          "耕地面積"
+        ],
+        "rows": [
+          [
+            "日本",
+            "約3ha"
+          ],
+          [
+            "アメリカ",
+            "約180ha"
+          ],
+          [
+            "オーストラリア",
+            "約4000ha"
+          ]
+        ]
+      },
+      "read": [
+        "表の面積をくらべる。",
+        "オーストラリアの約4000haが最も広い。"
+      ],
+      "choices": [
+        [
+          "オーストラリア",
+          "日本の1000倍以上。"
+        ],
+        [
+          "アメリカ",
+          "資料では、約180ha。"
+        ],
+        [
+          "日本",
+          "約3haで最もせまい。"
+        ],
+        [
+          "3つとも同じ",
+          "表では、ちがう。"
+        ]
+      ],
+      "explanation": "耕地のせまい日本の農業は、生産の費用が高くなりやすい。",
+      "added": true,
+      "set": "geo-11-m18"
+    },
+    {
+      "level": "exam",
+      "text": "プレートのしずみこみの図で、しずみこんでいるのはどちらのプレートか。",
+      "figure": {
+        "type": "diagram",
+        "name": "plateSubduction"
+      },
+      "read": [
+        "図で、プレートが下にもぐりこんでいる所を見る。",
+        "海のプレートが、陸のプレートの下にしずみこんでいる。"
+      ],
+      "choices": [
+        [
+          "海のプレート",
+          "重い海のプレートが下にもぐる。"
+        ],
+        [
+          "陸のプレート",
+          "上にのっている。"
+        ],
+        [
+          "どちらもしずまない",
+          "資料では、図とはちがう。"
+        ],
+        [
+          "両方が上にもり上がる",
+          "資料では、図とはちがう。"
+        ]
+      ],
+      "explanation": "しずみこむ所では、地震や火山の活動が活発になる。",
+      "added": true,
+      "set": "geo-11-m19"
     }
   ],
   'geo-12': [
@@ -25960,7 +39305,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAの火山には、世界最大級のカルデラがある。この火山を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "九州地方の火山",
+        "caption": "九州地方",
         "view": {
           "lon": [
             128.5,
@@ -25971,6 +39316,22 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             34.2
           ]
         },
+        "fills": {
+          "JP-46": "#fde68a",
+          "JP-45": "#fde68a"
+        },
+        "labels": [
+          {
+            "lon": 131.15,
+            "lat": 31.95,
+            "text": "C"
+          },
+          {
+            "lon": 130.4,
+            "lat": 33.25,
+            "text": "G"
+          }
+        ],
         "points": [
           {
             "lon": 131.08,
@@ -25981,6 +39342,11 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lon": 130.66,
             "lat": 31.59,
             "label": "B"
+          },
+          {
+            "lon": 130.88,
+            "lat": 33.88,
+            "label": "E"
           }
         ]
       },
@@ -26006,14 +39372,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "静岡県と山梨県の境にある火山。"
         ]
       ],
-      "explanation": "カルデラは、火山の噴火で地下のマグマが出たあとに、地面が落ちこんでできた大きなくぼ地である。"
+      "explanation": "カルデラは、火山の噴火で地下のマグマが出たあとに、地面が落ちこんでできた大きなくぼ地である。",
+      "set": "geo-12-m01"
     },
     {
       "level": "exam",
       "text": "地図中のCの地域に広がる、火山の噴出物が積もってできた台地を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "九州地方の南部",
+        "caption": "九州地方",
         "view": {
           "lon": [
             128.5,
@@ -26030,9 +39397,31 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
-            "lon": 130.9,
-            "lat": 31.6,
+            "lon": 131.15,
+            "lat": 31.95,
             "text": "C"
+          },
+          {
+            "lon": 130.4,
+            "lat": 33.25,
+            "text": "G"
+          }
+        ],
+        "points": [
+          {
+            "lon": 131.08,
+            "lat": 32.88,
+            "label": "A"
+          },
+          {
+            "lon": 130.66,
+            "lat": 31.59,
+            "label": "B"
+          },
+          {
+            "lon": 130.88,
+            "lat": 33.88,
+            "label": "E"
           }
         ]
       },
@@ -26058,7 +39447,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "川が山地から平地に出る所にできる地形。"
         ]
       ],
-      "explanation": "シラス台地は水もちが悪く稲作に向かないため、畑作や畜産がさかんになった。"
+      "explanation": "シラス台地は水もちが悪く稲作に向かないため、畑作や畜産がさかんになった。",
+      "set": "geo-12-m01"
     },
     {
       "level": "exam",
@@ -26133,7 +39523,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "飼育数の割合が大きい。"
         ]
       ],
-      "explanation": "南九州の畜産は、シラス台地の畑で育てる飼料作物などにも支えられている。"
+      "explanation": "南九州の畜産は、シラス台地の畑で育てる飼料作物などにも支えられている。",
+      "set": "geo-12-m02"
     },
     {
       "level": "exam",
@@ -26166,7 +39557,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "日本海側の気候の特色である。"
         ]
       ],
-      "explanation": "Dは鹿児島で、温暖な気候を生かした農業や、台風への備えが見られる。"
+      "explanation": "Dは鹿児島で、温暖な気候を生かした農業や、台風への備えが見られる。",
+      "set": "geo-12-m03"
     },
     {
       "level": "exam",
@@ -26215,14 +39607,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "大都市の近くで野菜などをつくる農業。"
         ]
       ],
-      "explanation": "促成栽培の野菜は、大都市の市場に航空機やトラックで運ばれる。"
+      "explanation": "促成栽培の野菜は、大都市の市場に航空機やトラックで運ばれる。",
+      "set": "geo-12-m04"
     },
     {
       "level": "exam",
       "text": "地図中のEの都市を中心に発達した工業地域の、明治時代の始まりの工場として、最も適切なものはどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "九州地方の北部",
+        "caption": "九州地方",
         "view": {
           "lon": [
             128.5,
@@ -26233,7 +39626,33 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             34.2
           ]
         },
+        "fills": {
+          "JP-46": "#fde68a",
+          "JP-45": "#fde68a"
+        },
+        "labels": [
+          {
+            "lon": 131.15,
+            "lat": 31.95,
+            "text": "C"
+          },
+          {
+            "lon": 130.4,
+            "lat": 33.25,
+            "text": "G"
+          }
+        ],
         "points": [
+          {
+            "lon": 131.08,
+            "lat": 32.88,
+            "label": "A"
+          },
+          {
+            "lon": 130.66,
+            "lat": 31.59,
+            "label": "B"
+          },
           {
             "lon": 130.88,
             "lat": 33.88,
@@ -26263,7 +39682,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "栃木県の銅山で、製鉄所ではない。"
         ]
       ],
-      "explanation": "八幡製鉄所は、近くの筑豊炭田の石炭と、中国から輸入した鉄鉱石を使った。"
+      "explanation": "八幡製鉄所は、近くの筑豊炭田の石炭と、中国から輸入した鉄鉱石を使った。",
+      "set": "geo-12-m01"
     },
     {
       "level": "exam",
@@ -26338,7 +39758,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "どちらの年も最大ではない。"
         ]
       ],
-      "explanation": "九州地方には、自動車の工場が多く進出している。"
+      "explanation": "九州地方には、自動車の工場が多く進出している。",
+      "set": "geo-12-m05"
     },
     {
       "level": "exam",
@@ -26383,7 +39804,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ICとは別の工業である。"
         ]
       ],
-      "explanation": "ICは小さく軽いので、空港や高速道路の近くの工場から運ばれる。"
+      "explanation": "ICは小さく軽いので、空港や高速道路の近くの工場から運ばれる。",
+      "set": "geo-12-m06"
     },
     {
       "level": "exam",
@@ -26432,7 +39854,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "水俣病の原因ではない。"
         ]
       ],
-      "explanation": "水俣市は、公害の経験を生かした環境へのとり組みで知られている。"
+      "explanation": "水俣市は、公害の経験を生かした環境へのとり組みで知られている。",
+      "set": "geo-12-m07"
     },
     {
       "level": "exam",
@@ -26466,7 +39889,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "観光がさかんな理由ではない。"
         ]
       ],
-      "explanation": "沖縄県には、アメリカ軍の基地が多く集まっていることも課題である。"
+      "explanation": "沖縄県には、アメリカ軍の基地が多く集まっていることも課題である。",
+      "set": "geo-12-m08"
     },
     {
       "level": "exam",
@@ -26515,7 +39939,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "沖縄は雨が多い。"
         ]
       ],
-      "explanation": "最近の沖縄の家は、鉄筋コンクリートでつくられたものが多い。"
+      "explanation": "最近の沖縄の家は、鉄筋コンクリートでつくられたものが多い。",
+      "set": "geo-12-m09"
     },
     {
       "level": "exam",
@@ -26564,7 +39989,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "人口は九州で最大である。"
         ]
       ],
-      "explanation": "福岡市のような、地方の政治や経済の中心となる都市を、地方中枢都市という。"
+      "explanation": "福岡市のような、地方の政治や経済の中心となる都市を、地方中枢都市という。",
+      "set": "geo-12-m10"
     },
     {
       "level": "exam",
@@ -26606,14 +40032,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "1990年代からの取り組みで、最も新しい。"
         ]
       ],
-      "explanation": "北九州市は、公害を克服した経験を、アジアの都市の環境の改善にも生かしている。"
+      "explanation": "北九州市は、公害を克服した経験を、アジアの都市の環境の改善にも生かしている。",
+      "set": "geo-12-m11"
     },
     {
       "level": "exam",
       "text": "次の地図中のGの平野は、九州地方を代表する米の産地である。この平野で、米の収穫のあとに同じ田で小麦などを育てることを何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "九州地方の北部の平野",
+        "caption": "九州地方",
         "view": {
           "lon": [
             128.5,
@@ -26624,11 +40051,37 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             34.2
           ]
         },
+        "fills": {
+          "JP-46": "#fde68a",
+          "JP-45": "#fde68a"
+        },
         "labels": [
+          {
+            "lon": 131.15,
+            "lat": 31.95,
+            "text": "C"
+          },
           {
             "lon": 130.4,
             "lat": 33.25,
             "text": "G"
+          }
+        ],
+        "points": [
+          {
+            "lon": 131.08,
+            "lat": 32.88,
+            "label": "A"
+          },
+          {
+            "lon": 130.66,
+            "lat": 31.59,
+            "label": "B"
+          },
+          {
+            "lon": 130.88,
+            "lat": 33.88,
+            "label": "E"
           }
         ]
       },
@@ -26654,7 +40107,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "出荷の時期を早める栽培方法。"
         ]
       ],
-      "explanation": "Gの筑紫平野には、クリークとよばれる水路が多く見られる。"
+      "explanation": "Gの筑紫平野には、クリークとよばれる水路が多く見られる。",
+      "set": "geo-12-m01"
     },
     {
       "level": "exam",
@@ -26692,7 +40146,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "16＋12＋16＝44。",
         "答えは44万t。"
       ],
-      "explanation": "九州地方では、北部の平野で稲作が、南部で畜産や畑作がさかんである。"
+      "explanation": "九州地方では、北部の平野で稲作が、南部で畜産や畑作がさかんである。",
+      "set": "geo-12-m12"
     },
     {
       "level": "exam",
@@ -26737,7 +40192,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ダムの水の力を利用する発電。"
         ]
       ],
-      "explanation": "地熱発電は、天候に左右されずに発電できる再生可能エネルギーである。"
+      "explanation": "地熱発電は、天候に左右されずに発電できる再生可能エネルギーである。",
+      "set": "geo-12-m13"
     },
     {
       "level": "exam",
@@ -26791,7 +40247,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "グラフの上位は工業製品である。"
         ]
       ],
-      "explanation": "空港の近くには、ICの工場が多く立地している。"
+      "explanation": "空港の近くには、ICの工場が多く立地している。",
+      "set": "geo-12-m14"
     },
     {
       "level": "exam",
@@ -26830,7 +40287,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "稲作に向かず、畑作や畜産が行われることを書いている。"
         ]
       ],
-      "explanation": "かんがい用の水路が整えられ、野菜の栽培も増えている。"
+      "explanation": "かんがい用の水路が整えられ、野菜の栽培も増えている。",
+      "set": "geo-12-m15"
     },
     {
       "level": "exam",
@@ -26899,7 +40357,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "機械工業が中心になったことを書いている。"
         ]
       ],
-      "explanation": "九州北部には、自動車の組み立て工場が多い。"
+      "explanation": "九州北部には、自動車の組み立て工場が多い。",
+      "set": "geo-12-m05"
     },
     {
       "level": "exam",
@@ -26942,17 +40401,18 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "環境を大切にするまちづくりを書いている。"
         ]
       ],
-      "explanation": "公害の経験を伝えることは、同じ被害をくり返さないために大切である。"
+      "explanation": "公害の経験を伝えることは、同じ被害をくり返さないために大切である。",
+      "set": "geo-12-m16"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の雨温図Hは、鹿児島のものである。九州地方の南部で、台風への備えが必要な理由を、雨温図から読み取れることにふれて書きなさい。",
+      "text": "次の雨温図Dは、鹿児島のものである。九州地方の南部で、台風への備えが必要な理由を、雨温図から読み取れることにふれて書きなさい。",
       "figure": {
         "type": "climate",
         "station": "kagoshima",
         "hideName": true,
-        "label": "H"
+        "label": "D"
       },
       "read": [
         "棒（降水量）は、梅雨の6月と、台風が多い8〜9月に多い。",
@@ -26969,7 +40429,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "台風の通り道であることを書いている。"
         ]
       ],
-      "explanation": "桜島の火山灰も、鹿児島のくらしに影響をあたえている。"
+      "explanation": "桜島の火山灰も、鹿児島のくらしに影響をあたえている。",
+      "set": "geo-12-m03"
     },
     {
       "level": "exam",
@@ -27011,7 +40472,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ほかの産地の出荷が少ない時期であることにふれている。"
         ]
       ],
-      "explanation": "温暖な気候を生かし、燃料の費用をおさえながら、ビニールハウスで栽培している。"
+      "explanation": "温暖な気候を生かし、燃料の費用をおさえながら、ビニールハウスで栽培している。",
+      "set": "geo-12-m17"
     },
     {
       "level": "exam",
@@ -27064,7 +40526,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "小さく軽く高価なことにふれている。"
         ]
       ],
-      "explanation": "重い原料を使う鉄鋼業は、船で運びやすい臨海部に立地する。"
+      "explanation": "重い原料を使う鉄鋼業は、船で運びやすい臨海部に立地する。",
+      "set": "geo-12-m18"
     },
     {
       "level": "exam",
@@ -27103,7 +40566,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "騒音や事故、土地の利用などの課題を書いている。"
         ]
       ],
-      "explanation": "沖縄県は、1972年にアメリカから日本に返還された。"
+      "explanation": "沖縄県は、1972年にアメリカから日本に返還された。",
+      "set": "geo-12-m19"
     },
     {
       "level": "exam",
@@ -27142,7 +40606,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ごみや資源の問題にふれている。"
         ]
       ],
-      "explanation": "資源をくり返し使い、ごみを減らす社会を、循環型社会という。"
+      "explanation": "資源をくり返し使い、ごみを減らす社会を、循環型社会という。",
+      "set": "geo-12-m20"
     },
     {
       "level": "exam",
@@ -27185,7 +40650,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "二酸化炭素や天候についての利点を書いている。"
         ]
       ],
-      "explanation": "地熱発電所は、国立公園や温泉地の近くに多いため、開発には地域との話し合いが必要である。"
+      "explanation": "地熱発電所は、国立公園や温泉地の近くに多いため、開発には地域との話し合いが必要である。",
+      "set": "geo-12-m21"
     },
     {
       "level": "exam",
@@ -27224,7 +40690,974 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "人や物の行き来にふれている。"
         ]
       ],
-      "explanation": "福岡市からソウルまでの距離は、福岡市から東京までの距離より近い。"
+      "explanation": "福岡市からソウルまでの距離は、福岡市から東京までの距離より近い。",
+      "set": "geo-12-m22"
+    },
+    {
+      "level": "exam",
+      "text": "家畜の飼育数の都道府県別の割合のグラフで、豚の飼育数が最も多い県はどこか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "豚",
+            "parts": [
+              [
+                "鹿児島",
+                13
+              ],
+              [
+                "宮崎",
+                9
+              ],
+              [
+                "北海道",
+                8
+              ],
+              [
+                "その他",
+                70
+              ]
+            ]
+          },
+          {
+            "label": "肉用若鶏",
+            "parts": [
+              [
+                "鹿児島",
+                20
+              ],
+              [
+                "宮崎",
+                20
+              ],
+              [
+                "岩手",
+                15
+              ],
+              [
+                "その他",
+                45
+              ]
+            ]
+          }
+        ],
+        "caption": "家畜の飼育数の都道府県別の割合（例の数値）"
+      },
+      "read": [
+        "グラフの「豚」の帯を見る。",
+        "鹿児島が13％で最も多い。"
+      ],
+      "choices": [
+        [
+          "鹿児島県",
+          "シラス台地などで畜産がさかん。"
+        ],
+        [
+          "宮崎県",
+          "豚は9％で2番目。"
+        ],
+        [
+          "北海道",
+          "資料では、豚は8％。"
+        ],
+        [
+          "岩手県",
+          "肉用若鶏の帯にある県。"
+        ]
+      ],
+      "explanation": "南九州は、豚や肉用若鶏、肉用牛の飼育がさかんな地域である。",
+      "added": true,
+      "set": "geo-12-m02"
+    },
+    {
+      "level": "exam",
+      "text": "宮崎平野の野菜づくりの表で、主な作物として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "宮崎平野の野菜づくり",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "気候",
+            "冬でも温暖"
+          ],
+          [
+            "方法",
+            "ビニールハウスを使い、ほかの産地より早い時期に出荷する（X）"
+          ],
+          [
+            "主な作物",
+            "きゅうり・ピーマン"
+          ]
+        ]
+      },
+      "read": [
+        "表の「主な作物」の行を見る。",
+        "きゅうり・ピーマンと書かれている。"
+      ],
+      "choices": [
+        [
+          "ピーマン",
+          "冬でも暖かい気候を生かして栽培する。"
+        ],
+        [
+          "キャベツ",
+          "表には書かれていない。"
+        ],
+        [
+          "りんご",
+          "すずしい地域の果物で、表にはない。"
+        ],
+        [
+          "米",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "冬でも温暖な宮崎平野では、ビニールハウスを使った野菜づくりがさかんである。",
+      "added": true,
+      "set": "geo-12-m04"
+    },
+    {
+      "level": "exam",
+      "text": "九州地方の工業の表で、1990年代から生産がさかんになった工業製品はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "九州地方の工業",
+        "columns": [
+          "時期",
+          "さかんになった工業"
+        ],
+        "rows": [
+          [
+            "1970年代から",
+            "IC（集積回路）"
+          ],
+          [
+            "1990年代から",
+            "自動車"
+          ]
+        ]
+      },
+      "read": [
+        "表の「1990年代から」の行を見る。",
+        "自動車と書かれている。"
+      ],
+      "choices": [
+        [
+          "自動車",
+          "北部を中心に自動車の工場が集まった。"
+        ],
+        [
+          "IC（集積回路）",
+          "1970年代からの工業製品。"
+        ],
+        [
+          "鉄鋼",
+          "表には書かれていない。"
+        ],
+        [
+          "せんい",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "九州地方には、ICの工場や自動車の工場が多く進出した。",
+      "added": true,
+      "set": "geo-12-m06"
+    },
+    {
+      "level": "exam",
+      "text": "水俣病の表で、水俣市が今進めていることとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "水俣病",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "場所",
+            "熊本県の水俣湾の周辺"
+          ],
+          [
+            "原因",
+            "X"
+          ],
+          [
+            "その後",
+            "水俣市は環境モデル都市として、環境を大切にするまちづくりを進めている"
+          ]
+        ]
+      },
+      "read": [
+        "表の「その後」の行を見る。",
+        "環境モデル都市として、環境を大切にするまちづくりを進めていると書かれている。"
+      ],
+      "choices": [
+        [
+          "環境を大切にするまちづくり",
+          "公害の経験を生かしている。"
+        ],
+        [
+          "工場を増やすまちづくり",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "水俣湾を埋め立てるまちづくり",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "人口を減らすまちづくり",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "水俣病は、工場の排水が原因で起きた四大公害病の1つである。",
+      "added": true,
+      "set": "geo-12-m07"
+    },
+    {
+      "level": "exam",
+      "text": "沖縄県の位置の地図で、Fの県の県庁所在地はどこか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "沖縄県の位置",
+        "marks": {
+          "JP-47": "F"
+        }
+      },
+      "read": [
+        "地図のFは、沖縄県である。",
+        "沖縄県の県庁所在地は那覇市である。"
+      ],
+      "choices": [
+        [
+          "那覇市",
+          "沖縄本島の南部にある。"
+        ],
+        [
+          "鹿児島市",
+          "鹿児島県の県庁所在地。"
+        ],
+        [
+          "福岡市",
+          "福岡県の県庁所在地。"
+        ],
+        [
+          "沖縄市",
+          "沖縄県の都市だが、県庁所在地ではない。"
+        ]
+      ],
+      "explanation": "沖縄県は、かつて琉球王国として独自の文化をもっていた。",
+      "added": true,
+      "set": "geo-12-m08"
+    },
+    {
+      "level": "exam",
+      "text": "沖縄県の伝統的な家の表で、屋根のつくりとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "沖縄県の伝統的な家",
+        "columns": [
+          "工夫",
+          "内容"
+        ],
+        "rows": [
+          [
+            "屋根",
+            "かわらをしっくいで固める"
+          ],
+          [
+            "まわり",
+            "石垣や木で家を囲む"
+          ],
+          [
+            "屋根の上",
+            "シーサーを置く"
+          ]
+        ]
+      },
+      "read": [
+        "表の「屋根」の行を見る。",
+        "かわらをしっくいで固めると書かれている。"
+      ],
+      "choices": [
+        [
+          "かわらをしっくいで固める",
+          "台風の強い風でかわらが飛ばないようにする。"
+        ],
+        [
+          "石垣や木で家を囲む",
+          "表では、家のまわりのこと。"
+        ],
+        [
+          "シーサーを置く",
+          "表では、屋根の上のこと。"
+        ],
+        [
+          "雪を落としやすく急にする",
+          "雪の多い地域の工夫。"
+        ]
+      ],
+      "explanation": "沖縄県の家は、台風の強い風に備えた工夫がされている。",
+      "added": true,
+      "set": "geo-12-m09"
+    },
+    {
+      "level": "exam",
+      "text": "福岡市の特色の表で、福岡市の人口として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "福岡市の特色",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "人口",
+            "約160万人で、九州地方で最大"
+          ],
+          [
+            "機関",
+            "国の出先機関や大きな企業の支社が集まる"
+          ],
+          [
+            "交通",
+            "空港・新幹線・港があり、アジアとの交流もさかん"
+          ]
+        ]
+      },
+      "read": [
+        "表の「人口」の行を見る。",
+        "約160万人で、九州地方で最大と書かれている。"
+      ],
+      "choices": [
+        [
+          "約160万人",
+          "九州地方で最も人口が多い都市。"
+        ],
+        [
+          "約16万人",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約1600万人",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約60万人",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "福岡市は、九州地方の政治や経済の中心の都市である。",
+      "added": true,
+      "set": "geo-12-m10"
+    },
+    {
+      "level": "exam",
+      "text": "北九州市のあゆみの表のできごとのうち、最も古いものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北九州市のあゆみ",
+        "columns": [
+          "できごと"
+        ],
+        "rows": [
+          [
+            "公害を克服し、エコタウンとしてリサイクルの工場を集める"
+          ],
+          [
+            "官営の八幡製鉄所が操業を始める"
+          ],
+          [
+            "工場のけむりで、空気がよごれる公害が深刻になる"
+          ]
+        ]
+      },
+      "read": [
+        "表の3つのできごとの時代を考える。",
+        "官営の八幡製鉄所が操業を始めたのは、1901年である。"
+      ],
+      "choices": [
+        [
+          "官営の八幡製鉄所が操業を始める",
+          "1901年に操業を始めた。"
+        ],
+        [
+          "公害が深刻になる",
+          "1960年代のできごと。"
+        ],
+        [
+          "エコタウンとしてリサイクルの工場を集める",
+          "1990年代からのできごと。"
+        ],
+        [
+          "3つとも同じころ",
+          "それぞれちがう時代。"
+        ]
+      ],
+      "explanation": "北九州市は、公害を克服した経験をアジアの都市に伝えている。",
+      "added": true,
+      "set": "geo-12-m11"
+    },
+    {
+      "level": "exam",
+      "text": "九州地方の3つの県の米の生産量の表で、佐賀県の米の生産量として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "九州地方の3つの県の米の生産量（例の数値）",
+        "columns": [
+          "県",
+          "米の生産量（万t）"
+        ],
+        "rows": [
+          [
+            "福岡県",
+            "16"
+          ],
+          [
+            "佐賀県",
+            "12"
+          ],
+          [
+            "熊本県",
+            "16"
+          ]
+        ]
+      },
+      "read": [
+        "表の「佐賀県」の行を見る。",
+        "12万tと書かれている。"
+      ],
+      "choices": [
+        [
+          "12万t",
+          "福岡県・熊本県の16万tより少ない。"
+        ],
+        [
+          "16万t",
+          "福岡県と熊本県の生産量。"
+        ],
+        [
+          "44万t",
+          "3つの県の合計。"
+        ],
+        [
+          "28万t",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "筑紫平野では、米のあとに小麦などをつくる二毛作が行われている。",
+      "added": true,
+      "set": "geo-12-m12"
+    },
+    {
+      "level": "exam",
+      "text": "九州地方の発電の表で、太陽光発電について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "九州地方の発電",
+        "columns": [
+          "発電",
+          "特色"
+        ],
+        "rows": [
+          [
+            "X",
+            "火山の地下の熱水や蒸気を利用する。大分県に日本最大級の発電所がある"
+          ],
+          [
+            "太陽光",
+            "日照時間が長い地域で多く導入されている"
+          ]
+        ]
+      },
+      "read": [
+        "表の「太陽光」の行を見る。",
+        "日照時間が長い地域で多く導入されていると書かれている。"
+      ],
+      "choices": [
+        [
+          "日照時間が長い地域で多く導入されている",
+          "晴れの日が多い九州で広まった。"
+        ],
+        [
+          "火山の地下の熱水を利用する",
+          "表のXの発電（地熱発電）のこと。"
+        ],
+        [
+          "ダムの水で発電する",
+          "水力発電のこと。"
+        ],
+        [
+          "石炭を燃やして発電する",
+          "火力発電のこと。"
+        ]
+      ],
+      "explanation": "九州地方では、再生可能エネルギーの導入が進んでいる。",
+      "added": true,
+      "set": "geo-12-m13"
+    },
+    {
+      "level": "exam",
+      "text": "ある空港から輸出される品目の割合のグラフで、IC（集積回路）の割合はどれか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "輸出",
+            "parts": [
+              [
+                "IC（集積回路）",
+                45
+              ],
+              [
+                "電子部品",
+                20
+              ],
+              [
+                "科学光学機器",
+                10
+              ],
+              [
+                "その他",
+                25
+              ]
+            ]
+          }
+        ],
+        "caption": "ある空港から輸出される品目の割合（例の数値）"
+      },
+      "read": [
+        "グラフの「IC（集積回路）」の部分を見る。",
+        "45％と書かれている。"
+      ],
+      "choices": [
+        [
+          "45％",
+          "輸出の半分近くをしめる。"
+        ],
+        [
+          "20％",
+          "電子部品の割合。"
+        ],
+        [
+          "10％",
+          "科学光学機器の割合。"
+        ],
+        [
+          "25％",
+          "資料では、その他の割合。"
+        ]
+      ],
+      "explanation": "ICは小さく軽いので、航空機で運ばれることが多い。",
+      "added": true,
+      "set": "geo-12-m14"
+    },
+    {
+      "level": "exam",
+      "text": "シラス台地の特色の表で、シラス台地での利用として示されていないものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "シラス台地の特色",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "土",
+            "火山の噴出物が積もった土で、水がしみこみやすい"
+          ],
+          [
+            "利用",
+            "さつまいも・茶などの畑、豚や肉用牛の飼育"
+          ]
+        ]
+      },
+      "read": [
+        "表の「利用」の行を見る。",
+        "さつまいも・茶の畑、豚や肉用牛の飼育が書かれている。"
+      ],
+      "choices": [
+        [
+          "水田での稲作",
+          "水がしみこみやすく、稲作には向かない。"
+        ],
+        [
+          "さつまいもの畑",
+          "資料では、表にある。"
+        ],
+        [
+          "茶の畑",
+          "資料では、表にある。"
+        ],
+        [
+          "豚の飼育",
+          "資料では、表にある。"
+        ]
+      ],
+      "explanation": "シラス台地では、かんがいの設備を整えて畑作が広げられた。",
+      "added": true,
+      "set": "geo-12-m15"
+    },
+    {
+      "level": "exam",
+      "text": "水俣市の取り組みの表で、ごみの分別について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "水俣市の取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "ごみの分別",
+            "ごみを20種類以上に分けて資源にする"
+          ],
+          [
+            "学習",
+            "水俣病の歴史を伝え、環境について学ぶ"
+          ],
+          [
+            "認定",
+            "国から環境モデル都市に選ばれた"
+          ]
+        ]
+      },
+      "read": [
+        "表の「ごみの分別」の行を見る。",
+        "ごみを20種類以上に分けて資源にすると書かれている。"
+      ],
+      "choices": [
+        [
+          "ごみを20種類以上に分けて資源にする",
+          "ごみを減らし、資源を生かす取り組み。"
+        ],
+        [
+          "水俣病の歴史を伝える",
+          "表では、学習の取り組み。"
+        ],
+        [
+          "環境モデル都市に選ばれた",
+          "表では、認定のこと。"
+        ],
+        [
+          "ごみをすべて燃やす",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "水俣市は、公害の経験から環境を大切にするまちになった。",
+      "added": true,
+      "set": "geo-12-m16"
+    },
+    {
+      "level": "exam",
+      "text": "宮崎県の野菜の出荷の表で、冬から春の出荷量はどうなっているか。",
+      "figure": {
+        "type": "table",
+        "caption": "宮崎県の野菜の出荷",
+        "columns": [
+          "時期",
+          "ほかの産地の出荷",
+          "宮崎県の出荷"
+        ],
+        "rows": [
+          [
+            "冬から春",
+            "少ない",
+            "多い（促成栽培）"
+          ],
+          [
+            "夏",
+            "多い",
+            "少ない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「冬から春」の行を見る。",
+        "宮崎県の出荷が多い（促成栽培）と書かれている。"
+      ],
+      "choices": [
+        [
+          "宮崎県の出荷が多い",
+          "ほかの産地の出荷が少ない時期に出荷する。"
+        ],
+        [
+          "宮崎県の出荷が少ない",
+          "資料では、夏のようす。"
+        ],
+        [
+          "出荷しない",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "どの産地も同じ量",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "ほかの産地の出荷が少ない時期に出荷すると、高い価格で売れる。",
+      "added": true,
+      "set": "geo-12-m17"
+    },
+    {
+      "level": "exam",
+      "text": "九州地方のIC工場の分布の地図で、IC工場が多い場所として示されているのはどこか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "九州地方のIC工場の分布（例）",
+        "view": {
+          "lon": [
+            128.5,
+            132.2
+          ],
+          "lat": [
+            30.8,
+            34.2
+          ]
+        },
+        "points": [
+          {
+            "lon": 130.73,
+            "lat": 32.84,
+            "text": "熊本空港の近く"
+          },
+          {
+            "lon": 131.7,
+            "lat": 33.48,
+            "text": "大分空港の近く"
+          },
+          {
+            "lon": 130.72,
+            "lat": 31.8,
+            "text": "鹿児島空港の近く",
+            "side": "left"
+          }
+        ]
+      },
+      "read": [
+        "地図の文字を読む。",
+        "熊本空港・大分空港・鹿児島空港の近くと書かれている。"
+      ],
+      "choices": [
+        [
+          "空港の近く",
+          "飛行機で製品を運びやすい。"
+        ],
+        [
+          "港の近くだけ",
+          "地図とはちがう。"
+        ],
+        [
+          "山の頂上",
+          "地図とはちがう。"
+        ],
+        [
+          "離島",
+          "地図とはちがう。"
+        ]
+      ],
+      "explanation": "ICは小さく軽く高価なので、航空機や高速道路で運ばれる。",
+      "added": true,
+      "set": "geo-12-m18"
+    },
+    {
+      "level": "exam",
+      "text": "沖縄県のアメリカ軍の基地の表で、日本にあるアメリカ軍専用の施設のうち沖縄県に集中している割合はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "沖縄県のアメリカ軍の基地",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "面積",
+            "沖縄本島の面積の約15％"
+          ],
+          [
+            "割合",
+            "日本にあるアメリカ軍専用の施設の約7割が沖縄県に集中"
+          ]
+        ]
+      },
+      "read": [
+        "表の「割合」の行を見る。",
+        "約7割と書かれている。"
+      ],
+      "choices": [
+        [
+          "約7割",
+          "日本の国土の1％にも満たない沖縄県に集中している。"
+        ],
+        [
+          "約15％",
+          "沖縄本島の面積にしめる基地の割合。"
+        ],
+        [
+          "約3割",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約1割",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "基地の騒音や事故、土地の利用などが課題になっている。",
+      "added": true,
+      "set": "geo-12-m19"
+    },
+    {
+      "level": "exam",
+      "text": "北九州市のエコタウンの表で、研究について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北九州市のエコタウン",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "リサイクル工場",
+            "ペットボトル・家電・自動車などを資源に再生する"
+          ],
+          [
+            "研究",
+            "環境の技術を研究し、アジアの都市にも伝える"
+          ]
+        ]
+      },
+      "read": [
+        "表の「研究」の行を見る。",
+        "環境の技術を研究し、アジアの都市にも伝えると書かれている。"
+      ],
+      "choices": [
+        [
+          "環境の技術を研究し、アジアの都市にも伝える",
+          "公害を克服した経験を生かしている。"
+        ],
+        [
+          "ペットボトルなどを資源に再生する",
+          "表では、リサイクル工場のこと。"
+        ],
+        [
+          "鉄鋼の生産を増やす",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "ごみを海に捨てる",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "北九州市は、国からSDGs未来都市にも選ばれている。",
+      "added": true,
+      "set": "geo-12-m20"
+    },
+    {
+      "level": "exam",
+      "text": "地熱発電の特色の表で、天候について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "地熱発電の特色",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "しくみ",
+            "地下の熱水や蒸気でタービンを回す"
+          ],
+          [
+            "燃料",
+            "燃料を燃やさない"
+          ],
+          [
+            "天候",
+            "天候に左右されない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「天候」の行を見る。",
+        "天候に左右されないと書かれている。"
+      ],
+      "choices": [
+        [
+          "天候に左右されない",
+          "太陽光や風力とちがい、安定して発電できる。"
+        ],
+        [
+          "晴れの日しか発電できない",
+          "太陽光発電の特色。"
+        ],
+        [
+          "風がないと発電できない",
+          "風力発電の特色。"
+        ],
+        [
+          "燃料を燃やす",
+          "表では、燃料を燃やさない。"
+        ]
+      ],
+      "explanation": "火山の多い九州地方には、地熱発電に向いた場所が多い。",
+      "added": true,
+      "set": "geo-12-m21"
+    },
+    {
+      "level": "exam",
+      "text": "九州地方とアジアの結びつきの表で、交通について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "九州地方とアジアの結びつき",
+        "columns": [
+          "例",
+          "内容"
+        ],
+        "rows": [
+          [
+            "交通",
+            "福岡と韓国のプサンを結ぶ高速船がある"
+          ],
+          [
+            "観光",
+            "韓国や中国から多くの観光客が訪れる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「交通」の行を見る。",
+        "福岡と韓国のプサンを結ぶ高速船があると書かれている。"
+      ],
+      "choices": [
+        [
+          "福岡とプサンを結ぶ高速船がある",
+          "数時間で行き来できる。"
+        ],
+        [
+          "韓国や中国から観光客が訪れる",
+          "表では、観光のこと。"
+        ],
+        [
+          "福岡とニューヨークを結ぶ船がある",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "交通の結びつきはない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "九州地方は、地理的にアジアの国々に近い。",
+      "added": true,
+      "set": "geo-12-m22"
     }
   ],
   'geo-13': [
@@ -27233,7 +41666,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAで示した地域は、中国・四国地方を3つに分けたときの1つである。Aの地域を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "中国・四国地方の3つの地域",
+        "caption": "中国・四国地方",
         "view": {
           "lon": [
             130.8,
@@ -27260,6 +41693,30 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lon": 133.2,
             "lat": 35.3,
             "text": "A"
+          },
+          {
+            "lon": 133.95,
+            "lat": 34.25,
+            "text": "B"
+          }
+        ],
+        "points": [
+          {
+            "lon": 133.73,
+            "lat": 34.5,
+            "label": "F",
+            "text": "倉敷市水島"
+          },
+          {
+            "lon": 132,
+            "lat": 34.05,
+            "text": "周南"
+          },
+          {
+            "lon": 133,
+            "lat": 33.95,
+            "text": "新居浜",
+            "side": "left"
           }
         ]
       },
@@ -27285,7 +41742,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "中部地方の日本海側の地域。"
         ]
       ],
-      "explanation": "中国・四国地方は、山陰・瀬戸内・南四国の3つに分けられる。"
+      "explanation": "中国・四国地方は、山陰・瀬戸内・南四国の3つに分けられる。",
+      "set": "geo-13-m01"
     },
     {
       "level": "exam",
@@ -27311,7 +41769,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "hideName": true,
             "label": "Ⅲ"
           }
-        ]
+        ],
+        "caption": "中国・四国地方の3つの都市の雨温図"
       },
       "read": [
         "Ⅰは冬（12〜2月）にも降水量が多い。北西の季節風で雪や雨が多い山陰の松江である。",
@@ -27335,14 +41794,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "Ⅱは雨が少ないので、南四国の高知ではない。"
         ]
       ],
-      "explanation": "中国山地と四国山地が、季節風をさえぎることで、地域ごとの気候のちがいが生まれる。"
+      "explanation": "中国山地と四国山地が、季節風をさえぎることで、地域ごとの気候のちがいが生まれる。",
+      "set": "geo-13-m02"
     },
     {
       "level": "exam",
       "text": "次の地図中のBの平野には、多くのため池がある。ため池がつくられてきた理由として、最も適切なものはどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "瀬戸内の平野",
+        "caption": "中国・四国地方",
         "view": {
           "lon": [
             130.8,
@@ -27353,11 +41813,46 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             35.7
           ]
         },
+        "fills": {
+          "JP-31": "#bfdbfe",
+          "JP-32": "#bfdbfe",
+          "JP-33": "#fde68a",
+          "JP-34": "#fde68a",
+          "JP-35": "#fde68a",
+          "JP-37": "#fde68a",
+          "JP-38": "#fde68a",
+          "JP-36": "#fecaca",
+          "JP-39": "#fecaca"
+        },
         "labels": [
+          {
+            "lon": 133.2,
+            "lat": 35.3,
+            "text": "A"
+          },
           {
             "lon": 133.95,
             "lat": 34.25,
             "text": "B"
+          }
+        ],
+        "points": [
+          {
+            "lon": 133.73,
+            "lat": 34.5,
+            "label": "F",
+            "text": "倉敷市水島"
+          },
+          {
+            "lon": 132,
+            "lat": 34.05,
+            "text": "周南"
+          },
+          {
+            "lon": 133,
+            "lat": 33.95,
+            "text": "新居浜",
+            "side": "left"
           }
         ]
       },
@@ -27383,7 +41878,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "瀬戸内は冬も雪が少ない。"
         ]
       ],
-      "explanation": "現在は、香川用水によって、四国山地の吉野川から水が引かれている。"
+      "explanation": "現在は、香川用水によって、四国山地の吉野川から水が引かれている。",
+      "set": "geo-13-m01"
     },
     {
       "level": "exam",
@@ -27436,7 +41932,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表に食料品工業の行はない。"
         ]
       ],
-      "explanation": "瀬戸内工業地域は、塩田のあと地や埋め立て地に工場がつくられた。"
+      "explanation": "瀬戸内工業地域は、塩田のあと地や埋め立て地に工場がつくられた。",
+      "set": "geo-13-m03"
     },
     {
       "level": "exam",
@@ -27485,7 +41982,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "北海道などの気候の特色である。"
         ]
       ],
-      "explanation": "高速道路が整備され、遠くの大都市まで新鮮なうちに野菜を運べるようになった。"
+      "explanation": "高速道路が整備され、遠くの大都市まで新鮮なうちに野菜を運べるようになった。",
+      "set": "geo-13-m04"
     },
     {
       "level": "exam",
@@ -27530,7 +42028,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "多くの観光客が自転車で訪れる。"
         ]
       ],
-      "explanation": "しまなみ海道は、瀬戸内海の島々を橋でつないだ道路である。"
+      "explanation": "しまなみ海道は、瀬戸内海の島々を橋でつないだ道路である。",
+      "set": "geo-13-m05"
     },
     {
       "level": "exam",
@@ -27575,7 +42074,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表にそのような内容はない。"
         ]
       ],
-      "explanation": "過疎の地域では高齢化も進み、地域の資源を生かした取り組みが大切になっている。"
+      "explanation": "過疎の地域では高齢化も進み、地域の資源を生かした取り組みが大切になっている。",
+      "set": "geo-13-m06"
     },
     {
       "level": "exam",
@@ -27628,7 +42128,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "県庁所在地の市はわずかに増えている。"
         ]
       ],
-      "explanation": "人口が減ると、学校や病院、バスなどを保つのがむずかしくなる。"
+      "explanation": "人口が減ると、学校や病院、バスなどを保つのがむずかしくなる。",
+      "set": "geo-13-m07"
     },
     {
       "level": "exam",
@@ -27673,7 +42174,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表の内容とは合わない。"
         ]
       ],
-      "explanation": "鳥取県は、らっきょうや梨の生産がさかんである。"
+      "explanation": "鳥取県は、らっきょうや梨の生産がさかんである。",
+      "set": "geo-13-m08"
     },
     {
       "level": "exam",
@@ -27722,7 +42224,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "寺社の門前に発達した町。"
         ]
       ],
-      "explanation": "広島市は、太田川の河口の三角州に発達した都市である。"
+      "explanation": "広島市は、太田川の河口の三角州に発達した都市である。",
+      "set": "geo-13-m09"
     },
     {
       "level": "exam",
@@ -27755,14 +42258,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "1960年代に、倉敷市の水島などで操業が始まった。"
         ]
       ],
-      "explanation": "瀬戸内工業地域は、高度経済成長期に大きく発展した。"
+      "explanation": "瀬戸内工業地域は、高度経済成長期に大きく発展した。",
+      "set": "geo-13-m10"
     },
     {
       "level": "exam",
       "text": "次の地図中のFは、瀬戸内海の沿岸にある石油化学コンビナートの位置を表している。この地域に石油化学コンビナートがつくられた理由として、最も適切なものはどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "瀬戸内海の沿岸の工業",
+        "caption": "中国・四国地方",
         "view": {
           "lon": [
             130.8,
@@ -27773,12 +42277,46 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             35.7
           ]
         },
+        "fills": {
+          "JP-31": "#bfdbfe",
+          "JP-32": "#bfdbfe",
+          "JP-33": "#fde68a",
+          "JP-34": "#fde68a",
+          "JP-35": "#fde68a",
+          "JP-37": "#fde68a",
+          "JP-38": "#fde68a",
+          "JP-36": "#fecaca",
+          "JP-39": "#fecaca"
+        },
+        "labels": [
+          {
+            "lon": 133.2,
+            "lat": 35.3,
+            "text": "A"
+          },
+          {
+            "lon": 133.95,
+            "lat": 34.25,
+            "text": "B"
+          }
+        ],
         "points": [
           {
             "lon": 133.73,
             "lat": 34.5,
             "label": "F",
             "text": "倉敷市水島"
+          },
+          {
+            "lon": 132,
+            "lat": 34.05,
+            "text": "周南"
+          },
+          {
+            "lon": 133,
+            "lat": 33.95,
+            "text": "新居浜",
+            "side": "left"
           }
         ]
       },
@@ -27804,7 +42342,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "工業の立地の理由ではない。"
         ]
       ],
-      "explanation": "瀬戸内工業地域では、塩田のあと地や埋め立て地に工場がつくられた。"
+      "explanation": "瀬戸内工業地域では、塩田のあと地や埋め立て地に工場がつくられた。",
+      "set": "geo-13-m01"
     },
     {
       "level": "exam",
@@ -27841,7 +42380,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "120−55＝65。",
         "答えは約65分。"
       ],
-      "explanation": "移動時間が短くなり、本州と四国の間で通勤や通学をする人も増えた。"
+      "explanation": "移動時間が短くなり、本州と四国の間で通勤や通学をする人も増えた。",
+      "set": "geo-13-m11"
     },
     {
       "level": "exam",
@@ -27886,7 +42426,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "課題の解決にならない。"
         ]
       ],
-      "explanation": "人口の減った地域では、住民の協力やインターネットの活用など、さまざまな工夫が行われている。"
+      "explanation": "人口の減った地域では、住民の協力やインターネットの活用など、さまざまな工夫が行われている。",
+      "set": "geo-13-m12"
     },
     {
       "level": "exam",
@@ -27934,7 +42475,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表では愛媛県は斜面のみかんである。"
         ]
       ],
-      "explanation": "温暖な気候は、みかんの栽培にも、野菜の促成栽培にも生かされている。"
+      "explanation": "温暖な気候は、みかんの栽培にも、野菜の促成栽培にも生かされている。",
+      "set": "geo-13-m13"
     },
     {
       "level": "exam",
@@ -27985,7 +42527,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "岡山県のほうが2倍以上高い。"
         ]
       ],
-      "explanation": "中国・四国地方では、瀬戸内海の沿岸に人口や工業が集まっている。"
+      "explanation": "中国・四国地方では、瀬戸内海の沿岸に人口や工業が集まっている。",
+      "set": "geo-13-m14"
     },
     {
       "level": "exam",
@@ -28033,31 +42576,39 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "九州地方を流れる川。"
         ]
       ],
-      "explanation": "香川用水ができて、讃岐平野の水不足は大きく改善された。"
+      "explanation": "香川用水ができて、讃岐平野の水不足は大きく改善された。",
+      "set": "geo-13-m15"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の雨温図Ⅰ・Ⅱは、瀬戸内の高松と、山陰の松江のものである。高松の降水量が少ない理由を、「山地」という語を使って書きなさい。",
+      "text": "次の雨温図Ⅰ・Ⅱは、山陰の松江と、瀬戸内の高松のものである。高松の降水量が少ない理由を、「山地」という語を使って書きなさい。",
       "figure": {
         "type": "set",
         "items": [
           {
             "type": "climate",
-            "station": "takamatsu",
+            "station": "matsue",
             "hideName": true,
             "label": "Ⅰ"
           },
           {
             "type": "climate",
-            "station": "matsue",
+            "station": "takamatsu",
             "hideName": true,
             "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "kochi",
+            "hideName": true,
+            "label": "Ⅲ"
           }
-        ]
+        ],
+        "caption": "中国・四国地方の3つの都市の雨温図"
       },
       "read": [
-        "Ⅰの高松は、1年を通して降水量が少ない。",
+        "Ⅱの高松は、1年を通して降水量が少ない。",
         "高松は、北を中国山地、南を四国山地にはさまれている。"
       ],
       "model": "高松は、北の中国山地と南の四国山地にはさまれ、夏と冬の季節風がさえぎられて、湿った空気が届きにくいから。",
@@ -28071,7 +42622,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "雨が少ないことにふれている。"
         ]
       ],
-      "explanation": "瀬戸内の気候は、晴れの日が多く、温暖である。"
+      "explanation": "瀬戸内の気候は、晴れの日が多く、温暖である。",
+      "set": "geo-13-m02"
     },
     {
       "level": "exam",
@@ -28110,7 +42662,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "日当たりや温暖な気候にふれている。"
         ]
       ],
-      "explanation": "海からの照り返しも、みかんの栽培に役立つといわれる。"
+      "explanation": "海からの照り返しも、みかんの栽培に役立つといわれる。",
+      "set": "geo-13-m16"
     },
     {
       "level": "exam",
@@ -28157,7 +42710,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "若い人が都市へ移ることを書いている。"
         ]
       ],
-      "explanation": "このように人口が大きく減り、地域の生活を保つのがむずかしくなることを、過疎という。"
+      "explanation": "このように人口が大きく減り、地域の生活を保つのがむずかしくなることを、過疎という。",
+      "set": "geo-13-m07"
     },
     {
       "level": "exam",
@@ -28200,7 +42754,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "高齢者の仕事や収入、地域の活気にふれている。"
         ]
       ],
-      "explanation": "この取り組みは、地域おこしの例として全国に知られている。"
+      "explanation": "この取り組みは、地域おこしの例として全国に知られている。",
+      "set": "geo-13-m17"
     },
     {
       "level": "exam",
@@ -28208,7 +42763,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "次の地図は、瀬戸内工業地域の主な工業都市を表している。瀬戸内海の沿岸に工業地域が発達した理由を、「海上輸送」という語を使って書きなさい。",
       "figure": {
         "type": "japanMap",
-        "caption": "瀬戸内海の沿岸の工業都市",
+        "caption": "中国・四国地方",
         "view": {
           "lon": [
             130.8,
@@ -28219,11 +42774,35 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             35.7
           ]
         },
+        "fills": {
+          "JP-31": "#bfdbfe",
+          "JP-32": "#bfdbfe",
+          "JP-33": "#fde68a",
+          "JP-34": "#fde68a",
+          "JP-35": "#fde68a",
+          "JP-37": "#fde68a",
+          "JP-38": "#fde68a",
+          "JP-36": "#fecaca",
+          "JP-39": "#fecaca"
+        },
+        "labels": [
+          {
+            "lon": 133.2,
+            "lat": 35.3,
+            "text": "A"
+          },
+          {
+            "lon": 133.95,
+            "lat": 34.25,
+            "text": "B"
+          }
+        ],
         "points": [
           {
             "lon": 133.73,
             "lat": 34.5,
-            "text": "倉敷"
+            "label": "F",
+            "text": "倉敷市水島"
           },
           {
             "lon": 132,
@@ -28253,7 +42832,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "塩田のあと地や埋め立て地にふれている。"
         ]
       ],
-      "explanation": "瀬戸内工業地域は、石油化学や鉄鋼、造船などの工業がさかんである。"
+      "explanation": "瀬戸内工業地域は、石油化学や鉄鋼、造船などの工業がさかんである。",
+      "set": "geo-13-m01"
     },
     {
       "level": "exam",
@@ -28292,7 +42872,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "高速道路や保冷トラックにふれている。"
         ]
       ],
-      "explanation": "交通網の整備は、遠い産地の農業を支えている。"
+      "explanation": "交通網の整備は、遠い産地の農業を支えている。",
+      "set": "geo-13-m18"
     },
     {
       "level": "exam",
@@ -28335,7 +42916,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "島を保ち元気にすることを書いている。"
         ]
       ],
-      "explanation": "都会から地方へ移り住むことを、Iターンという。"
+      "explanation": "都会から地方へ移り住むことを、Iターンという。",
+      "set": "geo-13-m19"
     },
     {
       "level": "exam",
@@ -28377,7 +42959,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "洪水や高潮などにふれている。"
         ]
       ],
-      "explanation": "三角州は、川が運んだ細かい土砂が河口に積もってできる。"
+      "explanation": "三角州は、川が運んだ細かい土砂が河口に積もってできる。",
+      "set": "geo-13-m20"
     },
     {
       "level": "exam",
@@ -28412,7 +42995,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "水の不足が少なくなったことを書いている。"
         ]
       ],
-      "explanation": "香川用水の水は、農業だけでなく、家庭や工場でも使われている。"
+      "explanation": "香川用水の水は、農業だけでなく、家庭や工場でも使われている。",
+      "set": "geo-13-m21"
     },
     {
       "level": "exam",
@@ -28453,7 +43037,834 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "工業や交通が集まり仕事が多いことを書いている。"
         ]
       ],
-      "explanation": "山陽には、山陽新幹線や山陽自動車道が通っている。"
+      "explanation": "山陽には、山陽新幹線や山陽自動車道が通っている。",
+      "set": "geo-13-m14"
+    },
+    {
+      "level": "exam",
+      "text": "瀬戸内工業地域の製造品出荷額の内訳の表で、割合が約3割の工業はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "瀬戸内工業地域の製造品出荷額の内訳（おおよその割合）",
+        "columns": [
+          "工業",
+          "割合"
+        ],
+        "rows": [
+          [
+            "化学",
+            "約2割"
+          ],
+          [
+            "金属",
+            "約2割"
+          ],
+          [
+            "機械",
+            "約3割"
+          ],
+          [
+            "その他",
+            "約3割"
+          ]
+        ]
+      },
+      "read": [
+        "表の割合を見る。",
+        "機械が約3割と書かれている。"
+      ],
+      "choices": [
+        [
+          "機械",
+          "自動車や造船などの工業。"
+        ],
+        [
+          "化学",
+          "資料では、約2割。"
+        ],
+        [
+          "金属",
+          "資料では、約2割。"
+        ],
+        [
+          "食料品",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "瀬戸内工業地域は、ほかの工業地帯にくらべて化学工業の割合が大きい。",
+      "added": true,
+      "set": "geo-13-m03"
+    },
+    {
+      "level": "exam",
+      "text": "高知平野の野菜づくりの表で、野菜の出荷先として示されているのはどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "高知平野の野菜づくり",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "気候",
+            "X"
+          ],
+          [
+            "方法",
+            "ビニールハウスで、出荷の時期を早める促成栽培"
+          ],
+          [
+            "出荷先",
+            "大消費地の京阪神や東京"
+          ]
+        ]
+      },
+      "read": [
+        "表の「出荷先」の行を見る。",
+        "大消費地の京阪神や東京と書かれている。"
+      ],
+      "choices": [
+        [
+          "京阪神や東京",
+          "人口が多く、野菜がたくさん売れる。"
+        ],
+        [
+          "四国の中だけ",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "外国だけ",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "北海道",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "高速道路の整備で、遠くの大都市へも新鮮な野菜を運べるようになった。",
+      "added": true,
+      "set": "geo-13-m04"
+    },
+    {
+      "level": "exam",
+      "text": "しまなみ海道の利用の表で、道路について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "しまなみ海道の利用",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "道路",
+            "自動車の道路と、自転車や歩行者の道がある"
+          ],
+          [
+            "観光",
+            "島々の景色を見ながら、自転車で橋をわたる観光客が多い"
+          ]
+        ]
+      },
+      "read": [
+        "表の「道路」の行を見る。",
+        "自動車の道路と、自転車や歩行者の道があると書かれている。"
+      ],
+      "choices": [
+        [
+          "自転車や歩行者の道がある",
+          "自転車で橋をわたることができる。"
+        ],
+        [
+          "鉄道だけが通る",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "自動車は通れない",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "船でしか行けない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "しまなみ海道は、本州と四国を結ぶ3つのルートの1つである。",
+      "added": true,
+      "set": "geo-13-m05"
+    },
+    {
+      "level": "exam",
+      "text": "中国・四国地方の地域おこしの例の表で、徳島県のある町が出荷しているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "中国・四国地方の地域おこしの例",
+        "columns": [
+          "地域",
+          "取り組み"
+        ],
+        "rows": [
+          [
+            "徳島県のある町",
+            "料理にそえる木の葉を「つまもの」として出荷する"
+          ],
+          [
+            "島根県のある島",
+            "都会から移り住む人を受け入れ、特産品を開発する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「徳島県のある町」の行を見る。",
+        "料理にそえる木の葉を「つまもの」として出荷すると書かれている。"
+      ],
+      "choices": [
+        [
+          "料理にそえる木の葉",
+          "「つまもの」とよばれる。"
+        ],
+        [
+          "岩がきや牛肉",
+          "島根県のある島の特産品で、表とはちがう。"
+        ],
+        [
+          "みかん",
+          "表には書かれていない。"
+        ],
+        [
+          "石油製品",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "地域にある資源を生かした地域おこしが、各地で行われている。",
+      "added": true,
+      "set": "geo-13-m06"
+    },
+    {
+      "level": "exam",
+      "text": "鳥取砂丘の周りの農業の表で、かんがいの方法として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "鳥取砂丘の周りの農業",
+        "columns": [
+          "工夫",
+          "内容"
+        ],
+        "rows": [
+          [
+            "かんがい",
+            "スプリンクラーで水をまく"
+          ],
+          [
+            "作物",
+            "らっきょう・長いも・すいかなど、砂地に合う作物を育てる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「かんがい」の行を見る。",
+        "スプリンクラーで水をまくと書かれている。"
+      ],
+      "choices": [
+        [
+          "スプリンクラーで水をまく",
+          "水が少ない砂地に水を補う。"
+        ],
+        [
+          "ため池の水を使う",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "水を使わない",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "雪どけ水を使う",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "砂丘では、らっきょうや長いもなど、砂地に合う作物が育てられている。",
+      "added": true,
+      "set": "geo-13-m08"
+    },
+    {
+      "level": "exam",
+      "text": "広島市の特色の表で、世界文化遺産に登録されているものとして示されているのはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "広島市の特色",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "人口",
+            "約120万人で、中国・四国地方で最大"
+          ],
+          [
+            "機関",
+            "国の出先機関や大きな企業の支社が集まる"
+          ],
+          [
+            "歴史",
+            "原爆ドームが世界文化遺産に登録されている"
+          ]
+        ]
+      },
+      "read": [
+        "表の「歴史」の行を見る。",
+        "原爆ドームと書かれている。"
+      ],
+      "choices": [
+        [
+          "原爆ドーム",
+          "原子爆弾の被害を伝える建物。"
+        ],
+        [
+          "厳島神社",
+          "広島県の世界文化遺産だが、表には書かれていない。"
+        ],
+        [
+          "姫路城",
+          "兵庫県の世界文化遺産。"
+        ],
+        [
+          "出雲大社",
+          "島根県の神社で、表にはない。"
+        ]
+      ],
+      "explanation": "原爆ドームは、平和の大切さを伝える「負の世界遺産」ともよばれる。",
+      "added": true,
+      "set": "geo-13-m09"
+    },
+    {
+      "level": "exam",
+      "text": "瀬戸内海の沿岸の土地の使われ方の流れで、最初に使われていたものはどれか。",
+      "figure": {
+        "type": "chain",
+        "caption": "瀬戸内海の沿岸の土地の使われ方",
+        "items": [
+          "塩田",
+          "工業用地",
+          "石油化学コンビナート"
+        ]
+      },
+      "read": [
+        "流れの1番目を見る。",
+        "塩田と書かれている。"
+      ],
+      "choices": [
+        [
+          "塩田",
+          "海水から塩をつくる場所。"
+        ],
+        [
+          "工業用地",
+          "資料では、流れの2番目。"
+        ],
+        [
+          "石油化学コンビナート",
+          "資料では、流れの3番目。"
+        ],
+        [
+          "水田",
+          "資料では、流れにはない。"
+        ]
+      ],
+      "explanation": "瀬戸内海の沿岸は、晴れの日が多く、塩づくりに向いていた。",
+      "added": true,
+      "set": "geo-13-m10"
+    },
+    {
+      "level": "exam",
+      "text": "岡山駅から高松駅までの移動時間の表で、橋ができる前の移動手段として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "岡山駅から高松駅までの移動時間（例の数値）",
+        "columns": [
+          "時期",
+          "移動の方法",
+          "時間"
+        ],
+        "rows": [
+          [
+            "橋ができる前",
+            "鉄道と連絡船",
+            "約120分"
+          ],
+          [
+            "橋ができた後",
+            "鉄道（瀬戸大橋を通る）",
+            "約55分"
+          ]
+        ]
+      },
+      "read": [
+        "表の「橋ができる前」の行を見る。",
+        "鉄道と連絡船と書かれている。"
+      ],
+      "choices": [
+        [
+          "鉄道と連絡船",
+          "船に乗りかえる必要があった。"
+        ],
+        [
+          "鉄道（瀬戸大橋を通る）",
+          "橋ができた後の移動手段。"
+        ],
+        [
+          "飛行機",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "自動車だけ",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "岡山県と香川県を結ぶ瀬戸大橋は、1988年に開通した。",
+      "added": true,
+      "set": "geo-13-m11"
+    },
+    {
+      "level": "exam",
+      "text": "山間部の課題と対策の表で、学校の児童が少ない課題への対策として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "山間部の課題と対策",
+        "columns": [
+          "課題",
+          "対策"
+        ],
+        "rows": [
+          [
+            "路線バスが減り、買い物に行けない",
+            "X"
+          ],
+          [
+            "学校の児童が少ない",
+            "近くの学校と統合する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「学校の児童が少ない」の行を見る。",
+        "近くの学校と統合すると書かれている。"
+      ],
+      "choices": [
+        [
+          "近くの学校と統合する",
+          "学校の数を減らして、まとめる。"
+        ],
+        [
+          "路線バスを増やす",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "学校を新しくつくる",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "児童を都会へ移す",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "過疎の地域では、くらしを支えるしくみをどう保つかが課題である。",
+      "added": true,
+      "set": "geo-13-m12"
+    },
+    {
+      "level": "exam",
+      "text": "愛媛県と高知県の特色ある農産物の表で、高知県の農産物が育てられている場所として示されているのはどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "愛媛県と高知県の特色ある農産物",
+        "columns": [
+          "県",
+          "農産物",
+          "育てられる場所"
+        ],
+        "rows": [
+          [
+            "愛媛県",
+            "みかん（かんきつ類）",
+            "日当たりのよい斜面"
+          ],
+          [
+            "高知県",
+            "なす・ピーマン",
+            "平野のビニールハウス"
+          ]
+        ]
+      },
+      "read": [
+        "表の「高知県」の行を見る。",
+        "平野のビニールハウスと書かれている。"
+      ],
+      "choices": [
+        [
+          "平野のビニールハウス",
+          "なすやピーマンの促成栽培を行う。"
+        ],
+        [
+          "日当たりのよい斜面",
+          "愛媛県のみかんの場所。"
+        ],
+        [
+          "砂丘",
+          "資料では、鳥取県のこと。"
+        ],
+        [
+          "山の頂上",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "高知県と愛媛県は、温暖な気候を生かした農業がさかんである。",
+      "added": true,
+      "set": "geo-13-m13"
+    },
+    {
+      "level": "exam",
+      "text": "四国の川の地図で、Gの川が流れていない県はどれか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "四国の川",
+        "view": {
+          "lon": [
+            132,
+            135
+          ],
+          "lat": [
+            32.6,
+            34.6
+          ]
+        },
+        "labels": [
+          {
+            "lon": 133.9,
+            "lat": 33.95,
+            "text": "G"
+          }
+        ]
+      },
+      "read": [
+        "地図のGは、四国山地を東へ流れる吉野川である。",
+        "吉野川は、高知県・徳島県を流れ、香川県へは用水で水を送っている。"
+      ],
+      "choices": [
+        [
+          "愛媛県",
+          "吉野川は、愛媛県の中心部は流れていない。"
+        ],
+        [
+          "徳島県",
+          "吉野川の下流が流れる。"
+        ],
+        [
+          "高知県",
+          "吉野川の上流が流れる。"
+        ],
+        [
+          "どの県も流れていない",
+          "地図では、吉野川が流れている。"
+        ]
+      ],
+      "explanation": "吉野川は「四国三郎」ともよばれる大きな川である。",
+      "added": true,
+      "set": "geo-13-m15"
+    },
+    {
+      "level": "exam",
+      "text": "愛媛県のみかんの栽培の表で、土地について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "愛媛県のみかんの栽培",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "気候",
+            "温暖で、晴れの日が多い"
+          ],
+          [
+            "土地",
+            "海に面した山の斜面に段々畑が広がる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「土地」の行を見る。",
+        "海に面した山の斜面に段々畑が広がると書かれている。"
+      ],
+      "choices": [
+        [
+          "海に面した山の斜面に段々畑が広がる",
+          "日当たりと水はけがよい。"
+        ],
+        [
+          "温暖で、晴れの日が多い",
+          "表では、気候のこと。"
+        ],
+        [
+          "平野にビニールハウスが並ぶ",
+          "資料では、高知県のこと。"
+        ],
+        [
+          "砂地が広がる",
+          "資料では、鳥取県のこと。"
+        ]
+      ],
+      "explanation": "愛媛県は、かんきつ類の生産が全国有数である。",
+      "added": true,
+      "set": "geo-13-m16"
+    },
+    {
+      "level": "exam",
+      "text": "ある町の「つまもの」の取り組みの表で、働く人として示されているのはだれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある町の「つまもの」の取り組み",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "商品",
+            "料理にそえる木の葉や花"
+          ],
+          [
+            "働く人",
+            "高齢者が中心"
+          ],
+          [
+            "売り方",
+            "パソコンやタブレットで注文を受けて出荷する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「働く人」の行を見る。",
+        "高齢者が中心と書かれている。"
+      ],
+      "choices": [
+        [
+          "高齢者",
+          "山の木の葉を集めて出荷する。"
+        ],
+        [
+          "外国人だけ",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "大企業の社員",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "子どもだけ",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "高齢者が生きがいをもって働ける取り組みとして注目された。",
+      "added": true,
+      "set": "geo-13-m17"
+    },
+    {
+      "level": "exam",
+      "text": "高知県の野菜の出荷の表で、輸送の工夫として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "高知県の野菜の出荷",
+        "columns": [
+          "工夫",
+          "内容"
+        ],
+        "rows": [
+          [
+            "輸送",
+            "高速道路を使い、保冷トラックで運ぶ"
+          ],
+          [
+            "時期",
+            "他の産地が少ない冬から春に出荷する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「輸送」の行を見る。",
+        "高速道路を使い、保冷トラックで運ぶと書かれている。"
+      ],
+      "choices": [
+        [
+          "高速道路を使い、保冷トラックで運ぶ",
+          "新鮮なまま大都市へ届ける。"
+        ],
+        [
+          "他の産地が少ない時期に出荷する",
+          "表では、時期の工夫。"
+        ],
+        [
+          "船で外国へ運ぶ",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "冷やさずに運ぶ",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "輸送の技術の進歩で、遠くの産地からも新鮮な野菜を出荷できる。",
+      "added": true,
+      "set": "geo-13-m18"
+    },
+    {
+      "level": "exam",
+      "text": "ある島の取り組みの表で、高校について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある島の取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "移住",
+            "都会から移り住む人に、住まいや仕事を紹介する"
+          ],
+          [
+            "高校",
+            "島の外から生徒を受け入れ、学校を残す"
+          ],
+          [
+            "特産品",
+            "岩がきや牛肉をブランドにして売る"
+          ]
+        ]
+      },
+      "read": [
+        "表の「高校」の行を見る。",
+        "島の外から生徒を受け入れ、学校を残すと書かれている。"
+      ],
+      "choices": [
+        [
+          "島の外から生徒を受け入れ、学校を残す",
+          "島の高校がなくならないようにする。"
+        ],
+        [
+          "都会から移り住む人に住まいを紹介する",
+          "表では、移住の取り組み。"
+        ],
+        [
+          "岩がきや牛肉をブランドにする",
+          "表では、特産品の取り組み。"
+        ],
+        [
+          "高校をなくす",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "島の外から人をよぶことで、地域を元気にしようとしている。",
+      "added": true,
+      "set": "geo-13-m19"
+    },
+    {
+      "level": "exam",
+      "text": "広島市の中心部の地図で、中心部がある地形として最も適切なものはどれか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "広島市の中心部",
+        "view": {
+          "lon": [
+            132.2,
+            132.7
+          ],
+          "lat": [
+            34.25,
+            34.55
+          ]
+        },
+        "points": [
+          {
+            "lon": 132.455,
+            "lat": 34.39,
+            "text": "中心部"
+          }
+        ]
+      },
+      "read": [
+        "地図の中心部は、川が海に出る所にある。",
+        "川が運んだ土砂が積もってできた平らな土地である。"
+      ],
+      "choices": [
+        [
+          "三角州",
+          "川の河口にできる平らな地形。"
+        ],
+        [
+          "扇状地",
+          "川が山地から平地に出る所の地形。"
+        ],
+        [
+          "台地",
+          "高くて平らな土地。"
+        ],
+        [
+          "砂丘",
+          "砂が積もった丘。"
+        ]
+      ],
+      "explanation": "三角州は平らで都市をつくりやすいが、洪水や高潮に注意が必要である。",
+      "added": true,
+      "set": "geo-13-m20"
+    },
+    {
+      "level": "exam",
+      "text": "香川県の水の確保の表で、香川用水が完成した年として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "香川県の水の確保",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "ため池",
+            "県内に約1万4000か所（全国有数）"
+          ],
+          [
+            "香川用水",
+            "1974年に、徳島県の吉野川から水を引いて完成"
+          ]
+        ]
+      },
+      "read": [
+        "表の「香川用水」の行を見る。",
+        "1974年と書かれている。"
+      ],
+      "choices": [
+        [
+          "1974年",
+          "吉野川から水を引いた。"
+        ],
+        [
+          "1945年",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "1988年",
+          "瀬戸大橋が開通した年で、表とはちがう。"
+        ],
+        [
+          "2000年",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "香川県は、雨が少ないため、昔からため池をつくって水を確保してきた。",
+      "added": true,
+      "set": "geo-13-m21"
     }
   ],
   'geo-14': [
@@ -28462,7 +43873,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAの湖は、近畿地方の人々の水がめとよばれている。この湖を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "近畿地方の湖",
+        "caption": "近畿地方",
         "view": {
           "lon": [
             134.2,
@@ -28478,6 +43889,21 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lon": 136.08,
             "lat": 35.25,
             "text": "A"
+          },
+          {
+            "lon": 135.8,
+            "lat": 34.05,
+            "text": "B"
+          },
+          {
+            "lon": 136.8,
+            "lat": 34.3,
+            "text": "C"
+          },
+          {
+            "lon": 135.6,
+            "lat": 34.8,
+            "text": "E"
           }
         ]
       },
@@ -28503,7 +43929,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "島根県にある湖。"
         ]
       ],
-      "explanation": "琵琶湖の水は、淀川となって大阪湾に注ぐ。"
+      "explanation": "琵琶湖の水は、淀川となって大阪湾に注ぐ。",
+      "set": "geo-14-m01"
     },
     {
       "level": "exam",
@@ -28552,7 +43979,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "現実的な取り組みではない。"
         ]
       ],
-      "explanation": "住民の運動が、条例という形で地域のきまりになった。"
+      "explanation": "住民の運動が、条例という形で地域のきまりになった。",
+      "set": "geo-14-m02"
     },
     {
       "level": "exam",
@@ -28601,7 +44029,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "太陽光パネルや電池の工場ができた。"
         ]
       ],
-      "explanation": "阪神工業地帯は、明治時代からせんい工業が発達した、古い工業地帯である。"
+      "explanation": "阪神工業地帯は、明治時代からせんい工業が発達した、古い工業地帯である。",
+      "set": "geo-14-m03"
     },
     {
       "level": "exam",
@@ -28650,7 +44079,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "制限をしないと、景観が守られない。"
         ]
       ],
-      "explanation": "京都市は、条例で景観を守るまちづくりを進めている。"
+      "explanation": "京都市は、条例で景観を守るまちづくりを進めている。",
+      "set": "geo-14-m04"
     },
     {
       "level": "exam",
@@ -28670,7 +44100,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "hideName": true,
             "label": "Ⅱ"
           }
-        ]
+        ],
+        "caption": "近畿地方の2つの都市の雨温図"
       },
       "read": [
         "Ⅰは、1年を通して降水量があまり多くない。瀬戸内に近い大阪である。",
@@ -28694,14 +44125,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "2つの雨温図の降水量は大きくちがう。"
         ]
       ],
-      "explanation": "紀伊半島の南部は、夏の季節風や台風の影響で、日本有数の多雨地域である。"
+      "explanation": "紀伊半島の南部は、夏の季節風や台風の影響で、日本有数の多雨地域である。",
+      "set": "geo-14-m05"
     },
     {
       "level": "exam",
       "text": "次の地図中のBの山地では、すぎやひのきを育てる林業がさかんである。この山地で林業がさかんな理由として、最も適切なものはどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "近畿地方の南部の山地",
+        "caption": "近畿地方",
         "view": {
           "lon": [
             134.2,
@@ -28714,9 +44146,24 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
+            "lon": 136.08,
+            "lat": 35.25,
+            "text": "A"
+          },
+          {
             "lon": 135.8,
             "lat": 34.05,
             "text": "B"
+          },
+          {
+            "lon": 136.8,
+            "lat": 34.3,
+            "text": "C"
+          },
+          {
+            "lon": 135.6,
+            "lat": 34.8,
+            "text": "E"
           }
         ]
       },
@@ -28742,7 +44189,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "紀伊半島の南部は冬も温暖である。"
         ]
       ],
-      "explanation": "林業では、働く人の高齢化や、安い輸入木材との競争が課題になっている。"
+      "explanation": "林業では、働く人の高齢化や、安い輸入木材との競争が課題になっている。",
+      "set": "geo-14-m01"
     },
     {
       "level": "exam",
@@ -28787,7 +44235,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "人口は減っている所が多い。"
         ]
       ],
-      "explanation": "ニュータウンでは、空き家を利用して若い世帯をよびこむ取り組みも行われている。"
+      "explanation": "ニュータウンでは、空き家を利用して若い世帯をよびこむ取り組みも行われている。",
+      "set": "geo-14-m06"
     },
     {
       "level": "exam",
@@ -28836,7 +44285,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "みかんや梅の生産がさかん。"
         ]
       ],
-      "explanation": "奈良県や京都府には、歴史的な建造物が多く、多くの観光客が訪れる。"
+      "explanation": "奈良県や京都府には、歴史的な建造物が多く、多くの観光客が訪れる。",
+      "set": "geo-14-m07"
     },
     {
       "level": "exam",
@@ -28907,7 +44357,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "大きな割合をしめている。"
         ]
       ],
-      "explanation": "和歌山県では、日当たりのよい斜面で果物が栽培されている。"
+      "explanation": "和歌山県では、日当たりのよい斜面で果物が栽培されている。",
+      "set": "geo-14-m08"
     },
     {
       "level": "exam",
@@ -28952,7 +44403,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "長崎が貿易の窓口だった。"
         ]
       ],
-      "explanation": "大阪の商業の伝統は、現在の卸売業などにも受けつがれている。"
+      "explanation": "大阪の商業の伝統は、現在の卸売業などにも受けつがれている。",
+      "set": "geo-14-m09"
     },
     {
       "level": "exam",
@@ -28994,14 +44446,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "794年に、京都に都が移された。"
         ]
       ],
-      "explanation": "平安京は、明治時代に東京に移るまで、長く都であった。"
+      "explanation": "平安京は、明治時代に東京に移るまで、長く都であった。",
+      "set": "geo-14-m10"
     },
     {
       "level": "exam",
       "text": "次の地図中のCの湾では、真珠の養殖がさかんである。この湾の海岸の地形を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "三重県の湾",
+        "caption": "近畿地方",
         "view": {
           "lon": [
             134.2,
@@ -29014,9 +44467,24 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
+            "lon": 136.08,
+            "lat": 35.25,
+            "text": "A"
+          },
+          {
+            "lon": 135.8,
+            "lat": 34.05,
+            "text": "B"
+          },
+          {
             "lon": 136.8,
             "lat": 34.3,
             "text": "C"
+          },
+          {
+            "lon": 135.6,
+            "lat": 34.8,
+            "text": "E"
           }
         ]
       },
@@ -29042,7 +44510,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "氷河がけずった谷に海水が入りこんだ地形。"
         ]
       ],
-      "explanation": "リアス海岸の湾は波がおだやかで、真珠やかきなどの養殖に向いている。"
+      "explanation": "リアス海岸の湾は波がおだやかで、真珠やかきなどの養殖に向いている。",
+      "set": "geo-14-m01"
     },
     {
       "level": "exam",
@@ -29077,7 +44546,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "0.16×100＝16。",
         "答えは16％。"
       ],
-      "explanation": "観光客が集中しすぎることによる混雑なども、課題になっている。"
+      "explanation": "観光客が集中しすぎることによる混雑なども、課題になっている。",
+      "set": "geo-14-m11"
     },
     {
       "level": "exam",
@@ -29122,7 +44592,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "中心部から放射状にのびている。"
         ]
       ],
-      "explanation": "大阪大都市圏は、京阪神大都市圏ともよばれる。"
+      "explanation": "大阪大都市圏は、京阪神大都市圏ともよばれる。",
+      "set": "geo-14-m12"
     },
     {
       "level": "exam",
@@ -29169,7 +44640,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "3つの府県の値はそれぞれちがう。"
         ]
       ],
-      "explanation": "昼夜間人口比率は、昼間人口÷夜間人口×100で求める。"
+      "explanation": "昼夜間人口比率は、昼間人口÷夜間人口×100で求める。",
+      "set": "geo-14-m13"
     },
     {
       "level": "exam",
@@ -29214,7 +44686,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ニュータウンをつくった。"
         ]
       ],
-      "explanation": "神戸市は、山と海にはさまれた、平地のせまい都市である。"
+      "explanation": "神戸市は、山と海にはさまれた、平地のせまい都市である。",
+      "set": "geo-14-m14"
     },
     {
       "level": "exam",
@@ -29280,7 +44753,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "寺社や霊場である。"
         ]
       ],
-      "explanation": "近畿地方は、歴史的な文化財が多く、観光業がさかんである。"
+      "explanation": "近畿地方は、歴史的な文化財が多く、観光業がさかんである。",
+      "set": "geo-14-m15"
     },
     {
       "level": "exam",
@@ -29323,7 +44797,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "条例ができ、地域全体の取り組みになったことを書いている。"
         ]
       ],
-      "explanation": "住民の声が、地方公共団体のきまりを動かすことがある。"
+      "explanation": "住民の声が、地方公共団体のきまりを動かすことがある。",
+      "set": "geo-14-m16"
     },
     {
       "level": "exam",
@@ -29362,17 +44837,30 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "自由に建てられないなどの課題を書いている。"
         ]
       ],
-      "explanation": "景観を守ることと、くらしの便利さを両立させることが課題である。"
+      "explanation": "景観を守ることと、くらしの便利さを両立させることが課題である。",
+      "set": "geo-14-m17"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の雨温図Dは、紀伊半島の南の潮岬のものである。紀伊山地で林業がさかんな理由を、雨温図から読み取って書きなさい。",
+      "text": "次の雨温図Ⅱは、紀伊半島の南の潮岬のものである。紀伊山地で林業がさかんな理由を、雨温図から読み取って書きなさい。",
       "figure": {
-        "type": "climate",
-        "station": "shionomisaki",
-        "hideName": true,
-        "label": "D"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "osaka",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "shionomisaki",
+            "hideName": true,
+            "label": "Ⅱ"
+          }
+        ],
+        "caption": "近畿地方の2つの都市の雨温図"
       },
       "read": [
         "棒（降水量）を見ると、1年を通して雨が多く、年降水量は2600mmをこえる。",
@@ -29389,7 +44877,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "木がよく育つことを書いている。"
         ]
       ],
-      "explanation": "紀伊山地の吉野すぎや尾鷲ひのきは、品質の高い木材として知られる。"
+      "explanation": "紀伊山地の吉野すぎや尾鷲ひのきは、品質の高い木材として知られる。",
+      "set": "geo-14-m05"
     },
     {
       "level": "exam",
@@ -29434,7 +44923,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "高齢化を書いている。"
         ]
       ],
-      "explanation": "同じ時期に同じ年代の人が移り住んだため、いっせいに高齢化が進んだ。"
+      "explanation": "同じ時期に同じ年代の人が移り住んだため、いっせいに高齢化が進んだ。",
+      "set": "geo-14-m18"
     },
     {
       "level": "exam",
@@ -29477,7 +44967,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "工場どうしの協力にふれている。"
         ]
       ],
-      "explanation": "日本の工業は、多くの中小企業の技術に支えられている。"
+      "explanation": "日本の工業は、多くの中小企業の技術に支えられている。",
+      "set": "geo-14-m19"
     },
     {
       "level": "exam",
@@ -29516,7 +45007,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "国産材を使ってもらう取り組みを書いている。"
         ]
       ],
-      "explanation": "森林は、土砂災害を防いだり、水をたくわえたりするはたらきもある。"
+      "explanation": "森林は、土砂災害を防いだり、水をたくわえたりするはたらきもある。",
+      "set": "geo-14-m20"
     },
     {
       "level": "exam",
@@ -29553,7 +45045,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "周りの県から通勤・通学する人が多いことを書いている。"
         ]
       ],
-      "explanation": "大阪府の中心部には、会社や商業施設が集まっている。"
+      "explanation": "大阪府の中心部には、会社や商業施設が集まっている。",
+      "set": "geo-14-m13"
     },
     {
       "level": "exam",
@@ -29596,7 +45089,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "高く売れることや保存にふれている。"
         ]
       ],
-      "explanation": "農産物を生産から加工・販売まで行う取り組みを、6次産業化という。"
+      "explanation": "農産物を生産から加工・販売まで行う取り組みを、6次産業化という。",
+      "set": "geo-14-m21"
     },
     {
       "level": "exam",
@@ -29635,15 +45129,16 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "混雑や住民のくらしへの影響を書いている。"
         ]
       ],
-      "explanation": "観光客が集中しすぎる問題を、観光公害（オーバーツーリズム）という。"
+      "explanation": "観光客が集中しすぎる問題を、観光公害（オーバーツーリズム）という。",
+      "set": "geo-14-m22"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の地図中のEの淀川は、琵琶湖から大阪湾へ流れている。琵琶湖の水質を守ることが、京都や大阪の人々にとっても大切な理由を書きなさい。",
+      "text": "次の地図中のEの淀川は、Aの琵琶湖から大阪湾へ流れている。琵琶湖の水質を守ることが、京都や大阪の人々にとっても大切な理由を書きなさい。",
       "figure": {
         "type": "japanMap",
-        "caption": "琵琶湖と淀川",
+        "caption": "近畿地方",
         "view": {
           "lon": [
             134.2,
@@ -29656,14 +45151,24 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
+            "lon": 136.08,
+            "lat": 35.25,
+            "text": "A"
+          },
+          {
+            "lon": 135.8,
+            "lat": 34.05,
+            "text": "B"
+          },
+          {
+            "lon": 136.8,
+            "lat": 34.3,
+            "text": "C"
+          },
+          {
             "lon": 135.6,
             "lat": 34.8,
             "text": "E"
-          },
-          {
-            "lon": 136.08,
-            "lat": 35.25,
-            "text": "琵琶湖"
           }
         ]
       },
@@ -29682,7 +45187,986 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "下流の人々が水を使っていることを書いている。"
         ]
       ],
-      "explanation": "琵琶湖は、約1450万人の水をまかなっているといわれる。"
+      "explanation": "琵琶湖は、約1450万人の水をまかなっているといわれる。",
+      "set": "geo-14-m01"
+    },
+    {
+      "level": "exam",
+      "text": "琵琶湖の水質を守る取り組みの表で、1970年代に起きたこととして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "琵琶湖の水質を守る取り組み",
+        "columns": [
+          "時期",
+          "できごと・取り組み"
+        ],
+        "rows": [
+          [
+            "1970年代",
+            "赤潮が発生する"
+          ],
+          [
+            "1979年",
+            "X"
+          ],
+          [
+            "現在",
+            "ヨシの群落を守り、水をきれいにする"
+          ]
+        ]
+      },
+      "read": [
+        "表の1970年代の行を見る。",
+        "赤潮が発生すると書かれている。"
+      ],
+      "choices": [
+        [
+          "赤潮が発生した",
+          "水がよごれて、プランクトンが大量に増えた。"
+        ],
+        [
+          "ヨシの群落を守る",
+          "現在の取り組み。"
+        ],
+        [
+          "湖が干上がった",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "魚が増えすぎた",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "赤潮の原因の1つは、生活排水にふくまれるりんだった。",
+      "added": true,
+      "set": "geo-14-m02"
+    },
+    {
+      "level": "exam",
+      "text": "阪神工業地帯の特色の表で、内陸部の工場の特色として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "阪神工業地帯の特色",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "大企業",
+            "臨海部に鉄鋼や石油化学の工場がある"
+          ],
+          [
+            "中小企業",
+            "内陸部に、高い技術をもつ中小企業の工場が多い"
+          ],
+          [
+            "近年",
+            "臨海部に太陽光パネルや電池の工場ができた"
+          ]
+        ]
+      },
+      "read": [
+        "表の「中小企業」の行を見る。",
+        "内陸部に、高い技術をもつ中小企業の工場が多いと書かれている。"
+      ],
+      "choices": [
+        [
+          "高い技術をもつ中小企業の工場が多い",
+          "東大阪市などに集まっている。"
+        ],
+        [
+          "鉄鋼や石油化学の工場がある",
+          "臨海部の大企業の特色。"
+        ],
+        [
+          "太陽光パネルや電池の工場ができた",
+          "近年の臨海部の変化。"
+        ],
+        [
+          "工場がまったくない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "阪神工業地帯は、中小企業の割合が大きい工業地帯である。",
+      "added": true,
+      "set": "geo-14-m03"
+    },
+    {
+      "level": "exam",
+      "text": "京都市の町なみを守る取り組みの表で、町家について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "京都市の町なみを守る取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "建物の高さ",
+            "地域ごとに、建物の高さを制限する"
+          ],
+          [
+            "看板",
+            "X"
+          ],
+          [
+            "町家",
+            "古い町家の修理を支援する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「町家」の行を見る。",
+        "古い町家の修理を支援すると書かれている。"
+      ],
+      "choices": [
+        [
+          "古い町家の修理を支援する",
+          "昔の町なみを残すため。"
+        ],
+        [
+          "建物の高さを制限する",
+          "表では、建物の高さの取り組み。"
+        ],
+        [
+          "町家をこわして高い建物を建てる",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "看板を大きくする",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "町家は、京都の伝統的な木造の住まいである。",
+      "added": true,
+      "set": "geo-14-m04"
+    },
+    {
+      "level": "exam",
+      "text": "ニュータウンの課題の表で、1960〜70年代のようすとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ニュータウンの課題",
+        "columns": [
+          "時期",
+          "様子"
+        ],
+        "rows": [
+          [
+            "1960〜70年代",
+            "若い世帯が多く移り住み、人口が増えた"
+          ],
+          [
+            "現在",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「1960〜70年代」の行を見る。",
+        "若い世帯が多く移り住み、人口が増えたと書かれている。"
+      ],
+      "choices": [
+        [
+          "若い世帯が多く移り住み、人口が増えた",
+          "大都市で働く人の住まいとしてつくられた。"
+        ],
+        [
+          "高齢者が多くなった",
+          "資料では、現在の課題。"
+        ],
+        [
+          "住む人がいなかった",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "工場が多く建った",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "同じ時期に移り住んだ人々が、いっせいに年をとることが課題になっている。",
+      "added": true,
+      "set": "geo-14-m06"
+    },
+    {
+      "level": "exam",
+      "text": "近畿地方の府県の特色の表で、真珠の養殖がさかんな府県はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "近畿地方の府県の特色",
+        "columns": [
+          "府県",
+          "特色"
+        ],
+        "rows": [
+          [
+            "X",
+            "古くから都が置かれ、平城京の跡や東大寺がある"
+          ],
+          [
+            "京都府",
+            "平安京が置かれ、多くの寺社が世界遺産になっている"
+          ],
+          [
+            "三重県",
+            "英虞湾で真珠の養殖がさかん"
+          ]
+        ]
+      },
+      "read": [
+        "表の「特色」の列から真珠を探す。",
+        "その行は三重県である。"
+      ],
+      "choices": [
+        [
+          "三重県",
+          "英虞湾で真珠の養殖がさかん。"
+        ],
+        [
+          "京都府",
+          "平安京が置かれた府。"
+        ],
+        [
+          "奈良県",
+          "表のXで、平城京の跡がある県。"
+        ],
+        [
+          "大阪府",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "英虞湾は、出入りの多いリアス海岸で、波がおだやかである。",
+      "added": true,
+      "set": "geo-14-m07"
+    },
+    {
+      "level": "exam",
+      "text": "果物の生産量の都道府県別の割合のグラフで、みかんの生産量が和歌山県の次に多い県はどこか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "梅",
+            "parts": [
+              [
+                "和歌山",
+                65
+              ],
+              [
+                "群馬",
+                5
+              ],
+              [
+                "その他",
+                30
+              ]
+            ]
+          },
+          {
+            "label": "みかん",
+            "parts": [
+              [
+                "和歌山",
+                21
+              ],
+              [
+                "愛媛",
+                17
+              ],
+              [
+                "静岡",
+                15
+              ],
+              [
+                "その他",
+                47
+              ]
+            ]
+          }
+        ],
+        "caption": "果物の生産量の都道府県別の割合（例の数値）"
+      },
+      "read": [
+        "グラフの「みかん」の帯を見る。",
+        "愛媛が17％で、和歌山の次に多い。"
+      ],
+      "choices": [
+        [
+          "愛媛県",
+          "温暖な斜面でみかんを育てる。"
+        ],
+        [
+          "静岡県",
+          "15％で3番目。"
+        ],
+        [
+          "群馬県",
+          "梅の帯にある県。"
+        ],
+        [
+          "青森県",
+          "グラフにはない。"
+        ]
+      ],
+      "explanation": "和歌山県は、梅とみかんの生産がどちらも全国一である。",
+      "added": true,
+      "set": "geo-14-m08"
+    },
+    {
+      "level": "exam",
+      "text": "江戸時代の大阪の表で、蔵屋敷について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "江戸時代の大阪",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "蔵屋敷",
+            "各地の藩が、年貢米や特産物を保管して売るための建物を置いた"
+          ],
+          [
+            "商業",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「蔵屋敷」の行を見る。",
+        "各地の藩が、年貢米や特産物を保管して売るための建物を置いたと書かれている。"
+      ],
+      "choices": [
+        [
+          "各地の藩が年貢米や特産物を保管して売った",
+          "大阪に全国の物が集まった。"
+        ],
+        [
+          "大名が住んだ",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "外国との貿易を行った",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "武器をつくった",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "全国の物が集まった大阪は、商業の中心として栄えた。",
+      "added": true,
+      "set": "geo-14-m09"
+    },
+    {
+      "level": "exam",
+      "text": "近畿地方の都の移り変わりの表のできごとのうち、最も新しいものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "近畿地方の都の移り変わり",
+        "columns": [
+          "できごと"
+        ],
+        "rows": [
+          [
+            "平安京に都が移される"
+          ],
+          [
+            "平城京に都が移される"
+          ],
+          [
+            "飛鳥地方に都が置かれる"
+          ]
+        ]
+      },
+      "read": [
+        "表の3つのできごとの年を考える。",
+        "平安京に都が移されたのは794年である。"
+      ],
+      "choices": [
+        [
+          "平安京に都が移される",
+          "794年のできごと。"
+        ],
+        [
+          "平城京に都が移される",
+          "710年のできごと。"
+        ],
+        [
+          "飛鳥地方に都が置かれる",
+          "資料では、7世紀のころ。"
+        ],
+        [
+          "3つとも同じ年",
+          "それぞれちがう年。"
+        ]
+      ],
+      "explanation": "近畿地方には、古くから都が置かれ、多くの文化財が残っている。",
+      "added": true,
+      "set": "geo-14-m10"
+    },
+    {
+      "level": "exam",
+      "text": "京都市を訪れた観光客の表で、外国人の観光客の数として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "京都市を訪れた観光客（例の数値）",
+        "columns": [
+          "",
+          "人数（万人）"
+        ],
+        "rows": [
+          [
+            "観光客全体",
+            "5000"
+          ],
+          [
+            "外国人の観光客",
+            "800"
+          ]
+        ]
+      },
+      "read": [
+        "表の「外国人の観光客」の行を見る。",
+        "800と書かれている。"
+      ],
+      "choices": [
+        [
+          "800",
+          "観光客全体の5000の一部。"
+        ],
+        [
+          "5000",
+          "観光客全体の数。"
+        ],
+        [
+          "4200",
+          "外国人以外の観光客の数。"
+        ],
+        [
+          "16",
+          "外国人の割合（％）。"
+        ]
+      ],
+      "explanation": "京都には、国内外から多くの観光客が訪れる。",
+      "added": true,
+      "set": "geo-14-m11"
+    },
+    {
+      "level": "exam",
+      "text": "大阪大都市圏の鉄道の表で、沿線について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "大阪大都市圏の鉄道",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "路線",
+            "大阪の中心部から、放射状に私鉄の路線がのびる"
+          ],
+          [
+            "沿線",
+            "住宅地や遊園地、デパートなどを私鉄の会社が開発した"
+          ]
+        ]
+      },
+      "read": [
+        "表の「沿線」の行を見る。",
+        "住宅地や遊園地、デパートなどを私鉄の会社が開発したと書かれている。"
+      ],
+      "choices": [
+        [
+          "私鉄の会社が住宅地やデパートを開発した",
+          "鉄道の利用者を増やすため。"
+        ],
+        [
+          "路線が放射状にのびる",
+          "表では、路線のこと。"
+        ],
+        [
+          "鉄道がまったくない",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "国だけが沿線を開発した",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "私鉄の沿線の開発は、大阪大都市圏の広がりを支えた。",
+      "added": true,
+      "set": "geo-14-m12"
+    },
+    {
+      "level": "exam",
+      "text": "神戸市の開発の表で、ポートアイランドのつくり方として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "神戸市の開発",
+        "columns": [
+          "開発",
+          "内容"
+        ],
+        "rows": [
+          [
+            "ポートアイランド",
+            "山をけずった土砂で海を埋め立て、人工の島をつくった"
+          ],
+          [
+            "ニュータウン",
+            "土砂をけずった跡地に、住宅地をつくった"
+          ]
+        ]
+      },
+      "read": [
+        "表の「ポートアイランド」の行を見る。",
+        "山をけずった土砂で海を埋め立て、人工の島をつくったと書かれている。"
+      ],
+      "choices": [
+        [
+          "山をけずった土砂で海を埋め立てた",
+          "山と海の両方を開発した。"
+        ],
+        [
+          "土砂をけずった跡地に住宅地をつくった",
+          "ニュータウンのこと。"
+        ],
+        [
+          "火山の噴火でできた",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "昔からある島を使った",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "神戸市は、山と海にはさまれた土地が少ない都市である。",
+      "added": true,
+      "set": "geo-14-m14"
+    },
+    {
+      "level": "exam",
+      "text": "近畿地方の主な世界遺産の地図で、法隆寺がある府県はどこか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "近畿地方の主な世界遺産",
+        "view": {
+          "lon": [
+            134.2,
+            136.9
+          ],
+          "lat": [
+            33.4,
+            35.8
+          ]
+        },
+        "points": [
+          {
+            "lon": 135.76,
+            "lat": 35,
+            "text": "古都京都の文化財"
+          },
+          {
+            "lon": 135.84,
+            "lat": 34.69,
+            "text": "古都奈良の文化財",
+            "side": "left"
+          },
+          {
+            "lon": 135.67,
+            "lat": 34.62,
+            "text": "法隆寺",
+            "side": "left"
+          },
+          {
+            "lon": 135.69,
+            "lat": 33.84,
+            "text": "紀伊山地の霊場",
+            "side": "left"
+          }
+        ]
+      },
+      "read": [
+        "地図の「法隆寺」の位置を見る。",
+        "奈良県の北西部にある。"
+      ],
+      "choices": [
+        [
+          "奈良県",
+          "法隆寺は、世界最古の木造建築といわれる。"
+        ],
+        [
+          "京都府",
+          "古都京都の文化財がある。"
+        ],
+        [
+          "大阪府",
+          "地図とはちがう。"
+        ],
+        [
+          "和歌山県",
+          "地図とはちがう。"
+        ]
+      ],
+      "explanation": "法隆寺は、1993年に日本で最初の世界文化遺産になった。",
+      "added": true,
+      "set": "geo-14-m15"
+    },
+    {
+      "level": "exam",
+      "text": "琵琶湖の水質を守る取り組みのあゆみの表で、1970年代後半に住民が始めたことはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "琵琶湖の水質を守る取り組みのあゆみ",
+        "columns": [
+          "時期",
+          "できごと・取り組み"
+        ],
+        "rows": [
+          [
+            "1970年代",
+            "赤潮が発生する"
+          ],
+          [
+            "1970年代後半",
+            "住民がせっけんを使う運動を始める"
+          ],
+          [
+            "1979年",
+            "りんをふくむ合成洗剤の使用を禁止する県の条例ができる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「1970年代後半」の行を見る。",
+        "住民がせっけんを使う運動を始めたと書かれている。"
+      ],
+      "choices": [
+        [
+          "せっけんを使う運動",
+          "りんをふくむ合成洗剤を使わないようにした。"
+        ],
+        [
+          "りんをふくむ洗剤の使用を禁止する条例をつくった",
+          "1979年に県がつくった。"
+        ],
+        [
+          "赤潮が発生した",
+          "1970年代のできごと。"
+        ],
+        [
+          "琵琶湖を埋め立てた",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "住民の運動がきっかけになって、県の条例がつくられた。",
+      "added": true,
+      "set": "geo-14-m16"
+    },
+    {
+      "level": "exam",
+      "text": "京都市の景観を守るための制限の表で、看板について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "京都市の景観を守るための制限",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "建物",
+            "高さやデザインを制限する"
+          ],
+          [
+            "看板",
+            "大きさや色を制限する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「看板」の行を見る。",
+        "大きさや色を制限すると書かれている。"
+      ],
+      "choices": [
+        [
+          "大きさや色を制限する",
+          "町なみに合わない派手な看板を防ぐ。"
+        ],
+        [
+          "高さやデザインを制限する",
+          "表では、建物のこと。"
+        ],
+        [
+          "看板を禁止する",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "看板を大きくする",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "景観を守るきまりは、町の魅力を守ることにつながる。",
+      "added": true,
+      "set": "geo-14-m17"
+    },
+    {
+      "level": "exam",
+      "text": "あるニュータウンの年齢別の人口の割合の表で、2020年の65歳以上の割合はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "あるニュータウンの年齢別の人口の割合（例の数値）",
+        "columns": [
+          "年",
+          "0〜14歳",
+          "15〜64歳",
+          "65歳以上"
+        ],
+        "rows": [
+          [
+            "1980年",
+            "30％",
+            "65％",
+            "5％"
+          ],
+          [
+            "2020年",
+            "10％",
+            "55％",
+            "35％"
+          ]
+        ]
+      },
+      "read": [
+        "表の2020年の行の、いちばん右の列を見る。",
+        "35％と書かれている。"
+      ],
+      "choices": [
+        [
+          "35％",
+          "1980年の5％から大きく上がった。"
+        ],
+        [
+          "5％",
+          "1980年の65歳以上の割合。"
+        ],
+        [
+          "10％",
+          "2020年の子どもの割合。"
+        ],
+        [
+          "55％",
+          "2020年の働く世代の割合。"
+        ]
+      ],
+      "explanation": "ニュータウンでは、高齢化と建物の古さが課題になっている。",
+      "added": true,
+      "set": "geo-14-m18"
+    },
+    {
+      "level": "exam",
+      "text": "東大阪市の中小企業の表で、工場どうしの協力でつくったものとして示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東大阪市の中小企業",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "数",
+            "多くの小さな工場が集まる"
+          ],
+          [
+            "技術",
+            "ねじ・ばね・歯車など、高い技術の部品をつくる"
+          ],
+          [
+            "協力",
+            "工場どうしが協力して、人工衛星をつくったこともある"
+          ]
+        ]
+      },
+      "read": [
+        "表の「協力」の行を見る。",
+        "人工衛星をつくったこともあると書かれている。"
+      ],
+      "choices": [
+        [
+          "人工衛星",
+          "中小企業の技術を合わせてつくった。"
+        ],
+        [
+          "自動車",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "船",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "ねじ・ばね・歯車",
+          "ふだんつくっている部品。"
+        ]
+      ],
+      "explanation": "東大阪市は、ものづくりの町として知られている。",
+      "added": true,
+      "set": "geo-14-m19"
+    },
+    {
+      "level": "exam",
+      "text": "林業の課題の表で、価格について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "林業の課題",
+        "columns": [
+          "課題",
+          "内容"
+        ],
+        "rows": [
+          [
+            "働く人",
+            "高齢化が進み、若い人が少ない"
+          ],
+          [
+            "価格",
+            "安い輸入木材に押され、国産の木材の価格が下がった"
+          ]
+        ]
+      },
+      "read": [
+        "表の「価格」の行を見る。",
+        "安い輸入木材に押され、国産の木材の価格が下がったと書かれている。"
+      ],
+      "choices": [
+        [
+          "国産の木材の価格が下がった",
+          "輸入木材が安いため。"
+        ],
+        [
+          "高齢化が進んだ",
+          "表では、働く人のこと。"
+        ],
+        [
+          "国産の木材が高く売れる",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "木材の輸入がなくなった",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "林業を続けるには、働く人を育て、木材の使い道を広げることが大切である。",
+      "added": true,
+      "set": "geo-14-m20"
+    },
+    {
+      "level": "exam",
+      "text": "和歌山県の梅の表で、梅のブランドとして示されている名前はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "和歌山県の梅",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "生産",
+            "全国の生産量の6割以上"
+          ],
+          [
+            "加工",
+            "梅干しや梅酒などに加工して売る"
+          ],
+          [
+            "ブランド",
+            "「紀州南高梅」として売り出す"
+          ]
+        ]
+      },
+      "read": [
+        "表の「ブランド」の行を見る。",
+        "「紀州南高梅」と書かれている。"
+      ],
+      "choices": [
+        [
+          "紀州南高梅",
+          "和歌山県の梅の品種のブランド。"
+        ],
+        [
+          "梅干し",
+          "資料では、加工品の名前。"
+        ],
+        [
+          "梅酒",
+          "資料では、加工品の名前。"
+        ],
+        [
+          "温州みかん",
+          "みかんの品種で、表にはない。"
+        ]
+      ],
+      "explanation": "農産物をブランドにすると、ほかの産地と区別して高く売れる。",
+      "added": true,
+      "set": "geo-14-m21"
+    },
+    {
+      "level": "exam",
+      "text": "京都や奈良の観光の表で、くらしについて示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "京都や奈良の観光",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "文化財",
+            "多くの寺社が世界遺産に登録されている"
+          ],
+          [
+            "観光客",
+            "国内外から多くの観光客が訪れる"
+          ],
+          [
+            "くらし",
+            "住宅地の中にも寺社が多い"
+          ]
+        ]
+      },
+      "read": [
+        "表の「くらし」の行を見る。",
+        "住宅地の中にも寺社が多いと書かれている。"
+      ],
+      "choices": [
+        [
+          "住宅地の中にも寺社が多い",
+          "観光客が住宅地にも来る。"
+        ],
+        [
+          "多くの寺社が世界遺産に登録されている",
+          "表では、文化財のこと。"
+        ],
+        [
+          "国内外から多くの観光客が訪れる",
+          "表では、観光客のこと。"
+        ],
+        [
+          "寺社がまったくない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "観光客が増えすぎて、住民のくらしに影響が出ることもある。",
+      "added": true,
+      "set": "geo-14-m22"
     }
   ],
   'geo-15': [
@@ -29734,7 +46218,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "Ⅱは冬の気温が0℃近くまで下がるので、温暖な静岡ではない。"
         ]
       ],
-      "explanation": "中部地方は、北陸・中央高地・東海で気候が大きくちがう。"
+      "explanation": "中部地方は、北陸・中央高地・東海で気候が大きくちがう。",
+      "set": "geo-15-m01"
     },
     {
       "level": "exam",
@@ -29783,7 +46268,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "米だけをつくる理由ではない。"
         ]
       ],
-      "explanation": "北陸の米は、品質の高いブランド米として知られる。"
+      "explanation": "北陸の米は、品質の高いブランド米として知られる。",
+      "set": "geo-15-m02"
     },
     {
       "level": "exam",
@@ -29832,14 +46318,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "北陸の冬は雪が多い。"
         ]
       ],
-      "explanation": "地域の伝統や技術を生かした産業を、地場産業という。"
+      "explanation": "地域の伝統や技術を生かした産業を、地場産業という。",
+      "set": "geo-15-m03"
     },
     {
       "level": "exam",
       "text": "次の地図中のAの盆地では、果物の栽培がさかんである。Aで多く栽培されている果物の組み合わせとして、最も適切なものはどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "中央高地の盆地",
+        "caption": "中部地方",
         "view": {
           "lon": [
             135.8,
@@ -29855,6 +46342,24 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lon": 138.6,
             "lat": 35.65,
             "text": "A"
+          },
+          {
+            "lon": 137.15,
+            "lat": 34.62,
+            "text": "C"
+          },
+          {
+            "lon": 137.7,
+            "lat": 36.2,
+            "text": "D"
+          }
+        ],
+        "points": [
+          {
+            "lon": 137.16,
+            "lat": 35.08,
+            "label": "B",
+            "text": "豊田市"
           }
         ]
       },
@@ -29880,7 +46385,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "沖縄県などで多い。"
         ]
       ],
-      "explanation": "甲府盆地の扇状地は、かつての桑畑から果樹園に変わった。"
+      "explanation": "甲府盆地の扇状地は、かつての桑畑から果樹園に変わった。",
+      "set": "geo-15-m04"
     },
     {
       "level": "exam",
@@ -29929,14 +46435,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "夏に雪が多いことはない。"
         ]
       ],
-      "explanation": "すずしい気候を生かして、出荷の時期をおくらせる栽培を、抑制栽培という。"
+      "explanation": "すずしい気候を生かして、出荷の時期をおくらせる栽培を、抑制栽培という。",
+      "set": "geo-15-m05"
     },
     {
       "level": "exam",
       "text": "次の地図中のBの地域を中心とする工業地帯の製造品出荷額で、最も大きな割合をしめる工業はどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "東海の工業",
+        "caption": "中部地方",
         "view": {
           "lon": [
             135.8,
@@ -29947,6 +46454,23 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             38.6
           ]
         },
+        "labels": [
+          {
+            "lon": 138.6,
+            "lat": 35.65,
+            "text": "A"
+          },
+          {
+            "lon": 137.15,
+            "lat": 34.62,
+            "text": "C"
+          },
+          {
+            "lon": 137.7,
+            "lat": 36.2,
+            "text": "D"
+          }
+        ],
         "points": [
           {
             "lon": 137.16,
@@ -29978,7 +46502,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "機械工業ほど大きくない。"
         ]
       ],
-      "explanation": "中京工業地帯は、製造品出荷額が日本一の工業地帯である。"
+      "explanation": "中京工業地帯は、製造品出荷額が日本一の工業地帯である。",
+      "set": "geo-15-m04"
     },
     {
       "level": "exam",
@@ -30074,7 +46599,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アが中京工業地帯の特色に合う。"
         ]
       ],
-      "explanation": "工業地帯ごとに、さかんな工業の種類がちがう。"
+      "explanation": "工業地帯ごとに、さかんな工業の種類がちがう。",
+      "set": "geo-15-m06"
     },
     {
       "level": "exam",
@@ -30123,7 +46649,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "瀬戸内海の沿岸の工業地域。"
         ]
       ],
-      "explanation": "富士市では、富士山の豊かな地下水を生かして、紙をつくる工業が発達した。"
+      "explanation": "富士市では、富士山の豊かな地下水を生かして、紙をつくる工業が発達した。",
+      "set": "geo-15-m07"
     },
     {
       "level": "exam",
@@ -30172,14 +46699,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "海に面した地域で発達する工業。"
         ]
       ],
-      "explanation": "高速道路の整備で、電子部品などの工場も進出した。"
+      "explanation": "高速道路の整備で、電子部品などの工場も進出した。",
+      "set": "geo-15-m08"
     },
     {
       "level": "exam",
       "text": "次の地図中のCの半島で、夜に明かりをつけて菊を育てる栽培が行われている。この半島を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "愛知県の半島",
+        "caption": "中部地方",
         "view": {
           "lon": [
             135.8,
@@ -30192,9 +46720,27 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
+            "lon": 138.6,
+            "lat": 35.65,
+            "text": "A"
+          },
+          {
             "lon": 137.15,
             "lat": 34.62,
             "text": "C"
+          },
+          {
+            "lon": 137.7,
+            "lat": 36.2,
+            "text": "D"
+          }
+        ],
+        "points": [
+          {
+            "lon": 137.16,
+            "lat": 35.08,
+            "label": "B",
+            "text": "豊田市"
           }
         ]
       },
@@ -30220,7 +46766,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "石川県の、日本海につき出た半島。"
         ]
       ],
-      "explanation": "菊は、日が短くなると花をさかせるので、明かりをつけて開花をおくらせる。"
+      "explanation": "菊は、日が短くなると花をさかせるので、明かりをつけて開花をおくらせる。",
+      "set": "geo-15-m04"
     },
     {
       "level": "exam",
@@ -30269,7 +46816,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "沖縄県などで栽培される。"
         ]
       ],
-      "explanation": "台地の茶畑の近くには、霜を防ぐための扇風機（防霜ファン）が立っている。"
+      "explanation": "台地の茶畑の近くには、霜を防ぐための扇風機（防霜ファン）が立っている。",
+      "set": "geo-15-m09"
     },
     {
       "level": "exam",
@@ -30311,7 +46859,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "高速道路の整備で、都市からの観光客が増えた。"
         ]
       ],
-      "explanation": "土地利用の変化には、産業や交通の変化が関係している。"
+      "explanation": "土地利用の変化には、産業や交通の変化が関係している。",
+      "set": "geo-15-m10"
     },
     {
       "level": "exam",
@@ -30349,7 +46898,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "9＋10＋7＝26。",
         "答えは26千t。"
       ],
-      "explanation": "長野県産のレタスは、夏に多く出荷される。"
+      "explanation": "長野県産のレタスは、夏に多く出荷される。",
+      "set": "geo-15-m11"
     },
     {
       "level": "exam",
@@ -30398,14 +46948,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "四国の太平洋側の地域で、中部地方ではない。"
         ]
       ],
-      "explanation": "中部地方は、地域によって自然や産業が大きくちがう。"
+      "explanation": "中部地方は、地域によって自然や産業が大きくちがう。",
+      "set": "geo-15-m12"
     },
     {
       "level": "exam",
       "text": "次の地図中のDの山脈群は、3000m級の山々が連なり、「日本の屋根」とよばれる。この山脈群を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "中部地方の山脈",
+        "caption": "中部地方",
         "view": {
           "lon": [
             135.8,
@@ -30418,9 +46969,27 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
+            "lon": 138.6,
+            "lat": 35.65,
+            "text": "A"
+          },
+          {
+            "lon": 137.15,
+            "lat": 34.62,
+            "text": "C"
+          },
+          {
             "lon": 137.7,
             "lat": 36.2,
             "text": "D"
+          }
+        ],
+        "points": [
+          {
+            "lon": 137.16,
+            "lat": 35.08,
+            "label": "B",
+            "text": "豊田市"
           }
         ]
       },
@@ -30446,7 +47015,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "近畿地方の南部の山地。"
         ]
       ],
-      "explanation": "日本アルプスの東には、フォッサマグナがある。"
+      "explanation": "日本アルプスの東には、フォッサマグナがある。",
+      "set": "geo-15-m04"
     },
     {
       "level": "exam",
@@ -30495,7 +47065,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "多くの人が通勤・通学している。"
         ]
       ],
-      "explanation": "名古屋市を中心とする地域を、名古屋大都市圏という。"
+      "explanation": "名古屋市を中心とする地域を、名古屋大都市圏という。",
+      "set": "geo-15-m13"
     },
     {
       "level": "exam",
@@ -30544,7 +47115,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "米は秋に収穫する。"
         ]
       ],
-      "explanation": "米の消費量が減る中で、ブランド米の開発が進められてきた。"
+      "explanation": "米の消費量が減る中で、ブランド米の開発が進められてきた。",
+      "set": "geo-15-m14"
     },
     {
       "level": "exam",
@@ -30586,7 +47158,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "電照で開花の時期を調整することを書いている。"
         ]
       ],
-      "explanation": "菊は、お正月やお彼岸など、需要の多い時期に合わせて出荷される。"
+      "explanation": "菊は、お正月やお彼岸など、需要の多い時期に合わせて出荷される。",
+      "set": "geo-15-m15"
     },
     {
       "level": "exam",
@@ -30606,6 +47179,12 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "station": "matsumoto",
             "hideName": true,
             "label": "Ⅱ"
+          },
+          {
+            "type": "climate",
+            "station": "shizuoka",
+            "hideName": true,
+            "label": "Ⅲ"
           }
         ]
       },
@@ -30624,7 +47203,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "冬に作物を育てられないことを書いている。"
         ]
       ],
-      "explanation": "雪どけ水は、春から夏の米づくりに生かされている。"
+      "explanation": "雪どけ水は、春から夏の米づくりに生かされている。",
+      "set": "geo-15-m01"
     },
     {
       "level": "exam",
@@ -30663,7 +47243,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "ほかの産地が少ない時期に出荷できることを書いている。"
         ]
       ],
-      "explanation": "高原野菜は、保冷トラックで大都市へ運ばれる。"
+      "explanation": "高原野菜は、保冷トラックで大都市へ運ばれる。",
+      "set": "geo-15-m16"
     },
     {
       "level": "exam",
@@ -30711,7 +47292,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "自動車工業にふれている。"
         ]
       ],
-      "explanation": "自動車工場の周りには、部品をつくる関連工場が多く集まっている。"
+      "explanation": "自動車工場の周りには、部品をつくる関連工場が多く集まっている。",
+      "set": "geo-15-m17"
     },
     {
       "level": "exam",
@@ -30754,7 +47336,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "新しい製品の開発や海外への販売を書いている。"
         ]
       ],
-      "explanation": "伝統の技術を生かしながら、新しい製品をつくる工夫が行われている。"
+      "explanation": "伝統の技術を生かしながら、新しい製品をつくる工夫が行われている。",
+      "set": "geo-15-m18"
     },
     {
       "level": "exam",
@@ -30797,7 +47380,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "きれいな水が豊富なことを書いている。"
         ]
       ],
-      "explanation": "この地域は、「東洋のスイス」とよばれたこともある。"
+      "explanation": "この地域は、「東洋のスイス」とよばれたこともある。",
+      "set": "geo-15-m19"
     },
     {
       "level": "exam",
@@ -30836,7 +47420,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "昼と夜の気温の差などにふれている。"
         ]
       ],
-      "explanation": "扇状地は、川が山地から平地に出る所に、土砂が積もってできる。"
+      "explanation": "扇状地は、川が山地から平地に出る所に、土砂が積もってできる。",
+      "set": "geo-15-m20"
     },
     {
       "level": "exam",
@@ -30851,12 +47436,16 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         "rows": [
           [
+            "浜松市",
+            "オートバイ・楽器"
+          ],
+          [
             "富士市",
             "紙・パルプ"
           ],
           [
-            "浜松市",
-            "オートバイ・楽器"
+            "工業地域の名前",
+            "X"
           ]
         ]
       },
@@ -30875,7 +47464,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "紙づくりに水が必要なことを書いている。"
         ]
       ],
-      "explanation": "浜松市では、楽器づくりの技術がオートバイなどの工業にも生かされた。"
+      "explanation": "浜松市では、楽器づくりの技術がオートバイなどの工業にも生かされた。",
+      "set": "geo-15-m07"
     },
     {
       "level": "exam",
@@ -30914,7 +47504,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "消費者に選ばれることを書いている。"
         ]
       ],
-      "explanation": "新潟県のコシヒカリは、代表的なブランド米である。"
+      "explanation": "新潟県のコシヒカリは、代表的なブランド米である。",
+      "set": "geo-15-m21"
     },
     {
       "level": "exam",
@@ -30956,7 +47547,1113 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "周りに住宅地が広がったことを書いている。"
         ]
       ],
-      "explanation": "名古屋大都市圏では、自動車の利用も多い。"
+      "explanation": "名古屋大都市圏では、自動車の利用も多い。",
+      "set": "geo-15-m22"
+    },
+    {
+      "level": "exam",
+      "text": "北陸の農業の表で、北陸のブランド米の例として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北陸の農業",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "作物",
+            "米（水田単作）"
+          ],
+          [
+            "冬",
+            "雪が多く、田が雪におおわれる"
+          ],
+          [
+            "ブランド米",
+            "コシヒカリなど"
+          ]
+        ]
+      },
+      "read": [
+        "表の「ブランド米」の行を見る。",
+        "コシヒカリなどと書かれている。"
+      ],
+      "choices": [
+        [
+          "コシヒカリ",
+          "新潟県などで多くつくられている品種。"
+        ],
+        [
+          "あきたこまち",
+          "秋田県の品種で、表にはない。"
+        ],
+        [
+          "ひとめぼれ",
+          "宮城県などの品種で、表にはない。"
+        ],
+        [
+          "ゆめぴりか",
+          "北海道の品種で、表にはない。"
+        ]
+      ],
+      "explanation": "雪どけ水の豊富な北陸は、日本の代表的な米の産地である。",
+      "added": true,
+      "set": "geo-15-m02"
+    },
+    {
+      "level": "exam",
+      "text": "北陸の伝統的な産業の表で、福井県の鯖江市でつくられているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北陸の伝統的な産業",
+        "columns": [
+          "県",
+          "産業"
+        ],
+        "rows": [
+          [
+            "石川県",
+            "輪島塗（漆器）"
+          ],
+          [
+            "福井県",
+            "鯖江市のめがねのフレーム"
+          ],
+          [
+            "新潟県",
+            "燕市の金属洋食器"
+          ]
+        ]
+      },
+      "read": [
+        "表の「福井県」の行を見る。",
+        "鯖江市のめがねのフレームと書かれている。"
+      ],
+      "choices": [
+        [
+          "めがねのフレーム",
+          "国内の生産の大部分をしめる。"
+        ],
+        [
+          "輪島塗（漆器）",
+          "石川県の伝統的な産業。"
+        ],
+        [
+          "金属洋食器",
+          "新潟県の燕市の産業。"
+        ],
+        [
+          "陶磁器",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "雪で農作業ができない冬の副業から、地場産業が発達した。",
+      "added": true,
+      "set": "geo-15-m03"
+    },
+    {
+      "level": "exam",
+      "text": "野辺山原の野菜づくりの表で、野辺山原の標高として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "野辺山原の野菜づくり",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "標高",
+            "約1300m"
+          ],
+          [
+            "気候",
+            "X"
+          ],
+          [
+            "作物",
+            "レタス・はくさい（高原野菜）"
+          ]
+        ]
+      },
+      "read": [
+        "表の「標高」の行を見る。",
+        "約1300mと書かれている。"
+      ],
+      "choices": [
+        [
+          "約1300m",
+          "高い所にあるので、夏もすずしい。"
+        ],
+        [
+          "約130m",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約3000m",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約13m",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "夏のすずしい気候を生かして、高原野菜がつくられている。",
+      "added": true,
+      "set": "geo-15-m05"
+    },
+    {
+      "level": "exam",
+      "text": "工業地帯の製造品出荷額の内訳のグラフで、化学の割合が最も大きいのはア〜ウのどれか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "ア",
+            "parts": [
+              [
+                "金属",
+                9
+              ],
+              [
+                "機械",
+                69
+              ],
+              [
+                "化学",
+                6
+              ],
+              [
+                "その他",
+                16
+              ]
+            ]
+          },
+          {
+            "label": "イ",
+            "parts": [
+              [
+                "金属",
+                20
+              ],
+              [
+                "機械",
+                37
+              ],
+              [
+                "化学",
+                15
+              ],
+              [
+                "その他",
+                28
+              ]
+            ]
+          },
+          {
+            "label": "ウ",
+            "parts": [
+              [
+                "金属",
+                8
+              ],
+              [
+                "機械",
+                46
+              ],
+              [
+                "化学",
+                18
+              ],
+              [
+                "その他",
+                28
+              ]
+            ]
+          }
+        ],
+        "caption": "工業地帯の製造品出荷額の内訳（例の数値）"
+      },
+      "read": [
+        "3つの帯の「化学」の割合をくらべる。",
+        "ウの化学が18％で最も大きい。"
+      ],
+      "choices": [
+        [
+          "ウ",
+          "化学の割合が18％。"
+        ],
+        [
+          "ア",
+          "資料では、化学は6％。"
+        ],
+        [
+          "イ",
+          "資料では、化学は15％。"
+        ],
+        [
+          "3つとも同じ",
+          "グラフでは、ちがう。"
+        ]
+      ],
+      "explanation": "工業地帯ごとに、さかんな工業の割合がちがう。",
+      "added": true,
+      "set": "geo-15-m06"
+    },
+    {
+      "level": "exam",
+      "text": "静岡県の工業の表で、浜松市の主な製品として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "静岡県の工業",
+        "columns": [
+          "都市",
+          "主な製品"
+        ],
+        "rows": [
+          [
+            "浜松市",
+            "オートバイ・楽器"
+          ],
+          [
+            "富士市",
+            "紙・パルプ"
+          ],
+          [
+            "工業地域の名前",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「浜松市」の行を見る。",
+        "オートバイ・楽器と書かれている。"
+      ],
+      "choices": [
+        [
+          "オートバイ・楽器",
+          "ピアノなどの楽器の生産がさかん。"
+        ],
+        [
+          "紙・パルプ",
+          "資料では、富士市の製品。"
+        ],
+        [
+          "自動車",
+          "表には書かれていない。"
+        ],
+        [
+          "石油製品",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "静岡県の工業地域は、東海工業地域とよばれる。",
+      "added": true,
+      "set": "geo-15-m07"
+    },
+    {
+      "level": "exam",
+      "text": "諏訪湖の周辺の工業の表で、明治時代からさかんだった工業はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "諏訪湖の周辺の工業",
+        "columns": [
+          "時期",
+          "主な工業"
+        ],
+        "rows": [
+          [
+            "明治時代〜",
+            "製糸業（生糸をつくる）"
+          ],
+          [
+            "第二次世界大戦後",
+            "X"
+          ],
+          [
+            "現在",
+            "電子部品・情報通信機器"
+          ]
+        ]
+      },
+      "read": [
+        "表の「明治時代〜」の行を見る。",
+        "製糸業（生糸をつくる）と書かれている。"
+      ],
+      "choices": [
+        [
+          "製糸業",
+          "養蚕でつくったまゆから生糸をつくる。"
+        ],
+        [
+          "電子部品",
+          "資料では、現在の工業。"
+        ],
+        [
+          "情報通信機器",
+          "資料では、現在の工業。"
+        ],
+        [
+          "石油化学工業",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "諏訪湖の周辺の工業は、製糸業から精密機械、電子部品へと変わってきた。",
+      "added": true,
+      "set": "geo-15-m08"
+    },
+    {
+      "level": "exam",
+      "text": "牧ノ原の農業の表で、気候について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "牧ノ原の農業",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "土地",
+            "水はけのよい台地"
+          ],
+          [
+            "気候",
+            "温暖で、霜が少ない"
+          ],
+          [
+            "農産物",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「気候」の行を見る。",
+        "温暖で、霜が少ないと書かれている。"
+      ],
+      "choices": [
+        [
+          "温暖で、霜が少ない",
+          "茶の栽培に向いている。"
+        ],
+        [
+          "水はけのよい台地",
+          "表では、土地のこと。"
+        ],
+        [
+          "冬に雪が多い",
+          "資料では、北陸の気候。"
+        ],
+        [
+          "夏もすずしい",
+          "資料では、高原の気候。"
+        ]
+      ],
+      "explanation": "静岡県は、鹿児島県とならんで茶の生産量が全国有数である。",
+      "added": true,
+      "set": "geo-15-m09"
+    },
+    {
+      "level": "exam",
+      "text": "甲府盆地の土地利用の移り変わりの表のできごとのうち、最も新しいものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "甲府盆地の土地利用の移り変わり",
+        "columns": [
+          "できごと"
+        ],
+        "rows": [
+          [
+            "桑畑が果樹園に変わる"
+          ],
+          [
+            "養蚕のために桑畑が広がる"
+          ],
+          [
+            "果物狩りなどの観光農園が増える"
+          ]
+        ]
+      },
+      "read": [
+        "表の3つのできごとの順を考える。",
+        "桑畑が果樹園に変わり、そのあと観光農園が増えた。"
+      ],
+      "choices": [
+        [
+          "果物狩りなどの観光農園が増える",
+          "観光と農業を結びつけた。"
+        ],
+        [
+          "養蚕のために桑畑が広がる",
+          "最も古いできごと。"
+        ],
+        [
+          "桑畑が果樹園に変わる",
+          "2番目のできごと。"
+        ],
+        [
+          "3つとも同じころ",
+          "それぞれちがう時期。"
+        ]
+      ],
+      "explanation": "甲府盆地は、ぶどうやももの産地として知られる。",
+      "added": true,
+      "set": "geo-15-m10"
+    },
+    {
+      "level": "exam",
+      "text": "長野県産のレタスの入荷量の表で、入荷量が最も多い月はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "長野県産のレタスの入荷量（例の数値）",
+        "columns": [
+          "月",
+          "入荷量（千t）"
+        ],
+        "rows": [
+          [
+            "7月",
+            "9"
+          ],
+          [
+            "8月",
+            "10"
+          ],
+          [
+            "9月",
+            "7"
+          ]
+        ]
+      },
+      "read": [
+        "表の入荷量をくらべる。",
+        "8月の10千tが最も多い。"
+      ],
+      "choices": [
+        [
+          "8月",
+          "夏の最もさかんな時期。"
+        ],
+        [
+          "7月",
+          "資料では、9千t。"
+        ],
+        [
+          "9月",
+          "資料では、7千t。"
+        ],
+        [
+          "3つとも同じ",
+          "表では、ちがう。"
+        ]
+      ],
+      "explanation": "すずしい高原でつくる長野県のレタスは、夏に多く出荷される。",
+      "added": true,
+      "set": "geo-15-m11"
+    },
+    {
+      "level": "exam",
+      "text": "中部地方の3つの地域の表で、自動車工業や施設園芸がさかんな地域はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "中部地方の3つの地域",
+        "columns": [
+          "地域",
+          "特色"
+        ],
+        "rows": [
+          [
+            "北陸",
+            "稲作や地場産業がさかん"
+          ],
+          [
+            "X",
+            "果物や高原野菜、精密機械工業"
+          ],
+          [
+            "東海",
+            "自動車工業や施設園芸がさかん"
+          ]
+        ]
+      },
+      "read": [
+        "表の「特色」の列から、その内容を探す。",
+        "その行は東海である。"
+      ],
+      "choices": [
+        [
+          "東海",
+          "愛知県や静岡県などの太平洋側の地域。"
+        ],
+        [
+          "北陸",
+          "稲作や地場産業がさかんな地域。"
+        ],
+        [
+          "中央高地",
+          "資料では、表のXの地域。"
+        ],
+        [
+          "近畿",
+          "中部地方ではない。"
+        ]
+      ],
+      "explanation": "中部地方は、地域によって産業のようすが大きくちがう。",
+      "added": true,
+      "set": "geo-15-m12"
+    },
+    {
+      "level": "exam",
+      "text": "名古屋市の特色の表で、交通について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "名古屋市の特色",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "人口",
+            "約230万人で、中部地方で最大"
+          ],
+          [
+            "交通",
+            "新幹線や高速道路、中部国際空港がある"
+          ],
+          [
+            "周りの地域",
+            "周りの市町村から通勤・通学する人が多い"
+          ]
+        ]
+      },
+      "read": [
+        "表の「交通」の行を見る。",
+        "新幹線や高速道路、中部国際空港があると書かれている。"
+      ],
+      "choices": [
+        [
+          "新幹線や高速道路、中部国際空港がある",
+          "人や物が集まりやすい。"
+        ],
+        [
+          "人口が約230万人",
+          "表では、人口のこと。"
+        ],
+        [
+          "周りから通勤する人が多い",
+          "表では、周りの地域のこと。"
+        ],
+        [
+          "鉄道がない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "名古屋市は、中部地方の政治や経済の中心である。",
+      "added": true,
+      "set": "geo-15-m13"
+    },
+    {
+      "level": "exam",
+      "text": "新潟県の米づくりの表で、水について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "新潟県の米づくり",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "生産量",
+            "都道府県で最も多い"
+          ],
+          [
+            "品種",
+            "コシヒカリなどのブランド米"
+          ],
+          [
+            "水",
+            "冬の雪どけ水が豊富"
+          ]
+        ]
+      },
+      "read": [
+        "表の「水」の行を見る。",
+        "冬の雪どけ水が豊富と書かれている。"
+      ],
+      "choices": [
+        [
+          "冬の雪どけ水が豊富",
+          "春から夏の田に水を送る。"
+        ],
+        [
+          "都道府県で最も多い",
+          "表では、生産量のこと。"
+        ],
+        [
+          "コシヒカリなどのブランド米",
+          "表では、品種のこと。"
+        ],
+        [
+          "水が足りない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "雪は、冬の生活には困るが、米づくりには役立っている。",
+      "added": true,
+      "set": "geo-15-m14"
+    },
+    {
+      "level": "exam",
+      "text": "東海の農業の表で、渥美半島で菊の開花の時期をおくらせる方法として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東海の農業",
+        "columns": [
+          "地域",
+          "農産物",
+          "工夫"
+        ],
+        "rows": [
+          [
+            "牧ノ原（静岡県）",
+            "茶",
+            "水はけのよい台地と温暖な気候を生かす"
+          ],
+          [
+            "渥美半島（愛知県）",
+            "菊",
+            "夜に明かりをつけ、開花の時期をおくらせる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「渥美半島」の行を見る。",
+        "夜に明かりをつけ、開花の時期をおくらせると書かれている。"
+      ],
+      "choices": [
+        [
+          "夜に明かりをつける",
+          "電照菊とよばれる。"
+        ],
+        [
+          "水はけのよい台地で育てる",
+          "牧ノ原の茶のこと。"
+        ],
+        [
+          "ビニールハウスで早く育てる",
+          "促成栽培のこと。"
+        ],
+        [
+          "寒い高原で育てる",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "菊は、日が短くなると花がさく性質をもっている。",
+      "added": true,
+      "set": "geo-15-m15"
+    },
+    {
+      "level": "exam",
+      "text": "東京の市場に入荷するレタスの主な産地の表で、冬〜春の主な産地はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "東京の市場に入荷するレタスの主な産地",
+        "columns": [
+          "時期",
+          "主な産地"
+        ],
+        "rows": [
+          [
+            "冬〜春",
+            "茨城県・静岡県など温暖な地域"
+          ],
+          [
+            "夏",
+            "長野県の高原"
+          ]
+        ]
+      },
+      "read": [
+        "表の「冬〜春」の行を見る。",
+        "茨城県・静岡県など温暖な地域と書かれている。"
+      ],
+      "choices": [
+        [
+          "茨城県・静岡県など温暖な地域",
+          "冬でも暖かい地域でつくる。"
+        ],
+        [
+          "長野県の高原",
+          "資料では、夏の主な産地。"
+        ],
+        [
+          "北海道",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "外国",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "季節によって産地を変えることで、1年中レタスが手に入る。",
+      "added": true,
+      "set": "geo-15-m16"
+    },
+    {
+      "level": "exam",
+      "text": "中京工業地帯の製造品出荷額の内訳のグラフで、機械の割合はどれか。",
+      "figure": {
+        "type": "ratio",
+        "rows": [
+          {
+            "label": "中京",
+            "parts": [
+              [
+                "金属",
+                9
+              ],
+              [
+                "機械",
+                69
+              ],
+              [
+                "化学",
+                6
+              ],
+              [
+                "その他",
+                16
+              ]
+            ]
+          }
+        ],
+        "caption": "中京工業地帯の製造品出荷額の内訳（例の数値）"
+      },
+      "read": [
+        "グラフの「機械」の部分を見る。",
+        "69％と書かれている。"
+      ],
+      "choices": [
+        [
+          "69％",
+          "自動車などの機械工業が中心。"
+        ],
+        [
+          "9％",
+          "資料では、金属の割合。"
+        ],
+        [
+          "6％",
+          "資料では、化学の割合。"
+        ],
+        [
+          "16％",
+          "資料では、その他の割合。"
+        ]
+      ],
+      "explanation": "中京工業地帯は、製造品出荷額が日本一の工業地帯である。",
+      "added": true,
+      "set": "geo-15-m17"
+    },
+    {
+      "level": "exam",
+      "text": "北陸の地場産業の現状の表で、競争について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北陸の地場産業の現状",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "働く人",
+            "後をつぐ人が少なく、高齢化が進む"
+          ],
+          [
+            "競争",
+            "安い外国製品との競争"
+          ],
+          [
+            "取り組み",
+            "新しいデザインの製品を海外に売り出す"
+          ]
+        ]
+      },
+      "read": [
+        "表の「競争」の行を見る。",
+        "安い外国製品との競争と書かれている。"
+      ],
+      "choices": [
+        [
+          "安い外国製品との競争",
+          "外国の製品に押されている。"
+        ],
+        [
+          "後をつぐ人が少ない",
+          "表では、働く人のこと。"
+        ],
+        [
+          "新しいデザインの製品を海外に売り出す",
+          "表では、取り組みのこと。"
+        ],
+        [
+          "競争はない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "地場産業は、伝統の技術を生かしながら新しい製品をつくっている。",
+      "added": true,
+      "set": "geo-15-m18"
+    },
+    {
+      "level": "exam",
+      "text": "諏訪湖の周辺で精密機械工業が発達した理由の表で、人について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "諏訪湖の周辺で精密機械工業が発達した理由",
+        "columns": [
+          "条件",
+          "内容"
+        ],
+        "rows": [
+          [
+            "空気",
+            "X"
+          ],
+          [
+            "水",
+            "Y"
+          ],
+          [
+            "人",
+            "製糸業で働いていた人々の技術や工場が利用できた"
+          ]
+        ]
+      },
+      "read": [
+        "表の「人」の行を見る。",
+        "製糸業で働いていた人々の技術や工場が利用できたと書かれている。"
+      ],
+      "choices": [
+        [
+          "製糸業の人々の技術や工場が利用できた",
+          "前の産業の土台を生かした。"
+        ],
+        [
+          "空気がきれい",
+          "表のXにあてはまる内容。"
+        ],
+        [
+          "水がきれい",
+          "表のYにあてはまる内容。"
+        ],
+        [
+          "外国人の技術者が多い",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "精密機械工業には、ちりの少ないきれいな空気と水が必要だった。",
+      "added": true,
+      "set": "geo-15-m19"
+    },
+    {
+      "level": "exam",
+      "text": "甲府盆地の扇状地の表で、気候について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "甲府盆地の扇状地",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "土地",
+            "小石や砂が多い扇状地"
+          ],
+          [
+            "気候",
+            "雨が少なく、昼と夜の気温の差が大きい"
+          ]
+        ]
+      },
+      "read": [
+        "表の「気候」の行を見る。",
+        "雨が少なく、昼と夜の気温の差が大きいと書かれている。"
+      ],
+      "choices": [
+        [
+          "雨が少なく、昼と夜の気温の差が大きい",
+          "果物があまく育つ。"
+        ],
+        [
+          "小石や砂が多い",
+          "表では、土地のこと。"
+        ],
+        [
+          "1年中雨が多い",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "冬に雪が多い",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "昼と夜の気温の差が大きいと、果物の糖度が高くなる。",
+      "added": true,
+      "set": "geo-15-m20"
+    },
+    {
+      "level": "exam",
+      "text": "東海工業地域の都市と主な製品の表で、富士市の主な製品はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東海工業地域の都市と主な製品",
+        "columns": [
+          "都市",
+          "主な製品"
+        ],
+        "rows": [
+          [
+            "浜松市",
+            "オートバイ・楽器"
+          ],
+          [
+            "富士市",
+            "紙・パルプ"
+          ],
+          [
+            "工業地域の名前",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「富士市」の行を見る。",
+        "紙・パルプと書かれている。"
+      ],
+      "choices": [
+        [
+          "紙・パルプ",
+          "富士山の豊かな湧き水を使う。"
+        ],
+        [
+          "オートバイ・楽器",
+          "資料では、浜松市の製品。"
+        ],
+        [
+          "自動車",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "鉄鋼",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "紙をつくるには、たくさんのきれいな水が必要である。",
+      "added": true,
+      "set": "geo-15-m07"
+    },
+    {
+      "level": "exam",
+      "text": "米づくりをめぐる変化の表で、1970年ごろから行われたこととして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "米づくりをめぐる変化",
+        "columns": [
+          "時期",
+          "できごと"
+        ],
+        "rows": [
+          [
+            "1970年ごろから",
+            "米があまり、生産調整（減反）が行われる"
+          ],
+          [
+            "現在",
+            "産地どうしの競争が激しくなる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「1970年ごろから」の行を見る。",
+        "米があまり、生産調整（減反）が行われると書かれている。"
+      ],
+      "choices": [
+        [
+          "生産調整（減反）",
+          "米の生産を減らした。"
+        ],
+        [
+          "産地どうしの競争が激しくなる",
+          "資料では、現在のこと。"
+        ],
+        [
+          "米の輸入を禁止した",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "米の生産を増やした",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "米の消費が減り、おいしいブランド米で産地が競い合うようになった。",
+      "added": true,
+      "set": "geo-15-m21"
+    },
+    {
+      "level": "exam",
+      "text": "名古屋市と周りの地域の地図で、示されているものはどれか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "名古屋市と周りの地域",
+        "view": {
+          "lon": [
+            136.4,
+            137.5
+          ],
+          "lat": [
+            34.8,
+            35.5
+          ]
+        },
+        "points": [
+          {
+            "lon": 136.9,
+            "lat": 35.18,
+            "text": "名古屋市の中心部"
+          }
+        ]
+      },
+      "read": [
+        "地図の文字を読む。",
+        "名古屋市の中心部と書かれている。"
+      ],
+      "choices": [
+        [
+          "名古屋市の中心部",
+          "周りの地域から人が通勤・通学する。"
+        ],
+        [
+          "豊田市の工場",
+          "この地図には書かれていない。"
+        ],
+        [
+          "渥美半島",
+          "この地図には書かれていない。"
+        ],
+        [
+          "中部国際空港",
+          "この地図には書かれていない。"
+        ]
+      ],
+      "explanation": "大都市の周りには、通勤する人の住宅地が広がる。",
+      "added": true,
+      "set": "geo-15-m22"
     }
   ],
   'geo-16': [
@@ -30965,7 +48662,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAの川は、流域面積が日本で最も広い。この川を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "関東地方の川",
+        "caption": "関東地方",
         "view": {
           "lon": [
             138.4,
@@ -30976,11 +48673,26 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             37.2
           ]
         },
+        "fills": {
+          "JP-08": "#fde68a",
+          "JP-09": "#fde68a",
+          "JP-10": "#fde68a"
+        },
         "labels": [
           {
-            "lon": 139.9,
-            "lat": 36.05,
+            "lon": 140.1,
+            "lat": 35.95,
             "text": "A"
+          },
+          {
+            "lon": 139.6,
+            "lat": 36.4,
+            "text": "C"
+          },
+          {
+            "lon": 139.45,
+            "lat": 35.75,
+            "text": "D"
           }
         ]
       },
@@ -31006,7 +48718,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "埼玉県と東京都を流れる川で、流域面積は利根川より小さい。"
         ]
       ],
-      "explanation": "利根川の水は、首都圏の人々の飲み水などに使われている。"
+      "explanation": "利根川の水は、首都圏の人々の飲み水などに使われている。",
+      "set": "geo-16-m01"
     },
     {
       "level": "exam",
@@ -31055,7 +48768,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "約25％が東京都にいる。"
         ]
       ],
-      "explanation": "東京に人口や機能が集中することを、一極集中という。"
+      "explanation": "東京に人口や機能が集中することを、一極集中という。",
+      "set": "geo-16-m02"
     },
     {
       "level": "exam",
@@ -31088,7 +48802,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "北海道の気候の特色である。"
         ]
       ],
-      "explanation": "冬の関東地方には、乾いた北西の季節風（からっ風）がふく。"
+      "explanation": "冬の関東地方には、乾いた北西の季節風（からっ風）がふく。",
+      "set": "geo-16-m03"
     },
     {
       "level": "exam",
@@ -31137,7 +48852,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "人口が大きく減った地域。"
         ]
       ],
-      "explanation": "鉄道のターミナル駅には、デパートや会社が集まっている。"
+      "explanation": "鉄道のターミナル駅には、デパートや会社が集まっている。",
+      "set": "geo-16-m04"
     },
     {
       "level": "exam",
@@ -31181,7 +48897,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東京のほうが大きい。"
         ]
       ],
-      "explanation": "都市の中心部の気温が周りより高くなる現象を、ヒートアイランド現象という。"
+      "explanation": "都市の中心部の気温が周りより高くなる現象を、ヒートアイランド現象という。",
+      "set": "geo-16-m05"
     },
     {
       "level": "exam",
@@ -31230,14 +48947,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "気温を上げる原因ではない。"
         ]
       ],
-      "explanation": "屋上や壁を緑でおおう取り組みが、対策として進められている。"
+      "explanation": "屋上や壁を緑でおおう取り組みが、対策として進められている。",
+      "set": "geo-16-m06"
     },
     {
       "level": "exam",
       "text": "次の地図中のCの地域に、工場が多く集まっている理由として、最も適切なものはどれか。",
       "figure": {
         "type": "japanMap",
-        "caption": "北関東の工業団地",
+        "caption": "関東地方",
         "view": {
           "lon": [
             138.4,
@@ -31255,9 +48973,19 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
+            "lon": 140.1,
+            "lat": 35.95,
+            "text": "A"
+          },
+          {
             "lon": 139.6,
             "lat": 36.4,
             "text": "C"
+          },
+          {
+            "lon": 139.45,
+            "lat": 35.75,
+            "text": "D"
           }
         ]
       },
@@ -31283,7 +49011,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "工場の立地の理由ではない。"
         ]
       ],
-      "explanation": "北関東工業地域では、自動車や電気機械の工場が多い。"
+      "explanation": "北関東工業地域では、自動車や電気機械の工場が多い。",
+      "set": "geo-16-m01"
     },
     {
       "level": "exam",
@@ -31332,7 +49061,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "瀬戸内海の沿岸の工業地域。"
         ]
       ],
-      "explanation": "東京では、情報が集まるため、新聞や出版などの印刷業がさかんである。"
+      "explanation": "東京では、情報が集まるため、新聞や出版などの印刷業がさかんである。",
+      "set": "geo-16-m07"
     },
     {
       "level": "exam",
@@ -31383,7 +49113,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "金はⅠの3位にあり、Ⅱにはない。"
         ]
       ],
-      "explanation": "成田国際空港は、貿易額が日本有数の貿易港である。"
+      "explanation": "成田国際空港は、貿易額が日本有数の貿易港である。",
+      "set": "geo-16-m08"
     },
     {
       "level": "exam",
@@ -31428,7 +49159,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東京に近いことが理由である。"
         ]
       ],
-      "explanation": "近郊農業では、輸送の時間や費用が少なくてすむ。"
+      "explanation": "近郊農業では、輸送の時間や費用が少なくてすむ。",
+      "set": "geo-16-m09"
     },
     {
       "level": "exam",
@@ -31470,7 +49202,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "1990年代からの再開発で、最も新しい。"
         ]
       ],
-      "explanation": "工場が移転した跡地などの再開発が進められている。"
+      "explanation": "工場が移転した跡地などの再開発が進められている。",
+      "set": "geo-16-m10"
     },
     {
       "level": "exam",
@@ -31519,7 +49252,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "多くの人が通勤している。"
         ]
       ],
-      "explanation": "時差出勤やテレワークは、混雑をやわらげる取り組みである。"
+      "explanation": "時差出勤やテレワークは、混雑をやわらげる取り組みである。",
+      "set": "geo-16-m11"
     },
     {
       "level": "exam",
@@ -31554,14 +49288,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "0.4×100＝40。",
         "答えは40％。"
       ],
-      "explanation": "関東地方の県は、野菜の産出額の割合が大きい。"
+      "explanation": "関東地方の県は、野菜の産出額の割合が大きい。",
+      "set": "geo-16-m12"
     },
     {
       "level": "exam",
       "text": "次の地図中のDの台地は、関東平野に広がる、火山灰が積もってできた赤土におおわれている。この赤土の層を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "関東平野の台地",
+        "caption": "関東地方",
         "view": {
           "lon": [
             138.4,
@@ -31572,7 +49307,22 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             37.2
           ]
         },
+        "fills": {
+          "JP-08": "#fde68a",
+          "JP-09": "#fde68a",
+          "JP-10": "#fde68a"
+        },
         "labels": [
+          {
+            "lon": 140.1,
+            "lat": 35.95,
+            "text": "A"
+          },
+          {
+            "lon": 139.6,
+            "lat": 36.4,
+            "text": "C"
+          },
           {
             "lon": 139.45,
             "lat": 35.75,
@@ -31602,7 +49352,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "河口に土砂がたまってできた地形。"
         ]
       ],
-      "explanation": "関東ロームの台地は水を得にくく、昔は畑や雑木林が多かった。"
+      "explanation": "関東ロームの台地は水を得にくく、昔は畑や雑木林が多かった。",
+      "set": "geo-16-m01"
     },
     {
       "level": "exam",
@@ -31660,7 +49411,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "多くの人が通っている。"
         ]
       ],
-      "explanation": "首都圏では、郊外の住宅地から都心へ多くの人が通っている。"
+      "explanation": "首都圏では、郊外の住宅地から都心へ多くの人が通っている。",
+      "set": "geo-16-m13"
     },
     {
       "level": "exam",
@@ -31705,7 +49457,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "大きく変わっている。"
         ]
       ],
-      "explanation": "このように、古くなった地区を新しくつくりかえることを再開発という。"
+      "explanation": "このように、古くなった地区を新しくつくりかえることを再開発という。",
+      "set": "geo-16-m14"
     },
     {
       "level": "exam",
@@ -31754,7 +49507,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "東京都のほうが高い。"
         ]
       ],
-      "explanation": "関東地方では、東京都とその周りに人口が集中している。"
+      "explanation": "関東地方では、東京都とその周りに人口が集中している。",
+      "set": "geo-16-m15"
     },
     {
       "level": "exam",
@@ -31797,7 +49551,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地方の人口減少や東京の過密などの課題を書いている。"
         ]
       ],
-      "explanation": "国の機関の一部を地方に移す取り組みも行われている。"
+      "explanation": "国の機関の一部を地方に移す取り組みも行われている。",
+      "set": "geo-16-m02"
     },
     {
       "level": "exam",
@@ -31835,7 +49590,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "建物や人の活動の熱にふれている。"
         ]
       ],
-      "explanation": "地球温暖化に加えて、都市の熱が気温を上げている。"
+      "explanation": "地球温暖化に加えて、都市の熱が気温を上げている。",
+      "set": "geo-16-m05"
     },
     {
       "level": "exam",
@@ -31878,7 +49634,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "工業団地がつくられたことを書いている。"
         ]
       ],
-      "explanation": "北関東自動車道の開通で、茨城県の港へも運びやすくなった。"
+      "explanation": "北関東自動車道の開通で、茨城県の港へも運びやすくなった。",
+      "set": "geo-16-m16"
     },
     {
       "level": "exam",
@@ -31917,7 +49674,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "新鮮なうちに届けられることにふれている。"
         ]
       ],
-      "explanation": "近郊農業は、大都市の近くで野菜や花などを育てる農業である。"
+      "explanation": "近郊農業は、大都市の近くで野菜や花などを育てる農業である。",
+      "set": "geo-16-m17"
     },
     {
       "level": "exam",
@@ -31969,7 +49727,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "周りの県から通勤・通学することを書いている。"
         ]
       ],
-      "explanation": "東京23区の中心部の千代田区は、昼間の人口が夜間の10倍以上ある。"
+      "explanation": "東京23区の中心部の千代田区は、昼間の人口が夜間の10倍以上ある。",
+      "set": "geo-16-m13"
     },
     {
       "level": "exam",
@@ -32008,7 +49767,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "商業や観光の地区になったことを書いている。"
         ]
       ],
-      "explanation": "再開発で、多くの観光客や働く人が集まるようになった。"
+      "explanation": "再開発で、多くの観光客や働く人が集まるようになった。",
+      "set": "geo-16-m14"
     },
     {
       "level": "exam",
@@ -32047,17 +49807,18 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "軽くて高価なことを書いている。"
         ]
       ],
-      "explanation": "航空輸送は運賃が高いので、軽くて高価な品物に向いている。"
+      "explanation": "航空輸送は運賃が高いので、軽くて高価な品物に向いている。",
+      "set": "geo-16-m18"
     },
     {
       "level": "exam",
       "kind": "written",
-      "text": "次の雨温図Eは、東京のものである。冬の関東地方で乾燥した晴れの日が多い理由を、「季節風」という語を使って書きなさい。",
+      "text": "次の雨温図Bは、東京のものである。冬の関東地方で乾燥した晴れの日が多い理由を、「季節風」という語を使って書きなさい。",
       "figure": {
         "type": "climate",
         "station": "tokyo",
         "hideName": true,
-        "label": "E"
+        "label": "B"
       },
       "read": [
         "棒（降水量）を見ると、12〜2月の降水量は少ない。",
@@ -32074,7 +49835,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "山をこえて乾いた風になることを書いている。"
         ]
       ],
-      "explanation": "関東地方の冬の乾いた強い風を、からっ風という。"
+      "explanation": "関東地方の冬の乾いた強い風を、からっ風という。",
+      "set": "geo-16-m03"
     },
     {
       "level": "exam",
@@ -32117,7 +49879,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "外国人が働くようになったことを書いている。"
         ]
       ],
-      "explanation": "外国人とともにくらす社会では、たがいの文化を理解し合うことが大切である。"
+      "explanation": "外国人とともにくらす社会では、たがいの文化を理解し合うことが大切である。",
+      "set": "geo-16-m19"
     },
     {
       "level": "exam",
@@ -32156,7 +49919,704 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "水を引きやすいことを書いている。"
         ]
       ],
-      "explanation": "台地の上は、洪水の心配が少ないので、住宅地にも利用されている。"
+      "explanation": "台地の上は、洪水の心配が少ないので、住宅地にも利用されている。",
+      "set": "geo-16-m20"
+    },
+    {
+      "level": "exam",
+      "text": "東京の都心と周りの都市の表で、郊外の特色として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東京の都心と周りの都市",
+        "columns": [
+          "地域",
+          "特色"
+        ],
+        "rows": [
+          [
+            "都心",
+            "会社や官公庁が集まり、昼間に人が多い"
+          ],
+          [
+            "X",
+            "新宿・渋谷・池袋など、都心の機能を分担する"
+          ],
+          [
+            "郊外",
+            "住宅地が多く、都心へ通勤・通学する人が多い"
+          ]
+        ]
+      },
+      "read": [
+        "表の「郊外」の行を見る。",
+        "住宅地が多く、都心へ通勤・通学する人が多いと書かれている。"
+      ],
+      "choices": [
+        [
+          "住宅地が多く、都心へ通勤・通学する人が多い",
+          "夜に人が多い地域。"
+        ],
+        [
+          "会社や官公庁が集まる",
+          "資料では、都心の特色。"
+        ],
+        [
+          "都心の機能を分担する",
+          "表のXの副都心の特色。"
+        ],
+        [
+          "工場だけが集まる",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "郊外の住宅地から都心へ、毎日多くの人が通勤・通学している。",
+      "added": true,
+      "set": "geo-16-m04"
+    },
+    {
+      "level": "exam",
+      "text": "ヒートアイランド現象の主な原因の表で、緑について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ヒートアイランド現象の主な原因",
+        "columns": [
+          "原因",
+          "内容"
+        ],
+        "rows": [
+          [
+            "地面",
+            "アスファルトやコンクリートが熱をためる"
+          ],
+          [
+            "熱",
+            "X"
+          ],
+          [
+            "緑",
+            "木や草地が少ない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「緑」の行を見る。",
+        "木や草地が少ないと書かれている。"
+      ],
+      "choices": [
+        [
+          "木や草地が少ない",
+          "緑が少ないと、地面が冷えにくい。"
+        ],
+        [
+          "アスファルトが熱をためる",
+          "表では、地面のこと。"
+        ],
+        [
+          "木や草地が多い",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "海が近い",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "屋上を緑にするなど、ヒートアイランド現象を防ぐ取り組みが進められている。",
+      "added": true,
+      "set": "geo-16-m06"
+    },
+    {
+      "level": "exam",
+      "text": "関東地方の工業地帯・地域の表で、内陸の工業団地に機械工業が多いのはどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "関東地方の工業地帯・地域",
+        "columns": [
+          "工業地帯・地域",
+          "特色"
+        ],
+        "rows": [
+          [
+            "京浜工業地帯",
+            "東京都と神奈川県に広がり、印刷業も多い"
+          ],
+          [
+            "X",
+            "千葉県の東京湾岸に広がり、化学工業の割合が大きい"
+          ],
+          [
+            "北関東工業地域",
+            "内陸の工業団地に、機械工業が多い"
+          ]
+        ]
+      },
+      "read": [
+        "表の「特色」の列から、内陸の工業団地を探す。",
+        "その行は北関東工業地域である。"
+      ],
+      "choices": [
+        [
+          "北関東工業地域",
+          "高速道路の近くに工業団地がつくられた。"
+        ],
+        [
+          "京浜工業地帯",
+          "東京都と神奈川県に広がる。"
+        ],
+        [
+          "京葉工業地域",
+          "表のXで、化学工業の割合が大きい。"
+        ],
+        [
+          "中京工業地帯",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "関東地方には、性格のちがういくつかの工業地帯・地域がある。",
+      "added": true,
+      "set": "geo-16-m07"
+    },
+    {
+      "level": "exam",
+      "text": "2つの貿易港の主な輸出品の表で、Ⅱの輸出品の1位はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "2つの貿易港の主な輸出品（上位3品目）",
+        "columns": [
+          "港",
+          "1位",
+          "2位",
+          "3位"
+        ],
+        "rows": [
+          [
+            "Ⅰ",
+            "半導体等製造装置",
+            "科学光学機器",
+            "金"
+          ],
+          [
+            "Ⅱ",
+            "自動車",
+            "自動車部品",
+            "原動機"
+          ]
+        ]
+      },
+      "read": [
+        "表のⅡの行を見る。",
+        "1位は自動車と書かれている。"
+      ],
+      "choices": [
+        [
+          "自動車",
+          "重くて大きい品物は、船で運ばれる。"
+        ],
+        [
+          "半導体等製造装置",
+          "資料では、Ⅰの1位。"
+        ],
+        [
+          "金",
+          "資料では、Ⅰの3位。"
+        ],
+        [
+          "原動機",
+          "資料では、Ⅱの3位。"
+        ]
+      ],
+      "explanation": "Ⅱは自動車を多く輸出する横浜港で、船で品物を運ぶ。",
+      "added": true,
+      "set": "geo-16-m08"
+    },
+    {
+      "level": "exam",
+      "text": "千葉県と茨城県の農業の表で、茨城県で生産がさかんな農産物として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "千葉県と茨城県の農業",
+        "columns": [
+          "県",
+          "主な農産物"
+        ],
+        "rows": [
+          [
+            "千葉県",
+            "ねぎ・ほうれんそう・にんじん"
+          ],
+          [
+            "茨城県",
+            "はくさい・ピーマン・メロン"
+          ]
+        ]
+      },
+      "read": [
+        "表の「茨城県」の行を見る。",
+        "はくさい・ピーマン・メロンと書かれている。"
+      ],
+      "choices": [
+        [
+          "メロン",
+          "茨城県は、メロンの生産が全国有数。"
+        ],
+        [
+          "ねぎ",
+          "千葉県の農産物。"
+        ],
+        [
+          "にんじん",
+          "千葉県の農産物。"
+        ],
+        [
+          "みかん",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "大都市に近い地域で野菜などをつくる農業を、近郊農業という。",
+      "added": true,
+      "set": "geo-16-m09"
+    },
+    {
+      "level": "exam",
+      "text": "東京湾岸の開発の表のできごとのうち、最も古いものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東京湾岸の開発",
+        "columns": [
+          "できごと"
+        ],
+        "rows": [
+          [
+            "臨海副都心に、会社や商業施設が集まる"
+          ],
+          [
+            "江戸時代に、海を埋め立てて町を広げる"
+          ],
+          [
+            "高度経済成長期に、埋め立て地に工場が建つ"
+          ]
+        ]
+      },
+      "read": [
+        "表の3つのできごとの時代をくらべる。",
+        "江戸時代の埋め立てが最も古い。"
+      ],
+      "choices": [
+        [
+          "江戸時代に、海を埋め立てて町を広げる",
+          "江戸の町を広げるために埋め立てた。"
+        ],
+        [
+          "高度経済成長期に、工場が建つ",
+          "1950〜70年代のできごと。"
+        ],
+        [
+          "臨海副都心に会社が集まる",
+          "最も新しいできごと。"
+        ],
+        [
+          "3つとも同じころ",
+          "それぞれちがう時代。"
+        ]
+      ],
+      "explanation": "東京湾岸は、時代ごとに埋め立てられ、使われ方が変わってきた。",
+      "added": true,
+      "set": "geo-16-m10"
+    },
+    {
+      "level": "exam",
+      "text": "朝の通勤時間帯の主な路線の混雑率の表で、混雑率が最も高い路線はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "朝の通勤時間帯の主な路線の混雑率（例の数値）",
+        "columns": [
+          "路線",
+          "混雑率"
+        ],
+        "rows": [
+          [
+            "A線",
+            "160％"
+          ],
+          [
+            "B線",
+            "150％"
+          ],
+          [
+            "C線",
+            "140％"
+          ]
+        ]
+      },
+      "read": [
+        "表の混雑率をくらべる。",
+        "A線の160％が最も高い。"
+      ],
+      "choices": [
+        [
+          "A線",
+          "定員の1.6倍の人が乗っている。"
+        ],
+        [
+          "B線",
+          "資料では、150％。"
+        ],
+        [
+          "C線",
+          "140％で最も低い。"
+        ],
+        [
+          "3つとも同じ",
+          "表では、ちがう。"
+        ]
+      ],
+      "explanation": "首都圏では、時差出勤などで混雑をやわらげる取り組みがある。",
+      "added": true,
+      "set": "geo-16-m11"
+    },
+    {
+      "level": "exam",
+      "text": "ある県の農業の産出額の表で、農業の産出額の合計として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある県の農業の産出額（例の数値）",
+        "columns": [
+          "",
+          "産出額（億円）"
+        ],
+        "rows": [
+          [
+            "農業の産出額の合計",
+            "4000"
+          ],
+          [
+            "野菜の産出額",
+            "1600"
+          ]
+        ]
+      },
+      "read": [
+        "表の「農業の産出額の合計」の行を見る。",
+        "4000と書かれている。"
+      ],
+      "choices": [
+        [
+          "4000",
+          "野菜の産出額は、そのうちの1600。"
+        ],
+        [
+          "1600",
+          "資料では、野菜の産出額。"
+        ],
+        [
+          "2400",
+          "野菜以外の産出額。"
+        ],
+        [
+          "40",
+          "野菜の割合（％）。"
+        ]
+      ],
+      "explanation": "関東地方では、大消費地に近いことを生かして野菜の生産がさかんである。",
+      "added": true,
+      "set": "geo-16-m12"
+    },
+    {
+      "level": "exam",
+      "text": "関東地方の都県の人口密度の表で、人口密度が最も低いのはどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "関東地方の都県の人口密度（おおよその値）",
+        "columns": [
+          "都県",
+          "人口密度（人/km²）"
+        ],
+        "rows": [
+          [
+            "東京都",
+            "約6400"
+          ],
+          [
+            "神奈川県",
+            "約3800"
+          ],
+          [
+            "栃木県",
+            "約300"
+          ]
+        ]
+      },
+      "read": [
+        "表の人口密度をくらべる。",
+        "栃木県の約300が最も低い。"
+      ],
+      "choices": [
+        [
+          "栃木県",
+          "内陸の県で、人口密度は東京都の20分の1ほど。"
+        ],
+        [
+          "東京都",
+          "約6400で最も高い。"
+        ],
+        [
+          "神奈川県",
+          "資料では、約3800。"
+        ],
+        [
+          "3つとも同じ",
+          "表では、ちがう。"
+        ]
+      ],
+      "explanation": "東京に近いほど、人口密度が高くなっている。",
+      "added": true,
+      "set": "geo-16-m15"
+    },
+    {
+      "level": "exam",
+      "text": "北関東工業地域の変化の表で、1970〜80年代のできごととして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北関東工業地域の変化",
+        "columns": [
+          "時期",
+          "できごと"
+        ],
+        "rows": [
+          [
+            "1970〜80年代",
+            "関越自動車道や東北自動車道が開通する"
+          ],
+          [
+            "その後",
+            "インターチェンジの近くに工業団地がつくられる"
+          ],
+          [
+            "現在",
+            "自動車や電気機械の工場が多い"
+          ]
+        ]
+      },
+      "read": [
+        "表の「1970〜80年代」の行を見る。",
+        "関越自動車道や東北自動車道が開通すると書かれている。"
+      ],
+      "choices": [
+        [
+          "関越自動車道や東北自動車道が開通する",
+          "高速道路で東京とつながった。"
+        ],
+        [
+          "インターチェンジの近くに工業団地がつくられる",
+          "その後のできごと。"
+        ],
+        [
+          "自動車や電気機械の工場が多い",
+          "資料では、現在のようす。"
+        ],
+        [
+          "新幹線が開通する",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "高速道路の整備は、内陸の地域に工場を集めるきっかけになった。",
+      "added": true,
+      "set": "geo-16-m16"
+    },
+    {
+      "level": "exam",
+      "text": "千葉県の野菜の出荷の表で、運び方として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "千葉県の野菜の出荷",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "出荷先",
+            "東京都の市場など"
+          ],
+          [
+            "運び方",
+            "トラックで、とれた日のうちに市場へ"
+          ]
+        ]
+      },
+      "read": [
+        "表の「運び方」の行を見る。",
+        "トラックで、とれた日のうちに市場へと書かれている。"
+      ],
+      "choices": [
+        [
+          "トラックで、とれた日のうちに市場へ",
+          "新鮮なまま届けられる。"
+        ],
+        [
+          "飛行機で外国へ",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "船で何日もかけて運ぶ",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "東京都の市場など",
+          "表では、出荷先のこと。"
+        ]
+      ],
+      "explanation": "大都市に近いと、輸送の時間や費用をおさえられる。",
+      "added": true,
+      "set": "geo-16-m17"
+    },
+    {
+      "level": "exam",
+      "text": "成田国際空港の主な輸出品の表で、2位の輸出品はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "成田国際空港の主な輸出品（上位3品目）",
+        "columns": [
+          "順位",
+          "品目"
+        ],
+        "rows": [
+          [
+            "1位",
+            "半導体等製造装置"
+          ],
+          [
+            "2位",
+            "科学光学機器"
+          ],
+          [
+            "3位",
+            "金"
+          ]
+        ]
+      },
+      "read": [
+        "表の2位の行を見る。",
+        "科学光学機器と書かれている。"
+      ],
+      "choices": [
+        [
+          "科学光学機器",
+          "カメラのレンズなど、小さくて高価な品物。"
+        ],
+        [
+          "半導体等製造装置",
+          "資料では、1位の輸出品。"
+        ],
+        [
+          "金",
+          "資料では、3位の輸出品。"
+        ],
+        [
+          "自動車",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "空港からは、小さく軽く高価な品物が多く輸出される。",
+      "added": true,
+      "set": "geo-16-m18"
+    },
+    {
+      "level": "exam",
+      "text": "東京で外国人が多く働く業種の例の表で、情報通信の仕事として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東京で外国人が多く働く業種の例",
+        "columns": [
+          "業種",
+          "仕事の例"
+        ],
+        "rows": [
+          [
+            "飲食店",
+            "料理や接客"
+          ],
+          [
+            "小売業",
+            "コンビニエンスストアの店員"
+          ],
+          [
+            "情報通信",
+            "システムの開発"
+          ]
+        ]
+      },
+      "read": [
+        "表の「情報通信」の行を見る。",
+        "システムの開発と書かれている。"
+      ],
+      "choices": [
+        [
+          "システムの開発",
+          "技術をもつ外国人が働いている。"
+        ],
+        [
+          "料理や接客",
+          "資料では、飲食店の仕事。"
+        ],
+        [
+          "コンビニエンスストアの店員",
+          "資料では、小売業の仕事。"
+        ],
+        [
+          "農作業",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "少子高齢化で働く人が減り、外国人の働き手が増えている。",
+      "added": true,
+      "set": "geo-16-m19"
+    },
+    {
+      "level": "exam",
+      "text": "関東平野の土地利用の表で、川ぞいの低地の土地利用として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "関東平野の土地利用",
+        "columns": [
+          "地形",
+          "主な土地利用"
+        ],
+        "rows": [
+          [
+            "台地",
+            "畑・住宅地"
+          ],
+          [
+            "川ぞいの低地",
+            "田"
+          ]
+        ]
+      },
+      "read": [
+        "表の「川ぞいの低地」の行を見る。",
+        "田と書かれている。"
+      ],
+      "choices": [
+        [
+          "田",
+          "水を得やすい低地に田が多い。"
+        ],
+        [
+          "畑・住宅地",
+          "台地の土地利用。"
+        ],
+        [
+          "果樹園",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "森林",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "台地は水を得にくいので、畑や住宅地に使われることが多い。",
+      "added": true,
+      "set": "geo-16-m20"
     }
   ],
   'geo-17': [
@@ -32165,55 +50625,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAの山脈は、東北地方の中央を南北に連なり、東北地方を太平洋側と日本海側に分けている。この山脈を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "東北地方の山脈",
-        "view": {
-          "lon": [
-            138.8,
-            142.2
-          ],
-          "lat": [
-            36.8,
-            41.6
-          ]
-        },
-        "labels": [
-          {
-            "lon": 140.75,
-            "lat": 39.2,
-            "text": "A"
-          }
-        ]
-      },
-      "read": [
-        "Aは、青森県から福島県まで、東北地方の中央を南北に連なる山脈である。",
-        "この山脈は奥羽山脈である。"
-      ],
-      "choices": [
-        [
-          "奥羽山脈",
-          "東北地方の中央を南北に連なる山脈。"
-        ],
-        [
-          "日高山脈",
-          "北海道の中央部を南北に連なる山脈。"
-        ],
-        [
-          "越後山脈",
-          "新潟県と福島県などの境の山脈。"
-        ],
-        [
-          "赤石山脈",
-          "中部地方の日本アルプスの1つ。"
-        ]
-      ],
-      "explanation": "奥羽山脈は、夏のやませや冬の季節風の影響を、東西で分けている。"
-    },
-    {
-      "level": "exam",
-      "text": "次の地図中の矢印Bは、夏に東北地方の太平洋側にふく冷たい風を表している。この風を何というか。",
-      "figure": {
-        "type": "japanMap",
-        "caption": "夏の冷たい風",
+        "caption": "東北地方",
         "view": {
           "lon": [
             138.8,
@@ -32244,9 +50656,106 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         "labels": [
           {
+            "lon": 140.75,
+            "lat": 39.2,
+            "text": "A"
+          },
+          {
             "lon": 143.2,
             "lat": 40.2,
             "text": "B"
+          },
+          {
+            "lon": 142.2,
+            "lat": 39.5,
+            "text": "C"
+          },
+          {
+            "lon": 140.45,
+            "lat": 40.75,
+            "text": "D"
+          }
+        ]
+      },
+      "read": [
+        "Aは、青森県から福島県まで、東北地方の中央を南北に連なる山脈である。",
+        "この山脈は奥羽山脈である。"
+      ],
+      "choices": [
+        [
+          "奥羽山脈",
+          "東北地方の中央を南北に連なる山脈。"
+        ],
+        [
+          "日高山脈",
+          "北海道の中央部を南北に連なる山脈。"
+        ],
+        [
+          "越後山脈",
+          "新潟県と福島県などの境の山脈。"
+        ],
+        [
+          "赤石山脈",
+          "中部地方の日本アルプスの1つ。"
+        ]
+      ],
+      "explanation": "奥羽山脈は、夏のやませや冬の季節風の影響を、東西で分けている。",
+      "set": "geo-17-m01"
+    },
+    {
+      "level": "exam",
+      "text": "次の地図中の矢印Bは、夏に東北地方の太平洋側にふく冷たい風を表している。この風を何というか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "東北地方",
+        "view": {
+          "lon": [
+            138.8,
+            142.2
+          ],
+          "lat": [
+            36.8,
+            41.6
+          ]
+        },
+        "arrows": [
+          {
+            "path": [
+              [
+                143.5,
+                41
+              ],
+              [
+                142,
+                39.5
+              ],
+              [
+                141,
+                38.8
+              ]
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "lon": 140.75,
+            "lat": 39.2,
+            "text": "A"
+          },
+          {
+            "lon": 143.2,
+            "lat": 40.2,
+            "text": "B"
+          },
+          {
+            "lon": 142.2,
+            "lat": 39.5,
+            "text": "C"
+          },
+          {
+            "lon": 140.45,
+            "lat": 40.75,
+            "text": "D"
           }
         ]
       },
@@ -32272,7 +50781,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "夏から秋に南からやってくる熱帯の低気圧。"
         ]
       ],
-      "explanation": "やませが続くと、日照不足と低温で、稲が育たない冷害が起こることがある。"
+      "explanation": "やませが続くと、日照不足と低温で、稲が育たない冷害が起こることがある。",
+      "set": "geo-17-m01"
     },
     {
       "level": "exam",
@@ -32343,7 +50853,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "収穫量が減った原因ではない。"
         ]
       ],
-      "explanation": "冷害に強い品種の開発や、田の水を深くする工夫が行われてきた。"
+      "explanation": "冷害に強い品種の開発や、田の水を深くする工夫が行われてきた。",
+      "set": "geo-17-m02"
     },
     {
       "level": "exam",
@@ -32410,7 +50921,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "大きな割合をしめている。"
         ]
       ],
-      "explanation": "すずしい気候が、りんごやさくらんぼの栽培に向いている。"
+      "explanation": "すずしい気候が、りんごやさくらんぼの栽培に向いている。",
+      "set": "geo-17-m03"
     },
     {
       "level": "exam",
@@ -32463,14 +50975,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "花笠を持っておどる、山形県の祭り。"
         ]
       ],
-      "explanation": "東北地方の夏祭りには、豊作を願う意味がこめられているものが多い。"
+      "explanation": "東北地方の夏祭りには、豊作を願う意味がこめられているものが多い。",
+      "set": "geo-17-m04"
     },
     {
       "level": "exam",
       "text": "次の地図中のCの海岸は、出入りの複雑な海岸で、かきやわかめの養殖がさかんである。この海岸の地形を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "三陸海岸",
+        "caption": "東北地方",
         "view": {
           "lon": [
             138.8,
@@ -32481,11 +50994,44 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             41.6
           ]
         },
+        "arrows": [
+          {
+            "path": [
+              [
+                143.5,
+                41
+              ],
+              [
+                142,
+                39.5
+              ],
+              [
+                141,
+                38.8
+              ]
+            ]
+          }
+        ],
         "labels": [
+          {
+            "lon": 140.75,
+            "lat": 39.2,
+            "text": "A"
+          },
+          {
+            "lon": 143.2,
+            "lat": 40.2,
+            "text": "B"
+          },
           {
             "lon": 142.2,
             "lat": 39.5,
             "text": "C"
+          },
+          {
+            "lon": 140.45,
+            "lat": 40.75,
+            "text": "D"
           }
         ]
       },
@@ -32511,7 +51057,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "暖かい海に見られる海岸。"
         ]
       ],
-      "explanation": "リアス海岸の湾は、津波のときに波が高くなりやすい。"
+      "explanation": "リアス海岸の湾は、津波のときに波が高くなりやすい。",
+      "set": "geo-17-m01"
     },
     {
       "level": "exam",
@@ -32556,7 +51103,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "米の生産はずっと昔から行われている。"
         ]
       ],
-      "explanation": "東北自動車道ぞいには、IC工場が多く、「シリコンロード」とよばれた。"
+      "explanation": "東北自動車道ぞいには、IC工場が多く、「シリコンロード」とよばれた。",
+      "set": "geo-17-m05"
     },
     {
       "level": "exam",
@@ -32600,7 +51148,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "2つの雨温図の冬の降水量は大きくちがう。"
         ]
       ],
-      "explanation": "奥羽山脈が、冬の季節風の影響を東西で分けている。"
+      "explanation": "奥羽山脈が、冬の季節風の影響を東西で分けている。",
+      "set": "geo-17-m06"
     },
     {
       "level": "exam",
@@ -32649,7 +51198,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "災害への備えとは逆である。"
         ]
       ],
-      "explanation": "災害の教訓を伝える取り組みも、各地で行われている。"
+      "explanation": "災害の教訓を伝える取り組みも、各地で行われている。",
+      "set": "geo-17-m07"
     },
     {
       "level": "exam",
@@ -32698,7 +51248,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "佐賀県の伝統的工芸品。"
         ]
       ],
-      "explanation": "伝統的工芸品は、国が指定した、伝統的な技術でつくられる品物である。"
+      "explanation": "伝統的工芸品は、国が指定した、伝統的な技術でつくられる品物である。",
+      "set": "geo-17-m08"
     },
     {
       "level": "exam",
@@ -32740,7 +51291,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "2010年で、最も新しい。"
         ]
       ],
-      "explanation": "交通網の整備は、工業の発展や観光にも役立っている。"
+      "explanation": "交通網の整備は、工業の発展や観光にも役立っている。",
+      "set": "geo-17-m09"
     },
     {
       "level": "exam",
@@ -32775,14 +51327,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "0.55×100＝55。",
         "答えは55％。"
       ],
-      "explanation": "秋田県は、農業の産出額にしめる米の割合が大きい県である。"
+      "explanation": "秋田県は、農業の産出額にしめる米の割合が大きい県である。",
+      "set": "geo-17-m10"
     },
     {
       "level": "exam",
       "text": "次の地図中のDの平野は、りんごの栽培がさかんである。この平野を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "青森県の平野",
+        "caption": "東北地方",
         "view": {
           "lon": [
             138.8,
@@ -32793,7 +51346,40 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             41.6
           ]
         },
+        "arrows": [
+          {
+            "path": [
+              [
+                143.5,
+                41
+              ],
+              [
+                142,
+                39.5
+              ],
+              [
+                141,
+                38.8
+              ]
+            ]
+          }
+        ],
         "labels": [
+          {
+            "lon": 140.75,
+            "lat": 39.2,
+            "text": "A"
+          },
+          {
+            "lon": 143.2,
+            "lat": 40.2,
+            "text": "B"
+          },
+          {
+            "lon": 142.2,
+            "lat": 39.5,
+            "text": "C"
+          },
           {
             "lon": 140.45,
             "lat": 40.75,
@@ -32823,7 +51409,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "北海道の平野で、畑作がさかん。"
         ]
       ],
-      "explanation": "青森県のりんごは、日本で最も多く生産されている。"
+      "explanation": "青森県のりんごは、日本で最も多く生産されている。",
+      "set": "geo-17-m01"
     },
     {
       "level": "exam",
@@ -32872,7 +51459,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "国の出先機関が集まる。"
         ]
       ],
-      "explanation": "仙台市は、「杜の都」ともよばれる緑の多い都市である。"
+      "explanation": "仙台市は、「杜の都」ともよばれる緑の多い都市である。",
+      "set": "geo-17-m11"
     },
     {
       "level": "exam",
@@ -32917,7 +51505,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "米は秋に収穫する。"
         ]
       ],
-      "explanation": "現在は、工業の発展などで、出かせぎは大きく減った。"
+      "explanation": "現在は、工業の発展などで、出かせぎは大きく減った。",
+      "set": "geo-17-m12"
     },
     {
       "level": "exam",
@@ -32966,7 +51555,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "現実的な取り組みではない。"
         ]
       ],
-      "explanation": "事故の後、福島県では復興とともに、新しいエネルギーの取り組みが進められている。"
+      "explanation": "事故の後、福島県では復興とともに、新しいエネルギーの取り組みが進められている。",
+      "set": "geo-17-m13"
     },
     {
       "level": "exam",
@@ -33017,7 +51607,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "最も少ないのは青森県である。"
         ]
       ],
-      "explanation": "東北地方は、日本の米の約4分の1を生産する穀倉地帯である。"
+      "explanation": "東北地方は、日本の米の約4分の1を生産する穀倉地帯である。",
+      "set": "geo-17-m14"
     },
     {
       "level": "exam",
@@ -33082,7 +51673,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "冷害で稲が育たなかったことを書いている。"
         ]
       ],
-      "explanation": "1993年の冷害では、日本全体で米が不足し、外国から米が輸入された。"
+      "explanation": "1993年の冷害では、日本全体で米が不足し、外国から米が輸入された。",
+      "set": "geo-17-m02"
     },
     {
       "level": "exam",
@@ -33125,7 +51717,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "波がおだやかなことを書いている。"
         ]
       ],
-      "explanation": "三陸海岸の沖には、暖流と寒流がぶつかる潮目があり、よい漁場になっている。"
+      "explanation": "三陸海岸の沖には、暖流と寒流がぶつかる潮目があり、よい漁場になっている。",
+      "set": "geo-17-m15"
     },
     {
       "level": "exam",
@@ -33164,7 +51757,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "秋田が多く宮古が少ないことを説明している。"
         ]
       ],
-      "explanation": "東北地方は、奥羽山脈を境に、気候が東西で大きくちがう。"
+      "explanation": "東北地方は、奥羽山脈を境に、気候が東西で大きくちがう。",
+      "set": "geo-17-m06"
     },
     {
       "level": "exam",
@@ -33207,7 +51801,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "広くて安い土地を書いている。"
         ]
       ],
-      "explanation": "工場の進出で、出かせぎに行かなくても地元で働けるようになった。"
+      "explanation": "工場の進出で、出かせぎに行かなくても地元で働けるようになった。",
+      "set": "geo-17-m16"
     },
     {
       "level": "exam",
@@ -33250,7 +51845,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "経験を伝えることにふれている。"
         ]
       ],
-      "explanation": "災害の経験を伝える石碑は、地形図にも自然災害伝承碑の記号で表される。"
+      "explanation": "災害の経験を伝える石碑は、地形図にも自然災害伝承碑の記号で表される。",
+      "set": "geo-17-m17"
     },
     {
       "level": "exam",
@@ -33311,7 +51907,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "果物の栽培に向くことを書いている。"
         ]
       ],
-      "explanation": "山形盆地では、昼と夜の気温の差も、果物のあまさを増している。"
+      "explanation": "山形盆地では、昼と夜の気温の差も、果物のあまさを増している。",
+      "set": "geo-17-m03"
     },
     {
       "level": "exam",
@@ -33346,7 +51943,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "豊作を願うことを書いている。"
         ]
       ],
-      "explanation": "夏祭りは、現在は多くの観光客が訪れる観光資源にもなっている。"
+      "explanation": "夏祭りは、現在は多くの観光客が訪れる観光資源にもなっている。",
+      "set": "geo-17-m18"
     },
     {
       "level": "exam",
@@ -33385,7 +51983,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "工場の進出や交通網の整備にふれている。"
         ]
       ],
-      "explanation": "冬の農作業ができない時期の仕事は、地域の産業の発展とともに変わってきた。"
+      "explanation": "冬の農作業ができない時期の仕事は、地域の産業の発展とともに変わってきた。",
+      "set": "geo-17-m19"
     },
     {
       "level": "exam",
@@ -33404,8 +52003,12 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "2011年に原子力発電所の事故が起きた"
           ],
           [
+            "取り組み",
+            "X"
+          ],
+          [
             "目標",
-            "県内で使うエネルギーを、再生可能エネルギーでまかなう"
+            "県内のエネルギーを、再生可能エネルギーでまかなう"
           ]
         ]
       },
@@ -33424,7 +52027,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "安全で環境にやさしいエネルギーを増やすことを書いている。"
         ]
       ],
-      "explanation": "再生可能エネルギーの産業は、新しい仕事を生むことも期待されている。"
+      "explanation": "再生可能エネルギーの産業は、新しい仕事を生むことも期待されている。",
+      "set": "geo-17-m13"
     },
     {
       "level": "exam",
@@ -33463,7 +52067,751 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "冷たい空気から稲を守ることを書いている。"
         ]
       ],
-      "explanation": "寒さに強い品種の開発も、冷害の被害を減らしてきた。"
+      "explanation": "寒さに強い品種の開発も、冷害の被害を減らしてきた。",
+      "set": "geo-17-m20"
+    },
+    {
+      "level": "exam",
+      "text": "東北地方の夏祭りの表で、秋田県の祭りはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東北地方の夏祭り",
+        "columns": [
+          "県",
+          "祭り",
+          "内容"
+        ],
+        "rows": [
+          [
+            "青森県",
+            "X",
+            "大きな人形の灯ろうを引いて歩く"
+          ],
+          [
+            "秋田県",
+            "竿燈まつり",
+            "たくさんのちょうちんをつけた竿を持ち上げる"
+          ],
+          [
+            "宮城県",
+            "仙台七夕まつり",
+            "色とりどりの七夕かざりを飾る"
+          ]
+        ]
+      },
+      "read": [
+        "表の「秋田県」の行を見る。",
+        "竿燈まつりと書かれている。"
+      ],
+      "choices": [
+        [
+          "竿燈まつり",
+          "たくさんのちょうちんをつけた竿を持ち上げる。"
+        ],
+        [
+          "仙台七夕まつり",
+          "資料では、宮城県の祭り。"
+        ],
+        [
+          "ねぶた祭",
+          "表のXの青森県の祭り。"
+        ],
+        [
+          "花笠まつり",
+          "山形県の祭りで、表にはない。"
+        ]
+      ],
+      "explanation": "東北地方の夏祭りには、豊作を願う思いがこめられている。",
+      "added": true,
+      "set": "geo-17-m04"
+    },
+    {
+      "level": "exam",
+      "text": "東北地方の工業の発展の表で、その後に工業団地がつくられた場所として示されているのはどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "東北地方の工業の発展",
+        "columns": [
+          "時期",
+          "できごと"
+        ],
+        "rows": [
+          [
+            "1970〜80年代",
+            "X"
+          ],
+          [
+            "その後",
+            "高速道路の近くに工業団地がつくられ、IC工場などが進出する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「その後」の行を見る。",
+        "高速道路の近くと書かれている。"
+      ],
+      "choices": [
+        [
+          "高速道路の近く",
+          "製品を運びやすい。"
+        ],
+        [
+          "港の近くだけ",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "山の頂上",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "離島",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "東北自動車道ぞいには、IC工場などが多く進出した。",
+      "added": true,
+      "set": "geo-17-m05"
+    },
+    {
+      "level": "exam",
+      "text": "東日本大震災と復興の表で、大きな被害を受けた地域として示されているのはどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "東日本大震災と復興",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "発生",
+            "2011年3月11日"
+          ],
+          [
+            "被害",
+            "大きな津波で、太平洋側の沿岸が大きな被害を受けた"
+          ],
+          [
+            "取り組み",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「被害」の行を見る。",
+        "大きな津波で、太平洋側の沿岸が大きな被害を受けたと書かれている。"
+      ],
+      "choices": [
+        [
+          "太平洋側の沿岸",
+          "大きな津波がおそった。"
+        ],
+        [
+          "日本海側の沿岸",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "内陸の山地",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "北海道の全域",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "東日本大震災は、2011年3月11日に起きた。",
+      "added": true,
+      "set": "geo-17-m07"
+    },
+    {
+      "level": "exam",
+      "text": "東北地方の伝統的工芸品の表で、福島県の伝統的工芸品はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東北地方の伝統的工芸品",
+        "columns": [
+          "県",
+          "工芸品"
+        ],
+        "rows": [
+          [
+            "岩手県",
+            "X"
+          ],
+          [
+            "山形県",
+            "天童将棋駒"
+          ],
+          [
+            "福島県",
+            "会津塗"
+          ]
+        ]
+      },
+      "read": [
+        "表の「福島県」の行を見る。",
+        "会津塗と書かれている。"
+      ],
+      "choices": [
+        [
+          "会津塗",
+          "資料では、漆をぬった器。"
+        ],
+        [
+          "天童将棋駒",
+          "山形県の伝統的工芸品。"
+        ],
+        [
+          "南部鉄器",
+          "表のXにあてはまる岩手県の伝統的工芸品。"
+        ],
+        [
+          "輪島塗",
+          "石川県の伝統的工芸品で、表にはない。"
+        ]
+      ],
+      "explanation": "伝統的工芸品の多くは、冬の農家の副業から発展した。",
+      "added": true,
+      "set": "geo-17-m08"
+    },
+    {
+      "level": "exam",
+      "text": "東北地方の交通の整備の表のできごとのうち、最も新しいものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東北地方の交通の整備",
+        "columns": [
+          "できごと"
+        ],
+        "rows": [
+          [
+            "東北新幹線が新青森まで開業する"
+          ],
+          [
+            "東北自動車道が全線開通する"
+          ],
+          [
+            "東北本線が上野から青森まで開通する"
+          ]
+        ]
+      },
+      "read": [
+        "表の3つのできごとの年を考える。",
+        "東北新幹線が新青森まで開業したのは2010年である。"
+      ],
+      "choices": [
+        [
+          "東北新幹線が新青森まで開業する",
+          "2010年のできごと。"
+        ],
+        [
+          "東北本線が開通する",
+          "1891年のできごと。"
+        ],
+        [
+          "東北自動車道が全線開通する",
+          "1987年のできごと。"
+        ],
+        [
+          "3つとも同じ年",
+          "それぞれちがう年。"
+        ]
+      ],
+      "explanation": "交通の整備で、東北地方と首都圏の結びつきが強まった。",
+      "added": true,
+      "set": "geo-17-m09"
+    },
+    {
+      "level": "exam",
+      "text": "秋田県の農業の産出額の表で、米の産出額として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "秋田県の農業の産出額（例の数値）",
+        "columns": [
+          "",
+          "産出額（億円）"
+        ],
+        "rows": [
+          [
+            "農業の産出額の合計",
+            "1900"
+          ],
+          [
+            "米の産出額",
+            "1045"
+          ]
+        ]
+      },
+      "read": [
+        "表の「米の産出額」の行を見る。",
+        "1045と書かれている。"
+      ],
+      "choices": [
+        [
+          "1045",
+          "農業の産出額の合計1900の半分以上。"
+        ],
+        [
+          "1900",
+          "農業の産出額の合計。"
+        ],
+        [
+          "855",
+          "米以外の産出額。"
+        ],
+        [
+          "55",
+          "米の割合（％）。"
+        ]
+      ],
+      "explanation": "秋田県は、農業の産出額にしめる米の割合が高い。",
+      "added": true,
+      "set": "geo-17-m10"
+    },
+    {
+      "level": "exam",
+      "text": "仙台市の特色の表で、仙台市の人口として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "仙台市の特色",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "人口",
+            "約110万人で、東北地方で最大"
+          ],
+          [
+            "機関",
+            "国の出先機関や企業の支社が集まる"
+          ],
+          [
+            "交通",
+            "東北新幹線・高速道路・空港がある"
+          ]
+        ]
+      },
+      "read": [
+        "表の「人口」の行を見る。",
+        "約110万人で、東北地方で最大と書かれている。"
+      ],
+      "choices": [
+        [
+          "約110万人",
+          "東北地方で最も人口の多い都市。"
+        ],
+        [
+          "約11万人",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約1100万人",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "約230万人",
+          "名古屋市の人口で、表とはちがう。"
+        ]
+      ],
+      "explanation": "仙台市は、東北地方の政治や経済の中心である。",
+      "added": true,
+      "set": "geo-17-m11"
+    },
+    {
+      "level": "exam",
+      "text": "東北地方の農家の冬のくらし（昔）の表で、冬の仕事として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東北地方の農家の冬のくらし（昔）",
+        "columns": [
+          "時期",
+          "主な仕事"
+        ],
+        "rows": [
+          [
+            "春〜秋",
+            "米づくりなどの農作業"
+          ],
+          [
+            "冬",
+            "出かせぎや、家での工芸品づくり"
+          ]
+        ]
+      },
+      "read": [
+        "表の「冬」の行を見る。",
+        "出かせぎや、家での工芸品づくりと書かれている。"
+      ],
+      "choices": [
+        [
+          "出かせぎや、家での工芸品づくり",
+          "雪で農作業ができない冬の仕事。"
+        ],
+        [
+          "米づくりなどの農作業",
+          "資料では、春〜秋の仕事。"
+        ],
+        [
+          "海水浴の店",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "田植え",
+          "資料では、春の農作業。"
+        ]
+      ],
+      "explanation": "雪の多い冬には、農家の人々が副業をしてきた。",
+      "added": true,
+      "set": "geo-17-m12"
+    },
+    {
+      "level": "exam",
+      "text": "東北地方の県の米の収穫量のグラフで、収穫量が最も多い県はどこか。",
+      "figure": {
+        "type": "bars",
+        "unit": "万t",
+        "items": [
+          [
+            "秋田県",
+            50
+          ],
+          [
+            "山形県",
+            40
+          ],
+          [
+            "宮城県",
+            37
+          ],
+          [
+            "青森県",
+            26
+          ]
+        ],
+        "caption": "東北地方の県の米の収穫量（例の数値）",
+        "max": 60
+      },
+      "read": [
+        "グラフの棒の長さをくらべる。",
+        "秋田県の50が最も多い。"
+      ],
+      "choices": [
+        [
+          "秋田県",
+          "米どころとして知られる。"
+        ],
+        [
+          "山形県",
+          "資料では、40。"
+        ],
+        [
+          "宮城県",
+          "資料では、37。"
+        ],
+        [
+          "青森県",
+          "26で最も少ない。"
+        ]
+      ],
+      "explanation": "東北地方は、日本の代表的な米の産地である。",
+      "added": true,
+      "set": "geo-17-m14"
+    },
+    {
+      "level": "exam",
+      "text": "三陸海岸の養殖業の表で、主な養殖として示されていないものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "三陸海岸の養殖業",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "海岸",
+            "出入りの複雑なリアス海岸"
+          ],
+          [
+            "湾",
+            "波がおだやか"
+          ],
+          [
+            "主な養殖",
+            "かき・わかめ・ほたて"
+          ]
+        ]
+      },
+      "read": [
+        "表の「主な養殖」の行を見る。",
+        "かき・わかめ・ほたてが書かれている。"
+      ],
+      "choices": [
+        [
+          "真珠",
+          "三重県の英虞湾などで養殖される。"
+        ],
+        [
+          "かき",
+          "資料では、表にある。"
+        ],
+        [
+          "わかめ",
+          "資料では、表にある。"
+        ],
+        [
+          "ほたて",
+          "資料では、表にある。"
+        ]
+      ],
+      "explanation": "リアス海岸の湾は、波がおだやかで養殖に向いている。",
+      "added": true,
+      "set": "geo-17-m15"
+    },
+    {
+      "level": "exam",
+      "text": "東北地方に工場が進出した理由の表で、人について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東北地方に工場が進出した理由",
+        "columns": [
+          "条件",
+          "内容"
+        ],
+        "rows": [
+          [
+            "交通",
+            "東北自動車道や空港が整備された"
+          ],
+          [
+            "土地",
+            "広い土地があり、地価が安い"
+          ],
+          [
+            "人",
+            "働く人を集めやすい"
+          ]
+        ]
+      },
+      "read": [
+        "表の「人」の行を見る。",
+        "働く人を集めやすいと書かれている。"
+      ],
+      "choices": [
+        [
+          "働く人を集めやすい",
+          "工場で働く人を得やすい。"
+        ],
+        [
+          "東北自動車道や空港が整備された",
+          "表では、交通のこと。"
+        ],
+        [
+          "広い土地があり、地価が安い",
+          "表では、土地のこと。"
+        ],
+        [
+          "働く人が集まらない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "工場の進出で、出かせぎをしなくても地元で働けるようになった。",
+      "added": true,
+      "set": "geo-17-m16"
+    },
+    {
+      "level": "exam",
+      "text": "東日本大震災の後の取り組みの表で、高台移転の内容として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東日本大震災の後の取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "防潮堤",
+            "海岸に高い堤防をつくる"
+          ],
+          [
+            "高台移転",
+            "住宅を高い土地に移す"
+          ],
+          [
+            "伝承",
+            "災害の様子を伝える施設や碑をつくる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「高台移転」の行を見る。",
+        "住宅を高い土地に移すと書かれている。"
+      ],
+      "choices": [
+        [
+          "住宅を高い土地に移す",
+          "津波の被害を受けにくくする。"
+        ],
+        [
+          "海岸に高い堤防をつくる",
+          "資料では、防潮堤のこと。"
+        ],
+        [
+          "災害の様子を伝える施設をつくる",
+          "資料では、伝承のこと。"
+        ],
+        [
+          "住宅を海の近くに移す",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "災害の経験を伝え、次の災害に備えることが大切である。",
+      "added": true,
+      "set": "geo-17-m17"
+    },
+    {
+      "level": "exam",
+      "text": "東北地方の夏祭りの由来の表で、仙台七夕まつりにこめられた願いはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東北地方の夏祭りの由来",
+        "columns": [
+          "祭り",
+          "由来"
+        ],
+        "rows": [
+          [
+            "竿燈まつり",
+            "ねむけや病気を追いはらい、豊作を願う"
+          ],
+          [
+            "仙台七夕まつり",
+            "農作物の豊作を願う"
+          ]
+        ]
+      },
+      "read": [
+        "表の「仙台七夕まつり」の行を見る。",
+        "農作物の豊作を願うと書かれている。"
+      ],
+      "choices": [
+        [
+          "農作物の豊作",
+          "農業と深く結びついた祭り。"
+        ],
+        [
+          "ねむけや病気を追いはらう",
+          "竿燈まつりの由来。"
+        ],
+        [
+          "海の安全",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "商売の繁盛",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "夏祭りは、多くの観光客を集める観光資源にもなっている。",
+      "added": true,
+      "set": "geo-17-m18"
+    },
+    {
+      "level": "exam",
+      "text": "東北地方の農家の冬の仕事の表で、今の冬の仕事として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "東北地方の農家の冬の仕事",
+        "columns": [
+          "時期",
+          "冬の仕事"
+        ],
+        "rows": [
+          [
+            "昔",
+            "首都圏へ出かせぎに行く"
+          ],
+          [
+            "今",
+            "地元の工場などで働く"
+          ]
+        ]
+      },
+      "read": [
+        "表の「今」の行を見る。",
+        "地元の工場などで働くと書かれている。"
+      ],
+      "choices": [
+        [
+          "地元の工場などで働く",
+          "工場の進出で、地元で働けるようになった。"
+        ],
+        [
+          "首都圏へ出かせぎに行く",
+          "資料では、昔の冬の仕事。"
+        ],
+        [
+          "冬も米づくりをする",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "冬は何もしない",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "交通の整備と工場の進出で、東北地方のくらしは大きく変わった。",
+      "added": true,
+      "set": "geo-17-m19"
+    },
+    {
+      "level": "exam",
+      "text": "冷害を防ぐ工夫の表で、品種について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "冷害を防ぐ工夫",
+        "columns": [
+          "工夫",
+          "内容"
+        ],
+        "rows": [
+          [
+            "水の管理",
+            "気温が低い日は、田の水を深くする"
+          ],
+          [
+            "品種",
+            "寒さに強い品種を育てる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「品種」の行を見る。",
+        "寒さに強い品種を育てると書かれている。"
+      ],
+      "choices": [
+        [
+          "寒さに強い品種を育てる",
+          "品種改良で、冷害に強い稲がつくられた。"
+        ],
+        [
+          "田の水を深くする",
+          "表では、水の管理のこと。"
+        ],
+        [
+          "暑さに強い品種を育てる",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "田植えをやめる",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "やませは、夏に東北地方の太平洋側にふく冷たく湿った風である。",
+      "added": true,
+      "set": "geo-17-m20"
     }
   ],
   'geo-18': [
@@ -33472,7 +52820,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "地図中のAの平野では、大型の機械を使った畑作がさかんである。この平野を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "北海道の平野",
+        "caption": "北海道",
         "view": {
           "lon": [
             139.3,
@@ -33488,6 +52836,44 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "lon": 143.2,
             "lat": 42.85,
             "text": "A"
+          },
+          {
+            "lon": 145,
+            "lat": 43.5,
+            "text": "C"
+          },
+          {
+            "lon": 145.1,
+            "lat": 44.15,
+            "text": "D"
+          },
+          {
+            "lon": 144,
+            "lat": 44.8,
+            "text": "E"
+          }
+        ],
+        "points": [
+          {
+            "lon": 141.35,
+            "lat": 43.06,
+            "text": "札幌"
+          },
+          {
+            "lon": 142.36,
+            "lat": 43.77,
+            "text": "旭川"
+          },
+          {
+            "lon": 144.38,
+            "lat": 42.98,
+            "text": "釧路",
+            "side": "left"
+          },
+          {
+            "lon": 140.73,
+            "lat": 41.77,
+            "text": "函館"
           }
         ]
       },
@@ -33513,7 +52899,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "山形県の平野で、稲作がさかん。"
         ]
       ],
-      "explanation": "十勝平野では、同じ畑で年ごとにちがう作物を育てる輪作が行われている。"
+      "explanation": "十勝平野では、同じ畑で年ごとにちがう作物を育てる輪作が行われている。",
+      "set": "geo-18-m01"
     },
     {
       "level": "exam",
@@ -33566,16 +52953,28 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "輪作は畑作の工夫である。"
         ]
       ],
-      "explanation": "十勝平野は「日本の食料基地」とよばれる。"
+      "explanation": "十勝平野は「日本の食料基地」とよばれる。",
+      "set": "geo-18-m02"
     },
     {
       "level": "exam",
-      "text": "雨温図Bは、北海道の札幌のものである。札幌の気候の特色として、最も適切なものはどれか。",
+      "text": "雨温図Ⅰは、北海道の札幌のものである。札幌の気候の特色として、最も適切なものはどれか。",
       "figure": {
-        "type": "climate",
-        "station": "sapporo",
-        "hideName": true,
-        "label": "B"
+        "type": "set",
+        "items": [
+          {
+            "type": "climate",
+            "station": "sapporo",
+            "hideName": true,
+            "label": "Ⅰ"
+          },
+          {
+            "type": "climate",
+            "station": "kushiro",
+            "hideName": true,
+            "label": "Ⅱ"
+          }
+        ]
       },
       "read": [
         "折れ線（気温）を見ると、冬は−3℃ほどまで下がり、夏も20℃ほどである。",
@@ -33599,7 +52998,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "瀬戸内の気候の特色である。"
         ]
       ],
-      "explanation": "北海道は冷帯（亜寒帯）に属し、冬は日本海側を中心に雪が多い。"
+      "explanation": "北海道は冷帯（亜寒帯）に属し、冬は日本海側を中心に雪が多い。",
+      "set": "geo-18-m03"
     },
     {
       "level": "exam",
@@ -33644,14 +53044,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "戦国時代の歩兵。"
         ]
       ],
-      "explanation": "開拓によって、先住民族のアイヌの人々の土地や文化がうばわれた。"
+      "explanation": "開拓によって、先住民族のアイヌの人々の土地や文化がうばわれた。",
+      "set": "geo-18-m04"
     },
     {
       "level": "exam",
       "text": "次の地図中のCの台地では、乳牛を飼う酪農がさかんである。この台地を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "北海道の東部",
+        "caption": "北海道",
         "view": {
           "lon": [
             139.3,
@@ -33664,9 +53065,47 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
-            "lon": 144.8,
-            "lat": 43.45,
+            "lon": 143.2,
+            "lat": 42.85,
+            "text": "A"
+          },
+          {
+            "lon": 145,
+            "lat": 43.5,
             "text": "C"
+          },
+          {
+            "lon": 145.1,
+            "lat": 44.15,
+            "text": "D"
+          },
+          {
+            "lon": 144,
+            "lat": 44.8,
+            "text": "E"
+          }
+        ],
+        "points": [
+          {
+            "lon": 141.35,
+            "lat": 43.06,
+            "text": "札幌"
+          },
+          {
+            "lon": 142.36,
+            "lat": 43.77,
+            "text": "旭川"
+          },
+          {
+            "lon": 144.38,
+            "lat": 42.98,
+            "text": "釧路",
+            "side": "left"
+          },
+          {
+            "lon": 140.73,
+            "lat": 41.77,
+            "text": "函館"
           }
         ]
       },
@@ -33692,7 +53131,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "九州の南部の台地。"
         ]
       ],
-      "explanation": "根釧台地では、国の計画で大規模な酪農地帯が開発された。"
+      "explanation": "根釧台地では、国の計画で大規模な酪農地帯が開発された。",
+      "set": "geo-18-m01"
     },
     {
       "level": "exam",
@@ -33737,7 +53177,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "北海道の冬は寒く、稲は育たない。"
         ]
       ],
-      "explanation": "現在の石狩平野は、日本有数の米の産地になっている。"
+      "explanation": "現在の石狩平野は、日本有数の米の産地になっている。",
+      "set": "geo-18-m05"
     },
     {
       "level": "exam",
@@ -33822,7 +53263,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "逆の向きに動いている。"
         ]
       ],
-      "explanation": "北海道では、ほたての養殖や、さけの稚魚を放流する栽培漁業がさかんである。"
+      "explanation": "北海道では、ほたての養殖や、さけの稚魚を放流する栽培漁業がさかんである。",
+      "set": "geo-18-m06"
     },
     {
       "level": "exam",
@@ -33871,14 +53313,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表の玄関の行と合う。"
         ]
       ],
-      "explanation": "北海道の住宅は、断熱性の高いつくりになっている。"
+      "explanation": "北海道の住宅は、断熱性の高いつくりになっている。",
+      "set": "geo-18-m07"
     },
     {
       "level": "exam",
       "text": "次の地図中のDの半島は、世界自然遺産に登録されている。この半島を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "北海道の東の半島",
+        "caption": "北海道",
         "view": {
           "lon": [
             139.3,
@@ -33891,9 +53334,47 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
+            "lon": 143.2,
+            "lat": 42.85,
+            "text": "A"
+          },
+          {
+            "lon": 145,
+            "lat": 43.5,
+            "text": "C"
+          },
+          {
             "lon": 145.1,
             "lat": 44.15,
             "text": "D"
+          },
+          {
+            "lon": 144,
+            "lat": 44.8,
+            "text": "E"
+          }
+        ],
+        "points": [
+          {
+            "lon": 141.35,
+            "lat": 43.06,
+            "text": "札幌"
+          },
+          {
+            "lon": 142.36,
+            "lat": 43.77,
+            "text": "旭川"
+          },
+          {
+            "lon": 144.38,
+            "lat": 42.98,
+            "text": "釧路",
+            "side": "left"
+          },
+          {
+            "lon": 140.73,
+            "lat": 41.77,
+            "text": "函館"
           }
         ]
       },
@@ -33919,7 +53400,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "石川県の、日本海につき出た半島。"
         ]
       ],
-      "explanation": "知床では、自然を守りながら観光を楽しむエコツーリズムが行われている。"
+      "explanation": "知床では、自然を守りながら観光を楽しむエコツーリズムが行われている。",
+      "set": "geo-18-m01"
     },
     {
       "level": "exam",
@@ -33964,7 +53446,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表にはさまざまな観光がある。"
         ]
       ],
-      "explanation": "北海道には、アジアなど外国からの観光客も多く訪れる。"
+      "explanation": "北海道には、アジアなど外国からの観光客も多く訪れる。",
+      "set": "geo-18-m08"
     },
     {
       "level": "exam",
@@ -34006,7 +53489,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "1988年で、最も新しい。"
         ]
       ],
-      "explanation": "北海道には、アイヌ語がもとになった地名が多い。"
+      "explanation": "北海道には、アイヌ語がもとになった地名が多い。",
+      "set": "geo-18-m09"
     },
     {
       "level": "exam",
@@ -34040,7 +53524,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "3000÷100＝30。",
         "答えは30kg。"
       ],
-      "explanation": "北海道は、牛乳（生乳）の生産量が日本一で、全国の半分以上をしめる。"
+      "explanation": "北海道は、牛乳（生乳）の生産量が日本一で、全国の半分以上をしめる。",
+      "set": "geo-18-m10"
     },
     {
       "level": "exam",
@@ -34091,7 +53576,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "てんさいはすべて北海道である。"
         ]
       ],
-      "explanation": "てんさいは、砂糖の原料になる作物である。"
+      "explanation": "てんさいは、砂糖の原料になる作物である。",
+      "set": "geo-18-m11"
     },
     {
       "level": "exam",
@@ -34136,7 +53622,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "古くからくらしてきた。"
         ]
       ],
-      "explanation": "アイヌの人々の文化を守り伝える取り組みが進められている。"
+      "explanation": "アイヌの人々の文化を守り伝える取り組みが進められている。",
+      "set": "geo-18-m12"
     },
     {
       "level": "exam",
@@ -34181,7 +53668,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "大規模な農業が行われている。"
         ]
       ],
-      "explanation": "北海道の農業は、日本の中では規模が大きい。"
+      "explanation": "北海道の農業は、日本の中では規模が大きい。",
+      "set": "geo-18-m13"
     },
     {
       "level": "exam",
@@ -34225,14 +53713,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "夏に雪は降らない。"
         ]
       ],
-      "explanation": "夏のすずしさは、根釧台地の酪農にも生かされている。"
+      "explanation": "夏のすずしさは、根釧台地の酪農にも生かされている。",
+      "set": "geo-18-m03"
     },
     {
       "level": "exam",
       "text": "次の地図中のEの海では、冬になると北から流氷が流れてくる。この海を何というか。",
       "figure": {
         "type": "japanMap",
-        "caption": "北海道の周りの海",
+        "caption": "北海道",
         "view": {
           "lon": [
             139.3,
@@ -34245,9 +53734,47 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         },
         "labels": [
           {
+            "lon": 143.2,
+            "lat": 42.85,
+            "text": "A"
+          },
+          {
+            "lon": 145,
+            "lat": 43.5,
+            "text": "C"
+          },
+          {
+            "lon": 145.1,
+            "lat": 44.15,
+            "text": "D"
+          },
+          {
             "lon": 144,
             "lat": 44.8,
             "text": "E"
+          }
+        ],
+        "points": [
+          {
+            "lon": 141.35,
+            "lat": 43.06,
+            "text": "札幌"
+          },
+          {
+            "lon": 142.36,
+            "lat": 43.77,
+            "text": "旭川"
+          },
+          {
+            "lon": 144.38,
+            "lat": 42.98,
+            "text": "釧路",
+            "side": "left"
+          },
+          {
+            "lon": 140.73,
+            "lat": 41.77,
+            "text": "函館"
           }
         ]
       },
@@ -34273,7 +53800,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "九州の西にある海。"
         ]
       ],
-      "explanation": "流氷は観光の資源になる一方、漁業ができなくなる期間もある。"
+      "explanation": "流氷は観光の資源になる一方、漁業ができなくなる期間もある。",
+      "set": "geo-18-m01"
     },
     {
       "level": "exam",
@@ -34320,7 +53848,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "作物を順番に変えることを書いている。"
         ]
       ],
-      "explanation": "輪作は、化学肥料や農薬を減らすことにもつながる。"
+      "explanation": "輪作は、化学肥料や農薬を減らすことにもつながる。",
+      "set": "geo-18-m02"
     },
     {
       "level": "exam",
@@ -34359,7 +53888,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "牧草が育ち酪農に向くことを書いている。"
         ]
       ],
-      "explanation": "根釧台地の牛乳は、バターやチーズなどにも加工される。"
+      "explanation": "根釧台地の牛乳は、バターやチーズなどにも加工される。",
+      "set": "geo-18-m03"
     },
     {
       "level": "exam",
@@ -34438,7 +53968,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "育てる漁業へ変わったことを書いている。"
         ]
       ],
-      "explanation": "さけの稚魚を川に放流する栽培漁業は、北海道で古くから行われている。"
+      "explanation": "さけの稚魚を川に放流する栽培漁業は、北海道で古くから行われている。",
+      "set": "geo-18-m06"
     },
     {
       "level": "exam",
@@ -34477,7 +54008,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "寒さに強い品種の開発にふれている。"
         ]
       ],
-      "explanation": "北海道の米は、品質の高いブランド米としても知られている。"
+      "explanation": "北海道の米は、品質の高いブランド米としても知られている。",
+      "set": "geo-18-m14"
     },
     {
       "level": "exam",
@@ -34520,7 +54052,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "観光を続けられることにふれている。"
         ]
       ],
-      "explanation": "知床は、2005年に世界自然遺産に登録された。"
+      "explanation": "知床は、2005年に世界自然遺産に登録された。",
+      "set": "geo-18-m15"
     },
     {
       "level": "exam",
@@ -34563,7 +54096,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "熱をにがさないことを書いている。"
         ]
       ],
-      "explanation": "断熱性の高い家は、暖房のエネルギーを減らすことにもつながる。"
+      "explanation": "断熱性の高い家は、暖房のエネルギーを減らすことにもつながる。",
+      "set": "geo-18-m16"
     },
     {
       "level": "exam",
@@ -34608,7 +54142,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "大規模な農業にふれている。"
         ]
       ],
-      "explanation": "北海道の食料自給率（カロリーベース）は、200％をこえている。"
+      "explanation": "北海道の食料自給率（カロリーベース）は、200％をこえている。",
+      "set": "geo-18-m11"
     },
     {
       "level": "exam",
@@ -34647,7 +54182,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "文化を尊重し受けつぐことを書いている。"
         ]
       ],
-      "explanation": "北海道の白老町には、アイヌ文化を伝える施設「ウポポイ」がある。"
+      "explanation": "北海道の白老町には、アイヌ文化を伝える施設「ウポポイ」がある。",
+      "set": "geo-18-m17"
     },
     {
       "level": "exam",
@@ -34655,7 +54191,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "text": "次の地図は、北海道の主な都市を表している。札幌市に人口が集中している理由を書きなさい。",
       "figure": {
         "type": "japanMap",
-        "caption": "北海道の主な都市",
+        "caption": "北海道",
         "view": {
           "lon": [
             139.3,
@@ -34666,6 +54202,28 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             45.7
           ]
         },
+        "labels": [
+          {
+            "lon": 143.2,
+            "lat": 42.85,
+            "text": "A"
+          },
+          {
+            "lon": 145,
+            "lat": 43.5,
+            "text": "C"
+          },
+          {
+            "lon": 145.1,
+            "lat": 44.15,
+            "text": "D"
+          },
+          {
+            "lon": 144,
+            "lat": 44.8,
+            "text": "E"
+          }
+        ],
         "points": [
           {
             "lon": 141.35,
@@ -34701,7 +54259,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "政治や経済の中心で仕事が多いことを書いている。"
         ]
       ],
-      "explanation": "札幌市の人口は約190万人で、北海道の人口の3分の1以上が住んでいる。"
+      "explanation": "札幌市の人口は約190万人で、北海道の人口の3分の1以上が住んでいる。",
+      "set": "geo-18-m01"
     },
     {
       "level": "exam",
@@ -34740,7 +54299,537 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "すずしい気候を生かすことを書いている。"
         ]
       ],
-      "explanation": "北海道のパウダースノーは、外国のスキー客にも人気がある。"
+      "explanation": "北海道のパウダースノーは、外国のスキー客にも人気がある。",
+      "set": "geo-18-m08"
+    },
+    {
+      "level": "exam",
+      "text": "北海道の開拓の表で、1869年に置かれた役所はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北海道の開拓",
+        "columns": [
+          "時期",
+          "できごと"
+        ],
+        "rows": [
+          [
+            "1869年",
+            "蝦夷地を北海道と改め、開拓使という役所を置く"
+          ],
+          [
+            "1870年代",
+            "X が、ふだんは農業を行いながら、北方の警備にもあたる"
+          ]
+        ]
+      },
+      "read": [
+        "表の1869年の行を見る。",
+        "開拓使という役所を置くと書かれている。"
+      ],
+      "choices": [
+        [
+          "開拓使",
+          "北海道の開拓を進めるための役所。"
+        ],
+        [
+          "屯田兵",
+          "表のXにあてはまる、開拓と警備にあたった人々。"
+        ],
+        [
+          "県庁",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "奉行所",
+          "江戸時代の役所。"
+        ]
+      ],
+      "explanation": "明治時代に、北海道の開拓が本格的に進められた。",
+      "added": true,
+      "set": "geo-18-m04"
+    },
+    {
+      "level": "exam",
+      "text": "石狩平野の稲作の工夫の表で、寒さがきびしいことへの工夫として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "石狩平野の稲作の工夫",
+        "columns": [
+          "課題",
+          "工夫"
+        ],
+        "rows": [
+          [
+            "もとは泥炭地で、稲作に向かない土地だった",
+            "X"
+          ],
+          [
+            "寒さがきびしい",
+            "寒さに強い稲の品種を開発した"
+          ]
+        ]
+      },
+      "read": [
+        "表の「寒さがきびしい」の行を見る。",
+        "寒さに強い稲の品種を開発したと書かれている。"
+      ],
+      "choices": [
+        [
+          "寒さに強い稲の品種を開発した",
+          "品種改良で北海道でも米がつくれるようになった。"
+        ],
+        [
+          "ほかの場所から土を運び入れた",
+          "表のXにあてはまる、泥炭地への工夫。"
+        ],
+        [
+          "田に火をつけた",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "稲作をやめた",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "石狩平野は、今では日本有数の米の産地になっている。",
+      "added": true,
+      "set": "geo-18-m05"
+    },
+    {
+      "level": "exam",
+      "text": "北海道の住宅の工夫の表で、玄関の工夫として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北海道の住宅の工夫",
+        "columns": [
+          "工夫",
+          "内容"
+        ],
+        "rows": [
+          [
+            "窓",
+            "二重の窓にして、熱をにがさない"
+          ],
+          [
+            "屋根",
+            "雪が自然に落ちたり、とけたりするつくり"
+          ],
+          [
+            "玄関",
+            "玄関を二重にして、冷たい空気が入るのを防ぐ"
+          ]
+        ]
+      },
+      "read": [
+        "表の「玄関」の行を見る。",
+        "玄関を二重にして、冷たい空気が入るのを防ぐと書かれている。"
+      ],
+      "choices": [
+        [
+          "玄関を二重にする",
+          "冷たい空気が家の中に入るのを防ぐ。"
+        ],
+        [
+          "二重の窓にする",
+          "表では、窓の工夫。"
+        ],
+        [
+          "雪が落ちる屋根にする",
+          "表では、屋根の工夫。"
+        ],
+        [
+          "玄関をなくす",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "北海道の住宅には、寒さと雪に備えたさまざまな工夫がある。",
+      "added": true,
+      "set": "geo-18-m07"
+    },
+    {
+      "level": "exam",
+      "text": "北海道のあゆみの表のできごとのうち、最も古いものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北海道のあゆみ",
+        "columns": [
+          "できごと"
+        ],
+        "rows": [
+          [
+            "新千歳空港が開港し、国内外との行き来が増える"
+          ],
+          [
+            "開拓使が置かれ、本格的な開拓が始まる"
+          ],
+          [
+            "アイヌの人々が、狩りや漁、交易を行ってくらす"
+          ]
+        ]
+      },
+      "read": [
+        "表の3つのできごとの時代を考える。",
+        "アイヌの人々のくらしは、開拓よりずっと前からあった。"
+      ],
+      "choices": [
+        [
+          "アイヌの人々が、狩りや漁、交易を行ってくらす",
+          "開拓より前からのくらし。"
+        ],
+        [
+          "開拓使が置かれる",
+          "1869年のできごと。"
+        ],
+        [
+          "新千歳空港が開港する",
+          "1988年のできごと。"
+        ],
+        [
+          "3つとも同じころ",
+          "それぞれちがう時代。"
+        ]
+      ],
+      "explanation": "アイヌの人々は、北海道などに古くから住んできた先住民族である。",
+      "added": true,
+      "set": "geo-18-m09"
+    },
+    {
+      "level": "exam",
+      "text": "ある酪農家の牛乳の表で、乳牛の頭数として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある酪農家の牛乳（例の数値）",
+        "columns": [
+          "",
+          "値"
+        ],
+        "rows": [
+          [
+            "1日にしぼる牛乳の量",
+            "3000kg"
+          ],
+          [
+            "乳牛の頭数",
+            "100頭"
+          ]
+        ]
+      },
+      "read": [
+        "表の「乳牛の頭数」の行を見る。",
+        "100頭と書かれている。"
+      ],
+      "choices": [
+        [
+          "100頭",
+          "1日に3000kgの牛乳をしぼる。"
+        ],
+        [
+          "3000頭",
+          "牛乳の量の数字。"
+        ],
+        [
+          "30頭",
+          "1頭あたりの牛乳の量の数字。"
+        ],
+        [
+          "1000頭",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "根釧台地では、大規模な酪農が行われている。",
+      "added": true,
+      "set": "geo-18-m10"
+    },
+    {
+      "level": "exam",
+      "text": "北海道の地名の由来の例の表で、札幌の地名の由来として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北海道の地名の由来の例",
+        "columns": [
+          "地名",
+          "もとになった言葉の意味"
+        ],
+        "rows": [
+          [
+            "札幌",
+            "乾いた大きな川（アイヌ語）"
+          ],
+          [
+            "稚内",
+            "冷たい水の出る沢（アイヌ語）"
+          ]
+        ]
+      },
+      "read": [
+        "表の「札幌」の行を見る。",
+        "乾いた大きな川（アイヌ語）と書かれている。"
+      ],
+      "choices": [
+        [
+          "乾いた大きな川",
+          "アイヌ語の言葉から名づけられた。"
+        ],
+        [
+          "冷たい水の出る沢",
+          "資料では、稚内の由来。"
+        ],
+        [
+          "大きな港",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "広い畑",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "北海道の地名の多くは、アイヌ語に由来している。",
+      "added": true,
+      "set": "geo-18-m12"
+    },
+    {
+      "level": "exam",
+      "text": "農家1戸あたりの耕地面積の表で、北海道の耕地面積は、都府県の平均のおよそ何倍か。",
+      "figure": {
+        "type": "table",
+        "caption": "農家1戸あたりの耕地面積（例の数値）",
+        "columns": [
+          "地域",
+          "耕地面積"
+        ],
+        "rows": [
+          [
+            "北海道",
+            "約30ha"
+          ],
+          [
+            "都府県の平均",
+            "約2ha"
+          ]
+        ]
+      },
+      "read": [
+        "表から、北海道は約30ha、都府県の平均は約2haである。",
+        "30を2でわる。"
+      ],
+      "choices": [
+        [
+          "およそ15倍",
+          "30÷2＝15。"
+        ],
+        [
+          "およそ2倍",
+          "表の数とちがう。"
+        ],
+        [
+          "およそ30倍",
+          "表の数とちがう。"
+        ],
+        [
+          "同じくらい",
+          "表では、大きな差がある。"
+        ]
+      ],
+      "explanation": "北海道では、広い耕地で大型の機械を使う農業が行われている。",
+      "added": true,
+      "set": "geo-18-m13"
+    },
+    {
+      "level": "exam",
+      "text": "石狩平野の稲作の工夫と課題の表で、泥炭地への工夫を何というか。",
+      "figure": {
+        "type": "table",
+        "caption": "石狩平野の稲作の工夫と課題",
+        "columns": [
+          "課題",
+          "工夫"
+        ],
+        "rows": [
+          [
+            "泥炭地で、稲作に向かない土地",
+            "ほかの場所から土を運び入れて改良した（客土）"
+          ],
+          [
+            "寒さがきびしい",
+            "寒さに強い稲の品種を開発した"
+          ]
+        ]
+      },
+      "read": [
+        "表の1行目を見る。",
+        "ほかの場所から土を運び入れて改良したと書かれ、その工夫を客土という。"
+      ],
+      "choices": [
+        [
+          "客土",
+          "よい土をほかの場所から運び入れる。"
+        ],
+        [
+          "輪作",
+          "畑で作物を順番に変えること。"
+        ],
+        [
+          "品種改良",
+          "資料では、寒さへの工夫。"
+        ],
+        [
+          "促成栽培",
+          "出荷の時期を早める栽培。"
+        ]
+      ],
+      "explanation": "客土や品種改良によって、北海道でも稲作が広まった。",
+      "added": true,
+      "set": "geo-18-m14"
+    },
+    {
+      "level": "exam",
+      "text": "知床半島の観光の取り組みの表で、人数について示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "知床半島の観光の取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "ガイド",
+            "ガイドといっしょに、決まった道を歩く"
+          ],
+          [
+            "人数",
+            "一度に入れる観光客の数を決める"
+          ],
+          [
+            "学び",
+            "自然や生き物について学ぶ"
+          ]
+        ]
+      },
+      "read": [
+        "表の「人数」の行を見る。",
+        "一度に入れる観光客の数を決めると書かれている。"
+      ],
+      "choices": [
+        [
+          "一度に入れる観光客の数を決める",
+          "自然を傷めないようにする。"
+        ],
+        [
+          "ガイドといっしょに歩く",
+          "表では、ガイドのこと。"
+        ],
+        [
+          "自然について学ぶ",
+          "表では、学びのこと。"
+        ],
+        [
+          "観光客をいくらでも入れる",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "自然を守りながら観光を楽しむ考え方を、エコツーリズムという。",
+      "added": true,
+      "set": "geo-18-m15"
+    },
+    {
+      "level": "exam",
+      "text": "北海道の住宅の寒さへの備えの表で、壁の工夫として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "北海道の住宅の寒さへの備え",
+        "columns": [
+          "工夫",
+          "内容"
+        ],
+        "rows": [
+          [
+            "窓",
+            "二重の窓"
+          ],
+          [
+            "壁",
+            "厚い断熱材を入れる"
+          ],
+          [
+            "暖房",
+            "部屋全体をあたためる暖房"
+          ]
+        ]
+      },
+      "read": [
+        "表の「壁」の行を見る。",
+        "厚い断熱材を入れると書かれている。"
+      ],
+      "choices": [
+        [
+          "厚い断熱材を入れる",
+          "家の中の熱を外へにがさない。"
+        ],
+        [
+          "二重の窓",
+          "表では、窓のこと。"
+        ],
+        [
+          "部屋全体をあたためる暖房",
+          "表では、暖房のこと。"
+        ],
+        [
+          "壁を薄くする",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "断熱のしっかりした住宅は、冬でも家の中があたたかい。",
+      "added": true,
+      "set": "geo-18-m16"
+    },
+    {
+      "level": "exam",
+      "text": "開拓とアイヌの人々の表で、2019年のできごととして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "開拓とアイヌの人々",
+        "columns": [
+          "時期",
+          "できごと"
+        ],
+        "rows": [
+          [
+            "明治時代",
+            "開拓が進み、アイヌの人々は土地をうばわれ、日本語や日本の習慣を強いられた"
+          ],
+          [
+            "2019年",
+            "アイヌの人々を先住民族と明記した法律ができる"
+          ]
+        ]
+      },
+      "read": [
+        "表の2019年の行を見る。",
+        "アイヌの人々を先住民族と明記した法律ができると書かれている。"
+      ],
+      "choices": [
+        [
+          "アイヌの人々を先住民族と明記した法律ができた",
+          "アイヌ施策推進法。"
+        ],
+        [
+          "開拓が進み、土地をうばわれた",
+          "明治時代のこと。"
+        ],
+        [
+          "開拓使が置かれた",
+          "1869年のこと。"
+        ],
+        [
+          "アイヌ語が禁止された",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "北海道の白老町には、アイヌ文化を伝える施設ウポポイがある。",
+      "added": true,
+      "set": "geo-18-m17"
     }
   ],
   'geo-19': [
@@ -34773,7 +54862,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "都心の人口が減り、郊外の人口が増える現象。"
         ]
       ],
-      "explanation": "コンパクトシティは、高齢者がくらしやすく、行政の費用もおさえられる。"
+      "explanation": "コンパクトシティは、高齢者がくらしやすく、行政の費用もおさえられる。",
+      "set": "geo-19-m01"
     },
     {
       "level": "exam",
@@ -34818,7 +54908,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "人口が増える地域の課題。"
         ]
       ],
-      "explanation": "空き家を、移り住む人の住まいや店として活用する取り組みもある。"
+      "explanation": "空き家を、移り住む人の住まいや店として活用する取り組みもある。",
+      "set": "geo-19-m02"
     },
     {
       "level": "exam",
@@ -34849,7 +54940,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "津波や高潮のおそれがある。"
         ]
       ],
-      "explanation": "ふだんからハザードマップで、避難場所と避難の道を確かめておく。"
+      "explanation": "ふだんからハザードマップで、避難場所と避難の道を確かめておく。",
+      "set": "geo-19-m03"
     },
     {
       "level": "exam",
@@ -34926,7 +55018,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "どちらも大きく変わっている。"
         ]
       ],
-      "explanation": "人口の減少と高齢化は、日本の多くの地域の課題である。"
+      "explanation": "人口の減少と高齢化は、日本の多くの地域の課題である。",
+      "set": "geo-19-m04"
     },
     {
       "level": "exam",
@@ -34957,7 +55050,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "将来の世代も考える。"
         ]
       ],
-      "explanation": "持続可能な開発目標（SDGs）は、2030年までの世界共通の目標である。"
+      "explanation": "持続可能な開発目標（SDGs）は、2030年までの世界共通の目標である。",
+      "set": "geo-19-m05"
     },
     {
       "level": "exam",
@@ -35006,7 +55100,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表の1行目にある。"
         ]
       ],
-      "explanation": "いくつかの方法を組み合わせると、課題をくわしく調べることができる。"
+      "explanation": "いくつかの方法を組み合わせると、課題をくわしく調べることができる。",
+      "set": "geo-19-m06"
     },
     {
       "level": "exam",
@@ -35055,7 +55150,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "都心の人口が減り、郊外の人口が増える現象。"
         ]
       ],
-      "explanation": "地方では、移り住む人を増やすために、住まいや仕事の支援を行っている。"
+      "explanation": "地方では、移り住む人を増やすために、住まいや仕事の支援を行っている。",
+      "set": "geo-19-m07"
     },
     {
       "level": "exam",
@@ -35104,7 +55200,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "表にそのような内容はない。"
         ]
       ],
-      "explanation": "地域でつくったエネルギーを地域で使うことは、災害のときにも役立つ。"
+      "explanation": "地域でつくったエネルギーを地域で使うことは、災害のときにも役立つ。",
+      "set": "geo-19-m08"
     },
     {
       "level": "exam",
@@ -35142,7 +55239,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "地域の人や市役所に伝える。"
         ]
       ],
-      "explanation": "提案は、実際にできるかどうかや、だれにとって良いかも考えてまとめる。"
+      "explanation": "提案は、実際にできるかどうかや、だれにとって良いかも考えてまとめる。",
+      "set": "geo-19-m09"
     },
     {
       "level": "exam",
@@ -35189,7 +55287,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "半分以下になっている。"
         ]
       ],
-      "explanation": "店が閉まったままの商店街は、「シャッター通り」とよばれることがある。"
+      "explanation": "店が閉まったままの商店街は、「シャッター通り」とよばれることがある。",
+      "set": "geo-19-m10"
     },
     {
       "level": "exam",
@@ -35238,7 +55337,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "同じ土地で1年に2回、ちがう作物を育てること。"
         ]
       ],
-      "explanation": "スマート農業は、農業で働く人の不足や高齢化への対策として期待されている。"
+      "explanation": "スマート農業は、農業で働く人の不足や高齢化への対策として期待されている。",
+      "set": "geo-19-m11"
     },
     {
       "level": "exam",
@@ -35273,7 +55373,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "0.65×100＝65。",
         "答えは65％。"
       ],
-      "explanation": "バスの利用者が減ると、路線が減り、さらに不便になることがある。"
+      "explanation": "バスの利用者が減ると、路線が減り、さらに不便になることがある。",
+      "set": "geo-19-m12"
     },
     {
       "level": "exam",
@@ -35318,7 +55419,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "こみ合いがひどくなる。"
         ]
       ],
-      "explanation": "観光客が多くなりすぎる問題を、観光公害（オーバーツーリズム）という。"
+      "explanation": "観光客が多くなりすぎる問題を、観光公害（オーバーツーリズム）という。",
+      "set": "geo-19-m13"
     },
     {
       "level": "exam",
@@ -35367,7 +55469,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "外から人が来るようになった。"
         ]
       ],
-      "explanation": "地域にある資源を見直すことが、地域おこしの第一歩になる。"
+      "explanation": "地域にある資源を見直すことが、地域おこしの第一歩になる。",
+      "set": "geo-19-m14"
     },
     {
       "level": "exam",
@@ -35405,7 +55508,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "店がなくなると、さらに人が出ていく。"
         ]
       ],
-      "explanation": "悪い循環を断ち切るには、仕事や住まい、くらしの便利さを整えることが大切である。"
+      "explanation": "悪い循環を断ち切るには、仕事や住まい、くらしの便利さを整えることが大切である。",
+      "set": "geo-19-m15"
     },
     {
       "level": "exam",
@@ -35454,7 +55558,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "15の目標と関係が深い。"
         ]
       ],
-      "explanation": "1つの取り組みが、いくつかの目標につながることも多い。"
+      "explanation": "1つの取り組みが、いくつかの目標につながることも多い。",
+      "set": "geo-19-m16"
     },
     {
       "level": "exam",
@@ -35507,7 +55612,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "特定の取り組みではない。"
         ]
       ],
-      "explanation": "アンケートの結果は、地域の課題を見つける手がかりになる。"
+      "explanation": "アンケートの結果は、地域の課題を見つける手がかりになる。",
+      "set": "geo-19-m17"
     },
     {
       "level": "exam",
@@ -35550,7 +55656,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "作業時間の短縮や人手不足への対策を書いている。"
         ]
       ],
-      "explanation": "スマート農業は、経験の少ない人が農業を始める助けにもなる。"
+      "explanation": "スマート農業は、経験の少ない人が農業を始める助けにもなる。",
+      "set": "geo-19-m18"
     },
     {
       "level": "exam",
@@ -35575,7 +55682,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "高齢者が自動車なしで生活できることを書いている。"
         ]
       ],
-      "explanation": "コンパクトシティは、道路や水道などの整備の費用をおさえることにもつながる。"
+      "explanation": "コンパクトシティは、道路や水道などの整備の費用をおさえることにもつながる。",
+      "set": "geo-19-m01"
     },
     {
       "level": "exam",
@@ -35612,7 +55720,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "具体的な取り組みを書いている。"
         ]
       ],
-      "explanation": "イベントの開催や、地元の特産品を売る店づくりなども行われている。"
+      "explanation": "イベントの開催や、地元の特産品を売る店づくりなども行われている。",
+      "set": "geo-19-m10"
     },
     {
       "level": "exam",
@@ -35633,6 +55742,10 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           [
             "木質バイオマス発電",
             "間伐した木材"
+          ],
+          [
+            "太陽光発電",
+            "使われなくなった田畑"
           ]
         ]
       },
@@ -35651,7 +55764,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "収入や仕事など地域の良い点を書いている。"
         ]
       ],
-      "explanation": "災害で電気が止まったときにも、地域の電気が役立つことがある。"
+      "explanation": "災害で電気が止まったときにも、地域の電気が役立つことがある。",
+      "set": "geo-19-m08"
     },
     {
       "level": "exam",
@@ -35683,7 +55797,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "人口の減少を防ぐことにふれている。"
         ]
       ],
-      "explanation": "移り住む人への住まいの支援や、子育ての支援も取り組みの例である。"
+      "explanation": "移り住む人への住まいの支援や、子育ての支援も取り組みの例である。",
+      "set": "geo-19-m15"
     },
     {
       "level": "exam",
@@ -35704,7 +55819,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "被害の範囲と避難場所・道を書いている。"
         ]
       ],
-      "explanation": "家族が別々の場所にいるときの集合場所を決めておくことも大切である。"
+      "explanation": "家族が別々の場所にいるときの集合場所を決めておくことも大切である。",
+      "set": "geo-19-m03"
     },
     {
       "level": "exam",
@@ -35775,7 +55891,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "税収や医療・介護などの課題を書いている。"
         ]
       ],
-      "explanation": "課題を予測することで、早めの対策を考えることができる。"
+      "explanation": "課題を予測することで、早めの対策を考えることができる。",
+      "set": "geo-19-m04"
     },
     {
       "level": "exam",
@@ -35814,7 +55931,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "住まいや仕事などの具体的な支援を書いている。"
         ]
       ],
-      "explanation": "インターネットを使って、都会の仕事を地方でする人も増えている。"
+      "explanation": "インターネットを使って、都会の仕事を地方でする人も増えている。",
+      "set": "geo-19-m19"
     },
     {
       "level": "exam",
@@ -35861,7 +55979,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "アンケートの結果を根拠にしている。"
         ]
       ],
-      "explanation": "提案するときは、費用や続けられるかどうかも考える。"
+      "explanation": "提案するときは、費用や続けられるかどうかも考える。",
+      "set": "geo-19-m17"
     },
     {
       "level": "exam",
@@ -35904,7 +56023,629 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "取り組みと目標の結びつきを説明している。"
         ]
       ],
-      "explanation": "地元でとれたものを地元で消費することを、地産地消という。"
+      "explanation": "地元でとれたものを地元で消費することを、地産地消という。",
+      "set": "geo-19-m20"
+    },
+    {
+      "level": "exam",
+      "text": "ある町の課題の表で、買い物の不便の原因として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある町の課題",
+        "columns": [
+          "課題",
+          "原因"
+        ],
+        "rows": [
+          [
+            "X",
+            "人口が減り、住む人のいない家が増えた"
+          ],
+          [
+            "買い物の不便",
+            "近くの店が閉店した"
+          ]
+        ]
+      },
+      "read": [
+        "表の「買い物の不便」の行を見る。",
+        "近くの店が閉店したと書かれている。"
+      ],
+      "choices": [
+        [
+          "近くの店が閉店した",
+          "車を運転できない人が買い物に困る。"
+        ],
+        [
+          "住む人のいない家が増えた",
+          "表のXの課題の原因。"
+        ],
+        [
+          "店が増えすぎた",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "道路が新しくなった",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "人口が減ると、店や交通などのくらしのサービスを保ちにくくなる。",
+      "added": true,
+      "set": "geo-19-m02"
+    },
+    {
+      "level": "exam",
+      "text": "地域の課題を解決するための考え方の図で、つり合いをとる3つの要素にふくまれないものはどれか。",
+      "figure": {
+        "type": "diagram",
+        "name": "sustainabilityBalance"
+      },
+      "read": [
+        "図は、環境・経済・社会のつり合いを表している。",
+        "どれか1つだけでなく、3つのつり合いをとる。"
+      ],
+      "choices": [
+        [
+          "軍事",
+          "図の3つの要素にはふくまれない。"
+        ],
+        [
+          "環境",
+          "図の要素の1つ。"
+        ],
+        [
+          "経済",
+          "図の要素の1つ。"
+        ],
+        [
+          "社会",
+          "図の要素の1つ。"
+        ]
+      ],
+      "explanation": "持続可能な地域をつくるには、環境・経済・社会のつり合いが大切である。",
+      "added": true,
+      "set": "geo-19-m05"
+    },
+    {
+      "level": "exam",
+      "text": "地域の課題の調べ方の表で、商店街を歩いて閉店した店を数える方法はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "地域の課題の調べ方",
+        "columns": [
+          "方法",
+          "例"
+        ],
+        "rows": [
+          [
+            "統計",
+            "市の人口や高齢者の割合を調べる"
+          ],
+          [
+            "X",
+            "市役所の人や地域の人に、課題について話を聞く"
+          ],
+          [
+            "野外観察",
+            "商店街を歩いて、閉店した店を数える"
+          ]
+        ]
+      },
+      "read": [
+        "表の「例」の列から、その内容を探す。",
+        "その行の方法は、野外観察である。"
+      ],
+      "choices": [
+        [
+          "野外観察",
+          "実際に地域を歩いて確かめる。"
+        ],
+        [
+          "統計",
+          "市の人口などの数を調べる方法。"
+        ],
+        [
+          "聞き取り調査",
+          "表のXで、人に話を聞く方法。"
+        ],
+        [
+          "文献調査",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "いくつかの方法を組み合わせると、課題をくわしくとらえられる。",
+      "added": true,
+      "set": "geo-19-m06"
+    },
+    {
+      "level": "exam",
+      "text": "地方に移り住む人の表で、地方の出身者が都会に出たあと、出身地にもどることを何というか。",
+      "figure": {
+        "type": "table",
+        "caption": "地方に移り住む人",
+        "columns": [
+          "よび名",
+          "内容"
+        ],
+        "rows": [
+          [
+            "Uターン",
+            "地方の出身者が都会に出たあと、出身地にもどる"
+          ],
+          [
+            "X",
+            "都会の出身者が、地方に移り住む"
+          ],
+          [
+            "Jターン",
+            "地方の出身者が、出身地の近くの都市に移り住む"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内容」の列から、その説明を探す。",
+        "その行はUターンである。"
+      ],
+      "choices": [
+        [
+          "Uターン",
+          "U字のように、もとの場所にもどる。"
+        ],
+        [
+          "Jターン",
+          "出身地の近くの都市に移り住むこと。"
+        ],
+        [
+          "Iターン",
+          "表のXで、都会の出身者が地方に移り住むこと。"
+        ],
+        [
+          "Oターン",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "地方の市町村は、移り住む人をよびこむ取り組みを進めている。",
+      "added": true,
+      "set": "geo-19-m07"
+    },
+    {
+      "level": "exam",
+      "text": "提案をまとめる流れで、「原因を調べる」の次に行うことはどれか。",
+      "figure": {
+        "type": "chain",
+        "caption": "提案をまとめる流れ",
+        "items": [
+          "課題を見つける",
+          "原因を調べる",
+          "解決策を考える",
+          "提案する"
+        ]
+      },
+      "read": [
+        "流れの「原因を調べる」の次を見る。",
+        "「解決策を考える」が続いている。"
+      ],
+      "choices": [
+        [
+          "解決策を考える",
+          "原因をもとに、課題を解決する方法を考える。"
+        ],
+        [
+          "課題を見つける",
+          "資料では、流れの最初。"
+        ],
+        [
+          "提案する",
+          "資料では、流れの最後。"
+        ],
+        [
+          "原因を調べる",
+          "資料では、今の段階。"
+        ]
+      ],
+      "explanation": "原因を調べてから解決策を考えると、効果のある提案になる。",
+      "added": true,
+      "set": "geo-19-m09"
+    },
+    {
+      "level": "exam",
+      "text": "農業の新しい技術の表で、センサーの使われ方として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "農業の新しい技術",
+        "columns": [
+          "技術",
+          "内容"
+        ],
+        "rows": [
+          [
+            "ドローン",
+            "空から農薬や肥料をまく"
+          ],
+          [
+            "センサー",
+            "田の水の量を自動で調べ、スマートフォンに知らせる"
+          ],
+          [
+            "全体のよび名",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「センサー」の行を見る。",
+        "田の水の量を自動で調べ、スマートフォンに知らせると書かれている。"
+      ],
+      "choices": [
+        [
+          "田の水の量を自動で調べて知らせる",
+          "見回りの手間が減る。"
+        ],
+        [
+          "空から農薬や肥料をまく",
+          "ドローンの使われ方。"
+        ],
+        [
+          "収穫した米を売る",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "田を耕す",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "新しい技術で、少ない人数でも農業を続けやすくなる。",
+      "added": true,
+      "set": "geo-19-m11"
+    },
+    {
+      "level": "exam",
+      "text": "ある市のバスの1日の利用者の表で、2000年の利用者として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある市のバスの1日の利用者（例の数値）",
+        "columns": [
+          "年",
+          "利用者（人）"
+        ],
+        "rows": [
+          [
+            "2000年",
+            "8000"
+          ],
+          [
+            "2020年",
+            "5200"
+          ]
+        ]
+      },
+      "read": [
+        "表の2000年の行を見る。",
+        "8000と書かれている。"
+      ],
+      "choices": [
+        [
+          "8000人",
+          "2020年の5200人より多い。"
+        ],
+        [
+          "5200人",
+          "2020年の利用者。"
+        ],
+        [
+          "2800人",
+          "資料では、2つの年の差。"
+        ],
+        [
+          "65人",
+          "利用者の割合（％）とまちがえている。"
+        ]
+      ],
+      "explanation": "バスの利用者が減ると、路線が減って、さらに不便になるおそれがある。",
+      "added": true,
+      "set": "geo-19-m12"
+    },
+    {
+      "level": "exam",
+      "text": "観光客が多い地域の課題と対策の表で、ごみが増える課題への対策として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "観光客が多い地域の課題と対策",
+        "columns": [
+          "課題",
+          "対策"
+        ],
+        "rows": [
+          [
+            "バスがこみ、住民が乗れない",
+            "X"
+          ],
+          [
+            "ごみが増える",
+            "ごみの持ち帰りをよびかける"
+          ]
+        ]
+      },
+      "read": [
+        "表の「ごみが増える」の行を見る。",
+        "ごみの持ち帰りをよびかけると書かれている。"
+      ],
+      "choices": [
+        [
+          "ごみの持ち帰りをよびかける",
+          "観光客にも協力してもらう。"
+        ],
+        [
+          "バスを増やす",
+          "表のXにあてはまる課題への対策。"
+        ],
+        [
+          "観光客を全員帰す",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "ごみ箱をなくす",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "観光客が増えすぎて住民のくらしに影響が出ることを、オーバーツーリズムという。",
+      "added": true,
+      "set": "geo-19-m13"
+    },
+    {
+      "level": "exam",
+      "text": "ある村の地域おこしの表で、観光の取り組みとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある村の地域おこし",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "特産品",
+            "村でとれたゆずを加工して、全国に売る"
+          ],
+          [
+            "観光",
+            "農業の体験ツアーを行う"
+          ],
+          [
+            "結果",
+            "村の外から働きに来る人や、移り住む人が増えた"
+          ]
+        ]
+      },
+      "read": [
+        "表の「観光」の行を見る。",
+        "農業の体験ツアーを行うと書かれている。"
+      ],
+      "choices": [
+        [
+          "農業の体験ツアーを行う",
+          "村の農業を観光に生かす。"
+        ],
+        [
+          "ゆずを加工して全国に売る",
+          "特産品の取り組み。"
+        ],
+        [
+          "移り住む人が増えた",
+          "取り組みの結果。"
+        ],
+        [
+          "大きな工場を建てる",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "地域にある資源を生かした取り組みが、人をよびこんでいる。",
+      "added": true,
+      "set": "geo-19-m14"
+    },
+    {
+      "level": "exam",
+      "text": "SDGsの目標の例の表で、目標11の内容として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "SDGsの目標の例",
+        "columns": [
+          "番号",
+          "目標"
+        ],
+        "rows": [
+          [
+            "7",
+            "エネルギーをみんなに そしてクリーンに"
+          ],
+          [
+            "11",
+            "住み続けられるまちづくりを"
+          ],
+          [
+            "15",
+            "陸の豊かさも守ろう"
+          ]
+        ]
+      },
+      "read": [
+        "表の「11」の行を見る。",
+        "住み続けられるまちづくりをと書かれている。"
+      ],
+      "choices": [
+        [
+          "住み続けられるまちづくりを",
+          "だれもが安全にくらせるまちをめざす。"
+        ],
+        [
+          "エネルギーをみんなに そしてクリーンに",
+          "資料では、目標7の内容。"
+        ],
+        [
+          "陸の豊かさも守ろう",
+          "目標15の内容。"
+        ],
+        [
+          "飢餓をゼロに",
+          "目標2の内容で、表にはない。"
+        ]
+      ],
+      "explanation": "SDGsの目標は、地域の取り組みとも結びついている。",
+      "added": true,
+      "set": "geo-19-m16"
+    },
+    {
+      "level": "exam",
+      "text": "農業で使われ始めた新しい技術の表で、人が乗らなくても田植えをする機械として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "農業で使われ始めた新しい技術",
+        "columns": [
+          "技術",
+          "内容"
+        ],
+        "rows": [
+          [
+            "ドローン",
+            "空から農薬や肥料をまく"
+          ],
+          [
+            "センサー",
+            "田の水の量を自動で調べ、スマートフォンに知らせる"
+          ],
+          [
+            "自動の田植え機",
+            "人が乗らなくても田植えをする"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内容」の列から、その説明を探す。",
+        "その行は、自動の田植え機である。"
+      ],
+      "choices": [
+        [
+          "自動の田植え機",
+          "人手を減らせる。"
+        ],
+        [
+          "ドローン",
+          "空から農薬や肥料をまく。"
+        ],
+        [
+          "センサー",
+          "田の水の量を調べる。"
+        ],
+        [
+          "トラクター",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "ロボットや情報通信技術を使う農業を、スマート農業という。",
+      "added": true,
+      "set": "geo-19-m18"
+    },
+    {
+      "level": "exam",
+      "text": "地方へ移り住む人のよび名の表で、Jターンの説明として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "地方へ移り住む人のよび名",
+        "columns": [
+          "よび名",
+          "内容"
+        ],
+        "rows": [
+          [
+            "Uターン",
+            "出身地にもどる"
+          ],
+          [
+            "Iターン",
+            "都会の出身者が地方に移り住む"
+          ],
+          [
+            "Jターン",
+            "出身地の近くの都市に移り住む"
+          ]
+        ]
+      },
+      "read": [
+        "表の「Jターン」の行を見る。",
+        "出身地の近くの都市に移り住むと書かれている。"
+      ],
+      "choices": [
+        [
+          "出身地の近くの都市に移り住む",
+          "J字のように、少しずれた場所にもどる。"
+        ],
+        [
+          "出身地にもどる",
+          "Uターンの説明。"
+        ],
+        [
+          "都会の出身者が地方に移り住む",
+          "Iターンの説明。"
+        ],
+        [
+          "外国へ移り住む",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "移り住む人を増やすことは、地域の人口の減少をおさえる取り組みの1つである。",
+      "added": true,
+      "set": "geo-19-m19"
+    },
+    {
+      "level": "exam",
+      "text": "SDGsの目標（一部）の表で、目標13の内容として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "SDGsの目標（一部）",
+        "columns": [
+          "番号",
+          "目標"
+        ],
+        "rows": [
+          [
+            "2",
+            "飢餓をゼロに"
+          ],
+          [
+            "12",
+            "つくる責任 つかう責任"
+          ],
+          [
+            "13",
+            "気候変動に具体的な対策を"
+          ]
+        ]
+      },
+      "read": [
+        "表の「13」の行を見る。",
+        "気候変動に具体的な対策をと書かれている。"
+      ],
+      "choices": [
+        [
+          "気候変動に具体的な対策を",
+          "地球温暖化を防ぐ取り組み。"
+        ],
+        [
+          "飢餓をゼロに",
+          "資料では、目標2の内容。"
+        ],
+        [
+          "つくる責任 つかう責任",
+          "目標12の内容。"
+        ],
+        [
+          "住み続けられるまちづくりを",
+          "目標11の内容で、表にはない。"
+        ]
+      ],
+      "explanation": "地元の食材を使うと、運ぶときに出る二酸化炭素を減らせる。",
+      "added": true,
+      "set": "geo-19-m20"
     }
   ],
 })

@@ -68,7 +68,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、大きく変わっている。"
         ]
       ],
-      "explanation": "日本は、世界でも高齢化が最も進んだ国の1つである。"
+      "explanation": "日本は、世界でも高齢化が最も進んだ国の1つである。",
+      "set": "civ-01-m01"
     },
     {
       "level": "exam",
@@ -124,7 +125,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "29÷7＝4.14…。",
         "小数第1位を四捨五入して、およそ4倍。"
       ],
-      "explanation": "50年ほどで、高齢者の割合はおよそ4倍になった。"
+      "explanation": "50年ほどで、高齢者の割合はおよそ4倍になった。",
+      "set": "civ-01-m01"
     },
     {
       "level": "exam",
@@ -199,7 +201,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、13％から20％に増えている。"
         ]
       ],
-      "explanation": "核家族や一人ぐらしの世帯が増え、家族の形が変わってきている。"
+      "explanation": "核家族や一人ぐらしの世帯が増え、家族の形が変わってきている。",
+      "set": "civ-01-m02"
     },
     {
       "level": "exam",
@@ -266,7 +269,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "工業が発達すること。"
         ]
       ],
-      "explanation": "情報化が進むと、情報を正しく読み取り活用する力（情報リテラシー）が大切になる。"
+      "explanation": "情報化が進むと、情報を正しく読み取り活用する力（情報リテラシー）が大切になる。",
+      "set": "civ-01-m03"
     },
     {
       "level": "exam",
@@ -317,7 +321,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、2015年のほうが多い。"
         ]
       ],
-      "explanation": "人や物、お金、情報が国境をこえて行き来することを、グローバル化という。"
+      "explanation": "人や物、お金、情報が国境をこえて行き来することを、グローバル化という。",
+      "set": "civ-01-m04"
     },
     {
       "level": "exam",
@@ -366,7 +371,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "生まれる子どもが減ること。"
         ]
       ],
-      "explanation": "国際分業が進むと、ほかの国のできごとが日本のくらしにも大きく影響する。"
+      "explanation": "国際分業が進むと、ほかの国のできごとが日本のくらしにも大きく影響する。",
+      "set": "civ-01-m05"
     },
     {
       "level": "exam",
@@ -397,7 +403,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "図では、形がちがう。"
         ]
       ],
-      "explanation": "現在の日本の人口ピラミッドは、つぼ型である。"
+      "explanation": "現在の日本の人口ピラミッドは、つぼ型である。",
+      "set": "civ-01-m06"
     },
     {
       "level": "exam",
@@ -446,7 +453,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "高齢者は増えている。"
         ]
       ],
-      "explanation": "少子高齢化への対策として、子育ての支援や高齢者が働きやすい環境づくりが進められている。"
+      "explanation": "少子高齢化への対策として、子育ての支援や高齢者が働きやすい環境づくりが進められている。",
+      "set": "civ-01-m07"
     },
     {
       "level": "exam",
@@ -491,7 +499,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、流出のおそれが課題である。"
         ]
       ],
-      "explanation": "インターネット上の情報をうのみにせず、発信元を確かめることが大切である。"
+      "explanation": "インターネット上の情報をうのみにせず、発信元を確かめることが大切である。",
+      "set": "civ-01-m08"
     },
     {
       "level": "exam",
@@ -544,7 +553,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、12月の行事。"
         ]
       ],
-      "explanation": "年中行事は、地域や家族の中で受けつがれてきた伝統文化である。"
+      "explanation": "年中行事は、地域や家族の中で受けつがれてきた伝統文化である。",
+      "set": "civ-01-m09"
     },
     {
       "level": "exam",
@@ -598,7 +608,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2018年で、最も新しい。"
         ]
       ],
-      "explanation": "高齢化、情報化、グローバル化が同時に進んでいる。"
+      "explanation": "高齢化、情報化、グローバル化が同時に進んでいる。",
+      "set": "civ-01-m10"
     },
     {
       "level": "exam",
@@ -629,7 +640,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2015年に採択された。"
         ]
       ],
-      "explanation": "持続可能な社会とは、将来の世代のことも考えて、今の世代の必要を満たす社会である。"
+      "explanation": "持続可能な社会とは、将来の世代のことも考えて、今の世代の必要を満たす社会である。",
+      "set": "civ-01-m11"
     },
     {
       "level": "exam",
@@ -660,7 +672,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "将来の世代のことも考える。"
         ]
       ],
-      "explanation": "持続可能な社会を実現するには、一人一人の行動も大切である。"
+      "explanation": "持続可能な社会を実現するには、一人一人の行動も大切である。",
+      "set": "civ-01-m12"
     },
     {
       "level": "exam",
@@ -709,7 +722,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、変わっている。"
         ]
       ],
-      "explanation": "たがいの文化を理解し、尊重し合う多文化共生の社会が求められている。"
+      "explanation": "たがいの文化を理解し、尊重し合う多文化共生の社会が求められている。",
+      "set": "civ-01-m13"
     },
     {
       "level": "exam",
@@ -740,7 +754,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "大量に作って使い捨てる社会。"
         ]
       ],
-      "explanation": "リデュース（減らす）・リユース（くり返し使う）・リサイクル（再生利用）を3Rという。"
+      "explanation": "リデュース（減らす）・リユース（くり返し使う）・リサイクル（再生利用）を3Rという。",
+      "set": "civ-01-m14"
     },
     {
       "level": "exam",
@@ -789,7 +804,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、自動運転に使われている。"
         ]
       ],
-      "explanation": "AIの活用が進むと、仕事の内容が変わるなどの課題も考える必要がある。"
+      "explanation": "AIの活用が進むと、仕事の内容が変わるなどの課題も考える必要がある。",
+      "set": "civ-01-m15"
     },
     {
       "level": "exam",
@@ -836,7 +852,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、1965年が最も高い。"
         ]
       ],
-      "explanation": "外国からの輸入が止まると、食料が足りなくなるおそれがある。"
+      "explanation": "外国からの輸入が止まると、食料が足りなくなるおそれがある。",
+      "set": "civ-01-m16"
     },
     {
       "level": "exam",
@@ -893,7 +910,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "地域のくらしの具体的な課題を書いている。"
         ]
       ],
-      "explanation": "地域の人々が見守り、助け合うしくみづくりが進められている。"
+      "explanation": "地域の人々が見守り、助け合うしくみづくりが進められている。",
+      "set": "civ-01-m01"
     },
     {
       "level": "exam",
@@ -962,7 +980,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "夫婦と子どもの世帯の減少などにふれている。"
         ]
       ],
-      "explanation": "一人でくらす高齢者が増え、見守りのしくみが求められている。"
+      "explanation": "一人でくらす高齢者が増え、見守りのしくみが求められている。",
+      "set": "civ-01-m02"
     },
     {
       "level": "exam",
@@ -1019,7 +1038,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "情報の見極めや個人情報の保護などを書いている。"
         ]
       ],
-      "explanation": "情報を正しく活用する力を、情報リテラシーという。"
+      "explanation": "情報を正しく活用する力を、情報リテラシーという。",
+      "set": "civ-01-m03"
     },
     {
       "level": "exam",
@@ -1040,6 +1060,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "工業",
             "部品を外国で作り、日本で組み立てる"
+          ],
+          [
+            "人",
+            "外国で働く日本人や、日本で働く外国人が増えている"
           ]
         ]
       },
@@ -1058,7 +1082,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "外国のできごとの影響を受けることを書いている。"
         ]
       ],
-      "explanation": "国どうしがたがいにたより合う関係を、相互依存という。"
+      "explanation": "国どうしがたがいにたより合う関係を、相互依存という。",
+      "set": "civ-01-m05"
     },
     {
       "level": "exam",
@@ -1099,7 +1124,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "地域の経済が活発になることなどを書いている。"
         ]
       ],
-      "explanation": "その一方で、観光地が混み合うなどの課題も起きている。"
+      "explanation": "その一方で、観光地が混み合うなどの課題も起きている。",
+      "set": "civ-01-m04"
     },
     {
       "level": "exam",
@@ -1116,6 +1142,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "2000年",
             "約170万人"
+          ],
+          [
+            "2010年",
+            "約210万人"
           ],
           [
             "2020年",
@@ -1138,7 +1168,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "ちがいを認め合うことにふれている。"
         ]
       ],
-      "explanation": "やさしい日本語は、外国人だけでなく、子どもや高齢者にも分かりやすい。"
+      "explanation": "やさしい日本語は、外国人だけでなく、子どもや高齢者にも分かりやすい。",
+      "set": "civ-01-m13"
     },
     {
       "level": "exam",
@@ -1159,7 +1190,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "3Rなどにつながる具体的な行動を書いている。"
         ]
       ],
-      "explanation": "ペットボトルを分別して出すことも、リサイクルにつながる。"
+      "explanation": "ペットボトルを分別して出すことも、リサイクルにつながる。",
+      "set": "civ-01-m14"
     },
     {
       "level": "exam",
@@ -1180,6 +1212,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "交通",
             "自動運転の技術に使われる"
+          ],
+          [
+            "くらし",
+            "話しかけると答える機械に使われる"
           ]
         ]
       },
@@ -1194,7 +1230,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "AIの活用にともなう具体的な課題を書いている。"
         ]
       ],
-      "explanation": "AIが判断をまちがえたときに、だれが責任を負うかも課題になる。"
+      "explanation": "AIが判断をまちがえたときに、だれが責任を負うかも課題になる。",
+      "set": "civ-01-m15"
     },
     {
       "level": "exam",
@@ -1231,7 +1268,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "輸入にたよることの危うさを書いている。"
         ]
       ],
-      "explanation": "国内の農業を守ることや、地産地消も大切である。"
+      "explanation": "国内の農業を守ることや、地産地消も大切である。",
+      "set": "civ-01-m16"
     },
     {
       "level": "exam",
@@ -1256,7 +1294,282 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "環境・経済・社会のつり合いにふれている。"
         ]
       ],
-      "explanation": "持続可能な社会は、SDGsがめざす社会でもある。"
+      "explanation": "持続可能な社会は、SDGsがめざす社会でもある。",
+      "set": "civ-01-m12"
+    },
+    {
+      "level": "exam",
+      "text": "人口ピラミッドの3つの型のうち、子どもが多く、高齢者が少ない型はどれか。",
+      "figure": {
+        "type": "diagram",
+        "name": "pyramidTypes"
+      },
+      "read": [
+        "図の富士山型は、下の子どもの部分が広く、上の高齢者の部分がせまい。",
+        "生まれる子どもが多く、平均寿命が短い国に多い形である。"
+      ],
+      "choices": [
+        [
+          "富士山型",
+          "発展途上国に多く、日本では1950年ごろの形。"
+        ],
+        [
+          "つりがね型",
+          "子どもと大人の数があまり変わらない形。"
+        ],
+        [
+          "つぼ型",
+          "子どもが少なく高齢者が多い形。"
+        ],
+        [
+          "どの型にもあてはまらない",
+          "図では、富士山型がこの形である。"
+        ]
+      ],
+      "explanation": "日本の人口ピラミッドは、富士山型からつりがね型、つぼ型へと変わってきた。",
+      "added": true,
+      "set": "civ-01-m06"
+    },
+    {
+      "level": "exam",
+      "text": "少子高齢化による課題の表で、過疎の地域で起きている課題として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "少子高齢化による課題",
+        "columns": [
+          "分野",
+          "課題"
+        ],
+        "rows": [
+          [
+            "社会保障",
+            "X"
+          ],
+          [
+            "労働",
+            "働く人が足りなくなる"
+          ],
+          [
+            "地域",
+            "過疎の地域で、学校や店がなくなる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「地域」の行を見る。",
+        "過疎の地域では、学校や店がなくなることが課題とされている。"
+      ],
+      "choices": [
+        [
+          "学校や店がなくなる",
+          "人口が減り、利用する人が少なくなるためである。"
+        ],
+        [
+          "働く人が多すぎる",
+          "表では、働く人が足りなくなる。"
+        ],
+        [
+          "子どもが増えすぎる",
+          "少子化で子どもは減っている。"
+        ],
+        [
+          "年金を受け取る人が減る",
+          "高齢者は増えている。"
+        ]
+      ],
+      "explanation": "過疎の地域では、交通や医療の確保も大きな課題になっている。",
+      "added": true,
+      "set": "civ-01-m07"
+    },
+    {
+      "level": "exam",
+      "text": "情報化によるくらしの変化の表で、良い面として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "情報化によるくらしの変化",
+        "columns": [
+          "良い面",
+          "課題"
+        ],
+        "rows": [
+          [
+            "買い物や手続きがインターネットでできる",
+            "個人情報が流出するおそれがある"
+          ],
+          [
+            "世界中の情報がすぐに分かる",
+            "まちがった情報も広まりやすい"
+          ]
+        ]
+      },
+      "read": [
+        "表の左の列が良い面、右の列が課題である。",
+        "良い面には、手続きができることや情報がすぐに分かることがある。"
+      ],
+      "choices": [
+        [
+          "世界中の情報がすぐに分かる",
+          "表の良い面の2行目にある。"
+        ],
+        [
+          "個人情報が流出するおそれがある",
+          "表では、課題の列にある。"
+        ],
+        [
+          "まちがった情報も広まりやすい",
+          "表では、課題の列にある。"
+        ],
+        [
+          "情報を手に入れにくくなる",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "情報化には良い面と課題の両面があり、使い方が大切である。",
+      "added": true,
+      "set": "civ-01-m08"
+    },
+    {
+      "level": "exam",
+      "text": "日本の主な年中行事の表で、3月に行われる行事はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本の主な年中行事",
+        "columns": [
+          "月",
+          "行事"
+        ],
+        "rows": [
+          [
+            "1月",
+            "初もうで"
+          ],
+          [
+            "3月",
+            "ひな祭り"
+          ],
+          [
+            "7月または8月",
+            "X（祖先の霊をむかえる）"
+          ],
+          [
+            "11月",
+            "七五三"
+          ]
+        ]
+      },
+      "read": [
+        "表の「月」の列から3月を探す。",
+        "3月の行は、ひな祭りである。"
+      ],
+      "choices": [
+        [
+          "ひな祭り",
+          "女の子の健やかな成長を願う行事。"
+        ],
+        [
+          "初もうで",
+          "表では、1月の行事。"
+        ],
+        [
+          "七五三",
+          "表では、11月の行事。"
+        ],
+        [
+          "お盆",
+          "表では、7月または8月の行事。"
+        ]
+      ],
+      "explanation": "年中行事には、家族の健康や成長を願うものが多い。",
+      "added": true,
+      "set": "civ-01-m09"
+    },
+    {
+      "level": "exam",
+      "text": "現代社会の変化の表で、日本の人口が減り始めたのはいつごろか。",
+      "figure": {
+        "type": "table",
+        "caption": "現代社会の変化（年）",
+        "columns": [
+          "できごと",
+          "年"
+        ],
+        "rows": [
+          [
+            "日本の65歳以上の割合が7％をこえる",
+            "1970年"
+          ],
+          [
+            "インターネットを使う人が半数をこえる",
+            "2002年"
+          ],
+          [
+            "日本の人口が減り始める",
+            "2008年ごろ"
+          ],
+          [
+            "日本を訪れた外国人が3000万人をこえる",
+            "2018年"
+          ]
+        ]
+      },
+      "read": [
+        "表の「日本の人口が減り始める」の行の年を見る。",
+        "2008年ごろと書かれている。"
+      ],
+      "choices": [
+        [
+          "2008年ごろ",
+          "少子高齢化が進み、人口が減り始めた。"
+        ],
+        [
+          "1970年",
+          "65歳以上の割合が7％をこえた年。"
+        ],
+        [
+          "2002年",
+          "インターネットを使う人が半数をこえた年。"
+        ],
+        [
+          "2018年",
+          "日本を訪れた外国人が3000万人をこえた年。"
+        ]
+      ],
+      "explanation": "人口が減ると、働く人や地域の担い手が足りなくなる。",
+      "added": true,
+      "set": "civ-01-m10"
+    },
+    {
+      "level": "exam",
+      "text": "SDGsの17の目標の図に、ふくまれていない分野はどれか。",
+      "figure": {
+        "type": "diagram",
+        "name": "sdgsGrid"
+      },
+      "read": [
+        "図の17の目標には、貧困・飢餓・教育・ジェンダー・気候変動・平和などがある。",
+        "軍事力を強めることは目標にふくまれていない。"
+      ],
+      "choices": [
+        [
+          "軍事力を強めること",
+          "SDGsは、だれ一人取り残さない社会をめざす目標で、軍事力の強化はふくまれない。"
+        ],
+        [
+          "貧困をなくすこと",
+          "資料では、目標1にある。"
+        ],
+        [
+          "質の高い教育をみんなに",
+          "資料では、目標4にある。"
+        ],
+        [
+          "気候変動に具体的な対策を",
+          "目標13にある。"
+        ]
+      ],
+      "explanation": "SDGsの目標は、たがいに結びついており、まとめて取り組むことが大切である。",
+      "added": true,
+      "set": "civ-01-m11"
     }
   ],
   'civ-02': [
@@ -1307,7 +1620,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、宗教や芸術もある。"
         ]
       ],
-      "explanation": "科学の発達は、生命倫理などの新しい課題も生んでいる。"
+      "explanation": "科学の発達は、生命倫理などの新しい課題も生んでいる。",
+      "set": "civ-02-m01"
     },
     {
       "level": "exam",
@@ -1356,7 +1670,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "季節ごとに行う行事。"
         ]
       ],
-      "explanation": "科学の成果は、医療やくらしの道具などに生かされている。"
+      "explanation": "科学の成果は、医療やくらしの道具などに生かされている。",
+      "set": "civ-02-m01"
     },
     {
       "level": "exam",
@@ -1414,7 +1729,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "およそ15％である。"
         ]
       ],
-      "explanation": "キリスト教・イスラム教・仏教を、三大宗教という。"
+      "explanation": "キリスト教・イスラム教・仏教を、三大宗教という。",
+      "set": "civ-02-m02"
     },
     {
       "level": "exam",
@@ -1459,7 +1775,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表の2行目にある。"
         ]
       ],
-      "explanation": "ちがう宗教のきまりを知り、尊重することが大切である。"
+      "explanation": "ちがう宗教のきまりを知り、尊重することが大切である。",
+      "set": "civ-02-m03"
     },
     {
       "level": "exam",
@@ -1504,7 +1821,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、配慮している。"
         ]
       ],
-      "explanation": "ハラールとは、イスラム教のきまりで許されたものという意味である。"
+      "explanation": "ハラールとは、イスラム教のきまりで許されたものという意味である。",
+      "set": "civ-02-m04"
     },
     {
       "level": "exam",
@@ -1535,7 +1853,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "日本の伝統の行事も多い。"
         ]
       ],
-      "explanation": "年中行事には、豊作をいのる行事や、家族の健康を願う行事がある。"
+      "explanation": "年中行事には、豊作をいのる行事や、家族の健康を願う行事がある。",
+      "set": "civ-02-m05"
     },
     {
       "level": "exam",
@@ -1580,7 +1899,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "伝統文化ではない。"
         ]
       ],
-      "explanation": "伝統文化の中には、ユネスコの無形文化遺産に登録されたものもある。"
+      "explanation": "伝統文化の中には、ユネスコの無形文化遺産に登録されたものもある。",
+      "set": "civ-02-m06"
     },
     {
       "level": "exam",
@@ -1627,7 +1947,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、大きく変わっている。"
         ]
       ],
-      "explanation": "後継者の不足が、伝統的工芸品の大きな課題である。"
+      "explanation": "後継者の不足が、伝統的工芸品の大きな課題である。",
+      "set": "civ-02-m07"
     },
     {
       "level": "exam",
@@ -1663,7 +1984,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "5400÷900＝6。",
         "2020年は1985年の6分の1である。"
       ],
-      "explanation": "生活のようすが変わり、伝統的工芸品を使う人が減っている。"
+      "explanation": "生活のようすが変わり、伝統的工芸品を使う人が減っている。",
+      "set": "civ-02-m07"
     },
     {
       "level": "exam",
@@ -1716,7 +2038,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、さけである。"
         ]
       ],
-      "explanation": "地域の文化の多様性を知ることで、日本の文化への理解が深まる。"
+      "explanation": "地域の文化の多様性を知ることで、日本の文化への理解が深まる。",
+      "set": "civ-02-m08"
     },
     {
       "level": "exam",
@@ -1751,7 +2074,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、町を出て行っている。"
         ]
       ],
-      "explanation": "地域の学校や外から来た人が祭りに参加し、伝統を守る例もある。"
+      "explanation": "地域の学校や外から来た人が祭りに参加し、伝統を守る例もある。",
+      "set": "civ-02-m09"
     },
     {
       "level": "exam",
@@ -1805,7 +2129,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2013年で、最も新しい。"
         ]
       ],
-      "explanation": "文化は、長い時間をかけて受けつがれ、変化してきた。"
+      "explanation": "文化は、長い時間をかけて受けつがれ、変化してきた。",
+      "set": "civ-02-m10"
     },
     {
       "level": "exam",
@@ -1850,7 +2175,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "遺伝子の研究の課題ではない。"
         ]
       ],
-      "explanation": "科学技術は、使い方によって人を幸せにも不幸にもする。"
+      "explanation": "科学技術は、使い方によって人を幸せにも不幸にもする。",
+      "set": "civ-02-m11"
     },
     {
       "level": "exam",
@@ -1886,7 +2212,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "流れとは関係がない。"
         ]
       ],
-      "explanation": "アニメや和食など、日本の文化も外国に広まっている。"
+      "explanation": "アニメや和食など、日本の文化も外国に広まっている。",
+      "set": "civ-02-m12"
     },
     {
       "level": "exam",
@@ -1935,7 +2262,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、能楽などが登録されている。"
         ]
       ],
-      "explanation": "無形文化遺産は、形のない文化を守るための制度である。"
+      "explanation": "無形文化遺産は、形のない文化を守るための制度である。",
+      "set": "civ-02-m13"
     },
     {
       "level": "exam",
@@ -1984,7 +2312,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、初もうでとつながる。"
         ]
       ],
-      "explanation": "日本では、いくつもの宗教に関わる行事が、くらしの中にとけこんでいる。"
+      "explanation": "日本では、いくつもの宗教に関わる行事が、くらしの中にとけこんでいる。",
+      "set": "civ-02-m14"
     },
     {
       "level": "exam",
@@ -2019,7 +2348,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、知ることが大切である。"
         ]
       ],
-      "explanation": "異文化理解は、グローバル化が進む社会でいっそう大切になっている。"
+      "explanation": "異文化理解は、グローバル化が進む社会でいっそう大切になっている。",
+      "set": "civ-02-m15"
     },
     {
       "level": "exam",
@@ -2062,7 +2392,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "環境や生命倫理などの課題を書いている。"
         ]
       ],
-      "explanation": "科学技術の使い方を、社会全体で考えることが大切である。"
+      "explanation": "科学技術の使い方を、社会全体で考えることが大切である。",
+      "set": "civ-02-m01"
     },
     {
       "level": "exam",
@@ -2103,7 +2434,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "使う人や受けつぐ人を増やすことにふれている。"
         ]
       ],
-      "explanation": "外国に向けて伝統的工芸品を売り出す取り組みもある。"
+      "explanation": "外国に向けて伝統的工芸品を売り出す取り組みもある。",
+      "set": "civ-02-m07"
     },
     {
       "level": "exam",
@@ -2138,7 +2470,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "きまりに合わせた具体的な配慮を書いている。"
         ]
       ],
-      "explanation": "相手の文化を尊重することが、交流を深めることにつながる。"
+      "explanation": "相手の文化を尊重することが、交流を深めることにつながる。",
+      "set": "civ-02-m16"
     },
     {
       "level": "exam",
@@ -2164,7 +2497,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "担い手を増やす具体的な取り組みを書いている。"
         ]
       ],
-      "explanation": "祭りの由来を記録して伝えることも、受けつぐための取り組みになる。"
+      "explanation": "祭りの由来を記録して伝えることも、受けつぐための取り組みになる。",
+      "set": "civ-02-m09"
     },
     {
       "level": "exam",
@@ -2189,7 +2523,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "豊作をいのることなどにふれている。"
         ]
       ],
-      "explanation": "秋祭りは、収穫に感謝する行事であることが多い。"
+      "explanation": "秋祭りは、収穫に感謝する行事であることが多い。",
+      "set": "civ-02-m05"
     },
     {
       "level": "exam",
@@ -2213,6 +2548,11 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "正月のさかな",
             "さけ",
             "ぶり"
+          ],
+          [
+            "電気の周波数",
+            "50ヘルツ",
+            "60ヘルツ"
           ]
         ]
       },
@@ -2227,7 +2567,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "尊重し合うことや、自分の文化を見直すことを書いている。"
         ]
       ],
-      "explanation": "地域ごとの文化の多様性は、日本の社会を豊かにしている。"
+      "explanation": "地域ごとの文化の多様性は、日本の社会を豊かにしている。",
+      "set": "civ-02-m08"
     },
     {
       "level": "exam",
@@ -2257,7 +2598,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "日本に合わせて変えられたようすを書いている。"
         ]
       ],
-      "explanation": "ラーメンやあんパンも、外国の文化を日本に合わせて変えた例である。"
+      "explanation": "ラーメンやあんパンも、外国の文化を日本に合わせて変えた例である。",
+      "set": "civ-02-m12"
     },
     {
       "level": "exam",
@@ -2292,7 +2634,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "命や権利、環境への配慮などを書いている。"
         ]
       ],
-      "explanation": "科学技術の使い方は、専門家だけでなく社会全体で考える必要がある。"
+      "explanation": "科学技術の使い方は、専門家だけでなく社会全体で考える必要がある。",
+      "set": "civ-02-m17"
     },
     {
       "level": "exam",
@@ -2340,7 +2683,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "心のよりどころや、くらしのきまりなどを書いている。"
         ]
       ],
-      "explanation": "宗教のちがいを理解することは、世界の人々を理解することにつながる。"
+      "explanation": "宗教のちがいを理解することは、世界の人々を理解することにつながる。",
+      "set": "civ-02-m02"
     },
     {
       "level": "exam",
@@ -2356,11 +2700,15 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "rows": [
           [
             "芸能",
-            "能楽、歌舞伎"
+            "能楽、歌舞伎、人形浄瑠璃"
           ],
           [
             "食",
             "和食"
+          ],
+          [
+            "技術",
+            "和紙、伝統的な木造建築の技術"
           ]
         ]
       },
@@ -2375,7 +2723,484 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "価値が知られることや、受けつぐ意識が高まることを書いている。"
         ]
       ],
-      "explanation": "和食は、自然を大切にする日本人の食の習わしとして登録された。"
+      "explanation": "和食は、自然を大切にする日本人の食の習わしとして登録された。",
+      "set": "civ-02-m13"
+    },
+    {
+      "level": "exam",
+      "text": "宗教ごとのくらしのきまりの表で、ヒンドゥー教のきまりとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "宗教ごとのくらしのきまりの例",
+        "columns": [
+          "宗教",
+          "きまりの例"
+        ],
+        "rows": [
+          [
+            "X",
+            "豚肉を食べない。1日に5回、聖地メッカの方向に祈る"
+          ],
+          [
+            "ヒンドゥー教",
+            "牛を神聖なものとし、牛肉を食べない"
+          ]
+        ]
+      },
+      "read": [
+        "表の2行目がヒンドゥー教である。",
+        "牛を神聖なものとし、牛肉を食べないと書かれている。"
+      ],
+      "choices": [
+        [
+          "牛肉を食べない",
+          "ヒンドゥー教では、牛は神聖な動物とされる。"
+        ],
+        [
+          "豚肉を食べない",
+          "表では、Xの宗教（イスラム教）のきまり。"
+        ],
+        [
+          "1日に5回祈る",
+          "表では、Xの宗教のきまり。"
+        ],
+        [
+          "日曜日に教会へ行く",
+          "キリスト教の習慣で、表にはない。"
+        ]
+      ],
+      "explanation": "ヒンドゥー教は、インドで多くの人が信仰している。",
+      "added": true,
+      "set": "civ-02-m03"
+    },
+    {
+      "level": "exam",
+      "text": "イスラム教を信じる人への配慮の表で、空港での取り組みとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "イスラム教を信じる人への配慮",
+        "columns": [
+          "場所",
+          "取り組み"
+        ],
+        "rows": [
+          [
+            "空港",
+            "祈りのための部屋を用意する"
+          ],
+          [
+            "レストラン",
+            "きまりに合った料理（ハラール）を用意する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「空港」の行を見る。",
+        "祈りのための部屋を用意すると書かれている。"
+      ],
+      "choices": [
+        [
+          "祈りのための部屋を用意する",
+          "1日に5回祈る人のための配慮である。"
+        ],
+        [
+          "ハラールの料理を用意する",
+          "表では、レストランの取り組み。"
+        ],
+        [
+          "案内を日本語だけにする",
+          "表には書かれていない。"
+        ],
+        [
+          "豚肉の料理を増やす",
+          "配慮とは逆の内容。"
+        ]
+      ],
+      "explanation": "空港や駅に祈りの部屋を設ける例が、日本でも増えている。",
+      "added": true,
+      "set": "civ-02-m04"
+    },
+    {
+      "level": "exam",
+      "text": "日本の伝統文化の表で、生活文化として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本の伝統文化の例",
+        "columns": [
+          "分野",
+          "例"
+        ],
+        "rows": [
+          [
+            "芸能",
+            "能・狂言、歌舞伎、X"
+          ],
+          [
+            "生活文化",
+            "茶道、華道、和食"
+          ]
+        ]
+      },
+      "read": [
+        "表の「生活文化」の行を見る。",
+        "茶道、華道、和食が書かれている。"
+      ],
+      "choices": [
+        [
+          "茶道",
+          "室町時代に始まり、千利休が大成した。"
+        ],
+        [
+          "歌舞伎",
+          "表では、芸能にあたる。"
+        ],
+        [
+          "能・狂言",
+          "表では、芸能にあたる。"
+        ],
+        [
+          "人形浄瑠璃",
+          "表では、芸能のXにあたる。"
+        ]
+      ],
+      "explanation": "生活文化は、日々のくらしの中で受けつがれてきた文化である。",
+      "added": true,
+      "set": "civ-02-m06"
+    },
+    {
+      "level": "exam",
+      "text": "日本の文化のできごとの表で、室町時代のできごととして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本の文化のできごと",
+        "columns": [
+          "できごと",
+          "時代"
+        ],
+        "rows": [
+          [
+            "仏教が日本に伝わる",
+            "6世紀"
+          ],
+          [
+            "能が大成される",
+            "室町時代"
+          ],
+          [
+            "歌舞伎が人気を集める",
+            "江戸時代"
+          ],
+          [
+            "和食が無形文化遺産に登録される",
+            "2013年"
+          ]
+        ]
+      },
+      "read": [
+        "表の「時代」の列から室町時代を探す。",
+        "能が大成されたと書かれている。"
+      ],
+      "choices": [
+        [
+          "能が大成される",
+          "観阿弥・世阿弥の親子が大成した。"
+        ],
+        [
+          "仏教が日本に伝わる",
+          "表では、6世紀のできごと。"
+        ],
+        [
+          "歌舞伎が人気を集める",
+          "表では、江戸時代のできごと。"
+        ],
+        [
+          "和食が無形文化遺産に登録される",
+          "表では、2013年のできごと。"
+        ]
+      ],
+      "explanation": "室町時代には、能や茶の湯など、今に伝わる文化が生まれた。",
+      "added": true,
+      "set": "civ-02-m10"
+    },
+    {
+      "level": "exam",
+      "text": "科学技術の発達と課題の表で、インターネットの課題として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "科学技術の発達と課題",
+        "columns": [
+          "技術",
+          "課題"
+        ],
+        "rows": [
+          [
+            "遺伝子の研究",
+            "X"
+          ],
+          [
+            "インターネット",
+            "個人情報の流出"
+          ]
+        ]
+      },
+      "read": [
+        "表の「インターネット」の行を見る。",
+        "個人情報の流出と書かれている。"
+      ],
+      "choices": [
+        [
+          "個人情報の流出",
+          "名前や住所などが、知らないうちに広まるおそれがある。"
+        ],
+        [
+          "生命倫理の問題",
+          "表では、遺伝子の研究の課題（X）にあたる。"
+        ],
+        [
+          "食料の不足",
+          "表には書かれていない。"
+        ],
+        [
+          "大気の汚れ",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "便利な技術にも課題があり、使い方を考えることが大切である。",
+      "added": true,
+      "set": "civ-02-m11"
+    },
+    {
+      "level": "exam",
+      "text": "無形文化遺産に登録された日本の文化の表で、「技術」の例として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "無形文化遺産に登録された日本の文化の例",
+        "columns": [
+          "分野",
+          "例"
+        ],
+        "rows": [
+          [
+            "芸能",
+            "能楽、歌舞伎、人形浄瑠璃"
+          ],
+          [
+            "食",
+            "和食"
+          ],
+          [
+            "技術",
+            "和紙、伝統的な木造建築の技術"
+          ]
+        ]
+      },
+      "read": [
+        "表の「技術」の行を見る。",
+        "和紙と、伝統的な木造建築の技術が書かれている。"
+      ],
+      "choices": [
+        [
+          "和紙",
+          "日本の伝統的な紙をすく技術が登録された。"
+        ],
+        [
+          "能楽",
+          "表では、芸能の例。"
+        ],
+        [
+          "和食",
+          "表では、食の例。"
+        ],
+        [
+          "歌舞伎",
+          "表では、芸能の例。"
+        ]
+      ],
+      "explanation": "無形文化遺産は、ものではなく、人から人へ伝えられる技や習わしを守る制度である。",
+      "added": true,
+      "set": "civ-02-m13"
+    },
+    {
+      "level": "exam",
+      "text": "日本の宗教に関わる行事の表で、神道とつながりのある行事はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本の宗教に関わる行事の例",
+        "columns": [
+          "行事",
+          "つながりのある宗教"
+        ],
+        "rows": [
+          [
+            "初もうで（神社）",
+            "神道"
+          ],
+          [
+            "お盆・彼岸",
+            "X"
+          ],
+          [
+            "クリスマス",
+            "キリスト教"
+          ]
+        ]
+      },
+      "read": [
+        "表の「つながりのある宗教」の列から神道を探す。",
+        "神社への初もうでが神道とつながっている。"
+      ],
+      "choices": [
+        [
+          "初もうで",
+          "年の初めに神社や寺にお参りする行事。"
+        ],
+        [
+          "お盆",
+          "表では、Xの宗教（仏教）とつながる。"
+        ],
+        [
+          "彼岸",
+          "表では、Xの宗教（仏教）とつながる。"
+        ],
+        [
+          "クリスマス",
+          "表では、キリスト教とつながる。"
+        ]
+      ],
+      "explanation": "日本では、神道・仏教・キリスト教に関わる行事が、くらしの中に混じり合っている。",
+      "added": true,
+      "set": "civ-02-m14"
+    },
+    {
+      "level": "exam",
+      "text": "ちがう文化をもつ人と接するときの考え方の資料で、最初にあげられていることはどれか。",
+      "figure": {
+        "type": "document",
+        "title": "ちがう文化をもつ人と接するときの考え方",
+        "lines": [
+          "自分の文化だけが正しいと考えない。",
+          "相手の文化を知り、そのちがいを認め合う。"
+        ]
+      },
+      "read": [
+        "資料の1行目を読む。",
+        "自分の文化だけが正しいと考えない、と書かれている。"
+      ],
+      "choices": [
+        [
+          "自分の文化だけが正しいと考えない",
+          "自分の文化を中心に考える見方を改める。"
+        ],
+        [
+          "相手の文化に合わせて、自分の文化を捨てる",
+          "資料には書かれていない。"
+        ],
+        [
+          "ちがいを気にせず、相手と関わらない",
+          "資料の考え方とちがう。"
+        ],
+        [
+          "自分の文化を相手に教える",
+          "資料には書かれていない。"
+        ]
+      ],
+      "explanation": "自分の文化を基準に、ほかの文化を低く見る考え方を、自文化中心主義という。",
+      "added": true,
+      "set": "civ-02-m15"
+    },
+    {
+      "level": "exam",
+      "text": "宗教ごとのくらしのきまりの表から、外国からの旅行者をむかえる店で役立つことはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "宗教ごとのくらしのきまり",
+        "columns": [
+          "宗教",
+          "きまりの例"
+        ],
+        "rows": [
+          [
+            "イスラム教",
+            "豚肉を食べない。1日に5回祈る"
+          ],
+          [
+            "ヒンドゥー教",
+            "牛肉を食べない"
+          ]
+        ]
+      },
+      "read": [
+        "表から、宗教によって食べられないものがあることが分かる。",
+        "料理の材料を知らせると、旅行者が安心して選べる。"
+      ],
+      "choices": [
+        [
+          "料理に使っている肉の種類を、絵や外国語で示す",
+          "豚肉や牛肉を食べない人が、料理を選びやすくなる。"
+        ],
+        [
+          "すべての料理に豚肉を使う",
+          "イスラム教の人が食べられない。"
+        ],
+        [
+          "料理の材料を知らせない",
+          "旅行者が選べない。"
+        ],
+        [
+          "日本語だけでメニューを書く",
+          "外国からの旅行者に伝わりにくい。"
+        ]
+      ],
+      "explanation": "くらしのきまりのちがいを知ることが、もてなしの第一歩になる。",
+      "added": true,
+      "set": "civ-02-m16"
+    },
+    {
+      "level": "exam",
+      "text": "科学技術の課題の表で示された課題のうち、遺伝子の研究にともなう課題はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "科学技術の課題",
+        "columns": [
+          "技術",
+          "課題"
+        ],
+        "rows": [
+          [
+            "遺伝子の研究",
+            "生命倫理の問題"
+          ],
+          [
+            "インターネット",
+            "個人情報の流出"
+          ]
+        ]
+      },
+      "read": [
+        "表の「遺伝子の研究」の行を見る。",
+        "生命倫理の問題と書かれている。"
+      ],
+      "choices": [
+        [
+          "生命倫理の問題",
+          "生命をどこまで人がつくりかえてよいかという問題。"
+        ],
+        [
+          "個人情報の流出",
+          "表では、インターネットの課題。"
+        ],
+        [
+          "交通事故の増加",
+          "表には書かれていない。"
+        ],
+        [
+          "電気の不足",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "科学技術の使い方は、専門家だけでなく、社会全体で話し合うことが大切である。",
+      "added": true,
+      "set": "civ-02-m17"
     }
   ],
   'civ-03': [
@@ -2414,7 +3239,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "流れでは、話し合う。"
         ]
       ],
-      "explanation": "人間は、社会の中で生きる「社会的存在」であり、対立は起こりうる。"
+      "explanation": "人間は、社会の中で生きる「社会的存在」であり、対立は起こりうる。",
+      "set": "civ-03-m01"
     },
     {
       "level": "exam",
@@ -2462,7 +3288,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、多数決の良い点である。"
         ]
       ],
-      "explanation": "多数決で決めるときは、少数意見の尊重が大切である。"
+      "explanation": "多数決で決めるときは、少数意見の尊重が大切である。",
+      "set": "civ-03-m02"
     },
     {
       "level": "exam",
@@ -2510,7 +3337,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、全会一致の課題である。"
         ]
       ],
-      "explanation": "国際連合の安全保障理事会の常任理事国は、1か国でも反対すると決まらない。"
+      "explanation": "国際連合の安全保障理事会の常任理事国は、1か国でも反対すると決まらない。",
+      "set": "civ-03-m02"
     },
     {
       "level": "exam",
@@ -2559,7 +3387,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、内容がちがう。"
         ]
       ],
-      "explanation": "公正には、手続きの公正さと、機会や結果の公正さがある。"
+      "explanation": "公正には、手続きの公正さと、機会や結果の公正さがある。",
+      "set": "civ-03-m03"
     },
     {
       "level": "exam",
@@ -2604,7 +3433,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "効率の説明ではない。"
         ]
       ],
-      "explanation": "合意をするときは、効率と公正の両方を考える。"
+      "explanation": "合意をするときは、効率と公正の両方を考える。",
+      "set": "civ-03-m04"
     },
     {
       "level": "exam",
@@ -2635,7 +3465,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "図の使い方ではない。"
         ]
       ],
-      "explanation": "観点を決めて比べると、話し合いが進めやすくなる。"
+      "explanation": "観点を決めて比べると、話し合いが進めやすくなる。",
+      "set": "civ-03-m05"
     },
     {
       "level": "exam",
@@ -2670,7 +3501,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "考え方ではなく、意見がちがうようす。"
         ]
       ],
-      "explanation": "一部の人だけが不利にならないように考えることが、公正である。"
+      "explanation": "一部の人だけが不利にならないように考えることが、公正である。",
+      "set": "civ-03-m06"
     },
     {
       "level": "exam",
@@ -2719,7 +3551,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、校則がある。"
         ]
       ],
-      "explanation": "きまりは、対立を防いだり、解決したりするために必要である。"
+      "explanation": "きまりは、対立を防いだり、解決したりするために必要である。",
+      "set": "civ-03-m07"
     },
     {
       "level": "exam",
@@ -2768,7 +3601,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、決め方の1つ。"
         ]
       ],
-      "explanation": "きまりは、状況が変わったら見直すことも大切である。"
+      "explanation": "きまりは、状況が変わったら見直すことも大切である。",
+      "set": "civ-03-m08"
     },
     {
       "level": "exam",
@@ -2806,7 +3640,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "合意したことをきまりにする。"
         ]
       ],
-      "explanation": "きまりをつくったあとも、守られているかを確かめ、必要なら見直す。"
+      "explanation": "きまりをつくったあとも、守られているかを確かめ、必要なら見直す。",
+      "set": "civ-03-m01"
     },
     {
       "level": "exam",
@@ -2842,7 +3677,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "18÷30＝0.6。",
         "0.6は60％である。"
       ],
-      "explanation": "過半数（半分より多い）の賛成があれば、多数決で決まる。"
+      "explanation": "過半数（半分より多い）の賛成があれば、多数決で決まる。",
+      "set": "civ-03-m09"
     },
     {
       "level": "exam",
@@ -2889,7 +3725,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、3人である。"
         ]
       ],
-      "explanation": "多数決で決めたあとも、少数の意見を生かす方法を考えることが大切である。"
+      "explanation": "多数決で決めたあとも、少数の意見を生かす方法を考えることが大切である。",
+      "set": "civ-03-m09"
     },
     {
       "level": "exam",
@@ -2934,7 +3771,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "約束を結ぶこと。"
         ]
       ],
-      "explanation": "対立は、話し合いによって合意をめざすことで解決できる。"
+      "explanation": "対立は、話し合いによって合意をめざすことで解決できる。",
+      "set": "civ-03-m10"
     },
     {
       "level": "exam",
@@ -2983,7 +3821,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、内容がちがう。"
         ]
       ],
-      "explanation": "合意をするときは、だれにとっても納得できるかを考える。"
+      "explanation": "合意をするときは、だれにとっても納得できるかを考える。",
+      "set": "civ-03-m11"
     },
     {
       "level": "exam",
@@ -3028,7 +3867,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "結んだ契約は守る必要がある。"
         ]
       ],
-      "explanation": "契約を結ぶと、たがいに守る責任が生まれる。"
+      "explanation": "契約を結ぶと、たがいに守る責任が生まれる。",
+      "set": "civ-03-m12"
     },
     {
       "level": "exam",
@@ -3063,7 +3903,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、目的ではない。"
         ]
       ],
-      "explanation": "きまりは、状況に合わせて見直すことが大切である。"
+      "explanation": "きまりは、状況に合わせて見直すことが大切である。",
+      "set": "civ-03-m13"
     },
     {
       "level": "exam",
@@ -3111,7 +3952,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "全員が納得するとは限らない。"
         ]
       ],
-      "explanation": "決め方は、決める内容や時間に合わせて選ぶ。"
+      "explanation": "決め方は、決める内容や時間に合わせて選ぶ。",
+      "set": "civ-03-m02"
     },
     {
       "level": "exam",
@@ -3153,7 +3995,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "決める前の十分な話し合いにふれている。"
         ]
       ],
-      "explanation": "多数決は、民主主義の基本的な決め方の1つである。"
+      "explanation": "多数決は、民主主義の基本的な決め方の1つである。",
+      "set": "civ-03-m02"
     },
     {
       "level": "exam",
@@ -3192,7 +4035,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "機会がかたよることを書いている。"
         ]
       ],
-      "explanation": "公正とは、機会や結果がかたよらないようにすることである。"
+      "explanation": "公正とは、機会や結果がかたよらないようにすることである。",
+      "set": "civ-03-m03"
     },
     {
       "level": "exam",
@@ -3231,7 +4075,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "効率と公正の両方にふれている。"
         ]
       ],
-      "explanation": "話し合って合意したことは、きまりにして守る。"
+      "explanation": "話し合って合意したことは、きまりにして守る。",
+      "set": "civ-03-m10"
     },
     {
       "level": "exam",
@@ -3262,7 +4107,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "必要に応じて見直すことにふれている。"
         ]
       ],
-      "explanation": "きまりを守ると、ほかの人の権利を守ることにもつながる。"
+      "explanation": "きまりを守ると、ほかの人の権利を守ることにもつながる。",
+      "set": "civ-03-m01"
     },
     {
       "level": "exam",
@@ -3288,7 +4134,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "全員が参加できるようにしたことを書いている。"
         ]
       ],
-      "explanation": "一部の人が不利にならないようにすることが公正である。"
+      "explanation": "一部の人が不利にならないようにすることが公正である。",
+      "set": "civ-03-m06"
     },
     {
       "level": "exam",
@@ -3314,7 +4161,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "限られた場所をむだなく使えることを書いている。"
         ]
       ],
-      "explanation": "効率とは、時間やお金、もの、労力のむだを省くことである。"
+      "explanation": "効率とは、時間やお金、もの、労力のむだを省くことである。",
+      "set": "civ-03-m13"
     },
     {
       "level": "exam",
@@ -3353,7 +4201,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "契約を守る責任にふれている。"
         ]
       ],
-      "explanation": "契約は、当事者どうしの自由な意思で結ばれる（契約自由の原則）。"
+      "explanation": "契約は、当事者どうしの自由な意思で結ばれる（契約自由の原則）。",
+      "set": "civ-03-m14"
     },
     {
       "level": "exam",
@@ -3374,7 +4223,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "案の特色が分かりやすくなることなどを書いている。"
         ]
       ],
-      "explanation": "観点を決めて比べると、感情だけで決めることを防げる。"
+      "explanation": "観点を決めて比べると、感情だけで決めることを防げる。",
+      "set": "civ-03-m05"
     },
     {
       "level": "exam",
@@ -3413,7 +4263,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "状況の変化で、きまりが合わなくなることを書いている。"
         ]
       ],
-      "explanation": "法律も、社会の変化に合わせて改正されている。"
+      "explanation": "法律も、社会の変化に合わせて改正されている。",
+      "set": "civ-03-m15"
     },
     {
       "level": "exam",
@@ -3455,7 +4306,353 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表の良い点や課題をもとに理由を書いている。"
         ]
       ],
-      "explanation": "全会一致を選び、時間をかけて全員が納得できるまで話し合うという答えもよい。"
+      "explanation": "全会一致を選び、時間をかけて全員が納得できるまで話し合うという答えもよい。",
+      "set": "civ-03-m02"
+    },
+    {
+      "level": "exam",
+      "text": "効率と公正の表で、公正の説明として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "効率と公正",
+        "columns": [
+          "考え方",
+          "説明"
+        ],
+        "rows": [
+          [
+            "効率",
+            "X"
+          ],
+          [
+            "公正",
+            "みんなが参加して決めたり、機会や結果がかたよらないようにしたりすること"
+          ]
+        ]
+      },
+      "read": [
+        "表の「公正」の行を見る。",
+        "みんなが参加して決めることや、機会や結果がかたよらないようにすることと書かれている。"
+      ],
+      "choices": [
+        [
+          "みんなが参加して決め、機会や結果がかたよらないようにすること",
+          "手続きの公正さと、機会や結果の公正さがある。"
+        ],
+        [
+          "時間やお金のむだを省くこと",
+          "効率の説明である。"
+        ],
+        [
+          "力の強い人が決めること",
+          "公正の説明ではない。"
+        ],
+        [
+          "きまりを変えないこと",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "合意をするときは、効率と公正の両方の観点から考える。",
+      "added": true,
+      "set": "civ-03-m04"
+    },
+    {
+      "level": "exam",
+      "text": "身近なきまりの例の表で、学校のきまりとして示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "身近なきまりの例",
+        "columns": [
+          "場所",
+          "きまり"
+        ],
+        "rows": [
+          [
+            "家庭",
+            "食事の後かたづけの当番"
+          ],
+          [
+            "学校",
+            "校則"
+          ],
+          [
+            "社会",
+            "法律"
+          ]
+        ]
+      },
+      "read": [
+        "表の「学校」の行を見る。",
+        "校則と書かれている。"
+      ],
+      "choices": [
+        [
+          "校則",
+          "学校生活を送るためのきまり。"
+        ],
+        [
+          "法律",
+          "表では、社会のきまり。"
+        ],
+        [
+          "食事の後かたづけの当番",
+          "表では、家庭のきまり。"
+        ],
+        [
+          "条約",
+          "国どうしの約束で、表にはない。"
+        ]
+      ],
+      "explanation": "きまりは、その場の人々が安心して過ごすためにつくられる。",
+      "added": true,
+      "set": "civ-03-m07"
+    },
+    {
+      "level": "exam",
+      "text": "きまりを見直すときの観点の表で、「目的を実現するのに適切な方法か」を考える観点はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "きまりを見直すときの観点",
+        "columns": [
+          "観点",
+          "内容"
+        ],
+        "rows": [
+          [
+            "目的",
+            "きまりの目的は何か"
+          ],
+          [
+            "手段",
+            "目的を実現するのに適切な方法か"
+          ],
+          [
+            "X",
+            "だれかが不当にあつかわれていないか"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内容」の列から、その文を探す。",
+        "その行の観点は「手段」である。"
+      ],
+      "choices": [
+        [
+          "手段",
+          "目的に合った方法かを考える。"
+        ],
+        [
+          "目的",
+          "きまりの目的は何かを考える観点。"
+        ],
+        [
+          "公正",
+          "表のXの観点で、不当なあつかいがないかを考える。"
+        ],
+        [
+          "効率",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "きまりは、目的・手段・公正の観点で見直すことができる。",
+      "added": true,
+      "set": "civ-03-m08"
+    },
+    {
+      "level": "exam",
+      "text": "公園の使い方の案の表で、案Aの問題点として最も適切なものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "公園の使い方の案",
+        "columns": [
+          "案",
+          "内容"
+        ],
+        "rows": [
+          [
+            "案A",
+            "ボール遊びを禁止する"
+          ],
+          [
+            "案B",
+            "公園の一部をネットで囲み、時間を決めてボール遊びができるようにする"
+          ],
+          [
+            "案C",
+            "何も決めない"
+          ]
+        ]
+      },
+      "read": [
+        "表の案Aは、ボール遊びを禁止する案である。",
+        "ボール遊びをしたい子どもの意見が生かされない。"
+      ],
+      "choices": [
+        [
+          "子どもの意見が生かされず、公正とはいえない",
+          "一方の意見だけを取り入れている。"
+        ],
+        [
+          "公園を使う人が増えすぎる",
+          "案Aからは読み取れない。"
+        ],
+        [
+          "ネットをつくる費用がかかる",
+          "案Bのことである。"
+        ],
+        [
+          "対立がそのまま残る",
+          "案Cのことである。"
+        ]
+      ],
+      "explanation": "解決策は、関係するすべての人が納得できるかを考えて選ぶ。",
+      "added": true,
+      "set": "civ-03-m11"
+    },
+    {
+      "level": "exam",
+      "text": "身近な契約の例の表で、電車に乗るときの約束の内容として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "身近な契約の例",
+        "columns": [
+          "場面",
+          "約束の内容"
+        ],
+        "rows": [
+          [
+            "店で買い物をする",
+            "品物を受け取り、代金をはらう"
+          ],
+          [
+            "電車に乗る",
+            "運賃をはらい、目的地まで運んでもらう"
+          ]
+        ]
+      },
+      "read": [
+        "表の「電車に乗る」の行を見る。",
+        "運賃をはらい、目的地まで運んでもらうと書かれている。"
+      ],
+      "choices": [
+        [
+          "運賃をはらい、目的地まで運んでもらう",
+          "乗客と鉄道会社の間の契約である。"
+        ],
+        [
+          "品物を受け取り、代金をはらう",
+          "表では、店で買い物をするときの約束。"
+        ],
+        [
+          "毎月の料金をはらう",
+          "表には書かれていない。"
+        ],
+        [
+          "約束はなく、自由に乗れる",
+          "表では、約束がある。"
+        ]
+      ],
+      "explanation": "契約は、たがいに権利と義務を持つ約束である。",
+      "added": true,
+      "set": "civ-03-m12"
+    },
+    {
+      "level": "exam",
+      "text": "身近な契約の表で、スマートフォンの使用の約束の内容として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "身近な契約",
+        "columns": [
+          "場面",
+          "約束の内容"
+        ],
+        "rows": [
+          [
+            "店で買い物をする",
+            "品物を受け取り、代金をはらう"
+          ],
+          [
+            "スマートフォンの使用",
+            "毎月の料金をはらい、通信を使う"
+          ]
+        ]
+      },
+      "read": [
+        "表の「スマートフォンの使用」の行を見る。",
+        "毎月の料金をはらい、通信を使うと書かれている。"
+      ],
+      "choices": [
+        [
+          "毎月の料金をはらい、通信を使う",
+          "続けて料金をはらう契約である。"
+        ],
+        [
+          "品物を受け取り、代金をはらう",
+          "表では、店で買い物をするときの約束。"
+        ],
+        [
+          "一度だけ料金をはらう",
+          "表では、毎月はらう。"
+        ],
+        [
+          "料金をはらわずに使う",
+          "表では、料金をはらう。"
+        ]
+      ],
+      "explanation": "続けて料金がかかる契約は、解約の方法も確かめてから結ぶことが大切である。",
+      "added": true,
+      "set": "civ-03-m14"
+    },
+    {
+      "level": "exam",
+      "text": "きまりを見直す観点の表で、「だれかが不当にあつかわれていないか」を考える観点はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "きまりを見直す観点",
+        "columns": [
+          "観点",
+          "内容"
+        ],
+        "rows": [
+          [
+            "目的",
+            "きまりの目的は何か"
+          ],
+          [
+            "手段",
+            "目的を実現するのに適切な方法か"
+          ],
+          [
+            "公正",
+            "だれかが不当にあつかわれていないか"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内容」の列から、その文を探す。",
+        "その行の観点は「公正」である。"
+      ],
+      "choices": [
+        [
+          "公正",
+          "一部の人が不利になっていないかを考える。"
+        ],
+        [
+          "目的",
+          "きまりの目的は何かを考える観点。"
+        ],
+        [
+          "手段",
+          "方法が適切かを考える観点。"
+        ],
+        [
+          "効率",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "状況が変わると、きまりが一部の人に不公正になることがある。",
+      "added": true,
+      "set": "civ-03-m15"
     }
   ],
   'civ-04': [
@@ -3510,7 +4707,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、戦力を持たない。"
         ]
       ],
-      "explanation": "日本国憲法は、1946年11月3日に公布され、1947年5月3日に施行された。"
+      "explanation": "日本国憲法は、1946年11月3日に公布され、1947年5月3日に施行された。",
+      "set": "civ-04-m01"
     },
     {
       "level": "exam",
@@ -3563,7 +4761,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "権力を分ける考え方。"
         ]
       ],
-      "explanation": "日本国憲法の三つの基本原則は、国民主権・基本的人権の尊重・平和主義である。"
+      "explanation": "日本国憲法の三つの基本原則は、国民主権・基本的人権の尊重・平和主義である。",
+      "set": "civ-04-m01"
     },
     {
       "level": "exam",
@@ -3616,7 +4815,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "自由と平等をうたった。"
         ]
       ],
-      "explanation": "18世紀の人権は自由権が中心で、20世紀に社会権が加わった。"
+      "explanation": "18世紀の人権は自由権が中心で、20世紀に社会権が加わった。",
+      "set": "civ-04-m02"
     },
     {
       "level": "exam",
@@ -3670,7 +4870,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "1919年で、最も新しい。"
         ]
       ],
-      "explanation": "人権は、人々が長い間たたかって獲得してきたものである。"
+      "explanation": "人権は、人々が長い間たたかって獲得してきたものである。",
+      "set": "civ-04-m02"
     },
     {
       "level": "exam",
@@ -3723,7 +4924,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国王の権力は神からさずけられたという考え方。"
         ]
       ],
-      "explanation": "三権分立の考え方は、日本の政治のしくみにも取り入れられている。"
+      "explanation": "三権分立の考え方は、日本の政治のしくみにも取り入れられている。",
+      "set": "civ-04-m03"
     },
     {
       "level": "exam",
@@ -3758,7 +4960,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、主権は国民にある。"
         ]
       ],
-      "explanation": "国民主権のもとで、天皇は日本国と日本国民統合の象徴とされた。"
+      "explanation": "国民主権のもとで、天皇は日本国と日本国民統合の象徴とされた。",
+      "set": "civ-04-m04"
     },
     {
       "level": "exam",
@@ -3807,7 +5010,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "天皇は議員ではない。"
         ]
       ],
-      "explanation": "天皇の国事行為には、助言と承認をした内閣が責任を負う。"
+      "explanation": "天皇の国事行為には、助言と承認をした内閣が責任を負う。",
+      "set": "civ-04-m05"
     },
     {
       "level": "exam",
@@ -3844,7 +5048,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "憲法に反する法律は効力を持たない。"
         ]
       ],
-      "explanation": "憲法によって政治の権力を制限し、人権を守る考え方を立憲主義という。"
+      "explanation": "憲法によって政治の権力を制限し、人権を守る考え方を立憲主義という。",
+      "set": "civ-04-m06"
     },
     {
       "level": "exam",
@@ -3889,7 +5094,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "1945年に連合国が示した宣言。"
         ]
       ],
-      "explanation": "日本は、世界で唯一、戦争で原子爆弾を落とされた国である。"
+      "explanation": "日本は、世界で唯一、戦争で原子爆弾を落とされた国である。",
+      "set": "civ-04-m07"
     },
     {
       "level": "exam",
@@ -3938,7 +5144,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、災害派遣を行う。"
         ]
       ],
-      "explanation": "自衛隊と憲法第9条の関係については、さまざまな議論がある。"
+      "explanation": "自衛隊と憲法第9条の関係については、さまざまな議論がある。",
+      "set": "civ-04-m08"
     },
     {
       "level": "exam",
@@ -3987,7 +5194,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "1956年のできごと。"
         ]
       ],
-      "explanation": "5月3日は、憲法記念日として祝日になっている。"
+      "explanation": "5月3日は、憲法記念日として祝日になっている。",
+      "set": "civ-04-m09"
     },
     {
       "level": "exam",
@@ -4021,7 +5229,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "2026−1947＝79。",
         "答えは79年。"
       ],
-      "explanation": "日本国憲法は、施行されてから一度も改正されていない。"
+      "explanation": "日本国憲法は、施行されてから一度も改正されていない。",
+      "set": "civ-04-m10"
     },
     {
       "level": "exam",
@@ -4074,7 +5283,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、平等権にあたる。"
         ]
       ],
-      "explanation": "基本的人権の尊重は、個人の尊重の考えにもとづいている。"
+      "explanation": "基本的人権の尊重は、個人の尊重の考えにもとづいている。",
+      "set": "civ-04-m11"
     },
     {
       "level": "exam",
@@ -4109,7 +5319,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、公共の福祉のために利用する責任がある。"
         ]
       ],
-      "explanation": "公共の福祉とは、社会全体の利益のことである。"
+      "explanation": "公共の福祉とは、社会全体の利益のことである。",
+      "set": "civ-04-m12"
     },
     {
       "level": "exam",
@@ -4158,7 +5369,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表の2行目にある。"
         ]
       ],
-      "explanation": "勤労は、憲法で権利としても義務としても定められている。"
+      "explanation": "勤労は、憲法で権利としても義務としても定められている。",
+      "set": "civ-04-m13"
     },
     {
       "level": "exam",
@@ -4211,7 +5423,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "大日本帝国憲法の主権は天皇にあった。"
         ]
       ],
-      "explanation": "大日本帝国憲法のもとで、治安維持法によって言論などが制限された。"
+      "explanation": "大日本帝国憲法のもとで、治安維持法によって言論などが制限された。",
+      "set": "civ-04-m01"
     },
     {
       "level": "exam",
@@ -4247,7 +5460,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国が勢力を外に広げる考え方。"
         ]
       ],
-      "explanation": "立憲主義は、人の支配ではなく、法の支配にもとづく。"
+      "explanation": "立憲主義は、人の支配ではなく、法の支配にもとづく。",
+      "set": "civ-04-m14"
     },
     {
       "level": "exam",
@@ -4294,7 +5508,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国民の代表者が政治を行うことにふれている。"
         ]
       ],
-      "explanation": "天皇は、日本国と日本国民統合の象徴となった。"
+      "explanation": "天皇は、日本国と日本国民統合の象徴となった。",
+      "set": "civ-04-m01"
     },
     {
       "level": "exam",
@@ -4341,7 +5556,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "社会権が加わったことを書いている。"
         ]
       ],
-      "explanation": "資本主義の発達で貧富の差が広がり、社会権が求められるようになった。"
+      "explanation": "資本主義の発達で貧富の差が広がり、社会権が求められるようになった。",
+      "set": "civ-04-m02"
     },
     {
       "level": "exam",
@@ -4368,7 +5584,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "憲法に反する法は効力を持たないことと、人権を守ることを書いている。"
         ]
       ],
-      "explanation": "裁判所は、法律が憲法に反していないかを判断する（違憲審査）。"
+      "explanation": "裁判所は、法律が憲法に反していないかを判断する（違憲審査）。",
+      "set": "civ-04-m06"
     },
     {
       "level": "exam",
@@ -4403,7 +5620,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "被爆国であることと、核兵器をなくす願いを書いている。"
         ]
       ],
-      "explanation": "日本は、核兵器のない世界をめざす取り組みを行っている。"
+      "explanation": "日本は、核兵器のない世界をめざす取り組みを行っている。",
+      "set": "civ-04-m15"
     },
     {
       "level": "exam",
@@ -4429,7 +5647,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "ほかの人の権利を侵さないことや、公共の福祉を考えることを書いている。"
         ]
       ],
-      "explanation": "権利には、ほかの人の権利を尊重する責任がともなう。"
+      "explanation": "権利には、ほかの人の権利を尊重する責任がともなう。",
+      "set": "civ-04-m12"
     },
     {
       "level": "exam",
@@ -4450,6 +5669,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "災害派遣",
             "地震や豪雨のときに、救助や支援を行う"
+          ],
+          [
+            "国際貢献",
+            "国連の平和維持活動（PKO）に参加する"
           ]
         ]
       },
@@ -4464,7 +5687,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "救助や物資の支援などを書いている。"
         ]
       ],
-      "explanation": "東日本大震災では、多くの自衛隊員が救助や支援を行った。"
+      "explanation": "東日本大震災では、多くの自衛隊員が救助や支援を行った。",
+      "set": "civ-04-m08"
     },
     {
       "level": "exam",
@@ -4490,7 +5714,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国民が代表者に任せたことと、国民のための政治を書いている。"
         ]
       ],
-      "explanation": "このような政治のしくみを、代議制（間接民主制）という。"
+      "explanation": "このような政治のしくみを、代議制（間接民主制）という。",
+      "set": "civ-04-m04"
     },
     {
       "level": "exam",
@@ -4529,7 +5754,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国や地方の仕事にお金が必要なことを書いている。"
         ]
       ],
-      "explanation": "税金は、みんなのくらしを支えるために使われる。"
+      "explanation": "税金は、みんなのくらしを支えるために使われる。",
+      "set": "civ-04-m16"
     },
     {
       "level": "exam",
@@ -4572,7 +5798,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "権力の集中によるらん用を防ぎ、自由を守ることを書いている。"
         ]
       ],
-      "explanation": "モンテスキューは、「法の精神」でこの考えを説いた。"
+      "explanation": "モンテスキューは、「法の精神」でこの考えを説いた。",
+      "set": "civ-04-m17"
     },
     {
       "level": "exam",
@@ -4607,7 +5834,603 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "貧富の差の拡大と、国による保障の必要を書いている。"
         ]
       ],
-      "explanation": "日本国憲法第25条は、生存権を定めている。"
+      "explanation": "日本国憲法第25条は、生存権を定めている。",
+      "set": "civ-04-m18"
+    },
+    {
+      "level": "exam",
+      "text": "人権思想を発展させた思想家の表で、人民主権を説いた思想家はだれか。",
+      "figure": {
+        "type": "table",
+        "caption": "人権思想を発展させた思想家",
+        "columns": [
+          "思想家",
+          "国",
+          "主な考え方"
+        ],
+        "rows": [
+          [
+            "ロック",
+            "イギリス",
+            "抵抗権"
+          ],
+          [
+            "モンテスキュー",
+            "フランス",
+            "X"
+          ],
+          [
+            "ルソー",
+            "フランス",
+            "人民主権"
+          ]
+        ]
+      },
+      "read": [
+        "表の「主な考え方」の列から人民主権を探す。",
+        "その行の思想家はルソーである。"
+      ],
+      "choices": [
+        [
+          "ルソー",
+          "フランスの思想家で、「社会契約論」を書いた。"
+        ],
+        [
+          "ロック",
+          "表では、抵抗権を説いた。"
+        ],
+        [
+          "モンテスキュー",
+          "表では、Xの考え方（三権分立）を説いた。"
+        ],
+        [
+          "リンカン",
+          "アメリカの大統領で、表にはない。"
+        ]
+      ],
+      "explanation": "ルソーの考えは、フランス革命に影響をあたえた。",
+      "added": true,
+      "set": "civ-04-m03"
+    },
+    {
+      "level": "exam",
+      "text": "天皇の主な国事行為の表で、「召集」として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "天皇の主な国事行為",
+        "columns": [
+          "国事行為",
+          "内容"
+        ],
+        "rows": [
+          [
+            "任命",
+            "内閣総理大臣や最高裁判所長官を任命する"
+          ],
+          [
+            "公布",
+            "法律や条約を公布する"
+          ],
+          [
+            "召集",
+            "国会を召集する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「召集」の行を見る。",
+        "国会を召集すると書かれている。"
+      ],
+      "choices": [
+        [
+          "国会を召集する",
+          "国会を開くために議員を集めること。"
+        ],
+        [
+          "内閣総理大臣を任命する",
+          "表では、任命にあたる。"
+        ],
+        [
+          "法律を公布する",
+          "表では、公布にあたる。"
+        ],
+        [
+          "予算を決める",
+          "国会の仕事で、国事行為ではない。"
+        ]
+      ],
+      "explanation": "天皇の国事行為は、内閣の助言と承認によって行われる。",
+      "added": true,
+      "set": "civ-04-m05"
+    },
+    {
+      "level": "exam",
+      "text": "平和主義に関わる取り組みの表で、憲法第9条の内容として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "平和主義に関わる取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "憲法第9条",
+            "戦争を放棄し、戦力を持たない"
+          ],
+          [
+            "X",
+            "核兵器を「持たず、つくらず、持ちこませず」"
+          ]
+        ]
+      },
+      "read": [
+        "表の「憲法第9条」の行を見る。",
+        "戦争を放棄し、戦力を持たないと書かれている。"
+      ],
+      "choices": [
+        [
+          "戦争を放棄し、戦力を持たない",
+          "平和主義を具体的に定めた条文。"
+        ],
+        [
+          "核兵器を持たず、つくらず、持ちこませず",
+          "表では、Xの取り組みの内容。"
+        ],
+        [
+          "国民が国の政治を決める",
+          "国民主権の内容。"
+        ],
+        [
+          "すべての人が法の下に平等である",
+          "資料では、平等権の内容。"
+        ]
+      ],
+      "explanation": "憲法第9条は、前文とともに平和主義を表している。",
+      "added": true,
+      "set": "civ-04-m07"
+    },
+    {
+      "level": "exam",
+      "text": "日本国憲法ができるまでの年表で、1945年のできごととして示されていることはどれか。",
+      "figure": {
+        "type": "timeline",
+        "caption": "日本国憲法ができるまで",
+        "groups": [
+          {
+            "events": [
+              [
+                "1945年",
+                "ポツダム宣言を受け入れる"
+              ],
+              [
+                "1946年11月3日",
+                "X"
+              ],
+              [
+                "1947年5月3日",
+                "日本国憲法が施行される"
+              ]
+            ]
+          }
+        ]
+      },
+      "read": [
+        "年表の1945年の行を見る。",
+        "ポツダム宣言を受け入れると書かれている。"
+      ],
+      "choices": [
+        [
+          "ポツダム宣言を受け入れる",
+          "日本が降伏し、戦争が終わった。"
+        ],
+        [
+          "日本国憲法が施行される",
+          "年表では、1947年5月3日。"
+        ],
+        [
+          "日本国憲法が公布される",
+          "年表では、1946年11月3日（X）。"
+        ],
+        [
+          "大日本帝国憲法が発布される",
+          "1889年のできごとで、年表にはない。"
+        ]
+      ],
+      "explanation": "ポツダム宣言の受け入れのあと、民主化の改革が進められた。",
+      "added": true,
+      "set": "civ-04-m09"
+    },
+    {
+      "level": "exam",
+      "text": "日本国憲法の施行と現在の年表で、日本国憲法が施行された日は、今は何という祝日か。",
+      "figure": {
+        "type": "timeline",
+        "caption": "日本国憲法の施行と現在",
+        "groups": [
+          {
+            "events": [
+              [
+                "1947年",
+                "日本国憲法が施行される"
+              ],
+              [
+                "2026年",
+                "現在"
+              ]
+            ]
+          }
+        ]
+      },
+      "read": [
+        "年表の1947年は、日本国憲法が施行された年である。",
+        "施行された5月3日は、憲法記念日になっている。"
+      ],
+      "choices": [
+        [
+          "憲法記念日",
+          "5月3日。日本国憲法の施行を記念する。"
+        ],
+        [
+          "文化の日",
+          "11月3日で、日本国憲法の公布の日。"
+        ],
+        [
+          "建国記念の日",
+          "資料では、2月11日。"
+        ],
+        [
+          "昭和の日",
+          "資料では、4月29日。"
+        ]
+      ],
+      "explanation": "公布の日の11月3日は文化の日、施行の日の5月3日は憲法記念日である。",
+      "added": true,
+      "set": "civ-04-m10"
+    },
+    {
+      "level": "exam",
+      "text": "基本的人権の分類の表で、表現の自由がふくまれる分類はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "基本的人権の分類",
+        "columns": [
+          "分類",
+          "主な権利"
+        ],
+        "rows": [
+          [
+            "平等権",
+            "法の下の平等"
+          ],
+          [
+            "自由権",
+            "表現の自由、信教の自由"
+          ],
+          [
+            "社会権",
+            "X、教育を受ける権利"
+          ],
+          [
+            "参政権",
+            "選挙権"
+          ]
+        ]
+      },
+      "read": [
+        "表の「主な権利」の列から表現の自由を探す。",
+        "その行の分類は自由権である。"
+      ],
+      "choices": [
+        [
+          "自由権",
+          "国から干渉されずに自由に行動できる権利。"
+        ],
+        [
+          "平等権",
+          "表では、法の下の平等がふくまれる。"
+        ],
+        [
+          "社会権",
+          "表では、Xの権利と教育を受ける権利がふくまれる。"
+        ],
+        [
+          "参政権",
+          "表では、選挙権がふくまれる。"
+        ]
+      ],
+      "explanation": "自由権は、精神の自由・身体の自由・経済活動の自由に分けられる。",
+      "added": true,
+      "set": "civ-04-m11"
+    },
+    {
+      "level": "exam",
+      "text": "国民の三大義務の表で、勤労の義務の内容として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "国民の三大義務",
+        "columns": [
+          "義務",
+          "内容"
+        ],
+        "rows": [
+          [
+            "子どもに普通教育を受けさせる義務",
+            "子どもに教育を受けさせる"
+          ],
+          [
+            "勤労の義務",
+            "働く"
+          ],
+          [
+            "X",
+            "税金を納める"
+          ]
+        ]
+      },
+      "read": [
+        "表の「勤労の義務」の行を見る。",
+        "働くと書かれている。"
+      ],
+      "choices": [
+        [
+          "働く",
+          "勤労は、権利でもあり義務でもある。"
+        ],
+        [
+          "税金を納める",
+          "表では、Xの義務の内容。"
+        ],
+        [
+          "子どもに教育を受けさせる",
+          "表では、普通教育を受けさせる義務の内容。"
+        ],
+        [
+          "選挙で投票する",
+          "権利で、三大義務にはない。"
+        ]
+      ],
+      "explanation": "日本国憲法の三大義務は、教育・勤労・納税の義務である。",
+      "added": true,
+      "set": "civ-04-m13"
+    },
+    {
+      "level": "exam",
+      "text": "憲法と国の権力の流れで、2番目に示されていることはどれか。",
+      "figure": {
+        "type": "chain",
+        "caption": "憲法と国の権力",
+        "items": [
+          "国民が憲法を定める",
+          "憲法が国の権力を制限する",
+          "国民の人権が守られる"
+        ]
+      },
+      "read": [
+        "流れの2番目の項目を見る。",
+        "憲法が国の権力を制限すると書かれている。"
+      ],
+      "choices": [
+        [
+          "憲法が国の権力を制限する",
+          "憲法は、国の権力をしばるきまりである。"
+        ],
+        [
+          "国民が憲法を定める",
+          "資料では、流れの1番目。"
+        ],
+        [
+          "国民の人権が守られる",
+          "資料では、流れの3番目。"
+        ],
+        [
+          "国が国民を制限する",
+          "流れとは逆の考え方。"
+        ]
+      ],
+      "explanation": "憲法で権力を制限することで、国民の人権が守られる。",
+      "added": true,
+      "set": "civ-04-m14"
+    },
+    {
+      "level": "exam",
+      "text": "日本の平和主義の表で、非核三原則の「三」にあたる3つの言葉の組み合わせはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本の平和主義",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "憲法第9条",
+            "戦争を放棄し、戦力を持たない"
+          ],
+          [
+            "非核三原則",
+            "核兵器を「持たず、つくらず、持ちこませず」"
+          ]
+        ]
+      },
+      "read": [
+        "表の「非核三原則」の行を見る。",
+        "「持たず、つくらず、持ちこませず」と書かれている。"
+      ],
+      "choices": [
+        [
+          "持たず、つくらず、持ちこませず",
+          "核兵器についての3つの原則。"
+        ],
+        [
+          "持たず、使わず、売らず",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "つくらず、運ばず、使わず",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "持たず、見せず、話さず",
+          "資料では、表とはちがう。"
+        ]
+      ],
+      "explanation": "非核三原則は、1960年代の終わりに国の方針として示された。",
+      "added": true,
+      "set": "civ-04-m15"
+    },
+    {
+      "level": "exam",
+      "text": "国民の義務の表で示された3つの義務のうち、子どもに関わる義務はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "国民の義務",
+        "columns": [
+          "義務",
+          "内容"
+        ],
+        "rows": [
+          [
+            "子どもに普通教育を受けさせる義務",
+            "子どもに教育を受けさせる"
+          ],
+          [
+            "勤労の義務",
+            "働く"
+          ],
+          [
+            "納税の義務",
+            "税金を納める"
+          ]
+        ]
+      },
+      "read": [
+        "表の1行目を見る。",
+        "子どもに普通教育を受けさせる義務と書かれている。"
+      ],
+      "choices": [
+        [
+          "子どもに普通教育を受けさせる義務",
+          "保護する子どもに教育を受けさせる義務。"
+        ],
+        [
+          "勤労の義務",
+          "資料では、働く義務。"
+        ],
+        [
+          "納税の義務",
+          "税金を納める義務。"
+        ],
+        [
+          "兵役の義務",
+          "大日本帝国憲法の義務で、表にはない。"
+        ]
+      ],
+      "explanation": "教育を受ける権利を保障するため、保護者には子どもに教育を受けさせる義務がある。",
+      "added": true,
+      "set": "civ-04-m16"
+    },
+    {
+      "level": "exam",
+      "text": "人権思想を発展させた思想家の表で、抵抗権を説いた思想家の国はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "人権思想を発展させた思想家",
+        "columns": [
+          "思想家",
+          "国",
+          "主な考え方"
+        ],
+        "rows": [
+          [
+            "ロック",
+            "イギリス",
+            "抵抗権"
+          ],
+          [
+            "モンテスキュー",
+            "フランス",
+            "三権分立"
+          ],
+          [
+            "ルソー",
+            "フランス",
+            "人民主権"
+          ]
+        ]
+      },
+      "read": [
+        "表の「主な考え方」の列から抵抗権を探す。",
+        "その行は、イギリスのロックである。"
+      ],
+      "choices": [
+        [
+          "イギリス",
+          "ロックは、名誉革命のころのイギリスの思想家。"
+        ],
+        [
+          "フランス",
+          "表では、モンテスキューとルソーの国。"
+        ],
+        [
+          "アメリカ",
+          "資料では、表にはない。"
+        ],
+        [
+          "ドイツ",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "ロックの考えは、アメリカの独立宣言にも影響をあたえた。",
+      "added": true,
+      "set": "civ-04-m17"
+    },
+    {
+      "level": "exam",
+      "text": "自由権と社会権の表で、社会権にふくまれる権利として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "自由権と社会権",
+        "columns": [
+          "分類",
+          "主な権利"
+        ],
+        "rows": [
+          [
+            "自由権",
+            "表現の自由、信教の自由"
+          ],
+          [
+            "社会権",
+            "生存権、教育を受ける権利"
+          ]
+        ]
+      },
+      "read": [
+        "表の「社会権」の行を見る。",
+        "生存権と教育を受ける権利が書かれている。"
+      ],
+      "choices": [
+        [
+          "教育を受ける権利",
+          "だれもが教育を受けられる権利。"
+        ],
+        [
+          "表現の自由",
+          "表では、自由権にふくまれる。"
+        ],
+        [
+          "信教の自由",
+          "表では、自由権にふくまれる。"
+        ],
+        [
+          "選挙権",
+          "参政権にふくまれ、表にはない。"
+        ]
+      ],
+      "explanation": "社会権は、国に人間らしい生活の保障を求める権利である。",
+      "added": true,
+      "set": "civ-04-m18"
     }
   ],
   'civ-05': [
@@ -4717,7 +6540,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、年齢で変わる。"
         ]
       ],
-      "explanation": "子育てと仕事を両立できる環境づくりが求められている。"
+      "explanation": "子育てと仕事を両立できる環境づくりが求められている。",
+      "set": "civ-05-m01"
     },
     {
       "level": "exam",
@@ -4825,7 +6649,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、変わっている。"
         ]
       ],
-      "explanation": "男女共同参画社会基本法は、1999年に定められた。"
+      "explanation": "男女共同参画社会基本法は、1999年に定められた。",
+      "set": "civ-05-m01"
     },
     {
       "level": "exam",
@@ -4868,7 +6693,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、75である。"
         ]
       ],
-      "explanation": "男女雇用機会均等法は、雇用での男女の差別を禁止している。"
+      "explanation": "男女雇用機会均等法は、雇用での男女の差別を禁止している。",
+      "set": "civ-05-m02"
     },
     {
       "level": "exam",
@@ -4921,7 +6747,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表の2行目にある。"
         ]
       ],
-      "explanation": "平等権は、日本国憲法第14条の「法の下の平等」にもとづく。"
+      "explanation": "平等権は、日本国憲法第14条の「法の下の平等」にもとづく。",
+      "set": "civ-05-m03"
     },
     {
       "level": "exam",
@@ -4952,7 +6779,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "契約を取り消すことができる制度。"
         ]
       ],
-      "explanation": "はじめからだれもが使いやすく設計する考え方を、ユニバーサルデザインという。"
+      "explanation": "はじめからだれもが使いやすく設計する考え方を、ユニバーサルデザインという。",
+      "set": "civ-05-m04"
     },
     {
       "level": "exam",
@@ -5001,7 +6829,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "自由権の分類ではない。"
         ]
       ],
-      "explanation": "経済活動の自由は、公共の福祉によって制限されることがある。"
+      "explanation": "経済活動の自由は、公共の福祉によって制限されることがある。",
+      "set": "civ-05-m05"
     },
     {
       "level": "exam",
@@ -5050,7 +6879,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "自由権の分類ではない。"
         ]
       ],
-      "explanation": "表現の自由は、民主主義を支える大切な権利である。"
+      "explanation": "表現の自由は、民主主義を支える大切な権利である。",
+      "set": "civ-05-m05"
     },
     {
       "level": "exam",
@@ -5103,7 +6933,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "働く機会を求める権利。"
         ]
       ],
-      "explanation": "労働基本権は、立場の弱い労働者を守るための権利である。"
+      "explanation": "労働基本権は、立場の弱い労働者を守るための権利である。",
+      "set": "civ-05-m06"
     },
     {
       "level": "exam",
@@ -5156,7 +6987,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "労働基本権に関わる。"
         ]
       ],
-      "explanation": "生存権は、日本国憲法第25条に定められている。"
+      "explanation": "生存権は、日本国憲法第25条に定められている。",
+      "set": "civ-05-m06"
     },
     {
       "level": "exam",
@@ -5201,7 +7033,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表の1行目にある。"
         ]
       ],
-      "explanation": "参政権と請求権は、基本的人権を守るための権利である。"
+      "explanation": "参政権と請求権は、基本的人権を守るための権利である。",
+      "set": "civ-05-m07"
     },
     {
       "level": "exam",
@@ -5255,7 +7088,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2013年で、最も新しい。"
         ]
       ],
-      "explanation": "差別をなくすための法律が、少しずつ整えられてきた。"
+      "explanation": "差別をなくすための法律が、少しずつ整えられてきた。",
+      "set": "civ-05-m08"
     },
     {
       "level": "exam",
@@ -5352,7 +7186,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "78−50＝28。",
         "答えは28ポイント。"
       ],
-      "explanation": "割合の差は「％」ではなく「ポイント」で表す。"
+      "explanation": "割合の差は「％」ではなく「ポイント」で表す。",
+      "set": "civ-05-m01"
     },
     {
       "level": "exam",
@@ -5387,7 +7222,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、令状を出す。"
         ]
       ],
-      "explanation": "えん罪を防ぐために、取り調べの録音・録画なども進められている。"
+      "explanation": "えん罪を防ぐために、取り調べの録音・録画なども進められている。",
+      "set": "civ-05-m09"
     },
     {
       "level": "exam",
@@ -5436,7 +7272,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、変わっている。"
         ]
       ],
-      "explanation": "障がいのある人もない人も、ともに働ける社会が求められている。"
+      "explanation": "障がいのある人もない人も、ともに働ける社会が求められている。",
+      "set": "civ-05-m10"
     },
     {
       "level": "exam",
@@ -5485,7 +7322,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "共生社会に向けた取り組みではない。"
         ]
       ],
-      "explanation": "さまざまな人がともに生きる社会を、共生社会という。"
+      "explanation": "さまざまな人がともに生きる社会を、共生社会という。",
+      "set": "civ-05-m11"
     },
     {
       "level": "exam",
@@ -5530,7 +7368,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "社会全体で取り組む問題である。"
         ]
       ],
-      "explanation": "部落差別の解消を目指して、1965年に同和対策審議会の答申が出された。"
+      "explanation": "部落差別の解消を目指して、1965年に同和対策審議会の答申が出された。",
+      "set": "civ-05-m12"
     },
     {
       "level": "exam",
@@ -5579,7 +7418,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、用意している。"
         ]
       ],
-      "explanation": "このようなくふうは、日本語に不慣れな人や子どもにも役立つ。"
+      "explanation": "このようなくふうは、日本語に不慣れな人や子どもにも役立つ。",
+      "set": "civ-05-m13"
     },
     {
       "level": "exam",
@@ -5677,7 +7517,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "結婚や子育てで仕事をやめたことを書いている。"
         ]
       ],
-      "explanation": "保育所の整備や育児休業の制度が、子育てと仕事の両立を助けている。"
+      "explanation": "保育所の整備や育児休業の制度が、子育てと仕事の両立を助けている。",
+      "set": "civ-05-m01"
     },
     {
       "level": "exam",
@@ -5710,7 +7551,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "平等なあつかいや働き続けられる環境を書いている。"
         ]
       ],
-      "explanation": "男女がともに家事や子育てを分担することも大切である。"
+      "explanation": "男女がともに家事や子育てを分担することも大切である。",
+      "set": "civ-05-m02"
     },
     {
       "level": "exam",
@@ -5735,7 +7577,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "だれに役立つかを書いている。"
         ]
       ],
-      "explanation": "点字ブロックは、目の不自由な人が安全に歩くのに役立つ。"
+      "explanation": "点字ブロックは、目の不自由な人が安全に歩くのに役立つ。",
+      "set": "civ-05-m04"
     },
     {
       "level": "exam",
@@ -5778,7 +7621,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国に保障を求める権利であることを書いている。"
         ]
       ],
-      "explanation": "社会権は、20世紀に認められるようになった権利である。"
+      "explanation": "社会権は、20世紀に認められるようになった権利である。",
+      "set": "civ-05-m06"
     },
     {
       "level": "exam",
@@ -5817,7 +7661,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "公共の福祉による制限の具体的な例を書いている。"
         ]
       ],
-      "explanation": "ほかにも、道路をつくるために土地を提供してもらうなどの例がある。"
+      "explanation": "ほかにも、道路をつくるために土地を提供してもらうなどの例がある。",
+      "set": "civ-05-m05"
     },
     {
       "level": "exam",
@@ -5843,7 +7688,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "不当なとらえ方や自白の強制を防ぐことを書いている。"
         ]
       ],
-      "explanation": "罪のない人が罰せられることを、えん罪という。"
+      "explanation": "罪のない人が罰せられることを、えん罪という。",
+      "set": "civ-05-m09"
     },
     {
       "level": "exam",
@@ -5864,6 +7710,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "駅",
             "駅名に番号や記号をつける"
+          ],
+          [
+            "病院",
+            "通訳を用意する"
           ]
         ]
       },
@@ -5878,7 +7728,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "自分ができる具体的な行動を書いている。"
         ]
       ],
-      "explanation": "たがいの文化を知ることが、共生の第一歩になる。"
+      "explanation": "たがいの文化を知ることが、共生の第一歩になる。",
+      "set": "civ-05-m13"
     },
     {
       "level": "exam",
@@ -5913,7 +7764,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "教育や法律など、社会全体の取り組みを書いている。"
         ]
       ],
-      "explanation": "差別に気づき、だまっていないことも大切である。"
+      "explanation": "差別に気づき、だまっていないことも大切である。",
+      "set": "civ-05-m12"
     },
     {
       "level": "exam",
@@ -5932,6 +7784,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "約34万人"
           ],
           [
+            "2015年",
+            "約45万人"
+          ],
+          [
             "2020年",
             "約58万人"
           ]
@@ -5948,7 +7804,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "具体的なくふうを書いている。"
         ]
       ],
-      "explanation": "一人一人に合わせた配慮を、合理的配慮という。"
+      "explanation": "一人一人に合わせた配慮を、合理的配慮という。",
+      "set": "civ-05-m10"
     },
     {
       "level": "exam",
@@ -5983,7 +7840,263 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "政治に意見を反映させ、人権を守ることを書いている。"
         ]
       ],
-      "explanation": "参政権には、最高裁判所の裁判官の国民審査や、憲法改正の国民投票もふくまれる。"
+      "explanation": "参政権には、最高裁判所の裁判官の国民審査や、憲法改正の国民投票もふくまれる。",
+      "set": "civ-05-m14"
+    },
+    {
+      "level": "exam",
+      "text": "平等権に関わる法律の表で、2013年に定められた法律の内容として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "平等権に関わる法律",
+        "columns": [
+          "年",
+          "法律",
+          "内容"
+        ],
+        "rows": [
+          [
+            "1985年",
+            "X",
+            "仕事での男女の差別を禁止する"
+          ],
+          [
+            "1999年",
+            "男女共同参画社会基本法",
+            "男女が対等に社会に参加する"
+          ],
+          [
+            "2013年",
+            "障害者差別解消法",
+            "障がいを理由とする差別をなくす"
+          ]
+        ]
+      },
+      "read": [
+        "表の2013年の行を見る。",
+        "障害者差別解消法で、障がいを理由とする差別をなくすと書かれている。"
+      ],
+      "choices": [
+        [
+          "障がいを理由とする差別をなくす",
+          "障害者差別解消法の内容。"
+        ],
+        [
+          "仕事での男女の差別を禁止する",
+          "表では、1985年の法律（X）の内容。"
+        ],
+        [
+          "男女が対等に社会に参加する",
+          "表では、1999年の法律の内容。"
+        ],
+        [
+          "外国人の選挙権を認める",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "障害者差別解消法は、一人一人に合わせた配慮（合理的配慮）を求めている。",
+      "added": true,
+      "set": "civ-05-m03"
+    },
+    {
+      "level": "exam",
+      "text": "人権を守るための権利の表で、参政権の内容として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "人権を守るための権利",
+        "columns": [
+          "権利",
+          "内容"
+        ],
+        "rows": [
+          [
+            "参政権",
+            "選挙で投票する、選挙に立候補する"
+          ],
+          [
+            "X",
+            "裁判を受ける、国に損害の賠償を求める"
+          ]
+        ]
+      },
+      "read": [
+        "表の「参政権」の行を見る。",
+        "選挙で投票する、選挙に立候補すると書かれている。"
+      ],
+      "choices": [
+        [
+          "選挙で投票する、選挙に立候補する",
+          "政治に参加する権利。"
+        ],
+        [
+          "裁判を受ける",
+          "表では、Xの権利（請求権）の内容。"
+        ],
+        [
+          "国に損害の賠償を求める",
+          "表では、Xの権利の内容。"
+        ],
+        [
+          "職業を自由に選ぶ",
+          "自由権の内容で、表にはない。"
+        ]
+      ],
+      "explanation": "参政権には、最高裁判所の裁判官の国民審査や、憲法改正の国民投票もふくまれる。",
+      "added": true,
+      "set": "civ-05-m07"
+    },
+    {
+      "level": "exam",
+      "text": "平等権に関わる法律の年表で、1997年に定められた法律はどれか。",
+      "figure": {
+        "type": "timeline",
+        "caption": "平等権に関わる法律",
+        "groups": [
+          {
+            "events": [
+              [
+                "1985年",
+                "男女雇用機会均等法"
+              ],
+              [
+                "1997年",
+                "アイヌ文化振興法"
+              ],
+              [
+                "1999年",
+                "男女共同参画社会基本法"
+              ],
+              [
+                "2013年",
+                "障害者差別解消法"
+              ]
+            ]
+          }
+        ]
+      },
+      "read": [
+        "年表の1997年の行を見る。",
+        "アイヌ文化振興法と書かれている。"
+      ],
+      "choices": [
+        [
+          "アイヌ文化振興法",
+          "アイヌの人々の文化の振興を図る法律。"
+        ],
+        [
+          "男女雇用機会均等法",
+          "年表では、1985年。"
+        ],
+        [
+          "男女共同参画社会基本法",
+          "年表では、1999年。"
+        ],
+        [
+          "障害者差別解消法",
+          "年表では、2013年。"
+        ]
+      ],
+      "explanation": "2019年には、アイヌの人々を先住民族と明記したアイヌ施策推進法が定められた。",
+      "added": true,
+      "set": "civ-05-m08"
+    },
+    {
+      "level": "exam",
+      "text": "共生社会に向けた取り組みの表で、外国人に向けた取り組みとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "共生社会に向けた取り組み",
+        "columns": [
+          "対象",
+          "取り組み"
+        ],
+        "rows": [
+          [
+            "アイヌの人々",
+            "2019年に、先住民族と法律で明記する"
+          ],
+          [
+            "外国人",
+            "案内を多言語で示す"
+          ],
+          [
+            "障がいのある人",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「外国人」の行を見る。",
+        "案内を多言語で示すと書かれている。"
+      ],
+      "choices": [
+        [
+          "案内を多言語で示す",
+          "いくつもの言葉で案内を出す。"
+        ],
+        [
+          "先住民族と法律で明記する",
+          "表では、アイヌの人々に向けた取り組み。"
+        ],
+        [
+          "段差をなくす",
+          "表では、障がいのある人に向けた取り組み（X）にあたる。"
+        ],
+        [
+          "外国人の入国を禁止する",
+          "共生社会の取り組みではない。"
+        ]
+      ],
+      "explanation": "共生社会とは、ちがいをこえて、だれもが共に生きる社会である。",
+      "added": true,
+      "set": "civ-05-m11"
+    },
+    {
+      "level": "exam",
+      "text": "人権を守るための権利の表で、請求権の内容として示されていないものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "人権を守るための権利",
+        "columns": [
+          "権利",
+          "内容"
+        ],
+        "rows": [
+          [
+            "参政権",
+            "選挙で投票する、選挙に立候補する"
+          ],
+          [
+            "請求権",
+            "裁判を受ける、国に損害の賠償を求める"
+          ]
+        ]
+      },
+      "read": [
+        "表の「請求権」の行を見る。",
+        "裁判を受けることと、国に損害の賠償を求めることが書かれている。"
+      ],
+      "choices": [
+        [
+          "選挙に立候補する",
+          "表では、参政権の内容。"
+        ],
+        [
+          "裁判を受ける",
+          "表では、請求権の内容。"
+        ],
+        [
+          "国に損害の賠償を求める",
+          "表では、請求権の内容。"
+        ],
+        [
+          "裁判を受けて、権利の救済を求める",
+          "請求権の考え方にあてはまる。"
+        ]
+      ],
+      "explanation": "請求権は、人権が侵されたときに救済を求めるための権利である。",
+      "added": true,
+      "set": "civ-05-m14"
     }
   ],
   'civ-06': [
@@ -6043,7 +8156,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "自分の生き方を決める権利。"
         ]
       ],
-      "explanation": "新しい人権は、日本国憲法に直接は書かれていない。"
+      "explanation": "新しい人権は、日本国憲法に直接は書かれていない。",
+      "set": "civ-06-m01"
     },
     {
       "level": "exam",
@@ -6101,7 +8215,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "私生活を守る権利。"
         ]
       ],
-      "explanation": "臓器提供の意思表示カードも、自己決定権を尊重するものである。"
+      "explanation": "臓器提供の意思表示カードも、自己決定権を尊重するものである。",
+      "set": "civ-06-m01"
     },
     {
       "level": "exam",
@@ -6159,7 +8274,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "私生活を守る権利。"
         ]
       ],
-      "explanation": "国では、1999年に情報公開法が定められた。"
+      "explanation": "国では、1999年に情報公開法が定められた。",
+      "set": "civ-06-m01"
     },
     {
       "level": "exam",
@@ -6222,7 +8338,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、変わっている。"
         ]
       ],
-      "explanation": "情報公開は、国民が政治を監視するためにも大切である。"
+      "explanation": "情報公開は、国民が政治を監視するためにも大切である。",
+      "set": "civ-06-m02"
     },
     {
       "level": "exam",
@@ -6274,7 +8391,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "15÷5＝3。",
         "答えは3倍。"
       ],
-      "explanation": "情報公開の制度は、地方公共団体でも条例で整えられている。"
+      "explanation": "情報公開の制度は、地方公共団体でも条例で整えられている。",
+      "set": "civ-06-m02"
     },
     {
       "level": "exam",
@@ -6327,7 +8445,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "女性への差別をなくす条約。"
         ]
       ],
-      "explanation": "世界人権宣言に法的な拘束力を持たせるため、国際人権規約がつくられた。"
+      "explanation": "世界人権宣言に法的な拘束力を持たせるため、国際人権規約がつくられた。",
+      "set": "civ-06-m03"
     },
     {
       "level": "exam",
@@ -6381,7 +8500,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "1989年で、最も新しい。"
         ]
       ],
-      "explanation": "日本は、女子差別撤廃条約を結ぶために、男女雇用機会均等法を定めた。"
+      "explanation": "日本は、女子差別撤廃条約を結ぶために、男女雇用機会均等法を定めた。",
+      "set": "civ-06-m03"
     },
     {
       "level": "exam",
@@ -6434,7 +8554,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "選挙で投票する権利。"
         ]
       ],
-      "explanation": "日本は、1994年に子どもの権利条約を批准した。"
+      "explanation": "日本は、1994年に子どもの権利条約を批准した。",
+      "set": "civ-06-m04"
     },
     {
       "level": "exam",
@@ -6469,7 +8590,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "契約を取り消す制度。"
         ]
       ],
-      "explanation": "環境アセスメントは、環境権を守るための取り組みである。"
+      "explanation": "環境アセスメントは、環境権を守るための取り組みである。",
+      "set": "civ-06-m05"
     },
     {
       "level": "exam",
@@ -6514,7 +8636,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "プライバシーを侵す。"
         ]
       ],
-      "explanation": "2003年に個人情報保護法が定められた。"
+      "explanation": "2003年に個人情報保護法が定められた。",
+      "set": "civ-06-m06"
     },
     {
       "level": "exam",
@@ -6559,7 +8682,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "どちらも認められている。"
         ]
       ],
-      "explanation": "実際に、モデルとなった人のプライバシーの侵害を認め、出版を差し止めた裁判がある。"
+      "explanation": "実際に、モデルとなった人のプライバシーの侵害を認め、出版を差し止めた裁判がある。",
+      "set": "civ-06-m07"
     },
     {
       "level": "exam",
@@ -6604,7 +8728,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、政府開発援助。"
         ]
       ],
-      "explanation": "NGOは、人権や環境、貧困などの問題に取り組んでいる。"
+      "explanation": "NGOは、人権や環境、貧困などの問題に取り組んでいる。",
+      "set": "civ-06-m08"
     },
     {
       "level": "exam",
@@ -6651,7 +8776,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、最も低い。"
         ]
       ],
-      "explanation": "自分の意思を示しておくことは、家族の判断を助けることにもつながる。"
+      "explanation": "自分の意思を示しておくことは、家族の判断を助けることにもつながる。",
+      "set": "civ-06-m09"
     },
     {
       "level": "exam",
@@ -6700,7 +8826,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、同意が必要。"
         ]
       ],
-      "explanation": "顔写真などをみだりに撮影・公開されない権利を、肖像権という。"
+      "explanation": "顔写真などをみだりに撮影・公開されない権利を、肖像権という。",
+      "set": "civ-06-m10"
     },
     {
       "level": "exam",
@@ -6735,7 +8862,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "財産を持つ権利。"
         ]
       ],
-      "explanation": "環境権は、日本国憲法第13条の幸福追求権や第25条の生存権を根拠に主張される。"
+      "explanation": "環境権は、日本国憲法第13条の幸福追求権や第25条の生存権を根拠に主張される。",
+      "set": "civ-06-m11"
     },
     {
       "level": "exam",
@@ -6780,7 +8908,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "主に環境権の背景である。"
         ]
       ],
-      "explanation": "社会の変化にともなって、新しい人権が主張されるようになった。"
+      "explanation": "社会の変化にともなって、新しい人権が主張されるようになった。",
+      "set": "civ-06-m12"
     },
     {
       "level": "exam",
@@ -6825,7 +8954,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "守られていない子どもがいる。"
         ]
       ],
-      "explanation": "ユニセフは、子どもの命と権利を守る活動をしている。"
+      "explanation": "ユニセフは、子どもの命と権利を守る活動をしている。",
+      "set": "civ-06-m13"
     },
     {
       "level": "exam",
@@ -6877,7 +9007,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "新しい問題が起きたことにふれている。"
         ]
       ],
-      "explanation": "新しい人権は、憲法第13条の幸福追求権などを根拠に主張されている。"
+      "explanation": "新しい人権は、憲法第13条の幸福追求権などを根拠に主張されている。",
+      "set": "civ-06-m01"
     },
     {
       "level": "exam",
@@ -6930,7 +9061,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国民が政治を監視し、判断できることを書いている。"
         ]
       ],
-      "explanation": "情報公開は、知る権利を保障するための制度である。"
+      "explanation": "情報公開は、知る権利を保障するための制度である。",
+      "set": "civ-06-m02"
     },
     {
       "level": "exam",
@@ -6956,7 +9088,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "環境の悪化を前もって防ぐことを書いている。"
         ]
       ],
-      "explanation": "日本では、1997年に環境影響評価法が定められた。"
+      "explanation": "日本では、1997年に環境影響評価法が定められた。",
+      "set": "civ-06-m05"
     },
     {
       "level": "exam",
@@ -6991,7 +9124,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "個人情報の保護や、傷つける書きこみをしないことを書いている。"
         ]
       ],
-      "explanation": "自分の個人情報を不用意に公開しないことも大切である。"
+      "explanation": "自分の個人情報を不用意に公開しないことも大切である。",
+      "set": "civ-06-m06"
     },
     {
       "level": "exam",
@@ -7007,11 +9141,11 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "rows": [
           [
             "小説の作者",
-            "実在の人物をモデルにした小説を出版したい"
+            "実在の人物をモデルにした小説を出版したい（表現の自由）"
           ],
           [
             "モデルの人物",
-            "私生活を勝手に書かれたくない"
+            "私生活を勝手に書かれたくない（プライバシーの権利）"
           ]
         ]
       },
@@ -7026,7 +9160,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "両方の権利のバランスを考えることを書いている。"
         ]
       ],
-      "explanation": "権利の対立は、公共の福祉の考え方で調整される。"
+      "explanation": "権利の対立は、公共の福祉の考え方で調整される。",
+      "set": "civ-06-m07"
     },
     {
       "level": "exam",
@@ -7069,7 +9204,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国の中だけでは守られないことや、平和につながることを書いている。"
         ]
       ],
-      "explanation": "第二次世界大戦では、人権が大きく侵された。"
+      "explanation": "第二次世界大戦では、人権が大きく侵された。",
+      "set": "civ-06-m03"
     },
     {
       "level": "exam",
@@ -7112,7 +9248,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "子どもが意見を表したり、参加したりする具体的な例を書いている。"
         ]
       ],
-      "explanation": "子どもも、自分に関わることに意見を表す権利がある。"
+      "explanation": "子どもも、自分に関わることに意見を表す権利がある。",
+      "set": "civ-06-m14"
     },
     {
       "level": "exam",
@@ -7149,7 +9286,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "自分の考えにもとづいて決められることを書いている。"
         ]
       ],
-      "explanation": "提供しないという意思を示すことも、自己決定権の尊重である。"
+      "explanation": "提供しないという意思を示すことも、自己決定権の尊重である。",
+      "set": "civ-06-m09"
     },
     {
       "level": "exam",
@@ -7175,7 +9313,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "両方の利益に配慮した具体的な解決策を書いている。"
         ]
       ],
-      "explanation": "実際に、夜間の発着を制限している空港がある。"
+      "explanation": "実際に、夜間の発着を制限している空港がある。",
+      "set": "civ-06-m11"
     },
     {
       "level": "exam",
@@ -7210,7 +9349,263 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "条約や国際機関・NGOの活動などを書いている。"
         ]
       ],
-      "explanation": "日本も、政府開発援助（ODA）などで教育の支援を行っている。"
+      "explanation": "日本も、政府開発援助（ODA）などで教育の支援を行っている。",
+      "set": "civ-06-m13"
+    },
+    {
+      "level": "exam",
+      "text": "子どもの権利条約の4つの柱の表で、「暴力や搾取から守られる」権利はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "子どもの権利条約の4つの柱",
+        "columns": [
+          "権利",
+          "内容"
+        ],
+        "rows": [
+          [
+            "生きる権利",
+            "命が守られる"
+          ],
+          [
+            "育つ権利",
+            "教育を受け、能力をのばす"
+          ],
+          [
+            "守られる権利",
+            "暴力や搾取から守られる"
+          ],
+          [
+            "X",
+            "自由に意見を表し、活動に参加する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内容」の列から、その文を探す。",
+        "その行の権利は、守られる権利である。"
+      ],
+      "choices": [
+        [
+          "守られる権利",
+          "子どもを暴力や、働かされることから守る。"
+        ],
+        [
+          "生きる権利",
+          "表では、命が守られる権利。"
+        ],
+        [
+          "育つ権利",
+          "表では、教育を受け、能力をのばす権利。"
+        ],
+        [
+          "参加する権利",
+          "表のXの権利で、意見を表し活動に参加する。"
+        ]
+      ],
+      "explanation": "子どもの権利条約は、子どもを権利を持つ主体として位置づけている。",
+      "added": true,
+      "set": "civ-06-m04"
+    },
+    {
+      "level": "exam",
+      "text": "人権を守るために活動する団体の表で、国際連合の機関の例として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "人権を守るために活動する団体",
+        "columns": [
+          "団体の種類",
+          "例"
+        ],
+        "rows": [
+          [
+            "国際連合の機関",
+            "ユニセフ（国連児童基金）"
+          ],
+          [
+            "X（非政府組織）",
+            "アムネスティ・インターナショナル"
+          ]
+        ]
+      },
+      "read": [
+        "表の「国際連合の機関」の行を見る。",
+        "ユニセフ（国連児童基金）と書かれている。"
+      ],
+      "choices": [
+        [
+          "ユニセフ",
+          "子どもの命と権利を守る活動をしている。"
+        ],
+        [
+          "アムネスティ・インターナショナル",
+          "表では、Xの団体（非政府組織）の例。"
+        ],
+        [
+          "国境なき医師団",
+          "民間の団体で、表にはない。"
+        ],
+        [
+          "青年海外協力隊",
+          "日本の取り組みで、表にはない。"
+        ]
+      ],
+      "explanation": "国際連合の機関と民間の団体が、協力して人権を守る活動をしている。",
+      "added": true,
+      "set": "civ-06-m08"
+    },
+    {
+      "level": "exam",
+      "text": "プライバシーを守る取り組みの表で、学校の取り組みとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "プライバシーを守る取り組み",
+        "columns": [
+          "場面",
+          "取り組み"
+        ],
+        "rows": [
+          [
+            "会社",
+            "集めた個人情報を、目的のほかに使わない"
+          ],
+          [
+            "学校",
+            "名簿を外部に出さない"
+          ],
+          [
+            "インターネット",
+            "本人の同意なく写真をのせない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「学校」の行を見る。",
+        "名簿を外部に出さないと書かれている。"
+      ],
+      "choices": [
+        [
+          "名簿を外部に出さない",
+          "児童・生徒の個人情報を守る。"
+        ],
+        [
+          "集めた個人情報を、目的のほかに使わない",
+          "表では、会社の取り組み。"
+        ],
+        [
+          "本人の同意なく写真をのせない",
+          "表では、インターネットの取り組み。"
+        ],
+        [
+          "名簿をだれにでも配る",
+          "取り組みとは逆の内容。"
+        ]
+      ],
+      "explanation": "個人情報保護法は、個人情報を正しくあつかうためのきまりを定めている。",
+      "added": true,
+      "set": "civ-06-m10"
+    },
+    {
+      "level": "exam",
+      "text": "新しい人権が主張された背景の表で、公害が起きて環境が悪化したことから主張された権利はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "新しい人権が主張された背景",
+        "columns": [
+          "社会の変化",
+          "主張された権利"
+        ],
+        "rows": [
+          [
+            "公害が起き、環境が悪化した",
+            "環境権"
+          ],
+          [
+            "X",
+            "プライバシーの権利"
+          ]
+        ]
+      },
+      "read": [
+        "表の1行目を見る。",
+        "主張された権利は、環境権である。"
+      ],
+      "choices": [
+        [
+          "環境権",
+          "良い環境の中で生活する権利。"
+        ],
+        [
+          "プライバシーの権利",
+          "表では、Xの社会の変化から主張された権利。"
+        ],
+        [
+          "知る権利",
+          "表には書かれていない。"
+        ],
+        [
+          "自己決定権",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "新しい人権は、社会の変化によって生まれた問題に対応して主張されてきた。",
+      "added": true,
+      "set": "civ-06-m12"
+    },
+    {
+      "level": "exam",
+      "text": "子どもの権利条約の表で、「教育を受け、能力をのばす」権利はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "子どもの権利条約",
+        "columns": [
+          "権利",
+          "内容"
+        ],
+        "rows": [
+          [
+            "生きる権利",
+            "命が守られる"
+          ],
+          [
+            "育つ権利",
+            "教育を受け、能力をのばす"
+          ],
+          [
+            "守られる権利",
+            "暴力や搾取から守られる"
+          ],
+          [
+            "参加する権利",
+            "自由に意見を表し、活動に参加する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内容」の列から、その文を探す。",
+        "その行の権利は、育つ権利である。"
+      ],
+      "choices": [
+        [
+          "育つ権利",
+          "教育を受けたり、休んだり遊んだりして、のびのびと育つ権利。"
+        ],
+        [
+          "生きる権利",
+          "命が守られる権利。"
+        ],
+        [
+          "守られる権利",
+          "暴力や搾取から守られる権利。"
+        ],
+        [
+          "参加する権利",
+          "意見を表し、活動に参加する権利。"
+        ]
+      ],
+      "explanation": "日本は、1994年に子どもの権利条約を批准した。",
+      "added": true,
+      "set": "civ-06-m14"
     }
   ],
   'civ-07': [
@@ -7275,7 +9670,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "上位5つのうち、A党は2つ。"
         ]
       ],
-      "explanation": "日本では、衆議院と参議院の比例代表制の選挙で、ドント式が使われている。"
+      "explanation": "日本では、衆議院と参議院の比例代表制の選挙で、ドント式が使われている。",
+      "set": "civ-07-m01"
     },
     {
       "level": "exam",
@@ -7327,7 +9723,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "C党の数は、480が4番目に入る。",
         "C党の240は入らないので、1議席。"
       ],
-      "explanation": "この例では、A党2議席・B党2議席・C党1議席となる。"
+      "explanation": "この例では、A党2議席・B党2議席・C党1議席となる。",
+      "set": "civ-07-m01"
     },
     {
       "level": "exam",
@@ -7375,7 +9772,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、比例代表制のしくみ。"
         ]
       ],
-      "explanation": "衆議院議員の選挙は、小選挙区制と比例代表制を組み合わせている（小選挙区比例代表並立制）。"
+      "explanation": "衆議院議員の選挙は、小選挙区制と比例代表制を組み合わせている（小選挙区比例代表並立制）。",
+      "set": "civ-07-m02"
     },
     {
       "level": "exam",
@@ -7422,7 +9820,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、変わっている。"
         ]
       ],
-      "explanation": "一票の格差は、法の下の平等に反するとして、裁判で争われてきた。"
+      "explanation": "一票の格差は、法の下の平等に反するとして、裁判で争われてきた。",
+      "set": "civ-07-m03"
     },
     {
       "level": "exam",
@@ -7458,7 +9857,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "46÷23＝2。",
         "答えは2倍。"
       ],
-      "explanation": "Z区の有権者の1票は、X区の有権者の1票の2倍の重みを持つことになる。"
+      "explanation": "Z区の有権者の1票は、X区の有権者の1票の2倍の重みを持つことになる。",
+      "set": "civ-07-m03"
     },
     {
       "level": "exam",
@@ -7511,7 +9911,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表の4行目にある。"
         ]
       ],
-      "explanation": "日本では、2016年から18歳以上の国民が選挙権を持つようになった。"
+      "explanation": "日本では、2016年から18歳以上の国民が選挙権を持つようになった。",
+      "set": "civ-07-m04"
     },
     {
       "level": "exam",
@@ -7582,7 +9983,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、80％に届いていない。"
         ]
       ],
-      "explanation": "期日前投票など、投票しやすくする制度も整えられている。"
+      "explanation": "期日前投票など、投票しやすくする制度も整えられている。",
+      "set": "civ-07-m05"
     },
     {
       "level": "exam",
@@ -7618,7 +10020,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "政党に属さないこと。"
         ]
       ],
-      "explanation": "複数の政党が協力して内閣をつくることを、連立政権という。"
+      "explanation": "複数の政党が協力して内閣をつくることを、連立政権という。",
+      "set": "civ-07-m06"
     },
     {
       "level": "exam",
@@ -7663,7 +10066,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "権力を分けるしくみ。"
         ]
       ],
-      "explanation": "国の人口が多い現代では、間接民主制が中心である。"
+      "explanation": "国の人口が多い現代では、間接民主制が中心である。",
+      "set": "civ-07-m07"
     },
     {
       "level": "exam",
@@ -7712,7 +10116,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、情報をもとに意見を持つ。"
         ]
       ],
-      "explanation": "メディアの情報を批判的に読み解く力を、メディアリテラシーという。"
+      "explanation": "メディアの情報を批判的に読み解く力を、メディアリテラシーという。",
+      "set": "civ-07-m08"
     },
     {
       "level": "exam",
@@ -7747,7 +10152,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "1人だけが当選した。"
         ]
       ],
-      "explanation": "死票を少なくするために、比例代表制が組み合わされている。"
+      "explanation": "死票を少なくするために、比例代表制が組み合わされている。",
+      "set": "civ-07-m09"
     },
     {
       "level": "exam",
@@ -7801,7 +10207,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2015年で、最も新しい。"
         ]
       ],
-      "explanation": "18歳選挙権は、2016年の参議院議員選挙から実施された。"
+      "explanation": "18歳選挙権は、2016年の参議院議員選挙から実施された。",
+      "set": "civ-07-m10"
     },
     {
       "level": "exam",
@@ -7850,7 +10257,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、変わっている。"
         ]
       ],
-      "explanation": "期日前投票は、投票日の前に、指定の場所で投票できる制度である。"
+      "explanation": "期日前投票は、投票日の前に、指定の場所で投票できる制度である。",
+      "set": "civ-07-m11"
     },
     {
       "level": "exam",
@@ -7895,7 +10303,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、内閣の役割。"
         ]
       ],
-      "explanation": "政党が政権をとったときに実行する政策を、選挙の前に示したものを政権公約という。"
+      "explanation": "政党が政権をとったときに実行する政策を、選挙の前に示したものを政権公約という。",
+      "set": "civ-07-m12"
     },
     {
       "level": "exam",
@@ -7943,7 +10352,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、小選挙区制の特色。"
         ]
       ],
-      "explanation": "比例代表制では、政党が多くなり、政治が不安定になりやすいという面もある。"
+      "explanation": "比例代表制では、政党が多くなり、政治が不安定になりやすいという面もある。",
+      "set": "civ-07-m02"
     },
     {
       "level": "exam",
@@ -7988,7 +10398,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、できない。"
         ]
       ],
-      "explanation": "インターネットの選挙運動では、うその情報に気をつける必要がある。"
+      "explanation": "インターネットの選挙運動では、うその情報に気をつける必要がある。",
+      "set": "civ-07-m13"
     },
     {
       "level": "exam",
@@ -8041,7 +10452,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "衆議院議員や市町村長の年齢。"
         ]
       ],
-      "explanation": "選挙権は18歳以上だが、被選挙権は選挙ごとに年齢が決まっている。"
+      "explanation": "選挙権は18歳以上だが、被選挙権は選挙ごとに年齢が決まっている。",
+      "set": "civ-07-m14"
     },
     {
       "level": "exam",
@@ -8082,7 +10494,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "法の下の平等に反することにふれている。"
         ]
       ],
-      "explanation": "国会は、選挙区の区割りや定数を見直して、格差を小さくしてきた。"
+      "explanation": "国会は、選挙区の区割りや定数を見直して、格差を小さくしてきた。",
+      "set": "civ-07-m03"
     },
     {
       "level": "exam",
@@ -8143,7 +10556,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国民全体の意見が反映されないことを書いている。"
         ]
       ],
-      "explanation": "選挙は、国民が政治に参加する最も大切な機会である。"
+      "explanation": "選挙は、国民が政治に参加する最も大切な機会である。",
+      "set": "civ-07-m05"
     },
     {
       "level": "exam",
@@ -8181,7 +10595,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "それぞれの課題を補い合うことを書いている。"
         ]
       ],
-      "explanation": "参議院議員の選挙は、選挙区制と比例代表制で行われる。"
+      "explanation": "参議院議員の選挙は、選挙区制と比例代表制で行われる。",
+      "set": "civ-07-m02"
     },
     {
       "level": "exam",
@@ -8207,7 +10622,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "死票が多く、意見が反映されないことを書いている。"
         ]
       ],
-      "explanation": "小選挙区制は、政権が安定しやすいという良い点もある。"
+      "explanation": "小選挙区制は、政権が安定しやすいという良い点もある。",
+      "set": "civ-07-m09"
     },
     {
       "level": "exam",
@@ -8226,6 +10642,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "テレビや新聞、インターネットが情報を伝える"
           ],
           [
+            "意見",
+            "人々が情報をもとに意見を持つ"
+          ],
+          [
             "世論",
             "多くの人に共有された意見が政治に影響する"
           ]
@@ -8242,7 +10662,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "情報を比べ、自分で判断することを書いている。"
         ]
       ],
-      "explanation": "メディアは、政治を監視する役割も持っている。"
+      "explanation": "メディアは、政治を監視する役割も持っている。",
+      "set": "civ-07-m08"
     },
     {
       "level": "exam",
@@ -8261,6 +10682,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "約900万人"
           ],
           [
+            "2014年",
+            "約1300万人"
+          ],
+          [
             "2021年",
             "約2000万人"
           ]
@@ -8277,7 +10702,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "投票日に行けない人も投票できるようにすることを書いている。"
         ]
       ],
-      "explanation": "外国にいる人が投票できる在外投票の制度もある。"
+      "explanation": "外国にいる人が投票できる在外投票の制度もある。",
+      "set": "civ-07-m11"
     },
     {
       "level": "exam",
@@ -8303,7 +10729,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "投票先を選ぶ手がかりになることを書いている。"
         ]
       ],
-      "explanation": "選挙の後に、公約が実行されているかを確かめることも大切である。"
+      "explanation": "選挙の後に、公約が実行されているかを確かめることも大切である。",
+      "set": "civ-07-m15"
     },
     {
       "level": "exam",
@@ -8322,7 +10749,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "人々が直接話し合って決める"
           ],
           [
-            "間接民主制",
+            "X",
             "選挙で選んだ代表者が、議会で話し合って決める"
           ]
         ]
@@ -8338,7 +10765,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "人口が多く、全員が直接話し合うのがむずかしいことを書いている。"
         ]
       ],
-      "explanation": "憲法改正の国民投票や、地方の住民投票は、直接民主制の考え方を取り入れたものである。"
+      "explanation": "憲法改正の国民投票や、地方の住民投票は、直接民主制の考え方を取り入れたものである。",
+      "set": "civ-07-m07"
     },
     {
       "level": "exam",
@@ -8373,7 +10801,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "若い世代の意見が政治に反映されることを書いている。"
         ]
       ],
-      "explanation": "選挙は、自分たちの将来の社会を選ぶ機会でもある。"
+      "explanation": "選挙は、自分たちの将来の社会を選ぶ機会でもある。",
+      "set": "civ-07-m16"
     },
     {
       "level": "exam",
@@ -8418,7 +10847,490 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "得票数に応じて議席が配分されていることを書いている。"
         ]
       ],
-      "explanation": "比例代表制は、得票数に比例して議席を配分するので、民意を反映しやすい。"
+      "explanation": "比例代表制は、得票数に比例して議席を配分するので、民意を反映しやすい。",
+      "set": "civ-07-m17"
+    },
+    {
+      "level": "exam",
+      "text": "選挙の4つの原則の表で、「だれに投票したかを知られない」原則はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "選挙の4つの原則",
+        "columns": [
+          "原則",
+          "内容"
+        ],
+        "rows": [
+          [
+            "普通選挙",
+            "一定の年齢以上のすべての国民が選挙権を持つ"
+          ],
+          [
+            "平等選挙",
+            "1人1票"
+          ],
+          [
+            "X",
+            "代表者を直接選ぶ"
+          ],
+          [
+            "秘密選挙",
+            "だれに投票したかを知られない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内容」の列から、その文を探す。",
+        "その行の原則は、秘密選挙である。"
+      ],
+      "choices": [
+        [
+          "秘密選挙",
+          "投票の秘密が守られ、自由に投票できる。"
+        ],
+        [
+          "普通選挙",
+          "一定の年齢以上のすべての国民が選挙権を持つ原則。"
+        ],
+        [
+          "平等選挙",
+          "1人1票の原則。"
+        ],
+        [
+          "直接選挙",
+          "表のXの原則で、代表者を直接選ぶ。"
+        ]
+      ],
+      "explanation": "選挙の4つの原則は、公正な選挙を行うための基本である。",
+      "added": true,
+      "set": "civ-07-m04"
+    },
+    {
+      "level": "exam",
+      "text": "政党と政治の流れで、政党が選挙の前に示すものとして書かれているものはどれか。",
+      "figure": {
+        "type": "chain",
+        "caption": "政党と政治",
+        "items": [
+          "政党が政策を公約として示す",
+          "選挙で多くの議席を得る",
+          "X として内閣をつくる"
+        ]
+      },
+      "read": [
+        "流れの1番目を見る。",
+        "政党が政策を公約として示すと書かれている。"
+      ],
+      "choices": [
+        [
+          "公約",
+          "選挙で約束する政策。"
+        ],
+        [
+          "判決",
+          "裁判所が示すもの。"
+        ],
+        [
+          "条例",
+          "地方公共団体のきまり。"
+        ],
+        [
+          "予算",
+          "国の収入と支出の計画。"
+        ]
+      ],
+      "explanation": "公約は、有権者が投票先を選ぶ手がかりになる。",
+      "added": true,
+      "set": "civ-07-m06"
+    },
+    {
+      "level": "exam",
+      "text": "民主政治の2つの方法の表で、直接民主制の説明として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "民主政治の2つの方法",
+        "columns": [
+          "方法",
+          "内容"
+        ],
+        "rows": [
+          [
+            "直接民主制",
+            "人々が直接話し合って決める"
+          ],
+          [
+            "X",
+            "選挙で選んだ代表者が、議会で話し合って決める"
+          ]
+        ]
+      },
+      "read": [
+        "表の「直接民主制」の行を見る。",
+        "人々が直接話し合って決めると書かれている。"
+      ],
+      "choices": [
+        [
+          "人々が直接話し合って決める",
+          "古代ギリシャのアテネの民会がその例。"
+        ],
+        [
+          "選挙で選んだ代表者が、議会で決める",
+          "表では、Xの方法（間接民主制）の説明。"
+        ],
+        [
+          "国王が1人で決める",
+          "民主政治ではない。"
+        ],
+        [
+          "裁判所が決める",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "地方自治の住民投票などには、直接民主制の考え方が取り入れられている。",
+      "added": true,
+      "set": "civ-07-m07"
+    },
+    {
+      "level": "exam",
+      "text": "選挙権の広がりの表で、女性に初めて選挙権が認められたのは何年か。",
+      "figure": {
+        "type": "table",
+        "caption": "選挙権の広がり",
+        "columns": [
+          "できごと",
+          "年"
+        ],
+        "rows": [
+          [
+            "直接国税15円以上を納める25歳以上の男子に選挙権",
+            "1889年"
+          ],
+          [
+            "25歳以上のすべての男子に選挙権",
+            "1925年"
+          ],
+          [
+            "20歳以上のすべての男女に選挙権",
+            "1945年"
+          ],
+          [
+            "18歳以上のすべての男女に選挙権",
+            "2015年"
+          ]
+        ]
+      },
+      "read": [
+        "表で、「男女」と書かれた最初の行を探す。",
+        "1945年に、20歳以上のすべての男女に選挙権が認められた。"
+      ],
+      "choices": [
+        [
+          "1945年",
+          "戦後の改革で、女性の選挙権が認められた。"
+        ],
+        [
+          "1889年",
+          "直接国税15円以上を納める25歳以上の男子だけ。"
+        ],
+        [
+          "1925年",
+          "25歳以上のすべての男子だけ。"
+        ],
+        [
+          "2015年",
+          "18歳以上に広げられた年。"
+        ]
+      ],
+      "explanation": "1946年の衆議院議員総選挙で、初めて女性の国会議員が生まれた。",
+      "added": true,
+      "set": "civ-07-m10"
+    },
+    {
+      "level": "exam",
+      "text": "与党と野党の表で、与党の役割として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "与党と野党",
+        "columns": [
+          "政党",
+          "役割"
+        ],
+        "rows": [
+          [
+            "与党",
+            "内閣をつくり、政策を実行する"
+          ],
+          [
+            "野党",
+            "与党の政策を批判し、監視する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「与党」の行を見る。",
+        "内閣をつくり、政策を実行すると書かれている。"
+      ],
+      "choices": [
+        [
+          "内閣をつくり、政策を実行する",
+          "政権をになう政党の役割。"
+        ],
+        [
+          "与党の政策を批判し、監視する",
+          "表では、野党の役割。"
+        ],
+        [
+          "法律が憲法に違反していないか判断する",
+          "資料では、裁判所の役割。"
+        ],
+        [
+          "選挙を管理する",
+          "選挙管理委員会の仕事。"
+        ]
+      ],
+      "explanation": "与党は、国会で多くの議席をしめる政党である。",
+      "added": true,
+      "set": "civ-07-m12"
+    },
+    {
+      "level": "exam",
+      "text": "インターネットを使った選挙運動の表で、できることとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "インターネットを使った選挙運動",
+        "columns": [
+          "できること",
+          "できないこと"
+        ],
+        "rows": [
+          [
+            "候補者がウェブサイトで政策を発信する",
+            "18歳未満の人が選挙運動をする"
+          ],
+          [
+            "有権者がSNSで候補者を応援する",
+            "有権者が電子メールで選挙運動をする"
+          ]
+        ]
+      },
+      "read": [
+        "表の左の列が「できること」である。",
+        "候補者のウェブサイトでの発信と、有権者のSNSでの応援が書かれている。"
+      ],
+      "choices": [
+        [
+          "有権者がSNSで候補者を応援する",
+          "2013年から認められた。"
+        ],
+        [
+          "18歳未満の人が選挙運動をする",
+          "表では、できないこと。"
+        ],
+        [
+          "有権者が電子メールで選挙運動をする",
+          "表では、できないこと。"
+        ],
+        [
+          "投票をインターネットで行う",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "インターネットを使った選挙運動では、まちがった情報に気をつける必要がある。",
+      "added": true,
+      "set": "civ-07-m13"
+    },
+    {
+      "level": "exam",
+      "text": "日本の主な選挙の表で、被選挙権が25歳以上の選挙にあたらないものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本の主な選挙（被選挙権）",
+        "columns": [
+          "選挙",
+          "被選挙権"
+        ],
+        "rows": [
+          [
+            "衆議院議員",
+            "25歳以上"
+          ],
+          [
+            "参議院議員",
+            "X歳以上"
+          ],
+          [
+            "市町村長",
+            "25歳以上"
+          ],
+          [
+            "都道府県知事",
+            "30歳以上"
+          ]
+        ]
+      },
+      "read": [
+        "表の「被選挙権」の列を見る。",
+        "衆議院議員と市町村長は25歳以上、都道府県知事は30歳以上である。"
+      ],
+      "choices": [
+        [
+          "都道府県知事",
+          "被選挙権は30歳以上。"
+        ],
+        [
+          "衆議院議員",
+          "表では、25歳以上。"
+        ],
+        [
+          "市町村長",
+          "表では、25歳以上。"
+        ],
+        [
+          "市町村議会の議員",
+          "25歳以上で、表にはないがあてはまる。"
+        ]
+      ],
+      "explanation": "立候補できる年齢（被選挙権）は、選挙によってちがう。",
+      "added": true,
+      "set": "civ-07-m14"
+    },
+    {
+      "level": "exam",
+      "text": "政党と政治の流れで、選挙で多くの議席を得た政党が行うこととして示されていることはどれか。",
+      "figure": {
+        "type": "chain",
+        "caption": "政党と政治",
+        "items": [
+          "政党が政策を公約として示す",
+          "選挙で多くの議席を得る",
+          "与党として内閣をつくる"
+        ]
+      },
+      "read": [
+        "流れの3番目を見る。",
+        "与党として内閣をつくると書かれている。"
+      ],
+      "choices": [
+        [
+          "与党として内閣をつくる",
+          "国会で多数をしめた政党が政権をになう。"
+        ],
+        [
+          "野党として与党を監視する",
+          "流れには書かれていない。"
+        ],
+        [
+          "裁判所をつくる",
+          "流れには書かれていない。"
+        ],
+        [
+          "選挙をやり直す",
+          "流れには書かれていない。"
+        ]
+      ],
+      "explanation": "複数の政党が協力して内閣をつくることを、連立政権という。",
+      "added": true,
+      "set": "civ-07-m15"
+    },
+    {
+      "level": "exam",
+      "text": "選挙権の年齢の表で、衆議院議員に立候補できる年齢として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "選挙権の年齢",
+        "columns": [
+          "権利",
+          "年齢"
+        ],
+        "rows": [
+          [
+            "選挙権",
+            "18歳以上"
+          ],
+          [
+            "衆議院議員の被選挙権",
+            "25歳以上"
+          ]
+        ]
+      },
+      "read": [
+        "表の「衆議院議員の被選挙権」の行を見る。",
+        "25歳以上と書かれている。"
+      ],
+      "choices": [
+        [
+          "25歳以上",
+          "衆議院議員の被選挙権の年齢。"
+        ],
+        [
+          "18歳以上",
+          "表では、選挙権の年齢。"
+        ],
+        [
+          "20歳以上",
+          "表には書かれていない。"
+        ],
+        [
+          "30歳以上",
+          "参議院議員や都道府県知事の年齢で、表にはない。"
+        ]
+      ],
+      "explanation": "選挙権は18歳以上だが、立候補できる年齢はもっと高い。",
+      "added": true,
+      "set": "civ-07-m16"
+    },
+    {
+      "level": "exam",
+      "text": "ドント式による議席の配分の表で、得票数が最も少ない政党が得た議席はいくつか。",
+      "figure": {
+        "type": "table",
+        "caption": "ドント式による議席の配分",
+        "columns": [
+          "政党",
+          "A党",
+          "B党",
+          "C党"
+        ],
+        "rows": [
+          [
+            "得票数",
+            "1200",
+            "900",
+            "480"
+          ],
+          [
+            "議席",
+            "2",
+            "2",
+            "1"
+          ]
+        ]
+      },
+      "read": [
+        "表の得票数の行で、最も少ないのはC党の480票である。",
+        "C党の議席の行は1である。"
+      ],
+      "choices": [
+        [
+          "1議席",
+          "C党は得票数が最も少ないが、1議席を得ている。"
+        ],
+        [
+          "0議席",
+          "表では、1議席を得ている。"
+        ],
+        [
+          "2議席",
+          "A党とB党の議席。"
+        ],
+        [
+          "3議席",
+          "表には3議席の政党はない。"
+        ]
+      ],
+      "explanation": "比例代表制では、小さな政党も議席を得やすい。",
+      "added": true,
+      "set": "civ-07-m17"
     }
   ],
   'civ-08': [
@@ -8473,7 +11385,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、表では、多い。"
         ]
       ],
-      "explanation": "国会が二院制をとるのは、慎重に審議するためである。"
+      "explanation": "国会が二院制をとるのは、慎重に審議するためである。",
+      "set": "civ-08-m01"
     },
     {
       "level": "exam",
@@ -8526,7 +11439,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "3年ごとに行われる。"
         ]
       ],
-      "explanation": "衆議院議員の選挙は、任期満了か解散のときに行われる。"
+      "explanation": "衆議院議員の選挙は、任期満了か解散のときに行われる。",
+      "set": "civ-08-m01"
     },
     {
       "level": "exam",
@@ -8565,7 +11479,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "両院で可決されたあとに公布する。"
         ]
       ],
-      "explanation": "委員会では、専門家などの意見を聞く公聴会が開かれることもある。"
+      "explanation": "委員会では、専門家などの意見を聞く公聴会が開かれることもある。",
+      "set": "civ-08-m02"
     },
     {
       "level": "exam",
@@ -8608,7 +11523,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、ちがう。"
         ]
       ],
-      "explanation": "法律を制定するのは国会だけだが、法律案は内閣も出すことができる。"
+      "explanation": "法律を制定するのは国会だけだが、法律案は内閣も出すことができる。",
+      "set": "civ-08-m03"
     },
     {
       "level": "exam",
@@ -8640,7 +11556,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "60÷75＝0.8。",
         "0.8は80％である。"
       ],
-      "explanation": "行政の仕事が広がり、内閣の役割が大きくなっている。"
+      "explanation": "行政の仕事が広がり、内閣の役割が大きくなっている。",
+      "set": "civ-08-m03"
     },
     {
       "level": "exam",
@@ -8671,7 +11588,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "内閣が持つ権限。"
         ]
       ],
-      "explanation": "三権分立は、権力の集中を防ぎ、国民の自由を守るためのしくみである。"
+      "explanation": "三権分立は、権力の集中を防ぎ、国民の自由を守るためのしくみである。",
+      "set": "civ-08-m04"
     },
     {
       "level": "exam",
@@ -8702,7 +11620,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国会が裁判官を裁く。"
         ]
       ],
-      "explanation": "国民審査は、衆議院議員総選挙のときに行われる。"
+      "explanation": "国民審査は、衆議院議員総選挙のときに行われる。",
+      "set": "civ-08-m04"
     },
     {
       "level": "exam",
@@ -8738,7 +11657,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "裁判所は関わらない。"
         ]
       ],
-      "explanation": "内閣が国会の信任にもとづいて成り立つしくみを、議院内閣制という。"
+      "explanation": "内閣が国会の信任にもとづいて成り立つしくみを、議院内閣制という。",
+      "set": "civ-08-m05"
     },
     {
       "level": "exam",
@@ -8786,7 +11706,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、刑事裁判の内容。"
         ]
       ],
-      "explanation": "刑事裁判では、検察官が被疑者を被告人として起訴する。"
+      "explanation": "刑事裁判では、検察官が被疑者を被告人として起訴する。",
+      "set": "civ-08-m06"
     },
     {
       "level": "exam",
@@ -8838,7 +11759,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "裁判所ではない。"
         ]
       ],
-      "explanation": "同じ事件について3回まで裁判を受けられるしくみを、三審制という。"
+      "explanation": "同じ事件について3回まで裁判を受けられるしくみを、三審制という。",
+      "set": "civ-08-m07"
     },
     {
       "level": "exam",
@@ -8890,7 +11812,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "裁判は裁判所が行う。"
         ]
       ],
-      "explanation": "最高裁判所は、違憲審査について最終的に判断するので「憲法の番人」とよばれる。"
+      "explanation": "最高裁判所は、違憲審査について最終的に判断するので「憲法の番人」とよばれる。",
+      "set": "civ-08-m07"
     },
     {
       "level": "exam",
@@ -8939,7 +11862,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、刑も決める。"
         ]
       ],
-      "explanation": "裁判員制度は、2009年から始まり、国民が司法に参加するしくみになった。"
+      "explanation": "裁判員制度は、2009年から始まり、国民が司法に参加するしくみになった。",
+      "set": "civ-08-m08"
     },
     {
       "level": "exam",
@@ -8984,7 +11908,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "地方公共団体の長。"
         ]
       ],
-      "explanation": "内閣の方針は、全員一致を原則とする閣議で決められる。"
+      "explanation": "内閣の方針は、全員一致を原則とする閣議で決められる。",
+      "set": "civ-08-m09"
     },
     {
       "level": "exam",
@@ -9037,7 +11962,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国会の種類の議題ではない。"
         ]
       ],
-      "explanation": "衆議院が解散中に緊急の必要があるときは、参議院の緊急集会が開かれる。"
+      "explanation": "衆議院が解散中に緊急の必要があるときは、参議院の緊急集会が開かれる。",
+      "set": "civ-08-m10"
     },
     {
       "level": "exam",
@@ -9086,7 +12012,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "選挙は行わない。"
         ]
       ],
-      "explanation": "予算は、先に衆議院で審議する（予算の先議権）。"
+      "explanation": "予算は、先に衆議院で審議する（予算の先議権）。",
+      "set": "civ-08-m11"
     },
     {
       "level": "exam",
@@ -9121,7 +12048,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、苦しくなった。"
         ]
       ],
-      "explanation": "国の仕事を民間に任せることを、民営化という。"
+      "explanation": "国の仕事を民間に任せることを、民営化という。",
+      "set": "civ-08-m12"
     },
     {
       "level": "exam",
@@ -9170,7 +12098,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、裁判員制度がある。"
         ]
       ],
-      "explanation": "司法制度改革は、2000年代に進められた。"
+      "explanation": "司法制度改革は、2000年代に進められた。",
+      "set": "civ-08-m13"
     },
     {
       "level": "exam",
@@ -9217,7 +12146,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国民の意見を反映しやすいことにふれている。"
         ]
       ],
-      "explanation": "衆議院の優越は、予算の議決や条約の承認、内閣総理大臣の指名などで認められている。"
+      "explanation": "衆議院の優越は、予算の議決や条約の承認、内閣総理大臣の指名などで認められている。",
+      "set": "civ-08-m01"
     },
     {
       "level": "exam",
@@ -9260,7 +12190,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "慎重な審議や行きすぎを防ぐことを書いている。"
         ]
       ],
-      "explanation": "参議院は「良識の府」とよばれることがある。"
+      "explanation": "参議院は「良識の府」とよばれることがある。",
+      "set": "civ-08-m01"
     },
     {
       "level": "exam",
@@ -9288,7 +12219,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "委員会のくわしい審議と、全員での決定を書いている。"
         ]
       ],
-      "explanation": "国会の議決は、原則として出席議員の過半数で決まる。"
+      "explanation": "国会の議決は、原則として出席議員の過半数で決まる。",
+      "set": "civ-08-m02"
     },
     {
       "level": "exam",
@@ -9313,7 +12245,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国民の自由と権利を守ることにふれている。"
         ]
       ],
-      "explanation": "三権分立は、モンテスキューが説いた考え方である。"
+      "explanation": "三権分立は、モンテスキューが説いた考え方である。",
+      "set": "civ-08-m04"
     },
     {
       "level": "exam",
@@ -9334,6 +12267,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "参加する人",
             "くじで選ばれた18歳以上の国民6人と裁判官3人"
+          ],
+          [
+            "決めること",
+            "有罪か無罪か、有罪ならどのような刑にするか"
           ]
         ]
       },
@@ -9348,7 +12285,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国民の感覚を生かすことや、理解と信頼を深めることを書いている。"
         ]
       ],
-      "explanation": "裁判員には、裁判で知ったことを話してはいけない守秘義務がある。"
+      "explanation": "裁判員には、裁判で知ったことを話してはいけない守秘義務がある。",
+      "set": "civ-08-m08"
     },
     {
       "level": "exam",
@@ -9394,7 +12332,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "まちがった判決を防ぐことにふれている。"
         ]
       ],
-      "explanation": "判決が確定したあとでも、新しい証拠が見つかれば、裁判をやり直す再審の制度がある。"
+      "explanation": "判決が確定したあとでも、新しい証拠が見つかれば、裁判をやり直す再審の制度がある。",
+      "set": "civ-08-m07"
     },
     {
       "level": "exam",
@@ -9432,7 +12371,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "えん罪を防ぐことや、慎重な裁判の必要を書いている。"
         ]
       ],
-      "explanation": "刑事裁判では、有罪が確定するまでは無罪と推定される。"
+      "explanation": "刑事裁判では、有罪が確定するまでは無罪と推定される。",
+      "set": "civ-08-m06"
     },
     {
       "level": "exam",
@@ -9444,7 +12384,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "items": [
           "衆議院で内閣不信任の決議が可決される",
           "10日以内に衆議院を解散しないとき",
-          "内閣は総辞職する"
+          "X"
         ]
       },
       "read": [
@@ -9458,7 +12398,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国会の信任にもとづくことや、国会に責任を負うことを書いている。"
         ]
       ],
-      "explanation": "内閣が国会の信任にもとづくこのしくみを、議院内閣制という。"
+      "explanation": "内閣が国会の信任にもとづくこのしくみを、議院内閣制という。",
+      "set": "civ-08-m05"
     },
     {
       "level": "exam",
@@ -9488,7 +12429,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "サービスが行き届かなくなるおそれなどを書いている。"
         ]
       ],
-      "explanation": "小さな政府をめざす考え方にもとづく改革である。"
+      "explanation": "小さな政府をめざす考え方にもとづく改革である。",
+      "set": "civ-08-m12"
     },
     {
       "level": "exam",
@@ -9521,7 +12463,250 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "省庁に専門的な知識や情報が集まることを書いている。"
         ]
       ],
-      "explanation": "内閣の与党は国会で多数をしめるので、内閣が出した法律案は成立しやすい。"
+      "explanation": "内閣の与党は国会で多数をしめるので、内閣が出した法律案は成立しやすい。",
+      "set": "civ-08-m03"
+    },
+    {
+      "level": "exam",
+      "text": "内閣不信任の決議のあとの流れで、衆議院が解散されたときに、次に行われることとして最も適切なものはどれか。",
+      "figure": {
+        "type": "chain",
+        "caption": "内閣不信任の決議のあと",
+        "items": [
+          "衆議院で内閣不信任の決議が可決される",
+          "10日以内に衆議院を解散しないとき",
+          "X"
+        ]
+      },
+      "read": [
+        "流れの2番目は、10日以内に衆議院を解散しないときである。",
+        "解散したときは、衆議院議員の総選挙が行われる。"
+      ],
+      "choices": [
+        [
+          "衆議院議員の総選挙が行われる",
+          "解散の日から40日以内に総選挙が行われる。"
+        ],
+        [
+          "参議院議員の選挙が行われる",
+          "参議院は解散されない。"
+        ],
+        [
+          "天皇が内閣総理大臣を選ぶ",
+          "内閣総理大臣は国会が指名する。"
+        ],
+        [
+          "裁判所が内閣を選ぶ",
+          "裁判所は関わらない。"
+        ]
+      ],
+      "explanation": "総選挙のあと、特別会で新しい内閣総理大臣が指名される。",
+      "added": true,
+      "set": "civ-08-m05"
+    },
+    {
+      "level": "exam",
+      "text": "内閣のしくみの表で、内閣総理大臣の選ばれ方として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "内閣のしくみ",
+        "columns": [
+          "人",
+          "選ばれ方"
+        ],
+        "rows": [
+          [
+            "内閣総理大臣",
+            "国会議員の中から国会が指名する"
+          ],
+          [
+            "X",
+            "内閣総理大臣が任命し、過半数は国会議員"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内閣総理大臣」の行を見る。",
+        "国会議員の中から国会が指名すると書かれている。"
+      ],
+      "choices": [
+        [
+          "国会議員の中から国会が指名する",
+          "そのあと、天皇が任命する。"
+        ],
+        [
+          "国民が直接選挙で選ぶ",
+          "地方の首長の選ばれ方。"
+        ],
+        [
+          "内閣総理大臣が任命する",
+          "表では、Xの人（国務大臣）の選ばれ方。"
+        ],
+        [
+          "最高裁判所が選ぶ",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "国会が内閣総理大臣を指名するしくみは、議院内閣制の特色である。",
+      "added": true,
+      "set": "civ-08-m09"
+    },
+    {
+      "level": "exam",
+      "text": "国会の種類の表で、衆議院の解散後の総選挙から30日以内に召集される国会はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "国会の種類",
+        "columns": [
+          "種類",
+          "召集されるとき",
+          "主な議題"
+        ],
+        "rows": [
+          [
+            "常会（通常国会）",
+            "毎年1回、1月",
+            "X"
+          ],
+          [
+            "特別会（特別国会）",
+            "衆議院の解散後の総選挙から30日以内",
+            "内閣総理大臣の指名"
+          ],
+          [
+            "臨時会（臨時国会）",
+            "内閣が必要と認めたときなど",
+            "急ぎの議題"
+          ]
+        ]
+      },
+      "read": [
+        "表の「召集されるとき」の列から、その内容を探す。",
+        "その行は、特別会（特別国会）である。"
+      ],
+      "choices": [
+        [
+          "特別会（特別国会）",
+          "内閣総理大臣の指名が主な議題。"
+        ],
+        [
+          "常会（通常国会）",
+          "毎年1回、1月に召集される。"
+        ],
+        [
+          "臨時会（臨時国会）",
+          "内閣が必要と認めたときなどに召集される。"
+        ],
+        [
+          "参議院の緊急集会",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "毎年1月に召集される常会の会期は、150日間である。",
+      "added": true,
+      "set": "civ-08-m10"
+    },
+    {
+      "level": "exam",
+      "text": "予算の議決の例の表で、両院協議会の結果として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "予算の議決の例",
+        "columns": [
+          "議院",
+          "議決"
+        ],
+        "rows": [
+          [
+            "衆議院",
+            "可決"
+          ],
+          [
+            "参議院",
+            "否決"
+          ],
+          [
+            "両院協議会",
+            "意見が一致しない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「両院協議会」の行を見る。",
+        "意見が一致しないと書かれている。"
+      ],
+      "choices": [
+        [
+          "意見が一致しない",
+          "衆議院と参議院の代表が話し合ったが、まとまらなかった。"
+        ],
+        [
+          "衆議院と参議院の意見が一致した",
+          "表では、一致しない。"
+        ],
+        [
+          "参議院が可決した",
+          "表では、参議院は否決。"
+        ],
+        [
+          "衆議院が否決した",
+          "表では、衆議院は可決。"
+        ]
+      ],
+      "explanation": "両院協議会は、衆議院と参議院の議決が異なったときに開かれる。",
+      "added": true,
+      "set": "civ-08-m11"
+    },
+    {
+      "level": "exam",
+      "text": "司法制度改革の取り組みの表で、「だれでも法律の相談を受けやすくする」取り組みはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "司法制度改革の取り組み",
+        "columns": [
+          "取り組み",
+          "内容"
+        ],
+        "rows": [
+          [
+            "法テラス",
+            "だれでも法律の相談を受けやすくする"
+          ],
+          [
+            "裁判員制度",
+            "国民が刑事裁判に参加する"
+          ],
+          [
+            "法科大学院",
+            "法律の専門家を増やす"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内容」の列から、その文を探す。",
+        "その行の取り組みは、法テラスである。"
+      ],
+      "choices": [
+        [
+          "法テラス",
+          "日本司法支援センターの通称。"
+        ],
+        [
+          "裁判員制度",
+          "国民が刑事裁判に参加する取り組み。"
+        ],
+        [
+          "法科大学院",
+          "法律の専門家を増やす取り組み。"
+        ],
+        [
+          "三審制",
+          "同じ事件で3回まで裁判を受けられるしくみで、表にはない。"
+        ]
+      ],
+      "explanation": "司法制度改革は、裁判を国民に身近なものにすることをめざした。",
+      "added": true,
+      "set": "civ-08-m13"
     }
   ],
   'civ-09': [
@@ -9554,7 +12739,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "たがいにおさえ合っている。"
         ]
       ],
-      "explanation": "国の内閣総理大臣は国会が指名するが、地方の首長は住民が直接選ぶ点がちがう。"
+      "explanation": "国の内閣総理大臣は国会が指名するが、地方の首長は住民が直接選ぶ点がちがう。",
+      "set": "civ-09-m01"
     },
     {
       "level": "exam",
@@ -9612,7 +12798,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "条例の制定は50分の1以上である。"
         ]
       ],
-      "explanation": "直接請求権は、住民が地方の政治に直接参加する権利である。"
+      "explanation": "直接請求権は、住民が地方の政治に直接参加する権利である。",
+      "set": "civ-09-m02"
     },
     {
       "level": "exam",
@@ -9659,7 +12846,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "120000÷3＝40000。",
         "4万人以上の署名が必要である。"
       ],
-      "explanation": "議会の解散や首長の解職は、人の地位をうばうので、多くの署名が必要である。"
+      "explanation": "議会の解散や首長の解職は、人の地位をうばうので、多くの署名が必要である。",
+      "set": "civ-09-m02"
     },
     {
       "level": "exam",
@@ -9706,7 +12894,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "80000÷50＝1600。",
         "1600人以上の署名が必要である。"
       ],
-      "explanation": "条例の制定の請求は、住民の意見を条例に生かす方法である。"
+      "explanation": "条例の制定の請求は、住民の意見を条例に生かす方法である。",
+      "set": "civ-09-m02"
     },
     {
       "level": "exam",
@@ -9789,7 +12978,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、ちがう。"
         ]
       ],
-      "explanation": "地方税のように、地方公共団体が自ら集める財源を自主財源という。"
+      "explanation": "地方税のように、地方公共団体が自ら集める財源を自主財源という。",
+      "set": "civ-09-m03"
     },
     {
       "level": "exam",
@@ -9872,7 +13062,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "地方公共団体の借金。"
         ]
       ],
-      "explanation": "地方交付税と国庫支出金は、国から配られる依存財源である。"
+      "explanation": "地方交付税と国庫支出金は、国から配られる依存財源である。",
+      "set": "civ-09-m03"
     },
     {
       "level": "exam",
@@ -9921,7 +13112,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、国の仕事。"
         ]
       ],
-      "explanation": "地方自治は、身近な地域の問題を住民自身が解決するしくみである。"
+      "explanation": "地方自治は、身近な地域の問題を住民自身が解決するしくみである。",
+      "set": "civ-09-m04"
     },
     {
       "level": "exam",
@@ -9988,7 +13180,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、2010年は少ない。"
         ]
       ],
-      "explanation": "合併によって、仕事の効率化や財政の安定がめざされた。"
+      "explanation": "合併によって、仕事の効率化や財政の安定がめざされた。",
+      "set": "civ-09-m05"
     },
     {
       "level": "exam",
@@ -10044,7 +13237,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "3230−1730＝1500。",
         "およそ1500減った。"
       ],
-      "explanation": "合併によって、市町村の数は10年ほどでおよそ半分近くになった。"
+      "explanation": "合併によって、市町村の数は10年ほどでおよそ半分近くになった。",
+      "set": "civ-09-m05"
     },
     {
       "level": "exam",
@@ -10079,7 +13273,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、条例にもとづいて行った。"
         ]
       ],
-      "explanation": "条例にもとづく住民投票の結果には、法的な拘束力がないことが多い。"
+      "explanation": "条例にもとづく住民投票の結果には、法的な拘束力がないことが多い。",
+      "set": "civ-09-m06"
     },
     {
       "level": "exam",
@@ -10124,7 +13319,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、地方の役割を大きくした。"
         ]
       ],
-      "explanation": "地方分権によって、地域の実情に合った政策を進めやすくなる。"
+      "explanation": "地方分権によって、地域の実情に合った政策を進めやすくなる。",
+      "set": "civ-09-m07"
     },
     {
       "level": "exam",
@@ -10169,7 +13365,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、議会の仕事。"
         ]
       ],
-      "explanation": "首長と議会がたがいにおさえ合うことで、権力のらん用を防ぐ。"
+      "explanation": "首長と議会がたがいにおさえ合うことで、権力のらん用を防ぐ。",
+      "set": "civ-09-m08"
     },
     {
       "level": "exam",
@@ -10218,7 +13415,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、取り組む。"
         ]
       ],
-      "explanation": "NPO（非営利組織）は、利益を目的とせずに社会の課題に取り組む団体である。"
+      "explanation": "NPO（非営利組織）は、利益を目的とせずに社会の課題に取り組む団体である。",
+      "set": "civ-09-m09"
     },
     {
       "level": "exam",
@@ -10265,7 +13463,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、変わっている。"
         ]
       ],
-      "explanation": "人口の減少に対して、移住の支援などに取り組む地域もある。"
+      "explanation": "人口の減少に対して、移住の支援などに取り組む地域もある。",
+      "set": "civ-09-m10"
     },
     {
       "level": "exam",
@@ -10303,7 +13502,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "最後に結果を公表する。"
         ]
       ],
-      "explanation": "請求しても、条例がつくられるかどうかは議会が決める。"
+      "explanation": "請求しても、条例がつくられるかどうかは議会が決める。",
+      "set": "civ-09-m11"
     },
     {
       "level": "exam",
@@ -10352,7 +13552,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、表では、ある。"
         ]
       ],
-      "explanation": "地方債は、地方公共団体の借金で、将来返さなければならない。"
+      "explanation": "地方債は、地方公共団体の借金で、将来返さなければならない。",
+      "set": "civ-09-m12"
     },
     {
       "level": "exam",
@@ -10405,7 +13606,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "市町村長や議員の年齢。"
         ]
       ],
-      "explanation": "地方の首長と議員の任期は、どれも4年である。"
+      "explanation": "地方の首長と議員の任期は、どれも4年である。",
+      "set": "civ-09-m13"
     },
     {
       "level": "exam",
@@ -10482,7 +13684,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "自由に使えるお金が少ないことなどを書いている。"
         ]
       ],
-      "explanation": "自主財源を増やすために、ふるさと納税などのくふうもされている。"
+      "explanation": "自主財源を増やすために、ふるさと納税などのくふうもされている。",
+      "set": "civ-09-m03"
     },
     {
       "level": "exam",
@@ -10530,7 +13733,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "人の地位をうばう重大なことで、慎重さが必要なことを書いている。"
         ]
       ],
-      "explanation": "解散や解職の請求があると、住民投票が行われる。"
+      "explanation": "解散や解職の請求があると、住民投票が行われる。",
+      "set": "civ-09-m02"
     },
     {
       "level": "exam",
@@ -10591,7 +13795,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "住民の意見がとどきにくくなることなどを書いている。"
         ]
       ],
-      "explanation": "合併で、地域の伝統や名前が失われることを心配する声もある。"
+      "explanation": "合併で、地域の伝統や名前が失われることを心配する声もある。",
+      "set": "civ-09-m05"
     },
     {
       "level": "exam",
@@ -10617,7 +13822,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "住民が直接意思を示し、意見を反映させられることを書いている。"
         ]
       ],
-      "explanation": "住民投票は、直接民主制の考え方を取り入れたものである。"
+      "explanation": "住民投票は、直接民主制の考え方を取り入れたものである。",
+      "set": "civ-09-m06"
     },
     {
       "level": "exam",
@@ -10652,7 +13858,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "地域に合った政治を行えるようにすることを書いている。"
         ]
       ],
-      "explanation": "国が決めると、全国一律の政策になりやすい。"
+      "explanation": "国が決めると、全国一律の政策になりやすい。",
+      "set": "civ-09-m07"
     },
     {
       "level": "exam",
@@ -10695,7 +13902,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "具体的に何をするかを書いている。"
         ]
       ],
-      "explanation": "中学生が市長に意見を伝える子ども議会を開く市もある。"
+      "explanation": "中学生が市長に意見を伝える子ども議会を開く市もある。",
+      "set": "civ-09-m09"
     },
     {
       "level": "exam",
@@ -10732,7 +13940,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "人口の減少に対する具体的な取り組みを書いている。"
         ]
       ],
-      "explanation": "地域の特産品を売り出して、仕事を生み出す取り組みもある。"
+      "explanation": "地域の特産品を売り出して、仕事を生み出す取り組みもある。",
+      "set": "civ-09-m10"
     },
     {
       "level": "exam",
@@ -10753,7 +13962,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "権力の集中を防ぎ、住民の意思に合った政治にすることを書いている。"
         ]
       ],
-      "explanation": "議会は首長の不信任を決議でき、首長は議会の解散や議決のやり直しを求めることができる。"
+      "explanation": "議会は首長の不信任を決議でき、首長は議会の解散や議決のやり直しを求めることができる。",
+      "set": "civ-09-m01"
     },
     {
       "level": "exam",
@@ -10774,6 +13984,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "通貨の発行",
             "ごみの収集"
+          ],
+          [
+            "年金",
+            "消防・警察"
           ]
         ]
       },
@@ -10788,7 +14002,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "身近な仕事は、地域をよく知る地方が行うほうが適していることを書いている。"
         ]
       ],
-      "explanation": "外交や防衛のように国全体に関わる仕事は、国が行う。"
+      "explanation": "外交や防衛のように国全体に関わる仕事は、国が行う。",
+      "set": "civ-09-m04"
     },
     {
       "level": "exam",
@@ -10807,6 +14022,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "約70兆円"
           ],
           [
+            "2000年",
+            "約180兆円"
+          ],
+          [
             "2020年",
             "約190兆円"
           ]
@@ -10823,7 +14042,149 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "返済のために、住民のための仕事に使えるお金が減ることを書いている。"
         ]
       ],
-      "explanation": "財政が悪化して、国の管理のもとで立て直しをした市もある。"
+      "explanation": "財政が悪化して、国の管理のもとで立て直しをした市もある。",
+      "set": "civ-09-m12"
+    },
+    {
+      "level": "exam",
+      "text": "地方議会と首長の関係の表で、首長が議会に対してできることとして示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "地方議会と首長の関係",
+        "columns": [
+          "議会から首長へ",
+          "首長から議会へ"
+        ],
+        "rows": [
+          [
+            "首長の不信任を決議する",
+            "X"
+          ],
+          [
+            "予算や条例を議決する",
+            "議決のやり直しを求める"
+          ]
+        ]
+      },
+      "read": [
+        "表の右の列が「首長から議会へ」である。",
+        "議決のやり直しを求めることが書かれている。"
+      ],
+      "choices": [
+        [
+          "議決のやり直しを求める",
+          "議会の議決に反対のとき、もう一度審議を求める。"
+        ],
+        [
+          "首長の不信任を決議する",
+          "表では、議会から首長へのこと。"
+        ],
+        [
+          "予算や条例を議決する",
+          "表では、議会の仕事。"
+        ],
+        [
+          "議員を任命する",
+          "議員は住民が選挙で選ぶ。"
+        ]
+      ],
+      "explanation": "首長と議会は、たがいにおさえ合うしくみになっている。",
+      "added": true,
+      "set": "civ-09-m08"
+    },
+    {
+      "level": "exam",
+      "text": "条例の制定の請求の流れで、署名を集めたあと、だれに請求するか。",
+      "figure": {
+        "type": "chain",
+        "caption": "条例の制定の請求",
+        "items": [
+          "有権者の50分の1以上の署名を集める",
+          "首長に請求する",
+          "首長が議会にかける",
+          "議会で議決し、結果を公表する"
+        ]
+      },
+      "read": [
+        "流れの2番目を見る。",
+        "首長に請求すると書かれている。"
+      ],
+      "choices": [
+        [
+          "首長",
+          "首長は、意見をつけて議会にかける。"
+        ],
+        [
+          "議会",
+          "流れでは、首長が議会にかける。"
+        ],
+        [
+          "選挙管理委員会",
+          "議会の解散や解職の請求先。"
+        ],
+        [
+          "監査委員",
+          "資料では、監査の請求先。"
+        ]
+      ],
+      "explanation": "条例をつくるかどうかは、最後は議会が決める。",
+      "added": true,
+      "set": "civ-09-m11"
+    },
+    {
+      "level": "exam",
+      "text": "首長と議員の表で、地方の首長と議員の任期として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "首長と議員",
+        "columns": [
+          "役職",
+          "任期",
+          "被選挙権"
+        ],
+        "rows": [
+          [
+            "都道府県知事",
+            "4年",
+            "X歳以上"
+          ],
+          [
+            "市町村長",
+            "4年",
+            "25歳以上"
+          ],
+          [
+            "地方議会の議員",
+            "4年",
+            "25歳以上"
+          ]
+        ]
+      },
+      "read": [
+        "表の「任期」の列を見る。",
+        "どの役職も4年と書かれている。"
+      ],
+      "choices": [
+        [
+          "4年",
+          "都道府県知事・市町村長・地方議会の議員のどれも4年。"
+        ],
+        [
+          "2年",
+          "資料では、表とはちがう。"
+        ],
+        [
+          "6年",
+          "参議院議員の任期で、表とはちがう。"
+        ],
+        [
+          "役職によってちがう",
+          "表では、どれも4年。"
+        ]
+      ],
+      "explanation": "首長と議員は、どちらも住民が直接選挙で選ぶ。",
+      "added": true,
+      "set": "civ-09-m13"
     }
   ],
   'civ-10': [
@@ -10878,7 +14239,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、収入と同じ。"
         ]
       ],
-      "explanation": "家計は、収入と支出のつり合いを考えて管理することが大切である。"
+      "explanation": "家計は、収入と支出のつり合いを考えて管理することが大切である。",
+      "set": "civ-10-m01"
     },
     {
       "level": "exam",
@@ -10920,7 +14282,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "6÷45＝0.133…。",
         "小数第1位を四捨五入して、およそ13％。"
       ],
-      "explanation": "貯蓄は、将来の出費や、もしものときに備えるものである。"
+      "explanation": "貯蓄は、将来の出費や、もしものときに備えるものである。",
+      "set": "civ-10-m01"
     },
     {
       "level": "exam",
@@ -10986,7 +14349,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、5％である。"
         ]
       ],
-      "explanation": "支出にしめる食料費の割合を、エンゲル係数という。"
+      "explanation": "支出にしめる食料費の割合を、エンゲル係数という。",
+      "set": "civ-10-m02"
     },
     {
       "level": "exam",
@@ -11041,7 +14405,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "300000×0.15＝45000。",
         "答えは45000円。"
       ],
-      "explanation": "スマートフォンの普及で、通信費の割合が高くなっている。"
+      "explanation": "スマートフォンの普及で、通信費の割合が高くなっている。",
+      "set": "civ-10-m02"
     },
     {
       "level": "exam",
@@ -11104,7 +14469,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、最も低い。"
         ]
       ],
-      "explanation": "キャッシュレスは便利だが、使いすぎに注意が必要である。"
+      "explanation": "キャッシュレスは便利だが、使いすぎに注意が必要である。",
+      "set": "civ-10-m03"
     },
     {
       "level": "exam",
@@ -11153,7 +14519,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "あとで必ずはらう。"
         ]
       ],
-      "explanation": "クレジットカードを使うと、カード会社が代金を立てかえる。"
+      "explanation": "クレジットカードを使うと、カード会社が代金を立てかえる。",
+      "set": "civ-10-m04"
     },
     {
       "level": "exam",
@@ -11206,7 +14573,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "企業の競争を守る法律。"
         ]
       ],
-      "explanation": "消費者が安全に商品を使えるように、さまざまなしくみが整えられてきた。"
+      "explanation": "消費者が安全に商品を使えるように、さまざまなしくみが整えられてきた。",
+      "set": "civ-10-m05"
     },
     {
       "level": "exam",
@@ -11260,7 +14628,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2009年で、最も新しい。"
         ]
       ],
-      "explanation": "消費者基本法では、消費者を保護するだけでなく、自立を支援することが定められた。"
+      "explanation": "消費者基本法では、消費者を保護するだけでなく、自立を支援することが定められた。",
+      "set": "civ-10-m05"
     },
     {
       "level": "exam",
@@ -11313,7 +14682,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、社会権の1つ。"
         ]
       ],
-      "explanation": "消費者が自分の意思で商品を選び、生産に影響をあたえることを、消費者主権という。"
+      "explanation": "消費者が自分の意思で商品を選び、生産に影響をあたえることを、消費者主権という。",
+      "set": "civ-10-m06"
     },
     {
       "level": "exam",
@@ -11364,7 +14734,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、20歳未満が最も少ない。"
         ]
       ],
-      "explanation": "消費生活センターでは、消費者トラブルの相談を受けつけている。"
+      "explanation": "消費生活センターでは、消費者トラブルの相談を受けつけている。",
+      "set": "civ-10-m07"
     },
     {
       "level": "exam",
@@ -11399,7 +14770,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "公正な価格で取り引きすること。"
         ]
       ],
-      "explanation": "キャッチセールスや訪問販売の契約は、一定の期間内なら取り消せることがある。"
+      "explanation": "キャッチセールスや訪問販売の契約は、一定の期間内なら取り消せることがある。",
+      "set": "civ-10-m08"
     },
     {
       "level": "exam",
@@ -11436,7 +14808,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "商品の流れには入らない。"
         ]
       ],
-      "explanation": "生産者から消費者に商品が届くまでの流れを、流通という。"
+      "explanation": "生産者から消費者に商品が届くまでの流れを、流通という。",
+      "set": "civ-10-m09"
     },
     {
       "level": "exam",
@@ -11484,7 +14857,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、注意する点がある。"
         ]
       ],
-      "explanation": "通信販売には、クーリング・オフの制度が適用されないので注意する。"
+      "explanation": "通信販売には、クーリング・オフの制度が適用されないので注意する。",
+      "set": "civ-10-m10"
     },
     {
       "level": "exam",
@@ -11515,7 +14889,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "企業が家計に提供する。"
         ]
       ],
-      "explanation": "家計・企業・政府は、経済の三つの主体とよばれる。"
+      "explanation": "家計・企業・政府は、経済の三つの主体とよばれる。",
+      "set": "civ-10-m11"
     },
     {
       "level": "exam",
@@ -11564,7 +14939,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、手がかりになる。"
         ]
       ],
-      "explanation": "環境や社会に配慮した商品を選ぶ消費を、エシカル消費という。"
+      "explanation": "環境や社会に配慮した商品を選ぶ消費を、エシカル消費という。",
+      "set": "civ-10-m12"
     },
     {
       "level": "exam",
@@ -11599,7 +14975,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "両方の意思が合ったとき。"
         ]
       ],
-      "explanation": "2022年から、成年年齢が18歳に引き下げられ、18歳から1人で契約を結べるようになった。"
+      "explanation": "2022年から、成年年齢が18歳に引き下げられ、18歳から1人で契約を結べるようになった。",
+      "set": "civ-10-m13"
     },
     {
       "level": "exam",
@@ -11648,7 +15025,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、できなくなる。"
         ]
       ],
-      "explanation": "若者が消費者トラブルにあわないように、学校での消費者教育が進められている。"
+      "explanation": "若者が消費者トラブルにあわないように、学校での消費者教育が進められている。",
+      "set": "civ-10-m14"
     },
     {
       "level": "exam",
@@ -11695,7 +15073,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "将来への備えにふれている。"
         ]
       ],
-      "explanation": "家計簿をつけると、お金の使い方を見直すことができる。"
+      "explanation": "家計簿をつけると、お金の使い方を見直すことができる。",
+      "set": "civ-10-m01"
     },
     {
       "level": "exam",
@@ -11752,7 +15131,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "使いすぎなどの注意点を書いている。"
         ]
       ],
-      "explanation": "カードの番号やパスワードをぬすまれないように気をつけることも大切である。"
+      "explanation": "カードの番号やパスワードをぬすまれないように気をつけることも大切である。",
+      "set": "civ-10-m03"
     },
     {
       "level": "exam",
@@ -11795,7 +15175,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "消費者が情報や知識で不利な立場にあることを書いている。"
         ]
       ],
-      "explanation": "消費者も、自分で情報を集め、判断する力を身につけることが求められている。"
+      "explanation": "消費者も、自分で情報を集め、判断する力を身につけることが求められている。",
+      "set": "civ-10-m05"
     },
     {
       "level": "exam",
@@ -11836,7 +15217,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "高齢者がねらわれやすいことなどを書いている。"
         ]
       ],
-      "explanation": "家族や地域の人が見守ることで、被害を防ぐことができる。"
+      "explanation": "家族や地域の人が見守ることで、被害を防ぐことができる。",
+      "set": "civ-10-m07"
     },
     {
       "level": "exam",
@@ -11862,7 +15244,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "すぐに契約しないことや、相談することなどを書いている。"
         ]
       ],
-      "explanation": "契約の内容をよく読み、分からないことはその場で確かめることも大切である。"
+      "explanation": "契約の内容をよく読み、分からないことはその場で確かめることも大切である。",
+      "set": "civ-10-m08"
     },
     {
       "level": "exam",
@@ -11874,7 +15257,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "items": [
           "生産者",
           "卸売業者",
-          "小売業者",
+          "X",
           "消費者"
         ]
       },
@@ -11889,7 +15272,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "卸売業者や小売業者を通さないことを書いている。"
         ]
       ],
-      "explanation": "流通の段階が減ると、商品の値段を安くできることがある。"
+      "explanation": "流通の段階が減ると、商品の値段を安くできることがある。",
+      "set": "civ-10-m09"
     },
     {
       "level": "exam",
@@ -11910,7 +15294,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "家計・企業・政府の間のお金やものの流れを例で書いている。"
         ]
       ],
-      "explanation": "お金の流れが止まると、経済全体の動きが悪くなる。"
+      "explanation": "お金の流れが止まると、経済全体の動きが悪くなる。",
+      "set": "civ-10-m11"
     },
     {
       "level": "exam",
@@ -11924,6 +15309,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "意味"
         ],
         "rows": [
+          [
+            "JISマーク",
+            "国の規格に合っている"
+          ],
           [
             "エコマーク",
             "環境への負担が少ない"
@@ -11945,7 +15334,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "消費者の選択が企業の生産や社会を変えることを書いている。"
         ]
       ],
-      "explanation": "消費者が商品を選ぶことで生産に影響をあたえることを、消費者主権という。"
+      "explanation": "消費者が商品を選ぶことで生産に影響をあたえることを、消費者主権という。",
+      "set": "civ-10-m12"
     },
     {
       "level": "exam",
@@ -11966,6 +15356,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "未成年者の取り消し",
             "できなくなる"
+          ],
+          [
+            "飲酒・喫煙",
+            "20歳まではできない"
           ]
         ]
       },
@@ -11980,7 +15374,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "内容をよく確かめ、責任を持って判断することを書いている。"
         ]
       ],
-      "explanation": "契約で困ったときは、消費者ホットライン（188）に相談できる。"
+      "explanation": "契約で困ったときは、消費者ホットライン（188）に相談できる。",
+      "set": "civ-10-m14"
     },
     {
       "level": "exam",
@@ -12040,7 +15435,240 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "減らし方と理由を書いている。"
         ]
       ],
-      "explanation": "食料のように生活に欠かせない支出は、減らしすぎないように気をつける。"
+      "explanation": "食料のように生活に欠かせない支出は、減らしすぎないように気をつける。",
+      "set": "civ-10-m02"
+    },
+    {
+      "level": "exam",
+      "text": "支払いの方法の表で、前もってお金を入れておく支払いの方法はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "支払いの方法",
+        "columns": [
+          "方法",
+          "代金をはらう時期"
+        ],
+        "rows": [
+          [
+            "現金",
+            "買ったときにはらう"
+          ],
+          [
+            "プリペイドカード",
+            "前もってお金を入れておく"
+          ],
+          [
+            "クレジットカード",
+            "あとで銀行の口座から引き落とされる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「代金をはらう時期」の列から、その内容を探す。",
+        "その行は、プリペイドカードである。"
+      ],
+      "choices": [
+        [
+          "プリペイドカード",
+          "入れておいた金額の分だけ使える。"
+        ],
+        [
+          "現金",
+          "買ったときにはらう。"
+        ],
+        [
+          "クレジットカード",
+          "あとで銀行の口座から引き落とされる。"
+        ],
+        [
+          "銀行振込",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "交通系の電子マネーも、前もってお金を入れておく支払いの方法である。",
+      "added": true,
+      "set": "civ-10-m04"
+    },
+    {
+      "level": "exam",
+      "text": "消費者の4つの権利の表で、「商品の正しい情報を知る」権利はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "アメリカのケネディ大統領が示した消費者の4つの権利",
+        "columns": [
+          "権利",
+          "内容"
+        ],
+        "rows": [
+          [
+            "安全を求める権利",
+            "安全な商品を求める"
+          ],
+          [
+            "知らされる権利",
+            "商品の正しい情報を知る"
+          ],
+          [
+            "X",
+            "多くの商品から自由に選ぶ"
+          ],
+          [
+            "意見を反映させる権利",
+            "消費者の意見を政策に生かす"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内容」の列から、その文を探す。",
+        "その行の権利は、知らされる権利である。"
+      ],
+      "choices": [
+        [
+          "知らされる権利",
+          "商品の表示などで正しい情報を得る。"
+        ],
+        [
+          "安全を求める権利",
+          "安全な商品を求める権利。"
+        ],
+        [
+          "選択する権利",
+          "表のXの権利で、自由に選ぶ。"
+        ],
+        [
+          "意見を反映させる権利",
+          "消費者の意見を政策に生かす権利。"
+        ]
+      ],
+      "explanation": "ケネディ大統領は、1962年に消費者の4つの権利を示した。",
+      "added": true,
+      "set": "civ-10-m06"
+    },
+    {
+      "level": "exam",
+      "text": "商品の流れで、生産者から商品を仕入れて、小売業者に売る業者はどれか。",
+      "figure": {
+        "type": "chain",
+        "caption": "商品の流れ",
+        "items": [
+          "生産者",
+          "卸売業者",
+          "X",
+          "消費者"
+        ]
+      },
+      "read": [
+        "流れの2番目を見る。",
+        "生産者と小売業者の間にあるのは卸売業者である。"
+      ],
+      "choices": [
+        [
+          "卸売業者",
+          "問屋ともよばれる。"
+        ],
+        [
+          "生産者",
+          "流れの最初で、商品をつくる。"
+        ],
+        [
+          "消費者",
+          "流れの最後で、商品を使う。"
+        ],
+        [
+          "運送業者",
+          "流れには書かれていない。"
+        ]
+      ],
+      "explanation": "商品が生産者から消費者に届くまでの流れを、流通という。",
+      "added": true,
+      "set": "civ-10-m09"
+    },
+    {
+      "level": "exam",
+      "text": "買い物の方法の特色の表で、スーパーマーケットの注意する点として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "買い物の方法の特色",
+        "columns": [
+          "方法",
+          "良い点",
+          "注意する点"
+        ],
+        "rows": [
+          [
+            "スーパーマーケット",
+            "商品を手にとって確かめられる",
+            "店に行く必要がある"
+          ],
+          [
+            "インターネット通信販売",
+            "家にいながら買える",
+            "商品を直接確かめられない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「スーパーマーケット」の行の「注意する点」を見る。",
+        "店に行く必要があると書かれている。"
+      ],
+      "choices": [
+        [
+          "店に行く必要がある",
+          "商品を手にとれるかわりに、出かける手間がかかる。"
+        ],
+        [
+          "商品を直接確かめられない",
+          "表では、インターネット通信販売の注意する点。"
+        ],
+        [
+          "家にいながら買える",
+          "表では、インターネット通信販売の良い点。"
+        ],
+        [
+          "商品を手にとって確かめられる",
+          "表では、スーパーマーケットの良い点。"
+        ]
+      ],
+      "explanation": "買い物の方法ごとの良い点と注意する点を知って、使い分けることが大切である。",
+      "added": true,
+      "set": "civ-10-m10"
+    },
+    {
+      "level": "exam",
+      "text": "契約の話の資料で、契約が成り立つときとして示されていることはどれか。",
+      "figure": {
+        "type": "document",
+        "title": "契約の話",
+        "lines": [
+          "コンビニエンスストアでおにぎりを買うのも契約である。",
+          "売る人と買う人の意思が合ったときに契約は成り立ち、契約書がなくても成り立つ。"
+        ]
+      },
+      "read": [
+        "資料の2行目を読む。",
+        "売る人と買う人の意思が合ったときと書かれている。"
+      ],
+      "choices": [
+        [
+          "売る人と買う人の意思が合ったとき",
+          "口約束でも、たがいの意思が合えば成り立つ。"
+        ],
+        [
+          "契約書に名前を書いたときだけ",
+          "資料では、契約書がなくても成り立つ。"
+        ],
+        [
+          "代金をはらい終わったときだけ",
+          "資料には書かれていない。"
+        ],
+        [
+          "お店の人が決めたとき",
+          "一方だけでは成り立たない。"
+        ]
+      ],
+      "explanation": "契約は、当事者どうしの自由な意思で結ばれる。",
+      "added": true,
+      "set": "civ-10-m13"
     }
   ],
   'civ-11': [
@@ -12114,7 +15742,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、48％。"
         ]
       ],
-      "explanation": "中小企業の中には、すぐれた技術を持つ企業も多い。"
+      "explanation": "中小企業の中には、すぐれた技術を持つ企業も多い。",
+      "set": "civ-11-m01"
     },
     {
       "level": "exam",
@@ -12186,7 +15815,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、52％と48％。"
         ]
       ],
-      "explanation": "中小企業は、大企業の下請けとして部品をつくることも多い。"
+      "explanation": "中小企業は、大企業の下請けとして部品をつくることも多い。",
+      "set": "civ-11-m01"
     },
     {
       "level": "exam",
@@ -12219,7 +15849,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "利潤の一部を株主に分ける。"
         ]
       ],
-      "explanation": "株主は、会社が倒産しても、出資した金額以上の責任を負わない（有限責任）。"
+      "explanation": "株主は、会社が倒産しても、出資した金額以上の責任を負わない（有限責任）。",
+      "set": "civ-11-m02"
     },
     {
       "level": "exam",
@@ -12255,7 +15886,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国や地方に納めるもの。"
         ]
       ],
-      "explanation": "株式は証券取引所で売り買いされ、その値段を株価という。"
+      "explanation": "株式は証券取引所で売り買いされ、その値段を株価という。",
+      "set": "civ-11-m02"
     },
     {
       "level": "exam",
@@ -12318,7 +15950,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、37％。"
         ]
       ],
-      "explanation": "正規以外の社員は、賃金が低く、雇用が不安定なことが多い。"
+      "explanation": "正規以外の社員は、賃金が低く、雇用が不安定なことが多い。",
+      "set": "civ-11-m03"
     },
     {
       "level": "exam",
@@ -12370,7 +16003,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "37−20＝17。",
         "答えは17ポイント。"
       ],
-      "explanation": "企業が人件費をおさえるために、正規以外の社員を増やしてきた。"
+      "explanation": "企業が人件費をおさえるために、正規以外の社員を増やしてきた。",
+      "set": "civ-11-m03"
     },
     {
       "level": "exam",
@@ -12417,7 +16051,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、ちがう。"
         ]
       ],
-      "explanation": "長時間労働は、過労による健康の問題につながる。"
+      "explanation": "長時間労働は、過労による健康の問題につながる。",
+      "set": "civ-11-m04"
     },
     {
       "level": "exam",
@@ -12466,7 +16101,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "企業の競争を守る法律。"
         ]
       ],
-      "explanation": "労働三法は、労働基本権を具体的に保障する法律である。"
+      "explanation": "労働三法は、労働基本権を具体的に保障する法律である。",
+      "set": "civ-11-m05"
     },
     {
       "level": "exam",
@@ -12515,7 +16151,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、育児休業をとりやすくしている。"
         ]
       ],
-      "explanation": "企業が文化や芸術を支援することを、メセナという。"
+      "explanation": "企業が文化や芸術を支援することを、メセナという。",
+      "set": "civ-11-m06"
     },
     {
       "level": "exam",
@@ -12563,7 +16200,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、私企業である。"
         ]
       ],
-      "explanation": "公企業は、利潤よりも住民の生活に必要なサービスを提供することを目的とする。"
+      "explanation": "公企業は、利潤よりも住民の生活に必要なサービスを提供することを目的とする。",
+      "set": "civ-11-m07"
     },
     {
       "level": "exam",
@@ -12598,7 +16236,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、短くする。"
         ]
       ],
-      "explanation": "働き方改革として、残業時間の上限が法律で定められた。"
+      "explanation": "働き方改革として、残業時間の上限が法律で定められた。",
+      "set": "civ-11-m08"
     },
     {
       "level": "exam",
@@ -12647,7 +16286,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、増えている。"
         ]
       ],
-      "explanation": "少子高齢化で働く人が不足し、外国人労働者の受け入れが進められている。"
+      "explanation": "少子高齢化で働く人が不足し、外国人労働者の受け入れが進められている。",
+      "set": "civ-11-m09"
     },
     {
       "level": "exam",
@@ -12696,7 +16336,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "労働組合で交渉できる。"
         ]
       ],
-      "explanation": "団結権・団体交渉権・団体行動権を、労働基本権（労働三権）という。"
+      "explanation": "団結権・団体交渉権・団体行動権を、労働基本権（労働三権）という。",
+      "set": "civ-11-m10"
     },
     {
       "level": "exam",
@@ -12759,7 +16400,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、変わっている。"
         ]
       ],
-      "explanation": "失業した人の生活を支えるために、雇用保険の制度がある。"
+      "explanation": "失業した人の生活を支えるために、雇用保険の制度がある。",
+      "set": "civ-11-m11"
     },
     {
       "level": "exam",
@@ -12794,7 +16436,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "大企業から仕事を受ける企業。"
         ]
       ],
-      "explanation": "起業を支援する取り組みが、国や地方で進められている。"
+      "explanation": "起業を支援する取り組みが、国や地方で進められている。",
+      "set": "civ-11-m12"
     },
     {
       "level": "exam",
@@ -12842,7 +16485,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "正規の社員にも賃金ははらわれる。"
         ]
       ],
-      "explanation": "同じ仕事なら同じ賃金をはらう「同一労働同一賃金」が進められている。"
+      "explanation": "同じ仕事なら同じ賃金をはらう「同一労働同一賃金」が進められている。",
+      "set": "civ-11-m13"
     },
     {
       "level": "exam",
@@ -12891,7 +16535,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、とりやすくしている。"
         ]
       ],
-      "explanation": "多様な働き方を認めることで、さまざまな人が働きやすくなる。"
+      "explanation": "多様な働き方を認めることで、さまざまな人が働きやすくなる。",
+      "set": "civ-11-m14"
     },
     {
       "level": "exam",
@@ -12944,7 +16589,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "賃金の低さや雇用の不安定さ、格差などを書いている。"
         ]
       ],
-      "explanation": "正規以外の働き方は、自分の都合に合わせて働けるという面もある。"
+      "explanation": "正規以外の働き方は、自分の都合に合わせて働けるという面もある。",
+      "set": "civ-11-m03"
     },
     {
       "level": "exam",
@@ -12981,7 +16627,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "労働時間を短くする具体的な取り組みを書いている。"
         ]
       ],
-      "explanation": "有給休暇をとりやすくすることも、労働時間を短くすることにつながる。"
+      "explanation": "有給休暇をとりやすくすることも、労働時間を短くすることにつながる。",
+      "set": "civ-11-m04"
     },
     {
       "level": "exam",
@@ -13002,6 +16649,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "地域",
             "地域の行事やスポーツを支援する"
+          ],
+          [
+            "働く人",
+            "育児休業をとりやすくする"
           ]
         ]
       },
@@ -13016,7 +16667,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "企業の影響力や、社会からの信頼などを書いている。"
         ]
       ],
-      "explanation": "消費者も、社会的責任を果たす企業の商品を選ぶことができる。"
+      "explanation": "消費者も、社会的責任を果たす企業の商品を選ぶことができる。",
+      "set": "civ-11-m06"
     },
     {
       "level": "exam",
@@ -13037,6 +16689,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "労働者1人",
             "条件に反対すると、やとってもらえないおそれがある"
+          ],
+          [
+            "労働組合",
+            "労働者が団結して、使用者と交渉する"
           ]
         ]
       },
@@ -13051,7 +16707,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "弱い立場の労働者が、団結して対等に交渉することを書いている。"
         ]
       ],
-      "explanation": "労働組合は、ストライキなどの団体行動を行うこともできる。"
+      "explanation": "労働組合は、ストライキなどの団体行動を行うこともできる。",
+      "set": "civ-11-m10"
     },
     {
       "level": "exam",
@@ -13113,7 +16770,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "働く場をあたえることや、生産を支えることを書いている。"
         ]
       ],
-      "explanation": "中小企業の中には、世界で通用する技術を持つ企業もある。"
+      "explanation": "中小企業の中には、世界で通用する技術を持つ企業もある。",
+      "set": "civ-11-m01"
     },
     {
       "level": "exam",
@@ -13139,7 +16797,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "株式を発行し、多くの人から出資を集められることを書いている。"
         ]
       ],
-      "explanation": "株主は、会社が倒産しても、出資した金額以上の責任を負わない。"
+      "explanation": "株主は、会社が倒産しても、出資した金額以上の責任を負わない。",
+      "set": "civ-11-m02"
     },
     {
       "level": "exam",
@@ -13156,6 +16815,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "2010年",
             "約65万人"
+          ],
+          [
+            "2015年",
+            "約91万人"
           ],
           [
             "2020年",
@@ -13178,7 +16841,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "言葉や生活の支援などの課題を書いている。"
         ]
       ],
-      "explanation": "外国人が働きやすく、くらしやすい環境づくりが求められている。"
+      "explanation": "外国人が働きやすく、くらしやすい環境づくりが求められている。",
+      "set": "civ-11-m09"
     },
     {
       "level": "exam",
@@ -13204,7 +16868,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "生活の時間や健康などの良い点を書いている。"
         ]
       ],
-      "explanation": "働く人が元気に働けると、会社の仕事の効率も上がる。"
+      "explanation": "働く人が元気に働けると、会社の仕事の効率も上がる。",
+      "set": "civ-11-m08"
     },
     {
       "level": "exam",
@@ -13223,6 +16888,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "家などで仕事ができる"
           ],
           [
+            "フレックスタイム",
+            "働く時間を自分で決められる"
+          ],
+          [
             "男性の育児休業",
             "男性も育児のために休める"
           ]
@@ -13239,7 +16908,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "育児の分担や、女性が仕事を続けやすくなることを書いている。"
         ]
       ],
-      "explanation": "男女共同参画社会の実現につながる取り組みである。"
+      "explanation": "男女共同参画社会の実現につながる取り組みである。",
+      "set": "civ-11-m14"
     },
     {
       "level": "exam",
@@ -13296,7 +16966,196 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "仕事の紹介や職業訓練などを書いている。"
         ]
       ],
-      "explanation": "ハローワーク（公共職業安定所）は、国が運営している。"
+      "explanation": "ハローワーク（公共職業安定所）は、国が運営している。",
+      "set": "civ-11-m11"
+    },
+    {
+      "level": "exam",
+      "text": "労働三法の表で、労働者と使用者の争いを解決する法律はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "労働三法",
+        "columns": [
+          "法律",
+          "内容"
+        ],
+        "rows": [
+          [
+            "X",
+            "労働時間や休日など、労働条件の最低の基準を定める"
+          ],
+          [
+            "労働組合法",
+            "労働組合をつくることなどを保障する"
+          ],
+          [
+            "労働関係調整法",
+            "労働者と使用者の争いを解決する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「内容」の列から、その文を探す。",
+        "その行の法律は、労働関係調整法である。"
+      ],
+      "choices": [
+        [
+          "労働関係調整法",
+          "労働委員会が争いの解決を助ける。"
+        ],
+        [
+          "労働組合法",
+          "労働組合をつくることなどを保障する法律。"
+        ],
+        [
+          "労働基準法",
+          "表のXの法律で、労働条件の最低の基準を定める。"
+        ],
+        [
+          "男女雇用機会均等法",
+          "労働三法ではない。"
+        ]
+      ],
+      "explanation": "労働三法は、労働者の権利を守るための法律である。",
+      "added": true,
+      "set": "civ-11-m05"
+    },
+    {
+      "level": "exam",
+      "text": "企業の種類の表で、私企業の目的として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "企業の種類",
+        "columns": [
+          "種類",
+          "目的",
+          "例"
+        ],
+        "rows": [
+          [
+            "私企業",
+            "利潤を得る",
+            "株式会社、個人商店"
+          ],
+          [
+            "公企業",
+            "公共の利益",
+            "X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「私企業」の行の「目的」を見る。",
+        "利潤を得ると書かれている。"
+      ],
+      "choices": [
+        [
+          "利潤を得る",
+          "売り上げから費用を引いた、もうけを得ることを目的とする。"
+        ],
+        [
+          "公共の利益",
+          "表では、公企業の目的。"
+        ],
+        [
+          "税金を集める",
+          "国や地方公共団体の仕事。"
+        ],
+        [
+          "法律をつくる",
+          "資料では、国会の仕事。"
+        ]
+      ],
+      "explanation": "私企業の例には、株式会社や個人商店がある。",
+      "added": true,
+      "set": "civ-11-m07"
+    },
+    {
+      "level": "exam",
+      "text": "ある会社の起業の資料で、会社をつくった人として示されているのはだれか。",
+      "figure": {
+        "type": "document",
+        "title": "ある会社の起業（例）",
+        "lines": [
+          "大学の研究者が、新しい技術を使って会社をつくった。",
+          "まだ小さい会社だが、新しい分野に挑戦している。"
+        ]
+      },
+      "read": [
+        "資料の1行目を読む。",
+        "大学の研究者が会社をつくったと書かれている。"
+      ],
+      "choices": [
+        [
+          "大学の研究者",
+          "新しい技術を生かして会社をつくった。"
+        ],
+        [
+          "国",
+          "資料には書かれていない。"
+        ],
+        [
+          "大企業の社長",
+          "資料には書かれていない。"
+        ],
+        [
+          "地方公共団体",
+          "資料には書かれていない。"
+        ]
+      ],
+      "explanation": "大学の研究から生まれた会社は、大学発ベンチャーとよばれる。",
+      "added": true,
+      "set": "civ-11-m12"
+    },
+    {
+      "level": "exam",
+      "text": "正規の社員と正規以外の社員の表で、正規以外の社員の雇用の期間として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "正規の社員と正規以外の社員",
+        "columns": [
+          "項目",
+          "正規の社員",
+          "正規以外の社員"
+        ],
+        "rows": [
+          [
+            "雇用の期間",
+            "定めがないことが多い",
+            "期間が決まっていることが多い"
+          ],
+          [
+            "賃金",
+            "X",
+            "低いことが多い"
+          ]
+        ]
+      },
+      "read": [
+        "表の「雇用の期間」の行の「正規以外の社員」を見る。",
+        "期間が決まっていることが多いと書かれている。"
+      ],
+      "choices": [
+        [
+          "期間が決まっていることが多い",
+          "契約の期間が終わると、働けなくなることがある。"
+        ],
+        [
+          "定めがないことが多い",
+          "表では、正規の社員の雇用の期間。"
+        ],
+        [
+          "必ず10年以上",
+          "表には書かれていない。"
+        ],
+        [
+          "期間は関係ない",
+          "表では、期間が決まっていることが多い。"
+        ]
+      ],
+      "explanation": "正規以外の社員には、パート・アルバイト・派遣社員・契約社員などがある。",
+      "added": true,
+      "set": "civ-11-m13"
     }
   ],
   'civ-12': [
@@ -13390,7 +17249,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "需要量は100個で一致しない。"
         ]
       ],
-      "explanation": "市場では、価格の変化によって需要量と供給量が調整される。"
+      "explanation": "市場では、価格の変化によって需要量と供給量が調整される。",
+      "set": "civ-12-m01"
     },
     {
       "level": "exam",
@@ -13482,7 +17342,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "売れ残りが出るので、下がる。"
         ]
       ],
-      "explanation": "価格が上がると、需要量は減り、供給量は増える。"
+      "explanation": "価格が上がると、需要量は減り、供給量は増える。",
+      "set": "civ-12-m01"
     },
     {
       "level": "exam",
@@ -13563,7 +17424,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "400−200＝200。",
         "答えは200個。"
       ],
-      "explanation": "需要量が供給量より多いと品不足になり、価格は上がる。"
+      "explanation": "需要量が供給量より多いと品不足になり、価格は上がる。",
+      "set": "civ-12-m01"
     },
     {
       "level": "exam",
@@ -13617,7 +17479,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、8％。"
         ]
       ],
-      "explanation": "寡占の市場では、価格の競争が起きにくく、価格が高くなりやすい。"
+      "explanation": "寡占の市場では、価格の競争が起きにくく、価格が高くなりやすい。",
+      "set": "civ-12-m02"
     },
     {
       "level": "exam",
@@ -13666,7 +17529,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "株式の売買を仲立ちする会社。"
         ]
       ],
-      "explanation": "紙幣は日本銀行が発行し、硬貨は政府（財務省）が発行している。"
+      "explanation": "紙幣は日本銀行が発行し、硬貨は政府（財務省）が発行している。",
+      "set": "civ-12-m03"
     },
     {
       "level": "exam",
@@ -13703,7 +17567,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "流れとは逆の動き。"
         ]
       ],
-      "explanation": "日本銀行が国債などを売り買いして、景気を調整することを金融政策という。"
+      "explanation": "日本銀行が国債などを売り買いして、景気を調整することを金融政策という。",
+      "set": "civ-12-m04"
     },
     {
       "level": "exam",
@@ -13748,7 +17613,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "ドルの価値は上がった。"
         ]
       ],
-      "explanation": "円安になると、輸出する企業に有利で、輸入する企業に不利になる。"
+      "explanation": "円安になると、輸出する企業に有利で、輸入する企業に不利になる。",
+      "set": "civ-12-m05"
     },
     {
       "level": "exam",
@@ -13782,7 +17648,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "150−100＝50。",
         "答えは50円。"
       ],
-      "explanation": "円安になると、輸入品の値段が上がりやすい。"
+      "explanation": "円安になると、輸入品の値段が上がりやすい。",
+      "set": "civ-12-m05"
     },
     {
       "level": "exam",
@@ -13827,7 +17694,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、通貨の交換。"
         ]
       ],
-      "explanation": "お金に余裕のある人から、足りない人へお金を融通することを金融という。"
+      "explanation": "お金に余裕のある人から、足りない人へお金を融通することを金融という。",
+      "set": "civ-12-m06"
     },
     {
       "level": "exam",
@@ -13872,7 +17740,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、金利がある。"
         ]
       ],
-      "explanation": "借りたお金に上乗せしてはらうお金を、利子（利息）という。"
+      "explanation": "借りたお金に上乗せしてはらうお金を、利子（利息）という。",
+      "set": "civ-12-m07"
     },
     {
       "level": "exam",
@@ -13921,7 +17790,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国などが関わって決める。"
         ]
       ],
-      "explanation": "公共料金が自由に決められると、くらしへの影響が大きいためである。"
+      "explanation": "公共料金が自由に決められると、くらしへの影響が大きいためである。",
+      "set": "civ-12-m08"
     },
     {
       "level": "exam",
@@ -13966,7 +17836,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "株式を売り買いする場所。"
         ]
       ],
-      "explanation": "公正で自由な競争が、消費者の利益につながる。"
+      "explanation": "公正で自由な競争が、消費者の利益につながる。",
+      "set": "civ-12-m09"
     },
     {
       "level": "exam",
@@ -14066,7 +17937,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、変わっている。"
         ]
       ],
-      "explanation": "野菜の価格は、天候による入荷量の変化で大きく変わる。"
+      "explanation": "野菜の価格は、天候による入荷量の変化で大きく変わる。",
+      "set": "civ-12-m10"
     },
     {
       "level": "exam",
@@ -14104,7 +17976,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "景気が良くなることが期待される。"
         ]
       ],
-      "explanation": "好景気のときは、逆に国債などを売って、お金の量を減らす。"
+      "explanation": "好景気のときは、逆に国債などを売って、お金の量を減らす。",
+      "set": "civ-12-m11"
     },
     {
       "level": "exam",
@@ -14139,7 +18012,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "円の価値が上がること。"
         ]
       ],
-      "explanation": "物価が上がり続けると、同じ収入で買える品物が減り、くらしが苦しくなる。"
+      "explanation": "物価が上がり続けると、同じ収入で買える品物が減り、くらしが苦しくなる。",
+      "set": "civ-12-m12"
     },
     {
       "level": "exam",
@@ -14187,7 +18061,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "輸出する企業についての内容。"
         ]
       ],
-      "explanation": "円高のときは、外国へ旅行するときの費用も安くなる。"
+      "explanation": "円高のときは、外国へ旅行するときの費用も安くなる。",
+      "set": "civ-12-m13"
     },
     {
       "level": "exam",
@@ -14235,7 +18110,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、ちがう。"
         ]
       ],
-      "explanation": "お金を預けたり投資したりするときは、安全性ともうけを考えて選ぶ。"
+      "explanation": "お金を預けたり投資したりするときは、安全性ともうけを考えて選ぶ。",
+      "set": "civ-12-m14"
     },
     {
       "level": "exam",
@@ -14321,7 +18197,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "価格が上がることを書いている。"
         ]
       ],
-      "explanation": "市場で価格が需要量と供給量を調整するはたらきを、市場メカニズムという。"
+      "explanation": "市場で価格が需要量と供給量を調整するはたらきを、市場メカニズムという。",
+      "set": "civ-12-m01"
     },
     {
       "level": "exam",
@@ -14363,7 +18240,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "利益の見通しなどのきっかけにふれている。"
         ]
       ],
-      "explanation": "株価は、会社の業績や景気の見通しによって変わる。"
+      "explanation": "株価は、会社の業績や景気の見通しによって変わる。",
+      "set": "civ-12-m15"
     },
     {
       "level": "exam",
@@ -14407,7 +18285,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "競争が弱まり、価格が高くなって消費者が不利になることを書いている。"
         ]
       ],
-      "explanation": "少数の企業が決める価格を、独占価格（寡占価格）という。"
+      "explanation": "少数の企業が決める価格を、独占価格（寡占価格）という。",
+      "set": "civ-12-m02"
     },
     {
       "level": "exam",
@@ -14446,7 +18325,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "一般の銀行と取り引きすることを書いている。"
         ]
       ],
-      "explanation": "日本銀行は日本の中央銀行で、一般の人とは取り引きをしない。"
+      "explanation": "日本銀行は日本の中央銀行で、一般の人とは取り引きをしない。",
+      "set": "civ-12-m03"
     },
     {
       "level": "exam",
@@ -14481,7 +18361,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "外国での値段が安くなり、輸出に有利になることを書いている。"
         ]
       ],
-      "explanation": "例えば300万円の自動車は、1ドル100円なら3万ドル、1ドル150円なら2万ドルになる。"
+      "explanation": "例えば300万円の自動車は、1ドル100円なら3万ドル、1ドル150円なら2万ドルになる。",
+      "set": "civ-12-m05"
     },
     {
       "level": "exam",
@@ -14508,7 +18389,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資金の増加、金利の低下、企業の投資の増加を書いている。"
         ]
       ],
-      "explanation": "国債などを売り買いしてお金の量を調整する政策を、公開市場操作という。"
+      "explanation": "国債などを売り買いしてお金の量を調整する政策を、公開市場操作という。",
+      "set": "civ-12-m11"
     },
     {
       "level": "exam",
@@ -14534,7 +18416,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "買える品物が減ることや、貯金の価値が下がることを書いている。"
         ]
       ],
-      "explanation": "物価が下がり続けるデフレでは、企業の利益が減り、賃金が下がることがある。"
+      "explanation": "物価が下がり続けるデフレでは、企業の利益が減り、賃金が下がることがある。",
+      "set": "civ-12-m12"
     },
     {
       "level": "exam",
@@ -14572,7 +18455,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "安全性ともうけを比べることや、分けることを書いている。"
         ]
       ],
-      "explanation": "「必ずもうかる」というさそいには、注意が必要である。"
+      "explanation": "「必ずもうかる」というさそいには、注意が必要である。",
+      "set": "civ-12-m14"
     },
     {
       "level": "exam",
@@ -14586,6 +18470,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "例"
         ],
         "rows": [
+          [
+            "国会や政府が決める",
+            "介護報酬、社会保険診療報酬"
+          ],
           [
             "政府が認可する",
             "電気料金、鉄道運賃"
@@ -14607,7 +18495,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "くらしに欠かせないことと、生活への影響を書いている。"
         ]
       ],
-      "explanation": "公共料金の多くは、1つの企業が提供していて、競争が起きにくい。"
+      "explanation": "公共料金の多くは、1つの企業が提供していて、競争が起きにくい。",
+      "set": "civ-12-m08"
     },
     {
       "level": "exam",
@@ -14622,7 +18511,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         "rows": [
           [
-            "直接金融",
+            "X",
             "企業が株式や社債を発行し、出資者から直接お金を集める"
           ],
           [
@@ -14642,7 +18531,343 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "預かったお金を貸し出し、お金を融通することを書いている。"
         ]
       ],
-      "explanation": "銀行は、口座の振りこみなどで、お金を送るはたらきもしている。"
+      "explanation": "銀行は、口座の振りこみなどで、お金を送るはたらきもしている。",
+      "set": "civ-12-m06"
+    },
+    {
+      "level": "exam",
+      "text": "不景気のときの日本銀行の政策の流れで、日本銀行が最初に行うこととして示されていることはどれか。",
+      "figure": {
+        "type": "chain",
+        "caption": "不景気のときの日本銀行の政策",
+        "items": [
+          "日本銀行が、銀行が持つ国債などを買う",
+          "銀行の資金が増える",
+          "X",
+          "企業が設備投資をしやすくなる"
+        ]
+      },
+      "read": [
+        "流れの1番目を見る。",
+        "日本銀行が、銀行が持つ国債などを買うと書かれている。"
+      ],
+      "choices": [
+        [
+          "銀行が持つ国債などを買う",
+          "銀行に資金を渡し、出回るお金を増やす。"
+        ],
+        [
+          "紙幣を燃やす",
+          "流れには書かれていない。"
+        ],
+        [
+          "税金を上げる",
+          "政府の財政政策で、日本銀行の政策ではない。"
+        ],
+        [
+          "国債を銀行に売る",
+          "好景気のときの動きで、流れとは逆。"
+        ]
+      ],
+      "explanation": "日本銀行が国債などを売り買いしてお金の量を調整することを、公開市場操作という。",
+      "added": true,
+      "set": "civ-12-m04"
+    },
+    {
+      "level": "exam",
+      "text": "銀行のしくみの表で、預金の金利と貸し出しの金利の差は年何％か。",
+      "figure": {
+        "type": "table",
+        "caption": "銀行のしくみ（例）",
+        "columns": [
+          "取り引き",
+          "金利"
+        ],
+        "rows": [
+          [
+            "預金者からお金を預かる",
+            "預金の金利 年0.1％"
+          ],
+          [
+            "企業にお金を貸す",
+            "貸し出しの金利 年1.5％"
+          ]
+        ]
+      },
+      "read": [
+        "表から、預金の金利は年0.1％、貸し出しの金利は年1.5％である。",
+        "1.5から0.1を引く。"
+      ],
+      "choices": [
+        [
+          "年1.4％",
+          "1.5−0.1＝1.4。この差が銀行の利益のもとになる。"
+        ],
+        [
+          "年0.1％",
+          "資料では、預金の金利。"
+        ],
+        [
+          "年1.5％",
+          "貸し出しの金利。"
+        ],
+        [
+          "年1.6％",
+          "2つの金利を足した値。"
+        ]
+      ],
+      "explanation": "銀行は、預かったお金を、預金より高い金利で貸し出している。",
+      "added": true,
+      "set": "civ-12-m07"
+    },
+    {
+      "level": "exam",
+      "text": "競争を守るしくみの表で、独占禁止法が禁止していることとして示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "競争を守るしくみ",
+        "columns": [
+          "しくみ",
+          "内容"
+        ],
+        "rows": [
+          [
+            "独占禁止法",
+            "企業どうしが価格を話し合って決めることなどを禁止する"
+          ],
+          [
+            "X",
+            "独占禁止法にもとづいて、企業を監視する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「独占禁止法」の行を見る。",
+        "企業どうしが価格を話し合って決めることなどを禁止すると書かれている。"
+      ],
+      "choices": [
+        [
+          "企業どうしが価格を話し合って決めること",
+          "カルテルとよばれ、自由な競争をさまたげる。"
+        ],
+        [
+          "企業が新しい商品を開発すること",
+          "禁止されていない。"
+        ],
+        [
+          "消費者が商品を選ぶこと",
+          "禁止されていない。"
+        ],
+        [
+          "企業が値下げをすること",
+          "禁止されていない。"
+        ]
+      ],
+      "explanation": "公正で自由な競争は、消費者の利益につながる。",
+      "added": true,
+      "set": "civ-12-m09"
+    },
+    {
+      "level": "exam",
+      "text": "ある野菜の月ごとの入荷量と価格のグラフで、価格が最も低いのは何月か。",
+      "figure": {
+        "type": "lines",
+        "x": {
+          "label": "月"
+        },
+        "y": {
+          "label": "指数",
+          "min": 0,
+          "max": 160,
+          "step": 40
+        },
+        "series": [
+          {
+            "name": "入荷量",
+            "points": [
+              [
+                1,
+                80
+              ],
+              [
+                3,
+                90
+              ],
+              [
+                5,
+                120
+              ],
+              [
+                7,
+                140
+              ],
+              [
+                9,
+                110
+              ],
+              [
+                11,
+                85
+              ]
+            ]
+          },
+          {
+            "name": "価格",
+            "points": [
+              [
+                1,
+                130
+              ],
+              [
+                3,
+                120
+              ],
+              [
+                5,
+                90
+              ],
+              [
+                7,
+                70
+              ],
+              [
+                9,
+                95
+              ],
+              [
+                11,
+                125
+              ]
+            ]
+          }
+        ],
+        "caption": "ある野菜の月ごとの入荷量と価格（例の数値）"
+      },
+      "read": [
+        "グラフの価格の線が最も下にある月を探す。",
+        "7月の価格が70で最も低い。"
+      ],
+      "choices": [
+        [
+          "7月",
+          "この月は入荷量が140で最も多い。"
+        ],
+        [
+          "1月",
+          "価格は130で高い。"
+        ],
+        [
+          "5月",
+          "資料では、価格は90。"
+        ],
+        [
+          "11月",
+          "価格は125で高い。"
+        ]
+      ],
+      "explanation": "入荷量が多い時期は、価格が下がりやすい。",
+      "added": true,
+      "set": "civ-12-m10"
+    },
+    {
+      "level": "exam",
+      "text": "円高と円安の影響の表で、円安のときに輸出する企業はどうなると示されているか。",
+      "figure": {
+        "type": "table",
+        "caption": "円高と円安の影響",
+        "columns": [
+          "",
+          "円高",
+          "円安"
+        ],
+        "rows": [
+          [
+            "輸出する企業",
+            "不利になる",
+            "有利になる"
+          ],
+          [
+            "輸入品の価格",
+            "X",
+            "上がる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「輸出する企業」の行の「円安」を見る。",
+        "有利になると書かれている。"
+      ],
+      "choices": [
+        [
+          "有利になる",
+          "外国での日本の製品の値段が安くなり、売れやすくなる。"
+        ],
+        [
+          "不利になる",
+          "表では、円高のとき。"
+        ],
+        [
+          "変わらない",
+          "表では、有利になる。"
+        ],
+        [
+          "輸出ができなくなる",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "円安になると、外国からの旅行者が増えやすいという影響もある。",
+      "added": true,
+      "set": "civ-12-m13"
+    },
+    {
+      "level": "exam",
+      "text": "ある会社の株価の表で、4月から5月にかけて、株価は何円上がったか。",
+      "figure": {
+        "type": "table",
+        "caption": "ある会社の株価",
+        "columns": [
+          "時期",
+          "できごと",
+          "株価"
+        ],
+        "rows": [
+          [
+            "4月",
+            "—",
+            "1000円"
+          ],
+          [
+            "5月",
+            "新しい商品が大ヒットし、利益が増える見通しになる",
+            "1500円"
+          ]
+        ]
+      },
+      "read": [
+        "表から、4月は1000円、5月は1500円である。",
+        "1500から1000を引く。"
+      ],
+      "choices": [
+        [
+          "500円",
+          "1500−1000＝500。"
+        ],
+        [
+          "1000円",
+          "資料では、4月の株価。"
+        ],
+        [
+          "1500円",
+          "資料では、5月の株価。"
+        ],
+        [
+          "2500円",
+          "2つの株価を足した値。"
+        ]
+      ],
+      "explanation": "株価は、会社の業績の見通しによって大きく動く。",
+      "added": true,
+      "set": "civ-12-m15"
     }
   ],
   'civ-13': [
@@ -14710,7 +18935,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、5％である。"
         ]
       ],
-      "explanation": "高齢化が進み、社会保障関係費が増えている。"
+      "explanation": "高齢化が進み、社会保障関係費が増えている。",
+      "set": "civ-13-m01"
     },
     {
       "level": "exam",
@@ -14776,7 +19002,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "地方交付税交付金のこと。"
         ]
       ],
-      "explanation": "国債費が増えると、ほかの仕事に使えるお金が少なくなる。"
+      "explanation": "国債費が増えると、ほかの仕事に使えるお金が少なくなる。",
+      "set": "civ-13-m01"
     },
     {
       "level": "exam",
@@ -14838,7 +19065,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、31％。"
         ]
       ],
-      "explanation": "国債の発行に頼りすぎると、将来の返済の負担が重くなる。"
+      "explanation": "国債の発行に頼りすぎると、将来の返済の負担が重くなる。",
+      "set": "civ-13-m02"
     },
     {
       "level": "exam",
@@ -14889,7 +19117,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "18＋21＋13＝52。",
         "答えは52％。"
       ],
-      "explanation": "この3つの税を、基幹三税ということがある。"
+      "explanation": "この3つの税を、基幹三税ということがある。",
+      "set": "civ-13-m02"
     },
     {
       "level": "exam",
@@ -14937,7 +19166,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、直接税である。"
         ]
       ],
-      "explanation": "税は、国に納める国税と、地方公共団体に納める地方税にも分けられる。"
+      "explanation": "税は、国に納める国税と、地方公共団体に納める地方税にも分けられる。",
+      "set": "civ-13-m03"
     },
     {
       "level": "exam",
@@ -15004,7 +19234,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、5倍をこえる。"
         ]
       ],
-      "explanation": "高齢化が進み、年金や医療、介護の給付が増えている。"
+      "explanation": "高齢化が進み、年金や医療、介護の給付が増えている。",
+      "set": "civ-13-m04"
     },
     {
       "level": "exam",
@@ -15055,7 +19286,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、変わっている。"
         ]
       ],
-      "explanation": "社会保障の制度を続けるために、負担と給付の見直しが議論されている。"
+      "explanation": "社会保障の制度を続けるために、負担と給付の見直しが議論されている。",
+      "set": "civ-13-m05"
     },
     {
       "level": "exam",
@@ -15108,7 +19340,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "感染症の予防など。"
         ]
       ],
-      "explanation": "日本の社会保障制度は、憲法第25条の生存権にもとづいている。"
+      "explanation": "日本の社会保障制度は、憲法第25条の生存権にもとづいている。",
+      "set": "civ-13-m06"
     },
     {
       "level": "exam",
@@ -15157,7 +19390,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、介護が必要と認められた人。"
         ]
       ],
-      "explanation": "介護保険の制度は、高齢化に対応するためにつくられた。"
+      "explanation": "介護保険の制度は、高齢化に対応するためにつくられた。",
+      "set": "civ-13-m07"
     },
     {
       "level": "exam",
@@ -15188,7 +19422,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "図では、時期によってちがう。"
         ]
       ],
-      "explanation": "景気が大きく落ちこむことを、恐慌という。"
+      "explanation": "景気が大きく落ちこむことを、恐慌という。",
+      "set": "civ-13-m08"
     },
     {
       "level": "exam",
@@ -15220,7 +19455,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "景気が良くなり始める。"
         ]
       ],
-      "explanation": "政府と日本銀行は、景気の変動を小さくするための政策を行う。"
+      "explanation": "政府と日本銀行は、景気の変動を小さくするための政策を行う。",
+      "set": "civ-13-m08"
     },
     {
       "level": "exam",
@@ -15257,7 +19493,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "好景気のときの金融政策。"
         ]
       ],
-      "explanation": "政府が歳入や歳出を通して景気を調整することを、財政政策という。"
+      "explanation": "政府が歳入や歳出を通して景気を調整することを、財政政策という。",
+      "set": "civ-13-m09"
     },
     {
       "level": "exam",
@@ -15302,7 +19539,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "考え方を表す語ではない。"
         ]
       ],
-      "explanation": "負担と給付のバランスをどうするかは、国民が選挙などで選ぶことになる。"
+      "explanation": "負担と給付のバランスをどうするかは、国民が選挙などで選ぶことになる。",
+      "set": "civ-13-m10"
     },
     {
       "level": "exam",
@@ -15369,7 +19607,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、1000兆円をこえた。"
         ]
       ],
-      "explanation": "財政を立て直すことを、財政の健全化という。"
+      "explanation": "財政を立て直すことを、財政の健全化という。",
+      "set": "civ-13-m11"
     },
     {
       "level": "exam",
@@ -15418,7 +19657,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国の借金による収入。"
         ]
       ],
-      "explanation": "累進課税は、所得の格差を小さくするはたらき（所得の再分配）がある。"
+      "explanation": "累進課税は、所得の格差を小さくするはたらき（所得の再分配）がある。",
+      "set": "civ-13-m12"
     },
     {
       "level": "exam",
@@ -15453,7 +19693,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、ほとんどかからない。"
         ]
       ],
-      "explanation": "北ヨーロッパの国々は、高い負担で手厚い福祉を提供している。"
+      "explanation": "北ヨーロッパの国々は、高い負担で手厚い福祉を提供している。",
+      "set": "civ-13-m13"
     },
     {
       "level": "exam",
@@ -15506,7 +19747,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "高齢者などへの支援。"
         ]
       ],
-      "explanation": "各地の保健所は、感染症の予防などの公衆衛生の仕事を行っている。"
+      "explanation": "各地の保健所は、感染症の予防などの公衆衛生の仕事を行っている。",
+      "set": "civ-13-m06"
     },
     {
       "level": "exam",
@@ -15547,7 +19789,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "働く世代の負担が重くなることや、制度の維持がむずかしくなることを書いている。"
         ]
       ],
-      "explanation": "年金を受け取る年齢を遅らせるなどの見直しが行われている。"
+      "explanation": "年金を受け取る年齢を遅らせるなどの見直しが行われている。",
+      "set": "civ-13-m05"
     },
     {
       "level": "exam",
@@ -15603,7 +19846,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "高齢化で、年金や医療などの給付が増えたことを書いている。"
         ]
       ],
-      "explanation": "医療の技術が進み、医療費が高くなっていることも理由の1つである。"
+      "explanation": "医療の技術が進み、医療費が高くなっていることも理由の1つである。",
+      "set": "civ-13-m01"
     },
     {
       "level": "exam",
@@ -15614,7 +19858,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "政府の財政政策",
         "items": [
           "政府が公共事業を増やす",
-          "企業の仕事が増える",
+          "X",
           "企業の生産が増える",
           "雇用が増える"
         ]
@@ -15630,7 +19874,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "公共事業を減らすことなど、景気をおさえる政策を書いている。"
         ]
       ],
-      "explanation": "財政政策と金融政策を組み合わせて、景気を安定させる。"
+      "explanation": "財政政策と金融政策を組み合わせて、景気を安定させる。",
+      "set": "civ-13-m09"
     },
     {
       "level": "exam",
@@ -15669,7 +19914,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "高齢化と、社会全体で介護を支えることを書いている。"
         ]
       ],
-      "explanation": "介護保険のサービスには、ホームヘルパーやデイサービスなどがある。"
+      "explanation": "介護保険のサービスには、ホームヘルパーやデイサービスなどがある。",
+      "set": "civ-13-m07"
     },
     {
       "level": "exam",
@@ -15708,7 +19954,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "所得の格差を小さくすることを書いている。"
         ]
       ],
-      "explanation": "税や社会保障によって所得を移すことを、所得の再分配という。"
+      "explanation": "税や社会保障によって所得を移すことを、所得の再分配という。",
+      "set": "civ-13-m12"
     },
     {
       "level": "exam",
@@ -15769,7 +20016,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "負担と給付の両方にふれている。"
         ]
       ],
-      "explanation": "「大きな政府」と「小さな政府」のどちらをめざすかという選択でもある。"
+      "explanation": "「大きな政府」と「小さな政府」のどちらをめざすかという選択でもある。",
+      "set": "civ-13-m04"
     },
     {
       "level": "exam",
@@ -15812,7 +20060,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "みんなで出し合って支え合うことを書いている。"
         ]
       ],
-      "explanation": "日本では、すべての国民が医療保険と年金保険に加入する（国民皆保険・国民皆年金）。"
+      "explanation": "日本では、すべての国民が医療保険と年金保険に加入する（国民皆保険・国民皆年金）。",
+      "set": "civ-13-m06"
     },
     {
       "level": "exam",
@@ -15846,6 +20095,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
                 636
               ],
               [
+                2020,
+                947
+              ],
+              [
                 2023,
                 1068
               ]
@@ -15865,7 +20118,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "返済のために、ほかの仕事に使えるお金が減ることを書いている。"
         ]
       ],
-      "explanation": "財政の健全化のために、歳出の見直しや税収を増やす取り組みが議論されている。"
+      "explanation": "財政の健全化のために、歳出の見直しや税収を増やす取り組みが議論されている。",
+      "set": "civ-13-m11"
     },
     {
       "level": "exam",
@@ -15895,7 +20149,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "税の負担が重いことを書いている。"
         ]
       ],
-      "explanation": "日本は、国民の負担の割合が、北ヨーロッパの国々より低い。"
+      "explanation": "日本は、国民の負担の割合が、北ヨーロッパの国々より低い。",
+      "set": "civ-13-m13"
     },
     {
       "level": "exam",
@@ -15921,7 +20176,105 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "賃金の低下や失業を書いている。"
         ]
       ],
-      "explanation": "家計がお金を使わなくなると、さらに商品が売れなくなり、不景気が深まる。"
+      "explanation": "家計がお金を使わなくなると、さらに商品が売れなくなり、不景気が深まる。",
+      "set": "civ-13-m08"
+    },
+    {
+      "level": "exam",
+      "text": "税金の分類の表で、地方税の直接税として示されているものはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "税金の分類",
+        "columns": [
+          "",
+          "国税",
+          "地方税"
+        ],
+        "rows": [
+          [
+            "直接税",
+            "所得税、法人税、相続税",
+            "住民税、固定資産税"
+          ],
+          [
+            "間接税",
+            "消費税、酒税、関税",
+            "地方消費税、たばこ税"
+          ]
+        ]
+      },
+      "read": [
+        "表の「直接税」の行の「地方税」を見る。",
+        "住民税と固定資産税が書かれている。"
+      ],
+      "choices": [
+        [
+          "固定資産税",
+          "土地や建物を持つ人が、市町村に納める税。"
+        ],
+        [
+          "所得税",
+          "資料では、国税の直接税。"
+        ],
+        [
+          "消費税",
+          "資料では、国税の間接税。"
+        ],
+        [
+          "たばこ税",
+          "地方税の間接税。"
+        ]
+      ],
+      "explanation": "税は、国税か地方税か、直接税か間接税かで分けられる。",
+      "added": true,
+      "set": "civ-13-m03"
+    },
+    {
+      "level": "exam",
+      "text": "政府の役割の考え方の表で、小さな政府の特色として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "政府の役割の考え方",
+        "columns": [
+          "考え方",
+          "内容"
+        ],
+        "rows": [
+          [
+            "X",
+            "税などの負担は重いが、社会保障などの公共サービスが手厚い"
+          ],
+          [
+            "小さな政府",
+            "税などの負担は軽いが、公共サービスは少ない"
+          ]
+        ]
+      },
+      "read": [
+        "表の「小さな政府」の行を見る。",
+        "税などの負担は軽いが、公共サービスは少ないと書かれている。"
+      ],
+      "choices": [
+        [
+          "税などの負担は軽いが、公共サービスは少ない",
+          "自分のことは自分で備える考え方に近い。"
+        ],
+        [
+          "税などの負担は重いが、公共サービスが手厚い",
+          "表では、Xの考え方（大きな政府）。"
+        ],
+        [
+          "税の負担がまったくない",
+          "表には書かれていない。"
+        ],
+        [
+          "公共サービスがまったくない",
+          "表では、少ないと書かれている。"
+        ]
+      ],
+      "explanation": "どちらをめざすかは、国民が選挙などを通じて選ぶ。",
+      "added": true,
+      "set": "civ-13-m10"
     }
   ],
   'civ-14': [
@@ -15981,7 +20334,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "三重県で発生した。"
         ]
       ],
-      "explanation": "四大公害病の裁判は、いずれも被害者側が勝訴した。"
+      "explanation": "四大公害病の裁判は、いずれも被害者側が勝訴した。",
+      "set": "civ-14-m01"
     },
     {
       "level": "exam",
@@ -16039,7 +20393,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、亜硫酸ガス。"
         ]
       ],
-      "explanation": "公害を防ぐために、1967年に公害対策基本法が定められた。"
+      "explanation": "公害を防ぐために、1967年に公害対策基本法が定められた。",
+      "set": "civ-14-m01"
     },
     {
       "level": "exam",
@@ -16093,7 +20448,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2001年で、最も新しい。"
         ]
       ],
-      "explanation": "環境基本法は、地球環境の問題にも取り組むために定められた。"
+      "explanation": "環境基本法は、地球環境の問題にも取り組むために定められた。",
+      "set": "civ-14-m02"
     },
     {
       "level": "exam",
@@ -16156,7 +20512,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、24％。"
         ]
       ],
-      "explanation": "国内の工場が減り、国内の産業がおとろえることを、産業の空洞化という。"
+      "explanation": "国内の工場が減り、国内の産業がおとろえることを、産業の空洞化という。",
+      "set": "civ-14-m03"
     },
     {
       "level": "exam",
@@ -16208,7 +20565,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "24÷6＝4。",
         "答えは4倍。"
       ],
-      "explanation": "海外生産が増えたのは、円高や人件費の安さなどが理由である。"
+      "explanation": "海外生産が増えたのは、円高や人件費の安さなどが理由である。",
+      "set": "civ-14-m03"
     },
     {
       "level": "exam",
@@ -16283,7 +20641,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、上がった。"
         ]
       ],
-      "explanation": "再生可能エネルギーには、太陽光、風力、地熱などがある。"
+      "explanation": "再生可能エネルギーには、太陽光、風力、地熱などがある。",
+      "set": "civ-14-m04"
     },
     {
       "level": "exam",
@@ -16314,7 +20673,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "森林は二酸化炭素を吸収する。"
         ]
       ],
-      "explanation": "石油や石炭などを燃やす火力発電は、多くの二酸化炭素を出す。"
+      "explanation": "石油や石炭などを燃やす火力発電は、多くの二酸化炭素を出す。",
+      "set": "civ-14-m05"
     },
     {
       "level": "exam",
@@ -16345,7 +20705,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "3Rにはふくまれない。"
         ]
       ],
-      "explanation": "3Rのうち、まずリデュースに取り組むことが大切だとされる。"
+      "explanation": "3Rのうち、まずリデュースに取り組むことが大切だとされる。",
+      "set": "civ-14-m06"
     },
     {
       "level": "exam",
@@ -16392,7 +20753,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、ちがう。"
         ]
       ],
-      "explanation": "所得の格差を小さくするために、累進課税や社会保障が役立つ。"
+      "explanation": "所得の格差を小さくするために、累進課税や社会保障が役立つ。",
+      "set": "civ-14-m07"
     },
     {
       "level": "exam",
@@ -16437,7 +20799,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、コンビニでも売れる。"
         ]
       ],
-      "explanation": "規制緩和には、安全性が損なわれないかという課題もある。"
+      "explanation": "規制緩和には、安全性が損なわれないかという課題もある。",
+      "set": "civ-14-m08"
     },
     {
       "level": "exam",
@@ -16472,7 +20835,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国の規制をゆるめること。"
         ]
       ],
-      "explanation": "フェアトレードの商品を選ぶことは、エシカル消費の1つである。"
+      "explanation": "フェアトレードの商品を選ぶことは、エシカル消費の1つである。",
+      "set": "civ-14-m09"
     },
     {
       "level": "exam",
@@ -16509,7 +20873,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "地図のDの三重県で発生した。"
         ]
       ],
-      "explanation": "水俣市は、公害を乗りこえ、環境を大切にするまちづくりを進めている。"
+      "explanation": "水俣市は、公害を乗りこえ、環境を大切にするまちづくりを進めている。",
+      "set": "civ-14-m10"
     },
     {
       "level": "exam",
@@ -16554,7 +20919,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国の規制をゆるめること。"
         ]
       ],
-      "explanation": "産業の空洞化に対して、国内で新しい産業を育てる取り組みが進められている。"
+      "explanation": "産業の空洞化に対して、国内で新しい産業を育てる取り組みが進められている。",
+      "set": "civ-14-m11"
     },
     {
       "level": "exam",
@@ -16585,7 +20951,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "仕事と生活の調和。"
         ]
       ],
-      "explanation": "日本は、2050年までにカーボンニュートラルを実現することをめざしている。"
+      "explanation": "日本は、2050年までにカーボンニュートラルを実現することをめざしている。",
+      "set": "civ-14-m12"
     },
     {
       "level": "exam",
@@ -16630,7 +20997,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、使われている。"
         ]
       ],
-      "explanation": "ものや場所を多くの人で分け合って使う経済を、シェアリングエコノミーという。"
+      "explanation": "ものや場所を多くの人で分け合って使う経済を、シェアリングエコノミーという。",
+      "set": "civ-14-m13"
     },
     {
       "level": "exam",
@@ -16666,7 +21034,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "流れとは関係がない。"
         ]
       ],
-      "explanation": "消費者の選択は、企業の生産に影響をあたえる。"
+      "explanation": "消費者の選択は、企業の生産に影響をあたえる。",
+      "set": "civ-14-m14"
     },
     {
       "level": "exam",
@@ -16741,7 +21110,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2022年は13％である。"
         ]
       ],
-      "explanation": "火力発電の燃料の多くは、外国から輸入している。"
+      "explanation": "火力発電の燃料の多くは、外国から輸入している。",
+      "set": "civ-14-m04"
     },
     {
       "level": "exam",
@@ -16793,7 +21163,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "有害な物質への対策が不十分だったことにふれている。"
         ]
       ],
-      "explanation": "公害の被害者の中には、今も苦しんでいる人がいる。"
+      "explanation": "公害の被害者の中には、今も苦しんでいる人がいる。",
+      "set": "civ-14-m01"
     },
     {
       "level": "exam",
@@ -16850,7 +21221,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国内の工場や仕事が減ることを書いている。"
         ]
       ],
-      "explanation": "国内の産業がおとろえるこのような変化を、産業の空洞化という。"
+      "explanation": "国内の産業がおとろえるこのような変化を、産業の空洞化という。",
+      "set": "civ-14-m03"
     },
     {
       "level": "exam",
@@ -16919,7 +21291,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "発電量が不安定なことなどを書いている。"
         ]
       ],
-      "explanation": "日本は、エネルギー資源の多くを輸入にたよっている。"
+      "explanation": "日本は、エネルギー資源の多くを輸入にたよっている。",
+      "set": "civ-14-m04"
     },
     {
       "level": "exam",
@@ -16940,7 +21313,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "二酸化炭素を減らす具体的な行動を書いている。"
         ]
       ],
-      "explanation": "国や企業だけでなく、一人一人の行動も大切である。"
+      "explanation": "国や企業だけでなく、一人一人の行動も大切である。",
+      "set": "civ-14-m05"
     },
     {
       "level": "exam",
@@ -16977,7 +21351,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "累進課税や社会保障などを書いている。"
         ]
       ],
-      "explanation": "だれもが教育を受けられるようにすることも、格差を小さくすることにつながる。"
+      "explanation": "だれもが教育を受けられるようにすることも、格差を小さくすることにつながる。",
+      "set": "civ-14-m07"
     },
     {
       "level": "exam",
@@ -17016,7 +21391,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "安全性などの課題を書いている。"
         ]
       ],
-      "explanation": "規制緩和は、小さな政府をめざす考え方にもとづいている。"
+      "explanation": "規制緩和は、小さな政府をめざす考え方にもとづいている。",
+      "set": "civ-14-m08"
     },
     {
       "level": "exam",
@@ -17042,7 +21418,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "生産者が安く買いたたかれ、くらしが苦しくなることを書いている。"
         ]
       ],
-      "explanation": "フェアトレードは、南北問題の解決にもつながる。"
+      "explanation": "フェアトレードは、南北問題の解決にもつながる。",
+      "set": "civ-14-m09"
     },
     {
       "level": "exam",
@@ -17063,7 +21440,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "排出を減らすことや、吸収を増やすことを書いている。"
         ]
       ],
-      "explanation": "電気自動車の開発なども、排出を減らす取り組みである。"
+      "explanation": "電気自動車の開発なども、排出を減らす取り組みである。",
+      "set": "civ-14-m12"
     },
     {
       "level": "exam",
@@ -17074,7 +21452,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "消費者の行動と社会",
         "items": [
           "消費者が環境に配慮した商品を選ぶ",
-          "企業が環境に配慮した商品を多くつくるようになる",
+          "X",
           "環境への負担が少ない社会になる"
         ]
       },
@@ -17089,7 +21467,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "消費者の選択が企業の生産と社会を変えることを書いている。"
         ]
       ],
-      "explanation": "マークを見て商品を選ぶことも、その1つの方法である。"
+      "explanation": "マークを見て商品を選ぶことも、その1つの方法である。",
+      "set": "civ-14-m14"
     },
     {
       "level": "exam",
@@ -17108,7 +21487,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "働く人が減り、経済の成長がむずかしくなる"
           ],
           [
-            "産業の空洞化",
+            "X",
             "国内の工場が減り、地域の仕事が少なくなる"
           ]
         ]
@@ -17124,7 +21503,182 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "働く人を増やすことや、新しい技術の活用などを書いている。"
         ]
       ],
-      "explanation": "新しい産業を育てることも、経済の成長につながる。"
+      "explanation": "新しい産業を育てることも、経済の成長につながる。",
+      "set": "civ-14-m11"
+    },
+    {
+      "level": "exam",
+      "text": "公害と環境の取り組みの表で、1993年に定められた法律はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "公害と環境の取り組み",
+        "columns": [
+          "できごと",
+          "年"
+        ],
+        "rows": [
+          [
+            "公害対策基本法が定められる",
+            "1967年"
+          ],
+          [
+            "環境庁が設置される",
+            "1971年"
+          ],
+          [
+            "環境基本法が定められる",
+            "1993年"
+          ],
+          [
+            "環境省が設置される",
+            "2001年"
+          ]
+        ]
+      },
+      "read": [
+        "表の1993年の行を見る。",
+        "環境基本法と書かれている。"
+      ],
+      "choices": [
+        [
+          "環境基本法",
+          "公害だけでなく、地球環境の問題にも取り組むための法律。"
+        ],
+        [
+          "公害対策基本法",
+          "表では、1967年。"
+        ],
+        [
+          "環境庁の設置",
+          "表では、1971年。"
+        ],
+        [
+          "環境省の設置",
+          "表では、2001年。"
+        ]
+      ],
+      "explanation": "環境基本法は、公害対策基本法に代わって定められた。",
+      "added": true,
+      "set": "civ-14-m02"
+    },
+    {
+      "level": "exam",
+      "text": "ものを生かす社会の流れの図で、ものをそのままくり返し使うことを何というか。",
+      "figure": {
+        "type": "diagram",
+        "name": "circularSociety"
+      },
+      "read": [
+        "図は、3Rで資源を生かす流れを表している。",
+        "そのままくり返し使うことはリユースである。"
+      ],
+      "choices": [
+        [
+          "リユース",
+          "びんを洗ってくり返し使うことなどが例。"
+        ],
+        [
+          "リサイクル",
+          "資源として再生して使うこと。"
+        ],
+        [
+          "リデュース",
+          "ごみを出さないように減らすこと。"
+        ],
+        [
+          "リフォーム",
+          "3Rにはふくまれない。"
+        ]
+      ],
+      "explanation": "3Rは、リデュース・リユース・リサイクルの頭文字からきている。",
+      "added": true,
+      "set": "civ-14-m06"
+    },
+    {
+      "level": "exam",
+      "text": "四大公害病が発生した地域の地図で、Cの県で発生した公害病はどれか。",
+      "figure": {
+        "type": "japanMap",
+        "caption": "四大公害病が発生した地域",
+        "marks": {
+          "JP-43": "A",
+          "JP-15": "B",
+          "JP-16": "C",
+          "JP-24": "D"
+        }
+      },
+      "read": [
+        "地図のCは、富山県である。",
+        "富山県の神通川の流域で、イタイイタイ病が発生した。"
+      ],
+      "choices": [
+        [
+          "イタイイタイ病",
+          "鉱山から流れ出たカドミウムが原因。"
+        ],
+        [
+          "水俣病",
+          "地図のAの熊本県などで発生した。"
+        ],
+        [
+          "新潟水俣病",
+          "地図のBの新潟県で発生した。"
+        ],
+        [
+          "四日市ぜんそく",
+          "地図のDの三重県で発生した。"
+        ]
+      ],
+      "explanation": "四大公害病は、いずれも高度経済成長の時期に深刻になった。",
+      "added": true,
+      "set": "civ-14-m10"
+    },
+    {
+      "level": "exam",
+      "text": "新しい技術と経済の表で、インターネットの使われ方として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "新しい技術と経済",
+        "columns": [
+          "技術",
+          "使われ方"
+        ],
+        "rows": [
+          [
+            "人工知能（AI）",
+            "工場の機械を自動で動かす"
+          ],
+          [
+            "インターネット",
+            "使っていない部屋や車を、ほかの人に貸し出す"
+          ]
+        ]
+      },
+      "read": [
+        "表の「インターネット」の行を見る。",
+        "使っていない部屋や車を、ほかの人に貸し出すと書かれている。"
+      ],
+      "choices": [
+        [
+          "使っていない部屋や車を、ほかの人に貸し出す",
+          "ものや場所を分け合って使うしくみ。"
+        ],
+        [
+          "工場の機械を自動で動かす",
+          "表では、人工知能（AI）の使われ方。"
+        ],
+        [
+          "紙の新聞を配る",
+          "表には書かれていない。"
+        ],
+        [
+          "手紙を手で書く",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "ものや場所を多くの人で分け合って使う経済を、シェアリングエコノミーという。",
+      "added": true,
+      "set": "civ-14-m13"
     }
   ],
   'civ-15': [
@@ -17157,7 +21711,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "領海は12海里まで。"
         ]
       ],
-      "explanation": "主権国家は、主権・領域・国民の3つの要素から成り立つ。"
+      "explanation": "主権国家は、主権・領域・国民の3つの要素から成り立つ。",
+      "set": "civ-15-m01"
     },
     {
       "level": "exam",
@@ -17200,7 +21755,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "東京都の島々で、領土問題はない。"
         ]
       ],
-      "explanation": "日本は、北方領土の返還をロシアに求めている。"
+      "explanation": "日本は、北方領土の返還をロシアに求めている。",
+      "set": "civ-15-m02"
     },
     {
       "level": "exam",
@@ -17253,7 +21809,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国連の仕事を運営する。"
         ]
       ],
-      "explanation": "国際連合の本部は、アメリカのニューヨークにある。"
+      "explanation": "国際連合の本部は、アメリカのニューヨークにある。",
+      "set": "civ-15-m03"
     },
     {
       "level": "exam",
@@ -17306,7 +21863,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "通貨や金融の安定に取り組む。"
         ]
       ],
-      "explanation": "専門機関は、経済社会理事会と連携して活動している。"
+      "explanation": "専門機関は、経済社会理事会と連携して活動している。",
+      "set": "civ-15-m03"
     },
     {
       "level": "exam",
@@ -17355,7 +21913,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、5か国。"
         ]
       ],
-      "explanation": "拒否権があるため、常任理事国の意見が対立すると、安全保障理事会が機能しないことがある。"
+      "explanation": "拒否権があるため、常任理事国の意見が対立すると、安全保障理事会が機能しないことがある。",
+      "set": "civ-15-m04"
     },
     {
       "level": "exam",
@@ -17393,7 +21952,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "5＋10＝15。",
         "答えは15か国。"
       ],
-      "explanation": "日本は、非常任理事国に何度も選ばれている。"
+      "explanation": "日本は、非常任理事国に何度も選ばれている。",
+      "set": "civ-15-m04"
     },
     {
       "level": "exam",
@@ -17460,7 +22020,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "1918年のできごと。"
         ]
       ],
-      "explanation": "1990年代には、ソ連の解体などで加盟国がさらに増えた。"
+      "explanation": "1990年代には、ソ連の解体などで加盟国がさらに増えた。",
+      "set": "civ-15-m05"
     },
     {
       "level": "exam",
@@ -17516,7 +22077,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "193−51＝142。",
         "答えは142か国。"
       ],
-      "explanation": "2011年に南スーダンが加盟し、193か国になった。"
+      "explanation": "2011年に南スーダンが加盟し、193か国になった。",
+      "set": "civ-15-m05"
     },
     {
       "level": "exam",
@@ -17569,7 +22131,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "世界の国々の組織。"
         ]
       ],
-      "explanation": "地域統合によって、国どうしの経済の結びつきが強まっている。"
+      "explanation": "地域統合によって、国どうしの経済の結びつきが強まっている。",
+      "set": "civ-15-m06"
     },
     {
       "level": "exam",
@@ -17622,7 +22185,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、北アメリカ。"
         ]
       ],
-      "explanation": "地域統合には、加盟国どうしの経済の格差などの課題もある。"
+      "explanation": "地域統合には、加盟国どうしの経済の格差などの課題もある。",
+      "set": "civ-15-m06"
     },
     {
       "level": "exam",
@@ -17657,7 +22221,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国会が定めるきまり。"
         ]
       ],
-      "explanation": "公海自由の原則は、国際慣習法の例である。"
+      "explanation": "公海自由の原則は、国際慣習法の例である。",
+      "set": "civ-15-m07"
     },
     {
       "level": "exam",
@@ -17706,7 +22271,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、参加している。"
         ]
       ],
-      "explanation": "日本は、国連の活動を支える分担金を多く負担している。"
+      "explanation": "日本は、国連の活動を支える分担金を多く負担している。",
+      "set": "civ-15-m08"
     },
     {
       "level": "exam",
@@ -17760,7 +22326,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2011年で、最も新しい。"
         ]
       ],
-      "explanation": "国際連合は、第二次世界大戦の反省から生まれた。"
+      "explanation": "国際連合は、第二次世界大戦の反省から生まれた。",
+      "set": "civ-15-m09"
     },
     {
       "level": "exam",
@@ -17811,7 +22378,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "18％だが、いくつもの地域の合計。"
         ]
       ],
-      "explanation": "日本とアジアの国々の経済の結びつきが強まっている。"
+      "explanation": "日本とアジアの国々の経済の結びつきが強まっている。",
+      "set": "civ-15-m10"
     },
     {
       "level": "exam",
@@ -17860,7 +22428,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国の象徴である。"
         ]
       ],
-      "explanation": "1999年に、国旗・国歌法が定められた。"
+      "explanation": "1999年に、国旗・国歌法が定められた。",
+      "set": "civ-15-m11"
     },
     {
       "level": "exam",
@@ -17913,7 +22482,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国連の仕事を運営する。"
         ]
       ],
-      "explanation": "国際司法裁判所の裁判は、争っている国の両方が同意しないと始められない。"
+      "explanation": "国際司法裁判所の裁判は、争っている国の両方が同意しないと始められない。",
+      "set": "civ-15-m03"
     },
     {
       "level": "exam",
@@ -17966,7 +22536,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "経済や社会の問題に取り組む機関。"
         ]
       ],
-      "explanation": "事務総長は、安全保障理事会の勧告をもとに、総会で任命される。"
+      "explanation": "事務総長は、安全保障理事会の勧告をもとに、総会で任命される。",
+      "set": "civ-15-m03"
     },
     {
       "level": "exam",
@@ -17985,6 +22556,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "日章旗（日の丸）"
           ],
           [
+            "日本の国歌",
+            "君が代"
+          ],
+          [
             "国際的なきまり",
             "たがいの国の国旗と国歌を尊重する"
           ]
@@ -18001,7 +22576,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国の象徴であることと、たがいを認め合うことを書いている。"
         ]
       ],
-      "explanation": "オリンピックなどの国際的な大会では、各国の国旗がかかげられる。"
+      "explanation": "オリンピックなどの国際的な大会では、各国の国旗がかかげられる。",
+      "set": "civ-15-m11"
     },
     {
       "level": "exam",
@@ -18044,7 +22620,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "戦勝国（連合国）の主な国であることを書いている。"
         ]
       ],
-      "explanation": "ロシアは、1991年に解体したソ連の常任理事国の地位を引きついだ。"
+      "explanation": "ロシアは、1991年に解体したソ連の常任理事国の地位を引きついだ。",
+      "set": "civ-15-m04"
     },
     {
       "level": "exam",
@@ -18065,7 +22642,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "水産資源や鉱産資源を利用できることを書いている。"
         ]
       ],
-      "explanation": "日本は島国なので、国土の面積に比べて排他的経済水域が広い。"
+      "explanation": "日本は島国なので、国土の面積に比べて排他的経済水域が広い。",
+      "set": "civ-15-m01"
     },
     {
       "level": "exam",
@@ -18122,7 +22700,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "発展途上国の意見が強まったことを書いている。"
         ]
       ],
-      "explanation": "総会では、南北問題などが話し合われるようになった。"
+      "explanation": "総会では、南北問題などが話し合われるようになった。",
+      "set": "civ-15-m05"
     },
     {
       "level": "exam",
@@ -18165,7 +22744,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "貿易や経済の発展、影響力の強化などを書いている。"
         ]
       ],
-      "explanation": "地域統合が進むと、ほかの地域との競争も強まる。"
+      "explanation": "地域統合が進むと、ほかの地域との競争も強まる。",
+      "set": "civ-15-m06"
     },
     {
       "level": "exam",
@@ -18178,13 +22758,12 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           {
             "lon": 146,
             "lat": 43.9,
-            "text": "北方領土"
+            "label": "A"
           },
           {
             "lon": 131.87,
             "lat": 37.24,
-            "text": "竹島",
-            "side": "left"
+            "label": "B"
           }
         ]
       },
@@ -18199,7 +22778,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国際法にもとづく平和的な話し合いを書いている。"
         ]
       ],
-      "explanation": "日本は、竹島の問題を国際司法裁判所で解決することを韓国に提案してきた。"
+      "explanation": "日本は、竹島の問題を国際司法裁判所で解決することを韓国に提案してきた。",
+      "set": "civ-15-m02"
     },
     {
       "level": "exam",
@@ -18246,7 +22826,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "世界の人々にどう役立つかを書いている。"
         ]
       ],
-      "explanation": "ユネスコは、世界遺産の登録などで文化を守っている。"
+      "explanation": "ユネスコは、世界遺産の登録などで文化を守っている。",
+      "set": "civ-15-m03"
     },
     {
       "level": "exam",
@@ -18256,7 +22837,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "type": "document",
         "title": "国際法の例",
         "lines": [
-          "条約：国どうしが文書で結んだ約束。",
+          "X：国どうしが文書で結んだ約束。",
           "国際慣習法：長い間の国どうしの慣行が、法としてみとめられたもの。"
         ],
         "caption": "国際法"
@@ -18272,7 +22853,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国どうしの関係を保ち、争いを平和的に解決することを書いている。"
         ]
       ],
-      "explanation": "国際社会には、国の上に立って法を強制する政府がない。"
+      "explanation": "国際社会には、国の上に立って法を強制する政府がない。",
+      "set": "civ-15-m07"
     },
     {
       "level": "exam",
@@ -18293,6 +22875,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "1992年",
             "PKOに初めて自衛隊を派遣する"
+          ],
+          [
+            "その後",
+            "安全保障理事会の非常任理事国に何度も選ばれる"
           ]
         ]
       },
@@ -18307,7 +22893,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "日本の特色をふまえた役割を書いている。"
         ]
       ],
-      "explanation": "日本の経験や技術を生かした国際貢献が求められている。"
+      "explanation": "日本の経験や技術を生かした国際貢献が求められている。",
+      "set": "civ-15-m08"
     },
     {
       "level": "exam",
@@ -18348,7 +22935,63 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "距離の近さや経済成長、日本企業の進出などを書いている。"
         ]
       ],
-      "explanation": "アジアの国々は、日本の製品を買う市場としても大切である。"
+      "explanation": "アジアの国々は、日本の製品を買う市場としても大切である。",
+      "set": "civ-15-m10"
+    },
+    {
+      "level": "exam",
+      "text": "国際連合のできごとの表で、日本が国際連合に加盟したのは何年か。",
+      "figure": {
+        "type": "table",
+        "caption": "国際連合のできごと",
+        "columns": [
+          "できごと",
+          "年"
+        ],
+        "rows": [
+          [
+            "国際連合が発足する",
+            "1945年"
+          ],
+          [
+            "日本が国際連合に加盟する",
+            "1956年"
+          ],
+          [
+            "「アフリカの年」に多くの国が加盟する",
+            "1960年"
+          ],
+          [
+            "南スーダンが加盟する",
+            "2011年"
+          ]
+        ]
+      },
+      "read": [
+        "表の「日本が国際連合に加盟する」の行を見る。",
+        "1956年と書かれている。"
+      ],
+      "choices": [
+        [
+          "1956年",
+          "日ソ共同宣言でソ連との国交が回復し、加盟が認められた。"
+        ],
+        [
+          "1945年",
+          "国際連合が発足した年。"
+        ],
+        [
+          "1960年",
+          "「アフリカの年」。"
+        ],
+        [
+          "2011年",
+          "南スーダンが加盟した年。"
+        ]
+      ],
+      "explanation": "日本の国際連合への加盟は、国際社会への復帰を意味した。",
+      "added": true,
+      "set": "civ-15-m09"
     }
   ],
   'civ-16': [
@@ -18412,7 +23055,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、7％。"
         ]
       ],
-      "explanation": "経済が成長している国ほど、排出量が増える傾向がある。"
+      "explanation": "経済が成長している国ほど、排出量が増える傾向がある。",
+      "set": "civ-16-m01"
     },
     {
       "level": "exam",
@@ -18443,7 +23087,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "図では、気温が上がる。"
         ]
       ],
-      "explanation": "地球温暖化は、異常気象や農作物への影響も引き起こすと考えられている。"
+      "explanation": "地球温暖化は、異常気象や農作物への影響も引き起こすと考えられている。",
+      "set": "civ-16-m02"
     },
     {
       "level": "exam",
@@ -18490,7 +23135,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、短い。"
         ]
       ],
-      "explanation": "化石燃料は、使うと二酸化炭素を出すという問題もある。"
+      "explanation": "化石燃料は、使うと二酸化炭素を出すという問題もある。",
+      "set": "civ-16-m03"
     },
     {
       "level": "exam",
@@ -18526,7 +23172,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "139−54＝85。",
         "答えは85年。"
       ],
-      "explanation": "可採年数は、新しい資源が見つかると長くなることもある。"
+      "explanation": "可採年数は、新しい資源が見つかると長くなることもある。",
+      "set": "civ-16-m03"
     },
     {
       "level": "exam",
@@ -18589,7 +23236,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、1億人をこえる。"
         ]
       ],
-      "explanation": "難民を保護する国連の機関に、UNHCR（国連難民高等弁務官事務所）がある。"
+      "explanation": "難民を保護する国連の機関に、UNHCR（国連難民高等弁務官事務所）がある。",
+      "set": "civ-16-m04"
     },
     {
       "level": "exam",
@@ -18636,7 +23284,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、少ない。"
         ]
       ],
-      "explanation": "発展途上国の間の経済の格差は、南南問題とよばれる。"
+      "explanation": "発展途上国の間の経済の格差は、南南問題とよばれる。",
+      "set": "civ-16-m05"
     },
     {
       "level": "exam",
@@ -18672,7 +23321,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "4.0÷0.2＝20。",
         "答えは20倍。"
       ],
-      "explanation": "格差を小さくするために、先進国は発展途上国への援助を行っている。"
+      "explanation": "格差を小さくするために、先進国は発展途上国への援助を行っている。",
+      "set": "civ-16-m05"
     },
     {
       "level": "exam",
@@ -18721,7 +23371,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "日本とアメリカの条約。"
         ]
       ],
-      "explanation": "日本は、唯一の被爆国として、核兵器の廃絶をうったえている。"
+      "explanation": "日本は、唯一の被爆国として、核兵器の廃絶をうったえている。",
+      "set": "civ-16-m06"
     },
     {
       "level": "exam",
@@ -18767,7 +23418,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2017年で、最も新しい。"
         ]
       ],
-      "explanation": "核兵器禁止条約は、2021年に発効した。"
+      "explanation": "核兵器禁止条約は、2021年に発効した。",
+      "set": "civ-16-m06"
     },
     {
       "level": "exam",
@@ -18820,7 +23472,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "木の切りすぎなどが原因。"
         ]
       ],
-      "explanation": "地球環境問題は、国境をこえて広がるので、国際的な協力が必要である。"
+      "explanation": "地球環境問題は、国境をこえて広がるので、国際的な協力が必要である。",
+      "set": "civ-16-m07"
     },
     {
       "level": "exam",
@@ -18868,7 +23521,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "地図では、アジアの山脈。"
         ]
       ],
-      "explanation": "サヘルでは、人口の増加で木の切りすぎや放牧のしすぎが起きている。"
+      "explanation": "サヘルでは、人口の増加で木の切りすぎや放牧のしすぎが起きている。",
+      "set": "civ-16-m08"
     },
     {
       "level": "exam",
@@ -18913,7 +23567,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "捨てられる食料も多い。"
         ]
       ],
-      "explanation": "まだ食べられるのに捨てられる食品を、食品ロスという。"
+      "explanation": "まだ食べられるのに捨てられる食品を、食品ロスという。",
+      "set": "civ-16-m09"
     },
     {
       "level": "exam",
@@ -18948,7 +23603,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、民族や宗教のちがい。"
         ]
       ],
-      "explanation": "紛争の後に国を立て直すための支援も、国際社会の課題である。"
+      "explanation": "紛争の後に国を立て直すための支援も、国際社会の課題である。",
+      "set": "civ-16-m10"
     },
     {
       "level": "exam",
@@ -19001,7 +23657,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、増えた。"
         ]
       ],
-      "explanation": "発展途上国の人口の急増を、人口爆発ということがある。"
+      "explanation": "発展途上国の人口の急増を、人口爆発ということがある。",
+      "set": "civ-16-m11"
     },
     {
       "level": "exam",
@@ -19050,7 +23707,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、課題がある。"
         ]
       ],
-      "explanation": "日本は火山が多く、地熱の資源が豊富である。"
+      "explanation": "日本は火山が多く、地熱の資源が豊富である。",
+      "set": "civ-16-m12"
     },
     {
       "level": "exam",
@@ -19095,7 +23753,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2011年のできごと。"
         ]
       ],
-      "explanation": "テロを防ぐために、国どうしの協力が進められている。"
+      "explanation": "テロを防ぐために、国どうしの協力が進められている。",
+      "set": "civ-16-m13"
     },
     {
       "level": "exam",
@@ -19158,7 +23817,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、変わっている。"
         ]
       ],
-      "explanation": "紛争が長引くと、故郷に帰れない人が増え続ける。"
+      "explanation": "紛争が長引くと、故郷に帰れない人が増え続ける。",
+      "set": "civ-16-m04"
     },
     {
       "level": "exam",
@@ -19214,7 +23874,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "発展途上国の考えを書いている。"
         ]
       ],
-      "explanation": "地球温暖化の対策には、すべての国の協力が欠かせない。"
+      "explanation": "地球温暖化の対策には、すべての国の協力が欠かせない。",
+      "set": "civ-16-m01"
     },
     {
       "level": "exam",
@@ -19251,7 +23912,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "化石燃料の使用を減らす具体的な行動を書いている。"
         ]
       ],
-      "explanation": "省エネルギーの家電製品を選ぶことも、資源の節約につながる。"
+      "explanation": "省エネルギーの家電製品を選ぶことも、資源の節約につながる。",
+      "set": "civ-16-m03"
     },
     {
       "level": "exam",
@@ -19288,7 +23950,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資金や技術、教育の支援などを書いている。"
         ]
       ],
-      "explanation": "発展途上国の産物を公正な価格で買うフェアトレードも、その1つである。"
+      "explanation": "発展途上国の産物を公正な価格で買うフェアトレードも、その1つである。",
+      "set": "civ-16-m05"
     },
     {
       "level": "exam",
@@ -19341,7 +24004,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "生活の支援や、紛争の解決などを書いている。"
         ]
       ],
-      "explanation": "難民を自分の国に受け入れることも、支援の1つである。"
+      "explanation": "難民を自分の国に受け入れることも、支援の1つである。",
+      "set": "civ-16-m04"
     },
     {
       "level": "exam",
@@ -19380,7 +24044,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "核兵器を持つ国の考えや、条約に参加しない国があることを書いている。"
         ]
       ],
-      "explanation": "日本も、核兵器禁止条約には参加していない。"
+      "explanation": "日本も、核兵器禁止条約には参加していない。",
+      "set": "civ-16-m06"
     },
     {
       "level": "exam",
@@ -19415,7 +24080,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "食品ロスを減らす具体的な行動を書いている。"
         ]
       ],
-      "explanation": "期限が近い商品から買うことも、食品ロスを減らすことにつながる。"
+      "explanation": "期限が近い商品から買うことも、食品ロスを減らすことにつながる。",
+      "set": "civ-16-m09"
     },
     {
       "level": "exam",
@@ -19434,8 +24100,16 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "二酸化炭素などの温室効果ガスの増加"
           ],
           [
-            "酸性雨",
+            "X",
             "工場や自動車から出るけむりにふくまれる物質"
+          ],
+          [
+            "オゾン層の破壊",
+            "フロンガス"
+          ],
+          [
+            "砂漠化",
+            "木の切りすぎや家畜の放牧のしすぎ"
           ]
         ]
       },
@@ -19450,7 +24124,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国境をこえて広がることや、1つの国では解決できないことを書いている。"
         ]
       ],
-      "explanation": "国連では、地球環境問題について話し合う国際会議が開かれている。"
+      "explanation": "国連では、地球環境問題について話し合う国際会議が開かれている。",
+      "set": "civ-16-m07"
     },
     {
       "level": "exam",
@@ -19476,7 +24151,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "停戦の支援や、紛争の原因をなくす取り組みを書いている。"
         ]
       ],
-      "explanation": "紛争の原因となる貧困や差別をなくすことも大切である。"
+      "explanation": "紛争の原因となる貧困や差別をなくすことも大切である。",
+      "set": "civ-16-m10"
     },
     {
       "level": "exam",
@@ -19497,6 +24173,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           [
             "風力",
             "風の強さによって発電量が変わる"
+          ],
+          [
+            "地熱",
+            "火山の多い地域で利用できる"
           ]
         ]
       },
@@ -19511,7 +24191,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "発電量の変化に対応するくふうを書いている。"
         ]
       ],
-      "explanation": "家の屋根に太陽光パネルをつける取り組みも広がっている。"
+      "explanation": "家の屋根に太陽光パネルをつける取り組みも広がっている。",
+      "set": "civ-16-m12"
     },
     {
       "level": "exam",
@@ -19526,6 +24207,11 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2020年"
         ],
         "rows": [
+          [
+            "アジア",
+            "14億人",
+            "46億人"
+          ],
           [
             "アフリカ",
             "2億人",
@@ -19549,7 +24235,138 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "食料不足や貧困、環境の問題などを書いている。"
         ]
       ],
-      "explanation": "人口の増加に、食料の生産が追いつかない地域がある。"
+      "explanation": "人口の増加に、食料の生産が追いつかない地域がある。",
+      "set": "civ-16-m11"
+    },
+    {
+      "level": "exam",
+      "text": "地球温暖化のしくみの図で、地球から宇宙へ出ていく熱をさえぎっているものはどれか。",
+      "figure": {
+        "type": "diagram",
+        "name": "greenhouseEffect"
+      },
+      "read": [
+        "図は、地球をおおう気体が熱を閉じこめるようすを表している。",
+        "この気体を温室効果ガスという。"
+      ],
+      "choices": [
+        [
+          "二酸化炭素などの温室効果ガス",
+          "増えると、熱が宇宙へ出にくくなる。"
+        ],
+        [
+          "オゾン層",
+          "紫外線をさえぎる層で、温暖化の原因ではない。"
+        ],
+        [
+          "雲だけ",
+          "図の考え方とちがう。"
+        ],
+        [
+          "海の水",
+          "図の考え方とちがう。"
+        ]
+      ],
+      "explanation": "温室効果ガスには、二酸化炭素のほかにメタンなどもある。",
+      "added": true,
+      "set": "civ-16-m02"
+    },
+    {
+      "level": "exam",
+      "text": "砂漠化が進んでいる地域の地図で、Aの地域の北に広がる砂漠はどれか。",
+      "figure": {
+        "type": "worldMap",
+        "caption": "砂漠化が進んでいる主な地域",
+        "view": {
+          "lon": [
+            -20,
+            60
+          ],
+          "lat": [
+            0,
+            35
+          ]
+        },
+        "points": [
+          {
+            "lon": 5,
+            "lat": 15,
+            "label": "A"
+          }
+        ]
+      },
+      "read": [
+        "地図のAは、アフリカの北部の南のふちにある。",
+        "その北には、世界最大の砂漠であるサハラ砂漠が広がる。"
+      ],
+      "choices": [
+        [
+          "サハラ砂漠",
+          "アフリカの北部に広がる、世界最大の砂漠。"
+        ],
+        [
+          "ゴビ砂漠",
+          "モンゴルなどにある砂漠。"
+        ],
+        [
+          "アタカマ砂漠",
+          "南アメリカにある砂漠。"
+        ],
+        [
+          "グレートビクトリア砂漠",
+          "オーストラリアにある砂漠。"
+        ]
+      ],
+      "explanation": "サハラ砂漠の南のふちのサヘルでは、人口の増加などで砂漠化が進んでいる。",
+      "added": true,
+      "set": "civ-16-m08"
+    },
+    {
+      "level": "exam",
+      "text": "テロリズムの表で、テロリズムの意味として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "テロリズム",
+        "columns": [
+          "項目",
+          "内容"
+        ],
+        "rows": [
+          [
+            "意味",
+            "政治的な目的のために、暴力で人々をおどすこと"
+          ],
+          [
+            "例",
+            "2001年に、X"
+          ]
+        ]
+      },
+      "read": [
+        "表の「意味」の行を見る。",
+        "政治的な目的のために、暴力で人々をおどすことと書かれている。"
+      ],
+      "choices": [
+        [
+          "政治的な目的のために、暴力で人々をおどすこと",
+          "国境をこえて起こることもある。"
+        ],
+        [
+          "国どうしが話し合いで争いを解決すること",
+          "テロリズムの意味ではない。"
+        ],
+        [
+          "国連が平和を守る活動をすること",
+          "資料では、PKOのこと。"
+        ],
+        [
+          "選挙で代表者を選ぶこと",
+          "テロリズムの意味ではない。"
+        ]
+      ],
+      "explanation": "テロを防ぐため、国どうしが情報を交換するなどの協力をしている。",
+      "added": true,
+      "set": "civ-16-m13"
     }
   ],
   'civ-17': [
@@ -19602,7 +24419,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、イギリスが最も少ない。"
         ]
       ],
-      "explanation": "ODAは、先進国の政府が発展途上国に行う援助である。"
+      "explanation": "ODAは、先進国の政府が発展途上国に行う援助である。",
+      "set": "civ-17-m01"
     },
     {
       "level": "exam",
@@ -19653,7 +24471,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、ちがう。"
         ]
       ],
-      "explanation": "国連は、国民総所得の0.7％をODAにあてることを目標として示している。"
+      "explanation": "国連は、国民総所得の0.7％をODAにあてることを目標として示している。",
+      "set": "civ-17-m02"
     },
     {
       "level": "exam",
@@ -19711,7 +24530,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、12％である。"
         ]
       ],
-      "explanation": "近年は、アフリカへの援助も増やす取り組みが進められている。"
+      "explanation": "近年は、アフリカへの援助も増やす取り組みが進められている。",
+      "set": "civ-17-m03"
     },
     {
       "level": "exam",
@@ -19751,7 +24571,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "330÷170＝1.94…。",
         "小数第1位を四捨五入して、およそ2倍。"
       ],
-      "explanation": "ODAの額は、その年の経済や為替相場によっても変わる。"
+      "explanation": "ODAの額は、その年の経済や為替相場によっても変わる。",
+      "set": "civ-17-m01"
     },
     {
       "level": "exam",
@@ -19800,7 +24621,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、協力する。"
         ]
       ],
-      "explanation": "日本の外交は、平和主義を基本としている。"
+      "explanation": "日本の外交は、平和主義を基本としている。",
+      "set": "civ-17-m04"
     },
     {
       "level": "exam",
@@ -19831,7 +24653,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "企業や個人も取り組む。"
         ]
       ],
-      "explanation": "SDGsは、2015年に国連で採択された。"
+      "explanation": "SDGsは、2015年に国連で採択された。",
+      "set": "civ-17-m05"
     },
     {
       "level": "exam",
@@ -19876,7 +24699,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "アジア太平洋の経済協力の会議。"
         ]
       ],
-      "explanation": "青年海外協力隊は、教育や農業、医療などの分野で活動している。"
+      "explanation": "青年海外協力隊は、教育や農業、医療などの分野で活動している。",
+      "set": "civ-17-m06"
     },
     {
       "level": "exam",
@@ -19911,7 +24735,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、生活の支援。"
         ]
       ],
-      "explanation": "現地の人々が自立できるように支援することが大切である。"
+      "explanation": "現地の人々が自立できるように支援することが大切である。",
+      "set": "civ-17-m07"
     },
     {
       "level": "exam",
@@ -19948,7 +24773,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、流れとは逆。"
         ]
       ],
-      "explanation": "日本は、カンボジアなどで地雷の除去や復興を支援してきた。"
+      "explanation": "日本は、カンボジアなどで地雷の除去や復興を支援してきた。",
+      "set": "civ-17-m08"
     },
     {
       "level": "exam",
@@ -20002,7 +24828,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "2015年で、最も新しい。"
         ]
       ],
-      "explanation": "日本は、戦後、外国の援助を受けた国から、援助をする国になった。"
+      "explanation": "日本は、戦後、外国の援助を受けた国から、援助をする国になった。",
+      "set": "civ-17-m09"
     },
     {
       "level": "exam",
@@ -20051,7 +24878,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、さまざま。"
         ]
       ],
-      "explanation": "ユネスコは、文化の多様性を守る活動をしている。"
+      "explanation": "ユネスコは、文化の多様性を守る活動をしている。",
+      "set": "civ-17-m10"
     },
     {
       "level": "exam",
@@ -20100,7 +24928,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "日本と国交がない。"
         ]
       ],
-      "explanation": "日本は、近くの国々との信頼を深めることが大切である。"
+      "explanation": "日本は、近くの国々との信頼を深めることが大切である。",
+      "set": "civ-17-m11"
     },
     {
       "level": "exam",
@@ -20135,7 +24964,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、派遣されている。"
         ]
       ],
-      "explanation": "身近な国際交流は、たがいの文化を理解するきっかけになる。"
+      "explanation": "身近な国際交流は、たがいの文化を理解するきっかけになる。",
+      "set": "civ-17-m12"
     },
     {
       "level": "exam",
@@ -20198,7 +25028,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、5倍をこえる。"
         ]
       ],
-      "explanation": "留学生は、日本と外国の橋わたしとなることが期待されている。"
+      "explanation": "留学生は、日本と外国の橋わたしとなることが期待されている。",
+      "set": "civ-17-m13"
     },
     {
       "level": "exam",
@@ -20247,7 +25078,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、配慮した製品をつくる。"
         ]
       ],
-      "explanation": "一人一人の行動が、地球規模の課題の解決につながる。"
+      "explanation": "一人一人の行動が、地球規模の課題の解決につながる。",
+      "set": "civ-17-m14"
     },
     {
       "level": "exam",
@@ -20296,7 +25128,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "国際社会での役割ではない。"
         ]
       ],
-      "explanation": "広島や長崎では、毎年、平和を願う式典が行われている。"
+      "explanation": "広島や長崎では、毎年、平和を願う式典が行われている。",
+      "set": "civ-17-m15"
     },
     {
       "level": "exam",
@@ -20345,7 +25178,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、中国との条約。"
         ]
       ],
-      "explanation": "沖縄県には、アメリカ軍の基地が多く集まっている。"
+      "explanation": "沖縄県には、アメリカ軍の基地が多く集まっている。",
+      "set": "civ-17-m04"
     },
     {
       "level": "exam",
@@ -20390,7 +25224,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "経済の大きさに比べて援助が少ないことを書いている。"
         ]
       ],
-      "explanation": "日本の財政が苦しいことも、ODAが増えにくい理由の1つである。"
+      "explanation": "日本の財政が苦しいことも、ODAが増えにくい理由の1つである。",
+      "set": "civ-17-m02"
     },
     {
       "level": "exam",
@@ -20438,7 +25273,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "距離の近さや結びつきの強さ、日本への利益などを書いている。"
         ]
       ],
-      "explanation": "日本のODAは、アジアの国々の道路や港の整備などに役立ってきた。"
+      "explanation": "日本のODAは、アジアの国々の道路や港の整備などに役立ってきた。",
+      "set": "civ-17-m03"
     },
     {
       "level": "exam",
@@ -20464,7 +25300,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "現地の人々が自立し、効果が続くことを書いている。"
         ]
       ],
-      "explanation": "「魚をあたえるのではなく、魚のとり方を教える」という考え方である。"
+      "explanation": "「魚をあたえるのではなく、魚のとり方を教える」という考え方である。",
+      "set": "civ-17-m07"
     },
     {
       "level": "exam",
@@ -20489,7 +25326,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "中学生ができる具体的な行動を書いている。"
         ]
       ],
-      "explanation": "SDGsは、国や企業だけでなく、一人一人が取り組むことが大切である。"
+      "explanation": "SDGsは、国や企業だけでなく、一人一人が取り組むことが大切である。",
+      "set": "civ-17-m05"
     },
     {
       "level": "exam",
@@ -20528,7 +25366,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "平和主義や、国際協調による解決を書いている。"
         ]
       ],
-      "explanation": "日本は、国連の活動を支える分担金も多く負担している。"
+      "explanation": "日本は、国連の活動を支える分担金も多く負担している。",
+      "set": "civ-17-m04"
     },
     {
       "level": "exam",
@@ -20539,7 +25378,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "紛争のあとの復興",
         "items": [
           "停戦が実現する",
-          "地雷を取りのぞき、安全に住める土地にする",
+          "X",
           "学校や病院が再建される",
           "人々の生活が安定する"
         ]
@@ -20555,7 +25394,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "生活の安定や紛争の防止、平和への貢献を書いている。"
         ]
       ],
-      "explanation": "日本は、武力によらない方法で平和に貢献している。"
+      "explanation": "日本は、武力によらない方法で平和に貢献している。",
+      "set": "civ-17-m08"
     },
     {
       "level": "exam",
@@ -20574,6 +25414,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "世界には約7000の言語がある"
           ],
           [
+            "宗教",
+            "さまざまな宗教が信じられている"
+          ],
+          [
             "課題",
             "話す人が少なくなり、消えそうな言語がある"
           ]
@@ -20590,7 +25434,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "文化の価値と、失われるともどせないことを書いている。"
         ]
       ],
-      "explanation": "ちがう文化を知ることは、自分の文化を見直すことにもつながる。"
+      "explanation": "ちがう文化を知ることは、自分の文化を見直すことにもつながる。",
+      "set": "civ-17-m10"
     },
     {
       "level": "exam",
@@ -20616,7 +25461,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "文化の理解や信頼関係を深めることを書いている。"
         ]
       ],
-      "explanation": "国どうしの関係も、人と人との交流から深まっていく。"
+      "explanation": "国どうしの関係も、人と人との交流から深まっていく。",
+      "set": "civ-17-m12"
     },
     {
       "level": "exam",
@@ -20655,7 +25501,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "課題の大きさと、それぞれの立場でできることがあることを書いている。"
         ]
       ],
-      "explanation": "国境をこえて活動するNGOも、大切な役割を果たしている。"
+      "explanation": "国境をこえて活動するNGOも、大切な役割を果たしている。",
+      "set": "civ-17-m14"
     },
     {
       "level": "exam",
@@ -20685,6 +25532,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
                 14
               ],
               [
+                2015,
+                21
+              ],
+              [
                 2019,
                 31
               ]
@@ -20704,7 +25555,212 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "相互理解や友好関係が深まることを書いている。"
         ]
       ],
-      "explanation": "日本人の学生と留学生が交流することも、相互理解につながる。"
+      "explanation": "日本人の学生と留学生が交流することも、相互理解につながる。",
+      "set": "civ-17-m13"
+    },
+    {
+      "level": "exam",
+      "text": "国際協力に取り組む団体の表で、国境なき医師団の活動として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "国際協力に取り組む団体",
+        "columns": [
+          "団体",
+          "内容"
+        ],
+        "rows": [
+          [
+            "X（国際協力機構）",
+            "日本のODAを実施し、青年海外協力隊を派遣する"
+          ],
+          [
+            "国境なき医師団",
+            "紛争地や災害地で医療を行う民間の団体"
+          ]
+        ]
+      },
+      "read": [
+        "表の「国境なき医師団」の行を見る。",
+        "紛争地や災害地で医療を行う民間の団体と書かれている。"
+      ],
+      "choices": [
+        [
+          "紛争地や災害地で医療を行う",
+          "政府から独立した民間の団体（NGO）である。"
+        ],
+        [
+          "日本のODAを実施する",
+          "表では、Xの団体（JICA）の活動。"
+        ],
+        [
+          "青年海外協力隊を派遣する",
+          "表では、Xの団体の活動。"
+        ],
+        [
+          "国連の安全保障理事会で決定する",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "国境なき医師団は、1999年にノーベル平和賞を受けた。",
+      "added": true,
+      "set": "civ-17-m06"
+    },
+    {
+      "level": "exam",
+      "text": "日本の国際協力のあゆみの年表で、青年海外協力隊の派遣が始まったのは何年か。",
+      "figure": {
+        "type": "timeline",
+        "caption": "日本の国際協力のあゆみ",
+        "groups": [
+          {
+            "events": [
+              [
+                "1954年",
+                "ODAを始める"
+              ],
+              [
+                "1965年",
+                "青年海外協力隊の派遣を始める"
+              ],
+              [
+                "1992年",
+                "PKOに初めて自衛隊を派遣する"
+              ],
+              [
+                "2015年",
+                "SDGsが国連で採択される"
+              ]
+            ]
+          }
+        ]
+      },
+      "read": [
+        "年表の「青年海外協力隊の派遣を始める」の行を見る。",
+        "1965年と書かれている。"
+      ],
+      "choices": [
+        [
+          "1965年",
+          "若者が発展途上国で、教育や農業などの支援を行う。"
+        ],
+        [
+          "1954年",
+          "ODAを始めた年。"
+        ],
+        [
+          "1992年",
+          "PKOに初めて自衛隊を派遣した年。"
+        ],
+        [
+          "2015年",
+          "SDGsが採択された年。"
+        ]
+      ],
+      "explanation": "日本は、資金だけでなく、人による国際協力も続けてきた。",
+      "added": true,
+      "set": "civ-17-m09"
+    },
+    {
+      "level": "exam",
+      "text": "日本と近くの国々の表で、日本の最大の貿易相手国として示されている国はどこか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本と近くの国々",
+        "columns": [
+          "国",
+          "日本との関係"
+        ],
+        "rows": [
+          [
+            "中国",
+            "日本の最大の貿易相手国"
+          ],
+          [
+            "X",
+            "1965年に日本と国交を正常化した"
+          ],
+          [
+            "ロシア",
+            "北方領土の問題がある"
+          ]
+        ]
+      },
+      "read": [
+        "表の「日本との関係」の列から、その内容を探す。",
+        "その行の国は中国である。"
+      ],
+      "choices": [
+        [
+          "中国",
+          "日本と中国は、経済の結びつきが強い。"
+        ],
+        [
+          "ロシア",
+          "表では、北方領土の問題がある国。"
+        ],
+        [
+          "韓国",
+          "表のXの国で、1965年に国交を正常化した。"
+        ],
+        [
+          "アメリカ",
+          "資料では、表にはない。"
+        ]
+      ],
+      "explanation": "日本と中国は、1972年に国交を正常化した。",
+      "added": true,
+      "set": "civ-17-m11"
+    },
+    {
+      "level": "exam",
+      "text": "日本の国際社会での役割の表で、「すぐれた技術」を生かした役割として示されていることはどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "日本の国際社会での役割",
+        "columns": [
+          "日本の特色",
+          "役割"
+        ],
+        "rows": [
+          [
+            "唯一の被爆国",
+            "X"
+          ],
+          [
+            "すぐれた技術",
+            "環境や防災の技術で協力する"
+          ],
+          [
+            "豊かな経済",
+            "発展途上国を援助する"
+          ]
+        ]
+      },
+      "read": [
+        "表の「すぐれた技術」の行を見る。",
+        "環境や防災の技術で協力すると書かれている。"
+      ],
+      "choices": [
+        [
+          "環境や防災の技術で協力する",
+          "地震や災害の多い日本の経験を生かす。"
+        ],
+        [
+          "発展途上国を援助する",
+          "表では、豊かな経済を生かした役割。"
+        ],
+        [
+          "核兵器の廃絶をうったえる",
+          "表のXで、唯一の被爆国としての役割。"
+        ],
+        [
+          "軍事力で紛争を止める",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "日本の防災の技術は、地震や津波の多い国々で役立てられている。",
+      "added": true,
+      "set": "civ-17-m15"
     }
   ],
   'civ-18': [
@@ -20744,7 +25800,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "考えたことを伝える。"
         ]
       ],
-      "explanation": "探究では、ほかの人の意見を聞いて考えを深めることも大切である。"
+      "explanation": "探究では、ほかの人の意見を聞いて考えを深めることも大切である。",
+      "set": "civ-18-m01"
     },
     {
       "level": "exam",
@@ -20781,7 +25838,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "かたよった調べ方になる。"
         ]
       ],
-      "explanation": "資料を使うときは、出典（どこから得た資料か）を示す。"
+      "explanation": "資料を使うときは、出典（どこから得た資料か）を示す。",
+      "set": "civ-18-m01"
     },
     {
       "level": "exam",
@@ -20844,7 +25902,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、2倍。"
         ]
       ],
-      "explanation": "人口の減少や高齢化で、空き家が増えている。"
+      "explanation": "人口の減少や高齢化で、空き家が増えている。",
+      "set": "civ-18-m02"
     },
     {
       "level": "exam",
@@ -20896,7 +25955,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "900−660＝240。",
         "およそ240万戸増えた。"
       ],
-      "explanation": "空き家を地域の交流の場などに活用する取り組みもある。"
+      "explanation": "空き家を地域の交流の場などに活用する取り組みもある。",
+      "set": "civ-18-m02"
     },
     {
       "level": "exam",
@@ -20954,7 +26014,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、12％である。"
         ]
       ],
-      "explanation": "調査の結果は、課題を選ぶときの根拠になる。"
+      "explanation": "調査の結果は、課題を選ぶときの根拠になる。",
+      "set": "civ-18-m03"
     },
     {
       "level": "exam",
@@ -21001,7 +26062,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         "100×0.25＝25。",
         "答えは25人。"
       ],
-      "explanation": "割合から人数を求めるときは、全体の人数に割合をかける。"
+      "explanation": "割合から人数を求めるときは、全体の人数に割合をかける。",
+      "set": "civ-18-m03"
     },
     {
       "level": "exam",
@@ -21032,7 +26094,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "図では、公共交通機関でつなぐ。"
         ]
       ],
-      "explanation": "コンパクトなまちづくりは、人口が減る地域で進められている。"
+      "explanation": "コンパクトなまちづくりは、人口が減る地域で進められている。",
+      "set": "civ-18-m04"
     },
     {
       "level": "exam",
@@ -21063,7 +26126,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "図では、割合を比べる。"
         ]
       ],
-      "explanation": "伝えたいことに合わせて、グラフの種類を選ぶ。"
+      "explanation": "伝えたいことに合わせて、グラフの種類を選ぶ。",
+      "set": "civ-18-m05"
     },
     {
       "level": "exam",
@@ -21114,7 +26178,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、ちがう。"
         ]
       ],
-      "explanation": "30歳代は、仕事や子育てでいそがしい人が多い。"
+      "explanation": "30歳代は、仕事や子育てでいそがしい人が多い。",
+      "set": "civ-18-m06"
     },
     {
       "level": "exam",
@@ -21149,7 +26214,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "課題の解決にならない。"
         ]
       ],
-      "explanation": "買い物に困る人を、買い物弱者とよぶことがある。"
+      "explanation": "買い物に困る人を、買い物弱者とよぶことがある。",
+      "set": "civ-18-m07"
     },
     {
       "level": "exam",
@@ -21198,7 +26264,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、表では、なる。"
         ]
       ],
-      "explanation": "社会参画とは、社会の一員として、社会をより良くするために関わることである。"
+      "explanation": "社会参画とは、社会の一員として、社会をより良くするために関わることである。",
+      "set": "civ-18-m08"
     },
     {
       "level": "exam",
@@ -21247,7 +26314,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、公助にあたる。"
         ]
       ],
-      "explanation": "大きな災害では、公助がすぐに届かないこともあり、自助と共助が大切である。"
+      "explanation": "大きな災害では、公助がすぐに届かないこともあり、自助と共助が大切である。",
+      "set": "civ-18-m09"
     },
     {
       "level": "exam",
@@ -21296,7 +26364,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、学校で学ぶ。"
         ]
       ],
-      "explanation": "主権者として、社会の課題を自分のこととして考える力が求められている。"
+      "explanation": "主権者として、社会の課題を自分のこととして考える力が求められている。",
+      "set": "civ-18-m10"
     },
     {
       "level": "exam",
@@ -21331,7 +26400,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "事実と考えを区別する。"
         ]
       ],
-      "explanation": "他人の文章を引用するときは、かぎかっこでくくり、出典を示す。"
+      "explanation": "他人の文章を引用するときは、かぎかっこでくくり、出典を示す。",
+      "set": "civ-18-m11"
     },
     {
       "level": "exam",
@@ -21372,7 +26442,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "両方の観点から考えられる。"
         ]
       ],
-      "explanation": "解決策は、効率と公正の両方の観点から考えることが大切である。"
+      "explanation": "解決策は、効率と公正の両方の観点から考えることが大切である。",
+      "set": "civ-18-m12"
     },
     {
       "level": "exam",
@@ -21425,7 +26496,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "表では、増えている。"
         ]
       ],
-      "explanation": "地域の課題は、統計の資料から見つけることができる。"
+      "explanation": "地域の課題は、統計の資料から見つけることができる。",
+      "set": "civ-18-m13"
     },
     {
       "level": "exam",
@@ -21474,7 +26546,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "地域の助け合いなので共助。"
         ]
       ],
-      "explanation": "自主防災組織は、地域の住民が協力してつくる防災の組織である。"
+      "explanation": "自主防災組織は、地域の住民が協力してつくる防災の組織である。",
+      "set": "civ-18-m09"
     },
     {
       "level": "exam",
@@ -21531,7 +26604,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "具体的な活用の方法を書いている。"
         ]
       ],
-      "explanation": "空き家の情報を集めて紹介する「空き家バンク」に取り組む市町村もある。"
+      "explanation": "空き家の情報を集めて紹介する「空き家バンク」に取り組む市町村もある。",
+      "set": "civ-18-m02"
     },
     {
       "level": "exam",
@@ -21557,7 +26631,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "課題に合った具体的な解決策を書いている。"
         ]
       ],
-      "explanation": "インターネットで注文できるしくみをつくり、使い方を教える取り組みもある。"
+      "explanation": "インターネットで注文できるしくみをつくり、使い方を教える取り組みもある。",
+      "set": "civ-18-m07"
     },
     {
       "level": "exam",
@@ -21605,7 +26680,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "防災を進めるための具体的な提案を書いている。"
         ]
       ],
-      "explanation": "中学生は、昼間に地域にいることが多く、災害のときに力になれる。"
+      "explanation": "中学生は、昼間に地域にいることが多く、災害のときに力になれる。",
+      "set": "civ-18-m03"
     },
     {
       "level": "exam",
@@ -21630,7 +26706,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "サービスを続けやすいことなどを書いている。"
         ]
       ],
-      "explanation": "車を運転できない高齢者も、歩いて暮らしやすくなる。"
+      "explanation": "車を運転できない高齢者も、歩いて暮らしやすくなる。",
+      "set": "civ-18-m04"
     },
     {
       "level": "exam",
@@ -21675,7 +26752,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "参加しやすくするくふうを書いている。"
         ]
       ],
-      "explanation": "自分のできる範囲で参加できるしくみがあると、多くの人が関われる。"
+      "explanation": "自分のできる範囲で参加できるしくみがあると、多くの人が関われる。",
+      "set": "civ-18-m06"
     },
     {
       "level": "exam",
@@ -21714,7 +26792,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "公助がすぐに届かないことと、近くの人が助け合うことを書いている。"
         ]
       ],
-      "explanation": "阪神・淡路大震災では、がれきから救助された人の多くが、家族や近所の人に助けられた。"
+      "explanation": "阪神・淡路大震災では、がれきから救助された人の多くが、家族や近所の人に助けられた。",
+      "set": "civ-18-m09"
     },
     {
       "level": "exam",
@@ -21733,6 +26812,10 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "中学生が市長や議員に意見を伝える"
           ],
           [
+            "主権者教育",
+            "学校で選挙のしくみや政治の課題を学ぶ"
+          ],
+          [
             "模擬投票",
             "実際の選挙に合わせて、学校で投票を体験する"
           ]
@@ -21749,7 +26832,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "課題を考える力や、投票に備えることを書いている。"
         ]
       ],
-      "explanation": "政治は、自分たちのくらしや将来に関わっている。"
+      "explanation": "政治は、自分たちのくらしや将来に関わっている。",
+      "set": "civ-18-m10"
     },
     {
       "level": "exam",
@@ -21776,7 +26860,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "ちがう考えに気づき、解決策を良くできることを書いている。"
         ]
       ],
-      "explanation": "話し合いを通して、考えを深めることが大切である。"
+      "explanation": "話し合いを通して、考えを深めることが大切である。",
+      "set": "civ-18-m01"
     },
     {
       "level": "exam",
@@ -21795,6 +26880,11 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
             "0〜14歳",
             "15％",
             "11％"
+          ],
+          [
+            "15〜64歳",
+            "67％",
+            "57％"
           ],
           [
             "65歳以上",
@@ -21818,7 +26908,8 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "数字にもとづいた取り組みを書いている。"
         ]
       ],
-      "explanation": "統計の数字を根拠にすると、説得力のある提案になる。"
+      "explanation": "統計の数字を根拠にすると、説得力のある提案になる。",
+      "set": "civ-18-m13"
     },
     {
       "level": "exam",
@@ -21861,7 +26952,121 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "社会がどう良くなるかを書いている。"
         ]
       ],
-      "explanation": "一人一人の小さな行動が集まって、社会は変わっていく。"
+      "explanation": "一人一人の小さな行動が集まって、社会は変わっていく。",
+      "set": "civ-18-m08"
+    },
+    {
+      "level": "exam",
+      "text": "グラフの種類と使い方の図で、全体にしめる割合を表すのに適したグラフはどれか。",
+      "figure": {
+        "type": "diagram",
+        "name": "chartTypes"
+      },
+      "read": [
+        "図から、グラフの種類ごとに表すのに適したものがちがうことが分かる。",
+        "全体にしめる割合は、円グラフや帯グラフで表す。"
+      ],
+      "choices": [
+        [
+          "円グラフ",
+          "全体を100％として、それぞれの割合を表す。"
+        ],
+        [
+          "折れ線グラフ",
+          "数量の移り変わりを表す。"
+        ],
+        [
+          "棒グラフ",
+          "数量の大小を比べる。"
+        ],
+        [
+          "地図",
+          "グラフではない。"
+        ]
+      ],
+      "explanation": "伝えたいことに合わせて、グラフの種類を選ぶことが大切である。",
+      "added": true,
+      "set": "civ-18-m05"
+    },
+    {
+      "level": "exam",
+      "text": "レポートの書き方の注意点の資料で、1行目に示されていることはどれか。",
+      "figure": {
+        "type": "document",
+        "title": "レポートの書き方の注意点",
+        "lines": [
+          "調べた事実と、自分の考えを区別して書く。",
+          "X"
+        ]
+      },
+      "read": [
+        "資料の1行目を読む。",
+        "調べた事実と、自分の考えを区別して書くと書かれている。"
+      ],
+      "choices": [
+        [
+          "調べた事実と、自分の考えを区別して書く",
+          "読む人が、どこが事実かを分かるようにする。"
+        ],
+        [
+          "自分の考えだけを書く",
+          "資料では、資料とちがう。"
+        ],
+        [
+          "事実と考えをまぜて書く",
+          "資料では、区別して書く。"
+        ],
+        [
+          "できるだけ長く書く",
+          "資料には書かれていない。"
+        ]
+      ],
+      "explanation": "事実と考えを区別すると、説得力のあるレポートになる。",
+      "added": true,
+      "set": "civ-18-m11"
+    },
+    {
+      "level": "exam",
+      "text": "地域の課題と解決策の例の表で、取り上げられている課題はどれか。",
+      "figure": {
+        "type": "table",
+        "caption": "地域の課題と解決策の例",
+        "columns": [
+          "課題",
+          "解決策"
+        ],
+        "rows": [
+          [
+            "ごみの出し方が守られない",
+            "外国語や絵でごみの出し方を示す看板をつくる"
+          ]
+        ]
+      },
+      "read": [
+        "表の「課題」の列を見る。",
+        "ごみの出し方が守られないと書かれている。"
+      ],
+      "choices": [
+        [
+          "ごみの出し方が守られない",
+          "分別や出す日が守られない問題。"
+        ],
+        [
+          "公園でボール遊びができない",
+          "表には書かれていない。"
+        ],
+        [
+          "駅に駐輪場が足りない",
+          "表には書かれていない。"
+        ],
+        [
+          "バスの本数が少ない",
+          "表には書かれていない。"
+        ]
+      ],
+      "explanation": "課題を見つけたら、原因を考えてから解決策を考える。",
+      "added": true,
+      "set": "civ-18-m12"
     }
   ],
 })

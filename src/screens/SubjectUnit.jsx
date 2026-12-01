@@ -6,7 +6,9 @@ import {
   PRACTICE_LEVEL_IDS,
   SUBJECTS,
   bookMeta,
+  getSubjectQuestion,
   getSubjectUnit,
+  materialSets,
 } from '../data/subjects/index.js'
 import {
   SUBJECT_PRACTICE_RESULTS,
@@ -22,6 +24,16 @@ import { ArrowRight, BookOpen, Cards, Target } from '../components/Icons.jsx'
 
 // 単元のページ。めあて → 要点（図つき）→ 重要語句（暗記・語句テスト）→ 演習（基礎・標準・入試）の順に読む。
 // 演習の問題は段階ごとに並べ、前回の結果を添える。1問を選んで解くこともできる。
+
+// 資料のまとまりの一覧に出す、資料の型の名前。
+const FIGURE_KIND_LABELS = Object.freeze({
+  table: '表', bars: 'グラフ', lines: 'グラフ', ratio: 'グラフ', climate: '雨温図', japanMap: '地図', worldMap: '地図',
+  azimuthalMap: '地図', worldOverview: '地図', topomap: '地形図', document: '史料', timeline: '年表', periods: '年表',
+  chain: '流れ図', tree: 'しくみ図', diagram: '図', decision: '図', relation: '図', set: '資料',
+})
+
+// 資料の見出し：図の題。題のない図解は、最初の設問の初めの一文（「次の図は、〜を表している」）。
+const materialTitle = (set) => set.figure?.caption ?? set.figure?.title ?? `${(getSubjectQuestion(set.questionIds[0])?.text ?? '資料').split('。')[0]}。`
 
 const RESULT_ROWS = Object.freeze([
   ...Object.entries(SUBJECT_PRACTICE_RESULTS),
@@ -48,6 +60,8 @@ function SubjectUnitScreen({ subject }) {
   const returnTo = { screen: meta.screens.unit, params: { unitId: unit.id } }
   const questionIds = unit.questions.map((question) => question.id)
   const counts = subjectPracticeCounts(practiceLog, questionIds)
+  // 資料つきの問題の資料ごとのまとまり（requests/2026-12-01-material-sets.json）。
+  const sets = materialSets(unit.id)
   const study = () => navigate(meta.screens.study, {
     ids: unit.terms.map((term) => term.id),
     title: `${unit.title}の重要語句`,
@@ -190,6 +204,39 @@ function SubjectUnitScreen({ subject }) {
               ))}
             </div>
           </Card>
+
+          {sets.length > 0 && (
+            <section className="space-y-2" data-subject-material-sets>
+              <h3 className="px-1 text-sm font-extrabold text-ink/80">{`資料で学ぶ（${sets.length}資料・${sets.reduce((sum, set) => sum + set.questionIds.length, 0)}問）`}</h3>
+              <p className="px-1 text-xs font-bold leading-relaxed text-ink/55">1つの資料について、いくつかの設問を続けて解きます。</p>
+              <ol className="space-y-2">
+                {sets.map((set, setIndex) => {
+                  const solved = set.questionIds.filter((id) => latestSubjectPractice(practiceLog, id)?.result === 'correct').length
+                  return (
+                    <li key={set.id} data-return-row={set.id}>
+                      <button
+                        type="button"
+                        onClick={() => practice({ ids: [...set.questionIds], preserveOrder: true, size: set.questionIds.length, materialSet: set.id, title: `${unit.title}の資料${setIndex + 1}` })}
+                        className="flex w-full items-center gap-3 rounded-2xl bg-white p-3.5 text-left shadow-card transition-transform active:scale-[0.99]"
+                        data-subject-material-set={set.id}
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="flex flex-wrap items-center gap-1.5">
+                            <Chip color={book.color}>{`資料${setIndex + 1}`}</Chip>
+                            <span className="text-[11px] font-extrabold text-ink/45">{FIGURE_KIND_LABELS[set.figure?.type] ?? '資料'}</span>
+                            <span className="text-[11px] font-extrabold text-ink/45">{`設問${set.questionIds.length}問`}</span>
+                            {solved > 0 && <span className="text-[11px] font-extrabold" style={{ color: SUBJECT_PRACTICE_RESULTS.correct.color }}>{`正解 ${solved}／${set.questionIds.length}`}</span>}
+                          </span>
+                          <span className="mt-1 line-clamp-2 block text-sm font-bold leading-relaxed text-ink/80"><SubjectText>{materialTitle(set)}</SubjectText></span>
+                        </span>
+                        <span className="shrink-0" style={{ color: book.color }}><ArrowRight size={18} /></span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ol>
+            </section>
+          )}
 
           {PRACTICE_LEVEL_IDS.map((level) => {
             const questions = unit.questions.filter((question) => question.level === level)

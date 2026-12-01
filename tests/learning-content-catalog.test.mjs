@@ -57,7 +57,8 @@ const EXPECTED_COUNTS = Object.freeze({
   // 社会は 2026-11-04 に地理総合・歴史総合を充実させ、地理探究・日本史探究を加えて、語句 1,216→2,633・演習 1,044→2,190。
   'social-terms': 2633 + 2255 + 2,
   // 2026-11-28、中学の入試の段に実際の公立高校入試をもとにした問題（社会986・理科1012）を足した。
-  'social-practice': 2190 + 986 + 580 + 986 + 580,
+  // 2026-12-01、資料ごとに設問を2つ以上にするため選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
+  'social-practice': 2190 + 986 + 580 + 986 + 580 + 567,
   'science-terms': 502,
   'science-practice': 396 + 1012,
 })
@@ -106,11 +107,12 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全25教材・30,650項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全25教材・31,217項目を一覧行へ重複も欠落もなく変換する', () => {
   assert.equal(LEARNING_CONTENTS.length, 25)
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
-  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2)
+  // 2026-12-01、資料ごとに設問を2つ以上にするため、選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
+  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567)
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
     EXPECTED_COUNTS,

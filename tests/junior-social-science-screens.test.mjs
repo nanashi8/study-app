@@ -263,7 +263,7 @@ test('全単元のページに、めあて・要点（図）・重要語句・�
     assert.equal(shape.notes, unit.terms.filter((term) => term.note).length, `${unit.id}: 重要語句の解説`)
     assert.deepEqual(shape.terms, unit.terms.map((term) => term.id), `${unit.id}: 重要語句`)
     // 中学の冊は各段階3問、高校の4冊は各段階4問（meta.js の questionsPerLevel）。
-    assert.deepEqual(shape.levels, Object.entries(questionsPerLevel(unit.book)), `${unit.id}: 基礎・標準・入試の演習`)
+    assert.deepEqual(shape.levels, Object.entries(questionsPerLevel(unit.book, unit.id)), `${unit.id}: 基礎・標準・入試の演習`)
     await checkWidth(`${unit.id}のページ`)
     await checkNoCredits(`${unit.id}のページ`)
   }
