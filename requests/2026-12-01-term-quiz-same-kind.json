@@ -8,7 +8,7 @@
   "sessions": [
     "14ed8f4c-79f9-4905-9ea6-373fe93e733a"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "term-kinds-all",
@@ -39,7 +39,8 @@
       "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/subject-term-kinds.test.mjs tests/subject-term-kinds-screen.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "result": "手元で npm run audit:all-content が通り（全テスト・教材の検査・監査台帳の書き直し）、監査台帳のテストも書き直したあとに通った。a6bf45c0 をコミット。クリーンな clone で監査台帳を確かめてから全教材監査を流して通り、監査のあとに未コミットの変更は出なかった。main へ push し、Deploy to GitHub Pages の run 46661619284 が success。公開版の main-Cg0GXe3F.js に種類の台帳（マンデラ geo-06-t46 が person、ロシア皇帝 his-15-t66 が post）が入っていることを確かめた。検証用の clone は消した"
     }
   ]
 }
