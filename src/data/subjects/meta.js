@@ -143,8 +143,13 @@ export const HIGH_SCHOOL_BOOK_IDS = Object.freeze(['geoSogo', 'hisSogo', 'geoTan
 export const EXAM_BASED_QUESTIONS_PER_UNIT = Object.freeze({ geography: 17, history: 17, civics: 17, science1: 23, science2: 23, science3: 23 })
 // 中学の社会の1単元に置く「文で書く」入試の段の問題の数（入試をもとにした問題のあとに続く。tests/junior-social-written.test.mjs）。
 export const WRITTEN_QUESTIONS_PER_UNIT = Object.freeze({ geography: 10, history: 10, civics: 10 })
+// 中学の社会の1単元に置く、資料を読んで答える入試の段の問題の数（文で書く問題のあとに続く。資料を読む問題17問＋資料を読んで書く問題10問。
+// tests/junior-social-material-questions.test.mjs・tests/junior-social-material-written.test.mjs）。
+export const MATERIAL_QUESTIONS_PER_UNIT = Object.freeze({ geography: 17, history: 17, civics: 17 })
+export const MATERIAL_WRITTEN_QUESTIONS_PER_UNIT = Object.freeze({ geography: 10, history: 10, civics: 10 })
 
 /** 冊の1単元あたりの問題の数（段階ごと）。 */
 export const questionsPerLevel = (bookId) => (HIGH_SCHOOL_BOOK_IDS.includes(bookId)
   ? HIGH_SCHOOL_QUESTIONS_PER_LEVEL
-  : Object.freeze({ ...QUESTIONS_PER_LEVEL, exam: QUESTIONS_PER_LEVEL.exam + (EXAM_BASED_QUESTIONS_PER_UNIT[bookId] ?? 0) + (WRITTEN_QUESTIONS_PER_UNIT[bookId] ?? 0) }))
+  : Object.freeze({ ...QUESTIONS_PER_LEVEL, exam: QUESTIONS_PER_LEVEL.exam + (EXAM_BASED_QUESTIONS_PER_UNIT[bookId] ?? 0) + (WRITTEN_QUESTIONS_PER_UNIT[bookId] ?? 0)
+    + (MATERIAL_QUESTIONS_PER_UNIT[bookId] ?? 0) + (MATERIAL_WRITTEN_QUESTIONS_PER_UNIT[bookId] ?? 0) }))

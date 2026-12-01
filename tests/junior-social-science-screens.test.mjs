@@ -471,6 +471,15 @@ test('図を使う全問：問題に図が出て、答え合わせのあとに�
         })?.getAttribute('data-subject-choice'), question.answer)
         assert.ok(choice !== undefined, `${question.id}: 正解の選択肢が見つからない`)
         await page.click(`[data-subject-choice="${choice}"]`)
+      } else if (question.kind === 'written') {
+        // 資料を読んで書く問題（requests/2026-12-01-junior-social-100.json）。模範解答を書き写し、観点をすべて「書けた」にする。
+        await page.fill('[data-subject-written-input]', question.model)
+        await page.click('[data-subject-written-reveal]')
+        await page.waitForSelector('[data-subject-written-model]')
+        const points = await page.locator('[data-subject-written-check="yes"]').count()
+        assert.equal(points, question.rubric.length, `${question.id}: 観点の数`)
+        for (let point = 0; point < points; point += 1) await page.locator('[data-subject-written-check="yes"]').nth(point).click()
+        await page.click('[data-subject-practice-check]')
       } else if (question.kind === 'number') {
         for (const key of String(question.answer)) await page.click(`[data-subject-number-key="${key}"]`)
         await page.click('[data-subject-practice-check]')

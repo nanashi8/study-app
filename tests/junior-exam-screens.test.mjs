@@ -135,9 +135,10 @@ const correctChoice = (answer) => page.locator('[data-subject-choice]').evaluate
 })?.getAttribute('data-subject-choice'), answer)
 
 test('入試の段の全問（中学の全102単元）：開いて正解で答え合わせができ、説明・順の理由・解き方・図の読み取り方まで出る', async () => {
-  // 社会58単元×（3＋17＋文で書く10）問、理科44単元×（3＋23）問。
+  // 社会58単元×（3＋17＋文で書く10＋資料を読む17＋資料を読んで書く10）問、理科44単元×（3＋23）問。
+  // 2026-12-01 に社会の資料の問題27問を足した（requests/2026-12-01-junior-social-100.json）。
   assert.equal(juniorUnits.length, 102)
-  assert.equal(examQuestions.length, 58 * (3 + 17 + 10) + 44 * (3 + 23))
+  assert.equal(examQuestions.length, 58 * (3 + 17 + 10 + 17 + 10) + 44 * (3 + 23))
   // 演習は1回に10問までなので、単元ごとに10問ずつ開く。
   const decks = juniorUnits.flatMap((unit) => {
     const all = unit.questions.filter((question) => question.level === 'exam')

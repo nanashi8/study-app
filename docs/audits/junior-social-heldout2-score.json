@@ -1,0 +1,3290 @@
+{
+  "readMe": "問題作りに使っていない実際の高校入試（評価用の6回：埼玉 令和6・令和6追検査、青森 令和6・令和8、和歌山 令和6・令和8）の全小問。形・配点・答え・要る語（keys）・資料の型（material）・アプリの単元（units）を書き、scripts/checks/junior-social-heldout2.mjs が資料の型まで見て見込み点を数える。この6回からは問題も語句も作らない。items は作業前に押した指紋（baseline.fingerprint）で固める。青森は正答と小問の配点が公開されていないので、答えは解いたもの、配点は大問の点から割り振った。依頼 requests/2026-12-01-junior-social-100.json",
+  "baseline": {
+    "fingerprint": "8b752f9fb0ac7b099a51725a3fb7bcbfb084aac4ff8446a3ad08a75927578f2d",
+    "scores": {
+      "saitama-r6": 66.5,
+      "saitama-r6t": 67,
+      "aomori-r6": 85.5,
+      "aomori-r8": 70,
+      "wakayama-r6": 71.5,
+      "wakayama-r8": 77.8
+    }
+  },
+  "measured": {
+    "note": "2026-12-01、全58単元に資料を読む問題986問・資料を読んで書く問題580問を足し、前の5回の残りの穴（語句2語・別名1つ・書く問題の語1つ）を埋めたあとに測った見込み点。この6回の小問を見て問題や語句を作っていない（満点でない小問を埋めると、評価として意味がなくなるので、理由を書いて残す）。90点に届かない回があり、どうするかは利用者の判断を待つ。",
+    "scores": {
+      "saitama-r6": 87,
+      "saitama-r6t": 82.8,
+      "aomori-r6": 93,
+      "aomori-r8": 86,
+      "wakayama-r6": 86,
+      "wakayama-r8": 93.3
+    },
+    "misses": {
+      "saitama-r6": [
+        [
+          "2-問4",
+          5,
+          0.5,
+          "文で書く問題 geo-13-q28 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "3-問3",
+          5,
+          0,
+          "ない：下地中分"
+        ],
+        [
+          "5-問3",
+          3,
+          0,
+          "ない：被害者参加制度"
+        ],
+        [
+          "5-問4",
+          5,
+          0.5,
+          "文で書く問題 civ-09-q30 はあるが、資料を読んで書く形でない"
+        ]
+      ],
+      "saitama-r6t": [
+        [
+          "1-問2",
+          3,
+          0,
+          "ない：マングローブ"
+        ],
+        [
+          "1-問4",
+          3,
+          0.5,
+          "単元（geo-01）にgraphの資料の問題がない"
+        ],
+        [
+          "3-問4",
+          5,
+          0.25,
+          "知識はあるが、文で書く問題がない"
+        ],
+        [
+          "3-問5",
+          3,
+          0.25,
+          "語句になく、本文にあるだけ"
+        ],
+        [
+          "5-問4",
+          5,
+          0.25,
+          "知識はあるが、文で書く問題がない"
+        ],
+        [
+          "6-問2",
+          3,
+          0,
+          "ない：寛永通宝"
+        ]
+      ],
+      "aomori-r6": [
+        [
+          "1-(3)ア",
+          2,
+          0.25,
+          "語句になく、本文にあるだけ"
+        ],
+        [
+          "2-(4)",
+          3,
+          0.5,
+          "文で書く問題 geo-15-q28 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "5-(2)ア",
+          2,
+          0.25,
+          "語句になく、本文にあるだけ"
+        ],
+        [
+          "5-(2)ウ",
+          2,
+          0.5,
+          "文で書く問題 civ-07-q28 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "6-(2)イ",
+          3,
+          0.5,
+          "文で書く問題 civ-13-q30 はあるが、資料を読んで書く形でない"
+        ]
+      ],
+      "aomori-r8": [
+        [
+          "1-(5)Ⅱ",
+          3,
+          0.5,
+          "文で書く問題 geo-04-q32 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "2-(4)",
+          3,
+          0.25,
+          "知識はあるが、文で書く問題がない"
+        ],
+        [
+          "3-(4)",
+          3,
+          0.25,
+          "知識はあるが、文で書く問題がない"
+        ],
+        [
+          "4-(4)",
+          3,
+          0.25,
+          "知識はあるが、文で書く問題がない"
+        ],
+        [
+          "5-(2)イ",
+          3,
+          0.25,
+          "知識はあるが、文で書く問題がない"
+        ],
+        [
+          "5-(3)ア",
+          2,
+          0,
+          "ない：公的年金"
+        ],
+        [
+          "7-(1)ア",
+          2,
+          0.25,
+          "語句になく、本文にあるだけ"
+        ]
+      ],
+      "wakayama-r6": [
+        [
+          "1-問2",
+          3,
+          0.25,
+          "語句になく、本文にあるだけ"
+        ],
+        [
+          "1-問4",
+          3,
+          0.25,
+          "知識はあるが、文で書く問題がない"
+        ],
+        [
+          "3-問5",
+          3,
+          0.25,
+          "知識はあるが、文で書く問題がない"
+        ],
+        [
+          "3-問9",
+          3,
+          0.25,
+          "知識はあるが、文で書く問題がない"
+        ],
+        [
+          "4-問2",
+          3,
+          0.5,
+          "文で書く問題 his-14-q28 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "5-問3",
+          3,
+          0.5,
+          "文で書く問題 civ-16-q27 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "6-問5",
+          2,
+          0,
+          "ない：検察審査会"
+        ]
+      ],
+      "wakayama-r8": [
+        [
+          "2-問5",
+          3,
+          0.5,
+          "文で書く問題 geo-15-q31 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "3-問5",
+          3,
+          0,
+          "ない：明銭"
+        ],
+        [
+          "3-問8",
+          3,
+          0.25,
+          "知識はあるが、文で書く問題がない"
+        ]
+      ]
+    }
+  },
+  "exams": {
+    "saitama-r6": {
+      "pref": "埼玉県",
+      "year": "令和6年度",
+      "name": "埼玉県公立高等学校入学者選抜 学力検査（社会）",
+      "url": "https://www.center.spec.ed.jp/wysiwyg/file/download/134/5486",
+      "answerUrl": "https://www.center.spec.ed.jp/wysiwyg/file/download/134/5495",
+      "pointsSource": "採点の手引（正答と配点）",
+      "items": [
+        {
+          "no": "1-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "大西洋",
+          "keys": [],
+          "material": "map",
+          "units": [
+            "geo-01"
+          ]
+        },
+        {
+          "no": "1-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "アルパカ",
+            "カカオ"
+          ],
+          "material": "map",
+          "units": [
+            "geo-08",
+            "geo-06"
+          ]
+        },
+        {
+          "no": "1-問3",
+          "points": 5,
+          "form": "written",
+          "answer": "ベトナムは韓国より賃金が安く，15〜49歳の人口の割合が高いから",
+          "keys": [
+            "賃金"
+          ],
+          "material": "table",
+          "units": [
+            "geo-04"
+          ]
+        },
+        {
+          "no": "1-問4",
+          "points": 3,
+          "form": "read",
+          "answer": "イ，ウ",
+          "keys": [],
+          "material": "graph",
+          "units": [
+            "geo-05"
+          ]
+        },
+        {
+          "no": "2-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "瀬戸内の気候",
+            "日本海側の気候",
+            "太平洋側の気候"
+          ],
+          "material": "climate",
+          "units": [
+            "geo-11",
+            "geo-13"
+          ]
+        },
+        {
+          "no": "2-問2",
+          "points": 3,
+          "form": "term",
+          "answer": "紀伊山地",
+          "keys": [],
+          "accept": [
+            "紀伊"
+          ],
+          "material": "map",
+          "units": [
+            "geo-14"
+          ]
+        },
+        {
+          "no": "2-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "促成栽培",
+            "近郊農業"
+          ],
+          "material": "graph",
+          "units": [
+            "geo-13",
+            "geo-16"
+          ]
+        },
+        {
+          "no": "2-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "フェリーと旅客船の輸送人数が減っている／多くの人が大都市に行くようになった",
+          "keys": [
+            "本州四国連絡橋"
+          ],
+          "material": "graph",
+          "units": [
+            "geo-13"
+          ]
+        },
+        {
+          "no": "2-問5",
+          "points": 2,
+          "form": "read",
+          "answer": "ア",
+          "keys": [
+            "地形図"
+          ],
+          "material": "topomap",
+          "units": [
+            "geo-10"
+          ]
+        },
+        {
+          "no": "3-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "古事記",
+            "日本書紀",
+            "阿修羅"
+          ],
+          "material": "photo",
+          "units": [
+            "his-05"
+          ]
+        },
+        {
+          "no": "3-問2",
+          "points": 2,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "摂関政治",
+            "浄土信仰"
+          ],
+          "material": "none",
+          "units": [
+            "his-05"
+          ]
+        },
+        {
+          "no": "3-問3",
+          "points": 5,
+          "form": "written",
+          "answer": "土地を地頭と領家で分け合った",
+          "keys": [
+            "下地中分",
+            "地頭"
+          ],
+          "material": "document",
+          "units": [
+            "his-06"
+          ]
+        },
+        {
+          "no": "3-問4",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "勘合",
+            "ラクスマン",
+            "李成桂"
+          ],
+          "material": "none",
+          "units": [
+            "his-07",
+            "his-10"
+          ]
+        },
+        {
+          "no": "3-問5",
+          "points": 3,
+          "form": "term",
+          "answer": "伊能忠敬",
+          "keys": [],
+          "material": "photo",
+          "units": [
+            "his-10"
+          ]
+        },
+        {
+          "no": "4-問1(1)",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "生糸"
+          ],
+          "material": "none",
+          "units": [
+            "his-12"
+          ]
+        },
+        {
+          "no": "4-問1(2)",
+          "points": 5,
+          "form": "written",
+          "answer": "物価が上昇して，人々の生活は苦しくなった",
+          "keys": [
+            "物価"
+          ],
+          "material": "graph",
+          "units": [
+            "his-12"
+          ]
+        },
+        {
+          "no": "4-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "ノルマントン号事件",
+            "日英通商航海条約"
+          ],
+          "material": "diagram",
+          "units": [
+            "his-14"
+          ]
+        },
+        {
+          "no": "4-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "原敬"
+          ],
+          "material": "timeline",
+          "units": [
+            "his-16"
+          ]
+        },
+        {
+          "no": "4-問4",
+          "points": 3,
+          "form": "term",
+          "answer": "マルタ",
+          "keys": [],
+          "accept": [
+            "マルタ会談"
+          ],
+          "material": "photo",
+          "units": [
+            "his-21"
+          ]
+        },
+        {
+          "no": "5-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "生存権",
+            "ワーク・ライフ・バランス"
+          ],
+          "material": "none",
+          "units": [
+            "civ-05",
+            "civ-11"
+          ]
+        },
+        {
+          "no": "5-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア，イ，オ",
+          "keys": [
+            "在外投票",
+            "国民審査",
+            "被選挙権"
+          ],
+          "material": "none",
+          "units": [
+            "civ-07",
+            "civ-08"
+          ]
+        },
+        {
+          "no": "5-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "取り調べの可視化",
+            "被害者参加制度"
+          ],
+          "material": "none",
+          "units": [
+            "civ-08"
+          ]
+        },
+        {
+          "no": "5-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "自主財源だけでまかなえない分を補って，財政の格差をおさえるため",
+          "keys": [
+            "自主財源",
+            "地方交付税交付金"
+          ],
+          "material": "graph",
+          "units": [
+            "civ-09"
+          ]
+        },
+        {
+          "no": "5-問5",
+          "points": 3,
+          "form": "term",
+          "answer": "クーリング・オフ",
+          "keys": [],
+          "accept": [
+            "クーリング・オフ制度"
+          ],
+          "material": "photo",
+          "units": [
+            "civ-10"
+          ]
+        },
+        {
+          "no": "5-問6",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "大きな政府",
+            "自由貿易"
+          ],
+          "material": "diagram",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "5-問7",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "主要国首脳会議"
+          ],
+          "material": "photo",
+          "units": [
+            "civ-15"
+          ]
+        },
+        {
+          "no": "6-問1",
+          "points": 3,
+          "form": "order",
+          "answer": "ウ→イ→ア→エ",
+          "keys": [
+            "天正遣欧使節",
+            "朱印船",
+            "国際連盟"
+          ],
+          "material": "none",
+          "units": [
+            "his-08",
+            "his-09",
+            "his-13",
+            "his-15"
+          ]
+        },
+        {
+          "no": "6-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "株主総会",
+            "配当"
+          ],
+          "material": "none",
+          "units": [
+            "civ-11"
+          ]
+        },
+        {
+          "no": "6-問3",
+          "points": 3,
+          "form": "term",
+          "answer": "シリコンバレー",
+          "keys": [],
+          "material": "map",
+          "units": [
+            "geo-07"
+          ]
+        },
+        {
+          "no": "6-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "新たな輸出国への広報や動画での紹介で，鹿児島県の黒豚肉の輸出量が増えている（記号エ）",
+          "keys": [
+            "輸出"
+          ],
+          "material": "graph",
+          "units": [
+            "geo-12"
+          ]
+        }
+      ]
+    },
+    "saitama-r6t": {
+      "pref": "埼玉県",
+      "year": "令和6年度（追検査）",
+      "name": "埼玉県公立高等学校入学者選抜 追検査（社会）",
+      "url": "https://www.center.spec.ed.jp/wysiwyg/file/download/134/5510",
+      "answerUrl": "https://www.center.spec.ed.jp/wysiwyg/file/download/134/5520",
+      "pointsSource": "追検査採点の手引（正答と配点）",
+      "items": [
+        {
+          "no": "1-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "赤道"
+          ],
+          "material": "map",
+          "units": [
+            "geo-01",
+            "geo-06"
+          ]
+        },
+        {
+          "no": "1-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "フィードロット",
+            "マングローブ"
+          ],
+          "material": "map",
+          "units": [
+            "geo-07",
+            "geo-04"
+          ]
+        },
+        {
+          "no": "1-問3",
+          "points": 5,
+          "form": "written",
+          "answer": "EUに加盟した年が早いほど，1人あたりのGNIが高い",
+          "keys": [
+            "EU"
+          ],
+          "material": "map",
+          "units": [
+            "geo-05"
+          ]
+        },
+        {
+          "no": "1-問4",
+          "points": 3,
+          "form": "read",
+          "answer": "イ，オ",
+          "keys": [],
+          "material": "graph",
+          "units": [
+            "geo-01"
+          ]
+        },
+        {
+          "no": "2-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "三角州",
+          "keys": [],
+          "material": "photo",
+          "units": [
+            "geo-11",
+            "geo-13"
+          ]
+        },
+        {
+          "no": "2-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "大分県・ア",
+          "keys": [
+            "地熱発電",
+            "大分県"
+          ],
+          "material": "map",
+          "units": [
+            "geo-12"
+          ]
+        },
+        {
+          "no": "2-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "カ",
+          "keys": [
+            "南西諸島の気候",
+            "日本海側の気候",
+            "内陸の気候"
+          ],
+          "material": "climate",
+          "units": [
+            "geo-11",
+            "geo-14"
+          ]
+        },
+        {
+          "no": "2-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "人口は少ないのに，病院と診療所の数が多いのだろうか",
+          "keys": [],
+          "material": "table",
+          "units": [
+            "geo-12",
+            "geo-10"
+          ]
+        },
+        {
+          "no": "2-問5",
+          "points": 2,
+          "form": "read",
+          "answer": "エ",
+          "keys": [
+            "地形図",
+            "ハザードマップ"
+          ],
+          "material": "topomap",
+          "units": [
+            "geo-10",
+            "geo-11"
+          ]
+        },
+        {
+          "no": "3-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "白村江",
+          "keys": [],
+          "accept": [
+            "白村江の戦い"
+          ],
+          "material": "none",
+          "units": [
+            "his-05"
+          ]
+        },
+        {
+          "no": "3-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "寝殿造",
+            "平等院鳳凰堂"
+          ],
+          "material": "photo",
+          "units": [
+            "his-05"
+          ]
+        },
+        {
+          "no": "3-問3",
+          "points": 2,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "御成敗式目",
+            "北条泰時"
+          ],
+          "material": "none",
+          "units": [
+            "his-06"
+          ]
+        },
+        {
+          "no": "3-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "免罪符を売り出した（記号ア）",
+          "keys": [
+            "免罪符",
+            "プロテスタント"
+          ],
+          "material": "none",
+          "units": [
+            "his-08"
+          ]
+        },
+        {
+          "no": "3-問5",
+          "points": 3,
+          "form": "term",
+          "answer": "大塩平八郎",
+          "keys": [],
+          "material": "document",
+          "units": [
+            "his-10"
+          ]
+        },
+        {
+          "no": "4-問1(1)",
+          "points": 4,
+          "form": "written",
+          "answer": "下関砲台の占領（下関戦争）",
+          "keys": [
+            "下関"
+          ],
+          "material": "photo",
+          "units": [
+            "his-12"
+          ]
+        },
+        {
+          "no": "4-問1(2)",
+          "points": 4,
+          "form": "written",
+          "answer": "薩摩藩と長州藩の間に同盟が結ばれたこと",
+          "keys": [
+            "薩長同盟"
+          ],
+          "material": "none",
+          "units": [
+            "his-12"
+          ]
+        },
+        {
+          "no": "4-問2",
+          "points": 3,
+          "form": "order",
+          "answer": "ウ→イ→ア→エ",
+          "keys": [
+            "徴兵令",
+            "樺太・千島交換条約",
+            "国会期成同盟"
+          ],
+          "material": "timeline",
+          "units": [
+            "his-13"
+          ]
+        },
+        {
+          "no": "4-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "柳条湖",
+            "国際連盟"
+          ],
+          "material": "map",
+          "units": [
+            "his-17"
+          ]
+        },
+        {
+          "no": "4-問4",
+          "points": 3,
+          "form": "term",
+          "answer": "湾岸",
+          "keys": [],
+          "accept": [
+            "湾岸戦争"
+          ],
+          "material": "photo",
+          "units": [
+            "his-21"
+          ]
+        },
+        {
+          "no": "5-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ，ウ，オ",
+          "keys": [
+            "モンテスキュー",
+            "ルソー",
+            "世界人権宣言"
+          ],
+          "material": "none",
+          "units": [
+            "civ-04"
+          ]
+        },
+        {
+          "no": "5-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "表現の自由",
+            "プライバシーの権利"
+          ],
+          "material": "none",
+          "units": [
+            "civ-06"
+          ]
+        },
+        {
+          "no": "5-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "オ",
+          "keys": [
+            "総議員",
+            "国民投票"
+          ],
+          "material": "diagram",
+          "units": [
+            "civ-04"
+          ]
+        },
+        {
+          "no": "5-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "どのような行為が罪に当たり，処罰されるかを，あらかじめ法律で定めておくこと",
+          "keys": [
+            "罪刑法定主義"
+          ],
+          "material": "none",
+          "units": [
+            "civ-05",
+            "civ-08"
+          ]
+        },
+        {
+          "no": "5-問5",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "労働基準法"
+          ],
+          "material": "none",
+          "units": [
+            "civ-11"
+          ]
+        },
+        {
+          "no": "5-問6",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "逆進性",
+            "累進課税"
+          ],
+          "material": "table",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "5-問7",
+          "points": 3,
+          "form": "term",
+          "answer": "京都議定書",
+          "keys": [],
+          "material": "photo",
+          "units": [
+            "civ-16"
+          ]
+        },
+        {
+          "no": "6-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "ヒンドゥー教",
+          "keys": [],
+          "accept": [
+            "ヒンドゥー"
+          ],
+          "material": "photo",
+          "units": [
+            "geo-04",
+            "geo-03"
+          ]
+        },
+        {
+          "no": "6-問2",
+          "points": 3,
+          "form": "order",
+          "answer": "エ→イ→ウ→ア",
+          "keys": [
+            "宋銭",
+            "寛永通宝",
+            "円"
+          ],
+          "material": "none",
+          "units": [
+            "his-07",
+            "his-09",
+            "his-12",
+            "his-13"
+          ]
+        },
+        {
+          "no": "6-問3",
+          "points": 3,
+          "form": "read",
+          "answer": "P－ウ，Q－イ",
+          "keys": [
+            "多数決"
+          ],
+          "material": "table",
+          "units": [
+            "civ-03"
+          ]
+        },
+        {
+          "no": "6-問4",
+          "points": 5,
+          "form": "written",
+          "answer": "10歳代と20歳代の投票率が，30歳代以上の投票率より低い（記号エ）",
+          "keys": [
+            "投票率"
+          ],
+          "material": "graph",
+          "units": [
+            "civ-07"
+          ]
+        }
+      ]
+    },
+    "aomori-r6": {
+      "pref": "青森県",
+      "year": "令和6年度",
+      "name": "青森県立高等学校入学者選抜 学力検査（社会）",
+      "url": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R6syakai-mondai.pdf",
+      "answerUrl": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R6syakai-kaitou.pdf",
+      "pointsSource": "大問の配点と解答用紙の欄の点から割り振った（正答は解いたもの）",
+      "items": [
+        {
+          "no": "1-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "南極大陸",
+          "keys": [],
+          "accept": [
+            "南極"
+          ],
+          "material": "map",
+          "units": [
+            "geo-01"
+          ]
+        },
+        {
+          "no": "1-(2)",
+          "points": 2,
+          "form": "choice",
+          "answer": "4（鉄鉱石）",
+          "keys": [
+            "鉄鉱石"
+          ],
+          "material": "map",
+          "units": [
+            "geo-09"
+          ]
+        },
+        {
+          "no": "1-(3)ア",
+          "points": 2,
+          "form": "term",
+          "answer": "APEC",
+          "keys": [],
+          "accept": [
+            "アジア太平洋経済協力会議"
+          ],
+          "material": "map",
+          "units": [
+            "geo-09",
+            "civ-15"
+          ]
+        },
+        {
+          "no": "1-(3)イ",
+          "points": 2,
+          "form": "term",
+          "answer": "乾燥帯",
+          "keys": [],
+          "material": "map",
+          "units": [
+            "geo-03"
+          ]
+        },
+        {
+          "no": "1-(3)ウ",
+          "points": 3,
+          "form": "read",
+          "answer": "2－フィリピン，4－チリ",
+          "keys": [
+            "銅"
+          ],
+          "material": "table",
+          "units": [
+            "geo-08",
+            "geo-04"
+          ]
+        },
+        {
+          "no": "1-(4)",
+          "points": 3,
+          "form": "calc",
+          "answer": "4時間",
+          "keys": [
+            "時差",
+            "標準時子午線"
+          ],
+          "material": "none",
+          "units": [
+            "geo-02"
+          ]
+        },
+        {
+          "no": "2-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "白神山地",
+          "keys": [],
+          "material": "map",
+          "units": [
+            "geo-17"
+          ]
+        },
+        {
+          "no": "2-(2)",
+          "points": 2,
+          "form": "term",
+          "answer": "潮目",
+          "keys": [],
+          "accept": [
+            "潮境"
+          ],
+          "material": "none",
+          "units": [
+            "geo-11",
+            "geo-17"
+          ]
+        },
+        {
+          "no": "2-(3)",
+          "points": 2,
+          "form": "choice",
+          "answer": "2（地熱）",
+          "keys": [
+            "地熱発電"
+          ],
+          "material": "map",
+          "units": [
+            "geo-11",
+            "geo-17"
+          ]
+        },
+        {
+          "no": "2-(4)",
+          "points": 3,
+          "form": "written",
+          "answer": "冬は雪が多く農作業ができないので，その間の副業",
+          "keys": [
+            "副業",
+            "冬"
+          ],
+          "material": "map",
+          "units": [
+            "geo-17"
+          ]
+        },
+        {
+          "no": "2-(5)ア",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [],
+          "material": "graph",
+          "units": [
+            "geo-16"
+          ]
+        },
+        {
+          "no": "2-(5)イ",
+          "points": 3,
+          "form": "written",
+          "answer": "新鮮な農産物を短い時間で，安い輸送費で届けられる",
+          "keys": [
+            "近郊農業"
+          ],
+          "material": "none",
+          "units": [
+            "geo-16"
+          ]
+        },
+        {
+          "no": "3-(1)ア",
+          "points": 2,
+          "form": "term",
+          "answer": "摂関政治",
+          "keys": [],
+          "material": "photo",
+          "units": [
+            "his-05"
+          ]
+        },
+        {
+          "no": "3-(1)イ",
+          "points": 2,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "木綿",
+            "浄土信仰",
+            "平将門"
+          ],
+          "material": "none",
+          "units": [
+            "his-05",
+            "his-10"
+          ]
+        },
+        {
+          "no": "3-(2)ア宗派",
+          "points": 2,
+          "form": "choice",
+          "answer": "3（臨済宗）",
+          "keys": [
+            "臨済宗"
+          ],
+          "material": "photo",
+          "units": [
+            "his-06",
+            "his-07"
+          ]
+        },
+        {
+          "no": "3-(2)ア人物",
+          "points": 2,
+          "form": "term",
+          "answer": "栄西",
+          "keys": [],
+          "material": "photo",
+          "units": [
+            "his-06"
+          ]
+        },
+        {
+          "no": "3-(2)イ",
+          "points": 2,
+          "form": "term",
+          "answer": "足利義政",
+          "keys": [],
+          "material": "timeline",
+          "units": [
+            "his-07"
+          ]
+        },
+        {
+          "no": "3-(3)ア",
+          "points": 2,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "宗教改革",
+            "名誉革命",
+            "南北戦争"
+          ],
+          "material": "none",
+          "units": [
+            "his-08",
+            "his-11"
+          ]
+        },
+        {
+          "no": "3-(3)イ",
+          "points": 3,
+          "form": "written",
+          "answer": "政権を朝廷に返すこと（大政奉還）",
+          "keys": [
+            "大政奉還"
+          ],
+          "material": "photo",
+          "units": [
+            "his-12"
+          ]
+        },
+        {
+          "no": "4-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "西郷隆盛",
+          "keys": [],
+          "material": "timeline",
+          "units": [
+            "his-13"
+          ]
+        },
+        {
+          "no": "4-(2)",
+          "points": 3,
+          "form": "order",
+          "answer": "1→3→2",
+          "keys": [
+            "日朝修好条規",
+            "日英同盟"
+          ],
+          "material": "document",
+          "units": [
+            "his-13",
+            "his-14"
+          ]
+        },
+        {
+          "no": "4-(3)",
+          "points": 3,
+          "form": "written",
+          "answer": "アメリカが議会の反対で加盟しなかった",
+          "keys": [
+            "アメリカ",
+            "国際連盟"
+          ],
+          "material": "none",
+          "units": [
+            "his-15"
+          ]
+        },
+        {
+          "no": "4-(4)",
+          "points": 2,
+          "form": "term",
+          "answer": "ワシントン",
+          "keys": [],
+          "accept": [
+            "ワシントン会議"
+          ],
+          "material": "timeline",
+          "units": [
+            "his-15"
+          ]
+        },
+        {
+          "no": "4-(5)ア",
+          "points": 2,
+          "form": "choice",
+          "answer": "4（ソ連）",
+          "keys": [
+            "サンフランシスコ平和条約"
+          ],
+          "material": "none",
+          "units": [
+            "his-19"
+          ]
+        },
+        {
+          "no": "4-(5)イ",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "日ソ共同宣言",
+            "日韓基本条約",
+            "日中共同声明"
+          ],
+          "material": "none",
+          "units": [
+            "his-20"
+          ]
+        },
+        {
+          "no": "5-(1)ア",
+          "points": 2,
+          "form": "term",
+          "answer": "200",
+          "keys": [],
+          "accept": [
+            "200海里"
+          ],
+          "material": "diagram",
+          "units": [
+            "geo-02"
+          ]
+        },
+        {
+          "no": "5-(1)イ",
+          "points": 2,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "領空"
+          ],
+          "material": "diagram",
+          "units": [
+            "geo-02",
+            "civ-15"
+          ]
+        },
+        {
+          "no": "5-(1)ウ",
+          "points": 2,
+          "form": "term",
+          "answer": "総会",
+          "keys": [],
+          "accept": [
+            "国連総会"
+          ],
+          "material": "none",
+          "units": [
+            "civ-15"
+          ]
+        },
+        {
+          "no": "5-(2)ア",
+          "points": 2,
+          "form": "term",
+          "answer": "解散",
+          "keys": [],
+          "material": "diagram",
+          "units": [
+            "civ-08",
+            "civ-09"
+          ]
+        },
+        {
+          "no": "5-(2)イ",
+          "points": 2,
+          "form": "written",
+          "answer": "国会が国会議員の中から指名する",
+          "keys": [
+            "指名"
+          ],
+          "material": "diagram",
+          "units": [
+            "civ-08"
+          ]
+        },
+        {
+          "no": "5-(2)ウ",
+          "points": 2,
+          "form": "written",
+          "answer": "住民が直接選挙で選ぶ",
+          "keys": [
+            "直接選挙"
+          ],
+          "material": "diagram",
+          "units": [
+            "civ-09"
+          ]
+        },
+        {
+          "no": "5-(3)",
+          "points": 2,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "大きな政府",
+            "多様性"
+          ],
+          "material": "diagram",
+          "units": [
+            "civ-13",
+            "civ-01"
+          ]
+        },
+        {
+          "no": "6-(1)ア",
+          "points": 2,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "契約"
+          ],
+          "material": "none",
+          "units": [
+            "civ-10"
+          ]
+        },
+        {
+          "no": "6-(1)イ",
+          "points": 2,
+          "form": "term",
+          "answer": "クーリング・オフ",
+          "keys": [],
+          "accept": [
+            "クーリング・オフ制度"
+          ],
+          "material": "none",
+          "units": [
+            "civ-10"
+          ]
+        },
+        {
+          "no": "6-(2)ア",
+          "points": 2,
+          "form": "term",
+          "answer": "消費",
+          "keys": [],
+          "accept": [
+            "消費税"
+          ],
+          "material": "graph",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "6-(2)イ",
+          "points": 3,
+          "form": "written",
+          "answer": "将来の世代に負担を残すことになるから",
+          "keys": [
+            "国債",
+            "将来"
+          ],
+          "material": "graph",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "6-(3)",
+          "points": 2,
+          "form": "term",
+          "answer": "公衆衛生",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "6-(4)",
+          "points": 3,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "独占禁止法",
+            "寡占"
+          ],
+          "material": "none",
+          "units": [
+            "civ-12"
+          ]
+        },
+        {
+          "no": "7-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "NGO",
+          "keys": [],
+          "accept": [
+            "非政府組織"
+          ],
+          "material": "photo",
+          "units": [
+            "civ-17"
+          ]
+        },
+        {
+          "no": "7-(2)",
+          "points": 2,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "マイクロクレジット"
+          ],
+          "material": "none",
+          "units": [
+            "civ-16"
+          ]
+        },
+        {
+          "no": "7-(3)",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "石油危機",
+            "公害対策基本法",
+            "バブル経済"
+          ],
+          "material": "photo",
+          "units": [
+            "his-20",
+            "his-21"
+          ]
+        },
+        {
+          "no": "7-(4)アA",
+          "points": 2,
+          "form": "term",
+          "answer": "京都",
+          "keys": [],
+          "accept": [
+            "京都議定書"
+          ],
+          "material": "table",
+          "units": [
+            "civ-16"
+          ]
+        },
+        {
+          "no": "7-(4)アB",
+          "points": 2,
+          "form": "term",
+          "answer": "パリ",
+          "keys": [],
+          "accept": [
+            "パリ協定"
+          ],
+          "material": "table",
+          "units": [
+            "civ-16"
+          ]
+        },
+        {
+          "no": "7-(4)イ",
+          "points": 2,
+          "form": "term",
+          "answer": "持続可能",
+          "keys": [],
+          "accept": [
+            "持続可能な社会"
+          ],
+          "material": "none",
+          "units": [
+            "civ-01",
+            "civ-17"
+          ]
+        }
+      ]
+    },
+    "aomori-r8": {
+      "pref": "青森県",
+      "year": "令和8年度",
+      "name": "青森県立高等学校入学者選抜 学力検査（社会）",
+      "url": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R8syakai-mondai.pdf",
+      "answerUrl": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R8syakai-kaitou.pdf",
+      "pointsSource": "大問の配点から割り振った（正答は解いたもの）",
+      "items": [
+        {
+          "no": "1-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "本初子午線",
+          "keys": [],
+          "material": "map",
+          "units": [
+            "geo-01"
+          ]
+        },
+        {
+          "no": "1-(2)",
+          "points": 2,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "排他的経済水域"
+          ],
+          "material": "table",
+          "units": [
+            "geo-02"
+          ]
+        },
+        {
+          "no": "1-(3)資料2",
+          "points": 2,
+          "form": "choice",
+          "answer": "（タロいもの地域）",
+          "keys": [
+            "タロいも"
+          ],
+          "material": "map",
+          "units": [
+            "geo-09",
+            "geo-03"
+          ]
+        },
+        {
+          "no": "1-(3)資料3",
+          "points": 2,
+          "form": "choice",
+          "answer": "（フィヨルドの地域）",
+          "keys": [
+            "フィヨルド"
+          ],
+          "material": "map",
+          "units": [
+            "geo-05"
+          ]
+        },
+        {
+          "no": "1-(4)",
+          "points": 2,
+          "form": "term",
+          "answer": "環太平洋パートナーシップ協定",
+          "keys": [],
+          "accept": [
+            "TPP",
+            "TPP11"
+          ],
+          "material": "map",
+          "units": [
+            "civ-15",
+            "civ-17"
+          ]
+        },
+        {
+          "no": "1-(5)Ⅰ",
+          "points": 2,
+          "form": "read",
+          "answer": "パーム油",
+          "keys": [
+            "パーム油"
+          ],
+          "material": "graph",
+          "units": [
+            "geo-04"
+          ]
+        },
+        {
+          "no": "1-(5)Ⅱ",
+          "points": 3,
+          "form": "written",
+          "answer": "日本企業など外国の企業が進出し，工場をつくった",
+          "keys": [
+            "企業",
+            "工業化"
+          ],
+          "material": "graph",
+          "units": [
+            "geo-04"
+          ]
+        },
+        {
+          "no": "2-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "フォッサマグナ",
+          "keys": [],
+          "material": "map",
+          "units": [
+            "geo-11"
+          ]
+        },
+        {
+          "no": "2-(2)",
+          "points": 2,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "北西の季節風"
+          ],
+          "material": "none",
+          "units": [
+            "geo-11",
+            "geo-17"
+          ]
+        },
+        {
+          "no": "2-(3)",
+          "points": 2,
+          "form": "term",
+          "answer": "太平洋ベルト",
+          "keys": [],
+          "material": "map",
+          "units": [
+            "geo-11"
+          ]
+        },
+        {
+          "no": "2-(4)",
+          "points": 3,
+          "form": "written",
+          "answer": "原料を輸入し，船で運びこみやすい臨海部に",
+          "keys": [
+            "輸入",
+            "臨海部"
+          ],
+          "material": "table",
+          "units": [
+            "geo-11",
+            "geo-16"
+          ]
+        },
+        {
+          "no": "2-(5)Ⅰ",
+          "points": 2,
+          "form": "read",
+          "answer": "D",
+          "keys": [
+            "在留外国人"
+          ],
+          "material": "map",
+          "units": [
+            "geo-16"
+          ]
+        },
+        {
+          "no": "2-(5)Ⅱ",
+          "points": 2,
+          "form": "read",
+          "answer": "B",
+          "keys": [
+            "昼夜間人口"
+          ],
+          "material": "map",
+          "units": [
+            "geo-16"
+          ]
+        },
+        {
+          "no": "3-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "聖徳太子",
+          "keys": [],
+          "accept": [
+            "厩戸皇子",
+            "厩戸王"
+          ],
+          "material": "timeline",
+          "units": [
+            "his-05"
+          ]
+        },
+        {
+          "no": "3-(2)",
+          "points": 3,
+          "form": "choice",
+          "answer": "Z・百済",
+          "keys": [
+            "百済",
+            "白村江の戦い"
+          ],
+          "material": "map",
+          "units": [
+            "his-05"
+          ]
+        },
+        {
+          "no": "3-(3)",
+          "points": 2,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "北条時宗",
+            "フビライ・ハン",
+            "マルコ・ポーロ"
+          ],
+          "material": "none",
+          "units": [
+            "his-07"
+          ]
+        },
+        {
+          "no": "3-(4)",
+          "points": 3,
+          "form": "written",
+          "answer": "財政を立て直す",
+          "keys": [
+            "新井白石",
+            "田沼意次",
+            "財政"
+          ],
+          "material": "table",
+          "units": [
+            "his-10"
+          ]
+        },
+        {
+          "no": "3-(5)",
+          "points": 3,
+          "form": "order",
+          "answer": "1→3→2",
+          "keys": [
+            "間宮林蔵",
+            "異国船打払令",
+            "アヘン戦争"
+          ],
+          "material": "timeline",
+          "units": [
+            "his-10",
+            "his-12"
+          ]
+        },
+        {
+          "no": "3-(6)",
+          "points": 3,
+          "form": "written",
+          "answer": "物価が上がり，人々の生活が苦しくなった",
+          "keys": [
+            "物価"
+          ],
+          "material": "photo",
+          "units": [
+            "his-12"
+          ]
+        },
+        {
+          "no": "4-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "廃藩置県",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "his-13"
+          ]
+        },
+        {
+          "no": "4-(2)ア",
+          "points": 2,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "民撰議院設立の建白書",
+            "大久保利通"
+          ],
+          "material": "document",
+          "units": [
+            "his-13"
+          ]
+        },
+        {
+          "no": "4-(2)イ",
+          "points": 2,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "伊藤博文",
+            "大日本帝国憲法"
+          ],
+          "material": "none",
+          "units": [
+            "his-13"
+          ]
+        },
+        {
+          "no": "4-(3)資料2",
+          "points": 3,
+          "form": "read",
+          "answer": "5",
+          "keys": [
+            "国家総動員法"
+          ],
+          "material": "timeline",
+          "units": [
+            "his-17",
+            "his-18"
+          ]
+        },
+        {
+          "no": "4-(3)資料3",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "普通選挙法"
+          ],
+          "material": "timeline",
+          "units": [
+            "his-16"
+          ]
+        },
+        {
+          "no": "4-(4)",
+          "points": 3,
+          "form": "written",
+          "answer": "地域にいた兵士や住民が，日本に引きあげてきたから",
+          "keys": [
+            "復員",
+            "引きあげ"
+          ],
+          "material": "graph",
+          "units": [
+            "his-19"
+          ]
+        },
+        {
+          "no": "5-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "行政",
+          "keys": [],
+          "accept": [
+            "行政権"
+          ],
+          "material": "none",
+          "units": [
+            "civ-08"
+          ]
+        },
+        {
+          "no": "5-(2)ア",
+          "points": 2,
+          "form": "term",
+          "answer": "委員会",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "civ-08"
+          ]
+        },
+        {
+          "no": "5-(2)イ",
+          "points": 3,
+          "form": "written",
+          "answer": "与党の議席が衆議院の議席の過半数に達していない",
+          "keys": [
+            "与党",
+            "過半数"
+          ],
+          "material": "graph",
+          "units": [
+            "civ-07",
+            "civ-08"
+          ]
+        },
+        {
+          "no": "5-(3)ア",
+          "points": 2,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "公的年金"
+          ],
+          "material": "none",
+          "units": [
+            "civ-09"
+          ]
+        },
+        {
+          "no": "5-(3)イⅠ",
+          "points": 2,
+          "form": "term",
+          "answer": "地方交付税",
+          "keys": [],
+          "accept": [
+            "地方交付税交付金"
+          ],
+          "material": "graph",
+          "units": [
+            "civ-09"
+          ]
+        },
+        {
+          "no": "5-(3)イⅡ",
+          "points": 2,
+          "form": "read",
+          "answer": "28.6",
+          "keys": [],
+          "material": "graph",
+          "units": [
+            "civ-09"
+          ]
+        },
+        {
+          "no": "5-(4)",
+          "points": 2,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "民主主義の学校",
+            "国民主権"
+          ],
+          "material": "none",
+          "units": [
+            "civ-09",
+            "civ-07"
+          ]
+        },
+        {
+          "no": "6-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "間接税",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "6-(2)",
+          "points": 2,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "財政政策",
+            "増税"
+          ],
+          "material": "none",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "6-(3)",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "累進課税"
+          ],
+          "material": "table",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "6-(4)ア",
+          "points": 2,
+          "form": "term",
+          "answer": "公的扶助",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "6-(4)イ",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "小さな政府",
+            "社会保障"
+          ],
+          "material": "diagram",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "7-(1)ア",
+          "points": 2,
+          "form": "term",
+          "answer": "自由",
+          "keys": [],
+          "material": "document",
+          "units": [
+            "his-11",
+            "civ-04"
+          ]
+        },
+        {
+          "no": "7-(1)イ",
+          "points": 2,
+          "form": "term",
+          "answer": "松平定信",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "his-10"
+          ]
+        },
+        {
+          "no": "7-(2)ア",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "白豪主義",
+            "多文化社会"
+          ],
+          "material": "graph",
+          "units": [
+            "geo-09"
+          ]
+        },
+        {
+          "no": "7-(2)イ",
+          "points": 2,
+          "form": "term",
+          "answer": "アイヌ民族",
+          "keys": [],
+          "accept": [
+            "アイヌ"
+          ],
+          "material": "none",
+          "units": [
+            "geo-18",
+            "civ-05"
+          ]
+        },
+        {
+          "no": "7-(3)ア",
+          "points": 2,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "裁判を受ける権利"
+          ],
+          "material": "none",
+          "units": [
+            "civ-05"
+          ]
+        },
+        {
+          "no": "7-(3)イ",
+          "points": 3,
+          "form": "term",
+          "answer": "個人",
+          "keys": [],
+          "accept": [
+            "個人の尊重"
+          ],
+          "material": "document",
+          "units": [
+            "civ-04"
+          ]
+        }
+      ]
+    },
+    "wakayama-r6": {
+      "pref": "和歌山県",
+      "year": "令和6年度",
+      "name": "和歌山県立高等学校入学者選抜 学力検査（社会）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00216307_d/fil/R6_syakai_mon.pdf",
+      "answerUrl": "https://www.pref.wakayama.lg.jp/prefg/500200/d00216307_d/fil/R6_syakai_sai.pdf",
+      "pointsSource": "社会科採点表（配点と正解）",
+      "items": [
+        {
+          "no": "1-問1",
+          "points": 2,
+          "form": "read",
+          "answer": "エ",
+          "keys": [
+            "メルカトル図法"
+          ],
+          "material": "map",
+          "units": [
+            "geo-01"
+          ]
+        },
+        {
+          "no": "1-問2",
+          "points": 3,
+          "form": "term",
+          "answer": "ウラル山脈",
+          "keys": [],
+          "accept": [
+            "ウラル"
+          ],
+          "material": "map",
+          "units": [
+            "geo-05"
+          ]
+        },
+        {
+          "no": "1-問3",
+          "points": 3,
+          "form": "term",
+          "answer": "シリコンバレー",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "geo-07"
+          ]
+        },
+        {
+          "no": "1-問4",
+          "points": 3,
+          "form": "written",
+          "answer": "年少人口割合が減少し，老年人口割合が増加する，少子高齢化が進んだから",
+          "keys": [
+            "一人っ子政策",
+            "少子高齢化"
+          ],
+          "material": "table",
+          "units": [
+            "geo-04"
+          ]
+        },
+        {
+          "no": "1-問5",
+          "points": 3,
+          "form": "term",
+          "answer": "バイオ燃料",
+          "keys": [],
+          "accept": [
+            "バイオエタノール",
+            "バイオマス燃料"
+          ],
+          "material": "none",
+          "units": [
+            "geo-08"
+          ]
+        },
+        {
+          "no": "1-問6",
+          "points": 3,
+          "form": "read",
+          "answer": "エ",
+          "keys": [],
+          "material": "table",
+          "units": [
+            "geo-09"
+          ]
+        },
+        {
+          "no": "2-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア・金沢",
+          "keys": [
+            "金沢"
+          ],
+          "material": "map",
+          "units": [
+            "geo-15"
+          ]
+        },
+        {
+          "no": "2-問2(1)",
+          "points": 3,
+          "form": "read",
+          "answer": "X－ア，Y－ウ，Z－イ",
+          "keys": [
+            "本州四国連絡橋",
+            "瀬戸大橋"
+          ],
+          "material": "map",
+          "units": [
+            "geo-13"
+          ]
+        },
+        {
+          "no": "2-問2(2)",
+          "points": 2,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "瀬戸内の気候"
+          ],
+          "material": "climate",
+          "units": [
+            "geo-11",
+            "geo-13"
+          ]
+        },
+        {
+          "no": "2-問3(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "大陸棚",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "geo-02",
+            "geo-11"
+          ]
+        },
+        {
+          "no": "2-問3(2)",
+          "points": 3,
+          "form": "read",
+          "answer": "イ",
+          "keys": [
+            "地形図",
+            "等高線"
+          ],
+          "material": "topomap",
+          "units": [
+            "geo-10"
+          ]
+        },
+        {
+          "no": "2-問4",
+          "points": 3,
+          "form": "written",
+          "answer": "航空貨物は，海上貨物に比べて，軽くて高価な品目を扱っている",
+          "keys": [
+            "航空"
+          ],
+          "material": "table",
+          "units": [
+            "geo-11"
+          ]
+        },
+        {
+          "no": "3-問1",
+          "points": 2,
+          "form": "order",
+          "answer": "ア→ウ→イ",
+          "keys": [
+            "殷",
+            "秦",
+            "漢"
+          ],
+          "material": "none",
+          "units": [
+            "his-03"
+          ]
+        },
+        {
+          "no": "3-問2",
+          "points": 2,
+          "form": "term",
+          "answer": "ポリス",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "his-03"
+          ]
+        },
+        {
+          "no": "3-問3",
+          "points": 2,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "飛鳥文化"
+          ],
+          "material": "none",
+          "units": [
+            "his-05"
+          ]
+        },
+        {
+          "no": "3-問4",
+          "points": 2,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "国司"
+          ],
+          "material": "none",
+          "units": [
+            "his-05"
+          ]
+        },
+        {
+          "no": "3-問5",
+          "points": 3,
+          "form": "written",
+          "answer": "元軍が集団戦法をとり，火薬を使った武器を使用したから",
+          "keys": [
+            "集団戦法",
+            "火薬"
+          ],
+          "material": "photo",
+          "units": [
+            "his-07"
+          ]
+        },
+        {
+          "no": "3-問6",
+          "points": 2,
+          "form": "term",
+          "answer": "応仁の乱",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "his-07"
+          ]
+        },
+        {
+          "no": "3-問7",
+          "points": 3,
+          "form": "term",
+          "answer": "武家諸法度",
+          "keys": [],
+          "material": "document",
+          "units": [
+            "his-09"
+          ]
+        },
+        {
+          "no": "3-問8",
+          "points": 3,
+          "form": "choice",
+          "answer": "①京都，②大阪，③江戸（都市名を書く）",
+          "keys": [
+            "三都",
+            "天下の台所"
+          ],
+          "material": "table",
+          "units": [
+            "his-10"
+          ]
+        },
+        {
+          "no": "3-問9",
+          "points": 3,
+          "form": "written",
+          "answer": "天皇の妹を将軍の夫人にむかえた",
+          "keys": [
+            "公武合体"
+          ],
+          "material": "none",
+          "units": [
+            "his-12"
+          ]
+        },
+        {
+          "no": "4-問1",
+          "points": 3,
+          "form": "term",
+          "answer": "地券",
+          "keys": [],
+          "material": "timeline",
+          "units": [
+            "his-13"
+          ]
+        },
+        {
+          "no": "4-問2",
+          "points": 3,
+          "form": "written",
+          "answer": "遼東半島を清に返還すること",
+          "keys": [
+            "三国干渉",
+            "遼東半島"
+          ],
+          "material": "timeline",
+          "units": [
+            "his-14"
+          ]
+        },
+        {
+          "no": "4-問3(1)",
+          "points": 2,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "吉野作造",
+            "民本主義"
+          ],
+          "material": "none",
+          "units": [
+            "his-16"
+          ]
+        },
+        {
+          "no": "4-問3(2)",
+          "points": 2,
+          "form": "term",
+          "answer": "全国水平社",
+          "keys": [],
+          "accept": [
+            "水平社"
+          ],
+          "material": "none",
+          "units": [
+            "his-16"
+          ]
+        },
+        {
+          "no": "4-問4",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [],
+          "material": "photo",
+          "units": [
+            "his-20"
+          ]
+        },
+        {
+          "no": "5-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "再議"
+          ],
+          "material": "diagram",
+          "units": [
+            "civ-09"
+          ]
+        },
+        {
+          "no": "5-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "円安"
+          ],
+          "material": "none",
+          "units": [
+            "civ-12",
+            "civ-14"
+          ]
+        },
+        {
+          "no": "5-問3",
+          "points": 3,
+          "form": "written",
+          "answer": "すべての国が温室効果ガスを削減すること",
+          "keys": [
+            "パリ協定",
+            "温室効果ガス"
+          ],
+          "material": "document",
+          "units": [
+            "civ-16"
+          ]
+        },
+        {
+          "no": "5-問4",
+          "points": 2,
+          "form": "read",
+          "answer": "X－ア，Y－イ，Z－ウ",
+          "keys": [
+            "分担金"
+          ],
+          "material": "graph",
+          "units": [
+            "civ-15"
+          ]
+        },
+        {
+          "no": "5-問5",
+          "points": 2,
+          "form": "term",
+          "answer": "立憲主義",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "civ-04"
+          ]
+        },
+        {
+          "no": "5-問6",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "人間の安全保障"
+          ],
+          "material": "none",
+          "units": [
+            "civ-16",
+            "civ-17"
+          ]
+        },
+        {
+          "no": "6-問1",
+          "points": 3,
+          "form": "written",
+          "answer": "所得が少ない人ほど所得に占める税の負担の割合が高くなること",
+          "keys": [
+            "逆進性"
+          ],
+          "material": "none",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "6-問2",
+          "points": 3,
+          "form": "term",
+          "answer": "アイヌ施策推進法",
+          "keys": [],
+          "accept": [
+            "アイヌ民族支援法"
+          ],
+          "material": "none",
+          "units": [
+            "civ-05"
+          ]
+        },
+        {
+          "no": "6-問3",
+          "points": 3,
+          "form": "order",
+          "answer": "X－ウ，Y－イ，Z－ア",
+          "keys": [
+            "デフレスパイラル",
+            "デフレーション"
+          ],
+          "material": "diagram",
+          "units": [
+            "civ-12"
+          ]
+        },
+        {
+          "no": "6-問4",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "単独世帯",
+            "核家族"
+          ],
+          "material": "graph",
+          "units": [
+            "civ-01"
+          ]
+        },
+        {
+          "no": "6-問5",
+          "points": 2,
+          "form": "term",
+          "answer": "検察審査会",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "civ-08"
+          ]
+        },
+        {
+          "no": "6-問6",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア，ウ",
+          "keys": [
+            "SDGs"
+          ],
+          "material": "document",
+          "units": [
+            "civ-17"
+          ]
+        }
+      ]
+    },
+    "wakayama-r8": {
+      "pref": "和歌山県",
+      "year": "令和8年度",
+      "name": "和歌山県立高等学校入学者選抜 学力検査（社会）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00221870_d/fil/R8_syakai_mon.pdf",
+      "answerUrl": "https://www.pref.wakayama.lg.jp/prefg/500200/d00221870_d/fil/R8_syakai_sai.pdf",
+      "pointsSource": "社会科採点表（配点と正解）",
+      "items": [
+        {
+          "no": "1-問1(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "インド洋",
+          "keys": [],
+          "material": "map",
+          "units": [
+            "geo-01"
+          ]
+        },
+        {
+          "no": "1-問1(2)",
+          "points": 3,
+          "form": "read",
+          "answer": "①ア，②ア",
+          "keys": [
+            "正距方位図法"
+          ],
+          "material": "map",
+          "units": [
+            "geo-01"
+          ]
+        },
+        {
+          "no": "1-問2",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [],
+          "material": "climate",
+          "units": [
+            "geo-03"
+          ]
+        },
+        {
+          "no": "1-問3",
+          "points": 3,
+          "form": "term",
+          "answer": "プランテーション",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "geo-04",
+            "geo-06"
+          ]
+        },
+        {
+          "no": "1-問4",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "OPEC",
+            "石油輸出国機構"
+          ],
+          "material": "none",
+          "units": [
+            "geo-04"
+          ]
+        },
+        {
+          "no": "1-問5",
+          "points": 3,
+          "form": "read",
+          "answer": "ウ",
+          "keys": [
+            "ヒスパニック"
+          ],
+          "material": "map",
+          "units": [
+            "geo-07"
+          ]
+        },
+        {
+          "no": "1-問6",
+          "points": 3,
+          "form": "written",
+          "answer": "白人以外の移民を制限する政策",
+          "keys": [
+            "白豪主義",
+            "移民"
+          ],
+          "material": "none",
+          "units": [
+            "geo-09"
+          ]
+        },
+        {
+          "no": "2-問1",
+          "points": 2,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "二毛作"
+          ],
+          "material": "none",
+          "units": [
+            "geo-12"
+          ]
+        },
+        {
+          "no": "2-問2",
+          "points": 3,
+          "form": "term",
+          "answer": "地熱発電",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "geo-12"
+          ]
+        },
+        {
+          "no": "2-問3",
+          "points": 3,
+          "form": "term",
+          "answer": "関東ローム",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "geo-16"
+          ]
+        },
+        {
+          "no": "2-問4",
+          "points": 3,
+          "form": "read",
+          "answer": "エ",
+          "keys": [
+            "昼夜間人口"
+          ],
+          "material": "table",
+          "units": [
+            "geo-16"
+          ]
+        },
+        {
+          "no": "2-問5",
+          "points": 3,
+          "form": "written",
+          "answer": "嬬恋村は銚子市と比較して標高が高く，夏でも涼しい気候を生かしてキャベツを生産できるから",
+          "keys": [
+            "抑制栽培",
+            "高原野菜"
+          ],
+          "material": "graph",
+          "units": [
+            "geo-15",
+            "geo-16"
+          ]
+        },
+        {
+          "no": "3-問1",
+          "points": 2,
+          "form": "term",
+          "answer": "大和政権",
+          "keys": [],
+          "accept": [
+            "ヤマト王権"
+          ],
+          "material": "none",
+          "units": [
+            "his-04"
+          ]
+        },
+        {
+          "no": "3-問2",
+          "points": 3,
+          "form": "order",
+          "answer": "ウ→ア→イ",
+          "keys": [
+            "行基",
+            "空海",
+            "道元"
+          ],
+          "material": "none",
+          "units": [
+            "his-05",
+            "his-06"
+          ]
+        },
+        {
+          "no": "3-問3",
+          "points": 2,
+          "form": "term",
+          "answer": "奥州藤原氏",
+          "keys": [],
+          "accept": [
+            "藤原氏"
+          ],
+          "material": "none",
+          "units": [
+            "his-06"
+          ]
+        },
+        {
+          "no": "3-問4",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "平清盛",
+            "院政"
+          ],
+          "material": "none",
+          "units": [
+            "his-06"
+          ]
+        },
+        {
+          "no": "3-問5",
+          "points": 3,
+          "form": "written",
+          "answer": "貿易によって日本に輸入された銅銭が使用される",
+          "keys": [
+            "宋銭",
+            "明銭"
+          ],
+          "material": "none",
+          "units": [
+            "his-07"
+          ]
+        },
+        {
+          "no": "3-問6",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "バスコ・ダ・ガマ"
+          ],
+          "material": "none",
+          "units": [
+            "his-08"
+          ]
+        },
+        {
+          "no": "3-問7",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "対馬藩",
+            "松前藩"
+          ],
+          "material": "table",
+          "units": [
+            "his-09"
+          ]
+        },
+        {
+          "no": "3-問8",
+          "points": 3,
+          "form": "written",
+          "answer": "アヘン戦争で，中国（清）がイギリスに敗れた",
+          "keys": [
+            "アヘン戦争",
+            "異国船打払令"
+          ],
+          "material": "timeline",
+          "units": [
+            "his-10",
+            "his-12"
+          ]
+        },
+        {
+          "no": "3-問9",
+          "points": 2,
+          "form": "term",
+          "answer": "葛飾北斎",
+          "keys": [],
+          "material": "photo",
+          "units": [
+            "his-10"
+          ]
+        },
+        {
+          "no": "4-問1",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ",
+          "keys": [
+            "日清戦争"
+          ],
+          "material": "photo",
+          "units": [
+            "his-14"
+          ]
+        },
+        {
+          "no": "4-問2",
+          "points": 2,
+          "form": "choice",
+          "answer": "エ",
+          "keys": [
+            "ポーツマス条約"
+          ],
+          "material": "none",
+          "units": [
+            "his-14"
+          ]
+        },
+        {
+          "no": "4-問3",
+          "points": 2,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "原敬",
+            "五・一五事件"
+          ],
+          "material": "timeline",
+          "units": [
+            "his-16",
+            "his-17"
+          ]
+        },
+        {
+          "no": "4-問4",
+          "points": 3,
+          "form": "written",
+          "answer": "自国で十分な量を確保できない資源を，占領地から獲得するため",
+          "keys": [
+            "資源",
+            "石油"
+          ],
+          "material": "table",
+          "units": [
+            "his-18"
+          ]
+        },
+        {
+          "no": "4-問5",
+          "points": 3,
+          "form": "order",
+          "answer": "ウ→イ→ア",
+          "keys": [
+            "サンフランシスコ平和条約",
+            "東京オリンピック",
+            "沖縄返還"
+          ],
+          "material": "timeline",
+          "units": [
+            "his-19",
+            "his-20"
+          ]
+        },
+        {
+          "no": "5-問1",
+          "points": 3,
+          "form": "choice",
+          "answer": "ウ",
+          "keys": [
+            "特別会"
+          ],
+          "material": "none",
+          "units": [
+            "civ-08"
+          ]
+        },
+        {
+          "no": "5-問2",
+          "points": 2,
+          "form": "term",
+          "answer": "非核三原則",
+          "keys": [],
+          "material": "none",
+          "units": [
+            "civ-04"
+          ]
+        },
+        {
+          "no": "5-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア",
+          "keys": [
+            "法の下の平等",
+            "違憲"
+          ],
+          "material": "none",
+          "units": [
+            "civ-05",
+            "civ-08"
+          ]
+        },
+        {
+          "no": "5-問4",
+          "points": 3,
+          "form": "choice",
+          "answer": "①イ，②ア",
+          "keys": [
+            "国務大臣",
+            "過半数"
+          ],
+          "material": "none",
+          "units": [
+            "civ-08"
+          ]
+        },
+        {
+          "no": "5-問5",
+          "points": 2,
+          "form": "term",
+          "answer": "為替レート",
+          "keys": [],
+          "accept": [
+            "為替相場",
+            "外国為替相場"
+          ],
+          "material": "none",
+          "units": [
+            "civ-12",
+            "civ-14"
+          ]
+        },
+        {
+          "no": "5-問6",
+          "points": 3,
+          "form": "written",
+          "answer": "生産者から直接仕入れ，卸売業者に払う（流通にかかる）費用を削減する",
+          "keys": [
+            "流通",
+            "卸売業者"
+          ],
+          "material": "diagram",
+          "units": [
+            "civ-10"
+          ]
+        },
+        {
+          "no": "6-問1",
+          "points": 3,
+          "form": "written",
+          "answer": "常任理事国であるアメリカが反対したので，否決された",
+          "keys": [
+            "拒否権",
+            "常任理事国"
+          ],
+          "material": "table",
+          "units": [
+            "civ-15"
+          ]
+        },
+        {
+          "no": "6-問2",
+          "points": 3,
+          "form": "read",
+          "answer": "イ",
+          "keys": [
+            "社会保障"
+          ],
+          "material": "graph",
+          "units": [
+            "civ-13"
+          ]
+        },
+        {
+          "no": "6-問3",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア，ウ",
+          "keys": [
+            "ハザードマップ",
+            "気候変動"
+          ],
+          "material": "diagram",
+          "units": [
+            "civ-16"
+          ]
+        },
+        {
+          "no": "6-問4",
+          "points": 2,
+          "form": "term",
+          "answer": "団体行動権",
+          "keys": [],
+          "accept": [
+            "争議権"
+          ],
+          "material": "none",
+          "units": [
+            "civ-11"
+          ]
+        },
+        {
+          "no": "6-問5",
+          "points": 3,
+          "form": "term",
+          "answer": "水俣病",
+          "keys": [],
+          "material": "table",
+          "units": [
+            "civ-14"
+          ]
+        },
+        {
+          "no": "6-問6",
+          "points": 3,
+          "form": "read",
+          "answer": "イ",
+          "keys": [],
+          "material": "graph",
+          "units": [
+            "civ-13",
+            "civ-01"
+          ]
+        }
+      ]
+    }
+  }
+}

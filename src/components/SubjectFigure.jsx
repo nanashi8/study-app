@@ -4,6 +4,7 @@ import { AzimuthalMapFigure, JapanMapFigure, WorldMapFigure, WorldOverviewFigure
 import { DiagramFigure } from './SubjectDiagrams.jsx'
 import { PeriodsFigure, RatioFigure, RelationFigure } from './SubjectFigureKinds.jsx'
 import { ZoomableFigure } from './SubjectFigureZoom.jsx'
+import { DocumentFigure, TopoMapFigure } from './SubjectSourceFigures.jsx'
 import { CLIMATE_STATIONS } from '../data/subjects/climate.js'
 
 export { JAPAN_REGION_META, WORLD_STATE_META } from './SubjectMapFigures.jsx'
@@ -25,6 +26,7 @@ export { JAPAN_REGION_META, WORLD_STATE_META } from './SubjectMapFigures.jsx'
 //   tree     … しくみの図（組織・分類の枝分かれ）。{ root: { text, children?: [{ text, children? }, …] } }
 //   relation … しくみの図（箱と矢印）。ratio … 帯グラフ。periods … 時代の帯（SubjectFigureKinds.jsx）
 //   set      … 図を並べて比べる。{ items: [図, …], layout?: 'stack' | 'scroll' }
+//   document … 史料（文をわかりやすく直したもの）。topomap … 地形図（線と地図記号でかいたもの）（SubjectSourceFigures.jsx）
 // どの図も caption（図の題）と note（図の下の注）を持てる。要点の図は guide（図の読み方：何を表すか・どこを見るか・
 // 特徴・判断の仕方を順に書いた文の並び）を持ち、単元のページで図の下に出す（演習の図の読み取り方は、答えたあとの解説に出す）。
 // 色はテーマの色ではなく、読みやすい固定の色を使う。
@@ -364,11 +366,13 @@ const FIGURES = Object.freeze({
   ratio: RatioFigure,
   periods: PeriodsFigure,
   set: SetFigure,
+  document: DocumentFigure,
+  topomap: TopoMapFigure,
 })
 
 export const SUBJECT_FIGURE_TYPES = Object.freeze(Object.keys(FIGURES))
 /** svg で描く図の種類。押すと（「大きく見る」でも）画面いっぱいに大きくして見られる（SubjectFigureZoom.jsx）。 */
-export const ZOOMABLE_FIGURE_TYPES = Object.freeze(['bars', 'lines', 'climate', 'japanMap', 'worldMap', 'azimuthalMap', 'worldOverview', 'diagram', 'relation', 'ratio', 'periods'])
+export const ZOOMABLE_FIGURE_TYPES = Object.freeze(['bars', 'lines', 'climate', 'japanMap', 'worldMap', 'azimuthalMap', 'worldOverview', 'diagram', 'relation', 'ratio', 'periods', 'topomap'])
 
 export function SubjectFigure({ figure, showGuide = false }) {
   const Figure = FIGURES[figure?.type]

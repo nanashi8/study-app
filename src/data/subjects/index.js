@@ -19,6 +19,9 @@ import { SCIENCE3_EXAM_QUESTIONS } from './science3Exam.js'
 import { GEOGRAPHY_WRITTEN_QUESTIONS } from './geographyWritten.js'
 import { HISTORY_WRITTEN_QUESTIONS } from './historyWritten.js'
 import { CIVICS_WRITTEN_QUESTIONS } from './civicsWritten.js'
+import { GEOGRAPHY_MATERIAL_QUESTIONS } from './geographyMaterial.js'
+import { HISTORY_MATERIAL_QUESTIONS } from './historyMaterial.js'
+import { CIVICS_MATERIAL_QUESTIONS } from './civicsMaterial.js'
 import { GEOGRAPHY_EXTRA_TERMS } from './geographyTerms.js'
 import { HISTORY_EXTRA_TERMS } from './historyTerms.js'
 import { CIVICS_EXTRA_TERMS } from './civicsTerms.js'
@@ -75,6 +78,16 @@ export const extraSourceTerms = (unitId) => EXTRA_TERM_SOURCES[unitId] ?? []
 
 /** 単元の「文で書く」問題の並び。 */
 export const writtenSourceQuestions = (unitId) => WRITTEN_SOURCES[unitId] ?? []
+
+// 中学の社会の、資料を読んで答える入試の段の問題（単元ID → 問題）。文で書く問題のあとに続く。
+const MATERIAL_SOURCES = Object.freeze({
+  ...GEOGRAPHY_MATERIAL_QUESTIONS,
+  ...HISTORY_MATERIAL_QUESTIONS,
+  ...CIVICS_MATERIAL_QUESTIONS,
+})
+
+/** 単元の、資料を読んで答える問題の並び（資料を読む問題17問と資料を読んで書く問題10問）。 */
+export const materialSourceQuestions = (unitId) => MATERIAL_SOURCES[unitId] ?? []
 
 const pad2 = (number) => String(number).padStart(2, '0')
 
@@ -154,7 +167,7 @@ function finalizeUnit(subject, bookId, source, order) {
     points: Object.freeze((source.points ?? []).map((point) => Object.freeze({ ...point }))),
   }
   unit.terms = Object.freeze([...(source.terms ?? []), ...extraSourceTerms(source.id)].map((entry, index) => finalizeTerm(unit, entry, index)))
-  unit.questions = Object.freeze([...(source.questions ?? []), ...examSourceQuestions(source.id), ...writtenSourceQuestions(source.id)].map((question, index) => finalizeQuestion(unit, question, index)))
+  unit.questions = Object.freeze([...(source.questions ?? []), ...examSourceQuestions(source.id), ...writtenSourceQuestions(source.id), ...materialSourceQuestions(source.id)].map((question, index) => finalizeQuestion(unit, question, index)))
   return Object.freeze(unit)
 }
 

@@ -19,6 +19,8 @@ export const SUBJECT_FIGURE_KINDS = Object.freeze([
   'ratio',
   'periods',
   'set',
+  'document',
+  'topomap',
 ])
 
 export const SUBJECT_DIAGRAM_NAMES = Object.freeze([

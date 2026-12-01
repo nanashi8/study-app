@@ -18,3 +18,8 @@ test('評価用の入試5回・168小問を、配点100点ずつで台帳に持�
 test('5回のどれも、作業後の見込み点が80点以上', () => {
   for (const [id, score] of Object.entries(heldoutScores(ledger))) assert.ok(score.total >= 80, `${id}: ${score.total}点`)
 })
+
+test('5回のどれも、残りの穴を埋めたあとの見込み点が100点（依頼台帳 requests/2026-12-01-junior-social-100.json の first-set-gaps）', () => {
+  const below = Object.entries(heldoutScores(ledger)).filter(([, score]) => score.total < 100).map(([id, score]) => `${id}: ${score.total}点`)
+  assert.deepEqual(below, [])
+})

@@ -13,10 +13,11 @@ import { glossaryLedgerProblems } from '../scripts/checks/junior-social-science-
 const NOTE_MIN = 50
 const ENTRY_MIN = 80
 
-test('全3,406語句（社会2,904・理科502）に、用語集の程度の解説がある', () => {
+test('全3,408語句（社会2,906・理科502）に、用語集の程度の解説がある', () => {
   const junior = ALL_SUBJECT_TERMS.filter((term) => !/^(gso|hso|gtk|jtk)-/.test(term.unitId))
-  assert.equal(junior.length, 3406)
-  assert.equal(junior.filter((term) => term.subject === 'social').length, 2904)
+  // 2026-12-01 に中学の社会の語句「紫式部」「平清盛」を足した（requests/2026-12-01-junior-social-100.json）。
+  assert.equal(junior.length, 3408)
+  assert.equal(junior.filter((term) => term.subject === 'social').length, 2906)
   const problems = []
   for (const term of ALL_SUBJECT_TERMS) {
     const note = term.note?.trim() ?? ''

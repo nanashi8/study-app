@@ -3,12 +3,15 @@
 // 理由などの条件をつける）、模範解答・採点の観点（1〜2つ）・解説を持つ。「〜」という語を使って と条件をつけた問題は、模範解答がその語を使っている。
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { ALL_SUBJECT_UNITS } from '../src/data/subjects/index.js'
+import { ALL_SUBJECT_UNITS, materialSourceQuestions } from '../src/data/subjects/index.js'
 import { WRITTEN_QUESTIONS_PER_UNIT } from '../src/data/subjects/meta.js'
 
 const BOOKS = { geography: 19, history: 21, civics: 18 }
 const units = ALL_SUBJECT_UNITS.filter((unit) => unit.book in BOOKS)
-const written = units.flatMap((unit) => unit.questions.filter((question) => question.kind === 'written'))
+// 資料を読んで書く問題（各単元10問、tests/junior-social-material-written.test.mjs）は別に数える。
+const materialTexts = new Set(units.flatMap((unit) => materialSourceQuestions(unit.id).map((question) => question.text)))
+const ownWritten = (unit) => unit.questions.filter((question) => question.kind === 'written' && !materialTexts.has(question.text))
+const written = units.flatMap(ownWritten)
 
 test('全58単元に10問ずつ、計580問（地理190・歴史210・公民180）', () => {
   assert.equal(units.length, 58)
@@ -16,7 +19,7 @@ test('全58単元に10問ずつ、計580問（地理190・歴史210・公民180�
     const list = units.filter((unit) => unit.book === book)
     assert.equal(list.length, count, book)
     assert.equal(WRITTEN_QUESTIONS_PER_UNIT[book], 10)
-    for (const unit of list) assert.equal(unit.questions.filter((question) => question.kind === 'written').length, 10, unit.id)
+    for (const unit of list) assert.equal(ownWritten(unit).length, 10, unit.id)
   }
   assert.equal(written.length, 580)
   assert.equal(new Set(written.map((question) => question.text)).size, 580, '同じ問いがない')

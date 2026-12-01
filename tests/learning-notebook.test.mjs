@@ -46,7 +46,7 @@ import {
   updateLearningContentPlan,
 } from '../src/lib/learningContentPlan.js'
 
-test('マイ学習ノートは英語・古典・漢文・社会・理科の18教材・全28,259項目と自作カードを安定IDで解決する', () => {
+test('マイ学習ノートは英語・古典・漢文・社会・理科の18教材・全29,827項目と自作カードを安定IDで解決する', () => {
   assert.deepEqual(NOTEBOOK_DOMAIN_IDS, [
     'vocab',
     'phrases',
@@ -84,9 +84,9 @@ test('マイ学習ノートは英語・古典・漢文・社会・理科の18教
     kanbunCulture: 95,
     kanbunKundoku: 40,
     // 社会は 2026-11-04 に地理総合・歴史総合を充実させ、地理探究・日本史探究を加えた（語句 1,216→2,633・演習 1,044→2,190）。
-    socialTerms: 2633 + 2255,
+    socialTerms: 2633 + 2255 + 2,
     // 2026-11-28、中学の入試の段に実際の公立高校入試をもとにした問題（社会986・理科1012）を足した。
-    socialPractice: 2190 + 986 + 580,
+    socialPractice: 2190 + 986 + 580 + 986 + 580,
     scienceTerms: 502,
     sciencePractice: 396 + 1012,
     // 自作カードは利用者が作るので、固定の件数には入れない（引き当ては登録したカードから）。
@@ -94,7 +94,8 @@ test('マイ学習ノートは英語・古典・漢文・社会・理科の18教
   })
   // 2026-11-28、中学の入試の段の問題1998問を足して 23426 から 25424 になった（requests/2026-11-28-junior-exam-questions.json）。
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足して 25424 から 28259 になった（requests/2026-12-01-junior-social-80.json）。
-  assert.equal(NOTEBOOK_TOTAL_ITEMS, 23426 + 1998 + 580 + 2255)
+  // 2026-12-01、中学の社会の全58単元に資料を読む問題986問・資料を読んで書く問題580問と語句2語を足して 28259 から 29827 になった（requests/2026-12-01-junior-social-100.json）。
+  assert.equal(NOTEBOOK_TOTAL_ITEMS, 23426 + 1998 + 580 + 2255 + 986 + 580 + 2)
 
   for (const [domain, count] of Object.entries(NOTEBOOK_CATALOG_COUNTS)) {
     if (domain === 'customCards') continue

@@ -15,8 +15,9 @@ const JUNIOR = ['geography', 'history', 'civics']
 
 test('書いて答えられるのは社会の全語句（中学3冊・高校4冊）', () => {
   assert.deepEqual(TERM_WRITE_SUBJECTS, ['social'])
-  assert.equal(terms.length, 4888)
-  assert.equal(terms.filter((term) => JUNIOR.includes(term.book)).length, 2904)
+  // 2026-12-01 に中学の語句「紫式部」「平清盛」を足した（requests/2026-12-01-junior-social-100.json）。
+  assert.equal(terms.length, 4890)
+  assert.equal(terms.filter((term) => JUNIOR.includes(term.book)).length, 2906)
 })
 
 test('意味の文に語句そのもの（と別の書き方）が入っていない', () => {
