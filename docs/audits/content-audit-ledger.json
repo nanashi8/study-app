@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-01T01:56:35.498Z",
+  "auditedAt": "2026-12-01T02:05:02.103Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -120,7 +120,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "021763c6dc4584afb956af9060e41a5df62503f48a9e03389e98afc3ecbf635d",
+    "sha256": "3286555b6591edb86a5fcd835186b03815ad3e06ae6450e3b0e0896654dc8a20",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -300,6 +300,7 @@
       "tests/japanese-reply.test.mjs",
       "tests/junior-exam-questions.test.mjs",
       "tests/junior-exam-screens.test.mjs",
+      "tests/junior-social-heldout.test.mjs",
       "tests/junior-social-science-answers.test.mjs",
       "tests/junior-social-science-figure-enrich.test.mjs",
       "tests/junior-social-science-figure-layout.test.mjs",

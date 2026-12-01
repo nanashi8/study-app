@@ -10,13 +10,13 @@
   "sessions": [
     "14ed8f4c-79f9-4905-9ea6-373fe93e733a"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "heldout-baseline",
       "text": "問題作りに使っていない入試5回（埼玉の令和7年度・同年の追検査・令和8年度、和歌山の令和7年度、青森の令和7年度の社会）を読み、全小問について、解くのに要る知識（アプリで引く語）・形（選ぶ・並べる・語句を書く・文で書く・資料を読む）・配点を台帳 docs/audits/junior-social-heldout-score.json に書き、決めた採点の仕方で作業前の見込み点を出す。この5回からは問題も語句も作らない。結果：5回・計168小問を台帳に書き、作業前の見込み点は 埼玉R7 61.5点・埼玉R7追 51点・埼玉R8 65点・和歌山R7 64.8点・青森R7 56.3点（失点の多くは文で書く問題（各回18〜30点のうち3.8〜6.3点）と語句を書く問題）。青森は正答・小問の配点が公開されていないので、答えは解いたもの、配点は解答用紙の欄の点から割り振った",
       "population": "評価用の入試5回の全小問",
-      "check": "node scripts/checks/junior-social-heldout.mjs --baseline",
+      "check": "node --test tests/junior-social-heldout.test.mjs",
       "status": "done"
     },
     {
@@ -51,15 +51,15 @@
       "id": "heldout-80",
       "text": "評価用の入試5回のどれも、作業後の見込み点が80点以上。見込み点は台帳の小問ごとに、要る語がアプリ（中学の社会3冊の語句・要点・問題）にあるか、語句を書く小問はその語句が語句として書いて答えられるか、文で書く小問はその話題の文で書く問題があるかを道具が機械で引いて数える（人が手で丸をつけない）。結果：埼玉R7 96.3点・埼玉R7追 91.3点・埼玉R8 86.5点・和歌山R7 94点・青森R7 100点。これは要る語や話題がアプリにあるかを数えた見込みで、生徒が実際に取れる点ではない（選ぶ問題は語があれば満点に数える）。評価用の小問の答えの語は、語句や問題を作る間に見えていた",
       "population": "評価用の入試5回の全小問",
-      "check": "node scripts/checks/junior-social-heldout.mjs --min 80",
+      "check": "node --test tests/junior-social-heldout.test.mjs",
       "status": "done"
     },
     {
       "id": "deployed",
-      "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
+      "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する。結果：手元とクリーンな clone で全教材監査が通り（clone で未コミットの変更なし）、cc5ac1c8・76c9db62 を main へ push、Deploy to GitHub Pages が成功。公開版の画面の部品に「模範解答と見比べる」「書いて答える」、データに足した語句（曲亭馬琴など）があることを確かめた",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/junior-social-written.test.mjs tests/subject-term-write.test.mjs",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }
