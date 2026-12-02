@@ -48,7 +48,8 @@
       "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/subject-choice-match.test.mjs tests/junior-science-heldout.test.mjs tests/junior-science-expand.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "result": "手元で npm run audit:all-content が通り（2回目までに、足した問題と語句で動く固定値・台帳を直した：重複の調べ・入試の根拠の数え方・答え・図表・用語集・読み直し・図の375px・語句の種類・日本語の台帳・学習ノートと一覧の項目数など。描画テストで見つかった天気図の数字の小ささ（7.6px）と反射の図の文字の重なりも直した）、a8409f25 をコミット。クリーンな clone で監査台帳を確かめてから全教材監査を流し、1回目は監査台帳のテストの固定値が古くて落ちた（手元ではテストのあとに台帳を書き直すため通っていた）。直して 7a7eaa23。clone の2回目は通り、監査のあとに未コミットの変更は出なかった。main へ push し、Deploy to GitHub Pages の run 46932725640 が success。公開版の Sheet-u4Js1zaF.js に足した理科の問題、SubjectFigure-cNFVEbm2.js に天気図の部品が入っていることを確かめた。検証用の clone は消した"
     }
   ]
 }
