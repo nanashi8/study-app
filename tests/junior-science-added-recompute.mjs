@@ -1,4 +1,4 @@
-// 中学の理科に入試の形で広げた問題のうち、数を入れる19問の検算（tests/junior-social-science-answers.test.mjs が使う）。
+// 中学の理科に入試の形で広げた問題のうち、数を入れる19問と、前の評価用の入試9回の穴を埋めた9問（scienceGapFill.js）の検算（tests/junior-social-science-answers.test.mjs が使う）。
 // 依頼台帳 requests/2026-12-02-choice-match-science-100.json の science-expand。
 // given は問題文か図にそのまま書かれている数、value は問題文と図の数だけから答えを計算し直す式。
 const round = (value, digits = 0) => Math.round(value * 10 ** digits) / 10 ** digits
@@ -23,4 +23,14 @@ export const SCIENCE_ADDED_RECOMPUTE = {
   'sc3-09-q38': { given: ['2kg', '1.5m', '100g', '1N'], value: () => (2000 / 100) * 1.5 },
   'sc3-09-q39': { given: ['5秒間'], value: () => ((2000 / 100) * 1.5) / 5 },
   'sc3-10-q38': { given: ['35°', '23.4°'], value: () => round(90 - 35 + 23.4, 1) },
+  // 前の評価用の入試9回の穴を埋めた問題（src/data/subjects/scienceGapFill.js）。
+  'sc1-10-q42': { given: ['600g', '6分の1', '100g', '1N'], value: () => (600 / 100) / 6 },
+  'sc1-12-q43': { given: ['8cm', '800km'], value: () => (800 * 1000 * 100) / 8 / 10000 },
+  'sc1-13-q45': { given: ['15m', '5m'], value: (question) => (question.figure.marks.length === 2 ? (70 - 15) - (50 - 5) : NaN) },
+  'sc2-04-q42': { given: ['5.8g', '5.6g', '29：2'], value: () => round(5.8 - round(5.8 - 5.6, 1) * 29 / 2, 1) },
+  'sc2-10-q44': { given: [], value: (question) => question.figure.rows.reduce((sum, [, amount]) => sum + Number(amount.replace('mm', '')), 0) },
+  'sc3-05-q44': { given: ['1200個'], value: () => 1200 * 3 / 4 },
+  'sc3-09-q46': { given: ['9cm'], value: (question) => { const [x, y] = question.figure.series[0].points[2]; return 9 * x / y } },
+  'sc3-10-q44': { given: ['36°', '23.4°'], value: () => round(90 - 36 - 23.4, 1) },
+  'sc3-11-q45': { given: ['2倍'], value: () => 2 ** 2 },
 }

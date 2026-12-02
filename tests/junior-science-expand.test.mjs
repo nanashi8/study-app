@@ -21,6 +21,6 @@ test('中学の理科の全44単元に、文で書く問題・図を読む問題
   assert.deepEqual(scienceUnitProblems(counts), [])
   assert.ok(TERM_WRITE_SUBJECTS.includes('science'))
   const junior = ALL_SUBJECT_UNITS.filter((unit) => /^sc[123]-/.test(unit.id))
-  assert.equal(junior.reduce((sum, unit) => sum + unit.terms.length, 0), 578)
+  assert.equal(junior.reduce((sum, unit) => sum + unit.terms.length, 0), 595)
   assert.equal(junior.flatMap((unit) => unit.questions).filter((question) => question.kind === 'written').length, counts.reduce((sum, row) => sum + row.written, 0))
 })

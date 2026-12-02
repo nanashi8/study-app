@@ -158,8 +158,8 @@ test('数を入れる問題はすべて、問題文の数から計算し直し�
   }
   assert.deepEqual(failures, [])
   const junior = (question) => !/^(gso|hso|gtk|jtk)-/.test(question.id)
-  // 中学の数を入れる問題は、もとの演習の92問と、入試をもとに足した223問と、資料を読む問題の68問と、理科に入試の形で広げた19問。
-  assert.equal(numberQuestions.filter(junior).length, 92 + 223 + 68 + 19)
+  // 中学の数を入れる問題は、もとの演習の92問と、入試をもとに足した223問と、資料を読む問題の68問と、理科に入試の形で広げた19問と、前の評価用の入試9回の穴を埋めた9問。
+  assert.equal(numberQuestions.filter(junior).length, 92 + 223 + 68 + 19 + 9)
 })
 
 test('知識の問題（選ぶ・並べる）はすべて、1問ずつ読み直した記録があり、今の問題と一致する', () => {
@@ -168,8 +168,8 @@ test('知識の問題（選ぶ・並べる）はすべて、1問ずつ読み直�
   assert.equal(Object.keys(ledger.questions).length, reviewedQuestions().length)
   // 中学の選ぶ・並べる問題は、もとの演習の826問と、入試をもとに足した1775問（足した1998問のうち数を入れる223問を除く）と、
   // 資料を読む問題の918問（足した986問のうち数を入れる68問を除く）と、資料ごとに設問を2つ以上にするため足した選ぶ設問567問
-  // （requests/2026-12-01-material-sets.json）と、理科に入試の形で広げた選ぶ・並べる122問（requests/2026-12-02-choice-match-science-100.json）。
-  assert.equal(reviewedQuestions().filter((question) => !/^(gso|hso|gtk|jtk)-/.test(question.id)).length, 826 + 1775 + 918 + 567 + 122)
+  // （requests/2026-12-01-material-sets.json）と、理科に入試の形で広げた選ぶ・並べる122問と、前の評価用の入試9回の穴を埋めた選ぶ・並べる2問（requests/2026-12-02-choice-match-science-100.json）。
+  assert.equal(reviewedQuestions().filter((question) => !/^(gso|hso|gtk|jtk)-/.test(question.id)).length, 826 + 1775 + 918 + 567 + 122 + 2)
   // 高校の4冊（地理総合・歴史総合 58単元×12問、地理探究・日本史探究 81単元×12問。数を入れる5問は上のテストで計算し直す）。
   assert.equal(reviewedQuestions().filter((question) => /^(gso|hso|gtk|jtk)-/.test(question.id)).length, (58 + 81) * 12 - 5)
 })

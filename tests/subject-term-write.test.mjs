@@ -14,12 +14,12 @@ const terms = units.flatMap((unit) => unit.terms.map((term) => ({ ...term, book:
 const JUNIOR = ['geography', 'history', 'civics']
 
 test('書いて答えられるのは社会の全語句（中学3冊・高校4冊）と中学の理科の全語句', () => {
-  // 2026-12-03 に中学の理科の全語句（578語）も書いて答えられるようにした（requests/2026-12-02-choice-match-science-100.json）。
+  // 2026-12-03 に中学の理科の全語句（578語。同じ日に17語足して595語）も書いて答えられるようにした（requests/2026-12-02-choice-match-science-100.json）。
   assert.deepEqual(TERM_WRITE_SUBJECTS, ['social', 'science'])
   // 2026-12-01 に中学の語句「紫式部」「平清盛」を足した（requests/2026-12-01-junior-social-100.json）。
   assert.equal(terms.filter((term) => term.subject === 'social').length, 4890)
   assert.equal(terms.filter((term) => JUNIOR.includes(term.book)).length, 2906)
-  assert.equal(terms.filter((term) => term.subject === 'science').length, 578)
+  assert.equal(terms.filter((term) => term.subject === 'science').length, 595)
 })
 
 test('意味の文に語句そのもの（と別の書き方）が入っていない', () => {

@@ -1,0 +1,2078 @@
+{
+  "readMe": "新しい評価用の公立高校入試の理科（秋田 令和7・8年度、静岡 令和7・8年度）の全小問。前の評価用9回（docs/audits/junior-science-heldout-score.json）は、利用者の答え（2026-12-03「新しい評価回で測る」）で穴を埋める側へ回し、その代わりに測る回。問題作りに使った22回とも前の9回とも違う県・年度。形・配点・答え・要る語（keys）・資料の型（material）・アプリの単元（units）・計算の鍵（calc）を書き、scripts/checks/junior-science-heldout.mjs --second が見込み点を数える。この4回からは問題も語句も作らない。items は穴を埋める前に押した指紋（baseline.fingerprint）で固める。静岡は理科50点満点なので配点を2倍にした。秋田の令和6年度は公式サイトに採点基準が見つからなかった。依頼 requests/2026-12-02-choice-match-science-100.json",
+  "exams": {
+    "akita-r7": {
+      "pref": "秋田県",
+      "year": "令和7年度",
+      "name": "秋田県公立高等学校入学者選抜 一般選抜 学力検査（理科）",
+      "url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000087355_00/（R7）学力検査問題　理科.pdf",
+      "answerUrl": "https://www.pref.akita.lg.jp/uploads/public/archive_0000087355_00/（R7）採点基準　理科.pdf",
+      "pointsSource": "採点基準の小問ごとの配点",
+      "items": [
+        {
+          "no": "1-(1)",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ（サクラ）",
+          "keys": [
+            "被子植物",
+            "裸子植物"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-02"
+          ]
+        },
+        {
+          "no": "1-(2)",
+          "points": 3,
+          "form": "term",
+          "answer": "子房",
+          "keys": [
+            "子房"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-02"
+          ]
+        },
+        {
+          "no": "1-(3)①",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ（寒天が乾燥するのを防ぐ）",
+          "keys": [
+            "花粉管"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-04"
+          ]
+        },
+        {
+          "no": "1-(3)②",
+          "points": 3,
+          "form": "term",
+          "answer": "花粉管",
+          "keys": [
+            "花粉管"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-04"
+          ]
+        },
+        {
+          "no": "1-(3)③X",
+          "points": 3,
+          "form": "written",
+          "answer": "胚珠まで運ぶ",
+          "keys": [
+            "花粉管",
+            "精細胞",
+            "胚珠"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-04"
+          ]
+        },
+        {
+          "no": "1-(3)③Y",
+          "points": 3,
+          "form": "term",
+          "answer": "胚",
+          "keys": [
+            "胚"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-04"
+          ]
+        },
+        {
+          "no": "2-(1)",
+          "points": 3,
+          "form": "written",
+          "answer": "もとの物質とちがう物質ができる変化",
+          "keys": [
+            "化学変化"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-01"
+          ]
+        },
+        {
+          "no": "2-(2)",
+          "points": 3,
+          "form": "term",
+          "answer": "O2",
+          "keys": [
+            "酸素",
+            "化学式"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc2-05"
+          ]
+        },
+        {
+          "no": "2-(3)",
+          "points": 3,
+          "form": "calc",
+          "answer": "47.5g",
+          "keys": [
+            "質量パーセント濃度"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-06"
+          ],
+          "calc": "質量パーセント濃度"
+        },
+        {
+          "no": "2-(4)X",
+          "points": 2,
+          "form": "term",
+          "answer": "アルカリ",
+          "keys": [
+            "アルカリ性"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-05"
+          ]
+        },
+        {
+          "no": "2-(4)Y",
+          "points": 2,
+          "form": "term",
+          "answer": "アンモニア",
+          "keys": [
+            "アンモニア"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-05"
+          ]
+        },
+        {
+          "no": "2-(5)",
+          "points": 3,
+          "form": "term",
+          "answer": "吸熱反応",
+          "keys": [
+            "吸熱反応"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc2-05"
+          ]
+        },
+        {
+          "no": "2-(6)",
+          "points": 2,
+          "form": "choice",
+          "answer": "ア（ガスコンロ）",
+          "keys": [
+            "発熱反応"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-05"
+          ]
+        },
+        {
+          "no": "3-(1)",
+          "points": 3,
+          "form": "term",
+          "answer": "火成岩",
+          "keys": [
+            "火成岩"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-11"
+          ]
+        },
+        {
+          "no": "3-(2)",
+          "points": 3,
+          "form": "choice",
+          "answer": "イ（黒雲母）",
+          "keys": [
+            "黒雲母"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-11"
+          ]
+        },
+        {
+          "no": "3-(3)①",
+          "points": 3,
+          "form": "written",
+          "answer": "ゆっくり冷えるとき",
+          "keys": [
+            "結晶",
+            "ゆっくり"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-11"
+          ]
+        },
+        {
+          "no": "3-(3)②",
+          "points": 3,
+          "form": "read",
+          "answer": "V T・W 大きい",
+          "keys": [
+            "深成岩",
+            "ねばりけ"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-11"
+          ]
+        },
+        {
+          "no": "3-(4)X",
+          "points": 2,
+          "form": "choice",
+          "answer": "エ（花こう岩）",
+          "keys": [
+            "花こう岩"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-11"
+          ]
+        },
+        {
+          "no": "3-(4)Y",
+          "points": 4,
+          "form": "written",
+          "answer": "全体の約80％ふくまれた，等粒状組織の岩石である",
+          "keys": [
+            "等粒状組織",
+            "無色鉱物"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-11"
+          ]
+        },
+        {
+          "no": "4-(1)",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア，ウ",
+          "keys": [
+            "導体",
+            "不導体"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-13"
+          ]
+        },
+        {
+          "no": "4-(2)",
+          "points": 4,
+          "form": "written",
+          "answer": "磁力の強い磁石を用いると，大きい電流が流れるため",
+          "keys": [
+            "誘導電流",
+            "磁力"
+          ],
+          "material": "table",
+          "units": [
+            "sc2-15"
+          ]
+        },
+        {
+          "no": "4-(3)",
+          "points": 4,
+          "form": "written",
+          "answer": "一定の向きにしか電流を流さない",
+          "keys": [
+            "発光ダイオード"
+          ],
+          "material": "table",
+          "units": [
+            "sc2-15"
+          ]
+        },
+        {
+          "no": "4-(4)①",
+          "points": 3,
+          "form": "term",
+          "answer": "誘導電流",
+          "keys": [
+            "誘導電流"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-15"
+          ]
+        },
+        {
+          "no": "4-(4)②",
+          "points": 4,
+          "form": "calc",
+          "answer": "18円",
+          "keys": [
+            "電力量"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-14"
+          ],
+          "calc": "電力量"
+        },
+        {
+          "no": "5-(1)①",
+          "points": 2,
+          "form": "term",
+          "answer": "恒星",
+          "keys": [
+            "恒星"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-12"
+          ]
+        },
+        {
+          "no": "5-(1)②",
+          "points": 2,
+          "form": "term",
+          "answer": "日食",
+          "keys": [
+            "日食"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-11"
+          ]
+        },
+        {
+          "no": "5-(1)③",
+          "points": 3,
+          "form": "calc",
+          "answer": "8分20秒",
+          "keys": [
+            "光の速さ"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-08"
+          ],
+          "calc": "光の速さ"
+        },
+        {
+          "no": "5-(2)①",
+          "points": 2,
+          "form": "read",
+          "answer": "ア（上下が逆の像）",
+          "keys": [
+            "反射"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-08"
+          ]
+        },
+        {
+          "no": "5-(2)②",
+          "points": 2,
+          "form": "written",
+          "answer": "入射角と反射角の大きさが等しい",
+          "keys": [
+            "入射角",
+            "反射角"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-08"
+          ]
+        },
+        {
+          "no": "5-(2)③",
+          "points": 3,
+          "form": "draw",
+          "answer": "点Pから水面で反射して点Qに届く道筋",
+          "keys": [
+            "反射の法則"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-08"
+          ]
+        },
+        {
+          "no": "6-(1)①",
+          "points": 3,
+          "form": "term",
+          "answer": "P 両目の間隔・Q 視度調節リング",
+          "keys": [
+            "視度調節リング"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-01"
+          ]
+        },
+        {
+          "no": "6-(1)②",
+          "points": 3,
+          "form": "read",
+          "answer": "イ（維管束が輪の形に並ぶ内側）",
+          "keys": [
+            "道管",
+            "維管束"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc2-07"
+          ]
+        },
+        {
+          "no": "6-(1)③",
+          "points": 2,
+          "form": "term",
+          "answer": "R 道管・S 維管束",
+          "keys": [
+            "道管",
+            "維管束"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-07"
+          ]
+        },
+        {
+          "no": "6-(2)①",
+          "points": 3,
+          "form": "term",
+          "answer": "電解質",
+          "keys": [
+            "電解質"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-01"
+          ]
+        },
+        {
+          "no": "6-(2)②",
+          "points": 3,
+          "form": "read",
+          "answer": "亜鉛イオン エ（ふえる）・銅イオン イ（へる）",
+          "keys": [
+            "亜鉛イオン",
+            "銅イオン",
+            "ダニエル電池"
+          ],
+          "material": "graph",
+          "units": [
+            "sc3-03"
+          ]
+        }
+      ]
+    },
+    "akita-r8": {
+      "pref": "秋田県",
+      "year": "令和8年度",
+      "name": "秋田県公立高等学校入学者選抜 一般選抜 学力検査（理科）",
+      "url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000094387_00/（R8）学力検査問題　理科.pdf",
+      "answerUrl": "https://www.pref.akita.lg.jp/uploads/public/archive_0000094387_00/（R8）採点基準　理科.pdf",
+      "pointsSource": "採点基準の小問ごとの配点",
+      "items": [
+        {
+          "no": "1-(1)",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ（ルーペを目の近くに持ち，顔とルーペを一緒に動かす）",
+          "keys": [
+            "ルーペ"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-01"
+          ]
+        },
+        {
+          "no": "1-(2)",
+          "points": 3,
+          "form": "term",
+          "answer": "胚珠",
+          "keys": [
+            "胚珠"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-02"
+          ]
+        },
+        {
+          "no": "1-(3)①",
+          "points": 3,
+          "form": "term",
+          "answer": "ひげ根",
+          "keys": [
+            "ひげ根"
+          ],
+          "material": "table",
+          "units": [
+            "sc1-02"
+          ]
+        },
+        {
+          "no": "1-(3)②",
+          "points": 3,
+          "form": "written",
+          "answer": "効率よく吸収できる",
+          "keys": [
+            "根毛",
+            "表面積"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-07"
+          ]
+        },
+        {
+          "no": "1-(3)③",
+          "points": 3,
+          "form": "written",
+          "answer": "S タンポポ・T 葉脈が網の目状に広がっている",
+          "keys": [
+            "網状脈",
+            "双子葉類"
+          ],
+          "material": "table",
+          "units": [
+            "sc1-02"
+          ]
+        },
+        {
+          "no": "1-(3)④",
+          "points": 4,
+          "form": "term",
+          "answer": "X 被子・Y 双子葉",
+          "keys": [
+            "被子植物",
+            "双子葉類"
+          ],
+          "material": "table",
+          "units": [
+            "sc1-02"
+          ]
+        },
+        {
+          "no": "2-(1)",
+          "points": 2,
+          "form": "choice",
+          "answer": "ア，エ（金属・無機物）",
+          "keys": [
+            "金属",
+            "無機物"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-04"
+          ]
+        },
+        {
+          "no": "2-(2)",
+          "points": 3,
+          "form": "read",
+          "answer": "S c（ガス調節ねじ）・T b（空気調節ねじ）",
+          "keys": [
+            "ガスバーナー",
+            "空気調節ねじ"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-04"
+          ]
+        },
+        {
+          "no": "2-(3)",
+          "points": 3,
+          "form": "written",
+          "answer": "出入りがなかった",
+          "keys": [
+            "質量保存の法則"
+          ],
+          "material": "table",
+          "units": [
+            "sc2-04"
+          ]
+        },
+        {
+          "no": "2-(4)式",
+          "points": 3,
+          "form": "equation",
+          "answer": "2Cu＋O2→2CuO",
+          "keys": [
+            "化学反応式",
+            "酸化銅"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-03"
+          ]
+        },
+        {
+          "no": "2-(4)Y",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ（組み合わせ）",
+          "keys": [
+            "原子",
+            "化学変化"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-04"
+          ]
+        },
+        {
+          "no": "2-(5)",
+          "points": 4,
+          "form": "calc",
+          "answer": "0.53g（入った空気0.12g×1.11が酸素、銅はその4倍）",
+          "keys": [
+            "質量の比",
+            "酸化銅"
+          ],
+          "material": "table",
+          "units": [
+            "sc2-04"
+          ],
+          "calc": "質量の比"
+        },
+        {
+          "no": "3-(1)",
+          "points": 3,
+          "form": "choice",
+          "answer": "ア，イ（水星・火星）",
+          "keys": [
+            "地球型惑星"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-12"
+          ]
+        },
+        {
+          "no": "3-(2)",
+          "points": 3,
+          "form": "term",
+          "answer": "衛星",
+          "keys": [
+            "衛星"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-11"
+          ]
+        },
+        {
+          "no": "3-(3)①",
+          "points": 3,
+          "form": "read",
+          "answer": "イ（BC間）",
+          "keys": [
+            "金星",
+            "公転軌道"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-11"
+          ]
+        },
+        {
+          "no": "3-(3)②",
+          "points": 3,
+          "form": "written",
+          "answer": "金星から地球までの距離が近くなったから",
+          "keys": [
+            "金星",
+            "距離"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-11"
+          ]
+        },
+        {
+          "no": "3-(3)③",
+          "points": 3,
+          "form": "read",
+          "answer": "イ（FG間）",
+          "keys": [
+            "月の満ち欠け",
+            "公転"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-11"
+          ]
+        },
+        {
+          "no": "3-(3)④",
+          "points": 3,
+          "form": "choice",
+          "answer": "X 約3分の2・Y 変わるので同じ形は見えない",
+          "keys": [
+            "公転周期",
+            "金星"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-11"
+          ]
+        },
+        {
+          "no": "4-(1)",
+          "points": 5,
+          "form": "term",
+          "answer": "P 等速直線運動・Q ア（原点を通る直線）",
+          "keys": [
+            "等速直線運動"
+          ],
+          "material": "graph",
+          "units": [
+            "sc3-07"
+          ]
+        },
+        {
+          "no": "4-(2)",
+          "points": 3,
+          "form": "choice",
+          "answer": "エ（a＝b＝c）",
+          "keys": [
+            "斜面",
+            "分力"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-07"
+          ]
+        },
+        {
+          "no": "4-(3)X",
+          "points": 4,
+          "form": "calc",
+          "answer": "1.2m/s",
+          "keys": [
+            "平均の速さ",
+            "記録タイマー"
+          ],
+          "material": "graph",
+          "units": [
+            "sc3-07"
+          ],
+          "calc": "平均の速さ"
+        },
+        {
+          "no": "4-(3)Y",
+          "points": 3,
+          "form": "read",
+          "answer": "0.3秒後",
+          "keys": [
+            "記録タイマー"
+          ],
+          "material": "graph",
+          "units": [
+            "sc3-07"
+          ]
+        },
+        {
+          "no": "4-(4)",
+          "points": 3,
+          "form": "written",
+          "answer": "台車Tをはなした位置が，台車Sをはなした位置よりも低かったから",
+          "keys": [
+            "斜面",
+            "速さ"
+          ],
+          "material": "graph",
+          "units": [
+            "sc3-07"
+          ]
+        },
+        {
+          "no": "5-(1)①",
+          "points": 2,
+          "form": "term",
+          "answer": "感覚器官",
+          "keys": [
+            "感覚器官"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-09"
+          ]
+        },
+        {
+          "no": "5-(1)②",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ（鼓膜）",
+          "keys": [
+            "鼓膜"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-09"
+          ]
+        },
+        {
+          "no": "5-(1)③",
+          "points": 3,
+          "form": "draw",
+          "answer": "皮膚→せきずい→筋肉の矢印",
+          "keys": [
+            "反射",
+            "せきずい"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc2-09"
+          ]
+        },
+        {
+          "no": "5-(2)①",
+          "points": 2,
+          "form": "read",
+          "answer": "イ",
+          "keys": [
+            "振幅"
+          ],
+          "material": "graph",
+          "units": [
+            "sc1-09"
+          ]
+        },
+        {
+          "no": "5-(2)②",
+          "points": 2,
+          "form": "read",
+          "answer": "X A・Y 強く",
+          "keys": [
+            "振動数",
+            "振幅"
+          ],
+          "material": "graph",
+          "units": [
+            "sc1-09"
+          ]
+        },
+        {
+          "no": "5-(3)",
+          "points": 3,
+          "form": "calc",
+          "answer": "0.00002秒",
+          "keys": [
+            "振動数"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-09"
+          ],
+          "calc": "振動数"
+        },
+        {
+          "no": "6-(1)①",
+          "points": 2,
+          "form": "read",
+          "answer": "ウ（気体→液体）",
+          "keys": [
+            "凝結",
+            "状態変化"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-07"
+          ]
+        },
+        {
+          "no": "6-(1)②",
+          "points": 2,
+          "form": "term",
+          "answer": "融点",
+          "keys": [
+            "融点"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-07"
+          ]
+        },
+        {
+          "no": "6-(1)③",
+          "points": 3,
+          "form": "choice",
+          "answer": "S 小さい・T 大きくなり",
+          "keys": [
+            "密度",
+            "体積"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-07"
+          ]
+        },
+        {
+          "no": "6-(2)①",
+          "points": 2,
+          "form": "read",
+          "answer": "風向 北東・風力 3",
+          "keys": [
+            "天気図記号",
+            "風向",
+            "風力"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc2-10"
+          ]
+        },
+        {
+          "no": "6-(2)②",
+          "points": 3,
+          "form": "calc",
+          "answer": "10.2g",
+          "keys": [
+            "湿度",
+            "飽和水蒸気量"
+          ],
+          "material": "graph",
+          "units": [
+            "sc2-11"
+          ],
+          "calc": "飽和水蒸気量"
+        },
+        {
+          "no": "6-(2)③",
+          "points": 2,
+          "form": "written",
+          "answer": "X 気圧が低い・Y 露点",
+          "keys": [
+            "気圧",
+            "露点",
+            "膨張"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-11"
+          ]
+        }
+      ]
+    },
+    "shizuoka-r7": {
+      "pref": "静岡県",
+      "year": "令和7年度",
+      "name": "静岡県公立高等学校入学者選抜 学力検査（理科）",
+      "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/063/460/r7rika.pdf",
+      "answerUrl": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/063/460/r7seitou.pdf",
+      "pointsSource": "正答・採点基準の小問ごとの配点（50点満点）を2倍",
+      "items": [
+        {
+          "no": "1-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "イオン",
+          "keys": [
+            "イオン"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-01"
+          ]
+        },
+        {
+          "no": "1-(2)",
+          "points": 2,
+          "form": "written",
+          "answer": "冷たく乾燥している",
+          "keys": [
+            "シベリア気団",
+            "乾燥"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-12"
+          ]
+        },
+        {
+          "no": "1-(3)",
+          "points": 4,
+          "form": "written",
+          "answer": "ゴム風船Aはふくらんだ・横隔膜はエ（ゴム風船B）",
+          "keys": [
+            "横隔膜",
+            "肺"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc2-08"
+          ]
+        },
+        {
+          "no": "1-(4)",
+          "points": 4,
+          "form": "draw",
+          "answer": "並列で電流が2倍のグラフ",
+          "keys": [
+            "並列回路",
+            "抵抗"
+          ],
+          "material": "graph",
+          "units": [
+            "sc2-14"
+          ]
+        },
+        {
+          "no": "2-(1)①",
+          "points": 4,
+          "form": "term",
+          "answer": "胞子・ア（スギゴケ）",
+          "keys": [
+            "胞子",
+            "シダ植物"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-02"
+          ]
+        },
+        {
+          "no": "2-(1)②",
+          "points": 2,
+          "form": "written",
+          "answer": "葉が重なり合っていない",
+          "keys": [
+            "光合成",
+            "葉"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc2-07"
+          ]
+        },
+        {
+          "no": "2-(1)③",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ（双子葉・輪のように並ぶ）",
+          "keys": [
+            "双子葉類",
+            "維管束"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-02"
+          ]
+        },
+        {
+          "no": "2-(2)①",
+          "points": 2,
+          "form": "term",
+          "answer": "気孔",
+          "keys": [
+            "気孔"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-07"
+          ]
+        },
+        {
+          "no": "2-(2)②",
+          "points": 4,
+          "form": "written",
+          "answer": "袋A・葉を入れない",
+          "keys": [
+            "対照実験",
+            "光合成"
+          ],
+          "material": "table",
+          "units": [
+            "sc2-07"
+          ]
+        },
+        {
+          "no": "2-(2)③",
+          "points": 4,
+          "form": "written",
+          "answer": "光合成を行わず，呼吸をしたから",
+          "keys": [
+            "光合成",
+            "呼吸",
+            "二酸化炭素"
+          ],
+          "material": "table",
+          "units": [
+            "sc2-07"
+          ]
+        },
+        {
+          "no": "2-(3)",
+          "points": 4,
+          "form": "calc",
+          "answer": "300倍",
+          "keys": [
+            "食物連鎖",
+            "生物濃縮"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-13"
+          ],
+          "calc": "生物濃縮"
+        },
+        {
+          "no": "3-(1)①",
+          "points": 2,
+          "form": "choice",
+          "answer": "ウ→オ→エ→ア→イ",
+          "keys": [
+            "ガスバーナー"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-04"
+          ]
+        },
+        {
+          "no": "3-(1)②a",
+          "points": 2,
+          "form": "written",
+          "answer": "水にとけにくい",
+          "keys": [
+            "水上置換法"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-05"
+          ]
+        },
+        {
+          "no": "3-(1)②b",
+          "points": 2,
+          "form": "term",
+          "answer": "単体",
+          "keys": [
+            "単体"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-01"
+          ]
+        },
+        {
+          "no": "3-(1)③",
+          "points": 4,
+          "form": "equation",
+          "answer": "2Ag2O→4Ag＋O2",
+          "keys": [
+            "化学反応式",
+            "酸化銀"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-01"
+          ]
+        },
+        {
+          "no": "3-(1)④a",
+          "points": 4,
+          "form": "calc",
+          "answer": "14倍",
+          "keys": [
+            "酸化銀",
+            "質量の比"
+          ],
+          "material": "table",
+          "units": [
+            "sc2-04"
+          ],
+          "calc": "質量の比"
+        },
+        {
+          "no": "3-(1)④b",
+          "points": 4,
+          "form": "calc",
+          "answer": "4.5g",
+          "keys": [
+            "酸化銀",
+            "質量の比"
+          ],
+          "material": "table",
+          "units": [
+            "sc2-04"
+          ],
+          "calc": "質量の比"
+        },
+        {
+          "no": "3-(2)",
+          "points": 4,
+          "form": "written",
+          "answer": "炭素は鉄より酸素と結びつきやすいから",
+          "keys": [
+            "還元",
+            "炭素",
+            "酸化鉄"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-03"
+          ]
+        },
+        {
+          "no": "4-(1)①",
+          "points": 2,
+          "form": "term",
+          "answer": "銀河",
+          "keys": [
+            "銀河"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-12"
+          ]
+        },
+        {
+          "no": "4-(1)②",
+          "points": 4,
+          "form": "read",
+          "answer": "ウ（4時間後の南西の空）",
+          "keys": [
+            "日周運動",
+            "さそり座"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-10"
+          ]
+        },
+        {
+          "no": "4-(2)①",
+          "points": 2,
+          "form": "written",
+          "answer": "北極星が地球の地軸をのばした先にあるから",
+          "keys": [
+            "北極星",
+            "地軸"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-10"
+          ]
+        },
+        {
+          "no": "4-(2)②",
+          "points": 4,
+          "form": "choice",
+          "answer": "ア（90°−a＋b）",
+          "keys": [
+            "南中高度",
+            "地軸",
+            "緯度"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-10"
+          ]
+        },
+        {
+          "no": "5-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "断層",
+          "keys": [
+            "断層"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-12"
+          ]
+        },
+        {
+          "no": "5-(2)①",
+          "points": 4,
+          "form": "calc",
+          "answer": "20時40分7秒",
+          "keys": [
+            "初期微動継続時間",
+            "P波",
+            "S波"
+          ],
+          "material": "graph",
+          "units": [
+            "sc1-12"
+          ],
+          "calc": "P波"
+        },
+        {
+          "no": "5-(2)②",
+          "points": 4,
+          "form": "read",
+          "answer": "ウ（長く・内側）・E",
+          "keys": [
+            "震央",
+            "震源"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-12"
+          ]
+        },
+        {
+          "no": "6-(1)①",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ（同じ大きさ）",
+          "keys": [
+            "つり合い",
+            "重力"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-08"
+          ]
+        },
+        {
+          "no": "6-(1)②a",
+          "points": 2,
+          "form": "read",
+          "answer": "ウ",
+          "keys": [
+            "作用・反作用"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-08"
+          ]
+        },
+        {
+          "no": "6-(1)②b",
+          "points": 2,
+          "form": "read",
+          "answer": "エ",
+          "keys": [
+            "つり合い"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-08"
+          ]
+        },
+        {
+          "no": "6-(2)",
+          "points": 4,
+          "form": "draw",
+          "answer": "糸aの力とつり合う向きの糸bの力の矢印",
+          "keys": [
+            "力の合成",
+            "つり合い"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-08"
+          ]
+        },
+        {
+          "no": "6-(3)①",
+          "points": 4,
+          "form": "calc",
+          "answer": "質量120g・月面で重力0.2N",
+          "keys": [
+            "フックの法則",
+            "重力"
+          ],
+          "material": "graph",
+          "units": [
+            "sc1-10"
+          ],
+          "calc": "フックの法則"
+        },
+        {
+          "no": "6-(3)②a",
+          "points": 4,
+          "form": "calc",
+          "answer": "1.4N",
+          "keys": [
+            "浮力"
+          ],
+          "material": "graph",
+          "units": [
+            "sc3-08"
+          ],
+          "calc": "浮力"
+        },
+        {
+          "no": "6-(3)②b",
+          "points": 4,
+          "form": "written",
+          "answer": "左右の水圧は等しいが，上下の面の水圧は上向きの方が大きいから",
+          "keys": [
+            "水圧",
+            "浮力"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-08"
+          ]
+        }
+      ]
+    },
+    "shizuoka-r8": {
+      "pref": "静岡県",
+      "year": "令和8年度",
+      "name": "静岡県公立高等学校入学者選抜 学力検査（理科）",
+      "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/072/279/8rika.pdf",
+      "answerUrl": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/072/279/8seitou.pdf",
+      "pointsSource": "正答・採点基準の小問ごとの配点（50点満点）を2倍",
+      "items": [
+        {
+          "no": "1-(1)",
+          "points": 2,
+          "form": "term",
+          "answer": "感覚器官",
+          "keys": [
+            "感覚器官"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-09"
+          ]
+        },
+        {
+          "no": "1-(2)",
+          "points": 4,
+          "form": "choice",
+          "answer": "エ，オ（セキエイ・チョウ石）",
+          "keys": [
+            "無色鉱物",
+            "石英",
+            "長石"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-11"
+          ]
+        },
+        {
+          "no": "1-(3)",
+          "points": 2,
+          "form": "written",
+          "answer": "分子の運動が激しくなったから",
+          "keys": [
+            "状態変化",
+            "粒子",
+            "運動"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-07"
+          ]
+        },
+        {
+          "no": "1-(4)",
+          "points": 4,
+          "form": "calc",
+          "answer": "24分",
+          "keys": [
+            "電力量",
+            "消費電力"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-14"
+          ],
+          "calc": "電力量"
+        },
+        {
+          "no": "2-(1)①",
+          "points": 4,
+          "form": "term",
+          "answer": "あ 胚・い 発生",
+          "keys": [
+            "胚",
+            "発生"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-04"
+          ]
+        },
+        {
+          "no": "2-(1)②a",
+          "points": 4,
+          "form": "choice",
+          "answer": "イ→エ→ア→ウ",
+          "keys": [
+            "顕微鏡"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-01"
+          ]
+        },
+        {
+          "no": "2-(1)②b",
+          "points": 2,
+          "form": "choice",
+          "answer": "イ（細胞壁）",
+          "keys": [
+            "細胞壁",
+            "葉緑体"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-06"
+          ]
+        },
+        {
+          "no": "2-(1)②c",
+          "points": 4,
+          "form": "read",
+          "answer": "あ ウ（背骨があるか）・い イ（単細胞生物であるか）",
+          "keys": [
+            "背骨",
+            "単細胞生物"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-03",
+            "sc2-06"
+          ]
+        },
+        {
+          "no": "2-(2)①",
+          "points": 2,
+          "form": "term",
+          "answer": "DNA",
+          "keys": [
+            "DNA"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-05"
+          ]
+        },
+        {
+          "no": "2-(2)②",
+          "points": 6,
+          "form": "written",
+          "answer": "ウ・AA，Aaのメダカを交配させたから",
+          "keys": [
+            "遺伝子の組み合わせ",
+            "交配"
+          ],
+          "material": "table",
+          "units": [
+            "sc3-05"
+          ]
+        },
+        {
+          "no": "3-(1)①",
+          "points": 2,
+          "form": "term",
+          "answer": "蒸留",
+          "keys": [
+            "蒸留"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-07"
+          ]
+        },
+        {
+          "no": "3-(1)②",
+          "points": 2,
+          "form": "choice",
+          "answer": "エ（メタン）",
+          "keys": [
+            "有機物",
+            "メタン"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-04"
+          ]
+        },
+        {
+          "no": "3-(1)③",
+          "points": 4,
+          "form": "written",
+          "answer": "焼却して出る二酸化炭素は，植物が大気中から吸収したものだから",
+          "keys": [
+            "バイオマス",
+            "二酸化炭素",
+            "光合成"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-15"
+          ]
+        },
+        {
+          "no": "3-(2)①",
+          "points": 2,
+          "form": "choice",
+          "answer": "ウ（7）",
+          "keys": [
+            "pH",
+            "中性"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-02"
+          ]
+        },
+        {
+          "no": "3-(2)②a",
+          "points": 4,
+          "form": "equation",
+          "answer": "Ba(OH)2＋H2SO4→BaSO4＋2H2O",
+          "keys": [
+            "化学反応式",
+            "中和",
+            "硫酸バリウム"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-02"
+          ]
+        },
+        {
+          "no": "3-(2)②b",
+          "points": 4,
+          "form": "read",
+          "answer": "イ",
+          "keys": [
+            "中和",
+            "水素イオン",
+            "水酸化物イオン"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-02"
+          ]
+        },
+        {
+          "no": "3-(2)②c",
+          "points": 4,
+          "form": "calc",
+          "answer": "2.4g",
+          "keys": [
+            "中和",
+            "沈殿"
+          ],
+          "material": "table",
+          "units": [
+            "sc3-02"
+          ],
+          "calc": "中和"
+        },
+        {
+          "no": "4-(1)",
+          "points": 4,
+          "form": "written",
+          "answer": "地点Bの方が等圧線の間隔がせまく，気圧の差が大きかったから",
+          "keys": [
+            "等圧線",
+            "風"
+          ],
+          "material": "map",
+          "units": [
+            "sc2-12",
+            "sc2-10"
+          ]
+        },
+        {
+          "no": "4-(2)①",
+          "points": 4,
+          "form": "written",
+          "answer": "飽和水蒸気量が大きく，海水の蒸発する量が多いから",
+          "keys": [
+            "飽和水蒸気量",
+            "蒸発",
+            "台風"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-12"
+          ]
+        },
+        {
+          "no": "4-(2)②",
+          "points": 2,
+          "form": "choice",
+          "answer": "エ（東・温帯・熱帯）",
+          "keys": [
+            "台風",
+            "温帯低気圧",
+            "熱帯低気圧"
+          ],
+          "material": "none",
+          "units": [
+            "sc2-12"
+          ]
+        },
+        {
+          "no": "5-(1)①",
+          "points": 2,
+          "form": "term",
+          "answer": "惑星",
+          "keys": [
+            "惑星"
+          ],
+          "material": "none",
+          "units": [
+            "sc3-12"
+          ]
+        },
+        {
+          "no": "5-(1)②",
+          "points": 2,
+          "form": "read",
+          "answer": "ア（おひつじ座）",
+          "keys": [
+            "黄道",
+            "星座"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-10"
+          ]
+        },
+        {
+          "no": "5-(1)③",
+          "points": 4,
+          "form": "read",
+          "answer": "ア，イ",
+          "keys": [
+            "火星",
+            "公転"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc3-12"
+          ]
+        },
+        {
+          "no": "5-(2)",
+          "points": 4,
+          "form": "written",
+          "answer": "金星の公転軌道は地球の公転軌道の内側にあり，金星と地球の公転周期は異なるから",
+          "keys": [
+            "金星",
+            "公転軌道",
+            "公転周期"
+          ],
+          "material": "table",
+          "units": [
+            "sc3-11"
+          ]
+        },
+        {
+          "no": "6-(1)①",
+          "points": 2,
+          "form": "calc",
+          "answer": "8N",
+          "keys": [
+            "重力",
+            "ニュートン"
+          ],
+          "material": "none",
+          "units": [
+            "sc1-10"
+          ],
+          "calc": "重力"
+        },
+        {
+          "no": "6-(1)②",
+          "points": 4,
+          "form": "written",
+          "answer": "振動数は変わらず，振幅は小さくなっていった",
+          "keys": [
+            "振動数",
+            "振幅"
+          ],
+          "material": "graph",
+          "units": [
+            "sc1-09"
+          ]
+        },
+        {
+          "no": "6-(1)③",
+          "points": 4,
+          "form": "draw",
+          "answer": "太い弦・80cm・おもり1個の波形（振動数が実験Cの半分）",
+          "keys": [
+            "振動数",
+            "弦"
+          ],
+          "material": "graph",
+          "units": [
+            "sc1-09"
+          ]
+        },
+        {
+          "no": "6-(2)①",
+          "points": 4,
+          "form": "draw",
+          "answer": "点Pから点Rまでの光の道すじ（ガラスで屈折）",
+          "keys": [
+            "屈折"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-08"
+          ]
+        },
+        {
+          "no": "6-(2)②a",
+          "points": 4,
+          "form": "calc",
+          "answer": "50cm以上，134cm以下",
+          "keys": [
+            "鏡",
+            "反射"
+          ],
+          "material": "diagram",
+          "units": [
+            "sc1-08"
+          ],
+          "calc": "鏡"
+        },
+        {
+          "no": "6-(2)②b",
+          "points": 4,
+          "form": "choice",
+          "answer": "ウ（どちらも変わらない）",
+          "keys": [
+            "鏡",
+            "反射"
+          ],
+          "material": "table",
+          "units": [
+            "sc1-08"
+          ]
+        }
+      ]
+    }
+  },
+  "baseline": {
+    "fingerprint": "6c1f585a59c861ac3439ae57f344372be9f34470d52a2d6f2511aaec9c9187d2",
+    "scores": {
+      "akita-r7": 83,
+      "akita-r8": 89.8,
+      "shizuoka-r7": 79,
+      "shizuoka-r8": 82
+    }
+  },
+  "measured": {
+    "note": "2026-12-03、前の9回の穴を埋めた語句・問題（src/data/subjects/scienceGapFill.js）を足したあと、この4回の小問を見て問題や語句を作らずに測った点。見込み点は要る語と問題の形がアプリにあるかを数えたもので、実際の得点ではない",
+    "scores": {
+      "akita-r7": 83,
+      "akita-r8": 91.3,
+      "shizuoka-r7": 80,
+      "shizuoka-r8": 82
+    },
+    "misses": {
+      "akita-r7": [
+        [
+          "2-(1)",
+          3,
+          0.25,
+          "知識はあるが、単元に文で書く問題がない"
+        ],
+        [
+          "2-(4)X",
+          2,
+          0.25,
+          "語句になく、本文にあるだけ：アルカリ性"
+        ],
+        [
+          "3-(4)Y",
+          4,
+          0.25,
+          "知識はあるが、単元に文で書く問題がない"
+        ],
+        [
+          "4-(2)",
+          4,
+          0.5,
+          "文で書く問題 sc2-15-q34 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "4-(3)",
+          4,
+          0.25,
+          "知識はあるが、単元に文で書く問題がない"
+        ],
+        [
+          "5-(1)③",
+          3,
+          0.25,
+          "単元に「光の速さ」を計算する問題がない"
+        ],
+        [
+          "5-(2)③",
+          3,
+          0.5,
+          "アプリは線を引かせない（同じ図を読む問題はある）"
+        ],
+        [
+          "6-(2)②",
+          3,
+          0.5,
+          "単元（sc3-03）にgraphの資料の問題がない"
+        ]
+      ],
+      "akita-r8": [
+        [
+          "1-(3)②",
+          3,
+          0.25,
+          "知識はあるが、単元に文で書く問題がない"
+        ],
+        [
+          "1-(3)③",
+          3,
+          0.5,
+          "文で書く問題 sc1-02-q34 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "3-(3)②",
+          3,
+          0.5,
+          "文で書く問題 sc3-11-q35 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "5-(1)③",
+          3,
+          0.5,
+          "アプリは線を引かせない（同じ図を読む問題はある）"
+        ],
+        [
+          "6-(1)①",
+          2,
+          0,
+          "ない：凝結"
+        ]
+      ],
+      "shizuoka-r7": [
+        [
+          "1-(2)",
+          2,
+          0.25,
+          "知識はあるが、単元に文で書く問題がない"
+        ],
+        [
+          "1-(3)",
+          4,
+          0.25,
+          "知識はあるが、単元に文で書く問題がない"
+        ],
+        [
+          "1-(4)",
+          4,
+          0.5,
+          "アプリは線を引かせない（同じ図を読む問題はある）"
+        ],
+        [
+          "2-(2)②",
+          4,
+          0.5,
+          "文で書く問題 sc2-07-q35 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "2-(3)",
+          4,
+          0,
+          "ない：生物濃縮"
+        ],
+        [
+          "4-(2)①",
+          2,
+          0.25,
+          "知識はあるが、単元に文で書く問題がない"
+        ],
+        [
+          "5-(2)①",
+          4,
+          0.5,
+          "計算の問題 sc1-12-q07 はあるが、単元にgraphの資料の問題がない"
+        ],
+        [
+          "6-(2)",
+          4,
+          0.5,
+          "アプリは線を引かせない（同じ図を読む問題はある）"
+        ],
+        [
+          "6-(3)②a",
+          4,
+          0.5,
+          "計算の問題 sc3-08-q05 はあるが、単元にgraphの資料の問題がない"
+        ]
+      ],
+      "shizuoka-r8": [
+        [
+          "1-(3)",
+          2,
+          0.25,
+          "知識はあるが、単元に文で書く問題がない"
+        ],
+        [
+          "2-(2)②",
+          6,
+          0.25,
+          "知識はあるが、単元に文で書く問題がない"
+        ],
+        [
+          "4-(1)",
+          4,
+          0.5,
+          "文で書く問題 sc2-10-q34 はあるが、資料を読んで書く形でない"
+        ],
+        [
+          "4-(2)①",
+          4,
+          0.25,
+          "知識はあるが、単元に文で書く問題がない"
+        ],
+        [
+          "5-(2)",
+          4,
+          0.25,
+          "知識はあるが、単元に文で書く問題がない"
+        ],
+        [
+          "6-(1)③",
+          4,
+          0.5,
+          "アプリは線を引かせない（同じ図を読む問題はある）"
+        ],
+        [
+          "6-(2)①",
+          4,
+          0.5,
+          "アプリは線を引かせない（同じ図を読む問題はある）"
+        ]
+      ]
+    }
+  }
+}

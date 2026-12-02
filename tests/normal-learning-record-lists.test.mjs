@@ -27,12 +27,12 @@ const EXPECTED_COUNTS = Object.freeze({
   // 2026-12-01 に「紫式部」「平清盛」を足して 4,890（requests/2026-12-01-junior-social-100.json）。
   'social-terms': 4890,
   // 2026-12-03、理科の語句76語を足した（requests/2026-12-02-choice-match-science-100.json）。
-  'science-terms': 502 + 76,
+  'science-terms': 502 + 76 + 17,
 })
 
-test('指定11カテゴリの通常入口9,384項目を欠落なくスワイプ記録へ接続する', () => {
+test('指定11カテゴリの通常入口9,401項目を欠落なくスワイプ記録へ接続する', () => {
   assert.equal(NORMAL_LEARNING_RECORD_ENTRIES.length, 11)
-  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76)
+  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17)
   assert.deepEqual(
     Object.fromEntries(NORMAL_LEARNING_RECORD_ENTRIES.map((entry) => [entry.id, entry.items.length])),
     EXPECTED_COUNTS,

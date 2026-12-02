@@ -19,6 +19,7 @@
 //    （候補は1647組から1648組。requests/2026-12-01-junior-social-100.json）。
 // 2026-12-03、中学の理科に入試の形の問題409問と語句76語を足し、全体は29,824件から30,309件になった。社会と理科の両方で学ぶ
 //    語句は56組から57組（候補は1648組から1649組。requests/2026-12-02-choice-match-science-100.json）。
+// 同じ日、前の評価用の入試9回の穴を埋める理科の問題39問と語句17語を足し、30,365件になった（requests/2026-12-02-choice-match-science-100.json）。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
@@ -26,10 +27,10 @@ import { surveyContentOverlaps } from '../scripts/checks/content-overlap-survey.
 
 const result = surveyContentOverlaps()
 
-test('段の作り：17教材30,309件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
+test('段の作り：17教材30,365件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
   assert.deepEqual(result.problems, [])
   assert.equal(result.structure.length, 17)
-  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76)
+  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17)
   for (const content of result.structure) {
     assert.deepEqual(content.duplicateIds, [], `${content.label}: id の重なり`)
     for (const axis of content.axes) assert.deepEqual(axis.bad, [], `${content.label}: ${axis.name}`)

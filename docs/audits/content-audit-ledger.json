@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-02T17:15:32.226Z",
+  "auditedAt": "2026-12-02T20:34:33.102Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 25,
-    "learningItemCount": 31702,
-    "quizItemCount": 31921,
-    "storedAndGeneratedQuestionPathCount": 16795,
-    "storedAndGeneratedChoicePathCount": 65861,
-    "overallContentSha256": "f037b7180985c1ef3e779b5282bfac66f00de54facc15483a6e7780f7964837b"
+    "learningItemCount": 31758,
+    "quizItemCount": 31977,
+    "storedAndGeneratedQuestionPathCount": 16813,
+    "storedAndGeneratedChoicePathCount": 65933,
+    "overallContentSha256": "978e75efb1955706ee22ee48dacd9749fc113555b283ea0a644ce5ade573e2df"
   },
   "completionCriteria": [
     "全25教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -120,7 +120,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "55431e29378cd2f7b2637326a459e3782457492867a8c059b7859654c538162f",
+    "sha256": "ccfd26a6e0418d4afea02ef2c2780081b1522d83b648f22eed3d2b7d4c876cc7",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -302,6 +302,7 @@
       "tests/junior-exam-screens.test.mjs",
       "tests/junior-science-expand.test.mjs",
       "tests/junior-science-heldout.test.mjs",
+      "tests/junior-science-heldout2.test.mjs",
       "tests/junior-social-heldout.test.mjs",
       "tests/junior-social-heldout2-baseline.test.mjs",
       "tests/junior-social-heldout2.test.mjs",
@@ -1019,11 +1020,11 @@
       "label": "理科の重要語句",
       "learningUnit": "語句",
       "quizUnit": "問",
-      "learningItemCount": 578,
-      "quizItemCount": 578,
-      "learningIdOrderSha256": "fa6b997fdca79247dc1bc8aa61756a7d1de44dca9cba8c485d4b3e35dd74cb77",
-      "quizIdOrderSha256": "fa6b997fdca79247dc1bc8aa61756a7d1de44dca9cba8c485d4b3e35dd74cb77",
-      "contentSha256": "ef6b407bba977e3d41d0059b91537d1503b72a88bcda89ba4320f5b3fc14840b",
+      "learningItemCount": 595,
+      "quizItemCount": 595,
+      "learningIdOrderSha256": "acbcb2520568953692225db893ce930ce1e515403bdaa7c985430106269c69b8",
+      "quizIdOrderSha256": "acbcb2520568953692225db893ce930ce1e515403bdaa7c985430106269c69b8",
+      "contentSha256": "502ce01f0f9a9910d3715357c01ba304ebbf62f923bc694cf06c635d9fddbf7f",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1042,11 +1043,11 @@
       "label": "理科の演習",
       "learningUnit": "問",
       "quizUnit": "問",
-      "learningItemCount": 1817,
-      "quizItemCount": 1817,
-      "learningIdOrderSha256": "bf97e7d54b769282f456b03f082fd8203109d3f71c0d8274e34c2ebde67c3477",
-      "quizIdOrderSha256": "bf97e7d54b769282f456b03f082fd8203109d3f71c0d8274e34c2ebde67c3477",
-      "contentSha256": "1c28cb6749a2a895595f99333c93eb18420337c761cbbe4cca3749d108e0efc3",
+      "learningItemCount": 1856,
+      "quizItemCount": 1856,
+      "learningIdOrderSha256": "1d4f18dbef1787486b6d01a0a3000fad59a97f418df5a28d8f2aa5b3eeb14682",
+      "quizIdOrderSha256": "1d4f18dbef1787486b6d01a0a3000fad59a97f418df5a28d8f2aa5b3eeb14682",
+      "contentSha256": "8c819ea6affc03d0288831e0e158f420a5a8088bb74d8ace807c531dea582237",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1208,11 +1209,11 @@
     {
       "id": "subject-practice-choices",
       "label": "社会・理科の演習（選ぶ問題）",
-      "questionCount": 5580,
-      "choiceCount": 22320,
-      "generalRationaleCount": 5580,
-      "choiceSpecificRationaleCount": 22320,
-      "questionSetSha256": "e4d59d5a74db78dbdfff0ffe2c6ba8bca75170b746f12d3a9b4d4a0950f43af9",
+      "questionCount": 5581,
+      "choiceCount": 22324,
+      "generalRationaleCount": 5581,
+      "choiceSpecificRationaleCount": 22324,
+      "questionSetSha256": "1482b7ee171b95630bb6d9a591ae22e839b3609f1e96b820be4eba9069e5b758",
       "result": "pass",
       "failureCount": 0,
       "failures": []
@@ -1220,11 +1221,11 @@
     {
       "id": "subject-terms",
       "label": "社会・理科の語句テスト",
-      "questionCount": 5468,
-      "choiceCount": 21872,
-      "generalRationaleCount": 5468,
-      "choiceSpecificRationaleCount": 21872,
-      "questionSetSha256": "5babff4ece9e00eeb5fb022e408fea55163e9f66d205d0835e357f912fc00de1",
+      "questionCount": 5485,
+      "choiceCount": 21940,
+      "generalRationaleCount": 5485,
+      "choiceSpecificRationaleCount": 21940,
+      "questionSetSha256": "fe3e2edf78ce7cad003d3017dc0b566ac4e43fcc79b64cd02a20a40d6863d34a",
       "result": "pass",
       "failureCount": 0,
       "failures": []

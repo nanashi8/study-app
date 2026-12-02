@@ -127,10 +127,10 @@ function figureProblems(figure, where) {
   return problems
 }
 
-test('全538の要点と全6038問（もとの918問と、入試をもとに足した1998問と、文で書く問題580問と、資料を読む問題986問・資料を読んで書く問題580問と、資料ごとに設問を2つ以上にするため足した567問と、理科に入試の形で広げた409問）を、図表で説明できるか1件ずつ判断した記録と、今の中身が一致する', () => {
+test('全538の要点と全6077問（もとの918問と、入試をもとに足した1998問と、文で書く問題580問と、資料を読む問題986問・資料を読んで書く問題580問と、資料ごとに設問を2つ以上にするため足した567問と、理科に入試の形で広げた409問と、前の評価用の入試9回の穴を埋めた39問）を、図表で説明できるか1件ずつ判断した記録と、今の中身が一致する', () => {
   const junior = ALL_SUBJECT_UNITS.filter((unit) => !/^(gso|hso|gtk|jtk)-/.test(unit.id))
   assert.equal(junior.reduce((sum, unit) => sum + unit.points.length, 0), 538)
-  assert.equal(junior.reduce((sum, unit) => sum + unit.questions.length, 0), 918 + 1998 + 580 + 986 + 580 + 567 + 409)
+  assert.equal(junior.reduce((sum, unit) => sum + unit.questions.length, 0), 918 + 1998 + 580 + 986 + 580 + 567 + 409 + 39)
   assert.deepEqual(figuresLedgerProblems(), [])
 })
 

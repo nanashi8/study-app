@@ -30,6 +30,7 @@ import { SCIENCE1_ADDED_QUESTIONS } from './science1Added.js'
 import { SCIENCE2_ADDED_QUESTIONS } from './science2Added.js'
 import { SCIENCE3_ADDED_QUESTIONS } from './science3Added.js'
 import { SCIENCE_DIAGRAM_QUESTIONS } from './scienceAddedDiagrams.js'
+import { SCIENCE_GAP_QUESTIONS } from './scienceGapFill.js'
 
 export const SUBJECT_IDS = Object.freeze(['social', 'science'])
 
@@ -160,7 +161,10 @@ export const questionsPerLevel = (bookId, unitId = null) => (HIGH_SCHOOL_BOOK_ID
   : Object.freeze({ ...QUESTIONS_PER_LEVEL, exam: QUESTIONS_PER_LEVEL.exam + (EXAM_BASED_QUESTIONS_PER_UNIT[bookId] ?? 0) + (WRITTEN_QUESTIONS_PER_UNIT[bookId] ?? 0)
     + (MATERIAL_QUESTIONS_PER_UNIT[bookId] ?? 0) + (MATERIAL_WRITTEN_QUESTIONS_PER_UNIT[bookId] ?? 0) + (MATERIAL_ADDED_PER_UNIT[unitId] ?? 0) + (SCIENCE_ADDED_PER_UNIT[unitId] ?? 0) }))
 
-// 中学の理科の単元ごとの、入試の形で広げた問題の数（science1Added.js〜science3Added.js と、図解を読む問題 scienceAddedDiagrams.js。入試の段のいちばん後ろに続く）。
+// 中学の理科の単元ごとの、入試の形で広げた問題の数（science1Added.js〜science3Added.js と、図解を読む問題 scienceAddedDiagrams.js、
+// 前の評価用の入試9回の穴を埋めた問題 scienceGapFill.js。入試の段のいちばん後ろに続く）。
+const SCIENCE_ADDED_ALL = { ...SCIENCE1_ADDED_QUESTIONS, ...SCIENCE2_ADDED_QUESTIONS, ...SCIENCE3_ADDED_QUESTIONS }
 export const SCIENCE_ADDED_PER_UNIT = Object.freeze(Object.fromEntries(
-  Object.entries({ ...SCIENCE1_ADDED_QUESTIONS, ...SCIENCE2_ADDED_QUESTIONS, ...SCIENCE3_ADDED_QUESTIONS }).map(([unitId, questions]) => [unitId, questions.length + (SCIENCE_DIAGRAM_QUESTIONS[unitId]?.length ?? 0)]),
+  [...new Set([...Object.keys(SCIENCE_ADDED_ALL), ...Object.keys(SCIENCE_DIAGRAM_QUESTIONS), ...Object.keys(SCIENCE_GAP_QUESTIONS)])].map((unitId) => [unitId,
+    (SCIENCE_ADDED_ALL[unitId]?.length ?? 0) + (SCIENCE_DIAGRAM_QUESTIONS[unitId]?.length ?? 0) + (SCIENCE_GAP_QUESTIONS[unitId]?.length ?? 0)]),
 ))

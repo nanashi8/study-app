@@ -276,7 +276,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-01、語句の種類の台帳（src/data/subjects/termKinds.js）で 954 ファイルになった（requests/2026-12-01-term-quiz-same-kind.json）。
   // 2026-12-03、理科を入試の形で広げた教材（src/data/subjects の science1Added・science2Added・science3Added・scienceAddedDiagrams・
   // scienceAddedForms）と天気図の部品（src/components/SubjectWeatherMap.jsx）で 960 ファイルになった（requests/2026-12-02-choice-match-science-100.json）。
-  assert.equal(result.sourceFiles, 960)
+  // 2026-12-03、前の評価用の入試9回の穴を埋めた理科の語句と問題（src/data/subjects/scienceGapFill.js）で 961 ファイルになった。
+  assert.equal(result.sourceFiles, 961)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -312,7 +313,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-01、語句の種類の名前（TERM_KIND_LABELS）とその説明で 364642 から 364680 になった（requests/2026-12-01-term-quiz-same-kind.json）。
   // 2026-12-02、問いと選択肢の種類が合わない47問の選択肢と説明を書き直して 364680 から 364683 になった（requests/2026-12-02-choice-match-science-100.json）。
   // 2026-12-03、理科に入試の形の問題409問と語句76語、天気図の部品を足して 368609 になった（requests/2026-12-02-choice-match-science-100.json）。
-  assert.equal(result.sourceJapaneseEntries, 368609)
+  // 同じ日、前の評価用の入試9回の穴を埋めた理科の語句17語と問題39問（scienceGapFill.js）で 369014 になった。
+  assert.equal(result.sourceJapaneseEntries, 369014)
   assert.equal(result.issues.length, 0)
 })
 

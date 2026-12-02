@@ -26,6 +26,7 @@ import { SCIENCE1_ADDED_QUESTIONS, SCIENCE1_ADDED_TERMS } from './science1Added.
 import { SCIENCE2_ADDED_QUESTIONS, SCIENCE2_ADDED_TERMS } from './science2Added.js'
 import { SCIENCE3_ADDED_QUESTIONS, SCIENCE3_ADDED_TERMS } from './science3Added.js'
 import { SCIENCE_DIAGRAM_QUESTIONS } from './scienceAddedDiagrams.js'
+import { SCIENCE_GAP_QUESTIONS, SCIENCE_GAP_TERMS } from './scienceGapFill.js'
 import { GEOGRAPHY_EXTRA_TERMS } from './geographyTerms.js'
 import { HISTORY_EXTRA_TERMS } from './historyTerms.js'
 import { CIVICS_EXTRA_TERMS } from './civicsTerms.js'
@@ -82,8 +83,8 @@ const EXTRA_TERM_SOURCES = Object.freeze({
   ...SCIENCE3_ADDED_TERMS,
 })
 
-/** 単元の重要語句の続き。 */
-export const extraSourceTerms = (unitId) => EXTRA_TERM_SOURCES[unitId] ?? []
+/** 単元の重要語句の続き（理科は、前の評価用の入試9回の穴を埋めた語句 scienceGapFill.js が後ろに続く）。 */
+export const extraSourceTerms = (unitId) => [...(EXTRA_TERM_SOURCES[unitId] ?? []), ...(SCIENCE_GAP_TERMS[unitId] ?? [])]
 
 /** 単元の「文で書く」問題の並び。 */
 export const writtenSourceQuestions = (unitId) => WRITTEN_SOURCES[unitId] ?? []
@@ -105,8 +106,8 @@ const SCIENCE_ADDED_SOURCES = Object.freeze({
   ...SCIENCE3_ADDED_QUESTIONS,
 })
 
-/** 単元の、入試の形で広げた理科の問題の並び。 */
-export const scienceAddedQuestions = (unitId) => [...(SCIENCE_ADDED_SOURCES[unitId] ?? []), ...(SCIENCE_DIAGRAM_QUESTIONS[unitId] ?? [])]
+/** 単元の、入試の形で広げた理科の問題の並び（図解を読む問題、前の評価用の入試9回の穴を埋めた問題 scienceGapFill.js の順に続く）。 */
+export const scienceAddedQuestions = (unitId) => [...(SCIENCE_ADDED_SOURCES[unitId] ?? []), ...(SCIENCE_DIAGRAM_QUESTIONS[unitId] ?? []), ...(SCIENCE_GAP_QUESTIONS[unitId] ?? [])]
 
 const pad2 = (number) => String(number).padStart(2, '0')
 

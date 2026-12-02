@@ -1,4 +1,4 @@
-// 評価用の理科の入試9回の厳しい見込み点（依頼台帳 requests/2026-12-02-choice-match-science-100.json の
+// 評価用の理科の入試9回の厳しい見込み点（2026-12-03 からは、新しい評価用の4回 tests/junior-science-heldout2.test.mjs に替えて問題作りの側へ回した）（依頼台帳 requests/2026-12-02-choice-match-science-100.json の
 // science-heldout-baseline と science-heldout-score）。この9回からは問題も語句も作らない。
 // 台帳に全小問が書いてあり（配点の合計100点・形・資料の型・単元）、作業前の見込み点と小問の指紋が押してあり、小問の中身が
 // 変わっていないこと。作業後に測った見込み点と満点でない小問とその理由が、今の中身で測ったものと一致し（中身を変えて点が
@@ -7,7 +7,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  readScienceHeldout, scienceHeldoutScores, scienceItemsFingerprint, scienceLedgerProblems, scienceMeasuredRecord,
+  readScienceHeldout, scienceCorpus, scienceHeldoutScores, scienceItemCredit, scienceItemsFingerprint, scienceLedgerProblems, scienceMeasuredRecord,
 } from '../scripts/checks/junior-science-heldout.mjs'
 
 const EXAMS = ['saitama-r6', 'saitama-r6t', 'saitama-r7', 'saitama-r7t', 'saitama-r8', 'wakayama-r6', 'wakayama-r7', 'wakayama-r8', 'aomori-r8']
@@ -34,4 +34,15 @@ test('9回のどれも、作業後の見込み点が作業前より下がって�
   const ledger = readScienceHeldout()
   const lower = Object.entries(scienceHeldoutScores(ledger)).filter(([id, score]) => score.total < ledger.baseline.scores[id]).map(([id, score]) => `${id}: ${score.total}点`)
   assert.deepEqual(lower, [])
+})
+
+test('前の9回は問題作りの側へ回し、満点でない小問の話題をすべて埋めた（作図の小問は、アプリが線を引かせないので半分が上限）', () => {
+  const ledger = readScienceHeldout()
+  const corpus = scienceCorpus()
+  const short = Object.entries(ledger.exams).flatMap(([id, exam]) => exam.items
+    .filter((item) => item.form !== 'draw')
+    .map((item) => [id, item.no, ...scienceItemCredit(item, corpus)])
+    .filter(([, , credit]) => credit < 1)
+    .map(([examId, no, credit, why]) => `${examId} ${no}: ${credit} ${why}`))
+  assert.deepEqual(short, [])
 })

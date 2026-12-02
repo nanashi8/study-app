@@ -17,6 +17,7 @@
 //   node scripts/checks/junior-science-heldout.mjs --stamp-baseline … 作業前の見込み点と小問の指紋を押す（最初の1回だけ）
 //   node scripts/checks/junior-science-heldout.mjs --min 90         … どの回も90点以上かを確かめる
 //   node scripts/checks/junior-science-heldout.mjs --stamp-measured … 作業後の見込み点と、満点でない小問とその理由を measured に押す
+//   どれも --second をつけると、新しい評価用の回（docs/audits/junior-science-heldout2-score.json）で同じことをする
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -24,19 +25,21 @@ import * as subjects from '../../src/data/subjects/index.js'
 
 const ROOT = new URL('../../', import.meta.url)
 export const SCIENCE_HELDOUT_PATH = new URL('docs/audits/junior-science-heldout-score.json', ROOT)
+/** 前の9回を問題作りに回したあとの、新しい評価用の回（秋田 令和7・8年度、静岡 令和7・8年度）。--second で測る。 */
+export const SCIENCE_HELDOUT2_PATH = new URL('docs/audits/junior-science-heldout2-score.json', ROOT)
 const SCIENCE_BOOKS = ['science1', 'science2', 'science3']
 
-/** 小問の資料の型 → アプリの図の型（src/data/subjects/figureKinds.js）。天気図（map）は気象の図解で数える。 */
+/** 小問の資料の型 → アプリの図の型（src/data/subjects/figureKinds.js）。地図（map）は天気図・日本地図（火山灰や震央）・地形図（柱状図の地点）で数える。 */
 export const SCIENCE_MATERIAL_FIGURES = Object.freeze({
   graph: ['lines', 'bars', 'ratio'],
   table: ['table'],
   diagram: ['diagram', 'chain', 'relation', 'tree', 'set', 'decision'],
-  map: ['weatherMap'],
+  map: ['weatherMap', 'japanMap', 'topomap'],
 })
 export const SCIENCE_MATERIALS = Object.freeze([...Object.keys(SCIENCE_MATERIAL_FIGURES), 'photo', 'none'])
 export const SCIENCE_FORMS = Object.freeze(['term', 'choice', 'read', 'calc', 'written', 'equation', 'draw'])
 
-export const readScienceHeldout = () => JSON.parse(readFileSync(SCIENCE_HELDOUT_PATH, 'utf8'))
+export const readScienceHeldout = (path = SCIENCE_HELDOUT_PATH) => JSON.parse(readFileSync(path, 'utf8'))
 
 const normalize = (text) => String(text ?? '').normalize('NFKC').replace(/\s+/g, '')
 
@@ -179,7 +182,8 @@ export function scienceMeasuredRecord(scores) {
 }
 
 function main(args) {
-  const ledger = readScienceHeldout()
+  const path = args.includes('--second') ? SCIENCE_HELDOUT2_PATH : SCIENCE_HELDOUT_PATH
+  const ledger = readScienceHeldout(path)
   const problems = scienceLedgerProblems(ledger)
   const fingerprint = scienceItemsFingerprint(ledger)
   const scores = scienceHeldoutScores(ledger)
@@ -187,12 +191,12 @@ function main(args) {
     if (ledger.baseline) problems.push('作業前の見込み点はもう押してある（押し直さない）')
     else {
       ledger.baseline = { fingerprint, scores: Object.fromEntries(Object.entries(scores).map(([id, score]) => [id, score.total])) }
-      writeFileSync(SCIENCE_HELDOUT_PATH, `${JSON.stringify(ledger, null, 2)}\n`)
+      writeFileSync(path, `${JSON.stringify(ledger, null, 2)}\n`)
     }
   }
   if (args.includes('--stamp-measured')) {
     ledger.measured = { note: ledger.measured?.note ?? '', ...scienceMeasuredRecord(scores) }
-    writeFileSync(SCIENCE_HELDOUT_PATH, `${JSON.stringify(ledger, null, 2)}\n`)
+    writeFileSync(path, `${JSON.stringify(ledger, null, 2)}\n`)
   }
   if (!ledger.baseline) problems.push('作業前の見込み点が台帳にない')
   else if (ledger.baseline.fingerprint !== fingerprint) problems.push('小問の中身が、作業前に押した指紋から変わっている')
