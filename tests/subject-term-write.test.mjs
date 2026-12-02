@@ -1,5 +1,5 @@
 // 社会の語句テストの「書いて答える」（依頼台帳 requests/2026-12-01-junior-social-80.json の term-write）。
-// 社会の全語句（中学3冊と高校4冊）を書いて答えられる：意味の文に語句そのものが入っていない、同じ冊にほかの語句と同じ意味の文がない、
+// 社会の全語句（中学3冊と高校4冊）と中学の理科の全語句を書いて答えられる：意味の文に語句そのものが入っていない、同じ冊にほかの語句と同じ意味の文がない、
 // 書いた語句（と別の書き方）が正解になり、どの書き方も同じ冊のほかの語句の正解にならない。中学の語句の別の書き方は、
 // 解説に「〜ともいう／〜ともよばれる」とある同じものの名前（愛称は入れない）。画面は 375px の Chromium で確かめる。
 import test, { after, before } from 'node:test'
@@ -13,11 +13,13 @@ const units = ALL_SUBJECT_UNITS.filter((unit) => TERM_WRITE_SUBJECTS.includes(un
 const terms = units.flatMap((unit) => unit.terms.map((term) => ({ ...term, book: unit.book })))
 const JUNIOR = ['geography', 'history', 'civics']
 
-test('書いて答えられるのは社会の全語句（中学3冊・高校4冊）', () => {
-  assert.deepEqual(TERM_WRITE_SUBJECTS, ['social'])
+test('書いて答えられるのは社会の全語句（中学3冊・高校4冊）と中学の理科の全語句', () => {
+  // 2026-12-03 に中学の理科の全語句（578語）も書いて答えられるようにした（requests/2026-12-02-choice-match-science-100.json）。
+  assert.deepEqual(TERM_WRITE_SUBJECTS, ['social', 'science'])
   // 2026-12-01 に中学の語句「紫式部」「平清盛」を足した（requests/2026-12-01-junior-social-100.json）。
-  assert.equal(terms.length, 4890)
+  assert.equal(terms.filter((term) => term.subject === 'social').length, 4890)
   assert.equal(terms.filter((term) => JUNIOR.includes(term.book)).length, 2906)
+  assert.equal(terms.filter((term) => term.subject === 'science').length, 578)
 })
 
 test('意味の文に語句そのもの（と別の書き方）が入っていない', () => {

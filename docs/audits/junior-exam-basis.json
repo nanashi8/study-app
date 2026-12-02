@@ -937,7 +937,7 @@
       "exam": "kanagawa-r8-sha",
       "part": "大問1 エ",
       "pattern": "EU以外にもさまざまな地域統合があることを調べ、地域統合の仕組みを比べる問題をもとに、北アメリカの3か国が結んでいる貿易協定を判断する形にした。",
-      "sha256": "83a9715b56daba8452772414409147b0fb7ad5893bdecd990c3a41ecc04fea83"
+      "sha256": "aa36ac545f31d99b755603d60a5ee4dfff008e2e1651e0d34291b8229bd616c2"
     },
     "geo-07-q15": {
       "exam": "kanagawa-r8t-sha",
@@ -2941,7 +2941,7 @@
       "exam": "tokyo-r6-sha",
       "part": "大問4 問1",
       "pattern": "明へ使者を派遣し、明の皇帝から「日本国王」に任命され、勘合を用いて朝貢の形式で貿易を行ったことを述べた文を、ほかの時代の文と比べて判断する問題をもとに、同じ時期に東アジアの中継貿易で栄えた国を判断する形にした。",
-      "sha256": "f6737f9a58909a4526522a7509b03fac958d402caf1bb70d0254fb7418534a50"
+      "sha256": "626ad12bee1f1c2172e9e924403eb04fee5147e1aa541ab3f6ab02e4fe96af28"
     },
     "his-07-q26": {
       "exam": "hiroshima-r7-sha",
@@ -2989,7 +2989,7 @@
       "exam": "kanagawa-r8-sha",
       "part": "大問2",
       "pattern": "15世紀や16世紀に新たな航路を開拓したヨーロッパ諸国が日本との貿易に参入したことを扱うレポートを読む大問。",
-      "sha256": "0b1767b3f4b7d226c33ba4522b736bae18391016dbb705d5a5eac2bad5f2bb87"
+      "sha256": "c762b69ec3aaa318eb81e42ce577d94a2ffed322820e258eab83873b002e4982"
     },
     "his-08-q17": {
       "exam": "kanagawa-r8-sha",
@@ -3169,7 +3169,7 @@
       "exam": "kanagawa-r7t-sha",
       "part": "大問3 オ",
       "pattern": "江戸時代の政治について、レポートの空欄に当てはまる人物（田沼意次・水野忠邦）と輸出品（俵物・砂糖・生糸）の組み合わせを選ぶ問題。",
-      "sha256": "4ef69a97ab6fced91d67a1b607bb17a7e2004481a2d4e7a5a8615cac7ce291e7"
+      "sha256": "9cf6079d6fe91371aa13be3f87044febcafe36ddca66b4751b719b0f0934796b"
     },
     "his-10-q13": {
       "exam": "kanagawa-r6-sha",
@@ -4111,7 +4111,7 @@
       "exam": "kanagawa-r7-sha",
       "part": "大問4",
       "pattern": "第二次世界大戦後のGHQの指示による民主化を扱うレポートを読む大問をもとに、戦争の指導者を裁いた裁判を判断する形にした。",
-      "sha256": "6b418b2801ee708ba09af7425c478c3c2df1ebf9e3b040754078601f54366e19"
+      "sha256": "a1c8e9f6f4e17e42163fa9bce6c438c29832da7461e3713d3610313c6fbc0ee8"
     },
     "his-19-q17": {
       "exam": "tokyo-r8-sha",
@@ -5149,7 +5149,7 @@
       "exam": "kanagawa-r8t-sha",
       "part": "大問6 ア",
       "pattern": "日本国憲法における規定について述べた文の組み合わせを選ぶ問題で、日本国憲法は最高裁判所長官の任命を内閣の仕事と定めているとする文などを扱う。",
-      "sha256": "2e35c4b6d3e57b61fdf719e4878b6f2ebc24b29d3c267270b8c06991f65af5f2"
+      "sha256": "1da6571c2c88398e7c2de3b47b63efc3294be7322481442b6869b1572655c226"
     },
     "civ-08-q20": {
       "exam": "kanagawa-r7t-sha",
@@ -5959,7 +5959,7 @@
       "exam": "kanagawa-r7-sha",
       "part": "大問7 エ",
       "pattern": "西アジアにおける主な紛争や戦争の資料と、日本の国際平和協力についての説明の資料から考えられることを選ぶ問題をもとに、紛争のあとに残された兵器の問題を判断する形にした。",
-      "sha256": "f44bdebde0be26df6e2fffe5a9519faf21359fa074350b8ed8ac9b2ee32f6456"
+      "sha256": "ffbad76a5ac1fdd534ee504d45afc68fb345bf9da2e722f9514fcdcba97683f2"
     },
     "civ-16-q19": {
       "exam": "kanagawa-r6-sha",
@@ -9799,7 +9799,7 @@
       "exam": "gunma-r7-ri",
       "part": "大問１ Ｄ⑵",
       "pattern": "放射線の一種であるX線を扱う問題をもとに、放射線のもつ性質の名前を判断する形にした。",
-      "sha256": "87b71b6c2a4d518ecc4d0aa96534db43058c4d71504a1e4d694de2cb2860c6bf"
+      "sha256": "fc11a68e8cd3a4289d55968345959bdb8b8b17e4ee05e7e019ec770209c7860f"
     },
     "sc2-14-q10": {
       "exam": "tokyo-r2-ri",
@@ -11701,7 +11701,7 @@
       "exam": "kanagawa-r6t-ri",
       "part": "大問8",
       "pattern": "明け方の空に見えた金星・木星・恒星などの観察を扱う問題をもとに、宇宙での距離の単位を判断する形にした。",
-      "sha256": "6e2564aeb3db7375758d399f6339e6b457b4e2076537c4e34e388b077e54a555"
+      "sha256": "8ec7becde4c258144daa2fc5c5b3f32c1f2b91416d8c05e7f7c5dece9bfa66b5"
     },
     "sc3-12-q28": {
       "exam": "kanagawa-r6t-ri",
@@ -12139,7 +12139,7 @@
       "exam": "kanagawa-r6-ri",
       "part": "大問4 ウ",
       "pattern": "発電効率を高くするくふうを扱う問題をもとに、発電のときに出る熱を利用するしくみを判断する形にした。",
-      "sha256": "c655473c0f5cfb2aa686411387bc55737cea2be061ae76d6c344869610363135"
+      "sha256": "cc0e3333fb94d50c014b31fd7dc18ec12d4fd4ce717d19153189044042e36438"
     },
     "sc3-15-q32": {
       "exam": "kanagawa-r6-ri",

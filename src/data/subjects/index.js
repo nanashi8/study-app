@@ -22,6 +22,10 @@ import { CIVICS_WRITTEN_QUESTIONS } from './civicsWritten.js'
 import { GEOGRAPHY_MATERIAL_QUESTIONS } from './geographyMaterial.js'
 import { HISTORY_MATERIAL_QUESTIONS } from './historyMaterial.js'
 import { CIVICS_MATERIAL_QUESTIONS } from './civicsMaterial.js'
+import { SCIENCE1_ADDED_QUESTIONS, SCIENCE1_ADDED_TERMS } from './science1Added.js'
+import { SCIENCE2_ADDED_QUESTIONS, SCIENCE2_ADDED_TERMS } from './science2Added.js'
+import { SCIENCE3_ADDED_QUESTIONS, SCIENCE3_ADDED_TERMS } from './science3Added.js'
+import { SCIENCE_DIAGRAM_QUESTIONS } from './scienceAddedDiagrams.js'
 import { GEOGRAPHY_EXTRA_TERMS } from './geographyTerms.js'
 import { HISTORY_EXTRA_TERMS } from './historyTerms.js'
 import { CIVICS_EXTRA_TERMS } from './civicsTerms.js'
@@ -72,6 +76,10 @@ const EXTRA_TERM_SOURCES = Object.freeze({
   ...GEOGRAPHY_EXTRA_TERMS,
   ...HISTORY_EXTRA_TERMS,
   ...CIVICS_EXTRA_TERMS,
+  // 中学の理科の、入試の形で広げた語句（science1Added.js〜science3Added.js）。
+  ...SCIENCE1_ADDED_TERMS,
+  ...SCIENCE2_ADDED_TERMS,
+  ...SCIENCE3_ADDED_TERMS,
 })
 
 /** 単元の重要語句の続き。 */
@@ -89,6 +97,16 @@ const MATERIAL_SOURCES = Object.freeze({
 
 /** 単元の、資料を読んで答える問題の並び（資料を読む問題17問と資料を読んで書く問題10問）。 */
 export const materialSourceQuestions = (unitId) => MATERIAL_SOURCES[unitId] ?? []
+
+// 中学の理科の、入試の形で広げた問題（単元ID → 問題。用語・図を読む・計算・式を組み立てる・文で書く）。単元の問題のいちばん後ろに続く。
+const SCIENCE_ADDED_SOURCES = Object.freeze({
+  ...SCIENCE1_ADDED_QUESTIONS,
+  ...SCIENCE2_ADDED_QUESTIONS,
+  ...SCIENCE3_ADDED_QUESTIONS,
+})
+
+/** 単元の、入試の形で広げた理科の問題の並び。 */
+export const scienceAddedQuestions = (unitId) => [...(SCIENCE_ADDED_SOURCES[unitId] ?? []), ...(SCIENCE_DIAGRAM_QUESTIONS[unitId] ?? [])]
 
 const pad2 = (number) => String(number).padStart(2, '0')
 
@@ -170,7 +188,7 @@ function finalizeUnit(subject, bookId, source, order) {
     points: Object.freeze((source.points ?? []).map((point) => Object.freeze({ ...point }))),
   }
   unit.terms = Object.freeze([...(source.terms ?? []), ...extraSourceTerms(source.id)].map((entry, index) => finalizeTerm(unit, entry, index)))
-  unit.questions = Object.freeze([...(source.questions ?? []), ...examSourceQuestions(source.id), ...writtenSourceQuestions(source.id), ...materialSourceQuestions(source.id)].map((question, index) => finalizeQuestion(unit, question, index)))
+  unit.questions = Object.freeze([...(source.questions ?? []), ...examSourceQuestions(source.id), ...writtenSourceQuestions(source.id), ...materialSourceQuestions(source.id), ...scienceAddedQuestions(source.id)].map((question, index) => finalizeQuestion(unit, question, index)))
   return Object.freeze(unit)
 }
 
@@ -303,7 +321,7 @@ export function checkTermWrite(term, text) {
 }
 
 /** 語句を書いて答えられる教科（意味の文に語句が入っていないことを全語句で確かめた教科）。 */
-export const TERM_WRITE_SUBJECTS = Object.freeze(['social'])
+export const TERM_WRITE_SUBJECTS = Object.freeze(['social', 'science'])
 
 // ── 出題の選び方（全教材共通の出題順・出題バランス） ─────────────────────────────
 

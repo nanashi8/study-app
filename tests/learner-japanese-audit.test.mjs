@@ -174,7 +174,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-11-27、語形変化を約5語の活用表の3か所の空所を埋める問題にまとめた部品（src/components/InflectionTableExercise.jsx）で
   // 384 ファイルになった（requests/2026-11-27-inflection-table-quiz.json）。
   // 2026-12-01、史料と地形図の図の部品（src/components/SubjectSourceFigures.jsx）で 385 ファイルになった（requests/2026-12-01-junior-social-100.json）。
-  assert.equal(result.learnerFiles, 385)
+  // 2026-12-03、天気図の部品（src/components/SubjectWeatherMap.jsx）で 386 ファイルになった（requests/2026-12-02-choice-match-science-100.json）。
+  assert.equal(result.learnerFiles, 386)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -228,7 +229,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 演習の「文で書く」形と語句テストの「書いて答える」の文言を足して 19010 になった（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、史料と地形図の図の部品の文言（地図記号の名前など）で 19012 になった（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、単元のページの「資料で学ぶ」の一覧と、演習の「資料　設問 k／n」の文言で 19042 になった（requests/2026-12-01-material-sets.json）。
-  assert.equal(result.learnerJapaneseEntries, 19042)
+  // 2026-12-03、天気図の部品の文言（天気図・高・低）で 19045 になった（requests/2026-12-02-choice-match-science-100.json）。
+  assert.equal(result.learnerJapaneseEntries, 19045)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -246,7 +248,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-01、文で書く形と書いて答える語句テストの文言で、重複なしが 14067 から 14089 になった（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、史料と地形図の図の部品の文言で、重複なしが 14089 から 14090 になった（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、「資料で学ぶ」の一覧（資料の型の名前など）と演習の資料の文言で、重複なしが 14090 から 14108 になった（requests/2026-12-01-material-sets.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14108)
+  // 2026-12-03、天気図の部品の文言で 14109 になった（requests/2026-12-02-choice-match-science-100.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14109)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -271,7 +274,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 史料と地形図の図の部品（src/components/SubjectSourceFigures.jsx）で 948 から 952 ファイルになった（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、単元ごとの足した設問の数（src/data/subjects/materialAdded.js）で 953 ファイルになった（requests/2026-12-01-material-sets.json）。
   // 2026-12-01、語句の種類の台帳（src/data/subjects/termKinds.js）で 954 ファイルになった（requests/2026-12-01-term-quiz-same-kind.json）。
-  assert.equal(result.sourceFiles, 954)
+  // 2026-12-03、理科を入試の形で広げた教材（src/data/subjects の science1Added・science2Added・science3Added・scienceAddedDiagrams・
+  // scienceAddedForms）と天気図の部品（src/components/SubjectWeatherMap.jsx）で 960 ファイルになった（requests/2026-12-02-choice-match-science-100.json）。
+  assert.equal(result.sourceFiles, 960)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -305,7 +310,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-01、資料ごとに設問を2つ以上にするため選ぶ設問567問（問題文・読み取り方・選択肢の説明・解説）と、図をまとめた資料・
   // 「資料で学ぶ」の画面の文言で 353757 から 364642 になった（requests/2026-12-01-material-sets.json）。
   // 2026-12-01、語句の種類の名前（TERM_KIND_LABELS）とその説明で 364642 から 364680 になった（requests/2026-12-01-term-quiz-same-kind.json）。
-  assert.equal(result.sourceJapaneseEntries, 364680)
+  // 2026-12-02、問いと選択肢の種類が合わない47問の選択肢と説明を書き直して 364680 から 364683 になった（requests/2026-12-02-choice-match-science-100.json）。
+  // 2026-12-03、理科に入試の形の問題409問と語句76語、天気図の部品を足して 368609 になった（requests/2026-12-02-choice-match-science-100.json）。
+  assert.equal(result.sourceJapaneseEntries, 368609)
   assert.equal(result.issues.length, 0)
 })
 

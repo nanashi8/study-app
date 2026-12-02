@@ -139,7 +139,8 @@ test('入試の段の全問（中学の全102単元）：開いて正解で答�
   // 2026-12-01 に社会の資料の問題27問を足した（requests/2026-12-01-junior-social-100.json）。
   // 同じ日、資料ごとに設問を2つ以上にするため、社会に選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
   assert.equal(juniorUnits.length, 102)
-  assert.equal(examQuestions.length, 58 * (3 + 17 + 10 + 17 + 10) + 567 + 44 * (3 + 23))
+  // 2026-12-03、理科の全44単元に入試の形の問題409問を足した（requests/2026-12-02-choice-match-science-100.json）。
+  assert.equal(examQuestions.length, 58 * (3 + 17 + 10 + 17 + 10) + 567 + 44 * (3 + 23) + 409)
   // 演習は1回に10問までなので、単元ごとに10問ずつ開く。
   const decks = juniorUnits.flatMap((unit) => {
     const all = unit.questions.filter((question) => question.level === 'exam')

@@ -17,6 +17,8 @@
 // 2026-12-01、中学の社会の全58単元に資料を読む問題986問・資料を読んで書く問題580問と語句2語（紫式部・平清盛）を足し、全体は
 //    27,689件から29,257件になった。高校の冊にもある語句が1組ふえ、中学と高校の社会の冊で学ぶ語句は1349組から1350組
 //    （候補は1647組から1648組。requests/2026-12-01-junior-social-100.json）。
+// 2026-12-03、中学の理科に入試の形の問題409問と語句76語を足し、全体は29,824件から30,309件になった。社会と理科の両方で学ぶ
+//    語句は56組から57組（候補は1648組から1649組。requests/2026-12-02-choice-match-science-100.json）。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
@@ -24,10 +26,10 @@ import { surveyContentOverlaps } from '../scripts/checks/content-overlap-survey.
 
 const result = surveyContentOverlaps()
 
-test('段の作り：17教材29,824件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
+test('段の作り：17教材30,309件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
   assert.deepEqual(result.problems, [])
   assert.equal(result.structure.length, 17)
-  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567)
+  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76)
   for (const content of result.structure) {
     assert.deepEqual(content.duplicateIds, [], `${content.label}: id の重なり`)
     for (const axis of content.axes) assert.deepEqual(axis.bad, [], `${content.label}: ${axis.name}`)
@@ -56,7 +58,7 @@ test('段の作り：17教材29,824件が、どの軸でもちょうど1つの�
   )
 })
 
-test('項目の重複：候補1648組をすべて分けてあり、二重登録3組・別の形11組・社会と理科の両方で学ぶ語句56組・中学と高校の社会の冊、高校の社会の冊どうしで学ぶ語句1350組', () => {
+test('項目の重複：候補1649組をすべて分けてあり、二重登録3組・別の形11組・社会と理科の両方で学ぶ語句57組・中学と高校の社会の冊、高校の社会の冊どうしで学ぶ語句1350組', () => {
   const rows = result.overlaps.sets.filter((set) => set.candidates)
     .map((set) => [set.label, set.candidates, set.duplicate.length, set.form.length, set.same.length, set.different])
   assert.deepEqual(rows, [
@@ -65,7 +67,7 @@ test('項目の重複：候補1648組をすべて分けてあり、二重登録3
     ['英文法', 5, 2, 1, 0, 2],
     ['語源', 12, 0, 0, 0, 12],
     ['社会の重要語句', 1350, 0, 0, 1350, 0],
-    ['社会の語句 × 理科の語句', 59, 0, 0, 56, 3],
+    ['社会の語句 × 理科の語句', 60, 0, 0, 57, 3],
   ])
   const keys = (kind) => result.overlaps.sets.flatMap((set) => set[kind].map((pair) => pair.key)).sort()
   assert.deepEqual(keys('duplicate'), [
