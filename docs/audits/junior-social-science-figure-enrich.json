@@ -1094,7 +1094,7 @@
     },
     "gso-02#2": {
       "decision": "visual",
-      "sha256": "7bbfddd4f6104467e590ad870e01746d16ad60173016e2ac810179f53c03e406"
+      "sha256": "f748199faf481193c95e86e7b7b9ab99c3ac68824898baa1a6f9ce227e40adf5"
     },
     "gso-02#3": {
       "decision": "text",
@@ -1156,7 +1156,7 @@
     },
     "gso-04#3": {
       "decision": "visual",
-      "sha256": "70a4d519abe0aa052098c027ac71b1bcab06ccca4625f087b7fd7f48b251db89"
+      "sha256": "039e04633d1c529433fef28a39ec8e7a914d1c6295bddb694dd1aff9020a9d05"
     },
     "gso-04#4": {
       "decision": "text",
@@ -1427,7 +1427,7 @@
     "gso-14#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "5dd71471a13edcdcf7649a8b25454e13063246af5f34c7f96e07175493649df1"
+      "sha256": "8ae5e40c7a14cdc6d67bd5a00bcc2b833521aa5e706c1964302bbc8250767700"
     },
     "gso-14#3": {
       "decision": "text",
@@ -1483,7 +1483,7 @@
     "gso-16#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "25ba5684172f62e089dd15d66d3d630b14cd60d21463bf84925ebc267d6a0d0f"
+      "sha256": "a249cc7aef6949206aba28a712fb1833f34bf98c84008eea564ba7fec6a21b0e"
     },
     "gso-16#3": {
       "decision": "visual",
@@ -1554,7 +1554,7 @@
     "gso-18#5": {
       "decision": "text",
       "reason": "土砂災害・ようす・おもな前ぶれを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6cf6f8fdc9b5041b75e9660bb3fd205851041fbe4a627811b3c676335bc0b077"
+      "sha256": "a5adac03c2ed7078767e26e4794ca7551b23d3cf29bf7562cd18fde041e6c05b"
     },
     "gso-18#6": {
       "decision": "text",
@@ -1573,7 +1573,7 @@
     "gso-19#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "f4067f2f2ec42a8279e22f9bba18a1d4c11fb40dbad7ba35480b8a21affba50d"
+      "sha256": "c0136429b0895fe6ed039c0cbc302373819d3824906a5eb78a43872a159218a1"
     },
     "gso-19#4": {
       "decision": "text",
@@ -1802,7 +1802,7 @@
     "gtk-09#1": {
       "decision": "text",
       "reason": "「経済の発展と産業の中心の移り変わり」を順にたどる流れ図と、産業・おもな業種を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "338731b75bd7cc28ac019e2dd1daf20f17171be220b7e971cf2509b124074947"
+      "sha256": "6fef071c76ed7be516d63eb2956f04c49330293b7991023db3a8ef752263decd"
     },
     "gtk-09#2": {
       "decision": "text",
@@ -2233,7 +2233,7 @@
     },
     "gtk-28#3": {
       "decision": "visual",
-      "sha256": "a4e424ffa43feb295d3d8c43d1c1bc45af8d5151f50f3a7105f973e73df58fcc"
+      "sha256": "2b2f5cc5f9fe7057ffeb8bb3b8398c6e1bcbb3fdca85b84769a90ea3ee2fcf87"
     },
     "gtk-28#4": {
       "decision": "text",
@@ -2714,7 +2714,7 @@
     },
     "hso-01#2": {
       "decision": "visual",
-      "sha256": "27e09f00520985e73ca9c115126babd6acbce16c60759afcc2dbbe1f064d0a71"
+      "sha256": "be58e249492f32c987664b189d5217fa12eb0ace36815c57dd3309307c25c27e"
     },
     "hso-01#3": {
       "decision": "text",
@@ -2814,7 +2814,7 @@
     },
     "hso-04#5": {
       "decision": "visual",
-      "sha256": "75caedfd3883cb3e79495a28e83980773e4300fef3a393a367eef3d3f50eda80"
+      "sha256": "654e2a0091f5bbfbea240f26e3667249acaa49641560ac667bce985323fa3bff"
     },
     "hso-04#6": {
       "decision": "text",
@@ -2974,7 +2974,7 @@
     "hso-10#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "d209875e199e9cd674c87cb5fb16bab4c598a69358a8218ac3ebdbf21acc4865"
+      "sha256": "847dd8dd5bcccd5e235f9cd39135de7a0becf649bba3c231e3419d025977791f"
     },
     "hso-10#3": {
       "decision": "text",
@@ -3149,7 +3149,7 @@
     },
     "hso-16#3": {
       "decision": "visual",
-      "sha256": "91322ae6c44f9351d630f9f37850a527b1b7e5db447d617a1bd448e1ad39654a"
+      "sha256": "6eac0f6f73f057d4dabce8bec31d6477c30cb27528df1999554528cfb7fb9141"
     },
     "hso-16#4": {
       "decision": "text",
@@ -3344,7 +3344,7 @@
     },
     "hso-23#1": {
       "decision": "visual",
-      "sha256": "bc5ce8e662e6fad7bbf7a0f25e0e8c7279c0fa96b7510236c574366ecda7472e"
+      "sha256": "dfa54d2e3be401e3bc90bb884092d1fa5325e4d801f78a31ebf4462017a7b505"
     },
     "hso-23#2": {
       "decision": "text",
@@ -3897,7 +3897,7 @@
     },
     "jtk-04#5": {
       "decision": "visual",
-      "sha256": "1f2f7b6e250f4f740ed0ff767a30d9722ba43556c11d98267a557dbcfdc49705"
+      "sha256": "509d771028507193c58474471e15e077479f53e8f89c62d108ef601e9aa0d24a"
     },
     "jtk-05#1": {
       "decision": "text",
@@ -4000,15 +4000,15 @@
     "jtk-09#2": {
       "decision": "text",
       "reason": "天皇・おもな出来事・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "7947b200e4d96f0f33fc0ef94bec5daaae9943cae3b46bce0558e8a2d8cf55a6"
+      "sha256": "e408c41d4019ea2613d0ea11dfc0775977eae5d5685a670e8841f851c903c109"
     },
     "jtk-09#3": {
       "decision": "visual",
-      "sha256": "df1a70e12981a37b84366babffd75da6c68d0cee78ef48300e0d7d54a2ee9a2e"
+      "sha256": "e87e31c8ca5779a7294ac6c4c575050f029753df5212acc6bcc6918c87bdd4ca"
     },
     "jtk-09#4": {
       "decision": "visual",
-      "sha256": "a1f940d4ac812f5d5300e1fc34387dc7e14f4a1f86e4ef8676ed154047e79471"
+      "sha256": "fd5faf0c5a4628b568649b0f92a08fee22c55f6ccca4ba5243d825118dec3753"
     },
     "jtk-09#5": {
       "decision": "text",
@@ -4117,7 +4117,7 @@
     "jtk-14#4": {
       "decision": "text",
       "reason": "朝廷・幕府を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "55887c53830b3d60389e167b9495c975188a697390986a7af0e370c252315972"
+      "sha256": "78ed176bb5eee6ff9881e0c285877aef010972d3a668d39e92141b76fc55257f"
     },
     "jtk-14#5": {
       "decision": "text",
@@ -4311,7 +4311,7 @@
     },
     "jtk-23#1": {
       "decision": "visual",
-      "sha256": "30aa0451fbb40a26e5aebbac8531104abbee54915eaea1e39a5b331d7bbbde43"
+      "sha256": "1fed89a8c6f6e01b193b74c74293af9055d49dc1e9f6466fc1ac80d7dc144c3e"
     },
     "jtk-23#2": {
       "decision": "text",
@@ -4340,7 +4340,7 @@
     "jtk-24#2": {
       "decision": "text",
       "reason": "大名の種類・内容・配置を行ごとに見比べる表と、「大名を統制する法」を順にたどる流れ図が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "1b9ffa136c41ba03a38c781a91f5e8cb11c33769c9fce150d8f3eda5081b89d1"
+      "sha256": "694ba928c91fe2ceba54b266733d6bce31cde0bcd1e567766d6acbc8c79cfe27"
     },
     "jtk-24#3": {
       "decision": "visual",
@@ -4371,7 +4371,7 @@
     "jtk-25#4": {
       "decision": "text",
       "reason": "土地の種類・江戸の土地にしめる割合（およそ）を行ごとに見比べる表と、町人・内容を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "33b6903fd4fd6b03dc0c71c001a311681766af8d2d0df479bed42bb4dcd7eb69"
+      "sha256": "43cf6058f25da6df135f110bc9d3b87cfab1c731feceb8d264369e4bc4391875"
     },
     "jtk-25#5": {
       "decision": "text",

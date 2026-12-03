@@ -7,10 +7,12 @@
 //   ・読みがな（ruby）と図の数が、黒塗りの前後で変わらない
 //   ・黒塗りの間も、全部見たときも、横にはみ出さない
 // を確かめる。
+// 2026-12-03 利用者「高校の社会も同じように黒塗りの品質を監査しなさい。」（requests/2026-12-03-high-social-mask-quality.json の hs-mask-screen）
+// から、高校の社会（地理総合・歴史総合・地理探究・日本史探究）の全139単元のページも同じように確かめる（あわせて241単元）。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { startSubjectScreens } from './subject-screen-harness.mjs'
-import { juniorUnits } from '../scripts/checks/subject-point-coverage.mjs'
+import { maskUnits } from '../scripts/checks/subject-point-mask-quality.mjs'
 
 let screens
 
@@ -39,9 +41,9 @@ const pointsState = () => screens.page.evaluate(() => {
   }
 })
 
-test('全102単元の要点で、黒塗り・押して見る・もう一度押して隠す・全部見る・全部隠すが働き、375pxではみ出さない', { timeout: 30 * 60_000 }, async () => {
-  const units = juniorUnits()
-  assert.equal(units.length, 102)
+test('中学102単元と高校の社会139単元の要点で、黒塗り・押して見る・もう一度押して隠す・全部見る・全部隠すが働き、375pxではみ出さない', { timeout: 30 * 60_000 }, async () => {
+  const units = maskUnits()
+  assert.equal(units.length, 241)
   const { page, open, settle, overflow } = screens
   const problems = []
   for (const unit of units) {

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 中学の社会・理科の要点の黒塗りの品質（依頼台帳 requests/2026-12-03-subject-point-mask-quality.json）。
 // 2026-12-03 利用者「黒塗りが多すぎて、範囲が広すぎて、黒塗り部分を答えられない問題があるのではないか」。
-// 黒塗りは、見える部分を手がかりに答えを思い出すためのもの。次の決まりを全102単元の要点の全文で確かめる。
+// 黒塗りは、見える部分を手がかりに答えを思い出すためのもの。次の決まりを全102単元と高校の社会の全139単元の要点の全文で確かめる。
 //   1. 短い語句だけを隠す：1か所の黒塗りは20字以下（文をまるごと隠さない）
 //   2. 手がかりが残る：文（。で区切る）の黒塗りの字数は、その文の見える内容の字数以下。黒塗りのある文には見える語が4字以上
 //   3. 黒塗りどうしを記号（→・、など）だけでつながない（間に見える語をはさむ）
@@ -17,10 +17,16 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { maskSegments, pointHeadingMarks } from '../../src/lib/subjectPointMask.js'
+import { ALL_SUBJECT_UNITS } from '../../src/data/subjects/index.js'
 import { juniorUnits } from './subject-point-coverage.mjs'
 import { stop } from '../stop.mjs'
 
 const ROOT = new URL('../../', import.meta.url)
+// 高校の社会（2026-12-03 利用者「高校の社会も同じように黒塗りの品質を監査しなさい。」requests/2026-12-03-high-social-mask-quality.json）。
+export const HIGH_SOCIAL_BOOKS = Object.freeze(['geoSogo', 'hisSogo', 'geoTankyu', 'jhsTankyu'])
+export const highSocialUnits = () => ALL_SUBJECT_UNITS.filter((unit) => HIGH_SOCIAL_BOOKS.includes(unit.book))
+/** 黒塗りの品質を確かめる単元：中学の社会・理科102と高校の社会139。 */
+export const maskUnits = () => [...juniorUnits(), ...highSocialUnits()]
 export const MASK_REVIEW_PATH = new URL('docs/audits/subject-point-mask-review.json', ROOT)
 export const MAX_MASK_LENGTH = 20
 export const MIN_VISIBLE_CUE = 4
@@ -80,7 +86,7 @@ function givesAway(phrase, visible, show) {
 }
 
 /** 決まりごとの食いちがい：{ rule, where, text }。 */
-export function maskQualityProblems(review = readMaskReview(), units = juniorUnits()) {
+export function maskQualityProblems(review = readMaskReview(), units = maskUnits()) {
   const problems = []
   for (const unit of units) {
     const lines = maskLines(unit)
@@ -143,7 +149,7 @@ if (runDirectly) {
   const [mode, ...args] = process.argv.slice(2)
   const review = readMaskReview()
   if (mode === '--unit') {
-    const unit = juniorUnits().find((item) => item.id === args[0])
+    const unit = maskUnits().find((item) => item.id === args[0])
     if (!unit) { console.log(`単元 ${args[0]} がない`); stop(1) }
     const problems = maskQualityProblems({ lines: {} }, [unit]).filter((problem) => problem.rule !== 'read')
     console.log(`# ${unit.id} ${unit.title}`)
@@ -154,10 +160,10 @@ if (runDirectly) {
       console.log(`${line.at}${marks.length ? ` ⚠${[...new Set(marks)].join(',')}` : ''} ${shown}`)
     }
   } else if (mode === '--stamp') {
-    review.readMe = '中学の社会・理科の全102単元の要点の全文を、黒塗りの見え方で1文ずつ読み、見える部分を手がかりに黒塗りを答えられるか（範囲・手がかり・答えが一つに決まるか）を判断して直した記録。lines は文ごとの指紋（文・本文で隠す語句・黒塗りになる語句）。文を変えたら、読み直して node scripts/checks/subject-point-mask-quality.mjs --stamp <単元ID>。'
+    review.readMe = '中学の社会・理科の全102単元と高校の社会（地理総合・歴史総合・地理探究・日本史探究）の全139単元の要点の全文を、黒塗りの見え方で1文ずつ読み、見える部分を手がかりに黒塗りを答えられるか（範囲・手がかり・答えが一つに決まるか）を判断して直した記録。lines は文ごとの指紋（文・本文で隠す語句・黒塗りになる語句）。文を変えたら、読み直して node scripts/checks/subject-point-mask-quality.mjs --stamp <単元ID>。'
     review.lines ??= {}
     for (const id of args) {
-      const unit = juniorUnits().find((item) => item.id === id)
+      const unit = maskUnits().find((item) => item.id === id)
       if (!unit) { console.log(`単元 ${id} がない`); stop(1) }
       for (const key of Object.keys(review.lines)) if (key.startsWith(`${id}:`)) delete review.lines[key]
       for (const line of maskLines(unit)) review.lines[`${unit.id}:${line.at}`] = lineFingerprint(unit, line)
@@ -174,9 +180,9 @@ if (runDirectly) {
       console.log(`■ ${RULE_LABELS[rule]}：${list.length}件`)
       if (rule !== 'read' || showRead) for (const problem of list.slice(0, 5)) console.log(`  - ${problem.where} ${problem.text}`)
     }
-    const units = juniorUnits()
+    const units = maskUnits()
     const lineCount = units.reduce((sum, unit) => sum + maskLines(unit).length, 0)
-    console.log(problems.length ? `❌ ${problems.length}件` : `✅ 中学の社会・理科の全${units.length}単元・要点の全${lineCount}文の黒塗りが、短い語句・手がかりつきで、読んで判断した記録と一致`)
+    console.log(problems.length ? `❌ ${problems.length}件` : `✅ 中学の社会・理科と高校の社会の全${units.length}単元・要点の全${lineCount}文の黒塗りが、短い語句・手がかりつきで、読んで判断した記録と一致`)
     process.exitCode = problems.length ? 1 : 0
   }
 }

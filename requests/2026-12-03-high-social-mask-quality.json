@@ -1,0 +1,60 @@
+{
+  "id": "2026-12-03-high-social-mask-quality",
+  "title": "高校の社会（地理総合・歴史総合・地理探究・日本史探究）の要点の黒塗りを、中学と同じ決まりで全件監査して直す",
+  "asked": [
+    "高校の社会も同じように黒塗りの品質を監査しなさい。"
+  ],
+  "sessions": [
+    "0961e66c-b218-4774-8cac-f2882f361257"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "hs-mask-short-phrases",
+      "text": "黒塗りは語句だけにする。1か所の黒塗りは20字以下で、文や文の大半をまるごと隠さない",
+      "population": "高校の社会の全139単元（地理総合20・歴史総合38・地理探究29・日本史探究52）の要点の全文（作業前 本文761文。書き足した文はない）の黒塗りすべて",
+      "check": "node --test tests/subject-point-mask-quality.test.mjs",
+      "status": "done",
+      "result": "全139単元・761文の黒塗りを確かめ、20字をこえる黒塗りは作業前から0件（黒塗りは単元の語句の自動の隠しだけで、文をまるごと隠す所はない）"
+    },
+    {
+      "id": "hs-mask-cue-remains",
+      "text": "どの黒塗りにも、同じ文の見える部分に答えを思い出す手がかりが残る：文の黒塗りの字数は文の内容の字数の半分以下、黒塗りの文には見える語が4字以上あり、黒塗りどうしは記号（→・、など）だけでつながらず見える語をはさむ",
+      "population": "高校の社会の全139単元の要点の全文（作業前 761文。記号だけでつながる所 22・黒塗りが半分をこえる文 3・見える語が4字未満の文 1）",
+      "check": "node --test tests/subject-point-mask-quality.test.mjs",
+      "status": "done",
+      "result": "作業前の違反26件（記号だけでつながる22・黒塗りが半分をこえる3・見える語が4字未満1）を、21要点の本文を「AやB」「〜する A」「この〜を A という」に言いかえて0件にした"
+    },
+    {
+      "id": "hs-mask-no-giveaway",
+      "text": "黒塗りにした語句が、同じ要点の見える所（見出し・本文）にそのまま出て、答えが見えてしまうことがない。見出しも、その要点で隠れる語句を同じように隠す",
+      "population": "高校の社会の全139単元の要点（761要点）の見出しと本文の黒塗りすべて",
+      "check": "node --test tests/subject-point-mask-quality.test.mjs",
+      "status": "done",
+      "result": "761要点の見出しと本文で、隠した語が見える所に出るのは作業前から0件。見出しは、その要点で隠れる語句を同じように隠す（761のうち228か所、61はまるごと黒）"
+    },
+    {
+      "id": "hs-mask-read-all",
+      "text": "全要点の文を、黒塗りにした見え方で1文ずつ読み、黒塗りを見て答えを思い出せるか（手がかり・範囲・答えが一つに決まるか・別の語の中の一部だけが隠れていないか）を判断して直した記録を、文の指紋つきで台帳に残す。文が変わったら読み直すまで止まる",
+      "population": "高校の社会の全139単元の要点の全文（761文）",
+      "check": "node --test tests/subject-point-mask-quality.test.mjs",
+      "status": "done",
+      "result": "全139単元・761文を黒塗りの見え方で1文ずつ読み、文の指紋を docs/audits/subject-point-mask-review.json に押した（中学と合わせて241単元・3,754文）"
+    },
+    {
+      "id": "hs-mask-screen",
+      "text": "単元のページで黒塗りに切り替えると、要点の黒塗りがすべて黒い帯で隠れ、押すとそこだけ見え、全部見る・全部隠すが効き、375px で横にはみ出さない",
+      "population": "高校の社会の全139単元の要点のページ（中学102単元とあわせて241単元）",
+      "check": "node --test tests/subject-point-blackout-screen.test.mjs",
+      "status": "done",
+      "result": "375pxの画面で中学102単元と高校の社会139単元（計241単元）を開き、黒塗り・1か所押して見る・もう一度押して隠す・全部見る・全部隠す・はみ出しなしを確かめた（node --test tests/subject-point-blackout-screen.test.mjs が通過）"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/subject-point-mask-quality.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

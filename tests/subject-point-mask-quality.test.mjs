@@ -10,11 +10,13 @@
 //   figure … 書き足した文が、要点に出ていない図・表の記号（地図のA・表のXなど）を手がかりにしない
 //   giveaway … 黒塗りの語句が、同じ要点の見える所（見出し・本文・書き足した文）に出ない
 //   read … 全文を黒塗りの見え方で読んで判断した記録（文の指紋）が docs/audits/subject-point-mask-review.json にある
+// 2026-12-03 利用者「高校の社会も同じように黒塗りの品質を監査しなさい。」（requests/2026-12-03-high-social-mask-quality.json）。
+// 母集団：高校の社会（地理総合20・歴史総合38・地理探究29・日本史探究52）の全139単元の要点の本文761文と見出し761。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { maskSegments, pointHeadingMarks } from '../src/lib/subjectPointMask.js'
 import { juniorUnits } from '../scripts/checks/subject-point-coverage.mjs'
-import { maskLines, maskQualityProblems, readMaskReview } from '../scripts/checks/subject-point-mask-quality.mjs'
+import { highSocialUnits, maskLines, maskQualityProblems, maskUnits, readMaskReview } from '../scripts/checks/subject-point-mask-quality.mjs'
 
 test('全102単元の要点の全文が、短い黒塗り・手がかりつき・答えが見えない形で、読んだ記録と一致する', () => {
   const units = juniorUnits()
@@ -22,9 +24,22 @@ test('全102単元の要点の全文が、短い黒塗り・手がかりつき�
   const lines = units.flatMap((unit) => maskLines(unit))
   assert.equal(lines.filter((line) => line.at.endsWith('.b')).length, 538)
   assert.ok(lines.length >= 2993, `文 ${lines.length}`)
-  const problems = maskQualityProblems()
+  const problems = maskQualityProblems(readMaskReview(), units)
   assert.deepEqual(problems.slice(0, 20), [], `食いちがい ${problems.length}件`)
-  assert.equal(Object.keys(readMaskReview().lines).length, lines.length)
+})
+
+test('高校の社会の全139単元の要点の全文も、同じ決まりの黒塗りで、読んだ記録と一致する', () => {
+  const units = highSocialUnits()
+  assert.equal(units.length, 139)
+  const byBook = Object.fromEntries(['geoSogo', 'hisSogo', 'geoTankyu', 'jhsTankyu'].map((book) => [book, units.filter((unit) => unit.book === book).length]))
+  assert.deepEqual(byBook, { geoSogo: 20, hisSogo: 38, geoTankyu: 29, jhsTankyu: 52 })
+  const lines = units.flatMap((unit) => maskLines(unit))
+  assert.equal(lines.filter((line) => line.at.endsWith('.b')).length, 761)
+  const problems = maskQualityProblems(readMaskReview(), units)
+  assert.deepEqual(problems.slice(0, 20), [], `食いちがい ${problems.length}件`)
+  // 読んだ記録は、中学と高校の全文ちょうど（余りも足りないものもない）。
+  const all = maskUnits().flatMap((unit) => maskLines(unit).map((line) => `${unit.id}:${line.at}`))
+  assert.deepEqual(Object.keys(readMaskReview().lines).sort(), all.sort())
 })
 
 test('決まりが、隠しすぎ・手がかりなし・記号だけのつながり・図の記号・見出しに出る答えを見つける', () => {

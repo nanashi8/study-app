@@ -784,7 +784,7 @@
     },
     "gso-02#2": {
       "decision": "figure",
-      "sha256": "af198c5994377c14c9b48a0ad682894a7f8ec272d60cdc2839f0bdd9904df431"
+      "sha256": "bfdc173b9e401558122f7333f844e8a8fee4e85fbba3203b737ddb2cc52eab0b"
     },
     "gso-02#3": {
       "decision": "figure",
@@ -836,7 +836,7 @@
     },
     "gso-04#3": {
       "decision": "figure",
-      "sha256": "161fd22c69f0338eb57f67d899fee625ea13dccbeac74c3e5400fc307ac56ddb"
+      "sha256": "243cbe9a24665191f7a13419ee28871988d7520812ebc237ce5ac46de01d277c"
     },
     "gso-04#4": {
       "decision": "figure",
@@ -1072,7 +1072,7 @@
     },
     "gso-14#2": {
       "decision": "figure",
-      "sha256": "213389ad8c7ba9572f21bb8b1b6f88ab67947ea980c0c8b9ce33b57c5a414dd2"
+      "sha256": "6b712c1d303565abf036366fc029d9ef5a31357d0c3bf6aad22931d668417df4"
     },
     "gso-14#3": {
       "decision": "figure",
@@ -1120,7 +1120,7 @@
     },
     "gso-16#2": {
       "decision": "figure",
-      "sha256": "11adbba7d72a34f6176cc7240e122ebe4be5730748218c741efdcde344f397d7"
+      "sha256": "4e4b535ff26bf4076e40d552c398ffae952f5c371cd5cd71d8712edbe48022c8"
     },
     "gso-16#3": {
       "decision": "figure",
@@ -1180,7 +1180,7 @@
     },
     "gso-18#5": {
       "decision": "figure",
-      "sha256": "12d23d7106ca24b44663273e3858a6c8b73f4ea10ffc5fa5836a094830cc9067"
+      "sha256": "e72f579606fb47c2f4a9975b52d10d78b01fec7a0e64fa11f988b91c0e51883d"
     },
     "gso-18#6": {
       "decision": "figure",
@@ -1196,7 +1196,7 @@
     },
     "gso-19#3": {
       "decision": "figure",
-      "sha256": "e07fdd9741a912997f3d29a344b214712b854be919a611025e1749b07210fbe7"
+      "sha256": "b7432626a3395649b62be2cdcb1586e94855f21243cd59e72b5c06a4acb5f686"
     },
     "gso-19#4": {
       "decision": "figure",
@@ -1412,7 +1412,7 @@
     },
     "gtk-09#1": {
       "decision": "figure",
-      "sha256": "d9e043f6ce8cfb890ee3d3c20259ca90c9749836abf651abe753b5cc4916ce8d"
+      "sha256": "c14a64dddaf253657168263011ca6ede7be968f0dfe5f4ab59f47470d8f2a311"
     },
     "gtk-09#2": {
       "decision": "figure",
@@ -1804,7 +1804,7 @@
     },
     "gtk-28#3": {
       "decision": "figure",
-      "sha256": "ad812243f2178fc4ab2cc1c077bd84f0a6e9f2c0e87bf8035a79637ed9b67c27"
+      "sha256": "c21aef281c42cf9accbdf66399905f74bb3a604c79087cf2b853b95b921f784c"
     },
     "gtk-28#4": {
       "decision": "figure",
@@ -2276,7 +2276,7 @@
     },
     "hso-01#2": {
       "decision": "figure",
-      "sha256": "28964023cb1fb3f736edc8aa730e7c18e994e918e5fa9944b0b75179b8d0dfbb"
+      "sha256": "1ea7337094fbc674e89b51851e1171284785f8694cc8ec0178412ea0195836cd"
     },
     "hso-01#3": {
       "decision": "figure",
@@ -2360,7 +2360,7 @@
     },
     "hso-04#5": {
       "decision": "figure",
-      "sha256": "faaf2a0d51888bf21de9a1ed3597d50f5048a84dfc312c748931105c445d1345"
+      "sha256": "c86a6c8406d2d03881f92850200980b7bc17c85fd89cb96a293d7974ac7561aa"
     },
     "hso-04#6": {
       "decision": "figure",
@@ -2492,7 +2492,7 @@
     },
     "hso-10#2": {
       "decision": "figure",
-      "sha256": "659ad1258119d8e2fa96a9b3eb0ce6c1e6fc78806b6593bdc6e6c4345bbbee08"
+      "sha256": "e0cad540e3096780e9ea9022d02bd664e80cc5a144602abd3815893c94d9dbbd"
     },
     "hso-10#3": {
       "decision": "figure",
@@ -2640,7 +2640,7 @@
     },
     "hso-16#3": {
       "decision": "figure",
-      "sha256": "2a4cb1cdc98cad8092bbdb46bbb85d84bd64eae49f8e80cc2704c5c5a0e35462"
+      "sha256": "5960f491f03059a1a1c0ddad62c5dd82a018d4283b49e4d7251272075ccfb2ff"
     },
     "hso-16#4": {
       "decision": "figure",
@@ -2800,7 +2800,7 @@
     },
     "hso-23#1": {
       "decision": "figure",
-      "sha256": "0d0502570bc40b0d8d1e7954ff9185814d7f46ac6b4f23693ad2adc6167f36ae"
+      "sha256": "efdf6a443ddfa1a3acdc2eda0c643ea30694724136a09d420aa4b1670b83cde3"
     },
     "hso-23#2": {
       "decision": "figure",
@@ -3260,7 +3260,7 @@
     },
     "jtk-04#5": {
       "decision": "figure",
-      "sha256": "c37e30e30db44e47951b168319906da95dee0ab89ed0d783eacd25093e61b5f8"
+      "sha256": "f74c7e241072ce352ffdcbea096659d81fabc8e2af2e94bc81efdf7dcc5bd67b"
     },
     "jtk-05#1": {
       "decision": "figure",
@@ -3348,15 +3348,15 @@
     },
     "jtk-09#2": {
       "decision": "figure",
-      "sha256": "5c060191ab50a61325d5ae9fab2081dd43646df5a62ea03d5faca16825335952"
+      "sha256": "0cc35296aba31683fe78f4fe26ef01ad23eeeb5f74711988deaa56519f8efb0c"
     },
     "jtk-09#3": {
       "decision": "figure",
-      "sha256": "4e7c2aa8324081e731e3be9c1657d70f4d8019f22e22ae5d687551013dc8145d"
+      "sha256": "d3998e7b52e92341c06f43fa80b186301021a65c1cb6a14706f1f37417ab45ec"
     },
     "jtk-09#4": {
       "decision": "figure",
-      "sha256": "09fc31e1c8201cec836e82f2769d815744bd4cfad3319dd01941900fa9bc1423"
+      "sha256": "023bd4e84e5bf50c7e0884f681ae22da985843d1dd9c59664431734df0624f35"
     },
     "jtk-09#5": {
       "decision": "figure",
@@ -3456,7 +3456,7 @@
     },
     "jtk-14#4": {
       "decision": "figure",
-      "sha256": "2a9f082140546ce536bb74b8fe05dfef7033301514e8314fd643143f3bfafcfd"
+      "sha256": "5e11253f2ea00991c7bb0763a25151ac70013ead645a310dc7435729a161a7c2"
     },
     "jtk-14#5": {
       "decision": "figure",
@@ -3624,7 +3624,7 @@
     },
     "jtk-23#1": {
       "decision": "figure",
-      "sha256": "c57fe86cf0f5f86b131ffde3ee8541b7ed88736810a1d3a6fed1e4b5fb2b710e"
+      "sha256": "8510442a54dad6c76bdd6335bd6102f75b91aa9c5c77183ff043436ed76b5dad"
     },
     "jtk-23#2": {
       "decision": "figure",
@@ -3648,7 +3648,7 @@
     },
     "jtk-24#2": {
       "decision": "figure",
-      "sha256": "c910fe70b54b1d7fc69f56c29a29964b19c46524b345aedee397bdd7b96385c7"
+      "sha256": "7f5016b51cc6d82514c713824605e12f695661283d7c96e28e9ec9a530024450"
     },
     "jtk-24#3": {
       "decision": "figure",
@@ -3676,7 +3676,7 @@
     },
     "jtk-25#4": {
       "decision": "figure",
-      "sha256": "919e23493a369fa9cf96558aeca467ef1a4f27b1c64b050f0b6e50601e62c2a5"
+      "sha256": "5b240cefd492178c301768b58e0f28ba531f1ff29d24f7da51c68fa5ca06d422"
     },
     "jtk-25#5": {
       "decision": "figure",
