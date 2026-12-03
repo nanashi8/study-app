@@ -314,7 +314,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-02、問いと選択肢の種類が合わない47問の選択肢と説明を書き直して 364680 から 364683 になった（requests/2026-12-02-choice-match-science-100.json）。
   // 2026-12-03、理科に入試の形の問題409問と語句76語、天気図の部品を足して 368609 になった（requests/2026-12-02-choice-match-science-100.json）。
   // 同じ日、前の評価用の入試9回の穴を埋めた理科の語句17語と問題39問（scienceGapFill.js）で 369014 になった。
-  assert.equal(result.sourceJapaneseEntries, 369014)
+  // 同じ日、理科の問いと答えの食いちがい21件を直し、関係のない図を問いに合う図（関係図2つ）にかえて 369036 になった
+  // （requests/2026-12-03-science-question-answer-match.json）。
+  assert.equal(result.sourceJapaneseEntries, 369036)
   assert.equal(result.issues.length, 0)
 })
 

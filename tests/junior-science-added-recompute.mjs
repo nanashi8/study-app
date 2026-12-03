@@ -13,7 +13,7 @@ export const SCIENCE_ADDED_RECOMPUTE = {
   'sc1-12-q39': { given: ['60km', '120km', '10時10分15秒', '10時10分25秒'], value: () => 60 / ((120 - 60) / (25 - 15)) },
   'sc1-13-q39': { given: ['50m', '46m', '6m', '2m'], value: () => 50 - 6 },
   'sc2-07-q39': { given: ['0.5cm³', '3.5cm³'], value: () => round(3.5 - 0.5, 1) },
-  'sc2-09-q38': { given: ['2.7秒', '9人'], value: () => round(2.7 / 9, 2) },
+  'sc2-09-q38': { given: ['2.7秒', '10人'], value: () => round(2.7 / (10 - 1), 2) },
   'sc2-10-q38': { given: ['60％', '17.3g/m³'], value: () => round(17.3 * 60 / 100, 1) },
   'sc2-10-q39': { given: ['12.8'], value: (question) => Number(question.figure.rows.find(([, amount]) => amount === '12.8')[0]) },
   'sc2-14-q38': { given: ['6V', '0.3A'], value: () => round(6 / 0.3, 6) },

@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-03-science-question-answer-match",
+  "title": "理科の問題で、問いと答え（正解・解説・選択肢の説明）の組み合わせがおかしいものを全件確かめて直す",
+  "asked": [
+    "理科の問題に問題と答えの組み合わせがおかしいものがないか、社会と同じように、確認しておかしければ修正しなさい。"
+  ],
+  "sessions": [
+    "0961e66c-b218-4774-8cac-f2882f361257"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "science-question-answer-all",
+      "text": "理科の問題すべて（選ぶ・数を答える・並べる・文で書く）について、問いが求めるものと、正解（選ぶ問題は正解と誤りの選択肢の種類も）・模範解答・観点・解説・選択肢ごとの説明が合っているかを1問ずつ読んで判断し、合わないものは直す。読んだ結果を指紋つきの台帳に残し、問題が変わったら読み直すまで止まる",
+      "population": "理科の問題すべて（作業前 1,856問：選ぶ1,266・数を答える231・並べる63・文で書く296。中学の全44単元）",
+      "check": "node --test tests/science-question-answer-match.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "science-term-meaning-all",
+      "text": "理科の語句すべてについて、語句と意味（語句テストの問いと答え）が合っているかを1語ずつ読んで判断し、合わないものは直す。読んだ結果を指紋つきの台帳に残す",
+      "population": "理科の語句すべて（作業前 595語）",
+      "check": "node --test tests/science-question-answer-match.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/science-question-answer-match.test.mjs tests/subject-choice-match.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "readMe": "社会・理科の全要点と全演習を1件ずつ読み、図表（表・グラフ・地図・年表・流れ図・図解・雨温図）で詳しく説明できるかを判断した記録。figure＝図と図の読み方（要点）・図の読み取り方（演習）を付けた、none＝付けない（要点は理由を noFigure に書く）。sha256 は判断したときの中身の指紋。確認は node scripts/checks/junior-social-science-figures.mjs、押し直しは --stamp <単元ID>。",
-  "reviewedOn": "2026-12-02",
+  "reviewedOn": "2026-12-03",
   "points": {
     "civ-01#1": {
       "decision": "figure",
@@ -28886,7 +28886,7 @@
     },
     "sc1-01-q33": {
       "decision": "none",
-      "sha256": "df1094e1947fe9060b36c29f1a3fe8c6b8d0381aabd5801371f053babdfada11"
+      "sha256": "ea81765a8a6b6a69cdf00f95f033f7590127ed87023f356a880bf7049aebafb4"
     },
     "sc1-01-q34": {
       "decision": "none",
@@ -28926,7 +28926,7 @@
     },
     "sc1-01-q43": {
       "decision": "figure",
-      "sha256": "7301cecad3bfca96ce00215c33519e5b68922e93f96ee37afe01cc4ad31b5c2b"
+      "sha256": "7544e7f4609a030c0edf4046db1be9710296cea19853dba36ed2e7de15749b1a"
     },
     "sc1-02-q01": {
       "decision": "none",
@@ -28970,7 +28970,7 @@
     },
     "sc1-02-q11": {
       "decision": "none",
-      "sha256": "a5da014a91b8fe8b8b473b75d677c5d29eee5defa43eb75ad5849499100db1f1"
+      "sha256": "027c8120260bed76c03d6d25765e43c03666799e0f2c9ef38b64b42e65a9967b"
     },
     "sc1-02-q12": {
       "decision": "figure",
@@ -30074,7 +30074,7 @@
     },
     "sc1-08-q41": {
       "decision": "figure",
-      "sha256": "912051807cb41e33c0154d9e561d7636e63a3de34c3f12b997717b806aa98f3c"
+      "sha256": "d7536321eb14c5ad410f6fe118cd461ad7b147e5ac9b1079013e4fbe6df14860"
     },
     "sc1-08-q42": {
       "decision": "figure",
@@ -31758,7 +31758,7 @@
     },
     "sc2-05-q34": {
       "decision": "none",
-      "sha256": "75b6ae4efe8698c2a2e480a3717cac6130b9a39c31d6d6da4e8e24ca3a721d36"
+      "sha256": "d9de3ec234d9718018e2f0a26d76f5d47148187bf5ba522730798a89ef204b75"
     },
     "sc2-05-q35": {
       "decision": "none",
@@ -32118,7 +32118,7 @@
     },
     "sc2-07-q42": {
       "decision": "figure",
-      "sha256": "ddfad46efe85dcf7c5b3fa10a6902a4734ed3373cc8dff6997230eb3a269e200"
+      "sha256": "f440cbf670be7ce5fe64faca998c68b547c3649ccd92719345f680eb1dd37dec"
     },
     "sc2-08-q01": {
       "decision": "none",
@@ -32438,7 +32438,7 @@
     },
     "sc2-09-q38": {
       "decision": "none",
-      "sha256": "d5321b4c5830052a79999ad072d24af606a494998ba9d9a772b816e23bd87c6d"
+      "sha256": "458699a2ab1a75ee52cae4032ea5cdd68c4c62c175a74b15274b2dbe4489bf81"
     },
     "sc2-09-q39": {
       "decision": "figure",
@@ -32626,7 +32626,7 @@
     },
     "sc2-10-q43": {
       "decision": "figure",
-      "sha256": "d97bded512b0e0c0f25a9d44da03d32462f942fbc6e4c90db57a612ddabe8cd9"
+      "sha256": "fc040ccb6bf1ddd51d493484221a351b3dee421c4b666418d5a1e9e70676f930"
     },
     "sc2-10-q44": {
       "decision": "figure",
@@ -32786,7 +32786,7 @@
     },
     "sc2-11-q39": {
       "decision": "figure",
-      "sha256": "4ede9e6f27e753aab1d137648f0382532dcd6c72a59142cc2ec6e9b6cc709fa1"
+      "sha256": "0621d7ea256248d833749d2b432c7ed6ec6c4ca30a8e17826399f444933029e2"
     },
     "sc2-11-q40": {
       "decision": "figure",
@@ -32802,7 +32802,7 @@
     },
     "sc2-11-q43": {
       "decision": "figure",
-      "sha256": "fada87ec0f0b94f4d5fcb6298f8cb6330eca65ae062e17ea310ff3568ca6f7d0"
+      "sha256": "f9e6a10fcbe09515bcda62d8d3ba41fa32d3632ad74fd450c216b24084065e1b"
     },
     "sc2-12-q01": {
       "decision": "none",
@@ -32958,11 +32958,11 @@
     },
     "sc2-12-q39": {
       "decision": "figure",
-      "sha256": "6b90ba2f0fbfd1e34fcd2b0c848d1faa000e9f32e3b403ebbe238ad20ee3d6b4"
+      "sha256": "231d7d81277c19e75f097d34a73dc3af9cd3a241293e3803765febaead0de540"
     },
     "sc2-12-q40": {
       "decision": "figure",
-      "sha256": "96e7095819e99fae51411fbde29caf3a0b8d34c60070803029a33991259fe2d7"
+      "sha256": "77a05b47a8d06e736959d30a9a378ee66cde5a1c1f73d959d63574f4ecc1ea08"
     },
     "sc2-12-q41": {
       "decision": "figure",
@@ -33422,7 +33422,7 @@
     },
     "sc2-15-q28": {
       "decision": "none",
-      "sha256": "78c55822c5fcf3ab13a4a25114f986e06f7e5034c74cadd80d091b9107b0c714"
+      "sha256": "cbd5ce3b95fa95d923111afcb6b03734647d8a733712a3ff97ccdb60daa3df18"
     },
     "sc2-15-q29": {
       "decision": "none",
@@ -34326,7 +34326,7 @@
     },
     "sc3-05-q43": {
       "decision": "figure",
-      "sha256": "dd6d4798aeba47fb4993eae4e16be81e09284849b6197869be27ef95cf6d26d3"
+      "sha256": "592d7487cd14c937f925f250699b6c8a26fa669bf42d96ddd4b1a662f15f722f"
     },
     "sc3-05-q44": {
       "decision": "none",
@@ -34802,7 +34802,7 @@
     },
     "sc3-08-q39": {
       "decision": "figure",
-      "sha256": "7b33547b68b96ea4434fea72a17c1c52ba31573f9b24846ba0ba027098ab9c4a"
+      "sha256": "445ae069b919b5f96911cffc2ff6b12bd0e686311b5486a889de69d46824f85a"
     },
     "sc3-08-q40": {
       "decision": "figure",
