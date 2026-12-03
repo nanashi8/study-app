@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-03T01:13:11.404Z",
+  "auditedAt": "2026-12-03T07:45:24.097Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 31977,
     "storedAndGeneratedQuestionPathCount": 16813,
     "storedAndGeneratedChoicePathCount": 65933,
-    "overallContentSha256": "c671fe9c99aa9c1c498912936804f3082054f6b4f11a879f4a5939eb76a686ba"
+    "overallContentSha256": "d7cbde0b5516ed8e72d1cc51617a3988f748069b1cc8e5c765fcb44cff9ecdd4"
   },
   "completionCriteria": [
     "全25教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -120,7 +120,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "c75153bc81c021b496b22cfe87535db01e348d715c48c66662594536831a9211",
+    "sha256": "1bda34114872c6218e6a0a810a5f5d5b69f827758af76608b79130f2728be445",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -426,6 +426,8 @@
       "tests/study-save-quota-browser.test.mjs",
       "tests/study-save-quota.test.mjs",
       "tests/subject-choice-match.test.mjs",
+      "tests/subject-point-blackout-screen.test.mjs",
+      "tests/subject-point-coverage.test.mjs",
       "tests/subject-term-kinds-screen.test.mjs",
       "tests/subject-term-kinds.test.mjs",
       "tests/subject-term-write.test.mjs",
@@ -1002,7 +1004,7 @@
       "quizItemCount": 5889,
       "learningIdOrderSha256": "5aeb21deba269a8bf3a23e2d0292d87c00d39cb384fd3045a913779674a05627",
       "quizIdOrderSha256": "5aeb21deba269a8bf3a23e2d0292d87c00d39cb384fd3045a913779674a05627",
-      "contentSha256": "869211873edca40ebaeda16109398c286c8ce554f4b0059e919e92003302f06b",
+      "contentSha256": "f9694f6aa1955cecb762c5f80618bdbf1860e8ef97e3a759cc1088a5fbcff5cf",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1214,7 +1216,7 @@
       "choiceCount": 22324,
       "generalRationaleCount": 5581,
       "choiceSpecificRationaleCount": 22324,
-      "questionSetSha256": "1482b7ee171b95630bb6d9a591ae22e839b3609f1e96b820be4eba9069e5b758",
+      "questionSetSha256": "bd817ce11a0440f8bec0d8e0b9429ccd8f293afed6ca496cb33da1199a8932fe",
       "result": "pass",
       "failureCount": 0,
       "failures": []

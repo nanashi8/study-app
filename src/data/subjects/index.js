@@ -1,5 +1,6 @@
 // 中学の社会・理科の教材の入口。冊ごとのファイルを集め、語句と問題に ID を付け、引き方・出題の選び方をまとめる。
 // 本文の書き方は meta.js の冒頭。出題の順は全教材共通の決まり（lib/studyOrder.js）に従う。
+import { pointNotesFor } from './pointNotes.js'
 import { GEOGRAPHY_UNITS } from './geography.js'
 import { HISTORY_UNITS } from './history.js'
 import { CIVICS_UNITS } from './civics.js'
@@ -186,7 +187,11 @@ function finalizeUnit(subject, bookId, source, order) {
     goal: source.goal ?? '',
     // 共通テストでの出方（高校の4冊の単元だけ）。
     exam: source.exam ?? '',
-    points: Object.freeze((source.points ?? []).map((point) => Object.freeze({ ...point }))),
+    // 要点に書き足した文（add）と、本文で黒塗りにする出題箇所（marks）。requests/2026-12-03-subject-point-blackout.json。
+    points: Object.freeze((source.points ?? []).map((point, index) => {
+      const notes = pointNotesFor(source.id, index)
+      return Object.freeze({ ...point, marks: Object.freeze([...(notes?.mark ?? [])]), add: Object.freeze([...(notes?.add ?? [])]) })
+    })),
   }
   unit.terms = Object.freeze([...(source.terms ?? []), ...extraSourceTerms(source.id)].map((entry, index) => finalizeTerm(unit, entry, index)))
   unit.questions = Object.freeze([...(source.questions ?? []), ...examSourceQuestions(source.id), ...writtenSourceQuestions(source.id), ...materialSourceQuestions(source.id), ...scienceAddedQuestions(source.id)].map((question, index) => finalizeQuestion(unit, question, index)))

@@ -21,7 +21,8 @@ export const REVIEW_LEDGER_PATH = new URL('docs/audits/junior-social-science-rev
 export const unitFingerprint = (unit) => createHash('sha256').update(JSON.stringify({
   title: unit.title,
   goal: unit.goal,
-  points: unit.points,
+  // 要点に書き足した文（add）と黒塗りの出題箇所（marks）は、あるときだけ入れる（空の単元の指紋を変えない）。
+  points: unit.points.map(({ marks, add, ...point }) => ({ ...point, ...(marks?.length ? { marks } : {}), ...(add?.length ? { add } : {}) })),
   terms: unit.terms.map((term) => [term.term, term.meaning, term.note]),
   questions: unit.questions,
   ...(unit.exam ? { exam: unit.exam } : {}),

@@ -392,6 +392,38 @@
   ruby-align: center;
   ruby-position: over;
 }
+/* 社会・理科の要点の黒塗り（requests/2026-12-03-subject-point-blackout.json）。
+   隠すときは文字と読みがなを透明にして黒い帯にし、字の幅は残す。押して見えたら黄色の下地にする。 */
+.subject-mask {
+  display: inline;
+  padding: 0 0.15em;
+  margin: 0 0.05em;
+  border-radius: 0.3em;
+  background: #2a2840;
+  color: transparent;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.subject-mask rt {
+  color: transparent;
+}
+.subject-mask.subject-mask-shown {
+  background: #fde68a;
+  color: inherit;
+}
+.subject-mask.subject-mask-shown rt {
+  color: inherit;
+}
+.subject-mask-open {
+  text-decoration: underline;
+  text-decoration-color: rgba(225, 29, 72, 0.45);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 .koten-ruby > rt,
 .subject-ruby > rt {
   font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN",

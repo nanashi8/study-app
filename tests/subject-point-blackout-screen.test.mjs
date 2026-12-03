@@ -1,0 +1,87 @@
+// 社会・理科の単元のページの要点の黒塗り（依頼台帳 requests/2026-12-03-subject-point-blackout.json の blackout-tap-reveal）。
+// 2026-12-03 利用者「出題箇所や重要語句、黒塗りにして、タッチすれば見て、すぐ確認できる機能」。
+// 母集団：中学の社会・理科の全102単元の要点のページ。375px の Chromium で全単元を開き、
+//   ・黒塗りに切り替えると、要点の重要語句と出題箇所がすべて黒い帯で隠れる（文字は透明）
+//   ・1か所を押すとそこだけ見え、もう一度押すと隠れる
+//   ・全部見る・全部隠すが全部の箇所に効く
+//   ・読みがな（ruby）と図の数が、黒塗りの前後で変わらない
+//   ・黒塗りの間も、全部見たときも、横にはみ出さない
+// を確かめる。
+import test, { after, before } from 'node:test'
+import assert from 'node:assert/strict'
+import { startSubjectScreens } from './subject-screen-harness.mjs'
+import { juniorUnits } from '../scripts/checks/subject-point-coverage.mjs'
+
+let screens
+
+before(async () => {
+  screens = await startSubjectScreens({ cacheDir: 'node_modules/.vite-subject-blackout-test' })
+})
+
+after(async () => {
+  await screens?.close()
+})
+
+const screenOf = (unit) => (unit.subject === 'science' ? 'scienceUnit' : 'socialUnit')
+
+const pointsState = () => screens.page.evaluate(() => {
+  const section = document.querySelector('[data-subject-unit-points]')
+  const masks = [...section.querySelectorAll('button.subject-mask')]
+  return {
+    masks: masks.length,
+    shown: masks.filter((button) => button.getAttribute('aria-pressed') === 'true').length,
+    hiddenVisible: masks.filter((button) => button.getAttribute('aria-pressed') !== 'true')
+      .filter((button) => getComputedStyle(button).color !== 'rgba(0, 0, 0, 0)').length,
+    open: section.querySelectorAll('.subject-mask-open').length,
+    ruby: section.querySelectorAll('ruby').length,
+    figures: section.querySelectorAll('svg').length,
+    text: section.innerText.length,
+  }
+})
+
+test('全102単元の要点で、黒塗り・押して見る・もう一度押して隠す・全部見る・全部隠すが働き、375pxではみ出さない', { timeout: 30 * 60_000 }, async () => {
+  const units = juniorUnits()
+  assert.equal(units.length, 102)
+  const { page, open, settle, overflow } = screens
+  const problems = []
+  for (const unit of units) {
+    await open(screenOf(unit), { unitId: unit.id })
+    const plain = await pointsState()
+    if (!plain.open) problems.push(`${unit.id}: 黒塗りの前に、隠す箇所の下線が1つもない`)
+    if (plain.masks) problems.push(`${unit.id}: 黒塗りの前から隠れている`)
+
+    await page.click('[data-subject-mask-toggle]')
+    await settle()
+    const masked = await pointsState()
+    if (masked.masks !== plain.open) problems.push(`${unit.id}: 隠す箇所 ${plain.open} のうち黒塗りは ${masked.masks}`)
+    if (masked.shown) problems.push(`${unit.id}: 黒塗りにした直後から ${masked.shown} か所見えている`)
+    if (masked.hiddenVisible) problems.push(`${unit.id}: 黒塗りの文字が ${masked.hiddenVisible} か所透けている`)
+    if (masked.ruby !== plain.ruby) problems.push(`${unit.id}: 読みがなが ${plain.ruby}→${masked.ruby}`)
+    if (masked.figures !== plain.figures) problems.push(`${unit.id}: 図が ${plain.figures}→${masked.figures}`)
+    problems.push(...await overflow(`${unit.id} 黒塗り`))
+
+    const first = page.locator('[data-subject-unit-points] button.subject-mask').first()
+    await first.click()
+    await settle()
+    const one = await pointsState()
+    if (one.shown !== 1 || (await first.getAttribute('aria-pressed')) !== 'true') problems.push(`${unit.id}: 1か所押して見えたのが ${one.shown} か所`)
+    await first.click()
+    await settle()
+    if ((await pointsState()).shown !== 0) problems.push(`${unit.id}: もう一度押しても隠れない`)
+
+    await page.click('[data-subject-mask-show-all]')
+    await settle()
+    const all = await pointsState()
+    if (all.shown !== all.masks) problems.push(`${unit.id}: 全部見るで ${all.masks} か所のうち ${all.shown} か所`)
+    problems.push(...await overflow(`${unit.id} 全部見る`))
+    await page.click('[data-subject-mask-hide-all]')
+    await settle()
+    if ((await pointsState()).shown !== 0) problems.push(`${unit.id}: 全部隠すのあとも見えている`)
+
+    await page.click('[data-subject-mask-toggle]')
+    await settle()
+    const back = await pointsState()
+    if (back.masks || back.open !== plain.open) problems.push(`${unit.id}: 黒塗りを切ってももとにもどらない`)
+  }
+  assert.deepEqual(problems, [])
+})

@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-03-subject-point-blackout",
+  "title": "中学の社会・理科の要点に書き足して全問題の答えを網羅し、重要語句と出題箇所を黒塗りにしてタッチで確かめられるようにする",
+  "asked": [
+    "理科・社会について、入試で100点近い高得点を取れるように問題を見直したが、要点で全ての問題を網羅して、出題箇所や重要語句、黒塗りにして、タッチすれば見て、すぐ確認できる機能を実装できないか。",
+    "（質問への答え）黒塗りで確かめる要点は「今の要点に書き足す」。網羅する問題の範囲は「中学の社会・理科」。"
+  ],
+  "sessions": [
+    "0961e66c-b218-4774-8cac-f2882f361257"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "points-cover-all-questions",
+      "text": "中学の社会・理科の全問題について、その答え（選ぶ問題の正解、数の答えと解き方、並べる順、文で書く問題の観点）が、同じ単元の要点（本文か、書き足した文）に書かれ、答えの箇所が黒塗りになっている。どの問題をどの要点の文が網羅したかを、問題と文の指紋つきの台帳に残し、どちらかが変わったら読み直すまで止まる",
+      "population": "中学の社会・理科の問題すべて（作業前 6,077問：地理1,508・歴史1,484・公民1,229・理科1分野と2分野1,856。102単元）",
+      "check": "node --test tests/subject-point-coverage.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "points-cover-all-terms",
+      "text": "中学の社会・理科の重要語句すべてが、同じ単元の要点（本文か書き足した文）に出て、黒塗りになる",
+      "population": "中学の社会・理科の重要語句すべて（作業前 3,501語：社会2,906・理科595）",
+      "check": "node --test tests/subject-point-coverage.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "blackout-tap-reveal",
+      "text": "単元のページの要点で黒塗りに切り替えられ、黒塗りは重要語句と出題箇所を隠し、タッチするとその箇所だけ見え、もう一度タッチすると隠れる。全部見る・全部隠すができ、読みがな・図・図の読み方はこわれない。375pxで全102単元の要点が横にはみ出さない",
+      "population": "中学の社会・理科の全102単元の要点のページ",
+      "check": "node --test tests/subject-point-blackout-screen.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/subject-point-coverage.test.mjs tests/subject-point-blackout-screen.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

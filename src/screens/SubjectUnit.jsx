@@ -1,4 +1,5 @@
-import { useStore } from '../store/useStore.js'
+import { memo, useCallback, useMemo, useState } from 'react'
+import { useScreenParam, useStore } from '../store/useStore.js'
 import {
   PRACTICE_KINDS,
   TERM_WRITE_SUBJECTS,
@@ -17,7 +18,9 @@ import {
 } from '../lib/subjectPractice.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { SubjectFigure } from '../components/SubjectFigure.jsx'
+import { SubjectMaskedText } from '../components/SubjectMaskedText.jsx'
 import { SubjectText } from '../components/SubjectText.jsx'
+import { maskSegments } from '../lib/subjectPointMask.js'
 import { WordBookButton } from '../components/WordListSheet.jsx'
 import { Button, Card, Chip } from '../components/ui.jsx'
 import { ArrowRight, BookOpen, Cards, Target } from '../components/Icons.jsx'
@@ -34,6 +37,103 @@ const FIGURE_KIND_LABELS = Object.freeze({
 
 // 資料の見出し：図の題。題のない図解は、最初の設問の初めの一文（「次の図は、〜を表している」）。
 const materialTitle = (set) => set.figure?.caption ?? set.figure?.title ?? `${(getSubjectQuestion(set.questionIds[0])?.text ?? '資料').split('。')[0]}。`
+
+const readMasked = (value) => value === true
+const NO_MARKS = Object.freeze([])
+
+// 要点の隠す箇所の鍵（SubjectMaskedText と同じ作り）。本文は「要点の番号:b」、書き足した文は「要点の番号:文の番号」。
+function pointMaskKeys(unit, termNames) {
+  const keys = []
+  unit.points.forEach((point, index) => {
+    const texts = [[`${index}:b`, point.body, point.marks], ...point.add.map((line, at) => [`${index}:${at}`, line, []])]
+    for (const [prefix, text, marks] of texts) {
+      maskSegments(text, { terms: termNames, marks }).forEach((segment, at) => { if (segment.hidden) keys.push(`${prefix}:${at}`) })
+    }
+  })
+  return keys
+}
+
+// 要点：見出しと本文（黒塗りで隠せる）、必要なら図。
+// 黒塗りの切り替えは画面の params に置き（戻ったときも同じ見え方）、押して見せた箇所はこの部品の中だけに持つ。
+// 押したときに描き直すのを要点だけにするため、単元のページから分けた（演習の一覧や図まで描き直すと、押してから見えるまで遅れる）。
+const PointFigure = memo(function PointFigure({ figure }) {
+  return <SubjectFigure figure={figure} showGuide />
+})
+
+function SubjectPoints({ unit, book }) {
+  const [masked, setMasked] = useScreenParam('mask', readMasked)
+  const [revealed, setRevealed] = useState(() => new Set())
+  const termNames = useMemo(() => unit.terms.map((term) => term.term), [unit])
+  const maskKeys = useMemo(() => pointMaskKeys(unit, termNames), [unit, termNames])
+  const toggleReveal = useCallback((key) => setRevealed((current) => {
+    const next = new Set(current)
+    if (next.has(key)) next.delete(key)
+    else next.add(key)
+    return next
+  }), [])
+  const setMaskMode = (on) => {
+    setRevealed(new Set())
+    setMasked(on)
+  }
+  const maskProps = { terms: termNames, masked, revealed, onToggle: toggleReveal }
+
+  return (
+    <section className="space-y-3" aria-label="要点" data-subject-unit-points>
+      <div className="flex items-center gap-2 px-1">
+        <h2 className="flex-1 font-display text-base font-extrabold text-ink/80">要点</h2>
+        <button
+          type="button"
+          onClick={() => setMaskMode(!masked)}
+          aria-pressed={masked}
+          className={masked
+            ? 'rounded-full bg-ink px-3 py-1.5 text-xs font-extrabold text-white'
+            : 'rounded-full border border-ink/15 bg-white px-3 py-1.5 text-xs font-extrabold text-ink/75'}
+          data-subject-mask-toggle
+        >
+          {masked ? '黒塗り：オン' : '黒塗りで確かめる'}
+        </button>
+      </div>
+      {masked && (
+        <div className="flex items-center gap-2 px-1" data-subject-mask-tools>
+          <span className="flex-1 text-[11px] font-bold leading-snug text-ink/55">{'黒い所を押すと見えます。もう一度押すと隠れます。'}</span>
+          <button type="button" onClick={() => setRevealed(new Set(maskKeys))} className="rounded-full border border-ink/15 bg-white px-2.5 py-1 text-[11px] font-extrabold text-ink/70" data-subject-mask-show-all>全部見る</button>
+          <button type="button" onClick={() => setRevealed(new Set())} className="rounded-full border border-ink/15 bg-white px-2.5 py-1 text-[11px] font-extrabold text-ink/70" data-subject-mask-hide-all>全部隠す</button>
+        </div>
+      )}
+      {unit.points.map((point, index) => (
+        <Card key={point.heading} className="p-4" data-subject-point={index + 1}>
+          <h3 className="flex items-start gap-2 font-display text-base font-extrabold leading-snug text-ink">
+            <span
+              className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs text-white"
+              style={{ backgroundColor: book.color }}
+            >
+              {index + 1}
+            </span>
+            <span className="min-w-0 flex-1"><SubjectText>{point.heading}</SubjectText></span>
+          </h3>
+          <p className="mt-2 text-sm font-bold leading-relaxed text-ink/75">
+            <SubjectMaskedText text={point.body} marks={point.marks} idPrefix={`${index}:b`} {...maskProps} />
+          </p>
+          {point.add.length > 0 && (
+            <ul className="mt-2 space-y-1.5" data-subject-point-add>
+              {point.add.map((line, at) => (
+                <li key={line} className="flex gap-1.5 text-sm font-bold leading-relaxed text-ink/75">
+                  <span aria-hidden="true" className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: book.color }} />
+                  <span className="min-w-0 flex-1"><SubjectMaskedText text={line} marks={NO_MARKS} idPrefix={`${index}:${at}`} {...maskProps} /></span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {point.figure && (
+            <div className="mt-3 rounded-2xl bg-paper p-2">
+              <PointFigure figure={point.figure} />
+            </div>
+          )}
+        </Card>
+      ))}
+    </section>
+  )
+}
 
 const RESULT_ROWS = Object.freeze([
   ...Object.entries(SUBJECT_PRACTICE_RESULTS),
@@ -101,29 +201,7 @@ function SubjectUnitScreen({ subject }) {
           )}
         </Card>
 
-        {/* 要点：見出しと本文、必要なら図。 */}
-        <section className="space-y-3" aria-label="要点" data-subject-unit-points>
-          <h2 className="px-1 font-display text-base font-extrabold text-ink/80">要点</h2>
-          {unit.points.map((point, index) => (
-            <Card key={point.heading} className="p-4" data-subject-point={index + 1}>
-              <h3 className="flex items-start gap-2 font-display text-base font-extrabold leading-snug text-ink">
-                <span
-                  className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs text-white"
-                  style={{ backgroundColor: book.color }}
-                >
-                  {index + 1}
-                </span>
-                <span className="min-w-0 flex-1"><SubjectText>{point.heading}</SubjectText></span>
-              </h3>
-              <p className="mt-2 text-sm font-bold leading-relaxed text-ink/75"><SubjectText>{point.body}</SubjectText></p>
-              {point.figure && (
-                <div className="mt-3 rounded-2xl bg-paper p-2">
-                  <SubjectFigure figure={point.figure} showGuide />
-                </div>
-              )}
-            </Card>
-          ))}
-        </section>
+        <SubjectPoints unit={unit} book={book} />
 
         {/* 重要語句：語句と意味。カードで暗記し、意味から語句を選ぶテストで確かめる。 */}
         <section className="space-y-3" aria-label="重要語句" data-subject-unit-terms>
