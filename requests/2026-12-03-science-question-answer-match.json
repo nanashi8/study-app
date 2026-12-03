@@ -7,7 +7,7 @@
   "sessions": [
     "0961e66c-b218-4774-8cac-f2882f361257"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "science-question-answer-all",
@@ -28,7 +28,8 @@
       "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/science-question-answer-match.test.mjs tests/subject-choice-match.test.mjs",
-      "status": "todo"
+      "status": "done"
     }
-  ]
+  ],
+  "result": "理科の問題1,856問・語句595語を全欄読み、21件を直した（153db415、Deploy to GitHub Pages 成功、公開版で直した文を確認）。"
 }
