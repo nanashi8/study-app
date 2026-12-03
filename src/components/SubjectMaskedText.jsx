@@ -7,6 +7,7 @@ import { SubjectText } from './SubjectText.jsx'
 //   text     … 〖 〗をふくむ文
 //   terms    … 単元の重要語句の名前
 //   marks    … 本文で出題箇所として隠す語句
+//   show     … その要点では隠さずに見せる重要語句
 //   idPrefix … 隠す箇所ごとの鍵の頭（revealed の鍵になる）
 // 1か所を押したときに描き直すのはその箇所だけにする（単元に100か所をこえる箇所があり、全部を描き直すと押してから見えるまで遅れる）。
 
@@ -39,8 +40,8 @@ const MaskSegment = memo(function MaskSegment({ text, kind, maskKey, shown, onTo
   )
 })
 
-export function SubjectMaskedText({ text, terms, marks, masked, revealed, onToggle, idPrefix }) {
-  const segments = useMemo(() => (text ? maskSegments(text, { terms, marks }) : []), [text, terms, marks])
+export function SubjectMaskedText({ text, terms, marks, show, masked, revealed, onToggle, idPrefix }) {
+  const segments = useMemo(() => (text ? maskSegments(text, { terms, marks, show }) : []), [text, terms, marks, show])
   return segments.map((segment, index) => {
     if (!segment.hidden) return <PlainSegment key={index} text={segment.text} />
     const maskKey = `${idPrefix}:${index}`

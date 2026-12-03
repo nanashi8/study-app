@@ -22,7 +22,7 @@ export const unitFingerprint = (unit) => createHash('sha256').update(JSON.string
   title: unit.title,
   goal: unit.goal,
   // 要点に書き足した文（add）と黒塗りの出題箇所（marks）は、あるときだけ入れる（空の単元の指紋を変えない）。
-  points: unit.points.map(({ marks, add, ...point }) => ({ ...point, ...(marks?.length ? { marks } : {}), ...(add?.length ? { add } : {}) })),
+  points: unit.points.map(({ marks, add, show, ...point }) => ({ ...point, ...(marks?.length ? { marks } : {}), ...(add?.length ? { add } : {}), ...(show?.length ? { show } : {}) })),
   terms: unit.terms.map((term) => [term.term, term.meaning, term.note]),
   questions: unit.questions,
   ...(unit.exam ? { exam: unit.exam } : {}),

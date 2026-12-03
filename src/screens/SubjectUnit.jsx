@@ -20,7 +20,7 @@ import { ScreenHeader } from '../components/AppShell.jsx'
 import { SubjectFigure } from '../components/SubjectFigure.jsx'
 import { SubjectMaskedText } from '../components/SubjectMaskedText.jsx'
 import { SubjectText } from '../components/SubjectText.jsx'
-import { maskSegments } from '../lib/subjectPointMask.js'
+import { maskSegments, pointHeadingMarks } from '../lib/subjectPointMask.js'
 import { WordBookButton } from '../components/WordListSheet.jsx'
 import { Button, Card, Chip } from '../components/ui.jsx'
 import { ArrowRight, BookOpen, Cards, Target } from '../components/Icons.jsx'
@@ -42,12 +42,14 @@ const readMasked = (value) => value === true
 const NO_MARKS = Object.freeze([])
 
 // 要点の隠す箇所の鍵（SubjectMaskedText と同じ作り）。本文は「要点の番号:b」、書き足した文は「要点の番号:文の番号」。
+// 見出しは「要点の番号:h」で、その要点で隠れる語句だけを隠す（pointHeadingMarks）。
 function pointMaskKeys(unit, termNames) {
   const keys = []
   unit.points.forEach((point, index) => {
+    maskSegments(point.heading, { marks: pointHeadingMarks(point, termNames) }).forEach((segment, at) => { if (segment.hidden) keys.push(`${index}:h:${at}`) })
     const texts = [[`${index}:b`, point.body, point.marks], ...point.add.map((line, at) => [`${index}:${at}`, line, []])]
     for (const [prefix, text, marks] of texts) {
-      maskSegments(text, { terms: termNames, marks }).forEach((segment, at) => { if (segment.hidden) keys.push(`${prefix}:${at}`) })
+      maskSegments(text, { terms: termNames, marks, show: point.show }).forEach((segment, at) => { if (segment.hidden) keys.push(`${prefix}:${at}`) })
     }
   })
   return keys
@@ -65,6 +67,7 @@ function SubjectPoints({ unit, book }) {
   const [revealed, setRevealed] = useState(() => new Set())
   const termNames = useMemo(() => unit.terms.map((term) => term.term), [unit])
   const maskKeys = useMemo(() => pointMaskKeys(unit, termNames), [unit, termNames])
+  const headingMarks = useMemo(() => unit.points.map((point) => pointHeadingMarks(point, termNames)), [unit, termNames])
   const toggleReveal = useCallback((key) => setRevealed((current) => {
     const next = new Set(current)
     if (next.has(key)) next.delete(key)
@@ -109,17 +112,17 @@ function SubjectPoints({ unit, book }) {
             >
               {index + 1}
             </span>
-            <span className="min-w-0 flex-1"><SubjectText>{point.heading}</SubjectText></span>
+            <span className="min-w-0 flex-1"><SubjectMaskedText text={point.heading} marks={headingMarks[index]} idPrefix={`${index}:h`} {...maskProps} terms={NO_MARKS} /></span>
           </h3>
           <p className="mt-2 text-sm font-bold leading-relaxed text-ink/75">
-            <SubjectMaskedText text={point.body} marks={point.marks} idPrefix={`${index}:b`} {...maskProps} />
+            <SubjectMaskedText text={point.body} marks={point.marks} show={point.show} idPrefix={`${index}:b`} {...maskProps} />
           </p>
           {point.add.length > 0 && (
             <ul className="mt-2 space-y-1.5" data-subject-point-add>
               {point.add.map((line, at) => (
                 <li key={line} className="flex gap-1.5 text-sm font-bold leading-relaxed text-ink/75">
                   <span aria-hidden="true" className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: book.color }} />
-                  <span className="min-w-0 flex-1"><SubjectMaskedText text={line} marks={NO_MARKS} idPrefix={`${index}:${at}`} {...maskProps} /></span>
+                  <span className="min-w-0 flex-1"><SubjectMaskedText text={line} marks={NO_MARKS} show={point.show} idPrefix={`${index}:${at}`} {...maskProps} /></span>
                 </li>
               ))}
             </ul>

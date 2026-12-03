@@ -44,8 +44,9 @@ function splitByPhrases(text, phrases, kind) {
  *   text  … 〖 〗をふくむ文（書き足した文）か、本文
  *   terms … 単元の重要語句の名前
  *   marks … 本文で出題箇所として隠す語句（書き足した文では〖 〗を使う）
+ *   show  … その要点では隠さずに見せる重要語句
  */
-export function maskSegments(text, { terms = [], marks = [] } = {}) {
+export function maskSegments(text, { terms = [], marks = [], show = [] } = {}) {
   const source = String(text ?? '')
   const base = []
   let last = 0
@@ -56,7 +57,8 @@ export function maskSegments(text, { terms = [], marks = [] } = {}) {
   }
   if (last < source.length) base.push({ text: source.slice(last), hidden: false })
   const markPhrases = [...new Set(marks)].sort((a, b) => b.length - a.length)
-  const termPhrases = autoTerms(terms)
+  // show … その要点では見せる語句（本文の語句の並びで手がかりを残すため。同じ単元の別の要点で隠す）。
+  const termPhrases = autoTerms(terms.filter((term) => !show.includes(term)))
   return base.flatMap((segment) => {
     if (segment.hidden) return [segment]
     return splitByPhrases(segment.text, markPhrases, 'mark')
@@ -66,3 +68,18 @@ export function maskSegments(text, { terms = [], marks = [] } = {}) {
 
 /** 文の中で隠れる語句（重なりを除いた並び）。 */
 export const hiddenPhrases = (text, options) => maskSegments(text, options).filter((segment) => segment.hidden).map((segment) => segment.text)
+
+/**
+ * 見出しで隠す語句：その要点の本文と書き足した文で隠れる2字以上の語句（長い順）。
+ * 見出しに答えの語句がそのまま見えると、黒塗りを見なくても答えが分かるので、見出しでも同じ語句を隠す。
+ */
+export function pointHeadingMarks(point, terms = []) {
+  const phrases = new Set()
+  const texts = [[point.body, point.marks ?? []], ...(point.add ?? []).map((line) => [line, []])]
+  for (const [text, marks] of texts) {
+    for (const phrase of hiddenPhrases(text, { terms, marks, show: point.show ?? [] })) {
+      if ([...phrase].length >= 2) phrases.add(phrase)
+    }
+  }
+  return [...phrases].sort((a, b) => b.length - a.length)
+}

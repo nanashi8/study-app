@@ -190,7 +190,13 @@ function finalizeUnit(subject, bookId, source, order) {
     // 要点に書き足した文（add）と、本文で黒塗りにする出題箇所（marks）。requests/2026-12-03-subject-point-blackout.json。
     points: Object.freeze((source.points ?? []).map((point, index) => {
       const notes = pointNotesFor(source.id, index)
-      return Object.freeze({ ...point, marks: Object.freeze([...(notes?.mark ?? [])]), add: Object.freeze([...(notes?.add ?? [])]) })
+      return Object.freeze({
+        ...point,
+        marks: Object.freeze([...(notes?.mark ?? [])]),
+        add: Object.freeze([...(notes?.add ?? [])]),
+        // その要点では見せる重要語句（requests/2026-12-03-subject-point-mask-quality.json）。
+        show: Object.freeze([...(notes?.show ?? [])]),
+      })
     })),
   }
   unit.terms = Object.freeze([...(source.terms ?? []), ...extraSourceTerms(source.id)].map((entry, index) => finalizeTerm(unit, entry, index)))

@@ -323,7 +323,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-03-science-question-answer-match.json）。
   // 2026-12-03、中学の社会・理科の全102単元の要点に、全問題の答えと全語句を書き足した文（pointNotes*.js）と黒塗りの画面の文言で
   // 371589 になった（requests/2026-12-03-subject-point-blackout.json）。
-  assert.equal(result.sourceJapaneseEntries, 371589)
+  // 同じ日、黒塗りの品質の見直し（要点の文の書き直し・見出しの黒塗り）で 372450 になった（requests/2026-12-03-subject-point-mask-quality.json）。
+  assert.equal(result.sourceJapaneseEntries, 372450)
   assert.equal(result.issues.length, 0)
 })
 

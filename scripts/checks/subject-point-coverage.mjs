@@ -37,12 +37,12 @@ const normalize = (text) => String(text ?? '').normalize('NFKC').replace(/（[^�
 /** 要点の文の一覧：{ at, text, marks }。 */
 export function pointLines(unit) {
   return unit.points.flatMap((point, index) => [
-    { at: `${index + 1}.b`, text: point.body, marks: point.marks },
-    ...point.add.map((line, at) => ({ at: `${index + 1}.${at + 1}`, text: line, marks: [] })),
+    { at: `${index + 1}.b`, text: point.body, marks: point.marks, show: point.show },
+    ...point.add.map((line, at) => ({ at: `${index + 1}.${at + 1}`, text: line, marks: [], show: point.show })),
   ])
 }
 
-const lineHidden = (unit, line) => hiddenPhrases(line.text, { terms: termNames(unit), marks: line.marks })
+const lineHidden = (unit, line) => hiddenPhrases(line.text, { terms: termNames(unit), marks: line.marks, show: line.show })
 
 const questionCore = (question) => [question.kind, question.text, question.answer ?? null, question.choices ?? null, question.items ?? null,
   question.model ?? null, question.rubric ?? null, question.steps ?? null, question.unit ?? null]
@@ -54,6 +54,8 @@ const shortAnswer = (question) => {
   if (question.kind !== 'choice') return null
   const answer = normalize(question.answer)
   // 組み合わせ（「：」「＝」）や、文の言い切り（〜した・〜する・〜い）は、語句の答えとして見ない。
+  // 図の記号だけの答え（ウ・F など）は、要点のページに図がないので、記号でなく中身を書いた文に結ぶ。
+  if (/^(?:[A-Za-zア-オ①-⑨]|I{1,3}|IV|V)$/.test(answer.replace(/\([^)]*\)/g, ''))) return null
   return answer && [...answer].length <= 16 && !/[、。:=]/.test(answer) && !/[たるいすだ]$/.test(answer) ? answer : null
 }
 const answerHidden = (unit, question, line) => {
@@ -73,7 +75,7 @@ export function pointCoverageProblems(ledger = readPointCoverage()) {
     unit.points.forEach((point, index) => {
       for (const mark of point.marks) if (!point.body.includes(mark)) problems.push(`${unit.id} 要点${index + 1}: 本文で隠す「${mark}」が本文にない`)
       for (const line of point.add) {
-        if (!/〖[^〖〗]+〗/.test(line) && !hiddenPhrases(line, { terms: termNames(unit) }).length) problems.push(`${unit.id} 要点${index + 1}: 書き足した文「${line.slice(0, 20)}…」に隠す語句がない`)
+        if (!/〖[^〖〗]+〗/.test(line) && !hiddenPhrases(line, { terms: termNames(unit), show: point.show }).length) problems.push(`${unit.id} 要点${index + 1}: 書き足した文「${line.slice(0, 20)}…」に隠す語句がない`)
         if (/[〖〗]/.test(line.replace(/〖[^〖〗]+〗/g, ''))) problems.push(`${unit.id} 要点${index + 1}: 〖 〗の対がそろわない「${line.slice(0, 20)}…」`)
       }
     })
