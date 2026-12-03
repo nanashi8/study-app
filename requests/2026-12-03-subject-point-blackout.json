@@ -8,7 +8,7 @@
   "sessions": [
     "0961e66c-b218-4774-8cac-f2882f361257"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "points-cover-all-questions",
@@ -36,7 +36,8 @@
       "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/subject-point-coverage.test.mjs tests/subject-point-blackout-screen.test.mjs",
-      "status": "todo"
+      "status": "done"
     }
-  ]
+  ],
+  "result": "全102単元・全6,077問・全3,501語を要点で網羅（374cb1fc で公開、Deploy to GitHub Pages 成功）。書き足しの途中で geo-01-q68 の正解の誤り（Y→Z）と、日露和親条約の年の食いちがい（1855年→1854年、his-12-q26・his-18-q10）を見つけて直した。"
 }
