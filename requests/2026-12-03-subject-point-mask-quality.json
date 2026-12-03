@@ -7,7 +7,7 @@
   "sessions": [
     "0961e66c-b218-4774-8cac-f2882f361257"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "mask-short-phrases",
@@ -56,7 +56,8 @@
       "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/subject-point-mask-quality.test.mjs tests/subject-point-coverage.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "result": "全教材監査（作業ツリー・クリーンな clone とも audit exit 0）を通し、2d368b05 を main へ push。Deploy to GitHub Pages が success、公開版の main-UjIrPcVM.js に書き直した文があることを確かめた"
     }
   ]
 }
