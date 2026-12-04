@@ -159,14 +159,15 @@ test('演習は、入試の段階に資料（図・会話文・史料）を読�
   assert.deepEqual(failures, [])
 })
 
-test('高校の4冊は、全単元に基礎4・標準4・入試4の12問がある', () => {
+// 2026-12-04、共通テストの形の資料を読む問題を入試の段に8問ずつ足して、入試の段は12問・1単元20問（requests/2026-12-04-high-school-common-test-100.json）。
+test('高校の4冊は、全単元に基礎4・標準4・入試12の20問がある', () => {
   for (const bookId of HIGH_BOOKS) {
     for (const unit of subjectUnits('social', bookId)) {
       for (const level of PRACTICE_LEVEL_IDS) {
         assert.equal(unitQuestions(unit.id, level).length, HIGH_SCHOOL_QUESTIONS_PER_LEVEL[level], `${unit.id}: ${level}`)
       }
     }
-    assert.equal(subjectQuestions('social', bookId).length, subjectUnits('social', bookId).length * 12, `${bookId}: 問題の数`)
+    assert.equal(subjectQuestions('social', bookId).length, subjectUnits('social', bookId).length * 20, `${bookId}: 問題の数`)
   }
-  assert.deepEqual(HIGH_BOOKS.map((bookId) => subjectQuestions('social', bookId).length), [240, 456, 348, 624])
+  assert.deepEqual(HIGH_BOOKS.map((bookId) => subjectQuestions('social', bookId).length), [400, 760, 580, 1040])
 })

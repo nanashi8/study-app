@@ -4,7 +4,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
-import { HEAVY_CONCURRENCY, LIGHT_CONCURRENCY, longestFirst, testGroups } from '../scripts/run-tests.mjs'
+import { HEAVY_CONCURRENCY, LIGHT_CONCURRENCY, lanes, longestFirst, testGroups } from '../scripts/run-tests.mjs'
 import { lastDurationMs, RECORD_TTL_MS } from '../scripts/test-cache/store.mjs'
 
 const made = []
@@ -226,15 +226,33 @@ test('落ちたテストは控えず、直して通るまで流し続ける', ()
   assert.equal(run(dir).status, 0)
 })
 
-test('組の中は、前回の合格にかかった時間の長いファイルから先に流す（時間の分からないファイルは先頭）', () => {
+test('組の中は、前回の合格にかかった時間の長いファイルから先に流す（時間の分からないファイルは5分とみなす）', () => {
   // 2026-12-04、名前の順で流して約20分の画面テストが重いテストの組の後半に始まり、組が35分の時間切れをこえた。
-  const times = { 'tests/a.test.mjs': 5_000, 'tests/b.test.mjs': 1_200_000, 'tests/c.test.mjs': null, 'tests/d.test.mjs': 60_000 }
-  assert.deepEqual(longestFirst(Object.keys(times), (file) => times[file]), ['tests/c.test.mjs', 'tests/b.test.mjs', 'tests/d.test.mjs', 'tests/a.test.mjs'])
+  // 同じ日、時間の分からないファイルを先頭に置いたら、短いファイルが先に並んで同じことが起こったので、5分とみなす。
+  const times = { 'tests/a.test.mjs': 5_000, 'tests/b.test.mjs': 1_200_000, 'tests/c.test.mjs': null, 'tests/d.test.mjs': 60_000, 'tests/e.test.mjs': 600_000 }
+  assert.deepEqual(longestFirst(Object.keys(times), (file) => times[file]), ['tests/b.test.mjs', 'tests/e.test.mjs', 'tests/c.test.mjs', 'tests/d.test.mjs', 'tests/a.test.mjs'])
   const dir = makeRepo()
   run(dir)
   const recorded = lastDurationMs(`${dir}-cache`, 'tests/reads-file.test.mjs')
   assert.ok(Number.isFinite(recorded) && recorded >= 0, '合格した控えに、かかった時間を書く')
-  assert.match(readFileSync('scripts/run-tests.mjs', 'utf8'), /longestFirst\(files, \(file\) => lastDurationMs\(CACHE_DIR, file\)\)/)
+  assert.match(readFileSync('scripts/run-tests.mjs', 'utf8'), /lanes\(files, \(file\) => lastDurationMs\(CACHE_DIR, file\), concurrency\)/)
+})
+
+test('重いテストの組は、合計の時間がそろうレーンに分け、レーンごとに1本ずつ同時に流す', () => {
+  // 2026-12-04、node --test は渡した順に関係なくファイルを名前の順に流すので、並べ替えて渡しても約20分の画面テストが
+  // 組の16分目に始まり、重いテストの組が35分をこえた。レーンに分ければ、組の時間はいちばん長いレーンの合計で決まる。
+  const minutes = { 'tests/a-screens.test.mjs': 1, 'tests/b.test.mjs': 1, 'tests/junior-exam-screens.test.mjs': 14, 'tests/x-layout.test.mjs': 13,
+    'tests/y-zoom.test.mjs': 12, 'tests/z-social-screens.test.mjs': 20, 'tests/new.test.mjs': null }
+  const time = (file) => (minutes[file] == null ? null : minutes[file] * 60_000)
+  const split = lanes(Object.keys(minutes), time, 3)
+  assert.equal(split.length, 3)
+  assert.deepEqual(split.flat().sort(), Object.keys(minutes).sort(), 'どのファイルもどれか1つのレーンに入る')
+  const total = (files) => files.reduce((sum, file) => sum + (minutes[file] ?? 5), 0)
+  assert.deepEqual(split.map(total), [21, 20, 25])
+  assert.ok(Math.max(...split.map(total)) < 35, 'いちばん長いレーンも、重いテストの組の時間切れ（35分）より短い')
+  assert.deepEqual(lanes(['tests/only.test.mjs'], () => null, 3), [['tests/only.test.mjs']], 'ファイルより多いレーンは作らない')
+  const source = readFileSync('scripts/run-tests.mjs', 'utf8')
+  assert.match(source, /runFiles\(group, `重いテストの組（レーン\$\{index \+ 1\}）`, laneFiles, 1, env\)/, 'レーンの中は1本ずつ流す')
 })
 
 test('--full は控えがあっても全部を流す', () => {

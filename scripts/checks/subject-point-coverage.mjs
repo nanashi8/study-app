@@ -27,7 +27,7 @@ export const juniorUnits = () => ALL_SUBJECT_UNITS.filter((unit) => JUNIOR_BOOKS
 export const juniorQuestions = () => juniorUnits().flatMap((unit) => unit.questions)
 export const juniorTerms = () => juniorUnits().flatMap((unit) => unit.terms)
 // 高校の冊で、要点が全問題・全語句を網羅する冊（requests/2026-12-04-high-school-common-test-100.json の blackout-coverage）。
-export const HIGH_COVERAGE_BOOKS = Object.freeze(['physics', 'chemistry'])
+export const HIGH_COVERAGE_BOOKS = Object.freeze(['physics', 'chemistry', 'geoSogo', 'hisSogo', 'geoTankyu', 'jhsTankyu'])
 export const highCoverageUnits = () => ALL_SUBJECT_UNITS.filter((unit) => HIGH_COVERAGE_BOOKS.includes(unit.book))
 /** 要点が全問題・全語句を網羅することを確かめる単元（中学の全冊と、高校の HIGH_COVERAGE_BOOKS）。 */
 export const coverageUnits = () => [...juniorUnits(), ...highCoverageUnits()]
@@ -59,10 +59,13 @@ export const coverageFingerprint = (question, line) => createHash('sha256')
 // 答えが短い語句の選ぶ問題（文でない答え）は、答えが文の中で隠れていることを機械でも確かめる。
 const shortAnswer = (question) => {
   if (question.kind !== 'choice') return null
+  // 図の記号で区切った組み合わせ（「ア 徳川吉宗　イ 田沼意次　ウ 松平定信」など）は、語句の答えとして見ない。
+  if ((String(question.answer).match(/(?:^|[\s　])[ア-オA-Z](?=[\s　]|$)/g) ?? []).length >= 2) return null
   const answer = normalize(question.answer)
   // 組み合わせ（「：」「＝」）や、文の言い切り（〜した・〜する・〜い）は、語句の答えとして見ない。
-  // 図の記号だけの答え（ウ・F など）は、要点のページに図がないので、記号でなく中身を書いた文に結ぶ。
-  if (/^(?:[A-Za-zア-オ①-⑨]|I{1,3}|IV|V)$/.test(answer.replace(/\([^)]*\)/g, ''))) return null
+  // 図の記号だけの答え（ウ・F、並べた「イ→エ→ア→ウ」・「AとB」など）は、要点のページに図がないので、記号でなく中身を書いた文に結ぶ。
+  const symbol = '(?:[A-Za-zア-オ①-⑨]|I{1,3}|IV|V)'
+  if (new RegExp(`^${symbol}(?:[→・と]${symbol})*$`).test(answer.replace(/\([^)]*\)/g, ''))) return null
   return answer && [...answer].length <= 16 && !/[、。:=]/.test(answer) && !/[たるいすだ]$/.test(answer) ? answer : null
 }
 const answerHidden = (unit, question, line) => {
@@ -104,7 +107,7 @@ export function pointCoverageProblems(ledger = readPointCoverage()) {
 }
 
 const writeLedger = (ledger) => {
-  ledger.readMe = '中学の社会・理科と高校の物理・化学の全問題について、答えを書いた要点の文（at：要点の番号.b は本文、要点の番号.n は書き足したn番目の文）と、問題と文の指紋（sha）。1問ずつ読んで結んだ。問題か文を変えたら、読み直して node scripts/checks/subject-point-coverage.mjs --restamp <単元ID>。'
+  ledger.readMe = '中学の社会・理科と高校の社会4冊・物理・化学の全問題について、答えを書いた要点の文（at：要点の番号.b は本文、要点の番号.n は書き足したn番目の文）と、問題と文の指紋（sha）。1問ずつ読んで結んだ。問題か文を変えたら、読み直して node scripts/checks/subject-point-coverage.mjs --restamp <単元ID>。'
   ledger.questions = Object.fromEntries(Object.entries(ledger.questions).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })))
   writeFileSync(POINT_COVERAGE_PATH, `${JSON.stringify({ readMe: ledger.readMe, questions: ledger.questions }, null, 2)}\n`)
 }
@@ -190,7 +193,7 @@ if (runDirectly) {
     for (const problem of problems.filter((item) => !/決まっていない|要点に出ない/.test(item)).slice(0, 30)) console.log(`  - ${problem}`)
     const done = coverageUnits().filter((unit) => !byUnit.has(unit.id)).length
     console.log(`単元 ${done}/${coverageUnits().length} が網羅済み。残り：${[...byUnit].map(([unit, count]) => `${unit} ${count}`).join('・')}`)
-    console.log(problems.length ? `❌ ${problems.length}件` : `✅ 中学の社会・理科と高校の物理・化学の全問題 ${coverageQuestions().length}問と全語句 ${coverageTerms().length}語が、要点で網羅され黒塗りになる`)
+    console.log(problems.length ? `❌ ${problems.length}件` : `✅ 中学の社会・理科と高校の社会4冊・物理・化学の全問題 ${coverageQuestions().length}問と全語句 ${coverageTerms().length}語が、要点で網羅され黒塗りになる`)
     process.exitCode = problems.length ? 1 : 0
   }
 }

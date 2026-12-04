@@ -58,7 +58,8 @@ const EXPECTED_COUNTS = Object.freeze({
   'social-terms': 2633 + 2255 + 2,
   // 2026-11-28、中学の入試の段に実際の公立高校入試をもとにした問題（社会986・理科1012）を足した。
   // 2026-12-01、資料ごとに設問を2つ以上にするため選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
-  'social-practice': 2190 + 986 + 580 + 986 + 580 + 567,
+  // 2026-12-04、高校の社会4冊に共通テストの形の資料を読む問題1,112問を足した（requests/2026-12-04-high-school-common-test-100.json）。
+  'social-practice': 2190 + 986 + 580 + 986 + 580 + 567 + 1112,
   // 2026-12-03、理科に入試の形の問題409問と語句76語を足した（requests/2026-12-02-choice-match-science-100.json）。
   // 同じ日、前の評価用の入試9回の穴を埋める理科の問題39問と語句17語を足した。
   // 2026-12-04、高校の物理の冊（語句468語・問題512問）と化学の冊（語句480語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
@@ -110,13 +111,14 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全25教材・33,730項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全25教材・34,842項目を一覧行へ重複も欠落もなく変換する', () => {
   assert.equal(LEARNING_CONTENTS.length, 25)
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、資料ごとに設問を2つ以上にするため、選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
   // 2026-12-04、高校の物理の冊（語句468語・問題512問）と化学の冊（語句480語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
-  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512)
+  // 同じ日、高校の社会4冊に共通テストの形の資料を読む問題1,112問（139単元×8問）を足した。
+  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112)
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
     EXPECTED_COUNTS,

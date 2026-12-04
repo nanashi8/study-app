@@ -25,8 +25,9 @@ const ROOT = new URL('../../', import.meta.url)
 // 高校の社会（2026-12-03 利用者「高校の社会も同じように黒塗りの品質を監査しなさい。」requests/2026-12-03-high-social-mask-quality.json）。
 export const HIGH_SOCIAL_BOOKS = Object.freeze(['geoSogo', 'hisSogo', 'geoTankyu', 'jhsTankyu'])
 export const highSocialUnits = () => ALL_SUBJECT_UNITS.filter((unit) => HIGH_SOCIAL_BOOKS.includes(unit.book))
-/** 黒塗りの品質を確かめる単元：中学の社会・理科102、高校の社会139、高校の物理・化学。 */
-export const maskUnits = () => [...juniorUnits(), ...highSocialUnits(), ...highCoverageUnits()]
+/** 黒塗りの品質を確かめる単元：中学の社会・理科102、高校の社会139、高校の物理・化学（高校の社会は網羅の検査にも入る）。 */
+// 高校の社会4冊は網羅の検査（highCoverageUnits）にも入るので、同じ単元を2回数えない。
+export const maskUnits = () => [...new Map([...juniorUnits(), ...highSocialUnits(), ...highCoverageUnits()].map((unit) => [unit.id, unit])).values()]
 export const MASK_REVIEW_PATH = new URL('docs/audits/subject-point-mask-review.json', ROOT)
 export const MAX_MASK_LENGTH = 20
 export const MIN_VISIBLE_CUE = 4

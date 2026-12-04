@@ -181,8 +181,9 @@ test('知識の問題（選ぶ・並べる）はすべて、1問ずつ読み直�
   assert.equal(reviewedQuestions().filter((question) => question.id.startsWith('phy-')).length, 32 * 16 - 216)
   // 高校の化学の選ぶ・並べる問題（32単元×16問のうち数を入れる198問を除く）。
   assert.equal(reviewedQuestions().filter((question) => question.id.startsWith('chm-')).length, 32 * 16 - 198)
-  // 高校の4冊（地理総合・歴史総合 58単元×12問、地理探究・日本史探究 81単元×12問。数を入れる5問は上のテストで計算し直す）。
-  assert.equal(reviewedQuestions().filter((question) => /^(gso|hso|gtk|jtk)-/.test(question.id)).length, (58 + 81) * 12 - 5)
+  // 高校の4冊（地理総合・歴史総合 58単元、地理探究・日本史探究 81単元。数を入れる5問は上のテストで計算し直す）。
+  // 2026-12-04、資料を読む問題を入試の段に8問ずつ足して、1単元12問から20問になった（requests/2026-12-04-high-school-common-test-100.json）。
+  assert.equal(reviewedQuestions().filter((question) => /^(gso|hso|gtk|jtk)-/.test(question.id)).length, (58 + 81) * 20 - 5)
 })
 
 test('読み直しの記録は、問題が1字でも変わると一致しなくなる', () => {

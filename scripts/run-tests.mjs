@@ -24,13 +24,31 @@ export function testGroups(root = ROOT) {
 }
 
 /**
- * 前回の合格にかかった時間の長いファイルから先に流す（時間の分からないファイルは、いちばん長いものとして先頭へ）。
- * node --test は渡した順にファイルを始めるので、名前の順のままだと、長いファイルが組の後半に始まって組の時間切れをこえる
- * （2026-12-04、化学の冊を足した全教材監査で、約20分かかる社会・理科の画面テストが後半に始まり、重いテストの組が35分をこえた）。
+ * 前回の合格にかかった時間の長いファイルから先に並べる（時間の分からないファイルは5分とみなす）。
+ * 時間の分からないファイル（控えがない・時間を書く前の控え）を先頭に置くと、短いファイルが先に並んで長いファイルが
+ * 後ろへずれる（2026-12-04、約25分の画面テストが組の17分目に始まって35分をこえた）。
  */
+export const UNKNOWN_DURATION_MS = 5 * 60 * 1000
 export function longestFirst(files, durationOf) {
-  const time = (file) => durationOf(file) ?? Number.POSITIVE_INFINITY
+  const time = (file) => durationOf(file) ?? UNKNOWN_DURATION_MS
   return [...files].sort((a, b) => time(b) - time(a) || a.localeCompare(b))
+}
+
+/**
+ * 重いテストの組を、同時に流す数だけのレーンに分ける。長いファイルから順に、合計の時間がいちばん短いレーンへ入れる。
+ * node --test は渡した順に関係なくファイルを名前の順に流すので、1つの node --test に並べ替えて渡しても順番は変わらない
+ * （2026-12-04、longestFirst で並べて渡しても、約20分の社会・理科の画面テストが名前の順で組の16分目に始まり、35分をこえた）。
+ * レーンごとに1本ずつ流せば、レーンの中の順番は合計の時間に関係なく、組の時間はいちばん長いレーンの合計で決まる。
+ */
+export function lanes(files, durationOf, count) {
+  const time = (file) => durationOf(file) ?? UNKNOWN_DURATION_MS
+  const result = Array.from({ length: Math.max(1, Math.min(count, files.length)) }, () => ({ files: [], total: 0 }))
+  for (const file of longestFirst(files, durationOf)) {
+    const lane = result.reduce((best, item) => (item.total < best.total ? item : best))
+    lane.files.push(file)
+    lane.total += time(file)
+  }
+  return result.map((lane) => lane.files)
 }
 
 // 固まったテストを時間切れで失敗にする（scripts/test-cache/deadline.mjs）。
@@ -41,13 +59,11 @@ export const FILE_MAX_MS = 30 * 60 * 1000
 export const GROUP_TIMEOUT_MS = { light: 20 * 60 * 1000, heavy: 35 * 60 * 1000 }
 const TEST_FILE = /(?:^|\s)(tests\/[^\s/]+\.test\.mjs)\s*$/
 
-async function run(group, files, concurrency, env) {
-  if (!files.length) return 0
-  const ordered = longestFirst(files, (file) => lastDurationMs(CACHE_DIR, file))
-  const { status, timedOut, stalled } = await runWithDeadline(process.execPath, ['--test', `--test-concurrency=${concurrency}`, ...ordered], {
+async function runFiles(group, label, files, concurrency, env) {
+  const { status, timedOut, stalled } = await runWithDeadline(process.execPath, ['--test', `--test-concurrency=${concurrency}`, ...files], {
     cwd: ROOT,
     env,
-    label: group === 'light' ? '軽いテストの組' : '重いテストの組',
+    label,
     timeoutMs: envMs('STUDY_APP_TEST_GROUP_TIMEOUT_MS', GROUP_TIMEOUT_MS[group]),
     pollMs: envMs('STUDY_APP_STALL_POLL_MS', undefined),
     watch: stallWatcher({
@@ -59,6 +75,15 @@ async function run(group, files, concurrency, env) {
   })
   // 固まった子を止めても node --test が失敗にしなかったときのために、ここでも失敗にする。
   return (timedOut || stalled.length) && status === 0 ? 1 : status
+}
+
+async function run(group, files, concurrency, env) {
+  if (!files.length) return 0
+  if (group === 'light') return runFiles(group, '軽いテストの組', files, concurrency, env)
+  // 重いテストの組は、レーンごとに1本ずつ同時に流す（lanes の説明）。
+  const split = lanes(files, (file) => lastDurationMs(CACHE_DIR, file), concurrency)
+  const statuses = await Promise.all(split.map((laneFiles, index) => runFiles(group, `重いテストの組（レーン${index + 1}）`, laneFiles, 1, env)))
+  return statuses.find((status) => status !== 0) ?? 0
 }
 
 async function main() {

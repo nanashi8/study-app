@@ -13,9 +13,11 @@ import { lineAt, orderQuestions, rankGap, rankingSentences, readSequenceLedger, 
 const plain = (text) => String(text).replace(/[〖〗]/g, '')
 
 // 2026-12-04 に高校の物理の並べる問題32問と化学の並べる問題32問を足した（requests/2026-12-04-high-school-common-test-100.json）。
-test('中学170問・高校の物理32問・化学32問の並べる問題の並びが、要点の1つの文に全部そろい、並びを示す文に順位の抜けがない', () => {
+// 同じ日、高校の社会4冊も要点が全問題を網羅する冊になり、並べる問題122問が加わった（並びを1つの文に書き足した）。
+test('中学170問・高校の社会122問・物理32問・化学32問の並べる問題の並びが、要点の1つの文に全部そろい、並びを示す文に順位の抜けがない', () => {
   const questions = orderQuestions()
-  assert.equal(questions.filter((entry) => !/^(phy|chm)-/.test(entry.unit.id)).length, 170)
+  assert.equal(questions.filter((entry) => !/^(phy|chm|gso|hso|gtk|jtk)-/.test(entry.unit.id)).length, 170)
+  assert.equal(questions.filter((entry) => /^(gso|hso|gtk|jtk)-/.test(entry.unit.id)).length, 122)
   assert.equal(questions.filter((entry) => /^phy-/.test(entry.unit.id)).length, 32)
   assert.equal(questions.filter((entry) => /^chm-/.test(entry.unit.id)).length, 32)
   const problems = sequenceProblems()

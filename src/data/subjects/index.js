@@ -25,6 +25,10 @@ import { CIVICS_WRITTEN_QUESTIONS } from './civicsWritten.js'
 import { GEOGRAPHY_MATERIAL_QUESTIONS } from './geographyMaterial.js'
 import { HISTORY_MATERIAL_QUESTIONS } from './historyMaterial.js'
 import { CIVICS_MATERIAL_QUESTIONS } from './civicsMaterial.js'
+import { GEO_SOGO_MATERIAL_QUESTIONS } from './geoSogoMaterial.js'
+import { HIS_SOGO_MATERIAL_QUESTIONS } from './hisSogoMaterial.js'
+import { GEO_TANKYU_MATERIAL_QUESTIONS } from './geoTankyuMaterial.js'
+import { JHS_TANKYU_MATERIAL_QUESTIONS } from './jhsTankyuMaterial.js'
 import { SCIENCE1_ADDED_QUESTIONS, SCIENCE1_ADDED_TERMS } from './science1Added.js'
 import { SCIENCE2_ADDED_QUESTIONS, SCIENCE2_ADDED_TERMS } from './science2Added.js'
 import { SCIENCE3_ADDED_QUESTIONS, SCIENCE3_ADDED_TERMS } from './science3Added.js'
@@ -99,6 +103,11 @@ const MATERIAL_SOURCES = Object.freeze({
   ...GEOGRAPHY_MATERIAL_QUESTIONS,
   ...HISTORY_MATERIAL_QUESTIONS,
   ...CIVICS_MATERIAL_QUESTIONS,
+  // 高校の社会4冊の、共通テストの形の資料を読む問題（入試の段に8問ずつ。requests/2026-12-04-high-school-common-test-100.json）。
+  ...GEO_SOGO_MATERIAL_QUESTIONS,
+  ...HIS_SOGO_MATERIAL_QUESTIONS,
+  ...GEO_TANKYU_MATERIAL_QUESTIONS,
+  ...JHS_TANKYU_MATERIAL_QUESTIONS,
 })
 
 /** 単元の、資料を読んで答える問題の並び（資料を読む問題17問と資料を読んで書く問題10問）。 */

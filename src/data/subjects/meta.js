@@ -165,7 +165,8 @@ export const PRACTICE_KINDS = Object.freeze({
 // 1つの単元に置く問題の数（段階ごと）。基礎・標準は3問。入試は3問に、実際の公立高校入試の問題をもとにした問題を足す
 // （理科の3冊は23問で計26問、社会の3冊は17問で計20問）。高校の4冊は各4問。tests/junior-social-science.test.mjs が全単元で確かめる。
 export const QUESTIONS_PER_LEVEL = Object.freeze({ basic: 3, standard: 3, exam: 3 })
-export const HIGH_SCHOOL_QUESTIONS_PER_LEVEL = Object.freeze({ basic: 4, standard: 4, exam: 4 })
+// 2026-12-04、共通テストの形の資料を読む問題を入試の段に8問ずつ足して、入試の段は12問（requests/2026-12-04-high-school-common-test-100.json）。
+export const HIGH_SCHOOL_QUESTIONS_PER_LEVEL = Object.freeze({ basic: 4, standard: 4, exam: 12 })
 export const HIGH_SCHOOL_BOOK_IDS = Object.freeze(['geoSogo', 'hisSogo', 'geoTankyu', 'jhsTankyu'])
 // 高校の物理・化学。1単元に基礎4・標準4・入試8問（共通テストの形の問題を入試の段に多く置く）。
 export const HIGH_SCIENCE_BOOK_IDS = Object.freeze(['physics', 'chemistry'])

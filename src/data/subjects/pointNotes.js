@@ -5,6 +5,10 @@ import { POINT_NOTES_HISTORY } from './pointNotesHistory.js'
 import { POINT_NOTES_SCIENCE1 } from './pointNotesScience1.js'
 import { POINT_NOTES_SCIENCE2 } from './pointNotesScience2.js'
 import { POINT_NOTES_SCIENCE3 } from './pointNotesScience3.js'
+import { POINT_NOTES_GEO_SOGO } from './pointNotesGeoSogo.js'
+import { POINT_NOTES_HIS_SOGO } from './pointNotesHisSogo.js'
+import { POINT_NOTES_GEO_TANKYU } from './pointNotesGeoTankyu.js'
+import { POINT_NOTES_JHS_TANKYU } from './pointNotesJhsTankyu.js'
 
 const ALL = Object.freeze({
   ...POINT_NOTES_GEOGRAPHY,
@@ -13,6 +17,11 @@ const ALL = Object.freeze({
   ...POINT_NOTES_SCIENCE1,
   ...POINT_NOTES_SCIENCE2,
   ...POINT_NOTES_SCIENCE3,
+  // 高校の社会4冊（requests/2026-12-04-high-school-common-test-100.json）。
+  ...POINT_NOTES_GEO_SOGO,
+  ...POINT_NOTES_HIS_SOGO,
+  ...POINT_NOTES_GEO_TANKYU,
+  ...POINT_NOTES_JHS_TANKYU,
 })
 
 /** 単元の要点 index（0から）に書き足した文と、本文で隠す語句。 */

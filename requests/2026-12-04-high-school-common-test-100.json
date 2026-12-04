@@ -43,14 +43,14 @@
       "text": "高校の社会4冊の全単元に、共通テストの形の資料を読む問題（統計・地図・グラフ・史料・年表などの図と、2つ以上の図の読み取り方、選択肢すべての説明を持つ入試の段の問題）を8問ずつ足す",
       "population": "地理総合20・歴史総合38・地理探究29・日本史探究52の全139単元",
       "check": "node --test tests/high-school-material.test.mjs",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "blackout-coverage",
       "text": "高校の6冊（社会4冊・物理・化学）の全問題の答えと全語句が、同じ単元の要点の文に黒塗りで出る（要点を黒塗りで確かめれば、その単元の全問題・全語句に答えられる）。並べる問題は全項目を答えの順に1つの文に書く",
       "population": "高校の6冊の全単元の全問題・全語句（社会4冊は作業前 2,004問・1,984語、足す問題と物理・化学の全部をふくむ）",
       "check": "node --test tests/subject-point-coverage.test.mjs tests/point-complete-sequences.test.mjs",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "blackout-quality",
@@ -72,7 +72,8 @@
       "text": "冊ができるごとに全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する（物理・化学・社会の3回）",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/high-physics.test.mjs tests/high-chemistry.test.mjs tests/high-school-material.test.mjs",
-      "status": "todo"
+      "status": "todo",
+      "progress": "物理（1a679e4b）と化学（e7e5cfc6）は全教材監査とクリーンな clone での確認を通して push し、公開の処理が成功した。残りは社会の4冊。"
     }
   ]
 }

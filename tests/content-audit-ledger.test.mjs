@@ -26,11 +26,13 @@ test('全教材監査台帳は25カテゴリの母数・ゲート・ハッシュ
   // 2026-12-03、中学の理科に入試の形の問題409問と語句76語を足した（requests/2026-12-02-choice-match-science-100.json）。
   // 同じ日、前の評価用の入試9回の穴を埋める理科の問題39問と語句17語を足した。
   // 2026-12-04、高校の物理の冊（語句468語・問題512問、うち選ぶ問題264問）と化学の冊（語句480語・問題512問、うち選ぶ問題282問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
-  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512)
+  // 同じ日、高校の社会4冊に資料を読む選ぶ問題1,112問を足した。
+  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112)
   // 2026-10-25、数学の歴史のテスト252問を削除した。2026-10-28、基礎長文のルールの問題150問を足した。
   // 2026-11-04、社会の語句（1,417）と演習（1,146）を足して 21,851 から 24,414 問になった。
   // 2026-12-01、中学の社会の文で書く問題580問と語句テスト2,255問を足した。
-  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512)
+  // 2026-12-04、高校の社会4冊に資料を読む選ぶ問題1,112問を足した。
+  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112)
   assert.ok(ledger.scope.overallContentSha256)
   assert.ok(ledger.auditImplementation.sha256)
   for (const category of ledger.categories) {
@@ -69,10 +71,11 @@ test('問題別解説と選択肢別根拠を混同せず、記録済み台帳�
   // 2026-12-03、中学の理科に入試の形の選ぶ問題117問（468択）を足した（requests/2026-12-02-choice-match-science-100.json）。
   // 同じ日、前の評価用の入試9回の穴を埋める理科の選ぶ問題1問（4択）を足した。
   // 2026-12-04、高校の物理の冊（語句468語・問題512問、うち選ぶ問題264問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
-  assert.equal(subjectPractice.questionCount, 2_317 + 1_719 + 860 + 567 + 117 + 1 + 264 + 282)
-  assert.equal(subjectPractice.choiceCount, 9_268 + 6_876 + 3_440 + 2_268 + 468 + 4 + 1_056 + 1_128)
-  assert.equal(subjectPractice.generalRationaleCount, 2_317 + 1_719 + 860 + 567 + 117 + 1 + 264 + 282)
-  assert.equal(subjectPractice.choiceSpecificRationaleCount, 9_268 + 6_876 + 3_440 + 2_268 + 468 + 4 + 1_056 + 1_128)
+  // 同じ日、高校の社会4冊の資料を読む選ぶ問題1,112問（4,448択）を足した。
+  assert.equal(subjectPractice.questionCount, 2_317 + 1_719 + 860 + 567 + 117 + 1 + 264 + 282 + 1_112)
+  assert.equal(subjectPractice.choiceCount, 9_268 + 6_876 + 3_440 + 2_268 + 468 + 4 + 1_056 + 1_128 + 4_448)
+  assert.equal(subjectPractice.generalRationaleCount, 2_317 + 1_719 + 860 + 567 + 117 + 1 + 264 + 282 + 1_112)
+  assert.equal(subjectPractice.choiceSpecificRationaleCount, 9_268 + 6_876 + 3_440 + 2_268 + 468 + 4 + 1_056 + 1_128 + 4_448)
   assert.equal(subjectPractice.failureCount, 0)
   const subjectTerms = ledger.questionBanks.find((bank) => bank.id === 'subject-terms')
   // 2026-12-01、中学の社会の語句2,255語（9,020択）を足した。

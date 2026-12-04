@@ -285,7 +285,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-03、要点の書き足し（pointNotes.js と冊ごとの6ファイル）と黒塗りの部品・切り分けの2ファイルで 970 になった（requests/2026-12-03-subject-point-blackout.json）。
   // 2026-12-04、高校の物理（physics.js・physics1.js・physics02〜32.js の33ファイル）と化学（chemistry.js）の冊で 1004 になった（requests/2026-12-04-high-school-common-test-100.json）。
   // 2026-12-04、高校の化学（chemistry01〜32.js の32ファイル）で 1036 になった（requests/2026-12-04-high-school-common-test-100.json）。
-  assert.equal(result.sourceFiles, 1036)
+  // 同じ日、高校の社会4冊の資料を読む問題（geoSogoMaterial.js など4ファイル）と要点の書き足し（pointNotesGeoSogo.js など4ファイル）で 1044 になった。
+  assert.equal(result.sourceFiles, 1044)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -330,7 +331,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ日、並べる問題の並びと大陸の大きさの順を要点に書き足して 372462 になった（requests/2026-12-03-point-complete-sequences.json）。
   // 2026-12-04、高校の物理の冊（32単元の要点・語句・問題）を足し、化学の冊の説明の行を全単元がそろうまで外して 380749 になった（requests/2026-12-04-high-school-common-test-100.json）。
   // 同じ日、高校の化学の冊（32単元の要点・語句・問題と、冊の説明の行・読みの辞書の8語）を足して 390431 になった。
-  assert.equal(result.sourceJapaneseEntries, 390431)
+  // 同じ日、高校の社会4冊の資料を読む問題1,112問（図・読み取り方・選択肢の説明・解説）と要点の書き足し、読みの辞書の14語（中国の省名3つのカタカナの読みをふくむ）で 417991 になった。
+  assert.equal(result.sourceJapaneseEntries, 417991)
   assert.equal(result.issues.length, 0)
 })
 
