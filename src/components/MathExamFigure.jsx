@@ -288,7 +288,8 @@ export function MathExamFigure({ figure, className = '' }) {
         const r = (circle.through
           ? Math.hypot(at(circle.through)[0] - at(circle.c)[0], at(circle.through)[1] - at(circle.c)[1])
           : circle.r) * scale
-        return <circle key={`circle-${index}`} cx={round(cx)} cy={round(cy)} r={round(r)} fill="none" stroke={INK} strokeWidth={1.8} />
+        // fill（粒子の色）と dash（点線の軌道・範囲）は、化学の粒子の図で使う（指定がなければ線だけの円）。
+        return <circle key={`circle-${index}`} cx={round(cx)} cy={round(cy)} r={round(r)} fill={circle.fill ?? 'none'} stroke={INK} strokeWidth={circle.fill ? 1 : 1.8} strokeDasharray={circle.dash ? '5 4' : undefined} />
       })}
 
       {(figure.ellipses ?? []).map((ellipse, index) => {

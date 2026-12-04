@@ -46,7 +46,7 @@ import {
   updateLearningContentPlan,
 } from '../src/lib/learningContentPlan.js'
 
-test('マイ学習ノートは英語・古典・漢文・社会・理科の18教材・全31,915項目と自作カードを安定IDで解決する', () => {
+test('マイ学習ノートは英語・古典・漢文・社会・理科の18教材・全32,907項目と自作カードを安定IDで解決する', () => {
   assert.deepEqual(NOTEBOOK_DOMAIN_IDS, [
     'vocab',
     'phrases',
@@ -89,9 +89,9 @@ test('マイ学習ノートは英語・古典・漢文・社会・理科の18教
     // 2026-12-01、資料ごとに設問を2つ以上にするため、選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
     socialPractice: 2190 + 986 + 580 + 986 + 580 + 567,
     // 2026-12-03、理科に入試の形の問題409問と語句76語を足した（requests/2026-12-02-choice-match-science-100.json）。
-    // 2026-12-04、高校の物理の冊（語句468語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
-    scienceTerms: 502 + 76 + 17 + 468,
-    sciencePractice: 396 + 1012 + 409 + 39 + 512,
+    // 2026-12-04、高校の物理の冊（語句468語・問題512問）と化学の冊（語句480語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
+    scienceTerms: 502 + 76 + 17 + 468 + 480,
+    sciencePractice: 396 + 1012 + 409 + 39 + 512 + 512,
     // 自作カードは利用者が作るので、固定の件数には入れない（引き当ては登録したカードから）。
     customCards: 0,
   })
@@ -101,8 +101,8 @@ test('マイ学習ノートは英語・古典・漢文・社会・理科の18教
   // 2026-12-01、資料ごとに設問を2つ以上にするため、選ぶ設問567問を足して 29827 から 30394 になった（requests/2026-12-01-material-sets.json）。
   // 2026-12-03、理科に入試の形の問題409問と語句76語を足して 30394 から 30879 になった（requests/2026-12-02-choice-match-science-100.json）。
   // 同じ日、前の評価用の入試9回の穴を埋める理科の問題39問と語句17語を足して 30935。
-  // 2026-12-04、高校の物理の冊の語句468語・問題512問を足して 31915（requests/2026-12-04-high-school-common-test-100.json）。
-  assert.equal(NOTEBOOK_TOTAL_ITEMS, 23426 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512)
+  // 2026-12-04、高校の物理の冊の語句468語・問題512問を足して 31915、化学の冊の語句480語・問題512問を足して 32907（requests/2026-12-04-high-school-common-test-100.json）。
+  assert.equal(NOTEBOOK_TOTAL_ITEMS, 23426 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512)
 
   for (const [domain, count] of Object.entries(NOTEBOOK_CATALOG_COUNTS)) {
     if (domain === 'customCards') continue

@@ -29,14 +29,14 @@
       "text": "理科アプリに高校の「化学」の冊（共通テストの「化学」の範囲＝化学基礎＋化学）を作り、学習指導要領の化学基礎・化学の内容の小項目すべてを単元の要点に対応づける",
       "population": "高等学校学習指導要領（平成30年告示）の化学基礎・化学の内容の小項目すべて",
       "check": "node --test tests/high-chemistry.test.mjs",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "chemistry-units",
       "text": "化学の全単元が、物理と同じ決まり（要点6・語句14・問題16問・説明・手順・計算し直し・exam）を満たす",
       "population": "化学の冊の全単元",
       "check": "node --test tests/high-chemistry.test.mjs",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "social-material",

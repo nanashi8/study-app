@@ -27,13 +27,13 @@ const EXPECTED_COUNTS = Object.freeze({
   // 2026-12-01 に「紫式部」「平清盛」を足して 4,890（requests/2026-12-01-junior-social-100.json）。
   'social-terms': 4890,
   // 2026-12-03、理科の語句76語を足した（requests/2026-12-02-choice-match-science-100.json）。
-  // 2026-12-04、高校の物理の冊（語句468語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
-  'science-terms': 502 + 76 + 17 + 468,
+  // 2026-12-04、高校の物理の冊（語句468語・問題512問）と化学の冊（語句480語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
+  'science-terms': 502 + 76 + 17 + 468 + 480,
 })
 
-test('指定11カテゴリの通常入口9,869項目を欠落なくスワイプ記録へ接続する', () => {
+test('指定11カテゴリの通常入口10,349項目を欠落なくスワイプ記録へ接続する', () => {
   assert.equal(NORMAL_LEARNING_RECORD_ENTRIES.length, 11)
-  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468)
+  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480)
   assert.deepEqual(
     Object.fromEntries(NORMAL_LEARNING_RECORD_ENTRIES.map((entry) => [entry.id, entry.items.length])),
     EXPECTED_COUNTS,

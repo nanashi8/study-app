@@ -94,6 +94,15 @@ export function evaluateRecord({ root, record, signature, now, state = () => nul
   return { hit: true }
 }
 
+/**
+ * そのテストのファイルが前回の合格にかかった時間（ミリ秒。控えがない・時間を書く前の控えなら null）。
+ * 長いファイルから先に流すのに使う（scripts/run-tests.mjs の longestFirst）。
+ */
+export function lastDurationMs(cacheDir, owner) {
+  const found = currentRecord(cacheDir, owner).find((record) => Number.isFinite(record.durationMs))
+  return found ? found.durationMs : null
+}
+
 // 控えを足す（同じ中身の古い控えと、使えなくなった控えは外す）。
 function addRecord(cacheDir, owner, record) {
   const key = JSON.stringify([record.tree ?? null, record.git ?? null, record.deps])
@@ -116,7 +125,7 @@ export function saveRecord({ root, cacheDir, owner, signature, trace, startedAt,
     const before = state?.before
     const after = state?.after?.()
     if (!before || !after || before.tree !== after.tree || before.git !== after.git) return
-    addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), tree: before.tree, git: needsGitState(reasons) ? before.git : undefined, deps: {} })
+    addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - startedAt, tree: before.tree, git: needsGitState(reasons) ? before.git : undefined, deps: {} })
     return
   }
   const deps = {}
@@ -134,7 +143,7 @@ export function saveRecord({ root, cacheDir, owner, signature, trace, startedAt,
       deps[kind][rel] = READERS[kind](root, rel)
     }
   }
-  addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), deps })
+  addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - startedAt, deps })
 }
 
 // 落ちたテストは、どの中身の控えも捨てる（同じ中身でまた落ちるかもしれない）。

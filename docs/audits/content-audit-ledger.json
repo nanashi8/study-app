@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-04T00:13:04.379Z",
+  "auditedAt": "2026-12-04T01:14:13.402Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 25,
-    "learningItemCount": 32738,
-    "quizItemCount": 32957,
-    "storedAndGeneratedQuestionPathCount": 17545,
-    "storedAndGeneratedChoicePathCount": 68861,
-    "overallContentSha256": "bdb5750d8f989bef5461ecaa40781bebe84657183b97075779ef431346713620"
+    "learningItemCount": 33730,
+    "quizItemCount": 33949,
+    "storedAndGeneratedQuestionPathCount": 18307,
+    "storedAndGeneratedChoicePathCount": 71909,
+    "overallContentSha256": "602abb444e6f7b5cd09468f3952aa5619958f7e307296b10681ab6f8659e2ca2"
   },
   "completionCriteria": [
     "全25教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -120,7 +120,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "68c95ad2f56fa054a862184d52e977c2569d5983836e3e54bba679c506d7fc42",
+    "sha256": "d7383f74f3a88eaca58ef30af939750893e6188c28e87d1e1266cad59e9033a1",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -287,6 +287,7 @@
       "tests/grammar-usage-quality.test.mjs",
       "tests/heteronyms.test.mjs",
       "tests/hide-login-save.test.mjs",
+      "tests/high-chemistry.test.mjs",
       "tests/high-physics.test.mjs",
       "tests/high-school-social.test.mjs",
       "tests/history-authors.test.mjs",
@@ -1026,11 +1027,11 @@
       "label": "理科の重要語句",
       "learningUnit": "語句",
       "quizUnit": "問",
-      "learningItemCount": 1063,
-      "quizItemCount": 1063,
-      "learningIdOrderSha256": "65ac6b765dd5d202b575ec47527f1017bfcfbed0ddaedd61a395b71d9c753300",
-      "quizIdOrderSha256": "65ac6b765dd5d202b575ec47527f1017bfcfbed0ddaedd61a395b71d9c753300",
-      "contentSha256": "e114fdb753d094fac08bb2d1561082c9ce8df86254ab4f676fc29cea1aa6300c",
+      "learningItemCount": 1543,
+      "quizItemCount": 1543,
+      "learningIdOrderSha256": "d15995a7e9c6a1ee31fd80a287857d2d18df132664aa7ea16a30f0aba6521e69",
+      "quizIdOrderSha256": "d15995a7e9c6a1ee31fd80a287857d2d18df132664aa7ea16a30f0aba6521e69",
+      "contentSha256": "2877f51cd32d22b5c287bad14ab13793aa4aeb8ea551174013e8dbebc4062cdd",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1049,11 +1050,11 @@
       "label": "理科の演習",
       "learningUnit": "問",
       "quizUnit": "問",
-      "learningItemCount": 2368,
-      "quizItemCount": 2368,
-      "learningIdOrderSha256": "724eb335e270b25fcd8cd27a0358d5790336805c2992e756801504149700764e",
-      "quizIdOrderSha256": "724eb335e270b25fcd8cd27a0358d5790336805c2992e756801504149700764e",
-      "contentSha256": "fdf6a81c6a6c237bd167f1ae3e6e45ef131edc2d07ab200fda101a846ac262cc",
+      "learningItemCount": 2880,
+      "quizItemCount": 2880,
+      "learningIdOrderSha256": "3fd3c886ae5d1d7c250faf03376be6ab7c7bb3fa64173f4515f8fa113e9b6fb9",
+      "quizIdOrderSha256": "3fd3c886ae5d1d7c250faf03376be6ab7c7bb3fa64173f4515f8fa113e9b6fb9",
+      "contentSha256": "97a84c5c63942db50ad34a0b7475362eb4323a2248f3087fa81d08a90b4472b9",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1215,11 +1216,11 @@
     {
       "id": "subject-practice-choices",
       "label": "社会・理科の演習（選ぶ問題）",
-      "questionCount": 5845,
-      "choiceCount": 23380,
-      "generalRationaleCount": 5845,
-      "choiceSpecificRationaleCount": 23380,
-      "questionSetSha256": "a1b0dd643e22aa64bb1f5e1252392778b9c310c57173bb4b6cc03a78ebe418c5",
+      "questionCount": 6127,
+      "choiceCount": 24508,
+      "generalRationaleCount": 6127,
+      "choiceSpecificRationaleCount": 24508,
+      "questionSetSha256": "5d4854add8312285cf7723c63133aa64ce5d8b1ac212a26a34ce6cc625ccb1d2",
       "result": "pass",
       "failureCount": 0,
       "failures": []
@@ -1227,11 +1228,11 @@
     {
       "id": "subject-terms",
       "label": "社会・理科の語句テスト",
-      "questionCount": 5953,
-      "choiceCount": 23812,
-      "generalRationaleCount": 5953,
-      "choiceSpecificRationaleCount": 23812,
-      "questionSetSha256": "eedb1e73e7a4db86aa8bbba71d3c19d98c7c27c4b3d851f7ea328bd317983142",
+      "questionCount": 6433,
+      "choiceCount": 25732,
+      "generalRationaleCount": 6433,
+      "choiceSpecificRationaleCount": 25732,
+      "questionSetSha256": "3af4d2a3c4d7a92781fc74171a107015d1211ac86dcb2d3b72e95c42dbbf271f",
       "result": "pass",
       "failureCount": 0,
       "failures": []

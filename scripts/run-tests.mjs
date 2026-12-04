@@ -8,7 +8,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { envMs, runWithDeadline, stallWatcher } from './test-cache/deadline.mjs'
 import { acquireTestLock } from './test-cache/lock.mjs'
-import { missSummary } from './test-cache/store.mjs'
+import { lastDurationMs, missSummary } from './test-cache/store.mjs'
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const PRELOAD = join(ROOT, 'scripts/test-cache/preload.mjs')
@@ -23,6 +23,16 @@ export function testGroups(root = ROOT) {
   return { light: files.filter((file) => !heavy.includes(file)), heavy }
 }
 
+/**
+ * 前回の合格にかかった時間の長いファイルから先に流す（時間の分からないファイルは、いちばん長いものとして先頭へ）。
+ * node --test は渡した順にファイルを始めるので、名前の順のままだと、長いファイルが組の後半に始まって組の時間切れをこえる
+ * （2026-12-04、化学の冊を足した全教材監査で、約20分かかる社会・理科の画面テストが後半に始まり、重いテストの組が35分をこえた）。
+ */
+export function longestFirst(files, durationOf) {
+  const time = (file) => durationOf(file) ?? Number.POSITIVE_INFINITY
+  return [...files].sort((a, b) => time(b) - time(a) || a.localeCompare(b))
+}
+
 // 固まったテストを時間切れで失敗にする（scripts/test-cache/deadline.mjs）。
 // テストのファイル1つ：CPU が5分動かない、または30分たっても終わらないなら、そのファイルだけ止めて失敗にする。
 // 組の全体：軽いテスト20分・重いテスト35分（合わせて、全教材監査のテストの段の60分より短い）を過ぎたら、残りをまとめて止める。
@@ -33,7 +43,8 @@ const TEST_FILE = /(?:^|\s)(tests\/[^\s/]+\.test\.mjs)\s*$/
 
 async function run(group, files, concurrency, env) {
   if (!files.length) return 0
-  const { status, timedOut, stalled } = await runWithDeadline(process.execPath, ['--test', `--test-concurrency=${concurrency}`, ...files], {
+  const ordered = longestFirst(files, (file) => lastDurationMs(CACHE_DIR, file))
+  const { status, timedOut, stalled } = await runWithDeadline(process.execPath, ['--test', `--test-concurrency=${concurrency}`, ...ordered], {
     cwd: ROOT,
     env,
     label: group === 'light' ? '軽いテストの組' : '重いテストの組',

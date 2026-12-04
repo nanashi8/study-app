@@ -86,7 +86,7 @@ test('社会3冊・理科3冊の全102単元が、教科書の単元の順と名
   // 高校の物理・化学（requests/2026-12-04-high-school-common-test-100.json）は tests/high-physics.test.mjs・tests/high-chemistry.test.mjs が確かめる。
   assert.equal(ALL_SUBJECT_UNITS.filter((unit) => !/^(gso|hso|gtk|jtk|phy|chm)-/.test(unit.id)).length, 102)
   assert.deepEqual(SUBJECTS.social.books.map((book) => book.id), ['geography', 'history', 'civics', 'geoSogo', 'hisSogo', 'geoTankyu', 'jhsTankyu'])
-  assert.deepEqual(SUBJECTS.science.books.map((book) => book.id), ['science1', 'science2', 'science3', 'physics'])
+  assert.deepEqual(SUBJECTS.science.books.map((book) => book.id), ['science1', 'science2', 'science3', 'physics', 'chemistry'])
 })
 
 // ── learn-every-unit ──

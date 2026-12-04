@@ -33,7 +33,7 @@ const EXPECTED_COUNTS = Object.freeze({
   'social-terms': 4890,
   // 2026-12-03 に理科の語句76語を足して 578（requests/2026-12-02-choice-match-science-100.json）。
   // 同じ日、前の評価用の入試9回の穴を埋める語句17語を足して 595。
-  'science-terms': 502 + 76 + 17 + 468,
+  'science-terms': 502 + 76 + 17 + 468 + 480,
 })
 const EXPECTED_RESULTS = Object.freeze(['remembered', 'forgot', 'correct', 'wrong'])
 const contentById = new Map(LEARNING_CONTENTS.map((content) => [content.id, content]))
@@ -43,8 +43,8 @@ assert.deepEqual(
   Object.keys(EXPECTED_COUNTS),
   '通常入口の11一覧が監査台帳と一致しません',
 )
-// 2026-12-04、高校の物理の冊の語句468語を足した（requests/2026-12-04-high-school-common-test-100.json）。
-assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468, '通常入口の監査母数が変わりました')
+// 2026-12-04、高校の物理の冊の語句468語と化学の冊の語句480語を足した（requests/2026-12-04-high-school-common-test-100.json）。
+assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480, '通常入口の監査母数が変わりました')
 
 for (const entry of NORMAL_LEARNING_RECORD_ENTRIES) {
   assert.equal(entry.items.length, EXPECTED_COUNTS[entry.id], `${entry.label}: 項目数`)

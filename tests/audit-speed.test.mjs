@@ -4,8 +4,8 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
-import { HEAVY_CONCURRENCY, LIGHT_CONCURRENCY, testGroups } from '../scripts/run-tests.mjs'
-import { RECORD_TTL_MS } from '../scripts/test-cache/store.mjs'
+import { HEAVY_CONCURRENCY, LIGHT_CONCURRENCY, longestFirst, testGroups } from '../scripts/run-tests.mjs'
+import { lastDurationMs, RECORD_TTL_MS } from '../scripts/test-cache/store.mjs'
 
 const made = []
 after(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
@@ -224,6 +224,17 @@ test('落ちたテストは控えず、直して通るまで流し続ける', ()
   writeFileSync(join(dir, 'data/flag.txt'), 'ok')
   settle(dir)
   assert.equal(run(dir).status, 0)
+})
+
+test('組の中は、前回の合格にかかった時間の長いファイルから先に流す（時間の分からないファイルは先頭）', () => {
+  // 2026-12-04、名前の順で流して約20分の画面テストが重いテストの組の後半に始まり、組が35分の時間切れをこえた。
+  const times = { 'tests/a.test.mjs': 5_000, 'tests/b.test.mjs': 1_200_000, 'tests/c.test.mjs': null, 'tests/d.test.mjs': 60_000 }
+  assert.deepEqual(longestFirst(Object.keys(times), (file) => times[file]), ['tests/c.test.mjs', 'tests/b.test.mjs', 'tests/d.test.mjs', 'tests/a.test.mjs'])
+  const dir = makeRepo()
+  run(dir)
+  const recorded = lastDurationMs(`${dir}-cache`, 'tests/reads-file.test.mjs')
+  assert.ok(Number.isFinite(recorded) && recorded >= 0, '合格した控えに、かかった時間を書く')
+  assert.match(readFileSync('scripts/run-tests.mjs', 'utf8'), /longestFirst\(files, \(file\) => lastDurationMs\(CACHE_DIR, file\)\)/)
 })
 
 test('--full は控えがあっても全部を流す', () => {

@@ -13,15 +13,16 @@ const units = ALL_SUBJECT_UNITS.filter((unit) => TERM_WRITE_SUBJECTS.includes(un
 const terms = units.flatMap((unit) => unit.terms.map((term) => ({ ...term, book: unit.book })))
 const JUNIOR = ['geography', 'history', 'civics']
 
-test('書いて答えられるのは社会の全語句（中学3冊・高校4冊）と理科の全語句（中学3冊・高校の物理）', () => {
+test('書いて答えられるのは社会の全語句（中学3冊・高校4冊）と理科の全語句（中学3冊・高校の物理・化学）', () => {
   // 2026-12-03 に中学の理科の全語句（578語。同じ日に17語足して595語）も書いて答えられるようにした（requests/2026-12-02-choice-match-science-100.json）。
   assert.deepEqual(TERM_WRITE_SUBJECTS, ['social', 'science'])
   // 2026-12-01 に中学の語句「紫式部」「平清盛」を足した（requests/2026-12-01-junior-social-100.json）。
   assert.equal(terms.filter((term) => term.subject === 'social').length, 4890)
   assert.equal(terms.filter((term) => JUNIOR.includes(term.book)).length, 2906)
-  // 2026-12-04 に高校の物理の語句468語を足した（requests/2026-12-04-high-school-common-test-100.json）。
-  assert.equal(terms.filter((term) => term.subject === 'science').length, 1063)
+  // 2026-12-04 に高校の物理の語句468語と化学の語句480語を足した（requests/2026-12-04-high-school-common-test-100.json）。
+  assert.equal(terms.filter((term) => term.subject === 'science').length, 1543)
   assert.equal(terms.filter((term) => term.book === 'physics').length, 468)
+  assert.equal(terms.filter((term) => term.book === 'chemistry').length, 480)
 })
 
 test('意味の文に語句そのもの（と別の書き方）が入っていない', () => {

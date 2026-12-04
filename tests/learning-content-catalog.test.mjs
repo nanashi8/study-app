@@ -61,9 +61,9 @@ const EXPECTED_COUNTS = Object.freeze({
   'social-practice': 2190 + 986 + 580 + 986 + 580 + 567,
   // 2026-12-03、理科に入試の形の問題409問と語句76語を足した（requests/2026-12-02-choice-match-science-100.json）。
   // 同じ日、前の評価用の入試9回の穴を埋める理科の問題39問と語句17語を足した。
-  // 2026-12-04、高校の物理の冊（語句468語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
-  'science-terms': 502 + 76 + 17 + 468,
-  'science-practice': 396 + 1012 + 409 + 39 + 512,
+  // 2026-12-04、高校の物理の冊（語句468語・問題512問）と化学の冊（語句480語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
+  'science-terms': 502 + 76 + 17 + 468 + 480,
+  'science-practice': 396 + 1012 + 409 + 39 + 512 + 512,
 })
 
 const contentById = (id) => LEARNING_CONTENTS.find((content) => content.id === id)
@@ -110,13 +110,13 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全25教材・32,738項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全25教材・33,730項目を一覧行へ重複も欠落もなく変換する', () => {
   assert.equal(LEARNING_CONTENTS.length, 25)
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、資料ごとに設問を2つ以上にするため、選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
-  // 2026-12-04、高校の物理の冊（語句468語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
-  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512)
+  // 2026-12-04、高校の物理の冊（語句468語・問題512問）と化学の冊（語句480語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
+  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512)
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
     EXPECTED_COUNTS,
@@ -332,12 +332,12 @@ test('並び替え後の選択順を、英語・語源・漢文の既存デッ�
   )
 })
 
-test('英単語と指定11カテゴリの全18,798項目を学習・テストの連続スワイプ対象にする', () => {
+test('英単語と指定11カテゴリの全19,278項目を学習・テストの連続スワイプ対象にする', () => {
   assert.deepEqual(LEARNING_CONTENT_CATALOG_REVIEWABLE_IDS, EXPECTED_REVIEWABLE_CONTENT_IDS)
   const contents = EXPECTED_REVIEWABLE_CONTENT_IDS.map(contentById)
   assert.ok(contents.every(Boolean))
-  assert.equal(contents.reduce((sum, content) => sum + content.items.length, 0), 15_980 + 2255 + 2 + 76 + 17 + 468)
-  assert.equal(contents.slice(1).reduce((sum, content) => sum + content.items.length, 0), 7_051 + 2255 + 2 + 76 + 17 + 468)
+  assert.equal(contents.reduce((sum, content) => sum + content.items.length, 0), 15_980 + 2255 + 2 + 76 + 17 + 468 + 480)
+  assert.equal(contents.slice(1).reduce((sum, content) => sum + content.items.length, 0), 7_051 + 2255 + 2 + 76 + 17 + 468 + 480)
 
   const usageKinds = Object.fromEntries(
     [...new Set(contentById('usage').items.map((item) => item.kind))]

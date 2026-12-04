@@ -165,6 +165,8 @@ test('数を入れる問題はすべて、問題文の数から計算し直し�
   assert.equal(numberQuestions.filter(junior).length, 92 + 223 + 68 + 19 + 9)
   // 高校の物理（32単元、requests/2026-12-04-high-school-common-test-100.json）の数を入れる問題。
   assert.equal(numberQuestions.filter((question) => question.id.startsWith('phy-')).length, 216)
+  // 高校の化学（32単元）の数を入れる問題。
+  assert.equal(numberQuestions.filter((question) => question.id.startsWith('chm-')).length, 198)
 })
 
 test('知識の問題（選ぶ・並べる）はすべて、1問ずつ読み直した記録があり、今の問題と一致する', () => {
@@ -177,6 +179,8 @@ test('知識の問題（選ぶ・並べる）はすべて、1問ずつ読み直�
   assert.equal(reviewedQuestions().filter((question) => !/^(gso|hso|gtk|jtk|phy|chm)-/.test(question.id)).length, 826 + 1775 + 918 + 567 + 122 + 2)
   // 高校の物理の選ぶ・並べる問題（32単元×16問のうち数を入れる216問を除く。requests/2026-12-04-high-school-common-test-100.json）。
   assert.equal(reviewedQuestions().filter((question) => question.id.startsWith('phy-')).length, 32 * 16 - 216)
+  // 高校の化学の選ぶ・並べる問題（32単元×16問のうち数を入れる198問を除く）。
+  assert.equal(reviewedQuestions().filter((question) => question.id.startsWith('chm-')).length, 32 * 16 - 198)
   // 高校の4冊（地理総合・歴史総合 58単元×12問、地理探究・日本史探究 81単元×12問。数を入れる5問は上のテストで計算し直す）。
   assert.equal(reviewedQuestions().filter((question) => /^(gso|hso|gtk|jtk)-/.test(question.id)).length, (58 + 81) * 12 - 5)
 })

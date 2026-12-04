@@ -44,7 +44,7 @@ const PHYSICS_EXAM_TREND = Object.freeze([
   Object.freeze({ heading: 'この冊の学び方', body: '各単元の要点で、法則の意味と式の形を図とあわせてつかむ。「数を入れる」問題で、手順どおりに式を立てて計算する練習をし、「入試」の演習で、グラフや実験の場面から判断する練習をする。' }),
 ])
 
-export const CHEMISTRY_EXAM_TREND = Object.freeze([
+const CHEMISTRY_EXAM_TREND = Object.freeze([
   Object.freeze({ heading: '試験の形', body: '共通テストの「化学」（100点・60分）は、化学基礎の内容もふくめて出題される。「化学基礎」だけを選ぶ場合は、ほかの基礎科目とあわせて2科目（各50点）を解く。' }),
   Object.freeze({ heading: '問われ方', body: '物質の性質や反応の知識を問う問題に加え、実験の結果やグラフ・表を読み取って、物質量・濃度・反応熱・平衡などを計算する問題が多い。正しい記述を組み合わせて選ぶ問題も出る。' }),
   Object.freeze({ heading: '出題の柱', body: '物質の構成と化学結合、物質量と化学反応式、酸と塩基、酸化と還元、物質の状態（気体・溶液・固体）、化学反応とエネルギー、反応速度と化学平衡、無機物質、有機化合物、高分子化合物から出題される。' }),
@@ -136,7 +136,7 @@ export const SUBJECTS = Object.freeze({
       // 高校の物理・化学（共通テストの「物理」「化学」の範囲。基礎科目の内容をふくむ）。単元は学習指導要領の内容の順
       // （小項目と単元の対応は docs/audits/high-science-curriculum.json）。requests/2026-12-04-high-school-common-test-100.json。
       book('physics', '物理', '物理', '🧲', '#1d4ed8', '高校の物理（物理基礎をふくむ）：運動とエネルギー・熱・波・電気と磁気・原子', PHYSICS_EXAM_TREND),
-      // 化学の冊は、全32単元がそろってから並べる（requests/2026-12-04-high-school-common-test-100.json）。
+      book('chemistry', '化学', '化学', '⚗️', '#a21caf', '高校の化学（化学基礎をふくむ）：物質の構成・物質量と反応・状態と平衡・無機物質・有機化合物と高分子', CHEMISTRY_EXAM_TREND),
     ]),
   }),
 })

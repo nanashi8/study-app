@@ -266,12 +266,18 @@ export const OVERLAP_SETS = [
         if (HIGH_SCHOOL_UNIT.test(a.unitId) !== HIGH_SCHOOL_UNIT.test(b.unitId)) return same('中学の社会と高校の社会の冊の両方に出る語句')
         return a.unitId.slice(0, 3) !== b.unitId.slice(0, 3) && HIGH_SCHOOL_UNIT.test(a.unitId) ? same('高校の社会の別の冊どうしに出る語句') : undefined
       }
-      // 中学の理科で学んだ語句を、高校の物理・化学の冊でもう一度学ぶ（中学で出会い、高校で深める。2026-12-04）。同じ冊の中の重なりは決めない（直す）。
-      : (a, b) => (HIGH_SCIENCE_UNIT.test(a.unitId) !== HIGH_SCIENCE_UNIT.test(b.unitId) ? same('中学の理科と高校の物理・化学の冊の両方に出る語句') : undefined),
+      // 中学の理科で学んだ語句を、高校の物理・化学の冊でもう一度学ぶ（中学で出会い、高校で深める。2026-12-04）。
+      // 熱・気体・原子・電池の語句は、高校の物理と化学の両方の教科書に出る（それぞれの見方で学ぶ）。同じ冊の中の重なりは決めない（直す）。
+      : (a, b) => {
+        if (HIGH_SCIENCE_UNIT.test(a.unitId) !== HIGH_SCIENCE_UNIT.test(b.unitId)) return same('中学の理科と高校の物理・化学の冊の両方に出る語句')
+        return HIGH_SCIENCE_UNIT.test(a.unitId) && a.unitId.slice(0, 3) !== b.unitId.slice(0, 3) ? same('高校の物理と化学の冊の両方に出る語句') : undefined
+      },
   })),
   ...['social-practice', 'science-practice'].map((id) => ({
     id, label: byId[id].label, title: (item) => `${item.id}`,
     measures: { 同じ問題: () => sameKey(byId[id].items, (item) => norm(text(item.text) + text(item.figure) + text(item.choices) + text(item.items) + text(item.answer))) },
+    // 温度の換算のような基本の計算は、高校の物理と化学の冊の両方で練習する（2026-12-04）。同じ冊の中の重なりは決めない（直す）。
+    ...(id === 'science-practice' ? { rule: (a, b) => (HIGH_SCIENCE_UNIT.test(a.unitId) && HIGH_SCIENCE_UNIT.test(b.unitId) && a.unitId.slice(0, 3) !== b.unitId.slice(0, 3) ? same('高校の物理と化学の冊の両方で練習する同じ計算') : undefined) } : {}),
   })),
   {
     id: 'vocab-usage', label: '英単語 × 熟語・構文', title: (item) => item.word ?? item.phrase,
@@ -284,7 +290,13 @@ export const OVERLAP_SETS = [
   },
   {
     id: 'social-science-terms', label: '社会の語句 × 理科の語句', title: (item) => `${item.term}（${item.unitId}）`,
-    rule: (a) => (HIGH_SCHOOL_UNIT.test(a.unitId) ? same('高校の社会の冊と理科の両方の教科書に出る語句') : undefined),
+    rule: (first, second) => {
+      // 組の鍵は id の順なので、化学の語句（chm-）が先に来ることがある。社会の語句と理科の語句に分けて見る。
+      const [a, b] = HIGH_SCIENCE_UNIT.test(first.unitId) ? [second, first] : [first, second]
+      if (HIGH_SCHOOL_UNIT.test(a.unitId)) return same('高校の社会の冊と理科の両方の教科書に出る語句')
+      // ボーキサイト・3R のような資源・環境の語句は、社会と高校の化学の両方の教科書に出る（2026-12-04）。
+      return HIGH_SCIENCE_UNIT.test(b.unitId) ? same('社会と高校の化学の両方の教科書に出る語句') : undefined
+    },
     measures: {
       同じ語句: () => {
         // 同じ語句が中学の理科と高校の物理・化学の両方にあるときは、先に出る中学の理科の語句と組にする（組の鍵を変えない）。
