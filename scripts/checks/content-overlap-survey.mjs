@@ -67,6 +67,7 @@ const AXES = {
   reading: [{ name: '級', of: (item) => item.level, values: readingLevelIds }],
   'basic-reading': [{ name: '級', of: (item) => item.level, values: readingLevelIds }, { name: 'テーマ', of: (item) => `${item.level}:${item.theme}` }],
   writing: [{ name: '級', of: (item) => item.level, values: levelIds }],
+  gendai: [{ name: '文章の種類', of: (item) => item.kind, values: ['criticism', 'novel', 'essay'] }],
   literature: [{ name: '種類', of: (item) => item.kind, values: ['english', 'classical', 'kanbun'] }, { name: '難しさの目安', of: (item) => item.level }],
   math: [{ name: '単元', of: (item) => mathUnitOf.get(item.id), values: MATH_UNITS.map((unit) => unit.id) }],
   'math-history': [{ name: '部', of: (item) => item.part, values: ['basic', 'junior', 'senior'] }],
@@ -245,6 +246,7 @@ export const OVERLAP_SETS = [
     },
   },
   { id: 'writing', label: '英作文', title: (item) => item.title, measures: { 同じ題名・課題: () => sameKey(byId.writing.items, (item) => [norm(item.title), norm(text(item.task))]) } },
+  { id: 'gendai', label: '現代文の読解', title: (item) => item.title, measures: { 同じ題名: () => sameKey(byId.gendai.items, (item) => norm(item.title)), 同じ最初の文: () => sameKey(byId.gendai.items, (item) => norm(item.sentences?.[0]?.text ?? '')) } },
   { id: 'literature', label: '名作に親しむ', title: (item) => item.title, measures: { 同じ題名: () => sameKey(byId.literature.items, (item) => norm(item.title)) } },
   { id: 'math', label: '数学', title: (item) => text(item.text).slice(0, 30), measures: { 同じ問題: () => sameKey(byId.math.items, (item) => norm(text(item.text) + text(item.answer))) } },
   {

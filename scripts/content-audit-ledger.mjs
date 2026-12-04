@@ -70,7 +70,7 @@ const GATE_CATALOG = Object.freeze({
   },
   routesAndProgress: {
     command: 'npm run audit:content-progress && npm run audit:links',
-    coverage: '全25教材の公開導線、母数、暗記・テスト記録、参照リンク',
+    coverage: '全26教材の公開導線、母数、暗記・テスト記録、参照リンク',
   },
   english: {
     command: 'npm run audit:english',
@@ -111,6 +111,10 @@ const GATE_CATALOG = Object.freeze({
   classicsKanbun: {
     command: 'npm run audit:classics-kanbun',
     coverage: '古典・漢文の教材、問題、4択、正答、解説、参照関係',
+  },
+  gendai: {
+    command: 'npm run audit:gendai && node --test tests/gendai-rules.test.mjs tests/gendai-copyright.test.mjs tests/gendai-content.test.mjs tests/gendai-screens.test.mjs',
+    coverage: '現代文の全ルールと利用者の表の全34行の対応、表の文の10文字の並びと教材の全文字列の照合（写していないこと）、全本文・全問題・全選択肢と説明・引く言葉の本文との一致、引用は著作権の切れた古典だけ',
   },
   literature: {
     command: 'node scripts/check-data.mjs && npm test',
@@ -157,6 +161,7 @@ const CATEGORY_SPECIFIC_GATES = Object.freeze({
   'kanbun-grammar': ['classicsKanbun'],
   'kanbun-culture': ['classicsKanbun'],
   'kanbun-kundoku': ['classicsKanbun'],
+  gendai: ['gendai'],
   literature: ['literature'],
   math: ['math'],
   'math-history': ['mathHistory'],

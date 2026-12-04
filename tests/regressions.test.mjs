@@ -106,6 +106,7 @@ test('旧ポータルの独立辞書を英語アプリ内へ移し、主要8コ�
     'eigo-quest',
     'koten-quest',
     'kanbun-quest',
+    'gendai-quest',
     'literature-listening',
     'math-quest',
     'social-quest',

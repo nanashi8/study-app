@@ -35,6 +35,7 @@ const expected = [
   ['kanbun-grammar', 'src/screens/KanbunCatalog.jsx'],
   ['kanbun-culture', 'src/screens/KanbunCatalog.jsx'],
   ['kanbun-kundoku', 'src/screens/KanbunKundoku.jsx'],
+  ['gendai', 'src/screens/GendaiHome.jsx'],
   ['literature', 'src/screens/LiteratureLibrary.jsx'],
   ['math', 'src/screens/MathMap.jsx'],
   ['math-history', 'src/screens/MathHistory.jsx'],
@@ -64,6 +65,7 @@ assert.deepEqual(LEARNING_CONTENT_GROUPS.map((group) => group.id), [
   'english',
   'classics',
   'kanbun',
+  'gendai',
   'other',
   'social',
   'science',
@@ -163,6 +165,7 @@ function jsxCallSites(source, name) {
 for (const [file, marker] of [
   ['src/components/ReadingComprehensionCheck.jsx', "recordContentQuizResult('reading', passageId"],
   ['src/screens/LiteratureReader.jsx', "'literature',"],
+  ['src/screens/GendaiLesson.jsx', 'recordContentQuizResult(GENDAI_QUIZ_DOMAIN, gendaiQuestionId(passage, lesson)'],
   ['src/screens/MathSolve.jsx', "recordContentQuizResult('math', p.id"],
   ['src/store/useStore.js', 'domain: MATH_EXAM_QUIZ_DOMAIN, itemId: problemId'],
   // 社会・理科の語句テストは語句ごと、演習は問題ごとに、全教材共通の結果（contentQuizResults）へ残す。

@@ -134,7 +134,7 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
   assert.match(advisor, /data-advisor-weakness/)
   assert.match(advisor, /data-advisor-next-unit/)
   const expectedScreens = [
-    'portal', 'home', 'mathMap', 'kotenList', 'kanbunHome', 'socialHome', 'scienceHome', 'literatureLibrary',
+    'portal', 'home', 'mathMap', 'kotenList', 'kanbunHome', 'gendaiHome', 'socialHome', 'scienceHome', 'literatureLibrary',
     'vocabLevels', 'vocabSearch', 'writing', 'roots', 'readingList', 'basicReading', 'phrases', 'grammar', 'listening',
     'diagnostic', 'dictation', 'vocabCamera', 'wordRequests',
     // 自作カードは、区切り「カード自作」に置く（2026-09-30 利用者「カード自作のセクションを作るか？」）。
@@ -151,9 +151,9 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
   ])
   assert.deepEqual(
     APP_MENU_SECTIONS.map((section) => section.items.length),
-    [8, 9, 6, 1, 4, 2],
+    [9, 9, 6, 1, 4, 2],
   )
-  assert.equal(APP_MENU_ITEMS.length, 30)
+  assert.equal(APP_MENU_ITEMS.length, 31)
   assert.deepEqual(APP_MENU_SCREEN_DESTINATIONS, expectedScreens)
   assert.deepEqual(APP_MENU_ACTIONS, ['advisor', 'analytics', 'settings', 'reset'])
   assert.equal(new Set(APP_MENU_SCREEN_DESTINATIONS).size, expectedScreens.length)

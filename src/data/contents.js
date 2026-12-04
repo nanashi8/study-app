@@ -44,6 +44,16 @@ export const CONTENTS = [
     status: 'available',
   },
   {
+    // 現代文の読み方：6つの段階のルールを、書き下ろしの本文を読んで解く問題で身につける。
+    id: 'gendai-quest',
+    title: '現代文アプリ',
+    subtitle: '評論・小説・随筆の読み方のルールを、本文を読んで解きながら身につける',
+    emoji: '📝',
+    color: '#0369a1',
+    screen: 'gendaiHome',
+    status: 'available',
+  },
+  {
     id: 'literature-listening',
     title: '名作に親しむ',
     subtitle: '間で区切った原文と訳を一対ずつ交互に聴く',

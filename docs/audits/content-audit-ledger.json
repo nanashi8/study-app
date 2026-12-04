@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-04T04:25:46.626Z",
+  "auditedAt": "2026-12-04T06:23:03.043Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
   "failures": [],
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
-    "categoryCount": 25,
-    "learningItemCount": 34842,
-    "quizItemCount": 35061,
+    "categoryCount": 26,
+    "learningItemCount": 34852,
+    "quizItemCount": 35091,
     "storedAndGeneratedQuestionPathCount": 19419,
     "storedAndGeneratedChoicePathCount": 76357,
-    "overallContentSha256": "6daaea7208794d3947988d6006adbbc0230eeab77bdcd181621a33b8d6277028"
+    "overallContentSha256": "d58b1ce914a1dfdd4a3a7621de812e29905af03947d34a2dd7472216fbb26337"
   },
   "completionCriteria": [
-    "全25教材カテゴリのID・母数・重複・内容ハッシュが一致する",
+    "全26教材カテゴリのID・母数・重複・内容ハッシュが一致する",
     "全問題バンクで選択肢が重複せず、正答が一つだけ存在し、問題別解説がある",
     "英語長文と学習診断の読解の正解・全誤答・わからない1,034経路で、本文の根拠を示す解説と出題した選択肢すべての説明を表示する",
     "英文法は全3,450問・全13,800選択肢に問題文固有の根拠を持つ",
@@ -52,7 +52,7 @@
     },
     "routesAndProgress": {
       "command": "npm run audit:content-progress && npm run audit:links",
-      "coverage": "全25教材の公開導線、母数、暗記・テスト記録、参照リンク"
+      "coverage": "全26教材の公開導線、母数、暗記・テスト記録、参照リンク"
     },
     "english": {
       "command": "npm run audit:english",
@@ -94,6 +94,10 @@
       "command": "npm run audit:classics-kanbun",
       "coverage": "古典・漢文の教材、問題、4択、正答、解説、参照関係"
     },
+    "gendai": {
+      "command": "npm run audit:gendai && node --test tests/gendai-rules.test.mjs tests/gendai-copyright.test.mjs tests/gendai-content.test.mjs tests/gendai-screens.test.mjs",
+      "coverage": "現代文の全ルールと利用者の表の全34行の対応、表の文の10文字の並びと教材の全文字列の照合（写していないこと）、全本文・全問題・全選択肢と説明・引く言葉の本文との一致、引用は著作権の切れた古典だけ"
+    },
     "literature": {
       "command": "node scripts/check-data.mjs && npm test",
       "coverage": "全作品の権利・出典、場面、朗読区切り、語彙参照、英語読解設問"
@@ -120,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "87a99210c85d0bc8612893a19537a513b1e0e646831d2352f2b21b8d78235764",
+    "sha256": "72ee1d0872d87d301128deae3ec01095e7f18f1ce8d09c54b465eef374202554",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -271,6 +275,10 @@
       "tests/external-source-history.test.mjs",
       "tests/feature-upgrades.test.mjs",
       "tests/game-retirement.test.mjs",
+      "tests/gendai-content.test.mjs",
+      "tests/gendai-copyright.test.mjs",
+      "tests/gendai-rules.test.mjs",
+      "tests/gendai-screens.test.mjs",
       "tests/grammar-choice-notes.test.mjs",
       "tests/grammar-deck.test.mjs",
       "tests/grammar-diagnostic-screen.test.mjs",
@@ -879,6 +887,29 @@
         "learnerCopy",
         "routesAndProgress",
         "classicsKanbun"
+      ],
+      "result": "pass",
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "id": "gendai",
+      "group": "gendai",
+      "label": "現代文の読解",
+      "learningUnit": "本",
+      "quizUnit": "問",
+      "learningItemCount": 10,
+      "quizItemCount": 30,
+      "learningIdOrderSha256": "b4dea8e44a7c38dd2af463ce4fb789b09650ff8b56aceafb65cfa39d74ca4d0c",
+      "quizIdOrderSha256": "7ad71255e602d341ebdbdfe439d86f655e1951edecac23b2fe6f945ea56f233c",
+      "contentSha256": "af7188e32819be71b5d36d4b771cb9b4a7150fba837605fe6ae87257ea22f8d8",
+      "auditGateIds": [
+        "inventory",
+        "coreData",
+        "behavior",
+        "learnerCopy",
+        "routesAndProgress",
+        "gendai"
       ],
       "result": "pass",
       "failureCount": 0,

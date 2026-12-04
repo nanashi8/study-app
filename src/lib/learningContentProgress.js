@@ -9,6 +9,7 @@ import {
   BASIC_READING_QUESTIONS,
   BASIC_READING_QUIZ_DOMAIN,
 } from '../data/basic-reading/index.js'
+import { GENDAI_PASSAGES, GENDAI_QUESTIONS, GENDAI_QUIZ_DOMAIN } from '../data/gendai/index.js'
 import { WRITING_EXERCISES } from '../data/writing.js'
 import { KOTEN_WORDS } from '../data/koten.js'
 import { KOTEN_GRAMMAR } from '../data/koten-grammar.js'
@@ -90,6 +91,7 @@ export const LEARNING_CONTENT_GROUPS = Object.freeze([
   { id: 'english', label: '英語' },
   { id: 'classics', label: '古典' },
   { id: 'kanbun', label: '漢文' },
+  { id: 'gendai', label: '現代文' },
   { id: 'other', label: '名作・数学' },
   { id: 'social', label: '社会' },
   { id: 'science', label: '理科' },
@@ -180,6 +182,18 @@ export const LEARNING_CONTENTS = Object.freeze([
   srsContent('kanbun-grammar', 'kanbun', '漢文法', '項目', 'kanbunCatalog', KANBUN_GRAMMAR, 'kanbunGrammarSrs'),
   srsContent('kanbun-culture', 'kanbun', '漢文常識', '項目', 'kanbunCatalog', KANBUN_CULTURE, 'kanbunCultureSrs'),
   srsContent('kanbun-kundoku', 'kanbun', '返り点・訓読', '問', 'kanbunKundoku', KANBUN_KUNDOKU_EXERCISES, 'kanbunKundokuSrs'),
+  // 現代文：学習は本文ごとの答え合わせ、テストはルールの問題ごと（1本に3問）で数える。
+  completionContent(
+    'gendai',
+    'gendai',
+    '現代文の読解',
+    '本',
+    'gendaiHome',
+    GENDAI_PASSAGES,
+    (state) => state.readingsDone,
+    GENDAI_QUIZ_DOMAIN,
+    { quizItems: GENDAI_QUESTIONS, quizUnit: '問' },
+  ),
   completionContent(
     'literature',
     'other',

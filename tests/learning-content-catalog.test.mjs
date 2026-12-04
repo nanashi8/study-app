@@ -50,6 +50,7 @@ const EXPECTED_COUNTS = Object.freeze({
   'kanbun-grammar': 131,
   'kanbun-culture': 95,
   'kanbun-kundoku': 40,
+  gendai: 10,
   literature: 12,
   math: 274,
   'math-history': 71,
@@ -111,14 +112,15 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全25教材・34,842項目を一覧行へ重複も欠落もなく変換する', () => {
-  assert.equal(LEARNING_CONTENTS.length, 25)
+test('全26教材・34,852項目を一覧行へ重複も欠落もなく変換する', () => {
+  assert.equal(LEARNING_CONTENTS.length, 26)
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、資料ごとに設問を2つ以上にするため、選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
   // 2026-12-04、高校の物理の冊（語句468語・問題512問）と化学の冊（語句480語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
   // 同じ日、高校の社会4冊に共通テストの形の資料を読む問題1,112問（139単元×8問）を足した。
-  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112)
+  // 2026-12-04、現代文の読解（本文10本）を足した（requests/2026-12-04-gendai-reading.json）。
+  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10)
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
     EXPECTED_COUNTS,
@@ -228,7 +230,7 @@ test('日付を持たない読了記録と、日付を持つ作文・独立テ�
   assert.equal(writingRow.memoryAt, 20_000 * DAY_MS)
 })
 
-test('25教材すべてに既存の学習画面への開始契約と一覧への帰り先がある', () => {
+test('26教材すべてに既存の学習画面への開始契約と一覧への帰り先がある', () => {
   const expectedScreens = {
     vocab: 'vocabStudy',
     usage: 'phraseStudy',
@@ -247,6 +249,7 @@ test('25教材すべてに既存の学習画面への開始契約と一覧への
     'kanbun-grammar': 'kanbunStudy',
     'kanbun-culture': 'kanbunStudy',
     'kanbun-kundoku': 'kanbunKundokuQuiz',
+    gendai: 'gendaiLesson',
     literature: 'literatureReader',
     math: 'mathSolve',
     'math-history': 'mathStory',
@@ -412,7 +415,7 @@ test('マイ学習の入口を一覧確認へ統一し、英単語と指定11カ
   assert.match(myLearning, /data-learning-content-catalog-entry=\{content\.id\}/)
   assert.match(myLearning, /一覧を確認/)
   assert.doesNotMatch(myLearning, /一覧から学ぶ|一覧から確認/)
-  assert.match(appMenu, /全25教材の一覧を確認し/)
+  assert.match(appMenu, /全26教材の一覧を確認し/)
   assert.doesNotMatch(appMenu, /一覧から学び|一覧から学ぶ|一覧から確認|一覧から復習/)
   assert.match(myLearning, /view: 'catalog', contentId: content\.id/)
   assert.match(catalog, /data-learning-content-catalog=\{content\.id\}/)

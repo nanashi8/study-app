@@ -54,6 +54,9 @@ const ReadingRulesScreen = lazyScreen(() => import('./screens/ReadingRules.jsx')
 const BasicReadingScreen = lazyScreen(() => import('./screens/BasicReading.jsx'), 'BasicReadingScreen')
 const BasicReadingPrepScreen = lazyScreen(() => import('./screens/BasicReadingPrep.jsx'), 'BasicReadingPrepScreen')
 const BasicReadingLessonScreen = lazyScreen(() => import('./screens/BasicReadingLesson.jsx'), 'BasicReadingLessonScreen')
+const GendaiHomeScreen = lazyScreen(() => import('./screens/GendaiHome.jsx'), 'GendaiHomeScreen')
+const GendaiRulesScreen = lazyScreen(() => import('./screens/GendaiRules.jsx'), 'GendaiRulesScreen')
+const GendaiLessonScreen = lazyScreen(() => import('./screens/GendaiLesson.jsx'), 'GendaiLessonScreen')
 const ReadingPrepScreen = lazyScreen(() => import('./screens/ReadingPrep.jsx'), 'ReadingPrepScreen')
 const SceneBundlesScreen = lazyScreen(() => import('./screens/SceneBundles.jsx'), 'SceneBundlesScreen')
 const ReaderScreen = lazyScreen(() => import('./screens/Reader.jsx'), 'ReaderScreen')
@@ -188,6 +191,9 @@ const SCREENS = {
   sceneBundles: SceneBundlesScreen,
   reader: ReaderScreen,
   readingSummary: ReadingSummaryScreen,
+  gendaiHome: GendaiHomeScreen,
+  gendaiRules: GendaiRulesScreen,
+  gendaiLesson: GendaiLessonScreen,
   literatureLibrary: LiteratureLibraryScreen,
   literatureReader: LiteratureReaderScreen,
   phrases: PhrasesScreen,

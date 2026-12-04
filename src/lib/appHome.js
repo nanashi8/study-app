@@ -24,6 +24,12 @@ export const APP_HOMES = [
     ],
   },
   {
+    id: 'gendai',
+    screen: 'gendaiHome',
+    label: '現代文アプリ',
+    screens: ['gendaiHome', 'gendaiRules', 'gendaiLesson'],
+  },
+  {
     id: 'math',
     screen: 'mathMap',
     label: '数学アプリ',

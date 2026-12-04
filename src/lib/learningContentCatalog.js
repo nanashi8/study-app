@@ -157,6 +157,14 @@ function presentationFor(contentId, item) {
       level: examLevel(item.level),
     }
   }
+  if (contentId === 'gendai') {
+    return {
+      title: item.title,
+      subtitle: item.subkind,
+      field: '現代文の読解',
+      level: '',
+    }
+  }
   if (contentId === 'writing') {
     return {
       title: item.title,
@@ -457,6 +465,7 @@ export const LEARNING_CONTENT_CATALOG_ACTIONS = Object.freeze({
   'kanbun-grammar': { selection: 'many', verb: '暗記' },
   'kanbun-culture': { selection: 'many', verb: '暗記' },
   'kanbun-kundoku': { selection: 'many', verb: '問題へ' },
+  gendai: { selection: 'one', verb: '解く' },
   literature: { selection: 'one', verb: '読む' },
   math: { selection: 'one', verb: '解く' },
   'math-history': { selection: 'one', verb: '読む' },
@@ -534,6 +543,9 @@ export function learningContentCatalogLaunch(
   }
   if (content.id === 'basic-reading') {
     return { screen: 'basicReadingLesson', params: { passageId: ids[0], returnTo } }
+  }
+  if (content.id === 'gendai') {
+    return { screen: 'gendaiLesson', params: { passageId: ids[0], returnTo } }
   }
   if (content.id === 'writing') {
     return { screen: 'writingPlay', params: { exerciseId: ids[0], mode: 'guide', returnTo } }

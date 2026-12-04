@@ -72,6 +72,8 @@ test('値を持つ教材は、メニューの教材の行と画面の持ち主�
   const unscoped = [
     'portal', 'home', 'myLearning', 'myList', 'customWords', 'vocabCamera', 'progress', 'settings',
     'wordRequests',
+    // 現代文アプリは設定の値を使わない（読み上げ・暗記カードがない）。
+    'gendaiHome', 'gendaiRules', 'gendaiLesson',
   ]
   for (const route of routes) {
     assert.ok(
