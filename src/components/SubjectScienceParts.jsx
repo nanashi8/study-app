@@ -1,7 +1,7 @@
 // 理科の図解（SubjectBiologyDiagrams.jsx・SubjectChemistryDiagrams.jsx・SubjectPhysicsDiagrams.jsx・SubjectEarthDiagrams.jsx）の部品。
 // 文字は地図と同じ Halo で描くので、読みがなの辞書にある語には上に小さく読みがなが付く（白いふちどりで、線や色の上でも読める）。
 import { Halo } from './SubjectMapFigures.jsx'
-import { tokenizeSubjectText } from '../lib/subjectText.js'
+import { tokenizeFigureText } from '../lib/subjectText.js'
 
 export const INK = '#1f2937'
 export const LINE = '#475569'
@@ -13,7 +13,7 @@ export const GREEN = '#15803d'
 export const BLUE = '#1d4ed8'
 export const AMBER = '#b45309'
 
-const hasReading = (row) => tokenizeSubjectText(row).some((segment) => segment.reading)
+const hasReading = (row) => tokenizeFigureText(row).some((segment) => segment.reading)
 
 /** 文字。「\n」で行を分ける（行の間は size の1.3倍。2行目より下に読みがなが付く語があれば広げる）。y は1行目の文字の下の線。 */
 export function T({ x, y, size = 10, weight = '700', color = INK, anchor = 'start', halo = '#ffffff', italic = false, gap, children }) {

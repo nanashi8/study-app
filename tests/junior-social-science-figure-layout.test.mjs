@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { chromium } from 'playwright'
 import { ALL_SUBJECT_QUESTIONS, ALL_SUBJECT_UNITS, SUBJECTS } from '../src/data/subjects/index.js'
-import { tokenizeSubjectText } from '../src/lib/subjectText.js'
+import { tokenizeFigureText } from '../src/lib/subjectText.js'
 import { inspectSubjectFigures } from './subject-figure-inspect.mjs'
 
 const require = createRequire(import.meta.url)
@@ -104,7 +104,8 @@ const KANJI_RUN = /[\p{Script=Han}々〆ヶ]+/gu
 const readingProblems = (rows, where) => {
   const problems = []
   for (const { name, text, rubies } of rows) {
-    const segments = tokenizeSubjectText(text)
+    // 図の中の文字は図用の当て方（重なる語には読みを付けない。requests/2026-12-05-social-term-furigana.json）で比べる。
+    const segments = tokenizeFigureText(text)
     const left = [...(rubies ?? [])]
     for (const segment of segments) {
       if (!segment.reading || JOYO_EXCEPTIONS[segment.text]) continue

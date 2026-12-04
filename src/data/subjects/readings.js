@@ -1,7 +1,10 @@
 // 社会・理科の文で、常用漢字にない字をふくむ語と、読み方が特別な語の読みがな（中国・朝鮮の地名・人名はカタカナ）。表示するときに SubjectText が重ねる（教材の文は変えない）。
 // 教材に常用漢字にない字を書いたら、ここに読みを足す。tests/junior-social-science.test.mjs が載せ漏れを止める。
 // 長い語から先に当てるので、「琵琶」と「琵琶湖」のように重なる語はどちらを書いてもよい。
-export const SUBJECT_READINGS = Object.freeze([
+import { SOCIAL_TERM_READINGS } from './socialTermReadings.js'
+
+// これまでの辞書（常用漢字にない字をふくむ語と、読み方が特別な語）。図の中の文字（SVG で描く地図・グラフ・図解）は、これだけを当てる。
+export const BASE_SUBJECT_READINGS = [
   // 地理：地名・地形
   ['札幌', 'さっぽろ'],
   ['阿賀野', 'あがの'],
@@ -1268,4 +1271,7 @@ export const SUBJECT_READINGS = Object.freeze([
   ['李白', 'りはく'],
   ['新撰菟玖波集', 'しんせんつくばしゅう'],
   ['石橋湛山', 'いしばしたんざん'],
-])
+]
+
+// 社会の読みにくい語句の読み（socialTermReadings.js）を合わせて1つの辞書にする（requests/2026-12-05-social-term-furigana.json）。
+export const SUBJECT_READINGS = Object.freeze([...BASE_SUBJECT_READINGS, ...SOCIAL_TERM_READINGS])

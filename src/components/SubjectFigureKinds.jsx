@@ -14,7 +14,7 @@
 //               帯に入らない名前は帯の外に書く。quiet: true の帯は名前を書かない（細い帯の名前を、しるしで示すとき）。
 //               zoom: true の行は、1つ上の行のその範囲を拡大したことを、2本の線で示す。
 import { Halo, textWidth } from './SubjectMapFigures.jsx'
-import { tokenizeSubjectText } from '../lib/subjectText.js'
+import { tokenizeFigureText } from '../lib/subjectText.js'
 
 const INK = '#1f2937'
 const MUTED = '#64748b'
@@ -45,7 +45,7 @@ const EDGE_COLORS = Object.freeze({
 })
 
 const toneOf = (tone) => FIGURE_TONES[tone] ?? FIGURE_TONES.white
-const hasReading = (row) => tokenizeSubjectText(row).some((segment) => segment.reading)
+const hasReading = (row) => tokenizeFigureText(row).some((segment) => segment.reading)
 const lines = (text) => String(text ?? '').split('\n').filter((line) => line !== '')
 
 /** 何行かの文字（行の間は size の1.25倍）。cy を行のまとまりの中心にする。 */

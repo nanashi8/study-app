@@ -189,7 +189,20 @@ async function solveSet(unitId, setId) {
     assert.equal(await page.innerText('[data-subject-material-progress]'), `資料　設問 ${index + 1}／${set.questionIds.length}`)
     assert.equal(await page.locator('[data-subject-material-figure] [data-subject-figure]').count() >= 1, true, '資料が出たまま')
     if (question.kind === 'choice') {
-      const right = await page.locator('[data-subject-choice]').evaluateAll((elements, answer) => (elements.find((element) => element.innerText.trim().split('\n')[0].trim() === answer) ?? elements.find((element) => element.innerText.includes(answer)))?.getAttribute('data-subject-choice'), question.answer)
+      // 選択肢の語に読みがな（ruby）が付くので、読みの文字（rt・rp）を除いて答えと比べる（requests/2026-12-05-social-term-furigana.json）。
+      const right = await page.locator('[data-subject-choice]').evaluateAll((elements, answer) => {
+        // innerText は表示された要素でしか行を分けないので、読みがなを除いた写しを一度ページに置いて読む。
+        const texts = elements.map((element) => {
+          const clone = element.cloneNode(true)
+          clone.querySelectorAll('rt, rp').forEach((node) => node.remove())
+          document.body.appendChild(clone)
+          const text = clone.innerText
+          clone.remove()
+          return text
+        })
+        const at = texts.findIndex((text) => text.trim().split('\n')[0].trim() === answer)
+        return elements[at >= 0 ? at : texts.findIndex((text) => text.includes(answer))]?.getAttribute('data-subject-choice')
+      }, question.answer)
       await page.click(`[data-subject-choice="${right}"]`)
     } else {
       await page.click('[data-subject-practice-unknown]')

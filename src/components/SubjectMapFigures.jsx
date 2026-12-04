@@ -1,5 +1,5 @@
 import { AZIMUTHAL_MAP, GLOBE_LAND, JAPAN_MAP, WORLD_MAP } from '../data/subjects/maps.js'
-import { tokenizeSubjectText } from '../lib/subjectText.js'
+import { tokenizeFigureText } from '../lib/subjectText.js'
 import { SubjectText } from './SubjectText.jsx'
 import {
   AZIMUTHAL_PROJECTION,
@@ -163,7 +163,7 @@ export function Halo({ x, y, u, size = 10, weight = '700', color = INK, anchor =
     textAnchor: anchor,
     fontStyle: italic ? 'italic' : undefined,
   }
-  const segments = typeof children === 'string' ? tokenizeSubjectText(children) : []
+  const segments = typeof children === 'string' ? tokenizeFigureText(children) : []
   const rubies = []
   if (segments.some((segment) => segment.reading)) {
     const total = textWidth(children, size * u)

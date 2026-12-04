@@ -1,0 +1,49 @@
+// 社会の読みにくい語句に、文中のどこに出てもふりがなが付くことの確認（requests/2026-12-05-social-term-furigana.json）。
+// 2026-12-05 利用者「社会の問題となる用語や地名や自然等には、ふりがなを表示してください。有珠山とか読めない生徒もいるはずです。」
+// 付ける範囲は利用者の答え「読みにくい語だけ文中すべてに」。決め方と全件の記録は docs/audits/social-term-furigana.json。
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {
+  GAKUNEN_KANJI,
+  EDU_KANJI,
+  isHardTerm,
+  readSocialTermFuriganaLedger,
+  socialKanjiTermNames,
+  socialTermFuriganaProblems,
+  uncoveredKanji,
+} from '../scripts/checks/social-term-furigana.mjs'
+import { tokenizeSubjectText } from '../src/lib/subjectText.js'
+
+test('学年別漢字配当表は第1〜6学年で 80・160・200・202・193・191 字、あわせて1,026字で重ならない', () => {
+  assert.deepEqual(GAKUNEN_KANJI.map((grade) => [...grade].length), [80, 160, 200, 202, 193, 191])
+  assert.equal(EDU_KANJI.size, 1026)
+})
+
+test('社会の漢字をふくむ全語句が、読みにくい字を読みがなで覆うか、1語ずつ決めた記録と合い、途中当たりを全件読んだ記録と合う', async () => {
+  assert.deepEqual(await socialTermFuriganaProblems(), [])
+  const names = socialKanjiTermNames()
+  const ledger = readSocialTermFuriganaLedger()
+  assert.equal(names.length, ledger.counts.socialKanjiTerms)
+  // 2026-12-05 の時点で、社会の漢字をふくむ語句は 3,537（語句 4,729 件の重なりを除いた数）。
+  assert.equal(names.length, 3537)
+  assert.equal(names.filter(isHardTerm).length, 1272)
+  for (const name of names.filter(isHardTerm)) {
+    assert.deepEqual(uncoveredKanji(name).filter((char) => !EDU_KANJI.has(char) && char !== '々'), [], name)
+  }
+})
+
+test('有珠山などの例と、読みを取り違えやすい所', () => {
+  const read = (text) => tokenizeSubjectText(text).map((segment) => (segment.reading ? `${segment.text}(${segment.reading})` : segment.text)).join('')
+  assert.equal(read('有珠山'), '有珠山(うすざん)')
+  assert.equal(read('洞爺湖と有珠山'), '洞爺湖(とうやこ)と有珠山(うすざん)')
+  assert.equal(read('北海道の気候'), '北海道(ほっかいどう)の気候')
+  assert.equal(read('梅雨前線と梅雨'), '梅雨前線(ばいうぜんせん)と梅雨(つゆ)')
+  assert.equal(read('市場町と市場経済'), '市場町(いちばまち)と市場(しじょう)経済')
+  assert.equal(read('新田義貞と新田開発'), '新田義貞(にったよしさだ)と新田(しんでん)開発')
+  // 1字の語句は、文字がその語句だけのときだけ読む。文中の「説明」「還元」には当てない。
+  assert.equal(read('明'), '明(みん)')
+  assert.equal(read('説明'), '説明')
+  assert.equal(read('還元'), '還元')
+  assert.equal(read('アレクサンドロス大王'), 'アレクサンドロス大王')
+  assert.equal(read('大王'), '大王(おおきみ)')
+})

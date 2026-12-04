@@ -26,7 +26,7 @@ export const KATAKANA_READING = /^[ァ-ヺー]+$/u
 export async function subjectTexts() {
   const texts = []
   const dataDir = path.join(ROOT, 'src/data/subjects')
-  for (const file of readdirSync(dataDir).filter((name) => name.endsWith('.js') && name !== 'readings.js').sort()) {
+  for (const file of readdirSync(dataDir).filter((name) => name.endsWith('.js') && name !== 'readings.js' && name !== 'socialTermReadings.js').sort()) {
     const mod = await import(pathToFileURL(path.join(dataDir, file)).href)
     const seen = new Set()
     const visit = (value, depth) => {
