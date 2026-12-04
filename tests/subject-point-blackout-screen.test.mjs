@@ -10,7 +10,7 @@
 // 2026-12-03 利用者「高校の社会も同じように黒塗りの品質を監査しなさい。」（requests/2026-12-03-high-social-mask-quality.json の hs-mask-screen）
 // から、高校の社会（地理総合・歴史総合・地理探究・日本史探究）の全139単元のページも同じように確かめる（あわせて241単元）。
 // 2026-12-04 利用者「全教科の、黒塗りする部分の黒塗り前を赤塗りで統一してしなさい。」（requests/2026-12-04-high-school-common-test-expand.json の red-unified）
-// から、黒塗りの前の隠す箇所と、押して見えた箇所が、どれも同じ赤い字（下線・下地なし）であることも確かめる。
+// から、黒塗りの前の隠す箇所と、押して見えた箇所が、どれも同じ赤い字（下線・下地なし）であることも確かめる。2026-12-04 の利用者「赤字ではなく黒字で背景を赤色にできないか？赤色でマーカーしているみたいに。」で、黒い字に赤いマーカー（下線なし）に変えた（requests/2026-12-04-subject-mask-red-marker.json）。
 // 2026-12-04、高校の物理の全32単元も同じように確かめる（あわせて273単元）。同じ日、化学の全32単元も足した（あわせて305単元。requests/2026-12-04-high-school-common-test-100.json の blackout-quality）。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
@@ -38,12 +38,13 @@ const pointsState = () => screens.page.evaluate(() => {
     hiddenVisible: masks.filter((button) => button.getAttribute('aria-pressed') !== 'true')
       .filter((button) => getComputedStyle(button).color !== 'rgba(0, 0, 0, 0)').length,
     open: section.querySelectorAll('.subject-mask-open').length,
-    // 黒塗りする箇所の色：黒塗りの前（.subject-mask-open）と押して見えた箇所が、赤い字で、下線も下地もない。
-    notRed: [...section.querySelectorAll('.subject-mask-open, button.subject-mask[aria-pressed="true"]')]
+    // 黒塗りする箇所の色：黒塗りの前（.subject-mask-open）と押して見えた箇所が、黒い字に赤いマーカーで、下線がない
+    // （requests/2026-12-04-subject-mask-red-marker.json）。
+    notMarker: [...section.querySelectorAll('.subject-mask-open, button.subject-mask[aria-pressed="true"]')]
       .filter((element) => {
         const style = getComputedStyle(element)
-        return style.color !== 'rgb(220, 38, 38)' || style.textDecorationLine !== 'none'
-          || !['rgba(0, 0, 0, 0)', 'transparent'].includes(style.backgroundColor)
+        return style.color !== 'rgb(17, 24, 39)' || style.textDecorationLine !== 'none'
+          || style.backgroundColor !== 'rgb(252, 165, 165)'
       }).length,
     ruby: section.querySelectorAll('ruby').length,
     figures: section.querySelectorAll('svg').length,
@@ -51,7 +52,7 @@ const pointsState = () => screens.page.evaluate(() => {
   }
 })
 
-test('中学102単元と高校の社会139単元・物理32単元・化学32単元の要点で、黒塗りする箇所は黒塗りの前も見えたときも赤字で、黒塗り・押して見る・もう一度押して隠す・全部見る・全部隠すが働き、375pxではみ出さない', { timeout: 30 * 60_000 }, async () => {
+test('中学102単元と高校の社会139単元・物理32単元・化学32単元の要点で、黒塗りする箇所は黒塗りの前も見えたときも黒い字に赤いマーカーで、黒塗り・押して見る・もう一度押して隠す・全部見る・全部隠すが働き、375pxではみ出さない', { timeout: 30 * 60_000 }, async () => {
   const units = maskUnits()
   assert.equal(units.length, 305)
   const { page, open, settle, overflow } = screens
@@ -59,8 +60,8 @@ test('中学102単元と高校の社会139単元・物理32単元・化学32単�
   for (const unit of units) {
     await open(screenOf(unit), { unitId: unit.id })
     const plain = await pointsState()
-    if (!plain.open) problems.push(`${unit.id}: 黒塗りの前に、隠す箇所の赤字が1つもない`)
-    if (plain.notRed) problems.push(`${unit.id}: 黒塗りの前の隠す箇所 ${plain.notRed} か所が赤字でない`)
+    if (!plain.open) problems.push(`${unit.id}: 黒塗りの前に、隠す箇所が1つもない`)
+    if (plain.notMarker) problems.push(`${unit.id}: 黒塗りの前の隠す箇所 ${plain.notMarker} か所が黒い字に赤いマーカーでない`)
     if (plain.masks) problems.push(`${unit.id}: 黒塗りの前から隠れている`)
 
     await page.click('[data-subject-mask-toggle]')
@@ -86,7 +87,7 @@ test('中学102単元と高校の社会139単元・物理32単元・化学32単�
     await settle()
     const all = await pointsState()
     if (all.shown !== all.masks) problems.push(`${unit.id}: 全部見るで ${all.masks} か所のうち ${all.shown} か所`)
-    if (all.notRed) problems.push(`${unit.id}: 見えた箇所 ${all.notRed} か所が赤字でない`)
+    if (all.notMarker) problems.push(`${unit.id}: 見えた箇所 ${all.notMarker} か所が黒い字に赤いマーカーでない`)
     problems.push(...await overflow(`${unit.id} 全部見る`))
     await page.click('[data-subject-mask-hide-all]')
     await settle()

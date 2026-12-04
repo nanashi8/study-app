@@ -3,7 +3,7 @@ import { maskSegments, plainPointText } from '../lib/subjectPointMask.js'
 import { SubjectText } from './SubjectText.jsx'
 
 // 社会・理科の要点の文。黒塗りのときは、重要語句と出題箇所を黒い帯で隠し、押すとその箇所だけ見える
-// （もう一度押すと隠れる）。黒塗りでないときは、隠す箇所を赤い字で読む（requests/2026-12-03-subject-point-blackout.json。押して見えたときも同じ赤。requests/2026-12-04-high-school-common-test-expand.json）。
+// （もう一度押すと隠れる）。黒塗りでないときは、隠す箇所を黒い字に赤いマーカーで読む（requests/2026-12-03-subject-point-blackout.json。押して見えたときも同じ。requests/2026-12-04-subject-mask-red-marker.json）。
 //   text     … 〖 〗をふくむ文
 //   terms    … 単元の重要語句の名前
 //   marks    … 本文で出題箇所として隠す語句
