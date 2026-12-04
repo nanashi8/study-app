@@ -17,12 +17,6 @@ export function GendaiRuleCard({ rule, compact = false, children, className }) {
       </div>
       <h3 className="mt-2 font-display text-base font-extrabold leading-snug text-ink">{rule.title}</h3>
       <p className="mt-1 text-sm font-bold leading-relaxed text-ink/70">{rule.short}</p>
-      {!compact && (
-        <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold leading-relaxed text-ink/70">
-          <span className="font-black text-amber-700">使う合図 </span>
-          {rule.signal}
-        </p>
-      )}
       <ol className="mt-2 space-y-1">
         {rule.steps.map((step, index) => (
           <li key={step} className="flex gap-2 text-sm font-bold leading-relaxed text-ink/75">

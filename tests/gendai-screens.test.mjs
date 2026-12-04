@@ -1,7 +1,7 @@
 // 現代文アプリの画面の確認（依頼台帳 requests/2026-12-04-gendai-reading.json の screens-and-records）。
 // 375px の幅の Chromium で動かし、次を確かめる。
 //   入口   … ポータルに「現代文アプリ」が並び、押すとアプリのホーム（進み具合・ルールへの入口・読解問題10本）が開く。
-//   ルール … 6つの段階・28のルールが並び、段階で絞り込め、ルールから、それを使う問題の本文へ移れる。
+//   ルール … 6つの段階・28のルールが（使う合図の欄なしで）並び、段階で絞り込め、ルールから、それを使う問題の本文へ移れる。
 //   問題   … 全10本で、本文は全文・傍線部・空欄・段落番号が並び、3問をア〜エ＋わからないで答え、
 //            答え合わせで当てはめ方・根拠になる文・4つの選択肢すべての説明・ルールのカードが出る。
 //   記録   … 答え合わせで、問題ごとの結果と読んだ本文が記録され、全教材の進み具合に現代文の読解として数えられる。
@@ -160,6 +160,8 @@ test('ポータルに「現代文アプリ」が並び、押すとアプリの�
 test('ルールの一覧は6つの段階・28のルールで、段階で絞り込め、ルールから使う問題の本文へ移れる', async () => {
   await open('gendaiRules')
   assert.equal(await page.locator('[data-gendai-rule]').count(), GENDAI_RULES.length)
+  // 使う合図の欄はなくした（読み手の感じ方を手がかりにする書き方が混じっていたため。requests/2026-12-04-gendai-objective.json）
+  for (const text of await page.locator('[data-gendai-rule]').allInnerTexts()) assert.ok(!text.includes('合図'), '使う合図の欄が出ている')
   await shot('rules')
   await checkWidth('ルールの一覧')
   for (const phase of GENDAI_RULE_PHASES) {
@@ -221,6 +223,7 @@ test('全10本で、本文・3問の答え合わせがそろい、結果が記�
       assert.ok((await explanation.innerText()).includes(lesson.how), `${questionId}: 当てはめ方`)
       assert.equal(await explanation.locator('[data-choice-explanation]').count(), 4, `${questionId}: 4つの選択肢すべての説明`)
       assert.equal(await explanation.locator(`[data-gendai-rule="${lesson.rule}"]`).count(), 1, `${questionId}: ルールのカード`)
+      assert.ok(!(await explanation.locator(`[data-gendai-rule="${lesson.rule}"]`).innerText()).includes('合図'), `${questionId}: ルールのカードに使う合図が出ている`)
     }
     if (passage === GENDAI_PASSAGES[0]) {
       await page.locator(`[data-gendai-explanation="${gendaiQuestionId(passage, passage.lessons[0])}"]`).scrollIntoViewIfNeeded()

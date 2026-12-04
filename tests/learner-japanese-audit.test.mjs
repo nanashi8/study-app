@@ -234,7 +234,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-03、天気図の部品の文言（天気図・高・低）で 19045 になった（requests/2026-12-02-choice-match-science-100.json）。
   // 2026-12-03、要点の黒塗りの文言（黒塗りで確かめる・全部見る・全部隠すなど）で 19052 になった（requests/2026-12-03-subject-point-blackout.json）。
   // 2026-12-04、高校の物理の座標の図（SketchFigure）の名前の既定「図」で 19053 になった（requests/2026-12-04-high-school-common-test-100.json）。
-  assert.equal(result.learnerJapaneseEntries, 19123)
+  // 2026-12-04、現代文のルールのカードから「使う合図」の欄をなくして 19122 になった（requests/2026-12-04-gendai-objective.json）。
+  assert.equal(result.learnerJapaneseEntries, 19122)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -254,7 +255,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-01、「資料で学ぶ」の一覧（資料の型の名前など）と演習の資料の文言で、重複なしが 14090 から 14108 になった（requests/2026-12-01-material-sets.json）。
   // 2026-12-03、天気図の部品の文言で 14109 になった（requests/2026-12-02-choice-match-science-100.json）。
   // 2026-12-03、要点の黒塗りの文言で 14116 になった（requests/2026-12-03-subject-point-blackout.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14147)
+  // 2026-12-04、現代文のルールのカードから「使う合図」の欄をなくして 14146 になった（requests/2026-12-04-gendai-objective.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14146)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -332,7 +334,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-04、高校の物理の冊（32単元の要点・語句・問題）を足し、化学の冊の説明の行を全単元がそろうまで外して 380749 になった（requests/2026-12-04-high-school-common-test-100.json）。
   // 同じ日、高校の化学の冊（32単元の要点・語句・問題と、冊の説明の行・読みの辞書の8語）を足して 390431 になった。
   // 同じ日、高校の社会4冊の資料を読む問題1,112問（図・読み取り方・選択肢の説明・解説）と要点の書き足し、読みの辞書の14語（中国の省名3つのカタカナの読みをふくむ）で 417991 になった。
-  assert.equal(result.sourceJapaneseEntries, 418793)
+  // 2026-12-04、現代文の28ルールの「使う合図」の文とカードの見出しをなくし、手順・作例を言い直して 418764 になった（requests/2026-12-04-gendai-objective.json）。
+  assert.equal(result.sourceJapaneseEntries, 418764)
   assert.equal(result.issues.length, 0)
 })
 

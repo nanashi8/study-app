@@ -42,7 +42,6 @@ export function gendaiTexts() {
   for (const rule of GENDAI_RULES) {
     texts.push([`ルール ${rule.id} title`, rule.title])
     texts.push([`ルール ${rule.id} short`, rule.short])
-    texts.push([`ルール ${rule.id} signal`, rule.signal])
     rule.steps.forEach((step, index) => texts.push([`ルール ${rule.id} steps[${index}]`, step]))
     texts.push([`ルール ${rule.id} example`, `${rule.example.text}${rule.example.reading}`])
     texts.push([`ルール ${rule.id} caution`, rule.caution])
@@ -103,13 +102,38 @@ export function ruleProblems() {
     ids.add(rule.id)
     if (!phaseIds.has(rule.phase)) problems.push(`${rule.id}：段階 ${rule.phase} がない`)
     if (!rule.kinds.length || rule.kinds.some((kind) => !GENDAI_KINDS[kind])) problems.push(`${rule.id}：文章の種類が正しくない`)
-    for (const key of ['title', 'short', 'signal', 'caution']) if (!rule[key]) problems.push(`${rule.id}：${key} がない`)
+    for (const key of ['title', 'short', 'caution']) if (!rule[key]) problems.push(`${rule.id}：${key} がない`)
     if (rule.steps.length !== 3) problems.push(`${rule.id}：手順が3つでない`)
     for (const step of rule.steps) if (!/(る|す|う|く|ぐ|む|ぶ|ぬ|つ)$/u.test(step)) problems.push(`${rule.id}：手順「${step}」が動作の形で終わらない`)
     if (!rule.example?.text || !rule.example?.reading) problems.push(`${rule.id}：作例がない`)
   }
   for (const phase of GENDAI_RULE_PHASES) {
     if (!GENDAI_RULES.some((rule) => rule.phase === phase.id)) problems.push(`段階 ${phase.id} にルールがない`)
+  }
+  return [...problems, ...objectiveProblems()]
+}
+
+// 現代文は本文に書かれたことだけで客観的に読む。読み手の感じ方を、ルールを使う手がかりや答えの根拠にしない
+// （requests/2026-12-04-gendai-objective.json。「使う合図」の欄は、読み手が「〜と感じたとき」を手がかりにする
+// 書き方が混じっていたので、欄ごとなくした）。
+export const GENDAI_SUBJECTIVE_CUE = /感じた(とき|答え)|気になる|(ように|正しく)見える|いそうな|気がする|文の調子|印象(で|から)判断/u
+
+export function objectiveProblems() {
+  const problems = []
+  for (const rule of GENDAI_RULES) {
+    if ('signal' in rule) problems.push(`${rule.id}：使う合図の欄（signal）が残っている`)
+    const fields = [['title', rule.title], ['short', rule.short], ...rule.steps.map((step, index) => [`steps[${index}]`, step]), ['example', `${rule.example.text}${rule.example.reading}`]]
+    for (const [key, text] of fields) {
+      const hit = text.match(GENDAI_SUBJECTIVE_CUE)
+      if (hit) problems.push(`${rule.id} ${key}：読み手の感じ方を手がかりにしている「${hit[0]}」`)
+    }
+  }
+  for (const passage of GENDAI_PASSAGES) {
+    for (const lesson of passage.lessons) {
+      const [text, note] = lesson.choices[lesson.answer]
+      const hit = `${text}${note}`.match(GENDAI_SUBJECTIVE_CUE)
+      if (hit) problems.push(`問題 ${passage.id}#${lesson.rule}：正解の選択肢が読み手の感じ方に寄っている「${hit[0]}」`)
+    }
   }
   return problems
 }

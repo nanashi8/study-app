@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-04-gendai-objective",
+  "title": "現代文アプリの実装を監査し、ルールの「使う合図」の欄をなくし、ルール・作例・問題・解説を本文に書かれたことだけで判断する客観的な読み方にそろえる",
+  "asked": [
+    "実装した内容を監査しなさい。使う合図という内容は余計ではないか、現代文の読解ではできるだけ客観的に読むことが求められる。"
+  ],
+  "sessions": [
+    "2f95f02e-c72e-4966-a503-e2a67e0ceea2"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "no-signal-field",
+      "text": "全ルールから「使う合図」の欄（signal）をなくし、ルールのカードにも出さない。合図にしか書いていなかった本文上の手がかり（接続語・対比の言葉・かぎかっこなど）は、手順か要点の中に本文の言葉の形で残す",
+      "population": "全28ルールとルールのカード（ルール一覧・答え合わせの両方の画面）",
+      "check": "node --test tests/gendai-rules.test.mjs tests/gendai-screens.test.mjs",
+      "status": "done",
+      "verifiedBy": "2026-12-04: 全28ルールから signal の欄を消し、GendaiRuleCard から「使う合図」の行を消した。合図にだけ書いていた本文上の手がかり（「つまり」「このように」・「たとえば」「〜のように」・「AではなくB」「一方」・かぎかっこと「〜とは」・「そのとき」「ふと」）は、それぞれのルールの手順1に入れた。tests/gendai-rules.test.mjs で28ルールすべてに signal がないこと、tests/gendai-screens.test.mjs（375px）でルール一覧の28枚と全30問の答え合わせのルールのカードに「合図」が出ないことを確かめた。"
+    },
+    {
+      "id": "objective-wording",
+      "text": "ルールの全欄（段階の説明・名前・要点・手順・作例とその読み方・注意）と全問題（問題文・当てはめ方・選択肢・説明）を1件ずつ読み、読み手の感じ方（〜と感じたとき・気になる言葉・正しく見える・文の調子・印象）を手がかりにする言い方や、作例の読み方で本文にない言葉を足している所を、本文に書かれた言葉を手がかりにする言い方に直す。読み手の感じ方を手がかりにする言い方が戻らないことを検査で止める",
+      "population": "全6段階・全28ルールの全欄、本文10本の全30問の問題文・当てはめ方・全120選択肢と説明",
+      "check": "node scripts/checks/gendai-reading.mjs && node --test tests/gendai-content.test.mjs tests/gendai-copyright.test.mjs",
+      "status": "done",
+      "verifiedBy": "2026-12-04: 全6段階・28ルールの全欄と、全30問の問題文・当てはめ方・120の選択肢と説明を読んだ。直したのは、手順4か所（「最初に感じた答え」→本文で確かめるまで保留する、「気になる言葉」→かぎかっこ・「〜とは」で説明される言葉、「気持ちを表していそうな」→人物の動作・せりふと景色を描いた文、「どんな気持ちが読み取れるか考える」→本文の言葉で裏づけられる気持ちだけを書き出す）、要点1か所（「文の調子」を外した）、本文にない言葉を足していた作例の読み方3か所（文明論の「遠いもの」、短い文章の「歩いて通うことにした」、説明問題の作例に本文の前の2文を足した）、小説「夕立」の正解1つ（「親しみを感じる」→「ぼくにも、回させて」に裏づけられる、修理を手伝いたい気持ち）。scripts/checks/gendai-reading.mjs に objectiveProblems を足し、ルールの名前・要点・手順・作例と全30問の正解が、読み手の感じ方を手がかりにする言い方（感じたとき・気になる・正しく見える・いそうな・文の調子など）を持たないことを止める。元の4つの言い方で検査が当たることを確かめた。node scripts/checks/gendai-reading.mjs と tests/gendai-content・gendai-copyright（表の指紋1,623個と同じ並び0件）が通った。"
+    },
+    {
+      "id": "audit-and-deploy",
+      "text": "npm run audit:all-content を通し、クリーンな clone で確かめて main へ push し、公開版のルールのカードに「使う合図」が出ないことを確かめる。検証用の clone と作業ツリーは消す",
+      "population": "全テスト・全監査と公開版の現代文アプリ",
+      "check": "node --test tests/content-audit-ledger.test.mjs tests/gendai-rules.test.mjs tests/gendai-content.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
