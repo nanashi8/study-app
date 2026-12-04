@@ -8,7 +8,7 @@
   "sessions": [
     "0961e66c-b218-4774-8cac-f2882f361257"
   ],
-  "status": "open",
+  "status": "done",
   "answer": "拡充できていなかった。1単元あたり、社会は問題が中学68〜79問に対し高校20問、語句が中学39〜62語に対し高校13〜15語、要点の字数が中学約2,600〜2,900字に対し高校約1,500〜1,600字。理科は問題が中学約42問に対し物理・化学16問（語句は同じくらい）。",
   "criteria": [
     {
@@ -56,8 +56,8 @@
       "text": "赤字の統一と、冊ごとの拡充のたびに、全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/subject-point-red.test.mjs tests/high-common-test-forms.test.mjs tests/high-common-test-knowledge.test.mjs",
-      "status": "todo",
-      "progress": "赤字の統一（76addc8a）は公開済み。社会4冊の拡充は全教材監査とクリーンな clone での確認をして公開する。物理・化学の拡充は、そのあとにまとめて公開する。"
+      "status": "done",
+      "progress": "赤字の統一（76addc8a）は公開済み。社会4冊（地理総合・歴史総合・地理探究・日本史探究）と物理・化学の拡充は、全教材監査とクリーンな clone での確認を通し、cf39bd80・19f39a79 としてまとめて main へ push し、公開の処理（Deploy to GitHub Pages）が成功した。公開版の資源に足した語句（テラローシャ・李白）があることを確かめた。冊ごとの公開ではなく、6冊を1回にまとめて公開した。"
     }
   ]
 }
