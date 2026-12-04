@@ -8,15 +8,16 @@ import test from 'node:test'
 
 const readJson = async (relative) => JSON.parse(await readFile(new URL(relative, import.meta.url), 'utf8'))
 
-test('全教材監査台帳は25カテゴリの母数・ゲート・ハッシュ・合否を保持する', async () => {
+test('全教材監査台帳は26カテゴリの母数・ゲート・ハッシュ・合否を保持する', async () => {
   const ledger = await readJson('../docs/audits/content-audit-ledger.json')
   assert.equal(ledger.schemaVersion, 1)
   assert.equal(ledger.result, 'pass')
   assert.equal(ledger.failureCount, 0)
   // 2026-09-30、中学の社会・理科（重要語句・演習の4カテゴリ、2,069件）で24カテゴリになった。
   // 2026-10-28、基礎長文（50本・ルールの問題150問）で25カテゴリになった（requests/2026-10-28-basic-reading.json）。
-  assert.equal(ledger.scope.categoryCount, 25)
-  assert.equal(ledger.categories.length, 25)
+  // 2026-12-04、現代文の読解（本文10本・問題30問）で26カテゴリになった（requests/2026-12-04-gendai-reading.json）。
+  assert.equal(ledger.scope.categoryCount, 26)
+  assert.equal(ledger.categories.length, 26)
   // 2026-11-04、地理総合・歴史総合の語句と問題を足し、地理探究・日本史探究を加えて 21,632 から 24,195 項目になった。
   // 2026-11-13、文法の前置詞の3単元に選択問題54問を足して 24,249 項目・24,468 問になった（requests/2026-11-13-grammar-small-units.json）。
   // 2026-11-28、中学の入試の段に実際の公立高校入試をもとにした問題1998問を足した（requests/2026-11-28-junior-exam-questions.json）。
@@ -26,13 +27,13 @@ test('全教材監査台帳は25カテゴリの母数・ゲート・ハッシュ
   // 2026-12-03、中学の理科に入試の形の問題409問と語句76語を足した（requests/2026-12-02-choice-match-science-100.json）。
   // 同じ日、前の評価用の入試9回の穴を埋める理科の問題39問と語句17語を足した。
   // 2026-12-04、高校の物理の冊（語句468語・問題512問、うち選ぶ問題264問）と化学の冊（語句480語・問題512問、うち選ぶ問題282問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
-  // 同じ日、高校の社会4冊に資料を読む選ぶ問題1,112問を足した。
-  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112)
+  // 同じ日、高校の社会4冊に資料を読む選ぶ問題1,112問を足した。現代文の読解の本文10本を足した（requests/2026-12-04-gendai-reading.json）。
+  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10)
   // 2026-10-25、数学の歴史のテスト252問を削除した。2026-10-28、基礎長文のルールの問題150問を足した。
   // 2026-11-04、社会の語句（1,417）と演習（1,146）を足して 21,851 から 24,414 問になった。
   // 2026-12-01、中学の社会の文で書く問題580問と語句テスト2,255問を足した。
-  // 2026-12-04、高校の社会4冊に資料を読む選ぶ問題1,112問を足した。
-  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112)
+  // 2026-12-04、高校の社会4冊に資料を読む選ぶ問題1,112問を足した。同じ日、現代文の読解の問題30問を足した。
+  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 30)
   assert.ok(ledger.scope.overallContentSha256)
   assert.ok(ledger.auditImplementation.sha256)
   for (const category of ledger.categories) {
