@@ -57,7 +57,8 @@
       "text": "高校の6冊の要点の黒塗りが、中学と同じ品質の決まり（1か所20字以下・手がかり4字以上・隠す字が見える字をこえない・答えが見えない・全文を読んだ記録）を満たし、375pxの画面で黒塗り・押して見る・全部見る・全部隠すが働く",
       "population": "高校の6冊の全単元の要点の全文",
       "check": "node --test tests/subject-point-mask-quality.test.mjs tests/subject-point-blackout-screen.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "高校の6冊の全203単元（社会139・物理32・化学32）を、中学102単元と同じ決まりで検査し、要点の全6,983文（中学をふくむ305単元）の黒塗りが読んだ記録と一致。375pxの画面で全305単元の黒塗り・押して見る・もう一度押して隠す・全部見る・全部隠すが働く（クリーンな clone で確認）。"
     },
     {
       "id": "exam-measure",
@@ -72,8 +73,8 @@
       "text": "冊ができるごとに全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する（物理・化学・社会の3回）",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/high-physics.test.mjs tests/high-chemistry.test.mjs tests/high-school-material.test.mjs",
-      "status": "todo",
-      "progress": "物理（1a679e4b）と化学（e7e5cfc6）は全教材監査とクリーンな clone での確認を通して push し、公開の処理が成功した。残りは社会の4冊。"
+      "status": "done",
+      "progress": "物理（1a679e4b）・化学（e7e5cfc6）・社会4冊（862e6ddc）の3回とも、全教材監査とクリーンな clone での確認を通して main へ push し、公開の処理（build・deploy）が成功した。社会は公開版の教材データに、足した資料の問題・要点の書き足し・読みがながあることを確かめた。"
     }
   ]
 }
