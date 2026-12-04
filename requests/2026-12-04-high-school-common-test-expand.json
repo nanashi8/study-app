@@ -1,0 +1,58 @@
+{
+  "id": "2026-12-04-high-school-common-test-expand",
+  "title": "高校の社会・理科の中身を、共通テストの範囲を網羅して100点をめざせるように広げ、全教科の黒塗りする箇所を黒塗りの前は赤字にそろえる",
+  "asked": [
+    "高校の社会・理科が、中学の社会・理科よりコンテンツが少ないということはないと思うが、合わせてコンテンツを共通一次で100点を目指せるように拡充できているか？\n全教科の、黒塗りする部分の黒塗り前を赤塗りで統一してしなさい。",
+    "（拡充の基準を聞いた問いへの答え）共通テストの範囲の網羅"
+  ],
+  "sessions": [
+    "0961e66c-b218-4774-8cac-f2882f361257"
+  ],
+  "status": "open",
+  "answer": "拡充できていなかった。1単元あたり、社会は問題が中学68〜79問に対し高校20問、語句が中学39〜62語に対し高校13〜15語、要点の字数が中学約2,600〜2,900字に対し高校約1,500〜1,600字。理科は問題が中学約42問に対し物理・化学16問（語句は同じくらい）。",
+  "criteria": [
+    {
+      "id": "red-unified",
+      "text": "黒塗りする箇所（重要語句・出題箇所・見出しの語句）は、黒塗りをしていないときも、黒塗りを押して見えたときも、同じ赤い字で表示する（下線や黄色の下地を使わない）。375pxの画面で、黒塗りの切り替え・押して見る・全部見る・全部隠すが今までどおり働く",
+      "population": "黒塗りのある全教科：中学の地理・歴史・公民・理科1〜3年と、高校の地理総合・歴史総合・地理探究・日本史探究・物理・化学の12冊・全305単元の要点の、黒塗りする全箇所",
+      "check": "node --test tests/subject-point-red.test.mjs tests/subject-point-blackout-screen.test.mjs",
+      "status": "done",
+      "progress": "12冊・全305単元の要点で、黒塗りの前の隠す箇所と押して見えた箇所が同じ赤字（#dc2626、下線・下地なし）になり、黒塗り・押して見る・全部見る・全部隠すが375pxで働くことを画面テストで確かめた。"
+    },
+    {
+      "id": "social-curriculum",
+      "text": "高校の社会4冊について、学習指導要領（平成30年告示）の地理総合・歴史総合・地理探究・日本史探究の内容の小項目すべてを、単元と要点に対応づける（台帳 docs/audits/high-social-curriculum.json）。どの単元にも入らない小項目があれば単元・要点を足す",
+      "population": "学習指導要領の地理総合・歴史総合・地理探究・日本史探究の内容の小項目すべて",
+      "check": "node --test tests/high-social-curriculum.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "common-test-knowledge",
+      "text": "高校の6冊の全単元に、共通テストで問われる事項の一覧（台帳 docs/audits/high-common-test-knowledge.json：単元ごとに、その単元が受けもつ学習指導要領の小項目から、共通テストで答えに使う語句・事項を1つずつ）を書き、どの事項も単元の重要語句にあり、1問以上の問題で問われ、要点の黒塗りに出る",
+      "population": "高校の地理総合20・歴史総合38・地理探究29・日本史探究52・物理32・化学32の全203単元と、一覧に書いた全事項",
+      "check": "node --test tests/high-common-test-knowledge.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "common-test-forms",
+      "text": "高校の6冊の全単元が、共通テストで出る問題の型をそろえて持つ。社会は、2つの文の正誤の組み合わせ2問以上・4つの文から正しいもの（誤っているもの）を選ぶ問題2問以上・並べる（年代や順位の整序）問題2問以上・資料を読む問題8問以上。物理・化学は、2つの文の正誤の組み合わせ2問以上・4つの文から選ぶ問題2問以上・図やグラフを読む問題3問以上・数を求める問題3問以上。どの問題も選択肢すべて（並べる問題は項目すべて）に説明がある",
+      "population": "高校の6冊の全203単元",
+      "check": "node --test tests/high-common-test-forms.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "blackout-all",
+      "text": "足した問題・語句もふくめ、高校の6冊の全問題の答えと全語句が同じ単元の要点の黒塗りに出て、黒塗りの品質の決まり（1か所20字以下・手がかり4字以上・答えが見えない・全文を読んだ記録）を満たす",
+      "population": "高校の6冊の全203単元の全問題・全語句と要点の全文（足したものをふくむ）",
+      "check": "node --test tests/subject-point-coverage.test.mjs tests/subject-point-mask-quality.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "deployed",
+      "text": "赤字の統一と、冊ごとの拡充のたびに、全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/subject-point-red.test.mjs tests/high-common-test-forms.test.mjs tests/high-common-test-knowledge.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

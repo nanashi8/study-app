@@ -393,7 +393,11 @@
   ruby-position: over;
 }
 /* 社会・理科の要点の黒塗り（requests/2026-12-03-subject-point-blackout.json）。
-   隠すときは文字と読みがなを透明にして黒い帯にし、字の幅は残す。押して見えたら黄色の下地にする。 */
+   隠すときは文字と読みがなを透明にして黒い帯にし、字の幅は残す。
+   黒塗りする箇所は、黒塗りの前も、押して見えたときも、同じ赤い字にそろえる（requests/2026-12-04-high-school-common-test-expand.json の red-unified）。 */
+:root {
+  --subject-mask-red: #dc2626;
+}
 .subject-mask {
   display: inline;
   padding: 0 0.15em;
@@ -411,17 +415,13 @@
   color: transparent;
 }
 .subject-mask.subject-mask-shown {
-  background: #fde68a;
-  color: inherit;
+  background: transparent;
+  color: var(--subject-mask-red);
 }
-.subject-mask.subject-mask-shown rt {
-  color: inherit;
-}
-.subject-mask-open {
-  text-decoration: underline;
-  text-decoration-color: rgba(225, 29, 72, 0.45);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+.subject-mask.subject-mask-shown rt,
+.subject-mask-open,
+.subject-mask-open rt {
+  color: var(--subject-mask-red);
 }
 
 .koten-ruby > rt,
