@@ -14,10 +14,12 @@ const plain = (text) => String(text).replace(/[〖〗]/g, '')
 
 // 2026-12-04 に高校の物理の並べる問題32問と化学の並べる問題32問を足した（requests/2026-12-04-high-school-common-test-100.json）。
 // 同じ日、高校の社会4冊も要点が全問題を網羅する冊になり、並べる問題122問が加わった（並びを1つの文に書き足した）。
-test('中学170問・高校の社会122問・物理32問・化学32問の並べる問題の並びが、要点の1つの文に全部そろい、並びを示す文に順位の抜けがない', () => {
+test('中学170問・高校の社会276問・物理32問・化学32問の並べる問題の並びが、要点の1つの文に全部そろい、並びを示す文に順位の抜けがない', () => {
   const questions = orderQuestions()
   assert.equal(questions.filter((entry) => !/^(phy|chm|gso|hso|gtk|jtk)-/.test(entry.unit.id)).length, 170)
-  assert.equal(questions.filter((entry) => /^(gso|hso|gtk|jtk)-/.test(entry.unit.id)).length, 122)
+  // 2026-12-04、地理総合・歴史総合を共通テストの範囲を網羅するように広げ、並べる問題58問を足した（requests/2026-12-04-high-school-common-test-expand.json）。
+  // 同じ日、地理探究・日本史探究も広げ、並べる問題96問を足した。
+  assert.equal(questions.filter((entry) => /^(gso|hso|gtk|jtk)-/.test(entry.unit.id)).length, 122 + 58 + 96)
   assert.equal(questions.filter((entry) => /^phy-/.test(entry.unit.id)).length, 32)
   assert.equal(questions.filter((entry) => /^chm-/.test(entry.unit.id)).length, 32)
   const problems = sequenceProblems()

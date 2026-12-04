@@ -17,7 +17,9 @@ test('書いて答えられるのは社会の全語句（中学3冊・高校4冊
   // 2026-12-03 に中学の理科の全語句（578語。同じ日に17語足して595語）も書いて答えられるようにした（requests/2026-12-02-choice-match-science-100.json）。
   assert.deepEqual(TERM_WRITE_SUBJECTS, ['social', 'science'])
   // 2026-12-01 に中学の語句「紫式部」「平清盛」を足した（requests/2026-12-01-junior-social-100.json）。
-  assert.equal(terms.filter((term) => term.subject === 'social').length, 4890)
+  // 2026-12-04、高校の地理総合・歴史総合に語句240語を足した（requests/2026-12-04-high-school-common-test-expand.json）。
+  // 同じ日、地理探究・日本史探究に語句250語を足した。
+  assert.equal(terms.filter((term) => term.subject === 'social').length, 4890 + 240 + 250)
   assert.equal(terms.filter((term) => JUNIOR.includes(term.book)).length, 2906)
   // 2026-12-04 に高校の物理の語句468語と化学の語句480語を足した（requests/2026-12-04-high-school-common-test-100.json）。
   assert.equal(terms.filter((term) => term.subject === 'science').length, 1543)

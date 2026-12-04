@@ -34,6 +34,12 @@ import { SCIENCE2_ADDED_QUESTIONS } from './science2Added.js'
 import { SCIENCE3_ADDED_QUESTIONS } from './science3Added.js'
 import { SCIENCE_DIAGRAM_QUESTIONS } from './scienceAddedDiagrams.js'
 import { SCIENCE_GAP_QUESTIONS } from './scienceGapFill.js'
+import { GEO_SOGO_ADDED_QUESTIONS } from './geoSogoAdded.js'
+import { HIS_SOGO_ADDED_QUESTIONS } from './hisSogoAdded.js'
+import { GEO_TANKYU_ADDED_QUESTIONS } from './geoTankyuAdded.js'
+import { JHS_TANKYU_ADDED_QUESTIONS } from './jhsTankyuAdded.js'
+import { PHYSICS_ADDED_QUESTIONS } from './physicsAdded.js'
+import { CHEMISTRY_ADDED_QUESTIONS } from './chemistryAdded.js'
 
 export const SUBJECT_IDS = Object.freeze(['social', 'science'])
 
@@ -182,11 +188,21 @@ export const WRITTEN_QUESTIONS_PER_UNIT = Object.freeze({ geography: 10, history
 export const MATERIAL_QUESTIONS_PER_UNIT = Object.freeze({ geography: 17, history: 17, civics: 17 })
 export const MATERIAL_WRITTEN_QUESTIONS_PER_UNIT = Object.freeze({ geography: 10, history: 10, civics: 10 })
 
+// 高校の6冊を、共通テストの範囲を網羅するように広げた問題の数（単元ごと・段階ごと。geoSogoAdded.js などの問題。
+// requests/2026-12-04-high-school-common-test-expand.json）。単元の問題のいちばん後ろに続く。
+const HIGH_ADDED_ALL = { ...GEO_SOGO_ADDED_QUESTIONS, ...HIS_SOGO_ADDED_QUESTIONS, ...GEO_TANKYU_ADDED_QUESTIONS, ...JHS_TANKYU_ADDED_QUESTIONS,
+  ...PHYSICS_ADDED_QUESTIONS, ...CHEMISTRY_ADDED_QUESTIONS }
+export const HIGH_ADDED_PER_UNIT = Object.freeze(Object.fromEntries(Object.entries(HIGH_ADDED_ALL).map(([unitId, questions]) => [unitId,
+  Object.freeze(Object.fromEntries(['basic', 'standard', 'exam'].map((level) => [level, questions.filter((question) => question.level === level).length])))])))
+const withHighAdded = (perLevel, unitId) => (HIGH_ADDED_PER_UNIT[unitId]
+  ? Object.freeze(Object.fromEntries(Object.entries(perLevel).map(([level, count]) => [level, count + (HIGH_ADDED_PER_UNIT[unitId][level] ?? 0)])))
+  : perLevel)
+
 /** 冊の1単元あたりの問題の数（段階ごと）。中学の社会は、単元ごとに資料のまとまりのために足した設問の数（materialAdded.js）も入試の段に入る。 */
 export const questionsPerLevel = (bookId, unitId = null) => (HIGH_SCIENCE_BOOK_IDS.includes(bookId)
-  ? HIGH_SCIENCE_QUESTIONS_PER_LEVEL
+  ? withHighAdded(HIGH_SCIENCE_QUESTIONS_PER_LEVEL, unitId)
   : HIGH_SCHOOL_BOOK_IDS.includes(bookId)
-  ? HIGH_SCHOOL_QUESTIONS_PER_LEVEL
+  ? withHighAdded(HIGH_SCHOOL_QUESTIONS_PER_LEVEL, unitId)
   : Object.freeze({ ...QUESTIONS_PER_LEVEL, exam: QUESTIONS_PER_LEVEL.exam + (EXAM_BASED_QUESTIONS_PER_UNIT[bookId] ?? 0) + (WRITTEN_QUESTIONS_PER_UNIT[bookId] ?? 0)
     + (MATERIAL_QUESTIONS_PER_UNIT[bookId] ?? 0) + (MATERIAL_WRITTEN_QUESTIONS_PER_UNIT[bookId] ?? 0) + (MATERIAL_ADDED_PER_UNIT[unitId] ?? 0) + (SCIENCE_ADDED_PER_UNIT[unitId] ?? 0) }))
 

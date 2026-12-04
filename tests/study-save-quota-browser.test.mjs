@@ -125,7 +125,7 @@ const FILL_LOCAL_STORAGE = () => {
   return used
 }
 
-test('全教材34,852項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
+test('全教材36,156項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
   const { state, itemCount, counts } = buildFullLearningState()
   assert.equal(LEARNING_CONTENTS.length, 26)
   // 2026-11-04、地理総合・歴史総合の語句と問題を足し、地理探究・日本史探究を加えて 21,632 から 24,195 項目になった。
@@ -138,7 +138,9 @@ test('全教材34,852項目を暗記とテストで学んだ最大の記録（lo
   // 2026-12-04、高校の物理の冊の語句468語・問題512問を足して 32,738 項目、化学の冊の語句480語・問題512問を足して 33,730 項目になった（requests/2026-12-04-high-school-common-test-100.json）。
   // 同じ日、高校の社会4冊の資料を読む問題1,112問を足して 34,842 項目になった。
   // 同じ日、現代文の読解の本文10本を足して 34,852 項目になった（requests/2026-12-04-gendai-reading.json）。
-  assert.equal(itemCount, 24249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10)
+  // 同じ日、高校の地理総合・歴史総合に語句240語・問題263問を足して 35,355 項目になった（requests/2026-12-04-high-school-common-test-expand.json）。
+  // 同じ日、地理探究・日本史探究に語句250語・問題261問、物理に問題143問、化学に問題147問を足して 36,156 項目になった。
+  assert.equal(itemCount, 24249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147)
   const text = JSON.stringify({ state, version: 11 })
 
   const { context, page, errors } = await openPhone()

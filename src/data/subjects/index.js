@@ -29,6 +29,12 @@ import { GEO_SOGO_MATERIAL_QUESTIONS } from './geoSogoMaterial.js'
 import { HIS_SOGO_MATERIAL_QUESTIONS } from './hisSogoMaterial.js'
 import { GEO_TANKYU_MATERIAL_QUESTIONS } from './geoTankyuMaterial.js'
 import { JHS_TANKYU_MATERIAL_QUESTIONS } from './jhsTankyuMaterial.js'
+import { GEO_SOGO_ADDED_QUESTIONS, GEO_SOGO_ADDED_TERMS } from './geoSogoAdded.js'
+import { HIS_SOGO_ADDED_QUESTIONS, HIS_SOGO_ADDED_TERMS } from './hisSogoAdded.js'
+import { GEO_TANKYU_ADDED_QUESTIONS, GEO_TANKYU_ADDED_TERMS } from './geoTankyuAdded.js'
+import { JHS_TANKYU_ADDED_QUESTIONS, JHS_TANKYU_ADDED_TERMS } from './jhsTankyuAdded.js'
+import { PHYSICS_ADDED_QUESTIONS, PHYSICS_ADDED_TERMS } from './physicsAdded.js'
+import { CHEMISTRY_ADDED_QUESTIONS, CHEMISTRY_ADDED_TERMS } from './chemistryAdded.js'
 import { SCIENCE1_ADDED_QUESTIONS, SCIENCE1_ADDED_TERMS } from './science1Added.js'
 import { SCIENCE2_ADDED_QUESTIONS, SCIENCE2_ADDED_TERMS } from './science2Added.js'
 import { SCIENCE3_ADDED_QUESTIONS, SCIENCE3_ADDED_TERMS } from './science3Added.js'
@@ -90,6 +96,13 @@ const EXTRA_TERM_SOURCES = Object.freeze({
   ...SCIENCE1_ADDED_TERMS,
   ...SCIENCE2_ADDED_TERMS,
   ...SCIENCE3_ADDED_TERMS,
+  // 高校の6冊を、共通テストの範囲を網羅するように広げた語句（requests/2026-12-04-high-school-common-test-expand.json）。
+  ...GEO_SOGO_ADDED_TERMS,
+  ...HIS_SOGO_ADDED_TERMS,
+  ...GEO_TANKYU_ADDED_TERMS,
+  ...JHS_TANKYU_ADDED_TERMS,
+  ...PHYSICS_ADDED_TERMS,
+  ...CHEMISTRY_ADDED_TERMS,
 })
 
 /** 単元の重要語句の続き（理科は、前の評価用の入試9回の穴を埋めた語句 scienceGapFill.js が後ろに続く）。 */
@@ -122,6 +135,20 @@ const SCIENCE_ADDED_SOURCES = Object.freeze({
 
 /** 単元の、入試の形で広げた理科の問題の並び（図解を読む問題、前の評価用の入試9回の穴を埋めた問題 scienceGapFill.js の順に続く）。 */
 export const scienceAddedQuestions = (unitId) => [...(SCIENCE_ADDED_SOURCES[unitId] ?? []), ...(SCIENCE_DIAGRAM_QUESTIONS[unitId] ?? []), ...(SCIENCE_GAP_QUESTIONS[unitId] ?? [])]
+
+// 高校の6冊を、共通テストの範囲を網羅するように広げた問題（単元ID → 問題。正誤の組み合わせ・4つの文から選ぶ・並べる・図を読む・数を求める）。
+// 単元の問題のいちばん後ろに続く（requests/2026-12-04-high-school-common-test-expand.json）。
+const HIGH_ADDED_SOURCES = Object.freeze({
+  ...GEO_SOGO_ADDED_QUESTIONS,
+  ...HIS_SOGO_ADDED_QUESTIONS,
+  ...GEO_TANKYU_ADDED_QUESTIONS,
+  ...JHS_TANKYU_ADDED_QUESTIONS,
+  ...PHYSICS_ADDED_QUESTIONS,
+  ...CHEMISTRY_ADDED_QUESTIONS,
+})
+
+/** 単元の、共通テストの範囲を網羅するように広げた高校の問題の並び。 */
+export const highAddedQuestions = (unitId) => HIGH_ADDED_SOURCES[unitId] ?? []
 
 const pad2 = (number) => String(number).padStart(2, '0')
 
@@ -215,7 +242,7 @@ function finalizeUnit(subject, bookId, source, order) {
     })),
   }
   unit.terms = Object.freeze([...(source.terms ?? []), ...extraSourceTerms(source.id)].map((entry, index) => finalizeTerm(unit, entry, index)))
-  unit.questions = Object.freeze([...(source.questions ?? []), ...examSourceQuestions(source.id), ...writtenSourceQuestions(source.id), ...materialSourceQuestions(source.id), ...scienceAddedQuestions(source.id)].map((question, index) => finalizeQuestion(unit, question, index)))
+  unit.questions = Object.freeze([...(source.questions ?? []), ...examSourceQuestions(source.id), ...writtenSourceQuestions(source.id), ...materialSourceQuestions(source.id), ...scienceAddedQuestions(source.id), ...highAddedQuestions(source.id)].map((question, index) => finalizeQuestion(unit, question, index)))
   return Object.freeze(unit)
 }
 

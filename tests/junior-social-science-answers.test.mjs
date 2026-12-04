@@ -178,12 +178,15 @@ test('知識の問題（選ぶ・並べる）はすべて、1問ずつ読み直�
   // （requests/2026-12-01-material-sets.json）と、理科に入試の形で広げた選ぶ・並べる122問と、前の評価用の入試9回の穴を埋めた選ぶ・並べる2問（requests/2026-12-02-choice-match-science-100.json）。
   assert.equal(reviewedQuestions().filter((question) => !/^(gso|hso|gtk|jtk|phy|chm)-/.test(question.id)).length, 826 + 1775 + 918 + 567 + 122 + 2)
   // 高校の物理の選ぶ・並べる問題（32単元×16問のうち数を入れる216問を除く。requests/2026-12-04-high-school-common-test-100.json）。
-  assert.equal(reviewedQuestions().filter((question) => question.id.startsWith('phy-')).length, 32 * 16 - 216)
+  // 同じ日、共通テストの型をそろえるため、正誤の組み合わせ64問・図やグラフを読む問題79問を足した（requests/2026-12-04-high-school-common-test-expand.json）。
+  assert.equal(reviewedQuestions().filter((question) => question.id.startsWith('phy-')).length, 32 * 16 - 216 + 143)
   // 高校の化学の選ぶ・並べる問題（32単元×16問のうち数を入れる198問を除く）。
-  assert.equal(reviewedQuestions().filter((question) => question.id.startsWith('chm-')).length, 32 * 16 - 198)
+  assert.equal(reviewedQuestions().filter((question) => question.id.startsWith('chm-')).length, 32 * 16 - 198 + 147)
   // 高校の4冊（地理総合・歴史総合 58単元、地理探究・日本史探究 81単元。数を入れる5問は上のテストで計算し直す）。
   // 2026-12-04、資料を読む問題を入試の段に8問ずつ足して、1単元12問から20問になった（requests/2026-12-04-high-school-common-test-100.json）。
-  assert.equal(reviewedQuestions().filter((question) => /^(gso|hso|gtk|jtk)-/.test(question.id)).length, (58 + 81) * 20 - 5)
+  // 同じ日、地理総合・歴史総合を共通テストの範囲を網羅するように広げ、選ぶ・並べる問題を地理総合に108問、歴史総合に155問足した（requests/2026-12-04-high-school-common-test-expand.json）。
+  // 同じ日、地理探究に105問、日本史探究に156問足した。
+  assert.equal(reviewedQuestions().filter((question) => /^(gso|hso|gtk|jtk)-/.test(question.id)).length, (58 + 81) * 20 - 5 + 108 + 155 + 105 + 156)
 })
 
 test('読み直しの記録は、問題が1字でも変わると一致しなくなる', () => {

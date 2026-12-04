@@ -8,6 +8,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { HIGH_SCIENCE_QUESTIONS_PER_LEVEL, subjectUnits } from '../src/data/subjects/index.js'
+import { HIGH_ADDED_PER_UNIT } from '../src/data/subjects/meta.js'
 
 const CURRICULUM = JSON.parse(readFileSync(new URL('../docs/audits/high-science-curriculum.json', import.meta.url), 'utf8'))
 
@@ -28,7 +29,8 @@ export function bookProblems(bookId, items) {
     if (unit.points.length < 6) problems.push(`${where}: 要点が${unit.points.length}つ`)
     if (unit.terms.length < 14) problems.push(`${where}: 語句が${unit.terms.length}語`)
     for (const level of Object.keys(HIGH_SCIENCE_QUESTIONS_PER_LEVEL)) {
-      const count = unit.questions.filter((question) => question.level === level).length
+      // 共通テストの型をそろえるために足した問題（requests/2026-12-04-high-school-common-test-expand.json）は、もとの16問とは別に数える。
+      const count = unit.questions.filter((question) => question.level === level).length - (HIGH_ADDED_PER_UNIT[unit.id]?.[level] ?? 0)
       if (count !== HIGH_SCIENCE_QUESTIONS_PER_LEVEL[level]) problems.push(`${where}: ${level} が${count}問`)
     }
     const numbers = unit.questions.filter((question) => question.kind === 'number')

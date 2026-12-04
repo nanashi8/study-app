@@ -62,6 +62,8 @@ const shortAnswer = (question) => {
   // 図の記号で区切った組み合わせ（「ア 徳川吉宗　イ 田沼意次　ウ 松平定信」など）は、語句の答えとして見ない。
   if ((String(question.answer).match(/(?:^|[\s　])[ア-オA-Z](?=[\s　]|$)/g) ?? []).length >= 2) return null
   const answer = normalize(question.answer)
+  // 2つの文の正誤の組み合わせ（「a 正　b 誤」）は、語句の答えとして見ない。正誤を決める中身を書いた文に結ぶ。
+  if (/^a[正誤]b[正誤]$/.test(answer)) return null
   // 組み合わせ（「：」「＝」）や、文の言い切り（〜した・〜する・〜い）は、語句の答えとして見ない。
   // 図の記号だけの答え（ウ・F、並べた「イ→エ→ア→ウ」・「AとB」など）は、要点のページに図がないので、記号でなく中身を書いた文に結ぶ。
   const symbol = '(?:[A-Za-zア-オ①-⑨]|I{1,3}|IV|V)'

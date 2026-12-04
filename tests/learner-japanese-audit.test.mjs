@@ -288,7 +288,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-04、高校の物理（physics.js・physics1.js・physics02〜32.js の33ファイル）と化学（chemistry.js）の冊で 1004 になった（requests/2026-12-04-high-school-common-test-100.json）。
   // 2026-12-04、高校の化学（chemistry01〜32.js の32ファイル）で 1036 になった（requests/2026-12-04-high-school-common-test-100.json）。
   // 同じ日、高校の社会4冊の資料を読む問題（geoSogoMaterial.js など4ファイル）と要点の書き足し（pointNotesGeoSogo.js など4ファイル）で 1044 になった。
-  assert.equal(result.sourceFiles, 1051)
+  // 同じ日、高校の6冊を広げた語句と問題（geoSogoAdded.js など6ファイル）と物理・化学の要点の書き足し（pointNotesPhysics.js・pointNotesChemistry.js）で 8 ファイル増えた（requests/2026-12-04-high-school-common-test-expand.json）。
+  assert.equal(result.sourceFiles, 1051 + 8)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -335,7 +336,12 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ日、高校の化学の冊（32単元の要点・語句・問題と、冊の説明の行・読みの辞書の8語）を足して 390431 になった。
   // 同じ日、高校の社会4冊の資料を読む問題1,112問（図・読み取り方・選択肢の説明・解説）と要点の書き足し、読みの辞書の14語（中国の省名3つのカタカナの読みをふくむ）で 417991 になった。
   // 2026-12-04、現代文の28ルールの「使う合図」の文とカードの見出しをなくし、手順・作例を言い直して 418764 になった（requests/2026-12-04-gendai-objective.json）。
-  assert.equal(result.sourceJapaneseEntries, 418764)
+  // 同じ日、高校の地理総合・歴史総合を共通テストの範囲を網羅するように広げた語句240語・問題263問と要点の書き足し、読みの辞書の2語で 422261 になった（requests/2026-12-04-high-school-common-test-expand.json）。
+  // 同じ日、地理探究・日本史探究も広げた語句250語・問題261問と要点の書き足し、読みの辞書の3語で 425544。
+  // 同じ日、物理に足した問題143問で 427431。
+  // 同じ日、化学に足した問題147問で 429726。
+  // 同じ日、現代文の書き直し（29件減る）と合わせて 429697。
+  assert.equal(result.sourceJapaneseEntries, 429697)
   assert.equal(result.issues.length, 0)
 })
 
