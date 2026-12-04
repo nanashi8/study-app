@@ -20,6 +20,10 @@
 // 2026-12-03、中学の理科に入試の形の問題409問と語句76語を足し、全体は29,824件から30,309件になった。社会と理科の両方で学ぶ
 //    語句は56組から57組（候補は1648組から1649組。requests/2026-12-02-choice-match-science-100.json）。
 // 同じ日、前の評価用の入試9回の穴を埋める理科の問題39問と語句17語を足し、30,365件になった（requests/2026-12-02-choice-match-science-100.json）。
+// 2026-12-04、高校の物理の冊（32単元・語句468語・問題512問）を足し、理科は44単元から76単元、全体は30,365件から31,345件になった。
+//    中学の理科と高校の物理の冊で学ぶ語句は69組（質量・屈折・電圧など。中学で出会い、高校で深める。候補は1649組から1718組）。
+//    社会×理科の組は、同じ語句が中学の理科と物理の両方にあるとき中学の理科の語句と組にして、57組のまま
+//    （requests/2026-12-04-high-school-common-test-100.json）。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
@@ -27,10 +31,10 @@ import { surveyContentOverlaps } from '../scripts/checks/content-overlap-survey.
 
 const result = surveyContentOverlaps()
 
-test('段の作り：17教材30,365件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
+test('段の作り：17教材31,345件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
   assert.deepEqual(result.problems, [])
   assert.equal(result.structure.length, 17)
-  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17)
+  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512)
   for (const content of result.structure) {
     assert.deepEqual(content.duplicateIds, [], `${content.label}: id の重なり`)
     for (const axis of content.axes) assert.deepEqual(axis.bad, [], `${content.label}: ${axis.name}`)
@@ -53,13 +57,13 @@ test('段の作り：17教材30,365件が、どの軸でもちょうど1つの�
       数学の入試演習: '段2・単元45',
       社会の重要語句: '単元197',
       社会の演習: '段3・単元197',
-      理科の重要語句: '単元44',
-      理科の演習: '段3・単元44',
+      理科の重要語句: '単元76',
+      理科の演習: '段3・単元76',
     },
   )
 })
 
-test('項目の重複：候補1649組をすべて分けてあり、二重登録3組・別の形11組・社会と理科の両方で学ぶ語句57組・中学と高校の社会の冊、高校の社会の冊どうしで学ぶ語句1350組', () => {
+test('項目の重複：候補1718組をすべて分けてあり、二重登録3組・別の形11組・社会と理科の両方で学ぶ語句57組・中学と高校の社会の冊、高校の社会の冊どうしで学ぶ語句1350組・中学の理科と高校の物理の冊で学ぶ語句69組', () => {
   const rows = result.overlaps.sets.filter((set) => set.candidates)
     .map((set) => [set.label, set.candidates, set.duplicate.length, set.form.length, set.same.length, set.different])
   assert.deepEqual(rows, [
@@ -68,6 +72,7 @@ test('項目の重複：候補1649組をすべて分けてあり、二重登録3
     ['英文法', 5, 2, 1, 0, 2],
     ['語源', 12, 0, 0, 0, 12],
     ['社会の重要語句', 1350, 0, 0, 1350, 0],
+    ['理科の重要語句', 69, 0, 0, 69, 0],
     ['社会の語句 × 理科の語句', 60, 0, 0, 57, 3],
   ])
   const keys = (kind) => result.overlaps.sets.flatMap((set) => set[kind].map((pair) => pair.key)).sort()

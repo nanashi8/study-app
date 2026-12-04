@@ -22,6 +22,8 @@ import { MATH_VISUAL_COLORS } from '../lib/mathVisualColors.js'
 //     ticks?: [{ seg: ['A', 'B'], n: 1 }],      // 同じ長さの印
 //     texts?: [{ at: [x, y] | ['A', 'B'], text, dx?, dy? }], // ['A','B'] は線分の中点の外側
 //     dots?: [[x, y], …],                      // 名前のない点（散布図など）
+//     paths?: [{ pts: ['A', [x, y], …], dash?, color? }],   // 折れ線（ばね・波の形など。点の名前か座標）
+//     arrows?: [{ from, to, label?, color?, dash? }],       // 矢印（力・速度・電流の向き。理科の sketch の図で使う）
 //   }
 const { ink: INK, muted: MUTED, grid: GRID } = MATH_VISUAL_COLORS
 const ACCENT = '#6d28d9'
@@ -333,6 +335,41 @@ export function MathExamFigure({ figure, className = '' }) {
           strokeDasharray={options.dash ? '5 4' : undefined}
         />
       ))}
+
+      {(figure.paths ?? []).map((path, index) => (
+        <path
+          key={`path-${index}`}
+          d={pathOf(path.pts.map(svgAt))}
+          fill="none"
+          stroke={path.color ?? INK}
+          strokeWidth={1.8}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          strokeDasharray={path.dash ? '5 4' : undefined}
+        />
+      ))}
+
+      {(figure.arrows ?? []).map((arrow, index) => {
+        const [x1, y1] = svgAt(arrow.from)
+        const [x2, y2] = svgAt(arrow.to)
+        const length = Math.hypot(x2 - x1, y2 - y1) || 1
+        const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length]
+        const color = arrow.color ?? '#be123c'
+        const head = 8
+        const tip = [x2, y2]
+        const left = [x2 - ux * head - uy * head * 0.55, y2 - uy * head + ux * head * 0.55]
+        const right = [x2 - ux * head + uy * head * 0.55, y2 - uy * head - ux * head * 0.55]
+        return (
+          <g key={`arrow-${index}`}>
+            <path d={pathOf([[x1, y1], [x2 - ux * head * 0.8, y2 - uy * head * 0.8]])} stroke={color} strokeWidth={2.2} strokeLinecap="round" strokeDasharray={arrow.dash ? '5 4' : undefined} />
+            <path d={`${pathOf([left, tip, right])} Z`} fill={color} stroke="none" />
+            {arrow.label && (() => {
+              const side = arrow.side ?? 1
+              return <Label x={(x1 + x2) / 2 - uy * 13 * side} y={(y1 + y2) / 2 + ux * 13 * side} size={12} fill={color}>{arrow.label}</Label>
+            })()}
+          </g>
+        )
+      })}
 
       {(figure.rights ?? []).map(rightMark)}
       {(figure.angles ?? []).map(angleMark)}

@@ -22,6 +22,7 @@ export const SUBJECT_FIGURE_KINDS = Object.freeze([
   'document',
   'topomap',
   'weatherMap',
+  'sketch',
 ])
 
 export const SUBJECT_DIAGRAM_NAMES = Object.freeze([

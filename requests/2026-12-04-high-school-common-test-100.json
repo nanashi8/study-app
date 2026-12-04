@@ -1,0 +1,78 @@
+{
+  "id": "2026-12-04-high-school-common-test-100",
+  "title": "高校の社会（地理総合・歴史総合・地理探究・日本史探究）と理科（物理・化学）を、共通テストで100点をめざせる問題・要点・黒塗りにする",
+  "asked": [
+    "高校社会・理科を共通一次試験で100点を目指せるように問題や要点や黒塗りを実装しなさい。",
+    "（問い：対象の科目・物差し・公開の仕方）→「地総・歴総・地探・日探・物理・化学」（物差しと公開の仕方には答えがなかった）"
+  ],
+  "sessions": [
+    "0961e66c-b218-4774-8cac-f2882f361257"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "physics-curriculum",
+      "text": "理科アプリに高校の「物理」の冊（共通テストの「物理」の範囲＝物理基礎＋物理）を作り、学習指導要領の物理基礎・物理の内容の小項目すべてを単元の要点に対応づける（台帳 docs/audits/high-science-curriculum.json に、小項目→単元・要点）",
+      "population": "高等学校学習指導要領（平成30年告示）の物理基礎・物理の内容の小項目すべて",
+      "check": "node --test tests/high-physics.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "physics-units",
+      "text": "物理の全単元が、要点6つ以上（図と図の読み方つき）・語句14以上・問題16問（基礎4・標準4・入試8）を持つ。選ぶ問題は選択肢すべてに説明、並べる問題は項目すべてに理由、数を入れる問題は1単元3問以上で手順があり、答えを問題文の数から計算し直して一致する。単元ごとに共通テストでの出方（exam）を持つ",
+      "population": "物理の冊の全単元",
+      "check": "node --test tests/high-physics.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "chemistry-curriculum",
+      "text": "理科アプリに高校の「化学」の冊（共通テストの「化学」の範囲＝化学基礎＋化学）を作り、学習指導要領の化学基礎・化学の内容の小項目すべてを単元の要点に対応づける",
+      "population": "高等学校学習指導要領（平成30年告示）の化学基礎・化学の内容の小項目すべて",
+      "check": "node --test tests/high-chemistry.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "chemistry-units",
+      "text": "化学の全単元が、物理と同じ決まり（要点6・語句14・問題16問・説明・手順・計算し直し・exam）を満たす",
+      "population": "化学の冊の全単元",
+      "check": "node --test tests/high-chemistry.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "social-material",
+      "text": "高校の社会4冊の全単元に、共通テストの形の資料を読む問題（統計・地図・グラフ・史料・年表などの図と、2つ以上の図の読み取り方、選択肢すべての説明を持つ入試の段の問題）を8問ずつ足す",
+      "population": "地理総合20・歴史総合38・地理探究29・日本史探究52の全139単元",
+      "check": "node --test tests/high-school-material.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "blackout-coverage",
+      "text": "高校の6冊（社会4冊・物理・化学）の全問題の答えと全語句が、同じ単元の要点の文に黒塗りで出る（要点を黒塗りで確かめれば、その単元の全問題・全語句に答えられる）。並べる問題は全項目を答えの順に1つの文に書く",
+      "population": "高校の6冊の全単元の全問題・全語句（社会4冊は作業前 2,004問・1,984語、足す問題と物理・化学の全部をふくむ）",
+      "check": "node --test tests/subject-point-coverage.test.mjs tests/point-complete-sequences.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "blackout-quality",
+      "text": "高校の6冊の要点の黒塗りが、中学と同じ品質の決まり（1か所20字以下・手がかり4字以上・隠す字が見える字をこえない・答えが見えない・全文を読んだ記録）を満たし、375pxの画面で黒塗り・押して見る・全部見る・全部隠すが働く",
+      "population": "高校の6冊の全単元の要点の全文",
+      "check": "node --test tests/subject-point-mask-quality.test.mjs tests/subject-point-blackout-screen.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "exam-measure",
+      "text": "100点をめざせるかを、過去の共通テストで測る（作るのに使う回と評価用の回に分け、評価用の回の全小問を単元に対応づけて見込み点を出す）",
+      "population": "評価用にする過去の共通テストの6科目の全小問",
+      "check": "node scripts/checks/high-common-test-score.mjs --min 90",
+      "status": "needs-user",
+      "question": "過去の共通テスト（大学入試センターが公開している問題）をダウンロードして、評価用の見込み点を出してよいか。ダウンロードにはファイルごとの許可が要る。だめなら、学習指導要領の小項目を全部覆うことを物差しにする"
+    },
+    {
+      "id": "deployed",
+      "text": "冊ができるごとに全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する（物理・化学・社会の3回）",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/high-physics.test.mjs tests/high-chemistry.test.mjs tests/high-school-material.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

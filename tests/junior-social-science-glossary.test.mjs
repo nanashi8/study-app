@@ -15,7 +15,7 @@ const ENTRY_MIN = 80
 
 // 2026-12-03 に理科の語句76語を足して理科578語、同じ日に17語を足して595語（requests/2026-12-02-choice-match-science-100.json）。
 test('全3,501語句（社会2,906・理科595）に、用語集の程度の解説がある', () => {
-  const junior = ALL_SUBJECT_TERMS.filter((term) => !/^(gso|hso|gtk|jtk)-/.test(term.unitId))
+  const junior = ALL_SUBJECT_TERMS.filter((term) => !/^(gso|hso|gtk|jtk|phy|chm)-/.test(term.unitId))
   // 2026-12-01 に中学の社会の語句「紫式部」「平清盛」を足した（requests/2026-12-01-junior-social-100.json）。
   assert.equal(junior.length, 3501)
   assert.equal(junior.filter((term) => term.subject === 'social').length, 2906)

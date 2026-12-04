@@ -18,15 +18,15 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { maskSegments, pointHeadingMarks } from '../../src/lib/subjectPointMask.js'
 import { ALL_SUBJECT_UNITS } from '../../src/data/subjects/index.js'
-import { juniorUnits } from './subject-point-coverage.mjs'
+import { highCoverageUnits, juniorUnits } from './subject-point-coverage.mjs'
 import { stop } from '../stop.mjs'
 
 const ROOT = new URL('../../', import.meta.url)
 // 高校の社会（2026-12-03 利用者「高校の社会も同じように黒塗りの品質を監査しなさい。」requests/2026-12-03-high-social-mask-quality.json）。
 export const HIGH_SOCIAL_BOOKS = Object.freeze(['geoSogo', 'hisSogo', 'geoTankyu', 'jhsTankyu'])
 export const highSocialUnits = () => ALL_SUBJECT_UNITS.filter((unit) => HIGH_SOCIAL_BOOKS.includes(unit.book))
-/** 黒塗りの品質を確かめる単元：中学の社会・理科102と高校の社会139。 */
-export const maskUnits = () => [...juniorUnits(), ...highSocialUnits()]
+/** 黒塗りの品質を確かめる単元：中学の社会・理科102、高校の社会139、高校の物理・化学。 */
+export const maskUnits = () => [...juniorUnits(), ...highSocialUnits(), ...highCoverageUnits()]
 export const MASK_REVIEW_PATH = new URL('docs/audits/subject-point-mask-review.json', ROOT)
 export const MAX_MASK_LENGTH = 20
 export const MIN_VISIBLE_CUE = 4
@@ -182,7 +182,7 @@ if (runDirectly) {
     }
     const units = maskUnits()
     const lineCount = units.reduce((sum, unit) => sum + maskLines(unit).length, 0)
-    console.log(problems.length ? `❌ ${problems.length}件` : `✅ 中学の社会・理科と高校の社会の全${units.length}単元・要点の全${lineCount}文の黒塗りが、短い語句・手がかりつきで、読んで判断した記録と一致`)
+    console.log(problems.length ? `❌ ${problems.length}件` : `✅ 中学の社会・理科と高校の社会・理科の全${units.length}単元・要点の全${lineCount}文の黒塗りが、短い語句・手がかりつきで、読んで判断した記録と一致`)
     process.exitCode = problems.length ? 1 : 0
   }
 }

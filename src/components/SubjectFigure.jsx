@@ -6,6 +6,7 @@ import { PeriodsFigure, RatioFigure, RelationFigure } from './SubjectFigureKinds
 import { ZoomableFigure } from './SubjectFigureZoom.jsx'
 import { DocumentFigure, TopoMapFigure } from './SubjectSourceFigures.jsx'
 import { WeatherMapFigure } from './SubjectWeatherMap.jsx'
+import { MathExamFigure } from './MathExamFigure.jsx'
 import { CLIMATE_STATIONS } from '../data/subjects/climate.js'
 
 export { JAPAN_REGION_META, WORLD_STATE_META } from './SubjectMapFigures.jsx'
@@ -29,6 +30,8 @@ export { JAPAN_REGION_META, WORLD_STATE_META } from './SubjectMapFigures.jsx'
 //   set      … 図を並べて比べる。{ items: [図, …], layout?: 'stack' | 'scroll' }
 //   document … 史料（文をわかりやすく直したもの）。topomap … 地形図（線と地図記号でかいたもの）（SubjectSourceFigures.jsx）
 //   weatherMap … 天気図（等圧線・高気圧と低気圧・前線・地点。SubjectWeatherMap.jsx）
+//   sketch   … 座標で描く図（高校の物理・化学の力・運動・回路・波など）。{ view, points, segments, paths, arrows, circles, texts, … }
+//               書き方は MathExamFigure.jsx の冒頭（数学の入試演習の図と同じ部品。縦横の縮尺は同じ）
 // どの図も caption（図の題）と note（図の下の注）を持てる。要点の図は guide（図の読み方：何を表すか・どこを見るか・
 // 特徴・判断の仕方を順に書いた文の並び）を持ち、単元のページで図の下に出す（演習の図の読み取り方は、答えたあとの解説に出す）。
 // 色はテーマの色ではなく、読みやすい固定の色を使う。
@@ -350,6 +353,10 @@ function SetFigure({ figure }) {
   )
 }
 
+function SketchFigure({ figure }) {
+  return <MathExamFigure figure={{ ...figure, label: figure.label ?? figure.caption ?? '図' }} className="mx-auto block h-auto w-full" />
+}
+
 const FIGURES = Object.freeze({
   table: TableFigure,
   bars: BarsFigure,
@@ -371,11 +378,12 @@ const FIGURES = Object.freeze({
   document: DocumentFigure,
   topomap: TopoMapFigure,
   weatherMap: WeatherMapFigure,
+  sketch: SketchFigure,
 })
 
 export const SUBJECT_FIGURE_TYPES = Object.freeze(Object.keys(FIGURES))
 /** svg で描く図の種類。押すと（「大きく見る」でも）画面いっぱいに大きくして見られる（SubjectFigureZoom.jsx）。 */
-export const ZOOMABLE_FIGURE_TYPES = Object.freeze(['bars', 'lines', 'climate', 'japanMap', 'worldMap', 'azimuthalMap', 'worldOverview', 'diagram', 'relation', 'ratio', 'periods', 'topomap', 'weatherMap'])
+export const ZOOMABLE_FIGURE_TYPES = Object.freeze(['bars', 'lines', 'climate', 'japanMap', 'worldMap', 'azimuthalMap', 'worldOverview', 'diagram', 'relation', 'ratio', 'periods', 'topomap', 'weatherMap', 'sketch'])
 
 export function SubjectFigure({ figure, showGuide = false }) {
   const Figure = FIGURES[figure?.type]

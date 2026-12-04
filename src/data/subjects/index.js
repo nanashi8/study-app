@@ -11,6 +11,8 @@ import { JHS_TANKYU_UNITS } from './jhsTankyu.js'
 import { SCIENCE1_UNITS } from './science1.js'
 import { SCIENCE2_UNITS } from './science2.js'
 import { SCIENCE3_UNITS } from './science3.js'
+import { PHYSICS_UNITS } from './physics.js'
+import { CHEMISTRY_UNITS } from './chemistry.js'
 import { GEOGRAPHY_EXAM_QUESTIONS } from './geographyExam.js'
 import { HISTORY_EXAM_QUESTIONS } from './historyExam.js'
 import { CIVICS_EXAM_QUESTIONS } from './civicsExam.js'
@@ -49,6 +51,8 @@ const BOOK_SOURCES = Object.freeze({
   science1: SCIENCE1_UNITS,
   science2: SCIENCE2_UNITS,
   science3: SCIENCE3_UNITS,
+  physics: PHYSICS_UNITS,
+  chemistry: CHEMISTRY_UNITS,
 })
 
 // 中学の6冊の、実際の公立高校入試の問題をもとにした入試の段の問題（単元ID → 問題の並び）。
@@ -190,12 +194,14 @@ function finalizeUnit(subject, bookId, source, order) {
     // 要点に書き足した文（add）と、本文で黒塗りにする出題箇所（marks）。requests/2026-12-03-subject-point-blackout.json。
     points: Object.freeze((source.points ?? []).map((point, index) => {
       const notes = pointNotesFor(source.id, index)
+      // 高校の物理・化学は、隠す語句（mark）と書き足した文（add）を単元のファイルの要点に書く。
+      const { mark: ownMarks = [], add: ownAdd = [], show: ownShow = [], ...rest } = point
       return Object.freeze({
-        ...point,
-        marks: Object.freeze([...(notes?.mark ?? [])]),
-        add: Object.freeze([...(notes?.add ?? [])]),
+        ...rest,
+        marks: Object.freeze([...ownMarks, ...(notes?.mark ?? [])]),
+        add: Object.freeze([...ownAdd, ...(notes?.add ?? [])]),
         // その要点では見せる重要語句（requests/2026-12-03-subject-point-mask-quality.json）。
-        show: Object.freeze([...(notes?.show ?? [])]),
+        show: Object.freeze([...ownShow, ...(notes?.show ?? [])]),
       })
     })),
   }

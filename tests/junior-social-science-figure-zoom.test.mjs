@@ -20,6 +20,10 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTH = 375
 const HEIGHT = 740
 
+// 作業中に一部の単元だけを確かめるときの指定（SUBJECT_FIGURE_ONLY=phy- など、単元IDの頭をコンマで区切る）。全教材監査では指定しない。
+const ONLY = (process.env.SUBJECT_FIGURE_ONLY ?? '').split(',').map((part) => part.trim()).filter(Boolean)
+const picked = (id) => !ONLY.length || ONLY.some((head) => id.startsWith(head))
+
 let vite
 let base
 let browser
@@ -159,7 +163,7 @@ after(async () => {
 test('全102単元の要点の図（図の組の中の図も1枚ずつ）を、押すと画面いっぱいに大きくして読め、閉じると元の位置に戻る', async () => {
   const problems = []
   let count = 0
-  for (const unit of ALL_SUBJECT_UNITS) {
+  for (const unit of ALL_SUBJECT_UNITS.filter((item) => picked(item.id))) {
     await open(SUBJECTS[unit.subject].screens.unit, { unitId: unit.id })
     const root = `[data-subject-unit-page="${unit.id}"] [data-subject-unit-points]`
     await page.waitForSelector(root)
@@ -169,11 +173,11 @@ test('全102単元の要点の図（図の組の中の図も1枚ずつ）を、�
   }
   assert.deepEqual(problems, [])
   // 2026-10-01 に数えた、要点の svg の図の数（表・流れ図・年表は svg ではないので数えない）。
-  assert.ok(count >= 560, `大きくして確かめた要点の図の数（${count}）`)
+  assert.ok(ONLY.length || count >= 560, `大きくして確かめた要点の図の数（${count}）`)
 })
 
 test('図を使う全問の問題の図を、押すと画面いっぱいに大きくして読め、閉じると元の位置に戻る', async () => {
-  const questions = ALL_SUBJECT_QUESTIONS.filter((question) => question.figure)
+  const questions = ALL_SUBJECT_QUESTIONS.filter((question) => question.figure && picked(question.id))
   const problems = []
   let count = 0
   for (const question of questions) {
@@ -187,5 +191,5 @@ test('図を使う全問の問題の図を、押すと画面いっぱいに大�
   }
   assert.deepEqual(problems, [])
   // 図を使う47問のうち、表だけの問題をのぞいた svg の図の数（2026-10-01 に数えた）。
-  assert.ok(count >= 30, `大きくして確かめた問題の図の数（${count}）`)
+  assert.ok(ONLY.length || count >= 30, `大きくして確かめた問題の図の数（${count}）`)
 })

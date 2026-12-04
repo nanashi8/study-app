@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { todayIndex, useScreenParam, useStore } from '../store/useStore.js'
 import {
-  HIGH_SCHOOL_BOOK_IDS,
+  isHighSchoolBook,
   SUBJECTS,
   bookMeta,
   getSubjectUnit,
@@ -59,8 +59,8 @@ const FIRST_ROW_SPAN = Object.freeze({ 1: 'col-span-12', 2: 'col-span-6', 3: 'co
 export function BookSwitch({ subject, value, onChange, label = '冊を選ぶ', allLabel = null }) {
   const books = SUBJECTS[subject].books
   const items = allLabel ? [{ id: 'all', label: allLabel }, ...books] : books
-  // 中学の冊（と「すべて」）は1段目にまとめ、高校の冊（地理総合・歴史総合・地理探究・日本史探究）は1段に2つずつ並べる。
-  const firstRow = items.filter((item) => !HIGH_SCHOOL_BOOK_IDS.includes(item.id)).length
+  // 中学の冊（と「すべて」）は1段目にまとめ、高校の冊（地理総合・歴史総合・地理探究・日本史探究・物理・化学）は1段に2つずつ並べる。
+  const firstRow = items.filter((item) => !isHighSchoolBook(item.id)).length
   return (
     <div
       className="grid grid-cols-12 gap-1 rounded-2xl bg-brand-50 p-1"
@@ -78,7 +78,7 @@ export function BookSwitch({ subject, value, onChange, label = '冊を選ぶ', a
             aria-pressed={on}
             className={cx(
               'min-h-11 rounded-xl px-1 py-1.5 font-display text-sm font-extrabold transition-colors',
-              HIGH_SCHOOL_BOOK_IDS.includes(item.id) ? 'col-span-6' : FIRST_ROW_SPAN[firstRow] ?? 'col-span-4',
+              isHighSchoolBook(item.id) ? 'col-span-6' : FIRST_ROW_SPAN[firstRow] ?? 'col-span-4',
               on ? 'bg-white text-brand-700 shadow-sm' : 'text-ink/55 active:bg-white/70',
             )}
             data-subject-book-option={item.id}

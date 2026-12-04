@@ -223,7 +223,7 @@ test('全単元に「暗記」「演習」「要点を読む」の入口があ�
   }
   assert.equal(checked, ALL_SUBJECT_UNITS.length)
   // 中学の102単元と、高校の地理総合・歴史総合・地理探究・日本史探究の139単元（tests/high-school-social.test.mjs）。
-  assert.equal(ALL_SUBJECT_UNITS.filter((unit) => !/^(gso|hso|gtk|jtk)-/.test(unit.id)).length, 102)
+  assert.equal(ALL_SUBJECT_UNITS.filter((unit) => !/^(gso|hso|gtk|jtk|phy|chm)-/.test(unit.id)).length, 102)
 })
 
 test('全単元のページに、めあて・要点（図）・重要語句・基礎／標準／入試の演習がそろい、横にはみ出さない', async () => {

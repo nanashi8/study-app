@@ -266,7 +266,8 @@ export const OVERLAP_SETS = [
         if (HIGH_SCHOOL_UNIT.test(a.unitId) !== HIGH_SCHOOL_UNIT.test(b.unitId)) return same('中学の社会と高校の社会の冊の両方に出る語句')
         return a.unitId.slice(0, 3) !== b.unitId.slice(0, 3) && HIGH_SCHOOL_UNIT.test(a.unitId) ? same('高校の社会の別の冊どうしに出る語句') : undefined
       }
-      : undefined,
+      // 中学の理科で学んだ語句を、高校の物理・化学の冊でもう一度学ぶ（中学で出会い、高校で深める。2026-12-04）。同じ冊の中の重なりは決めない（直す）。
+      : (a, b) => (HIGH_SCIENCE_UNIT.test(a.unitId) !== HIGH_SCIENCE_UNIT.test(b.unitId) ? same('中学の理科と高校の物理・化学の冊の両方に出る語句') : undefined),
   })),
   ...['social-practice', 'science-practice'].map((id) => ({
     id, label: byId[id].label, title: (item) => `${item.id}`,
@@ -286,7 +287,9 @@ export const OVERLAP_SETS = [
     rule: (a) => (HIGH_SCHOOL_UNIT.test(a.unitId) ? same('高校の社会の冊と理科の両方の教科書に出る語句') : undefined),
     measures: {
       同じ語句: () => {
-        const science = new Map(byId['science-terms'].items.map((item) => [termKey(item.term), item]))
+        // 同じ語句が中学の理科と高校の物理・化学の両方にあるときは、先に出る中学の理科の語句と組にする（組の鍵を変えない）。
+        const science = new Map()
+        for (const item of byId['science-terms'].items) if (!science.has(termKey(item.term))) science.set(termKey(item.term), item)
         return byId['social-terms'].items.filter((item) => science.has(termKey(item.term))).map((item) => [item, science.get(termKey(item.term))])
       },
     },
@@ -311,6 +314,7 @@ export const OVERLAP_SETS = [
 
 /** 高校の4冊（地理総合・歴史総合・地理探究・日本史探究）の単元 id。 */
 const HIGH_SCHOOL_UNIT = /^(gso|hso|gtk|jtk)-/u
+const HIGH_SCIENCE_UNIT = /^(phy|chm)-/u
 const D = (kind, why, note) => ({ kind, why, ...(note ? { note } : {}) })
 const dup = (note) => D('duplicate', 'duplicate', note)
 const form = (note) => D('form', 'form', note)

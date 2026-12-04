@@ -82,10 +82,11 @@ test('社会3冊・理科3冊の全102単元が、教科書の単元の順と名
     total += units.length
   }
   assert.equal(total, 102)
-  // 高校の4冊（地理総合・歴史総合・地理探究・日本史探究）の単元は tests/high-school-social.test.mjs が確かめる。
-  assert.equal(ALL_SUBJECT_UNITS.filter((unit) => !/^(gso|hso|gtk|jtk)-/.test(unit.id)).length, 102)
+  // 高校の4冊（地理総合・歴史総合・地理探究・日本史探究）の単元は tests/high-school-social.test.mjs が、
+  // 高校の物理・化学（requests/2026-12-04-high-school-common-test-100.json）は tests/high-physics.test.mjs・tests/high-chemistry.test.mjs が確かめる。
+  assert.equal(ALL_SUBJECT_UNITS.filter((unit) => !/^(gso|hso|gtk|jtk|phy|chm)-/.test(unit.id)).length, 102)
   assert.deepEqual(SUBJECTS.social.books.map((book) => book.id), ['geography', 'history', 'civics', 'geoSogo', 'hisSogo', 'geoTankyu', 'jhsTankyu'])
-  assert.deepEqual(SUBJECTS.science.books.map((book) => book.id), ['science1', 'science2', 'science3'])
+  assert.deepEqual(SUBJECTS.science.books.map((book) => book.id), ['science1', 'science2', 'science3', 'physics'])
 })
 
 // ── learn-every-unit ──
@@ -107,9 +108,11 @@ test('全単元に、めあて・要点（4つ以上）・重要語句（8つ以
 
 test('重要語句は教科の中で重ならず、意味の文に語句そのものを書かない（語句テストの答えが見えない）', () => {
   const failures = []
-  // 中学の教材と高校の4冊（地理総合・歴史総合・地理探究・日本史探究）は別の冊として持つので、同じ語を両方に載せてよい。重なりは、それぞれの中で見る。
+  // 中学の教材と高校の6冊（地理総合・歴史総合・地理探究・日本史探究・物理・化学）は別の冊として持つので、同じ語を両方に載せてよい。重なりは、それぞれの中で見る。
   const stages = [
-    ...Object.keys(SUBJECTS).map((subject) => [subject, (term) => !/^(gso|hso|gtk|jtk)-/.test(term.unitId)]),
+    ...Object.keys(SUBJECTS).map((subject) => [subject, (term) => !/^(gso|hso|gtk|jtk|phy|chm)-/.test(term.unitId)]),
+    ['science', (term) => /^phy-/.test(term.unitId)],
+    ['science', (term) => /^chm-/.test(term.unitId)],
     ['social', (term) => /^gso-/.test(term.unitId)],
     ['social', (term) => /^hso-/.test(term.unitId)],
     ['social', (term) => /^gtk-/.test(term.unitId)],

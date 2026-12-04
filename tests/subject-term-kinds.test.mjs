@@ -3,6 +3,7 @@
 // 母集団：社会・理科の語句すべて（5,392語：社会4,890語・理科502語）と、その語句テスト5,392問。
 // 2026-12-03 に理科の語句76語を足して5,468語（理科578語。requests/2026-12-02-choice-match-science-100.json）。
 // 同じ日、前の評価用の入試9回の穴を埋める語句17語（理科の人物4人をふくむ）を足して5,485語（理科595語）。
+// 2026-12-04 に高校の物理の語句468語を足して5,953語（理科1,063語。requests/2026-12-04-high-school-common-test-100.json）。
 // 2026-12-01 まで、誤りの選択肢は同じ単元の語句から種類を見ずに選んでいて、人物の語句に「識字率」「勘合」のような
 // 人物でない語句がまじっていた（人物の語句279語のうち277語）。
 import test from 'node:test'
@@ -11,15 +12,15 @@ import { ALL_SUBJECT_TERMS, termKind, termQuestion } from '../src/data/subjects/
 import { TERM_KIND_LABELS } from '../src/data/subjects/termKinds.js'
 import { termKindsProblems } from '../scripts/checks/subject-term-kinds.mjs'
 
-test('社会・理科の語句5,485語すべてに、読んで決めた種類があり、記録と一致する', () => {
-  assert.equal(ALL_SUBJECT_TERMS.length, 5485)
+test('社会・理科の語句5,953語すべてに、読んで決めた種類があり、記録と一致する', () => {
+  assert.equal(ALL_SUBJECT_TERMS.length, 5953)
   assert.equal(ALL_SUBJECT_TERMS.filter((term) => term.subject === 'social').length, 4890)
-  assert.equal(ALL_SUBJECT_TERMS.filter((term) => term.subject === 'science').length, 595)
+  assert.equal(ALL_SUBJECT_TERMS.filter((term) => term.subject === 'science').length, 1063)
   assert.deepEqual(termKindsProblems(), [])
   for (const term of ALL_SUBJECT_TERMS) assert.ok(TERM_KIND_LABELS[termKind(term)], `${term.id}: 種類`)
 })
 
-test('語句テスト5,485問すべてで、誤りの選択肢3つは正解と同じ教科・同じ種類の語句で、選択肢すべてに説明がある', () => {
+test('語句テスト5,953問すべてで、誤りの選択肢3つは正解と同じ教科・同じ種類の語句で、選択肢すべてに説明がある', () => {
   const byTerm = new Map()
   for (const term of ALL_SUBJECT_TERMS) {
     const key = `${term.subject}:${term.term}`

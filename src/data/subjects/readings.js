@@ -1235,4 +1235,7 @@ export const SUBJECT_READINGS = Object.freeze([
   ['阿国', 'おくに'],
   ['黒澤明', 'くろさわあきら'],
   ['龍安寺', 'りょうあんじ'],
+  // 高校の物理・化学（requests/2026-12-04-high-school-common-test-100.json）。
+  ['縞', 'しま'],
+  ['箔', 'はく'],
 ])

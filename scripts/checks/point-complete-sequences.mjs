@@ -16,7 +16,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { maskLines, maskUnits } from './subject-point-mask-quality.mjs'
-import { juniorUnits } from './subject-point-coverage.mjs'
+import { coverageUnits } from './subject-point-coverage.mjs'
 
 export const SEQUENCE_LEDGER_PATH = new URL('../../docs/audits/point-complete-sequences.json', import.meta.url)
 export const readSequenceLedger = () => (existsSync(SEQUENCE_LEDGER_PATH) ? JSON.parse(readFileSync(SEQUENCE_LEDGER_PATH, 'utf8')) : { questions: {}, rankings: {} })
@@ -26,8 +26,8 @@ const itemText = (item) => (Array.isArray(item) ? item[0] : item)
 const sha = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 export const RANKING = /[1-9１-９]位|上位|下位|番目に|順に|の順|順は|順で|大きい順|多い順/
 
-/** 中学の並べる問題：{ unit, question, items }。 */
-export const orderQuestions = () => juniorUnits().flatMap((unit) => unit.questions.filter((question) => question.kind === 'order')
+/** 中学と高校の物理・化学の並べる問題：{ unit, question, items }（要点が全問題を網羅する冊の並べる問題）。 */
+export const orderQuestions = () => coverageUnits().flatMap((unit) => unit.questions.filter((question) => question.kind === 'order')
   .map((question) => ({ unit, question, items: question.items.map(itemText).map(plain) })))
 
 export const lineAt = (unit, at) => maskLines(unit).find((line) => line.at === at)
@@ -96,7 +96,7 @@ if (runDirectly) {
   } else {
     const problems = sequenceProblems(ledger)
     for (const problem of problems.slice(0, 30)) console.log(`  - ${problem}`)
-    console.log(problems.length ? `❌ ${problems.length}件` : `✅ 中学の並べる問題 ${orderQuestions().length}問の並びが要点の1つの文にそろい、並びを示す文 ${rankingSentences().length}文に順位の抜けがない`)
+    console.log(problems.length ? `❌ ${problems.length}件` : `✅ 中学と高校の物理・化学の並べる問題 ${orderQuestions().length}問の並びが要点の1つの文にそろい、並びを示す文 ${rankingSentences().length}文に順位の抜けがない`)
     process.exitCode = problems.length ? 1 : 0
   }
 }

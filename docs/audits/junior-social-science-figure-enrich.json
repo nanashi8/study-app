@@ -5038,6 +5038,830 @@
       "reason": "年・法律・出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
       "sha256": "4e3422c0caab3792120e12a5459fa2ae4d24a46b1f7073f4addc65e48dd10551"
     },
+    "phy-01#1": {
+      "decision": "text",
+      "reason": "「物理量と単位・有効数字」は、物理量・記号の例・単位を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "79ec78d0f0202c4a06658c7ac688e0784605103f332fda78e6c4e997404fab1b"
+    },
+    "phy-01#2": {
+      "decision": "visual",
+      "sha256": "fa8120e369e65c4031c2c0028ebba77d75d6fea10bff1ef85d1417b6a0416618"
+    },
+    "phy-01#3": {
+      "decision": "visual",
+      "sha256": "12a6cf6f17f80f29330210f4c55ce386d25aaa41719bec0200b98426cfa4065b"
+    },
+    "phy-01#4": {
+      "decision": "visual",
+      "sha256": "99ee4377a181462d5e288cb99157dc015c65ca3569c3e91592b92cc0e28f0331"
+    },
+    "phy-01#5": {
+      "decision": "visual",
+      "sha256": "86e5fbcb89849f7476829ce6d62b7aced3ce33f0e37fd60bda5318804bf7494a"
+    },
+    "phy-01#6": {
+      "decision": "visual",
+      "sha256": "9165a916109f15a4d294de02bd7f27956008b96ae32f05cca18fa73ff2b4ada7"
+    },
+    "phy-02#1": {
+      "decision": "visual",
+      "sha256": "74bda776901ddd4d1bca98882bd291321f34ca50a5c3b589e8be7a4df11b9c17"
+    },
+    "phy-02#2": {
+      "decision": "text",
+      "reason": "「等加速度直線運動の3つの式」は、求めたいもの・使う式・ふくまない量を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "d5d15d385f07846e92964a2192131a817195ba099ddd804a96d620936edc16dc"
+    },
+    "phy-02#3": {
+      "decision": "visual",
+      "sha256": "c1f6fccb6dc2f6ef6e4b4345dfb3f207d84a08566cc32583e4e61d63126cd159"
+    },
+    "phy-02#4": {
+      "decision": "visual",
+      "sha256": "cac4a84986db1b3ced75286519439bd86a51b4d7968b3054524870995c8d734a"
+    },
+    "phy-02#5": {
+      "decision": "visual",
+      "sha256": "e5b8733218a6d52294e2702c4676318e477c84f32d0693aae2fda29f814708cd"
+    },
+    "phy-02#6": {
+      "decision": "visual",
+      "sha256": "abef461e6e620633628bcc743b51a3a7eea8cb9adf92d0f88b6d2d2040acda62"
+    },
+    "phy-03#1": {
+      "decision": "visual",
+      "sha256": "60448e616bff311b6480c03b2aa61b55611e7e93dbe33d02899445998696dd87"
+    },
+    "phy-03#2": {
+      "decision": "visual",
+      "sha256": "406f164ac9994e3a7dc920a3a2760cef24c7f1247e2fe67029a8ca8be4d9398f"
+    },
+    "phy-03#3": {
+      "decision": "visual",
+      "sha256": "a008b4f3e711f3d66c7e48e7f75789810e884b936c65c8fb86abe59a8da79063"
+    },
+    "phy-03#4": {
+      "decision": "visual",
+      "sha256": "67ef762a027fc98e9e4a97e253245c70134dda69919e587da5097e42ad8bba3a"
+    },
+    "phy-03#5": {
+      "decision": "visual",
+      "sha256": "97628b66e69c74b6ad6c48796c65fdc5eb940b4d9de59a8bf64d2e7bb295b37a"
+    },
+    "phy-03#6": {
+      "decision": "text",
+      "reason": "「落下運動の解き方」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "ad96e5e45bb59cae06c8b304b72c49a78da5177da82ff28c6a2ca4a9988172a6"
+    },
+    "phy-04#1": {
+      "decision": "visual",
+      "sha256": "b1f215d08988f260fd06de4b263abdfab9c697ac8decc013e058a8f2a3ef8278"
+    },
+    "phy-04#2": {
+      "decision": "visual",
+      "sha256": "90bd3d0f1b21d7ca47a905cd78b5d84f08c5903ea01523ca95af79d4fb9e6d9c"
+    },
+    "phy-04#3": {
+      "decision": "visual",
+      "sha256": "ebfbfef51a8b641c1de64228682d737bf2d68a4d3720f9091722c5f5a7a2eff2"
+    },
+    "phy-04#4": {
+      "decision": "visual",
+      "sha256": "e129466814802f9b8e364f952d7350625f9e789a9f6f4b69e2b464f0fee44d42"
+    },
+    "phy-04#5": {
+      "decision": "visual",
+      "sha256": "344eb44c0f7ec563ad8e99449e3218fc5ef0e4347f0247bde9440d1afa9d106d"
+    },
+    "phy-04#6": {
+      "decision": "text",
+      "reason": "「作用・反作用と浮力・圧力」は、比べること・つり合いの2力・作用・反作用の2力を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "19d18f12c540ac793407f310aa9db381e2ce51ed36cbe5d23c9f88935b124927"
+    },
+    "phy-05#1": {
+      "decision": "visual",
+      "sha256": "b88851c5f9d15a27c9c53aa57ec5b8e728387f717adc24f7b4bd376ea2334dfc"
+    },
+    "phy-05#2": {
+      "decision": "visual",
+      "sha256": "74a5b1879420474dc3740fb22db523bab23d7362963ba058e7e9fd562055e319"
+    },
+    "phy-05#3": {
+      "decision": "text",
+      "reason": "「運動方程式の立て方」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "8c8cda5650a45e6679f6682a84eea2257ffe8dcb4d164ea91da98c1188737baa"
+    },
+    "phy-05#4": {
+      "decision": "visual",
+      "sha256": "56d279481e0af224ebaa488e7f4cb18c461cd18943d148dfba5dd499b4c3fea6"
+    },
+    "phy-05#5": {
+      "decision": "visual",
+      "sha256": "00be818f1b5fe483117f69e42f86b56a8ce75a5424c320149e30812be8f2f996"
+    },
+    "phy-05#6": {
+      "decision": "text",
+      "reason": "「エレベーターの中の物体と見かけの重さ」は、エレベーターの動き・加速度・はかりの値（垂直抗力 N）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "68101f3a41b6d0fe1b97bbacbc894a695f7695f914e0f6882d9629f5343a8fa4"
+    },
+    "phy-06#1": {
+      "decision": "visual",
+      "sha256": "644babd328dcc2af121e4d8db52c878575ddd414427cad7f63c6060299961d50"
+    },
+    "phy-06#2": {
+      "decision": "visual",
+      "sha256": "b64f1812b1ab96a82a651246262a32bf1ed5ba3fed2ac35dc159bab81347df15"
+    },
+    "phy-06#3": {
+      "decision": "visual",
+      "sha256": "3002443140305762289363c97bd280f3a8abf6d6ebb30a4655dfdd4cde88d1ed"
+    },
+    "phy-06#4": {
+      "decision": "visual",
+      "sha256": "96a032aed8d289d4662a84cbb50f92a3152f1cdde31a1e6abda627d3f750d194"
+    },
+    "phy-06#5": {
+      "decision": "visual",
+      "sha256": "b3b312efea7c59b38893b22425aedfe8185f906367fccfe069c794f3eeafd985"
+    },
+    "phy-06#6": {
+      "decision": "visual",
+      "sha256": "a8cf6aaf596d874b517f37fe27191d6c60c52b9d39b7d947519d946df019598e"
+    },
+    "phy-07#1": {
+      "decision": "text",
+      "reason": "「熱運動と温度」は、セルシウス温度・絶対温度・ようすを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "b9d8bb9f0abfb8c40c5997c7f6f231424789672a2480580d079ea904a35336e0"
+    },
+    "phy-07#2": {
+      "decision": "visual",
+      "sha256": "4ed6983467f2e1d7e5897c5ab6d83c696ba5e8b30cf57432b3c774b0686f3aab"
+    },
+    "phy-07#3": {
+      "decision": "visual",
+      "sha256": "c90ea24829090fbdc448149736122cbde12c6c3de485f327cc680b44c19544c2"
+    },
+    "phy-07#4": {
+      "decision": "visual",
+      "sha256": "25a05777fd1393144597fe4ba8b792c059474b70112ddd24063a50e8e3d18b6b"
+    },
+    "phy-07#5": {
+      "decision": "visual",
+      "sha256": "4c0252778dc5a258a44f35d1c50177754031b11a1a839053037db7ba9f2ecf62"
+    },
+    "phy-07#6": {
+      "decision": "visual",
+      "sha256": "7cf5780a7ee20c48c5532c818f9dd656801cf1a950d1fc7ba4186b26320e16b9"
+    },
+    "phy-08#1": {
+      "decision": "visual",
+      "sha256": "65e99888564732ebfc93c848856973697b25a44635866ad8119d04250f6935f0"
+    },
+    "phy-08#2": {
+      "decision": "visual",
+      "sha256": "a0e7cfba98ad6034b181b21ade5215bf0429184b7eba0a753706b32e27a68bfc"
+    },
+    "phy-08#3": {
+      "decision": "visual",
+      "sha256": "f3a72ebaf98525a01b879069a25388457f285407780b452bffa76a5b13d889b8"
+    },
+    "phy-08#4": {
+      "decision": "visual",
+      "sha256": "7bdcf612df277628201abfa5a0a8c92512bdcacb4491dd023e0fb29d893aae78"
+    },
+    "phy-08#5": {
+      "decision": "visual",
+      "sha256": "a048b20d8351e8098a3e4b9b998a7e173b8c2a6ce75babaffca8dea1450ed93f"
+    },
+    "phy-08#6": {
+      "decision": "text",
+      "reason": "「波の反射」は、反射する端・端のようす・反射のしかた・定常波の端を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "c57907d28f2d12ea8647381b1f83a325b7a2efdfd7c135da8349ad94e0578d76"
+    },
+    "phy-09#1": {
+      "decision": "visual",
+      "sha256": "148c0dd87e39ec64c85918145dd7239ee76d45d0ca82b0299f5ea881dda31a0b"
+    },
+    "phy-09#2": {
+      "decision": "text",
+      "reason": "「音の3要素」は、要素・決めるもの・波形のちがいを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "26c589aaf3848e94c37ecff7f4a5fc66e44ad238651f37b0dae043af15cc8797"
+    },
+    "phy-09#3": {
+      "decision": "visual",
+      "sha256": "48cdf992446499f3447b6a224d7384b6ec94b04f771552af78a6c4fa4454b9b4"
+    },
+    "phy-09#4": {
+      "decision": "visual",
+      "sha256": "a54246d6bca7e7e388279e4e158afac47a17739a1c212b6bd7d9f5d301095de8"
+    },
+    "phy-09#5": {
+      "decision": "text",
+      "reason": "「気柱の固有振動」は、管の種類・両端のようす・基本振動の波長・起こる振動を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "55979138c13637b85547cd4c7886e0d8761bf3448aa15efc9d602003a170bf29"
+    },
+    "phy-09#6": {
+      "decision": "visual",
+      "sha256": "4a9791238353b4a05d6784194efcc0bf777f1dd22fb7a786fb31d25511f6241f"
+    },
+    "phy-10#1": {
+      "decision": "visual",
+      "sha256": "3103e88d75b4f4466641780512665ac077a9f37d69d0af044692d047153f731f"
+    },
+    "phy-10#2": {
+      "decision": "visual",
+      "sha256": "1c0d0cf7904df754faf9eb3c1daba72ad6c70bfb7a480dced816fa1c60e970ca"
+    },
+    "phy-10#3": {
+      "decision": "visual",
+      "sha256": "c127b52f3d40b2201a5ee0b855ebef1999004974b0a60f6ea2fd5da2182ce740"
+    },
+    "phy-10#4": {
+      "decision": "visual",
+      "sha256": "24ce059698762b6a586368f20301c1dcc6ae9488660a58422cbc539f41292707"
+    },
+    "phy-10#5": {
+      "decision": "visual",
+      "sha256": "ac8bbddef5e3c90ebbbaf7455c4fbc88208eb536e83cad60fb92990a5d64d290"
+    },
+    "phy-10#6": {
+      "decision": "text",
+      "reason": "「電流計と電圧計の使い方」は、計器・つなぎ方・内部抵抗・理由を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "07458ed6c4d1c97f43d2e246f7b303c9724ac0274ada820ea1b32cceb7058c97"
+    },
+    "phy-11#1": {
+      "decision": "visual",
+      "sha256": "226782c3bbf7443a574efeb9690b80a59a11ac4e0c94646085610ff19a8f5897"
+    },
+    "phy-11#2": {
+      "decision": "text",
+      "reason": "「電磁誘導と発電機」は、磁石の動かし方・誘導電流・理由を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "f7f674eac6c59acd815c6cee4c6a7113e3cff2ab2765ba0c3412ab942b4fdee6"
+    },
+    "phy-11#3": {
+      "decision": "visual",
+      "sha256": "8ba6394f2c9faa0c39eca1bcf818154142616b418869a69db1ccaea9013df4d0"
+    },
+    "phy-11#4": {
+      "decision": "visual",
+      "sha256": "02ff13c3231100052ab381ae0fa86738681a3b50254c8d94a7d413f130bce9d7"
+    },
+    "phy-11#5": {
+      "decision": "text",
+      "reason": "「送電と電力の損失」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "c493c96bc73e73fbce2950e621c53c7b8a2c66bdee368a089dc6cc5643d5ebff"
+    },
+    "phy-11#6": {
+      "decision": "text",
+      "reason": "「電磁波とその利用」は、電磁波・波長の目安・主な利用を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "db3c02aceaf42a82a4997e6e82d2c7f36af099d8d4afbfe3b8b009f891e0594b"
+    },
+    "phy-12#1": {
+      "decision": "visual",
+      "sha256": "bef377b90340b726ffb1cc5ca2e3cbd7ba2241bdf49fa2ff684b120ef09f0a77"
+    },
+    "phy-12#2": {
+      "decision": "visual",
+      "sha256": "6a6234ac0e97c291633caf32e062dbeb2bfa9b29b65c323aaf752b90de959fb3"
+    },
+    "phy-12#3": {
+      "decision": "text",
+      "reason": "「原子核と核分裂・原子力発電」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "88044c5119a86f165fd43fc7be6577a1cac8764e6a58d3705c1ec54d16fffd2c"
+    },
+    "phy-12#4": {
+      "decision": "text",
+      "reason": "「放射線の種類と性質」は、放射線・正体・透過力・止めるものを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "74ed289bba5d9c049bd2e5f9cae433a2b4424f4e36ad1fdb137f1a64c9f423a6"
+    },
+    "phy-12#5": {
+      "decision": "visual",
+      "sha256": "5fc4e544522c1a9e8fd21e7ed542d8daf547522898e5f30773c4260a386e714a"
+    },
+    "phy-12#6": {
+      "decision": "text",
+      "reason": "「さまざまな発電と物理学が拓く世界」は、発電方法・エネルギーの移り変わり・特徴を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "bc63b57ebbf097e0bad1a80d1c0946294bc9e6e1af9609357dd33837d63c6668"
+    },
+    "phy-13#1": {
+      "decision": "visual",
+      "sha256": "017df4dac99f5607d865ab904ebd06fc9490aa1635a86aa35b5cca325c712625"
+    },
+    "phy-13#2": {
+      "decision": "visual",
+      "sha256": "8ed71a6f5b8f104991521c426efe7dfcc65a10ebf397c9868ecd3e87442fa717"
+    },
+    "phy-13#3": {
+      "decision": "visual",
+      "sha256": "99b61c5728aac16541aa1ab6d36e0d2a75eefcfb44d0d20454169e275d239ab8"
+    },
+    "phy-13#4": {
+      "decision": "visual",
+      "sha256": "8e7b489e1a1f291471796682194bf977660d2578e4f0b624909bfa4b9b541479"
+    },
+    "phy-13#5": {
+      "decision": "visual",
+      "sha256": "8530a2a03c868e63b2423dd11f2a88782ba1a9843313876356ed5e43eeaf4e2b"
+    },
+    "phy-13#6": {
+      "decision": "text",
+      "reason": "「成分に分けて考える手順」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "86962b5bcdcb8b760e66d164cb9e7f4dcb6ad7a1a233bfdbf59f416249bf787a"
+    },
+    "phy-14#1": {
+      "decision": "visual",
+      "sha256": "ed43b60f347e7d67141940b52623f4033bf11e6ba7d10d8d1a3222983540d7a8"
+    },
+    "phy-14#2": {
+      "decision": "visual",
+      "sha256": "9bdbb04af38d085f3bc7ae397ee130c00e33e9cd027f50ceb3ab455905dd49b1"
+    },
+    "phy-14#3": {
+      "decision": "visual",
+      "sha256": "862548b236f3be7f38743d462fb81b0e6c9008cefb54e7a2f9a52ad30122a8e8"
+    },
+    "phy-14#4": {
+      "decision": "visual",
+      "sha256": "e6425fa5f93d2aedd72d87680d416336ded2839749aa0c369732ebade0661685"
+    },
+    "phy-14#5": {
+      "decision": "visual",
+      "sha256": "fc32a9fcc24ebbe078e7314b50bbd2468f70b89bbe18ca8d1bac4892cfdb7ba5"
+    },
+    "phy-14#6": {
+      "decision": "visual",
+      "sha256": "8fdd6293e5ce08fdf3c1f671ce4c810df2ce110ed2d905d2a6ffff121d8654b6"
+    },
+    "phy-15#1": {
+      "decision": "visual",
+      "sha256": "9f2332b49a15253c9374cb44124b186b3ec3428df815e32b0dea475c77f23496"
+    },
+    "phy-15#2": {
+      "decision": "visual",
+      "sha256": "de7fd58623c92e2eb3b1b6b18fe7ee8f68400a1b3794aa39000c478950d23f81"
+    },
+    "phy-15#3": {
+      "decision": "visual",
+      "sha256": "171497840d6c54c93a9bc0eb5e2037e906d85d7e9073ad521b80560cea790c45"
+    },
+    "phy-15#4": {
+      "decision": "text",
+      "reason": "「反発係数（はねかえり係数）」は、衝突の種類・反発係数・運動エネルギーを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "0c8e6158fa33fb65aaee03db2dcfbf053796c560646448892a8c53fcb21f7496"
+    },
+    "phy-15#5": {
+      "decision": "text",
+      "reason": "「衝突の問題の解き方」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "e1d371004c9cb48201f1697e392af77016295ea1e8fa9c973afd068d97b05e15"
+    },
+    "phy-15#6": {
+      "decision": "visual",
+      "sha256": "ca4deaafe87d8016ff85da0c55f0d692624c7eb786616daaf0a40400baaeb3fa"
+    },
+    "phy-16#1": {
+      "decision": "visual",
+      "sha256": "f240086c4da233c9d0700cc9aa60210ca33accc8491c18334b3a1633c1cba728"
+    },
+    "phy-16#2": {
+      "decision": "text",
+      "reason": "「向心加速度と向心力」は、円運動・向心力になる力を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "e6ec7afb6d4a99e23a15475a466e3bc5130bed2b0b7bab37e1d05a15c2779250"
+    },
+    "phy-16#3": {
+      "decision": "visual",
+      "sha256": "1f7adb35029fe3e0d9f23d919f246b24f19b5b585f67d119aa10db54f5c7b0e3"
+    },
+    "phy-16#4": {
+      "decision": "visual",
+      "sha256": "c2825647fd94a6f4463bf215fce337ece1bb463ebc85ed2abbee64a706bf338b"
+    },
+    "phy-16#5": {
+      "decision": "text",
+      "reason": "「遠心力」は、見る人・小球にはたらく力・式の立て方を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "88edd078a1677116cf909f442a13ea445108c2378c311a1f9805e12d1c1510f8"
+    },
+    "phy-16#6": {
+      "decision": "visual",
+      "sha256": "92673d8fbf41127970e37b300ef11ec63d9915cc9df3a42c7576c17f9361aba6"
+    },
+    "phy-17#1": {
+      "decision": "visual",
+      "sha256": "d400044962cb348cd0eb7324ab30c6b7adb0e3e9f02dc2fcdd21b68a22ae3068"
+    },
+    "phy-17#2": {
+      "decision": "text",
+      "reason": "「速度・加速度と復元力」は、位置・変位・速さ・加速度（復元力）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "4d888a4f02c617c1822d26b58aea18db141dea7b282ef8f15bf1a29fea538634"
+    },
+    "phy-17#3": {
+      "decision": "visual",
+      "sha256": "2e407308400ee139e18d867b1bec5a66c2d29528a8c477649767b0b874f1cddb"
+    },
+    "phy-17#4": {
+      "decision": "visual",
+      "sha256": "4cf7c91fb74f46473e978138224a241e10f91b151362eb13f3398a117f5a709f"
+    },
+    "phy-17#5": {
+      "decision": "visual",
+      "sha256": "13741a8a8e9af53a192484b6df509b1dd32a1687b032b30421bb89a2d4476cda"
+    },
+    "phy-17#6": {
+      "decision": "visual",
+      "sha256": "e579a00f5812a40f1606f599ac92fbb14c64c23e700f446f8c7ff0b1bb011f5e"
+    },
+    "phy-18#1": {
+      "decision": "visual",
+      "sha256": "785746d38c01c788333856d89680d6128d4399672f7e3df83a00cbc70ea0c906"
+    },
+    "phy-18#2": {
+      "decision": "visual",
+      "sha256": "3bd0e138ffb5930644ab0f0eaa79640bef706e6f865376a1acd5b1a073f35a2f"
+    },
+    "phy-18#3": {
+      "decision": "text",
+      "reason": "「人工衛星の円運動」は、軌道・地表からの高さ（約）・速さ（約）・周期（約）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "b7fccc60b7b90ac087c125182334701676b1a1f5a2313a53e86dc52d531a3623"
+    },
+    "phy-18#4": {
+      "decision": "visual",
+      "sha256": "8dc312692f107b4e2289bb4f3f63ba4812038549fab93521020cdb4d3269f85e"
+    },
+    "phy-18#5": {
+      "decision": "text",
+      "reason": "「第2宇宙速度」は、打ち上げる速さ（水平）・物体の運動を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "e3416e2ddbd8b2ad6a9ee9ce0e9aef29e7da55b9a6f328d875d0399ec9f8e104"
+    },
+    "phy-18#6": {
+      "decision": "text",
+      "reason": "「天体の質量を求める」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "122494eee05e715c17edd8ecab882026c3c007d0e0514d4ee014a7f73ffa9471"
+    },
+    "phy-19#1": {
+      "decision": "visual",
+      "sha256": "29df5491e63701c798abbdbbc96367cbc1b0c1aca25f30eb9adf50f5fc3a29c3"
+    },
+    "phy-19#2": {
+      "decision": "visual",
+      "sha256": "717310ded66a3560bb779422d5256b0ccaf535cf2dc6586a68a4640d5d49541e"
+    },
+    "phy-19#3": {
+      "decision": "text",
+      "reason": "「理想気体の状態方程式」は、変化・一定にする量・成り立つ関係を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "7bcac258eaf6b84237202b420aed1d81dfd4c5f1dcb9b1f81900805991d1a325"
+    },
+    "phy-19#4": {
+      "decision": "visual",
+      "sha256": "03b853670f408eb35e3035d29d3035accce64ebb74d8754f61961de0a4cd7a9b"
+    },
+    "phy-19#5": {
+      "decision": "visual",
+      "sha256": "afad23d076c79567c8985e9d67cd778fb2f852433ec6563eddccf2325926c9de"
+    },
+    "phy-19#6": {
+      "decision": "visual",
+      "sha256": "57674bacf3bb56ec1525753629ba4bb21117ea482a4b133fc9090d453e57fa44"
+    },
+    "phy-20#1": {
+      "decision": "visual",
+      "sha256": "85089754c9af76d43274178be3820aa630a0ee5974beded1171028a2a24157d4"
+    },
+    "phy-20#2": {
+      "decision": "text",
+      "reason": "「熱力学第1法則と4つの変化」は、変化・0になる量・熱力学第1法則を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "3fe23935e0f66840a3bc91c79e64352380179e0dfe4245002c37b35016b9231f"
+    },
+    "phy-20#3": {
+      "decision": "visual",
+      "sha256": "a4485c7678852f8b5a4118f63a6e973de0cd5245ff3c4fc3672f7140f8f4c5f6"
+    },
+    "phy-20#4": {
+      "decision": "visual",
+      "sha256": "e1e89a1506688d40493b3543c7ee6b55f24c91675b3fc05517ee77856e13bebb"
+    },
+    "phy-20#5": {
+      "decision": "visual",
+      "sha256": "df6f17c0a7bf25b9f32116c727ba6016fcefe4e78c7c7721d2cc4a8ade59f2f9"
+    },
+    "phy-20#6": {
+      "decision": "text",
+      "reason": "「状態変化の問題の解き方」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "39e86335112f89fbff50a1ba6fded294da1ee91d65e847b2ab183b757b369e32"
+    },
+    "phy-21#1": {
+      "decision": "visual",
+      "sha256": "c658fbc4ac983bb9c8fe8ca8774850de9ea0a75e9a9f3ad53d01494fc7d1fdd0"
+    },
+    "phy-21#2": {
+      "decision": "visual",
+      "sha256": "c729f01c0fccba8d87f6173b1d8c777e9f86c0e8637259fd7be91cb302fd7935"
+    },
+    "phy-21#3": {
+      "decision": "visual",
+      "sha256": "4da87bf93220b4e29e663b75a7fcbf687a5c48ad70f87fec83fa1bc7dbf42250"
+    },
+    "phy-21#4": {
+      "decision": "visual",
+      "sha256": "9d2a4d7192c9cc5a7bd4aad9ea87b5b854a835c5e337414295e91f6450421ae1"
+    },
+    "phy-21#5": {
+      "decision": "text",
+      "reason": "「波の回折」は、すき間の幅・回折のようすを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "677eed9779127772b17b90189123088563e1f2dc38500e8bb3b2a967798fd8bb"
+    },
+    "phy-21#6": {
+      "decision": "text",
+      "reason": "「干渉の問題の解き方」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "163937fd0bfa5563329e7b07eec3915fb1824729cb05b0e50f8b0013d259bde6"
+    },
+    "phy-22#1": {
+      "decision": "visual",
+      "sha256": "8dee5720a0b2159583ebbecf3f667609b66e33ac076cbd1d69c1abacfb3fa037"
+    },
+    "phy-22#2": {
+      "decision": "visual",
+      "sha256": "a8818c5236d62d6cde4575946d8669d3f3089e22087308b122a49d8b6df432f7"
+    },
+    "phy-22#3": {
+      "decision": "text",
+      "reason": "「音源が動くとき」は、音源の動き・観測者側の波長・聞こえる振動数を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "9b7c784d49a9632adbc136bd935df4d22e4a2b9d7575ff8dd70d2f27c3304e6d"
+    },
+    "phy-22#4": {
+      "decision": "text",
+      "reason": "「観測者が動くとき」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "11917d8117093ba8b201a3b2636c3e105bd451caaf78575904d9a3811dec15f9"
+    },
+    "phy-22#5": {
+      "decision": "text",
+      "reason": "「反射音とうなり」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "ed70e1b8f2cc03d03e041f8a6e12be6af211656e75419f588ceda24cae23ecd4"
+    },
+    "phy-22#6": {
+      "decision": "text",
+      "reason": "「光のドップラー効果と利用」は、利用・測るもの・しくみを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "fe7711e2079b3bf4b0a8f7a64ada0cbafeb6651b8aa4e575a0297e955c48a5e8"
+    },
+    "phy-23#1": {
+      "decision": "text",
+      "reason": "「光の速さと屈折率」は、物質・屈折率（約）・光の速さ（約）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "eb3c583b4f706c28f7903f46d9ab74a710d2de8ad37154b8a0f1f2093d63e002"
+    },
+    "phy-23#2": {
+      "decision": "visual",
+      "sha256": "083e20fda2173d7e624bbedad7bc299d911a57bd3fb9dacbd2b9e0e8cee6273f"
+    },
+    "phy-23#3": {
+      "decision": "visual",
+      "sha256": "8b92a715c016083277aa9ebc4aa52f6f1c62fdcf53542a9c1a5791244d727b19"
+    },
+    "phy-23#4": {
+      "decision": "text",
+      "reason": "「凹レンズと像」は、レンズと物体の位置・像の種類・像の向きと大きさを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "843f002d9c17fe3e390498b83a7773fb923a7ac641b0e16435f0785991643ab3"
+    },
+    "phy-23#5": {
+      "decision": "visual",
+      "sha256": "d97f12287c21b7036b28c9bcb14877b40dcdb7eb01a8af1600ecf234e09ee46a"
+    },
+    "phy-23#6": {
+      "decision": "text",
+      "reason": "「光の散乱と偏光」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "4e4d329762b3d4efd8a97462438473af09bf4ae6589751661a505da2d6f72448"
+    },
+    "phy-24#1": {
+      "decision": "visual",
+      "sha256": "5770ffe2526c6f48776acb3d2579428f729b8a4d8a76f4d9c0598fc269f6b502"
+    },
+    "phy-24#2": {
+      "decision": "visual",
+      "sha256": "223f69b21ed96b9f93155c98f8042668e0ecd79d7a41efc7caf2c9c2891b3a0a"
+    },
+    "phy-24#3": {
+      "decision": "text",
+      "reason": "「光路長と反射による位相の変化」は、反射する境界・位相のずれ・例を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "f5ed3888dd4bc533c8ef0da59afdf02f2523e9581fea9b1a0cd8895a7c3edb11"
+    },
+    "phy-24#4": {
+      "decision": "visual",
+      "sha256": "b279fc17f2f769730c05c7a83c677693cf3ecde2468a97e4e78818ae849d7f87"
+    },
+    "phy-24#5": {
+      "decision": "visual",
+      "sha256": "059d26650a98592c5a959490303c1433528bbaaa2ae84f9141764d015cfae365"
+    },
+    "phy-24#6": {
+      "decision": "visual",
+      "sha256": "5779e31e19dca74233d30d7a76fb7bb9b4ce4a1f9ce139c8e99ff37a91b923ff"
+    },
+    "phy-25#1": {
+      "decision": "visual",
+      "sha256": "9393822491a2e303d2f8983f744536beead80bac2128d54aeb49d0f733f71830"
+    },
+    "phy-25#2": {
+      "decision": "visual",
+      "sha256": "ea87bfcd4c0177446ea8f0ad32cd851ce793b11413546c1d8ade3ac09a3d3d3e"
+    },
+    "phy-25#3": {
+      "decision": "visual",
+      "sha256": "0157b6b80e49e963139878cef42e91c6052a1d3ea66a53baf28f0a7462ba70d7"
+    },
+    "phy-25#4": {
+      "decision": "visual",
+      "sha256": "b3d6c1ea968bcd5fdbf783d686843fe13943e94922f2b94db9e71653ccc8822a"
+    },
+    "phy-25#5": {
+      "decision": "text",
+      "reason": "「導体と静電誘導」は、物質・帯電体を近づけたときの現象・しくみを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "18e54d523fbbe11e16e137759d4d98bf464760c59962ac67a8fb69409bcccc3e"
+    },
+    "phy-25#6": {
+      "decision": "visual",
+      "sha256": "57101ec934a2ad5f6ea00b05becbb6cea49a01a45a2dc4bc740bc7d0e5d362c7"
+    },
+    "phy-26#1": {
+      "decision": "visual",
+      "sha256": "75c4778b83f233fb528fd42bcd5c189729895f762e7643a870e7718eb1dccb08"
+    },
+    "phy-26#2": {
+      "decision": "text",
+      "reason": "「平行板コンデンサーの電気容量」は、変えるもの・電気容量 C の変化を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "7fa231cecbd8753c8f03d5dfe0092aa7bf8f79ed70ce52069daeba127a8c17ab"
+    },
+    "phy-26#3": {
+      "decision": "text",
+      "reason": "「コンデンサーの接続」は、つなぎ方・共通になる量・合成容量を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "f7fb9564754bc0847c3607917a300ad4f85a0d0e470ca8529cedd856866e5cd2"
+    },
+    "phy-26#4": {
+      "decision": "visual",
+      "sha256": "2b20cc3175e0555c671e6935c9ff83bd8859e3220696792bac20e73d71b5b396"
+    },
+    "phy-26#5": {
+      "decision": "text",
+      "reason": "「極板の間隔を変えたとき」は、量・電池につないだまま（V 一定）・電池を切りはなす（Q 一定）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "04c5813fcd1378d5b4f280357cfe64d7190fd4a894450fbcde69019e97cc6655"
+    },
+    "phy-26#6": {
+      "decision": "visual",
+      "sha256": "168f352543bcc3e303cf9090ed7baaaa28b4616c236d304fe3f9fa61238a9752"
+    },
+    "phy-27#1": {
+      "decision": "visual",
+      "sha256": "8d77a800c94f0410c7d7abde9fd6fb182096c602fc6ec1d41382bb0e4db80eea"
+    },
+    "phy-27#2": {
+      "decision": "visual",
+      "sha256": "3ff05ba6c40a83ea53365ebf4c6cceca14f756d28d2ba2653f8e9b85ccda51e9"
+    },
+    "phy-27#3": {
+      "decision": "visual",
+      "sha256": "441de6d7c792a8de1834e401298be617104e8aa3e7e38057fb82faf0c219c02d"
+    },
+    "phy-27#4": {
+      "decision": "text",
+      "reason": "「分流器と倍率器」は、目的・つなぐ抵抗・つなぎ方・抵抗の大きさ（範囲を n 倍）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "a83743a88b6dda057534b0a482c190463c260b6c70242eda5fec5bee21c74f2e"
+    },
+    "phy-27#5": {
+      "decision": "visual",
+      "sha256": "58dafb61be644fd663595c01f54fe8c5e05a225fc45cca297517f6cd63843234"
+    },
+    "phy-27#6": {
+      "decision": "visual",
+      "sha256": "089f75f828c3bf4cd555daf991aa81ba9e2e884b3af886eb7778f59c0813c03c"
+    },
+    "phy-28#1": {
+      "decision": "visual",
+      "sha256": "596e6fb09b799562f4f65f0ac4b3c6a42f12bc3d14fb96ce64ac223d741bc707"
+    },
+    "phy-28#2": {
+      "decision": "text",
+      "reason": "「電流がつくる磁場の強さ」は、電流の形・磁場の強さ H・磁場のようすを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "508acaca962c3503bfb61eab15ffc44ed925995bbfe01d376825f7b1bef4429d"
+    },
+    "phy-28#3": {
+      "decision": "visual",
+      "sha256": "b069f0cf8832ff22ea80d0b88f7552341fe39aef634f194d6b34c22fcef5f808"
+    },
+    "phy-28#4": {
+      "decision": "visual",
+      "sha256": "d68c0ccf35819ad99b3c3711b4d405bd870052f7ed19bd2d913b6ff08428cd87"
+    },
+    "phy-28#5": {
+      "decision": "text",
+      "reason": "「ローレンツ力」は、比べること・静電気力（電場）・ローレンツ力（磁場）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "ea64e0e749c21da3d733ee30793149c37e2b2fc7aa9feed40ce534d7524a9436"
+    },
+    "phy-28#6": {
+      "decision": "visual",
+      "sha256": "33064fceb52c6ab92caf198cb26a72969b87ff2507ec03cfb67436e2005d86a8"
+    },
+    "phy-29#1": {
+      "decision": "visual",
+      "sha256": "0ad3d6721f45bc4668078275ff520380b5086769a3efc44844727f99c8e6266d"
+    },
+    "phy-29#2": {
+      "decision": "text",
+      "reason": "「レンツの法則」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "96dbe9de54ab58fa6f507f1e6d674f1050dad6bdf3b7434a1382dea911a9696a"
+    },
+    "phy-29#3": {
+      "decision": "visual",
+      "sha256": "00828afe6e5886dc81f386f44d29776f0a480e0f49852d5e2f492dd382633a47"
+    },
+    "phy-29#4": {
+      "decision": "visual",
+      "sha256": "bcb1556901a2bac722f4de495aa9494c6f5cf80c827fd2ee8b25863239e94b4f"
+    },
+    "phy-29#5": {
+      "decision": "text",
+      "reason": "「自己誘導と相互誘導」は、現象・起こる所・利用を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "7da4f85d5f021e30700f03eac259bd2f0349b751b2239a3644717e45157f35db"
+    },
+    "phy-29#6": {
+      "decision": "text",
+      "reason": "「電磁誘導の利用」は、装置・利用している現象を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "6c7e651b4d84c124bb1c063dee0c3fb34a7f849388a72abbb593db8c5faf7fba"
+    },
+    "phy-30#1": {
+      "decision": "visual",
+      "sha256": "e84bf68f60a8d4fbe0f2204cee687d9a635c52b04862945cf9bfb26d55cd64fc"
+    },
+    "phy-30#2": {
+      "decision": "text",
+      "reason": "「抵抗・コイル・コンデンサーと交流」は、素子・電流の位相・リアクタンス（抵抗）・周波数を高くするとを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "7d6cc9b2735edb75edff1478e3ad17311380a64c63bd045e11cc13e774dfa607"
+    },
+    "phy-30#3": {
+      "decision": "visual",
+      "sha256": "432265c2ac31de42cb80dd9ba6b1874e9de2b19e4263fbbd46b6e31e1145d20b"
+    },
+    "phy-30#4": {
+      "decision": "text",
+      "reason": "「電気振動と共振」は、電気振動・ばね振り子（単振動）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "8ef7f3916b7bf5d12fba7c0b5aa6a16b2d2563b0d743cbbc5971141eefa20eb1"
+    },
+    "phy-30#5": {
+      "decision": "visual",
+      "sha256": "195dc205b5906654487573e6dcf463677becb16f6e5f72669e2e270bfe4a09a3"
+    },
+    "phy-30#6": {
+      "decision": "text",
+      "reason": "「交流と電磁波の利用」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
+      "sha256": "b8c05d72d74013b29ce205e90068bb29f8a0f3df1874bf14c6cd45cc6e331b3b"
+    },
+    "phy-31#1": {
+      "decision": "visual",
+      "sha256": "632bb8eb8eb0e397570171a4caa8b7de72e6dd614f9b4384c1479ddcb9e7466a"
+    },
+    "phy-31#2": {
+      "decision": "text",
+      "reason": "「光電効果」は、変えること・光電子の数・光電子の最大の運動エネルギーを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "ad44df85c82b068bd7f64c6fe564495f161f885b5e8dab6f06985e4f5db479ef"
+    },
+    "phy-31#3": {
+      "decision": "visual",
+      "sha256": "820a36d8b9d335d109a7f7d1ab5a6998fd12dfbbb6ea1c1d7b76890a85885ef3"
+    },
+    "phy-31#4": {
+      "decision": "visual",
+      "sha256": "eb03b7888886a0daa07a26dd5c791ce9e740468ca902f8f163edd9cb2cea34e1"
+    },
+    "phy-31#5": {
+      "decision": "visual",
+      "sha256": "3b157784cd3184b41d89806c2f5ffe70e6a6f0efcc9935718a44953760fb5fdb"
+    },
+    "phy-31#6": {
+      "decision": "text",
+      "reason": "「物質波と粒子性・波動性」は、粒子性を示す現象・波動性を示す現象を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "d7d4fbe70c344c02f029ceb1c0821461860a967269ace58f534581cf5e54f002"
+    },
+    "phy-32#1": {
+      "decision": "visual",
+      "sha256": "500d4d75ee40ff9be6215a832dd4f1626d36b7885f44a191024df895b29ed03c"
+    },
+    "phy-32#2": {
+      "decision": "visual",
+      "sha256": "15d546a9af6a68610271913a8d451f2a4ccb21b8aa5a7382c68a772e0b259537"
+    },
+    "phy-32#3": {
+      "decision": "text",
+      "reason": "「原子核と放射性崩壊」は、崩壊・出るもの・質量数・原子番号を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "2dd29b05ca65f3cad86e4976e47cfd91d24069ce82ecba3010fb65af09045826"
+    },
+    "phy-32#4": {
+      "decision": "visual",
+      "sha256": "f74282e0d004575651a88e086778781fd7e6efac14b1da3b3e945471bd10ec32"
+    },
+    "phy-32#5": {
+      "decision": "text",
+      "reason": "「核反応と核エネルギー」は、反応・例・利用・場所を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
+      "sha256": "df78536370be3385e8ecda83ba65f649d97590ccc6922785029a5f161e4ac981"
+    },
+    "phy-32#6": {
+      "decision": "visual",
+      "sha256": "13ed0d556c530cce35645b0891e95e1f5dde9083ffb4937e65e0072af8e7f9b9"
+    },
     "sc1-01#1": {
       "decision": "visual",
       "sha256": "9784d8da717ce654a08bfcb4d299414aeff8b5284e6356f0895f99d0404be10d"
@@ -13222,6 +14046,60 @@
     "jtk-52-q11": {
       "sha256": "653c4b12bc933c2f934979537f8992a9eb3aaddb01bce6fd1d055ff0bc050b4f"
     },
+    "phy-01-q09": {
+      "sha256": "056e199c2b78877d75f6f3889a72b785e0131168717e86eda96f8563fbc22b9c"
+    },
+    "phy-01-q10": {
+      "sha256": "c99e55d3b9ddc7a7274ad51fdc2de6d476bff39c062050d768ea0b593c1d6828"
+    },
+    "phy-02-q11": {
+      "sha256": "de1d535e112853085a0e8d9dd9f06498a6ae2cfdc28a878c3efe5bd3ebd1c1b8"
+    },
+    "phy-03-q10": {
+      "sha256": "85bf6f4cebc1e395a87f0a5ddbd2839922a464e0aafdefe6d2d2c14d8477b9a7"
+    },
+    "phy-06-q13": {
+      "sha256": "9b2ece8f323684d9f0aa4db2a4b613f2338f87974764707eb61ff9016d2e1e22"
+    },
+    "phy-07-q10": {
+      "sha256": "51e44f8315a572038cc5d4dfb8f7f091f1e5f20526dce036cf55fc83de97924b"
+    },
+    "phy-08-q05": {
+      "sha256": "771a129d8578963e7deccccb0f39bb85071c545d3bec317a220ad1b980a5de60"
+    },
+    "phy-08-q09": {
+      "sha256": "2bafd7a790901957fa435cfbaaefaa2423db9efa560b9e39947b365afdba3059"
+    },
+    "phy-08-q12": {
+      "sha256": "ad9811ca3c229412eac9266bd41332843f5f7ffd5315d799007f01f129b071b1"
+    },
+    "phy-08-q13": {
+      "sha256": "e2544282a33a582e96dd9446e78bc3ac6ecb780f72836ce3f54e22e15db0dd9f"
+    },
+    "phy-10-q09": {
+      "sha256": "3d456c688d7cc76ab8b7e31cbc4266420d7d1b80c35e5794380bc1aa70ec7912"
+    },
+    "phy-12-q09": {
+      "sha256": "3632062e45a39f188db4994fb309422c38be20d8197dfbfcf8782627161da928"
+    },
+    "phy-15-q11": {
+      "sha256": "7be3acd4133b95f39c4722e0e312ade9b12a1a0d6a8476845aed64f724238d0f"
+    },
+    "phy-17-q10": {
+      "sha256": "019c40c744426a5e159763a635a8a09a0107f6dbc569c677d2b6d3f4dfc20cd9"
+    },
+    "phy-19-q13": {
+      "sha256": "fd8f2e78b79b6cb7fc4a66b2367bc534de09332e8714ba769ddfa8af11185130"
+    },
+    "phy-25-q09": {
+      "sha256": "94ab01fc530bbafb8aed3a9947145cc26c7f11186d4d8a32bdc4dbd4eb70e129"
+    },
+    "phy-29-q10": {
+      "sha256": "7d2fab488aef575e28bee2ce3473e0d90d67c09ebd2c508013c4d683fb32eba8"
+    },
+    "phy-32-q11": {
+      "sha256": "e5d9d1d38f3e70e8fe51d9a33dd2a9572830880f1bd3bbaa5e96e8faadb9f702"
+    },
     "sc1-01-q38": {
       "sha256": "9e2939735fcc78cce0d8f18e688d1aa44b70cd28400add34817e75f60ba86f9d"
     },
@@ -14886,6 +15764,334 @@
     "sc1-06-q42 水100gにとける物質の質量（例の数値）": {
       "sha256": "2f10583f5b8f99047b103a4f4586701ed12e8cc3b8e23c2ffcd72ce6aeeb094c",
       "illustrative": "硝酸カリウム（0℃約13g・20℃約32g・40℃約64g・60℃約109g・80℃約169g）と塩化ナトリウム（約36〜38g）の水100gへの溶解度を、教科書や理科年表に載る値に合わせて整数に丸めた"
+    },
+    "phy-01#3 図1 x-tグラフ": {
+      "sha256": "42f3ddf93092e30a40c95bac624e2a0a28abedbb500ca5a4c8f32d896516ba2a",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-01#3 図2 v-tグラフ": {
+      "sha256": "aed99c34548365a0b69aa15d47eccc2901b228f14e58524768a8d9136cd3beb6",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-01#5 図 速さが増える物体のx-tグラフと、2点を結ぶ直線（例の数値）": {
+      "sha256": "8f83217cace8ed3f4814f0489a3555d5452c695b9b15f2913101840c9f1e42bc",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-01#6 図 5打点ごとに切ったテープの長さ（0.1sごと、例の数値）": {
+      "sha256": "36a11dae775eaf058a12c99e7f2f7362b21008730ad2a0dd1219d0e28e203716",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-02#3 図 初速度2m/s・加速度1m/s²のv-tグラフ": {
+      "sha256": "28e92a7f7214eed8a24aed21459dc30191fc290ce5a6b75a839e83d1946736ff",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-02#4 図 速さの増え方がしだいに小さくなる運動のv-tグラフ（例の数値）": {
+      "sha256": "5589aa23310a321f90394ec0275449b8d2a34d191a024309b5efdfe8d8e11ab5",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-02#5 図 斜面を上って戻る台車のv-tグラフ（上向きを正）": {
+      "sha256": "c9cc091fcb0d86f00ea6b6c6d3b7c3b6549a786d184f89571808f2c772f483e7",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-02#6 図 20m/sで走る車が止まるまでのv-tグラフ（反応時間0.8s・例の数値）": {
+      "sha256": "ea8f0ce87c2936140de3a42ef7b0af1a5b56e02093a28b99673af52e08eabcbf",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-03#2 図 自由落下と投げ下ろし（初速度5.0m/s）のv-tグラフ（下向きを正）": {
+      "sha256": "9230da9519e16bcb95dcb9639d038ca1ca1cee36c36fd42a67b222a42731f216",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-03#3 図 初速度19.6m/sで投げ上げた物体のv-tグラフ（上向きを正）": {
+      "sha256": "9875f63a9d1d6be770103909289132aacdc39d2dc7ca0509c56884bcd02624a4",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-03#5 図 空気の抵抗を受けて落ちる物体のv-tグラフ（例の数値）": {
+      "sha256": "d910009fd0fe1f2462356b9f333f2b5b84004c90fcc7f777894db176ad67e1ed",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-04#2 図 ばねにおもりをつるしたときの、力の大きさと伸び（例の数値）": {
+      "sha256": "591cdb50cafe9119f31f2c0087e915c7ec4d69561fc2ba88958f05fba60eb868",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-04#3 図 物体を引く力と摩擦力の大きさ（例の数値）": {
+      "sha256": "ce087e66fbb9d9197602d7b18c4c99c1a75ebf60ce26b9bde6759c3d87b087bd",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-05#2 図1 質量1.0kgの台車：引く力と加速度": {
+      "sha256": "085c3f6dcd9d2c7b6403a7d7c162b95ed639226437bf0f8c9b46c46b488e755a",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-05#2 図2 引く力1.0N：台車の質量と加速度": {
+      "sha256": "ec953cc78561b2633d8046bd15cd9f6c3306a34342c803ee22bdb0b593b7114c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-06#2 図 質量2.0kgの物体の速さと運動エネルギー": {
+      "sha256": "0b0b419d45fa4ff8c3028068ea8c221444c6b7360ea9e0187a645a76a66eac6f",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-06#4 図 高さ5.0mから自由落下する質量1.0kgの物体のエネルギー（g ＝ 9.8m/s²）": {
+      "sha256": "48fc26daf47a3ca44b7124935f2de4a3bf34deee1110d6d3aed84fc00bea8b6c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-06#6 図 あらい面をすべる物体のエネルギーの内訳（例の数値）": {
+      "sha256": "a2b4d2363d4e586ce82240ca8f47bebf4f6c45b8a546e283668f50d648a39778",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-07#2 図 いろいろな物質の比熱（J/(g·K)、およその値）": {
+      "sha256": "933e35998e499138aef009fba0708f248fb035859db2f4a5dfded0c7d47fc96c",
+      "illustrative": "比熱の代表値（水4.2・アルミニウム0.90・鉄0.45・銅0.38 J/(g·K)）を2けたに丸めた値で、大小を比べるための図。統計ではないので出典のページは付けない"
+    },
+    "phy-07#3 図 80℃の水100gと20℃の水200gを混ぜたときの温度（例の数値）": {
+      "sha256": "4474eeee4dabf3ec3c33102818fffca0ff0915a096d71e0577a558aa72432d1a",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-07#4 図 −20℃の氷を一定の割合で加熱したときの温度（1気圧・例の時間）": {
+      "sha256": "01761795b7fd5cbb7d49a661b7771982e304d2c7e36dba2cefee7663fb48ea28",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08#2 図1 y-xグラフ（ある時刻の波形）": {
+      "sha256": "7f7c3de859cd6e8c169d684ba8420ccff0ecc29b2498cd4ede208ae943ec29c6",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08#2 図2 y-tグラフ（x ＝ 0 の点の振動）": {
+      "sha256": "950dfc2196bb3c569bd06580f9e8e2a5ba814c23b8ad8bd6b96bcf25d926a0d6",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-09#1 図 いろいろな媒質の中の音の速さ（およその値）": {
+      "sha256": "0c5e49040d04d15d2baf7d578c9738900bca7d1b5580e7b2d3d5eab839631918",
+      "illustrative": "音速の代表値（空気0℃で331m/s、20℃で343m/s、水約1500m/s、鉄（縦波）約5950m/s）を丸めた値で、媒質による速さのちがいを比べる図"
+    },
+    "phy-09#3 図 振動数のわずかにちがう2つの音を重ねたときの波形（例）": {
+      "sha256": "034b17490c6722d38cf31dcb9fa5a0255d4bc5df46d08afe645251eb61d3088a",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-10#2 図 2つの抵抗の電圧と電流（例の数値）": {
+      "sha256": "3c92749e8ae570890f7bcbf3349869b069653ee5e932580c59a61b6fa097385a",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-10#3 図 20℃での抵抗率（Ω·m、およその値。数字は10⁻⁸倍）": {
+      "sha256": "52789a19111e731a915a861134cdb0233ab1bf5dc69772e4bd6e612b432139bc",
+      "illustrative": "20℃の抵抗率の代表値（銀1.6・銅1.7・アルミニウム2.7・鉄約10・ニクロム約110、×10⁻⁸Ω·m）を丸めた値で、導線と電熱線の材料を比べる図"
+    },
+    "phy-10#5 図 電熱線で水を温めたときの温度上昇（電圧6.0V・例の数値）": {
+      "sha256": "e3f554b3cb226da1f97e6259f5a03c4c66e270041009e7b34c400b5698a085c5",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-11#3 図 家庭の交流の電圧（50Hz・実効値100V）": {
+      "sha256": "1d51b0f041a7f0a31a628d85c40c78095abe42a888dcc3fca32873899fb78c7b",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-12#2 図 いろいろな装置の変換効率（およその値）": {
+      "sha256": "73a99f9722b3f27314cc17c7052c77ca4c643bdb84ff0ce4c8a1950eb652c7c3",
+      "illustrative": "装置の変換効率のおおよその目安（発電機・モーター・火力発電所・太陽電池・白熱電球）で、効率の高低の順を示す図。機種で値は変わる"
+    },
+    "phy-12#5 図 半減期8日の放射性物質の量の変化": {
+      "sha256": "85ea59b198b6af95d4aee31ea5d8e3cdac6f778bc2e9cd13befe9895876ac046",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-15#1 図 ボールをバットで打ったときの力と時間（例の数値）": {
+      "sha256": "85c1fdd004c4c57697937889d4bf411ec0ef9408b2b92f16f06f0bb80baed316",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-15#2 図 同じ力積で、時間を変えたときの力（例の数値）": {
+      "sha256": "3131d1d39ec14b4f35c97dc42806e0168c237a8113e8c080b4f428d669cb1dc7",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-17#1 図 単振動の変位と時間（振幅 2・周期 2s）": {
+      "sha256": "dd3b386d617ea8a114e16c795a57c82a3ece7d8e929f8d8d16f18a77d10bc117",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-17#3 図 ばね定数 20N/m のばね振り子の周期（π ＝ 3.14 として計算）": {
+      "sha256": "b29f63c21c46ab94382990d4bf6cb3a462c6f8dc8a133b78ccf07cd54797dfe8",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-17#5 図 ばね振り子の位置とエネルギー（振幅 A、全エネルギー E）": {
+      "sha256": "cc1bbf6d0572ce969a018f269655c5df2a56427350675c96039ebfc2937ebdb4",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-17#6 図 中心から動き始める振動と、端から動き始める振動（周期 2s）": {
+      "sha256": "d1d87079f88627b2be91a40b1aa7e09ecd84efdee4f56c5cbabcd673096c9abe",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-18#2 図 地球の中心からの距離と、物体にはたらく万有引力（地表を1とする）": {
+      "sha256": "8f2dd8b8779a9eba35c5e2cdf2c83249c9909edb562d29a80936a224c6a01f9e",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-18#4 図 万有引力による位置エネルギー（地表の値を −1 とする）": {
+      "sha256": "0226ed46de07f3a0276484fc80eca9661bb7e980c263507e4d150d6a804855b0",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-19#2 図 温度一定のときの気体の圧力と体積（ボイルの法則・例の数値）": {
+      "sha256": "e5cd0e5b892fb57cfb7b96f9a628a76208353309a1290955516961683cbf5851",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-19#5 図 気体分子の速さの分布（同じ気体・2つの温度、例）": {
+      "sha256": "ca930ef85d62414e574cd44ba5d4182b5220b46acbc0d98faed0fbb70575366c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-19#6 図 1mol の単原子分子の理想気体の内部エネルギー（R ＝ 8.3J/(mol·K)）": {
+      "sha256": "90d1e3c62112a8742cda87d0eea94ed59d919f2a2981a9968a8e769c9ef5aa02",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-20#1 図 定圧で膨張する気体の p-V グラフ（色の部分の面積が仕事）": {
+      "sha256": "2e554761ce2bdad4683f40a2ad0c34821f8b2f0e50a3042bacaa0bd40c3871d0",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-20#3 図 単原子分子の理想気体 1mol を 1K 温めるのに必要な熱量（R ＝ 8.3J/(mol·K)）": {
+      "sha256": "25d3fa3c45b36964903ca61ab55e40950208555613cb32b9816747ab8ed0b95c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-20#4 図 等温変化と断熱変化の p-V グラフ（同じ点から膨張、例）": {
+      "sha256": "012ba25cb0274f89c2c4197b56566b9965ce7253cb1d927dacbb88c1905a70f8",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-21#1 図 x 軸の正の向きに進む正弦波（実線 t ＝ 0、点線 t ＝ T/4 の波形）": {
+      "sha256": "7be7172bda1459c3b0f5685242b354e3b800689bffac318ddad4f9b0c048bdf6",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-23#5 図 可視光線の色と波長（およその中心の値）": {
+      "sha256": "68c2c7cb06724da67accc400dcb2646a87677aa41ed3765e5d7216fde14bc5b9",
+      "illustrative": "可視光線の色ごとのおよその中心の波長（赤約700nmから紫約410nm）で、色の順と波長の長短を示す図"
+    },
+    "phy-24#6 図 単スリットの回折による明るさの分布（例）": {
+      "sha256": "17eb8a40ef68133da41519186781885d183b210de5a65529ca0c0bc303e09a54",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-25#3 図 正の点電荷からの距離と電位・電場（r ＝ 1 の値を1とする）": {
+      "sha256": "c142182fba675706ba5181c460715b041dbb687483a31854bf4447d415fb7a05",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-26#4 図 コンデンサーの電気量 Q と電圧 V（面積が静電エネルギー）": {
+      "sha256": "e1d53f133055ec8bd10aa524bc51ea3342a058eb7d4dcea9a95a4664eeb4ff08",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-26#6 図 抵抗を通してコンデンサーを充電するときの電流（例）": {
+      "sha256": "08f6a428a68a7a5c16b952f4ce825e633a2b6ce4393d06bad908039dabfffce1",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-27#1 図 電池の端子電圧と電流（起電力1.5V・内部抵抗0.5Ω）": {
+      "sha256": "8cc6fed8271001892041e6a67079f1e1d1f5bfd1078a74ac4649b469eac94628",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-27#5 図 電球の電流電圧特性と、回路の条件の直線（起電力6V・抵抗20Ω、例）": {
+      "sha256": "6f38b7cf8d9b2cfe8efc8f7e62c5d0c4b046158dfbc3b309113195bde18a5e85",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-27#6 図 ダイオードの電流と電圧（例）": {
+      "sha256": "751a5f278049d026865e0aa570d0694d80b7b9b877f58bd5edd2c3a50637648c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-29#1 図1 磁束 Φ": {
+      "sha256": "e6d05944681798cd98fdf9fd3f50226cf58a5f3ceb46e8698bcd833b7f1df3a1",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-29#1 図2 誘導起電力 V": {
+      "sha256": "aea018067b8177fbe5822dc39ea974060f7cf2a9919cde917caa6eb439455a9b",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-29#4 図 磁場中を落下する導体棒の速さ（例）": {
+      "sha256": "37b180a2a7e0542f5e17de76db06645e3f6ec8c9e9e8c8f878dd9eeeec5142e5",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-30#1 図 回転するコイルを貫く磁束と、生じる起電力（1周期分）": {
+      "sha256": "221318a315d3c88a0a465f9bc0e4f38a12b34a36ba6e1180cb2fb0f3a2066fc8",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-30#3 図 抵抗での電力の時間変化（交流の1周期）": {
+      "sha256": "99108f172fe914cb3f0b55c7ec2281eccf5a3e2e88640656990beaae43dd33f2",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-31#1 図 油滴の電気量の測定値（例の数値、単位 10⁻¹⁹C）": {
+      "sha256": "cbccb359d4be1d14144376ff521c67ce44b14b60c5f41f857e508df3d6b27312",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-31#3 図 光電子の最大の運動エネルギーと光の振動数（2種類の金属、例）": {
+      "sha256": "ca24abb7ab27a4529f8dc871cabfb1e8dfee35ae939e5adc5e460a026c8566b4",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-31#4 図 光電管の電圧と電流（同じ振動数・2つの強さ、例）": {
+      "sha256": "cb57d22bc5d2b57897db81c52dc0a94cc7f17b679e6d599fd5786b3598b4d0cd",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-31#5 図 X線のスペクトル（例）": {
+      "sha256": "c308fe4dcb9d002bd851846502f41660d3e1462e629ee9478ef8359e26db5e28",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-32#2 図 水素のバルマー系列の主な線の波長": {
+      "sha256": "c16b7ed231431a2a28e20dbbb77f0b514d068f7bb4142455e5d33a31eef76b96",
+      "illustrative": "水素のバルマー系列の線の波長（656・486・434・410nm）を、ボーアの式で計算した値と照らして1nmに丸めた図"
+    },
+    "phy-32#4 図 核子1個あたりの結合エネルギーと質量数（およその形）": {
+      "sha256": "aadc2df6a2bebca8a8abead1feb03be9259b66e77f4158e5d468b726deeb494e",
+      "illustrative": "核子1個あたりの結合エネルギーの代表値（²H 1.1、⁴He 7.1、¹²C 7.7、⁵⁶Fe 8.8、²³⁸U 7.6 MeV など）を結んだおよその形で、鉄の付近が最大であることを示す図"
+    },
+    "phy-01-q09 物体の位置と時間": {
+      "sha256": "ce85ea10094cae32319fde366084311bb2469e993e914cc0db1df4943177ac0d",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-01-q10 物体の速度と時間": {
+      "sha256": "24d97199cb93efad3f9efed01e15b5d1e715c4b535298e9ae40e81eef82adcd8",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-02-q11 台車の速度と時間": {
+      "sha256": "8528471ad6f098693d4159941dedc7a214415daa5f1a112ae4a97626898bbfc6",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-03-q10 投げ上げた物体の速度と時間": {
+      "sha256": "c5c25c9ffeff36803809ebfab8bbf6fab6c729f196bc9b9ff441902ffe235297",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-06-q13 物体の高さとあるエネルギー": {
+      "sha256": "c3949b5b6e329fb8487cf4b4a4ef3cb6af192a127e67a319b70ab1056f9dde2d",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-07-q10 加熱した時間と温度（1気圧）": {
+      "sha256": "a7e1c18d2664d6ff6b449b2878f4ecc159656ac204c65e39769ee15bc2138310",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08-q05 右向きに進む波の波形": {
+      "sha256": "63cfd140b9974882bad6dfeab5e3108c13a165372c1a7a7ebbc99d7a4a024187",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08-q09 縦波を横波のように表したグラフ": {
+      "sha256": "cd69276c73036bd4ed5c808ae990ac9ac6a9c1ba1c5e9554e1a2f4ccb8d09ada",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08-q12 波の波形": {
+      "sha256": "67928fabf54a92a49be126e688eb17329dbff0eb1bb755f57c0c1fad4232bf4b",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08-q13 図1 t ＝ 0 の波形": {
+      "sha256": "8ffb38059a68fed93683105f153c8a278bcf2b8137dea36eaaf215446b208b11",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08-q13 図2 ある位置の振動": {
+      "sha256": "5c8551101cf1576bf8bd5c6782452ab8df542d31c8c5c98d9dd31ea235d3305d",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-12-q09 放射性物質の残っている割合": {
+      "sha256": "bbfdbadb6b1812093d411d096526dc5d52ecd98c6b41cef179878182230b8119",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-15-q11 物体が受けた力と時間": {
+      "sha256": "74035754bd161db02da153729aec9b6c59029bb29d0c4358b0144110dc3b015a",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-17-q10 単振動の変位と時間": {
+      "sha256": "363f4d96bf8d7abac44e3ce87f5f3d27d65ed95c7ef0476c7c11981f4b1a7ba4",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-19-q13 2つの温度の等温線": {
+      "sha256": "2518940063eb2a24981d70bec107c30b6c5fc2c306e0ffdd8b6bcf14dfbf9694",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-29-q10 図1 磁束と時間": {
+      "sha256": "ea6627d5c1b901d14ac8ce1d968d02481a4b408674151ef7b18529fd223a4715",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-32-q11 放射性の原子核の数（はじめを100とする）": {
+      "sha256": "3fd7783d05b17053b4711616cb8bfbceacbb8ffbd10ba0ea5f13ff862b353f5b",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     }
   }
 }

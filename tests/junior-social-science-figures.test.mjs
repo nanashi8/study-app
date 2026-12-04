@@ -67,7 +67,8 @@ function figureProblems(figure, where) {
       if (width > room) problems.push(`${where}: 棒グラフの名前「${label}」が名前の欄に入りきらない`)
     }
   }
-  for (const arrow of figure.arrows ?? []) {
+  // 座標で描く図（sketch）の矢印は from・to で置く（地図の矢印だけ緯度・経度の道すじを持つ）。
+  for (const arrow of figure.type === 'sketch' ? [] : figure.arrows ?? []) {
     if (!arrow.path?.length || !arrow.path.every(([lon, lat]) => lonOk(lon) && latOk(lat))) problems.push(`${where}: 矢印の道すじがおかしい`)
   }
   if (figure.type === 'table') {
@@ -128,7 +129,7 @@ function figureProblems(figure, where) {
 }
 
 test('全538の要点と全6077問（もとの918問と、入試をもとに足した1998問と、文で書く問題580問と、資料を読む問題986問・資料を読んで書く問題580問と、資料ごとに設問を2つ以上にするため足した567問と、理科に入試の形で広げた409問と、前の評価用の入試9回の穴を埋めた39問）を、図表で説明できるか1件ずつ判断した記録と、今の中身が一致する', () => {
-  const junior = ALL_SUBJECT_UNITS.filter((unit) => !/^(gso|hso|gtk|jtk)-/.test(unit.id))
+  const junior = ALL_SUBJECT_UNITS.filter((unit) => !/^(gso|hso|gtk|jtk|phy|chm)-/.test(unit.id))
   assert.equal(junior.reduce((sum, unit) => sum + unit.points.length, 0), 538)
   assert.equal(junior.reduce((sum, unit) => sum + unit.questions.length, 0), 918 + 1998 + 580 + 986 + 580 + 567 + 409 + 39)
   assert.deepEqual(figuresLedgerProblems(), [])

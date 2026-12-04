@@ -26,6 +26,13 @@ export const JUNIOR_BOOKS = Object.freeze(['geography', 'history', 'civics', 'sc
 export const juniorUnits = () => ALL_SUBJECT_UNITS.filter((unit) => JUNIOR_BOOKS.includes(unit.book))
 export const juniorQuestions = () => juniorUnits().flatMap((unit) => unit.questions)
 export const juniorTerms = () => juniorUnits().flatMap((unit) => unit.terms)
+// 高校の冊で、要点が全問題・全語句を網羅する冊（requests/2026-12-04-high-school-common-test-100.json の blackout-coverage）。
+export const HIGH_COVERAGE_BOOKS = Object.freeze(['physics', 'chemistry'])
+export const highCoverageUnits = () => ALL_SUBJECT_UNITS.filter((unit) => HIGH_COVERAGE_BOOKS.includes(unit.book))
+/** 要点が全問題・全語句を網羅することを確かめる単元（中学の全冊と、高校の HIGH_COVERAGE_BOOKS）。 */
+export const coverageUnits = () => [...juniorUnits(), ...highCoverageUnits()]
+export const coverageQuestions = () => coverageUnits().flatMap((unit) => unit.questions)
+export const coverageTerms = () => coverageUnits().flatMap((unit) => unit.terms)
 
 export const readPointCoverage = () => (existsSync(POINT_COVERAGE_PATH)
   ? JSON.parse(readFileSync(POINT_COVERAGE_PATH, 'utf8'))
@@ -70,7 +77,7 @@ const answerHidden = (unit, question, line) => {
 export function pointCoverageProblems(ledger = readPointCoverage()) {
   const problems = []
   const ids = new Set()
-  for (const unit of juniorUnits()) {
+  for (const unit of coverageUnits()) {
     const lines = new Map(pointLines(unit).map((line) => [line.at, line]))
     unit.points.forEach((point, index) => {
       for (const mark of point.marks) if (!point.body.includes(mark)) problems.push(`${unit.id} 要点${index + 1}: 本文で隠す「${mark}」が本文にない`)
@@ -97,7 +104,7 @@ export function pointCoverageProblems(ledger = readPointCoverage()) {
 }
 
 const writeLedger = (ledger) => {
-  ledger.readMe = '中学の社会・理科の全問題について、答えを書いた要点の文（at：要点の番号.b は本文、要点の番号.n は書き足したn番目の文）と、問題と文の指紋（sha）。1問ずつ読んで結んだ。問題か文を変えたら、読み直して node scripts/checks/subject-point-coverage.mjs --restamp <単元ID>。'
+  ledger.readMe = '中学の社会・理科と高校の物理・化学の全問題について、答えを書いた要点の文（at：要点の番号.b は本文、要点の番号.n は書き足したn番目の文）と、問題と文の指紋（sha）。1問ずつ読んで結んだ。問題か文を変えたら、読み直して node scripts/checks/subject-point-coverage.mjs --restamp <単元ID>。'
   ledger.questions = Object.fromEntries(Object.entries(ledger.questions).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })))
   writeFileSync(POINT_COVERAGE_PATH, `${JSON.stringify({ readMe: ledger.readMe, questions: ledger.questions }, null, 2)}\n`)
 }
@@ -115,7 +122,7 @@ if (runDirectly) {
   const [mode, ...args] = process.argv.slice(2)
   const ledger = readPointCoverage()
   const unitOf = (id) => {
-    const unit = juniorUnits().find((item) => item.id === id)
+    const unit = coverageUnits().find((item) => item.id === id)
     if (!unit) { console.log(`単元 ${id} がない`); stop(1) }
     return unit
   }
@@ -162,7 +169,7 @@ if (runDirectly) {
     writeLedger(ledger)
   } else if (mode === '--set') {
     if (args.length % 2) { console.log('--set のあとは「問題ID 文の番号」の組を並べる'); stop(1) }
-    const units = new Map(juniorUnits().flatMap((unit) => unit.questions.map((question) => [question.id, unit])))
+    const units = new Map(coverageUnits().flatMap((unit) => unit.questions.map((question) => [question.id, unit])))
     for (let at = 0; at < args.length; at += 2) {
       const [id, place] = [args[at], args[at + 1]]
       const unit = units.get(id)
@@ -181,9 +188,9 @@ if (runDirectly) {
       byUnit.set(unit, (byUnit.get(unit) ?? 0) + 1)
     }
     for (const problem of problems.filter((item) => !/決まっていない|要点に出ない/.test(item)).slice(0, 30)) console.log(`  - ${problem}`)
-    const done = juniorUnits().filter((unit) => !byUnit.has(unit.id)).length
-    console.log(`単元 ${done}/${juniorUnits().length} が網羅済み。残り：${[...byUnit].map(([unit, count]) => `${unit} ${count}`).join('・')}`)
-    console.log(problems.length ? `❌ ${problems.length}件` : `✅ 中学の社会・理科の全問題 ${juniorQuestions().length}問と全語句 ${juniorTerms().length}語が、要点で網羅され黒塗りになる`)
+    const done = coverageUnits().filter((unit) => !byUnit.has(unit.id)).length
+    console.log(`単元 ${done}/${coverageUnits().length} が網羅済み。残り：${[...byUnit].map(([unit, count]) => `${unit} ${count}`).join('・')}`)
+    console.log(problems.length ? `❌ ${problems.length}件` : `✅ 中学の社会・理科と高校の物理・化学の全問題 ${coverageQuestions().length}問と全語句 ${coverageTerms().length}語が、要点で網羅され黒塗りになる`)
     process.exitCode = problems.length ? 1 : 0
   }
 }

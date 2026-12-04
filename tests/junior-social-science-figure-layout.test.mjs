@@ -31,6 +31,11 @@ const WIDTH = 375
 const HEIGHT = 740
 // 図の中の文字の大きさの下限（375pxの幅の画面のpx）。2026-10-01 に決めた（依頼台帳 layout-375）。
 const MIN_TEXT_PX = 8
+// 作業中に一部の単元だけを描くときの指定（SUBJECT_FIGURE_ONLY=phy- など、単元IDの頭をコンマで区切る）。全教材監査では指定しない。
+const ONLY = (process.env.SUBJECT_FIGURE_ONLY ?? '').split(',').map((part) => part.trim()).filter(Boolean)
+const picked = (id) => !ONLY.length || ONLY.some((head) => id.startsWith(head))
+const UNITS = ALL_SUBJECT_UNITS.filter((unit) => picked(unit.id))
+const FIGURE_QUESTIONS = ALL_SUBJECT_QUESTIONS.filter((question) => question.figure && picked(question.id))
 
 let vite
 let browser
@@ -158,7 +163,7 @@ after(async () => {
 test('全102単元の要点の図で、文字が重ならず、図の外にはみ出さない（375px）', async () => {
   const problems = []
   let figures = 0
-  for (const unit of ALL_SUBJECT_UNITS) {
+  for (const unit of UNITS) {
     await open(SUBJECTS[unit.subject].screens.unit, { unitId: unit.id })
     const root = `[data-subject-unit-page="${unit.id}"] [data-subject-unit-points]`
     await page.waitForSelector(root)
@@ -171,12 +176,12 @@ test('全102単元の要点の図で、文字が重ならず、図の外には�
   }
   assert.deepEqual(problems, [])
   // 表・流れ図・年表などは svg ではないので数えない（2026-09-30 に378、図表を充実させた 2026-10-01 に581）。
-  assert.ok(figures >= 581, `描いた図（svg）の数（${figures}）`)
+  assert.ok(ONLY.length || figures >= 581, `描いた図（svg）の数（${figures}）`)
 })
 
 test('図を使う全問の問題の図で、文字が重ならず、図の外にはみ出さない（375px）', async () => {
-  const questions = ALL_SUBJECT_QUESTIONS.filter((question) => question.figure)
-  assert.ok(questions.length >= 47, '図を使う問題の数')
+  const questions = FIGURE_QUESTIONS
+  assert.ok(ONLY.length || questions.length >= 47, '図を使う問題の数')
   const problems = []
   // 演習は1回に10問までなので、教科ごとに10問ずつ開く。答えずに図だけを見て、次の問題へは画面を開き直して進む。
   for (const question of questions) {
@@ -192,7 +197,7 @@ test('図を使う全問の問題の図で、文字が重ならず、図の外�
 test('全102単元の要点の図と、図を使う全問の問題の図で、描いた文字に読みがなが付く（辞書の語・常用漢字表にない字）', async () => {
   const problems = []
   let texts = 0
-  for (const unit of ALL_SUBJECT_UNITS) {
+  for (const unit of UNITS) {
     await open(SUBJECTS[unit.subject].screens.unit, { unitId: unit.id })
     const root = `[data-subject-unit-page="${unit.id}"] [data-subject-unit-points]`
     await page.waitForSelector(root)
@@ -200,7 +205,7 @@ test('全102単元の要点の図と、図を使う全問の問題の図で、�
     texts += rows.length
     problems.push(...readingProblems(rows, unit.id))
   }
-  for (const question of ALL_SUBJECT_QUESTIONS.filter((item) => item.figure)) {
+  for (const question of FIGURE_QUESTIONS) {
     await open('portal')
     await open(SUBJECTS[question.subject].screens.practice, { ids: [question.id], preserveOrder: true, title: '図の確認' })
     const root = `[data-subject-practice-question="${question.id}"]`
@@ -211,5 +216,5 @@ test('全102単元の要点の図と、図を使う全問の問題の図で、�
   }
   assert.deepEqual(problems, [])
   // 2026-10-01 に数えた、図の中の文字（svg の文字と、図の中の文）の数。
-  assert.ok(texts >= 32058, `確かめた図の中の文字の数（${texts}）`)
+  assert.ok(ONLY.length || texts >= 32058, `確かめた図の中の文字の数（${texts}）`)
 })
