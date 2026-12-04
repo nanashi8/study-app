@@ -7,7 +7,7 @@
   "sessions": [
     "0961e66c-b218-4774-8cac-f2882f361257"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "black-on-red-marker",
@@ -22,7 +22,8 @@
       "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/subject-point-red.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "全教材監査とクリーンな clone での確認を通し、02894735 を main へ push して公開の処理（Deploy to GitHub Pages）が成功した。公開版の CSS に --subject-mask-marker:#fca5a5 があることを確かめた。"
     }
   ]
 }
