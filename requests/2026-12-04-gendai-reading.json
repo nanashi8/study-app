@@ -7,7 +7,7 @@
   "sessions": [
     "2f95f02e-c72e-4966-a503-e2a67e0ceea2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "rules-cover-sheet",
@@ -46,7 +46,8 @@
       "text": "npm run audit:all-content を通し、クリーンな clone で確かめて main へ push し、公開版で現代文アプリを開いて問題に答えられることを確かめる。検証用の clone は消す",
       "population": "全テスト・全監査と公開版の現代文アプリ",
       "check": "node --test tests/content-audit-ledger.test.mjs tests/gendai-rules.test.mjs tests/gendai-copyright.test.mjs tests/gendai-content.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "verifiedBy": "2026-12-04: クリーンな clone で npm run audit:all-content を通し（1回目は保存容量のブラウザのテストと全画面の戻りのテストの固定値の直し漏れ2件で止まり、直して2回目で通った）、657e2a4c を main へ push。公開の処理は success。公開版（375px）でポータルの現代文アプリ→10本の一覧→小説「夕立」の3問に答えて答え合わせ（解説3つ・選択肢の説明12行）が出ることを確かめた。検証用の clone と作業ツリーは消した。"
     }
   ]
 }
