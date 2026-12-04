@@ -7,7 +7,7 @@
   "sessions": [
     "2f95f02e-c72e-4966-a503-e2a67e0ceea2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "no-signal-field",
@@ -30,7 +30,8 @@
       "text": "npm run audit:all-content を通し、クリーンな clone で確かめて main へ push し、公開版のルールのカードに「使う合図」が出ないことを確かめる。検証用の clone と作業ツリーは消す",
       "population": "全テスト・全監査と公開版の現代文アプリ",
       "check": "node --test tests/content-audit-ledger.test.mjs tests/gendai-rules.test.mjs tests/gendai-content.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "verifiedBy": "2026-12-04: クリーンな clone で npm run audit:all-content が通った（1,660秒。最初に作業ツリーで流したときは、合図の欄にだけあった漢字語4語〈空欄補充・字以内・体験談・二行以上〉が見直し台帳に残っていたのと、作業ツリーの外れた枝を数えたのとで止まった。4語を台帳から外し、clone で流し直した）。e90e2ae3・16d61a3c を main へ push し、公開の処理は success。公開版（375px）で、ポータル→現代文アプリ→ルールを見る と進み、ルールのカード28枚のどれにも「合図」が出ず、直した手順（かぎかっこで囲まれた言葉や、本文が「〜とは」…）が出ることを確かめた。"
     }
   ]
 }
