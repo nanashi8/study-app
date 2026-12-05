@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-04T21:23:02.847Z",
+  "auditedAt": "2026-12-05T02:28:36.249Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 36395,
     "storedAndGeneratedQuestionPathCount": 20569,
     "storedAndGeneratedChoicePathCount": 80957,
-    "overallContentSha256": "3203927c771411f16966b3964e486fe18063d37760c6d5e3db07a28eea927c93"
+    "overallContentSha256": "347414f99dcaa6246c53132e51dcac7ab43ca3a8f2d87df77f454a188fcd73a0"
   },
   "completionCriteria": [
     "全26教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "b5eafc7477f276b4f43aeb7e8e8444996ab103d8206a7f88979daf24b5bdcae6",
+    "sha256": "9c987d9cd3dd2755c2fd8cb662571400d3eea9f07356ad88bc5f2a38b8983be0",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -199,6 +199,7 @@
       "tests/catalog-return-state.test.mjs",
       "tests/character-talk.test.mjs",
       "tests/character-visual-continuity.test.mjs",
+      "tests/choice-quality.test.mjs",
       "tests/citation-term-in-lessons.test.mjs",
       "tests/classics-kanbun-grammar-master.test.mjs",
       "tests/classics-kanbun-groups-tables.test.mjs",
@@ -1046,7 +1047,7 @@
       "quizItemCount": 7525,
       "learningIdOrderSha256": "a0a4697ae82ae3be4848cb0ec3fd9cbda033c792cebc5a0553ea1c03eedef83d",
       "quizIdOrderSha256": "a0a4697ae82ae3be4848cb0ec3fd9cbda033c792cebc5a0553ea1c03eedef83d",
-      "contentSha256": "04be86fa85719dcffe3a7caaf559aa5708f596389552c837e59f9b0a9b3589ee",
+      "contentSha256": "864671001f35873cc1e98ccce2ade3fd3113654dde8d1f447912e2e2f667fc5e",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1092,7 +1093,7 @@
       "quizItemCount": 3170,
       "learningIdOrderSha256": "705c7fad143e2c1ceb4fe2bdf4f5a3e0a7dbc9a67b951293523fa644d45f86b8",
       "quizIdOrderSha256": "705c7fad143e2c1ceb4fe2bdf4f5a3e0a7dbc9a67b951293523fa644d45f86b8",
-      "contentSha256": "41222f6db173e91568ad10e306ef7c5e833f10c890659be6112fa9c0d8b41b00",
+      "contentSha256": "aa745e982d5aac4f9f471cb0dff36d3e9cb59d1d57076c8aace5e23232f0f9f4",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1258,7 +1259,7 @@
       "choiceCount": 31596,
       "generalRationaleCount": 7899,
       "choiceSpecificRationaleCount": 31596,
-      "questionSetSha256": "3c058ea49227d12f7bc70dc6e0e2f14bc2eec4e551bd41dbe56a97cf97bbc8db",
+      "questionSetSha256": "2247a7a550c4c9eb0d6acedf145c9c520f577e7617fa9bb21845055507ddebf9",
       "result": "pass",
       "failureCount": 0,
       "failures": []
