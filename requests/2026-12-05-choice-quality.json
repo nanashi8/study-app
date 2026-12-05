@@ -8,7 +8,7 @@
   "sessions": [
     "0961e66c-b218-4774-8cac-f2882f361257"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "no-length-giveaway",
@@ -39,7 +39,8 @@
       "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/choice-quality.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "全教材監査とクリーンな clone での確認（監査台帳は書き変わらず）を通し、c095a221 を main へ push して公開の処理（Deploy to GitHub Pages）が成功した。公開版の資源に、書き直した誤りの選択肢（東南アジア条約機構（SEATO））があることを確かめた。"
     }
   ]
 }
