@@ -10,7 +10,7 @@
   "sessions": [
     "2f95f02e-c72e-4966-a503-e2a67e0ceea2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "labels-landmark",
@@ -41,7 +41,8 @@
       "text": "npm run audit:all-content を通し、クリーンな clone で確かめて main へ push し、公開版の長文読解のルールの画面で目印と出て、キーポイント・合図が出ないことを確かめる。現代文のルールの画面にも「印を付ける」が出ないことを確かめる。検証用の clone は消す",
       "population": "全テスト・全監査と公開版の長文読解・現代文のルールの画面",
       "check": "node --test tests/content-audit-ledger.test.mjs tests/reading-rule-keypoint.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "verifiedBy": "2026-12-05: クリーンな clone で npm run audit:all-content を通し（890秒）、458e913d と台帳の書き直し 135e4a2f を main へ push。公開の処理は success。公開版（375px）で英語アプリ→長文→読解ルールを開くと目印40件・キーポイント0・合図0・印を付け0、現代文アプリ→ルールを見るで印を付け0・線を引く16・丸で囲む4。検証用の clone は消した。"
     }
   ]
 }
