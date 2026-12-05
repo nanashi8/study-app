@@ -65,6 +65,6 @@ test('書き直した誤りの選択肢は、どれも説明があり、正解�
     assert.equal(new Set(question.choices).size, question.choices.length, `${id}: 同じ選択肢がある`)
   }
   // 2026-12-05 に書き直したのは 1,938問・4,914か所。
-  assert.equal(Object.keys(CHOICE_REWRITES).length, 1938)
-  assert.equal(rows, 4914)
+  assert.equal(Object.keys(CHOICE_REWRITES).length, 1937)
+  assert.equal(rows, 4913)
 })

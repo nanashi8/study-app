@@ -174,7 +174,7 @@ export const PHYSICS_31 = {
       answer: 3.3,
       unit: '× 10⁻¹⁹J',
       steps: ['E ＝ hν。', 'E ＝ 6.6 × 10⁻³⁴ × 5.0 × 10¹⁴ ＝ 3.3 × 10⁻¹⁹J。'],
-      explanation: 'この光子のエネルギーは約 2.1eV で、可視光線（緑）のあたりである。',
+      explanation: 'この光子のエネルギーは約 2.1eV で、可視光線（だいだい色、波長約600nm）のあたりである。',
     },
     {
       level: 'basic',

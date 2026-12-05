@@ -3041,7 +3041,7 @@ export const HIS_SOGO_MATERIAL_QUESTIONS = Object.freeze({
     },
     {
       "level": "exam",
-      "text": "表のベトナム・ラオス・カンボジアをまとめて、1887年につくられたものはどれか。",
+      "text": "表の地域のうち、1887年にベトナムとカンボジアをまとめてつくられ、1899年にラオスも加えられたものはどれか。",
       "figure": {
         "type": "table",
         "caption": "19世紀末〜20世紀初めの東南アジアの支配",

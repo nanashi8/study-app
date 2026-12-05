@@ -1,0 +1,49 @@
+{
+  "id": "2026-12-05-subject-content-audit",
+  "title": "社会・理科の全12冊の中身に誤りや直す余地がないかを監査して直す",
+  "asked": [
+    "社会・理科のコンテンツに誤りがないか、コンテンツを改善する余地がないか、監査・修正しなさい。",
+    "範囲の答え：機械で全件＋要所を読む（全件を機械で照らし合わせ、引っかかったものは全部読む。加えて、今日書き直した誤りの選択肢4,914か所と、高校の物理・化学を全文読む）"
+  ],
+  "sessions": [
+    "0961e66c-b218-4774-8cac-f2882f361257"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "detectors-all-read",
+      "text": "社会・理科の全件を機械で照らし合わせる検査（冊・単元をまたぐ年や数値の食いちがい、解説と正解の矛盾、正解の説明が誤りと言う・誤りの説明が正しいと言う、同じ問いで答えがちがう問題、語句の説明が語句そのものを言うだけ、決まり文句の解説や説明、括弧の閉じ忘れ・同じ字の重なりなどの書き誤り）を作り、引っかかったものを全件読んで、直すか、正しい理由を台帳 docs/audits/subject-content-audit-2026-12-05.json に書く",
+      "population": "社会・理科の全12冊の全273単元の、全問題10,695問・全語句6,923語・全要点1,683件（作業中に増減したらその時点の全件）",
+      "check": "node scripts/checks/subject-content-audit.mjs",
+      "status": "done"
+    },
+    {
+      "id": "generic-notes-rewritten",
+      "text": "選ぶ問題の選択肢の説明のうち、理由を書かない決まり文句（「ちがう。」「資料では、表とはちがう。」「表には書かれていない。」「逆である。」「理由ではない。」「この文は正しい。」など）を、その選択肢のどこがどう誤り（正しい）なのかを資料や事実で示す文に書き直す",
+      "population": "社会・理科の全選ぶ問題 7,899問の全選択肢の説明（作業前に決まり文句だったのは 628問・970か所。うち 941か所は src/data/subjects/noteRewrites.js、書き直した誤りの選択肢についていた 29か所は choiceRewrites.js の説明を直接書き直した）",
+      "check": "node scripts/checks/subject-content-audit.mjs --generic-notes",
+      "status": "done"
+    },
+    {
+      "id": "rewrites-read",
+      "text": "2026-12-05 に書き直した誤りの選択肢を全件読み、事実の誤り・正解にもなってしまう文・架空の語・説明との食いちがいを直す。読んだ記録を台帳に指紋で残す",
+      "population": "src/data/subjects/choiceRewrites.js の全行（作業前 1,938問・4,914か所。読んで誤りだった phy-21-q16 の1か所は書き直しを取り消し、今は 1,937問・4,913か所）",
+      "check": "node scripts/checks/subject-content-audit.mjs --rewrites",
+      "status": "done"
+    },
+    {
+      "id": "physics-chemistry-read",
+      "text": "2026-12-04 に作った高校の物理・化学の全単元を全文読み（要点・語句・全問題・選択肢の説明・手順）、誤りと直す余地を直す。読んだ記録を単元の指紋で残す",
+      "population": "物理32単元・化学32単元の全64単元（要点384件・語句948語・問題1,314問）",
+      "check": "node scripts/checks/subject-content-audit.mjs --units",
+      "status": "done"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
+      "population": "この依頼の変更すべて",
+      "check": "node scripts/checks/deployed-matches-head.mjs",
+      "status": "todo"
+    }
+  ]
+}

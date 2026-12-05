@@ -291,7 +291,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ日、高校の6冊を広げた語句と問題（geoSogoAdded.js など6ファイル）と物理・化学の要点の書き足し（pointNotesPhysics.js・pointNotesChemistry.js）で 8 ファイル増えた（requests/2026-12-04-high-school-common-test-expand.json）。
   // 2026-12-05、社会の読みにくい語句の読み（src/data/subjects/socialTermReadings.js）で 1 ファイル増えた（requests/2026-12-05-social-term-furigana.json）。
   // 2026-12-05、社会・理科の選ぶ問題の誤りの選択肢の書き直し（src/data/subjects/choiceRewrites.js）で 1 ファイル増えた（requests/2026-12-05-choice-quality.json）。
-  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1)
+  // 2026-12-05、社会・理科の選ぶ問題で決まり文句だった選択肢の説明の書き直し（src/data/subjects/noteRewrites.js）で 1 ファイル増えた（requests/2026-12-05-subject-content-audit.json）。
+  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -345,7 +346,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ日、現代文の書き直し（29件減る）と合わせて 429697。
   // 2026-12-05、社会の読みにくい語句の読み（socialTermReadings.js の語と読み・注釈）と、読みの判定の注釈で 432007 になった（requests/2026-12-05-social-term-furigana.json）。
   // 同じ日、社会・理科の選ぶ問題の誤りの選択肢を書き直した 1,938問・4,914か所（新しい選択肢と説明）で 446746 になった（requests/2026-12-05-choice-quality.json）。
-  assert.equal(result.sourceJapaneseEntries, 446746)
+  // 同じ日、社会・理科の中身の監査で、決まり文句だった選択肢の説明 970か所を理由のわかる文に書き直し、物理・化学などの誤りを直して 449562 になった（requests/2026-12-05-subject-content-audit.json）。
+  assert.equal(result.sourceJapaneseEntries, 449562)
   assert.equal(result.issues.length, 0)
 })
 

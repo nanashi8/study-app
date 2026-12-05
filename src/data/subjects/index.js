@@ -2,6 +2,7 @@
 // 本文の書き方は meta.js の冒頭。出題の順は全教材共通の決まり（lib/studyOrder.js）に従う。
 import { pointNotesFor } from './pointNotes.js'
 import { CHOICE_REWRITES } from './choiceRewrites.js'
+import { NOTE_REWRITES } from './noteRewrites.js'
 import { GEOGRAPHY_UNITS } from './geography.js'
 import { HISTORY_UNITS } from './history.js'
 import { CIVICS_UNITS } from './civics.js'
@@ -170,8 +171,9 @@ function finalizeTerm(unit, entry, index) {
 
 // 正解だけが目立つ選択肢を直した書き直し（choiceRewrites.js）を当てる。正解（先頭）は書き直さない。
 function rewriteChoices(id, choices) {
-  const rewrites = CHOICE_REWRITES[id]
-  if (!rewrites) return choices
+  const rewrites = CHOICE_REWRITES[id] ?? []
+  const noteRewrites = NOTE_REWRITES[id] ?? []
+  if (!rewrites.length && !noteRewrites.length) return choices
   const next = choices.map((choice) => [...choice])
   for (const [from, to, note] of rewrites) {
     const at = next.findIndex(([text]) => text === from)
@@ -179,6 +181,12 @@ function rewriteChoices(id, choices) {
     if (at === 0) throw new Error(`${id}: 正解「${from}」は書き直さない（choiceRewrites.js）`)
     if (next.some(([text]) => text === to)) throw new Error(`${id}: 書き直した選択肢「${to}」がほかの選択肢と同じ（choiceRewrites.js）`)
     next[at] = [to, note]
+  }
+  for (const [choice, from, to] of noteRewrites) {
+    const at = next.findIndex(([text]) => text === choice)
+    if (at < 0) throw new Error(`${id}: 説明を書き直す選択肢「${choice}」がない（noteRewrites.js）`)
+    if (next[at][1] !== from) throw new Error(`${id}: 「${choice}」の説明が「${from}」ではない（noteRewrites.js）`)
+    next[at] = [choice, to]
   }
   return next
 }

@@ -1,6 +1,6 @@
 {
   "readMe": "社会・理科の全要点と全演習を1件ずつ読み、図表（表・グラフ・地図・年表・流れ図・図解・雨温図）で詳しく説明できるかを判断した記録。figure＝図と図の読み方（要点）・図の読み取り方（演習）を付けた、none＝付けない（要点は理由を noFigure に書く）。sha256 は判断したときの中身の指紋。確認は node scripts/checks/junior-social-science-figures.mjs、押し直しは --stamp <単元ID>。",
-  "reviewedOn": "2026-12-04",
+  "reviewedOn": "2026-12-05",
   "points": {
     "chm-01#1": {
       "decision": "figure",
@@ -40,7 +40,7 @@
     },
     "chm-02#4": {
       "decision": "figure",
-      "sha256": "8a0c6ddf201afa92ca32cc1dfea744ec71f3523644be32a5eb9fbc4cb26f0c33"
+      "sha256": "394aa5860f49900c055376da4ff42d6ee9d66170b6998fa3f7d11c26e1de8b8b"
     },
     "chm-02#5": {
       "decision": "figure",
@@ -1192,7 +1192,7 @@
     },
     "geo-03#5": {
       "decision": "figure",
-      "sha256": "008dd1fc496c75dd3630abec99b83bb6a8100761c96e8030dc99d3f88ba8c99f"
+      "sha256": "6ed4e0f47b5dec2a41e63e98b0c32c15125aa8709af5e888d6a6f30334540ee0"
     },
     "geo-03#6": {
       "decision": "figure",
@@ -1280,7 +1280,7 @@
     },
     "geo-08#1": {
       "decision": "figure",
-      "sha256": "55300456c8248d5a08d620989983d763d32a3850f548b6c9d5100a09bd4a3a72"
+      "sha256": "b49274e942b00e7a5f46a9ba45900f2a9438ccec550dca9f0266954687f5c58b"
     },
     "geo-08#2": {
       "decision": "figure",
@@ -5160,7 +5160,7 @@
     },
     "phy-07#4": {
       "decision": "figure",
-      "sha256": "805205fe7d4e019f5ec4c6d20e53511545a51f1631b136be8d8f8b1ee6e08e77"
+      "sha256": "83fd3d98f56c51150cd18de6b3ee5c9a1f6630443760d44f63fa3c5df7128a14"
     },
     "phy-07#5": {
       "decision": "figure",
@@ -5472,7 +5472,7 @@
     },
     "phy-20#4": {
       "decision": "figure",
-      "sha256": "83e2530576330d635c0d9541810cc78a6c76f4a6a2a4122cac890bbaeea90d6f"
+      "sha256": "a8f7889da76ca9af9ac70f478005ed59dcd4c2f7328eabe29985042ae44ce923"
     },
     "phy-20#5": {
       "decision": "figure",
@@ -5572,7 +5572,7 @@
     },
     "phy-24#5": {
       "decision": "figure",
-      "sha256": "bc1da262dc93989737d1592167f7e23442d44ef440ffd5bfa5c46e70c9bf80ef"
+      "sha256": "601f6c7a74b3dcb3fe9f846a18486ce77cf99c96f4a10541927b1a9cbf86d74a"
     },
     "phy-24#6": {
       "decision": "figure",
@@ -6854,7 +6854,7 @@
     },
     "chm-02-q09": {
       "decision": "figure",
-      "sha256": "9b6fbdf9b4d8d63b8f49813c9f7417b0f422201dabea460b5256ae7452022474"
+      "sha256": "51a9497b80ddc7962d375f712aea358b6bc58d6f91a7ad58d517b6b0c7ec03bb"
     },
     "chm-02-q10": {
       "decision": "none",
@@ -31750,7 +31750,7 @@
     },
     "hso-08-q14": {
       "decision": "figure",
-      "sha256": "649502da68fc6029092e64e275aec6870a31d8cae0001ff36065c7ae715f18ee"
+      "sha256": "379e39e1e2e91b0f622f651a2b646d98a4efcbba9740e1d3de3ec23ecdb815b3"
     },
     "hso-08-q15": {
       "decision": "figure",
@@ -39994,7 +39994,7 @@
     },
     "phy-07-q10": {
       "decision": "figure",
-      "sha256": "441d75a1a2f22e31d24e1bb282531158ed963a3ba1f4a3c3e7b833eb3c208dd9"
+      "sha256": "9c8ebd3d0e2c27286666da91331cb87e5bbce402991bab44470ca54863833af4"
     },
     "phy-07-q11": {
       "decision": "none",
@@ -40030,7 +40030,7 @@
     },
     "phy-07-q19": {
       "decision": "figure",
-      "sha256": "0416d4895734271cd1ea32af97062ccdb04977846f81f6e40c1a84ec50e48e1b"
+      "sha256": "639a10065b924026ce3013a18322cc67bc5ec8ad500fc95d62d477a0d093f22e"
     },
     "phy-07-q20": {
       "decision": "figure",
@@ -41930,7 +41930,7 @@
     },
     "phy-31-q01": {
       "decision": "none",
-      "sha256": "448595fc7b2a2a0847f31c9c0b8216bf0f758fbbfb0119c679a55ae02d777882"
+      "sha256": "3f88f81c028fc18ebd92c19d952756a6777edd2057e1a497884a4ccd568e66a8"
     },
     "phy-31-q02": {
       "decision": "none",
