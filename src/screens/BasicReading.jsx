@@ -127,7 +127,7 @@ function LevelList({ navigate, readingsDone, quizResults }) {
           <span className="min-w-0 flex-1">
             <span className="block font-display text-base font-extrabold text-ink">長文読解の30ルール</span>
             <span className="mt-0.5 block text-xs font-bold leading-relaxed text-ink/50">
-              全ルールの合図・手順・図をまとめて確かめる
+              全ルールのキーポイント・手順・図をまとめて確かめる
             </span>
           </span>
           <ArrowRight size={19} className="shrink-0 text-brand-500" />

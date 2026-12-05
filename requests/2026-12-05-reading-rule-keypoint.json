@@ -15,11 +15,11 @@
   "criteria": [
     {
       "id": "labels-keypoint",
-      "text": "英語の長文読解で合図の欄を見出しにしている所を、全部キーポイントにする（ふつうのカードの「見つける合図」、たたんだカードの「合図：」、文の解説の「文中の合図から選んだN件」）。画面のどこにも読解ルールの合図の見出しが残らない",
-      "population": "英語の長文読解のルールの合図の欄（signal）を表示する全部品・全画面の見出し（src の ReadingRuleCard・ReadingSentenceDetail ほか、rule.signal を出す所すべて）",
+      "text": "英語の長文読解で合図の欄を見出しにしている所を、全部キーポイントにする（ふつうのカードの「見つける合図」、たたんだカードの「合図：」、文の解説の「文中の合図から選んだN件」）。ルールの使い方を説明する画面の文（ルールの画面・長文の一覧・基礎長文の入口）も、欄を指す「合図」をキーポイントと呼ぶ。長文読解の画面・部品のどこにも合図が残らない",
+      "population": "英語の長文読解のルールの合図の欄（signal）を表示する全部品の見出しと、src/components・src/screens の長文読解の画面・部品（Reading*・BasicReading* の全ファイル）の全文",
       "check": "node --test tests/reading-rule-keypoint.test.mjs",
       "status": "done",
-      "verifiedBy": "2026-12-05: tests/reading-rule-keypoint.test.mjs で、src/components と src/screens の全ファイルのうち rule.signal を出すのは ReadingRuleCard だけで、その2か所（ふつうのカード・たたんだカード）の見出しがキーポイント、合図の字が0件、文の解説（ReadingSentenceDetail）も「文中のキーポイントから選んだN件」で合図が0件なことを確かめた。直す前の中身ではこのテストが落ちる。"
+      "verifiedBy": "2026-12-05: tests/reading-rule-keypoint.test.mjs で、src/components と src/screens の全ファイルのうち rule.signal を出すのは ReadingRuleCard だけで、その2か所（ふつうのカード・たたんだカード）の見出しがキーポイント、合図の字が0件、文の解説（ReadingSentenceDetail）も「文中のキーポイントから選んだN件」で合図が0件なことを確かめた。直す前の中身ではこのテストが落ちる。 公開版（af979de2）のルールの画面を375pxで開くと、キーポイント30件のほかに画面の説明文に「合図」が3件残っていた（題の下・説明・使い方の2）。長文の一覧と基礎長文の入口にも1件ずつあり、計5か所をキーポイントに書き直し、長文読解の画面・部品の全ファイルで合図0件をテストに足した（直す前の中身で落ちる）。解説の文の「対比の合図です」などのふつうの言葉は欄の名前ではないので残した。"
     },
     {
       "id": "keypoints-read-naturally",

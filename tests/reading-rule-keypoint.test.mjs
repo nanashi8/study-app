@@ -26,6 +26,23 @@ test('合図の欄を出す部品は、見出しをキーポイントにして�
   assert.match(detail, /文中のキーポイントから選んだ/)
 })
 
+// 欄の名前を変えたので、ルールの使い方を説明する画面の文も「合図」と言わない（公開版のルールの画面で3か所残っていた）。
+test('長文読解の画面・部品は、ルールの説明で合図と書かず、キーポイントと呼ぶ', () => {
+  const files = [...sourceFiles('src/components'), ...sourceFiles('src/screens')]
+    .filter((file) => /\/(?:Reading|BasicReading)[^/]*\.jsx$/.test(file))
+  assert.ok(files.length >= 10, `長文読解の画面・部品 ${files.length} 本`)
+  for (const file of files) assert.doesNotMatch(readFileSync(join(root, file), 'utf8'), /合図/, file)
+  const expected = {
+    'src/screens/ReadingRules.jsx': ['キーポイントから根拠まで読み解く', 'thatなどのキーポイントを見つけたら', 'そのキーポイントに合うルールで読み解く'],
+    'src/screens/ReadingList.jsx': ['キーポイントを見つけ、三つの手順で読み解き'],
+    'src/screens/BasicReading.jsx': ['全ルールのキーポイント・手順・図'],
+  }
+  for (const [file, phrases] of Object.entries(expected)) {
+    const text = readFileSync(join(root, file), 'utf8')
+    for (const phrase of phrases) assert.ok(text.includes(phrase), `${file}：${phrase}`)
+  }
+})
+
 const SUBJECTIVE = /感じ|思え|気がする|気になる|分からない|わからない|見える|ひっくり返る/u
 
 test('全30ルールのキーポイントは、見る語・場所を並べた文で、読み手の感じ方を目印にしない', () => {
