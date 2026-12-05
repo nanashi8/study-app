@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-06-gendai-content-audit",
+  "title": "現代文アプリの全教材（ルール35・本文23本・問題103問）を監査し、誤りを直す",
+  "asked": [
+    "現代文コンテンツを監査しなさい。"
+  ],
+  "sessions": [
+    "2f95f02e-c72e-4966-a503-e2a67e0ceea2"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "machine-gates-rerun",
+      "text": "いまの機械の検査（引用の実在・表の文の写し・文章の種類・正解の位置・抜き出しの字数・コース・画面）を前のログに頼らず流し直し、全部通る",
+      "population": "現代文アプリの全ルール・全本文・全問題・全画面",
+      "check": "npm run audit:gendai && node --test tests/gendai-rules.test.mjs tests/gendai-copyright.test.mjs tests/gendai-content.test.mjs tests/gendai-courses.test.mjs tests/gendai-screens.test.mjs",
+      "status": "done",
+      "verifiedBy": "2026-12-06: 前のログに頼らず、直す前と直した後の2回流した。npm run audit:gendai（ルール35・本文23本・問題103問・表の34行）と gendai-rules・copyright・content・courses・screens（375px、全23本）のテストが通った。"
+    },
+    {
+      "id": "questions-read",
+      "text": "全問題を1問ずつ読み、正解が本文で裏づけられること・誤りの選択肢がどれも本文から誤りと言えること（正解が2つにならない）・選択肢ごとの説明と解説が本文と合うことを確かめ、誤りは直す。読んだ結果を問題ごとに台帳（指紋つき）へ書く",
+      "population": "現代文アプリの全問題（103問）と全選択肢",
+      "check": "node --test tests/gendai-content-review.test.mjs",
+      "status": "done",
+      "verifiedBy": "2026-12-06: 全103問・全選択肢（選ぶ問題96問・抜き出し7問）を書き出して1問ずつ読んだ。正解の誤り・正解が二つになる問題は0問。本文と合わない選択肢の説明5か所（gd_toi・gd_failure・gd_ib_kanna・gd_ct_ame・gd_pv_wakaru）を直し、本文を直したのに合わせて3問（gd_ib_naosu#q3・gd_ct_gomi#q2・q3）の解説・根拠を直した。台帳 docs/audits/gendai-content-review.json に103問の指紋と結果（ok 95・fixed 8）を書いた。"
+    },
+    {
+      "id": "passages-read",
+      "text": "全本文（本文の前の説明・資料を含む）を通して読み、文のつながり・指す語・事実の誤り・誤字・段落の番号と設問の指す所の食い違いを確かめ、誤りは直す。本文ごとに台帳（指紋つき）へ書く",
+      "population": "現代文アプリの全本文（23本）",
+      "check": "node --test tests/gendai-content-review.test.mjs",
+      "status": "done",
+      "verifiedBy": "2026-12-06: 全23本を本文の前の説明・資料ごと読んだ。文の順の崩れ（直して使うということ）・成り立ちにくい話（ことばの居場所の「かたす」）・例を「たとえば」で受ける（見立てる目）・光の差しこむ所の食い違い（止まった時刻）・説明が資料の一部しか挙げない／指す内容のない「このこと」／重複（図書館）・節の見出しと中身の食い違いと文のねじれ（資源ごみ）の9か所を6本で直した。台帳に23本の指紋と結果（ok 17・fixed 6）を書いた。"
+    },
+    {
+      "id": "rules-read",
+      "text": "全ルール（題・要点・手順・例・注意）と段階の説明を読み、説明の誤り・例の当てはめの誤り・コースとの食い違いを確かめ、誤りは直す。ルールごとに台帳（指紋つき）へ書く",
+      "population": "現代文アプリの全ルール（35）と全段階（7）",
+      "check": "node --test tests/gendai-content-review.test.mjs",
+      "status": "done",
+      "verifiedBy": "2026-12-06: 段階7とルール35（題・要点・手順・作例・注意・コース・文章の種類）を読み、抜き出しの作例の字数（七字・十字）も数えた。誤りは0件。台帳に42項目の指紋と結果（すべて ok）を書いた。"
+    },
+    {
+      "id": "deployed",
+      "text": "直したものをクリーンな clone で全教材監査を通して main に push し、公開版で確かめる（直すものがなければ台帳と検査だけを公開する）",
+      "population": "公開版の現代文アプリ",
+      "check": "node --test tests/gendai-content-review.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

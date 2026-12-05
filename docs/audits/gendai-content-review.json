@@ -1,0 +1,909 @@
+{
+  "request": "requests/2026-12-06-gendai-content-audit.json",
+  "readOn": "2026-12-06",
+  "method": [
+    "全項目を書き出して、人が一つずつ読んだ（機械の検査の結果には頼らない）。",
+    "問題：正解が本文（資料をふくむ）で裏づけられるか、誤りの選択肢のどれもが本文から誤りと言えるか（正解が二つにならないか）、選択肢ごとの説明と解説が本文と合うか（引いた文・段落の番号・指示語の指す所）、抜き出しの答えが一つに決まり字数が合うか。",
+    "本文：文のつながり・指示語の指す内容・接続語の向き・事実の誤り（古典の成立時期、不定時法、鉄道の時刻の基準、金継ぎ、方言、雨の呼び名、表の数値の合計と割合、曜日）・誤字・本文の前の説明と資料の食い違い。",
+    "ルールと段階：説明・手順・作例の当てはめ・抜き出しの作例の字数・コースと文章の種類の付け方。",
+    "verdict は ok（読んで誤りなし）か fixed（誤りを直した。fixes に何をどう直したか）。hash は読んだときの中身の指紋で、変わったら読み直して --stamp する。"
+  ],
+  "observations": [
+    "「書くことと話すこと」の【文章Ⅱ】の「「今どこ？」「駅」「了解」。」は、内部では「「今どこ？」」と「「駅」「了解」。」の二文に分かれるが、画面には原文どおり一続きに出て、この本文は文の番号で問わないので直していない。",
+    "「資源ごみの出し方が変わります」のモバイルバッテリーは、電池そのものなので「電池を取り外す」ことはできないが、【表】で回収箱に入れると示されているので直していない。",
+    "正解が本文で裏づけられない問題・正解が二つになる問題は見つからなかった（103問）。直したのは選択肢の説明の誤り5か所と、本文の誤り・つながりの崩れ9か所（ほかに、本文を直したのに合わせて問題2問の解説・根拠を直した）。"
+  ],
+  "phases": [
+    {
+      "id": "stance",
+      "hash": "57c1680d4ffe2529",
+      "verdict": "ok"
+    },
+    {
+      "id": "structure",
+      "hash": "590a35da2d4ddd03",
+      "verdict": "ok"
+    },
+    {
+      "id": "links",
+      "hash": "52623826ea428485",
+      "verdict": "ok"
+    },
+    {
+      "id": "feelings",
+      "hash": "197e6c609457ef96",
+      "verdict": "ok"
+    },
+    {
+      "id": "materials",
+      "hash": "fbc07744a8c09a4b",
+      "verdict": "ok"
+    },
+    {
+      "id": "choose",
+      "hash": "97cd8e8a6e522a14",
+      "verdict": "ok"
+    },
+    {
+      "id": "write",
+      "hash": "ed7dc1c021038daa",
+      "verdict": "ok"
+    }
+  ],
+  "rules": [
+    {
+      "id": "basis-in-text",
+      "hash": "f15c7a30c241ceee",
+      "verdict": "ok"
+    },
+    {
+      "id": "set-aside-impressions",
+      "hash": "feabc5b0ca506e18",
+      "verdict": "ok"
+    },
+    {
+      "id": "check-questions-first",
+      "hash": "0b1575a2a2f4a3bb",
+      "verdict": "ok"
+    },
+    {
+      "id": "title-theme",
+      "hash": "69db342bcd6c003a",
+      "verdict": "ok"
+    },
+    {
+      "id": "genre-target",
+      "hash": "560460e73c87db41",
+      "verdict": "ok"
+    },
+    {
+      "id": "repeated-claim",
+      "hash": "6f8d46627614d3dd",
+      "verdict": "ok"
+    },
+    {
+      "id": "stacked-conclusions",
+      "hash": "f73fe828119a25be",
+      "verdict": "ok"
+    },
+    {
+      "id": "claim-example-figure",
+      "hash": "5c8de32f9eb34609",
+      "verdict": "ok"
+    },
+    {
+      "id": "contrast-one-side",
+      "hash": "898510d8ec536f00",
+      "verdict": "ok"
+    },
+    {
+      "id": "culture-civilization",
+      "hash": "665675acd21cc478",
+      "verdict": "ok"
+    },
+    {
+      "id": "long-text-skeleton",
+      "hash": "3bf0f4cd847d04ba",
+      "verdict": "ok"
+    },
+    {
+      "id": "quoted-classics",
+      "hash": "ba88004ff3b5292c",
+      "verdict": "ok"
+    },
+    {
+      "id": "long-essay-blocks",
+      "hash": "97cf6a6f89770db1",
+      "verdict": "ok"
+    },
+    {
+      "id": "author-terms",
+      "hash": "22336dfe8e91bdff",
+      "verdict": "ok"
+    },
+    {
+      "id": "connectives",
+      "hash": "898495ac0d72b4d8",
+      "verdict": "ok"
+    },
+    {
+      "id": "demonstratives",
+      "hash": "fde5b581bb6aa308",
+      "verdict": "ok"
+    },
+    {
+      "id": "between-sentences",
+      "hash": "7662d8adee182221",
+      "verdict": "ok"
+    },
+    {
+      "id": "feeling-evidence",
+      "hash": "87eb46241316bf2b",
+      "verdict": "ok"
+    },
+    {
+      "id": "feeling-change",
+      "hash": "f7660d0555d67afe",
+      "verdict": "ok"
+    },
+    {
+      "id": "multiple-texts",
+      "hash": "c019d9b2d666bad8",
+      "verdict": "ok"
+    },
+    {
+      "id": "notes-discussion",
+      "hash": "a27ea8536cdf6f56",
+      "verdict": "ok"
+    },
+    {
+      "id": "charts-and-text",
+      "hash": "86e63573c5acc5ba",
+      "verdict": "ok"
+    },
+    {
+      "id": "practical-purpose",
+      "hash": "bd5bf80fc8a2371b",
+      "verdict": "ok"
+    },
+    {
+      "id": "around-blank",
+      "hash": "c7a1322503f72589",
+      "verdict": "ok"
+    },
+    {
+      "id": "answer-before-choices",
+      "hash": "98df46fef397abcf",
+      "verdict": "ok"
+    },
+    {
+      "id": "outside-text",
+      "hash": "0d431e4f26bbf375",
+      "verdict": "ok"
+    },
+    {
+      "id": "too-strong",
+      "hash": "9d145e8be05c4547",
+      "verdict": "ok"
+    },
+    {
+      "id": "split-choice",
+      "hash": "4c0a53f47aaf409c",
+      "verdict": "ok"
+    },
+    {
+      "id": "last-two",
+      "hash": "157d66a3f440d7d7",
+      "verdict": "ok"
+    },
+    {
+      "id": "content-match",
+      "hash": "40f59df751e1f19c",
+      "verdict": "ok"
+    },
+    {
+      "id": "explain-line",
+      "hash": "3990ecdc2ccf0188",
+      "verdict": "ok"
+    },
+    {
+      "id": "answer-conditions",
+      "hash": "6512b4fd7d05ec80",
+      "verdict": "ok"
+    },
+    {
+      "id": "keywords-to-answer",
+      "hash": "4a6b49aa0c4e0aed",
+      "verdict": "ok"
+    },
+    {
+      "id": "summary-steps",
+      "hash": "e81f76a2a66b705d",
+      "verdict": "ok"
+    },
+    {
+      "id": "extract-exact",
+      "hash": "0c84b84e693817d5",
+      "verdict": "ok"
+    }
+  ],
+  "passages": [
+    {
+      "id": "gd_ib_kanna",
+      "hash": "b178222650411fe9",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_bansou",
+      "hash": "faa7baa4d61f882a",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_naosu",
+      "hash": "e11dc662fba75e84",
+      "verdict": "fixed",
+      "fixes": [
+        "第1段落が「たしかに、それはむだのない選び方に見える。」→問い「では、…どんな意味があるのだろうか。」→第2段落「しかし、…」の順で、問いをはさんで「しかし」が「たしかに」と離れ、逆接のつながりが崩れていた。問い→「たしかに、手間をかけずに買いかえるほうが、むだのない選び方に見える。」→「しかし」の順にした（空欄Yの答え「しかし」が前後から決まるように）。"
+      ]
+    },
+    {
+      "id": "gd_ib_hougen",
+      "hash": "749fa28d8e7db566",
+      "verdict": "fixed",
+      "fixes": [
+        "「かたす」は東京でも使う言葉なので、「東京の大学に進んで初めて、…と言っていたことに気づいた」「友人に通じなかった」という話が成り立ちにくかった。進学先を「関西の大学」にした（関西では片付けることを「なおす」と言う）。"
+      ]
+    },
+    {
+      "id": "gd_waiting",
+      "hash": "5a7cd5393b011b07",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_yohaku",
+      "hash": "dfde8ef5dcabba88",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_kotoba_map",
+      "hash": "66e129040572f370",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_failure",
+      "hash": "6fcfad3720337fa5",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_utsuroi",
+      "hash": "4f9f3a9f42d1ff15",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_mayou",
+      "hash": "6f0754133ad48e40",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_kiroku",
+      "hash": "cdbb9c5254e7b85a",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_yudachi",
+      "hash": "53f33853f6a3e9ac",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_radio",
+      "hash": "ccccd74863b97058",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_toi",
+      "hash": "24771bde3a088d8c",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_mitate",
+      "hash": "503fda5595463c79",
+      "verdict": "fixed",
+      "fixes": [
+        "【文章Ⅱ】第3段落で、寺の庭の例（第57文）のすぐ後に「たとえば、ある国の人々にとって白は…」と例を例で受けていた。「また、」に直した。"
+      ]
+    },
+    {
+      "id": "gd_ct_kaku",
+      "hash": "e57dd7a8516a492f",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_tokei",
+      "hash": "000209c458026089",
+      "verdict": "fixed",
+      "fixes": [
+        "最後の文「窓の外では、日ざしが少し傾き、床に差しこむ光の帯が…」は、光が半分上げたシャッターから差しこむ書き出しと合わず、窓の外と床の中が混ざっていた。「店の入り口では、」に直した。"
+      ]
+    },
+    {
+      "id": "gd_ct_ame",
+      "hash": "008f0b70f30ffbd9",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_toshokan",
+      "hash": "d767cc5fb669d6da",
+      "verdict": "fixed",
+      "fixes": [
+        "本文の前の説明が【表1】【表2】しか挙げず、【表3】と【資料】（利用案内）にふれていなかった。【表1】〜【表3】と【資料】を挙げた。",
+        "「１　このレポートの目的」の最初の文「私がこのことに関心を持ったのは」の「このこと」が指す前の内容がなかった。「中高生と図書館のこと」にした。",
+        "「２　調べた方法」で、前の文と同じ「各校の協力を得て」をくり返していたので、後の文から除いた（資料をふくめた字数は2,500字以上のまま）。"
+      ]
+    },
+    {
+      "id": "gd_ct_gomi",
+      "hash": "c3596255081f1e42",
+      "verdict": "fixed",
+      "fixes": [
+        "「３　変わらないこと」の節に「キャップとラベルは外して、「プラスチック資源」に出してください」とあり、【表】（3月までは燃やすごみ→4月からプラスチック資源）と合わず、変わることが変わらないことの節に書かれていた。「ただし、キャップとラベルは外して、4月からは「プラスチック資源」に出してください。」にした。",
+        "「５」の「これらは、電池を取り外してから、電池は…回収箱に入れてください」は「これらは」と「電池は」が重なってねじれていた。「これらの製品からは電池を取り外し、取り外した電池は…回収箱に入れてください」にした。"
+      ]
+    },
+    {
+      "id": "gd_pv_jikan",
+      "hash": "2ebd47a26f86eaa1",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_monogatari",
+      "hash": "a53cc832fd4982fd",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_wakaru",
+      "hash": "d951cca9f5bb3a46",
+      "verdict": "ok"
+    }
+  ],
+  "questions": [
+    {
+      "id": "gd_ib_kanna#q1",
+      "hash": "8ec3a64247cecb65",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_kanna#q2",
+      "hash": "64309edbafc7f8e0",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_kanna#q3",
+      "hash": "17698e16977cf5be",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_kanna#q4",
+      "hash": "de5aa5d7b63c0049",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_kanna#q5",
+      "hash": "be8ce71e4ceec01f",
+      "verdict": "fixed",
+      "fixes": [
+        "誤りの選択肢ウの説明が「小さいころの思い出は出てきません」としていたが、第2段落に小学生のころ作業場に通った思い出があり、授業の場面へのもどりもある（説明が本文と合わない）。思い出は一文だけで中心は作業場の場面だ、に直した。"
+      ]
+    },
+    {
+      "id": "gd_ib_kanna#q6",
+      "hash": "01c0192604e4594f",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_bansou#q1",
+      "hash": "08783a10ed6c2abf",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_bansou#q2",
+      "hash": "2eb835814f3ce397",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_bansou#q3",
+      "hash": "22b4d936656b9d87",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_bansou#q4",
+      "hash": "b4d50759f6eae9f1",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_bansou#q5",
+      "hash": "fe922b9cd458fa3b",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_bansou#q6",
+      "hash": "8d679aa1ca804992",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_naosu#q1",
+      "hash": "8b929463ed2acaa0",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_naosu#q2",
+      "hash": "a2ab9cbb98307260",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_naosu#q3",
+      "hash": "5d9502da382a793a",
+      "verdict": "fixed",
+      "fixes": [
+        "本文の第1段落の文の順を直したので（本文の項目を参照）、解説の「世間の見方をいったん認め、問いを出しています」を「問い、続けて「たしかに」と…いったん認めています」に直した。"
+      ]
+    },
+    {
+      "id": "gd_ib_naosu#q4",
+      "hash": "87ade349187dea74",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_naosu#q5",
+      "hash": "ab8101aa1e26672c",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_naosu#q6",
+      "hash": "272d6e568678f915",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_hougen#q1",
+      "hash": "dd39887ef044417e",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_hougen#q2",
+      "hash": "5f48aa7ea681dcce",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_hougen#q3",
+      "hash": "d269366563603b93",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_hougen#q4",
+      "hash": "44175baf26fd9738",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_hougen#q5",
+      "hash": "c8e33100c212bf11",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ib_hougen#q6",
+      "hash": "49e144421360e948",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_waiting#culture-civilization",
+      "hash": "09b9bbd8c63dd31b",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_waiting#repeated-claim",
+      "hash": "81eb73b85a24dff9",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_waiting#too-strong",
+      "hash": "048d645b949a6187",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_yohaku#title-theme",
+      "hash": "d63f9cc923058482",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_yohaku#contrast-one-side",
+      "hash": "fc9d1a5ecc6c4ce2",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_yohaku#outside-text",
+      "hash": "243667c7fc2f04c4",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_kotoba_map#author-terms",
+      "hash": "c68d5a479f30fc96",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_kotoba_map#demonstratives",
+      "hash": "b91cb3a2157a6187",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_kotoba_map#answer-before-choices",
+      "hash": "842e14d562220b40",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_failure#connectives",
+      "hash": "3771ed4b4ef676e6",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_failure#claim-example-figure",
+      "hash": "d486682f81a9193e",
+      "verdict": "fixed",
+      "fixes": [
+        "正解アの説明が「すぐ後の第13・14文の主張」としていたが、第13文「種が芽を出すには、それを育てる土がいる」はたとえの続きで主張ではない。第13文でたとえを続け、第14文の主張につながる、に直した。"
+      ]
+    },
+    {
+      "id": "gd_failure#stacked-conclusions",
+      "hash": "5a36d151ae33727e",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_utsuroi#quoted-classics",
+      "hash": "daa9e4780835a1e3",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_utsuroi#basis-in-text",
+      "hash": "ea52e67b5fbba777",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_utsuroi#last-two",
+      "hash": "741ba36b1e1f1ace",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_mayou#long-text-skeleton",
+      "hash": "fc92b066c4746c10",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_mayou#split-choice",
+      "hash": "e5f95758e651bdc9",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_mayou#summary-steps",
+      "hash": "981d9d540d634c82",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_kiroku#check-questions-first",
+      "hash": "7a548996128a8ac0",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_kiroku#explain-line",
+      "hash": "c42427e1a520be65",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_kiroku#answer-conditions",
+      "hash": "e6f71807827017da",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_yudachi#feeling-evidence",
+      "hash": "b023b80606d3d275",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_yudachi#set-aside-impressions",
+      "hash": "c30a0c29a4e5c8f2",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_yudachi#feeling-change",
+      "hash": "2a7cf955e0d9b01f",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_radio#around-blank",
+      "hash": "ff884a899a1b2ea7",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_radio#genre-target",
+      "hash": "cfa533ef3c23945f",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_radio#keywords-to-answer",
+      "hash": "c56507f86a63dad5",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_toi#between-sentences",
+      "hash": "903aefaa7982a75b",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_toi#connectives",
+      "hash": "83066af8fbc79339",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_toi#demonstratives",
+      "hash": "e6fb8e9c7f8414ff",
+      "verdict": "fixed",
+      "fixes": [
+        "誤りの選択肢エ「いくつもの見当を立てては打ち消すこと」の説明が「すぐ前ではない」だけで、当てはめても文が通りそうに見える弱い説明だった。第4文は問いが深まるようすを述べた所で、「それ」のすぐ前の第6文「答えを急がないこと。」を受けている、と理由を書いた。"
+      ]
+    },
+    {
+      "id": "gd_ct_mitate#q1",
+      "hash": "309cc7f4b1654287",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_mitate#q2",
+      "hash": "4f33faaff842931f",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_mitate#q3",
+      "hash": "690da106a8fa424e",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_mitate#q4",
+      "hash": "80f2fed84da33788",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_mitate#q5",
+      "hash": "83633f63e580d800",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_kaku#q1",
+      "hash": "0af8be19b60e38c1",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_kaku#q2",
+      "hash": "1f770e6d270437f9",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_kaku#q3",
+      "hash": "ff375d8d4a972b13",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_kaku#q4",
+      "hash": "aa8181990b53e369",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_kaku#q5",
+      "hash": "fcd6c3e61a625b7a",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_tokei#q1",
+      "hash": "beb62fa559b44ec6",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_tokei#q2",
+      "hash": "2f9be36b66072219",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_tokei#q3",
+      "hash": "a5072b3aa5b878be",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_tokei#q4",
+      "hash": "477fcf17cbe4f39c",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_tokei#q5",
+      "hash": "aaf5f0a3722b0801",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_tokei#q6",
+      "hash": "2a30b2c23c37ae0c",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_ame#q1",
+      "hash": "fe361f641ff1049a",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_ame#q2",
+      "hash": "13587d1957f17a5a",
+      "verdict": "fixed",
+      "fixes": [
+        "誤りの選択肢オの説明が「祖母が亡くなったことも…本文に書かれていません」としていたが、第10段落の「祖母がいたら」から祖母がもういないことはうかがえる。祖母がもういないことはうかがえるが、悲しくて外に出られなくなったとは書かれていない、に直した。"
+      ]
+    },
+    {
+      "id": "gd_ct_ame#q3",
+      "hash": "0487a698a26ca8cf",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_ame#q4",
+      "hash": "2dd9e8b017e442db",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_ame#q5",
+      "hash": "51fda475febe6a7c",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_toshokan#q1",
+      "hash": "50ad006ecce08e8c",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_toshokan#q2",
+      "hash": "df8efc7a2d6117bf",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_toshokan#q3",
+      "hash": "7af09311236dfb89",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_toshokan#q4",
+      "hash": "f726de630fa7b486",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_toshokan#q5",
+      "hash": "1904bf65bcf3a5ef",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_gomi#q1",
+      "hash": "bbfb6554eb2a62d0",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_gomi#q2",
+      "hash": "7955cbd6ef4f1c96",
+      "verdict": "fixed",
+      "fixes": [
+        "本文の「５」の文を直したので（本文の項目を参照）、根拠の文を合わせた。"
+      ]
+    },
+    {
+      "id": "gd_ct_gomi#q3",
+      "hash": "7407ad64e4a4425c",
+      "verdict": "fixed",
+      "fixes": [
+        "本文の「３　変わらないこと」の文を直したので、正解アの説明と解説の引用を合わせ、変わらないのはペットボトルの本体で、キャップとラベルは4月から変わる（【表】でも確かめられる）ことを解説に足した。"
+      ]
+    },
+    {
+      "id": "gd_ct_gomi#q4",
+      "hash": "e7d5223c831fdc33",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_ct_gomi#q5",
+      "hash": "53d79beab5656008",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_jikan#q1",
+      "hash": "eca82c356537b6ac",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_jikan#q2",
+      "hash": "bf17746e283180fb",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_jikan#q3",
+      "hash": "b73e4ee09de185da",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_jikan#q4",
+      "hash": "d7b0d5c68bbcf8f0",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_jikan#q5",
+      "hash": "fde13a0e49b76729",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_jikan#q6",
+      "hash": "52aef9e8f84e7908",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_monogatari#q1",
+      "hash": "c27c02acb330fc18",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_monogatari#q2",
+      "hash": "e698a3a8f5a1e5be",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_monogatari#q3",
+      "hash": "5adbdfc0924abbf5",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_monogatari#q4",
+      "hash": "5c09d96558c07c75",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_monogatari#q5",
+      "hash": "d1ca7edc6a2bdc1f",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_monogatari#q6",
+      "hash": "557f1f627bcfc49c",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_wakaru#q1",
+      "hash": "00d71827b86a8996",
+      "verdict": "fixed",
+      "fixes": [
+        "誤りの選択肢エの説明が「第4段落の「この二つ」は前半の「わかりやすい説明」を受けて」としていたが、「この二つ」は第4段落の中の「わかった」と感じることと理解することを指していて、前半を受けてはいない。第4段落の「わかりやすい説明を聞いて「わかった」と感じること」が前半を受けている、に直した。"
+      ]
+    },
+    {
+      "id": "gd_pv_wakaru#q2",
+      "hash": "c50843c8b274438b",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_wakaru#q3",
+      "hash": "5e1fced47d7ebf24",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_wakaru#q4",
+      "hash": "6f2738d46573f766",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_wakaru#q5",
+      "hash": "5246c15be5a743b8",
+      "verdict": "ok"
+    },
+    {
+      "id": "gd_pv_wakaru#q6",
+      "hash": "bb9371f36f148dce",
+      "verdict": "ok"
+    }
+  ]
+}

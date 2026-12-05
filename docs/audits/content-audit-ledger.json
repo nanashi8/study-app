@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-05T15:46:08.856Z",
+  "auditedAt": "2026-12-05T17:50:15.946Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 36560,
     "storedAndGeneratedQuestionPathCount": 20659,
     "storedAndGeneratedChoicePathCount": 81317,
-    "overallContentSha256": "fb0f683b9658360cca98b3390ebfcd74db079594ab2f41443fd1684c9083a343"
+    "overallContentSha256": "caa32cc04b9944800fb467d741c5d3df6c6dc0f783ca0d95c18451285d9ffbe2"
   },
   "completionCriteria": [
     "全26教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "a93e49e8c9305110c4cc84130b9a6f556384db607668cc2102b9286c26177758",
+    "sha256": "5a198cf8740b9806255ba467b7aa97630070fdd7dd9b65a2dd55b986385aad92",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -276,6 +276,7 @@
       "tests/external-source-history.test.mjs",
       "tests/feature-upgrades.test.mjs",
       "tests/game-retirement.test.mjs",
+      "tests/gendai-content-review.test.mjs",
       "tests/gendai-content.test.mjs",
       "tests/gendai-copyright.test.mjs",
       "tests/gendai-courses.test.mjs",
@@ -914,7 +915,7 @@
       "quizItemCount": 103,
       "learningIdOrderSha256": "637480c77ac0c893a75017074c3e9963d9a96a12811e2ea282755239eb4c8874",
       "quizIdOrderSha256": "43ad16d1b94a9a0efb1fd95bac91b98e4704ffd7a5c0a52d52418b52f82eb1a9",
-      "contentSha256": "8665490bd2f7406c6028ae6e0f1514f8ce8c3086a9accefc9cf5fd834f77aa9f",
+      "contentSha256": "211bedcd137286cafb81a53c9bee0c83e48b90551f3a190f25b8ee633fb6c8e9",
       "auditGateIds": [
         "inventory",
         "coreData",
