@@ -340,7 +340,7 @@ export function ReadingSentenceDetail({
                     読解ルール
                   </div>
                   <p className="mt-0.5 text-xs font-bold text-ink/50">
-                    文中の合図から選んだ{visibleSentenceRules.length}件
+                    文中のキーポイントから選んだ{visibleSentenceRules.length}件
                   </p>
                 </div>
                 <button

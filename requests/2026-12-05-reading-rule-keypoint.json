@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-05-reading-rule-keypoint",
+  "title": "英語の長文読解のルールの「見つける合図」「合図：」をキーポイントにし、キーポイントとして読んでおかしくない中身にそろえる",
+  "asked": [
+    "使う合図とは？",
+    "キーセンテンスやディスコースマーカーやマーカーみたいな？パイロットマーク？",
+    "キーポイントにしたら？",
+    "キーポイントで、文脈もおかしくないようにするか？要点はまとめにする？",
+    "進めなさい"
+  ],
+  "sessions": [
+    "2f95f02e-c72e-4966-a503-e2a67e0ceea2"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "labels-keypoint",
+      "text": "英語の長文読解で合図の欄を見出しにしている所を、全部キーポイントにする（ふつうのカードの「見つける合図」、たたんだカードの「合図：」、文の解説の「文中の合図から選んだN件」）。画面のどこにも読解ルールの合図の見出しが残らない",
+      "population": "英語の長文読解のルールの合図の欄（signal）を表示する全部品・全画面の見出し（src の ReadingRuleCard・ReadingSentenceDetail ほか、rule.signal を出す所すべて）",
+      "check": "node --test tests/reading-rule-keypoint.test.mjs",
+      "status": "done",
+      "verifiedBy": "2026-12-05: tests/reading-rule-keypoint.test.mjs で、src/components と src/screens の全ファイルのうち rule.signal を出すのは ReadingRuleCard だけで、その2か所（ふつうのカード・たたんだカード）の見出しがキーポイント、合図の字が0件、文の解説（ReadingSentenceDetail）も「文中のキーポイントから選んだN件」で合図が0件なことを確かめた。直す前の中身ではこのテストが落ちる。"
+    },
+    {
+      "id": "keypoints-read-naturally",
+      "text": "全30ルールのキーポイントの文が、本文や設問の中で見る語・場所を並べたものになっていて、「キーポイント：」の後に置いて自然に読める。読み手の感じ方（〜と感じる・〜に思える・分からない など）を目印にしない",
+      "population": "英語の長文読解の全30ルールの signal",
+      "check": "node --test tests/reading-rule-keypoint.test.mjs",
+      "status": "done",
+      "verifiedBy": "2026-12-05: 全30ルールの signal を読み、29ルールは本文・設問の語や場所を並べた文でそのまま「キーポイント：」の後に置ける。「話が合わなくなったら、戻って読み直す」（repair-monitor）だけが読み手の感じ方（話が急にひっくり返る・誰の話か分からない・逆に思える）だったので「前の文と食い違う内容、not・never などの否定語、主語と指示語が指すもの、段落の最後の結論」に書き直した。tests/reading-rule-keypoint.test.mjs が30ルールに感じ方の言い方がないことを止める。"
+    },
+    {
+      "id": "audit-and-deploy",
+      "text": "npm run audit:all-content を通し、クリーンな clone で確かめて main へ push し、公開版の長文読解のルールの画面でキーポイントと出ることを確かめる。検証用の clone は消す",
+      "population": "全テスト・全監査と公開版の長文読解のルールの画面",
+      "check": "node --test tests/content-audit-ledger.test.mjs tests/reading-rule-keypoint.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

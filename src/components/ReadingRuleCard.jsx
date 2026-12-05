@@ -104,7 +104,7 @@ export function ReadingRuleCard({ rule, compact = false, className }) {
         </summary>
         <div className="border-t border-brand-100 px-3 pb-3 pt-2.5">
           <p className="text-xs font-bold leading-relaxed text-ink/60">
-            <span className="text-brand-600">合図：</span>{rule.signal}
+            <span className="text-brand-600">キーポイント：</span>{rule.signal}
           </p>
           <ol className="mt-2 space-y-1">
             {rule.steps.map((step, index) => (
@@ -136,7 +136,7 @@ export function ReadingRuleCard({ rule, compact = false, className }) {
       <p className="mt-1 text-sm font-bold leading-relaxed text-ink/65">{rule.short}</p>
 
       <div className="mt-3 rounded-xl bg-brand-50 px-3 py-2.5">
-        <p className="text-xs font-extrabold text-brand-700">見つける合図</p>
+        <p className="text-xs font-extrabold text-brand-700">キーポイント</p>
         <p className="mt-0.5 text-sm font-bold leading-relaxed text-ink/65">{rule.signal}</p>
       </div>
 
