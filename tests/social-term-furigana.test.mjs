@@ -25,8 +25,9 @@ test('社会の漢字をふくむ全語句が、読みにくい字を読みが�
   const ledger = readSocialTermFuriganaLedger()
   assert.equal(names.length, ledger.counts.socialKanjiTerms)
   // 2026-12-05 の時点で、社会の漢字をふくむ語句は 3,537（語句 4,729 件の重なりを除いた数）。
-  assert.equal(names.length, 3537)
-  assert.equal(names.filter(isHardTerm).length, 1272)
+  // 2026-12-05、共通テストの評価で見つけた抜けを埋めた社会の語句のうち、漢字をふくむ33語を足した（exam-90）。
+  assert.equal(names.length, 3537 + 33)
+  assert.equal(names.filter(isHardTerm).length, 1272 + 13) // 2026-12-05、読みにくい字をふくむ語句13語を足した（exam-90）
   for (const name of names.filter(isHardTerm)) {
     assert.deepEqual(uncoveredKanji(name).filter((char) => !EDU_KANJI.has(char) && char !== '々'), [], name)
   }

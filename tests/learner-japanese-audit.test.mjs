@@ -353,7 +353,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ日、社会・理科の選ぶ問題の誤りの選択肢を書き直した 1,938問・4,914か所（新しい選択肢と説明）で 446746 になった（requests/2026-12-05-choice-quality.json）。
   // 同じ日、社会・理科の中身の監査で、決まり文句だった選択肢の説明 970か所を理由のわかる文に書き直し、物理・化学などの誤りを直して 449562 になった（requests/2026-12-05-subject-content-audit.json）。
   // 同じ日、現代文の入試の型の本文13本・問題73問・ルール7つと2コースの画面の文で +1448（requests/2026-12-05-gendai-exam-courses.json）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448)
+  // 同じ日、共通テストの評価で見つけた抜けを埋めた社会・化学の語句・問題・要点の文で +845（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845)
   assert.equal(result.issues.length, 0)
 })
 

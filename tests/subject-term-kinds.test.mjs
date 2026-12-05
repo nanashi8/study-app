@@ -13,16 +13,17 @@ import { ALL_SUBJECT_TERMS, termKind, termQuestion } from '../src/data/subjects/
 import { TERM_KIND_LABELS } from '../src/data/subjects/termKinds.js'
 import { termKindsProblems } from '../scripts/checks/subject-term-kinds.mjs'
 
-test('社会・理科の語句6,923語すべてに、読んで決めた種類があり、記録と一致する', () => {
+test('社会・理科の語句6,980語すべてに、読んで決めた種類があり、記録と一致する', () => {
   // 同じ日、地理探究・日本史探究に語句250語を足して6,923語。
-  assert.equal(ALL_SUBJECT_TERMS.length, 6923)
-  assert.equal(ALL_SUBJECT_TERMS.filter((term) => term.subject === 'social').length, 4890 + 240 + 250)
-  assert.equal(ALL_SUBJECT_TERMS.filter((term) => term.subject === 'science').length, 1543)
+  // 2026-12-05、共通テストの評価で見つけた抜けを埋めた語句57語（社会46・化学11）を足して6,980語（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
+  assert.equal(ALL_SUBJECT_TERMS.length, 6923 + 57)
+  assert.equal(ALL_SUBJECT_TERMS.filter((term) => term.subject === 'social').length, 4890 + 240 + 250 + 46)
+  assert.equal(ALL_SUBJECT_TERMS.filter((term) => term.subject === 'science').length, 1543 + 11)
   assert.deepEqual(termKindsProblems(), [])
   for (const term of ALL_SUBJECT_TERMS) assert.ok(TERM_KIND_LABELS[termKind(term)], `${term.id}: 種類`)
 })
 
-test('語句テスト6,923問すべてで、誤りの選択肢3つは正解と同じ教科・同じ種類の語句で、選択肢すべてに説明がある', () => {
+test('語句テスト6,980問すべてで、誤りの選択肢3つは正解と同じ教科・同じ種類の語句で、選択肢すべてに説明がある', () => {
   const byTerm = new Map()
   for (const term of ALL_SUBJECT_TERMS) {
     const key = `${term.subject}:${term.term}`

@@ -165,8 +165,8 @@ test('数を入れる問題はすべて、問題文の数から計算し直し�
   assert.equal(numberQuestions.filter(junior).length, 92 + 223 + 68 + 19 + 9)
   // 高校の物理（32単元、requests/2026-12-04-high-school-common-test-100.json）の数を入れる問題。
   assert.equal(numberQuestions.filter((question) => question.id.startsWith('phy-')).length, 216)
-  // 高校の化学（32単元）の数を入れる問題。
-  assert.equal(numberQuestions.filter((question) => question.id.startsWith('chm-')).length, 198)
+  // 高校の化学（32単元）の数を入れる問題。198問に、共通テストの評価で見つけた抜け（アセタール化・中和滴定の計算）を埋めた2問（2026-12-05）。
+  assert.equal(numberQuestions.filter((question) => question.id.startsWith('chm-')).length, 198 + 2)
 })
 
 test('知識の問題（選ぶ・並べる）はすべて、1問ずつ読み直した記録があり、今の問題と一致する', () => {
@@ -181,12 +181,12 @@ test('知識の問題（選ぶ・並べる）はすべて、1問ずつ読み直�
   // 同じ日、共通テストの型をそろえるため、正誤の組み合わせ64問・図やグラフを読む問題79問を足した（requests/2026-12-04-high-school-common-test-expand.json）。
   assert.equal(reviewedQuestions().filter((question) => question.id.startsWith('phy-')).length, 32 * 16 - 216 + 143)
   // 高校の化学の選ぶ・並べる問題（32単元×16問のうち数を入れる198問を除く）。
-  assert.equal(reviewedQuestions().filter((question) => question.id.startsWith('chm-')).length, 32 * 16 - 198 + 147)
+  assert.equal(reviewedQuestions().filter((question) => question.id.startsWith('chm-')).length, 32 * 16 - 198 + 147 + 2) // 2026-12-05、共通テストの評価で見つけた抜けを埋めた選ぶ問題2問（exam-90）
   // 高校の4冊（地理総合・歴史総合 58単元、地理探究・日本史探究 81単元。数を入れる5問は上のテストで計算し直す）。
   // 2026-12-04、資料を読む問題を入試の段に8問ずつ足して、1単元12問から20問になった（requests/2026-12-04-high-school-common-test-100.json）。
   // 同じ日、地理総合・歴史総合を共通テストの範囲を網羅するように広げ、選ぶ・並べる問題を地理総合に108問、歴史総合に155問足した（requests/2026-12-04-high-school-common-test-expand.json）。
   // 同じ日、地理探究に105問、日本史探究に156問足した。
-  assert.equal(reviewedQuestions().filter((question) => /^(gso|hso|gtk|jtk)-/.test(question.id)).length, (58 + 81) * 20 - 5 + 108 + 155 + 105 + 156)
+  assert.equal(reviewedQuestions().filter((question) => /^(gso|hso|gtk|jtk)-/.test(question.id)).length, (58 + 81) * 20 - 5 + 108 + 155 + 105 + 156 + 31) // 2026-12-05、共通テストの評価で見つけた抜けを埋めた選ぶ問題31問（exam-90）
 })
 
 test('読み直しの記録は、問題が1字でも変わると一致しなくなる', () => {

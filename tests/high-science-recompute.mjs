@@ -304,6 +304,7 @@ export const HIGH_SCIENCE_RECOMPUTE = {
   'chm-08-q10': { given: ['98％', '1.8g/cm³', '98'], value: () => round(1000 * 1.8 * 0.98 / 98, 6) },
   'chm-08-q12': { given: ['1.0', '12', '8.0g', '6.0 × 10²³'], value: () => round(8.0 / (12 + 4) * 4 * 6.0, 6) },
   'chm-08-q14': { given: ['2.0mol/L', '50mL', '500mL'], value: () => round(2.0 * 0.05 / 0.5, 6) },
+  'chm-08-q22': { given: ['10.0mL', '0.10mol/L', '8.0mL'], value: () => round(0.1 * 8.0 / 10.0, 6) },
   // chm-09 化学反応式と量的関係
   'chm-09-q02': { given: ['4.0mol'], value: () => 4.0 / 2 },
   'chm-09-q05': { given: ['12', '16', '6.0g'], value: () => 6.0 / 12 * (12 + 16 * 2) },
@@ -471,6 +472,7 @@ export const HIGH_SCIENCE_RECOMPUTE = {
   'chm-30-q13': { given: ['0.10mol'], value: () => round(0.10 * 3 * 22.4, 6) },
   // chm-31 合成高分子化合物と人間生活
   'chm-31-q03': { given: ['2.8 × 10⁴', '28'], value: () => round(2.8e4 / 28, 6) },
+  'chm-31-q22': { given: ['1.0', '12', '16', '44', '44g', '47.0g'], value: () => round((47.0 - 44) / (12 + 1.0 * 2 + 16 - (1.0 * 2 + 16)) * 2 / (44 / 44) * 100, 6) },
   'chm-31-q06': { given: ['226', '2.26 × 10⁴'], value: () => round(2.26e4 / 226, 6) },
   'chm-31-q09': { given: ['0.10mol/L', '10mL'], value: () => round(0.10 * 10 / 0.10, 6) },
   'chm-31-q11': { given: ['250kg'], value: () => 250 },

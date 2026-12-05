@@ -1,0 +1,4001 @@
+{
+  "readMe": "汚染のない見込み点のための台帳（2026-12-05）。大学入試センターが公開している令和7・8年度の共通テスト追試験（地理総合，地理探究／歴史総合，日本史探究／物理／化学の8回）を、本試験8回の改善（requests/2026-12-04-high-school-common-test-100.json の exam-90）を終えてから初めて読み、本試験の台帳 docs/audits/high-common-test-score.json と同じ決まりで小問ごとに書いた。要る語はアプリでの書き方にそろえた。問題文はここに写さない。この8回からは問題も語句も作らない。採点は node scripts/checks/high-common-test-score.mjs --fresh。見込み点は要る語・図の問題・計算の問題がアプリにあるかを数えたもので、実際の得点ではない。",
+  "exams": {
+    "t8-geo": {
+      "subject": "geography",
+      "year": "令和8年度",
+      "name": "令和8年度 大学入学共通テスト 追試験「地理総合，地理探究」",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017605.pdf",
+      "answerUrl": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006070.pdf",
+      "items": [
+        {
+          "no": "1",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "仏教",
+            "祭り"
+          ],
+          "material": "photo",
+          "units": [
+            "gso-08",
+            "gtk-14"
+          ]
+        },
+        {
+          "no": "2",
+          "points": 4,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "ワーキングホリデー"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-12",
+            "gso-15"
+          ]
+        },
+        {
+          "no": "3",
+          "points": 3,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "家計",
+            "娯楽"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-09"
+          ]
+        },
+        {
+          "no": "4",
+          "points": 3,
+          "form": "read",
+          "answer": "6",
+          "keys": [
+            "温泉",
+            "スキー場"
+          ],
+          "material": "map",
+          "units": [
+            "gso-20",
+            "gtk-29"
+          ]
+        },
+        {
+          "no": "5",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "陸繋島",
+            "砂州"
+          ],
+          "material": "photo",
+          "units": [
+            "gtk-01",
+            "gso-05"
+          ]
+        },
+        {
+          "no": "6",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "石油化学コンビナート",
+            "埋め立て"
+          ],
+          "material": "document",
+          "units": [
+            "gtk-08",
+            "gso-20"
+          ]
+        },
+        {
+          "no": "7",
+          "points": 3,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "原油",
+            "輸入"
+          ],
+          "material": "table",
+          "units": [
+            "gtk-08",
+            "gtk-11"
+          ]
+        },
+        {
+          "no": "8",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "過疎",
+            "高齢化"
+          ],
+          "material": "table",
+          "units": [
+            "gtk-12",
+            "gso-16"
+          ]
+        },
+        {
+          "no": "9",
+          "points": 3,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "海溝",
+            "プレート"
+          ],
+          "material": "map",
+          "units": [
+            "gtk-01",
+            "gso-05"
+          ]
+        },
+        {
+          "no": "10",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "氷床",
+            "土石流",
+            "風化"
+          ],
+          "material": "photo",
+          "units": [
+            "gtk-01"
+          ]
+        },
+        {
+          "no": "11",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "西岸海洋性気候",
+            "温暖冬季少雨気候"
+          ],
+          "material": "climate",
+          "units": [
+            "gtk-02",
+            "gso-06"
+          ]
+        },
+        {
+          "no": "12",
+          "points": 4,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "熱帯林",
+            "アブラヤシ"
+          ],
+          "material": "map",
+          "units": [
+            "gtk-19",
+            "gtk-05"
+          ]
+        },
+        {
+          "no": "13",
+          "points": 4,
+          "form": "read",
+          "answer": "6",
+          "keys": [
+            "ハリケーン",
+            "台風"
+          ],
+          "material": "table",
+          "units": [
+            "gso-17",
+            "gso-18"
+          ]
+        },
+        {
+          "no": "14",
+          "points": 4,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "液状化",
+            "沖積平野"
+          ],
+          "material": "graph",
+          "units": [
+            "gso-17",
+            "gso-18"
+          ]
+        },
+        {
+          "no": "15",
+          "points": 4,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "食料自給率"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-06"
+          ]
+        },
+        {
+          "no": "16",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "大豆",
+            "とうもろこし"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-06",
+            "gtk-26"
+          ]
+        },
+        {
+          "no": "17",
+          "points": 3,
+          "form": "read",
+          "answer": "6",
+          "keys": [
+            "中間財"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-11"
+          ]
+        },
+        {
+          "no": "18",
+          "points": 4,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "加工貿易",
+            "資本財"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-11"
+          ]
+        },
+        {
+          "no": "19",
+          "points": 3,
+          "form": "read",
+          "answer": "5",
+          "keys": [
+            "知識集約型",
+            "特許"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-08"
+          ]
+        },
+        {
+          "no": "20",
+          "points": 3,
+          "form": "choice",
+          "answer": "6",
+          "keys": [
+            "散村",
+            "路村"
+          ],
+          "material": "photo",
+          "units": [
+            "gtk-13"
+          ]
+        },
+        {
+          "no": "21",
+          "points": 3,
+          "form": "read",
+          "answer": "5",
+          "keys": [
+            "都市人口率"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-13"
+          ]
+        },
+        {
+          "no": "22",
+          "points": 3,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "出生率",
+            "死亡率"
+          ],
+          "material": "table",
+          "units": [
+            "gtk-12"
+          ]
+        },
+        {
+          "no": "23",
+          "points": 4,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "女性",
+            "第3次産業"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-12"
+          ]
+        },
+        {
+          "no": "24",
+          "points": 4,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "ニュータウン",
+            "県庁所在地"
+          ],
+          "material": "table",
+          "units": [
+            "gtk-13"
+          ]
+        },
+        {
+          "no": "25",
+          "points": 3,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "老年人口",
+            "高齢化"
+          ],
+          "material": "map",
+          "units": [
+            "gso-15",
+            "gtk-29"
+          ]
+        },
+        {
+          "no": "26",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "有袋類"
+          ],
+          "material": "map",
+          "units": [
+            "gtk-27"
+          ]
+        },
+        {
+          "no": "27",
+          "points": 3,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "熱帯雨林気候",
+            "西岸海洋性気候"
+          ],
+          "material": "climate",
+          "units": [
+            "gtk-27",
+            "gtk-28"
+          ]
+        },
+        {
+          "no": "28",
+          "points": 4,
+          "form": "read",
+          "answer": "6",
+          "keys": [
+            "タロイモ"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-28"
+          ]
+        },
+        {
+          "no": "29",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "貿易相手国",
+            "イギリス"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-27"
+          ]
+        },
+        {
+          "no": "30",
+          "points": 4,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "多文化主義",
+            "移民"
+          ],
+          "material": "table",
+          "units": [
+            "gtk-27"
+          ]
+        }
+      ]
+    },
+    "t7-geo": {
+      "subject": "geography",
+      "year": "令和7年度",
+      "name": "令和7年度 大学入学共通テスト 追試験「地理総合，地理探究」",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006006.pdf",
+      "answerUrl": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005224.pdf",
+      "items": [
+        {
+          "no": "1",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "小麦",
+            "米",
+            "とうもろこし"
+          ],
+          "material": "table",
+          "units": [
+            "gtk-06"
+          ]
+        },
+        {
+          "no": "2",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "オリーブ",
+            "ココナッツ"
+          ],
+          "material": "photo",
+          "units": [
+            "gso-06",
+            "gso-07"
+          ]
+        },
+        {
+          "no": "3",
+          "points": 4,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "モロコシ",
+            "灌漑"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-22",
+            "gtk-06"
+          ]
+        },
+        {
+          "no": "4",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "大豆",
+            "バイオエタノール"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-06"
+          ]
+        },
+        {
+          "no": "5",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "造船"
+          ],
+          "material": "photo",
+          "units": [
+            "gtk-08",
+            "gso-20"
+          ]
+        },
+        {
+          "no": "6",
+          "points": 3,
+          "form": "read",
+          "answer": "6",
+          "keys": [
+            "本州四国連絡橋",
+            "ストロー現象"
+          ],
+          "material": "table",
+          "units": [
+            "gtk-10"
+          ]
+        },
+        {
+          "no": "7",
+          "points": 3,
+          "form": "read",
+          "answer": "5",
+          "keys": [
+            "第2次産業",
+            "農業産出額"
+          ],
+          "material": "map",
+          "units": [
+            "gso-20"
+          ]
+        },
+        {
+          "no": "8",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "地場産業",
+            "輸入"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-08"
+          ]
+        },
+        {
+          "no": "9",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "変動帯",
+            "地震"
+          ],
+          "material": "map",
+          "units": [
+            "gtk-01"
+          ]
+        },
+        {
+          "no": "10",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "火山灰",
+            "冷害"
+          ],
+          "material": "map",
+          "units": [
+            "gso-17",
+            "gtk-04"
+          ]
+        },
+        {
+          "no": "11",
+          "points": 4,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "地中海性気候",
+            "温暖冬季少雨気候"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-02"
+          ]
+        },
+        {
+          "no": "12",
+          "points": 3,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "山火事",
+            "南半球"
+          ],
+          "material": "map",
+          "units": [
+            "gtk-27"
+          ]
+        },
+        {
+          "no": "13",
+          "points": 4,
+          "form": "read",
+          "answer": "5",
+          "keys": [
+            "海氷",
+            "二酸化炭素"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-05"
+          ]
+        },
+        {
+          "no": "14",
+          "points": 3,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "盛土",
+            "切土"
+          ],
+          "material": "topomap",
+          "units": [
+            "gso-17",
+            "gso-18"
+          ]
+        },
+        {
+          "no": "15",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "企業的農業",
+            "土地生産性"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-06"
+          ]
+        },
+        {
+          "no": "16",
+          "points": 4,
+          "form": "read",
+          "answer": "6",
+          "keys": [
+            "飼料",
+            "とうもろこし"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-06"
+          ]
+        },
+        {
+          "no": "17",
+          "points": 3,
+          "form": "read",
+          "answer": "6",
+          "keys": [
+            "木材",
+            "林業"
+          ],
+          "material": "table",
+          "units": [
+            "gtk-06"
+          ]
+        },
+        {
+          "no": "18",
+          "points": 4,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "直接投資",
+            "出稼ぎ"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-11",
+            "gtk-19"
+          ]
+        },
+        {
+          "no": "19",
+          "points": 3,
+          "form": "read",
+          "answer": "6",
+          "keys": [
+            "情報通信",
+            "研究開発",
+            "介護"
+          ],
+          "material": "map",
+          "units": [
+            "gtk-09"
+          ]
+        },
+        {
+          "no": "20",
+          "points": 4,
+          "form": "read",
+          "answer": "5",
+          "keys": [
+            "電気機械",
+            "輸送機械"
+          ],
+          "material": "map",
+          "units": [
+            "gtk-08",
+            "gtk-29"
+          ]
+        },
+        {
+          "no": "21",
+          "points": 4,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "プライメートシティ"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-13"
+          ]
+        },
+        {
+          "no": "22",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "中枢管理機能"
+          ],
+          "material": "table",
+          "units": [
+            "gtk-13"
+          ]
+        },
+        {
+          "no": "23",
+          "points": 4,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "持ち家",
+            "単身世帯"
+          ],
+          "material": "map",
+          "units": [
+            "gtk-13"
+          ]
+        },
+        {
+          "no": "24",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "社会増減",
+            "自然増減"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-12"
+          ]
+        },
+        {
+          "no": "25",
+          "points": 3,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "一極集中"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-23",
+            "gtk-29"
+          ]
+        },
+        {
+          "no": "26",
+          "points": 3,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "年降水量"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-25"
+          ]
+        },
+        {
+          "no": "27",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "国境",
+            "メキシコ"
+          ],
+          "material": "photo",
+          "units": [
+            "gtk-15",
+            "gtk-25"
+          ]
+        },
+        {
+          "no": "28",
+          "points": 4,
+          "form": "read",
+          "answer": "6",
+          "keys": [
+            "メスチーソ",
+            "アフリカ系"
+          ],
+          "material": "map",
+          "units": [
+            "gtk-26"
+          ]
+        },
+        {
+          "no": "29",
+          "points": 4,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "USMCA",
+            "自動車"
+          ],
+          "material": "graph",
+          "units": [
+            "gtk-25"
+          ]
+        },
+        {
+          "no": "30",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "観光",
+            "キューバ"
+          ],
+          "material": "table",
+          "units": [
+            "gtk-11",
+            "gtk-26"
+          ]
+        }
+      ]
+    },
+    "t8-jhs": {
+      "subject": "japaneseHistory",
+      "year": "令和8年度",
+      "name": "令和8年度 大学入学共通テスト 追試験「歴史総合，日本史探究」",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017600.pdf",
+      "answerUrl": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006069.pdf",
+      "items": [
+        {
+          "no": "1",
+          "points": 3,
+          "form": "read",
+          "answer": "1（正正）",
+          "keys": [
+            "伊勢参り"
+          ],
+          "material": "photo",
+          "units": [
+            "jtk-32",
+            "jtk-27"
+          ]
+        },
+        {
+          "no": "2",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "エジプト",
+            "保護国"
+          ],
+          "material": "none",
+          "units": [
+            "hso-08",
+            "hso-13"
+          ]
+        },
+        {
+          "no": "3",
+          "points": 3,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "メッカ",
+            "オスマン帝国"
+          ],
+          "material": "map",
+          "units": [
+            "hso-08"
+          ]
+        },
+        {
+          "no": "4",
+          "points": 3,
+          "form": "choice",
+          "answer": "2（辛亥革命・英露協商）",
+          "keys": [
+            "辛亥革命",
+            "英露協商"
+          ],
+          "material": "document",
+          "units": [
+            "hso-14",
+            "hso-17"
+          ]
+        },
+        {
+          "no": "5",
+          "points": 4,
+          "form": "choice",
+          "answer": "3（い・う）",
+          "keys": [
+            "英仏協商",
+            "日韓協約",
+            "サライェヴォ事件",
+            "四か国条約"
+          ],
+          "material": "none",
+          "units": [
+            "hso-14",
+            "hso-15",
+            "hso-16"
+          ]
+        },
+        {
+          "no": "6",
+          "points": 3,
+          "form": "read",
+          "answer": "4（い・え）",
+          "keys": [
+            "ドル・ショック",
+            "神武景気",
+            "国民総生産"
+          ],
+          "material": "table",
+          "units": [
+            "jtk-49",
+            "jtk-50"
+          ]
+        },
+        {
+          "no": "7",
+          "points": 3,
+          "form": "choice",
+          "answer": "3（シェンゲン協定）",
+          "keys": [
+            "プラザ合意",
+            "ユーロ",
+            "シェンゲン協定"
+          ],
+          "material": "none",
+          "units": [
+            "hso-34",
+            "hso-35"
+          ]
+        },
+        {
+          "no": "8",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "巡礼"
+          ],
+          "material": "document",
+          "units": [
+            "hso-38"
+          ]
+        },
+        {
+          "no": "9",
+          "points": 3,
+          "form": "choice",
+          "answer": "2（正誤）",
+          "keys": [
+            "盟神探湯",
+            "土偶"
+          ],
+          "material": "photo",
+          "units": [
+            "jtk-03",
+            "jtk-01"
+          ]
+        },
+        {
+          "no": "10",
+          "points": 3,
+          "form": "read",
+          "answer": "1（あ・う）",
+          "keys": [
+            "分国法",
+            "喧嘩両成敗"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-21"
+          ]
+        },
+        {
+          "no": "11",
+          "points": 3,
+          "form": "choice",
+          "answer": "3（服忌令）",
+          "keys": [
+            "服忌令",
+            "生類憐みの令"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-26"
+          ]
+        },
+        {
+          "no": "12",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "罪刑法定主義"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-36",
+            "hso-11"
+          ]
+        },
+        {
+          "no": "13",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "阿氐河荘",
+            "普通選挙法",
+            "治安維持法"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-15",
+            "jtk-42"
+          ]
+        },
+        {
+          "no": "14",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "調",
+            "運脚",
+            "雑徭"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-05"
+          ]
+        },
+        {
+          "no": "15",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "延喜式",
+            "輪島塗"
+          ],
+          "material": "map",
+          "units": [
+            "jtk-09",
+            "jtk-27"
+          ]
+        },
+        {
+          "no": "16",
+          "points": 3,
+          "form": "read",
+          "answer": "3（い・う）",
+          "keys": [
+            "市司",
+            "東市"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-06"
+          ]
+        },
+        {
+          "no": "17",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "戸籍",
+            "漆紙文書"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-05"
+          ]
+        },
+        {
+          "no": "18",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "乾漆像",
+            "蒔絵"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-07",
+            "jtk-10"
+          ]
+        },
+        {
+          "no": "19",
+          "points": 3,
+          "form": "choice",
+          "answer": "4（北家・軍事貴族）",
+          "keys": [
+            "藤原北家",
+            "軍事貴族"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-09",
+            "jtk-11"
+          ]
+        },
+        {
+          "no": "20",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "正風連歌",
+            "土佐日記"
+          ],
+          "material": "diagram",
+          "units": [
+            "jtk-20",
+            "jtk-10",
+            "jtk-17"
+          ]
+        },
+        {
+          "no": "21",
+          "points": 3,
+          "form": "choice",
+          "answer": "1（正正）",
+          "keys": [
+            "新古今和歌集",
+            "百人一首"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-17"
+          ]
+        },
+        {
+          "no": "22",
+          "points": 3,
+          "form": "order",
+          "answer": "6（Ⅲ―Ⅱ―Ⅰ）",
+          "keys": [
+            "中先代の乱",
+            "観応の擾乱",
+            "半済令"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-18"
+          ]
+        },
+        {
+          "no": "23",
+          "points": 3,
+          "form": "read",
+          "answer": "1（あ・う）",
+          "keys": [
+            "会合衆",
+            "寺内町"
+          ],
+          "material": "map",
+          "units": [
+            "jtk-21",
+            "jtk-20"
+          ]
+        },
+        {
+          "no": "24",
+          "points": 3,
+          "form": "choice",
+          "answer": "2（オランダ風説書）",
+          "keys": [
+            "オランダ風説書",
+            "朱印船",
+            "海舶互市新例"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-24",
+            "jtk-26"
+          ]
+        },
+        {
+          "no": "25",
+          "points": 3,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "采覧異言",
+            "新井白石"
+          ],
+          "material": "graph",
+          "units": [
+            "jtk-26",
+            "jtk-30"
+          ]
+        },
+        {
+          "no": "26",
+          "points": 3,
+          "form": "choice",
+          "answer": "4（株仲間）",
+          "keys": [
+            "足高の制",
+            "相対済し令",
+            "目安箱",
+            "株仲間"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-29"
+          ]
+        },
+        {
+          "no": "27",
+          "points": 3,
+          "form": "read",
+          "answer": "1（あ―X）",
+          "keys": [
+            "薪水給与令",
+            "異国船打払令"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-31"
+          ]
+        },
+        {
+          "no": "28",
+          "points": 3,
+          "form": "choice",
+          "answer": "3（あ―X い―Y）",
+          "keys": [
+            "朝鮮通信使",
+            "田中勝介",
+            "岩倉使節団"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-24",
+            "jtk-34"
+          ]
+        },
+        {
+          "no": "29",
+          "points": 3,
+          "form": "choice",
+          "answer": "1（あのみ）",
+          "keys": [
+            "悲田院",
+            "忍性",
+            "七分積金"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-07",
+            "jtk-17",
+            "jtk-29"
+          ]
+        },
+        {
+          "no": "30",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "殖産興業"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-35",
+            "jtk-41"
+          ]
+        },
+        {
+          "no": "31",
+          "points": 3,
+          "form": "choice",
+          "answer": "4（結核・ポツダム宣言）",
+          "keys": [
+            "結核",
+            "ポツダム宣言"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-46",
+            "jtk-42"
+          ]
+        },
+        {
+          "no": "32",
+          "points": 3,
+          "form": "read",
+          "answer": "1（あ―X）",
+          "keys": [
+            "東京オリンピック",
+            "東海道新幹線"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-49"
+          ]
+        },
+        {
+          "no": "33",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "社会保障"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-50",
+            "jtk-52"
+          ]
+        }
+      ]
+    },
+    "t7-jhs": {
+      "subject": "japaneseHistory",
+      "year": "令和7年度",
+      "name": "令和7年度 大学入学共通テスト 追試験「歴史総合，日本史探究」",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006003.pdf",
+      "answerUrl": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005219.pdf",
+      "items": [
+        {
+          "no": "1",
+          "points": 3,
+          "form": "read",
+          "answer": "3（い・う）",
+          "keys": [
+            "産業革命",
+            "綿織物"
+          ],
+          "material": "document",
+          "units": [
+            "hso-05"
+          ]
+        },
+        {
+          "no": "2",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "高度経済成長",
+            "バブル経済"
+          ],
+          "material": "graph",
+          "units": [
+            "jtk-49",
+            "jtk-50"
+          ]
+        },
+        {
+          "no": "3",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "太陽暦"
+          ],
+          "material": "document",
+          "units": [
+            "hso-10",
+            "jtk-35"
+          ]
+        },
+        {
+          "no": "4",
+          "points": 3,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "台湾",
+            "標準時"
+          ],
+          "material": "map",
+          "units": [
+            "hso-12",
+            "jtk-37"
+          ]
+        },
+        {
+          "no": "5",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "ブレスト=リトフスク条約",
+            "ワシントン海軍軍縮条約"
+          ],
+          "material": "document",
+          "units": [
+            "hso-15",
+            "hso-16"
+          ]
+        },
+        {
+          "no": "6",
+          "points": 4,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "イギリス連邦",
+            "香港"
+          ],
+          "material": "none",
+          "units": [
+            "hso-24",
+            "hso-25"
+          ]
+        },
+        {
+          "no": "7",
+          "points": 3,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "ソ連",
+            "降伏文書"
+          ],
+          "material": "document",
+          "units": [
+            "hso-24",
+            "jtk-45"
+          ]
+        },
+        {
+          "no": "8",
+          "points": 3,
+          "form": "choice",
+          "answer": "2（あ・え）",
+          "keys": [
+            "サンフランシスコ平和条約",
+            "沖縄返還"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-47",
+            "hso-28"
+          ]
+        },
+        {
+          "no": "9",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "小袖",
+            "直垂"
+          ],
+          "material": "photo",
+          "units": [
+            "jtk-15",
+            "jtk-20"
+          ]
+        },
+        {
+          "no": "10",
+          "points": 3,
+          "form": "choice",
+          "answer": "3（対馬の宗氏・中国船のポルトガル人）",
+          "keys": [
+            "宗氏",
+            "鉄砲"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-22",
+            "jtk-24"
+          ]
+        },
+        {
+          "no": "11",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "農業全書",
+            "大蔵永常"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-27"
+          ]
+        },
+        {
+          "no": "12",
+          "points": 3,
+          "form": "choice",
+          "answer": "4（札幌農学校）",
+          "keys": [
+            "札幌農学校",
+            "地方改良運動"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-35",
+            "jtk-37"
+          ]
+        },
+        {
+          "no": "13",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "埴輪",
+            "バサラ",
+            "小袖"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-03",
+            "jtk-18"
+          ]
+        },
+        {
+          "no": "14",
+          "points": 3,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "国造",
+            "郡司",
+            "受領",
+            "目代"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-05",
+            "jtk-11"
+          ]
+        },
+        {
+          "no": "15",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "浄土教",
+            "阿弥陀堂",
+            "国分寺"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-10",
+            "jtk-07"
+          ]
+        },
+        {
+          "no": "16",
+          "points": 3,
+          "form": "choice",
+          "answer": "4（ア―X イ―Z）",
+          "keys": [
+            "阿倍比羅夫",
+            "徳政相論"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-04",
+            "jtk-08"
+          ]
+        },
+        {
+          "no": "17",
+          "points": 3,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "駅家",
+            "駅制"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-05",
+            "jtk-06"
+          ]
+        },
+        {
+          "no": "18",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "蝦夷",
+            "隼人"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-06",
+            "jtk-08"
+          ]
+        },
+        {
+          "no": "19",
+          "points": 3,
+          "form": "order",
+          "answer": "2（XとYの間）",
+          "keys": [
+            "保元の乱",
+            "承久の乱",
+            "南北朝"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-12",
+            "jtk-13",
+            "jtk-14"
+          ]
+        },
+        {
+          "no": "20",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "延暦寺",
+            "強訴"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-12",
+            "jtk-19"
+          ]
+        },
+        {
+          "no": "21",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "延暦寺",
+            "強訴"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-12",
+            "jtk-19"
+          ]
+        },
+        {
+          "no": "22",
+          "points": 3,
+          "form": "read",
+          "answer": "4（い・え）",
+          "keys": [
+            "法華一揆",
+            "一向一揆"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-19",
+            "jtk-21"
+          ]
+        },
+        {
+          "no": "23",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "寺院法度",
+            "本末制度"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-24"
+          ]
+        },
+        {
+          "no": "24",
+          "points": 3,
+          "form": "choice",
+          "answer": "1（守護は在京）",
+          "keys": [
+            "守護",
+            "分国法",
+            "惣無事令"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-18",
+            "jtk-21",
+            "jtk-22"
+          ]
+        },
+        {
+          "no": "25",
+          "points": 3,
+          "form": "order",
+          "answer": "4（Ⅱ―Ⅲ―Ⅰ）",
+          "keys": [
+            "一国一城令",
+            "末期養子",
+            "上げ米"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-24",
+            "jtk-26",
+            "jtk-29"
+          ]
+        },
+        {
+          "no": "26",
+          "points": 3,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "専売制",
+            "琉球"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-31"
+          ]
+        },
+        {
+          "no": "27",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "版籍奉還",
+            "廃藩置県"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-35"
+          ]
+        },
+        {
+          "no": "28",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "開港",
+            "三都",
+            "城下町"
+          ],
+          "material": "table",
+          "units": [
+            "jtk-33",
+            "jtk-41"
+          ]
+        },
+        {
+          "no": "29",
+          "points": 3,
+          "form": "choice",
+          "answer": "2（あ・え）",
+          "keys": [
+            "加藤高明",
+            "普通選挙法"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-42"
+          ]
+        },
+        {
+          "no": "30",
+          "points": 3,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "普通選挙法",
+            "青年訓練所"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-43",
+            "jtk-42"
+          ]
+        },
+        {
+          "no": "31",
+          "points": 3,
+          "form": "choice",
+          "answer": "3（トーキー）",
+          "keys": [
+            "ラジオ放送",
+            "円本",
+            "トーキー",
+            "総合雑誌"
+          ],
+          "material": "none",
+          "units": [
+            "jtk-42"
+          ]
+        },
+        {
+          "no": "32",
+          "points": 3,
+          "form": "order",
+          "answer": "4",
+          "keys": [
+            "農山漁村経済更生運動",
+            "満蒙開拓"
+          ],
+          "material": "document",
+          "units": [
+            "jtk-43",
+            "jtk-44"
+          ]
+        },
+        {
+          "no": "33",
+          "points": 3,
+          "form": "read",
+          "answer": "4（あ―X い―Z）",
+          "keys": [
+            "農業基本法",
+            "集団就職"
+          ],
+          "material": "table",
+          "units": [
+            "jtk-49"
+          ]
+        }
+      ]
+    },
+    "t8-phy": {
+      "subject": "physics",
+      "year": "令和8年度",
+      "name": "令和8年度 大学入学共通テスト 追試験「物理」",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017587.pdf",
+      "answerUrl": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006092.pdf",
+      "items": [
+        {
+          "no": "1",
+          "points": 5,
+          "form": "read",
+          "answer": "5（変化しない）",
+          "keys": [
+            "重心",
+            "力のモーメント"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-14"
+          ]
+        },
+        {
+          "no": "2",
+          "points": 5,
+          "form": "choice",
+          "answer": "2（Z−1・N−3）",
+          "keys": [
+            "α崩壊",
+            "β崩壊"
+          ],
+          "material": "none",
+          "units": [
+            "phy-32"
+          ]
+        },
+        {
+          "no": "3",
+          "points": 5,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "運動エネルギーの平均",
+            "速さの2乗の平均"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-19"
+          ]
+        },
+        {
+          "no": "4",
+          "points": 5,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "屈折率",
+            "分散"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-23"
+          ]
+        },
+        {
+          "no": "5",
+          "points": 5,
+          "form": "calc",
+          "answer": "5",
+          "keys": [
+            "静電気力による位置エネルギー",
+            "クーロンの法則"
+          ],
+          "material": "none",
+          "units": [
+            "phy-25"
+          ],
+          "calc": "クーロン"
+        },
+        {
+          "no": "6",
+          "points": 5,
+          "form": "choice",
+          "answer": "6（動・正・負）",
+          "keys": [
+            "動摩擦力"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-04",
+            "phy-05"
+          ]
+        },
+        {
+          "no": "7",
+          "points": 4,
+          "form": "calc",
+          "answer": "4",
+          "keys": [
+            "相対加速度",
+            "運動方程式"
+          ],
+          "material": "none",
+          "units": [
+            "phy-05"
+          ],
+          "calc": "運動方程式"
+        },
+        {
+          "no": "8",
+          "points": 4,
+          "form": "calc",
+          "answer": "5",
+          "keys": [
+            "運動量保存"
+          ],
+          "material": "none",
+          "units": [
+            "phy-15"
+          ],
+          "calc": "運動量"
+        },
+        {
+          "no": "9",
+          "points": 4,
+          "form": "choice",
+          "answer": "1（a と b）",
+          "keys": [
+            "X線",
+            "電離作用"
+          ],
+          "material": "none",
+          "units": [
+            "phy-31"
+          ]
+        },
+        {
+          "no": "10",
+          "points": 4,
+          "form": "calc",
+          "answer": "3",
+          "keys": [
+            "ブラッグの条件"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-31"
+          ],
+          "calc": "ブラッグ"
+        },
+        {
+          "no": "11",
+          "points": 4,
+          "form": "read",
+          "answer": "2（小さくなり・変わらない）",
+          "keys": [
+            "最短波長",
+            "固有X線"
+          ],
+          "material": "graph",
+          "units": [
+            "phy-31"
+          ]
+        },
+        {
+          "no": "12",
+          "points": 5,
+          "form": "calc",
+          "answer": "5",
+          "keys": [
+            "ボイル・シャルルの法則"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-19"
+          ],
+          "calc": "ボイル・シャルル"
+        },
+        {
+          "no": "13",
+          "points": 4,
+          "form": "choice",
+          "answer": "7（負・正）",
+          "keys": [
+            "断熱変化",
+            "内部エネルギー"
+          ],
+          "material": "none",
+          "units": [
+            "phy-20"
+          ]
+        },
+        {
+          "no": "14",
+          "points": 4,
+          "form": "calc",
+          "answer": "4",
+          "keys": [
+            "定圧変化",
+            "状態方程式"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-20"
+          ],
+          "calc": "定圧"
+        },
+        {
+          "no": "15",
+          "points": 4,
+          "form": "calc",
+          "answer": "3",
+          "keys": [
+            "定圧モル比熱",
+            "内部エネルギー"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-20"
+          ],
+          "calc": "定圧"
+        },
+        {
+          "no": "16",
+          "points": 4,
+          "form": "choice",
+          "answer": "6",
+          "keys": [
+            "断熱変化",
+            "等温変化"
+          ],
+          "material": "none",
+          "units": [
+            "phy-20"
+          ]
+        },
+        {
+          "no": "17",
+          "points": 4,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "断熱変化",
+            "等温変化",
+            "定圧変化"
+          ],
+          "material": "graph",
+          "units": [
+            "phy-20"
+          ]
+        },
+        {
+          "no": "18",
+          "points": 5,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "ソレノイド",
+            "磁場"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-28"
+          ]
+        },
+        {
+          "no": "19",
+          "points": 5,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "ファラデーの電磁誘導の法則",
+            "レンツの法則"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-29"
+          ]
+        },
+        {
+          "no": "20",
+          "points": 5,
+          "form": "read",
+          "answer": "6",
+          "keys": [
+            "自己誘導",
+            "交流"
+          ],
+          "material": "graph",
+          "units": [
+            "phy-29",
+            "phy-30"
+          ]
+        },
+        {
+          "no": "21",
+          "points": 5,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "リアクタンス",
+            "キルヒホッフの法則"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-30",
+            "phy-27"
+          ]
+        },
+        {
+          "no": "22",
+          "points": 5,
+          "form": "calc",
+          "answer": "4",
+          "keys": [
+            "自己インダクタンス"
+          ],
+          "material": "none",
+          "units": [
+            "phy-29",
+            "phy-30"
+          ],
+          "calc": "自己インダクタンス"
+        }
+      ]
+    },
+    "t7-phy": {
+      "subject": "physics",
+      "year": "令和7年度",
+      "name": "令和7年度 大学入学共通テスト 追試験「物理」",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006000.pdf",
+      "answerUrl": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005246.pdf",
+      "items": [
+        {
+          "no": "1",
+          "points": 3,
+          "form": "calc",
+          "answer": "3",
+          "keys": [
+            "等速円運動",
+            "向心力",
+            "垂直抗力"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-16"
+          ],
+          "calc": "向心"
+        },
+        {
+          "no": "2",
+          "points": 2,
+          "form": "calc",
+          "answer": "4",
+          "keys": [
+            "等速円運動",
+            "向心力"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-16"
+          ],
+          "calc": "向心"
+        },
+        {
+          "no": "3",
+          "points": 5,
+          "form": "choice",
+          "answer": "6",
+          "keys": [
+            "薄膜の干渉",
+            "固定端反射"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-24"
+          ]
+        },
+        {
+          "no": "4",
+          "points": 5,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "ドップラー効果"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-22"
+          ]
+        },
+        {
+          "no": "5",
+          "points": 5,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "電流が磁場から受ける力",
+            "フレミング"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-28"
+          ]
+        },
+        {
+          "no": "6",
+          "points": 5,
+          "form": "calc",
+          "answer": "5",
+          "keys": [
+            "エネルギー準位",
+            "バルマー系列"
+          ],
+          "material": "none",
+          "units": [
+            "phy-32",
+            "phy-31"
+          ],
+          "calc": "エネルギー準位"
+        },
+        {
+          "no": "7",
+          "points": 5,
+          "form": "choice",
+          "answer": "6",
+          "keys": [
+            "弾性衝突",
+            "運動量保存"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-15"
+          ]
+        },
+        {
+          "no": "8",
+          "points": 5,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "弾性衝突",
+            "反発係数"
+          ],
+          "material": "none",
+          "units": [
+            "phy-15"
+          ]
+        },
+        {
+          "no": "9",
+          "points": 5,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "相対速度",
+            "弾性衝突"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-15",
+            "phy-01"
+          ]
+        },
+        {
+          "no": "10",
+          "points": 5,
+          "form": "calc",
+          "answer": "3",
+          "keys": [
+            "万有引力による位置エネルギー",
+            "力学的エネルギー"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-18"
+          ],
+          "calc": "万有引力"
+        },
+        {
+          "no": "11",
+          "points": 5,
+          "form": "calc",
+          "answer": "7",
+          "keys": [
+            "相対速度",
+            "スイングバイ"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-18",
+            "phy-15"
+          ],
+          "calc": "相対速度"
+        },
+        {
+          "no": "12",
+          "points": 4,
+          "form": "choice",
+          "answer": "5",
+          "keys": [
+            "凹面鏡",
+            "実像"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-23"
+          ]
+        },
+        {
+          "no": "13",
+          "points": 4,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "凹面鏡",
+            "虚像"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-23"
+          ]
+        },
+        {
+          "no": "14",
+          "points": 4,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "凹面鏡",
+            "倍率"
+          ],
+          "material": "graph",
+          "units": [
+            "phy-23"
+          ]
+        },
+        {
+          "no": "15",
+          "points": 5,
+          "form": "calc",
+          "answer": "5",
+          "keys": [
+            "定積変化",
+            "内部エネルギー"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-20"
+          ],
+          "calc": "定積"
+        },
+        {
+          "no": "16",
+          "points": 4,
+          "form": "calc",
+          "answer": "7",
+          "keys": [
+            "定圧変化",
+            "状態方程式"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-20"
+          ],
+          "calc": "定圧"
+        },
+        {
+          "no": "17",
+          "points": 4,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "断熱変化",
+            "等温変化"
+          ],
+          "material": "diagram",
+          "units": [
+            "phy-20"
+          ]
+        },
+        {
+          "no": "18",
+          "points": 5,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "電位",
+            "一様な電場"
+          ],
+          "material": "graph",
+          "units": [
+            "phy-25"
+          ]
+        },
+        {
+          "no": "19",
+          "points": 5,
+          "form": "choice",
+          "answer": "5",
+          "keys": [
+            "静電気力",
+            "仕事",
+            "電位差"
+          ],
+          "material": "none",
+          "units": [
+            "phy-25"
+          ]
+        },
+        {
+          "no": "20",
+          "points": 5,
+          "form": "calc",
+          "answer": "6",
+          "keys": [
+            "光電効果",
+            "エネルギー保存"
+          ],
+          "material": "none",
+          "units": [
+            "phy-31"
+          ],
+          "calc": "光電"
+        },
+        {
+          "no": "21",
+          "points": 5,
+          "form": "choice",
+          "answer": "5",
+          "keys": [
+            "光電効果",
+            "仕事関数"
+          ],
+          "material": "none",
+          "units": [
+            "phy-31"
+          ]
+        },
+        {
+          "no": "22",
+          "points": 2,
+          "form": "read",
+          "answer": "5",
+          "keys": [
+            "阻止電圧",
+            "プランク定数"
+          ],
+          "material": "graph",
+          "units": [
+            "phy-31"
+          ]
+        },
+        {
+          "no": "23",
+          "points": 3,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "仕事関数",
+            "限界振動数"
+          ],
+          "material": "graph",
+          "units": [
+            "phy-31"
+          ]
+        }
+      ]
+    },
+    "t8-chm": {
+      "subject": "chemistry",
+      "year": "令和8年度",
+      "name": "令和8年度 大学入学共通テスト 追試験「化学」",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017586.pdf",
+      "answerUrl": "https://www.dnc.ac.jp/albums/abm.php?d=798&f=abm00006093.pdf",
+      "items": [
+        {
+          "no": "1",
+          "points": 3,
+          "form": "choice",
+          "answer": "2（二酸化ケイ素）",
+          "keys": [
+            "共有結合の結晶",
+            "二酸化ケイ素"
+          ],
+          "material": "none",
+          "units": [
+            "chm-07"
+          ]
+        },
+        {
+          "no": "2",
+          "points": 3,
+          "form": "calc",
+          "answer": "5",
+          "keys": [
+            "浸透圧",
+            "電離"
+          ],
+          "material": "none",
+          "units": [
+            "chm-18"
+          ],
+          "calc": "浸透圧"
+        },
+        {
+          "no": "3",
+          "points": 3,
+          "form": "calc",
+          "answer": "1",
+          "keys": [
+            "質量パーセント濃度",
+            "モル濃度"
+          ],
+          "material": "none",
+          "units": [
+            "chm-08"
+          ],
+          "calc": "質量パーセント濃度"
+        },
+        {
+          "no": "4",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "実在気体",
+            "分子間力"
+          ],
+          "material": "graph",
+          "units": [
+            "chm-15"
+          ]
+        },
+        {
+          "no": "5",
+          "points": 4,
+          "form": "calc",
+          "answer": "1",
+          "keys": [
+            "気体の状態方程式"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-15"
+          ],
+          "calc": "状態方程式"
+        },
+        {
+          "no": "6",
+          "points": 4,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "気体の状態方程式",
+            "蒸気圧"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-15",
+            "chm-14"
+          ]
+        },
+        {
+          "no": "7",
+          "points": 3,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "反応速度",
+            "活性化エネルギー",
+            "触媒"
+          ],
+          "material": "none",
+          "units": [
+            "chm-22"
+          ]
+        },
+        {
+          "no": "8",
+          "points": 3,
+          "form": "calc",
+          "answer": "2",
+          "keys": [
+            "水のイオン積",
+            "pH"
+          ],
+          "material": "none",
+          "units": [
+            "chm-10",
+            "chm-24"
+          ],
+          "calc": "水のイオン積"
+        },
+        {
+          "no": "9",
+          "points": 4,
+          "form": "calc",
+          "answer": "2",
+          "keys": [
+            "溶解度積"
+          ],
+          "material": "none",
+          "units": [
+            "chm-24",
+            "chm-17"
+          ],
+          "calc": "溶解度積"
+        },
+        {
+          "no": "10",
+          "points": 3,
+          "form": "calc",
+          "answer": "4",
+          "keys": [
+            "反応エンタルピー",
+            "ヘスの法則"
+          ],
+          "material": "none",
+          "units": [
+            "chm-19"
+          ],
+          "calc": "ヘス"
+        },
+        {
+          "no": "11",
+          "points": 3,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "燃焼エンタルピー"
+          ],
+          "material": "graph",
+          "units": [
+            "chm-19"
+          ]
+        },
+        {
+          "no": "12",
+          "points": 4,
+          "form": "calc",
+          "answer": "2",
+          "keys": [
+            "燃料電池",
+            "ファラデー定数"
+          ],
+          "material": "none",
+          "units": [
+            "chm-20"
+          ],
+          "calc": "燃料電池"
+        },
+        {
+          "no": "13",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "乾燥剤",
+            "塩化カルシウム"
+          ],
+          "material": "none",
+          "units": [
+            "chm-25"
+          ]
+        },
+        {
+          "no": "14",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "黒鉛",
+            "活性炭",
+            "鉛"
+          ],
+          "material": "none",
+          "units": [
+            "chm-25",
+            "chm-26"
+          ]
+        },
+        {
+          "no": "15",
+          "points": 3,
+          "form": "calc",
+          "answer": "5",
+          "keys": [
+            "化学反応式",
+            "物質量"
+          ],
+          "material": "none",
+          "units": [
+            "chm-09"
+          ],
+          "calc": "物質量"
+        },
+        {
+          "no": "16",
+          "points": 4,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "アルカリ土類金属",
+            "水酸化カルシウム"
+          ],
+          "material": "none",
+          "units": [
+            "chm-26"
+          ]
+        },
+        {
+          "no": "17",
+          "points": 3,
+          "form": "calc",
+          "answer": "1",
+          "keys": [
+            "化学反応式",
+            "物質量"
+          ],
+          "material": "none",
+          "units": [
+            "chm-09"
+          ],
+          "calc": "物質量"
+        },
+        {
+          "no": "18",
+          "points": 4,
+          "form": "calc",
+          "answer": "8",
+          "keys": [
+            "溶融塩電解",
+            "ファラデー定数"
+          ],
+          "material": "none",
+          "units": [
+            "chm-21"
+          ],
+          "calc": "ファラデー"
+        },
+        {
+          "no": "19",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "不斉炭素原子",
+            "付加反応"
+          ],
+          "material": "none",
+          "units": [
+            "chm-28"
+          ]
+        },
+        {
+          "no": "20",
+          "points": 2,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "付加反応",
+            "プロピレン"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-28"
+          ]
+        },
+        {
+          "no": "21",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "アミノ基",
+            "エステル結合"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-29",
+            "chm-30"
+          ]
+        },
+        {
+          "no": "22",
+          "points": 2,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "キシレン"
+          ],
+          "material": "none",
+          "units": [
+            "chm-30"
+          ]
+        },
+        {
+          "no": "23",
+          "points": 2,
+          "form": "choice",
+          "answer": "5",
+          "keys": [
+            "クレゾール"
+          ],
+          "material": "none",
+          "units": [
+            "chm-30"
+          ]
+        },
+        {
+          "no": "24",
+          "points": 2,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "ジクロロベンゼン"
+          ],
+          "material": "none",
+          "units": [
+            "chm-30"
+          ]
+        },
+        {
+          "no": "25",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "フタル酸",
+            "異性体"
+          ],
+          "material": "none",
+          "units": [
+            "chm-30"
+          ]
+        },
+        {
+          "no": "26",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "ヌクレオチド",
+            "リボース"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-32"
+          ]
+        },
+        {
+          "no": "27",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "展性",
+            "延性",
+            "自由電子"
+          ],
+          "material": "none",
+          "units": [
+            "chm-07",
+            "chm-27"
+          ]
+        },
+        {
+          "no": "28",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "両性金属",
+            "水酸化物"
+          ],
+          "material": "none",
+          "units": [
+            "chm-27"
+          ]
+        },
+        {
+          "no": "29",
+          "points": 4,
+          "form": "calc",
+          "answer": "3",
+          "keys": [
+            "物質量",
+            "気体の状態方程式"
+          ],
+          "material": "none",
+          "units": [
+            "chm-15",
+            "chm-08"
+          ],
+          "calc": "状態方程式"
+        },
+        {
+          "no": "30",
+          "points": 3,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "加硫",
+            "エボナイト"
+          ],
+          "material": "none",
+          "units": [
+            "chm-31"
+          ]
+        },
+        {
+          "no": "31",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "ポリイソプレン",
+            "シス形"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-31"
+          ]
+        },
+        {
+          "no": "32",
+          "points": 4,
+          "form": "calc",
+          "answer": "5",
+          "keys": [
+            "スチレン-ブタジエンゴム",
+            "付加反応"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-31"
+          ],
+          "calc": "ゴム"
+        }
+      ]
+    },
+    "t7-chm": {
+      "subject": "chemistry",
+      "year": "令和7年度",
+      "name": "令和7年度 大学入学共通テスト 追試験「化学」",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00006002.pdf",
+      "answerUrl": "https://www.dnc.ac.jp/albums/abm.php?d=741&f=abm00005244.pdf",
+      "items": [
+        {
+          "no": "1",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "原子半径",
+            "イオン半径"
+          ],
+          "material": "none",
+          "units": [
+            "chm-04",
+            "chm-05"
+          ]
+        },
+        {
+          "no": "2",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "単位格子",
+            "配位数"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-16"
+          ]
+        },
+        {
+          "no": "3",
+          "points": 4,
+          "form": "read",
+          "answer": "2",
+          "keys": [
+            "飽和蒸気圧",
+            "気液平衡"
+          ],
+          "material": "graph",
+          "units": [
+            "chm-14"
+          ]
+        },
+        {
+          "no": "4",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "質量モル濃度",
+            "モル濃度"
+          ],
+          "material": "none",
+          "units": [
+            "chm-18",
+            "chm-08"
+          ]
+        },
+        {
+          "no": "5",
+          "points": 3,
+          "form": "calc",
+          "answer": "3",
+          "keys": [
+            "凝固点降下",
+            "電離"
+          ],
+          "material": "none",
+          "units": [
+            "chm-18"
+          ],
+          "calc": "凝固点降下"
+        },
+        {
+          "no": "6",
+          "points": 4,
+          "form": "read",
+          "answer": "1",
+          "keys": [
+            "過冷却",
+            "凝固点降下"
+          ],
+          "material": "graph",
+          "units": [
+            "chm-18"
+          ]
+        },
+        {
+          "no": "7",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "アルカリ金属",
+            "ハロゲン化水素"
+          ],
+          "material": "none",
+          "units": [
+            "chm-25",
+            "chm-26"
+          ]
+        },
+        {
+          "no": "8",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "二酸化硫黄",
+            "酸化数"
+          ],
+          "material": "none",
+          "units": [
+            "chm-25",
+            "chm-12"
+          ]
+        },
+        {
+          "no": "9",
+          "points": 3,
+          "form": "choice",
+          "answer": "7",
+          "keys": [
+            "硫酸バリウム",
+            "沈殿"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-26"
+          ]
+        },
+        {
+          "no": "10",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "ボーキサイト",
+            "両性"
+          ],
+          "material": "none",
+          "units": [
+            "chm-26"
+          ]
+        },
+        {
+          "no": "11",
+          "points": 4,
+          "form": "calc",
+          "answer": "5",
+          "keys": [
+            "溶融塩電解",
+            "ファラデー定数"
+          ],
+          "material": "none",
+          "units": [
+            "chm-21",
+            "chm-26"
+          ],
+          "calc": "ファラデー"
+        },
+        {
+          "no": "12",
+          "points": 4,
+          "form": "calc",
+          "answer": "1",
+          "keys": [
+            "ミョウバン",
+            "物質量"
+          ],
+          "material": "none",
+          "units": [
+            "chm-26",
+            "chm-08"
+          ],
+          "calc": "物質量"
+        },
+        {
+          "no": "13",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "付加反応",
+            "シス-トランス異性体"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-28"
+          ]
+        },
+        {
+          "no": "14",
+          "points": 4,
+          "form": "choice",
+          "answer": "5",
+          "keys": [
+            "シクロアルカン",
+            "臭素"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-28"
+          ]
+        },
+        {
+          "no": "15",
+          "points": 3,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "熱硬化性樹脂",
+            "アラミド繊維",
+            "メラミン樹脂"
+          ],
+          "material": "none",
+          "units": [
+            "chm-31"
+          ]
+        },
+        {
+          "no": "16",
+          "points": 3,
+          "form": "choice",
+          "answer": "5",
+          "keys": [
+            "第一級アルコール",
+            "エステル"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-29"
+          ]
+        },
+        {
+          "no": "17",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "飽和脂肪酸",
+            "不飽和脂肪酸"
+          ],
+          "material": "graph",
+          "units": [
+            "chm-29"
+          ]
+        },
+        {
+          "no": "18",
+          "points": 4,
+          "form": "read",
+          "answer": "4",
+          "keys": [
+            "油脂",
+            "不飽和脂肪酸"
+          ],
+          "material": "graph",
+          "units": [
+            "chm-29"
+          ]
+        },
+        {
+          "no": "19",
+          "points": 2,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "酸化カルシウム",
+            "水酸化カルシウム",
+            "炭酸カルシウム"
+          ],
+          "material": "none",
+          "units": [
+            "chm-26"
+          ]
+        },
+        {
+          "no": "20-21",
+          "points": 3,
+          "form": "calc",
+          "answer": "5・2",
+          "keys": [
+            "pH",
+            "水のイオン積"
+          ],
+          "material": "none",
+          "units": [
+            "chm-10",
+            "chm-24"
+          ],
+          "calc": "pH"
+        },
+        {
+          "no": "22",
+          "points": 3,
+          "form": "calc",
+          "answer": "5",
+          "keys": [
+            "化学反応式",
+            "物質量"
+          ],
+          "material": "none",
+          "units": [
+            "chm-27",
+            "chm-09"
+          ],
+          "calc": "物質量"
+        },
+        {
+          "no": "23",
+          "points": 3,
+          "form": "choice",
+          "answer": "1",
+          "keys": [
+            "還元剤",
+            "半反応式"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-12"
+          ]
+        },
+        {
+          "no": "24",
+          "points": 3,
+          "form": "choice",
+          "answer": "3",
+          "keys": [
+            "酸化",
+            "ケトン"
+          ],
+          "material": "none",
+          "units": [
+            "chm-29"
+          ]
+        },
+        {
+          "no": "25",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "ジアゾ化",
+            "カップリング"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-30"
+          ]
+        },
+        {
+          "no": "26",
+          "points": 3,
+          "form": "choice",
+          "answer": "4",
+          "keys": [
+            "アゾ化合物",
+            "メチルオレンジ"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-30",
+            "chm-10"
+          ]
+        },
+        {
+          "no": "27",
+          "points": 3,
+          "form": "calc",
+          "answer": "3",
+          "keys": [
+            "燃焼エンタルピー",
+            "ヘスの法則"
+          ],
+          "material": "none",
+          "units": [
+            "chm-19"
+          ],
+          "calc": "ヘス"
+        },
+        {
+          "no": "28",
+          "points": 4,
+          "form": "calc",
+          "answer": "4",
+          "keys": [
+            "炭酸ナトリウム",
+            "中和滴定"
+          ],
+          "material": "graph",
+          "units": [
+            "chm-11",
+            "chm-24"
+          ],
+          "calc": "滴定"
+        },
+        {
+          "no": "29",
+          "points": 3,
+          "form": "read",
+          "answer": "3",
+          "keys": [
+            "化学平衡",
+            "平衡定数"
+          ],
+          "material": "graph",
+          "units": [
+            "chm-23"
+          ]
+        },
+        {
+          "no": "30",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "イオン交換膜",
+            "イオン交換樹脂"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-21",
+            "chm-31"
+          ]
+        },
+        {
+          "no": "31",
+          "points": 3,
+          "form": "choice",
+          "answer": "2",
+          "keys": [
+            "イオン交換膜",
+            "電気分解"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-21"
+          ]
+        },
+        {
+          "no": "32",
+          "points": 4,
+          "form": "calc",
+          "answer": "6",
+          "keys": [
+            "ファラデー定数",
+            "電気分解"
+          ],
+          "material": "diagram",
+          "units": [
+            "chm-21"
+          ],
+          "calc": "ファラデー"
+        }
+      ]
+    }
+  },
+  "baseline": {
+    "fingerprint": "9f34123523e902120c2555298442ab7dba9a30433dc7d62a13b48774d4e447c6",
+    "scores": {
+      "t8-geo": 70.5,
+      "t7-geo": 58.5,
+      "t8-jhs": 41.5,
+      "t7-jhs": 68.5,
+      "t8-phy": 93.5,
+      "t7-phy": 79.3,
+      "t8-chm": 85,
+      "t7-chm": 92
+    }
+  },
+  "measured": {
+    "note": "2026-12-05、本試験8回の改善（語句57語・問題35問）を終えたあとに初めて読み、そのまま測った。この8回からは何も足していないので、汚染のない見込み点である。満点でない小問は、要る語がアプリにない（社会に多い）か、資料を読む小問の単元に同じ型の図の問題がないもの。",
+    "scores": {
+      "t8-geo": 70.5,
+      "t7-geo": 58.5,
+      "t8-jhs": 41.5,
+      "t7-jhs": 68.5,
+      "t8-phy": 93.5,
+      "t7-phy": 79.3,
+      "t8-chm": 85,
+      "t7-chm": 92
+    },
+    "misses": {
+      "t8-geo": [
+        [
+          "3",
+          3,
+          0,
+          "ない：娯楽"
+        ],
+        [
+          "4",
+          3,
+          0,
+          "ない：スキー場"
+        ],
+        [
+          "5",
+          3,
+          0,
+          "ない：陸繋島"
+        ],
+        [
+          "6",
+          3,
+          0.5,
+          "単元（gtk-08・gso-20）にdocumentの図の問題がない"
+        ],
+        [
+          "18",
+          4,
+          0,
+          "ない：資本財"
+        ],
+        [
+          "19",
+          3,
+          0,
+          "ない：特許"
+        ],
+        [
+          "24",
+          4,
+          0,
+          "ない：県庁所在地"
+        ],
+        [
+          "25",
+          3,
+          0.5,
+          "要点にあるだけで、語句・問題で問われない：老年人口／単元（gso-15・gtk-29）にmapの図の問題がない"
+        ],
+        [
+          "26",
+          3,
+          0,
+          "ない：有袋類"
+        ],
+        [
+          "28",
+          4,
+          0.5,
+          "単元（gtk-28）にgraphの図の問題がない"
+        ],
+        [
+          "29",
+          3,
+          0.5,
+          "単元（gtk-27）にgraphの図の問題がない"
+        ]
+      ],
+      "t7-geo": [
+        [
+          "3",
+          4,
+          0,
+          "ない：モロコシ"
+        ],
+        [
+          "6",
+          3,
+          0,
+          "ない：本州四国連絡橋"
+        ],
+        [
+          "7",
+          3,
+          0,
+          "ない：農業産出額"
+        ],
+        [
+          "8",
+          3,
+          0,
+          "ない：地場産業"
+        ],
+        [
+          "11",
+          4,
+          0.5,
+          "単元（gtk-02）にgraphの図の問題がない"
+        ],
+        [
+          "12",
+          3,
+          0.5,
+          "要点にあるだけで、語句・問題で問われない：山火事"
+        ],
+        [
+          "14",
+          3,
+          0,
+          "ない：盛土・切土"
+        ],
+        [
+          "15",
+          3,
+          0,
+          "ない：土地生産性"
+        ],
+        [
+          "19",
+          3,
+          0.5,
+          "単元（gtk-09）にmapの図の問題がない"
+        ],
+        [
+          "20",
+          4,
+          0,
+          "ない：輸送機械"
+        ],
+        [
+          "22",
+          3,
+          0,
+          "ない：中枢管理機能"
+        ],
+        [
+          "23",
+          4,
+          0,
+          "ない：単身世帯"
+        ],
+        [
+          "24",
+          3,
+          0,
+          "ない：社会増減・自然増減"
+        ],
+        [
+          "26",
+          3,
+          0.5,
+          "単元（gtk-25）にgraphの図の問題がない"
+        ],
+        [
+          "29",
+          4,
+          0.5,
+          "単元（gtk-25）にgraphの図の問題がない"
+        ]
+      ],
+      "t8-jhs": [
+        [
+          "3",
+          3,
+          0,
+          "ない：メッカ"
+        ],
+        [
+          "7",
+          3,
+          0,
+          "ない：シェンゲン協定"
+        ],
+        [
+          "8",
+          3,
+          0,
+          "ない：巡礼"
+        ],
+        [
+          "9",
+          3,
+          0,
+          "ない：盟神探湯"
+        ],
+        [
+          "10",
+          3,
+          0.5,
+          "単元（jtk-21）にdocumentの図の問題がない"
+        ],
+        [
+          "11",
+          3,
+          0.5,
+          "要点にあるだけで、語句・問題で問われない：服忌令"
+        ],
+        [
+          "12",
+          3,
+          0,
+          "ない：罪刑法定主義"
+        ],
+        [
+          "14",
+          3,
+          0,
+          "ない：運脚"
+        ],
+        [
+          "15",
+          3,
+          0,
+          "ない：延喜式・輪島塗"
+        ],
+        [
+          "16",
+          3,
+          0,
+          "ない：市司"
+        ],
+        [
+          "17",
+          3,
+          0,
+          "ない：漆紙文書"
+        ],
+        [
+          "19",
+          3,
+          0,
+          "ない：軍事貴族"
+        ],
+        [
+          "20",
+          3,
+          0.5,
+          "単元（jtk-20・jtk-10・jtk-17）にdiagramの図の問題がない"
+        ],
+        [
+          "21",
+          3,
+          0,
+          "ない：百人一首"
+        ],
+        [
+          "22",
+          3,
+          0.5,
+          "要点にあるだけで、語句・問題で問われない：中先代の乱"
+        ],
+        [
+          "25",
+          3,
+          0,
+          "ない：采覧異言"
+        ],
+        [
+          "26",
+          3,
+          0,
+          "ない：相対済し令"
+        ],
+        [
+          "27",
+          3,
+          0.5,
+          "単元（jtk-31）にdocumentの図の問題がない"
+        ],
+        [
+          "28",
+          3,
+          0,
+          "ない：田中勝介"
+        ],
+        [
+          "29",
+          3,
+          0,
+          "ない：悲田院"
+        ],
+        [
+          "31",
+          3,
+          0,
+          "ない：結核"
+        ],
+        [
+          "32",
+          3,
+          0.5,
+          "単元（jtk-49）にdocumentの図の問題がない"
+        ],
+        [
+          "33",
+          3,
+          0.5,
+          "単元（jtk-50・jtk-52）にdocumentの図の問題がない"
+        ]
+      ],
+      "t7-jhs": [
+        [
+          "1",
+          3,
+          0.5,
+          "単元（hso-05）にdocumentの図の問題がない"
+        ],
+        [
+          "2",
+          3,
+          0.5,
+          "単元（jtk-49・jtk-50）にgraphの図の問題がない"
+        ],
+        [
+          "9",
+          3,
+          0,
+          "ない：直垂"
+        ],
+        [
+          "11",
+          3,
+          0,
+          "ない：大蔵永常"
+        ],
+        [
+          "12",
+          3,
+          0,
+          "ない：札幌農学校・地方改良運動"
+        ],
+        [
+          "13",
+          3,
+          0,
+          "ない：バサラ"
+        ],
+        [
+          "16",
+          3,
+          0,
+          "ない：阿倍比羅夫"
+        ],
+        [
+          "23",
+          3,
+          0,
+          "ない：本末制度"
+        ],
+        [
+          "24",
+          3,
+          0,
+          "ない：惣無事令"
+        ],
+        [
+          "26",
+          3,
+          0.5,
+          "単元（jtk-31）にdocumentの図の問題がない"
+        ],
+        [
+          "30",
+          3,
+          0,
+          "ない：青年訓練所"
+        ],
+        [
+          "32",
+          3,
+          0,
+          "ない：農山漁村経済更生運動"
+        ]
+      ],
+      "t8-phy": [
+        [
+          "1",
+          5,
+          0.5,
+          "単元（phy-14）にdiagramの図の問題がない"
+        ],
+        [
+          "10",
+          4,
+          0,
+          "ない：ブラッグの条件"
+        ]
+      ],
+      "t7-phy": [
+        [
+          "6",
+          5,
+          0.25,
+          "単元に「エネルギー準位」を計算する問題がない"
+        ],
+        [
+          "11",
+          5,
+          0,
+          "ない：スイングバイ"
+        ],
+        [
+          "12",
+          4,
+          0,
+          "ない：凹面鏡"
+        ],
+        [
+          "13",
+          4,
+          0,
+          "ない：凹面鏡"
+        ],
+        [
+          "14",
+          4,
+          0,
+          "ない：凹面鏡"
+        ]
+      ],
+      "t8-chm": [
+        [
+          "14",
+          3,
+          0,
+          "ない：活性炭"
+        ],
+        [
+          "24",
+          2,
+          0,
+          "ない：ジクロロベンゼン"
+        ],
+        [
+          "30",
+          3,
+          0,
+          "ない：加硫・エボナイト"
+        ],
+        [
+          "31",
+          3,
+          0,
+          "ない：ポリイソプレン"
+        ],
+        [
+          "32",
+          4,
+          0,
+          "ない：スチレン-ブタジエンゴム"
+        ]
+      ],
+      "t7-chm": [
+        [
+          "7",
+          3,
+          0.5,
+          "要点にあるだけで、語句・問題で問われない：ハロゲン化水素"
+        ],
+        [
+          "15",
+          3,
+          0,
+          "ない：アラミド繊維"
+        ],
+        [
+          "17",
+          3,
+          0.5,
+          "単元（chm-29）にgraphの図の問題がない"
+        ],
+        [
+          "18",
+          4,
+          0.5,
+          "単元（chm-29）にgraphの図の問題がない"
+        ]
+      ]
+    }
+  }
+}

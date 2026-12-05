@@ -18,6 +18,8 @@
 //   node scripts/checks/high-common-test-score.mjs --stamp-baseline … 作業前の見込み点と小問の指紋を押す（最初の1回だけ）
 //   node scripts/checks/high-common-test-score.mjs --min 90         … どの回も90点以上かを確かめる
 //   node scripts/checks/high-common-test-score.mjs --stamp-measured … 作業後の見込み点と、満点でない小問とその理由を measured に押す
+//   どれも --fresh をつけると、改善のあとに初めて読んだ追試験8回（docs/audits/high-common-test-fresh.json）で同じことをする。
+//   追試験の8回は、本試験の8回の改善を終えてから読んだので、汚染のない見込み点になる（追試験からは問題も語句も作らない）。
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -25,6 +27,8 @@ import * as subjects from '../../src/data/subjects/index.js'
 
 const ROOT = new URL('../../', import.meta.url)
 export const HIGH_SCORE_PATH = new URL('docs/audits/high-common-test-score.json', ROOT)
+/** 汚染のない見込み点のための、読んでいない追試験8回（令和7・8年度）の台帳。--fresh で測る（requests/2026-12-04-high-school-common-test-100.json の exam-fresh）。 */
+export const HIGH_FRESH_PATH = new URL('docs/audits/high-common-test-fresh.json', ROOT)
 
 /** 試験の科目 → アプリの冊。 */
 export const EXAM_BOOKS = Object.freeze({
@@ -173,7 +177,8 @@ export function highMeasuredRecord(scores) {
 }
 
 function main(args) {
-  const ledger = readHighScore()
+  const path = args.includes('--fresh') ? HIGH_FRESH_PATH : HIGH_SCORE_PATH
+  const ledger = readHighScore(path)
   const problems = highLedgerProblems(ledger)
   const fingerprint = highItemsFingerprint(ledger)
   const scores = highScores(ledger)
@@ -181,12 +186,12 @@ function main(args) {
     if (ledger.baseline) problems.push('作業前の見込み点はもう押してある（押し直さない）')
     else {
       ledger.baseline = { fingerprint, scores: Object.fromEntries(Object.entries(scores).map(([id, score]) => [id, score.total])) }
-      writeFileSync(HIGH_SCORE_PATH, `${JSON.stringify(ledger, null, 2)}\n`)
+      writeFileSync(path, `${JSON.stringify(ledger, null, 2)}\n`)
     }
   }
   if (args.includes('--stamp-measured')) {
     ledger.measured = { note: ledger.measured?.note ?? '', ...highMeasuredRecord(scores) }
-    writeFileSync(HIGH_SCORE_PATH, `${JSON.stringify(ledger, null, 2)}\n`)
+    writeFileSync(path, `${JSON.stringify(ledger, null, 2)}\n`)
   }
   if (!ledger.baseline) problems.push('作業前の見込み点が台帳にない')
   else if (ledger.baseline.fingerprint !== fingerprint) problems.push('小問の中身が、作業前に押した指紋から変わっている')

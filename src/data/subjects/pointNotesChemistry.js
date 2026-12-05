@@ -70,7 +70,12 @@ export const POINT_NOTES_CHEMISTRY = Object.freeze({
     null,
     null,
     null,
-    null,
+    {
+      "mark": [],
+      "add": [
+        "中和滴定では、価数 × モル濃度 × 体積 が酸と塩基で等しいことから、〖濃度のわからない溶液〗のモル濃度を求める。"
+      ]
+    },
     null
   ],
   "chm-09": [
@@ -132,7 +137,12 @@ export const POINT_NOTES_CHEMISTRY = Object.freeze({
   "chm-16": [
     null,
     null,
-    null,
+    {
+      "mark": [],
+      "add": [
+        "面心立方格子の単位格子には、8 × 1/8 ＋ 6 × 1/2 ＝ 〖4個〗の原子がふくまれる。"
+      ]
+    },
     null,
     null,
     null
@@ -171,7 +181,12 @@ export const POINT_NOTES_CHEMISTRY = Object.freeze({
     null,
     null,
     null,
-    null,
+    {
+      "mark": [],
+      "add": [
+        "くり返し充電して使える電池の一つに、負極にカドミウムを使う〖ニッケル・カドミウム電池〗がある。"
+      ]
+    },
     null
   ],
   "chm-21": [
@@ -211,7 +226,13 @@ export const POINT_NOTES_CHEMISTRY = Object.freeze({
     null,
     null,
     null,
-    null,
+    {
+      "mark": [],
+      "add": [
+        "ケイ酸ナトリウムに水を加えて加熱すると〖水ガラス〗になり、これに塩酸を加えるとケイ酸ができる。",
+        "二酸化ケイ素からつくった〖光ファイバー〗は、通信ケーブルに使われる。"
+      ]
+    },
     null
   ],
   "chm-26": [
@@ -239,7 +260,12 @@ export const POINT_NOTES_CHEMISTRY = Object.freeze({
       ]
     },
     null,
-    null,
+    {
+      "mark": [],
+      "add": [
+        "原油の分留では、沸点の低い順に石油ガス・ナフサ・〖灯油〗・軽油・重油が分かれる。"
+      ]
+    },
     null,
     null
   ],
@@ -253,26 +279,62 @@ export const POINT_NOTES_CHEMISTRY = Object.freeze({
   ],
   "chm-30": [
     null,
+    {
+      "mark": [],
+      "add": [
+        "ベンゼンスルホン酸ナトリウムを〖アルカリ融解〗してできたナトリウムフェノキシドに、酸を加えるとフェノールが得られる。"
+      ]
+    },
     null,
-    null,
-    null,
+    {
+      "mark": [],
+      "add": [
+        "ナフタレンを酸化バナジウム（Ⅴ）を触媒として酸化すると、〖無水フタル酸〗ができる。"
+      ]
+    },
     null,
     null
   ],
   "chm-31": [
     null,
+    {
+      "mark": [],
+      "add": [
+        "酢酸ビニルを付加重合させると〖ポリ酢酸ビニル〗ができ、けん化するとポリビニルアルコールになる。"
+      ]
+    },
+    {
+      "mark": [],
+      "add": [
+        "ポリビニルアルコールの −OH 2個を〖アセタール化〗すると、質量は 30 − 18 ＝ 12 ふえる。",
+        "ε-カプロラクタムの〖開環重合〗でナイロン6ができる。"
+      ]
+    },
     null,
-    null,
-    null,
-    null,
+    {
+      "mark": [],
+      "add": [
+        "アセチレンを付加重合させた〖ポリアセチレン〗は、ヨウ素などを加えると電気を通す。"
+      ]
+    },
     null
   ],
   "chm-32": [
+    {
+      "mark": [],
+      "add": [
+        "グルコース2分子からなる〖トレハロース〗は、保湿性があり化粧品に使われる。"
+      ]
+    },
     null,
     null,
     null,
-    null,
-    null,
+    {
+      "mark": [],
+      "add": [
+        "タンパク質の鎖は、水素結合で〖二次構造〗をつくり、システインどうしの〖ジスルフィド結合〗で形が保たれる。"
+      ]
+    },
     null
   ]
 })

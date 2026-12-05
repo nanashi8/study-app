@@ -40,7 +40,7 @@ test('12-05 に書き直した誤りの選択肢は全件読んだ記録が今�
 test('高校の物理・化学の全64単元は全文読んだ記録が今の中身と合う', () => {
   const units = readUnits()
   assert.equal(units.length, 64)
-  assert.equal(units.reduce((sum, unit) => sum + unit.questions.length, 0), 1314)
+  assert.equal(units.reduce((sum, unit) => sum + unit.questions.length, 0), 1314 + 4) // 2026-12-05、化学に共通テストの評価で見つけた抜けを埋めた問題4問（exam-90）
   assert.deepEqual(unitsReport().problems, [])
 })
 

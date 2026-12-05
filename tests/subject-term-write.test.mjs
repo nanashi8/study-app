@@ -19,12 +19,14 @@ test('書いて答えられるのは社会の全語句（中学3冊・高校4冊
   // 2026-12-01 に中学の語句「紫式部」「平清盛」を足した（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-04、高校の地理総合・歴史総合に語句240語を足した（requests/2026-12-04-high-school-common-test-expand.json）。
   // 同じ日、地理探究・日本史探究に語句250語を足した。
-  assert.equal(terms.filter((term) => term.subject === 'social').length, 4890 + 240 + 250)
+  // 2026-12-05、共通テストの評価で見つけた抜けを埋めた社会の語句46語を足した（exam-90）。
+  assert.equal(terms.filter((term) => term.subject === 'social').length, 4890 + 240 + 250 + 46)
   assert.equal(terms.filter((term) => JUNIOR.includes(term.book)).length, 2906)
   // 2026-12-04 に高校の物理の語句468語と化学の語句480語を足した（requests/2026-12-04-high-school-common-test-100.json）。
-  assert.equal(terms.filter((term) => term.subject === 'science').length, 1543)
+  // 2026-12-05、化学に共通テストの評価で見つけた抜けを埋めた語句11語を足した（exam-90）。
+  assert.equal(terms.filter((term) => term.subject === 'science').length, 1543 + 11)
   assert.equal(terms.filter((term) => term.book === 'physics').length, 468)
-  assert.equal(terms.filter((term) => term.book === 'chemistry').length, 480)
+  assert.equal(terms.filter((term) => term.book === 'chemistry').length, 480 + 11)
 })
 
 test('意味の文に語句そのもの（と別の書き方）が入っていない', () => {

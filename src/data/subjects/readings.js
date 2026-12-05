@@ -1271,6 +1271,10 @@ export const BASE_SUBJECT_READINGS = [
   ['李白', 'りはく'],
   ['新撰菟玖波集', 'しんせんつくばしゅう'],
   ['石橋湛山', 'いしばしたんざん'],
+  // 共通テストの評価で見つけた抜けを埋めた文（2026-12-05、requests/2026-12-04-high-school-common-test-100.json の exam-90）
+  ['銛', 'もり'],
+  ['錘', 'おもり'],
+  ['三鷹事件', 'みたかじけん'],
 ]
 
 // 社会の読みにくい語句の読み（socialTermReadings.js）を合わせて1つの辞書にする（requests/2026-12-05-social-term-furigana.json）。

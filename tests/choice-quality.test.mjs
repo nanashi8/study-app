@@ -20,7 +20,8 @@ test('正解だけが目立って長い問題がなく、正解がいちばん�
   assert.equal(report.prominent.length, 0)
   assert.ok(report.longest.length / report.questions.length <= LONGEST_RATE_LIMIT)
   // 2026-12-05 の時点で、社会・理科の選ぶ問題は 7,899問。直す前は目立って長い 1,483問・正解がいちばん長い 3,579問（45.3%）・問題文の言葉が正解にだけ入る 633問だった。
-  assert.equal(report.questions.length, 7899)
+  // 2026-12-05、共通テストの評価で見つけた抜けを埋めた選ぶ問題33問を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
+  assert.equal(report.questions.length, 7899 + 33)
 })
 
 test('目立って長いかの物差しは、正解が誤りのどれよりも長く、いちばん長い誤りの1.5倍以上かつ6字以上長いこと', () => {

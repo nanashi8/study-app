@@ -58,18 +58,18 @@ const EXPECTED_COUNTS = Object.freeze({
   // 社会は 2026-11-04 に地理総合・歴史総合を充実させ、地理探究・日本史探究を加えて、語句 1,216→2,633・演習 1,044→2,190。
   // 2026-12-04、高校の地理総合・歴史総合を共通テストの範囲を網羅するように広げ、語句240語・問題263問を足した（requests/2026-12-04-high-school-common-test-expand.json）。
   // 同じ日、地理探究・日本史探究に語句250語・問題261問を足した。
-  'social-terms': 2633 + 2255 + 2 + 240 + 250,
+  'social-terms': 2633 + 2255 + 2 + 240 + 250 + 46,
   // 2026-11-28、中学の入試の段に実際の公立高校入試をもとにした問題（社会986・理科1012）を足した。
   // 2026-12-01、資料ごとに設問を2つ以上にするため選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
   // 2026-12-04、高校の社会4冊に共通テストの形の資料を読む問題1,112問を足した（requests/2026-12-04-high-school-common-test-100.json）。
-  'social-practice': 2190 + 986 + 580 + 986 + 580 + 567 + 1112 + 263 + 261,
+  'social-practice': 2190 + 986 + 580 + 986 + 580 + 567 + 1112 + 263 + 261 + 31,
   // 2026-12-03、理科に入試の形の問題409問と語句76語を足した（requests/2026-12-02-choice-match-science-100.json）。
   // 同じ日、前の評価用の入試9回の穴を埋める理科の問題39問と語句17語を足した。
   // 2026-12-04、高校の物理の冊（語句468語・問題512問）と化学の冊（語句480語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
-  'science-terms': 502 + 76 + 17 + 468 + 480,
+  'science-terms': 502 + 76 + 17 + 468 + 480 + 11,
   // 同じ日、物理に正誤の組み合わせ64問・図やグラフを読む問題79問を足した（requests/2026-12-04-high-school-common-test-expand.json）。
   // 同じ日、化学に正誤の組み合わせ64問・図やグラフを読む問題83問を足した。
-  'science-practice': 396 + 1012 + 409 + 39 + 512 + 512 + 143 + 147,
+  'science-practice': 396 + 1012 + 409 + 39 + 512 + 512 + 143 + 147 + 4,
 })
 
 const contentById = (id) => LEARNING_CONTENTS.find((content) => content.id === id)
@@ -116,7 +116,7 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全26教材・36,169項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全26教材・36,261項目を一覧行へ重複も欠落もなく変換する', () => {
   assert.equal(LEARNING_CONTENTS.length, 26)
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
@@ -125,7 +125,8 @@ test('全26教材・36,169項目を一覧行へ重複も欠落もなく変換す
   // 同じ日、高校の社会4冊に共通テストの形の資料を読む問題1,112問（139単元×8問）を足した。
   // 2026-12-04、現代文の読解（本文10本）を足した（requests/2026-12-04-gendai-reading.json）。
   // 2026-12-05、現代文を高校入試・大学入試の2コースに分け、入試の型の本文13本を足した（requests/2026-12-05-gendai-exam-courses.json）。
-  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13)
+  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57)
+  // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
     EXPECTED_COUNTS,
@@ -342,12 +343,12 @@ test('並び替え後の選択順を、英語・語源・漢文の既存デッ�
   )
 })
 
-test('英単語と指定11カテゴリの全19,768項目を学習・テストの連続スワイプ対象にする', () => {
+test('英単語と指定11カテゴリの全19,825項目を学習・テストの連続スワイプ対象にする', () => {
   assert.deepEqual(LEARNING_CONTENT_CATALOG_REVIEWABLE_IDS, EXPECTED_REVIEWABLE_CONTENT_IDS)
   const contents = EXPECTED_REVIEWABLE_CONTENT_IDS.map(contentById)
   assert.ok(contents.every(Boolean))
-  assert.equal(contents.reduce((sum, content) => sum + content.items.length, 0), 15_980 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250)
-  assert.equal(contents.slice(1).reduce((sum, content) => sum + content.items.length, 0), 7_051 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250)
+  assert.equal(contents.reduce((sum, content) => sum + content.items.length, 0), 15_980 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57)
+  assert.equal(contents.slice(1).reduce((sum, content) => sum + content.items.length, 0), 7_051 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57)
 
   const usageKinds = Object.fromEntries(
     [...new Set(contentById('usage').items.map((item) => item.kind))]
