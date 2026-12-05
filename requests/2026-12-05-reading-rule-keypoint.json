@@ -11,7 +11,7 @@
   "sessions": [
     "2f95f02e-c72e-4966-a503-e2a67e0ceea2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "labels-keypoint",
@@ -34,7 +34,8 @@
       "text": "npm run audit:all-content を通し、クリーンな clone で確かめて main へ push し、公開版の長文読解のルールの画面でキーポイントと出ることを確かめる。検証用の clone は消す",
       "population": "全テスト・全監査と公開版の長文読解のルールの画面",
       "check": "node --test tests/content-audit-ledger.test.mjs tests/reading-rule-keypoint.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "verifiedBy": "2026-12-05: クリーンな clone で npm run audit:all-content を2回通した（1回目 405秒で 9e958058、2回目 315秒で 8b25bb41）。main へ push（af979de2・3b07587d）し、公開の処理は2回とも success。公開版（375px）で英語アプリ→長文→読解ルールを開くと、キーポイントが33件（30ルールの欄＋画面の説明3か所）、合図が0件。配信中のスクリプトに古い文（見つける合図・話が急にひっくり返る）はなく、新しいキーポイントの文がある。検証用の clone は消した。"
     }
   ]
 }
