@@ -540,7 +540,7 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
       {
         rule: 'finite-verb-check',
         sentences: [5],
-        how: '第6文で主語と組になる動詞に印を付けると、put（主語は He）と tried（主語は the players）の二つです。to throw は to＋動詞の原形なので、主語と組になる動詞には数えません。二つの節を and がつないでいます。',
+        how: '第6文で主語と組になる動詞を丸で囲むと、put（主語は He）と tried（主語は the players）の二つです。to throw は to＋動詞の原形なので、主語と組になる動詞には数えません。二つの節を and がつないでいます。',
         question: '第6文で、主語と組になって「どうした」を表す動詞はいくつありますか。',
         choices: [
           ['1つ', 'put だけを見ると1つですが、and の後ろの the players tried も主語と動詞の組です。'],

@@ -312,7 +312,7 @@ export const READING_PARAGRAPH_GUIDES = Object.freeze({
       '導入（公開日と、最初の予定）',
       '私たちの学校では、次の土曜日に学校公開日があります。生徒は9時に保護者と一緒に来て、まず家族が教室を訪れ、理科の授業を見ます。',
       '案内の話題（いつ、何があるか）と、最初の予定を示します。',
-      'next Saturday・at nine・First など、日時と順番を表す語に印を付けます。',
+      'next Saturday・at nine・First など、日時と順番を表す語を丸で囲みます。',
     ),
     guide(
       '10時からの予定と、持ち物',
@@ -610,7 +610,7 @@ export const READING_PARAGRAPH_GUIDES = Object.freeze({
       '導入（遠足の日と集合、持ち物）',
       '私たちのクラスは金曜日に市の動物園を訪れます。朝8時に学校に集まり、みんなが帽子とノート、水を持ってきます。',
       '案内の話題（いつ、どこへ行くか）と、集合時刻・持ち物を示します。',
-      'on Friday・at eight の日時と、brings の後ろの持ち物に印を付けます。',
+      'on Friday・at eight の日時と、brings の後ろの持ち物を丸で囲みます。',
     ),
     guide(
       '晴れた日の予定',

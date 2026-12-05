@@ -95,7 +95,7 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
       {
         rule: 'finite-verb-check',
         sentences: [2],
-        how: '第3文で主語と組になる動詞に印を付けると、eats・drinks・walks の三つです。eats と drinks は and で並び、そのあと and then で he walks という二つ目の節が続きます。',
+        how: '第3文で主語と組になる動詞を丸で囲むと、eats・drinks・walks の三つです。eats と drinks は and で並び、そのあと and then で he walks という二つ目の節が続きます。',
         question: '第3文で、主語と組になって「どうする」を表す動詞はいくつありますか。',
         choices: [
           ['1つ', 'eats だけを見ると1つですが、drinks と walks も主語と組になる動詞です。'],

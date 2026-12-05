@@ -609,7 +609,7 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
       {
         rule: 'finite-verb-check',
         sentences: [4],
-        how: '第5文で主語 people と組になる動詞に印を付けると、buy・forget・throw の三つです（need は than they need の、have は food they already have の中の、主語 they と組になる別の動詞）。三つの動詞が and で並んでいるので、主節は一つで、人々がする三つの動作を順に述べています。',
+        how: '第5文で主語 people と組になる動詞を丸で囲むと、buy・forget・throw の三つです（need は than they need の、have は food they already have の中の、主語 they と組になる別の動詞）。三つの動詞が and で並んでいるので、主節は一つで、人々がする三つの動作を順に述べています。',
         question: '第5文で、主語 people と組になっている動詞はいくつありますか。',
         choices: [
           ['1つ', 'buy だけでなく、forget と throw も people の動詞として並んでいます。'],

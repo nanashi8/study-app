@@ -671,7 +671,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
       {
         rule: 'finite-verb-check',
         sentences: [6],
-        how: '第7文で動詞に印を付けると、showed・smiled・said、そして said の中の could see の四つです。When Daiki showed him … photos が一つ目の節、the man smiled and said が二つ目の節、（that が省略された）he could now see … が三つ目の節で、節は三つです。how to send の send は to のあとの原形なので数えません。',
+        how: '第7文で動詞を丸で囲むと、showed・smiled・said、そして said の中の could see の四つです。When Daiki showed him … photos が一つ目の節、the man smiled and said が二つ目の節、（that が省略された）he could now see … が三つ目の節で、節は三つです。how to send の send は to のあとの原形なので数えません。',
         question: '第7文には、主語と動詞の組（節）がいくつありますか。',
         choices: [
           ['1つ', 'Daiki showed・the man smiled・he could see と、主語と動詞の組が複数あります。'],

@@ -14,7 +14,7 @@ export function ReadingRulesScreen() {
     <div className="pb-8">
       <ScreenHeader
         title="長文読解の30ルール"
-        subtitle="五つの段階で、キーポイントから根拠まで読み解く"
+        subtitle="五つの段階で、目印から根拠まで読み解く"
       />
 
       <div className="space-y-4 px-4">
@@ -28,7 +28,7 @@ export function ReadingRulesScreen() {
             </h1>
             {/* 日本語を複数行に分けて書くと、行のつなぎ目に半角スペースが入るので1文ずつ文字列で書く */}
             <p className="mt-2 text-sm font-bold leading-relaxed text-white/85">
-              {'本文でhoweverやthatなどのキーポイントを見つけたら、ルールごとの三つの手順に沿って読み解きます。'}
+              {'本文でhoweverやthatなどの目印を見つけたら、ルールごとの三つの手順に沿って読み解きます。'}
               {'文章の種類（物語・案内文・説明文・論説文）によって、注目する点は変わります。'}
               {'迷ったときは、下の五つの段階を順にたどり直しましょう。'}
             </p>
@@ -68,7 +68,7 @@ export function ReadingRulesScreen() {
           <ol className="mt-3 grid gap-2">
             {[
               ['読む前', '題名・文章の種類・テーマを見て、注目して読む点を二つか三つ決める。'],
-              ['読みながら', '接続語や長い文に出会ったら立ち止まり、そのキーポイントに合うルールで読み解く。'],
+              ['読みながら', '接続語や長い文に出会ったら立ち止まり、その目印に合うルールで読み解く。'],
               ['解いたあと', '答えの根拠が本文のどこにあるかを確かめ、間違えた問題は、どこで読み違えたかを見直す。'],
             ].map(([label, text], index) => (
               <li key={label} className="rounded-xl bg-brand-50 p-3">

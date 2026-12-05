@@ -309,7 +309,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
       {
         rule: 'finite-verb-check',
         sentences: [6],
-        how: '第7文で動詞に印を付けると、came・saw・smiled・thanked の四つです。When Dad came home and saw the cake までが一つの節（主語は Dad）、he smiled and thanked them が二つ目の節（主語は he）で、二つの節を When がつないでいます。',
+        how: '第7文で動詞を丸で囲むと、came・saw・smiled・thanked の四つです。When Dad came home and saw the cake までが一つの節（主語は Dad）、he smiled and thanked them が二つ目の節（主語は he）で、二つの節を When がつないでいます。',
         question: '第7文 When Dad came home and saw the cake on the table, he smiled and thanked them. には、節がいくつありますか。',
         choices: [
           ['1つ', '動詞が四つあり、主語も Dad と he の二つがあるので、一つの節ではありません。'],

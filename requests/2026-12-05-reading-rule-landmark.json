@@ -1,0 +1,47 @@
+{
+  "id": "2026-12-05-reading-rule-landmark",
+  "title": "長文読解のルールの欄の名前をキーポイントから「目印」にし、手順の「印を付ける」を「線を引く」「丸で囲む」に分け、目印の中身を本文で見える形にそろえる（英語の長文読解と現代文）",
+  "asked": [
+    "マーカーではどうなの？",
+    "じゃあ、目印は？",
+    "根拠に線を引くでは？",
+    "ではそれで進めなさい。"
+  ],
+  "sessions": [
+    "2f95f02e-c72e-4966-a503-e2a67e0ceea2"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "labels-landmark",
+      "text": "英語の長文読解で欄を指すキーポイントを、全部「目印」にする（ふつうのカード・たたんだカード・文の解説・ルールの画面の3か所・長文の一覧・基礎長文の入口）。長文読解の画面・部品に、キーポイントも合図も残らない",
+      "population": "src/components・src/screens の長文読解の画面・部品（Reading*・BasicReading* の全ファイル）の全文",
+      "check": "node --test tests/reading-rule-keypoint.test.mjs",
+      "status": "done",
+      "verifiedBy": "2026-12-05: tests/reading-rule-keypoint.test.mjs で、長文読解の画面・部品（Reading*・BasicReading* の全ファイル）に合図・キーポイントが0件、ふつうのカード「目印」・たたんだカード「目印：」・文の解説「文中の目印から選んだN件」・ルールの画面の3か所・長文の一覧・基礎長文の入口の計8か所が目印なことを確かめた。直す前のコミットの写しではこのテストが落ちる。"
+    },
+    {
+      "id": "landmarks-visible",
+      "text": "全30ルールの目印が、本文・設問の中で目に見える語・記号・位置・文法の形を並べたものになっている。「設問と同じ内容」「賛成と反対」「前の文と食い違う内容」のような内容の言い方や、読み手の感じ方を書かない",
+      "population": "英語の長文読解の全30ルールの signal",
+      "check": "node --test tests/reading-rule-keypoint.test.mjs",
+      "status": "done",
+      "verifiedBy": "2026-12-05: 全30ルールの目印を読み直し、内容や感じ方の言い方だった7ルールを目に見える語・記号・位置に言い換えた（reading-mode「設問と同じ内容」→「設問と同じ語句」、paragraph-map・repair-monitor「段落の最後のまとめ／結論」→「段落の最後の文」、genre-prediction「調査結果、賛成と反対、提案」→「a survey found などの調査を伝える言葉、supporters say・critics argue、should・we suggest」、insertion「名詞の直後の言い換え」→「名詞の直後にコンマで続く名詞」、unknown-word-context「定義、同格、対比、具体例」→「means・is called、コンマで挟んだ言い換えの語句、but・unlike、for example・such as」、evidence-backtrack「設問と本文で違う言い方」→「設問の主語と動詞、本文に出てくる設問と同じ語」、repair-monitor「前の文と食い違う内容、主語と指示語が指すもの」→「however・but などの逆接の語、it・this などの指示語」）。テストが30ルールに内容・まとめ・結論・感じ方の言い方がないことを止める。"
+    },
+    {
+      "id": "draw-line-or-circle",
+      "text": "ルールの手順・要点・注意で、学習者が自分で付けるしるしを「印を付ける」と書かず、文や文の一部には「線を引く」、語には「丸で囲む」と書き分ける（目印＝本文で見つけるもの、と言葉を分ける）",
+      "population": "英語の長文読解の全30ルールと現代文の全28ルールの、名前・要点・手順・作例・注意の全文",
+      "check": "node --test tests/reading-rule-keypoint.test.mjs tests/gendai-rules.test.mjs tests/gendai-copyright.test.mjs",
+      "status": "done",
+      "verifiedBy": "2026-12-05: 英語30ルール・現代文28ルールの名前・要点・手順・作例・注意の全文で「印を付け」0件（英語の手順4か所、現代文の17か所〈手順15・「印を付けた文／所」をふくむ〉と要点の「線を引いて目印にし」を、文・文の一部は線を引く、語は丸で囲むに書き分けた）。ルールを当てはめる解説の基礎長文5か所（動詞に印を付けると→動詞を丸で囲むと）と段落の読み方2か所も直した。mark の訳（研究者は印を付けました など）は英文の意味なので残した。現代文の表の文の10文字の指紋とも同じ並び0件（gendai-copyright）、audit:gendai・audit:basic-reading・関係する44本250件のテストが通った。"
+    },
+    {
+      "id": "audit-and-deploy",
+      "text": "npm run audit:all-content を通し、クリーンな clone で確かめて main へ push し、公開版の長文読解のルールの画面で目印と出て、キーポイント・合図が出ないことを確かめる。現代文のルールの画面にも「印を付ける」が出ないことを確かめる。検証用の clone は消す",
+      "population": "全テスト・全監査と公開版の長文読解・現代文のルールの画面",
+      "check": "node --test tests/content-audit-ledger.test.mjs tests/reading-rule-keypoint.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
