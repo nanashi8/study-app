@@ -29,13 +29,14 @@ test('全教材監査台帳は26カテゴリの母数・ゲート・ハッシュ
   // 2026-12-04、高校の物理の冊（語句468語・問題512問、うち選ぶ問題264問）と化学の冊（語句480語・問題512問、うち選ぶ問題282問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
   // 同じ日、高校の社会4冊に資料を読む選ぶ問題1,112問を足した。現代文の読解の本文10本を足した（requests/2026-12-04-gendai-reading.json）。
   // 同じ日、地理総合・歴史総合に語句240語・問題263問、地理探究・日本史探究に語句250語・問題261問を足した（requests/2026-12-04-high-school-common-test-expand.json）。
-  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147)
+  // 2026-12-05、現代文を2コースに分け入試の型の本文13本・問題73問を足し（requests/2026-12-05-gendai-exam-courses.json）、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
+  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57)
   // 2026-10-25、数学の歴史のテスト252問を削除した。2026-10-28、基礎長文のルールの問題150問を足した。
   // 2026-11-04、社会の語句（1,417）と演習（1,146）を足して 21,851 から 24,414 問になった。
   // 2026-12-01、中学の社会の文で書く問題580問と語句テスト2,255問を足した。
   // 2026-12-04、高校の社会4冊に資料を読む選ぶ問題1,112問を足した。同じ日、現代文の読解の問題30問を足した。
   // 同じ日、高校の社会4冊を共通テストの範囲を網羅するように広げた語句と問題（240＋263、250＋261）を足した。
-  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 30 + 240 + 263 + 250 + 261 + 143 + 147)
+  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 30 + 240 + 263 + 250 + 261 + 143 + 147 + 73 + 35 + 57)
   assert.ok(ledger.scope.overallContentSha256)
   assert.ok(ledger.auditImplementation.sha256)
   for (const category of ledger.categories) {
@@ -77,10 +78,11 @@ test('問題別解説と選択肢別根拠を混同せず、記録済み台帳�
   // 同じ日、高校の社会4冊の資料を読む選ぶ問題1,112問（4,448択）を足した。
   // 同じ日、共通テストの範囲を網羅するため、地理総合・歴史総合に選ぶ問題205問（820択）を足した（requests/2026-12-04-high-school-common-test-expand.json）。
   // 同じ日、地理探究・日本史探究に選ぶ問題165問（660択）を足した。同じ日、物理に選ぶ問題143問（572択）、化学に選ぶ問題147問（588択）を足した。
-  assert.equal(subjectPractice.questionCount, 2_317 + 1_719 + 860 + 567 + 117 + 1 + 264 + 282 + 1_112 + 205 + 165 + 143 + 147)
-  assert.equal(subjectPractice.choiceCount, 9_268 + 6_876 + 3_440 + 2_268 + 468 + 4 + 1_056 + 1_128 + 4_448 + 820 + 660 + 572 + 588)
-  assert.equal(subjectPractice.generalRationaleCount, 2_317 + 1_719 + 860 + 567 + 117 + 1 + 264 + 282 + 1_112 + 205 + 165 + 143 + 147)
-  assert.equal(subjectPractice.choiceSpecificRationaleCount, 9_268 + 6_876 + 3_440 + 2_268 + 468 + 4 + 1_056 + 1_128 + 4_448 + 820 + 660 + 572 + 588)
+  // 2026-12-05、共通テストの評価で見つけた抜けを埋めた選ぶ問題33問（132択）を足した（exam-90）。
+  assert.equal(subjectPractice.questionCount, 2_317 + 1_719 + 860 + 567 + 117 + 1 + 264 + 282 + 1_112 + 205 + 165 + 143 + 147 + 33)
+  assert.equal(subjectPractice.choiceCount, 9_268 + 6_876 + 3_440 + 2_268 + 468 + 4 + 1_056 + 1_128 + 4_448 + 820 + 660 + 572 + 588 + 132)
+  assert.equal(subjectPractice.generalRationaleCount, 2_317 + 1_719 + 860 + 567 + 117 + 1 + 264 + 282 + 1_112 + 205 + 165 + 143 + 147 + 33)
+  assert.equal(subjectPractice.choiceSpecificRationaleCount, 9_268 + 6_876 + 3_440 + 2_268 + 468 + 4 + 1_056 + 1_128 + 4_448 + 820 + 660 + 572 + 588 + 132)
   assert.equal(subjectPractice.failureCount, 0)
   const subjectTerms = ledger.questionBanks.find((bank) => bank.id === 'subject-terms')
   // 2026-12-01、中学の社会の語句2,255語（9,020択）を足した。
@@ -89,10 +91,11 @@ test('問題別解説と選択肢別根拠を混同せず、記録済み台帳�
   // 同じ日、前の評価用の入試9回の穴を埋める理科の語句17語（68択）を足した。
   // 2026-12-04、共通テストの範囲を網羅するため、地理総合・歴史総合に語句240語（960択）を足した（requests/2026-12-04-high-school-common-test-expand.json）。
   // 同じ日、地理探究・日本史探究に語句250語（1,000択）を足した。
-  assert.equal(subjectTerms.questionCount, 3_135 + 2_255 + 2 + 76 + 17 + 468 + 480 + 240 + 250)
-  assert.equal(subjectTerms.choiceCount, 12_540 + 9_020 + 8 + 304 + 68 + 1_872 + 1_920 + 960 + 1_000)
-  assert.equal(subjectTerms.generalRationaleCount, 3_135 + 2_255 + 2 + 76 + 17 + 468 + 480 + 240 + 250)
-  assert.equal(subjectTerms.choiceSpecificRationaleCount, 12_540 + 9_020 + 8 + 304 + 68 + 1_872 + 1_920 + 960 + 1_000)
+  // 2026-12-05、共通テストの評価で見つけた抜けを埋めた語句57語（228択）を足した（exam-90）。
+  assert.equal(subjectTerms.questionCount, 3_135 + 2_255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57)
+  assert.equal(subjectTerms.choiceCount, 12_540 + 9_020 + 8 + 304 + 68 + 1_872 + 1_920 + 960 + 1_000 + 228)
+  assert.equal(subjectTerms.generalRationaleCount, 3_135 + 2_255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57)
+  assert.equal(subjectTerms.choiceSpecificRationaleCount, 12_540 + 9_020 + 8 + 304 + 68 + 1_872 + 1_920 + 960 + 1_000 + 228)
   assert.equal(subjectTerms.failureCount, 0)
   assert.equal(grammar.questionCount, 3_450)
   assert.equal(grammar.choiceCount, 13_800)
