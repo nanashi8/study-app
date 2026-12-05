@@ -355,7 +355,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ日、現代文の入試の型の本文13本・問題73問・ルール7つと2コースの画面の文で +1448（requests/2026-12-05-gendai-exam-courses.json）。
   // 同じ日、共通テストの評価で見つけた抜けを埋めた社会・化学の語句・問題・要点の文で +845（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   // 2026-12-06、追試験の社会で見つけた抜けを埋めた語句・問題・要点の文で +585（requests/2026-12-04-high-school-common-test-100.json の fresh-social-90）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585)
+  // 同じ日、高校の6冊の要点の本文を共通テストの出方に合わせて書き直し、要点のあとの書き足した文を本文に組み入れた（requests/2026-12-06-high-point-exam-rewrite.json）。
+  // 書き足した文が本文の一つながりの文章になって数が減り、地理総合・歴史総合の2冊で −375、地理探究で −113。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113)
   assert.equal(result.issues.length, 0)
 })
 

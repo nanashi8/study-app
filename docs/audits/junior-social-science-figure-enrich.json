@@ -1982,1208 +1982,1208 @@
     },
     "gso-01#1": {
       "decision": "visual",
-      "sha256": "d342b6d3e9c05ff9637c340e56edc0f5d5b5f66013a48a401982260283fd268e"
+      "sha256": "d803b2790f84fd26f4253545e46ebbe01faf289016a39568e33642c4c6cd46af"
     },
     "gso-01#2": {
       "decision": "visual",
-      "sha256": "1dea33fbd15b6b02f64e5b130a24df26b7a62778566ea13d56401ad75847d02e"
+      "sha256": "54c3a44903b7c8fad48bb56adc90622a85df1e65058776640c278d3e7cac3b55"
     },
     "gso-01#3": {
       "decision": "visual",
-      "sha256": "ba10184b44cc7d8024944830caa0c8477476478c4746e33ab7fcaf578a621d92"
+      "sha256": "776a07516b09bc4259604d747c6969be85c3dc6636b11403efb88ce56eab5491"
     },
     "gso-01#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "a0280af7a8b8a74264c641ccc76243f0a8a67a44136e3ec09594649dd038e265"
+      "sha256": "32722b925a765d102bb90a7e52a3aad8baabbbded2b5007a33ed4b84cd701346"
     },
     "gso-01#5": {
       "decision": "text",
       "reason": "「地球の大きさと対せき点」の項目ごとの内容を見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "5da3e3157207a5f4d01adacd9b9f3739bdb035ff6ab071382863ccdb7b530c20"
+      "sha256": "2b5364c8e83c5d48a21fe59ce87d16f7527fe03b8e01a59bc870ac2f43f90c8b"
     },
     "gso-01#6": {
       "decision": "text",
       "reason": "時期・太陽が真上にくる緯線・北半球・南半球を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "a9b117fcd1578ff5cf8135ea4817f6263350191d787a698198997ac3ee6f37d4"
+      "sha256": "429c3694894f7ba592225399ad6fd44f67d58c8a06537b3c3791648ca4c44623"
     },
     "gso-02#1": {
       "decision": "visual",
-      "sha256": "e02457f182883896a6e03a477551fcff35e382abfc9c421139668d11436ef0b1"
+      "sha256": "86179cc7f67819ec247c43b5b3c2c8f7319888147ea576e32559cf74d0465982"
     },
     "gso-02#2": {
       "decision": "visual",
-      "sha256": "f748199faf481193c95e86e7b7b9ab99c3ac68824898baa1a6f9ce227e40adf5"
+      "sha256": "cebf0e72f1716c5db5cec7eb3d04dbba9ef0fb24da54dc2d3c632529c2f8789e"
     },
     "gso-02#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "a5a632c703bb9187453845468a4a58cfe01e89c02438476945448160fd7d4c63"
+      "sha256": "e485831ebf9cfe6dc13ab63630076e91365848352204e76c9133aec939cfe699"
     },
     "gso-02#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "c63743418f08953302c5089ca031b32c85cd310e29a2b62bcd86ee8acc23c96d"
+      "sha256": "f47b76743911e9156cf4aa81417e2290cfcf5d3e80ab75263ca124f43c8a9159"
     },
     "gso-02#5": {
       "decision": "text",
       "reason": "国境の種類・もとにしたもの・例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6661a5044df5a85dcddd5b7d64dfb97984ab200a186d200a147596c2517a9932"
+      "sha256": "0cab06bb12cb9fcadf419407af4e6c5351b3aa9f09a7703a769019eba9f1ee0f"
     },
     "gso-02#6": {
       "decision": "text",
       "reason": "海の区分・範囲（基線から）・沿岸国のおもな権利を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "a82bb94e52e81597ca61a2b5ef8d641c78ae15d63408189be5b56ba3c44d3afd"
+      "sha256": "8dacfd1f9def07bf88aa6789480603784363eddfcee637d3de6264a7df988f07"
     },
     "gso-03#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "8b66baff94f741e5f7ac04c14dca1449b877da6bb81b06309c58dcb037a7cb85"
+      "sha256": "45b4c05a112438f15dc7fedb69268f5882a055c1e31b32c307930784b3395671"
     },
     "gso-03#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "cf3586b28e8958def1fd5a4253d4bb4767851cadce1335cf4e1b75f57517f333"
+      "sha256": "6181a853221808340a7e5138126a4aa7211d640488fcdeaef58bd50e054b93d1"
     },
     "gso-03#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b9a54bc172c8cec24787724921d69b33f2b74293dd192bd2e44a11bc57f494f3"
+      "sha256": "7affb4b3cf2ec40e53bd963f56e5ee26794b31edb46dec1dc68673323463fe22"
     },
     "gso-03#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "8e64070cede11884d4e4e65a28ad9dfb551588870f741f372d8ff485fcae0d63"
+      "sha256": "3faf463898202206675a289bf15ea7ccc1e21dc68ac30dc3108fa54b62301b7c"
     },
     "gso-03#5": {
       "decision": "text",
       "reason": "時期・東京と大阪の間の移動・かかる時間（およそ）を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "aa233bfaf89bc23ddb702f20be0aec60dc40069e36e52d1d264e1b43bbcc711c"
+      "sha256": "8fa3bd6fbcaf9fab27bc69471257921f6c599b500ec00ea897f683db7c2131df"
     },
     "gso-03#6": {
       "decision": "visual",
-      "sha256": "d13ded558b72c23891e7203d92d2298b6c813c61ac8146e9e8647df70a015c0b"
+      "sha256": "0a92bdc3bcd77511e81d794a346231d39ac59312a708872bc301dd900aab8852"
     },
     "gso-04#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "cc4def94895811f2d54155d2bd0b00a50d4e32f16a24bc8cc492b11f0046b3b7"
+      "sha256": "3a8defe9760c1349da1a1c0243fcaea601a9c52ae584877e0bca372f42baba70"
     },
     "gso-04#2": {
       "decision": "visual",
-      "sha256": "7dfc0cc840673c5c3aaafbbf7fc504d587e93a13fa390ddb35b6fd16d735e5b5"
+      "sha256": "e1f5c68e208247fb539e1be9ee4e5d2ae63d5816b738a6f99591207972f5bb16"
     },
     "gso-04#3": {
       "decision": "visual",
-      "sha256": "039e04633d1c529433fef28a39ec8e7a914d1c6295bddb694dd1aff9020a9d05"
+      "sha256": "83faa2ef7173b00d0de9e4f968f4fa4f14aef3a3917fbf0c2d2262da0daf2111"
     },
     "gso-04#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "4443f4528aa597c3345fea9a1d1fa912a1b4b23941874e2998e84feb29cede3a"
+      "sha256": "b44a40147ae738ca3ec033b746e0c7e113bc01a5ef0572428669fc17eb6db9db"
     },
     "gso-04#5": {
       "decision": "text",
       "reason": "年・加えられたおもな地図記号・背景を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "cc6d3d4440fe4d7599d8f148a61d37e97c459d4ecc6e181b9a93d7bf26c50ca3"
+      "sha256": "9b00e5d72ba2693e624d222e61135733c85b639398cef1bd9937f0b1615bf6e3"
     },
     "gso-04#6": {
       "decision": "text",
       "reason": "「断面図のつくり方」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "8aa59737db166f92835a126945f48f67b75292c8dbda580dd50bed5df9255782"
+      "sha256": "ef620d4d0f9dba0f428a47bd9958b6fe401ba43483cb1f96ef52fbf2766efef1"
     },
     "gso-05#1": {
       "decision": "visual",
-      "sha256": "f944f15c1ec8cdd6d5db2538c2c71bd8fb3481fb59dd6a44ea982bf51aad6850"
+      "sha256": "7c160b8b775ec54e09f6ae940a58caab7990eeb6341610eee0167dc530faf3fe"
     },
     "gso-05#2": {
       "decision": "visual",
-      "sha256": "d347fe3964c98d218dfd45f3a621a20ae777f2c86362621fb8828650d7bd7a81"
+      "sha256": "645a7de734b5d7da2f2f64c6b32babd652fe9e653fccab30f1d01d36ddff9dc8"
     },
     "gso-05#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "9a709688847bc1b5fdc9d6a4fb2a7550e195edd40e488cd0bd60ec318fc2077a"
+      "sha256": "44520c3e23fdea09de1f0d5bca1708d23b871befd9b66f828ef69d3ab0d3427d"
     },
     "gso-05#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "bfd8d280118797e7ae7100ca0fa30a41daeb45d7d4c762abbbcd0cbb7f16ba39"
+      "sha256": "0ff929b6c4a2f7b95fc95afedb8633093c658a9081e9ebee7bd35de053b5bbf4"
     },
     "gso-05#5": {
       "decision": "text",
       "reason": "微地形・土地のようす・おもな土地利用・洪水のときを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "3c1126de9996fdbca6bcc1eeec822a4b79151bc8cf071a84a8dd1c0aa729c6af"
+      "sha256": "bd22f991c343448703a6bfe5244b3f208cd2af5436f257c95b2b991585b7594a"
     },
     "gso-05#6": {
       "decision": "text",
       "reason": "地形・でき方・例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "aaa8d7cd4f348550d21cfc39324bc557acf005d8a58d224af8a69ff3db102270"
+      "sha256": "0b2a84f73ca90e200111e19b531f2bc9e1c21177551833386613fb9a89737ccc"
     },
     "gso-06#1": {
       "decision": "visual",
-      "sha256": "2aadaaa3f3c9f7abfb7df5e8aa02be24305b83dad9f54b2c425be310b3dcfd34"
+      "sha256": "39b0be7d41f77eba9fa99c6ecc23fc84ab71d811753fc8c23f52f5b9afd38f30"
     },
     "gso-06#2": {
       "decision": "visual",
-      "sha256": "852b93ae2bb8debe5e20ba2a4ccf779479cf72058b45d70b6ca1278e5909d656"
+      "sha256": "ca86a35d75445f568b7b1e8d498769434c11cdcebea9d159a353270d4a59193b"
     },
     "gso-06#3": {
       "decision": "visual",
-      "sha256": "954f15bf9e85e931a814346d38243b532ca3fcdc5f2052b80ad520fef88780d0"
+      "sha256": "ab816a8598b6b17a58a930a6d8e5cd141ba338c41783480af0f64dde736d5868"
     },
     "gso-06#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "c2d1da905d2bf5d0a9541b340bd25c8ec2912a15ba35465dbf63c58f5a766c84"
+      "sha256": "d192757771de37eacb9b38ba3063830f0c2a6cfa0706fe18d0ff9b2401bab53c"
     },
     "gso-06#5": {
       "decision": "visual",
-      "sha256": "c43d8099f6c3ba350eaf6906c446978d6a1d51046a540f3bd185757e57bb4fd1"
+      "sha256": "1d6640839138186ee7c43f946e976e77fd124b07dc9411a3424af4b069356e1c"
     },
     "gso-06#6": {
       "decision": "visual",
-      "sha256": "f81ce31bb896850a72df14e8e64369aa3333d2d9b7b34f9b21df4adf238534f1"
+      "sha256": "06755aab702bfa8190067d6cd9391c2cba06a8a6ad9f63a82edd827786c0e458"
     },
     "gso-07#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "1c8d893ce6bcb25d6696ccd108a17c5388d1e3eac263eefa32079a48cae18d8b"
+      "sha256": "2f5339676b9823d78ce0d0019086d4017d310b510a5ab53b9f3fbe08d318e221"
     },
     "gso-07#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "9bde46941dec2c97299345de90d51df23fbc0c1bacb91d479ce048664989a200"
+      "sha256": "24e881759fd221ae46badd936dbcdb425039319df3848af6ef53d1cc8aff0850"
     },
     "gso-07#3": {
       "decision": "visual",
-      "sha256": "d0f1edbc69187bd3a50415158dddb4e5d5beced67d8ecdac484eb9fa55cfeb0c"
+      "sha256": "1a9cc57e7b58f9dba482734b9c9b24bad4529baf353bb9a7e9b480b31f0c5327"
     },
     "gso-07#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "e760f9b53cda9e7ff475d9099d28bf31a2062a0378e006ad02b9e012004f1189"
+      "sha256": "b3d21107560b6184c9d458370056bca5e1946225795b426df1e11f14c261c42a"
     },
     "gso-07#5": {
       "decision": "text",
       "reason": "立地の型・工場が集まりやすい所・例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "d4554eb4eabff1ab61c30c78a401df9e54a6f8e33bc596d7dd2283430eab4423"
+      "sha256": "f6ba0e296358ccc212c4e58e60c520529f00efb232c67c392a66372257817f7d"
     },
     "gso-07#6": {
       "decision": "text",
       "reason": "分野・変化・取り組み・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "1d385fdc34121f0754ba95c70f5516c62a3a1187e00cf50083cbe18c354aeeab"
+      "sha256": "5d3846b3e1578109d1223e48723e0f3b66662f764d99c0662bc7b9049fc67d88"
     },
     "gso-08#1": {
       "decision": "visual",
-      "sha256": "2e0dd5d3f7acf945bb7938efd5a8d8e9eadcb9291071cff669c94158652dd317"
+      "sha256": "fa7d71cb33d84a6a2e57755dd41c9d9448215373b9b013bd7a8e5c619965f37e"
     },
     "gso-08#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b5688767541b2919b9d82d1bbe26da8bba0f1f5e7a8f8eef61fb11352417cbd8"
+      "sha256": "7e5c46443d6a898e7ea2a360eaa9337482dc80f6dd0dd489392d01c83140a5f1"
     },
     "gso-08#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "877d6e9f76391dde9c41080c08af06409888db2c4ccd23f07391da1baf5cf93f"
+      "sha256": "6d2b65c59010d42efee6b317ccb0320c42dd12468816d5dc37a28215d66f4332"
     },
     "gso-08#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "239aed45a133be082b28436c05701418531080d0b49991a79a3456d69b2d8ad3"
+      "sha256": "8887452f96a6934397b2f5410cf0aa9985edadb78ef664340f020ebda50914c8"
     },
     "gso-08#5": {
       "decision": "text",
       "reason": "宗教・食の決まりの例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "c327033478e9099d85197fb45f37be600bd6f01bf8b666dd7f843f11f6e96c03"
+      "sha256": "c40834a59777d1ec50b460778f0bbd052eef3b2cff3378067045e97578f05759"
     },
     "gso-08#6": {
       "decision": "text",
       "reason": "国・おもな公用語・国の言葉を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "b928eeeca5d00709ffc0973bbe04ad926cfe6699317d859d028b1e4f6709c232"
+      "sha256": "c3230c3b5f95f2bf0de9be394a16b88623d6ec4098863217bac7e4e56e64b635"
     },
     "gso-09#1": {
       "decision": "visual",
-      "sha256": "46d2ed85ccc365922a440119f285c9bb42494b4a36e4ec074fa82bcf5fe05b13"
+      "sha256": "4dd5ee31734cd3ef4a903b082883969d0000c6b2567463dc9d8bd6f6eedc02e6"
     },
     "gso-09#2": {
       "decision": "visual",
-      "sha256": "c2d56b5291ad37f03c704a48a3de547db02850b89d4d9194fb885112ab064730"
+      "sha256": "1f25ff881760cf0d10844fe00ea5a39832f972408cfb1cf0997f74038d276bd8"
     },
     "gso-09#3": {
       "decision": "visual",
-      "sha256": "ed805fcfb2793b030eebc3fc4e37732219f34fb8f903bb2de603008c336a3a09"
+      "sha256": "c709a498cfbee4b667f98d735d1c4e39f9a31343b51b729c245f209d5c63471c"
     },
     "gso-09#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "9a6895c527a40d6e1ce2433e38deebd2d0794a408c49355d7eab09ddb5d67547"
+      "sha256": "e97a8cc863fae35c637805dff96796982a04d47bebcdfd383b1c322096f55978"
     },
     "gso-09#5": {
       "decision": "text",
       "reason": "沿海部・内陸部を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "d8a8449650d8d686032763284b07bff7676093d00811a9962397fc7ebae3b867"
+      "sha256": "236aab1a4b39ff4ae31fc250ab46b0892850a9686a0bc54724a042d6322c12c8"
     },
     "gso-09#6": {
       "decision": "text",
       "reason": "シンガポールの民族・人口にしめる割合（およそ）・おもな宗教を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "eaf80581c35437af5cde2f731f8780a14727b3c634d3b2a1d5cd5015c1595061"
+      "sha256": "1806b6aa5ad76a824c0b972e5d3045c81be883bcbb022230982a2905b9b22112"
     },
     "gso-10#1": {
       "decision": "visual",
-      "sha256": "421982abbda889872b654b9e0b60d644540ba0990d68f501bfec866d928c2bf2"
+      "sha256": "0af0eec979feec46100b36c7d699f9c7d8830b8ae43454a383cb80d9e85e7810"
     },
     "gso-10#2": {
       "decision": "visual",
-      "sha256": "ad4e697b2fdd7a97c26424f321a0085d53fa14bd78c48b5c2490ccd9ede47574"
+      "sha256": "48ef2d5d144d12f2044b9d3a57ba900122104932a1e01500431e142c2c0b0bb9"
     },
     "gso-10#3": {
       "decision": "visual",
-      "sha256": "1ad6d2cc9ef0d64fbe4f2194b8aed24bad6dba362598d1ab3a2eae350477af50"
+      "sha256": "a5588a6db10d8ecb68f79df2199f1654f906f095dc260c74b3d16ebd6094f401"
     },
     "gso-10#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "cf769dd6426220ebca582825efcbe0a7d837f730fc46163a07b0c83ff2c6583f"
+      "sha256": "ad9b507b0e24751ef40324e7da3a01efc506fbbe21cca3de41b90c99db571517"
     },
     "gso-10#5": {
       "decision": "text",
       "reason": "工夫・しくみ・おもな地域を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "37b8e283872d3080ccd4661dcfab1b9a0a57b0461b8814a6243971f35302445e"
+      "sha256": "694a65cb23386b80ee85e0b21f04760cefc9d37c7f27105e8d53b747676a35d9"
     },
     "gso-10#6": {
       "decision": "text",
       "reason": "「南アフリカ共和国の変化」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "37ef68eb8a9ad0fc053395ce1a9f2deb6a898315a2e2ee01bfa2db3c8d1e3a75"
+      "sha256": "55009f713543762480eedea3cf896a2e8ae981e3a9b28ce5d5c50bb8defb11a5"
     },
     "gso-11#1": {
       "decision": "visual",
-      "sha256": "e043a343a7c4b15a613fd1f387314129effb234e9141e12ee93eb83284eee451"
+      "sha256": "d7cd13f4bb0eb52addeb2b31abe8195af6a088cfdf3e96b19e92da0a0246664d"
     },
     "gso-11#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "0b9c8f8bf299a94bd28583f300d32315c75b41a496c7cd83394e31491600fe28"
+      "sha256": "b5f1f7ab5f1fd1f5f770e543db40b3aaad15b8a1438ad1d7a267d808a919eca7"
     },
     "gso-11#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "8d93efd32f98b73ec98e590f863463ea88875dd417cfae8d37c24bd7572640d0"
+      "sha256": "1d8d031b60db08c85ed2dd0cb512d011bbba78170555f8f8cd2ab2392155368e"
     },
     "gso-11#4": {
       "decision": "visual",
-      "sha256": "4ba0ca24943ab14bfd2c94aa5bd2e9fc3f709ad058b67a2e9efbf31b4cf7ec14"
+      "sha256": "0104b80b355ea1a9b9ea2606c1e519a16bd7e6bbc3e95f3ace315a17b814815c"
     },
     "gso-11#5": {
       "decision": "text",
       "reason": "「EUの拡大と人や工場の移動」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "5ec4571a5c457175141ab33bf6e54f2311a54892baa13348cecc92033d3ef301"
+      "sha256": "a3c24382ebe3b3f24876f23231f16116504b5a49c8fe6b2877bab566b05b9502"
     },
     "gso-11#6": {
       "decision": "visual",
-      "sha256": "a7fba25f4aa0864598780384281456a065e1709fa5b6674724dee548542cbee0"
+      "sha256": "1c31dc5d3a1734833cc15246adcdc730fa108fa3cb15b27852f71556f298385f"
     },
     "gso-12#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "da6cbe9e9159a22dbc265f8eaa990a26afe4a2e68a073c76973a90d940748289"
+      "sha256": "59861d8a322ed842ad3d1fe2ab41280db0eec7b155dc632d7b5699cffe5373fc"
     },
     "gso-12#2": {
       "decision": "visual",
-      "sha256": "b7f03f640834f91601c645a058e30bda290578d3301dff750c82a884c6d0d83f"
+      "sha256": "4c78eb342aa01eb73f4ed803e42fdf3e2da72400324a830319e5cf6fd40ec491"
     },
     "gso-12#3": {
       "decision": "visual",
-      "sha256": "aca2af4862c1d5c0acb7c37b3d49412f2c2eca616096ff0242c5f0e3f03d8741"
+      "sha256": "8007f8f23f76ecdb8989bfbf2d6fc740b05c54ad2afc0e81f0530c1742dc6ee5"
     },
     "gso-12#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b028236e359144dfda9ceaaab15c047c5a7ea1f57a1aca0439d1bf79b22e7e34"
+      "sha256": "ca567671ee4fc5ad3a5fc2a03f541353cbc20f18e72d2fae62e326c90ef9a3be"
     },
     "gso-12#5": {
       "decision": "visual",
-      "sha256": "56292439448c201fcbbe1fa330a6fc7523ced04f00719beebded49b6d806953f"
+      "sha256": "45d2d03d83d84af6fb97e2c2da2b0cbbe9347745a404c5b2078078591ea0c8c5"
     },
     "gso-12#6": {
       "decision": "text",
       "reason": "地域・おもな特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "e0d9bceaff5bdae3db4ca3570b364f03e330fc77634725258266156741fbb645"
+      "sha256": "708ea9e73f93ceebc4e4ca1a52a53e742ff6fa4c9184b31edd8d9b3444f7fa70"
     },
     "gso-13#1": {
       "decision": "visual",
-      "sha256": "32899e7e07873f0a5e33e93995167cfa86cbfba55870c8ec311f0266fea15c52"
+      "sha256": "80f2f3fb1733748a34b86e059823574e122714a6045c645e2901d67283724964"
     },
     "gso-13#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "24dda8c4a9db47951e43163b41ac3662cbb7a9e0f5dac938659851408dd60d4c"
+      "sha256": "c5d950fe4021a7b03b1908e44569b7a25b482f672700df96817e7ce7afba7085"
     },
     "gso-13#3": {
       "decision": "visual",
-      "sha256": "24ebd524c3a50c7a0648ea8ad7704435b49d1704c2b3fa1db2aad7604b36e309"
+      "sha256": "6e9e4c397666a0b59bb455d5051191d008e19d3e679669d25c0037f53b27b4af"
     },
     "gso-13#4": {
       "decision": "visual",
-      "sha256": "665dd528c304d66f906198ffde5d9b3465895c93a384a844b4389b381d732539"
+      "sha256": "242d0d1189c50142048e8be5f0bf5d0f1ebdc14402121f610b7264f21bd5dcdc"
     },
     "gso-13#5": {
       "decision": "text",
       "reason": "「日本の公害と環境への取り組み」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "21cee02ae128e8e06bbe63bfe78ae9b418948232dfc650be2fb5a6460d1dbabd"
+      "sha256": "4f54060a442636c9d31cc39e9dc357e0c78091630a0cd2a628f97779dc6f1244"
     },
     "gso-13#6": {
       "decision": "text",
       "reason": "対策・ねらい・例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "b0b840976c09d61c3b9df929cc70dd3c5d11f149c5d958b60a5166b85d087920"
+      "sha256": "6979eb6146608c3b0fd3d881ab3a4d0dcd5d21263d026302889278b443747e5f"
     },
     "gso-14#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "82faf89f5312841afb22349b034a45ed0820d3e3df5815beb3a351e12c76c90b"
+      "sha256": "2c0b54aecaea2e3c43502d1c1089ab0197f4b428730f7751cbb56b58266b27a6"
     },
     "gso-14#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "8ae5e40c7a14cdc6d67bd5a00bcc2b833521aa5e706c1964302bbc8250767700"
+      "sha256": "14e0430c92bd41034ad69cb4d092a5ac752a52044658f621a2ace26b673283fa"
     },
     "gso-14#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b0dc7b343acdf281c00bdb70f75b7d15e9876ebb1a25bf8533117885347aa6d1"
+      "sha256": "dc8d55bc655c612780898834f8fdaf4c4faefaa76888425c0f0faabf9aeb92fc"
     },
     "gso-14#4": {
       "decision": "visual",
-      "sha256": "dc0d3f75aa84f6648ede76846a5a043f19fa8cedd3c5e36fb23cc9d9f8ce7000"
+      "sha256": "94aec2c077b573caebf7bef02ccfc82870577c2f1df501ee7162219d481b5863"
     },
     "gso-14#5": {
       "decision": "visual",
-      "sha256": "dd0702e98926d3701336946495036171c467690fecba44548972ea51eb9873e1"
+      "sha256": "c7306a7d6f218a05e7ec1ae1f9425b168b0a686cc92c5e27c74871829b120387"
     },
     "gso-14#6": {
       "decision": "text",
       "reason": "「シェール革命」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "cde2872e56c6fea467a822eb6c6e028231a714e7882033921e90aca4e946f6cf"
+      "sha256": "f887c8a79caf2e0cdba85919d39b1994f7f5259c075ec25f0519008012ce7469"
     },
     "gso-15#1": {
       "decision": "visual",
-      "sha256": "26085cbb5c6fb780d6f59a68ca62b2dbf6f84c0f817e42024cd21202b1038dcd"
+      "sha256": "e2a4f8bf00411bea19a80c0d9d7e704076bc83ba2e20396ed080123f09473c6a"
     },
     "gso-15#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "da16775f92ef559adb07fb77e2214b68d51aa7cb910fa3c6945dae03eb039056"
+      "sha256": "2a76219a2ab8fe9becaf342a54364a3ea82a8e44126b428c1de40a06546b7432"
     },
     "gso-15#3": {
       "decision": "visual",
-      "sha256": "3a6bff59f55d1813f81abcd56a335d69aaf3ec1f513f0f68fd3b11e8a3967a95"
+      "sha256": "96a5a92e53f0f5401bae8f8c755a7a9d82932d20a5b021c55f5c0eb40492f7cf"
     },
     "gso-15#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "9f835a6753ce2dfba7f47060076be3f95ec904d07b91bd4fc7cd8ab375aaa6d7"
+      "sha256": "8be3488aa911d40bb2e89368e6721cadaebe35666921c6933a534f76cd60d5a2"
     },
     "gso-15#5": {
       "decision": "text",
       "reason": "要因・例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "f02f83c8f17d0d65a714b3b3285ae142dc4c870a426ce0ab4717875aeda68838"
+      "sha256": "79a5fa172f87af0e922acc4741e2aedc47df3598e1277027d3c80f48092749cd"
     },
     "gso-15#6": {
       "decision": "text",
       "reason": "穀物・おもな生産国・おもな輸出国・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6921ee0b37ac1be6cd4ff1d4959267934a25663cc837016a3918434acaeba033"
+      "sha256": "bd7d63487281c98e343afa6080da74d4fcf1d6f4364cefbe24bfa7ff76dd21ab"
     },
     "gso-16#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "7e930fb2c468d73587c1484874d677ecb75290e659f777892ded00642865515b"
+      "sha256": "3c5fca01cce0ed0e3c38b040dcefaa3fc22e26631b5eb20b7c8c561de6c00a6d"
     },
     "gso-16#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "e9787655f84ba0fb4ed2c6b722fd027118a36ee80a8c671c178554309a34aa56"
+      "sha256": "5ee4532060c3260d1088944fed692050ffaa3061d75bd8529ccef57a3c4fbcdf"
     },
     "gso-16#3": {
       "decision": "visual",
-      "sha256": "42ee254e5f40995631621303be6188e6b322ebedd824a85755807386981556f6"
+      "sha256": "7098d421f1a5b3c0ece01fd8310876bcf58f3c651907488e8cf55e9c15b03187"
     },
     "gso-16#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "58d1bab98a3bac2ccc3f2082ddd0ba7652a70894c9b5619082db37b920643c5b"
+      "sha256": "87a4dae669bedb9f8118c3ec42165dce18e02b5835cd64ab2b2df00cd33c70e1"
     },
     "gso-16#5": {
       "decision": "text",
       "reason": "都心の区・郊外の住宅地の市を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "e4d255aa54957c871d620061bd2a46eb5ab9346da08f41db8d9a556029d83a24"
+      "sha256": "a18b9e95fd6fd08daed5b9e0ad1b05c3a93973a294bf6e157dfaefa502cf6d33"
     },
     "gso-16#6": {
       "decision": "text",
       "reason": "村落の形・ようす・例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "687bdf7f3ab4d35c450febe1482a27ca7da8cbaa425a7d7419a3ca97f0b92b3b"
+      "sha256": "13371f7a73055151d26ade8f4ea0e4f6ea2d9a6fc2fc7c123264b9d5aae14125"
     },
     "gso-17#1": {
       "decision": "visual",
-      "sha256": "8b00759a38d43880e914abf997990144ef90d99a033dc46db664bd74d85f5e88"
+      "sha256": "afa55159181157cdc9575f525bf6f7914e9f75b4d87148f8627156ef60b5eb34"
     },
     "gso-17#2": {
       "decision": "visual",
-      "sha256": "65597d5081ea259277fa7deb45e227e60a064c5c4e4d1e83c8b391261b906085"
+      "sha256": "8476208f9f6d519f40347f039197b5264a95111d4cab031d0b464db35727a10f"
     },
     "gso-17#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "44d8c96e1c6f9abd96a06941978974216bed579247f90faa57d09c096681b688"
+      "sha256": "a9f73cf634b5424cb33744459215d4856c7f396423eeda70b0c518d49e6d5d55"
     },
     "gso-17#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "5bb49f9d9ccc1a6d7ec3565594feaa35de19fc73accd75864f4ce794981158c0"
+      "sha256": "2f85f228e783124b5b52a391eaea70d82a986297610eb5a86be6cc3402bc88f1"
     },
     "gso-17#5": {
       "decision": "text",
       "reason": "治水の工夫・しくみを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "a8ce286ff8415aa4953475e9a97f143727574ee0fc9404d10b57802d7557609e"
+      "sha256": "d608f464ea1e20b4b632989219b07328d44ddc86ac3250ccfdb7ab81ff13adff"
     },
     "gso-17#6": {
       "decision": "visual",
-      "sha256": "4b4139ced7b90f0cda2a7563d2705896e88151ca4b83ec77d2f992e71495fa33"
+      "sha256": "34a2f1d74d03061864d41dbbd94e37a308c8df385fe9dac3fb098c9421921236"
     },
     "gso-18#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "a7d9a45b95fdde3a05f86192dbbffc56ee5e2c33d987d4b3143058245fa36c18"
+      "sha256": "d0a3b442b92d86991a275b64cfbdc08923d9b72b609508d13e17888833391444"
     },
     "gso-18#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "36717013797f3bf31f1059e219bcdf9c34ee045234c6b865e122bbfba93e94dc"
+      "sha256": "f1aec86cb3f64aa79f4599d16875768020dd7dcc75b930a8de41f1e95e07ad77"
     },
     "gso-18#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "e9bc961f38ec25b8bb9948ec7739d796c9f3ae5af7b96e05706ead4675d71a71"
+      "sha256": "eb1d4b29dc3410bf816656daa383d097bf9d447643f8b5291ac370bf9ed40ec5"
     },
     "gso-18#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "6fe34f167a7cce28958a3b61a48c6da0c7bec9039e425d7913c2406097b88493"
+      "sha256": "b54f327a3656c896a89cb91ebabe8ad463ad132aaaf35442d68bcdc7ee177d5a"
     },
     "gso-18#5": {
       "decision": "text",
       "reason": "土砂災害・ようす・おもな前ぶれを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "a5adac03c2ed7078767e26e4794ca7551b23d3cf29bf7562cd18fde041e6c05b"
+      "sha256": "7fabac124dd67c30afc4c5cdaef65bf93af4b4efd17dc75c362e0d7c0b4dc827"
     },
     "gso-18#6": {
       "decision": "text",
       "reason": "災害・原因・ようす・対策の例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6840b7dc1e2e0b402181b2fd3f77d61733f835d0fc1d9b42db5e764836eeab0b"
+      "sha256": "1f080df5ca92968093ffa6cf695f58b459e10758b8ac50cc316b13bff3ce481d"
     },
     "gso-19#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "a90368c4c16c25fe7973bd8de28652be3aa2b8787be763959998514e787d2509"
+      "sha256": "0b8c77e2475b509520f9891ce018467551d3da0178224998f1c2ed5ea373ba72"
     },
     "gso-19#2": {
       "decision": "visual",
-      "sha256": "1c0816069673d9895983ae282162ef9dae9a399702dcba1f11a5f1ab941c2d23"
+      "sha256": "458e95599ce133a70bbcf2c0be682507fcc961963c95519d150bcb215805098c"
     },
     "gso-19#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "c0136429b0895fe6ed039c0cbc302373819d3824906a5eb78a43872a159218a1"
+      "sha256": "111061f694849d99e316600aaec47dd35116258be906c6fbe2647110893dfa07"
     },
     "gso-19#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "73d8af4bd0bea4932d44da8bb09220eaf19e45486350084978a554db37d264fe"
+      "sha256": "31ac100e121f72b08b8149ef2443cfbfe9b83fdcd3ad07bb495addc72514dd14"
     },
     "gso-19#5": {
       "decision": "text",
       "reason": "警戒レベル・出される情報・とるべき行動を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "1aa7c2ef936e1964abf07521f32541b63e1a7a882cb75e9bbefe6e142d52837b"
+      "sha256": "665f9aed4bd3b848c329399826586031cc4d6946fef0d7490ce330f8450b126d"
     },
     "gso-19#6": {
       "decision": "visual",
-      "sha256": "728a8eb6b24d40aa5010a32d174c211b50af9e17fd0965e86166f6c72ea01225"
+      "sha256": "56c65ec104ba5ff83ba205e11921f2c74c855e3a966a58c58b9a5451b207a6ec"
     },
     "gso-20#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "0923da65039dbda2908c9cbd91d9212fdc00a42545ce76ff89f0bfe818b05019"
+      "sha256": "fd75e12929e1151dda311843a318002a3a8292cd16404437bb494cd8a40ad5c9"
     },
     "gso-20#2": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "c50d2bc2adb2bc703723e8ae5e0a494451395aa69c3db71658f5e715a326e81f"
+      "sha256": "21fa72bc22ba90e9a4258b8c7f4fec47b73315b1cd1fc3e5354b11bfcc15af34"
     },
     "gso-20#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "acbaadd1f98f4ad6f87d61dbd2f7466eab2e84d715fc814d51f9f48673c334ff"
+      "sha256": "1662abdc75584320e9ac7fd9a63df2253d1969b324f797a53918f921111f9f10"
     },
     "gso-20#4": {
       "decision": "visual",
-      "sha256": "225b4335a767c0d675fa74e30f344393f7d3aa081d53bccbe3bc545ebed8195c"
+      "sha256": "480e2769a72a745c67aa28d8771344ec58103c522a5848c23f023b127a8a145d"
     },
     "gso-20#5": {
       "decision": "visual",
-      "sha256": "9f25693cd3508668f85aea4f6c1b1aab640dd0dd8c1b533b152961ed12ed4c08"
+      "sha256": "f9cfe5ba22129c00377f73678283c9a86b362d3483b72af6acdce8511be0cab3"
     },
     "gso-20#6": {
       "decision": "text",
       "reason": "「レポートのまとめ方」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "0ec84d67490143e85cac84742642360e232fee5ad83daeef4cb92a8e2de0a596"
+      "sha256": "23b81eabfc2090a3882c8d5b641de9642626c4d6787a4e08f6661b0573dd74e3"
     },
     "gtk-01#1": {
       "decision": "visual",
-      "sha256": "29a7da999622c5ac4f2458c8085474299b6f4bade7278dcda4385dc679b72641"
+      "sha256": "17969b41db19b526ed8a81c23bf1a99fb5f75db03dc81a227e6ab50482bc56df"
     },
     "gtk-01#2": {
       "decision": "visual",
-      "sha256": "e2794850cc52381137ae98e4f0663e02fd1387aea8ec3b5290c53979a0a8ac5c"
+      "sha256": "351c48b2d38f09b217f5943cd4c9a27fd6eb4945ad9816b306345e3af6e67fee"
     },
     "gtk-01#3": {
       "decision": "visual",
-      "sha256": "6c4a8647ff06f3bc55b872a6f7d485d8abcb3aba511ba00bcfdb0bc39b4dfb73"
+      "sha256": "7f13dfe7c0659a52e3791633e061df67fd45a6e2d652e64cd65bee318c950fc1"
     },
     "gtk-01#4": {
       "decision": "visual",
-      "sha256": "84c7bc1605cc3473c2c676f98a1f37867a24833da7163f3295676e28006657dd"
+      "sha256": "873dd2ee1a0c406a69b01505b6f43b3ddb2d68acff71a0e2ac03619bb7053dfd"
     },
     "gtk-01#5": {
       "decision": "visual",
-      "sha256": "3322fb723d3deda6f63cd5b85dc76c729c2b0dd6c0d85229d2de75b53a9f99ea"
+      "sha256": "cfcc46fbb1fbdc185496f22912a5fa116d7f8c1072e4cc88be6a0b7ba4fd0c77"
     },
     "gtk-01#6": {
       "decision": "visual",
-      "sha256": "6ab2de091dc8b9bce3fc16c6e22d75e36e5217fc84979e985dc7ade41ef86ba0"
+      "sha256": "0e3927e878b801d81a6e4f442a5054207efec702d18fb9932399f82f1b0d28a4"
     },
     "gtk-01#7": {
       "decision": "visual",
-      "sha256": "60cba957d1b918c3a4a4eb8d3d4d1342550e370161ecb54c2d8d6aa2f0fc9b45"
+      "sha256": "c8dc5639269337d27d68a8d1e311843632c67ff2c88c143e964750c2f6978027"
     },
     "gtk-02#1": {
       "decision": "visual",
-      "sha256": "a6325ef6a40f291a39057c6a729eb98122d5b79629505e65e91f389c2f519dc8"
+      "sha256": "1b6a1ab406f8979315c5b062fba8aa24659d10c666963e3e185aa8e808289e1b"
     },
     "gtk-02#2": {
       "decision": "visual",
-      "sha256": "27ed4ffbea355beb3b5cc80884ef1bf81c9f6a76e4946d952d3aad96ecedcb1c"
+      "sha256": "d92da6ffb5f71dfb6c174c0a75965a6b38946faa084878fe3a5a5f883d381143"
     },
     "gtk-02#3": {
       "decision": "visual",
-      "sha256": "19d974c0cec3231f2d308d16e2d5546310a44b1be261e46c7a79c96354407d1c"
+      "sha256": "ef84bf1ee9da5822bf97807b4d2b081c909d3783726e20eaa7728566d82b4e30"
     },
     "gtk-02#4": {
       "decision": "visual",
-      "sha256": "8f41c9749e3f067e652b8b057d80ad1b783c472332af3acbeece8a69667bcdae"
+      "sha256": "2f377f76037ea8d9dbbad896a75229c54f1854a7647609eebe1c4af04dc31c13"
     },
     "gtk-02#5": {
       "decision": "visual",
-      "sha256": "2f99decfc9145050e3b992e06747f7ab071b86dc5ea3f5b1d8ae5649e423b96e"
+      "sha256": "1de6a5e6f065171bb161284e62d3413268d5e101a085b8071351834458374a39"
     },
     "gtk-03#1": {
       "decision": "visual",
-      "sha256": "56173341308e58a4bec2ff1a3e9706e2d35e699c4bbbc2b92764357cfb2b8e9c"
+      "sha256": "37d9194e7ef8d51a6596b58f92cf9f7a57fede4c5c25ec0e24f15efdc5443fa2"
     },
     "gtk-03#2": {
       "decision": "visual",
-      "sha256": "dff392b02f78cdc6dd49f59ab99b22f52d3e156155a506e1bbf58918b26c31d9"
+      "sha256": "ca4d9883dc4ad549d6264ded5b320928125ea9a00baa5cf0287320fba78863b9"
     },
     "gtk-03#3": {
       "decision": "visual",
-      "sha256": "d16f93e97e9dba347b222c614511766eccd031716e217f0d41019a47332a2271"
+      "sha256": "4058ee9f1a1a3a9321f33a7334e41832bfb17073ff481fcd8649bbbdb482528a"
     },
     "gtk-03#4": {
       "decision": "visual",
-      "sha256": "5e92bcf058b4a3a020bdb38092fcdf1e3400f72f4ef5cc612859d9f884b35186"
+      "sha256": "bc4ba2ea901cb11bd79cdd28d39c2febff49c13ee0b5c6d4f6514a41baac1697"
     },
     "gtk-03#5": {
       "decision": "visual",
-      "sha256": "9f71d69449db4eafee5ec70114fc1f47f0248ed8bf7c48cc6eff7c96cadfbb06"
+      "sha256": "90b2769dd1b9842d71b64e87d275c2c829851c209e2f20f80bc0057c5930e936"
     },
     "gtk-04#1": {
       "decision": "visual",
-      "sha256": "d404c9e2f1a61ecf425c1035ffa102814cac4509130658765a8d590ccc78b5de"
+      "sha256": "66156fdddbdb177bf2899f3a5ca9a9cac927417a34be6b572bf8e1292f944de5"
     },
     "gtk-04#2": {
       "decision": "visual",
-      "sha256": "ca864c24f77ab1fe6d0eaa3962e1b75ce749580e9d6af203af52a7f85de561f9"
+      "sha256": "bde1e2fdfb8ed3c0eeadcd848a78cf921a05538662bf1a5541fc654826965653"
     },
     "gtk-04#3": {
       "decision": "visual",
-      "sha256": "ce0abedc65c57d515e29ed503505b6308bcdfed7a96a786eb5e69da6649571fa"
+      "sha256": "8a18de4449947b8dca90c4c931d9d9f358da745a84f4e75cbf4e5614acb9c2ba"
     },
     "gtk-04#4": {
       "decision": "visual",
-      "sha256": "2b145e973c5b2df466a37da312fa738d933630de7509847322896538b4a40ad7"
+      "sha256": "ad0027e3fa9a45a61bddf703168c69929fd6c67e4580cadf5fc3daec240fb843"
     },
     "gtk-04#5": {
       "decision": "visual",
-      "sha256": "5a9e70b4ee68e6a03fcd5a9f2f8f03343f698441ac59c62edc91c2807a3c1903"
+      "sha256": "b8a850ffc61025a87536ba64529af134fb7af418b224d585276df3b8ad73910f"
     },
     "gtk-05#1": {
       "decision": "text",
       "reason": "「環境問題への国際的な取り組み」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "06ead0bba7aa88ac3a408bb615e64ee805b23cc0fbd6803b4207614bbaedbbad"
+      "sha256": "5497ac6c623901f6983c651b00c3e3a1d89610e039bacf0c155166f08e1cd317"
     },
     "gtk-05#2": {
       "decision": "visual",
-      "sha256": "7e281019c69a75d3769f335fb372fdff25cbff64b06d542ea4bdc77b3e7fb3d1"
+      "sha256": "638e67e8e5bc964eb9246740da1c5fe88dbff30b6500a5901758fcfed9752448"
     },
     "gtk-05#3": {
       "decision": "visual",
-      "sha256": "28102bb27b2bae0bc6b3768f14ec0f778899c65669c0d07555cdf2b7bf28b056"
+      "sha256": "2e4be1cf697846c63e56d8280c0f3e1656f3de8d25c1fc84e2a6002aedaf50d1"
     },
     "gtk-05#4": {
       "decision": "visual",
-      "sha256": "fc8039ee9a94baf8cad2e631324ecaf04629ad6d56086f2b99c540f8b5162b31"
+      "sha256": "a92919f5f7e1d4267be49e25df2a3f352f959fa571fbcba8c3c27c069ba19373"
     },
     "gtk-05#5": {
       "decision": "visual",
-      "sha256": "8e2fa0a2a31c0506cee45a537edb6a2733e32bcbb97c8cdf9517e39115d39b0c"
+      "sha256": "ace84f02730ce6e8a9302e31403797791097cc6cd55d3f5d8cad70c3c429c0c4"
     },
     "gtk-06#1": {
       "decision": "visual",
-      "sha256": "d795b30e28b6bb6bdaa59a17bfa227c29d93f273a6ccf09ef48c993c0eeb5861"
+      "sha256": "3603fa5ebba02a8fe10e789c21924d85f6443d95de1452246496d11983f91d2d"
     },
     "gtk-06#2": {
       "decision": "visual",
-      "sha256": "3545f37c8416f425a6c2f4acc3089d74f3a9c72f2e25d82f147bb09d23f97caf"
+      "sha256": "f3be1276683d64132096c8a2d664e3e95cc26155028173ac5e8e7a6c9079f70c"
     },
     "gtk-06#3": {
       "decision": "text",
       "reason": "「農業の技術の変化」を順にたどる流れ図と、変化・良い面・課題を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "ca38faf37afc711d939e3f01a4e633a1c84e0796686a17adb9ae99177417a243"
+      "sha256": "efaddab3b26de98d73bf6a63dc2ba5fb8a65edc71c8b412af293e073c738d82e"
     },
     "gtk-06#4": {
       "decision": "visual",
-      "sha256": "8224e5d21afd45fa8104f65b1df5ea283f4837f4788ab97e6e88995ab8aaa3a0"
+      "sha256": "74f6b9b901b6f7fd5bcf70e932924cc44f2f47e1a20f7aaa75fe758326256784"
     },
     "gtk-06#5": {
       "decision": "visual",
-      "sha256": "f8e5ab9affc1de4e18adca9ddf83d270a80bd24f6b1b190b466121d1b9499e22"
+      "sha256": "b4ec2c2bf1688c4e38d190af0f1ce79b9d7cc592f717e308f3b6a6d4b0ef1bdb"
     },
     "gtk-06#6": {
       "decision": "visual",
-      "sha256": "7b8ade8c14f1ab92fd180dd8428cc7be10893d184b1bdf9b60cfd76c102c8d13"
+      "sha256": "36829d1f70f2e4daa9f9ff7e61d72ac23e49cc52fe249ebd2df59909513c3fb7"
     },
     "gtk-07#1": {
       "decision": "text",
       "reason": "「エネルギーと資源をめぐるおもな出来事」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "045afb00836669fdd091df98d05a781491850b996f7cc23a30be916eb61ee259"
+      "sha256": "ac3cd44819db1f2156e50e71b89103e71fe781c4c6761ec974b20e8839b5aabf"
     },
     "gtk-07#2": {
       "decision": "visual",
-      "sha256": "e83b5ca3b96cf78c300f2e6930606f4e77d2d6b802ee677ba989fd04517caee7"
+      "sha256": "4371600018127888bd2b49bcfa0f789df410e41dcee7a33848894f3319be9468"
     },
     "gtk-07#3": {
       "decision": "visual",
-      "sha256": "a26b066cea51246d3c28416a076a86f1525b6a47726c8e02eecc74c1da9202ec"
+      "sha256": "f5dca7f5930263fd3ee792cb0709437f044133d8a2b0abe3386cd3c96b3fe363"
     },
     "gtk-07#4": {
       "decision": "visual",
-      "sha256": "a86e0a7231332e3c3c47501e9fa73a4c224b5d695b5cfc9ff2f3ec9259e011b5"
+      "sha256": "daf803fc5f6333ac5947ece7a2ccfcca3826492798ae4061e5b0bc7d67025f1a"
     },
     "gtk-07#5": {
       "decision": "text",
       "reason": "「日本のエネルギーの流れ」を順にたどる流れ図と、考える点・内容を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "3f682b04124b86d4f3744b7052ed6db33dac2c5ae1e0ad41ee2bd25bb0663608"
+      "sha256": "0fb41bcb2134bd74faa6f5719db76c5eb976c778d04c10f2dee41cde1c87caf7"
     },
     "gtk-08#1": {
       "decision": "text",
       "reason": "「工業化の広がり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "0a697504307caddc378518cf79e5944a986b48a955fbbc93e3ad98b777cf539a"
+      "sha256": "82ab0b29348395ba0f48093b9951a277f511b4a244d16eb9392bc8f52dc6d2c7"
     },
     "gtk-08#2": {
       "decision": "visual",
-      "sha256": "bda2e62fed9050d0f0f284fdc59efdf2c9cadb7633c5b538f832f09b02b887ca"
+      "sha256": "78e7b5ecf98bf5804aee20bbc22733690585f73ed2f861d1f9146cd90d98fb32"
     },
     "gtk-08#3": {
       "decision": "visual",
-      "sha256": "56db6f4ec0d66f08dab48dac88d818e7d7c1971079e5a56dd5058bd0f0f2915c"
+      "sha256": "d284c42fe6dcf0a7f57b92fd231f0ab45fbb5e091072525f84a2e84d56d4baf9"
     },
     "gtk-08#4": {
       "decision": "visual",
-      "sha256": "dadb840b5ff15e81b213f818ea805c1cd9a09db6ddb29c4bdd59ebde37e7a75b"
+      "sha256": "ec0bda765ebfa5284c6737ab795126ef7abecd24e0ee21b02709e2782bd75f72"
     },
     "gtk-08#5": {
       "decision": "visual",
-      "sha256": "208304efee87b60188b17c513d38d15a20d7208d5921c9023e697458ff020788"
+      "sha256": "46fc1d4e3bd4d1191a3037a5372474e8bdadd3bfae3247044ecd5f59e0603018"
     },
     "gtk-08#6": {
       "decision": "text",
       "reason": "課題・起こること・対応の例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "47182f837c146abb7c87dfa160fdf68fdff1a49aede90b7dbc4e1091e8b4ae90"
+      "sha256": "5cf6b8f9fcd47e67e8285090bddef93d9d9b783dcb2ef60c01f83838c3e930a0"
     },
     "gtk-09#1": {
       "decision": "text",
       "reason": "「経済の発展と産業の中心の移り変わり」を順にたどる流れ図と、産業・おもな業種を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "6fef071c76ed7be516d63eb2956f04c49330293b7991023db3a8ef752263decd"
+      "sha256": "26fa3d20e39f5532ed55c73aad0b37a34835ff633cc87bd593a852fbfbd651fa"
     },
     "gtk-09#2": {
       "decision": "text",
       "reason": "店の形・立地・特徴を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "794e687bae0d2a690bba1addee47c6c3c126606cd940a4542ec3a66c48b33b82"
+      "sha256": "0003b1ebc512fed194492c03e9d6ac85644b839855f8eaa65160d7f9532edb4b"
     },
     "gtk-09#3": {
       "decision": "visual",
-      "sha256": "0d836f3bd598b45f269aa183c72030255d725e31111b09b07991a4f8c7792e85"
+      "sha256": "6820e7e4bec597d33b2d87d91904ce82d3f6f67fb5c913fc391fc899af9d6694"
     },
     "gtk-09#4": {
       "decision": "visual",
-      "sha256": "a3168fe5ba96873b1db7c2d601d996a7f2e654dcece6cdc4ac476c2c496d05ef"
+      "sha256": "130069330b7159235c0aa63874d6525bab163fd60ec85b63028e4f788962d8de"
     },
     "gtk-09#5": {
       "decision": "text",
       "reason": "変化・良い面・課題を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "79898736937392b5651b45a1dc4ec3a26d58b046942b2c6b53993b0b3410b389"
+      "sha256": "5f42834c320c29a86a49506a6e5ade63aab25267959b2060f683503948c2db14"
     },
     "gtk-10#1": {
       "decision": "text",
       "reason": "交通手段・得意なこと・苦手なことを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6d9ec007dcba5027032cad716b692ff54d03ed39d7844d69d9d42b7054b6028d"
+      "sha256": "4f34977a44af5442e192a623e41dc90d22fe53765474b48f353c8fc35fe4899b"
     },
     "gtk-10#2": {
       "decision": "visual",
-      "sha256": "76075f3dd09d8487bc5c76136ebc359f79c67b6b0c4d5c34e1ee721d269170fa"
+      "sha256": "2a58b50ca6349c730fc4a8c1e042ce7bfa40aba01bd4a6d5b726440e63f00261"
     },
     "gtk-10#3": {
       "decision": "visual",
-      "sha256": "93d5012badab5e1d240fc542c3265cd711d6287640e09b1745a1305508c579fa"
+      "sha256": "a4b64ca68e8f10d1bc0f4c8e8df3caa10226f2f172be10d5fd6931416e2c7731"
     },
     "gtk-10#4": {
       "decision": "text",
       "reason": "「通信の発達」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "627ec020932e1dc4fdb39a4b8336f3cb8bf6d2c8fd6cc4414a3a216058f726e3"
+      "sha256": "d904d0970f9dd62679cacc8e0a85ea6cbc020c04761caf48f14c64bc165cf3ec"
     },
     "gtk-10#5": {
       "decision": "text",
       "reason": "課題・内容・取り組みを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "acfba076e68cdb0e49bd622872af5fc6c06dddd498e0946e71c146e0aa65fbe0"
+      "sha256": "a8f640fce02987b283bb98bb55a9ae5bc74d300a9bab6d861337728dfb1a2faf"
     },
     "gtk-11#1": {
       "decision": "text",
       "reason": "地域統合・協定・おもな加盟国・特徴を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "741be683adcf3ee8bddf8db8e9df6c3f33709fba8e456e1783839bf3d744d4ef"
+      "sha256": "6244db9eab087bb1636cce020db7324ac46d463893d458c872ef61ebacf125e9"
     },
     "gtk-11#2": {
       "decision": "text",
       "reason": "「輸出品の移り変わり」を順にたどる流れ図と、かつて・現在を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "569f8aa607dac28dfa91147f0022f12d6700963d9fa6ebba518ca91b569e395b"
+      "sha256": "1073c16b17919543dfe8356cf7018cce46250e12da230455aef1e7830d2f28e8"
     },
     "gtk-11#3": {
       "decision": "visual",
-      "sha256": "75d6ea5c328fddc4bbcaf43b2d7d7674058141b44a3190799b1dcc12a4bd4d59"
+      "sha256": "36627229906c0f2be4dd6cd70236bb66059384605722187e61e104270496e318"
     },
     "gtk-11#4": {
       "decision": "visual",
-      "sha256": "16c322a7253eb885e455473918fd236f1502827202bbd30ff4f243661d0da2f4"
+      "sha256": "74a63395027f3ecac7fcc1e2c294de8a192f0df47f673353a764ecab21768475"
     },
     "gtk-11#5": {
       "decision": "text",
       "reason": "ことがら・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "17417c4f763b1e2b2d3e5900acc6dc9c6291ea34b343bd7949add51f0c71ff1c"
+      "sha256": "e225c2fb8b73bd3bb9fa40cdf68529c1c2200eba7a0618af56f12bdce95b27a9"
     },
     "gtk-12#1": {
       "decision": "visual",
-      "sha256": "dcc7dc04012eea19811108b086a0e695b7df55a549304d28642a711520ca3d13"
+      "sha256": "a0e7d181d71b560fec6c2ef5ba5cc32192b0579ea08273f24a721e9fb5d74239"
     },
     "gtk-12#2": {
       "decision": "visual",
-      "sha256": "579770e1e943ad64a9eb02f042cc49e3b2a1c51abab51bc22dcd76195b389297"
+      "sha256": "4e6842539b18940a4e6dba9c19474e4192d362f5822a10d65459336c92425f93"
     },
     "gtk-12#3": {
       "decision": "visual",
-      "sha256": "f6f47d9fc2255cc819d22bea4375c2c5bdb97dfbf50f3dcfc52c0777555dab53"
+      "sha256": "5da99e1542eeb5a0b404e68d103014ec5ed40cd08cc2540539dfaad97bd8cf47"
     },
     "gtk-12#4": {
       "decision": "text",
       "reason": "国・地域・人口の動き・課題と政策を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "76060326b41f72acb3db6a0269a7581ff9a9056f199eaf112bd257fc4ccbe6b2"
+      "sha256": "8ee276f26cb12867aa52a3f495be4e756e23039f17ecd0858c7a0c601da7913c"
     },
     "gtk-12#5": {
       "decision": "text",
       "reason": "「少子高齢化の流れと対策」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "a912b5632679aabb89b55238735e1244418182eafd8add89f1fa5c67eb3070b7"
+      "sha256": "a87070927c6dbf5ac43caa9dbb22518aeb946d209fcb76a4c79f0fc00fbe3f4d"
     },
     "gtk-13#1": {
       "decision": "visual",
-      "sha256": "377b7c4c129bb626182ef484a23603087813d18a1cf0e1b4511c80ac1df7efb7"
+      "sha256": "c15f3e18b70457b55475b51b7060d03c4b3769709d0a4522485882d92af45f60"
     },
     "gtk-13#2": {
       "decision": "visual",
-      "sha256": "444d727bd454b792c76459def6070fce13750a3aad670622fe89437fc84953dd"
+      "sha256": "c6f722f2c14e14d7f9fca0b2b65ce6edbb309347bc4462a507b97de4611d7599"
     },
     "gtk-13#3": {
       "decision": "text",
       "reason": "「都市化と都市圏の広がり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "4458cfc462a34960335e0034c8ad9bc863e131785e31263d4c8e594ef63eecec"
+      "sha256": "310c1681f017bb0080d5f12dda0834211c721553af8a4d818397bfe507a214bb"
     },
     "gtk-13#4": {
       "decision": "visual",
-      "sha256": "4054297216c4a1da41a6b67ff877e38d5ad542bcac6bc5e2bbb47b0f2717cc0f"
+      "sha256": "45e7eefc10b8df76ae7da1e37f07680a8ed56a7e5486f582a562ac2aea6333c2"
     },
     "gtk-13#5": {
       "decision": "text",
       "reason": "問題・内容・取り組みの例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "d267b60317169d43d1fa638466643ae44d685300ce9f5897abaa372716ff0ab2"
+      "sha256": "788b410a7ce7febb6e319b76267a538f5498c7ecf8d2b4de3d8760eb1b8e7b7d"
     },
     "gtk-14#1": {
       "decision": "visual",
-      "sha256": "9110564e93168fad80d0a5c1cbf0e7d33a83dfc873f1cb2ab77e93729e3f0a9a"
+      "sha256": "626b498e2fcafa2e7191fdafe7b7875bf1f6167f3c5b003fb88b98f43a18e0a2"
     },
     "gtk-14#2": {
       "decision": "text",
       "reason": "地域・文化・衣服の例・くふう・理由を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "1cec1745bccf70e53c4933915a0b1c9b948e30b2396fa8ef8b25d94dae185644"
+      "sha256": "12ebd4dca3bd6ccb68ec74f4c27bfdf9fe2814939961617b85a55e089ac9d0db"
     },
     "gtk-14#3": {
       "decision": "visual",
-      "sha256": "594a3bd4e726b1235bc1a0cc48eed666203aeb26dd2c30730c87a77a16dda15e"
+      "sha256": "cbe148a7eeabfa2c1b8218924c36ace8e4ab3ebcdf6615f61abae38b3513caf4"
     },
     "gtk-14#4": {
       "decision": "text",
       "reason": "地域・住居の材料・形・理由を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "3aa0b4d27f0000c1d5377be08cd6fcfe3238ac34158de6f2be40f29cb6a0b79e"
+      "sha256": "61ad85aea0d14cf6de902c01b4c27d41df70cadea27f8d24dadfb30898ce0a3f"
     },
     "gtk-14#5": {
       "decision": "visual",
-      "sha256": "339ff8f462bbe1b7a52039fff27810c44df20df594d9d49871e550abecf10849"
+      "sha256": "0ac5ff6ffab7d137740117bc1d9479435e74277e0f502eedafbcdf8704096dec"
     },
     "gtk-14#6": {
       "decision": "visual",
-      "sha256": "9dd4e3cc6caf7743d2a868ebf2794ff943230bb2c2c8b85c4dc41439fe0a0c41"
+      "sha256": "993e962a4d8a2890f1ac4dcc402cea4ae5a3bbfb25bf0ed8bc60265f21b76631"
     },
     "gtk-15#1": {
       "decision": "visual",
-      "sha256": "9f9e121236d086f12882eab4bfeb3b2d842c10624a1ccd70d3f2c5661a41c2a3"
+      "sha256": "4f6c9e223b9cc8ac17e2a3b7e48848ddcf6a3363a9f6570ff2fd5520c1b47965"
     },
     "gtk-15#2": {
       "decision": "visual",
-      "sha256": "95e14eab9029400c553395d6cdd4a2149863c3f3ca41244392d373d1983fffe9"
+      "sha256": "2cc6883536d4d52dea350ba6c58fe89bfb97552b085c54e57beeeac8a087f369"
     },
     "gtk-15#3": {
       "decision": "visual",
-      "sha256": "91b8a2f65bb72118846ceb6819304d94cec4777ee2a93dc487aabbeddd278db5"
+      "sha256": "1da0cf9e5092abe90f4a86f8d9a7040e78bc72b711496288ef17a2dc725121fe"
     },
     "gtk-15#4": {
       "decision": "visual",
-      "sha256": "736d466e8e12968bbeeaec3fc72736ef899ba34d08064ac0e9ccbe6d54800e6b"
+      "sha256": "3c34e607d321bba4b010e07c66eee377e0b303505b70ef3cf1e81a39608625bf"
     },
     "gtk-15#5": {
       "decision": "visual",
-      "sha256": "b178c410f65f91325349604a440d0d8f72e8b46e417eb86e6cf1b938a3d82735"
+      "sha256": "030e4c6fae6af65d68791bf73079e7e53ccbc42b53912e8cc2b66030cc131e61"
     },
     "gtk-16#1": {
       "decision": "visual",
-      "sha256": "b355dfab1340eb431fb5df6a51135091b92cd4fb73912fd60c1a82eabae1c43b"
+      "sha256": "a96cf49cb7bb8816feef396f179ff17e4af3eb77152f5b8d77d7283f3fc5e55b"
     },
     "gtk-16#2": {
       "decision": "visual",
-      "sha256": "cbf4c495a76dbe10b5af601f2d1ec2b602445379adf4b23819802be985409d51"
+      "sha256": "0eb3b9cd1c0098c013d73ee71915a52ea61b302de71c517c5f533ee74573f7f3"
     },
     "gtk-16#3": {
       "decision": "visual",
-      "sha256": "5b9724232df3d1f5351f692f600e15d0c0cd59aea8f3d15c1ba66d389a9b3051"
+      "sha256": "080c5e214bd0ff5ecb08a8ae5b296b529844a950d10044d117a3fc071f350e31"
     },
     "gtk-16#4": {
       "decision": "text",
       "reason": "ヨーロッパの地域・言語（語派）・宗教（キリスト教の宗派）を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "9f5d33fc890173554e408e7edad2df602719d6ff71c77890657c2fdba1050fbe"
+      "sha256": "594a13ed11a46258dd50fa34f3f76ec6c118514e7796f05208defa7a66378fab"
     },
     "gtk-16#5": {
       "decision": "visual",
-      "sha256": "2e273266eb5b763402cb6c00a076fae2d5178d6eaffb863b0a0bfd40fa7ed26a"
+      "sha256": "81d9b115a82ef2cc278f2424cdc4a02dca66bbb6f19a942b52595c1a6c802e23"
     },
     "gtk-17#1": {
       "decision": "visual",
-      "sha256": "df90b106c5e23df257cadef543038504367db27ac5df01b97cf82584cfe42007"
+      "sha256": "d503e0e25ec138c01da24350a53f226ccf45e792e03454c1f15fab8a209ffa44"
     },
     "gtk-17#2": {
       "decision": "text",
       "reason": "ことがら・内容・影響を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "8fb98fe81bb38771888cd0c5af2ab31b4691f8906516a66b035da23647da8443"
+      "sha256": "08a57d1ea0ee2c2b43bcd3cd1be9b23cee1abecdf7c249582dabc44942ee678f"
     },
     "gtk-17#3": {
       "decision": "visual",
-      "sha256": "770cdba9b6ff2e706295a04646ac08e98a5f413887ec65291874d19a5cbef936"
+      "sha256": "12653b90649e5ee4110a671ef9c2a43026f023c135a3c236ec19b429470d30b0"
     },
     "gtk-17#4": {
       "decision": "text",
       "reason": "「中国の産業と暮らしの変化」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "718d976e8c074f0b2f16719c03c1bca6159f44f7215ccf99825d2db786cd2a4c"
+      "sha256": "976eff6763fa2676f44d7c75179b6c25d0ee2a4c0dab3e5a450a89cf05962bb6"
     },
     "gtk-17#5": {
       "decision": "visual",
-      "sha256": "c6f374b732cbf45e97ea4dec89e0a51fea4c375deb112f35299869b679bcd513"
+      "sha256": "84490970b8ade623f76db9ebdeda133fc16f64a63888c263eb210a9a0f46e964"
     },
     "gtk-18#1": {
       "decision": "visual",
-      "sha256": "133ff9fd3c136d8194b3c0918f2a3317e87409b617bf1d79a5dbe350f0ce57e7"
+      "sha256": "8d11f227ed2338cb0e2249df8e93a3c04c5033a9798f3b0e7ebbf80f6f30f480"
     },
     "gtk-18#2": {
       "decision": "text",
       "reason": "文化・内容・背景を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "034c9231b472e069b192bdbcfb43da81e101e45fb7089272ddcc0ced154a6fcf"
+      "sha256": "19bdc3941c6881ca597d0711d36b8cb59289ec80e12d032111974ac5edc8d844"
     },
     "gtk-18#3": {
       "decision": "text",
       "reason": "「韓国の工業の移り変わり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "4888fec86513485315249e1597d706d09d145559ce4452c4a6763f19754b0a2d"
+      "sha256": "ed6b0a0b7e07458bc98f17850f7410913b399df3650b3af3f9a61e83b4b28031"
     },
     "gtk-18#4": {
       "decision": "visual",
-      "sha256": "511dd8f5b1083cc2a17ea2eb77a1aa10cdcea24a4386981d8f9b1de1d35001a2"
+      "sha256": "c5c4d52063c29e35ae0f5e3d0c4d25db10b74006f8fbedf5d18c667e38e4e9a2"
     },
     "gtk-18#5": {
       "decision": "text",
       "reason": "関係・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "0e9727b260d08b4d80eac25cf5a3c5ce8a99b0ecf90eb074414999c7e87eb1cd"
+      "sha256": "3b576df5e7b0199fc18cd133946dbe73e68e9e300ab5d192666b1ddcdbd1c59d"
     },
     "gtk-19#1": {
       "decision": "visual",
-      "sha256": "416c9df7902dea83f9f6a6799d10e86d0121b581f27a3826f4510eb3fb597f88"
+      "sha256": "86ea23b24309561144155ab33ca16888da8b830168dd088e971b7a4859755939"
     },
     "gtk-19#2": {
       "decision": "visual",
-      "sha256": "e30ad0f7a732e2d3016d28dec11da0975b71989fc1a80d57452d14f1ae77f76a"
+      "sha256": "d9ab93d7dbaeea2cebf33f35dc3547eb83fdb402199d0afd3385c99d1fe51403"
     },
     "gtk-19#3": {
       "decision": "text",
       "reason": "作物・おもな国・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "7b0e80cb6b2918f74e63b0aa84a18cfb277157bf3ae699b371b6eea613a29b88"
+      "sha256": "60318cd88f31125fe007917c2863e18bea16775e7e9c79b1eea754e602357827"
     },
     "gtk-19#4": {
       "decision": "text",
       "reason": "「工業化の流れ」を順にたどる流れ図と、変化・暮らしへの影響を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "5a8fe96ae48206c3130b477a912f963c0ce4cec09722f4f72ea88fa6bb9440db"
+      "sha256": "59bf8e1aab6b14136c4ce275a0e17ae8f7dd8cf34e640d2d50edde8fd6346966"
     },
     "gtk-19#5": {
       "decision": "visual",
-      "sha256": "8ab0f1ec45a37d35b5b5efb4d2f256d1ce73e9cfb7ead5cbdab11e222055598c"
+      "sha256": "531c0171c67f8ff29b8cf8c205e1db3be75be39305aa78bd28dd6033671d45cf"
     },
     "gtk-20#1": {
       "decision": "visual",
-      "sha256": "12976520ba44dbee5947dd07d05764880c8ea28217fe931605cb38596e62a55a"
+      "sha256": "1f49ab0ccf56186a09b0c1090004f9074f999bce0bbfab0d917613fd3adbcc56"
     },
     "gtk-20#2": {
       "decision": "visual",
-      "sha256": "942daa1a52cd18c05c6a7af6241f1a5feaa987f445e13bf2b44f45aa649a6129"
+      "sha256": "b6f131170e1466cd33bdd099b11142778e96e387d515048fca6e943459d7c3be"
     },
     "gtk-20#3": {
       "decision": "text",
       "reason": "作物・おもな地域・条件を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "588c0755951f7b9174dc45c28853a3393a12a0cf33c4b1c00b3e3a1d8d91550a"
+      "sha256": "47c1aca89e490c9b953718671a6012a3098530e8918e8477eefe0b1e2bb2090d"
     },
     "gtk-20#4": {
       "decision": "text",
       "reason": "「インドの産業の変化」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "6c8e24d06775edc30a49dca2a74b35a0b014d6a128413fd79df1c3757f005174"
+      "sha256": "ccd49dd0ec66a4cc842e6ba41d39ccc3daacbb969240a9f6fbc6c9c8b920ea24"
     },
     "gtk-20#5": {
       "decision": "visual",
-      "sha256": "8bd5ea293fe67b0f45ac3ac66e96cd76c6916b2c65194e73e9b70bb2d028bfe3"
+      "sha256": "8278e3e2d6fd7510d9541439730f9c4f57117ee36e5a93f866f6e42a5a6b4a32"
     },
     "gtk-21#1": {
       "decision": "visual",
-      "sha256": "a4b438b970af294bb3e03f5fdf26108b283470168e54c246ddaf0c228606d5aa"
+      "sha256": "4af3fd112ecc22bab1e48c930775b7037412b7b5dbdab865d7b24bfc4625c5aa"
     },
     "gtk-21#2": {
       "decision": "text",
       "reason": "国・地域・おもな民族と言語・おもな宗教を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "4f4db54030388918fbf7f4085f1b931669306e4553be3a3a45ed7e4e56c1a884"
+      "sha256": "2710f8993ee2e54a1780f7b9f7b5d4a5f2220ac7ae8f1027ea5e6be27c3cec07"
     },
     "gtk-21#3": {
       "decision": "visual",
-      "sha256": "866642497614f46958ff0651cbc6d4f82e00a64a627def511d02460e02b68c3e"
+      "sha256": "71ddb0f662a15153d8bd646ec1f6aabd1724c34f406931df15fe9483375edcff"
     },
     "gtk-21#4": {
       "decision": "text",
       "reason": "「西アジアのおもな紛争」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "ca41ca3e02cca895440e6b71aef1f30163c25ac1791a8a3f9639a1541e034882"
+      "sha256": "be32f4f8e23c324415e5df5b46cc68a9a829cdfa4cbeff22ae6f85debf82aed5"
     },
     "gtk-21#5": {
       "decision": "text",
       "reason": "西アジア・中央アジアを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6f30a747657982c3ec5363bda4aa5380333e8b27821bba904402c0871009e636"
+      "sha256": "818b786b57dd0c2dd524ce8c5921b39171c582db003065818263f11ad6109863"
     },
     "gtk-22#1": {
       "decision": "visual",
-      "sha256": "fe65ded34c70f6dbe0b44797748cb336ef43a0df567ab5a60a6d0ac47f4796b1"
+      "sha256": "b1dbe6d2f074e5ec596451a1e77f38cfee7f6dd9d102a8d4de0639618d479022"
     },
     "gtk-22#2": {
       "decision": "visual",
-      "sha256": "74a94ee9b2540edaeead8078c75878063f34a9cdd06ff929663dde44271b066b"
+      "sha256": "ddcdd2ba1e4086b6e64492b0b78ba25f40a01aa06ba52492ca1b8e191bcdd351"
     },
     "gtk-22#3": {
       "decision": "visual",
-      "sha256": "be9211bea4e7c13549dfbd45c93e001c08ed8546913cb2be4ad5d04c96412345"
+      "sha256": "3981e37a73371cf21397b16265a989984165f50b5572d8508696e761d7024c86"
     },
     "gtk-22#4": {
       "decision": "text",
       "reason": "「アフリカの紛争の背景と取り組み」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "05cbdaf3d6367c8f67f70fe42f7dd90b7aa0ded3d70719aa288cabc4107da8d8"
+      "sha256": "a7435a035789d3c9dc1d5102cbd21c7f74841abad68e06a3b4f85780c415e477"
     },
     "gtk-22#5": {
       "decision": "text",
       "reason": "北アフリカ・サブサハラアフリカを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "38d707a621ac5ce1796476fc5d541ca3470b97d5605ea639e43d55fc849f1853"
+      "sha256": "1355a864a25a56eab5e1133e00b6387cf430d44c860d9dbacf5b69f0b7f71748"
     },
     "gtk-23#1": {
       "decision": "text",
       "reason": "「ヨーロッパ統合の歩み」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "db38cfb4b45addb35f6c270bf821644ef05dc9adc41969216433ef6e85b78c8e"
+      "sha256": "cf248f8cae733bae943c1c3ac7f527b1160682e1fb23dc9445898992f45dd190"
     },
     "gtk-23#2": {
       "decision": "visual",
-      "sha256": "7462246e4bd2c90671c068cb4db4abc2322814b9898d696a3691d2fd89d8bd7e"
+      "sha256": "3debaa5c4bcd653108ad7dfc6228d0666d12b2b6442f4f1c4aaa5b3df9b20665"
     },
     "gtk-23#3": {
       "decision": "visual",
-      "sha256": "ea71cf5660bab8ec401e9991c669ad4486cfff4f2ab65df096fe391213577d5c"
+      "sha256": "13a1ad7068a3a9912f794af3c1812ee9f1c2acc70910dd3851b6022a18c4f299"
     },
     "gtk-23#4": {
       "decision": "visual",
-      "sha256": "bc7a7128a4e7e68dadf0fabedee0bb26710bdce8d43ab390c18d52c89e1e758b"
+      "sha256": "4dfc568c47958d3308b8c103ca1bdab0a4dfe9831703ae73ddab83edb075e336"
     },
     "gtk-23#5": {
       "decision": "text",
       "reason": "課題・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "ffba106f9c36840787d5a13e63ed22088a652520a2295de949ca816cbf491493"
+      "sha256": "c84c35a763ad810f48edcd42249ad3129d5c2b0574d82b75920f615c434bd9c3"
     },
     "gtk-24#1": {
       "decision": "visual",
-      "sha256": "da00c7603819a7f09cb63407a128c71a99655ce5e3629b1f8ecdfe0bb37cce9e"
+      "sha256": "0130a97d69078189c455a7008b2b74fc27831ba59c84eeff26ed6ca7890beb65"
     },
     "gtk-24#2": {
       "decision": "text",
       "reason": "ことがら・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "78c0d5e80b1996319fcd66ebbb32eb6796f41486fc9c0726c8d1e6ed7f64638c"
+      "sha256": "07ed73d9671905036dace6b65042fd17fac136b591e82c9e6fa7f4abe659346c"
     },
     "gtk-24#3": {
       "decision": "text",
       "reason": "「ロシアの体制転換と経済」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "af168737615ee7795cd43de505344060d1778a6df19e83c502c5487fb08aec84"
+      "sha256": "3b820e8309095438975591e8e64c27bd752d1344cc13eecefaacf81d2a6efb56"
     },
     "gtk-24#4": {
       "decision": "visual",
-      "sha256": "169bc1f7f2f57d873cedd38b39a8bcf0c13621f37e1f65225fc71abf2f5ca169"
+      "sha256": "ad2a3aa1cc733d65cb1904ef59255f80dd99bb8af45aa92c6694ffca5e55c005"
     },
     "gtk-24#5": {
       "decision": "visual",
-      "sha256": "d334840aa3e7dae06fdc91c5c13556e0f261bf5cb2089671b4591385f1bb8b68"
+      "sha256": "db5b434169ac8d72b28138d2a0a35cbff517843ff84acd6a9e1657dd9fb11c8b"
     },
     "gtk-25#1": {
       "decision": "visual",
-      "sha256": "34ee72ff1a837bd65498cab6718d50be6c494472098d1089ae59d6d258b7667a"
+      "sha256": "418ed37ec373f2b891b3a9c3275f9ce76352223bacb38e9dab41ede69be5d0f9"
     },
     "gtk-25#2": {
       "decision": "text",
       "reason": "人々・歴史・多く住む地域を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "d195928b3c1896ec1c2652360a0bc554b17c1a2b824e8d74d96855bd4cea5be4"
+      "sha256": "b6b88b77dbc1db293620130ed26d607e614975229b054b0df4d6df25c5243b2d"
     },
     "gtk-25#3": {
       "decision": "visual",
-      "sha256": "54e0bee482b79b5f644bff2f36789c3d99d49fff031e6e363ddb28b56d016a7d"
+      "sha256": "d734fde0df63aac82c161e2d9d313058d42a3527b68b2dce8676d5e89ad6f1a8"
     },
     "gtk-25#4": {
       "decision": "visual",
-      "sha256": "ad402d82d24d7a07eb0b0c7cb61ff1e6706fb8779ef89b9920274651d0876eb6"
+      "sha256": "72247a715abf877e370c25a3b89b7619206eda38f386274a360a357b312f404b"
     },
     "gtk-25#5": {
       "decision": "visual",
-      "sha256": "302168ae8dd83e13cc74400fef9dad03b6813048c8026b17e8bfddff6f58cb81"
+      "sha256": "cb39e1fccbf9e2b77509038dd3b218196cc5b83d3d9b145c267772cba41f33e0"
     },
     "gtk-26#1": {
       "decision": "visual",
-      "sha256": "5f5139269f1befb455c90f2c3653d16b8eebbf6109e492567fefc5c75360e293"
+      "sha256": "6077453b8260c96a48081c2640fdce50e5d39a11cd73290af54a306f497cd120"
     },
     "gtk-26#2": {
       "decision": "text",
       "reason": "国・地域・おもな農産物・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "b977a04d98df772482ef4a71ce6bad426884e3d7c5b55a5bad1acab6cf5075b1"
+      "sha256": "f60d627f5e8f871165d03b7079dea6d286fad9c0738da10a4916e8e1361a3c34"
     },
     "gtk-26#3": {
       "decision": "visual",
-      "sha256": "81641e3a60a96f059636eb81a4e6e9c06e353a32c58223055ff083922c9563df"
+      "sha256": "27b41d150025b310f1d279ea2d81491d7be8e0d384c3bd10545a1f6bfb0fab38"
     },
     "gtk-26#4": {
       "decision": "visual",
-      "sha256": "4affbc22b3040549d82c1f22f0a1445fe6f6c75639bcbb94e0f79c843802b86c"
+      "sha256": "8054fe8a181b0156c9a5dcedfb1681a98369ff812c043918587ad5b0aaf68c1b"
     },
     "gtk-26#5": {
       "decision": "text",
       "reason": "「ラテンアメリカの国々と世界の結びつき」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "c9329618033a64f5a41c855fdea84dcd18d850eaccb2f740444b51e28cbc01b4"
+      "sha256": "c5b8f018bbd9a17400f00dc906f1dd7bc02b3d5a389717632ffabf72072b1981"
     },
     "gtk-27#1": {
       "decision": "visual",
-      "sha256": "ccc8ac43acfc29ba3616636f1db87c3af3a2127458fd70bbef06284c842218f1"
+      "sha256": "ce1a22eab5f4d0dfc684dba365194165177f4e35d01b15227a16f0b0591f5f9e"
     },
     "gtk-27#2": {
       "decision": "visual",
-      "sha256": "c872261e7ce9bb2e078bfc0218bd172ed12e3ca763b4657b1195cf99972d471d"
+      "sha256": "c3e3c6fe2d5c7f7ec0f91bcfe0fcf6b96fb38f8d642cec033fa569d420b7cd68"
     },
     "gtk-27#3": {
       "decision": "visual",
-      "sha256": "978f1ea64f3259afd0821e690f45f0cb3de4255e65a6891743cb1956c98154b2"
+      "sha256": "b8c5aa49d3fa34118f390c8c6789a41b4ad0749352174e885eec76620c31f060"
     },
     "gtk-27#4": {
       "decision": "text",
       "reason": "「オーストラリアの社会の変化」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "dd51e4237a6410097620bfef269a534b7b93597b6469dab078c138bde223aea0"
+      "sha256": "f9b10b5da30a56c8de8c179be0fdf14f2f21ee358ff1735eaad80071e0ebb9b2"
     },
     "gtk-27#5": {
       "decision": "text",
       "reason": "「オーストラリアの結びつきの変化」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "903ede762cd35278127576bb0df1bd23c73fee8e61feea03ff8519d5e2c9a8d6"
+      "sha256": "09f49da4f258c5f0d843de5e680d1c90d2d6edd4caed2a4858c32a503c895a66"
     },
     "gtk-28#1": {
       "decision": "visual",
-      "sha256": "3c9be1b8f1e2af66def9312b82b7607054e9ab06b3a7683e9f7e157f34677275"
+      "sha256": "6ebb33ceb146465baec705ac90fafbb2df1e4d16647fd28e23540e6e7b3aea3e"
     },
     "gtk-28#2": {
       "decision": "text",
       "reason": "ことがら・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6de65f1a76fcc4423b4a8f22feb3cece80d1a492d480fb244d36c006d3022e6f"
+      "sha256": "b4b5470bf7b7d5e262bdf4a139e4de17c5b1485df61cf2f40581e7f820f51c31"
     },
     "gtk-28#3": {
       "decision": "visual",
-      "sha256": "2b2f5cc5f9fe7057ffeb8bb3b8398c6e1bcbb3fdca85b84769a90ea3ee2fcf87"
+      "sha256": "f4555ec2dd759caf2e13c7775463999ce8a4b71ebb4f3dca885fde8a589c30a5"
     },
     "gtk-28#4": {
       "decision": "text",
       "reason": "「海面の上昇が島嶼国にもたらす影響」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "f756b39ef8f44382e4171e7bcb95446af64d0a8d9ae7af58742dfcea37335cb7"
+      "sha256": "fa0946e51b37375c5c673e012abd93f416de151244ea0ee476a7045c44adb838"
     },
     "gtk-28#5": {
       "decision": "visual",
-      "sha256": "1512458c6fd9b5d8ba9910522622c3316b9af81261c2f6de03af62a07d85a4b8"
+      "sha256": "233b16753bfdf4111f69ba3560ec40544815f3179f6e671c1c204dfa44245591"
     },
     "gtk-29#1": {
       "decision": "text",
       "reason": "分野・2050年ごろに予測される姿を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "224cea9e4ac5cfbda6e054b636ae1ea97aa74a9d4deaa067d14030eb7251a7fb"
+      "sha256": "10727c61ca1905b7d8f8865e395a9223ade3a13047ba88b104f5822c729d7eb1"
     },
     "gtk-29#2": {
       "decision": "visual",
-      "sha256": "c5a08081817afaf7515431945ed21760e340b3320d3d9b466032add9f912a942"
+      "sha256": "921e55a6b2535a5c9016bfa53ef8dbc12a254668e11eb905adddd317f85bafc3"
     },
     "gtk-29#3": {
       "decision": "visual",
-      "sha256": "fafd1ad62d7214fc0607a5429277c1938702d722f77a66b7a5de179cee2e8a8c"
+      "sha256": "8e04db79c75fed78ca682344b21b03cfac94175e92e22a41f9e3c345753cbd8a"
     },
     "gtk-29#4": {
       "decision": "text",
       "reason": "課題・取り組みの例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "2a314464551f8b10f7f63c1f2f84e56b6ce3c0137b959281d6a647a216ef1675"
+      "sha256": "fcce4d1ef1af6dc72a55c16e38e70c26c0bb184c5d22d3ac757216ab24f27733"
     },
     "gtk-29#5": {
       "decision": "visual",
-      "sha256": "26ea6a4f7ecf83fb92ce711b808ebfd204d2d6ddaa7088e181602a290e7e9878"
+      "sha256": "e4ac6bb5984e622b0d16ec480b7dac80e8e583053f1057da1b6d06e35e617993"
     },
     "his-01#1": {
       "decision": "visual",
@@ -3629,1106 +3629,1106 @@
     },
     "hso-01#1": {
       "decision": "visual",
-      "sha256": "7ff08079caa0ad7f9cb66b25a68a3ca354f638788954f4dd437c2b37467baeb5"
+      "sha256": "78cd2d9aa23f8c56fc71cc2860aac208c48be2741afdafbe19b1b06706a507e1"
     },
     "hso-01#2": {
       "decision": "visual",
-      "sha256": "be58e249492f32c987664b189d5217fa12eb0ace36815c57dd3309307c25c27e"
+      "sha256": "8164503c0c4469bc32206535b2242676e6b92237341eaace7abc6a25d8e36c3f"
     },
     "hso-01#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "ae2e68cb4264b1bbb9875360fa4b3d7ed7c0719ba45cea0bceef3b3ef640b9d6"
+      "sha256": "ef1da9eb2bd3a7c4be36380abefd9cb91bca7795ba144f8695f48de3c9f65925"
     },
     "hso-01#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "e5cfb6fcccaa7fe52939dc180c3b2a75d3501ae453a34a41f5522873f5231807"
+      "sha256": "b11314d388dcf082090dfd36c9e78dd70898fed88f9226fcaf57750cf1b02307"
     },
     "hso-01#5": {
       "decision": "text",
       "reason": "「茶がつないだ世界」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "0baec16b170005ecf68d95917fb8b99c6d37368f2ca8099e2cb8ab5374f13a97"
+      "sha256": "79d82bd12beaaf828741e7abfc928ef58886c90cc658354ecef37e61ddbb0c83"
     },
     "hso-01#6": {
       "decision": "text",
       "reason": "時代・おもな特色（日本の例）を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "d4ee703e0490e4d0df42d1ada1bebfc928d91c47be5685f10f4aff4ec210c8df"
+      "sha256": "1d36cd2ce4970b186072f1655f8a6590529e31a5c349cdbb18d8afd05d419835"
     },
     "hso-02#1": {
       "decision": "visual",
-      "sha256": "282ee91b8f82a1f165abb30826613b144e70ecff286f51c41e4343eceeba43a5"
+      "sha256": "1f1a5b9ec96a81ccae17d8e5b22b4b1457fb0d34b6fba9d24f255a0d696a72f1"
     },
     "hso-02#2": {
       "decision": "visual",
-      "sha256": "d5684c63bb23773df06358bd620ba46430880c14b891ac92baa428ee400fb1f3"
+      "sha256": "7d9861ce6ad7881d7c61fdc374c61a0f8943eadcf3800ff91fd7676eb074433a"
     },
     "hso-02#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "e91bc954e3a0575fdfb1179edcacdbe89e468d4518333bd44017626cdb75cad6"
+      "sha256": "04d2679e39c1a758abbdc36ae356658a21d3fadf9ed1a45bd8e39164f6c1c4d7"
     },
     "hso-02#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "bbd9e4832adbd5d884906c0139e0be6b45f2e33f9c3f03e8e4b6c366998ea699"
+      "sha256": "435d806cd153d8f1826bd526cc7e380b97aaaa91d22d7dd7c8b686f3f7d5d788"
     },
     "hso-02#5": {
       "decision": "text",
       "reason": "資料・例・読むときの注意を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "580a512ad30895cf93d2842fbc245535f3da07ae72354d74396794c6745537d3"
+      "sha256": "48c155366d5e4e464cc398335d25d7d90d548da87bfcae67f95e86eebc16b666"
     },
     "hso-02#6": {
       "decision": "text",
       "reason": "「聞き取りと記録の保存」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "8d8825dcd7eebf3429d756eca7df9dce40463f3025ae7e4523b6a5abdb27140b"
+      "sha256": "50f63b0c5eedf019ed31c76c9abf9c805f94b96d68c9864624247c8c11cc2d31"
     },
     "hso-03#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "7520e697225702d923ad342c40f439369eecf7388e804f561ddcb0d6efcf8b4a"
+      "sha256": "b6008945d98443a79a33f00602a62b4d4ec1c92e68683b5bf4f4e305af083bbc"
     },
     "hso-03#2": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "af8e3e39ca73daea880b0b929daa0e57c23eb5212e82ffdea825c1ec248050ae"
+      "sha256": "619513a57e555d38ecbc1b6eea3ed8e05a2138e53dd01ce49afd7e1197cc17df"
     },
     "hso-03#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "9fb867f4cd95ea58b6aeb08d8259b57db940816ad0153d8d64333eca56d3803c"
+      "sha256": "501456ff8b935a71d00a27f119d59bcaada4338818c2f8ab2958e96da701f14b"
     },
     "hso-03#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "924fa18a9528c3497f33875a18792caa43ced71332df9101ce9ec491ecf75faa"
+      "sha256": "6ef78f6f6a8cadf4d0cff24f9820c9c58031951850585198cfde94870c764f7f"
     },
     "hso-03#5": {
       "decision": "text",
       "reason": "「時刻の統一と標準時」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "dd01bc825b13148d8ccb0bb6b85140770cb8fd2d97c5e1a39c29410678158202"
+      "sha256": "7873f6ba8880f021a07071c10a41e748a234e18e6e7933cf727788bcc1189c98"
     },
     "hso-03#6": {
       "decision": "text",
       "reason": "変化・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "d27174d439c184e38c62ace1994fb659b1a12d09489a9953a43ba3579e5c2d1d"
+      "sha256": "36d0f05625a7b1d32be0983dc0a728afb9a3b6948250a868f240d131b68833f0"
     },
     "hso-04#1": {
       "decision": "visual",
-      "sha256": "101c55135d5a7dd025c89a1db797d8821286a167ac22047971e275e62a80f712"
+      "sha256": "5f1915c57e2725b4ef7c2f33c525d54ca62b75c35a3bc47ac82d9b7ca7c6b07c"
     },
     "hso-04#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "87511c7a802a805ddbb6304d619e5dffdecc246229edb8b1a5d6053ed9616d5f"
+      "sha256": "91727e1aaef1ce1a8c78387456ee01fc412bd9b8041c67720c1d8e9f9c2c16d4"
     },
     "hso-04#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "042e3b335369df98aff3752b1074ac26374556f83f57bb291307e72cea6020c6"
+      "sha256": "1eb2204a6b449b5848d419c3a11713d891cfe9df714fddb0ecde18a54ca10dea"
     },
     "hso-04#4": {
       "decision": "visual",
-      "sha256": "faa63a401feb04ad5238aff8b4644b2320bd1087be4bd25b1e5abb32b2a6c96e"
+      "sha256": "ef069829cb794dea2e261fc67614585060cd711a9180e8028ef7685cec22376b"
     },
     "hso-04#5": {
       "decision": "visual",
-      "sha256": "654e2a0091f5bbfbea240f26e3667249acaa49641560ac667bce985323fa3bff"
+      "sha256": "02866f4471919d67797fae61c35dc276764715bd56dd98ac16aca03b007af7eb"
     },
     "hso-04#6": {
       "decision": "text",
       "reason": "「銀の流れ」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "d0cb5497ed40e2bec258a539dcd6514c9d6e9508fa3862ae31a776688009563c"
+      "sha256": "9befc2be229bde39a8d7b1039ce0b0a42a760e17050a4589da27fc16c0898c95"
     },
     "hso-05#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "03669a0404fcd85e760472e87452cd42bee339b142fd4bd3136e5d63fe2a9389"
+      "sha256": "a30e873d6f9b4c32768c07dd3b1d248c3890022eb5f06b2b6aa76ba7703b27a3"
     },
     "hso-05#2": {
       "decision": "visual",
-      "sha256": "7f5302516aea47ac96850d4ae1b205675b48b4fbfc918320182c256bb8ed243a"
+      "sha256": "b48dbe36805d9052eac702fe5e55d0ecd7460a345a6e69b94a04139dc5ef6235"
     },
     "hso-05#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "8927737eeef3d1e54443a84fcd861c2a0f88072ad23205f119f7b829ff2d6bb4"
+      "sha256": "562989d9f41e8a4993b66ae5c26b4734873e5ebfd10659018e442b9272d3b305"
     },
     "hso-05#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "7bd890d571c07fa6d1b57494d9ce2495deec93ec6cc416323aea362dc7e4884a"
+      "sha256": "fb177c1e50269ee2ef5c30febbd30b54bdc58351100af26c4ba74c80ea21fbea"
     },
     "hso-05#5": {
       "decision": "text",
       "reason": "「綿工業の技術革新」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "3faf242c4e78ed52743adbfb2dadb0404e385c38bd1c25c9cfb0fb7d0fb64c3f"
+      "sha256": "cbbb983c116a62f63dbb323752beeb4047be3d4d4fcbecf22789a0b7e04045ae"
     },
     "hso-05#6": {
       "decision": "text",
       "reason": "「交通革命」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "b4d61f0b319eda2f9d0bdd4a8545fc0dc95a2fb62ce94adcea5f35f49372953f"
+      "sha256": "048514c518b7f87213178cceacb784e7f50b73653f28fcfe4b491cc115691ec3"
     },
     "hso-06#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "ecd7e938c838fbb0606abb98823e88cda9b618f5fec43cab75ef9a4c3e9aa22d"
+      "sha256": "f32a0b5d1af4401279d4eeee70d50a9735fc258a6ada96313bd0bd971102fada"
     },
     "hso-06#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b1796fe357d8b58dc92694761e31808875dc7b2ec7ca38827fb5cec84a1b2edb"
+      "sha256": "a7ca889bd042f5bef81289bd93b3483918aefa6d80277ca336b7b7a6322aa723"
     },
     "hso-06#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "87910d24b56ce4b50883f80b52bb97420082663b282f3752eaee3fa7e7f5c5c8"
+      "sha256": "b2d32cd0597eae933f26bfd3e544f842da5b4d3f12c96e9c4b15a8b971b7b48f"
     },
     "hso-06#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "a43c173de5a88177e167e23a2855badc5eaef6a42916692ac0a3f73f9ce06afc"
+      "sha256": "38a3f916adf91d4bead78b65bf2672536f62e40c74a902e61fb8e713376e8582"
     },
     "hso-06#5": {
       "decision": "text",
       "reason": "人権宣言の理念・実際のすがたを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "11fba6a26ffc28056e00d142a0692493474178113fcebc8b6308841b5fcb54a8"
+      "sha256": "abdc3e928d65beada5f7ae2a56955e7041c193e276be9fe9323226eba57f13dc"
     },
     "hso-06#6": {
       "decision": "visual",
-      "sha256": "415770fd134b4cd3fc3add8cd67049eca600c5e3772563efcd7485ca452585bb"
+      "sha256": "16cb4792918fad72f888e8514a47edbbdde976be9cfa0c488f9b5d80f08dfbe2"
     },
     "hso-07#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "7751888814060bbbff0cc5106d12fc521615aaafd946d18235f39fa2247d8cf0"
+      "sha256": "da3e85f228adcd2d57cfc364f253f720411cf0d6eceaea105387f8a90bb08bf6"
     },
     "hso-07#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "919bbf3e01fa1a108989d62520666fe57566e6c5ca6108562b6f26e15cc7607f"
+      "sha256": "4e5d3cb6381cca920d3862b9d037f6c4eaf7a4d479d7eddf7d5d545dfda4babb"
     },
     "hso-07#3": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "6cd4da3d247a3ed09ec54cba2e3cb8a60abf0c072dfa932772d3a0dc1cb22719"
+      "sha256": "1ccb1371755ad9aceb0a341367bc749f29bc4dfcf63dcd50a2ec2eb5b513c478"
     },
     "hso-07#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b4f0b9cc6ef6b4a8b02f68864556f503ce3db6411c9e550999b8220eb1e92209"
+      "sha256": "d1537b2e22937c953230b2c1bebcc72b16d3bec0cfbc0af1f19b2f4d530a249f"
     },
     "hso-07#5": {
       "decision": "text",
       "reason": "「労働者の運動と選挙権の広がり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "7b4b11f0b9ef4f12afc669eff19f9f6abab01417a75682f4cdc7910d2f233a0b"
+      "sha256": "922795f7b2fa328c0142a22ce1ee96d6e9298778de4fdaaa950f7f1d52d674d6"
     },
     "hso-07#6": {
       "decision": "text",
       "reason": "年・出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "7f907c0b23c54d42746ed01ab8d4b46cab039c10f73c29b9e9b801efe34b8ceb"
+      "sha256": "896528f4b7c2bb3526faee9637fd85abcba7cd5a3cac9fc5712cccf4a67150ec"
     },
     "hso-08#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "91d3b8c424342e188280e9fb14fedef3679d4f6ec8480eb1aeebfa5c03d6577c"
+      "sha256": "323dcb3bdcffea029befd0b9b517a73d32458e2858ce170f711d085e7ee37e6b"
     },
     "hso-08#2": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "be4a696c087dc72c4a8e0c88567938bb39b67b24ae88e0062a6edfb7bc1e07b8"
+      "sha256": "0f0b735b175fd02a36eff08ad91e10038d8c3218b5d9af908dd67257017d73c2"
     },
     "hso-08#3": {
       "decision": "visual",
-      "sha256": "51bed29d8b770bdada30fd1a734a1c5e652fd679b51a57bbadb9dc70c89e6733"
+      "sha256": "a79d2c8a1ee282a991480087b7fc0ca9cde6b5818d313f666c684ffa915e4508"
     },
     "hso-08#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "c06fa5fd5ee37c74843176d3175514fede19a2ef6c918e607ea5c1b98314d860"
+      "sha256": "a697f7a3752a92595c9043e3b723154c1f51dd1f418019841d8d01b5605add7e"
     },
     "hso-08#5": {
       "decision": "text",
       "reason": "「西アジアの民族の目覚め」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "1d7c0ae60fd79fd0dd86c4d921631ccbff2398ea3c0bd7c30cf22170f87ce97d"
+      "sha256": "51f327366a89126a9a18b614543c0afc7554e1c5d14ddb19c041b6615ee0de21"
     },
     "hso-08#6": {
       "decision": "text",
       "reason": "地域・おもな産物・支配した国を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "3fa45d49ce3d4b1b3e53e7d46188c23df19a030a6be578ec6cfbe8a328d3109f"
+      "sha256": "a5a2909211f779254132655c8effcb4df2c14d7dc11d88aafc43eb80c38441fe"
     },
     "hso-09#1": {
       "decision": "visual",
-      "sha256": "d42ee1d4775bc960f9d6f47845646c56d8fbffff38d6d55faee5729be1fb7d33"
+      "sha256": "81f9d25e2b0daa4a97e62a4f31bb0506d04c45c373af7e2a33fdac0084ad97e0"
     },
     "hso-09#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "31dd15eedb18025f4f93e0f4324bdcce154105ae7300693d1be06826c92758f3"
+      "sha256": "729d3d64137aa8ffd37e1e56174e1e0f31368af5b48029ebcdd9e77c971084d9"
     },
     "hso-09#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "6bcb57becbf1ea5ee19263b5c9a0ea10061f1d35898c1bb41d322595363cd1cd"
+      "sha256": "b709bf5fa5172603488cfd9964067fdce58238e5efb3cf8a0e38147b8bda0692"
     },
     "hso-09#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "d5013b718b14c1ebdfde7e8627c7f3e866b009b85954af5fe1658d65f1f45285"
+      "sha256": "84ad3df5b690df8bec3a19afe0ee4b601773e75ad26798f3b9c138f1b7fa1f11"
     },
     "hso-09#5": {
       "decision": "visual",
-      "sha256": "7718b435f7abc15e0d2a338ed77f4c9b9b95a4cec20630fe72dc2a52be8067c6"
+      "sha256": "ef55590492c9afdecf63f48e9896fd629a80da1766b35ef5f337c8cf10db2930"
     },
     "hso-09#6": {
       "decision": "text",
       "reason": "「アヘン戦争の情報と幕府の対応」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "7208976e81cbccc2bc1a74ada4a185698288454d13cbfc6ee6af634fe80498c0"
+      "sha256": "a68aceffb6b3f57a8e12f9e2e9456f77336237eddb191410e24f48f752538e84"
     },
     "hso-10#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "75180f82de764002b7c7f880d5e26563ba6dd3e97bb4c253f42734916604ccb0"
+      "sha256": "d4df0269dff442d697da34e7a2fb3dc646e6e09c6cb58dfd08e8befed61eac2c"
     },
     "hso-10#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "847dd8dd5bcccd5e235f9cd39135de7a0becf649bba3c231e3419d025977791f"
+      "sha256": "54dc94eed5215d24f6dadbb09994dfb338dcf13757db92108900a47ac29d223f"
     },
     "hso-10#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "f70625635c42b32d6fd5b5f3235515a373756fcc2e7bbed480945cc9a1039710"
+      "sha256": "fc869eca576d988a20dc87d2a431c4ba14447b859148e86926211422f2211ba1"
     },
     "hso-10#4": {
       "decision": "visual",
-      "sha256": "eeb3d616e4f5ec837f52574fa117a9d02e9913986bf3a0c755479c1e74090269"
+      "sha256": "72d121846c8d5a15b8b0e1d477145023d864d8049b1d552b69e39fa9db2ed52f"
     },
     "hso-10#5": {
       "decision": "text",
       "reason": "「北海道の開拓とアイヌの人々」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "054a92b1bd8b09ca13f278d4682be8b3a33cababdbf1d8064b62bc20a83a602b"
+      "sha256": "80edce15257219ed2944dbe55843d0ae64beb85ae29c2592845270a10f525822"
     },
     "hso-10#6": {
       "decision": "text",
       "reason": "政策・人々の反応・その後を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "76d9db43647ec9cf1450ea0981fa1ed5a5ef2a29e52190271c3a604302fedb31"
+      "sha256": "3a18e984ca26f386228e4a51981ed360fa988385c672010825ebc4251e0a6756"
     },
     "hso-11#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "9dc1920a2f6b8cf001779c2048246884b46083fc074797b96c740006cc2fe843"
+      "sha256": "9122ff3cc90ae7cc002241049ea52d23471b49917783ca01b3b41d35dab54f0c"
     },
     "hso-11#2": {
       "decision": "visual",
-      "sha256": "fc19c8226fc651cddc7264f6717d5cd5ae4be15392ecb6d1f93ab58567dddf0d"
+      "sha256": "baa7e04d60f6e662f557c9991cdc8c50934bf8ffda9ada7cbb4fa919dc107b40"
     },
     "hso-11#3": {
       "decision": "visual",
-      "sha256": "8e1143342eb623ab9f24bb5763a8e9cfffaaad7c30b869c14ea769159e4aecf3"
+      "sha256": "c25253468edb7384473b2b78e57cd6b764471030faade00bcc247ae79296c6a0"
     },
     "hso-11#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "f38c09bc63ec9b3c816619cfaf8995855c5b135628db6fd27937eff122579388"
+      "sha256": "02ff8e867372382412542119d282bb4939339fcccd65c36ed61b2f81c0118d43"
     },
     "hso-11#5": {
       "decision": "text",
       "reason": "「民権運動の広がり」の項目ごとの内容を見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "cc01be557492454c61b2170dfbc407fe73b47b8aff1a10ad8f644cee0835f262"
+      "sha256": "057c737b87fd796241def3cb40eac504743f2601f5e1e5c4df43d88bdb755e54"
     },
     "hso-11#6": {
       "decision": "text",
       "reason": "「アジアの立憲制の試み」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "a5cf3917702e9b1d1b12c98cacb9025760f6a07754d76eeb46ce3960e3eea1ee"
+      "sha256": "d10ed9f4b0514f159058ad209824dc2bf6c30bf2d52e81c00a26125d80d25916"
     },
     "hso-12#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "c0d6272d01a07783093d12c612a0d06818600a18225ea10f01d6f4dd37c6f748"
+      "sha256": "7502e9557b8493383449749dc8242f2fdb66e27c547aad3b87d61c95fd5ee7b1"
     },
     "hso-12#2": {
       "decision": "visual",
-      "sha256": "aad8ff9e96d9602c4dceeeb891bd1be10f493f07ddfcf9056f4a97c61134d627"
+      "sha256": "4142421f4b8585301bd0c0ab103b3f0dd9e71f3b7270c6f6ba5522b858fb2dc1"
     },
     "hso-12#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "7574bf1bffc92a39456d988f6733805fc419356b331f8b5d3c64b86cd8de8e40"
+      "sha256": "99ba7bf6b238efdcb0339bd97abada23d20461f316f6c572a1cda3f988668785"
     },
     "hso-12#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "1f3d6b7e60487490af6ecf3d8109e7b917eb5ca24569f60a39460bba803b34e0"
+      "sha256": "36c46a529fe5514edc7019a46a4a6570007d949f26d60b32d8c042270825881d"
     },
     "hso-12#5": {
       "decision": "text",
       "reason": "「日清戦争後の東アジア」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "1119358b250382bc4c34decd8bc4d6c5cb8c1af12881bed9814989d2c24eeb79"
+      "sha256": "6eae75fc0fc68506ced6b46b97e9199f6455934d6aa263cf7791afd3dd22b4de"
     },
     "hso-12#6": {
       "decision": "text",
       "reason": "問題・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "9f251265e57736cf26abe73458a31e9f3c3e36e81c36b50e261d6295a3a1a0a7"
+      "sha256": "8b829cc2bff76967e8ca4d41d98b09ef5a5457000a324876b131d3d78610c10b"
     },
     "hso-13#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "eb901f987f8a28c9915eb6cc4bcde2f8d9ec174c4b7d47a54a4100d424e9a289"
+      "sha256": "62a764935815590fd8818e9a7cc5b7855fafa40cdb588b26820b5ca73bd3c0d3"
     },
     "hso-13#2": {
       "decision": "visual",
-      "sha256": "4376436f924f13e3a7b4f5d5e2aee1c5f33646ea3a7552ed7f35f5f566a8f683"
+      "sha256": "4fec7424a35f6234a6d189cc5b301bb74aafb13f103e1ce94d66fd177c181ffa"
     },
     "hso-13#3": {
       "decision": "visual",
-      "sha256": "0b89209f457b2c9803e0633f319e4247f0765cd5d2e4929edc528b84a36ff0dc"
+      "sha256": "f38698e72cb21a9db50fa1a4c149dffda6f1f7f2ad2a97eaf7b9cd9931b72cfb"
     },
     "hso-13#4": {
       "decision": "visual",
-      "sha256": "af738e4bcf00d2f1531f28df766ddf0d65212fce372c5bbaaab0944719ba5632"
+      "sha256": "65853370a0ad339fa0cc52df0eabddf3b997c279ffa79b3d935fd99268479c98"
     },
     "hso-13#5": {
       "decision": "text",
       "reason": "「帝国主義を支えた考え方」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "686b98cf7284d533c5eefb0a7a8ddb85ab8ee6caf23d1ff73deeb073c8f13db0"
+      "sha256": "4dc1d07d2ed307c24983c84ad87af916551e7036f51b12435a88b44da8a394c3"
     },
     "hso-13#6": {
       "decision": "visual",
-      "sha256": "e5a1cc39a08a52cfca162c1d92345f48444d8501b68319a810cb6ad35c0bf336"
+      "sha256": "86a83bdfb793a127a652617d2a05c5f3133e0f8b3e296f658dcec8c94b8b4701"
     },
     "hso-14#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "01c8696fd0881a83cade089002f9ec6a5ad0e00ed09bf6b9aaf14b6d85a2cf72"
+      "sha256": "6e37bed2db82b0e62b193de962a7eda038042b0a0782a5a2969f22e3d945b919"
     },
     "hso-14#2": {
       "decision": "visual",
-      "sha256": "fb2402e622841b914a5097d4a89d929b876c283eba287c250588841743d9079e"
+      "sha256": "ae5dd9414cd0689c405e77a9803cd04603b2cea9567dd6811a6adee08c465059"
     },
     "hso-14#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "741f963402f5101961cebd7992006591eb3047f6b75861fb68279007f92fac6b"
+      "sha256": "c1df70b350f9a59936fd71b449de52e58dd831dc4a52a0c23ed7f1d93c660d8d"
     },
     "hso-14#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "79434b3e6356699e5686e619e398070fd20464e65c9d0c30e461e58ddd0b6298"
+      "sha256": "48b9b3d9aef53c1c890604c3c20b3e3ff02bc0dfee00fa83b6df4c7e65337d1f"
     },
     "hso-14#5": {
       "decision": "text",
       "reason": "地域・出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "10fcb90f4ba9b04078b5edf811384101c7ba6a9c8df6fb88800d2d8e933df53e"
+      "sha256": "7071fcd7029c579e35142290ff7670172a4a7f5d8e33f94e3e4e83473cefd389"
     },
     "hso-14#6": {
       "decision": "text",
       "reason": "「日露戦争後の国際関係」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "937a4f321001b2d6dd112026a6e9bace82a3ce029b9f072cdc9e95a9cc5843c2"
+      "sha256": "8634b0cbdd0424dd58d9abedd19a468d9d31e8537fc390d0c70eabb0481cb6e2"
     },
     "hso-15#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "1d34ec3800bbeb122ef1fc8d92c17482d7d5513116e26cd440044e3a7cb300d1"
+      "sha256": "71442bf30e267af1a6e99516af3b928c48415f68f9c0e05af713dcfa4cd13c8e"
     },
     "hso-15#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "878e82acec3d4b93f8b8331b6da637f89b4e7cb86803437f912928efe530cca6"
+      "sha256": "5b6cec92abef7ac2254612442df2372c096b27500cd828c1a0208916d0b74e02"
     },
     "hso-15#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "bb8f2eebc7dbe5d667bf5da1fa526b199a487fd1063b621f54080deabcbbc5ee"
+      "sha256": "f49dc96f576ca4714dd8508766002bcc41407dd228b1ccd08697f87524a601f9"
     },
     "hso-15#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "fbf2d5c4da79ede622a0fc5056104c9bc970d83e9aecb9b4dd491a25f1f3a94f"
+      "sha256": "b17b0f3d188424b1790b5bdc3a71f087137e7b25bb7e4df979dcb9212b798dc9"
     },
     "hso-15#5": {
       "decision": "text",
       "reason": "年・取り決め・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6f662a27c3b5463c2ecca6c4688f844b48545e14555bf87e3d9cdf6550683191"
+      "sha256": "0a7fd939f52ccbd40094223d0655eddefb94a3351ab46cc7854ad8e221f01866"
     },
     "hso-15#6": {
       "decision": "text",
       "reason": "「革命への干渉とソ連の成立」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "aed58cbf9613ce8574e90bd9ba29c7ee5165318e012ea4c5e91ceeb365787d61"
+      "sha256": "efab5c23b81627b531e2c1a750efef5d21a7d0ce4fceaa2e9d71996956b04730"
     },
     "hso-16#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "893061934b2e2d20fb75463eedd94ad7eaeeca99f8693cfa33d018705dee609d"
+      "sha256": "9259afae7933ff071af8c61898bb7633390a438ca83b2f152359e7615f5391e3"
     },
     "hso-16#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "29da4720710a98e57c60a289fe81311bc2440bcfbd26cf0987a44db8fde0e698"
+      "sha256": "948f1f1335a3a3ca31a2f3caa6000a42faa8dfbafd75cd0c1b483facfd8a4fed"
     },
     "hso-16#3": {
       "decision": "visual",
-      "sha256": "6eac0f6f73f057d4dabce8bec31d6477c30cb27528df1999554528cfb7fb9141"
+      "sha256": "05c36bcb99cb40d9d6764b9553346004b3e6ae4db3221e932872fb4fa5d0a3f0"
     },
     "hso-16#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "1edba73d5a2b3e3e29bef16e7ffa909d8f0b09a9619b7b03964e3a7451acffcc"
+      "sha256": "e428dd657ef14a9bb36eca380db08efbda5af384bed5ff83a0c3d9d555471f1c"
     },
     "hso-16#5": {
       "decision": "text",
       "reason": "しくみ・できた年・おもな役割を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "f9bd18164c7f0e9ffdbfd36093867f42a3de593f11bcd2594dc9ad99d8137e77"
+      "sha256": "6cf7be406797e2c845ba95c7d8e57aaaada497f50e4fd9cb8a0a613b63c374f2"
     },
     "hso-16#6": {
       "decision": "text",
       "reason": "「軍縮の取り組み」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "6d7462d3ea1d82bf11e3293907331d146460eab7ca412640d314ca9a0cba0261"
+      "sha256": "2572ea2b0179493cf2f07c7a82e1d993dc2c15fcdafa79ee8551aa0aba792574"
     },
     "hso-17#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "7da1777791cab7f82edb140c83b7ef3a287e126529254fd817eb12edd9ea34b0"
+      "sha256": "da149d41b3edbb8b80e4955bd4f6af98f73b05817ed1cab3df5b30352f0ba909"
     },
     "hso-17#2": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "2a06c4b830a583764626d5f63066a18a55bd5cbda5419cb5442ba0757ec7abb2"
+      "sha256": "815a434f95e77c8ecc14b90c79a57d252f2678cda5bcbef0f965836947bdf8a9"
     },
     "hso-17#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "d14d50073c4be6d8802e2b3c35f4656389c8d0cce641712eeeed663abd907ff3"
+      "sha256": "f4860ce45e2a3402e724bed038bdaa3ab8035804605b1a8c53940222693293a4"
     },
     "hso-17#4": {
       "decision": "visual",
-      "sha256": "66d47df27e46c07598cda9132924bd10dec0b5afa3c6e57537b4a500f8b98f72"
+      "sha256": "8ca2a2fecb41260ed02483fec5d6f051f3c63850086c39096cb0c985dcd1e7d9"
     },
     "hso-17#5": {
       "decision": "text",
       "reason": "地域・支配した国・おもな運動を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "947c107821aa48609328350b2fe2068fd01c3a4f19bcc00bdc5ab9ac2688a798"
+      "sha256": "83030cb909b824649a6517ed742bf8565d7a0f21443f22e8fd5aa480223af16f"
     },
     "hso-17#6": {
       "decision": "text",
       "reason": "「アフリカの民族運動」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "3aff716acfe8a319277265706c258bd8d9513962caed6e4941446fd531c90a51"
+      "sha256": "8c3af6a58f2c8a19721f1359c32d9ff0f0caca91ec434fa74fb6adc3131b437a"
     },
     "hso-18#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "7ca6e17e808d6b0c2c9e9d1a33fd9ee03d0cdc9f25a22caf5c8080ca0bb95361"
+      "sha256": "042a73aea6163502a62a6462422f99bf5682b0a848eaf01520831d0e7c0e0ff7"
     },
     "hso-18#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "02e116692854d57de011604590e00a7e3dfd9af2f7a46aa9c888e17eda7bada3"
+      "sha256": "2036091ed76454b80d85478f94e5025408873f24337d7a3eda4280741b30214c"
     },
     "hso-18#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "ebd88721bac09741151e03a524fcfaeffd72684042c3c39347266e600d19e92c"
+      "sha256": "a4022ee87b6838290e59dfd50509345704bd9af48a6c4277439961b8ec6bde5d"
     },
     "hso-18#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "3454ea12b69dd129bc213594824537dab295d0eceef6655e8fc6976bd3382c4a"
+      "sha256": "e3359ad399333c63e7c9f6ddc896f87a160f44f5754ff2a497b90a0b07ebc0c2"
     },
     "hso-18#5": {
       "decision": "text",
       "reason": "出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "390c00af5d0f6a95ddbb058e58c08cc6b6fa3695628fdf734e413328e90f5e3e"
+      "sha256": "7a4c2c27190af8b33a1941acddea40665b4fcaffc14720e4e0de5a88b0388dfb"
     },
     "hso-18#6": {
       "decision": "visual",
-      "sha256": "ad6ec168cf7b4c9dfd57c81f8886ce290ebde5598080180bebfdfb2afa1efb3f"
+      "sha256": "159b96c82c6e99cf708340d5ad5c0f523b04a002ffed038b07f3788bbbbc7ae7"
     },
     "hso-19#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "88d5da5acad8090a3d24ffa491b7202cc074d58d71843fdaf449a9fdc3b5ba85"
+      "sha256": "064cb3cf3ec8e7624dce0438973253cbfc2bd22c6d5c8f560eb02a1bea682759"
     },
     "hso-19#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b4468d56424912e20a241d42bba66e22bd1d4cbf2c8b059eadf9935c48dc98cb"
+      "sha256": "651e8668b24dd27e9aac43f363fcdc3bbca5584e84af3290ccf72c39ed8b53ce"
     },
     "hso-19#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "9bbb0d5bddf6998c4cbd7c50080068db60c4e98f8e1aebbcb8d98d13e12171e5"
+      "sha256": "dfb8c137955fc200ce1073f170afb01491fe36b720a57a2bb04feeb096098145"
     },
     "hso-19#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "a4c346b03152a8a80e614d2032fe69064cc81d5cc9c9576c56b7755105c527b9"
+      "sha256": "54712c5f7f7bc6feb2271d07f8c6b0bfa3ac5a00658ac8f8ae090de35de425a1"
     },
     "hso-19#5": {
       "decision": "text",
       "reason": "選挙法の改正・選挙権をもつ人・人口にしめる割合（およそ）を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "f7f0da4d22cf17d0b2015b85c7e7035a969b321be056708b98d242170dc82161"
+      "sha256": "2ceb6fca451798f211127ab7634b6192092bb38c93e05ca1fbdce7f1a64634b1"
     },
     "hso-19#6": {
       "decision": "text",
       "reason": "地域・出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "829abd11d94ee051714b54d212e6db5d4905b424d324027480ad731978df6b6e"
+      "sha256": "7169544989ceaffd4fab68e15022595e49340300631bc6f4b4184df13b1a38c5"
     },
     "hso-20#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "c0217be650fca1a7f9215aebb9ce446e1da722e867c590958ce50dba2c80302b"
+      "sha256": "f3e4499bf0519f27ad93adeef7a2a0f9a45510acad047a6a856376f4ebb5f2a6"
     },
     "hso-20#2": {
       "decision": "visual",
-      "sha256": "e12b141ad21562ed2c20398f1f04a3838cf794ac8efe9fd957d2fcf4cdf3e734"
+      "sha256": "d8953c1349703081493d9388d301ca0ccd460e22112b1669c9265c48e7c776c0"
     },
     "hso-20#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "591992817e4e16bb5fd9f498e0e711394b74fb3144b771604faf0df8fe6c321e"
+      "sha256": "bf5872c805c817f4716ac2b227aefab603e94b565e9a3b13d19feddcd40c645f"
     },
     "hso-20#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "028168e38c8858b3be6df657f735ea6de91600d16cbc758245a2065ddcaa90f8"
+      "sha256": "d6b5a6c55d9422732c6be1e845672990e4cc61c14edfc4c6dec6c383c9048236"
     },
     "hso-20#5": {
       "decision": "text",
       "reason": "「恐慌と国際協調のくずれ」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "dba1c74b875bd15773ec88b6d837b99ad299d72971dccc9a61216b671feaba03"
+      "sha256": "e669cc9f2f30e8c1f23ae4a86a9aea582ccc0a36d45b7536ebfc7697b529c381"
     },
     "hso-20#6": {
       "decision": "text",
       "reason": "国・おもな対応を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "bdf212e70f5faada7b4233b404393ca753e2bf92a052f7c1a4be368074826de8"
+      "sha256": "ba01dd24e2295052a05133140e7281e915f60a213b814cd2721343fa1f6f45db"
     },
     "hso-21#1": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "ded280dd5f6755d329dcd2c8387670afdb133afdf9f1a5d472d8eafe176d2636"
+      "sha256": "d8990a30f683d854d9e13e4e3ad8dd29fd992e0299615f55574ec5d4b0fa8565"
     },
     "hso-21#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b260c48c5339a95c08a895dfda5e0d49f2710564d0107c1bc1fd547d9a4c73eb"
+      "sha256": "eb070bfe5972709480d93796758dfb3fedf9cd1fca9a9fd7b55e770c72f2d913"
     },
     "hso-21#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "c7fe7540d0755f1ac9991f2005f0a45884f033fb698e66b7310daa10772172a9"
+      "sha256": "7f0401cdeb5e0470bacece0b5692cfc66a451bc7010905f959a1e2d1f347b0c4"
     },
     "hso-21#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "37986b977e343250d8f556c35706aef65f60892709373ba2c0fe07f2ffdcf873"
+      "sha256": "dc32e482f5c568ec5de708af0957b4bb403027b7ef475e648d392dea673c5d99"
     },
     "hso-21#5": {
       "decision": "text",
       "reason": "選挙の年・ナチ党の得票率・できごとを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "828c3a14c077322123653a093bdef5f978c2254f3f791a273b57dabb52857f8c"
+      "sha256": "12b82833509f989be7b6cc8237f12e67fd03e561beccaf34a41cc79bd50c9562"
     },
     "hso-21#6": {
       "decision": "text",
       "reason": "「ファシズムへの抵抗」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "228b4e2bfe08448a97bfbba5914a1cb6c8902c9d8e6a7189fc6a8c1d426598e0"
+      "sha256": "f6fd4e9e8387ee83010380e381b87d76fa42e3a61bd3e6e841d4c4eb3992c7c0"
     },
     "hso-22#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "411369686176c8e02c5349d9a2d8cc1f7fabb07700531dd84eb2edb4640e9753"
+      "sha256": "1e5af7e02c1d253bff312ee4185c283851cbb8686635774c5be8bed0769a556d"
     },
     "hso-22#2": {
       "decision": "visual",
-      "sha256": "f917d41156747fe3bcda2449ce76c691fc84d19999b7cb66320de11183a7bc88"
+      "sha256": "ac330c87a281c8deafcdf5a05861e3a92f6363b7434d4ce127c23cf1cc955986"
     },
     "hso-22#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "a213680e1f54c0e21566848bb4888c1cf77dbd52c6554717e6bb29e0ed147011"
+      "sha256": "a1e10b06df1b31a08f16c341b10c33749637d390686b39ee89aa1919d08d363e"
     },
     "hso-22#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "cd1b2394ae26637910523209172c8a4f44ede63c00dddd94cb78bba67366bd77"
+      "sha256": "38b0450e77734954f03aefc9e0f284a74b03dccf4bb78d69ae76694be5200763"
     },
     "hso-22#5": {
       "decision": "text",
       "reason": "「恐慌の中の不満と国家改造の動き」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "23f5e68bcd901254485cb3e070a5ff26f9330edabacd0a50c64fd0861a28f664"
+      "sha256": "477da4d3c4c569e59e0d033e66d8f4c8a27782cb23f51bd02e0113bc7767551a"
     },
     "hso-22#6": {
       "decision": "text",
       "reason": "年・出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "2bb134870c005a9ce9078cdb2eac66613eedff76c87ead4da7e3219583f26f0b"
+      "sha256": "e22b4ea25a4943c9fe3c81047579dd7bad417eec753550e0d64a4582daa94c0e"
     },
     "hso-23#1": {
       "decision": "visual",
-      "sha256": "dfa54d2e3be401e3bc90bb884092d1fa5325e4d801f78a31ebf4462017a7b505"
+      "sha256": "1cffd207f272356849f713b532535642e9ff359e95a1357045ce68b0757575ea"
     },
     "hso-23#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "0215bb489235e31ffc29b6762a744ba268dcc999e7c4224ddce7f42fe5e082d7"
+      "sha256": "78187145c1bf32021a37ad6e255248605beb866ea2e66d261bce0f9a69f8c007"
     },
     "hso-23#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "6b93f5f4a51393c1539b9fea57dc327f4a5e647fd1a36438f4e4ab32e2a70511"
+      "sha256": "bfac0595f8a1f8a38600702bd430662d48ffbe4b06a91436a2d04601e9f86912"
     },
     "hso-23#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "eadd11ff160c0f77f49b85de6556b7e123276774e47351b62bf55f9b7535269f"
+      "sha256": "7c1fd6012127e459fb08ad6e1ba373d35a80b4caaa0b33b31ea3be3ce15fe604"
     },
     "hso-23#5": {
       "decision": "text",
       "reason": "分野・戦時下のようすを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "2ca78b7999a2863a9ec299c3ef47fb3df7ccd567a7fde7de995b3754ececee97"
+      "sha256": "4963786f25244e42a28e23bc330320286bb7fda86360688673cd2aee62542329"
     },
     "hso-23#6": {
       "decision": "text",
       "reason": "「日中戦争の泥沼化」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "0f4bfa0b54e6a0559056d5c1faa1461d6117e1128102664280e07b9d842e4749"
+      "sha256": "c4d6464beaafa7669d32333b21a2f54ad58660c552ef50dd6c53288286a69770"
     },
     "hso-24#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "4bcc126714e00d2bf4f870a013e3beec2e79a9d4f66a84dd9b11f8d118c5c779"
+      "sha256": "d453184f475e8c797d97ec5c039c9ce37e63fa11ceade0cc22f6c815ca012e9f"
     },
     "hso-24#2": {
       "decision": "visual",
-      "sha256": "bfd2e2c0803f3d92404b6b35ad640280f73f092a3ddc58c4ca239ebaae00ba29"
+      "sha256": "bdcc3e7e36c38236f9f6f2fe30334129570a020b0feff65a44feab959f11e0bc"
     },
     "hso-24#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "2fb8b7b7c3f1ec65140666163fbddbec003e7afb17501068593727f6dddd5d0e"
+      "sha256": "c795e1a9b9bfd785781641521755cabe0de32cea0b9520db33d736679089eefb"
     },
     "hso-24#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "dfc89f479161192ed5939df8c21ec98f7682bce0e1cbcbe5a67059f343253ffa"
+      "sha256": "5c2fdb84327152e1ef2dd7e9ef1ebbd42bf91aadad41f05594a12c2587578f01"
     },
     "hso-24#5": {
       "decision": "text",
       "reason": "年・会談・宣言・おもな内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "336aeaefce5f25232968436d8a7bb1ea8c588de395f0405d272ad179749b61a4"
+      "sha256": "851bd72198b3ab9a4d3c7f0d818f73315421647755fac18b9e309d743439209d"
     },
     "hso-24#6": {
       "decision": "text",
       "reason": "日本のとなえたこと・占領地の実際を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "9ceb2493dc3c9b3024eba86f33679f381dd0ac2a183b8b383d48690e1c3a86fa"
+      "sha256": "1a94dbf932d11fef78706302603560a375cf9f70b772a2047aa492abe519ebc8"
     },
     "hso-25#1": {
       "decision": "visual",
-      "sha256": "1c2b0b3480098a9b699d38a621532e46fa0d12c887e51eb2c7b287ce2f5551b5"
+      "sha256": "78c195bdfbcf5b2ede6e2808a2718785ae5b30e94744a654dc402ce0f54bcd03"
     },
     "hso-25#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "3ea8ccffcc371bce94c7ea5d1ae0031371dee32fbbb7c42e1645f453390af6f5"
+      "sha256": "4ecee585ee3c1692899088b166db24bae629cdc251c75e02bed7a415b7c7db12"
     },
     "hso-25#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "caa191cb1567159cb338a841ddbfdc7e19b07da0fb71650441f39eae8e9cfbbc"
+      "sha256": "8c419105f50d883e89a72c0042c08bf5b214f4b3c470eb7a662a05c5e743a547"
     },
     "hso-25#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "e3ce796d8ba872e7ab10c4023833dac0b28e165001f473a75b126a963b001b93"
+      "sha256": "752e0a241b8b4217da90ad1c631c80053bc0f5c085ad1dbb43e930713b8b4760"
     },
     "hso-25#5": {
       "decision": "text",
       "reason": "人の移動・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6c3d75438ba4ef0078e6f1069221c34c6ed8ffb47cec4807a1815d2d7dbdcf81"
+      "sha256": "1ee19bbdaca43f14a906084aff9dc204a08c56c5a7b3af410834ffc2c2ad5b17"
     },
     "hso-25#6": {
       "decision": "visual",
-      "sha256": "8b48228598cbbc025f7841d54f52c12068631b95d3d845bd95a2b4050e15faab"
+      "sha256": "a241115a759f372e15021100963ad066bb213b3b7af65c1f90065e6fcabfa1c0"
     },
     "hso-26#1": {
       "decision": "visual",
-      "sha256": "229a01a478ef67d2044673b1eff71625cb8877c0bd2109f3388c8c3a1c353401"
+      "sha256": "9d7e5e12d8bdf67ad4da606896173cf7cf76acae0bd8dc677f74d4b4dece050b"
     },
     "hso-26#2": {
       "decision": "visual",
-      "sha256": "dabab1e2209b8b7b5fae9162330922ba16093f362886530fc3d38b0965b93332"
+      "sha256": "15c6fae3f476761d02ba6370d04510e083e6f293c99de73cd0e21586342a837a"
     },
     "hso-26#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "1adb402cb94f0853b4179a65345de416657935138905f924c5ed801f4fae2778"
+      "sha256": "4cabfa89eeaf4eac0896b912b6f90182307f2e0bcc515d7578318257148a2de8"
     },
     "hso-26#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "3fc9b71afb75ab5361ee9b1eb5e18152b110b336eadd207a73d5bfe85fca1746"
+      "sha256": "33b2f2ed4b8a447e4718305e249d08cebcd04d09062962015f445406e007e65c"
     },
     "hso-26#5": {
       "decision": "text",
       "reason": "年・出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "eea6d271238a88c95daf7e5d899c4052e3d08fefafdc4d593fb8336d6c9773c4"
+      "sha256": "30392effa62c1d661efe0c6cffd1dca1efce991aea081b9fdc4db3a8185bdbb2"
     },
     "hso-26#6": {
       "decision": "text",
       "reason": "「台湾の戦後」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "26ad53cfdfb199b7fbf68ca6c2a163d653040abad40d443fd5e1703f3c65d1f5"
+      "sha256": "52dc4bcab9ffefd54f0555ca222c77c67bc1dc5cf41bd011018d6c2869e58853"
     },
     "hso-27#1": {
       "decision": "visual",
-      "sha256": "b651280c06e0fea1d725b04e7447a349d1f853747354e0a4d63e59353d05296f"
+      "sha256": "2466cd0b80b70c3830c7697023bf6021f5e1c0939b5f3253aeb4a58d2899cc00"
     },
     "hso-27#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "4ca111bf8be2fc7b28fd92b8e02e61dc04c4fecc641c74c9b508652ee853f4b5"
+      "sha256": "27e959cae0e2f6a020c2fbcf1458bb212bbd7e8ee20912cd3bec0f35f87f9ce9"
     },
     "hso-27#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "f5c8ba55d1ab023281ccdcc3ad4e0a7aefe5ecbbaaede68856cbf3830c8e3e54"
+      "sha256": "60c8b878ed64ba9c21a163ddf10a61b7371f7bbc15054d2669bf87ed4cf41bab"
     },
     "hso-27#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "4e65a94170370d07f75c9d437c9af85a3d3b3c5b37147a8af417274b897f6784"
+      "sha256": "5ba0211fbe96d34457fc896aeb03a3e9fd4f50b65e5efc798d7ba4e353de67fc"
     },
     "hso-27#5": {
       "decision": "text",
       "reason": "「敗戦直後の暮らし」の項目ごとの戦後の暮らしのようすを見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "3f0a4f73f746f481abef603fde8e10575f109a6eaa30b6cfb46814313ef7cba3"
+      "sha256": "3bfbe040ce290d2d8b9d532725173eb0d7d084b1292884e3f75533ec7678acf6"
     },
     "hso-27#6": {
       "decision": "text",
       "reason": "「政党の復活と新しい政治」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "2f1eb20cb848d5b2ad74ac7f9ba5a62f3db2f54fea737ba7e95a55085f508ed4"
+      "sha256": "c32b11f0360b5a13a13ea7e6cf5dcc5634dc033b88e07f5d513b75e80e0e0c5b"
     },
     "hso-28#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "ae58c9d88eb4a71acbc847bd3f88f76b211de2cc421ee16f9e648a6b28b25675"
+      "sha256": "99b3c2cd9ffe5393952558c15579ddb0fde847a7c31e78e5b1bb2a92f35bab12"
     },
     "hso-28#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "697873f39a431efcdec9126dcc7d05651102430f276a8ee8b690c06d31174cbe"
+      "sha256": "1b70ecdb6b300fcf26ee9fb5fa6b822ff5c9bbef02adba7b1ae93e6c59f8e0d3"
     },
     "hso-28#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "0b3e6594e37f48fd9c1bb50adacf82ac3094358ec10df481d8d06434c5b1979f"
+      "sha256": "7717f85bffa9a3963ac0bbd724197a127b6fb7594f93e59339914ddda43006cf"
     },
     "hso-28#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "69f07766b5cc0da068a44f71c2ae1f37795c9912fd5ba3c6e55b6b4133f9e7f4"
+      "sha256": "544360b9de311b3b0c2b7d1753c8df9cf43565caa5f84bcf2e17320a81e3171b"
     },
     "hso-28#5": {
       "decision": "text",
       "reason": "「アメリカの統治下の沖縄」の項目ごとのアメリカの統治下の沖縄を見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "3186a2ec48a41d63342958bb68f968d2a1d4ebff57210d08487e224e6dca572c"
+      "sha256": "c56dee8e3493258ea801641a2660b48fffb5efd08d80b3b188da117120dd71f0"
     },
     "hso-28#6": {
       "decision": "text",
       "reason": "「国際社会への復帰」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "53769a7cac3681d1df30ccc0418ca8c7e070e0b447e2835981b39fbffcbc27b0"
+      "sha256": "a03328bc5bb06f6668330422c1d19c82c46905f87d17af9226524251c5db25a2"
     },
     "hso-29#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "7c50bd6aa1fed3c33c0ad84fd8eec9d0319c0e0407fde32324e5340f8583d68a"
+      "sha256": "4ba7d1f2bd23f500b0386a269d693bbcabae21a38a9bf83cb8136adaccfad613"
     },
     "hso-29#2": {
       "decision": "visual",
-      "sha256": "4040f241cae966a03766aa1f6decc02407fe7328dfdb0c906640e365505799ae"
+      "sha256": "44df18cf9057e8087cc5700c6ef8c66c595681c03c2abf5bda33f874b994b2fb"
     },
     "hso-29#3": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "664aa5e982bddc523dabca9c0557adda41390797f2abc13ef64c9e12adc64d54"
+      "sha256": "81f717bc90732976995e5f7061e657223bd05abace8c2caae457680eeafbd7d5"
     },
     "hso-29#4": {
       "decision": "visual",
-      "sha256": "c4c1ec3c0ce946d87a4ad60060515dc8c008ef05b5fa092f938217ed848b7395"
+      "sha256": "2cf322b3ae5e1ddb3b0290efef0136190ccff5bd5fb4f1c896dc46f9b80c9a7e"
     },
     "hso-29#5": {
       "decision": "text",
       "reason": "「核兵器に反対する声」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "a699d3191636aa677ac7be0e6c5173ccf45bcb696950d5f091d6789785be9fee"
+      "sha256": "39aa8615b5a1a591fe8dcc148346c7a3693dbba269a7fcef050c2e8cc591a580"
     },
     "hso-29#6": {
       "decision": "text",
       "reason": "「冷戦と日本の再軍備」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "dae9959bcd71c55c911d0c97d0a3f145e4278943546ef33546e55a4fd3bf1ce5"
+      "sha256": "e8c47d0b86d37a2e64b727cd90b8118c5c8dfb758216eef0fbe3e6772ecefbdd"
     },
     "hso-30#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "805fcaba50515887cca3f8e05ee288c6d978e5cdc754c5ed285e49882ca3dd7a"
+      "sha256": "2e6dc04633d5f24e50afa55505bbae3555b3edf4681199656fc61e68b19ab3bc"
     },
     "hso-30#2": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "b3c205559750b86f23443d06fbbdb4282b17bc1496307772b4dcfe25dbfbaff5"
+      "sha256": "276f53f9f9ac02fff0858e8000b8c9895e539a05698b1bc17a995e409b9838e7"
     },
     "hso-30#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b8b3742d1f49c2b3c6d5606850ce5a538e631f1c5c06527ed4ba39c83047efc8"
+      "sha256": "63823922715078e06c025924bc7f94ae49c376bb145c9c630bfed2c217048343"
     },
     "hso-30#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "71af315b70bacd0df32d8d7521d2b2fbdeb270ddab12a737bdaa890e0a54483b"
+      "sha256": "984d87244b3b5aee1086e6098980655a974bd670a5049d892422793150eedd49"
     },
     "hso-30#5": {
       "decision": "text",
       "reason": "「イギリスの福祉国家への歩み」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "45916b730a7d2839772191a231fc7175084ed4f175b88ed20b2b82c551c04591"
+      "sha256": "0c450c14897d892d338d26e265fde4edb62d70efe88dbcefd62f322e11349429"
     },
     "hso-30#6": {
       "decision": "text",
       "reason": "「1950年代のアメリカ社会」の項目ごとの1950年代のアメリカを見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "c30c11b2bed54b5a77eb26a7cd8af23db0043de2728427ae13924903f71593d9"
+      "sha256": "0e7846bc52f7af98dc58d1d2e1adc9879eef1bdfc52fad814a12e583da171e83"
     },
     "hso-31#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "63ecc9f326f2953a9d2d2e0bd2dedb48d275d571942f261edb52fccc78a468c8"
+      "sha256": "1abc650cc2cd358fd46764abf14c341b1c69fa6e09a35278709e2e7f64647101"
     },
     "hso-31#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "00c46ef81d7b1e59c1af249b1d753d3711d0ac7744de225e03fc3e668992b5f8"
+      "sha256": "50ee6b88874e7d3310e503799122053601fa0e0b8301bdbd4a2816a6112ffc97"
     },
     "hso-31#3": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "eacf43c2f36c82a2bf7dbaeb07e537e0bc6ab2c76bf34d5ce21969c8019fadb3"
+      "sha256": "4ba055dcc4d792f0bfb1be1efce33d74cc725fb306468fccd60970dcff91bead"
     },
     "hso-31#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b904c77aa7e322e2b85158a67bc21009a75c69a3fdb77e777650f9fec5f22b27"
+      "sha256": "b4d7fd2624717ebc5bd98b16e6da8cf59217911c41df8f384fd119ddbf50b27d"
     },
     "hso-31#5": {
       "decision": "text",
       "reason": "「南北問題と資源ナショナリズム」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "126e386ca95176b02a73e073a2231bbaac48be3f840c7ab40b921dc038fe246a"
+      "sha256": "c336c9002e247f15911cd060f1b56bf7e64b656f8a4505480679940e8d9b739c"
     },
     "hso-31#6": {
       "decision": "visual",
-      "sha256": "2b61e1e5fb72a65f2c1ab1533fecf5e644535acbebad7d51ce048f9719e15733"
+      "sha256": "44e563eefc073b182fb0870beeea2030249335d79ba59b91d5d7b8956e4e2032"
     },
     "hso-32#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "02e5cb360f94b088f85deb7324c6f72a04e4455514e644cf30d335323cdd06d9"
+      "sha256": "45f7f738a93c6f89b598def0785f7b6c65e6469d6b06aeaa737d6ef967113ef1"
     },
     "hso-32#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "6d0c92f0213ee89abf7aee14eb9b8f71a11525f15985a17f466a920144bde13f"
+      "sha256": "fc727394779c59b672e91d6031c653ee6447888646ca314acc916addf30700bb"
     },
     "hso-32#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "4b1ffd4562fcf63612a4ac90140d4987cc8f96f397abe71dcb9d6af7b08bf97c"
+      "sha256": "27e19cee53ac94bf6e263f243fa3c5cdfdbc8fed07cab6d4a2d475afdbb3fc8e"
     },
     "hso-32#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "d1f6e6b0ff44b259f4c8a9db86d3f62dad5be3d15526ca17ac60ed943c5c0f66"
+      "sha256": "0922713357b0960c69682bc9776ad8b002800450b7027c206627177108b8af29"
     },
     "hso-32#5": {
       "decision": "text",
       "reason": "分野・高度経済成長期のようすを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "7801534551ba470345b8dfb157890d0c1d5066dc4bd283991c3f7604ad137960"
+      "sha256": "65bea590a201558c68dc0c9017b185872f420ebf752b9d4476dce028b7395ea8"
     },
     "hso-32#6": {
       "decision": "text",
       "reason": "「公害への対策」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "f45d2b2693bc18166315e6399ef900f0d7abeb0f84bf2e3a05b44a5dbd7a6041"
+      "sha256": "074f38d7c507b5df85115245c3a435497bbea56d7d024fd4ce3975c6a9dfd179"
     },
     "hso-33#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "9cf9db412c2dbce9c3bcaa2ab220786c86c5ea4db4dbca7c82aaaac9af5390c6"
+      "sha256": "8d1ac6daeac110a2c27e0b1d5be67f6f12d0207ce59d38eea2f9f2493e1323f2"
     },
     "hso-33#2": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "6e5aab4d169888054c8319def67bdac9ccd07279738b6cb336b44410289422b4"
+      "sha256": "d3e049855399a347938cc85409387ad6a314c9e77c612d60820122e38cf92090"
     },
     "hso-33#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b79486a7aa5aef1722e0e92a86528307515e7d40fc26246701a0b161c76b5ad7"
+      "sha256": "66380e62b0363de668367a401684e616ee716e172a6673fc319f525c380bf751"
     },
     "hso-33#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "60a2de6474f27938ca92d2821e1e863df209e5f2c11c9aec09b729521285e49c"
+      "sha256": "debed16322fcc1e0b5d159a61c397f006c314f7d2f27a0bb1d1d1bd0d1fa96e1"
     },
     "hso-33#5": {
       "decision": "text",
       "reason": "「被爆者の訴えと日本」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "723b98e46f849d5ffee80cfca872162295c61c6ba2740ba023dec9b414ea3216"
+      "sha256": "9eb8108fc7b8b2144c8f997c9fb034d702b715b9fd431c08ff0ad01771a8a860"
     },
     "hso-33#6": {
       "decision": "text",
       "reason": "条約・採択・内容・現状を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "60931be7d8262c0258b245485413327386dd3b9bdb677b056e2491098261bb85"
+      "sha256": "62812503e01c8113fd186d38a9696c025065bb300a783c2bdb46d2648652634b"
     },
     "hso-34#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "49d256227e90015f92ecfbb188ada38e893a4a53e3c2bf58d62f44d67fc4c2eb"
+      "sha256": "2a71e473e514cc30a4c6323ad0fec57395caa40053b6173726e93da7c995ec1d"
     },
     "hso-34#2": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "21990e5b9a3445f84a885cb925c0ab3d539f3a8e27ac1946967b90e2a76af2f1"
+      "sha256": "1b51aa2c6db5ecf75f0daf0cb2b42b93b7ec307c005c89196d4d88e840d380a8"
     },
     "hso-34#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "e9dda13f3898dc1bac49487d93f7585cc17c785a9fa8cf0521a51e4e34f7db35"
+      "sha256": "38e2314fa32cddb2e60e2dd7ef851dc17d253de79ee61b5794a378562df0f538"
     },
     "hso-34#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "eef6bb1b3e9f61ac9d38fe43abf7d188c6201ea43337f6d59d00e7e2ef748441"
+      "sha256": "2c5d008f3fd04b7e9f802da9573d93f30b0138507dad869f41229bd43ebce6e3"
     },
     "hso-34#5": {
       "decision": "text",
       "reason": "高度経済成長期・石油危機のあと（安定成長）を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6179e7e1a1b11674c5777ff4112517dd174aa1cdb258747aaeb1220f94d58f61"
+      "sha256": "44550078ca722ed1784a09a5a0a0ec261da7e19477e25d23fd1ab86f8370f8a1"
     },
     "hso-34#6": {
       "decision": "text",
       "reason": "国・指導者・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "adce9521c8cd712c4471b03be727662d9d8401eedb9fbe4f4ad494eb53f75e75"
+      "sha256": "b9fb2acfba4565e4e5112010c805d4ce0c845a102696539f18c6c82c8d106fba"
     },
     "hso-35#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "7dac349c0e5db094fac76edf9eb04876810ebd1f7d3f188e87c71f3db6c90e6e"
+      "sha256": "73c433887413b530f3778069a55ee787b6ff98b8eb209d41a6baa389d11a28ae"
     },
     "hso-35#2": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "1344ef0e37d805910e16ee91103908274fcfde8e74084b9abc08e7f6b5e3b8c2"
+      "sha256": "3a4eca7391075d368587a5d183465c3738fbc83af49a77d86b9c3a1dc7bf655e"
     },
     "hso-35#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "508edceb2e8fa7144a8db753f2f8737791692da66010ca38d8e56e05faaeefda"
+      "sha256": "309e897b6aa03052e68cdd9c8c525ad95447d99c514ab49f7fcebe10715a3506"
     },
     "hso-35#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "45843f2df991b1c81f4c4969394e29a59a6217e334a3cba6bc10f64368ae33a2"
+      "sha256": "ad80b1dd46b8f599fb383e23681a3861c0672cbc46ebd1fb5886b679ef79e31f"
     },
     "hso-35#5": {
       "decision": "text",
       "reason": "「冷戦後のヨーロッパの拡大」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "c4e96968c61f2bf94bae9991072e1c904d46de0db77436d53600cbbb68e8109b"
+      "sha256": "860b603f2ce3f6351ddd69db2b344c05513433fb7328caf9012bfad9a877d7f9"
     },
     "hso-35#6": {
       "decision": "text",
       "reason": "国・政策・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "7e334e6f40647804726ae3e347803deb7d7e7e0209c8dda8ef1ec5f05b74c318"
+      "sha256": "38c6ac2b9dbfa747013926281cc905877efdf62fd9bfa9f9ef6c12b490ad858c"
     },
     "hso-36#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "c577aa2ad09f7a7390bf28594c3e270cd9cd41efc026178897ec9a97340584c2"
+      "sha256": "bbe662509af54ee92189ea377d7a320a8fcac11f1cb065b9b64f7e5b6010b327"
     },
     "hso-36#2": {
       "decision": "visual",
-      "sha256": "e07fde63e7c3882ae1c30ff6accc477dd62cf5e83b350baf1aea4ee49c192848"
+      "sha256": "d4b8811a57522d441b9ba89d39679b916af19b2ca63dca91ce93d2137ce547d5"
     },
     "hso-36#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "a0476ee6e7a891029970d877fcc47fd1edc9207ddc83afd06d7038a6b7612331"
+      "sha256": "313ca4ee2310ce15967078f1a15d25bb980c60f13b3d66059c566b47e1a58319"
     },
     "hso-36#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "cc37fe353b2dcdcdb5c64ad1861f083ca04d07ba48ba959bbcc5921994a149dd"
+      "sha256": "e068c070183cc98e8f9278742e04a66b6063f2042e8a8c40d00c333dfa74a52f"
     },
     "hso-36#5": {
       "decision": "text",
       "reason": "国・年・出来事を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "dec9bb059f1b34512450161211bfb6e26f1b92c16ad7beb6fd062d84cd0705b5"
+      "sha256": "46892019ff27c4afd4d93187013dcaf5aec34718a18807c72458e67f32536e78"
     },
     "hso-36#6": {
       "decision": "text",
       "reason": "「紛争の中の人々を守るしくみ」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "d0fb013561ab33f6c63c5df6db527d6c7f4ae4f1ffeec07e1af5e391100d2125"
+      "sha256": "c3b96983bd3f2005869c16bd6d608c776dce84dd52798cf1cc21474278c93918"
     },
     "hso-37#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "8973b44dc77880bd3fcc01d60c3dcd913aaa872cac8d67ad70a7f2c21db7879d"
+      "sha256": "29c778b7048b78a66bff28d3b801c46ccaac494dc221bec83932e351721babd4"
     },
     "hso-37#2": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "50193cad73cdcbc09488ce3e06cde4cd19eda365df5aa700a896d359cab50226"
+      "sha256": "8b6c98ceb756900abbd90de82c4cbba8ee47ee0c2e370844e319828ce608fe6a"
     },
     "hso-37#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "2a47dd96f97997e46d1fc4f98ebc7a7751fb1aeea174f2ea18e8a6b919fafc78"
+      "sha256": "1a6b444e4f3ecd3f39e5d3b13bf996eb6dbad5477939b9f9337a088a9b0bc4ae"
     },
     "hso-37#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "87735bfc92ce40ebcab833e5476e7ead21fe99a49933722b4e831977f72b7d3e"
+      "sha256": "b80f6389419f922db92f965fbf7b60205e255b8998a82d4896360208a5fd15bc"
     },
     "hso-37#5": {
       "decision": "text",
       "reason": "「冷戦後の日本の安全保障」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "800a1f8d1d4a0b44959aa875609ff403f28cd9e681b55a71d43654de132005ab"
+      "sha256": "ea559a615bd0f1e55b2c870a952c333c86fcfb39c343926bd16f7483919be3e4"
     },
     "hso-37#6": {
       "decision": "text",
       "reason": "「グローバル化と外国人の受け入れ」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "df6d05a0d3a14dec37019215ae68165b2f948658213a7c0cd133c5de8674a484"
+      "sha256": "8747f442cf88ccec3f6a1e5e84ca628b35160cdd3139fc91174374b9c91dcd93"
     },
     "hso-38#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "58ebfea5206e860733e4291e824a6f9a625eb703b9f68cd81fd73062db9a4a15"
+      "sha256": "a7eeec4e481995213fc93e23f885e6c76e7ecce770bf9ccca9a77248262d250a"
     },
     "hso-38#2": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "f6b576edaeab0e9c9d52bd0f82c8a77532bc523ea7bd36cf6872863be475a99f"
+      "sha256": "2efffd4b5536eff416b4d34189592e5512f42c9c7c7f7d77dbf43fde5e9883b0"
     },
     "hso-38#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "4592f815ae494b6c82306e31a46562f3bd4c0689703fea4a8d34a26f411ad663"
+      "sha256": "e0936f5340bf5cdeaf75ddff4aea31b7ef930d8c876d5ecfe7e93bf078dc69fe"
     },
     "hso-38#4": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "d3fdc49ee2bf89ee04609184a47f116998be7a99a98ddf00a83575c0a3c4a2f3"
+      "sha256": "4eec3d196f7403061b2eeae0c30bc71ce4d89d1871aaac0326b9b8aedce4fb36"
     },
     "hso-38#5": {
       "decision": "text",
       "reason": "年・取り決め・法律・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "7e8b85110e5b4047eaea4397fff5c524b31e5c37fa5ca34b65c21f8330dee7b0"
+      "sha256": "a0215180f93a13418ee9c7513dca6ef005aabad57b062cffce436302f88da5c3"
     },
     "hso-38#6": {
       "decision": "text",
       "reason": "「歴史から学び、社会に参加する」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "abad042f36494f902265cda7216503c0c53462ae49a3849f49db6e7e9277280f"
+      "sha256": "e847009bd5974e140471f57e4c830b4e16897de1a0366914d3037daf815d2dc6"
     },
     "jtk-01#1": {
       "decision": "visual",

@@ -938,284 +938,284 @@
       "sha": "82ed3fc6e3392c59aab6cbc10592d85611d7fbd254951bbe8b0ad682021058f4"
     },
     "gso-01-q08": {
-      "at": "2.2",
-      "sha": "8812d8ff086a35d4e65780944a6b1de82b049b223346a0c1ccc7b5048525651a"
+      "at": "2.b",
+      "sha": "6cf77a434724dd4e188c1c9773b973c09ada8f4086af3f8d7b34caf58b435be9"
     },
     "gso-02-q08": {
-      "at": "6.1",
-      "sha": "9209f7a9bf480d31911494d782452fddb2241c7f28588d9c507fd78568ecd45e"
+      "at": "6.b",
+      "sha": "d3c45daa6943fdfba897dd0bed3b7da4045f4e1d742fbea40824564334bf5edc"
     },
     "gso-04-q09": {
-      "at": "4.1",
-      "sha": "c96240be6f8b02885810e77ed3223b1ec6a6a7dd4d668152e5f4c1231c60a8ae"
+      "at": "4.b",
+      "sha": "058fea978e0e26b9cf459789f7f71a1b09383a5f7b1bae4dcd814dfc18d86590"
     },
     "gso-05-q08": {
-      "at": "2.1",
-      "sha": "80d1fb7cc2558bc92e4d186f50de2760b75d9a2ba7d6b8c74a27144c6c2a526c"
+      "at": "2.b",
+      "sha": "5439aa48f181345e6826105b79984fcc59291713559545553e93a5845d31488b"
     },
     "gso-06-q08": {
-      "at": "2.1",
-      "sha": "fe3d739de4306a8ad70c0fad80a582c1282bfcaddd41ea57e98d1c7981f917b2"
+      "at": "2.b",
+      "sha": "290d1fe44e640e9828000575b89abfbcba3d91e212625e001fcc19124988646b"
     },
     "gso-07-q08": {
-      "at": "2.2",
-      "sha": "c0779041fa7ddc3a0786f2f5947e09270da77447651e696cd601a416f4fccd5f"
+      "at": "2.b",
+      "sha": "a1bb8b0c0231246568f71c1264b180947d3a96067cb373153ef5f358ec3c3db6"
     },
     "gso-08-q08": {
-      "at": "3.1",
-      "sha": "7f132bb344a443ba9ea209c1020c38f31b0d7c7d2d0ef0219cf2f432211c4f12"
+      "at": "3.b",
+      "sha": "f7a0ac935b937d4a5629515898c022ead3140b0c926ababf20f96f7d61329474"
     },
     "gso-09-q09": {
-      "at": "1.2",
-      "sha": "06b1c92371681e8949015d0d4f9a05cafd74e84ea2d9e46c82097cf1b9b87491"
+      "at": "1.b",
+      "sha": "4b95a2392852d0c003c67eb0667cac0f1299a872cbb76d4862d1a43617fb2de3"
     },
     "gso-10-q08": {
-      "at": "2.2",
-      "sha": "33c0149986b3c041b15780b378eafa446444899943c0a70ce9ce610c6eb2b21d"
+      "at": "2.b",
+      "sha": "45828331b253ba2e6d48ebd79b127924c334b1e12550d2bee09d8b8b59465c7c"
     },
     "gso-11-q09": {
-      "at": "2.1",
-      "sha": "78a3c72055e571557a77f0c91533fb49224759efcfe45fd6bdb478f8fcb998ce"
+      "at": "2.b",
+      "sha": "e8177a4d9051d0ed8dd5656304ae6745f7e194a996354e5a9aaa89c39628a00a"
     },
     "gso-12-q09": {
-      "at": "1.2",
-      "sha": "db50902b3313c2a0ca4b1fcfb1333c79550425fb37285d5e5d25ecdabf382d40"
+      "at": "1.b",
+      "sha": "51caf6128ad9316f0366951072cf9f1d088e47e6db9ff2f400ab0df1ba959585"
     },
     "gso-13-q09": {
-      "at": "1.1",
-      "sha": "ee6c835b2461f06eb337d7430936335a83548e00bfb4962f72dcc9e9f1c34cc5"
+      "at": "1.b",
+      "sha": "6d045ec97230b9a5a8f56fa22233681d58eab3bbfa7b40e37baea823a985f1e2"
     },
     "gso-14-q09": {
-      "at": "2.2",
-      "sha": "9c533072562229d60f3c0c2892ee8a96c654501659e0a4a4f294852da8014f42"
+      "at": "2.b",
+      "sha": "9d0ef442778b873bed4336f42fa6e9340dc50a033e0b255e4ae268a626d4fd55"
     },
     "gso-15-q09": {
-      "at": "1.2",
-      "sha": "756e6bee6c2f5290e8dd97ec94b86e8a6eaf36e54bdcbf97832ce6927e1dc011"
+      "at": "1.b",
+      "sha": "fc772ac7d7e951b90c95c2980289fe6df2df79b6554b99b0e49d63bb20525b61"
     },
     "gso-16-q09": {
-      "at": "1.4",
-      "sha": "59edf2402c13d1bc35cd557f5290fc5b1f665c78be0eb454eb8468e2613a83db"
+      "at": "1.b",
+      "sha": "c677a194edd6967ec98205bca298d65dfec08db4fc192c4a1c83444a4c0c1247"
     },
     "gso-17-q08": {
-      "at": "2.1",
-      "sha": "d66f2abd6a88f053a8fc62ee6b357452c714da632cdd57bb1b35faebd61e2595"
+      "at": "2.b",
+      "sha": "8a923729dd407fb4a45e9703063d99aa246ac902b5a1982c5dacaaddd9f9310a"
     },
     "gso-18-q08": {
-      "at": "3.1",
-      "sha": "bb7246bdf2e65353cc883cdd142fd8059f34492a27f3dba033647ef668b88702"
+      "at": "3.b",
+      "sha": "a997f5e787732bae3b15eb95e8db1f0ca210f89c8abe63052c327ed8def78172"
     },
     "gso-19-q09": {
-      "at": "2.1",
-      "sha": "9c1920d84cb82fd19909b159d45b8028c884c0844eb1d9ef0ed7d163909ae74d"
+      "at": "2.b",
+      "sha": "2bf244e7efa2bcf03438689bf8a05a9d44a500df07783b4227e2730ccd4c2004"
     },
     "gso-20-q09": {
-      "at": "2.1",
-      "sha": "31d1111637f2fe0ac85a3af36ea6de25c8afc9609d10b4ef360618b3f316e747"
+      "at": "2.b",
+      "sha": "4b07eda2053e5a6a8968b7d8fc7a66d6f58536317b5e2fe9f8eb90b08ae62b6e"
     },
     "hso-01-q08": {
-      "at": "1.2",
-      "sha": "7469d52e8127a021caf56009fecd5161318a30a09dbf43ee29378defa1cce98d"
+      "at": "1.b",
+      "sha": "d0e386472685b8b872960678ef54ce5521e213184181a3abd54dbd0f38ce22d7"
     },
     "hso-02-q09": {
-      "at": "2.1",
-      "sha": "168cb6d9c25faf7942937391908e22a71630fb6abec8037f6e36917bb844167a"
+      "at": "2.b",
+      "sha": "73c87437c01b9ee0ad14fcb641ae9e548e11d0e43b056344ae870e31207ab402"
     },
     "hso-03-q09": {
-      "at": "6.1",
-      "sha": "0fa47b409dac53f34514dd6f4bea0b531c7012d9d9214b2110ab8cf53cb1dcab"
+      "at": "1.b",
+      "sha": "57566f9449e4d52432fc5f0042c23be207be40b2569e326383ed6eae51137ee6"
     },
     "hso-04-q09": {
-      "at": "3.1",
-      "sha": "ebe4b5a4e5f94c10654b5c179f0599426017c5f40522a370e2e449a18c1eb113"
+      "at": "3.b",
+      "sha": "4914666e72d14ccf3db45cff0c4326efd0d3e809bcd0446a343293ece0bde0c2"
     },
     "hso-05-q09": {
-      "at": "2.2",
-      "sha": "4ff94eb3a9cfffe204fc45df7807809d6ef7f8bd331c971d0a85fc3bc6250655"
+      "at": "2.b",
+      "sha": "8f91e1468b4c3116ec34aa6706d6fc557e39ee693d3617b49e29d19acb0876b1"
     },
     "hso-06-q08": {
-      "at": "3.1",
-      "sha": "515f268ab0ea28c938d5ca78cfd49ac465ec8c180fa1061184cae389b2a4584c"
+      "at": "3.b",
+      "sha": "c695a13f506bd3616c3e767dcf7b678958e0bd46f5a4d017b0c2f924bff5c442"
     },
     "hso-07-q09": {
-      "at": "4.2",
-      "sha": "d5f1524128edb059cf7a16f24b7313039b52ba5746f1ba3b920473d416c076eb"
+      "at": "4.b",
+      "sha": "c53e104e797e66b95974efc44d1e3ea44301977486d8dbdc48d09ab73087db05"
     },
     "hso-08-q09": {
-      "at": "2.1",
-      "sha": "a15b2387dc88cabb8daa6746c6240f28f5ebd8f8e9d528c815abe42aeeebe078"
+      "at": "2.b",
+      "sha": "e890583ac2f387d0d9f0382d6fda4d0dab3ed69089b75211ec010c1264cae12a"
     },
     "hso-09-q09": {
-      "at": "4.1",
-      "sha": "405b98c274fd6fa08d711266902ace16661ebdbaa17e8d5fe9873a713d68ff9e"
+      "at": "4.b",
+      "sha": "4f19f869f6e35a81a587104692980b572a15d7454818230b65b7ac1e81b1ed26"
     },
     "hso-10-q09": {
-      "at": "3.1",
-      "sha": "93d31309118f548b41dca012b97a48bd64f0a4455a745d64ff2a59fe418b4ed4"
+      "at": "3.b",
+      "sha": "fbca468de7452f496e66c07c937514134e0e6e1e5d4753cba3f5517c68806991"
     },
     "hso-11-q09": {
-      "at": "1.2",
-      "sha": "1346b8fe44f93f723bd5d160d40d744950ec5d2a8a10660ec3dfdda58574d6a1"
+      "at": "1.b",
+      "sha": "82877fce39845c3bdda379b659e861c373a348117cc4e888384510550c5fbd64"
     },
     "hso-12-q09": {
-      "at": "1.1",
-      "sha": "5784d72980a7c01815ec2eb42097901d62b956a220fbd849e0b0af317d8eb28d"
+      "at": "1.b",
+      "sha": "f561166437c9740cfeefd66a57b808636d2fa233ad5abd540f1102b592e653b9"
     },
     "hso-13-q09": {
-      "at": "4.1",
-      "sha": "25ccd8429fe8ce44224c9807bc95f28e5701ea52a8c744de70c8797bc8effd03"
+      "at": "4.b",
+      "sha": "aca8b131bc9754edc39525764297a137b615642679a052cd463857127b18ffe0"
     },
     "hso-14-q09": {
-      "at": "4.2",
-      "sha": "c3f4444bfb7d0932e8169e728c9e84aea9a0f36519b24825ed49acb31b2e23fb"
+      "at": "4.b",
+      "sha": "0f5ab84b6e375cc5f21401233de85373ca302f1121eccddcdc7473550a2a6217"
     },
     "hso-15-q09": {
-      "at": "2.1",
-      "sha": "c8026937a196e12e88b35cdf4d4aabbd174cc7688190f8cd3bf86f1507421b63"
+      "at": "2.b",
+      "sha": "3a173fb72c057a50831a2fcf17ce5b641648f9662f25bc3b940696181995f575"
     },
     "hso-16-q09": {
-      "at": "4.1",
-      "sha": "aa7818652727cbbc5b69bd36afc758b7041e106a8f51f511081d0db55f9082fd"
+      "at": "4.b",
+      "sha": "15f56719653d4af12b1cc0ab8ad2f38a27382d4a4abff1e6539bbb8f6e09d768"
     },
     "hso-17-q09": {
-      "at": "3.1",
-      "sha": "bd2b4eeda084e82c2cebae28f719a05f612c83b3050d4385618c8373e87f3b4c"
+      "at": "3.b",
+      "sha": "49be479bc0d162ebdc04f2e127b095b93fe06ff06edb685c6b98c6ebdea25e8e"
     },
     "hso-18-q09": {
-      "at": "3.1",
-      "sha": "24e0637d90d357eaffade8d0023e8570641570b7b53e5cf97dbc5fde967ba2ec"
+      "at": "3.b",
+      "sha": "1689fdc0fea60d0283c2ae42d8ebe18c29610824e619f6ccfd0f1b87f858c812"
     },
     "hso-19-q09": {
-      "at": "1.1",
-      "sha": "419624b0ca662f67fea2d6b3dfc00d3a586dca8405d4a784239d51a703894d05"
+      "at": "1.b",
+      "sha": "2528665cd37d08f7a0fd0fdf2af8cdcee798b76bc0c89f6e6321933d3eabeb01"
     },
     "hso-20-q09": {
-      "at": "1.1",
-      "sha": "58b5aaa083f544b4b64e578a4e91a95354038e6f488309f04cf44f2b62bed475"
+      "at": "1.b",
+      "sha": "8f43d9e9a87de86ccb966c5de243e0fdc0e26f12ec1525e15895c5afbb4dabdc"
     },
     "hso-21-q09": {
-      "at": "4.2",
-      "sha": "f06db121bb000dd6d78736e0c8c382f28cd6568689977974702cd80ed9f5a4e7"
+      "at": "4.b",
+      "sha": "0008b09383701b33c0922f333001c7d4f08b3b38076fc0ef4ea2843af110416d"
     },
     "hso-22-q09": {
-      "at": "4.1",
-      "sha": "f885d18fd59fe0cb31f62daa15914dbb68cfbe1ac01226e33f2f76ff95e1b433"
+      "at": "4.b",
+      "sha": "60b61f0a8b4eb277f54b44e2ae4cb8c50ee84f5cde4ae633b511a44b2dd135a5"
     },
     "hso-23-q09": {
-      "at": "4.1",
-      "sha": "bb7034842acf88cdbb007567f786e15f9600bc296bddc185d45e8939bd2635cf"
+      "at": "4.b",
+      "sha": "adb4a4647dc44bffe5d81d6557c6620c7f0b16af74baa73c66dd1ab9dfecbda2"
     },
     "hso-24-q09": {
-      "at": "3.1",
-      "sha": "9269e24d0f26f5f8e1c692a60034ff18474574457f9e5263ddec72f1bba41c49"
+      "at": "3.b",
+      "sha": "cf86049885b1039bdf67e0ef49fd1c10a5ede6e62348dbd1238bd0a453dab6fe"
     },
     "hso-25-q09": {
-      "at": "4.1",
-      "sha": "8a5b2881e4e63ab1a5c8dc14b6ed9c42d3e57ceaaebed90b63e4b8c7085fa55f"
+      "at": "4.b",
+      "sha": "5dca2bea7308af7f310bc4f6a30b6002230e50f20fb4e42c5f23abd32bb4965b"
     },
     "hso-26-q09": {
-      "at": "3.1",
-      "sha": "6aa52d9c4928ab10eed1abd0f55c53a71c64eb1c6299d575417f63f65f78b4f4"
+      "at": "3.b",
+      "sha": "65494ffa84bbc05345e9c8a8cacf61a9011c0c3128d6e7fb29b60e2e07424589"
     },
     "hso-27-q09": {
-      "at": "3.1",
-      "sha": "8ed91fcacb6cb2ab8e495850e266fbaa13aad0b12d3727b6015e9c54b1bd52c2"
+      "at": "3.b",
+      "sha": "a604c73dfafed32342497a8bdab194177d2793afa4d24e89e80adf30943bbd3c"
     },
     "hso-28-q09": {
-      "at": "3.2",
-      "sha": "9f9f9c038394eeff4604ba9138f68e73225feec57c9a315d2ed47880cb5fd3c7"
+      "at": "3.b",
+      "sha": "8fc437976d07cadc807f75f379287791917392346cc47b0f339607455903c101"
     },
     "hso-29-q09": {
-      "at": "2.1",
-      "sha": "aa867c873b4355df01f809763bb6459ced62390e667d089bb2ec8b4abf2cae16"
+      "at": "2.b",
+      "sha": "0954b8559c4bd9b65cd92ba8f1535042e54f1a481a1fb0464cfd92d5b1978dc3"
     },
     "hso-30-q09": {
-      "at": "2.1",
-      "sha": "520127797bf49858f063df489cf8e5ad1df2ff9d632107c036319f4ccfad92bb"
+      "at": "2.b",
+      "sha": "ed83a784e5762aab3bfd1b3ddb64d83d97eb92ff6510667c308b06a23a8a9170"
     },
     "hso-31-q09": {
-      "at": "2.1",
-      "sha": "0d63a1b46283f9ace9f678d1f47e6916c3030a0b6a46d70d64e929e51c87dde6"
+      "at": "2.b",
+      "sha": "5c9ab292462770ac86cba7838014db721fceb23642c2b62a04a611b1de039b6d"
     },
     "hso-32-q09": {
-      "at": "1.1",
-      "sha": "2fe5005755a89194367765fe96d862324cae45ab5e899c2724b0aaca061f7cd2"
+      "at": "1.b",
+      "sha": "ca65ec62b8d7fb9538db740bcb6e0e16dbe1b3c7a9243a07b62f841e9f09cb9e"
     },
     "hso-33-q09": {
-      "at": "1.1",
-      "sha": "0f0facc9ad59e72dbde561dcdae0917e730c632eb3737cc214fc04f5df5cd648"
+      "at": "1.b",
+      "sha": "279becf1231137879d1a1bc22973a4d6bebdcbf238736b8e8c09f6db3bda710e"
     },
     "hso-34-q09": {
-      "at": "1.1",
-      "sha": "c7ab161a0ee4a6d6302d2b28abf8e315669c6cbe6bebcc220c7b27efd97dfe90"
+      "at": "1.b",
+      "sha": "9551846d027eb17003c6c90a4eae8d7fc13b70f09f0241325c4036c1db1823a0"
     },
     "hso-35-q09": {
-      "at": "3.1",
-      "sha": "e1ae4ec22d80470c9babf014763501499c4dd67c753210955dd8444f189cfa08"
+      "at": "3.b",
+      "sha": "31802e05c6bff2fc1c6297919ca8a01644a9d0995c96b129db71584d09d930fe"
     },
     "hso-36-q09": {
-      "at": "1.1",
-      "sha": "44a81f381cc5472022129eef188beb19a2cfd587dfa5d034576f0628077ed213"
+      "at": "1.b",
+      "sha": "06887d056c80c0763ff6d2ccf6f56bcd5fde4d65d971b307c027ee657b791350"
     },
     "hso-37-q09": {
-      "at": "2.1",
-      "sha": "1050e41e61c1d05b64500a96b62a5e99757ab631d611edcfce04c72ef300e3c0"
+      "at": "2.b",
+      "sha": "9f576d24af4a428555a097d0886f0cba09b03933e5353f35d129f8b3fdc11f2a"
     },
     "hso-38-q09": {
-      "at": "1.1",
-      "sha": "27812071b49c8133926f414ee9074885c6f0d604382613e223d151fe518f2397"
+      "at": "1.b",
+      "sha": "354842b283f68446bbe29e6403ec54f0e9df083c6a265aac158001e822502e60"
     },
     "gtk-01-q12": {
-      "at": "5.1",
-      "sha": "8f1cef054a60ab94171470d5ff88a9cba24042c98538c3ec1409d87bb4fe6389"
+      "at": "5.b",
+      "sha": "783bc49fce896cca11d012b83483a60d4a12c45e355e499c2917054716a3243b"
     },
     "gtk-03-q12": {
-      "at": "1.2",
-      "sha": "3a93ebe11b8881b114b64f85067d75af4c1812c9574a7fc700184c5896ed152d"
+      "at": "1.b",
+      "sha": "695f969940b2747c4f3627ec6182390eafbf77b29424aed2dd8d47af8b6041ab"
     },
     "gtk-08-q12": {
-      "at": "1.1",
-      "sha": "5b8a5b8883e932119d226b9f85059cf9c06905027934d364b98d95791ee31b36"
+      "at": "1.b",
+      "sha": "3b6a9faec497e58c7e5a326a3d030c8788bb44222d56fbaac58c3fcc33249690"
     },
     "gtk-12-q12": {
-      "at": "2.1",
-      "sha": "83886fc071f8dd18d59f027fb18afb8db1b9e118b7749c1293ea073099963dd2"
+      "at": "2.b",
+      "sha": "72ab0c152422bc790e0e369859ce7ecb7f49a95f07a2bdeaddbde239a0651d50"
     },
     "gtk-17-q12": {
-      "at": "1.1",
-      "sha": "82910da98a62b3935f7603108782588ef83d88d80ce7a0b03df43302686323ec"
+      "at": "1.b",
+      "sha": "de814df619231fa08744ea510f59dcc682f02a9170a049cdea48e839057409f9"
     },
     "gtk-18-q12": {
-      "at": "1.1",
-      "sha": "796dcba56421723112d72d9cafd2d97785edc5417c4d70fbddd7f6b3556c0eee"
+      "at": "1.b",
+      "sha": "30a77027d6828892926e1b17b6bbeb966fca0377964300c5b8cf819dd0c8f807"
     },
     "gtk-19-q12": {
-      "at": "5.1",
-      "sha": "a61acd77c4d55fe74983f4e8b15d7d85b774da7f461c82feb07bd9563192dc71"
+      "at": "5.b",
+      "sha": "98e0e32e777793a8951a040c29e7b35de4e2d8484cfe35a17b08558c62f9590b"
     },
     "gtk-21-q12": {
-      "at": "4.1",
-      "sha": "b8b2f1141f6c512e56fbe3614473833fd53994f458f2afba410b0d76286fbdb2"
+      "at": "4.b",
+      "sha": "4d00fc3e633a8cfea63fa7b280ecfa7151a2d99084369ef00c7b9413c7cc618a"
     },
     "gtk-23-q12": {
-      "at": "1.2",
-      "sha": "0e6d31a645c4d1d688a4c550c865799422685538c242bead9babee1d8038aa36"
+      "at": "1.b",
+      "sha": "4cce4fd946330f7b4c006018683f343792a96f783afbe71e6223b20a134de814"
     },
     "gtk-24-q12": {
-      "at": "3.1",
-      "sha": "2faa0e5b8efad08218b66d4ed96983783ba66855f2d30d242b3683be156c664c"
+      "at": "3.b",
+      "sha": "e63a474133904cd5d5070c9d72d7e074ec537e77741f5f7f5b1bc5e89a8dd628"
     },
     "gtk-26-q12": {
-      "at": "5.1",
-      "sha": "ede044a36e54b642e1144496677bb43758432bd4d51244265fc6c7e3e6674810"
+      "at": "5.b",
+      "sha": "9b74c0ac42357fd55a38c3a7ad704105e12f6159b41c18665c73671f81658614"
     },
     "gtk-27-q12": {
-      "at": "4.1",
-      "sha": "7400087d34c164253029214c655d285f9ff5d81ead50f5a2887fbb7988784908"
+      "at": "4.b",
+      "sha": "86148c7f5d8e26f49f6b76a82d49ce1b5a42100a42259f65fcf9602e83efaf5e"
     },
     "gtk-29-q12": {
-      "at": "5.1",
-      "sha": "e88d7b7151e613016fcec67c69ed95a17c18c997304e641cac3f0acb9027f5a9"
+      "at": "5.b",
+      "sha": "c34e6eafd85a60bf5e6789ad11205dcbe4b34363a2a53b0c189e4e231cdc97d4"
     },
     "jtk-01-q12": {
       "at": "2.1",
@@ -1426,412 +1426,412 @@
       "sha": "6fa647ee356aef2ab82547ed1f9ff4e977dcf45b1624a7222c79dba42040b4bd"
     },
     "gso-01-q25": {
-      "at": "2.6",
-      "sha": "207f2e984cfebd4794725ede7f6e63a77769f8472fa853483764461d126cc524"
+      "at": "2.b",
+      "sha": "91bd3b83ed997afa198b1733d774af9a1edf254dd06f1d61430e474077b6e8a9"
     },
     "gso-02-q23": {
-      "at": "1.2",
-      "sha": "fdbf18f615a4c95a79a131f507113e6dd4136887d9ac94535b82db84461d98a1"
+      "at": "1.b",
+      "sha": "4959a3aafa005040a25ea7ec2282c2b4398b281ae22adc84937140595f5c7759"
     },
     "gso-03-q23": {
-      "at": "1.3",
-      "sha": "dce00bcb86f31e8002f836b3b4fef72ecc37072a942139b27c831f6b397fc2ab"
+      "at": "1.b",
+      "sha": "95e8495cc9408aca24830d6cd5d0cda29b69f2f68098b8026e89b102edd0f2c4"
     },
     "gso-03-q24": {
-      "at": "5.3",
-      "sha": "eb81ff8153c9a849e4004cf8e5d8d35d8538b47f7ccec173fd8e06ac076410db"
+      "at": "5.b",
+      "sha": "e872ad729117d831dae6331c95d8bc71fe9a392082e7f1ea4c1b86f6a796f44d"
     },
     "gso-04-q23": {
-      "at": "2.3",
-      "sha": "5a99886e0e7df300736aa116eb86fd6414e1d031008cb745eadc8803c4eb4347"
+      "at": "2.b",
+      "sha": "26d11ba9d8473b1a18f65590ce841c9c2199fb16a4066f8bddab2f35b2b7e949"
     },
     "gso-05-q23": {
-      "at": "6.4",
-      "sha": "8ebba8414f07331c7ebc691ee8bc13e102973713023ef4aedb3244754f3fbf81"
+      "at": "6.b",
+      "sha": "db71b02dd8ecc2a2441cc1ae2d4527d3a3daf00c1029577188eced019f4ae2ee"
     },
     "gso-06-q23": {
-      "at": "3.4",
-      "sha": "b1258be9cd9af6233d4bcbcff713f3df44be044336b9eface1e6292fd93278d6"
+      "at": "3.b",
+      "sha": "68ea4c4a3e706d5c98881583b172675631d68476eef75f959476648628ddff77"
     },
     "gso-07-q23": {
-      "at": "6.3",
-      "sha": "ceb4c386731cf122d5c8d8a8a8e001ac6684973486f61bcde0bfa633728bef25"
+      "at": "6.b",
+      "sha": "2de118f52bc08386ac5c51e385cc85146dc7dd571faaf462557f494477a570b6"
     },
     "gso-08-q23": {
-      "at": "1.6",
-      "sha": "f8662a42d8167d1ef38a0e4e963a5b7f1d0deafbb2bb02d3900793831d7053aa"
+      "at": "1.b",
+      "sha": "574015486765c52d0239521a44477361b9c315342aa68a9192849ef35e719397"
     },
     "gso-09-q23": {
-      "at": "5.3",
-      "sha": "f6e7e3e3a22ee2b4b821f80cedf45b0111e202518f06ecbfbcf3202d808d7d18"
+      "at": "5.b",
+      "sha": "8e708f54559b434ac1eb4ed868c5062234d4d19bdcae9025becd267ab960e242"
     },
     "gso-10-q23": {
-      "at": "6.3",
-      "sha": "0d3fec5f1b0a7bd05483a8bc12ab007d9d52d5eff1cc18205a501fcf6feda8ff"
+      "at": "6.b",
+      "sha": "13bda0172b707c9c1710b876399c3cd01b045eba04c38257e5611661989fad46"
     },
     "gso-11-q23": {
-      "at": "6.1",
-      "sha": "a6a66c2ec77a625b75a64835130de18d1178b097bca3944cd3397da49a1090b8"
+      "at": "6.b",
+      "sha": "c70343207fc45dbbbbe1ab25d07385e7842cb032348b423973f976042424e0d3"
     },
     "gso-12-q23": {
-      "at": "4.1",
-      "sha": "66c6e39ee9fe4f102b6132c4d9c9949bf5a2b12644ae02c70d8b36230ef3ea01"
+      "at": "4.b",
+      "sha": "f6fdc092fe55644c06c74055ccdefa2def3d22fc97a84cd4cc702d0420c46c52"
     },
     "gso-13-q23": {
-      "at": "5.3",
-      "sha": "0da75f7cb5a41df3e9d633c7ba583aaaf6db45e9c73fba17f12b6d4abffdf83f"
+      "at": "5.b",
+      "sha": "cbe98f924fe4b578d7922ef8aa79bbb0ca82c3ccb47aee45cc7d70cc4178644c"
     },
     "gso-15-q23": {
-      "at": "2.4",
-      "sha": "1b4d0540d5053a864e5fe0d4f23d85de01c4ecee4f78c96fa49af9d7389bbb55"
+      "at": "2.b",
+      "sha": "eab473ae71a9b79affce7c8f6233872dc4692fc48c41495f6305597549347aaf"
     },
     "gso-16-q23": {
-      "at": "1.7",
-      "sha": "f9bb0812103d08a72ff9d30711567605dc4591b4e649c845d0f463cd52e4daa7"
+      "at": "1.b",
+      "sha": "a7699515ad2eda61251393e1e74a691e7c61fbac970f328dd45f11c4a86b7ceb"
     },
     "gso-17-q23": {
-      "at": "6.4",
-      "sha": "d046561a2b1811d61de7e5364ee4ee835dba479eb3559f5bc31157bef65d1f78"
+      "at": "6.b",
+      "sha": "74346066a02a4c36962989991e58644095f52b94575161e1b98814372a19209a"
     },
     "gso-18-q23": {
-      "at": "1.5",
-      "sha": "1613e9eec377180babb046e9382691d577a7b2032e88215610fb8ab032ff0b41"
+      "at": "1.b",
+      "sha": "1a3c9ab5e1d8d0bdb1c3c32ee155c4ce7783d602907b80dccbe29bfc361e32e2"
     },
     "gso-19-q23": {
-      "at": "1.5",
-      "sha": "70e11dbb59afa300506a716af807a45e24ee8fba4f465e69b54c89ae335258f8"
+      "at": "1.b",
+      "sha": "444c949d4ed868310469c95932f9d20a11fa498a47b769caacad8bc09220f605"
     },
     "gso-20-q23": {
-      "at": "1.3",
-      "sha": "3e614704895824b97757df94f48f0e891a8264d8c177e1dd562c537775e83ddc"
+      "at": "1.b",
+      "sha": "a5dbf020c220cbeffba92115f7f300df8cb8ca3a5d43d30c0d50c00f75473e40"
     },
     "hso-01-q23": {
-      "at": "5.3",
-      "sha": "2bcb60a001475763834d0296c9a4ee64de0894f521d124dbd20405aa0b6bb95e"
+      "at": "5.b",
+      "sha": "fc7a77c7f31ea358637af7a765e087d24f8939c3b2a6c86869eb98517c4698f6"
     },
     "hso-02-q23": {
-      "at": "3.4",
-      "sha": "43875cdaa29383d510d4f21b6e5874b74730000d9014ebbf04afb6182441eb8d"
+      "at": "3.b",
+      "sha": "992421f366b5d366343f65a4dc1ef2102d8da2a9aec9a30be2879819510b8d68"
     },
     "hso-03-q23": {
-      "at": "5.4",
-      "sha": "5caf7f67bd1b8f6a0e63c3006abb0bd673b0c304fabce360bf574417fbf155a8"
+      "at": "5.b",
+      "sha": "22a405be152828ed1d3cab477bf095f4a13bc4adf8b65e08eb80703503587f3b"
     },
     "hso-04-q23": {
-      "at": "4.5",
-      "sha": "9a1b67b294af9a27b2eb3a84334053a60ed1696df0dc9ccc610abe8d2d7b3915"
+      "at": "4.b",
+      "sha": "fdc075522e38f317b638adb4453f1c1fa50386905c3b4cddd58dd1b511755ac7"
     },
     "hso-05-q23": {
-      "at": "5.3",
-      "sha": "0cec3fd36c1a2c0bf2665facc4f20a99a2d40e0a778de577c93c09f17004f8ff"
+      "at": "5.b",
+      "sha": "3ee4e7ee9c4f66772f60a3e304dc8bbe8a9f98ced168ab3611ddd7075cd62bdd"
     },
     "hso-06-q23": {
-      "at": "2.3",
-      "sha": "f44a0a1121c021257c018d1363bb789116844c9572ee6dc9059464f74c52c7cf"
+      "at": "2.b",
+      "sha": "ff6d12ca2c98aa60802a5c7eeaac130ccc4be3cb8c578712fdce4476dfc864fd"
     },
     "hso-07-q23": {
-      "at": "2.3",
-      "sha": "3ec956c18644000dc17731b545d5efe0e8bc5b37dea785e81f18c60cc344a065"
+      "at": "2.b",
+      "sha": "816c90b30bc52eea11e661bf9779f6dfbdf9359fad643587d71ff1e19c5fcd2d"
     },
     "hso-08-q23": {
-      "at": "3.4",
-      "sha": "913133a18886f195283286e39f285b882c56925d18f77972340c2fd6de03b11c"
+      "at": "3.b",
+      "sha": "2c6a7312dbd48624323f8aabddc6fe785ae2d677db9ec116f289c6d9c679ca6e"
     },
     "hso-09-q23": {
-      "at": "2.2",
-      "sha": "044e8a775ce93b02708931f45fbb4db9db73d64057ea3a59666c3cd48a410a9b"
+      "at": "2.b",
+      "sha": "b6787d990e33e240074d216848798e5096c9b5fa18083476e97b997893f78d99"
     },
     "hso-10-q23": {
-      "at": "4.5",
-      "sha": "29e0b8de13da04b67a671547358742247e9be1633c057f8a8dd771b8d07fbdfc"
+      "at": "4.b",
+      "sha": "19b8dd6372e5bfb8509400ce3820f7adb5b6ef9c068d22e70426639297bf3fd8"
     },
     "hso-11-q23": {
-      "at": "5.3",
-      "sha": "14bd4dfcd1ce354dc8e41f48b8703012398a5b93bac7959afd726fd844512406"
+      "at": "5.b",
+      "sha": "73072954db5abf48dd5bf6df1b8e75a61f6ebede93ba9e373a1a01d47765b2fb"
     },
     "hso-12-q23": {
-      "at": "3.4",
-      "sha": "0591de7ea776cb75ffb809b79ef88f0c54204672a9ea5d7f2cf7ea83c2662510"
+      "at": "3.b",
+      "sha": "dea590a9917e3e9d570184932d7297efa8f6960d56375c164e5473b667bdf47a"
     },
     "hso-13-q23": {
-      "at": "2.4",
-      "sha": "7cfda20708a556f6443eb63bb162e86bf7d560db6f666957c809674dbe0cc03d"
+      "at": "2.b",
+      "sha": "136be6d4b8478f994fc15fdb6cd62f9216e74c398d3078dfc7636e6b2c3af970"
     },
     "hso-14-q23": {
-      "at": "6.1",
-      "sha": "661c14152f49158a54f04f0c84fb960f431fcbba5ed965a66923449fa86f58ea"
+      "at": "6.b",
+      "sha": "c8c9a3d506613d9a6964fd0b9681ba6aac838ccf5ee6948681539723f492a3c4"
     },
     "hso-15-q23": {
-      "at": "6.3",
-      "sha": "8577677ca9ec0e0b97f99f50857ff598b9afaceaff317c3ad702b3f5f366cbad"
+      "at": "6.b",
+      "sha": "c259c7ea8053e0b8b6070b8a43df9d3bcbc3efd41da00fa9b0ac6c8d630abfff"
     },
     "hso-16-q23": {
-      "at": "4.5",
-      "sha": "989c631b98d64eb05e548a6eaae6ac2057c1a285598d83109db78b09d0ea3a4b"
+      "at": "4.b",
+      "sha": "baf47504efaea8eed75a0ce46909f650784adf66b923cf6081e3a1fe88521bfb"
     },
     "hso-17-q23": {
-      "at": "1.4",
-      "sha": "d06aefe24455177e758c2af225af77865f49ca0685fbc2d564f6bdb737e08916"
+      "at": "1.b",
+      "sha": "ab6f1a0276cda29bea6656b930edb94dd3f2c9810defae2ec70b62c45b3c2d1e"
     },
     "hso-18-q23": {
-      "at": "5.4",
-      "sha": "e3fe5eb2c509d1d51ff719f89007d64f9c19add5ffd309902c867e1bcbc692f7"
+      "at": "5.b",
+      "sha": "aa7012b6f4490f687fe0fbc5b4a74b01ab6c2f7955cfee18898abd1643e92e81"
     },
     "hso-19-q23": {
-      "at": "5.3",
-      "sha": "004676c0ad28364f8d188a29a2ca01026085cf9419b664519c24243c878b69d0"
+      "at": "5.b",
+      "sha": "199a5e52aac4c4cb39bb25b915373949eb6e0fac4bd7e7ea0a46c195500ad79e"
     },
     "hso-20-q23": {
-      "at": "3.3",
-      "sha": "f91978ee383944876f4b7c9c33756183c99701593e9727f063ebb3dec4d32249"
+      "at": "3.b",
+      "sha": "05b89e17635da15f38660df69de98bc7bead8e1f6e2412cd7cf17450f29bd703"
     },
     "hso-21-q23": {
-      "at": "3.4",
-      "sha": "35a047005ab5bcd8389fb61039bb8bd28d02aded156e859ede1909f9fe07af39"
+      "at": "3.b",
+      "sha": "ed4d99aedae35e6e960f00943bef681b06eceda826c751d614e87d0a5d27c46d"
     },
     "hso-22-q23": {
-      "at": "1.2",
-      "sha": "325edc85aff44a754cb4734363282eee99ff078c619020412b91f60d9a3b040d"
+      "at": "1.b",
+      "sha": "560cee832573f4593161e7204e8d9f77037a0b7d307836215607cc4286cdbc22"
     },
     "hso-23-q23": {
-      "at": "6.3",
-      "sha": "8446b35d780da8994a6e35d8bfea1e4a1e84e66074cebfe675e48a0ccec66a28"
+      "at": "6.b",
+      "sha": "f0d2d037e895b2edb5ad77af7d047aecbb5b483d353ae7c2ebaeb97708fad5a4"
     },
     "hso-24-q23": {
-      "at": "5.3",
-      "sha": "1f8eca724f7b0ee7f6408bbe5cf4fbd961d2808583ebd42a05940979d862f21a"
+      "at": "5.b",
+      "sha": "6d784eaffdaf80b56866cd01e003788f42c6ab34854ac44fd9056e5b25709395"
     },
     "hso-25-q23": {
-      "at": "2.3",
-      "sha": "1c26bac5cdb39f809ecd80ef3228763a07a818772cda2c011c9eef74c654309e"
+      "at": "2.b",
+      "sha": "e4cbe7f16fb44c1d00a4d99408b0c7749e4ee024f8704cb92919f06308ccb0e8"
     },
     "hso-26-q23": {
-      "at": "6.4",
-      "sha": "f522bbf8a2983b7882e2bcf8f919329b61577e399d67da316b7ea13b3f346032"
+      "at": "6.b",
+      "sha": "3a5a6cefce1b6a1cde983ff5d410c7d2af172a7837c393ef72ccbb6af3879582"
     },
     "hso-27-q23": {
-      "at": "6.2",
-      "sha": "5d7d3d08ec976ad13304cc5662da79ce0c31671d2b05527f65c3b51cc5624143"
+      "at": "6.b",
+      "sha": "b587a1e26e1b70030aa46aa298d2694d62548c127cdabebe8745dd5a6b8172d1"
     },
     "hso-28-q23": {
-      "at": "4.4",
-      "sha": "f7fab030da23876c80009b48caf22123df23b0ba89fec4e1a8f632ac5a2ab616"
+      "at": "4.b",
+      "sha": "18ae176583896a31939ae98c018ca04a23e4765e512f862a90c798560e23343d"
     },
     "hso-29-q23": {
-      "at": "3.3",
-      "sha": "333a934d6cf0a427cf64ae7901787f3e4433c96b5ca39749a2d0cd582a348769"
+      "at": "3.b",
+      "sha": "b3d304b8cb673eb1f6712d1d6de3fb4b2ab2c464085ad6065ab34b45117b67ca"
     },
     "hso-30-q23": {
-      "at": "3.3",
-      "sha": "a5a1a1f6576a28e55c82ecab7af12f0856e86c1d128d3c7f1b30b94906479e24"
+      "at": "3.b",
+      "sha": "eb1d4e5efa1ab4cec2dfb2becc6bb92e0c43866cbf6ace97fcc3d609e6d1cc22"
     },
     "hso-31-q23": {
-      "at": "3.4",
-      "sha": "63e06dee2da6894dfcba94457af93b7745472cfdace4e9387c68ecdb2c4bc965"
+      "at": "3.b",
+      "sha": "b5b2845abf08079f530d52d58b0fd5e62b65da05546ba171dac3b124880d1905"
     },
     "hso-32-q23": {
-      "at": "2.4",
-      "sha": "3b09ce4bdb401de0be88730a85a3f689f4fb73b89fd1177a7e494e248a93e1dc"
+      "at": "2.b",
+      "sha": "982974da0c5539e4d8af466119f1ba5675d35ce1e21d635ceab6db23e10c0289"
     },
     "hso-33-q23": {
-      "at": "1.4",
-      "sha": "afe210a355bd7008f55afbc5c16a30bdb4f1288b43b5b82ec3dffb1727c27f9d"
+      "at": "1.b",
+      "sha": "c8ed05d9b0dc8c0fd6d1d2a1eb74de6f4f6a6c7208e78cf3d2ffdc13b0bd0b0f"
     },
     "hso-34-q23": {
-      "at": "4.3",
-      "sha": "7a0b2871ed8681a1e2fff57e08725fb120fef88dcd4a8b4cb1caf3855f9e9a83"
+      "at": "4.b",
+      "sha": "d65989901f3f750835096ad0bcb1a537370b4147b09767781d86bb6e805910fd"
     },
     "hso-35-q23": {
-      "at": "4.3",
-      "sha": "3d8193b2ca068383ce506d0c89954ef5d8f9ddea9c55782e7a5000652bef56b5"
+      "at": "4.b",
+      "sha": "b581bfedd70c4f3c9263baa4cdfdfef3538bbe13188eef87da8345b034e6d7b4"
     },
     "hso-36-q23": {
-      "at": "3.3",
-      "sha": "f4a8f5509c6d724bc49964cb7f12663a294a4802a541b4bf5e86e26e78e8b668"
+      "at": "3.b",
+      "sha": "f7ea7e1386812f1fa8a3878fec065285ec4c289572d2ed9327c67c6aae6e2fa7"
     },
     "hso-37-q23": {
-      "at": "5.1",
-      "sha": "4d6fe6e04c0780d605730ceb3a02bd290d8dc22dfb5674920d7149fa99a1ff86"
+      "at": "5.b",
+      "sha": "29a80906a360957acbc8bf0ffe594ee535030c77ade17a82f1b3bf549a8513d6"
     },
     "hso-38-q23": {
-      "at": "5.3",
-      "sha": "4c75e4d267ab603f65aa9d10ca2d0671c7675b831c3203f1069ff2dde2820c2e"
+      "at": "5.b",
+      "sha": "ab5d5641a03043566fd14d35bc9cbc3eb49a35536323b60eaa34930523121779"
     },
     "gtk-01-q23": {
-      "at": "3.2",
-      "sha": "0f7c0825d223a15876666971cc58fd5afb6eeab90be91e61f3c3bd360de68d70"
+      "at": "3.b",
+      "sha": "c917f7ab4e906c4b09915091646da6f3cd7857f91b10d10010242d002de2e118"
     },
     "gtk-02-q23": {
-      "at": "3.3",
-      "sha": "fcf221330cf7e18ca76040f0c19a5a2f5c4b769a03b0dba4aab6ad36d8ea69f6"
+      "at": "3.b",
+      "sha": "fdf4940c2413c6605c16023a5f778eaf6bcd20881c62d01154611db2d5bca840"
     },
     "gtk-02-q24": {
-      "at": "1.5",
-      "sha": "83876328fd243cd36b8d5446cd424cdbfa94406e128686086cfb3f53655a5ea2"
+      "at": "1.b",
+      "sha": "8a2fc7d44f1dc36bd48fcf9bf755c50b9091ead58648ea375ada10aeff0f6a47"
     },
     "gtk-03-q23": {
-      "at": "1.4",
-      "sha": "a44644abe38056cb7291de6afc925e37aa4b0722454c2b27889246ce466d3578"
+      "at": "1.b",
+      "sha": "59871c66d4560dc5c0b0c82cd7493a7679e2bfffccf22819655140a1035b05a2"
     },
     "gtk-04-q23": {
-      "at": "2.2",
-      "sha": "937fbcf1fb888533d77050753f229f1fe3da91570390774522baec2fd4e9a6f0"
+      "at": "2.b",
+      "sha": "33170ee9b7de0d0daad2b1f7430d136146d122b15ee8356a9237f2ab08d3d60d"
     },
     "gtk-04-q24": {
-      "at": "3.2",
-      "sha": "a0aacba9c0b3a5669022a615f84d83a0cdbe5da3454ccad6db2c466fec3df14e"
+      "at": "3.b",
+      "sha": "cf565c0e498b38220733694cf85c628bfd604301f01012a410b245bb3bb74b21"
     },
     "gtk-05-q23": {
-      "at": "4.2",
-      "sha": "51fb279ce35667f8f0099057616c6d3da9b2c1bb84c328bafa23751f36f51f16"
+      "at": "4.b",
+      "sha": "c4a5f5da6a3c185f11703517748322451995b9a83e9c0280e1cf423a43e30275"
     },
     "gtk-06-q23": {
-      "at": "1.4",
-      "sha": "52e792f9a62aff66789d783e25b3133c7e7d76a362c33e58dc76d16535424551"
+      "at": "1.b",
+      "sha": "a3ae43f9bef2e9e801a9fc822cf945c324dfa34dec8ab9b4e64727ef06ec7d01"
     },
     "gtk-06-q24": {
-      "at": "1.3",
-      "sha": "2fdab988f0efcffa83652f95c12239215f52599c2cc977168b0eb5365373b142"
+      "at": "1.b",
+      "sha": "956add5639d601faef8af8cfd1d0335849a0d249812dae1399700fdc19878144"
     },
     "gtk-07-q23": {
       "at": "1.b",
-      "sha": "2a9ec7476c7294bf55b14144fcc5febd11e43afaddf73747fe39eba58d9f4c30"
+      "sha": "df728c5ca2ad02ffd5e96ca52ed50fd9d481f2d85176c1319471e3ceee9a1f15"
     },
     "gtk-07-q24": {
-      "at": "1.3",
-      "sha": "533ed0f9e7bd35afe92a84b3be68afebcfd8f67deb515ee1d22d8006bec8e2cf"
+      "at": "1.b",
+      "sha": "bfefdbb90cea1c8c03a19ac87292509a3681dcbb528622a12f929d7cbc2ba258"
     },
     "gtk-08-q23": {
       "at": "1.b",
-      "sha": "fa57c8292071f759bafd1f4ca6f24ed3c53890e45563b65ddaff93746e1a5957"
+      "sha": "72c8dafd974f46f66f124d775dbcd368d20f94032cf1207b52c6774350afeb02"
     },
     "gtk-09-q23": {
       "at": "2.b",
-      "sha": "d769ac25b082bebb2cdb13bc772b254e2a9498d18b1c13aa619839a3e5a0c0f9"
+      "sha": "9e63dd63cd4167625216025432ae9fc64e8c7beb2542c6b45814f9345f1c50e5"
     },
     "gtk-10-q23": {
       "at": "4.b",
-      "sha": "03b5c9b4726ffc4a86377f6326261e37c929a32116498dc6c6ff047e8a45bfbc"
+      "sha": "9780193f6d27fd7ebb7811a95de95a1457d5e4baea76e86f4c572f1a64601650"
     },
     "gtk-10-q24": {
-      "at": "5.3",
-      "sha": "7320c1c96e503e4cbb6f9d6ade666f7e79c1b458383fe6672401016fae1d461d"
+      "at": "5.b",
+      "sha": "8f25db175422976816beca986aaf56f9c7a26ca9d107559428b8863bf43c8761"
     },
     "gtk-11-q23": {
       "at": "2.b",
-      "sha": "9109a13e891aa005ffe7a745ad4ede66fd8c3fcfd2f8c64a7deb00b623976150"
+      "sha": "7f720b39bbcabb15b2c12323a62ab47a3a3b6737feabb9f5205aac1a16538385"
     },
     "gtk-11-q24": {
-      "at": "1.4",
-      "sha": "e6aa54bb567c98b1c9891c97a31690607660f35719554c8edb0e185cf526c125"
+      "at": "1.b",
+      "sha": "dad6e2769a0372830cc6d4bab233e89e89f1a0c1fcd870978d0f01818beaef5a"
     },
     "gtk-12-q23": {
       "at": "2.b",
-      "sha": "be01ea7054b754169ac02e8b66997e9cbcd922d8a256ad26191d325191895b7b"
+      "sha": "b91afc8845e3fdfe9d0c02c2396968cd6d75c5953467c07ba0f3a30b332e1eab"
     },
     "gtk-12-q24": {
       "at": "1.b",
-      "sha": "83e5cd832eb98ff5836642778562eb4bb19a243bb36a668cc8a7648942681644"
+      "sha": "f66d8b268265598e6f720612b3555471019405ec379614fcf98250c34c516133"
     },
     "gtk-13-q23": {
-      "at": "5.2",
-      "sha": "dfa974cf03aae2509b7927eff9ca4a82e557eb99e0469b132ec3b7d727a86f3c"
+      "at": "5.b",
+      "sha": "f9a53007a1d4bd033692ad4cfe4346091344d5960954a4a40ac69bb42686d72a"
     },
     "gtk-13-q24": {
       "at": "1.b",
-      "sha": "eebad15ab78bb723b4cf4e391cce869a02bf48defb34b9776693560de96d74e2"
+      "sha": "6c792cb4072caad029e5a826a144e658290f31db7f890b242786bd8e0eb29be0"
     },
     "gtk-14-q23": {
       "at": "2.b",
-      "sha": "82d588cd527aca8b829fd7615359f03ad27192cdaee96f3e904d7499a8758aa7"
+      "sha": "5d7de3dc55864c547fc24f72dbcd3bf58e02a0cb95a8d201b9b8e3002e3b58fe"
     },
     "gtk-14-q24": {
-      "at": "6.3",
-      "sha": "a702cd9a138727224dd986cff30e70c37238bb788029601e6b16b7b9a8620ad8"
+      "at": "6.b",
+      "sha": "af398fd3ee4f4d0b358b3efa5989dbaa55b437190abd1cd874fc5542b64b13a4"
     },
     "gtk-15-q23": {
-      "at": "1.4",
-      "sha": "b367c8a42bf9bbfb308d4bc1b0c35b6c6bbebbaecadefdcea49510650eb6b39b"
+      "at": "1.b",
+      "sha": "fb6b0085b0eaa7a6681383d20e3c55cf82611c94dc13046108142d986f704cbe"
     },
     "gtk-15-q24": {
-      "at": "5.3",
-      "sha": "7c8169ecfc90bf69ad77f58c7d7a54f1ce9d3f5ef4e76441097eec6aa1bb791b"
+      "at": "5.b",
+      "sha": "cf28d64125c85716c2fd14990cce02a9a3c324a322dfc44b009bab1bf7a788dd"
     },
     "gtk-16-q23": {
       "at": "1.b",
-      "sha": "33244a8f137788e7b8e3a9be0545dcabd02a406d8c845f8fa0b7924c0e65e783"
+      "sha": "0df8e5cbef3b4d66d6eee32fbc5a00ab226823d300b5bfa4493195cc590e0d7b"
     },
     "gtk-16-q24": {
       "at": "3.b",
-      "sha": "b9ac26e415fb27b48b68270dd4d17a9c6f6be2e2de3a807759dceb30e52bb62d"
+      "sha": "31847d71a4fee79c6e4e9db46a65a6988866f6d63b2a007eced7b1e4c325797f"
     },
     "gtk-17-q23": {
       "at": "4.b",
-      "sha": "942fd4febecf3cc4a9bf26e9b902822c1e886b9c6e59e55f73e6f89e720a24bd"
+      "sha": "edde88dbea49f7a26a48301bf1803ebf0d224b3b2ae998fbf3fad9cedfb01f20"
     },
     "gtk-18-q23": {
       "at": "3.b",
-      "sha": "a2aa5767322ae3dd0d951f98413a4d39c625151f909ba129b14fa94aaed8161f"
+      "sha": "3b5ebe1288deaef055e65e096cb7b50d430ff0c3728bed1dadbcc7cd3a80fdc4"
     },
     "gtk-19-q23": {
       "at": "1.b",
-      "sha": "65fcbd9a605d64b917ea67fccf7fad3f721c64dddd8c51431b92f75dd0d73223"
+      "sha": "e06901433e5cda9077e81b19ee7c0ce3a333a4eaad2098cca38d065ed5ef854f"
     },
     "gtk-20-q23": {
       "at": "2.b",
-      "sha": "2f27b0af2359ec742210d85bf1e5efa74bd6e5cd381c77d7862bec28b29bc9c7"
+      "sha": "caac62b117f63734dbc0ca88715339d7ed22035f9347ea0dfab70d490d348268"
     },
     "gtk-20-q24": {
       "at": "4.b",
-      "sha": "d1f67f46f58ecba48f318691c8ebee6b9dfc462a795375d69812b4c96998c8a1"
+      "sha": "ec3bc9948d90e512515cb4277efd3a661cef00eb113627f0ae8318b123a9171f"
     },
     "gtk-21-q23": {
       "at": "3.b",
-      "sha": "07817598a4bbfb241417a9dc7ee89f7cf77f6cb545f09afea127401c591e033f"
+      "sha": "dcd773d69139f8e9bae89ac24df9b51c91e0ba5a71353c272027592071cde20b"
     },
     "gtk-22-q23": {
       "at": "1.b",
-      "sha": "0db85f7b2caf4a21c6336fbf87120fd54f0ae28b46629ddb1d291a34c29754eb"
+      "sha": "6dc9d2e439769c80c3a7f576f7109af7f93e5f77a5e0202d0fada65126b3e89e"
     },
     "gtk-22-q24": {
       "at": "2.b",
-      "sha": "257f7295909f2093622c2384295c5e034130109a3accc366ea0dcedc81735d43"
+      "sha": "20df75b17d9dda4c4647d1bfdc110607a903c96977407360589a3debc5b03c9e"
     },
     "gtk-23-q23": {
       "at": "3.b",
-      "sha": "e6dd9916a528ff755208a0402824a6fd875cc5749759d3a2ab79d3cafce04aee"
+      "sha": "78e04a5584a5c5d9aeca94866ea6c8be306ed9c3e1902f1b64e6b29fb92af66d"
     },
     "gtk-24-q23": {
       "at": "1.b",
-      "sha": "0fb0ffe493937c7e1b7ac0016209b5bd75005914980f85416426aa26d33d54df"
+      "sha": "fe4489fcd6c3bdb654fee98893d374220cb06d8038309b3eb2099fdf25017739"
     },
     "gtk-25-q23": {
       "at": "3.b",
-      "sha": "b0f8d0323eddb874e7b18f1e017010f34d8cd34a913abd9394a5d9630778c06e"
+      "sha": "452295b61c519e27ce1416293d446fdef5a6964a33ced044abfd5a5ea0682b5b"
     },
     "gtk-25-q24": {
       "at": "4.b",
-      "sha": "26fda72f7c9d2dfd2141c6a6d585a25223273bac809cc8ad964da0dd05a53b88"
+      "sha": "474b8e32a0d945c38d18d7cc51a529380d7e620704c03593b9f9f5ab7d8807f2"
     },
     "gtk-26-q23": {
-      "at": "1.4",
-      "sha": "32eae49d9ef47c0935d82beabeff4fe038d3907d757fe6618e3961a75e17f174"
+      "at": "1.b",
+      "sha": "9abf3049fdc0cc4c49456bc3d66a2906e2bcce78bdea9f7ab3dcd25e0ae3d5c9"
     },
     "gtk-27-q23": {
       "at": "1.b",
-      "sha": "700679af0b341f0d495398f480ee22f0a4caac5d5940e678b4c32688a52fde4d"
+      "sha": "083a4f291655c7859bef726a0841f6e7fa6a6b25dfad1e5772b5355af5775a43"
     },
     "gtk-28-q23": {
       "at": "2.b",
-      "sha": "1c254340a4007a614e6735a4472cd4d8b8ae0fd589544f118348ee7626ceb8f3"
+      "sha": "eaea9d0fd3321b8f405383a7b8cb1b14b445e8a30c4bb8184c021f4309d97622"
     },
     "gtk-28-q24": {
-      "at": "3.4",
-      "sha": "3e172d8416fc87df89a0c3c497d820bb8bcff3b5e130bdfad90e131d67121ee0"
+      "at": "3.b",
+      "sha": "32b02757ec0def5c9ccbf941eaf95db5972c86291d606e96de48a1f0f0d6ccd8"
     },
     "gtk-29-q23": {
       "at": "2.b",
-      "sha": "5c1251be60321245388f0d48eec2fd8f03093047bf301358115d474d7da30b9b"
+      "sha": "62f6efbb8ac1f94db0de4f2a8b224e3857cb29214669a80f826cb611d742f90b"
     },
     "jtk-01-q23": {
       "at": "5.b",
@@ -2114,108 +2114,151 @@
     "sc3-13:2.b:d67cc3741b0e": "生態系では、一般に、生産者である植物の数量が最も多く、これを食べる草食動物、草食動物を食べる肉食動物の順に少なくなり、ピラミッドのような形で表される。",
     "sc3-13:2.2:ceff9b7e9944": "数量は、生産者がいちばん多く、草食動物、肉食動物の順に減っていく。",
     "sc3-14:2.3:0ba117b44ef8": "判定（上位2種類は2点、ほかは1点）：Ⅱのコガタシマトビケラ（1位）・カワニナ（2位）で4点、Ⅰは2点、Ⅲは1点なのでⅡ ややきれいな水。",
-    "gso-01:2.2:1f59c5b54cdd": "標準時の時刻は東にある都市ほど進んでいて、東京（東経135度）・カイロ（東経30度）・ロンドン（経度0度）・ニューヨーク（西経75度）の順になる。",
-    "gso-01:2.6:7db71490d3de": "1月1日の正午をむかえるのは東の都市ほど早く、東京（東経135度）・ペキン（東経120度）・カイロ（東経30度）・ロサンゼルス（西経120度）の順である。",
-    "gso-02:1.2:182a5f9eddaf": "北にある順に並べると、北緯45度33分の択捉島、北緯24度27分の与那国島、北緯24度17分の南鳥島、北緯20度25分の沖ノ鳥島となる。",
-    "gso-02:6.1:0111a61c11a7": "海の区分は、基線に近い方から順に、領海、その外の接続水域、さらに外の排他的経済水域、最も外側の公海と並ぶ。",
-    "gso-03:1.3:10361fc4b6bb": "ヨーロッパの統合は、1967年のECの発足、1993年のEUの発足、2002年のユーロの紙幣と硬貨の流通、2020年のイギリスの離脱の順に進んだ。",
-    "gso-03:5.3:8b7e8b75d232": "東京と関西を結ぶ交通は、1889年の東海道線の全線開通、1964年の東海道新幹線の開業、1969年の東名高速道路の全線開通、2024年の北陸新幹線の敦賀までの延伸の順に整った。",
-    "gso-04:2.3:9239c0dc0d8b": "縮尺が大きい順に、5千分の1、1万分の1、2万5千分の1、5万分の1となり、縮尺が大きいほどせまい範囲をくわしく表せる。",
-    "gso-04:4.1:b4fefc16c461": "GISでは、位置情報をもつデータを集める、データを層（レイヤー）に分けて整理する、必要な層を重ねて地図に表示する、重なりを読み取り、課題や対策を考える、の順に分析する。",
-    "gso-05:2.1:7d4a5e456ec1": "川の上流から下流へ、まず山地の谷（V字谷）、次に扇状地、その下流に氾濫原、河口に三角州の順に地形ができる。",
-    "gso-06:2.1:6cc211872fc9": "年降水量は、リヤド（サウジアラビア・砂漠気候）、ウランバートル（モンゴル・ステップ気候）、ロンドン（イギリス・西岸海洋性気候）、シンガポール（熱帯雨林気候）の順に多くなる。",
-    "gso-06:3.4:a63994900502": "気温の年較差は、高緯度の内陸のヤクーツクが最も大きく、ペキン、ロンドン、赤道に近いシンガポールの順に小さくなる。",
-    "gso-07:2.2:2f8b74834156": "工業は、イギリスで産業革命が起こる、欧米・日本で重化学工業が発達する、韓国・台湾などの新興工業経済地域が成長する、中国が「世界の工場」とよばれるようになる、の順に広がった。",
-    "gso-08:1.6:eaa733adb451": "世界の信者数はキリスト教が最も多く、次いでイスラーム、さらにヒンドゥー教、そして仏教の順に続く。",
-    "gso-08:3.1:eb5a9b5154c1": "多文化共生には、互いの言語・宗教・習慣について知る、ちがいを認め、自分の価値観を押しつけない、地域の行事や学校で、交流の機会をつくる、通訳・相談窓口・教育の機会など、制度を整える、の順に取り組む。",
-    "gso-09:1.2:20507e369c09": "アジアの工業化は、日本、韓国・台湾、中国（沿海部）、ベトナム・インドネシアの順に進んだ。",
-    "gso-10:2.2:6b00a421bcfa": "産油国は、石油の輸出で、巨額の収入を得る、収入を都市の開発や教育に使う、石油への依存の危険性に気づく、観光・金融・航空など、新しい産業を育てる、の順に多角化を進めてきた。",
-    "gso-11:2.1:70786c9b5194": "ヨーロッパの統合は、ヨーロッパ共同体（EC）の発足、ヨーロッパ連合（EU）の発足、共通通貨ユーロの紙幣・硬貨の流通開始、イギリスのEU離脱の順に進んだ。",
-    "gso-12:1.2:9631bdda954a": "アメリカの工業の中心は、北東部（五大湖周辺）で、鉄鋼・自動車などの重工業が発達する、北東部の重工業がおとろえ、競争力が落ちる、南部のサンベルトで、航空宇宙・電子産業が成長する、シリコンバレーで、情報通信産業が世界の中心になる、の順に移った。",
-    "gso-12:4.1:4a794d6194d9": "南北アメリカの国の人口は、アメリカ合衆国が最も多く、次いでブラジル、さらにメキシコ、そしてカナダの順に続く。",
-    "gso-13:1.1:b478e7860f76": "環境の国際的な取り決めは、国連人間環境会議（ストックホルム）、モントリオール議定書、次に京都議定書、そしてパリ協定の順に結ばれた。",
-    "gso-13:5.3:f08c920ae0e7": "日本の環境の取り組みは、1967年の公害対策基本法、1971年の環境庁の設置、1993年の環境基本法、2001年の環境省への改組の順に進んだ。",
-    "gso-14:2.2:cd9134886354": "エネルギー資源の中心は、薪や石炭が中心だった、石油が中心になった（エネルギー革命）、次に石油危機が起こった、再生可能エネルギーなど、エネルギー源の分散が進んだ、の順に移り変わった。",
-    "gso-14:4.1:75e46fb21a5f": "ごみを出さないことが最も大切なので、3Rは、リデュース→リユース→リサイクルの順に優先して取り組む。",
-    "gso-15:1.2:e6bdfab5b54d": "人口転換では、出生率も死亡率も高く、人口があまり増えない、医療の発達で、死亡率が下がり、人口が急に増える、出生率も下がり、人口の増加がおさまる、出生率が低く、高齢者の割合が高まる、の順に変化する。",
-    "gso-16:1.4:019c472caf6b": "都市は、都市に人口が集まり、都心の地価が上がる、鉄道や道路が整備されて、郊外に住宅地が広がる、都心の人口が減り、郊外の人口が増える（ドーナツ化現象）、昼間は都心に通勤・通学し、夜は郊外に戻る生活が一般的になる、の順に広がった。",
-    "gso-16:1.7:ff5b192bf1e6": "日本の大都市の人口は、東京23区が最も多く、次いで横浜市、さらに大阪市、そして名古屋市の順に続く。",
-    "gso-17:2.1:dd28a6837265": "日本の1年の気候は、冬：北西の季節風が吹き、日本海側で雪が多い、春：移動性の高気圧と低気圧が交互に通り、天気が変わりやすい、初夏：梅雨前線による、長雨の季節になる、夏から秋：台風が接近し、強風や大雨の被害が出る、の順に移り変わる。",
-    "gso-17:6.4:c9108bd66511": "1月の平均気温は、亜熱帯に近い那覇が最も高く、次いで鹿児島、さらに東京、そして冷帯の札幌の順に低くなる。",
-    "gso-18:1.5:af8238a52170": "警戒レベルは、2の大雨・洪水注意報、3の高齢者等避難、4の避難指示、5の緊急安全確保の順に高くなる。",
-    "gso-18:3.1:0fdfab0864af": "大きな地震は、阪神・淡路大震災（1995年）、東日本大震災（2011年）、熊本地震（2016年）、能登半島地震（2024年）の順に起こった。",
-    "gso-19:2.1:29ee9067f168": "ハザードマップを使った備えは、自分が住む場所の危険を確かめる、避難場所と、そこまでの経路を確認する、実際に歩いて、経路の安全を確かめる、避難のタイミングを、家族で話し合って決める、の順に進める。",
-    "gso-20:1.3:1c01b3e11611": "三大都市圏の人口は、東京大都市圏が最も多く、次いで大阪大都市圏、そして名古屋大都市圏の順に続く。",
-    "gso-20:2.1:2a000af9f774": "地域調査は、課題を決め、仮説を立てる、地形図や統計などで、事前に調べる、現地で、観察や聞き取りを行う、結果を整理して、解決策を発表する、の順に進める。",
-    "gso-20:6.b:482996b9b2b2": "レポートは、調査の目的、調べ方、わかったこと（結果）、結果から考えたこと（考察）の順にまとめるとわかりやすい。",
-    "hso-01:1.2:5a95de95023a": "砂糖の歴史は、大航海時代に、ヨーロッパの国々が海外へ進出する、カリブ海のプランテーションで、奴隷の労働により砂糖がつくられる、日本が台湾を領有し、近代的な製糖業が発達する、洋菓子や洋食が、日本の暮らしに広まる、の順に進んだ。",
-    "hso-01:3.1:25b1e305c098": "出来事を年代の順に並べた年表を使うと、前後関係がわかりやすい。",
-    "hso-02:2.1:5a9699f3198d": "資料は、いつ、だれが、何のためにつくったかを確かめる、内容を、事実と意見に分けて読む、ほかの資料と比べ、一致する点とちがう点を整理する、根拠を示して、自分の考えをまとめる、の順に読み取る。",
-    "hso-02:3.4:4ef2498510fb": "年代の表し方をそろえると、紀元前1世紀、西暦710年、12世紀、明治元年（1868年）の順に古い。",
-    "hso-03:6.1:c4f43f508cc0": "交通・通信は、蒸気機関車による鉄道の営業が始まる、モールスの電信が実用化される、アメリカ大陸横断鉄道・スエズ運河が開通する、ベルが電話を発明する、の順に発達した。",
-    "hso-04:3.1:70c85754062f": "この時代は、コロンブスが、カリブ海に到達する、ヴァスコ・ダ・ガマが、インドに到達する、マゼラン船隊が、世界周航を達成する、ウェストファリア条約が結ばれる、の順に進んだ。",
-    "hso-05:2.2:3fb84e56ec25": "労働者に関する出来事は、ラダイト運動（機械うちこわし）、団結禁止法の廃止、工場法の制定、チャーティスト運動の開始の順に起こった。",
-    "hso-05:5.3:c0ebc549898e": "綿工業の機械は、ハーグリーヴズのジェニー紡績機、アークライトの水力紡績機、クロンプトンのミュール紡績機、カートライトの力織機の順に発明された。",
-    "hso-06:2.3:0e8e499318ba": "アメリカの独立は、1773年のボストン茶会事件、1775年の独立戦争の開始、1776年の独立宣言、1783年のパリ条約での承認の順に進んだ。",
-    "hso-06:3.1:0aaea35902ce": "革命の時代は、アメリカの独立宣言が出される、バスティーユ牢獄が襲撃される、ルイ16世が処刑される、ナポレオンが、皇帝になる、の順に進んだ。",
-    "hso-07:2.3:41d0ce0d5406": "統一の動きは、1861年のイタリア王国の成立、1866年の普墺戦争、1870年の普仏戦争の開始、1871年のドイツ帝国の成立の順に進んだ。",
-    "hso-07:4.2:04390e3fce1b": "アメリカ大陸では、ハイチが、黒人共和国として独立する、ブラジルが、ポルトガルから独立する、モンロー教書が出される、南北戦争が始まる、の順に出来事が起こった。",
-    "hso-09:4.1:997dded392d8": "幕末には、アヘン戦争が起こる、ペリーが、浦賀に来航する、日米修好通商条約が結ばれる、大政奉還が行われる、の順に出来事が続いた。",
-    "hso-10:3.1:23d1f70dc43b": "明治初期の国づくりは、五箇条の誓文が出される、廃藩置県が行われる、学制が出される、徴兵令・地租改正が行われる、の順に進んだ。",
-    "hso-10:4.5:531476a5be34": "明治初期の対外関係は、1871年の日清修好条規、1875年の樺太・千島交換条約、1876年の日朝修好条規、1879年の沖縄県の設置の順に進んだ。",
-    "hso-11:1.2:2af61de1aca3": "立憲体制へは、民撰議院設立建白書が出される、西南戦争が起こる、国会開設の勅諭が出される、大日本帝国憲法が発布される、の順に進んだ。",
-    "hso-12:1.1:d0e0080b71b7": "明治の中ごろは、ノルマントン号事件が起こる、日英通商航海条約が結ばれ、領事裁判権が撤廃される、下関条約が結ばれる、八幡製鉄所が操業を始める、の順に出来事が続いた。",
-    "hso-13:4.1:b0eb65cfceee": "この時期は、三国同盟が結ばれる、ベルリン会議が開かれる、ファショダ事件が起こる、英露協商が結ばれ、三国協商が成立する、の順に出来事が続いた。",
-    "hso-14:4.2:15ae784763b3": "この時期は、義和団事件が起こる、日英同盟が結ばれる、日露戦争が始まる、韓国併合が行われる、の順に出来事が続いた。",
-    "hso-15:2.1:2d0850a786ba": "大戦は、サライェヴォ事件が起こる、日本が、二十一か条の要求を出す、アメリカが、連合国側で参戦する、ドイツが降伏し、休戦する、の順に進んだ。",
-    "hso-16:4.1:28a33e659431": "戦後の国際秩序は、ヴェルサイユ条約が結ばれる、国際連盟が発足する、ワシントン会議が開かれる、不戦条約が結ばれる、の順につくられた。",
-    "hso-17:3.1:16e275c2db20": "アジアの民族運動は、辛亥革命が起こる、五・四運動・三・一独立運動が起こる、トルコ共和国が成立する、ガンディーが塩の行進を行う、の順に進んだ。",
-    "hso-18:3.1:b4235e98ffb3": "大衆社会の時代は、イギリスで、30歳以上の女性に選挙権が認められる、ドイツで、ワイマール憲法が制定される、関東大震災が起こる、日本で、ラジオ放送が始まる、の順に進んだ。",
-    "hso-19:1.1:7e649dd9d8f5": "大正から昭和の初めは、米騒動が起こり、原敬内閣が成立する、新婦人協会が結成される、普通選挙法・治安維持法が成立する、五・一五事件が起こる、の順に進んだ。",
-    "hso-20:1.1:c9bbf8c2910c": "恐慌の時代は、ウォール街で、株価が大暴落する、浜口雄幸内閣が、金輸出を解禁する、イギリスが、オタワ会議でブロック経済をつくる、アメリカで、ワグナー法が制定される、の順に進んだ。",
-    "hso-21:4.2:72629cade101": "この時期は、ムッソリーニが、ローマ進軍で政権をにぎる、ヒトラーが、ドイツの首相になる、スペイン内戦が始まる、ミュンヘン会談が開かれる、の順に進んだ。",
-    "hso-22:4.1:f8b88d27769d": "昭和の初めは、張作霖爆殺事件が起こる、満洲事変が始まる、五・一五事件が起こる、二・二六事件が起こる、の順に進んだ。",
-    "hso-23:4.1:fc52f21d45b5": "1937年からの戦争の時期は、盧溝橋事件が起こる、国家総動員法が制定される、日独伊三国同盟が結ばれる、日ソ中立条約が結ばれる、の順に進んだ。",
-    "hso-24:3.1:31c2140969e7": "大戦は、ドイツがポーランドに侵攻し、第二次世界大戦が始まる、日本が真珠湾を攻撃し、太平洋戦争が始まる、ドイツが降伏する、広島に原子爆弾が投下される、の順に進んだ。",
-    "hso-25:4.1:234411ad667e": "第二次世界大戦の直後は、国際連合が発足する、トルーマン・ドクトリンとマーシャル・プランが発表される、ベルリン封鎖が始まる、NATOが結成される、の順に、東西の対立が深まっていった。",
-    "hso-26:3.1:0d0608a7808f": "アジアでは、インドネシアが、独立を宣言する、インド・パキスタンが、分離して独立する、イスラエルが、建国される、中華人民共和国が、成立する、の順に国づくりが進んだ。",
-    "hso-27:3.1:52ce3f9050ed": "戦後改革は、日本が降伏し、連合国軍の占領が始まる、GHQが、五大改革指令を出す、日本国憲法が公布される、日本国憲法が施行され、教育基本法が制定される、の順に進んだ。",
-    "hso-28:3.2:b401095d3d9a": "独立までは、ドッジ・ラインが実施される、朝鮮戦争が始まり、警察予備隊がつくられる、サンフランシスコ平和条約に調印する、日ソ共同宣言が出され、日本が国連に加盟する、の順に進んだ。",
-    "hso-29:2.1:154654dbfec0": "冷戦の時期は、NATOが結成される、朝鮮戦争が始まる、朝鮮戦争の休戦協定が結ばれる、ワルシャワ条約機構が結成される、の順に進んだ。",
-    "hso-30:2.1:e26cd2a021e8": "この時期は、ヨーロッパ石炭鉄鋼共同体が発足する、スターリン批判が行われる、ベルリンの壁が築かれる、キューバ危機が起こる、の順に進んだ。",
-    "hso-31:2.1:3ce21792f878": "この時期は、アジア・アフリカ会議が開かれる、アフリカで17か国が独立する、アメリカが、北爆を始める、石油危機が起こる、の順に進んだ。",
-    "hso-32:1.1:fd5f1d74b6ab": "戦後の日本は、55年体制が始まる、日米安全保障条約が改定される、東京オリンピックが開かれる、沖縄が、日本に復帰する、の順に歩んだ。",
-    "hso-32:2.b:da8162170166": "1968年に、国民総生産（GNP）が、資本主義国で第2位になった。",
-    "hso-32:2.4:b4dd06c3ab8e": "高度経済成長の時期は、1960年の所得倍増計画、1964年の東京オリンピック、1968年のGNPの資本主義国で第2位と続き、1973年の石油危機で終わった。",
-    "hso-33:1.1:5ad00eb67d8d": "冷戦の後半は、核拡散防止条約が結ばれる、ニクソンが訪中する、ソ連が、アフガニスタンに侵攻する、INF全廃条約が結ばれる、の順に進んだ。",
-    "hso-34:1.1:9605998212c8": "世界経済は、ニクソン・ショックが起こる、石油危機が起こる、プラザ合意が結ばれる、天安門事件が起こる、の順に変化した。",
-    "hso-35:3.1:6e052fcc0e40": "冷戦の終わりは、ゴルバチョフが、共産党書記長になる、ベルリンの壁が崩壊する、東西ドイツが統一される、ソ連が解体する、の順に進んだ。",
-    "hso-36:1.1:db7bb3fa60cb": "冷戦の終わりの前後は、フィリピンで、マルコス政権がたおれる、湾岸戦争が起こる、ルワンダで、大規模な虐殺が起こる、同時多発テロが起こる、の順に出来事が続いた。",
-    "hso-37:2.1:e076d44271c3": "冷戦後の日本は、湾岸戦争が起こる、PKO協力法が成立する、細川内閣が成立し、55年体制が終わる、阪神・淡路大震災が起こる、の順に歩んだ。",
-    "hso-38:1.1:8f5e09eadd43": "冷戦後の世界は、ソ連が解体し、冷戦が終わる、同時多発テロが起こる、パリ協定とSDGsが採択される、ロシアが、ウクライナに軍事侵攻する、の順に動いた。",
-    "gtk-01:5.1:84058e2fc0cb": "川の上流から河口へ、まずV字谷、次に扇状地、その下流に自然堤防と後背湿地の広がる氾濫原、河口に三角州の順に地形が並ぶ。",
-    "gtk-02:1.5:e4f5fa461c3e": "地球上の水を多い順に並べると、海水、氷河、地下水、湖や川の水で、人が使いやすい水はごく一部である。",
-    "gtk-03:1.2:248f78c1a502": "ケッペンの気候区分では、まず年降水量が乾燥限界より少ないか、次に最暖月の平均気温が10℃未満か、続いて最寒月の平均気温が18℃以上か、最後に最寒月の平均気温が−3℃以上かの順に確かめる。",
-    "gtk-03:1.4:e50443af1b49": "樹木が育つ気候は、最寒月の平均気温が高い順に、熱帯、温帯、亜寒帯（冷帯）の3つに分かれる。",
-    "gtk-06:1.3:c9aada12aa29": "中国・インド・バングラデシュが生産の上位3か国の穀物は米で、高温多雨のアジアで多くつくられる。",
-    "gtk-06:1.4:a63259d376ed": "孤立国では、市場に近い方から、園芸・酪農、林業、穀物の栽培、牧畜の順に農業の形が並ぶ。",
-    "gtk-08:1.1:d91060daef10": "工業の中心は、まず綿織物などの軽工業、次に鉄鋼・化学などの重化学工業、さらに自動車・電気機械の工業、そして電子機器・ソフトウェアなどの知識集約型の産業の順に移り変わった。",
-    "gtk-11:2.2:6f18bd888698": "1960年の日本の輸出品の第1位はせんい品だった。",
-    "gtk-12:2.1:bb63ae0dc5f6": "人口転換は、まず多産多死、次に多産少死、最後に少産少死の順に進む。",
-    "gtk-13:2.b:6d7ea2a573eb": "国によっては、首都など1つの都市に人口や機能が極端に集中し、2位以下の都市を大きく上回る首位都市（プライメートシティ）が見られる。",
-    "gtk-16:5.b:4730e798b9fc": "地誌の方法には、自然・産業・人口・文化などの項目を順に取り上げて地域の全体像をとらえる方法（静態地誌）と、地域を特徴づけるテーマに注目して、ほかの事がらとの結びつきを考える方法（動態地誌）がある。",
-    "gtk-16:5.1:2f7107b547c1": "項目を順に取り上げる方法を静態地誌という。",
-    "gtk-17:1.1:f3b40a78f75f": "中国の経済は、まず中華人民共和国が成立し、計画経済を進める、次に改革開放政策が始まる、続いて深圳などに経済特区が設けられる、そして世界貿易機関（WTO）に加盟する、の順に変わってきた。",
-    "gtk-18:1.1:90d886c45e13": "朝鮮半島では、まず日本が韓国を併合する、次に大韓民国と朝鮮民主主義人民共和国が成立する、続いて朝鮮戦争が起こる、そして日本と韓国が日韓基本条約を結ぶ、の順に出来事が起こった。",
-    "gtk-18:3.1:03f3b1b12c2f": "2020年の韓国の輸出品の第1位は半導体である。",
-    "gtk-19:5.1:2b3684a809e7": "東南アジアの経済は、まずヨーロッパなどの植民地として、農産物や鉱産物を輸出する、次に東南アジア諸国連合（ASEAN）が発足する、続いてベトナムがドイモイ政策を始める、そしてASEAN経済共同体が発足する、の順に変わってきた。",
-    "gtk-21:4.1:ba781bef24fa": "西アジアでは、まずイスラエルが建国される、次に第4次中東戦争をきっかけに、第1次石油危機が起こる、続いて湾岸戦争が起こる、そしてシリアの内戦が始まる、の順に出来事が続いた。",
-    "gtk-22:3.2:703bed8272fe": "ザンビアの輸出品の第1位は銅である。",
-    "gtk-23:1.2:5f8b755babca": "ヨーロッパ統合は、まずヨーロッパ石炭鉄鋼共同体（ECSC）が発足する、次にヨーロッパ連合（EU）が発足する、続いて東ヨーロッパなどの10か国がEUに加盟する、そしてイギリスがEUを離脱する、の順に進んだ。",
-    "gtk-24:3.1:360eab32fec5": "ロシアの歴史は、まずソビエト連邦が成立する、次にソ連が解体し、独立国家共同体（CIS）がつくられる、続いて石油・天然ガスの輸出で経済が回復する、そしてロシアがウクライナに侵攻する、の順に進んだ。",
-    "gtk-26:5.1:9e5d6f30c86e": "ラテンアメリカは、まずスペイン・ポルトガルの植民地になる、次に多くの国が独立する、続いて日本からブラジルへの移民が始まる、そして南米南部共同市場（MERCOSUR）が発足する、の順に世界と結びついてきた。",
-    "gtk-27:4.1:d8d2936efa9a": "オーストラリアでは、まずイギリスの植民地の建設が始まる、次にオーストラリア連邦が成立する、続いて白豪主義が廃止される、そしてオーストラリアの提案でAPECが発足する、の順に出来事が起こった。",
-    "gtk-29:5.1:a52bb59a05c9": "国土像の探究は、まず地域の課題を見つけて、問いを立てる、次に統計・地図・聞き取りなどの資料で、現状と原因を調べる、続いてほかの地域の例と比べ、解決策を構想する、最後に発表やレポートで発信し、意見を受けて見直す、の順に進める。",
+    "gso-01:2.b:1f59c5b54cdd": "標準時の時刻は東にある都市ほど進んでいて、東京（東経135度）・カイロ（東経30度）・ロンドン（経度0度）・ニューヨーク（西経75度）の順になる。",
+    "gso-01:2.b:12096607ce75": "同じように、1月1日の正午をむかえるのは東の都市ほど早く、東京（東経135度）・ペキン（東経120度）・カイロ（東経30度）・ロサンゼルス（西経120度）の順である。",
+    "gso-02:1.b:9050471ebe6a": "地図で端の島を見分けるときは緯度を手がかりにし、北にある順に並べると、北緯45度33分の択捉島、北緯24度27分の与那国島、北緯24度17分の南鳥島、北緯20度25分の沖ノ鳥島となる。",
+    "gso-02:3.b:c36989a718eb": "このように、国土が小さい島国でも、離島が多いと広い水域をもつことができ、水域の広さの順と国土の広さの順は一致しない。",
+    "gso-02:6.b:0111a61c11a7": "海の区分は、基線に近い方から順に、領海、その外の接続水域、さらに外の排他的経済水域、最も外側の公海と並ぶ。",
+    "gso-03:1.b:10361fc4b6bb": "ヨーロッパの統合は、1967年のECの発足、1993年のEUの発足、2002年のユーロの紙幣と硬貨の流通、2020年のイギリスの離脱の順に進んだ。",
+    "gso-03:5.b:6a8fb1f63431": "東京と関西を結ぶ交通は、1889年の東海道線の全線開通、1964年の東海道新幹線の開業、1969年の東名高速道路の全線開通、2024年の北陸新幹線の敦賀までの延伸の順に整い、日帰りで行ける範囲が広がった。",
+    "gso-04:2.b:9239c0dc0d8b": "縮尺が大きい順に、5千分の1、1万分の1、2万5千分の1、5万分の1となり、縮尺が大きいほどせまい範囲をくわしく表せる。",
+    "gso-04:4.b:b4fefc16c461": "GISでは、位置情報をもつデータを集める、データを層（レイヤー）に分けて整理する、必要な層を重ねて地図に表示する、重なりを読み取り、課題や対策を考える、の順に分析する。",
+    "gso-05:2.b:7d4a5e456ec1": "川の上流から下流へ、まず山地の谷（V字谷）、次に扇状地、その下流に氾濫原、河口に三角州の順に地形ができる。",
+    "gso-06:2.b:6cc211872fc9": "年降水量は、リヤド（サウジアラビア・砂漠気候）、ウランバートル（モンゴル・ステップ気候）、ロンドン（イギリス・西岸海洋性気候）、シンガポール（熱帯雨林気候）の順に多くなる。",
+    "gso-06:3.b:a63994900502": "気温の年較差は、高緯度の内陸のヤクーツクが最も大きく、ペキン、ロンドン、赤道に近いシンガポールの順に小さくなる。",
+    "gso-07:2.b:2f8b74834156": "工業は、イギリスで産業革命が起こる、欧米・日本で重化学工業が発達する、韓国・台湾などの新興工業経済地域が成長する、中国が「世界の工場」とよばれるようになる、の順に広がった。",
+    "gso-08:1.b:eaa733adb451": "世界の信者数はキリスト教が最も多く、次いでイスラーム、さらにヒンドゥー教、そして仏教の順に続く。",
+    "gso-08:3.b:eb5a9b5154c1": "多文化共生には、互いの言語・宗教・習慣について知る、ちがいを認め、自分の価値観を押しつけない、地域の行事や学校で、交流の機会をつくる、通訳・相談窓口・教育の機会など、制度を整える、の順に取り組む。",
+    "gso-09:1.b:bb870d1e5d89": "アジアの工業化は、日本、韓国・台湾、中国（沿海部）、ベトナム・インドネシアの順に進んだので、賃金の高い国から安い国へ工場が移る流れで国の順を判断する。",
+    "gso-10:2.b:6b00a421bcfa": "産油国は、石油の輸出で、巨額の収入を得る、収入を都市の開発や教育に使う、石油への依存の危険性に気づく、観光・金融・航空など、新しい産業を育てる、の順に多角化を進めてきた。",
+    "gso-10:6.b:c3d14dcd77b6": "年代の順は、1948年にアパルトヘイトが本格的に始まり、1991年にその法律が廃止され、1994年にマンデラが大統領になり、2011年に新興国のBRICSに加わった、と整理する。",
+    "gso-11:2.b:820531069b6e": "統合は、ヨーロッパ共同体（EC）の発足、ヨーロッパ連合（EU）の発足、共通通貨ユーロの紙幣・硬貨の流通開始、イギリスのEU離脱の順に進んだ。",
+    "gso-12:1.b:a45d58a0f1f3": "工業の中心は、北東部（五大湖周辺）で、鉄鋼・自動車などの重工業が発達する、北東部の重工業がおとろえ、競争力が落ちる、南部のサンベルトで、航空宇宙・電子産業が成長する、シリコンバレーで、情報通信産業が世界の中心になる、の順に移った。",
+    "gso-12:4.b:4a794d6194d9": "南北アメリカの国の人口は、アメリカ合衆国が最も多く、次いでブラジル、さらにメキシコ、そしてカナダの順に続く。",
+    "gso-13:1.b:f046383b1cf7": "環境の国際的な取り決めは年代で整理し、1972年の国連人間環境会議（ストックホルム）、1987年のモントリオール議定書、1997年の京都議定書、2015年のパリ協定の順に結ばれた。",
+    "gso-13:5.b:5ea019c1b411": "公害の深刻化と被害者の訴えを受けて、日本の環境の取り組みは、1967年の公害対策基本法、1971年の環境庁の設置、1993年の環境基本法、2001年の環境省への改組の順に進んだ。",
+    "gso-14:2.b:cd9134886354": "エネルギー資源の中心は、薪や石炭が中心だった、石油が中心になった（エネルギー革命）、次に石油危機が起こった、再生可能エネルギーなど、エネルギー源の分散が進んだ、の順に移り変わった。",
+    "gso-14:4.b:eff7e7830576": "ごみを出さないことが最も大切なので、3Rはリデュース→リユース→リサイクルの順に優先して取り組む。",
+    "gso-15:1.b:98e5f75ccb32": "出生率と死亡率が、ともに高い状態から、医療の発達で死亡率が下がり、やがて出生率も下がる、という変化を人口転換といい、出生率も死亡率も高く、人口があまり増えない、医療の発達で、死亡率が下がり、人口が急に増える、出生率も下がり、人口の増加がおさまる、出生率が低く、高齢者の割合が高まる、の順に変化する。",
+    "gso-15:6.b:a859613faadb": "輸出国の統計では、生産量と輸出量の順がちがうことに注意し、小麦は中国・インド・ロシアなどで多く生産されるが、多く輸出するのはロシアやアメリカ・カナダ・オーストラリアなどで、中国は三大穀物を多く生産するが、国内での消費が多く、おもな輸出国には入っていない。",
+    "gso-16:1.b:019c472caf6b": "都市は、都市に人口が集まり、都心の地価が上がる、鉄道や道路が整備されて、郊外に住宅地が広がる、都心の人口が減り、郊外の人口が増える（ドーナツ化現象）、昼間は都心に通勤・通学し、夜は郊外に戻る生活が一般的になる、の順に広がった。",
+    "gso-16:1.b:ff5b192bf1e6": "日本の大都市の人口は、東京23区が最も多く、次いで横浜市、さらに大阪市、そして名古屋市の順に続く。",
+    "gso-17:2.b:dd28a6837265": "日本の1年の気候は、冬：北西の季節風が吹き、日本海側で雪が多い、春：移動性の高気圧と低気圧が交互に通り、天気が変わりやすい、初夏：梅雨前線による、長雨の季節になる、夏から秋：台風が接近し、強風や大雨の被害が出る、の順に移り変わる。",
+    "gso-17:6.b:596d6687d8e5": "北海道は冷帯で冬の寒さが厳しく、南西諸島は亜熱帯の気候で1年中あたたかく、1月の平均気温は、亜熱帯に近い那覇が最も高く、次いで鹿児島、さらに東京、そして冷帯の札幌の順に低くなる。",
+    "gso-18:1.b:42f206e9f140": "避難情報は警戒レベルの数字で読み取り、警戒レベルは、2の大雨・洪水注意報、3の高齢者等避難、4の避難指示、5の緊急安全確保の順に高くなる。",
+    "gso-18:3.b:0fdfab0864af": "大きな地震は、阪神・淡路大震災（1995年）、東日本大震災（2011年）、熊本地震（2016年）、能登半島地震（2024年）の順に起こった。",
+    "gso-19:2.b:29ee9067f168": "ハザードマップを使った備えは、自分が住む場所の危険を確かめる、避難場所と、そこまでの経路を確認する、実際に歩いて、経路の安全を確かめる、避難のタイミングを、家族で話し合って決める、の順に進める。",
+    "gso-20:1.b:b710c6476ba6": "日本の人口は、東京・大阪・名古屋の三大都市圏に集中し、三大都市圏の人口は、東京大都市圏が最も多く、次いで大阪大都市圏、そして名古屋大都市圏の順に続く。",
+    "gso-20:2.b:2a000af9f774": "地域調査は、課題を決め、仮説を立てる、地形図や統計などで、事前に調べる、現地で、観察や聞き取りを行う、結果を整理して、解決策を発表する、の順に進める。",
+    "gso-20:6.b:42689c23fb95": "レポートは、調査の目的、調べ方、わかったこと（結果）、結果から考えたこと（考察）の順にまとめると、読む人が筋道を追いやすい。",
+    "hso-01:1.b:c21c14730c37": "砂糖の歴史は、大航海時代に、ヨーロッパの国々が海外へ進出する、カリブ海のプランテーションで、奴隷の労働により砂糖がつくられる、日本が台湾を領有し、近代的な製糖業が発達する、洋菓子や洋食が、日本の暮らしに広まる、の順に進んだので、身近な物から世界と日本のつながりを年代の順にたどれる。",
+    "hso-01:2.b:6b7b8365e36d": "3つの変化は順に進むが、時期は重なりあっていて、前の変化がのちの変化の土台になり、たとえば近代化で学校や新聞が広まったことが、大衆化を進めた。",
+    "hso-01:3.b:0d72718c202b": "出来事は、ほかの出来事とつながっているので、原因と結果を考えると、前後の順序がわかる。",
+    "hso-01:3.b:26e1bf743dcf": "出来事を年代の順に並べた年表を使うと前後関係がわかりやすく、日本と世界の同じ時期の出来事を並べてくらべると、何が、どのように変わったかがつかみやすい。",
+    "hso-01:5.b:772b40dbfb56": "茶は、17世紀にヨーロッパへ伝わり、18世紀にイギリスが清から大量に買い、19世紀前半にイギリスがインドで茶のプランテーションを開き、1859年の開港のあと日本の緑茶が生糸に次ぐ輸出品になった、という順で、日本もこの流れに加わった。",
+    "hso-02:2.b:5a9699f3198d": "資料は、いつ、だれが、何のためにつくったかを確かめる、内容を、事実と意見に分けて読む、ほかの資料と比べ、一致する点とちがう点を整理する、根拠を示して、自分の考えをまとめる、の順に読み取る。",
+    "hso-02:3.b:194c5f758308": "西暦・元号・世紀などの年代の表し方をそろえて時期を比べると、紀元前1世紀、西暦710年、12世紀、明治元年（1868年）の順に古いとわかる。",
+    "hso-03:1.b:12847d3b4915": "交通・通信は、蒸気機関車による鉄道の営業が始まる、モールスの電信が実用化される、アメリカ大陸横断鉄道とスエズ運河が開通する、ベルが電話を発明する、の順に発達した。",
+    "hso-03:5.b:4014efaff19d": "年表では、1869年にスエズ運河が開通し、1884年に国際子午線会議が開かれ、1886年に日本が東経135度の時刻を標準時と定め、1888年から使い始めたという順に並べ、交通の発達が時刻の統一につながったことを読み取る。",
+    "hso-04:3.b:3b41b3f736e3": "この時代は、1492年にコロンブスがカリブ海に到達する、1498年にヴァスコ・ダ・ガマがインドに到達する、1522年にマゼラン船隊が世界周航を達成する、1648年にウェストファリア条約が結ばれる、の順に進んだ。",
+    "hso-05:2.b:9ad015a954c4": "労働者に関する出来事は、ラダイト運動（機械うちこわし）、団結禁止法の廃止、工場法の制定、チャーティスト運動の開始の順に起こったので、機械をこわす運動から、法律や選挙権を求める運動へ変わったと読み取る。",
+    "hso-06:2.b:29fa44e9eedb": "アメリカの独立は、1773年のボストン茶会事件、1775年の独立戦争の開始、1776年の独立宣言、1783年のパリ条約での承認の順に進み、独立宣言のあとに戦争に勝って独立が認められた順序に注意する。",
+    "hso-06:3.b:49493246a973": "革命の時代は、アメリカの独立宣言が出される、バスティーユ牢獄が襲撃される、ルイ16世が処刑される、ナポレオンが皇帝になる、の順に進んだ。",
+    "hso-07:2.b:073530a4f9ea": "統一の動きは、1861年のイタリア王国の成立、1866年の普墺戦争、1870年の普仏戦争の開始、1871年のドイツ帝国の成立の順に進み、ドイツ帝国は普墺戦争や普仏戦争に勝ったあと、イタリア王国より約10年遅く成立した。",
+    "hso-07:4.b:d1460e9137d2": "アメリカ大陸では、ハイチが黒人共和国として独立する、ブラジルがポルトガルから独立する、モンロー教書が出される、南北戦争が始まる、の順に出来事が起こった。",
+    "hso-08:2.b:55b372185082": "インドでは、1757年のプラッシーの戦い、1857年のインド大反乱、1877年の、ヴィクトリア女王が皇帝となるインド帝国の成立、1885年のインド国民会議の結成の順に出来事が起こり、会社の支配から国の直接統治へと変わった。",
+    "hso-08:5.b:65ba59a45d5e": "イランの動きは年代の順に、1891年のタバコ・ボイコット運動、1905年からの、議会の開設と憲法の制定を求めるイラン立憲革命と整理する。",
+    "hso-09:4.b:7220133ebe16": "幕末には、アヘン戦争が起こる、ペリーが浦賀に来航する、日米修好通商条約が結ばれる、大政奉還が行われる、の順に出来事が続いた。",
+    "hso-10:3.b:23d1f70dc43b": "明治初期の国づくりは、五箇条の誓文が出される、廃藩置県が行われる、学制が出される、徴兵令・地租改正が行われる、の順に進んだ。",
+    "hso-10:4.b:47e27954fb32": "明治初期の対外関係は、1871年に清と対等な日清修好条規、1875年に、樺太をロシア領、千島列島を日本領とした樺太・千島交換条約、1876年に、江華島事件のあと朝鮮を開国させた日朝修好条規、1879年の沖縄県の設置の順に進み、清とは対等、朝鮮とは日本に有利な不平等な条約だった点で区別する。",
+    "hso-11:1.b:2af61de1aca3": "立憲体制へは、民撰議院設立建白書が出される、西南戦争が起こる、国会開設の勅諭が出される、大日本帝国憲法が発布される、の順に進んだ。",
+    "hso-11:4.b:d3a37c75f3d3": "制度は年代で整理し、1888年の市制・町村制、1889年の憲法、1890年の府県制・郡制と教育勅語、1898年の民法の施行の順に整った。",
+    "hso-11:5.b:a7190c052631": "党首と政党を組にして区別し、1881年に自由党、1882年に立憲改進党がつくられ、1885年に内閣制度ができ、1889年に大日本帝国憲法が発布されたという順に並べる。",
+    "hso-12:1.b:d0e0080b71b7": "明治の中ごろは、ノルマントン号事件が起こる、日英通商航海条約が結ばれ、領事裁判権が撤廃される、下関条約が結ばれる、八幡製鉄所が操業を始める、の順に出来事が続いた。",
+    "hso-13:4.b:12a5367a1976": "この時期は、三国同盟が結ばれる、ベルリン会議が開かれる、ファショダ事件が起こる、英露協商が結ばれ三国協商が成立する、の順に出来事が続いた。",
+    "hso-14:4.b:15ae784763b3": "この時期は、義和団事件が起こる、日英同盟が結ばれる、日露戦争が始まる、韓国併合が行われる、の順に出来事が続いた。",
+    "hso-15:2.b:9299d4824aab": "大戦は、サライェヴォ事件が起こる、日本が二十一か条の要求を出す、アメリカが連合国側で参戦する、ドイツが降伏し休戦する、の順に進んだ。",
+    "hso-16:4.b:a151147f06a9": "ドイツの賠償問題では、1923年にフランスがルール地方を占領して混乱が起こったが、1924年のドーズ案、1925年のロカルノ条約と続き、1926年にはドイツが国際連盟に加わり、1928年の不戦条約まで国際協調が進んだので、年代の順に並べて覚える。",
+    "hso-16:4.b:5d7a37df5dbf": "戦後の国際秩序は、ヴェルサイユ条約が結ばれる、国際連盟が発足する、ワシントン会議が開かれる、不戦条約が結ばれる、の順につくられ、日本も、外務大臣の幣原喜重郎が進めた国際協調の外交である幣原外交を進めた。",
+    "hso-17:3.b:78bf3218af47": "アジアの民族運動は、辛亥革命が起こる、五・四運動・三・一独立運動が起こる、トルコ共和国が成立する、ガンディーが塩の行進を行う、の順に進んだので、インドの運動は、武力を使ったトルコ革命とちがい、非暴力である点で区別する。",
+    "hso-18:3.b:5c8c7f6ad1ae": "大衆社会の時代は、イギリスで30歳以上の女性に選挙権が認められる、ドイツでワイマール憲法が制定される、関東大震災が起こる、日本でラジオ放送が始まる、の順に進んだ。",
+    "hso-18:5.b:31819e3c0afc": "アメリカでは、1920年に禁酒法が始まり、1924年に移民法が定められ、1920年代の末にトーキーの映画が始まり、1933年に禁酒法が廃止された、という順で整理する。",
+    "hso-19:1.b:f05f64ea4fd4": "大正から昭和の初めは、米騒動が起こり原敬内閣が成立する、新婦人協会が結成される、普通選挙法・治安維持法が成立する、五・一五事件が起こる、の順に進んだ。",
+    "hso-20:1.b:ae33b457b0b3": "恐慌の時代は、ウォール街で株価が大暴落する、浜口雄幸内閣が金輸出を解禁する、イギリスがオタワ会議でブロック経済をつくる、アメリカでワグナー法が制定される、の順に進んだ。",
+    "hso-21:2.b:7e65a22051e0": "1933年にヒトラーが首相になり、立法権を政府にゆだねる全権委任法でほかの政党を禁止して一党独裁をしいたので、ナチ党は世界恐慌のあと短期間に第一党になり、全権委任法で独裁を確立したという順で整理する。",
+    "hso-21:3.b:d9709399c51c": "ドイツは、1933年にヒトラーが首相になり、1935年に再軍備を宣言して徴兵制を復活させ、1936年にヴェルサイユ条約を破ってラインラントに軍隊を進駐させ、1938年にオーストリアを併合した、という順でヴェルサイユ体制をくずしていった。",
+    "hso-21:4.b:55ce60b36ab3": "この時期は、ムッソリーニがローマ進軍で政権をにぎる、ヒトラーがドイツの首相になる、スペイン内戦が始まる、ミュンヘン会談が開かれる、の順に進んだ。",
+    "hso-22:1.b:03c5fd33b0d1": "この時期は、1927年の金融恐慌、1928年の張作霖爆殺事件、1930年のロンドン海軍軍縮条約に続き、1931年に満洲事変が始まったので、年代の順に並べる。",
+    "hso-22:4.b:626c8e2ba37c": "五・一五事件は海軍の将校が1932年に、二・二六事件は陸軍の将校が1936年に起こしたもので、昭和の初めは、張作霖爆殺事件が起こる、満洲事変が始まる、五・一五事件が起こる、二・二六事件が起こる、の順に進んだ。",
+    "hso-23:4.b:fc52f21d45b5": "1937年からの戦争の時期は、盧溝橋事件が起こる、国家総動員法が制定される、日独伊三国同盟が結ばれる、日ソ中立条約が結ばれる、の順に進んだ。",
+    "hso-24:3.b:0aa6c9220239": "大戦は、ドイツがポーランドに侵攻して第二次世界大戦が始まる、日本が真珠湾を攻撃して太平洋戦争が始まる、ドイツが降伏する、広島に原子爆弾が投下される、の順に進んだので、ヨーロッパの終戦（5月）がアジア・太平洋の終戦（8月）より早いことに注意する。",
+    "hso-25:4.b:234411ad667e": "第二次世界大戦の直後は、国際連合が発足する、トルーマン・ドクトリンとマーシャル・プランが発表される、ベルリン封鎖が始まる、NATOが結成される、の順に、東西の対立が深まっていった。",
+    "hso-26:3.b:9ad25d28235b": "アジアでは、インドネシアが独立を宣言する、インド・パキスタンが分離して独立する、イスラエルが建国される、中華人民共和国が成立する、の順に国づくりが進んだ。",
+    "hso-26:4.b:aa8e8c481ad6": "国連の分割案（1947年）、イスラエルの建国と第一次中東戦争（1948年）の順に整理し、このとき生まれたパレスチナ難民の問題は今も続いている。",
+    "hso-27:3.b:013a62a0fe34": "戦後改革は、日本が降伏し連合国軍の占領が始まる、GHQが五大改革指令を出す、日本国憲法が公布される、日本国憲法が施行され教育基本法が制定される、の順に進んだ。",
+    "hso-27:6.b:12e51ae30548": "1945年の五大改革指令のあと、1946年2月に新円切替が行われ、同じ年の5月に吉田茂の内閣ができ、1947年に片山哲を首相とする連立の内閣が成立したという順で整理する。",
+    "hso-28:3.b:adc8302cf6b8": "独立の前後は、ドッジ・ラインが実施される、朝鮮戦争が始まり警察予備隊がつくられる、サンフランシスコ平和条約に調印する、日ソ共同宣言が出され日本が国連に加盟する、の順に進んだ。",
+    "hso-28:4.b:a3a7c838710c": "近隣諸国との国交は年代の順に整理し、1952年の平和条約の発効のあと、1956年の日ソ共同宣言でソ連と回復したが北方領土の問題が残り、1965年の日韓基本条約で韓国と、1972年の日中共同声明で中国とも国交を結んだ。",
+    "hso-29:2.b:94b4c4aa1191": "NATOの結成（1949年）とワルシャワ条約機構の結成（1955年）は6年の差があり、冷戦の時期は、NATOが結成される、朝鮮戦争が始まる、朝鮮戦争の休戦協定が結ばれる、ワルシャワ条約機構が結成される、の順に進んだ。",
+    "hso-29:4.b:d677f315f8e4": "戦線の動きは順にたどり、国連軍（アメリカ軍が中心）は1950年9月に仁川に上陸して反撃し北上したが、中国の義勇軍が北朝鮮側に参戦して押し戻され、戦線は38度線付近で固まった。",
+    "hso-29:5.b:eb7fa896abc1": "同じ1955年のラッセル＝アインシュタイン宣言は、哲学者のラッセルと物理学者のアインシュタインらが、核戦争が人類を滅ぼす危険を訴えて科学者に平和のための行動をよびかけたもので、これを受けて1957年からは、世界の科学者が核兵器の廃絶を話しあうパグウォッシュ会議が開かれたので、宣言と会議の順を区別する。",
+    "hso-29:6.b:fad8b90e6ce2": "警察予備隊（1950年）、保安隊（1952年）、自衛隊（1954年）と名前と年を順に区別する。",
+    "hso-30:2.b:e26cd2a021e8": "この時期は、ヨーロッパ石炭鉄鋼共同体が発足する、スターリン批判が行われる、ベルリンの壁が築かれる、キューバ危機が起こる、の順に進んだ。",
+    "hso-30:3.b:de7b59f9ab77": "統合は年代の順に、1952年にヨーロッパ石炭鉄鋼共同体、1958年に、関税をなくして共同の市場をつくるヨーロッパ経済共同体（EEC）、1967年にヨーロッパ共同体（EC）と進み、1961年のベルリンの壁の建設は、EECの発足とECの発足の間にあたる。",
+    "hso-30:4.b:8796e6a9b15f": "1963年のワシントン大行進のあと、1964年に公民権法の成立によって、公共の場所などでの人種差別が法律のうえで禁止されたので、運動の高まりと法律の成立の順を区別する。",
+    "hso-31:2.b:47164e22eccd": "この時期は、アジア・アフリカ会議が開かれる、アフリカで17か国が独立する、アメリカが北爆を始める、石油危機が起こる、の順に進んだ。",
+    "hso-32:1.b:18d82dc83c10": "戦後の日本は、55年体制が始まる、日米安全保障条約が改定される、東京オリンピックが開かれる、沖縄が日本に復帰する、の順に歩んだ。",
+    "hso-32:2.b:f64cf3f803b6": "高度経済成長の時期は、1960年の池田勇人内閣の、10年間で所得を2倍にする所得倍増計画、1964年の東海道新幹線の開通と東京オリンピック、1968年の国民総生産（GNP）の資本主義国で第2位と続き、1973年の石油危機で終わって、1974年の経済成長率は戦後初めてマイナスになったので、約18年間の高い成長の始まりと終わりを年で区別する。",
+    "hso-33:1.b:88aaa61b8cde": "冷戦の後半は、核拡散防止条約が結ばれる、ニクソンが訪中する、ソ連がアフガニスタンに侵攻する、INF全廃条約が結ばれる、の順に進んだ。",
+    "hso-34:1.b:55c3563b57b0": "世界経済は、ニクソン・ショックが起こる、石油危機が起こる、プラザ合意が結ばれる、天安門事件が起こる、の順に変化したので、固定相場制から変動相場制へ移った年（1973年）と石油危機の年が同じことに注意する。",
+    "hso-34:2.b:68b56b917532": "1985年のプラザ合意のあと円高ドル安が進み、日本は円高不況をおそれて低金利と内需拡大策をとったので、土地や株への投機が生まれ、1980年代後半に地価や株価が大きく上がるバブル経済になったという流れを、原因と結果の順にたどる。",
+    "hso-35:3.b:d96c6a73e902": "冷戦の終わりは、ゴルバチョフが共産党書記長になる、ベルリンの壁が崩壊する、東西ドイツが統一される、ソ連が解体する、の順に進んだので、東欧とドイツでの変化が、約2年の間にソ連の解体にまで及んだと読み取る。",
+    "hso-35:4.b:775d5af17756": "経済のグローバル化は、1992年のマーストリヒト条約、1993年のEUの発足、1994年の北米自由貿易協定（NAFTA）の発効と続き、1995年に、GATTを発展させた世界貿易機関（WTO）が発足して進んだので、地域統合と世界の貿易のしくみを年代の順に区別する。",
+    "hso-36:1.b:0e5bc8fe5e96": "冷戦の終わりの前後は、フィリピンでマルコス政権がたおれる、湾岸戦争が起こる、ルワンダで大規模な虐殺が起こる、同時多発テロが起こる、の順に出来事が続いた。",
+    "hso-37:2.b:b0e7b96e58b6": "冷戦後の日本は、湾岸戦争が起こる、PKO協力法が成立する、細川内閣が成立し55年体制が終わる、阪神・淡路大震災が起こる、の順に歩んだので、55年体制が1955年から1993年まで約38年続いたことをおさえる。",
+    "hso-38:1.b:14a725a7eabe": "冷戦後の世界は、ソ連が解体し冷戦が終わる、同時多発テロが起こる、パリ協定とSDGsが採択される、ロシアがウクライナに軍事侵攻する、の順に動いた。",
+    "gtk-01:3.b:99d663fffdec": "火山の形はマグマの粘りけで見分け、粘りけの弱い順に、傾斜のゆるやかな盾状火山、富士山のような成層火山、溶岩ドームとなり、ハワイのマウナロアのような盾状火山は、溶岩が流れる比較的おだやかな噴火をする。",
+    "gtk-01:5.b:8370b0b5c26e": "河口には細かい土砂が積もって三角州ができ、川の上流から河口へ、まずV字谷、次に扇状地、その下流に自然堤防と後背湿地の広がる氾濫原、河口に三角州の順に地形が並ぶ。",
+    "gtk-02:1.b:26a33853afdc": "地球上の水の約97％は海水で、淡水は約3％にすぎず、その大部分は氷河や地下水なので、多い順に海水、氷河、地下水、湖や川の水と並び、湖や川の水は約0.01％しかなく、人が使いやすい水はごく一部である。",
+    "gtk-03:1.b:711f5a826b9a": "判定は、まず年降水量が乾燥限界より少ないか、次に最暖月の平均気温が10℃未満か、続いて最寒月の平均気温が18℃以上か、最後に最寒月の平均気温が−3℃以上かの順に確かめる。",
+    "gtk-03:1.b:1580c29665d3": "樹木が育つ気候は、最寒月の平均気温が高い順に、18℃以上の熱帯、−3℃以上18℃未満の温帯、−3℃未満の亜寒帯（冷帯）の3つに分かれ、さらに乾季の有無や時期、夏の暑さで細かな気候区に分ける。",
+    "gtk-04:3.b:6bc948902284": "雨や雪の多い時期は順に、6〜7月の梅雨前線の長雨、8〜9月の台風、12〜2月の日本海側の大雪と並ぶので、雨温図で降水の多い月から地域を見分ける。",
+    "gtk-05:1.b:9ee801817abe": "国際会議と条約は年代の順に整理し、1971年に水鳥の生息地となる重要な湿地を守るラムサール条約、1972年の国連人間環境会議で「かけがえのない地球」を合言葉に国連環境計画（UNEP）がつくられ、1987年のモントリオール議定書でオゾン層を破壊するフロンが規制された。",
+    "gtk-06:1.b:42273040c99c": "作物は栽培条件で産地を見分け、稲は高温多雨を好むので、生産の上位3か国が中国・インド・バングラデシュの穀物は米で、高温多雨のアジアで多くつくられ、小麦は冷涼でやや乾燥した気候に向き、作物が育つことのできる気温や降水量の範囲の限界を栽培限界という。",
+    "gtk-06:1.b:a3543c35cd91": "社会条件には、市場までの距離や交通、農業の技術、資本、政府の政策などがあり、チューネンは、鮮度が大切で運ぶ費用が高い野菜や牛乳などは市場の近くでつくられるので、市場に近い方から、園芸や酪農、次に林業、さらに穀物の栽培、最も遠くに牧畜の順に農業の形が同心円状に並ぶと考え、これをチューネンの孤立国という。",
+    "gtk-08:1.b:d91060daef10": "工業の中心は、まず綿織物などの軽工業、次に鉄鋼・化学などの重化学工業、さらに自動車・電気機械の工業、そして電子機器・ソフトウェアなどの知識集約型の産業の順に移り変わった。",
+    "gtk-09:2.b:8bf1d0111818": "買い物の中心は、駅前や都市の中心の商店街、郊外の大型のショッピングセンター、インターネットの通信販売の順に移り、広い駐車場の要る自動車の販売店は、衣料品店より幹線道路ぞいのロードサイドに多く立地するので、店の種類と立地を組にして読み取る。",
+    "gtk-10:4.b:dab105205d6f": "通信手段は、19世紀の電信、20世紀の電話・放送、現在のインターネットの順に発達し、大陸の間の通信の大部分は、海底に敷かれた光ファイバーの海底ケーブルを通る。",
+    "gtk-11:2.b:4f4a4ed29919": "日本はかつて、原料を輸入して工業製品に加工して輸出する加工貿易で発展し、1960年の輸出品の第1位はせんい品だった。",
+    "gtk-11:2.b:775ed0145217": "輸出品は、せんい製品、鉄鋼・船、自動車・電子機器の順に変わり、現在の輸出は機械などの資本財と部品などの中間財が中心で、国際分業が進むと部品などの中間財の貿易が増える。",
+    "gtk-12:2.b:bb63ae0dc5f6": "人口転換は、まず多産多死、次に多産少死、最後に少産少死の順に進む。",
+    "gtk-13:1.b:056cb7ff8df5": "日本には、古代の条里制にもとづく集落、江戸時代の新田開発でできた新田集落、北海道の開拓のための屯田兵村があり、つくられた順は、古代の条里制にもとづく集落、江戸時代の新田集落、明治時代の屯田兵村である。",
+    "gtk-13:2.b:e252d6431878": "国によっては、首都など1つの都市に人口や機能が極端に集中し、2位以下の都市を大きく上回る首位都市（プライメートシティ）が見られ、首位都市の国では首都と地方の経済の格差が大きくなりやすい。",
+    "gtk-14:2.b:4f24eed58bec": "衣服は気候に合わせてくふうされてきたので、高温多湿の熱帯では風通しのよい薄い服、乾燥帯では、強い日射しや砂ぼこり、昼と夜の大きな温度差から身を守るため体全体をおおう長い服、寒帯や冷帯では毛皮や厚い毛織物の服が多く、暑い所から寒い所へ順に、風通しのよい薄い服、体全体をおおう長い服、毛皮や厚い毛織物の服と並ぶ。",
+    "gtk-14:6.b:c4273327c8e7": "宗教が生まれた順は、仏教が紀元前5世紀ごろ、キリスト教が1世紀、イスラームが7世紀である。",
+    "gtk-16:1.b:8f404f99751f": "目的を決める、指標を選ぶ、指標が似ている所をまとめる、境界を引く、という順に区分し、気候を知りたいときは気温と降水量、農業を知りたいときは作物や経営の形、文化を知りたいときは言語や宗教というように、何を知りたいかという目的に合った指標を選ぶ。",
+    "gtk-16:5.b:985adc9e9a1b": "地誌の方法は区別し、東南アジアの地形・気候・農業・工業・人口を順にまとめるように、項目を順に取り上げて全体像をとらえる方法を静態地誌、ヨーロッパを地域統合に注目して産業や人の移動との結びつきを考えるように、地域を特徴づけるテーマに注目してほかの事がらとの結びつきを考える方法を動態地誌、アメリカ合衆国とオーストラリアの農業を比べるように、2つ以上の地域を比べる方法を比較地誌という。",
+    "gtk-17:1.b:f3e74fc86469": "中国の経済は、中華人民共和国が成立し計画経済を進める、改革開放政策が始まる、深圳などに経済特区が設けられる、世界貿易機関（WTO）に加盟する、の順に変わってきたので、WTOへの加盟（2001年）で輸出がさらに伸びたことをおさえる。",
+    "gtk-18:1.b:15e17b877322": "半島の分断は年代で整理し、日本が韓国を併合する（1910年）、第二次世界大戦後に北緯38度線を境に南をアメリカ合衆国、北をソ連が占領し、大韓民国と朝鮮民主主義人民共和国が成立する（1948年）、朝鮮戦争が起こる（1950〜53年）、日本と韓国が日韓基本条約を結ぶ（1965年）の順に出来事が起こった。",
+    "gtk-18:3.b:01e0482a277f": "工業の中心は、せんい・衣類などの軽工業、1970年代からの鉄鋼・造船・化学などの重化学工業、さらに自動車・電子機器へと移り、2020年の輸出品の第1位は半導体なので、輸出品の統計の変化から工業化の段階を読み取る。",
+    "gtk-19:4.b:24f03e4976a8": "工業化で首都に工場や企業・仕事が集まり、農村から人々が移ってきたので、バンコクやマニラのような首位都市が発達し、統計では首都の人口が2位以下の都市を大きく上回ることで見分けられ、交通渋滞やスラムなどの都市問題も起こっている。",
+    "gtk-19:5.b:a0430d021193": "経済の変化は順に整理し、ヨーロッパなどの植民地として農産物や鉱産物を輸出する、東南アジア諸国連合（ASEAN）が発足する、ベトナムがドイモイ政策を始める、ASEAN経済共同体が発足する、の順に変わってきた。",
+    "gtk-20:2.b:feba3a27c396": "南アジアは世界で最も人口の多い地域の1つで、インドは2023年ごろ中国を抜いて世界最多の人口になり、人口はインド、パキスタン、バングラデシュの順に多い。",
+    "gtk-21:3.b:185f042982a0": "産油国の歩みは、石油の輸出で豊かになる、道路・港・高層ビルを整備する、観光・金融・物流に力を入れる、の順に読み取り、石油は限られた資源で、将来なくなったり価格が下がったりしても経済を保てるようにするため、ドバイなどでは脱石油の動きが進む。",
+    "gtk-21:4.b:2f185ff5fdb6": "紛争は年代の順に整理し、1948年にイスラエルが建国されたあとアラブの国々との中東戦争が起こり、1973年の第4次中東戦争をきっかけに第1次石油危機が起こり、1990年のイラクのクウェート侵攻をきっかけに1991年に湾岸戦争が、2003年にはアメリカ合衆国などによるイラク戦争が起こり、2011年からはシリア内戦が続いた。",
+    "gtk-22:1.b:c33722a1df21": "アフリカ大陸は、赤道をはさんで気圧帯が南北対称に並ぶので、気候もほぼ対称に並び、赤道付近のコンゴ盆地などの熱帯雨林気候から南北へ、サバナ気候、ステップ気候、北のサハラ砂漠と南のカラハリ砂漠・ナミブ砂漠の砂漠気候、北端と南端の地中海性気候の順に並ぶ。",
+    "gtk-22:2.b:a7e167c45f11": "アフリカの歴史は、北アフリカにイスラームが広まる、多くの人々が奴隷として南北アメリカへ連れ去られる、ヨーロッパの国々がほぼ全域を植民地にする、17の国が独立する、の順に進んだ。",
+    "gtk-23:1.b:d4f1eb7488b1": "統合は年代の順に、1958年のヨーロッパ経済共同体（EEC）、1967年のヨーロッパ共同体（EC）をへて、1993年に発効したマーストリヒト条約でヨーロッパ連合（EU）が発足し、1999年に共通通貨ユーロが導入され、2004年には冷戦の時代に東側だったポーランドなどの10か国が加わったので、加盟国の拡大は西から東へと進んだ。",
+    "gtk-23:1.b:840f00eefddf": "ヨーロッパ統合は、ヨーロッパ石炭鉄鋼共同体（ECSC）が発足する、ヨーロッパ連合（EU）が発足する、東ヨーロッパなどの10か国がEUに加盟する、イギリスがEUを離脱する、の順に進んだ。",
+    "gtk-23:3.b:bf3705483266": "農業は気候と組にして見分け、北西部の冷涼な地域では牧草を育てて牛を飼う酪農、中部では穀物の栽培と家畜の飼育を組み合わせる混合農業、地中海沿岸では、夏にオリーブやぶどうを、冬に小麦を育てる地中海式農業が行われ、北から南へ酪農、混合農業、地中海式農業の順に並ぶ。",
+    "gtk-24:1.b:72f02ca0be24": "西から順にオビ川・エニセイ川・レナ川などの大河が北の北極海へ流れ、南の上流から氷がとけても北の下流がまだ凍っていて水がせき止められるので、春には洪水が起こりやすい。",
+    "gtk-24:3.b:e9a777629932": "ロシアの歴史は、ソビエト連邦が成立する、ソ連が解体し独立国家共同体（CIS）がつくられる、石油・天然ガスの輸出で経済が回復する、ロシアがウクライナに侵攻する、の順に進んだ。",
+    "gtk-25:4.b:34841768241e": "工業の中心は、北東部と五大湖沿岸の鉄鋼業・自動車工業、サンベルトの航空宇宙・電子工業、シリコンバレーを中心とするICT産業の順に移り、現在は、シリコンバレーのICT産業やニューヨークの金融業が世界の経済をリードしている。",
+    "gtk-26:5.b:1f3ac94f036f": "ラテンアメリカは、スペイン・ポルトガルの植民地になる、19世紀前半に多くの国が独立する、20世紀前半に日本からブラジルへの移民が始まる、南米南部共同市場（MERCOSUR）が発足する、の順に世界と結びついてきた。",
+    "gtk-27:4.b:8179d0e00567": "オーストラリアでは、イギリスの植民地の建設が始まる、オーストラリア連邦が成立する、白豪主義が廃止される、オーストラリアの提案でAPECが発足する、の順に出来事が起こった。",
+    "gtk-28:2.b:7769cf497d9b": "先住民の歴史は順に整理し、イギリス系の移民よりも前からマオリが住み、1840年にマオリとイギリスの間でワイタンギ条約が結ばれ、その後、土地をめぐる対立も起こったが、現在はマオリの文化と権利を尊重する取り組みが進められ、マオリ語は公用語の1つになっている。",
+    "gtk-29:2.b:c714ec112a89": "対策は時間の順に整理し、災害が起こる前から対策を進める事前防災として、ハザードマップで危険な場所を知り、早めに避難し、災害のあとは素早く立ち直る力を高め、こうして災害で致命的な被害を受けず、素早く立ち直れる国土をつくる国土強靱化が進められている。",
+    "gtk-29:5.b:ba81fa023890": "国土像の探究は、まず地域の課題を見つけて調べたい問いの形にし、次に統計・地図・聞き取りなどの資料で現状と原因を調べ、続いてほかの地域の例と比べて解決策を構想し、最後に発表やレポートで発信し、意見を受けて見直す、の順に進める。",
     "jtk-01:2.1:dc833da5b78f": "日本列島は、まず氷期に大陸と陸続きになり、ナウマンゾウなどが渡ってくる、次に気候が暖かくなり、日本列島がほぼ現在の形になる、続いて縄文土器と弓矢が使われ、竪穴住居の集落ができる、そして水稲耕作と金属器が伝わる、の順に変わった。",
     "jtk-02:4.1:b24236a63dfe": "中国の歴史書によると、まず倭人の社会が百余りの国に分かれ、楽浪郡に使いを送る、次に奴国の王が後漢に使いを送り、印綬を授けられる、続いて倭国王の帥升らが生口160人を献上する、そして卑弥呼が魏に使いを送る、の順に出来事が記されている。",
     "jtk-03:4.1:8e5b727e836c": "古墳は、まず箸墓古墳のような出現期の前方後円墳がつくられる、次に大仙陵古墳のような巨大な前方後円墳がつくられる、続いて横穴式石室の群集墳が各地に広がる、そして前方後円墳が消え、大王の墓が八角墳になる、の順に移り変わった。",
