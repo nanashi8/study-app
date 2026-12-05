@@ -7,7 +7,7 @@
   "sessions": [
     "2f95f02e-c72e-4966-a503-e2a67e0ceea2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "machine-gates-rerun",
@@ -46,7 +46,8 @@
       "text": "直したものをクリーンな clone で全教材監査を通して main に push し、公開版で確かめる（直すものがなければ台帳と検査だけを公開する）",
       "population": "公開版の現代文アプリ",
       "check": "node --test tests/gendai-content-review.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "verifiedBy": "2026-12-06: クリーンな clone で npm run audit:all-content が通り（audit exit 0・✅ 全教材監査と台帳記録が完了しました）、90868b0e を main に push した。公開の処理（Deploy to GitHub Pages）は成功。公開版 https://nanashi8.github.io/study-app/ を375pxで開き、「直して使うということ」の第1段落が問い→「たしかに、手間をかけずに買いかえるほうが…」→第2段落【Y】の順、「ことばの居場所」が「関西の大学に進んで初めて」、「資源ごみの出し方が変わります」の「ただし、キャップとラベルは外して、4月からは…」と「これらの製品からは電池を取り外し」、「図書館を中高生の居場所に」の本文の前の説明に【表1】〜【表3】と【資料】、最初の文に「中高生と図書館のこと」が出ること、横にはみ出さないことを確かめた。"
     }
   ]
 }
