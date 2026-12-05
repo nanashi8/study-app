@@ -18,6 +18,7 @@
 //   node scripts/checks/high-common-test-score.mjs --stamp-baseline … 作業前の見込み点と小問の指紋を押す（最初の1回だけ）
 //   node scripts/checks/high-common-test-score.mjs --min 90         … どの回も90点以上かを確かめる
 //   node scripts/checks/high-common-test-score.mjs --stamp-measured … 作業後の見込み点と、満点でない小問とその理由を measured に押す
+//   --only geo,jhs をつけると、試験IDにその文字をふくむ回だけを表示し、--min もその回だけで確かめる。
 //   どれも --fresh をつけると、改善のあとに初めて読んだ追試験8回（docs/audits/high-common-test-fresh.json）で同じことをする。
 //   追試験の8回は、本試験の8回の改善を終えてから読んだので、汚染のない見込み点になる（追試験からは問題も語句も作らない）。
 import { createHash } from 'node:crypto'
@@ -182,6 +183,10 @@ function main(args) {
   const problems = highLedgerProblems(ledger)
   const fingerprint = highItemsFingerprint(ledger)
   const scores = highScores(ledger)
+  // --only geo,jhs … 試験IDにその文字をふくむ回だけを見る（表示と --min）。台帳に押すものは全回のまま。
+  const onlyAt = args.indexOf('--only')
+  const only = onlyAt >= 0 ? args[onlyAt + 1].split(',') : null
+  const shown = Object.entries(scores).filter(([id]) => !only || only.some((part) => id.includes(part)))
   if (args.includes('--stamp-baseline')) {
     if (ledger.baseline) problems.push('作業前の見込み点はもう押してある（押し直さない）')
     else {
@@ -195,7 +200,7 @@ function main(args) {
   }
   if (!ledger.baseline) problems.push('作業前の見込み点が台帳にない')
   else if (ledger.baseline.fingerprint !== fingerprint) problems.push('小問の中身が、作業前に押した指紋から変わっている')
-  for (const [id, score] of Object.entries(scores)) {
+  for (const [id, score] of shown) {
     const forms = {}
     for (const row of score.rows) {
       forms[row.form] ??= [0, 0]
@@ -209,7 +214,7 @@ function main(args) {
   const minIndex = args.indexOf('--min')
   if (minIndex >= 0) {
     const min = Number(args[minIndex + 1])
-    for (const [id, score] of Object.entries(scores)) if (score.total < min) problems.push(`${id}: ${score.total}点で ${min}点に届かない`)
+    for (const [id, score] of shown) if (score.total < min) problems.push(`${id}: ${score.total}点で ${min}点に届かない`)
   }
   for (const problem of problems) console.log(`❌ ${problem}`)
   if (problems.length) process.exitCode = 1

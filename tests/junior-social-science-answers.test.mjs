@@ -186,7 +186,7 @@ test('知識の問題（選ぶ・並べる）はすべて、1問ずつ読み直�
   // 2026-12-04、資料を読む問題を入試の段に8問ずつ足して、1単元12問から20問になった（requests/2026-12-04-high-school-common-test-100.json）。
   // 同じ日、地理総合・歴史総合を共通テストの範囲を網羅するように広げ、選ぶ・並べる問題を地理総合に108問、歴史総合に155問足した（requests/2026-12-04-high-school-common-test-expand.json）。
   // 同じ日、地理探究に105問、日本史探究に156問足した。
-  assert.equal(reviewedQuestions().filter((question) => /^(gso|hso|gtk|jtk)-/.test(question.id)).length, (58 + 81) * 20 - 5 + 108 + 155 + 105 + 156 + 31) // 2026-12-05、共通テストの評価で見つけた抜けを埋めた選ぶ問題31問（exam-90）
+  assert.equal(reviewedQuestions().filter((question) => /^(gso|hso|gtk|jtk)-/.test(question.id)).length, (58 + 81) * 20 - 5 + 108 + 155 + 105 + 156 + 31 + 21) // 2026-12-05、共通テストの評価で見つけた抜けを埋めた選ぶ問題31問（exam-90）
 })
 
 test('読み直しの記録は、問題が1字でも変わると一致しなくなる', () => {

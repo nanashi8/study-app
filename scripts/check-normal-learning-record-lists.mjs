@@ -31,7 +31,7 @@ const EXPECTED_COUNTS = Object.freeze({
   // 2026-12-01 に中学の社会の語句を 2,255 足して 2,633 から 4,888（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01 に「紫式部」「平清盛」を足して 4,890（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-04、共通テストの範囲を網羅するため、地理総合・歴史総合の語句を240、地理探究・日本史探究の語句を250足した（requests/2026-12-04-high-school-common-test-expand.json）。
-  'social-terms': 4890 + 240 + 250 + 46, // 2026-12-05、共通テストの評価で見つけた抜けを埋めた語句46語（exam-90）
+  'social-terms': 4890 + 240 + 250 + 46 + 44, // 2026-12-05、共通テストの評価で見つけた抜けを埋めた語句46語（exam-90）
   // 2026-12-03 に理科の語句76語を足して 578（requests/2026-12-02-choice-match-science-100.json）。
   // 同じ日、前の評価用の入試9回の穴を埋める語句17語を足して 595。
   'science-terms': 502 + 76 + 17 + 468 + 480 + 11, // 2026-12-05、化学に語句11語（exam-90）
@@ -45,7 +45,7 @@ assert.deepEqual(
   '通常入口の11一覧が監査台帳と一致しません',
 )
 // 2026-12-04、高校の物理の冊の語句468語と化学の冊の語句480語を足した（requests/2026-12-04-high-school-common-test-100.json）。
-assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57, '通常入口の監査母数が変わりました')
+assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44, '通常入口の監査母数が変わりました')
 
 for (const entry of NORMAL_LEARNING_RECORD_ENTRIES) {
   assert.equal(entry.items.length, EXPECTED_COUNTS[entry.id], `${entry.label}: 項目数`)
