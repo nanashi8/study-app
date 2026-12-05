@@ -1,7 +1,8 @@
 import { useScreenParam, useStore } from '../store/useStore.js'
-import { GENDAI_RULES, GENDAI_RULE_PHASES, gendaiLessonsForRule, gendaiRulesByPhase } from '../data/gendai/index.js'
+import { GENDAI_COURSES_BY_ID, GENDAI_RULE_PHASES, gendaiLessonsForRule, gendaiRulesByPhase, gendaiRulesForCourse } from '../data/gendai/index.js'
 import { readChoice } from '../lib/screenParams.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
+import { GendaiCourseSwitch, readGendaiCourse } from '../components/GendaiCourseSwitch.jsx'
 import { GendaiRuleCard } from '../components/GendaiRuleCard.jsx'
 import { cx } from '../components/ui.jsx'
 import { ArrowRight } from '../components/Icons.jsx'
@@ -14,14 +15,20 @@ export function GendaiRulesScreen() {
   const navigate = useStore((state) => state.navigate)
   // 段階の絞り込みは params に置き、問題から戻ったときも同じ段階を見られるようにする。
   const [phaseId, setPhaseId] = useScreenParam('phase', readPhase)
-  const visible = phaseId === FILTER_ALL ? GENDAI_RULES : gendaiRulesByPhase(phaseId)
+  // コースもparamsに置く。ルールと、ルールを使う問題は、そのコースのものだけを見せる。
+  const [courseId, setCourseId] = useScreenParam('course', readGendaiCourse)
+  const course = GENDAI_COURSES_BY_ID[courseId]
+  const courseRules = gendaiRulesForCourse(courseId)
+  const visible = phaseId === FILTER_ALL ? courseRules : gendaiRulesByPhase(phaseId, courseId)
 
   return (
     <div className="pb-8">
-      <ScreenHeader title="現代文の読み方のルール" subtitle={`6つの段階・${GENDAI_RULES.length}のルール`} color={GENDAI_COLOR} />
+      <ScreenHeader title="現代文の読み方のルール" subtitle={`${course.label}・${GENDAI_RULE_PHASES.length}つの段階・${courseRules.length}のルール`} color={GENDAI_COLOR} />
 
       <div className="space-y-4 px-4 pt-3">
-        <ol className="overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-slate-200" aria-label="読み方の6つの段階">
+        <GendaiCourseSwitch courseId={courseId} onChange={setCourseId} />
+
+        <ol className="overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-slate-200" aria-label={`読み方の${GENDAI_RULE_PHASES.length}つの段階`}>
           {GENDAI_RULE_PHASES.map((phase) => (
             <li key={phase.id} className="flex items-start gap-3 border-b border-slate-100 px-4 py-3 last:border-b-0">
               <span
@@ -42,11 +49,11 @@ export function GendaiRulesScreen() {
 
         <div className="-mx-4 overflow-x-auto px-4 pb-1" aria-label="段階でルールを絞り込む">
           <div className="flex w-max gap-2">
-            {[{ id: FILTER_ALL, label: 'すべて', color: GENDAI_COLOR, count: GENDAI_RULES.length }, ...GENDAI_RULE_PHASES.map((phase) => ({
+            {[{ id: FILTER_ALL, label: 'すべて', color: GENDAI_COLOR, count: courseRules.length }, ...GENDAI_RULE_PHASES.map((phase) => ({
               id: phase.id,
               label: `${phase.icon} ${phase.label}`,
               color: phase.color,
-              count: gendaiRulesByPhase(phase.id).length,
+              count: gendaiRulesByPhase(phase.id, courseId).length,
             }))].map((item) => (
               <button
                 key={item.id}
@@ -70,7 +77,7 @@ export function GendaiRulesScreen() {
             <GendaiRuleCard key={rule.id} rule={rule}>
               <div className="mt-3 space-y-1.5 border-t border-slate-100 pt-3">
                 <p className="text-[10px] font-extrabold text-ink/45">このルールを使う問題</p>
-                {gendaiLessonsForRule(rule.id).map(({ passage, index }) => (
+                {gendaiLessonsForRule(rule.id, courseId).map(({ passage, index }) => (
                   <button
                     key={`${passage.id}-${index}`}
                     type="button"

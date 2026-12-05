@@ -50,7 +50,7 @@ const EXPECTED_COUNTS = Object.freeze({
   'kanbun-grammar': 131,
   'kanbun-culture': 95,
   'kanbun-kundoku': 40,
-  gendai: 10,
+  gendai: 23,
   literature: 12,
   math: 274,
   'math-history': 71,
@@ -116,7 +116,7 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全26教材・36,156項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全26教材・36,169項目を一覧行へ重複も欠落もなく変換する', () => {
   assert.equal(LEARNING_CONTENTS.length, 26)
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
@@ -124,7 +124,8 @@ test('全26教材・36,156項目を一覧行へ重複も欠落もなく変換す
   // 2026-12-04、高校の物理の冊（語句468語・問題512問）と化学の冊（語句480語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
   // 同じ日、高校の社会4冊に共通テストの形の資料を読む問題1,112問（139単元×8問）を足した。
   // 2026-12-04、現代文の読解（本文10本）を足した（requests/2026-12-04-gendai-reading.json）。
-  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147)
+  // 2026-12-05、現代文を高校入試・大学入試の2コースに分け、入試の型の本文13本を足した（requests/2026-12-05-gendai-exam-courses.json）。
+  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13)
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
     EXPECTED_COUNTS,

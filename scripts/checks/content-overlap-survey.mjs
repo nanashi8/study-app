@@ -67,7 +67,8 @@ const AXES = {
   reading: [{ name: '級', of: (item) => item.level, values: readingLevelIds }],
   'basic-reading': [{ name: '級', of: (item) => item.level, values: readingLevelIds }, { name: 'テーマ', of: (item) => `${item.level}:${item.theme}` }],
   writing: [{ name: '級', of: (item) => item.level, values: levelIds }],
-  gendai: [{ name: '文章の種類', of: (item) => item.kind, values: ['criticism', 'novel', 'essay'] }],
+  // 2026-12-05、実用的な文章（共通テスト型）と、高校入試・大学入試のコースを足した（requests/2026-12-05-gendai-exam-courses.json）。
+  gendai: [{ name: '文章の種類', of: (item) => item.kind, values: ['criticism', 'novel', 'essay', 'practical'] }, { name: 'コース', of: (item) => item.course, values: ['high', 'univ'] }],
   literature: [{ name: '種類', of: (item) => item.kind, values: ['english', 'classical', 'kanbun'] }, { name: '難しさの目安', of: (item) => item.level }],
   math: [{ name: '単元', of: (item) => mathUnitOf.get(item.id), values: MATH_UNITS.map((unit) => unit.id) }],
   'math-history': [{ name: '部', of: (item) => item.part, values: ['basic', 'junior', 'senior'] }],

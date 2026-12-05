@@ -31,11 +31,12 @@ import { surveyContentOverlaps } from '../scripts/checks/content-overlap-survey.
 
 const result = surveyContentOverlaps()
 
-test('段の作り：18教材34,763件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
+test('段の作り：18教材34,776件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
   assert.deepEqual(result.problems, [])
   // 2026-12-04、高校の地理総合・歴史総合を共通テストの範囲を網羅するように広げ、語句240語・問題263問を足した（requests/2026-12-04-high-school-common-test-expand.json）。
   assert.equal(result.structure.length, 18)
-  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147)
+  // 2026-12-05、現代文を高校入試・大学入試の2コースに分け、入試の型の本文13本を足した（requests/2026-12-05-gendai-exam-courses.json）。
+  assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13)
   for (const content of result.structure) {
     assert.deepEqual(content.duplicateIds, [], `${content.label}: id の重なり`)
     for (const axis of content.axes) assert.deepEqual(axis.bad, [], `${content.label}: ${axis.name}`)
@@ -52,7 +53,7 @@ test('段の作り：18教材34,763件が、どの軸でもちょうど1つの�
       英語長文: '級8',
       基礎長文: '級5・テーマ50',
       英作文: '級7',
-      現代文の読解: '文章の種類3',
+      現代文の読解: '文章の種類4・コース2',
       名作に親しむ: '種類3・難しさの目安10',
       数学: '単元45',
       数学の歴史: '部3',

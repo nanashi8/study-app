@@ -62,7 +62,7 @@ const ruleTexts = (rule) => [rule.title, rule.short, ...rule.steps, rule.caution
   .filter((text) => typeof text === 'string')
 
 test('英語の長文読解と現代文の全ルールは、自分で付けるしるしを線を引く・丸で囲むと書く', () => {
-  assert.equal(GENDAI_RULES.length, 28)
+  assert.equal(GENDAI_RULES.length, 35) // 2026-12-05、入試の形のルール7つを足した（requests/2026-12-05-gendai-exam-courses.json）
   for (const rule of [...READING_RULES, ...GENDAI_RULES]) {
     for (const text of ruleTexts(rule)) assert.doesNotMatch(text, /印を付け|印をつけ|線を引いて目印/u, `${rule.id}：${text}`)
   }

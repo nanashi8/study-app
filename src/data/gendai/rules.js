@@ -11,8 +11,26 @@
 //   steps   … 手順（3つ。辞書形の動作で終える）
 //   example … 短い作例と、その読み方
 //   caution … 気をつけること
+//   courses … 使うコース（GENDAI_COURSE_IDS。高校入試 high・大学入試 univ）
+//   origin  … どこから来たルールか（sheet＝利用者の表の行、exam-format＝入試の問題の形に合わせて足したもの）
 
 const freeze = (items) => Object.freeze(items)
+
+export const GENDAI_COURSE_IDS = Object.freeze(['high', 'univ'])
+
+// 片方のコースだけで使うルール（requests/2026-12-05-gendai-exam-courses.json）。ほかは両方のコースで使う。
+//   短い文章の読み方は高校入試だけ（共通テスト・難関私大の本文は長い）。
+//   長い評論のまとまりの読み方と、実用的な文章の読み方は大学入試だけ（共通テストの実用的な文章・難関私大の長い評論）。
+const COURSE_ONLY = Object.freeze({
+  'between-sentences': ['high'],
+  'long-essay-blocks': ['univ'],
+  'practical-purpose': ['univ'],
+})
+
+// 利用者の表にはなく、入試の問題の形（複数の文章・ノートや話し合い・図表・実用的な文章・内容合致・抜き出し・長い評論）に合わせて足したルール。
+const EXAM_FORMAT_RULES = new Set([
+  'multiple-texts', 'notes-discussion', 'charts-and-text', 'practical-purpose', 'content-match', 'extract-exact', 'long-essay-blocks',
+])
 
 const rule = (id, phase, kinds, title, short, steps, example, caution) => Object.freeze({
   id,
@@ -23,12 +41,15 @@ const rule = (id, phase, kinds, title, short, steps, example, caution) => Object
   steps: freeze(steps),
   example: Object.freeze(example),
   caution,
+  courses: freeze(COURSE_ONLY[id] ?? [...GENDAI_COURSE_IDS]),
+  origin: EXAM_FORMAT_RULES.has(id) ? 'exam-format' : 'sheet',
 })
 
 export const GENDAI_KINDS = Object.freeze({
   criticism: '評論',
   novel: '小説',
   essay: '随筆',
+  practical: '実用的な文章',
 })
 
 export const GENDAI_RULE_PHASES = freeze([
@@ -36,8 +57,9 @@ export const GENDAI_RULE_PHASES = freeze([
   Object.freeze({ id: 'structure', step: 2, label: '骨組みをつかむ', icon: '🦴', color: '#2563eb', description: '評論の主張・具体例・たとえ・対比を見分け、くり返される主張を重ねて読む。' }),
   Object.freeze({ id: 'links', step: 3, label: 'つながりを追う', icon: '🔗', color: '#7c3aed', description: '接続語・指示語・筆者独自の言葉から、文と文のつながりを確かめる。' }),
   Object.freeze({ id: 'feelings', step: 4, label: '気持ちを追う', icon: '💭', color: '#c2410c', description: '小説・随筆で、動作・せりふ・景色から気持ちとその変化を拾う。' }),
-  Object.freeze({ id: 'choose', step: 5, label: '根拠で選ぶ', icon: '🎯', color: '#be123c', description: '選択肢を本文と照らし、合わない部分のある選択肢を外して選ぶ。' }),
-  Object.freeze({ id: 'write', step: 6, label: '書いて答える', icon: '✍️', color: '#4d7c0f', description: '説明・記述・要約の問題で、本文の要素を集めて条件どおりにまとめる。' }),
+  Object.freeze({ id: 'materials', step: 5, label: '資料と結びつける', icon: '🗂️', color: '#0e7490', description: '複数の文章・ノート・話し合い・図表・実用的な文章を、本文の対応する所と結びつけて読む。' }),
+  Object.freeze({ id: 'choose', step: 6, label: '根拠で選ぶ', icon: '🎯', color: '#be123c', description: '選択肢を本文と照らし、合わない部分のある選択肢を外して選ぶ。' }),
+  Object.freeze({ id: 'write', step: 7, label: '書いて答える', icon: '✍️', color: '#4d7c0f', description: '説明・記述・要約の問題で、本文の要素を集めて条件どおりにまとめる。' }),
 ])
 
 export const GENDAI_RULES = freeze([
@@ -45,7 +67,7 @@ export const GENDAI_RULES = freeze([
   rule(
     'basis-in-text',
     'stance',
-    ['criticism', 'novel', 'essay'],
+    ['criticism', 'novel', 'essay', 'practical'],
     '答えの根拠は、本文の中から探す',
     '入試の現代文で答えの材料になるのは、本文に書いてあることだけ。常識や自分の考えに合っていても、本文で確かめられなければ答えにならない。',
     ['答えの候補を一つ決める', 'その候補を言っている本文の文を探して線を引く', '本文の文が見つからない候補は外す'],
@@ -65,7 +87,7 @@ export const GENDAI_RULES = freeze([
   rule(
     'check-questions-first',
     'stance',
-    ['criticism', 'novel', 'essay'],
+    ['criticism', 'novel', 'essay', 'practical'],
     '設問に先に目を通し、何を問われているかを確かめる',
     '設問によって、探すものも答え方も変わる。段落に番号が付いている文章は、段落の並べ替えや段落の役割を問われることが多い。',
     ['本文を読む前に、設問の問い方（理由・内容・心情・並べ替えなど）を確かめる', '段落番号があれば、段落どうしのつながりに気をつけて読む', '設問の求めるもの（何を・どの形で）に合わせて答える'],
@@ -165,6 +187,16 @@ export const GENDAI_RULES = freeze([
     '引用を読み飛ばさない。主張と重なる部分を、引用の中から一つは見つける。',
   ),
 
+  rule(
+    'long-essay-blocks',
+    'structure',
+    ['criticism'],
+    '長い評論は、意味のまとまりに分け、話の向きが変わる段落を探す',
+    '入試の長い評論は、いくつかの段落が集まって一つの話題を述べ、途中で話の向きが変わる。段落をまとまりに分け、向きが変わる段落を見つけると、全体の筋道と主張の位置が分かる。',
+    ['段落ごとに、何について述べているかを短く書く', '同じ話題の段落をまとめて、意味のまとまりに分ける', '「では」「しかし」などで話の向きが変わる段落に線を引き、その後の主張を確かめる'],
+    { text: '第1〜3段落は昔の暦の話。第4段落は「では、時計が広まると何が変わったのか」。第5〜7段落は時計の時間の話。', reading: '第4段落で話の向きが変わる。前半は比べる相手の話で、筆者が言いたいことは後半のまとまりにある。' },
+    '最初の段落の問いと、最後の段落の結論が対応しているかを確かめる。途中の具体例のまとまりを主張とまちがえない。',
+  ),
   // ── 3. つながりを追う ──
   rule(
     'author-terms',
@@ -229,7 +261,48 @@ export const GENDAI_RULES = freeze([
     '変わった後の気持ちだけを答えにしない。設問がきっかけや前の気持ちも含めて問うことが多い。',
   ),
 
-  // ── 5. 根拠で選ぶ ──
+  // ── 5. 資料と結びつける ──
+  rule(
+    'multiple-texts',
+    'materials',
+    ['criticism', 'essay', 'practical'],
+    '複数の文章は、共通する話題と、それぞれの立場の違いを並べる',
+    '二つの文章を組み合わせた問題では、同じ話題を別の角度から述べていることが多い。両方に共通する話題と、主張の重なる所・違う所を先に整理すると、関係を問う設問に答えやすい。',
+    ['それぞれの文章の主張の文に線を引く', '二つの文章に共通する話題の言葉を丸で囲む', '主張が重なる所と違う所を、表に分けて書き出す'],
+    { text: '【文章Ⅰ】「紙の辞書は、引くたびにまわりの言葉が目に入る」。【文章Ⅱ】「電子辞書は、調べたい言葉にすぐたどり着ける」。', reading: '共通する話題は、辞書で言葉を調べること。文章Ⅰはまわりの言葉に出会える点を、文章Ⅱは目当ての言葉に早く着く点を取り上げていて、注目する点が違う。' },
+    'どちらかの文章にしか書かれていないことを、両方の考えとしてまとめない。',
+  ),
+  rule(
+    'notes-discussion',
+    'materials',
+    ['criticism', 'novel', 'essay', 'practical'],
+    'ノートや話し合いの空欄は、本文の対応する所から埋める',
+    '生徒のノートや話し合いは、本文の内容を整理したり言い換えたりしたもの。空欄の前後の言葉が本文のどこに当たるかを探せば、空欄に入る内容が本文から見つかる。',
+    ['空欄の前後の言葉を丸で囲む', '同じ言葉か言い換えの言葉がある本文の段落を探す', '見つけた所の内容を空欄に当てはめ、ノートや発言の流れと合うかを確かめる'],
+    { text: 'ノート「筆者は、修理を【Ⅰ】と考えている」。本文「修理とは、ものが過ごしてきた時間を引き受けることだ」。', reading: 'ノートの「修理」と同じ言葉が本文にあるので、その文の述語「ものが過ごしてきた時間を引き受けること」が空欄に入る。' },
+    '話し合いの発言は生徒の考えで、まちがいがまじることもある。発言どうしではなく、本文と照らして決める。',
+  ),
+  rule(
+    'charts-and-text',
+    'materials',
+    ['criticism', 'practical'],
+    '図表は、文章や設問が取り上げた項目の数値だけを読み取る',
+    '図表には多くの数値が並ぶが、設問に関わるのは、文章や設問が取り上げた項目の大小と変化だけ。表の見出しと単位を確かめてから、必要な行と列だけを比べる。',
+    ['表の見出し・単位・調べた年を確かめる', '文章や設問が取り上げた項目の行と列に線を引く', 'その数値の大小や増え方を比べて、文章の説明と合うかを確かめる'],
+    { text: '表「図書館の利用者　2015年 1,200人、2025年 900人」。文章「利用者は増え続けている」。', reading: '表の数値は1,200人から900人に減っているので、文章の説明は表と合わない。' },
+    '表から言えるのは数値の大小と変化まで。表に書かれていない理由を、表から読み取れたことにしない。',
+  ),
+  rule(
+    'practical-purpose',
+    'materials',
+    ['practical'],
+    '実用的な文章は、目的・対象・条件を先に押さえる',
+    '案内・規約・報告書のような実用的な文章は、だれに向けて、何のために、どんな条件で書かれたかで読み方が決まる。目的・対象と、期限や数の条件を先に押さえると、必要な情報だけを拾える。',
+    ['題名と最初の段落から、目的と対象の言葉に線を引く', '期限・人数・場所などの条件を丸で囲む', '設問の場面を、押さえた目的と条件に当てはめる'],
+    { text: '「申し込みは10月31日まで。ただし、市外に住む人は10月20日まで」。', reading: '市外に住む人の期限は10月20日。「ただし」の後の条件が、その人には先に当てはまる。' },
+    '「原則として」「ただし」の後に書かれた例外の条件を読み落とさない。',
+  ),
+  // ── 6. 根拠で選ぶ ──
   rule(
     'around-blank',
     'choose',
@@ -253,7 +326,7 @@ export const GENDAI_RULES = freeze([
   rule(
     'outside-text',
     'choose',
-    ['criticism', 'novel', 'essay'],
+    ['criticism', 'novel', 'essay', 'practical'],
     '本文にない内容がまじった選択肢は外す',
     '選択肢の一部に、本文で確かめられない内容がまじっていれば、その選択肢は本文と関係のない誤り。ほかの部分が正しくても選ばない。',
     ['選択肢を、内容のまとまりごとに区切る', 'まとまりごとに、本文に同じ内容があるかを確かめる', '本文にないまとまりが一つでもあれば、その選択肢を外す'],
@@ -263,7 +336,7 @@ export const GENDAI_RULES = freeze([
   rule(
     'too-strong',
     'choose',
-    ['criticism', 'novel', 'essay'],
+    ['criticism', 'novel', 'essay', 'practical'],
     '「必ず」「すべて」など、言い切りすぎる選択肢を疑う',
     '「必ず」「すべて」「まったく〜ない」「〜だけ」のように例外を認めない言葉がある選択肢は、本文より言いすぎていることが多い。',
     ['選択肢の中の、例外を認めない言葉を丸で囲む', '本文が同じくらい強く言い切っているかを確かめる', '本文の言い方のほうが弱ければ、言いすぎとして外す'],
@@ -273,7 +346,7 @@ export const GENDAI_RULES = freeze([
   rule(
     'split-choice',
     'choose',
-    ['criticism', 'novel', 'essay'],
+    ['criticism', 'novel', 'essay', 'practical'],
     '長い選択肢は区切って、一つずつ確かめる',
     '長い選択肢は、いくつかの内容がつながってできている。全体の印象で選ばず、区切った一つひとつを本文と照らすと、誤りの部分が見つかる。',
     ['選択肢を、読点や「ので」「が」などで区切る', '区切った一つずつに、本文の根拠があるかを確かめる', '一か所でも本文と合わない所があれば、その選択肢を外す'],
@@ -283,7 +356,7 @@ export const GENDAI_RULES = freeze([
   rule(
     'last-two',
     'choose',
-    ['criticism', 'novel', 'essay'],
+    ['criticism', 'novel', 'essay', 'practical'],
     '二つに絞れたら、違う部分だけを本文で確かめる',
     '最後に二つの選択肢で迷ったら、二つの共通する部分ではなく、違っている部分に注目する。その違いを本文の根拠で決める。',
     ['残った二つの選択肢を並べ、言葉が違う所に線を引く', '違う所それぞれについて、本文の根拠を探す', '根拠のある側を選ぶ'],
@@ -291,7 +364,17 @@ export const GENDAI_RULES = freeze([
     '迷ったまま印象で選ばない。違いが本文で決まらないときは、言いすぎや本文にない部分がないかを見直す。',
   ),
 
-  // ── 6. 書いて答える ──
+  rule(
+    'content-match',
+    'choose',
+    ['criticism', 'novel', 'essay', 'practical'],
+    '内容合致の問題は、選択肢ごとに本文の対応する段落を探して照らす',
+    '「本文の内容と合致するもの」を選ぶ問題では、選択肢が本文のあちこちから作られている。選択肢ごとに、同じ言葉か言い換えのある段落を探し、そこと照らすと速く確かになる。',
+    ['選択肢ごとに、中心になる言葉を丸で囲む', '同じ言葉か言い換えの言葉がある本文の段落を探す', 'その段落と、選択肢の述語や原因と結果のつながりが同じかを確かめる'],
+    { text: '本文「都市が広がったので、川の水が汚れた」。選択肢「川の水が汚れたので、都市が広がった」。', reading: '言葉は本文と同じでも、原因と結果が逆になっているので、本文と合わない。' },
+    '言葉が本文と同じでも、原因と結果が入れかわった選択肢や、比べる相手がすりかわった選択肢がある。',
+  ),
+  // ── 7. 書いて答える ──
   rule(
     'explain-line',
     'write',
@@ -332,6 +415,16 @@ export const GENDAI_RULES = freeze([
     { text: '「練習はつらい。野球部の話。合唱部の話。くり返すうちに、体が先に動くようになる。」', reading: '二つの部活の話をけずり、「練習はつらいが、くり返すうちに体が先に動くようになる」とまとめる。' },
     '要約に自分の感想を入れない。本文の要点の順番も変えない。',
   ),
+  rule(
+    'extract-exact',
+    'write',
+    ['criticism', 'novel', 'essay', 'practical'],
+    '抜き出しは、字数と答えの形の条件に合う所を、本文のとおりに写す',
+    '抜き出しの問題は、本文の言葉を一字も変えずに写す。字数や、「〜こと」に続く形などの条件に合う候補を探し、数えて確かめる。',
+    ['設問の字数と、答えの形の条件を丸で囲む', '傍線部や空欄と同じ内容を述べた所を本文から探す', '候補の字数を数え、本文のとおりに写す'],
+    { text: '設問「本文から十字で抜き出しなさい」。候補「想像するゆとり」は七字、「想像するゆとりの時間」は十字。', reading: '条件の十字に合うのは「想像するゆとりの時間」。' },
+    '句読点やかぎかっこも一字に数える。本文の言葉を言いかえたり、送りがなを変えたりしない。',
+  ),
 ])
 
 export const GENDAI_RULES_BY_ID = Object.freeze(Object.fromEntries(GENDAI_RULES.map((item) => [item.id, item])))
@@ -341,6 +434,10 @@ export function getGendaiRulePhase(phaseId) {
   return GENDAI_RULE_PHASES_BY_ID[phaseId] ?? GENDAI_RULE_PHASES[0]
 }
 
-export function gendaiRulesByPhase(phaseId) {
-  return GENDAI_RULES.filter((item) => item.phase === phaseId)
+export function gendaiRulesByPhase(phaseId, courseId = null) {
+  return GENDAI_RULES.filter((item) => item.phase === phaseId && (!courseId || item.courses.includes(courseId)))
+}
+
+export function gendaiRulesForCourse(courseId) {
+  return GENDAI_RULES.filter((item) => item.courses.includes(courseId))
 }

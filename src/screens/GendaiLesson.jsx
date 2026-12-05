@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import {
   GENDAI_CHOICE_LABELS,
-  GENDAI_PASSAGES,
   GENDAI_QUIZ_DOMAIN,
   GENDAI_RULES_BY_ID,
   getGendaiPassage,
   getGendaiRulePhase,
   gendaiChoiceOrder,
+  gendaiIsCorrect,
+  gendaiLessonKey,
   gendaiParagraphs,
+  gendaiPassagesForCourse,
   gendaiQuestionId,
   gendaiSentenceParts,
 } from '../data/gendai/index.js'
@@ -20,7 +22,7 @@ import { Button, Chip, IconButton, cx } from '../components/ui.jsx'
 import { ArrowRight, Close, Lightbulb, Refresh } from '../components/Icons.jsx'
 import { GENDAI_COLOR } from './GendaiHome.jsx'
 
-const PARAGRAPH_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩']
+const PARAGRAPH_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳']
 const draftKey = (passageId) => `study-app:gendai:v1:${passageId}`
 
 // 答えている途中でルールの画面へ移っても、戻ったときに同じ回答から続けられるよう、端末の一時保存に置く。
@@ -88,12 +90,50 @@ function SentenceText({ passage, index, checked }) {
   })
 }
 
+// 抜き出しの問題：本文の言葉をそのまま打ちこむ。答え合わせの後は、正しい抜き出しを見せる。
+function ExtractAnswer({ lesson, questionId, answer, checked, onChoose }) {
+  const unknown = answer === UNKNOWN_CHOICE_ID
+  const typed = unknown ? '' : (answer ?? '')
+  return (
+    <div className="mt-3 space-y-2">
+      <label className="block">
+        <span className="text-[11px] font-extrabold text-ink/50">{`本文から抜き出して書く（${lesson.length}字）`}</span>
+        <input
+          type="text"
+          value={typed}
+          disabled={checked}
+          onChange={(event) => onChoose(event.target.value === '' ? null : event.target.value)}
+          className="mt-1 w-full rounded-xl border-2 border-brand-100 bg-white px-3 py-2.5 text-base font-bold text-ink focus:border-brand-400 focus:outline-none disabled:bg-paper"
+          data-gendai-extract-input={questionId}
+          autoComplete="off"
+          spellCheck={false}
+        />
+        <span className="mt-1 block text-right text-[11px] font-bold text-ink/40" data-gendai-extract-count>{`${[...typed.replace(/[\s\u3000]/gu, '')].length}字`}</span>
+      </label>
+      <UnknownChoiceButton
+        selected={unknown}
+        disabled={checked}
+        onClick={() => onChoose(UNKNOWN_CHOICE_ID)}
+        className="rounded-xl py-2.5"
+      />
+      {checked && (
+        <div className="rounded-xl bg-correct-soft px-3 py-2.5" data-gendai-extract-answer>
+          <p className="text-[10px] font-extrabold text-emerald-700">本文からの抜き出し</p>
+          <p className="mt-0.5 text-sm font-extrabold text-emerald-800">{lesson.answerText}</p>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function RuleQuestion({ passage, lesson, index, answer, checked, onChoose }) {
   const rule = GENDAI_RULES_BY_ID[lesson.rule]
   const phase = getGendaiRulePhase(rule.phase)
   const questionId = gendaiQuestionId(passage, lesson)
+  const extract = lesson.type === 'extract'
+  const correct = gendaiIsCorrect(lesson, answer)
   const order = gendaiChoiceOrder(passage, lesson)
-  const correctText = lesson.choices[lesson.answer][0]
+  const correctText = extract ? lesson.answerText : lesson.choices[lesson.answer][0]
   const rows = order.map((choiceIndex, position) => {
     const [text, note] = lesson.choices[choiceIndex]
     return {
@@ -115,6 +155,9 @@ function RuleQuestion({ passage, lesson, index, answer, checked, onChoose }) {
       </div>
       <p className="mt-1.5 text-xs font-extrabold text-sky-700">ルール：{rule.title}</p>
       <p className="mt-1.5 text-sm font-extrabold leading-relaxed text-ink">{lesson.question}</p>
+      {extract ? (
+        <ExtractAnswer lesson={lesson} questionId={questionId} answer={answer} checked={checked} onChoose={onChoose} />
+      ) : (
       <div className="mt-3 space-y-2">
         {order.map((choiceIndex, position) => {
           const text = lesson.choices[choiceIndex][0]
@@ -150,10 +193,11 @@ function RuleQuestion({ passage, lesson, index, answer, checked, onChoose }) {
           className="rounded-xl py-2.5"
         />
       </div>
+      )}
       {checked && (
         <div className="mt-3 space-y-2" data-gendai-explanation={questionId}>
-          <p className={cx('text-sm font-extrabold', answer === correctText ? 'text-emerald-600' : 'text-rose-600')}>
-            {answer === correctText ? '正解' : unknown ? 'わからない（正解を確かめよう）' : '不正解'}
+          <p className={cx('text-sm font-extrabold', correct ? 'text-emerald-600' : 'text-rose-600')}>
+            {correct ? '正解' : unknown ? 'わからない（正解を確かめよう）' : '不正解'}
           </p>
           <div className="rounded-xl bg-sky-50 px-3 py-2.5">
             <p className="text-[10px] font-extrabold text-sky-700">この本文での使い方</p>
@@ -167,12 +211,68 @@ function RuleQuestion({ passage, lesson, index, answer, checked, onChoose }) {
               </li>
             ))}
           </ul>
-          <ChoiceExplanations title={`選択肢の説明（${rows.length}つすべて）`} name="gendai" rows={rows} />
+          {!extract && <ChoiceExplanations title={`選択肢の説明（${rows.length}つすべて）`} name="gendai" rows={rows} />}
           <GendaiRuleCard rule={rule} compact />
         </div>
       )}
     </fieldset>
   )
+}
+
+// 資料（ノート・話し合い・表）。資料の空欄【Ⅰ】は、そのまま見せる。
+function Material({ material }) {
+  if (material.kind === 'table') {
+    return (
+      <figure className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-material={material.id}>
+        <figcaption className="text-sm font-extrabold leading-relaxed text-ink">{material.title}</figcaption>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full min-w-max border-collapse text-sm font-bold text-ink/80">
+            <thead>
+              <tr>
+                {material.header.map((cell) => (
+                  <th key={cell} className="border border-slate-200 bg-sky-50 px-2 py-1.5 text-left text-xs font-extrabold text-sky-800">{cell}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {material.rows.map((row) => (
+                <tr key={row.join('|')}>
+                  {row.map((cell, index) => (
+                    <td key={index} className="border border-slate-200 px-2 py-1.5">{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </figure>
+    )
+  }
+  return (
+    <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-material={material.id}>
+      <p className="text-sm font-extrabold text-ink">{material.title}</p>
+      <ul className="mt-2 space-y-1.5">
+        {material.lines.map((line) => (Array.isArray(line) ? (
+          <li key={line.join('|')} className="flex gap-2 text-sm font-bold leading-relaxed text-ink/80">
+            <span className="shrink-0 font-black text-sky-700">{line[0]}</span>
+            <span className="min-w-0">{line[1]}</span>
+          </li>
+        ) : (
+          <li key={line} className="text-sm font-bold leading-relaxed text-ink/80">{line}</li>
+        )))}
+      </ul>
+    </div>
+  )
+}
+
+// 段落の番号は、文章のまとまり（【文章Ⅰ】など）ごとに①から数える。
+function paragraphNumbers(passage, paragraphs) {
+  let number = 0
+  return paragraphs.map((paragraph) => {
+    if (passage.sentences[paragraph[0].index].section) number = 0
+    number += 1
+    return number
+  })
 }
 
 // 次の本文へ進むと同じ画面のまま params だけが変わるので、本文ごとに中身を作り直す。
@@ -206,14 +306,22 @@ function GendaiLesson({ passageId }) {
   }
 
   const paragraphs = gendaiParagraphs(passage)
+  const numbers = paragraphNumbers(passage, paragraphs)
   const lessons = passage.lessons
-  const answeredAll = lessons.every((lesson) => answers[lesson.rule] != null)
-  const correctCount = lessons.filter((lesson) => answers[lesson.rule] === lesson.choices[lesson.answer][0]).length
-  const nextPassage = GENDAI_PASSAGES[GENDAI_PASSAGES.findIndex((item) => item.id === passage.id) + 1] ?? null
+  const answeredAll = lessons.every((lesson) => answers[gendaiLessonKey(lesson)] != null)
+  const correctCount = lessons.filter((lesson) => gendaiIsCorrect(lesson, answers[gendaiLessonKey(lesson)])).length
+  // 次の本文は、同じコースの中で進む。
+  const coursePassages = gendaiPassagesForCourse(passage.course)
+  const nextPassage = coursePassages[coursePassages.findIndex((item) => item.id === passage.id) + 1] ?? null
 
-  const choose = (rule, value) => {
+  const choose = (key, value) => {
     if (checked) return
-    setAnswers((current) => ({ ...current, [rule]: value }))
+    setAnswers((current) => {
+      const next = { ...current }
+      if (value == null) delete next[key]
+      else next[key] = value
+      return next
+    })
   }
 
   const check = () => {
@@ -224,7 +332,7 @@ function GendaiLesson({ passageId }) {
     setChecked(true)
     markReadingDone(passage.id)
     for (const lesson of lessons) {
-      const correct = answers[lesson.rule] === lesson.choices[lesson.answer][0]
+      const correct = gendaiIsCorrect(lesson, answers[gendaiLessonKey(lesson)])
       recordContentQuizResult(GENDAI_QUIZ_DOMAIN, gendaiQuestionId(passage, lesson), correct ? 1 : 0, 1)
     }
   }
@@ -256,7 +364,7 @@ function GendaiLesson({ passageId }) {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => navigate('gendaiRules')}
+            onClick={() => navigate('gendaiRules', { course: passage.course })}
             className="flex items-center gap-1 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-extrabold text-sky-700"
           >
             <Lightbulb size={14} /> 読み方のルール
@@ -265,24 +373,43 @@ function GendaiLesson({ passageId }) {
 
         <section className="space-y-2">
           <StepTitle step={1}>本文を読む</StepTitle>
+          {passage.lead && (
+            <p className="px-1 text-sm font-bold leading-relaxed text-ink/70" data-gendai-lead>{passage.lead}</p>
+          )}
           <p className="px-1 text-xs font-bold text-ink/45">
             {'文の左上の小さな数字は、解説で使う文の番号です。'}
           </p>
           <div className="space-y-5 rounded-3xl bg-white p-5 text-base leading-loose text-ink shadow-card" data-gendai-passage-text>
-            {paragraphs.map((paragraph, paragraphIndex) => (
-              <p key={paragraphIndex} className="indent-[1em]" data-reading-paragraph>
-                {passage.numbered && (
-                  <span className="mr-1 font-black text-sky-700" data-gendai-paragraph-number>{PARAGRAPH_NUMBERS[paragraphIndex]}</span>
-                )}
-                {paragraph.map(({ index }) => (
-                  <span key={index} className="relative" data-gendai-sentence={index + 1}>
-                    <SentenceNumber number={index + 1} />
-                    <SentenceText passage={passage} index={index} checked={checked} />
-                  </span>
-                ))}
-              </p>
-            ))}
+            {paragraphs.map((paragraph, paragraphIndex) => {
+              const first = passage.sentences[paragraph[0].index]
+              return (
+                <div key={paragraphIndex} className="space-y-2">
+                  {first.section && (
+                    <p className="pt-1 text-sm font-black text-sky-800" data-gendai-section={first.section}>
+                      {`【${first.section}】`}
+                      {first.sectionNote && <span className="ml-1 text-xs font-bold text-ink/50">{first.sectionNote}</span>}
+                    </p>
+                  )}
+                  <p className="indent-[1em]" data-reading-paragraph>
+                    {passage.numbered && (
+                      <span className="mr-1 font-black text-sky-700" data-gendai-paragraph-number>{PARAGRAPH_NUMBERS[numbers[paragraphIndex] - 1]}</span>
+                    )}
+                    {paragraph.map(({ index }) => (
+                      <span key={index} className="relative" data-gendai-sentence={index + 1}>
+                        <SentenceNumber number={index + 1} />
+                        <SentenceText passage={passage} index={index} checked={checked} />
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              )
+            })}
           </div>
+          {(passage.materials ?? []).length > 0 && (
+            <div className="space-y-3" data-gendai-materials>
+              {passage.materials.map((material) => <Material key={material.id} material={material} />)}
+            </div>
+          )}
         </section>
 
         <section className="scroll-mt-3 space-y-2" ref={questionsRef}>
@@ -290,13 +417,13 @@ function GendaiLesson({ passageId }) {
           <div className="space-y-3">
             {lessons.map((lesson, index) => (
               <RuleQuestion
-                key={lesson.rule}
+                key={gendaiLessonKey(lesson)}
                 passage={passage}
                 lesson={lesson}
                 index={index}
-                answer={answers[lesson.rule]}
+                answer={answers[gendaiLessonKey(lesson)]}
                 checked={checked}
-                onChoose={(value) => choose(lesson.rule, value)}
+                onChoose={(value) => choose(gendaiLessonKey(lesson), value)}
               />
             ))}
           </div>
@@ -319,7 +446,7 @@ function GendaiLesson({ passageId }) {
               className="min-h-12"
               onClick={() => (nextPassage
                 ? navigate('gendaiLesson', { passageId: nextPassage.id })
-                : navigate('gendaiHome'))}
+                : navigate('gendaiHome', { course: passage.course }))}
             >
               {nextPassage ? '次の本文へ' : '一覧へ'} <ArrowRight size={18} />
             </Button>

@@ -125,7 +125,7 @@ const FILL_LOCAL_STORAGE = () => {
   return used
 }
 
-test('全教材36,156項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
+test('全教材36,169項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
   const { state, itemCount, counts } = buildFullLearningState()
   assert.equal(LEARNING_CONTENTS.length, 26)
   // 2026-11-04、地理総合・歴史総合の語句と問題を足し、地理探究・日本史探究を加えて 21,632 から 24,195 項目になった。
@@ -140,7 +140,8 @@ test('全教材36,156項目を暗記とテストで学んだ最大の記録（lo
   // 同じ日、現代文の読解の本文10本を足して 34,852 項目になった（requests/2026-12-04-gendai-reading.json）。
   // 同じ日、高校の地理総合・歴史総合に語句240語・問題263問を足して 35,355 項目になった（requests/2026-12-04-high-school-common-test-expand.json）。
   // 同じ日、地理探究・日本史探究に語句250語・問題261問、物理に問題143問、化学に問題147問を足して 36,156 項目になった。
-  assert.equal(itemCount, 24249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147)
+  // 2026-12-05、現代文を高校入試・大学入試の2コースに分け、入試の型の本文13本を足して 36,169 項目になった（requests/2026-12-05-gendai-exam-courses.json）。
+  assert.equal(itemCount, 24249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13)
   const text = JSON.stringify({ state, version: 11 })
 
   const { context, page, errors } = await openPhone()
@@ -191,7 +192,8 @@ test('前の版が localStorage に残した記録を、前の版の読み戻し
   // localStorage の上限（5,242,880 文字）に十分入る大きさ。2026-12-01 に中学の社会の語句・文で書く問題を足して約204万文字になった。
   // 2026-12-04 に高校の物理の冊の語句・問題を足して約257万文字になった（requests/2026-12-04-high-school-common-test-100.json）。
   // 上限の 5,242,880 文字にはまだ十分入るので、確かめる上限を300万文字にした。
-  assert.ok(legacy.length < 3_000_000, `前の版の記録 ${legacy.length} 文字`)
+  // 2026-12-05、現代文の入試の型の本文13本・問題73問を足して約300万字をこえた（requests/2026-12-05-gendai-exam-courses.json）。上限にはまだ十分入るので、確かめる上限を350万文字にした。
+  assert.ok(legacy.length < 3_500_000, `前の版の記録 ${legacy.length} 文字`)
 
   // 前の版と同じ読み戻し（IndexedDB の無いブラウザは、前の版と同じく localStorage から読む）。
   const old = await openPhone({

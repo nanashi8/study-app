@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-05T12:01:27.810Z",
+  "auditedAt": "2026-12-05T14:44:24.856Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 26,
-    "learningItemCount": 36156,
-    "quizItemCount": 36395,
+    "learningItemCount": 36169,
+    "quizItemCount": 36468,
     "storedAndGeneratedQuestionPathCount": 20569,
     "storedAndGeneratedChoicePathCount": 80957,
-    "overallContentSha256": "e00ee40985de18118b861760aebf2daec2ef402e590484e863cd931df9a3f8a9"
+    "overallContentSha256": "77144d35704907640023176bef1a2aa01973c6b38b9c8a9641a6b6daf06c7bb2"
   },
   "completionCriteria": [
     "全26教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "69bd5f7ababf90f4216ecc879b4323fa2a55f51c2b3be56d627a3c15dd1e27e2",
+    "sha256": "c8e3cd713fb425c7183e2a3972aa1453134baa4cf5c04551335767f4ce220a1d",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -278,6 +278,7 @@
       "tests/game-retirement.test.mjs",
       "tests/gendai-content.test.mjs",
       "tests/gendai-copyright.test.mjs",
+      "tests/gendai-courses.test.mjs",
       "tests/gendai-rules.test.mjs",
       "tests/gendai-screens.test.mjs",
       "tests/grammar-choice-notes.test.mjs",
@@ -908,11 +909,11 @@
       "label": "現代文の読解",
       "learningUnit": "本",
       "quizUnit": "問",
-      "learningItemCount": 10,
-      "quizItemCount": 30,
-      "learningIdOrderSha256": "b4dea8e44a7c38dd2af463ce4fb789b09650ff8b56aceafb65cfa39d74ca4d0c",
-      "quizIdOrderSha256": "7ad71255e602d341ebdbdfe439d86f655e1951edecac23b2fe6f945ea56f233c",
-      "contentSha256": "2d6726d09520c1e8d8e492d57961a63006c363ec76baf2e9a261bb2a561fa0d6",
+      "learningItemCount": 23,
+      "quizItemCount": 103,
+      "learningIdOrderSha256": "637480c77ac0c893a75017074c3e9963d9a96a12811e2ea282755239eb4c8874",
+      "quizIdOrderSha256": "43ad16d1b94a9a0efb1fd95bac91b98e4704ffd7a5c0a52d52418b52f82eb1a9",
+      "contentSha256": "8665490bd2f7406c6028ae6e0f1514f8ce8c3086a9accefc9cf5fd834f77aa9f",
       "auditGateIds": [
         "inventory",
         "coreData",
