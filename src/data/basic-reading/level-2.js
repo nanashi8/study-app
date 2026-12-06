@@ -12,7 +12,7 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
     title: 'The Rise of Renewable Energy',
     titleJa: '再生可能エネルギーの広がり',
     names: ['Japan'],
-    phrases: ['idm_depend_on', 'idm_deal_with', 'curr_idm_4_for_a_long_time', 'curr_idm_4_one_of', 'curr_idm_4_most_of', 'curr_idm_3_cut_down', 'curr_idm_3_such_as', 'curr_idm_pre2_point_out', 'curr_idm_2_run_out', 'jr_idm_continue_to_do'],
+    phrases: ['idm_depend_on', 'idm_deal_with', 'curr_idm_4_for_a_long_time', 'curr_idm_4_one_of', 'curr_idm_4_most_of', 'curr_idm_3_cut_down', 'curr_idm_3_such_as', 'curr_idm_pre2_point_out', 'curr_idm_2_run_out', 'jr_idm_continue_to_do', 'curr_idm_pre1_turn_to', 'curr_idm_pre1_in_addition'],
     sentences: [
       P('For a long time, most of the world\'s electricity has been produced by burning coal, oil, and gas.', '長い間、世界の電気のほとんどは、石炭・石油・ガスを燃やしてつくられてきました。'),
       S('However, burning these fuels creates large amounts of emissions, which are one of the main causes of global warming.', 'しかし、これらの燃料を燃やすと大量の排出ガスが出て、それが地球温暖化のおもな原因の一つになっています。'),
@@ -81,7 +81,7 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
     names: ['Alexander', 'Fleming', 'penicillin', 'British'],
     forms: { discovered: 'discover' },
     inferWords: ['bacteria'],
-    phrases: ['idm_for_example', 'curr_idm_5_wash_ones_hands', 'curr_idm_4_one_of', 'curr_idm_4_have_a_cold', 'curr_idm_3_in_the_future', 'curr_idm_pre2_insist_on', 'curr1900_idm_2_in_the_first_place', 'jr_idm_blank_kinds_of', 'jr_idm_millions_of', 'jr_idm_since_then', 'jr_idm_tell_a_to_do'],
+    phrases: ['idm_for_example', 'curr_idm_5_wash_ones_hands', 'curr_idm_4_one_of', 'curr_idm_4_have_a_cold', 'curr_idm_3_in_the_future', 'curr_idm_pre2_insist_on', 'curr1900_idm_2_in_the_first_place', 'jr_idm_blank_kinds_of', 'jr_idm_millions_of', 'jr_idm_since_then', 'jr_idm_tell_a_to_do', 'exc_idm_stop_a_from_doing'],
     sentences: [
       P('Before the twentieth century, a small cut could sometimes kill a person.', '20世紀より前には、小さな切り傷で人が死ぬこともありました。'),
       S('This was because the wound could become infected by bacteria, tiny living things that cause many kinds of illness.', 'それは、傷が細菌、つまりさまざまな病気を引き起こすとても小さな生き物に感染することがあったからです。'),
@@ -221,7 +221,7 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
     titleJa: '宿題はどれくらいが多すぎる？',
     names: [],
     forms: { learning: 'learn' },
-    phrases: ['exam_idm_lead_to', 'curr_idm_3_on_weekends', 'curr_idm_pre2_after_all', 'curr_idm_pre2_in_the_end', 'curr_idm_pre2_rather_than', 'curr_idm_2_in_particular', 'curr1900_idm_4_not_always', 'jr_idm_ask_a_to_do', 'jr_idm_learn_to_do', 'jr_idm_part_of', 'jr_idm_stop_doing'],
+    phrases: ['exam_idm_lead_to', 'curr_idm_3_on_weekends', 'curr_idm_pre2_after_all', 'curr_idm_pre2_in_the_end', 'curr_idm_pre2_rather_than', 'curr_idm_2_in_particular', 'curr1900_idm_4_not_always', 'jr_idm_ask_a_to_do', 'jr_idm_learn_to_do', 'jr_idm_part_of', 'jr_idm_stop_doing', 'exc_idm_on_ones_own'],
     sentences: [
       P('Homework has long been a normal part of school life.', '宿題は昔から学校生活の当たり前の一部でした。'),
       S('Many teachers believe that it helps students review what they have learned in class.', '多くの先生は、宿題は生徒が授業で学んだことを復習する助けになると考えています。'),

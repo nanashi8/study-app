@@ -13,7 +13,7 @@ import {
 } from '../src/lib/learningContentCatalogReview.js'
 
 const EXPECTED_COUNTS = Object.freeze({
-  'usage-idiom': 1_909,
+  'usage-idiom': 1_998,
   'usage-syntax': 350,
   etymology: 340,
   'koten-vocab': 612,
@@ -33,9 +33,10 @@ const EXPECTED_COUNTS = Object.freeze({
   'science-terms': 502 + 76 + 17 + 468 + 480 + 11,
 })
 
-test('指定11カテゴリの通常入口10,940項目を欠落なくスワイプ記録へ接続する', () => {
+test('指定11カテゴリの通常入口11,029項目を欠落なくスワイプ記録へ接続する', () => {
   assert.equal(NORMAL_LEARNING_RECORD_ENTRIES.length, 11)
-  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44)
+  // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
+  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89)
   assert.deepEqual(
     Object.fromEntries(NORMAL_LEARNING_RECORD_ENTRIES.map((entry) => [entry.id, entry.items.length])),
     EXPECTED_COUNTS,

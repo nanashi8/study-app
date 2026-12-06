@@ -297,7 +297,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-05、社会・理科の選ぶ問題で決まり文句だった選択肢の説明の書き直し（src/data/subjects/noteRewrites.js）で 1 ファイル増えた（requests/2026-12-05-subject-content-audit.json）。
   // 2026-12-05、現代文の2コース（src/data/gendai の build.js・passages-ibaraki.js・passages-common.js・passages-private.js と
   // src/components/GendaiCourseSwitch.jsx）で 5 ファイル増えた（requests/2026-12-05-gendai-exam-courses.json）。
-  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5)
+  // 2026-12-06、大学入試の定番の英熟語（src/data/phrases-exam-core.js）で 1 ファイル増えた（requests/2026-12-06-phrase-exam-levels.json）。
+  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -357,7 +358,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-06、追試験の社会で見つけた抜けを埋めた語句・問題・要点の文で +585（requests/2026-12-04-high-school-common-test-100.json の fresh-social-90）。
   // 同じ日、高校の6冊の要点の本文を共通テストの出方に合わせて書き直し、要点のあとの書き足した文を本文に組み入れた（requests/2026-12-06-high-point-exam-rewrite.json）。
   // 書き足した文が本文の一つながりの文章になって数が減り、地理総合・歴史総合の2冊で −375、地理探究で −113、日本史探究で −259、物理で −236、化学で −432。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432)
+  // 同じ日、大学入試の定番の英熟語89件（src/data/phrases-exam-core.js）と熟語の級の見直しの注釈、基礎長文の熟語の理由で +12（requests/2026-12-06-phrase-exam-levels.json）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12)
   assert.equal(result.issues.length, 0)
 })
 

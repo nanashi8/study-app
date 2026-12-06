@@ -84,7 +84,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
     titleJa: '海のプラスチック',
     names: ['Japan'],
     forms: { charged: 'charge' },
-    phrases: ['idm_a_lot_of', 'idm_for_example', 'exam_idm_look_like', 'exam_idm_as_a_result', 'exam_idm_break_down', 'curr_idm_pre2_be_harmful_to', 'jr_idm_each_of', 'jr_idm_stop_doing', 'jr_idm_try_to_do'],
+    phrases: ['idm_a_lot_of', 'idm_for_example', 'exam_idm_look_like', 'exam_idm_as_a_result', 'exam_idm_break_down', 'curr_idm_pre2_be_harmful_to', 'jr_idm_each_of', 'jr_idm_stop_doing', 'jr_idm_try_to_do', 'curr_idm_pre1_in_addition'],
     sentences: [
       P('Plastic is cheap, light, and strong, so it is used for many products.', 'プラスチックは安く、軽く、じょうぶなので、多くの製品に使われています。'),
       S('However, a lot of plastic ends up in the ocean, and this has become a serious problem.', 'しかし、多くのプラスチックが最後には海に行き着き、深刻な問題になっています。'),

@@ -3,11 +3,11 @@
 export const PHRASE_LEVEL_TARGETS = Object.freeze({
   '5': Object.freeze({ idiom: 86, syntax: 25 }),
   '4': Object.freeze({ idiom: 227, syntax: 35 }),
-  '3': Object.freeze({ idiom: 303, syntax: 51 }),
-  pre2: Object.freeze({ idiom: 319, syntax: 54 }),
-  '2': Object.freeze({ idiom: 655, syntax: 69 }),
-  pre1: Object.freeze({ idiom: 158, syntax: 58 }),
-  '1': Object.freeze({ idiom: 161, syntax: 58 }),
+  '3': Object.freeze({ idiom: 306, syntax: 51 }),
+  pre2: Object.freeze({ idiom: 337, syntax: 61 }),
+  '2': Object.freeze({ idiom: 805, syntax: 162 }),
+  pre1: Object.freeze({ idiom: 183, syntax: 12 }),
+  '1': Object.freeze({ idiom: 54, syntax: 4 }),
 })
 
 // 文法の例文から作る構文カードの枚数は、級を見直す前（2026-10-09 より前）の構文の目標で決める。

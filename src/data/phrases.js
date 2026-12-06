@@ -12,6 +12,7 @@ import { GRAMMAR_SYNTAX_GENERATION_TARGETS } from './phrase-curriculum.js'
 import { CURRICULUM_IDIOMS } from './phrases-bank.js'
 import { CURRICULUM_1900_IDIOMS } from './phrases-curriculum-1900.js'
 import { JUNIOR_CORE_PHRASES } from './phrases-junior-core.js'
+import { EXAM_CORE_PHRASES } from './phrases-exam-core.js'
 import { buildGrammarSyntaxPhrases } from './phrases-grammar.js'
 import { PHRASE_LEVEL_OVERRIDE } from './phrase-levels-override.js'
 
@@ -417,7 +418,8 @@ const withLevelOverride = (phrase) => {
   return level && level !== phrase.level ? { ...phrase, level } : phrase
 }
 
-export const PHRASES = [...PHRASES_BEFORE_GRAMMAR, ...GRAMMAR_SYNTAX_PHRASES].map(withLevelOverride)
+// 大学入試の定番で足した熟語（phrases-exam-core.js、2026-12-06）は構文カードの組を決めたあとに付ける（組と id を変えない）。
+export const PHRASES = [...PHRASES_BEFORE_GRAMMAR, ...GRAMMAR_SYNTAX_PHRASES, ...EXAM_CORE_PHRASES].map(withLevelOverride)
 
 export const PHRASES_BY_ID = Object.fromEntries(PHRASES.map((p) => [p.id, p]))
 export const getPhrase = (id) => PHRASES_BY_ID[id]

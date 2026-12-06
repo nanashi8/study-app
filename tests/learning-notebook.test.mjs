@@ -46,7 +46,7 @@ import {
   updateLearningContentPlan,
 } from '../src/lib/learningContentPlan.js'
 
-test('マイ学習ノートは英語・古典・漢文・社会・理科の18教材・全35,480項目と自作カードを安定IDで解決する', () => {
+test('マイ学習ノートは英語・古典・漢文・社会・理科の18教材・全35,569項目と自作カードを安定IDで解決する', () => {
   assert.deepEqual(NOTEBOOK_DOMAIN_IDS, [
     'vocab',
     'phrases',
@@ -70,7 +70,7 @@ test('マイ学習ノートは英語・古典・漢文・社会・理科の18教
   ])
   assert.deepEqual(NOTEBOOK_CATALOG_COUNTS, {
     vocab: 8929,
-    phrases: 2259,
+    phrases: 2348,
     grammar: 4484,
     listening: 160,
     dictation: 140,
@@ -104,7 +104,8 @@ test('マイ学習ノートは英語・古典・漢文・社会・理科の18教
   // 同じ日、前の評価用の入試9回の穴を埋める理科の問題39問と語句17語を足して 30935。
   // 2026-12-04、高校の物理の冊の語句468語・問題512問を足して 31915、化学の冊の語句480語・問題512問を足して 32907（requests/2026-12-04-high-school-common-test-100.json）。
   // 同じ日、高校の社会4冊に資料を読む問題1,112問を足して 34019。同じ日、地理総合・歴史総合を共通テストの範囲を網羅するように広げ、語句240語・問題263問を足して 34522。同じ日、地理探究・日本史探究も広げ、語句250語・問題261問を足して 35033。物理に問題143問を足して 35176、化学に問題147問を足して 35323（requests/2026-12-04-high-school-common-test-expand.json）。
-  assert.equal(NOTEBOOK_TOTAL_ITEMS, 23426 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 240 + 263 + 250 + 261 + 143 + 147 + 35 + 57 + 65)
+  // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
+  assert.equal(NOTEBOOK_TOTAL_ITEMS, 23426 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 240 + 263 + 250 + 261 + 143 + 147 + 35 + 57 + 65 + 89)
 
   for (const [domain, count] of Object.entries(NOTEBOOK_CATALOG_COUNTS)) {
     if (domain === 'customCards') continue

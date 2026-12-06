@@ -1,0 +1,54 @@
+{
+  "id": "2026-12-06-phrase-exam-levels",
+  "title": "大学受験に出る簡単な英熟語が1級・準1級に置かれている誤りを直し、入っていない定番の熟語を足す",
+  "asked": [
+    "英熟語で大学受験に出そうな簡単なものが1級になっているが、2級以下の間違いか、熟語の搭載数が足りないのではないか。",
+    "直しなさい"
+  ],
+  "sessions": [
+    "44102ea1-db61-4e46-b198-325d1c09989c"
+  ],
+  "status": "open",
+  "notes": "級は英検の級。決め方：大学入試の熟語集・文法書で定番として扱う表現（共通テスト〜中堅大で頻出）は2級、高校の基礎は準2級以下、難関大の長文には出るが定番の範囲の外・英検準1級の語彙は準1級、まれ・格式の高いものは1級。熟語の id は学習記録のキーなので変えず、級は phrase-levels-override.js で上書きする。構文カード（文法の例文から作るもの）の組は変えない。照合した「大学受験の定番熟語」の一覧は、作業者が書き出したもので、市販の熟語集の写しではない。",
+  "criteria": [
+    {
+      "id": "high-levels-reviewed",
+      "text": "1級・準1級の熟語・構文を1件ずつ読み、決めた級を台帳（元の級・決めた級・理由の種類）に書き、アプリの級がその級になっている",
+      "population": "作業前に1級・準1級だった熟語・構文の全435件（1級：熟語161・構文58、準1級：熟語158・構文58）",
+      "check": "node --test tests/phrase-exam-levels.test.mjs",
+      "status": "done",
+      "result": "435件中435件を読み、台帳 scripts/data/phrase-exam-level-review.js に作業前の級と決めた級を書いた。級を変えたのは275件：1級→2級66件・1級→準2級2件・1級→準1級93件・準1級→2級108件・準1級→準2級6件。そのままにしたのは160件（1級58件・準1級102件。stave off・in lieu of・be tantamount to など、まれ・格式の高いものと英検準1級の語彙）。構文は116件中、2級へ93件・準2級へ7件・準1級12件・1級4件（仮定法現在・倒置・no sooner ... than など大学入試の定番の文法）。級は phrase-levels-override.js の最後の節で当て、熟語の id（学習記録のキー）は変えていない。構文カードの組と id も変えていない。熟語・構文の級ごとの数は5級111・4級262・3級357・準2級398・2級967・準1級195・1級58（全2,348）。"
+    },
+    {
+      "id": "exam-probe-covered",
+      "text": "大学受験の定番熟語の照合一覧の全件が、アプリの熟語・構文のどれかにあり、2級以下に置かれている（準1級以上に残すものは台帳に理由を書く）",
+      "population": "照合一覧の全654件（作業者が書き出した大学受験の定番の熟語・構文。scripts/data/exam-phrase-probe.js）",
+      "check": "node --test tests/phrase-exam-levels.test.mjs",
+      "status": "done",
+      "result": "654件中654件がアプリの熟語・構文にあり、2級以下か、準1級以上なら級を読んだ判断（台帳）がある。作業前は、照合でアプリに無いと出たものが約90件あった（1級・準1級にだけあるものも多かった）。無かったものは89件を新しく足し、形がちがう既存の熟語が受け持つもの14件（take A for granted・in return for・have A to do with B・go out of など）は台帳に受け持ちを書いた。1級・準1級に残したのは on balance・at face value・be oblivious to など、難関大の長文に出るが定番の範囲の外の表現（準1級）。この一覧は作業者が書いたもので、市販の熟語集の全件とは照合していない。"
+    },
+    {
+      "id": "added-phrases-complete",
+      "text": "足した熟語の全件に、意味・例文（英・和）・成り立ち・注意書きをその表現だけの文で書き、日本語・例文の意味・熟語のつながり・品詞などの台帳と固定値を合わせる",
+      "population": "新しく足した熟語の全89件（src/data/phrases-exam-core.js）",
+      "check": "node --test tests/phrase-exam-levels.test.mjs tests/exam-dictionary.test.mjs",
+      "status": "done",
+      "result": "89件中89件に、意味・例文（英・和）・成り立ち・注意書きをその表現だけの文で書いた（級は2級69件・準2級17件・3級3件）。足した熟語は構文カードを作ったあとに付け、構文カードの組を動かさない。最初は92件を足したが、have something to do with・have nothing to do with は既存の have A to do with B と、go out of one's way to do は既存の go out of（意味に「わざわざ〜する」）と同じ表現だったので取り下げ、go out of を2級にした。合わせた台帳：例文の意味（16件）、学習者の日本語（訳語81件・漢字語2件、例文2件を書き直し）、単語とのつながり（15語・不規則な形13件、may as well は助動詞の may へ移した）、熟語の中の品詞（25件）、使い分けカードの候補（200組を読み、カードにする組は0）、長文の準備の熟語（2件）、基礎長文の熟語（5件を載せ1件に理由）、熟語の数と級の固定値。be fond of は単語 fond（準1級）が例文に出るので準2級にした（fond の級は変えていない）。"
+    },
+    {
+      "id": "screens-show-level",
+      "text": "直した級と足した熟語が、熟語・構文の級ごとの一覧（暗記・テストの入口）と辞書に出る。開発版の画面でも確かめる",
+      "population": "PHRASES の level を読む全画面（熟語・構文の級ごとの一覧・暗記・テスト・辞書）と、級を変えた熟語・足した熟語の全件",
+      "check": "node --test tests/phrase-exam-levels.test.mjs",
+      "status": "done",
+      "result": "級を変えた275件と足した89件の全件が、熟語・構文の級ごとの一覧（phrasesByLevel）と辞書（DICTIONARY_ENTRIES）に同じ級で出ることをテストで確かめた。開発版の熟語・構文の画面で、級ごとの数が5級86・4級227・3級306・準2級337・2級805・準1級183・1級54（熟語1,998・構文350・全2,348）と出て、2級の一覧に shed light on（1級から）・stem from・touch on（準1級から）と、足した in vain・in view of・in the hope of・it is up to・lay aside が「英検2級」で出ることを見た。"
+    },
+    {
+      "id": "audit-and-deploy",
+      "text": "全テスト・全監査（npm run audit:all-content）を通してコミット・push し、公開版に出ていることを確かめる",
+      "population": "npm run audit:all-content の全項目と公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

@@ -56,6 +56,7 @@ export const BASIC_READING_PHRASE_NOT_USED = Object.freeze({
   'brp2_community_cafe|jr_idm_want_a_to_do': 'wants to become は want to do で、「Aに〜してほしい」の want A to do ではない',
   'br2_false_news|curr1900_idm_2_what_blank_is': 'what is true and what is not は「何が本当で何がそうでないか」で、「〜の現在の姿・本質」の what ... is ではない',
   'br2_homework|curr1900_idm_2_be_to_do': 'The key is to give … は「大切なのは〜することだ」の補語の to 不定詞で、予定・義務の be to do ではない',
+  'br2_antibiotics|exc_idm_on_doing': 'insist on getting の on は insist on（〜を強く求める）の前置詞で、「〜するとすぐに」の on doing ではない',
   'br2_homework|jr_idm_not_a_but_b': 'I do not think … と別の文の but が並んだだけで、「AではなくB」の not A but B ではない',
   'br2_aging_society|curr1900_idm_pre2_used_to_do': 'are being used to help は受け身の be used と目的の to で、「以前は〜した」の used to do ではない',
   'br2_aging_society|jr_idm_want_a_to_do': 'want to keep working は want to do で、「Aに〜してほしい」の want A to do ではない',

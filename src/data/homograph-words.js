@@ -40,7 +40,7 @@ export const HOMOGRAPH_WORDS = Object.freeze([
     pos: '動', level: '5', field: '機能語',
     meaning: '〜してよい・〜かもしれない',
     example: Object.freeze({ en: 'May I use your pen?', ja: 'ペンを使ってもいいですか。' }),
-    phraseIds: Object.freeze(['curr1900_idm_2_may_well_do', 'curr_idm_1_be_that_as_it_may', 'curr_idm_1_come_what_may', 'jr_idm_may_i_blank']),
+    phraseIds: Object.freeze(['curr1900_idm_2_may_well_do', 'curr_idm_1_be_that_as_it_may', 'curr_idm_1_come_what_may', 'exc_idm_may_as_well_do', 'jr_idm_may_i_blank']),
     etymology: Object.freeze({ note: '古英語 magan(〜できる)から。月名の May(ローマ女神 Maia)とは別の語で、つづりが同じになっただけ。can・must と同じ助動詞の仲間。' }),
   }),
   Object.freeze({

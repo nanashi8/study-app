@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-06T00:20:11.141Z",
+  "auditedAt": "2026-12-06T02:18:40.391Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 26,
-    "learningItemCount": 36326,
-    "quizItemCount": 36625,
+    "learningItemCount": 36415,
+    "quizItemCount": 36714,
     "storedAndGeneratedQuestionPathCount": 20724,
     "storedAndGeneratedChoicePathCount": 81577,
-    "overallContentSha256": "0de6692586ff67d816331bfba255b38efb1e3ea0510af52c04ad008d7f6e51d4"
+    "overallContentSha256": "7b28fc5028898a46a92c2ccd218e2d4f4be5808971ca15eaf985acd538da7701"
   },
   "completionCriteria": [
     "全26教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -80,7 +80,7 @@
     },
     "idiomForms": {
       "command": "npm run audit:idiom-forms",
-      "coverage": "全1,909熟語の同形分類、比較相手、〜 up・〜 at・〜 with・be 〜 at の全件抽出"
+      "coverage": "全1,998熟語の同形分類、比較相手、〜 up・〜 at・〜 with・be 〜 at の全件抽出"
     },
     "curriculum1900": {
       "command": "npm run audit:curriculum-1900",
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "110cb6c7aeee441b663d70893add058dcc4730ac797081fd6bb9a52bfb4e4a83",
+    "sha256": "3fb03d7f121b7e1a324e0d1d09795d12769bc583f65dd4546929d7358a1fe051",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -396,6 +396,7 @@
       "tests/phonetic-stress.test.mjs",
       "tests/photo-ocr-dense-page.test.mjs",
       "tests/phrase-dictionary-search.test.mjs",
+      "tests/phrase-exam-levels.test.mjs",
       "tests/phrase-explanation-audit.test.mjs",
       "tests/phrase-session-progression.test.mjs",
       "tests/point-complete-sequences.test.mjs",
@@ -515,7 +516,7 @@
       "quizItemCount": 8929,
       "learningIdOrderSha256": "cd10218924b5ca52e52a7a8731a47c1ecb9a7f17d482d5ea4696294e3cb7a42b",
       "quizIdOrderSha256": "cd10218924b5ca52e52a7a8731a47c1ecb9a7f17d482d5ea4696294e3cb7a42b",
-      "contentSha256": "294fd034d93156a5c33744e57af68bbd1318c00814a6bc41c8358c4c55900f47",
+      "contentSha256": "ef01d3160d531e85317215da4a54e19798ca17c6f29e01b4c1df1c3d2fbe5fea",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -536,11 +537,11 @@
       "label": "熟語・構文",
       "learningUnit": "項目",
       "quizUnit": "問",
-      "learningItemCount": 2259,
-      "quizItemCount": 2259,
-      "learningIdOrderSha256": "9908504f59bb00fedce88c9f701aef7a2bbf2e49068ce1837735060108c1f0fd",
-      "quizIdOrderSha256": "9908504f59bb00fedce88c9f701aef7a2bbf2e49068ce1837735060108c1f0fd",
-      "contentSha256": "086e7b95d0a80f28acbec0dd1733c7333d1df97e8fbcfcd230a5ac3ed73e9759",
+      "learningItemCount": 2348,
+      "quizItemCount": 2348,
+      "learningIdOrderSha256": "479017deaede0585ae267784ee8acbc5a4d4496b19e6d0193b1d8237c7931b2b",
+      "quizIdOrderSha256": "479017deaede0585ae267784ee8acbc5a4d4496b19e6d0193b1d8237c7931b2b",
+      "contentSha256": "11b9cdb5739038c6b751978b2136444c436451ab908671f6d2bb5af4f1b76809",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -686,7 +687,7 @@
       "quizItemCount": 150,
       "learningIdOrderSha256": "a23b635e58417276ffc536d0098b73135e34dd5bef19042e5496eedc8a75d58a",
       "quizIdOrderSha256": "c9f34a4224b78c40809acf8548dd9bfa3e6f05970f0d01f19bc5dea3d10633be",
-      "contentSha256": "c890add5263d7d747bbd2b1fc4e8823674a377d431c926aee3dad55c547bdfe3",
+      "contentSha256": "ec1ce62e2b84045d1751fdcc2143c8e854bb6280deda3fb18f05b26383ee258c",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1230,7 +1231,7 @@
       "choiceCount": 252,
       "generalRationaleCount": 84,
       "choiceSpecificRationaleCount": 252,
-      "questionSetSha256": "7387e804898d0161e8ce99b6d52f23bb307820b95f171633fb977bcdd9370ceb",
+      "questionSetSha256": "e37558855ea7b0916df602752f438d6567baf90f6b07f3982e30b22c9e3e7860",
       "result": "pass",
       "failureCount": 0,
       "failures": []

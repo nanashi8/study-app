@@ -446,10 +446,22 @@ const grammarDifficulty = averageWordsByLevel(
   LEVEL_ORDER,
   (item) => item.sentence.en,
 )
-const phraseDifficulty = averageWordsByLevel(
-  PHRASES,
-  LEVEL_ORDER,
-  (item) => item.example.en,
+// 熟語・構文の難しさは、熟語を作る語のいちばん高い級（構文は例文の語）の平均で見る。
+// 例文の長さは、1級・準1級の熟語・構文を1件ずつ読み直して長い構文の例文を2級へ移したあと
+// （2026-12-06、requests/2026-12-06-phrase-exam-levels.json）、級の難しさの目安にならなくなった。
+const WORD_LEVEL_RANK = Object.fromEntries(LEVEL_ORDER.map((level, index) => [level, index + 1]))
+const lowestWordRank = new Map()
+for (const word of ALL_WORDS) {
+  const key = word.word.toLowerCase()
+  const rank = WORD_LEVEL_RANK[word.level]
+  if (rank && (!lowestWordRank.has(key) || rank < lowestWordRank.get(key))) lowestWordRank.set(key, rank)
+}
+const phraseWordRank = (item) => {
+  const words = (item.kind === 'syntax' ? item.example.en : item.phrase).toLowerCase().match(/[a-z]+/g) ?? []
+  return Math.max(0, ...words.map((word) => lowestWordRank.get(word) ?? 0))
+}
+const phraseDifficulty = Object.fromEntries(
+  LEVEL_ORDER.map((level) => [level, round(average(PHRASES.filter((item) => item.level === level).map(phraseWordRank)))]),
 )
 const readingDifficulty = averageWordsByLevel(
   PASSAGES,

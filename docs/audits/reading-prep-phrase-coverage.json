@@ -364,6 +364,20 @@
       "decision": "not-idiom",
       "reason": "What matters most is that ... は what 節が主語で、what ... is（本質）ではない",
       "fp": "7eb4922c0181"
+    },
+    "p_pre2plus_city_bird_count|exc_idm_on_doing": {
+      "phrase": "on doing",
+      "sentence": 21,
+      "decision": "not-idiom",
+      "reason": "depends on recording の on は depend on の前置詞で、「〜するとすぐに」の on doing ではない",
+      "fp": "53c0f7e8fdb7"
+    },
+    "p_pre2_crowded_town_tourism|exc_idm_on_doing": {
+      "phrase": "on doing",
+      "sentence": 2,
+      "decision": "not-idiom",
+      "reason": "on spring weekends の weekends が -ing ではないのに語の並びで拾われた。「〜するとすぐに」の on doing ではない",
+      "fp": "58f4a0ae085c"
     }
   }
 }

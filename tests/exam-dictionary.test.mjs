@@ -82,7 +82,7 @@ test('辞書検索は見出し語・意味に加えて語法と推奨表現も�
   assert.equal(vocabMatchRank(getWord('say'), '検索不能な文字列'), -1)
 })
 
-test('熟語1,909・構文350の全2,259項目を級別目標どおり収録する', () => {
+test('熟語1,998・構文350の全2,348項目を級別目標どおり収録する', () => {
   assert.equal(EXAM_PHRASES.length, 144)
   assert.equal(CURRICULUM_IDIOMS.length, 978)
   assert.equal(PHRASES.length, PHRASE_TARGET_TOTALS.all)
@@ -160,11 +160,13 @@ test('新規熟語は分類・使用例を持ち、構文は既存文法問題�
     assert.ok(phrase.sourcePattern, phrase.id)
   }
 
+  // 構文カードの組は、元の文法問題の級ごとに作る（級は phrase-levels-override.js で見直すので、
+  // 作った組の偏りは元の文法問題の級で数える。2026-12-06 に1級・準1級の構文を2級などへ見直した）。
   for (const level of LEVELS) {
     assert.ok(
       new Set(
         syntax
-          .filter((phrase) => phrase.level === level)
+          .filter((phrase) => grammarById.get(phrase.sourceGrammarId).level === level)
           .map((phrase) => phrase.sourcePattern),
       ).size >= 20,
       `${level}級の構文パターンが偏っている`,

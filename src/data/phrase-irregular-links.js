@@ -296,4 +296,18 @@ export const IRREGULAR_PHRASE_LINKS = Object.freeze({
   'much|curr_idm_pre2_at_most': true, // at most（most）
   'much|curr1900_idm_pre2_for_the_most_part': true, // for the most part（most）
   'much|curr1900_idm_2_make_the_most_of': true, // make the most of（most）
+  // 2026-12-06、大学入試の定番の英熟語を足して出た候補（requests/2026-12-06-phrase-exam-levels.json）。
+  'good|exc_idm_think_better_of': 'think better of の better は well（よく）の比較級で、good（よい）の比較として使っていない', // think better of（better）
+  'well|exc_idm_think_better_of': true, // think better of（better：もっとよく考える）
+  'catch|exc_idm_be_caught_in': true, // be caught in（caught）
+  'little|exc_idm_no_less_than': true, // no less than（less：量が少ない）
+  'little|exc_idm_not_less_than': true, // not less than（less）
+  'many|exc_idm_no_more_than': true, // no more than（more：数が多い）
+  'many|exc_idm_not_more_than': true, // not more than（more）
+  'much|exc_idm_no_more_than': true, // no more than（more：量が多い）
+  'much|exc_idm_not_more_than': true, // not more than（more）
+  'be|exc_idm_it_is_up_to': true, // it is up to（is）
+  'be|exc_idm_there_is_no_point_in_doing': true, // there is no point in doing（is）
+  'be|exc_idm_what_is_called': true, // what is called（is）
+  'lie_2|exc_idm_lay_aside': 'lay aside の lay は「置く」の動詞 lay で、lie（横たわる）の過去形ではない', // lay aside（lay）
 })

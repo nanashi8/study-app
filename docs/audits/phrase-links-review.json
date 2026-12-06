@@ -1051,7 +1051,22 @@
   "past",
   "seem",
   "internet",
-  "speech"
+  "speech",
+  "except",
+  "hesitate",
+  "habit",
+  "honest",
+  "glance",
+  "brief",
+  "harm",
+  "allowance",
+  "private",
+  "devoted",
+  "fond",
+  "strange",
+  "appear",
+  "vain",
+  "latest"
  ],
  "moves": {
   "bear|curr_idm_pre1_bear_on": "bear_2",
@@ -1066,6 +1081,7 @@
   "like|exam_idm_look_like": "like_2",
   "wake|exam_idm_in_the_wake_of": "wake_2",
   "wind|curr_idm_pre1_wind_up": "wind_2",
-  "may|jr_idm_may_i_blank": "may_2"
+  "may|jr_idm_may_i_blank": "may_2",
+  "may|exc_idm_may_as_well_do": "may_2"
  }
 }

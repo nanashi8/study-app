@@ -90,7 +90,6 @@ test('アプリに無かった中学の熟語156行は、足した熟語155件�
 // ほかの熟語・構文・複数語の単語が上限より上にあるのは、意味の違う別の表現だと読んで決めたものだけ。
 const SAME_FORM_DIFFERENT_MEANING = Object.freeze({
   // 一覧の行が指す熟語 → 上限より上にある同じ形の項目: 別の表現と決めた理由
-  'curr1900_idm_2_derive_from>exam_syn_derive_a_from_b': '「〜に由来する」と「AをBから得る・導く」（他動詞の使い方）',
   'exam_idm_refer_to>curr_idm_pre1_refer_a_to_b': '「〜を指す・言及する」と「AをBに照会・紹介する」',
   'exam_syn_without_doing>curr_idm_2_do_without': '「〜せずに」と「〜なしで済ませる」',
   'jr_idm_come_to_do>curr1900_idm_2_come_to': '「〜するようになる」と「意識を取り戻す・合計〜になる」',
