@@ -7,7 +7,7 @@
   "sessions": [
     "44102ea1-db61-4e46-b198-325d1c09989c"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "2026-12-06-phrase-exam-levels で1級・準1級だった435件は読み直した。今回は残りの2級以下の全件を読み、級が高すぎるもの・低すぎるものを直す。級は英検の級（5級＝中1、4級＝中2、3級＝中3、準2級＝高1〜高2の基礎、2級＝高校卒業・大学入試の標準）。熟語の id は変えず phrase-levels-override.js で上書きする。構文カードの組は変えない。",
   "criteria": [
     {
@@ -31,7 +31,8 @@
       "text": "全テスト・全監査（npm run audit:all-content）を通してコミット・push し、公開版に出ていることを確かめる",
       "population": "npm run audit:all-content の全項目と公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "result": "作業ツリーとクリーンな clone の両方で npm run audit:all-content が通った（26カテゴリ・教材36,415件・失敗0件）。commit 52ce61b9 を push し、GitHub Pages の公開が成功（run 47623779726）。公開版の熟語・構文の画面で4級217項目・2級700項目（熟語）・全2,348と出て、4級の一覧に be busy with が「英検4級」で出ることを見た。"
     }
   ]
 }
