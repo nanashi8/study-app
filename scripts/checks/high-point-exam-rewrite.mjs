@@ -33,8 +33,8 @@ export function examSegments(exam) {
   return match ? match[1].split('、').filter(Boolean) : null
 }
 
-/** 本文を「。」で区切った文（「。」をふくむ）。 */
-export const sentencesOf = (body) => (String(body).match(/[^。]+。/g) ?? []).map((text) => text.trim())
+/** 本文を「。」で区切った文（「。」をふくむ）。1字の語を隠す〖 〗は外して、画面で読む文にする。 */
+export const sentencesOf = (body) => (String(body).replace(/[〖〗]/g, '').match(/[^。]+。/g) ?? []).map((text) => text.trim())
 
 export const readRewrite = () => (existsSync(REWRITE_PATH)
   ? JSON.parse(readFileSync(REWRITE_PATH, 'utf8'))
@@ -133,4 +133,4 @@ function main() {
   for (const problem of problems.slice(0, 10)) console.log(`- ${problem}`)
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) main()
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main()

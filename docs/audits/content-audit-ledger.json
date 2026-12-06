@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-05T23:25:51.569Z",
+  "auditedAt": "2026-12-06T00:20:11.141Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "5844edb9198d0241742b0dde53e70a99d9579f971c9651cc81bffde637d31926",
+    "sha256": "110cb6c7aeee441b663d70893add058dcc4730ac797081fd6bb9a52bfb4e4a83",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -304,6 +304,7 @@
       "tests/high-common-test-knowledge.test.mjs",
       "tests/high-common-test-score.test.mjs",
       "tests/high-physics.test.mjs",
+      "tests/high-point-exam-rewrite.test.mjs",
       "tests/high-school-material.test.mjs",
       "tests/high-school-social.test.mjs",
       "tests/high-social-curriculum.test.mjs",

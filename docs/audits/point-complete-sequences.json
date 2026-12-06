@@ -2,132 +2,132 @@
   "readMe": "中学の社会・理科の並べる問題ごとに、答えの並びを全部、答えの順に書いた要点の文（at）を、読んで確かめた記録。sha は問題と文の指紋。rankings は、並びを示す言い方をふくむ要点の文を読んで、並びが途中で止まっていないと判断した記録。文を変えたら読み直して node scripts/checks/point-complete-sequences.mjs --stamp。",
   "questions": {
     "chm-01-q14": {
-      "at": "2.5",
-      "sha": "3f50593df139a7c2687f24b5d013b645248ebff4202719a877db732f75d856c9"
+      "at": "2.b",
+      "sha": "b00179eb3e6756a72ad0db7dd9bac4d2cd8d41cca5a739949b964ff511b1dfee"
     },
     "chm-02-q14": {
-      "at": "4.5",
-      "sha": "3b88c36d2b25ccb2ee0f0319348f3b82fd53b53858890497c638a0f81d0c2c22"
+      "at": "4.b",
+      "sha": "ad494f8660b60c249692348d0e1151f1cd4d00d0527a0feeb7d5c3a45ae99cbd"
     },
     "chm-03-q15": {
-      "at": "1.4",
-      "sha": "ec95b1c3589cc55e56663dd6822c7b215b008770d8e4be1692bc4e07904358af"
+      "at": "1.b",
+      "sha": "c2b29b2c454fa628bd45549c0732bba16385fcad9d80aa39c764920682ffae87"
     },
     "chm-04-q14": {
-      "at": "1.4",
-      "sha": "c2f54cee1d475b3967ee37235bd70083bd23a5de98e505a623fca35a4680f271"
+      "at": "1.b",
+      "sha": "abb45960e4f758ef0bc1893593c3208573632c9602e78d1396d46f19faaa3d26"
     },
     "chm-05-q15": {
-      "at": "6.2",
-      "sha": "8e905462320203051668930a7646b9ba5dc70884d9be5149c43712f07443ae6a"
+      "at": "6.b",
+      "sha": "1d8dcfd4a5621c7ec94396a40ba55e99b76f2b277055b6271b622994f2c69642"
     },
     "chm-06-q15": {
-      "at": "5.5",
-      "sha": "7c30bcb88164ce785ee0f2ab5951eb9c99a1a089963a6676d3aa70b8cdab986b"
+      "at": "5.b",
+      "sha": "5c1ba52a5baea7386f0c6f0c189f1a2877dd963b82ab8dbd7f5b92987554a801"
     },
     "chm-07-q14": {
-      "at": "2.1",
-      "sha": "af5aa5e51f13f41d12267a8eb22ddd9a3d6690750ac10dbb8abb32d52e82822b"
+      "at": "2.b",
+      "sha": "6d26450b28fe32317193cbeadaa84ceee229535aa0a48e0554f73814f5c9d090"
     },
     "chm-08-q15": {
       "at": "6.b",
-      "sha": "dd77f7c164200d290031358c2f25caab9783ce1195d6d4176a4858ad4907f9df"
+      "sha": "c62a801036be0c9f98fecada9ff78a20769d83f1cedbcce1529deaff56585aca"
     },
     "chm-09-q15": {
-      "at": "4.4",
-      "sha": "e8ece91c3a374b8844849157d3eb8fce45beaf76f6d6e4e501f6a7be0ea023b8"
+      "at": "4.b",
+      "sha": "668ef72eaf7df960419921e582bfca6a5632f4313861120b910264696b1060c5"
     },
     "chm-10-q15": {
-      "at": "5.5",
-      "sha": "da2a8df6672ae95c1a64508b037f3e85cb65dffea245a90af95223796f6656a4"
+      "at": "5.b",
+      "sha": "c2682966331c250dbab09c138e5c9f0c9b1ea8be388b08bac4adb7a9cdbba1a6"
     },
     "chm-11-q14": {
-      "at": "3.4",
-      "sha": "d6e551a9122bed3094ce33a850e71810f61446f14905847e727bcc82e98758e7"
+      "at": "3.b",
+      "sha": "18a9d8863bba51eb52ad92a4de31cbed671519b37c5621172fcc2221010f3c0f"
     },
     "chm-12-q15": {
       "at": "4.b",
-      "sha": "39a29d66fc78058804c6b0b0da1995dce6b8dec97a06db30846144e0eeda9f7e"
+      "sha": "5e8e0bbecc0670bb935b9bf6fbd34efd9a0c328df638c51b7250d328330d8470"
     },
     "chm-13-q15": {
-      "at": "1.4",
-      "sha": "98d69319bac50cf35f6a7f672e4712828180925a6dc0c66fead66ee6ac2b9209"
+      "at": "1.b",
+      "sha": "4c4d384e5e40ff102638e8adc7d3d89aa6212ba1a236f2d2178bb81b906bb3b2"
     },
     "chm-14-q15": {
-      "at": "2.5",
-      "sha": "5b3d55a97f64ad058694cb4099337d163ef410bd971e3a15879fd26b69c57647"
+      "at": "2.b",
+      "sha": "e05496915ce51fe6fd36979ecefb63c4f0645f327fb6891becfb26d63e372616"
     },
     "chm-15-q15": {
-      "at": "2.4",
-      "sha": "9cde8f4ff536f6983ec040b736cacfa4a801005e6c962625326dcff6bad77cc4"
+      "at": "2.b",
+      "sha": "b36f94c04cdb6763f92438cd0768a7c38f9f56154d8c9f432051f060ff4a0ac0"
     },
     "chm-16-q15": {
-      "at": "5.4",
-      "sha": "42ddf72986eb51d586cad6a0fdd26752dcbbf966aead168bf4101054c6ee0428"
+      "at": "5.b",
+      "sha": "2d2be4c482b9196bd5e2af889256f714c328d669f9a144af6756c76b0df44dfd"
     },
     "chm-17-q15": {
-      "at": "4.5",
-      "sha": "95cc94a8d60c43b98d7d7c6ff91265201d2f5e299c47665bb16d6178e41c9737"
+      "at": "4.b",
+      "sha": "750233bb3f0aa0ac8c4697d06312f0c07c7d23b52dcba44994bd4bd15b9407bb"
     },
     "chm-18-q15": {
-      "at": "2.4",
-      "sha": "b65d9de4ba61e853ea437f7a1cdfafdb737bd90996a4a27fbefc438e21d51a4c"
+      "at": "2.b",
+      "sha": "24cf78865b4fc41e092e004e79cbf47a855e3980e58817623a836e81fa6f6273"
     },
     "chm-19-q15": {
-      "at": "3.4",
-      "sha": "7eb30b23043dbc55b821b3b5bb0c4e45a2548f516ff3b848c494205956cad4f6"
+      "at": "3.b",
+      "sha": "62b2dfb0008d7821e4b96d206ceb04be31cd946388a06e364433a67341e72b3c"
     },
     "chm-20-q15": {
-      "at": "2.5",
-      "sha": "e2a9a4532fdeab7be917f988a845ec82fe5e8daa7c88bdfdbe7643fed432750f"
+      "at": "2.b",
+      "sha": "08c807fdd547d30a847cbef543f7294956e8379a02b4ab910fecd57ff3d7f426"
     },
     "chm-21-q15": {
-      "at": "1.4",
-      "sha": "85da1e1c1f49b03f363593ecf29e2fa26d3c08138e08f289b034673f3805dfcf"
+      "at": "1.b",
+      "sha": "0a631eee0d985a4d226749b16c1ab01cb12667a2dffa8c44b4f95d054d680fbd"
     },
     "chm-22-q15": {
-      "at": "3.5",
-      "sha": "33121f5b9c3590e55d804c675ecba9348099e599c5c8095e80cfb606e7476694"
+      "at": "3.b",
+      "sha": "2cde36521c538361b4e5ac586a6ba90c5f423b03b368765dd4ad5190940f0385"
     },
     "chm-23-q15": {
-      "at": "3.4",
-      "sha": "a75f7027258b8d3057bcd6b86f3f511131da372f760be16b5aca6aa87c1c7203"
+      "at": "3.b",
+      "sha": "0f41fecead081b4c2a90042252f2cdcd8edf030766e2e3d191ebec94d10f4c72"
     },
     "chm-24-q15": {
-      "at": "2.4",
-      "sha": "a4389b656af1affaadfb7c8faeb42e38bf12a963b17cb46aa7298679baa0fc03"
+      "at": "2.b",
+      "sha": "8014f7385690d8123065d56cc42b68693a784738f4b6be5934ee6914ddfd121e"
     },
     "chm-25-q15": {
-      "at": "3.5",
-      "sha": "b4810423637706dda9aa288537a734ec5c5bf0393543c610635cd62272d7c38a"
+      "at": "3.b",
+      "sha": "ef6d239bdf6a5d07393dcc9f6d8fc1777ac339e699e864f45c2e4214b6d775c5"
     },
     "chm-26-q15": {
       "at": "3.b",
-      "sha": "4a5283e7f3e31ddd3f7de723d21199da2557ba326ffb5df905be69caac505c0b"
+      "sha": "08432ef9720c4e4e808a81cc5886d1fc5df01bcde7dd40e73744008cb7970c7d"
     },
     "chm-27-q15": {
-      "at": "6.6",
-      "sha": "1461d325b8b1e8b41d00b78a0987367e186b01a36c968ff5cfbeebae53b318c1"
+      "at": "6.b",
+      "sha": "7e8a7e0a16a6ebaf5d1b15335e47a7b728db5a4236e51deb9c523434a8027813"
     },
     "chm-28-q15": {
-      "at": "2.6",
-      "sha": "7cc2eb21f7d09f3610ab556b07d39d80f28dd0d68fc6538311bc22bb0fa72955"
+      "at": "2.b",
+      "sha": "828aa5d6b33b7abc07c8f6b996ff4a247a6d9fc71cd7b19cdb8360ba8b559d59"
     },
     "chm-29-q15": {
-      "at": "2.5",
-      "sha": "748aeba87c14411bd0d1709a782a3327f70d6af2507537451690c7c15961cd0d"
+      "at": "2.b",
+      "sha": "bb6578dd04ac38a195fad56739fbab320fad0ad1a8ebb6dd0bc3873e22ac1141"
     },
     "chm-30-q15": {
-      "at": "5.5",
-      "sha": "7f4a5b87308ced698602cf49bc9cb0f7ef4fa92cb9af08a8fdeda82e1298c728"
+      "at": "5.b",
+      "sha": "9c44ff62b657b4a88fac95070cc52cc0b12dc81a37e1b895656bb1f246783f42"
     },
     "chm-31-q15": {
-      "at": "3.5",
-      "sha": "5fa408f62a3d7c3fd007be0a73477eb845f466819701e6aab431f93a2e8ab069"
+      "at": "3.b",
+      "sha": "769f37d08617cd3a66b63ec16f3d1a6149455b467044df5b528bcc6f8e933619"
     },
     "chm-32-q15": {
-      "at": "1.5",
-      "sha": "de83fa3129fd627cb77f0060713d669f78c0f30e16acf6473cf4f5590b3de6c8"
+      "at": "1.b",
+      "sha": "fde30d4aab8edb82682db6d21fec47f4e74ea8976d36d75226ac52a9deb46ec8"
     },
     "civ-01-q47": {
       "at": "4.5",
@@ -558,132 +558,132 @@
       "sha": "4eebfb7aebc8a7d536b668582392b4ba1507efbc15f8ec1afe54dc2c9a75890f"
     },
     "phy-01-q15": {
-      "at": "6.3",
-      "sha": "d5fb5c6f94b40868a4834aa0d1c7c66d008b3bb51b9fce0d0ec8a8e3e9eb7756"
+      "at": "6.b",
+      "sha": "5f33334443f37440e9c83463f5b83bccd2a73522e23bc7b1db3d4d866b331cc4"
     },
     "phy-02-q15": {
-      "at": "6.3",
-      "sha": "c52d4ee8f7d73a84d1c745191e11b23a706a009d769c56234b589eaf8345c8ec"
+      "at": "6.b",
+      "sha": "997cf8a169b956696e1ae6eebd08f1583e8985f01084eb68dc1243ecfc622fd1"
     },
     "phy-03-q15": {
-      "at": "3.5",
-      "sha": "a31a541cd04e49a5eb0aa02e2fd3594be69210ed264a9fa26259270740df9b39"
+      "at": "3.b",
+      "sha": "a09c46116d2dc161550ffb95bd1b25930b2186271f8caa32332263ac58851ea1"
     },
     "phy-04-q15": {
-      "at": "5.3",
-      "sha": "52143d3ecf0159078fa6c37d23a103231b59948fdd1a46dac520c3f1ea0afda5"
+      "at": "5.b",
+      "sha": "8e953c02c4b881c326fe8d3d56c34d0731d054c6c0d6ebfa123f17e3b6d0a473"
     },
     "phy-05-q15": {
-      "at": "4.5",
-      "sha": "99426562f64c9e2145c735eccd5a5a767de100d3360b9b5850640fc446e64d76"
+      "at": "4.b",
+      "sha": "339674bd3e5e43b950aa764088259890a537432f2f1dc8dce7474926b5e1f8a0"
     },
     "phy-06-q15": {
-      "at": "5.3",
-      "sha": "4ce812feeab051548ace71075b63efa614a816c3ab11e2fcd78615e693740fe9"
+      "at": "5.b",
+      "sha": "fe248fe56e86432a3f5beb28287fab19be6421115bfcd463fd69fff6f75ec73d"
     },
     "phy-07-q15": {
-      "at": "3.3",
-      "sha": "510e1ea8af40079d96bc03896fa499d1987082572072219a8e45202946d7ac69"
+      "at": "3.b",
+      "sha": "e3fe3c309ea996744e929a381d720b04c589600c367519cde80722f5e70d94eb"
     },
     "phy-08-q15": {
-      "at": "2.5",
-      "sha": "43c69b4ab0e097e6a06ae2ea53ad2c08604dac2ea05237fd70eaef40711af4b1"
+      "at": "2.b",
+      "sha": "54cc38c14433d62167eb142d3c32c22cd8a5fbaef16600ca76ce5d9c4f070301"
     },
     "phy-09-q15": {
-      "at": "6.3",
-      "sha": "049a5689613b3ab33c37262d4b98a7342b56e052a97adc580f37ab9237ec4992"
+      "at": "6.b",
+      "sha": "826db401ebaccc1a7c771ae9bf189ca4a05aee91484949e85c6e0f74ef0653c1"
     },
     "phy-10-q15": {
-      "at": "6.4",
-      "sha": "428bd1d7987dfa20404fd0398c49e3220aa9bed4a406fc81691c4ad644ace51e"
+      "at": "6.b",
+      "sha": "6ef4e137bc224bc39958bc85eee6bcf7e656bb5bb2ab54175ce5d7640cbae208"
     },
     "phy-11-q15": {
-      "at": "5.3",
-      "sha": "311ca3735e9322d53e370dc850999ebeb4902132029ca314c513f767d602d1d9"
+      "at": "5.b",
+      "sha": "b5c832f7942231f0b88571ebfcfeca3b087cdb34ce3d0cfbabd82621ac88073a"
     },
     "phy-12-q15": {
-      "at": "6.3",
-      "sha": "043b5dd1ca82272111f2367dae816b6c2ba9ebff72a3ac1becabbad5598f7b28"
+      "at": "6.b",
+      "sha": "0e30d676a5b8c48a4fb2c445811b27ce032161abf7c3d35d55729394e72f82e3"
     },
     "phy-13-q15": {
-      "at": "4.4",
-      "sha": "f48a72d8ebb27f4f7734aec17c0c336d9b8a4938139cc91515573c987ee521d2"
+      "at": "4.b",
+      "sha": "1bfd517995833f2f0e4eaf893d05bb675c7a2b414247607c7f785baa90cbb7f0"
     },
     "phy-14-q15": {
-      "at": "2.5",
-      "sha": "7647ff0b2c3874ddcb6929f31c72dc011e51d870c8fa98c5ea9e61c90b818cf6"
+      "at": "2.b",
+      "sha": "5104f1bb4ae4a6da44bf08c58355b764f44e414fe3516cb0d09eb738cadf49fc"
     },
     "phy-15-q15": {
-      "at": "5.3",
-      "sha": "bf559d6537ee413ee0d71c731a5e6686ef676dc15577cdf19476cfbe27cc4829"
+      "at": "5.b",
+      "sha": "4ed0e4226264f31dca3f9517ef69b1eeab05b01115966cdf3ccb6c65689415bf"
     },
     "phy-16-q15": {
-      "at": "3.3",
-      "sha": "deb3891d0533d78be33896b7658bfe5a0462f69ceaf33280615183050940590c"
+      "at": "3.b",
+      "sha": "c2c43098935661582257347e0dc25c07b33dd9ec2ceeb4abcd657eb7fdd23f24"
     },
     "phy-17-q15": {
-      "at": "5.4",
-      "sha": "898c8853fd2263831a896ae7015d892b95bd9785ddc023d39c491c11855bb2ba"
+      "at": "5.b",
+      "sha": "bcd1dc9cbc12e886cb15c482ee60d3e567448907836d40fe37670a129d0ee94f"
     },
     "phy-18-q15": {
-      "at": "3.4",
-      "sha": "5d67453f456b98fca5e074196147627d16f2ef53e444d6ef60bedda1faab0c6c"
+      "at": "3.b",
+      "sha": "84e5424f5400dc56b2e8a51da0e7b864e0a8e6fa3c330d6418ca6c6615b0273e"
     },
     "phy-19-q15": {
-      "at": "4.3",
-      "sha": "2181eda0cedd786dab3825b13b228dbb6551aacc0a2ec7c7086bf9b100978ef5"
+      "at": "4.b",
+      "sha": "a20d9d55c736908780e688414dcb7dcb090da3e54bdffa12dfd5b4a6c49e506b"
     },
     "phy-20-q15": {
-      "at": "6.3",
-      "sha": "1b4b4673cb60834eb3bd35cf5b52d12a54154f376353cd20b882dbbb9d467681"
+      "at": "6.b",
+      "sha": "8df49b9fdf30441930c7cd76e9ee75994892e109624caa03dae7dc64fb350d7d"
     },
     "phy-21-q15": {
-      "at": "2.3",
-      "sha": "e957ae5c1fb53e9e52374c12c061329facaea073304179a6a52e8f53a9153974"
+      "at": "2.b",
+      "sha": "aa515d785b68cea11a0fa0ca1ace2e0b4972e18411c8c77e43dc8a86dae4aee7"
     },
     "phy-22-q15": {
-      "at": "5.3",
-      "sha": "b1840a813433f592b66fd1f3be22ba121084362e2932c8a6c07a41446732c50e"
+      "at": "5.b",
+      "sha": "9ea8a06d80d856e8f50fa124a2e0f46e10eda785ea3dffddf151672a23a56584"
     },
     "phy-23-q15": {
-      "at": "3.6",
-      "sha": "f42172bea940d6191a74e90dbd43b5d19c267d96b39dff55a8ba2aef507096ed"
+      "at": "3.b",
+      "sha": "7d2536fba0dc713d0a278feaebf1ac79a150a2304bb15b8cd36fc9e704bec495"
     },
     "phy-24-q15": {
-      "at": "4.4",
-      "sha": "363ea3f6fe504c3726e5ec5da44594475b83e0725a35bef5e4b7dcebf2ab19f4"
+      "at": "4.b",
+      "sha": "e1a87211a50e64dd8d37500b4d67e6d4d73a113137aa7c49f856f93546519be6"
     },
     "phy-25-q15": {
-      "at": "5.3",
-      "sha": "a368de332cf5f50d682d30902e128eec1137cd6a6b01d14d4644baabe47e900c"
+      "at": "5.b",
+      "sha": "bdd790fd88755e75f29a5ace705c8d61f7a5333f9d0955a1afb0f32a0169f040"
     },
     "phy-26-q15": {
-      "at": "5.3",
-      "sha": "46b0f24b7bc4a9f4240efbc37c2aa220e8c59207a772ff01a72caa68afedb495"
+      "at": "5.b",
+      "sha": "e86854af16e14827eb2dec886b505f33efac9fe1289383d3d3d57ce9ae3e6bb4"
     },
     "phy-27-q15": {
-      "at": "2.4",
-      "sha": "c66e4a9c88d94d18c621cc487c0f4b452b3fc58879c72a310233407cbc44d5f6"
+      "at": "2.b",
+      "sha": "56c53bff67a176933aff4206a2746486498e410e310dfeda249c06ae51dc50c6"
     },
     "phy-28-q15": {
-      "at": "6.3",
-      "sha": "8a33d2c1d6c549828c33c897873772e7a78a2a6d4de99ea66ceea6223ea11c50"
+      "at": "6.b",
+      "sha": "3f60b4b4ada99e0de0bdd5b5010b696614e43cfc067f22067b2ec5757bb418ca"
     },
     "phy-29-q15": {
-      "at": "2.4",
-      "sha": "edce74a7c1f289d88dc45531ada0b16c1a0f4a860a790605bea2149a06cc3026"
+      "at": "2.b",
+      "sha": "74777f56d9821b9c43619ee490e07cb7dd30d534420c4b75fcfa338e7dcfc261"
     },
     "phy-30-q15": {
-      "at": "4.4",
-      "sha": "1d589c870ad10dd1547f10382604e21795f6703f6516101f6d52cb223fbddd2b"
+      "at": "4.b",
+      "sha": "4889b79c4fbe69b94d15e59fc01a7ca6dcbfadb215221b9daf343f04481a840f"
     },
     "phy-31-q15": {
-      "at": "3.3",
-      "sha": "59bb65eaffcd552cbee04b3d321b67b039952d2e2abb1b60fe595ff0c30dcbbe"
+      "at": "3.b",
+      "sha": "71268492a53c364dbf1c222425f3f6b7b023b3b3dc445c257d5872af03271dd4"
     },
     "phy-32-q15": {
-      "at": "6.3",
-      "sha": "489b06705a923a865c109e216b9a6e6417cfa3971d93f5b5bc403bba4a4bd1eb"
+      "at": "6.b",
+      "sha": "304a5a93f9a1cef407179c817c600134bd66cfc1175a7e8e1dc80fa74f2accee"
     },
     "sc1-01-q05": {
       "at": "3.1",
@@ -1218,212 +1218,212 @@
       "sha": "c34e6eafd85a60bf5e6789ad11205dcbe4b34363a2a53b0c189e4e231cdc97d4"
     },
     "jtk-01-q12": {
-      "at": "2.1",
-      "sha": "35a707b131b105fa2182107ab97bf65f07630ae26bb79aafdb01d5e1d8cce39d"
+      "at": "2.b",
+      "sha": "1192aea88a60583e5136c10f74098fecadaeeeeed742c5431867b076b3ac3e1a"
     },
     "jtk-02-q12": {
-      "at": "4.1",
-      "sha": "8081ce03427a640f39250416972535f7efb4011222ace8d80b857c093362be20"
+      "at": "4.b",
+      "sha": "39cc905ebfc925d44d030e14c8a20835dc9ac4a5ac9650a64670e3410f61b0f1"
     },
     "jtk-03-q12": {
-      "at": "4.1",
-      "sha": "e1063a8a8c28f37814ac8bca539274f78b2e4c2cabda20775c066ef955b77dfa"
+      "at": "4.b",
+      "sha": "d1e6fde9c15c0af36137e03fff7f039248238ad64c030ba8ffe57a7e60639a3f"
     },
     "jtk-04-q12": {
-      "at": "2.1",
-      "sha": "6a22ae75567c988afcb0cf15afed0bdf985a255b862aebecdd310593097f89c3"
+      "at": "2.b",
+      "sha": "29c1c3f323648deff8aad2e992f1be6786ceaf6ecd30e5eb8e6c61075b101f02"
     },
     "jtk-05-q12": {
-      "at": "3.1",
-      "sha": "1b13b8a4393524b853ef725d2acde7d8a5fe4191bcf44746ca3eba06009d6b20"
+      "at": "3.b",
+      "sha": "c45b5b704b90fe97f2b5df333df089ac67103686d202c00bc26a6f1d395399a7"
     },
     "jtk-06-q12": {
-      "at": "4.1",
-      "sha": "33b122acb9c6ec8bd116b9f6f91367614192f58da2b78fa3e5b59fc19077bda3"
+      "at": "4.b",
+      "sha": "037b9750dbe20f7f44736aef10e8d84f96f7f03b23476fd5821e9d4e4d270119"
     },
     "jtk-07-q12": {
-      "at": "4.1",
-      "sha": "565f2000249f8f6b8b03536db60171256824a7f59a428a99c65ebcd70b51ec28"
+      "at": "4.b",
+      "sha": "e781bf3442dadc282a080ff4696dc85129020a24431c065794e3d958c2b6056b"
     },
     "jtk-08-q12": {
-      "at": "2.1",
-      "sha": "f30efb13df9c19b8faf0af22741d3a061c736849440782a4f5bba66c4a28736e"
+      "at": "2.b",
+      "sha": "79ed7a46c31bcb4c34166cfa6dc6a4f463061cc4875dba5376ca64b9a3b783ac"
     },
     "jtk-09-q12": {
-      "at": "1.2",
-      "sha": "0fe59850437ac0109a33eaea9dd26f9c47608157a7e62c74eb741476e4c5616d"
+      "at": "1.b",
+      "sha": "6d962c5c8f4198f402d0c4c4949209178c274ce253d04a3d890041945b64008b"
     },
     "jtk-10-q12": {
-      "at": "1.1",
-      "sha": "75811e29e2f5cd7fc310424349f2baddb153254f75ad3ca26f2db3e37d6c1d7f"
+      "at": "1.b",
+      "sha": "68641179887374ee7e5a91b560cf4c5276d877e95a18808ce694565c033ee1aa"
     },
     "jtk-11-q12": {
-      "at": "5.1",
-      "sha": "230625c036095d1e4bdc9c04813e3994e7573076ac4d558d26ca504489ac9288"
+      "at": "5.b",
+      "sha": "0e8d4ca298093c4740fab51efa2f4ea210d95bfccaaa1daf6e9bdb33c8bf54a4"
     },
     "jtk-12-q12": {
-      "at": "5.1",
-      "sha": "e38a412129d409144a43be6ddbc0185a95f1a4a94e1b31afaf35f8fcef807efb"
+      "at": "5.b",
+      "sha": "4e0e2c662418cfae3fe9f81510ebacf4e967df85192eae8f58bd0fcc77b7c77a"
     },
     "jtk-13-q12": {
-      "at": "3.1",
-      "sha": "20896a324966d068bb36f2d00247e847bfbd919be087f66eceb409930a3db706"
+      "at": "3.b",
+      "sha": "9d54b8025673e350b0a0f7589a1e76af0125b4c8c629cc044b04ee13abff897a"
     },
     "jtk-14-q12": {
-      "at": "5.1",
-      "sha": "0b2366f9f92af8ba555baf376758ffc030db030813f5db1efda23d8fd431f069"
+      "at": "5.b",
+      "sha": "af2c11b0a729ec6213863a09c14f45a26d7db5cca06e001f33990edff7247e12"
     },
     "jtk-15-q12": {
-      "at": "2.1",
-      "sha": "94f5f5cfa26b81ed1a64d905e80eedecc721c0f5bc2ef8d89935edbbbfb44a50"
+      "at": "2.b",
+      "sha": "889d0dde4a71bcd289ca922b56cfd5579cfbf024f9de6de223ec9ab50154ef26"
     },
     "jtk-16-q12": {
-      "at": "3.1",
-      "sha": "81605d99ed4e57375d729a77698100c950fd9b2b25de647849ba017cad365c08"
+      "at": "3.b",
+      "sha": "aa57960e2b3e6597787a465f61d321eceac00ba6dc6286290838b40ad7b06f90"
     },
     "jtk-17-q12": {
-      "at": "2.1",
-      "sha": "bed9018bcec1e0b8d341508817dd49dd7e8523e92e263408e5235d332d694830"
+      "at": "2.b",
+      "sha": "fc5dfe12a3dae0c06ae0b239cfbd446b0cc570112140a3b04b1b4045e3c5001a"
     },
     "jtk-18-q12": {
-      "at": "4.1",
-      "sha": "3bf11fe259997e61a145d05219e805aaf614c7bddec1a769159bf1d5eb7a5757"
+      "at": "4.b",
+      "sha": "7a3a7a9110922f743385017069704e9e6bca7db26b2ed371b7b8834e52fbd316"
     },
     "jtk-19-q12": {
-      "at": "2.1",
-      "sha": "413b14a138cea9da09b32a9242eb3a63b6b4118587d2244861225ef1cd32f1e8"
+      "at": "2.b",
+      "sha": "a3698983cc8491ef32e69384fc46f629048d6ccfb9c3fea6d61b2ad57ef5739f"
     },
     "jtk-20-q12": {
-      "at": "1.1",
-      "sha": "235dc4b07a926a82815701fd55ea4c1be9883f344958b33c1c0de42cc95eac96"
+      "at": "1.b",
+      "sha": "32274d3e87b683eeeadc528ed125fb11a4bea35c8c1d0009aeebc29ce77128ef"
     },
     "jtk-21-q12": {
-      "at": "1.1",
-      "sha": "e827f76eb05065e91669cef380f13dd1198ac3527d03ba17893deae8b517b36d"
+      "at": "1.b",
+      "sha": "4de9b6e1517b9e2ca3ad4fb698ecd7cd799e278cbe3da9c68f42a47ca1da6395"
     },
     "jtk-22-q12": {
-      "at": "3.1",
-      "sha": "394c12e7732f18f519fba6a8bbfa2962d0fe24870cf231f1338317b7438c5490"
+      "at": "3.b",
+      "sha": "339d6b7c8d2d50dd7951a92c97e51094202ca18249c94cbd8d2824585567b7fb"
     },
     "jtk-23-q12": {
-      "at": "3.1",
-      "sha": "430dc1e96e30d3366b664f23680169f14c7573defa30d9eae13ec6f057ac6d28"
+      "at": "3.b",
+      "sha": "84da1ccf4a93b377a581be10907c9e0394cc3a031b7626ff0afe3399a08aab3f"
     },
     "jtk-24-q12": {
-      "at": "5.1",
-      "sha": "74a95a8dccdfd8649555002447592bd2a563fcbee32a034fb53b18b7a7dc12fb"
+      "at": "5.b",
+      "sha": "fb5e92034c673d13710d81da4910a7cc9c4564099f270b905a9606edf87755da"
     },
     "jtk-25-q12": {
-      "at": "3.1",
-      "sha": "1f9523c05187aecc3fd2c90e711af7414eade087699a27971a1152a1bcc9b362"
+      "at": "3.b",
+      "sha": "c597fe6915a28cd405af1ce920f5eb8570ef6048ef73cee727f1e3ce26633ea1"
     },
     "jtk-26-q12": {
-      "at": "1.1",
-      "sha": "17506f40a7c9935dd4fecb07f84e69f1ac6bbe8653ec1f230bd51d5e78ad2b8f"
+      "at": "1.b",
+      "sha": "a13792afd7c02a2dd27e31f63c194a1ff4680d5101ddf8126a4cdd0e59947e98"
     },
     "jtk-27-q12": {
-      "at": "1.1",
-      "sha": "c7d606a5687128bed08101144af0255efcde17d808b44e10d93c609d9559c6a6"
+      "at": "1.b",
+      "sha": "18f26a3d6029d23fcb7fa4ec1d6bf6a186f27b3ed8f70298a2c816e45bb80b1c"
     },
     "jtk-28-q12": {
-      "at": "5.1",
-      "sha": "e9eee356607c2aafcdfb8884ad62614196bfac1f3de4d0ea1b729f5aebb9e0b8"
+      "at": "5.b",
+      "sha": "0ce7b33a3fd73f6ec14cb1d4d9ea0578543ed1bfdee256a08ab3b03956948306"
     },
     "jtk-29-q12": {
-      "at": "4.1",
-      "sha": "2a24f54430a07228bc043b39cefbcfca7cdded7b199bdb98127571b8d5d032e3"
+      "at": "4.b",
+      "sha": "db034b9ed5392e57f90dfbac868b8603335cd3e383cd5390d7a71fe9dce1f055"
     },
     "jtk-30-q12": {
-      "at": "3.1",
-      "sha": "a3b5aa82c5fbabe20be8139f284c000e9fa5953a436836b831fa88ac58ac1a62"
+      "at": "3.b",
+      "sha": "18d3bf8b4650f6fb616f67d5e8a5c17049b7e7866506f2b7c2155255dd56c65e"
     },
     "jtk-31-q12": {
-      "at": "2.1",
-      "sha": "5572099b3252ffca4235328fb23d9d5be34daaa44dcb570352d9a73891391b40"
+      "at": "2.b",
+      "sha": "af2817280c1fd88c19656ae49a3a67f417a073ecbdb5742eb8728b5f9f8fe3fe"
     },
     "jtk-32-q12": {
-      "at": "4.2",
-      "sha": "1d9e998b2d3d0094afe279f5a0c0eba30d6b7a888db165322fb0ea763cdf560c"
+      "at": "4.b",
+      "sha": "7d4e3d520ccae704c2586375d8e8e0990836d8d39db4503e07a9a5c6e4d62a0c"
     },
     "jtk-33-q12": {
-      "at": "4.1",
-      "sha": "1dc901da5161c49c2d90a1375678ac7b903e90807953d4da0f3a82ce55378820"
+      "at": "4.b",
+      "sha": "2c67381a309a4172aa23bdd2fdbc238bd2a3151d29e1e2ac2fd988bd5987a9ee"
     },
     "jtk-34-q12": {
-      "at": "1.1",
-      "sha": "d76aeabbb1fbccba0b971bc08988f557cca1bcb705a1886dff31b87badc47b4c"
+      "at": "1.b",
+      "sha": "4a1dbe94c9dfb5aeb97e6ba7d981826fa9a700e43d73a1586ab3f77b8822a94f"
     },
     "jtk-35-q12": {
-      "at": "1.1",
-      "sha": "f171fe552da60feb2464c5c42b0a984bfe7b19cb2517572ea5490671130c7429"
+      "at": "1.b",
+      "sha": "cc44f2471590b846dadd126e6003081cb8f7edd98019f6e0e251a55e394d806a"
     },
     "jtk-36-q12": {
-      "at": "1.1",
-      "sha": "af215e32da821e629866c99443675819a371db962fd05a722f421b513718d9f7"
+      "at": "1.b",
+      "sha": "efd1a1551530f6cd2710cba1ae69066d5786936bb432251952306f6a84eec50b"
     },
     "jtk-37-q12": {
-      "at": "6.1",
-      "sha": "59eb58bee82d1aa4f4f8c757a195b3a03a2627dc54fbf697fb335afc628470c8"
+      "at": "6.b",
+      "sha": "988ca53350b827c699b0136b90094e759487cfe7e896ab4793aa16970c2c41a7"
     },
     "jtk-38-q12": {
-      "at": "1.1",
-      "sha": "8d33f040f11b7d91a5fdc1ccfcf6398d2a6d5f54084b3239874f4e33e2f7db5f"
+      "at": "1.b",
+      "sha": "9bb9bfaa14b0d9938f8e21cf84a219f399355f385d4c1bc6a2ad19172388817f"
     },
     "jtk-39-q12": {
-      "at": "5.1",
-      "sha": "2b910ff7f8a22d6fadb4935f16e3b73a45d1f4fb87fa5b720d44f68d01cce64a"
+      "at": "5.b",
+      "sha": "fe01ea93653e3fe5a757371599087cfc1addaf7da4d56946f039761093b4c40c"
     },
     "jtk-40-q12": {
-      "at": "1.1",
-      "sha": "b0e4fbe559f47cc034eccec1115baa014766e5d476273d77f1571c4ac62ef4a8"
+      "at": "1.b",
+      "sha": "cf0b655644224b156b175a52519f082002debfb8a559b0fa4255369d800eeadf"
     },
     "jtk-41-q12": {
-      "at": "2.1",
-      "sha": "894f9765ba673aa5498df0a681d0733d87cf36943802fabf63314515e888f45a"
+      "at": "2.b",
+      "sha": "8cf7c7e1222e51fa26b646d69c807de15369aa0287638e972af663bac35169b7"
     },
     "jtk-42-q12": {
-      "at": "3.1",
-      "sha": "13033083d02d986b4739d8cd8fef49d5ab0cf3b423a950b302c161630a1c75f2"
+      "at": "3.b",
+      "sha": "c11592226c2ec1df93d2c9ebf6d74a4440c1afc8b45e13217d85404e1af162e0"
     },
     "jtk-43-q12": {
-      "at": "3.1",
-      "sha": "de3fb1e5b4c14fcbe4610974fcb5cb414ff1d8441d2b16640aab21558711ad09"
+      "at": "3.b",
+      "sha": "603bc733a32e75eda44882e25afabb12312f46b0c80c5cd6690203d451945a05"
     },
     "jtk-44-q12": {
-      "at": "3.1",
-      "sha": "4563c32bfd57a8456dc3f918eef622b90cbf6d877e5acb6cd024cd26a045f2e7"
+      "at": "3.b",
+      "sha": "0fc00b42a8ad1444c09b4f3aafbec0c194c75e321723a5b68e7b84211cd3c642"
     },
     "jtk-45-q12": {
-      "at": "2.1",
-      "sha": "474700720062e75209162b04c82c34eaff689918a8dbdad97309152e03101c8f"
+      "at": "2.b",
+      "sha": "bd4a349f54c6d5add019d019ce640628f81a5e53549c3c1bd1cc0604b591bbba"
     },
     "jtk-46-q12": {
-      "at": "2.1",
-      "sha": "2e7b387043f078f4d49fd2241455a312e6515c95ba55a7dd73b0acfceba085b8"
+      "at": "2.b",
+      "sha": "bb827e82c174572e157f25d28083b56e06a0e982bcbb6e9b3a3f9394940db534"
     },
     "jtk-47-q12": {
-      "at": "1.1",
-      "sha": "0f558512aa74f6d957f3759f28008404e9853729fa5804826e0914b5686e5e71"
+      "at": "1.b",
+      "sha": "7eabbfd9af80980e9335fdb5d147da9bcd378ae060d5c891f014a75b97f384be"
     },
     "jtk-48-q12": {
-      "at": "1.1",
-      "sha": "620d673cb8b7ecf6dd851367e645c39d5b8a0f5292b6793c8a1f9194e6c13ff9"
+      "at": "1.b",
+      "sha": "1a11d9037e9c453a430aae3299fa689a12c074cb9f75ebd0a624a09a3ceeb09c"
     },
     "jtk-49-q12": {
-      "at": "3.1",
-      "sha": "ebf18ae685c7063571fe2f14fde8a4d6479a043d0ad09774c68c0242ee0d00a0"
+      "at": "3.b",
+      "sha": "b0a98ce4c76f71db64e8858e5e93aa1171fe1e6914a39002807d842052870a55"
     },
     "jtk-50-q12": {
-      "at": "1.1",
-      "sha": "a43ad71d98a138afcafea30c0b0e48f5da87ef0c09879a425d21a95a9cbf3da2"
+      "at": "1.b",
+      "sha": "920143dbf1f2c8ff0ef775d15f1126a6f6975f50054faf2469987d3b2f5b98a2"
     },
     "jtk-51-q12": {
-      "at": "5.1",
-      "sha": "c03f12f16037be92d4f3621650c0eb6ff0c318a92620761fe6c9737566c50ddc"
+      "at": "5.b",
+      "sha": "f4295d177e85a6e45a67286e2802f00201fac90b18648029ac28acdbf04a88fc"
     },
     "jtk-52-q12": {
-      "at": "1.1",
-      "sha": "6fa647ee356aef2ab82547ed1f9ff4e977dcf45b1624a7222c79dba42040b4bd"
+      "at": "1.b",
+      "sha": "df8327841a23385a4271c15df4f229e9678fd50f1bab19a3c6c726784ee72b2e"
     },
     "gso-01-q25": {
       "at": "2.b",
@@ -1835,211 +1835,211 @@
     },
     "jtk-01-q23": {
       "at": "5.b",
-      "sha": "89a2cfc8f6a2fa79fe808c29ad497e4dea7070efab489de8de00cff607b151d1"
+      "sha": "dc868187b714e6a2ee5a511717001a449240269280da160117e4c4dd01905ba5"
     },
     "jtk-02-q23": {
       "at": "2.b",
-      "sha": "83ac21231940fd35f23003235a80097e66c67f293259262bc4b5e3adf4019b17"
+      "sha": "418f9ab7a0d8752375b3ea3d33513156286eae225042c5f78b1dd6b428d8c149"
     },
     "jtk-03-q23": {
       "at": "2.b",
-      "sha": "9d5931d37bc27c51ecf579592655ee170370e3ea3940b47b2cfa607f13995312"
+      "sha": "11ac36df3df41fa132a82fd0c74072b9c663adaac5638b4a3ba3edfd6318f7ff"
     },
     "jtk-04-q23": {
-      "at": "3.5",
-      "sha": "8224572699e5c2b31d988a7e1f42587eea6da9878f8c1b3232f22a4eef1da369"
+      "at": "3.b",
+      "sha": "9457fd140a447d40037306b1b724e7a6ad6fe1d72ed342ff60f9d26685b3c776"
     },
     "jtk-05-q23": {
       "at": "4.b",
-      "sha": "5c5f4c2a847f9ef26306456957308bc8edea4e2863ef325ae7a51afe274155a5"
+      "sha": "29c5275497bedef8266e469429137e60df1f99720a5fcae78aa6028b0ba60783"
     },
     "jtk-06-q23": {
       "at": "4.b",
-      "sha": "1c5b5018f9347f35d9fccfe016040aad493cbfd3331ab12dd3b476e72806dd03"
+      "sha": "357037f59432e599ee622504432a9048086270904795a0243d6e5f7a6ed0ab15"
     },
     "jtk-07-q23": {
-      "at": "1.2",
-      "sha": "455000cb2fff705857e6c5313009b4352bb0a6aa206105204f068a2dfdeec327"
+      "at": "1.b",
+      "sha": "121a6a9cfa483d5593fca7e960a7add069711d2817d987df0eaa10929b5d855c"
     },
     "jtk-08-q23": {
-      "at": "2.3",
-      "sha": "5832e1abc2caca17a5ab1cdcbb3d37e03a6076881cd7d9178e962f0d9fb6931b"
+      "at": "2.b",
+      "sha": "b97fc4217b208cb3cbb1367d5317fea42a0789bcc649066de861520804f1eb5f"
     },
     "jtk-09-q23": {
-      "at": "5.5",
-      "sha": "cb1bf79203c95576c50e0755e3c6635d27837d1ac00857444cff564c6a850a7e"
+      "at": "5.b",
+      "sha": "ec155cb7a715ecfc962ff0c1e13b1a91b13fd0b1d013b75adbe61cdeb104b506"
     },
     "jtk-10-q23": {
-      "at": "2.4",
-      "sha": "a1ab51f417574d1158d5d5c0de3f919e6fbe53755bbc8a215050356af415ffe6"
+      "at": "2.b",
+      "sha": "76dc8298c2d28598b00ace2638e03cef100f27d3c393c84d197f5b2beb966794"
     },
     "jtk-11-q23": {
       "at": "2.b",
-      "sha": "3b30300ab3c24c585fd07a9072c25a16774c713e6e57655f7dfda55f30cf468f"
+      "sha": "b3a3c03bf02094b5625b7a3c3d1428e0ec86f6e12b7c3dc4ebed477f144ffb43"
     },
     "jtk-12-q23": {
-      "at": "2.3",
-      "sha": "3ea1ae9971eb58758e5a5c3fbb89c3df23cc9eb8cbd2e0863c47bc2f82064d8c"
+      "at": "2.b",
+      "sha": "1a566f528ceac1b30c86142c30138e6ff9f80e054737e4920752a07553f65883"
     },
     "jtk-13-q23": {
-      "at": "1.1",
-      "sha": "9e4843d7227587e54b0ec2710d93c03d1e9d8d782b36c14072f596fea73d70e5"
+      "at": "1.b",
+      "sha": "dd04bc585e57ccb1c299ab301929f707e738a1fa18059f45717597b80082e023"
     },
     "jtk-14-q23": {
-      "at": "5.5",
-      "sha": "e9f22ccc0e2105c8d0ef30a41451958eb0862ad33d57f6032d05da1aacabc322"
+      "at": "5.b",
+      "sha": "50e1972603b1a248f43838922c43f1d0a78981d5c4c93accd34ba37ed44d9da7"
     },
     "jtk-15-q23": {
       "at": "4.b",
-      "sha": "e62d418d2c2e71630d897ab0f38228a5e37a32f810fda2d7569083b8f132c3a0"
+      "sha": "d64e6b748929f7120b33db6c9ab8eb46b76aa883f35f3ba0770ffc271bdf5f8a"
     },
     "jtk-16-q23": {
-      "at": "1.2",
-      "sha": "7ae12905a6605d003bcd8a2fab511730b5071016eef95c8beae11336a6f4ee2d"
+      "at": "1.b",
+      "sha": "9ec780950be5299b091cc49bc02c6946e2c75011109c687000c6be1e3cc9291c"
     },
     "jtk-17-q23": {
       "at": "5.b",
-      "sha": "5d64623c915ef144285964de915b62bb4d5e4d4249065808b8d8a634dcf9fb02"
+      "sha": "7098022ad9b567ec8061a8e63cbe312b3bb868595e3ae68065b87e180dab9b6a"
     },
     "jtk-18-q23": {
-      "at": "4.3",
-      "sha": "2f082bcd7c7f4aecaa8dbcc020dfbf49eb1b02b3384e6882bf760c4a188510b3"
+      "at": "4.b",
+      "sha": "56aefdd6e11bae2ae464a8946cab8587db7f2bd54f5b706c1291e7eecf34ad8d"
     },
     "jtk-19-q23": {
-      "at": "3.1",
-      "sha": "233405f72b7336eacea5002e7fd41ed06769bc1164a27c3a249a69feb19b5888"
+      "at": "3.b",
+      "sha": "620842d51384c840cd79b7df61803778f0e4077b9bd995baadee1a356be0f102"
     },
     "jtk-20-q23": {
-      "at": "2.3",
-      "sha": "da9bc37ab4549c88f1b17526a259291453d4f53dba8c975654051b7147e0deff"
+      "at": "2.b",
+      "sha": "094161813edd82d571daad3a2c86e82126cb1800aa8f53cae073dec322bdbc67"
     },
     "jtk-21-q23": {
-      "at": "4.3",
-      "sha": "549f5ee536c15b06a74d873a8fadc4f8aea82e805302e6ea80f08d370fc661c6"
+      "at": "4.b",
+      "sha": "019734ac2c11859c35329e1553c145795692bdb6c31128100e42ec6574c75507"
     },
     "jtk-22-q23": {
       "at": "4.b",
-      "sha": "3d17b67a74ca9707164668b56e3870107454d374fdc1e03565ac1c48df0b0ca6"
+      "sha": "f15c42af7bd721e4ad14ca1f12a1548f3ed9ea0325df5aeac1cbccb939b7c7bb"
     },
     "jtk-23-q23": {
-      "at": "3.2",
-      "sha": "8957fc0f73d3a2ac6b874c2bb1cf873ccd43043bbfa799cb5384358c689cc058"
+      "at": "3.b",
+      "sha": "c032a200e1d243d5618167b8ae2095db5344b6188b6069c89fb0ec70f36beb50"
     },
     "jtk-24-q23": {
       "at": "1.b",
-      "sha": "fbeca9fa39ab2c84754ccd7b0b586b164aab7fe1b16e7d0012a4d6034d485ddf"
+      "sha": "934797a3f98de5b26422eb6b7bb7fa6ce0ec124727b5cb5ca70a83234892f0b2"
     },
     "jtk-25-q23": {
       "at": "4.b",
-      "sha": "73b5a43f4e234601c73035652087504240d1ecac7ebac0f446cbec05930e74a6"
+      "sha": "c540a4f899d5b7433f85313cd25b9cb04160afa75d64dc46549040adef779cf3"
     },
     "jtk-26-q23": {
-      "at": "3.2",
-      "sha": "be08e47007a7f5925dcdfd3f203a099351b16a69c92287dbea0ebd28ad94806e"
+      "at": "3.b",
+      "sha": "44f2e6f19b61b24794c070c5b29091bc62bcf81328fbbfef3fd9bbf60c3bbee6"
     },
     "jtk-27-q23": {
       "at": "5.b",
-      "sha": "8cd545e26d7c1c5e21b1b72e2445532b324d2c7eac40b39c6acffd86c3551bf1"
+      "sha": "02c6f1cd5e4e4ed5f3575878166dc5d5e874c53711361623da6dbc7b9f9a9e54"
     },
     "jtk-28-q23": {
-      "at": "3.3",
-      "sha": "0ebbe1645500f81b1b3a9c4af5c127a25a4f07ab24e0127645f81702ee8eef3c"
+      "at": "3.b",
+      "sha": "e75241fa1810a7c85586b94bfb39e8b23f61a0a4d52752cf1552d11491b40568"
     },
     "jtk-29-q23": {
-      "at": "5.3",
-      "sha": "78446664acf9885e35d0d72015d8afa0d1e0464c481f571fe8b70da595821f49"
+      "at": "5.b",
+      "sha": "0070ce8aceb568ccac3ef946ca75ba31e53c3b617226fdc03a7eb72a7ff6d22a"
     },
     "jtk-30-q23": {
       "at": "2.b",
-      "sha": "125406bb2dd7582497c353a0cf24f1a5ef6b7274fea36c4eb0825e40a807f5c5"
+      "sha": "8c992dfeea2a34a0009fa4cfcc7f81436261a8a3ec66ec3d1f774edac687f174"
     },
     "jtk-31-q23": {
       "at": "1.b",
-      "sha": "39026a738398b9e214f684a84cf2cb1f9563a1589b40805c0c6e9039cd799d8e"
+      "sha": "4ccb00c01afcbd873ffef4cdfbb2c6029a0c1dfd271fe2b1d83f2230f3598a3b"
     },
     "jtk-32-q23": {
-      "at": "1.1",
-      "sha": "61cd3ed1a0afa7c81d3dd12a49f778b32c991696741310d932afbf6d5dbaf0e2"
+      "at": "1.b",
+      "sha": "313867309053d385142909dc5c53ac439e57cef80100a4e75c66458d0911cd88"
     },
     "jtk-33-q23": {
       "at": "5.b",
-      "sha": "d3f293a5499fa952e8bde70fd4c74173fd76d3e576803d254db6106117f099f5"
+      "sha": "cd31e52920ccad0aa3676d64d70e64b11249fc1f8365edbedc4d0d160821a1fe"
     },
     "jtk-34-q23": {
       "at": "3.b",
-      "sha": "7484122c7724a26e39ef69277540c3a5ea0e32fe6500e868f5b0248ede39f459"
+      "sha": "8f04fb9778e5b8e349bacd102906beb0f8f6acc1188207cf79e7677b934963af"
     },
     "jtk-35-q23": {
       "at": "6.b",
-      "sha": "4e24b4aef5398b9fa85b0a0569d78ed3a03523ed664444b3908a0a078dfd6118"
+      "sha": "54fff32b899b1bcf0eb970a11b7193b8943758d6da2f3eaf51103620b4be76ab"
     },
     "jtk-36-q23": {
       "at": "3.b",
-      "sha": "8479083f01dff8c3da88a2dbc0e55ff8e97237247bbc1ee210cbeb97d5de92ba"
+      "sha": "b144d99488bed2562b34ebc875e920e40ec782e5f5ddf0420ba00ba46c080b68"
     },
     "jtk-37-q23": {
       "at": "6.b",
-      "sha": "82b93df0ae5d49016ad38e99d97630faa0f0efd0b289b283b356cc8e3dce9b0c"
+      "sha": "a513f1bbe16b6f6f84793706d19409e5d81184ddc34d25c204b52fa6e82d43de"
     },
     "jtk-38-q23": {
-      "at": "5.5",
-      "sha": "3c9f1cdf4755854fc6e0b6874db87f0c9ea28971bfba9fde4037a97383ddc795"
+      "at": "5.b",
+      "sha": "8b70a57c9349e2e2ebc523d75b47a56836f7d352c5531ada2524f210b41f9820"
     },
     "jtk-39-q23": {
-      "at": "4.3",
-      "sha": "fe54df8eb69e7e6aa497a9ba8f545032cd10b36347738ec4e7f9b20a48c3af3c"
+      "at": "4.b",
+      "sha": "bca568958d46058fed9f970b3b756266f3fe33fc5353a085847069cb212c7d9a"
     },
     "jtk-40-q23": {
       "at": "2.b",
-      "sha": "000280150b39970e6fb0665924bd976aa7984ada856437fbb3d9d0ff10757210"
+      "sha": "2967b078a0c02746a3ee541a389e6602cb3bdff9deeae6adb1dffb4d52339e29"
     },
     "jtk-41-q23": {
       "at": "2.b",
-      "sha": "2bc4aba56a0a8737a402edc78b83192bb2f5acc227e85997e80ed42903d37d46"
+      "sha": "aec3a9eedc4f24eefba50336809455c53458805bea0514d6fc0d82bb52f2ed82"
     },
     "jtk-42-q23": {
       "at": "4.b",
-      "sha": "4b48044d42903e6a9e1be5a5e82c22a9a0140319c45fd42ad64c2da975ab0147"
+      "sha": "bbafa0b5bde8536aeb8f9a9ec1281e5ee313acbee1618330ade16b921199eb03"
     },
     "jtk-43-q23": {
-      "at": "5.5",
-      "sha": "31ab41fb5732929296e05dee11a958d068e9bd54981bffe53434fe63b84a890a"
+      "at": "5.b",
+      "sha": "fb2b40b246bab1873e63ab9c4bf20b2ba1dfb64a541b4c75111bdb0fef9c0b7a"
     },
     "jtk-44-q23": {
       "at": "3.b",
-      "sha": "6507a05d755eb1848bd54c76918d1ddc9a59f8bd977a7f95919b560ac724f958"
+      "sha": "84ef0ff1bf64c3d524e346ecdd831c2f24c260f2dccbd219b377c16b11ca283e"
     },
     "jtk-45-q23": {
       "at": "6.b",
-      "sha": "e5f73128863cfad89e71edd4026334adf66741b3a13e107176b0500863ee6030"
+      "sha": "815dba98064b377c813083d855e8092e4a07d4f2ba59c4673e5f2e490cd04100"
     },
     "jtk-46-q23": {
       "at": "4.b",
-      "sha": "3ce5572841cb76761eb56533b0207f9137a37e787bb648b75abf38ed61a92d47"
+      "sha": "78eaddd16e8ffd90251a1303e9f23cbd92cd2af5b3fd46710f409bddcbf99a69"
     },
     "jtk-47-q23": {
       "at": "5.b",
-      "sha": "186c5c08da4dcdcae27f77ad62d366a0c87aab22fa68309592e9e8d555228638"
+      "sha": "59fc3debe643bbd4345f171ce83a6da183c45feba5a2d99801c994b87827a150"
     },
     "jtk-48-q23": {
-      "at": "4.2",
-      "sha": "78c8a232c5606c8a227be9a745234910163ae44866fe053f50f682faff31565f"
+      "at": "4.b",
+      "sha": "9d5e7c90658568c76d4ff37fbcc67a90ad5035918002d7f7a45bec1463c1bd16"
     },
     "jtk-49-q23": {
       "at": "1.b",
-      "sha": "5a5ff92be8332b07134379fad7f7a69fa23cd79195e78eaf867b66c5a6d34263"
+      "sha": "644124a99688a1011764743d45ad584392ac90a388a2783610a92d3fa7c31a58"
     },
     "jtk-50-q23": {
-      "at": "1.4",
-      "sha": "fb621edf6e9e76b4b921334c46e5effea3239305188384240921edecf5c5a1a2"
+      "at": "1.b",
+      "sha": "4825b33c2dc24533d970b8f35ddb19a055cd0e9a52428b0f8eea1e6506888bb7"
     },
     "jtk-51-q23": {
       "at": "1.b",
-      "sha": "c82df25c0710f1df8b120832dd5d08dd1920f7fc785b0aaac1b0c8e6d4c36fce"
+      "sha": "08a6b3067cc82cbb67bd24d505c1a1610f46feba08146ad6ac828c84f86477fe"
     },
     "jtk-52-q23": {
       "at": "4.b",
-      "sha": "eb8320773cf3934f7c0f8f06e44b940529b3110b94a6bc9f52db5e24e1c00df9"
+      "sha": "574457301b385a8142c75a34065a2ee1a0e2ce7f89526ab4c0bdbd1f6d709708"
     }
   },
   "rankings": {
@@ -2259,95 +2259,122 @@
     "gtk-28:2.b:7769cf497d9b": "先住民の歴史は順に整理し、イギリス系の移民よりも前からマオリが住み、1840年にマオリとイギリスの間でワイタンギ条約が結ばれ、その後、土地をめぐる対立も起こったが、現在はマオリの文化と権利を尊重する取り組みが進められ、マオリ語は公用語の1つになっている。",
     "gtk-29:2.b:c714ec112a89": "対策は時間の順に整理し、災害が起こる前から対策を進める事前防災として、ハザードマップで危険な場所を知り、早めに避難し、災害のあとは素早く立ち直る力を高め、こうして災害で致命的な被害を受けず、素早く立ち直れる国土をつくる国土強靱化が進められている。",
     "gtk-29:5.b:ba81fa023890": "国土像の探究は、まず地域の課題を見つけて調べたい問いの形にし、次に統計・地図・聞き取りなどの資料で現状と原因を調べ、続いてほかの地域の例と比べて解決策を構想し、最後に発表やレポートで発信し、意見を受けて見直す、の順に進める。",
-    "jtk-01:2.1:dc833da5b78f": "日本列島は、まず氷期に大陸と陸続きになり、ナウマンゾウなどが渡ってくる、次に気候が暖かくなり、日本列島がほぼ現在の形になる、続いて縄文土器と弓矢が使われ、竪穴住居の集落ができる、そして水稲耕作と金属器が伝わる、の順に変わった。",
-    "jtk-02:4.1:b24236a63dfe": "中国の歴史書によると、まず倭人の社会が百余りの国に分かれ、楽浪郡に使いを送る、次に奴国の王が後漢に使いを送り、印綬を授けられる、続いて倭国王の帥升らが生口160人を献上する、そして卑弥呼が魏に使いを送る、の順に出来事が記されている。",
-    "jtk-03:4.1:8e5b727e836c": "古墳は、まず箸墓古墳のような出現期の前方後円墳がつくられる、次に大仙陵古墳のような巨大な前方後円墳がつくられる、続いて横穴式石室の群集墳が各地に広がる、そして前方後円墳が消え、大王の墓が八角墳になる、の順に移り変わった。",
-    "jtk-04:2.1:1b7950bdee21": "6世紀から7世紀初めには、まず百済から仏教が伝わる、次に蘇我馬子が物部守屋を滅ぼす、続いて推古天皇が即位する、そして小野妹子が遣隋使として国書を届ける、の順に出来事が起こった。",
-    "jtk-05:3.1:2a6cd5738c11": "7世紀には、まず乙巳の変が起こる、次に白村江の戦いが起こる、続いて壬申の乱が起こる、そして藤原京に都が移される、の順に出来事が起こった。",
-    "jtk-06:4.1:a5e31ef01bbe": "奈良時代には、まず平城京に都が移される、次に三世一身法が出される、続いて長屋王の変が起こる、そして墾田永年私財法が出される、の順に出来事が起こった。",
-    "jtk-07:4.1:64e0edab9d40": "律令国家の時代の文化では、まず古事記が完成する、次に日本書紀が完成する、続いて国分寺建立の詔が出される、そして東大寺の大仏の開眼供養が行われる、の順に出来事が続いた。",
-    "jtk-08:2.1:e633045837ec": "8世紀末から9世紀初めには、まず長岡京に都が移される、次に平安京に都が移される、続いて坂上田村麻呂が胆沢城を築く、そして平城太上天皇の変（薬子の変）が起こる、の順に出来事が起こった。",
-    "jtk-09:1.2:a001f043df92": "藤原北家の台頭では、まず承和の変が起こる、次に応天門の変が起こる、続いて菅原道真が大宰府に左遷される、そして安和の変が起こる、の順に出来事が続いた。",
-    "jtk-10:1.1:bccfa58e84de": "国風文化の時代には、まず遣唐使が停止される、次に古今和歌集が編さんされる、続いて源信が往生要集を著す、そして平等院鳳凰堂が建てられる、の順に出来事が続いた。",
-    "jtk-11:5.1:c23592062ea9": "武士の成長では、まず平将門の乱が起こる、次に平忠常の乱を源頼信がしずめる、続いて前九年合戦が起こる、そして後三年合戦が起こる、の順に出来事が続いた。",
-    "jtk-12:5.1:ce40b7179de0": "11世紀後半から12世紀には、まず後三条天皇が即位する、次に延久の荘園整理令が出される、続いて白河上皇が院政を始める、そして中尊寺金色堂が建てられる、の順に出来事が起こった。",
-    "jtk-13:3.1:013db8662b3b": "平氏の興亡では、まず保元の乱が起こる、次に平治の乱が起こる、続いて平清盛が太政大臣になる、そして壇ノ浦の戦いで平氏が滅ぶ、の順に出来事が続いた。",
-    "jtk-14:5.1:0ea7bd9cf26c": "鎌倉幕府の成立と北条氏の台頭では、まず守護・地頭の設置が認められる、次に源頼朝が征夷大将軍になる、続いて北条時政が執権になる、そして源実朝が暗殺され、源氏の将軍が途絶える、の順に出来事が続いた。",
-    "jtk-15:2.1:9689129dfa72": "鎌倉時代には、まず承久の乱が起こる、次に評定衆が置かれる、続いて御成敗式目が定められる、そして引付衆が置かれる、の順に政治のしくみが整った。",
-    "jtk-16:3.1:71468533c9d4": "モンゴル襲来と幕府の動揺では、まず文永の役が起こる、次に弘安の役が起こる、続いて霜月騒動が起こる、そして永仁の徳政令が出される、の順に出来事が続いた。",
-    "jtk-17:2.1:0691ebb546c0": "鎌倉時代の仏教では、まず法然が専修念仏を説き、浄土宗を開く、次に栄西が宋から臨済宗を伝える、続いて道元が越前に永平寺を開く、そして日蓮が『立正安国論』を著す、の順に出来事が続いた。",
-    "jtk-18:4.1:ce5197823709": "南北朝から室町時代の初めには、まず鎌倉幕府が滅ぶ、次に足利尊氏が征夷大将軍になる、続いて半済令が出される、そして南北朝の合体が実現する、の順に出来事が続いた。",
-    "jtk-19:2.1:83d8c847071f": "室町時代の中ごろから後半には、まず正長の徳政一揆が起こる、次に嘉吉の変が起こる、続いて応仁の乱が始まる、そして山城の国一揆が起こる、の順に出来事が続いた。",
-    "jtk-20:1.1:91e84b81440f": "室町時代の文化では、まず二条良基が『菟玖波集』をまとめる、次に足利義満が鹿苑寺金閣を建てる、続いて応仁の乱が始まる、そして足利義政が慈照寺銀閣を建てる、の順に出来事が続いた。",
-    "jtk-20:2.3:b19333767d6f": "室町時代の文化は、南北朝文化、北山文化、東山文化の順に栄えた。",
-    "jtk-21:1.1:473cf74125d0": "室町時代の後半から戦国時代には、まず享徳の乱が始まる、次に応仁の乱が始まる、続いて加賀の一向一揆が守護を倒す、そして伊勢宗瑞が小田原を拠点にする、の順に出来事が続いた。",
-    "jtk-22:3.1:9b6037658f54": "織田信長と豊臣秀吉の時代には、まず室町幕府が滅ぶ、次に本能寺の変が起こる、続いて刀狩令が出される、そして文禄の役が起こる、の順に出来事が続いた。",
-    "jtk-23:3.1:3ed3a3b42740": "桃山時代の文化では、まず織田信長が安土城を築き始める、次に豊臣秀吉が大坂城を築き始める、続いて北野大茶湯が開かれる、そしてヴァリニャーノが活字の印刷機を伝え、キリシタン版の出版が始まる、の順に出来事が続いた。",
-    "jtk-24:5.1:8b4a3e8bdc37": "「鎖国」は、まずスペイン船の来航を禁止する、次に日本人の海外渡航と帰国を禁止する、続いてポルトガル船の来航を禁止する、そしてオランダ商館を長崎の出島に移す、の順に進んだ。",
-    "jtk-25:3.1:e3decbe5df5a": "江戸時代の前半には、まず一国一城令、次に武家諸法度（寛永令）で参勤交代を制度化、続いて田畑永代売買禁止令、そして分地制限令の順に、統制の法令が出された。",
-    "jtk-26:1.1:2bf893270d92": "17世紀の後半から18世紀の初めには、まず慶安の変が起こる、次に殉死が禁止される、続いて武家諸法度（天和令）が出される、そして海舶互市新例が出される、の順に出来事が続いた。",
-    "jtk-27:1.1:33caceb3fd9d": "江戸時代の経済では、まず角倉了以が、京都の高瀬川を開く、次に河村瑞賢が、西廻り航路を整える、続いて宮崎安貞の『農業全書』が刊行される、そして大坂の堂島の米市場が、幕府に公認される、の順に出来事が続いた。",
-    "jtk-28:5.1:dbf2919f4b76": "元禄期には、まず井原西鶴の『好色一代男』、次に渋川春海の貞享暦が採用される、続いて近松門左衛門の『曽根崎心中』が初めて演じられる、最後に貝原益軒の『大和本草』という順に作品や学問が生まれた。",
-    "jtk-29:4.1:3ebc16909400": "18世紀には、まず徳川吉宗が将軍になり、享保の改革が始まる、次に享保の飢饉が起こる、続いて田沼意次が老中になる、そして松平定信が老中になり、寛政の改革が始まる、の順に政治が移り変わった。",
-    "jtk-30:3.1:995d1e8f4bc5": "18世紀の学問と思想では、まず大坂に懐徳堂が設けられる、次に宝暦事件で竹内式部が処罰される、続いて『解体新書』が出版される、そして本居宣長の『古事記伝』が完成する、の順に出来事が続いた。",
-    "jtk-31:2.1:d131c702dd39": "19世紀の前半には、まずフェートン号事件が起こる、次に異国船打払令が出される、続いて大塩の乱が起こる、そして水野忠邦が天保の改革を始める、の順に出来事が続いた。",
-    "jtk-32:4.2:2ab2fad7119a": "化政期には、まず『東海道中膝栗毛』の刊行が始まる、次に伊能忠敬の『大日本沿海輿地全図』が完成する、続いてシーボルト事件が起こる、そして緒方洪庵が大坂に適塾を開く、の順に出来事が続いた。",
-    "jtk-33:4.1:10032c9f69ff": "幕末には、まず日米和親条約が結ばれる、次に日米修好通商条約が結ばれる、続いて桜田門外の変が起こる、そして禁門の変が起こる、の順に出来事が続いた。",
-    "jtk-34:1.1:cb97270a0f54": "幕府の滅亡と新政府の発足では、まず薩長同盟が結ばれる、次に大政奉還が行われる、続いて王政復古の大号令が出される、そして五箇条の誓文が出される、の順に出来事が続いた。",
-    "jtk-35:1.1:cdc5618f13a4": "明治時代の初めには、まず版籍奉還が行われる、次に廃藩置県が行われる、続いて徴兵令が出され、地租改正が始まる、そして秩禄処分が行われる、の順に改革が進んだ。",
-    "jtk-36:1.1:5d350ac03fb6": "立憲国家の成立では、まず民撰議院設立建白書が出される、次に国会開設の勅諭が出される、続いて内閣制度がつくられる、そして大日本帝国憲法が発布される、の順に出来事が続いた。",
-    "jtk-37:6.1:7599ffe965b3": "日清・日露戦争のころには、まず日清戦争が始まる、次に日英同盟が結ばれる、続いてポーツマス条約が結ばれる、そして韓国併合が行われる、の順に出来事が続いた。",
-    "jtk-38:1.1:b0123c4d386b": "大正時代の前半には、まず大正政変が起こる、次に第一次世界大戦に参戦する、続いて二十一か条の要求を出す、そして米騒動が起こり、原敬内閣ができる、の順に出来事が続いた。",
-    "jtk-39:5.1:21171b676d72": "1920年代には、まず全国水平社がつくられる、次に第二次護憲運動が起こる、続いて普通選挙法が成立する、そして張作霖爆殺事件が起こる、の順に出来事が続いた。",
-    "jtk-40:1.1:05ea759f9fc5": "明治時代の産業と社会では、まず大阪紡績会社がつくられる、次に東海道線が全線開通する、続いて八幡製鉄所が操業を始める、そして工場法が定められる、の順に出来事が続いた。",
-    "jtk-41:2.1:8845fa63dd3e": "明治時代の教育と文化では、まず神仏分離令が出される、次に学制が定められる、続いて東京美術学校がつくられる、そして教育勅語が出される、の順に出来事が続いた。",
-    "jtk-42:1.1:1fc163759d4d": "明治から昭和の初めには、結核が死亡原因の上位をしめた。",
-    "jtk-42:3.1:b3771245c897": "大正時代から昭和の初めには、まず理化学研究所がつくられる、次に大学令が定められる、続いて関東大震災が起こる、そしてラジオ放送が始まる、の順に出来事が続いた。",
-    "jtk-43:3.1:1bc87821a88d": "1920年代から1930年代の初めには、まず戦後恐慌が起こる、次に金融恐慌が起こる、続いて世界恐慌が始まる、そして金輸出再禁止が行われる、の順に経済が動いた。",
-    "jtk-43:5.b:934b8a82a09d": "円の値打ちが大きく下がって円安になったので、綿織物などの輸出が大きくのび、1933年には、綿織物の輸出量がイギリスをぬいて世界第1位になった。",
-    "jtk-44:3.1:2b3349fbd031": "1930年代の前半には、まず満洲事変が始まる、次に五・一五事件が起こる、続いて国際連盟からの脱退を通告する、そして二・二六事件が起こる、の順に出来事が続いた。",
-    "jtk-45:2.1:6e1b9d187909": "1937年から1942年には、まず盧溝橋事件が起こる、次に国家総動員法が定められる、続いて日独伊三国同盟が結ばれる、そしてミッドウェー海戦が行われる、の順に出来事が続いた。",
-    "jtk-46:2.1:f47d1c791f8b": "占領期の改革では、まず五大改革の指令が出される、次に極東国際軍事裁判が始まる、続いて日本国憲法が公布される、そして教育基本法が定められる、の順に出来事が続いた。",
-    "jtk-47:1.1:83eb8ab6f270": "冷戦の開始から講和までには、まず中華人民共和国が成立する、次に朝鮮戦争が始まる、続いてサンフランシスコ平和条約が結ばれる、そして日本が国際連合に加盟する、の順に出来事が続いた。",
-    "jtk-48:1.1:e00ff8c13af3": "1950年代から1970年代の初めには、まず55年体制が成立する、次に新安保条約が結ばれる、続いて日韓基本条約が結ばれる、そして沖縄が返還される、の順に出来事が続いた。",
-    "jtk-49:1.b:ec601891c265": "1968年には、日本の国民総生産（GNP）は、資本主義の国の中でアメリカに次いで第2位になった。",
-    "jtk-49:1.2:a3fada546e15": "1968年には、国民総生産が資本主義の国で第2位になった。",
-    "jtk-49:3.1:387d26d8c559": "高度経済成長の時期には、まず経済白書が「もはや戦後ではない」と記す、次に農業基本法が定められる、続いて東海道新幹線が開通する、そして環境庁が設けられる、の順に出来事が続いた。",
-    "jtk-50:1.1:740ddbaf1bdb": "1970年代から1980年代には、まずニクソン＝ショックが起こる、次に第1次石油危機が起こる、続いてプラザ合意が結ばれる、そして消費税が導入される、の順に出来事が続いた。",
-    "jtk-51:5.1:c81f24bb1aed": "冷戦の終結から2000年代には、まずベルリンの壁が崩される、次に55年体制が終わる、続いて阪神・淡路大震災が起こる、そして日朝首脳会談が行われる、の順に出来事が続いた。",
-    "jtk-52:1.1:37a0b1468884": "探究は、まず問いを立てる、次に資料を集める、続いて資料を読み取って考察する、最後に根拠を示してまとめ、発表する、の順に進める。",
-    "phy-01:1.2:e658d0f47d13": "2.0m と 3.15m の和は、足し算なので末位が最も高い 2.0 の小数第1位にそろえて 5.2m とする。",
-    "phy-01:6.3:b86affe05d92": "記録タイマーで速さの変わり方を調べるには、テープに打点し、重なった打点を除いて5打点ごとに切り、時間の順に台紙に貼り、長さを10倍して0.1sごとの平均の速さを求める。",
-    "phy-02:6.3:74ab8534dd61": "危険に気づいてから止まるまでは、気づく → 反応時間の間はそのままの速さで進む（空走距離）→ ブレーキがききはじめて一定の加速度で減速する（制動距離）→ 止まる、の順に進む。",
-    "phy-07:3.3:7ace49f08af6": "熱量計の実験では、水の温度を測る → 温めた金属の温度を測る → 金属を水に入れてかき混ぜる → 一定になった温度を読む → 熱量の保存の式から比熱を計算する、の順に進める。",
-    "phy-12:4.2:2d04bb909a28": "透過力の大きい順に並べると、γ線、β線、α線の順になる。",
-    "phy-17:5.4:43064b56ce99": "ばね振り子は、端で静止 → 中心へ速さを増す → 中心で速さが最大 → 離れながら速さが減る → 反対側の端で一瞬止まる、の順に動き、ここまでが半周期である。",
-    "phy-23:3.6:4d81b0c3789f": "凸レンズに物体を遠くから近づけると、像は、小さい倒立実像 → 同じ大きさの倒立実像 → 大きい倒立実像 → 最後は正立の虚像、の順に変わる。",
-    "phy-30:4.4:b32ac00bec73": "LC回路では、電荷がたまって電流0 → 放電して電流が増える → 電荷0で電流が最大 → 自己誘導で電流が流れ続けて逆向きに充電 → 充電しきって電流が0、の順に進む。",
-    "phy-32:6.3:d3042b269f36": "原子の構造は、トムソンの電子の発見、ラザフォードの原子核の発見、ボーアのエネルギー準位の考え、クォークの発見、の順に明らかになった。",
-    "chm-01:2.4:97788c8845cb": "原油は分留で、沸点の低い順に石油ガス・ナフサ・灯油・軽油などに分けられる。",
-    "chm-03:1.4:f724334edd63": "原子をつくる粒子は、電子（1897年、トムソン）、原子核（1911年、ラザフォード）、中性子（1932年、チャドウィック）の順に見つかった。",
-    "chm-04:1.2:b273e4dd3f02": "電子は、ふつう内側の電子殻から順に入っていく。",
-    "chm-04:1.4:26fd6d08215e": "電子殻は、原子核に近いものから順にK殻・L殻・M殻・N殻と並ぶ。",
-    "chm-04:4.b:2822367c7fdd": "元素を原子番号の順に並べ、性質の似た元素が縦の列にそろうようにした表を周期表という。",
-    "chm-05:6.2:ad7b0354e26c": "ネオンと同じ電子配置のイオンを大きい順に並べると、O²⁻・F⁻・Na⁺・Mg²⁺・Al³⁺ になる。",
-    "chm-06:5.5:a4de6653596e": "電気陰性度は、フッ素 F、酸素 O、窒素 N、炭素 C、水素 H の順に小さくなる。",
-    "chm-07:2.1:a7f0ad8a415c": "ハロゲンの単体の沸点は、F₂ ＜ Cl₂ ＜ Br₂ ＜ I₂ の順に高くなる。",
+    "jtk-01:2.b:31bfe8bda156": "日本列島は、氷期に大陸と陸続きになりナウマンゾウなどが渡ってくる、気候が暖かくなり日本列島がほぼ現在の形になる、縄文土器と弓矢が使われ竪穴住居の集落ができる、水稲耕作と金属器が伝わる、の順に変わった。",
+    "jtk-01:5.b:7fe4f8a2ec2f": "日本の歴史は、使われた道具や墓のちがいなどで時代を区分してきたので、旧石器時代、縄文時代、弥生時代、古墳時代の順に区分される。",
+    "jtk-02:2.b:9c791f26fe47": "弥生時代の人々は、低地の湿田や、のちには水はけを調節できる乾田で稲をつくり、くわやすきで田を耕す、石包丁で稲穂をつみとる、高床倉庫に保存する、という順に作業した。",
+    "jtk-02:4.b:4d1ca5e19e32": "中国の歴史書によると、倭人の社会が百余りの国に分かれて楽浪郡に使いを送る、奴国の王が後漢に使いを送り印綬を授けられる、倭国王の帥升らが生口160人を献上する、卑弥呼が魏に使いを送る、の順に出来事が記されている。",
+    "jtk-03:4.b:02c5904c1954": "古墳は、箸墓古墳のような出現期の前方後円墳がつくられる、大仙陵古墳のような巨大な前方後円墳がつくられる、横穴式石室の群集墳が各地に広がる、前方後円墳が消え大王の墓が八角墳になる、の順に移り変わった。",
+    "jtk-04:2.b:e0b447f45cb4": "6世紀から7世紀初めには、百済から仏教が伝わる、蘇我馬子が物部守屋を滅ぼす、推古天皇が即位する、小野妹子が遣隋使として国書を届ける、の順に出来事が起こった。",
+    "jtk-05:3.b:c5e9bd3bb3af": "7世紀には、乙巳の変が起こる、白村江の戦いが起こる、壬申の乱が起こる、藤原京に都が移される、の順に出来事が起こった。",
+    "jtk-06:4.b:5d1287683224": "政治の中心の人物は順に、藤原不比等、皇族の長屋王、藤原四子、橘諸兄と移り、729年に不比等の4人の子が長屋王を自殺に追いこみ（長屋王の変）、藤原四子は妹の光明子を聖武天皇の皇后にしたが、天然痘の流行で4人とも亡くなった。",
+    "jtk-06:4.b:dbd234d320ee": "奈良時代には、平城京に都が移される、三世一身法が出される、長屋王の変が起こる、墾田永年私財法が出される、の順に出来事が起こった。",
+    "jtk-07:1.b:cc836ffc0f74": "文化は、7世紀前半の飛鳥文化、7世紀後半の白鳳文化、8世紀の天平文化の順に栄え、白鳳文化は唐の初めの文化、天平文化は唐の盛期の文化の影響を強く受けた。",
+    "jtk-07:4.b:1e9e2272b252": "律令国家の時代の文化では、古事記が完成する、日本書紀が完成する、国分寺建立の詔が出される、東大寺の大仏の開眼供養が行われる、の順に出来事が続いた。",
+    "jtk-08:2.b:bf001e3db925": "8世紀末から9世紀初めには、長岡京に都が移される、平安京に都が移される、坂上田村麻呂が胆沢城を築く、平城太上天皇の変（薬子の変）が起こる、の順に出来事が起こった。",
+    "jtk-09:1.b:3bd2fb09d30b": "他氏を退けた事件は順に、842年の承和の変で伴健岑・橘逸勢らが退けられ、866年の応天門の変で大納言の伴善男が流されて良房が正式に摂政になり、901年に菅原道真が大宰府に左遷され、969年の安和の変で源高明が左遷された、と並べる。",
+    "jtk-09:5.b:c2f9ddaaeb7d": "東アジアの変化は年代の順に整理し、907年に唐が滅び、926年に契丹（遼）が渤海を滅ぼし、高麗が935年に新羅を滅ぼして936年に朝鮮半島を統一し、960年に宋（北宋）が中国を統一した。",
+    "jtk-10:1.b:2fd20bfd05f2": "国風文化の時代には、遣唐使が停止される、古今和歌集が編さんされる、源信が往生要集を著す、平等院鳳凰堂が建てられる、の順に出来事が続いた。",
+    "jtk-11:2.b:07fadbd54c46": "寄進の流れは開発領主→領家→本家の順で、寄進を受けた者を領家、さらにその上の寄進先を本家とよび、開発領主は土地を寄進したあとも、荘官として現地の支配を続けた点を区別する。",
+    "jtk-11:5.b:3ff6ece0eb06": "東国の戦いは年代の順に、まず平将門の乱が起こる、次に平忠常の乱を源頼信がしずめる、続いて前九年合戦が起こる、そして後三年合戦が起こる、の順に出来事が続いた。",
+    "jtk-12:5.b:ce40b7179de0": "11世紀後半から12世紀には、まず後三条天皇が即位する、次に延久の荘園整理令が出される、続いて白河上皇が院政を始める、そして中尊寺金色堂が建てられる、の順に出来事が起こった。",
+    "jtk-13:1.b:dcf1f9c7975b": "系図では親子の順をおさえ、伊勢平氏は、平正盛が白河上皇に、平忠盛が鳥羽上皇に仕え、平清盛が太政大臣にまで上った。",
+    "jtk-13:3.b:013db8662b3b": "平氏の興亡では、まず保元の乱が起こる、次に平治の乱が起こる、続いて平清盛が太政大臣になる、そして壇ノ浦の戦いで平氏が滅ぶ、の順に出来事が続いた。",
+    "jtk-14:5.b:394627f7f45d": "年表では、まず守護・地頭の設置が認められる、次に源頼朝が征夷大将軍になる、続いて北条時政が執権になる、そして源実朝が暗殺され、源氏の将軍が途絶える、の順に出来事が続いた。",
+    "jtk-15:2.b:9689129dfa72": "鎌倉時代には、まず承久の乱が起こる、次に評定衆が置かれる、続いて御成敗式目が定められる、そして引付衆が置かれる、の順に政治のしくみが整った。",
+    "jtk-16:1.b:a2e9034e5c61": "年代の順は、13世紀の初めにチンギス＝ハンが統一し、1271年に国号を元と定め、1274年に文永の役が起こり、1279年に元が南宋を滅ぼした、と並べる。",
+    "jtk-16:3.b:9af0b09cdb19": "年表では、まず文永の役が起こる、次に弘安の役が起こる、続いて霜月騒動が起こる、そして永仁の徳政令が出される、の順に出来事が続いた。",
+    "jtk-17:2.b:0691ebb546c0": "鎌倉時代の仏教では、まず法然が専修念仏を説き、浄土宗を開く、次に栄西が宋から臨済宗を伝える、続いて道元が越前に永平寺を開く、そして日蓮が『立正安国論』を著す、の順に出来事が続いた。",
+    "jtk-18:4.b:d0bdc1c68b68": "年代の順は、1391年に明徳の乱、1392年に南北朝の合体、1399年に応永の乱があり、1401年に義満は明に使いを送った、と並べる。",
+    "jtk-18:4.b:ce5197823709": "南北朝から室町時代の初めには、まず鎌倉幕府が滅ぶ、次に足利尊氏が征夷大将軍になる、続いて半済令が出される、そして南北朝の合体が実現する、の順に出来事が続いた。",
+    "jtk-19:2.b:83d8c847071f": "室町時代の中ごろから後半には、まず正長の徳政一揆が起こる、次に嘉吉の変が起こる、続いて応仁の乱が始まる、そして山城の国一揆が起こる、の順に出来事が続いた。",
+    "jtk-19:3.b:d8a2905c5f86": "将軍の順は、4代の足利義持、6代の足利義教、8代の足利義政と続き、嘉吉の徳政一揆は嘉吉の変の直後に起こったと前後をおさえる。",
+    "jtk-20:1.b:91e84b81440f": "室町時代の文化では、まず二条良基が『菟玖波集』をまとめる、次に足利義満が鹿苑寺金閣を建てる、続いて応仁の乱が始まる、そして足利義政が慈照寺銀閣を建てる、の順に出来事が続いた。",
+    "jtk-20:2.b:d3f76f224419": "北山文化ははなやかさが特色で、東山文化は禅宗の精神を受けた簡素で落ち着いた美しさが特色であり、室町時代の文化は、南北朝文化、北山文化、東山文化の順に栄えた。",
+    "jtk-21:1.b:65bb0fd8ea4e": "年表では、まず享徳の乱が始まる、次に応仁の乱が始まる、続いて加賀の一向一揆が守護を倒す、そして伊勢宗瑞が小田原を拠点にする、の順に出来事が続いた。",
+    "jtk-22:3.b:9b6037658f54": "織田信長と豊臣秀吉の時代には、まず室町幕府が滅ぶ、次に本能寺の変が起こる、続いて刀狩令が出される、そして文禄の役が起こる、の順に出来事が続いた。",
+    "jtk-23:3.b:3ed3a3b42740": "桃山時代の文化では、まず織田信長が安土城を築き始める、次に豊臣秀吉が大坂城を築き始める、続いて北野大茶湯が開かれる、そしてヴァリニャーノが活字の印刷機を伝え、キリシタン版の出版が始まる、の順に出来事が続いた。",
+    "jtk-24:1.b:8f4e09d57229": "年代の順は、関ヶ原の戦い→征夷大将軍になる→将軍の職を秀忠に譲る→大坂の陣で、こうして戦乱の時代は終わり、平和な時代が始まった（元和偃武）。",
+    "jtk-24:5.b:8b4a3e8bdc37": "「鎖国」は、まずスペイン船の来航を禁止する、次に日本人の海外渡航と帰国を禁止する、続いてポルトガル船の来航を禁止する、そしてオランダ商館を長崎の出島に移す、の順に進んだ。",
+    "jtk-25:3.b:efb5debfd166": "江戸時代の前半には、一国一城令、武家諸法度（寛永令）での参勤交代の制度化に続き、田畑永代売買禁止令、そのあと分地制限令の順に、統制の法令が出された。",
+    "jtk-25:4.b:3c3a9dd1ac0b": "町に土地と家屋敷をもつ家持が町の正式な構成員で、家持にくらべ、地借、さらに店借の順に町での立場が弱く、土地を借りて家を建てる地借や、家を借りて住む店借は、町の運営に加われなかった。",
+    "jtk-26:1.b:f335db203623": "年表では、まず慶安の変が起こる、次に殉死が禁止される、続いて武家諸法度（天和令）が出される、そして海舶互市新例が出される、の順に出来事が続いた。",
+    "jtk-27:1.b:33caceb3fd9d": "江戸時代の経済では、まず角倉了以が、京都の高瀬川を開く、次に河村瑞賢が、西廻り航路を整える、続いて宮崎安貞の『農業全書』が刊行される、そして大坂の堂島の米市場が、幕府に公認される、の順に出来事が続いた。",
+    "jtk-28:5.b:dbf2919f4b76": "元禄期には、まず井原西鶴の『好色一代男』、次に渋川春海の貞享暦が採用される、続いて近松門左衛門の『曽根崎心中』が初めて演じられる、最後に貝原益軒の『大和本草』という順に作品や学問が生まれた。",
+    "jtk-29:4.b:1face20eb809": "しかし、わいろが横行したとの批判が強まり、1782年からの天明の飢饉で百姓一揆や打ちこわしが多発する中、意次は失脚し、18世紀には、まず徳川吉宗が将軍になり、享保の改革が始まる、次に享保の飢饉が起こる、続いて田沼意次が老中になる、そして松平定信が老中になり、寛政の改革が始まる、の順に政治が移り変わった。",
+    "jtk-30:3.b:995d1e8f4bc5": "18世紀の学問と思想では、まず大坂に懐徳堂が設けられる、次に宝暦事件で竹内式部が処罰される、続いて『解体新書』が出版される、そして本居宣長の『古事記伝』が完成する、の順に出来事が続いた。",
+    "jtk-31:1.b:fa874058215c": "年代の順は、ラクスマンが根室に来る→レザノフが長崎に来る→フェートン号事件が起こるで、1808年にイギリスの軍艦がオランダ船を追って長崎に侵入した事件をフェートン号事件という。",
+    "jtk-31:2.b:d131c702dd39": "19世紀の前半には、まずフェートン号事件が起こる、次に異国船打払令が出される、続いて大塩の乱が起こる、そして水野忠邦が天保の改革を始める、の順に出来事が続いた。",
+    "jtk-32:4.b:2ab2fad7119a": "化政期には、まず『東海道中膝栗毛』の刊行が始まる、次に伊能忠敬の『大日本沿海輿地全図』が完成する、続いてシーボルト事件が起こる、そして緒方洪庵が大坂に適塾を開く、の順に出来事が続いた。",
+    "jtk-33:4.b:10032c9f69ff": "幕末には、まず日米和親条約が結ばれる、次に日米修好通商条約が結ばれる、続いて桜田門外の変が起こる、そして禁門の変が起こる、の順に出来事が続いた。",
+    "jtk-33:5.b:b618a72bd0d5": "順は生麦事件、次に薩英戦争、そして八月十八日の政変で、1864年、長州藩は京都に攻めのぼったが敗れ（禁門の変）、幕府は長州征討（第1次）を行い、同じ年、イギリス・フランス・アメリカ・オランダの4か国の艦隊が下関を砲撃した（四国艦隊下関砲撃事件）。",
+    "jtk-34:1.b:2d4399327d01": "年表では、まず薩長同盟が結ばれる、次に大政奉還が行われる、続いて王政復古の大号令が出される、そして五箇条の誓文が出される、の順に出来事が続いた。",
+    "jtk-35:1.b:cdc5618f13a4": "明治時代の初めには、まず版籍奉還が行われる、次に廃藩置県が行われる、続いて徴兵令が出され、地租改正が始まる、そして秩禄処分が行われる、の順に改革が進んだ。",
+    "jtk-35:6.b:59c4dbb4a189": "年代の順は、日清修好条規が結ばれ、次に明治六年の政変が起こり、そのあと樺太・千島交換条約が結ばれる、である。",
+    "jtk-36:1.b:5d350ac03fb6": "立憲国家の成立では、まず民撰議院設立建白書が出される、次に国会開設の勅諭が出される、続いて内閣制度がつくられる、そして大日本帝国憲法が発布される、の順に出来事が続いた。",
+    "jtk-37:6.b:d4551e6020cd": "順は第2次日韓協約→第3次日韓協約→韓国併合で、1907年の第3次日韓協約では、韓国の内政の権限もにぎり、韓国の軍隊を解散させたので、韓国の人々は義兵運動で抵抗した。",
+    "jtk-37:6.b:7599ffe965b3": "日清・日露戦争のころには、まず日清戦争が始まる、次に日英同盟が結ばれる、続いてポーツマス条約が結ばれる、そして韓国併合が行われる、の順に出来事が続いた。",
+    "jtk-38:1.b:b0123c4d386b": "大正時代の前半には、まず大正政変が起こる、次に第一次世界大戦に参戦する、続いて二十一か条の要求を出す、そして米騒動が起こり、原敬内閣ができる、の順に出来事が続いた。",
+    "jtk-39:5.b:21171b676d72": "1920年代には、まず全国水平社がつくられる、次に第二次護憲運動が起こる、続いて普通選挙法が成立する、そして張作霖爆殺事件が起こる、の順に出来事が続いた。",
+    "jtk-40:1.b:05ea759f9fc5": "明治時代の産業と社会では、まず大阪紡績会社がつくられる、次に東海道線が全線開通する、続いて八幡製鉄所が操業を始める、そして工場法が定められる、の順に出来事が続いた。",
+    "jtk-40:2.b:d910372e50d7": "変化の順は座繰製糸から、器械製糸の広まりをへて、世界最大の生糸の輸出国になるで、1909年には、日本は世界最大の生糸の輸出国になった。",
+    "jtk-41:2.b:52c0e4a99c41": "1890年には教育勅語が出され、忠君愛国などの道徳が教育の基本とされ、制度の順は、学制、次に教育令、そして学校令のあとに教育勅語である。",
+    "jtk-41:2.b:8845fa63dd3e": "明治時代の教育と文化では、まず神仏分離令が出される、次に学制が定められる、続いて東京美術学校がつくられる、そして教育勅語が出される、の順に出来事が続いた。",
+    "jtk-42:1.b:1729a42c695c": "一方で、明治から昭和の初めには、結核が死亡原因の上位をしめた。",
+    "jtk-42:3.b:b3771245c897": "大正時代から昭和の初めには、まず理化学研究所がつくられる、次に大学令が定められる、続いて関東大震災が起こる、そしてラジオ放送が始まる、の順に出来事が続いた。",
+    "jtk-43:1.b:4f95b9771962": "恐慌は年代の順に、1920年の戦後恐慌、1927年の金融恐慌、1930年からの昭和恐慌と並べ、それぞれのきっかけを区別する。",
+    "jtk-43:3.b:1bc87821a88d": "1920年代から1930年代の初めには、まず戦後恐慌が起こる、次に金融恐慌が起こる、続いて世界恐慌が始まる、そして金輸出再禁止が行われる、の順に経済が動いた。",
+    "jtk-43:5.b:1bb084402b10": "円の値打ちが下がって円安になり、日本の商品が外国で安くなったから、綿織物などの輸出が大きくのび、1933年には、綿織物の輸出量がイギリスをぬいて世界第1位になったが、イギリスなどは、日本が国内の労働者の低い賃金で安く売っていると批判した（ソーシャル・ダンピング）。",
+    "jtk-43:5.b:46eb05aa5b59": "年代の順は、1930年に金解禁、1931年に金の輸出の再禁止が行われ、1933年には綿織物の輸出が世界一になった、と並べる。",
+    "jtk-44:3.b:cc557ddb3be8": "順は三月事件・十月事件、次に血盟団事件、そして五・一五事件で、事件のあと、海軍の大将の斎藤実が挙国一致の内閣を組織し、1924年から続いた政党内閣の時代が終わった。",
+    "jtk-44:3.b:2b3349fbd031": "1930年代の前半には、まず満洲事変が始まる、次に五・一五事件が起こる、続いて国際連盟からの脱退を通告する、そして二・二六事件が起こる、の順に出来事が続いた。",
+    "jtk-45:2.b:6e1b9d187909": "1937年から1942年には、まず盧溝橋事件が起こる、次に国家総動員法が定められる、続いて日独伊三国同盟が結ばれる、そしてミッドウェー海戦が行われる、の順に出来事が続いた。",
+    "jtk-45:6.b:431fabe27543": "年代の順は、東京大空襲、次に沖縄戦、そのあと広島への原子爆弾の投下、最後にポツダム宣言の受諾で、日本は8月14日に受諾を決め、8月15日に天皇がラジオ放送で国民に知らせ、9月2日に降伏文書に調印した。",
+    "jtk-46:2.b:4f8a20637254": "年代の順は、まず五大改革の指令が出される、次に極東国際軍事裁判が始まる、続いて日本国憲法が公布される、そして教育基本法が定められる、の順に出来事が続いた。",
+    "jtk-46:4.b:ad4d7655a6dc": "労働三法は、労働組合法、次に労働関係調整法、そして労働基準法の順に定められ、労働条件の最低の基準を定めたのは労働基準法（1947年）で、労働関係調整法（1946年）は争議の調整のしくみを定めたと区別する。",
+    "jtk-47:1.b:83eb8ab6f270": "冷戦の開始から講和までには、まず中華人民共和国が成立する、次に朝鮮戦争が始まる、続いてサンフランシスコ平和条約が結ばれる、そして日本が国際連合に加盟する、の順に出来事が続いた。",
+    "jtk-47:5.b:3350d3ef2cb9": "順は日華平和条約、次に日ソ共同宣言、そして国際連合への加盟で、日ソ共同宣言では、平和条約を結んだあとに、歯舞群島と色丹島を日本に引きわたすことが約束されたが、平和条約は今も結ばれていない。",
+    "jtk-48:1.b:e00ff8c13af3": "1950年代から1970年代の初めには、まず55年体制が成立する、次に新安保条約が結ばれる、続いて日韓基本条約が結ばれる、そして沖縄が返還される、の順に出来事が続いた。",
+    "jtk-49:1.b:f7a6b8054116": "好景気は年代の順に、神武景気、次に岩戸景気、続いてオリンピック景気、そしていざなぎ景気で、1955年からの神武景気、1958年からの岩戸景気、1960年代の前半のオリンピック景気に続き、1965年から始まった好景気をいざなぎ景気という。",
+    "jtk-49:1.b:eda20f651ac7": "好景気が続いて生産が大きくのびたので、1968年には、国民総生産（GNP）が資本主義の国でアメリカに次ぐ第2位になった。",
+    "jtk-49:3.b:387d26d8c559": "高度経済成長の時期には、まず経済白書が「もはや戦後ではない」と記す、次に農業基本法が定められる、続いて東海道新幹線が開通する、そして環境庁が設けられる、の順に出来事が続いた。",
+    "jtk-50:1.b:c1fe27e53888": "為替相場は順に、1ドル＝360円の固定相場から、1971年の末に1ドル＝308円になり、1973年に、為替相場が市場で決まる変動相場制に移った、と区別する。",
+    "jtk-50:1.b:740ddbaf1bdb": "1970年代から1980年代には、まずニクソン＝ショックが起こる、次に第1次石油危機が起こる、続いてプラザ合意が結ばれる、そして消費税が導入される、の順に出来事が続いた。",
+    "jtk-51:1.b:883109344384": "年代の順は、ベルリンの壁が崩される→マルタ会談→東西ドイツが統一される→ソ連が解体するで、1991年に、ソビエト連邦がなくなり、ロシアなどの国々に分かれたことをソ連の解体という。",
+    "jtk-51:5.b:c81f24bb1aed": "冷戦の終結から2000年代には、まずベルリンの壁が崩される、次に55年体制が終わる、続いて阪神・淡路大震災が起こる、そして日朝首脳会談が行われる、の順に出来事が続いた。",
+    "jtk-52:1.b:37a0b1468884": "探究は、まず問いを立てる、次に資料を集める、続いて資料を読み取って考察する、最後に根拠を示してまとめ、発表する、の順に進める。",
+    "jtk-52:4.b:195c6d68a37d": "年代の順は、関東大震災→伊勢湾台風→阪神・淡路大震災→東日本大震災で、1923年の関東大震災、1959年の伊勢湾台風、1995年の阪神・淡路大震災、2011年の東日本大震災と、大きな災害が起こるたびに、防災のしくみが見直されてきた。",
+    "phy-01:1.b:df8abbce3ef3": "2.0m と 3.15m の和は、2.0 の小数第1位にそろえて 5.2m とし、2.4m × 1.25m の積は、有効数字2桁にそろえて 3.0m² とする。",
+    "phy-01:6.b:b86affe05d92": "記録タイマーで速さの変わり方を調べるには、テープに打点し、重なった打点を除いて5打点ごとに切り、時間の順に台紙に貼り、長さを10倍して0.1sごとの平均の速さを求める。",
+    "phy-02:6.b:74ab8534dd61": "危険に気づいてから止まるまでは、気づく → 反応時間の間はそのままの速さで進む（空走距離）→ ブレーキがききはじめて一定の加速度で減速する（制動距離）→ 止まる、の順に進む。",
+    "phy-07:3.b:7ace49f08af6": "熱量計の実験では、水の温度を測る → 温めた金属の温度を測る → 金属を水に入れてかき混ぜる → 一定になった温度を読む → 熱量の保存の式から比熱を計算する、の順に進める。",
+    "phy-11:6.b:7657331e0145": "電磁波は波長の長い順に、電波、次に赤外線、そして可視光線、さらに紫外線、その先にX線と並び、X線よりさらに短いγ線まであり、人の目に見えるのは可視光線で、波長は約 380nm〜770nm である。",
+    "phy-12:4.b:f7cd1102d0f9": "α線は電離作用が強くすぐにエネルギーを失うので紙1枚で止まるが、γ線を止めるには厚い鉛やコンクリートが要り、透過力の大きい順に並べると、γ線、β線、α線の順になる。",
+    "phy-17:5.b:43064b56ce99": "ばね振り子は、端で静止 → 中心へ速さを増す → 中心で速さが最大 → 離れながら速さが減る → 反対側の端で一瞬止まる、の順に動き、ここまでが半周期である。",
+    "phy-23:3.b:4d81b0c3789f": "凸レンズに物体を遠くから近づけると、像は、小さい倒立実像 → 同じ大きさの倒立実像 → 大きい倒立実像 → 最後は正立の虚像、の順に変わる。",
+    "phy-30:4.b:b32ac00bec73": "LC回路では、電荷がたまって電流0 → 放電して電流が増える → 電荷0で電流が最大 → 自己誘導で電流が流れ続けて逆向きに充電 → 充電しきって電流が0、の順に進む。",
+    "phy-32:1.b:d3042b269f36": "原子の構造は、トムソンの電子の発見、ラザフォードの原子核の発見、ボーアのエネルギー準位の考え、クォークの発見、の順に明らかになった。",
+    "chm-01:2.b:dab828f85a4a": "沸点のちがう液体どうしの混合物を、蒸留で分けることを分留（分別蒸留）といい、沸点の低い成分ほど先に出てくるので、原油は分留で、沸点の低い順に石油ガス・ナフサ・灯油・軽油などに分けられる。",
+    "chm-03:1.b:b78e8855ac29": "原子をつくる粒子は、電子（1897年、トムソン）、原子核（1911年、ラザフォード）、中性子（1932年、チャドウィック）の順に見つかったので、電荷をもたない中性子が最後に見つかったことと結びつけて覚える。",
+    "chm-04:1.b:26fd6d08215e": "電子殻は、原子核に近いものから順にK殻・L殻・M殻・N殻と並ぶ。",
+    "chm-04:1.b:ac4cb5faa8c0": "電子は、ふつう内側の電子殻から順に入っていくので、原子番号から内側の殻をうめていけば電子配置が書ける。",
+    "chm-04:4.b:22368a3a8dd0": "元素を原子番号の順に並べ、性質の似た元素が縦の列にそろうようにした表を周期表といい、縦の列を族、横の行を周期といい、周期表のもとになる表は、メンデレーエフがつくった。",
+    "chm-05:6.b:96f8f68dc083": "同じ電子配置のイオンどうしでは、原子番号が大きいほど原子核が電子を強く引きつけるので、イオンは小さくなり、ネオンと同じ電子配置のイオンを大きい順に並べると、O²⁻・F⁻・Na⁺・Mg²⁺・Al³⁺ になる。",
+    "chm-06:5.b:c352bb69191e": "電気陰性度は、フッ素 F、酸素 O、窒素 N、炭素 C、水素 H の順に小さくなるので、H−F 結合のほうが H−Cl 結合より極性が大きく、O−H 結合では、共有電子対は酸素原子の方に引き寄せられる。",
+    "chm-07:2.b:1f38c013760b": "ハロゲンの単体の沸点は、F₂ ＜ Cl₂ ＜ Br₂ ＜ I₂ の順に高くなり、常温で、F₂・Cl₂ は気体、臭素 Br₂ は液体、ヨウ素 I₂ は固体で、分子量が大きいアルカンほど、沸点が高い。",
     "chm-09:4.b:3f33fd696a6d": "反応の量を求めるときは、①与えられた量を物質量に直す、②係数の比で求めたい物質の物質量を出す、③それを質量や体積に直す、の順に考える。",
-    "chm-09:4.4:05d740e6ba21": "量の計算は、化学反応式を書いて係数を決め、与えられた量を物質量に直し、係数の比で求める物質の物質量を出し、それを質量や体積に直す、の順に進める。",
-    "chm-10:5.5:046da81102ad": "0.10mol/L の水溶液の pH は、塩酸・酢酸（電離度 0.010）・純水・アンモニア水（電離度 0.010）・水酸化ナトリウム水溶液の順に大きくなる。",
-    "chm-13:1.b:dbc0a94b1079": "イオン化傾向の大きい順に金属を並べたものをイオン化列という。",
-    "chm-13:1.4:e3b3977388be": "イオン化傾向は、K・Na・Mg・Zn・Cu・Ag の順に小さくなる。",
-    "chm-14:2.b:5610a92b95e8": "ジエチルエーテル・エタノール・水の順に蒸気圧は小さくなる。",
-    "chm-14:2.5:d370586dcae8": "1気圧での沸点は、ジエチルエーテル・エタノール・水の順に高くなる。",
-    "chm-19:4.1:ef077866cb14": "求める式は「生成物の値の合計 − 反応物の値の合計」で、この順番を逆にしないよう注意する。",
-    "chm-25:1.b:de95d7624337": "単体の酸化力は、原子番号が小さいものほど強く、F₂ ＞ Cl₂ ＞ Br₂ ＞ I₂ の順になる。",
-    "chm-25:1.1:d706e73dfa31": "ハロゲンの単体を酸化力の強い順に並べると、F₂ ＞ Cl₂ ＞ Br₂ ＞ I₂となる。",
-    "chm-25:2.5:848851da244f": "発生させた塩素は、水 → 濃硫酸の順に通して、塩化水素と水蒸気を除く。",
-    "chm-27:5.b:e49493e69049": "名前は「配位子の数・配位子の名前・金属・(酸化数)・イオン（陰イオンなら〜酸イオン）」の順に読む。",
+    "chm-09:4.b:05d740e6ba21": "量の計算は、化学反応式を書いて係数を決め、与えられた量を物質量に直し、係数の比で求める物質の物質量を出し、それを質量や体積に直す、の順に進める。",
+    "chm-10:5.b:046da81102ad": "0.10mol/L の水溶液の pH は、塩酸・酢酸（電離度 0.010）・純水・アンモニア水（電離度 0.010）・水酸化ナトリウム水溶液の順に大きくなる。",
+    "chm-13:1.b:1fcd8a0f7850": "金属の単体が水溶液中で陽イオンになろうとする性質を、金属のイオン化傾向といい、イオン化傾向の大きい順に金属を並べたものをイオン化列という。",
+    "chm-13:1.b:b15c23026e48": "イオン化列は、Li ＞ K ＞ Ca ＞ Na ＞ Mg ＞ Al ＞ Zn ＞ Fe ＞ Ni ＞ Sn ＞ Pb ＞（H₂）＞ Cu ＞ Hg ＞ Ag ＞ Pt ＞ Au で、K・Na・Mg・Zn・Cu・Ag の順にイオン化傾向は小さくなる。",
+    "chm-14:2.b:a3c81397fcd3": "同じ温度で蒸気圧が大きい物質ほど、分子間力が弱いので蒸発しやすく、ジエチルエーテル・エタノール・水の順に蒸気圧は小さくなり、1気圧での沸点は、ジエチルエーテル・エタノール・水の順に高くなる。",
+    "chm-19:4.b:5a06e6630178": "求める式は「生成物の値の合計 − 反応物の値の合計」で、この順番を逆にしないよう注意し、ΔH が負なら、反応物より生成物のエンタルピーが小さい。",
+    "chm-25:1.b:188eaa771c8a": "原子番号が小さいものほど電子を受け取りやすいので、単体の酸化力は、F₂ ＞ Cl₂ ＞ Br₂ ＞ I₂ の順になる。",
+    "chm-25:2.b:2225e5bb82e5": "発生した気体には塩化水素と水蒸気が混じるので、まず水に通して塩化水素を除き、次に濃硫酸に通して乾燥させ、水 → 濃硫酸の順に通す。",
+    "chm-27:5.b:21fa53674c50": "名前は「配位子の数・配位子の名前・金属・(酸化数)・イオン（陰イオンなら〜酸イオン）」の順に読み、配位子の数は、2をジ、4をテトラ、6をヘキサと読む。",
     "chm-27:6.b:50967e41c295": "何種類かの金属イオンをふくむ水溶液に、試薬を順に加えて沈殿させ、ろ過して分けていく操作を系統分離という。",
-    "chm-27:6.6:72ccad38ea0a": "系統分離では、Ag⁺（塩酸で AgCl）・Cu²⁺（酸性で硫化水素によりCuS）・Fe³⁺（過剰のアンモニア水で Fe(OH)₃）・Zn²⁺（塩基性で硫化水素により ZnS）・Ca²⁺（炭酸アンモニウムでCaCO₃）の順に沈殿させる。",
-    "chm-28:2.5:a282e795152c": "水と二酸化炭素を吸収させるため、燃焼で生じた気体は塩化カルシウム → ソーダ石灰の順に通す。",
-    "chm-28:4.5:ca480f12297e": "原油の分留では、沸点の低い順に石油ガス・ナフサ・灯油・軽油・重油が分かれる。"
+    "chm-27:6.b:6942a089e719": "系統分離では、Ag⁺（塩酸で AgCl）・Cu²⁺（酸性で硫化水素により CuS）・Fe³⁺（過剰のアンモニア水で Fe(OH)₃）・Zn²⁺（塩基性で硫化水素により ZnS）・Ca²⁺（炭酸アンモニウムでCaCO₃）の順に沈殿させ、最後に残る Na⁺ や K⁺ は、炎色反応で確かめる。",
+    "chm-28:2.b:4ea5ece4368e": "ソーダ石灰は二酸化炭素と水の両方を吸収するので、燃焼で生じた気体は塩化カルシウム → ソーダ石灰の順に通す。",
+    "chm-28:4.b:c4ed2052c207": "環状の飽和炭化水素をシクロアルカンといい、一般式は CₙH₂ₙ でアルケンと同じなので、一般式だけでは区別できず、水素原子の数は、炭素数が同じならアルカン ＞ アルケン ＞ アルキン の順に多い。",
+    "chm-28:4.b:ca480f12297e": "原油の分留では、沸点の低い順に石油ガス・ナフサ・灯油・軽油・重油が分かれる。"
   }
 }

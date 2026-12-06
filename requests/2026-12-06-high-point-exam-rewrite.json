@@ -15,50 +15,50 @@
       "id": "bodies-rewritten",
       "text": "6冊の全要点の本文を書き直す（書き直す前の本文と指紋がちがう）。書き直した本文は1要点ずつ読んで、台帳 docs/audits/high-point-exam-rewrite.json に今の本文の指紋を記録する",
       "population": "高校の6冊（地理総合20・歴史総合38・地理探究29・日本史探究52・物理32・化学32＝203単元）の全要点 1,145（作業前の本文 約21.5万字）",
-      "check": "node scripts/checks/high-point-exam-rewrite.mjs --check",
-      "status": "todo"
+      "check": "node scripts/checks/high-point-exam-rewrite.mjs --check && node --test tests/high-point-exam-rewrite.test.mjs",
+      "status": "done"
     },
     {
       "id": "exam-items-covered",
       "text": "単元ごとの「共通テストでの出方」（exam）に挙がった項目すべてについて、それを説明する文が要点の本文にある（台帳に、項目→要点の番号→本文の文）",
       "population": "203単元の exam に挙がった全項目",
-      "check": "node scripts/checks/high-point-exam-rewrite.mjs --check",
-      "status": "todo"
+      "check": "node scripts/checks/high-point-exam-rewrite.mjs --check && node --test tests/high-point-exam-rewrite.test.mjs",
+      "status": "done"
     },
     {
       "id": "exam-forms",
       "text": "どの要点の本文も、共通テストの問い方に合わせて、理由・しくみ・因果を書いた文と、見分け方・比べ方（取り違えやすい組のちがい、統計・グラフ・地図・史料・実験の読み取りの手がかり、年代の前後）を書いた文を、それぞれ1つ以上持つ（台帳に本文の文を引く）",
       "population": "6冊の全要点 1,145",
-      "check": "node scripts/checks/high-point-exam-rewrite.mjs --check",
-      "status": "todo"
+      "check": "node scripts/checks/high-point-exam-rewrite.mjs --check && node --test tests/high-point-exam-rewrite.test.mjs",
+      "status": "done"
     },
     {
       "id": "adds-merged",
       "text": "要点のあとに箇条で並んでいた書き足した文（作業前 社会1,805文・物理544文・化学772文）を本文に組み入れて一つながりの文章にし、書き足した文をなくす。本文だけで単元の全問題の答えと全語句を網羅し、黒塗りで隠す（網羅・黒塗りの品質の検査が通る）",
       "population": "6冊の全要点 1,145 と、6冊の全問題 4,674・全語句",
       "check": "node scripts/checks/high-point-exam-rewrite.mjs --check && node --test tests/subject-point-coverage.test.mjs tests/subject-point-mask-quality.test.mjs tests/point-complete-sequences.test.mjs",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "content-audits",
       "text": "書き直した本文が、中身の監査（事実と年代の食いちがい・決まり文句・誤字・学習者が読める日本語・読みがな・カタカナの名前）をすべて通る",
       "population": "6冊の全要点の本文",
       "check": "node --test tests/social-truth-audit.test.mjs tests/subject-content-audit.test.mjs tests/learner-japanese-audit.test.mjs tests/social-term-furigana.test.mjs tests/junior-social-science-katakana-names.test.mjs tests/high-school-social.test.mjs tests/high-physics.test.mjs tests/high-chemistry.test.mjs",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "scores-kept",
       "text": "共通テストの見込み点（本試験8回・追試験8回）を下げない",
       "population": "令和7・8年度の本試験8回・追試験8回",
       "check": "node --test tests/high-common-test-score.test.mjs tests/high-common-test-fresh.test.mjs",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "screens",
       "text": "375pxの画面で、6冊の単元の要点が読め、黒塗り・押して見る・全部見る・全部隠すが働く",
       "population": "6冊の単元の要点の画面",
       "check": "node --test tests/subject-point-blackout-screen.test.mjs tests/social-term-furigana-screen.test.mjs",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "deployed",
@@ -67,5 +67,6 @@
       "check": "node scripts/check-requests.mjs --report",
       "status": "todo"
     }
-  ]
+  ],
+  "result": "6冊203単元の全要点1,145を書き直した（地理総合120・歴史総合228・地理探究150・日本史探究263・物理192・化学192）。書き足した文は0。1字の語は本文の中に〖 〗で書いてその1か所だけ隠す。社会3冊は 8167ad6e で公開ずみ。"
 }

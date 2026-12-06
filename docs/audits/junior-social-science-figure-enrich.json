@@ -296,921 +296,921 @@
     "chm-01#1": {
       "decision": "text",
       "reason": "「化学の特徴と物質の分類」は、分類・できているもの・例を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "ebad44c45f8f8f3ac95ec15532d88fb272a705a5abf442f18d3435cf0399467d"
+      "sha256": "6ca91ec83b53b972dc9e3a9788514c593193596d810a37476612aad0ba0df610"
     },
     "chm-01#2": {
       "decision": "visual",
-      "sha256": "31a9c2cd5ac9f1470f14dd7b2d7deb760042cb7a34654b38fe8f2f6fb680e225"
+      "sha256": "3ac6c2521138a83d8a7c87a208a35038bcde327d480ba8954f93f0ccf4ef5273"
     },
     "chm-01#3": {
       "decision": "text",
       "reason": "「再結晶・抽出・昇華法・クロマトグラフィー」は、分離の方法・利用する性質のちがい・例を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "350322b0cbd6184511f753e62cfe922a2a593b0d0ff403555fa5b76d70853772"
+      "sha256": "e3292d78d6e2aa20300fdb59da7d5d36621669817baf1f7f4fb035f791247e2b"
     },
     "chm-01#4": {
       "decision": "text",
       "reason": "「元素と単体」は、文・「」の語の意味・理由を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "d194ab0127912095f45e2dbb9e98bbdd8c207c3cf30ee13099e6c2028741ff30"
+      "sha256": "7a279ff6e18e9314d1f523e86993bd748acd1f766adab48cc0ba5c3fd964ca89"
     },
     "chm-01#5": {
       "decision": "text",
       "reason": "「同素体」は、元素・同素体・特徴を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "5d1c64711880d738352529f9c7d02a4ff7efd213eaf0005dc0641e7f84e42199"
+      "sha256": "2ecfbab4ed972a661635af5f469449dc8848856cef3ca5ac10e531e7bba68aad"
     },
     "chm-01#6": {
       "decision": "text",
       "reason": "「成分元素の確かめ方」は、確かめる元素・方法・結果を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "480a3a8d7fce9dd4c0f15fc1f08b6d667e3456b0afcc38a247b4896c196878bc"
+      "sha256": "61e23a9634369ebdfc7e50d45e485c80a3508ef78c539eb4c54ed20059f427d9"
     },
     "chm-02#1": {
       "decision": "visual",
-      "sha256": "bf825367ae3f8e4bbb921670f96c41cb32225c7121a88db3ae7a126dd5947c71"
+      "sha256": "58c57987766c3b946f2d17ac9e5652c54d688b047d821123104ddacb46815f1c"
     },
     "chm-02#2": {
       "decision": "text",
       "reason": "「固体・液体・気体」は、状態・粒子のようす・形・体積を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "56bc468bcab6e462e70cc7a5360a17a1c23c469f9c992bfd3042b1cda36c3e80"
+      "sha256": "f64a7a49e846241b2fdf92758f54340e3865e03d937145477e71e66f4e62e887"
     },
     "chm-02#3": {
       "decision": "text",
       "reason": "「状態変化の名前」は、変化・向き・熱を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "bf3dceaca3f841da05f87d77c94bed8bbcbaa49363b8555215a4d069ccd2ce2c"
+      "sha256": "780f82c4afe5940a66b64f538eb021a9900b17e4e4b01f0a51be6539f3a819ba"
     },
     "chm-02#4": {
       "decision": "visual",
-      "sha256": "04569818a1543a0c76de4fb306d24c956af8b12f7f7dc3a3a5a3212486dd0fb8"
+      "sha256": "9dda615f027a4e43b2d446af50eb73577fce4ba68c2255c7a8ff8422a67685b8"
     },
     "chm-02#5": {
       "decision": "text",
       "reason": "「絶対温度」は、セルシウス温度・絶対温度・ようすを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "a8e7b1d75adeeaabb6d4ce8c6a41faaf0aa3b37d3bf2a223557ed63568e092d0"
+      "sha256": "6ae3ba5be0eed75b5d6cce3390210c78d89569c77211ee3483672f79efee218f"
     },
     "chm-02#6": {
       "decision": "text",
       "reason": "「物理変化と化学変化」は、変化・種類・理由を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "5c64c0f36113aaed11537042848822fb2ef9cb23a9859c92894e2c34663dcea7"
+      "sha256": "4c3c6cfd86d3ef2b932658e449e159632f2421da7a67c5c344f79c1a3c2506ac"
     },
     "chm-03#1": {
       "decision": "visual",
-      "sha256": "b6cb941afc2ab544954aba594449e4abc4b250971f92dbeb0891b4931b4eb50f"
+      "sha256": "1375ea1a50d575b5da7368bcebda38cb32421bf0eadcafcea2890cb5c9646d0b"
     },
     "chm-03#2": {
       "decision": "text",
       "reason": "「原子の大きさと粒子の質量」は、粒子・電荷・質量（陽子を1とする）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "7065136a9c133e6a06325463a3671ac1c1bd8500b579f8c0fe5676d71e109d2f"
+      "sha256": "aa680646fbee15761e81d1891c70b15f6e898e0ed704b85aa0c41acbc43cf82b"
     },
     "chm-03#3": {
       "decision": "text",
       "reason": "「原子番号と質量数」は、原子・陽子・中性子を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "fbb46f1c55149434042b6fdcb01c5e2cbeebf13b8a47067a5d3877c56cfa477d"
+      "sha256": "f86ee176b0aae1343f121890b34ea781c55aff67f200d801cd487d760df85dcf"
     },
     "chm-03#4": {
       "decision": "text",
       "reason": "「同位体」は、同位体・陽子・中性子を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "bba7218cb744aa8c4a147f12a89623837f2eee4c35e0e613482b77ec355cdc7a"
+      "sha256": "7eeb1432de9e1142e74e81a39ab5f9026279a9d7f26b28174b0d3161ae11df94"
     },
     "chm-03#5": {
       "decision": "visual",
-      "sha256": "5c0fc143d842dbb260ec4f84a9e42bf3b450500697bafd6e4eb21e1874f897e3"
+      "sha256": "29ed1b254cd5a56d649ef402ef5726d81066965b5c1f3a848f26bb2b9a017188"
     },
     "chm-03#6": {
       "decision": "visual",
-      "sha256": "3fdaf1c61078ff376f3aade31e85b905e80a944231efc241e1d0ba19e325ffdb"
+      "sha256": "2dcf59cde43eefd915448db4214357f85362be5de968a15759bf9f800cf67b40"
     },
     "chm-04#1": {
       "decision": "visual",
-      "sha256": "74df3525cf3f15c3ba15fac293cdc8994b767f1d87c72acf63ea5ab2845c62fd"
+      "sha256": "35f7e042632cbe92cbf2c4878e874b70dd767e39970caf8b7dc256d5da410a33"
     },
     "chm-04#2": {
       "decision": "text",
       "reason": "「電子配置と価電子」は、原子・K殻・L殻を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "78a9ba4a4ca84dff0862754a5c5f3f0bc16d127e7377701a75643b677a17fe6f"
+      "sha256": "801eab22472c6db6a0d0a978aefad94f53817c5eb8dbd309abb048f0e8c4e9f7"
     },
     "chm-04#3": {
       "decision": "text",
       "reason": "「貴ガスの電子配置」は、貴ガス・電子配置・主な利用を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "9d633662d1d28c1b36a52ff3fc40e9fa7fc91ab86cf75664f4287c1668440674"
+      "sha256": "ad5f26b21584678ce8d3d2d85e11389a94e792055bd0cef3fcc5b824a0f79884"
     },
     "chm-04#4": {
       "decision": "text",
       "reason": "「周期表」は、族・名前・価電子を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "7c71aca1961219966974ed9be4c68b450239a0fca44db9db8fff480b41f46fa2"
+      "sha256": "3adda33054335870081bd2e662bacfcb687df458fc61d02431deee2e139eeb9f"
     },
     "chm-04#5": {
       "decision": "visual",
-      "sha256": "c8e8f7bca224c5863ac66cf868fad36b3db61dbfdfdf2707a14d6ccb39c7b913"
+      "sha256": "432430651b9544c8c4345f7648c8621aabf3d76c52e456cf207b0b069fab9dec"
     },
     "chm-04#6": {
       "decision": "text",
       "reason": "「周期律と元素の性質」は、性質・同じ周期で右へ・同じ族で下へを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "3ef3a8994e7699be83685994cc4a2615e97627e70dff7c6da79b059fb7ac8303"
+      "sha256": "d0cde886586f25da28781bc7d3ed8a1d977b7d16b0a3e19ef6906f9928a1a380"
     },
     "chm-05#1": {
       "decision": "text",
       "reason": "「イオンのでき方」は、原子・電子配置・イオンを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "0b736c9bbc424c4837b8fe0e95f31fd1be81908294ac4bdd8b480d2af4406f0d"
+      "sha256": "81b953644d6a19ec361485d42fe432a9501a1a5e62907cd966e93d4c5439e643"
     },
     "chm-05#2": {
       "decision": "text",
       "reason": "「イオンの化学式と名前」は、価数・陽イオン・陰イオンを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "f3911ed8458d87ba70fe0fe222937f808375bfd3121c91e3cdcd94f42e88a558"
+      "sha256": "78f80345a006d610180d2bdb9b0862bdf27439392c1d1cc6be91570a3c65ed2f"
     },
     "chm-05#3": {
       "decision": "visual",
-      "sha256": "4d7d32bb178ad369f30ad85754122c9e7362ed01034f98dbf9cdc20a4ed2b668"
+      "sha256": "0fa76adeaf8f4c223fea931df9a5a7403de25bc5369d93fe76597edcb8d1b882"
     },
     "chm-05#4": {
       "decision": "text",
       "reason": "「組成式」は、陽イオン・陰イオン・組成式を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "301d2cafa8450659a9cd9cecc08fafd5dcc98b608484855a11b4dfd44a4fa6ab"
+      "sha256": "fa5f7da161ab799e60964825eac3b656b3733b07c9860df493bf116d6190e0c8"
     },
     "chm-05#5": {
       "decision": "text",
       "reason": "「イオン結晶の性質」は、性質・イオン結晶・理由を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "b64bf00d2bcc9df19c14fa57f679824d329f8c3e0e62cf291844f049fd48edaf"
+      "sha256": "2e087c37e8da7e6697ba9f4a54d7750057d64900e22f0bac07926dd29cd6934e"
     },
     "chm-05#6": {
       "decision": "visual",
-      "sha256": "533b9fa899d7b779aa6a1aa187a98bc9f11e1eeeee9ad88b5b128ab7ed2d5e2e"
+      "sha256": "7db48033e07b9d676aec9bebe8b20d178805f3073bc1a95d0a613b1a2521283a"
     },
     "chm-06#1": {
       "decision": "text",
       "reason": "「共有結合と電子式」は、分子・共有電子対・非共有電子対を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "f140531722b6680f6342bbd57e2d1046e5c682064d97d90c71d182223ef235be"
+      "sha256": "b66e08d2ec2e0f08a5637a5aa4fc146540ffe675d7217883457ea581e79e86de"
     },
     "chm-06#2": {
       "decision": "text",
       "reason": "「構造式と原子価」は、分子・分子式・構造式を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "c1d84cd30ec1d228a3893b715fe99d5dd5739f3a0936c9ddb75c615148e9ef8b"
+      "sha256": "4f760a26588c24993717eb303d03ce2a75de62352b2084324f3d9ecde34b8018"
     },
     "chm-06#3": {
       "decision": "text",
       "reason": "「分子の形」は、分子・形・中心原子の電子対を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "cb3946d591a9bb0189afb77679a030f1e0c7a24f46e8f36dcbe6dd99e2ee4426"
+      "sha256": "a9afda858e6218e22d6907c45eae52c6d576820cd738eb844b0d2a0e73075c55"
     },
     "chm-06#4": {
       "decision": "text",
       "reason": "「配位結合」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "6167cdb46a69ca47797bc15e32fdbcd70a8fbeb80b613bea98acd8557aee28f7"
+      "sha256": "6483ef24a4a2ddd0cecc3a25d57cbc8a74bb5e3763eec6435c924189b1351b9a"
     },
     "chm-06#5": {
       "decision": "visual",
-      "sha256": "b8f5217a63f6dfb9132338b420e3f4c42c9a1dd957c3c9a336e4b287a79fceac"
+      "sha256": "1dfb82fba2d1e762421352088b0059c37009be6f6ca14aee1596178cdb50a7c9"
     },
     "chm-06#6": {
       "decision": "text",
       "reason": "「共有結合の結晶」は、物質・構造・性質を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "5b6a6207213c3e7eab218459841323e27d6ae8d7cb5ad9407ed6053cd552b9cb"
+      "sha256": "2018497a60d5f77c92f69e866d7e7375672e2f90f6399c10d10dc7cd3106a613"
     },
     "chm-07#1": {
       "decision": "text",
       "reason": "「分子間力と分子結晶」は、物質・分子・性質を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "c3e62e900121868f927edc4274fae0525405b32c0608e12f0df2180d797c255b"
+      "sha256": "f7fd026eeb0ebf61adafc588ac82f8668769875ef81559b2e25c07aa00e1c371"
     },
     "chm-07#2": {
       "decision": "visual",
-      "sha256": "6a7c577ae657479309870a42b4a5c8fd0ade56e1dd1f9757a41a8aedbce1bd33"
+      "sha256": "21493404c45e48af47837c8eda3ec2b33de6932610e356800f822d8532f6031c"
     },
     "chm-07#3": {
       "decision": "visual",
-      "sha256": "3b98e5f462d5d366136c3bef3b3fcef2ae716aa830d48599551334070d646a3a"
+      "sha256": "09f51f55353d3fe9bdbeabbd21950292ce9779234283d19b8fab604b9c9b3c5f"
     },
     "chm-07#4": {
       "decision": "visual",
-      "sha256": "28cd27af6513a55c2a9cc9983edef6495b51225394fbe4a3b76c62a6cf4eef94"
+      "sha256": "efc1f3c9c818c0f4094eb78adcaf66118a4d290057fa00a470d0a248e7691a7b"
     },
     "chm-07#5": {
       "decision": "text",
       "reason": "「金属の性質と合金」は、合金・成分・特徴・用途を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "03f5fdc948190e1ba3ce959404102c22fa2387d0a1a004b7889a8ea9f9aef880"
+      "sha256": "66dda768c5ebd4e99fde324a3906d9e01507f374c0c7e1e5436e05df1e847b19"
     },
     "chm-07#6": {
       "decision": "text",
       "reason": "「結晶の種類と性質」は、結晶・粒子・結合・融点を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "b73d29a59e3422666f82e23e4940194f518177a66fe5c1fbecd4a58e0cea359c"
+      "sha256": "c533cda94409f75e5d9eae0f7dfd70c2afe5dfc8fb2876a7e9350e81e1992fc5"
     },
     "chm-08#1": {
       "decision": "text",
       "reason": "「分子量と式量」は、物質・化学式・計算を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "d56a06b6a4fe72f41144bc91e59c427c2b39e2db83c74c81d093b82ede266646"
+      "sha256": "87858cb490ca8251a72d9aaeaf809c11b6878dbf1339af823add996a9f76e3d6"
     },
     "chm-08#2": {
       "decision": "text",
       "reason": "「物質量とアボガドロ定数」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "efcf7597c1ac73c539546fc8d7b1984a72ac04f76cabd5d603e9bbb185758d34"
+      "sha256": "27dfc5a06bd5d974a37978e1b527267f9aa508271e73f9fe763872a9f2076fd3"
     },
     "chm-08#3": {
       "decision": "text",
       "reason": "「モル質量」は、物質・モル質量・1mol の質量を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "a591c5b3cec3ae0c034c9a3d481f20ab3d37dbec586f63aa8e426c3a05e7a371"
+      "sha256": "03bb7606da5f1bee3c84e51829b8bf60bba1ce07f0676c1047374b5200ad8e5c"
     },
     "chm-08#4": {
       "decision": "text",
       "reason": "「気体の体積と物質量」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "450fc00a48aa152dd1fa59b5cbfb9a7bbd3dfb14c7208c285662f922d876d835"
+      "sha256": "c95f53c1d4af64508152c7a8997c1d28bfbd72850c14dbe88d9d29e65b50f114"
     },
     "chm-08#5": {
       "decision": "text",
       "reason": "「溶液の濃度」は、濃度・式・単位を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "3b0700ba468f195972c2f9954fc501f10d20ef7b5a8a2365ad881cc5bcf447f1"
+      "sha256": "535e6b44e17b51fad085dea3d04752892bb86849ad9f217b3b221b65d86c8c46"
     },
     "chm-08#6": {
       "decision": "text",
       "reason": "「決まったモル濃度の溶液のつくり方」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "039e4b899dc0e10d20c83906f0ce5678e2b8ebec3845c1f4b2efedac3ff677ac"
+      "sha256": "780ea17984a7dacc53c3c9793a08509341fb47905bea92cfc111013719ecf31a"
     },
     "chm-09#1": {
       "decision": "text",
       "reason": "「化学反応式のつくり方」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "69ca960164e840657a791ccb2b555e8a4f5fc452b2f8f629c50e17af17a15e4f"
+      "sha256": "9d1d8960b5e2c382b64dce22c3afdee449da0ea082d1f0f6847da6d2c18432e2"
     },
     "chm-09#2": {
       "decision": "text",
       "reason": "「イオン反応式」は、反応・イオン反応式を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "1391356e66e3984d205ad5c0cc0166a2a390399d9accbca5f4123d372c787a98"
+      "sha256": "4b15fbc3540410fbc3de53fde604a25e93e87b349613bcf7e33bda2a5b16a3be"
     },
     "chm-09#3": {
       "decision": "text",
       "reason": "「係数と物質量の比」は、・2H₂・＋ O₂を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "7616dcef9c14c577df3dabef4c5fa3068c3a0f5f3b4636628cf29eb9fe15eb20"
+      "sha256": "d07a10cd3c3448553eb1041c39a942663dbae6a71a6763266ab643cbf636a4eb"
     },
     "chm-09#4": {
       "decision": "text",
       "reason": "「質量・体積の計算」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "8dcbe88041c790a063417d7db397baed461ae1f659374753bc6c0d297544688d"
+      "sha256": "0008f67506854232ece175c58608af55082e354c5fc84dcfdd11ab60e89b5d97"
     },
     "chm-09#5": {
       "decision": "visual",
-      "sha256": "2985dc929a918633ad20005b185176b3341eb9fbafd3916bcc246400e0e94cd3"
+      "sha256": "b5f8727a9f5f1bdfe2251ef7122b8952a15ff2b55c318cb54ffbb7d7a46cef8a"
     },
     "chm-09#6": {
       "decision": "text",
       "reason": "「化学の基本法則」は、法則・内容・発見者を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "d2c7d163cd423ba4eb5f319b452835f976e92056f593abcb2979e7b97f710e21"
+      "sha256": "4a120516526aa2638bd61168677d6802611ac112d84e0f330fdfb095f3a8cb3e"
     },
     "chm-10#1": {
       "decision": "text",
       "reason": "「酸と塩基の定義」は、定義・酸・塩基を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "ccfff3f602d62fa05829ccea25ec10e3e98a6d4a4f0c75c19f790551957353ea"
+      "sha256": "cba39614a8e45882143aa6273c9152135e910573ccaf6a8220701a0373160cfb"
     },
     "chm-10#2": {
       "decision": "text",
       "reason": "「酸・塩基の価数」は、価数・酸・塩基を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "5654c23be50b6f0c9135b9e2748d6d7ff713b382c7bbc794e16a5f26183af0cc"
+      "sha256": "8e9cad79cacd182098bdad8ae17b3c29d573fb780f02cf9a09800f78de25d0d6"
     },
     "chm-10#3": {
       "decision": "text",
       "reason": "「電離度と酸・塩基の強弱」は、・強い（電離度がほぼ1）・弱い（電離度が小さい）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "23fbdd57004a65ab5bc95d5fa9edd85cf4403ad096a9fd639eae47216f3ddab6"
+      "sha256": "a2aed7bd8625faeb84327c6743d8557148134f1f470309f41220438674a2ffa4"
     },
     "chm-10#4": {
       "decision": "text",
       "reason": "「水の電離と水素イオン濃度」は、水溶液・[H⁺]（mol/L）・[OH⁻]（mol/L）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "43e98cd4265bbd6a1bd3ab7b87e52a466edd52423ce6ea3aa2e5742d61f21539"
+      "sha256": "302f5d69f06889dc80dc8c6c81c11c8cb44a743cca8770043eebb932e41dd731"
     },
     "chm-10#5": {
       "decision": "visual",
-      "sha256": "8f5af517719562978eb2c7d9e7c4461ced9661e41ee320d4c11cf94fc0c24162"
+      "sha256": "faee172ccd78c89b33084cdfdf2822f7cf3ae5e1e55d805752d25599928646e0"
     },
     "chm-10#6": {
       "decision": "text",
       "reason": "「指示薬」は、指示薬・変色域（pH）・酸性側の色を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "571f0e9f2e4029c7174a68a9ff1c4d9bb1a4e6f7a9bc5ee32ca9a23c39739221"
+      "sha256": "d49e282004ca8041268a9cbc82992fc5120c32220f21d363488e6ed519ff77a5"
     },
     "chm-11#1": {
       "decision": "text",
       "reason": "「中和反応」は、酸・塩基・中和の化学反応式を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "70c069751208ffdf315440c657785ddebb8461a00caf04abe5e7c99de64b3282"
+      "sha256": "925fdd743eb5604afffe4a57d830b2c49e5defd3af61d42db535ca1faada5d30"
     },
     "chm-11#2": {
       "decision": "text",
       "reason": "「中和の量的関係」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "9a1fa07ea2932e5aa096c436fa58d9f6501a58e476068ca71cb9e24f6ab91bcb"
+      "sha256": "b8ada64acc1a83c6d05d98ffdc64b56c23745d43ec524a08761be423c043ebea"
     },
     "chm-11#3": {
       "decision": "text",
       "reason": "「中和滴定と器具」は、器具・使い方・ぬれていたらを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "81cff8e08bf34c9b0bf97d3df78b483577e578875805b9721af1eefec95ec1dd"
+      "sha256": "986885e656a8c6c7e3b5966c1c654ce639ad3fe8b00373802cfc762f670cfd9c"
     },
     "chm-11#4": {
       "decision": "visual",
-      "sha256": "2925d3dd83e7fdd46d4d3e6ccddbbc9340725ea5e18e93ff4d230f0d9f7374e2"
+      "sha256": "dddebe1d9f374ad4260bbe7f925f376fe881c3bc6689099de3a8ffb289c91c4a"
     },
     "chm-11#5": {
       "decision": "text",
       "reason": "「塩の分類」は、分類・特徴・例を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "93c7e8e17fb5c684db256c6094567bb04fe93e51aca00e15c75874e88fd0f6d2"
+      "sha256": "09a90eff65efa2a5fd1aaa0ba4230e65b2e84dd8d1e046a35eb51db5c66a2332"
     },
     "chm-11#6": {
       "decision": "text",
       "reason": "「塩の水溶液の性質」は、もとの酸・もとの塩基・水溶液の性質を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "d7cf4b1c5f5d26b4eb0014ca2f147cad489a9abda5165e3ecb08cf782ee763c4"
+      "sha256": "6b89da1263b118995ddeaf734dc96a6a4f2cf070e231a8de057f07a8d985797f"
     },
     "chm-12#1": {
       "decision": "text",
       "reason": "「酸化と還元」は、・酸素・水素を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "4effd594e4fd034fbf805f331e89a196e9cc849eced5d73cd6d452ca58dfd1e5"
+      "sha256": "9de7d0b15fafa8d44538c3447d9dad398183d6bd0cf4f506e6a3c19fb69862ea"
     },
     "chm-12#2": {
       "decision": "text",
       "reason": "「酸化数」は、物質・求める原子・計算を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "d16334b0996c336ffe68cb3353d58cdac57e8d2ad229ac25f414ad52284a11d9"
+      "sha256": "4f09ab0eab7ce9e66daa34a665d3462aff10f7e47b96a347acdf7bc3409f0b2f"
     },
     "chm-12#3": {
       "decision": "text",
       "reason": "「酸化剤と還元剤」は、酸化剤（受け取る e⁻）・半反応式を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "904f931adf53a093b6dc804e297d128debef74b85d1b0aa7b3e7d11e57bcbadb"
+      "sha256": "7ca2f307dd9ca86e7b120353928c5f1a3b7b7999b1438afa2ca7e7bc2e586e01"
     },
     "chm-12#4": {
       "decision": "text",
       "reason": "「半反応式の作り方」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "f629c0a13d7e22542cf84b6f2dde6cdd62fd9f8c2d8205e6ee58ec18e89f581e"
+      "sha256": "eedf30e58f43e280a97656f9f81dd5c879d7e2b4fcf4ad4ead3a1b10fd84ef10"
     },
     "chm-12#5": {
       "decision": "text",
       "reason": "「酸化還元反応式と量的関係」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "b698202f471b237d7dc8def39a714345c093af37f81e60e01abbf95711d61e40"
+      "sha256": "a80c78c7545705004c1b74e9dd40e5c4bc7653f4f78fb1f264e4a1b6edb0228f"
     },
     "chm-12#6": {
       "decision": "text",
       "reason": "「酸化還元滴定」は、ビュレットに入れる液・コニカルビーカーの液・終点のようすを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "fc132da2d00b46889993d3f50d87ba43a0ca26c8473851c01294563cae3b4b68"
+      "sha256": "7c2afa6f7a7bccdc6af114869a043f53e8db48f925725f47cb1cfab802490da9"
     },
     "chm-13#1": {
       "decision": "text",
       "reason": "「金属のイオン化傾向」は、金属・冷水・熱水を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "0e7218122b762ab4029a91305ec5258fc75b83099a43397fdac4e77a2a2e3058"
+      "sha256": "2f32462c5784233e80fcb591b40886e9bef0c6011ddc7fadc5af7dd9279a495e"
     },
     "chm-13#2": {
       "decision": "text",
       "reason": "「金属と水・酸の反応」は、反応・化学反応式を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "98bb2fc2e4ba565316af22e20fb23698502d1c3d55eb0cd259eadbcd70b09839"
+      "sha256": "c6fc4d7c189b063526356d53335763e8f4cb2220403710009f8920c6b2ae66e5"
     },
     "chm-13#3": {
       "decision": "text",
       "reason": "「金属と金属イオンの反応」は、水溶液・入れる金属・結果を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "e27b3ef47b5b225c966ce5f849f5104717e5dbd7b589181a2ceede1365785e28"
+      "sha256": "23e04c5796084dabf925bdbc05fd7b517543823c7259856ebc6cf5dfc175da25"
     },
     "chm-13#4": {
       "decision": "visual",
-      "sha256": "7889348058eb503e028642cd20aa47c8710d89aee8ab195000eb6f10e91e2685"
+      "sha256": "00cac0f5df0ac7947e61524543c539b6049ac0fc7f58bdbc33ee047fca7b3ad5"
     },
     "chm-13#5": {
       "decision": "text",
       "reason": "「金属の製錬」は、金属・主な原料・製錬の方法を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "7da9f569cf2e5ba3608c7d4abb9f0f17258d5755df1dca1aa807bda2a28d7236"
+      "sha256": "87f6a679ddff92a83761fa2ae95624c8ec590e8545bdeba11453a64e83667b25"
     },
     "chm-13#6": {
       "decision": "text",
       "reason": "「化学が拓く世界」は、身のまわりの例・利用している反応・はたらきを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "f97de5010f33b9394cfff14a1404fa52d5fb92c409b8c42825ec6ef76ad4cef7"
+      "sha256": "14c60087c8567888fb076a3a6805bf8650ac4bc754d5af964ad606b7bc33e5b1"
     },
     "chm-14#1": {
       "decision": "text",
       "reason": "「気液平衡と飽和蒸気圧」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "a8e7307e310a4ff4068f85b468ff41d0899447ca4931d48595d068bd78855a10"
+      "sha256": "a393d6b82a02282497d89fb010203b0a29d73dbcbe72dc057b792a4638682567"
     },
     "chm-14#2": {
       "decision": "visual",
-      "sha256": "a5aa9d94a7150f9177260c18252fb4f199eb65850536f6c8be6081aee8ebffde"
+      "sha256": "fa1ec0ae6ae5e2181ede54d48db87413247f224c0d32a641fe4c9d9f35c83135"
     },
     "chm-14#3": {
       "decision": "text",
       "reason": "「沸騰と外圧」は、場所・条件・外圧（およそ）・水の沸点（およそ）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "effb7a33872274e581be784c460617e1fba978f483e68329040ba0571c8c5be7"
+      "sha256": "dd988fdebf8efd90fc5904275d810da368103999b2619df9fb2690f5b19593fc"
     },
     "chm-14#4": {
       "decision": "text",
       "reason": "「状態図」は、物質・三重点・臨界点を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "e984a3c775cf20b60d03a0551106e42f0a0acc213ac8bb27d1cf3c93bd285789"
+      "sha256": "f04e4423047b4885031cef7b17c25144f3bfe11108b248480da66a2449cf714b"
     },
     "chm-14#5": {
       "decision": "visual",
-      "sha256": "b17f697459ffad7434a540bd6b6dc7d704eec589eb2a4a455f4fabe0113ac7de"
+      "sha256": "0bd84e37fd5c34b23898bd896da63541650d77ea8524eb63f2c995b339dfb087"
     },
     "chm-14#6": {
       "decision": "text",
       "reason": "「分子間力と状態変化」は、分子間力・強い・弱いを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "c22730fdd09676b5a88742e67c0af8a49e0c422a986750104465f9e4d0554c5d"
+      "sha256": "dfcf9af872dce16760ef10d8ea24029e651c1d3631099efdd903a6dda43103a8"
     },
     "chm-15#1": {
       "decision": "visual",
-      "sha256": "46080ff5fac7c4913cbe2b5b7dc86321573fde3c6dd00016779add79b18dcb76"
+      "sha256": "f51c0e5d367b36361c6efdb110b11a6fe5e356ba7c75a0525a78bdab46ff8ced"
     },
     "chm-15#2": {
       "decision": "text",
       "reason": "「気体の状態方程式」は、量・記号・単位を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "f740a8d0e6685584ccb5016fc4695c64197afa82b3c1b1e9ac6a625062021e9f"
+      "sha256": "6b45641f847391334cd8dc226794ce09f1fd89a03584f6aa020e04b4dc4dffb8"
     },
     "chm-15#3": {
       "decision": "text",
       "reason": "「気体の分子量の求め方」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "c40b68c738e892c1e112db62daed3b3e8e7dc0b52d32d22342e0aa352d413e45"
+      "sha256": "d6d8c5421f1981cd425b16e8514a1299bfcf33a9fcd1319c0a75f9b9d0f924f3"
     },
     "chm-15#4": {
       "decision": "visual",
-      "sha256": "aa00819c294f369eec0f904f232141e2bcb5720e38f859ca0edfa1482531feec"
+      "sha256": "10d281d3a10240988924061e7e76b745876700b367c8bb9de01f498aa0b070d3"
     },
     "chm-15#5": {
       "decision": "text",
       "reason": "「水上置換と水蒸気圧」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "6639513859abea4d7ff6683ba8add5069c0720bb12bf6048c643702f6453901c"
+      "sha256": "435fd51a04ab7d91d81191ff688e72630977f879d22336309e4c8e2eb977f498"
     },
     "chm-15#6": {
       "decision": "visual",
-      "sha256": "1051622eeb2d2608f09a2e3368a5e0832ba0b5c0a38d420abeffa70257863d71"
+      "sha256": "980da844ac3199ee5d6551a003e4768628fc8fe83f6e1da9ce96c36ba0d73aaa"
     },
     "chm-16#1": {
       "decision": "text",
       "reason": "「結晶格子と単位格子」は、粒子の位置・共有している単位格子・1つの単位格子に入る分を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "c9c7c9dec00c0fef6ed3e0ae939e538243a2493bfea6e24cb81b6179b2bf6bfe"
+      "sha256": "6bb263b9c024c36b4b0918caa7a5feaebcdb85682fab1da9c4c56fc02d95983e"
     },
     "chm-16#2": {
       "decision": "text",
       "reason": "「体心立方格子」は、結晶格子・原子の数・配位数を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "2ac6bb60018091fe9ddb0dce4ca8ba3cb7c585520e4032c6b76e8187b8e8354e"
+      "sha256": "c8d808de8c82cdf75678a9cfc6f265276e329003e170ed962defcddeca31af53"
     },
     "chm-16#3": {
       "decision": "visual",
-      "sha256": "62a0fdf0b0f1c49650bdd44f0308b04e63f6c528f25e23e6c4f3b53e6c80d3d6"
+      "sha256": "f847218dab93a832a1116e1adb2f0f192cdf74e5e19b09a603dae0648156f723"
     },
     "chm-16#4": {
       "decision": "text",
       "reason": "「イオン結晶の単位格子」は、結晶・陽イオンの数・陰イオンの数を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "e96d98481d7132e64bb19477f6cf06d0e2cfcd3d2f6531c801aabcd9d4013443"
+      "sha256": "b259c9a5ad3c45f5d5ef41a710a11feee17f688f240b80d6a8b4dbfedf1a0fd3"
     },
     "chm-16#5": {
       "decision": "text",
       "reason": "「結晶の密度」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "ebe593eb7acf6d81bf1502aa5c55a9e6a7ad7cb790e3b73719c6eb4bea8fd6cb"
+      "sha256": "bddb06729625518a044265be49959da03204b7735ad441d845bed4f8d818fd65"
     },
     "chm-16#6": {
       "decision": "text",
       "reason": "「非晶質（アモルファス）」は、・結晶・非晶質（アモルファス）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "228efb4ae1a14f3dff869edb2fbfc7ec37d030651c309c2de460b70b44ace2c0"
+      "sha256": "75034e25a4608330e1be3b871f5e2d5e1ba37f8e7d6fb4895fb78804d0ca4ddc"
     },
     "chm-17#1": {
       "decision": "text",
       "reason": "「溶解のしくみ」は、溶質・水（極性）・ヘキサン（無極性）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "16b81b960be29d92185528f7c146f64c390c2af2bc64c7bfd7d04848fb1b1ead"
+      "sha256": "4e108bb7e88fe34febb12132e3af93d5d35a8c26445d0f00387cfe52d0be3860"
     },
     "chm-17#2": {
       "decision": "text",
       "reason": "「電解質と非電解質」は、分類・水中のようす・電気を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "7249f04a336da19d1c06da6540c10fa183725c0118e0ea05adb2efb6753ea7fa"
+      "sha256": "9e1dbbab2fe9ae04f6d7d7288019fcd724d5b4361e0abc062dab68c6a9f41dba"
     },
     "chm-17#3": {
       "decision": "visual",
-      "sha256": "3b2524ecdca2709add4132188a4db793e7fdcaaf3f871c0cb14084ca9fdcf99b"
+      "sha256": "4ef02dde25dd280ea74ab8e9c863a632e02139fb946fe57d6b0301b815382fdb"
     },
     "chm-17#4": {
       "decision": "text",
       "reason": "「再結晶の計算」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "0e459e99e898fc29c81236a660a085ceb3f36936cbe3baa4fab908859af176fa"
+      "sha256": "2c2e50ae313a29136ec83d59fc1e26af0ab3dffdc68ec176517bb8ce075a3b26"
     },
     "chm-17#5": {
       "decision": "text",
       "reason": "「水和水をもつ結晶」は、物質・化学式・式量を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "24724a4a98b3985ef7f602147b01ab9484ac01ad7d6ef59706aa1427c204598f"
+      "sha256": "9515b776d3f784b2a3aa62745c9b5dd63edbe96216fedfa473d93fe664882a97"
     },
     "chm-17#6": {
       "decision": "visual",
-      "sha256": "c0f4b509ea8f000b1cc37accd9ec5cc65af9498122cc27aaf771d9e4cf2f2619"
+      "sha256": "e4ed6e0f813f594d664faee51da30cccb0c76e4482a3de06e7ce6d8dc7944c88"
     },
     "chm-18#1": {
       "decision": "visual",
-      "sha256": "7e265b46df317a0b4afd8a0a6d2947d3e9804177fe26327cb70c000a190eee1b"
+      "sha256": "d29f39ce0477d8dc680f927e85d190f72b0d1060024267a543099354d90c6d64"
     },
     "chm-18#2": {
       "decision": "text",
       "reason": "「沸点上昇と凝固点降下」は、現象・式・水の定数を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "677ae1b28a93c5bb96e13de4604931ad113751e6b1a0e46b31b2e8ba01f7f071"
+      "sha256": "b83b3efa8bfb9ed577d3b5763364ad0329867f872bd8b081fb385ea84fddd249"
     },
     "chm-18#3": {
       "decision": "visual",
-      "sha256": "d8fb7e347ec2476e76486d828508f276291cb3f0f3cbbe2335034a70232d3409"
+      "sha256": "d7df659de3452cdd20636117197de934d36f33064a0620318d78b4a86b8d5b2d"
     },
     "chm-18#4": {
       "decision": "text",
       "reason": "「浸透圧」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "5477e45c386869c49082cd45704e3c4c395cb958ca300f0c7fe6098aa00c135c"
+      "sha256": "349eb04a9777112672c2b4bff3bff42434eaeb39c9d89a22aa12bbcea0329658"
     },
     "chm-18#5": {
       "decision": "text",
       "reason": "「コロイド」は、性質・ようす・理由を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "6f33dcf5ac6684aa4b6019c97187df1c4f60c119f9a6f3c577741378f36fee35"
+      "sha256": "3c54ce2d36f27c07bf2dd7fc5b2ccc7aeb7649c909350060c332033caa11809b"
     },
     "chm-18#6": {
       "decision": "text",
       "reason": "「疎水コロイドと親水コロイド」は、種類・例・沈殿させる方法を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "5274ceb4769d769a61e142c9967ea7f62b70b3ba294804cd118929e0b1fac096"
+      "sha256": "8b3f8b9eb682565e08722f5d03d5530cebab75f537fb4cc2edef806edeba071c"
     },
     "chm-19#1": {
       "decision": "visual",
-      "sha256": "8b486d4a53489a0f41273e6596d4d72a6ca8f80418c5a328cfa4b8319b305386"
+      "sha256": "577a984dc4728af0c9cc788a8a8dbe00dcc5066ee9770f594d1501783aa5a25b"
     },
     "chm-19#2": {
       "decision": "text",
       "reason": "「反応エンタルピーの種類」は、名前・基準となる量・例を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "b1819ffc0b8d35f703987d08adb899158949c553544dae91311478154b3e0f3f"
+      "sha256": "75a4ce94af5020fe10c6a63b3e8c9fe210be3cb050a8d2d74d151ffbd9603e7a"
     },
     "chm-19#3": {
       "decision": "visual",
-      "sha256": "de4856ac12069ab170481ab2a9cbadd7ceb5bb6c9011cd919394d1f36bd7a887"
+      "sha256": "813ae9d757ff4102b632a8037dc3229b523bb5334c6e0ab4953253cb806bc0cf"
     },
     "chm-19#4": {
       "decision": "text",
       "reason": "「生成エンタルピーから求める」は、物質・生成エンタルピー（kJ/mol）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "566be98036d6b4b800e2de51b42a03334e8a863c5b272f8f5ae92bc2653d624e"
+      "sha256": "af5d03313b4ec67a1dbf1e340d3c0664f980bf60bef5437dbad1c92607f396bd"
     },
     "chm-19#5": {
       "decision": "visual",
-      "sha256": "5cfedae95e24fe8b3db60708bbfac7f5e2b2374a8fa820a5dd420ee7fe1269fc"
+      "sha256": "762ad8fde8199190a505a8bcb6fa3ff930633748cd0290f02ad191e6927443bb"
     },
     "chm-19#6": {
       "decision": "visual",
-      "sha256": "9866ca452f811744a404691c6179f54330b99887e7db02a5c9944d81637d9883"
+      "sha256": "5278f3bf3996f9dd5b90a9f1a4e17e4074b42c9bfc8415271c13f1b190fe58c4"
     },
     "chm-20#1": {
       "decision": "text",
       "reason": "「電池の構成と起電力」は、電池・負極の活物質・正極の活物質を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "7202557977a4be4072f19c7bdcd5fed38ad7d346b4f52605fa24c3554fe2c316"
+      "sha256": "6cacd606b7b67e2c6746314bb23e4629ec32b4cae726f87dedd0d15dfbd2118e"
     },
     "chm-20#2": {
       "decision": "text",
       "reason": "「ダニエル電池」は、電極・反応・質量を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "70ab6fcc01c2c070310e10b3f316ed959dbed35749a85f0b32b7ea8576750b5f"
+      "sha256": "7a2354a129fd8f846d6c8c8b4f40d65757b6b016227f38c43dee00fec49ae46b"
     },
     "chm-20#3": {
       "decision": "text",
       "reason": "「鉛蓄電池」は、・負極・正極を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "3caf7f77c40dd3c82a758530c5635dcda430def2378230b3f2309b03bbbf9bfb"
+      "sha256": "67f5f77c8091213124fa64f52ecef0936c68af97c4c8c12dfc5993f5bcaea7ae"
     },
     "chm-20#4": {
       "decision": "text",
       "reason": "「燃料電池」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "af5065bc8aaadae536f5f9ccb7ee230511809d205ef919a3122ad18e4a60a62b"
+      "sha256": "33c3922407296b34b422a800377d97c3e8d45d129752d9949c222d1ceadfac4f"
     },
     "chm-20#5": {
       "decision": "text",
       "reason": "「身のまわりの電池」は、電池・種類・主な用途を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "d6518c4e5b492c5e72f54680b393def94beb39b29c617d3fe87498215f3e4212"
+      "sha256": "addb13dd5bc967f82d405278d6afa4e0dd7c3d4be68ce9f36139fa3d60743584"
     },
     "chm-20#6": {
       "decision": "text",
       "reason": "「電気量と物質量」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "e0bbd329fca9c78ad698e9187c3146237ce469feecd84b3b10f85e658307abac"
+      "sha256": "4269d7fbaab3ac88a165a4507747ecd2f58e26db6320b8e3d80be58ba9cdf4c8"
     },
     "chm-21#1": {
       "decision": "visual",
-      "sha256": "f666c6e8ffe71cfabdc378f74875fa3f1d8d0e44ccde2afc3c069c3ea8f85bb3"
+      "sha256": "dbbef0efffe095d9969e917c897c65c48082ecc26fdfaf58892396b2fe23ea4b"
     },
     "chm-21#2": {
       "decision": "text",
       "reason": "「陰極での反応」は、水溶液中の陽イオン・陰極で起こる反応・生成物を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "6a080a732005e19c3dbcb6bdf7c7fd382898d398d5890c3cbcbb4c27a90bb8cd"
+      "sha256": "676172533181289bc0ab4e4c063d00e858d8fc042aaec30a12a2326e4af29a5c"
     },
     "chm-21#3": {
       "decision": "text",
       "reason": "「陽極での反応」は、陽極の条件・陽極で起こる反応・生成物を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "4dd5a0c19633cf585fbaefe607698302775c4645662dd3b1fef7e0fc58ac6154"
+      "sha256": "dc74e1d5e89c07b5ab05b2b1408941ef1eeb37c6c1a1b5a7e1dd801807e30b91"
     },
     "chm-21#4": {
       "decision": "text",
       "reason": "「ファラデーの電気分解の法則」は、半反応式・電子 1mol あたりの生成物を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "582f1608ecf222203abec2d7a3dcb270ab1803dfeae7a42b57119eff2918e439"
+      "sha256": "1cbc7de384783158224cb2416834c6671d2e1989e7cd95a07e3427fdbf5f3396"
     },
     "chm-21#5": {
       "decision": "text",
       "reason": "「いろいろな水溶液の電気分解」は、電解液・電極（陰極・陽極）・陰極の生成物を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "8a0e18fc9fbe2cd0de3175ee80b867fdcbe0f0f5ef1356c336723e1610ddb670"
+      "sha256": "7e27783328920bd40604114428510a135cad29bb864499475d793fb4914a25b4"
     },
     "chm-21#6": {
       "decision": "text",
       "reason": "「電気分解の利用」は、利用・陽極・陰極を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "465c368a97c67df006eb3c1d7db4038a76957e65b5709e4768ce22d428a03670"
+      "sha256": "43f32b22eb7341f535a95d329f122bc618dd97f52cece7fd30e05417bbbd0a00"
     },
     "chm-22#1": {
       "decision": "visual",
-      "sha256": "caaa93440b83f9b646d7709abe5509355a639fb7cc6b6612e573d4978118c54d"
+      "sha256": "8284e9d07294f27a12caa69a30a4fcb360710c9079133a0d911d55d058aaef9d"
     },
     "chm-22#2": {
       "decision": "text",
       "reason": "「反応速度を変える条件」は、条件・変え方・反応速度を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "b7cec72d4a6ad04f10239664c1bff37be176896eed0069665f62def4b849ff3d"
+      "sha256": "11fbee0d6e6b62bfa0267230a23d9cb1643504908ea5d23881e2dc6a71d56b35"
     },
     "chm-22#3": {
       "decision": "text",
       "reason": "「反応速度式と速度定数」は、実験・[A]（mol/L）・[B]（mol/L）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "8bfa823d9f84703c3ad45978544db82920e2a71d65e37c770c7bf5882027d3e8"
+      "sha256": "dca25927792bf500dde8cb9abf125ccaf46209dd897ef247660be51ebb37ee9f"
     },
     "chm-22#4": {
       "decision": "visual",
-      "sha256": "5d528dc33e3bff6d580728ec448ffbfd5774625684431f8616f222bab46205fd"
+      "sha256": "5295f018ad4f09367183cce7cb240795f578708e3f8635f900777e31ea17556c"
     },
     "chm-22#5": {
       "decision": "visual",
-      "sha256": "f182ce89f13068b918cdb527b676120343dc8b2b577fb17d81c626d9bca74841"
+      "sha256": "09e6de40686d07014ad818b2b0737264ad08f3f0a5b5fbefaf24dd6e416303fb"
     },
     "chm-22#6": {
       "decision": "text",
       "reason": "「触媒」は、触媒・反応・種類を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "ad08351cb8bb6efd4baf75385979b57269f35ac563daf9ef466818818c848382"
+      "sha256": "191d975f35095122c304bac24aa7f4935d804dd9c6677c2bb09d9ab58a6dd4d0"
     },
     "chm-23#1": {
       "decision": "visual",
-      "sha256": "b8d713c0003287e15d4dc05d354449f0447d5d91bc5adb365645aeb4dca006f9"
+      "sha256": "89a4e9e3db279a5e7a6c9301ef96fe0a1073c21cdc9b1263457510c322237ae7"
     },
     "chm-23#2": {
       "decision": "text",
       "reason": "「化学平衡の法則」は、反応・平衡定数の式を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "cd7c6dfe6466c5075a7782a3261988ba4e24b6bf6e98add6f237335b70895e35"
+      "sha256": "89122a004d4afd62ec9416d9fa0496494f3342cbcaeca2b117a76377ea142722"
     },
     "chm-23#3": {
       "decision": "text",
       "reason": "「平衡定数を使った計算」は、・H₂・I₂を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "ab7717bce1e216433c4d4b6243fabbff580e2e99441c0056074047c139017253"
+      "sha256": "7a82f5e9eac85f0507ee61bb033149dc15be84036bfdc6608c755ad9b12b8707"
     },
     "chm-23#4": {
       "decision": "text",
       "reason": "「圧平衡定数」は、平衡定数・使う量・N₂O₄ ⇄ 2NO₂ での式を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "18a3dc0ecd008f66c79168b475cd298219509886ffc94b9eea255630353a7968"
+      "sha256": "936675789643f1717bcbbb1779fff6d673dff2c966f0f1d9dc332f2930174a23"
     },
     "chm-23#5": {
       "decision": "text",
       "reason": "「ルシャトリエの原理」は、変える条件・平衡が移動する向き・N₂ ＋ 3H₂ ⇄ 2NH₃（ΔH ＜ 0）ではを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "4fb6cb81ac15055e3d290aa19c7e633c9e52b0df9b197f58a94bde3f6db7dbc6"
+      "sha256": "69288f5fdd063c1de22b76d6d8c7e4c2a9181683133bc0c63e59fba141e49cc6"
     },
     "chm-23#6": {
       "decision": "visual",
-      "sha256": "773fe1fbdb14fde3a254a5fca23725bde370df747e6341f42fbb657ffd4e3921"
+      "sha256": "88683765050cb5b2840b58688a9e7bc982910f9aa405564651edda97b441da1b"
     },
     "chm-24#1": {
       "decision": "text",
       "reason": "「弱酸の電離平衡」は、・CH₃COOH・CH₃COO⁻を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "a1e6f96ca3fc9cb804aea70d188029c65a4155c77f8e64ae43b1566a8cc93b32"
+      "sha256": "6b5dbb7d5433b5b3eaf4f9caaff3e65ad7135b568f03596e6145174de26229cb"
     },
     "chm-24#2": {
       "decision": "visual",
-      "sha256": "a17696bf3be627e28a42734e698302cd314d12d2228fb4a301e75e5c3407387f"
+      "sha256": "c67d79dadb71422857d2b5ef9ea148c714e63bb138cf7e65b2d70c9d39e339d1"
     },
     "chm-24#3": {
       "decision": "text",
       "reason": "「弱塩基の電離平衡」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "78e39139e3b596eacf85564aff7e107c9a05e992613d75f6536c8d3eb9d59d69"
+      "sha256": "a6319a1ac4757ebd9504962634400d1446c8090397846e5b4cc44e4e2c21169c"
     },
     "chm-24#4": {
       "decision": "text",
       "reason": "「緩衝液」は、加えるもの・反応・結果を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "3b3b5064d632a1427d0f58d564cc60ad86064761c46b9bb1c90d0ae9fc752d0b"
+      "sha256": "70d64285a525c9b04d7d385600c7ae88cfbdad8d0b73dfe1bb5154854ebac300"
     },
     "chm-24#5": {
       "decision": "text",
       "reason": "「塩の加水分解と電離定数」は、塩・もとの酸・塩基・加水分解するイオンを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "a455c92a1abcf82c0295105f57f2d742f6f98edbdd70d48f436626aa15c7c1e2"
+      "sha256": "3f8b568f0b8c29777d6398dfe84a7f39d3c00ee1564d362de37390fc297bb1e1"
     },
     "chm-24#6": {
       "decision": "text",
       "reason": "「溶解度積」は、イオンの濃度の積・状態を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "1f0d89b041ad1d9e25a0f39e3c6dd2025efe86174e6f242b0884787c66fc11ba"
+      "sha256": "4ec078b89512b642d687b7be0577c65335433405c1c862df87eb61a3a6130728"
     },
     "chm-25#1": {
       "decision": "text",
       "reason": "「ハロゲン」は、単体・常温の状態・色を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "e5ddeb40fad78d71f909791aa36e85dbef3d031111f67759939b8e3a8b9da8c3"
+      "sha256": "64286681d18d9f16cce9b83593fcf948b268a1425683bcb264efa317529ff36d"
     },
     "chm-25#2": {
       "decision": "text",
       "reason": "「塩素の製法と性質」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "cc8c462bbcf7958497223c3641bc1c2b2f3586be7310ad85a8ee81efe6378f87"
+      "sha256": "59a9a244d3ede1ac3d556fbd820585afcfa64562cddc57a7cb1ac93acb1dd957"
     },
     "chm-25#3": {
       "decision": "text",
       "reason": "「酸素と硫黄」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "67047a8f0fa9e877adb83237084770531c831c009f4f6c263a9b5bbfedbada7e"
+      "sha256": "5d3a2f2d1f932430317d7e3a6a2e5c30e5a29e8dca5a7f1389ce5a3524f451dd"
     },
     "chm-25#4": {
       "decision": "text",
       "reason": "「窒素とリン」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "35374d865b36e7572ca8001b70ec72b67c4cb0e898a11bbafdcc0e1a5c658aaf"
+      "sha256": "454aad14018eb3ebe7a82c4bf1cf870f8a6344c698b0bb77c906427f74902bf0"
     },
     "chm-25#5": {
       "decision": "text",
       "reason": "「炭素とケイ素」は、物質・性質・用途を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "33d6db4a876368f71b2c6fdcb80c1c95a77c65ef23f20a5d55d237f175e2d17b"
+      "sha256": "ffa8bf52119f8fa277d21bb764400612130d446e115f6041a64401c985f72ee6"
     },
     "chm-25#6": {
       "decision": "text",
       "reason": "「気体の製法と捕集法・乾燥剤」は、気体・製法の例・捕集法を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "674c3e3f96636aa16f78a290f1301cbdccd8a8058f6f8573a7577209d138eb93"
+      "sha256": "51294f3b6b5752ca77c45ba95f8db9750bab29bb7f4406dff3563c9a271f15bf"
     },
     "chm-26#1": {
       "decision": "text",
       "reason": "「アルカリ金属」は、元素・炎色反応・単体の融点を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "2f56fdfff17064fc69e4140ff63fa25b23fa1a7a474f946bf4d66455155f7f3a"
+      "sha256": "bc714822058601562dee315f90e9e91d1b9285e13eae93780d018cf139e27415"
     },
     "chm-26#2": {
       "decision": "text",
       "reason": "「ナトリウムの化合物」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "5c07a6f1424b1e75e3f01c34cd5c24b6f85508dd3186acbc976ffcf8d50d878a"
+      "sha256": "f1d21bc991177f64cbb6021cfb58d303dbcbd676b04de1f0ca6fc6004e06afee"
     },
     "chm-26#3": {
       "decision": "text",
       "reason": "「2族元素とカルシウムの化合物」は、性質・Be・Mg・Ca・Sr・Baを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "a3f9df26a396013603a3c3abb2c2abda0c50e3c290d4e4b106ee06cf7df27f8b"
+      "sha256": "eb5f06a586661f6d3475379f10fefb0857d1a8c71799c2cca212529fd167e2e0"
     },
     "chm-26#4": {
       "decision": "text",
       "reason": "「アルミニウム」は、物質・塩酸との反応・水酸化ナトリウム水溶液との反応を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "575aa59f30edf90f34a524137de5e85d686238260bf33d908bc6f2943ad9fc47"
+      "sha256": "c3f52a0e937024b49b8f94c63f0726632a2da0c643510e0b4cad1046d75b4614"
     },
     "chm-26#5": {
       "decision": "text",
       "reason": "「亜鉛・スズ・鉛」は、Pb²⁺ に加えるもの・沈殿・色を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "c717d2080b92cd9fd7cb3c0200e89cc557d4dd0eecec2b208d5cffedcd118738"
+      "sha256": "090d76040c3f79a1be772ba7279c372bda03fffdd0a4516e2748e2dee8f32870"
     },
     "chm-26#6": {
       "decision": "text",
       "reason": "「両性元素のまとめ」は、水酸化物・過剰の NaOH 水溶液・過剰のアンモニア水を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "28cb1039e1b2664db23851303ffa7350f999c41669626c825bfa98e966f820a3"
+      "sha256": "933d4c89b83dff05c9f4a15464ad2ae06ab2bc1e65624d7b458b4536a4fbe28a"
     },
     "chm-27#1": {
       "decision": "text",
       "reason": "「遷移元素の特徴」は、イオン・水溶液の色を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "21ab22cdc86ced2f5dfdc04cd785e8b8328efef8dd0d8c8f9e7282baccc750ec"
+      "sha256": "b1d86875a7e4c0108c5a1af82fe0a1aad5fca57f830e0c7a658d24eaa0d63f71"
     },
     "chm-27#2": {
       "decision": "text",
       "reason": "「鉄とその化合物」は、加える試薬・Fe²⁺・Fe³⁺を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "7ef0878b65edcf88b39603449238c36f02e7d99ebb59db23287d651dc15a2c60"
+      "sha256": "823c11cc3c78ea4f27150d7615a43a400201ef9b83233a917af488a65e07c96a"
     },
     "chm-27#3": {
       "decision": "text",
       "reason": "「銅と銀」は、銀の化合物・色・過剰のアンモニア水を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "40bfcbf370d1968c2f7df7c66346aaf5dcd79d746ad209b357c14b74ad8e56aa"
+      "sha256": "0d145120e41f03fa048ce66fb9c1a4fe04820525fe9375e6f167984a8b064e52"
     },
     "chm-27#4": {
       "decision": "text",
       "reason": "「クロムとマンガン」は、物質・イオン・色・はたらきを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "e684c3ded6fd95e502fad267a424ebb0344a3e9c14bb640b5015578d59e5a0f0"
+      "sha256": "6a0d486fe231dde0f22ad4114b9571de26f3dd8e6ef73d4378a7c10ad20abde7"
     },
     "chm-27#5": {
       "decision": "text",
       "reason": "「錯イオン」は、錯イオン・名前・配位数を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "ff8b148d6cdde09ba681cb167f6e5fbd9384377d6092a8338c9858f294d2e837"
+      "sha256": "0240972ed557f45a2a59c00b2182989f15b2c3b69ef76f44361e32243abad56d"
     },
     "chm-27#6": {
       "decision": "text",
       "reason": "「金属イオンの系統分離」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "d02345c2ddfab41bb7cd42f20298397cc9c86bec46100a3fa8b6d1ee91e24cc8"
+      "sha256": "d411d7ff03663a8035659813897971f68614cd38a1c5931a241b58579ddcfb0a"
     },
     "chm-28#1": {
       "decision": "text",
       "reason": "「有機化合物の特徴と官能基」は、官能基・名前・化合物の分類を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "2865be7a1a739a207f1d18eaf16542df8c315bc91c6e09ed4eb84212a3203db0"
+      "sha256": "f422f78153149647a4d18b2fdeaeb3a0ff7097ae5a6008d21d7d755c981087a8"
     },
     "chm-28#2": {
       "decision": "text",
       "reason": "「元素分析と分子式」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "ca73ab8da9f9c146c5fe55c83c720995004d1c351172c4fe0a16d1efda847f32"
+      "sha256": "7ec200f4fd5b22d84a2ec00f89c02a9390041a8162353eb22e387ee46a787474"
     },
     "chm-28#3": {
       "decision": "text",
       "reason": "「異性体」は、種類・ちがい・例を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "4fb1a7eadde62b62903d6f49a88eb823bb4e7a8c82b37cf603bfc14524526fbe"
+      "sha256": "922b09300898e840b6900bfe93202a924c83a6d51d0e0d91509985316570f683"
     },
     "chm-28#4": {
       "decision": "visual",
-      "sha256": "e8449ddbc6cb5c395dc1b713f76c405919029be85b42d966ac78582c89cd8413"
+      "sha256": "3444876e7e7c3ba26005119665d88d8b27e1cfd4007ccdcaf93b3c9102e268ff"
     },
     "chm-28#5": {
       "decision": "text",
       "reason": "「アルケン」は、付加するもの・生成物・反応式を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "88e545e3df2188cdc809a0db8899fe660f989a23b50d8de7f23b98ad14007da6"
+      "sha256": "e0a4fa7754503cfa0381c394ba8292e20de8b0993ef7675a0a18a551b6022d90"
     },
     "chm-28#6": {
       "decision": "text",
       "reason": "「アルキン」は、炭化水素・一般式・炭素間の結合を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "2164c1ab3735fcda5f2dcf75e2b36d522063bab1ac2c462a62deab19142e9bd9"
+      "sha256": "1e2f7b39b5fcd2330266ba90a98eb6e26c8f26cdaf3ff5f16c5c3aba648da4b0"
     },
     "chm-29#1": {
       "decision": "text",
       "reason": "「アルコール」は、分類・−OH のついた C に結合した C の数・例を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "4a7da2ec628916254c5e6c84e6de76e2fc183e8bf692518619a0ca23eecf9f6d"
+      "sha256": "4f2997c982d44e04d1ad3999dd0430954944f083441b1b4157a7818291595110"
     },
     "chm-29#2": {
       "decision": "text",
       "reason": "「アルコールの酸化」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "bacadc04d351eccea43a9510caed7b4c4ee5561056c770b5755833c19031c34e"
+      "sha256": "301e5b4b46a1c6a190134bd098eb7aedce9f1d644e62af91c27abfe2b5d59d24"
     },
     "chm-29#3": {
       "decision": "text",
       "reason": "「アルデヒドとケトン」は、化合物・銀鏡反応・ヨードホルム反応を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "69777dfdf4ed7ef7104e8a8cf291d8c3e4ad9e61670e48d707d3f32c98aab131"
+      "sha256": "af42c38d5c0476551b804aa495c6a00ff89bff448f033ee4d85bf1f8d061c7b9"
     },
     "chm-29#4": {
       "decision": "text",
       "reason": "「カルボン酸」は、カルボン酸・示性式・特徴を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "0dbeefffa78248065004f109a218a1d6c11fd19fe0997cef082e53c2535b7ce1"
+      "sha256": "42d0deabbc0e3fe3bcb0c6343f26f9268741b97e4772b5f6e0dacb1149d4280f"
     },
     "chm-29#5": {
       "decision": "text",
       "reason": "「エステル」は、反応・反応物・生成物を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "78c98c8abf8207d727271352a0f31a6d379bbe47bb901a1854fd584ba35d10b9"
+      "sha256": "17f5e084ea7383e84173e59f7e10d2a5dfde337dc9153b5b4cb1883b2579fb99"
     },
     "chm-29#6": {
       "decision": "text",
       "reason": "「油脂とセッケン」は、・セッケン・合成洗剤（アルキルベンゼンスルホン酸ナトリウムなど）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "10f3223cf0130c3da4e565cd43bd50e70d58b286cf9d5febcb2bb4674667aba7"
+      "sha256": "b3c653912b053575f96cd156a70811a6142691d68713c2dfc0c11b3ecd90ffd9"
     },
     "chm-30#1": {
       "decision": "text",
       "reason": "「ベンゼンの構造と反応」は、反応・試薬・条件・生成物を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "6d3c3371aac745f0acfe205ae41398870a43f9ae69d7759ae08b9050833445ac"
+      "sha256": "4e8f857d7af0620835994cb463be0e2d8acd09986fec8b247d30c4b75f0b9e29"
     },
     "chm-30#2": {
       "decision": "text",
       "reason": "「フェノール類」は、物質・−OH の結合・FeCl₃ で呈色を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "1ac472e84f79ce6d6b9ee2a737236beddc60436ba4d1baff313e5f0d91a13cf0"
+      "sha256": "cb3ce71c135d79bf005281c34e8841fdf7524cac1c0056e163a4b4b708eed73c"
     },
     "chm-30#3": {
       "decision": "text",
       "reason": "「クメン法」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "0deb8cbf06e76e0e93d3a3ae218a39c2d6b9e82007611404e3147ae78098052d"
+      "sha256": "37ceee1ce4e394665b6770b027c1cb38e97c589df20bcc575f1c195d4433dfe7"
     },
     "chm-30#4": {
       "decision": "text",
       "reason": "「芳香族カルボン酸とサリチル酸」は、物質・つくり方・FeCl₃を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "88821f5edbdee2fd0b859476f35ae92a6617ae440f76ce98951a1b87a7516291"
+      "sha256": "2d49f8bc43fb021bd4dbc7d434985d990d03bdc6ef00e30f989db786aa200ec3"
     },
     "chm-30#5": {
       "decision": "text",
       "reason": "「芳香族アミンとアゾ染料」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "f15b8d183ed5965a2b7c5a0a9d4099ae14324ef231c978b6f88ab110f5585039"
+      "sha256": "8ba861b57cc3fd6206d74498ab248a97f736a32b442ff95a043aef65174d3a13"
     },
     "chm-30#6": {
       "decision": "text",
       "reason": "「芳香族化合物の分離」は、加える水溶液・水層へ移る物質・理由を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "b2c3de49f54cbde85067b0a726f205c243ec932a7c32128e565455e45dd981f3"
+      "sha256": "bed1adedfd3f3a74599ed991a458908b020e4d17df9f098e1061027aa07ca492"
     },
     "chm-31#1": {
       "decision": "text",
       "reason": "「高分子化合物と重合」は、重合の種類・単量体の特徴・例を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "f77d51e291b9a83cbdfe36b496a73038c370f7a39a629f675d12cb847d8e2ab5"
+      "sha256": "a87d5f6a68c2430c8e43cc5d5f3d6a1079fd862e8fecbe5287ddcb7f0a38868f"
     },
     "chm-31#2": {
       "decision": "text",
       "reason": "「付加重合でできる合成樹脂」は、合成樹脂・単量体・主な用途を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "1256ee4919dddd02312bd1501a1d30782c506d880eccf9b0415ff3e3452b13eb"
+      "sha256": "545aa7cee598144eb9b243de58ef452008c434d139b53edf3b8ed9cd86486af5"
     },
     "chm-31#3": {
       "decision": "text",
       "reason": "「縮合重合でできる合成繊維」は、合成繊維・原料（単量体）・結合を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "555e19f8d10b927c0656592878d16651da85b04fb98c16d6f5a3b2d42ad435ac"
+      "sha256": "a0adbac957f426d1b11419d8e8ab8031ed27f946d22453707b4dfd09ef292a22"
     },
     "chm-31#4": {
       "decision": "text",
       "reason": "「熱硬化性樹脂」は、・熱可塑性樹脂・熱硬化性樹脂を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "dee3a8f9e6aa0986d3842aba487429db5e79bd0f3b8b9e7bc29478fbeeab21a9"
+      "sha256": "72e3292ec3b238b23c69c50776e8ad07aac0cb8310d42bb89dc9b778493e35c4"
     },
     "chm-31#5": {
       "decision": "text",
       "reason": "「機能性高分子」は、機能性高分子・はたらき・用途を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "11ec13d8981cb3b6a75864a945007104cf84af32a292017f8ec3046d5d392468"
+      "sha256": "5324dcbc43a8496de1449acd3a9290c0b107c7a15326cfbc05178cbfdc5409de"
     },
     "chm-31#6": {
       "decision": "text",
       "reason": "「様々な物質と人間生活」は、材料・主な性質・利用の例を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "87e4d1ce21da1e7de0f44d7ec6c229e1ce744bf357f3b7e22f6c75ff0fbdc4ea"
+      "sha256": "375f23658d9c423f81e5dce37292936d8c4803977fe369469a4eaa916ddef94b"
     },
     "chm-32#1": {
       "decision": "text",
       "reason": "「糖類の分類と還元性」は、分類・糖・構成する単糖を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "768bb786b44c772b0d0e26e67646a6b761b0c62e6e68721d82edec4b1c06a473"
+      "sha256": "0e0394b0e7e73d0bfc217e180f3cae4505622bdb8f9db1e5bea358b48536afaa"
     },
     "chm-32#2": {
       "decision": "text",
       "reason": "「単糖とアルコール発酵」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "613b521951e61b24d3c88babf9c3a5b288c11346dc15e48bf4b344cb9aec17e4"
+      "sha256": "545b90f2f2067c53e9c1e35cf9cb2633f3bdce538e551b9fbc5aff27d76c8ad1"
     },
     "chm-32#3": {
       "decision": "text",
       "reason": "「多糖（デンプンとセルロース）」は、・デンプン・セルロースを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "0b312654b9c880f55972fa160e69483aadbecf55de65de1abf19b29c9eae1c58"
+      "sha256": "b48898bf903a1b867c058a56f09233ec514cb30b3518596bf6ff0145f1c1a991"
     },
     "chm-32#4": {
       "decision": "text",
       "reason": "「アミノ酸」は、pH・アミノ酸のおもな形・電荷を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "3b0b72dae672423706eeca1167393222b7a5dd35779e8a7d5b5a5b2d43dabd9c"
+      "sha256": "a145946abd30d1dacbed8c221f6ed130a5762a795f969c196cd049e821e7d9f8"
     },
     "chm-32#5": {
       "decision": "text",
       "reason": "「タンパク質」は、反応・操作・色を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "f2d1f13edce7bec247b1987d722db22449c7f3a15ee12a414378f724d124df13"
+      "sha256": "1f8a28e21668ad2f87365a280eab32a807ea53743e32181ccf93df39090caeb3"
     },
     "chm-32#6": {
       "decision": "visual",
-      "sha256": "e07a81e51ea2186ae2105ece39ffa08b6afc4e7f438ea8fcc1f1ec50ce01b11d"
+      "sha256": "06f01e909274f87a53fe188bc5bfd3f4aad14cee842f97350ff27e8d60ff6fe9"
     },
     "civ-01#1": {
       "decision": "visual",
@@ -4732,2054 +4732,2054 @@
     },
     "jtk-01#1": {
       "decision": "visual",
-      "sha256": "60d3c695b5ef8e65f6f0ee1483220735d7af4c7af9fab7fb358a877272ac133b"
+      "sha256": "98c45938ca95b1070fdbc8b1c375a664532f2f698e8dbf40b1e9e69f9d6476d0"
     },
     "jtk-01#2": {
       "decision": "text",
       "reason": "「自然環境の変化と縄文文化」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "9c11fe9559193b7e4440a3db23064f41e99a7fd559022290cb91b241a9e60c0f"
+      "sha256": "f6c4284250bebeb8db7c000f94362164db402cfad27c63f5615b4497a1a0313f"
     },
     "jtk-01#3": {
       "decision": "visual",
-      "sha256": "6b4b37f4879dc5557e1e7be158446276d47499156d2a62e49940bbf723cec09f"
+      "sha256": "dc43317cb52fa6a417f3b9d93515db4f2488c4919ebd28338cb1d8473136bf1b"
     },
     "jtk-01#4": {
       "decision": "text",
       "reason": "ことがら・内容・考えられる意味を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "d389040770c8dd75d84b8e48780c726e1910b6acc3295a934b7dcde18c4674bb"
+      "sha256": "cfe27ef44a417fff4a06579dea5ba39bef45c84caf2e2d82708b11476c30d6dd"
     },
     "jtk-01#5": {
       "decision": "visual",
-      "sha256": "f98367bfda7e7746bf69745d567d54308d3c487e804244aa74dcd1fe671de547"
+      "sha256": "b9e7377410632de9670b550c7d0775e97c1a7008956a2ffaa94230c2abb53c6b"
     },
     "jtk-02#1": {
       "decision": "visual",
-      "sha256": "0351e99a5b6595e13b133da04afb1218d6f6b13fdf1347ebcdea1b3d728d438e"
+      "sha256": "3845389f1eb393b573d66f95d96698cc28b2b4414a273f397a5df8b38602b607"
     },
     "jtk-02#2": {
       "decision": "visual",
-      "sha256": "711cccc86cd2f439d1e8e6bf8efa393f98aa60b2a4a30706310abc18df121444"
+      "sha256": "8f96cf56b350218b21b4b1f49e21e7ed2a349545aa63b370946d1e9998ffb4a2"
     },
     "jtk-02#3": {
       "decision": "text",
       "reason": "「稲作の広がりと社会の変化」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "39bf128a9f39d2ff091b2264bb54c5acc5e3c6d589ce8576f53d161f14dd9680"
+      "sha256": "bf39acd803cd38ee7fdd27e0be3b8d3693bcb84b36a68c515a93e1bc65bbf1d7"
     },
     "jtk-02#4": {
       "decision": "text",
       "reason": "歴史書・時期・おもな内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "da6fa11aca04f465e10213635f51e02a6fb58e7ec0d27bfb1c529df33a36f76d"
+      "sha256": "b1d825a060eae119198d74d0a165219b4cf6ae1d8fef1783c7d7f5b3720b9728"
     },
     "jtk-02#5": {
       "decision": "visual",
-      "sha256": "0cff6c3fc9b846df24418c801a3059d821e04143a33db3882a2d277c5befeab7"
+      "sha256": "eb7d38fdbe493d0388f70d91fd646f6867635c6510a9ec68f9c2e886f9fa5552"
     },
     "jtk-03#1": {
       "decision": "visual",
-      "sha256": "9370c9ed80c8d60547012034b781075fe9bc98ba32e68872e69cf9d9527b1a04"
+      "sha256": "51dba037336d00180335609134e0d8dfc88b04573d0e910b4feccbbad7ff55f5"
     },
     "jtk-03#2": {
       "decision": "visual",
-      "sha256": "0b0d6e7998a67208d51851665e63e046dfe34b6d2196bfb2305a19af09a7907c"
+      "sha256": "3658413df743a1a03d3c2284aa2f8348627320e683249924c9d2b68ec90bff77"
     },
     "jtk-03#3": {
       "decision": "visual",
-      "sha256": "91aff085f1717fcff7e177c6c9129ce59fa88cda3d9d95e45b4567cec7da84a6"
+      "sha256": "762ac0819fe69c287c7b9f48a57cd96f266ebefb472f45be922eeb25814d9e01"
     },
     "jtk-03#4": {
       "decision": "text",
       "reason": "「古墳の移り変わり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "afc1c0e1ad5214b3453ea7af2addbbb55c34feeb7d80c4388c118ab29e0d53be"
+      "sha256": "90fdaa7f0f523bb889d6ae2d5dfe750395d62c26f99a66d80087147d961cec6e"
     },
     "jtk-03#5": {
       "decision": "visual",
-      "sha256": "3f389dc0a571b4f26a17dd4e4887dc9c242bd24383bb256ddd56215e6b777b46"
+      "sha256": "6ebe8c492c3949e9542e97b92d23c88171a4e360de43f4bc632d7fec4efa3c56"
     },
     "jtk-04#1": {
       "decision": "text",
       "reason": "「6世紀の東アジアとヤマト政権」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "5b982bd9ddc049e854c61e227ba672d6e5dbf115b7780ef411359e8b9754785c"
+      "sha256": "e7b949e5b7abb7937ca2d9d7643bc6bcf61f7e4c153a2d739b07a74cae2b559e"
     },
     "jtk-04#2": {
       "decision": "visual",
-      "sha256": "613f284aab43a8cf1acef9a01c55947129a04433b9725343d148c29c192644f4"
+      "sha256": "9e9fec728e926d867c6406ac79d9b641c05aacb410671cc60b3be733f0058b9c"
     },
     "jtk-04#3": {
       "decision": "text",
       "reason": "政策・年・内容・ねらいを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "e8284cd36c7927048a1a8c4fdb28617555f06e9ba75fa92b0ef619e465beff8f"
+      "sha256": "04a6399f6ea169d2788530f1785114c4f73fbb055a78709f24e7767762ce36e0"
     },
     "jtk-04#4": {
       "decision": "text",
       "reason": "「遣隋使と国づくり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "6f8b51c9b02cb771340244488e75931c8f5f599e2435e71f2e0a045d28230867"
+      "sha256": "c48d4453deef7f1dc75771e3ceacb15e61b94fccfd6969ae25e71733ae773b11"
     },
     "jtk-04#5": {
       "decision": "visual",
-      "sha256": "509d771028507193c58474471e15e077479f53e8f89c62d108ef601e9aa0d24a"
+      "sha256": "224ab4c269f1d4ca1a303fb0d1656de27ed0c64544c0d7ab1b53d9e493d08a8d"
     },
     "jtk-05#1": {
       "decision": "text",
       "reason": "「大化の改新の年表」を年代の順に並べた年表と、改新の詔の方針・内容を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "32e8bdd98c414457587dece9361e579d5d1ccea2358425a0c9a93561167b28c8"
+      "sha256": "cf5c66b6dba33b6c42202cb48ba78708961896b87034425ba44b107ac70e5a6e"
     },
     "jtk-05#2": {
       "decision": "visual",
-      "sha256": "9eea51eb4151bf84c3def52d5024aa95679448d9b6ced5ce5c8b312740b1e2c0"
+      "sha256": "0f1a71c2de1131558ce14b9f53b3a7e3f384b5e1f84a2c0923c04fcdf4296f3d"
     },
     "jtk-05#3": {
       "decision": "text",
       "reason": "「天武・持統朝の国づくり」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "d1280e7e44b0e7d390d3b65ae60e554713de920681d1fe84694441e78001558e"
+      "sha256": "0307fa486079138d1b0829d816ca59596f9bc33eb006a6ed6ddcb1f3250ad6a0"
     },
     "jtk-05#4": {
       "decision": "visual",
-      "sha256": "8fb9a5379ad1aab50af6c2485fea08823e7c9b35be86a4df9556163841466a4e"
+      "sha256": "73004064e651b8b5af1b402c54f181b0aba74b14938b8d52f142eb658f19c9b1"
     },
     "jtk-05#5": {
       "decision": "text",
       "reason": "負担・内容・納める所を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "bade4924fe472a486e0ae504ca4b77fabd3dc7e7cd94fbd70cd1dcb5ebabbf16"
+      "sha256": "17673b11ed1df360ddbca4a4ee3e3832b983b2d0cdf654da88cb80b3c128d2b5"
     },
     "jtk-06#1": {
       "decision": "visual",
-      "sha256": "d61f60a3ca197c087b4d831eadd7b0ca64e7cf0b12d8a9b2db6b4f1dd63f82ef"
+      "sha256": "a15efec88f9937105f1fd4160bfff2e49391c1d9e1f22d7c6e7ac0b27a489127"
     },
     "jtk-06#2": {
       "decision": "visual",
-      "sha256": "ffd7063f58dc95cdc4bd468f3c41fa0c5ef47181640876698f48b76b1b522552"
+      "sha256": "ae1fa6e06279a47f19fb988aab86ff054a709a172ef61d79ccad7c138680cd12"
     },
     "jtk-06#3": {
       "decision": "visual",
-      "sha256": "76608a7d8c3667b3224ffc8585149bf8b47b86617445ff47726f4750e4a0d000"
+      "sha256": "126053336426d02c354e694dd1fa1343df92853385b32f1504d7f9569e1d6f17"
     },
     "jtk-06#4": {
       "decision": "text",
       "reason": "「奈良時代のおもな政争」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "6a93387c37d75ee2c98407c1ab43b89d656ab611e5a3602e565dfbab3e1e06b6"
+      "sha256": "9ceca1c50eef35bf42a33f01d5a95ca5c7d144b800a0ce2da410727f92285d67"
     },
     "jtk-06#5": {
       "decision": "text",
       "reason": "「土地政策の変化」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "9ec1a06000c3a15e3856a27375eaba47f964f0751b837750262c05a9ba7a3146"
+      "sha256": "50dc9158bd073b7b0cfbafce614eddc651eda5cc58e2bb24b86f25f8aa430a6d"
     },
     "jtk-07#1": {
       "decision": "text",
       "reason": "分野・おもな作品・人物・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "b533821527700cf41c85af2b74642736fc225a5cb437008d36a9ba45032ddce1"
+      "sha256": "6bf4e31220f86aab533573b33f2e59ae3d6b774cb25135fc69a35bee70c86758"
     },
     "jtk-07#2": {
       "decision": "text",
       "reason": "「鎮護国家と大仏の造立」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "90ccd261cbaa1ca6ffb56d495ac8a9b17482aff36227646292b0b31ca42fa09e"
+      "sha256": "c3af3f7d91735ecb157cb769faedd43f4cce030aa9903e97a982b565f31479f8"
     },
     "jtk-07#3": {
       "decision": "text",
       "reason": "作品・技法・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6e2d7b4cd35a26b315b641a5b4296bee2809e4cba8e94fc28041be0495325e92"
+      "sha256": "ea4dcd555e1a000779abfeb0b134e5af8a696b800268dc6520f72f649ea2105a"
     },
     "jtk-07#4": {
       "decision": "text",
       "reason": "書物・成立・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "76c22e08a09f653b8b23b5a6f80bec8ecc7ea3169d4cfcd1a90376ee2c3998b4"
+      "sha256": "e8c0544890f145084e8b54cd1e791c297501f3a92df918533c2b54a5e19bf1f2"
     },
     "jtk-07#5": {
       "decision": "visual",
-      "sha256": "b4002e6d95f32f1c14c73474403f8e0fb15602ee4e7f9d9418c5d02863aff30f"
+      "sha256": "285dcc5ebf1d7c28c4e1e057ff3e1521315fc518897a37170d09f855df527f52"
     },
     "jtk-08#1": {
       "decision": "text",
       "reason": "政策・内容・ねらいを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "ada89bc6eca7798f6d8fb4989e17cd56c51a06f67b8937e03c78bce6481eb286"
+      "sha256": "d5814d55de1e5c6fe39d6bd2bec2db79f4180ce2cb6577417b5a0bade7b23957"
     },
     "jtk-08#2": {
       "decision": "visual",
-      "sha256": "ba79d42c95a5f928e07b9e89ba0d8bb16ffad3a67637c92db3ed036062c77fe1"
+      "sha256": "b0bbf6fe4ff04c2cbc6e8c60d5df73daa42cc06a45e86415e6d71fa073cea111"
     },
     "jtk-08#3": {
       "decision": "text",
       "reason": "令外官・置いた天皇・役割を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "42fbe81a33ca69080181af3c0bd8333665b2ac4369c123ab26bb1adf9a174f1d"
+      "sha256": "62f16c74c8751a00c4e3bca79fbe80ee1d32842b64adc5223b3f3c3fb0e593d8"
     },
     "jtk-08#4": {
       "decision": "text",
       "reason": "最澄・空海を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "5cf3eb166f4c43d3e38f2b81d97972aa4f799aff79ee498f5fbbf2f3d2d8cb12"
+      "sha256": "bbda166852fa0718598ed27512f310f620f453ca80cabb4fec6da11fd68565b9"
     },
     "jtk-08#5": {
       "decision": "text",
       "reason": "分野・おもな作品・人物・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "22a6b2fc7494d63e4f9ed7caf2110d4f86a3b66b66c95488a86e1f170b547a0d"
+      "sha256": "724cb0393f0da9dcc9985986d5cf0609f95c4c92985e6627e671866f42963e16"
     },
     "jtk-09#1": {
       "decision": "text",
       "reason": "「藤原北家の台頭」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "d89f5ba09ea68896b084e70a99800dbbe73c088eb857adb0ddf0cf28c236122d"
+      "sha256": "7f6d2fbd865ffb061395517298cc733512e79c4019b63bae52402280e5461b6a"
     },
     "jtk-09#2": {
       "decision": "text",
       "reason": "天皇・おもな出来事・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "e408c41d4019ea2613d0ea11dfc0775977eae5d5685a670e8841f851c903c109"
+      "sha256": "b0f85d1b8cdf1dfeb0042b4c59eed65b2fd1963984988a720a75be734f3fff55"
     },
     "jtk-09#3": {
       "decision": "visual",
-      "sha256": "e87e31c8ca5779a7294ac6c4c575050f029753df5212acc6bcc6918c87bdd4ca"
+      "sha256": "66b3548ca9d06bd962c61757f96ae8364907e4ad0ea3265400f3f923ac0d7dfc"
     },
     "jtk-09#4": {
       "decision": "visual",
-      "sha256": "fd5faf0c5a4628b568649b0f92a08fee22c55f6ccca4ba5243d825118dec3753"
+      "sha256": "bc682b8ef6f9112d68c00195f4578ffec4ed7e9da92f2e1c3101f94d3c77ba4b"
     },
     "jtk-09#5": {
       "decision": "text",
       "reason": "「10世紀前後の東アジアの変化」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "a4449ac83c6509250878db5c79e26f849465b1189466b86708651f827edd96df"
+      "sha256": "8f6d826d27548663aba9aace8517c7c88d79b930f715e440656e42ace19cc9f1"
     },
     "jtk-10#1": {
       "decision": "visual",
-      "sha256": "43fee8689ddc9fcc5d526b8fc8d328109b22587bfd5f525c3c8bd039e9815dfe"
+      "sha256": "0c60f55fda75f33cdeaf05e2460ac34d92fd67abc6eb1d65965ab690ea6c31da"
     },
     "jtk-10#2": {
       "decision": "text",
       "reason": "分野・作品・作者・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "a98360570c83d7b0ab4d18b66f5ffac5ffea7fa7128b20a106e665b567f220ac"
+      "sha256": "ca6bbcc3db558286da4d3b53eb18c17e5781c059a81173ec48e9fb6f5dc91365"
     },
     "jtk-10#3": {
       "decision": "text",
       "reason": "「浄土教の広がり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "85fc4de9330213bed82e41606f2573dba21cf6d5d04a2cecaf63b423b7a6eee9"
+      "sha256": "a63664c7b564cf6c629f08d784c0db81b09c511d49498a8e72ba88b020a77ee4"
     },
     "jtk-10#4": {
       "decision": "text",
       "reason": "ことがら・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "b1dc3210090201f6adb706d61e48fee0a229a9258a1459797e1ae3a80f877537"
+      "sha256": "4159f48b92351e714b130c51af8f152529765351a9e580333fc8376eb3cda4af"
     },
     "jtk-10#5": {
       "decision": "visual",
-      "sha256": "47663e857fa7a4fa25e4f3fdf27ae02a79b1b027ecfa503a6c0ce147203d0dc0"
+      "sha256": "d0156b5880678a098253b566959fad95211dad318ae545d0966175fe5a66d938"
     },
     "jtk-11#1": {
       "decision": "visual",
-      "sha256": "a7a8f6c8478d2c17489b952c9e4778f05e939341db7914643a4feb1c6c31a63e"
+      "sha256": "967e7fd834b34560a732975f51f06b52f400a37124e968eb8401ad6a00ea71c7"
     },
     "jtk-11#2": {
       "decision": "visual",
-      "sha256": "8a214a9b52ad3472d13718cb69484f25edeb126fede7950ea06c4377b70c298a"
+      "sha256": "4155d27e1ae331b6f7ff76285d498101cffa75266141b49b1da3c48900b29070"
     },
     "jtk-11#3": {
       "decision": "visual",
-      "sha256": "e89cde4a7d3857c53acab437623e5ce3f8e2e1abff7c4dac98055f69426fbdb2"
+      "sha256": "73b0dd6003f97dd50932df5d896460f596fdc3d8d2019de3ecbe78c95dee3c1e"
     },
     "jtk-11#4": {
       "decision": "visual",
-      "sha256": "b95aa94806b7e4d3ca527a148fc0237c81addf0c9f56f12d02d0e7617cfd8b31"
+      "sha256": "21702e87878bb6d9d814f8f37a64d1f230eab5c75ddd3b6c11183f031d4d6362"
     },
     "jtk-11#5": {
       "decision": "visual",
-      "sha256": "53482140d5df6d30f059b05b853e2a99d1cd6cb31ae2dde70b768c08d149667e"
+      "sha256": "6cd2e65ec62d89d3f7352be057419fc6f13164be9d7e517f7c195c60f27354fb"
     },
     "jtk-12#1": {
       "decision": "text",
       "reason": "政策・内容・ねらい・結果を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "acbb226d7eeec7a3292aeb4a201a3015826beaed78189237ae1c33e45cf15075"
+      "sha256": "7bf1fc69be71d811756ea31fe736424afa1260c097a7a862f558f0d35be6830c"
     },
     "jtk-12#2": {
       "decision": "visual",
-      "sha256": "e31519919fec3928a7ce93786ef2ca598809138e84e43e7e76024d28f2474a40"
+      "sha256": "d5dd6b6df7cd62248ddcfc8ce3c0afcd25cceb6901b473d19dcc08996d5ce419"
     },
     "jtk-12#3": {
       "decision": "visual",
-      "sha256": "d8e3199d5bc4883ac12e5b4d51444ee7423288e0f923b96afeab990423cef3ac"
+      "sha256": "a244b3a61f22e398a3927d5e6c0a1f6486a9d25a65be124920a7bf71d6d46f8a"
     },
     "jtk-12#4": {
       "decision": "text",
       "reason": "分野・おもな作品・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "95f4c0b3b5a3961ea5e320286ae74e2c10ed286f8c6e881a71d7a7c997303cbc"
+      "sha256": "86ed904c8c81235b71c9e3c372a9ed5ca93babdcac48e12ad2239c5fbd8e117d"
     },
     "jtk-12#5": {
       "decision": "visual",
-      "sha256": "ed383bd380ae4e1bda63975dfc48e80801ca6655c231f2b809ffa01d96ba2ef8"
+      "sha256": "f5ed9a667d9b579a44b8f35a9a291d71b265a451caaa7932fed1ee25b59f62be"
     },
     "jtk-13#1": {
       "decision": "text",
       "reason": "「平氏の台頭」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "00f9d31bf2e5673f64fbb2ba3344c484f7cb37a9f8b1e259acf62cd6ad98208e"
+      "sha256": "a5823591fef3559b303d3c7d981e5163e79f1d09343a11b308177d78e5d675d6"
     },
     "jtk-13#2": {
       "decision": "text",
       "reason": "勝った側・敗れた側を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "8e55425402d3c797516995062435959378a8e9b7db8a4efbc6c045b9b610e828"
+      "sha256": "f24eb407ca06def3555b9ab7ba0369744783bf7be5f06623dbbeefa2f2ddddeb"
     },
     "jtk-13#3": {
       "decision": "visual",
-      "sha256": "4b1a8803afab5fc3a251baf7d06a7585ac36081252c7505741c83f12281c37d7"
+      "sha256": "eb9adafefe7037d4296315ac6452c015db7d4ef794d1d9a64f1158365b1aec61"
     },
     "jtk-13#4": {
       "decision": "visual",
-      "sha256": "a9a0da35902496ced281941d59e8e6f4221342535884904fcce508104e0386b5"
+      "sha256": "d5d9b2494549e78e9e391d864b6af37afebc4d6609f856c23d56013e759a605c"
     },
     "jtk-13#5": {
       "decision": "visual",
-      "sha256": "7e6c5f569f7e9513a427520371e0f350891eaa36c770a48730b7d401a4ae96ea"
+      "sha256": "257d39560e81f73053e8bdc0ef6e8ed58d1d8cddb897bd6fec42d4371300bcb2"
     },
     "jtk-14#1": {
       "decision": "visual",
-      "sha256": "70a01ca2d408733f167ff1c1760fa044b682783fae30f8fbe322b4c7d09c93f2"
+      "sha256": "073df99133408f92fe79ac8958eeca3067f82e13a18d17e2fd8468c40ecda306"
     },
     "jtk-14#2": {
       "decision": "visual",
-      "sha256": "ef0e7faa386c6147968542e1d78609d80abdd0ee825cbfeea890d7aab701eab1"
+      "sha256": "950f35228f2fac25ecca217ba645a1b80d7087591e8f1c27e2272d3d146868d9"
     },
     "jtk-14#3": {
       "decision": "visual",
-      "sha256": "33175b24a3180cb2a75f873597b69f9d895bb327a9e970853e64dc0e1b245631"
+      "sha256": "dac996caefe04dacf36f855336b7de26a712e458788d72cf9717993ad00b7ad0"
     },
     "jtk-14#4": {
       "decision": "text",
       "reason": "朝廷・幕府を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "78ed176bb5eee6ff9881e0c285877aef010972d3a668d39e92141b76fc55257f"
+      "sha256": "5ab5340b72f3be6162c0479ee6c15afd2463c45adf6df4d1f9cfe57abc2f9860"
     },
     "jtk-14#5": {
       "decision": "text",
       "reason": "「北条氏の台頭」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "bc3a99b54a1cc8a8fee9d0f42a9ac06339ae752efa297bdc84a199c2020ef864"
+      "sha256": "5b754fb384b5240398f893a7c2b6506dada3155e15d11140fb2c4587d91a7be5"
     },
     "jtk-15#1": {
       "decision": "text",
       "reason": "「承久の乱の流れ」を順にたどる流れ図と、結果・内容を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "893207ba0341c2f9802a4068d3855d07b0fb874f0ebb8f484ac8803d3e178628"
+      "sha256": "811c99f98b854e50f0350f1191d2aab303b73b0bae05f44325c59d59156af5d9"
     },
     "jtk-15#2": {
       "decision": "visual",
-      "sha256": "0f2398f2f63598a1c1ef9a498dfe823078c6232598638cc2bc24ef011adce1b5"
+      "sha256": "d98222c0cdf88a6bfac6aa77e89caf5e074629aeb7bf5b0a05666d744c860315"
     },
     "jtk-15#3": {
       "decision": "visual",
-      "sha256": "9357100e8cf576f27cc166dd0dba5d1525a032abf02129f184f032008943f942"
+      "sha256": "7b0ae191e4ef3e9c4ecbc8608c5c3fef5bbe61724420221589eff03b2fc5e3bc"
     },
     "jtk-15#4": {
       "decision": "text",
       "reason": "しくみ・内容・結果を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "c16e3afc5bd529e5ce6868dcc85804138e63a719c3be309980df49e4e92bc1da"
+      "sha256": "bf9c5f0737c34b2227082570e3594a27c14f34dd78848b70b4fd12dd3b8a12e2"
     },
     "jtk-15#5": {
       "decision": "text",
       "reason": "「生産の増加と商業の発達」を順にたどる流れ図と、ことがら・内容を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "e8d8f07aeaab1e958f260735a024524c0346138b80e49e4bda28c56576a4dfc4"
+      "sha256": "2646a79725236df84843befeb27114014e972ff6817a1ddc65730690629ff64a"
     },
     "jtk-16#1": {
       "decision": "visual",
-      "sha256": "ed721d9f397d91b352892401f5bff82982d884e6bd0d45e1ff5eace2457d43b6"
+      "sha256": "b0306631f13b4db085cbcc5880ee2553851c37b741993f3473ccc8ef73420eeb"
     },
     "jtk-16#2": {
       "decision": "text",
       "reason": "文永の役（1274年）・弘安の役（1281年）を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "457975bb726368fe8e7d55654a96a89c4722326404eed879a521c388e478e022"
+      "sha256": "dd5f78a2dcd5e595674b80ed5d81a70623eb9104c46b5712bc9a4d3cb31ed39e"
     },
     "jtk-16#3": {
       "decision": "text",
       "reason": "「モンゴル襲来後の幕府の政治」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "2298fa1e8bb29abd8247ad29269bf32d0c91bfe140b820a2f0faf4f709cda668"
+      "sha256": "c6adaa1cf8fe437419d9f5d48f59d47544b6f48b24dd144e27db5cffafa2695a"
     },
     "jtk-16#4": {
       "decision": "visual",
-      "sha256": "e9ffff9e34a28907ebbc0b4c256790beb7216cc26bea122d81087783b2aa5d59"
+      "sha256": "f560dced54b39aba6e07844205e4071812277894150bf14120f3867113f42474"
     },
     "jtk-16#5": {
       "decision": "visual",
-      "sha256": "45d7121cb80cfd74670a85f60bc8dd262dc74cdd41c29a0dcf8cd4f92c7d66f0"
+      "sha256": "9a40e14c2e28e8b77eb6da29ec9c3b5e88f7fc694d582fc1b15c06c860ec8746"
     },
     "jtk-17#1": {
       "decision": "text",
       "reason": "宗派・開祖・教え・主著などを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "e753d187009d6c532026353d0f98276f1cd3d5ea6be2e49b9f12f8ab550c929d"
+      "sha256": "b7e6c3a914969594c7a751ec962309bee154555665de818e7d2c0551c192473a"
     },
     "jtk-17#2": {
       "decision": "text",
       "reason": "宗派・開祖・教え・広がりを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "f348c9a6cc1ea01eed12d804b16b3462f216a4076d3ec436dd206989dc944e62"
+      "sha256": "4d78a8dc23b9fe13b21834d5359f54b8888c6d6107ad151dc709992f260df5eb"
     },
     "jtk-17#3": {
       "decision": "visual",
-      "sha256": "fbdd941dfd13061b2b85e7390948f7274069409ede87e6241c2563cb8468b45e"
+      "sha256": "545540ec6aade164a770066212f29824aad519e27328230ef9536407cc39234e"
     },
     "jtk-17#4": {
       "decision": "text",
       "reason": "分野・作品・作者・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "d506affe7d019ccd3cfd570bb092f75963948e97680ea33f2d3125facb89c5d0"
+      "sha256": "d0fc58088d2673c468d19a9e0416c8d6f72f2dd0fc7fa0dd4084863e865ae017"
     },
     "jtk-17#5": {
       "decision": "text",
       "reason": "分野・おもな作品・人物・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "61d1e436b79c4cfa43c9b7a17417f58eb48d39f5905a55f564200f8d6f7bdfa2"
+      "sha256": "68a7669d8f4a3503e1a1955f434ea03a9f1caeafe0ae8cf062411b39792fc32c"
     },
     "jtk-18#1": {
       "decision": "text",
       "reason": "「鎌倉幕府の滅亡から建武の新政へ」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "57d5ccfbfbcae0218aa48ca83d133e194d5dc777c1cc2118f777fceb8cf3cd84"
+      "sha256": "ebef550d11b86dfe3322fd93d0ba7938c57ebc734f39fa4ef9be27e5b1ed366a"
     },
     "jtk-18#2": {
       "decision": "text",
       "reason": "北朝・南朝を行ごとに見比べる表と、「動乱が長引いた理由」を順にたどる流れ図が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "5075fb363440f90138bcb094047f0775160b3e0bd9142d10dcd44ff9866cf48f"
+      "sha256": "527f82d71fc01e95261b981536515f0210fd890ca32c5962741fff5da57d6ecb"
     },
     "jtk-18#3": {
       "decision": "visual",
-      "sha256": "5b9bef877356a7aa4c6a80ecc5c973a37a1e9ce8456dafd966f7e3af5698525c"
+      "sha256": "36308cffcb1e0ff7435c370571d486ee9154ba3a606dd71ef6d6e4ca06d4c059"
     },
     "jtk-18#4": {
       "decision": "text",
       "reason": "「足利義満の政治」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "fef847a9d40f94f36be5085df666090fa3197732aa1012c05abf6c99516ea2b3"
+      "sha256": "e57ef8df41b71f1acab530dd33b2eccfea1921053bf22cc5886319ec191546f5"
     },
     "jtk-18#5": {
       "decision": "visual",
-      "sha256": "686a5d2bcfc52eca47347843253c76dc6cefbd16013adbe22a985260483d2caf"
+      "sha256": "26954ac116f4b4f0182fb4e00b92c667ed22bc6a1e09cc49518e196eb54c0b39"
     },
     "jtk-19#1": {
       "decision": "visual",
-      "sha256": "5ecedc702b90330a3187d29ccc25baeb7a85d87cc746bedbf28ff58e4c56d376"
+      "sha256": "7f46ab0a9f4ea0165f7700d3e4874f4d0d7cfc094079824f3972be4a54f2b3dc"
     },
     "jtk-19#2": {
       "decision": "text",
       "reason": "一揆・年・担い手・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "67b975d332f9b787897c908114fe4c59725b94414c24b8624a5cb8d067baaffe"
+      "sha256": "186d549f1e87f38d45a0a2f6072b3554d9e695f3de2626410ee2843c46deca6c"
     },
     "jtk-19#3": {
       "decision": "text",
       "reason": "「将軍の専制と幕府の動揺」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "3472e605214f6d86e0f2b42c0ec75b170635aca0495178d6ba959b42a54f2b37"
+      "sha256": "834acacc5692d0b66a3cbeb70d2a645bd66ecc9d96ce27e39522e66415539cb4"
     },
     "jtk-19#4": {
       "decision": "text",
       "reason": "対立・東軍（細川方）・西軍（山名方）を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "77a877e9913bff60f32783305603d4dda5b96d9c6aeefad85cd4605fe303bce6"
+      "sha256": "b56de2f03d854764fa5a07635c7b5da8e2b47b86a014239b426038b171da50bc"
     },
     "jtk-19#5": {
       "decision": "text",
       "reason": "「生産・流通・金融の発達」を順にたどる流れ図と、ことがら・内容を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "a25ba9adc68ef1ae1796c42d59b1d68007853674f451b792d79e3113563971b4"
+      "sha256": "3c90962cedc93ed855683b479b936590fbf36c69dc5b5eaefa2f5f38d0d413d2"
     },
     "jtk-20#1": {
       "decision": "text",
       "reason": "分野・おもな作品・人物・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "1f666f6332a11d15f91d30a922065855b723a115e5ca137af71fc9a8fe017b3d"
+      "sha256": "c351aebf69f02d9ff04f8192600ac5e5ea57a0b16eda094cad0ccf2656596c77"
     },
     "jtk-20#2": {
       "decision": "text",
       "reason": "分野・おもな作品・人物・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "357f57f0cbffa3b3d59b0193dbea6842454f0a61a3cd813e0460f368ae924f6a"
+      "sha256": "c5082138de876ced9601229c1916bee3c03555a2c38fa75400c27a2f20bfd70c"
     },
     "jtk-20#3": {
       "decision": "text",
       "reason": "分野・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6b5efad0c26d85045daa68dbea626b4036f3fab4b67fe6d66b7f91451fe53454"
+      "sha256": "579bbb255e07971e902e0e721c38feb4c06d9ec8e33ae9b8a2f88646162b9728"
     },
     "jtk-20#4": {
       "decision": "visual",
-      "sha256": "c1febef7d2140d1e5f18e86c83f02e2abb7f01b1d794c3c21bd46456a0540079"
+      "sha256": "bc366ac97c4a573477698801f0d6ab7d419e661547ff6ebd6a6b2252a9088c63"
     },
     "jtk-20#5": {
       "decision": "text",
       "reason": "宗派・おもな人物・寺院・広まった人々を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "765e08a1d4739dabb9fc4fea4494d88ccf7fa2045ad9f54e3a973415d640802c"
+      "sha256": "7cb8ce092ebcd2148da63f4f33d54bf993c40ba9818a4a56f4b25db76769b188"
     },
     "jtk-21#1": {
       "decision": "text",
       "reason": "「戦国時代の始まり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "a71cc53abe64ba7fa75abbfde88d6652cf0b2c09598cb577f6b27a1fe6f50761"
+      "sha256": "c9700c552a8988edaa65ad6e3dd27d16108adb88c51c593f8116519c69c42c77"
     },
     "jtk-21#2": {
       "decision": "visual",
-      "sha256": "de1873e4be2f6976637b7bd4186fe66c188d04f6847b05aac9f31c7411edc2d5"
+      "sha256": "359d487fd88a11ef0c57931dc002374e69c869a1dcbc768ee91231a0a075c05a"
     },
     "jtk-21#3": {
       "decision": "visual",
-      "sha256": "9a231209104a7c7e949b3add2642788c55d3219baaf66153a6089f023a451b29"
+      "sha256": "aab0d69257ab265403e3ac20bbde3190f34aaa436903a9a23326c8f832d9f9c3"
     },
     "jtk-21#4": {
       "decision": "text",
       "reason": "分国法・戦国大名・おもな内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "3310d5890c30a7de86566af0d9be5896efa9e7b0bc013d5fe5cfaff5c364e35c"
+      "sha256": "17f756421ab04a4cd4a5186e4dd95a3487b77ecc5223f593f5d30139525450bf"
     },
     "jtk-21#5": {
       "decision": "visual",
-      "sha256": "368268383cfaa559e4e0bad40468759547d70aa89ea5e0993145a499df0eed07"
+      "sha256": "73f3d88dbdf5553f8976d2dd5c82a8182077978638af5e73e063c4c77f28ef13"
     },
     "jtk-22#1": {
       "decision": "visual",
-      "sha256": "d14f307690b1ada68e430ad1aa364a0171dc6895c42d32c505268e50925d117c"
+      "sha256": "d3c58755b0853b133ec90ba5f860c78669620cea9cbce299f1f47e86c63e74bb"
     },
     "jtk-22#2": {
       "decision": "text",
       "reason": "「キリスト教の広まり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "b2bbe036398f4c6fa84d862ba937ce255ecd2650447cf0321ad8b0962aa54b79"
+      "sha256": "560d8bcd47d12d073ec4dc0a0a0a4810fdb217f1e65407058c9ca657e50f8efa"
     },
     "jtk-22#3": {
       "decision": "text",
       "reason": "「織田信長の統一事業」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "f7488ea3d6de13922a6fdfc19b234eba9c80bf651ba05d3d513000feff0ebdb7"
+      "sha256": "e6364f8dfea3623f606dea0d5f64a9d4d5161291350694fc285a5a33c6e3e3dd"
     },
     "jtk-22#4": {
       "decision": "text",
       "reason": "政策・内容・結果を行ごとに見比べる表と、「兵農分離への流れ」を順にたどる流れ図が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "1b1c8ea633caaf6a806b27fcbb7e22117eaa642c1a4b96abb64a2d45080d9d39"
+      "sha256": "b3c1637e0c10dbdc690bec1f7ebef200b077c59db8d0230498dfe7567aa68146"
     },
     "jtk-22#5": {
       "decision": "visual",
-      "sha256": "d21eb7e6f1cb095fefa72ebaaadebc88a7fd2953e172d9ff1feb14cbaa601991"
+      "sha256": "3787c9ce509e68e8ac08a7f726afa9e376e099875e438109ef395d1525a8da47"
     },
     "jtk-23#1": {
       "decision": "visual",
-      "sha256": "1fed89a8c6f6e01b193b74c74293af9055d49dc1e9f6466fc1ac80d7dc144c3e"
+      "sha256": "380f59d1e8a573b4cf8a794e482bcaf54570b797514795bda7d41add4040dcb2"
     },
     "jtk-23#2": {
       "decision": "text",
       "reason": "画家・おもな作品・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "0d4fd698d3901560a80f398e6a6ffe49d8cd0ac039a34990ae9fa93913739bc2"
+      "sha256": "8a58ebc9292ce49ff4ac436bcd3514180143c56f420293adeac5b4568b5df240"
     },
     "jtk-23#3": {
       "decision": "text",
       "reason": "「侘び茶の流れ」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "555c2490c19c7e271d97a90181c3ab371031b785ad2698cb5bb632b3ef35e66d"
+      "sha256": "76f4336e94f2d811073b29f1ba4eb0006a8bcc0c1e11eefc38b0430a1e54b8c1"
     },
     "jtk-23#4": {
       "decision": "text",
       "reason": "分野・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "7be07a0ea217e876b75cb4436eaea2877aacc0b78534d471c628484bb8af250c"
+      "sha256": "0930ff845ef599d4bed4eb67e032e41cba46642778a9d578ae25d17468cf9fc3"
     },
     "jtk-23#5": {
       "decision": "visual",
-      "sha256": "8bd05e164516f42c2bb90c29cd3e1ce7aaf1a7844d419661a4d58925d60f8ae4"
+      "sha256": "894b3e73c84120e5bea09ce382b2eae974e6bf5cbfb968d08ad6131739622fd5"
     },
     "jtk-24#1": {
       "decision": "text",
       "reason": "「江戸幕府の成立」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "4a5e3148ac675b77560db7078784bf1f83b91549ddc948ed38d7cd6dd86211c2"
+      "sha256": "b05e94bf14bb4fffb2b05f97370829ae15ca4fd222c60e97f838d22fbd5f75d1"
     },
     "jtk-24#2": {
       "decision": "text",
       "reason": "大名の種類・内容・配置を行ごとに見比べる表と、「大名を統制する法」を順にたどる流れ図が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "694ba928c91fe2ceba54b266733d6bce31cde0bcd1e567766d6acbc8c79cfe27"
+      "sha256": "4b1b7f805789f65a631b53f8a841dc7537cb1334c2cab67c1da7138a836df919"
     },
     "jtk-24#3": {
       "decision": "visual",
-      "sha256": "b0fa9eae20b21196eb226e4a5eb65f594e53772243f20f3372b82ca0d56bd0c9"
+      "sha256": "3149cf1cd79f06d181676b387969f26e4bb7311c6079c87c9d0bd666dd384ca2"
     },
     "jtk-24#4": {
       "decision": "visual",
-      "sha256": "3284188c2da0e9f226d49ec99f79940fca8d04b719c8a092cda463422b4c5a8d"
+      "sha256": "fe9229b7d774b6b9931801c5fd4f430f1d714b5a0c7bed87b6213b7855d035df"
     },
     "jtk-24#5": {
       "decision": "visual",
-      "sha256": "dcd361093441fcb2bb3c13579cef928ebac00a0806373acfdddbe2274962589d"
+      "sha256": "0a784202b8fc3893161465f1cb24f0ee50a204ec4f0d079f7cd1a4d128da87db"
     },
     "jtk-25#1": {
       "decision": "text",
       "reason": "身分・住む所・おもな仕事・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "a8c4b28a147039614033c5dba9353e9bfc29062f4ea6530556eeb93a850cf2d0"
+      "sha256": "553ae2d92b06ae9f1ff98e285c16ceb3a0ac707fdf6139d14b152a5cc4ea58f1"
     },
     "jtk-25#2": {
       "decision": "visual",
-      "sha256": "8294187881b23db9c8bc6e822d202cdd1312cc2f74c90efe184f64a980a9a02f"
+      "sha256": "7e8294e68bbe742921e31a3b47885758f7d86523aec643c0457b80a209620f71"
     },
     "jtk-25#3": {
       "decision": "text",
       "reason": "負担・法令・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "9021226a09d135e07e30a52e173f5bf365fd0ae87a09b8af343ca5611a6827f8"
+      "sha256": "24c6af505c26ad1e8e3593ef2b8209f1ca6dd6f6eeb8005316d01d074f809100"
     },
     "jtk-25#4": {
       "decision": "text",
       "reason": "土地の種類・江戸の土地にしめる割合（およそ）を行ごとに見比べる表と、町人・内容を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "43cf6058f25da6df135f110bc9d3b87cfab1c731feceb8d264369e4bc4391875"
+      "sha256": "d26bedd2ef85c0f837b5a51a49a5d95f8cf60b8adb51642c964a2089ada6b51f"
     },
     "jtk-25#5": {
       "decision": "text",
       "reason": "「地方知行制から俸禄制へ」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "4b678fbb27d38c88d09e21ac15d4385e172bb6ad4d300d8522544139c101800d"
+      "sha256": "9571331411b23f3ae55dd88a94cc8bf67e8d828b4636b61093156ea59bdf7afc"
     },
     "jtk-26#1": {
       "decision": "text",
       "reason": "「武断政治から文治政治へ」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "2ab7b08c38c7485c5fb71faca7c8767f37c1081a6be23d79bad8e76840eb3ee1"
+      "sha256": "79ae61b636a036d8784274b288dca54d541fa00376c717c21bda50c58b4b58bd"
     },
     "jtk-26#2": {
       "decision": "visual",
-      "sha256": "fb06cbe42d0c7ca790f6474c237950f6efe4768e5adbb11764ae843538e1776a"
+      "sha256": "04aff2842445402ae34a6989eb1d1720abd70582b4c9a882b60d6836ad096011"
     },
     "jtk-26#3": {
       "decision": "text",
       "reason": "政策・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "75644f3229f5132c20ecc07000e899b7879561417b82371c3b10d8e9b5bc61d4"
+      "sha256": "78dc9564295f4b6e071e8ff445507eb38c0646c16a0f96876819af9ebb97eac5"
     },
     "jtk-26#4": {
       "decision": "text",
       "reason": "「元禄の貨幣改鋳」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "515d421ed85c73083d0fcec160ac8d04518dc4e7d3080e22e035bf2255b44a26"
+      "sha256": "971e1babe035a3921d37122fe880728ea667e121885dd131e965edb3462aa447"
     },
     "jtk-26#5": {
       "decision": "text",
       "reason": "政策・内容・ねらいを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "636e7c86d47e5e8e64bbfb40d8d17d076615ce4a902a79fb9f8fae271fd9704f"
+      "sha256": "afdd3fa83647b936b7a02d47106e6b0119b6598c2ff8e338edd536ace8cae058"
     },
     "jtk-27#1": {
       "decision": "text",
       "reason": "時期・全国の耕地（およそ）を行ごとに見比べる表と、分野・例・内容を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "0467fd2977ecc5ba4acf58605bd1b855ba2721a17801065e8238afc026f31224"
+      "sha256": "6d28d1f15a46bf01e640d1122fd6426ff0c3b2972cc37ce3e9b96941bcd1fa94"
     },
     "jtk-27#2": {
       "decision": "visual",
-      "sha256": "806beb9792549bc023ed8fa9c58b6befeeec0996e9b1c1d3b3f14512428d7de8"
+      "sha256": "25cca2c0ea429ea56022a0287e1baa21950631a5484d95daac088529ba76249c"
     },
     "jtk-27#3": {
       "decision": "visual",
-      "sha256": "39f949ba2bf88d6e88c3a98dee728a05d83f8655e7b73b3ffb9fd29db056e414"
+      "sha256": "4b0fc6aee5103b1e722a8dff93a734571fc4cb1749eeaa25445df780f7a1d519"
     },
     "jtk-27#4": {
       "decision": "text",
       "reason": "都市・よび名・特色・おもなことを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6f40519e2c414a82817e868bd17f91fa736edf2e925806158071f397ab7a3e3b"
+      "sha256": "fcd3f46ada49e62e5ebd9a442ecfd4b4e91be7d191c15d9674367dcef429982c"
     },
     "jtk-27#5": {
       "decision": "visual",
-      "sha256": "3b7dcbcc8a59924d1c7ff8496ab56d07c2971da30983f9b2a0343d28d51d0689"
+      "sha256": "009c4042f09d7e6913a35b9ee31aa05f428ce7614bf29a095c3792db0f13c4d2"
     },
     "jtk-28#1": {
       "decision": "visual",
-      "sha256": "aa2fc4bd7957083e5eae6351fdc3aa179332a7205950eee855aa3cac46b948cb"
+      "sha256": "a791e00999b64cd03e790a84405e0621127add6a56a86e10b26f3f2dc42f73a0"
     },
     "jtk-28#2": {
       "decision": "text",
       "reason": "人物・分野・おもな作品を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "026c254445eda172ced2be575b7a412dd232569b2e55ddb911afceafa0ec1304"
+      "sha256": "d85628c9a39253f7659b69011345f42f9fb243c0f056d3799e90f4c0d0be035d"
     },
     "jtk-28#3": {
       "decision": "text",
       "reason": "人物・分野・おもな作品・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "0a32d196e768fd47bb68ab40c71a3d73baed6aef87b4a9908adf4a4b0e57b8b2"
+      "sha256": "752ac522665e99fdda8c1f24fce1231a88b87dbdc70ecd31a7659508f5fa916e"
     },
     "jtk-28#4": {
       "decision": "visual",
-      "sha256": "ece6fca4bbce12993022775cd2c48327737ad3f294674a44ce74dec22d51bc22"
+      "sha256": "7b092ff74be9a4c7cf65bf0e7c9574823621943962d9e55818a225795bbd3a6b"
     },
     "jtk-28#5": {
       "decision": "text",
       "reason": "分野・人物・おもな業績を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "864bb35bd32cfec679402ea7690f39b0ada2ecb8d2ef24c6f8fd12481ad74fe2"
+      "sha256": "5812eeb75ff7904c24441655c2db2cd523ab784a471827b6e1d5f799940cd0b4"
     },
     "jtk-29#1": {
       "decision": "text",
       "reason": "政策・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "4291272cb0ee2dc4f56f315df93d27aa371e27248d2e7b4569235cea58d813f8"
+      "sha256": "4dc00fb8ea1df1e6f7d7c2ce88c468aca28e560239c90083198b6b1039efd147"
     },
     "jtk-29#2": {
       "decision": "text",
       "reason": "「米の値段と吉宗の政策」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "dddf005c7c0eefda126a2bf129662e578f55a1f9f14147aebe24fced59f5e455"
+      "sha256": "9b3a0ef454620b405366bd1b1bea6ba204e8962a71ca7c12e4afb90660d56ed2"
     },
     "jtk-29#3": {
       "decision": "text",
       "reason": "「百姓一揆の形の変化」を順にたどる流れ図と、「民衆の運動」の項目ごとの内容を見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "333698ae1549049e1019ee8778e6d104de0699de7e539a1af7a08307e90a1932"
+      "sha256": "a18c6a427ee244865f75b6a713eadeb6f3f7cce2259d46d8b26e5473db412a61"
     },
     "jtk-29#4": {
       "decision": "visual",
-      "sha256": "b602ccc755fb9c3fa10219764c5bbcae6aa1805af31f651cda28bd7e6f6737b0"
+      "sha256": "b3b3194de3d681ca06d605f0b7718f1d6097d86eddac43af2b85ed49ce74ce14"
     },
     "jtk-29#5": {
       "decision": "text",
       "reason": "政策・内容を行ごとに見比べる表と、享保の改革・田沼時代・寛政の改革を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "6f62942c836706e12932cc229552e0640778677c98a29d64cd966bd90cd15a79"
+      "sha256": "db696f0b405d7d0bd0587e24245e08b7776663a6bca97f042aea402956e7b957"
     },
     "jtk-30#1": {
       "decision": "text",
       "reason": "人物・おもな業績を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "6da7190e372958d63f1732b440282c39b602e6430328e6f9d300a3f4e3d5702a"
+      "sha256": "26439a88c53ed423111a17cb69611e5920e7462a5db94c516fc86193cd43902f"
     },
     "jtk-30#2": {
       "decision": "text",
       "reason": "「国学の流れ」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "ad078bef73d7e8634e88a602df33d1f14ddf8506ac6f2171ad25267ee7001abe"
+      "sha256": "90acd74d1da0f1e1819d4a2fef637d0bfd90c67f48bcaada692c044e8c585cd2"
     },
     "jtk-30#3": {
       "decision": "text",
       "reason": "人物・思想・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "58a695e3796edaf9a9175a6ee5e24b64d56fa84473d1e1e5f6330e4a45611d21"
+      "sha256": "619292527dbc0bb6fbb15d1b1ab241ecb2a487c13ad0d5cb9ea83446813e4f2f"
     },
     "jtk-30#4": {
       "decision": "text",
       "reason": "教育の場・学ぶ人・内容・例を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "a83ed63eea0e644be135ca2e810971d74b6a7aaee19fcab776778e079ab393e6"
+      "sha256": "2d8c5274936428d049a5fe0955e03b1a90e0b96178ad8aaa556cfed8cc5f2197"
     },
     "jtk-30#5": {
       "decision": "text",
       "reason": "分野・人物・作品・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "983caf657607d7b866cd9ed25db89b58bc9c7d7fb48b3768eea8761d71c5cb15"
+      "sha256": "d8913a8a4651d883becfa12ff161b9f07e3cf2eb2f97a2d4942012b24dcb966f"
     },
     "jtk-31#1": {
       "decision": "visual",
-      "sha256": "a5d63d4e8f3702a6fcb9955c8c4897a6ebb1cd44595d8408b398d2112605e799"
+      "sha256": "90d645542e22e5e25c498957fd936e0006f9dd91d7348fb9fc223d7ce5c4b3d5"
     },
     "jtk-31#2": {
       "decision": "text",
       "reason": "「異国船打払令と蛮社の獄」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "0a3af6812562d19bdbca95df858767e2fee763958cff7d0c651cb033a710bccb"
+      "sha256": "53e911df98242f40e2aeb7d0219c36fcf7f99d00a0c629bea3124ecfcf601b7d"
     },
     "jtk-31#3": {
       "decision": "text",
       "reason": "「大御所時代と大塩の乱」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "fdde4d5c9832acc283eef080839a7cc02185e6a75b93b336b988ecffd89680d5"
+      "sha256": "eb26bacea1a7b091d6f01bcf80034308f5970f6892412adafffa845c44b1facb"
     },
     "jtk-31#4": {
       "decision": "text",
       "reason": "政策・内容・結果を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "639350f506e8ab3557ce2400f0be598981c0efc319da7e05db0ba671d512f4ac"
+      "sha256": "6dd7ecdbd49898517c27587e3be9dd230150c301e6c2175ba0da9d3b64f64b0a"
     },
     "jtk-31#5": {
       "decision": "text",
       "reason": "藩・人物・おもな改革を行ごとに見比べる表と、「工業の生産のしくみの変化」を順にたどる流れ図が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "bcf6fe95562ea42fa0fd1927bfb1a9b6180e81217b806cda228427bf33d39a55"
+      "sha256": "6e0cbbaa2c8e2e5296c06d888f4bc670618cac5ddbe57b9c0191edae5f318baa"
     },
     "jtk-32#1": {
       "decision": "text",
       "reason": "元禄文化・化政文化を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "07fdcc9d82b86dc07c45ed0d42607189bf7a1a7b26ca014e173c5b53eb6b8a28"
+      "sha256": "b19120ed112340d05f445096272060ef74694a26c071e3a21379865c4b4d55e1"
     },
     "jtk-32#2": {
       "decision": "text",
       "reason": "人物・分野・おもな作品を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "c971050db21bbfc88766f37a245a0c94e3b528d445d1be5a2cbda5514f5742b7"
+      "sha256": "b320ee9f0246e0d85a5bda5c1c0465f8d8df5f428f3ca5bdee3b7055b20c9d57"
     },
     "jtk-32#3": {
       "decision": "text",
       "reason": "人物・分野・おもな作品・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "dccf78f7a29efad364ea3ca3cdc40de32ec14bde7c07e1c0dfec748d7cb5f22e"
+      "sha256": "d357eb6e8a2b4c570fbc0a3e79d57231fc92559dbbea5c7117dac07837111d6d"
     },
     "jtk-32#4": {
       "decision": "visual",
-      "sha256": "3c8d673c07a84bd87774ac7514e33b085286568617b141000766268afb85d9eb"
+      "sha256": "c1a44612a050e8cf86d254d4a7ffd36c11a81b2906943f0a75fda416b12fce58"
     },
     "jtk-32#5": {
       "decision": "visual",
-      "sha256": "42690ea2a2c0b51b98d3a498f9bd11a242b5c244b803fb3167848b838ab12d45"
+      "sha256": "77262f5000ba1874d85936ce6f1fe6307e3f77ec13c1c7a448112dba016df324"
     },
     "jtk-33#1": {
       "decision": "visual",
-      "sha256": "9ce6acea7981c34c575f5a5992b9f19ed3cb0872b246d4f2087c3fdf794ee11f"
+      "sha256": "3ee9089e2dba6252dfc7666b853319b8a48881bee8b50973ad6ff1c572aedacf"
     },
     "jtk-33#2": {
       "decision": "visual",
-      "sha256": "c82e9b45c8d1df26ae9f9aa991d386f10ab210c5e70edc7496f3738be8fb5c74"
+      "sha256": "2aef61b773f6f87e046f7431b180b9028de1b7ef8eb3927ce869e9be71b692b7"
     },
     "jtk-33#3": {
       "decision": "text",
       "reason": "「開港後の貿易」の項目ごとの内容を見比べる表と、「金の流出」を順にたどる流れ図が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "245e61dfc120e97886a5eb5062ade569ed8cabe02ac2eddb9ec2bb0c27bab1f6"
+      "sha256": "36836d79702b8539c7f1dda565e8ff3f96e3fd600f3d36053d64b88d68d3e221"
     },
     "jtk-33#4": {
       "decision": "text",
       "reason": "「政局の動揺」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "2d8d48dd771c3836a1c6fc2e1038983cb0ca4857e938617c6ca91f8b58adb9a8"
+      "sha256": "8efb8cf9e9f921c040fe1d8448049e6af2e8b09e8bf3160758550a2422afe22f"
     },
     "jtk-33#5": {
       "decision": "text",
       "reason": "「尊王攘夷運動の展開」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "fc621e080056e5a24d2b8baa931a05c65da37046cba9fc78a4fef471a1d28947"
+      "sha256": "ec431f8110742c16fb30336ca4a9e4a115c4097fe792f5981295ff241997d6cd"
     },
     "jtk-34#1": {
       "decision": "text",
       "reason": "「倒幕運動の高まり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "6fd7762259bb254a7cd7bf7143e7036ae6bd3adee8c439522828b1d727c6ec2c"
+      "sha256": "d3195309cd9a366dc0cad8b17d25c5c5cd9fde7bc52849e2c954e111b1fab972"
     },
     "jtk-34#2": {
       "decision": "text",
       "reason": "「大政奉還から王政復古へ」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "478a8a5fbd514343e455a839bc8d5b48488558b2924d785f7b4a2e6ce2ee6900"
+      "sha256": "961aeb829037c2063ebe69cc5b25e7c4a008850de9a7d1da3a671cc00aacf994"
     },
     "jtk-34#3": {
       "decision": "visual",
-      "sha256": "e57d8de5cf3ef1d01b04e59c24ecaad52c815acfc562281cf9af07042f2f3409"
+      "sha256": "6d66854ded54ca00995c32b671a058844778c13b09dbc9b90acd394cc9ba4d24"
     },
     "jtk-34#4": {
       "decision": "text",
       "reason": "五箇条の誓文・五榜の掲示を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "001d6f870647bafedb7d20e0ca3e2be47723b651b51b5c500d3c31bb62e7a882"
+      "sha256": "450b4a0151ffbb22bc6ca4247bd51f38ff8fb0193f5b0d70cb09af085e54dfdb"
     },
     "jtk-34#5": {
       "decision": "visual",
-      "sha256": "1131f7a018a9eb78ac9f0b5a074fcefe3716bac3ee037a88644a8d84ffc94179"
+      "sha256": "2dcfe5c4d78e4523d15fdbbbe4ddc7d1b3e8c657a241a9d9f6d27d5a237a6e43"
     },
     "jtk-35#1": {
       "decision": "text",
       "reason": "「中央集権体制の確立」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "b9a40b4f6818d2c5f35181851dc621b07563580b8d90b412c0ecf19ae3187d9f"
+      "sha256": "d1afda5c2c3f62482d4bba325b9a77864282b668de09b995427ea315a97945f3"
     },
     "jtk-35#2": {
       "decision": "text",
       "reason": "改革・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "bd13d4e7de0a3285e9847b8c7b7ccc605670fedee17793631e014b3caaec979e"
+      "sha256": "a3ca57224210fa575f2cd8e8209662b4e1f682f129e5336d60fb84565435bd25"
     },
     "jtk-35#3": {
       "decision": "text",
       "reason": "江戸時代の年貢・地租改正後の地租を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "bcc8ee9a38d80cda170be43fdf49da5ad0f6424ad842d36c3aff9e0d66ecac28"
+      "sha256": "378fd396d9c4766f0aa86c0909410d589cce98c1895d281d7f1a590ae929fcb9"
     },
     "jtk-35#4": {
       "decision": "visual",
-      "sha256": "c9837ff84417e5f63876713208de4cf91c17bab05fef08d337f6e08e76924c44"
+      "sha256": "3a763501b96e1dd19e5d48b4cd1fdb2a34dc8536b0f42426b0b15badbd7c9f95"
     },
     "jtk-35#5": {
       "decision": "text",
       "reason": "分野・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "9e4c70692179a8d52cff178929a17adfaf318e3a7eb1895200eacbb0206e71ef"
+      "sha256": "07d6a78837efc85325b8d0e164b55bae82377734b520666f33bf3cb2555c7ca5"
     },
     "jtk-35#6": {
       "decision": "visual",
-      "sha256": "78c59546a09cf175adc53e7205b151e50a6d9a9456ced2f6f5519fd7834a0784"
+      "sha256": "58d399884ae772c2fbb271e622ab90d9279566f927e3950a024196a24836eef6"
     },
     "jtk-36#1": {
       "decision": "text",
       "reason": "「自由民権運動の始まりと士族の反乱」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "a72f2e61b3675e2caaf4c188a07b4ddaf56434cc80960e21366f917186a10a16"
+      "sha256": "5bce68a9ad61997e163da8e7ea18a1b23dfe7c5e7828e4a5c9566e2b07920f86"
     },
     "jtk-36#2": {
       "decision": "text",
       "reason": "「国会開設の勅諭までの流れ」を順にたどる流れ図と、政党・中心の人物・特色を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "6338f6e7074deb4b560fb972abbd32478055540dfdfc71062c4cd9848f745a52"
+      "sha256": "c1b7d95f4c32830ca5b0f0fb5b6234ceffdc3dcac05450e0be5360e44bc3b1ad"
     },
     "jtk-36#3": {
       "decision": "text",
       "reason": "「松方財政と民権運動の激化」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "aefb34a08234718a08484e0554f06db7c7ebebbc12aab83201b400e0e02e49ed"
+      "sha256": "75631942f454c0aec64082436dcc4e20bd801c26f41ae5d4a35d0dbf02617b66"
     },
     "jtk-36#4": {
       "decision": "visual",
-      "sha256": "4a99a375dbe782394244493421e15de8705f9dc49e278c8eb5edf6b3de5268ad"
+      "sha256": "21d1d5cf7aa973237500c123baa9cac2affdc2c042852cf36a8ea604bc714178"
     },
     "jtk-36#5": {
       "decision": "visual",
-      "sha256": "ec88e3e40e657b5f8a6222d1f7bba673ddf36a02206711832580d64d743b05c9"
+      "sha256": "6d8088cfd51ece2d138f0a9d1c623ff03783421e5504fcfbde0f70c8ff2db1c7"
     },
     "jtk-37#1": {
       "decision": "text",
       "reason": "「条約改正の歩み」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "bb35f2c1cb3e9fe21db7a76dd85752538c3ca4eeace331a295af87e686cc436b"
+      "sha256": "4418ada339d9b9a88794495fc7331f2ab43db7190d08c67f9ea70deaeedeb4a5"
     },
     "jtk-37#2": {
       "decision": "visual",
-      "sha256": "281b6bb66eda900067cc1c9f8258efd2092e81ee052c489526b88877863386e5"
+      "sha256": "43e62dcc9b758fa6ab4828f80ddc3e3d3615eac83418365f179ea9dea01ca433"
     },
     "jtk-37#3": {
       "decision": "text",
       "reason": "「日清戦争後の政党と政府」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "76151a74ab3b39dfbbafccff57dc2910ee5c1fe69d1bf661a55f6b13f1870f09"
+      "sha256": "2379abdb7e73182e10b1b52c8be66642ae54ad0209233eeb23db779d9c4d17b7"
     },
     "jtk-37#4": {
       "decision": "text",
       "reason": "「中国分割と日英同盟」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "aff3e02cb7974a26db01c104331ef4e024c27e31b5dbdc1b1eccbfd2d3e755d7"
+      "sha256": "626475e7d97d3f5383a1b839f4ea8e23bedaec042b5f83098bf6feb7732d6e5b"
     },
     "jtk-37#5": {
       "decision": "text",
       "reason": "日清戦争・日露戦争を行ごとに見比べる表と、ポーツマス条約（1905年）・内容を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "5ed9274c3ea8c60b8c0d3865d68d1b83c0a6c5d0a652fca73031f5dabf30471e"
+      "sha256": "11610c8464f56ceedae35403f7c7902fe4a5cff95902335bcf683e2581bcbe4c"
     },
     "jtk-37#6": {
       "decision": "text",
       "reason": "「韓国併合までの流れ」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "7776a79e69bd9b29da49ff744a7b597b21ae21eff56753b475c02b6107972fd1"
+      "sha256": "3a13638a3e2fc288be7a4763f69272c4c4edf2ef244f67b623bb258e475a699c"
     },
     "jtk-38#1": {
       "decision": "text",
       "reason": "「大正政変」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "8220d44135a8279f503d63f7468ae49899fc5c23aff8c2a58d0a4a2ff03a8f53"
+      "sha256": "cfed807add0a47e220e02a27b97362ab062021d2b06bd4e23a08744077017582"
     },
     "jtk-38#2": {
       "decision": "visual",
-      "sha256": "fff491d9d39583b7f3ae925bd739ac8e8b34ec9db7039db195b0311ef94fcf0c"
+      "sha256": "2772bccb29d312a5f75c0a63753819e45b58ae75204e2bec1991ed3965d9c564"
     },
     "jtk-38#3": {
       "decision": "text",
       "reason": "輸出先・おもな輸出品を行ごとに見比べる表と、「大戦景気による変化」を順にたどる流れ図が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "24c43627597faab10291952f95f8c10e5e3bcb71701a3b3477974920cf14aa3d"
+      "sha256": "0c38d2b88cbdb877ea7a23eb3799afff6d23c8547f5a5a5cff022d64930d46ca"
     },
     "jtk-38#4": {
       "decision": "text",
       "reason": "「シベリア出兵と米騒動」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "7f49a7ff00b689c30fdab10c0c589f5087259d755b2183722455d7e5e76d1d2c"
+      "sha256": "709e6284cf613a1e67f124edb6225951445dc4475528ff462ff169dba7a08c9f"
     },
     "jtk-38#5": {
       "decision": "text",
       "reason": "「パリ講和会議と東アジア」の項目ごとの内容を見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "7915e6a898c76daf10404732b2fdc380cbb6913c11d36902d4e9c0e44665e6be"
+      "sha256": "5e3f01eb74ff95791bbfbea2c94b3e81732c9d8526ee44cd8597a85c3560a0d3"
     },
     "jtk-39#1": {
       "decision": "visual",
-      "sha256": "4921f36f2deee49aba5a1ab1ab4c4863047f811b3985f81f8345f09878080a67"
+      "sha256": "02056cd0f05e15d034abf887707ec753a99b259f6bd52b09df4b9a41ec86f24d"
     },
     "jtk-39#2": {
       "decision": "text",
       "reason": "「協調外交とその変化」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "d6e357b236a4a8cfcee85dd6c1fbeebd0689ad1c33ce103fa85b644870593011"
+      "sha256": "5a7118bb5a4a346e4fc9ac485bd1304435792524d077a0fcc17d094f3ae7e557"
     },
     "jtk-39#3": {
       "decision": "text",
       "reason": "人物・考え・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "50735eb5b1ce3df00a476d9fa2e25a073c9e75961f33e9d3f05c3b3dd7fbde63"
+      "sha256": "6adc72113c28c8075c118c0aa64310c7411447e17e8fc02aaa377324f5dcfe91"
     },
     "jtk-39#4": {
       "decision": "text",
       "reason": "「第二次護憲運動と政党内閣」を順にたどる流れ図と、選挙法の改正・選挙権をもつ人・人口にしめる割合（およそ）を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "081c5173aea624ace94c7bf302fdb29ff85ca572223a9a529eda08111f354d33"
+      "sha256": "5253886bbeb3eb1ac93c66904496443293aa015758f0f6881441d7066dc69681"
     },
     "jtk-39#5": {
       "decision": "text",
       "reason": "運動・組織・出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "de9cf0a3b6022edd8ab4b1b39f87d265be49bc75d4600e92b3c36055fa748871"
+      "sha256": "e8402dafbb1724139f7b392dfe89fd577c7cffc405a1e489431028ee85fa9156"
     },
     "jtk-40#1": {
       "decision": "text",
       "reason": "「紡績業の発展」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "7188326e912a8f1bfff32590d8ca4e3924bccf3ea489da03880aa1f943b2ca92"
+      "sha256": "2a78c42de69ed6188e82f6a801507fddd33e1d635fd55af0ee2d8825e1eaf3fc"
     },
     "jtk-40#2": {
       "decision": "text",
       "reason": "紡績業・製糸業を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "ca2b4ae506839133a9c839c808f40765ce9b3c4e4b05e8ab66b7f6141abe00a3"
+      "sha256": "10e70eb4018115a0cceabd5c084cc5620810f158e117fc719446ed9c00363e64"
     },
     "jtk-40#3": {
       "decision": "visual",
-      "sha256": "c4b9c942cd3cd57231394a8c5bb59a26154728ee823433a5af6d38b7bf63cb68"
+      "sha256": "446b79795563cf3507d7c136f8c82d9ae0e82ad8092d498d8b4da1ad866b4f35"
     },
     "jtk-40#4": {
       "decision": "text",
       "reason": "「寄生地主制」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "69eec5b9f120d99159d7917a5fac06848a4d24e326a66cc7df7195c97210c7d8"
+      "sha256": "e408b3b35c3d2aafeedf5261c157233bab3697ba7b43056c75f2d08355c27dba"
     },
     "jtk-40#5": {
       "decision": "text",
       "reason": "問題・出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "5cdc44693a1ddf42baa312e7b6b4db55f4016dd9e0755002c25118bd84fd064a"
+      "sha256": "8d8615d331088c4a8343aa5a2f2268d7c931addb950809a53be1dd95773070f5"
     },
     "jtk-41#1": {
       "decision": "text",
       "reason": "分野・人物・出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "594013a5d523bf19fc886b173cdee29db4dde502535f8d7f025e943c88f1d9c4"
+      "sha256": "791818d3c2ed8ebcd4543c034c56e976f447a946eb56caa6ea9a731e3427c4ce"
     },
     "jtk-41#2": {
       "decision": "text",
       "reason": "年・小学校の就学率（およそ）を行ごとに見比べる表と、「教育制度の整備」を順にたどる流れ図が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "d777e1bcdd92d9817fc12ac1e46dd85a6cc881470b20f69686377aa039400245"
+      "sha256": "6b8c3aab4037a7b44a832bd34a11805ec819edf9e7f164433ad2cbc9f297928c"
     },
     "jtk-41#3": {
       "decision": "text",
       "reason": "分野・人物・おもな業績を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "9cd6f6ce42e556c2ee6657c79fbeea36cf295b09f8efde8d83e0d8151be858ec"
+      "sha256": "052a4c3ba255eb9cab87f13e1ade261b37c5066121ade06e1c46c927a380ba91"
     },
     "jtk-41#4": {
       "decision": "text",
       "reason": "流れ・人物・おもな作品を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "0fd991c71bd96e334bb05e03f7563d186c3f91e06f59b1a74eb2128237bea14d"
+      "sha256": "d0d407421ea4794bd8f31e2f25c57fd2cf2e91482eb30a7ea3b7158a85cb0e29"
     },
     "jtk-41#5": {
       "decision": "text",
       "reason": "分野・人物・おもなことを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "03e1f50f348395548fbe5e6e1f3cef377725381fad3eb0ceeafe2437d1055081"
+      "sha256": "52317459527202b26c65e09f9e4230a9e79745da85eb7a637c753fc0d8ca8777"
     },
     "jtk-42#1": {
       "decision": "visual",
-      "sha256": "4ccacfec50843839b31809b66c8a242f1ad03f71b10596c49ac472d5baf730d9"
+      "sha256": "8515cf1ddee2b9833e3e2e63f7c836ff1541ed1c64b37ce43dad74daa5dc4a8f"
     },
     "jtk-42#2": {
       "decision": "text",
       "reason": "メディア・おもなことを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "fd748d7524bfae2607ce61a3befa4dd3fceb036088f0401d76435965b020af43"
+      "sha256": "5dc8196d3491dcd5245cb96c149f2347b529793ea70442b850b68bafadf1a62a"
     },
     "jtk-42#3": {
       "decision": "text",
       "reason": "分野・人物・おもな業績を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "3f93c0514eb121bd871f439591d17506e9ede4dfd036d5b8703b2a313a246e7e"
+      "sha256": "9a1af75f3be80c7f366cc6c49fbcdea213bc2b66a53d59c91350e3d5bffdfab4"
     },
     "jtk-42#4": {
       "decision": "text",
       "reason": "流れ・人物・おもな作品・特色を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "bc05536bb3527b0e40c37a52a9a4f1df530b05922b60035051fee795d0e8130c"
+      "sha256": "651a0eaa5a32f792cbb4d26ffedf033e5cc5c480b7168720aa2d2d845d5805f1"
     },
     "jtk-42#5": {
       "decision": "text",
       "reason": "「関東大震災とその影響」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "93145046cdb680c98fa448a7d046f7f4c6c28620578726d4a58235e163e3bf62"
+      "sha256": "62368be8600b9841f6b7678eaecfe456ab16ad404b524a7756d277f2da409163"
     },
     "jtk-43#1": {
       "decision": "text",
       "reason": "「戦後恐慌と震災恐慌」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "1b931e07de0ff725e420be8b6e42cb4a9df473361a45ed2d772dd7884a0370a3"
+      "sha256": "0f26ae7a880a03134737ea8c50320b4ee8022e6792d5f42126025100da70269f"
     },
     "jtk-43#2": {
       "decision": "text",
       "reason": "「金融恐慌」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "8b05f8316271994dc82f340f6a40d7eca5a22f489158fc28539099514a116571"
+      "sha256": "cb910970b8b852d3ea374d61f0691037b566ac68d8e5981083b24a87e6b13b22"
     },
     "jtk-43#3": {
       "decision": "text",
       "reason": "「金解禁と昭和恐慌」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "26574df5d5c5678ef5e5e3adaa478062148acc8d9dc5fd976f104ddf6a96b90b"
+      "sha256": "f0bd29410d81efcb20531aee5788742ca7ff7862b196776eb8e70791f96995a9"
     },
     "jtk-43#4": {
       "decision": "text",
       "reason": "「農業恐慌の流れ」を順にたどる流れ図と、「農村の窮乏」の項目ごとの内容を見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "cce6d5d3cc6dc14755fa54c3660710d4fb2e191bb57cdc73c6359d9549f34296"
+      "sha256": "81e697d35207af86e17492f75dd88df1d443ec1a34610be05f57e47a4a098d4f"
     },
     "jtk-43#5": {
       "decision": "text",
       "reason": "政策・内容・結果を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "746c04a5556905f594c02f715250fa3db197196298883b6b9fe3c2289edb4513"
+      "sha256": "05170c744094163cfdd5a54b25c89c00d43f68c7782d5203d75ee1ceac538e5a"
     },
     "jtk-44#1": {
       "decision": "visual",
-      "sha256": "c3b69482e8a2e6d016f56f28bc9f8d9d3978d4f3488c4f50a4f79d560b22e95c"
+      "sha256": "6fb41279b39728fd9f8bbe9955428083770d51c8172d455e96b796223ba3d2ac"
     },
     "jtk-44#2": {
       "decision": "text",
       "reason": "「国際連盟からの脱退」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "e830a426277f866081040a2071397b24809eecd0fc1421bd670797f5490e1fab"
+      "sha256": "71acefb5c380b23d816cf9cecb6eeae8e509fca5117f0a7a1d0497a5c55bcd68"
     },
     "jtk-44#3": {
       "decision": "text",
       "reason": "「政党政治の終わり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "492446fc94c60de4beaef1ecbffc9f637e45c86fc68bd52fb308e9c367fda311"
+      "sha256": "e9ccf17e0c2d9804be12494b49c7bf1275af223ef66713d7daa6414855223c5d"
     },
     "jtk-44#4": {
       "decision": "text",
       "reason": "年・出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "5288249aafa49e4744a6d87f3b843867ccf3d0543016414ca4751ab85d63e8bf"
+      "sha256": "121d4c1bc5761a216b7a803a4956c57a9f513a98c1f7174a92057fe9a70cdd4b"
     },
     "jtk-44#5": {
       "decision": "text",
       "reason": "陸軍の派閥・考え方を行ごとに見比べる表と、「軍部の台頭」を年代の順に並べた年表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "cf1ca79d35a9221241626dd261715e8cdec158c4fd5b613f6f51944f48f9a01b"
+      "sha256": "716e04ff4f6654a054137a39743deffddf4749923222b54d0d325d1e28596b5b"
     },
     "jtk-45#1": {
       "decision": "visual",
-      "sha256": "1b9211381b5e353c17de75bc3bbb72dcee7261aa873d888ca3faccb135283793"
+      "sha256": "dffe66583ea09c7bf884c203d61f767da95e7112a795585a2a313a16db6bf972"
     },
     "jtk-45#2": {
       "decision": "text",
       "reason": "政策・組織・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "a3f22e49d2c2ba0ed0ef66c61e79adbb05a175ea23588754b3d5a80c9a9d52c8"
+      "sha256": "2887a98703276163b9be5e85fc59758c0eaddc187183de7793fd61793eb3315d"
     },
     "jtk-45#3": {
       "decision": "text",
       "reason": "「日本の南進と日米関係の悪化」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "659796c8dc45f21ebe95573f6129631135e140aec1ac06a95d1f4d03f4fdaaf7"
+      "sha256": "4eff8628e3e278749d4905f9bb8615d025276a49bc1c906404d657cb6c90c39d"
     },
     "jtk-45#4": {
       "decision": "visual",
-      "sha256": "ff97dc44c3ec5732adbdae4bb9039464f31c08d7d8924213041d17639d2b7ce3"
+      "sha256": "f07fd15ea0784204e0438e28f824f1fafea75dc263d572f3b40b27183d33b6bf"
     },
     "jtk-45#5": {
       "decision": "text",
       "reason": "「戦時下の生活と植民地・占領地」の項目ごとの内容を見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "e0b203808fbc94601979ea4a633b849390f4ab13bc97df04c10dbd1b36d5d65a"
+      "sha256": "5885cb97142416714861e3cbb7176a10eb6fa3b5371700cdca62d761596779da"
     },
     "jtk-45#6": {
       "decision": "text",
       "reason": "「敗戦までの経過」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "851279eccbf8b1421014ea695d9686d3149a750524e8fa2943ddcd5408ba9636"
+      "sha256": "38732f00a7fb543fa9b1206e295d51bb2ad86ba49bda99f94ebfb410376f7387"
     },
     "jtk-46#1": {
       "decision": "visual",
-      "sha256": "54f3cdd94d15254d486faed89c458199e67b211080c55cc3ad5d2df7bf8b058d"
+      "sha256": "8a0100b57f855b3886101f75a48398b9cc99f75e294f1f579f8a0ab0a6c1ea0a"
     },
     "jtk-46#2": {
       "decision": "text",
       "reason": "政策・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "edfd641a5648fdaace40a4ef662f8a533d4904bea6ce31a29e5bed8d35b18f29"
+      "sha256": "fca985663ff4b587e4678f5b46a2a29ccefb7035fea2fe7376bf8a0306e0d4f1"
     },
     "jtk-46#3": {
       "decision": "text",
       "reason": "年・耕地にしめる小作地の割合（およそ）を行ごとに見比べる表と、改革・内容・結果を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "9719d2481f3538b659d5363480311859473fc8a7e919ca7a3688c3fcf93eb8ae"
+      "sha256": "a6a5510e3f6148452937aab0930bfa619257fb5c70d3b9fd057f8f53b577f7a9"
     },
     "jtk-46#4": {
       "decision": "text",
       "reason": "分野・法律・制度・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "429ff41bb66010c2a8c88bc17da45380c99d80ab8acba0c3e5f12348957333d4"
+      "sha256": "e5a18446dccdd348a74e615a52e585815eb74312e932a78087c0a4a3a02ec2b2"
     },
     "jtk-46#5": {
       "decision": "text",
       "reason": "大日本帝国憲法・日本国憲法を行ごとに見比べる表と、選挙法・選挙権をもつ人・人口にしめる割合（およそ）を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "cf62ed3ee77c4d895a29821d9f8bfd520efbed4d519b5feb9823d2940482b7ad"
+      "sha256": "3260df2763f558f927557af3511435dc9cbfccb21991cbf3668f6222e01060ec"
     },
     "jtk-47#1": {
       "decision": "text",
       "reason": "「冷戦の始まり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "36296719dc2867700ab4d979c79d17e992f507dc114a37c3086323cdac0adddd"
+      "sha256": "9d099a6001e7bd8dfe44dbe0cf9595a65618f589850922b332f54dec74f477d1"
     },
     "jtk-47#2": {
       "decision": "text",
       "reason": "政策・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "b47a267a401d9cfee7b1c61ca00938972900d8774bdd63c2f64877d22e74d054"
+      "sha256": "7266bb30f8f327191341b39b929436a82dea6e753111d32291e7d8e0254daad4"
     },
     "jtk-47#3": {
       "decision": "text",
       "reason": "「朝鮮戦争と日本」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "8fb89f2694a24141e4bee85ea5feb4e3fb18736ed26d2c5c64b7a714990c8f53"
+      "sha256": "76e6bd98d0401bf44b4e3db18687100bc80df37df84040c04f35828e680ebe4e"
     },
     "jtk-47#4": {
       "decision": "text",
       "reason": "「サンフランシスコ平和条約と日米安全保障条約」の項目ごとの内容を見比べる表と、講和の考え方・内容を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "936c2ae3b436effea64d25839f30c5e2c41b68cf26579fd9a63e3821ebf10c28"
+      "sha256": "3de88e07961971c3bf9af27b6bed5ecdbb9e8cf57ae4307dd4103767b1c1f81c"
     },
     "jtk-47#5": {
       "decision": "text",
       "reason": "「独立後の外交と返還」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "9eda7634b9d32b8edd600c6c45528f14683ec8e450c8c362d3a5faafba3ffb1f"
+      "sha256": "bb73b05a0b8565976b69e84e1574ddc03a152eb6b9a54489aa5a758c8cd65217"
     },
     "jtk-48#1": {
       "decision": "text",
       "reason": "「55年体制の成立」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "8c379ded6a5846ac35099847ca8ad95297dbaefb203a520dc8c4c2e1ee1d1abf"
+      "sha256": "b81a9e2e5a19afa05b205ba151f9ff827bc52134dd6d018ff9e2d817ab910ede"
     },
     "jtk-48#2": {
       "decision": "visual",
-      "sha256": "6c68a5ba4492dfd42e97e8daecb4ee74a90f9aa7da1c97f9f86953d3786969a9"
+      "sha256": "daf4886c80f154d51a97ee79a28e1c9db3fb9f36e9f363949979139c2acc653f"
     },
     "jtk-48#3": {
       "decision": "text",
       "reason": "日米安全保障条約（1951年）・新安保条約（1960年）を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "0b138075dc97aa28735c21bfd5c34934125bc17477b6d3cc35f7e896cd902dbb"
+      "sha256": "5276a6e6e5f4f7bb4d64534f51cf30cdc298da7eb1eeb270426ce65b87e4757f"
     },
     "jtk-48#4": {
       "decision": "text",
       "reason": "「池田・佐藤内閣の政治」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "7df09f72e1f75c4a71c45f23e66b8d79cd4024d926bb0754ecd361c7545a9643"
+      "sha256": "4e96a2708394fd4c5614b257d9955bb407312a558596d1961a8b1c83bd883494"
     },
     "jtk-48#5": {
       "decision": "text",
       "reason": "運動・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "8bf89a16a5c5cb1b94ed7bcb06acd5848161e81e7f6ebb170c8a6c99067686a6"
+      "sha256": "a6139d34bf84ece79f25fcfcd655cc4cfee38bf02ae761ae90d04ff5bf6c6f61"
     },
     "jtk-49#1": {
       "decision": "text",
       "reason": "好景気・時期を行ごとに見比べる表と、「高度経済成長の流れ」を順にたどる流れ図が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "18dcc62b5cef9d2b68be0c00f7b52cb4d3178decb8280fefcd2bdd17836b41b1"
+      "sha256": "cc24dca862df61e25e49800f02173c50947b0ae6241519a244ea447bbdb513e7"
     },
     "jtk-49#2": {
       "decision": "visual",
-      "sha256": "0eed33dd64e2622c575d85ca81db348b6f35e661559e1f8c0713e1a3847ea0db"
+      "sha256": "dc7476ac365b75a2497204a32133b68e7739a473b71deb65b30a7aab072221e4"
     },
     "jtk-49#3": {
       "decision": "text",
       "reason": "時期・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "9525e49987e3281cce244a4101c800d7c0c64d19b3d01b97c41afdcf4ff0af8a"
+      "sha256": "840352a493aed78c798e16244ef2cd11bc907f73629b0b5714dd7dd15e3ab0b2"
     },
     "jtk-49#4": {
       "decision": "text",
       "reason": "「農業の変化と過疎・過密」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "2da38c70ff23b37b565885e9f4edd912f82576be84ecc19fec6b82aebcbf70ce"
+      "sha256": "be16af626f1d5fb4700e895e9a5bb2c71fab13e809a0275d988caf4f36d3c90d"
     },
     "jtk-49#5": {
       "decision": "visual",
-      "sha256": "c3641e7eef5da697d137005688d52e76a03ca89ef48bb4a7d0c29a7aedd2c5c9"
+      "sha256": "165702211bdfd4aae50f0eb6d9bc00fa333e71bb4d02984e42c9fcf5ec3aad97"
     },
     "jtk-50#1": {
       "decision": "text",
       "reason": "「ドル危機と石油危機」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "c76e541fa593e34890328e4496b2e1ecdfe57ebb4e40517920904655d19416f4"
+      "sha256": "29834f0f82388cf945a0baf11b5c8ff090986a684a497fc2b23bf6f56849fa5a"
     },
     "jtk-50#2": {
       "decision": "text",
       "reason": "「1970年代の外交と政治」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "7785d8a653aa437429956cbe79cda3357b937dc9f7f2c0225cc2c6114285e805"
+      "sha256": "b49b083981bb799d9736460991a1a2b07d6b63e1cb44ac96beeecd6f07139ebb"
     },
     "jtk-50#3": {
       "decision": "text",
       "reason": "高度経済成長の時期・石油危機のあとを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "e93243c93ce134e54c09a547326310d0a41b7ad2f3453c8c6a35aef075c8261e"
+      "sha256": "f94b03858a629d3342776e2c2d3c7f2eb9712eac2da15e362aee0b249115bef1"
     },
     "jtk-50#4": {
       "decision": "text",
       "reason": "年・改革・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "9838e88350bf847894c5e4237c1f2503593fe148056987083578fc2d041374ce"
+      "sha256": "3289b7d1579bc430a217ee3d4901445368d6a842f7884ae90e58eb2728391ad1"
     },
     "jtk-50#5": {
       "decision": "text",
       "reason": "「プラザ合意とバブル経済」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "2009ee1e31256ecac1493e4a1eb41ecdd7d2a1a30f7266f2aa7ae91d8385aa98"
+      "sha256": "fc90a3d50cd25776ed80e193a4700e1f065b0b2a02cd703a991c5b9d413903e0"
     },
     "jtk-51#1": {
       "decision": "text",
       "reason": "「冷戦の終結と日本」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "7a65c957b98b26799922434c801f233b9d05074ee9f622a632942c391b9dcf95"
+      "sha256": "0b9eb667cf4e6b4f68fe41836054f0218b19b6339ba879c9091b1a039e77f534"
     },
     "jtk-51#2": {
       "decision": "text",
       "reason": "「55年体制の崩壊と政治の変化」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "262e1d62ef7af6bb55c7ea1329e6151c2aedfcc9dc83aa10ec8734f251286854"
+      "sha256": "60936cf07046dd7d87257c855c521de1066e42c20894703eb7567cd2eac5789b"
     },
     "jtk-51#3": {
       "decision": "text",
       "reason": "年・出来事を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "fb4cfa38ecdf5f8c9f0442fda0a29521a8015141b55427c73c4b9733ba671c5a"
+      "sha256": "4d6f85dd79ad79556d5e9dd6ff25a672467b4d1b098da5426b8e5a1a363deea0"
     },
     "jtk-51#4": {
       "decision": "text",
       "reason": "「社会の変化と大きな災害」の項目ごとの内容を見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "e957dcc976363d181e4d3fd85e2c0726306c0a62d07c19962a343c0e736b924d"
+      "sha256": "b9828776bd7fce2b5ae443725423d855c5757d7b6211df4470c244f999b1f9f6"
     },
     "jtk-51#5": {
       "decision": "text",
       "reason": "「国際社会の中の日本」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "f0c78f18984265f0a33ffb1ebd7a2e0d70560d783a01bc1abac5e20732cbf0ea"
+      "sha256": "19e089076f34d24b2ad62863ac8df39645bdbf713ba829d9a76cf5218d562e7f"
     },
     "jtk-52#1": {
       "decision": "text",
       "reason": "「探究の進め方」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "91b1ab43699a00a129f81c8233d9e2d9965aaccd57e1393d8d3a0ff552e89999"
+      "sha256": "d89c63bed12e38909fedd30f14cc57b9bbd75d2fa3e50ba6100586d7af5ec4e5"
     },
     "jtk-52#2": {
       "decision": "text",
       "reason": "資料の種類・例・読むときの注意を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "535a8fe46ccd8a14eb8926529823c442a102dd6c494aeead7cd6e58cc159da43"
+      "sha256": "b21a2dd9df0732f8c87125d73fc8f6024e660ac5f0c8c5eea7997598545ed05d"
     },
     "jtk-52#3": {
       "decision": "text",
       "reason": "年・日本の人口（およそ）・ようすを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "3c343e73d267002c2c07eeb7c297f4f267f07dc9d1d09a540b03725e027f628a"
+      "sha256": "7f7bb1402bc0b6a93d091701ee1256212ccee18dbcc147ab3ad3c9ef1c65949f"
     },
     "jtk-52#4": {
       "decision": "text",
       "reason": "「おもな災害と防災のしくみ」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "d7c3d68a954d0d6bcf77214b95caceb2a85ebef67f33b07e57b716b96e8ce239"
+      "sha256": "503a20c9e826d23afef46d5b1e2462bcca01faaad91bda7f4306368fb57bf1a2"
     },
     "jtk-52#5": {
       "decision": "text",
       "reason": "年・法律・出来事・内容を行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "4e3422c0caab3792120e12a5459fa2ae4d24a46b1f7073f4addc65e48dd10551"
+      "sha256": "8d9ffa0cd6193fb7f650d7c6d135e7ed0f0722375714c982b7313ab9a423534f"
     },
     "phy-01#1": {
       "decision": "text",
       "reason": "「物理量と単位・有効数字」は、物理量・記号の例・単位を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "79ec78d0f0202c4a06658c7ac688e0784605103f332fda78e6c4e997404fab1b"
+      "sha256": "a192a7c89ae31d98e757420e7d0d043813d7997130e9e4484df98e250739ea16"
     },
     "phy-01#2": {
       "decision": "visual",
-      "sha256": "fa8120e369e65c4031c2c0028ebba77d75d6fea10bff1ef85d1417b6a0416618"
+      "sha256": "927af34f028de7aaf6629d7e45818384e7d1d934d534dbdfc5e1fb6bd162b142"
     },
     "phy-01#3": {
       "decision": "visual",
-      "sha256": "12a6cf6f17f80f29330210f4c55ce386d25aaa41719bec0200b98426cfa4065b"
+      "sha256": "3f7e7410e6300b64d9b58ca4eca341418ecd41371d2ec91fdbc7f9d4412f5b9b"
     },
     "phy-01#4": {
       "decision": "visual",
-      "sha256": "99ee4377a181462d5e288cb99157dc015c65ca3569c3e91592b92cc0e28f0331"
+      "sha256": "d053d4ccf6cc1670b5c52c2e363042b95bdb3115e90a6f9e25cb68fb77b11f4f"
     },
     "phy-01#5": {
       "decision": "visual",
-      "sha256": "86e5fbcb89849f7476829ce6d62b7aced3ce33f0e37fd60bda5318804bf7494a"
+      "sha256": "d70fbb5c383b74000be5695903f5132c0b0481232d824c128850132b3a4d5b5e"
     },
     "phy-01#6": {
       "decision": "visual",
-      "sha256": "9165a916109f15a4d294de02bd7f27956008b96ae32f05cca18fa73ff2b4ada7"
+      "sha256": "7d04ce14d11f624ec4510c0502758c884d6c144bd2af98b54019969f1b68c83e"
     },
     "phy-02#1": {
       "decision": "visual",
-      "sha256": "74bda776901ddd4d1bca98882bd291321f34ca50a5c3b589e8be7a4df11b9c17"
+      "sha256": "e01725b0127c09c7b212857cac2e694319eab33eec4995204f715eb60ed65bd8"
     },
     "phy-02#2": {
       "decision": "text",
       "reason": "「等加速度直線運動の3つの式」は、求めたいもの・使う式・ふくまない量を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "d5d15d385f07846e92964a2192131a817195ba099ddd804a96d620936edc16dc"
+      "sha256": "6e31d8baeccb60c29c3acb7098e050340fb0bf9f0182db2edc032a23a90c52eb"
     },
     "phy-02#3": {
       "decision": "visual",
-      "sha256": "c1f6fccb6dc2f6ef6e4b4345dfb3f207d84a08566cc32583e4e61d63126cd159"
+      "sha256": "ce3264b7a75a3c6cba7397a185ab9cca425f5df695b71b43b9f72892e60b040a"
     },
     "phy-02#4": {
       "decision": "visual",
-      "sha256": "cac4a84986db1b3ced75286519439bd86a51b4d7968b3054524870995c8d734a"
+      "sha256": "9f439250459c3960441a2ee2b88d1a34857bc58324f420ad89f5d101dc8c1d37"
     },
     "phy-02#5": {
       "decision": "visual",
-      "sha256": "e5b8733218a6d52294e2702c4676318e477c84f32d0693aae2fda29f814708cd"
+      "sha256": "477c8950567aab795616805adc38393cc072e12f6da69fd01155f702a322476a"
     },
     "phy-02#6": {
       "decision": "visual",
-      "sha256": "abef461e6e620633628bcc743b51a3a7eea8cb9adf92d0f88b6d2d2040acda62"
+      "sha256": "88857d42a4316927f03e331d7ff18c5baff0aa5f9d3b4e5b3585479d8beee4c8"
     },
     "phy-03#1": {
       "decision": "visual",
-      "sha256": "60448e616bff311b6480c03b2aa61b55611e7e93dbe33d02899445998696dd87"
+      "sha256": "91c476a51410600478fc0869a222f17a3ae2e48ec60554e5eeb3380f10576a9e"
     },
     "phy-03#2": {
       "decision": "visual",
-      "sha256": "406f164ac9994e3a7dc920a3a2760cef24c7f1247e2fe67029a8ca8be4d9398f"
+      "sha256": "c94f9b877d59073a27367b45e33c533267e6590743d7f9591d6c483ac2266f43"
     },
     "phy-03#3": {
       "decision": "visual",
-      "sha256": "a008b4f3e711f3d66c7e48e7f75789810e884b936c65c8fb86abe59a8da79063"
+      "sha256": "dceecd1e7f125692f115956c5c502521a7995b78b1ddcc0f8d8c495386852e90"
     },
     "phy-03#4": {
       "decision": "visual",
-      "sha256": "67ef762a027fc98e9e4a97e253245c70134dda69919e587da5097e42ad8bba3a"
+      "sha256": "88b3557ad86c4e615413f63f0f074353859f487cebf895bf08d4ada5767d365e"
     },
     "phy-03#5": {
       "decision": "visual",
-      "sha256": "97628b66e69c74b6ad6c48796c65fdc5eb940b4d9de59a8bf64d2e7bb295b37a"
+      "sha256": "2dbf70a312f614db9bc9e3ab6636bfe8bb3cc71caaa1d4775743be72be55e55b"
     },
     "phy-03#6": {
       "decision": "text",
       "reason": "「落下運動の解き方」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "ad96e5e45bb59cae06c8b304b72c49a78da5177da82ff28c6a2ca4a9988172a6"
+      "sha256": "1f7318e8fc42be00314f5f117228bd04208815c000033c7faf69dcc2298faf5c"
     },
     "phy-04#1": {
       "decision": "visual",
-      "sha256": "b1f215d08988f260fd06de4b263abdfab9c697ac8decc013e058a8f2a3ef8278"
+      "sha256": "b28b65a4add94fff210ae80f2fba4999e42d819b6643e384e8d43fa5e874e94a"
     },
     "phy-04#2": {
       "decision": "visual",
-      "sha256": "90bd3d0f1b21d7ca47a905cd78b5d84f08c5903ea01523ca95af79d4fb9e6d9c"
+      "sha256": "a8ba551712e0eed0c6ea28f45b9ddaa4a6827de9752b73cf80d159dcc74146a0"
     },
     "phy-04#3": {
       "decision": "visual",
-      "sha256": "ebfbfef51a8b641c1de64228682d737bf2d68a4d3720f9091722c5f5a7a2eff2"
+      "sha256": "34f948dbc40596879d145fc2816810bc35d4aa25cdb770c4f1e7a373e836b197"
     },
     "phy-04#4": {
       "decision": "visual",
-      "sha256": "e129466814802f9b8e364f952d7350625f9e789a9f6f4b69e2b464f0fee44d42"
+      "sha256": "9ad62d01b19249798ea792bb6d3452c8acee5666b5f7d89190b7a436b84ae0e7"
     },
     "phy-04#5": {
       "decision": "visual",
-      "sha256": "344eb44c0f7ec563ad8e99449e3218fc5ef0e4347f0247bde9440d1afa9d106d"
+      "sha256": "7eac14f2531b599d8aa268b12db3dd09c0f48a842c375b77be88c11ba8b5b0e0"
     },
     "phy-04#6": {
       "decision": "text",
       "reason": "「作用・反作用と浮力・圧力」は、比べること・つり合いの2力・作用・反作用の2力を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "19d18f12c540ac793407f310aa9db381e2ce51ed36cbe5d23c9f88935b124927"
+      "sha256": "0b652e787cea9a0f0c61fb26aa7c05de9b66e0ddd3b6a0b0d196a1b7d2238c6a"
     },
     "phy-05#1": {
       "decision": "visual",
-      "sha256": "b88851c5f9d15a27c9c53aa57ec5b8e728387f717adc24f7b4bd376ea2334dfc"
+      "sha256": "727750cbd74f8975f3dc03084f317cf5901ff451c1c52f1835755cc79d39c9be"
     },
     "phy-05#2": {
       "decision": "visual",
-      "sha256": "74a5b1879420474dc3740fb22db523bab23d7362963ba058e7e9fd562055e319"
+      "sha256": "1dadfc4a0e6d8ead90d96bdf5b4b06309997fe6211fab6daae59755af1bf7981"
     },
     "phy-05#3": {
       "decision": "text",
       "reason": "「運動方程式の立て方」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "8c8cda5650a45e6679f6682a84eea2257ffe8dcb4d164ea91da98c1188737baa"
+      "sha256": "eaabcc9a6fb2895fbb51ac0c0fb9acd2f3ebd2e39a20f1f4e9344cb233fb4532"
     },
     "phy-05#4": {
       "decision": "visual",
-      "sha256": "56d279481e0af224ebaa488e7f4cb18c461cd18943d148dfba5dd499b4c3fea6"
+      "sha256": "2017bd9feb3ba4a736e8bb388772951b9728ab38c6d243165b6aaafa7d2204d6"
     },
     "phy-05#5": {
       "decision": "visual",
-      "sha256": "00be818f1b5fe483117f69e42f86b56a8ce75a5424c320149e30812be8f2f996"
+      "sha256": "029ef5ec210d5ceb1e654ea40c8562f94c07adf07b58e06fbf2d4232bec58c50"
     },
     "phy-05#6": {
       "decision": "text",
       "reason": "「エレベーターの中の物体と見かけの重さ」は、エレベーターの動き・加速度・はかりの値（垂直抗力 N）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "68101f3a41b6d0fe1b97bbacbc894a695f7695f914e0f6882d9629f5343a8fa4"
+      "sha256": "a6f06acac621f3d24ead6d96d206232fd5b8f835b67282c03256fe1341e71b98"
     },
     "phy-06#1": {
       "decision": "visual",
-      "sha256": "644babd328dcc2af121e4d8db52c878575ddd414427cad7f63c6060299961d50"
+      "sha256": "a87d1249b953c8f98405c2b1d2e03133fe68f3f4b49a6d0bfe054b69fb4c0fb8"
     },
     "phy-06#2": {
       "decision": "visual",
-      "sha256": "b64f1812b1ab96a82a651246262a32bf1ed5ba3fed2ac35dc159bab81347df15"
+      "sha256": "8b0cd9daf61ddf536862bd2ecca407761d8e83f351617142e2132eecf65477cb"
     },
     "phy-06#3": {
       "decision": "visual",
-      "sha256": "3002443140305762289363c97bd280f3a8abf6d6ebb30a4655dfdd4cde88d1ed"
+      "sha256": "156da3306af1edeab0dd1154f4fa5522fd2f349db01cbfe4cd624b5b14785b9b"
     },
     "phy-06#4": {
       "decision": "visual",
-      "sha256": "96a032aed8d289d4662a84cbb50f92a3152f1cdde31a1e6abda627d3f750d194"
+      "sha256": "b1e6d8b72a9f7c78af44dbe4622716862faa7c59e094ee1f5990e7fa68a9de81"
     },
     "phy-06#5": {
       "decision": "visual",
-      "sha256": "b3b312efea7c59b38893b22425aedfe8185f906367fccfe069c794f3eeafd985"
+      "sha256": "30d39fb4d33920211428c241752481dc22bf0ac3b96d00fbb8bac85c5f63e61c"
     },
     "phy-06#6": {
       "decision": "visual",
-      "sha256": "a8cf6aaf596d874b517f37fe27191d6c60c52b9d39b7d947519d946df019598e"
+      "sha256": "ee633274c7d0ebb29fbb3f847d6ed5973e713387e5cdf9e449f0c2d309736d38"
     },
     "phy-07#1": {
       "decision": "text",
       "reason": "「熱運動と温度」は、セルシウス温度・絶対温度・ようすを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "b9d8bb9f0abfb8c40c5997c7f6f231424789672a2480580d079ea904a35336e0"
+      "sha256": "efb912930a5401931ea52f308546e2a7f0f3efa057ff40fb7f0d146059e857cb"
     },
     "phy-07#2": {
       "decision": "visual",
-      "sha256": "4ed6983467f2e1d7e5897c5ab6d83c696ba5e8b30cf57432b3c774b0686f3aab"
+      "sha256": "73b701581290635d7d821c7761944d991f58b1027f37c5d05169c6a95dfe7a2c"
     },
     "phy-07#3": {
       "decision": "visual",
-      "sha256": "c90ea24829090fbdc448149736122cbde12c6c3de485f327cc680b44c19544c2"
+      "sha256": "0547d9e6c7187baa5f684fe99ba4c5779a49ff1c884fb74a79dfd06265b24764"
     },
     "phy-07#4": {
       "decision": "visual",
-      "sha256": "ee697e397cad8180e4e6f89a129fb88a69d1fc72d605a9adfdbba2877a8c122a"
+      "sha256": "8373382ccfe0b191575132bb69e019eba69e2a3245e0d9fdf983bcb37cd97e97"
     },
     "phy-07#5": {
       "decision": "visual",
-      "sha256": "4c0252778dc5a258a44f35d1c50177754031b11a1a839053037db7ba9f2ecf62"
+      "sha256": "5926a0ebfb8398c0ab615f2dee99136cbb80515728fc28a22faec91f4e25dedf"
     },
     "phy-07#6": {
       "decision": "visual",
-      "sha256": "7cf5780a7ee20c48c5532c818f9dd656801cf1a950d1fc7ba4186b26320e16b9"
+      "sha256": "a52e1886c7b6ad624373a99fef05ef8abb721c605e945a0e91b63bd78b162f0d"
     },
     "phy-08#1": {
       "decision": "visual",
-      "sha256": "65e99888564732ebfc93c848856973697b25a44635866ad8119d04250f6935f0"
+      "sha256": "4eee9baec4ff91c586fa07833b9d169bea5dbfbe72e59ecd32a48f2e0157f4e9"
     },
     "phy-08#2": {
       "decision": "visual",
-      "sha256": "a0e7cfba98ad6034b181b21ade5215bf0429184b7eba0a753706b32e27a68bfc"
+      "sha256": "423a0ee1567285c7f3a7f4e28d3eb0d6c385bb358a0b96cf146b2c8f624c3940"
     },
     "phy-08#3": {
       "decision": "visual",
-      "sha256": "f3a72ebaf98525a01b879069a25388457f285407780b452bffa76a5b13d889b8"
+      "sha256": "712aaea974fa37465116692d3049fb3780ab3b8d131ae4e62a1f281b9e4a19b9"
     },
     "phy-08#4": {
       "decision": "visual",
-      "sha256": "7bdcf612df277628201abfa5a0a8c92512bdcacb4491dd023e0fb29d893aae78"
+      "sha256": "4a82b6340cdb19aec83053eeeeacd4ed9ce975900e22aaae1c2b727fb1c6952f"
     },
     "phy-08#5": {
       "decision": "visual",
-      "sha256": "a048b20d8351e8098a3e4b9b998a7e173b8c2a6ce75babaffca8dea1450ed93f"
+      "sha256": "f095a2f3dcc621140e275fba4101536f410b29f9f2784bf26bb48362fc76d281"
     },
     "phy-08#6": {
       "decision": "text",
       "reason": "「波の反射」は、反射する端・端のようす・反射のしかた・定常波の端を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "c57907d28f2d12ea8647381b1f83a325b7a2efdfd7c135da8349ad94e0578d76"
+      "sha256": "0f103fa9744b44f17f94941699f011a8fda688b2c8b521c0cbb915187fc3a0a1"
     },
     "phy-09#1": {
       "decision": "visual",
-      "sha256": "148c0dd87e39ec64c85918145dd7239ee76d45d0ca82b0299f5ea881dda31a0b"
+      "sha256": "12f49f86b5c9a8542f3343fd0d8a8a7b3708e6f153a35dd7d83b0f2f0b635b4b"
     },
     "phy-09#2": {
       "decision": "text",
       "reason": "「音の3要素」は、要素・決めるもの・波形のちがいを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "26c589aaf3848e94c37ecff7f4a5fc66e44ad238651f37b0dae043af15cc8797"
+      "sha256": "199a027790a83131be3a53b07ed6520fb0679bde59cc5dcd1ded08cce1e1b555"
     },
     "phy-09#3": {
       "decision": "visual",
-      "sha256": "48cdf992446499f3447b6a224d7384b6ec94b04f771552af78a6c4fa4454b9b4"
+      "sha256": "e1ecbf1608e3fd636d4e59bdfccbede30ea5a6275d5b145fc993c3a7c617ff4a"
     },
     "phy-09#4": {
       "decision": "visual",
-      "sha256": "a54246d6bca7e7e388279e4e158afac47a17739a1c212b6bd7d9f5d301095de8"
+      "sha256": "95379c51e330eda32900cebefbe3fdb681d1f2f50c6b8898d12cd74ee42a7429"
     },
     "phy-09#5": {
       "decision": "text",
       "reason": "「気柱の固有振動」は、管の種類・両端のようす・基本振動の波長・起こる振動を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "55979138c13637b85547cd4c7886e0d8761bf3448aa15efc9d602003a170bf29"
+      "sha256": "0ba2628708cfdb4fd1c58aed96ec0f54bc49570a15ecaef28571656616febc71"
     },
     "phy-09#6": {
       "decision": "visual",
-      "sha256": "4a9791238353b4a05d6784194efcc0bf777f1dd22fb7a786fb31d25511f6241f"
+      "sha256": "fba3eb15256b6e3a4c8c367198b86bf5980168eed58fa4c551170419bf9f255d"
     },
     "phy-10#1": {
       "decision": "visual",
-      "sha256": "3103e88d75b4f4466641780512665ac077a9f37d69d0af044692d047153f731f"
+      "sha256": "be89a632f6684a28686eb051c672a5d9e9184dd9c1f7dcb663ebb042780f3198"
     },
     "phy-10#2": {
       "decision": "visual",
-      "sha256": "1c0d0cf7904df754faf9eb3c1daba72ad6c70bfb7a480dced816fa1c60e970ca"
+      "sha256": "19fd54d9b098874ce9ae3b9f497ba6de357865c5bc07cae1e75322bde8d13576"
     },
     "phy-10#3": {
       "decision": "visual",
-      "sha256": "c127b52f3d40b2201a5ee0b855ebef1999004974b0a60f6ea2fd5da2182ce740"
+      "sha256": "c944167b64d28da29450b35931a980fafa90311a7e9598756d25eacd131750eb"
     },
     "phy-10#4": {
       "decision": "visual",
-      "sha256": "24ce059698762b6a586368f20301c1dcc6ae9488660a58422cbc539f41292707"
+      "sha256": "7221e148d7327c4aa0c43164631caa30044c2ff687f38d70d103045744bf23f5"
     },
     "phy-10#5": {
       "decision": "visual",
-      "sha256": "ac8bbddef5e3c90ebbbaf7455c4fbc88208eb536e83cad60fb92990a5d64d290"
+      "sha256": "da524945164032097d11a5d22b7e0196988cd7f5c6d594baa4c839983524fa21"
     },
     "phy-10#6": {
       "decision": "text",
       "reason": "「電流計と電圧計の使い方」は、計器・つなぎ方・内部抵抗・理由を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "07458ed6c4d1c97f43d2e246f7b303c9724ac0274ada820ea1b32cceb7058c97"
+      "sha256": "6fb1d614be317d062649b71a3e005aaaab81e8319607e87cb37d7a1b1162a05a"
     },
     "phy-11#1": {
       "decision": "visual",
-      "sha256": "226782c3bbf7443a574efeb9690b80a59a11ac4e0c94646085610ff19a8f5897"
+      "sha256": "7265449972e699548293db8fab7cd4d7ae88407d863419307cf49ac6aa5cc1c9"
     },
     "phy-11#2": {
       "decision": "text",
       "reason": "「電磁誘導と発電機」は、磁石の動かし方・誘導電流・理由を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "f7f674eac6c59acd815c6cee4c6a7113e3cff2ab2765ba0c3412ab942b4fdee6"
+      "sha256": "21ae572a4714dfddde8f49d92d632631fd1ab23d86d7f6164144064a6c5ca863"
     },
     "phy-11#3": {
       "decision": "visual",
-      "sha256": "8ba6394f2c9faa0c39eca1bcf818154142616b418869a69db1ccaea9013df4d0"
+      "sha256": "26deb3899bb53b31c6eb8940377be78ff7bdf707dc9eb564483753dc463844ff"
     },
     "phy-11#4": {
       "decision": "visual",
-      "sha256": "02ff13c3231100052ab381ae0fa86738681a3b50254c8d94a7d413f130bce9d7"
+      "sha256": "99bb3262f29f1d50e4ab3ed64533e545cc558391aa0e833603b2b0cfd08bc24b"
     },
     "phy-11#5": {
       "decision": "text",
       "reason": "「送電と電力の損失」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "c493c96bc73e73fbce2950e621c53c7b8a2c66bdee368a089dc6cc5643d5ebff"
+      "sha256": "dbc28d25d4a2024b10865c3bbf2b7c30ad38a03c910e5fc00547a7d286e04d20"
     },
     "phy-11#6": {
       "decision": "text",
       "reason": "「電磁波とその利用」は、電磁波・波長の目安・主な利用を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "db3c02aceaf42a82a4997e6e82d2c7f36af099d8d4afbfe3b8b009f891e0594b"
+      "sha256": "6c672ec0b43f1a9da3637cdc4cfa87e4ea5bbceab4e214666887e3158cb1348a"
     },
     "phy-12#1": {
       "decision": "visual",
-      "sha256": "bef377b90340b726ffb1cc5ca2e3cbd7ba2241bdf49fa2ff684b120ef09f0a77"
+      "sha256": "d3a7a672dec32a9926071096b7532d5a4d400e5be39dd49af228f70da8dc6c05"
     },
     "phy-12#2": {
       "decision": "visual",
-      "sha256": "6a6234ac0e97c291633caf32e062dbeb2bfa9b29b65c323aaf752b90de959fb3"
+      "sha256": "1d0be2416b73445ab8c39aac149fe6573f9c744478b6f282c7a0241100c44af6"
     },
     "phy-12#3": {
       "decision": "text",
       "reason": "「原子核と核分裂・原子力発電」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "88044c5119a86f165fd43fc7be6577a1cac8764e6a58d3705c1ec54d16fffd2c"
+      "sha256": "31e0d31ad112eea13e5975d49244eb8d4c1922e1c315ccc53e37ac576e27a859"
     },
     "phy-12#4": {
       "decision": "text",
       "reason": "「放射線の種類と性質」は、放射線・正体・透過力・止めるものを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "74ed289bba5d9c049bd2e5f9cae433a2b4424f4e36ad1fdb137f1a64c9f423a6"
+      "sha256": "977c6b98b2aa5f7332fe2d10efd294dbf6c5407b61844d4af94da3ec24fa71e4"
     },
     "phy-12#5": {
       "decision": "visual",
-      "sha256": "5fc4e544522c1a9e8fd21e7ed542d8daf547522898e5f30773c4260a386e714a"
+      "sha256": "c6a42bec3b0c9e4fdeb35b43edc6bf2f59f9206a30f20ffaf6b5032ef0a82f42"
     },
     "phy-12#6": {
       "decision": "text",
       "reason": "「さまざまな発電と物理学が拓く世界」は、発電方法・エネルギーの移り変わり・特徴を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "bc63b57ebbf097e0bad1a80d1c0946294bc9e6e1af9609357dd33837d63c6668"
+      "sha256": "6139d444530a33870907aa9461cd60770a7434936099f39720d7d64a4f70de0e"
     },
     "phy-13#1": {
       "decision": "visual",
-      "sha256": "017df4dac99f5607d865ab904ebd06fc9490aa1635a86aa35b5cca325c712625"
+      "sha256": "6a9962d798de64f9d1fe9d6ba9aa560aa2cbadae353c1890d4c918eb7d1f3556"
     },
     "phy-13#2": {
       "decision": "visual",
-      "sha256": "8ed71a6f5b8f104991521c426efe7dfcc65a10ebf397c9868ecd3e87442fa717"
+      "sha256": "cdc236912ce5194363e811cccc7bf1dbf1d9dd5f6ff96dbb0b07278c621b7a5d"
     },
     "phy-13#3": {
       "decision": "visual",
-      "sha256": "99b61c5728aac16541aa1ab6d36e0d2a75eefcfb44d0d20454169e275d239ab8"
+      "sha256": "cc07d93d2d531fafa86fb1f6d3cb65575692e4d3fc91869ba3e8edbbfe1f437b"
     },
     "phy-13#4": {
       "decision": "visual",
-      "sha256": "8e7b489e1a1f291471796682194bf977660d2578e4f0b624909bfa4b9b541479"
+      "sha256": "9be6957e8b003185e054f3410dcef53b74a5a685f580703a16ea14321e130954"
     },
     "phy-13#5": {
       "decision": "visual",
-      "sha256": "8530a2a03c868e63b2423dd11f2a88782ba1a9843313876356ed5e43eeaf4e2b"
+      "sha256": "886d754c601a9197c73ddae48afc02c55fc61ec70ece3b0d547590270291fd7a"
     },
     "phy-13#6": {
       "decision": "text",
       "reason": "「成分に分けて考える手順」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "86962b5bcdcb8b760e66d164cb9e7f4dcb6ad7a1a233bfdbf59f416249bf787a"
+      "sha256": "e229350be06e506ce6f120a7156b6ebb33ea95836517e02363796382123e692f"
     },
     "phy-14#1": {
       "decision": "visual",
-      "sha256": "ed43b60f347e7d67141940b52623f4033bf11e6ba7d10d8d1a3222983540d7a8"
+      "sha256": "6365983971b8a1d1f0c55b7f308020db0dfe2f4393e94bcfb56f02fd966fb990"
     },
     "phy-14#2": {
       "decision": "visual",
-      "sha256": "9bdbb04af38d085f3bc7ae397ee130c00e33e9cd027f50ceb3ab455905dd49b1"
+      "sha256": "83b1486e5c9e35cc960b0b6e79d116d40d26faa1c308ca03ee126fbfd273cc0c"
     },
     "phy-14#3": {
       "decision": "visual",
-      "sha256": "862548b236f3be7f38743d462fb81b0e6c9008cefb54e7a2f9a52ad30122a8e8"
+      "sha256": "cb0d0c4710770c3e66fc691dec239d14b5921838e534cfd7e23585b5727edfe6"
     },
     "phy-14#4": {
       "decision": "visual",
-      "sha256": "e6425fa5f93d2aedd72d87680d416336ded2839749aa0c369732ebade0661685"
+      "sha256": "16b6eafaf964abc2101845793e1c3e00f4c35da8c2c5620c84d2727175307a95"
     },
     "phy-14#5": {
       "decision": "visual",
-      "sha256": "fc32a9fcc24ebbe078e7314b50bbd2468f70b89bbe18ca8d1bac4892cfdb7ba5"
+      "sha256": "3009682a7f13aa87a170ec015d6a77fdf0330ae931f4d4d3e844233934263eae"
     },
     "phy-14#6": {
       "decision": "visual",
-      "sha256": "8fdd6293e5ce08fdf3c1f671ce4c810df2ce110ed2d905d2a6ffff121d8654b6"
+      "sha256": "1aa3acd52eb3e89361032e66ecd7d659277852e370d0a6215bea7135a5aa1f31"
     },
     "phy-15#1": {
       "decision": "visual",
-      "sha256": "9f2332b49a15253c9374cb44124b186b3ec3428df815e32b0dea475c77f23496"
+      "sha256": "73c9817085acd8f57eb7f949bda633f7aca6b1643d54a60f5331be2a1a0368a5"
     },
     "phy-15#2": {
       "decision": "visual",
-      "sha256": "de7fd58623c92e2eb3b1b6b18fe7ee8f68400a1b3794aa39000c478950d23f81"
+      "sha256": "d8be3f0bb35a454c41310129bc1c09ec18c122536370e65ca0358fc17fab9278"
     },
     "phy-15#3": {
       "decision": "visual",
-      "sha256": "171497840d6c54c93a9bc0eb5e2037e906d85d7e9073ad521b80560cea790c45"
+      "sha256": "ff85245f594db6099d04b62802cc30b3412ee9fba530fc086159ba27c4b6dd7f"
     },
     "phy-15#4": {
       "decision": "text",
       "reason": "「反発係数（はねかえり係数）」は、衝突の種類・反発係数・運動エネルギーを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "0c8e6158fa33fb65aaee03db2dcfbf053796c560646448892a8c53fcb21f7496"
+      "sha256": "6c348d321d1dfff164dc6bbb529680bc824c1b4f366a027b28d924a214fd3f6c"
     },
     "phy-15#5": {
       "decision": "text",
       "reason": "「衝突の問題の解き方」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "e1d371004c9cb48201f1697e392af77016295ea1e8fa9c973afd068d97b05e15"
+      "sha256": "361d51f2d6b4689ee5fabd21f46a7e1436432571ca445816b3fe346964c110f8"
     },
     "phy-15#6": {
       "decision": "visual",
-      "sha256": "ca4deaafe87d8016ff85da0c55f0d692624c7eb786616daaf0a40400baaeb3fa"
+      "sha256": "99d28a4dd00b84b29e45bad8f83b04b4acf140c38a71dab91d37b6571cd6898b"
     },
     "phy-16#1": {
       "decision": "visual",
-      "sha256": "f240086c4da233c9d0700cc9aa60210ca33accc8491c18334b3a1633c1cba728"
+      "sha256": "9064d34843b259a00a1244994a067717c7d62d1bb7ef56c8323e50afa2f5384b"
     },
     "phy-16#2": {
       "decision": "text",
       "reason": "「向心加速度と向心力」は、円運動・向心力になる力を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "e6ec7afb6d4a99e23a15475a466e3bc5130bed2b0b7bab37e1d05a15c2779250"
+      "sha256": "7491050e95b1ac9debca1107ca4a32224f3fafe9b63f74cf26b96cbb56f3af84"
     },
     "phy-16#3": {
       "decision": "visual",
-      "sha256": "1f7adb35029fe3e0d9f23d919f246b24f19b5b585f67d119aa10db54f5c7b0e3"
+      "sha256": "b8700f68d742c24eff819af217c9b3dd5b393e884bd71e7d3348423543266519"
     },
     "phy-16#4": {
       "decision": "visual",
-      "sha256": "c2825647fd94a6f4463bf215fce337ece1bb463ebc85ed2abbee64a706bf338b"
+      "sha256": "16d21fef4f05dbef64b4a8d2c7b4bfccf45984eec622403cf408eae71866068d"
     },
     "phy-16#5": {
       "decision": "text",
       "reason": "「遠心力」は、見る人・小球にはたらく力・式の立て方を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "88edd078a1677116cf909f442a13ea445108c2378c311a1f9805e12d1c1510f8"
+      "sha256": "20306d50d3f47ce31260fa17539123c1cdd4c944f19272c9a56098255b130c7e"
     },
     "phy-16#6": {
       "decision": "visual",
-      "sha256": "92673d8fbf41127970e37b300ef11ec63d9915cc9df3a42c7576c17f9361aba6"
+      "sha256": "2083f02789944defc0831ccc3e90b77e5c05205273fb2e4ccefdb545e779ccf3"
     },
     "phy-17#1": {
       "decision": "visual",
-      "sha256": "d400044962cb348cd0eb7324ab30c6b7adb0e3e9f02dc2fcdd21b68a22ae3068"
+      "sha256": "356112f91143bc866e14d789f609fd4c3ba151b6a5854fd75e5133ff49a3a6d6"
     },
     "phy-17#2": {
       "decision": "text",
       "reason": "「速度・加速度と復元力」は、位置・変位・速さ・加速度（復元力）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "4d888a4f02c617c1822d26b58aea18db141dea7b282ef8f15bf1a29fea538634"
+      "sha256": "9d5d19e14e1b9007f8bd9155c48aac5eb6a7def9b3966ce3327b8f943af970bb"
     },
     "phy-17#3": {
       "decision": "visual",
-      "sha256": "2e407308400ee139e18d867b1bec5a66c2d29528a8c477649767b0b874f1cddb"
+      "sha256": "2e6a5c27dadd97297c2edb50f0ad3da2b33de9ff5c356d89df795fa22b418685"
     },
     "phy-17#4": {
       "decision": "visual",
-      "sha256": "4cf7c91fb74f46473e978138224a241e10f91b151362eb13f3398a117f5a709f"
+      "sha256": "1dc7f1c1b29637feee39f5b3e00a45889b092a2cda2c96d06658e61b4babce7d"
     },
     "phy-17#5": {
       "decision": "visual",
-      "sha256": "13741a8a8e9af53a192484b6df509b1dd32a1687b032b30421bb89a2d4476cda"
+      "sha256": "726608acda0ce20863735ab9f065afd877e01c9e38a0d5db08670f0b22711403"
     },
     "phy-17#6": {
       "decision": "visual",
-      "sha256": "e579a00f5812a40f1606f599ac92fbb14c64c23e700f446f8c7ff0b1bb011f5e"
+      "sha256": "e1b8ed644f00ba2770b94e94145140954f69d3c1b0367cf498f1d2bf0cc0bebe"
     },
     "phy-18#1": {
       "decision": "visual",
-      "sha256": "785746d38c01c788333856d89680d6128d4399672f7e3df83a00cbc70ea0c906"
+      "sha256": "9119c53e2181fc579af6afd372593e22bae8e5de036d8f233ba324b5e4956605"
     },
     "phy-18#2": {
       "decision": "visual",
-      "sha256": "3bd0e138ffb5930644ab0f0eaa79640bef706e6f865376a1acd5b1a073f35a2f"
+      "sha256": "5990e86f68f88b418c627ed8eb591b7e73357b34f6c70b9581c54b11ad18d413"
     },
     "phy-18#3": {
       "decision": "text",
       "reason": "「人工衛星の円運動」は、軌道・地表からの高さ（約）・速さ（約）・周期（約）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "b7fccc60b7b90ac087c125182334701676b1a1f5a2313a53e86dc52d531a3623"
+      "sha256": "fc48d62ba01e7bcfcbfba3daf2b95ebb42f025dfbc7fd6df60f20b74b10ad4be"
     },
     "phy-18#4": {
       "decision": "visual",
-      "sha256": "8dc312692f107b4e2289bb4f3f63ba4812038549fab93521020cdb4d3269f85e"
+      "sha256": "04a61abf8706cc79383fae0c7abbe89b5d2e65d324772841bd4be0087c7fd40a"
     },
     "phy-18#5": {
       "decision": "text",
       "reason": "「第2宇宙速度」は、打ち上げる速さ（水平）・物体の運動を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "e3416e2ddbd8b2ad6a9ee9ce0e9aef29e7da55b9a6f328d875d0399ec9f8e104"
+      "sha256": "730f4af2851dc2c4113934a9af3e73701612306c7155fe320ff06ba2465c444d"
     },
     "phy-18#6": {
       "decision": "text",
       "reason": "「天体の質量を求める」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "122494eee05e715c17edd8ecab882026c3c007d0e0514d4ee014a7f73ffa9471"
+      "sha256": "d360a9f136ad7133cf7eee91a1ca63ff76b1640502f00651ef2cddaccefac225"
     },
     "phy-19#1": {
       "decision": "visual",
-      "sha256": "29df5491e63701c798abbdbbc96367cbc1b0c1aca25f30eb9adf50f5fc3a29c3"
+      "sha256": "7b675ed171c8b331d63ed7d4c57b90fdfc23dfcd95559eeb57c6bbcbda5780c7"
     },
     "phy-19#2": {
       "decision": "visual",
-      "sha256": "717310ded66a3560bb779422d5256b0ccaf535cf2dc6586a68a4640d5d49541e"
+      "sha256": "d12c5a745cc554356c0709f2197a9e32d593e59384c4fc4765710bd0057ace6a"
     },
     "phy-19#3": {
       "decision": "text",
       "reason": "「理想気体の状態方程式」は、変化・一定にする量・成り立つ関係を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "7bcac258eaf6b84237202b420aed1d81dfd4c5f1dcb9b1f81900805991d1a325"
+      "sha256": "8780382df1d9df2a77ae7f3739a7e21b088ca14b8ef075518856baca4291d7d8"
     },
     "phy-19#4": {
       "decision": "visual",
-      "sha256": "03b853670f408eb35e3035d29d3035accce64ebb74d8754f61961de0a4cd7a9b"
+      "sha256": "5d702f3d809201238ed736cb48d099ff59e8b3a814367c56cc34881f8b15f98f"
     },
     "phy-19#5": {
       "decision": "visual",
-      "sha256": "afad23d076c79567c8985e9d67cd778fb2f852433ec6563eddccf2325926c9de"
+      "sha256": "d4e5c42c17c135bd5e962ede46997a4938649251152aeaa1f250bc5d4d4318e9"
     },
     "phy-19#6": {
       "decision": "visual",
-      "sha256": "57674bacf3bb56ec1525753629ba4bb21117ea482a4b133fc9090d453e57fa44"
+      "sha256": "624c1d978f2435940514c140eb4c3a2fac7ea128e054211fa6c8c0c5f721e789"
     },
     "phy-20#1": {
       "decision": "visual",
-      "sha256": "85089754c9af76d43274178be3820aa630a0ee5974beded1171028a2a24157d4"
+      "sha256": "a94f82ff3674866bc1ac3a9238862402cb5931cb93159ca00783df1d628f9bc7"
     },
     "phy-20#2": {
       "decision": "text",
       "reason": "「熱力学第1法則と4つの変化」は、変化・0になる量・熱力学第1法則を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "3fe23935e0f66840a3bc91c79e64352380179e0dfe4245002c37b35016b9231f"
+      "sha256": "3c3eeff98ddd79e4986face96e5816062c90c56b1c9f280f74a2b0e307ba1fcf"
     },
     "phy-20#3": {
       "decision": "visual",
-      "sha256": "a4485c7678852f8b5a4118f63a6e973de0cd5245ff3c4fc3672f7140f8f4c5f6"
+      "sha256": "2ff6c226f0951137e5613e2aa2f131cb2c43c727262af79800aca43db8b6cd4e"
     },
     "phy-20#4": {
       "decision": "visual",
-      "sha256": "46546947023eb87eade90b48e56938a904499b9814fb7d945c3fcafdc534ffdf"
+      "sha256": "d9d6eb6dfecc876499340eb989c19054a7a3bad995acaffe9417d8675269c82d"
     },
     "phy-20#5": {
       "decision": "visual",
-      "sha256": "df6f17c0a7bf25b9f32116c727ba6016fcefe4e78c7c7721d2cc4a8ade59f2f9"
+      "sha256": "068d4452e9ab8d8d62a8b6aad91c99416b2e72fc1a00243c8290f61a9cd36ede"
     },
     "phy-20#6": {
       "decision": "text",
       "reason": "「状態変化の問題の解き方」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "39e86335112f89fbff50a1ba6fded294da1ee91d65e847b2ab183b757b369e32"
+      "sha256": "be8b0b326d5fb0a01de57c2c9283eca1b95cda98e7a9a6a961f920ce8958cfb5"
     },
     "phy-21#1": {
       "decision": "visual",
-      "sha256": "c658fbc4ac983bb9c8fe8ca8774850de9ea0a75e9a9f3ad53d01494fc7d1fdd0"
+      "sha256": "248a3f858beedbe9b5c245dd372660ee3a4d3f001b5e64507f20b7574c6260b3"
     },
     "phy-21#2": {
       "decision": "visual",
-      "sha256": "c729f01c0fccba8d87f6173b1d8c777e9f86c0e8637259fd7be91cb302fd7935"
+      "sha256": "8e1f9d0288e6503f2ff98fad8918eb15c6fd6b75402a32882690435de5a2bff8"
     },
     "phy-21#3": {
       "decision": "visual",
-      "sha256": "4da87bf93220b4e29e663b75a7fcbf687a5c48ad70f87fec83fa1bc7dbf42250"
+      "sha256": "9476a5ef746f18ab26683a223935c061d6e906146c90973a34fdcc93f644d912"
     },
     "phy-21#4": {
       "decision": "visual",
-      "sha256": "9d2a4d7192c9cc5a7bd4aad9ea87b5b854a835c5e337414295e91f6450421ae1"
+      "sha256": "12b167c286ded51b3a3645d1befae39871bbf5b84c5000fd32729b8514ca11d6"
     },
     "phy-21#5": {
       "decision": "text",
       "reason": "「波の回折」は、すき間の幅・回折のようすを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "677eed9779127772b17b90189123088563e1f2dc38500e8bb3b2a967798fd8bb"
+      "sha256": "611c2fcb3e2e1697caa3fe0b257b9a01599307b032198fd21ef8a53a62e16325"
     },
     "phy-21#6": {
       "decision": "text",
       "reason": "「干渉の問題の解き方」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "163937fd0bfa5563329e7b07eec3915fb1824729cb05b0e50f8b0013d259bde6"
+      "sha256": "46e37885e9676ce3838d59e8046998c814c9d9a12795421f9d048dd09ed926d3"
     },
     "phy-22#1": {
       "decision": "visual",
-      "sha256": "8dee5720a0b2159583ebbecf3f667609b66e33ac076cbd1d69c1abacfb3fa037"
+      "sha256": "57596d4b159aee04eabcdf1ae2ab43eec997b9933a2e1bfd44f81653baf4e55d"
     },
     "phy-22#2": {
       "decision": "visual",
-      "sha256": "a8818c5236d62d6cde4575946d8669d3f3089e22087308b122a49d8b6df432f7"
+      "sha256": "b3fb0d046b5ad72e00f1b6403041fe98bb3920781f6a8952065c5ab86e46d724"
     },
     "phy-22#3": {
       "decision": "text",
       "reason": "「音源が動くとき」は、音源の動き・観測者側の波長・聞こえる振動数を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "9b7c784d49a9632adbc136bd935df4d22e4a2b9d7575ff8dd70d2f27c3304e6d"
+      "sha256": "23114dad0884927996910ace7e025e2a94635d98807d1dd8558498cac0747ae4"
     },
     "phy-22#4": {
       "decision": "text",
       "reason": "「観測者が動くとき」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "11917d8117093ba8b201a3b2636c3e105bd451caaf78575904d9a3811dec15f9"
+      "sha256": "f0e4d404d9528f79d95155fe70c561cd6ebc4f3aa97e1b9b282711a00db67762"
     },
     "phy-22#5": {
       "decision": "text",
       "reason": "「反射音とうなり」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "ed70e1b8f2cc03d03e041f8a6e12be6af211656e75419f588ceda24cae23ecd4"
+      "sha256": "16ab6cd2ee32d6d2b3508d2960aae2a1d27ecd770c18b795b56134d817804871"
     },
     "phy-22#6": {
       "decision": "text",
       "reason": "「光のドップラー効果と利用」は、利用・測るもの・しくみを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "fe7711e2079b3bf4b0a8f7a64ada0cbafeb6651b8aa4e575a0297e955c48a5e8"
+      "sha256": "1283b0536813f8a45be44d176cb9e0adc5fa3b323026f3b3e5f9bf2dab0f910d"
     },
     "phy-23#1": {
       "decision": "text",
       "reason": "「光の速さと屈折率」は、物質・屈折率（約）・光の速さ（約）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "eb3c583b4f706c28f7903f46d9ab74a710d2de8ad37154b8a0f1f2093d63e002"
+      "sha256": "2f3719133235898a21290fddf9e0ef4ae551006d215d2efb364418479c39d19f"
     },
     "phy-23#2": {
       "decision": "visual",
-      "sha256": "083e20fda2173d7e624bbedad7bc299d911a57bd3fb9dacbd2b9e0e8cee6273f"
+      "sha256": "dc15383d85485ad7544061aaf641736d05a0d2e14560b4e77dccac1a54b9f297"
     },
     "phy-23#3": {
       "decision": "visual",
-      "sha256": "8b92a715c016083277aa9ebc4aa52f6f1c62fdcf53542a9c1a5791244d727b19"
+      "sha256": "276bcdbdfacef16fc41bd28e790f33ccdb3da48fdc9e63b4d71d8c46d87b7e60"
     },
     "phy-23#4": {
       "decision": "text",
       "reason": "「凹レンズと像」は、レンズと物体の位置・像の種類・像の向きと大きさを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "843f002d9c17fe3e390498b83a7773fb923a7ac641b0e16435f0785991643ab3"
+      "sha256": "9368e22584c550bf71a0835b0f7f058c781416508b639a8cbdf8bf59540db4d5"
     },
     "phy-23#5": {
       "decision": "visual",
-      "sha256": "d97f12287c21b7036b28c9bcb14877b40dcdb7eb01a8af1600ecf234e09ee46a"
+      "sha256": "2e67c508f6fd7dbde0193fc38701eb27ecc8b384c60b7c720359d71a8337681d"
     },
     "phy-23#6": {
       "decision": "text",
       "reason": "「光の散乱と偏光」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "4e4d329762b3d4efd8a97462438473af09bf4ae6589751661a505da2d6f72448"
+      "sha256": "c69c3f9bd04911f6b6a568ab0f29af8b5c97818c448a537d7446290609a10811"
     },
     "phy-24#1": {
       "decision": "visual",
-      "sha256": "5770ffe2526c6f48776acb3d2579428f729b8a4d8a76f4d9c0598fc269f6b502"
+      "sha256": "4e247b36a98f541c26137ef489e3612773575f26c811bddf084d75e089e6d09a"
     },
     "phy-24#2": {
       "decision": "visual",
-      "sha256": "223f69b21ed96b9f93155c98f8042668e0ecd79d7a41efc7caf2c9c2891b3a0a"
+      "sha256": "727d00c784e87e1fcd9e2e6fa4b32c2a59afaa9bed7dc9206c0d7f905e9c3b24"
     },
     "phy-24#3": {
       "decision": "text",
       "reason": "「光路長と反射による位相の変化」は、反射する境界・位相のずれ・例を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "f5ed3888dd4bc533c8ef0da59afdf02f2523e9581fea9b1a0cd8895a7c3edb11"
+      "sha256": "1df85f0a94aec2a61627aa6df895ca33215fde8e4ab7158f84b70f2ef1a8903c"
     },
     "phy-24#4": {
       "decision": "visual",
-      "sha256": "b279fc17f2f769730c05c7a83c677693cf3ecde2468a97e4e78818ae849d7f87"
+      "sha256": "785326748cf69d0883cd4d7eff77086718be9aedbba2f74f3d8449a30672fd05"
     },
     "phy-24#5": {
       "decision": "visual",
-      "sha256": "a6d465484aa72c63194327bcf956ae36b1a4c5758f5444cec709b10a05bd2e99"
+      "sha256": "88096e64fee18343f313e30d95ca3c98481a76dcd023770c28b00542016021d1"
     },
     "phy-24#6": {
       "decision": "visual",
-      "sha256": "5779e31e19dca74233d30d7a76fb7bb9b4ce4a1f9ce139c8e99ff37a91b923ff"
+      "sha256": "05ce628c98aed9c97357117406f8b6258023a383c6cb948dc425e03b0e294a9e"
     },
     "phy-25#1": {
       "decision": "visual",
-      "sha256": "9393822491a2e303d2f8983f744536beead80bac2128d54aeb49d0f733f71830"
+      "sha256": "117d2408f744b7679ffeb91a10c0a181ad727e26798e7fe54fdcfcf51ef3af8c"
     },
     "phy-25#2": {
       "decision": "visual",
-      "sha256": "ea87bfcd4c0177446ea8f0ad32cd851ce793b11413546c1d8ade3ac09a3d3d3e"
+      "sha256": "0620aafe8e6d3647d4e5396ee5f0988c4fa5c20ba8d6076b340e5a8af9105b83"
     },
     "phy-25#3": {
       "decision": "visual",
-      "sha256": "0157b6b80e49e963139878cef42e91c6052a1d3ea66a53baf28f0a7462ba70d7"
+      "sha256": "ccbed7a39166e64a93ab762aa5b73391da185de0f7124ca6d8b86d55aaca7e1a"
     },
     "phy-25#4": {
       "decision": "visual",
-      "sha256": "b3d6c1ea968bcd5fdbf783d686843fe13943e94922f2b94db9e71653ccc8822a"
+      "sha256": "bdc348edadec047640817c8ec3c07a1422c97bcf9f4cc6df04a0ef7cf77aa9db"
     },
     "phy-25#5": {
       "decision": "text",
       "reason": "「導体と静電誘導」は、物質・帯電体を近づけたときの現象・しくみを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "18e54d523fbbe11e16e137759d4d98bf464760c59962ac67a8fb69409bcccc3e"
+      "sha256": "3ee29764139730ae175d28a58c6b608d09b25e70505a03d38f0a4390af52e080"
     },
     "phy-25#6": {
       "decision": "visual",
-      "sha256": "57101ec934a2ad5f6ea00b05becbb6cea49a01a45a2dc4bc740bc7d0e5d362c7"
+      "sha256": "46d64f633171f302bd367926900a1018a71cbc006152ce4d51641989ff57cadc"
     },
     "phy-26#1": {
       "decision": "visual",
-      "sha256": "75c4778b83f233fb528fd42bcd5c189729895f762e7643a870e7718eb1dccb08"
+      "sha256": "00c3aca8f834394d393ffd940f7e5abaef79d938dba9c0628e6277f6ffb4872c"
     },
     "phy-26#2": {
       "decision": "text",
       "reason": "「平行板コンデンサーの電気容量」は、変えるもの・電気容量 C の変化を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "7fa231cecbd8753c8f03d5dfe0092aa7bf8f79ed70ce52069daeba127a8c17ab"
+      "sha256": "6a1d44df32fe05a28011d16c76d1efbd2c8351790ba6016c873fa2782d4f38b0"
     },
     "phy-26#3": {
       "decision": "text",
       "reason": "「コンデンサーの接続」は、つなぎ方・共通になる量・合成容量を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "f7fb9564754bc0847c3607917a300ad4f85a0d0e470ca8529cedd856866e5cd2"
+      "sha256": "37e79407e545d180f6f4f1629aa81faa492af5316c21ae44bdb7b8c3dcc26fcd"
     },
     "phy-26#4": {
       "decision": "visual",
-      "sha256": "2b20cc3175e0555c671e6935c9ff83bd8859e3220696792bac20e73d71b5b396"
+      "sha256": "370a967353b6f4e1f250d740b9f7aa82e54dedf701a3fd91e2d9b8ca78fe4feb"
     },
     "phy-26#5": {
       "decision": "text",
       "reason": "「極板の間隔を変えたとき」は、量・電池につないだまま（V 一定）・電池を切りはなす（Q 一定）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "04c5813fcd1378d5b4f280357cfe64d7190fd4a894450fbcde69019e97cc6655"
+      "sha256": "4a279e74d8ae3a03b49338b566699bf3cbb7d6c0a5549bcb72ec4b201cc894b8"
     },
     "phy-26#6": {
       "decision": "visual",
-      "sha256": "168f352543bcc3e303cf9090ed7baaaa28b4616c236d304fe3f9fa61238a9752"
+      "sha256": "aba462c6bc222f2274f19e20a52796a524f8fd8cff9ca478b9bdf4c16d00a75a"
     },
     "phy-27#1": {
       "decision": "visual",
-      "sha256": "8d77a800c94f0410c7d7abde9fd6fb182096c602fc6ec1d41382bb0e4db80eea"
+      "sha256": "fcc1fea5b63dfdf2037fa0976f6c14ddb8d0a6a04404e73c63e6fdc20448233c"
     },
     "phy-27#2": {
       "decision": "visual",
-      "sha256": "3ff05ba6c40a83ea53365ebf4c6cceca14f756d28d2ba2653f8e9b85ccda51e9"
+      "sha256": "4540303960429200e235faf3acb65f79db6daf99c9ea7058751ff4a1351456e7"
     },
     "phy-27#3": {
       "decision": "visual",
-      "sha256": "441de6d7c792a8de1834e401298be617104e8aa3e7e38057fb82faf0c219c02d"
+      "sha256": "ba44ea0d83ec9c440e63a3f3367b3d0ef05ad603fad7190735bdec02aba0bda4"
     },
     "phy-27#4": {
       "decision": "text",
       "reason": "「分流器と倍率器」は、目的・つなぐ抵抗・つなぎ方・抵抗の大きさ（範囲を n 倍）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "a83743a88b6dda057534b0a482c190463c260b6c70242eda5fec5bee21c74f2e"
+      "sha256": "62dd9c41ed358d5676a2c941d50922ad9d5890c5d9d0f97947353e6be66fc80a"
     },
     "phy-27#5": {
       "decision": "visual",
-      "sha256": "58dafb61be644fd663595c01f54fe8c5e05a225fc45cca297517f6cd63843234"
+      "sha256": "4fe574fa08412f8306f88aeaf02c42941d7dc835b8a12cd04e7fbef1b4182d8b"
     },
     "phy-27#6": {
       "decision": "visual",
-      "sha256": "089f75f828c3bf4cd555daf991aa81ba9e2e884b3af886eb7778f59c0813c03c"
+      "sha256": "dcb9ff2fae5ef29885a612cb8d928ee387428ddfad7d71c6ad740c9b7b7e0242"
     },
     "phy-28#1": {
       "decision": "visual",
-      "sha256": "596e6fb09b799562f4f65f0ac4b3c6a42f12bc3d14fb96ce64ac223d741bc707"
+      "sha256": "903b6b29c1e9d4ccae97ae8c783cb1935719ce6fe0d7aa029bff7d50ea83941a"
     },
     "phy-28#2": {
       "decision": "text",
       "reason": "「電流がつくる磁場の強さ」は、電流の形・磁場の強さ H・磁場のようすを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "508acaca962c3503bfb61eab15ffc44ed925995bbfe01d376825f7b1bef4429d"
+      "sha256": "94728d3345adca16c0b4b20d1fc8de7b7a3527df22aa9fb697be26766ff99d17"
     },
     "phy-28#3": {
       "decision": "visual",
-      "sha256": "b069f0cf8832ff22ea80d0b88f7552341fe39aef634f194d6b34c22fcef5f808"
+      "sha256": "f67871541388b237d7f56bd2d05782d20b62b72080d20a07975d7c609da1a492"
     },
     "phy-28#4": {
       "decision": "visual",
-      "sha256": "d68c0ccf35819ad99b3c3711b4d405bd870052f7ed19bd2d913b6ff08428cd87"
+      "sha256": "cb449c531f9ce2e62907c77bac88fd1704c5b815733651af4ceb03248167f9da"
     },
     "phy-28#5": {
       "decision": "text",
       "reason": "「ローレンツ力」は、比べること・静電気力（電場）・ローレンツ力（磁場）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "ea64e0e749c21da3d733ee30793149c37e2b2fc7aa9feed40ce534d7524a9436"
+      "sha256": "4cf9369656c1892d432e4de9b500e1c1fcd5ff65607d8df70d23675dce872852"
     },
     "phy-28#6": {
       "decision": "visual",
-      "sha256": "33064fceb52c6ab92caf198cb26a72969b87ff2507ec03cfb67436e2005d86a8"
+      "sha256": "fbd170e174b8431b87db4737b482fdffa82cb9c16c9b61b20cc152f9e71cc470"
     },
     "phy-29#1": {
       "decision": "visual",
-      "sha256": "0ad3d6721f45bc4668078275ff520380b5086769a3efc44844727f99c8e6266d"
+      "sha256": "38ae25fdfcfd5009d049d24b9fd418030ed11ddbf5de75ca021a8d0e3a0df0ee"
     },
     "phy-29#2": {
       "decision": "text",
       "reason": "「レンツの法則」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "96dbe9de54ab58fa6f507f1e6d674f1050dad6bdf3b7434a1382dea911a9696a"
+      "sha256": "1a7d3c486385af2fa2b42523e526d7892ea14b9c2c4bcaf92a6814cfee47e04c"
     },
     "phy-29#3": {
       "decision": "visual",
-      "sha256": "00828afe6e5886dc81f386f44d29776f0a480e0f49852d5e2f492dd382633a47"
+      "sha256": "885d38bded0aad355d2408b4f5b1e8635dbd8b02153491581c6511c2ae3f3dda"
     },
     "phy-29#4": {
       "decision": "visual",
-      "sha256": "bcb1556901a2bac722f4de495aa9494c6f5cf80c827fd2ee8b25863239e94b4f"
+      "sha256": "72112cc8ef8849aa3eb43be5c67be0965aa7133dd4e2500c21b973128912488f"
     },
     "phy-29#5": {
       "decision": "text",
       "reason": "「自己誘導と相互誘導」は、現象・起こる所・利用を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "7da4f85d5f021e30700f03eac259bd2f0349b751b2239a3644717e45157f35db"
+      "sha256": "55f9e5e03db408dbfd9f776b0674bce6487333eb795a16786e049b8af4aeeb69"
     },
     "phy-29#6": {
       "decision": "text",
       "reason": "「電磁誘導の利用」は、装置・利用している現象を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "6c7e651b4d84c124bb1c063dee0c3fb34a7f849388a72abbb593db8c5faf7fba"
+      "sha256": "fedd6ef5b8b4eb26da52fddda83dfde5276fbfbe654d85477211d50b943d5e31"
     },
     "phy-30#1": {
       "decision": "visual",
-      "sha256": "e84bf68f60a8d4fbe0f2204cee687d9a635c52b04862945cf9bfb26d55cd64fc"
+      "sha256": "3afe0236fcff740e06cd3fd37e1ad360d28d440cd464897cedff74a3b24089c7"
     },
     "phy-30#2": {
       "decision": "text",
       "reason": "「抵抗・コイル・コンデンサーと交流」は、素子・電流の位相・リアクタンス（抵抗）・周波数を高くするとを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "7d6cc9b2735edb75edff1478e3ad17311380a64c63bd045e11cc13e774dfa607"
+      "sha256": "6e4a7aed61904edc53317c21ba4b984e2fff9b83222544c515ecf19cf0688c5e"
     },
     "phy-30#3": {
       "decision": "visual",
-      "sha256": "432265c2ac31de42cb80dd9ba6b1874e9de2b19e4263fbbd46b6e31e1145d20b"
+      "sha256": "be8f202047ae5c0b7164db5d29d3af15c19207dd091cfeb8a36dcc18e283be12"
     },
     "phy-30#4": {
       "decision": "text",
       "reason": "「電気振動と共振」は、電気振動・ばね振り子（単振動）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "8ef7f3916b7bf5d12fba7c0b5aa6a16b2d2563b0d743cbbc5971141eefa20eb1"
+      "sha256": "e55291068b1bfde9a3a0862b2dc9b79bf6619002c3194e55e2f16417858e4ae2"
     },
     "phy-30#5": {
       "decision": "visual",
-      "sha256": "195dc205b5906654487573e6dcf463677becb16f6e5f72669e2e270bfe4a09a3"
+      "sha256": "337a22a1e54eea5135e9c9f17c999d862da73a4f87cf93e8fcaf49b25f1852eb"
     },
     "phy-30#6": {
       "decision": "text",
       "reason": "「交流と電磁波の利用」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "b8c05d72d74013b29ce205e90068bb29f8a0f3df1874bf14c6cd45cc6e331b3b"
+      "sha256": "8e9b2026902d2e3829c6b134acf21e363e5b009ab328c3485594a9146c5e5670"
     },
     "phy-31#1": {
       "decision": "visual",
-      "sha256": "632bb8eb8eb0e397570171a4caa8b7de72e6dd614f9b4384c1479ddcb9e7466a"
+      "sha256": "3310fa1b0640bc9bd1dfdfdf08b8eac83f85c47f32780c45e3da85f22aeae86c"
     },
     "phy-31#2": {
       "decision": "text",
       "reason": "「光電効果」は、変えること・光電子の数・光電子の最大の運動エネルギーを行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "ad44df85c82b068bd7f64c6fe564495f161f885b5e8dab6f06985e4f5db479ef"
+      "sha256": "b28821d5bd2f6ed5641a5b09d45468e211f212f81e296f3c8c1716315f707ae1"
     },
     "phy-31#3": {
       "decision": "visual",
-      "sha256": "820a36d8b9d335d109a7f7d1ab5a6998fd12dfbbb6ea1c1d7b76890a85885ef3"
+      "sha256": "7fde8d9ff31633c932ff45026094ad6df1f8dfc47de32036cb01f33ab6ac9920"
     },
     "phy-31#4": {
       "decision": "visual",
-      "sha256": "eb03b7888886a0daa07a26dd5c791ce9e740468ca902f8f163edd9cb2cea34e1"
+      "sha256": "31b9ecc3fc87b15fc662b8e3de20aeb0da386e51ed8eb1329132c797df9db962"
     },
     "phy-31#5": {
       "decision": "visual",
-      "sha256": "3b157784cd3184b41d89806c2f5ffe70e6a6f0efcc9935718a44953760fb5fdb"
+      "sha256": "37f240be8fead497277122db4db03ca41de8ec1596bcef295a4002d2f52f12d3"
     },
     "phy-31#6": {
       "decision": "text",
       "reason": "「物質波と粒子性・波動性」は、粒子性を示す現象・波動性を示す現象を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "d7d4fbe70c344c02f029ceb1c0821461860a967269ace58f534581cf5e54f002"
+      "sha256": "2c66879e167dbccc98f97edbdf649b8730aa2d552ef085a5a08b8cbbd8e51427"
     },
     "phy-32#1": {
       "decision": "visual",
-      "sha256": "500d4d75ee40ff9be6215a832dd4f1626d36b7885f44a191024df895b29ed03c"
+      "sha256": "6472768dd86e9e777c10364de0a27c729df4751f2e32689951148767e40ea1d7"
     },
     "phy-32#2": {
       "decision": "visual",
-      "sha256": "15d546a9af6a68610271913a8d451f2a4ccb21b8aa5a7382c68a772e0b259537"
+      "sha256": "12d1ee163b89b05cba74795a25ec36fc81fa51dc66b2367b63af4dd0d037cc66"
     },
     "phy-32#3": {
       "decision": "text",
       "reason": "「原子核と放射性崩壊」は、崩壊・出るもの・質量数・原子番号を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "2dd29b05ca65f3cad86e4976e47cfd91d24069ce82ecba3010fb65af09045826"
+      "sha256": "1f1738128190763e2df3eef93f2e7270cc253f601cc966555997651768c016f7"
     },
     "phy-32#4": {
       "decision": "visual",
-      "sha256": "f74282e0d004575651a88e086778781fd7e6efac14b1da3b3e945471bd10ec32"
+      "sha256": "869c78700b6a406de4be38037c72fd0e0ad7a1a9ed781a2f7c2e479b24afba6d"
     },
     "phy-32#5": {
       "decision": "text",
       "reason": "「核反応と核エネルギー」は、反応・例・利用・場所を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より式や条件を正確に読める",
-      "sha256": "df78536370be3385e8ecda83ba65f649d97590ccc6922785029a5f161e4ac981"
+      "sha256": "caf6fc619edd377ddc5c29e067cf80ee1b317faabef537b989e38d3c24054d29"
     },
     "phy-32#6": {
       "decision": "visual",
-      "sha256": "13ed0d556c530cce35645b0891e95e1f5dde9083ffb4937e65e0072af8e7f9b9"
+      "sha256": "b3dd1e915c1f271df5c55bb78f7f22bd02e13ba66ae05d06a920e251678a1366"
     },
     "sc1-01#1": {
       "decision": "visual",
