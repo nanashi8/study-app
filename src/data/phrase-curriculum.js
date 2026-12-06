@@ -1,11 +1,11 @@
 // 熟語・構文カリキュラムの最低収録目標。
 // 既存カードを含む最終件数を級×種別で固定し、追加時の偏りや後退を検知する。
 export const PHRASE_LEVEL_TARGETS = Object.freeze({
-  '5': Object.freeze({ idiom: 86, syntax: 25 }),
-  '4': Object.freeze({ idiom: 227, syntax: 35 }),
-  '3': Object.freeze({ idiom: 306, syntax: 51 }),
-  pre2: Object.freeze({ idiom: 337, syntax: 61 }),
-  '2': Object.freeze({ idiom: 805, syntax: 162 }),
+  '5': Object.freeze({ idiom: 101, syntax: 25 }),
+  '4': Object.freeze({ idiom: 217, syntax: 37 }),
+  '3': Object.freeze({ idiom: 348, syntax: 70 }),
+  pre2: Object.freeze({ idiom: 395, syntax: 72 }),
+  '2': Object.freeze({ idiom: 700, syntax: 130 }),
   pre1: Object.freeze({ idiom: 183, syntax: 12 }),
   '1': Object.freeze({ idiom: 54, syntax: 4 }),
 })

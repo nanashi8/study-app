@@ -57,13 +57,6 @@
       "reason": "from the soil は remove にかかり、choose A from B ではない",
       "fp": "17e4ac093682"
     },
-    "p_3_school_garden|curr1900_idm_3_have_to": {
-      "phrase": "have to",
-      "sentence": 2,
-      "decision": "covered",
-      "by": "rdx_p3_have_to",
-      "fp": "17e4ac093682"
-    },
     "p_3_school_garden|jr_idm_want_a_to_do": {
       "phrase": "want A to do",
       "sentence": 8,
@@ -91,13 +84,6 @@
       "decision": "not-idiom",
       "reason": "If only wealthy areas は「裕福な地域だけが〜なら」で、願望の if only ではない",
       "fp": "5c7b6e3f64a4"
-    },
-    "p_2_quiet_technology|curr1900_idm_2_make_it": {
-      "phrase": "make it",
-      "sentence": 19,
-      "decision": "not-idiom",
-      "reason": "makes it easier to ... の it は後ろの to 不定詞を指す形式目的語で、make it（間に合う）ではない",
-      "fp": "910c4cd05765"
     },
     "p_2_quiet_technology|curr1900_idm_2_what_blank_is": {
       "phrase": "what ... is",
@@ -343,13 +329,6 @@
       "decision": "not-idiom",
       "reason": "only as good as the information は「情報と同じ程度にしか良くない」という比較で、as good as（ほとんど〜も同然）ではない",
       "fp": "843a25c3fe50"
-    },
-    "p_ext_1000_civic_decisions|curr1900_idm_2_make_it": {
-      "phrase": "make it",
-      "sentence": 54,
-      "decision": "not-idiom",
-      "reason": "has made it much harder to ... の it は形式目的語で、make it（間に合う）ではない",
-      "fp": "78d2e134f4e0"
     },
     "p_ext_1000_civic_decisions|curr1900_idm_pre1_something_of_a": {
       "phrase": "something of a",

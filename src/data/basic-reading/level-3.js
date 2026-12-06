@@ -293,7 +293,7 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
     names: ['Australia'],
     inferWords: ['digest'],
     forms: { decreased: 'decrease' },
-    phrases: ['idm_take_care_of', 'curr_idm_4_most_of', 'curr_idm_4_a_few', 'curr_idm_3_cut_down', 'curr_idm_3_because_of', 'curr1900_idm_4_a_lot', 'jr_idm_blank_kinds_of', 'jr_idm_live_in', 'jr_idm_need_to_do'],
+    phrases: ['idm_take_care_of', 'curr_idm_4_most_of', 'curr_idm_4_a_few', 'curr_idm_3_cut_down', 'curr_idm_3_because_of', 'curr1900_idm_4_a_lot', 'jr_idm_blank_kinds_of', 'jr_idm_live_in', 'jr_idm_need_to_do', 'curr_idm_2_in_other_words'],
     sentences: [
       P('Koalas live only in the forests of Australia.', 'コアラはオーストラリアの森にだけすんでいます。'),
       S('They spend most of their lives in trees.', 'コアラは一生のほとんどを木の上で過ごします。'),

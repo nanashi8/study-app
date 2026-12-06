@@ -12,7 +12,7 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
     title: 'My Family',
     titleJa: 'わたしの家族',
     names: ['Aya', 'Taku', 'Shiro'],
-    phrases: ['jr_idm_live_in', 'jr_idm_blank_years_old', 'curr_idm_5_every_morning'],
+    phrases: ['jr_idm_live_in', 'jr_idm_blank_years_old', 'curr_idm_5_every_morning', 'curr1900_idm_4_very_much'],
     sentences: [
       P('Hello. My name is Aya, and I am a junior high school student in Japan.', 'こんにちは。わたしの名前はアヤで、日本の中学生です。'),
       S('I live in a small house with my family.', 'わたしは家族といっしょに小さな家に住んでいます。'),
@@ -205,7 +205,7 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
     title: 'Our Teacher, Mr. Sato',
     titleJa: 'わたしたちの先生、佐藤先生',
     names: ['Sato', 'Yuta'],
-    phrases: ['exam_idm_have_fun', 'curr_idm_5_every_day'],
+    phrases: ['exam_idm_have_fun', 'curr_idm_5_every_day', 'curr1900_idm_4_very_much'],
     sentences: [
       P('Mr. Sato, our English teacher, likes many things.', 'わたしたちの英語の先生である佐藤先生には、好きなことがたくさんあります。'),
       S('He plays the guitar, sings songs, and paints flowers.', '先生はギターをひき、歌を歌い、花の絵をかきます。'),
@@ -267,7 +267,7 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
     title: "Emi's Curry",
     titleJa: 'エミのカレー',
     names: ['Emi'],
-    phrases: [],
+    phrases: ['curr1900_idm_4_very_much', 'curr1900_idm_3_want_to'],
     sentences: [
       P('Emi likes curry and rice very much.', 'エミはカレーライスが大好きです。'),
       S('Her mother makes good curry.', 'エミのお母さんは、おいしいカレーを作ります。'),
@@ -583,7 +583,7 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
     title: 'A Card for Lisa',
     titleJa: 'リサへのカード',
     names: ['Lisa', 'Yui'],
-    phrases: ['curr_idm_5_come_with'],
+    phrases: ['curr_idm_5_come_with', 'curr1900_idm_4_see_you', 'curr1900_idm_4_thank_you'],
     sentences: [
       P('Dear Lisa,', 'リサへ'),
       S('Thank you for the nice card.', 'すてきなカードをありがとう。'),

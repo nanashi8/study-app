@@ -12,7 +12,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
     title: 'Autumn Event at Minami Junior High School',
     titleJa: '南中学校の秋のイベント',
     names: ['Minami'],
-    phrases: [],
+    phrases: ['curr1900_idm_3_want_to'],
     sentences: [
       P('Autumn Event at Minami Junior High School', '南中学校の秋のイベント'),
       S('Our school will have a special event for students, families, and neighbors.', '本校では、生徒・家族・近所の方々のための特別なイベントを行います。'),
@@ -77,7 +77,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
     title: 'The New Captain',
     titleJa: '新しいキャプテン',
     names: ['Riku'],
-    phrases: ['jr_idm_a_member_of', 'exam_idm_at_first', 'idm_listen_to', 'curr_idm_4_one_day', 'jr_idm_start_to_do', 'exam_idm_go_home'],
+    phrases: ['jr_idm_a_member_of', 'exam_idm_at_first', 'idm_listen_to', 'curr_idm_4_one_day', 'jr_idm_start_to_do', 'exam_idm_go_home', 'curr1900_idm_3_help_a_with_b'],
     sentences: [
       P('Riku is a member of the tennis club at his junior high school.', 'リクは中学校のテニス部の部員です。'),
       S('Last month, the teacher chose him as the new captain.', '先月、先生はリクを新しいキャプテンに選びました。'),
@@ -140,7 +140,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
     title: 'A Trip to Himeji',
     titleJa: '姫路への旅行',
     names: ['Yuki', 'Himeji'],
-    phrases: ['exam_idm_take_a_trip', 'jr_idm_stay_at', 'exam_idm_think_about', 'jr_idm_the_next_day', 'exam_idm_arrive_at'],
+    phrases: ['exam_idm_take_a_trip', 'jr_idm_stay_at', 'exam_idm_think_about', 'jr_idm_the_next_day', 'exam_idm_arrive_at', 'curr1900_idm_3_want_to'],
     sentences: [
       P('Last summer, Yuki and her family took a trip to Himeji.', '去年の夏、ユキと家族は姫路へ旅行しました。'),
       S('They wanted to see Himeji Castle, a famous castle with a long history.', '一家は、長い歴史を持つ有名な城である姫路城を見たいと思っていました。'),
@@ -203,7 +203,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
     title: 'An E-mail from Emma',
     titleJa: 'エマからのEメール',
     names: ['Sora', 'Emma', 'Osaka', 'Australia'],
-    phrases: ['curr1900_idm_4_thank_you', 'curr_idm_5_after_school', 'jr_idm_stay_in', 'curr1900_idm_4_could_you_blank', 'idm_get_to'],
+    phrases: ['curr1900_idm_4_thank_you', 'curr_idm_5_after_school', 'jr_idm_stay_in', 'curr1900_idm_4_could_you_blank', 'idm_get_to', 'curr1900_idm_3_want_to'],
     sentences: [
       P('Hi Sora,', 'ソラへ'),
       S('Thank you for your e-mail and the photos of your school.', 'Eメールと学校の写真をありがとう。'),
@@ -395,7 +395,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
     title: 'The Piano Teacher Next Door',
     titleJa: 'となりのピアノの先生',
     names: ['Kaito'],
-    phrases: ['exam_idm_at_first', 'jr_idm_play_a_with_b', 'curr_idm_5_play_soccer', 'curr_idm_5_after_school', 'curr_idm_4_a_little', 'curr_idm_5_every_day', 'curr_idm_5_play_the_piano'],
+    phrases: ['exam_idm_at_first', 'jr_idm_play_a_with_b', 'curr_idm_5_play_soccer', 'curr_idm_5_after_school', 'curr_idm_4_a_little', 'curr_idm_5_every_day', 'curr_idm_5_play_the_piano', 'curr1900_idm_3_want_to'],
     sentences: [
       P('Kaito started taking piano lessons when he was eight.', 'カイトは8歳のときにピアノのレッスンを受け始めました。'),
       S('His teacher was an old woman who lived next door.', '先生は、となりに住んでいるおばあさんでした。'),
@@ -523,7 +523,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
     title: 'What Do You Want to Be?',
     titleJa: '何になりたい？',
     names: [],
-    phrases: ['curr1900_idm_4_all_right'],
+    phrases: ['curr1900_idm_4_all_right', 'curr1900_idm_3_have_to', 'curr1900_idm_3_want_to'],
     sentences: [
       P('Many students cannot answer the question "What do you want to be?"', '多くの生徒は「何になりたいですか」という質問に答えられません。'),
       S('My uncle, a pilot at a big airport, says that is all right.', '大きな空港のパイロットであるおじは、それでかまわないと言います。'),

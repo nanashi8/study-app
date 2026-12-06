@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-06-phrase-levels-all",
+  "title": "熟語・構文の級の誤り（be busy with が2級など）を、2級以下も含めて全件読み直して直す",
+  "asked": [
+    "be busy withが2級は完全な誤りだろう、全て直せ"
+  ],
+  "sessions": [
+    "44102ea1-db61-4e46-b198-325d1c09989c"
+  ],
+  "status": "open",
+  "notes": "2026-12-06-phrase-exam-levels で1級・準1級だった435件は読み直した。今回は残りの2級以下の全件を読み、級が高すぎるもの・低すぎるものを直す。級は英検の級（5級＝中1、4級＝中2、3級＝中3、準2級＝高1〜高2の基礎、2級＝高校卒業・大学入試の標準）。熟語の id は変えず phrase-levels-override.js で上書きする。構文カードの組は変えない。",
+  "criteria": [
+    {
+      "id": "all-levels-reviewed",
+      "text": "2級以下の熟語・構文を1件ずつ読み、決めた級を台帳に書き、アプリの級がその級になっている（1級・準1級の435件は前の依頼の台帳のとおり）",
+      "population": "作業前に5級〜2級だった熟語・構文の全件（1,913件）と、前の依頼で読んだ435件を合わせた全2,348件",
+      "check": "node --test tests/phrase-levels-all.test.mjs",
+      "status": "done",
+      "result": "2級以下だった1,913件を1件ずつ読み、台帳 scripts/data/phrase-level-review-all.js に作業前の級と決めた級を書いた。前の依頼で読んだ1級・準1級の435件と合わせて全2,348件に読んだ級がある。級を変えたのは222件（熟語167・構文55）：2級→準2級125・2級→3級12・2級→4級2（be busy with、on the way）・準2級→3級49・準2級→4級5・準2級→2級2（lest ~ should do、let alone）・4級→5級16（Thank you.・Excuse me. など会話の決まり文句）・4級→3級4（used to など）・3級→4級4（have to、help A with B など）・3級→5級1（want to）・5級→4級1（in the middle of）・5級→3級1（keep on ~ing）。中学の一覧の上限が3級の work out は3級のまま。一覧の上限で決めた級（scripts/data/level-cap-review.js）のうち5件（every other・catch up・let go of・take it easy・think again）は、今回の読み直しで決め直した。熟語・構文の級ごとの数は5級126・4級254・3級418・準2級467・2級830・準1級195・1級58（全2,348）。級を下げて基礎長文の本文に当たるようになった熟語18件は、15件を長文の熟語の欄に載せ（very much・want to・Thank you. など）、3件は熟語として使っていない理由を書いた。長文の準備の台帳では、級を下げて候補でなくなった3行を消した。"
+    },
+    {
+      "id": "screens-show-level",
+      "text": "直した級が、熟語・構文の級ごとの一覧（暗記・テストの入口）と辞書に出る。開発版の画面でも確かめる",
+      "population": "級を変えた熟語・構文の全件と、PHRASES の level を読む全画面",
+      "check": "node --test tests/phrase-levels-all.test.mjs",
+      "status": "done",
+      "result": "級を変えた222件の全件が、熟語・構文の級ごとの一覧（phrasesByLevel）と辞書（DICTIONARY_ENTRIES）に同じ級で出ることをテストで確かめた。開発版の熟語・構文の画面で、4級の熟語の一覧が217項目になり、be busy with が「英検4級」で出ることを見た。"
+    },
+    {
+      "id": "audit-and-deploy",
+      "text": "全テスト・全監査（npm run audit:all-content）を通してコミット・push し、公開版に出ていることを確かめる",
+      "population": "npm run audit:all-content の全項目と公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

@@ -297,7 +297,8 @@ test('全50本の読解の準備で、テーマの読み方・読解ルール・
   }
   assert.equal(words, 702)
   // 2026-12-06、熟語の級の見直しと定番の熟語の追加で、基礎長文4本に熟語5件を載せた（requests/2026-12-06-phrase-exam-levels.json）。
-  assert.equal(phrases, 368 + 5)
+  // 同じ日、2級以下の熟語・構文の級も読み直し、基礎長文12本に熟語15件を載せた（requests/2026-12-06-phrase-levels-all.json）。
+  assert.equal(phrases, 368 + 5 + 15)
 })
 
 test('読解の準備の「本文を読む」は、その長文の本文を開く', async () => {
