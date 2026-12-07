@@ -8,7 +8,7 @@
   "sessions": [
     "c27a9f47-d1e9-43d5-bbbc-6fb32f01b07a"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "今は読み上げ中に、段の切り替え（91px）と読み上げのコントロール（89px）が上下に重なり、本文の欄が596pxから507pxに縮む。下部の枠（GlobalSpeechConsole：読み上げ・出題・単語帳を左の縦の切り替えで選ぶ）に「段」を足し、段と音声（と単語帳）を同じ場所で切り替える。読み上げを始めると音声が前に出て、左の「段」で①〜⑥に戻る。",
   "criteria": [
     {
@@ -32,7 +32,8 @@
       "text": "全教材監査を通して main に push し、公開版で確かめる",
       "population": "公開版の4つの画面",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "dbbbbc44 を main に push し、GitHub Pages の公開が成功。公開版（375×812）の基礎長文「My Family」で、①〜⑥が下部の枠の中にあり、全文を読み上げても本文の欄が596pxのまま、左の「段」「音声」で切り替えられることを確かめた。"
     }
   ]
 }
