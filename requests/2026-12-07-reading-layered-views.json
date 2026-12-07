@@ -16,7 +16,7 @@
   "sessions": [
     "c27a9f47-d1e9-43d5-bbbc-6fb32f01b07a"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "直訳は各文の語順訳（meaningPhraseSequence の英語の語句と訳）を使う。SVOC の色分け下線は文の構造台帳（主節の要素）から出す ReadingRoleSentence を使う（語順訳の区切りは要素の区切りと一致しないため、③は下線の英文の下に語句ごとの直訳を並べる）。既存のテストは長文の画面で「キーポイント」の語を禁じている（ルールの欄の名前を目印にした 2026-12-05 の決定）。今回のキーポイントは文ごとの読み方の要点で別のものなので、その欄の見出しだけ許す。 直訳の書き方（12-07 の答え）：英語の語句の位置でその語句を訳す。接続詞・関係詞は節の最初の語句の訳に入れ（when enrollment is automatic＝加入が自動なとき）、and・but などはその位置で「そして」「しかし」と訳し、くり返しが省かれた語は（ ）で補う（but can be canceled＝しかし解約できる（とき））。「（〜は次へ）」のような読み方の案内は書かない。",
   "criteria": [
     {
@@ -71,8 +71,9 @@
       "id": "deployed",
       "text": "全教材監査を通して main に push し、公開版で4段の画面を確かめる",
       "population": "公開版の4つの画面",
-      "check": "node scripts/check-requests.mjs --report",
-      "status": "todo"
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "done",
+      "progress": "e4b02cd9 を main に push し、GitHub Pages の公開が成功。公開版（375px）で基礎長文「My Family」を開き、①〜④の段の切り替えと、指で払って ②→③→④→④→③→②→① と移ることを確かめた。"
     }
   ]
 }
