@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-07-reading-step-labels",
+  "title": "英語の長文の段の名前を、単語→語句、SVOC→文型、チェック→問題に変える",
+  "asked": [
+    "単語は語句、svocは文型、チェックは問題に変更しなさい。"
+  ],
+  "sessions": [
+    "c27a9f47-d1e9-43d5-bbbc-6fb32f01b07a"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "labels",
+      "text": "画面下部の段の切り替えの名前を ①準備 ②語句 ③直訳 ④文型 ⑤和訳 ⑥問題 にする（4画面で共通の部品）",
+      "population": "英語の長文の4つの画面（受験長文・ロングリーディング・基礎長文・名作の英語）の6段",
+      "check": "node --test tests/reading-steps.test.mjs",
+      "status": "done",
+      "progress": "共通の部品 ReadingSteps.jsx の段の名前を ①準備 ②語句 ③直訳 ④文型 ⑤和訳 ⑥問題 にした（4画面とも同じ部品）。"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査を通して main に push し、公開版で確かめる",
+      "population": "公開版の4つの画面",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

@@ -88,7 +88,7 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
       await page.waitForSelector('[data-reading-swipe-region]', { timeout: 30_000 })
       await page.locator('[data-reading-swipe-region]').first().evaluate((element) => element.scrollIntoView({ block: 'start' }))
       await page.waitForTimeout(200)
-      assert.equal(await currentView(page), 'words', `${name}：②単語から始める`)
+      assert.equal(await currentView(page), 'words', `${name}：②語句から始める`)
 
       // ①：語を押すと意味のカードが出る。
       await page.locator('[data-reading-word]').first().click()
@@ -102,7 +102,7 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
         await swipe(page, cdp, -180)
         seen.push(await currentView(page))
       }
-      // 2026-12-07 から段は6つ（①準備〜⑥チェック）。②から右から左へ4回払うと⑥で止まる。
+      // 2026-12-07 から段は6つ（①準備〜⑥問題）。②から右から左へ4回払うと⑥で止まる。
       assert.deepEqual(seen, ['literal', 'svoc', 'japanese', 'check'], `${name}：右から左へ払う`)
       // 段ごとの中身：⑤は日本語訳、③④は直訳、④は下線。
       await page.click('[data-reading-step-tab="japanese"]')

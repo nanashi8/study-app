@@ -35,8 +35,9 @@ after(async () => {
   await vite?.close()
 })
 
-test('段は①準備 ②単語 ③直訳 ④SVOC ⑤和訳 ⑥チェックの6つで、払う向きで前後へ移る', () => {
-  assert.deepEqual(steps.READING_STEPS.map((item) => `${item.number}${item.label}`), ['①準備', '②単語', '③直訳', '④SVOC', '⑤和訳', '⑥チェック'])
+// 2026-12-07 利用者：単語は語句、svocは文型、チェックは問題に変更しなさい（requests/2026-12-07-reading-step-labels.json）。
+test('段は①準備 ②語句 ③直訳 ④文型 ⑤和訳 ⑥問題の6つで、払う向きで前後へ移る', () => {
+  assert.deepEqual(steps.READING_STEPS.map((item) => `${item.number}${item.label}`), ['①準備', '②語句', '③直訳', '④文型', '⑤和訳', '⑥問題'])
   assert.deepEqual(steps.READING_TEXT_STEPS, ['words', 'literal', 'svoc', 'japanese'])
   assert.equal(steps.nextReadingStep('prep', 'next'), 'words')
   assert.equal(steps.nextReadingStep('japanese', 'next'), 'check')
@@ -80,7 +81,7 @@ test('4つの画面が6段の部品で読み、本文の上に固定で残すの
     assert.match(source, /<ReadingSteps\b/, `${name}：6段の部品`)
     assert.match(source, /useScreenParam\('readingView', \(value\) => readReadingStep\(value, /, `${name}：段を params に置く`)
     assert.match(source, /prep=\{\(/, `${name}：①準備`)
-    assert.match(source, /check=\{\(/, `${name}：⑥チェック`)
+    assert.match(source, /check=\{\(/, `${name}：⑥問題`)
     assert.doesNotMatch(source, /ReadingViewTabs|data-reading-view-tab/, `${name}：上の段の切り替え`)
   }
   const reader = read(SCREENS.reader)

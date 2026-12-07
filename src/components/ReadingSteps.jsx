@@ -7,19 +7,19 @@ import { cx } from './ui.jsx'
 
 // 英語の長文を読む画面の6段（受験長文・ロングリーディング・基礎長文・名作の英語で共通。2026-12-07）。
 //   ① prep     … 読む前の準備（語彙・読み方・読解ルール）
-//   ② words    … 英文だけ。単語・熟語を押すと意味が出る
+//   ② words    … 語句。英文だけで、単語・熟語を押すと意味が出る
 //   ③ literal  … 英語の語句の真下に直訳
-//   ④ svoc     … 文の要素の色分け下線と直訳。難しい文の前に読み方の要点
+//   ④ svoc     … 文型。文の要素の色分け下線と直訳。難しい文の前に読み方の要点
 //   ⑤ japanese … 英文の下に日本語訳
-//   ⑥ check    … 読解チェック（本文の問題）
+//   ⑥ check    … 問題（読解チェック・ルールの問題）
 // 本文を指で右から左へ払うと次の段、左から右へ払うと前の段へ移る。画面下部のコントロールでも移れる。
 export const READING_STEPS = Object.freeze([
   Object.freeze({ id: 'prep', number: '①', label: '準備' }),
-  Object.freeze({ id: 'words', number: '②', label: '単語' }),
+  Object.freeze({ id: 'words', number: '②', label: '語句' }),
   Object.freeze({ id: 'literal', number: '③', label: '直訳' }),
-  Object.freeze({ id: 'svoc', number: '④', label: 'SVOC' }),
+  Object.freeze({ id: 'svoc', number: '④', label: '文型' }),
   Object.freeze({ id: 'japanese', number: '⑤', label: '和訳' }),
-  Object.freeze({ id: 'check', number: '⑥', label: 'チェック' }),
+  Object.freeze({ id: 'check', number: '⑥', label: '問題' }),
 ])
 const STEP_IDS = READING_STEPS.map((step) => step.id)
 // ②〜⑤は本文を読む段（LayeredReadingText の見え方）。
