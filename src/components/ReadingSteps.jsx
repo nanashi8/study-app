@@ -1,4 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { registerReadingSteps } from '../lib/studyDock.js'
+import { useStudyDock } from './WordBookSlot.jsx'
 import { useHorizontalSwipe } from './useHorizontalSwipe.js'
 import { cx } from './ui.jsx'
 
@@ -32,11 +35,12 @@ export function nextReadingStep(step, direction) {
   return STEP_IDS[Math.max(0, Math.min(STEP_IDS.length - 1, next))]
 }
 
-// 画面下部の細い2段のコントロール。下の段に①〜⑥、上の段にその段で使う道具（ないときは出さない）。
+// 画面下部の枠（読み上げ・単語帳と同じ枠。左の縦の切り替えで「段」を選ぶ）に出す、細い2段のコントロール。
+// 下の段に①〜⑥、上の段にその段で使う道具（ないときは出さない）。
 export function ReadingStepBar({ step, onChange, tools = null }) {
   return (
     <nav
-      className="shrink-0 border-t border-brand-100 bg-white/95 px-2 pb-1.5 pt-1 backdrop-blur"
+      className="px-1 pb-1.5 pt-1"
       aria-label="長文の段"
       data-reading-step-bar={step}
     >
@@ -60,7 +64,7 @@ export function ReadingStepBar({ step, onChange, tools = null }) {
             )}
           >
             <span className="text-[11px] font-black">{item.number}</span>
-            <span className="max-w-full truncate text-[10px] font-extrabold">{item.label}</span>
+            <span className="whitespace-nowrap text-[10px] font-extrabold tracking-[-0.06em]">{item.label}</span>
           </button>
         ))}
       </div>
@@ -150,6 +154,14 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
   })
 
   const shownTools = toolsFor ? toolsFor(step) : (isReadingTextStep(step) ? tools : null)
+  const bar = <ReadingStepBar step={step} onChange={change} tools={shownTools} />
+  // ①〜⑥の切り替えは、画面下部の枠の「段」の欄へ描く（読み上げ中は左の縦の切り替えで「段」と「音声」を選ぶ）。
+  // 枠のないサーバー描画（テスト）では、欄の下にそのまま描く。
+  const { readingStepsSlot } = useStudyDock()
+  useEffect(() => registerReadingSteps(), [])
+  const dockedBar = readingStepsSlot
+    ? createPortal(bar, readingStepsSlot)
+    : (typeof window === 'undefined' ? <div className="shrink-0 border-t border-brand-100">{bar}</div> : null)
 
   return (
     <div className={cx('flex min-h-0 flex-1 flex-col', className)} data-reading-steps={step}>
@@ -163,7 +175,7 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
           {step === 'prep' ? prep : step === 'check' ? check : renderText(step)}
         </div>
       </div>
-      <ReadingStepBar step={step} onChange={change} tools={shownTools} />
+      {dockedBar}
     </div>
   )
 }

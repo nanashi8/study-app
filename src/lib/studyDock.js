@@ -3,7 +3,9 @@
 //   notice          … 単語帳ボタンを押した結果（入れた・外した・入らない）。下部の「単語帳」に少しのあいだ出す
 //   settings        … 単語帳の設定（登録先を選ぶ窓）を開いているか。pending は、単語帳がないときに押した項目
 //                     （設定で単語帳を作ったら、そこへ入れる）
-const EMPTY = Object.freeze({ wordBookButtons: 0, notice: null, settings: null })
+//   readingSteps    … 英語の長文の6段の画面が開いている数。1つ以上あれば、下部に「段」（①〜⑥の切り替え）を出す（2026-12-07）
+//   readingStepsSlot … 下部の「段」の欄の要素。長文の画面が①〜⑥の切り替えをここへ描く（createPortal）
+const EMPTY = Object.freeze({ wordBookButtons: 0, notice: null, settings: null, readingSteps: 0, readingStepsSlot: null })
 
 let state = EMPTY
 let noticeSequence = 0
@@ -34,6 +36,22 @@ export function registerWordBookButton() {
   }
 }
 
+/** 英語の長文の6段の画面が開いたことを知らせる。返す関数で、閉じたことを知らせる。 */
+export function registerReadingSteps() {
+  update({ readingSteps: state.readingSteps + 1 })
+  let registered = true
+  return () => {
+    if (!registered) return
+    registered = false
+    update({ readingSteps: Math.max(0, state.readingSteps - 1) })
+  }
+}
+
+/** 下部の「段」の欄の要素を知らせる（なくなったら null）。 */
+export function setReadingStepsSlot(node) {
+  if (state.readingStepsSlot !== node) update({ readingStepsSlot: node })
+}
+
 /** 単語帳ボタンの結果を下部の「単語帳」に出す。tone は ok（入れた・外した）か warn（入らない）。 */
 export function announceWordBook(text, tone = 'ok') {
   if (!text) return
@@ -54,15 +72,15 @@ export function closeWordBookSettings() {
   if (state.settings) update({ settings: null })
 }
 
-// 下部の枠に並べる順（左の縦の切り替えの上から）。
-export const STUDY_DOCK_PANELS = Object.freeze(['speech', 'mix', 'book'])
+// 下部の枠に並べる順（左の縦の切り替えの上から）。steps は英語の長文の①〜⑥の切り替え（2026-12-07）。
+export const STUDY_DOCK_PANELS = Object.freeze(['steps', 'speech', 'mix', 'book'])
 
 /**
  * いまの画面で下部の枠に出すもの。
- * 読み上げ（speech）は読み上げ列があるとき、出題（mix）は暗記・テストの全29画面、単語帳（book）は単語帳ボタンがあるとき。
+ * 長文の段（steps）は英語の長文の6段の画面、読み上げ（speech）は読み上げ列があるとき、出題（mix）は暗記・テストの全29画面、単語帳（book）は単語帳ボタンがあるとき。
  */
-export function studyDockPanels({ speechVisible = false, mixContext = null, wordBookButtons = 0 } = {}) {
-  const available = { speech: Boolean(speechVisible), mix: Boolean(mixContext), book: wordBookButtons > 0 }
+export function studyDockPanels({ speechVisible = false, mixContext = null, wordBookButtons = 0, readingSteps = 0 } = {}) {
+  const available = { steps: readingSteps > 0, speech: Boolean(speechVisible), mix: Boolean(mixContext), book: wordBookButtons > 0 }
   return STUDY_DOCK_PANELS.filter((panel) => available[panel])
 }
 

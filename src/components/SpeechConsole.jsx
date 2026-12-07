@@ -24,7 +24,7 @@ import {
 } from './Icons.jsx'
 import { VocabMixConsole, studyMixContext } from './VocabMixConsole.jsx'
 import { WordBookSlotConsole, WordBookSlotSheet, useStudyDock } from './WordBookSlot.jsx'
-import { studyDockPanels, studyDockShowing } from '../lib/studyDock.js'
+import { setReadingStepsSlot, studyDockPanels, studyDockShowing } from '../lib/studyDock.js'
 import { cx } from './ui.jsx'
 
 const RATE_OPTIONS = [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2]
@@ -163,6 +163,7 @@ export function SpeechConsole({ state, onRateChange, onRangeChange = null, range
 
 // 下部の枠の切り替えの名前（左の縦の切り替えに出す名前と、読み上げ名）。
 const DOCK_PANELS = Object.freeze({
+  steps: Object.freeze({ label: '段', name: '長文の段の切り替え' }),
   speech: Object.freeze({ label: '音声', name: '読み上げ' }),
   mix: Object.freeze({ label: '出題', name: '出題バランス' }),
   book: Object.freeze({ label: '単語帳', name: '単語帳の登録先' }),
@@ -209,9 +210,11 @@ export function GlobalSpeechConsole() {
   }, [screen])
 
   // 読み上げを始めた瞬間は、押した本人が見たい再生操作へ戻す。
+  // ただし英語の長文で語・熟語を1つ押したときの読み上げ（項目が1つ）は、①〜⑥の切り替え（段）を前に出したままにする。
+  const keepSteps = dock.readingSteps > 0 && state.count <= 1
   useEffect(() => {
-    if (state.visible) setChosen('speech')
-  }, [state.visible])
+    if (state.visible && !keepSteps) setChosen('speech')
+  }, [state.visible, keepSteps])
 
   // 単語帳ボタンを押したら、入れた先と結果を見せるため、少しのあいだ「単語帳」を前に出す。
   useEffect(() => {
@@ -229,6 +232,7 @@ export function GlobalSpeechConsole() {
     speechVisible: state.visible,
     mixContext: mix,
     wordBookButtons: dock.wordBookButtons,
+    readingSteps: dock.readingSteps,
   })
   const sheet = <WordBookSlotSheet />
   if (!panels.length) return sheet
@@ -258,6 +262,8 @@ export function GlobalSpeechConsole() {
       )
     }
     if (id === 'mix') return <VocabMixConsole context={mix} titled={!shared} />
+    // 英語の長文の①〜⑥の切り替え。長文の画面がこの欄へ描く（ReadingSteps.jsx）。
+    if (id === 'steps') return <div ref={setReadingStepsSlot} data-reading-steps-slot />
     return <WordBookSlotConsole titled={!shared} />
   }
 

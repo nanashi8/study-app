@@ -44,8 +44,9 @@ test('長文の本文は窓を開かず、段の切り替えを画面下部に�
   assert.match(sheet, /pb-\[calc\(0\.75rem\+var\(--app-bottom-clearance\)\)\]/)
   assert.doesNotMatch(reader, /sentenceSheetScrollRef|data-reading-sentence-navigation|一文の構文解説/)
   assert.match(reader, /<ReadingSteps\b/)
-  // 欄（overflow-y-auto）の外、下に段の切り替えを置く。
-  assert.match(steps, /data-return-scroll=\{scrollKey\}[\s\S]*<\/div>\s*<ReadingStepBar /)
+  // 段の切り替えは欄の外、画面下部の枠（読み上げと同じ枠）の「段」に描く（2026-12-07、requests/2026-12-07-reading-steps-in-dock.json）。
+  assert.match(steps, /data-return-scroll=\{scrollKey\}[\s\S]*<\/div>\s*\{dockedBar\}/)
+  assert.match(steps, /createPortal\(bar, readingStepsSlot\)/)
 })
 
 test('長文一覧では準備を任意にし、各本文へ直接進める', () => {

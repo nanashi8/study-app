@@ -243,7 +243,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-05、現代文の2コースの切り替え・入試の型の見出し・資料・抜き出しの入力欄の文言で 19129 になった（requests/2026-12-05-gendai-exam-courses.json）。
   // 2026-12-07、一文の構文解説の窓をなくし本文の4段にして、19129 から 19090 になった（同じ依頼台帳）。
   // 2026-12-07、6段にまとめて下の大きなボタン・上の操作の文を減らし、19090 から 19076 になった（同じ依頼台帳）。
-  assert.equal(result.learnerJapaneseEntries, 19076)
+  // 2026-12-07、下部の枠の「段」（名前と切り替えの名前）で 19078 になった（requests/2026-12-07-reading-steps-in-dock.json）。
+  assert.equal(result.learnerJapaneseEntries, 19078)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -267,7 +268,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-05、現代文の2コースの文言で 14153 になった（requests/2026-12-05-gendai-exam-courses.json）。
   // 2026-12-07、同じ変更で 14153 から 14141 になった。
   // 2026-12-07、同じ変更で 14141 から 14132 になった。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14132)
+  // 2026-12-07、同じ変更で 14134 になった。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14134)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -372,7 +374,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ日、大学入試の定番の英熟語89件（src/data/phrases-exam-core.js）と熟語の級の見直しの注釈、基礎長文の熟語の理由で +12（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-07、長文の直訳・キーポイント・熟語の表と4段の部品で 4965 増えた（構文解説の窓を消した分を差し引いて。同じ依頼台帳）。
   // 2026-12-07、6段にまとめて 14 減った（同じ依頼台帳）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14)
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2)
   assert.equal(result.issues.length, 0)
 })
 

@@ -42,7 +42,7 @@ async function swipe(page, cdp, dx) {
 
 const currentStep = (page) => page.locator('[data-reading-steps]').first().getAttribute('data-reading-steps')
 
-test('4つの画面で本文の欄が広がり、指で払って①〜⑥を行き来でき、どの段も横にはみ出さない', { timeout: 300_000 }, async () => {
+test('4つの画面で本文の欄が広がり、読み上げ中も縮まず、指で払って①〜⑥を行き来でき、どの段も横にはみ出さない', { timeout: 300_000 }, async () => {
   const { createServer } = await import('vite')
   const { chromium } = await import('playwright')
   const port = await freePort()
@@ -109,6 +109,37 @@ test('4つの画面で本文の欄が広がり、指で払って①〜⑥を行�
       await page.click('[data-reading-step-tab="svoc"]')
       assert.equal(await currentStep(page), 'svoc', `${name}：④を押す`)
       assert.ok(await page.locator('[data-reading-step-tools]').count() > 0, `${name}：②〜⑤で道具の段が出る`)
+
+      // 本文の語を押すとその語を読むが、下部の枠は①〜⑥の切り替え（段）のままにする。
+      await page.click('[data-reading-step-tab="words"]')
+      // 払った直後（0.45秒）の押す操作は、払った指の続きとして受け付けない作りなので、少し待つ。
+      await page.waitForTimeout(500)
+      await page.locator('[data-reading-word]').first().click()
+      await page.waitForSelector('[data-reading-word-card]')
+      if (!(await page.locator('[data-study-dock] [data-reading-step-tab="words"]').isVisible())) problems.push(`${name}：語を押すと①〜⑥が隠れる`)
+      await page.getByRole('button', { name: '意味を閉じる' }).click()
+      await page.click('[data-reading-step-tab="svoc"]')
+
+      // 読み上げ中も、①〜⑥の切り替えと読み上げのコントロールを上下に重ねず、下部の同じ枠で切り替える（2026-12-07）。
+      const quiet = await page.locator('[data-reading-steps] > [data-return-scroll]').first().evaluate((node) => node.getBoundingClientRect().height)
+      if (!(await page.locator('[data-study-dock] [data-reading-step-bar]').count())) problems.push(`${name}：切り替えが下部の枠の中にない`)
+      await page.locator('[data-reading-step-tools] button:not([disabled])', { hasText: /読み上げ|聴く|交互朗読/ }).first().click()
+      await page.waitForSelector('[data-study-dock-tab="speech"][aria-pressed="true"]')
+      const speaking = await page.locator('[data-reading-steps] > [data-return-scroll]').first().evaluate((node) => node.getBoundingClientRect().height)
+      if (Math.abs(speaking - quiet) > 2) problems.push(`${name}：読み上げ中に本文の欄が${Math.round(quiet)}pxから${Math.round(speaking)}pxに変わる`)
+      await page.click('[data-study-dock-tab="steps"]')
+      await page.click('[data-reading-step-tab="japanese"]')
+      assert.equal(await currentStep(page), 'japanese', `${name}：読み上げ中に「段」から⑤を押す`)
+      // 「段」の6つは名前が切れずに収まる（左に切り替えが並んで幅が狭いとき）。
+      const cut = await page.locator('[data-study-dock] [data-reading-step-tab]').evaluateAll((tabs) => tabs
+        .filter((tab) => tab.querySelector('span:last-child').scrollWidth > tab.clientWidth).map((tab) => tab.textContent))
+      if (cut.length) problems.push(`${name}：段の名前が切れる ${cut.join('・')}`)
+      await page.evaluate(async () => {
+        const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
+          .find((entryName) => new URL(entryName).pathname === '/src/lib/speech-player.js')
+        const { dismissSpeechPlayer } = await import(moduleUrl)
+        dismissSpeechPlayer()
+      })
     }
     assert.deepEqual(problems, [])
   } finally {

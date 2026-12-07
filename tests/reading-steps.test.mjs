@@ -110,6 +110,21 @@ test('4つの画面が6段の部品で読み、本文の上に固定で残すの
   assert.match(basic, /export function BasicReadingPrepScreen\(\) \{\s*return <BasicReadingLessonScreen defaultStep="prep" \/>/)
 })
 
+// 2026-12-07 利用者：画面下部の発音コントロールがあるところにまとめられないか？／発音コントロールと画面切り替えコントロールで
+// 切り替えるように一緒にできるのではないか？（requests/2026-12-07-reading-steps-in-dock.json）
+test('①〜⑥の切り替えは画面下部の枠の「段」に描き、読み上げ中は左の縦の切り替えで「段」と「音声」を選ぶ', () => {
+  const steps = read('src/components/ReadingSteps.jsx')
+  const dock = read('src/components/SpeechConsole.jsx')
+  const dockState = read('src/lib/studyDock.js')
+  assert.match(steps, /useEffect\(\(\) => registerReadingSteps\(\), \[\]\)/)
+  assert.match(steps, /createPortal\(bar, readingStepsSlot\)/)
+  assert.match(dock, /if \(id === 'steps'\) return <div ref=\{setReadingStepsSlot\} data-reading-steps-slot \/>/)
+  assert.match(dock, /readingSteps: dock\.readingSteps/)
+  assert.match(dockState, /STUDY_DOCK_PANELS = Object\.freeze\(\['steps', 'speech', 'mix', 'book'\]\)/)
+  // 2つを上下に重ねない：枠の外に切り替えを描くのは、枠のないサーバー描画のときだけ。
+  assert.match(steps, /: \(typeof window === 'undefined' \? <div className="shrink-0 border-t border-brand-100">\{bar\}<\/div> : null\)/)
+})
+
 test('全98本に⑥の中身がある（受験長文＝読解チェック、ロングリーディング＝節ごとの重点語ケースと最後の節の読解チェック、基礎長文＝ルールの問題、名作＝読解チェック）', () => {
   let passages = 0
   for (const passage of ALL_PASSAGES) {
