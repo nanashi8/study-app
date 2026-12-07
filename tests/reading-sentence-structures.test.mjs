@@ -99,7 +99,9 @@ test('構造台帳の主節の文型は、5文型の正解表と一致する', (
 })
 
 test('段落解説の台帳は段落の数と一致し、4項目すべてを書いている', () => {
+  // 基礎長文・名作の英語の段落解説は、それぞれの段落の分け方で tests/reading-paragraph-guides-all.test.mjs が確かめる（2026-12-07）。
   for (const [passageId, guides] of Object.entries(READING_PARAGRAPH_GUIDES)) {
+    if (/^(?:br|lit_en_)/.test(passageId)) continue
     const passage = passageById.get(passageId)
     assert.ok(passage, `${passageId}: 本文がない`)
     const paragraphs = analyzePassageParagraphs(passage)

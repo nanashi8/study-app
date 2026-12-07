@@ -248,7 +248,6 @@ test('長文・辞書・名作・写真の読み取り・英作文・自作カ�
   const savers = {
     'src/screens/VocabSearch.jsx': /data-dictionary-word-book/,
     'src/components/LayeredReadingText.jsx': /data-reading-word-book/,
-    'src/components/ExtendedReader.jsx': /data-extended-reading-word-book/,
     // 名作の本文語彙をまとめて入れるボタン。押した英単語は、本文の4段の部品（LayeredReadingText）の意味のカードから入れる。
     'src/screens/LiteratureReader.jsx': /data-literature-save-words/,
     'src/screens/ReadingPrep.jsx': /data-reading-prep-word-book/,

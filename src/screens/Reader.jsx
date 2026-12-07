@@ -19,6 +19,7 @@ import { ExtendedReader } from '../components/ExtendedReader.jsx'
 import { LayeredReadingText } from '../components/LayeredReadingText.jsx'
 import { ReadingSteps, ReadingStepTool, readReadingStep } from '../components/ReadingSteps.jsx'
 import { ReadingPrepPanel } from './ReadingPrep.jsx'
+import { ParagraphFlow, ParagraphGuideNote } from '../components/ParagraphGuides.jsx'
 import { readingKeypointFor } from '../data/reading-keypoints.js'
 import { readingLiteralUnits } from '../data/reading-literal/index.js'
 import { readingPhraseAt } from '../data/reading-phrase-taps.js'
@@ -148,29 +149,7 @@ export function ReaderScreen({ defaultStep = 'words' }) {
         )}
         renderText={(view) => (
           <>
-            {showParagraphGuide && (
-              <section className="mb-3 border-y border-emerald-100 bg-emerald-50/70 px-3 py-3">
-                <div className="mb-2 flex items-center gap-1.5 text-emerald-800">
-                  <BookOpen size={15} />
-                  <h2 className="text-xs font-extrabold">パラグラフリーディングの流れ</h2>
-                </div>
-                <div className="overflow-x-auto pb-1">
-                  <div className="flex min-w-max items-center gap-1">
-                    {paragraphGuides.map((guide, index) => (
-                      <div key={guide.index} className="flex items-center gap-1">
-                        <div className="w-28 border border-emerald-200 bg-white px-2 py-1.5 text-center">
-                          <div className="text-[10px] font-black text-emerald-600">P{index + 1}</div>
-                          <div className="text-xs font-bold text-ink">{guide.role}</div>
-                        </div>
-                        {index < paragraphGuides.length - 1 && (
-                          <ArrowRight size={15} className="shrink-0 text-emerald-400" />
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            )}
+            {showParagraphGuide && <ParagraphFlow guides={paragraphGuides} />}
             <div className="rounded-3xl bg-white p-5 shadow-card">
               <LayeredReadingText
                 view={view}
@@ -180,22 +159,8 @@ export function ReaderScreen({ defaultStep = 'words' }) {
                 phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
                 resolveWord={(key, index) => resolvePassageWord(key, passage.sentences[index]?.gloss)}
                 keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
-                afterParagraph={(paragraphIndex) => showParagraphGuide && paragraphGuides[paragraphIndex] && (
-                  <div className="mt-2 border-l-2 border-emerald-300 bg-emerald-50/60 px-3 py-2 text-sm leading-relaxed">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="font-black text-emerald-700">P{paragraphIndex + 1}</span>
-                      <span className="font-extrabold text-ink">{paragraphGuides[paragraphIndex].role}</span>
-                    </div>
-                    <p className="mt-1 font-bold text-ink/70">
-                      要旨：{paragraphGuides[paragraphIndex].summary}
-                    </p>
-                    <p className="mt-1 font-bold text-emerald-800">
-                      前後関係：{paragraphGuides[paragraphIndex].connection}
-                    </p>
-                    <p className="mt-1 text-xs font-bold text-ink/55">
-                      読み方：{paragraphGuides[paragraphIndex].strategy}
-                    </p>
-                  </div>
+                afterParagraph={(paragraphIndex) => showParagraphGuide && (
+                  <ParagraphGuideNote guide={paragraphGuides[paragraphIndex]} number={paragraphIndex + 1} />
                 )}
               />
             </div>

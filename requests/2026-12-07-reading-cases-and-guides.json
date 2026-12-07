@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-07-reading-cases-and-guides",
+  "title": "ロングリーディングの「この節の重点語ケース」をなくし、段落解説のない長文すべてに段落解説を書く",
+  "asked": [
+    "この節の重点語ケースは不要。",
+    "段落解説がない長文がある。"
+  ],
+  "sessions": [
+    "c27a9f47-d1e9-43d5-bbbc-6fb32f01b07a"
+  ],
+  "status": "open",
+  "notes": "段落解説（段落ごとの役割・要旨・前後関係・読み方）は受験長文38本だけにあり、画面の切り替えも受験長文だけ。ロングリーディング4本（144段落）・基礎長文50本（176段落）・名作の英語6作品（211段落）の計60本・531段落に、本文を読んで書く。4画面とも下部の道具の段に「段落解説」を置き、受験長文と同じ見え方（段落の流れの図と、段落ごとの役割・要旨・前後関係・読み方）にする。",
+  "criteria": [
+    {
+      "id": "no-vocabulary-cases",
+      "text": "ロングリーディングの⑥問題の段から「この節の重点語ケース」をなくす",
+      "population": "ロングリーディング4本の全節（29節）",
+      "check": "node --test tests/reading-paragraph-guides-all.test.mjs",
+      "status": "done",
+      "progress": "ロングリーディング4本の全29節で、⑥問題の段から「この節の重点語ケース」をなくした。この欄だけが使っていた、語を押したときの意味の窓も一緒に外した（本文の語は今までどおり押すと意味と単語帳のボタンが出る）。最後でない節の⑥は「次の節へ」のボタンだけになる。"
+    },
+    {
+      "id": "guides-every-paragraph",
+      "text": "英語の長文すべての全段落に、本文を読んで書いた段落解説（役割・要旨・前後関係・読み方）がある",
+      "population": "英語の長文98本の全段落（受験長文38本は既存、新しく書くのはロングリーディング4本144段落・基礎長文50本176段落・名作の英語6作品211段落の計531段落）",
+      "check": "node --test tests/reading-paragraph-guides-all.test.mjs",
+      "status": "done",
+      "progress": "段落解説がなかった60本・531段落（ロングリーディング4本144・基礎長文50本176・名作の英語6作品211）を、本文を読んで書いた（src/data/reading-paragraph-guides-more.js）。受験長文38本と合わせて全98本の全段落に段落解説がある。"
+    },
+    {
+      "id": "guides-on-screens",
+      "text": "4つの画面の②〜⑤で、下部の道具の段の「段落解説」を押すと、段落の流れと段落ごとの解説を出す",
+      "population": "英語の長文の4つの画面",
+      "check": "node --test tests/reading-paragraph-guides-all.test.mjs",
+      "status": "done",
+      "progress": "4画面とも②〜⑤の段で下部の道具の段に「段落解説 ON/OFF」を置き、段落の流れ（ParagraphFlow）と段落ごとの解説（ParagraphGuideNote）を出す。開発版で4画面とも段落数と解説数が一致することを確かめた。"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査を通して main に push し、公開版で確かめる",
+      "population": "公開版の4つの画面",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

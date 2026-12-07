@@ -93,7 +93,8 @@ test('4つの画面が6段の部品で読み、本文の上に固定で残すの
   const extended = read(SCREENS.extended)
   assert.match(extended, /<ReadingPrepPanel\b/)
   assert.match(extended, /data-reading-section-navigation/)
-  assert.match(extended, /data-extended-reading-vocabulary-cases/)
+  // 「この節の重点語ケース」はなくした（requests/2026-12-07-reading-cases-and-guides.json）。
+  assert.doesNotMatch(extended, /data-extended-reading-vocabulary-cases/)
   assert.doesNotMatch(extended, /data-extended-reading-section-tabs|<footer/)
   const basic = read(SCREENS.basic)
   assert.match(basic, /<BasicReadingPrepPanel\b/)
@@ -126,16 +127,12 @@ test('①〜⑥の切り替えは画面下部の枠の「段」に描き、読�
   assert.match(steps, /: \(typeof window === 'undefined' \? <div className="shrink-0 border-t border-brand-100">\{bar\}<\/div> : null\)/)
 })
 
-test('全98本に⑥の中身がある（受験長文＝読解チェック、ロングリーディング＝節ごとの重点語ケースと最後の節の読解チェック、基礎長文＝ルールの問題、名作＝読解チェック）', () => {
+test('全98本に⑥の中身がある（受験長文＝読解チェック、ロングリーディング＝最後の節の読解チェック（ほかの節は次の節へ）、基礎長文＝ルールの問題、名作＝読解チェック）', () => {
   let passages = 0
   for (const passage of ALL_PASSAGES) {
     passages += 1
-    if (passage.extended) {
-      for (const [index, section] of passage.sections.entries()) {
-        const last = index === passage.sections.length - 1
-        assert.ok((section.vocabularyCases?.length ?? 0) > 0 || last, `${passage.id} 節${index + 1}：⑥が空`)
-      }
-    }
+    // ロングリーディングの最後でない節の⑥は「次の節へ」だけ（重点語ケースは 2026-12-07 になくした）。
+    if (passage.extended) assert.ok(passage.sections.length > 1, passage.id)
     assert.ok(getReadingQuestions(passage.id).length > 0, `${passage.id}：読解チェック`)
   }
   for (const passage of BASIC_READING_PASSAGES) {

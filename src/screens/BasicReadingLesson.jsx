@@ -21,6 +21,8 @@ import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
 import { LayeredReadingText } from '../components/LayeredReadingText.jsx'
 import { ReadingSteps, ReadingStepTool, readReadingStep } from '../components/ReadingSteps.jsx'
 import { BasicReadingPrepPanel } from './BasicReadingPrep.jsx'
+import { ParagraphFlow, ParagraphGuideNote } from '../components/ParagraphGuides.jsx'
+import { READING_PARAGRAPH_GUIDES } from '../data/reading-paragraph-guides.js'
 import { readingKeypointFor } from '../data/reading-keypoints.js'
 import { readingLiteralUnits } from '../data/reading-literal/index.js'
 import { readingPhraseAt } from '../data/reading-phrase-taps.js'
@@ -28,7 +30,7 @@ import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, Chip, IconButton, cx } from '../components/ui.jsx'
-import { ArrowRight, Close, Refresh, SpeakerWave } from '../components/Icons.jsx'
+import { ArrowRight, BookOpen, Close, Refresh, SpeakerWave } from '../components/Icons.jsx'
 
 const draftKey = (passageId) => `study-app:basic-reading:v1:${passageId}`
 
@@ -174,6 +176,8 @@ function BasicReadingLesson({ passageId, defaultStep }) {
   // 段（①準備〜⑥ルールの問題）は params に置き、語の詳細などから戻ったときも同じ段で読み続ける。
   const [step, setStep] = useScreenParam('readingView', (value) => readReadingStep(value, defaultStep))
   const scrollRef = useRef(null)
+  // 段落解説（②〜⑤の段で、画面下部の「段落解説」を押すと出す）。
+  const [showParagraphGuide, setShowParagraphGuide] = useScreenParam('showParagraphGuide', (value) => value === true)
   const initial = useRef(readDraft(passageId)).current
   const [answers, setAnswers] = useState(initial.answers)
   const [checked, setChecked] = useState(initial.checked)
@@ -203,6 +207,7 @@ function BasicReadingLesson({ passageId, defaultStep }) {
 
   const level = getLevel(passage.level)
   const paragraphs = basicReadingParagraphs(passage)
+  const paragraphGuides = READING_PARAGRAPH_GUIDES[passage.id] ?? []
   const lessons = passage.lessons
   const answeredAll = lessons.every((lesson) => answers[lesson.rule] != null)
   const correctCount = lessons.filter((lesson) => answers[lesson.rule] === lesson.choices[lesson.answer][0]).length
@@ -275,9 +280,14 @@ function BasicReadingLesson({ passageId, defaultStep }) {
           />
         )}
         tools={(
-          <ReadingStepTool onClick={readAloud}>
-            <SpeakerWave size={13} /> 全文を読み上げ
-          </ReadingStepTool>
+          <>
+            <ReadingStepTool onClick={readAloud}>
+              <SpeakerWave size={13} /> 全文を読み上げ
+            </ReadingStepTool>
+            <ReadingStepTool pressed={showParagraphGuide} onClick={() => setShowParagraphGuide((value) => !value)}>
+              <BookOpen size={13} /> 段落解説 {showParagraphGuide ? 'ON' : 'OFF'}
+            </ReadingStepTool>
+          </>
         )}
         renderText={(view) => (
           <div className="space-y-2">
@@ -286,6 +296,7 @@ function BasicReadingLesson({ passageId, defaultStep }) {
               <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold text-ink/60">{BASIC_READING_KINDS[passage.kind]}</span>
               <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold text-ink/60">本文 {basicReadingWordCount(passage)}語</span>
             </div>
+            {showParagraphGuide && <ParagraphFlow guides={paragraphGuides} />}
             <div className="rounded-3xl bg-white p-5 shadow-card" data-basic-reading-passage-text>
               <LayeredReadingText
                 view={view}
@@ -296,6 +307,9 @@ function BasicReadingLesson({ passageId, defaultStep }) {
                 resolveWord={(key) => basicReadingWordMeaning(passage, key)}
                 keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
                 renderNumber={(item) => <SentenceNumber number={item.index + 1} />}
+                afterParagraph={(paragraphIndex) => showParagraphGuide && (
+                  <ParagraphGuideNote guide={paragraphGuides[paragraphIndex]} number={paragraphIndex + 1} />
+                )}
               />
             </div>
           </div>

@@ -1,6 +1,8 @@
 // 長文の段落解説。本文を読んで、段落ごとの役割・要旨・前後のつながり・読み方を書いたもの。
 // 段落の数と順番は本文と一致させる（検査で照合する）。
 
+import { MORE_READING_PARAGRAPH_GUIDES } from './reading-paragraph-guides-more.js'
+
 const guide = (role, summary, connection, strategy) => Object.freeze({
   role,
   summary,
@@ -8,7 +10,8 @@ const guide = (role, summary, connection, strategy) => Object.freeze({
   strategy,
 })
 
-export const READING_PARAGRAPH_GUIDES = Object.freeze({
+// 受験長文38本の段落解説。
+const EXAM_PARAGRAPH_GUIDES = Object.freeze({
   p_5_lost_notebook: Object.freeze([
     guide(
       '導入（人物の紹介）',
@@ -1480,3 +1483,9 @@ export const READING_PARAGRAPH_GUIDES = Object.freeze({
 })
 
 export { guide }
+
+// 英語の長文すべての段落解説（受験長文38本と、2026-12-07 に書いたロングリーディング・基礎長文・名作の英語の60本）。
+export const READING_PARAGRAPH_GUIDES = Object.freeze({
+  ...EXAM_PARAGRAPH_GUIDES,
+  ...MORE_READING_PARAGRAPH_GUIDES,
+})

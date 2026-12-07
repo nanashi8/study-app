@@ -48,7 +48,7 @@ test('英単語の意味を出す画面は、読みを添える部品を通し�
     'src/components/WordBits.jsx',
     'src/components/WordRelations.jsx',
     'src/components/ExplainedText.jsx',
-    'src/components/ExtendedReader.jsx',
+    // ロングリーディングの語の意味は 2026-12-07 から本文の部品（LayeredReadingText.jsx）のカードで出す。
     'src/components/LayeredReadingText.jsx',
     'src/components/VocabularyHistoryRow.jsx',
     'src/components/LearningContentCatalog.jsx',

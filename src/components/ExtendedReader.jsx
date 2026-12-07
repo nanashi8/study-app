@@ -1,32 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useScreenParam, useStore, useContentSettings } from '../store/useStore.js'
 import { getLevel } from '../data/levels.js'
-import { getWord } from '../data/vocab.js'
 import { resolvePassageWord } from '../data/passage-gloss.js'
 import { analyzeReadingSentence } from '../lib/reading-grammar.js'
 import { dismissSpeechPlayer, playSpeechItems } from '../lib/speech-player.js'
 import { ReadingComprehensionCheck } from './ReadingComprehensionCheck.jsx'
-import { Sheet } from './Sheet.jsx'
-import { SpeakButton } from './SpeakButton.jsx'
 import { SpeechSettingsButton } from './SpeechSettings.jsx'
-import { useWordBookSlot, wordBookSlotButtonText } from './WordBookSlot.jsx'
-import { wordBookRef } from '../lib/wordBooks.js'
 import { Button, Chip, IconButton } from './ui.jsx'
-import { MeaningText } from './MeaningText.jsx'
 import { LayeredReadingText } from './LayeredReadingText.jsx'
 import { ReadingSteps, ReadingStepTool, isReadingTextStep, readReadingStep } from './ReadingSteps.jsx'
 import { ReadingPrepPanel } from '../screens/ReadingPrep.jsx'
+import { ParagraphFlow, ParagraphGuideNote } from './ParagraphGuides.jsx'
+import { READING_PARAGRAPH_GUIDES } from '../data/reading-paragraph-guides.js'
 import { readingKeypointFor } from '../data/reading-keypoints.js'
 import { readingLiteralUnits } from '../data/reading-literal/index.js'
 import { readingPhraseAt } from '../data/reading-phrase-taps.js'
 import {
   ArrowRight,
-  Bookmark,
-  BookmarkFilled,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Close,
-  Link,
   SpeakerWave,
 } from './Icons.jsx'
 
@@ -64,15 +58,10 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
   const navigate = useStore((state) => state.navigate)
   const back = useStore((state) => state.back)
   const settings = useContentSettings()
-  const recordVocabHistory = useStore((state) => state.recordVocabHistory)
   const [sectionIndex, setSectionIndex] = useState(() => storedSectionIndex(passage))
   // 段（①準備〜⑥読解チェック）は params に置き、語の詳細などから戻ったときも同じ段・同じ位置から読み続ける。
   // 節ごとに①〜⑥を読む。節の前後は画面下部のコントロールで移る。
   const [step, setStep] = useScreenParam('readingView', (value) => readReadingStep(value, defaultStep))
-  const [activeWord, setActiveWord] = useState(null)
-  // 単語帳ボタンは、画面下部の「単語帳」で選んだ登録先に入れる・外す。
-  const wordBook = useWordBookSlot(activeWord?.id ? [wordBookRef(activeWord.id)] : [], { label: activeWord?.surface })
-  const inWordBook = wordBook.inBook
   const [readingChecked, setReadingChecked] = useState(false)
   const scrollRef = useRef(null)
   const level = getLevel(passage.level)
@@ -82,7 +71,6 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
     () => new Set(section.targetVocabularyIds ?? []),
     [section],
   )
-  const vocabularyCases = section.vocabularyCases ?? []
   // 散文へ書き直した長文は、受験長文と同じ4段の見え方（語順訳・構造台帳）で読む。
   const sentenceAnalyses = useMemo(
     () => (passage.annotated ? passage.sentences.map((item) => analyzeReadingSentence(item)) : []),
@@ -96,6 +84,19 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
     [paragraphs, passage],
   )
   const finalSection = sectionIndex === passage.sections.length - 1
+  // 段落解説は本文全体の段落の順（reading-paragraph-guides.js）。この節の段落が全体の何番目かを数えて合わせる。
+  const [showParagraphGuide, setShowParagraphGuide] = useScreenParam('showParagraphGuide', (value) => value === true)
+  const paragraphNumbers = useMemo(() => {
+    const numbers = new Map()
+    let number = 0
+    passage.sentences.forEach((sentence, index) => {
+      if (index === 0 || sentence.paragraphStart) number += 1
+      numbers.set(index, number)
+    })
+    return layeredParagraphs.map((paragraph) => numbers.get(paragraph[0].index))
+  }, [passage, layeredParagraphs])
+  const allGuides = READING_PARAGRAPH_GUIDES[passage.id] ?? []
+  const sectionGuides = paragraphNumbers.map((number) => allGuides[number - 1])
 
   useEffect(() => dismissSpeechPlayer, [])
 
@@ -106,26 +107,8 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
   const moveToSection = (nextIndex) => {
     const bounded = Math.max(0, Math.min(passage.sections.length - 1, nextIndex))
     dismissSpeechPlayer()
-    setActiveWord(null)
     setSectionIndex(bounded)
     if (scrollRef.current) scrollRef.current.scrollTop = 0
-  }
-
-  const openWord = (surface, resolved) => {
-    playSpeechItems([{ text: surface, label: surface, style: 'word' }], {
-      title: '単語の読み上げ',
-      rate: settings.ttsRate,
-      voiceURI: settings.ttsVoiceURI,
-      japaneseVoiceURI: settings.ttsJapaneseVoiceURI,
-    })
-    if (resolved?.id) recordVocabHistory(resolved.id)
-    const dictionaryWord = resolved?.id ? getWord(resolved.id) : null
-    setActiveWord({
-      surface,
-      id: resolved?.id ?? null,
-      ja: dictionaryWord?.meaning ?? resolved?.ja ?? null,
-      dictionaryWord,
-    })
   }
 
   const speakSection = () => {
@@ -202,10 +185,14 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
         renderText={(view) => (
           <>
             {sectionIntro}
+            {showParagraphGuide && <div className="mt-3"><ParagraphFlow guides={sectionGuides} numbers={paragraphNumbers} /></div>}
             <article className="mt-3 rounded-3xl bg-white p-5 shadow-card">
               <LayeredReadingText
                 view={view}
                 paragraphs={layeredParagraphs}
+                afterParagraph={(paragraphIndex) => showParagraphGuide && (
+                  <ParagraphGuideNote guide={sectionGuides[paragraphIndex]} number={paragraphNumbers[paragraphIndex]} />
+                )}
                 analysisFor={(index) => sentenceAnalyses[index]}
                 literalFor={(index) => readingLiteralUnits(passage.id, index, passage.sentences[index].en)}
                 phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
@@ -218,36 +205,6 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
         )}
         check={(
           <div className="space-y-4" data-reading-check-step>
-            {vocabularyCases.length > 0 && (
-              <section className="rounded-3xl border border-amber-100 bg-amber-50/50 p-4" data-extended-reading-vocabulary-cases>
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-sm font-extrabold text-amber-900">この節の重点語ケース</h3>
-                  <span className="shrink-0 text-[11px] font-extrabold text-amber-700">{vocabularyCases.length}語</span>
-                </div>
-                <p className="mt-1 text-[11px] font-bold leading-relaxed text-ink/55">
-                  本文を読み終えたら、同じ分野の語を辞書の例文で確かめます。
-                </p>
-                <ul className="mt-3 space-y-2">
-                  {vocabularyCases.map((item) => (
-                    <li key={item.id} className="rounded-2xl bg-white p-3">
-                      <div className="flex items-center gap-2">
-                        <SpeakButton text={item.en} size="sm" />
-                        <button
-                          type="button"
-                          onClick={() => openWord(item.word, { id: item.id })}
-                          className="min-w-0 flex-1 text-left"
-                          data-extended-reading-case={item.id}
-                        >
-                          <span lang="en" className="font-display text-base font-extrabold text-ink">{item.word}</span>
-                        </button>
-                      </div>
-                      <p lang="en" className="mt-1 text-sm font-bold leading-relaxed text-ink/75">{item.en}</p>
-                      <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/55">{item.ja}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
             {finalSection ? (
               <>
                 <ReadingComprehensionCheck
@@ -305,55 +262,15 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
                 <SpeakerWave size={13} /> この節を聴く
               </ReadingStepTool>
             )}
+            {isReadingTextStep(current) && (
+              <ReadingStepTool pressed={showParagraphGuide} onClick={() => setShowParagraphGuide((value) => !value)}>
+                <BookOpen size={13} /> 段落解説 {showParagraphGuide ? 'ON' : 'OFF'}
+              </ReadingStepTool>
+            )}
           </>
         )}
       />
 
-      <Sheet
-        open={Boolean(activeWord)}
-        onClose={() => setActiveWord(null)}
-        title="単語の意味"
-      >
-        {activeWord && (
-          <div className="space-y-4 pb-3">
-            <div className="rounded-2xl bg-brand-50 p-4">
-              <div className="flex items-center gap-3">
-                <SpeakButton text={activeWord.surface} size="sm" />
-                <div className="min-w-0 flex-1">
-                  <p lang="en" className="font-display text-xl font-extrabold text-ink">
-                    {activeWord.surface}
-                  </p>
-                  <p className="mt-1 text-sm font-bold leading-relaxed text-ink/65">
-                    {activeWord.ja ? <MeaningText>{activeWord.ja}</MeaningText> : 'この語の発音を確認できます。'}
-                  </p>
-                </div>
-              </div>
-            </div>
-            {activeWord.id && (
-              <>
-                <Button
-                  full
-                  variant="secondary"
-                  onClick={() => navigate('wordDetail', { id: activeWord.id })}
-                >
-                  <Link size={17} /> 辞書で例文・語源を見る
-                </Button>
-                {/* 画面下部の「単語帳」で選んだ登録先に入れる（もう一度押すと外す）。 */}
-                <Button
-                  full
-                  variant={inWordBook ? 'hint' : 'primary'}
-                  onClick={wordBook.press}
-                  aria-pressed={inWordBook}
-                  data-extended-reading-word-book
-                >
-                  {inWordBook ? <BookmarkFilled size={17} /> : <Bookmark size={17} />}
-                  {wordBookSlotButtonText({ bookTitle: wordBook.bookTitle, inBook: inWordBook })}
-                </Button>
-              </>
-            )}
-          </div>
-        )}
-      </Sheet>
 
     </div>
   )

@@ -28,6 +28,8 @@ import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
 import { LiteratureFullText } from '../components/LiteratureFullText.jsx'
 import { LayeredReadingText } from '../components/LayeredReadingText.jsx'
 import { ReadingSteps, ReadingStepTool, isReadingTextStep, readReadingStep } from '../components/ReadingSteps.jsx'
+import { ParagraphFlow, ParagraphGuideNote } from '../components/ParagraphGuides.jsx'
+import { READING_PARAGRAPH_GUIDES } from '../data/reading-paragraph-guides.js'
 import { analyzeLiteratureSentence } from '../lib/literature-sentence-analysis.js'
 import { readingKeypointFor } from '../data/reading-keypoints.js'
 import { readingLiteralUnits } from '../data/reading-literal/index.js'
@@ -39,6 +41,7 @@ import { Button, Card, Chip, cx } from '../components/ui.jsx'
 import {
   ArrowRight,
   Book,
+  BookOpen,
   Bookmark,
   Check,
   SpeakerWave,
@@ -97,6 +100,8 @@ export function LiteratureReaderScreen() {
   // 英語の作品は①準備〜⑥読解チェックの6段で読む（段は params に置く）。
   const [step, setStep] = useScreenParam('readingView', (value) => readReadingStep(value, 'prep'))
   const englishScrollRef = useRef(null)
+  // 段落解説（②〜⑤の段で、画面下部の「段落解説」を押すと出す）。
+  const [showParagraphGuide, setShowParagraphGuide] = useScreenParam('showParagraphGuide', (value) => value === true)
   // 設問の根拠の文へ移るとき、本文の段に切り替えてから、その文へ送る。
   const [evidenceTarget, setEvidenceTarget] = useState(null)
   const englishSentenceRefs = useRef(new Map())
@@ -588,6 +593,7 @@ export function LiteratureReaderScreen() {
         )}
         renderText={(view) => (
           <div className="rounded-3xl bg-white p-4 shadow-card" data-literature-reader-body>
+            {showParagraphGuide && <ParagraphFlow guides={READING_PARAGRAPH_GUIDES[work.id] ?? []} />}
             {playbackActive && (
               <div className="mb-2 flex justify-end">
                 <Chip color={meta.color}>
@@ -604,6 +610,9 @@ export function LiteratureReaderScreen() {
               resolveWord={(key, index) => resolveLiteratureSentenceWord(work, sentences[index], key)}
               keypointFor={(index) => readingKeypointFor(sentences[index])}
               currentIndex={playbackActive || currentSentence > 0 ? currentSentence : -1}
+              afterParagraph={(paragraphIndex) => showParagraphGuide && (
+                <ParagraphGuideNote guide={READING_PARAGRAPH_GUIDES[work.id]?.[paragraphIndex]} number={paragraphIndex + 1} />
+              )}
               sentenceRef={(index, node) => {
                 if (node) englishSentenceRefs.current.set(index, node)
                 else englishSentenceRefs.current.delete(index)
@@ -628,6 +637,9 @@ export function LiteratureReaderScreen() {
               data-literature-play-from
             >
               <SpeakerWave size={13} /> {currentSentence > 0 ? `${currentSentence + 1}番目の文から` : '再生'}
+            </ReadingStepTool>
+            <ReadingStepTool pressed={showParagraphGuide} onClick={() => setShowParagraphGuide((value) => !value)}>
+              <BookOpen size={13} /> 段落解説 {showParagraphGuide ? 'ON' : 'OFF'}
             </ReadingStepTool>
           </>
         )}
