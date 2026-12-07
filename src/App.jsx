@@ -54,6 +54,7 @@ const ReadingRulesScreen = lazyScreen(() => import('./screens/ReadingRules.jsx')
 const BasicReadingScreen = lazyScreen(() => import('./screens/BasicReading.jsx'), 'BasicReadingScreen')
 const BasicReadingPrepScreen = lazyScreen(() => import('./screens/BasicReadingLesson.jsx'), 'BasicReadingPrepScreen')
 const BasicReadingLessonScreen = lazyScreen(() => import('./screens/BasicReadingLesson.jsx'), 'BasicReadingLessonScreen')
+const KokugoHomeScreen = lazyScreen(() => import('./screens/KokugoHome.jsx'), 'KokugoHomeScreen')
 const GendaiHomeScreen = lazyScreen(() => import('./screens/GendaiHome.jsx'), 'GendaiHomeScreen')
 const GendaiRulesScreen = lazyScreen(() => import('./screens/GendaiRules.jsx'), 'GendaiRulesScreen')
 const GendaiLessonScreen = lazyScreen(() => import('./screens/GendaiLesson.jsx'), 'GendaiLessonScreen')
@@ -191,6 +192,7 @@ const SCREENS = {
   sceneBundles: SceneBundlesScreen,
   reader: ReaderScreen,
   readingSummary: ReadingSummaryScreen,
+  kokugoHome: KokugoHomeScreen,
   gendaiHome: GendaiHomeScreen,
   gendaiRules: GendaiRulesScreen,
   gendaiLesson: GendaiLessonScreen,

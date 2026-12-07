@@ -100,18 +100,21 @@ const englishItem = (screen, label, description) =>
 // 見出しは整理のためだけに使い、全項目を同じ画面から直接選べるようにする。
 // 画面IDは保存済み履歴・戻る履歴との互換性のため変更しない。
 export const APP_MENU_SECTIONS = Object.freeze([
+  // 並びはポータルと同じ 英語・社会・理科・国語・数学・名作（2026-12-08）。自作カードは次の「カード自作」の節。
   section('apps', 'スタディアプリ', [
-    screenItem('portal', 'スタディアプリ ホーム', '英語・数学・古典・漢文・現代文・社会・理科・名作・自作カードから選ぶ'),
+    screenItem('portal', 'スタディアプリ ホーム', '英語・社会・理科・国語・数学・名作・自作カードから選ぶ'),
     contentItem('home', '英語アプリ', '英検5級〜1級の主要学習', settingsOf(...Object.values(ENGLISH_CONTENT_SETTINGS))),
-    // 数学の歴史のテストは、問題数・正解したら自動で次へ・出題バランスを使う。
-    contentItem('mathMap', '数学アプリ', '単元マップと理解度', settingsOf(QUESTION_TEST, STUDY_MIX)),
-    contentItem('kotenList', '古典アプリ', '古典単語・文法・常識・短文', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
-    contentItem('kanbunHome', '漢文アプリ', '漢語・漢文法・漢文常識・返り点', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
-    // 現代文は設定の値を使わないので、押すとアプリのホームがそのまま開く。
-    screenItem('gendaiHome', '現代文アプリ', '評論・小説・随筆の読み方のルールと読解問題'),
     // 社会・理科は、重要語句の暗記（カード）と語句テスト・演習（基礎・標準・入試）を使う。
     contentItem('socialHome', '社会アプリ', '地理・歴史・公民の要点・重要語句・演習', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
     contentItem('scienceHome', '理科アプリ', '1〜3年の要点・重要語句・演習', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
+    // 国語アプリの中に 現代文・古文・漢文 を置く。設定は古文・漢文の行で、それぞれ変える。
+    screenItem('kokugoHome', '国語アプリ', '現代文・古文・漢文から選ぶ'),
+    // 現代文は設定の値を使わないので、押すとホームがそのまま開く。
+    screenItem('gendaiHome', '国語・現代文', '評論・小説・随筆の読み方のルールと読解問題'),
+    contentItem('kotenList', '国語・古文', '古典単語・文法・常識・短文', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
+    contentItem('kanbunHome', '国語・漢文', '漢語・漢文法・漢文常識・返り点', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
+    // 数学の歴史のテストは、問題数・正解したら自動で次へ・出題バランスを使う。
+    contentItem('mathMap', '数学アプリ', '単元マップと理解度', settingsOf(QUESTION_TEST, STUDY_MIX)),
     // 本文の語は、英語の作品なら英単語、古典・漢文の作品なら古典単語・漢語の暗記で学ぶ。
     contentItem('literatureLibrary', '名作に親しむ', '英語・古典・漢文の朗読', settingsOf(READ_ALOUD, WORD_STUDY, CARD_STUDY, STUDY_MIX)),
   ]),

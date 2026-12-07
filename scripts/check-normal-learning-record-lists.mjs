@@ -120,12 +120,12 @@ const home = await readFile(path.join(ROOT, 'src/screens/Home.jsx'), 'utf8')
 const kotenHome = sources.get('src/screens/KotenList.jsx')
 const kanbunHome = await readFile(path.join(ROOT, 'src/screens/KanbunHome.jsx'), 'utf8')
 assert.match(home, /screen: 'phrases'/, '英語アプリから熟語・構文へ進めません')
-assert.match(kotenHome, /navigate\('kotenGrammar'\)/, '古典アプリから古文文法へ進めません')
-assert.match(kotenHome, /navigate\('kotenCulture'\)/, '古典アプリから古文常識へ進めません')
+assert.match(kotenHome, /navigate\('kotenGrammar'\)/, '古文のホームから古文文法へ進めません')
+assert.match(kotenHome, /navigate\('kotenCulture'\)/, '古文のホームから古文常識へ進めません')
 for (const domain of ['vocab', 'grammar', 'culture']) {
   assert.ok(
     kanbunHome.includes(`navigate('kanbunCatalog', { domain: '${domain}' })`),
-    `漢文アプリから ${domain} の通常一覧へ進めません`,
+    `漢文のホームから ${domain} の通常一覧へ進めません`,
   )
 }
 

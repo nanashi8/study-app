@@ -35,8 +35,8 @@ export const CUSTOM_CARD_LIMITS = Object.freeze({
 // template は、その教科で登録を始めたときに最初に選ぶテンプレート。
 export const CUSTOM_SUBJECTS = Object.freeze([
   { id: 'english', label: '英語', appScreen: 'home', appLabel: '英語アプリ', emoji: '🦉', color: '#6366f1', template: 'english' },
-  { id: 'koten', label: '古典', appScreen: 'kotenList', appLabel: '古典アプリ', emoji: '📜', color: '#d97706', template: 'koten' },
-  { id: 'kanbun', label: '漢文', appScreen: 'kanbunHome', appLabel: '漢文アプリ', emoji: '📕', color: '#be123c', template: 'kanbun' },
+  { id: 'koten', label: '古典', appScreen: 'kotenList', appLabel: '古文', emoji: '📜', color: '#d97706', template: 'koten' },
+  { id: 'kanbun', label: '漢文', appScreen: 'kanbunHome', appLabel: '漢文', emoji: '📕', color: '#be123c', template: 'kanbun' },
   { id: 'math', label: '数学', appScreen: 'mathMap', appLabel: '数学アプリ', emoji: '📐', color: '#7c3aed', template: 'qa' },
   { id: 'social', label: '社会', appScreen: 'socialHome', appLabel: '社会アプリ', emoji: '🗾', color: '#0f766e', template: 'other' },
   { id: 'science', label: '理科', appScreen: 'scienceHome', appLabel: '理科アプリ', emoji: '🔬', color: '#15803d', template: 'other' },

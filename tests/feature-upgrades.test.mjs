@@ -194,9 +194,10 @@ test('メニューの全教材・個人機能は公開ルートに存在し、�
     [...screenMap.matchAll(/^  ([A-Za-z][A-Za-z0-9]*):/gm)].map((match) => match[1]),
   )
 
-  assert.equal(publicScreens.size, 95)
-  assert.equal(APP_MENU_ITEMS.length, 31)
-  assert.equal(APP_MENU_SCREEN_DESTINATIONS.length, 27)
+  // 2026-12-08、国語アプリのホーム（kokugoHome）で 96。メニューは国語アプリの行で 32 行・画面の行 28。
+  assert.equal(publicScreens.size, 96)
+  assert.equal(APP_MENU_ITEMS.length, 32)
+  assert.equal(APP_MENU_SCREEN_DESTINATIONS.length, 28)
   assert.deepEqual(
     APP_MENU_SCREEN_DESTINATIONS.filter((screen) => !publicScreens.has(screen)),
     [],

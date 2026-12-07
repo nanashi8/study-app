@@ -102,15 +102,14 @@ test('旧ポータルの独立辞書を英語アプリ内へ移し、主要8コ�
     'literature-listening',
   ]
   const normalized = normalizeOrder(legacyOrder)
+  // 2026-12-08 に古典・漢文・現代文を国語アプリにまとめ、英語・社会・理科・国語・数学・名作・自作カードの順にした。
   assert.deepEqual(normalized, [
     'eigo-quest',
-    'koten-quest',
-    'kanbun-quest',
-    'gendai-quest',
-    'literature-listening',
-    'math-quest',
     'social-quest',
     'science-quest',
+    'kokugo-quest',
+    'math-quest',
+    'literature-listening',
     'custom-cards',
   ])
 })

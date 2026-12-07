@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useStore } from '../store/useStore.js'
-import { appHomeForScreen, isAppHomeScreen } from '../lib/appHome.js'
+import { appHomeForScreen, isAppHomeScreen, upperHomeForScreen } from '../lib/appHome.js'
 import { applyRequestedScreenPlace, noteScreenTap } from '../lib/screenScroll.js'
 import { IconButton, cx } from './ui.jsx'
 import { ChevronLeft, Menu } from './Icons.jsx'
@@ -19,6 +19,7 @@ export function AppShell({ children, showGlobalMenu = true }) {
   const openSpeechSettings = useStore((state) => state.openSpeechSettings)
   const goAppHome = useStore((state) => state.goAppHome)
   const goPortal = useStore((state) => state.goPortal)
+  const goHomeScreen = useStore((state) => state.goHomeScreen)
   const menuOpen = useStore((state) => state.speechSettingsOpen)
   const canGoBack = screen !== 'portal' || stackLength > 0
   const scrollAreaRef = useRef(null)
@@ -45,16 +46,19 @@ export function AppShell({ children, showGlobalMenu = true }) {
     globalBack()
   }
 
-  // 中央は「いまいるアプリのホームへ」。アプリのホームにいるときは入口へ戻す。
+  // 中央は「いまいるアプリのホームへ」。アプリのホームにいるときは上のアプリ（古文・漢文・現代文なら国語アプリ）か入口へ戻す。
   // どの画面からでも一度で自分のアプリへ帰れるようにするための共通導線。
   const home = appHomeForScreen(screen, screenParams)
   const atHome = isAppHomeScreen(screen)
-  const homeLabel = atHome ? 'スタディアプリ' : home.label
+  const upper = atHome ? upperHomeForScreen(screen) : null
+  const upperIsPortal = !upper || upper.screen === 'portal'
+  const homeLabel = atHome ? (upper?.label ?? 'スタディアプリ') : home.label
   const goHomeFromBar = () => {
     if (menuOpen || screen === 'portal') return
     // 中央タイトルは現在のアプリへ戻る近道。回答済みの記録は自動保存されるため、
     // QR／コードの保存画面を誤って開かず、アプリホームへ直接移動する。
-    if (atHome) goPortal()
+    if (atHome && upperIsPortal) goPortal()
+    else if (atHome) goHomeScreen(upper.screen)
     else goAppHome()
   }
 
@@ -81,7 +85,7 @@ export function AppShell({ children, showGlobalMenu = true }) {
                 type="button"
                 onClick={goHomeFromBar}
                 disabled={menuOpen || screen === 'portal'}
-                aria-label={atHome ? 'スタディアプリの入口へ' : `${home.label}のホームへ`}
+                aria-label={atHome ? (upperIsPortal ? 'スタディアプリの入口へ' : `${upper.label}のホームへ`) : `${home.label}のホームへ`}
                 data-global-home-button
                 className="min-w-0 flex-1 truncate rounded-full px-2 py-1 text-center text-xs font-extrabold tracking-wide text-brand-700 active:bg-brand-50 disabled:text-ink/45 disabled:active:bg-transparent"
               >

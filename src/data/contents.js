@@ -26,52 +26,6 @@ export const CONTENTS = [
     status: 'available',
   },
   {
-    id: 'koten-quest',
-    title: '古典アプリ',
-    subtitle: '古典単語・古典文法・古典常識を暗記・テスト',
-    emoji: '📜',
-    color: '#d97706',
-    screen: 'kotenList',
-    status: 'available',
-  },
-  {
-    id: 'kanbun-quest',
-    title: '漢文アプリ',
-    subtitle: '漢語・漢文法・漢文常識と返り点を暗記・テスト',
-    emoji: '📕',
-    color: '#be123c',
-    screen: 'kanbunHome',
-    status: 'available',
-  },
-  {
-    // 現代文の読み方：6つの段階のルールを、書き下ろしの本文を読んで解く問題で身につける。
-    id: 'gendai-quest',
-    title: '現代文アプリ',
-    subtitle: '評論・小説・随筆の読み方のルールを、本文を読んで解きながら身につける',
-    emoji: '📝',
-    color: '#0369a1',
-    screen: 'gendaiHome',
-    status: 'available',
-  },
-  {
-    id: 'literature-listening',
-    title: '名作に親しむ',
-    subtitle: '間で区切った原文と訳を一対ずつ交互に聴く',
-    emoji: '🎙️',
-    color: '#0f766e',
-    screen: 'literatureLibrary',
-    status: 'available',
-  },
-  {
-    id: 'math-quest',
-    title: '数学アプリ',
-    subtitle: '数えることから数IIIまで・歴史と図で学び、入試問題で演習する',
-    emoji: '📐',
-    color: '#7c3aed',
-    screen: 'mathMap',
-    status: 'available',
-  },
-  {
     id: 'social-quest',
     title: '社会アプリ',
     subtitle: '地理・歴史・公民を単元ごとに学び、基礎〜入試の問題で演習する',
@@ -90,6 +44,34 @@ export const CONTENTS = [
     status: 'available',
   },
   {
+    // 現代文・古文・漢文は、国語アプリの中に置く（2026-12-08）。それぞれのホームは国語アプリのホームから開く。
+    id: 'kokugo-quest',
+    title: '国語アプリ',
+    subtitle: '現代文・古文・漢文を、読み方のルール・単語・文法・常識で学ぶ',
+    emoji: '📚',
+    color: '#b45309',
+    screen: 'kokugoHome',
+    status: 'available',
+  },
+  {
+    id: 'math-quest',
+    title: '数学アプリ',
+    subtitle: '数えることから数IIIまで・歴史と図で学び、入試問題で演習する',
+    emoji: '📐',
+    color: '#7c3aed',
+    screen: 'mathMap',
+    status: 'available',
+  },
+  {
+    id: 'literature-listening',
+    title: '名作に親しむ',
+    subtitle: '間で区切った原文と訳を一対ずつ交互に聴く',
+    emoji: '🎙️',
+    color: '#0f766e',
+    screen: 'literatureLibrary',
+    status: 'available',
+  },
+  {
     // 自分で作るカード。テンプレートで登録し、教科・カテゴリーごとに暗記・テストする（教科を選んだカードは、その教科のアプリにも出る）。
     id: 'custom-cards',
     title: '自作カード',
@@ -100,6 +82,10 @@ export const CONTENTS = [
     status: 'available',
   },
 ]
+
+// 国語アプリにまとめる前に、ポータルへ単独で並んでいたタイル（古典・漢文・現代文）。
+// 保存された並びにこれがあれば、新しい既定の並びへ一度だけ移す（store の normalizeOrder）。
+export const RETIRED_CONTENT_IDS = Object.freeze(['koten-quest', 'kanbun-quest', 'gendai-quest'])
 
 export const CONTENTS_BY_ID = Object.fromEntries(CONTENTS.map((c) => [c.id, c]))
 

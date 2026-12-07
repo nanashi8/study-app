@@ -2,11 +2,27 @@
 // 上部バーの「◯◯アプリへ」と、履歴が無いときの戻り先に使う。
 // 履歴を持たずに開いた画面（メニューから直接など）でも、必ず自分のアプリの
 // ホームへ帰れるようにするための対応表。
+// parent … そのアプリを中に置く上のアプリ（古文・漢文・現代文は国語アプリの中）。
+//          ホームにいるとき、上部バーと履歴のない戻り先は、入口ではなく上のアプリのホームへ向かう。
 export const APP_HOMES = [
+  {
+    id: 'kokugo',
+    screen: 'kokugoHome',
+    label: '国語アプリ',
+    screens: ['kokugoHome'],
+  },
+  {
+    id: 'gendai',
+    screen: 'gendaiHome',
+    label: '現代文',
+    parent: 'kokugo',
+    screens: ['gendaiHome', 'gendaiRules', 'gendaiLesson'],
+  },
   {
     id: 'koten',
     screen: 'kotenList',
-    label: '古典アプリ',
+    label: '古文',
+    parent: 'kokugo',
     screens: [
       'kotenList', 'kotenStudy', 'kotenQuiz', 'kotenWordDetail',
       'kotenInterpretationList', 'kotenInterpretationPrep', 'kotenInterpretationQuiz',
@@ -17,17 +33,12 @@ export const APP_HOMES = [
   {
     id: 'kanbun',
     screen: 'kanbunHome',
-    label: '漢文アプリ',
+    label: '漢文',
+    parent: 'kokugo',
     screens: [
       'kanbunHome', 'kanbunCatalog', 'kanbunStudy', 'kanbunQuiz',
       'kanbunKundoku', 'kanbunKundokuQuiz',
     ],
-  },
-  {
-    id: 'gendai',
-    screen: 'gendaiHome',
-    label: '現代文アプリ',
-    screens: ['gendaiHome', 'gendaiRules', 'gendaiLesson'],
   },
   {
     id: 'math',
@@ -98,6 +109,18 @@ export function appHomeForScreen(screen, params = null) {
   return { id: home.id, screen: home.screen, label: home.label }
 }
 
+/**
+ * アプリのホームにいるとき、上部バーで戻る先。上のアプリ（parent）があればそのホーム、なければ入口のスタディアプリ。
+ * ホームでない画面では null。
+ */
+export function upperHomeForScreen(screen) {
+  if (screen === 'portal') return null
+  const home = HOME_BY_SCREEN.get(screen)
+  if (!home || home.screen !== screen) return null
+  const parent = HOME_BY_ID.get(home.parent)
+  return parent ? { id: parent.id, screen: parent.screen, label: parent.label } : PORTAL_HOME
+}
+
 /** その画面自身が、アプリのホームかどうか。 */
 export function isAppHomeScreen(screen) {
   return screen === 'portal' || APP_HOMES.some((home) => home.screen === screen)
@@ -110,5 +133,5 @@ export function isAppHomeScreen(screen) {
 export function fallbackDestination(screen, params = null) {
   if (screen === 'portal') return null
   const home = appHomeForScreen(screen, params)
-  return home.screen === screen ? PORTAL_HOME.screen : home.screen
+  return home.screen === screen ? (upperHomeForScreen(screen) ?? PORTAL_HOME).screen : home.screen
 }

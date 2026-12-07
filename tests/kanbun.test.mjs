@@ -143,12 +143,12 @@ test('返り点ドリルはレ点・一二点・上下点・甲乙点・天地�
   }
 })
 
-test('トップメニューは古典と漢文を別アプリとして公開し、漢文の暗記・テスト画面を接続する', () => {
-  const koten = CONTENTS.find((content) => content.id === 'koten-quest')
-  const kanbun = CONTENTS.find((content) => content.id === 'kanbun-quest')
-  assert.equal(koten?.screen, 'kotenList')
-  assert.equal(kanbun?.screen, 'kanbunHome')
-  assert.notEqual(koten.screen, kanbun.screen)
+test('古文と漢文を国語アプリの中に別の入口として置き、漢文の暗記・テスト画面を接続する', () => {
+  // 2026-12-08 から、ポータルには国語アプリを置き、その中に現代文・古文・漢文を並べる。
+  assert.equal(CONTENTS.find((content) => content.id === 'kokugo-quest')?.screen, 'kokugoHome')
+  const kokugo = readFileSync(new URL('../src/screens/KokugoHome.jsx', import.meta.url), 'utf8')
+  assert.match(kokugo, /label: '古文', screen: 'kotenList'/)
+  assert.match(kokugo, /label: '漢文', screen: 'kanbunHome'/)
   assert.ok(APP_MENU_SCREEN_DESTINATIONS.includes('kotenList'))
   assert.ok(APP_MENU_SCREEN_DESTINATIONS.includes('kanbunHome'))
 

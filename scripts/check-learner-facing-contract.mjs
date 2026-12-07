@@ -443,14 +443,15 @@ if (actualMenuSections.join(',') !== expectedMenuSections.join(',')) {
   errors.push(`メニューの見出しが不一致: ${actualMenuSections.join(',')}`)
 }
 const menuSectionCounts = APP_MENU_SECTIONS.map((section) => section.items.length)
-if (menuSectionCounts.join(',') !== '9,9,6,1,4,2') {
+// 2026-12-08、国語アプリの行で「スタディアプリ」の節が 10 行、全 32 行になった（requests/2026-12-08-kokugo-app.json）。
+if (menuSectionCounts.join(',') !== '10,9,6,1,4,2') {
   errors.push(`メニューの項目数が不一致: ${menuSectionCounts.join(',')}`)
 }
 const appHomeEntry = APP_MENU_ITEMS.find((item) => item.kind === 'screen' && item.screen === 'portal')
 if (appHomeEntry?.label !== 'スタディアプリ ホーム') {
   errors.push('メニューからスタディアプリ ホームを直接開けない')
 }
-if (APP_MENU_ITEMS.length !== 31) errors.push(`メニューが全31項目ではない: ${APP_MENU_ITEMS.length}`)
+if (APP_MENU_ITEMS.length !== 32) errors.push(`メニューが全32項目ではない: ${APP_MENU_ITEMS.length}`)
 if (new Set(APP_MENU_SCREEN_DESTINATIONS).size !== APP_MENU_SCREEN_DESTINATIONS.length) {
   errors.push('メニューに重複した画面入口がある')
 }

@@ -82,10 +82,10 @@ test('アプリの中の画面は、そのアプリのホームへ帰る', () =>
   assert.equal(appHomeForScreen('mathSolve').screen, 'mathMap')
   assert.equal(appHomeForScreen('literatureReader').screen, 'literatureLibrary')
   assert.equal(appHomeForScreen('settings').screen, PORTAL_HOME.screen)
-  // ホームにいるときは入口へ戻す
+  // ホームにいるときは上のアプリ（古文・漢文・現代文は国語アプリ）、なければ入口へ戻す
   for (const home of APP_HOMES) {
     assert.ok(isAppHomeScreen(home.screen))
-    assert.equal(fallbackDestination(home.screen), 'portal')
+    assert.equal(fallbackDestination(home.screen), home.parent ? 'kokugoHome' : 'portal')
   }
 })
 
@@ -99,6 +99,8 @@ test('履歴が無い画面の戻るは、そのアプリのホームへ行く',
       ['kanbunStudy', 'kanbunHome'],
       ['mathSolve', 'mathMap'],
       ['home', 'portal'],
+      ['kotenList', 'kokugoHome'],
+      ['kokugoHome', 'portal'],
     ]) {
       useStore.setState({ screen, params: {}, stack: [] })
       useStore.getState().back()
@@ -151,12 +153,14 @@ test('共通バーのアプリ名は保存画面を開かず、いまのアプ�
   const handlerStart = shell.indexOf('const goHomeFromBar')
   const handlerEnd = shell.indexOf('\n\n  return', handlerStart)
   const handler = shell.slice(handlerStart, handlerEnd)
-  assert.match(handler, /if \(atHome\) goPortal\(\)/)
+  // ホームにいるときは上のアプリ（古文・漢文・現代文なら国語アプリ）、なければ入口へ。
+  assert.match(handler, /if \(atHome && upperIsPortal\) goPortal\(\)/)
+  assert.match(handler, /else if \(atHome\) goHomeScreen\(upper\.screen\)/)
   assert.match(handler, /else goAppHome\(\)/)
   assert.doesNotMatch(handler, /requiresProgressSaveConfirmation|openSpeechSettings/)
 })
 
-test('漢文の暗記・テスト中も上部の「漢文アプリ」から直接ホームへ戻れる', () => {
+test('漢文の暗記・テスト中も上部の「漢文」から直接ホームへ戻れる', () => {
   const original = useStore.getState()
   try {
     for (const screen of ['kanbunStudy', 'kanbunQuiz', 'kanbunKundokuQuiz']) {
@@ -166,7 +170,7 @@ test('漢文の暗記・テスト中も上部の「漢文アプリ」から直�
         stack: [{ screen: 'kanbunHome', params: {} }],
         speechSettingsOpen: false,
       })
-      assert.equal(appHomeForScreen(screen).label, '漢文アプリ')
+      assert.equal(appHomeForScreen(screen).label, '漢文')
       useStore.getState().goAppHome()
       assert.equal(useStore.getState().screen, 'kanbunHome', screen)
       assert.deepEqual(useStore.getState().stack, [], screen)

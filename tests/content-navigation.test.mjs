@@ -6,25 +6,22 @@ import { CONTENTS, DEFAULT_CONTENT_ORDER } from '../src/data/contents.js'
 
 test('主要コンテンツは指定順を保ち、英語アプリから英和辞書と語源へ直接進める', async () => {
   assert.deepEqual(DEFAULT_CONTENT_ORDER, [
+    // 2026-12-08 に古典・漢文・現代文を国語アプリにまとめ、英語・社会・理科・国語・数学・名作・自作カードの順にした。
     'eigo-quest',
-    'koten-quest',
-    'kanbun-quest',
-    'gendai-quest',
-    'literature-listening',
-    'math-quest',
     'social-quest',
     'science-quest',
+    'kokugo-quest',
+    'math-quest',
+    'literature-listening',
     'custom-cards',
   ])
   assert.deepEqual(CONTENTS.map((item) => item.title), [
     '英語アプリ',
-    '古典アプリ',
-    '漢文アプリ',
-    '現代文アプリ',
-    '名作に親しむ',
-    '数学アプリ',
     '社会アプリ',
     '理科アプリ',
+    '国語アプリ',
+    '数学アプリ',
+    '名作に親しむ',
     '自作カード',
   ])
   // 自作カードは、どの教科のカードも並べる入口（教科・カテゴリーの一覧）を開く。

@@ -97,7 +97,7 @@ export function GendaiHomeScreen() {
 
   return (
     <div className="pb-8">
-      <ScreenHeader title="現代文アプリ" subtitle="読み方のルールを、本文を読んで解きながら身につける" color={GENDAI_COLOR} />
+      <ScreenHeader title="現代文" subtitle="読み方のルールを、本文を読んで解きながら身につける" color={GENDAI_COLOR} />
 
       <div className="space-y-4 px-4 pt-3">
         <GendaiCourseSwitch courseId={courseId} onChange={setCourseId} />

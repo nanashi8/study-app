@@ -51,7 +51,7 @@ const detailDisplays = [
   'src/components/LevelPicker.jsx',
   'src/screens/Diagnostic.jsx',
   'src/screens/EtymologyPack.jsx',
-  // 漢文アプリのホームは英語アプリのホームと同じくコンテンツを選ぶだけの画面。進み具合は各コンテンツのトップで示す。
+  // 漢文のホーム（国語アプリの中）は英語アプリのホームと同じくコンテンツを選ぶだけの画面。進み具合は各コンテンツのトップで示す。
   'src/screens/KotenList.jsx',
   'src/screens/ReadingPrep.jsx',
   'src/screens/RootDetail.jsx',

@@ -56,7 +56,7 @@ import {
   recordLearningEvents,
   reviseLearningEventCorrect,
 } from '../lib/learningAnalytics.js'
-import { DEFAULT_CONTENT_ORDER } from '../data/contents.js'
+import { DEFAULT_CONTENT_ORDER, RETIRED_CONTENT_IDS } from '../data/contents.js'
 import {
   BATTLE_THEMES,
   battleThemeById,
@@ -192,8 +192,9 @@ const today = (timestamp = Date.now()) => localDayIndexAt(timestamp)
 // 保存済みのポータル並び順を正規化：既知のidだけ残し、未登場の新コンテンツを補う。
 // 旧ポータルに独立していた英和辞書は英語アプリ内へ移したため、その旧IDを含む保存値は
 // 新しい主要6コンテンツの学習順へ一度だけ移行する。移行後のユーザー並べ替えは保持する。
+// 古典・漢文・現代文を国語アプリへまとめたとき（2026-12-08）も、その旧IDを含む保存値は新しい既定の並びへ一度だけ移す。
 export function normalizeOrder(order) {
-  if (Array.isArray(order) && order.includes('eigo-dict')) {
+  if (Array.isArray(order) && ['eigo-dict', ...RETIRED_CONTENT_IDS].some((id) => order.includes(id))) {
     return [...DEFAULT_CONTENT_ORDER]
   }
   const known = new Set(DEFAULT_CONTENT_ORDER)
@@ -761,7 +762,7 @@ export const useStore = create(
             )
           }
           // 履歴なしで開いた画面は、そのアプリのホームへ戻す
-          // （英語なら英語アプリ、古典なら古典アプリ）。
+          // （英語なら英語アプリ、古文なら古文のホーム、古文のホームなら国語アプリ）。
           if (!st.stack.length) {
             const destination = fallbackDestination(st.screen, st.params)
             return destination ? freshNavigationState(destination) : {}

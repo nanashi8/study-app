@@ -379,9 +379,9 @@ export function KotenListScreen() {
     )
   }
 
-  // 古典アプリのホーム。英語アプリのホームと同じく、学ぶ内容（コンテンツ）を選ぶ。
+  // 古文のホーム（国語アプリの中）。英語アプリのホームと同じく、学ぶ内容（コンテンツ）を選ぶ。
   return (
-    <ContentMenu title="古典アプリ" data-koten-home-menu>
+    <ContentMenu eyebrow="国語アプリ" title="古文" data-koten-home-menu>
       <ContentMenuSection title="コンテンツを選ぶ" data-koten-mode-group>
         <ContentMenuButton
           icon={Book}

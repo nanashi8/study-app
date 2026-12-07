@@ -180,11 +180,11 @@ for (const item of KANBUN_GRAMMAR) {
 }
 assert.equal(patternReturnMarkCount, 111, '句法の形の返り点の数が監査基準と不一致です')
 
-const kotenTile = CONTENTS.find((content) => content.id === 'koten-quest')
-const kanbunTile = CONTENTS.find((content) => content.id === 'kanbun-quest')
-assert.equal(kotenTile?.screen, 'kotenList')
-assert.equal(kanbunTile?.screen, 'kanbunHome')
-assert.notEqual(kotenTile.screen, kanbunTile.screen)
+// 2026-12-08 から、古文・漢文はポータルの国語アプリの中に別の入口として置く（requests/2026-12-08-kokugo-app.json）。
+assert.equal(CONTENTS.find((content) => content.id === 'kokugo-quest')?.screen, 'kokugoHome', '国語アプリがポータルにありません')
+const kokugoSource = readFileSync(new URL('../src/screens/KokugoHome.jsx', import.meta.url), 'utf8')
+assert.match(kokugoSource, /label: '古文', screen: 'kotenList'/, '国語アプリに古文の入口がありません')
+assert.match(kokugoSource, /label: '漢文', screen: 'kanbunHome'/, '国語アプリに漢文の入口がありません')
 for (const screen of ['kotenList', 'kanbunHome']) {
   assert.ok(APP_MENU_SCREEN_DESTINATIONS.includes(screen), `${screen}: メニュー未接続`)
 }

@@ -14,13 +14,13 @@ import {
   Refresh,
 } from '../components/Icons.jsx'
 
-// 漢文アプリのホーム。英語アプリのホームと同じく、学ぶ内容（コンテンツ）を選ぶだけの画面にする。
+// 漢文のホーム（国語アプリの中）。英語アプリのホームと同じく、学ぶ内容（コンテンツ）を選ぶだけの画面にする。
 // 今日の復習・単語帳・分野のカードは、それぞれのコンテンツのトップ（漢語・漢文法・漢文常識・返り点）に置く。
 export function KanbunHomeScreen() {
   const navigate = useStore((state) => state.navigate)
 
   return (
-    <ContentMenu title="漢文アプリ" data-kanbun-home-menu>
+    <ContentMenu eyebrow="国語アプリ" title="漢文" data-kanbun-home-menu>
       <ContentMenuSection title="コンテンツを選ぶ" data-kanbun-mode-group>
         <ContentMenuButton
           icon={Book}

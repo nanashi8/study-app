@@ -74,6 +74,8 @@ test('値を持つ教材は、メニューの教材の行と画面の持ち主�
     'wordRequests',
     // 現代文アプリは設定の値を使わない（読み上げ・暗記カードがない）。
     'gendaiHome', 'gendaiRules', 'gendaiLesson',
+    // 国語アプリのホームは、現代文・古文・漢文を選ぶだけ。
+    'kokugoHome',
   ]
   for (const route of routes) {
     assert.ok(

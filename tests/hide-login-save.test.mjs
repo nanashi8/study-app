@@ -24,16 +24,17 @@ const AUTH_STATES = [
   ['ログイン中', { status: 'in', user: { uid: 'hidden-login-test', email: EMAIL } }],
 ]
 
-// 直す前の全28行から「ログイン・保存」の1行だけを外した27行に、社会・理科アプリと出典の3行（2026-09-29）、基礎長文の1行（2026-10-28）を足し、出典の1行と区切り（2026-11-04 利用者の指示で出典の表示を削除）を外した30行。ほかの行は1つも消さない。
+// 直す前の全28行から「ログイン・保存」の1行だけを外した27行に、社会・理科アプリと出典の3行（2026-09-29）、基礎長文の1行（2026-10-28）を足し、出典の1行と区切り（2026-11-04 利用者の指示で出典の表示を削除）を外した30行。2026-12-08 に国語アプリの行を足し、並びを 英語・社会・理科・国語（現代文・古文・漢文）・数学・名作 にした。ほかの行は1つも消さない。
 const EXPECTED_ROWS = [
   ['apps', 'portal', 'スタディアプリ ホーム'],
   ['apps', 'home', '英語アプリ'],
-  ['apps', 'mathMap', '数学アプリ'],
-  ['apps', 'kotenList', '古典アプリ'],
-  ['apps', 'kanbunHome', '漢文アプリ'],
-  ['apps', 'gendaiHome', '現代文アプリ'],
   ['apps', 'socialHome', '社会アプリ'],
   ['apps', 'scienceHome', '理科アプリ'],
+  ['apps', 'kokugoHome', '国語アプリ'],
+  ['apps', 'gendaiHome', '国語・現代文'],
+  ['apps', 'kotenList', '国語・古文'],
+  ['apps', 'kanbunHome', '国語・漢文'],
+  ['apps', 'mathMap', '数学アプリ'],
   ['apps', 'literatureLibrary', '名作に親しむ'],
   ['english', 'vocabLevels', '英単語'],
   ['english', 'vocabSearch', '英和辞書'],
@@ -161,7 +162,7 @@ after(async () => {
   await vite?.close()
 })
 
-test('メニューの台帳に「ログイン・保存」の行がなく、ほかの30行はそのまま残る', () => {
+test('メニューの台帳に「ログイン・保存」の行がなく、ほかの行はそのまま残る', () => {
   assert.deepEqual(APP_MENU_SECTIONS.map(({ id, label }) => [id, label]), [
     ['apps', 'スタディアプリ'],
     ['english', '英語の学習'],
@@ -200,7 +201,7 @@ for (const [name, state] of AUTH_STATES) {
       assert.ok(!text.includes(EMAIL), 'ログイン中のメールアドレスを出さない')
       assert.doesNotMatch(html, /data-menu-account-entry|data-menu-action="account"|data-menu-account-panel/)
 
-      // 全30行がそのまま並ぶ。
+      // 全行がそのまま並ぶ。
       const labels = [...html.matchAll(/<strong[^>]*>([^<]+)<\/strong>/g)].map((match) => unescapeHtml(match[1]))
       for (const [, , label] of EXPECTED_ROWS) assert.ok(labels.includes(label), `${label} の行がない`)
       assert.equal((html.match(/ data-menu-item="true"/g) ?? []).length, EXPECTED_ROWS.length)
@@ -226,7 +227,7 @@ test('アカウントの表示とログイン画面は、どこからも開け�
   assert.ok(!existsSync(join(ROOT, 'src/screens/Login.jsx')))
   const screenMap = app.slice(app.indexOf('const SCREENS = {'), app.indexOf('// 全公開画面'))
   const routes = [...screenMap.matchAll(/^ {2}([A-Za-z][A-Za-z0-9]*):/gm)].map((match) => match[1])
-  assert.equal(routes.length, 95) // 現代文アプリの3画面で 95（2026-12-04）、 出典の画面を外して 91 から 90（2026-11-04）、文法の実力診断の画面で 91（2026-11-13）、語形変化の学習ページで 92（2026-11-26）
+  assert.equal(routes.length, 96) // 国語アプリのホームで 96（2026-12-08）、現代文アプリの3画面で 95（2026-12-04）、 出典の画面を外して 91 から 90（2026-11-04）、文法の実力診断の画面で 91（2026-11-13）、語形変化の学習ページで 92（2026-11-26）
   assert.ok(!routes.includes('login'))
   assert.doesNotMatch(app, /LoginScreen|screens\/Login/)
 

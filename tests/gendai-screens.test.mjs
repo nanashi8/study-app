@@ -1,6 +1,6 @@
 // 現代文アプリの画面の確認（依頼台帳 requests/2026-12-04-gendai-reading.json の screens-and-records、
 // requests/2026-12-05-gendai-exam-courses.json の screens）。375px の幅の Chromium で動かし、次を確かめる。
-//   入口   … ポータルに「現代文アプリ」が並び、押すとアプリのホームが開く。高校入試・大学入試のコースを切り替えると、
+//   入口   … ポータルの「国語アプリ」から「現代文」を押すとホームが開く（2026-12-08 に国語アプリの中へ）。高校入試・大学入試のコースを切り替えると、
 //            そのコースの入試の型ごとの本文・進み具合・ルールへの入口が並ぶ。
 //   ルール … 7つの段階のルールが（使う合図の欄なしで）コースごとに並び、段階で絞り込め、ルールから、そのコースの問題の本文へ移れる。
 //   問題   … 全23本で、本文は全文・傍線部・空欄・段落番号・本文の前の説明・文章の見出し・資料が並び、
@@ -151,9 +151,11 @@ after(async () => {
 })
 
 
-test('ポータルに「現代文アプリ」が並び、押すとアプリのホームが開き、高校入試・大学入試のコースを切り替えると、そのコースの本文とルールの入口が並ぶ', async () => {
+test('ポータルの「国語アプリ」から「現代文」を押すとホームが開き、高校入試・大学入試のコースを切り替えると、そのコースの本文とルールの入口が並ぶ', async () => {
   await open('portal')
-  await page.getByRole('button', { name: /現代文アプリ/ }).first().click()
+  await page.getByRole('button', { name: /国語アプリ/ }).first().click()
+  await waitScreen('kokugoHome')
+  await page.click('[data-kokugo-entry="gendai"]')
   await waitScreen('gendaiHome')
   assert.equal(await page.locator('[data-gendai-course]').count(), 2)
   for (const course of GENDAI_COURSES) {

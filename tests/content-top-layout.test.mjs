@@ -65,8 +65,9 @@ test('古典・漢文のアプリのホームはコンテンツを選ぶだけ�
   }
   const koten = read('src/screens/KotenList.jsx')
   const kanbun = read('src/screens/KanbunHome.jsx')
-  for (const [source, title] of [[koten, '古典アプリ'], [kanbun, '漢文アプリ']]) {
-    assert.ok(source.includes(`<ContentMenu title="${title}"`), title)
+  // 2026-12-08 から古文・漢文は国語アプリの中に置く。
+  for (const [source, title] of [[koten, '古文'], [kanbun, '漢文']]) {
+    assert.ok(source.includes(`<ContentMenu eyebrow="国語アプリ" title="${title}"`), title)
     assert.match(source, /<ContentMenuSection title="コンテンツを選ぶ"/, title)
     // 以前のグラデーションのヒーローと、画面ごとの「スタディアプリ」へ戻るボタンは置かない（上部の共通バーが担う）。
     assert.doesNotMatch(source, /rounded-b-\[2\.5rem\]|goPortal|SpeechSettingsButton/, title)
