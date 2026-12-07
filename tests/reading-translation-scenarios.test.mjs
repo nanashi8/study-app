@@ -300,7 +300,7 @@ test('長文画面は語句ごとの直訳を英語の真下に出し、講師�
   assert.doesNotMatch(source, /speakBlockPair|learnerPhrasePairsForBlock/)
   assert.doesNotMatch(source, /フレーズ内の文法|一文の構文解説/)
   assert.match(source, /title:\s*'長文・全文'/)
-  assert.match(source, /<SpeakerWave size=\{14\} \/> 全文を読み上げ/)
+  assert.match(source, /<SpeakerWave size=\{13\} \/> 全文を読み上げ/)
   assert.doesNotMatch(
     source,
     /講師音声|chunkSpeechItems|playChunks|speakReviewedPhrasePair|japanesePhraseSpeechText/,

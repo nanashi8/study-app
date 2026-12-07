@@ -18,7 +18,9 @@ import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { dismissSpeechPlayer, playSpeechItems } from '../lib/speech-player.js'
 import { analyzeBasicReadingSentence, basicReadingWordMeaning } from '../lib/basicReadingSentence.js'
 import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
-import { LayeredReadingText, ReadingViewTabs, readReadingView } from '../components/LayeredReadingText.jsx'
+import { LayeredReadingText } from '../components/LayeredReadingText.jsx'
+import { ReadingSteps, ReadingStepTool, readReadingStep } from '../components/ReadingSteps.jsx'
+import { BasicReadingPrepPanel } from './BasicReadingPrep.jsx'
 import { readingKeypointFor } from '../data/reading-keypoints.js'
 import { readingLiteralUnits } from '../data/reading-literal/index.js'
 import { readingPhraseAt } from '../data/reading-phrase-taps.js'
@@ -26,7 +28,7 @@ import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, Chip, IconButton, cx } from '../components/ui.jsx'
-import { ArrowRight, BookOpen, Close, Lightbulb, Refresh, SpeakerWave } from '../components/Icons.jsx'
+import { ArrowRight, Close, Refresh, SpeakerWave } from '../components/Icons.jsx'
 
 const draftKey = (passageId) => `study-app:basic-reading:v1:${passageId}`
 
@@ -63,15 +65,6 @@ function SentenceNumber({ number }) {
     >
       {number}
     </span>
-  )
-}
-
-function StepTitle({ step, children }) {
-  return (
-    <h2 className="flex items-center gap-2 px-1 font-display text-base font-extrabold text-ink">
-      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-500 text-xs font-black text-white">{step}</span>
-      {children}
-    </h2>
   )
 }
 
@@ -160,26 +153,30 @@ function RuleQuestion({ passage, lesson, index, answer, checked, onChoose }) {
 }
 
 // 次の長文へ進むと同じ画面のまま params だけが変わるので、長文ごとに中身を作り直す。
-export function BasicReadingLessonScreen() {
+export function BasicReadingLessonScreen({ defaultStep = 'words' }) {
   const passageId = useStore((state) => state.params.passageId)
-  return <BasicReadingLesson key={passageId ?? ''} passageId={passageId} />
+  return <BasicReadingLesson key={passageId ?? ''} passageId={passageId} defaultStep={defaultStep} />
 }
 
-function BasicReadingLesson({ passageId }) {
+// 「準備して読む」（basicReadingPrep）は、同じ学習の画面を①準備の段から開く。
+export function BasicReadingPrepScreen() {
+  return <BasicReadingLessonScreen defaultStep="prep" />
+}
+
+function BasicReadingLesson({ passageId, defaultStep }) {
   const navigate = useStore((state) => state.navigate)
   const back = useStore((state) => state.back)
-  const params = useStore((state) => state.params)
   const markReadingDone = useStore((state) => state.markReadingDone)
   const recordContentQuizResult = useStore((state) => state.recordContentQuizResult)
   const recordSkillResult = useStore((state) => state.recordSkillResult)
   const settings = useContentSettings()
   const passage = getBasicReadingPassage(passageId)
-  // 本文の見え方（4段）は params に置き、語の詳細などから戻ったときも同じ段で読み続ける。
-  const [view, setView] = useScreenParam('readingView', readReadingView)
+  // 段（①準備〜⑥ルールの問題）は params に置き、語の詳細などから戻ったときも同じ段で読み続ける。
+  const [step, setStep] = useScreenParam('readingView', (value) => readReadingStep(value, defaultStep))
+  const scrollRef = useRef(null)
   const initial = useRef(readDraft(passageId)).current
   const [answers, setAnswers] = useState(initial.answers)
   const [checked, setChecked] = useState(initial.checked)
-  const questionsRef = useRef(null)
 
   useEffect(() => {
     if (passage) writeDraft(passage.id, { answers, checked })
@@ -211,10 +208,7 @@ function BasicReadingLesson({ passageId }) {
   }
 
   const check = () => {
-    if (!answeredAll) {
-      questionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      return
-    }
+    if (!answeredAll) return
     setChecked(true)
     markReadingDone(passage.id)
     for (const lesson of lessons) {
@@ -227,7 +221,7 @@ function BasicReadingLesson({ passageId }) {
   const retry = () => {
     setAnswers({})
     setChecked(false)
-    questionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (scrollRef.current) scrollRef.current.scrollTop = 0
   }
 
   const readAloud = () => playSpeechItems(
@@ -259,108 +253,88 @@ function BasicReadingLesson({ passageId }) {
         <Chip color={level.color}>英検{level.label}</Chip>
       </header>
 
-      {/* relative：問題の sr-only の見出しをこの欄の中に置く。外枠を基準にすると外枠がはみ出し、
-          「ルールの問題へ」などのスクロールで外枠ごと動いて上の帯（戻る・メニュー）が画面の外へ出る。 */}
-      <div className="relative flex-1 space-y-4 overflow-y-auto px-4 pb-6 pt-1" data-return-scroll="basicReadingLesson">
-        <div className="flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-extrabold text-brand-700">{basicReadingThemeLabel(passage)}</span>
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold text-ink/60">{BASIC_READING_KINDS[passage.kind]}</span>
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold text-ink/60">本文 {basicReadingWordCount(passage)}語</span>
-        </div>
-
-        {/* 長文と同じ操作バー：読解の準備（単語・熟語・表現と読解ルール）と、全30ルールへ。 */}
-        <div className="flex flex-wrap items-center gap-2" data-basic-reading-lesson-tools>
-          <button
-            type="button"
-            onClick={() => navigate('basicReadingPrep', { passageId: passage.id, returnTo: params.returnTo })}
-            className="flex items-center gap-1 rounded-full bg-brand-100 px-3 py-1.5 text-xs font-extrabold text-brand-700"
-            data-basic-reading-lesson-prep
-          >
-            <BookOpen size={14} /> 単語・熟語・表現
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('readingRules')}
-            className="flex items-center gap-1 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-extrabold text-sky-700"
-          >
-            <Lightbulb size={14} /> 読解ルール
-          </button>
-        </div>
-
-        <section className="space-y-2">
-          <StepTitle step={1}>本文を読む</StepTitle>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={readAloud}
-              className="flex items-center gap-1 rounded-full bg-brand-100 px-3 py-1.5 text-xs font-extrabold text-brand-700"
-            >
-              <SpeakerWave size={14} /> 全文を読み上げ
-            </button>
-          </div>
-          <ReadingViewTabs view={view} onChange={setView} />
-          <div className="rounded-3xl bg-white p-5 shadow-card" data-basic-reading-passage-text>
-            <LayeredReadingText
-              view={view}
-              onViewChange={setView}
-              paragraphs={paragraphs.map((paragraph) => paragraph.map(({ item, index }) => ({ index, sentence: item })))}
-              analysisFor={(index) => analyzeBasicReadingSentence(passage, index)}
-              literalFor={(index) => readingLiteralUnits(passage.id, index, passage.sentences[index].en)}
-              phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
-              resolveWord={(key) => basicReadingWordMeaning(passage, key)}
-              keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
-              renderNumber={(item) => <SentenceNumber number={item.index + 1} />}
-            />
-          </div>
-        </section>
-
-        <section className="scroll-mt-3 space-y-2" ref={questionsRef}>
-          <StepTitle step={2}>ルールを使って解く</StepTitle>
-          <div className="space-y-3">
-            {lessons.map((lesson, index) => (
-              <RuleQuestion
-                key={lesson.rule}
-                passage={passage}
-                lesson={lesson}
-                index={index}
-                answer={answers[lesson.rule]}
-                checked={checked}
-                onChoose={(value) => choose(lesson.rule, value)}
-              />
-            ))}
-          </div>
-          {checked && (
-            <div className="rounded-2xl bg-brand-50 p-3 text-center" data-basic-reading-score={`${correctCount}/${lessons.length}`}>
-              <p className="font-display text-lg font-extrabold text-brand-700">{correctCount}/{lessons.length}問 正解</p>
-              <p className="text-xs font-bold text-brand-600/70">読んだ長文として記録しました</p>
-            </div>
-          )}
-        </section>
-      </div>
-
-      <div className="shrink-0 border-t border-brand-100 bg-white/90 p-4 backdrop-blur">
-        {checked ? (
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="secondary" className="min-h-12" onClick={retry}>
-              <Refresh size={16} /> 解き直す
-            </Button>
-            <Button
-              className="min-h-12"
-              onClick={() => (nextPassage
-                ? navigate('basicReadingLesson', { passageId: nextPassage.id })
-                : navigate('basicReading', { level: passage.level }))}
-            >
-              {nextPassage ? '次の長文へ' : '級の一覧へ'} <ArrowRight size={18} />
-            </Button>
-          </div>
-        ) : (
-          <Button full size="lg" onClick={check} data-basic-reading-check>
-            {answeredAll ? '答え合わせ' : `ルールの問題へ（${Object.keys(answers).length}/${lessons.length}問）`}
-            <ArrowRight size={18} />
-          </Button>
+      <ReadingSteps
+        step={step}
+        onStepChange={setStep}
+        scrollKey="basicReadingLesson"
+        scrollRef={scrollRef}
+        prep={(
+          <BasicReadingPrepPanel
+            onRead={() => setStep('words')}
+            scrollToTop={() => { if (scrollRef.current) scrollRef.current.scrollTop = 0 }}
+          />
         )}
-      </div>
-
+        tools={(
+          <ReadingStepTool onClick={readAloud}>
+            <SpeakerWave size={13} /> 全文を読み上げ
+          </ReadingStepTool>
+        )}
+        renderText={(view) => (
+          <div className="space-y-2">
+            <div className="flex flex-wrap gap-1.5">
+              <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-extrabold text-brand-700">{basicReadingThemeLabel(passage)}</span>
+              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold text-ink/60">{BASIC_READING_KINDS[passage.kind]}</span>
+              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold text-ink/60">本文 {basicReadingWordCount(passage)}語</span>
+            </div>
+            <div className="rounded-3xl bg-white p-5 shadow-card" data-basic-reading-passage-text>
+              <LayeredReadingText
+                view={view}
+                paragraphs={paragraphs.map((paragraph) => paragraph.map(({ item, index }) => ({ index, sentence: item })))}
+                analysisFor={(index) => analyzeBasicReadingSentence(passage, index)}
+                literalFor={(index) => readingLiteralUnits(passage.id, index, passage.sentences[index].en)}
+                phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
+                resolveWord={(key) => basicReadingWordMeaning(passage, key)}
+                keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
+                renderNumber={(item) => <SentenceNumber number={item.index + 1} />}
+              />
+            </div>
+          </div>
+        )}
+        check={(
+          <section className="relative space-y-3" data-basic-reading-questions>
+            <h2 className="px-1 font-display text-base font-extrabold text-ink">ルールを使って解く</h2>
+            <div className="space-y-3">
+              {lessons.map((lesson, index) => (
+                <RuleQuestion
+                  key={lesson.rule}
+                  passage={passage}
+                  lesson={lesson}
+                  index={index}
+                  answer={answers[lesson.rule]}
+                  checked={checked}
+                  onChoose={(value) => choose(lesson.rule, value)}
+                />
+              ))}
+            </div>
+            {checked ? (
+              <>
+                <div className="rounded-2xl bg-brand-50 p-3 text-center" data-basic-reading-score={`${correctCount}/${lessons.length}`}>
+                  <p className="font-display text-lg font-extrabold text-brand-700">{correctCount}/{lessons.length}問 正解</p>
+                  <p className="text-xs font-bold text-brand-600/70">読んだ長文として記録しました</p>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button variant="secondary" className="min-h-12" onClick={retry}>
+                    <Refresh size={16} /> 解き直す
+                  </Button>
+                  <Button
+                    className="min-h-12"
+                    onClick={() => (nextPassage
+                      ? navigate('basicReadingLesson', { passageId: nextPassage.id })
+                      : navigate('basicReading', { level: passage.level }))}
+                  >
+                    {nextPassage ? '次の長文へ' : '級の一覧へ'} <ArrowRight size={18} />
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <Button full size="lg" disabled={!answeredAll} onClick={check} data-basic-reading-check>
+                {answeredAll ? '答え合わせ' : `答え合わせ（${Object.keys(answers).length}/${lessons.length}問）`}
+                <ArrowRight size={18} />
+              </Button>
+            )}
+          </section>
+        )}
+      />
     </div>
   )
 }

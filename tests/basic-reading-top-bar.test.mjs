@@ -154,11 +154,11 @@ test('級の一覧と級ごとの長文の一覧で、一番下までスクロ�
   assert.deepEqual(problems, [])
 })
 
-test('全50本で、スクロール・ルールの問題へ・答え合わせ・解き直す・4段の切り替え・全611文の語のタップのあとも上の帯が見える', async () => {
+test('全50本で、スクロール・ルールの問題へ・答え合わせ・解き直す・6段の切り替え・全611文の語のタップのあとも上の帯が見える', async () => {
   let sentences = 0
   for (const passage of BASIC_READING_PASSAGES) {
     const id = passage.id
-    await open('basicReadingLesson', { passageId: id })
+    await open('basicReadingLesson', { passageId: id, readingView: 'words' })
     await checkBar(`${id}を開いたとき`, { lessonHeader: true })
     await page.evaluate(() => {
       const scroller = document.querySelector('[data-return-scroll="basicReadingLesson"]')
@@ -167,8 +167,8 @@ test('全50本で、スクロール・ルールの問題へ・答え合わせ・
     await checkBar(`${id}の一番下`, { lessonHeader: true })
     await page.evaluate(() => { document.querySelector('[data-return-scroll="basicReadingLesson"]').scrollTop = 0 })
 
-    // 答える前の「ルールの問題へ」は問題の欄へスクロールする。
-    await page.click('[data-basic-reading-check]')
+    // ルールの問題は⑥の段（2026-12-07）。画面下部の⑥で移る。
+    await page.click('[data-reading-step-tab="check"]')
     await checkBar(`${id}のルールの問題へ`, { lessonHeader: true })
 
     for (const lesson of passage.lessons) {
@@ -182,9 +182,9 @@ test('全50本で、スクロール・ルールの問題へ・答え合わせ・
     await page.getByRole('button', { name: '解き直す' }).click()
     await checkBar(`${id}の解き直す`, { lessonHeader: true })
 
-    // 本文の4段（2026-12-07、文を押して開く窓はなくした）：段を切り替えても、全文の1語目を押して意味を出しても動かない。
-    for (const view of ['literal', 'svoc', 'japanese', 'words']) {
-      await page.click(`[data-reading-view-tab="${view}"]`)
+    // 6段（2026-12-07）：段を切り替えても、全文の1語目を押して意味を出しても動かない。
+    for (const view of ['prep', 'literal', 'svoc', 'japanese', 'words']) {
+      await page.click(`[data-reading-step-tab="${view}"]`)
       await checkBar(`${id}の${view}の段`, { lessonHeader: true })
     }
     for (const index of passage.sentences.keys()) {

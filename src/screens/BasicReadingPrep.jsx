@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useScreenParam, useStore } from '../store/useStore.js'
 import {
   BASIC_READING_KINDS,
@@ -10,7 +10,6 @@ import { getLevel } from '../data/levels.js'
 import { getReadingRulePhase } from '../data/reading-rules.js'
 import { basicReadingLevelWords, basicReadingPhrases, basicReadingWordCount } from '../lib/basicReading.js'
 import { basicReadingPassageRules } from '../lib/basicReadingSentence.js'
-import { ScreenHeader } from '../components/AppShell.jsx'
 import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
 import { LearningEntryCard } from '../components/LearningEntryCard.jsx'
 import { LearningViewTabs } from '../components/LearningViewTabs.jsx'
@@ -28,7 +27,8 @@ const readListTab = (value) => (value === 'phrases' ? 'phrases' : 'words')
 
 // 基礎長文の読解の準備。長文（読解の準備）と同じ作りで、テーマの読み方と読解ルールの紹介、
 // 本文に出るその級の単語と熟語・表現の「暗記／テスト／一覧を確認」を並べる。
-export function BasicReadingPrepScreen() {
+// 2026-12-07 から、別の画面ではなく基礎長文の学習の①準備の段に出す（onRead で②本文へ進む）。
+export function BasicReadingPrepPanel({ onRead, scrollToTop }) {
   const params = useStore((state) => state.params)
   const passageId = params.passageId
   const navigate = useStore((state) => state.navigate)
@@ -37,7 +37,6 @@ export function BasicReadingPrepScreen() {
   const [view, setView] = useScreenParam('view', readPrepView)
   const [tab, setTab] = useScreenParam('listTab', readListTab)
   const [detail, setDetail] = useState(null)
-  const scrollAreaRef = useRef(null)
 
   const passage = getBasicReadingPassage(passageId)
   const passageRules = useMemo(() => (passage ? basicReadingPassageRules(passage) : []), [passage])
@@ -50,10 +49,7 @@ export function BasicReadingPrepScreen() {
 
   if (!passage) {
     return (
-      <div>
-        <ScreenHeader title="読解の準備" />
-        <div className="p-8 text-center font-bold text-ink/50">長文が見つかりませんでした。</div>
-      </div>
+      <div className="p-8 text-center font-bold text-ink/50">長文が見つかりませんでした。</div>
     )
   }
 
@@ -91,12 +87,12 @@ export function BasicReadingPrepScreen() {
       returnTo,
     })
 
-  const readPassage = () => navigate('basicReadingLesson', { passageId, returnTo: params.returnTo })
+  const readPassage = () => onRead?.()
 
   // 「準備」と「一覧を確認」を切り替えたときは、切り替え先を先頭から読み始められるようにする。
   const showView = (nextView) => {
     scrollScreenToTop()
-    if (scrollAreaRef.current) scrollAreaRef.current.scrollTop = 0
+    scrollToTop?.()
     setView(nextView)
   }
 
@@ -329,23 +325,15 @@ export function BasicReadingPrepScreen() {
   )
 
   return (
-    <div className="flex h-full flex-col">
-      <ScreenHeader
-        title={view === 'list' ? '準備の一覧を確認' : '読解の準備'}
-        subtitle={passage.titleJa}
-        color={level.color}
-        right={<Chip color={level.color}>英検{level.label}</Chip>}
-      />
-
-      <div ref={scrollAreaRef} className="flex-1 overflow-y-auto px-4 pb-4" data-return-scroll="basic-reading-prep">
-        {view === 'list' ? listView : prepView}
-      </div>
-
-      <div className="shrink-0 border-t border-brand-100 bg-white/90 p-4 pb-4 backdrop-blur">
-        <Button full size="lg" onClick={readPassage} data-basic-reading-prep-read>
-          本文を読む <ArrowRight size={18} />
-        </Button>
-      </div>
+    <div data-basic-reading-prep-panel={passage.id}>
+      {view === 'list' ? listView : (
+        <>
+          {prepView}
+          <Button full size="lg" className="mt-4" onClick={readPassage} data-basic-reading-prep-read>
+            本文を読む <ArrowRight size={18} />
+          </Button>
+        </>
+      )}
 
       <PhraseDetailSheet phrase={detail} onClose={() => setDetail(null)} returnTo={returnTo} />
     </div>

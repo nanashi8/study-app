@@ -69,8 +69,10 @@ test('節送り画面はモバイル操作、進捗保存、単語連動、読�
   const readerSource = await readFile(new URL('../src/screens/Reader.jsx', import.meta.url), 'utf8')
   assert.match(source, /data-extended-reading=/)
   assert.match(source, /extended-reading-section:v1/)
+  // 節の前後は、画面下部のコントロールの道具の段に置く（2026-12-07）。
   assert.match(source, /data-reading-section-navigation/)
-  assert.match(source, /min-h-12/)
+  assert.match(source, /aria-label="前の節"/)
+  assert.match(source, /aria-label="次の節"/)
   assert.match(source, /resolvePassageWord/)
   // 本文の語は4段の部品（LayeredReadingText）で押す（2026-12-07）。重点語ケースの語は下のシートで開く。
   assert.match(source, /<LayeredReadingText\b/)

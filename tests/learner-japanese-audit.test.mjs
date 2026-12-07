@@ -181,7 +181,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-07、英語の長文の本文を4段（①単語 ②直訳 ③SVOC ④和訳）で読む部品（src/components/LayeredReadingText.jsx）を足し、
   // 一文の構文解説の窓（ReadingSentenceDetail.jsx）と文を押す部品（SentenceTap.jsx）を消して、学習者画面のファイルは 393 のまま
   // （requests/2026-12-07-reading-layered-views.json）。
-  assert.equal(result.learnerFiles, 393)
+  // 2026-12-07、6段の部品（src/components/ReadingSteps.jsx）で 394 になった（requests/2026-12-07-reading-scroll-taller.json）。
+  assert.equal(result.learnerFiles, 394)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -241,7 +242,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-04、現代文のルールのカードから「使う合図」の欄をなくして 19122 になった（requests/2026-12-04-gendai-objective.json）。
   // 2026-12-05、現代文の2コースの切り替え・入試の型の見出し・資料・抜き出しの入力欄の文言で 19129 になった（requests/2026-12-05-gendai-exam-courses.json）。
   // 2026-12-07、一文の構文解説の窓をなくし本文の4段にして、19129 から 19090 になった（同じ依頼台帳）。
-  assert.equal(result.learnerJapaneseEntries, 19090)
+  // 2026-12-07、6段にまとめて下の大きなボタン・上の操作の文を減らし、19090 から 19076 になった（同じ依頼台帳）。
+  assert.equal(result.learnerJapaneseEntries, 19076)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -264,7 +266,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-04、現代文のルールのカードから「使う合図」の欄をなくして 14146 になった（requests/2026-12-04-gendai-objective.json）。
   // 2026-12-05、現代文の2コースの文言で 14153 になった（requests/2026-12-05-gendai-exam-courses.json）。
   // 2026-12-07、同じ変更で 14153 から 14141 になった。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14141)
+  // 2026-12-07、同じ変更で 14141 から 14132 になった。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14132)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -305,7 +308,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-06、大学入試の定番の英熟語（src/data/phrases-exam-core.js）で 1 ファイル増えた（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-07、長文98本の直訳の台帳（src/data/reading-literal/ の98本と index.js）・キーポイント・熟語の表・意味を補う台帳・
   // 直訳を読みほどく部品・4段の部品で 104 増え、構文解説の窓と文を押す部品の 2 を消して、102 増えた（同じ依頼台帳）。
-  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102)
+  // 2026-12-07、6段の部品で 1 増えた（requests/2026-12-07-reading-scroll-taller.json）。
+  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -367,7 +371,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 書き足した文が本文の一つながりの文章になって数が減り、地理総合・歴史総合の2冊で −375、地理探究で −113、日本史探究で −259、物理で −236、化学で −432。
   // 同じ日、大学入試の定番の英熟語89件（src/data/phrases-exam-core.js）と熟語の級の見直しの注釈、基礎長文の熟語の理由で +12（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-07、長文の直訳・キーポイント・熟語の表と4段の部品で 4965 増えた（構文解説の窓を消した分を差し引いて。同じ依頼台帳）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965)
+  // 2026-12-07、6段にまとめて 14 減った（同じ依頼台帳）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14)
   assert.equal(result.issues.length, 0)
 })
 

@@ -280,10 +280,15 @@ test('押した行と画面の中の欄に目印を付け、表示のたびに�
     'src/components/NormalLearningRecordList.jsx': /data-return-row=\{`\$\{entryId\}:\$\{row\.id\}`\}/,
   }
   for (const [path, pattern] of Object.entries(rows)) assert.match(read(path), pattern, path)
+  // 英語の長文の4画面は、6段の部品（ReadingSteps）の欄に scrollKey で目印を付ける（2026-12-07。準備は同じ欄の①の段）。
+  assert.match(read('src/components/ReadingSteps.jsx'), /data-return-scroll=\{scrollKey\}/)
+  for (const [path, name] of [
+    ['src/screens/Reader.jsx', 'reader'],
+    ['src/components/ExtendedReader.jsx', 'extended-reader'],
+    ['src/screens/BasicReadingLesson.jsx', 'basicReadingLesson'],
+    ['src/screens/LiteratureReader.jsx', 'literature-reader'],
+  ]) assert.ok(read(path).includes(`scrollKey="${name}"`), `${path}: 欄の目印がない`)
   const areas = {
-    'src/screens/Reader.jsx': 'reader',
-    'src/components/ExtendedReader.jsx': 'extended-reader',
-    'src/screens/ReadingPrep.jsx': 'reading-prep',
     'src/screens/VocabSearch.jsx': 'dictionary',
     'src/screens/WordDetail.jsx': 'word-detail',
     'src/screens/KotenInterpretationPrep.jsx': 'koten-interpretation-prep',

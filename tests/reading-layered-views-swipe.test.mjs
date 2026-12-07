@@ -64,9 +64,9 @@ async function swipe(page, cdp, dx) {
   await page.waitForTimeout(150)
 }
 
-const currentView = (page) => page.locator('[data-reading-layered]').first().getAttribute('data-reading-layered')
+const currentView = (page) => page.locator('[data-reading-steps]').first().getAttribute('data-reading-steps')
 
-test('4つの画面で、本文を指で払うと①→②→③→④と移り、逆へ払うと①へ戻る', { timeout: 240_000 }, async () => {
+test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と移り、逆へ払うと②へ戻る', { timeout: 240_000 }, async () => {
   const { vite, browser, base } = await openDevBrowser()
   try {
     const context = await browser.newContext({ viewport: { width: 375, height: 760 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
@@ -84,11 +84,11 @@ test('4つの画面で、本文を指で払うと①→②→③→④と移り�
           .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
         const { useStore } = await import(moduleUrl)
         useStore.getState().navigate(to, args)
-      }, [screen, params])
+      }, [screen, { ...params, readingView: 'words' }])
       await page.waitForSelector('[data-reading-swipe-region]', { timeout: 30_000 })
       await page.locator('[data-reading-swipe-region]').first().evaluate((element) => element.scrollIntoView({ block: 'start' }))
       await page.waitForTimeout(200)
-      assert.equal(await currentView(page), 'words', `${name}：はじめは①`)
+      assert.equal(await currentView(page), 'words', `${name}：②単語から始める`)
 
       // ①：語を押すと意味のカードが出る。
       await page.locator('[data-reading-word]').first().click()
@@ -102,18 +102,21 @@ test('4つの画面で、本文を指で払うと①→②→③→④と移り�
         await swipe(page, cdp, -180)
         seen.push(await currentView(page))
       }
-      assert.deepEqual(seen, ['literal', 'svoc', 'japanese', 'japanese'], `${name}：右から左へ払う`)
-      // 段ごとの中身：④は日本語訳、②③は直訳、③は下線。
-      assert.ok(await page.locator('[data-sentence-translation]').count() > 0, `${name}：④の訳`)
+      // 2026-12-07 から段は6つ（①準備〜⑥チェック）。②から右から左へ4回払うと⑥で止まる。
+      assert.deepEqual(seen, ['literal', 'svoc', 'japanese', 'check'], `${name}：右から左へ払う`)
+      // 段ごとの中身：⑤は日本語訳、③④は直訳、④は下線。
+      await page.click('[data-reading-step-tab="japanese"]')
+      assert.ok(await page.locator('[data-sentence-translation]').count() > 0, `${name}：⑤の訳`)
+      await page.click('[data-reading-step-tab="check"]')
       const back = []
       for (let i = 0; i < 4; i += 1) {
         await swipe(page, cdp, 180)
         back.push(await currentView(page))
-        if (back.at(-1) === 'literal') assert.ok(await page.locator('[data-reading-literal-phrase]').count() > 0, `${name}：②の直訳`)
-        if (back.at(-1) === 'svoc') assert.ok(await page.locator('[data-reading-svoc]').count() > 0, `${name}：③の下線`)
+        if (back.at(-1) === 'literal') assert.ok(await page.locator('[data-reading-literal-phrase]').count() > 0, `${name}：③の直訳`)
+        if (back.at(-1) === 'svoc') assert.ok(await page.locator('[data-reading-svoc]').count() > 0, `${name}：④の下線`)
       }
-      assert.deepEqual(back, ['svoc', 'literal', 'words', 'words'], `${name}：左から右へ払う`)
-      assert.equal(await page.locator('[data-reading-view-tab][aria-selected="true"]').first().getAttribute('data-reading-view-tab'), 'words')
+      assert.deepEqual(back, ['japanese', 'svoc', 'literal', 'words'], `${name}：左から右へ払う`)
+      assert.equal(await page.locator('[data-reading-step-tab][aria-selected="true"]').first().getAttribute('data-reading-step-tab'), 'words')
     }
 
     // 熟語の中の語を押すと、熟語の意味だけを出す（受験長文の carry out）。
@@ -121,7 +124,7 @@ test('4つの画面で、本文を指で払うと①→②→③→④と移り�
       const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
         .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
       const { useStore } = await import(moduleUrl)
-      useStore.getState().navigate('reader', { passageId: 'p_1_choice_architecture' })
+      useStore.getState().navigate('reader', { passageId: 'p_1_choice_architecture', readingView: 'words' })
     })
     await page.waitForSelector('[data-reading-swipe-region]', { timeout: 30_000 })
     const out = page.locator('[data-reading-sentence] [data-reading-word]', { hasText: /^out$/ }).first()

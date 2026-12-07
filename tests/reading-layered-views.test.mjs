@@ -91,28 +91,25 @@ function render(text, view) {
   }))
 }
 
-test('4つの画面が同じ4段の部品で本文を描き、段は useScreenParam で持つ', () => {
-  assert.deepEqual(m.READING_VIEWS.map((item) => item.id), VIEWS)
-  assert.equal(m.nextReadingView('words', 'next'), 'literal')
-  assert.equal(m.nextReadingView('japanese', 'next'), 'japanese')
-  assert.equal(m.nextReadingView('literal', 'previous'), 'words')
-  assert.equal(m.nextReadingView('words', 'previous'), 'words')
-  assert.equal(m.readReadingView('svoc'), 'svoc')
-  assert.equal(m.readReadingView('unknown'), 'words')
+// 2026-12-07、4段は6段（①準備 ②単語 ③直訳 ④SVOC ⑤和訳 ⑥チェック）の②〜⑤になり、段の切り替えと指で払う操作は
+// ReadingSteps.jsx が持つ（requests/2026-12-07-reading-scroll-taller.json）。
+test('4つの画面が同じ部品で本文を描き、段は useScreenParam で持ち、払う操作は6段の部品が持つ', async () => {
+  const steps = await vite.ssrLoadModule('/src/components/ReadingSteps.jsx')
+  assert.deepEqual(steps.READING_TEXT_STEPS, VIEWS)
+  assert.equal(steps.nextReadingStep('words', 'next'), 'literal')
+  assert.equal(steps.nextReadingStep('literal', 'previous'), 'words')
   for (const file of SCREENS) {
     const source = read(file)
-    assert.match(source, /<LayeredReadingText\b/, `${file}：4段の部品`)
+    assert.match(source, /<LayeredReadingText\b/, `${file}：本文の部品`)
     assert.match(source, /readingLiteralUnits\(/, `${file}：直訳`)
     assert.match(source, /readingPhraseAt\(/, `${file}：熟語`)
     assert.match(source, /readingKeypointFor\(/, `${file}：キーポイント`)
-  }
-  for (const file of ['src/screens/Reader.jsx', 'src/screens/BasicReadingLesson.jsx', 'src/screens/LiteratureReader.jsx', 'src/components/ExtendedReader.jsx']) {
-    assert.match(read(file), /readReadingView/, `${file}：段を画面の状態に持つ`)
+    assert.match(source, /useScreenParam\('readingView', \(value\) => readReadingStep\(/, `${file}：段を画面の状態に持つ`)
   }
   // 払う向き：指を右から左（next）で次の段、左から右（previous）で前の段。
-  const component = read('src/components/LayeredReadingText.jsx')
-  assert.match(component, /useHorizontalSwipe\(/)
-  assert.match(component, /nextReadingView\(currentView, direction\)|nextReadingView\(view, direction\)/)
+  const component = read('src/components/ReadingSteps.jsx')
+  assert.match(component, /useHorizontalSwipe\(regionRef/)
+  assert.match(component, /nextReadingStep\(step, direction\)/)
 })
 
 test('全98本・全2,753文を4段すべてで描ける（①単語 ②直訳 ③SVOC＋直訳＋キーポイント ④日本語訳）', () => {

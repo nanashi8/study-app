@@ -251,7 +251,8 @@ if (!homeSource.includes("id: 'etymology'") || !homeSource.includes("screen: 'ro
   errors.push('英語ホームから語源へ直接進めない')
 }
 // 長文の本文は4段（①単語 ②直訳 ③SVOC ④和訳）の共通の部品で読む（2026-12-07、一文の構文解説の窓はなくした）。
-const readerDetailSource = `${readerSource}\n${layeredReadingSource}`
+// 読解ルールは①準備の段（src/screens/ReadingPrep.jsx の ReadingPrepPanel）に出す（2026-12-07）。
+const readerDetailSource = `${readerSource}\n${layeredReadingSource}\n${await readProjectFile('src/screens/ReadingPrep.jsx')}`
 if (!readerDetailSource.includes('読解ルール')) errors.push('Readerに「読解ルール」がない')
 if (!layeredReadingSource.includes('キーポイント')) errors.push('長文の③の段にキーポイントがない')
 if (/learnerPhrasePairsForBlock|speakBlockPair/.test(readerDetailSource)) {

@@ -1,0 +1,169 @@
+import { useLayoutEffect, useRef, useState } from 'react'
+import { useHorizontalSwipe } from './useHorizontalSwipe.js'
+import { cx } from './ui.jsx'
+
+// 英語の長文を読む画面の6段（受験長文・ロングリーディング・基礎長文・名作の英語で共通。2026-12-07）。
+//   ① prep     … 読む前の準備（語彙・読み方・読解ルール）
+//   ② words    … 英文だけ。単語・熟語を押すと意味が出る
+//   ③ literal  … 英語の語句の真下に直訳
+//   ④ svoc     … 文の要素の色分け下線と直訳。難しい文の前に読み方の要点
+//   ⑤ japanese … 英文の下に日本語訳
+//   ⑥ check    … 読解チェック（本文の問題）
+// 本文を指で右から左へ払うと次の段、左から右へ払うと前の段へ移る。画面下部のコントロールでも移れる。
+export const READING_STEPS = Object.freeze([
+  Object.freeze({ id: 'prep', number: '①', label: '準備' }),
+  Object.freeze({ id: 'words', number: '②', label: '単語' }),
+  Object.freeze({ id: 'literal', number: '③', label: '直訳' }),
+  Object.freeze({ id: 'svoc', number: '④', label: 'SVOC' }),
+  Object.freeze({ id: 'japanese', number: '⑤', label: '和訳' }),
+  Object.freeze({ id: 'check', number: '⑥', label: 'チェック' }),
+])
+const STEP_IDS = READING_STEPS.map((step) => step.id)
+// ②〜⑤は本文を読む段（LayeredReadingText の見え方）。
+export const READING_TEXT_STEPS = Object.freeze(['words', 'literal', 'svoc', 'japanese'])
+export const isReadingTextStep = (step) => READING_TEXT_STEPS.includes(step)
+
+// 画面の params に置く値を6段のどれかに読みそろえる（戻ってきたときも同じ段で読み続ける）。
+export const readReadingStep = (value, fallback = 'words') => (STEP_IDS.includes(value) ? value : fallback)
+
+export function nextReadingStep(step, direction) {
+  const index = STEP_IDS.indexOf(readReadingStep(step))
+  const next = direction === 'next' ? index + 1 : direction === 'previous' ? index - 1 : index
+  return STEP_IDS[Math.max(0, Math.min(STEP_IDS.length - 1, next))]
+}
+
+// 画面下部の細い2段のコントロール。下の段に①〜⑥、上の段にその段で使う道具（ないときは出さない）。
+export function ReadingStepBar({ step, onChange, tools = null }) {
+  return (
+    <nav
+      className="shrink-0 border-t border-brand-100 bg-white/95 px-2 pb-1.5 pt-1 backdrop-blur"
+      aria-label="長文の段"
+      data-reading-step-bar={step}
+    >
+      {tools && (
+        <div className="flex items-center gap-1.5 overflow-x-auto px-1 pb-1" data-reading-step-tools>
+          {tools}
+        </div>
+      )}
+      <div className="grid grid-cols-6 gap-0.5" role="tablist" aria-label="長文の段を選ぶ">
+        {READING_STEPS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={item.id === step}
+            onClick={() => onChange(item.id)}
+            data-reading-step-tab={item.id}
+            className={cx(
+              'flex min-h-11 min-w-0 flex-col items-center justify-center rounded-xl px-0.5 leading-tight transition-colors',
+              item.id === step ? 'bg-brand-500 text-white shadow-sm' : 'text-brand-700 active:bg-brand-100',
+            )}
+          >
+            <span className="text-[11px] font-black">{item.number}</span>
+            <span className="max-w-full truncate text-[10px] font-extrabold">{item.label}</span>
+          </button>
+        ))}
+      </div>
+    </nav>
+  )
+}
+
+// 道具の段に置く小さなボタン（全文を読み上げ・段落解説・節の前後など）。
+export function ReadingStepTool({ pressed, className, children, ...rest }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      className={cx(
+        'flex min-h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[11px] font-extrabold transition-colors disabled:opacity-40',
+        pressed ? 'bg-emerald-500 text-white' : 'bg-brand-50 text-brand-700 active:bg-brand-100',
+        className,
+      )}
+      {...rest}
+    >
+      {children}
+    </button>
+  )
+}
+
+// 見えている本文の一番上の文（②〜⑤を切り替えても同じ文から読み続けるため）。
+function topSentence(scroller) {
+  if (!scroller) return null
+  const top = scroller.getBoundingClientRect().top
+  for (const node of scroller.querySelectorAll('[data-reading-sentence]')) {
+    if (node.getBoundingClientRect().bottom > top + 8) return node.getAttribute('data-reading-sentence')
+  }
+  return null
+}
+
+/**
+ * 6段の本文の欄と、画面下部のコントロール。
+ * step / onStepChange … 今の段と、段を変える関数（画面の params に置く）
+ * prep / check … ①・⑥に出す中身
+ * renderText(view) … ②〜⑤に出す本文（LayeredReadingText）
+ * tools … 道具の段（null なら出さない）。toolsFor(step) で段ごとに変えてもよい
+ * scrollKey … 戻ったときの位置を残す欄の名前（data-return-scroll）
+ * scrollRef … 欄の要素を画面へ渡す（読み上げ中の文へ送るときなど）
+ */
+export function ReadingSteps({ step, onStepChange, prep, check, renderText, tools = null, toolsFor = null, scrollKey, scrollRef, className }) {
+  const innerScrollRef = useRef(null)
+  const regionRef = useRef(null)
+  const [drag, setDrag] = useState(0)
+  const anchorRef = useRef(null)
+  const previousStepRef = useRef(step)
+
+  const setScroller = (node) => {
+    innerScrollRef.current = node
+    if (typeof scrollRef === 'function') scrollRef(node)
+    else if (scrollRef) scrollRef.current = node
+  }
+
+  const change = (next) => {
+    if (next === step) return
+    // ②〜⑤のあいだは、見ていた文を控えておき、切り替えたあとも同じ文を上に出す。
+    anchorRef.current = isReadingTextStep(step) && isReadingTextStep(next) ? topSentence(innerScrollRef.current) : null
+    onStepChange(next)
+  }
+
+  useLayoutEffect(() => {
+    if (previousStepRef.current === step) return
+    previousStepRef.current = step
+    const scroller = innerScrollRef.current
+    if (!scroller) return
+    const anchor = anchorRef.current
+    anchorRef.current = null
+    const node = anchor ? scroller.querySelector(`[data-reading-sentence="${anchor}"]`) : null
+    if (node) {
+      scroller.scrollTop += node.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 8
+    } else {
+      scroller.scrollTop = 0
+    }
+  }, [step])
+
+  useHorizontalSwipe(regionRef, {
+    onDrag: (offset) => setDrag(Math.max(-60, Math.min(60, offset * 0.35))),
+    onEnd: (direction) => {
+      setDrag(0)
+      const next = nextReadingStep(step, direction)
+      if (next !== step) change(next)
+    },
+  })
+
+  const shownTools = toolsFor ? toolsFor(step) : (isReadingTextStep(step) ? tools : null)
+
+  return (
+    <div className={cx('flex min-h-0 flex-1 flex-col', className)} data-reading-steps={step}>
+      <div ref={setScroller} className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-1" data-return-scroll={scrollKey}>
+        <div
+          ref={regionRef}
+          className="min-h-full touch-pan-y transition-transform duration-150"
+          style={drag ? { transform: `translateX(${drag}px)`, transitionDuration: '0ms' } : undefined}
+          data-reading-swipe-region
+        >
+          {step === 'prep' ? prep : step === 'check' ? check : renderText(step)}
+        </div>
+      </div>
+      <ReadingStepBar step={step} onChange={change} tools={shownTools} />
+    </div>
+  )
+}

@@ -190,11 +190,10 @@ test('級ごとの長文一覧で、全50本に「準備して読む」「本文
       await page.locator(`[data-basic-reading-passage="${passage.id}"] [data-basic-reading-start="direct"]`).click()
       await waitScreen('basicReadingLesson')
       assert.equal((await current()).params.passageId, passage.id)
-      // 本文の画面：単語・熟語の欄はなく、準備と読解ルールへの入口がある。
+      // 本文の画面（②）：単語・熟語の欄はなく、画面下部の①で準備の段へ移れる（2026-12-07、準備は同じ画面の①の段）。
       assert.equal(await page.locator('[data-basic-reading-vocabulary]').count(), 0, `${passage.id}: 本文の画面に単語の欄が残っている`)
-      assert.equal(await page.locator('[data-basic-reading-lesson-tools] button', { hasText: '読解ルール' }).count(), 1)
-      await page.click('[data-basic-reading-lesson-prep]')
-      await waitScreen('basicReadingPrep')
+      await page.click('[data-reading-step-tab="prep"]')
+      await page.waitForSelector(`[data-basic-reading-prep-panel="${passage.id}"]`)
       assert.equal((await current()).params.passageId, passage.id)
       checked += 1
     }
@@ -301,11 +300,12 @@ test('全50本の読解の準備で、テーマの読み方・読解ルール・
   assert.equal(phrases, 368 + 5 + 15)
 })
 
-test('読解の準備の「本文を読む」は、その長文の本文を開く', async () => {
+test('読解の準備の「本文を読む」は、同じ画面の②の段でその長文の本文を開く', async () => {
   for (const passage of BASIC_READING_PASSAGES) {
     await open('basicReadingPrep', { passageId: passage.id })
     await page.click('[data-basic-reading-prep-read]')
-    await waitScreen('basicReadingLesson')
+    // 同じ画面の②（単語）の段へ移る。
+    await page.waitForSelector('[data-reading-steps="words"] [data-basic-reading-passage-text]')
     assert.equal((await current()).params.passageId, passage.id)
   }
 })

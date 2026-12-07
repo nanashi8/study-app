@@ -13,31 +13,36 @@ import {
 } from '../lib/speech-player.js'
 import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import { Button, Chip, IconButton } from '../components/ui.jsx'
-import { Close, SpeakerWave, ArrowRight, Lightbulb, BookOpen } from '../components/Icons.jsx'
-import { cx } from '../components/ui.jsx'
+import { Close, SpeakerWave, ArrowRight, BookOpen } from '../components/Icons.jsx'
 import { ReadingComprehensionCheck } from '../components/ReadingComprehensionCheck.jsx'
 import { ExtendedReader } from '../components/ExtendedReader.jsx'
-import { LayeredReadingText, ReadingViewTabs, readReadingView } from '../components/LayeredReadingText.jsx'
+import { LayeredReadingText } from '../components/LayeredReadingText.jsx'
+import { ReadingSteps, ReadingStepTool, readReadingStep } from '../components/ReadingSteps.jsx'
+import { ReadingPrepPanel } from './ReadingPrep.jsx'
 import { readingKeypointFor } from '../data/reading-keypoints.js'
 import { readingLiteralUnits } from '../data/reading-literal/index.js'
 import { readingPhraseAt } from '../data/reading-phrase-taps.js'
 
-// 本文の見え方（4段）と段落解説の表示は params に置き、語の詳細などから戻ったときも同じ表示・同じ位置から読み続ける。
+// 段（①準備〜⑥読解チェック）と段落解説の表示は params に置き、語の詳細などから戻ったときも同じ段・同じ位置から読み続ける。
 const readShown = (value) => value === true
 
-export function ReaderScreen() {
+// 「準備して読む」（readingPrep）は、同じ読む画面を①準備の段から開く。
+export function ReadingPrepScreen() {
+  return <ReaderScreen defaultStep="prep" />
+}
+
+export function ReaderScreen({ defaultStep = 'words' }) {
   const params = useStore((s) => s.params)
   const passageId = params.passageId
   const navigate = useStore((s) => s.navigate)
   const back = useStore((s) => s.back)
   const settings = useContentSettings()
-  const recordVocabHistory = useStore((s) => s.recordVocabHistory)
   const passage = getPassage(passageId)
 
-  const [view, setView] = useScreenParam('readingView', readReadingView)
+  const [step, setStep] = useScreenParam('readingView', (value) => readReadingStep(value, defaultStep))
   const [showParagraphGuide, setShowParagraphGuide] = useScreenParam('showParagraphGuide', readShown)
   const [readingChecked, setReadingChecked] = useState(false)
-  const readingCheckRef = useRef(null)
+  const scrollRef = useRef(null)
 
   const sentenceAnalyses = useMemo(
     () => passage && !passage.extended
@@ -74,9 +79,20 @@ export function ReaderScreen() {
     )
   }
 
-  if (passage.extended) return <ExtendedReader passage={passage} />
+  if (passage.extended) return <ExtendedReader passage={passage} defaultStep={defaultStep} />
 
   const level = getLevel(passage.level)
+  const readAloud = () => playSpeechItems(
+    passage.sentences.map((item) => ({ label: item.en, text: item.en, style: 'passage' })),
+    {
+      title: '長文・全文',
+      rate: settings.ttsRate,
+      voiceURI: settings.ttsVoiceURI,
+      japaneseVoiceURI: settings.ttsJapaneseVoiceURI,
+      autoAdvance: true,
+      pauseBetweenItemsMs: 250,
+    },
+  )
 
   return (
     <div className="flex h-full flex-col">
@@ -96,132 +112,96 @@ export function ReaderScreen() {
         <Chip color={level.color}>英検{level.label}</Chip>
       </header>
 
-      {/* 操作バー */}
-      <div className="flex flex-wrap items-center gap-2 px-4 py-2">
-        <button
-          onClick={() => navigate('readingPrep', { passageId, returnTo: params.returnTo })}
-          className="flex items-center gap-1 rounded-full bg-brand-100 px-3 py-1.5 text-xs font-extrabold text-brand-700"
-        >
-          <BookOpen size={14} /> 重要語・表現
-        </button>
-        <button
-          onClick={() => navigate('readingRules')}
-          className="flex items-center gap-1 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-extrabold text-sky-700"
-        >
-          <Lightbulb size={14} /> 読解ルール
-        </button>
-        <button
-          onClick={() => setShowParagraphGuide((value) => !value)}
-          aria-pressed={showParagraphGuide}
-          className={cx(
-            'rounded-full px-3 py-1.5 text-xs font-extrabold transition-colors',
-            showParagraphGuide ? 'bg-emerald-500 text-white' : 'bg-emerald-50 text-emerald-700',
-          )}
-        >
-          段落解説 {showParagraphGuide ? 'ON' : 'OFF'}
-        </button>
-        <button
-          onClick={() => playSpeechItems(
-            passage.sentences.map((item) => ({
-              label: item.en,
-              text: item.en,
-              style: 'passage',
-            })),
-            {
-              title: '長文・全文',
-              rate: settings.ttsRate,
-              voiceURI: settings.ttsVoiceURI,
-              japaneseVoiceURI: settings.ttsJapaneseVoiceURI,
-              autoAdvance: true,
-              pauseBetweenItemsMs: 250,
-            },
-          )}
-          className="flex items-center gap-1 rounded-full bg-brand-100 px-3 py-1.5 text-xs font-extrabold text-brand-700"
-        >
-          <SpeakerWave size={14} /> 全文を読み上げ
-        </button>
-      </div>
-
-      {/* 本文 */}
-      <div className="flex-1 overflow-y-auto px-4 pb-4" data-return-scroll="reader">
-        {showParagraphGuide && (
-          <section className="mb-3 border-y border-emerald-100 bg-emerald-50/70 px-3 py-3">
-            <div className="mb-2 flex items-center gap-1.5 text-emerald-800">
-              <BookOpen size={15} />
-              <h2 className="text-xs font-extrabold">パラグラフリーディングの流れ</h2>
-            </div>
-            <div className="overflow-x-auto pb-1">
-              <div className="flex min-w-max items-center gap-1">
-                {paragraphGuides.map((guide, index) => (
-                  <div key={guide.index} className="flex items-center gap-1">
-                    <div className="w-28 border border-emerald-200 bg-white px-2 py-1.5 text-center">
-                      <div className="text-[10px] font-black text-emerald-600">P{index + 1}</div>
-                      <div className="text-xs font-bold text-ink">{guide.role}</div>
-                    </div>
-                    {index < paragraphGuides.length - 1 && (
-                      <ArrowRight size={15} className="shrink-0 text-emerald-400" />
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+      <ReadingSteps
+        step={step}
+        onStepChange={setStep}
+        scrollKey="reader"
+        scrollRef={scrollRef}
+        prep={(
+          <ReadingPrepPanel
+            onRead={() => setStep('words')}
+            scrollToTop={() => { if (scrollRef.current) scrollRef.current.scrollTop = 0 }}
+          />
         )}
-        <ReadingViewTabs view={view} onChange={setView} />
-        <div className="mt-2 rounded-3xl bg-white p-5 shadow-card">
-          <LayeredReadingText
-            view={view}
-            onViewChange={setView}
-            paragraphs={paragraphs}
-            analysisFor={(index) => sentenceAnalyses[index]}
-            literalFor={(index) => readingLiteralUnits(passage.id, index, passage.sentences[index].en)}
-            phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
-            resolveWord={(key, index) => resolvePassageWord(key, passage.sentences[index]?.gloss)}
-            keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
-            afterParagraph={(paragraphIndex) => showParagraphGuide && paragraphGuides[paragraphIndex] && (
-              <div className="mt-2 border-l-2 border-emerald-300 bg-emerald-50/60 px-3 py-2 text-sm leading-relaxed">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-black text-emerald-700">P{paragraphIndex + 1}</span>
-                  <span className="font-extrabold text-ink">{paragraphGuides[paragraphIndex].role}</span>
-                </div>
-                <p className="mt-1 font-bold text-ink/70">
-                  要旨：{paragraphGuides[paragraphIndex].summary}
-                </p>
-                <p className="mt-1 font-bold text-emerald-800">
-                  前後関係：{paragraphGuides[paragraphIndex].connection}
-                </p>
-                <p className="mt-1 text-xs font-bold text-ink/55">
-                  読み方：{paragraphGuides[paragraphIndex].strategy}
-                </p>
-              </div>
+        check={(
+          <div className="space-y-4" data-reading-check-step>
+            <ReadingComprehensionCheck
+              passageId={passageId}
+              onStatusChange={setReadingChecked}
+            />
+            {readingChecked && (
+              <Button full size="lg" onClick={() => navigate('readingSummary', { passageId, returnTo: params.returnTo })}>
+                単語まとめへ <ArrowRight size={18} />
+              </Button>
             )}
-          />
-        </div>
-        <div ref={readingCheckRef} className="mt-4 scroll-mt-3">
-          <ReadingComprehensionCheck
-            passageId={passageId}
-            onStatusChange={setReadingChecked}
-          />
-        </div>
-      </div>
-
-      {/* フッター */}
-      <div className="shrink-0 border-t border-brand-100 bg-white/90 p-4 pb-4 backdrop-blur">
-        <Button
-          full
-          size="lg"
-          onClick={() => {
-            if (readingChecked) {
-              navigate('readingSummary', { passageId, returnTo: params.returnTo })
-              return
-            }
-            readingCheckRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          }}
-        >
-          {readingChecked ? '単語まとめへ' : '読解チェックへ'} <ArrowRight size={18} />
-        </Button>
-      </div>
-
+          </div>
+        )}
+        tools={(
+          <>
+            <ReadingStepTool onClick={readAloud}>
+              <SpeakerWave size={13} /> 全文を読み上げ
+            </ReadingStepTool>
+            <ReadingStepTool pressed={showParagraphGuide} onClick={() => setShowParagraphGuide((value) => !value)}>
+              <BookOpen size={13} /> 段落解説 {showParagraphGuide ? 'ON' : 'OFF'}
+            </ReadingStepTool>
+          </>
+        )}
+        renderText={(view) => (
+          <>
+            {showParagraphGuide && (
+              <section className="mb-3 border-y border-emerald-100 bg-emerald-50/70 px-3 py-3">
+                <div className="mb-2 flex items-center gap-1.5 text-emerald-800">
+                  <BookOpen size={15} />
+                  <h2 className="text-xs font-extrabold">パラグラフリーディングの流れ</h2>
+                </div>
+                <div className="overflow-x-auto pb-1">
+                  <div className="flex min-w-max items-center gap-1">
+                    {paragraphGuides.map((guide, index) => (
+                      <div key={guide.index} className="flex items-center gap-1">
+                        <div className="w-28 border border-emerald-200 bg-white px-2 py-1.5 text-center">
+                          <div className="text-[10px] font-black text-emerald-600">P{index + 1}</div>
+                          <div className="text-xs font-bold text-ink">{guide.role}</div>
+                        </div>
+                        {index < paragraphGuides.length - 1 && (
+                          <ArrowRight size={15} className="shrink-0 text-emerald-400" />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )}
+            <div className="rounded-3xl bg-white p-5 shadow-card">
+              <LayeredReadingText
+                view={view}
+                paragraphs={paragraphs}
+                analysisFor={(index) => sentenceAnalyses[index]}
+                literalFor={(index) => readingLiteralUnits(passage.id, index, passage.sentences[index].en)}
+                phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
+                resolveWord={(key, index) => resolvePassageWord(key, passage.sentences[index]?.gloss)}
+                keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
+                afterParagraph={(paragraphIndex) => showParagraphGuide && paragraphGuides[paragraphIndex] && (
+                  <div className="mt-2 border-l-2 border-emerald-300 bg-emerald-50/60 px-3 py-2 text-sm leading-relaxed">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-black text-emerald-700">P{paragraphIndex + 1}</span>
+                      <span className="font-extrabold text-ink">{paragraphGuides[paragraphIndex].role}</span>
+                    </div>
+                    <p className="mt-1 font-bold text-ink/70">
+                      要旨：{paragraphGuides[paragraphIndex].summary}
+                    </p>
+                    <p className="mt-1 font-bold text-emerald-800">
+                      前後関係：{paragraphGuides[paragraphIndex].connection}
+                    </p>
+                    <p className="mt-1 text-xs font-bold text-ink/55">
+                      読み方：{paragraphGuides[paragraphIndex].strategy}
+                    </p>
+                  </div>
+                )}
+              />
+            </div>
+          </>
+        )}
+      />
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { tokenize } from '../lib/text.js'
 import { playSpeechItems } from '../lib/speech-player.js'
@@ -9,64 +9,19 @@ import { ReadingRoleSentence } from './ReadingRoleSentence.js'
 import { SpeakButton } from './SpeakButton.jsx'
 import { MeaningText } from './MeaningText.jsx'
 import { useWordBookSlot, wordBookSlotButtonText } from './WordBookSlot.jsx'
-import { useHorizontalSwipe } from './useHorizontalSwipe.js'
 import { Bookmark, BookmarkFilled, Close, Lightbulb, Link } from './Icons.jsx'
 import { cx } from './ui.jsx'
 import { readingWordExtra } from '../data/reading-word-extra.js'
 
-// 英語の長文の本文を、4段の見え方で読む（受験長文・ロングリーディング・基礎長文・名作の英語で共通）。
-//   ① words     … 英文だけ。単語・熟語を押すと意味が出る
-//   ② literal   … 英語の語句の真下に、その語句の直訳（語順訳）
-//   ③ svoc      … 主節の要素の色分け下線（文の構造台帳）と、その下に語句ごとの直訳。難しい文は前にキーポイント
-//   ④ japanese  … 英文の下に日本語訳
-// 指を右から左へ払うと次の段、左から右へ払うと前の段へ移る。段の名前を押しても移れる。
-export const READING_VIEWS = Object.freeze([
-  Object.freeze({ id: 'words', number: '①', label: '単語', hint: '単語・熟語を押すと意味が出ます' }),
-  Object.freeze({ id: 'literal', number: '②', label: '直訳', hint: '英語の語句の真下に直訳を出します' }),
-  Object.freeze({ id: 'svoc', number: '③', label: 'SVOC', hint: '文の要素の色分け下線と直訳を出します' }),
-  Object.freeze({ id: 'japanese', number: '④', label: '和訳', hint: '英文の下に日本語訳を出します' }),
-])
-const VIEW_IDS = READING_VIEWS.map((view) => view.id)
-
-// 画面の params に置く値を、4段のどれかに読みそろえる（戻ってきたときも同じ段で読み続ける）。
-export const readReadingView = (value) => (VIEW_IDS.includes(value) ? value : 'words')
-
-export function nextReadingView(view, direction) {
-  const index = VIEW_IDS.indexOf(readReadingView(view))
-  const next = direction === 'next' ? index + 1 : direction === 'previous' ? index - 1 : index
-  return VIEW_IDS[Math.max(0, Math.min(VIEW_IDS.length - 1, next))]
-}
-
-// 段の切り替え。押しても、本文を左右に払っても移れる。
-// 本文と同じスクロールの中に置き、上に留める（包む要素を挟むと留まらない）。
-export function ReadingViewTabs({ view, onChange, className = '' }) {
-  const current = READING_VIEWS.find((item) => item.id === view) ?? READING_VIEWS[0]
-  return (
-    <div className={cx('sticky top-0 z-20 -mx-4 bg-white/90 px-4 pb-1.5 pt-1 backdrop-blur', className)} data-reading-view-tabs={view}>
-      <div className="grid grid-cols-4 gap-1 rounded-2xl bg-brand-50 p-1" role="tablist" aria-label="本文の見え方">
-        {READING_VIEWS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={item.id === view}
-            onClick={() => onChange(item.id)}
-            className={cx(
-              'min-h-10 rounded-xl px-1 text-xs font-extrabold transition-colors',
-              item.id === view ? 'bg-brand-500 text-white shadow-sm' : 'text-brand-700 active:bg-brand-100',
-            )}
-            data-reading-view-tab={item.id}
-          >
-            {item.number} {item.label}
-          </button>
-        ))}
-      </div>
-      <p className="mt-1 px-1 text-[11px] font-bold text-ink/45" data-reading-view-hint>
-        {`${current.hint}。左右に払うと見え方が変わります。`}
-      </p>
-    </div>
-  )
-}
+// 英語の長文の本文を、4つの見え方で描く（受験長文・ロングリーディング・基礎長文・名作の英語で共通）。
+// 6段（ReadingSteps.jsx）の②〜⑤に当たる。
+//   words     … 英文だけ。単語・熟語を押すと意味が出る
+//   literal   … 英語の語句の真下に、その語句の直訳（語順訳）
+//   svoc      … 主節の要素の色分け下線（文の構造台帳）と、その下に語句ごとの直訳。難しい文は前にキーポイント
+//   japanese  … 英文の下に日本語訳
+// 段の切り替えと指で払う操作は ReadingSteps が持つ。
+const VIEW_IDS = ['words', 'literal', 'svoc', 'japanese']
+const readView = (value) => (VIEW_IDS.includes(value) ? value : 'words')
 
 const structureDisplayParts = (parts = []) => parts.map((part) => ({
   role: STRUCTURE_DISPLAY_ROLE[part.role] ?? part.role,
@@ -232,7 +187,6 @@ function WordCard({ word, onClose, onDetail }) {
  */
 export function LayeredReadingText({
   view,
-  onViewChange,
   paragraphs,
   analysisFor,
   literalFor,
@@ -250,24 +204,13 @@ export function LayeredReadingText({
   const recordVocabHistory = useStore((state) => state.recordVocabHistory)
   const settings = useContentSettings()
   const [activeWord, setActiveWord] = useState(null)
-  const [drag, setDrag] = useState(0)
-  const regionRef = useRef(null)
-  const currentView = readReadingView(view)
+  const currentView = readView(view)
   // 段を変えたら、前の段で押した語の意味は閉じる。
   const [shownView, setShownView] = useState(currentView)
   if (shownView !== currentView) {
     setShownView(currentView)
     setActiveWord(null)
   }
-
-  useHorizontalSwipe(regionRef, {
-    onDrag: (offset) => setDrag(Math.max(-60, Math.min(60, offset * 0.35))),
-    onEnd: (direction) => {
-      setDrag(0)
-      const next = nextReadingView(currentView, direction)
-      if (next !== currentView) onViewChange(next)
-    },
-  })
 
   const tapWord = (token, index, wordIndex = null) => {
     const phrase = wordIndex == null ? null : phraseAt(index, wordIndex)
@@ -375,12 +318,7 @@ export function LayeredReadingText({
 
   return (
     <div className={className} data-reading-layered={currentView}>
-      <div
-        ref={regionRef}
-        className="touch-pan-y transition-transform duration-150"
-        style={drag ? { transform: `translateX(${drag}px)`, transitionDuration: '0ms' } : undefined}
-        data-reading-swipe-region
-      >
+      <div>
         <div className="space-y-8 text-lg leading-loose text-ink">
           {paragraphs.map((paragraph, paragraphIndex) => (
             <section key={paragraphIndex} data-reading-paragraph>

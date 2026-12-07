@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useScreenParam, useStore } from '../store/useStore.js'
 import { getPassage } from '../data/passages.js'
 import { getLevel } from '../data/levels.js'
 import { getReadingStudy, passageWordCount } from '../data/reading-study.js'
 import { getReadingRulePhase, readingApproachForPassage } from '../data/reading-rules.js'
 import { readingPrepRulesForPassage } from '../lib/readingPrepRules.js'
-import { ScreenHeader } from '../components/AppShell.jsx'
 import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
 import { PhraseDetailSheet } from '../components/PhraseDetailSheet.jsx'
 import { LearningEntryCard } from '../components/LearningEntryCard.jsx'
@@ -34,7 +33,9 @@ import {
 const readPrepView = (value) => (value === 'list' ? 'list' : 'prep')
 const readListTab = (value) => (['phrases', 'cases'].includes(value) ? value : 'words')
 
-export function ReadingPrepScreen() {
+// 受験長文・ロングリーディングの①準備の段（2026-12-07、別の画面から読む画面の①へ移した）。
+// onRead … 本文（②）へ進む。scrollToTop … 準備と一覧を切り替えたとき、欄を先頭へ戻す。
+export function ReadingPrepPanel({ onRead, scrollToTop }) {
   const params = useStore((state) => state.params)
   const passageId = params.passageId
   const navigate = useStore((state) => state.navigate)
@@ -49,7 +50,6 @@ export function ReadingPrepScreen() {
     const bundle = getSceneBundle(params.bundleId)
     return bundle?.passageId === passageId ? bundle : null
   })
-  const scrollAreaRef = useRef(null)
 
   // 開き直す束は一度だけ使う。残すと、次に別の画面から戻ったときにも同じ束が開いてしまう。
   useEffect(() => {
@@ -70,10 +70,7 @@ export function ReadingPrepScreen() {
 
   if (!passage) {
     return (
-      <div>
-        <ScreenHeader title="読解の準備" />
-        <div className="p-8 text-center font-bold text-ink/50">長文が見つかりませんでした。</div>
-      </div>
+      <div className="p-8 text-center font-bold text-ink/50">長文が見つかりませんでした。</div>
     )
   }
 
@@ -134,12 +131,12 @@ export function ReadingPrepScreen() {
     navigate(screen, launchParams)
   }
 
-  const readPassage = () => navigate('reader', { passageId, returnTo: params.returnTo })
+  const readPassage = () => onRead?.()
 
   // 「準備」と「一覧を確認」を切り替えたときは、切り替え先を先頭から読み始められるようにする。
   const showView = (nextView) => {
     scrollScreenToTop()
-    if (scrollAreaRef.current) scrollAreaRef.current.scrollTop = 0
+    scrollToTop?.()
     setView(nextView)
   }
 
@@ -448,23 +445,15 @@ export function ReadingPrepScreen() {
   )
 
   return (
-    <div className="flex h-full flex-col">
-      <ScreenHeader
-        title={view === 'list' ? '準備の一覧を確認' : '読解の準備'}
-        subtitle={passage.titleJa}
-        color={level.color}
-        right={<Chip color={level.color}>{passage.examTypes.join('・')}</Chip>}
-      />
-
-      <div ref={scrollAreaRef} className="flex-1 overflow-y-auto px-4 pb-4" data-return-scroll="reading-prep">
-        {view === 'list' ? listView : prepView}
-      </div>
-
-      <div className="shrink-0 border-t border-brand-100 bg-white/90 p-4 pb-4 backdrop-blur">
-        <Button full size="lg" onClick={() => navigate('reader', { passageId, returnTo: params.returnTo })}>
-          本文を読む <ArrowRight size={18} />
-        </Button>
-      </div>
+    <div data-reading-prep-panel={passage.id}>
+      {view === 'list' ? listView : (
+        <>
+          {prepView}
+          <Button full size="lg" className="mt-4" onClick={readPassage} data-reading-prep-read>
+            本文を読む <ArrowRight size={18} />
+          </Button>
+        </>
+      )}
 
       <SceneBundleSheet
         bundle={openBundle}

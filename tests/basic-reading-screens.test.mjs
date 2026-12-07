@@ -169,9 +169,12 @@ test('級を押すと、その級の10本の長文が並び、押すとその長
 test('全50本で、本文・ルールの問題の答え合わせがそろい、結果が記録される', async () => {
   await page.evaluate(() => sessionStorage.clear())
   for (const passage of BASIC_READING_PASSAGES) {
-    await open('basicReadingLesson', { passageId: passage.id })
+    await open('basicReadingLesson', { passageId: passage.id, readingView: 'words' })
     const text = await page.locator('[data-basic-reading-passage-text]').innerText()
     for (const sentence of passage.sentences) assert.ok(text.includes(sentence.en), `${passage.id}: 本文「${sentence.en}」`)
+    // ルールの問題は⑥の段（2026-12-07）。画面下部の⑥で移る。
+    await page.click('[data-reading-step-tab="check"]')
+    await page.waitForSelector('[data-basic-reading-questions]')
 
     // 1問目は正解、2問目はまちがい、3問目は「わからない」で答える。
     for (const [index, lesson] of passage.lessons.entries()) {
@@ -218,8 +221,8 @@ test('全50本で、本文・ルールの問題の答え合わせがそろい、
 })
 
 // 依頼 2026-10-28-basic-reading-sentence-detail の条件 tap-opens-sentence-detail は、2026-12-07 に一文の構文解説の窓をなくし、
-// 本文の4段（①単語 ②直訳 ③SVOC＋直訳＋キーポイント ④和訳）に置きかえた（requests/2026-12-07-reading-layered-views.json）。
-test('全611文が③の段で文の要素の下線と直訳を持ち、④の段で和訳を持つ', async () => {
+// 本文の段（②単語 ③直訳 ④SVOC＋直訳＋キーポイント ⑤和訳）に置きかえた（requests/2026-12-07-reading-layered-views.json・2026-12-07-reading-scroll-taller.json）。
+test('全611文が④の段で文の要素の下線と直訳を持ち、⑤の段で和訳を持つ', async () => {
   let shown = 0
   for (const passage of BASIC_READING_PASSAGES) {
     await open('basicReadingLesson', { passageId: passage.id, readingView: 'svoc' })
@@ -239,7 +242,7 @@ test('全611文が③の段で文の要素の下線と直訳を持ち、④の�
   assert.equal(shown, 611)
 })
 
-test('①の段で単語を押すと、その語の意味が出る', async () => {
+test('②の段で単語を押すと、その語の意味が出る', async () => {
   const passage = BASIC_READING_PASSAGES.find((item) => item.id === 'br4_elephants')
   await open('basicReadingLesson', { passageId: passage.id, readingView: 'words' })
   await page.locator('[data-reading-sentence="1"] [data-reading-word]', { hasText: /^Elephants$/ }).first().click()

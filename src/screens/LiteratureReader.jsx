@@ -26,7 +26,8 @@ import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
 import { literatureReadingChoiceNoteFor } from '../data/literature-reading-choice-notes.js'
 import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
 import { LiteratureFullText } from '../components/LiteratureFullText.jsx'
-import { LayeredReadingText, ReadingViewTabs, readReadingView } from '../components/LayeredReadingText.jsx'
+import { LayeredReadingText } from '../components/LayeredReadingText.jsx'
+import { ReadingSteps, ReadingStepTool, isReadingTextStep, readReadingStep } from '../components/ReadingSteps.jsx'
 import { analyzeLiteratureSentence } from '../lib/literature-sentence-analysis.js'
 import { readingKeypointFor } from '../data/reading-keypoints.js'
 import { readingLiteralUnits } from '../data/reading-literal/index.js'
@@ -36,6 +37,7 @@ import { LiteratureVocabularySheet } from '../components/LiteratureVocabularyShe
 import { useWordBookSlot, wordBookSlotButtonText } from '../components/WordBookSlot.jsx'
 import { Button, Card, Chip, cx } from '../components/ui.jsx'
 import {
+  ArrowRight,
   Book,
   Bookmark,
   Check,
@@ -92,7 +94,11 @@ export function LiteratureReaderScreen() {
   const [showTranslation, setShowTranslation] = useScreenParam('showJa', readShown)
   const [showKakikudashi, setShowKakikudashi] = useScreenParam('showKakikudashi', readShown)
   // 英語の作品の本文の見え方（4段）。
-  const [view, setView] = useScreenParam('readingView', readReadingView)
+  // 英語の作品は①準備〜⑥読解チェックの6段で読む（段は params に置く）。
+  const [step, setStep] = useScreenParam('readingView', (value) => readReadingStep(value, 'prep'))
+  const englishScrollRef = useRef(null)
+  // 設問の根拠の文へ移るとき、本文の段に切り替えてから、その文へ送る。
+  const [evidenceTarget, setEvidenceTarget] = useState(null)
   const englishSentenceRefs = useRef(new Map())
   const [playbackStatus, setPlaybackStatus] = useState('stopped')
   const [vocabularyOpen, setVocabularyOpen] = useState(false)
@@ -113,8 +119,10 @@ export function LiteratureReaderScreen() {
         ? work.kotenWordIds
         : work.kanbunVocabIds
   const sharedWordKind = work?.kind === 'english' ? '本文語彙' : work?.kind === 'classical' ? '古典単語' : '漢語'
+  // 英語の作品では、まとめて入れるボタンは①準備の段にだけあるので、下部の「単語帳」も①のときだけ出す。
   const wordsBook = useWordBookSlot(notebookRefs(sharedWordDomain, sharedWordIds), {
     label: work ? `${work.titleJa}の${sharedWordKind}${sharedWordIds.length}語` : '',
+    present: work?.kind === 'english' ? step === 'prep' && sharedWordIds.length > 0 : undefined,
   })
   const grammarBook = useWordBookSlot(notebookRefs('kotenGrammar', work?.grammarIds ?? []), {
     label: work ? `${work.titleJa}の古典文法${work.grammarIds.length}項目` : '',
@@ -165,6 +173,12 @@ export function LiteratureReaderScreen() {
     if (playbackStatus !== 'playing' || work?.kind !== 'english') return
     englishSentenceRefs.current.get(sentenceIndex)?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
   }, [sentenceIndex, playbackStatus, work])
+
+  useEffect(() => {
+    if (evidenceTarget == null) return
+    englishSentenceRefs.current.get(evidenceTarget)?.scrollIntoView?.({ block: 'center' })
+    setEvidenceTarget(null)
+  }, [evidenceTarget, step])
 
   if (!work) {
     return (
@@ -254,7 +268,8 @@ export function LiteratureReaderScreen() {
     }
     stopPlayback()
     setSentenceIndex(index)
-    englishSentenceRefs.current.get(index)?.scrollIntoView?.({ block: 'center', behavior: 'smooth' })
+    if (!isReadingTextStep(step)) setStep('words')
+    setEvidenceTarget(index)
   }
 
   const closeSentence = () => {
@@ -322,235 +337,119 @@ export function LiteratureReaderScreen() {
     )
   }
 
-  return (
-    <div className="pb-5">
-      <ScreenHeader
-        title={work.titleJa}
-        subtitle={`${work.authorJa}・${work.excerpt}`}
-        color={meta.color}
-      />
-
-      <div className="space-y-4 px-4">
-        <section
-          className="overflow-hidden rounded-3xl p-5 text-white shadow-card"
-          style={{
-            background: copy.gradient,
-          }}
-        >
-          <div className="flex items-start gap-3">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-3xl">
-              {work.emoji}
+  const heroSection = (
+  <section
+    className="overflow-hidden rounded-3xl p-5 text-white shadow-card"
+    style={{
+      background: copy.gradient,
+    }}
+  >
+    <div className="flex items-start gap-3">
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-3xl">
+        {work.emoji}
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Chip className="bg-white/12 text-white">{meta.description}</Chip>
+          {completed && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-200">
+              <Check size={13} /> 読了
             </span>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Chip className="bg-white/12 text-white">{meta.description}</Chip>
-                {completed && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-200">
-                    <Check size={13} /> 読了
-                  </span>
-                )}
-              </div>
-              <h1 className="mt-2 font-display text-xl font-extrabold leading-tight">
-                {work.title}
-              </h1>
-              <p className="mt-1 text-sm font-bold text-white/70">
-                {work.author}（{work.authorYears}）
-              </p>
-            </div>
-          </div>
-          <p className="mt-4 text-xs font-bold leading-relaxed text-white/75">
-            読みどころ：{work.focus}
-          </p>
-        </section>
-
-        <Card
-          className="border-2 border-sky-100 p-4"
-          data-literature-reading-preparation
-          data-literature-vocabulary-preparation={work.id}
-        >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-[10px] font-extrabold text-sky-600">読む前に</p>
-                <h2 className="font-display text-lg font-extrabold text-ink">読む前の準備</h2>
-              </div>
-              <Chip color="#0284c7">{work.level}</Chip>
-            </div>
-            <p className="mt-2 text-sm font-bold leading-relaxed text-ink/65">
-              {isEnglish
-                ? '本文に出る語を先に確認してから、全文を読みます。分からない文は押して構文解説を開きます。'
-                : work.kind === 'classical'
-                  ? '古典単語を先に確認してから、全文を読みます。分からない文は押して解説を開きます。'
-                  : '漢文語彙を先に確認してから、訓読文を読みます。分からない文は押して解説を開きます。'}
-            </p>
-            <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-xl bg-sky-50 px-2 py-2">
-                <span className="block text-lg font-extrabold text-sky-800">{sentences.length}</span>
-                <span className="text-[10px] font-bold text-ink/45">文</span>
-              </div>
-              <div className="rounded-xl bg-violet-50 px-2 py-2">
-                <span className="block text-lg font-extrabold text-violet-800">
-                  {vocabulary.coveredOccurrences}
-                </span>
-                <span className="text-[10px] font-bold text-ink/45">
-                  本文{vocabulary.coverageUnitLabel}
-                </span>
-              </div>
-              <div className="rounded-xl bg-emerald-50 px-2 py-2">
-                <span className="block text-lg font-extrabold text-emerald-800">
-                  {vocabulary.entries.length}
-                </span>
-                <span className="text-[10px] font-bold text-ink/45">予習カード</span>
-              </div>
-            </div>
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <Button size="sm" onClick={openVocabulary} data-literature-vocabulary-open>
-                <Book size={16} /> 本文語彙を予習
-              </Button>
-              <Button
-                size="sm"
-                variant={savedWordCount === sharedWordIds.length ? 'soft' : 'hint'}
-                onClick={saveWords}
-                disabled={!sharedWordIds.length}
-                aria-pressed={wordsBook.inBook}
-                aria-label={wordBookSlotButtonText({ bookTitle: wordsBook.bookTitle, inBook: wordsBook.inBook, what: `${sharedWordKind}${sharedWordIds.length}語を` })}
-                data-literature-save-words
-              >
-                <Bookmark size={16} /> 単語帳 {savedWordCount}/{sharedWordIds.length}
-              </Button>
-            </div>
-            {isEnglish && (
-              <div className="mt-3 rounded-2xl bg-sky-50/60 p-3" data-literature-passage-rules>
-                <p className="text-xs font-extrabold text-sky-800">この作品で先に使う読解ルール</p>
-                <div className="mt-2 space-y-2">
-                  {passageRules.map((rule) => (
-                    <ReadingRuleCard key={rule.id} rule={rule} compact />
-                  ))}
-                </div>
-              </div>
-            )}
-        </Card>
-
-        {!ttsSupported && (
-          <Card className="border-2 border-amber-200 bg-amber-50 p-4">
-            <p className="text-sm font-extrabold text-amber-900">
-              この端末では音声合成を利用できません。
-            </p>
-            <p className="mt-1 text-xs font-bold leading-relaxed text-amber-800/70">
-              原文と訳はそのまま読めます。音声対応ブラウザで開くと交互再生できます。
-            </p>
-          </Card>
-        )}
-
-        <Card className={isEnglish ? undefined : 'overflow-hidden'} data-literature-reader-body>
-          <div className="space-y-3 border-b border-ink/5 p-4">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-extrabold tracking-wide text-ink/40">本文</p>
-                <h2 className="font-display text-base font-extrabold text-ink">
-                  全文・{paragraphs.length}段落
-                </h2>
-              </div>
-              {playbackActive && (
-                <Chip color={meta.color}>
-                  {playbackStatus === 'paused' ? '一時停止中' : `${currentSentence + 1}番目の文を再生中`}
-                </Chip>
-              )}
-            </div>
-            <p className="text-xs font-bold leading-relaxed text-ink/55">{copy.help}</p>
-            <div className="flex flex-wrap items-center gap-2">
-              {!isEnglish && <button
-                type="button"
-                onClick={() => setShowTranslation((value) => !value)}
-                aria-pressed={showTranslation}
-                className={cx(
-                  'min-h-9 rounded-full px-3 py-1.5 text-xs font-extrabold transition-colors',
-                  showTranslation ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800',
-                )}
-                data-literature-translation-toggle
-              >
-                {copy.translationToggle} {showTranslation ? 'ON' : 'OFF'}
-              </button>}
-              {work.kind === 'kanbun' && (
-                <button
-                  type="button"
-                  onClick={() => setShowKakikudashi((value) => !value)}
-                  aria-pressed={showKakikudashi}
-                  className={cx(
-                    'min-h-9 rounded-full px-3 py-1.5 text-xs font-extrabold transition-colors',
-                    showKakikudashi ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-800',
-                  )}
-                  data-literature-kakikudashi-toggle
-                >
-                  書き下し文 {showKakikudashi ? 'ON' : 'OFF'}
-                </button>
-              )}
-            </div>
-            <div className="rounded-2xl bg-teal-50 p-3">
-              <p className="flex items-center gap-2 text-xs font-extrabold text-teal-800">
-                <SpeakerWave size={15} />
-                間で区切る交互朗読
-              </p>
-              <p className="mt-1 text-[11px] font-bold leading-relaxed text-teal-950/55">{copy.narration}</p>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  disabled={!ttsSupported || playbackActive}
-                  onClick={() => startPlayback(0)}
-                >
-                  <SpeakerWave size={15} /> 最初から
-                </Button>
-                <Button
-                  size="sm"
-                  disabled={!ttsSupported || playbackActive}
-                  onClick={() => startPlayback(currentSentence)}
-                  data-literature-play-from
-                >
-                  <SpeakerWave size={15} /> {currentSentence > 0 ? `${currentSentence + 1}番目の文から` : '再生'}
-                </Button>
-              </div>
-              <p className="mt-2 text-center text-[10px] font-bold text-teal-950/40">
-                {playbackActive ? '下の再生パネルで、前後の区切り・停止・速度を操作できます。' : '再生中の文は本文で色が付きます。'}
-              </p>
-            </div>
-          </div>
-          {isEnglish ? (
-            <div className="px-4 pb-4">
-              <ReadingViewTabs view={view} onChange={setView} />
-              <LayeredReadingText
-                className="mt-3"
-                view={view}
-                onViewChange={setView}
-                paragraphs={paragraphs.map((paragraph) => paragraph.sentences.map((sentence) => ({ index: sentence.index, sentence })))}
-                analysisFor={(index) => analyzeLiteratureSentence(sentences[index])}
-                literalFor={(index) => readingLiteralUnits(work.id, index, sentences[index].en)}
-                phraseAt={(index, wordIndex) => readingPhraseAt(work.id, index, wordIndex)}
-                resolveWord={(key, index) => resolveLiteratureSentenceWord(work, sentences[index], key)}
-                keypointFor={(index) => readingKeypointFor(sentences[index])}
-                currentIndex={playbackActive || currentSentence > 0 ? currentSentence : -1}
-                sentenceRef={(index, node) => {
-                  if (node) englishSentenceRefs.current.set(index, node)
-                  else englishSentenceRefs.current.delete(index)
-                }}
-              />
-            </div>
-          ) : (
-          <div className="p-4">
-            <LiteratureFullText
-              work={work}
-              paragraphs={paragraphs}
-              currentIndex={playbackActive || openIndex != null || currentSentence > 0 ? currentSentence : -1}
-              playing={playing}
-              onOpen={openSentence}
-              showTranslation={showTranslation}
-              showKakikudashi={showKakikudashi}
-            />
-          </div>
           )}
-        </Card>
-
-        {isEnglish && (
-          <Card className="border-2 border-emerald-100 p-4" data-literature-reading-check>
+        </div>
+        <h1 className="mt-2 font-display text-xl font-extrabold leading-tight">
+          {work.title}
+        </h1>
+        <p className="mt-1 text-sm font-bold text-white/70">
+          {work.author}（{work.authorYears}）
+        </p>
+      </div>
+    </div>
+    <p className="mt-4 text-xs font-bold leading-relaxed text-white/75">
+      読みどころ：{work.focus}
+    </p>
+  </section>
+  )
+  const prepCard = (
+  <Card
+    className="border-2 border-sky-100 p-4"
+    data-literature-reading-preparation
+    data-literature-vocabulary-preparation={work.id}
+  >
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-[10px] font-extrabold text-sky-600">読む前に</p>
+          <h2 className="font-display text-lg font-extrabold text-ink">読む前の準備</h2>
+        </div>
+        <Chip color="#0284c7">{work.level}</Chip>
+      </div>
+      <p className="mt-2 text-sm font-bold leading-relaxed text-ink/65">
+        {isEnglish
+          ? '本文に出る語を先に確認してから、全文を読みます。分からない文は押して構文解説を開きます。'
+          : work.kind === 'classical'
+            ? '古典単語を先に確認してから、全文を読みます。分からない文は押して解説を開きます。'
+            : '漢文語彙を先に確認してから、訓読文を読みます。分からない文は押して解説を開きます。'}
+      </p>
+      <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+        <div className="rounded-xl bg-sky-50 px-2 py-2">
+          <span className="block text-lg font-extrabold text-sky-800">{sentences.length}</span>
+          <span className="text-[10px] font-bold text-ink/45">文</span>
+        </div>
+        <div className="rounded-xl bg-violet-50 px-2 py-2">
+          <span className="block text-lg font-extrabold text-violet-800">
+            {vocabulary.coveredOccurrences}
+          </span>
+          <span className="text-[10px] font-bold text-ink/45">
+            本文{vocabulary.coverageUnitLabel}
+          </span>
+        </div>
+        <div className="rounded-xl bg-emerald-50 px-2 py-2">
+          <span className="block text-lg font-extrabold text-emerald-800">
+            {vocabulary.entries.length}
+          </span>
+          <span className="text-[10px] font-bold text-ink/45">予習カード</span>
+        </div>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <Button size="sm" onClick={openVocabulary} data-literature-vocabulary-open>
+          <Book size={16} /> 本文語彙を予習
+        </Button>
+        <Button
+          size="sm"
+          variant={savedWordCount === sharedWordIds.length ? 'soft' : 'hint'}
+          onClick={saveWords}
+          disabled={!sharedWordIds.length}
+          aria-pressed={wordsBook.inBook}
+          aria-label={wordBookSlotButtonText({ bookTitle: wordsBook.bookTitle, inBook: wordsBook.inBook, what: `${sharedWordKind}${sharedWordIds.length}語を` })}
+          data-literature-save-words
+        >
+          <Bookmark size={16} /> 単語帳 {savedWordCount}/{sharedWordIds.length}
+        </Button>
+      </div>
+      {isEnglish && (
+        <div className="mt-3 rounded-2xl bg-sky-50/60 p-3" data-literature-passage-rules>
+          <p className="text-xs font-extrabold text-sky-800">この作品で先に使う読解ルール</p>
+          <div className="mt-2 space-y-2">
+            {passageRules.map((rule) => (
+              <ReadingRuleCard key={rule.id} rule={rule} compact />
+            ))}
+          </div>
+        </div>
+      )}
+  </Card>
+  )
+  const ttsNotice = !ttsSupported && (
+    <Card className="border-2 border-amber-200 bg-amber-50 p-4">
+      <p className="text-sm font-extrabold text-amber-900">
+        この端末では音声合成を利用できません。
+      </p>
+      <p className="mt-1 text-xs font-bold leading-relaxed text-amber-800/70">
+        原文と訳はそのまま読めます。音声対応ブラウザで開くと交互再生できます。
+      </p>
+    </Card>
+  )
+  const readingCheckCard = isEnglish ? (
+    <Card className="border-2 border-emerald-100 p-4" data-literature-reading-check>
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-[10px] font-extrabold text-emerald-600">読解チェック</p>
@@ -649,7 +548,204 @@ export function LiteratureReaderScreen() {
               })}
             </div>
           </Card>
+  ) : null
+  const completeButton = (
+  <Button
+    full
+    variant={completed ? 'soft' : 'secondary'}
+    disabled={isEnglish && !completed && !allQuestionsAnswered}
+    onClick={completeWork}
+  >
+    <Check size={17} /> {completed
+      ? '読了として記録済み'
+      : isEnglish && !allQuestionsAnswered
+        ? `読解チェックを完了する（${answeredQuestionCount}/${readingQuestions.length}）`
+        : '読み終えたので記録する'}
+  </Button>
+  )
+
+  const englishReader = (
+    <div className="flex h-full flex-col" data-literature-english-reader={work.id}>
+      <ScreenHeader
+        title={work.titleJa}
+        subtitle={`${work.authorJa}・${work.excerpt}`}
+        color={meta.color}
+      />
+      <ReadingSteps
+        step={step}
+        onStepChange={setStep}
+        scrollKey="literature-reader"
+        scrollRef={englishScrollRef}
+        prep={(
+          <div className="space-y-4">
+            {heroSection}
+            {prepCard}
+            {ttsNotice}
+            <Button full size="lg" onClick={() => setStep('words')} data-literature-read-text>
+              本文を読む <ArrowRight size={18} />
+            </Button>
+          </div>
         )}
+        renderText={(view) => (
+          <div className="rounded-3xl bg-white p-4 shadow-card" data-literature-reader-body>
+            {playbackActive && (
+              <div className="mb-2 flex justify-end">
+                <Chip color={meta.color}>
+                  {playbackStatus === 'paused' ? '一時停止中' : `${currentSentence + 1}番目の文を再生中`}
+                </Chip>
+              </div>
+            )}
+            <LayeredReadingText
+              view={view}
+              paragraphs={paragraphs.map((paragraph) => paragraph.sentences.map((sentence) => ({ index: sentence.index, sentence })))}
+              analysisFor={(index) => analyzeLiteratureSentence(sentences[index])}
+              literalFor={(index) => readingLiteralUnits(work.id, index, sentences[index].en)}
+              phraseAt={(index, wordIndex) => readingPhraseAt(work.id, index, wordIndex)}
+              resolveWord={(key, index) => resolveLiteratureSentenceWord(work, sentences[index], key)}
+              keypointFor={(index) => readingKeypointFor(sentences[index])}
+              currentIndex={playbackActive || currentSentence > 0 ? currentSentence : -1}
+              sentenceRef={(index, node) => {
+                if (node) englishSentenceRefs.current.set(index, node)
+                else englishSentenceRefs.current.delete(index)
+              }}
+            />
+          </div>
+        )}
+        check={(
+          <div className="space-y-4" data-reading-check-step>
+            {readingCheckCard}
+            {completeButton}
+          </div>
+        )}
+        tools={(
+          <>
+            <ReadingStepTool disabled={!ttsSupported || playbackActive} onClick={() => startPlayback(0)}>
+              <SpeakerWave size={13} /> 交互朗読（最初から）
+            </ReadingStepTool>
+            <ReadingStepTool
+              disabled={!ttsSupported || playbackActive}
+              onClick={() => startPlayback(currentSentence)}
+              data-literature-play-from
+            >
+              <SpeakerWave size={13} /> {currentSentence > 0 ? `${currentSentence + 1}番目の文から` : '再生'}
+            </ReadingStepTool>
+          </>
+        )}
+      />
+      <LiteratureVocabularySheet
+        open={vocabularyOpen}
+        onClose={() => setVocabularyOpen(false)}
+        work={work}
+        vocabulary={vocabulary}
+        onOpenSharedStudy={openStudy}
+      />
+    </div>
+  )
+
+  if (isEnglish) return englishReader
+
+  return (
+    <div className="pb-5">
+      <ScreenHeader
+        title={work.titleJa}
+        subtitle={`${work.authorJa}・${work.excerpt}`}
+        color={meta.color}
+      />
+
+      <div className="space-y-4 px-4">
+        {heroSection}
+
+        {prepCard}
+
+        {ttsNotice}
+
+        <Card className="overflow-hidden" data-literature-reader-body>
+          <div className="space-y-3 border-b border-ink/5 p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-extrabold tracking-wide text-ink/40">本文</p>
+                <h2 className="font-display text-base font-extrabold text-ink">
+                  全文・{paragraphs.length}段落
+                </h2>
+              </div>
+              {playbackActive && (
+                <Chip color={meta.color}>
+                  {playbackStatus === 'paused' ? '一時停止中' : `${currentSentence + 1}番目の文を再生中`}
+                </Chip>
+              )}
+            </div>
+            <p className="text-xs font-bold leading-relaxed text-ink/55">{copy.help}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              {!isEnglish && <button
+                type="button"
+                onClick={() => setShowTranslation((value) => !value)}
+                aria-pressed={showTranslation}
+                className={cx(
+                  'min-h-9 rounded-full px-3 py-1.5 text-xs font-extrabold transition-colors',
+                  showTranslation ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800',
+                )}
+                data-literature-translation-toggle
+              >
+                {copy.translationToggle} {showTranslation ? 'ON' : 'OFF'}
+              </button>}
+              {work.kind === 'kanbun' && (
+                <button
+                  type="button"
+                  onClick={() => setShowKakikudashi((value) => !value)}
+                  aria-pressed={showKakikudashi}
+                  className={cx(
+                    'min-h-9 rounded-full px-3 py-1.5 text-xs font-extrabold transition-colors',
+                    showKakikudashi ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-800',
+                  )}
+                  data-literature-kakikudashi-toggle
+                >
+                  書き下し文 {showKakikudashi ? 'ON' : 'OFF'}
+                </button>
+              )}
+            </div>
+            <div className="rounded-2xl bg-teal-50 p-3">
+              <p className="flex items-center gap-2 text-xs font-extrabold text-teal-800">
+                <SpeakerWave size={15} />
+                間で区切る交互朗読
+              </p>
+              <p className="mt-1 text-[11px] font-bold leading-relaxed text-teal-950/55">{copy.narration}</p>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={!ttsSupported || playbackActive}
+                  onClick={() => startPlayback(0)}
+                >
+                  <SpeakerWave size={15} /> 最初から
+                </Button>
+                <Button
+                  size="sm"
+                  disabled={!ttsSupported || playbackActive}
+                  onClick={() => startPlayback(currentSentence)}
+                  data-literature-play-from
+                >
+                  <SpeakerWave size={15} /> {currentSentence > 0 ? `${currentSentence + 1}番目の文から` : '再生'}
+                </Button>
+              </div>
+              <p className="mt-2 text-center text-[10px] font-bold text-teal-950/40">
+                {playbackActive ? '下の再生パネルで、前後の区切り・停止・速度を操作できます。' : '再生中の文は本文で色が付きます。'}
+              </p>
+            </div>
+          </div>
+          <div className="p-4">
+            <LiteratureFullText
+              work={work}
+              paragraphs={paragraphs}
+              currentIndex={playbackActive || openIndex != null || currentSentence > 0 ? currentSentence : -1}
+              playing={playing}
+              onOpen={openSentence}
+              showTranslation={showTranslation}
+              showKakikudashi={showKakikudashi}
+            />
+          </div>
+        </Card>
+
+        {readingCheckCard}
 
         {!isEnglish && work.grammarIds.length > 0 && <Card className="p-4">
           <h2 className="font-display text-base font-extrabold text-ink">文法も一緒に固める</h2>
@@ -683,18 +779,8 @@ export function LiteratureReaderScreen() {
             </div>
         </Card>}
 
-        <Button
-          full
-          variant={completed ? 'soft' : 'secondary'}
-          disabled={isEnglish && !completed && !allQuestionsAnswered}
-          onClick={completeWork}
-        >
-          <Check size={17} /> {completed
-            ? '読了として記録済み'
-            : isEnglish && !allQuestionsAnswered
-              ? `読解チェックを完了する（${answeredQuestionCount}/${readingQuestions.length}）`
-              : '読み終えたので記録する'}
-        </Button>
+        {completeButton}
+
       </div>
 
 

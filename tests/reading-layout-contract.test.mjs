@@ -4,19 +4,17 @@ import { readFileSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 
-test('読解チェックは長文本体の直下・固定フッターの前にあり、回答下書きを保持する', () => {
+// 2026-12-07、読解チェックは本文の下ではなく⑥の段に置き、下の固定のボタンはなくした（requests/2026-12-07-reading-scroll-taller.json）。
+test('読解チェックは⑥の段にあり、答えたら単語まとめへ進め、回答下書きを保持する', () => {
   const reader = read('../src/screens/Reader.jsx')
   const readingCheck = read('../src/components/ReadingComprehensionCheck.jsx')
   const summary = read('../src/screens/ReadingSummary.jsx')
 
-  const bodyIndex = reader.indexOf('{/* 本文 */}')
-  const checkIndex = reader.indexOf('<ReadingComprehensionCheck')
-  const footerIndex = reader.indexOf('{/* フッター */}')
-  assert.ok(bodyIndex >= 0 && bodyIndex < checkIndex && checkIndex < footerIndex)
+  assert.match(reader, /check=\{\(\s*<div className="space-y-4" data-reading-check-step>\s*<ReadingComprehensionCheck/)
+  assert.match(reader, /readingChecked && \(\s*<Button[\s\S]{0,80}navigate\('readingSummary'/)
   assert.match(readingCheck, /sessionStorage\.setItem/)
   assert.match(readingCheck, /data-reading-check-under-passage/)
-  assert.match(reader, /readingCheckRef\.current\?\.scrollIntoView/)
-  assert.match(reader, /readingChecked \? '単語まとめへ' : '読解チェックへ'/)
+  assert.doesNotMatch(reader, /読解チェックへ|\{\/\* フッター \*\/\}/)
   assert.doesNotMatch(summary, /getReadingQuestions|読解チェック/)
 })
 
@@ -28,25 +26,26 @@ test('長文の用語・文要素表示・シート階層を全画面で統一�
   const combined = `${reader}\n${layered}\n${literature}`
 
   assert.doesNotMatch(combined, /英文・構文ラベル付き|この文で使う読解ルール/)
-  // ③の段（2026-12-07）：文の要素の色分け下線。
-  assert.match(layered, /文の要素の色分け下線/)
+  // ④の段（2026-12-07）：文の要素の色分け下線。
+  assert.match(layered, /主節の要素の色分け下線/)
   assert.match(combined, /読解ルール/)
   assert.match(sheet, /z-\[70\]/)
   assert.match(sheet, /data-sheet-layer/)
 })
 
-// 2026-12-07、文を押して開く一文の構文解説の窓をなくし、本文を4段（①単語 ②直訳 ③SVOC ④和訳）で読むようにした
-// （requests/2026-12-07-reading-layered-views.json）。窓の前後移動の決まりは、シートの部品の側だけ残る。
-test('長文の本文は窓を開かず、段の切り替えを本文の上に留める。シートの前後移動はスクロール領域の外に置く', () => {
+// 2026-12-07、文を押して開く一文の構文解説の窓をなくし、本文を6段（①準備〜⑥読解チェック）で読むようにした
+// （requests/2026-12-07-reading-layered-views.json・2026-12-07-reading-scroll-taller.json）。段の切り替えは画面下部に置く。
+test('長文の本文は窓を開かず、段の切り替えを画面下部に置く。シートの前後移動はスクロール領域の外に置く', () => {
   const reader = read('../src/screens/Reader.jsx')
   const sheet = read('../src/components/Sheet.jsx')
-  const layered = read('../src/components/LayeredReadingText.jsx')
+  const steps = read('../src/components/ReadingSteps.jsx')
 
   assert.match(sheet, /data-sheet-scroll-area[\s\S]*\{children\}[\s\S]*data-sheet-footer/)
   assert.match(sheet, /pb-\[calc\(0\.75rem\+var\(--app-bottom-clearance\)\)\]/)
   assert.doesNotMatch(reader, /sentenceSheetScrollRef|data-reading-sentence-navigation|一文の構文解説/)
-  assert.match(reader, /<ReadingViewTabs\b/)
-  assert.match(layered, /sticky top-0/)
+  assert.match(reader, /<ReadingSteps\b/)
+  // 欄（overflow-y-auto）の外、下に段の切り替えを置く。
+  assert.match(steps, /data-return-scroll=\{scrollKey\}[\s\S]*<\/div>\s*<ReadingStepBar /)
 })
 
 test('長文一覧では準備を任意にし、各本文へ直接進める', () => {
