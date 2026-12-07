@@ -22,31 +22,31 @@ test('読解チェックは長文本体の直下・固定フッターの前に�
 
 test('長文の用語・文要素表示・シート階層を全画面で統一する', () => {
   const reader = read('../src/screens/Reader.jsx')
-  const detail = read('../src/components/ReadingSentenceDetail.jsx')
+  const layered = read('../src/components/LayeredReadingText.jsx')
   const literature = read('../src/screens/LiteratureReader.jsx')
   const sheet = read('../src/components/Sheet.jsx')
-  const combined = `${reader}\n${detail}\n${literature}`
+  const combined = `${reader}\n${layered}\n${literature}`
 
   assert.doesNotMatch(combined, /英文・構文ラベル付き|この文で使う読解ルール/)
-  assert.match(detail, /文の要素/)
-  assert.match(detail, /下線の下にあるS・V・O・C・M/)
+  // ③の段（2026-12-07）：文の要素の色分け下線。
+  assert.match(layered, /文の要素の色分け下線/)
   assert.match(combined, /読解ルール/)
   assert.match(sheet, /z-\[70\]/)
   assert.match(sheet, /data-sheet-layer/)
 })
 
-test('一文解説は前後移動をスクロール領域の外へ常設し、切替時に先頭へ戻す', () => {
+// 2026-12-07、文を押して開く一文の構文解説の窓をなくし、本文を4段（①単語 ②直訳 ③SVOC ④和訳）で読むようにした
+// （requests/2026-12-07-reading-layered-views.json）。窓の前後移動の決まりは、シートの部品の側だけ残る。
+test('長文の本文は窓を開かず、段の切り替えを本文の上に留める。シートの前後移動はスクロール領域の外に置く', () => {
   const reader = read('../src/screens/Reader.jsx')
   const sheet = read('../src/components/Sheet.jsx')
+  const layered = read('../src/components/LayeredReadingText.jsx')
 
   assert.match(sheet, /data-sheet-scroll-area[\s\S]*\{children\}[\s\S]*data-sheet-footer/)
   assert.match(sheet, /pb-\[calc\(0\.75rem\+var\(--app-bottom-clearance\)\)\]/)
-  assert.match(reader, /scrollAreaRef=\{sentenceSheetScrollRef\}/)
-  assert.match(reader, /data-reading-sentence-navigation/)
-  assert.match(reader, /aria-label="文の移動"/)
-  assert.match(reader, /sentenceSheetScrollRef\.current\.scrollTop = 0/)
-  assert.match(reader, /← 前の文/)
-  assert.match(reader, /次の文 →/)
+  assert.doesNotMatch(reader, /sentenceSheetScrollRef|data-reading-sentence-navigation|一文の構文解説/)
+  assert.match(reader, /<ReadingViewTabs\b/)
+  assert.match(layered, /sticky top-0/)
 })
 
 test('長文一覧では準備を任意にし、各本文へ直接進める', () => {

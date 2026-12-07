@@ -46,17 +46,18 @@ test('英語名作画面は準備・構文・読解ルール・根拠付き設�
   const read = (path) => readFile(new URL(path, import.meta.url), 'utf8')
   const reader = await read('../src/screens/LiteratureReader.jsx')
   const fullText = await read('../src/components/LiteratureFullText.jsx')
-  const sheet = await read('../src/components/LiteratureSentenceSheet.jsx')
-  const detail = await read('../src/components/ReadingSentenceDetail.jsx')
-  // 読む画面は全文を段落ごとに見せ、文を押すと長文読解と同じ一文の構文解説（読解ルールつき）が開く。
+  const layered = await read('../src/components/LayeredReadingText.jsx')
+  // 英語の作品は、本文を4段（①単語 ②直訳 ③SVOC＋直訳＋キーポイント ④日本語訳）で読む（2026-12-07、文を押して開く構文解説の窓はなくした）。
+  // 古文・漢文は全文表示から文を押して一文の解説を開く。
   for (const [source, contract] of [
     [reader, 'data-literature-reading-preparation'],
     [reader, '<LiteratureFullText'],
     [reader, '<LiteratureSentenceSheet'],
+    [reader, '<LayeredReadingText'],
+    [reader, 'readingKeypointFor('],
     [fullText, 'data-literature-syntax-trigger'],
-    [sheet, '<ReadingSentenceDetail'],
-    [detail, 'data-reading-role-card="direct-labels"'],
-    [detail, 'data-reading-rules-for-sentence'],
+    [layered, 'data-reading-svoc'],
+    [layered, 'data-reading-keypoint'],
     [reader, 'data-literature-reading-check'],
     [reader, 'item.evidenceSentence'],
     [reader, 'disabled={isEnglish && !completed && !allQuestionsAnswered}'],

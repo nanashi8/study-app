@@ -26,6 +26,11 @@ import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
 import { literatureReadingChoiceNoteFor } from '../data/literature-reading-choice-notes.js'
 import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
 import { LiteratureFullText } from '../components/LiteratureFullText.jsx'
+import { LayeredReadingText, ReadingViewTabs, readReadingView } from '../components/LayeredReadingText.jsx'
+import { analyzeLiteratureSentence } from '../lib/literature-sentence-analysis.js'
+import { readingKeypointFor } from '../data/reading-keypoints.js'
+import { readingLiteralUnits } from '../data/reading-literal/index.js'
+import { readingPhraseAt } from '../data/reading-phrase-taps.js'
 import { LiteratureSentenceSheet } from '../components/LiteratureSentenceSheet.jsx'
 import { LiteratureVocabularySheet } from '../components/LiteratureVocabularySheet.jsx'
 import { useWordBookSlot, wordBookSlotButtonText } from '../components/WordBookSlot.jsx'
@@ -44,7 +49,7 @@ const NARRATION_PAUSE_MS = {
 
 const READER_COPY = Object.freeze({
   english: Object.freeze({
-    help: '分からない文を押すと、その文の構文解説（文の要素・記号の働き・区切りごとの日本語・節と句の解説・きれいな日本語訳）が開きます。',
+    help: '再生中の文は本文で色が付きます。',
     translationToggle: '和訳',
     narration: '英語を一息ぶん読み、その区切りに対応する日本語を続けて読みます。',
     gradient: 'linear-gradient(135deg,#0f172a,#1e3a8a,#0f766e)',
@@ -76,7 +81,6 @@ export function LiteratureReaderScreen() {
   const readingsDone = useStore((state) => state.readingsDone)
   const markLiteratureDone = useStore((state) => state.markLiteratureDone)
   const recordContentQuizResult = useStore((state) => state.recordContentQuizResult)
-  const recordVocabHistory = useStore((state) => state.recordVocabHistory)
 
   const work = getLiteratureWork(workId)
   const sentences = useMemo(() => (work ? literatureSentences(work) : []), [work])
@@ -87,9 +91,11 @@ export function LiteratureReaderScreen() {
   const [openIndex, setOpenIndex] = useScreenParam('open', readOpen)
   const [showTranslation, setShowTranslation] = useScreenParam('showJa', readShown)
   const [showKakikudashi, setShowKakikudashi] = useScreenParam('showKakikudashi', readShown)
+  // 英語の作品の本文の見え方（4段）。
+  const [view, setView] = useScreenParam('readingView', readReadingView)
+  const englishSentenceRefs = useRef(new Map())
   const [playbackStatus, setPlaybackStatus] = useState('stopped')
   const [vocabularyOpen, setVocabularyOpen] = useState(false)
-  const [activeWord, setActiveWord] = useState(null)
   const [questionAnswers, setQuestionAnswers] = useState({})
   const sheetScrollRef = useRef(null)
   // 単語帳ボタンは、画面下部の「単語帳」で選んだ登録先に入れる（全部入っていれば外す）。
@@ -150,10 +156,15 @@ export function LiteratureReaderScreen() {
   useEffect(() => {
     setPlaybackStatus('stopped')
     setVocabularyOpen(false)
-    setActiveWord(null)
     setQuestionAnswers({})
     return dismissSpeechPlayer
   }, [workId])
+
+  // 英語の作品を交互朗読で読んでいる間は、読んでいる文が画面に見えるようにする。
+  useEffect(() => {
+    if (playbackStatus !== 'playing' || work?.kind !== 'english') return
+    englishSentenceRefs.current.get(sentenceIndex)?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [sentenceIndex, playbackStatus, work])
 
   if (!work) {
     return (
@@ -211,7 +222,6 @@ export function LiteratureReaderScreen() {
     const fromIndex = Math.max(0, narrationItems.findIndex((item) =>
       item.meta.sceneIndex === first?.sceneIndex && item.meta.segmentIndex === first?.segmentIndex))
     setOpenIndex(null)
-    setActiveWord(null)
     setSentenceIndex(fromSentence)
     playSpeechItems(narrationItems, {
       index: fromIndex,
@@ -231,16 +241,25 @@ export function LiteratureReaderScreen() {
 
   const openSentence = (index) => {
     stopPlayback()
-    setActiveWord(null)
     if (sheetScrollRef.current) sheetScrollRef.current.scrollTop = 0
     setSentenceIndex(index)
     setOpenIndex(index)
   }
 
+  // 設問の根拠の文。英語の作品は本文のその文へ送り、色を付ける（一文の解説の窓はない）。
+  const showEvidence = (index) => {
+    if (!isEnglish) {
+      openSentence(index)
+      return
+    }
+    stopPlayback()
+    setSentenceIndex(index)
+    englishSentenceRefs.current.get(index)?.scrollIntoView?.({ block: 'center', behavior: 'smooth' })
+  }
+
   const closeSentence = () => {
     dismissSpeechPlayer()
     setOpenIndex(null)
-    setActiveWord(null)
   }
 
   const openStudy = () => {
@@ -277,25 +296,6 @@ export function LiteratureReaderScreen() {
   const openVocabulary = () => {
     stopPlayback()
     setVocabularyOpen(true)
-  }
-
-  const openSheetSentence = openIndex != null ? sentences[openIndex] : null
-  const resolveWord = (key) => resolveLiteratureSentenceWord(work, openSheetSentence, key)
-
-  const tapWord = (token) => {
-    playSpeechItems([{ text: token.word, label: token.word, style: 'word' }], {
-      title: '単語の読み上げ',
-      rate: settings.ttsRate,
-      voiceURI: settings.ttsVoiceURI,
-      japaneseVoiceURI: settings.ttsJapaneseVoiceURI,
-    })
-    const meaning = resolveWord(token.key)
-    if (meaning?.id) recordVocabHistory(meaning.id)
-    setActiveWord({
-      word: token.word,
-      ja: meaning?.ja ?? null,
-      id: meaning?.id ?? null,
-    })
   }
 
   const answerQuestion = (questionId, choiceIndex) => {
@@ -441,7 +441,7 @@ export function LiteratureReaderScreen() {
           </Card>
         )}
 
-        <Card className="overflow-hidden" data-literature-reader-body>
+        <Card className={isEnglish ? undefined : 'overflow-hidden'} data-literature-reader-body>
           <div className="space-y-3 border-b border-ink/5 p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -458,7 +458,7 @@ export function LiteratureReaderScreen() {
             </div>
             <p className="text-xs font-bold leading-relaxed text-ink/55">{copy.help}</p>
             <div className="flex flex-wrap items-center gap-2">
-              <button
+              {!isEnglish && <button
                 type="button"
                 onClick={() => setShowTranslation((value) => !value)}
                 aria-pressed={showTranslation}
@@ -469,7 +469,7 @@ export function LiteratureReaderScreen() {
                 data-literature-translation-toggle
               >
                 {copy.translationToggle} {showTranslation ? 'ON' : 'OFF'}
-              </button>
+              </button>}
               {work.kind === 'kanbun' && (
                 <button
                   type="button"
@@ -514,6 +514,27 @@ export function LiteratureReaderScreen() {
               </p>
             </div>
           </div>
+          {isEnglish ? (
+            <div className="px-4 pb-4">
+              <ReadingViewTabs view={view} onChange={setView} />
+              <LayeredReadingText
+                className="mt-3"
+                view={view}
+                onViewChange={setView}
+                paragraphs={paragraphs.map((paragraph) => paragraph.sentences.map((sentence) => ({ index: sentence.index, sentence })))}
+                analysisFor={(index) => analyzeLiteratureSentence(sentences[index])}
+                literalFor={(index) => readingLiteralUnits(work.id, index, sentences[index].en)}
+                phraseAt={(index, wordIndex) => readingPhraseAt(work.id, index, wordIndex)}
+                resolveWord={(key, index) => resolveLiteratureSentenceWord(work, sentences[index], key)}
+                keypointFor={(index) => readingKeypointFor(sentences[index])}
+                currentIndex={playbackActive || currentSentence > 0 ? currentSentence : -1}
+                sentenceRef={(index, node) => {
+                  if (node) englishSentenceRefs.current.set(index, node)
+                  else englishSentenceRefs.current.delete(index)
+                }}
+              />
+            </div>
+          ) : (
           <div className="p-4">
             <LiteratureFullText
               work={work}
@@ -525,6 +546,7 @@ export function LiteratureReaderScreen() {
               showKakikudashi={showKakikudashi}
             />
           </div>
+          )}
         </Card>
 
         {isEnglish && (
@@ -537,7 +559,7 @@ export function LiteratureReaderScreen() {
               <Chip color="#059669">{answeredQuestionCount}/{readingQuestions.length} 回答</Chip>
             </div>
             <p className="mt-1 text-xs font-bold leading-relaxed text-ink/50">
-              選ぶとすぐに根拠を確認できます。根拠の文を押すと、その文の構文解説が開きます。
+              選ぶとすぐに根拠を確認できます。根拠の文を押すと、本文のその文へ移ります。
             </p>
             <div className="mt-4 space-y-5">
               {readingQuestions.map((item, questionIndex) => {
@@ -598,7 +620,7 @@ export function LiteratureReaderScreen() {
                         {evidence && (
                           <button
                             type="button"
-                            onClick={() => openSentence(item.evidenceSentence)}
+                            onClick={() => showEvidence(item.evidenceSentence)}
                             className="mt-2 block w-full border-l-2 border-sky-300 pl-2 text-left text-[11px] font-bold leading-relaxed text-ink/60 active:bg-sky-50"
                             data-literature-evidence-sentence={evidence.number}
                           >
@@ -684,7 +706,7 @@ export function LiteratureReaderScreen() {
         onOpenSharedStudy={openStudy}
       />
 
-      <LiteratureSentenceSheet
+      {!isEnglish && <LiteratureSentenceSheet
         work={work}
         sentences={sentences}
         index={openIndex != null && openIndex < sentences.length ? openIndex : null}
@@ -692,11 +714,8 @@ export function LiteratureReaderScreen() {
         onMove={openSentence}
         onPlayFrom={(index) => startPlayback(index)}
         playEnabled={ttsSupported}
-        activeWord={activeWord}
-        onWordTap={tapWord}
-        resolveWord={resolveWord}
         scrollAreaRef={sheetScrollRef}
-      />
+      />}
     </div>
   )
 }

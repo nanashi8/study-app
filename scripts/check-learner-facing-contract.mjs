@@ -188,7 +188,7 @@ const [
   grammarChoiceExplanationsSource,
   homeSource,
   readerSource,
-  readingSentenceDetailSource,
+  layeredReadingSource,
   appSource,
   shellSource,
   menuSource,
@@ -210,7 +210,7 @@ const [
   readProjectFile('src/components/GrammarChoiceExplanations.jsx'),
   readProjectFile('src/screens/Home.jsx'),
   readProjectFile('src/screens/Reader.jsx'),
-  readProjectFile('src/components/ReadingSentenceDetail.jsx'),
+  readProjectFile('src/components/LayeredReadingText.jsx'),
   readProjectFile('src/App.jsx'),
   readProjectFile('src/components/AppShell.jsx'),
   readProjectFile('src/components/SpeechSettings.jsx'),
@@ -250,10 +250,10 @@ if (!homeSource.includes("id: 'vocab'")) errors.push('英語ホームの単語�
 if (!homeSource.includes("id: 'etymology'") || !homeSource.includes("screen: 'roots'")) {
   errors.push('英語ホームから語源へ直接進めない')
 }
-// 一文の構文詳細は受験長文と語彙強化長文で共通の部品にまとめている。
-const readerDetailSource = `${readerSource}\n${readingSentenceDetailSource}`
-if (!readerDetailSource.includes('長文読解')) errors.push('Readerに「長文読解」がない')
-if (!readerDetailSource.includes('文法解説')) errors.push('Readerに「文法解説」がない')
+// 長文の本文は4段（①単語 ②直訳 ③SVOC ④和訳）の共通の部品で読む（2026-12-07、一文の構文解説の窓はなくした）。
+const readerDetailSource = `${readerSource}\n${layeredReadingSource}`
+if (!readerDetailSource.includes('読解ルール')) errors.push('Readerに「読解ルール」がない')
+if (!layeredReadingSource.includes('キーポイント')) errors.push('長文の③の段にキーポイントがない')
 if (/learnerPhrasePairsForBlock|speakBlockPair/.test(readerDetailSource)) {
   errors.push('Reader下段が上段の意味フレーズを再表示・再生している')
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-06T07:32:16.580Z",
+  "auditedAt": "2026-12-07T02:19:19.024Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "5f500e0ba40d7db2b63e3d3d49f0c1abf050497d33080e6b45ec409393f1f0b4",
+    "sha256": "0756cd1b25e371a1c0f771188e45f33a4e99c5053d0405e53a2cce7ccee61970",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -409,7 +409,11 @@
       "tests/readability-ui.test.mjs",
       "tests/reading-interleaved-translation.test.mjs",
       "tests/reading-japanese-integrity.test.mjs",
+      "tests/reading-keypoints.test.mjs",
+      "tests/reading-layered-views-swipe.test.mjs",
+      "tests/reading-layered-views.test.mjs",
       "tests/reading-layout-contract.test.mjs",
+      "tests/reading-literal-fine.test.mjs",
       "tests/reading-paragraph-layout.test.mjs",
       "tests/reading-parallel-layout.test.mjs",
       "tests/reading-phrase-explanations.test.mjs",
@@ -421,7 +425,6 @@
       "tests/reading-role-annotations.test.mjs",
       "tests/reading-rule-keypoint.test.mjs",
       "tests/reading-rules-and-expansion.test.mjs",
-      "tests/reading-sentence-detail-phrase-grammar.test.mjs",
       "tests/reading-sentence-structures.test.mjs",
       "tests/reading-summary-swipe.test.mjs",
       "tests/reading-translation-scenarios.test.mjs",

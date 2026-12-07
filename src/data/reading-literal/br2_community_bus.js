@@ -1,0 +1,20 @@
+// br2_community_bus（A New Community Bus）の直訳。1行が1文（本文の順）。形は src/lib/reading-literal.js。
+export default [
+  "Dear residents=住民のみなさんへ / of Green Hills,=グリーンヒルズの",
+  "We=わたしたちは / are pleased=うれしく思います / to announce=お知らせできて / that a new community bus=新しいコミュニティバスが〜と / will start running=走り始める / on April 1=4月1日に",
+  "Many of you=みなさんの多くが / have told=伝えてくれました / us=わたしたちに / that it=〜のは〜と / is difficult=むずかしい / to get=行く / to the hospital and the shopping center=病院やショッピングセンターに / without a car=車なしで",
+  "The bus=バスは / will run=走ります / every 30 minutes=30分ごとに / from 7:00 a.m. to 8:00 p.m.=午前7時から午後8時まで",
+  "It=それは / will stop=止まります / at the hospital,=病院、 / the shopping center,=ショッピングセンター、 / the city library,=市立図書館、 / and Lake Station=そしてレイク駅に",
+  "Please note=ご注意ください / that the bus=バスは〜ということに / will not stop=止まらない / at Central Station,=中央駅には / which is under construction=そしてそこは工事中です",
+  "However,=しかし / you=みなさんは / can still reach=それでも行けます / Central Station=中央駅に / by changing to the train=電車に乗りかえて / at Lake Station=レイク駅で",
+  "The fare=運賃は / is 200 yen=200円で / for adults=大人は / and free=そして無料です / for children under 12=12歳未満の子どもと / and people over 70=70歳をこえる人は",
+  "If you have=もしあれば / any questions or suggestions,=何か質問や提案が / please contact=連絡してください / the city transport office=市の交通の窓口に",
+  "We=わたしたちは / also hope=願ってもいます / that the new bus=新しいバスが〜ことを / will reduce=減らし / traffic congestion=交通の混雑を / and make=そして〜にする / our streets=わたしたちの通りを / safer=もっと安全に / for pedestrians=歩く人にとって",
+  "All the buses=すべてのバスは / are barrier-free,=段差のない作りなので / so passengers=だから乗客は / using wheelchairs=車いすを使う / can get on=乗れます / easily=簡単に",
+  "We=わたしたちは / will review=見直します / the route=路線を / after six months,=6か月後に / based on your feedback=みなさんの意見をもとに",
+  "We=わたしたちは / are committed=力をつくします / to making public transport convenient=公共の交通を便利にすることに / for all residents,=すべての住民にとって / including elderly people=お年寄りや / and people with disabilities=障害のある人もふくめて",
+  "We=わたしたちは / will launch=始めます / the service=その運行を / with six buses=6台のバスで / and add more=そしてもっと増やします / if needed=必要なら",
+  "We=わたしたちは / hope=願っています / that many of you=みなさんの多くが〜ことを / will use=使う / the new bus=新しいバスを / for commuting and shopping=通勤や買い物に",
+  "Best regards,=よろしくお願いします",
+  "Green Hills=グリーンヒルズ / City Office=市役所",
+]

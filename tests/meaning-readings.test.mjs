@@ -43,14 +43,13 @@ test('英単語の意味を出す画面は、読みを添える部品を通し�
     'src/screens/VocabSearch.jsx',
     'src/screens/EtymologyStudy.jsx',
     'src/screens/WritingPlay.jsx',
-    // 名作は全文表示の段落ごとの和訳と、文を押した解説（英語は ReadingSentenceDetail）で出す。
+    // 名作は全文表示の段落ごとの和訳（古文・漢文）と、英語の作品の本文の4段（LayeredReadingText）で出す。
     'src/components/LiteratureFullText.jsx',
-    'src/components/LiteratureSentenceSheet.jsx',
     'src/components/WordBits.jsx',
     'src/components/WordRelations.jsx',
     'src/components/ExplainedText.jsx',
     'src/components/ExtendedReader.jsx',
-    'src/components/ReadingSentenceDetail.jsx',
+    'src/components/LayeredReadingText.jsx',
     'src/components/VocabularyHistoryRow.jsx',
     'src/components/LearningContentCatalog.jsx',
   ]) {

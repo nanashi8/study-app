@@ -15,19 +15,6 @@ import {
   basicReadingQuestionId,
 } from '../src/data/basic-reading/index.js'
 
-// 本文の1文を、1行目の真ん中を押して開く。文は行をまたいで流れるので、文の箱全体の真ん中は
-// 隣の文の上に当たることがある（人は文の語そのものを押す）。
-async function tapSentence(target) {
-  const locator = typeof target === 'string' ? (() => page)().locator(target).first() : target
-  await locator.scrollIntoViewIfNeeded()
-  const position = await locator.evaluate((element) => {
-    const box = element.getBoundingClientRect()
-    const first = element.getClientRects()[0]
-    return { x: first.left - box.left + first.width / 2, y: first.top - box.top + first.height / 2 }
-  })
-  await locator.click({ position })
-}
-
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTH = 375
@@ -167,7 +154,7 @@ test('級の一覧と級ごとの長文の一覧で、一番下までスクロ�
   assert.deepEqual(problems, [])
 })
 
-test('全50本で、スクロール・ルールの問題へ・答え合わせ・解き直す・全611文のタップのあとも上の帯が見える', async () => {
+test('全50本で、スクロール・ルールの問題へ・答え合わせ・解き直す・4段の切り替え・全611文の語のタップのあとも上の帯が見える', async () => {
   let sentences = 0
   for (const passage of BASIC_READING_PASSAGES) {
     const id = passage.id
@@ -195,23 +182,21 @@ test('全50本で、スクロール・ルールの問題へ・答え合わせ・
     await page.getByRole('button', { name: '解き直す' }).click()
     await checkBar(`${id}の解き直す`, { lessonHeader: true })
 
-    // 文は1つずつ押して開き（押す前に文が見える位置までスクロールする）、閉じてから次の文を押す。
+    // 本文の4段（2026-12-07、文を押して開く窓はなくした）：段を切り替えても、全文の1語目を押して意味を出しても動かない。
+    for (const view of ['literal', 'svoc', 'japanese', 'words']) {
+      await page.click(`[data-reading-view-tab="${view}"]`)
+      await checkBar(`${id}の${view}の段`, { lessonHeader: true })
+    }
     for (const index of passage.sentences.keys()) {
-      await tapSentence(`[data-basic-reading-sentence="${index + 1}"]`)
-      await page.waitForSelector('[data-basic-reading-sentence-navigation]')
-      await checkBar(`${id}の第${index + 1}文の解説`)
-      await page.keyboard.press('Escape')
-      await page.waitForSelector('[data-basic-reading-sentence-navigation]', { state: 'detached' })
+      const word = page.locator(`[data-reading-sentence="${index + 1}"] [data-reading-word]`).first()
+      await word.scrollIntoViewIfNeeded()
+      await word.click()
+      await page.waitForSelector('[data-reading-word-card]')
+      await checkBar(`${id}の第${index + 1}文の語の意味`)
       sentences += 1
     }
-    await checkBar(`${id}の解説を閉じたあと`, { lessonHeader: true })
-
-    // 解説の中で前後の文へ移っても動かない。
-    await tapSentence('[data-basic-reading-sentence="1"]')
-    await page.locator('[data-basic-reading-sentence-navigation] button', { hasText: '次の文' }).click()
-    await checkBar(`${id}の解説で次の文へ`)
-    await page.keyboard.press('Escape')
-    await page.waitForSelector('[data-basic-reading-sentence-navigation]', { state: 'detached' })
+    await page.getByRole('button', { name: '意味を閉じる' }).click()
+    await checkBar(`${id}の意味を閉じたあと`, { lessonHeader: true })
   }
   assert.equal(sentences, 611)
   assert.deepEqual(problems.slice(0, 20), [])

@@ -1,0 +1,22 @@
+// p_pre2_museum_volunteers（Young Volunteers at the Museum）の直訳。1行が1文（本文の順）。形は src/lib/reading-literal.js。
+export default [
+  "Many museums=多くの博物館が / are trying to become=なろうとしています / places=場所に / where teenagers=（そこでは）10代の若者が / can do=できる / more than simply look at objects=ただ物を見る以上のことを / behind glass=ガラスの向こうの",
+  "One city museum=ある市の博物館は / recently=最近 / began=始めました / a volunteer program=ボランティアの取り組みを / for high school students=高校生のための / who are interested=（その高校生は）関心がある / in local culture=地域の文化に",
+  "Before the museum opens=博物館が開く前に / on Saturdays,=土曜日に / the students=生徒たちは / meet=会い / a staff member=職員と / and=そして / learn=学びます / about the day's exhibition=その日の展示について",
+  "They=彼らは / check maps,=地図を確かめ / prepare=用意し / simple worksheets,=簡単な学習用紙を / and=そして / practice=練習します / explaining the displays=展示を説明することを / in easy words=やさしい言葉で",
+  "During the afternoon,=午後のあいだ / they=彼らは / help=手伝います / families=家族を / who have small children=（その家族は）小さな子どもがいる / or=あるいは / visitors=来館者を / who are not used to museums=（その人たちは）博物館に慣れていない",
+  "The work=その仕事は / is not always easy=いつも簡単だとは限りません / because volunteers=なぜならボランティアは / must communicate=やりとりしなければならないから / politely=ていねいに / even when the building=建物が〜ときでさえ / is crowded=混んでいる（ときでさえ）",
+  "They=彼らは / may not know=知らないかもしれません / the answer=答えを / to every question,=すべての質問への / so they=だから彼らは / are taught=教えられます / to admit=認めるように / uncertainty=わからないことを / and=そして / ask a staff member=職員に頼むように / for help=助けを",
+  "This approach=このやり方は / is more useful=もっと役に立ちます / than giving visitors=来館者に与えるよりも / information=情報を / that may be incorrect=（その情報は）まちがっているかもしれない",
+  "However,=それでも / many students=多くの生徒は / say=言います / the program=その取り組みは / gives=与えてくれる、と / them=自分たちに / a useful sense of responsibility=役に立つ責任感を",
+  "They=彼らは / also discover=気づきもします / that a museum=博物館が〜ということに / is connected=つながっている / to schools, shops, parks,=学校や店や公園と / and=そして / many other parts=ほかの多くの部分と / of the community=地域の",
+  "One student=ある生徒は / said=言いました / she had become=自分は〜になった、と / more confident=もっと自信がある状態に / after answering questions=質問に答えたあとで / from foreign visitors=外国からの来館者の",
+  "Another student=別の生徒は / decided=決めました / to study history=歴史を学ぶことを / at college=大学で / because he=なぜなら彼は / wanted=望んだから / to protect=守ることを / old buildings=古い建物を / in his town=自分の町の",
+  "For the museum,=博物館にとっても / the benefit=利点は / is clear=はっきりしています / as well=同じように",
+  "When young people=若者が〜とき / take part,=参加する（とき） / exhibitions=展示は / feel=感じられます / more open,=もっと開かれていると / and=そして / visitors=来館者は / are more willing=もっと進んで〜しようとします / to ask questions=質問を",
+  "The museum=博物館は / has also changed=変えもしました / the way=やり方を / it prepares labels=（博物館が）説明の札を用意する / for new displays=新しい展示のための",
+  "Staff members=職員は / used to write=以前は書いていました / long explanations=長い説明を / for adults,=大人向けに / but they=しかし彼らは / now=今は / ask=頼みます / student volunteers=生徒のボランティアに / to read the labels=札を読むように / first=最初に",
+  "If the students=もし生徒たちが / cannot understand=わからなければ / an important point,=大事な点を / the staff=職員は / try to make=〜しようとします / the language=言葉を / clearer=もっとわかりやすく / without removing=取り除かずに / the main idea=中心の考えを",
+  "The students=生徒たちは / also record=記録もします / the questions=質問を / visitors ask=（その質問を）来館者がたずねる / most often,=いちばんよく / and=そして / the museum=博物館は / uses=使います / this feedback=この意見を / when planning=計画するときに / future exhibitions=これからの展示を",
+  "The program=その取り組みは / shows=示しています / that learning about the past=過去について学ぶことが〜ということを / can help=助けうる / people=人々が / build=築くのを / stronger relationships=もっと強い関係を / in the present=今の時代に",
+]

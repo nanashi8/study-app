@@ -72,7 +72,8 @@ test('節送り画面はモバイル操作、進捗保存、単語連動、読�
   assert.match(source, /data-reading-section-navigation/)
   assert.match(source, /min-h-12/)
   assert.match(source, /resolvePassageWord/)
-  assert.match(source, /if \(!target\) return <span/)
+  // 本文の語は4段の部品（LayeredReadingText）で押す（2026-12-07）。重点語ケースの語は下のシートで開く。
+  assert.match(source, /<LayeredReadingText\b/)
   assert.match(source, /recordVocabHistory/)
   // 単語を開いたら、画面下部の「単語帳」で選んだ登録先に入れられる（もう一度押すと外す）。
   assert.match(source, /useWordBookSlot\(activeWord\?\.id \? \[wordBookRef\(activeWord\.id\)\] : \[\]/)

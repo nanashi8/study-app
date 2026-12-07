@@ -525,6 +525,8 @@ test('読み上げを持つ全32 UIモジュールが共通プレイヤー経由
   // components/PhraseStudyCard.jsx）にした。読み上げは部品が持つので、画面の VocabStudy・WordDetail・PhraseStudy・
   // ReadingPrep と部品の PhraseDetailSheet が抜け、部品が2つ増えて 34 から 31、画面は 20 から 16。
   // 2026-11-26、変化形の欄（WordInflections.jsx）に形ごとの発音ボタンを置いて 32（requests/2026-11-26-inflection-speech-and-quiz.json）。
+  // 2026-12-07、一文の構文解説の窓（ReadingSentenceDetail.jsx）をなくし、本文の4段の部品（LayeredReadingText.jsx）が語・熟語を読むので 32 のまま
+  // （requests/2026-12-07-reading-layered-views.json）。
   assert.equal(speechUi.length, 32)
   assert.equal(screenCount, 16)
   assert.ok(speechUi.some(({ path }) => path === 'components/WordStudyCard.jsx'))
@@ -536,7 +538,7 @@ test('読み上げを持つ全32 UIモジュールが共通プレイヤー経由
   assert.ok(speechUi.some(({ path }) => path === 'components/GrammarReferenceParts.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'components/WordRelations.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'screens/Reader.jsx'))
-  assert.ok(speechUi.some(({ path }) => path === 'components/ReadingSentenceDetail.jsx'))
+  assert.ok(speechUi.some(({ path }) => path === 'components/LayeredReadingText.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'screens/LiteratureReader.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'screens/ListeningQuiz.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'screens/DictationPlay.jsx'))

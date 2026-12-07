@@ -1,7 +1,8 @@
 // 一文の構文解説の M の呼び名（依頼台帳 requests/2026-10-29-modifier-word-phrase-clause.json）。
 // 1語は修飾語、2語以上で主語と動詞の組がないまとまりは修飾句、主語と動詞の組があるまとまりは修飾節。
 // 基礎長文の全611文・長文（長文読解）の一文の構文解説を開く全文（語彙強化長文は注釈つきの本だけ）・名作の英語の全文について、
-// 一文の構文解説をそのまま描き（サーバーで描く）、画面に出た M の札と説明の文の呼び名が、
+// ③の段（SVOCの色分け下線。2026-12-07 に一文の構文解説の窓をなくし、文の要素の札はここに出す）をそのまま描き（サーバーで描く）、
+// 画面に出た M の札と説明の文の呼び名が、
 // 画面に出た語の数と括弧（節は ( )、句は < >）に合うことを確かめる。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
@@ -23,7 +24,7 @@ let mods
 before(async () => {
   vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
   mods = {
-    detail: await vite.ssrLoadModule('/src/components/ReadingSentenceDetail.jsx'),
+    layered: await vite.ssrLoadModule('/src/components/LayeredReadingText.jsx'),
     basic: await vite.ssrLoadModule('/src/data/basic-reading/index.js'),
     basicSentence: await vite.ssrLoadModule('/src/lib/basicReadingSentence.js'),
     passages: await vite.ssrLoadModule('/src/data/passages.js'),
@@ -39,12 +40,13 @@ after(async () => {
   await vite?.close()
 })
 
-const render = (sentence, analysis) => renderToStaticMarkup(h(mods.detail.ReadingSentenceDetail, {
-  sentence,
-  sentenceAnalysis: analysis,
-  activeWord: null,
-  onWordTap: () => {},
-  onNavigateAway: () => {},
+const render = (sentence, analysis) => renderToStaticMarkup(h(mods.layered.LayeredReadingText, {
+  view: 'svoc',
+  onViewChange: () => {},
+  paragraphs: [[{ index: 0, sentence }]],
+  analysisFor: () => analysis,
+  literalFor: () => [],
+  resolveWord: () => null,
 }))
 
 const words = (text) => (text.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) ?? []).length
@@ -61,7 +63,7 @@ function allowedNames(text) {
   return ['修飾句', '修飾節']
 }
 
-// 一文の構文解説の HTML の M の呼び名を調べ、合わない所を返す。
+// ③の段の HTML の M の呼び名を調べ、合わない所を返す。
 function inspect(html, where, counts) {
   const problems = []
   // 文の要素の札（主節と、節・句の中の要素）。and・or・but の並列で縦にそろえるときは1つの要素が数か所に分かれ、
@@ -143,7 +145,7 @@ test('M の大きさは構造台帳の形で決める：節を直接持てば修
   assert.deepEqual(sizes('Every Sunday, we play.', '[M Every Sunday], [S we] [V play].'), ['Every Sunday=phrase'])
 })
 
-test('基礎長文の全611文の一文の構文解説で、M を語・句・節に呼び分ける', () => {
+test('基礎長文の全611文の③の段で、M を語・句・節に呼び分ける', () => {
   const problems = []
   const counts = {}
   let sentences = 0
@@ -160,13 +162,11 @@ test('基礎長文の全611文の一文の構文解説で、M を語・句・節
   console.log(`基礎長文 ${sentences}文: ${JSON.stringify(counts)}`)
 })
 
-test('長文（長文読解）の一文の構文解説を開く全文で、M を語・句・節に呼び分ける', () => {
+test('長文（受験長文・ロングリーディング）の全文の③の段で、M を語・句・節に呼び分ける', () => {
   const problems = []
   const counts = {}
   let sentences = 0
   for (const passage of mods.passages.ALL_PASSAGES) {
-    // 語彙強化長文は、注釈つきの本だけが文を押して一文の構文解説を開く。
-    if (passage.extended && !passage.annotated) continue
     for (const [index, sentence] of passage.sentences.entries()) {
       const html = render(sentence, mods.grammar.analyzeReadingSentence(sentence))
       problems.push(...inspect(html, `${passage.id}#${index + 1}`, counts))
@@ -179,7 +179,7 @@ test('長文（長文読解）の一文の構文解説を開く全文で、M を
   console.log(`長文 ${sentences}文: ${JSON.stringify(counts)}`)
 })
 
-test('名作の英語の全文の一文の構文解説で、M を語・句・節に呼び分ける', () => {
+test('名作の英語の全文の③の段で、M を語・句・節に呼び分ける', () => {
   const problems = []
   const counts = {}
   let sentences = 0

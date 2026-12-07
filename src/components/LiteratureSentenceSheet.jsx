@@ -4,12 +4,8 @@ import { SpeakButton } from './SpeakButton.jsx'
 import { KanbunMarkedText } from './KanbunMarkedText.js'
 import { KanbunText } from './KanbunFurigana.jsx'
 import { KotenText } from './KotenFurigana.jsx'
-import { MeaningText } from './MeaningText.jsx'
-import { ReadingSentenceDetail } from './ReadingSentenceDetail.jsx'
 import { Button, cx } from './ui.jsx'
 import { SpeakerWave } from './Icons.jsx'
-import { analyzeLiteratureSentence } from '../lib/literature-sentence-analysis.js'
-import { literaturePartBreaks } from '../data/literature-sentences.js'
 import {
   KANBUN_PLACEHOLDER_CHARACTERS,
   kanbunReadingOrder,
@@ -225,7 +221,7 @@ export function LiteratureSentenceNavigation({ index, count, onMove }) {
   )
 }
 
-// 一文の解説の中身。英語は長文読解と同じ構文解説、古文・漢文は語句・文法・訳。
+// 一文の解説の中身（古文・漢文の語句・文法・訳）。英語の作品は本文の4段（LayeredReadingText）で読むので、この窓を使わない。
 export function LiteratureSentenceBody({
   work,
   sentences,
@@ -233,20 +229,14 @@ export function LiteratureSentenceBody({
   onClose,
   onPlayFrom,
   playEnabled,
-  activeWord,
-  onWordTap,
-  resolveWord,
   onOpenWord,
   onOpenGrammar,
 }) {
   const sentence = sentences[index]
   if (!sentence) return null
-  const english = work.kind === 'english'
-  const analysis = english ? analyzeLiteratureSentence(sentence) : null
   const partLabel = sentence.partCount > 1
     ? `（長い1文を${sentence.partCount}つに分けた${sentence.partIndex + 1}つ目）`
     : ''
-  const partBreaks = english ? literaturePartBreaks(sentences, index) : []
   return (
     <div className="space-y-4" data-literature-sentence-sheet={sentence.number}>
       <div className="flex items-center justify-between gap-2">
@@ -257,25 +247,10 @@ export function LiteratureSentenceBody({
           <SpeakerWave size={15} /> ここから交互再生
         </Button>
       </div>
-      {english ? (
-        <ReadingSentenceDetail
-          sentence={sentence}
-          sentenceAnalysis={analysis}
-          activeWord={activeWord}
-          onWordTap={onWordTap}
-          onNavigateAway={onClose}
-          resolveWord={resolveWord}
-        />
-      ) : work.kind === 'kanbun' ? (
+      {work.kind === 'kanbun' ? (
         <KanbunSentenceDetail sentence={sentence} onOpenWord={onOpenWord} onOpenGrammar={onOpenGrammar} />
       ) : (
         <ClassicalSentenceDetail sentence={sentence} onOpenWord={onOpenWord} onOpenGrammar={onOpenGrammar} />
-      )}
-      {partBreaks.length > 0 && (
-        <p className="text-xs font-bold leading-relaxed text-ink/50" data-literature-sentence-part>
-          <MeaningText>{`この文はとても長いので、${partBreaks.join('・')}で${sentence.partCount}つに分けて解説しています。`}</MeaningText>
-          <MeaningText>{'前の文・次の文で、同じ文の続きへ移れます。'}</MeaningText>
-        </p>
       )}
     </div>
   )
@@ -290,9 +265,6 @@ export function LiteratureSentenceSheet({
   onMove,
   onPlayFrom,
   playEnabled,
-  activeWord,
-  onWordTap,
-  resolveWord,
   scrollAreaRef,
 }) {
   const navigate = useStore((state) => state.navigate)
@@ -310,7 +282,7 @@ export function LiteratureSentenceSheet({
     <Sheet
       open={sentence != null}
       onClose={onClose}
-      title={work.kind === 'english' ? '一文の構文解説' : '一文の解説'}
+      title="一文の解説"
       maxH="88vh"
       scrollAreaRef={scrollAreaRef}
       footer={sentence ? <LiteratureSentenceNavigation index={index} count={sentences.length} onMove={onMove} /> : null}
@@ -323,9 +295,6 @@ export function LiteratureSentenceSheet({
           onClose={onClose}
           onPlayFrom={onPlayFrom}
           playEnabled={playEnabled}
-          activeWord={activeWord}
-          onWordTap={onWordTap}
-          resolveWord={resolveWord}
           onOpenWord={openWord}
           onOpenGrammar={openGrammar}
         />

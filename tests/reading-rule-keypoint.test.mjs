@@ -23,7 +23,8 @@ test('目印の欄を出す部品は、ふつうのカードとたたんだカ�
   const card = readFileSync(join(root, showing[0]), 'utf8')
   assert.match(card, />目印：<\/span>\{rule\.signal\}/)
   assert.match(card, />目印<\/p>\s*<p[^>]*>\{rule\.signal\}/)
-  assert.match(readFileSync(join(root, 'src/components/ReadingSentenceDetail.jsx'), 'utf8'), /文中の目印から選んだ/)
+  // 一文の構文解説の窓（「文中の目印から選んだ」ルール）は 2026-12-07 になくした（requests/2026-12-07-reading-layered-views.json）。
+  // ③の段の文ごとの「キーポイント」は、ルールの欄（目印）とは別の、その文での読み方の要点（LayeredReadingText.jsx）。
 })
 
 test('長文読解の画面・部品は、欄を合図・キーポイントと呼ばず、目印と呼ぶ', () => {

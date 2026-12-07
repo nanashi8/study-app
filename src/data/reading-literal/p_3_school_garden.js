@@ -1,0 +1,21 @@
+// p_3_school_garden（A Garden Behind the School）の直訳。1行が1文（本文の順）。形は src/lib/reading-literal.js。
+export default [
+  "Last spring,=去年の春 / the students=生徒たちは / at Maple Junior High=メープル中学校の / started=始めました / a vegetable garden=野菜畑を / behind their school=学校の裏に",
+  "At first,=はじめは / many students=多くの生徒が / thought=思いました / the work would be simple,=その作業は簡単だろうと / but they=しかし彼らは / soon=すぐに / learned=知りました / that plants=植物は〜ということを / need=必要とする / careful attention=注意深い世話を",
+  "They=彼らは / had to choose=選ばなければなりませんでした / a sunny place,=日当たりのよい場所を / remove stones=石を取り除き / from the soil,=土から / and=そして / water=水をやら（なければなりませんでした） / the young plants=若い苗に / every day=毎日",
+  "Some students=何人かの生徒は / forgot=忘れました / their jobs=自分の仕事を / during the first week,=最初の1週間のあいだに / so the tomatoes=それでトマトは / did not grow=育ちませんでした / well=よく",
+  "Their science teacher=理科の先生は / asked=頼みました / each group=それぞれのグループに / to make a schedule=予定表を作るように / and=そして / write short notes=短いメモを書くように / about the weather=天気について",
+  "After that,=そのあと / the garden=畑は / changed=変わりました / quickly=すぐに",
+  "The students=生徒たちは / began to understand=わかり始めました / how temperature, rain,=気温や雨や / and insects=そして虫が / affected=どのように影響したかが / the vegetables=野菜に",
+  "In June,=6月に / the students=生徒たちは / noticed=気づきました / that insects=虫が〜ことに / were eating=食べている / the leaves=葉を / of several plants=いくつかの植物の",
+  "Some=何人かは / wanted=望みました / to use=使うことを / a strong chemical spray,=強い薬のスプレーを / but the teacher=しかし先生は / asked=頼みました / them=彼らに / to research=調べるように / safer choices=もっと安全な方法を / first=まず",
+  "They=彼らは / learned=知りました / that certain flowers=ある種の花が〜ということを / attract=引き寄せる / insects=虫を / that eat garden pests=（その虫は）畑の害虫を食べる / without harming=傷つけずに / the vegetables=野菜を",
+  "The class=クラスは / planted=植えました / those flowers=その花を / around the garden,=畑のまわりに / and=そして / the number=数は / of damaged leaves=傷んだ葉の / soon=すぐに / decreased=減りました",
+  "In July,=7月に / they=彼らは / picked=とりました / enough cucumbers and tomatoes=十分なキュウリとトマトを / to share=分けられるほど / with people=人たちと / at a nearby community center=近くの地域センターの",
+  "Instead of simply giving the food away,=食べ物をただあげてしまうのではなく / the students=生徒たちは / visited=訪ねました / the center=そのセンターを / and=そして / explained=説明しました / how they had grown it=どのようにそれを育てたかを",
+  "The older residents=年配の住民は / shared=教えてくれました / recipes=料理の作り方を / and=そして / suggested=すすめました / vegetables=野菜を / that the class could plant=（その野菜を）クラスが植えられる / in autumn=秋に",
+  "The students=生徒たちは / used=使いました / this advice=この助言を / to plan=計画するために / a second garden,=二つ目の畑を / which made=そしてそのことが〜させました / the project=その活動を / continue=続け（させました） / beyond one school term=一つの学期をこえて",
+  "The experience=その経験は / taught=教えました / them=彼らに / that protecting the environment=環境を守ることは〜ということを / can begin=始められる / with small daily actions=毎日の小さな行動から",
+  "It=それは / also gave=与えもしました / them=彼らに / a chance=機会を / to talk=話す / with older people=年配の人たちと / who knew=（その人たちは）知っていた / many useful farming tips=たくさんの役に立つ畑の知恵を",
+  "By the end of the project,=活動の終わりまでには / even the students=生徒たちでさえ / who had disliked gardening=（その生徒たちは）前は畑仕事がきらいだった / were proud=誇りに思っていました / of the result=その結果を",
+]

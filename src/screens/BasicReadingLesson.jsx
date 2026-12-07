@@ -16,18 +16,18 @@ import {
 } from '../lib/basicReading.js'
 import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { dismissSpeechPlayer, playSpeechItems } from '../lib/speech-player.js'
-import { analyzeBasicReadingSentence, basicReadingSentence, basicReadingWordMeaning } from '../lib/basicReadingSentence.js'
+import { analyzeBasicReadingSentence, basicReadingWordMeaning } from '../lib/basicReadingSentence.js'
 import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
-import { ReadingSentenceDetail } from '../components/ReadingSentenceDetail.jsx'
-import { SentenceTap } from '../components/SentenceTap.jsx'
-import { Sheet } from '../components/Sheet.jsx'
+import { LayeredReadingText, ReadingViewTabs, readReadingView } from '../components/LayeredReadingText.jsx'
+import { readingKeypointFor } from '../data/reading-keypoints.js'
+import { readingLiteralUnits } from '../data/reading-literal/index.js'
+import { readingPhraseAt } from '../data/reading-phrase-taps.js'
 import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, Chip, IconButton, cx } from '../components/ui.jsx'
 import { ArrowRight, BookOpen, Close, Lightbulb, Refresh, SpeakerWave } from '../components/Icons.jsx'
 
-const readShown = (value) => value === true
 const draftKey = (passageId) => `study-app:basic-reading:v1:${passageId}`
 
 // 答えている途中で辞書や暗記へ移っても、戻ったときに同じ回答から続けられるよう、端末の一時保存に置く。
@@ -53,10 +53,11 @@ function writeDraft(passageId, draft) {
 
 // 文の番号（問題の「第N文」の目印）。押せる文の中に置き、文の書き出しの左上に重ねて幅をとらない。
 // 行の幅をとると、行の頭から始まる文がどれも少し右へずれ、段落の第1文の字下げと見分けにくくなる。
+// 文の番号。ルールの問題が「第8文」と指すので、本文のどの段でも文の頭に小さく出す。
 function SentenceNumber({ number }) {
   return (
     <span
-      className="pointer-events-none absolute -left-1 -top-1 select-none text-[10px] font-black leading-none text-ink/30"
+      className="pointer-events-none absolute -left-1 -top-1 select-none indent-0 text-[10px] font-black leading-none text-ink/30"
       aria-hidden="true"
       data-sentence-number
     >
@@ -173,15 +174,12 @@ function BasicReadingLesson({ passageId }) {
   const recordSkillResult = useStore((state) => state.recordSkillResult)
   const settings = useContentSettings()
   const passage = getBasicReadingPassage(passageId)
-  const [showJa, setShowJa] = useScreenParam('showJa', readShown)
+  // 本文の見え方（4段）は params に置き、語の詳細などから戻ったときも同じ段で読み続ける。
+  const [view, setView] = useScreenParam('readingView', readReadingView)
   const initial = useRef(readDraft(passageId)).current
   const [answers, setAnswers] = useState(initial.answers)
   const [checked, setChecked] = useState(initial.checked)
   const questionsRef = useRef(null)
-  const [activeIdx, setActiveIdx] = useState(null)
-  const [activeWord, setActiveWord] = useState(null)
-  const sentenceSheetScrollRef = useRef(null)
-  const recordVocabHistory = useStore((state) => state.recordVocabHistory)
 
   useEffect(() => {
     if (passage) writeDraft(passage.id, { answers, checked })
@@ -231,31 +229,6 @@ function BasicReadingLesson({ passageId }) {
     setChecked(false)
     questionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
-
-  // 文を押すと、長文と同じ一文の構文解説（構造台帳から作る）を開く。
-  const openSentence = (index) => {
-    dismissSpeechPlayer()
-    setActiveWord(null)
-    if (sentenceSheetScrollRef.current) sentenceSheetScrollRef.current.scrollTop = 0
-    setActiveIdx(index)
-  }
-  const closeSentence = () => {
-    dismissSpeechPlayer()
-    setActiveIdx(null)
-  }
-  const tapToken = (token) => {
-    playSpeechItems([{ text: token.word, label: token.word, style: 'word' }], {
-      title: '単語の読み上げ',
-      rate: settings.ttsRate,
-      voiceURI: settings.ttsVoiceURI,
-      japaneseVoiceURI: settings.ttsJapaneseVoiceURI,
-    })
-    const meaning = basicReadingWordMeaning(passage, token.key)
-    if (meaning?.id) recordVocabHistory(meaning.id)
-    setActiveWord({ word: token.word, ja: meaning?.ja ?? null, id: meaning?.id ?? null })
-  }
-  const activeSentence = activeIdx != null ? basicReadingSentence(passage, activeIdx) : null
-  const activeAnalysis = activeIdx != null ? analyzeBasicReadingSentence(passage, activeIdx) : null
 
   const readAloud = () => playSpeechItems(
     passage.sentences.map((sentence) => ({ label: sentence.en, text: sentence.en, style: 'passage' })),
@@ -319,67 +292,25 @@ function BasicReadingLesson({ passageId }) {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setShowJa((value) => !value)}
-              aria-pressed={showJa}
-              className={cx(
-                'rounded-full px-3 py-1.5 text-xs font-extrabold transition-colors',
-                showJa ? 'bg-brand-500 text-white' : 'bg-brand-100 text-brand-700',
-              )}
-            >
-              和訳 {showJa ? 'ON' : 'OFF'}
-            </button>
-            <button
-              type="button"
               onClick={readAloud}
               className="flex items-center gap-1 rounded-full bg-brand-100 px-3 py-1.5 text-xs font-extrabold text-brand-700"
             >
               <SpeakerWave size={14} /> 全文を読み上げ
             </button>
           </div>
-          <p className="px-1 text-xs font-bold text-ink/45">
-            {'文を押すと、前から読む訳と文の組み立ての解説が開きます。'}
-          </p>
-          {/* 段落の間は文の間より大きく空け、段落の第1文を字下げする（和訳ON・OFFとも。長文と同じ）。 */}
-          <div className="space-y-8 rounded-3xl bg-white p-5 text-lg leading-loose text-ink shadow-card" data-basic-reading-passage-text>
-            {paragraphs.map((paragraph, paragraphIndex) => (
-              <section key={paragraphIndex} data-reading-paragraph>
-                {/* 和訳ONは英文と和訳を一文ごとに交互に並べ、OFFは英文だけを段落で読む。 */}
-                {showJa ? (
-                  <div className="space-y-3">
-                    {paragraph.map(({ item, index }, sentenceIndex) => (
-                      <div key={index} data-sentence-translation-pair>
-                        <p
-                          className={sentenceIndex === 0 ? 'indent-[1.5em]' : undefined}
-                          data-reading-paragraph-first={sentenceIndex === 0 ? '' : undefined}
-                        >
-                          <SentenceTap onOpen={() => openSentence(index)} className="relative" data-basic-reading-sentence={index + 1}>
-                            <SentenceNumber number={index + 1} />
-                            {item.en}
-                          </SentenceTap>
-                        </p>
-                        <p
-                          className="mt-1 border-l-2 border-brand-200 pl-2 text-sm font-bold leading-relaxed text-ink/55"
-                          data-sentence-translation
-                        >
-                          {item.ja}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="indent-[1.5em]" data-reading-paragraph-first>
-                    {paragraph.map(({ item, index }) => (
-                      <span key={index}>
-                        <SentenceTap onOpen={() => openSentence(index)} className="relative" data-basic-reading-sentence={index + 1}>
-                          <SentenceNumber number={index + 1} />
-                          {item.en}
-                        </SentenceTap>{' '}
-                      </span>
-                    ))}
-                  </p>
-                )}
-              </section>
-            ))}
+          <ReadingViewTabs view={view} onChange={setView} />
+          <div className="rounded-3xl bg-white p-5 shadow-card" data-basic-reading-passage-text>
+            <LayeredReadingText
+              view={view}
+              onViewChange={setView}
+              paragraphs={paragraphs.map((paragraph) => paragraph.map(({ item, index }) => ({ index, sentence: item })))}
+              analysisFor={(index) => analyzeBasicReadingSentence(passage, index)}
+              literalFor={(index) => readingLiteralUnits(passage.id, index, passage.sentences[index].en)}
+              phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
+              resolveWord={(key) => basicReadingWordMeaning(passage, key)}
+              keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
+              renderNumber={(item) => <SentenceNumber number={item.index + 1} />}
+            />
           </div>
         </section>
 
@@ -430,47 +361,6 @@ function BasicReadingLesson({ passageId }) {
         )}
       </div>
 
-      <Sheet
-        open={activeIdx != null}
-        onClose={closeSentence}
-        title="一文の構文解説"
-        maxH="88vh"
-        scrollAreaRef={sentenceSheetScrollRef}
-        footer={activeSentence ? (
-          <nav className="flex items-center justify-between gap-2" aria-label="文の移動" data-basic-reading-sentence-navigation>
-            <Button
-              variant="secondary"
-              size="sm"
-              className="min-h-12"
-              disabled={activeIdx === 0}
-              onClick={() => openSentence(activeIdx - 1)}
-            >
-              ← 前の文
-            </Button>
-            <span className="text-xs font-bold text-ink/40" aria-live="polite">
-              {activeIdx + 1}/{passage.sentences.length}
-            </span>
-            <Button
-              variant="secondary"
-              size="sm"
-              className="min-h-12"
-              disabled={activeIdx >= passage.sentences.length - 1}
-              onClick={() => openSentence(activeIdx + 1)}
-            >
-              次の文 →
-            </Button>
-          </nav>
-        ) : null}
-      >
-        <ReadingSentenceDetail
-          sentence={activeSentence}
-          sentenceAnalysis={activeAnalysis}
-          activeWord={activeWord}
-          onWordTap={tapToken}
-          onNavigateAway={closeSentence}
-          resolveWord={(key) => basicReadingWordMeaning(passage, key)}
-        />
-      </Sheet>
     </div>
   )
 }

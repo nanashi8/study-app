@@ -11,18 +11,18 @@ import {
   dismissSpeechPlayer,
   playSpeechItems,
 } from '../lib/speech-player.js'
-import { Sheet } from '../components/Sheet.jsx'
-import { SpeakButton } from '../components/SpeakButton.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import { Button, Chip, IconButton } from '../components/ui.jsx'
-import { Close, SpeakerWave, ArrowRight, Lightbulb, Link, Bookmark, BookmarkFilled, BookOpen } from '../components/Icons.jsx'
+import { Close, SpeakerWave, ArrowRight, Lightbulb, BookOpen } from '../components/Icons.jsx'
 import { cx } from '../components/ui.jsx'
 import { ReadingComprehensionCheck } from '../components/ReadingComprehensionCheck.jsx'
 import { ExtendedReader } from '../components/ExtendedReader.jsx'
-import { ReadingSentenceDetail } from '../components/ReadingSentenceDetail.jsx'
-import { SentenceTap } from '../components/SentenceTap.jsx'
+import { LayeredReadingText, ReadingViewTabs, readReadingView } from '../components/LayeredReadingText.jsx'
+import { readingKeypointFor } from '../data/reading-keypoints.js'
+import { readingLiteralUnits } from '../data/reading-literal/index.js'
+import { readingPhraseAt } from '../data/reading-phrase-taps.js'
 
-// 和訳と段落解説の表示は params に置き、語の詳細などから戻ったときも同じ表示・同じ位置から読み続ける。
+// 本文の見え方（4段）と段落解説の表示は params に置き、語の詳細などから戻ったときも同じ表示・同じ位置から読み続ける。
 const readShown = (value) => value === true
 
 export function ReaderScreen() {
@@ -34,13 +34,10 @@ export function ReaderScreen() {
   const recordVocabHistory = useStore((s) => s.recordVocabHistory)
   const passage = getPassage(passageId)
 
-  const [showJa, setShowJa] = useScreenParam('showJa', readShown)
+  const [view, setView] = useScreenParam('readingView', readReadingView)
   const [showParagraphGuide, setShowParagraphGuide] = useScreenParam('showParagraphGuide', readShown)
-  const [activeIdx, setActiveIdx] = useState(null) // 詳細ウィンドウ対象の文
-  const [activeWord, setActiveWord] = useState(null)
   const [readingChecked, setReadingChecked] = useState(false)
   const readingCheckRef = useRef(null)
-  const sentenceSheetScrollRef = useRef(null)
 
   const sentenceAnalyses = useMemo(
     () => passage && !passage.extended
@@ -58,7 +55,7 @@ export function ReaderScreen() {
     const groups = []
     for (const [index, item] of (passage?.sentences ?? []).entries()) {
       if (!groups.length || item.paragraphStart) groups.push([])
-      groups.at(-1).push({ item, index })
+      groups.at(-1).push({ sentence: item, index })
     }
     return groups
   }, [passage])
@@ -80,30 +77,6 @@ export function ReaderScreen() {
   if (passage.extended) return <ExtendedReader passage={passage} />
 
   const level = getLevel(passage.level)
-  const sentence = activeIdx != null ? passage.sentences[activeIdx] : null
-  const sentenceAnalysis = activeIdx != null ? sentenceAnalyses[activeIdx] : null
-
-  const openSentence = (i) => {
-    dismissSpeechPlayer()
-    setActiveWord(null)
-    if (sentenceSheetScrollRef.current) sentenceSheetScrollRef.current.scrollTop = 0
-    setActiveIdx(i)
-  }
-  const tapToken = (tok) => {
-    playSpeechItems([{ text: tok.word, label: tok.word, style: 'word' }], {
-      title: '単語の読み上げ',
-      rate: settings.ttsRate,
-      voiceURI: settings.ttsVoiceURI,
-      japaneseVoiceURI: settings.ttsJapaneseVoiceURI,
-    })
-    const meaning = resolvePassageWord(tok.key, sentence?.gloss)
-    if (meaning?.id) recordVocabHistory(meaning.id)
-    setActiveWord({ word: tok.word, ja: meaning?.ja ?? null, id: meaning?.id ?? null })
-  }
-  const closeSentence = () => {
-    dismissSpeechPlayer()
-    setActiveIdx(null)
-  }
 
   return (
     <div className="flex h-full flex-col">
@@ -136,16 +109,6 @@ export function ReaderScreen() {
           className="flex items-center gap-1 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-extrabold text-sky-700"
         >
           <Lightbulb size={14} /> 読解ルール
-        </button>
-        <button
-          onClick={() => setShowJa((v) => !v)}
-          aria-pressed={showJa}
-          className={cx(
-            'rounded-full px-3 py-1.5 text-xs font-extrabold transition-colors',
-            showJa ? 'bg-brand-500 text-white' : 'bg-brand-100 text-brand-700',
-          )}
-        >
-          和訳 {showJa ? 'ON' : 'OFF'}
         </button>
         <button
           onClick={() => setShowParagraphGuide((value) => !value)}
@@ -204,64 +167,36 @@ export function ReaderScreen() {
             </div>
           </section>
         )}
-        <div className="rounded-3xl bg-white p-5 shadow-card">
-          {/* 段落の間は文の間より大きく空け、段落の第1文を字下げする（和訳ON・OFFとも）。 */}
-          <div className="space-y-8 text-lg leading-loose text-ink">
-            {paragraphs.map((paragraph, paragraphIndex) => (
-              <section key={paragraphIndex} data-reading-paragraph>
-                {/* 和訳ONは英文と和訳を一文ごとに交互に並べ、OFFは英文だけを段落で読む。 */}
-                {showJa ? (
-                  <div className="space-y-3">
-                    {paragraph.map(({ item, index }, sentenceIndex) => (
-                      <div key={index} data-sentence-translation-pair>
-                        <p
-                          className={sentenceIndex === 0 ? 'indent-[1.5em]' : undefined}
-                          data-reading-paragraph-first={sentenceIndex === 0 ? '' : undefined}
-                        >
-                          <SentenceTap onOpen={() => openSentence(index)}>{item.en}</SentenceTap>
-                        </p>
-                        <p
-                          className="mt-1 border-l-2 border-brand-200 pl-2 text-sm font-bold leading-relaxed text-ink/55"
-                          data-sentence-translation
-                        >
-                          {item.ja}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="indent-[1.5em]" data-reading-paragraph-first>
-                    {paragraph.map(({ item, index }) => (
-                      <span key={index}>
-                        <SentenceTap onOpen={() => openSentence(index)}>{item.en}</SentenceTap>{' '}
-                      </span>
-                    ))}
-                  </p>
-                )}
-                {showParagraphGuide && paragraphGuides[paragraphIndex] && (
-                  <div className="mt-2 border-l-2 border-emerald-300 bg-emerald-50/60 px-3 py-2 text-sm leading-relaxed">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="font-black text-emerald-700">P{paragraphIndex + 1}</span>
-                      <span className="font-extrabold text-ink">{paragraphGuides[paragraphIndex].role}</span>
-                    </div>
-                    <p className="mt-1 font-bold text-ink/70">
-                      要旨：{paragraphGuides[paragraphIndex].summary}
-                    </p>
-                    <p className="mt-1 font-bold text-emerald-800">
-                      前後関係：{paragraphGuides[paragraphIndex].connection}
-                    </p>
-                    <p className="mt-1 text-xs font-bold text-ink/55">
-                      読み方：{paragraphGuides[paragraphIndex].strategy}
-                    </p>
-                  </div>
-                )}
-              </section>
-            ))}
-          </div>
+        <ReadingViewTabs view={view} onChange={setView} />
+        <div className="mt-2 rounded-3xl bg-white p-5 shadow-card">
+          <LayeredReadingText
+            view={view}
+            onViewChange={setView}
+            paragraphs={paragraphs}
+            analysisFor={(index) => sentenceAnalyses[index]}
+            literalFor={(index) => readingLiteralUnits(passage.id, index, passage.sentences[index].en)}
+            phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
+            resolveWord={(key, index) => resolvePassageWord(key, passage.sentences[index]?.gloss)}
+            keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
+            afterParagraph={(paragraphIndex) => showParagraphGuide && paragraphGuides[paragraphIndex] && (
+              <div className="mt-2 border-l-2 border-emerald-300 bg-emerald-50/60 px-3 py-2 text-sm leading-relaxed">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="font-black text-emerald-700">P{paragraphIndex + 1}</span>
+                  <span className="font-extrabold text-ink">{paragraphGuides[paragraphIndex].role}</span>
+                </div>
+                <p className="mt-1 font-bold text-ink/70">
+                  要旨：{paragraphGuides[paragraphIndex].summary}
+                </p>
+                <p className="mt-1 font-bold text-emerald-800">
+                  前後関係：{paragraphGuides[paragraphIndex].connection}
+                </p>
+                <p className="mt-1 text-xs font-bold text-ink/55">
+                  読み方：{paragraphGuides[paragraphIndex].strategy}
+                </p>
+              </div>
+            )}
+          />
         </div>
-        <p className="mt-3 px-1 text-center text-xs font-bold text-ink/40">
-          一文をタップすると、英語と対応する日本語、SVOCM、文法上の注意を確認できます。
-        </p>
         <div ref={readingCheckRef} className="mt-4 scroll-mt-3">
           <ReadingComprehensionCheck
             passageId={passageId}
@@ -287,51 +222,6 @@ export function ReaderScreen() {
         </Button>
       </div>
 
-      {/* 一文の詳細ウィンドウ */}
-      <Sheet
-        open={activeIdx != null}
-        onClose={closeSentence}
-        title="一文の構文解説"
-        maxH="88vh"
-        scrollAreaRef={sentenceSheetScrollRef}
-        footer={sentence ? (
-          <nav
-            className="flex items-center justify-between gap-2"
-            aria-label="文の移動"
-            data-reading-sentence-navigation
-          >
-            <Button
-              variant="secondary"
-              size="sm"
-              className="min-h-12"
-              disabled={activeIdx === 0}
-              onClick={() => openSentence(activeIdx - 1)}
-            >
-              ← 前の文
-            </Button>
-            <span className="text-xs font-bold text-ink/40" aria-live="polite">
-              {activeIdx + 1}/{passage.sentences.length}
-            </span>
-            <Button
-              variant="secondary"
-              size="sm"
-              className="min-h-12"
-              disabled={activeIdx >= passage.sentences.length - 1}
-              onClick={() => openSentence(activeIdx + 1)}
-            >
-              次の文 →
-            </Button>
-          </nav>
-        ) : null}
-      >
-        <ReadingSentenceDetail
-          sentence={sentence}
-          sentenceAnalysis={sentenceAnalysis}
-          activeWord={activeWord}
-          onWordTap={tapToken}
-          onNavigateAway={closeSentence}
-        />
-      </Sheet>
     </div>
   )
 }

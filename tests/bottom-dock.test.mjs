@@ -751,7 +751,7 @@ function notebookWithBooks(titles) {
 
 // 単語帳ボタンを持つ全38ファイル（カード・一覧・まとめて入れるボタン）。自作カードの一覧のカードは CustomCardItems.jsx。
 const WORD_BOOK_FILES = [
-  'components/CustomCardItems.jsx', 'components/ExtendedReader.jsx', 'components/GrammarReferenceParts.jsx', 'components/ReadingSentenceDetail.jsx',
+  'components/CustomCardItems.jsx', 'components/ExtendedReader.jsx', 'components/GrammarReferenceParts.jsx', 'components/LayeredReadingText.jsx',
   'components/SceneBundles.jsx', 'screens/CustomCardQuiz.jsx', 'screens/CustomCardStudy.jsx', 'screens/DictationPlay.jsx', 'screens/EtymologyQuiz.jsx',
   'screens/EtymologyStudy.jsx', 'screens/GrammarQuiz.jsx', 'screens/KanbunCatalog.jsx', 'screens/KanbunKundokuQuiz.jsx',
   'screens/KanbunQuiz.jsx', 'screens/KanbunStudy.jsx', 'screens/KotenCulture.jsx', 'screens/KotenCultureQuiz.jsx',

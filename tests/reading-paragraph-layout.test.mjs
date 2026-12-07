@@ -1,5 +1,6 @@
 // 本文の段落の見え方（依頼台帳 requests/2026-10-29-reading-paragraph-layout.json）。
 // 375px の Chromium で、基礎長文50本と長文読解42本（通常38本・語彙強化4本の全節）を和訳OFF・ONの両方で開き、次を確かめる。
+// 2026-12-07 から、和訳OFF は本文の4段の①（単語）、ON は④（和訳）の段（requests/2026-12-07-reading-layered-views.json）。
 //   OFF … 段落の中の文は改行されずに続けて流れ（文の箱がすべて inline）、段落の間は文の行よりはっきり空き、段落の第1文が字下げされる。
 //   ON  … 英文と和訳の組を一文ごとに並べたまま、段落の間が段落の中の組の間よりはっきり空き、段落の第1文の英文が字下げされる。
 // 字下げは画面に出た英文の1文字目の位置で測る。段落の第1行だけが行頭から20px以上右にあり、ほかの行は行頭（4px以内）から始まる
@@ -193,7 +194,7 @@ test('基礎長文50本の全段落：和訳OFF・ONとも、段落の間が空�
   for (const passage of BASIC_READING_PASSAGES) {
     const sizes = basicReadingParagraphs(passage).map((group) => group.length)
     for (const showJa of [false, true]) {
-      await open('basicReadingLesson', { passageId: passage.id, showJa })
+      await open('basicReadingLesson', { passageId: passage.id, readingView: showJa ? 'japanese' : 'words' })
       await measure(`${passage.id}（和訳${showJa ? 'ON' : 'OFF'}）`, sizes, showJa)
     }
     paragraphs += sizes.length
@@ -216,7 +217,7 @@ test('長文読解42本（語彙強化長文は全節）の全段落：和訳OFF
           await page.evaluate(([id, index]) => sessionStorage.setItem(`study-app:extended-reading-section:v1:${id}`, String(index)), [passage.id, sectionIndex])
           await open('home')
         }
-        await open('reader', { passageId: passage.id, showJa })
+        await open('reader', { passageId: passage.id, readingView: showJa ? 'japanese' : 'words' })
         await measure(`${passage.id}${passage.extended ? ` 節${sectionIndex + 1}` : ''}（和訳${showJa ? 'ON' : 'OFF'}）`, groupSizes(part.sentences), showJa)
         screens += 1
       }

@@ -1,0 +1,20 @@
+// br3_homestay（An E-mail from Vancouver）の直訳。1行が1文（本文の順）。形は src/lib/reading-literal.js。
+export default [
+  "Dear Ms. Hayashi,=林先生へ",
+  "I=わたしは / have been=います / in Vancouver=バンクーバーに / for two weeks=2週間 / now=今で",
+  "My host family,=わたしのホストファミリー、 / the Millers,=ミラーさん一家は / are very kind=とても親切です / to me=わたしに",
+  "Every morning,=毎朝 / Mr. Miller=ミラーさんは / drives=車で送ってくれます / me=わたしを / to a language school=語学学校へ",
+  "The students=生徒たちは / there=そこの / come=来ています / from many countries,=いろいろな国から / so we=だからわたしたちは / always=いつも / speak=話します / English=英語を / in class=授業で",
+  "At first,=はじめは / I=わたしは / could not understand=わかりませんでした / what my teacher said=先生が言ったことが",
+  "But now=でも今は / I=わたしは / can follow=ついていけます / most of the lessons=ほとんどの授業に",
+  "Last weekend,=先週末 / the Millers=ミラーさん一家は / took=連れていってくれました / me=わたしを / to a lake=湖へ / in the mountains=山の中の",
+  "The lake=その湖は / was so beautiful=とても美しかったので / that I took=わたしはとりました / more than a hundred pictures=100枚をこえる写真を",
+  "I=わたしは / will show=見せます / them=それらを / to you=先生に / when I come back=わたしが帰ったら / to Japan=日本に",
+  "Mr. Miller=ミラーさんは / works=働いています / for a big company=大きな会社で / in the city,=市内の / and Mrs. Miller=そしてミラーさんの奥さんは / is a nurse=看護師です",
+  "They=二人は / are both busy,=どちらもいそがしいです / but they=しかし二人は / always=いつも / eat=食べます / dinner=夕食を / with me=わたしといっしょに",
+  "Next week,=来週 / I=わたしは / will give=します / a short speech=短いスピーチを / about Japanese culture=日本の文化について / at the language school=語学学校で",
+  "I=わたしは / am a little nervous,=少しきんちょうしています / but it=しかしそれは / is a good chance=よい機会です / to introduce=紹介する / our customs=わたしたちの習慣を / to my classmates=クラスメートに",
+  "I=わたしは / want to improve=のばしたいです / my English=英語を / even more=もっと / before I return=帰る前に / to Japan=日本に",
+  "Best wishes,=お元気で",
+  "Kenta=健太より",
+]

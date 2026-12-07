@@ -45,6 +45,8 @@ before(async () => {
     sentences: await vite.ssrLoadModule('/src/data/literature-sentences.js'),
     vocabulary: await vite.ssrLoadModule('/src/data/literature-vocabulary.js'),
     narration: await vite.ssrLoadModule('/src/lib/literature.js'),
+    layered: await vite.ssrLoadModule('/src/components/LayeredReadingText.jsx'),
+    analysis: await vite.ssrLoadModule('/src/lib/literature-sentence-analysis.js'),
   }
 })
 
@@ -68,11 +70,22 @@ function renderBody(work, index) {
     onClose: noop,
     onPlayFrom: noop,
     playEnabled: true,
-    activeWord: null,
-    onWordTap: noop,
-    resolveWord: (key) => mods.vocabulary.resolveLiteratureSentenceWord(work, sentences[index], key),
     onOpenWord: noop,
     onOpenGrammar: noop,
+  }))
+}
+
+// 英語の作品は、文を押して開く窓ではなく本文の4段で読む（2026-12-07、requests/2026-12-07-reading-layered-views.json）。
+// 1文を③（SVOC）か④（和訳）の段で描く。
+function renderEnglish(work, index, view) {
+  const sentences = mods.sentences.literatureSentences(work)
+  return renderToStaticMarkup(h(mods.layered.LayeredReadingText, {
+    view,
+    onViewChange: noop,
+    paragraphs: [[{ index, sentence: sentences[index] }]],
+    analysisFor: (i) => mods.analysis.analyzeLiteratureSentence(sentences[i]),
+    literalFor: () => [],
+    resolveWord: (key, i) => mods.vocabulary.resolveLiteratureSentenceWord(work, sentences[i], key),
   }))
 }
 
@@ -127,27 +140,29 @@ test('訳の表示を入れると段落ごとに文の訳を全部出し、漢�
   }
 })
 
-test('文を押して開く解説を全674文で描く：英語は台帳の構文解説、古文は読み・語句・文法、漢文は訓読文・書き下し文・読む順', () => {
+test('全674文を描く：英語は本文の③の段で台帳の文の要素の下線と④の段の和訳、古文は読み・語句・文法、漢文は訓読文・書き下し文・読む順（文を押して開く解説）', () => {
   let rendered = 0
   for (const work of works()) {
     const sentences = mods.sentences.literatureSentences(work)
     for (const [index, sentence] of sentences.entries()) {
+      const at = sentence.id
+      if (work.kind === 'english') {
+        rendered += 1
+        const svoc = renderEnglish(work, index, 'svoc')
+        // 自動の解析ではなく、手で書いた構造台帳から作った文の要素の下線を出す。
+        assert.ok(svoc.includes('data-reading-role-sentence'), `${at}: 文の要素`)
+        // 文の要素の下線（主節・節と句の行）が本文の語とずれずにすべて付く。
+        assert.equal(svoc.includes('data-reading-role-status="incomplete"'), false, `${at}: 文の要素の下線がずれる`)
+        assert.ok(visibleText(renderEnglish(work, index, 'japanese')).includes(sentence.ja), `${at}: 和訳`)
+        continue
+      }
       const html = renderBody(work, index)
       rendered += 1
-      const at = sentence.id
       assert.ok(html.includes(`data-literature-sentence-sheet="${sentence.number}"`), at)
       assert.ok(html.includes(`第${sentence.paragraphIndex + 1}段落・${sentence.number}番目の文`), `${at}: 位置`)
       assert.ok(html.includes('ここから交互再生'), `${at}: 交互再生`)
       const shown = visibleText(html)
-      if (work.kind === 'english') {
-        // 自動の解析ではなく、手で書いた構造台帳から作った解説を出す。
-        assert.ok(html.includes('data-reading-role-card="direct-labels"'), `${at}: 文の要素`)
-        assert.ok(html.includes('data-reading-structure="ledger"'), `${at}: 台帳の構文解説`)
-        // 文の要素の下線（主節・節と句の行）が本文の語とずれずにすべて付く。
-        assert.equal(html.includes('data-reading-role-status="incomplete"'), false, `${at}: 文の要素の下線がずれる`)
-        assert.ok(shown.includes(sentence.ja), `${at}: 和訳`)
-        assert.equal(html.includes('data-literature-sentence-part'), sentence.partCount > 1, `${at}: 長い文を分けた説明`)
-      } else if (work.kind === 'classical') {
+      if (work.kind === 'classical') {
         assert.ok(html.includes(`data-literature-classical-detail="${sentence.number}"`), at)
         assert.ok(shown.includes(sentence.speech), `${at}: 読み`)
         assert.equal(count(html, 'data-literature-segments='), 1, `${at}: 区切りごとの現代語訳`)
@@ -195,14 +210,13 @@ test('白鯨の冒頭は1文ずつ：Call me Ishmael. だけを1文として押�
   assert.equal(sentences[0].text, 'Call me Ishmael.')
   assert.match(sentences[1].text, /^Some years ago — never mind how long precisely — having little or no money/)
   assert.match(sentences[1].text, /see the watery part of the world\.$/)
-  const html = renderBody(moby, 0)
-  assert.ok(html.includes('data-reading-structure="ledger"'))
+  assert.equal(mods.analysis.analyzeLiteratureSentence(sentences[0]).phraseMethod, 'literature-structure-ledger')
+  const html = renderEnglish(moby, 0, 'svoc')
   // 主節の要素は V（Call）・O（me）・C（Ishmael）で、修飾語 M にしない。
   for (const role of ['V', 'O', 'C']) {
     assert.ok(html.includes(`data-reading-role="${role}"`), `Call me Ishmael. の ${role}`)
   }
   assert.equal(html.includes('data-reading-role="M"'), false, 'Call me Ishmael. に M はない')
-  assert.ok(visibleText(html).includes('SVOC'), '文型は第5文型（命令文）')
 })
 
 test('今ある操作と中身を残す：交互朗読と再生パネル、区切りの訳、訳の全文、読みのポイント、本文語彙、文法カード、読解チェック、読了', () => {

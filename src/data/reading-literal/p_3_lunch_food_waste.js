@@ -1,0 +1,20 @@
+// p_3_lunch_food_waste（A Smaller Plate, A Bigger Change）の直訳。1行が1文（本文の順）。形は src/lib/reading-literal.js。
+export default [
+  "Students=生徒たちが / at one junior high school=ある中学校の / noticed=気づきました / that a lot of food=たくさんの食べ物が〜ことに / was left=残されている / in the cafeteria=食堂に / after lunch=昼食のあと",
+  "The cooking staff=調理員の人たちは / had to throw the leftovers away=残り物を捨てなければなりませんでした / even though most of the food=食べ物のほとんどは〜のに / was still fresh=まだ新しかった（のに）",
+  "A science class=ある理科のクラスは / decided=決めました / to study the problem=その問題を調べることを / instead of simply asking everyone=みんなにただ求めるのではなく / to eat more=もっと食べるように",
+  "First,=まず / the students=生徒たちは / gave=配りました / the other classes=ほかのクラスに / a short survey=短いアンケートを",
+  "Many younger students=多くの下の学年の生徒は / said=言いました / the usual portions=いつもの量は / were too large,=多すぎる、と / while some older students=一方で何人かの上の学年の生徒は / wanted=ほしがりました / more food=もっと多くの食べ物を / after sports practice=運動の練習のあとで",
+  "The class=クラスは / then=それから / measured=はかりました / the amount=量を / of rice, vegetables, and bread=ご飯、野菜、パンの / left each day=毎日残された / for two weeks=2週間",
+  "They=彼らは / discovered=わかりました / that waste=むだが〜ということが / was greatest=いちばん多かった / on days=日に / when every student=（その日には）すべての生徒が / received=受け取った / the same large portion=同じ多い量を",
+  "The students=生徒たちは / suggested=提案しました / offering two plate sizes=二つの大きさのお皿を用意することを / at the start of lunch=昼食の始めに",
+  "Anyone=だれでも / who chose the smaller plate=小さいほうのお皿を選んだ人は / could return=戻ってくることができました / for more food=おかわりに / later=あとで",
+  "The cafeteria=食堂は / also put=置きもしました / pictures=写真を / of both portions=両方の量の / near the entrance=入り口の近くに / so students=生徒が〜ように / could choose=選べる（ように） / before reaching the counter=配ぜん台に着く前に",
+  "After one month,=1か月後 / food waste=食べ物のむだは / was almost half=ほとんど半分でした / of the earlier amount=前の量の",
+  "More students=もっと多くの生徒が / finished=食べ終えました / their meals,=自分の食事を / but nobody=しかしだれも / had to remain hungry=おなかをすかせたままでいる必要はありませんでした",
+  "Daily records=毎日の記録は / helped=助けました / the cooking staff=調理員の人たちが / to prepare=用意するのを / a better amount=もっとよい量を / for each menu=それぞれの献立に",
+  "The project=その活動は / taught=教えました / them=彼らに / that reducing food waste=食べ物のむだを減らすことは〜と / does not require=必要としない / one perfect rule=一つの完ぺきなきまりを / for everyone=みんなのための",
+  "It=それは / can begin=始められます / by giving=与えることによって / people=人々に / clear information=はっきりした情報を / and a useful choice=そして役に立つ選択を",
+  "The students=生徒たちは / now=今は / share=伝えています / their results=自分たちの結果を / with nearby schools=近くの学校に / and=そして / encourage=すすめています / them=それらの学校に / to measure=はかるように / their own waste=自分たちのむだを",
+  "They=彼らは / explain=説明します / that every meal=どの食事も〜と / uses=使う / water, energy, and work=水やエネルギーや労力を / before it reaches a plate,=それがお皿に届く前に / so even a small improvement=だから小さな改善でさえ / can protect=守ることができる / valuable resources=大切な資源を",
+]

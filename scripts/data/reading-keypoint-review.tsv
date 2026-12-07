@@ -1,0 +1,2754 @@
+本	文	読み違えやすい形	判断
+p_5_lost_notebook	1		読み違えやすい形なし
+p_5_lost_notebook	2		読み違えやすい形なし
+p_5_lost_notebook	3		読み違えやすい形なし
+p_5_lost_notebook	4		読み違えやすい形なし
+p_5_lost_notebook	5		読み違えやすい形なし
+p_5_lost_notebook	6		読み違えやすい形なし
+p_5_lost_notebook	7		読み違えやすい形なし
+p_5_lost_notebook	8		読み違えやすい形なし
+p_5_lost_notebook	9		読み違えやすい形なし
+p_4_library_event	1		読み違えやすい形なし
+p_4_library_event	2		読み違えやすい形なし
+p_4_library_event	3		読み違えやすい形なし
+p_4_library_event	4	同格の名詞句,長い主語6	載せる
+p_4_library_event	5		読み違えやすい形なし
+p_4_library_event	6		読み違えやすい形なし
+p_4_library_event	7		読み違えやすい形なし
+p_4_library_event	8		読み違えやすい形なし
+p_4_library_event	9		読み違えやすい形なし
+p_4_library_event	10	構文	その本のより読み違えやすい文を選んだ
+p_4_library_event	11		読み違えやすい形なし
+p_4_library_event	12		読み違えやすい形なし
+p_4_library_event	13		読み違えやすい形なし
+p_3_school_garden	1	長い主語6	その本のより読み違えやすい文を選んだ
+p_3_school_garden	2	that が省略された名詞節,並列	載せる
+p_3_school_garden	3		読み違えやすい形なし
+p_3_school_garden	4		読み違えやすい形なし
+p_3_school_garden	5		読み違えやすい形なし
+p_3_school_garden	6		読み違えやすい形なし
+p_3_school_garden	7	並列	その本のより読み違えやすい文を選んだ
+p_3_school_garden	8		読み違えやすい形なし
+p_3_school_garden	9	並列	その本のより読み違えやすい文を選んだ
+p_3_school_garden	10		読み違えやすい形なし
+p_3_school_garden	11		読み違えやすい形なし
+p_3_school_garden	12		読み違えやすい形なし
+p_3_school_garden	13	並列,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_3_school_garden	14		読み違えやすい形なし
+p_3_school_garden	15	非制限用法の関係代名詞の節	載せる
+p_3_school_garden	16		読み違えやすい形なし
+p_3_school_garden	17		読み違えやすい形なし
+p_3_school_garden	18	長い主語6,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_pre2_museum_volunteers	1	関係副詞の節	その本のより読み違えやすい文を選んだ
+p_pre2_museum_volunteers	2		読み違えやすい形なし
+p_pre2_museum_volunteers	3	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_pre2_museum_volunteers	4		読み違えやすい形なし
+p_pre2_museum_volunteers	5	並列	その本のより読み違えやすい文を選んだ
+p_pre2_museum_volunteers	6		読み違えやすい形なし
+p_pre2_museum_volunteers	7		読み違えやすい形なし
+p_pre2_museum_volunteers	8		読み違えやすい形なし
+p_pre2_museum_volunteers	9	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+p_pre2_museum_volunteers	10		読み違えやすい形なし
+p_pre2_museum_volunteers	11	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+p_pre2_museum_volunteers	12		読み違えやすい形なし
+p_pre2_museum_volunteers	13		読み違えやすい形なし
+p_pre2_museum_volunteers	14	並列	その本のより読み違えやすい文を選んだ
+p_pre2_museum_volunteers	15	関係副詞の働きをする語が省略された節	載せる
+p_pre2_museum_volunteers	16		読み違えやすい形なし
+p_pre2_museum_volunteers	17	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_pre2_museum_volunteers	18	目的格の関係代名詞が省略された節・時を表す副詞節,並列	載せる
+p_pre2_museum_volunteers	19		読み違えやすい形なし
+p_pre2plus_repair_cafes	1		読み違えやすい形なし
+p_pre2plus_repair_cafes	2		読み違えやすい形なし
+p_pre2plus_repair_cafes	3	文頭の長い修飾	載せる
+p_pre2plus_repair_cafes	4		読み違えやすい形なし
+p_pre2plus_repair_cafes	5	時を表す副詞節,並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_repair_cafes	6		読み違えやすい形なし
+p_pre2plus_repair_cafes	7	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_repair_cafes	8		読み違えやすい形なし
+p_pre2plus_repair_cafes	9		読み違えやすい形なし
+p_pre2plus_repair_cafes	10		読み違えやすい形なし
+p_pre2plus_repair_cafes	11		読み違えやすい形なし
+p_pre2plus_repair_cafes	12	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+p_pre2plus_repair_cafes	13	並列,長い主語6	載せる
+p_pre2plus_repair_cafes	14	非制限用法の関係代名詞の節	その本のより読み違えやすい文を選んだ
+p_pre2plus_repair_cafes	15		読み違えやすい形なし
+p_pre2plus_repair_cafes	16		読み違えやすい形なし
+p_pre2plus_repair_cafes	17	並列,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_pre2plus_repair_cafes	18		読み違えやすい形なし
+p_pre2plus_repair_cafes	19		読み違えやすい形なし
+p_pre2plus_repair_cafes	20	構文	その本のより読み違えやすい文を選んだ
+p_pre2plus_repair_cafes	21	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_repair_cafes	22		読み違えやすい形なし
+p_pre2plus_repair_cafes	23	同格の名詞句,並列	載せる
+p_2_quiet_technology	1		読み違えやすい形なし
+p_2_quiet_technology	2	長い主語6	その本のより読み違えやすい文を選んだ
+p_2_quiet_technology	3		読み違えやすい形なし
+p_2_quiet_technology	4		読み違えやすい形なし
+p_2_quiet_technology	5	構文	その本のより読み違えやすい文を選んだ
+p_2_quiet_technology	6		読み違えやすい形なし
+p_2_quiet_technology	7		読み違えやすい形なし
+p_2_quiet_technology	8	対比を表す副詞節	載せる
+p_2_quiet_technology	9	並列	その本のより読み違えやすい文を選んだ
+p_2_quiet_technology	10		読み違えやすい形なし
+p_2_quiet_technology	11	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_2_quiet_technology	12		読み違えやすい形なし
+p_2_quiet_technology	13	並列	その本のより読み違えやすい文を選んだ
+p_2_quiet_technology	14	長い主語8	その本のより読み違えやすい文を選んだ
+p_2_quiet_technology	15	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_2_quiet_technology	16	並列	その本のより読み違えやすい文を選んだ
+p_2_quiet_technology	17	長い主語12	載せる
+p_2_quiet_technology	18		読み違えやすい形なし
+p_2_quiet_technology	19		読み違えやすい形なし
+p_2_quiet_technology	20	並列	その本のより読み違えやすい文を選んだ
+p_2_quiet_technology	21	whether で始まる名詞節,並列,構文	載せる
+p_2_quiet_technology	22	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	1		読み違えやすい形なし
+p_pre1_resilient_cities	2		読み違えやすい形なし
+p_pre1_resilient_cities	3	並列	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	4		読み違えやすい形なし
+p_pre1_resilient_cities	5	対比を表す副詞節,長い主語7	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	6	並列,長い主語7	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	7	並列	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	8		読み違えやすい形なし
+p_pre1_resilient_cities	9		読み違えやすい形なし
+p_pre1_resilient_cities	10	並列	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	11	記号,並列	載せる
+p_pre1_resilient_cities	12	並列,長い主語7	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	13	whether で始まる名詞節,並列,構文	載せる
+p_pre1_resilient_cities	14	構文	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	15	関係副詞の節,並列	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	16		読み違えやすい形なし
+p_pre1_resilient_cities	17		読み違えやすい形なし
+p_pre1_resilient_cities	18		読み違えやすい形なし
+p_pre1_resilient_cities	19		読み違えやすい形なし
+p_pre1_resilient_cities	20	記号	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	21		読み違えやすい形なし
+p_pre1_resilient_cities	22		読み違えやすい形なし
+p_pre1_resilient_cities	23	並列,長い主語14	載せる
+p_pre1_resilient_cities	24	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	25	前置詞＋関係代名詞の節,長い主語6,構文	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	26	同格の that節	載せる
+p_pre1_resilient_cities	27		読み違えやすい形なし
+p_pre1_resilient_cities	28	並列,長い主語8	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	29	並列,長い主語6	その本のより読み違えやすい文を選んだ
+p_pre1_resilient_cities	30	長い主語6	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	1	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	2	比較を表す副詞節	載せる
+p_1_collective_memory	3	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	4	構文	載せる
+p_1_collective_memory	5	構文	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	6		読み違えやすい形なし
+p_1_collective_memory	7	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	8		読み違えやすい形なし
+p_1_collective_memory	9	並列,長い主語8,文頭の長い修飾	載せる
+p_1_collective_memory	10	関係代名詞 what の節・関係代名詞 what の節	載せる
+p_1_collective_memory	11		読み違えやすい形なし
+p_1_collective_memory	12	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	13	前置詞＋関係代名詞の節,並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	14	記号,並列	載せる
+p_1_collective_memory	15		読み違えやすい形なし
+p_1_collective_memory	16	長い主語6,構文	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	17	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	18		読み違えやすい形なし
+p_1_collective_memory	19	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	20	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	21		読み違えやすい形なし
+p_1_collective_memory	22		読み違えやすい形なし
+p_1_collective_memory	23	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	24		読み違えやすい形なし
+p_1_collective_memory	25	記号	載せる
+p_1_collective_memory	26		読み違えやすい形なし
+p_1_collective_memory	27	対比を表す副詞節	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	28	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	29	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	30		読み違えやすい形なし
+p_1_collective_memory	31		読み違えやすい形なし
+p_1_collective_memory	32	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	33		読み違えやすい形なし
+p_1_collective_memory	34	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	35		読み違えやすい形なし
+p_1_collective_memory	36	長い主語7	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	37		読み違えやすい形なし
+p_1_collective_memory	38	譲歩を表す副詞節,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	39	並列,構文	載せる
+p_1_collective_memory	40	対比を表す副詞節,長い主語9	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	41		読み違えやすい形なし
+p_1_collective_memory	42	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	43	並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	44	whether で始まる名詞節,並列	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	45	構文	その本のより読み違えやすい文を選んだ
+p_1_collective_memory	46	関係代名詞 what の節	載せる
+p_5_school_open_day	1		読み違えやすい形なし
+p_5_school_open_day	2		読み違えやすい形なし
+p_5_school_open_day	3		読み違えやすい形なし
+p_5_school_open_day	4		読み違えやすい形なし
+p_5_school_open_day	5		読み違えやすい形なし
+p_5_school_open_day	6		読み違えやすい形なし
+p_5_school_open_day	7		読み違えやすい形なし
+p_5_school_open_day	8		読み違えやすい形なし
+p_5_school_open_day	9		読み違えやすい形なし
+p_5_school_open_day	10		読み違えやすい形なし
+p_4_bicycle_safety	1		読み違えやすい形なし
+p_4_bicycle_safety	2		読み違えやすい形なし
+p_4_bicycle_safety	3		読み違えやすい形なし
+p_4_bicycle_safety	4		読み違えやすい形なし
+p_4_bicycle_safety	5		読み違えやすい形なし
+p_4_bicycle_safety	6		読み違えやすい形なし
+p_4_bicycle_safety	7		読み違えやすい形なし
+p_4_bicycle_safety	8		読み違えやすい形なし
+p_4_bicycle_safety	9		読み違えやすい形なし
+p_4_bicycle_safety	10		読み違えやすい形なし
+p_4_bicycle_safety	11		読み違えやすい形なし
+p_4_bicycle_safety	12		読み違えやすい形なし
+p_4_bicycle_safety	13		読み違えやすい形なし
+p_3_lunch_food_waste	1	長い主語6	その本のより読み違えやすい文を選んだ
+p_3_lunch_food_waste	2	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+p_3_lunch_food_waste	3		読み違えやすい形なし
+p_3_lunch_food_waste	4		読み違えやすい形なし
+p_3_lunch_food_waste	5	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+p_3_lunch_food_waste	6		読み違えやすい形なし
+p_3_lunch_food_waste	7	関係副詞の節	載せる
+p_3_lunch_food_waste	8		読み違えやすい形なし
+p_3_lunch_food_waste	9	長い主語6	載せる
+p_3_lunch_food_waste	10		読み違えやすい形なし
+p_3_lunch_food_waste	11		読み違えやすい形なし
+p_3_lunch_food_waste	12		読み違えやすい形なし
+p_3_lunch_food_waste	13		読み違えやすい形なし
+p_3_lunch_food_waste	14		読み違えやすい形なし
+p_3_lunch_food_waste	15		読み違えやすい形なし
+p_3_lunch_food_waste	16		読み違えやすい形なし
+p_3_lunch_food_waste	17	並列	その本のより読み違えやすい文を選んだ
+p_pre2_later_school_start	1	分詞構文・譲歩を表す副詞節	載せる
+p_pre2_later_school_start	2		読み違えやすい形なし
+p_pre2_later_school_start	3		読み違えやすい形なし
+p_pre2_later_school_start	4		読み違えやすい形なし
+p_pre2_later_school_start	5		読み違えやすい形なし
+p_pre2_later_school_start	6		読み違えやすい形なし
+p_pre2_later_school_start	7	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+p_pre2_later_school_start	8		読み違えやすい形なし
+p_pre2_later_school_start	9	非制限用法の関係代名詞の節	載せる
+p_pre2_later_school_start	10		読み違えやすい形なし
+p_pre2_later_school_start	11		読み違えやすい形なし
+p_pre2_later_school_start	12	並列	その本のより読み違えやすい文を選んだ
+p_pre2_later_school_start	13		読み違えやすい形なし
+p_pre2_later_school_start	14		読み違えやすい形なし
+p_pre2_later_school_start	15	並列	その本のより読み違えやすい文を選んだ
+p_pre2_later_school_start	16		読み違えやすい形なし
+p_pre2_later_school_start	17		読み違えやすい形なし
+p_pre2_later_school_start	18		読み違えやすい形なし
+p_pre2_later_school_start	19	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_pre2_later_school_start	20		読み違えやすい形なし
+p_pre2plus_city_bird_count	1		読み違えやすい形なし
+p_pre2plus_city_bird_count	2	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_city_bird_count	3		読み違えやすい形なし
+p_pre2plus_city_bird_count	4	目的格の関係代名詞が省略された節	載せる
+p_pre2plus_city_bird_count	5	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_pre2plus_city_bird_count	6		読み違えやすい形なし
+p_pre2plus_city_bird_count	7		読み違えやすい形なし
+p_pre2plus_city_bird_count	8		読み違えやすい形なし
+p_pre2plus_city_bird_count	9		読み違えやすい形なし
+p_pre2plus_city_bird_count	10	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_city_bird_count	11		読み違えやすい形なし
+p_pre2plus_city_bird_count	12		読み違えやすい形なし
+p_pre2plus_city_bird_count	13	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_city_bird_count	14	関係副詞の節,並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_city_bird_count	15		読み違えやすい形なし
+p_pre2plus_city_bird_count	16	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_city_bird_count	17		読み違えやすい形なし
+p_pre2plus_city_bird_count	18	並列	載せる
+p_pre2plus_city_bird_count	19		読み違えやすい形なし
+p_pre2plus_city_bird_count	20		読み違えやすい形なし
+p_pre2plus_city_bird_count	21		読み違えやすい形なし
+p_pre2plus_city_bird_count	22		読み違えやすい形なし
+p_2_online_health_claims	1		読み違えやすい形なし
+p_2_online_health_claims	2		読み違えやすい形なし
+p_2_online_health_claims	3	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_2_online_health_claims	4	並列	その本のより読み違えやすい文を選んだ
+p_2_online_health_claims	5		読み違えやすい形なし
+p_2_online_health_claims	6	長い主語7	その本のより読み違えやすい文を選んだ
+p_2_online_health_claims	7	whether で始まる名詞節,並列	その本のより読み違えやすい文を選んだ
+p_2_online_health_claims	8		読み違えやすい形なし
+p_2_online_health_claims	9		読み違えやすい形なし
+p_2_online_health_claims	10	構文	その本のより読み違えやすい文を選んだ
+p_2_online_health_claims	11		読み違えやすい形なし
+p_2_online_health_claims	12		読み違えやすい形なし
+p_2_online_health_claims	13	that が省略された名詞節	載せる
+p_2_online_health_claims	14		読み違えやすい形なし
+p_2_online_health_claims	15	長い主語6	その本のより読み違えやすい文を選んだ
+p_2_online_health_claims	16		読み違えやすい形なし
+p_2_online_health_claims	17	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_2_online_health_claims	18		読み違えやすい形なし
+p_2_online_health_claims	19	whether で始まる名詞節,並列,構文	その本のより読み違えやすい文を選んだ
+p_2_online_health_claims	20	長い主語9	その本のより読み違えやすい文を選んだ
+p_2_online_health_claims	21	同格の that節	その本のより読み違えやすい文を選んだ
+p_2_online_health_claims	22		読み違えやすい形なし
+p_2_online_health_claims	23	文頭の長い修飾	載せる
+p_2_online_health_claims	24	記号	載せる
+p_pre1_cashless_inclusion	1		読み違えやすい形なし
+p_pre1_cashless_inclusion	2		読み違えやすい形なし
+p_pre1_cashless_inclusion	3	並列	その本のより読み違えやすい文を選んだ
+p_pre1_cashless_inclusion	4		読み違えやすい形なし
+p_pre1_cashless_inclusion	5	並列	その本のより読み違えやすい文を選んだ
+p_pre1_cashless_inclusion	6		読み違えやすい形なし
+p_pre1_cashless_inclusion	7	記号,並列	載せる
+p_pre1_cashless_inclusion	8		読み違えやすい形なし
+p_pre1_cashless_inclusion	9	並列	載せる
+p_pre1_cashless_inclusion	10		読み違えやすい形なし
+p_pre1_cashless_inclusion	11	長い主語7	その本のより読み違えやすい文を選んだ
+p_pre1_cashless_inclusion	12		読み違えやすい形なし
+p_pre1_cashless_inclusion	13		読み違えやすい形なし
+p_pre1_cashless_inclusion	14		読み違えやすい形なし
+p_pre1_cashless_inclusion	15		読み違えやすい形なし
+p_pre1_cashless_inclusion	16		読み違えやすい形なし
+p_pre1_cashless_inclusion	17	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre1_cashless_inclusion	18	構文	載せる
+p_pre1_cashless_inclusion	19	対比を表す副詞節	その本のより読み違えやすい文を選んだ
+p_pre1_cashless_inclusion	20		読み違えやすい形なし
+p_pre1_cashless_inclusion	21		読み違えやすい形なし
+p_pre1_cashless_inclusion	22		読み違えやすい形なし
+p_pre1_cashless_inclusion	23	構文	その本のより読み違えやすい文を選んだ
+p_pre1_cashless_inclusion	24		読み違えやすい形なし
+p_pre1_cashless_inclusion	25		読み違えやすい形なし
+p_pre1_cashless_inclusion	26		読み違えやすい形なし
+p_pre1_cashless_inclusion	27		読み違えやすい形なし
+p_pre1_cashless_inclusion	28	対比を表す副詞節	その本のより読み違えやすい文を選んだ
+p_pre1_cashless_inclusion	29	並列	載せる
+p_1_metric_fixation	1	目的格の関係代名詞が省略された節	載せる
+p_1_metric_fixation	2		読み違えやすい形なし
+p_1_metric_fixation	3		読み違えやすい形なし
+p_1_metric_fixation	4		読み違えやすい形なし
+p_1_metric_fixation	5		読み違えやすい形なし
+p_1_metric_fixation	6		読み違えやすい形なし
+p_1_metric_fixation	7		読み違えやすい形なし
+p_1_metric_fixation	8	並列,文頭の長い修飾,構文	載せる
+p_1_metric_fixation	9		読み違えやすい形なし
+p_1_metric_fixation	10	対比を表す副詞節,並列	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	11		読み違えやすい形なし
+p_1_metric_fixation	12		読み違えやすい形なし
+p_1_metric_fixation	13		読み違えやすい形なし
+p_1_metric_fixation	14		読み違えやすい形なし
+p_1_metric_fixation	15	並列	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	16		読み違えやすい形なし
+p_1_metric_fixation	17		読み違えやすい形なし
+p_1_metric_fixation	18	対比を表す副詞節・同格の that節	載せる
+p_1_metric_fixation	19	構文	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	20	構文	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	21		読み違えやすい形なし
+p_1_metric_fixation	22		読み違えやすい形なし
+p_1_metric_fixation	23	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	24		読み違えやすい形なし
+p_1_metric_fixation	25		読み違えやすい形なし
+p_1_metric_fixation	26		読み違えやすい形なし
+p_1_metric_fixation	27	記号	載せる
+p_1_metric_fixation	28		読み違えやすい形なし
+p_1_metric_fixation	29		読み違えやすい形なし
+p_1_metric_fixation	30	構文	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	31	目的格の関係代名詞が省略された節	載せる
+p_1_metric_fixation	32		読み違えやすい形なし
+p_1_metric_fixation	33	対比を表す副詞節	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	34	並列	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	35		読み違えやすい形なし
+p_1_metric_fixation	36	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	37	長い主語11	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	38	並列	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	39	文頭の長い修飾,構文	載せる
+p_1_metric_fixation	40	目的格の関係代名詞が省略された節	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	41		読み違えやすい形なし
+p_1_metric_fixation	42		読み違えやすい形なし
+p_1_metric_fixation	43	同格の that節・同格の that節,記号,並列,長い主語7	載せる
+p_1_metric_fixation	44		読み違えやすい形なし
+p_1_metric_fixation	45	構文	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	46	whether で始まる名詞節,並列	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	47	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_1_metric_fixation	48	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_5_weather_field_trip	1		読み違えやすい形なし
+p_5_weather_field_trip	2		読み違えやすい形なし
+p_5_weather_field_trip	3		読み違えやすい形なし
+p_5_weather_field_trip	4		読み違えやすい形なし
+p_5_weather_field_trip	5		読み違えやすい形なし
+p_5_weather_field_trip	6		読み違えやすい形なし
+p_5_weather_field_trip	7		読み違えやすい形なし
+p_5_weather_field_trip	8		読み違えやすい形なし
+p_5_weather_field_trip	9		読み違えやすい形なし
+p_5_weather_field_trip	10		読み違えやすい形なし
+p_4_emergency_map	1		読み違えやすい形なし
+p_4_emergency_map	2		読み違えやすい形なし
+p_4_emergency_map	3		読み違えやすい形なし
+p_4_emergency_map	4		読み違えやすい形なし
+p_4_emergency_map	5		読み違えやすい形なし
+p_4_emergency_map	6		読み違えやすい形なし
+p_4_emergency_map	7		読み違えやすい形なし
+p_4_emergency_map	8	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_4_emergency_map	9		読み違えやすい形なし
+p_4_emergency_map	10		読み違えやすい形なし
+p_4_emergency_map	11	関係副詞の節	載せる
+p_4_emergency_map	12		読み違えやすい形なし
+p_4_emergency_map	13		読み違えやすい形なし
+p_4_emergency_map	14		読み違えやすい形なし
+p_3_multilingual_town_guide	1	長い主語6	その本のより読み違えやすい文を選んだ
+p_3_multilingual_town_guide	2		読み違えやすい形なし
+p_3_multilingual_town_guide	3		読み違えやすい形なし
+p_3_multilingual_town_guide	4		読み違えやすい形なし
+p_3_multilingual_town_guide	5	並列	載せる
+p_3_multilingual_town_guide	6	並列	載せる
+p_3_multilingual_town_guide	7		読み違えやすい形なし
+p_3_multilingual_town_guide	8		読み違えやすい形なし
+p_3_multilingual_town_guide	9		読み違えやすい形なし
+p_3_multilingual_town_guide	10		読み違えやすい形なし
+p_3_multilingual_town_guide	11		読み違えやすい形なし
+p_3_multilingual_town_guide	12		読み違えやすい形なし
+p_3_multilingual_town_guide	13		読み違えやすい形なし
+p_3_multilingual_town_guide	14		読み違えやすい形なし
+p_3_multilingual_town_guide	15		読み違えやすい形なし
+p_3_multilingual_town_guide	16		読み違えやすい形なし
+p_3_multilingual_town_guide	17		読み違えやすい形なし
+p_3_multilingual_town_guide	18		読み違えやすい形なし
+p_3_multilingual_town_guide	19		読み違えやすい形なし
+p_3_multilingual_town_guide	20		読み違えやすい形なし
+p_3_multilingual_town_guide	21		読み違えやすい形なし
+p_pre2_phone_free_focus	1	並列	その本のより読み違えやすい文を選んだ
+p_pre2_phone_free_focus	2		読み違えやすい形なし
+p_pre2_phone_free_focus	3		読み違えやすい形なし
+p_pre2_phone_free_focus	4	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_pre2_phone_free_focus	5		読み違えやすい形なし
+p_pre2_phone_free_focus	6		読み違えやすい形なし
+p_pre2_phone_free_focus	7		読み違えやすい形なし
+p_pre2_phone_free_focus	8		読み違えやすい形なし
+p_pre2_phone_free_focus	9		読み違えやすい形なし
+p_pre2_phone_free_focus	10		読み違えやすい形なし
+p_pre2_phone_free_focus	11	同格の that節	載せる
+p_pre2_phone_free_focus	12		読み違えやすい形なし
+p_pre2_phone_free_focus	13		読み違えやすい形なし
+p_pre2_phone_free_focus	14		読み違えやすい形なし
+p_pre2_phone_free_focus	15		読み違えやすい形なし
+p_pre2_phone_free_focus	16		読み違えやすい形なし
+p_pre2_phone_free_focus	17		読み違えやすい形なし
+p_pre2_phone_free_focus	18		読み違えやすい形なし
+p_pre2_phone_free_focus	19		読み違えやすい形なし
+p_pre2_phone_free_focus	20		読み違えやすい形なし
+p_pre2_phone_free_focus	21		読み違えやすい形なし
+p_pre2_phone_free_focus	22	並列	その本のより読み違えやすい文を選んだ
+p_pre2_phone_free_focus	23	時を表す副詞節	その本のより読み違えやすい文を選んだ
+p_pre2_phone_free_focus	24	並列,構文	載せる
+p_pre2plus_clothing_second_life	1		読み違えやすい形なし
+p_pre2plus_clothing_second_life	2		読み違えやすい形なし
+p_pre2plus_clothing_second_life	3		読み違えやすい形なし
+p_pre2plus_clothing_second_life	4		読み違えやすい形なし
+p_pre2plus_clothing_second_life	5		読み違えやすい形なし
+p_pre2plus_clothing_second_life	6		読み違えやすい形なし
+p_pre2plus_clothing_second_life	7	構文	その本のより読み違えやすい文を選んだ
+p_pre2plus_clothing_second_life	8		読み違えやすい形なし
+p_pre2plus_clothing_second_life	9	記号,並列	載せる
+p_pre2plus_clothing_second_life	10	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre2plus_clothing_second_life	11		読み違えやすい形なし
+p_pre2plus_clothing_second_life	12		読み違えやすい形なし
+p_pre2plus_clothing_second_life	13	長い主語7	載せる
+p_pre2plus_clothing_second_life	14	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_pre2plus_clothing_second_life	15		読み違えやすい形なし
+p_pre2plus_clothing_second_life	16		読み違えやすい形なし
+p_pre2plus_clothing_second_life	17	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+p_pre2plus_clothing_second_life	18	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_pre2plus_clothing_second_life	19		読み違えやすい形なし
+p_pre2plus_clothing_second_life	20	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_clothing_second_life	21		読み違えやすい形なし
+p_pre2plus_clothing_second_life	22		読み違えやすい形なし
+p_pre2plus_clothing_second_life	23		読み違えやすい形なし
+p_pre2plus_clothing_second_life	24	目的格の関係代名詞が省略された節,記号	載せる
+p_pre2plus_clothing_second_life	25	whether で始まる名詞節,並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_clothing_second_life	26		読み違えやすい形なし
+p_2_vertical_farming	1	構文	その本のより読み違えやすい文を選んだ
+p_2_vertical_farming	2		読み違えやすい形なし
+p_2_vertical_farming	3		読み違えやすい形なし
+p_2_vertical_farming	4	文頭の長い修飾	載せる
+p_2_vertical_farming	5		読み違えやすい形なし
+p_2_vertical_farming	6	並列	その本のより読み違えやすい文を選んだ
+p_2_vertical_farming	7		読み違えやすい形なし
+p_2_vertical_farming	8		読み違えやすい形なし
+p_2_vertical_farming	9	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_2_vertical_farming	10	長い主語12	載せる
+p_2_vertical_farming	11		読み違えやすい形なし
+p_2_vertical_farming	12		読み違えやすい形なし
+p_2_vertical_farming	13		読み違えやすい形なし
+p_2_vertical_farming	14		読み違えやすい形なし
+p_2_vertical_farming	15		読み違えやすい形なし
+p_2_vertical_farming	16		読み違えやすい形なし
+p_2_vertical_farming	17		読み違えやすい形なし
+p_2_vertical_farming	18	構文	その本のより読み違えやすい文を選んだ
+p_2_vertical_farming	19		読み違えやすい形なし
+p_2_vertical_farming	20		読み違えやすい形なし
+p_2_vertical_farming	21		読み違えやすい形なし
+p_2_vertical_farming	22	記号	載せる
+p_2_vertical_farming	23		読み違えやすい形なし
+p_2_vertical_farming	24		読み違えやすい形なし
+p_2_vertical_farming	25	長い主語6	その本のより読み違えやすい文を選んだ
+p_2_vertical_farming	26		読み違えやすい形なし
+p_pre1_dark_sky_policy	1		読み違えやすい形なし
+p_pre1_dark_sky_policy	2		読み違えやすい形なし
+p_pre1_dark_sky_policy	3	関係副詞の節	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	4	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	5		読み違えやすい形なし
+p_pre1_dark_sky_policy	6	時を表す副詞節,長い主語6	載せる
+p_pre1_dark_sky_policy	7	並列	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	8		読み違えやすい形なし
+p_pre1_dark_sky_policy	9		読み違えやすい形なし
+p_pre1_dark_sky_policy	10		読み違えやすい形なし
+p_pre1_dark_sky_policy	11	並列	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	12	長い主語9	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	13	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	14	並列	載せる
+p_pre1_dark_sky_policy	15	並列	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	16		読み違えやすい形なし
+p_pre1_dark_sky_policy	17	並列	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	18		読み違えやすい形なし
+p_pre1_dark_sky_policy	19		読み違えやすい形なし
+p_pre1_dark_sky_policy	20		読み違えやすい形なし
+p_pre1_dark_sky_policy	21		読み違えやすい形なし
+p_pre1_dark_sky_policy	22	構文	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	23	対比を表す副詞節	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	24		読み違えやすい形なし
+p_pre1_dark_sky_policy	25		読み違えやすい形なし
+p_pre1_dark_sky_policy	26	並列	載せる
+p_pre1_dark_sky_policy	27		読み違えやすい形なし
+p_pre1_dark_sky_policy	28		読み違えやすい形なし
+p_pre1_dark_sky_policy	29	関係副詞の節	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	30		読み違えやすい形なし
+p_pre1_dark_sky_policy	31	構文	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	32	対比を表す副詞節	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	33		読み違えやすい形なし
+p_pre1_dark_sky_policy	34	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_pre1_dark_sky_policy	35	構文	載せる
+p_1_choice_architecture	1		読み違えやすい形なし
+p_1_choice_architecture	2	関係代名詞 what の節,並列	載せる
+p_1_choice_architecture	3	同格の名詞句・前置詞＋関係代名詞の節,記号	載せる
+p_1_choice_architecture	4		読み違えやすい形なし
+p_1_choice_architecture	5		読み違えやすい形なし
+p_1_choice_architecture	6	比較を表す副詞節,並列	載せる
+p_1_choice_architecture	7	譲歩を表す副詞節,並列	載せる
+p_1_choice_architecture	8		載せる
+p_1_choice_architecture	9		読み違えやすい形なし
+p_1_choice_architecture	10	関係副詞の節	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	11	目的格の関係代名詞が省略された節,並列	載せる
+p_1_choice_architecture	12	並列	載せる
+p_1_choice_architecture	13	対比を表す副詞節	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	14	同格の that節	載せる
+p_1_choice_architecture	15	並列,長い主語8	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	16		読み違えやすい形なし
+p_1_choice_architecture	17		読み違えやすい形なし
+p_1_choice_architecture	18	記号	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	19		読み違えやすい形なし
+p_1_choice_architecture	20	関係代名詞 what の節,並列	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	21	挿入句,並列,構文	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	22	並列	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	23		読み違えやすい形なし
+p_1_choice_architecture	24	並列	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	25		読み違えやすい形なし
+p_1_choice_architecture	26	並列	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	27		読み違えやすい形なし
+p_1_choice_architecture	28		読み違えやすい形なし
+p_1_choice_architecture	29	並列	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	30		読み違えやすい形なし
+p_1_choice_architecture	31		読み違えやすい形なし
+p_1_choice_architecture	32		読み違えやすい形なし
+p_1_choice_architecture	33	同格の that節・対比を表す副詞節,並列	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	34		読み違えやすい形なし
+p_1_choice_architecture	35	関係代名詞 what の節,並列	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	36		読み違えやすい形なし
+p_1_choice_architecture	37		読み違えやすい形なし
+p_1_choice_architecture	38		読み違えやすい形なし
+p_1_choice_architecture	39	whether で始まる名詞節,並列	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	40	構文	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	41		読み違えやすい形なし
+p_1_choice_architecture	42	構文	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	43	whether で始まる名詞節・whether で始まる名詞節,並列	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	44	関係代名詞 what の節,並列,構文	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	45	並列,構文	その本のより読み違えやすい文を選んだ
+p_1_choice_architecture	46		読み違えやすい形なし
+p_1_choice_architecture	47		読み違えやすい形なし
+p_1_choice_architecture	48	並列	その本のより読み違えやすい文を選んだ
+p_5_hot_summer_school	1		読み違えやすい形なし
+p_5_hot_summer_school	2		読み違えやすい形なし
+p_5_hot_summer_school	3		読み違えやすい形なし
+p_5_hot_summer_school	4		読み違えやすい形なし
+p_5_hot_summer_school	5		読み違えやすい形なし
+p_5_hot_summer_school	6		読み違えやすい形なし
+p_5_hot_summer_school	7	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_5_hot_summer_school	8		読み違えやすい形なし
+p_5_hot_summer_school	9		読み違えやすい形なし
+p_5_hot_summer_school	10		読み違えやすい形なし
+p_4_school_solar_roof	1		読み違えやすい形なし
+p_4_school_solar_roof	2		読み違えやすい形なし
+p_4_school_solar_roof	3		読み違えやすい形なし
+p_4_school_solar_roof	4		読み違えやすい形なし
+p_4_school_solar_roof	5		読み違えやすい形なし
+p_4_school_solar_roof	6		読み違えやすい形なし
+p_4_school_solar_roof	7	that が省略された名詞節	載せる
+p_4_school_solar_roof	8		読み違えやすい形なし
+p_4_school_solar_roof	9		読み違えやすい形なし
+p_4_school_solar_roof	10		読み違えやすい形なし
+p_4_school_solar_roof	11		読み違えやすい形なし
+p_4_school_solar_roof	12		読み違えやすい形なし
+p_4_school_solar_roof	13		読み違えやすい形なし
+p_4_school_solar_roof	14		読み違えやすい形なし
+p_4_school_solar_roof	15		読み違えやすい形なし
+p_3_ai_class_rules	1		読み違えやすい形なし
+p_3_ai_class_rules	2	並列	その本のより読み違えやすい文を選んだ
+p_3_ai_class_rules	3		読み違えやすい形なし
+p_3_ai_class_rules	4		読み違えやすい形なし
+p_3_ai_class_rules	5		読み違えやすい形なし
+p_3_ai_class_rules	6		読み違えやすい形なし
+p_3_ai_class_rules	7		読み違えやすい形なし
+p_3_ai_class_rules	8		読み違えやすい形なし
+p_3_ai_class_rules	9		読み違えやすい形なし
+p_3_ai_class_rules	10		載せる
+p_3_ai_class_rules	11		読み違えやすい形なし
+p_3_ai_class_rules	12		読み違えやすい形なし
+p_3_ai_class_rules	13		読み違えやすい形なし
+p_3_ai_class_rules	14		読み違えやすい形なし
+p_3_ai_class_rules	15		読み違えやすい形なし
+p_3_ai_class_rules	16		読み違えやすい形なし
+p_3_ai_class_rules	17		読み違えやすい形なし
+p_3_ai_class_rules	18	目的格の関係代名詞が省略された節	載せる
+p_3_ai_class_rules	19		読み違えやすい形なし
+p_3_ai_class_rules	20		読み違えやすい形なし
+p_3_ai_class_rules	21		読み違えやすい形なし
+p_3_ai_class_rules	22		読み違えやすい形なし
+p_3_ai_class_rules	23		読み違えやすい形なし
+p_3_ai_class_rules	24		読み違えやすい形なし
+p_3_ai_class_rules	25		載せる
+p_pre2_crowded_town_tourism	1	長い主語8	その本のより読み違えやすい文を選んだ
+p_pre2_crowded_town_tourism	2		読み違えやすい形なし
+p_pre2_crowded_town_tourism	3	長い主語7	その本のより読み違えやすい文を選んだ
+p_pre2_crowded_town_tourism	4		読み違えやすい形なし
+p_pre2_crowded_town_tourism	5		読み違えやすい形なし
+p_pre2_crowded_town_tourism	6		載せる
+p_pre2_crowded_town_tourism	7		読み違えやすい形なし
+p_pre2_crowded_town_tourism	8		読み違えやすい形なし
+p_pre2_crowded_town_tourism	9		読み違えやすい形なし
+p_pre2_crowded_town_tourism	10		読み違えやすい形なし
+p_pre2_crowded_town_tourism	11		読み違えやすい形なし
+p_pre2_crowded_town_tourism	12		読み違えやすい形なし
+p_pre2_crowded_town_tourism	13		読み違えやすい形なし
+p_pre2_crowded_town_tourism	14		読み違えやすい形なし
+p_pre2_crowded_town_tourism	15		読み違えやすい形なし
+p_pre2_crowded_town_tourism	16		読み違えやすい形なし
+p_pre2_crowded_town_tourism	17	比較を表す副詞節	載せる
+p_pre2_crowded_town_tourism	18		載せる
+p_pre2_crowded_town_tourism	19		読み違えやすい形なし
+p_pre2_crowded_town_tourism	20		読み違えやすい形なし
+p_pre2_crowded_town_tourism	21		読み違えやすい形なし
+p_pre2_crowded_town_tourism	22		読み違えやすい形なし
+p_pre2_crowded_town_tourism	23		読み違えやすい形なし
+p_pre2_crowded_town_tourism	24		読み違えやすい形なし
+p_pre2plus_rural_bus_future	1		読み違えやすい形なし
+p_pre2plus_rural_bus_future	2		読み違えやすい形なし
+p_pre2plus_rural_bus_future	3		読み違えやすい形なし
+p_pre2plus_rural_bus_future	4		読み違えやすい形なし
+p_pre2plus_rural_bus_future	5		読み違えやすい形なし
+p_pre2plus_rural_bus_future	6		読み違えやすい形なし
+p_pre2plus_rural_bus_future	7		読み違えやすい形なし
+p_pre2plus_rural_bus_future	8		読み違えやすい形なし
+p_pre2plus_rural_bus_future	9		読み違えやすい形なし
+p_pre2plus_rural_bus_future	10		読み違えやすい形なし
+p_pre2plus_rural_bus_future	11		読み違えやすい形なし
+p_pre2plus_rural_bus_future	12		読み違えやすい形なし
+p_pre2plus_rural_bus_future	13		載せる
+p_pre2plus_rural_bus_future	14		読み違えやすい形なし
+p_pre2plus_rural_bus_future	15		読み違えやすい形なし
+p_pre2plus_rural_bus_future	16		読み違えやすい形なし
+p_pre2plus_rural_bus_future	17		載せる
+p_pre2plus_rural_bus_future	18	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_rural_bus_future	19		読み違えやすい形なし
+p_pre2plus_rural_bus_future	20		読み違えやすい形なし
+p_pre2plus_rural_bus_future	21		読み違えやすい形なし
+p_pre2plus_rural_bus_future	22		読み違えやすい形なし
+p_pre2plus_rural_bus_future	23		読み違えやすい形なし
+p_pre2plus_rural_bus_future	24		読み違えやすい形なし
+p_pre2plus_rural_bus_future	25	whether で始まる名詞節,長い主語6	載せる
+p_2_space_debris	1		読み違えやすい形なし
+p_2_space_debris	2		読み違えやすい形なし
+p_2_space_debris	3	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+p_2_space_debris	4		読み違えやすい形なし
+p_2_space_debris	5		読み違えやすい形なし
+p_2_space_debris	6		読み違えやすい形なし
+p_2_space_debris	7		読み違えやすい形なし
+p_2_space_debris	8		読み違えやすい形なし
+p_2_space_debris	9	非制限用法の関係代名詞の節	載せる
+p_2_space_debris	10		読み違えやすい形なし
+p_2_space_debris	11		読み違えやすい形なし
+p_2_space_debris	12	構文	その本のより読み違えやすい文を選んだ
+p_2_space_debris	13		読み違えやすい形なし
+p_2_space_debris	14		読み違えやすい形なし
+p_2_space_debris	15		読み違えやすい形なし
+p_2_space_debris	16		読み違えやすい形なし
+p_2_space_debris	17		読み違えやすい形なし
+p_2_space_debris	18		読み違えやすい形なし
+p_2_space_debris	19	長い主語7	載せる
+p_2_space_debris	20	構文	その本のより読み違えやすい文を選んだ
+p_2_space_debris	21		読み違えやすい形なし
+p_2_space_debris	22	長い主語8	載せる
+p_2_space_debris	23		読み違えやすい形なし
+p_2_space_debris	24		読み違えやすい形なし
+p_2_space_debris	25		読み違えやすい形なし
+p_2_space_debris	26		読み違えやすい形なし
+p_2_space_debris	27		読み違えやすい形なし
+p_2_space_debris	28		読み違えやすい形なし
+p_2_space_debris	29		読み違えやすい形なし
+p_2_space_debris	30		読み違えやすい形なし
+p_pre1_ai_and_work	1	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	2		読み違えやすい形なし
+p_pre1_ai_and_work	3	長い主語9	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	4	分詞構文	載せる
+p_pre1_ai_and_work	5		読み違えやすい形なし
+p_pre1_ai_and_work	6		読み違えやすい形なし
+p_pre1_ai_and_work	7		読み違えやすい形なし
+p_pre1_ai_and_work	8	長い主語8	載せる
+p_pre1_ai_and_work	9	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	10	構文	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	11		読み違えやすい形なし
+p_pre1_ai_and_work	12		読み違えやすい形なし
+p_pre1_ai_and_work	13	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	14	構文	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	15		読み違えやすい形なし
+p_pre1_ai_and_work	16		読み違えやすい形なし
+p_pre1_ai_and_work	17		読み違えやすい形なし
+p_pre1_ai_and_work	18		読み違えやすい形なし
+p_pre1_ai_and_work	19	構文	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	20		読み違えやすい形なし
+p_pre1_ai_and_work	21		読み違えやすい形なし
+p_pre1_ai_and_work	22		読み違えやすい形なし
+p_pre1_ai_and_work	23		読み違えやすい形なし
+p_pre1_ai_and_work	24		読み違えやすい形なし
+p_pre1_ai_and_work	25	文頭の長い修飾,構文	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	26		読み違えやすい形なし
+p_pre1_ai_and_work	27		読み違えやすい形なし
+p_pre1_ai_and_work	28	構文	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	29	長い主語7	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	30		読み違えやすい形なし
+p_pre1_ai_and_work	31	長い主語13	載せる
+p_pre1_ai_and_work	32	並列	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	33	関係代名詞 what の節,並列	載せる
+p_pre1_ai_and_work	34		読み違えやすい形なし
+p_pre1_ai_and_work	35		読み違えやすい形なし
+p_pre1_ai_and_work	36	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	37		読み違えやすい形なし
+p_pre1_ai_and_work	38		読み違えやすい形なし
+p_pre1_ai_and_work	39		読み違えやすい形なし
+p_pre1_ai_and_work	40	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_pre1_ai_and_work	41		読み違えやすい形なし
+p_pre1_ai_and_work	42	並列	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	1	長い主語6,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	2		読み違えやすい形なし
+p_1_synthetic_media_trust	3	並列	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	4		読み違えやすい形なし
+p_1_synthetic_media_trust	5		読み違えやすい形なし
+p_1_synthetic_media_trust	6	構文	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	7		読み違えやすい形なし
+p_1_synthetic_media_trust	8		読み違えやすい形なし
+p_1_synthetic_media_trust	9		読み違えやすい形なし
+p_1_synthetic_media_trust	10		読み違えやすい形なし
+p_1_synthetic_media_trust	11	長い主語9	載せる
+p_1_synthetic_media_trust	12	目的格の関係代名詞が省略された節	載せる
+p_1_synthetic_media_trust	13	長い主語6	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	14		読み違えやすい形なし
+p_1_synthetic_media_trust	15	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	16		読み違えやすい形なし
+p_1_synthetic_media_trust	17		読み違えやすい形なし
+p_1_synthetic_media_trust	18		読み違えやすい形なし
+p_1_synthetic_media_trust	19		読み違えやすい形なし
+p_1_synthetic_media_trust	20		読み違えやすい形なし
+p_1_synthetic_media_trust	21		読み違えやすい形なし
+p_1_synthetic_media_trust	22		読み違えやすい形なし
+p_1_synthetic_media_trust	23		読み違えやすい形なし
+p_1_synthetic_media_trust	24		読み違えやすい形なし
+p_1_synthetic_media_trust	25		読み違えやすい形なし
+p_1_synthetic_media_trust	26		読み違えやすい形なし
+p_1_synthetic_media_trust	27		読み違えやすい形なし
+p_1_synthetic_media_trust	28	構文	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	29	長い主語6,構文	載せる
+p_1_synthetic_media_trust	30		読み違えやすい形なし
+p_1_synthetic_media_trust	31		読み違えやすい形なし
+p_1_synthetic_media_trust	32	関係代名詞 what の節,並列	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	33		読み違えやすい形なし
+p_1_synthetic_media_trust	34	長い主語7	載せる
+p_1_synthetic_media_trust	35	構文	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	36		読み違えやすい形なし
+p_1_synthetic_media_trust	37		読み違えやすい形なし
+p_1_synthetic_media_trust	38		読み違えやすい形なし
+p_1_synthetic_media_trust	39	長い主語6	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	40		読み違えやすい形なし
+p_1_synthetic_media_trust	41	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	42		読み違えやすい形なし
+p_1_synthetic_media_trust	43		読み違えやすい形なし
+p_1_synthetic_media_trust	44	関係代名詞 what の節	載せる
+p_1_synthetic_media_trust	45	構文	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	46	構文	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	47		読み違えやすい形なし
+p_1_synthetic_media_trust	48	並列	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	49	長い主語6	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	50		読み違えやすい形なし
+p_1_synthetic_media_trust	51	長い主語6	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	52		読み違えやすい形なし
+p_1_synthetic_media_trust	53	whether で始まる名詞節,構文	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	54	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+p_1_synthetic_media_trust	55	長い主語10	載せる
+p_1_synthetic_media_trust	56	並列	その本のより読み違えやすい文を選んだ
+p_pre2_pond_comeback	1	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre2_pond_comeback	2		読み違えやすい形なし
+p_pre2_pond_comeback	3	長い主語8	その本のより読み違えやすい文を選んだ
+p_pre2_pond_comeback	4		読み違えやすい形なし
+p_pre2_pond_comeback	5		読み違えやすい形なし
+p_pre2_pond_comeback	6		読み違えやすい形なし
+p_pre2_pond_comeback	7		読み違えやすい形なし
+p_pre2_pond_comeback	8		読み違えやすい形なし
+p_pre2_pond_comeback	9		読み違えやすい形なし
+p_pre2_pond_comeback	10		読み違えやすい形なし
+p_pre2_pond_comeback	11		読み違えやすい形なし
+p_pre2_pond_comeback	12		読み違えやすい形なし
+p_pre2_pond_comeback	13		読み違えやすい形なし
+p_pre2_pond_comeback	14		読み違えやすい形なし
+p_pre2_pond_comeback	15		読み違えやすい形なし
+p_pre2_pond_comeback	16		読み違えやすい形なし
+p_pre2_pond_comeback	17		読み違えやすい形なし
+p_pre2_pond_comeback	18		載せる
+p_pre2_pond_comeback	19		読み違えやすい形なし
+p_pre2_pond_comeback	20	関係副詞の働きをする語が省略された節	その本のより読み違えやすい文を選んだ
+p_pre2_pond_comeback	21		読み違えやすい形なし
+p_pre2_pond_comeback	22		読み違えやすい形なし
+p_pre2_pond_comeback	23		読み違えやすい形なし
+p_pre2_pond_comeback	24		載せる
+p_pre2_pond_comeback	25		読み違えやすい形なし
+p_pre2_morning_market	1		読み違えやすい形なし
+p_pre2_morning_market	2		読み違えやすい形なし
+p_pre2_morning_market	3	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre2_morning_market	4		読み違えやすい形なし
+p_pre2_morning_market	5		読み違えやすい形なし
+p_pre2_morning_market	6		読み違えやすい形なし
+p_pre2_morning_market	7		読み違えやすい形なし
+p_pre2_morning_market	8		読み違えやすい形なし
+p_pre2_morning_market	9		読み違えやすい形なし
+p_pre2_morning_market	10		載せる
+p_pre2_morning_market	11		読み違えやすい形なし
+p_pre2_morning_market	12		読み違えやすい形なし
+p_pre2_morning_market	13	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre2_morning_market	14		読み違えやすい形なし
+p_pre2_morning_market	15		読み違えやすい形なし
+p_pre2_morning_market	16		読み違えやすい形なし
+p_pre2_morning_market	17		読み違えやすい形なし
+p_pre2_morning_market	18		読み違えやすい形なし
+p_pre2_morning_market	19		読み違えやすい形なし
+p_pre2_morning_market	20		読み違えやすい形なし
+p_pre2_morning_market	21		読み違えやすい形なし
+p_pre2_morning_market	22		読み違えやすい形なし
+p_pre2_morning_market	23	目的格の関係代名詞が省略された節	その本のより読み違えやすい文を選んだ
+p_pre2_morning_market	24		読み違えやすい形なし
+p_pre2_morning_market	25		読み違えやすい形なし
+p_pre2_morning_market	26		読み違えやすい形なし
+p_pre2_morning_market	27		読み違えやすい形なし
+p_pre2_morning_market	28		読み違えやすい形なし
+p_pre2_morning_market	29		載せる
+p_2_injury_free_practice	1	長い主語6	その本のより読み違えやすい文を選んだ
+p_2_injury_free_practice	2		読み違えやすい形なし
+p_2_injury_free_practice	3		読み違えやすい形なし
+p_2_injury_free_practice	4		読み違えやすい形なし
+p_2_injury_free_practice	5		読み違えやすい形なし
+p_2_injury_free_practice	6		読み違えやすい形なし
+p_2_injury_free_practice	7		読み違えやすい形なし
+p_2_injury_free_practice	8		読み違えやすい形なし
+p_2_injury_free_practice	9		読み違えやすい形なし
+p_2_injury_free_practice	10		読み違えやすい形なし
+p_2_injury_free_practice	11		読み違えやすい形なし
+p_2_injury_free_practice	12		載せる
+p_2_injury_free_practice	13		読み違えやすい形なし
+p_2_injury_free_practice	14		読み違えやすい形なし
+p_2_injury_free_practice	15		読み違えやすい形なし
+p_2_injury_free_practice	16		読み違えやすい形なし
+p_2_injury_free_practice	17		読み違えやすい形なし
+p_2_injury_free_practice	18		読み違えやすい形なし
+p_2_injury_free_practice	19		読み違えやすい形なし
+p_2_injury_free_practice	20		読み違えやすい形なし
+p_2_injury_free_practice	21		載せる
+p_2_injury_free_practice	22		載せる
+p_2_injury_free_practice	23		読み違えやすい形なし
+p_2_injury_free_practice	24		読み違えやすい形なし
+p_2_injury_free_practice	25		読み違えやすい形なし
+p_2_injury_free_practice	26		読み違えやすい形なし
+p_2_injury_free_practice	27		読み違えやすい形なし
+p_2_injury_free_practice	28	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+p_2_injury_free_practice	29		読み違えやすい形なし
+p_2_injury_free_practice	30		読み違えやすい形なし
+p_2_injury_free_practice	31		読み違えやすい形なし
+p_2_injury_free_practice	32		読み違えやすい形なし
+p_2_injury_free_practice	33		読み違えやすい形なし
+p_2_injury_free_practice	34	長い主語8	その本のより読み違えやすい文を選んだ
+p_2_injury_free_practice	35	長い主語6	その本のより読み違えやすい文を選んだ
+p_2_injury_free_practice	36		読み違えやすい形なし
+p_2_factory_museum	1	長い主語7	その本のより読み違えやすい文を選んだ
+p_2_factory_museum	2		読み違えやすい形なし
+p_2_factory_museum	3		読み違えやすい形なし
+p_2_factory_museum	4		読み違えやすい形なし
+p_2_factory_museum	5		読み違えやすい形なし
+p_2_factory_museum	6		読み違えやすい形なし
+p_2_factory_museum	7		読み違えやすい形なし
+p_2_factory_museum	8		読み違えやすい形なし
+p_2_factory_museum	9		読み違えやすい形なし
+p_2_factory_museum	10		読み違えやすい形なし
+p_2_factory_museum	11		読み違えやすい形なし
+p_2_factory_museum	12	長い主語8	その本のより読み違えやすい文を選んだ
+p_2_factory_museum	13		読み違えやすい形なし
+p_2_factory_museum	14		読み違えやすい形なし
+p_2_factory_museum	15		載せる
+p_2_factory_museum	16		読み違えやすい形なし
+p_2_factory_museum	17		読み違えやすい形なし
+p_2_factory_museum	18		読み違えやすい形なし
+p_2_factory_museum	19		読み違えやすい形なし
+p_2_factory_museum	20		読み違えやすい形なし
+p_2_factory_museum	21		読み違えやすい形なし
+p_2_factory_museum	22		読み違えやすい形なし
+p_2_factory_museum	23		読み違えやすい形なし
+p_2_factory_museum	24		読み違えやすい形なし
+p_2_factory_museum	25		読み違えやすい形なし
+p_2_factory_museum	26		読み違えやすい形なし
+p_2_factory_museum	27		読み違えやすい形なし
+p_2_factory_museum	28		載せる
+p_2_factory_museum	29		読み違えやすい形なし
+p_2_factory_museum	30		読み違えやすい形なし
+p_2_factory_museum	31		読み違えやすい形なし
+p_2_factory_museum	32		読み違えやすい形なし
+p_2_factory_museum	33		読み違えやすい形なし
+p_2_factory_museum	34		読み違えやすい形なし
+p_2_factory_museum	35		読み違えやすい形なし
+p_2_factory_museum	36		読み違えやすい形なし
+p_2_factory_museum	37		載せる
+p_pre2_school_radio	1	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre2_school_radio	2		読み違えやすい形なし
+p_pre2_school_radio	3		読み違えやすい形なし
+p_pre2_school_radio	4		読み違えやすい形なし
+p_pre2_school_radio	5		読み違えやすい形なし
+p_pre2_school_radio	6		読み違えやすい形なし
+p_pre2_school_radio	7		読み違えやすい形なし
+p_pre2_school_radio	8		読み違えやすい形なし
+p_pre2_school_radio	9		読み違えやすい形なし
+p_pre2_school_radio	10		読み違えやすい形なし
+p_pre2_school_radio	11		読み違えやすい形なし
+p_pre2_school_radio	12		読み違えやすい形なし
+p_pre2_school_radio	13		読み違えやすい形なし
+p_pre2_school_radio	14	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre2_school_radio	15		読み違えやすい形なし
+p_pre2_school_radio	16		読み違えやすい形なし
+p_pre2_school_radio	17		読み違えやすい形なし
+p_pre2_school_radio	18	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre2_school_radio	19		読み違えやすい形なし
+p_pre2_school_radio	20		載せる
+p_pre2_school_radio	21	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre2_school_radio	22		読み違えやすい形なし
+p_pre2_school_radio	23		読み違えやすい形なし
+p_pre2_school_radio	24		読み違えやすい形なし
+p_pre2_school_radio	25		読み違えやすい形なし
+p_pre2_school_radio	26		載せる
+p_pre2_school_radio	27		読み違えやすい形なし
+p_pre2_school_radio	28	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_pre2_school_radio	29	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre2_school_radio	30		読み違えやすい形なし
+p_pre2_school_radio	31		読み違えやすい形なし
+p_2_disaster_translators	1		読み違えやすい形なし
+p_2_disaster_translators	2		読み違えやすい形なし
+p_2_disaster_translators	3		読み違えやすい形なし
+p_2_disaster_translators	4		読み違えやすい形なし
+p_2_disaster_translators	5		読み違えやすい形なし
+p_2_disaster_translators	6		読み違えやすい形なし
+p_2_disaster_translators	7		読み違えやすい形なし
+p_2_disaster_translators	8		読み違えやすい形なし
+p_2_disaster_translators	9		載せる
+p_2_disaster_translators	10		載せる
+p_2_disaster_translators	11	長い主語6	その本のより読み違えやすい文を選んだ
+p_2_disaster_translators	12		読み違えやすい形なし
+p_2_disaster_translators	13		読み違えやすい形なし
+p_2_disaster_translators	14		読み違えやすい形なし
+p_2_disaster_translators	15		読み違えやすい形なし
+p_2_disaster_translators	16		読み違えやすい形なし
+p_2_disaster_translators	17		読み違えやすい形なし
+p_2_disaster_translators	18		読み違えやすい形なし
+p_2_disaster_translators	19		読み違えやすい形なし
+p_2_disaster_translators	20		読み違えやすい形なし
+p_2_disaster_translators	21		読み違えやすい形なし
+p_2_disaster_translators	22		読み違えやすい形なし
+p_2_disaster_translators	23		読み違えやすい形なし
+p_2_disaster_translators	24		読み違えやすい形なし
+p_2_disaster_translators	25		読み違えやすい形なし
+p_2_disaster_translators	26		読み違えやすい形なし
+p_2_disaster_translators	27		読み違えやすい形なし
+p_2_disaster_translators	28		読み違えやすい形なし
+p_2_disaster_translators	29		読み違えやすい形なし
+p_2_disaster_translators	30		読み違えやすい形なし
+p_2_disaster_translators	31		読み違えやすい形なし
+p_2_disaster_translators	32		載せる
+p_2_disaster_translators	33		読み違えやすい形なし
+p_2_disaster_translators	34		読み違えやすい形なし
+p_2_disaster_translators	35		読み違えやすい形なし
+p_2_disaster_translators	36		読み違えやすい形なし
+p_2_disaster_translators	37		読み違えやすい形なし
+p_2_disaster_translators	38		読み違えやすい形なし
+p_ext_1000_civic_decisions	1	関係副詞の節	載せる
+p_ext_1000_civic_decisions	2	並列	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	3	構文	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	4	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	5		読み違えやすい形なし
+p_ext_1000_civic_decisions	6		読み違えやすい形なし
+p_ext_1000_civic_decisions	7		読み違えやすい形なし
+p_ext_1000_civic_decisions	8	並列	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	9		読み違えやすい形なし
+p_ext_1000_civic_decisions	10	目的格の関係代名詞が省略された節	載せる
+p_ext_1000_civic_decisions	11	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	12	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	13		読み違えやすい形なし
+p_ext_1000_civic_decisions	14		読み違えやすい形なし
+p_ext_1000_civic_decisions	15	譲歩を表す副詞節	載せる
+p_ext_1000_civic_decisions	16	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	17		読み違えやすい形なし
+p_ext_1000_civic_decisions	18	目的格の関係代名詞が省略された節,並列	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	19	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	20		読み違えやすい形なし
+p_ext_1000_civic_decisions	21	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	22		読み違えやすい形なし
+p_ext_1000_civic_decisions	23	並列	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	24	並列,文頭の長い修飾,構文	載せる
+p_ext_1000_civic_decisions	25	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	26	並列	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	27	構文	載せる
+p_ext_1000_civic_decisions	28		読み違えやすい形なし
+p_ext_1000_civic_decisions	29	並列	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	30		読み違えやすい形なし
+p_ext_1000_civic_decisions	31	並列	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	32	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	33	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	34	目的格の関係代名詞が省略された節,並列,長い主語13	載せる
+p_ext_1000_civic_decisions	35		読み違えやすい形なし
+p_ext_1000_civic_decisions	36	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	37	記号	載せる
+p_ext_1000_civic_decisions	38	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	39	構文	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	40	whether で始まる名詞節,並列	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	41	目的格の関係代名詞が省略された節,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	42		読み違えやすい形なし
+p_ext_1000_civic_decisions	43		読み違えやすい形なし
+p_ext_1000_civic_decisions	44	対比を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	45		読み違えやすい形なし
+p_ext_1000_civic_decisions	46	目的格の関係代名詞が省略された節,並列	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	47		読み違えやすい形なし
+p_ext_1000_civic_decisions	48	記号,長い主語8	載せる
+p_ext_1000_civic_decisions	49	並列	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	50	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	51		読み違えやすい形なし
+p_ext_1000_civic_decisions	52		読み違えやすい形なし
+p_ext_1000_civic_decisions	53	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	54		読み違えやすい形なし
+p_ext_1000_civic_decisions	55		読み違えやすい形なし
+p_ext_1000_civic_decisions	56	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	57		読み違えやすい形なし
+p_ext_1000_civic_decisions	58		読み違えやすい形なし
+p_ext_1000_civic_decisions	59	並列,長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_1000_civic_decisions	60	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	1	目的格の関係代名詞が省略された節・比較を表す副詞節,並列	載せる
+p_ext_2000_customs_across_borders	2	並列	載せる
+p_ext_2000_customs_across_borders	3		読み違えやすい形なし
+p_ext_2000_customs_across_borders	4		読み違えやすい形なし
+p_ext_2000_customs_across_borders	5		読み違えやすい形なし
+p_ext_2000_customs_across_borders	6		読み違えやすい形なし
+p_ext_2000_customs_across_borders	7	並列,長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	8		読み違えやすい形なし
+p_ext_2000_customs_across_borders	9		読み違えやすい形なし
+p_ext_2000_customs_across_borders	10	構文	載せる
+p_ext_2000_customs_across_borders	11	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	12		読み違えやすい形なし
+p_ext_2000_customs_across_borders	13	文頭の長い修飾,構文	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	14		読み違えやすい形なし
+p_ext_2000_customs_across_borders	15		読み違えやすい形なし
+p_ext_2000_customs_across_borders	16	長い主語10,構文	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	17	関係副詞の働きをする語が省略された節,並列	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	18	並列,構文	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	19	前置詞＋関係代名詞の節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	20	関係代名詞 what の節・目的格の関係代名詞が省略された節,並列	載せる
+p_ext_2000_customs_across_borders	21	目的格の関係代名詞が省略された節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	22	時を表す副詞節,並列	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	23		読み違えやすい形なし
+p_ext_2000_customs_across_borders	24	目的格の関係代名詞が省略された節,並列	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	25	関係代名詞 what の節,並列,長い主語6,構文	載せる
+p_ext_2000_customs_across_borders	26		読み違えやすい形なし
+p_ext_2000_customs_across_borders	27	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	28		読み違えやすい形なし
+p_ext_2000_customs_across_borders	29	並列,長い主語10	載せる
+p_ext_2000_customs_across_borders	30	並列,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	31		読み違えやすい形なし
+p_ext_2000_customs_across_borders	32		読み違えやすい形なし
+p_ext_2000_customs_across_borders	33	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	34	関係代名詞 what の節,構文	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	35	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	36	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	37	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	38		読み違えやすい形なし
+p_ext_2000_customs_across_borders	39		読み違えやすい形なし
+p_ext_2000_customs_across_borders	40		読み違えやすい形なし
+p_ext_2000_customs_across_borders	41		読み違えやすい形なし
+p_ext_2000_customs_across_borders	42		読み違えやすい形なし
+p_ext_2000_customs_across_borders	43		読み違えやすい形なし
+p_ext_2000_customs_across_borders	44	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	45		読み違えやすい形なし
+p_ext_2000_customs_across_borders	46	比較を表す副詞節,並列	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	47		読み違えやすい形なし
+p_ext_2000_customs_across_borders	48		読み違えやすい形なし
+p_ext_2000_customs_across_borders	49	同格の名詞句,記号,並列	載せる
+p_ext_2000_customs_across_borders	50		読み違えやすい形なし
+p_ext_2000_customs_across_borders	51	whether で始まる名詞節,長い主語8,構文	載せる
+p_ext_2000_customs_across_borders	52		読み違えやすい形なし
+p_ext_2000_customs_across_borders	53	譲歩を表す副詞節,並列	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	54	並列	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	55	関係副詞の働きをする that の節,並列	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	56	長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	57		読み違えやすい形なし
+p_ext_2000_customs_across_borders	58	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	59		読み違えやすい形なし
+p_ext_2000_customs_across_borders	60	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	61	構文	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	62	並列,長い主語7	載せる
+p_ext_2000_customs_across_borders	63	並列,構文	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	64		読み違えやすい形なし
+p_ext_2000_customs_across_borders	65	長い主語11	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	66	関係代名詞 what の節,長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	67		読み違えやすい形なし
+p_ext_2000_customs_across_borders	68		読み違えやすい形なし
+p_ext_2000_customs_across_borders	69	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	70		読み違えやすい形なし
+p_ext_2000_customs_across_borders	71	並列	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	72	関係代名詞 what の節	載せる
+p_ext_2000_customs_across_borders	73	関係副詞の節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	74		読み違えやすい形なし
+p_ext_2000_customs_across_borders	75	長い主語6,構文	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	76	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	77		読み違えやすい形なし
+p_ext_2000_customs_across_borders	78	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	79	非制限用法の関係副詞の節,並列	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	80		読み違えやすい形なし
+p_ext_2000_customs_across_borders	81	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	82		読み違えやすい形なし
+p_ext_2000_customs_across_borders	83	前置詞＋関係代名詞の節,長い主語7	載せる
+p_ext_2000_customs_across_borders	84		読み違えやすい形なし
+p_ext_2000_customs_across_borders	85	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	86	長い主語11	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	87	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	88		読み違えやすい形なし
+p_ext_2000_customs_across_borders	89	比較を表す副詞節・非制限用法の関係代名詞の節	載せる
+p_ext_2000_customs_across_borders	90	関係代名詞 what の節・分詞構文,並列,長い主語6	載せる
+p_ext_2000_customs_across_borders	91		読み違えやすい形なし
+p_ext_2000_customs_across_borders	92	目的格の関係代名詞が省略された節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	93	前置詞＋関係代名詞の節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	94	同格の that節,並列,長い主語6	載せる
+p_ext_2000_customs_across_borders	95		読み違えやすい形なし
+p_ext_2000_customs_across_borders	96	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	97	非制限用法の関係代名詞の節	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	98		読み違えやすい形なし
+p_ext_2000_customs_across_borders	99	文頭の長い修飾,構文	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	100		読み違えやすい形なし
+p_ext_2000_customs_across_borders	101		読み違えやすい形なし
+p_ext_2000_customs_across_borders	102	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	103		読み違えやすい形なし
+p_ext_2000_customs_across_borders	104	同格の that節・目的格の関係代名詞が省略された節	載せる
+p_ext_2000_customs_across_borders	105		読み違えやすい形なし
+p_ext_2000_customs_across_borders	106	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	107	並列	その本のより読み違えやすい文を選んだ
+p_ext_2000_customs_across_borders	108	目的格の関係代名詞が省略された節	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	1	前置詞＋関係代名詞の節	載せる
+p_ext_3000_shared_watershed	2	構文	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	3		読み違えやすい形なし
+p_ext_3000_shared_watershed	4	関係副詞の働きをする that の節,長い主語6	載せる
+p_ext_3000_shared_watershed	5	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	6	並列,長い主語6	載せる
+p_ext_3000_shared_watershed	7		読み違えやすい形なし
+p_ext_3000_shared_watershed	8		読み違えやすい形なし
+p_ext_3000_shared_watershed	9	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	10	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	11	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	12		読み違えやすい形なし
+p_ext_3000_shared_watershed	13	関係代名詞 what の節・関係代名詞 what の節	載せる
+p_ext_3000_shared_watershed	14	前置詞＋関係代名詞の節,長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	15	比較を表す副詞節,並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	16	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	17	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	18	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	19	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	20	非制限用法の関係代名詞の節,長い主語8	載せる
+p_ext_3000_shared_watershed	21	前置詞＋関係代名詞の節	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	22	並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	23	長い主語8	載せる
+p_ext_3000_shared_watershed	24		読み違えやすい形なし
+p_ext_3000_shared_watershed	25		読み違えやすい形なし
+p_ext_3000_shared_watershed	26	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	27	並列,構文	載せる
+p_ext_3000_shared_watershed	28	比較を表す副詞節,長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	29		読み違えやすい形なし
+p_ext_3000_shared_watershed	30	並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	31	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	32		読み違えやすい形なし
+p_ext_3000_shared_watershed	33		読み違えやすい形なし
+p_ext_3000_shared_watershed	34		読み違えやすい形なし
+p_ext_3000_shared_watershed	35		読み違えやすい形なし
+p_ext_3000_shared_watershed	36	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	37		読み違えやすい形なし
+p_ext_3000_shared_watershed	38	並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	39	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	40	whether で始まる名詞節,並列	載せる
+p_ext_3000_shared_watershed	41		読み違えやすい形なし
+p_ext_3000_shared_watershed	42		読み違えやすい形なし
+p_ext_3000_shared_watershed	43	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	44	並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	45	並列	載せる
+p_ext_3000_shared_watershed	46	前置詞＋関係代名詞の節	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	47	目的格の関係代名詞が省略された節,長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	48	関係副詞の節,長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	49		読み違えやすい形なし
+p_ext_3000_shared_watershed	50	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	51	前置詞＋関係代名詞の節,並列,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	52		読み違えやすい形なし
+p_ext_3000_shared_watershed	53	長い主語6	載せる
+p_ext_3000_shared_watershed	54		読み違えやすい形なし
+p_ext_3000_shared_watershed	55	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	56		読み違えやすい形なし
+p_ext_3000_shared_watershed	57	関係代名詞 what の節	載せる
+p_ext_3000_shared_watershed	58	構文	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	59		読み違えやすい形なし
+p_ext_3000_shared_watershed	60	並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	61	長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	62	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	63	並列,長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	64	構文	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	65		読み違えやすい形なし
+p_ext_3000_shared_watershed	66	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	67		読み違えやすい形なし
+p_ext_3000_shared_watershed	68	長い主語8	載せる
+p_ext_3000_shared_watershed	69		読み違えやすい形なし
+p_ext_3000_shared_watershed	70	構文	載せる
+p_ext_3000_shared_watershed	71	並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	72	並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	73		読み違えやすい形なし
+p_ext_3000_shared_watershed	74	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	75	並列,長い主語12	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	76	関係代名詞 what の節,長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	77		読み違えやすい形なし
+p_ext_3000_shared_watershed	78		読み違えやすい形なし
+p_ext_3000_shared_watershed	79	譲歩を表す副詞節,構文	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	80		読み違えやすい形なし
+p_ext_3000_shared_watershed	81	並列,長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	82	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	83		読み違えやすい形なし
+p_ext_3000_shared_watershed	84		読み違えやすい形なし
+p_ext_3000_shared_watershed	85	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	86	非制限用法の関係代名詞の節・比較を表す副詞節	載せる
+p_ext_3000_shared_watershed	87	並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	88		読み違えやすい形なし
+p_ext_3000_shared_watershed	89	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	90		読み違えやすい形なし
+p_ext_3000_shared_watershed	91		読み違えやすい形なし
+p_ext_3000_shared_watershed	92		読み違えやすい形なし
+p_ext_3000_shared_watershed	93	関係副詞の節	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	94	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	95	長い主語11	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	96		読み違えやすい形なし
+p_ext_3000_shared_watershed	97	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	98		読み違えやすい形なし
+p_ext_3000_shared_watershed	99		読み違えやすい形なし
+p_ext_3000_shared_watershed	100	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	101	構文	載せる
+p_ext_3000_shared_watershed	102	並列,長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	103	関係副詞の節	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	104	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	105		読み違えやすい形なし
+p_ext_3000_shared_watershed	106		読み違えやすい形なし
+p_ext_3000_shared_watershed	107		読み違えやすい形なし
+p_ext_3000_shared_watershed	108		読み違えやすい形なし
+p_ext_3000_shared_watershed	109		読み違えやすい形なし
+p_ext_3000_shared_watershed	110	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	111	長い主語8	載せる
+p_ext_3000_shared_watershed	112	分詞構文・関係代名詞 what の節,並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	113		読み違えやすい形なし
+p_ext_3000_shared_watershed	114		読み違えやすい形なし
+p_ext_3000_shared_watershed	115		読み違えやすい形なし
+p_ext_3000_shared_watershed	116	構文	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	117		読み違えやすい形なし
+p_ext_3000_shared_watershed	118	並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	119	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	120	並列,長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	121		読み違えやすい形なし
+p_ext_3000_shared_watershed	122	並列,長い主語13	載せる
+p_ext_3000_shared_watershed	123		読み違えやすい形なし
+p_ext_3000_shared_watershed	124	関係代名詞 what の節,並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	125	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	126		読み違えやすい形なし
+p_ext_3000_shared_watershed	127	並列,長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	128		読み違えやすい形なし
+p_ext_3000_shared_watershed	129	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	130		読み違えやすい形なし
+p_ext_3000_shared_watershed	131		読み違えやすい形なし
+p_ext_3000_shared_watershed	132		読み違えやすい形なし
+p_ext_3000_shared_watershed	133	並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	134	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	135	長い主語13	載せる
+p_ext_3000_shared_watershed	136		読み違えやすい形なし
+p_ext_3000_shared_watershed	137	長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	138		読み違えやすい形なし
+p_ext_3000_shared_watershed	139		読み違えやすい形なし
+p_ext_3000_shared_watershed	140	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	141		読み違えやすい形なし
+p_ext_3000_shared_watershed	142	並列	載せる
+p_ext_3000_shared_watershed	143	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	144		読み違えやすい形なし
+p_ext_3000_shared_watershed	145		読み違えやすい形なし
+p_ext_3000_shared_watershed	146	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	147	長い主語10,構文	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	148	関係副詞の節,並列	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	149	関係副詞の節	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	150	関係代名詞 what の節,構文	載せる
+p_ext_3000_shared_watershed	151		読み違えやすい形なし
+p_ext_3000_shared_watershed	152	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	153		読み違えやすい形なし
+p_ext_3000_shared_watershed	154	構文	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	155	長い主語9,構文	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	156	並列,長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	157	目的格の関係代名詞が省略された節,並列	載せる
+p_ext_3000_shared_watershed	158	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_3000_shared_watershed	159		読み違えやすい形なし
+p_ext_3000_shared_watershed	160	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	1	譲歩を表す副詞節,並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	2	並列,長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	3	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	4	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	5	同格の名詞句	載せる
+p_ext_4000_generational_city	6		読み違えやすい形なし
+p_ext_4000_generational_city	7	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	8	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	9	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	10		読み違えやすい形なし
+p_ext_4000_generational_city	11	並列	載せる
+p_ext_4000_generational_city	12		読み違えやすい形なし
+p_ext_4000_generational_city	13		読み違えやすい形なし
+p_ext_4000_generational_city	14	比較を表す副詞節・比較を表す副詞節,並列	載せる
+p_ext_4000_generational_city	15	同格の that節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	16		読み違えやすい形なし
+p_ext_4000_generational_city	17	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	18	長い主語8	載せる
+p_ext_4000_generational_city	19	並列,長い主語6,構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	20		読み違えやすい形なし
+p_ext_4000_generational_city	21		読み違えやすい形なし
+p_ext_4000_generational_city	22	譲歩を表す副詞節,長い主語8	載せる
+p_ext_4000_generational_city	23	関係副詞の節,並列,長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	24	前置詞＋関係代名詞の節,長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	25	比較を表す副詞節・非制限用法の関係代名詞の節	載せる
+p_ext_4000_generational_city	26		読み違えやすい形なし
+p_ext_4000_generational_city	27		読み違えやすい形なし
+p_ext_4000_generational_city	28	関係副詞の節	載せる
+p_ext_4000_generational_city	29	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	30	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	31		読み違えやすい形なし
+p_ext_4000_generational_city	32	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	33	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	34	長い主語12	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	35	長い主語11	載せる
+p_ext_4000_generational_city	36		読み違えやすい形なし
+p_ext_4000_generational_city	37		読み違えやすい形なし
+p_ext_4000_generational_city	38	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	39	長い主語9	載せる
+p_ext_4000_generational_city	40	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	41	関係副詞の節,並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	42	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	43		読み違えやすい形なし
+p_ext_4000_generational_city	44	並列,長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	45		読み違えやすい形なし
+p_ext_4000_generational_city	46	長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	47		読み違えやすい形なし
+p_ext_4000_generational_city	48		読み違えやすい形なし
+p_ext_4000_generational_city	49	関係代名詞 what の節,構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	50	長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	51	目的格の関係代名詞が省略された節,長い主語10	載せる
+p_ext_4000_generational_city	52	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	53	構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	54	長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	55	構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	56	whether で始まる名詞節,長い主語6	載せる
+p_ext_4000_generational_city	57		読み違えやすい形なし
+p_ext_4000_generational_city	58	長い主語13	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	59	並列	載せる
+p_ext_4000_generational_city	60	構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	61	長い主語13	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	62	構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	63		読み違えやすい形なし
+p_ext_4000_generational_city	64	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	65		読み違えやすい形なし
+p_ext_4000_generational_city	66	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	67		読み違えやすい形なし
+p_ext_4000_generational_city	68	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	69	並列	載せる
+p_ext_4000_generational_city	70	長い主語12	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	71	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	72	長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	73	譲歩を表す副詞節,並列	載せる
+p_ext_4000_generational_city	74	長い主語11	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	75	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	76		読み違えやすい形なし
+p_ext_4000_generational_city	77		読み違えやすい形なし
+p_ext_4000_generational_city	78	関係代名詞 what の節	載せる
+p_ext_4000_generational_city	79	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	80	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	81		読み違えやすい形なし
+p_ext_4000_generational_city	82		読み違えやすい形なし
+p_ext_4000_generational_city	83		読み違えやすい形なし
+p_ext_4000_generational_city	84	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	85		読み違えやすい形なし
+p_ext_4000_generational_city	86	前置詞＋関係代名詞の節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	87		読み違えやすい形なし
+p_ext_4000_generational_city	88	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	89		読み違えやすい形なし
+p_ext_4000_generational_city	90	分詞構文,文頭の長い修飾	載せる
+p_ext_4000_generational_city	91	分詞構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	92		読み違えやすい形なし
+p_ext_4000_generational_city	93		読み違えやすい形なし
+p_ext_4000_generational_city	94	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	95	並列,文頭の長い修飾,構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	96	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	97		読み違えやすい形なし
+p_ext_4000_generational_city	98		読み違えやすい形なし
+p_ext_4000_generational_city	99	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	100		読み違えやすい形なし
+p_ext_4000_generational_city	101		読み違えやすい形なし
+p_ext_4000_generational_city	102	構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	103	長い主語12	載せる
+p_ext_4000_generational_city	104	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	105		読み違えやすい形なし
+p_ext_4000_generational_city	106	長い主語6	載せる
+p_ext_4000_generational_city	107	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	108		読み違えやすい形なし
+p_ext_4000_generational_city	109	関係副詞の節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	110	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	111	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	112	長い主語7,構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	113		読み違えやすい形なし
+p_ext_4000_generational_city	114	並列,長い主語11	載せる
+p_ext_4000_generational_city	115		読み違えやすい形なし
+p_ext_4000_generational_city	116	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	117	関係副詞の働きをする語が省略された節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	118	長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	119	同格の that節,長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	120	構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	121	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	122	関係代名詞 what の節,並列,長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	123	構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	124	目的格の関係代名詞が省略された節,長い主語11	載せる
+p_ext_4000_generational_city	125	関係代名詞 what の節・比較を表す副詞節	載せる
+p_ext_4000_generational_city	126	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	127	並列,長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	128	関係代名詞 what の節・関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	129	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	130	長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	131	関係代名詞 what の節,長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	132	並列,長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	133		読み違えやすい形なし
+p_ext_4000_generational_city	134		読み違えやすい形なし
+p_ext_4000_generational_city	135	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	136	比較を表す副詞節,並列,長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	137	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	138		読み違えやすい形なし
+p_ext_4000_generational_city	139	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	140	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	141		読み違えやすい形なし
+p_ext_4000_generational_city	142	比較を表す副詞節,長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	143	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	144	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	145		読み違えやすい形なし
+p_ext_4000_generational_city	146		読み違えやすい形なし
+p_ext_4000_generational_city	147		読み違えやすい形なし
+p_ext_4000_generational_city	148	関係副詞の働きをする that の節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	149	長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	150		読み違えやすい形なし
+p_ext_4000_generational_city	151	長い主語11,構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	152	並列,長い主語11	載せる
+p_ext_4000_generational_city	153	比較を表す副詞節,並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	154	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	155		読み違えやすい形なし
+p_ext_4000_generational_city	156	前置詞＋関係代名詞の節,並列,長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	157	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	158	並列,長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	159	長い主語8,構文	載せる
+p_ext_4000_generational_city	160	長い主語6	載せる
+p_ext_4000_generational_city	161	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	162	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	163	関係副詞の働きをする that の節,並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	164		読み違えやすい形なし
+p_ext_4000_generational_city	165		読み違えやすい形なし
+p_ext_4000_generational_city	166	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	167	関係副詞の働きをする語が省略された節,並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	168	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	169	長い主語8	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	170	長い主語12	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	171		読み違えやすい形なし
+p_ext_4000_generational_city	172		読み違えやすい形なし
+p_ext_4000_generational_city	173		読み違えやすい形なし
+p_ext_4000_generational_city	174		読み違えやすい形なし
+p_ext_4000_generational_city	175		読み違えやすい形なし
+p_ext_4000_generational_city	176	長い主語8,構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	177	同格の that節,長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	178		読み違えやすい形なし
+p_ext_4000_generational_city	179	長い主語7	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	180	長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	181		読み違えやすい形なし
+p_ext_4000_generational_city	182	並列,長い主語6	載せる
+p_ext_4000_generational_city	183		読み違えやすい形なし
+p_ext_4000_generational_city	184		読み違えやすい形なし
+p_ext_4000_generational_city	185	構文	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	186	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	187	並列,長い主語6	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	188	関係副詞の節	載せる
+p_ext_4000_generational_city	189		読み違えやすい形なし
+p_ext_4000_generational_city	190		読み違えやすい形なし
+p_ext_4000_generational_city	191		読み違えやすい形なし
+p_ext_4000_generational_city	192		読み違えやすい形なし
+p_ext_4000_generational_city	193	長い主語10	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	194	長い主語12	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	195		読み違えやすい形なし
+p_ext_4000_generational_city	196	並列	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	197	長い主語9	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	198		読み違えやすい形なし
+p_ext_4000_generational_city	199	同格の that節	その本のより読み違えやすい文を選んだ
+p_ext_4000_generational_city	200	関係代名詞 what の節・関係副詞の節	載せる
+br5_family	1		読み違えやすい形なし
+br5_family	2		読み違えやすい形なし
+br5_family	3		読み違えやすい形なし
+br5_family	4		読み違えやすい形なし
+br5_family	5		読み違えやすい形なし
+br5_family	6	同格の名詞句	その本のより読み違えやすい文を選んだ
+br5_family	7		読み違えやすい形なし
+br5_family	8		読み違えやすい形なし
+br5_family	9		読み違えやすい形なし
+br5_family	10		読み違えやすい形なし
+br5_family	11		読み違えやすい形なし
+br5_family	12		読み違えやすい形なし
+br5_school_day	1		読み違えやすい形なし
+br5_school_day	2		読み違えやすい形なし
+br5_school_day	3		読み違えやすい形なし
+br5_school_day	4		読み違えやすい形なし
+br5_school_day	5		読み違えやすい形なし
+br5_school_day	6	長い主語7	載せる
+br5_school_day	7		読み違えやすい形なし
+br5_school_day	8		読み違えやすい形なし
+br5_school_day	9		読み違えやすい形なし
+br5_school_day	10		読み違えやすい形なし
+br5_big_game	1		読み違えやすい形なし
+br5_big_game	2	構文	その本のより読み違えやすい文を選んだ
+br5_big_game	3		読み違えやすい形なし
+br5_big_game	4		読み違えやすい形なし
+br5_big_game	5		読み違えやすい形なし
+br5_big_game	6		読み違えやすい形なし
+br5_big_game	7		読み違えやすい形なし
+br5_big_game	8		読み違えやすい形なし
+br5_big_game	9		読み違えやすい形なし
+br5_mr_sato	1	同格の名詞句	その本のより読み違えやすい文を選んだ
+br5_mr_sato	2		読み違えやすい形なし
+br5_mr_sato	3		読み違えやすい形なし
+br5_mr_sato	4		読み違えやすい形なし
+br5_mr_sato	5	同格の名詞句	その本のより読み違えやすい文を選んだ
+br5_mr_sato	6		読み違えやすい形なし
+br5_mr_sato	7		読み違えやすい形なし
+br5_mr_sato	8	長い主語6	その本のより読み違えやすい文を選んだ
+br5_curry	1		読み違えやすい形なし
+br5_curry	2		読み違えやすい形なし
+br5_curry	3		読み違えやすい形なし
+br5_curry	4		読み違えやすい形なし
+br5_curry	5		読み違えやすい形なし
+br5_curry	6		読み違えやすい形なし
+br5_curry	7		読み違えやすい形なし
+br5_curry	8		読み違えやすい形なし
+br5_curry	9		読み違えやすい形なし
+br5_picnic_day	1		読み違えやすい形なし
+br5_picnic_day	2		読み違えやすい形なし
+br5_picnic_day	3		読み違えやすい形なし
+br5_picnic_day	4	記号	その本のより読み違えやすい文を選んだ
+br5_picnic_day	5		読み違えやすい形なし
+br5_picnic_day	6		読み違えやすい形なし
+br5_picnic_day	7		読み違えやすい形なし
+br5_picnic_day	8		読み違えやすい形なし
+br5_picnic_day	9		読み違えやすい形なし
+br5_penguins	1		読み違えやすい形なし
+br5_penguins	2		読み違えやすい形なし
+br5_penguins	3		読み違えやすい形なし
+br5_penguins	4		読み違えやすい形なし
+br5_penguins	5		読み違えやすい形なし
+br5_penguins	6		読み違えやすい形なし
+br5_penguins	7	同格の名詞句	その本のより読み違えやすい文を選んだ
+br5_penguins	8		読み違えやすい形なし
+br5_winter	1		読み違えやすい形なし
+br5_winter	2		読み違えやすい形なし
+br5_winter	3		読み違えやすい形なし
+br5_winter	4		読み違えやすい形なし
+br5_winter	5	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+br5_winter	6		読み違えやすい形なし
+br5_winter	7		読み違えやすい形なし
+br5_winter	8	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+br5_winter	9		読み違えやすい形なし
+br5_winter	10	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+br5_big_sale	1		読み違えやすい形なし
+br5_big_sale	2	同格の名詞句,記号,長い主語10	その本のより読み違えやすい文を選んだ
+br5_big_sale	3		読み違えやすい形なし
+br5_big_sale	4		読み違えやすい形なし
+br5_big_sale	5		読み違えやすい形なし
+br5_big_sale	6		読み違えやすい形なし
+br5_big_sale	7	長い主語7	載せる
+br5_big_sale	8		読み違えやすい形なし
+br5_big_sale	9		読み違えやすい形なし
+br5_card_for_lisa	1		読み違えやすい形なし
+br5_card_for_lisa	2		読み違えやすい形なし
+br5_card_for_lisa	3		読み違えやすい形なし
+br5_card_for_lisa	4		読み違えやすい形なし
+br5_card_for_lisa	5		読み違えやすい形なし
+br5_card_for_lisa	6		読み違えやすい形なし
+br5_card_for_lisa	7	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+br5_card_for_lisa	8		読み違えやすい形なし
+br5_card_for_lisa	9		読み違えやすい形なし
+br4_autumn_event	1		読み違えやすい形なし
+br4_autumn_event	2		読み違えやすい形なし
+br4_autumn_event	3		読み違えやすい形なし
+br4_autumn_event	4	記号	その本のより読み違えやすい文を選んだ
+br4_autumn_event	5		読み違えやすい形なし
+br4_autumn_event	6	同格の名詞句,記号,長い主語12	その本のより読み違えやすい文を選んだ
+br4_autumn_event	7	記号	その本のより読み違えやすい文を選んだ
+br4_autumn_event	8		読み違えやすい形なし
+br4_autumn_event	9		読み違えやすい形なし
+br4_autumn_event	10	記号,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br4_autumn_event	11		読み違えやすい形なし
+br4_new_captain	1		読み違えやすい形なし
+br4_new_captain	2		読み違えやすい形なし
+br4_new_captain	3		読み違えやすい形なし
+br4_new_captain	4		読み違えやすい形なし
+br4_new_captain	5		読み違えやすい形なし
+br4_new_captain	6		読み違えやすい形なし
+br4_new_captain	7		読み違えやすい形なし
+br4_new_captain	8		読み違えやすい形なし
+br4_new_captain	9	構文	その本のより読み違えやすい文を選んだ
+br4_himeji_trip	1		読み違えやすい形なし
+br4_himeji_trip	2	同格の名詞句	その本のより読み違えやすい文を選んだ
+br4_himeji_trip	3		読み違えやすい形なし
+br4_himeji_trip	4		読み違えやすい形なし
+br4_himeji_trip	5		読み違えやすい形なし
+br4_himeji_trip	6		読み違えやすい形なし
+br4_himeji_trip	7		読み違えやすい形なし
+br4_himeji_trip	8	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br4_himeji_trip	9		読み違えやすい形なし
+br4_email_emma	1		読み違えやすい形なし
+br4_email_emma	2		読み違えやすい形なし
+br4_email_emma	3		読み違えやすい形なし
+br4_email_emma	4		読み違えやすい形なし
+br4_email_emma	5		読み違えやすい形なし
+br4_email_emma	6	並列	その本のより読み違えやすい文を選んだ
+br4_email_emma	7		読み違えやすい形なし
+br4_email_emma	8		読み違えやすい形なし
+br4_email_emma	9		読み違えやすい形なし
+br4_email_emma	10		読み違えやすい形なし
+br4_birthday_cake	1		読み違えやすい形なし
+br4_birthday_cake	2		読み違えやすい形なし
+br4_birthday_cake	3		読み違えやすい形なし
+br4_birthday_cake	4		読み違えやすい形なし
+br4_birthday_cake	5		読み違えやすい形なし
+br4_birthday_cake	6		読み違えやすい形なし
+br4_birthday_cake	7	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br4_birthday_cake	8		読み違えやすい形なし
+br4_reading_club	1		読み違えやすい形なし
+br4_reading_club	2		読み違えやすい形なし
+br4_reading_club	3		読み違えやすい形なし
+br4_reading_club	4		読み違えやすい形なし
+br4_reading_club	5		読み違えやすい形なし
+br4_reading_club	6		読み違えやすい形なし
+br4_reading_club	7	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br4_reading_club	8		読み違えやすい形なし
+br4_reading_club	9		読み違えやすい形なし
+br4_reading_club	10	長い主語7	その本のより読み違えやすい文を選んだ
+br4_reading_club	11		読み違えやすい形なし
+br4_piano	1		読み違えやすい形なし
+br4_piano	2		読み違えやすい形なし
+br4_piano	3		読み違えやすい形なし
+br4_piano	4	長い主語6	その本のより読み違えやすい文を選んだ
+br4_piano	5		読み違えやすい形なし
+br4_piano	6		読み違えやすい形なし
+br4_piano	7		読み違えやすい形なし
+br4_piano	8		読み違えやすい形なし
+br4_piano	9		読み違えやすい形なし
+br4_piano	10		読み違えやすい形なし
+br4_helping_home	1		読み違えやすい形なし
+br4_helping_home	2		読み違えやすい形なし
+br4_helping_home	3		読み違えやすい形なし
+br4_helping_home	4		読み違えやすい形なし
+br4_helping_home	5	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+br4_helping_home	6		読み違えやすい形なし
+br4_helping_home	7	並列	載せる
+br4_helping_home	8		読み違えやすい形なし
+br4_helping_home	9		読み違えやすい形なし
+br4_helping_home	10		読み違えやすい形なし
+br4_my_uncle	1	同格の名詞句	その本のより読み違えやすい文を選んだ
+br4_my_uncle	2	同格の名詞句・that が省略された名詞節,長い主語8	載せる
+br4_my_uncle	3	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br4_my_uncle	4	構文	その本のより読み違えやすい文を選んだ
+br4_my_uncle	5		読み違えやすい形なし
+br4_my_uncle	6	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+br4_my_uncle	7	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+br4_elephants	1		読み違えやすい形なし
+br4_elephants	2		読み違えやすい形なし
+br4_elephants	3		読み違えやすい形なし
+br4_elephants	4		読み違えやすい形なし
+br4_elephants	5		読み違えやすい形なし
+br4_elephants	6		読み違えやすい形なし
+br4_elephants	7		読み違えやすい形なし
+br4_elephants	8		読み違えやすい形なし
+br4_elephants	9	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br3_river_clean_up	1	記号	その本のより読み違えやすい文を選んだ
+br3_river_clean_up	2		読み違えやすい形なし
+br3_river_clean_up	3	記号	その本のより読み違えやすい文を選んだ
+br3_river_clean_up	4		読み違えやすい形なし
+br3_river_clean_up	5		読み違えやすい形なし
+br3_river_clean_up	6		読み違えやすい形なし
+br3_river_clean_up	7	並列	その本のより読み違えやすい文を選んだ
+br3_river_clean_up	8		読み違えやすい形なし
+br3_river_clean_up	9	記号	その本のより読み違えやすい文を選んだ
+br3_river_clean_up	10		読み違えやすい形なし
+br3_river_clean_up	11		読み違えやすい形なし
+br3_river_clean_up	12		読み違えやすい形なし
+br3_river_clean_up	13	並列	載せる
+br3_river_clean_up	14		読み違えやすい形なし
+br3_river_clean_up	15		読み違えやすい形なし
+br3_homestay	1		読み違えやすい形なし
+br3_homestay	2		読み違えやすい形なし
+br3_homestay	3	同格の名詞句	その本のより読み違えやすい文を選んだ
+br3_homestay	4		読み違えやすい形なし
+br3_homestay	5		読み違えやすい形なし
+br3_homestay	6	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+br3_homestay	7		読み違えやすい形なし
+br3_homestay	8		読み違えやすい形なし
+br3_homestay	9	構文	載せる
+br3_homestay	10		読み違えやすい形なし
+br3_homestay	11		読み違えやすい形なし
+br3_homestay	12		読み違えやすい形なし
+br3_homestay	13		読み違えやすい形なし
+br3_homestay	14		読み違えやすい形なし
+br3_homestay	15		読み違えやすい形なし
+br3_homestay	16		読み違えやすい形なし
+br3_homestay	17		読み違えやすい形なし
+br3_helen_keller	1		読み違えやすい形なし
+br3_helen_keller	2		読み違えやすい形なし
+br3_helen_keller	3		読み違えやすい形なし
+br3_helen_keller	4	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+br3_helen_keller	5	長い主語6	載せる
+br3_helen_keller	6		読み違えやすい形なし
+br3_helen_keller	7		読み違えやすい形なし
+br3_helen_keller	8		読み違えやすい形なし
+br3_helen_keller	9		読み違えやすい形なし
+br3_helen_keller	10	並列	その本のより読み違えやすい文を選んだ
+br3_helen_keller	11		読み違えやすい形なし
+br3_helen_keller	12		読み違えやすい形なし
+br3_helen_keller	13		読み違えやすい形なし
+br3_helen_keller	14		読み違えやすい形なし
+br3_helen_keller	15	並列	その本のより読み違えやすい文を選んだ
+br3_christmas_australia	1		読み違えやすい形なし
+br3_christmas_australia	2		読み違えやすい形なし
+br3_christmas_australia	3	長い主語7	その本のより読み違えやすい文を選んだ
+br3_christmas_australia	4		読み違えやすい形なし
+br3_christmas_australia	5		読み違えやすい形なし
+br3_christmas_australia	6		読み違えやすい形なし
+br3_christmas_australia	7		読み違えやすい形なし
+br3_christmas_australia	8		読み違えやすい形なし
+br3_christmas_australia	9	挿入句,長い主語7	載せる
+br3_christmas_australia	10		読み違えやすい形なし
+br3_christmas_australia	11		読み違えやすい形なし
+br3_christmas_australia	12	長い主語7	その本のより読み違えやすい文を選んだ
+br3_christmas_australia	13		読み違えやすい形なし
+br3_christmas_australia	14		読み違えやすい形なし
+br3_koalas	1		読み違えやすい形なし
+br3_koalas	2		読み違えやすい形なし
+br3_koalas	3	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+br3_koalas	4		読み違えやすい形なし
+br3_koalas	5		読み違えやすい形なし
+br3_koalas	6		読み違えやすい形なし
+br3_koalas	7	並列	載せる
+br3_koalas	8		読み違えやすい形なし
+br3_koalas	9		読み違えやすい形なし
+br3_koalas	10		読み違えやすい形なし
+br3_koalas	11		読み違えやすい形なし
+br3_koalas	12		読み違えやすい形なし
+br3_koalas	13		読み違えやすい形なし
+br3_letter_in_bag	1		読み違えやすい形なし
+br3_letter_in_bag	2		読み違えやすい形なし
+br3_letter_in_bag	3		読み違えやすい形なし
+br3_letter_in_bag	4		読み違えやすい形なし
+br3_letter_in_bag	5	並列	載せる
+br3_letter_in_bag	6		読み違えやすい形なし
+br3_letter_in_bag	7		読み違えやすい形なし
+br3_letter_in_bag	8		読み違えやすい形なし
+br3_letter_in_bag	9		読み違えやすい形なし
+br3_letter_in_bag	10		読み違えやすい形なし
+br3_letter_in_bag	11		読み違えやすい形なし
+br3_letter_in_bag	12		読み違えやすい形なし
+br3_letter_in_bag	13		読み違えやすい形なし
+br3_letter_in_bag	14		読み違えやすい形なし
+br3_recycling	1		読み違えやすい形なし
+br3_recycling	2	that が省略された名詞節	載せる
+br3_recycling	3	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+br3_recycling	4		読み違えやすい形なし
+br3_recycling	5		読み違えやすい形なし
+br3_recycling	6		読み違えやすい形なし
+br3_recycling	7		読み違えやすい形なし
+br3_recycling	8		読み違えやすい形なし
+br3_recycling	9		読み違えやすい形なし
+br3_recycling	10		読み違えやすい形なし
+br3_recycling	11	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+br3_recycling	12		読み違えやすい形なし
+br3_basketball	1		読み違えやすい形なし
+br3_basketball	2		読み違えやすい形なし
+br3_basketball	3		読み違えやすい形なし
+br3_basketball	4	構文	その本のより読み違えやすい文を選んだ
+br3_basketball	5		読み違えやすい形なし
+br3_basketball	6		読み違えやすい形なし
+br3_basketball	7		読み違えやすい形なし
+br3_basketball	8		読み違えやすい形なし
+br3_basketball	9	長い主語6	載せる
+br3_basketball	10		読み違えやすい形なし
+br3_basketball	11	長い主語9	その本のより読み違えやすい文を選んだ
+br3_basketball	12		読み違えやすい形なし
+br3_breakfast	1		読み違えやすい形なし
+br3_breakfast	2		読み違えやすい形なし
+br3_breakfast	3		読み違えやすい形なし
+br3_breakfast	4		読み違えやすい形なし
+br3_breakfast	5	長い主語7	その本のより読み違えやすい文を選んだ
+br3_breakfast	6		読み違えやすい形なし
+br3_breakfast	7	that が省略された名詞節・that が省略された名詞節,並列	その本のより読み違えやすい文を選んだ
+br3_breakfast	8	長い主語8	載せる
+br3_breakfast	9		読み違えやすい形なし
+br3_breakfast	10		読み違えやすい形なし
+br3_breakfast	11		読み違えやすい形なし
+br3_smartphones	1		読み違えやすい形なし
+br3_smartphones	2		読み違えやすい形なし
+br3_smartphones	3	記号	その本のより読み違えやすい文を選んだ
+br3_smartphones	4	長い主語12	載せる
+br3_smartphones	5	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+br3_smartphones	6		読み違えやすい形なし
+br3_smartphones	7		読み違えやすい形なし
+br3_smartphones	8		読み違えやすい形なし
+br3_smartphones	9		読み違えやすい形なし
+br3_smartphones	10		読み違えやすい形なし
+brp2_work_experience	1		読み違えやすい形なし
+brp2_work_experience	2	同格の名詞句	その本のより読み違えやすい文を選んだ
+brp2_work_experience	3		読み違えやすい形なし
+brp2_work_experience	4		読み違えやすい形なし
+brp2_work_experience	5		読み違えやすい形なし
+brp2_work_experience	6		読み違えやすい形なし
+brp2_work_experience	7		読み違えやすい形なし
+brp2_work_experience	8		読み違えやすい形なし
+brp2_work_experience	9	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+brp2_work_experience	10		読み違えやすい形なし
+brp2_work_experience	11	並列	載せる
+brp2_work_experience	12		読み違えやすい形なし
+brp2_work_experience	13		読み違えやすい形なし
+brp2_work_experience	14		読み違えやすい形なし
+brp2_work_experience	15		読み違えやすい形なし
+brp2_work_experience	16		読み違えやすい形なし
+brp2_plastic	1		読み違えやすい形なし
+brp2_plastic	2		読み違えやすい形なし
+brp2_plastic	3		読み違えやすい形なし
+brp2_plastic	4		読み違えやすい形なし
+brp2_plastic	5		読み違えやすい形なし
+brp2_plastic	6		読み違えやすい形なし
+brp2_plastic	7		読み違えやすい形なし
+brp2_plastic	8		読み違えやすい形なし
+brp2_plastic	9		読み違えやすい形なし
+brp2_plastic	10		読み違えやすい形なし
+brp2_plastic	11		読み違えやすい形なし
+brp2_plastic	12	並列	載せる
+brp2_plastic	13		読み違えやすい形なし
+brp2_plastic	14	同格の名詞句	その本のより読み違えやすい文を選んだ
+brp2_plastic	15		読み違えやすい形なし
+brp2_plastic	16		読み違えやすい形なし
+brp2_robots	1		読み違えやすい形なし
+brp2_robots	2		読み違えやすい形なし
+brp2_robots	3		読み違えやすい形なし
+brp2_robots	4		読み違えやすい形なし
+brp2_robots	5		読み違えやすい形なし
+brp2_robots	6		読み違えやすい形なし
+brp2_robots	7		読み違えやすい形なし
+brp2_robots	8	並列	その本のより読み違えやすい文を選んだ
+brp2_robots	9	長い主語6	その本のより読み違えやすい文を選んだ
+brp2_robots	10		読み違えやすい形なし
+brp2_robots	11		読み違えやすい形なし
+brp2_robots	12		読み違えやすい形なし
+brp2_robots	13		読み違えやすい形なし
+brp2_robots	14	構文	載せる
+brp2_sleep	1		読み違えやすい形なし
+brp2_sleep	2	長い主語6	その本のより読み違えやすい文を選んだ
+brp2_sleep	3		読み違えやすい形なし
+brp2_sleep	4		読み違えやすい形なし
+brp2_sleep	5	関係代名詞 what の節	載せる
+brp2_sleep	6	長い主語7	その本のより読み違えやすい文を選んだ
+brp2_sleep	7		読み違えやすい形なし
+brp2_sleep	8	長い主語7	その本のより読み違えやすい文を選んだ
+brp2_sleep	9	並列	載せる
+brp2_sleep	10		読み違えやすい形なし
+brp2_sleep	11	並列	その本のより読み違えやすい文を選んだ
+brp2_sleep	12	分詞構文,並列	その本のより読み違えやすい文を選んだ
+brp2_sleep	13		読み違えやすい形なし
+brp2_sleep	14		読み違えやすい形なし
+brp2_washi	1	同格の名詞句,長い主語10	その本のより読み違えやすい文を選んだ
+brp2_washi	2		読み違えやすい形なし
+brp2_washi	3		読み違えやすい形なし
+brp2_washi	4		読み違えやすい形なし
+brp2_washi	5	非制限用法の関係代名詞の節	載せる
+brp2_washi	6		読み違えやすい形なし
+brp2_washi	7		読み違えやすい形なし
+brp2_washi	8	長い主語9	その本のより読み違えやすい文を選んだ
+brp2_washi	9	長い主語9	載せる
+brp2_washi	10	並列	その本のより読み違えやすい文を選んだ
+brp2_washi	11		読み違えやすい形なし
+brp2_washi	12		読み違えやすい形なし
+brp2_washi	13		読み違えやすい形なし
+brp2_washi	14		読み違えやすい形なし
+brp2_bees	1		読み違えやすい形なし
+brp2_bees	2		読み違えやすい形なし
+brp2_bees	3	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+brp2_bees	4		読み違えやすい形なし
+brp2_bees	5	長い主語9	載せる
+brp2_bees	6		読み違えやすい形なし
+brp2_bees	7	長い主語6	載せる
+brp2_bees	8		読み違えやすい形なし
+brp2_bees	9		読み違えやすい形なし
+brp2_bees	10	並列,構文	その本のより読み違えやすい文を選んだ
+brp2_bees	11		読み違えやすい形なし
+brp2_bees	12	並列	その本のより読み違えやすい文を選んだ
+brp2_bees	13		読み違えやすい形なし
+brp2_bees	14		読み違えやすい形なし
+brp2_bees	15		読み違えやすい形なし
+brp2_bees	16		読み違えやすい形なし
+brp2_curry	1		読み違えやすい形なし
+brp2_curry	2		読み違えやすい形なし
+brp2_curry	3		読み違えやすい形なし
+brp2_curry	4		読み違えやすい形なし
+brp2_curry	5		読み違えやすい形なし
+brp2_curry	6		読み違えやすい形なし
+brp2_curry	7		読み違えやすい形なし
+brp2_curry	8		読み違えやすい形なし
+brp2_curry	9		読み違えやすい形なし
+brp2_curry	10		読み違えやすい形なし
+brp2_curry	11	構文	載せる
+brp2_curry	12		読み違えやすい形なし
+brp2_curry	13		読み違えやすい形なし
+brp2_curry	14		読み違えやすい形なし
+brp2_tourism	1	長い主語6	その本のより読み違えやすい文を選んだ
+brp2_tourism	2		読み違えやすい形なし
+brp2_tourism	3	記号	その本のより読み違えやすい文を選んだ
+brp2_tourism	4		読み違えやすい形なし
+brp2_tourism	5		読み違えやすい形なし
+brp2_tourism	6		読み違えやすい形なし
+brp2_tourism	7	並列	その本のより読み違えやすい文を選んだ
+brp2_tourism	8	非制限用法の関係代名詞の節	載せる
+brp2_tourism	9		読み違えやすい形なし
+brp2_tourism	10	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+brp2_tourism	11		読み違えやすい形なし
+brp2_tourism	12	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+brp2_tourism	13	構文	載せる
+brp2_tourism	14		読み違えやすい形なし
+brp2_online_classes	1		読み違えやすい形なし
+brp2_online_classes	2		読み違えやすい形なし
+brp2_online_classes	3		読み違えやすい形なし
+brp2_online_classes	4		読み違えやすい形なし
+brp2_online_classes	5	長い主語6	その本のより読み違えやすい文を選んだ
+brp2_online_classes	6		読み違えやすい形なし
+brp2_online_classes	7		読み違えやすい形なし
+brp2_online_classes	8	長い主語8	載せる
+brp2_online_classes	9		読み違えやすい形なし
+brp2_online_classes	10		読み違えやすい形なし
+brp2_online_classes	11		読み違えやすい形なし
+brp2_online_classes	12		読み違えやすい形なし
+brp2_online_classes	13		読み違えやすい形なし
+brp2_online_classes	14		読み違えやすい形なし
+brp2_online_classes	15		読み違えやすい形なし
+brp2_community_cafe	1		読み違えやすい形なし
+brp2_community_cafe	2		読み違えやすい形なし
+brp2_community_cafe	3		読み違えやすい形なし
+brp2_community_cafe	4		読み違えやすい形なし
+brp2_community_cafe	5		読み違えやすい形なし
+brp2_community_cafe	6		読み違えやすい形なし
+brp2_community_cafe	7	that が省略された名詞節,並列,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+brp2_community_cafe	8		読み違えやすい形なし
+brp2_community_cafe	9	並列	その本のより読み違えやすい文を選んだ
+brp2_community_cafe	10		読み違えやすい形なし
+brp2_community_cafe	11	文頭の長い修飾	載せる
+brp2_community_cafe	12		読み違えやすい形なし
+brp2_community_cafe	13		読み違えやすい形なし
+brp2_community_cafe	14		読み違えやすい形なし
+br2_renewable_energy	1		読み違えやすい形なし
+br2_renewable_energy	2	非制限用法の関係代名詞の節	載せる
+br2_renewable_energy	3		読み違えやすい形なし
+br2_renewable_energy	4		読み違えやすい形なし
+br2_renewable_energy	5	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+br2_renewable_energy	6		読み違えやすい形なし
+br2_renewable_energy	7	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br2_renewable_energy	8	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br2_renewable_energy	9		読み違えやすい形なし
+br2_renewable_energy	10		読み違えやすい形なし
+br2_renewable_energy	11	非制限用法の関係代名詞の節,記号	載せる
+br2_renewable_energy	12		読み違えやすい形なし
+br2_renewable_energy	13		読み違えやすい形なし
+br2_antibiotics	1		読み違えやすい形なし
+br2_antibiotics	2	同格の名詞句	載せる
+br2_antibiotics	3	同格の名詞句	その本のより読み違えやすい文を選んだ
+br2_antibiotics	4	並列	その本のより読み違えやすい文を選んだ
+br2_antibiotics	5		読み違えやすい形なし
+br2_antibiotics	6		読み違えやすい形なし
+br2_antibiotics	7		読み違えやすい形なし
+br2_antibiotics	8		読み違えやすい形なし
+br2_antibiotics	9	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br2_antibiotics	10		読み違えやすい形なし
+br2_antibiotics	11		読み違えやすい形なし
+br2_antibiotics	12		読み違えやすい形なし
+br2_antibiotics	13		読み違えやすい形なし
+br2_antibiotics	14	非制限用法の関係代名詞の節,並列,長い主語6	載せる
+br2_antibiotics	15	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+br2_false_news	1	構文	その本のより読み違えやすい文を選んだ
+br2_false_news	2	記号	その本のより読み違えやすい文を選んだ
+br2_false_news	3		読み違えやすい形なし
+br2_false_news	4	並列	その本のより読み違えやすい文を選んだ
+br2_false_news	5		読み違えやすい形なし
+br2_false_news	6	関係代名詞 what の節・関係代名詞 what の節,並列	載せる
+br2_false_news	7		読み違えやすい形なし
+br2_false_news	8	whether で始まる名詞節,並列	載せる
+br2_false_news	9	並列,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br2_false_news	10		読み違えやすい形なし
+br2_false_news	11		読み違えやすい形なし
+br2_false_news	12	並列,長い主語6	その本のより読み違えやすい文を選んだ
+br2_false_news	13	記号	その本のより読み違えやすい文を選んだ
+br2_false_news	14		読み違えやすい形なし
+br2_false_news	15	関係代名詞 what の節,長い主語8	その本のより読み違えやすい文を選んだ
+br2_homework	1		読み違えやすい形なし
+br2_homework	2	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+br2_homework	3	whether で始まる名詞節	載せる
+br2_homework	4		読み違えやすい形なし
+br2_homework	5		読み違えやすい形なし
+br2_homework	6	譲歩を表す副詞節・that が省略された名詞節	その本のより読み違えやすい文を選んだ
+br2_homework	7		読み違えやすい形なし
+br2_homework	8	長い主語13	載せる
+br2_homework	9		読み違えやすい形なし
+br2_homework	10	非制限用法の関係代名詞の節・目的格の関係代名詞が省略された節	その本のより読み違えやすい文を選んだ
+br2_homework	11	構文	その本のより読み違えやすい文を選んだ
+br2_homework	12	並列,構文	その本のより読み違えやすい文を選んだ
+br2_homework	13	構文	その本のより読み違えやすい文を選んだ
+br2_homework	14	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+br2_homework	15		読み違えやすい形なし
+br2_aging_society	1		読み違えやすい形なし
+br2_aging_society	2	長い主語9	その本のより読み違えやすい文を選んだ
+br2_aging_society	3		読み違えやすい形なし
+br2_aging_society	4		読み違えやすい形なし
+br2_aging_society	5	並列,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br2_aging_society	6	長い主語7	その本のより読み違えやすい文を選んだ
+br2_aging_society	7		読み違えやすい形なし
+br2_aging_society	8		読み違えやすい形なし
+br2_aging_society	9	並列	その本のより読み違えやすい文を選んだ
+br2_aging_society	10	並列	その本のより読み違えやすい文を選んだ
+br2_aging_society	11	並列	載せる
+br2_aging_society	12		読み違えやすい形なし
+br2_aging_society	13	非制限用法の関係代名詞の節,並列	その本のより読み違えやすい文を選んだ
+br2_aging_society	14	関係副詞の節,記号,長い主語6,構文	載せる
+br2_four_day_week	1		読み違えやすい形なし
+br2_four_day_week	2	同格の名詞句,記号	その本のより読み違えやすい文を選んだ
+br2_four_day_week	3		読み違えやすい形なし
+br2_four_day_week	4		読み違えやすい形なし
+br2_four_day_week	5	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br2_four_day_week	6	並列	その本のより読み違えやすい文を選んだ
+br2_four_day_week	7		読み違えやすい形なし
+br2_four_day_week	8		読み違えやすい形なし
+br2_four_day_week	9		読み違えやすい形なし
+br2_four_day_week	10	非制限用法の関係代名詞の節	載せる
+br2_four_day_week	11		読み違えやすい形なし
+br2_four_day_week	12	関係代名詞 what の節,並列	その本のより読み違えやすい文を選んだ
+br2_four_day_week	13	譲歩を表す副詞節,文頭の長い修飾	載せる
+br2_four_day_week	14		読み違えやすい形なし
+br2_silk_mill	1		読み違えやすい形なし
+br2_silk_mill	2	非制限用法の関係代名詞の節	載せる
+br2_silk_mill	3	同格の名詞句	その本のより読み違えやすい文を選んだ
+br2_silk_mill	4	長い主語10	その本のより読み違えやすい文を選んだ
+br2_silk_mill	5	長い主語7	その本のより読み違えやすい文を選んだ
+br2_silk_mill	6	文頭の長い修飾	載せる
+br2_silk_mill	7		読み違えやすい形なし
+br2_silk_mill	8		読み違えやすい形なし
+br2_silk_mill	9		読み違えやすい形なし
+br2_silk_mill	10		読み違えやすい形なし
+br2_silk_mill	11		読み違えやすい形なし
+br2_dolphins	1		読み違えやすい形なし
+br2_dolphins	2		読み違えやすい形なし
+br2_dolphins	3		読み違えやすい形なし
+br2_dolphins	4		読み違えやすい形なし
+br2_dolphins	5	非制限用法の関係代名詞の節,並列	載せる
+br2_dolphins	6		読み違えやすい形なし
+br2_dolphins	7		読み違えやすい形なし
+br2_dolphins	8		読み違えやすい形なし
+br2_dolphins	9	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br2_dolphins	10		読み違えやすい形なし
+br2_dolphins	11		読み違えやすい形なし
+br2_dolphins	12	whether で始まる名詞節	載せる
+br2_dolphins	13		読み違えやすい形なし
+br2_dolphins	14		読み違えやすい形なし
+br2_dolphins	15	並列	その本のより読み違えやすい文を選んだ
+br2_food_waste	1	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+br2_food_waste	2	同格の名詞句,記号	その本のより読み違えやすい文を選んだ
+br2_food_waste	3	並列,長い主語9	載せる
+br2_food_waste	4	長い主語8	その本のより読み違えやすい文を選んだ
+br2_food_waste	5	比較を表す副詞節・目的格の関係代名詞が省略された節,並列	その本のより読み違えやすい文を選んだ
+br2_food_waste	6	記号,構文	その本のより読み違えやすい文を選んだ
+br2_food_waste	7	並列	載せる
+br2_food_waste	8		読み違えやすい形なし
+br2_food_waste	9		読み違えやすい形なし
+br2_food_waste	10	関係代名詞 what の節・関係代名詞 what の節,並列	その本のより読み違えやすい文を選んだ
+br2_food_waste	11	並列	その本のより読み違えやすい文を選んだ
+br2_food_waste	12		読み違えやすい形なし
+br2_food_waste	13		読み違えやすい形なし
+br2_food_waste	14	構文	その本のより読み違えやすい文を選んだ
+br2_food_waste	15		読み違えやすい形なし
+br2_community_bus	1		読み違えやすい形なし
+br2_community_bus	2		読み違えやすい形なし
+br2_community_bus	3	並列	その本のより読み違えやすい文を選んだ
+br2_community_bus	4	記号	その本のより読み違えやすい文を選んだ
+br2_community_bus	5		読み違えやすい形なし
+br2_community_bus	6	非制限用法の関係代名詞の節	載せる
+br2_community_bus	7		読み違えやすい形なし
+br2_community_bus	8		読み違えやすい形なし
+br2_community_bus	9	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+br2_community_bus	10		読み違えやすい形なし
+br2_community_bus	11		読み違えやすい形なし
+br2_community_bus	12	分詞構文	載せる
+br2_community_bus	13		読み違えやすい形なし
+br2_community_bus	14	条件を表す副詞節	その本のより読み違えやすい文を選んだ
+br2_community_bus	15		読み違えやすい形なし
+br2_community_bus	16		読み違えやすい形なし
+br2_community_bus	17		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	1		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	2	挿入句・分詞構文・that が省略された名詞節,記号,並列	載せる
+lit_en_moby_dick_water_gazers	3	目的格の関係代名詞が省略された節,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	4	目的格の関係代名詞が省略された節・比較を表す副詞節,記号,並列,文頭の長い修飾	載せる
+lit_en_moby_dick_water_gazers	5		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	6	記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	7		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	8	長い主語6	載せる
+lit_en_moby_dick_water_gazers	9	様態を表す副詞節,記号,長い主語16	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	10		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	11	非制限用法の関係副詞の節・非制限用法の関係代名詞の節,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	12		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	13		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	14		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	15	分詞構文,記号	載せる
+lit_en_moby_dick_water_gazers	16	様態を表す副詞節,記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	17	分詞構文,記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	18		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	19		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	20		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	21	分詞構文・分詞構文,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	22		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	23	記号	載せる
+lit_en_moby_dick_water_gazers	24		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	25	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	26	記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	27	記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	28		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	29	長い主語13	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	30		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	31	that が省略された名詞節,記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	32	目的格の関係代名詞が省略された節,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	33		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	34	記号,並列	載せる
+lit_en_moby_dick_water_gazers	35	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	36		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	37		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	38		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	39	目的格の関係代名詞が省略された節	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	40	同格の名詞句,記号,並列,長い主語7	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	41	分詞構文	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	42	譲歩を表す副詞節・譲歩を表す副詞節	載せる
+lit_en_moby_dick_water_gazers	43	非制限用法の関係副詞の節,記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	44	文頭の長い修飾	載せる
+lit_en_moby_dick_water_gazers	45	非制限用法の関係代名詞の節,並列	載せる
+lit_en_moby_dick_water_gazers	46	長い主語12	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	47	時を表す副詞節,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	48		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	49		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	50		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	51	非制限用法の関係代名詞の節・目的格の関係代名詞が省略された節,並列,長い主語28	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	52		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	53	記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	54	並列	載せる
+lit_en_moby_dick_water_gazers	55	並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	56	譲歩を表す副詞節,記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	57		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	58		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	59	比較を表す副詞節,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	60	譲歩を表す副詞節・that が省略された名詞節・分詞構文・譲歩を表す副詞節・比較を表す副詞節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	61	同格の名詞句,並列	載せる
+lit_en_moby_dick_water_gazers	62		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	63	並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	64		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	65	同格の名詞句,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	66	分詞構文	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	67	挿入句,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	68		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	69	並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	70	分詞構文・挿入句	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	71	that が省略された名詞節,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	72		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	73		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	74	譲歩を表す副詞節・譲歩を表す副詞節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	75		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	76		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	77	並列,長い主語6	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	78		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	79	記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	80	前置詞＋関係代名詞の節・分詞構文,並列,長い主語9,構文	載せる
+lit_en_moby_dick_water_gazers	81		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	82		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	83		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	84	that が省略された名詞節,記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	85	関係副詞の働きをする that の節	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	86	非制限用法の関係代名詞の節,記号,並列	載せる
+lit_en_moby_dick_water_gazers	87	長い主語6	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	88		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	89	記号	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	90		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	91		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	92		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	93	譲歩を表す副詞節・同格の名詞句・譲歩を表す副詞節・that が省略された名詞節・分詞構文・目的格の関係代名詞が省略された節・同格の that節,記号,並列,文頭の長い修飾	載せる
+lit_en_moby_dick_water_gazers	94	長い主語8	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	95	長い主語6	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	96	関係副詞の節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	97	記号,構文	その本のより読み違えやすい文を選んだ
+lit_en_moby_dick_water_gazers	98		読み違えやすい形なし
+lit_en_moby_dick_water_gazers	99	分詞構文・関係代名詞 what の節・目的格の関係代名詞が省略された節,記号,並列	載せる
+lit_en_moby_dick_water_gazers	100	挿入句,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	1		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	2	譲歩を表す副詞節,並列,文頭の長い修飾,構文	載せる
+lit_en_pride_prejudice_netherfield	3		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	4		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	5	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	6		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	7		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	8	並列	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	9		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	10	挿入句,記号,並列,構文	載せる
+lit_en_pride_prejudice_netherfield	11		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	12		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	13		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	14		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	15	記号	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	16		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	17		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	18		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	19		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	20		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	21		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	22		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	23	並列	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	24		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	25	非制限用法の関係代名詞の節,記号,並列	載せる
+lit_en_pride_prejudice_netherfield	26		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	27		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	28	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	29		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	30		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	31	比較を表す副詞節・挿入句	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	32		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	33		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	34	挿入句,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	35		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	36		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	37	that が省略された名詞節・譲歩を表す副詞節,記号,並列	載せる
+lit_en_pride_prejudice_netherfield	38	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	39	that が省略された名詞節,記号	載せる
+lit_en_pride_prejudice_netherfield	40		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	41	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	42		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	43		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	44		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	45		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	46		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	47		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	48		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	49	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	50	that が省略された名詞節,並列	その本のより読み違えやすい文を選んだ
+lit_en_pride_prejudice_netherfield	51		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	52		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	53	並列,構文	載せる
+lit_en_pride_prejudice_netherfield	54		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	55		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	56		読み違えやすい形なし
+lit_en_pride_prejudice_netherfield	57	記号	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	1	記号	載せる
+lit_en_tale_two_cities_times	2	並列,構文	載せる
+lit_en_tale_two_cities_times	3	記号,長い主語13	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	4		読み違えやすい形なし
+lit_en_tale_two_cities_times	5		読み違えやすい形なし
+lit_en_tale_two_cities_times	6	様態を表す副詞節	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	7	非制限用法の関係代名詞の節,並列	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	8		読み違えやすい形なし
+lit_en_tale_two_cities_times	9	非制限用法の関係代名詞の節,記号,並列,長い主語8	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	10	分詞構文,並列,長い主語18	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	11	並列,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	12	分詞構文・分詞構文・同格の名詞句,並列	載せる
+lit_en_tale_two_cities_times	13	非制限用法の関係代名詞の節・同格の名詞句,並列	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	14	譲歩を表す副詞節・同格の that節,記号,並列	載せる
+lit_en_tale_two_cities_times	15	長い主語11	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	16	記号,長い主語8	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	17	記号	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	18	分詞構文,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	19	非制限用法の関係代名詞の節,記号	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	20	同格の名詞句・非制限用法の関係代名詞の節,記号,並列,長い主語8	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	21	分詞構文,記号	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	22	記号	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	23		読み違えやすい形なし
+lit_en_tale_two_cities_times	24	分詞構文・分詞構文・分詞構文・分詞構文・分詞構文,記号,並列,長い主語9	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	25	並列,長い主語8	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	26	分詞構文,並列,長い主語17	その本のより読み違えやすい文を選んだ
+lit_en_tale_two_cities_times	27	同格の名詞句,記号,並列,長い主語8	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	1	目的格の関係代名詞が省略された節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	2	比較を表す副詞節・whether で始まる名詞節・非制限用法の関係副詞の節,並列	載せる
+lit_en_alice_rabbit_hole	3	記号,構文	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	4	記号,並列,構文	載せる
+lit_en_alice_rabbit_hole	5	並列	載せる
+lit_en_alice_rabbit_hole	6	分詞構文,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	7	分詞構文	載せる
+lit_en_alice_rabbit_hole	8	並列,構文	載せる
+lit_en_alice_rabbit_hole	9	並列	載せる
+lit_en_alice_rabbit_hole	10	記号,並列,構文	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	11	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	12		読み違えやすい形なし
+lit_en_alice_rabbit_hole	13		読み違えやすい形なし
+lit_en_alice_rabbit_hole	14	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	15		読み違えやすい形なし
+lit_en_alice_rabbit_hole	16		読み違えやすい形なし
+lit_en_alice_rabbit_hole	17		読み違えやすい形なし
+lit_en_alice_rabbit_hole	18		読み違えやすい形なし
+lit_en_alice_rabbit_hole	19		読み違えやすい形なし
+lit_en_alice_rabbit_hole	20	挿入句,記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	21	挿入句・譲歩を表す副詞節,並列	載せる
+lit_en_alice_rabbit_hole	22	記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	23	that が省略された名詞節,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	24		読み違えやすい形なし
+lit_en_alice_rabbit_hole	25		読み違えやすい形なし
+lit_en_alice_rabbit_hole	26		読み違えやすい形なし
+lit_en_alice_rabbit_hole	27	挿入句・that が省略された名詞節・挿入句,記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	28		読み違えやすい形なし
+lit_en_alice_rabbit_hole	29	記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	30	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	31		読み違えやすい形なし
+lit_en_alice_rabbit_hole	32	記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	33		読み違えやすい形なし
+lit_en_alice_rabbit_hole	34	並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	35	挿入句	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	36		読み違えやすい形なし
+lit_en_alice_rabbit_hole	37	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	38		読み違えやすい形なし
+lit_en_alice_rabbit_hole	39	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	40	挿入句・挿入句,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	41	挿入句	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	42	挿入句,並列	載せる
+lit_en_alice_rabbit_hole	43	非制限用法の関係副詞の節,記号,並列	載せる
+lit_en_alice_rabbit_hole	44	分詞構文,記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	45	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	46	非制限用法の関係代名詞の節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	47	分詞構文・分詞構文,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	48	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	49	目的格の関係代名詞が省略された節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	50	目的格の関係代名詞が省略された節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	51	譲歩を表す副詞節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	52	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	53	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	54	挿入句,構文	載せる
+lit_en_alice_rabbit_hole	55	分詞構文・that が省略された名詞節,記号,並列,長い主語8	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	56	並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	57		読み違えやすい形なし
+lit_en_alice_rabbit_hole	58	whether で始まる名詞節,記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	59	目的格の関係代名詞が省略された節,記号,並列	載せる
+lit_en_alice_rabbit_hole	60		読み違えやすい形なし
+lit_en_alice_rabbit_hole	61	分詞構文,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	62	記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	63	同格の that節,記号,並列,構文	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	64	挿入句,記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	65		読み違えやすい形なし
+lit_en_alice_rabbit_hole	66		読み違えやすい形なし
+lit_en_alice_rabbit_hole	67	分詞構文,記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	68	that が省略された名詞節・that が省略された名詞節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	69	記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	70	並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	71	記号	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	72	譲歩を表す副詞節・目的格の関係代名詞が省略された節,記号,並列	載せる
+lit_en_alice_rabbit_hole	73		読み違えやすい形なし
+lit_en_alice_rabbit_hole	74	長い主語9	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	75	非制限用法の関係代名詞の節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	76	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	77	分詞構文,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_alice_rabbit_hole	78	並列,構文	載せる
+lit_en_alice_rabbit_hole	79		読み違えやすい形なし
+lit_en_happy_prince_statue	1	長い主語6	載せる
+lit_en_happy_prince_statue	2		読み違えやすい形なし
+lit_en_happy_prince_statue	3		読み違えやすい形なし
+lit_en_happy_prince_statue	4	分詞構文・非制限用法の関係代名詞の節,記号,長い主語15	載せる
+lit_en_happy_prince_statue	5		読み違えやすい形なし
+lit_en_happy_prince_statue	6		読み違えやすい形なし
+lit_en_happy_prince_statue	7	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	8	並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	9		読み違えやすい形なし
+lit_en_happy_prince_statue	10	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	11		読み違えやすい形なし
+lit_en_happy_prince_statue	12		読み違えやすい形なし
+lit_en_happy_prince_statue	13	並列,構文	載せる
+lit_en_happy_prince_statue	14	非制限用法の関係代名詞の節,並列,長い主語11	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	15	分詞構文,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	16		読み違えやすい形なし
+lit_en_happy_prince_statue	17	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	18		読み違えやすい形なし
+lit_en_happy_prince_statue	19	並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	20		読み違えやすい形なし
+lit_en_happy_prince_statue	21		読み違えやすい形なし
+lit_en_happy_prince_statue	22	並列	載せる
+lit_en_happy_prince_statue	23	記号	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	24		読み違えやすい形なし
+lit_en_happy_prince_statue	25		読み違えやすい形なし
+lit_en_happy_prince_statue	26		読み違えやすい形なし
+lit_en_happy_prince_statue	27		読み違えやすい形なし
+lit_en_happy_prince_statue	28	that が省略された名詞節,記号	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	29		読み違えやすい形なし
+lit_en_happy_prince_statue	30	記号	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	31		読み違えやすい形なし
+lit_en_happy_prince_statue	32	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	33	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	34	長い主語7	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	35		読み違えやすい形なし
+lit_en_happy_prince_statue	36		読み違えやすい形なし
+lit_en_happy_prince_statue	37	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	38	記号	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	39	長い主語6	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	40	構文	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	41		読み違えやすい形なし
+lit_en_happy_prince_statue	42		読み違えやすい形なし
+lit_en_happy_prince_statue	43	記号	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	44	非制限用法の関係副詞の節,並列	載せる
+lit_en_happy_prince_statue	45		読み違えやすい形なし
+lit_en_happy_prince_statue	46	並列	載せる
+lit_en_happy_prince_statue	47		読み違えやすい形なし
+lit_en_happy_prince_statue	48		読み違えやすい形なし
+lit_en_happy_prince_statue	49	譲歩を表す副詞節,並列,構文	載せる
+lit_en_happy_prince_statue	50		読み違えやすい形なし
+lit_en_happy_prince_statue	51	構文	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	52		読み違えやすい形なし
+lit_en_happy_prince_statue	53		読み違えやすい形なし
+lit_en_happy_prince_statue	54		読み違えやすい形なし
+lit_en_happy_prince_statue	55		読み違えやすい形なし
+lit_en_happy_prince_statue	56	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	57		読み違えやすい形なし
+lit_en_happy_prince_statue	58		読み違えやすい形なし
+lit_en_happy_prince_statue	59		読み違えやすい形なし
+lit_en_happy_prince_statue	60		読み違えやすい形なし
+lit_en_happy_prince_statue	61		読み違えやすい形なし
+lit_en_happy_prince_statue	62		読み違えやすい形なし
+lit_en_happy_prince_statue	63		読み違えやすい形なし
+lit_en_happy_prince_statue	64		読み違えやすい形なし
+lit_en_happy_prince_statue	65		読み違えやすい形なし
+lit_en_happy_prince_statue	66	長い主語6	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	67	並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	68		読み違えやすい形なし
+lit_en_happy_prince_statue	69	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	70	同格の名詞句・非制限用法の関係代名詞の節,長い主語13	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	71	同格の名詞句,記号,並列	載せる
+lit_en_happy_prince_statue	72	構文	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	73	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	74		読み違えやすい形なし
+lit_en_happy_prince_statue	75		読み違えやすい形なし
+lit_en_happy_prince_statue	76	非制限用法の関係副詞の節	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	77		読み違えやすい形なし
+lit_en_happy_prince_statue	78		読み違えやすい形なし
+lit_en_happy_prince_statue	79		読み違えやすい形なし
+lit_en_happy_prince_statue	80	that が省略された名詞節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	81		読み違えやすい形なし
+lit_en_happy_prince_statue	82		読み違えやすい形なし
+lit_en_happy_prince_statue	83		読み違えやすい形なし
+lit_en_happy_prince_statue	84		読み違えやすい形なし
+lit_en_happy_prince_statue	85		読み違えやすい形なし
+lit_en_happy_prince_statue	86	分詞構文	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	87	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	88	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	89	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	90		読み違えやすい形なし
+lit_en_happy_prince_statue	91		読み違えやすい形なし
+lit_en_happy_prince_statue	92		読み違えやすい形なし
+lit_en_happy_prince_statue	93		読み違えやすい形なし
+lit_en_happy_prince_statue	94		読み違えやすい形なし
+lit_en_happy_prince_statue	95		読み違えやすい形なし
+lit_en_happy_prince_statue	96		読み違えやすい形なし
+lit_en_happy_prince_statue	97	構文	載せる
+lit_en_happy_prince_statue	98		読み違えやすい形なし
+lit_en_happy_prince_statue	99		読み違えやすい形なし
+lit_en_happy_prince_statue	100	並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	101		読み違えやすい形なし
+lit_en_happy_prince_statue	102	記号	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	103		読み違えやすい形なし
+lit_en_happy_prince_statue	104		読み違えやすい形なし
+lit_en_happy_prince_statue	105		読み違えやすい形なし
+lit_en_happy_prince_statue	106		読み違えやすい形なし
+lit_en_happy_prince_statue	107		読み違えやすい形なし
+lit_en_happy_prince_statue	108		読み違えやすい形なし
+lit_en_happy_prince_statue	109		読み違えやすい形なし
+lit_en_happy_prince_statue	110		読み違えやすい形なし
+lit_en_happy_prince_statue	111		読み違えやすい形なし
+lit_en_happy_prince_statue	112		読み違えやすい形なし
+lit_en_happy_prince_statue	113	並列,構文	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	114		読み違えやすい形なし
+lit_en_happy_prince_statue	115	非制限用法の関係代名詞の節,長い主語8	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	116		読み違えやすい形なし
+lit_en_happy_prince_statue	117		読み違えやすい形なし
+lit_en_happy_prince_statue	118	記号	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	119	非制限用法の関係代名詞の節	載せる
+lit_en_happy_prince_statue	120		読み違えやすい形なし
+lit_en_happy_prince_statue	121		読み違えやすい形なし
+lit_en_happy_prince_statue	122	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	123		読み違えやすい形なし
+lit_en_happy_prince_statue	124		読み違えやすい形なし
+lit_en_happy_prince_statue	125		読み違えやすい形なし
+lit_en_happy_prince_statue	126		読み違えやすい形なし
+lit_en_happy_prince_statue	127	並列	載せる
+lit_en_happy_prince_statue	128	記号	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	129		読み違えやすい形なし
+lit_en_happy_prince_statue	130		読み違えやすい形なし
+lit_en_happy_prince_statue	131		読み違えやすい形なし
+lit_en_happy_prince_statue	132		読み違えやすい形なし
+lit_en_happy_prince_statue	133	並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	134		読み違えやすい形なし
+lit_en_happy_prince_statue	135		読み違えやすい形なし
+lit_en_happy_prince_statue	136		読み違えやすい形なし
+lit_en_happy_prince_statue	137		読み違えやすい形なし
+lit_en_happy_prince_statue	138		読み違えやすい形なし
+lit_en_happy_prince_statue	139	目的格の関係代名詞が省略された節	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	140		読み違えやすい形なし
+lit_en_happy_prince_statue	141		読み違えやすい形なし
+lit_en_happy_prince_statue	142		読み違えやすい形なし
+lit_en_happy_prince_statue	143		読み違えやすい形なし
+lit_en_happy_prince_statue	144		読み違えやすい形なし
+lit_en_happy_prince_statue	145		読み違えやすい形なし
+lit_en_happy_prince_statue	146		読み違えやすい形なし
+lit_en_happy_prince_statue	147		読み違えやすい形なし
+lit_en_happy_prince_statue	148		読み違えやすい形なし
+lit_en_happy_prince_statue	149		読み違えやすい形なし
+lit_en_happy_prince_statue	150		読み違えやすい形なし
+lit_en_happy_prince_statue	151	分詞構文,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	152		読み違えやすい形なし
+lit_en_happy_prince_statue	153		読み違えやすい形なし
+lit_en_happy_prince_statue	154		読み違えやすい形なし
+lit_en_happy_prince_statue	155		読み違えやすい形なし
+lit_en_happy_prince_statue	156	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	157	非制限用法の関係代名詞の節,記号	載せる
+lit_en_happy_prince_statue	158	非制限用法の関係代名詞の節,記号,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	159	非制限用法の関係代名詞の節,記号,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	160	非制限用法の関係代名詞の節,記号,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	161	記号,並列,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	162		読み違えやすい形なし
+lit_en_happy_prince_statue	163	並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	164	長い主語6	載せる
+lit_en_happy_prince_statue	165	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	166	並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	167		読み違えやすい形なし
+lit_en_happy_prince_statue	168	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	169		読み違えやすい形なし
+lit_en_happy_prince_statue	170		読み違えやすい形なし
+lit_en_happy_prince_statue	171	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	172	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	173	並列	載せる
+lit_en_happy_prince_statue	174		読み違えやすい形なし
+lit_en_happy_prince_statue	175		読み違えやすい形なし
+lit_en_happy_prince_statue	176		読み違えやすい形なし
+lit_en_happy_prince_statue	177	記号	載せる
+lit_en_happy_prince_statue	178		読み違えやすい形なし
+lit_en_happy_prince_statue	179	並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	180		読み違えやすい形なし
+lit_en_happy_prince_statue	181		読み違えやすい形なし
+lit_en_happy_prince_statue	182		読み違えやすい形なし
+lit_en_happy_prince_statue	183	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	184		読み違えやすい形なし
+lit_en_happy_prince_statue	185		読み違えやすい形なし
+lit_en_happy_prince_statue	186		読み違えやすい形なし
+lit_en_happy_prince_statue	187		読み違えやすい形なし
+lit_en_happy_prince_statue	188		読み違えやすい形なし
+lit_en_happy_prince_statue	189		読み違えやすい形なし
+lit_en_happy_prince_statue	190		読み違えやすい形なし
+lit_en_happy_prince_statue	191		読み違えやすい形なし
+lit_en_happy_prince_statue	192	記号	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	193	非制限用法の関係代名詞の節,記号,並列,長い主語9	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	194	並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	195		読み違えやすい形なし
+lit_en_happy_prince_statue	196		読み違えやすい形なし
+lit_en_happy_prince_statue	197	同格の that節	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	198		読み違えやすい形なし
+lit_en_happy_prince_statue	199		読み違えやすい形なし
+lit_en_happy_prince_statue	200	長い主語6	載せる
+lit_en_happy_prince_statue	201	並列	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	202		読み違えやすい形なし
+lit_en_happy_prince_statue	203		読み違えやすい形なし
+lit_en_happy_prince_statue	204	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	205	長い主語8	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	206		読み違えやすい形なし
+lit_en_happy_prince_statue	207		読み違えやすい形なし
+lit_en_happy_prince_statue	208	関係副詞の節	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	209	記号	その本のより読み違えやすい文を選んだ
+lit_en_happy_prince_statue	210	並列	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	1		読み違えやすい形なし
+lit_en_gift_of_magi_opening	2		読み違えやすい形なし
+lit_en_gift_of_magi_opening	3		読み違えやすい形なし
+lit_en_gift_of_magi_opening	4	並列	載せる
+lit_en_gift_of_magi_opening	5		読み違えやすい形なし
+lit_en_gift_of_magi_opening	6		読み違えやすい形なし
+lit_en_gift_of_magi_opening	7		読み違えやすい形なし
+lit_en_gift_of_magi_opening	8	並列,長い主語13	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	9		読み違えやすい形なし
+lit_en_gift_of_magi_opening	10	同格の that節,並列	載せる
+lit_en_gift_of_magi_opening	11	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	12		読み違えやすい形なし
+lit_en_gift_of_magi_opening	13	構文	載せる
+lit_en_gift_of_magi_opening	14	前置詞＋関係代名詞の節・前置詞＋関係代名詞の節,並列,長い主語21	載せる
+lit_en_gift_of_magi_opening	15	長い主語9	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	16	関係副詞の節	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	17	並列	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	18	並列	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	19		読み違えやすい形なし
+lit_en_gift_of_magi_opening	20		読み違えやすい形なし
+lit_en_gift_of_magi_opening	21		読み違えやすい形なし
+lit_en_gift_of_magi_opening	22	前置詞＋関係代名詞の節	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	23	目的格の関係代名詞が省略された節	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	24		読み違えやすい形なし
+lit_en_gift_of_magi_opening	25	比較を表す副詞節	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	26		読み違えやすい形なし
+lit_en_gift_of_magi_opening	27		読み違えやすい形なし
+lit_en_gift_of_magi_opening	28		読み違えやすい形なし
+lit_en_gift_of_magi_opening	29	分詞構文	載せる
+lit_en_gift_of_magi_opening	30	記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	31		読み違えやすい形なし
+lit_en_gift_of_magi_opening	32		読み違えやすい形なし
+lit_en_gift_of_magi_opening	33	長い主語7	載せる
+lit_en_gift_of_magi_opening	34	分詞構文	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	35		読み違えやすい形なし
+lit_en_gift_of_magi_opening	36		読み違えやすい形なし
+lit_en_gift_of_magi_opening	37		読み違えやすい形なし
+lit_en_gift_of_magi_opening	38	前置詞＋関係代名詞の節,長い主語15	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	39		読み違えやすい形なし
+lit_en_gift_of_magi_opening	40		読み違えやすい形なし
+lit_en_gift_of_magi_opening	41	並列,文頭の長い修飾	載せる
+lit_en_gift_of_magi_opening	42	文頭の長い修飾	載せる
+lit_en_gift_of_magi_opening	43	分詞構文	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	44		読み違えやすい形なし
+lit_en_gift_of_magi_opening	45		読み違えやすい形なし
+lit_en_gift_of_magi_opening	46	並列	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	47	記号	載せる
+lit_en_gift_of_magi_opening	48	並列,文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	49	記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	50	分詞構文	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	51		読み違えやすい形なし
+lit_en_gift_of_magi_opening	52		読み違えやすい形なし
+lit_en_gift_of_magi_opening	53		読み違えやすい形なし
+lit_en_gift_of_magi_opening	54		読み違えやすい形なし
+lit_en_gift_of_magi_opening	55		読み違えやすい形なし
+lit_en_gift_of_magi_opening	56	分詞構文	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	57		読み違えやすい形なし
+lit_en_gift_of_magi_opening	58		読み違えやすい形なし
+lit_en_gift_of_magi_opening	59		読み違えやすい形なし
+lit_en_gift_of_magi_opening	60		読み違えやすい形なし
+lit_en_gift_of_magi_opening	61		読み違えやすい形なし
+lit_en_gift_of_magi_opening	62		読み違えやすい形なし
+lit_en_gift_of_magi_opening	63		読み違えやすい形なし
+lit_en_gift_of_magi_opening	64	分詞構文,記号,並列	載せる
+lit_en_gift_of_magi_opening	65		読み違えやすい形なし
+lit_en_gift_of_magi_opening	66	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	67		読み違えやすい形なし
+lit_en_gift_of_magi_opening	68	記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	69		読み違えやすい形なし
+lit_en_gift_of_magi_opening	70	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	71	譲歩を表す副詞節	載せる
+lit_en_gift_of_magi_opening	72		読み違えやすい形なし
+lit_en_gift_of_magi_opening	73	分詞構文,並列	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	74	挿入句・同格の名詞句,記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	75		読み違えやすい形なし
+lit_en_gift_of_magi_opening	76		読み違えやすい形なし
+lit_en_gift_of_magi_opening	77	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	78	記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	79		読み違えやすい形なし
+lit_en_gift_of_magi_opening	80		読み違えやすい形なし
+lit_en_gift_of_magi_opening	81		読み違えやすい形なし
+lit_en_gift_of_magi_opening	82		読み違えやすい形なし
+lit_en_gift_of_magi_opening	83	that が省略された名詞節,記号,並列	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	84		読み違えやすい形なし
+lit_en_gift_of_magi_opening	85		読み違えやすい形なし
+lit_en_gift_of_magi_opening	86	記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	87		読み違えやすい形なし
+lit_en_gift_of_magi_opening	88		読み違えやすい形なし
+lit_en_gift_of_magi_opening	89		読み違えやすい形なし
+lit_en_gift_of_magi_opening	90		読み違えやすい形なし
+lit_en_gift_of_magi_opening	91		読み違えやすい形なし
+lit_en_gift_of_magi_opening	92		読み違えやすい形なし
+lit_en_gift_of_magi_opening	93		読み違えやすい形なし
+lit_en_gift_of_magi_opening	94	並列	載せる
+lit_en_gift_of_magi_opening	95	記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	96		読み違えやすい形なし
+lit_en_gift_of_magi_opening	97		読み違えやすい形なし
+lit_en_gift_of_magi_opening	98		読み違えやすい形なし
+lit_en_gift_of_magi_opening	99	記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	100		読み違えやすい形なし
+lit_en_gift_of_magi_opening	101		読み違えやすい形なし
+lit_en_gift_of_magi_opening	102		読み違えやすい形なし
+lit_en_gift_of_magi_opening	103		読み違えやすい形なし
+lit_en_gift_of_magi_opening	104		読み違えやすい形なし
+lit_en_gift_of_magi_opening	105	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	106		読み違えやすい形なし
+lit_en_gift_of_magi_opening	107	挿入句,記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	108		読み違えやすい形なし
+lit_en_gift_of_magi_opening	109		読み違えやすい形なし
+lit_en_gift_of_magi_opening	110		読み違えやすい形なし
+lit_en_gift_of_magi_opening	111		読み違えやすい形なし
+lit_en_gift_of_magi_opening	112		読み違えやすい形なし
+lit_en_gift_of_magi_opening	113		読み違えやすい形なし
+lit_en_gift_of_magi_opening	114		読み違えやすい形なし
+lit_en_gift_of_magi_opening	115	記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	116		読み違えやすい形なし
+lit_en_gift_of_magi_opening	117		読み違えやすい形なし
+lit_en_gift_of_magi_opening	118		読み違えやすい形なし
+lit_en_gift_of_magi_opening	119		読み違えやすい形なし
+lit_en_gift_of_magi_opening	120		読み違えやすい形なし
+lit_en_gift_of_magi_opening	121	that が省略された名詞節,並列	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	122		読み違えやすい形なし
+lit_en_gift_of_magi_opening	123		読み違えやすい形なし
+lit_en_gift_of_magi_opening	124	記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	125	同格の名詞句,記号,並列,長い主語19	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	126	同格の名詞句,記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	127	挿入句	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	128		読み違えやすい形なし
+lit_en_gift_of_magi_opening	129	記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	130		読み違えやすい形なし
+lit_en_gift_of_magi_opening	131		読み違えやすい形なし
+lit_en_gift_of_magi_opening	132		読み違えやすい形なし
+lit_en_gift_of_magi_opening	133		読み違えやすい形なし
+lit_en_gift_of_magi_opening	134		読み違えやすい形なし
+lit_en_gift_of_magi_opening	135		読み違えやすい形なし
+lit_en_gift_of_magi_opening	136		読み違えやすい形なし
+lit_en_gift_of_magi_opening	137		読み違えやすい形なし
+lit_en_gift_of_magi_opening	138		読み違えやすい形なし
+lit_en_gift_of_magi_opening	139		読み違えやすい形なし
+lit_en_gift_of_magi_opening	140	並列	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	141	構文	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	142		読み違えやすい形なし
+lit_en_gift_of_magi_opening	143	that が省略された名詞節	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	144	同格の名詞句,記号	その本のより読み違えやすい文を選んだ
+lit_en_gift_of_magi_opening	145		読み違えやすい形なし
+lit_en_gift_of_magi_opening	146	分詞構文・分詞構文	載せる
+lit_en_gift_of_magi_opening	147		読み違えやすい形なし
+lit_en_gift_of_magi_opening	148		読み違えやすい形なし
+lit_en_gift_of_magi_opening	149	並列,文頭の長い修飾	載せる
+lit_en_gift_of_magi_opening	150		読み違えやすい形なし
+lit_en_gift_of_magi_opening	151		読み違えやすい形なし

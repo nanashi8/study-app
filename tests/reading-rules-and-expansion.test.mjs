@@ -260,7 +260,8 @@ test('読解ルール画面と準備・本文・設問の三地点が接続さ�
   const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
   const list = readFileSync(new URL('../src/screens/ReadingList.jsx', import.meta.url), 'utf8')
   const prep = readFileSync(new URL('../src/screens/ReadingPrep.jsx', import.meta.url), 'utf8')
-  const reader = readFileSync(new URL('../src/components/ReadingSentenceDetail.jsx', import.meta.url), 'utf8')
+  // 本文の側は、③の段で難しい文の前に出すキーポイント（ルールとその文での当てはめ方。2026-12-07）。
+  const reader = readFileSync(new URL('../src/components/LayeredReadingText.jsx', import.meta.url), 'utf8')
   const readingCheck = readFileSync(new URL('../src/components/ReadingComprehensionCheck.jsx', import.meta.url), 'utf8')
   const rules = readFileSync(new URL('../src/screens/ReadingRules.jsx', import.meta.url), 'utf8')
 
@@ -269,7 +270,8 @@ test('読解ルール画面と準備・本文・設問の三地点が接続さ�
   assert.match(prep, /data-reading-rules-for-passage=\{passage\.id\}/)
   assert.match(prep, /data-reading-approach-for-passage=\{passage\.id\}/)
   assert.match(prep, /このテーマの読み方/)
-  assert.match(reader, /data-reading-rules-for-sentence=\{sentence\.reviewId\}/)
+  assert.match(reader, /data-reading-keypoint=\{point\.rule\}/)
+  assert.match(reader, /READING_RULES_BY_ID\[point\.rule\]/)
   assert.match(readingCheck, /readingRuleForQuestion\(question\.q\)/)
   assert.match(rules, /長文読解の30ルール/)
   assert.match(rules, /aria-label="長文読解の五段階"/)

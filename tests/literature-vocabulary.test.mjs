@@ -210,8 +210,7 @@ test('古典3作品は共通古典単語35語と本文103区切りを、漢文3�
 test('全作品の読む前に共通予習導線があり、一覧・検索・カード・3分野の保存先を備える', () => {
   const reader = source('src/screens/LiteratureReader.jsx')
   const sheet = source('src/components/LiteratureVocabularySheet.jsx')
-  const sentenceSheet = source('src/components/LiteratureSentenceSheet.jsx')
-  const detail = source('src/components/ReadingSentenceDetail.jsx')
+  const layered = source('src/components/LayeredReadingText.jsx')
 
   assert.match(reader, /data-literature-vocabulary-preparation=\{work\.id\}/)
   assert.match(reader, /data-literature-vocabulary-open/)
@@ -219,9 +218,9 @@ test('全作品の読む前に共通予習導線があり、一覧・検索・�
   // 本文語彙は、英語・古典・漢文のどの作品でも、画面下部の「単語帳」で選んだ登録先へまとめて入れる（1語ずつも同じ）。
   assert.match(reader, /useWordBookSlot\(notebookRefs\(sharedWordDomain, sharedWordIds\)/)
   assert.match(reader, /: work\?\.kind === 'classical'\s*\? 'kotenVocab'\s*: 'kanbunVocab'/)
-  // 本文の英単語を押したときの単語帳ボタンは、一文の構文解説（長文読解と同じ部品）が持つ。
-  assert.match(sentenceSheet, /<ReadingSentenceDetail/)
-  assert.match(detail, /useWordBookSlot\(activeWord\?\.id \? \[wordBookRef\(activeWord\.id\)\] : \[\]/)
+  // 本文の英単語を押したときの単語帳ボタンは、本文の4段の部品（長文読解と同じ部品）の意味のカードが持つ（2026-12-07）。
+  assert.match(reader, /<LayeredReadingText\b/)
+  assert.match(layered, /useWordBookSlot\(word\?\.id \? \[wordBookRef\(word\.id\)\] : \[\]/)
   assert.match(reader, /useWordBookSlot\(notebookRefs\('kotenGrammar', work\?\.grammarIds \?\? \[\]\)/)
   assert.doesNotMatch(reader, /<WordListSheet/)
   // フックは作品が見つからないときの早期 return より前に置く。

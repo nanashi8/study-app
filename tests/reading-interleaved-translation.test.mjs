@@ -1,7 +1,8 @@
 // 和訳ONの一文ごとの交互表示（依頼台帳 requests/2026-10-28-reading-interleaved-translation.json の interleaved-every-sentence）。
 // 375px の Chromium で、基礎長文50本の全611文と、長文読解42本（通常38本・語彙強化4本の全節）の全文を和訳ONで開き、
-// どの文も英文のすぐ下にその文の和訳が出て、段落ごとにまとめた和訳が出ないこと、英文を押すと一文の構文解説が開くこと、
-// 和訳OFFでは英文だけになることを確かめる。
+// どの文も英文のすぐ下にその文の和訳が出て、段落ごとにまとめた和訳が出ないこと、和訳OFFでは英文だけになることを確かめる。
+// 2026-12-07、和訳の切り替えは本文の4段の④（readingView: 'japanese'）になり、文を押して開く一文の構文解説の窓はなくした
+// （requests/2026-12-07-reading-layered-views.json）。②直訳・③SVOC の段も 375px の幅ではみ出さないことを確かめる。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import net from 'node:net'
@@ -10,20 +11,6 @@ import { createServer } from 'vite'
 import { chromium } from 'playwright'
 import { BASIC_READING_PASSAGES } from '../src/data/basic-reading/index.js'
 import { ALL_PASSAGES } from '../src/data/passages.js'
-
-// 本文の1文を、1行目の真ん中を押して開く。文は行をまたいで流れるので、文の箱全体の真ん中は
-// 隣の文の上に当たることがある（人は文の語そのものを押す）。
-async function tapSentence(target) {
-  const locator = typeof target === 'string' ? (() => page)().locator(target).first() : target
-  await locator.scrollIntoViewIfNeeded()
-  const position = await locator.evaluate((element) => {
-    const box = element.getBoundingClientRect()
-    const first = element.getClientRects()[0]
-    return { x: first.left - box.left + first.width / 2, y: first.top - box.top + first.height / 2 }
-  })
-  await locator.click({ position })
-}
-
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTH = 375
@@ -141,40 +128,48 @@ after(async () => {
 
 // 画面に並ぶ「英文と和訳の組」を、上から順に読む。
 const pairs = () => page.evaluate(() => [...document.querySelectorAll('[data-sentence-translation-pair]')].map((pair) => ({
-  en: pair.querySelector('[data-reading-sentence-tap]')?.innerText.replace(/\s+/g, ' ').trim() ?? pair.innerText,
+  en: pair.querySelector('[lang="en"]')?.innerText.replace(/\s+/g, ' ').trim() ?? pair.innerText,
   ja: pair.querySelector('[data-sentence-translation]')?.innerText.replace(/\s+/g, ' ').trim() ?? '',
 })))
 const norm = (text) => String(text).replace(/\s+/g, ' ').trim()
 
-test('基礎長文50本の全611文：和訳ONで英文と和訳が一文ごとに交互に並び、英文を押すと一文の構文解説が開く', async () => {
+test('基礎長文50本の全611文：④の段で英文と和訳が一文ごとに交互に並び、②③の段もはみ出さない', async () => {
   let checked = 0
   for (const passage of BASIC_READING_PASSAGES) {
-    await open('basicReadingLesson', { passageId: passage.id, showJa: true })
+    for (const view of ['literal', 'svoc']) {
+      await open('basicReadingLesson', { passageId: passage.id, readingView: view })
+      await checkWidth(`${passage.id}の${view}`)
+    }
+    await open('basicReadingLesson', { passageId: passage.id, readingView: 'japanese' })
     const shown = await pairs()
     assert.equal(shown.length, passage.sentences.length, passage.id)
     passage.sentences.forEach((sentence, index) => {
       assert.ok(shown[index].en.includes(norm(sentence.en)), `${passage.id}#${index + 1}: 英文`)
-      assert.equal(shown[index].ja, norm(sentence.ja), `${passage.id}#${index + 1}: 和訳`)
+      // 和訳は難読語に（よみ）を添える部品で出すので、読みを除いて比べる。
+      assert.equal(shown[index].ja.replace(/（[ぁ-んー]+）/gu, ''), norm(sentence.ja), `${passage.id}#${index + 1}: 和訳`)
       checked += 1
     })
     await checkWidth(`${passage.id}の和訳ON`)
   }
   assert.equal(checked, 611)
-  await tapSentence('[data-basic-reading-sentence="2"]')
-  await page.waitForSelector('[data-reading-role-card="direct-labels"]')
-  await open('basicReadingLesson', { passageId: BASIC_READING_PASSAGES[0].id, showJa: false })
+  await open('basicReadingLesson', { passageId: BASIC_READING_PASSAGES[0].id, readingView: 'words' })
   assert.equal((await pairs()).length, 0, '和訳OFFでは英文だけ')
 })
 
-test('長文読解42本の全文：和訳ONで英文と和訳が一文ごとに交互に並び（語彙強化長文は全節）、段落ごとにまとめた和訳は出ない', async () => {
+test('長文読解42本の全文：④の段で英文と和訳が一文ごとに交互に並び（語彙強化長文は全節）、段落ごとにまとめた和訳は出ない。②③の段もはみ出さない', async () => {
   assert.equal(ALL_PASSAGES.length, 42)
   let checked = 0
   for (const passage of ALL_PASSAGES) {
     if (passage.extended) {
       for (const [sectionIndex, section] of passage.sections.entries()) {
         await page.evaluate(([id, index]) => sessionStorage.setItem(`study-app:extended-reading-section:v1:${id}`, String(index)), [passage.id, sectionIndex])
+        for (const view of ['literal', 'svoc']) {
+          await open('home')
+          await open('reader', { passageId: passage.id, readingView: view })
+          await checkWidth(`${passage.id} 節${sectionIndex + 1}の${view}`)
+        }
         await open('home')
-        await open('reader', { passageId: passage.id, showJa: true })
+        await open('reader', { passageId: passage.id, readingView: 'japanese' })
         const shown = await pairs()
         assert.equal(shown.length, section.sentences.length, `${passage.id} 節${sectionIndex + 1}`)
         section.sentences.forEach((sentence, index) => {
@@ -187,12 +182,16 @@ test('長文読解42本の全文：和訳ONで英文と和訳が一文ごとに�
       }
       continue
     }
-    await open('reader', { passageId: passage.id, showJa: true })
+    for (const view of ['literal', 'svoc']) {
+      await open('reader', { passageId: passage.id, readingView: view })
+      await checkWidth(`${passage.id}の${view}`)
+    }
+    await open('reader', { passageId: passage.id, readingView: 'japanese' })
     const shown = await pairs()
     assert.equal(shown.length, passage.sentences.length, passage.id)
     passage.sentences.forEach((sentence, index) => {
       assert.ok(shown[index].en.includes(norm(sentence.en)), `${passage.id}#${index + 1}: 英文`)
-      assert.equal(shown[index].ja, norm(sentence.ja), `${passage.id}#${index + 1}: 和訳`)
+      assert.equal(shown[index].ja.replace(/（[ぁ-んー]+）/gu, ''), norm(sentence.ja), `${passage.id}#${index + 1}: 和訳`)
       checked += 1
     })
     await checkWidth(`${passage.id}の和訳ON`)
@@ -201,11 +200,8 @@ test('長文読解42本の全文：和訳ONで英文と和訳が一文ごとに�
     ? passage.sections.reduce((count, section) => count + section.sentences.length, 0)
     : passage.sentences.length), 0)
   assert.equal(checked, total)
-  // 通常の長文は、交互に並べた英文を押すと一文の構文解説が開く。和訳OFFでは英文だけ。
-  await open('reader', { passageId: ALL_PASSAGES[0].id, showJa: true })
-  await tapSentence('[data-sentence-translation-pair] [data-reading-sentence-tap]')
-  await page.waitForSelector('[data-reading-role-card="direct-labels"]')
-  await open('reader', { passageId: ALL_PASSAGES[0].id, showJa: false })
+  // ①の段では英文だけ。
+  await open('reader', { passageId: ALL_PASSAGES[0].id, readingView: 'words' })
   assert.equal((await pairs()).length, 0, '和訳OFFでは英文だけ')
 })
 

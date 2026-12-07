@@ -1,0 +1,23 @@
+// p_pre2_later_school_start（Should School Start Later?）の直訳。1行が1文（本文の順）。形は src/lib/reading-literal.js。
+export default [
+  "Many teenagers=多くの10代の若者は / arrive=着きます / at school=学校に / feeling tired=疲れを感じながら / even when they=彼らが〜ときでさえ / try to go to bed=寝ようとする（ときでさえ） / at a reasonable time=ちょうどよい時刻に",
+  "Sleep researchers=睡眠の研究者は / explain=説明します / that the body clock=体内時計は〜と / often=よく / changes=変わる / during the teenage years=10代のあいだに",
+  "The brain=脳は / begins to feel sleepy=眠くなり始めます / later=もっと遅く / at night,=夜の / but students=しかし生徒は / must still wake up=それでも起きなければなりません / early=早く / for school=学校のために",
+  "For this reason,=この理由で / some schools=いくつかの学校は / have moved=移しました / their starting time=始まる時刻を / from eight o’clock=8時から / to a later hour=もっと遅い時刻に",
+  "Several studies=いくつかの研究は / report=報告しています / that students=生徒は〜と / at these schools=こうした学校の / sleep=眠る / longer=もっと長く / on ordinary weekdays=ふつうの平日に",
+  "Teachers=先生たちは / have also seen=見てもきました / greater attention=もっと高い集中や / and fewer late arrivals=そしてもっと少ない遅刻を / in morning classes=朝の授業で",
+  "In one experiment,=ある実験では / attendance and mood=出席と気分が / improved,=よくなりました / although test scores=テストの点数は〜けれども / did not rise=上がらなかった（けれども） / immediately=すぐには",
+  "A later start,=もっと遅い始まりは / however,=しかし / can cause=引き起こしうる / practical problems=実際の問題を / for families and communities=家族や地域にとって",
+  "School buses=スクールバスは / may need=必要とするかもしれません / new schedules,=新しい時刻表を / which can increase=そしてそれは増やしうる / transportation costs=交通の費用を",
+  "Sports practice and music activities=運動の練習や音楽の活動は / may finish=終わるかもしれません / after dark,=暗くなってから / especially in winter=特に冬には",
+  "Some parents=何人かの親は / also depend=頼ってもいます / on older children=上の子に / to care for=世話をすることを / younger family members=下のきょうだいの / after school=放課後に",
+  "At one school,=ある学校では / students=生徒たちが / helped design=作るのを手伝いました / the change,=その変更を / and their suggestions=そして彼らの提案が / produced=生み出しました / a bus timetable=バスの時刻表を / that protected=（その時刻表は）守った / both sleep and afternoon activities=睡眠と午後の活動の両方を",
+  "This cooperation=この協力は / made=させました / families=家族を / more willing=もっと進んで〜する気持ちに / to try=試す / the new schedule=新しい予定を / for a full year=まる1年間",
+  "Because each community=それぞれの地域は〜ので / is different,=ちがう（ので） / changing the clock alone=時刻だけを変えることは / is not a complete solution=完全な解決策ではありません",
+  "Schools=学校は / need to examine=調べる必要があります / bus routes, club times,=バスの路線や部活動の時間や / and family needs=そして家族の必要を / before choosing=選ぶ前に / a new schedule=新しい予定を",
+  "They=学校は / should also teach=教えもすべきです / students=生徒に / that a later start=もっと遅い始まりは〜と / is not an invitation=誘いではない / to stay online longer=もっと長くネットにつながっていてよいという / at night=夜に",
+  "The strongest argument=いちばん強い主張は / for change=変えることを支持する / does not demand=求めていません / one starting time=一つの始まる時刻を / for every school=すべての学校に",
+  "It=それは / is that school policies=学校の方針は〜ということです / should take=受け止めるべきだ / evidence=証拠を / about teenage sleep=10代の睡眠についての / seriously=真剣に",
+  "A community=地域は / can then balance=そうすれば釣り合わせられます / health benefits=健康の利点を / with local challenges=地域の課題と / and test=そして確かめられます / whether its plan=その計画が〜かどうかを / is effective=効果がある（かどうか）",
+  "Careful changes=注意深い変更は / are more useful=もっと役に立ちます / than keeping an old schedule=古い予定を続けるよりも / simply because it=単にそれが〜という理由で / is familiar,=なじみがある / especially when schools=特に学校が〜ときには / review them=それらを見直す（ときには） / regularly=定期的に",
+]

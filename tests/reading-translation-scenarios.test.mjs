@@ -288,45 +288,26 @@ test('日本語の自然語順へ戻りやすい目的語・比較・理由も�
   ])
 })
 
-test('長文画面は意味フレーズの表示を保ち、講師音声機能を提供しない', () => {
-  // 一文の構文詳細は受験長文と語彙強化長文で共通の部品に切り出している。
-  const reader = readFileSync(
-    new URL('../src/screens/Reader.jsx', import.meta.url),
-    'utf8',
-  )
-  const detail = readFileSync(
-    new URL('../src/components/ReadingSentenceDetail.jsx', import.meta.url),
-    'utf8',
-  )
-  const source = `${reader}\n${detail}`
-  assert.match(source, /<StructureDiagram\s+tokens=\{structure\?\.structureTokens \?\? sentenceAnalysis\.structureTokens\}\s+parallel=\{structure\?\.parallel \?\? \[\]\}\s+\/>/)
-  assert.doesNotMatch(source, /sentenceAnalysis\.blocks\.map\(\(block\) =>/)
-
+// 2026-12-07、文を押して開く一文の構文解説の窓（構造図・意味フレーズ・文法解説）をなくし、本文を4段で読むようにした
+// （requests/2026-12-07-reading-layered-views.json）。語句ごとの直訳は②③の段で英語の語句の真下に出す。
+test('長文画面は語句ごとの直訳を英語の真下に出し、講師音声機能を提供しない', () => {
+  const reader = readFileSync(new URL('../src/screens/Reader.jsx', import.meta.url), 'utf8')
+  const layered = readFileSync(new URL('../src/components/LayeredReadingText.jsx', import.meta.url), 'utf8')
+  const source = `${reader}\n${layered}`
+  assert.match(reader, /literalFor=\{\(index\) => readingLiteralUnits\(passage\.id, index, passage\.sentences\[index\]\.en\)\}/)
+  assert.match(layered, /data-reading-literal-phrase/)
+  assert.match(layered, /data-reading-literal-ja/)
   assert.doesNotMatch(source, /speakBlockPair|learnerPhrasePairsForBlock/)
-  assert.match(source, /sentenceAnalysis\.meaningPhraseSequence\.map/)
-  assert.match(source, /data-reading-phrase-method=\{sentenceAnalysis\.phraseMethod\}/)
-  assert.match(source, /\{phraseItem\.displayEn\}/)
-  assert.match(source, /\{phraseItem\.ja\}/)
-  // フレーズごとの文法の説明は本文だけを出す（「フレーズ内の文法：」が全フレーズに並ぶのは冗長、2026-09-25）。
-  assert.match(source, /data-reading-phrase-grammar\s*>\s*\{phraseGrammar\}/)
-  assert.doesNotMatch(source, /フレーズ内の文法/)
+  assert.doesNotMatch(source, /フレーズ内の文法|一文の構文解説/)
   assert.match(source, /title:\s*'長文・全文'/)
   assert.match(source, /<SpeakerWave size=\{14\} \/> 全文を読み上げ/)
-  assert.match(source, /<SpeakButton text=\{sentence\.en\} size="sm" \/>/)
   assert.doesNotMatch(
     source,
     /講師音声|chunkSpeechItems|playChunks|speakReviewedPhrasePair|japanesePhraseSpeechText/,
   )
   assert.doesNotMatch(source, /英語、対応する日本語、文法解説の順で再生/)
   assert.doesNotMatch(source, /前からの直訳：\{pair\.ja\}/)
-  assert.doesNotMatch(source, /フレーズ訳：\{phraseItem\.ja\}/)
   assert.doesNotMatch(source, /前から読むフレーズ解説/)
-  assert.match(source, />長文読解</)
-  assert.match(source, /文法解説/)
-  assert.doesNotMatch(source, /英文を発音できて意味が通るまとまりに区切ります/)
-  assert.doesNotMatch(source, /S・V・O・C・Mはフレーズ内の構造を確かめる注釈です/)
-  assert.match(source, /読み進め方：\{readingExplanation\}/)
-  assert.match(source, /文法の決まり：\{grammarExplanation\}/)
 })
 
 test('長文990文は上段と文法解説で同一説明を二重表示しない', () => {

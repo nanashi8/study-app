@@ -246,11 +246,14 @@ test('一覧の見え方は params に置き、戻ったときも同じ一覧・
     'src/screens/Writing.jsx': ['level', 'mode', 'track'],
     'src/screens/LiteratureLibrary.jsx': ['kind'],
     // 名作は全文表示で、読んでいる文・開いていた文・訳と書き下し文の表示を置く（2026-09-29）。
-    'src/screens/LiteratureReader.jsx': ['sentence', 'open', 'showJa', 'showKakikudashi'],
+    // 英語の作品の本文の4段（readingView）も置く（2026-12-07）。
+    'src/screens/LiteratureReader.jsx': ['sentence', 'open', 'showJa', 'showKakikudashi', 'readingView'],
     'src/screens/MyList.jsx': ['tab', 'domain', 'filter', 'query', 'shown', 'setId'],
     'src/screens/ReadingPrep.jsx': ['view', 'listTab'],
-    'src/screens/Reader.jsx': ['showJa', 'showParagraphGuide'],
-    'src/components/ExtendedReader.jsx': ['showJa'],
+    // 英語の長文は、和訳の表示の切り替えの代わりに本文の4段（①単語 ②直訳 ③SVOC ④和訳）を置く（2026-12-07）。
+    'src/screens/Reader.jsx': ['readingView', 'showParagraphGuide'],
+    'src/components/ExtendedReader.jsx': ['readingView'],
+    'src/screens/BasicReadingLesson.jsx': ['readingView'],
   }
   for (const [path, keys] of Object.entries(screens)) {
     const source = read(path)

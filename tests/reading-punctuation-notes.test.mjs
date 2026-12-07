@@ -1,20 +1,15 @@
 // 依頼 2026-09-29-literature-full-text-tap の条件 punctuation-explained。
 // 英語長文の — ： ；（ダッシュ・コロン・セミコロン）のすべてに、その文でその記号が何を表すか
-// （挿入・言い換え・具体例・理由・並べる区切り・話の転換など）の解説を書き、一文の構文解説に出す。
+// （挿入・言い換え・具体例・理由・並べる区切り・話の転換など）の解説を書く（一文の構文解説の窓は 2026-12-07 になくした）。
 // 対象は長文読解42本の全文と、名作英語6作品の全文。
-import test, { after, before } from 'node:test'
+import test from 'node:test'
 import assert from 'node:assert/strict'
-import React from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
 
 import { ANNOTATED_PASSAGES } from '../src/data/passages.js'
 import { READING_SENTENCE_STRUCTURES } from '../src/data/reading-structures/index.js'
 import { literatureByKind } from '../src/data/public-domain-literature.js'
 import { literatureSentences } from '../src/data/literature-sentences.js'
 import { buildPunctuationNotes, punctuationOccurrences } from '../src/lib/punctuation-notes.js'
-
-const count = (html, attribute) => html.split(attribute).length - 1
 
 // 長文読解：構造台帳のある全文（42本）。
 function readingSentences() {
@@ -66,61 +61,5 @@ test('名作英語6作品の全624文：— 53個・: 28個・; 100個のすべ�
   assert.deepEqual(result.byMark, { '—': 53, ':': 28, ';': 100 })
 })
 
-let vite
-let detail
-
-before(async () => {
-  vite = await createServer({
-    configFile: false,
-    appType: 'custom',
-    logLevel: 'silent',
-    server: { middlewareMode: true },
-  })
-  detail = {
-    component: (await vite.ssrLoadModule('/src/components/ReadingSentenceDetail.jsx')).ReadingSentenceDetail,
-    reading: await vite.ssrLoadModule('/src/lib/reading-grammar.js'),
-    passages: await vite.ssrLoadModule('/src/data/passages.js'),
-    literature: await vite.ssrLoadModule('/src/data/public-domain-literature.js'),
-    sentences: await vite.ssrLoadModule('/src/data/literature-sentences.js'),
-    analysis: await vite.ssrLoadModule('/src/lib/literature-sentence-analysis.js'),
-  }
-})
-
-after(async () => {
-  await vite?.close()
-})
-
-test('一文の構文解説の「記号の働き」に、記号のある文の記号がすべて出る（長文読解・名作英語の両方）', () => {
-  const h = React.createElement
-  let shownReading = 0
-  for (const passage of detail.passages.ANNOTATED_PASSAGES) {
-    for (const sentence of passage.sentences) {
-      const marks = punctuationOccurrences(sentence.en).length
-      if (!marks) continue
-      const html = renderToStaticMarkup(h(detail.component, {
-        sentence,
-        sentenceAnalysis: detail.reading.analyzeReadingSentence(sentence),
-      }))
-      const notes = buildPunctuationNotes(sentence.en, detail.reading.analyzeReadingSentence(sentence).structure?.marks ?? []).notes.length
-      assert.ok(html.includes(`data-reading-punctuation-notes="${notes}"`), `${sentence.reviewId}: 記号の働きの欄`)
-      assert.equal(count(html, 'data-reading-punctuation-mark='), notes, sentence.reviewId)
-      shownReading += 1
-    }
-  }
-  assert.equal(shownReading, 16)
-  let shownLiterature = 0
-  for (const work of detail.literature.literatureByKind('english')) {
-    for (const sentence of detail.sentences.literatureSentences(work)) {
-      if (!punctuationOccurrences(sentence.text).length) continue
-      const html = renderToStaticMarkup(h(detail.component, {
-        sentence,
-        sentenceAnalysis: detail.analysis.analyzeLiteratureSentence(sentence),
-      }))
-      const notes = buildPunctuationNotes(sentence.text, sentence.entry.marks).notes.length
-      assert.ok(html.includes(`data-reading-punctuation-notes="${notes}"`), `${sentence.id}: 記号の働きの欄`)
-      assert.equal(count(html, 'data-reading-punctuation-mark='), notes, sentence.id)
-      shownLiterature += 1
-    }
-  }
-  assert.ok(shownLiterature > 0)
-})
+// 2026-12-07、文を押して開く一文の構文解説の窓をなくした（requests/2026-12-07-reading-layered-views.json）。
+// 記号の働きの説明は窓に出していたので画面には出なくなった。説明の台帳がそろっていることだけをここで守る。

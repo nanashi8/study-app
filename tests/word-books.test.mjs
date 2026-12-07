@@ -247,9 +247,9 @@ test('単語帳の一覧の歯車から、どの冊も名前の変更・並び�
 test('長文・辞書・名作・写真の読み取り・英作文・自作カードからは、登録先の単語帳に入れる', () => {
   const savers = {
     'src/screens/VocabSearch.jsx': /data-dictionary-word-book/,
-    'src/components/ReadingSentenceDetail.jsx': /data-reading-word-book/,
+    'src/components/LayeredReadingText.jsx': /data-reading-word-book/,
     'src/components/ExtendedReader.jsx': /data-extended-reading-word-book/,
-    // 名作の本文語彙をまとめて入れるボタン。押した英単語は、一文の構文解説（ReadingSentenceDetail）から入れる。
+    // 名作の本文語彙をまとめて入れるボタン。押した英単語は、本文の4段の部品（LayeredReadingText）の意味のカードから入れる。
     'src/screens/LiteratureReader.jsx': /data-literature-save-words/,
     'src/screens/ReadingPrep.jsx': /data-reading-prep-word-book/,
     'src/screens/ReadingSummary.jsx': /data-reading-summary-word-book/,
@@ -258,8 +258,8 @@ test('長文・辞書・名作・写真の読み取り・英作文・自作カ�
     // 自作カードの一覧のカードごとの「単語帳」（登録するときに入れる単語帳は、登録欄の data-custom-word-book-select で選ぶ）。
     'src/components/CustomCardItems.jsx': /data-custom-word-book\b/,
   }
-  // 名作の文を押したシートは、英語なら長文と同じ一文の構文解説の部品で描く（押した単語の単語帳ボタンもその部品）。
-  assert.match(read('../src/components/LiteratureSentenceSheet.jsx'), /<ReadingSentenceDetail/)
+  // 英語の名作は長文と同じ本文の4段の部品で描く（押した単語の単語帳ボタンもその部品。2026-12-07）。
+  assert.match(read('../src/screens/LiteratureReader.jsx'), /<LayeredReadingText\b/)
   for (const [path, marker] of Object.entries(savers)) {
     const source = read(`../${path}`)
     assert.match(source, marker, path)
