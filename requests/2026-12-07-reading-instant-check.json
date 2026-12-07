@@ -7,7 +7,7 @@
   "sessions": [
     "c27a9f47-d1e9-43d5-bbbc-6fb32f01b07a"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "今は受験長文・ロングリーディングの読解チェック（ReadingComprehensionCheck）と基礎長文のルールの問題が、全問を選んでから「答え合わせ」を押す作り。名作の英語の読解チェックはすでに選ぶとすぐ答え合わせになる。並び替えの問題は、全部の語を並べ終えた（または「わからない」を押した）ときを選んだときとする。全問に答えたら、これまでどおり正解数を出して記録する。",
   "criteria": [
     {
@@ -23,7 +23,8 @@
       "text": "全教材監査を通して main に push し、公開版で確かめる",
       "population": "公開版の4つの画面",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "88152abe を main に push し、GitHub Pages の公開が成功。公開版（375×812）の基礎長文「My Family」の⑥で、1問選ぶとその問題の解説がすぐ出て選び直せず、「答え合わせ」のボタンがなく（1/3問）と出ることを確かめた。"
     }
   ]
 }
