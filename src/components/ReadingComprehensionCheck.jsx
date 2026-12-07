@@ -13,7 +13,7 @@ import { ReadingRuleCard } from './ReadingRuleCard.jsx'
 import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
 import { WordOrderExercise } from './WordOrderExercise.jsx'
 import { Button, Card, cx } from './ui.jsx'
-import { Check, Refresh } from './Icons.jsx'
+import { Refresh } from './Icons.jsx'
 
 const draftKey = (passageId) => `study-app:reading-check:v2:${passageId}`
 
@@ -45,7 +45,6 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
   const recordContentQuizResult = useStore((state) => state.recordContentQuizResult)
   const initial = useRef(readDraft(passageId)).current
   const [answers, setAnswers] = useState(initial.answers)
-  const [checked, setChecked] = useState(initial.checked)
   const [attempt, setAttempt] = useState(0)
   const recorded = useRef(initial.checked)
   const contentQuestions = getReadingQuestions(passageId)
@@ -55,6 +54,9 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
     Object.prototype.hasOwnProperty.call(answers, index)
   ))
   const correct = questions.filter((question, index) => answers[index] === question.answer).length
+  // 選んだ問題（並び替えは並べ終えた問題）は、その場で答え合わせする（2026-12-07）。全問に答えたら全体を記録する。
+  const graded = (questionIndex) => Object.prototype.hasOwnProperty.call(answers, questionIndex)
+  const checked = answeredAll
 
   useEffect(() => {
     writeDraft(passageId, { answers, checked })
@@ -64,35 +66,27 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
     onStatusChange?.(checked)
   }, [checked, onStatusChange])
 
-  const choose = (questionIndex, choice) => {
-    if (checked) return
-    setAnswers((current) => ({ ...current, [questionIndex]: choice }))
-  }
-
-  const arrange = (questionIndex, text, status) => {
-    if (checked) return
-    setAnswers((current) => {
-      const next = { ...current }
-      if (status.complete) next[questionIndex] = text
-      else delete next[questionIndex]
-      return next
-    })
-  }
-
-  const checkReading = () => {
-    if (!answeredAll) return
-    setChecked(true)
-    if (recorded.current) return
+  useEffect(() => {
+    if (!checked || recorded.current) return
     recorded.current = true
     markReadingDone(passageId)
     recordContentQuizResult('reading', passageId, correct, questions.length)
     recordSkillResult('reading', correct, questions.length)
+  }, [checked]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const choose = (questionIndex, choice) => {
+    if (graded(questionIndex)) return
+    setAnswers((current) => ({ ...current, [questionIndex]: choice }))
+  }
+
+  const arrange = (questionIndex, text, status) => {
+    if (graded(questionIndex) || !status.complete) return
+    setAnswers((current) => ({ ...current, [questionIndex]: text }))
   }
 
   const retry = () => {
     recorded.current = true
     setAnswers({})
-    setChecked(false)
     setAttempt((value) => value + 1)
   }
 
@@ -106,7 +100,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
         <div className="text-3xl" aria-hidden="true">🧠</div>
         <h2 className="mt-1 font-display text-lg font-extrabold text-ink">読解チェック</h2>
         <p className="text-xs font-bold text-ink/50">
-          長文をすぐ上で確認しながら、内容・語順・文法・語法を確かめよう
+          本文の段（②〜⑤）に戻って確かめながら、内容・語順・文法・語法を確かめよう
         </p>
         {practiceQuestions.length > 0 && (
           <div
@@ -166,12 +160,12 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
                   initialText={answers[questionIndex] === UNKNOWN_CHOICE_ID
                     ? ''
                     : answers[questionIndex]}
-                  checked={checked}
+                  checked={graded(questionIndex)}
                   onChange={(text, status) => arrange(questionIndex, text, status)}
                 />
                 <UnknownChoiceButton
                   selected={answers[questionIndex] === UNKNOWN_CHOICE_ID}
-                  disabled={checked}
+                  disabled={graded(questionIndex)}
                   onClick={() => choose(questionIndex, UNKNOWN_CHOICE_ID)}
                   className="mt-2 rounded-xl py-2.5"
                 />
@@ -181,7 +175,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
               {shown.choices.map((choice) => {
                 const selected = answers[questionIndex] === choice
                 const isCorrect = choice === question.answer
-                const tone = checked
+                const tone = graded(questionIndex)
                   ? isCorrect
                     ? 'border-emerald-400 bg-correct-soft text-emerald-800'
                     : selected
@@ -194,7 +188,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
                   <button
                     key={choice}
                     type="button"
-                    disabled={checked}
+                    disabled={graded(questionIndex)}
                     onClick={() => choose(questionIndex, choice)}
                     className={cx(
                       'w-full rounded-xl border-2 px-3 py-2.5 text-left text-sm font-bold transition-colors',
@@ -207,14 +201,14 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
               })}
               <UnknownChoiceButton
                 selected={answers[questionIndex] === UNKNOWN_CHOICE_ID}
-                disabled={checked}
+                disabled={graded(questionIndex)}
                 onClick={() => choose(questionIndex, UNKNOWN_CHOICE_ID)}
                 className="rounded-xl py-2.5"
               />
             </div>
             )}
-            {checked && (
-              <>
+            {graded(questionIndex) && (
+              <div data-reading-question-graded={answers[questionIndex] === question.answer ? 'correct' : 'wrong'}>
                 {practiceMeta ? (
                   <ReadingPracticeExplanation
                     question={shown}
@@ -239,7 +233,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
                   <p className="mb-1 text-[11px] font-extrabold text-sky-700">読解ルール</p>
                   <ReadingRuleCard rule={questionRule} compact />
                 </div>
-              </>
+              </div>
             )}
           </fieldset>
           )
@@ -259,9 +253,9 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
           </Button>
         </div>
       ) : (
-        <Button full className="mt-4" disabled={!answeredAll} onClick={checkReading}>
-          <Check size={16} /> 答え合わせ
-        </Button>
+        <p className="mt-4 text-center text-xs font-bold text-ink/50" data-reading-check-progress>
+          {`選ぶと、その問題をすぐ答え合わせします（${Object.keys(answers).length}/${questions.length}問）`}
+        </p>
       )}
     </Card>
   )

@@ -185,6 +185,13 @@ function BasicReadingLesson({ passageId, defaultStep }) {
   // 画面を離れたら読み上げを止める。
   useEffect(() => dismissSpeechPlayer, [])
 
+  // 全問に答えたら記録する（フックは早期 return より前に置く。記録の関数は下の check）。
+  const allAnswered = Boolean(passage) && passage.lessons.every((lesson) => answers[lesson.rule] != null)
+  const checkRef = useRef(null)
+  useEffect(() => {
+    if (allAnswered && !checked) checkRef.current?.()
+  }, [allAnswered]) // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!passage) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
@@ -202,8 +209,9 @@ function BasicReadingLesson({ passageId, defaultStep }) {
   const levelPassages = basicReadingPassagesForLevel(passage.level)
   const nextPassage = levelPassages[levelPassages.findIndex((item) => item.id === passage.id) + 1] ?? null
 
+  // 選んだ問題は、その場で答え合わせする（2026-12-07）。全問に答えたら記録する。
   const choose = (rule, value) => {
-    if (checked) return
+    if (checked || answers[rule] != null) return
     setAnswers((current) => ({ ...current, [rule]: value }))
   }
 
@@ -217,6 +225,8 @@ function BasicReadingLesson({ passageId, defaultStep }) {
     }
     recordSkillResult('reading', correctCount, lessons.length)
   }
+
+  checkRef.current = check
 
   const retry = () => {
     setAnswers({})
@@ -301,7 +311,7 @@ function BasicReadingLesson({ passageId, defaultStep }) {
                   lesson={lesson}
                   index={index}
                   answer={answers[lesson.rule]}
-                  checked={checked}
+                  checked={checked || answers[lesson.rule] != null}
                   onChoose={(value) => choose(lesson.rule, value)}
                 />
               ))}
@@ -327,10 +337,9 @@ function BasicReadingLesson({ passageId, defaultStep }) {
                 </div>
               </>
             ) : (
-              <Button full size="lg" disabled={!answeredAll} onClick={check} data-basic-reading-check>
-                {answeredAll ? '答え合わせ' : `答え合わせ（${Object.keys(answers).length}/${lessons.length}問）`}
-                <ArrowRight size={18} />
-              </Button>
+              <p className="text-center text-xs font-bold text-ink/50" data-basic-reading-check-progress>
+                {`選ぶと、その問題をすぐ答え合わせします（${Object.keys(answers).length}/${lessons.length}問）`}
+              </p>
             )}
           </section>
         )}

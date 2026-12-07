@@ -245,7 +245,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-07、6段にまとめて下の大きなボタン・上の操作の文を減らし、19090 から 19076 になった（同じ依頼台帳）。
   // 2026-12-07、下部の枠の「段」（名前と切り替えの名前）で 19078 になった（requests/2026-12-07-reading-steps-in-dock.json）。
   // 2026-12-07、段の名前を ②語句・④文型・⑥問題 にして（SVOC が日本語の文型になり）19079（requests/2026-12-07-reading-step-labels.json）。
-  assert.equal(result.learnerJapaneseEntries, 19079)
+  // 2026-12-07、長文の問題を選ぶとすぐ答え合わせにし、答え合わせのボタンと案内の文を入れかえて 19078（requests/2026-12-07-reading-instant-check.json）。
+  assert.equal(result.learnerJapaneseEntries, 19078)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -270,7 +271,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-07、同じ変更で 14153 から 14141 になった。
   // 2026-12-07、同じ変更で 14141 から 14132 になった。
   // 2026-12-07、同じ変更で 14134 になった。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14134)
+  // 2026-12-07、同じ変更で 14135 になった。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14135)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -375,7 +377,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ日、大学入試の定番の英熟語89件（src/data/phrases-exam-core.js）と熟語の級の見直しの注釈、基礎長文の熟語の理由で +12（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-07、長文の直訳・キーポイント・熟語の表と4段の部品で 4965 増えた（構文解説の窓を消した分を差し引いて。同じ依頼台帳）。
   // 2026-12-07、6段にまとめて 14 減った（同じ依頼台帳）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1)
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1)
   assert.equal(result.issues.length, 0)
 })
 

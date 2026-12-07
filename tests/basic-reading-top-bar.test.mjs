@@ -176,7 +176,7 @@ test('全50本で、スクロール・ルールの問題へ・答え合わせ・
       await box.getByRole('button', { name: lesson.choices[lesson.answer][0], exact: true }).click()
     }
     await checkBar(`${id}の問題に答えたあと`, { lessonHeader: true })
-    await page.click('[data-basic-reading-check]')
+    // 選んだ問題はその場で答え合わせし、3問に答えると正解数が出る（2026-12-07、答え合わせのボタンはなくした）。
     await page.waitForSelector('[data-basic-reading-score]')
     await checkBar(`${id}の答え合わせ`, { lessonHeader: true })
     await page.getByRole('button', { name: '解き直す' }).click()

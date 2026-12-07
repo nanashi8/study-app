@@ -188,7 +188,7 @@ test('全50本で、本文・ルールの問題の答え合わせがそろい、
       else await box.getByRole('button', { name: 'わからない🙈' }).click()
     }
     await checkWidth(`${passage.id}の学習`)
-    await page.click('[data-basic-reading-check]')
+    // 選んだ問題はその場で答え合わせし、3問に答えると正解数が出る（2026-12-07、答え合わせのボタンはなくした）。
     await page.waitForSelector('[data-basic-reading-score]')
     assert.equal(await page.getAttribute('[data-basic-reading-score]', 'data-basic-reading-score'), `1/${passage.lessons.length}`)
     for (const lesson of passage.lessons) {
