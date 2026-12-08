@@ -76,11 +76,11 @@ export function MathExamUnitScreen() {
           </div>
           <button
             type="button"
-            onClick={() => navigate('mathIntro', { unitId: unit.id })}
+            onClick={() => navigate('mathIntro', { unitId: unit.id, step: 'examples' })}
             className="mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand-50 px-2 text-xs font-extrabold text-brand-700 transition-transform active:scale-[0.98]"
             data-math-exam-unit-basics
           >
-            <BookOpen size={15} /> 基本の型を確かめる（動かして理解・誘導つきの問題）
+            <BookOpen size={15} /> 単元のページで、用語と考え方を例題で確かめる
           </button>
         </Card>
 

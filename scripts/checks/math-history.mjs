@@ -177,7 +177,7 @@ export function checkUnits() {
   }
   if (MATH_UNITS.length !== 45) problems.push(`数学の単元が45でない（${MATH_UNITS.length}）`)
   const intro = read('src/screens/MathIntro.jsx')
-  if (!/chaptersForUnit\(params\.unitId\)/.test(intro) || !/navigate\('mathStory', \{ chapterId: chapter\.id \}\)/.test(intro)) {
+  if (!/chaptersForUnit\(unit\.id\)/.test(intro) || !/navigate\('mathStory', \{ chapterId: chapter\.id \}\)/.test(intro)) {
     problems.push('単元の導入画面（MathIntro）から話へ行けない')
   }
   const story = read('src/screens/MathStory.jsx')

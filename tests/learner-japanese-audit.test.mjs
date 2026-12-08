@@ -185,7 +185,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-07、段落解説の共通の部品（src/components/ParagraphGuides.jsx）で 395 になった（requests/2026-12-07-reading-cases-and-guides.json）。
   // 2026-12-08、国語アプリのホーム（src/screens/KokugoHome.jsx）で 396 になった（requests/2026-12-08-kokugo-app.json）。
   // 2026-12-08、現代文の問題ごとの図解の部品（src/components/GendaiDiagram.jsx）で 397 になった（requests/2026-12-08-gendai-instant-answers-diagrams.json）。
-  assert.equal(result.learnerFiles, 397)
+  // 2026-12-08、数学の単元の考え方と用語集（src/data/math-unit-guide.js）で 398 になった（requests/2026-12-08-math-unit-three-steps.json）。
+  assert.equal(result.learnerFiles, 398)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -253,7 +254,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、国語アプリのホームと、古文・漢文・現代文の名前・メニューの行で 19082（requests/2026-12-08-kokugo-app.json）。
   // 2026-12-08、現代文のその場の答え合わせの案内と図解の部品（図解・要点）で 19085（requests/2026-12-08-gendai-instant-answers-diagrams.json）。
   // 2026-12-08、現代文の解説を閉じる・開くボタンで 19088（requests/2026-12-08-gendai-explanation-collapse.json）。
-  assert.equal(result.learnerJapaneseEntries, 19088)
+  // 2026-12-08、数学の単元ページの3段（学ぶこと・例題・問題演習）の文言で 19099（requests/2026-12-08-math-unit-three-steps.json）。
+  assert.equal(result.learnerJapaneseEntries, 19099)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -283,7 +285,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、国語アプリにまとめた変更で 14132 になった（requests/2026-12-08-kokugo-app.json）。
   // 2026-12-08、現代文のその場の答え合わせの案内と図解の部品で 14135（requests/2026-12-08-gendai-instant-answers-diagrams.json）。
   // 2026-12-08、現代文の解説を閉じる・開くボタンで 14137（requests/2026-12-08-gendai-explanation-collapse.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14137)
+  // 2026-12-08、数学の単元ページの3段の文言で 14147（requests/2026-12-08-math-unit-three-steps.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14147)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -328,7 +331,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-07、段落解説の台帳（reading-paragraph-guides-more.js）と共通の部品で 2 増えた（同じ依頼台帳）。
   // 2026-12-08、国語アプリのホーム（src/screens/KokugoHome.jsx）で 1 増えた（requests/2026-12-08-kokugo-app.json）。
   // 2026-12-08、現代文の図解の台帳（src/data/gendai/diagrams.js）と図解の部品（src/components/GendaiDiagram.jsx）で 2 増えた（requests/2026-12-08-gendai-instant-answers-diagrams.json）。
-  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2)
+  // 2026-12-08、数学の単元の考え方と用語集・3段の進み具合（math-unit-guide.js・mathUnitSteps.js）で 2 ファイル増えた。
+  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -395,7 +399,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、現代文の全103問の図解（88問）と図解を付けない理由（15問）、図解の部品・その場の答え合わせの案内で 776 増えた
   // （requests/2026-12-08-gendai-instant-answers-diagrams.json）。
   // 同じ日、現代文の解説を閉じる・開くボタンと正解を確かめる案内で 3 増えた（requests/2026-12-08-gendai-explanation-collapse.json）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3)
+  // 2026-12-08、数学の単元の考え方・用語集と単元ページの3段で 652 増えた（requests/2026-12-08-math-unit-three-steps.json）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652)
   assert.equal(result.issues.length, 0)
 })
 

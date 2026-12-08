@@ -177,9 +177,9 @@ export function MathExamScreen() {
                         status={{ quiz: quiz.counts }}
                         showLearningStatus={false}
                         units={QUESTION_UNITS}
-                        studyLabel="基本の型"
+                        studyLabel="学ぶ・例題"
                         studyIcon={<BookOpen size={16} />}
-                        studyAriaLabel={`${unit.title}の基本の型（動かして理解・誘導つきの問題）`}
+                        studyAriaLabel={`${unit.title}の単元のページ（学ぶこと・例題）`}
                         onStudy={() => navigate('mathIntro', { unitId: unit.id })}
                         quizLabel="入試演習"
                         quizAriaLabel={`${unit.title}の入試演習（${levelLabel}${problems.length}問）`}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { problemsForUnit, unitById } from '../data/math.js'
 import { mathGuidedWork } from '../data/math-guided-work.js'
+import { mathUnitTermsForProblem } from '../data/math-unit-guide.js'
 import { checkLine, clearTiles, fillLineIndexes, openWorkHint, placeTile, removeTile, workLineScore, workLinesDone } from '../lib/mathWork.js'
 import { MathBlock, MathText } from '../components/MathText.jsx'
 import { MathWorkSteps } from '../components/MathWork.jsx'
@@ -10,10 +11,11 @@ import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, ProgressBar, IconButton, cx } from '../components/ui.jsx'
 import { Close, ArrowRight, Lightbulb, Target } from '../components/Icons.jsx'
 
-// 誘導型の数学（基本の型）。手で計算せずに、計算の経過を1行ずつ穴埋めして進む（lib/mathWork.js）。
-//  ① 計算の経過 … 解いた行は上へ積み上がる。行ごとの考え方はヒントボタンで開く
-//  ② 解き終わり … 全行の考え方とタイルの説明・この型の着眼点と公式・つまずきやすい点
-//     着眼点と公式は穴埋めの答えになるので、解き終わってから見せる
+// 数学の単元ページの「②例題」。手で計算せずに、計算の経過を1行ずつ穴埋めして進む（lib/mathWork.js）。
+//  ① 用語と考え方 … 例題に出てくる用語（意味つき）と、この型の着眼点・公式を解く前に読む
+//     （例題は考え方を学ぶ段。考え方を伏せて自分で解くのは「③問題演習」）
+//  ② 計算の経過 … 解いた行は上へ積み上がる。行ごとの考え方はヒントボタンで開く
+//  ③ 解き終わり … 全行の考え方とタイルの説明・つまずきやすい点
 // 正答率は、はじめの答え合わせで正しく埋めた行（ヒントを開いた行はふくめない）で数える。
 
 export function MathSolveScreen() {
@@ -78,7 +80,7 @@ export function MathSolveScreen() {
         </div>
         <div className="flex w-full max-w-xs flex-col gap-2.5">
           <Button full variant="secondary" onClick={reset}>もう一度</Button>
-          <Button full onClick={leave}>単元一覧へ <ArrowRight size={18} /></Button>
+          <Button full onClick={leave}>{params.returnTo?.screen === 'mathIntro' ? '単元のページへ' : '戻る'} <ArrowRight size={18} /></Button>
         </div>
       </div>
     )
@@ -126,9 +128,13 @@ export function MathSolveScreen() {
             <MathBlock tex={p.prompt} className={cx('text-ink [&_.katex]:text-[1.6rem]', p.text && 'mt-2')} />
           )}
           {!solved && (
-            <p className="mt-3 text-[11px] font-bold text-ink/50">{'紙に計算はしなくてよい。下の経過の空所に、タイルを入れて1行ずつ進もう。'}</p>
+            <p className="mt-3 text-[11px] font-bold text-ink/50">{'紙に計算はしなくてよい。用語と考え方を確かめてから、下の経過の空所にタイルを入れて1行ずつ進もう。'}</p>
           )}
         </div>
+
+        {/* 解く前に、この例題に出てくる用語と考え方を確かめる。 */}
+        <TermsCard terms={mathUnitTermsForProblem(p.id.replace(/-\d+$/, ''), p, lines)} />
+        <RecallCard recall={p.recall} />
 
         <MathWorkSteps
           problemId={p.id}
@@ -156,7 +162,6 @@ export function MathSolveScreen() {
 
         {solved && (
           <div className="mt-4 space-y-3 animate-slide-up" data-math-guided-review>
-            <RecallCard recall={p.recall} />
             <div className="rounded-2xl bg-rose-50 px-4 py-3 text-left ring-1 ring-rose-100" data-math-pitfall>
               <p className="text-xs font-extrabold text-rose-600">つまずきやすい点</p>
               <p className="mt-1 text-sm font-bold leading-relaxed text-rose-950/80"><MathText>{p.pitfall}</MathText></p>
@@ -180,14 +185,32 @@ export function MathSolveScreen() {
   )
 }
 
-// この型の着眼点 + 公式カード（解き終わりに読む）。
+// この例題に出てくる用語と意味（単元の用語集から、例題の文・考え方・経過に出てくるものを拾う）。
+function TermsCard({ terms }) {
+  if (!terms.length) return null
+  return (
+    <div className="mt-3 rounded-2xl bg-white p-4 shadow-card" data-math-guided-terms>
+      <p className="font-display text-sm font-extrabold text-violet-800">この例題の用語</p>
+      <dl className="mt-1.5 space-y-1.5">
+        {terms.map((entry) => (
+          <div key={entry.term} className="text-sm leading-relaxed" data-math-guided-term={entry.term}>
+            <dt className="inline font-extrabold text-ink">{entry.term}</dt>
+            <dd className="inline font-bold text-ink/75">{'：'}<MathText>{entry.meaning}</MathText></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
+// この型の考え方（着眼点 + 公式）。例題では解く前に読む。
 function RecallCard({ recall }) {
   if (!recall) return null
   return (
-    <div className="rounded-2xl border-2 border-amber-200 bg-amber-50/60 p-4" data-math-recall>
+    <div className="mt-3 rounded-2xl border-2 border-amber-200 bg-amber-50/60 p-4" data-math-recall>
       <div className="flex items-center gap-1.5">
         <Lightbulb size={16} className="text-amber-500" />
-        <span className="font-display text-sm font-extrabold text-amber-700">この型の着眼点</span>
+        <span className="font-display text-sm font-extrabold text-amber-700">考え方</span>
       </div>
       {recall.points?.length > 0 && (
         <ul className="mt-2 space-y-1.5">

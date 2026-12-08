@@ -306,7 +306,7 @@ test('「図」と書いた問題には図があり、全図が SVG で描け（
 })
 
 // ── screens-and-records ──
-test('数学マップ・学年別の単元一覧・45単元の導入画面から入試演習へ行け、目次 → 単元の演習ページ → 演習 → 結果とつながる', () => {
+test('数学マップの「通して学ぶ」と45単元の単元ページ（③問題演習）から入試演習へ行け、目次 → 単元の演習ページ → 演習 → 結果とつながる', () => {
   const app = read('src/App.jsx')
   for (const screen of ['MathExam', 'MathExamUnit', 'MathExamSolve']) {
     assert.match(app, new RegExp(`const ${screen}Screen = lazyScreen\\(\\(\\) => import\\('./screens/${screen}.jsx'\\), '${screen}Screen'\\)`))
@@ -315,13 +315,15 @@ test('数学マップ・学年別の単元一覧・45単元の導入画面から
   assert.match(read('src/lib/appHome.js'), /'mathExam', 'mathExamUnit', 'mathExamSolve'/)
   assert.match(read('src/lib/contentSettings.js'), /'mathExam', 'mathExamUnit', 'mathExamSolve'/)
   assert.match(read('src/screens/MathMap.jsx'), /onClick=\{\(\) => navigate\('mathExam'\)\}[\s\S]{0,300}data-math-exam-entry/)
-  assert.match(read('src/screens/MathUnits.jsx'), /navigate\('mathExamUnit', \{ unitId: u\.id \}\)[\s\S]{0,300}data-math-units-exam=\{u\.id\}/)
-  // 導入画面は、どの単元でも入試演習の入口を出す（全45単元に問題がある）。
-  assert.match(read('src/screens/MathIntro.jsx'), /navigate\('mathExamUnit', \{ unitId: unit\.id \}\)[\s\S]{0,300}data-math-intro-exam=\{unit\.id\}/)
-  for (const unit of MATH_UNITS) assert.ok(mathExamProblemsForUnit(unit.id).length > 0, `${unit.id}: 導入画面から行く先がない`)
+  // 学年別の単元一覧は単元ページへ。単元ページの「③問題演習」は、どの単元でも入試演習を基礎→標準の順に解く（全45単元に問題がある）。
+  assert.match(read('src/screens/MathUnits.jsx'), /navigate\('mathIntro', \{ unitId: u\.id \}\)[\s\S]{0,300}data-math-units-unit=\{u\.id\}/)
+  const unitScreen = read('src/screens/MathIntro.jsx')
+  assert.match(unitScreen, /navigate\('mathExamSolve', \{\s*unitId: unit\.id,\s*ids: practice\.map\(\(problem\) => problem\.id\),\s*preserveOrder: true,/)
+  assert.match(unitScreen, /data-math-unit-practice=\{problem\.id\}/)
+  for (const unit of MATH_UNITS) assert.ok(mathExamProblemsForUnit(unit.id).length > 0, `${unit.id}: 単元ページの問題演習に問題がない`)
   const toc = read('src/screens/MathExam.jsx')
   assert.match(toc, /navigate\('mathExamUnit', \{ unitId: unit\.id, returnTo \}\)/)
-  assert.match(toc, /studyLabel="基本の型"[\s\S]*?onStudy=\{\(\) => navigate\('mathIntro', \{ unitId: unit\.id \}\)\}[\s\S]*?quizLabel="入試演習"/)
+  assert.match(toc, /studyLabel="学ぶ・例題"[\s\S]*?onStudy=\{\(\) => navigate\('mathIntro', \{ unitId: unit\.id \}\)\}[\s\S]*?quizLabel="入試演習"/)
   const unitPage = read('src/screens/MathExamUnit.jsx')
   assert.match(unitPage, /navigate\('mathExamSolve', \{ unitId: unit\.id, \.\.\.extra, returnTo \}\)/)
   const solve = read('src/screens/MathExamSolve.jsx')

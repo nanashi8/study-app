@@ -19,6 +19,7 @@ import { mixRankedForStudy, questionMixStockOf } from '../lib/studyMix.js'
 import { answeredQuizIndexes, growDeck, restartSessionCount } from '../lib/session.js'
 import { readableMathAccent } from '../lib/mathVisualColors.js'
 import { MathExamFigure } from '../components/MathExamFigure.jsx'
+import { mathPracticeStage } from '../lib/mathUnitSteps.js'
 import { MathWorkSteps } from '../components/MathWork.jsx'
 import { MathBlock, MathText } from '../components/MathText.jsx'
 import { Button, Chip } from '../components/ui.jsx'
@@ -224,6 +225,8 @@ export function MathExamSolveScreen() {
   const answeredIndexes = answeredQuizIndexes(index, records)
   const level = MATH_EXAM_LEVELS[problem.level]
   const pattern = mathExamPattern(problem.unit, problem.pattern)
+  // 単元の同じ段（基礎・標準）の何問目か。総合演習では答え合わせまで単元を伏せるので出さない。
+  const stage = mathPracticeStage(problem)
   const revealIdentity = !mixed || Boolean(record)
   const previous = latestMathExamAttempt(mathExamLog, problem.id)
   const shownPrevious = record ? null : previous
@@ -269,7 +272,9 @@ export function MathExamSolveScreen() {
         {/* 問題 */}
         <section className="mt-3 rounded-[1.75rem] bg-white p-5 shadow-card" data-math-exam-question={problem.id}>
           <div className="flex flex-wrap items-center gap-2">
-            <Chip color={level.color}>{level.label}</Chip>
+            <Chip color={level.color}>
+              <span data-math-exam-stage>{revealIdentity && stage ? `${level.label} ${stage.index}/${stage.total}` : level.label}</span>
+            </Chip>
             {revealIdentity && unit && <Chip color={accent}>{`${unit.emoji} ${unit.title}`}</Chip>}
           </div>
           {revealIdentity && pattern && (

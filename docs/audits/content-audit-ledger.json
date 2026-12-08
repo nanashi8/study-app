@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-08T02:27:34.857Z",
+  "auditedAt": "2026-12-08T02:53:16.746Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "7f0e15fe5794b1391a4e0aea490d8ddf20b076794d1c6a790970afe480805f8f",
+    "sha256": "32e16da717503c12186da8a59facc63b6064d591720e162fc5e8e24d0321e3a4",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -382,6 +382,8 @@
       "tests/math-history-no-quiz.test.mjs",
       "tests/math-history.test.mjs",
       "tests/math-intros.test.mjs",
+      "tests/math-unit-glossary.test.mjs",
+      "tests/math-unit-steps.test.mjs",
       "tests/math-work.test.mjs",
       "tests/meaning-pos-marks.test.mjs",
       "tests/meaning-readable.test.mjs",
