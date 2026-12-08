@@ -9,7 +9,7 @@ import {
   writingWordTokens,
 } from '../lib/writing.js'
 import { WordOrderExercise } from '../components/WordOrderExercise.jsx'
-import { wordOrderAlternatives } from '../data/word-order-alternatives.js'
+import { wordOrderExerciseProps } from '../data/word-order-alternatives.js'
 import { SpeakButton } from '../components/SpeakButton.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import {
@@ -355,7 +355,9 @@ export function WritingExamScreen() {
 
   const showForm = mode === 'guide' || hintStep >= 1
   const showSkeleton = hintStep >= 2
-  const remainingWords = Math.max(0, answerWordCount - arranged.tokenCount)
+  // 並べるのは文の一部だけなので、残りの語数は並べる部分の語数から数える（2026-12-08）。
+  const orderProps = wordOrderExerciseProps(question.id, question.answer)
+  const remainingWords = Math.max(0, writingWordTokens(orderProps.targetText).length - arranged.tokenCount)
 
   return (
     <div className="flex h-full flex-col bg-paper">
@@ -453,8 +455,7 @@ export function WritingExamScreen() {
               {/* 自分で書く画面へ行って戻っても、置いたカードはそのまま残す。 */}
               <WordOrderExercise
                 key={`${question.id}-order`}
-                targetText={question.answer}
-                alternatives={wordOrderAlternatives(question.id)}
+                {...orderProps}
                 seed={question.id}
                 initialText={arranged.text}
                 checked={checked}

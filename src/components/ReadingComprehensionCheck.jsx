@@ -12,7 +12,7 @@ import { ReadingPracticeExplanation } from './ReadingPracticeExplanation.jsx'
 import { ReadingRuleCard } from './ReadingRuleCard.jsx'
 import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
 import { WordOrderExercise } from './WordOrderExercise.jsx'
-import { isAcceptedAnswer, wordOrderAlternatives } from '../data/word-order-alternatives.js'
+import { isAcceptedAnswer, wordOrderExerciseProps } from '../data/word-order-alternatives.js'
 import { Button, Card, cx } from './ui.jsx'
 import { Refresh } from './Icons.jsx'
 
@@ -158,8 +158,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
                 </p>
                 <WordOrderExercise
                   key={`${question.id}:${attempt}`}
-                  targetText={question.answer}
-                  alternatives={wordOrderAlternatives(question.id)}
+                  {...wordOrderExerciseProps(question.id, question.answer)}
                   seed={`${passageId}:${question.id}:${attempt}`}
                   initialText={answers[questionIndex] === UNKNOWN_CHOICE_ID
                     ? ''

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-08T08:06:02.358Z",
+  "auditedAt": "2026-12-08T10:07:51.404Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 36714,
     "storedAndGeneratedQuestionPathCount": 20724,
     "storedAndGeneratedChoicePathCount": 81577,
-    "overallContentSha256": "19ca56f0532c7bc1607c29b00beddcc4b4256a5d5952a2eb117cc23471b21823"
+    "overallContentSha256": "c27e0c39043701c402e36c7c8569dfda1618052e7eba97bdd477a6096410f613"
   },
   "completionCriteria": [
     "全26教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "d8831d55779214d2685140f8e1e6450b3765e457405b94084b0af13b3f61c1cd",
+    "sha256": "df7e71cf0eb7202d98367027d86ca0f4da7fe6b450da70475e22176c4a16ba3c",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -512,6 +512,7 @@
       "tests/word-inflections.test.mjs",
       "tests/word-order-alternatives.test.mjs",
       "tests/word-order-review.test.mjs",
+      "tests/word-order-spans.test.mjs",
       "tests/word-phrase-cards.test.mjs",
       "tests/word-phrase-links.test.mjs",
       "tests/word-phrases.test.mjs",
@@ -587,7 +588,7 @@
       "quizItemCount": 4484,
       "learningIdOrderSha256": "adc6668ff7227dca3e15ccbae655f7118397eb7c8ebc62853580ab15750f3ae9",
       "quizIdOrderSha256": "adc6668ff7227dca3e15ccbae655f7118397eb7c8ebc62853580ab15750f3ae9",
-      "contentSha256": "b0658b716f72a6754bfdd45bac146ad9dccb06d7ca2938e4fa64c5bcff8cf027",
+      "contentSha256": "f77de7b04ab6cf38b3c479f510c4c881de17b4c0460b65acac3d2cff381d7cd0",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1437,7 +1438,7 @@
       "環境・科学・医療・政策",
       "社会総合・経済・心理・科学技術"
     ],
-    "contentSha256": "87d601d4fcacbb9158b4cc114e5c12025b74f7fadbde1ead8a8cba8f4976b038"
+    "contentSha256": "594569111b9c0649df59a68d717a52b61fc0f5ce4d254506a70143dcabdc3188"
   },
   "grammarDetail": {
     "sourceQuestionCount": 3450,

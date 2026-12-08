@@ -21,7 +21,7 @@ import { LongSentenceTranslation } from '../components/LongSentenceTranslation.j
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { GrammarChoiceExplanations } from '../components/GrammarChoiceExplanations.jsx'
 import { WordOrderExercise } from '../components/WordOrderExercise.jsx'
-import { isAcceptedAnswer, wordOrderAlternatives } from '../data/word-order-alternatives.js'
+import { isAcceptedAnswer, wordOrderExerciseProps } from '../data/word-order-alternatives.js'
 import { InflectionTableExercise, InflectionTableExplanations } from '../components/InflectionTableExercise.jsx'
 import { Button, Chip, cx } from '../components/ui.jsx'
 import { ArrowRight, Check, Close } from '../components/Icons.jsx'
@@ -302,8 +302,7 @@ export function GrammarQuizScreen() {
             <>
               <WordOrderExercise
                 key={`${item.id}:${orderAttempt}`}
-                targetText={item.answer}
-                alternatives={wordOrderAlternatives(item.id)}
+                {...wordOrderExerciseProps(item.id, item.answer)}
                 seed={`${item.id}:${orderAttempt}`}
                 initialText={rearranging ? '' : orderDraft.text}
                 checked={answered && !rearranging}

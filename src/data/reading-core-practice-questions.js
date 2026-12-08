@@ -9,7 +9,7 @@ const order = ({ id, sourceSentence, sourceJa, explain, readingRuleId, vocabIds 
   id,
   questionType: 'word-order',
   q: 'Arrange the words to rebuild the sentence from the passage.',
-  questionJa: '本文の意味になるように、単語を英文の順に並べなさい。',
+  questionJa: '本文の意味になるように、空いた所に入る単語を正しい順に並べなさい。',
   cueJa: sourceJa,
   choices: Object.freeze([]),
   answer: sourceSentence,

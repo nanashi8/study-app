@@ -259,7 +259,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、数学の単元ページの3段（学ぶこと・例題・問題演習）の文言で 19099（requests/2026-12-08-math-unit-three-steps.json）。
   // 2026-12-08、重点語の表示をなくし、④文型の入れ子の表示（役割・節と句の名前、M の修飾語・修飾句・修飾節）で 19127（requests/2026-12-08-reading-svoc-nested.json）。
   // 2026-12-08、並び替えの「この語順でも正解」と、選択肢のない並び替えの解説の見出し「語順の解説」で 19129（requests/2026-12-08-word-order-unique-answer.json）。
-  assert.equal(result.learnerJapaneseEntries, 19129)
+  // 2026-12-08、並び替えを入試の整序の形（文の一部だけを並べる）にした並べる欄の案内「ここに下の単語を順に置こう」で 19130（同じ依頼台帳）。
+  assert.equal(result.learnerJapaneseEntries, 19130)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -292,7 +293,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、数学の単元ページの3段の文言で 14147（requests/2026-12-08-math-unit-three-steps.json）。
   // 2026-12-08、同じ変更で 14161（requests/2026-12-08-reading-svoc-nested.json）。
   // 2026-12-08、並び替えの「この語順でも正解」「語順の解説」で 14163（requests/2026-12-08-word-order-unique-answer.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14163)
+  // 2026-12-08、並び替えの並べる欄の案内で 14164（同じ依頼台帳）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14164)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -410,7 +412,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、数学の単元の考え方・用語集と単元ページの3段で 652 増えた（requests/2026-12-08-math-unit-three-steps.json）。
   // 2026-12-08、重点語の表示をなくし、④文型の入れ子の部品とそのテストで +28（requests/2026-12-08-reading-svoc-nested.json）。
   // 2026-12-08、並び替えの「この語順でも正解」「語順の解説」で 2 増えた（requests/2026-12-08-word-order-unique-answer.json）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2)
+  // 2026-12-08、並び替えの並べる欄の案内で 1 増えた（同じ依頼台帳）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1)
   assert.equal(result.issues.length, 0)
 })
 

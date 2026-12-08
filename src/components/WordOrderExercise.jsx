@@ -10,6 +10,19 @@ import {
 import { Check, Close } from './Icons.jsx'
 import { cx } from './ui.jsx'
 
+// 前後を表示する形（frame）では、保存された文から前後を外して、並べた部分だけを取り出す。
+const arrangedPart = (text, frame) => {
+  if (!frame || !text) return text
+  let middle = text
+  if (frame.before && middle.startsWith(`${frame.before} `)) middle = middle.slice(frame.before.length + 1)
+  if (frame.after && middle.endsWith(frame.after)) middle = middle.slice(0, -frame.after.length)
+  return middle.trim()
+}
+
+const withFrame = (text, frame) => (frame
+  ? [frame.before, text, frame.after].filter(Boolean).join(' ').replace(/\s+([.?!])/g, '$1')
+  : text)
+
 const initialWordOrderState = (targetText, seed, initialText) => {
   const targetTokens = writingWordTokens(targetText)
   if (!initialText) {
@@ -38,9 +51,12 @@ const initialWordOrderState = (targetText, seed, initialText) => {
 // liveFeedback を立てると、テーマ別英作文と同じく置いた瞬間に正誤が出る。
 // 最後まで並べてから全部やり直すのではなく、間違えた1語をその場で直せる。
 // alternatives は同じカードで作れる別の正しい語順。どれに並べても正解にする（2026-12-08）。
+// frame（{ before, after }）を渡すと、入試の整序と同じく文の前後を表示し、targetText だけを並べる。
+// onChange に渡す文は、前後をつけた文全体にする（画面は答えの文全体と比べる）。
 export function WordOrderExercise({
   targetText,
   alternatives = [],
+  frame = null,
   seed = targetText,
   initialText = '',
   checked = false,
@@ -49,7 +65,7 @@ export function WordOrderExercise({
   onChange,
   className = '',
 }) {
-  const [initialState] = useState(() => initialWordOrderState(targetText, seed, initialText))
+  const [initialState] = useState(() => initialWordOrderState(targetText, seed, arrangedPart(initialText, frame)))
   const [wordBank, setWordBank] = useState(initialState.wordBank)
   const [answerTokens, setAnswerTokens] = useState(initialState.answerTokens)
   const showResults = checked || liveFeedback
@@ -67,7 +83,7 @@ export function WordOrderExercise({
     : null
 
   const report = (tokens, bank) => {
-    const text = buildWritingTokenText(tokens)
+    const text = withFrame(buildWritingTokenText(tokens), frame)
     onChange?.(text, {
       complete: bank.length === 0,
       correct: bank.length === 0 && isWritingTokenOrderCorrect(tokens, targetText, alternatives),
@@ -108,12 +124,17 @@ export function WordOrderExercise({
         data-word-order-answer
         aria-label="並べた語句"
       >
+        {frame?.before && (
+          <span lang="en" className="mr-1 inline-block py-2 font-display text-sm font-extrabold text-ink/70" data-word-order-before>
+            {frame.before}
+          </span>
+        )}
         {answerTokens.length === 0 ? (
-          <p className="px-2 py-3 text-center text-xs font-extrabold text-ink/35">
-            下の単語を、英文の先頭から順に押してください
+          <p className={cx('px-2 py-3 text-center text-xs font-extrabold text-ink/35', frame && 'inline-block')}>
+            {frame ? 'ここに下の単語を順に置こう' : '下の単語を、英文の先頭から順に押してください'}
           </p>
         ) : (
-          <div className="flex flex-wrap gap-2">
+          <div className={cx('flex flex-wrap gap-2', frame && 'inline-flex align-middle')}>
             {answerTokens.map((token, index) => (
               <button
                 key={token.id}
@@ -145,6 +166,11 @@ export function WordOrderExercise({
               </button>
             ))}
           </div>
+        )}
+        {frame?.after && (
+          <span lang="en" className="ml-1 inline-block py-2 font-display text-sm font-extrabold text-ink/70" data-word-order-after>
+            {frame.after}
+          </span>
         )}
       </div>
 
@@ -197,14 +223,14 @@ export function WordOrderExercise({
         <div className="mt-2 rounded-xl bg-emerald-50 px-3 py-2.5" data-word-order-correct-answer>
           <p className="text-[10px] font-extrabold text-emerald-700">正しい語順</p>
           <p lang="en" className="mt-0.5 text-sm font-extrabold leading-relaxed text-emerald-950">
-            {shownTarget}
+            {withFrame(shownTarget, frame)}
           </p>
           {otherTargets.length > 0 && (
             <div className="mt-1.5" data-word-order-other-answers>
               <p className="text-[10px] font-extrabold text-emerald-700">この語順でも正解</p>
               {otherTargets.map((text) => (
                 <p key={text} lang="en" className="mt-0.5 text-xs font-bold leading-relaxed text-emerald-900">
-                  {text}
+                  {withFrame(text, frame)}
                 </p>
               ))}
             </div>

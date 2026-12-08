@@ -20,7 +20,7 @@
 import { grammarReferenceById } from '../grammar-reference/index.js'
 import { USAGE_KINDS } from '../grammar-usage-kinds.js'
 
-const WORD_ORDER_PROMPT = '次の意味になるように、単語を英文の順に並べなさい。'
+const WORD_ORDER_PROMPT = '次の意味になるように、空いた所に入る単語を正しい順に並べなさい。'
 
 const unitKey = (unitId) => unitId.replace(/^gref_/, '')
 

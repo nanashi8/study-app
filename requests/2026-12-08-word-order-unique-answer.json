@@ -2,17 +2,19 @@
   "id": "2026-12-08-word-order-unique-answer",
   "title": "並び替え問題で、決めた語順以外にも正しい英文になる悪問を全件調べ、別の正しい語順も正解にするか問題を直し、ほかの不適切な並び替え問題も直す",
   "asked": [
-    "Teachers can then compare the draft with the finished report.\nこの並び替えのthenの位置はいくつか候補があるので悪問ではないか。ほかにも不適切な問題がないか品質を確認しなさい。"
+    "Teachers can then compare the draft with the finished report.\nこの並び替えのthenの位置はいくつか候補があるので悪問ではないか。ほかにも不適切な問題がないか品質を確認しなさい。",
+    "A road that is built this year will be repaired, widened, and eventually replaced by people who have not yet been born.\nこんな品質の並び替え問題が、入試や英検に出るか？",
+    "（利用者の選択）形：文の一部だけ並べる（日本文つき。文の前後は表示し、文法の要点の5〜8語だけをカードで並べる。高校入試・大学入試の整序と同じ形）。範囲：試験の形の591問すべて（文法・長文の練習・英作文（文法別）。テーマ別英作文はそのまま）"
   ],
   "sessions": [
     "d4e85ef3-4e07-4af0-b496-d700199019f2"
   ],
-  "status": "done",
+  "status": "open",
   "criteria": [
     {
       "id": "all-word-order-read",
       "text": "アプリの並び替え問題を全件1問ずつ読み、別の正しい語順・和訳とのずれ・そのほかの不適切さを判定した結果を台帳 docs/audits/word-order-review.json に文の指紋つきで残す",
-      "population": "アプリで語を並べる問題の全件 917文（文法 GRAMMAR_PRACTICE の word-order 381・長文の練習 38・英作文（文法別）WRITING_EXAM_QUESTIONS 168・テーマ別英作文 WRITING_EXERCISES の並べる文 330）。書き取り（DictationPlay）は聞いた順に並べるので答えが1つに決まり、対象外",
+      "population": "アプリで語を並べる問題の全件 921文（文法 381・長文の練習 42（ALL_READING_PRACTICE_QUESTIONS 38＋ALL_EXTENDED_READING_PRACTICE_QUESTIONS 4）・英作文（文法別）168・テーマ別英作文 330）。最初は語彙強化ロングリーディングの4問を漏らして917文と書いていた。書き取り（DictationPlay）は聞いた順に並べるので答えが1つに決まり、対象外",
       "check": "node --test tests/word-order-review.test.mjs",
       "status": "done"
     },
@@ -36,7 +38,20 @@
       "population": "台帳で不適切と判定した全57文と、並び替えの解説の見出し",
       "check": "node --test tests/word-order-review.test.mjs",
       "status": "done"
+    },
+    {
+      "id": "extended-population-missed",
+      "text": "最初の全件読みで母集団から漏れていた語彙強化ロングリーディングの並び替え4問（ALL_EXTENDED_READING_PRACTICE_QUESTIONS）も台帳と検査の母集団に入れ、作り直しに含める（漏れの原因：長文の練習の集め方 ALL_READING_PRACTICE_QUESTIONS がこの4問を含まないのを確かめなかった）",
+      "population": "並び替えを出す全921文（前の917文＋語彙強化ロングリーディング4問）",
+      "check": "node --test tests/word-order-review.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "exam-format-rebuild",
+      "text": "試験の形の並び替えを全部、入試の整序の形に作り直す：日本文つき、文の前後は表示し、文法の要点を含む連続した5〜8語（文が短いときは文頭の語と文末の記号を除いた全部）だけをカードで並べる。文頭の大文字の語と文末の記号はカードに入れない。並べる部分は1問ずつ読んで決め、その部分で正しい並びが1つに決まるか（決まらなければ別の正しい並びを全部正解にする）を判定し、台帳に残す。3つの画面（文法・長文の練習・英作文（文法別））で前後を表示し、並べた部分だけを判定する",
+      "population": "試験の形の並び替え 591問（文法 GRAMMAR_PRACTICE の word-order 381・長文の練習 42（ALL_READING_PRACTICE_QUESTIONS 38＋ALL_EXTENDED_READING_PRACTICE_QUESTIONS 4）・英作文（文法別）WRITING_EXAM_QUESTIONS 168）",
+      "check": "node --test tests/word-order-review.test.mjs tests/word-order-alternatives.test.mjs tests/word-order-spans.test.mjs",
+      "status": "done"
     }
-  ],
-  "closedNote": "2026-12-08 に 841c08df で公開。公開版の word-order-alternatives の分割ファイルで、rp_ai_class_order_01 の「Teachers then can compare …」が正解、「Teachers can compare then …」が誤りになることを確かめた。画面では4画面（長文の練習・文法・英作文（文法別）・テーマ別英作文）を開発版で並べて確かめた。"
+  ]
 }

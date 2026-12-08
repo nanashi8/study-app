@@ -23,6 +23,7 @@ import { CURRENT_AFFAIRS_READING_WORD_DEFINITIONS } from '../data/reading-curren
 import { READING_RULES_BY_ID } from '../data/reading-rules.js'
 import { getWord } from '../data/vocab.js'
 import { buildGrammarDeck } from './grammarDeck.js'
+import { wordOrderFrame } from '../data/word-order-alternatives.js'
 import {
   isWritingTokenOrderCorrect,
   shuffledWritingTokens,
@@ -91,12 +92,17 @@ function auditReadingPracticeQuestions(passage, questionsByPassage, addIssue) {
       if (question.choices.length !== 0 || question.answer !== question.sourceSentence) {
         addIssue('invalid-reading-word-order-answer', question.id)
       }
-      if (tokenCount < 5 || tokenCount > 16) {
+      if (tokenCount < 5 || tokenCount > 24) {
         addIssue('reading-word-order-length', question.id, tokenCount)
       }
-      if (isWritingTokenOrderCorrect(
-        shuffledWritingTokens(question.answer, question.id),
-        question.answer,
+      // 並べるのは文の一部（入試の整序の形。src/data/word-order-alternatives.js）。並べる部分が3〜8語で、
+      // 開いた時点で並べ終わっていないこと。
+      const frame = wordOrderFrame(question.id, question.answer)
+      const spanCount = frame ? writingWordTokens(frame.target).length : 0
+      if (spanCount < 3 || spanCount > 8) addIssue('reading-word-order-span-length', question.id, spanCount)
+      if (frame && isWritingTokenOrderCorrect(
+        shuffledWritingTokens(frame.target, question.id),
+        frame.target,
       )) addIssue('reading-word-order-starts-solved', question.id)
       continue
     }
@@ -275,7 +281,10 @@ export function auditEnglishQuestionFormats() {
         addIssue('invalid-grammar-word-order-item', item.id)
       }
       if (tokenCount < 5 || tokenCount > 12) addIssue('grammar-word-order-length', item.id, tokenCount)
-      if (isWritingTokenOrderCorrect(shuffledWritingTokens(item.answer, item.id), item.answer)) {
+      const frame = wordOrderFrame(item.id, item.answer)
+      const spanCount = frame ? writingWordTokens(frame.target).length : 0
+      if (spanCount < 3 || spanCount > 8) addIssue('grammar-word-order-span-length', item.id, spanCount)
+      if (frame && isWritingTokenOrderCorrect(shuffledWritingTokens(frame.target, item.id), frame.target)) {
         addIssue('grammar-word-order-starts-solved', item.id)
       }
       continue
