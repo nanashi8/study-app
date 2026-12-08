@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-08-article-a-weak-speech",
+  "title": "語句・単語の読み上げで、冠詞の a を「エイ」と読む問題を直す",
+  "asked": [
+    "監視のaを語句でエイと発音する問題を改善しなさい。"
+  ],
+  "sessions": [
+    "ec1811cd-75ba-4148-b806-cf50cd7abc5b"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "weak-article-in-short-speech",
+      "text": "語句・単語として短く読む英語（読み方 word・phrase）で、冠詞の a を弱いア（端末の声に uh と渡す）で読ませる。熟語の見出しの A（A と B の代わりの記号）は変えない",
+      "population": "短く読む英語の全部：長文4画面（受験長文・ロングリーディング・基礎長文・名作の英語）で押す語の a・A と押す熟語（reading-phrase-taps.js の全件）、熟語カードの見出し（熟語・表現の全件）、見出し語 a のカード",
+      "check": "node --test tests/article-a-weak-speech.test.mjs",
+      "status": "done",
+      "progress": "「監視」は「冠詞」と読んだ。Mac の Samantha の録音で母音の第2フォルマントを測ると、a だけ（2,276Hz）・a number of の頭（約2,040Hz）がエイ、uh は約1,250Hz の弱いアだった。tts.js で読み方 word・phrase の英語だけ、単語として立つ小文字の a と、押した語が A だけのときを uh にして声へ渡す（画面の文字は変えない）。熟語の見出しの A（記号）・a.m.・vitamin A・文と長文・日本語は変えない。長文で押す熟語556件中 a を含む41件、熟語カードの見出し（熟語・表現）全件中 a を含む151件、押す語の a・A、見出し語 a のカードをテスト（tests/article-a-weak-speech.test.mjs）。受験長文の②語句で a を押すと声に uh が渡ることをブラウザで確かめた。"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査を通して main に push し、公開版で確かめる",
+      "population": "公開版の読み上げの処理",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

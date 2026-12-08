@@ -231,6 +231,20 @@ function explanationSpeechText(text, style) {
   return text.replace(UNSPOKEN_EXPLANATION_MARKS, '').trim()
 }
 
+// 語句・単語として短く読む英語では、端末の声が冠詞の a を文字の名前（エイ）で読む
+// （a だけ・a number of など。Samantha の録音で第2フォルマントが約2,000〜2,300Hz）。
+// 冠詞のふつうの読み方の弱いアになるよう、声には uh と渡す（同じ測り方で約1,250Hz）。
+// 熟語の見出しの A（A と B の代わりの記号）は文字として読むので変えない。
+// 押した語が文の頭の A（冠詞）だけのときは冠詞として読む。文・長文は前後の語から声が正しく読むので触らない。
+const WEAK_ARTICLE_STYLES = new Set(['word', 'phrase'])
+const ARTICLE_A = /(^|[^\p{L}\p{N}.'’-])a(?=$|[^\p{L}\p{N}.'’-])/gu
+
+export function weakArticleSpeechText(text, style, lang = 'en-US') {
+  if (!WEAK_ARTICLE_STYLES.has(style) || /^ja/i.test(lang)) return text
+  if (/^[aA]$/.test(text.trim())) return 'uh'
+  return text.replace(ARTICLE_A, '$1uh')
+}
+
 function textWithoutTrailingClosers(text) {
   return text.trim().replace(TRAILING_QUOTE_MARKS, '')
 }
@@ -361,7 +375,7 @@ export function createNaturalSpeechPlan(
 
   return units.map((unit, index) => {
     const spokenText = terminalizeSpeechText(
-      explanationSpeechText(unit.text, resolvedStyle),
+      weakArticleSpeechText(explanationSpeechText(unit.text, resolvedStyle), resolvedStyle, lang),
       profile.terminal,
       lang,
     )
