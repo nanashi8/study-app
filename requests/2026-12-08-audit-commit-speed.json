@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-08-audit-commit-speed",
+  "title": "編集のあとの監査・テスト・コミット・push にかかる時間を短くする",
+  "asked": [
+    "編集が終わっても、監査やテストやコミット対応が異様に長いがどうにかならないのか？\n時間がかかり過ぎている、どうにかしろ。"
+  ],
+  "sessions": [
+    "ec1811cd-75ba-4148-b806-cf50cd7abc5b"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "measure",
+      "text": "どこに時間を使っているかを、この日の記録とテストごとの時間の控えから数字で出す",
+      "population": "2026-12-08 のこのセッションの全教材監査4回・commit と push の前の確認・順番待ち、テストの控えの全348本の時間",
+      "check": "test -s docs/audits/audit-commit-speed-2026-12-08.md",
+      "status": "done",
+      "progress": "docs/audits/audit-commit-speed-2026-12-08.md に、この日の全教材監査4回（テストの段 1,243・1,233・880・234秒）、commit の前の確認（483・601秒、done 32件）、順番待ち（586・3,266秒ほか）、テスト全348本の時間（重い66本で3,866秒、うち4本で2,295秒）、1問あたりの内訳と4つ同時に流した測定を書いた。"
+    },
+    {
+      "id": "heavy-tests-faster",
+      "text": "全教材監査のテストの段で時間の大半を使う重い画面テストを速くし、全部流したときの重いテストの組を、同じ日・同じ道具の測定で元の形より短くする（目標の半分以下には届かなかったことを報告する）",
+      "population": "重いテストの組の全66本（とくに junior-exam-screens 669秒・junior-social-science-screens 602秒・junior-social-science-figure-zoom 598秒・junior-social-science-figure-layout 426秒・basic-reading-top-bar 158秒・junior-social-material-sets-screen 67秒）",
+      "check": "node --test tests/audit-commit-speed.test.mjs",
+      "status": "done",
+      "progress": "全問・全単元を1つずつ開く画面テスト6本の大きなループを tests/parallel-pages.mjs でページを並べて分け、重いテストのレーンを3→4、ページは3枚に。1本ずつ流すと669→209・602→206・598→156・426→125・158→50・67→24秒。重いテストの組だけを全部流す測定（同じ日・同じ道具）で1,383秒→848秒（39%短い）。目標の半分以下には届かなかった（全部流すときは CPU が埋まる）。測定の表は docs/audits/audit-commit-speed-2026-12-08.md。"
+    },
+    {
+      "id": "checks-do-not-wait",
+      "text": "commit・push の前の確認は、ブラウザ・開発サーバーを使う重いテストを実際に流すときだけ機械全体の順番を取り、控えで済む確認と軽いテストはほかのセッションの監査を待たない。commit の前は、そのコミットに入る依頼台帳の done の条件だけを確かめ、全部の done は push の前に確かめる",
+      "population": "commit・push の前の確認（scripts/check-requests.mjs --git-commit・--git-pre-push）と、それが流す done の条件の確認コマンドの全件",
+      "check": "node --test tests/audit-commit-speed.test.mjs tests/requests-gate.test.mjs",
+      "status": "done",
+      "progress": "scripts/check-requests.mjs：commit の前は、git の index にある依頼台帳の done だけを確かめ（committedRequests）、push の前は全部。最初に機械全体の順番を取らず、scripts/test-cache/preload.mjs で、控えで済まずに流す重いテスト（scripts/test-cache/lock.mjs の HEAVY_TEST）だけが順番を待つ。使い捨てのリポジトリで commit（パス指定を含む）と push を試すテスト、控えで済むときと軽いテストは順番を持たれていても待たず、重いテストを流すときだけ待つことを使い捨てのフォルダで試すテストを足した。CLAUDE.md の決まりも書き直した。最初の版は軽いテストも待たせていて、この依頼のコミットで git を読む数秒の確認が約14分待ったので直した。"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査を通して main に push し、公開の処理が通ることを確かめる",
+      "population": "main",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

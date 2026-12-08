@@ -200,6 +200,35 @@ test('done にした条件の check が通らなければ、commit も push も�
   assert.match(push.stderr, /done にしたが確認が通らない/)
 })
 
+// 2026-12-08、commit のたびに全セッションの依頼の done を確かめて約8分かかっていた（requests/2026-12-08-audit-commit-speed.json）。
+test('commit の前は、そのコミットに入る依頼台帳の done だけを確かめ、ほかの依頼の done は push の前に確かめる', () => {
+  const { dir } = project()
+  const request = (id, check) => JSON.stringify({
+    id, title: '依頼', asked: ['原文'], sessions: ['s'], status: 'open',
+    criteria: [{ id: 'c', text: '満たすこと', population: '全件', check, status: 'done' }],
+  })
+  // 通らない done を持つ依頼を、フックを通さずに先に入れておく（ほかのセッションの依頼の再現）。
+  writeFileSync(join(dir, 'requests', 'other.json'), request('other', 'node -e "process.exitCode = 1"'))
+  git(dir, ['add', '-A'], noHooks())
+  git(dir, ['commit', '-q', '-m', 'other'], noHooks())
+  // その依頼の台帳が入らないコミットは通る。
+  writeFileSync(join(dir, 'sub', 'note.txt'), 'changed')
+  assert.equal(sh('git commit -q -am code', dir).status, 0)
+  // パスを指定したコミット（git が一時の index を使う）でも、入る台帳だけを見る。
+  writeFileSync(join(dir, 'requests', 'mine.json'), request('mine', 'node -e "process.exitCode = 1"'))
+  writeFileSync(join(dir, 'sub', 'note.txt'), 'changed again')
+  assert.equal(sh('git commit -q -m code -- sub/note.txt', dir).status, 0)
+  const mine = sh('git add requests/mine.json && git commit -q -m mine -- requests/mine.json', dir)
+  assert.notEqual(mine.status, 0)
+  assert.match(mine.stderr, /mine\.json の c（done にしたが確認が通らない/)
+  assert.doesNotMatch(mine.stderr, /other\.json/)
+  // push の前は全部の done を確かめる。
+  rmSync(join(dir, 'requests', 'mine.json'))
+  const push = sh('git push -q origin main', dir)
+  assert.notEqual(push.status, 0)
+  assert.match(push.stderr, /other\.json の c（done にしたが確認が通らない/)
+})
+
 test('commit の確認は、--no-verify・-n を付けても飛ばない（prepare-commit-msg のフック）', () => {
   const { dir } = project()
   const start = git(dir, ['rev-parse', 'HEAD'])

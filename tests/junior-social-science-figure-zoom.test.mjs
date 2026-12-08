@@ -14,6 +14,7 @@ import net from 'node:net'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { chromium } from 'playwright'
+import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
 import { ALL_SUBJECT_QUESTIONS, ALL_SUBJECT_UNITS, SUBJECTS } from '../src/data/subjects/index.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -27,7 +28,9 @@ const picked = (id) => !ONLY.length || ONLY.some((head) => id.startsWith(head))
 let vite
 let base
 let browser
-let page
+// 全単元・全問のループを何枚かのページで分けて流す（tests/parallel-pages.mjs）。page はいま動いている組のページ。
+const pool = pagePool()
+const page = pool.page
 
 const freePort = () => new Promise((resolve, reject) => {
   const server = net.createServer()
@@ -148,11 +151,14 @@ before(async () => {
   await vite.listen()
   base = `http://127.0.0.1:${port}/`
   browser = await chromium.launch()
-  const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 })
-  // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
-  await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
-  page = await context.newPage()
-  await boot()
+  // ページごとにコンテキストを分ける（学習の記録の保存先が別になる）。
+  for (let index = 0; index < PAGE_COUNT; index += 1) {
+    const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 })
+    // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
+    await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
+    pool.add(await context.newPage())
+  }
+  await pool.onEach(boot)
 })
 
 after(async () => {
@@ -163,14 +169,14 @@ after(async () => {
 test('全102単元の要点の図（図の組の中の図も1枚ずつ）を、押すと画面いっぱいに大きくして読め、閉じると元の位置に戻る', async () => {
   const problems = []
   let count = 0
-  for (const unit of ALL_SUBJECT_UNITS.filter((item) => picked(item.id))) {
+  await pool.each(ALL_SUBJECT_UNITS.filter((item) => picked(item.id)), async (unit) => {
     await open(SUBJECTS[unit.subject].screens.unit, { unitId: unit.id })
     const root = `[data-subject-unit-page="${unit.id}"] [data-subject-unit-points]`
     await page.waitForSelector(root)
     const result = await zoomAll(root, unit.id)
     problems.push(...result.problems)
     count += result.count
-  }
+  })
   assert.deepEqual(problems, [])
   // 2026-10-01 に数えた、要点の svg の図の数（表・流れ図・年表は svg ではないので数えない）。
   assert.ok(ONLY.length || count >= 560, `大きくして確かめた要点の図の数（${count}）`)
@@ -180,7 +186,7 @@ test('図を使う全問の問題の図を、押すと画面いっぱいに大�
   const questions = ALL_SUBJECT_QUESTIONS.filter((question) => question.figure && picked(question.id))
   const problems = []
   let count = 0
-  for (const question of questions) {
+  await pool.each(questions, async (question) => {
     await open('portal')
     await open(SUBJECTS[question.subject].screens.practice, { ids: [question.id], preserveOrder: true, title: '図の確認' })
     const root = `[data-subject-practice-question="${question.id}"]`
@@ -188,7 +194,7 @@ test('図を使う全問の問題の図を、押すと画面いっぱいに大�
     const result = await zoomAll(root, question.id)
     problems.push(...result.problems)
     count += result.count
-  }
+  })
   assert.deepEqual(problems, [])
   // 図を使う47問のうち、表だけの問題をのぞいた svg の図の数（2026-10-01 に数えた）。
   assert.ok(ONLY.length || count >= 30, `大きくして確かめた問題の図の数（${count}）`)

@@ -9,6 +9,7 @@ import net from 'node:net'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { chromium } from 'playwright'
+import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
 import {
   BASIC_READING_LEVEL_IDS,
   BASIC_READING_PASSAGES,
@@ -22,7 +23,9 @@ const HEIGHT = 740
 
 let vite
 let browser
-let page
+// 全件のループを何枚かのページで分けて流す（tests/parallel-pages.mjs）。page はいま動いている組のページ（分けないテストでは1枚目）。
+const pool = pagePool()
+const page = pool.page
 let base
 const problems = []
 let checks = 0
@@ -113,15 +116,19 @@ before(async () => {
   await vite.listen()
   base = `http://127.0.0.1:${port}/`
   browser = await chromium.launch()
-  const context = await browser.newContext({
-    viewport: { width: WIDTH, height: HEIGHT },
-    deviceScaleFactor: 2,
-    isMobile: true,
-    hasTouch: true,
-  })
-  // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
-  await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
-  page = await context.newPage()
+  // ページごとにコンテキストを分ける（学習の記録の保存先が別になる）。
+  for (let index = 0; index < PAGE_COUNT; index += 1) {
+    const context = await browser.newContext({
+      viewport: { width: WIDTH, height: HEIGHT },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+    })
+    // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
+    await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
+    pool.add(await context.newPage())
+  }
+  await pool.onEach(async () => {
   await page.goto(base)
   await page.waitForSelector('.study-app-content', { timeout: 60_000 })
   await page.evaluate(async () => {
@@ -130,6 +137,7 @@ before(async () => {
       .find((name) => new URL(name).pathname === path)
     const { useStore } = await import(moduleUrl('/src/store/useStore.js'))
     window.__topBarTest = { store: useStore }
+  })
   })
 })
 
@@ -156,7 +164,7 @@ test('級の一覧と級ごとの長文の一覧で、一番下までスクロ�
 
 test('全50本で、スクロール・ルールの問題へ・答え合わせ・解き直す・6段の切り替え・全611文の語のタップのあとも上の帯が見える', async () => {
   let sentences = 0
-  for (const passage of BASIC_READING_PASSAGES) {
+  await pool.each(BASIC_READING_PASSAGES, async (passage) => {
     const id = passage.id
     await open('basicReadingLesson', { passageId: id, readingView: 'words' })
     await checkBar(`${id}を開いたとき`, { lessonHeader: true })
@@ -197,7 +205,7 @@ test('全50本で、スクロール・ルールの問題へ・答え合わせ・
     }
     await page.getByRole('button', { name: '意味を閉じる' }).click()
     await checkBar(`${id}の意味を閉じたあと`, { lessonHeader: true })
-  }
+  })
   assert.equal(sentences, 611)
   assert.deepEqual(problems.slice(0, 20), [])
   assert.ok(checks >= 50 * 7 + 611)

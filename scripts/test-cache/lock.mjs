@@ -7,6 +7,10 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
+// ブラウザや開発サーバーを使う重いテスト（scripts/run-tests.mjs が本数をしぼる組）。メモリを多く使うのはこれなので、
+// commit・push の前の確認で流すテストのうち、順番を待つのはこれだけ（scripts/test-cache/preload.mjs）。
+export const HEAVY_TEST = /playwright|createServer\(\{|startCustomCardBrowser|preview\(\{|\bbuild\(\{/
+
 // 順番を持っている処理の子は、同じ順番の中で動く（持っている処理から呼ばれたテストが自分を待たない）。
 export const LOCK_HELD_ENV = 'STUDY_APP_TEST_LOCK_HELD'
 export const lockDir = () => process.env.STUDY_APP_TEST_LOCK_DIR ?? join(homedir(), '.cache', 'study-app-test-lock')

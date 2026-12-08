@@ -11,6 +11,7 @@ import { chromium } from 'playwright'
 import { ALL_SUBJECT_UNITS, SUBJECTS } from '../src/data/subjects/index.js'
 import { EXAM_BASED_QUESTIONS_PER_UNIT } from '../src/data/subjects/meta.js'
 import { creditDisplays } from './credit-display.mjs'
+import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTH = 375
@@ -18,7 +19,9 @@ const HEIGHT = 740
 
 let vite
 let browser
-let page
+// 単元の組を何枚かのページで分けて流す（tests/parallel-pages.mjs）。page はいま動いている組のページ。
+const pool = pagePool()
+const page = pool.page
 let base
 const overflow = []
 
@@ -105,16 +108,19 @@ before(async () => {
   await vite.listen()
   base = `http://127.0.0.1:${port}/`
   browser = await chromium.launch()
-  const context = await browser.newContext({
-    viewport: { width: WIDTH, height: HEIGHT },
-    deviceScaleFactor: 2,
-    isMobile: true,
-    hasTouch: true,
-  })
-  // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
-  await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
-  page = await context.newPage()
-  await boot()
+  // ページごとにコンテキストを分ける（学習の記録の保存先が別になる）。
+  for (let index = 0; index < PAGE_COUNT; index += 1) {
+    const context = await browser.newContext({
+      viewport: { width: WIDTH, height: HEIGHT },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+    })
+    // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
+    await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
+    pool.add(await context.newPage())
+  }
+  await pool.onEach(boot)
 })
 
 after(async () => {
@@ -149,7 +155,7 @@ test('入試の段の全問（中学の全102単元）：開いて正解で答�
   })
   assert.equal(decks.reduce((sum, [, list]) => sum + list.length, 0), examQuestions.length)
   const problems = []
-  for (const [unit, list] of decks) {
+  await pool.each(decks, async ([unit, list]) => {
     // 同じ演習の画面を続けて開くと前の結果が残るので、いったんポータルへ戻る。
     await open('portal')
     await open(SUBJECTS[unit.subject].screens.practice, { ids: list.map((question) => question.id), preserveOrder: true, title: '入試の演習' })
@@ -207,7 +213,7 @@ test('入試の段の全問（中学の全102単元）：開いて正解で答�
       await settle()
     }
     await page.waitForSelector('[data-subject-practice-result]')
-  }
+  })
   assert.deepEqual(problems, [])
 })
 

@@ -11,6 +11,7 @@ import {
   usesTemp,
 } from './store.mjs'
 import { treeState } from './tree.mjs'
+import { acquireTestLock, HEAVY_TEST, LOCK_HELD_ENV } from './lock.mjs'
 
 const require = createRequire(import.meta.url)
 const fs = require('node:fs')
@@ -53,6 +54,11 @@ function start() {
       appendMiss(MISS_LOG, owner, verdict.reason)
     }
     const source = fs.readFileSync(process.argv[1], 'utf8')
+    // 重いテスト（ブラウザ・開発サーバー）を実際に流すときだけ、機械全体の順番を取る（ほかのセッションの重いテストと
+    // 重ねない。scripts/test-cache/lock.mjs）。全監査・run-tests の中では、もう順番を持っているので待たない（LOCK_HELD_ENV）。
+    // commit・push の前の確認は最初に順番を取らず、ここで取る。控えで済むテストと軽いテストは、ほかのセッションの
+    // 全教材監査を待たない（2026-12-08、数秒の確認が約14分待った）。
+    if (!process.env[LOCK_HELD_ENV] && HEAVY_TEST.test(source)) acquireTestLock(`確認のテスト ${owner}`)
     // 流す前の作業ツリーの指紋（読んだものが分からないテストは、終わったときの指紋と同じなら控える）。包む前に取る。
     state()
     process.env.AUDIT_TEST_OWNER = owner

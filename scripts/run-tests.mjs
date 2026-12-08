@@ -7,15 +7,17 @@ import { homedir, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { envMs, runWithDeadline, stallWatcher } from './test-cache/deadline.mjs'
-import { acquireTestLock } from './test-cache/lock.mjs'
+import { acquireTestLock, HEAVY_TEST } from './test-cache/lock.mjs'
 import { lastDurationMs, missSummary } from './test-cache/store.mjs'
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const PRELOAD = join(ROOT, 'scripts/test-cache/preload.mjs')
 export const CACHE_DIR = process.env.AUDIT_TEST_CACHE_DIR ?? join(homedir(), '.cache', 'study-app-test-cache')
 export const LIGHT_CONCURRENCY = 8
-export const HEAVY_CONCURRENCY = 3
-const HEAVY = /playwright|createServer\(\{|startCustomCardBrowser|preview\(\{|\bbuild\(\{/
+// 重いテストのレーンの数。2026-12-08 に3から4へ（重い画面テストはクリックの往復を待つ時間がほとんどで、CPU は空いている。
+// 中学の社会・理科の画面テスト4本は、テストの中でもページを4枚並べる。tests/parallel-pages.mjs）。
+export const HEAVY_CONCURRENCY = 4
+const HEAVY = HEAVY_TEST
 
 export function testGroups(root = ROOT) {
   const files = readdirSync(join(root, 'tests')).filter((name) => name.endsWith('.test.mjs')).sort().map((name) => `tests/${name}`)

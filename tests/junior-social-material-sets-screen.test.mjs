@@ -10,6 +10,7 @@ import net from 'node:net'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { chromium } from 'playwright'
+import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
 import { ALL_SUBJECT_UNITS, SUBJECTS, getSubjectQuestion, materialSets } from '../src/data/subjects/index.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -20,7 +21,9 @@ const junior = ALL_SUBJECT_UNITS.filter((unit) => ['geography', 'history', 'civi
 
 let vite
 let browser
-let page
+// 全件のループを何枚かのページで分けて流す（tests/parallel-pages.mjs）。page はいま動いている組のページ（分けないテストでは1枚目）。
+const pool = pagePool()
+const page = pool.page
 let base
 const overflow = []
 
@@ -112,16 +115,19 @@ before(async () => {
   await vite.listen()
   base = `http://127.0.0.1:${port}/`
   browser = await chromium.launch()
-  const context = await browser.newContext({
-    viewport: { width: WIDTH, height: HEIGHT },
-    deviceScaleFactor: 2,
-    isMobile: true,
-    hasTouch: true,
-  })
-  // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
-  await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
-  page = await context.newPage()
-  await boot()
+  // ページごとにコンテキストを分ける（学習の記録の保存先が別になる）。
+  for (let index = 0; index < PAGE_COUNT; index += 1) {
+    const context = await browser.newContext({
+      viewport: { width: WIDTH, height: HEIGHT },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+    })
+    // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
+    await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
+    pool.add(await context.newPage())
+  }
+  await pool.onEach(boot)
 })
 
 after(async () => {
@@ -133,7 +139,7 @@ after(async () => {
 test('全58単元のページに「資料で学ぶ」があり、資料ごとの行が設問の数つきで並び、横にはみ出さない', async () => {
   assert.equal(junior.length, 58)
   const problems = []
-  for (const unit of junior) {
+  await pool.each(junior, async (unit) => {
     const sets = materialSets(unit.id)
     await open(meta.screens.unit, { unitId: unit.id })
     const rows = await page.locator('[data-subject-material-set]').evaluateAll((elements) => elements.map((element) => [element.getAttribute('data-subject-material-set'), element.innerText]))
@@ -147,15 +153,16 @@ test('全58単元のページに「資料で学ぶ」があり、資料ごとの
     const total = sets.reduce((sum, set) => sum + set.questionIds.length, 0)
     if (heading !== `資料で学ぶ（${sets.length}資料・${total}問）`) problems.push(`${unit.id}: 見出し「${heading}」`)
     await checkWidth(`${unit.id} の単元のページ`)
-  }
+  })
   assert.deepEqual(problems, [])
 })
 
 test('全1,001個の資料を開くと、資料が設問の上に1回だけ出て、設問には図をくり返さない', async () => {
   const problems = []
   let opened = 0
-  for (const unit of junior) {
-    for (const set of materialSets(unit.id)) {
+  const allSets = junior.flatMap((unit) => materialSets(unit.id).map((set) => [unit, set]))
+  await pool.each(allSets, async ([unit, set]) => {
+    {
       // 演習から演習へ直接移ると画面が作り直されないので、いったんポータルへ戻る。
       await open('portal')
       await open(meta.screens.practice, { unitId: unit.id, ids: [...set.questionIds], preserveOrder: true, size: set.questionIds.length, materialSet: set.id, title: '資料' })
@@ -172,7 +179,7 @@ test('全1,001個の資料を開くと、資料が設問の上に1回だけ出�
       if (opened % 50 === 0) { await checkWidth(`${set.id} の資料`); if (process.env.MATERIAL_SETS_TRACE) console.error(`資料 ${opened} ${set.id} ${new Date().toISOString()}`) }
       opened += 1
     }
-  }
+  })
   assert.equal(opened, 1001)
   assert.deepEqual(problems, [])
 })

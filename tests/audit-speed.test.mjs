@@ -326,10 +326,13 @@ test('持ち主の処理が消えた順番は取り上げる', async () => {
   assert.ok(Date.now() - started < 10_000)
 })
 
-test('全監査は段ごとの時間を出し、全監査・テスト・commit と push の前の確認は順番を待つ', () => {
+// commit と push の前の確認は、最初に順番を取らず、確認のテストが控えで済まずに流れるときだけ、そのテストが順番を取る
+// （2026-12-08、控えで済む確認がほかのセッションの全教材監査を最長54分待っていた。requests/2026-12-08-audit-commit-speed.json）。
+test('全監査は段ごとの時間を出し、全監査・テスト、commit と push の前の確認で実際に流すテストは順番を待つ', () => {
   assert.match(readFileSync('scripts/record-content-audit.mjs', 'utf8'), /acquireTestLock\('全教材監査'\)[\s\S]*⏱ 全教材監査の時間/)
   assert.match(readFileSync('scripts/run-tests.mjs', 'utf8'), /acquireTestLock\('テスト'\)\n  const env = \{/)
-  assert.match(readFileSync('scripts/check-requests.mjs', 'utf8'), /acquireTestLock\(mode\('git-commit'\)/)
+  assert.doesNotMatch(readFileSync('scripts/check-requests.mjs', 'utf8'), /acquireTestLock\(/)
+  assert.match(readFileSync('scripts/test-cache/preload.mjs', 'utf8'), /appendMiss\(MISS_LOG, owner, verdict\.reason\)\n    \}\n[\s\S]{0,400}if \(!process\.env\[LOCK_HELD_ENV\] && HEAVY_TEST\.test\(source\)\) acquireTestLock\(/)
 })
 
 test('CLAUDE.md に工程の決まり（関係するテストを先に・全監査は省かない・流し直した理由を見る）がある', () => {

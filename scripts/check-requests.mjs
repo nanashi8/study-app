@@ -5,7 +5,8 @@
 //                      （ほかのセッションの依頼は1行に畳む）。
 //   --edit           : src/・tests/・scripts/ のファイルを書き換える前。このセッションの開いている依頼がなければ止める。
 //   --stop           : 作業者がターンを終えようとしたとき。このセッションの依頼に「未」の条件が残っていれば終わらせない。
-//   --git-commit     : git commit の前（scripts/git-hooks/prepare-commit-msg。--no-verify でも飛ばない）。done にした条件の check とコミットの名前を確かめる。
+//   --git-commit     : git commit の前（scripts/git-hooks/prepare-commit-msg。--no-verify でも飛ばない）。そのコミットに入る依頼台帳の
+//                      done にした条件の check と、コミットの名前を確かめる（ほかの依頼の done は push の前に確かめる）。
 //   --git-pre-push   : git push の前（scripts/git-hooks/pre-push）。done にした条件の check と、push するコミットの名前、
 //                      main へ push するコミットの全教材監査台帳を確かめる。
 //   --report         : 開いている依頼と条件の一覧を表示する（人が読む用）。
@@ -205,6 +206,25 @@ function runCheck(command) {
   }
 }
 
+/**
+ * commit の前に確かめる依頼：そのコミットに入る依頼台帳（git がこれから記録する index にある変更）。
+ * 2026-12-08、commit のたびに全セッションの依頼の done（32件）を確かめ、コードのコミットだけで約8分、
+ * 載せ直し（rebase）でコミットを作り直すたびにまた約8分かかった。done を偽ってコミットしないための確認なので、
+ * コミットに入る台帳の条件だけを確かめる。ほかの依頼の done は、push の前（--git-pre-push）に全部確かめる。
+ */
+export function committedRequests(requests, stagedFiles, dir = relative(ROOT, REQUESTS_DIR)) {
+  const staged = new Set(stagedFiles)
+  return requests.filter((request) => staged.has(join(dir, request.file).split('\\').join('/')))
+}
+
+function stagedFiles() {
+  // 台帳の置き場所がリポジトリの外（テストの使い捨ての台帳）なら、コミットに入るかが分からないので全部を確かめる。
+  if (relative(ROOT, REQUESTS_DIR).startsWith('..')) return null
+  // git commit -- <path> のときは、git が一時の index を GIT_INDEX_FILE で渡す（そのままの env で読む）。
+  const result = spawnSync('git', ['diff', '--cached', '--name-only', '--no-renames'], { cwd: ROOT, encoding: 'utf8', timeout: 60 * 1000 })
+  return result.status === 0 ? result.stdout.split('\n').map((line) => line.trim()).filter(Boolean) : null
+}
+
 /** 開いている依頼の done にした条件のうち、確認コマンドが通らないもの。 */
 function doneCheckFailures(requests) {
   const failures = []
@@ -397,12 +417,14 @@ async function main() {
   }
 
   if (mode('git-commit') || mode('git-pre-push')) {
-    // ほかのセッションのテストと重ねない（scripts/test-cache/lock.mjs）。テストの使い捨てのリポジトリには道具がないので待たない。
-    const lock = join(ROOT, 'scripts/test-cache/lock.mjs')
-    if (existsSync(lock)) (await import(pathToFileURL(lock).href)).acquireTestLock(mode('git-commit') ? 'commit の前の確認' : 'push の前の確認')
+    // 機械全体の順番（scripts/test-cache/lock.mjs）は、ここでは取らない。確認コマンドのテストが控えで済まずに実際に流れるときだけ、
+    // そのテストが順番を取る（scripts/test-cache/preload.mjs）。2026-12-08、控えで8秒で終わる確認が、ほかのセッションの
+    // 全教材監査が終わるまで最長54分待っていた。
     if (existsSync(TEST_CACHE_STORE)) storeModule = await import(pathToFileURL(TEST_CACHE_STORE).href)
     const failures = problems.map((problem) => `台帳の誤り: ${problem}`)
-    failures.push(...doneCheckFailures(requests))
+    // commit の前は、そのコミットに入る依頼台帳だけ（committedRequests）。index が読めないときは全部を確かめる。
+    const staged = mode('git-commit') ? stagedFiles() : null
+    failures.push(...doneCheckFailures(staged ? committedRequests(requests, staged) : requests))
     const identity = projectIdentity()
     if (mode('git-commit')) {
       if (identity) failures.push(...commitIdentityProblems(identity))

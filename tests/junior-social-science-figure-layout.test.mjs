@@ -19,6 +19,7 @@ import { chromium } from 'playwright'
 import { ALL_SUBJECT_QUESTIONS, ALL_SUBJECT_UNITS, SUBJECTS } from '../src/data/subjects/index.js'
 import { tokenizeFigureText } from '../src/lib/subjectText.js'
 import { inspectSubjectFigures } from './subject-figure-inspect.mjs'
+import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
 
 const require = createRequire(import.meta.url)
 const { kanji: JOYO_KANJI } = require('joyo-kanji')
@@ -39,7 +40,9 @@ const FIGURE_QUESTIONS = ALL_SUBJECT_QUESTIONS.filter((question) => question.fig
 
 let vite
 let browser
-let page
+// 全単元・全問のループを何枚かのページで分けて流す（tests/parallel-pages.mjs）。page はいま動いている組のページ。
+const pool = pagePool()
+const page = pool.page
 let base
 
 const freePort = () => new Promise((resolve, reject) => {
@@ -140,10 +143,14 @@ before(async () => {
   await vite.listen()
   base = `http://127.0.0.1:${port}/`
   browser = await chromium.launch()
-  const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 })
-  // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
-  await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
-  page = await context.newPage()
+  // ページごとにコンテキストを分ける（学習の記録の保存先が別になる）。
+  for (let index = 0; index < PAGE_COUNT; index += 1) {
+    const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 })
+    // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
+    await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
+    pool.add(await context.newPage())
+  }
+  await pool.onEach(async () => {
   await page.goto(base)
   await page.waitForSelector('.study-app-content', { timeout: 60_000 })
   await page.evaluate(async () => {
@@ -153,6 +160,7 @@ before(async () => {
     const { useStore } = await import(moduleUrl('/src/store/useStore.js'))
     useStore.getState().setContentSetting(null, 'autoAdvanceCorrect', false)
     window.__figureTest = { store: useStore }
+  })
   })
 })
 
@@ -164,7 +172,7 @@ after(async () => {
 test('全102単元の要点の図で、文字が重ならず、図の外にはみ出さない（375px）', async () => {
   const problems = []
   let figures = 0
-  for (const unit of UNITS) {
+  await pool.each(UNITS, async (unit) => {
     await open(SUBJECTS[unit.subject].screens.unit, { unitId: unit.id })
     const root = `[data-subject-unit-page="${unit.id}"] [data-subject-unit-points]`
     await page.waitForSelector(root)
@@ -174,7 +182,7 @@ test('全102単元の要点の図で、文字が重ならず、図の外には�
       return !svg.parentElement.closest('svg') && rect.width >= 40 && rect.height >= 40
     }).length, root)
     problems.push(...await inspect(root, unit.id))
-  }
+  })
   assert.deepEqual(problems, [])
   // 表・流れ図・年表などは svg ではないので数えない（2026-09-30 に378、図表を充実させた 2026-10-01 に581）。
   assert.ok(ONLY.length || figures >= 581, `描いた図（svg）の数（${figures}）`)
@@ -185,28 +193,28 @@ test('図を使う全問の問題の図で、文字が重ならず、図の外�
   assert.ok(ONLY.length || questions.length >= 47, '図を使う問題の数')
   const problems = []
   // 演習は1回に10問までなので、教科ごとに10問ずつ開く。答えずに図だけを見て、次の問題へは画面を開き直して進む。
-  for (const question of questions) {
+  await pool.each(questions, async (question) => {
     await open('portal')
     await open(SUBJECTS[question.subject].screens.practice, { ids: [question.id], preserveOrder: true, title: '図の確認' })
     const root = `[data-subject-practice-question="${question.id}"]`
     await page.waitForSelector(root)
     problems.push(...await inspect(root, question.id))
-  }
+  })
   assert.deepEqual(problems, [])
 })
 
 test('全102単元の要点の図と、図を使う全問の問題の図で、描いた文字に読みがなが付く（辞書の語・常用漢字表にない字）', async () => {
   const problems = []
   let texts = 0
-  for (const unit of UNITS) {
+  await pool.each(UNITS, async (unit) => {
     await open(SUBJECTS[unit.subject].screens.unit, { unitId: unit.id })
     const root = `[data-subject-unit-page="${unit.id}"] [data-subject-unit-points]`
     await page.waitForSelector(root)
     const rows = await figureTexts(root)
     texts += rows.length
     problems.push(...readingProblems(rows, unit.id))
-  }
-  for (const question of FIGURE_QUESTIONS) {
+  })
+  await pool.each(FIGURE_QUESTIONS, async (question) => {
     await open('portal')
     await open(SUBJECTS[question.subject].screens.practice, { ids: [question.id], preserveOrder: true, title: '図の確認' })
     const root = `[data-subject-practice-question="${question.id}"]`
@@ -214,7 +222,7 @@ test('全102単元の要点の図と、図を使う全問の問題の図で、�
     const rows = await figureTexts(root)
     texts += rows.length
     problems.push(...readingProblems(rows, question.id))
-  }
+  })
   assert.deepEqual(problems, [])
   // 2026-10-01 に数えた、図の中の文字（svg の文字と、図の中の文）の数。
   assert.ok(ONLY.length || texts >= 32058, `確かめた図の中の文字の数（${texts}）`)

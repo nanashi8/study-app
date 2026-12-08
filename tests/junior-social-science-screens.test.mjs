@@ -32,6 +32,7 @@ import { SUBJECT_READINGS } from '../src/data/subjects/readings.js'
 import { tokenizeSubjectText } from '../src/lib/subjectText.js'
 import { contentQuizKey } from '../src/lib/contentProgress.js'
 import { creditDisplays } from './credit-display.mjs'
+import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTH = 375
@@ -39,7 +40,10 @@ const HEIGHT = 740
 
 let vite
 let browser
-let page
+// 全単元・全問の大きなループを何枚かのページで分けて流す（tests/parallel-pages.mjs）。page はいま動いている組のページ
+// （分けないテストでは1枚目）。
+const pool = pagePool()
+const page = pool.page
 let base
 const overflow = []
 
@@ -143,16 +147,19 @@ before(async () => {
   await vite.listen()
   base = `http://127.0.0.1:${port}/`
   browser = await chromium.launch()
-  const context = await browser.newContext({
-    viewport: { width: WIDTH, height: HEIGHT },
-    deviceScaleFactor: 2,
-    isMobile: true,
-    hasTouch: true,
-  })
-  // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
-  await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
-  page = await context.newPage()
-  await boot()
+  // ページごとにコンテキストを分ける（学習の記録の保存先が別になる）。
+  for (let index = 0; index < PAGE_COUNT; index += 1) {
+    const context = await browser.newContext({
+      viewport: { width: WIDTH, height: HEIGHT },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+    })
+    // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
+    await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
+    pool.add(await context.newPage())
+  }
+  await pool.onEach(boot)
 })
 
 after(async () => {
@@ -178,9 +185,10 @@ test('ポータルのタイルとメニューの教材の行から、社会・�
 
 test('全単元に「暗記」「演習」「要点を読む」の入口があり、押すとその単元の暗記カード・演習・ページが開く', async () => {
   let checked = 0
-  for (const subject of ['social', 'science']) {
+  const books = ['social', 'science'].flatMap((subject) => SUBJECTS[subject].books.map((book) => [subject, book]))
+  await pool.each(books, async ([subject, book]) => {
     const meta = SUBJECTS[subject]
-    for (const book of meta.books) {
+    {
       const units = subjectUnits(subject, book.id)
       await open(meta.screens.home, { book: book.id })
       const cards = await page.locator(`[data-subject-units="${book.id}"] [data-subject-unit]`).evaluateAll((elements) => elements.map((element) => element.getAttribute('data-subject-unit')))
@@ -220,14 +228,14 @@ test('全単元に「暗記」「演習」「要点を読む」の入口があ�
         checked += 1
       }
     }
-  }
+  })
   assert.equal(checked, ALL_SUBJECT_UNITS.length)
   // 中学の102単元と、高校の地理総合・歴史総合・地理探究・日本史探究の139単元（tests/high-school-social.test.mjs）。
   assert.equal(ALL_SUBJECT_UNITS.filter((unit) => !/^(gso|hso|gtk|jtk|phy|chm)-/.test(unit.id)).length, 102)
 })
 
 test('全単元のページに、めあて・要点（図）・重要語句・基礎／標準／入試の演習がそろい、横にはみ出さない', async () => {
-  for (const unit of ALL_SUBJECT_UNITS) {
+  await pool.each(ALL_SUBJECT_UNITS, async (unit) => {
     const meta = SUBJECTS[unit.subject]
     await open(meta.screens.unit, { unitId: unit.id })
     const shape = await page.evaluate((id) => {
@@ -266,7 +274,7 @@ test('全単元のページに、めあて・要点（図）・重要語句・�
     assert.deepEqual(shape.levels, Object.entries(questionsPerLevel(unit.book, unit.id)), `${unit.id}: 基礎・標準・入試の演習`)
     await checkWidth(`${unit.id}のページ`)
     await checkNoCredits(`${unit.id}のページ`)
-  }
+  })
 })
 
 // 2026-09-30 利用者「カタカナで読む名前も読みがなを付けなさい。」（requests/2026-09-30-subject-katakana-quality.json）
@@ -454,7 +462,7 @@ test('図を使う全問：問題に図が出て、答え合わせのあとに�
     return Array.from({ length: Math.ceil(all.length / 10) }, (_, index) => [subject, all.slice(index * 10, index * 10 + 10)])
   })
   assert.equal(decks.reduce((sum, [, list]) => sum + list.length, 0), questions.length)
-  for (const [subject, list] of decks) {
+  await pool.each(decks, async ([subject, list]) => {
     // 同じ演習の画面を続けて開くと前の結果が残るので、いったんポータルへ戻る。
     await open('portal')
     await open(SUBJECTS[subject].screens.practice, { ids: list.map((question) => question.id), preserveOrder: true, title: '図を読む演習' })
@@ -501,7 +509,7 @@ test('図を使う全問：問題に図が出て、答え合わせのあとに�
       await settle()
     }
     await page.waitForSelector('[data-subject-practice-result]')
-  }
+  })
 })
 
 test('メニューに出典の行がなく、出典の画面へ行けない', async () => {
