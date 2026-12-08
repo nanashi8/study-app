@@ -7,7 +7,7 @@
   "sessions": [
     "ec1811cd-75ba-4148-b806-cf50cd7abc5b"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "move-without-playing",
@@ -22,7 +22,8 @@
       "text": "全教材監査を通して main に push し、公開版で確かめる",
       "population": "公開版の共通の再生パネル",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "HEAD の clone で全教材監査を通し（audit exit 0・1291秒）、8755f316・84f43e33 を push（公開の処理は成功）。公開版の main の分割ファイルで、前へ・次へが再生中と読み直せない列のときだけ読み、ほかは stopped にして onIndexChange で移る形になっていることを確かめた。"
     }
   ]
 }
