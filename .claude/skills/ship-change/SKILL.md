@@ -29,6 +29,16 @@ bash scripts/ship-from-clone.sh -w <セッションの scratchpad> -m "コミッ
 - 作業ツリーの依頼台帳は、公開した版（`git show origin/main:requests/…`）に合わせる。
 - 報告は日本語で、条件ごとに母集団と達成数、やっていないことを書く。
 
+## 作業ツリーの main が origin からずれたとき
+
+clone から push していると、作業ツリーの main（HEAD）は古いまま残り、手元だけのコミットや「変わったファイル」が増えて見える（2026-12-09、手元だけのコミット4つ・差95ファイル）。そろえる前に必ず次を調べる。
+
+1. 手元だけのコミット（`git cherry -v origin/main HEAD`）の中身が origin にあるか。`-` は同じ中身がある。`+` は同じ題のコミット（`git log origin/main --grep=<題> -F`）を探し、なければ push されていない作業なので、そろえずに持ち主に知らせる。
+2. 差のあるファイルごとに、作業ツリー・手元の HEAD・origin の3つを比べて分ける。作業ツリーが origin と同じ／手元の HEAD のまま（origin が新しい）／origin の過去の版と同じ、なら失うものはない。手元だけで変えたものがあれば、それは持ち主の未コミットの作業なので、そろえずに残す。
+3. そろえる前の main を `git update-ref refs/backup/<日付>/local-main HEAD` で残し、origin の版にするファイルの中身を scratchpad に写す。
+4. `git reset -q origin/main`（作業ツリーには触れない）のあと、調べたあとに中身が変わっていないファイルだけを `git checkout -- <ファイル>` で origin の版にする（ほかのセッションが今まさに書いているかもしれない）。
+5. `git stash` の中身は持ち主のものなので触れない。
+
 ## してはいけないこと
 
 - 共有の作業ツリーで `git stash`・`git add -A`・`git commit`（パス指定なし）をしない。ほかのセッションの変更を巻き込む。

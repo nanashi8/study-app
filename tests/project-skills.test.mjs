@@ -74,3 +74,11 @@ test('CPU を食い続けるプロセス（macOS の WebKit など）の調べ�
   assert.match(text, /利用者に知らせて止めてよいか聞く/)
   assert.match(text, /kill <pid>/)
 })
+
+// 2026-12-09、clone から push し続けて作業ツリーの main が古いまま残った（手元だけのコミット4つ・差95ファイル）。
+test('作業ツリーの main が origin からずれたときの調べ方とそろえ方が、公開まで通すスキルに書いてある', () => {
+  const text = read(`${SKILLS_DIR}/ship-change/SKILL.md`)
+  for (const step of ['git cherry -v origin/main HEAD', '作業ツリー・手元の HEAD・origin の3つを比べて分ける', 'git update-ref refs/backup/<日付>/local-main HEAD', 'git reset -q origin/main', '調べたあとに中身が変わっていないファイルだけ', 'git stash']) {
+    assert.ok(text.includes(step), step)
+  }
+})

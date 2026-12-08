@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-09-sync-worktree-main",
+  "title": "手元の作業ツリーの main を origin/main にそろえる（未コミットの作業は1つも失わない）",
+  "asked": [
+    "残っていることをやりなさい。"
+  ],
+  "sessions": [
+    "ec1811cd-75ba-4148-b806-cf50cd7abc5b"
+  ],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "main-synced",
+      "text": "手元の main（HEAD）を origin/main にそろえ、作業ツリーで手元だけで変えた内容は1つも失わない。手元だけのコミットは中身が origin にあることを確かめ、そろえる前の main は控えの参照に残す",
+      "population": "手元の HEAD と origin/main の差・作業ツリーの未コミットの変更・追跡していないファイルの全部（2026-12-09 に95ファイル）と、手元だけのコミット4つ",
+      "check": "node --test tests/project-skills.test.mjs",
+      "status": "done",
+      "progress": "手元だけのコミット4つ：6601d9bc・2c906e0c は同じ中身が origin にあり（git cherry）、1389cf15・4f3273b8 は同じ題のコミット（841c08df・833830a8）として origin に入っていた。差のある95ファイルを、作業ツリー・手元の HEAD・origin の3つで比べて分けた：71は作業ツリーが origin と同じ、23は手元の HEAD のまま origin が新しい、1（learner-japanese-review.json）は origin の過去の版 43515791 と同じ。手元だけで変えたものは0件。そろえる前の main を refs/backup/2026-12-09/local-main に残し、24ファイルの中身を scratchpad に写してから、HEAD を origin/main（0f4c5603）へ動かし、調べたあとに変わっていないことを確かめた24ファイル（作業ツリーにあった17と、origin で足された7）を origin の版にした。作業ツリーに残る違いはこの依頼台帳だけ。stash@{0}（high-common-test-expand、ほかのセッションのもの）には触れていない。 閉じた依頼の check はテストにする決まりなので、閉じるときに check を、そろえ方がスキルに書いてあることを確かめるテストへ変えた（そろえた状態は上の git の確認で通るのを確かめた）。"
+    },
+    {
+      "id": "procedure-written",
+      "text": "作業ツリーの main が origin からずれたときの調べ方とそろえ方を、スキル ship-change に書く",
+      "population": "スキル ship-change",
+      "check": "node --test tests/project-skills.test.mjs",
+      "status": "done",
+      "progress": "スキル ship-change に「作業ツリーの main が origin からずれたとき」の5つの手順（手元だけのコミットの中身・3つを比べて分ける・控えの参照と写し・reset のあと変わっていないファイルだけ戻す・stash に触れない）を書き、tests/project-skills.test.mjs で守る。"
+    }
+  ]
+}
