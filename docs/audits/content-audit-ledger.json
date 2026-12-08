@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-08T03:57:26.510Z",
+  "auditedAt": "2026-12-08T05:19:54.283Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "22deaef085866c48297a8d198c2c11f81d867e80c569cd701b1a0c4434a92d67",
+    "sha256": "b80c7a763ea7287b6fd47c5ef3b4e42aa9329ee759014be8768987a9850dd908",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -458,6 +458,7 @@
       "tests/social-term-furigana-screen.test.mjs",
       "tests/social-term-furigana.test.mjs",
       "tests/social-truth-audit.test.mjs",
+      "tests/speech-move-stopped.test.mjs",
       "tests/speech-settings-menu.test.mjs",
       "tests/srs-maintenance-review.test.mjs",
       "tests/study-card-ring.test.mjs",
