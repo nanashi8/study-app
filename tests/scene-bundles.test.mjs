@@ -124,7 +124,8 @@ test('場面の束は長文一覧から開き、読解の準備でも本文の�
   const list = read('src/screens/ReadingList.jsx')
   assert.match(list, /data-scene-bundles-entry/)
   assert.match(list, /navigate\('sceneBundles'\)/)
-  assert.match(list, /場面の束 \{sceneBundleCount\}/)
+  // 長文のカードの「場面の束◯」は、利用者の指示で出さない（requests/2026-12-08-reading-svoc-rows.json）。
+  assert.doesNotMatch(list, /場面の束 \{sceneBundleCount\}/)
 
   const screen = read('src/screens/SceneBundles.jsx')
   assert.match(screen, /role="tablist" aria-label="級を選ぶ"/)

@@ -1,5 +1,6 @@
 // 基礎長文の「準備して読む」「本文から読む」と読解の準備の確認（依頼台帳 requests/2026-10-29-basic-reading-prep.json）。
-//   入口   … 級ごとの長文一覧で、全50本に「準備して読む」「本文から読む」が並び、それぞれ準備・本文を開く。
+//   入口   … 級ごとの長文一覧で、全50本のタイトルを押すと本文を②語句の段で開く（2026-12-08 にボタンを廃止。
+//            requests/2026-12-08-reading-svoc-rows.json）。準備は読む画面の①の段。
 //            本文の画面には、長文と同じく準備（単語・熟語・表現）と読解ルールへの入口があり、単語・熟語の欄は準備へ移した。
 //   ルール … 準備に、テーマと文章の種類に合わせた読み方（説明と、問題で学ぶ3ルールの手順）と、
 //            問題で学ぶ3ルール・本文の文で使うルールを段ごとに紹介する。
@@ -177,19 +178,19 @@ test('全50本で、本文の文と問題で使う読解ルールを段の順に
   }
 })
 
-test('級ごとの長文一覧で、全50本に「準備して読む」「本文から読む」が並び、それぞれ準備と本文を開く', async () => {
+// 2026-12-08、「準備して読む」「本文から読む」のボタンを廃止し、タイトルを押すと②語句の段で開く
+// （requests/2026-12-08-reading-svoc-rows.json）。準備は読む画面の①の段から開ける。
+test('級ごとの長文一覧で、全50本のタイトルを押すと本文を②語句の段で開き、①の段で準備を開ける', async () => {
   let checked = 0
   for (const level of BASIC_READING_LEVEL_IDS) {
     for (const passage of basicReadingPassagesForLevel(level)) {
       await open('basicReading', { level })
       const card = page.locator(`[data-basic-reading-passage="${passage.id}"]`)
-      await card.locator('[data-basic-reading-start="prep"]').click()
-      await waitScreen('basicReadingPrep')
-      assert.equal((await current()).params.passageId, passage.id)
-      await open('basicReading', { level })
-      await page.locator(`[data-basic-reading-passage="${passage.id}"] [data-basic-reading-start="direct"]`).click()
+      assert.equal(await card.locator('[data-basic-reading-start]').count(), 0, `${passage.id}: 準備して読む・本文から読むのボタンが残っている`)
+      await card.locator(`[data-basic-reading-open="${passage.id}"]`).click()
       await waitScreen('basicReadingLesson')
       assert.equal((await current()).params.passageId, passage.id)
+      await page.waitForSelector('[data-reading-layered="words"]')
       // 本文の画面（②）：単語・熟語の欄はなく、画面下部の①で準備の段へ移れる（2026-12-07、準備は同じ画面の①の段）。
       assert.equal(await page.locator('[data-basic-reading-vocabulary]').count(), 0, `${passage.id}: 本文の画面に単語の欄が残っている`)
       await page.click('[data-reading-step-tab="prep"]')

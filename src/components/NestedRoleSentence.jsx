@@ -1,18 +1,23 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { tokenize } from '../lib/text.js'
 import { nestedRolePieces } from '../lib/nested-role-layout.js'
 import { PARALLEL_STACK_STYLE, layoutParallel } from '../lib/structure-parallel-layout.js'
 import { PARALLEL_LINE_CLASS } from './StructureDiagram.js'
 import { cx } from './ui.jsx'
 
-// ④文型：文の入れ子を、英語の語句の真下に外側から1段ずつの役割の線で示し、いちばん下に直訳を置く。
-// （2026-12-08 利用者の依頼「文型の入れ子構造を解説するようにしなさい」「できるだけ詰めて見やすく」）
-//   The class  found      (that  a list <of ideas>  was  often  helpful).
-//   S───────   V──────    O that節─────────────────────────────────────
-//                         接──   S──────────────    V──  M────  C──────
-//   クラスは    わかりました  アイデアの一覧は〜ということが   しばしば役に立った
+// ④文型：まず文全体の構造（主節の要素）だけを、1つの語に1本の役割の線で示し、語句の下に直訳を置く。
+// 中に節・句を持つ要素（名前に ▸）は、下線を押すとその部分がその中の文型（接・S・V・O・C・M）に切り替わり、
+// 開いた要素は薄い地と「▾ O that節」の札で示す（札を押すと閉じる）。内側の節・句も同じく押して開ける。
+// （2026-12-08 利用者の依頼「線は重複させずに、入れ子の解説で分解しなさい」「下線をタップすると入れ子の文型に
+//   切り替わるようにできるか」「まず全体の構造を表示し、節の中はタップで切り替えて詳細を表示する」）
+//   はじめ：  The class  found   (that a list <of ideas> was often helpful).
+//             S────────  V─────  O that節 ▸─────────────────────────────────
+//   O を押す：                   ▾ O that節
+//             The class  found   (that  a list <of ideas>  was  often  helpful).
+//             S────────  V─────  接──   S──────────────    V──  M修飾語 C──────
+//             クラスは   わかりました  アイデアの一覧は〜ということが  しばしば役に立った
 // 語句の区切りは③直訳と同じ（直訳の台帳）。and・or・but の並びは前と同じく改行して縦にそろえる。
-// 作りは src/lib/nested-role-layout.js。
+// 語ごとの入れ子の段は src/lib/nested-role-layout.js。
 
 const ROLE_STYLE = Object.freeze({
   S: ['border-emerald-500', 'text-emerald-700'],
@@ -31,6 +36,15 @@ const ROLE_STYLE = Object.freeze({
   真O: ['border-sky-500', 'text-sky-700'],
 })
 const roleStyle = (role) => ROLE_STYLE[role] ?? ['border-brand-400', 'text-brand-700']
+// 開いた要素の地の色（外側の役割の色を薄く）。
+const ROLE_TINT = Object.freeze({
+  S: 'bg-emerald-50', 真S: 'bg-emerald-50', 仮S: 'bg-emerald-50',
+  V: 'bg-rose-50',
+  O: 'bg-sky-50', O1: 'bg-sky-50', O2: 'bg-cyan-50', 真O: 'bg-sky-50', 仮O: 'bg-sky-50',
+  C: 'bg-amber-50',
+  M: 'bg-violet-50',
+})
+const roleTint = (role) => ROLE_TINT[role] ?? 'bg-slate-50'
 
 const OPENING_QUOTES = new Set(['“', '‘'])
 // 語の間のすき間（語の右に空け、同じ要素の線はすき間の下もつなぐ）。
@@ -100,6 +114,14 @@ function countRowWords(row) {
  */
 export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', onWord, activeKey = null }) {
   const boxRef = useRef(null)
+  // 開いている要素（nested-role-layout.js の段の id）。はじめは文全体の構造だけ。
+  const [open, setOpen] = useState(() => new Set())
+  const toggle = (id) => setOpen((current) => {
+    const next = new Set(current)
+    if (next.has(id)) next.delete(id)
+    else next.add(id)
+    return next
+  })
   // 行の終わり近くで始まる節・句の名前（M 副詞節（条件）など）は右の端を越えることがある。越える分だけ左へずらす。
   useLayoutEffect(() => {
     const box = boxRef.current
@@ -124,9 +146,28 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', o
   // 直訳は、語句の最後の語があるまとまりの下に1回だけ置く（並びの改行で語句が分かれても重ねない）。
   const lastWordOfPhrase = new Map()
   for (const piece of wordPieces) lastWordOfPhrase.set(piece.phrase, piece.word)
-  const sameElement = (a, b, depth) => Boolean(a && b && a.levels[depth] && a.levels[depth].id === b.levels[depth]?.id)
+  // その語で見せる段：外側から、開いている要素の内側へ進む。shown は線を引く要素、opened は開いている外側の要素。
+  const shownPath = (piece) => {
+    let depth = 0
+    while (open.has(piece.levels[depth]?.id) && piece.levels[depth + 1]) depth += 1
+    return { role: piece.levels[depth] ?? null, depth, opened: piece.levels.slice(0, depth) }
+  }
+  // 中にさらに要素を持つ要素（押すと中の文型に切り替えられる）。
+  const expandable = new Set()
+  for (const piece of wordPieces) {
+    piece.levels.forEach((level, depth) => {
+      if (piece.levels[depth + 1]) expandable.add(level.id)
+    })
+  }
+  const sameShown = (a, b) => Boolean(a && b && shownPath(a).role && shownPath(a).role.id === shownPath(b).role?.id)
+  const startsAt = (piece, level) => !wordPieces[piece.word - 1]?.levels.some((other) => other.id === level.id)
+  // 見えている開いた要素があるか（閉じた外側の中で開いたままの要素は数えない）。
+  const anyOpen = open.size > 0 && wordPieces.some((piece) => {
+    const path = shownPath(piece)
+    return path.opened.length > 0 || Boolean(path.role && open.has(path.role.id))
+  })
 
-  const renderColumn = (column, columnIndex, cell, labeled) => {
+  const renderColumn = (column, columnIndex, cell, hasHeader) => {
     const { piece } = column
     const token = tokenize(piece.text).find((item) => item.word)
     const lastInCell = columnIndex === cell.columns.length - 1
@@ -137,8 +178,55 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', o
       ((column.attached || /['’]$/.test(column.pre)) && /^(?:s|ll|ve|re|m|d)$/i.test(piece.text))
     // 次の語がすき間なしで続くときは、語の右にすき間を空けない。
     const gap = !lastInCell && !column.joined
+    const { role, opened: outer } = shownPath(piece)
+    // 開いている要素の線が残る語（The students など）も、その要素の中にいる。
+    const opened = role && open.has(role.id) ? [...outer, role] : outer
+    // この語から始まる、開いている要素（札を語の上に置く）。
+    const openedHere = opened.filter((level) => startsAt(piece, level))
+    const tint = opened.length ? roleTint(opened.at(-1).role) : ''
+    const openedOf = (other) => {
+      const path = shownPath(other)
+      return path.role && open.has(path.role.id) ? [...path.opened, path.role] : path.opened
+    }
+    const inOpenNext = Boolean(nextInCell && opened.length && opened.at(-1).id === openedOf(nextInCell).at(-1)?.id)
+    const [line, text] = role ? roleStyle(role.role) : ['', '']
+    const start = Boolean(role) && !sameShown(before, piece)
+    // 要素の終わり（次の語が別の要素）では、語の間のすき間に線を引かない。
+    const end = gap && !sameShown(piece, nextInCell)
+    // 1語の要素（often の M 修飾語など）は、名前の幅だけ語の列を広げて、隣の要素の名前と重ねない。
+    const single = start && role.words === 1
+    // 開いている要素の線が残る語（関係詞節が付く名詞 The students など、内側の節・句に入らない語）は、押しても開かない。
+    const canOpen = Boolean(role) && expandable.has(role.id) && !open.has(role.id)
+    // 開いている要素の線が残る語（先行詞 a fact など）は、札に節の名前があるので、線には役割の記号だけを書く。
+    const label = !role ? '' : open.has(role.id) ? role.code : `${role.label}${canOpen ? ' ▸' : ''}`
     return (
-      <span key={piece.word} className="inline-flex flex-col" data-nested-word={piece.word}>
+      <span
+        key={piece.word}
+        className={cx('inline-flex flex-col', tint, tint && !inOpenNext && 'rounded-r', tint && openedHere.length && 'rounded-l')}
+        data-nested-word={piece.word}
+        data-nested-max={piece.levels.length - 1}
+      >
+        {hasHeader && (
+          <span className="relative block h-[14px]">
+            {openedHere.length > 0 && (
+              // 開いている要素の札。押すと閉じて、外側の文型に戻る。
+              <span className="absolute left-0 top-0 z-[1] flex gap-0.5 whitespace-nowrap">
+                {openedHere.map((level) => (
+                  <button
+                    key={level.id}
+                    type="button"
+                    onClick={() => toggle(level.id)}
+                    className={cx('rounded px-0.5 text-[9px] font-black leading-[13px] active:bg-white', roleStyle(level.role)[1])}
+                    aria-label={`${level.label}を閉じて外側の文型に戻す`}
+                    data-nested-close={level.code}
+                  >
+                    ▾ {level.label}
+                  </button>
+                ))}
+              </span>
+            )}
+          </span>
+        )}
         <span lang="en" className={cx('whitespace-nowrap text-[15px] leading-snug text-ink', gap && WORD_GAP)}>
           {column.pre}
           {contraction || !token ? (
@@ -166,56 +254,60 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', o
           {/* 語の間は余白で空けるので、読み上げ・文字のコピー用の空白は見えないように置く。 */}
           {gap && <span className="sr-only"> </span>}
         </span>
-        {labeled.map((tall, level) => {
-          const role = piece.levels[level]
-          const height = tall ? 'h-[12px]' : 'h-[4px]'
-          if (!role) return <span key={level} className={height} aria-hidden="true" />
-          const [line, text] = roleStyle(role.role)
-          const start = !sameElement(before, piece, level)
-          // 要素の終わり（次の語が別の要素）では、語の間のすき間に線を引かない。
-          const end = gap && !sameElement(piece, nextInCell, level)
-          // 1語の要素（often の M 修飾語など）は、名前の幅だけ語の列を広げて、隣の要素の名前と重ねない。
-          const single = start && role.words === 1
-          return (
-            <span
-              key={level}
-              className={cx('relative block', height, tall ? 'border-b-2' : 'border-b opacity-60', line, end && LINE_GAP, single && 'pr-1')}
-              data-nested-role={start ? role.code : undefined}
-              data-nested-level={level}
-              data-nested-name={start && role.modifierName ? role.modifierName : undefined}
-              data-nested-text={start ? role.text : undefined}
-            >
-              {start && (
-                // 2語以上の要素の名前は、語の幅を押し広げないよう線の上に重ねる（同じ要素の続きの語の上にはみ出してよい）。
-                <span
-                  className={cx(
-                    'whitespace-nowrap text-[9px] font-black leading-none',
-                    single ? 'block pl-px pt-[2px]' : 'absolute bottom-[1px] left-px z-[1]',
-                    text,
-                  )}
-                  data-nested-role-label
-                >
-                  {role.label}
-                </span>
-              )}
-            </span>
-          )
-        })}
+        {role ? (
+          <span
+            role={canOpen ? 'button' : undefined}
+            tabIndex={canOpen && start ? 0 : undefined}
+            onClick={canOpen ? () => toggle(role.id) : undefined}
+            onKeyDown={canOpen ? (event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return
+              event.preventDefault()
+              toggle(role.id)
+            } : undefined}
+            aria-label={canOpen && start ? `${role.label}の中の文型を見る` : undefined}
+            className={cx(
+              'relative block h-[12px] border-b-2',
+              line,
+              end && LINE_GAP,
+              single && 'pr-1',
+              canOpen && 'cursor-pointer border-dashed active:opacity-60',
+            )}
+            data-nested-role={start ? role.code : undefined}
+            data-nested-level={shownPath(piece).depth}
+            data-nested-name={start && role.modifierName ? role.modifierName : undefined}
+            data-nested-text={start ? role.text : undefined}
+            data-nested-toggle={canOpen ? role.id : undefined}
+          >
+            {start && (
+              // 2語以上の要素の名前は、語の幅を押し広げないよう線の上に重ねる（同じ要素の続きの語の上にはみ出してよい）。
+              <span
+                className={cx(
+                  'whitespace-nowrap text-[9px] font-black leading-none',
+                  single ? 'block pl-px pt-[2px]' : 'absolute bottom-[1px] left-px z-[1]',
+                  text,
+                )}
+                data-nested-role-label
+              >
+                {label}
+              </span>
+            )}
+          </span>
+        ) : (
+          <span className="block h-[12px]" aria-hidden="true" />
+        )}
       </span>
     )
   }
 
   const renderCell = (cell, key) => {
-    const depth = Math.max(0, ...cell.columns.map((column) => column.piece.levels.length))
-    // この語句の中で始まる要素がある段だけ、名前を書く高さを取る。前の語句から続くだけの段は細く低い線にして詰める。
-    const labeled = Array.from({ length: depth }, (_, level) => cell.columns.some(({ piece }) =>
-      piece.levels[level] && !sameElement(wordPieces[piece.word - 1], piece, level)))
+    // 文のどこかが開いていれば、すべての語句の上に札の段を取る（同じ行の英語の高さをそろえる）。
+    const hasHeader = anyOpen
     const last = cell.columns.at(-1).piece
     const ja = layout.literalOk && lastWordOfPhrase.get(cell.phrase) === last.word ? literal[cell.phrase]?.ja : ''
     return (
       <span key={key} className="inline-flex max-w-full flex-col" data-nested-phrase={cell.phrase ?? ''}>
         <span className="flex flex-wrap items-start">
-          {cell.columns.map((column, columnIndex) => renderColumn(column, columnIndex, cell, labeled))}
+          {cell.columns.map((column, columnIndex) => renderColumn(column, columnIndex, cell, hasHeader))}
         </span>
         {ja && (
           <span lang="ja" className="mt-0.5 text-[12px] font-bold leading-snug text-brand-700" data-reading-literal-ja>
@@ -285,7 +377,8 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', o
       className="flex flex-wrap items-start gap-x-2 gap-y-1.5"
       data-nested-role-sentence
       data-nested-depth={layout.depth}
-      aria-label="文の入れ子のS・V・O・C・Mと直訳"
+      data-nested-open={open.size}
+      aria-label="文の構造のS・V・O・C・Mと直訳。下線を押すと節・句の中の文型"
     >
       {renderRow(row, 'n')}
     </div>

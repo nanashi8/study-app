@@ -160,7 +160,7 @@ test('級を押すと、その級の10本の長文が並び、押すとその長
     assert.deepEqual(ids, basicReadingPassagesForLevel(level).map((passage) => passage.id), `${level}級`)
     await checkWidth(`${level}級の長文の一覧`)
     const first = basicReadingPassagesForLevel(level)[0]
-    await page.click(`[data-basic-reading-passage="${first.id}"] [data-basic-reading-start="direct"]`)
+    await page.click(`[data-basic-reading-open="${first.id}"]`)
     await waitScreen('basicReadingLesson')
     assert.equal((await current()).params.passageId, first.id)
   }

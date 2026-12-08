@@ -1,14 +1,13 @@
 import { useStore } from '../store/useStore.js'
 import { ALL_PASSAGES } from '../data/passages.js'
 import { READING_LEVELS, getLevel } from '../data/levels.js'
-import { getReadingStudy, passageWordCount } from '../data/reading-study.js'
 import { READING_RULE_PHASES } from '../data/reading-rules.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
-import { Button, Card, Chip } from '../components/ui.jsx'
+import { Card, Chip } from '../components/ui.jsx'
 import { LearningStatusBars } from '../components/LearningStatusBars.jsx'
 import { summarizeCompletionItems } from '../lib/contentProgress.js'
-import { Check, ArrowRight, Book, Cards } from '../components/Icons.jsx'
-import { SCENE_BUNDLE_SUMMARY, sceneBundlesForPassage } from '../lib/sceneBundles.js'
+import { Check, ArrowRight, Cards } from '../components/Icons.jsx'
+import { SCENE_BUNDLE_SUMMARY } from '../lib/sceneBundles.js'
 
 const levelOrder = Object.fromEntries(READING_LEVELS.map((l, i) => [l.id, i]))
 const sorted = [...ALL_PASSAGES].sort((a, b) => {
@@ -33,7 +32,7 @@ export function ReadingListScreen() {
     <div className="pb-6">
       <ScreenHeader
         title="長文を読む"
-        subtitle={`全${ALL_PASSAGES.length}題。準備を飛ばして本文からも始められます`}
+        subtitle={`全${ALL_PASSAGES.length}題。タイトルを押すと本文の語句の段から読めます`}
       />
       <div className="space-y-3 px-4">
         <Card className="overflow-hidden border border-brand-200" data-return-row="readingRules">
@@ -89,11 +88,22 @@ export function ReadingListScreen() {
         {sorted.map((p) => {
           const level = getLevel(p.level)
           const done = readingsDone.includes(p.id)
-          const { words, phrases } = getReadingStudy(p)
-          const sceneBundleCount = sceneBundlesForPassage(p.id).length
           return (
             <Card key={p.id} className="overflow-hidden" data-return-row={p.id}>
-              <div className="flex items-center gap-3 p-4">
+              {/* タイトル（カードの上の部分）を押すと、本文を②語句の段で開く（2026-12-08。準備から読むボタンと本文から始めるボタンはなくした）。 */}
+              <div
+                role="button"
+                tabIndex={0}
+                className="flex cursor-pointer items-center gap-3 p-4 transition-colors active:bg-brand-50"
+                data-reading-open={p.id}
+                aria-label={`${p.titleJa}を読む`}
+                onClick={() => navigate('reader', { passageId: p.id, readingView: 'words' })}
+                onKeyDown={(event) => {
+                if (event.key !== 'Enter' && event.key !== ' ') return
+                event.preventDefault()
+                navigate('reader', { passageId: p.id, readingView: 'words' })
+              }}
+              >
                 <span
                   className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl"
                   style={{ backgroundColor: `${level.color}22` }}
@@ -123,44 +133,12 @@ export function ReadingListScreen() {
                       </span>
                     ))}
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold text-ink/40">
-                    <span className="inline-flex whitespace-nowrap items-center gap-0.5">
-                      <Book size={12} /> 本文 {passageWordCount(p)}語
-                    </span>
-                    <span className="whitespace-nowrap">・ 必須語彙等 {words.length + phrases.length}項目</span>
-                    {sceneBundleCount > 0 && (
-                      <span className="whitespace-nowrap">・ 場面の束 {sceneBundleCount}</span>
-                    )}
-                    {done && (
-                      <span className="inline-flex whitespace-nowrap items-center gap-0.5 text-emerald-600">
-                        <Check size={12} /> 読了
-                      </span>
-                    )}
-                  </div>
+                  {done && (
+                    <div className="mt-1 flex items-center gap-0.5 text-[11px] font-bold text-emerald-600">
+                      <Check size={12} /> 読了
+                    </div>
+                  )}
                 </div>
-              </div>
-              <div className="grid grid-cols-2 gap-2 border-t border-brand-100 bg-brand-50/40 p-3">
-                <Button
-                  full
-                  size="sm"
-                  variant="secondary"
-                  className="min-h-12"
-                  data-reading-start="prep"
-                  aria-label={`${p.titleJa}の読解の準備をする`}
-                  onClick={() => navigate('readingPrep', { passageId: p.id })}
-                >
-                  準備して読む
-                </Button>
-                <Button
-                  full
-                  size="sm"
-                  className="min-h-12"
-                  data-reading-start="direct"
-                  aria-label={`${p.titleJa}の本文から読む`}
-                  onClick={() => navigate('reader', { passageId: p.id })}
-                >
-                  本文から読む
-                </Button>
               </div>
             </Card>
           )

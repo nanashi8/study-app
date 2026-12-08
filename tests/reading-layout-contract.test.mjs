@@ -49,14 +49,13 @@ test('長文の本文は窓を開かず、段の切り替えを画面下部に�
   assert.match(steps, /createPortal\(bar, readingStepsSlot\)/)
 })
 
-test('長文一覧では準備を任意にし、各本文へ直接進める', () => {
+// 2026-12-08、「準備して読む」「本文から読む」のボタンを廃止し、タイトルを押すと②語句の段で開く
+// （requests/2026-12-08-reading-svoc-rows.json）。準備は読む画面の①の段から開ける。
+test('長文一覧では、タイトルを押すと本文を②語句の段で開く', () => {
   const list = read('../src/screens/ReadingList.jsx')
 
-  assert.match(list, /準備を飛ばして本文からも始められます/)
-  assert.match(list, /data-reading-start="prep"/)
-  assert.match(list, /準備して読む/)
-  assert.match(list, /navigate\('readingPrep', \{ passageId: p\.id \}\)/)
-  assert.match(list, /data-reading-start="direct"/)
-  assert.match(list, /本文から読む/)
-  assert.match(list, /navigate\('reader', \{ passageId: p\.id \}\)/)
+  assert.match(list, /タイトルを押すと本文の語句の段から読めます/)
+  assert.match(list, /data-reading-open=\{p\.id\}/)
+  assert.match(list, /navigate\('reader', \{ passageId: p\.id, readingView: 'words' \}\)/)
+  assert.doesNotMatch(list, /data-reading-start|準備して読む|本文から読む/)
 })

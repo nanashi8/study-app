@@ -12,7 +12,6 @@ import {
 } from '../data/basic-reading/index.js'
 import { getLevel } from '../data/levels.js'
 import { READING_RULES_BY_ID } from '../data/reading-rules.js'
-import { basicReadingLevelWords, basicReadingPhrases, basicReadingWordCount } from '../lib/basicReading.js'
 import {
   contentQuizKey,
   normalizeContentQuizResults,
@@ -20,9 +19,9 @@ import {
   summarizeQuizItems,
 } from '../lib/contentProgress.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
-import { Button, Card, Chip } from '../components/ui.jsx'
+import { Card, Chip } from '../components/ui.jsx'
 import { LearningStatusBars } from '../components/LearningStatusBars.jsx'
-import { ArrowRight, Book, Check } from '../components/Icons.jsx'
+import { ArrowRight, Check } from '../components/Icons.jsx'
 
 // 長文1本の結果：読み終えたか、ルールの問題の直近の正解数。
 function passageResult(passage, readingsDone, quizResults) {
@@ -57,7 +56,7 @@ function LevelList({ navigate, readingsDone, quizResults }) {
         <ol className="mt-2 grid gap-1.5">
           {[
             '自分に合う級を選び、長文を1本選ぶ。',
-            '「準備して読む」で、テーマの読み方・読解ルールと、本文に出る単語・熟語を確かめてから読む。すぐ読むときは「本文から読む」。',
+            '長文のタイトルを押すと、本文を語句の段から読める。①準備の段で、テーマの読み方・読解ルールと、本文に出る単語・熟語を確かめてから読むこともできる。',
             'ルールを使って3問を解き、答え合わせで、この本文での使い方を確かめる。',
           ].map((text, index) => (
             <li key={text} className="flex gap-2 text-xs font-bold leading-relaxed text-ink/65">
@@ -152,7 +151,20 @@ function PassageList({ levelId, navigate, readingsDone, quizResults }) {
         const result = passageResult(passage, readingsDone, quizResults)
         return (
           <Card key={passage.id} className="overflow-hidden" data-return-row={passage.id} data-basic-reading-passage={passage.id}>
-            <div className="flex items-start gap-3 p-4">
+            {/* タイトル（カードの上の部分）を押すと、本文を②語句の段で開く（2026-12-08。準備から読むボタンと本文から始めるボタンはなくした）。 */}
+            <div
+              role="button"
+              tabIndex={0}
+              className="flex cursor-pointer items-start gap-3 p-4 transition-colors active:bg-brand-50"
+              data-basic-reading-open={passage.id}
+              aria-label={`${passage.titleJa}を読む`}
+              onClick={() => navigate('basicReadingLesson', { passageId: passage.id, readingView: 'words' })}
+              onKeyDown={(event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return
+              event.preventDefault()
+              navigate('basicReadingLesson', { passageId: passage.id, readingView: 'words' })
+              }}
+            >
               <span
                 className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl"
                 style={{ backgroundColor: `${level.color}22` }}
@@ -172,39 +184,12 @@ function PassageList({ levelId, navigate, readingsDone, quizResults }) {
                     </span>
                   ))}
                 </div>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold text-ink/40">
-                  <span className="inline-flex items-center gap-0.5 whitespace-nowrap"><Book size={12} /> 本文 {basicReadingWordCount(passage)}語</span>
-                  <span className="whitespace-nowrap">・ 単語・熟語 {basicReadingLevelWords(passage).length + basicReadingPhrases(passage).length}項目</span>
-                  {result.done && (
-                    <span className="inline-flex items-center gap-0.5 whitespace-nowrap text-emerald-600">
-                      <Check size={12} /> 正解 {result.correct}/{result.total}問
-                    </span>
-                  )}
-                </div>
+                {result.done && (
+                  <div className="mt-1.5 flex items-center gap-0.5 text-[11px] font-bold text-emerald-600">
+                    <Check size={12} /> 正解 {result.correct}/{result.total}問
+                  </div>
+                )}
               </div>
-            </div>
-            <div className="grid grid-cols-2 gap-2 border-t border-brand-100 bg-brand-50/40 p-3">
-              <Button
-                full
-                size="sm"
-                variant="secondary"
-                className="min-h-12"
-                data-basic-reading-start="prep"
-                aria-label={`${passage.titleJa}の読解の準備をする`}
-                onClick={() => navigate('basicReadingPrep', { passageId: passage.id })}
-              >
-                準備して読む
-              </Button>
-              <Button
-                full
-                size="sm"
-                className="min-h-12"
-                data-basic-reading-start="direct"
-                aria-label={`${passage.titleJa}の本文から読む`}
-                onClick={() => navigate('basicReadingLesson', { passageId: passage.id })}
-              >
-                本文から読む
-              </Button>
             </div>
           </Card>
         )

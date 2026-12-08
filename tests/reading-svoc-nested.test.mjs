@@ -195,7 +195,7 @@ test('svoc-compact: 4画面の④文型が入れ子の表示で、1文の高さ�
       if (result.outside) problems.push(`${name}：枠を越えるもの ${result.outside}`)
       if (result.overflow > 1) problems.push(`${name}：横に ${result.overflow}px はみ出す`)
     }
-    // 利用者の例の文：外側の S・V・O（that節）と、that節の中の 接・S・V・M・C、語句の下の直訳。
+    // 利用者の例の文：外側の S・V・O（that節）と、語句の下の直訳。
     await navigate('portal', {})
     await page.waitForTimeout(300)
     await navigate('reader', { passageId: 'p_3_ai_class_rules', readingView: 'svoc' })
@@ -209,7 +209,9 @@ test('svoc-compact: 4画面の④文型が入れ子の表示で、1文の高さ�
         literal: [...sentence.querySelectorAll('[data-reading-literal-ja]')].map((item) => item.textContent),
       }
     })
-    assert.deepEqual(example.roles, ['0:S', '0:V', '0:O that節', '1:接', '1:S', '1:V', '1:M 修飾語', '1:C'])
+    // 2026-12-08 から、はじめは文全体の構造（主節の要素）だけを出し、O を押すと that節の中の文型になる
+    // （requests/2026-12-08-reading-svoc-rows.json。押したあとは tests/reading-svoc-rows.test.mjs で確かめる）。
+    assert.deepEqual(example.roles, ['0:S', '0:V', '0:O that節 ▸'])
     assert.deepEqual(example.literal, ['クラスは', 'わかりました', 'アイデアの一覧は〜ということが', 'しばしば役に立った'])
     assert.deepEqual(problems, [])
     assert.ok(sentences > 100, `${sentences}文`)
