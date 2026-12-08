@@ -24,7 +24,13 @@ import {
 } from './Icons.jsx'
 import { VocabMixConsole, studyMixContext } from './VocabMixConsole.jsx'
 import { WordBookSlotConsole, WordBookSlotSheet, useStudyDock } from './WordBookSlot.jsx'
-import { setReadingStepsSlot, studyDockPanels, studyDockShowing } from '../lib/studyDock.js'
+import {
+  setCatalogSheetSlot,
+  setCatalogSlot,
+  setReadingStepsSlot,
+  studyDockPanels,
+  studyDockShowing,
+} from '../lib/studyDock.js'
 import { cx } from './ui.jsx'
 
 const RATE_OPTIONS = [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2]
@@ -164,6 +170,7 @@ export function SpeechConsole({ state, onRateChange, onRangeChange = null, range
 // 下部の枠の切り替えの名前（左の縦の切り替えに出す名前と、読み上げ名）。
 const DOCK_PANELS = Object.freeze({
   steps: Object.freeze({ label: '段', name: '長文の段の切り替え' }),
+  list: Object.freeze({ label: '一覧', name: '一覧の表示としぼり込み' }),
   speech: Object.freeze({ label: '音声', name: '読み上げ' }),
   mix: Object.freeze({ label: '出題', name: '出題バランス' }),
   book: Object.freeze({ label: '単語帳', name: '単語帳の登録先' }),
@@ -175,6 +182,7 @@ const BOOK_NOTICE_MS = 4000
  * 画面下部の枠。読み上げ（再生パネル）・出題（出題バランス）・単語帳（登録先）のうち、いまの画面で使えるものを出す。
  * 2つ以上あれば、左の縦の切り替えで選ぶ（切り替えだけの段は作らない）。どれも見出し1行＋操作1行で、
  * 同じマスに重ねて見えていないものを隠すので、切り替えても枠の高さは上下しない。
+ *   一覧     … 一覧を確認の画面。記録の切替・件数・しぼり込みボタンを置き、しぼり込みなどは枠の上に開く
  *   読み上げ … 読み上げ列があるとき（英単語・熟語・構文の暗記カードは、カードを出しているあいだずっと）
  *   出題     … 暗記・テストの全29画面（studyMixContext）
  *   単語帳   … 単語帳ボタンが画面に出ているとき。単語帳の設定（登録先を選ぶ窓）もここから開く
@@ -233,6 +241,7 @@ export function GlobalSpeechConsole() {
     mixContext: mix,
     wordBookButtons: dock.wordBookButtons,
     readingSteps: dock.readingSteps,
+    catalogTools: dock.catalogTools,
   })
   const sheet = <WordBookSlotSheet />
   if (!panels.length) return sheet
@@ -264,6 +273,16 @@ export function GlobalSpeechConsole() {
     if (id === 'mix') return <VocabMixConsole context={mix} titled={!shared} />
     // 英語の長文の①〜⑥の切り替え。長文の画面がこの欄へ描く（ReadingSteps.jsx）。
     if (id === 'steps') return <div ref={setReadingStepsSlot} data-reading-steps-slot />
+    // 一覧を確認の記録の切替・件数・しぼり込みボタン。一覧の画面がこの欄へ描く（CatalogTools.jsx）。
+    // しぼり込み・並び替え・見方の切替は、枠のすぐ上に開く欄へ描く。「一覧」を前に出していないときは、この欄と一緒に隠れる。
+    if (id === 'list') {
+      return (
+        <>
+          <div ref={setCatalogSlot} data-catalog-dock-slot />
+          <div ref={setCatalogSheetSlot} className="absolute inset-x-0 bottom-full" data-catalog-sheet-slot />
+        </>
+      )
+    }
     return <WordBookSlotConsole titled={!shared} />
   }
 
@@ -271,7 +290,8 @@ export function GlobalSpeechConsole() {
     <>
       <div
         data-study-dock
-        className="flex shrink-0 border-t border-brand-100 bg-white/98 shadow-[0_-10px_30px_-22px_rgba(15,23,42,0.6)] backdrop-blur"
+        // 「一覧」の上に開く欄（しぼり込み）を枠の幅で重ねるため、枠を基準にして本文より前に出す。
+        className="relative z-20 flex shrink-0 border-t border-brand-100 bg-white/98 shadow-[0_-10px_30px_-22px_rgba(15,23,42,0.6)] backdrop-blur"
       >
         {shared && (
           // 切り替えは左に縦に並べ、見出し1行＋操作1行の高さの中に収める。

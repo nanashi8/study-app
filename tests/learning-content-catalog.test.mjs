@@ -573,7 +573,7 @@ test('一覧から始めた各教材は選択順と一覧への帰り先を受�
   assert.match(summary, /教材一覧へ戻る/)
 })
 
-test('一覧の上は記録の切替と数の2段だけを残し、しぼり込み・並び替え・見方は畳める', () => {
+test('記録の切替と数は画面下部の枠に置き、しぼり込み・並び替え・見方は畳める', () => {
   const tools = readFileSync(new URL('../src/components/CatalogTools.jsx', import.meta.url), 'utf8')
   const catalog = readFileSync(new URL('../src/components/LearningContentCatalog.jsx', import.meta.url), 'utf8')
   const decks = readFileSync(new URL('../src/screens/VocabDecks.jsx', import.meta.url), 'utf8')
@@ -613,7 +613,10 @@ test('一覧の上は記録の切替と数の2段だけを残し、しぼり込�
   const decksTools = decks.slice(decks.indexOf('<CatalogTools'), decks.indexOf('</CatalogTools>'))
   assert.ok(catalogTools.includes('data-learning-catalog-swipe-guide'), '24教材の一覧: スワイプの案内は上の部分の1段目')
   assert.ok(decksTools.includes('data-vocab-catalog-swipe-guide'), '英単語の一覧: スワイプの案内は上の部分の1段目')
-  assert.match(tools, /data-catalog-tools-tabs-row>\n\s*\{tabs\}\n\s*\{guide\}/, '案内はタブと同じ段')
+  // 2026-12-08 から、記録の切替・数・案内・しぼり込みボタンは画面下部の枠の「一覧」へ描く
+  // （requests/2026-12-08-catalog-tools-dock.json）。1段目に数と案内、2段目に切替としぼり込みボタン。
+  assert.match(tools, /createPortal\([^]*?data-catalog-dock[^]*?dock\.catalogSlot/, '切替・数・案内は下部の枠の「一覧」')
+  assert.match(tools, /data-catalog-tools-status-row>[^]*?\{guide\}[^]*?data-catalog-tools-controls-row>[^]*?\{tabs\}[^]*?\{toggle\}/, '1段目に案内、2段目に切替とボタン')
   // 教材の通常画面は、隠した行があるときだけ一覧の下に戻す入口を出す。
   assert.match(normalList, /\{dismissedIds\.size > 0 && \(/)
   assert.ok(
@@ -634,7 +637,8 @@ test('一覧の上は記録の切替と数の2段だけを残し、しぼり込�
     const start = source.indexOf('<CatalogTools')
     const inside = source.slice(start, source.indexOf('</CatalogTools>'))
     assert.ok(start >= 0, `${file}: 畳む器`)
-    assert.match(inside, /tabs=\{\(\s*<LearningViewTabs/, `${file}: 見方の切替はいつも見える行`)
+    // 学ぶ／一覧を確認の切替は画面の行き来なので、一覧の上に残す（2026-12-08）。
+    assert.match(inside, /viewTabs=\{\(\s*<LearningViewTabs/, `${file}: 見方の切替は一覧の上`)
     assert.match(source, /useScreenParam\('filtersOpen', readOpen\)/, `${file}: 開閉は params`)
     for (const token of tokens) assert.ok(inside.includes(token), `${file}: ${token}`)
   }

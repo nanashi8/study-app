@@ -5,7 +5,24 @@
 //                     （設定で単語帳を作ったら、そこへ入れる）
 //   readingSteps    … 英語の長文の6段の画面が開いている数。1つ以上あれば、下部に「段」（①〜⑥の切り替え）を出す（2026-12-07）
 //   readingStepsSlot … 下部の「段」の欄の要素。長文の画面が①〜⑥の切り替えをここへ描く（createPortal）
-const EMPTY = Object.freeze({ wordBookButtons: 0, notice: null, settings: null, readingSteps: 0, readingStepsSlot: null })
+//   catalogTools    … 一覧を確認の操作（CatalogTools）が開いている数。1つ以上あれば、下部に「一覧」を出す（2026-12-08）
+//   catalogSlot     … 下部の「一覧」の欄の要素。一覧の画面が記録の切替・件数・しぼり込みボタンをここへ描く
+//   catalogSheetSlot … 下部の枠のすぐ上に開く欄の要素。しぼり込み・並び替え・見方の切替をここへ描く
+//   catalogRecordLists … 記録の一覧（NormalLearningRecordList）の数。一覧を確認の画面では、その切替と件数も「一覧」へ描く
+//   catalogStatusSlot / catalogTabsSlot … 「一覧」の欄の1段目（件数・案内）と2段目の左（記録の切替）の要素
+const EMPTY = Object.freeze({
+  wordBookButtons: 0,
+  notice: null,
+  settings: null,
+  readingSteps: 0,
+  readingStepsSlot: null,
+  catalogTools: 0,
+  catalogSlot: null,
+  catalogSheetSlot: null,
+  catalogRecordLists: 0,
+  catalogStatusSlot: null,
+  catalogTabsSlot: null,
+})
 
 let state = EMPTY
 let noticeSequence = 0
@@ -52,6 +69,37 @@ export function setReadingStepsSlot(node) {
   if (state.readingStepsSlot !== node) update({ readingStepsSlot: node })
 }
 
+/** 一覧を確認の操作（CatalogTools）が開いたことを知らせる。返す関数で、閉じたことを知らせる。 */
+export function registerCatalogTools() {
+  update({ catalogTools: state.catalogTools + 1 })
+  let registered = true
+  return () => {
+    if (!registered) return
+    registered = false
+    update({ catalogTools: Math.max(0, state.catalogTools - 1) })
+  }
+}
+
+/** 記録の一覧（NormalLearningRecordList）が開いたことを知らせる。返す関数で、閉じたことを知らせる。 */
+export function registerCatalogRecordList() {
+  update({ catalogRecordLists: state.catalogRecordLists + 1 })
+  let registered = true
+  return () => {
+    if (!registered) return
+    registered = false
+    update({ catalogRecordLists: Math.max(0, state.catalogRecordLists - 1) })
+  }
+}
+
+// 下部の「一覧」の欄とその上に開く欄、「一覧」の中の2つの欄の要素を知らせる（なくなったら null）。
+const slotSetter = (key) => (node) => {
+  if (state[key] !== node) update({ [key]: node })
+}
+export const setCatalogSlot = slotSetter('catalogSlot')
+export const setCatalogSheetSlot = slotSetter('catalogSheetSlot')
+export const setCatalogStatusSlot = slotSetter('catalogStatusSlot')
+export const setCatalogTabsSlot = slotSetter('catalogTabsSlot')
+
 /** 単語帳ボタンの結果を下部の「単語帳」に出す。tone は ok（入れた・外した）か warn（入らない）。 */
 export function announceWordBook(text, tone = 'ok') {
   if (!text) return
@@ -72,15 +120,16 @@ export function closeWordBookSettings() {
   if (state.settings) update({ settings: null })
 }
 
-// 下部の枠に並べる順（左の縦の切り替えの上から）。steps は英語の長文の①〜⑥の切り替え（2026-12-07）。
-export const STUDY_DOCK_PANELS = Object.freeze(['steps', 'speech', 'mix', 'book'])
+// 下部の枠に並べる順（左の縦の切り替えの上から）。steps は英語の長文の①〜⑥の切り替え（2026-12-07）、
+// list は一覧を確認の記録の切替・件数・しぼり込み（2026-12-08）。
+export const STUDY_DOCK_PANELS = Object.freeze(['steps', 'list', 'speech', 'mix', 'book'])
 
 /**
  * いまの画面で下部の枠に出すもの。
- * 長文の段（steps）は英語の長文の6段の画面、読み上げ（speech）は読み上げ列があるとき、出題（mix）は暗記・テストの全29画面、単語帳（book）は単語帳ボタンがあるとき。
+ * 長文の段（steps）は英語の長文の6段の画面、一覧（list）は一覧を確認の画面、読み上げ（speech）は読み上げ列があるとき、出題（mix）は暗記・テストの全29画面、単語帳（book）は単語帳ボタンがあるとき。
  */
-export function studyDockPanels({ speechVisible = false, mixContext = null, wordBookButtons = 0, readingSteps = 0 } = {}) {
-  const available = { steps: readingSteps > 0, speech: Boolean(speechVisible), mix: Boolean(mixContext), book: wordBookButtons > 0 }
+export function studyDockPanels({ speechVisible = false, mixContext = null, wordBookButtons = 0, readingSteps = 0, catalogTools = 0 } = {}) {
+  const available = { steps: readingSteps > 0, list: catalogTools > 0, speech: Boolean(speechVisible), mix: Boolean(mixContext), book: wordBookButtons > 0 }
   return STUDY_DOCK_PANELS.filter((panel) => available[panel])
 }
 

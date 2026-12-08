@@ -228,7 +228,7 @@ export function KotenListScreen() {
             toolsClassName="space-y-3"
             label="しぼり込み"
             toggleProps={{ 'data-koten-vocab-tools-toggle': true }}
-            tabs={(
+            viewTabs={(
               <LearningViewTabs
                 view="list"
                 onChange={(next) => setView(next === 'list' ? 'list' : 'vocab')}

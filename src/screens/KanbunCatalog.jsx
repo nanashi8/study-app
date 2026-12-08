@@ -366,7 +366,7 @@ export function KanbunCatalogScreen() {
           toolsClassName="space-y-3"
           label="しぼり込み"
           toggleProps={{ 'data-kanbun-catalog-tools-toggle': true }}
-          tabs={(
+          viewTabs={(
             <LearningViewTabs
               view="list"
               onChange={(next) => setView(next === 'list' ? 'list' : 'home')}

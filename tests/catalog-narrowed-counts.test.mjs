@@ -204,7 +204,9 @@ test('英単語の一覧は固定した語を戻り状態に載せ、戻った�
 test('絞り込んだ範囲の数は、スクロールしても隠れないところに出す（しぼり込みボタンの左・見出しの下）', () => {
   const tools = read('src/components/CatalogTools.jsx')
   assert.match(tools, /\n {2}counts,\n/, 'しぼり込みの部品が数を受け取る')
-  assert.match(tools, /<div className="min-w-0 flex-1">\{counts\}<\/div>\n\s*\{toggle\}/, '数をしぼり込みボタンの左に置く')
+  // 2026-12-08 から、数は画面下部の枠の「一覧」の1段目に置く（requests/2026-12-08-catalog-tools-dock.json）。
+  assert.match(tools, /const status = counts \?\?/, '数を1段目に置く')
+  assert.match(tools, /data-catalog-dock-status>\n\s*\{status && /, '数は下部の枠の1段目')
 
   // 英単語の一覧3画面と18教材の一覧：数はしぼり込みの部品（上に固定した枠）へ渡し、スクロールするリストの中には置かない。
   for (const [path, listMarker] of [
@@ -223,19 +225,24 @@ test('絞り込んだ範囲の数は、スクロールしても隠れないと�
 
   // 共通の一覧：しぼり込みボタンは呼び出す画面のページと一緒に流れるので、タブと数の行を見出しの下へ貼りつける。
   const normal = read('src/components/NormalLearningRecordList.jsx')
+  // 一覧を確認の画面（下部の枠に「一覧」がある画面）では、タブと数を下部の枠へ描く（2026-12-08）。
   const sticky = normal.slice(normal.indexOf('ref={stickyRef}'), normal.indexOf('data-normal-learning-record-message'))
   assert.match(sticky, /className="sticky /)
   assert.match(sticky, /style=\{\{ top: stickyTop \}\}/)
-  assert.match(sticky, /role="tablist"/)
-  assert.match(sticky, /<CatalogRecordCounts\s+rows=\{rows\}/)
+  assert.match(sticky, /\{activityTabs\}/)
+  assert.match(sticky, /\{recordCounts\}/)
+  assert.match(normal, /const activityTabs = \([^]*?role="tablist"/)
+  assert.match(normal, /const recordCounts = \([^]*?<CatalogRecordCounts\s+rows=\{rows\}/)
+  assert.match(normal, /createPortal\(activityTabs, dock\.catalogTabsSlot\)/)
   assert.match(normal, /function useStickyBelowHeader\(ref\)/)
 })
 
 // 上の部分は2段にまとめる（requests/2026-11-27-catalog-top-compact.json）。
 test('上の部分は2段：1段目は切替とスワイプの案内、2段目は条件・数・内訳としぼり込みボタン', async () => {
   const tools = read('src/components/CatalogTools.jsx')
-  assert.match(tools, /data-catalog-tools-tabs-row>\n\s*\{tabs\}\n\s*\{guide\}/, '1段目にタブと案内')
-  assert.match(tools, /\{counts\}<\/div>\n\s*\{toggle\}/, '2段目に数としぼり込みボタン')
+  // 2026-12-08 から下部の枠の「一覧」：1段目に数と案内、2段目に切替としぼり込みボタン。
+  assert.match(tools, /data-catalog-tools-status-row>[^]*?\{guide\}/, '1段目に数と案内')
+  assert.match(tools, /data-catalog-tools-controls-row>[^]*?\{tabs\}[^]*?\{toggle\}/, '2段目に切替としぼり込みボタン')
 
   const { narrowedScope } = await import('../src/components/VocabularyHistoryRow.jsx').catch(() => ({}))
   // JSX を読めない node でも確かめられるよう、関数の文で見る。
@@ -268,6 +275,6 @@ test('上の部分は2段：1段目は切替とスワイプの案内、2段目�
   // 共通の一覧：貼りつける部分の1段目にタブと案内、2段目に数。
   const normal = read('src/components/NormalLearningRecordList.jsx')
   const sticky = normal.slice(normal.indexOf('ref={stickyRef}'), normal.indexOf('data-normal-learning-record-message'))
-  assert.ok(sticky.indexOf('role="tablist"') < sticky.indexOf('data-normal-learning-record-swipe-guide'))
-  assert.ok(sticky.indexOf('data-normal-learning-record-swipe-guide') < sticky.indexOf('<CatalogRecordCounts'))
+  assert.ok(sticky.indexOf('{activityTabs}') < sticky.indexOf('{swipeGuide}'))
+  assert.ok(sticky.indexOf('{swipeGuide}') < sticky.indexOf('{recordCounts}'))
 })

@@ -6,6 +6,7 @@ import { MeaningText } from './MeaningText.jsx'
 import { SubjectSourceText } from './SubjectText.jsx'
 import { SpeakButton } from './SpeakButton.jsx'
 import { VOCAB_CATALOG_STATUS_COUNT_KEYS, vocabularyCatalogStatusCounts } from '../lib/vocabCatalog.js'
+import { catalogRowOrigin } from '../lib/catalogRowOrigin.js'
 
 const SWIPE_PREVIEW_MAX_DISTANCE = 88
 
@@ -135,6 +136,9 @@ export function LearningRecordRow({
   const activityMeta = VOCABULARY_HISTORY_ACTIVITY_META[activity]
     ?? VOCABULARY_HISTORY_ACTIVITY_META.memory
   const resultMeta = rowResult(row, activity)
+  // 英単語・熟語の行は、分野・学習日・テスト日の代わりに語源を出す（2026-12-08）。補足が同じ語源なら重ねない。
+  const origin = catalogRowOrigin(word)
+  const shownNote = origin && note === origin.text ? '' : note
   const canOpen = typeof onOpen === 'function'
   const rowRef = useRef(null)
   const [swipeOffset, setSwipeOffset] = useState(0)
@@ -182,7 +186,7 @@ export function LearningRecordRow({
         type="button"
         onClick={openDetails}
         onKeyDown={handleKeyDown}
-        aria-label={`${title}、${meaning}、${note ? `${note}、` : ''}現在は${resultMeta.label}。${canOpen ? `タップで${openLabel}。` : ''}左にスワイプで${activityMeta.leftLabel}、右にスワイプで${activityMeta.rightLabel}`}
+        aria-label={`${title}、${meaning}、${origin?.text ? `${origin.label}：${origin.text}、` : ''}${shownNote ? `${shownNote}、` : ''}現在は${resultMeta.label}。${canOpen ? `タップで${openLabel}。` : ''}左にスワイプで${activityMeta.leftLabel}、右にスワイプで${activityMeta.rightLabel}`}
         className={cx(
           'relative flex min-h-20 w-full touch-pan-y items-start gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3 text-left outline-none transition-[background-color,border-color,box-shadow,transform] focus-visible:border-brand-400 focus-visible:ring-2 focus-visible:ring-brand-200',
           swipeOffset ? 'duration-0' : 'duration-200',
@@ -227,19 +231,31 @@ export function LearningRecordRow({
               ? <MeaningText>{meaning}</MeaningText>
               : <SubjectSourceText source={textSource}>{meaning}</SubjectSourceText>}
           </span>
-          {note && (
+          {shownNote && (
             <span
               className="mt-1 block break-words rounded-lg bg-slate-50 px-2 py-1 text-[11px] font-bold leading-relaxed text-ink/60"
               data-learning-record-note
             >
-              <SubjectSourceText source={textSource}>{note}</SubjectSourceText>
+              <SubjectSourceText source={textSource}>{shownNote}</SubjectSourceText>
             </span>
           )}
-          <span className={cx('mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold text-ink/45', actions && 'pr-16')}>
-            <span>分野 {row.field}</span>
-            <span>学習 {activityDate(row.memoryAt, row.memoryStatus !== 'unlearned')}</span>
-            <span>テスト {activityDate(row.testAt, row.testStatus !== 'unanswered')}</span>
-          </span>
+          {origin ? (
+            origin.text ? (
+              <span
+                className={cx('mt-1.5 block break-words text-[11px] font-bold leading-relaxed text-ink/55', actions && 'pr-16')}
+                data-learning-record-origin={origin.label}
+              >
+                <span className="mr-1 rounded bg-violet-50 px-1 py-0.5 text-[10px] font-extrabold text-violet-700">{origin.label}</span>
+                {origin.text}
+              </span>
+            ) : null
+          ) : (
+            <span className={cx('mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold text-ink/45', actions && 'pr-16')} data-learning-record-dates>
+              <span>分野 {row.field}</span>
+              <span>学習 {activityDate(row.memoryAt, row.memoryStatus !== 'unlearned')}</span>
+              <span>テスト {activityDate(row.testAt, row.testStatus !== 'unanswered')}</span>
+            </span>
+          )}
         </span>
       </button>
       {actions && (

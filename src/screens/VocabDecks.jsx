@@ -216,7 +216,8 @@ function VocabularyCatalog({
       <ScreenHeader title={title} compact />
 
       <div
-        className="shrink-0 space-y-1.5 border-b border-slate-200 bg-white px-3 pb-2 pt-1.5"
+        // 記録の切替・件数・しぼり込みは画面下部の枠の「一覧」へ描く（CatalogTools）。ここは読み上げの知らせだけで高さを持たない。
+        className="shrink-0 space-y-1.5 px-3"
         data-vocab-catalog-compact-controls
       >
         <CatalogTools

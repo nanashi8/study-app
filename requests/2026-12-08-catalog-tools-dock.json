@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-08-catalog-tools-dock",
+  "title": "一覧を確認のしぼり込み・表示の操作を画面下部の枠へまとめ、英単語・熟語の一覧の行に分野・学習日の代わりに語源を出す",
+  "asked": [
+    "一覧を確認のフィルターや表示のコントロールを、音声コントロールのように、画面下部に表示するようにうまくまとめなさい。また、英単語の・熟語の一覧には分野や学習日ではなく、語源を表示しなさい。"
+  ],
+  "sessions": ["770d8ef7-60c2-4497-ba61-0b6e7c3cb90d"],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "catalog-controls-in-dock",
+      "text": "一覧を確認の全画面で、記録の切替（学習／テスト・全一覧など）・件数・スワイプの案内・しぼり込みボタンが画面下部の枠の「一覧」パネルに入り、しぼり込み・並び替え・見方の切替はそのボタンで下部から開く欄に入る。一覧の上には残らない（学ぶ／一覧を確認の切替は画面の行き来なので上に残す）",
+      "population": "CatalogTools を使う一覧を確認の全画面：英単語の一覧（VocabDecks）・教材の一覧（LearningContentCatalog の全28教材）・熟語と構文（熟語・構文の2種）・古典単語・古典文法・古典常識・漢文の一覧（漢語・漢文法・漢文常識）・社会と理科の重要語句",
+      "check": "node --test tests/catalog-tools-dock.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "word-rows-show-etymology",
+      "text": "英単語の一覧の行は、分野・学習日・テスト日の行の代わりに語源を出す",
+      "population": "英単語の全見出し語 8,929語（英単語の一覧・教材の一覧の英単語・語根や長文の準備などの英単語の記録の一覧のすべての行）",
+      "check": "node --test tests/catalog-row-etymology.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "phrase-rows-show-etymology",
+      "text": "熟語の一覧の行は、分野・学習日・テスト日の行の代わりに成り立ち（熟語の語源）を出す。構文は語源がないので、カードと同じ「この文のポイント」を出す",
+      "population": "熟語・構文の全2,348件（熟語1,998件・構文350件。熟語と構文の一覧・教材の一覧の熟語・構文・長文の準備の熟語の一覧のすべての行）",
+      "check": "node --test tests/catalog-row-etymology.test.mjs",
+      "status": "done"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useShallow } from 'zustand/react/shallow'
 import { useScreenParam, useStore } from '../store/useStore.js'
 import { selectProgressState } from '../lib/progressCode.js'
@@ -17,6 +18,8 @@ import {
   VOCABULARY_HISTORY_ACTIVITY_META,
 } from './VocabularyHistoryRow.jsx'
 import { LoadMoreButton } from './LoadMoreButton.jsx'
+import { useStudyDock } from './WordBookSlot.jsx'
+import { registerCatalogRecordList } from '../lib/studyDock.js'
 
 const DEFAULT_PAGE_SIZE = 80
 const NO_ROWS = new Set()
@@ -93,6 +96,10 @@ export function NormalLearningRecordList({
   const [message, setMessage] = useState('')
   const stickyRef = useRef(null)
   const stickyTop = useStickyBelowHeader(stickyRef)
+  // 一覧を確認の画面（CatalogTools がある画面）では、切替・案内・件数を画面下部の枠の「一覧」へ描く（2026-12-08）。
+  const dock = useStudyDock()
+  useLayoutEffect(() => registerCatalogRecordList(), [])
+  const docked = Boolean(dock.catalogTools && dock.catalogStatusSlot && dock.catalogTabsSlot)
   const [now] = useState(() => Date.now())
   const content = LEARNING_CONTENTS.find((candidate) => candidate.id === contentId)
   const normalizedItems = Array.isArray(items) ? items : []
@@ -158,63 +165,81 @@ export function NormalLearningRecordList({
     setMessage(`${activity === 'test' ? 'テスト' : '学習'}の一覧を再表示しました。`)
   }
 
+  const activityTabs = (
+    <div className="grid w-40 shrink-0 grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1" role="tablist" aria-label="一覧で記録する内容">
+      {VOCAB_CATALOG_ACTIVITY_OPTIONS.map((option) => {
+        const count = option.id === 'test' ? recordedTest : recordedMemory
+        return (
+          <button
+            key={option.id}
+            type="button"
+            role="tab"
+            aria-selected={activity === option.id}
+            onClick={() => setListState((current) => ({ ...current, activity: option.id }))}
+            className={cx(
+              'min-h-11 rounded-lg px-1 text-xs font-extrabold',
+              activity === option.id
+                ? 'bg-white text-brand-700 shadow-sm'
+                : 'text-ink/55 active:bg-white/70',
+            )}
+            aria-label={`${option.label}。済み${count.toLocaleString('ja-JP')}${itemUnit}、全${rows.length.toLocaleString('ja-JP')}${itemUnit}`}
+            data-normal-learning-record-activity-tab={option.id}
+          >
+            {option.id === 'test' ? 'テスト' : '学習'}
+          </button>
+        )
+      })}
+    </div>
+  )
+  const swipeGuide = (
+    <p
+      className="whitespace-nowrap text-[10px] font-extrabold text-brand-700"
+      aria-label={`左スワイプで${activityMeta.leftLabel}、右スワイプで${activityMeta.rightLabel}`}
+      data-normal-learning-record-swipe-guide
+    >
+      <span aria-hidden="true">← {activityMeta.leftLabel}｜{activityMeta.rightLabel} →</span>
+    </p>
+  )
+  // 数えるのは呼び出し側が絞り込んだ項目だけ。内訳はスワイプで記録するたびに動く。
+  const recordCounts = (
+    <CatalogRecordCounts
+      rows={rows}
+      activity={activity}
+      remaining={remainingRows.length}
+      unit={itemUnit}
+      className={docked ? 'flex-1' : 'px-1'}
+      compact={docked}
+      data-normal-learning-record-counts
+    />
+  )
+
   return (
     <div
       className={cx('space-y-2.5', className)}
       data-normal-learning-record-list={entryId}
       data-normal-learning-record-content={contentId}
     >
-      {/* タブと件数の行は、スクロールしても見えるように見出しの下へ貼りつける。数は記録のたびに変わる。 */}
-      <div
-        ref={stickyRef}
-        className="sticky z-10 -mx-1 space-y-2 bg-paper/95 px-1 pb-1.5 pt-1 backdrop-blur"
-        style={{ top: stickyTop }}
-        data-normal-learning-record-sticky
-      >
-        {/* 1段目は学習・テストの切替とスワイプの案内、2段目は数と内訳。 */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="grid w-40 shrink-0 grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1" role="tablist" aria-label="一覧で記録する内容">
-            {VOCAB_CATALOG_ACTIVITY_OPTIONS.map((option) => {
-              const count = option.id === 'test' ? recordedTest : recordedMemory
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activity === option.id}
-                  onClick={() => setListState((current) => ({ ...current, activity: option.id }))}
-                  className={cx(
-                    'min-h-11 rounded-lg px-1 text-xs font-extrabold',
-                    activity === option.id
-                      ? 'bg-white text-brand-700 shadow-sm'
-                      : 'text-ink/55 active:bg-white/70',
-                  )}
-                  aria-label={`${option.label}。済み${count.toLocaleString('ja-JP')}${itemUnit}、全${rows.length.toLocaleString('ja-JP')}${itemUnit}`}
-                  data-normal-learning-record-activity-tab={option.id}
-                >
-                  {option.id === 'test' ? 'テスト' : '学習'}
-                </button>
-              )
-            })}
+      {docked ? (
+        <>
+          {createPortal(<>{recordCounts}{swipeGuide}</>, dock.catalogStatusSlot)}
+          {createPortal(activityTabs, dock.catalogTabsSlot)}
+        </>
+      ) : dock.catalogTools && typeof window !== 'undefined' ? null : (
+        // タブと件数の行は、スクロールしても見えるように見出しの下へ貼りつける。数は記録のたびに変わる。
+        <div
+          ref={stickyRef}
+          className="sticky z-10 -mx-1 space-y-2 bg-paper/95 px-1 pb-1.5 pt-1 backdrop-blur"
+          style={{ top: stickyTop }}
+          data-normal-learning-record-sticky
+        >
+          {/* 1段目は学習・テストの切替とスワイプの案内、2段目は数と内訳。 */}
+          <div className="flex items-center justify-between gap-2">
+            {activityTabs}
+            {swipeGuide}
           </div>
-          <p
-            className="whitespace-nowrap text-[10px] font-extrabold text-brand-700"
-            aria-label={`左スワイプで${activityMeta.leftLabel}、右スワイプで${activityMeta.rightLabel}`}
-            data-normal-learning-record-swipe-guide
-          >
-            <span aria-hidden="true">← {activityMeta.leftLabel}｜{activityMeta.rightLabel} →</span>
-          </p>
+          {recordCounts}
         </div>
-        {/* 母数は呼び出し側が絞り込んだ項目だけ。内訳はスワイプで記録するたびに動く。 */}
-        <CatalogRecordCounts
-          rows={rows}
-          activity={activity}
-          remaining={remainingRows.length}
-          unit={itemUnit}
-          className="px-1"
-          data-normal-learning-record-counts
-        />
-      </div>
+      )}
       <p className="sr-only" aria-live="polite" data-normal-learning-record-message>{message}</p>
 
       <div className="space-y-2" data-normal-learning-record-rows>

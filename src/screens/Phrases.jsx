@@ -402,7 +402,7 @@ export function PhrasesScreen() {
             toolsClassName="space-y-3"
             label="しぼり込み"
             toggleProps={{ 'data-phrase-catalog-tools-toggle': true }}
-            tabs={(
+            viewTabs={(
               <LearningViewTabs
                 view="list"
                 onChange={(nextView) => setView(nextView)}

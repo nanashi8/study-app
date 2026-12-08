@@ -341,7 +341,7 @@ export function KotenGrammarScreen() {
           toolsClassName="space-y-3"
           label="しぼり込み"
           toggleProps={{ 'data-koten-grammar-tools-toggle': true }}
-          tabs={(
+          viewTabs={(
             <LearningViewTabs
               view="list"
               onChange={setView}
