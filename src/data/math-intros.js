@@ -41,7 +41,7 @@ export const MATH_INTROS = {
     instruction: 'x の値を変えて、3(x+2) が同じまとまり3個になることを確かめよう。',
     controls: [range('x', 'x の値', 1, 5, 1, 2)],
     formula: ({ x }) => `3(x+2)=3\\times(${x}+2)=${3 * (Number(x) + 2)}`,
-    insight: () => '文字のままでも、同じまとまりを3倍する構造は変わらない。',
+    insight: () => '文字のままでも、同じまとまりを3倍する形は変わらない。',
   },
   eq1: {
     kind: 'balance', variant: 'linear',
@@ -100,8 +100,8 @@ export const MATH_INTROS = {
     controls: [range('width', '階級の幅', 1, 4, 1, 2)],
     formula: ({ width }) => `\\text{階級幅}=${width}`,
     insight: ({ width }) => width === 1
-      ? '細かい幅では個々の凸凹がよく見える。'
-      : `幅${width}では近い値がまとまり、全体の傾向が見やすくなる。`,
+      ? '細かい幅では、1つ1つのでこぼこがよく見える。'
+      : `幅${width}では近い値がまとまり、全体の様子が見やすくなる。`,
   },
   calc2: {
     kind: 'algebra', variant: 'combine',
@@ -131,7 +131,7 @@ export const MATH_INTROS = {
   },
   angle: {
     kind: 'geometry', variant: 'angles',
-    question: '平行線では、同じ角と180°になる角が連鎖する',
+    question: '平行線では、同じ大きさの角と、和が180°の角が次々に現れる',
     instruction: '1つの角を動かして、対応する角を追いかけよう。',
     controls: [range('theta', '基準の角', 25, 155, 5, 55, degree)],
     formula: ({ theta }) => `${theta}^\\circ+${180 - Number(theta)}^\\circ=180^\\circ`,
@@ -149,8 +149,8 @@ export const MATH_INTROS = {
   },
   prob: {
     kind: 'probability', variant: 'die',
-    question: '確率は「同様に確からしい結果」のうち何個か',
-    instruction: '「この数以下」を動かし、有利な目の数を数えよう。',
+    question: '確率は、同じくらい起こりやすい結果のうち、何個があてはまるか',
+    instruction: '「この数以下」を動かし、あてはまる目の数を数えよう。',
     controls: [range('favorable', 'この数以下', 1, 6, 1, 3)],
     formula: ({ favorable }) => `P=\\dfrac{${favorable}}{6}${relationToRounded(favorable / 6)}${nice(favorable / 6)}`,
     insight: ({ favorable }) => `6通りの目のうち、条件に合うのは${favorable}通り。`,
@@ -158,7 +158,7 @@ export const MATH_INTROS = {
   data2: {
     kind: 'data', variant: 'boxplot',
     question: '箱ひげ図は、並べたデータの「位置」を5点でつかむ',
-    instruction: '最大値を動かして、箱とひげの変化を観察しよう。',
+    instruction: '最大値を動かして、箱とひげの変わり方をよく見よう。',
     controls: [range('outlier', '最大値', 12, 30, 1, 18)],
     formula: ({ outlier }) => `\\min=2,\\ Q_1=5,\\ Q_2=7,\\ Q_3=9,\\ \\max=${outlier}`,
     insight: ({ outlier }) => Number(outlier) > 20
@@ -186,7 +186,7 @@ export const MATH_INTROS = {
   },
   sqrt: {
     kind: 'number', variant: 'square-root',
-    question: '平方根は、面積から正方形の一辺を逆算した数',
+    question: '平方根は、面積から正方形の1辺の長さを求めた数',
     instruction: '面積を変えて、一辺 √n の長さを比べよう。',
     controls: [range('n', '正方形の面積 n', 1, 16, 1, 8)],
     formula: ({ n }) => `(\\sqrt{${n}})^2=${n}`,
@@ -196,15 +196,15 @@ export const MATH_INTROS = {
   },
   eq2: {
     kind: 'graph', variant: 'quadratic-roots',
-    question: '二次方程式の実数解は、放物線とx軸の交点',
+    question: '二次方程式の解は、放物線とx軸が交わる点',
     instruction: '定数 c を動かし、交点の個数を見よう。',
     controls: [range('c', '定数 c', -4, 4, 0.5, -2, nice)],
     formula: ({ c }) => `x^2${signed(c)}=0`,
     insight: ({ c }) => Number(c) < 0
-      ? `x軸と2点で交わり、実数解は x${textRelationToRounded(Math.sqrt(-Number(c)))}±${nice(Math.sqrt(-Number(c)))}。`
+      ? `x軸と2点で交わり、解は x${textRelationToRounded(Math.sqrt(-Number(c)))}±${nice(Math.sqrt(-Number(c)))}。`
       : Number(c) === 0
-        ? 'x軸に1点で接し、重解 x=0 をもつ。'
-        : 'x軸と交わらないので、実数解はない。',
+        ? 'x軸に1点でふれ、解は x=0 の1つだけ（重解）。'
+        : 'x軸と交わらないので、ふつうの数の解はない。',
   },
   qfn0: {
     kind: 'graph', variant: 'parabola',
@@ -214,13 +214,13 @@ export const MATH_INTROS = {
     formula: ({ a }) => Number(a) === 0 ? 'y=0' : `y=${nice(a)}x^2`,
     insight: ({ a }) => Number(a) === 0
       ? 'a=0では二次関数ではなく、x軸そのものになる。'
-      : `${a > 0 ? '上' : '下'}に開き、|a|が大きいほど細くなる。`,
+      : `${a > 0 ? '上' : '下'}に開き、a が0から離れるほど細くなる。`,
   },
   simil: {
     kind: 'geometry', variant: 'similarity',
-    question: '相似では、長さは同じ倍率、角度はそのまま',
-    instruction: '拡大率 k を動かして、対応する辺を比べよう。',
-    controls: [range('k', '拡大率 k', 0.5, 2, 0.1, 1.5, (v) => `${nice(v)}倍`)],
+    question: '相似な図形では、長さはどれも同じ何倍かになり、角度は変わらない',
+    instruction: '何倍か（k）を動かして、対応する辺を比べよう。',
+    controls: [range('k', '何倍か k', 0.5, 2, 0.1, 1.5, (v) => `${nice(v)}倍`)],
     formula: ({ k }) => `3:4:5=${nice(3 * k)}:${nice(4 * k)}:${nice(5 * k)}`,
     insight: ({ k }) => `すべての辺を${nice(k)}倍しても、3つの角は変わらない。`,
   },
@@ -248,11 +248,11 @@ export const MATH_INTROS = {
   },
   sample: {
     kind: 'data', variant: 'sample',
-    question: '標本が大きいほど、母集団の姿を安定して推測できる',
-    instruction: '標本サイズを増やし、推定のぶれ幅を見よう。',
-    controls: [range('n', '標本サイズ n', 5, 50, 5, 10)],
+    question: '調べる数が多いほど、全体の様子を安定して見積もれる',
+    instruction: '調べる数を増やし、見積もりのぶれの幅を見よう。',
+    controls: [range('n', '調べる数 n', 5, 50, 5, 10)],
     formula: ({ n }) => `\\text{ぶれの目安}\\propto\\dfrac{1}{\\sqrt{${n}}}`,
-    insight: ({ n }) => `n=${n}では推定の帯の幅は約${nice(100 / Math.sqrt(Number(n)), 1)}。数を増やすほど狭くなる。`,
+    insight: ({ n }) => `n=${n}では見積もりの幅は約${nice(100 / Math.sqrt(Number(n)), 1)}。数を増やすほど狭くなる。`,
   },
   realexpr: {
     kind: 'number', variant: 'absolute',
@@ -264,9 +264,9 @@ export const MATH_INTROS = {
   },
   setlogic: {
     kind: 'set', variant: 'implication',
-    question: '十分条件は、条件の集合が結論の集合に入ること',
-    instruction: '命題の状態を切り替え、集合の包含関係で見よう。',
-    controls: [options('case', '命題', 'sufficient', [
+    question: '十分条件は、条件にあてはまるものの集まりが、結論の集まりに入ること',
+    instruction: '3つの場合を切り替え、一方の集合がもう一方に入るかを見よう。',
+    controls: [options('case', '条件の関係', 'sufficient', [
       { value: 'sufficient', label: '十分条件' },
       { value: 'necessary', label: '必要条件' },
       { value: 'equivalent', label: '必要十分' },
@@ -279,12 +279,12 @@ export const MATH_INTROS = {
     insight: ({ case: mode }) => ({
       sufficient: 'Pを満たす点がすべてQの内側なら、PはQの十分条件。',
       necessary: 'Qを満たすにはPの内側にいる必要があるので、PはQの必要条件。',
-      equivalent: '2つの集合が一致すると、どちら向きの命題も成り立つ。',
+      equivalent: '2つの集合が一致すると、どちら向きの「ならば」も成り立つ。',
     })[mode],
   },
   qfn: {
     kind: 'graph', variant: 'vertex',
-    question: '平方完成すると、放物線の頂点がそのまま読める',
+    question: '式を（ ）の2乗の形に直すと、放物線の頂点がそのまま読める',
     instruction: 'h を動かして、式と頂点の横移動を結びつけよう。',
     controls: [range('h', 'h の値', -3, 3, 0.5, 1.5, nice)],
     formula: ({ h }) => `y=(x${Number(h) >= 0 ? `-${nice(h)}` : `+${nice(-Number(h))}`})^2-2`,
@@ -300,21 +300,21 @@ export const MATH_INTROS = {
   },
   dataI: {
     kind: 'data', variant: 'correlation',
-    question: '相関係数は、点の並びが直線にどれだけ近いか',
+    question: '点の並びが直線に近いほど、2つの量の関係は強い',
     instruction: '相関の強さを動かし、散布図のまとまりを見よう。',
     controls: [range('strength', '相関の強さ', -100, 100, 10, 70, (v) => nice(v / 100))],
     formula: ({ strength }) => `r\\approx${nice(strength / 100)}`,
     insight: ({ strength }) => Math.abs(Number(strength)) < 20
-      ? '点が一定の向きに並ばず、直線的な関係は弱い。'
-      : `${strength > 0 ? '右上がり' : '右下がり'}にまとまり、|r|が1に近いほど強い相関。`,
+      ? '点が決まった向きに並ばず、直線のような関係は弱い。'
+      : `${strength > 0 ? '右上がり' : '右下がり'}にまとまる。rが1か−1に近いほど、関係が強い。`,
   },
   count: {
     kind: 'probability', variant: 'tree',
-    question: '場合の数は、選択肢を枝分かれさせると漏れなく数えられる',
-    instruction: '色の選択肢を増やし、2段の樹形図の葉を数えよう。',
-    controls: [range('n', '1段目の選択肢', 2, 5, 1, 3)],
+    question: '場合の数は、枝分かれの図にすると、もれなく数えられる',
+    instruction: '色の種類を増やし、2段の樹形図の枝の先を数えよう。',
+    controls: [range('n', '1段目の種類', 2, 5, 1, 3)],
     formula: ({ n }) => `${n}\\times2=${2 * Number(n)}`,
-    insight: ({ n }) => `1段目が${n}通り、その先が各2通りなので、葉は${2 * Number(n)}個。`,
+    insight: ({ n }) => `1段目が${n}通り、その先がそれぞれ2通りなので、枝の先は${2 * Number(n)}個。`,
   },
   geomA: {
     kind: 'geometry', variant: 'cevian',
@@ -327,8 +327,8 @@ export const MATH_INTROS = {
   intA: {
     kind: 'integer', variant: 'euclid',
     question: '最大公約数は、余りへ置き換えても変わらない',
-    instruction: '互除法の手順を進め、数が小さくなる流れを見よう。',
-    controls: [range('step', '互除法の手順', 0, 3, 1, 0, stepLabel(['開始', '1回目', '2回目', '3回目']))],
+    instruction: 'わり算をくり返す手順を進め、数が小さくなる流れを見よう。',
+    controls: [range('step', 'わり算の手順', 0, 3, 1, 0, stepLabel(['開始', '1回目', '2回目', '3回目']))],
     formula: ({ step }) => [
       '\\gcd(1071,462)',
       '1071=462\\times2+147',
@@ -337,16 +337,16 @@ export const MATH_INTROS = {
     ][step],
     insight: ({ step }) => [
       '大きい2数から始める。',
-      '最大公約数は gcd(462,147) と同じ。',
-      '最大公約数は gcd(147,21) と同じ。',
+      '1071と462の最大公約数は、462と147の最大公約数と同じ。',
+      '462と147の最大公約数は、147と21の最大公約数と同じ。',
       '余りが0になったので、最後の0でない余り21が最大公約数。',
     ][step],
   },
   proof: {
     kind: 'algebra', variant: 'binomial',
-    question: '二項展開の係数は、パスカルの三角形に並んでいる',
-    instruction: '次数 n を動かし、係数の並びを見よう。',
-    controls: [range('n', '次数 n', 2, 6, 1, 4)],
+    question: '(a+b) を何乗かして展開した係数は、パスカルの三角形に並ぶ',
+    instruction: '何乗するか（n）を動かし、係数の並びを見よう。',
+    controls: [range('n', '何乗か n', 2, 6, 1, 4)],
     formula: ({ n }) => `(a+b)^{${n}}=\\sum_{k=0}^{${n}}{}_{${n}}C_k a^{${n}-k}b^k`,
     insight: ({ n }) => `n=${n}の係数は、上の段で隣り合う2数を足してできる。`,
   },
@@ -379,8 +379,8 @@ export const MATH_INTROS = {
   },
   explog: {
     kind: 'graph', variant: 'exp-log',
-    question: '指数関数と対数関数は、xとyを入れ替えた逆関数',
-    instruction: '底を切り替え、2つのグラフが y=x に対称なことを見よう。',
+    question: '指数と対数のグラフは、xとyを入れかえた形になる',
+    instruction: 'もとにする数（底）を切り替え、2つのグラフが y=x について対称なことを見よう。',
     controls: [options('base', '底 a', 2, [
       { value: 0.5, label: '1/2' },
       { value: 2, label: '2' },
@@ -393,7 +393,7 @@ export const MATH_INTROS = {
   },
   diff: {
     kind: 'calculus', variant: 'derivative',
-    question: '微分係数は、曲線に触れる直線の傾き',
+    question: '微分で求めるのは、曲線にふれる直線（接線）の傾き',
     instruction: '接点 x を動かし、接線の傾きを見よう。',
     controls: [range('x', '接点 x', -2.5, 2.5, 0.25, 1, nice)],
     formula: ({ x }) => `f(x)=x^2,\\quad f'(${nice(x)})=${nice(2 * Number(x))}`,
@@ -402,7 +402,7 @@ export const MATH_INTROS = {
   integ: {
     kind: 'calculus', variant: 'integral',
     question: '定積分は、細い短冊を足した面積',
-    instruction: '右端 b を動かし、塗られる面積を増減させよう。',
+    instruction: '右のはし b を動かし、色のついた面積の変わり方を見よう。',
     controls: [range('b', '右端 b', 0.5, 3, 0.25, 2, nice)],
     formula: ({ b }) => `\\int_0^{${nice(b)}}x\\,dx=${nice(Number(b) ** 2 / 2, 5)}`,
     insight: ({ b }) => `0から${nice(b)}までの短冊を合計すると、三角形の面積${nice(Number(b) ** 2 / 2, 5)}になる。`,
@@ -419,11 +419,11 @@ export const MATH_INTROS = {
   },
   statB: {
     kind: 'data', variant: 'normal',
-    question: '標本数が増えると、推定区間は狭くなる',
-    instruction: '標本数 n を増やし、平均の信頼区間を見よう。',
-    controls: [range('n', '標本数 n', 10, 100, 10, 30)],
+    question: '調べる数が増えると、見積もりの幅はせまくなる',
+    instruction: '調べる数 n を増やし、平均の見積もりの幅を見よう。',
+    controls: [range('n', '調べる数 n', 10, 100, 10, 30)],
     formula: ({ n }) => `\\text{標準誤差}\\propto\\dfrac{1}{\\sqrt{${n}}}`,
-    insight: ({ n }) => `n=${n}の区間幅は n=10 の約${nice(Math.sqrt(10 / Number(n)) * 100, 0)}%。`,
+    insight: ({ n }) => `n=${n}では、見積もりの幅が n=10 のときの約${nice(Math.sqrt(10 / Number(n)) * 100, 0)}%。`,
   },
   vector: {
     kind: 'vector', variant: 'addition',
@@ -436,8 +436,8 @@ export const MATH_INTROS = {
   curveC: {
     kind: 'geometry', variant: 'conic',
     question: '二次曲線は、焦点までの距離の条件で姿が変わる',
-    instruction: '離心率 e を動かし、楕円・放物線・双曲線の境目を見よう。',
-    controls: [range('e', '離心率 e', 0.4, 1.6, 0.1, 0.7, nice)],
+    instruction: '曲線の形を決める数 e を動かし、楕円・放物線・双曲線の境目を見よう。',
+    controls: [range('e', '形を決める数 e', 0.4, 1.6, 0.1, 0.7, nice)],
     formula: ({ e }) => `e=${nice(e)}\\quad(${e < 1 ? '\\text{楕円}' : e > 1 ? '\\text{双曲線}' : '\\text{放物線}'})`,
     insight: ({ e }) => Number(e) < 1
       ? 'e<1では閉じた楕円になる。'
@@ -447,19 +447,19 @@ export const MATH_INTROS = {
   },
   limit: {
     kind: 'number', variant: 'limit',
-    question: '極限は、到達するかではなく「いくらでも近づけるか」',
-    instruction: '近づく段階を進め、穴のある関数の値を追おう。',
+    question: '極限は、たどり着くかではなく「いくらでも近づけるか」',
+    instruction: '近づく段階を進め、x=1 の所だけ値のない式の値を追おう。',
     controls: [range('level', 'xを1へ近づける', 0, 4, 1, 1, stepLabel(['1桁', '2桁', '3桁', '4桁', '5桁']))],
     formula: ({ level }) => `x=${nice(1 + 10 ** -(Number(level) + 1), 5)},\\quad\\dfrac{x^2-1}{x-1}=${nice(2 + 10 ** -(Number(level) + 1), 5)}`,
-    insight: ({ level }) => `x=1では式が未定義でも、値は2との差を${nice(10 ** -(Number(level) + 1), 5)}まで小さくできる。`,
+    insight: ({ level }) => `x=1では式の値が決まらない。それでも x を1に近づけると、2との差は${nice(10 ** -(Number(level) + 1), 5)}まで小さくなる。`,
   },
   diff3: {
     kind: 'calculus', variant: 'derivative3',
-    question: '1階微分は増減、2階微分は曲がり方を読む',
-    instruction: '接点 x を動かし、傾きと凹凸を同時に見よう。',
+    question: '1回微分すると増え方、2回微分すると曲がり方が分かる',
+    instruction: '接点 x を動かし、傾きとグラフの曲がり方を同時に見よう。',
     controls: [range('x', '接点 x', -2, 2, 0.25, -1, nice)],
     formula: ({ x }) => `f=x^3-3x,\\ f'=${nice(3 * Number(x) ** 2 - 3)},\\ f''=${nice(6 * Number(x))}`,
-    insight: ({ x }) => `傾きは${nice(3 * Number(x) ** 2 - 3)}、曲がり方は${Number(x) < 0 ? '上に凸' : Number(x) > 0 ? '下に凸' : '切り替わる点'}。`,
+    insight: ({ x }) => `傾きは${nice(3 * Number(x) ** 2 - 3)}、曲がり方は${Number(x) < 0 ? '上にふくらむ形（上に凸）' : Number(x) > 0 ? '下にふくらむ形（下に凸）' : 'ふくらみの向きが変わる点'}。`,
   },
   integ3: {
     kind: 'solid', variant: 'revolution',

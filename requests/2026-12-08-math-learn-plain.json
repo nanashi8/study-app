@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-08-math-learn-plain",
+  "title": "数学の単元ページの「①この単元で学ぶこと」の文を、中学生でも理解しやすい平易な文にする",
+  "asked": [
+    "学ぶことは、中学生でも理解しやすい平易な文にしなさい。"
+  ],
+  "sessions": [
+    "2090bec3-7eda-4523-b1dd-c17f50ea4564"
+  ],
+  "status": "open",
+  "notes": "直前の依頼（requests/2026-12-08-math-unit-three-steps.json）で作った単元ページの①に出る文が対象。①に出る文：身につける考え方（src/data/math-unit-guide.js の idea）、動かして確かめる図の問い・案内・いま図に出ている関係の文（src/data/math-intros.js の question・instruction・insight、図の値のすべての組み合わせで432通り）、単元につながる歴史の話の見出し・困っていたこと・話の書き出し・今の使われ方（src/data/math-history/ の headline・question・story[0]・uses、61話）。高校の単元でも、中学生が読んで意味が分かる言葉で書く（その単元の用語は、出すなら言いかえか短い説明をそえる）。歴史の話の文を変えたら、史実の記録（docs/audits/math-history-facts.json）を読み直して押し直す。",
+  "criteria": [
+    {
+      "id": "plain-all-learn-text",
+      "text": "①に出る文をすべて1つずつ読み、中学生が分からない語（中学で習わない用語・専門語・かたい言い回し）を言いかえるか説明をそえ、1文を短く（数式を除いて60字以内）した。読んだ文は指紋つきの台帳に残り、文が変わったら読み直すまで止まる",
+      "population": "全45単元の①に出る文すべて（考え方・図の問いと案内と図の値の全組み合わせの文・つながる歴史の話61話の見出し／困っていたこと／話の書き出し／今の使われ方）",
+      "check": "node --test tests/math-learn-plain.test.mjs",
+      "status": "done",
+      "progress": "①に出る文1,628件（重複なしで789文）を全部読んだ。中学生に分からない語（公理・包含関係・離心率・信頼区間・標準誤差・一般相対性理論・原始関数・単位円・未定義・凹凸・gcd・|a| など）を言いかえ、用語を残すときは「」か（）で言いかえを添え、60字を超える文（18文）を分けた。45単元の考え方は全部書き直し、図の問い・案内・操作の名前・関係の文は23単元で、歴史の話は35話で直した（図の関係の文を除いて182文を書きかえ）。読んだ指紋は docs/audits/math-learn-plain.json、検査は scripts/checks/math-learn-plain.mjs。"
+    },
+    {
+      "id": "history-facts-restamped",
+      "text": "歴史の話の文を変えたところは、史実の記録を読み直して押し直し、数学の歴史の検査が通る",
+      "population": "文を変えた歴史の話すべて",
+      "check": "node --test tests/math-history.test.mjs",
+      "status": "done",
+      "progress": "文を変えた35話の史実の記録（docs/audits/math-history-facts.json）で、本文の箇所（quote）21件を新しい文に合わせ、言い回しの決まり（伝説は「伝わ」など）も通ることを確かめて押し直した。全71話の記録が本文と一致する。"
+    },
+    {
+      "id": "audit-and-deploy",
+      "text": "全教材監査を通して main へ push し、公開版で①の文が平易になったことを確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/math-learn-plain.test.mjs tests/math-unit-steps.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

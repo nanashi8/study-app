@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-08T03:15:15.267Z",
+  "auditedAt": "2026-12-08T03:57:26.510Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 36714,
     "storedAndGeneratedQuestionPathCount": 20724,
     "storedAndGeneratedChoicePathCount": 81577,
-    "overallContentSha256": "2b3381e4bd59e5ddb735ded88658f7d58da64020dd03fde5670e64f411b2a513"
+    "overallContentSha256": "19ca56f0532c7bc1607c29b00beddcc4b4256a5d5952a2eb117cc23471b21823"
   },
   "completionCriteria": [
     "全26教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "9f755172b9db2f64fb9936034fc19a83dad7b1d29c66037f9bb5d4398c6180f0",
+    "sha256": "22deaef085866c48297a8d198c2c11f81d867e80c569cd701b1a0c4434a92d67",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -382,6 +382,7 @@
       "tests/math-history-no-quiz.test.mjs",
       "tests/math-history.test.mjs",
       "tests/math-intros.test.mjs",
+      "tests/math-learn-plain.test.mjs",
       "tests/math-unit-glossary.test.mjs",
       "tests/math-unit-steps.test.mjs",
       "tests/math-work.test.mjs",
@@ -1000,7 +1001,7 @@
       "quizItemCount": 0,
       "learningIdOrderSha256": "5435e19f2db073c817781209d51e1968cbb1279c895624cc2e95f3a2d0163172",
       "quizIdOrderSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "contentSha256": "d6db1f7871f6022851684fd813daf75505ccdf5e5f7b126253c6f2bf8f31c08a",
+      "contentSha256": "d531b94c6bf7be8b9672eed60d110a9b5aba835a31555e221d62d665e79e41cf",
       "auditGateIds": [
         "inventory",
         "coreData",
