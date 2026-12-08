@@ -10,7 +10,7 @@
   "sessions": [
     "c27a9f47-d1e9-43d5-bbbc-6fb32f01b07a"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "overview-first",
@@ -49,7 +49,8 @@
       "text": "全教材監査を通して main に push し、公開版で確かめる",
       "population": "公開版の長文の画面と入口",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "HEAD の clone で全教材監査を通し、3ea21eb0 系の変更と台帳を df4c06f2 まで push（公開の処理は成功）。公開版のファイルで、④文型の押して開く印（data-nested-toggle）と閉じる札（data-nested-close）、2つの一覧のカードの開く印（data-reading-open・data-basic-reading-open）が入り、一覧の「必須語彙等」の表示が0件であることを確かめた。「準備して読む」は場面の束の画面（SceneBundles）にだけ残る（長文の一覧のカードではないので、この依頼では変えていない）。"
     }
   ]
 }
