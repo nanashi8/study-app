@@ -26,24 +26,6 @@ export const CONTENTS = [
     status: 'available',
   },
   {
-    id: 'social-quest',
-    title: '社会アプリ',
-    subtitle: '地理・歴史・公民を単元ごとに学び、基礎〜入試の問題で演習する',
-    emoji: '🗾',
-    color: '#0f766e',
-    screen: 'socialHome',
-    status: 'available',
-  },
-  {
-    id: 'science-quest',
-    title: '理科アプリ',
-    subtitle: '1〜3年の理科を単元ごとに学び、基礎〜入試の問題で演習する',
-    emoji: '🔬',
-    color: '#15803d',
-    screen: 'scienceHome',
-    status: 'available',
-  },
-  {
     // 現代文・古文・漢文は、国語アプリの中に置く（2026-12-08）。それぞれのホームは国語アプリのホームから開く。
     id: 'kokugo-quest',
     title: '国語アプリ',
@@ -60,6 +42,24 @@ export const CONTENTS = [
     emoji: '📐',
     color: '#7c3aed',
     screen: 'mathMap',
+    status: 'available',
+  },
+  {
+    id: 'science-quest',
+    title: '理科アプリ',
+    subtitle: '1〜3年の理科を単元ごとに学び、基礎〜入試の問題で演習する',
+    emoji: '🔬',
+    color: '#15803d',
+    screen: 'scienceHome',
+    status: 'available',
+  },
+  {
+    id: 'social-quest',
+    title: '社会アプリ',
+    subtitle: '地理・歴史・公民を単元ごとに学び、基礎〜入試の問題で演習する',
+    emoji: '🗾',
+    color: '#0f766e',
+    screen: 'socialHome',
     status: 'available',
   },
   {
@@ -85,6 +85,12 @@ export const CONTENTS = [
 
 // 国語アプリにまとめる前に、ポータルへ単独で並んでいたタイル（古典・漢文・現代文）。
 // 保存された並びにこれがあれば、新しい既定の並びへ一度だけ移す（store の normalizeOrder）。
+// 前に既定だった並び。保存された並びがこれと同じ（並べ替えていない）なら、今の既定の並びへ移す（store の normalizeOrder）。
+// 2026-12-08 に 英語・社会・理科・国語・数学・名作・自作カード とし、同じ日に 英語・国語・数学・理科・社会 の順へ変えた。
+export const PREVIOUS_DEFAULT_ORDERS = Object.freeze([
+  Object.freeze(['eigo-quest', 'social-quest', 'science-quest', 'kokugo-quest', 'math-quest', 'literature-listening', 'custom-cards']),
+])
+
 export const RETIRED_CONTENT_IDS = Object.freeze(['koten-quest', 'kanbun-quest', 'gendai-quest'])
 
 export const CONTENTS_BY_ID = Object.fromEntries(CONTENTS.map((c) => [c.id, c]))

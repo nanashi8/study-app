@@ -56,7 +56,7 @@ import {
   recordLearningEvents,
   reviseLearningEventCorrect,
 } from '../lib/learningAnalytics.js'
-import { DEFAULT_CONTENT_ORDER, RETIRED_CONTENT_IDS } from '../data/contents.js'
+import { DEFAULT_CONTENT_ORDER, PREVIOUS_DEFAULT_ORDERS, RETIRED_CONTENT_IDS } from '../data/contents.js'
 import {
   BATTLE_THEMES,
   battleThemeById,
@@ -195,6 +195,10 @@ const today = (timestamp = Date.now()) => localDayIndexAt(timestamp)
 // 古典・漢文・現代文を国語アプリへまとめたとき（2026-12-08）も、その旧IDを含む保存値は新しい既定の並びへ一度だけ移す。
 export function normalizeOrder(order) {
   if (Array.isArray(order) && ['eigo-dict', ...RETIRED_CONTENT_IDS].some((id) => order.includes(id))) {
+    return [...DEFAULT_CONTENT_ORDER]
+  }
+  // 前の既定の並びのまま（並べ替えていない）保存された並びも、今の既定の並びへ移す。
+  if (Array.isArray(order) && PREVIOUS_DEFAULT_ORDERS.some((previous) => previous.join(',') === order.join(','))) {
     return [...DEFAULT_CONTENT_ORDER]
   }
   const known = new Set(DEFAULT_CONTENT_ORDER)

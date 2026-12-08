@@ -67,7 +67,7 @@ after(async () => {
   await vite?.close()
 })
 
-test('ポータルは7タイルを 英語・社会・理科・国語・数学・名作・自作カード の順に並べ、国語アプリから現代文・古文・漢文を開いて上部のバーで戻れる', async () => {
+test('ポータルは7タイルを 英語・国語・数学・理科・社会・名作・自作カード の順に並べ、国語アプリから現代文・古文・漢文を開いて上部のバーで戻れる', async () => {
   // 旧3タイルを含む保存の並びでも、新しい並びになる。
   await page.evaluate(() => {
     const state = window.__kokugoTest.store
@@ -76,7 +76,17 @@ test('ポータルは7タイルを 英語・社会・理科・国語・数学・
   })
   await waitScreen('portal')
   const titles = await page.locator('.study-app-content button .font-display').allInnerTexts()
-  assert.deepEqual(titles, ['英語アプリ', '社会アプリ', '理科アプリ', '国語アプリ', '数学アプリ', '名作に親しむ', '自作カード'])
+  const ORDER = ['英語アプリ', '国語アプリ', '数学アプリ', '理科アプリ', '社会アプリ', '名作に親しむ', '自作カード']
+  assert.deepEqual(titles, ORDER)
+  // 前の既定の並び（英語・社会・理科・国語…）のまま保存した端末も、新しい並びになる。
+  await page.evaluate(() => {
+    const state = window.__kokugoTest.store
+    state.setState({ portalOrder: ['eigo-quest', 'social-quest', 'science-quest', 'kokugo-quest', 'math-quest', 'literature-listening', 'custom-cards'] })
+    state.getState().goHomeScreen('kokugoHome')
+    state.getState().goPortal()
+  })
+  await waitScreen('portal')
+  assert.deepEqual(await page.locator('.study-app-content button .font-display').allInnerTexts(), ORDER)
 
   const sections = [['gendai', '現代文', 'gendaiHome'], ['koten', '古文', 'kotenList'], ['kanbun', '漢文', 'kanbunHome']]
   for (const [id, label, screen] of sections) {

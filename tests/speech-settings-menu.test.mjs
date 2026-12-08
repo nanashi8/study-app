@@ -134,8 +134,8 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
   assert.match(advisor, /data-advisor-weakness/)
   assert.match(advisor, /data-advisor-next-unit/)
   const expectedScreens = [
-    // 2026-12-08、英語・社会・理科・国語（現代文・古文・漢文）・数学・名作の順にした。
-    'portal', 'home', 'socialHome', 'scienceHome', 'kokugoHome', 'gendaiHome', 'kotenList', 'kanbunHome', 'mathMap', 'literatureLibrary',
+    // 2026-12-08、英語・国語（現代文・古文・漢文）・数学・理科・社会・名作の順にした。
+    'portal', 'home', 'kokugoHome', 'gendaiHome', 'kotenList', 'kanbunHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
     'vocabLevels', 'vocabSearch', 'writing', 'roots', 'readingList', 'basicReading', 'phrases', 'grammar', 'listening',
     'diagnostic', 'dictation', 'vocabCamera', 'wordRequests',
     // 自作カードは、区切り「カード自作」に置く（2026-09-30 利用者「カード自作のセクションを作るか？」）。
@@ -257,7 +257,7 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
 
   // 学ぶ内容の行だけが設定を開く。ホーム・道具・保存・記録・設定の行は押すとそのまま開く。
   assert.deepEqual(APP_MENU_CONTENT_ITEMS.map((item) => item.screen), [
-    'home', 'socialHome', 'scienceHome', 'kotenList', 'kanbunHome', 'mathMap', 'literatureLibrary',
+    'home', 'kotenList', 'kanbunHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
     'vocabLevels', 'vocabSearch', 'writing', 'roots', 'readingList', 'basicReading', 'phrases', 'grammar', 'listening',
     'diagnostic', 'dictation',
   ])
@@ -279,7 +279,7 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
   // 日本語の声は、訳や古典・漢文を読み上げる教材と、意味・例文の意味を読む英単語・熟語・構文の暗記カードを開く教材だけ。
   // 読み上げる範囲は、その暗記カードを開く教材だけ。
   assert.deepEqual(screensUsing('vocabMix'), [
-    'home', 'socialHome', 'scienceHome', 'kotenList', 'kanbunHome', 'mathMap', 'literatureLibrary',
+    'home', 'kotenList', 'kanbunHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
     'vocabLevels', 'writing', 'roots', 'readingList', 'basicReading', 'phrases', 'grammar', 'listening', 'dictation',
   ])
   assert.deepEqual(

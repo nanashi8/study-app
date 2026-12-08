@@ -6,21 +6,21 @@ import { CONTENTS, DEFAULT_CONTENT_ORDER } from '../src/data/contents.js'
 
 test('主要コンテンツは指定順を保ち、英語アプリから英和辞書と語源へ直接進める', async () => {
   assert.deepEqual(DEFAULT_CONTENT_ORDER, [
-    // 2026-12-08 に古典・漢文・現代文を国語アプリにまとめ、英語・社会・理科・国語・数学・名作・自作カードの順にした。
+    // 2026-12-08 に古典・漢文・現代文を国語アプリにまとめ、同じ日に英語・国語・数学・理科・社会・名作・自作カードの順にした。
     'eigo-quest',
-    'social-quest',
-    'science-quest',
     'kokugo-quest',
     'math-quest',
+    'science-quest',
+    'social-quest',
     'literature-listening',
     'custom-cards',
   ])
   assert.deepEqual(CONTENTS.map((item) => item.title), [
     '英語アプリ',
-    '社会アプリ',
-    '理科アプリ',
     '国語アプリ',
     '数学アプリ',
+    '理科アプリ',
+    '社会アプリ',
     '名作に親しむ',
     '自作カード',
   ])
