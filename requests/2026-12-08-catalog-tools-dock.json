@@ -4,8 +4,10 @@
   "asked": [
     "一覧を確認のフィルターや表示のコントロールを、音声コントロールのように、画面下部に表示するようにうまくまとめなさい。また、英単語の・熟語の一覧には分野や学習日ではなく、語源を表示しなさい。"
   ],
-  "sessions": ["770d8ef7-60c2-4497-ba61-0b6e7c3cb90d"],
-  "status": "open",
+  "sessions": [
+    "770d8ef7-60c2-4497-ba61-0b6e7c3cb90d"
+  ],
+  "status": "done",
   "criteria": [
     {
       "id": "catalog-controls-in-dock",
