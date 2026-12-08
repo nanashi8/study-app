@@ -7,7 +7,7 @@
   "sessions": [
     "2090bec3-7eda-4523-b1dd-c17f50ea4564"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "直前の依頼（requests/2026-12-08-math-unit-three-steps.json）で作った単元ページの①に出る文が対象。①に出る文：身につける考え方（src/data/math-unit-guide.js の idea）、動かして確かめる図の問い・案内・いま図に出ている関係の文（src/data/math-intros.js の question・instruction・insight、図の値のすべての組み合わせで432通り）、単元につながる歴史の話の見出し・困っていたこと・話の書き出し・今の使われ方（src/data/math-history/ の headline・question・story[0]・uses、61話）。高校の単元でも、中学生が読んで意味が分かる言葉で書く（その単元の用語は、出すなら言いかえか短い説明をそえる）。歴史の話の文を変えたら、史実の記録（docs/audits/math-history-facts.json）を読み直して押し直す。",
   "criteria": [
     {
@@ -31,7 +31,8 @@
       "text": "全教材監査を通して main へ push し、公開版で①の文が平易になったことを確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/math-learn-plain.test.mjs tests/math-unit-steps.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "数学の変更だけを写したクリーンな clone で全教材監査（1204秒）を通し、43515791 を push。公開版（nanashi8.github.io/study-app）で集合と命題の単元の①を開き、考え方（「〜ならば〜」が正しいかどうかが、一方の集合がもう一方に入るかどうかで見える）と、図の問い・案内（「包含関係」「命題の状態」をやめた文）が出て、375pxで横にはみ出さないことを確かめた。"
     }
   ]
 }
