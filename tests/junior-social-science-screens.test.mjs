@@ -33,6 +33,11 @@ import { tokenizeSubjectText } from '../src/lib/subjectText.js'
 import { contentQuizKey } from '../src/lib/contentProgress.js'
 import { creditDisplays } from './credit-display.mjs'
 import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
+import { representativeQuestions, representativeUnits } from './representatives.mjs'
+
+// 2026-12-09 から、全単元・全問ではなく崩れやすい代表だけを開く（tests/representatives.mjs）。単元・問題ごとの中身は
+// tests/junior-social-science.test.mjs・tests/subject-practice-all-questions.test.mjs が全件で確かめる。
+const PICKED_UNITS = new Set(representativeUnits(ALL_SUBJECT_UNITS).map((unit) => unit.id))
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTH = 375
@@ -183,7 +188,7 @@ test('ポータルのタイルとメニューの教材の行から、社会・�
   }
 })
 
-test('全単元に「暗記」「演習」「要点を読む」の入口があり、押すとその単元の暗記カード・演習・ページが開く', async () => {
+test('全冊の単元の一覧が教科書の順にそろい、代表の単元の「暗記」「演習」「要点を読む」を押すとその単元の暗記カード・演習・ページが開く', async () => {
   let checked = 0
   const books = ['social', 'science'].flatMap((subject) => SUBJECTS[subject].books.map((book) => [subject, book]))
   await pool.each(books, async ([subject, book]) => {
@@ -204,7 +209,7 @@ test('全単元に「暗記」「演習」「要点を読む」の入口があ�
         assert.deepEqual(await trend.locator('dt').allTextContents(), book.examTrend.map((item) => item.heading), `${book.label}の出題傾向`)
         await checkWidth(`${meta.label}・${book.label}の出題傾向`)
       }
-      for (const unit of units) {
+      for (const unit of units.filter((item) => PICKED_UNITS.has(item.id))) {
         const card = page.locator(`[data-subject-unit="${unit.id}"]`)
         await card.getByRole('button', { name: `${unit.title}の重要語句${unit.terms.length}語句を暗記` }).click()
         await waitScreen(meta.screens.study)
@@ -229,13 +234,13 @@ test('全単元に「暗記」「演習」「要点を読む」の入口があ�
       }
     }
   })
-  assert.equal(checked, ALL_SUBJECT_UNITS.length)
+  assert.equal(checked, PICKED_UNITS.size)
   // 中学の102単元と、高校の地理総合・歴史総合・地理探究・日本史探究の139単元（tests/high-school-social.test.mjs）。
   assert.equal(ALL_SUBJECT_UNITS.filter((unit) => !/^(gso|hso|gtk|jtk|phy|chm)-/.test(unit.id)).length, 102)
 })
 
-test('全単元のページに、めあて・要点（図）・重要語句・基礎／標準／入試の演習がそろい、横にはみ出さない', async () => {
-  await pool.each(ALL_SUBJECT_UNITS, async (unit) => {
+test('代表の単元（全冊・全部の図の種類と図解をふくむ）のページに、めあて・要点（図）・重要語句・基礎／標準／入試の演習がそろい、横にはみ出さない', async () => {
+  await pool.each(ALL_SUBJECT_UNITS.filter((unit) => PICKED_UNITS.has(unit.id)), async (unit) => {
     const meta = SUBJECTS[unit.subject]
     await open(meta.screens.unit, { unitId: unit.id })
     const shape = await page.evaluate((id) => {
@@ -453,9 +458,11 @@ test('演習：選ぶ・数を入れる・並べるの3つの形で答え合わ�
   assert.match(retry, /解き直し。2問/)
 })
 
-test('図を使う全問：問題に図が出て、答え合わせのあとに図の読み取り方（数を入れる問題は解き方）がすべて出る', async () => {
-  const questions = ALL_SUBJECT_QUESTIONS.filter((question) => question.figure)
-  assert.ok(questions.length >= 47, '図を使う問題の数')
+test('図を使う問題の代表：問題に図が出て、答え合わせのあとに図の読み取り方（数を入れる問題は解き方）がすべて出る', async () => {
+  const all = ALL_SUBJECT_QUESTIONS.filter((question) => question.figure)
+  assert.ok(all.length >= 47, '図を使う問題の数')
+  // 図そのものは tests/junior-social-science-figure-layout.test.mjs・figure-zoom が異なる図の全部で確かめる。
+  const questions = representativeQuestions(all)
   // 演習は1回に10問までなので、教科ごとに10問ずつ開く。
   const decks = Object.keys(SUBJECTS).flatMap((subject) => {
     const all = questions.filter((question) => question.subject === subject)

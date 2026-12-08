@@ -26,6 +26,7 @@ export const KEEP_DIRS = {
   'docs/audits/example-sense-review/': '例文の意味の見直しの決めた中身の元（example-sense-apply.mjs に渡す）',
   'docs/audits/phrase-links-review/': '熟語・構文のつながりの見直しの記録（phrase-links-review-apply.mjs に渡す）',
   'scripts/git-hooks/': 'git のフック。.claude/settings.json の env で core.hooksPath にフォルダごと渡す',
+  '.claude/skills/': 'プロジェクトのスキル。Claude Code がフォルダごと読む（スキルの見直しは .claude/skills/review-skills）',
 }
 
 /** 名前ではなく道具の決まりで読まれるファイル。 */

@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { chromium } from 'playwright'
 import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
+import { oneQuestionPerFigure } from './representatives.mjs'
 import { ALL_SUBJECT_QUESTIONS, ALL_SUBJECT_UNITS, SUBJECTS } from '../src/data/subjects/index.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -183,7 +184,8 @@ test('全102単元の要点の図（図の組の中の図も1枚ずつ）を、�
 })
 
 test('図を使う全問の問題の図を、押すと画面いっぱいに大きくして読め、閉じると元の位置に戻る', async () => {
-  const questions = ALL_SUBJECT_QUESTIONS.filter((question) => question.figure && picked(question.id))
+  // 同じ図（中身が同じ）を使う問題は、図ごとに1問だけ開く（同じ図は同じに描かれる。2026-12-09、4,035問→2,566問）。
+  const questions = oneQuestionPerFigure(ALL_SUBJECT_QUESTIONS.filter((question) => question.figure && picked(question.id)))
   const problems = []
   let count = 0
   await pool.each(questions, async (question) => {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-08T15:08:46.229Z",
+  "auditedAt": "2026-12-08T15:40:15.027Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "29bf93c6112fd56e22469759a808afb7e432328333c510ca1a3949c9e4f2b517",
+    "sha256": "d84c0fc5af75d4413d59d287e4102de8c475d398a58af0dfe95faa0cb8a228d7",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -411,6 +411,7 @@
       "tests/phrase-levels-all.test.mjs",
       "tests/phrase-session-progression.test.mjs",
       "tests/point-complete-sequences.test.mjs",
+      "tests/project-skills.test.mjs",
       "tests/public-assets.test.mjs",
       "tests/public-data-security.test.mjs",
       "tests/public-secrets-audit.test.mjs",
@@ -479,12 +480,14 @@
       "tests/subject-point-coverage.test.mjs",
       "tests/subject-point-mask-quality.test.mjs",
       "tests/subject-point-red.test.mjs",
+      "tests/subject-practice-all-questions.test.mjs",
       "tests/subject-term-kinds-screen.test.mjs",
       "tests/subject-term-kinds.test.mjs",
       "tests/subject-term-write.test.mjs",
       "tests/subject-written-kind.test.mjs",
       "tests/syntax-families.test.mjs",
       "tests/teacher-school-life.test.mjs",
+      "tests/test-method-split.test.mjs",
       "tests/test-temp-cleanup.test.mjs",
       "tests/tts-quality.test.mjs",
       "tests/unknown-choice.test.mjs",

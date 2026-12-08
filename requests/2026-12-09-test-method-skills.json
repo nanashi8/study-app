@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-09-test-method-skills",
+  "title": "テストの確かめ方を見直して速くし、暴走した WebKit のプロセスを止め、定型の作業とスキルの見直しをスキルにする",
+  "asked": [
+    "テスト方法を改善しなさい。\nwebkitプロセスを停止できないか？\nテスト等の定型的な作業をスキル化したり、スキルの見直しをスキル化したらどうだ？"
+  ],
+  "sessions": [
+    "ec1811cd-75ba-4148-b806-cf50cd7abc5b"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "test-method",
+      "text": "全件を1つずつ画面で開いて答える重い画面テストについて、問題・単元ごとの中身の確かめ（全件）は画面を使わないデータのテストへ移し、画面のテストは問題の形・単元の種類ごとの代表だけを開く。確かめていたことを1つも捨てず、移した先を表にする",
+      "population": "全件を1つずつ画面で開く重い画面テスト6本（junior-exam-screens・junior-social-science-screens・junior-social-science-figure-zoom・junior-social-science-figure-layout・basic-reading-top-bar・junior-social-material-sets-screen）の全部の確かめ",
+      "check": "node --test tests/test-method-split.test.mjs",
+      "status": "done",
+      "progress": "6本の全部の確かめを表にした（docs/audits/test-method-split-2026-12-09.md、13行）。1問ごとの中身（正解の判定・3択に正解・読みがなで選択肢の文字が変わらない・出典なし・折り返せない並び24字以下）は tests/subject-practice-all-questions.test.mjs で全9,000問余りをデータで確かめ、説明・解き方などは既存の tests/junior-social-science.test.mjs が全問で確かめる。画面は tests/representatives.mjs の代表だけ：入試の段 5,465問→255問、単元 305→109（全12冊・全229種類の図の種類と図解をふくむ）、図の問題 4,035→259問、資料 1,001→代表、基礎長文 50本→代表。図の2本は描かないと分からないので全部残し、同じ図は1回（4,035問→2,566問）。1本ずつの時間は 669→18・602→56・598→149・426→107・158→25・67→9秒。"
+    },
+    {
+      "id": "webkit-stopped",
+      "text": "CPU を使い続けていた macOS の WebKit のプロセス（com.apple.WebKit.WebContent、1日20時間・CPU 99.8%）を止める。持ち主を確かめ、また起きたときの止め方を残す",
+      "population": "この Mac で動いている com.apple.WebKit.WebContent のプロセスのうち、CPU を50%以上使って1時間以上動いているもの",
+      "check": "! ps -eo etime=,%cpu=,command= | awk '/com.apple.WebKit.WebContent/ && !/ms-playwright/ && $2 >= 50 && $1 ~ /-|:.*:/ {f=1} END {exit !f}'",
+      "status": "done",
+      "progress": "2026-12-09 に確かめると、CPU を使い続けていた com.apple.WebKit.WebContent（2026-12-08 に1日20時間・99.8%）はもう終わっていて、残っているのは通信用の WebKit.Networking（CPU 0%）だけだった。システムの記録には終わった記録が残っておらず、持ち主のアプリは分からない。また起きたときの調べ方と止め方（持ち主のアプリを確かめ、利用者に聞いて kill。そのページが読み直しになるだけ）をスキル watch-audit に書いた。"
+    },
+    {
+      "id": "skills",
+      "text": "くり返し行う定型の作業（依頼台帳を書く・関係するテストを先に流す・検証用の clone で全教材監査から公開まで通す・裏で流した監査を見張る・重い画面テストの書き方）をスキルにし、スキルを見直すスキルを作る",
+      "population": "CLAUDE.md の作業の決まりと、2026-12-08 のこのセッションでくり返した作業の全部",
+      "check": "node --test tests/project-skills.test.mjs",
+      "status": "done",
+      "progress": "スキルを5つ作った（.claude/skills）：request-ledger（依頼台帳）・ship-change（関係するテスト→clone で全教材監査→push→公開の確認。手順は道具 scripts/ship-from-clone.sh にした）・watch-audit（裏の監査の見張り・CPU を食うプロセス）・screen-test（画面テストの書き方）・review-skills（スキルの見直し）。CLAUDE.md に一覧を書き、tests/project-skills.test.mjs がスキルの形と、書いたファイル・npm のコマンド・スキルの名前が今もあることを確かめる。"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査を通して main に push し、公開の処理が通ることを確かめる",
+      "population": "main",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

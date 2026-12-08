@@ -1,4 +1,6 @@
-// 中学の社会・理科の入試の段の全問を、演習の画面で開いて答える確認（依頼台帳 requests/2026-11-28-junior-exam-questions.json の
+// 中学の社会・理科の入試の段の問題を、演習の画面で開いて答える確認（2026-12-09 から、全問ではなく崩れやすい代表だけ。
+// 1問ごとの中身は tests/subject-practice-all-questions.test.mjs と tests/junior-social-science.test.mjs が全問で確かめる。
+// 代表の選び方は tests/representatives.mjs。もとは依頼台帳 requests/2026-11-28-junior-exam-questions.json の
 // exam-screens）。全102単元の入試の段の問題（もとの3問と、実際の公立高校入試の問題をもとに足した問題）を、375px の幅の
 // Chromium で10問ずつ開き、正解で答え合わせができて、選ぶ問題は表示した選択肢すべての説明、並べる問題は順の理由、
 // 数を入れる問題は解き方が出ること、文で書く問題は模範解答と観点で自分で採点できること、図を使う問題は図と図の読み取り方が出ること、横にはみ出さないことを確かめる。
@@ -12,6 +14,7 @@ import { ALL_SUBJECT_UNITS, SUBJECTS } from '../src/data/subjects/index.js'
 import { EXAM_BASED_QUESTIONS_PER_UNIT } from '../src/data/subjects/meta.js'
 import { creditDisplays } from './credit-display.mjs'
 import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
+import { representativeQuestions } from './representatives.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTH = 375
@@ -140,7 +143,7 @@ const correctChoice = (answer) => page.locator('[data-subject-choice]').evaluate
   return (copy?.textContent ?? '').trim() === text
 })?.getAttribute('data-subject-choice'), answer)
 
-test('入試の段の全問（中学の全102単元）：開いて正解で答え合わせができ、説明・順の理由・解き方・図の読み取り方まで出る', async () => {
+test('入試の段の代表（中学の全102単元の全問から、形ごとに崩れやすいもの）：開いて正解で答え合わせができ、説明・順の理由・解き方・図の読み取り方まで出る', async () => {
   // 社会58単元×（3＋17＋文で書く10＋資料を読む17＋資料を読んで書く10）問、理科44単元×（3＋23）問。
   // 2026-12-01 に社会の資料の問題27問を足した（requests/2026-12-01-junior-social-100.json）。
   // 同じ日、資料ごとに設問を2つ以上にするため、社会に選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
@@ -148,12 +151,16 @@ test('入試の段の全問（中学の全102単元）：開いて正解で答�
   // 2026-12-03、理科の全44単元に入試の形の問題409問を足した（requests/2026-12-02-choice-match-science-100.json）。
   // 同じ日、前の評価用の入試9回の穴を埋める理科の問題39問を足した。
   assert.equal(examQuestions.length, 58 * (3 + 17 + 10 + 17 + 10) + 567 + 44 * (3 + 23) + 409 + 39)
-  // 演習は1回に10問までなので、単元ごとに10問ずつ開く。
-  const decks = juniorUnits.flatMap((unit) => {
-    const all = unit.questions.filter((question) => question.level === 'exam')
+  // 開くのは、教科・形・図の種類ごとに、いちばん長い文・切れない並び・選択肢・説明をもつ問題（tests/representatives.mjs）。
+  const picked = representativeQuestions(examQuestions)
+  assert.ok(picked.length >= 100 && picked.length < examQuestions.length / 10, `代表 ${picked.length}問`)
+  // 演習は1回に10問までなので、教科ごとに10問ずつ開く。
+  const decks = ['social', 'science'].flatMap((subject) => {
+    const all = picked.filter((question) => question.subject === subject)
+    const unit = juniorUnits.find((item) => item.subject === subject)
     return Array.from({ length: Math.ceil(all.length / 10) }, (_, index) => [unit, all.slice(index * 10, index * 10 + 10)])
   })
-  assert.equal(decks.reduce((sum, [, list]) => sum + list.length, 0), examQuestions.length)
+  assert.equal(decks.reduce((sum, [, list]) => sum + list.length, 0), picked.length)
   const problems = []
   await pool.each(decks, async ([unit, list]) => {
     // 同じ演習の画面を続けて開くと前の結果が残るので、いったんポータルへ戻る。

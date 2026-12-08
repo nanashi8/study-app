@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { chromium } from 'playwright'
 import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
+import { longestText, longestUnbreakable, questionTexts, representatives } from './representatives.mjs'
 import { ALL_SUBJECT_UNITS, SUBJECTS, getSubjectQuestion, materialSets } from '../src/data/subjects/index.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -157,10 +158,22 @@ test('全58単元のページに「資料で学ぶ」があり、資料ごとの
   assert.deepEqual(problems, [])
 })
 
-test('全1,001個の資料を開くと、資料が設問の上に1回だけ出て、設問には図をくり返さない', async () => {
+// 2026-12-09 から、全1,001個ではなく、図の種類ごとに設問がいちばん多い・文がいちばん長い資料だけを開く（tests/representatives.mjs）。
+// 資料の設問が同じ図を使うことと設問の中身は、tests/junior-social-material-sets.test.mjs が全件で確かめる。
+test('代表の資料（図の種類ごと）を開くと、資料が設問の上に1回だけ出て、設問には図をくり返さない', async () => {
   const problems = []
   let opened = 0
-  const allSets = junior.flatMap((unit) => materialSets(unit.id).map((set) => [unit, set]))
+  const everySet = junior.flatMap((unit) => materialSets(unit.id).map((set) => [unit, set]))
+  assert.equal(everySet.length, 1001)
+  const allSets = representatives(everySet, {
+    group: ([, set]) => set.figure?.type ?? 'none',
+    measures: {
+      questions: ([, set]) => set.questionIds.length,
+      text: ([, set]) => longestText(set.questionIds.map((id) => questionTexts(getSubjectQuestion(id)))),
+      unbreakable: ([, set]) => longestUnbreakable(set.questionIds.map((id) => questionTexts(getSubjectQuestion(id)))),
+      figure: ([, set]) => JSON.stringify(set.figure ?? {}).length,
+    },
+  })
   await pool.each(allSets, async ([unit, set]) => {
     {
       // 演習から演習へ直接移ると画面が作り直されないので、いったんポータルへ戻る。
@@ -176,11 +189,12 @@ test('全1,001個の資料を開くと、資料が設問の上に1回だけ出�
       if (seen.sections !== 1 || seen.figures < 1) problems.push(`${set.id}: 資料が出ない`)
       if (seen.repeated) problems.push(`${set.id}: 設問に図がくり返し出る`)
       if (seen.progress !== `資料　設問 1／${set.questionIds.length}`) problems.push(`${set.id}: 進み「${seen.progress}」`)
-      if (opened % 50 === 0) { await checkWidth(`${set.id} の資料`); if (process.env.MATERIAL_SETS_TRACE) console.error(`資料 ${opened} ${set.id} ${new Date().toISOString()}`) }
+      // 代表だけを開くので、どの資料も幅を確かめる（全件を開いていたときは50個に1つだった）。
+      await checkWidth(`${set.id} の資料`)
       opened += 1
     }
   })
-  assert.equal(opened, 1001)
+  assert.equal(opened, allSets.length)
   assert.deepEqual(problems, [])
 })
 

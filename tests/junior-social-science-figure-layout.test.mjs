@@ -20,6 +20,7 @@ import { ALL_SUBJECT_QUESTIONS, ALL_SUBJECT_UNITS, SUBJECTS } from '../src/data/
 import { tokenizeFigureText } from '../src/lib/subjectText.js'
 import { inspectSubjectFigures } from './subject-figure-inspect.mjs'
 import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
+import { oneQuestionPerFigure } from './representatives.mjs'
 
 const require = createRequire(import.meta.url)
 const { kanji: JOYO_KANJI } = require('joyo-kanji')
@@ -36,7 +37,8 @@ const MIN_TEXT_PX = 8
 const ONLY = (process.env.SUBJECT_FIGURE_ONLY ?? '').split(',').map((part) => part.trim()).filter(Boolean)
 const picked = (id) => !ONLY.length || ONLY.some((head) => id.startsWith(head))
 const UNITS = ALL_SUBJECT_UNITS.filter((unit) => picked(unit.id))
-const FIGURE_QUESTIONS = ALL_SUBJECT_QUESTIONS.filter((question) => question.figure && picked(question.id))
+// 同じ図（中身が同じ）を使う問題は、図ごとに1問だけ開く（同じ図は同じに描かれる。2026-12-09、4,035問→2,566問）。
+const FIGURE_QUESTIONS = oneQuestionPerFigure(ALL_SUBJECT_QUESTIONS.filter((question) => question.figure && picked(question.id)))
 
 let vite
 let browser

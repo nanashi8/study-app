@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { chromium } from 'playwright'
 import { PAGE_COUNT, pagePool } from './parallel-pages.mjs'
+import { longestText, longestUnbreakable, representatives } from './representatives.mjs'
 import {
   BASIC_READING_LEVEL_IDS,
   BASIC_READING_PASSAGES,
@@ -162,9 +163,23 @@ test('級の一覧と級ごとの長文の一覧で、一番下までスクロ�
   assert.deepEqual(problems, [])
 })
 
-test('全50本で、スクロール・ルールの問題へ・答え合わせ・解き直す・6段の切り替え・全611文の語のタップのあとも上の帯が見える', async () => {
+// 2026-12-09 から、全50本ではなく、級ごとに文の数・文の長さ・切れない並び・問題の数がいちばん大きい長文と最初の長文だけを開く
+// （tests/representatives.mjs）。上の帯が見えるかは画面の作りで決まり、長い長文ほど崩れやすい。
+const PICKED_PASSAGES = representatives(BASIC_READING_PASSAGES, {
+  group: (passage) => passage.level,
+  measures: {
+    sentences: (passage) => passage.sentences.length,
+    text: (passage) => longestText(passage.sentences.map((sentence) => sentence.en)),
+    unbreakable: (passage) => longestUnbreakable(passage.sentences.map((sentence) => sentence.en)),
+    lessons: (passage) => passage.lessons.length,
+  },
+})
+
+test('代表の長文（級ごと）で、スクロール・ルールの問題へ・答え合わせ・解き直す・6段の切り替え・全文の語のタップのあとも上の帯が見える', async () => {
   let sentences = 0
-  await pool.each(BASIC_READING_PASSAGES, async (passage) => {
+  assert.equal(BASIC_READING_PASSAGES.length, 50)
+  assert.equal(BASIC_READING_PASSAGES.reduce((sum, passage) => sum + passage.sentences.length, 0), 611)
+  await pool.each(PICKED_PASSAGES, async (passage) => {
     const id = passage.id
     await open('basicReadingLesson', { passageId: id, readingView: 'words' })
     await checkBar(`${id}を開いたとき`, { lessonHeader: true })
@@ -206,7 +221,7 @@ test('全50本で、スクロール・ルールの問題へ・答え合わせ・
     await page.getByRole('button', { name: '意味を閉じる' }).click()
     await checkBar(`${id}の意味を閉じたあと`, { lessonHeader: true })
   })
-  assert.equal(sentences, 611)
+  assert.equal(sentences, PICKED_PASSAGES.reduce((sum, passage) => sum + passage.sentences.length, 0))
   assert.deepEqual(problems.slice(0, 20), [])
-  assert.ok(checks >= 50 * 7 + 611)
+  assert.ok(checks >= PICKED_PASSAGES.length * 7 + sentences)
 })

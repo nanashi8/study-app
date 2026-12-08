@@ -1,0 +1,67 @@
+// プロジェクトのスキル（.claude/skills）の確かめ（2026-12-09、requests/2026-12-09-test-method-skills.json）。
+// スキルに書いたファイル・道具が消えたり名前が変わったりすると、スキルが古い手順を教えるので、ここで止める。
+// 見直しの手順は .claude/skills/review-skills/SKILL.md。
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+
+const ROOT = new URL('../', import.meta.url)
+const read = (path) => readFileSync(new URL(path, ROOT), 'utf8')
+const SKILLS_DIR = '.claude/skills'
+const skills = readdirSync(new URL(SKILLS_DIR, ROOT), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()
+
+test('定型の作業のスキルと、スキルを見直すスキルがある', () => {
+  for (const name of ['request-ledger', 'ship-change', 'watch-audit', 'screen-test', 'review-skills']) assert.ok(skills.includes(name), name)
+})
+
+test('どのスキルも、先頭にフォルダと同じ name と、いつ使うかの description があり、本文は日本語', () => {
+  for (const name of skills) {
+    const text = read(`${SKILLS_DIR}/${name}/SKILL.md`)
+    const head = text.match(/^---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n/)
+    assert.ok(head, `${name}: 先頭の name・description`)
+    assert.equal(head[1], name)
+    assert.ok(/[ぁ-ん]/.test(head[2]) && head[2].length >= 40, `${name}: description が短いか日本語でない`)
+    assert.ok(/[ぁ-ん]/.test(text.slice(head[0].length)), `${name}: 本文が日本語でない`)
+  }
+})
+
+test('スキルに書いたリポジトリのファイル・道具・npm のコマンドが、どれも今もある', () => {
+  const scripts = JSON.parse(read('package.json')).scripts
+  const missing = []
+  for (const name of skills) {
+    const text = read(`${SKILLS_DIR}/${name}/SKILL.md`)
+    for (const [path] of text.matchAll(/(?:scripts|tests|docs|src|requests)\/[\w./-]+\.(?:mjs|js|jsx|sh|json|md)\b/g)) {
+      if (/<|YYYY/.test(path)) continue
+      if (!existsSync(new URL(path, ROOT))) missing.push(`${name}: ${path}`)
+    }
+    for (const [, script] of text.matchAll(/npm run ([\w:-]+)/g)) if (!scripts[script]) missing.push(`${name}: npm run ${script}`)
+    for (const [, skill] of text.matchAll(/スキル ([a-z-]+)/g)) if (!skills.includes(skill)) missing.push(`${name}: スキル ${skill}`)
+  }
+  assert.deepEqual(missing, [])
+})
+
+test('公開まで通す道具は、書き方が正しく、コミットの文やファイルがないときは何もせずに止まる', () => {
+  assert.equal(spawnSync('bash', ['-n', 'scripts/ship-from-clone.sh'], { cwd: ROOT }).status, 0)
+  const noMessage = spawnSync('bash', ['scripts/ship-from-clone.sh', 'README.md'], { cwd: ROOT, encoding: 'utf8' })
+  assert.equal(noMessage.status, 1)
+  assert.match(noMessage.stdout, /❌ コミットの文（-m）がない/)
+  const noFiles = spawnSync('bash', ['scripts/ship-from-clone.sh', '-m', 'x'], { cwd: ROOT, encoding: 'utf8' })
+  assert.equal(noFiles.status, 1)
+  assert.match(noFiles.stdout, /❌ 写すファイルがない/)
+  // 作業ツリーにも HEAD にもない名前（zsh で変数のファイルの並びが1つの名前で渡った、など）は、何もせずに止まる。
+  const typo = spawnSync('bash', ['scripts/ship-from-clone.sh', '-m', 'x', 'README.md tests/no-such.test.mjs'], { cwd: ROOT, encoding: 'utf8' })
+  assert.equal(typo.status, 1)
+  assert.match(typo.stdout, /❌ ファイルが見つからない：README\.md tests\/no-such\.test\.mjs/)
+  // 手でやると起きた失敗を道具が防ぐ：npm ci のあとに監査、監査が通らなければ push しない、origin が進んだらやり直す。
+  const source = read('scripts/ship-from-clone.sh')
+  assert.match(source, /npm ci --silent[\s\S]*npm run audit:all-content[\s\S]*\[ \$code -eq 0 \] \|\| fail/)
+  assert.match(source, /git diff --name-only HEAD\.\.\.origin\/main/)
+  assert.doesNotMatch(source, /--no-verify|core\.hooksPath/)
+})
+
+test('CLAUDE.md から、スキルの置き場と見直しのスキルへたどれる', () => {
+  const rules = read('CLAUDE.md')
+  assert.match(rules, /\.claude\/skills/)
+  assert.match(rules, /review-skills/)
+})
