@@ -9,7 +9,7 @@
   "sessions": [
     "d4e85ef3-4e07-4af0-b496-d700199019f2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "all-word-order-read",
@@ -53,5 +53,6 @@
       "check": "node --test tests/word-order-review.test.mjs tests/word-order-alternatives.test.mjs tests/word-order-spans.test.mjs",
       "status": "done"
     }
-  ]
+  ],
+  "closedNote": "2026-12-08 に 6b7f7e74 で公開。公開版の word-order-alternatives の分割ファイルで、erp_city_order_01 は前「A road」・並べる「that is built this year will be repaired,」・後ろ「widened, … born.」、rp_ai_class_order_01 は前「Teachers can then」・並べる「compare the draft with the finished report」で、入れかえた並びも正解になることを確かめた。画面は開発版で長文の練習・語彙強化ロングリーディング・英作文（文法別）を並べて確かめた。"
 }
