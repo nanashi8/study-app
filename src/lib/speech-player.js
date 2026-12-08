@@ -371,7 +371,25 @@ function moveSpeechPlayer(delta) {
   const nextIndex = clamp(session.index + delta, 0, session.items.length - 1)
   if (nextIndex === session.index) return false
   session.index = nextIndex
-  return startCurrentItem({ reason: delta < 0 ? 'previous' : 'next' })
+  // 読んでいる途中なら、移った先を読む。読み直せない列（リスニングの問題）は、移るほかに読む手段がないので読む。
+  if (playerState.status === 'playing' || !session.allowReplay) {
+    return startCurrentItem({ reason: delta < 0 ? 'previous' : 'next' })
+  }
+  // 止めている間（停止・一時停止・読み終わり）は、読まずに移るだけ。続けて押せば1つずつ移れ、「再生」で移った先から読む。
+  // 一時停止していた音声は捨てる（再開すると移る前の文の続きを読んでしまう）。
+  runToken += 1
+  clearContinuation()
+  stopSpeaking()
+  session.restartOnResume = false
+  const item = session.items[session.index]
+  publishStatus('stopped', {
+    itemLabel: String(item.label ?? ''),
+    segmentLabel: '',
+    index: session.index,
+    count: session.items.length,
+  })
+  session.onIndexChange?.(session.index, item)
+  return true
 }
 
 export const previousSpeechItem = () => moveSpeechPlayer(-1)

@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-08-reading-speech-move-stopped",
+  "title": "英語長文の読み上げで、停止中に前へ・次へで文を移っても勝手に再生しないようにし、文から文へ移れるようにする",
+  "asked": [
+    "英語長文の音声コントロールが停止している状態で文を移動しても勝手に再生して、文間を移動できない不具合を解消しなさい。"
+  ],
+  "sessions": [
+    "ec1811cd-75ba-4148-b806-cf50cd7abc5b"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "move-without-playing",
+      "text": "停止・一時停止・読み終わりの状態で前へ・次へを押すと、読み上げずに文だけ移り、続けて押すと1文ずつ移れる。再生を押すと移った文から読む。再生中に押したときは移った文を読む（従来どおり）",
+      "population": "英語長文の全文読み上げを使う画面（受験長文 Reader・ロングリーディング ExtendedReader・基礎長文 BasicReadingLesson）。3画面とも共通の再生パネル（speech-player.js の前へ・次へ）を通る。状態は停止・一時停止・読み終わり・再生中の4つ",
+      "check": "node --test tests/speech-move-stopped.test.mjs",
+      "status": "done",
+      "progress": "原因は共通の再生パネルの前へ・次へ（speech-player.js の moveSpeechPlayer）が、状態にかかわらず移った文を読み始めていたこと。再生中（と読み直せないリスニングの列）だけ読み、停止・一時停止・読み終わりでは読まずに移って停止の状態にし、一時停止していた音声は捨てる。本文の印は onIndexChange で動かす。3画面とも同じ処理を通る。4つの状態をテスト（tests/speech-move-stopped.test.mjs）で、受験長文の画面をブラウザで確かめた（停止→次へ2回で3/48・発話なし、前へで2/48、再生で2文目から読む）。"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査を通して main に push し、公開版で確かめる",
+      "population": "公開版の共通の再生パネル",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
