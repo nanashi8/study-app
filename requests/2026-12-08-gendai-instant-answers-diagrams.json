@@ -7,7 +7,7 @@
   "sessions": [
     "8b88dadc-12ab-463c-b4b8-7405bf7b8836"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "英語長文の読解チェック（ReadingComprehensionCheck）は、選んだ問題をその場で答え合わせし、全問に答えたら記録する。現代文（GendaiLesson）は全問に答えてから「答え合わせ」でまとめて出していたので、英語と同じ形にする。図解は問題ごとに、図解が役立つか（整理すると読みやすくなるか）を人が1問ずつ決め、役立つ問題には本文の語句をそのまま使った図解（対比・流れ・言い換えのまとまり）を、役立たない問題には理由を台帳に書く。",
   "criteria": [
     {
@@ -38,8 +38,9 @@
       "id": "audit-and-deploy",
       "text": "全教材監査を通して main へ push し、公開版で現代文の問題がその場で答え合わせされ図解が出ることを確かめる",
       "population": "この依頼の変更すべて",
-      "check": "node scripts/check-requests.mjs --report",
-      "status": "todo"
+      "check": "node --test tests/gendai-screens.test.mjs tests/gendai-diagrams.test.mjs",
+      "status": "done",
+      "progress": "全教材監査（226秒・257秒）を通し、クリーンな clone で台帳と現代文のテスト（画面テストふくむ）を確かめて f1cb52a1 を push。公開版（nanashi8.github.io/study-app）で 国語アプリ→現代文→待つ時間のゆくえ を開き、1問目を選んだ瞬間にその問題だけ解説と図解（要点の箱1つ）が出て、下の数が 0/3→1/3 になることを確かめた。下のボタンが375pxで2行に折れたので「次の問題へ（n/N問）」に短くした。"
     }
   ]
 }

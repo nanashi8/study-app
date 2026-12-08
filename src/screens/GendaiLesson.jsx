@@ -478,7 +478,7 @@ function GendaiLesson({ passageId }) {
           </div>
         ) : (
           <Button full size="lg" onClick={goToNextQuestion} data-gendai-progress={`${answeredCount}/${lessons.length}`}>
-            {`まだ答えていない問題へ（${answeredCount}/${lessons.length}問）`}
+            {`次の問題へ（${answeredCount}/${lessons.length}問）`}
             <ArrowRight size={18} />
           </Button>
         )}
