@@ -7,7 +7,7 @@
   "sessions": [
     "ea416e10-c647-4daa-84e8-1db6edbd8fea"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "直前の依頼（requests/2026-12-08-kokugo-app.json）で 英語・社会・理科・国語・数学・名作・自作カード にした並びを、英語・国語・数学・理科・社会 の順に変える。名前の挙がっていない 名作に親しむ・自作カード は今までどおり最後に置く。並びは端末に保存されるため、前の既定の並びのまま（利用者が並べ替えていない）端末も新しい並びにする。",
   "criteria": [
     {
@@ -39,7 +39,8 @@
       "text": "全教材監査を通して main に push し、公開版で確かめる",
       "population": "公開版のポータル",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "全教材監査（作業ツリー・クリーンな clone の両方）を通して e2d189b6 を main に push し、GitHub Pages の公開が成功。公開版（375×740）のポータルが 英語・国語・数学・理科・社会・名作に親しむ・自作カード の順に並ぶことを確かめた。"
     }
   ]
 }
