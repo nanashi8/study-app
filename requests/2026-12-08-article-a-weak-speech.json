@@ -7,7 +7,7 @@
   "sessions": [
     "ec1811cd-75ba-4148-b806-cf50cd7abc5b"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "weak-article-in-short-speech",
@@ -22,7 +22,8 @@
       "text": "全教材監査を通して main に push し、公開版で確かめる",
       "population": "公開版の読み上げの処理",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "HEAD の clone で全教材監査を通し（audit exit 0）、de1977fe・5c84fa18 を push（公開の処理は成功）。途中で origin が2回進み、台帳を作り直した（最後は依頼台帳だけの変更で、台帳が中身と一致することを確かめて push）。公開版の main の分割ファイルに、word・phrase の英語の a を uh にする処理が入っていることを確かめた。"
     }
   ]
 }
