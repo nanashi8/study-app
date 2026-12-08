@@ -7,7 +7,7 @@
   "sessions": [
     "d4e85ef3-4e07-4af0-b496-d700199019f2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "all-word-order-read",
@@ -37,5 +37,6 @@
       "check": "node --test tests/word-order-review.test.mjs",
       "status": "done"
     }
-  ]
+  ],
+  "closedNote": "2026-12-08 に 841c08df で公開。公開版の word-order-alternatives の分割ファイルで、rp_ai_class_order_01 の「Teachers then can compare …」が正解、「Teachers can compare then …」が誤りになることを確かめた。画面では4画面（長文の練習・文法・英作文（文法別）・テーマ別英作文）を開発版で並べて確かめた。"
 }
