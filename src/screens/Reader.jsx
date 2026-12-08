@@ -150,7 +150,7 @@ export function ReaderScreen({ defaultStep = 'words' }) {
         renderText={(view) => (
           <>
             {showParagraphGuide && <ParagraphFlow guides={paragraphGuides} />}
-            <div className="rounded-3xl bg-white p-5 shadow-card">
+            <div className="rounded-3xl bg-white px-3 py-5 shadow-card">
               <LayeredReadingText
                 view={view}
                 paragraphs={paragraphs}

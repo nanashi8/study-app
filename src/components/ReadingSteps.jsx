@@ -165,7 +165,7 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
 
   return (
     <div className={cx('flex min-h-0 flex-1 flex-col', className)} data-reading-steps={step}>
-      <div ref={setScroller} className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-1" data-return-scroll={scrollKey}>
+      <div ref={setScroller} className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-1" data-return-scroll={scrollKey}>
         <div
           ref={regionRef}
           className="min-h-full touch-pan-y transition-transform duration-150"

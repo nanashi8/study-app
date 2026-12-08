@@ -592,7 +592,7 @@ export function LiteratureReaderScreen() {
           </div>
         )}
         renderText={(view) => (
-          <div className="rounded-3xl bg-white p-4 shadow-card" data-literature-reader-body>
+          <div className="rounded-3xl bg-white px-3 py-4 shadow-card" data-literature-reader-body>
             {showParagraphGuide && <ParagraphFlow guides={READING_PARAGRAPH_GUIDES[work.id] ?? []} />}
             {playbackActive && (
               <div className="mb-2 flex justify-end">

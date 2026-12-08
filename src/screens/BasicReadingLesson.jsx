@@ -297,7 +297,7 @@ function BasicReadingLesson({ passageId, defaultStep }) {
               <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold text-ink/60">本文 {basicReadingWordCount(passage)}語</span>
             </div>
             {showParagraphGuide && <ParagraphFlow guides={paragraphGuides} />}
-            <div className="rounded-3xl bg-white p-5 shadow-card" data-basic-reading-passage-text>
+            <div className="rounded-3xl bg-white px-3 py-5 shadow-card" data-basic-reading-passage-text>
               <LayeredReadingText
                 view={view}
                 paragraphs={paragraphs.map((paragraph) => paragraph.map(({ item, index }) => ({ index, sentence: item })))}

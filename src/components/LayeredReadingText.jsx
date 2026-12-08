@@ -20,6 +20,7 @@ import { readingWordExtra } from '../data/reading-word-extra.js'
 //   svoc      … 主節の要素の色分け下線（文の構造台帳）と、その下に語句ごとの直訳。難しい文は前にキーポイント
 //   japanese  … 英文の下に日本語訳
 // 段の切り替えと指で払う操作は ReadingSteps が持つ。
+// 英文の段落は両端そろえ（text-justify。行の右端のでこぼこをなくす。語の途中では切らない。2026-12-08）。
 const VIEW_IDS = ['words', 'literal', 'svoc', 'japanese']
 const readView = (value) => (VIEW_IDS.includes(value) ? value : 'words')
 
@@ -294,7 +295,7 @@ export function LayeredReadingText({
     if (currentView === 'japanese') {
       return (
         <div key={item.index} className={activeClass(item)} {...sentenceAttributes(item)} data-sentence-translation-pair>
-          <p className={firstInParagraph ? 'relative indent-[1.5em]' : 'relative'} lang="en" data-reading-paragraph-first={firstInParagraph || undefined}>
+          <p className={firstInParagraph ? 'relative indent-[1.5em] text-justify' : 'relative text-justify'} lang="en" data-reading-paragraph-first={firstInParagraph || undefined}>
             {renderNumber?.(item)}
             <TapWords
               text={item.sentence.en}
@@ -323,7 +324,7 @@ export function LayeredReadingText({
           {paragraphs.map((paragraph, paragraphIndex) => (
             <section key={paragraphIndex} data-reading-paragraph>
               {currentView === 'words' ? (
-                <p className="indent-[1.5em]" lang="en" data-reading-paragraph-first>
+                <p className="indent-[1.5em] text-justify" lang="en" data-reading-paragraph-first>
                   {paragraph.map((item) => (
                     <span key={item.index} className={activeClass(item)} {...sentenceAttributes(item)}>
                       {renderNumber?.(item)}

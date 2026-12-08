@@ -186,7 +186,7 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
           <>
             {sectionIntro}
             {showParagraphGuide && <div className="mt-3"><ParagraphFlow guides={sectionGuides} numbers={paragraphNumbers} /></div>}
-            <article className="mt-3 rounded-3xl bg-white p-5 shadow-card">
+            <article className="mt-3 rounded-3xl bg-white px-3 py-5 shadow-card">
               <LayeredReadingText
                 view={view}
                 paragraphs={layeredParagraphs}

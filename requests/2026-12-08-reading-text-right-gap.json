@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-08-reading-text-right-gap",
+  "title": "英語の長文の本文で、行の右側に語が入りそうなのに空いている余白を減らす",
+  "asked": [
+    "長文本文の表示で右の余白にまだ語が入りそうだが、空いているのを改善できないか？",
+    "（直し方）両端そろえ＋余白を詰める (推奨)"
+  ],
+  "sessions": [
+    "c27a9f47-d1e9-43d5-bbbc-6fb32f01b07a"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "measure-and-fix",
+      "text": "原因を測り、本文の行の右の空きを減らす（決め方に迷う点は利用者に確かめる）",
+      "population": "英語の長文の4つの画面（受験長文・ロングリーディング・基礎長文・名作の英語）の②〜⑤の本文",
+      "check": "node --test tests/reading-text-right-gap.test.mjs",
+      "status": "done",
+      "progress": "原因は左寄せの改行（右の空きは次の語がわずかに入らない分、例では2〜69px）と、画面の端から本文まで左右36pxの余白だった。利用者が選んだ「両端そろえ＋余白を詰める」で、②語句・⑤和訳の英文を両端そろえ（語の途中では切らない）にし、左右の余白を24pxにした。4画面で段落の最後でない行の右の空きは6px（名作の会話の閉じかっこの行は14px）以下になった（tests/reading-text-right-gap.test.mjs）。"
+    },
+    {
+      "id": "deployed",
+      "text": "全教材監査を通して main に push し、公開版で確かめる",
+      "population": "公開版の4つの画面",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
