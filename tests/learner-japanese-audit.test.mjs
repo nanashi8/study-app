@@ -252,7 +252,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-07、重点語ケースと意味の窓をなくし、段落解説を共通の部品にして 19074（requests/2026-12-07-reading-cases-and-guides.json）。
   // 2026-12-08、国語アプリのホームと、古文・漢文・現代文の名前・メニューの行で 19082（requests/2026-12-08-kokugo-app.json）。
   // 2026-12-08、現代文のその場の答え合わせの案内と図解の部品（図解・要点）で 19085（requests/2026-12-08-gendai-instant-answers-diagrams.json）。
-  assert.equal(result.learnerJapaneseEntries, 19085)
+  // 2026-12-08、現代文の解説を閉じる・開くボタンで 19088（requests/2026-12-08-gendai-explanation-collapse.json）。
+  assert.equal(result.learnerJapaneseEntries, 19088)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -281,7 +282,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-07、同じ変更で 14129 になった。
   // 2026-12-08、国語アプリにまとめた変更で 14132 になった（requests/2026-12-08-kokugo-app.json）。
   // 2026-12-08、現代文のその場の答え合わせの案内と図解の部品で 14135（requests/2026-12-08-gendai-instant-answers-diagrams.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14135)
+  // 2026-12-08、現代文の解説を閉じる・開くボタンで 14137（requests/2026-12-08-gendai-explanation-collapse.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14137)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -392,7 +394,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、国語アプリのホームと、古文・漢文・現代文の名前・メニューの行・ポータルの説明で 8 増えた（requests/2026-12-08-kokugo-app.json）。
   // 2026-12-08、現代文の全103問の図解（88問）と図解を付けない理由（15問）、図解の部品・その場の答え合わせの案内で 776 増えた
   // （requests/2026-12-08-gendai-instant-answers-diagrams.json）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776)
+  // 同じ日、現代文の解説を閉じる・開くボタンと正解を確かめる案内で 3 増えた（requests/2026-12-08-gendai-explanation-collapse.json）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3)
   assert.equal(result.issues.length, 0)
 })
 

@@ -20,7 +20,7 @@ import { GendaiDiagram } from '../components/GendaiDiagram.jsx'
 import { GendaiRuleCard } from '../components/GendaiRuleCard.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, Chip, IconButton, cx } from '../components/ui.jsx'
-import { ArrowRight, Close, Lightbulb, Refresh } from '../components/Icons.jsx'
+import { ArrowRight, ChevronDown, ChevronUp, Close, Lightbulb, Refresh } from '../components/Icons.jsx'
 import { getGendaiDiagram } from '../data/gendai/diagrams.js'
 import { GENDAI_COLOR } from './GendaiHome.jsx'
 
@@ -28,7 +28,7 @@ const PARAGRAPH_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧
 const draftKey = (passageId) => `study-app:gendai:v2:${passageId}`
 
 // 答えている途中でルールの画面へ移っても、戻ったときに同じ回答から続けられるよう、端末の一時保存に置く。
-// answers は答え合わせした問題の答え、typed は抜き出しの打ちかけの文字、checked は全問を答え終えたか。
+// answers は答え合わせした問題の答え、typed は抜き出しの打ちかけの文字、closed は解説を閉じた問題、checked は全問を答え終えたか。
 function readDraft(passageId) {
   try {
     const parsed = JSON.parse(sessionStorage.getItem(draftKey(passageId)) ?? 'null')
@@ -36,10 +36,11 @@ function readDraft(passageId) {
     return {
       answers: object(parsed?.answers),
       typed: object(parsed?.typed),
+      closed: object(parsed?.closed),
       checked: parsed?.checked === true,
     }
   } catch {
-    return { answers: {}, typed: {}, checked: false }
+    return { answers: {}, typed: {}, closed: {}, checked: false }
   }
 }
 
@@ -138,9 +139,33 @@ function ExtractAnswer({ lesson, questionId, answer, typed: draft, checked, onTy
   )
 }
 
-function RuleQuestion({ passage, lesson, index, answer, typed, onType, onChoose }) {
+// 解説を閉じる・開くボタン。閉じると、答える前と同じ長さ（問題文と選択肢だけ）に戻る。
+function ExplanationToggle({ questionId, open, onToggle, where }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={open}
+      className="flex w-full items-center justify-center gap-1 rounded-xl border-2 border-sky-100 bg-white px-3 py-2 text-xs font-extrabold text-sky-700"
+      data-gendai-explanation-toggle={questionId}
+      data-gendai-explanation-toggle-where={where}
+    >
+      {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+      {open ? '解説を閉じる' : '解説を開く'}
+    </button>
+  )
+}
+
+function RuleQuestion({ passage, lesson, index, answer, typed, onType, onChoose, open, onToggle }) {
   // 答えた問題は、その場で答え合わせする（英語の長文の読解チェックと同じ。2026-12-08）。
   const checked = answer != null
+  const boxRef = useRef(null)
+  // 閉じたら、その問題の頭へ送り、すぐ下に次の問題が見えるようにする（requests/2026-12-08-gendai-explanation-collapse.json）。
+  const toggle = () => {
+    const closing = open
+    onToggle()
+    if (closing) requestAnimationFrame(() => boxRef.current?.scrollIntoView({ block: 'start' }))
+  }
   const rule = GENDAI_RULES_BY_ID[lesson.rule]
   const phase = getGendaiRulePhase(rule.phase)
   const questionId = gendaiQuestionId(passage, lesson)
@@ -161,7 +186,7 @@ function RuleQuestion({ passage, lesson, index, answer, typed, onType, onChoose 
   const unknown = answer === UNKNOWN_CHOICE_ID
 
   return (
-    <fieldset className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-question={questionId}>
+    <fieldset ref={boxRef} className="scroll-mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-question={questionId}>
       <legend className="sr-only">{`問${index + 1}`}</legend>
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-xs font-black text-ink/45">問{index + 1}</span>
@@ -209,10 +234,18 @@ function RuleQuestion({ passage, lesson, index, answer, typed, onType, onChoose 
       </div>
       )}
       {checked && (
-        <div className="mt-3 space-y-2" data-gendai-explanation={questionId}>
-          <p className={cx('text-sm font-extrabold', correct ? 'text-emerald-600' : 'text-rose-600')}>
-            {correct ? '正解' : unknown ? 'わからない（正解を確かめよう）' : '不正解'}
+        <div className="mt-3 flex items-center gap-2" data-gendai-result={questionId}>
+          <p className={cx('shrink-0 text-sm font-extrabold', correct ? 'text-emerald-600' : 'text-rose-600')}>
+            {correct ? '正解' : unknown ? 'わからない' : '不正解'}
           </p>
+          <div className="min-w-0 flex-1">
+            <ExplanationToggle questionId={questionId} open={open} onToggle={toggle} where="top" />
+          </div>
+        </div>
+      )}
+      {checked && open && (
+        <div className="mt-2 space-y-2" data-gendai-explanation={questionId}>
+          {unknown && <p className="text-xs font-bold text-rose-600">正解を確かめよう</p>}
           <div className="rounded-xl bg-sky-50 px-3 py-2.5">
             <p className="text-[10px] font-extrabold text-sky-700">この本文での使い方</p>
             <p className="mt-0.5 text-sm font-bold leading-relaxed text-ink/75">{lesson.how}</p>
@@ -228,6 +261,7 @@ function RuleQuestion({ passage, lesson, index, answer, typed, onType, onChoose 
           </ul>
           {!extract && <ChoiceExplanations title={`選択肢の説明（${rows.length}つすべて）`} name="gendai" rows={rows} />}
           <GendaiRuleCard rule={rule} compact />
+          <ExplanationToggle questionId={questionId} open={open} onToggle={toggle} where="bottom" />
         </div>
       )}
     </fieldset>
@@ -305,6 +339,8 @@ function GendaiLesson({ passageId }) {
   const initial = useRef(readDraft(passageId)).current
   const [answers, setAnswers] = useState(initial.answers)
   const [typed, setTyped] = useState(initial.typed)
+  // 解説を閉じた問題（問題の名前 → true）。答えた直後は開いている。
+  const [closed, setClosed] = useState(initial.closed)
   const recorded = useRef(initial.checked)
   const questionsRef = useRef(null)
   const lessons = passage?.lessons ?? []
@@ -312,8 +348,8 @@ function GendaiLesson({ passageId }) {
   const checked = lessons.length > 0 && lessons.every((lesson) => answers[gendaiLessonKey(lesson)] != null)
 
   useEffect(() => {
-    if (passage) writeDraft(passage.id, { answers, typed, checked })
-  }, [answers, typed, checked, passage])
+    if (passage) writeDraft(passage.id, { answers, typed, closed, checked })
+  }, [answers, typed, closed, checked, passage])
 
   useEffect(() => {
     if (!passage || !checked || recorded.current) return
@@ -361,6 +397,7 @@ function GendaiLesson({ passageId }) {
     recorded.current = false
     setAnswers({})
     setTyped({})
+    setClosed({})
     questionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
@@ -449,6 +486,8 @@ function GendaiLesson({ passageId }) {
                 typed={typed[gendaiLessonKey(lesson)]}
                 onType={(value) => type(lesson, value)}
                 onChoose={(value) => choose(lesson, value)}
+                open={!closed[gendaiLessonKey(lesson)]}
+                onToggle={() => setClosed((current) => ({ ...current, [gendaiLessonKey(lesson)]: !current[gendaiLessonKey(lesson)] }))}
               />
             ))}
           </div>

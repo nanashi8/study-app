@@ -241,6 +241,51 @@ async function checkExplanation(passage, lesson) {
   assert.ok(await shown.locator('[data-gendai-diagram-box="claim"], [data-gendai-diagram-box="focus"]').count() >= 1, `${questionId}: 目立たせる所`)
   diagramsShown.add(questionId)
 }
+
+// 解説を閉じると、問題文と選択肢（抜き出しは入力欄と本文の答え）だけの表示に戻り、問題の頭へ送られて次の問題が見える。
+// 上と下のどちらのボタンでも閉じられ、もう一度開ける（requests/2026-12-08-gendai-explanation-collapse.json）。
+async function checkCollapse(passage, lesson, index) {
+  const questionId = gendaiQuestionId(passage, lesson)
+  const box = page.locator(`[data-gendai-question="${questionId}"]`)
+  const explanation = page.locator(`[data-gendai-explanation="${questionId}"]`)
+  const toggle = (where) => box.locator(`[data-gendai-explanation-toggle="${questionId}"][data-gendai-explanation-toggle-where="${where}"]`)
+  const openHeight = (await box.boundingBox()).height
+  const closeWith = async (where) => {
+    await toggle(where).click()
+    await settle()
+    assert.equal(await explanation.count(), 0, `${questionId}: ${where}のボタンで閉じない`)
+    assert.equal(await toggle('top').getAttribute('aria-expanded'), 'false', `${questionId}: 閉じた印`)
+    assert.equal(await box.locator('[data-gendai-diagram]').count(), 0, `${questionId}: 閉じても図解が残る`)
+    assert.ok((await box.innerText()).includes(lesson.question), `${questionId}: 閉じたら問題文が消えた`)
+    if (lesson.type === 'extract') assert.equal(await box.locator('[data-gendai-extract-answer]').count(), 1, `${questionId}: 閉じても本文の答えは残る`)
+    else assert.equal(await box.locator('button[aria-pressed]').count(), lesson.choices.length + 1, `${questionId}: 閉じても選択肢は残る`)
+    const closedHeight = (await box.boundingBox()).height
+    assert.ok(closedHeight < openHeight, `${questionId}: 閉じても縮まない（${openHeight}→${closedHeight}）`)
+    // 問題の頭へ送られ、次の問題の頭が見える。
+    const top = await box.evaluate((element) => {
+      const scroller = element.closest('[data-return-scroll]')
+      return element.getBoundingClientRect().top - scroller.getBoundingClientRect().top
+    })
+    assert.ok(top >= -2 && top <= 40, `${questionId}: 閉じたあと問題の頭へ送られない（${Math.round(top)}px）`)
+    const next = passage.lessons[index + 1]
+    if (next && closedHeight < HEIGHT - 300) {
+      const nextTop = await page.locator(`[data-gendai-question="${gendaiQuestionId(passage, next)}"]`).evaluate((element) => {
+        const scroller = element.closest('[data-return-scroll]').getBoundingClientRect()
+        return { top: element.getBoundingClientRect().top, bottom: scroller.bottom }
+      })
+      assert.ok(nextTop.top < nextTop.bottom, `${questionId}: 閉じても次の問題が見えない`)
+    }
+  }
+  await closeWith('top')
+  await toggle('top').click()
+  await explanation.waitFor({ timeout: 5_000 })
+  assert.ok((await explanation.innerText()).includes(lesson.how), `${questionId}: 開き直しても解説が出ない`)
+  await closeWith('bottom')
+  await toggle('top').click()
+  await explanation.waitFor({ timeout: 5_000 })
+  collapsed.add(questionId)
+}
+const collapsed = new Set()
 const diagramsShown = new Set()
 
 test('全23本で、本文・本文の前の説明・文章の見出し・資料がそろい、選ぶ問題と抜き出しに答えるとその問題がすぐ答え合わせされ、結果が記録される', async () => {
@@ -289,6 +334,7 @@ test('全23本で、本文・本文の前の説明・文章の見出し・資料
           await box.locator(`[data-gendai-extract-submit="${questionId}"]`).click()
         } else await box.getByRole('button', { name: 'わからない🙈' }).click()
         await checkExplanation(passage, lesson)
+        await checkCollapse(passage, lesson, index)
         continue
       }
       const count = lesson.choices.length
@@ -302,6 +348,7 @@ test('全23本で、本文・本文の前の説明・文章の見出し・資料
       else if (index === 1) await buttons.nth((correctPosition + 1) % count).click()
       else await box.getByRole('button', { name: 'わからない🙈' }).click()
       await checkExplanation(passage, lesson)
+      await checkCollapse(passage, lesson, index)
       if (index < passage.lessons.length - 1) assert.equal(await page.locator('[data-gendai-score]').count(), 0, `${questionId}: 全問に答える前に点数が出ている`)
     }
     await checkWidth(`${passage.id}の問題`)
@@ -340,6 +387,8 @@ test('全23本で、本文・本文の前の説明・文章の見出し・資料
   assert.equal(questions, 103)
   assert.equal(progress.quiz.correct, 23)
   assert.equal(progress.quiz.incorrect, 80)
+  // 全103問で、解説を閉じて開けた。
+  assert.equal(collapsed.size, 103)
   // 図解のある問題はすべて、答えたあとに図解が出た。
   assert.deepEqual([...diagramsShown].sort(), Object.keys(GENDAI_DIAGRAMS).filter((id) => !GENDAI_DIAGRAMS[id].skip).sort())
 })
