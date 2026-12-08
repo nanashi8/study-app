@@ -65,3 +65,12 @@ test('CLAUDE.md から、スキルの置き場と見直しのスキルへたど�
   assert.match(rules, /\.claude\/skills/)
   assert.match(rules, /review-skills/)
 })
+
+// 2026-12-08、1日20時間 CPU を食い続けた macOS の WebKit のプロセスがテストを遅くした（翌日には終わっていた）。
+test('CPU を食い続けるプロセス（macOS の WebKit など）の調べ方と止め方が、見張りのスキルに書いてある', () => {
+  const text = read(`${SKILLS_DIR}/watch-audit/SKILL.md`)
+  assert.match(text, /com\.apple\.WebKit\.WebContent/)
+  assert.match(text, /ps -eo pid,etime,%cpu,rss,command \| sort -k3 -rn/)
+  assert.match(text, /利用者に知らせて止めてよいか聞く/)
+  assert.match(text, /kill <pid>/)
+})

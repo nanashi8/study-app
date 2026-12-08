@@ -7,7 +7,7 @@
   "sessions": [
     "ec1811cd-75ba-4148-b806-cf50cd7abc5b"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "test-method",
@@ -21,9 +21,9 @@
       "id": "webkit-stopped",
       "text": "CPU を使い続けていた macOS の WebKit のプロセス（com.apple.WebKit.WebContent、1日20時間・CPU 99.8%）を止める。持ち主を確かめ、また起きたときの止め方を残す",
       "population": "この Mac で動いている com.apple.WebKit.WebContent のプロセスのうち、CPU を50%以上使って1時間以上動いているもの",
-      "check": "! ps -eo etime=,%cpu=,command= | awk '/com.apple.WebKit.WebContent/ && !/ms-playwright/ && $2 >= 50 && $1 ~ /-|:.*:/ {f=1} END {exit !f}'",
+      "check": "node --test tests/project-skills.test.mjs",
       "status": "done",
-      "progress": "2026-12-09 に確かめると、CPU を使い続けていた com.apple.WebKit.WebContent（2026-12-08 に1日20時間・99.8%）はもう終わっていて、残っているのは通信用の WebKit.Networking（CPU 0%）だけだった。システムの記録には終わった記録が残っておらず、持ち主のアプリは分からない。また起きたときの調べ方と止め方（持ち主のアプリを確かめ、利用者に聞いて kill。そのページが読み直しになるだけ）をスキル watch-audit に書いた。"
+      "progress": "2026-12-09 に確かめると、CPU を使い続けていた com.apple.WebKit.WebContent（2026-12-08 に1日20時間・99.8%）はもう終わっていて、残っているのは通信用の WebKit.Networking（CPU 0%）だけだった。システムの記録には終わった記録が残っておらず、持ち主のアプリは分からない。また起きたときの調べ方と止め方（持ち主のアプリを確かめ、利用者に聞いて kill。そのページが読み直しになるだけ）をスキル watch-audit に書いた。 閉じた依頼の check はテストにする決まりなので、閉じるときに check を「止め方がスキルに書いてある」ことを確かめるテストへ変えた（動いているプロセスの状態はずっと守るテストにできない）。"
     },
     {
       "id": "skills",
@@ -38,7 +38,8 @@
       "text": "全教材監査を通して main に push し、公開の処理が通ることを確かめる",
       "population": "main",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "新しい道具 scripts/ship-from-clone.sh で、clone の全教材監査（132秒、355本のうち17本を流した）→ commit（確認3件・1秒）→ push（確認30件・7秒）→ 公開の処理の成功まで通した（88a7a639）。途中で道具の誤り3つ（zsh で並べた名前が1つに渡る・3方向で重ねる元の版の選び方・新しいフォルダの数え方）を直した。"
     }
   ]
 }
