@@ -158,3 +158,14 @@ test('commit・push の前の確認は、最初に機械全体の順番を取ら
   assert.doesNotMatch(source, /acquireTestLock\(/)
   assert.match(source, /failures\.push\(\.\.\.doneCheckFailures\(staged \? committedRequests\(requests, staged\) : requests\)\)/)
 })
+
+test('測った時間の記録に、どこに時間を使ったかと、直す前と後の数字がある', () => {
+  const record = read('docs/audits/audit-commit-speed-2026-12-08.md')
+  for (const line of [
+    '| junior-exam-screens | 669 |',
+    '| 3 | 1（元の形） | 1,383秒 | 6.1GB |',
+    '| 4 | 3（採用） | 848秒 | 8.5GB |',
+    '| commit の前の確認 | 483秒・601秒（1回のコミットごと）',
+    '目標にした半分以下には届かなかった。',
+  ]) assert.ok(record.includes(line), line)
+})

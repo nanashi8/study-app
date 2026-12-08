@@ -7,13 +7,13 @@
   "sessions": [
     "ec1811cd-75ba-4148-b806-cf50cd7abc5b"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "measure",
       "text": "どこに時間を使っているかを、この日の記録とテストごとの時間の控えから数字で出す",
       "population": "2026-12-08 のこのセッションの全教材監査4回・commit と push の前の確認・順番待ち、テストの控えの全348本の時間",
-      "check": "test -s docs/audits/audit-commit-speed-2026-12-08.md",
+      "check": "node --test tests/audit-commit-speed.test.mjs",
       "status": "done",
       "progress": "docs/audits/audit-commit-speed-2026-12-08.md に、この日の全教材監査4回（テストの段 1,243・1,233・880・234秒）、commit の前の確認（483・601秒、done 32件）、順番待ち（586・3,266秒ほか）、テスト全348本の時間（重い66本で3,866秒、うち4本で2,295秒）、1問あたりの内訳と4つ同時に流した測定を書いた。"
     },
@@ -38,7 +38,8 @@
       "text": "全教材監査を通して main に push し、公開の処理が通ることを確かめる",
       "population": "main",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "clone で全教材監査を通し（audit exit 0、道具を変えたので352本すべて流れ直してテストの段1,052秒）、bae65970 を push（公開の処理は成功）。そのコミットの前の確認は3件・8秒、push の前の確認は30件・14秒で、順番待ちはなかった（前は commit の前に483〜825秒、順番待ち最長54分）。"
     }
   ]
 }
