@@ -55,7 +55,7 @@ function partsOf(diagram) {
 const emphasized = (diagram) => Boolean(
   diagram.claim
   || diagram.boxes?.some((box) => box.claim)
-  || diagram.sides?.some((side) => side.focus)
+  || diagram.sides?.some((side) => side.focus || side.claim)
   || diagram.rows?.some((row) => row[2] === true),
 )
 
@@ -72,6 +72,23 @@ test('全103問に、図解か、図解を付けない理由がある', () => {
       assert.ok(LAYOUTS.has(entry.layout), `${id}: 図解の形 ${entry.layout}`)
       assert.ok(entry.title, `${id}: 図解の見出し`)
     }
+  }
+})
+
+test('筆者が言葉の意味を決めた文の箱は、見出しが筆者の考えで、要点として目立たせる', () => {
+  const boxes = (id) => {
+    const diagram = GENDAI_DIAGRAMS[id]
+    return [...(diagram.boxes ?? []), ...(diagram.sides ?? [])]
+  }
+  for (const [id, text] of [
+    ['gd_ct_mitate#q1', '見る人が石を島として受け取ったとき、はじめてそこに島が現れる'],
+    ['gd_pv_monogatari#q3', '語り直しとは、すでに語った過去の出来事を、今の自分の地点から選び直し、つなぎ直すことである'],
+    ['gd_ib_hougen#q1', 'ことばの居場所とは、その言葉がいちばん生き生きと働く、人と人との間柄のことである'],
+  ]) {
+    const box = boxes(id).find((item) => item.texts.includes(text))
+    assert.ok(box, `${id}: 意味を決めた文の箱`)
+    assert.match(box.label, /^筆者の考え/u, `${id}: 見出し`)
+    assert.equal(box.claim, true, `${id}: 要点の印`)
   }
 })
 
@@ -93,6 +110,10 @@ test('図解の語句は本文・資料・題名にそのままあり、見出�
         if (QUOTE.test(label)) problems.push(`${id} ${where}: 見出しにかぎかっこ「${label}」`)
       }
       if (!emphasized(diagram)) problems.push(`${id}: 主張などを目立たせる所がない`)
+      // 筆者が言葉の意味を決めた文は「筆者の考え」と呼び、硬い「定め」は使わない（requests/2026-12-08-gendai-diagram-author-view.json）。
+      for (const [where, label] of labels) {
+        if (/定め/u.test(label)) problems.push(`${id} ${where}: 定め の言い方「${label}」`)
+      }
     }
   }
   assert.deepEqual(problems, [])

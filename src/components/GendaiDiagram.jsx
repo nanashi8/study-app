@@ -68,12 +68,12 @@ function Contrast({ diagram }) {
   const [first, second] = diagram.sides
   return (
     <div>
-      <Box label={first.label} texts={first.texts} focus={first.focus} />
+      <Box label={first.label} texts={first.texts} focus={first.focus} claim={first.claim} />
       <div className="flex items-center justify-center gap-1 py-1 text-sky-700">
         <span className="text-base font-black" aria-hidden="true">⇅</span>
         {diagram.link && <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-extrabold">{diagram.link}</span>}
       </div>
-      <Box label={second.label} texts={second.texts} focus={second.focus} />
+      <Box label={second.label} texts={second.texts} focus={second.focus} claim={second.claim} />
       {diagram.claim && (
         <>
           <Arrow />

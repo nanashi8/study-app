@@ -7,8 +7,8 @@
 //   flow     … 上から順に読む箱の並び。boxes: [{ label, texts, link?, claim?, cut? }]
 //              link は前の箱からの矢印に添える言葉（しかし・つまり など）、claim は筆者の主張などの目立たせる箱、
 //              cut は要約・骨組みでけずる具体例の箱。
-//   contrast … 二つを比べる。sides: [{ label, texts, focus? }, { … }]、link は二つの間の言葉、
-//              focus は筆者が立つ側・話の中心の側。claim は比べて見えてくる主張（{ label, texts }）。
+//   contrast … 二つを比べる。sides: [{ label, texts, focus?, claim? }, { … }]、link は二つの間の言葉、
+//              focus は筆者が立つ側・話の中心の側、claim はその側が問いの答え（筆者の考えなど）で要点として目立たせる。claim は比べて見えてくる主張（{ label, texts }）。
 //   pairs    … 対応を並べる（たとえと中身、ノートの空欄と本文 など）。rows: [[左の見出し, 本文の語句 | 語句の並び, 目立たせるか]]、claim は任意。
 // texts の語句は、本文・資料・題名にそのままある表現だけを使う（tests/gendai-diagrams.test.mjs が確かめる）。
 // 見出し（label・link・title・point）には、かぎかっこで引用を書かない（本文にない言葉を引用に見せないため）。
@@ -165,10 +165,10 @@ export const GENDAI_DIAGRAMS = Object.freeze({
   'gd_ib_naosu#q6': { skip: '選択肢を一つずつ段落と照らす問題で、文章全体の骨組みは【ノート】がすでに整理しているため。' },
   'gd_ib_hougen#q1': {
     layout: 'flow',
-    title: '筆者が名づけ、意味を定める',
+    title: '筆者が名づけ、意味を決める',
     boxes: [
       { label: '名づける', texts: ['私はこれを「ことばの居場所」と呼びたい'] },
-      { label: '意味を定める（傍線部A）', texts: ['ことばの居場所とは、その言葉がいちばん生き生きと働く、人と人との間柄のことである'], claim: true },
+      { label: '筆者の考え（傍線部A）', texts: ['ことばの居場所とは、その言葉がいちばん生き生きと働く、人と人との間柄のことである'], claim: true },
       { label: 'たとえで言いかえる', texts: ['玄関を上がった家の中の言葉'] },
     ],
     point: '土地や建物のことではなく、話す人どうしの間柄を指す。',
@@ -470,10 +470,10 @@ export const GENDAI_DIAGRAMS = Object.freeze({
   // ── 共通テスト型 ──
   'gd_ct_mitate#q1': {
     layout: 'contrast',
-    title: '見立ての、打ち消す意味と定める意味',
+    title: '見立てについての、打ち消しと筆者の考え',
     sides: [
       { label: '打ち消す', texts: ['似ているものを並べて比べることとは違う', '石は島に似ているから島なのではない'] },
-      { label: '筆者の定め', texts: ['見る人が石を島として受け取ったとき、はじめてそこに島が現れる'], focus: true },
+      { label: '筆者の考え', texts: ['見る人が石を島として受け取ったとき、はじめてそこに島が現れる'], claim: true },
     ],
     link: 'ではなく',
   },
@@ -806,10 +806,10 @@ export const GENDAI_DIAGRAMS = Object.freeze({
   },
   'gd_pv_monogatari#q3': {
     layout: 'contrast',
-    title: '語り直しの定めと、打ち消し',
+    title: '語り直しについての、打ち消しと筆者の考え',
     sides: [
       { label: '違うもの（打ち消す）', texts: ['過去をつごうよく書きかえることとは違う', '起こった出来事を消すことはできない'] },
-      { label: '筆者の定め', texts: ['語り直しとは、すでに語った過去の出来事を、今の自分の地点から選び直し、つなぎ直すことである'], focus: true },
+      { label: '筆者の考え', texts: ['語り直しとは、すでに語った過去の出来事を、今の自分の地点から選び直し、つなぎ直すことである'], claim: true },
     ],
     link: 'ではなく',
   },
