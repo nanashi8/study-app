@@ -60,8 +60,31 @@ export function buildWritingTokenText(tokens = []) {
 // 置いた瞬間に、そのカードが正しい位置かを返す。
 // ID ではなく表示語を比べることで、"I ... I ..." のような重複語は
 // どちらの同語カードを選んでも正しく判定できる。
-export function writingTokenPositionResults(tokens = [], targetText = '') {
-  const target = writingWordTokens(targetText)
+//
+// alternatives は同じカードで作れる別の正しい語順（src/data/word-order-alternatives.js）。
+// 置いた並びに最も長く合う語順を正解として比べるので、then を can の前に置いても
+// その語順に沿って緑になる。
+const matchedPrefixLength = (tokens, target) => {
+  let length = 0
+  while (length < tokens.length && tokens[length]?.word === target[length]?.word) length += 1
+  return length
+}
+
+export function writingBestTargetText(tokens = [], targetText = '', alternatives = []) {
+  let best = targetText
+  let bestLength = matchedPrefixLength(tokens, writingWordTokens(targetText))
+  for (const text of alternatives) {
+    const length = matchedPrefixLength(tokens, writingWordTokens(text))
+    if (length > bestLength) {
+      best = text
+      bestLength = length
+    }
+  }
+  return best
+}
+
+export function writingTokenPositionResults(tokens = [], targetText = '', alternatives = []) {
+  const target = writingWordTokens(writingBestTargetText(tokens, targetText, alternatives))
   return tokens.map(
     (token, index) => Boolean(token) && token.word === target[index]?.word,
   )
@@ -90,9 +113,10 @@ export function writingHintLetterCount(word = '') {
 // 誤位置を優先し、そこまで正しければ未配置の次位置を案内する。
 // word は自分から開いたときだけ見せる控えの答えで、ふだん画面に出すのは
 // masked（頭文字と文字数）だけにする。
-export function writingNextTokenGuide(tokens = [], targetText = '') {
-  const target = writingWordTokens(targetText)
-  const positionResults = writingTokenPositionResults(tokens, targetText)
+export function writingNextTokenGuide(tokens = [], targetText = '', alternatives = []) {
+  const bestText = writingBestTargetText(tokens, targetText, alternatives)
+  const target = writingWordTokens(bestText)
+  const positionResults = writingTokenPositionResults(tokens, bestText)
   const incorrectIndex = positionResults.findIndex((correct) => !correct)
   const index = incorrectIndex >= 0 ? incorrectIndex : tokens.length
   const expected = target[index]
@@ -108,12 +132,11 @@ export function writingNextTokenGuide(tokens = [], targetText = '') {
   }
 }
 
-export function isWritingTokenOrderCorrect(tokens = [], targetText = '') {
-  const target = writingWordTokens(targetText)
-  return (
-    tokens.length === target.length &&
-    writingTokenPositionResults(tokens, targetText).every(Boolean)
-  )
+export function isWritingTokenOrderCorrect(tokens = [], targetText = '', alternatives = []) {
+  return [targetText, ...alternatives].some((text) => (
+    tokens.length === writingWordTokens(text).length &&
+    writingTokenPositionResults(tokens, text).every(Boolean)
+  ))
 }
 
 export function choiceForStep(step, choiceId) {

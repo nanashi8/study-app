@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-08-word-order-unique-answer",
+  "title": "並び替え問題で、決めた語順以外にも正しい英文になる悪問を全件調べ、別の正しい語順も正解にするか問題を直し、ほかの不適切な並び替え問題も直す",
+  "asked": [
+    "Teachers can then compare the draft with the finished report.\nこの並び替えのthenの位置はいくつか候補があるので悪問ではないか。ほかにも不適切な問題がないか品質を確認しなさい。"
+  ],
+  "sessions": [
+    "d4e85ef3-4e07-4af0-b496-d700199019f2"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "all-word-order-read",
+      "text": "アプリの並び替え問題を全件1問ずつ読み、別の正しい語順・和訳とのずれ・そのほかの不適切さを判定した結果を台帳 docs/audits/word-order-review.json に文の指紋つきで残す",
+      "population": "アプリで語を並べる問題の全件 917文（文法 GRAMMAR_PRACTICE の word-order 381・長文の練習 38・英作文（文法別）WRITING_EXAM_QUESTIONS 168・テーマ別英作文 WRITING_EXERCISES の並べる文 330）。書き取り（DictationPlay）は聞いた順に並べるので答えが1つに決まり、対象外",
+      "check": "node --test tests/word-order-review.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "alternatives-accepted",
+      "text": "台帳で別の正しい語順と判定したものは、並び替えを出す4画面（文法・長文の練習・英作文（文法別）・テーマ別英作文）で正解になり、置いた途中の色分けとヒントも、その語順に沿って正しく出る",
+      "population": "台帳で別の語順を挙げた全57文・69通りと、並び替えを出す全4画面",
+      "check": "node --test tests/word-order-review.test.mjs tests/word-order-alternatives.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "named-question-fixed",
+      "text": "利用者が挙げた rp_ai_class_order_01（Teachers can then compare …）で then を can の前に置いた語順も正解になる",
+      "population": "rp_ai_class_order_01 の1問",
+      "check": "node --test tests/word-order-alternatives.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "defects-fixed",
+      "text": "読んで見つけた不適切な問題は直し、台帳に何をどう直したかを書く。917文を読んで、和訳とのずれ・不自然な英文で書き直しが要る文はなかった。見つけた不適切さは「別の正しい語順を誤りにする」57文（69通り）で、全部を正解にした。あわせて、長文の練習の並び替えの解説に選択肢のない「選択肢解説（3択すべて）」の見出しが出ていたのを「語順の解説」に直した。同じ文が2つの級にある2組は、級ごとに同じ型を確かめる問題として残し、台帳に書いた",
+      "population": "台帳で不適切と判定した全57文と、並び替えの解説の見出し",
+      "check": "node --test tests/word-order-review.test.mjs",
+      "status": "done"
+    }
+  ]
+}

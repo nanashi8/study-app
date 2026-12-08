@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-08T06:42:04.760Z",
+  "auditedAt": "2026-12-08T07:01:34.874Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "d599d74db503caeafdc21fc2727469ecd639facc4a87866805cd9a76db60c65c",
+    "sha256": "a856044512e94c5fa9962d73c4819111b676ff27c59f4b5ee3d4b8e01ef45943",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -509,6 +509,8 @@
       "tests/word-grammar-roles.test.mjs",
       "tests/word-inflections-review.test.mjs",
       "tests/word-inflections.test.mjs",
+      "tests/word-order-alternatives.test.mjs",
+      "tests/word-order-review.test.mjs",
       "tests/word-phrase-cards.test.mjs",
       "tests/word-phrase-links.test.mjs",
       "tests/word-phrases.test.mjs",

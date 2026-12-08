@@ -12,6 +12,7 @@ import { ReadingPracticeExplanation } from './ReadingPracticeExplanation.jsx'
 import { ReadingRuleCard } from './ReadingRuleCard.jsx'
 import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
 import { WordOrderExercise } from './WordOrderExercise.jsx'
+import { isAcceptedAnswer, wordOrderAlternatives } from '../data/word-order-alternatives.js'
 import { Button, Card, cx } from './ui.jsx'
 import { Refresh } from './Icons.jsx'
 
@@ -53,7 +54,9 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
   const answeredAll = questions.length > 0 && questions.every((_, index) => (
     Object.prototype.hasOwnProperty.call(answers, index)
   ))
-  const correct = questions.filter((question, index) => answers[index] === question.answer).length
+  const correct = questions.filter((question, index) => (
+    isAcceptedAnswer(question.id, question.answer, answers[index])
+  )).length
   // 選んだ問題（並び替えは並べ終えた問題）は、その場で答え合わせする（2026-12-07）。全問に答えたら全体を記録する。
   const graded = (questionIndex) => Object.prototype.hasOwnProperty.call(answers, questionIndex)
   const checked = answeredAll
@@ -156,6 +159,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
                 <WordOrderExercise
                   key={`${question.id}:${attempt}`}
                   targetText={question.answer}
+                  alternatives={wordOrderAlternatives(question.id)}
                   seed={`${passageId}:${question.id}:${attempt}`}
                   initialText={answers[questionIndex] === UNKNOWN_CHOICE_ID
                     ? ''
@@ -208,7 +212,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
             </div>
             )}
             {graded(questionIndex) && (
-              <div data-reading-question-graded={answers[questionIndex] === question.answer ? 'correct' : 'wrong'}>
+              <div data-reading-question-graded={isAcceptedAnswer(question.id, question.answer, answers[questionIndex]) ? 'correct' : 'wrong'}>
                 {practiceMeta ? (
                   <ReadingPracticeExplanation
                     question={shown}

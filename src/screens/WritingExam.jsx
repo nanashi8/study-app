@@ -9,6 +9,7 @@ import {
   writingWordTokens,
 } from '../lib/writing.js'
 import { WordOrderExercise } from '../components/WordOrderExercise.jsx'
+import { wordOrderAlternatives } from '../data/word-order-alternatives.js'
 import { SpeakButton } from '../components/SpeakButton.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import {
@@ -453,6 +454,7 @@ export function WritingExamScreen() {
               <WordOrderExercise
                 key={`${question.id}-order`}
                 targetText={question.answer}
+                alternatives={wordOrderAlternatives(question.id)}
                 seed={question.id}
                 initialText={arranged.text}
                 checked={checked}

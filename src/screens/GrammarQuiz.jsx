@@ -21,6 +21,7 @@ import { LongSentenceTranslation } from '../components/LongSentenceTranslation.j
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { GrammarChoiceExplanations } from '../components/GrammarChoiceExplanations.jsx'
 import { WordOrderExercise } from '../components/WordOrderExercise.jsx'
+import { isAcceptedAnswer, wordOrderAlternatives } from '../data/word-order-alternatives.js'
 import { InflectionTableExercise, InflectionTableExplanations } from '../components/InflectionTableExercise.jsx'
 import { Button, Chip, cx } from '../components/ui.jsx'
 import { ArrowRight, Check, Close } from '../components/Icons.jsx'
@@ -149,7 +150,7 @@ export function GrammarQuizScreen() {
   const tableQuestion = Boolean(item.table)
   const draftQuestion = orderQuestion || tableQuestion
   const rearranging = orderQuestion && rearrangingIndex === i && answered
-  const isCorrectPick = answered && selected === item.answer
+  const isCorrectPick = answered && isAcceptedAnswer(item.id, item.answer, selected)
   const longSentenceTranslation = longSentenceTranslationFor(item)
   const needsMeaningCue = orderQuestion
     || questionType === 'usage'
@@ -173,7 +174,7 @@ export function GrammarQuizScreen() {
   }
 
   const resultOf = (opt) => (
-    opt === UNKNOWN_CHOICE_ID ? 'unknown' : opt === item.answer ? 'correct' : 'wrong'
+    opt === UNKNOWN_CHOICE_ID ? 'unknown' : isAcceptedAnswer(item.id, item.answer, opt) ? 'correct' : 'wrong'
   )
 
   const choose = (opt) => {
@@ -302,6 +303,7 @@ export function GrammarQuizScreen() {
               <WordOrderExercise
                 key={`${item.id}:${orderAttempt}`}
                 targetText={item.answer}
+                alternatives={wordOrderAlternatives(item.id)}
                 seed={`${item.id}:${orderAttempt}`}
                 initialText={rearranging ? '' : orderDraft.text}
                 checked={answered && !rearranging}

@@ -1,8 +1,9 @@
 import { BookOpen, Check, Close } from './Icons.jsx'
 import { cx } from './ui.jsx'
+import { isAcceptedAnswer } from '../data/word-order-alternatives.js'
 
 export function ReadingPracticeExplanation({ question, selectedAnswer }) {
-  const correct = selectedAnswer === question.answer
+  const correct = isAcceptedAnswer(question.id, question.answer, selectedAnswer)
   const choiceItems = question.choices ?? []
 
   return (
@@ -15,7 +16,10 @@ export function ReadingPracticeExplanation({ question, selectedAnswer }) {
         <BookOpen size={17} className="shrink-0 text-violet-700" />
         <div>
           <p className="text-[10px] font-extrabold text-violet-700">本文の実文で確認</p>
-          <h3 className="text-sm font-extrabold text-ink">選択肢解説（3択すべて）</h3>
+          <h3 className="text-sm font-extrabold text-ink">
+            {/* 並び替えには選択肢がないので、選択肢の見出しを出さない（2026-12-08）。 */}
+            {choiceItems.length > 0 ? '選択肢解説（3択すべて）' : '語順の解説'}
+          </h3>
         </div>
       </div>
 

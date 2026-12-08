@@ -19,6 +19,7 @@ import {
   writingCompletion,
   writingWordCount,
 } from '../lib/writing.js'
+import { wordOrderAlternatives, wordOrderKeyForWritingOption } from '../data/word-order-alternatives.js'
 import { SpeakButton } from '../components/SpeakButton.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import {
@@ -406,8 +407,12 @@ export function WritingPlayScreen() {
   const currentStep = exercise.steps[stepIndex]
   const coachVisible = mode === 'guide' || showHint
   const targetTokens = selected ? writingWordTokens(selected.text) : []
+  // 同じカードで作れる別の正しい語順も正解にする（2026-12-08）。
+  const orderAlternatives = selected && currentStep
+    ? wordOrderAlternatives(wordOrderKeyForWritingOption(exercise.id, currentStep.id, selected.id))
+    : []
   const positionResults = selected
-    ? writingTokenPositionResults(answerTokens, selected.text)
+    ? writingTokenPositionResults(answerTokens, selected.text, orderAlternatives)
     : []
   const hasIncorrectPosition = positionResults.some((correct) => !correct)
   const sentenceComplete =
@@ -434,7 +439,7 @@ export function WritingPlayScreen() {
     (item) => item.stepId === currentStep?.id,
   )
   const nextTokenGuide = selected
-    ? writingNextTokenGuide(answerTokens, selected.text)
+    ? writingNextTokenGuide(answerTokens, selected.text, orderAlternatives)
     : null
   const hintKey = nextTokenGuide
     ? `${stepIndex}:${selected.id}:${nextTokenGuide.index}`

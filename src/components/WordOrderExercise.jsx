@@ -3,6 +3,7 @@ import {
   buildWritingTokenText,
   isWritingTokenOrderCorrect,
   shuffledWritingTokens,
+  writingBestTargetText,
   writingWordTokens,
   writingTokenPositionResults,
 } from '../lib/writing.js'
@@ -36,8 +37,10 @@ const initialWordOrderState = (targetText, seed, initialText) => {
 // 置いた語をもう一度押すと戻せるため、ドラッグ操作が難しい端末でも完結する。
 // liveFeedback を立てると、テーマ別英作文と同じく置いた瞬間に正誤が出る。
 // 最後まで並べてから全部やり直すのではなく、間違えた1語をその場で直せる。
+// alternatives は同じカードで作れる別の正しい語順。どれに並べても正解にする（2026-12-08）。
 export function WordOrderExercise({
   targetText,
+  alternatives = [],
   seed = targetText,
   initialText = '',
   checked = false,
@@ -51,9 +54,12 @@ export function WordOrderExercise({
   const [answerTokens, setAnswerTokens] = useState(initialState.answerTokens)
   const showResults = checked || liveFeedback
   const positionResults = showResults
-    ? writingTokenPositionResults(answerTokens, targetText)
+    ? writingTokenPositionResults(answerTokens, targetText, alternatives)
     : []
   const hasIncorrectPosition = positionResults.some((correct) => !correct)
+  // 答え合わせのあとは、置いた並びに近い正しい語順を見せ、ほかの正しい語順も並べる。
+  const shownTarget = writingBestTargetText(answerTokens, targetText, alternatives)
+  const otherTargets = [targetText, ...alternatives].filter((text) => text !== shownTarget)
   // 答え合わせのあとは正誤カードと模範解答が出るため、途中の知らせは重ねない。
   // 正しく並べ終えた知らせも出さない。使う画面がその場で解説を開く。
   const liveTone = liveFeedback && !checked && answerTokens.length > 0
@@ -64,8 +70,8 @@ export function WordOrderExercise({
     const text = buildWritingTokenText(tokens)
     onChange?.(text, {
       complete: bank.length === 0,
-      correct: bank.length === 0 && isWritingTokenOrderCorrect(tokens, targetText),
-      wrongPosition: writingTokenPositionResults(tokens, targetText).some(
+      correct: bank.length === 0 && isWritingTokenOrderCorrect(tokens, targetText, alternatives),
+      wrongPosition: writingTokenPositionResults(tokens, targetText, alternatives).some(
         (correct) => !correct,
       ),
       tokenCount: tokens.length,
@@ -191,8 +197,18 @@ export function WordOrderExercise({
         <div className="mt-2 rounded-xl bg-emerald-50 px-3 py-2.5" data-word-order-correct-answer>
           <p className="text-[10px] font-extrabold text-emerald-700">正しい語順</p>
           <p lang="en" className="mt-0.5 text-sm font-extrabold leading-relaxed text-emerald-950">
-            {targetText}
+            {shownTarget}
           </p>
+          {otherTargets.length > 0 && (
+            <div className="mt-1.5" data-word-order-other-answers>
+              <p className="text-[10px] font-extrabold text-emerald-700">この語順でも正解</p>
+              {otherTargets.map((text) => (
+                <p key={text} lang="en" className="mt-0.5 text-xs font-bold leading-relaxed text-emerald-900">
+                  {text}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

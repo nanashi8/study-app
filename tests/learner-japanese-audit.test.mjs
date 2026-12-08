@@ -258,7 +258,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、現代文の解説を閉じる・開くボタンで 19088（requests/2026-12-08-gendai-explanation-collapse.json）。
   // 2026-12-08、数学の単元ページの3段（学ぶこと・例題・問題演習）の文言で 19099（requests/2026-12-08-math-unit-three-steps.json）。
   // 2026-12-08、重点語の表示をなくし、④文型の入れ子の表示（役割・節と句の名前、M の修飾語・修飾句・修飾節）で 19127（requests/2026-12-08-reading-svoc-nested.json）。
-  assert.equal(result.learnerJapaneseEntries, 19127)
+  // 2026-12-08、並び替えの「この語順でも正解」と、選択肢のない並び替えの解説の見出し「語順の解説」で 19129（requests/2026-12-08-word-order-unique-answer.json）。
+  assert.equal(result.learnerJapaneseEntries, 19129)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -290,7 +291,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、現代文の解説を閉じる・開くボタンで 14137（requests/2026-12-08-gendai-explanation-collapse.json）。
   // 2026-12-08、数学の単元ページの3段の文言で 14147（requests/2026-12-08-math-unit-three-steps.json）。
   // 2026-12-08、同じ変更で 14161（requests/2026-12-08-reading-svoc-nested.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14161)
+  // 2026-12-08、並び替えの「この語順でも正解」「語順の解説」で 14163（requests/2026-12-08-word-order-unique-answer.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14163)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -337,7 +339,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、現代文の図解の台帳（src/data/gendai/diagrams.js）と図解の部品（src/components/GendaiDiagram.jsx）で 2 増えた（requests/2026-12-08-gendai-instant-answers-diagrams.json）。
   // 2026-12-08、数学の単元の考え方と用語集・3段の進み具合（math-unit-guide.js・mathUnitSteps.js）で 2 ファイル増えた。
   // 2026-12-08、④文型の入れ子の部品・組み立て・テストで +2（requests/2026-12-08-reading-svoc-nested.json）。
-  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2)
+  // 2026-12-08、並び替えの別の正しい語順の表（src/data/word-order-alternatives.js）で 1 ファイル増えた（requests/2026-12-08-word-order-unique-answer.json）。
+  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -406,7 +409,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ日、現代文の解説を閉じる・開くボタンと正解を確かめる案内で 3 増えた（requests/2026-12-08-gendai-explanation-collapse.json）。
   // 2026-12-08、数学の単元の考え方・用語集と単元ページの3段で 652 増えた（requests/2026-12-08-math-unit-three-steps.json）。
   // 2026-12-08、重点語の表示をなくし、④文型の入れ子の部品とそのテストで +28（requests/2026-12-08-reading-svoc-nested.json）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28)
+  // 2026-12-08、並び替えの「この語順でも正解」「語順の解説」で 2 増えた（requests/2026-12-08-word-order-unique-answer.json）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2)
   assert.equal(result.issues.length, 0)
 })
 
