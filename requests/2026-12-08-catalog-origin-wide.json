@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-08-catalog-origin-wide",
+  "title": "一覧を確認のカードで、語源の欄をカードの幅いっぱいに広くとって表示する",
+  "asked": [
+    "一覧で確認のカード内で語源表示のスペースを広くとって表示できないか。"
+  ],
+  "sessions": [
+    "770d8ef7-60c2-4497-ba61-0b6e7c3cb90d"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "origin-full-width",
+      "text": "英単語・熟語・構文の一覧の行で、語源（構文はポイント）の欄を記録の印の右の列ではなくカードの左右いっぱいに置き、発音ボタンのための右の余白を取らない。字はカードの補足より大きく読みやすくする",
+      "population": "英単語の全8,929語・熟語と構文の全2,348件の行（描いて確かめる）と、一覧を確認の英単語・熟語の画面（英単語の級7・分野10・教材の一覧の英単語と熟語・構文・熟語と構文の2種）の375pxの画面",
+      "check": "node --test tests/catalog-row-etymology.test.mjs tests/catalog-tools-dock.test.mjs",
+      "status": "done"
+    }
+  ],
+  "notes": [
+    "2026-12-08 の clone の全教材監査で tests/ocr-pipeline.test.mjs の「iPhone と同じ WebKit…480MB 未満」が 951MB で落ちた。WebKit のページ（WebContent）は親をたどれないので、このテストは測り始めのあとに起きた Playwright の WebKit のページを全部数える。同じ Mac でほかのセッションのテストの WebKit が動いていたのを数えたもの。単独で流すと 397MB で通る。今回の変更（一覧の行）はこのテストの読むものに入らない。"
+  ]
+}

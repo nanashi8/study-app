@@ -46,6 +46,16 @@ const rowsOf = (id) => {
   return catalog.learningContentCatalogRows(content, {}, { now: Date.UTC(2026, 11, 8) })
 }
 
+// 語源の欄はカードの幅いっぱい（記録の印の右の列の外）に置き、右の余白（pr-16）を取らない
+// （requests/2026-12-08-catalog-origin-wide.json）。描いた行の中で、欄が列を閉じたあとにあり、字が補足より大きいことを見る。
+const originIsWide = (html) => {
+  const at = html.indexOf('data-learning-record-origin')
+  if (at < 0) return false
+  const start = html.lastIndexOf('<span', at)
+  const tag = html.slice(start, html.indexOf('>', at))
+  return html.slice(0, start).endsWith('</span></span>') && !/pr-16/.test(tag) && /text-xs/.test(tag) && /\bblock\b/.test(tag)
+}
+
 const draw = (Component, props) => renderToStaticMarkup(React.createElement(Component, { activity: 'memory', onSwipe() {}, onOpen() {}, ...props }))
 
 test('英単語の全8,929語：行に語の成り立ちを出し、分野・学習日・テスト日を出さない', () => {
@@ -64,6 +74,7 @@ test('英単語の全8,929語：行に語の成り立ちを出し、分野・学
     ]) {
       if (!html.includes('data-learning-record-origin="語源"')) problems.push(`${entry.id}: 語源の行がない`)
       if (!html.includes(escape(note))) problems.push(`${entry.id}: 語源の本文がカードと違う`)
+      if (!originIsWide(html)) problems.push(`${entry.id}: 語源の欄がカードの幅いっぱいでない`)
       if (html.includes('data-learning-record-dates') || html.includes('>分野 ') || html.includes('>学習 ')) problems.push(`${entry.id}: 分野・学習日が残っている`)
     }
   }
@@ -83,6 +94,7 @@ test('熟語・構文の全2,348件：熟語は成り立ち（語源）、構文
     const html = draw(row.LearningRecordRow, { row: entry, textSource: 'usage', titleLanguage: 'en' })
     if (!html.includes(`data-learning-record-origin="${label}"`)) problems.push(`${entry.id}: ${label}の行がない`)
     if (!html.includes(escape(text))) problems.push(`${entry.id}: 本文がカードと違う`)
+    if (!originIsWide(html)) problems.push(`${entry.id}: ${label}の欄がカードの幅いっぱいでない`)
     if (html.includes('data-learning-record-dates') || html.includes('>分野 ')) problems.push(`${entry.id}: 分野・学習日が残っている`)
   }
   assert.deepEqual(counts, { idiom: 1998, syntax: 350 })

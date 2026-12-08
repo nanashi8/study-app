@@ -126,7 +126,10 @@ export function LearningRecordRow({
   // 見出しの行（品詞の隣）に足す印。行そのものが button なので、押せないもの（級の印など）だけを渡す。
   badge = null,
   // カードの右下に重ねて置くボタン（発音・単語帳など）。button の入れ子にしないよう行の外に置き、行と一緒に横へ動かす。
+  // 語源を出す行（英単語・熟語）は、語源をカードの幅いっぱいに使うため右上に置く。
   actions = null,
+  // 右上に置いたボタンのぶん、見出しの行の右に空ける幅（ボタン1つ＝pr-10、2つ＝pr-[4.5rem]）。
+  actionsSpace = 'pr-10',
 }) {
   const word = rowWord(row)
   const id = word.id ?? row.id
@@ -139,6 +142,8 @@ export function LearningRecordRow({
   // 英単語・熟語の行は、分野・学習日・テスト日の代わりに語源を出す（2026-12-08）。補足が同じ語源なら重ねない。
   const origin = catalogRowOrigin(word)
   const shownNote = origin && note === origin.text ? '' : note
+  // 語源の行は、ボタンを右上に置いて語源の欄に右の余白を取らない（2026-12-08）。
+  const actionsTop = Boolean(actions && origin)
   const canOpen = typeof onOpen === 'function'
   const rowRef = useRef(null)
   const [swipeOffset, setSwipeOffset] = useState(0)
@@ -188,7 +193,7 @@ export function LearningRecordRow({
         onKeyDown={handleKeyDown}
         aria-label={`${title}、${meaning}、${origin?.text ? `${origin.label}：${origin.text}、` : ''}${shownNote ? `${shownNote}、` : ''}現在は${resultMeta.label}。${canOpen ? `タップで${openLabel}。` : ''}左にスワイプで${activityMeta.leftLabel}、右にスワイプで${activityMeta.rightLabel}`}
         className={cx(
-          'relative flex min-h-20 w-full touch-pan-y items-start gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3 text-left outline-none transition-[background-color,border-color,box-shadow,transform] focus-visible:border-brand-400 focus-visible:ring-2 focus-visible:ring-brand-200',
+          'relative block min-h-20 w-full touch-pan-y rounded-xl border border-slate-200 bg-white px-3 py-3 text-left outline-none transition-[background-color,border-color,box-shadow,transform] focus-visible:border-brand-400 focus-visible:ring-2 focus-visible:ring-brand-200',
           swipeOffset ? 'duration-0' : 'duration-200',
         )}
         style={{ transform: `translate3d(${swipeOffset}px, 0, 0)` }}
@@ -202,11 +207,12 @@ export function LearningRecordRow({
         data-learning-record-activity={activity}
         data-learning-record-status={resultMeta.label}
       >
+        <span className="flex w-full items-start gap-3">
         <span className={cx('mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xl font-extrabold', resultMeta.className)} aria-hidden="true">
           {resultMeta.symbol}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className={cx('flex flex-wrap items-center gap-x-2 gap-y-1', actionsTop && actionsSpace)}>
             <strong lang={titleLanguage || undefined} className="break-words font-display text-lg font-extrabold leading-tight text-ink">
               <SubjectSourceText source={textSource}>{title}</SubjectSourceText>
             </strong>
@@ -239,17 +245,7 @@ export function LearningRecordRow({
               <SubjectSourceText source={textSource}>{shownNote}</SubjectSourceText>
             </span>
           )}
-          {origin ? (
-            origin.text ? (
-              <span
-                className={cx('mt-1.5 block break-words text-[11px] font-bold leading-relaxed text-ink/55', actions && 'pr-16')}
-                data-learning-record-origin={origin.label}
-              >
-                <span className="mr-1 rounded bg-violet-50 px-1 py-0.5 text-[10px] font-extrabold text-violet-700">{origin.label}</span>
-                {origin.text}
-              </span>
-            ) : null
-          ) : (
+          {!origin && (
             <span className={cx('mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold text-ink/45', actions && 'pr-16')} data-learning-record-dates>
               <span>分野 {row.field}</span>
               <span>学習 {activityDate(row.memoryAt, row.memoryStatus !== 'unlearned')}</span>
@@ -257,11 +253,23 @@ export function LearningRecordRow({
             </span>
           )}
         </span>
+        </span>
+        {/* 語源は記録の印の下からカードの右端まで使い、補足より大きな字で読む（2026-12-08）。 */}
+        {origin?.text && (
+          <span
+            className="mt-2 block break-words rounded-lg bg-violet-50/70 px-2.5 py-2 text-xs font-bold leading-relaxed text-ink/70"
+            data-learning-record-origin={origin.label}
+          >
+            <span className="mr-1.5 rounded bg-white px-1.5 py-0.5 text-[10px] font-extrabold text-violet-700 ring-1 ring-violet-100">{origin.label}</span>
+            {origin.text}
+          </span>
+        )}
       </button>
       {actions && (
         <div
           className={cx(
-            'absolute bottom-1 right-1.5 flex items-center gap-0.5 transition-transform',
+            'absolute right-1.5 flex items-center gap-0.5 transition-transform',
+            actionsTop ? 'top-1.5' : 'bottom-1',
             swipeOffset ? 'duration-0' : 'duration-200',
           )}
           style={{ transform: `translate3d(${swipeOffset}px, 0, 0)` }}

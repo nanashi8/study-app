@@ -198,3 +198,54 @@ test('読み上げを始めると「音声」が前に出て、左の切り替�
   await page.waitForSelector('[data-study-dock-panel="speech"][aria-hidden="false"]', { timeout: 10_000 })
   assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('[data-catalog-sheet]')).visibility), 'hidden')
 })
+
+// 語源の欄をカードの幅いっぱいに広くとる（requests/2026-12-08-catalog-origin-wide.json）。
+// 375px の画面で、英単語・熟語・構文の一覧の見えている行の全部について、語源の欄の左右がカードの内側の左右（12px）とそろい、
+// 右上の発音ボタンが見出しの文字・詳細の印と重ならないことを測る。
+test('英単語・熟語・構文の一覧で、語源の欄はカードの幅いっぱいにあり、発音ボタンは見出しに重ならない', async () => {
+  const targets = []
+  for (const level of LEVELS) targets.push([`英単語・${level.label}`, 'vocabDecks', { levelId: level.id, view: 'list' }])
+  for (const field of VOCAB_FIELD_GROUPS) targets.push([`英単語・分野「${field.label}」`, 'vocabDecks', { field: field.id, view: 'list' }])
+  targets.push(['教材の一覧・英単語', 'myLearning', { view: 'catalog', contentId: 'vocab' }])
+  targets.push(['教材の一覧・熟語・構文', 'myLearning', { view: 'catalog', contentId: 'usage' }])
+  for (const kind of ['idiom', 'syntax']) targets.push([`熟語と構文・${kind}`, 'phrases', { view: 'list', kind }])
+  const problems = []
+  let rows = 0
+  for (const [label, screen, params] of targets) {
+    await open(screen, params)
+    const found = await page.evaluate((where) => {
+      const out = []
+      let count = 0
+      for (const card of document.querySelectorAll('[data-learning-record-item]')) {
+        const origin = card.querySelector('[data-learning-record-origin]')
+        const id = card.dataset.learningRecordItem
+        if (!origin) { out.push(`${where}:${id}: 語源の欄がない`); continue }
+        count += 1
+        const box = card.getBoundingClientRect()
+        const area = origin.getBoundingClientRect()
+        if (Math.abs(area.left - (box.left + 12)) > 1.5 || Math.abs(area.right - (box.right - 12)) > 1.5) {
+          out.push(`${where}:${id}: 語源の欄が幅いっぱいでない（欄 ${Math.round(area.left)}〜${Math.round(area.right)}・カード ${Math.round(box.left)}〜${Math.round(box.right)}）`)
+        }
+        if (parseFloat(getComputedStyle(origin).fontSize) < 12) out.push(`${where}:${id}: 語源の字が小さい`)
+        const actions = card.parentElement.querySelector('[data-learning-record-actions]')
+        if (actions) {
+          const a = actions.getBoundingClientRect()
+          const heading = card.querySelector('strong')
+          const marks = [heading, ...card.querySelectorAll('strong ~ span')]
+          for (const mark of marks) {
+            const r = mark.getBoundingClientRect()
+            if (r.width && r.right > a.left + 0.5 && r.left < a.right && r.bottom > a.top && r.top < a.bottom) {
+              out.push(`${where}:${id}: 発音ボタンが「${mark.textContent.trim()}」に重なる`)
+            }
+          }
+          if (a.bottom > area.top + 0.5) out.push(`${where}:${id}: 発音ボタンが語源の欄に重なる`)
+        }
+      }
+      return { out, count }
+    }, label)
+    problems.push(...found.out)
+    rows += found.count
+  }
+  assert.deepEqual(problems.slice(0, 20), [])
+  assert.ok(rows >= targets.length * 20, `見た行 ${rows}`)
+})

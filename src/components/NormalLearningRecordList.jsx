@@ -85,6 +85,8 @@ export function NormalLearningRecordList({
   // 行の見出しの行に足す印（押せないもの）と、カードの右下に置くボタンを返す。
   badgeFor,
   actionsFor,
+  // 右上に置くボタンのぶん見出しの右に空ける幅（ボタンが2つなら pr-[4.5rem]）。
+  actionsSpace,
   renderAfter,
   emptyMessage,
   className = '',
@@ -261,6 +263,7 @@ export function NormalLearningRecordList({
               note={typeof noteFor === 'function' ? noteFor(row.item, row) : ''}
               badge={typeof badgeFor === 'function' ? badgeFor(row.item, row) : null}
               actions={typeof actionsFor === 'function' ? actionsFor(row.item, row) : null}
+              actionsSpace={actionsSpace}
             />
             {typeof renderAfter === 'function' && renderAfter(row.item, row)}
           </div>
