@@ -228,8 +228,9 @@ test('全611文が④の段で文の要素の下線と直訳を持ち、⑤の�
     await open('basicReadingLesson', { passageId: passage.id, readingView: 'svoc' })
     const svoc = await page.evaluate(() => ({
       sentences: document.querySelectorAll('[data-reading-sentence]').length,
-      underlines: document.querySelectorAll('[data-reading-svoc] [data-reading-role-sentence]').length,
-      literal: document.querySelectorAll('[data-reading-svoc] ~ div [data-reading-literal-phrase]').length,
+      // ④は文の入れ子の役割の線と、語句の下の直訳（2026-12-08、requests/2026-12-08-reading-svoc-nested.json）。
+      underlines: document.querySelectorAll('[data-reading-svoc] [data-nested-role-sentence]').length,
+      literal: document.querySelectorAll('[data-reading-svoc] [data-reading-literal-ja]').length,
     }))
     assert.equal(svoc.sentences, passage.sentences.length, `${passage.id}: ③の文の数`)
     assert.ok(svoc.underlines >= passage.sentences.length, `${passage.id}: ③の下線`)

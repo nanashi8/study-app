@@ -31,7 +31,7 @@ import {
 } from '../components/Icons.jsx'
 
 const readPrepView = (value) => (value === 'list' ? 'list' : 'prep')
-const readListTab = (value) => (['phrases', 'cases'].includes(value) ? value : 'words')
+const readListTab = (value) => (value === 'phrases' ? value : 'words')
 
 // 受験長文・ロングリーディングの①準備の段（2026-12-07、別の画面から読む画面の①へ移した）。
 // onRead … 本文（②）へ進む。scrollToTop … 準備と一覧を切り替えたとき、欄を先頭へ戻す。
@@ -75,7 +75,7 @@ export function ReadingPrepPanel({ onRead, scrollToTop }) {
   }
 
   const level = getLevel(passage.level)
-  const { words, caseWords, phrases } = getReadingStudy(passage)
+  const { words, phrases } = getReadingStudy(passage)
   const sceneBundles = sceneBundlesForPassage(passage.id)
   const passageApproach = readingApproachForPassage(passage)
   const passageRuleGroups = passageRules.reduce((groups, rule) => {
@@ -86,8 +86,6 @@ export function ReadingPrepPanel({ onRead, scrollToTop }) {
   }, [])
   const wordIds = words.map((word) => word.id)
   const wordStatus = summarizeSrsItems(wordIds, srs)
-  const caseWordIds = caseWords.map((word) => word.id)
-  const caseWordStatus = summarizeSrsItems(caseWordIds, srs)
   const phraseStatus = summarizeSrsItems(phrases, srs)
   // どの語も、登録先の単語帳に入っているか。
   const allSaved = wordsBook.inBook
@@ -165,7 +163,6 @@ export function ReadingPrepPanel({ onRead, scrollToTop }) {
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-extrabold text-ink/45">
           <span>本文 {passageWordCount(passage)}語</span>
           <span>テーマ必須語彙 {words.length}語</span>
-          {caseWords.length > 0 && <span>重点語ケース {caseWords.length}語</span>}
           <span>熟語・表現 {phrases.length}項目</span>
         </div>
       </section>
@@ -307,26 +304,6 @@ export function ReadingPrepPanel({ onRead, scrollToTop }) {
           onCatalog={() => openList('words')}
         />
 
-        {caseWords.length > 0 && (
-          <LearningEntryCard
-            data-reading-prep-entry="cases"
-            icon={<Cards size={22} />}
-            accentColor="#d97706"
-            title="重点語ケースの語"
-            countLabel={`全${caseWords.length}語`}
-            subtitle="各節の下の重点語ケースに出る語を、先に暗記する"
-            status={caseWordStatus}
-            units={{ learning: '語', quiz: '問' }}
-            studyAriaLabel={`${passage.titleJa}の重点語ケースの語を暗記`}
-            onStudy={() => studyWords(false, caseWordIds, '重点語ケース')}
-            quizAriaLabel={`${passage.titleJa}の重点語ケースの語をテスト`}
-            onQuiz={() => studyWords(true, caseWordIds, '重点語ケース')}
-            catalogLabel="一覧を確認"
-            catalogAriaLabel={`${passage.titleJa}の重点語ケースの語を一覧で確認する`}
-            onCatalog={() => openList('cases')}
-          />
-        )}
-
         <LearningEntryCard
           data-reading-prep-entry="phrases"
           icon={<BookOpen size={22} />}
@@ -363,13 +340,12 @@ export function ReadingPrepPanel({ onRead, scrollToTop }) {
       />
 
       <div
-        className={cx('grid rounded-2xl bg-brand-100 p-1', caseWords.length ? 'grid-cols-3' : 'grid-cols-2')}
+        className="grid grid-cols-2 rounded-2xl bg-brand-100 p-1"
         role="tablist"
         aria-label="一覧で確認する教材"
       >
         {[
           { id: 'words', label: `必須語彙 ${words.length}` },
-          ...(caseWords.length ? [{ id: 'cases', label: `重点語 ${caseWords.length}` }] : []),
           { id: 'phrases', label: `熟語・表現 ${phrases.length}` },
         ].map((item) => (
           <button
@@ -417,17 +393,6 @@ export function ReadingPrepPanel({ onRead, scrollToTop }) {
             emptyMessage="この長文の必須語彙はまだありません。"
           />
         </>
-      ) : tab === 'cases' && caseWords.length ? (
-        <NormalLearningRecordList
-          entryId="reading-prep-cases"
-          contentId="vocab"
-          items={caseWords}
-          unit="語"
-          onOpen={(item) => navigate('wordDetail', { id: item.id })}
-          openLabel="この単語の詳細を見る"
-          openHint="詳細"
-          emptyMessage="この長文の重点語ケースはありません。"
-        />
       ) : (
         <NormalLearningRecordList
           entryId="reading-prep-phrases"

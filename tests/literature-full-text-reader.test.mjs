@@ -150,7 +150,8 @@ test('全674文を描く：英語は本文の③の段で台帳の文の要素�
         rendered += 1
         const svoc = renderEnglish(work, index, 'svoc')
         // 自動の解析ではなく、手で書いた構造台帳から作った文の要素の下線を出す。
-        assert.ok(svoc.includes('data-reading-role-sentence'), `${at}: 文の要素`)
+        // ④は文の入れ子の役割の線（2026-12-08、requests/2026-12-08-reading-svoc-nested.json）。組めない文だけ前の下線の表示。
+        assert.ok(svoc.includes('data-nested-role-sentence'), `${at}: 文の要素`)
         // 文の要素の下線（主節・節と句の行）が本文の語とずれずにすべて付く。
         assert.equal(svoc.includes('data-reading-role-status="incomplete"'), false, `${at}: 文の要素の下線がずれる`)
         assert.ok(visibleText(renderEnglish(work, index, 'japanese')).includes(sentence.ja), `${at}: 和訳`)
@@ -213,10 +214,10 @@ test('白鯨の冒頭は1文ずつ：Call me Ishmael. だけを1文として押�
   assert.equal(mods.analysis.analyzeLiteratureSentence(sentences[0]).phraseMethod, 'literature-structure-ledger')
   const html = renderEnglish(moby, 0, 'svoc')
   // 主節の要素は V（Call）・O（me）・C（Ishmael）で、修飾語 M にしない。
-  for (const role of ['V', 'O', 'C']) {
-    assert.ok(html.includes(`data-reading-role="${role}"`), `Call me Ishmael. の ${role}`)
-  }
-  assert.equal(html.includes('data-reading-role="M"'), false, 'Call me Ishmael. に M はない')
+  // ④は文の入れ子の役割の線（2026-12-08）。主節の段（data-nested-level="0"）の名前を見る。
+  const roles = [...html.matchAll(/data-nested-role="([^"]+)" data-nested-level="0"/g)].map((match) => match[1])
+  assert.deepEqual(roles, ['V', 'O', 'C'], 'Call me Ishmael. の V・O・C')
+  assert.equal(roles.includes('M'), false, 'Call me Ishmael. に M はない')
 })
 
 test('今ある操作と中身を残す：交互朗読と再生パネル、区切りの訳、訳の全文、読みのポイント、本文語彙、文法カード、読解チェック、読了', () => {

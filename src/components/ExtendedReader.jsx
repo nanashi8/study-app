@@ -67,10 +67,6 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
   const level = getLevel(passage.level)
   const section = passage.sections[sectionIndex]
   const paragraphs = useMemo(() => paragraphGroups(section.sentences), [section])
-  const sectionTargetIds = useMemo(
-    () => new Set(section.targetVocabularyIds ?? []),
-    [section],
-  )
   // 散文へ書き直した長文は、受験長文と同じ4段の見え方（語順訳・構造台帳）で読む。
   const sentenceAnalyses = useMemo(
     () => (passage.annotated ? passage.sentences.map((item) => analyzeReadingSentence(item)) : []),
@@ -126,24 +122,13 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
     })
   }
 
-  // その節の重点語が出てきたところに色を付ける。
-  const targetWord = (token, index) => {
-    const resolved = resolvePassageWord(token.key, passage.sentences[index]?.gloss)
-    return Boolean(resolved?.id && sectionTargetIds.has(resolved.id))
-  }
-
   const sectionIntro = (
     <section className="rounded-2xl border border-brand-100 bg-brand-50/70 p-3" data-extended-reading-section={sectionIndex + 1}>
       <p className="text-[10px] font-extrabold text-brand-600">節 {sectionIndex + 1}/{passage.sections.length}</p>
       <h2 lang="en" className="mt-0.5 font-display text-xl font-extrabold text-ink">{section.title}</h2>
       <p className="mt-0.5 text-sm font-extrabold text-ink/65">{section.titleJa}</p>
-      <div className="mt-2 flex flex-wrap gap-2 text-[11px] font-bold text-ink/55">
-        <span>この節 {section.wordCount}語</span>
-        <span>・ 重点語 {section.targetVocabularyIds.length}語</span>
-      </div>
-      <p className="mt-2 text-xs font-bold leading-relaxed text-ink/55">
-        {`${section.summaryJa} 黄色の語はこの節の重点語です。`}
-      </p>
+      <p className="mt-2 text-[11px] font-bold text-ink/55">この節 {section.wordCount}語</p>
+      <p className="mt-2 text-xs font-bold leading-relaxed text-ink/55">{section.summaryJa}</p>
     </section>
   )
 
@@ -198,7 +183,6 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
                 phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
                 resolveWord={(key, index) => resolvePassageWord(key, passage.sentences[index]?.gloss)}
                 keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
-                highlight={targetWord}
               />
             </article>
           </>

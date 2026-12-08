@@ -133,7 +133,8 @@ test('全98本・全2,753文を4段すべてで描ける（①単語 ②直訳 �
     expect(count(html.literal, 'data-reading-literal-phrase') === units, '②の直訳の語句の数')
     expect(count(html.literal, 'data-reading-svoc') === 0, '②に下線が出る')
     expect(count(html.svoc, 'data-reading-svoc') === n, '③の下線の文の数')
-    expect(count(html.svoc, 'data-reading-literal-phrase') === units, '③の直訳の語句の数')
+    // ④は語句ごとに1回だけ直訳を置く（2026-12-08、文の入れ子の表示。requests/2026-12-08-reading-svoc-nested.json）。
+    expect(count(html.svoc, 'data-reading-literal-ja') === units, '③の直訳の語句の数')
     expect(count(html.svoc, 'data-reading-keypoint') === points, '③のキーポイントの数')
     expect(count(html.words, 'data-reading-keypoint') + count(html.literal, 'data-reading-keypoint') + count(html.japanese, 'data-reading-keypoint') === 0, 'キーポイントが③の外に出る')
     expect(count(html.japanese, 'data-sentence-translation') === n, '④の日本語訳の数')

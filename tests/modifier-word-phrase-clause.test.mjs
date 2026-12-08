@@ -64,20 +64,27 @@ function allowedNames(text) {
 }
 
 // ③の段の HTML の M の呼び名を調べ、合わない所を返す。
+// 2026-12-08 から④文型は文の入れ子の表示（src/components/NestedRoleSentence.jsx。requests/2026-12-08-reading-svoc-nested.json）。
+// 主節と、節・句の中の M のすべての線の頭に「M 修飾語」「M 修飾句・to不定詞句」のように名前を書き、要素の英語（括弧なし）を
+// data-nested-text に持つ。1語は修飾語、2語以上は修飾句か修飾節（どちらになるかは下の「構造台帳の形で決める」のテストで確かめる）。
 function inspect(html, where, counts) {
   const problems = []
-  // 文の要素の札（主節と、節・句の中の要素）。and・or・but の並列で縦にそろえるときは1つの要素が数か所に分かれ、
-  // 最後の1か所だけが札を持つので（data-reading-role）、その前の部分（data-reading-role-part）をつなげて要素全体を作る。
+  for (const [, name, text, label] of html.matchAll(/data-nested-role="M"[^>]*?data-nested-name="([^"]+)" data-nested-text="([^"]*)"[^>]*>(?:<span[^>]*>([^<]*)<\/span>)?/g)) {
+    const shown = unescapeHtml(text)
+    counts[name] = (counts[name] ?? 0) + 1
+    const allowed = words(shown) <= 1 ? ['修飾語'] : ['修飾句', '修飾節']
+    if (!allowed.includes(name)) problems.push(`${where}: M「${shown}」が${name}（${allowed.join('か')}のはず）`)
+    if (label && !unescapeHtml(label).startsWith(`M ${name}`)) problems.push(`${where}: M「${shown}」の名前「${label}」`)
+  }
+  // 入れ子の表示に組めない文は、前の下線の表示（ReadingRoleSentence）で出る。その札も同じ決まりで確かめる。
   for (const [sentenceIndex, sentence] of html.split('data-reading-role-sentence="true"').slice(1).entries()) {
     let pieces = []
-    // 節・句の中の要素の行（2つ目から）は、行の英語の先頭にそのまとまり自身の ( < が付く。
     let rowStart = sentenceIndex > 0
     let pieceName = ''
     const groups = sentence.split('data-reading-role-sentence=')[0]
       .matchAll(/aria-label="([^（"]+)（([^）]+)）：([^"]*)" data-reading-role(-part)?="([^"]+)"/g)
     for (const [, code, name, text, part, role] of groups) {
       if (role !== 'M' || code !== 'M') {
-        // 札が付かないまま途切れた M の部分も、その部分の語で名前を確かめる。
         if (pieces.length) {
           const shown = pieces.join(' ')
           const allowed = allowedNames(shown)

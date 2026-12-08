@@ -135,7 +135,6 @@ for (const required of [
   '<NormalLearningRecordList',
   'entryId="reading-prep-words"',
   'entryId="reading-prep-phrases"',
-  'entryId="reading-prep-cases"',
   'contentId="vocab"',
   'contentId="usage"',
   '<LearningEntryCard',
@@ -143,6 +142,8 @@ for (const required of [
 ]) {
   assert.ok(prep.includes(required), `読解の準備に ${required} がありません`)
 }
+// 重点語（重点語ケースの語）の入口と一覧は、分かりづらいので廃止した（requests/2026-12-08-reading-svoc-nested.json）。
+assert.ok(!prep.includes('entryId="reading-prep-cases"') && !prep.includes('重点語'), '読解の準備に重点語の入口・一覧が残っています')
 let prepWordCount = 0
 let prepCaseWordCount = 0
 let prepPhraseCount = 0

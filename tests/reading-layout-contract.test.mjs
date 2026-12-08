@@ -26,8 +26,8 @@ test('長文の用語・文要素表示・シート階層を全画面で統一�
   const combined = `${reader}\n${layered}\n${literature}`
 
   assert.doesNotMatch(combined, /英文・構文ラベル付き|この文で使う読解ルール/)
-  // ④の段（2026-12-07）：文の要素の色分け下線。
-  assert.match(layered, /主節の要素の色分け下線/)
+  // ④の段（2026-12-07）：文の要素の色分け下線。2026-12-08 から文の入れ子を外側から1段ずつの役割の線で示す。
+  assert.match(layered, /文の入れ子（主節の要素 → その中の節・句の要素 …）/)
   assert.match(combined, /読解ルール/)
   assert.match(sheet, /z-\[70\]/)
   assert.match(sheet, /data-sheet-layer/)

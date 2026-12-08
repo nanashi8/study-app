@@ -16,7 +16,7 @@ import {
   prepWordsAppearGaps,
 } from '../scripts/checks/reading-prep-alignment.mjs'
 
-test('prep-words-appear: 準備の語は本文に出て、重点語ケースの語は本文の語と分けて出す', () => {
+test('prep-words-appear: 準備の語は本文に出て、重点語ケースの語は本文の語と分けて持つ（画面には出さない）', () => {
   const result = prepWordsAppearGaps()
   assert.deepEqual(result.gaps, [])
   assert.ok(result.pairs >= 2400, `長文×語の組 ${result.pairs}`)
@@ -30,8 +30,8 @@ test('prep-words-appear: 準備の語は本文に出て、重点語ケースの�
     assert.ok(words.length > 0, `${passage.id}: テーマ必須語彙`)
   }
   const prep = readFileSync(new URL('../src/screens/ReadingPrep.jsx', import.meta.url), 'utf8')
-  assert.match(prep, /data-reading-prep-entry="cases"/)
-  assert.match(prep, /entryId="reading-prep-cases"/)
+  // 重点語（重点語ケースの語）の入口と一覧は、分かりづらいので廃止した（requests/2026-12-08-reading-svoc-nested.json）。
+  assert.doesNotMatch(prep, /data-reading-prep-entry="cases"|entryId="reading-prep-cases"|重点語/)
 })
 
 test('prep-words-sense: 準備の語の本文での意味をカードで学べる（読んだ台帳と照らす）', () => {

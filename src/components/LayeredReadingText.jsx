@@ -6,6 +6,8 @@ import { wordBookRef } from '../lib/wordBooks.js'
 import { READING_RULES_BY_ID } from '../data/reading-rules.js'
 import { STRUCTURE_DISPLAY_ROLE } from '../lib/reading-sentence-structure.js'
 import { ReadingRoleSentence } from './ReadingRoleSentence.js'
+import { NestedRoleSentence } from './NestedRoleSentence.jsx'
+import { nestedRolePieces } from '../lib/nested-role-layout.js'
 import { SpeakButton } from './SpeakButton.jsx'
 import { MeaningText } from './MeaningText.jsx'
 import { useWordBookSlot, wordBookSlotButtonText } from './WordBookSlot.jsx'
@@ -17,7 +19,8 @@ import { readingWordExtra } from '../data/reading-word-extra.js'
 // 6段（ReadingSteps.jsx）の②〜⑤に当たる。
 //   words     … 英文だけ。単語・熟語を押すと意味が出る
 //   literal   … 英語の語句の真下に、その語句の直訳（語順訳）
-//   svoc      … 主節の要素の色分け下線（文の構造台帳）と、その下に語句ごとの直訳。難しい文は前にキーポイント
+//   svoc      … 文の入れ子（主節の要素 → その中の節・句の要素 …）を語句の下に外側から1段ずつの役割の線で示し、
+//               いちばん下に語句ごとの直訳（NestedRoleSentence.jsx。2026-12-08）。難しい文は前にキーポイント
 //   japanese  … 英文の下に日本語訳
 // 段の切り替えと指で払う操作は ReadingSteps が持つ。
 // 英文の段落は両端そろえ（text-justify。行の右端のでこぼこをなくす。語の途中では切らない。2026-12-08）。
@@ -34,7 +37,7 @@ const structureDisplayParts = (parts = []) => parts.map((part) => ({
 // 押せる語の並び。語でない記号はそのまま出す。
 // wordStart：この並びの最初の語が、文の頭から何番目の語か（熟語の表の語の番号と合わせる）。
 // activeIndices：押した熟語の語の番号。熟語の語は全部に色を付ける。
-function TapWords({ text, onWord, activeKey, highlight, wordStart = 0, activeIndices = null }) {
+function TapWords({ text, onWord, activeKey, wordStart = 0, activeIndices = null }) {
   let wordIndex = wordStart - 1
   return tokenize(text).map((token, tokenIndex) => {
     if (token.space) return ' '
@@ -60,7 +63,6 @@ function TapWords({ text, onWord, activeKey, highlight, wordStart = 0, activeInd
           }}
           className={cx(
             'cursor-pointer rounded px-px transition-colors active:bg-brand-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-400',
-            highlight?.(token) && 'bg-amber-100 font-extrabold text-amber-900',
             active && 'bg-brand-200',
           )}
           data-reading-word={token.key}
@@ -181,7 +183,6 @@ function WordCard({ word, onClose, onDetail }) {
  * resolveWord  … (key, index) => { ja, id } | null（その文の中での語の意味）
  * keypointFor  … (index) => { rule, text } | null
  * currentIndex … 読み上げ中など、色を付ける文
- * highlight    … (token, index) => boolean（重点語などに色を付ける）
  * renderNumber … (item) => 文の番号の表示
  * afterParagraph … (paragraphIndex) => 段落の下に足すもの（段落解説など）
  * phraseAt     … (index, wordIndex) => { id, phrase, meaning, indices } | null（①④で押した語を含む熟語。熟語の意味だけを出す）
@@ -194,7 +195,6 @@ export function LayeredReadingText({
   resolveWord,
   keypointFor = () => null,
   currentIndex = -1,
-  highlight = null,
   renderNumber = null,
   afterParagraph = null,
   phraseAt = () => null,
@@ -238,7 +238,6 @@ export function LayeredReadingText({
   }
   const activeKeyFor = (index) => (activeWord?.index === index ? activeWord.key : null)
   const activeIndicesFor = (index) => (activeWord?.index === index ? activeWord.indices ?? [] : [])
-  const tokenHighlight = (index) => (highlight ? (token) => highlight(token, index) : null)
   // ③は色分けの下線が主役なので、重要語の地の色は付けない（どの語も押せば意味が出る）。
   const noKnownWord = () => false
 
@@ -267,28 +266,38 @@ export function LayeredReadingText({
     if (currentView === 'svoc') {
       const point = keypointFor(item.index)
       const fragment = Boolean(structure && !structure.patterns.length)
+      // 入れ子に組めない文（台帳の語と本文の語が合わない）は、前の下線の表示と直訳で出す。
+      const nested = structure && nestedRolePieces(structure, phrases, item.sentence.en)
+        ? <NestedRoleSentence structure={structure} literal={phrases} sentenceEn={item.sentence.en} onWord={onWord} activeKey={activeKey} />
+        : null
       return (
         <div key={item.index} className={activeClass(item)} {...sentenceAttributes(item)}>
           {point && <KeyPoint point={point} />}
           {renderNumber?.(item)}
-          <div className="text-[1.05rem] leading-loose" data-reading-svoc>
-            {structure ? (
-              <ReadingRoleSentence
-                sentence={structure.markedSentence}
-                parts={structureDisplayParts(structure.displayElements)}
-                parallel={structure.parallel ?? []}
-                activeWord={activeWord?.index === item.index ? activeWord.word : ''}
-                isKnownWord={noKnownWord}
-                onWordClick={onWord}
-                fragment={fragment}
-              />
-            ) : (
-              <span lang="en"><TapWords text={item.sentence.en} onWord={onWord} activeKey={activeKey} /></span>
-            )}
-          </div>
-          <div className="mt-2 border-l-2 border-brand-200 pl-2">
-            <LiteralPhrases phrases={phrases} onWord={onWord} activeKey={activeKey} compact />
-          </div>
+          {nested ? (
+            <div data-reading-svoc>{nested}</div>
+          ) : (
+            <>
+              <div className="text-[1.05rem] leading-loose" data-reading-svoc>
+                {structure ? (
+                  <ReadingRoleSentence
+                    sentence={structure.markedSentence}
+                    parts={structureDisplayParts(structure.displayElements)}
+                    parallel={structure.parallel ?? []}
+                    activeWord={activeWord?.index === item.index ? activeWord.word : ''}
+                    isKnownWord={noKnownWord}
+                    onWordClick={onWord}
+                    fragment={fragment}
+                  />
+                ) : (
+                  <span lang="en"><TapWords text={item.sentence.en} onWord={onWord} activeKey={activeKey} /></span>
+                )}
+              </div>
+              <div className="mt-2 border-l-2 border-brand-200 pl-2">
+                <LiteralPhrases phrases={phrases} onWord={onWord} activeKey={activeKey} compact />
+              </div>
+            </>
+          )}
         </div>
       )
     }
@@ -301,7 +310,6 @@ export function LayeredReadingText({
               text={item.sentence.en}
               onWord={(token, wordIndex) => tapWord(token, item.index, wordIndex)}
               activeIndices={activeIndicesFor(item.index)}
-              highlight={tokenHighlight(item.index)}
             />
           </p>
           <p
@@ -332,13 +340,12 @@ export function LayeredReadingText({
                         text={item.sentence.en}
                         onWord={(token, wordIndex) => tapWord(token, item.index, wordIndex)}
                         activeIndices={activeIndicesFor(item.index)}
-                        highlight={tokenHighlight(item.index)}
                       />{' '}
                     </span>
                   ))}
                 </p>
               ) : (
-                <div className={currentView === 'japanese' ? 'space-y-3' : 'space-y-5'}>
+                <div className={currentView === 'japanese' ? 'space-y-3' : currentView === 'svoc' ? 'space-y-4' : 'space-y-5'}>
                   {paragraph.map((item, sentenceIndex) => sentenceBlock(item, sentenceIndex === 0))}
                 </div>
               )}
