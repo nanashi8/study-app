@@ -5,8 +5,9 @@
 //   ルール … 7つの段階のルールが（使う合図の欄なしで）コースごとに並び、段階で絞り込め、ルールから、そのコースの問題の本文へ移れる。
 //   問題   … 全23本で、本文は全文・傍線部・空欄・段落番号・本文の前の説明・文章の見出し・資料が並び、
 //            選ぶ問題（高校入試はア〜エ、大学入試はア〜オ）＋わからないと、抜き出しの入力欄で答え、
-//            答え合わせで当てはめ方・根拠になる文・選択肢すべての説明（抜き出しは本文の答え）・ルールのカードが出る。
-//   記録   … 答え合わせで、問題ごとの結果と読んだ本文が記録され、全教材の進み具合に現代文の読解として数えられる。
+//            選んだとき（抜き出しは「答える」を押したとき）に、その問題だけ答え合わせし、当てはめ方・図解（図解のある問題）・
+//            根拠になる文・選択肢すべての説明（抜き出しは本文の答え）・ルールのカードが出る（requests/2026-12-08-gendai-instant-answers-diagrams.json）。
+//   記録   … 答えた問題ごとに結果が、全問に答えると読んだ本文が記録され、全教材の進み具合に現代文の読解として数えられる。
 //   幅     … 開いたどの画面も、375px の幅で横にはみ出さない。
 // GENDAI_SHOTS に書き出し先のフォルダを入れると、画面の写真を残す（人が見て確かめる用）。
 import test, { after, before } from 'node:test'
@@ -27,6 +28,7 @@ import {
   materialTexts,
 } from '../src/data/gendai/index.js'
 import { contentQuizKey } from '../src/lib/contentProgress.js'
+import { GENDAI_DIAGRAMS } from '../src/data/gendai/diagrams.js'
 
 const SHOTS = process.env.GENDAI_SHOTS || ''
 const shot = async (name) => {
@@ -206,7 +208,42 @@ test('ルールの一覧は7つの段階で、コースを切り替えるとそ�
   assert.equal((await current()).params.passageId, target)
 })
 
-test('全23本で、本文・本文の前の説明・文章の見出し・資料がそろい、選ぶ問題と抜き出しに答えて答え合わせができ、結果が記録される', async () => {
+// 答えた直後のその問題の解説を確かめる。
+async function checkExplanation(passage, lesson) {
+  const questionId = gendaiQuestionId(passage, lesson)
+  const explanation = page.locator(`[data-gendai-explanation="${questionId}"]`)
+  await explanation.waitFor({ timeout: 5_000 })
+  assert.ok((await explanation.innerText()).includes(lesson.how), `${questionId}: 当てはめ方`)
+  if (lesson.type === 'extract') {
+    assert.ok((await page.locator(`[data-gendai-question="${questionId}"] [data-gendai-extract-answer]`).innerText()).includes(lesson.answerText), `${questionId}: 抜き出しの答え`)
+  } else {
+    assert.equal(await explanation.locator('[data-choice-explanation]').count(), lesson.choices.length, `${questionId}: 選択肢すべての説明`)
+  }
+  assert.equal(await explanation.locator(`[data-gendai-rule="${lesson.rule}"]`).count(), 1, `${questionId}: ルールのカード`)
+  assert.ok(!(await explanation.locator(`[data-gendai-rule="${lesson.rule}"]`).innerText()).includes('合図'), `${questionId}: ルールのカードに使う合図が出ている`)
+  const diagram = GENDAI_DIAGRAMS[questionId]
+  const shown = explanation.locator(`[data-gendai-diagram="${questionId}"]`)
+  if (diagram.skip) {
+    assert.equal(await shown.count(), 0, `${questionId}: 図解を付けない問題に図解が出ている`)
+    return
+  }
+  assert.equal(await shown.count(), 1, `${questionId}: 図解`)
+  assert.equal(await shown.getAttribute('data-gendai-diagram-layout'), diagram.layout, `${questionId}: 図解の形`)
+  const text = (await shown.innerText()).replace(/\s/gu, '')
+  const pieces = [
+    ...(diagram.boxes ?? []).flatMap((box) => box.texts),
+    ...(diagram.sides ?? []).flatMap((side) => side.texts),
+    ...(diagram.rows ?? []).flatMap((row) => (Array.isArray(row[1]) ? row[1] : [row[1]])),
+    ...(diagram.claim?.texts ?? []),
+  ]
+  for (const piece of pieces) assert.ok(text.includes(piece.replace(/\s/gu, '')), `${questionId}: 図解の語句「${piece.slice(0, 12)}」`)
+  // 筆者の主張などは色と印で目立たせる。
+  assert.ok(await shown.locator('[data-gendai-diagram-box="claim"], [data-gendai-diagram-box="focus"]').count() >= 1, `${questionId}: 目立たせる所`)
+  diagramsShown.add(questionId)
+}
+const diagramsShown = new Set()
+
+test('全23本で、本文・本文の前の説明・文章の見出し・資料がそろい、選ぶ問題と抜き出しに答えるとその問題がすぐ答え合わせされ、結果が記録される', async () => {
   await page.evaluate(() => sessionStorage.clear())
   for (const passage of GENDAI_PASSAGES) {
     await open('gendaiLesson', { passageId: passage.id })
@@ -240,12 +277,18 @@ test('全23本で、本文・本文の前の説明・文章の見出し・資料
     for (const [index, lesson] of passage.lessons.entries()) {
       const questionId = gendaiQuestionId(passage, lesson)
       const box = page.locator(`[data-gendai-question="${questionId}"]`)
+      // 答える前は、その問題の解説は出ていない。
+      assert.equal(await page.locator(`[data-gendai-explanation="${questionId}"]`).count(), 0, `${questionId}: 答える前に解説が出ている`)
       if (lesson.type === 'extract') {
         const input = box.locator(`[data-gendai-extract-input="${questionId}"]`)
         assert.equal(await input.count(), 1, `${questionId}: 抜き出しの入力欄`)
-        if (index === 0) await input.fill(lesson.answerText)
-        else if (index === 1) await input.fill(lesson.answerText.slice(1))
-        else await box.getByRole('button', { name: 'わからない🙈' }).click()
+        if (index <= 1) {
+          await input.fill(index === 0 ? lesson.answerText : lesson.answerText.slice(1))
+          // 打っただけでは答え合わせしない。「答える」を押すと答え合わせする。
+          assert.equal(await page.locator(`[data-gendai-explanation="${questionId}"]`).count(), 0, `${questionId}: 打っただけで解説が出ている`)
+          await box.locator(`[data-gendai-extract-submit="${questionId}"]`).click()
+        } else await box.getByRole('button', { name: 'わからない🙈' }).click()
+        await checkExplanation(passage, lesson)
         continue
       }
       const count = lesson.choices.length
@@ -258,30 +301,22 @@ test('全23本で、本文・本文の前の説明・文章の見出し・資料
       if (index === 0) await buttons.nth(correctPosition).click()
       else if (index === 1) await buttons.nth((correctPosition + 1) % count).click()
       else await box.getByRole('button', { name: 'わからない🙈' }).click()
+      await checkExplanation(passage, lesson)
+      if (index < passage.lessons.length - 1) assert.equal(await page.locator('[data-gendai-score]').count(), 0, `${questionId}: 全問に答える前に点数が出ている`)
     }
     await checkWidth(`${passage.id}の問題`)
     if (SHOTS && passage.lessons.some((lesson) => lesson.type === 'extract') && passage.track === 'private') {
       await page.locator(`[data-gendai-question="${gendaiQuestionId(passage, passage.lessons.find((lesson) => lesson.type === 'extract'))}"]`).scrollIntoViewIfNeeded()
       await shot(`extract-${passage.id}`)
     }
-    await page.click('[data-gendai-check]')
     await page.waitForSelector('[data-gendai-score]')
     assert.equal(await page.getAttribute('[data-gendai-score]', 'data-gendai-score'), `1/${passage.lessons.length}`)
-    for (const lesson of passage.lessons) {
-      const questionId = gendaiQuestionId(passage, lesson)
-      const explanation = page.locator(`[data-gendai-explanation="${questionId}"]`)
-      assert.ok((await explanation.innerText()).includes(lesson.how), `${questionId}: 当てはめ方`)
-      if (lesson.type === 'extract') {
-        assert.ok((await page.locator(`[data-gendai-question="${questionId}"] [data-gendai-extract-answer]`).innerText()).includes(lesson.answerText), `${questionId}: 抜き出しの答え`)
-      } else {
-        assert.equal(await explanation.locator('[data-choice-explanation]').count(), lesson.choices.length, `${questionId}: 選択肢すべての説明`)
+    if (SHOTS) {
+      const withDiagram = passage.lessons.map((lesson) => gendaiQuestionId(passage, lesson)).find((id) => !GENDAI_DIAGRAMS[id].skip)
+      if (withDiagram) {
+        await page.locator(`[data-gendai-diagram="${withDiagram}"]`).scrollIntoViewIfNeeded()
+        await shot(`diagram-${passage.id}`)
       }
-      assert.equal(await explanation.locator(`[data-gendai-rule="${lesson.rule}"]`).count(), 1, `${questionId}: ルールのカード`)
-      assert.ok(!(await explanation.locator(`[data-gendai-rule="${lesson.rule}"]`).innerText()).includes('合図'), `${questionId}: ルールのカードに使う合図が出ている`)
-    }
-    if (passage === GENDAI_PASSAGES[0]) {
-      await page.locator(`[data-gendai-explanation="${gendaiQuestionId(passage, passage.lessons[0])}"]`).scrollIntoViewIfNeeded()
-      await shot('lesson-explanation')
     }
     await checkWidth(`${passage.id}の答え合わせ`)
 
@@ -305,6 +340,8 @@ test('全23本で、本文・本文の前の説明・文章の見出し・資料
   assert.equal(questions, 103)
   assert.equal(progress.quiz.correct, 23)
   assert.equal(progress.quiz.incorrect, 80)
+  // 図解のある問題はすべて、答えたあとに図解が出た。
+  assert.deepEqual([...diagramsShown].sort(), Object.keys(GENDAI_DIAGRAMS).filter((id) => !GENDAI_DIAGRAMS[id].skip).sort())
 })
 
 test('375px の幅で、開いたどの画面も横にはみ出さない', () => {

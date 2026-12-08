@@ -16,25 +16,30 @@ import {
 } from '../data/gendai/index.js'
 import { UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
+import { GendaiDiagram } from '../components/GendaiDiagram.jsx'
 import { GendaiRuleCard } from '../components/GendaiRuleCard.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, Chip, IconButton, cx } from '../components/ui.jsx'
 import { ArrowRight, Close, Lightbulb, Refresh } from '../components/Icons.jsx'
+import { getGendaiDiagram } from '../data/gendai/diagrams.js'
 import { GENDAI_COLOR } from './GendaiHome.jsx'
 
 const PARAGRAPH_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳']
-const draftKey = (passageId) => `study-app:gendai:v1:${passageId}`
+const draftKey = (passageId) => `study-app:gendai:v2:${passageId}`
 
 // 答えている途中でルールの画面へ移っても、戻ったときに同じ回答から続けられるよう、端末の一時保存に置く。
+// answers は答え合わせした問題の答え、typed は抜き出しの打ちかけの文字、checked は全問を答え終えたか。
 function readDraft(passageId) {
   try {
     const parsed = JSON.parse(sessionStorage.getItem(draftKey(passageId)) ?? 'null')
+    const object = (value) => (value && typeof value === 'object' ? value : {})
     return {
-      answers: parsed?.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+      answers: object(parsed?.answers),
+      typed: object(parsed?.typed),
       checked: parsed?.checked === true,
     }
   } catch {
-    return { answers: {}, checked: false }
+    return { answers: {}, typed: {}, checked: false }
   }
 }
 
@@ -90,10 +95,12 @@ function SentenceText({ passage, index, checked }) {
   })
 }
 
-// 抜き出しの問題：本文の言葉をそのまま打ちこむ。答え合わせの後は、正しい抜き出しを見せる。
-function ExtractAnswer({ lesson, questionId, answer, checked, onChoose }) {
+// 抜き出しの問題：本文の言葉をそのまま打ちこみ、「答える」を押すとその問題を答え合わせする。
+// 答え合わせの後は、正しい抜き出しを見せる。
+function ExtractAnswer({ lesson, questionId, answer, typed: draft, checked, onType, onChoose }) {
   const unknown = answer === UNKNOWN_CHOICE_ID
-  const typed = unknown ? '' : (answer ?? '')
+  const typed = checked ? (unknown ? '' : (answer ?? '')) : (draft ?? '')
+  const ready = typed.replace(/[\s\u3000]/gu, '').length > 0
   return (
     <div className="mt-3 space-y-2">
       <label className="block">
@@ -102,7 +109,7 @@ function ExtractAnswer({ lesson, questionId, answer, checked, onChoose }) {
           type="text"
           value={typed}
           disabled={checked}
-          onChange={(event) => onChoose(event.target.value === '' ? null : event.target.value)}
+          onChange={(event) => onType(event.target.value)}
           className="mt-1 w-full rounded-xl border-2 border-brand-100 bg-white px-3 py-2.5 text-base font-bold text-ink focus:border-brand-400 focus:outline-none disabled:bg-paper"
           data-gendai-extract-input={questionId}
           autoComplete="off"
@@ -110,6 +117,11 @@ function ExtractAnswer({ lesson, questionId, answer, checked, onChoose }) {
         />
         <span className="mt-1 block text-right text-[11px] font-bold text-ink/40" data-gendai-extract-count>{`${[...typed.replace(/[\s\u3000]/gu, '')].length}字`}</span>
       </label>
+      {!checked && (
+        <Button full disabled={!ready} onClick={() => onChoose(typed)} data-gendai-extract-submit={questionId}>
+          答える
+        </Button>
+      )}
       <UnknownChoiceButton
         selected={unknown}
         disabled={checked}
@@ -126,7 +138,9 @@ function ExtractAnswer({ lesson, questionId, answer, checked, onChoose }) {
   )
 }
 
-function RuleQuestion({ passage, lesson, index, answer, checked, onChoose }) {
+function RuleQuestion({ passage, lesson, index, answer, typed, onType, onChoose }) {
+  // 答えた問題は、その場で答え合わせする（英語の長文の読解チェックと同じ。2026-12-08）。
+  const checked = answer != null
   const rule = GENDAI_RULES_BY_ID[lesson.rule]
   const phase = getGendaiRulePhase(rule.phase)
   const questionId = gendaiQuestionId(passage, lesson)
@@ -156,7 +170,7 @@ function RuleQuestion({ passage, lesson, index, answer, checked, onChoose }) {
       <p className="mt-1.5 text-xs font-extrabold text-sky-700">ルール：{rule.title}</p>
       <p className="mt-1.5 text-sm font-extrabold leading-relaxed text-ink">{lesson.question}</p>
       {extract ? (
-        <ExtractAnswer lesson={lesson} questionId={questionId} answer={answer} checked={checked} onChoose={onChoose} />
+        <ExtractAnswer lesson={lesson} questionId={questionId} answer={answer} typed={typed} checked={checked} onType={onType} onChoose={onChoose} />
       ) : (
       <div className="mt-3 space-y-2">
         {order.map((choiceIndex, position) => {
@@ -203,6 +217,7 @@ function RuleQuestion({ passage, lesson, index, answer, checked, onChoose }) {
             <p className="text-[10px] font-extrabold text-sky-700">この本文での使い方</p>
             <p className="mt-0.5 text-sm font-bold leading-relaxed text-ink/75">{lesson.how}</p>
           </div>
+          <GendaiDiagram diagram={getGendaiDiagram(questionId)} questionId={questionId} />
           <ul className="space-y-1" aria-label="根拠になる文">
             {lesson.sentences.map((sentenceIndex) => (
               <li key={sentenceIndex} className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-bold leading-relaxed text-ink/80">
@@ -289,12 +304,22 @@ function GendaiLesson({ passageId }) {
   const passage = getGendaiPassage(passageId)
   const initial = useRef(readDraft(passageId)).current
   const [answers, setAnswers] = useState(initial.answers)
-  const [checked, setChecked] = useState(initial.checked)
+  const [typed, setTyped] = useState(initial.typed)
+  const recorded = useRef(initial.checked)
   const questionsRef = useRef(null)
+  const lessons = passage?.lessons ?? []
+  // 全問を答え終えたら、点数を出し、読んだ本文として記録する。
+  const checked = lessons.length > 0 && lessons.every((lesson) => answers[gendaiLessonKey(lesson)] != null)
 
   useEffect(() => {
-    if (passage) writeDraft(passage.id, { answers, checked })
-  }, [answers, checked, passage])
+    if (passage) writeDraft(passage.id, { answers, typed, checked })
+  }, [answers, typed, checked, passage])
+
+  useEffect(() => {
+    if (!passage || !checked || recorded.current) return
+    recorded.current = true
+    markReadingDone(passage.id)
+  }, [checked]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!passage) {
     return (
@@ -307,39 +332,35 @@ function GendaiLesson({ passageId }) {
 
   const paragraphs = gendaiParagraphs(passage)
   const numbers = paragraphNumbers(passage, paragraphs)
-  const lessons = passage.lessons
-  const answeredAll = lessons.every((lesson) => answers[gendaiLessonKey(lesson)] != null)
+  const answeredCount = lessons.filter((lesson) => answers[gendaiLessonKey(lesson)] != null).length
   const correctCount = lessons.filter((lesson) => gendaiIsCorrect(lesson, answers[gendaiLessonKey(lesson)])).length
   // 次の本文は、同じコースの中で進む。
   const coursePassages = gendaiPassagesForCourse(passage.course)
   const nextPassage = coursePassages[coursePassages.findIndex((item) => item.id === passage.id) + 1] ?? null
 
-  const choose = (key, value) => {
-    if (checked) return
-    setAnswers((current) => {
-      const next = { ...current }
-      if (value == null) delete next[key]
-      else next[key] = value
-      return next
-    })
+  // 選んだ（抜き出しは「答える」を押した）問題は、その場で答え合わせし、問題ごとの結果を記録する。
+  const choose = (lesson, value) => {
+    const key = gendaiLessonKey(lesson)
+    if (answers[key] != null || value == null) return
+    setAnswers((current) => ({ ...current, [key]: value }))
+    recordContentQuizResult(GENDAI_QUIZ_DOMAIN, gendaiQuestionId(passage, lesson), gendaiIsCorrect(lesson, value) ? 1 : 0, 1)
   }
 
-  const check = () => {
-    if (!answeredAll) {
-      questionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      return
-    }
-    setChecked(true)
-    markReadingDone(passage.id)
-    for (const lesson of lessons) {
-      const correct = gendaiIsCorrect(lesson, answers[gendaiLessonKey(lesson)])
-      recordContentQuizResult(GENDAI_QUIZ_DOMAIN, gendaiQuestionId(passage, lesson), correct ? 1 : 0, 1)
-    }
+  const type = (lesson, value) => {
+    setTyped((current) => ({ ...current, [gendaiLessonKey(lesson)]: value }))
+  }
+
+  // まだ答えていない最初の問題へ送る。
+  const goToNextQuestion = () => {
+    const next = lessons.find((lesson) => answers[gendaiLessonKey(lesson)] == null)
+    const target = next ? document.querySelector(`[data-gendai-question="${gendaiQuestionId(passage, next)}"]`) : null
+    ;(target ?? questionsRef.current)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   const retry = () => {
+    recorded.current = false
     setAnswers({})
-    setChecked(false)
+    setTyped({})
     questionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
@@ -414,6 +435,9 @@ function GendaiLesson({ passageId }) {
 
         <section className="scroll-mt-3 space-y-2" ref={questionsRef}>
           <StepTitle step={2}>ルールを使って解く</StepTitle>
+          <p className="px-1 text-xs font-bold text-ink/45">
+            {'選ぶと（抜き出しは「答える」を押すと）、その問題をすぐ答え合わせします。'}
+          </p>
           <div className="space-y-3">
             {lessons.map((lesson, index) => (
               <RuleQuestion
@@ -422,8 +446,9 @@ function GendaiLesson({ passageId }) {
                 lesson={lesson}
                 index={index}
                 answer={answers[gendaiLessonKey(lesson)]}
-                checked={checked}
-                onChoose={(value) => choose(gendaiLessonKey(lesson), value)}
+                typed={typed[gendaiLessonKey(lesson)]}
+                onType={(value) => type(lesson, value)}
+                onChoose={(value) => choose(lesson, value)}
               />
             ))}
           </div>
@@ -452,8 +477,8 @@ function GendaiLesson({ passageId }) {
             </Button>
           </div>
         ) : (
-          <Button full size="lg" onClick={check} data-gendai-check>
-            {answeredAll ? '答え合わせ' : `問題へ（${Object.keys(answers).length}/${lessons.length}問）`}
+          <Button full size="lg" onClick={goToNextQuestion} data-gendai-progress={`${answeredCount}/${lessons.length}`}>
+            {`まだ答えていない問題へ（${answeredCount}/${lessons.length}問）`}
             <ArrowRight size={18} />
           </Button>
         )}
