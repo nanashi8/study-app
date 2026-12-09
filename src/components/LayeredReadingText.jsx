@@ -266,9 +266,12 @@ export function LayeredReadingText({
     if (currentView === 'svoc') {
       const point = keypointFor(item.index)
       const fragment = Boolean(structure && !structure.patterns.length)
-      // 入れ子に組めない文（台帳の語と本文の語が合わない）は、前の下線の表示と直訳で出す。
+      // ④では語を押しても単語の意味を出さない。押すと入れ子の文型の表示を切り替える（NestedRoleSentence。2026-12-09、
+      // requests/2026-12-09-svoc-tap-toggles-nesting.json）。
+      // 入れ子に組めない文（台帳の語と本文の語が合わない）は、前の下線の表示と直訳で出す。切り替える入れ子がないので、押しても何もしない。
+      const noMeaning = () => {}
       const nested = structure && nestedRolePieces(structure, phrases, item.sentence.en)
-        ? <NestedRoleSentence structure={structure} literal={phrases} sentenceEn={item.sentence.en} onWord={onWord} activeKey={activeKey} />
+        ? <NestedRoleSentence structure={structure} literal={phrases} sentenceEn={item.sentence.en} />
         : null
       return (
         <div key={item.index} className={activeClass(item)} {...sentenceAttributes(item)}>
@@ -284,17 +287,17 @@ export function LayeredReadingText({
                     sentence={structure.markedSentence}
                     parts={structureDisplayParts(structure.displayElements)}
                     parallel={structure.parallel ?? []}
-                    activeWord={activeWord?.index === item.index ? activeWord.word : ''}
+                    activeWord=""
                     isKnownWord={noKnownWord}
-                    onWordClick={onWord}
+                    onWordClick={noMeaning}
                     fragment={fragment}
                   />
                 ) : (
-                  <span lang="en"><TapWords text={item.sentence.en} onWord={onWord} activeKey={activeKey} /></span>
+                  <span lang="en"><TapWords text={item.sentence.en} onWord={noMeaning} activeKey={null} /></span>
                 )}
               </div>
               <div className="mt-2 border-l-2 border-brand-200 pl-2">
-                <LiteralPhrases phrases={phrases} onWord={onWord} activeKey={activeKey} compact />
+                <LiteralPhrases phrases={phrases} onWord={noMeaning} activeKey={null} compact />
               </div>
             </>
           )}

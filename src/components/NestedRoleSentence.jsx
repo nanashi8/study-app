@@ -108,14 +108,24 @@ function countRowWords(row) {
  * structure … 構造台帳（reading-sentence-structure.js の buildSentenceStructure）
  * literal   … 直訳の語句 [{ en, ja }]
  * sentenceEn … 本文の英文
- * onWord(token) … 語を押したとき（意味と発音）
- * activeKey … 押している語（tokenize の key）
+ * 語を押すと、単語の意味ではなく入れ子の文型の表示を切り替える（2026-12-09、requests/2026-12-09-svoc-tap-toggles-nesting.json）。
+ *   見えている要素が中に節・句を持てば、その中の文型に切り替える（下線を押すのと同じ）。
+ *   開いた要素の中の語で、それ以上開けないときは、いちばん内側の開いた要素を閉じて外側の文型に戻す（札を押すのと同じ）。
+ * initialOpen … はじめに開いておくか。'all' なら中を持つ要素を全部開いた状態から（全文を描いて確かめるテストで使う）。
  * 組めない文は null を返す（呼ぶ側が前の表示で出す）。
  */
-export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', onWord, activeKey = null }) {
+export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', initialOpen = null }) {
   const boxRef = useRef(null)
   // 開いている要素（nested-role-layout.js の段の id）。はじめは文全体の構造だけ。
-  const [open, setOpen] = useState(() => new Set())
+  const [open, setOpen] = useState(() => {
+    if (initialOpen !== 'all') return new Set()
+    const layout = nestedRolePieces(structure, literal, sentenceEn)
+    const ids = new Set()
+    for (const piece of layout?.pieces ?? []) {
+      if (piece.type === 'word') piece.levels.slice(0, -1).forEach((level) => ids.add(level.id))
+    }
+    return ids
+  })
   const toggle = (id) => setOpen((current) => {
     const next = new Set(current)
     if (next.has(id)) next.delete(id)
@@ -199,6 +209,11 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', o
     const canOpen = Boolean(role) && expandable.has(role.id) && !open.has(role.id)
     // 開いている要素の線が残る語（先行詞 a fact など）は、札に節の名前があるので、線には役割の記号だけを書く。
     const label = !role ? '' : open.has(role.id) ? role.code : `${role.label}${canOpen ? ' ▸' : ''}`
+    // 語を押したとき：開ける要素なら開き、開いた要素の中ならいちばん内側の開いた要素を閉じる。どちらでもない語（主節の1語の要素など）は押せない。
+    const innermost = opened.at(-1)
+    const wordTap = canOpen
+      ? { action: 'open', id: role.id, label: role.label }
+      : innermost ? { action: 'close', id: innermost.id, label: innermost.label } : null
     return (
       <span
         key={piece.word}
@@ -229,23 +244,24 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', o
         )}
         <span lang="en" className={cx('whitespace-nowrap text-[15px] leading-snug text-ink', gap && WORD_GAP)}>
           {column.pre}
-          {contraction || !token ? (
-            <span>{piece.text}</span>
+          {contraction || !token || !wordTap ? (
+            <span data-reading-word={token && !contraction ? token.key : undefined}>{piece.text}</span>
           ) : (
             <span
               role="button"
               tabIndex={0}
-              onClick={() => onWord?.(token)}
+              onClick={() => toggle(wordTap.id)}
               onKeyDown={(event) => {
                 if (event.key !== 'Enter' && event.key !== ' ') return
                 event.preventDefault()
-                onWord?.(token)
+                toggle(wordTap.id)
               }}
-              className={cx(
-                'cursor-pointer rounded px-px font-semibold transition-colors active:bg-brand-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-400',
-                activeKey && token.key === activeKey && 'bg-brand-200',
-              )}
+              aria-label={wordTap.action === 'open'
+                ? `${piece.text}：${wordTap.label}の中の文型を見る`
+                : `${piece.text}：${wordTap.label}を閉じて外側の文型に戻す`}
+              className="cursor-pointer rounded px-px font-semibold transition-colors active:bg-brand-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-400"
               data-reading-word={token.key}
+              data-nested-word-tap={wordTap.action}
             >
               {piece.text}
             </span>
