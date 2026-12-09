@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { useStore } from '../store/useStore.js'
 import { catalogReturnState, readCatalogReturnState } from '../lib/catalogReturnState.js'
+import { recallCatalog } from '../lib/catalogMemory.js'
+import { useRememberedCatalog } from '../lib/useRememberedCatalog.js'
 import { selectProgressState } from '../lib/progressCode.js'
 import { LEARNING_CONTENTS } from '../lib/learningContentProgress.js'
 import {
@@ -226,13 +228,18 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
     ? initialCatalogView
     : 'all'
   // 語の詳細や学習から戻ったときは、離れる前の見え方（検索・並び・隠した行・スクロール位置）から始める。
-  const [restored] = useState(() => readCatalogReturnState(returnState, {
-    key: `${validInitialId}:${validInitialView}`,
-    sorts: LEARNING_CONTENT_CATALOG_SORT_OPTIONS.map((option) => option.id),
-    defaultSort: 'weight',
-    defaultDirections: LEARNING_CONTENT_CATALOG_DEFAULT_DIRECTIONS,
-    pageSize: CATALOG_PAGE_SIZE,
-  }))
+  // 語の詳細を通らずに開き直したときも、端末に保存した前の見え方から始める（lib/catalogMemory.js）。
+  const [restored] = useState(() => {
+    const options = {
+      key: `${validInitialId}:${validInitialView}`,
+      sorts: LEARNING_CONTENT_CATALOG_SORT_OPTIONS.map((option) => option.id),
+      defaultSort: 'weight',
+      defaultDirections: LEARNING_CONTENT_CATALOG_DEFAULT_DIRECTIONS,
+      pageSize: CATALOG_PAGE_SIZE,
+    }
+    return readCatalogReturnState(returnState, options)
+      ?? readCatalogReturnState(recallCatalog(`content:${validInitialId}:${validInitialView}`), options)
+  })
   const [contentId, setContentId] = useState(validInitialId)
   const [catalogView, setCatalogView] = useState(validInitialView)
   const [sort, setSort] = useState(restored?.sort ?? 'weight')
@@ -434,6 +441,19 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
     dismissedByActivity: dismissedReviewByActivity,
     scrollTop: listRef.current?.scrollTop,
   })
+
+  // いまの見え方を端末へ保存し続ける。教材・一覧の種類ごとに別に保つ。
+  useRememberedCatalog(`content:${content.id}:${catalogView}`, (scrollTop) => catalogReturnState({
+    key: `${content.id}:${catalogView}`,
+    activity: recordActivity,
+    sort,
+    direction,
+    filters: { query },
+    toolsOpen,
+    visible,
+    dismissedByActivity: dismissedReviewByActivity,
+    scrollTop,
+  }), listRef)
 
   const startSelected = () => {
     const launch = learningContentCatalogLaunch(content, selectedRows, {

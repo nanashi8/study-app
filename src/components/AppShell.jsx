@@ -2,6 +2,15 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useStore } from '../store/useStore.js'
 import { appHomeForScreen, isAppHomeScreen, upperHomeForScreen } from '../lib/appHome.js'
 import { applyRequestedScreenPlace, noteScreenTap } from '../lib/screenScroll.js'
+import {
+  LIST_VIEW,
+  catalogScreenKey,
+  clearCatalogScrollRequest,
+  flushCatalogScroll,
+  noteCatalogScroll,
+  requestCatalogScroll,
+  requestedCatalogScroll,
+} from '../lib/catalogMemory.js'
 import { IconButton, cx } from './ui.jsx'
 import { ChevronLeft, Menu } from './Icons.jsx'
 import { GlobalSpeechConsole } from './SpeechConsole.jsx'
@@ -29,6 +38,92 @@ export function AppShell({ children, showGlobalMenu = true }) {
   useLayoutEffect(() => {
     applyRequestedScreenPlace(scrollAreaRef.current)
   }, [stack])
+
+  // 一覧を確認の中断した場所（lib/catalogMemory.js）。同じ画面で「一覧を確認」へ切り替えたときも、前の場所へ置く。
+  const catalogKey = catalogScreenKey(screen, screenParams)
+  const listView = screenParams?.view === LIST_VIEW
+  const previousCatalog = useRef({ key: catalogKey, listView })
+  useLayoutEffect(() => {
+    const previous = previousCatalog.current
+    previousCatalog.current = { key: catalogKey, listView }
+    if (catalogKey && listView && previous.key === catalogKey && !previous.listView) {
+      requestCatalogScroll(screen, screenParams)
+    }
+  }, [catalogKey, listView, screen, screenParams])
+
+  // 頼まれた位置へ置く。遅れて読み込む画面や、あとから並ぶ行で届かないときは、届くまで（2秒まで）置き直す。
+  // 利用者が指で動かしたら、そこでやめる。
+  useLayoutEffect(() => {
+    const scrollArea = scrollAreaRef.current
+    if (!scrollArea || requestedCatalogScroll() === null) return undefined
+    let frame = 0
+    const started = Date.now()
+    const stop = () => {
+      cancelAnimationFrame(frame)
+      clearCatalogScrollRequest()
+      scrollArea.removeEventListener('touchstart', stop)
+      scrollArea.removeEventListener('wheel', stop)
+    }
+    // 届いたあとも、上の欄（画面下部の枠へ移る件数の行など）が遅れて描かれて位置がずれることがあるので、
+    // 0.4秒続けて届いたままになるまで置き直す。中で動く欄（data-return-scroll）も同じように置く。
+    let reachedAt = 0
+    const targets = (place) => [
+      [scrollArea, place.top],
+      ...Object.entries(place.areas ?? {}).map(([name, top]) => [
+        [...scrollArea.querySelectorAll('[data-return-scroll]')].find((area) => area.getAttribute('data-return-scroll') === name),
+        top,
+      ]),
+    ]
+    const place = () => {
+      const requested = requestedCatalogScroll()
+      if (requested === null) return stop()
+      let reached = true
+      for (const [element, top] of targets(requested)) {
+        if (!element) {
+          reached = false
+          continue
+        }
+        if (Math.abs(element.scrollTop - top) > 1) element.scrollTop = top
+        if (Math.abs(element.scrollTop - top) > 1) reached = false
+      }
+      const now = Date.now()
+      if (reached) reachedAt ||= now
+      else reachedAt = 0
+      if ((reachedAt && now - reachedAt > 400) || now - started > 2500) return stop()
+      frame = requestAnimationFrame(place)
+    }
+    scrollArea.addEventListener('touchstart', stop, { passive: true })
+    scrollArea.addEventListener('wheel', stop, { passive: true })
+    place()
+    return stop
+  }, [stack, catalogKey, listView])
+
+  // 一覧を確認を動かしたら、その位置を控える。アプリを閉じる・裏へ回るときは、すぐ書く。
+  useEffect(() => {
+    const scrollArea = scrollAreaRef.current
+    if (!scrollArea) return undefined
+    const note = () => {
+      const { screen: current, params } = useStore.getState()
+      const areas = {}
+      for (const area of scrollArea.querySelectorAll('[data-return-scroll]')) {
+        areas[area.getAttribute('data-return-scroll')] = area.scrollTop
+      }
+      noteCatalogScroll(current, params, { top: scrollArea.scrollTop, areas })
+    }
+    const flush = () => flushCatalogScroll()
+    const hidden = () => {
+      if (document.visibilityState === 'hidden') flushCatalogScroll()
+    }
+    // 中で動く欄のスクロールは泳ぎ上がらないので、捕まえる段階で聞く。
+    scrollArea.addEventListener('scroll', note, { passive: true, capture: true })
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', hidden)
+    return () => {
+      scrollArea.removeEventListener('scroll', note, { capture: true })
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', hidden)
+    }
+  }, [])
 
   // 押した行を、戻ったときの目印として控えておく。
   useEffect(() => {

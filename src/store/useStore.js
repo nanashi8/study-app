@@ -103,6 +103,14 @@ import {
   recordDragonVeinResult,
 } from '../lib/dragonVein.js'
 import { learnerDestination } from '../lib/learnerVisibility.js'
+import {
+  clearCatalogScrollRequest,
+  flushCatalogScroll,
+  loadCatalogMemory,
+  rememberScreenCatalog,
+  requestCatalogScroll,
+  withRememberedCatalog,
+} from '../lib/catalogMemory.js'
 import { appHomeForScreen, fallbackDestination } from '../lib/appHome.js'
 import {
   createNotebookSet as createNotebookSetState,
@@ -270,8 +278,11 @@ function returnNavigationState(st, screen, params = {}) {
   // 位置も離れたときの所へ戻す。
   const destination = entry
     ? learnerDestination(requested.screen, { ...entry.params, ...requested.params })
-    : requested
+    : withRememberedCatalog(requested)
   requestScreenPlace(destination.screen === entry?.screen ? entry.place : null)
+  flushCatalogScroll()
+  if (entry) clearCatalogScrollRequest()
+  else requestCatalogScroll(destination.screen, destination.params)
   return {
     ...destination,
     stack: targetIndex >= 0 ? st.stack.slice(0, targetIndex) : [],
@@ -281,6 +292,8 @@ function returnNavigationState(st, screen, params = {}) {
 // 履歴を一つ戻す。戻った画面は、離れたときの位置に置く。
 function previousNavigationState(st) {
   const prev = st.stack[st.stack.length - 1]
+  flushCatalogScroll()
+  clearCatalogScrollRequest()
   const destination = learnerDestination(prev.screen, prev.params)
   requestScreenPlace(destination.screen === prev.screen ? prev.place : null)
   return {
@@ -294,6 +307,8 @@ function previousNavigationState(st) {
 // 履歴を空にして開き直す画面（アプリのホームなど）は、先頭から見せる。
 function freshNavigationState(screen) {
   requestScreenPlace(null)
+  flushCatalogScroll()
+  clearCatalogScrollRequest()
   return { screen, params: {}, stack: [] }
 }
 
@@ -725,10 +740,14 @@ export const useStore = create(
       }),
       navigate: (screen, params = {}) =>
         set((st) => {
-          const destination = learnerDestination(screen, params)
+          // 一覧を確認のある画面は、前に見ていた見え方（しぼり込み・隠した行など）を補って開く（lib/catalogMemory.js）。
+          const destination = withRememberedCatalog(learnerDestination(screen, params))
           // 離れる画面の位置を履歴に残し、新しく開く画面は先頭から見せる。
           const place = captureScreenPlace()
           requestScreenPlace(null)
+          // 一覧を確認を開くときは、前に中断した場所へ置く（AppShell が中身を描けてから置く）。
+          flushCatalogScroll()
+          requestCatalogScroll(destination.screen, destination.params)
           if (destination.screen === 'home' && screen !== 'home') {
             return { ...destination, stack: [] }
           }
@@ -1941,6 +1960,15 @@ useStore.subscribe((state, previous) => {
   if (state.customWords !== previous?.customWords) syncCustomWordRegistry(state.customWords)
   if (state.customCards !== previous?.customCards || state.customCategories !== previous?.customCategories) {
     registerCustomCards(state.customCards, state.customCategories)
+  }
+})
+
+// 一覧を確認の見え方を端末に保存する（学習の記録とは別の名前）。params が変わるたびに書き、次に開いたときに補う。
+if (typeof window !== 'undefined') loadCatalogMemory()
+useStore.subscribe((state, previous) => {
+  if (state.params !== previous?.params || state.screen !== previous?.screen) {
+    flushCatalogScroll()
+    rememberScreenCatalog(state.screen, state.params)
   }
 })
 

@@ -35,7 +35,8 @@ test('下までスクロールすると、押さなくても次の枚数が並�
 })
 
 test('ボタンは残り、押しても足せる', async () => {
-  await ui.open('roots', {})
+  // 一覧の表示件数は端末に保たれる（2026-12-09、lib/catalogMemory.js）ので、前のテストで足した件数から始めないよう、最初の件数で開く。
+  await ui.open('roots', { visible: 24 })
   await ui.page.waitForSelector('[data-load-more]')
   // 一番上にいる間は足さない。
   assert.equal(await cardCount(), 24)

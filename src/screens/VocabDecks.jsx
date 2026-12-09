@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { catalogReturnState, readCatalogReturnState } from '../lib/catalogReturnState.js'
+import { recallCatalog } from '../lib/catalogMemory.js'
+import { useRememberedCatalog } from '../lib/useRememberedCatalog.js'
 import { getLevel } from '../data/levels.js'
 import {
   VOCAB_FIELD_GROUPS,
@@ -91,13 +93,31 @@ function VocabularyCatalog({
   ...rest
 }) {
   // 語の詳細から戻ったときは、離れる前の見え方（しぼり込み・並び・隠した語・スクロール位置）から始める。
-  const [restored] = useState(() => readCatalogReturnState(returnState, {
-    key: catalogKey,
-    sorts: VOCAB_CATALOG_SORT_OPTIONS.map((option) => option.id),
-    defaultSort: 'weight',
-    defaultDirections: VOCAB_CATALOG_DEFAULT_DIRECTIONS,
-    pageSize: CATALOG_PAGE_SIZE,
-  }))
+  // 語の詳細を通らずに開き直したときも、端末に保存した前の見え方から始める（lib/catalogMemory.js）。
+  // 分野の「一覧」から開いたのに前の分野と違うときは、分野で絞った操作の結果（その分野を先頭から）を出す。
+  const [restored] = useState(() => {
+    const options = {
+      key: catalogKey,
+      sorts: VOCAB_CATALOG_SORT_OPTIONS.map((option) => option.id),
+      defaultSort: 'weight',
+      defaultDirections: VOCAB_CATALOG_DEFAULT_DIRECTIONS,
+      pageSize: CATALOG_PAGE_SIZE,
+    }
+    const fromReturn = readCatalogReturnState(returnState, options)
+    if (fromReturn) return fromReturn
+    const remembered = readCatalogReturnState(recallCatalog(`vocab:${catalogKey}`), options)
+    if (!remembered) return null
+    const rememberedField = remembered.filters.fieldFilter ?? VOCAB_CATALOG_FIELD_FILTER_ALL
+    if (initialFieldFilter !== VOCAB_CATALOG_FIELD_FILTER_ALL && rememberedField !== initialFieldFilter) {
+      return {
+        ...remembered,
+        filters: { ...remembered.filters, fieldFilter: initialFieldFilter },
+        visible: CATALOG_PAGE_SIZE,
+        scrollTop: 0,
+      }
+    }
+    return remembered
+  })
   const [activity, setActivity] = useState(restored?.activity ?? 'memory')
   const [sort, setSort] = useState(restored?.sort ?? 'weight')
   const [direction, setDirection] = useState(
@@ -196,6 +216,20 @@ function VocabularyCatalog({
     setPaging({ key: pagingKey, visible: CATALOG_PAGE_SIZE })
     setSwipeMessage(`${activity === 'test' ? 'テスト' : '学習'}の一覧を再表示しました。`)
   }
+
+  // いまの見え方を端末へ保存し続ける。次に開いたとき（アプリを閉じたあとも）ここから始める。
+  useRememberedCatalog(`vocab:${catalogKey}`, (scrollTop) => catalogReturnState({
+    key: catalogKey,
+    activity,
+    sort,
+    direction,
+    filters: { fieldFilter, statusFilter },
+    toolsOpen: sortOpen,
+    visible,
+    dismissedByActivity,
+    scrollTop,
+    pinnedIds: statusSnapshot.ids,
+  }), listRef)
 
   // 語の詳細へ移る前に、いまの見え方を渡して履歴へ残してもらう。
   const openWord = (wordId) => onOpenWord(wordId, catalogReturnState({

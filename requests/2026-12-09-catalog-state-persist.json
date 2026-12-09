@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-09-catalog-state-persist",
+  "title": "一覧を確認の表示状態（隠した行・しぼり込み・見方・表示件数・中断した場所）を、しぼり込み・再表示・リセットの操作をしない限り、出入りしてもアプリを閉じても保つ",
+  "asked": [
+    "一覧で確認を表示すると、毎回表示内容がリセットされるが、任意に一覧を表示・再表示しなければ、表示状態が保持させるようにならないか。これは単語表示等や中断した場所の保持もするものとする。疑問点は私に確認しなさい。",
+    "（質問への回答）対象：全教材の一覧を確認。期間：アプリを閉じても保つ。保つ中身：単語や熟語やコンテンツの全てという意味である。戻す操作：抽出やフィルターの操作や再表示を操作した時やリセット操作をしたときに、所定の結果を表示する。"
+  ],
+  "sessions": [
+    "25b8fecf-e0f3-4c12-8800-f20dc9b52248"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "memory-saved-to-device",
+      "text": "一覧の見え方を端末の保存先（IndexedDB、開けなければ localStorage）に教材の記録とは別に書き、起動時に読み戻す。Set（隠した行）も往復する",
+      "population": "保存の部品 src/lib/catalogMemory.js の保存・読み戻し・崩れた値の扱い",
+      "check": "node --test tests/catalog-memory.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "all-list-screens-keep-state",
+      "text": "一覧を確認のある全画面で、しぼり込み・見方・隠した行・表示件数・開いた項目・スクロール位置が、ほかの画面へ出て入り直しても、ページを読み直しても（アプリを閉じても）保たれる",
+      "population": "一覧を確認のある全12画面：英単語（級・10分野・単語帳）vocabDecks、18教材の記録 myLearning、熟語・構文 phrases、古典単語 kotenList、古典文法 kotenGrammar、古典常識 kotenCulture、漢文3種 kanbunCatalog、社会 socialHome、理科 scienceHome、語源 roots、長文の準備 readingPrep、基礎長文の準備 basicReadingPrep",
+      "check": "node --test tests/catalog-memory-screens.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "reset-operations-give-result",
+      "text": "しぼり込み・並び替えなどの抽出の操作、「一覧を再表示」、リセットの操作をしたときは、今までどおりその操作の結果（隠した行を戻す・表示件数と位置を最初へ）を出し、それを保つ",
+      "population": "全12画面の抽出・再表示の操作（既存のテストの一覧の操作と、新しい画面テストの再表示）",
+      "check": "node --test tests/catalog-memory-screens.test.mjs tests/catalog-memory.test.mjs",
+      "status": "done"
+    }
+  ]
+}
