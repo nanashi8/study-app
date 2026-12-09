@@ -168,6 +168,20 @@ const parseStored = (raw) => {
   }
 }
 
+// 前に書いた物と同じか。zustand の persist は、記録と関係のない状態（画面の移動・一覧のしぼり込みなど）が
+// 変わっても毎回 setItem を呼び、そのたびに全記録（記録がたまると数MB）を書き直していた（2026-12-09）。
+// 保存する記録の項目は、変わっていなければ同じ物のまま渡ってくるので、項目ごとに同じ物なら書かない。
+export function sameStoredValue(previous, next) {
+  if (previous === next) return true
+  if (!previous || !next || typeof previous !== 'object' || typeof next !== 'object') return false
+  if (previous.version !== next.version) return false
+  const a = previous.state
+  const b = next.state
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false
+  const keys = Object.keys(b)
+  return keys.length === Object.keys(a).length && keys.every((key) => a[key] === b[key])
+}
+
 /**
  * ストアの persist に渡す保存先（zustand の PersistStorage：getItem・setItem・removeItem）。
  * env はテストで差し替える（既定はブラウザの window。window の無い Node では保存しない）。
@@ -201,10 +215,15 @@ export function createAppStorage(
   }
 
   if (!indexedDB) {
+    const lastWritten = new Map()
     return {
       backend: local ? 'localStorage' : 'none',
       getItem: (name) => readLocal(local, name),
-      setItem: (name, value) => writeLocal(name, value),
+      setItem: (name, value) => {
+        if (lastWritten.has(name) && sameStoredValue(lastWritten.get(name), value)) return
+        lastWritten.set(name, value)
+        writeLocal(name, value)
+      },
       removeItem: (name) => removeLocal(local, name),
     }
   }
@@ -227,6 +246,41 @@ export function createAppStorage(
   // 書き込みは1つの流れにまとめ、続けて来たら最後の状態だけを書く。
   let pending = null
   let writing = false
+
+  // 書き込みは、押した操作の画面を描いた直後（次のコマのあと）に回す（2026-12-09）。
+  // 記録がたまると全記録が数MBになり、文字にするだけでスマホで数十〜100ms以上かかる。操作の中でそのまま書くと、
+  // 一覧で記録して隠すなどの操作の反応がその分遅れていた。毎回書くことは変わらない（まとめて間引かない）。
+  // 画面が裏へ回る・閉じるときは、待たずにすぐ書く。
+  // 名前ごとに、最後に書いた（書く予定の）物。
+  const lastValues = new Map()
+  let flushScheduled = false
+  const runFlush = () => {
+    flushScheduled = false
+    // 例外も reject も外へ出さない（flush の中で状態に置く）。
+    flush().catch(() => {})
+  }
+  const scheduleFlush = () => {
+    if (flushScheduled) return
+    const raf = typeof env.requestAnimationFrame === 'function' ? env.requestAnimationFrame.bind(env) : null
+    const later = typeof env.setTimeout === 'function' ? env.setTimeout.bind(env) : null
+    if (!raf || !later || env.document?.visibilityState === 'hidden') {
+      runFlush()
+      return
+    }
+    flushScheduled = true
+    raf(() => later(runFlush, 0))
+  }
+  const flushNow = () => {
+    if (flushScheduled) runFlush()
+  }
+  try {
+    env.addEventListener?.('pagehide', flushNow)
+    env.document?.addEventListener?.('visibilitychange', () => {
+      if (env.document.visibilityState === 'hidden') flushNow()
+    })
+  } catch {
+    // 聞けない環境では、描いたあとに書くだけ。
+  }
 
   const flush = async () => {
     if (writing) return
@@ -308,9 +362,12 @@ export function createAppStorage(
     },
     setItem: (name, value) => {
       if (!ready) return undefined
+      // 前に書いた（書く予定の）物と同じなら書かない。
+      const previous = pending?.name === name ? pending.value : lastValues.get(name)
+      if (previous !== undefined && sameStoredValue(previous, value)) return undefined
+      lastValues.set(name, value)
       pending = { name, value }
-      // 例外も reject も外へ出さない（flush の中で状態に置く）。
-      flush().catch(() => {})
+      scheduleFlush()
       return undefined
     },
     removeItem: (name) => {
