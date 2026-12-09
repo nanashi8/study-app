@@ -7,7 +7,7 @@
   "sessions": [
     "a243c54f-0858-42bd-b80b-def91887cd37"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "term-fine-kinds",
@@ -54,7 +54,8 @@
       "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "result": "作業ツリーで npm run audit:all-content が通った（途中で落ちたのは、変えた選択肢・説明に合わせて押し直す記録：中身の監査の書き直しと物理・化学の読み、要点との結びつき、正解の根拠、入試の記録、単元の精査、高校の事項の表、新しい漢字語28語の読みの台帳、漢字のかたまりの台帳、単元をまたぐ年の組、日本語の件数の固定値、語句テストの画面テストのルビの照らし合わせ。どれも読んで直し、押し直した）。検証用の clone で全教材監査を通し、35111536 を main へ push、Deploy to GitHub Pages の run 48318394374 が success。公開版の assets/main-B-GVxgQ5.js に入れかえた選択肢「テオティワカン」が入っていることを確かめた"
     }
   ]
 }
