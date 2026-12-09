@@ -5,6 +5,7 @@ import { recallCatalog } from '../lib/catalogMemory.js'
 import { useRememberedCatalog } from '../lib/useRememberedCatalog.js'
 import { catalogStudyKnows } from '../lib/catalogStudy.js'
 import { useRowCallback } from '../lib/useRowCallback.js'
+import { useProgressiveCount } from '../lib/useProgressiveCount.js'
 import { CatalogListStudySwitch, useCatalogStudy } from '../components/CatalogStudySwitch.jsx'
 import { getLevel } from '../data/levels.js'
 import {
@@ -185,6 +186,8 @@ function VocabularyCatalog({
   const dismissedIds = dismissedByActivity[activity] ?? new Set()
   const remainingRows = vocabularyCatalogRemainingRows(filteredRows, dismissedIds)
   const visibleRows = remainingRows.slice(0, visible)
+  // 次の行を足すときは、1コマに20行ずつ描き足す（一度に80行描くとスクロールが止まる、lib/useProgressiveCount.js）。
+  const drawnCount = useProgressiveCount(visibleRows.length)
   const activityMeta = VOCABULARY_HISTORY_ACTIVITY_META[activity]
     ?? VOCABULARY_HISTORY_ACTIVITY_META.memory
 
@@ -442,7 +445,7 @@ function VocabularyCatalog({
       <CatalogListStudySwitch study={study} />
       <div ref={listRef} className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-3" data-vocab-catalog-list>
         <div className="space-y-2">
-          {visibleRows.map((row) => (
+          {visibleRows.slice(0, drawnCount).map((row) => (
             <VocabularyHistoryRow
               key={row.word.id}
               row={row}

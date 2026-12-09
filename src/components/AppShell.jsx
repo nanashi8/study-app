@@ -102,13 +102,17 @@ export function AppShell({ children, showGlobalMenu = true }) {
   useEffect(() => {
     const scrollArea = scrollAreaRef.current
     if (!scrollArea) return undefined
-    const note = () => {
-      const { screen: current, params } = useStore.getState()
+    // スクロールのたびには位置を読まない（欄を探すと重くなる）。書くとき（止まって少したった・画面を移る）に読む。
+    const readPlace = () => {
       const areas = {}
       for (const area of scrollArea.querySelectorAll('[data-return-scroll]')) {
         areas[area.getAttribute('data-return-scroll')] = area.scrollTop
       }
-      noteCatalogScroll(current, params, { top: scrollArea.scrollTop, areas })
+      return { top: scrollArea.scrollTop, areas }
+    }
+    const note = () => {
+      const { screen: current, params } = useStore.getState()
+      noteCatalogScroll(current, params, readPlace)
     }
     const flush = () => flushCatalogScroll()
     const hidden = () => {

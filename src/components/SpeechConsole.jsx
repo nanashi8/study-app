@@ -302,7 +302,8 @@ export function GlobalSpeechConsole() {
       <div
         data-study-dock
         // 「一覧」の上に開く欄（しぼり込み）を枠の幅で重ねるため、枠を基準にして本文より前に出す。
-        className="relative z-20 flex shrink-0 border-t border-brand-100 bg-white/98 shadow-[0_-10px_30px_-22px_rgba(15,23,42,0.6)] backdrop-blur"
+        // 背景のぼかし（backdrop-blur）は付けない。白98%でぼかしても見た目は変わらず、iPhone でスクロールのたびに下を描き直して重くなる（2026-12-09）。
+        className="relative z-20 flex shrink-0 border-t border-brand-100 bg-white shadow-[0_-10px_30px_-22px_rgba(15,23,42,0.6)]"
       >
         {shared && (
           // 切り替えは左に縦に並べ、見出し1行＋操作1行の高さの中に収める。

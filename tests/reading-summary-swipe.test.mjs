@@ -163,8 +163,11 @@ test('summary-swipe-in-browser: 開発版の画面で、行を左右にスワイ
     }, passage.id)
     const list = `[data-normal-learning-record-list="reading-summary:${passage.id}"]`
     await page.waitForSelector(list, { timeout: 30_000 })
-    const shownIds = await page.$$eval(`${list} [data-learning-record-item]`, (rows) => rows.map((row) => row.getAttribute('data-learning-record-item')))
     const expectedIds = passage.vocab.map(getWord).map((word) => word.id)
+    // 2026-12-09 から、後から増えた行は1コマに20行ずつ描き足す（スクロールが止まらないように、
+    // requests/2026-12-09-catalog-scroll-jank.json）。全語が描き終わってから数える。
+    await page.waitForFunction(([selector, count]) => document.querySelectorAll(selector).length >= count, [`${list} [data-learning-record-item]`, expectedIds.length], { timeout: 10_000 }).catch(() => {})
+    const shownIds = await page.$$eval(`${list} [data-learning-record-item]`, (rows) => rows.map((row) => row.getAttribute('data-learning-record-item')))
     assert.deepEqual(shownIds, expectedIds, `${passage.id}: 全語を元の順に並べる`)
     // 全行で、級の印は行（button）の中、発音・単語帳のボタンはカードの枠の中にあり、行の下には何も出さない。
     const placement = await page.$$eval(`${list} [data-normal-learning-record-row-container]`, (containers) => containers.map((container) => {

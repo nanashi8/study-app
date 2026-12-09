@@ -23,6 +23,7 @@ import { registerCatalogRecordList } from '../lib/studyDock.js'
 import { CatalogListStudySwitch, useCatalogStudy } from './CatalogStudySwitch.jsx'
 import { catalogStudyKnows } from '../lib/catalogStudy.js'
 import { useRowCallback } from '../lib/useRowCallback.js'
+import { useProgressiveCount } from '../lib/useProgressiveCount.js'
 
 const DEFAULT_PAGE_SIZE = 80
 const NO_ROWS = new Set()
@@ -143,6 +144,8 @@ export function NormalLearningRecordList({
   const pagingKey = pagingKeyFor(activity, itemKey, pageSize)
   const visible = listState.shown?.key === pagingKey ? listState.shown.count : pageSize
   const visibleRows = remainingRows.slice(0, visible)
+  // 次の行を足すときは、1コマに20行ずつ描き足す（一度に80行描くとスクロールが止まる、lib/useProgressiveCount.js）。
+  const drawnCount = useProgressiveCount(visibleRows.length)
   const activityMeta = VOCABULARY_HISTORY_ACTIVITY_META[activity]
     ?? VOCABULARY_HISTORY_ACTIVITY_META.memory
 
@@ -275,9 +278,10 @@ export function NormalLearningRecordList({
         </>
       ) : dock.catalogTools && typeof window !== 'undefined' ? null : (
         // タブと件数の行は、スクロールしても見えるように見出しの下へ貼りつける。数は記録のたびに変わる。
+        // 一覧がこの下を通るので、背景のぼかしは付けない（iPhone でスクロールのたびに描き直して重くなる、2026-12-09）。
         <div
           ref={stickyRef}
-          className="sticky z-10 -mx-1 space-y-2 bg-paper/95 px-1 pb-1.5 pt-1 backdrop-blur"
+          className="sticky z-10 -mx-1 space-y-2 bg-paper px-1 pb-1.5 pt-1"
           style={{ top: stickyTop }}
           data-normal-learning-record-sticky
         >
@@ -297,7 +301,7 @@ export function NormalLearningRecordList({
       <p className="sr-only" aria-live="polite" data-normal-learning-record-message>{message}</p>
 
       <div className="space-y-2" data-normal-learning-record-rows>
-        {visibleRows.map((row) => (
+        {visibleRows.slice(0, drawnCount).map((row) => (
           <div
             key={row.id}
             data-normal-learning-record-row-container={row.id}

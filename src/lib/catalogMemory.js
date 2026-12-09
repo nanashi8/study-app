@@ -213,10 +213,14 @@ export function flushCatalogScroll() {
   scrollTimer = null
   const pending = pendingScroll
   pendingScroll = null
-  if (pending) rememberCatalogScroll(pending.screen, pending.params, pending.top)
+  // 位置は書くときに読む（place に読む関数を渡したとき）。
+  if (pending) rememberCatalogScroll(pending.screen, pending.params, typeof pending.top === 'function' ? pending.top() : pending.top)
 }
 
-/** main がスクロールしたときに呼ぶ。一覧を置き直している間は控えない（置く前の位置で上書きしない）。 */
+/**
+ * main がスクロールしたときに呼ぶ。一覧を置き直している間は控えない（置く前の位置で上書きしない）。
+ * place は位置か、位置を読む関数（スクロールのたびに読まず、書くときに読む）。
+ */
 export function noteCatalogScroll(screen, params, place) {
   if (requestedTop !== null || params?.view !== LIST_VIEW || !catalogScreenKey(screen, params)) return
   pendingScroll = { screen, params, top: place }

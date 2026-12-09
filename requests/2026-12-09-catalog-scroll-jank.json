@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-09-catalog-scroll-jank",
+  "title": "一覧で確認のスクロールが重くカクつく原因を調べて直す",
+  "asked": [
+    "一覧で確認のスクロールが重くてカクツクが？"
+  ],
+  "sessions": [
+    "25b8fecf-e0f3-4c12-8800-f20dc9b52248"
+  ],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "measure-scroll-frames",
+      "text": "スクロールを全12画面で再現し（Chromium で CPU 4倍遅くした指のスクロール、WebKit でホイール）、スクロール中のコマの時間・一番下で行を足す処理・描画の層・ぼかし・スクロールのたびの処理を測って原因を特定する",
+      "population": "一覧を確認のある全12画面",
+      "check": "node --test tests/catalog-scroll.test.mjs",
+      "status": "done",
+      "result": "机の上のブラウザでは、なぞるスクロールそのもののコマ落ちは出なかった（Chromium 1コマ最大32ms・WebKit 最大19ms、直す前の英単語5級で1回36ms）。原因は4つ：(1) 動かしていない行にも translate3d を付けて行ごとに描画の層を作る（Chromium で 32→10 枚、iPhone の Safari は全行が層になる）(2) 一覧の上の件数の欄と画面下部の枠の背景のぼかし (3) 一番下で次の80行を一度に描き 98〜302ms 止まる (4) スクロールのたびに画面の中の欄を探して位置を読む"
+    },
+    {
+      "id": "fix-scroll-jank",
+      "text": "4つを直し（動かしている行だけ transform・ぼかしを外す・20行ずつ描き足す・位置は書くときだけ読む）、テストで守る",
+      "population": "全12画面",
+      "check": "node --test tests/catalog-scroll.test.mjs",
+      "status": "done",
+      "result": "一番下で行を足すときの一番長い処理：英単語5級 187→69ms、18教材 181→74ms、熟語 151→54ms、古典単語 156→57ms、古典文法 98→0ms、漢語 298→83ms、社会 205→62ms、理科 177→63ms、語源 141→0ms（CPU 4倍遅くした Chromium の開発版）。描画の層は古典単語の一覧で 32→10 枚。iPhone の実機では測っていない。行の指の受け取り（横に引くと決まった指の縦スクロールを止めるため touchmove を passive にしていない）は、スワイプの確かさのために残した"
+    }
+  ]
+}

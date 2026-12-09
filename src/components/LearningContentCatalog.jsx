@@ -6,6 +6,7 @@ import { recallCatalog } from '../lib/catalogMemory.js'
 import { useRememberedCatalog } from '../lib/useRememberedCatalog.js'
 import { catalogStudyKnows } from '../lib/catalogStudy.js'
 import { useRowCallback } from '../lib/useRowCallback.js'
+import { useProgressiveCount } from '../lib/useProgressiveCount.js'
 import { CatalogListStudySwitch, useCatalogStudy } from './CatalogStudySwitch.jsx'
 import { selectProgressState } from '../lib/progressCode.js'
 import { LEARNING_CONTENTS } from '../lib/learningContentProgress.js'
@@ -38,6 +39,7 @@ import {
   LearningRecordRow,
   VOCABULARY_HISTORY_ACTIVITY_META,
   VocabularyHistoryRow,
+  swipeStyle,
 } from './VocabularyHistoryRow.jsx'
 import { LoadMoreButton } from './LoadMoreButton.jsx'
 
@@ -155,7 +157,7 @@ function CatalogItemRow({
             ? 'border-brand-400 bg-brand-50 ring-1 ring-brand-300'
             : 'border-slate-200 active:bg-brand-50/60',
         )}
-        style={{ transform: `translate3d(${swipeOffset}px, 0, 0)` }}
+        style={swipeStyle(swipeOffset)}
         data-learning-catalog-item={row.id}
         data-review-priority={row.priority}
         data-learning-catalog-registered={row.registered || undefined}
@@ -302,6 +304,8 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
     ? vocabularyCatalogRemainingRows(filteredRows, dismissedReviewIds)
     : filteredRows
   const visibleRows = remainingRows.slice(0, visible)
+  // 次の行を足すときは、1コマに20行ずつ描き足す（一度に80行描くとスクロールが止まる、lib/useProgressiveCount.js）。
+  const drawnCount = useProgressiveCount(visibleRows.length)
   const dueRows = filteredRows.filter((row) => row.needsReview)
   const selectedRows = rows.filter((row) => selectedIds.has(row.id))
   const recordActivityMeta = VOCABULARY_HISTORY_ACTIVITY_META[recordActivity]
@@ -730,7 +734,7 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
         </div>
         )}
         <div className="space-y-2">
-          {visibleRows.map((row) => supportsDirectReview ? (
+          {visibleRows.slice(0, drawnCount).map((row) => supportsDirectReview ? (
             isVocabulary ? <VocabularyHistoryRow
               key={row.id}
               row={row}

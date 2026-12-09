@@ -27,6 +27,10 @@ export const VOCABULARY_HISTORY_ACTIVITY_META = Object.freeze({
   },
 })
 
+// 横に引いている間だけ行を動かす。動かしていない行に transform（translate3d）を付けると、
+// iPhone の Safari が行ごとに描画の層を作り（表示中の80行で160枚ほど）、一覧のスクロールが重くカクついた（2026-12-09）。
+export const swipeStyle = (offset) => (offset ? { transform: `translate3d(${offset}px, 0, 0)` } : undefined)
+
 const RESULT_META = Object.freeze({
   unlearned: { label: '学習前', symbol: '−', className: 'bg-slate-100 text-slate-500' },
   learned: { label: '覚えた', symbol: '✓', className: 'bg-emerald-50 text-emerald-700' },
@@ -198,7 +202,7 @@ export const LearningRecordRow = memo(function LearningRecordRow({
           'relative block min-h-20 w-full touch-pan-y rounded-xl border border-slate-200 bg-white px-3 py-3 text-left outline-none transition-[background-color,border-color,box-shadow,transform] focus-visible:border-brand-400 focus-visible:ring-2 focus-visible:ring-brand-200',
           swipeOffset ? 'duration-0' : 'duration-200',
         )}
-        style={{ transform: `translate3d(${swipeOffset}px, 0, 0)` }}
+        style={swipeStyle(swipeOffset)}
         data-vocabulary-history-word={id}
         data-vocab-catalog-word={id}
         data-vocab-catalog-activity={activity}
@@ -274,7 +278,7 @@ export const LearningRecordRow = memo(function LearningRecordRow({
             actionsTop ? 'top-1.5' : 'bottom-1',
             swipeOffset ? 'duration-0' : 'duration-200',
           )}
-          style={{ transform: `translate3d(${swipeOffset}px, 0, 0)` }}
+          style={swipeStyle(swipeOffset)}
           data-learning-record-actions={id}
         >
           {actions}
