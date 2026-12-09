@@ -12,6 +12,9 @@
 // 2026-12-04 利用者「全教科の、黒塗りする部分の黒塗り前を赤塗りで統一してしなさい。」（requests/2026-12-04-high-school-common-test-expand.json の red-unified）
 // から、黒塗りの前の隠す箇所と、押して見えた箇所が、どれも同じ赤い字（下線・下地なし）であることも確かめる。2026-12-04 の利用者「赤字ではなく黒字で背景を赤色にできないか？赤色でマーカーしているみたいに。」で、黒い字に赤いマーカー（下線なし）に変えた（requests/2026-12-04-subject-mask-red-marker.json）。
 // 2026-12-04、高校の物理の全32単元も同じように確かめる（あわせて273単元）。同じ日、化学の全32単元も足した（あわせて305単元。requests/2026-12-04-high-school-common-test-100.json の blackout-quality）。
+// 2026-12-09 利用者「黒塗りで確かめるを、画面下部のコントロールに入れて、画面をスクロールしても切り替えられるようにしなさい。」
+// （requests/2026-12-09-subject-mask-in-dock.json の mask-all-units-via-dock）から、黒塗りの切り替え・全部見る・全部隠すは
+// 下部の枠の「黒塗り」にあり、本文をいちばん下までスクロールしたあとも見えていて、ほかの物に覆われずに押せることも確かめる。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { startSubjectScreens } from './subject-screen-harness.mjs'
@@ -28,6 +31,27 @@ after(async () => {
 })
 
 const screenOf = (unit) => (unit.subject === 'science' ? 'scienceUnit' : 'socialUnit')
+
+// 本文をいちばん下までスクロールし、下部の枠の黒塗りの操作が画面の中に見えていて、真ん中を押すとその操作に当たるか。
+const scrollToEndAndFindDockControls = () => screens.page.evaluate(() => {
+  const section = document.querySelector('[data-subject-unit-points]')
+  for (let node = section.parentElement; node; node = node.parentElement) {
+    if (node.scrollHeight > node.clientHeight + 1 && ['auto', 'scroll'].includes(getComputedStyle(node).overflowY)) node.scrollTop = node.scrollHeight
+  }
+  const problems = []
+  for (const name of ['data-subject-mask-toggle', 'data-subject-mask-show-all', 'data-subject-mask-hide-all']) {
+    const found = document.querySelectorAll(`[${name}]`)
+    if (found.length !== 1) { problems.push(`${name} が ${found.length} 個`); continue }
+    const button = found[0]
+    if (!button.closest('[data-study-dock-panel="mask"]')) problems.push(`${name} が下部の枠の「黒塗り」にない`)
+    const rect = button.getBoundingClientRect()
+    if (rect.top < 0 || rect.bottom > window.innerHeight || rect.left < 0 || rect.right > window.innerWidth) problems.push(`${name} が画面の外`)
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
+    if (!hit || !button.contains(hit)) problems.push(`${name} がほかの物に覆われている`)
+  }
+  const scrolled = [...document.querySelectorAll('*')].some((node) => node.contains(section) && node.scrollTop > 0)
+  return { problems, scrolled }
+})
 
 const pointsState = () => screens.page.evaluate(() => {
   const section = document.querySelector('[data-subject-unit-points]')
@@ -52,11 +76,12 @@ const pointsState = () => screens.page.evaluate(() => {
   }
 })
 
-test('中学102単元と高校の社会139単元・物理32単元・化学32単元の要点で、黒塗りする箇所は黒塗りの前も見えたときも黒い字に赤いマーカーで、黒塗り・押して見る・もう一度押して隠す・全部見る・全部隠すが働き、375pxではみ出さない', { timeout: 30 * 60_000 }, async () => {
+test('中学102単元と高校の社会139単元・物理32単元・化学32単元の要点で、いちばん下までスクロールしても下部の枠の「黒塗り」の操作が見えて押せ、黒塗りする箇所は黒塗りの前も見えたときも黒い字に赤いマーカーで、黒塗り・押して見る・もう一度押して隠す・全部見る・全部隠すが働き、375pxではみ出さない', { timeout: 30 * 60_000 }, async () => {
   const units = maskUnits()
   assert.equal(units.length, 305)
   const { page, open, settle, overflow } = screens
   const problems = []
+  let scrolledUnits = 0
   for (const unit of units) {
     await open(screenOf(unit), { unitId: unit.id })
     const plain = await pointsState()
@@ -64,6 +89,10 @@ test('中学102単元と高校の社会139単元・物理32単元・化学32単�
     if (plain.notMarker) problems.push(`${unit.id}: 黒塗りの前の隠す箇所 ${plain.notMarker} か所が黒い字に赤いマーカーでない`)
     if (plain.masks) problems.push(`${unit.id}: 黒塗りの前から隠れている`)
 
+    // 本文をいちばん下までスクロールしてから、下部の枠で黒塗りにする。
+    const dock = await scrollToEndAndFindDockControls()
+    problems.push(...dock.problems.map((problem) => `${unit.id}: いちばん下までスクロールしたとき、${problem}`))
+    if (dock.scrolled) scrolledUnits += 1
     await page.click('[data-subject-mask-toggle]')
     await settle()
     const masked = await pointsState()
@@ -99,4 +128,6 @@ test('中学102単元と高校の社会139単元・物理32単元・化学32単�
     if (back.masks || back.open !== plain.open) problems.push(`${unit.id}: 黒塗りを切ってももとにもどらない`)
   }
   assert.deepEqual(problems, [])
+  // スクロールして確かめたこと（要点が画面より長い単元が、実際に下まで送られた）。
+  assert.ok(scrolledUnits >= units.length * 0.9, `スクロールできた単元が ${scrolledUnits}/${units.length}`)
 })

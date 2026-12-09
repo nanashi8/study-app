@@ -264,7 +264,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、長文の入口のカードの準備・本文のボタンと語数・項目数の表示をなくし、④文型を押して開く形（札・押す案内）にして 11 減り 19119
   // （requests/2026-12-08-reading-svoc-rows.json）。
   // 2026-12-08、一覧を確認の操作を画面下部の枠の「一覧」へまとめ（表示中・一覧の表示としぼり込み・閉じる）、英単語・熟語の行に語源・ポイントの印を足して 19129（requests/2026-12-08-catalog-tools-dock.json）。
-  assert.equal(result.learnerJapaneseEntries, 19129)
+  // 2026-12-09、社会・理科の単元の要点の黒塗りの操作を画面下部の枠の「黒塗り」へ移し（欄の名前・切り替えの名前・黒塗りの前の案内）、19133（requests/2026-12-09-subject-mask-in-dock.json）。
+  assert.equal(result.learnerJapaneseEntries, 19133)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -300,7 +301,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、並び替えの並べる欄の案内で 14164（同じ依頼台帳）。
   // 2026-12-08、同じ変更で 1 減り 14163（requests/2026-12-08-reading-svoc-rows.json）。
   // 2026-12-08、同じ変更で 14168（requests/2026-12-08-catalog-tools-dock.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14168)
+  // 2026-12-09、要点の黒塗りの操作を画面下部の枠の「黒塗り」へ移して、重複なしが 14168 から 14171 になった（requests/2026-12-09-subject-mask-in-dock.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14171)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -422,7 +424,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、並び替えの並べる欄の案内で 1 増えた（同じ依頼台帳）。
   // 2026-12-08、長文の入口のボタンと数の表示をなくし、④文型を押して開く形にして 11 減った（requests/2026-12-08-reading-svoc-rows.json）。
   // 2026-12-08、一覧を確認の操作を画面下部の枠へまとめ、英単語・熟語の行に語源の印を足して 10 増えた（requests/2026-12-08-catalog-tools-dock.json）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10)
+  // 2026-12-09、要点の黒塗りの操作を画面下部の枠の「黒塗り」へ移し、欄の名前・案内とテストの文で 4 増えた（requests/2026-12-09-subject-mask-in-dock.json）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4)
   assert.equal(result.issues.length, 0)
 })
 

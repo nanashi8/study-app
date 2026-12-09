@@ -51,6 +51,12 @@ overlay() {
     cp "$REPO/$file" "$file"
     return
   fi
+  # 手元の HEAD の版が origin の最新と同じなら、origin では変わっていないので作業ツリーの版をそのまま写す。
+  # 過去の版から元を選ぶと、作業ツリーの書き換えが偶然昔の版に似ていたとき、古い版を元にしてぶつかったと誤る（2026-12-09）。
+  if git -C "$REPO" show "HEAD:$file" 2>/dev/null | cmp -s - "$file"; then
+    cp "$REPO/$file" "$file"
+    return
+  fi
   local candidate best found=0 bestDistance=999999999 distance
   candidate=$(mktemp)
   best=$(mktemp)

@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-09-subject-mask-in-dock",
+  "title": "社会・理科の単元の要点の「黒塗りで確かめる」を画面下部の枠へ移し、スクロールしても切り替えられるようにする",
+  "asked": [
+    "黒塗りで確かめるを、画面下部のコントロールに入れて、画面をスクロールしても切り替えられるようにしなさい。"
+  ],
+  "sessions": [
+    "8431b3dd-f9bb-462a-a564-5b16fdda9ac1"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "mask-dock-panel",
+      "text": "下部の枠に「黒塗り」の欄があり、黒塗りの切り替え・全部見る・全部隠す・案内がそこにある。要点の見出しの横からは消える。ほかの欄（段・一覧・音声・出題・単語帳）との組み合わせでも左の切り替えで選べ、高さは見出し1行＋操作1行に収まる",
+      "population": "下部の枠の欄の全組み合わせ（6種の有無の63通り）と、黒塗りの欄を出す部品",
+      "check": "node --test tests/bottom-dock.test.mjs tests/subject-mask-dock.test.mjs",
+      "status": "done",
+      "progress": "欄の組み合わせ63通りを全部確かめた。黒塗りの欄は単元の要点が開いている間だけ出て、単語帳と並ぶときは左の切り替えの先頭に「黒塗り」。要点の見出しの横のボタンは消した"
+    },
+    {
+      "id": "mask-all-units-via-dock",
+      "text": "要点のある全単元のページで、下部の枠の切り替えで黒塗り・押して見る・全部見る・全部隠す・もとにもどすが働き、本文をいちばん下までスクロールしても下部の枠の切り替えが見えて押せる",
+      "population": "要点のある全単元 305単元（中学の社会・理科102、高校の社会139、物理32、化学32）",
+      "check": "node --test tests/subject-point-blackout-screen.test.mjs",
+      "status": "done",
+      "progress": "305単元中305単元で、本文をいちばん下までスクロールしたあとも下部の枠の黒塗り・全部見る・全部隠すが画面の中にあり覆われずに押せ、黒塗り・1か所見る・隠す・全部見る・全部隠す・もとにもどすが働いた"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ],
+  "notes": [
+    "公開の道具 scripts/ship-from-clone.sh が、origin と手元の HEAD が同じなのに古い版を元に選んで「両方で変わっていて重ならない」と誤って止まった。手元の HEAD の版が origin の最新と同じならそのまま写すように直した"
+  ]
+}

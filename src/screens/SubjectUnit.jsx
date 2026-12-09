@@ -1,4 +1,5 @@
-import { memo, useCallback, useMemo, useState } from 'react'
+import { memo, useCallback, useLayoutEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useScreenParam, useStore } from '../store/useStore.js'
 import {
   PRACTICE_KINDS,
@@ -22,6 +23,8 @@ import { SubjectMaskedText } from '../components/SubjectMaskedText.jsx'
 import { SubjectText } from '../components/SubjectText.jsx'
 import { maskSegments, pointHeadingMarks } from '../lib/subjectPointMask.js'
 import { WordBookButton } from '../components/WordListSheet.jsx'
+import { useStudyDock } from '../components/WordBookSlot.jsx'
+import { registerSubjectMask } from '../lib/studyDock.js'
 import { Button, Card, Chip } from '../components/ui.jsx'
 import { ArrowRight, BookOpen, Cards, Target } from '../components/Icons.jsx'
 
@@ -80,29 +83,43 @@ function SubjectPoints({ unit, book }) {
   }
   const maskProps = { terms: termNames, masked, revealed, onToggle: toggleReveal }
 
-  return (
-    <section className="space-y-3" aria-label="要点" data-subject-unit-points>
-      <div className="flex items-center gap-2 px-1">
-        <h2 className="flex-1 font-display text-base font-extrabold text-ink/80">要点</h2>
+  // 黒塗りの切り替え・全部見る・全部隠すは、画面下部の枠の「黒塗り」の欄へ描く（2026-12-09、requests/2026-12-09-subject-mask-in-dock.json）。
+  // 本文をどこまでスクロールしても、下部の枠から切り替えられる。枠のないサーバー描画（テスト）では、要点の見出しの下にそのまま描く。
+  const dock = useStudyDock()
+  useLayoutEffect(() => registerSubjectMask(), [])
+  const toolButton = 'min-h-9 shrink-0 rounded-full border border-ink/15 bg-white px-2.5 text-[11px] font-extrabold text-ink/70 disabled:opacity-40'
+  const controls = (
+    <section aria-label="要点の黒塗り" className="px-2 py-1" data-subject-mask-dock>
+      {/* 1段目：いまの見え方と案内。 */}
+      <p className="mb-1 flex min-h-8 items-center truncate text-[11px] font-bold leading-snug text-ink/55" data-subject-mask-hint>
+        {masked ? '黒い所を押すと見えます。もう一度押すと隠れます。' : '要点の重要語句を黒塗りにして確かめます。'}
+      </p>
+      {/* 2段目：黒塗りの切り替えと、全部見る・全部隠す。 */}
+      <div className="flex min-h-11 items-center gap-1.5" data-subject-mask-tools>
         <button
           type="button"
           onClick={() => setMaskMode(!masked)}
           aria-pressed={masked}
           className={masked
-            ? 'rounded-full bg-ink px-3 py-1.5 text-xs font-extrabold text-white'
-            : 'rounded-full border border-ink/15 bg-white px-3 py-1.5 text-xs font-extrabold text-ink/75'}
+            ? 'min-h-9 flex-1 rounded-full bg-ink px-3 text-xs font-extrabold text-white'
+            : 'min-h-9 flex-1 rounded-full border border-ink/15 bg-white px-3 text-xs font-extrabold text-ink/75'}
           data-subject-mask-toggle
         >
           {masked ? '黒塗り：オン' : '黒塗りで確かめる'}
         </button>
+        <button type="button" disabled={!masked} onClick={() => setRevealed(new Set(maskKeys))} className={toolButton} data-subject-mask-show-all>全部見る</button>
+        <button type="button" disabled={!masked} onClick={() => setRevealed(new Set())} className={toolButton} data-subject-mask-hide-all>全部隠す</button>
       </div>
-      {masked && (
-        <div className="flex items-center gap-2 px-1" data-subject-mask-tools>
-          <span className="flex-1 text-[11px] font-bold leading-snug text-ink/55">{'黒い所を押すと見えます。もう一度押すと隠れます。'}</span>
-          <button type="button" onClick={() => setRevealed(new Set(maskKeys))} className="rounded-full border border-ink/15 bg-white px-2.5 py-1 text-[11px] font-extrabold text-ink/70" data-subject-mask-show-all>全部見る</button>
-          <button type="button" onClick={() => setRevealed(new Set())} className="rounded-full border border-ink/15 bg-white px-2.5 py-1 text-[11px] font-extrabold text-ink/70" data-subject-mask-hide-all>全部隠す</button>
-        </div>
-      )}
+    </section>
+  )
+  const dockedControls = dock.subjectMaskSlot
+    ? createPortal(controls, dock.subjectMaskSlot)
+    : (typeof window === 'undefined' ? controls : null)
+
+  return (
+    <section className="space-y-3" aria-label="要点" data-subject-unit-points>
+      <h2 className="px-1 font-display text-base font-extrabold text-ink/80">要点</h2>
+      {dockedControls}
       {unit.points.map((point, index) => (
         <Card key={point.heading} className="p-4" data-subject-point={index + 1}>
           <h3 className="flex items-start gap-2 font-display text-base font-extrabold leading-snug text-ink">

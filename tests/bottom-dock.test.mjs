@@ -908,26 +908,19 @@ test('単語帳ボタンは登録先に入れる：押すと入れ、もう一�
   assert.match(slot, /const result = useStore\.getState\(\)\.toggleWordBookSlot\(pending\.refs\)/)
 })
 
-test('下部の枠：長文の段・一覧・読み上げ・出題・単語帳の使えるものを左の縦の切り替えで選び、どれも見出し1行＋操作1行に収める', () => {
-  // 31通りの組み合わせ。並びは 長文の段→一覧→読み上げ→出題→単語帳（長文の段は 2026-12-07、requests/2026-12-07-reading-steps-in-dock.json。
-  // 一覧は 2026-12-08、requests/2026-12-08-catalog-tools-dock.json）。
-  assert.deepEqual(STUDY_DOCK_PANELS, ['steps', 'list', 'speech', 'mix', 'book'])
+test('下部の枠：長文の段・一覧・黒塗り・読み上げ・出題・単語帳の使えるものを左の縦の切り替えで選び、どれも見出し1行＋操作1行に収める', () => {
+  // 63通りの組み合わせ。並びは 長文の段→一覧→黒塗り→読み上げ→出題→単語帳（長文の段は 2026-12-07、requests/2026-12-07-reading-steps-in-dock.json。
+  // 一覧は 2026-12-08、requests/2026-12-08-catalog-tools-dock.json。黒塗りは 2026-12-09、requests/2026-12-09-subject-mask-in-dock.json）。
+  assert.deepEqual(STUDY_DOCK_PANELS, ['steps', 'list', 'mask', 'speech', 'mix', 'book'])
   const combos = []
-  for (const steps of [false, true]) {
-    for (const list of [false, true]) {
-      for (const speechVisible of [false, true]) {
-        for (const mix of [false, true]) {
-          for (const book of [false, true]) {
-            const panels = studyDockPanels({ speechVisible, mixContext: mix ? {} : null, wordBookButtons: book ? 1 : 0, readingSteps: steps ? 1 : 0, catalogTools: list ? 1 : 0 })
-            const expected = STUDY_DOCK_PANELS.filter((panel) => ({ steps, list, speech: speechVisible, mix, book })[panel])
-            assert.deepEqual(panels, expected)
-            if (panels.length) combos.push(panels)
-          }
-        }
-      }
-    }
+  for (let bits = 0; bits < 64; bits += 1) {
+    const [steps, list, mask, speechVisible, mix, book] = [0, 1, 2, 3, 4, 5].map((at) => Boolean(bits & (1 << at)))
+    const panels = studyDockPanels({ speechVisible, mixContext: mix ? {} : null, wordBookButtons: book ? 1 : 0, readingSteps: steps ? 1 : 0, catalogTools: list ? 1 : 0, subjectMask: mask ? 1 : 0 })
+    const expected = STUDY_DOCK_PANELS.filter((panel) => ({ steps, list, mask, speech: speechVisible, mix, book })[panel])
+    assert.deepEqual(panels, expected)
+    if (panels.length) combos.push(panels)
   }
-  assert.equal(combos.length, 31)
+  assert.equal(combos.length, 63)
   for (const panels of combos) {
     // はじめは並びの先頭。自分で選んだもの、単語帳ボタンの結果（単語帳）を優先する。
     assert.equal(studyDockShowing(panels), panels[0])

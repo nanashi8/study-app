@@ -302,7 +302,7 @@ test('画面下部の同じ枠で、読み上げ・出題バランス・単語�
   assert.match(dock, /mix: Object\.freeze\(\{ label: '出題', name: '出題バランス' \}\)/)
   assert.match(dock, /book: Object\.freeze\(\{ label: '単語帳', name: '単語帳の登録先' \}\)/)
   assert.match(dock, /const mix = studyMixContext\(screen, params\)/)
-  assert.match(dock, /studyDockPanels\(\{\n\s*speechVisible: state\.visible,\n\s*mixContext: mix,\n\s*wordBookButtons: dock\.wordBookButtons,\n\s*readingSteps: dock\.readingSteps,\n\s*catalogTools: dock\.catalogTools,\n\s*\}\)/)
+  assert.match(dock, /studyDockPanels\(\{\n\s*speechVisible: state\.visible,\n\s*mixContext: mix,\n\s*wordBookButtons: dock\.wordBookButtons,\n\s*readingSteps: dock\.readingSteps,\n\s*catalogTools: dock\.catalogTools,\n\s*subjectMask: dock\.subjectMask,\n\s*\}\)/)
   // 英語の長文の①〜⑥の切り替え（2026-12-07）も同じ枠の「段」に出す。
   assert.match(dock, /steps: Object\.freeze\(\{ label: '段', name: '長文の段の切り替え' \}\)/)
   // どれも使えない画面では何も出さない（単語帳の設定の窓だけは開けるように置く）。

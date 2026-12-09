@@ -28,6 +28,7 @@ import {
   setCatalogSheetSlot,
   setCatalogSlot,
   setReadingStepsSlot,
+  setSubjectMaskSlot,
   studyDockPanels,
   studyDockShowing,
 } from '../lib/studyDock.js'
@@ -171,6 +172,7 @@ export function SpeechConsole({ state, onRateChange, onRangeChange = null, range
 const DOCK_PANELS = Object.freeze({
   steps: Object.freeze({ label: '段', name: '長文の段の切り替え' }),
   list: Object.freeze({ label: '一覧', name: '一覧の表示としぼり込み' }),
+  mask: Object.freeze({ label: '黒塗り', name: '要点の黒塗り' }),
   speech: Object.freeze({ label: '音声', name: '読み上げ' }),
   mix: Object.freeze({ label: '出題', name: '出題バランス' }),
   book: Object.freeze({ label: '単語帳', name: '単語帳の登録先' }),
@@ -183,6 +185,7 @@ const BOOK_NOTICE_MS = 4000
  * 2つ以上あれば、左の縦の切り替えで選ぶ（切り替えだけの段は作らない）。どれも見出し1行＋操作1行で、
  * 同じマスに重ねて見えていないものを隠すので、切り替えても枠の高さは上下しない。
  *   一覧     … 一覧を確認の画面。記録の切替・件数・しぼり込みボタンを置き、しぼり込みなどは枠の上に開く
+ *   黒塗り   … 社会・理科の単元のページ。要点の黒塗りの切り替え・全部見る・全部隠す
  *   読み上げ … 読み上げ列があるとき（英単語・熟語・構文の暗記カードは、カードを出しているあいだずっと）
  *   出題     … 暗記・テストの全29画面（studyMixContext）
  *   単語帳   … 単語帳ボタンが画面に出ているとき。単語帳の設定（登録先を選ぶ窓）もここから開く
@@ -242,6 +245,7 @@ export function GlobalSpeechConsole() {
     wordBookButtons: dock.wordBookButtons,
     readingSteps: dock.readingSteps,
     catalogTools: dock.catalogTools,
+    subjectMask: dock.subjectMask,
   })
   const sheet = <WordBookSlotSheet />
   if (!panels.length) return sheet
@@ -275,6 +279,9 @@ export function GlobalSpeechConsole() {
     if (id === 'steps') return <div ref={setReadingStepsSlot} data-reading-steps-slot />
     // 一覧を確認の記録の切替・件数・しぼり込みボタン。一覧の画面がこの欄へ描く（CatalogTools.jsx）。
     // しぼり込み・並び替え・見方の切替は、枠のすぐ上に開く欄へ描く。「一覧」を前に出していないときは、この欄と一緒に隠れる。
+    // 社会・理科の単元の要点の黒塗りの切り替え・全部見る・全部隠す。単元のページがこの欄へ描く（SubjectUnit.jsx）。
+    // 本文をどこまでスクロールしても、ここから切り替えられる。
+    if (id === 'mask') return <div ref={setSubjectMaskSlot} data-subject-mask-slot />
     if (id === 'list') {
       return (
         <>
