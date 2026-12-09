@@ -4,6 +4,7 @@ import { catalogReturnState, readCatalogReturnState } from '../lib/catalogReturn
 import { recallCatalog } from '../lib/catalogMemory.js'
 import { useRememberedCatalog } from '../lib/useRememberedCatalog.js'
 import { catalogStudyKnows } from '../lib/catalogStudy.js'
+import { useRowCallback } from '../lib/useRowCallback.js'
 import { CatalogListStudySwitch, useCatalogStudy } from '../components/CatalogStudySwitch.jsx'
 import { getLevel } from '../data/levels.js'
 import {
@@ -239,6 +240,12 @@ function VocabularyCatalog({
     },
   })
 
+  // 行に渡す操作は、行ごとに変わらない関数にする（行の memo が効くように、lib/useRowCallback.js）。
+  const swipeFor = useRowCallback((row, swipeDirection) => handleSwipe(row, swipeDirection))
+  const openFor = useRowCallback((row) => {
+    if (!study.open(row.word.id)) openWord(row.word.id)
+  })
+
   // いまの見え方を端末へ保存し続ける。次に開いたとき（アプリを閉じたあとも）ここから始める。
   useRememberedCatalog(`vocab:${catalogKey}`, (scrollTop) => catalogReturnState({
     key: catalogKey,
@@ -440,11 +447,9 @@ function VocabularyCatalog({
               key={row.word.id}
               row={row}
               activity={activity}
-              onSwipe={(swipeDirection) => handleSwipe(row, swipeDirection)}
+              onSwipe={swipeFor(row)}
               // 行を押すと、この一覧の並びでその語から暗記を開く。教材にない語（自作の単語など）は今の詳細のまま。
-              onOpen={() => {
-                if (!study.open(row.word.id)) openWord(row.word.id)
-              }}
+              onOpen={openFor(row)}
               openLabel={catalogStudyKnows('vocab', row.word.id) ? `${row.word.word}から暗記する` : undefined}
               openHint={catalogStudyKnows('vocab', row.word.id) ? '暗記' : undefined}
             />

@@ -1109,7 +1109,15 @@ function ResetCompletePanel({ status, resetGroupIds, onRetry, onHome, onMenu }) 
   )
 }
 
+// メニューは開いているときだけ中身を作る（2026-12-09）。閉じている間も、記録が1つ変わるたびに
+// 全教材の記録を読み、進み具合と学習力を集計し直していて、一覧の記録などの操作が重くなっていた。
+// 閉じた欄は何も描かない（Sheet が null を返す）ので、見た目は変わらない。開き直すと最初の画面から。
 export function SpeechSettingsSheet() {
+  const open = useStore((state) => state.speechSettingsOpen)
+  return open ? <SpeechSettingsSheetBody /> : null
+}
+
+function SpeechSettingsSheetBody() {
   const open = useStore((state) => state.speechSettingsOpen)
   const closeSpeechSettings = useStore((state) => state.closeSpeechSettings)
   const navigate = useStore((state) => state.navigate)

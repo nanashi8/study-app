@@ -111,7 +111,13 @@ export function MyLearningScreen() {
   const navigate = useStore((state) => state.navigate)
   const params = useStore((state) => state.params)
   const state = useStore(useShallow(selectProgressState))
-  const contentRows = useMemo(() => buildLearningContentProgress(state), [state])
+  // 一覧を確認（view: catalog）の間は26教材の集計を使わないので作らない（2026-12-09）。
+  // 一覧で1回記録するたびに全教材を集計し直していて、一覧の操作が重くなっていた。
+  const showingCatalog = params.view === 'catalog'
+  const contentRows = useMemo(
+    () => (showingCatalog ? [] : buildLearningContentProgress(state)),
+    [showingCatalog, state],
+  )
   const engagedTotal = contentRows.reduce(
     (sum, content) => sum + content.progress.activeIds.length,
     0,

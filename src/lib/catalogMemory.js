@@ -63,8 +63,12 @@ export function decodeCatalogValue(value) {
 
 function schedule() {
   if (!storage || !loaded) return
+  // 変わったらすぐ書く。まとめて書くと、書く前にページを閉じた・読み直したときに見え方が消える（2026-12-09 に試して戻した）。
   storage.setItem(CATALOG_MEMORY_NAME, { entries, order })
 }
+
+/** すぐ書いているので、何もしない（テストから呼ぶ）。 */
+export const flushCatalogMemory = () => {}
 
 /** 端末の保存先から読み戻す（起動時に1回）。テストでは保存先を差し替える。 */
 export function loadCatalogMemory(nextStorage = createAppStorage()) {

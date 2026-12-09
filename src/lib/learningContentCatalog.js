@@ -29,7 +29,7 @@ import {
 } from './contentProgress.js'
 import { REVIEW_TREND, reviewTrend } from './reviewHistory.js'
 import { vocabularyReviewMetrics } from './vocabScheduler.js'
-import { learningContentPlanEntry } from './learningContentPlan.js'
+import { learningContentPlanEntry, learningContentPlanRef } from './learningContentPlan.js'
 
 export const LEARNING_CONTENT_CATALOG_SORT_OPTIONS = Object.freeze([
   { id: 'weight', label: '復習のおすすめ順' },
@@ -372,6 +372,17 @@ function completionReviewState(content, item, state, normalizedQuiz) {
   }
 }
 
+// 項目ごとに、教材ごとの前の行（記録・登録・並び・時刻が同じなら使い回す）。項目が消えれば一緒に消える。
+const ROW_CACHE = new WeakMap()
+function rowCacheFor(item) {
+  let cache = ROW_CACHE.get(item)
+  if (!cache) {
+    cache = new Map()
+    ROW_CACHE.set(item, cache)
+  }
+  return cache
+}
+
 function compareNullableNumber(a, b, direction) {
   const hasA = Number.isFinite(a)
   const hasB = Number.isFinite(b)
@@ -398,7 +409,19 @@ export function learningContentCatalogRows(
   const normalizedDirection = direction === 'asc' ? 'asc' : 'desc'
   const normalizedQuiz = normalizeContentQuizResults(state.contentQuizResults)
   const metricOptions = day === undefined ? { now } : { now, day }
+  const metricKey = day === undefined ? `now:${now}` : `day:${day}:${now}`
   const rows = content.items.map((item, order) => {
+    // 暗記・テストの記録と登録が前と同じ項目は、前に作った行をそのまま使う（2026-12-09）。
+    // 1回記録するたびに全項目（英単語は8,929語）を作り直し、変わっていない行まで描き直していたため。
+    const entry = content.kind === 'srs' ? state[content.store]?.[item.id] : undefined
+    const rawPlan = state.learningNotebook?.contentPlan?.entries?.[learningContentPlanRef(content.id, item.id)]
+    const cacheable = content.kind === 'srs'
+    if (cacheable) {
+      const cached = rowCacheFor(item).get(content.id)
+      if (cached && cached.entry === entry && cached.plan === rawPlan && cached.order === order && cached.metricKey === metricKey) {
+        return cached.row
+      }
+    }
     const presentation = presentationFor(content.id, item)
     const reviewState = content.kind === 'srs'
       ? srsReviewState(state[content.store]?.[item.id], metricOptions)
@@ -416,7 +439,7 @@ export function learningContentCatalogRows(
       presentation.level,
       item.id,
     ].filter(Boolean).join(' ').toLocaleLowerCase('ja')
-    return {
+    const row = {
       id: item.id,
       item,
       ...presentation,
@@ -428,6 +451,8 @@ export function learningContentCatalogRows(
       searchText,
       order,
     }
+    if (cacheable) rowCacheFor(item).set(content.id, { entry, plan: rawPlan, order, metricKey, row })
+    return row
   })
 
   return rows.sort((a, b) => {

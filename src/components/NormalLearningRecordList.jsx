@@ -22,6 +22,7 @@ import { useStudyDock } from './WordBookSlot.jsx'
 import { registerCatalogRecordList } from '../lib/studyDock.js'
 import { CatalogListStudySwitch, useCatalogStudy } from './CatalogStudySwitch.jsx'
 import { catalogStudyKnows } from '../lib/catalogStudy.js'
+import { useRowCallback } from '../lib/useRowCallback.js'
 
 const DEFAULT_PAGE_SIZE = 80
 const NO_ROWS = new Set()
@@ -90,6 +91,9 @@ export function NormalLearningRecordList({
   // 右上に置くボタンのぶん見出しの右に空ける幅（ボタンが2つなら pr-[4.5rem]）。
   actionsSpace,
   renderAfter,
+  // renderAfter の中身が「項目」とこの値だけで決まるときに渡す。同じなら前の中身を使い、行の下を描き直さない
+  // （漢文の振り仮名つきの文を、1回記録するたびに全行作り直していたため、2026-12-09）。
+  afterKey,
   emptyMessage,
   className = '',
 }) {
@@ -166,6 +170,24 @@ export function NormalLearningRecordList({
       })
       if (answered.length) setMessage(`暗記で答えた${answered.length.toLocaleString('ja-JP')}${itemUnit}を学習の一覧から隠しました。`)
     },
+  })
+
+  const afterCache = useRef(new WeakMap())
+  const afterFor = (row) => {
+    if (afterKey === undefined) return renderAfter(row.item, row)
+    const cached = afterCache.current.get(row.item)
+    if (cached && cached.key === afterKey) return cached.element
+    const element = renderAfter(row.item, row)
+    afterCache.current.set(row.item, { key: afterKey, element })
+    return element
+  }
+
+  // 行に渡す操作は、行ごとに変わらない関数にする（行の memo が効くように、lib/useRowCallback.js）。
+  // 呼ばれるのは描き終えたあとなので、下で作る swipeRow を使える。
+  const swipeFor = useRowCallback((row, direction) => swipeRow(row, direction))
+  const openFor = useRowCallback((row) => {
+    if (study.open(row.id)) return
+    if (typeof onOpen === 'function') onOpen(row.item, row)
   })
 
   if (!content) return null
@@ -284,14 +306,9 @@ export function NormalLearningRecordList({
             <LearningRecordRow
               row={row}
               activity={activity}
-              onSwipe={(direction) => swipeRow(row, direction)}
+              onSwipe={swipeFor(row)}
               // 暗記のある教材は、行を押すとその行から暗記を開く。教材にない項目（長文だけの表現など）は今の詳細のまま。
-              onOpen={study.supported || typeof onOpen === 'function'
-                ? () => {
-                  if (study.open(row.id)) return
-                  if (typeof onOpen === 'function') onOpen(row.item, row)
-                }
-                : undefined}
+              onOpen={study.supported || typeof onOpen === 'function' ? openFor(row) : undefined}
               openLabel={catalogStudyKnows(contentId, row.id) ? `${row.title}から暗記する` : openLabel}
               openHint={catalogStudyKnows(contentId, row.id) ? '暗記' : openHint}
               titleLanguage={titleLanguage}
@@ -301,7 +318,7 @@ export function NormalLearningRecordList({
               actions={typeof actionsFor === 'function' ? actionsFor(row.item, row) : null}
               actionsSpace={actionsSpace}
             />
-            {typeof renderAfter === 'function' && renderAfter(row.item, row)}
+            {typeof renderAfter === 'function' && afterFor(row)}
           </div>
         ))}
       </div>

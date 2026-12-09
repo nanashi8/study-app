@@ -5,6 +5,7 @@ import { catalogReturnState, readCatalogReturnState } from '../lib/catalogReturn
 import { recallCatalog } from '../lib/catalogMemory.js'
 import { useRememberedCatalog } from '../lib/useRememberedCatalog.js'
 import { catalogStudyKnows } from '../lib/catalogStudy.js'
+import { useRowCallback } from '../lib/useRowCallback.js'
 import { CatalogListStudySwitch, useCatalogStudy } from './CatalogStudySwitch.jsx'
 import { selectProgressState } from '../lib/progressCode.js'
 import { LEARNING_CONTENTS } from '../lib/learningContentProgress.js'
@@ -464,6 +465,11 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
     },
   })
 
+  // 行に渡す操作は、行ごとに変わらない関数にする（行の memo が効くように、lib/useRowCallback.js）。
+  // 呼ばれるのは描き終えたあとなので、下で作る関数を使える。
+  const swipeFor = useRowCallback((row, swipeDirection) => handleRowSwipe(row, swipeDirection))
+  const openFor = useRowCallback((row) => openRecordRow(row))
+
   // いまの見え方を端末へ保存し続ける。教材・一覧の種類ごとに別に保つ。
   useRememberedCatalog(`content:${content.id}:${catalogView}`, (scrollTop) => catalogReturnState({
     key: `${content.id}:${catalogView}`,
@@ -729,16 +735,16 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
               key={row.id}
               row={row}
               activity={recordActivity}
-              onSwipe={(swipeDirection) => handleRowSwipe(row, swipeDirection)}
-              onOpen={() => openRecordRow(row)}
+              onSwipe={swipeFor(row)}
+              onOpen={openFor(row)}
               openLabel={catalogStudyKnows(content.id, row.id) ? `${row.title}から暗記する` : undefined}
               openHint={catalogStudyKnows(content.id, row.id) ? '暗記' : undefined}
             /> : <LearningRecordRow
               key={row.id}
               row={row}
               activity={recordActivity}
-              onSwipe={(swipeDirection) => handleRowSwipe(row, swipeDirection)}
-              onOpen={() => openRecordRow(row)}
+              onSwipe={swipeFor(row)}
+              onOpen={openFor(row)}
               openLabel={catalogStudyKnows(content.id, row.id) ? `${row.title}から暗記する` : `この${content.unit}を${action.verb}`}
               openHint={catalogStudyKnows(content.id, row.id) ? '暗記' : action.verb}
               titleLanguage={content.group === 'english' ? 'en' : 'ja'}
@@ -752,7 +758,7 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
               selected={selectedIds.has(row.id)}
               catalogView={catalogView}
               onToggle={() => toggleItem(row.id)}
-              onSwipe={(swipeDirection) => handleRowSwipe(row, swipeDirection)}
+              onSwipe={swipeFor(row)}
             />
           ))}
         </div>

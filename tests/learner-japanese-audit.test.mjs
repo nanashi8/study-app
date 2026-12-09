@@ -193,7 +193,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 増えて 403 になった。どちらも画面に出す日本語は持たない（requests/2026-12-09-catalog-state-persist.json）。
   // 2026-12-09、一覧から開く暗記の部品（src/lib/catalogStudy.js・src/components/CatalogStudySwitch.jsx）で 405
   // （requests/2026-12-09-catalog-detail-to-study.json）。
-  assert.equal(result.learnerFiles, 405)
+  // 2026-12-09、一覧の行に渡す操作を行ごとに変わらない関数にする部品（src/lib/useRowCallback.js）で 406
+  // （requests/2026-12-09-catalog-performance.json）。
+  assert.equal(result.learnerFiles, 406)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -363,7 +365,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-09-catalog-state-persist.json）。
   assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2
     // 2026-12-09、一覧から開く暗記の部品2ファイルで +2（requests/2026-12-09-catalog-detail-to-study.json）。
-    + 2)
+    + 2
+    // 2026-12-09、一覧の行の操作の部品（src/lib/useRowCallback.js）で +1（requests/2026-12-09-catalog-performance.json）。
+    + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。

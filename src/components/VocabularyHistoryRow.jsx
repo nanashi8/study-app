@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { memo, useMemo, useRef, useState } from 'react'
 import { cx } from './ui.jsx'
 import { learningContentCatalogSwipeSide } from '../lib/learningContentCatalogSwipe.js'
 import { useHorizontalSwipe } from './useHorizontalSwipe.js'
@@ -110,7 +110,9 @@ const rowResult = (row, activity) => (
     : RESULT_META[row.memoryStatus] ?? RESULT_META.unlearned
 )
 
-export function LearningRecordRow({
+// 一覧の行。中身（row）と操作が変わらなければ描き直さない（memo、2026-12-09）。
+// 1回記録するたびに表示中の全行（80行）を描き直していたため。操作は useRowCallback で行ごとに変わらない関数にして渡す。
+export const LearningRecordRow = memo(function LearningRecordRow({
   row,
   activity,
   onSwipe,
@@ -280,16 +282,18 @@ export function LearningRecordRow({
       )}
     </div>
   )
-}
+})
 
 // 英単語の一覧の行。カードの右下にその語の発音ボタンを置く。
 export function VocabularyHistoryRow(props) {
   const word = rowWord(props.row)
   const text = word.word ?? props.row.title
+  // 発音ボタンは語が同じなら同じ物を渡す（行の memo が効くように）。
+  const speak = useMemo(() => (text ? <SpeakButton text={text} size="sm" /> : null), [text])
   return (
     <LearningRecordRow
       {...props}
-      actions={text ? <SpeakButton text={text} size="sm" /> : null}
+      actions={speak}
     />
   )
 }

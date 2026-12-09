@@ -84,7 +84,9 @@ test('マイ学習の英単語の一覧も、同じ重みの語どうしは教�
 test('英単語の一覧を確認の行（全入口）に発音ボタンを出す', () => {
   const rowSource = readFileSync(new URL('../src/components/VocabularyHistoryRow.jsx', import.meta.url), 'utf8')
   const vocabRow = rowSource.slice(rowSource.indexOf('export function VocabularyHistoryRow'))
-  assert.match(vocabRow, /actions=\{text \? <SpeakButton text=\{text\} size="sm" \/> : null\}/)
+  // 2026-12-09 から、発音ボタンは語が同じなら同じ物を渡す（行の memo が効くように、requests/2026-12-09-catalog-performance.json）。
+  assert.match(vocabRow, /useMemo\(\(\) => \(text \? <SpeakButton text=\{text\} size="sm" \/> : null\), \[text\]\)/)
+  assert.match(vocabRow, /actions=\{speak\}/)
   // 級別・分野別・単語帳の一覧（VocabDecks）と、マイ学習の英単語の一覧（LearningContentCatalog）の行は、どれもこの行を使う。
   const decks = readFileSync(new URL('../src/screens/VocabDecks.jsx', import.meta.url), 'utf8')
   const catalog = readFileSync(new URL('../src/components/LearningContentCatalog.jsx', import.meta.url), 'utf8')

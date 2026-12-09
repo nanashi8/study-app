@@ -11,6 +11,7 @@ import {
   catalogScreenKey,
   decodeCatalogValue,
   encodeCatalogValue,
+  flushCatalogMemory,
   flushCatalogScroll,
   loadCatalogMemory,
   noteCatalogScroll,
@@ -51,6 +52,8 @@ test('保存した見え方は端末の保存先へ書かれ、次の起動で�
   await loadCatalogMemory(storage)
   rememberScreenCatalog('phrases', { view: 'list', query: 'take', filtersOpen: true, other: 1 })
   rememberCatalogScroll('phrases', { view: 'list' }, 640)
+  // 保存先へは少しまとめてから書く（閉じるときはすぐ書く）
+  flushCatalogMemory()
   assert.ok(storage.saved[CATALOG_MEMORY_NAME].entries['screen:phrases?'])
 
   resetCatalogMemory()

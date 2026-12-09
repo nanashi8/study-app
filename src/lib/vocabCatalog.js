@@ -85,6 +85,9 @@ function compareNullableNumber(a, b, direction) {
  * 級内の全語を、表示・選択・復習に共通して使う一つの順序へ並べる。
  * 元の語彙配列と保存済みSRSは変更しない。
  */
+// 語ごとの前の行。語が消えれば一緒に消える。
+const VOCAB_ROW_CACHE = new WeakMap()
+
 export function vocabularyCatalogRows(
   words = [],
   srs = {},
@@ -100,10 +103,15 @@ export function vocabularyCatalogRows(
     : 'weight'
   const normalizedDirection = direction === 'asc' ? 'asc' : 'desc'
   const metricOptions = day === undefined ? { now } : { now, day }
+  const metricKey = day === undefined ? `now:${now}` : `day:${day}:${now}`
   const rows = (Array.isArray(words) ? words : []).map((word, order) => {
     const entry = srs?.[word.id]
+    // 記録・並び・時刻が前と同じ語は、前に作った行をそのまま使う（2026-12-09）。
+    // 1回記録するたびに全語の行を作り直し、変わっていない行まで描き直していたため。
+    const cached = VOCAB_ROW_CACHE.get(word)
+    if (cached && cached.entry === entry && cached.order === order && cached.metricKey === metricKey) return cached.row
     const metrics = vocabularyReviewMetrics(entry, metricOptions)
-    return {
+    const row = {
       word,
       entry,
       field: vocabFieldFor(word),
@@ -117,6 +125,8 @@ export function vocabularyCatalogRows(
       metrics,
       order,
     }
+    VOCAB_ROW_CACHE.set(word, { entry, order, metricKey, row })
+    return row
   })
 
   return rows.sort((a, b) => {

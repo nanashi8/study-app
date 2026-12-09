@@ -453,6 +453,8 @@ export function KanbunCatalogScreen() {
           openLabel={`この${meta.itemLabel}を暗記する`}
           openHint="暗記"
           emptyMessage={`条件に合う${meta.label}はありません。`}
+          // 行の下の文は、項目と開いた項目・種類だけで決まる（同じなら描き直さない）。
+          afterKey={`${domain}:${openId ?? ''}`}
           renderAfter={(item) => {
             const extrasOpen = openId === item.id
             return (
