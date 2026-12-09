@@ -22,6 +22,7 @@ ls .claude/skills; for f in .claude/skills/*/SKILL.md; do sed -n 1,4p "$f"; done
 - このセッションと最近のセッションで、同じ手順を手で2回以上くり返したもの（同じ形の Bash を何度も書き直した・同じ失敗をした）。
 - 手順が長く、まちがえると時間を食うものは、スキルにするだけでなく道具（scripts/）にして、スキルから呼ぶ（例 scripts/ship-from-clone.sh）。
 - 1回きりの作業や、CLAUDE.md の1行で足りることはスキルにしない。
+- 教材ごとに違うだけの手順は、スキルを教材ごとに分けず、教材の表 `scripts/content-profiles.mjs` に書く（スキル adapt-skills）。
 
 ## 4. 直す
 

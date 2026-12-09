@@ -3,12 +3,13 @@
   "title": "一覧を確認の表示状態（隠した行・しぼり込み・見方・表示件数・中断した場所）を、しぼり込み・再表示・リセットの操作をしない限り、出入りしてもアプリを閉じても保つ",
   "asked": [
     "一覧で確認を表示すると、毎回表示内容がリセットされるが、任意に一覧を表示・再表示しなければ、表示状態が保持させるようにならないか。これは単語表示等や中断した場所の保持もするものとする。疑問点は私に確認しなさい。",
-    "（質問への回答）対象：全教材の一覧を確認。期間：アプリを閉じても保つ。保つ中身：単語や熟語やコンテンツの全てという意味である。戻す操作：抽出やフィルターの操作や再表示を操作した時やリセット操作をしたときに、所定の結果を表示する。"
+    "（質問への回答）対象：全教材の一覧を確認。期間：アプリを閉じても保つ。保つ中身：単語や熟語やコンテンツの全てという意味である。戻す操作：抽出やフィルターの操作や再表示を操作した時やリセット操作をしたときに、所定の結果を表示する。",
+    "不具合は直しなさい。スキル化できる定型的な作業があるならば検討しなさい。また柔軟にスキルを運用できるようにスキルをコンテンツに合わせて変更できるスキルを作りなさい。"
   ],
   "sessions": [
     "25b8fecf-e0f3-4c12-8800-f20dc9b52248"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "memory-saved-to-device",
@@ -30,6 +31,36 @@
       "population": "全12画面の抽出・再表示の操作（既存のテストの一覧の操作と、新しい画面テストの再表示）",
       "check": "node --test tests/catalog-memory-screens.test.mjs tests/catalog-memory.test.mjs",
       "status": "done"
+    },
+    {
+      "id": "bug-load-more-test",
+      "text": "全教材監査で出た不具合（語源の一覧の表示件数が保たれるようになり、続きを表示のテストが前のテストの件数から始まって落ちた）を直し、全教材監査を通す",
+      "population": "全教材監査で落ちたテスト1件（tests/load-more-on-scroll-browser.test.mjs の「ボタンは残り、押しても足せる」）と、全教材監査の全テスト",
+      "check": "node --test tests/load-more-on-scroll-browser.test.mjs tests/catalog-memory-screens.test.mjs",
+      "status": "done",
+      "result": "原因は不具合ではなくテストの前提：語源の一覧の表示件数を保つようになり、同じブラウザの前のテストで96件まで足した状態から始まった。テストを最初の件数（visible 24）で開くよう直し、全教材監査（170ファイル）を通して 5df89c0a を push した"
+    },
+    {
+      "id": "routine-skills-reviewed",
+      "text": "このセッションでくり返した定型の作業をスキルにできるか検討し、できるものはスキルにする。検討した候補と決めたことを報告とスキルに残す",
+      "population": "このセッションで2回以上くり返した手順（学習者向け日本語の監査の固定値の書き換え2回、画面を足したときの登録、一覧の状態を保つ画面テストの流し直しなど）",
+      "check": "node --test tests/project-skills.test.mjs tests/content-profiles.test.mjs",
+      "status": "done",
+      "decisions": [
+        "固定値の書き直し（学習者向け日本語の監査の learnerFiles・sourceFiles を2回）→ スキル fixed-counters にした",
+        "変えたファイルから先に流すテストを grep で何度も探した → 道具 scripts/content-profiles.mjs --files にし、ship-change の1から呼ぶ",
+        "端末に保つ状態を足すと前の画面テストの状態を引き継ぐ → スキル screen-test に「前のテストの状態を引き継がない」を足した",
+        "一覧を確認の画面を足すときの登録 → 1回きりなので独立のスキルにせず、fixed-counters の表の1行にした",
+        "裏で流した監査の見張り（10分ごと）→ 既存のスキル watch-audit で足りるので足さない"
+      ]
+    },
+    {
+      "id": "content-adapting-skill",
+      "text": "スキル adapt-skills と教材の表の道具 scripts/content-profiles.mjs を作り、教材ごとにデータ・画面・関係するテスト・押し直す台帳・npm の監査・落としやすいことを引いて共通のスキルを読み替える。表が合わなければ表とスキルを直す",
+      "population": "全26教材（LEARNING_CONTENTS）と、教材で読み替える共通のスキル4つ（request-ledger・ship-change・screen-test・fixed-counters）",
+      "check": "node --test tests/content-profiles.test.mjs tests/project-skills.test.mjs",
+      "status": "done",
+      "answer": "教材の表＋読み替え（利用者の回答）"
     }
   ]
 }
