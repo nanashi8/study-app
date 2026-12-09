@@ -3,6 +3,8 @@ import { useStore } from '../store/useStore.js'
 import { catalogReturnState, readCatalogReturnState } from '../lib/catalogReturnState.js'
 import { recallCatalog } from '../lib/catalogMemory.js'
 import { useRememberedCatalog } from '../lib/useRememberedCatalog.js'
+import { catalogStudyKnows } from '../lib/catalogStudy.js'
+import { CatalogListStudySwitch, useCatalogStudy } from '../components/CatalogStudySwitch.jsx'
 import { getLevel } from '../data/levels.js'
 import {
   VOCAB_FIELD_GROUPS,
@@ -217,6 +219,26 @@ function VocabularyCatalog({
     setSwipeMessage(`${activity === 'test' ? 'テスト' : '学習'}の一覧を再表示しました。`)
   }
 
+  // 行を押す・下部の「暗記」で、この一覧の並び（隠した語を除く）を暗記で開く（lib/catalogStudy.js）。
+  // 戻ったら、暗記で答えた語を学習の一覧から隠し、見ていたカードの語まで表示件数を足す。
+  const study = useCatalogStudy({
+    contentId: 'vocab',
+    listKey: `vocab:${catalogKey}`,
+    ids: remainingRows.map((row) => row.word.id),
+    onSettled: ({ answered, focusId }) => {
+      setDismissedByActivity((current) => {
+        const next = new Set(current.memory)
+        for (const id of answered) next.add(id)
+        return { ...current, memory: next }
+      })
+      const focusIndex = remainingRows.findIndex((row) => row.word.id === focusId)
+      if (focusIndex >= visible) {
+        setPaging({ key: pagingKey, visible: Math.ceil((focusIndex + 1) / CATALOG_PAGE_SIZE) * CATALOG_PAGE_SIZE })
+      }
+      if (answered.length) setSwipeMessage(`暗記で答えた${answered.length.toLocaleString('ja-JP')}語を学習の一覧から隠しました。`)
+    },
+  })
+
   // いまの見え方を端末へ保存し続ける。次に開いたとき（アプリを閉じたあとも）ここから始める。
   useRememberedCatalog(`vocab:${catalogKey}`, (scrollTop) => catalogReturnState({
     key: catalogKey,
@@ -410,6 +432,7 @@ function VocabularyCatalog({
         </p>
       </div>
 
+      <CatalogListStudySwitch study={study} />
       <div ref={listRef} className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-3" data-vocab-catalog-list>
         <div className="space-y-2">
           {visibleRows.map((row) => (
@@ -418,7 +441,12 @@ function VocabularyCatalog({
               row={row}
               activity={activity}
               onSwipe={(swipeDirection) => handleSwipe(row, swipeDirection)}
-              onOpen={() => openWord(row.word.id)}
+              // 行を押すと、この一覧の並びでその語から暗記を開く。教材にない語（自作の単語など）は今の詳細のまま。
+              onOpen={() => {
+                if (!study.open(row.word.id)) openWord(row.word.id)
+              }}
+              openLabel={catalogStudyKnows('vocab', row.word.id) ? `${row.word.word}から暗記する` : undefined}
+              openHint={catalogStudyKnows('vocab', row.word.id) ? '暗記' : undefined}
             />
           ))}
         </div>

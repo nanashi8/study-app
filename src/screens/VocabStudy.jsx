@@ -388,6 +388,7 @@ export function VocabStudyScreen() {
       {/* カード */}
       <CardSwipeRegion
         index={i}
+        itemId={deck[i]?.id}
         total={deck.length}
         answered={recordedAnswers}
         onIndexChange={moveToCard}

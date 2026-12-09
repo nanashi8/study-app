@@ -24,6 +24,7 @@ import {
 } from './Icons.jsx'
 import { VocabMixConsole, studyMixContext } from './VocabMixConsole.jsx'
 import { WordBookSlotConsole, WordBookSlotSheet, useStudyDock } from './WordBookSlot.jsx'
+import { CatalogStudyReturnSwitch } from './CatalogStudySwitch.jsx'
 import {
   setCatalogSheetSlot,
   setCatalogSlot,
@@ -245,6 +246,7 @@ export function GlobalSpeechConsole() {
     wordBookButtons: dock.wordBookButtons,
     readingSteps: dock.readingSteps,
     catalogTools: dock.catalogTools,
+    catalogStudy: Boolean(params?.catalogStudy),
     subjectMask: dock.subjectMask,
   })
   const sheet = <WordBookSlotSheet />
@@ -283,6 +285,8 @@ export function GlobalSpeechConsole() {
     // 本文をどこまでスクロールしても、ここから切り替えられる。
     if (id === 'mask') return <div ref={setSubjectMaskSlot} data-subject-mask-slot />
     if (id === 'list') {
+      // 一覧から開いた暗記の画面では、「一覧｜暗記」の切替だけを出す（一覧へ戻る）。
+      if (!dock.catalogTools && params?.catalogStudy) return <CatalogStudyReturnSwitch catalogStudy={params.catalogStudy} />
       return (
         <>
           <div ref={setCatalogSlot} data-catalog-dock-slot />

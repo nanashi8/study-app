@@ -20,6 +20,8 @@ import {
 import { LoadMoreButton } from './LoadMoreButton.jsx'
 import { useStudyDock } from './WordBookSlot.jsx'
 import { registerCatalogRecordList } from '../lib/studyDock.js'
+import { CatalogListStudySwitch, useCatalogStudy } from './CatalogStudySwitch.jsx'
+import { catalogStudyKnows } from '../lib/catalogStudy.js'
 
 const DEFAULT_PAGE_SIZE = 80
 const NO_ROWS = new Set()
@@ -144,6 +146,28 @@ export function NormalLearningRecordList({
     setMessage('')
   }, [activity, entryId, itemKey, pageSize])
 
+  // 行を押す・下部の「暗記」で、この一覧の並び（隠した行を除く）を暗記の画面で開く（lib/catalogStudy.js）。
+  // 戻ったら、暗記で答えた項目を学習の一覧から隠し、見ていたカードの行まで表示件数を足す。
+  const study = useCatalogStudy({
+    contentId,
+    listKey: `record:${entryId}`,
+    ids: remainingRows.map((row) => row.id),
+    onSettled: ({ answered, focusId }) => {
+      const focusIndex = remainingRows.findIndex((row) => row.id === focusId)
+      setListState((current) => {
+        const next = new Set(current.dismissed.memory)
+        for (const id of answered) next.add(id)
+        const needed = focusIndex >= 0 ? Math.ceil((focusIndex + 1) / pageSize) * pageSize : 0
+        return {
+          ...current,
+          dismissed: { ...current.dismissed, memory: next },
+          shown: needed > visible ? { key: pagingKey, count: needed } : current.shown,
+        }
+      })
+      if (answered.length) setMessage(`暗記で答えた${answered.length.toLocaleString('ja-JP')}${itemUnit}を学習の一覧から隠しました。`)
+    },
+  })
+
   if (!content) return null
 
   const swipeRow = (row, direction) => {
@@ -225,6 +249,7 @@ export function NormalLearningRecordList({
         <>
           {createPortal(<>{recordCounts}{swipeGuide}</>, dock.catalogStatusSlot)}
           {createPortal(activityTabs, dock.catalogTabsSlot)}
+          <CatalogListStudySwitch study={study} />
         </>
       ) : dock.catalogTools && typeof window !== 'undefined' ? null : (
         // タブと件数の行は、スクロールしても見えるように見出しの下へ貼りつける。数は記録のたびに変わる。
@@ -239,7 +264,12 @@ export function NormalLearningRecordList({
             {activityTabs}
             {swipeGuide}
           </div>
-          {recordCounts}
+          {study.supported ? (
+            <div className="flex items-center gap-2">
+              <div className="min-w-0 flex-1">{recordCounts}</div>
+              <CatalogListStudySwitch study={study} inline />
+            </div>
+          ) : recordCounts}
         </div>
       )}
       <p className="sr-only" aria-live="polite" data-normal-learning-record-message>{message}</p>
@@ -255,9 +285,15 @@ export function NormalLearningRecordList({
               row={row}
               activity={activity}
               onSwipe={(direction) => swipeRow(row, direction)}
-              onOpen={typeof onOpen === 'function' ? () => onOpen(row.item, row) : undefined}
-              openLabel={openLabel}
-              openHint={openHint}
+              // 暗記のある教材は、行を押すとその行から暗記を開く。教材にない項目（長文だけの表現など）は今の詳細のまま。
+              onOpen={study.supported || typeof onOpen === 'function'
+                ? () => {
+                  if (study.open(row.id)) return
+                  if (typeof onOpen === 'function') onOpen(row.item, row)
+                }
+                : undefined}
+              openLabel={catalogStudyKnows(contentId, row.id) ? `${row.title}から暗記する` : openLabel}
+              openHint={catalogStudyKnows(contentId, row.id) ? '暗記' : openHint}
               titleLanguage={titleLanguage}
               textSource={contentId}
               note={typeof noteFor === 'function' ? noteFor(row.item, row) : ''}

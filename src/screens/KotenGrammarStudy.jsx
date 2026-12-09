@@ -303,6 +303,7 @@ export function KotenGrammarStudyScreen() {
 
       <CardSwipeRegion
         index={index}
+        itemId={deck[index]?.id}
         total={deck.length}
         answered={recordedAnswers}
         onIndexChange={moveToCard}

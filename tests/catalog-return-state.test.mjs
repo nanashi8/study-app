@@ -105,7 +105,8 @@ test('単語と24教材の一覧は、語の詳細や学習へ移る前に見え
 
   // 級・10分野・単語帳の一覧から語の詳細へ
   assert.match(decks, /replaceParams\(\{ \.\.\.params, view, fieldFilter: listFieldFilter, catalogState \}\)/)
-  assert.match(decks, /onOpen=\{\(\) => openWord\(row\.word\.id\)\}/)
+  // 2026-12-09 から、行を押すと暗記を開き、暗記で開けない語（自作の単語など）だけ語の詳細へ（requests/2026-12-09-catalog-detail-to-study.json）。
+  assert.match(decks, /if \(!study\.open\(row\.word\.id\)\) openWord\(row\.word\.id\)/)
   assert.equal((decks.match(/returnState=\{params\.catalogState\}/g) ?? []).length, 3)
   assert.match(decks, /readCatalogReturnState\(returnState/)
   assert.match(decks, /ref=\{listRef\}/)

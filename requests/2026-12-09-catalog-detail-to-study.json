@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-09-catalog-detail-to-study",
+  "title": "一覧を確認で行を押したときの詳細を暗記の画面にし、一覧と暗記を画面下部の枠で双方向に切り替える",
+  "asked": [
+    "一覧で表示時に、詳細を押した時の画面を暗記の画面にして、双方向に切り替えを、下部のコントロールでできるようにしなさい。疑問点は私に確認しなさい。",
+    "（質問への回答）暗記の中身：一覧の並びで押した行から。切替：「一覧」の枠に「一覧｜暗記」。記録：記録し、一覧からも隠す。今の詳細：暗記に置き換える。"
+  ],
+  "sessions": [
+    "25b8fecf-e0f3-4c12-8800-f20dc9b52248"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "scope-confirmed",
+      "text": "暗記の中身・切替の置き場所・記録の反映・今の詳細の扱いを利用者に確かめる",
+      "population": "利用者への質問4つ",
+      "check": "node -e \"const r=require('./requests/2026-12-09-catalog-detail-to-study.json');process.exitCode=r.asked.length>1?0:1\"",
+      "status": "done"
+    },
+    {
+      "id": "row-opens-study",
+      "text": "一覧を確認で行を押すと、今の一覧の並び（しぼり込み後・隠した行を除く）を押した行から回す形で、その教材の暗記の画面を開く（今の詳細の代わり）。教材の項目にない行（長文だけの表現・自作の単語など）は今の詳細のまま",
+      "population": "暗記のある11教材の一覧を確認のある全12画面（vocabDecks・myLearning・phrases・kotenList・kotenGrammar・kotenCulture・kanbunCatalog・socialHome・scienceHome・roots・readingPrep・basicReadingPrep）",
+      "check": "node --test tests/catalog-study-switch.test.mjs tests/catalog-study.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "dock-switch-both-ways",
+      "text": "画面下部の「一覧」に「一覧｜暗記」の切替を置き、一覧→暗記（画面に見えている先頭の行から）と、暗記→一覧（見ていたカードの行が画面に出る位置へ）の両方向に切り替えられる。枠のない一覧（長文の準備）は件数の行に置く",
+      "population": "全12画面の一覧と、そこから開く暗記の画面8種（vocabStudy・phraseStudy・etymologyStudy・kotenStudy・kotenGrammarStudy・kotenCultureStudy・kanbunStudy・socialStudy/scienceStudy）",
+      "check": "node --test tests/catalog-study-switch.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "answers-hidden-in-list",
+      "text": "暗記で「覚えた／まだ」と答えた項目は学習の記録に書き、一覧へ戻ったとき（切替・戻る・暗記の完了のどれでも）学習の一覧から隠す（「一覧を再表示」で戻せる）",
+      "population": "全12画面",
+      "check": "node --test tests/catalog-study-switch.test.mjs tests/catalog-study.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "existing-tests-pass",
+      "text": "行を押したときの動きが変わったことで、関係する既存のテストを直し、全教材監査を通す",
+      "population": "変えたファイルを読むテスト（node scripts/content-profiles.mjs --files で引いたもの）と全教材監査",
+      "check": "node --test tests/catalog-study-switch.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone で流している全教材監査と公開（/private/tmp/claude-501/s/839469384592/scratchpad/ship5.log）"
+    }
+  ]
+}

@@ -4,6 +4,8 @@ import { useStore } from '../store/useStore.js'
 import { catalogReturnState, readCatalogReturnState } from '../lib/catalogReturnState.js'
 import { recallCatalog } from '../lib/catalogMemory.js'
 import { useRememberedCatalog } from '../lib/useRememberedCatalog.js'
+import { catalogStudyKnows } from '../lib/catalogStudy.js'
+import { CatalogListStudySwitch, useCatalogStudy } from './CatalogStudySwitch.jsx'
 import { selectProgressState } from '../lib/progressCode.js'
 import { LEARNING_CONTENTS } from '../lib/learningContentProgress.js'
 import {
@@ -442,6 +444,26 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
     scrollTop: listRef.current?.scrollTop,
   })
 
+  // 行を押す・下部の「暗記」で、この一覧の並び（隠した行を除く）を暗記で開く。戻ったら、暗記で答えた項目を
+  // 学習の一覧から隠し、見ていたカードの行まで表示件数を足す（lib/catalogStudy.js）。
+  const study = useCatalogStudy({
+    contentId: content.id,
+    listKey: `content:${content.id}:${catalogView}`,
+    ids: remainingRows.map((row) => row.id),
+    onSettled: ({ answered, focusId }) => {
+      setDismissedReviewByActivity((current) => {
+        const next = new Set(current.memory)
+        for (const id of answered) next.add(id)
+        return { ...current, memory: next }
+      })
+      const focusIndex = remainingRows.findIndex((row) => row.id === focusId)
+      if (focusIndex >= visible) {
+        setPaging({ key: pagingKey, visible: Math.ceil((focusIndex + 1) / CATALOG_PAGE_SIZE) * CATALOG_PAGE_SIZE })
+      }
+      if (answered.length) setSwipeMessage(`暗記で答えた${answered.length.toLocaleString('ja-JP')}${content.unit}を学習の一覧から隠しました。`)
+    },
+  })
+
   // いまの見え方を端末へ保存し続ける。教材・一覧の種類ごとに別に保つ。
   useRememberedCatalog(`content:${content.id}:${catalogView}`, (scrollTop) => catalogReturnState({
     key: `${content.id}:${catalogView}`,
@@ -464,6 +486,8 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
   }
 
   const openRecordRow = (row) => {
+    // 暗記のある教材は、この一覧の並びでその行から暗記を開く（lib/catalogStudy.js）。
+    if (study.open(row.id)) return
     if (isVocabulary) {
       // 語の詳細から戻ると履歴の params ごと戻るので、見え方をいまの params へ残してから移る。
       replaceParams({ view: 'catalog', contentId: content.id, catalogView, catalogState: currentReturnState() })
@@ -681,6 +705,7 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
         </p>
       </div>
 
+      <CatalogListStudySwitch study={study} />
       <div ref={listRef} className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-3" data-learning-catalog-list>
         {/* 記録できる教材の数と案内は上の部分（しぼり込みの部品）に置く。ここは1件ずつ学ぶ教材だけ。 */}
         {supportsDirectReview ? null : (
@@ -706,14 +731,16 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
               activity={recordActivity}
               onSwipe={(swipeDirection) => handleRowSwipe(row, swipeDirection)}
               onOpen={() => openRecordRow(row)}
+              openLabel={catalogStudyKnows(content.id, row.id) ? `${row.title}から暗記する` : undefined}
+              openHint={catalogStudyKnows(content.id, row.id) ? '暗記' : undefined}
             /> : <LearningRecordRow
               key={row.id}
               row={row}
               activity={recordActivity}
               onSwipe={(swipeDirection) => handleRowSwipe(row, swipeDirection)}
               onOpen={() => openRecordRow(row)}
-              openLabel={`この${content.unit}を${action.verb}`}
-              openHint={action.verb}
+              openLabel={catalogStudyKnows(content.id, row.id) ? `${row.title}から暗記する` : `この${content.unit}を${action.verb}`}
+              openHint={catalogStudyKnows(content.id, row.id) ? '暗記' : action.verb}
               titleLanguage={content.group === 'english' ? 'en' : 'ja'}
               textSource={content.id}
             />

@@ -257,16 +257,17 @@ test('summary-swipe-in-browser: 開発版の画面で、行を左右にスワイ
     assert.equal(await page.locator(rowOf(first)).getAttribute('data-learning-record-status'), '正解')
     assert.equal(await page.locator(rowOf(second)).getAttribute('data-learning-record-status'), '不正解')
 
-    // 行をタップすると単語の詳細へ。
+    // 行をタップすると、一覧の並びでその語から暗記（2026-12-09 から。それまでは単語の詳細、requests/2026-12-09-catalog-detail-to-study.json）。
     await page.locator(rowOf(third)).tap()
     await page.waitForFunction(() => document.querySelector('.study-app-content')?.innerText.length > 0)
     const screen = await page.evaluate(async () => {
       const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
         .find((name) => new URL(name).pathname === '/src/store/useStore.js')
       const { useStore } = await import(moduleUrl)
-      return useStore.getState().screen
+      const { screen: name, params } = useStore.getState()
+      return { name, card: params.source?.ids?.[0], fromList: Boolean(params.catalogStudy) }
     })
-    assert.equal(screen, 'wordDetail', `${passage.id}: タップで単語の詳細へ`)
+    assert.deepEqual(screen, { name: 'vocabStudy', card: third, fromList: true }, `${passage.id}: タップでその語から暗記へ`)
   }
   await context.close()
   } finally {

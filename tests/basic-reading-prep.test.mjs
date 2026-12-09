@@ -19,6 +19,7 @@ import {
   basicReadingPassagesForLevel,
 } from '../src/data/basic-reading/index.js'
 import { BASIC_READING_APPROACHES } from '../src/data/basic-reading/approaches.js'
+import { catalogStudyKnows } from '../src/lib/catalogStudy.js'
 import { READING_RULES_BY_ID } from '../src/data/reading-rules.js'
 import { basicReadingLevelWords, basicReadingPhrases } from '../src/lib/basicReading.js'
 import { basicReadingPassageRules } from '../src/lib/basicReadingSentence.js'
@@ -248,7 +249,7 @@ test('全50本の読解の準備で、テーマの読み方・読解ルール・
     assert.deepEqual(params.source.ids, levelWords.map((word) => word.id), `${id}: 単語のテスト`)
     assert.equal(params.continueTo.screen, 'basicReadingPrep')
 
-    // 単語の一覧：全語、押すと辞書のページ
+    // 単語の一覧：全語、押すとその語から一覧の並びで暗記（2026-12-09、requests/2026-12-09-catalog-detail-to-study.json）
     await open('basicReadingPrep', { passageId: id })
     await prepEntry('words').getByRole('button', { name: `${passage.titleJa}の単語を一覧で確認する` }).click()
     await page.waitForSelector('[data-basic-reading-prep-catalog="words"] [data-normal-learning-record-rows]')
@@ -257,8 +258,10 @@ test('全50本の読解の準備で、テーマの読み方・読解ルール・
     assert.equal(await page.locator('[data-basic-reading-prep-word-book]').count(), 1)
     await checkWidth(`${id}の単語の一覧`)
     await page.locator(`[data-normal-learning-record-row-container="${levelWords[0].id}"] button`).first().click()
-    await waitScreen('wordDetail')
-    assert.equal((await current()).params.id, levelWords[0].id)
+    await waitScreen('vocabStudy')
+    ;({ params } = await current())
+    assert.ok(params.catalogStudy, `${id}: 一覧から開いた暗記`)
+    assert.deepEqual(params.source.ids, levelWords.map((word) => word.id), `${id}: 一覧の並びで暗記`)
     words += levelWords.length
 
     // 熟語・表現
@@ -290,9 +293,15 @@ test('全50本の読解の準備で、テーマの読み方・読解ルール・
     const phraseRows = await page.locator('[data-normal-learning-record-row-container]').evaluateAll((elements) => elements.map((element) => element.getAttribute('data-normal-learning-record-row-container')))
     assert.deepEqual(phraseRows, levelPhrases.map((phrase) => phrase.id), `${id}: 熟語の一覧`)
     await checkWidth(`${id}の熟語の一覧`)
+    // 熟語の教材にある表現は、押すとその表現から暗記。この長文だけの表現は今までどおり詳細のシート。
     await page.locator(`[data-normal-learning-record-row-container="${levelPhrases[0].id}"] button`).first().click()
-    await page.waitForSelector(`[data-phrase-detail="${levelPhrases[0].id}"]`)
-    await page.keyboard.press('Escape')
+    if (catalogStudyKnows('usage', levelPhrases[0].id)) {
+      await waitScreen('phraseStudy')
+      assert.ok((await current()).params.catalogStudy, `${id}: 熟語の一覧から開いた暗記`)
+    } else {
+      await page.waitForSelector(`[data-phrase-detail="${levelPhrases[0].id}"]`)
+      await page.keyboard.press('Escape')
+    }
     phrases += levelPhrases.length
   }
   assert.equal(words, 702)

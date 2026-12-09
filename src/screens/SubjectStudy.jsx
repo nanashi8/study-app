@@ -257,6 +257,7 @@ function SubjectStudyScreen({ subject }) {
 
       <CardSwipeRegion
         index={index}
+        itemId={deck[index]?.id}
         total={deck.length}
         answered={recordedAnswers}
         onIndexChange={moveToCard}

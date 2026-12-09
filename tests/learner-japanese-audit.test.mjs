@@ -191,7 +191,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、英単語・熟語の一覧の行に出す語源（src/lib/catalogRowOrigin.js）で 401 になった（requests/2026-12-08-catalog-tools-dock.json）。
   // 2026-12-09、一覧を確認の見え方を端末に保つ部品（src/lib/catalogMemory.js・src/lib/useRememberedCatalog.js）の2ファイルが
   // 増えて 403 になった。どちらも画面に出す日本語は持たない（requests/2026-12-09-catalog-state-persist.json）。
-  assert.equal(result.learnerFiles, 403)
+  // 2026-12-09、一覧から開く暗記の部品（src/lib/catalogStudy.js・src/components/CatalogStudySwitch.jsx）で 405
+  // （requests/2026-12-09-catalog-detail-to-study.json）。
+  assert.equal(result.learnerFiles, 405)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -268,7 +270,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、一覧を確認の操作を画面下部の枠の「一覧」へまとめ（表示中・一覧の表示としぼり込み・閉じる）、英単語・熟語の行に語源・ポイントの印を足して 19129（requests/2026-12-08-catalog-tools-dock.json）。
   // 2026-12-09、社会・理科の単元の要点の黒塗りの操作を画面下部の枠の「黒塗り」へ移し（欄の名前・切り替えの名前・黒塗りの前の案内）、19133（requests/2026-12-09-subject-mask-in-dock.json）。
   // 2026-12-09、④文型の語を押すと入れ子の文型を開く・閉じる（語の読み上げ名）で 19136（requests/2026-12-09-svoc-tap-toggles-nesting.json）。
-  assert.equal(result.learnerJapaneseEntries, 19136)
+  // 2026-12-09、一覧から開く暗記の切替（「一覧｜暗記」・読み上げ名・知らせの文）で 19156（requests/2026-12-09-catalog-detail-to-study.json）。
+  assert.equal(result.learnerJapaneseEntries, 19156)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -306,7 +309,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、同じ変更で 14168（requests/2026-12-08-catalog-tools-dock.json）。
   // 2026-12-09、要点の黒塗りの操作を画面下部の枠の「黒塗り」へ移して、重複なしが 14168 から 14171 になった（requests/2026-12-09-subject-mask-in-dock.json）。
   // 2026-12-09、④文型の語を押して入れ子の文型を開く・閉じる読み上げ名で 14174（requests/2026-12-09-svoc-tap-toggles-nesting.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14174)
+  // 2026-12-09、一覧から開く暗記の切替で重なりのない文が 14185（requests/2026-12-09-catalog-detail-to-study.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14185)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -357,7 +361,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、英単語・熟語の行の語源（src/lib/catalogRowOrigin.js）で 1 ファイル増えた（requests/2026-12-08-catalog-tools-dock.json）。
   // 2026-12-09、一覧を確認の見え方を端末に保つ部品2ファイル（src/lib/catalogMemory.js・src/lib/useRememberedCatalog.js）で +2
   // （requests/2026-12-09-catalog-state-persist.json）。
-  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2)
+  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2
+    // 2026-12-09、一覧から開く暗記の部品2ファイルで +2（requests/2026-12-09-catalog-detail-to-study.json）。
+    + 2)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -432,7 +438,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、一覧を確認の操作を画面下部の枠へまとめ、英単語・熟語の行に語源の印を足して 10 増えた（requests/2026-12-08-catalog-tools-dock.json）。
   // 2026-12-09、要点の黒塗りの操作を画面下部の枠の「黒塗り」へ移し、欄の名前・案内とテストの文で 4 増えた（requests/2026-12-09-subject-mask-in-dock.json）。
   // 2026-12-09、④文型の語を押して入れ子の文型を開く・閉じる読み上げ名で 3 増えた（requests/2026-12-09-svoc-tap-toggles-nesting.json）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3)
+  // 2026-12-09、一覧から開く暗記の部品の日本語で +20（requests/2026-12-09-catalog-detail-to-study.json）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20)
   assert.equal(result.issues.length, 0)
 })
 

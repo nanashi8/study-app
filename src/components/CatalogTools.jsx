@@ -6,6 +6,7 @@ import { useStudyDock } from './WordBookSlot.jsx'
 import {
   registerCatalogTools,
   setCatalogStatusSlot,
+  setCatalogSwitchSlot,
   setCatalogTabsSlot,
 } from '../lib/studyDock.js'
 
@@ -108,6 +109,8 @@ export function CatalogTools({
             <div ref={setCatalogTabsSlot} className="min-w-0 flex-1" data-catalog-dock-tabs>
               {tabs}
             </div>
+            {/* 「一覧｜暗記」の切替。暗記のある教材の一覧が描く（CatalogStudySwitch.jsx）。 */}
+            <div ref={setCatalogSwitchSlot} className="shrink-0 empty:hidden" data-catalog-dock-switch />
             {toggle}
           </div>
         </section>,

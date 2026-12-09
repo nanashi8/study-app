@@ -10,6 +10,7 @@
 //   catalogSheetSlot … 下部の枠のすぐ上に開く欄の要素。しぼり込み・並び替え・見方の切替をここへ描く
 //   catalogRecordLists … 記録の一覧（NormalLearningRecordList）の数。一覧を確認の画面では、その切替と件数も「一覧」へ描く
 //   catalogStatusSlot / catalogTabsSlot … 「一覧」の欄の1段目（件数・案内）と2段目の左（記録の切替）の要素
+//   catalogSwitchSlot … 「一覧」の欄の2段目の「一覧｜暗記」の切替を置く要素（2026-12-09、lib/catalogStudy.js）
 //   subjectMask     … 社会・理科の単元の要点（黒塗りできる）が開いている数。1つ以上あれば、下部に「黒塗り」を出す（2026-12-09）
 //   subjectMaskSlot … 下部の「黒塗り」の欄の要素。単元のページが黒塗りの切り替え・全部見る・全部隠すをここへ描く
 const EMPTY = Object.freeze({
@@ -24,6 +25,7 @@ const EMPTY = Object.freeze({
   catalogRecordLists: 0,
   catalogStatusSlot: null,
   catalogTabsSlot: null,
+  catalogSwitchSlot: null,
   subjectMask: 0,
   subjectMaskSlot: null,
 })
@@ -114,6 +116,7 @@ export const setCatalogSlot = slotSetter('catalogSlot')
 export const setCatalogSheetSlot = slotSetter('catalogSheetSlot')
 export const setCatalogStatusSlot = slotSetter('catalogStatusSlot')
 export const setCatalogTabsSlot = slotSetter('catalogTabsSlot')
+export const setCatalogSwitchSlot = slotSetter('catalogSwitchSlot')
 export const setSubjectMaskSlot = slotSetter('subjectMaskSlot')
 
 /** 単語帳ボタンの結果を下部の「単語帳」に出す。tone は ok（入れた・外した）か warn（入らない）。 */
@@ -144,8 +147,9 @@ export const STUDY_DOCK_PANELS = Object.freeze(['steps', 'list', 'mask', 'speech
  * いまの画面で下部の枠に出すもの。
  * 長文の段（steps）は英語の長文の6段の画面、一覧（list）は一覧を確認の画面、黒塗り（mask）は社会・理科の単元のページ、読み上げ（speech）は読み上げ列があるとき、出題（mix）は暗記・テストの全29画面、単語帳（book）は単語帳ボタンがあるとき。
  */
-export function studyDockPanels({ speechVisible = false, mixContext = null, wordBookButtons = 0, readingSteps = 0, catalogTools = 0, subjectMask = 0 } = {}) {
-  const available = { steps: readingSteps > 0, list: catalogTools > 0, mask: subjectMask > 0, speech: Boolean(speechVisible), mix: Boolean(mixContext), book: wordBookButtons > 0 }
+// 一覧から開いた暗記の画面（catalogStudy）でも「一覧」を出し、「一覧｜暗記」の切替で一覧へ戻れるようにする（2026-12-09）。
+export function studyDockPanels({ speechVisible = false, mixContext = null, wordBookButtons = 0, readingSteps = 0, catalogTools = 0, catalogStudy = false, subjectMask = 0 } = {}) {
+  const available = { steps: readingSteps > 0, list: catalogTools > 0 || Boolean(catalogStudy), mask: subjectMask > 0, speech: Boolean(speechVisible), mix: Boolean(mixContext), book: wordBookButtons > 0 }
   return STUDY_DOCK_PANELS.filter((panel) => available[panel])
 }
 

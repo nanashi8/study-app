@@ -20,6 +20,8 @@ export function CardSwipeRegion({
   total,
   answered = {},
   onIndexChange,
+  // いま出しているカードの項目の id。一覧から開いた暗記で、一覧へ戻るときにこの行を画面に出す（lib/catalogStudy.js）。
+  itemId,
   className = '',
   children,
 }) {
@@ -70,6 +72,7 @@ export function CardSwipeRegion({
       data-card-swipe-index={index + 1}
       data-card-swipe-total={total}
       data-card-swipe-remaining={remaining}
+      data-card-swipe-item={itemId ?? undefined}
       className={cx('touch-pan-y overflow-x-hidden', className)}
     >
       <div ref={trackRef} data-card-swipe-track>
