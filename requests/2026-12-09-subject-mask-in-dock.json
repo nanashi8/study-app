@@ -7,7 +7,7 @@
   "sessions": [
     "8431b3dd-f9bb-462a-a564-5b16fdda9ac1"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "mask-dock-panel",
@@ -30,7 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "b218f86d を全教材監査（exit 0・753秒）を通して main に push し、公開の処理が通るのを道具が確かめた"
     }
   ],
   "notes": [
