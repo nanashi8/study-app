@@ -23,7 +23,7 @@ export const CATALOG_SCREENS = Object.freeze({
   },
   socialHome: { identity: [], keys: ['catalogBook', 'query', 'openId', 'filtersOpen'] },
   scienceHome: { identity: [], keys: ['catalogBook', 'query', 'openId', 'filtersOpen'] },
-  roots: { identity: [], keys: ['status', 'family', 'query', 'visible'] },
+  roots: { identity: [], keys: ['status', 'family', 'query', 'visible', 'filtersOpen', 'scopeOpen'] },
   readingPrep: { identity: ['passageId'], keys: ['listTab'] },
   basicReadingPrep: { identity: ['passageId'], keys: ['listTab'] },
   // 英単語（級・10分野・単語帳）と18教材の記録は、一覧の部品が自分で見え方を持つ（rememberCatalog を直接使う）。

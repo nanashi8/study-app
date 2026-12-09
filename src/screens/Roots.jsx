@@ -20,15 +20,16 @@ import {
 } from '../lib/etymologyProgress.js'
 import { summarizeSrsItems } from '../lib/contentProgress.js'
 import { scrollScreenToTop } from '../lib/screenScroll.js'
-import { readChoice, readCount, readListView, readText } from '../lib/screenParams.js'
+import { readChoice, readCount, readListView, readOpen, readText } from '../lib/screenParams.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { LearningEntryCard } from '../components/LearningEntryCard.jsx'
 import { LearningViewTabs } from '../components/LearningViewTabs.jsx'
 import { NormalLearningRecordList } from '../components/NormalLearningRecordList.jsx'
 import { StatusDistributionBar } from '../components/LearningStatusBars.jsx'
-import { Button, Card, IconButton, cx } from '../components/ui.jsx'
-import { ArrowRight, Book, Search } from '../components/Icons.jsx'
+import { Card, IconButton, cx } from '../components/ui.jsx'
+import { ArrowRight, Search } from '../components/Icons.jsx'
 import { LoadMoreButton } from '../components/LoadMoreButton.jsx'
+import { CatalogTools } from '../components/CatalogTools.jsx'
 
 const PAGE_SIZE = 24
 const STATUSES = ['all', 'due', 'unstarted', 'learning', 'mastered']
@@ -82,6 +83,9 @@ export function RootsScreen() {
   const [view, setView] = useScreenParam('view', readListView)
   const [query, setQuery] = useScreenParam('query', readText)
   const [visible, setVisible] = useScreenParam('visible', readVisible)
+  // 一覧を確認の「しぼり込み」（検索）と、学ぶ画面の「しぼり込み」（進み具合・系統）の欄の開閉。どちらも画面下部の枠から開く（2026-12-09）。
+  const [filtersOpen, setFiltersOpen] = useScreenParam('filtersOpen', readOpen)
+  const [scopeOpen, setScopeOpen] = useScreenParam('scopeOpen', readOpen)
 
   // 語源カードそのものの暗記・テスト記録。
   const progress = useMemo(
@@ -275,46 +279,100 @@ export function RootsScreen() {
         onCatalog={openCatalog}
       />
 
-      <section className="rounded-2xl bg-white p-3 ring-1 ring-slate-200" data-etymology-actions>
-        <div className="mb-3 text-center">
-          <p className="text-sm font-extrabold text-slate-800">{scopeLabel}</p>
-          <p className="mt-0.5 text-xs font-bold text-slate-500">
-            {cards.length}枚に紐づく{studyIds.length}語から出題
+      {/* しぼった範囲の暗記・テストと、進み具合・系統でしぼる操作は、画面下部の枠に置く（2026-12-09）。
+          本文に同じ「語源カードの全範囲」が上の入口と2つ並んでいたため。 */}
+      <CatalogTools
+        open={scopeOpen}
+        onToggle={() => setScopeOpen((current) => !current)}
+        label="しぼり込み"
+        summary={scopeLabel}
+        narrowed={status !== 'all' || family !== 'all'}
+        toggleProps={{ 'data-etymology-scope-toggle': true }}
+        counts={(
+          <p className="truncate text-[11px] font-extrabold text-ink/60" data-etymology-scope-summary>
+            {/* しぼっていないときは範囲の名前を出さない（上の入口の「語源カードの全範囲」と重ねない）。 */}
+            {`${status === 'all' && family === 'all' ? '全' : `${scopeLabel}・`}${cards.length.toLocaleString('ja-JP')}枚・紐づく${studyIds.length.toLocaleString('ja-JP')}語`}
           </p>
+        )}
+        tabs={(
+          <div className="grid grid-cols-3 gap-1" data-etymology-actions>
+            <button
+              type="button"
+              onClick={() => startStudy(cardIds, `${scopeLabel}を暗記`)}
+              disabled={cardIds.length === 0}
+              aria-label="この絞り込みの語源カードを暗記"
+              className="min-h-11 whitespace-nowrap rounded-xl bg-violet-600 px-1 text-[11px] font-extrabold text-white disabled:opacity-40"
+            >
+              語根を暗記
+            </button>
+            <button
+              type="button"
+              onClick={() => startQuiz(cardIds, `${scopeLabel}のテスト`)}
+              disabled={cardIds.length === 0}
+              aria-label="この絞り込みの語源カードをテスト"
+              className="min-h-11 whitespace-nowrap rounded-xl border border-violet-200 bg-white px-1 text-[11px] font-extrabold text-violet-700 disabled:opacity-40"
+            >
+              語根テスト
+            </button>
+            <button
+              type="button"
+              onClick={studyWords}
+              disabled={studyIds.length === 0}
+              aria-label="この絞り込みの語源カードに紐づく単語を暗記"
+              className="min-h-11 whitespace-nowrap rounded-xl border border-violet-200 bg-white px-1 text-[11px] font-extrabold text-violet-700 disabled:opacity-40"
+              data-etymology-word-study-action
+            >
+              単語を暗記
+            </button>
+          </div>
+        )}
+      >
+        <div className="grid grid-cols-2 gap-2" aria-label="語源カードの進み具合で絞り込む">
+          {STATUSES.map((id) => {
+            const selected = status === id
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => selectStatus(id)}
+                className={cx(
+                  'min-h-11 rounded-xl px-3 text-left text-xs font-extrabold ring-1 transition-colors',
+                  selected
+                    ? 'bg-violet-600 text-white ring-violet-600'
+                    : 'bg-white text-slate-600 ring-slate-200',
+                )}
+              >
+                {ETYMOLOGY_STATUS_META[id].short} {statusCount(progress, id)}枚
+              </button>
+            )
+          })}
         </div>
-        <div className="grid grid-cols-2 gap-2">
-          <Button
-            size="sm"
-            onClick={() => startStudy(cardIds, `${scopeLabel}を暗記`)}
-            disabled={cardIds.length === 0}
-            aria-label="この絞り込みの語源カードを暗記"
-          >
-            語根を暗記
-          </Button>
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => startQuiz(cardIds, `${scopeLabel}のテスト`)}
-            disabled={cardIds.length === 0}
-            aria-label="この絞り込みの語源カードをテスト"
-          >
-            語根をテスト
-          </Button>
+        <div aria-label="語源カードを系統で絞り込む">
+          <p className="px-1 text-xs font-extrabold text-slate-500">系統でしぼる</p>
+          <div className="mt-1.5 flex flex-wrap gap-2">
+            {FAMILIES.map((id) => {
+              const selected = family === id
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => selectFamily(id)}
+                  className={cx(
+                    'min-h-11 rounded-xl px-3 text-xs font-extrabold ring-1 transition-colors',
+                    selected
+                      ? 'bg-violet-600 text-white ring-violet-600'
+                      : 'bg-white text-slate-600 ring-slate-200',
+                  )}
+                >
+                  {FAMILY_SHORT[id]} {familyCounts[id]}枚
+                </button>
+              )
+            })}
+          </div>
         </div>
-        <Button
-          full
-          variant="secondary"
-          className="mt-2"
-          onClick={studyWords}
-          disabled={studyIds.length === 0}
-          data-etymology-word-study-action
-        >
-          <Book size={18} /> 紐づく単語を暗記
-        </Button>
-        <p className="mt-2 text-center text-xs font-bold text-slate-500">
-          単語の暗記は、これまでどおり英単語の学習記録に入ります。
-        </p>
-      </section>
+      </CatalogTools>
 
       <section
         className="rounded-2xl border border-slate-200 bg-white p-3"
@@ -341,53 +399,9 @@ export function RootsScreen() {
           compact
           unit="枚"
         />
-        <div className="mt-3 grid grid-cols-2 gap-2" aria-label="語源カードの進み具合で絞り込む">
-          {STATUSES.map((id) => {
-            const selected = status === id
-            return (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => selectStatus(id)}
-                className={cx(
-                  'min-h-11 rounded-xl px-3 text-left text-xs font-extrabold ring-1 transition-colors',
-                  selected
-                    ? 'bg-violet-600 text-white ring-violet-600'
-                    : 'bg-white text-slate-600 ring-slate-200',
-                )}
-              >
-                {ETYMOLOGY_STATUS_META[id].short} {statusCount(progress, id)}枚
-              </button>
-            )
-          })}
-        </div>
-        <div className="mt-3" aria-label="語源カードを系統で絞り込む">
-          <p className="px-1 text-xs font-extrabold text-slate-500">系統でしぼる</p>
-          <div className="mt-1.5 flex flex-wrap gap-2">
-            {FAMILIES.map((id) => {
-              const selected = family === id
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => selectFamily(id)}
-                  className={cx(
-                    'min-h-11 rounded-xl px-3 text-xs font-extrabold ring-1 transition-colors',
-                    selected
-                      ? 'bg-violet-600 text-white ring-violet-600'
-                      : 'bg-white text-slate-600 ring-slate-200',
-                  )}
-                >
-                  {FAMILY_SHORT[id]} {familyCounts[id]}枚
-                </button>
-              )
-            })}
-          </div>
-        </div>
         <p className="mt-3 rounded-xl bg-violet-50 px-3 py-2 text-xs font-bold leading-relaxed text-violet-800">
           紐づく英単語のほうは、{wordProgress.mastered}枚分が学習済み・{wordProgress.due}枚分が今日の復習です。
+          {'画面下部の「単語を暗記」は、これまでどおり英単語の学習記録に入ります。'}
         </p>
       </section>
 
@@ -461,18 +475,27 @@ export function RootsScreen() {
 
   const listView = (
     <>
-      <label className="flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 shadow-sm">
-        <Search size={18} className="text-ink/35" />
-        <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="語根・意味・由来で検索"
-          aria-label="語源カードを検索"
-          className="min-w-0 flex-1 bg-transparent text-sm font-bold text-ink outline-none placeholder:text-ink/30"
-        />
-      </label>
-
-      <p className="px-1 text-xs font-bold text-ink/45">{listCards.length}枚</p>
+      {/* 件数・学習とテストの切替・一覧と暗記の切替は画面下部の「一覧」、検索は「しぼり込み」の欄（2026-12-09）。 */}
+      <CatalogTools
+        open={filtersOpen}
+        onToggle={() => setFiltersOpen((current) => !current)}
+        label="しぼり込み"
+        summary={query.trim() ? `検索「${query.trim()}」` : 'すべて'}
+        narrowed={Boolean(query.trim())}
+        toggleProps={{ 'data-etymology-list-tools-toggle': true }}
+        viewTabs={<LearningViewTabs view={view} onChange={setView} />}
+      >
+        <label className="flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 shadow-sm ring-1 ring-slate-200">
+          <Search size={18} className="text-ink/35" />
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="語根・意味・由来で検索"
+            aria-label="語源カードを検索"
+            className="min-w-0 flex-1 bg-transparent text-sm font-bold text-ink outline-none placeholder:text-ink/30"
+          />
+        </label>
+      </CatalogTools>
 
       <NormalLearningRecordList
         entryId="etymology"
@@ -500,7 +523,8 @@ export function RootsScreen() {
       />
 
       <div className="space-y-4 px-4">
-        <LearningViewTabs view={view} onChange={setView} />
+        {/* 一覧を確認では、学ぶ／一覧を確認の切替は CatalogTools が一覧の上に置く。 */}
+        {view !== 'list' && <LearningViewTabs view={view} onChange={setView} />}
         {view === 'list' ? listView : homeView}
       </div>
     </div>
