@@ -1,6 +1,6 @@
 {
   "readMe": "社会・理科の重要語句の解説を、中学生向けの用語集の程度（意味に、背景・特徴・関連する語句・まちがえやすい語との見分け方を添える）に書き、1語ずつ読み直した記録。値は語句・意味・解説の指紋。確認は node scripts/checks/junior-social-science-glossary.mjs、押し直しは --stamp <単元ID>。",
-  "reviewedOn": "2026-12-05",
+  "reviewedOn": "2026-12-09",
   "terms": {
     "chm-01-t01": "10803d3124fd7a85fed3cabc2f6961871a838d5a27bdfc03142ce479ce549b7e",
     "chm-01-t02": "823eb55684c85b7312328d40f4ce58bbfeb1c161ae451a2f675f30d6ab0e2b0f",
@@ -2551,7 +2551,7 @@
     "gtk-03-t09": "0805a870ac309bccba04f49596caf32467792663dd06fd04849b3bf2ed4e58a5",
     "gtk-03-t10": "f91275da3667caa9f6fb8785e4013d8b88829f738e9357ca12ffef1d92cd069c",
     "gtk-03-t11": "b9f0d515160f052b1d2a90abf934bd37c9d8c92a080740741a382138f2339190",
-    "gtk-03-t12": "e56de41c445f6ac0ada7e64bb5599fca9996f71d719cf083736dcae7c20268bb",
+    "gtk-03-t12": "6d7acb511f26ac5343978af5a78aa9606458a80fe98910e870237a7e827a1989",
     "gtk-03-t13": "28369c87a7b8772235636cee877a4a8da6f5db3645e08075cf1e494bc165ccb1",
     "gtk-03-t14": "e47a43591fed27139bffdad75511ed4cd1b3388a6c687de9f4af80dc1d8193cf",
     "gtk-03-t15": "b65169bda5b788abaa2cb2a6409fe0f66fa90296262dc20a03ef57fe0dbdd1a4",

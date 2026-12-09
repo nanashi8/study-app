@@ -431,8 +431,9 @@ export const GEO_TANKYU_CH5 = [
           caption: '海洋国家としての日本',
           items: [
             {
-              type: 'japanMap',
-              view: { lon: [121.5, 155.5], lat: [19, 47] },
+              type: 'worldMap',
+              view: { lon: [118, 158], lat: [14, 49] },
+              hideLegend: true,
               points: [
                 { lon: 153.98, lat: 24.28, label: 'A' },
                 { lon: 136.08, lat: 20.42, label: 'B' },

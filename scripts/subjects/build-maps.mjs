@@ -254,6 +254,7 @@ const worldCountries = [...countries.values()].map((country) => {
 
 // 世界の大河（Natural Earth の川の中心線）。figure.rivers に id を並べると地図に描く。
 // names は Natural Earth の名前（上流・支流の区間も同じ川として描く）。
+// ティグリス川・ユーフラテス川の上流は、トルコ・シリアの名前（Dicle・Firat・Al Furat）で入っている（2026-12-09、下流だけ描いて短かった）。
 const RIVERS_URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_rivers_lake_centerlines.geojson'
 const RIVERS = Object.freeze([
   { id: 'yangtze', label: '長江', names: ['Yangtze', 'Tongtian'] },
@@ -261,8 +262,8 @@ const RIVERS = Object.freeze([
   { id: 'mekong', label: 'メコン川', names: ['Mekong'] },
   { id: 'ganges', label: 'ガンジス川', names: ['Ganges'] },
   { id: 'indus', label: 'インダス川', names: ['Indus'] },
-  { id: 'tigris', label: 'ティグリス川', names: ['Tigris'] },
-  { id: 'euphrates', label: 'ユーフラテス川', names: ['Euphrates'] },
+  { id: 'tigris', label: 'ティグリス川', names: ['Tigris', 'Dicle'] },
+  { id: 'euphrates', label: 'ユーフラテス川', names: ['Euphrates', 'Firat', 'Al Furat'] },
   { id: 'ob', label: 'オビ川', names: ['Ob'] },
   { id: 'lena', label: 'レナ川', names: ['Lena'] },
   { id: 'rhine', label: 'ライン川', names: ['Rhine', 'Rhein'] },

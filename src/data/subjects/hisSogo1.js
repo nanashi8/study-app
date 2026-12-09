@@ -84,13 +84,18 @@ export const HIS_SOGO_P1 = [
                     { from: 1868, to: 1912, text: '明治' },
                     { from: 1912, to: 1926, text: '大正', quiet: true },
                     { from: 1926, to: 1989, text: '昭和' },
-                    { from: 1989, to: 2019, text: '平成', quiet: true },
+                    { from: 1989, to: 2019, text: '平成' },
                     { from: 2019, to: 2025, text: '令和', quiet: true },
                   ],
                   ticks: [
                     { at: 1868, text: '1868' },
                     { at: 1912, text: '1912' },
                     { at: 1989, text: '1989' },
+                  ],
+                  // 帯がせまくて名前が入らない大正・令和は、しるしで名前を示す（2026-12-09、名前のない帯になっていた）。
+                  marks: [
+                    { at: 1919, text: '大正' },
+                    { at: 2022, text: '令和', anchor: 'end' },
                   ],
                 },
               ],

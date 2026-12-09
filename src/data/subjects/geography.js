@@ -1703,7 +1703,7 @@ export const GEOGRAPHY_UNITS = [
               rivers: ['rhine', 'danube'],
               parallels: [{ lat: 43, text: '北緯43度（札幌と同じ緯度）' }],
               arrows: [
-                { path: [[-23, 46.5], [-16, 51.5], [-8, 57.5], [2, 63.5], [12, 68.8]], color: '#dc2626', dashed: true },
+                { path: [[-23, 46.5], [-16, 51.5], [-11.5, 58], [0, 63.5], [12, 68.8]], color: '#dc2626', dashed: true },
                 { path: [[-23, 55], [-6, 54]], color: '#475569' },
                 { path: [[-23, 48.5], [-6, 47]], color: '#475569' },
               ],

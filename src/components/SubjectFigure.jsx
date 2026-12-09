@@ -276,7 +276,15 @@ function ChainFigure({ figure }) {
   )
 }
 
+// 年の欄のはばは、いちばん長い年の文字に合わせる（2026-12-09、「1950年10月」が「1950年10 / 月」と2行に折れていた）。
+// 数字は約7px、ほかの文字は約12.5pxとして見積もり、56〜84pxの間にする。
+function timelineYearWidth(groups) {
+  const widths = groups.flatMap((group) => group.events.map(([year]) => [...String(year)].reduce((sum, ch) => sum + (/[0-9]/.test(ch) ? 7 : 12.5), 0)))
+  return Math.min(84, Math.max(56, Math.ceil(Math.max(0, ...widths)) + 4))
+}
+
 function TimelineFigure({ figure }) {
+  const yearWidth = timelineYearWidth(figure.groups)
   return (
     <div className="space-y-2" data-subject-figure-timeline>
       {figure.groups.map((group, groupIndex) => (
@@ -286,7 +294,7 @@ function TimelineFigure({ figure }) {
             {group.events.map(([year, text]) => (
               <li key={`${year}-${text}`} className="relative flex gap-2 py-1 pl-3">
                 <span className="absolute -left-[5px] top-2.5 h-2 w-2 rounded-full bg-slate-600" aria-hidden="true" />
-                <span className="w-14 shrink-0 text-[12px] font-extrabold tabular-nums text-slate-700"><SubjectText>{String(year)}</SubjectText></span>
+                <span className="shrink-0 text-[12px] font-extrabold tabular-nums text-slate-700" style={{ width: yearWidth }}><SubjectText>{String(year)}</SubjectText></span>
                 <span className="min-w-0 flex-1 text-[12.5px] font-bold leading-snug text-ink"><SubjectText>{text}</SubjectText></span>
               </li>
             ))}

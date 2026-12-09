@@ -1204,7 +1204,7 @@ export const HIS_SOGO_P2 = [
               type: 'worldMap',
               view: { lon: [68, 128], lat: [-12, 30] },
               fills: {
-                IND: '#fca5a5', PAK: '#fca5a5', BGD: '#fca5a5', LKA: '#fca5a5', MMR: '#fca5a5', MYS: '#fca5a5',
+                IND: '#fca5a5', PAK: '#fca5a5', BGD: '#fca5a5', LKA: '#fca5a5', MMR: '#fca5a5', MYS: '#fca5a5', BRN: '#fca5a5',
                 VNM: '#93c5fd', LAO: '#93c5fd', KHM: '#93c5fd',
                 IDN: '#fdba74',
                 PHL: '#86efac',
@@ -1387,15 +1387,15 @@ export const HIS_SOGO_P2 = [
           type: 'worldMap',
           view: { lon: [68, 128], lat: [-12, 30] },
           fills: {
-            IND: '#fca5a5', MMR: '#fca5a5', MYS: '#fca5a5',
-            VNM: '#93c5fd', KHM: '#93c5fd',
+            IND: '#fca5a5', PAK: '#fca5a5', BGD: '#fca5a5', LKA: '#fca5a5', MMR: '#fca5a5', MYS: '#fca5a5', BRN: '#fca5a5',
+            VNM: '#93c5fd', LAO: '#93c5fd', KHM: '#93c5fd',
             IDN: '#fdba74', PHL: '#86efac', THA: '#fde68a',
           },
           legend: [['イギリスの支配', '#fca5a5'], ['フランスの支配', '#93c5fd'], ['オランダの支配', '#fdba74'], ['アメリカの支配', '#86efac'], ['独立を保った', '#fde68a']],
         },
         read: [
           '凡例から、赤がイギリス、青がフランス、だいだい色がオランダ、緑がアメリカ、黄が独立を保った国である。',
-          'インドからビルマ・マレー半島はイギリス、ベトナム・カンボジアはフランス、インドネシアはオランダ、フィリピンはアメリカの色である。',
+          'インドからビルマ・マレー半島はイギリス、ベトナム・ラオス・カンボジアはフランス、インドネシアはオランダ、フィリピンはアメリカの色である。',
           '東南アジアで、黄色（独立）のタイは、赤（イギリス）と青（フランス）の間にある。',
         ],
         choices: [

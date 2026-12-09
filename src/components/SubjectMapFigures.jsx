@@ -10,6 +10,7 @@ import {
   projectWorld,
   projectWorldShifted,
   worldLongitude,
+  projectWorldPath,
 } from '../data/subjects/projection.js'
 
 // 社会の地図の図（世界地図・日本地図）。形は data/subjects/maps.js、投影は data/subjects/projection.js。
@@ -112,8 +113,14 @@ function PointShape({ x, y, r, shape = 'circle', color = INK, stroke }) {
 }
 
 /** 記号（白い丸に文字）。u は画面の1pxにあたる図の長さ。 */
-function Mark({ x, y, label, u, tone = INK }) {
+function Mark({ x, y, label, u, tone = INK, box = null }) {
   const r = 8.5 * u
+  // 丸が図のふちで切れないように、内側へ寄せる（2026-12-09、地図の左のふちのアイスランドの丸が半分切れていた）。
+  if (box) {
+    const edge = r + 1.5 * u
+    x = Math.min(Math.max(x, box.x + edge), box.x + box.w - edge)
+    y = Math.min(Math.max(y, box.y + edge), box.y + box.h - edge)
+  }
   return (
     <g>
       <circle cx={x} cy={y} r={r} fill="#ffffff" stroke={tone} strokeWidth={1.5 * u} />
@@ -143,7 +150,7 @@ function Point({ x, y, label, text, u, flip = false, box = null, color, shape })
   return (
     <g data-subject-map-point>
       {label
-        ? <Mark x={x} y={y} label={label} u={u} />
+        ? <Mark x={x} y={y} label={label} u={u} box={box} />
         : styled
           ? <PointShape x={x} y={y} r={4.4 * u} shape={shape} color={color ?? INK} stroke={1.2 * u} />
           : <circle cx={x} cy={y} r={3.2 * u} fill={INK} stroke="#ffffff" strokeWidth={1.2 * u} />}
@@ -204,18 +211,26 @@ function arrowHead(points, u, color) {
   )
 }
 
-function Arrows({ arrows, project, u, box }) {
+function Arrows({ arrows, project, projectPath, u, box }) {
   return (arrows ?? []).map((arrow, index) => {
     const color = arrow.color ?? '#b91c1c'
-    const points = arrow.path.map(([lon, lat]) => project(lon, lat))
-    const d = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join(' ')
+    const projected = projectPath ? projectPath(arrow.path) : { points: arrow.path.map(([lon, lat]) => project(lon, lat)), copies: [] }
+    const points = projected.points
+    const toD = (line) => line.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join(' ')
+    const stroke = { fill: 'none', stroke: color, strokeWidth: (arrow.width ?? 2.2) * u, strokeDasharray: arrow.dashed ? `${6 * u} ${4 * u}` : undefined, strokeLinecap: 'round', strokeLinejoin: 'round' }
     const textAt = arrow.textAt ? project(...arrow.textAt) : null
     // 矢印の文字は、図の外へはみ出さないように内側へ寄せる。
     const textX = textAt && box ? clampTextX(textAt[0], arrow.text, (arrow.textSize ?? 10) * u, box, 'start', 2 * u) : textAt?.[0]
     return (
       <g key={`arrow-${index}`}>
-        <path d={d} fill="none" stroke={color} strokeWidth={(arrow.width ?? 2.2) * u} strokeDasharray={arrow.dashed ? `${6 * u} ${4 * u}` : undefined} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={toD(points)} {...stroke} />
         {arrow.head !== false && arrowHead(points, u, color)}
+        {projected.copies.map((copy, c) => (
+          <g key={c}>
+            <path d={toD(copy)} {...stroke} />
+            {arrow.head !== false && arrowHead(copy, u, color)}
+          </g>
+        ))}
         {textAt && <Halo x={textX} y={textAt[1]} u={u} size={arrow.textSize ?? 10} weight="800" color={arrow.textColor ?? color}>{arrow.text}</Halo>}
       </g>
     )
@@ -364,9 +379,9 @@ export function WorldMapFigure({ figure }) {
             )
           })}
           <Labels labels={figure.labels} project={projectWorld} u={u} box={box} />
-          <Arrows arrows={figure.arrows} project={projectWorld} u={u} box={box} />
+          <Arrows arrows={figure.arrows} project={projectWorld} projectPath={(path) => projectWorldPath(path, figure.view)} u={u} box={box} />
           {WORLD_MAP.countries.filter((country) => marks[country.code]).map((country) => (
-            <Mark key={country.code} x={country.x} y={country.y} label={marks[country.code]} u={u} />
+            <Mark key={country.code} x={country.x} y={country.y} label={marks[country.code]} u={u} box={box} />
           ))}
           {(figure.points ?? []).map((point, index) => {
             const [x, y] = projectWorld(point.lon, point.lat)
@@ -424,6 +439,8 @@ export function JapanMapFigure({ figure }) {
   const fillOf = (pref) => fills[pref.code] ?? (figure.regions ? JAPAN_REGION_META[pref.region].color : LAND)
   const clipId = `japan-clip-${Math.round(box.x)}-${Math.round(box.y)}-${Math.round(box.w)}`
   const showInset = box.inset && figure.inset !== false
+  // 囲みを出さない図では、南西諸島の点も囲みへ移さず本図の位置に置く（2026-12-09、範囲を決めた図で与那国島・沖縄県の点が日本海の上に出ていた）。
+  const project = showInset ? projectJapan : projectJapanMain
   return (
     <div>
       <svg viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} className="h-auto w-full" role="img" aria-label={figure.caption ?? '日本地図'} data-subject-figure-japan>
@@ -433,22 +450,24 @@ export function JapanMapFigure({ figure }) {
         <g clipPath={`url(#${clipId})`}>
           <rect x={box.x} y={box.y} width={box.w} height={box.h} fill={SEA} />
           {showInset && <rect x={inset.x} y={inset.y} width={inset.w} height={inset.h} fill={SEA} stroke="#94a3b8" strokeWidth={1.2 * u} />}
-          {prefectures.map((pref) => (
-            <path key={pref.code} d={pref.d} fill={fillOf(pref)} stroke="#ffffff" strokeWidth={0.9 * u} strokeLinejoin="round" />
-          ))}
+          {prefectures.map((pref) => {
+            // 沖縄県は囲みの中で島が小さいので、色をぬったときは同じ色のふちで太らせて見えるようにする（2026-12-09、色が見えなかった）。
+            const tinyFilled = pref.code === 'JP-47' && fillOf(pref) !== LAND
+            return <path key={pref.code} d={pref.d} fill={fillOf(pref)} stroke={tinyFilled ? fillOf(pref) : '#ffffff'} strokeWidth={(tinyFilled ? 3.2 : 0.9) * u} strokeLinejoin="round" />
+          })}
           <path d={territories.northern} fill={fills.northern ?? (figure.regions ? JAPAN_REGION_META.hokkaido.color : LAND)} stroke="#ffffff" strokeWidth={0.9 * u} />
           <circle cx={territories.takeshima.x} cy={territories.takeshima.y} r={2.6 * u} fill={figure.regions ? JAPAN_REGION_META.chugokuShikoku.color : '#cbd5e1'} stroke="#64748b" strokeWidth={0.7 * u} />
           {/* 尖閣諸島は南西諸島の囲みの中に描く（囲みを出さない図では描かない）。 */}
           {showInset && <circle cx={territories.senkaku.x} cy={territories.senkaku.y} r={2.6 * u} fill={figure.regions ? JAPAN_REGION_META.kyushu.color : '#cbd5e1'} stroke="#64748b" strokeWidth={0.7 * u} />}
           {lakes.map((lake) => <path key={lake.name} d={lake.d} fill="#bfdbfe" stroke="#93c5fd" strokeWidth={0.6 * u} />)}
           {figure.grid && <JapanGrid step={figure.grid} box={box} u={u} showLabels={figure.gridLabels !== false} />}
-          <Labels labels={figure.labels} project={projectJapan} u={u} box={box} />
-          <Arrows arrows={figure.arrows} project={projectJapan} u={u} box={box} />
+          <Labels labels={figure.labels} project={project} u={u} box={box} />
+          <Arrows arrows={figure.arrows} project={project} u={u} box={box} />
           {prefectures.filter((pref) => marks[pref.code]).map((pref) => (
-            <Mark key={pref.code} x={pref.x} y={pref.y} label={marks[pref.code]} u={u} />
+            <Mark key={pref.code} x={pref.x} y={pref.y} label={marks[pref.code]} u={u} box={box} />
           ))}
           {(figure.points ?? []).map((point, index) => {
-            const [x, y] = projectJapan(point.lon, point.lat)
+            const [x, y] = project(point.lon, point.lat)
             return <Point key={`point-${index}`} x={x} y={y} label={point.label} text={point.text} u={u} flip={point.side ? point.side === 'left' : x > box.x + box.w * 0.62} box={box} color={point.color} shape={point.shape} />
           })}
         </g>

@@ -429,8 +429,13 @@ function SdgsGridDiagram({ highlight = {} }) {
           </g>
         )
       })}
-      <rect x="8" y="182" width="12" height="10" rx="2" fill="#ccfbf1" stroke="#0f766e" />
-      <T x={24} y={191} size={8.5}>理科の学習とつながりが深い目標（表の6つ）</T>
+      {/* 色をつけた目標があるときだけ、色の説明を出す（2026-12-09、色のない公民の図にも説明が出ていた）。 */}
+      {Object.keys(highlight).length > 0 && (
+        <g>
+          <rect x="8" y="182" width="12" height="10" rx="2" fill="#ccfbf1" stroke="#0f766e" />
+          <T x={24} y={191} size={8.5}>理科の学習とつながりが深い目標（表の6つ）</T>
+        </g>
+      )}
     </svg>
   )
 }

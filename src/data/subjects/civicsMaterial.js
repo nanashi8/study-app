@@ -3441,7 +3441,41 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
       "text": "次の図は、ものごとを2つの観点で整理する方法を表している。この方法の使い方として、最も適切なものはどれか。",
       "figure": {
         "type": "diagram",
-        "name": "quadrant"
+        "name": "quadrant",
+        "x": {
+          "label": "効率",
+          "low": "無駄が多い",
+          "high": "無駄がない"
+        },
+        "y": {
+          "label": "公正",
+          "low": "かたよる",
+          "high": "かたよらない"
+        },
+        "items": [
+          {
+            "label": "A",
+            "x": 0.42,
+            "y": 0.15,
+            "text": "1人が全部",
+            "tone": "bad"
+          },
+          {
+            "label": "B",
+            "x": 0.15,
+            "y": 0.82,
+            "text": "全員で全部",
+            "tone": "mid"
+          },
+          {
+            "label": "C",
+            "x": 0.82,
+            "y": 0.82,
+            "text": "班で交代",
+            "tone": "good"
+          }
+        ],
+        "caption": "そうじ当番の3つの案を、効率と公正で並べた例"
       },
       "read": [
         "図は、たてと横の2つの観点で、ものごとを4つに分けて整理している。",
@@ -4210,7 +4244,41 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
       "text": "次の図は、ものごとを2つの観点で整理する方法を表している。話し合いでこの方法を使うと、どのような良い点があるか書きなさい。",
       "figure": {
         "type": "diagram",
-        "name": "quadrant"
+        "name": "quadrant",
+        "x": {
+          "label": "効率",
+          "low": "無駄が多い",
+          "high": "無駄がない"
+        },
+        "y": {
+          "label": "公正",
+          "low": "かたよる",
+          "high": "かたよらない"
+        },
+        "items": [
+          {
+            "label": "A",
+            "x": 0.42,
+            "y": 0.15,
+            "text": "1人が全部",
+            "tone": "bad"
+          },
+          {
+            "label": "B",
+            "x": 0.15,
+            "y": 0.82,
+            "text": "全員で全部",
+            "tone": "mid"
+          },
+          {
+            "label": "C",
+            "x": 0.82,
+            "y": 0.82,
+            "text": "班で交代",
+            "tone": "good"
+          }
+        ],
+        "caption": "そうじ当番の3つの案を、効率と公正で並べた例"
       },
       "read": [
         "図から、2つの観点でものごとを4つに分けて整理できることが分かる。",

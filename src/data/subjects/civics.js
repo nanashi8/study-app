@@ -484,6 +484,8 @@ export const CIVICS_UNITS = [
                     { at: 1800, text: '1800' },
                     { at: 2000, text: '2000年' },
                   ],
+                  // 帯がせまくて名前が入らない安土桃山時代は、しるしで名前を示す（2026-12-09）。
+                  marks: [{ at: 1588, text: '安土桃山' }],
                 },
                 { from: 1300, to: 2025, bands: [{ from: 1380, to: 2025, text: '能・狂言', tone: 'purple' }] },
                 { from: 1300, to: 2025, bands: [{ from: 1480, to: 2025, text: '茶道・華道', tone: 'teal' }] },

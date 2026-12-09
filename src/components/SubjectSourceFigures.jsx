@@ -52,6 +52,8 @@ export function TopoMapFigure({ figure }) {
   return (
     <svg viewBox={`0 0 300 ${height}`} className="h-auto w-full" role="img" aria-label="地形図" data-subject-topomap>
       <rect x="0.5" y="0.5" width="299" height={height - 1} fill="#fffdf7" stroke="#94a3b8" />
+      {/* 海や湖（多角形）。地形の模式図で、海に面することを見せる（2026-12-09、鎌倉・広島の地形の図）。 */}
+      {(figure.sea ?? []).map((points, index) => <path key={`w-${index}`} d={path(points, true)} fill="#dbeafe" stroke="#93c5fd" strokeWidth="0.8" />)}
       {(figure.contours ?? []).map((contour, index) => {
         const major = contour.h % 50 === 0
         const [lx, ly] = contour.points[Math.floor(contour.points.length / 2)]

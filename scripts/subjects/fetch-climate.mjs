@@ -42,6 +42,8 @@ const WORLD_STATIONS = [
   { id: 'sydney', label: 'シドニー', station: 94767 },
   { id: 'moscow', label: 'モスクワ', station: 27612 },
   { id: 'yakutsk', label: 'ヤクーツク', station: 24959 },
+  // 冷帯冬季少雨気候の例。ヤクーツクは冬の降水が少ないが、最少雨月が夏の最多雨月の10分の1をこえるので冷帯湿潤気候になる（2026-12-09）。
+  { id: 'changchun', label: 'チャンチュン（長春）', station: 54161 },
   { id: 'barrow', label: 'バロー', station: 70026 },
   // 氷雪気候：南極の昭和基地は降水量を観測していないので、降水量まであるミールヌイ基地（南極大陸の沿岸）を使う。
   { id: 'mirny', label: 'ミールヌイ（南極）', station: 89592 },

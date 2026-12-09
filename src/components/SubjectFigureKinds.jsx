@@ -270,9 +270,16 @@ export function PeriodsFigure({ figure }) {
           const x1 = sx(Math.max(row.from, band.from))
           const x2 = sx(Math.min(row.to, band.to))
           const tone = band.tone ? toneOf(band.tone) : { fill: PERIOD_COLORS[index % PERIOD_COLORS.length], stroke: '#94a3b8', ink: INK }
-          const size = band.size ?? 9.5
-          const width = textWidth(lines(band.text)[0] ?? '', size)
-          return { ...band, index, x1, x2, tone, size, fits: width + 4 <= x2 - x1, outsideLeft: x1 - 3 - width >= left + 2 }
+          // 帯に入らない名前は、まず8.5まで小さくして帯の中に入れる（画面で8px未満にしない）（2026-12-09、「明治〜」が左どなりの江戸の帯の上に書かれていた）。
+          let size = band.size ?? 9.5
+          const first = lines(band.text)[0] ?? ''
+          while (textWidth(first, size) + 4 > x2 - x1 && size > 8.5) size = Math.max(8.5, size - 0.5)
+          const width = textWidth(first, size)
+          return { ...band, index, x1, x2, tone, size, fits: width + 4 <= x2 - x1, width }
+        }).map((band, i, all) => {
+          // 帯の外に書くのは、となりに帯がなく、あいているときだけ。
+          const leftFree = band.x1 - 3 - band.width >= left + 2 && all.every((other) => other === band || other.x2 <= band.x1 - 3 - band.width || other.x1 >= band.x1)
+          return { ...band, outsideLeft: leftFree }
         })
         const parent = rowIndex > 0 && row.zoom ? figure.rows[rowIndex - 1] : null
         return (

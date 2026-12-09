@@ -33,6 +33,35 @@ export function projectWorldShifted(shiftedLon, lat) {
 /** 世界地図の上の位置 [x, y]。lon は -180〜180（西経は負）、lat は -90〜90（南緯は負）。 */
 export const projectWorld = (lon, lat) => projectWorldShifted(worldLongitude(lon), lat)
 
+// 矢印の点を、前の点から地図の切れ目（西経25度）を越えて反対側の端へ飛ばないようにつないで描く（2026-12-09、
+// メキシコ湾流の矢印が西経45度→西経23度で切れ目をまたぎ、太平洋の上を横切ってヨーロッパの西まで線が引かれていた）。
+// 切れ目の先は地図の外へ出て、図のふちで切れる。
+/** 世界地図の上の線の点の並び { points: [[x, y]…], copies: [切れ目の反対側の写し…] }。前の点から近いほうへつなぐ（切れ目をまたいでも反対側へ飛ばない）。 */
+export function projectWorldPath(path, view) {
+  const shifted = []
+  for (const [lon] of path) {
+    let value = worldLongitude(lon)
+    const previous = shifted.at(-1)
+    if (previous !== undefined) {
+      while (value - previous > 180) value -= 360
+      while (previous - value > 180) value += 360
+    }
+    shifted.push(value)
+  }
+  // つないだ線を、表示している範囲（なければ地図全体）にいちばん多くの点が入る側へ丸ごと寄せる。
+  // 線が切れ目をまたぐとき（ヨーロッパから西へ出る航路など）は、反対側の写しも返す（図のふちで切れる）。
+  const west = view ? worldLongitude(view.lon[0]) : WORLD_PROJECTION.west
+  let east = view ? worldLongitude(view.lon[1]) : WORLD_PROJECTION.east
+  if (east <= west) east += 360
+  const inside = (offset) => shifted.filter((value) => value + offset >= west && value + offset <= east).length
+  const crosses = (offset) => shifted.some((value, i) => i > 0 && Math.min(value, shifted[i - 1]) + offset < east && Math.max(value, shifted[i - 1]) + offset > west)
+  const offsets = [0, -360, 360].sort((a, b) => inside(b) - inside(a))
+  const draw = (offset) => path.map(([, lat], index) => projectWorldShifted(shifted[index] + offset, lat))
+  // 写しは、線が切れ目をまたぐときだけ（またがない線の写しは、地図の左右の重なりにかかる余分な線になる）。
+  const spansCut = new Set(path.map(([lon], index) => shifted[index] - worldLongitude(lon))).size > 1
+  return { points: draw(offsets[0]), copies: spansCut ? offsets.slice(1).filter(crosses).map(draw) : [] }
+}
+
 // 日本地図：九州〜北海道の本図と、南西諸島（沖縄県・奄美）の囲みの2つ。どちらも北緯38度で横を縮めた正距円筒図法。
 export const JAPAN_PROJECTION = Object.freeze({
   k: Math.cos((38 * Math.PI) / 180),

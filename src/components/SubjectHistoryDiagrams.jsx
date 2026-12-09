@@ -142,9 +142,10 @@ function MutualBondDiagram({ top = '将軍', bottom = '御家人', down = ['御�
 }
 
 // ── 三角貿易 ─────────────────────────────────────────────────────────
-//   { name: 'tradeTriangle', nodes: ['イギリス', '清', 'インド'], flows: ['綿織物', 'アヘン', '茶'], note? }
+//   { name: 'tradeTriangle', nodes: ['イギリス', '清', 'インド'], flows: ['綿織物', 'アヘン', '茶'] }
+// 注（figure.note）は図の下の共通の注に出す（2026-12-09、図の中にも書いて同じ文が2回出ていた）。
 // 3つの国を三角形に置き、1つ目→3つ目、3つ目→2つ目、2つ目→1つ目の順に、運ばれた品物を矢印で示す。
-function TradeTriangleDiagram({ nodes = ['イギリス', '清', 'インド'], flows = ['綿織物', 'アヘン', '茶'], note }) {
+function TradeTriangleDiagram({ nodes = ['イギリス', '清', 'インド'], flows = ['綿織物', 'アヘン', '茶'] }) {
   const at = [[62, 40], [238, 40], [150, 176]]
   const box = (x, y, text) => (
     <g key={text}>
@@ -167,7 +168,7 @@ function TradeTriangleDiagram({ nodes = ['イギリス', '清', 'インド'], fl
     return [x1 + ((x2 - x1) * by) / length, y1 + ((y2 - y1) * by) / length]
   }
   return (
-    <svg viewBox="0 0 300 226" className="h-auto w-full" role="img" aria-label="三角貿易" data-subject-diagram="tradeTriangle">
+    <svg viewBox="0 0 300 200" className="h-auto w-full" role="img" aria-label="三角貿易" data-subject-diagram="tradeTriangle">
       {arrows.map(([from, to, text, [tx, ty]]) => {
         const start = shorten(at[from], at[to])
         const end = shorten(at[to], at[from])
@@ -182,7 +183,6 @@ function TradeTriangleDiagram({ nodes = ['イギリス', '清', 'インド'], fl
         )
       })}
       {nodes.map((text, index) => box(at[index][0], at[index][1], text))}
-      {note && <Label x={150} y={218} size={8.5} anchor="middle" color={MUTED}>{note}</Label>}
     </svg>
   )
 }

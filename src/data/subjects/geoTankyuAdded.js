@@ -4510,16 +4510,6 @@ export const GEO_TANKYU_ADDED_QUESTIONS = Object.freeze({
       "explanation": "老年人口率は、若者が流出した地方の県で高く、大都市圏や出生率の高い沖縄県で低い。",
       "figure": {
         "type": "japanMap",
-        "view": {
-          "lon": [
-            128.5,
-            146
-          ],
-          "lat": [
-            30.5,
-            45.6
-          ]
-        },
         "points": [
           {
             "lon": 140.1,

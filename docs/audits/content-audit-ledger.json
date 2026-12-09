@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-09T13:45:53.657Z",
+  "auditedAt": "2026-12-09T16:00:08.845Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 36714,
     "storedAndGeneratedQuestionPathCount": 20724,
     "storedAndGeneratedChoicePathCount": 81577,
-    "overallContentSha256": "abe6cddf88d1cfb81ab60e7d761ee88bfb3eb1cf3c30583c5dda723b0ac94989"
+    "overallContentSha256": "775e1785497bdb403eb822cf26fdd0eef728c7dffef68c4ca2c570a43420aae9"
   },
   "completionCriteria": [
     "全26教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "e69d97774d3375a39bc638ec55833578187586a26e49f7fa96513d860af5347a",
+    "sha256": "3291ed94ef8909cdfdae9880f7ac398540ebd597384ab68820be5f9a8d348df4",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -474,6 +474,7 @@
       "tests/scroll-back-from-bottom.test.mjs",
       "tests/session-size.test.mjs",
       "tests/sheet-layer.test.mjs",
+      "tests/social-figure-check.test.mjs",
       "tests/social-term-furigana-screen.test.mjs",
       "tests/social-term-furigana.test.mjs",
       "tests/social-truth-audit.test.mjs",
@@ -1074,7 +1075,7 @@
       "quizItemCount": 5470,
       "learningIdOrderSha256": "73971af62746e6f128c07a32ad93a22ba6d922beb5c40c0d5abe1e6fe50f6b28",
       "quizIdOrderSha256": "73971af62746e6f128c07a32ad93a22ba6d922beb5c40c0d5abe1e6fe50f6b28",
-      "contentSha256": "723cac3326e9472044126c0e8cc02eda8655b58744a469604a2c5b2432ed5ac3",
+      "contentSha256": "266e926a75a335f25d17fc5d2a2dc59196e2f9a80ac44d2dcb7443b31b284ddc",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1097,7 +1098,7 @@
       "quizItemCount": 7577,
       "learningIdOrderSha256": "1d3076b818bc12e8ff5276723e6324a4bb8291deb469187e18416ca2e03ccd90",
       "quizIdOrderSha256": "1d3076b818bc12e8ff5276723e6324a4bb8291deb469187e18416ca2e03ccd90",
-      "contentSha256": "b03fa090854885ba62220fe89d885e87541daee4bdb08325638e46347cd85ab9",
+      "contentSha256": "7daebd8c936afaeae3732666fe7565fc4292f196a6b695700f19a8ccd3a84ef0",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1321,7 +1322,7 @@
       "choiceCount": 28096,
       "generalRationaleCount": 7024,
       "choiceSpecificRationaleCount": 28096,
-      "questionSetSha256": "f481c0d42fb870eb45b0b6ab27f2481cc607adf4b4877fa8154ceb27cfe471de",
+      "questionSetSha256": "de4cd5ecfbf791b9e2757efe9cc32fc692e978e6196f1e933ed087c5af42ec29",
       "result": "pass",
       "failureCount": 0,
       "failures": []

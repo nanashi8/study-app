@@ -44,8 +44,8 @@ export const JHS_TANKYU_P10 = [
               view: { lon: [105, 135], lat: [20, 44] },
               points: [
                 { lon: 122.2, lat: 40.0, label: 'A' },
-                { lon: 121.0, lat: 23.7, label: 'B' },
-                { lon: 119.6, lat: 23.6, label: 'C' },
+                { lon: 121.5, lat: 24.2, label: 'B' },
+                { lon: 119.4, lat: 23.5, label: 'C' },
                 { lon: 130.94, lat: 33.96, label: 'D' },
               ],
               caption: '図1 下関条約にかかわる場所（A 遼東半島、B 台湾、C 澎湖諸島、D 下関）',
@@ -307,8 +307,8 @@ export const JHS_TANKYU_P10 = [
           view: { lon: [105, 135], lat: [20, 44] },
           points: [
             { lon: 122.2, lat: 40.0, label: 'A' },
-            { lon: 121.0, lat: 23.7, label: 'B' },
-            { lon: 119.6, lat: 23.6, label: 'C' },
+            { lon: 121.5, lat: 24.2, label: 'B' },
+            { lon: 119.4, lat: 23.5, label: 'C' },
             { lon: 130.94, lat: 33.96, label: 'D' },
           ],
         },

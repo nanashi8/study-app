@@ -57,11 +57,16 @@ export const HIS_SOGO_P8 = [
               view: { lon: [-12, 70], lat: [34, 70] },
               hideLegend: true,
               fills: {
-                USA: '#e2e8f0', GBR: '#93c5fd', FRA: '#93c5fd', DEU: '#93c5fd', ITA: '#93c5fd', BEL: '#93c5fd', NLD: '#93c5fd', LUX: '#93c5fd', PRT: '#93c5fd', GRC: '#93c5fd', TUR: '#93c5fd', NOR: '#93c5fd', DNK: '#93c5fd',
-                POL: '#fca5a5', CZE: '#fca5a5', HUN: '#fca5a5', ROU: '#fca5a5', BGR: '#fca5a5', RUS: '#fca5a5', UKR: '#fca5a5',
+                USA: '#e2e8f0', GBR: '#93c5fd', FRA: '#93c5fd', ITA: '#93c5fd', BEL: '#93c5fd', NLD: '#93c5fd', LUX: '#93c5fd', PRT: '#93c5fd', GRC: '#93c5fd', TUR: '#93c5fd', NOR: '#93c5fd', DNK: '#93c5fd', ISL: '#93c5fd',
+                POL: '#fca5a5', CZE: '#fca5a5', SVK: '#fca5a5', HUN: '#fca5a5', ROU: '#fca5a5', BGR: '#fca5a5', ALB: '#fca5a5', RUS: '#fca5a5', UKR: '#fca5a5', BLR: '#fca5a5', MDA: '#fca5a5', EST: '#fca5a5', LVA: '#fca5a5', LTU: '#fca5a5',
               },
+              labels: [
+                { lon: 8.2, lat: 50.3, text: '西ドイツ', color: '#1d4ed8', size: 8.5 },
+                { lon: 13.2, lat: 52.6, text: '東ドイツ', color: '#b91c1c', size: 8.5 },
+              ],
               legend: [['NATOの国（西側）', '#93c5fd'], ['ワルシャワ条約機構の国（東側）', '#fca5a5']],
               caption: '図1 ヨーロッパの2つの陣営（1955年以降、おおよそ）',
+              note: '国の形は今のもの。当時のドイツは東西に分かれ、西ドイツがNATO、東ドイツがワルシャワ条約機構に加わっていた。バルト3国・ベラルーシ・ウクライナ・モルドバはソ連の一部だった。',
             },
             {
               type: 'table',

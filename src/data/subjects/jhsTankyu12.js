@@ -100,9 +100,9 @@ export const JHS_TANKYU_P12 = [
           items: [
             {
               type: 'worldMap',
-              view: { lon: [90, -160], lat: [-15, 45] },
+              view: { lon: [90, -150], lat: [-15, 45] },
               points: [
-                { lon: 157.95, lat: 21.36, label: 'A' },
+                { lon: -157.95, lat: 21.36, label: 'A' },
                 { lon: 102.0, lat: 4.0, label: 'B' },
                 { lon: -177.4, lat: 28.2, label: 'C' },
                 { lon: 145.75, lat: 15.18, label: 'D' },
@@ -293,9 +293,9 @@ export const JHS_TANKYU_P12 = [
         text: '図中のA〜Dは、太平洋戦争のおもな戦場を示している。1944年にアメリカ軍に占領され、日本の本土への空襲の基地になった場所として、最も適当なものはどれか。',
         figure: {
           type: 'worldMap',
-          view: { lon: [90, -160], lat: [-15, 45] },
+          view: { lon: [90, -150], lat: [-15, 45] },
           points: [
-            { lon: 157.95, lat: 21.36, label: 'A' },
+            { lon: -157.95, lat: 21.36, label: 'A' },
             { lon: 102.0, lat: 4.0, label: 'B' },
             { lon: -177.4, lat: 28.2, label: 'C' },
             { lon: 145.75, lat: 15.18, label: 'D' },
