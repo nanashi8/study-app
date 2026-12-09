@@ -274,7 +274,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-09、社会・理科の単元の要点の黒塗りの操作を画面下部の枠の「黒塗り」へ移し（欄の名前・切り替えの名前・黒塗りの前の案内）、19133（requests/2026-12-09-subject-mask-in-dock.json）。
   // 2026-12-09、④文型の語を押すと入れ子の文型を開く・閉じる（語の読み上げ名）で 19136（requests/2026-12-09-svoc-tap-toggles-nesting.json）。
   // 2026-12-09、一覧から開く暗記の切替（「一覧｜暗記」・読み上げ名・知らせの文）で 19156（requests/2026-12-09-catalog-detail-to-study.json）。
-  assert.equal(result.learnerJapaneseEntries, 19156)
+  // 2026-12-09、似た語の欄の同じ語源・遠い親戚・別の語源の説明文を消して 19155（requests/2026-12-09-lookalike-kind-guide.json）。
+  assert.equal(result.learnerJapaneseEntries, 19155)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -313,7 +314,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-09、要点の黒塗りの操作を画面下部の枠の「黒塗り」へ移して、重複なしが 14168 から 14171 になった（requests/2026-12-09-subject-mask-in-dock.json）。
   // 2026-12-09、④文型の語を押して入れ子の文型を開く・閉じる読み上げ名で 14174（requests/2026-12-09-svoc-tap-toggles-nesting.json）。
   // 2026-12-09、一覧から開く暗記の切替で重なりのない文が 14185（requests/2026-12-09-catalog-detail-to-study.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14185)
+  // 2026-12-09、似た語の欄の説明文を消して重なりのない文が 14184（requests/2026-12-09-lookalike-kind-guide.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14184)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -446,7 +448,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-09、要点の黒塗りの操作を画面下部の枠の「黒塗り」へ移し、欄の名前・案内とテストの文で 4 増えた（requests/2026-12-09-subject-mask-in-dock.json）。
   // 2026-12-09、④文型の語を押して入れ子の文型を開く・閉じる読み上げ名で 3 増えた（requests/2026-12-09-svoc-tap-toggles-nesting.json）。
   // 2026-12-09、一覧から開く暗記の部品の日本語で +20（requests/2026-12-09-catalog-detail-to-study.json）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20)
+  // 2026-12-09、似た語の欄の説明文を消して -1（requests/2026-12-09-lookalike-kind-guide.json）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1)
   assert.equal(result.issues.length, 0)
 })
 

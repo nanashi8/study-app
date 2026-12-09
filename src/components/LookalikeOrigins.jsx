@@ -133,8 +133,6 @@ function LookalikeRows({ rows, onWord, rowAttr }) {
   )
 }
 
-const KIND_GUIDE = '同じ語源＝同じ語・同じ語根から来た語。遠い親戚＝元の語はちがうが、さかのぼると同じ古い語根につながる語。別の語源＝つづりが似ているのは偶然か、あとから似せた語。'
-
 // テストの答えのように、ほかの説明が多い所では見出しだけを出し、押すと開く。
 function Foldable({ title, count, collapsible, children, dataAttrs }) {
   const [open, setOpen] = useState(!collapsible)
@@ -195,7 +193,6 @@ export function LookalikeWordSection({ word, onWord, collapsible = false, classN
       collapsible={collapsible}
       dataAttrs={{ className: cx('rounded-2xl bg-white px-3 py-2.5 ring-1 ring-slate-200', className), 'data-lookalike-word': word.id }}
     >
-      <p className="mt-1 text-[11px] font-bold leading-relaxed text-ink/50">{KIND_GUIDE}</p>
       {sections.map((section) => {
         const siblings = section.siblings ?? []
         return (
@@ -272,7 +269,7 @@ export function LookalikeCardSection({ rootId, onWord, collapsible = false, clas
       dataAttrs={{ className: cx('rounded-2xl bg-white p-4 ring-1 ring-slate-200', className), 'data-lookalike-card': rootId }}
     >
       <p className="mt-1 text-[11px] font-bold leading-relaxed text-ink/50">
-        このカードの形とつづりが似ていても、カードに入れていない語です。この語根とのつながりを示します。{KIND_GUIDE}
+        このカードの形とつづりが似ていても、カードに入れていない語です。この語根とのつながりを示します。
       </p>
       <LookalikeRows rows={rows} onWord={onWord} />
     </Foldable>
