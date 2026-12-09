@@ -39,6 +39,9 @@ const termKinds = (() => {
   return map
 })()
 
+// 人を表す語句の種類（2026-12-09 に語句の種類を細かく分けたので、人物・役職・人々のほか、身分・民族・一族・使節や軍・商人・裁判にかかわる人も人）。
+const PEOPLE_KINDS = Object.freeze(['person', 'post', 'group', 'status', 'ethnic', 'clan', 'mission', 'merchant', 'court-role'])
+
 /** くり返しやすい組み合わせの誤りの型。どれも、読んで見つけた誤りから作った。 */
 export function choicePatternProblems(questions = choiceQuestions()) {
   const problems = []
@@ -53,7 +56,7 @@ export function choicePatternProblems(questions = choiceQuestions()) {
     if (/(だれ|誰)か。?$/.test(question.text.replace(/\s+/g, ''))) {
       for (const choice of question.choices) {
         const kind = termKinds.get(`${question.subject}:${choice.replace(/（[^）]*）/g, '')}`)
-        if (kind && !['person', 'post', 'group'].includes(kind)) problems.push(`${where}: 人を問うのに、選択肢「${choice}」は人でない`)
+        if (kind && !PEOPLE_KINDS.includes(kind)) problems.push(`${where}: 人を問うのに、選択肢「${choice}」は人でない`)
       }
     }
     // 年や日付の選択肢で、一方が他方をふくむ（「1945年」と「1945年12月」）と、どちらも正しくなる。

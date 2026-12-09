@@ -46,7 +46,8 @@ import { GEOGRAPHY_EXTRA_TERMS } from './geographyTerms.js'
 import { HISTORY_EXTRA_TERMS } from './historyTerms.js'
 import { CIVICS_EXTRA_TERMS } from './civicsTerms.js'
 import { SUBJECTS, SUBJECT_IDS, PRACTICE_LEVEL_IDS } from './meta.js'
-import { TERM_KINDS } from './termKinds.js'
+import { CHOICE_KIND_FIXES } from './choiceKindFixes.js'
+import { TERM_BROADER, TERM_KIND_FALLBACK, TERM_KIND_LAST_FALLBACK, TERM_KINDS, TERM_SAME_THINGS } from './termKinds.js'
 import { orderForStudy, pickInStudyOrder, rankQuestionsForStudy } from '../../lib/studyOrder.js'
 import { mixItemsForStudy, mixRankedForStudy, questionMixStockOf } from '../../lib/studyMix.js'
 
@@ -173,7 +174,8 @@ function finalizeTerm(unit, entry, index) {
 function rewriteChoices(id, choices) {
   const rewrites = CHOICE_REWRITES[id] ?? []
   const noteRewrites = NOTE_REWRITES[id] ?? []
-  if (!rewrites.length && !noteRewrites.length) return choices
+  const kindFixes = CHOICE_KIND_FIXES[id] ?? []
+  if (!rewrites.length && !noteRewrites.length && !kindFixes.length) return choices
   const next = choices.map((choice) => [...choice])
   for (const [from, to, note] of rewrites) {
     const at = next.findIndex(([text]) => text === from)
@@ -187,6 +189,13 @@ function rewriteChoices(id, choices) {
     if (at < 0) throw new Error(`${id}: 説明を書き直す選択肢「${choice}」がない（noteRewrites.js）`)
     if (next[at][1] !== from) throw new Error(`${id}: 「${choice}」の説明が「${from}」ではない（noteRewrites.js）`)
     next[at] = [choice, to]
+  }
+  for (const [from, to, note] of kindFixes) {
+    const at = next.findIndex(([text]) => text === from)
+    if (at < 0) throw new Error(`${id}: 入れかえる選択肢「${from}」がない（choiceKindFixes.js）`)
+    if (at === 0) throw new Error(`${id}: 正解「${from}」は入れかえない（choiceKindFixes.js）`)
+    if (next.some(([text]) => text === to)) throw new Error(`${id}: 入れかえた選択肢「${to}」がほかの選択肢と同じ（choiceKindFixes.js）`)
+    next[at] = [to, note]
   }
   return next
 }
@@ -346,18 +355,102 @@ export function seededShuffle(list, seed) {
 // 問題ごとに決まった種で選ぶ（同じ語句はいつも同じ選択肢。requests/2026-12-01-term-quiz-same-kind.json）。
 export const termKind = (term) => TERM_KINDS[term?.id] ?? null
 
+// 語句の名前の書き方のゆれをそろえる（・＝の有無、洲と州、蔣と蒋、ヴとブ、長音）。
+const SPELLING_KEYS = new Map()
+const spellingKey = (name) => {
+  const text = String(name ?? '')
+  let key = SPELLING_KEYS.get(text)
+  if (key === undefined) {
+    key = text.normalize('NFKC')
+      .replace(/[\s・･=＝]/g, '').replace(/洲/g, '州').replace(/蔣/g, '蒋')
+      .replace(/ヴァ/g, 'バ').replace(/ヴィ/g, 'ビ').replace(/ヴェ/g, 'ベ').replace(/ヴォ/g, 'ボ').replace(/ヴ/g, 'ブ').replace(/ー/g, '')
+    SPELLING_KEYS.set(text, key)
+  }
+  return key
+}
+// 送りがなと「の」を除いた形（「日比谷焼き打ち事件」と「日比谷焼打ち事件」、「沖縄の返還」と「沖縄返還」）。3字以上残るときだけ使う。
+const kanaFreeKey = (name) => spellingKey(name).replace(/[ぁ-ゖ]/g, '')
+const SAME_THING_GROUP = new Map()
+TERM_SAME_THINGS.forEach((group, index) => { for (const name of group) SAME_THING_GROUP.set(spellingKey(name), index) })
+// くくりの語と、その中のもの（「文化財」と「国宝」、「元寇」と「文永の役」）。どちら向きでも並べない。
+const BROADER_PAIRS = new Set()
+for (const [broad, ...narrows] of TERM_BROADER) {
+  for (const narrow of narrows) {
+    BROADER_PAIRS.add(`${spellingKey(broad)}|${spellingKey(narrow)}`)
+    BROADER_PAIRS.add(`${spellingKey(narrow)}|${spellingKey(broad)}`)
+  }
+}
+// 打ち消しの頭（非金属と金属、無脊椎動物と脊椎動物）は別のものなので、誤りの選択肢にしてよい。
+const OPPOSITE_HEAD = /^(非|無|不|反|逆|半|副|亜|弱|強|陰|陽)$/
+
+/**
+ * 2つの語句を同じ問題の選択肢に並べると、どちらも正しくなるか（2026-12-09）。同じものの別の書き方か、
+ * 一方がもう一方の一種（「大仙古墳」は「古墳」の一種、「寒冷前線」は「前線」の一種）のとき。
+ */
+/** 2つの語句が同じものの別の書き方か（・＝の有無、送りがな、TERM_SAME_THINGS）。 */
+export function termNamesSame(a, b) {
+  const ka = spellingKey(a)
+  const kb = spellingKey(b)
+  if (!ka || !kb) return false
+  if (ka === kb) return true
+  const fa = kanaFreeKey(a)
+  if (fa.length >= 3 && fa === kanaFreeKey(b)) return true
+  return SAME_THING_GROUP.has(ka) && SAME_THING_GROUP.get(ka) === SAME_THING_GROUP.get(kb)
+}
+
+export function termNamesClash(a, b) {
+  if (termNamesSame(a, b)) return true
+  const ka = spellingKey(a)
+  const kb = spellingKey(b)
+  if (!ka || !kb) return false
+  if (BROADER_PAIRS.has(`${ka}|${kb}`)) return true
+  const [short, long] = ka.length <= kb.length ? [ka, kb] : [kb, ka]
+  if (short.length >= 2 && long.endsWith(short)) {
+    const head = long.slice(0, long.length - short.length)
+    return !OPPOSITE_HEAD.test(head) && !TERM_DISTINCT_TAILS.has(`${head}|${short}`)
+  }
+  return false
+}
+// 語の終わりが同じでも、一方がもう一方の一種ではない組（「加速度」は「速度」の一種ではない）。
+const TERM_DISTINCT_TAILS = new Set(['加|速度', '硫化|水素', '細|菌類', '電子|ボルト', 'しまなみ|海道', '東|海道'])
+
+/** 語句テストで誤りの選択肢にしてよい種類（同じ種類と、足りないときに順にたどる近い種類。termKinds.js の TERM_KIND_FALLBACK）。 */
+export const termDistractorKinds = (term) => {
+  const kinds = [termKind(term)]
+  for (let next = TERM_KIND_FALLBACK[kinds[0]]; next && !kinds.includes(next); next = TERM_KIND_FALLBACK[next]) kinds.push(next)
+  const last = TERM_KIND_LAST_FALLBACK[kinds[0]]
+  if (last && !kinds.includes(last)) kinds.push(last)
+  return kinds
+}
+
+// 教科・種類ごとの語句（誤りの選択肢を選ぶたびに全語句を見ないように、はじめに1回だけ分ける）。
+let TERMS_BY_SUBJECT_KIND = null
+const termsOfKind = (subject, kind) => {
+  if (!TERMS_BY_SUBJECT_KIND) {
+    TERMS_BY_SUBJECT_KIND = new Map()
+    for (const term of ALL_SUBJECT_TERMS) {
+      const key = `${term.subject}:${termKind(term)}`
+      if (!TERMS_BY_SUBJECT_KIND.has(key)) TERMS_BY_SUBJECT_KIND.set(key, [])
+      TERMS_BY_SUBJECT_KIND.get(key).push(term)
+    }
+  }
+  return TERMS_BY_SUBJECT_KIND.get(`${subject}:${kind}`) ?? []
+}
+
 function distractorTerms(term, count = 3) {
-  const kind = termKind(term)
-  const sameKind = (other) => other.id !== term.id && other.term !== term.term && termKind(other) === kind
-  const unit = getSubjectUnit(term.unitId)
-  const sameUnit = (unit?.terms ?? []).filter(sameKind)
-  const sameBook = subjectTerms(term.subject, term.book).filter((other) => other.unitId !== term.unitId && sameKind(other))
-  const sameSubject = subjectTerms(term.subject).filter((other) => other.book !== term.book && sameKind(other))
+  const pools = []
+  for (const kind of termDistractorKinds(term)) {
+    const candidates = termsOfKind(term.subject, kind).filter((other) => other.id !== term.id && !termNamesClash(other.term, term.term))
+    pools.push(candidates.filter((other) => other.unitId === term.unitId))
+    pools.push(candidates.filter((other) => other.unitId !== term.unitId && other.book === term.book))
+    pools.push(candidates.filter((other) => other.book !== term.book))
+  }
   const picked = []
-  for (const pool of [sameUnit, sameBook, sameSubject]) {
+  for (const pool of pools) {
     for (const other of seededShuffle(pool, term.id)) {
       if (picked.length >= count) break
-      if (!picked.some((entry) => entry.term === other.term)) picked.push(other)
+      // 誤りの選択肢どうしは、同じものの別の書き方だけを避ける（くくりとその中のもの同士は、どちらも誤りなので並んでよい）。
+      if (!picked.some((entry) => termNamesSame(entry.term, other.term))) picked.push(other)
     }
   }
   return picked

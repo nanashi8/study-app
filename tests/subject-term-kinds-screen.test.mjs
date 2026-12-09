@@ -150,11 +150,16 @@ async function checkQuiz(subject, names) {
     trace(`問題 ${questionId}`)
     await page.getByRole('button', { name: /わからない/ }).click()
     await page.waitForSelector('[data-choice-explanations]')
-    const rows = await page.locator('[data-choice-explanations] [data-choice-explanation]').allInnerTexts()
+    // 語句の読みがな（ルビの rt）を外した文字で照らし合わせる（2026-12-09、「南京条約」が「南京ナンキン条約」と読めて止まった）。
+    const rows = await page.locator('[data-choice-explanations] [data-choice-explanation]').evaluateAll((elements) => elements.map((element) => {
+      const copy = element.cloneNode(true)
+      for (const ruby of copy.querySelectorAll('rt, rp')) ruby.remove()
+      return copy.textContent
+    }))
     if (rows.length !== 3) problems.push(`${term.term}: 選択肢の説明が3つでない（${rows.length}）`)
     for (const row of rows) {
       const flat = row.replace(/\s+/g, '')
-      if (!sameKind.some((name) => flat.startsWith(name.replace(/\s+/g, '')))) problems.push(`${term.term}: 「${row.split('\n')[0]}」は同じ種類の語句でない`)
+      if (!sameKind.some((name) => flat.startsWith(name.replace(/\s+/g, '')))) problems.push(`${term.term}: 「${row.slice(0, 20)}」は同じ種類の語句でない`)
     }
     if (!rows.some((row) => row.replace(/\s+/g, '').startsWith(term.term.replace(/\s+/g, '')))) problems.push(`${term.term}: 正解の説明がない`)
     await checkWidth(`語句テスト ${term.term}`)

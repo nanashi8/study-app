@@ -9,7 +9,7 @@
 // 人物でない語句がまじっていた（人物の語句279語のうち277語）。
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { ALL_SUBJECT_TERMS, termKind, termQuestion } from '../src/data/subjects/index.js'
+import { ALL_SUBJECT_TERMS, termDistractorKinds, termKind, termQuestion } from '../src/data/subjects/index.js'
 import { TERM_KIND_LABELS } from '../src/data/subjects/termKinds.js'
 import { termKindsProblems } from '../scripts/checks/subject-term-kinds.mjs'
 
@@ -24,7 +24,9 @@ test('社会・理科の語句7,024語すべてに、読んで決めた種類が
   for (const term of ALL_SUBJECT_TERMS) assert.ok(TERM_KIND_LABELS[termKind(term)], `${term.id}: 種類`)
 })
 
-test('語句テスト7,024問すべてで、誤りの選択肢3つは正解と同じ教科・同じ種類の語句で、選択肢すべてに説明がある', () => {
+// 2026-12-09、種類を約250の細かい種類に分け直した（requests/2026-12-09-subject-choice-kind-audit.json）。同じ種類だけでは3つそろわない
+// くくりの語句（「気団」「電池」など）は、決めた近い種類（termKinds.js の TERM_KIND_FALLBACK）からも選ぶ。
+test('語句テスト7,024問すべてで、誤りの選択肢3つは正解と同じ教科・同じ種類（足りないときは決めた近い種類）の語句で、選択肢すべてに説明がある', () => {
   const byTerm = new Map()
   for (const term of ALL_SUBJECT_TERMS) {
     const key = `${term.subject}:${term.term}`
@@ -35,9 +37,10 @@ test('語句テスト7,024問すべてで、誤りの選択肢3つは正解と�
   for (const term of ALL_SUBJECT_TERMS) {
     const question = termQuestion(term)
     const kind = termKind(term)
+    const allowed = termDistractorKinds(term)
     if (question.choices.length !== 4 || new Set(question.choices).size !== 4) problems.push(`${term.id}（${term.term}）: 選択肢が4つでない`)
     for (const choice of question.choices.filter((choice) => choice !== term.term)) {
-      const sameKind = (byTerm.get(`${term.subject}:${choice}`) ?? []).some((other) => termKind(other) === kind)
+      const sameKind = (byTerm.get(`${term.subject}:${choice}`) ?? []).some((other) => allowed.includes(termKind(other)))
       if (!sameKind) problems.push(`${term.id}（${term.term}・${TERM_KIND_LABELS[kind]}）: 「${choice}」は種類がちがう`)
     }
     for (const choice of question.choices) if (!(question.notes[choice]?.length > 0)) problems.push(`${term.id}: 「${choice}」の説明がない`)

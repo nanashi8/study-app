@@ -12,7 +12,8 @@ const SKILLS_DIR = '.claude/skills'
 const skills = readdirSync(new URL(SKILLS_DIR, ROOT), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()
 
 test('定型の作業のスキルと、スキルを見直すスキルがある', () => {
-  for (const name of ['request-ledger', 'ship-change', 'watch-audit', 'screen-test', 'review-skills', 'adapt-skills', 'fixed-counters']) assert.ok(skills.includes(name), name)
+  // 2026-12-09、社会・理科の選択肢の品質（requests/2026-12-09-subject-choice-kind-audit.json）。
+  for (const name of ['request-ledger', 'ship-change', 'watch-audit', 'screen-test', 'review-skills', 'adapt-skills', 'fixed-counters', 'subject-quiz-quality']) assert.ok(skills.includes(name), name)
 })
 
 test('どのスキルも、先頭にフォルダと同じ name と、いつ使うかの description があり、本文は日本語', () => {
