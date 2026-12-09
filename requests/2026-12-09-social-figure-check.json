@@ -7,7 +7,7 @@
   "sessions": [
     "a243c54f-0858-42bd-b80b-def91887cd37"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "gulf-stream",
@@ -38,7 +38,8 @@
       "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "result": "クリーンな clone で全教材監査（npm run audit:all-content）を通し、1b167387 を main へ push、公開の処理が成功した（ship-from-clone.sh の「✅ 公開まで通った」）。"
     }
   ]
 }
