@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-10T21:37:28.522Z",
+  "auditedAt": "2026-12-10T21:47:34.033Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
   "failures": [],
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
-    "categoryCount": 29,
-    "learningItemCount": 39387,
-    "quizItemCount": 39686,
-    "storedAndGeneratedQuestionPathCount": 23689,
-    "storedAndGeneratedChoicePathCount": 93437,
-    "overallContentSha256": "5beca0ce17bdbd97d24ecb2ddb87e5ce807e71ef4ce4305a3d1ac12cdb1e3cbd"
+    "categoryCount": 31,
+    "learningItemCount": 41359,
+    "quizItemCount": 41658,
+    "storedAndGeneratedQuestionPathCount": 25661,
+    "storedAndGeneratedChoicePathCount": 101325,
+    "overallContentSha256": "4b8f9189de5c660382d2735d21288c76cedeec900c13f53bcf4480a5b7a12346"
   },
   "completionCriteria": [
-    "全29教材カテゴリのID・母数・重複・内容ハッシュが一致する",
+    "全31教材カテゴリのID・母数・重複・内容ハッシュが一致する",
     "全問題バンクで選択肢が重複せず、正答が一つだけ存在し、問題別解説がある",
     "英語長文と学習診断の読解の正解・全誤答・わからない1,034経路で、本文の根拠を示す解説と出題した選択肢すべての説明を表示する",
     "英文法は全3,450問・全13,800選択肢に問題文固有の根拠を持つ",
@@ -128,7 +128,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "6c61e68c20446e4ffcb458bde2e2e3e7d78809445d3652370db5ca0e346feeac",
+    "sha256": "e02bd0ef87e8adf2eee114a2d409b3529df47b150abb2d9d4da60f292d5ea54d",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -368,9 +368,11 @@
       "tests/kanbun.test.mjs",
       "tests/kokugo-app-browser.test.mjs",
       "tests/kokugo-app.test.mjs",
+      "tests/kokugo-vocab-abstract.test.mjs",
       "tests/kokugo-vocab-data.test.mjs",
       "tests/kokugo-vocab-kanji-read.test.mjs",
       "tests/kokugo-vocab-kanji-write.test.mjs",
+      "tests/kokugo-vocab-kotowaza.test.mjs",
       "tests/kokugo-vocab-review.test.mjs",
       "tests/kokugo-vocab-screens.test.mjs",
       "tests/kokugo-vocab-yoji.test.mjs",
@@ -1051,6 +1053,52 @@
       "failures": []
     },
     {
+      "id": "kokugo-kotowaza",
+      "group": "kokugo",
+      "label": "ことわざ・慣用句",
+      "learningUnit": "語",
+      "quizUnit": "問",
+      "learningItemCount": 985,
+      "quizItemCount": 985,
+      "learningIdOrderSha256": "8c6e0be376c7ff674d70d5c808bd1134e297adc47ffccbb684205a06b4905aec",
+      "quizIdOrderSha256": "09ed3d7992164f0ff1379a83ae2a692b83b1d65b8416772c42e8a96b96331b20",
+      "contentSha256": "2ed008050bfb918eabc95290d42016a561d4dc4f24f31c912372f78804c0b8de",
+      "auditGateIds": [
+        "inventory",
+        "coreData",
+        "behavior",
+        "learnerCopy",
+        "routesAndProgress",
+        "kokugoVocab"
+      ],
+      "result": "pass",
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "id": "kokugo-abstract",
+      "group": "kokugo",
+      "label": "抽象語句",
+      "learningUnit": "語",
+      "quizUnit": "問",
+      "learningItemCount": 987,
+      "quizItemCount": 987,
+      "learningIdOrderSha256": "d658c9a88b4f3c6f1b9303838e4132a98d7c61570ac43793f143b64135176b87",
+      "quizIdOrderSha256": "8a44709eaf049a8aba5ac1ef3c42364c9fb04b024c83c4aa7406946b2202f944",
+      "contentSha256": "5319067b109f6c1710a6ee30e40ac5b0a8a07a7e1db18f0fcda54e628192ca1f",
+      "auditGateIds": [
+        "inventory",
+        "coreData",
+        "behavior",
+        "learnerCopy",
+        "routesAndProgress",
+        "kokugoVocab"
+      ],
+      "result": "pass",
+      "failureCount": 0,
+      "failures": []
+    },
+    {
       "id": "gendai",
       "group": "gendai",
       "label": "現代文の読解",
@@ -1406,11 +1454,11 @@
     {
       "id": "kokugo-vocab",
       "label": "国語の語彙",
-      "questionCount": 2965,
-      "choiceCount": 11860,
-      "generalRationaleCount": 2965,
-      "choiceSpecificRationaleCount": 11860,
-      "questionSetSha256": "a7ae5490cdfb6ba9af6d2db34112a731b114c84b58e0c7f9849ac80447686fe9",
+      "questionCount": 4937,
+      "choiceCount": 19748,
+      "generalRationaleCount": 4937,
+      "choiceSpecificRationaleCount": 19748,
+      "questionSetSha256": "cf57cd7c40cb5ee75ff83279ef978a9ea4f1c58ec77f8fae1e209e1a6dc1a48e",
       "result": "pass",
       "failureCount": 0,
       "failures": []

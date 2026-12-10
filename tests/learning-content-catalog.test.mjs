@@ -54,6 +54,8 @@ const EXPECTED_COUNTS = Object.freeze({
   'kokugo-kanji-write': 1006,
   'kokugo-kanji-read': 997,
   'kokugo-yoji': 962,
+  'kokugo-kotowaza': 985,
+  'kokugo-abstract': 987,
   gendai: 23,
   literature: 12,
   math: 274,
@@ -94,6 +96,8 @@ const EXPECTED_REVIEWABLE_CONTENT_IDS = Object.freeze([
   'kokugo-kanji-write',
   'kokugo-kanji-read',
   'kokugo-yoji',
+  'kokugo-kotowaza',
+  'kokugo-abstract',
 ])
 
 function reviewEntry({ memoryAt, testAt, failed = false, day }) {
@@ -124,8 +128,8 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全29教材・39,387項目を一覧行へ重複も欠落もなく変換する', () => {
-  assert.equal(LEARNING_CONTENTS.length, 29)
+test('全31教材・41,359項目を一覧行へ重複も欠落もなく変換する', () => {
+  assert.equal(LEARNING_CONTENTS.length, 31)
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、資料ごとに設問を2つ以上にするため、選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
@@ -135,7 +139,7 @@ test('全29教材・39,387項目を一覧行へ重複も欠落もなく変換す
   // 2026-12-05、現代文を高校入試・大学入試の2コースに分け、入試の型の本文13本を足した（requests/2026-12-05-gendai-exam-courses.json）。
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-10、英作文のテーマ別を入試の自由英作文の21題に作り直した（旧14題から +7、requests/2026-12-10-writing-reorder-exam.json）。
-  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962)
+  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987)
   // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
@@ -246,7 +250,7 @@ test('日付を持たない読了記録と、日付を持つ作文・独立テ�
   assert.equal(writingRow.memoryAt, 20_000 * DAY_MS)
 })
 
-test('29教材すべてに既存の学習画面への開始契約と一覧への帰り先がある', () => {
+test('31教材すべてに既存の学習画面への開始契約と一覧への帰り先がある', () => {
   const expectedScreens = {
     vocab: 'vocabStudy',
     usage: 'phraseStudy',
@@ -268,6 +272,8 @@ test('29教材すべてに既存の学習画面への開始契約と一覧への
     'kokugo-kanji-write': 'kokugoVocabStudy',
     'kokugo-kanji-read': 'kokugoVocabStudy',
     'kokugo-yoji': 'kokugoVocabStudy',
+    'kokugo-kotowaza': 'kokugoVocabStudy',
+    'kokugo-abstract': 'kokugoVocabStudy',
     gendai: 'gendaiLesson',
     literature: 'literatureReader',
     math: 'mathSolve',
@@ -356,13 +362,13 @@ test('並び替え後の選択順を、英語・語源・漢文の既存デッ�
   )
 })
 
-test('英単語と指定14カテゴリの全22,923項目を学習・テストの連続スワイプ対象にする', () => {
+test('英単語と指定16カテゴリの全24,895項目を学習・テストの連続スワイプ対象にする', () => {
   assert.deepEqual(LEARNING_CONTENT_CATALOG_REVIEWABLE_IDS, EXPECTED_REVIEWABLE_CONTENT_IDS)
   const contents = EXPECTED_REVIEWABLE_CONTENT_IDS.map(contentById)
   assert.ok(contents.every(Boolean))
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
-  assert.equal(contents.reduce((sum, content) => sum + content.items.length, 0), 15_980 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962)
-  assert.equal(contents.slice(1).reduce((sum, content) => sum + content.items.length, 0), 7_051 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962)
+  assert.equal(contents.reduce((sum, content) => sum + content.items.length, 0), 15_980 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987)
+  assert.equal(contents.slice(1).reduce((sum, content) => sum + content.items.length, 0), 7_051 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987)
 
   const usageKinds = Object.fromEntries(
     [...new Set(contentById('usage').items.map((item) => item.kind))]
@@ -407,6 +413,8 @@ test('一覧スワイプは11教材IDごとの既存SRS書き込み口へ保存�
     'kokugo-kanji-write': 'kokugoVocabSrs',
     'kokugo-kanji-read': 'kokugoVocabSrs',
     'kokugo-yoji': 'kokugoVocabSrs',
+    'kokugo-kotowaza': 'kokugoVocabSrs',
+    'kokugo-abstract': 'kokugoVocabSrs',
   }
   for (const field of new Set(Object.values(storeFields))) {
     assert.ok(PERSISTED_PROGRESS_FIELDS.includes(field), `${field}: 保存・同期契約`)

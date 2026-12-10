@@ -39,6 +39,8 @@ const expected = [
   ['kokugo-kanji-write', 'src/screens/KokugoVocab.jsx'],
   ['kokugo-kanji-read', 'src/screens/KokugoVocab.jsx'],
   ['kokugo-yoji', 'src/screens/KokugoVocab.jsx'],
+  ['kokugo-kotowaza', 'src/screens/KokugoVocab.jsx'],
+  ['kokugo-abstract', 'src/screens/KokugoVocab.jsx'],
   ['gendai', 'src/screens/GendaiHome.jsx'],
   ['literature', 'src/screens/LiteratureLibrary.jsx'],
   ['math', 'src/screens/MathMap.jsx'],
