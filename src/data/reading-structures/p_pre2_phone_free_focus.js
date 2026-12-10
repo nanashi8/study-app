@@ -155,7 +155,7 @@ export default Object.freeze([
     },
     rules: ['negation-scope', 'that-diagnosis', 'paragraph-map'],
   }),
-  st('[S Some] [V felt] [C anxious] [M {副詞節:理由| [接 because] [S they] [M regularly] [V received] [O health messages {前| from home}]}].', {
+  st('[S Some] [V felt] [C anxious] [M {副詞節:原因| [接 because] [S they] [M regularly] [V received] [O health messages {前| from home}]}].', {
     chunks: [
       ['Some felt anxious', '不安を感じる生徒もいました'],
       ['because they regularly received', '定期的に受け取っていたので（何をかは次へ）'],

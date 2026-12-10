@@ -280,7 +280,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-09、語源の学ぶ画面のしぼった範囲の操作を画面下部の枠へ移して 19162（requests/2026-12-09-roots-dock-duplicate.json）。
   // 2026-12-10、数学の単元ページ①を読み物（見出し・年表・コラム・まとめ・読む時間）と道具箱（道具の札・確かめの道具の図の文字・
   // はじめの値にもどす）にして 19215（requests/2026-12-10-math-learn-article.json）。
-  assert.equal(result.learnerJapaneseEntries, 19215)
+  // 2026-12-10、④文型の M の名前を働きの名前（M副詞節（時）・M形容詞節（主格）など）にし、副詞節の種類の名前の表・関係詞節の格・
+  // 理由と原因の意味を足し、修飾語・修飾句・修飾節の名前を消して 19258（requests/2026-12-10-svoc-modifier-kinds.json）。
+  assert.equal(result.learnerJapaneseEntries, 19258)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -322,7 +324,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-09、似た語の欄の説明文を消して重なりのない文が 14184（requests/2026-12-09-lookalike-kind-guide.json）。
   // 2026-12-09、語源の学ぶ画面のしぼった範囲の操作を画面下部の枠へ移して 14186（requests/2026-12-09-roots-dock-duplicate.json）。
   // 2026-12-10、数学の単元ページ①を読み物と道具箱にして 14236（requests/2026-12-10-math-learn-article.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14236)
+  // 2026-12-10、④文型の M の働きの名前（原因・対照・制限・格の名前など）で重なりのない文が 14243（requests/2026-12-10-svoc-modifier-kinds.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14243)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -472,7 +475,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 47
     // 2026-12-10、数学の単元ページ①を読み物と道具箱にした（見出しとリード文45単元・確かめの道具16個・道具の図・画面の文言・
     // 歴史の話の文を分けたこと・検査とテストの文）で +240（requests/2026-12-10-math-learn-article.json）。
-    + 240)
+    + 240
+    // 2026-12-10、④文型の M の働きの名前（副詞節の種類・関係詞節の格・理由と原因の意味）で +44（requests/2026-12-10-svoc-modifier-kinds.json）。
+    + 44)
   assert.equal(result.issues.length, 0)
 })
 

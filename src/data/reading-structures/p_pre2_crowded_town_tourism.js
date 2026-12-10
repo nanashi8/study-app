@@ -77,7 +77,7 @@ export default Object.freeze([
       'for people going to the hospital': 'going to the hospital は people を後ろから説明する現在分詞で「病院へ行く人」。too full for 〜 は「〜には満員すぎる」。',
     },
   }),
-  st('[S Some visitors] [V entered] [O private gardens] [M {副詞節:理由| [接 because] [S the path {前| to the shrine}] [V was not clearly marked]}].', {
+  st('[S Some visitors] [V entered] [O private gardens] [M {副詞節:原因| [接 because] [S the path {前| to the shrine}] [V was not clearly marked]}].', {
     chunks: [
       ['Some visitors entered private gardens', '私有地の庭に入ってしまう来訪者もいました（なぜかは次へ）'],
       ['because the path to the shrine', '神社へ行く道が'],

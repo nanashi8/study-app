@@ -1531,7 +1531,7 @@ export default Object.freeze([
       'is therefore being used': 'is being used は「いま使われている」という受け身の進行形です。',
     },
   }),
-  st('[S {動名詞| [V Moving] [O part {前| of that budget}] [M earlier]}] [V is] [C difficult] [M {副詞節:理由| [接 because] [S the benefits] [M then] [V appear] [M {前| in the accounts {前| of some other office}}]}].', {
+  st('[S {動名詞| [V Moving] [O part {前| of that budget}] [M earlier]}] [V is] [C difficult] [M {副詞節:原因| [接 because] [S the benefits] [M then] [V appear] [M {前| in the accounts {前| of some other office}}]}].', {
     chunks: [
       ['Moving part of that budget earlier is difficult', 'その予算の一部を前倒しするのは難しいのです'],
       ['because the benefits then appear', 'なぜならそのとき利益が現れるからです（どこにかは次へ）'],

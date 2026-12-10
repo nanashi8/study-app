@@ -63,7 +63,7 @@ export const BASIC_READING_STRUCTURES_2 = Object.freeze({
       },
       rules: ['paragraph-map'],
     }),
-    bs('[M {副詞節:理由| [接 Because] [S {並列| solar | and wind} power] [V depend on] [O the weather]}], [S they] [V cannot] [M always] [V provide] [O a steady supply {前| of electricity}].', {
+    bs('[M {副詞節:原因| [接 Because] [S {並列| solar | and wind} power] [V depend on] [O the weather]}], [S they] [V cannot] [M always] [V provide] [O a steady supply {前| of electricity}].', {
       chunks: [
         ['Because solar and wind power', '太陽光や風力は'],
         ['depend on the weather,', '天気に左右されるので'],
@@ -135,7 +135,7 @@ export const BASIC_READING_STRUCTURES_2 = Object.freeze({
         ['a person.', '人を'],
       ],
     }),
-    bs('[S This] [V was] [C {副詞節:理由| [接 because] [S the wound] [V could become] [C infected] [M {前| by bacteria, {同格>bacteria| tiny living things {関係>tiny living things| [S that] [V cause] [O many kinds {前| of illness}]}}}]}].', {
+    bs('[S This] [V was] [C {副詞節:原因| [接 because] [S the wound] [V could become] [C infected] [M {前| by bacteria, {同格>bacteria| tiny living things {関係>tiny living things| [S that] [V cause] [O many kinds {前| of illness}]}}}]}].', {
       chunks: [
         ['This was because the wound', 'これは、傷が〜だったからです'],
         ['could become infected by bacteria,', '細菌に感染することがあった'],
@@ -291,7 +291,7 @@ export const BASIC_READING_STRUCTURES_2 = Object.freeze({
       },
       rules: ['distractor-strength'],
     }),
-    bs('[S This] [V may be] [C {副詞節:理由| [接 because] [S false stories] [V are] [M often] [C more surprising], [接 and] [S people] [V like] [O {to:名詞| [V to share] [O surprising things]}]}].', {
+    bs('[S This] [V may be] [C {副詞節:原因| [接 because] [S false stories] [V are] [M often] [C more surprising], [接 and] [S people] [V like] [O {to:名詞| [V to share] [O surprising things]}]}].', {
       chunks: [
         ['This may be because', 'これは〜だからかもしれません'],
         ['false stories are often more surprising,', 'うその話のほうがおどろくような内容であることが多く'],

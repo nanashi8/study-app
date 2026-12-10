@@ -13,8 +13,13 @@
 //
 // 語の段は構造台帳（reading-sentence-structure.js の root の木）から、語句の区切りは直訳の台帳から作る。
 
-import { structureElementSize, structureWordMatches, structureWords } from './reading-sentence-structure.js'
-import { MODIFIER_NAMES } from './translation-roles.js'
+import {
+  RELATIVE_CLAUSE_BASES,
+  relativeClauseName,
+  structureModifierKind,
+  structureWordMatches,
+  structureWords,
+} from './reading-sentence-structure.js'
 import { numberWords, textPieces } from './structure-parallel-layout.js'
 
 // 線の頭に書く役割の記号。
@@ -77,28 +82,43 @@ export function nestedUnitName(unit) {
 }
 
 // 要素の直下にある節・句（前置詞句と並列の箱は除き、並列の中の節は1つ目のもの）。
+// 名詞の後ろの関係詞節は、その節に「M形容詞節（主格）」の線が別に出るので、外側の要素の名前にしない。
 function innerUnit(element) {
   for (const child of element.children ?? []) {
     if (child.kind !== 'unit') continue
-    if (child.base === '前') continue
+    if (child.base === '前' || RELATIVE_CLAUSE_BASES.has(child.base)) continue
     return child
   }
   return null
 }
 
+// M の中身が関係詞節だけのとき（先行詞と離れた節・前の内容を受ける which）、その節（要素の線が節の線になる）。
+function selfRelativeClause(element) {
+  if (element.role !== 'M' || !structureModifierKind(element)) return null
+  return (element.children ?? []).find((child) => child.kind === 'unit' && RELATIVE_CLAUSE_BASES.has(child.base)) ?? null
+}
+
+// 線の頭の名前。M は働きの名前（M副詞節（時）・M形容詞節（主格））を記号に続けて書き、句と1語の M は M だけ。
+// 節・句の名前（to不定詞句・分詞構文など）は、働きの名前がないときだけ1字空けて添える。
+function levelLabel(code, modifierName, unitName) {
+  if (modifierName) return `${code}${modifierName}`
+  return [code, unitName].filter(Boolean).join(' ')
+}
+
 /**
  * 語ごとの入れ子の段。返り値は本文の語の順の配列で、1語ごとに外側からの段の並び
  * [{ id, role, code, unitName, modifierName, label, words, text }]。id は要素ごとに1つ（同じ要素の続きの語を見分ける）。
- * modifierName … M の呼び名（1語は修飾語、主語と動詞の組のないまとまりは修飾句、組のあるまとまりは修飾節。
- *                requests/2026-10-29-modifier-word-phrase-clause.json）
- * label … 線の頭に書く名前（S・V・O that節・M 修飾語・M 修飾節・副詞節（時）など）
+ * modifierName … M の働きの名前（副詞節（時）・形容詞節（主格）など。句と1語の M は ''。
+ *                requests/2026-12-10-svoc-modifier-kinds.json）
+ * label … 線の頭に書く名前（S・V・O that節・M・M副詞節（時）・M形容詞節（主格）・M to不定詞句など）
+ * 名詞の後ろの関係詞節は、その名詞の要素の中に M形容詞節（格）の段を1つ足す（要素を開くと線が出て、押すと節の中の文型）。
  * words・text … その要素の語の数と英語
  */
 export function nestedWordLevels(structure) {
   if (!structure?.root) return null
   const words = []
   let nextId = 0
-  const walk = (nodes, levels) => {
+  const walk = (nodes, levels, own = null) => {
     for (const node of nodes) {
       if (node.kind === 'text') {
         for (const match of structureWordMatches(node.text)) words.push({ word: match.word, levels })
@@ -108,9 +128,15 @@ export function nestedWordLevels(structure) {
         const unit = innerUnit(node)
         const code = NESTED_ROLE_CODE[node.role] ?? node.role
         const unitName = nestedUnitName(unit)
-        const modifierName = node.role === 'M' ? MODIFIER_NAMES[structureElementSize(node)] ?? '' : ''
-        const label = [code, [modifierName, unitName].filter(Boolean).join('・')].filter(Boolean).join(' ')
-        walk(node.children, [...levels, { id: nextId++, role: node.role, code, unitName, modifierName, label }])
+        const modifierName = structureModifierKind(node)
+        const label = levelLabel(code, modifierName, unitName)
+        walk(node.children, [...levels, { id: nextId++, role: node.role, code, unitName, modifierName, label }], selfRelativeClause(node))
+        continue
+      }
+      // 名詞を後ろから説明する関係詞節は、M形容詞節（格）の段を1つ足す。M の中身がその節だけなら、M の線がその節の線。
+      if (RELATIVE_CLAUSE_BASES.has(node.base) && node !== own) {
+        const modifierName = relativeClauseName(node)
+        walk(node.children, [...levels, { id: nextId++, role: 'M', code: NESTED_ROLE_CODE.M, unitName: '', modifierName, label: levelLabel(NESTED_ROLE_CODE.M, modifierName, ''), relative: true }])
         continue
       }
       // 語り手が文の途中に差し込んだ文（挿入文）は主節の要素ではないので、「挿入」の段を1つ足す。

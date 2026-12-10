@@ -20,7 +20,7 @@ export default Object.freeze([
       'has English, music, and science classes': 'English, music, and science が classes を前から説明し、三つの教科の授業全体で一つの目的語です。have classes で「授業がある」。',
     },
   }),
-  st('[S She] [V likes] [O English] [M {副詞節:理由| [接 because] [S her teacher] [V uses] [O many pictures]}].', {
+  st('[S She] [V likes] [O English] [M {副詞節:原因| [接 because] [S her teacher] [V uses] [O many pictures]}].', {
     notes: {
       'likes English': 'like の目的語は、日本語では「〜が好き」と訳します。',
     },
@@ -60,7 +60,7 @@ export default Object.freeze([
       'in it': 'it は前の文の the notebook を指します。',
     },
   }),
-  st('[S She] [V is] [C happy] [M {副詞節:理由| [接 because] [S she] [V can use] [O the story] [M {前| in English class}]}].', {
+  st('[S She] [V is] [C happy] [M {副詞節:原因| [接 because] [S she] [V can use] [O the story] [M {前| in English class}]}].', {
     chunks: [
       ['She', '彼女は'],
       ['is happy', 'うれしいです'],

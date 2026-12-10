@@ -491,7 +491,7 @@ export default Object.freeze([
       'that judgment must remain visible and contestable': 'that 以下は a warning の中身です。contestable は「異議を唱えられる」。',
     },
   }),
-  st('[S Institutions] [V can strengthen] [O trust] [M {前| by {動名詞| [M publicly] [V stating] [O that limit]}}] [M {副詞節:理由| [接 because] [S this] [V prevents] [O precision] [M {前| from {動名詞| [V being mistaken] [M {前| for certainty}]}}]}].', {
+  st('[S Institutions] [V can strengthen] [O trust] [M {前| by {動名詞| [M publicly] [V stating] [O that limit]}}] [M {副詞節:原因| [接 because] [S this] [V prevents] [O precision] [M {前| from {動名詞| [V being mistaken] [M {前| for certainty}]}}]}].', {
     chunks: [
       ['Institutions can strengthen trust', '機関は、信頼を強めることができます（どうやってかは次へ）'],
       ['by publicly stating that limit', 'その限界を公に述べることによって'],

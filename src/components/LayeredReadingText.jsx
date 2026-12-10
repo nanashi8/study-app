@@ -31,6 +31,7 @@ const structureDisplayParts = (parts = []) => parts.map((part) => ({
   role: STRUCTURE_DISPLAY_ROLE[part.role] ?? part.role,
   text: part.text,
   size: part.size ?? null,
+  modifierKind: part.modifierKind ?? '',
   connector: part.connector ?? '',
 }))
 

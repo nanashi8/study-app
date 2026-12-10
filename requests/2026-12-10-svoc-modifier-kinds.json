@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-10-svoc-modifier-kinds",
+  "title": "英語長文の④文型で、M の札（修飾節・修飾句・修飾語）を M副詞節（時など）・M形容詞節（主格など）の働きの名前に変え、下線を押すと全体の文型と節内の文型を双方向に切り替え、ずれている文型の表示を直す",
+  "asked": [
+    "英語長文のM修飾節・M修飾句・M修飾語の表示を、M副詞節（時・場所・原因・理由・目的・結果・条件・譲歩・制限・対照・様態・比較）・M形容詞節（主格・所有格・目的格）等に変更しなさい。また、下線をタップすると、全体の文型表示と節内の文型表示を双方向に切り替えられるようにしなさい。\nまた、文型の表示がずれているところがあるので修正しなさい。\n疑問点は私に確認しなさい。",
+    "（確認への回答 2026-12-10）副詞節の種類：原因と理由を全部読み分ける（対比→対照・範囲→制限も変える）。節以外のM：修飾句・修飾語はMのみ表示する。関係詞節：名詞の要素を開くと線が出る（推奨）。押したとき：もっと内側を開く（推奨）。",
+    "（ずれの確認への回答 2026-12-10）① 1語の札が下線に重なる"
+  ],
+  "sessions": [
+    "e9e60120-cbef-4975-ba01-b094c711dbd2"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "modifier-kind-names",
+      "text": "④文型の M の札から「修飾語」「修飾句」「修飾節」を消す。副詞節の M は「M副詞節（種類）」、1語・句の M は「M」だけ（中に to不定詞句・分詞構文などのまとまりがあればその名前は残す）。種類の名前は 対比→対照・範囲→制限",
+      "population": "英語の長文・基礎長文・名作（英語）の全2,753文にある M の要素すべて",
+      "check": "node --test tests/svoc-modifier-kinds.test.mjs tests/modifier-word-phrase-clause.test.mjs",
+      "status": "done",
+      "progress": "全2,753文の M の段すべて（M だけ 4,637・副詞節の M 563件はすべて M副詞節（種類））。④の画面に修飾語・修飾句・修飾節が0件"
+    },
+    {
+      "id": "cause-reason-split",
+      "text": "理由の副詞節（副詞節:理由）を1件ずつ読み、原因と理由に分け直す。感情の形容詞のあとの that節（surprised that・glad that）も原因にする。読んだ結果を docs/audits/adverb-cause-reason.json に残す",
+      "population": "構造台帳の 副詞節:理由 全120件と、M の that節 4件",
+      "check": "node scripts/adverb-cause-reason.mjs && node --test tests/svoc-modifier-kinds.test.mjs",
+      "status": "done",
+      "progress": "120件を読み、原因38・理由82。that節4件のうち感情の原因2件を副詞節:原因に（worried・concerned that の2件は心配の中身なので that節のまま）。記録は計122件"
+    },
+    {
+      "id": "relative-clause-line",
+      "text": "関係詞節に、名詞の要素を開くと「M形容詞節（主格・目的格・所有格・関係副詞・前置詞＋関係詞）」の線が出て、その線を押すと節の中の文型が出る",
+      "population": "構造台帳の関係詞節 全641件（全2,753文）",
+      "check": "node --test tests/svoc-modifier-kinds.test.mjs",
+      "status": "done",
+      "progress": "641件中641件に線（主格401・目的格163・関係副詞43・前置詞＋関係代名詞22・所有格11・補語1）。前の内容を受ける which 16件などは M関係詞節（格）"
+    },
+    {
+      "id": "underline-toggle-both-ways",
+      "text": "下線を押すと、中を持つ要素は内側の文型を開き、中を持たない要素の下線を押すと1つ外側の文型へ戻る（双方向）。札「▾」でも閉じられる",
+      "population": "④文型の、中に節・句を持つ要素すべて（全2,753文）",
+      "check": "node --test tests/svoc-modifier-kinds.test.mjs tests/reading-svoc-tap-toggle.test.mjs tests/reading-svoc-rows.test.mjs",
+      "status": "done",
+      "progress": "全2,753文で、閉じた状態の中を持つ下線はすべて開く・全部開いた状態の内側の下線はすべて外側へ戻る。4画面で下線だけで開いて全体まで戻れることをブラウザで確認"
+    },
+    {
+      "id": "fix-misaligned-svoc",
+      "text": "1語の要素（has の V など）の札が、2語以上の要素の札より下がって下線に重なるずれを直し、すべての札を下線の上の同じ高さにそろえる",
+      "population": "④文型の全2,753文の、1語の要素の札すべて",
+      "check": "node --test tests/svoc-modifier-kinds.test.mjs",
+      "status": "done",
+      "progress": "4画面の代表で、はじめ・1段開く・2段開くの3回とも、1語と2語以上のすべての札が線の1px上（前は1語の札だけ線に重なっていた）"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この変更のコミット",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

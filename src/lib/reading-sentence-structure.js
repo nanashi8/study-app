@@ -25,7 +25,6 @@
 //   | で区切って書く（区切りは表示の改行だけに使い、括弧・語の並び・役割には影響しない）。
 
 import { parseStructureMarkers } from './structure-markers.js'
-import { MODIFIER_NAMES } from './translation-roles.js'
 import {
   describeLinkElement,
   describeUnitConnector,
@@ -63,7 +62,7 @@ const ROLE_NAMES = Object.freeze({
   O1: '間接目的語O1',
   O2: '直接目的語O2',
   C: '補語C',
-  M: '修飾語M',
+  M: 'M',
   接: '接続語',
   独: '独立語',
   仮S: '形式主語（仮S）',
@@ -72,7 +71,7 @@ const ROLE_NAMES = Object.freeze({
   真O: '真目的語（真O）',
 })
 
-// M（修飾する要素）の大きさ。呼び名（修飾語・修飾句・修飾節）は translation-roles.js の MODIFIER_NAMES。
+// M（修飾する要素）の大きさ。
 // 句の中に節が入れ子になっていても（in the house which … ）、まとまり全体は句。
 function directClauseUnit(nodes) {
   return nodes.some((child) => child.kind === 'unit' && (
@@ -88,10 +87,96 @@ export function structureElementSize(element) {
   return structureWords(rawText(element.children ?? [])).length <= 1 ? 'word' : 'phrase'
 }
 
-// 説明の文に使う要素の名前。M は大きさで修飾語M・修飾句M・修飾節M と呼び分ける。
+// 説明の文に使う要素の名前。M は働きで M副詞節（時）・M形容詞節（主格）と呼び、句と1語は M だけ。
 function roleName(element) {
-  if (element?.role === 'M') return `${MODIFIER_NAMES[structureElementSize(element)]}M`
+  if (element?.role === 'M') return `M${structureModifierKind(element)}`
   return ROLE_NAMES[element?.role] ?? element?.role
+}
+
+// M の働きの名前（2026-12-10 利用者の依頼「M修飾節・M修飾句・M修飾語の表示を、M副詞節（時・場所・原因・理由・目的・結果・
+// 条件・譲歩・制限・対照・様態・比較）・M形容詞節（主格・所有格・目的格）等に変更しなさい」「修飾句・修飾語はMのみ表示する」。
+// requests/2026-12-10-svoc-modifier-kinds.json）。
+// 副詞節の種類の画面の名前。台帳の書き方 対比・範囲 は、画面では 対照・制限 と呼ぶ。
+export const ADVERB_CLAUSE_KIND_LABELS = Object.freeze({
+  時: '時',
+  理由: '理由',
+  原因: '原因',
+  条件: '条件',
+  譲歩: '譲歩',
+  対比: '対照',
+  目的: '目的',
+  結果: '結果',
+  様態: '様態',
+  比較: '比較',
+  程度: '程度',
+  範囲: '制限',
+  場所: '場所',
+  比例: '比例',
+})
+
+export const RELATIVE_CLAUSE_BASES = new Set(['関係', '関係,', '関係省略'])
+
+const RELATIVE_PRONOUN_AFTER_PREPOSITION = /^[a-z]+(?:\s+[a-z]+)?\s+(?:which|whom)$/i
+
+// 関係詞節の格（主格・目的格・所有格・補語・関係副詞・前置詞＋関係代名詞）。節の中で関係詞が受け持つ役割で決める。
+// 先行詞が名詞でなく前の内容（{関係,>前の内容| which …}）でも、関係詞の役割は同じに決める。
+export function relativeClauseCase(unit) {
+  if (unit.base === '関係省略') {
+    if ((unit.detail ?? '').startsWith('目的格')) return '目的格'
+    if (unit.detail === '関係副詞') return '関係副詞'
+    return ''
+  }
+  const elements = (unit.children ?? []).filter((child) => child.kind === 'element')
+  const first = elements[0]
+  if (!first) return ''
+  const text = structureWords(rawText(first.children ?? [])).join(' ').toLowerCase()
+  if (/(?:^|\s)whose(?:\s|$)/.test(text)) return '所有格'
+  if (['S', '仮S'].includes(first.role)) return '主格'
+  if (['O', 'O1', 'O2'].includes(first.role)) return '目的格'
+  if (first.role === 'C') return '補語'
+  if (first.role !== 'M') return ''
+  if (['where', 'when', 'why', 'how'].includes(text)) return '関係副詞'
+  if (RELATIVE_PRONOUN_AFTER_PREPOSITION.test(text)) return '前置詞＋関係代名詞'
+  if (text === 'that' || text === 'which') {
+    // the place that they depend on のように、前置詞だけが残る（[M on]）節の that は前置詞の目的語。
+    const stranded = elements.slice(1).some((element) => element.role === 'M' &&
+      SINGLE_PREPOSITIONS.has(structureWords(rawText(element.children ?? [])).join(' ').toLowerCase()))
+    return stranded ? '目的格' : '関係副詞'
+  }
+  return ''
+}
+
+// 関係詞節の画面の名前。先行詞が名詞なら形容詞節、前の内容を受ける which は名詞を説明しないので関係詞節と呼ぶ。
+export function relativeClauseName(unit) {
+  const kind = relativeClauseCase(unit)
+  const name = unit.antecedent === '前の内容' ? '関係詞節' : '形容詞節'
+  return kind ? `${name}（${kind}）` : name
+}
+
+// 要素の中身そのものになっている節（並列の中は1つ目）。
+function directClause(nodes) {
+  for (const child of nodes) {
+    if (child.kind !== 'unit') continue
+    if (child.base === '副詞節' || RELATIVE_CLAUSE_BASES.has(child.base)) return child
+    if (child.base === PARALLEL_UNIT) {
+      const inner = directClause(child.children ?? [])
+      if (inner) return inner
+    }
+  }
+  return null
+}
+
+/** M の要素の働きの名前（副詞節（時）・形容詞節（主格）など）。句・1語の M は ''（画面は M だけ）。 */
+export function structureModifierKind(element) {
+  if (element?.role !== 'M') return ''
+  const clause = directClause(element.children ?? [])
+  if (!clause) return ''
+  if (clause.base === '副詞節') return `副詞節（${ADVERB_CLAUSE_KIND_LABELS[clause.detail] ?? clause.detail}）`
+  // 関係詞節は、M の中身がその節だけのとき（先行詞と離れた節・前の内容を受ける which）に M の名前にする。
+  // 名詞の後ろの節（with a friend who …）は、句の中に別の線（M形容詞節）が出るので、外側の M は M だけ。
+  const others = (element.children ?? []).filter((child) => child !== clause)
+  if (structureWords(rawText(others)).length) return ''
+  return relativeClauseName(clause)
 }
 
 export const PATTERN_NAMES = Object.freeze({
@@ -105,15 +190,16 @@ export const PATTERN_NAMES = Object.freeze({
 const ADVERBIAL_CLAUSE_KINDS = Object.freeze({
   時: '時',
   理由: '理由',
+  原因: '原因',
   条件: '条件',
   譲歩: '譲歩',
-  対比: '対比',
+  対比: '対照',
   目的: '目的',
   結果: '結果',
   様態: '様態',
   比較: '比較',
   程度: '程度',
-  範囲: '範囲の限定',
+  範囲: '制限',
   場所: '場所',
   比例: '比例（〜するにつれて）',
 })
@@ -862,16 +948,17 @@ function unitFunctionText(unit, container, scopeElements, scopeUnit, parent = co
       }
       // That is because … のように、be動詞のあとで補語になる副詞節。
       if (container?.role === 'C' && containerText === unitText(unit)) {
-        return unit.detail === '理由'
+        return ['理由', '原因'].includes(unit.detail)
           ? `${inside}be動詞のあとの補語Cになり、理由を表します（That is because … で「それは…だからだ」）。`
           : `${inside}be動詞のあとの補語Cになり、${kind}を表します。`
       }
+      const label = `M副詞節（${ADVERB_CLAUSE_KIND_LABELS[unit.detail] ?? kind}）`
       return scopeUnit
-        ? `${inside}${kind}を表す修飾節Mとして働きます。`
-        : `${kind}を表す修飾節Mとして働きます。`
+        ? `${inside}${kind}を表す${label}として働きます。`
+        : `${kind}を表す${label}として働きます。`
     }
     case '分詞構文':
-      return `${inside}${PARTICIPIAL_CONSTRUCTION_KINDS[unit.detail]}を表し、修飾句Mとして働きます。`
+      return `${inside}${PARTICIPIAL_CONSTRUCTION_KINDS[unit.detail]}を表し、Mとして働きます。`
     case '挿入':
       return `${inside}文の途中に補足を差し込みます。`
     case 'ing限定':
@@ -906,7 +993,7 @@ function unitFunctionText(unit, container, scopeElements, scopeUnit, parent = co
         if (unit.adverbKind === '程度' && container && container.role !== 'M') {
           return `${inside}enough や too と組んで、どのくらいかという程度を表します${partOf}。${semanticSubject}`
         }
-        return `${inside}${kind}を表し、修飾句Mとして働きます。${semanticSubject}`
+        return `${inside}${kind}を表し、Mとして働きます。${semanticSubject}`
       }
       if (unit.usage === '補語') {
         // depend on A to 〜 のように、前置詞の目的語 A が意味の上の主語になる形。
@@ -1786,6 +1873,7 @@ export function buildSentenceStructure(sentenceEn = '', markup = '', options = {
       trimmed: nodeText(element),
       hasUnit: element.children.some((child) => child.kind === 'unit'),
       size: structureElementSize(element),
+      modifierKind: structureModifierKind(element),
       connector: chipByElement.get(element) ?? '',
     }))),
     // 「文の要素」の下線と英語順の役割に使う並び。主節の要素に、語り手が文の途中に差し込んだ文（挿入文）を
@@ -1800,6 +1888,7 @@ export function buildSentenceStructure(sentenceEn = '', markup = '', options = {
             trimmed: nodeText(node),
             hasUnit: node.children.some((child) => child.kind === 'unit'),
             size: structureElementSize(node),
+            modifierKind: structureModifierKind(node),
             connector: chipByElement.get(node) ?? '',
           }
         : {
@@ -1827,6 +1916,7 @@ export function buildSentenceStructure(sentenceEn = '', markup = '', options = {
           role: element.role,
           text: nodeText(element),
           size: structureElementSize(element),
+          modifierKind: structureModifierKind(element),
           connector: chipByElement.get(element) ?? '',
         }))),
     }))),
@@ -2000,7 +2090,7 @@ function scopeDepthForWords(words) {
 }
 
 function partDescription(part, scopeInfo) {
-  const name = part.role === 'M' && part.size ? `${MODIFIER_NAMES[part.size]}M` : (ROLE_NAMES[part.role] ?? part.role)
+  const name = part.role === 'M' ? `M${part.modifierKind ?? ''}` : (ROLE_NAMES[part.role] ?? part.role)
   if (scopeInfo && !scopeInfo.parts.length) {
     if (scopeInfo.base === '同格') {
       return `${part.text} は ${scopeInfo.antecedent} を言いかえる同格の語句で、${name}の一部`
@@ -2031,9 +2121,8 @@ function describeParts(parts, scopeInfo) {
         verbs.push(parts[cursor + 2].text)
         cursor += 2
       }
-      // 間の語句は、1語なら修飾語M、2語以上なら修飾句M。
-      const modifierNames = [...new Set(modifiers.map((text) => (structureWords(text).length > 1 ? '修飾句M' : '修飾語M')))]
-      pieces.push(`${verbs.join(' … ')} が動詞V（間の ${modifiers.join(' と ')} は${modifierNames.join('・')}）`)
+      // 間の語句は M（1語・句の M は M だけと呼ぶ）。
+      pieces.push(`${verbs.join(' … ')} が動詞V（間の ${modifiers.join(' と ')} は M）`)
       index = cursor
       continue
     }
@@ -2086,8 +2175,9 @@ export function structureRolesForWordSpan(structure, start, end) {
       displayRole: STRUCTURE_DISPLAY_ROLE[part.role],
       text: part.text || part.words.join(' '),
       elementText,
-      // M の名前（修飾語・修飾句・修飾節）は、部分ではなく要素全体の大きさで決める。
       size: part.element ? structureElementSize(part.element) : null,
+      // M の名前（副詞節（時）など）は、部分ではなく要素全体で決める。
+      modifierKind: part.element ? structureModifierKind(part.element) : '',
       coversElement: Boolean(covers),
       startsElement: Boolean(startsElement),
     })

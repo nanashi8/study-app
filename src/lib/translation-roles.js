@@ -87,18 +87,13 @@ export const TRANSLATION_ROLE_META = Object.freeze({
   }),
 })
 
-// M（修飾する要素）は大きさで呼び分ける：1語は修飾語、2語以上で主語と動詞の組がないまとまりは修飾句、
-// 主語と動詞の組があるまとまりは修飾節。大きさ（'word'・'phrase'・'clause'）は構造台帳から決める。
-export const MODIFIER_NAMES = Object.freeze({
-  word: '修飾語',
-  phrase: '修飾句',
-  clause: '修飾節',
-})
-
-export function translationRoleMeta(role, size = null) {
+// M（修飾する要素）の札の名前は働きで決める：副詞節は「副詞節（時）」、関係詞節は「形容詞節（主格）」、
+// 句と1語の M は名前を付けず M だけ（2026-12-10 利用者の依頼。requests/2026-12-10-svoc-modifier-kinds.json）。
+// modifierKind は構造台帳の structureModifierKind（reading-sentence-structure.js）。
+export function translationRoleMeta(role, modifierKind = null) {
   const meta = TRANSLATION_ROLE_META[role] ?? TRANSLATION_ROLE_META.M
-  if (meta.code !== 'M' || !MODIFIER_NAMES[size]) return meta
-  return { ...meta, label: MODIFIER_NAMES[size] }
+  if (meta.code !== 'M' || modifierKind === null) return meta
+  return { ...meta, label: modifierKind }
 }
 
 export function translationRoleHeading(roles, scope = '') {

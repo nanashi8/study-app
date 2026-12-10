@@ -35,7 +35,7 @@ export default Object.freeze([
     },
     rules: ['that-diagnosis', 'author-stance', 'paragraph-map'],
   }),
-  st('[M {副詞節:理由| [接 Because] [S water] [V is collected] [接 and] [V used] [M again]}], [S some systems] [V use] [O far less water {前| than field farming}].', {
+  st('[M {副詞節:原因| [接 Because] [S water] [V is collected] [接 and] [V used] [M again]}], [S some systems] [V use] [O far less water {前| than field farming}].', {
     chunks: [
       ['Because water is collected and used again,', '水を回収して再び使うので'],
       ['some systems use far less water', '一部のしくみは、はるかに少ない水しか使いません'],

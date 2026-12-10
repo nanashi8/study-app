@@ -20,7 +20,7 @@ export default Object.freeze([
       'only a small part has stopped working': 'only は a small part を限定して「〜だけが」。stop ＋ -ing で「〜するのをやめる」で、ここでは部品が「動かなくなる」。',
     },
   }),
-  st('[M {副詞節:理由| [接 Because] [S {動名詞| [V buying] [O a new item]}] [V is] [M often] [C easier {前| than {動名詞| [V finding] [O someone {to:形容詞>someone| [V to fix] [O the old one]}]}}]}], [S usable products] [V become] [C waste].', {
+  st('[M {副詞節:原因| [接 Because] [S {動名詞| [V buying] [O a new item]}] [V is] [M often] [C easier {前| than {動名詞| [V finding] [O someone {to:形容詞>someone| [V to fix] [O the old one]}]}}]}], [S usable products] [V become] [C waste].', {
     chunks: [
       ['Because', '〜なので（理由は次へ）'],
       ['buying a new item', '新しい品物を買うことは'],

@@ -213,7 +213,7 @@ export default Object.freeze([
       'about which projects should come first': 'which projects … は前置詞 about の目的語になる疑問詞の節です。',
     },
   }),
-  st('[M Nevertheless], [S it] [V can build] [O trust] [M {副詞節:理由| [接 because] [S residents] [V see] [O {that節| [接 that] [S their daily experience] [V is treated] [C {前| as valuable information}]}]}].', {
+  st('[M Nevertheless], [S it] [V can build] [O trust] [M {副詞節:原因| [接 because] [S residents] [V see] [O {that節| [接 that] [S their daily experience] [V is treated] [C {前| as valuable information}]}]}].', {
     chunks: [
       ['Nevertheless', 'それでも'],
       ['it', 'この過程は'],

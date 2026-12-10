@@ -1,0 +1,867 @@
+{
+  "request": "requests/2026-12-10-svoc-modifier-kinds.json",
+  "basis": {
+    "原因": "節の内容が、主節の出来事・状態・気持ちを引き起こしている",
+    "理由": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+  },
+  "counts": {
+    "原因": 40,
+    "理由": 82
+  },
+  "items": [
+    {
+      "file": "src/data/reading-structures/p_1_choice_architecture.js",
+      "sentence": "Architecture is not merely a metaphor, because every digital screen, form, cafeteria, and public procedure must arrange alternatives somehow.",
+      "clause": "because every digital screen, form, cafeteria, and public procedure must arrange alternatives somehow",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_1_choice_architecture.js",
+      "sentence": "Such interventions are sometimes called nudges because they alter behavior without formally removing options.",
+      "clause": "because they alter behavior without formally removing options",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_1_collective_memory.js",
+      "sentence": "Societies often assume that important events will be remembered simply because they are recorded in books, archives, or digital databases.",
+      "clause": "because they are recorded in books, archives, or digital databases",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_1_collective_memory.js",
+      "sentence": "Calls for complete neutrality do not resolve the problem, since every archive must decide what to collect, how to describe it, and which materials receive scarce conservation resources.",
+      "clause": "since every archive must decide what to collect, how to describe it, and which materials receive scarce conservation resources",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_1_collective_memory.js",
+      "sentence": "Such debates are rarely simple because historical meaning is often ambiguous.",
+      "clause": "because historical meaning is often ambiguous",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_1_collective_memory.js",
+      "sentence": "Two historians may accept the same evidence yet assign different significance to it because they ask different questions.",
+      "clause": "because they ask different questions",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_1_collective_memory.js",
+      "sentence": "Digital platforms intensify this risk because they reward speed, emotional certainty, and loyalty to a group more readily than patient investigation.",
+      "clause": "because they reward speed, emotional certainty, and loyalty to a group more readily than patient investigation",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_1_metric_fixation.js",
+      "sentence": "The relevant choice is neither perfect numbers nor pure wisdom, because neither exists.",
+      "clause": "because neither exists",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_1_metric_fixation.js",
+      "sentence": "Evaluation systems must be adaptive because the behavior they observe changes in response to observation.",
+      "clause": "because the behavior they observe changes in response to observation",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_1_metric_fixation.js",
+      "sentence": "Institutions can strengthen trust by publicly stating that limit because this prevents precision from being mistaken for certainty.",
+      "clause": "because this prevents precision from being mistaken for certainty",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_1_synthetic_media_trust.js",
+      "sentence": "It requires no technical skill, because doubt itself has become extremely cheap to manufacture.",
+      "clause": "because doubt itself has become extremely cheap to manufacture",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_1_synthetic_media_trust.js",
+      "sentence": "The contest is asymmetric, since one success is enough for an attacker while a verifier needs consistent reliability.",
+      "clause": "since one success is enough for an attacker while a verifier needs consistent reliability",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_2_injury_free_practice.js",
+      "sentence": "A second factor was heat, because the club practiced at four in the afternoon.",
+      "clause": "because the club practiced at four in the afternoon",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_2_quiet_technology.js",
+      "sentence": "Privacy is another concern because sensors can collect data about public behavior.",
+      "clause": "because sensors can collect data about public behavior",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_2_space_debris.js",
+      "sentence": "Yet enforcement remains weak, because no authority can inspect every launch.",
+      "clause": "because no authority can inspect every launch",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_2_vertical_farming.js",
+      "sentence": "Because water is collected and used again, some systems use far less water than field farming.",
+      "clause": "Because water is collected and used again",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_3_multilingual_town_guide.js",
+      "sentence": "They tested the walking times twice because busy summer streets could slow a group.",
+      "clause": "because busy summer streets could slow a group",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_4_bicycle_safety.js",
+      "sentence": "They must use bicycle lights because drivers may not notice them after dark.",
+      "clause": "because drivers may not notice them after dark",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_4_emergency_map.js",
+      "sentence": "Because streets and buildings change, the class will check every route again each spring.",
+      "clause": "Because streets and buildings change",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_4_library_event.js",
+      "sentence": "Many families come early because the room is not very large.",
+      "clause": "because the room is not very large",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_4_library_event.js",
+      "sentence": "The event is popular because children can learn about their town in a fun way.",
+      "clause": "because children can learn about their town in a fun way",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_4_school_solar_roof.js",
+      "sentence": "Families came to the gym because the lights there were still on.",
+      "clause": "because the lights there were still on",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_5_lost_notebook.js",
+      "sentence": "She likes English because her teacher uses many pictures.",
+      "clause": "because her teacher uses many pictures",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_5_lost_notebook.js",
+      "sentence": "She is happy because she can use the story in English class.",
+      "clause": "because she can use the story in English class",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_1000_civic_decisions.js",
+      "sentence": "Speaking is only half of representation, because listening decides whose problem becomes the next item.",
+      "clause": "because listening decides whose problem becomes the next item",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_1000_civic_decisions.js",
+      "sentence": "Rights and duties appear together, because a right that entitles one person makes some action obligatory for another.",
+      "clause": "because a right that entitles one person makes some action obligatory for another",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_1000_civic_decisions.js",
+      "sentence": "Every medium shapes what it carries, because a broadcast compresses while a document accumulates.",
+      "clause": "because a broadcast compresses while a document accumulates",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_1000_civic_decisions.js",
+      "sentence": "Competition is valuable mainly because it produces reliable information about price.",
+      "clause": "because it produces reliable information about price",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_1000_civic_decisions.js",
+      "sentence": "Public money also carries a duty to explain, because a refund or a contract needs a reason residents can repeat.",
+      "clause": "because a refund or a contract needs a reason residents can repeat",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_1000_civic_decisions.js",
+      "sentence": "Humility in public life is not a weakness, because it is a way of keeping options open.",
+      "clause": "because it is a way of keeping options open",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_1000_civic_decisions.js",
+      "sentence": "A decision that can be revised is not a weak one, because it expects citizens to keep watching.",
+      "clause": "because it expects citizens to keep watching",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "In some places a surname comes first because the family is understood to precede the individual who carries it.",
+      "clause": "because the family is understood to precede the individual who carries it",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "Neither habit is more polite than the other, because each simply answers a different question about where a person belongs.",
+      "clause": "because each simply answers a different question about where a person belongs",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "Because the two functions look identical from outside, a sincere apology can produce an uproar rather than calm.",
+      "clause": "Because the two functions look identical from outside",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "Even waiting has a grammar, since a queue may be a straight line, a loose cluster, or a numbered ticket.",
+      "clause": "since a queue may be a straight line, a loose cluster, or a numbered ticket",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "Timing is equally variable, since a main meal may commence at six in one country and at eleven in another.",
+      "clause": "since a main meal may commence at six in one country and at eleven in another",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "That is not ignorance, because tradition stores knowledge in a form that words alone would quickly lose.",
+      "clause": "because tradition stores knowledge in a form that words alone would quickly lose",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "Neither change makes the festival false, since meaning is assigned by the people who actually keep it year after year.",
+      "clause": "since meaning is assigned by the people who actually keep it year after year",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "A photogenic ritual can survive because tourism funds it, and can also be changed by that very same attention.",
+      "clause": "because tourism funds it",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "Imperial history complicates the question further, since some traditions were suppressed and much later revived deliberately.",
+      "clause": "since some traditions were suppressed and much later revived deliberately",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "Stories work in much the same way, since a protagonist can carry a moral premise across many centuries.",
+      "clause": "since a protagonist can carry a moral premise across many centuries",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "A myth is not a failed history, because it is a compressed argument about how people should act.",
+      "clause": "because it is a compressed argument about how people should act",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "A dialect is not a corrupted version of a standard, because it is a variety with a history of its own.",
+      "clause": "because it is a variety with a history of its own",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_2000_customs_across_borders.js",
+      "sentence": "The error is not the original observation, because the error lies in the range over which it is applied.",
+      "clause": "because the error lies in the range over which it is applied",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_3000_shared_watershed.js",
+      "sentence": "A river is not merely a volume of moving water, because it is also a corridor along which living things travel.",
+      "clause": "because it is also a corridor along which living things travel",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_3000_shared_watershed.js",
+      "sentence": "Many aquatic animals are highly susceptible to thermal change because they cannot regulate their own body heat.",
+      "clause": "because they cannot regulate their own body heat",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_3000_shared_watershed.js",
+      "sentence": "Trade hides much of this, because a country that imports grain is also importing water that it never sees.",
+      "clause": "because a country that imports grain is also importing water that it never sees",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_3000_shared_watershed.js",
+      "sentence": "Deferring maintenance is not really saving money, because it is borrowing against a repair that only grows larger.",
+      "clause": "because it is borrowing against a repair that only grows larger",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_3000_shared_watershed.js",
+      "sentence": "Honest reports state the baseline first, because a reader cannot check any of the claims without it.",
+      "clause": "because a reader cannot check any of the claims without it",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_3000_shared_watershed.js",
+      "sentence": "Work across several disciplines is slow precisely because the separate vocabularies have to be reconciled first.",
+      "clause": "because the separate vocabularies have to be reconciled first",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_3000_shared_watershed.js",
+      "sentence": "Joint monitoring is valuable mainly because it makes any disagreement about the basic facts expensive and slow.",
+      "clause": "because it makes any disagreement about the basic facts expensive and slow",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_4000_generational_city.js",
+      "sentence": "A generation is a useful unit of planning precisely because it is longer than any single working career can ever be.",
+      "clause": "because it is longer than any single working career can ever be",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_4000_generational_city.js",
+      "sentence": "This is not simple stupidity, because a single vivid case really does carry information that a long table of numbers hides.",
+      "clause": "because a single vivid case really does carry information that a long table of numbers hides",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_4000_generational_city.js",
+      "sentence": "A skill is not at all the same thing as a certificate, because it is a set of judgments that are built by long repetition.",
+      "clause": "because it is a set of judgments that are built by long repetition",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_4000_generational_city.js",
+      "sentence": "A city that improves conditions is therefore not excusing anyone, because what it is doing is widening the margin.",
+      "clause": "because what it is doing is widening the margin",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_4000_generational_city.js",
+      "sentence": "Schools matter so much because they are the one part of that larger system that policy can reach directly.",
+      "clause": "because they are the one part of that larger system that policy can reach directly",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_ext_4000_generational_city.js",
+      "sentence": "Moving part of that budget earlier is difficult because the benefits then appear in the accounts of some other office.",
+      "clause": "because the benefits then appear in the accounts of some other office",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre1_ai_and_work.js",
+      "sentence": "Tasks that seemed safe because they required judgment now appear partly reproducible.",
+      "clause": "because they required judgment",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre1_ai_and_work.js",
+      "sentence": "Evaluation is as important as ambition, since untested programs consume budgets that could support proven ones.",
+      "clause": "since untested programs consume budgets that could support proven ones",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre1_cashless_inclusion.js",
+      "sentence": "Nor should inclusion mean forcing everyone into a system simply because institutions find it efficient.",
+      "clause": "because institutions find it efficient",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre1_dark_sky_policy.js",
+      "sentence": "The trial should also record complaints and near misses, since average comfort may hide risks faced by a small group.",
+      "clause": "since average comfort may hide risks faced by a small group",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre1_dark_sky_policy.js",
+      "sentence": "They also require monitoring because new buildings, new technologies, and changing travel patterns can alter local needs.",
+      "clause": "because new buildings, new technologies, and changing travel patterns can alter local needs",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre1_resilient_cities.js",
+      "sentence": "Nevertheless, it can build trust because residents see that their daily experience is treated as valuable information.",
+      "clause": "because residents see that their daily experience is treated as valuable information",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre1_resilient_cities.js",
+      "sentence": "Large infrastructure projects are attractive to politicians because they are visible and can be announced as decisive action.",
+      "clause": "because they are visible and can be announced as decisive action",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre1_resilient_cities.js",
+      "sentence": "Because these measures are less dramatic, they are often the first to be reduced when budgets become tight.",
+      "clause": "Because these measures are less dramatic",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre1_resilient_cities.js",
+      "sentence": "As climate conditions remain uncertain, the cities that adapt most successfully will probably be those that combine technical knowledge with public participation.",
+      "clause": "As climate conditions remain uncertain",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2_crowded_town_tourism.js",
+      "sentence": "Shops and restaurants welcomed the change because many young families had left the town.",
+      "clause": "because many young families had left the town",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2_crowded_town_tourism.js",
+      "sentence": "Some visitors entered private gardens because the path to the shrine was not clearly marked.",
+      "clause": "because the path to the shrine was not clearly marked",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2_crowded_town_tourism.js",
+      "sentence": "Some shop owners disagreed because they feared that fewer buses would mean fewer customers.",
+      "clause": "because they feared that fewer buses would mean fewer customers",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2_later_school_start.js",
+      "sentence": "Because each community is different, changing the clock alone is not a complete solution.",
+      "clause": "Because each community is different",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2_later_school_start.js",
+      "sentence": "Careful changes are more useful than keeping an old schedule simply because it is familiar, especially when schools review them regularly.",
+      "clause": "because it is familiar",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2_museum_volunteers.js",
+      "sentence": "The work is not always easy because volunteers must communicate politely even when the building is crowded.",
+      "clause": "because volunteers must communicate politely even when the building is crowded",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2_museum_volunteers.js",
+      "sentence": "Another student decided to study history at college because he wanted to protect old buildings in his town.",
+      "clause": "because he wanted to protect old buildings in his town",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2_phone_free_focus.js",
+      "sentence": "Some felt anxious because they regularly received health messages from home.",
+      "clause": "because they regularly received health messages from home",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2plus_city_bird_count.js",
+      "sentence": "This creates a bias because some habitats receive many reports and others receive few.",
+      "clause": "because some habitats receive many reports and others receive few",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2plus_city_bird_count.js",
+      "sentence": "Citizen science is valuable not because volunteers replace professionals, but because the two groups contribute different strengths.",
+      "clause": "because volunteers replace professionals",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2plus_city_bird_count.js",
+      "sentence": "Citizen science is valuable not because volunteers replace professionals, but because the two groups contribute different strengths.",
+      "clause": "because the two groups contribute different strengths",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2plus_clothing_second_life.js",
+      "sentence": "Yet many useful clothes are thrown away because styles change or small parts break.",
+      "clause": "because styles change or small parts break",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2plus_clothing_second_life.js",
+      "sentence": "The survey asked whether an exchanged item replaced a planned purchase, since that choice could reduce new production.",
+      "clause": "since that choice could reduce new production",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2plus_repair_cafes.js",
+      "sentence": "Because buying a new item is often easier than finding someone to fix the old one, usable products become waste.",
+      "clause": "Because buying a new item is often easier than finding someone to fix the old one",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2plus_rural_bus_future.js",
+      "sentence": "An elderly resident had to change three appointments because no bus reached the clinic.",
+      "clause": "because no bus reached the clinic",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2plus_rural_bus_future.js",
+      "sentence": "Because the vehicle is smaller, the cost for each trip dropped by about a third.",
+      "clause": "Because the vehicle is smaller",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2plus_rural_bus_future.js",
+      "sentence": "Others could not use the app because the mobile signal was weak in the mountains.",
+      "clause": "because the mobile signal was weak in the mountains",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/literature-structures/alice.js",
+      "sentence": "(for, you see, Alice had learnt several things of this sort in her lessons in the schoolroom, and though this was not a very good opportunity for showing off her knowledge, as there was no one to listen to her, still it was good practice to say it over)",
+      "clause": "as there was no one to listen to her",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/alice.js",
+      "sentence": "The Antipathies, I think — ” (she was rather glad there was no one listening, this time, as it didn’t sound at all the right word) “ — but I shall have to ask them what the name of the country is, you know.",
+      "clause": "as it didn’t sound at all the right word",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/literature-structures/alice.js",
+      "sentence": "And here Alice began to get rather sleepy, and went on saying to herself, in a dreamy sort of way, “Do cats eat bats? Do cats eat bats?” and sometimes, “Do bats eat cats?” for, you see, as she couldn’t answer either question, it didn’t much matter which way she put it.",
+      "clause": "as she couldn’t answer either question",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/alice.js",
+      "sentence": "for she had read several nice little histories about children who had got burnt, and eaten up by wild beasts and other unpleasant things, all because they would not remember the simple rules their friends had taught them: such as, that a red-hot poker will burn you if you hold it too long; and that if you cut your finger very deeply with a knife, it usually bleeds;",
+      "clause": "because they would not remember the simple rules their friends had taught them: such as, that a red-hot poker will burn you if you hold it too long; and that if you cut your finger very deeply with a knife, it usually bleeds",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/literature-structures/gift-of-the-magi.js",
+      "sentence": "I had my hair cut off and sold because I couldn’t have lived through Christmas without giving you a present.",
+      "clause": "because I couldn’t have lived through Christmas without giving you a present",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/happy-prince.js",
+      "sentence": "And now that I am dead they have set me up here so high that I can see all the ugliness and all the misery of my city, and though my heart is made of lead yet I cannot chose but weep.”",
+      "clause": "now that I am dead",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/happy-prince.js",
+      "sentence": "“That is because you have done a good action,” said the Prince.",
+      "clause": "because you have done a good action",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/literature-structures/happy-prince.js",
+      "sentence": "It was easy enough to get in, as there was a hole in the roof.",
+      "clause": "as there was a hole in the roof",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/literature-structures/happy-prince.js",
+      "sentence": "“As he is no longer beautiful he is no longer useful,” said the Art Professor at the University.",
+      "clause": "As he is no longer beautiful",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/moby-dick.js",
+      "sentence": "And still deeper the meaning of that story of Narcissus, who because he could not grasp the tormenting, mild image he saw in the fountain, plunged into it and was drowned.",
+      "clause": "because he could not grasp the tormenting, mild image he saw in the fountain",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/moby-dick.js",
+      "sentence": "Do you think the archangel Gabriel thinks anything the less of me, because I promptly and respectfully obey that old hunks in that particular instance?",
+      "clause": "because I promptly and respectfully obey that old hunks in that particular instance",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/moby-dick.js",
+      "sentence": "Again, I always go to sea as a sailor, because they make a point of paying me for my trouble, whereas they never pay passengers a single penny that I ever heard of.",
+      "clause": "because they make a point of paying me for my trouble, whereas they never pay passengers a single penny that I ever heard of",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/moby-dick.js",
+      "sentence": "Though I cannot tell why it was exactly that those stage managers, the Fates, put me down for this shabby part of a whaling voyage, when others were set down for magnificent parts in high tragedies, and short and easy parts in genteel comedies, and jolly parts in farces — though I cannot tell why this was exactly; yet, now that I recall all the circumstances, I think I can see a little into the springs and motives which being cunningly presented to me under various disguises, induced me to set about performing the part I did, besides cajoling me into the delusion that it was a choice resulting from my own unbiased freewill and discriminating judgment.",
+      "clause": "now that I recall all the circumstances",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/moby-dick.js",
+      "sentence": "Not ignoring what is good, I am quick to perceive a horror, and could still be social with it — would they let me — since it is but well to be on friendly terms with all the inmates of the place one lodges in.",
+      "clause": "since it is but well to be on friendly terms with all the inmates of the place one lodges in",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/pride-and-prejudice.js",
+      "sentence": "You and the girls may go — or you may send them by themselves, which perhaps will be still better; for as you are as handsome as any of them, Mr. Bingley might like you the best of the party.”",
+      "clause": "as you are as handsome as any of them",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/pride-and-prejudice.js",
+      "sentence": "“It will be no use to us, if twenty such should come, since you will not visit them.”",
+      "clause": "since you will not visit them",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/tale-of-two-cities.js",
+      "sentence": "Under the guidance of her Christian pastors, she entertained herself, besides, with such humane achievements as sentencing a youth to have his hands cut off, his tongue torn out with pincers, and his body burned alive, because he had not kneeled down in the rain to do honour to a dirty procession of monks which passed within his view, at a distance of some fifty or sixty yards.",
+      "clause": "because he had not kneeled down in the rain to do honour to a dirty procession of monks which passed within his view, at a distance of some fifty or sixty yards",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/tale-of-two-cities.js",
+      "sentence": "But that Woodman and that Farmer, though they work unceasingly, work silently, and no one heard them as they went about with muffled tread: the rather, forasmuch as to entertain any suspicion that they were awake, was to be atheistical and traitorous.",
+      "clause": "forasmuch as to entertain any suspicion that they were awake, was to be atheistical and traitorous",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-2.js",
+      "sentence": "Because solar and wind power depend on the weather, they cannot always provide a steady supply of electricity.",
+      "clause": "Because solar and wind power depend on the weather",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-2.js",
+      "sentence": "This was because the wound could become infected by bacteria, tiny living things that cause many kinds of illness.",
+      "clause": "because the wound could become infected by bacteria, tiny living things that cause many kinds of illness",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-2.js",
+      "sentence": "This may be because false stories are often more surprising, and people like to share surprising things.",
+      "clause": "because false stories are often more surprising, and people like to share surprising things",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-2.js",
+      "sentence": "We should not blame only the companies, because every user has a responsibility as well.",
+      "clause": "because every user has a responsibility as well",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-2.js",
+      "sentence": "However, such changes require careful management, because teams still need to communicate well.",
+      "clause": "because teams still need to communicate well",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-2.js",
+      "sentence": "On farms, vegetables that are too small or have strange shapes are often not sent to stores, because customers prefer perfect-looking products.",
+      "clause": "because customers prefer perfect-looking products",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-3.js",
+      "sentence": "You do not need any special tools, because we will give you gloves and bags.",
+      "clause": "because we will give you gloves and bags",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-3.js",
+      "sentence": "Many people think koalas are lazy, because they sleep about twenty hours a day.",
+      "clause": "because they sleep about twenty hours a day",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-3.js",
+      "sentence": "Today, koalas are in danger because people have cut down many of their forests.",
+      "clause": "because people have cut down many of their forests",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-3.js",
+      "sentence": "Mai was happy for her friend, but she also felt a little sad because she wanted to play alone, too.",
+      "clause": "because she wanted to play alone, too",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-4.js",
+      "sentence": "Riku was surprised because he was not the best player on the team.",
+      "clause": "because he was not the best player on the team",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-4.js",
+      "sentence": "I was surprised that students in Japan clean their own classrooms.",
+      "clause": "that students in Japan clean their own classrooms",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-4.js",
+      "sentence": "He is glad that he did not stop his lessons.",
+      "clause": "that he did not stop his lessons",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-4.js",
+      "sentence": "But she is proud of it, because her parents are very busy.",
+      "clause": "because her parents are very busy",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-pre2.js",
+      "sentence": "Fish and sea birds often eat these pieces because they look like food.",
+      "clause": "because they look like food",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-pre2.js",
+      "sentence": "Many people welcome these robots because there are not enough workers in many jobs.",
+      "clause": "because there are not enough workers in many jobs",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-pre2.js",
+      "sentence": "Because the fibers are long, washi is thin but very strong.",
+      "clause": "Because the fibers are long",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-pre2.js",
+      "sentence": "This is because washi lasts for a very long time.",
+      "clause": "because washi lasts for a very long time",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-pre2.js",
+      "sentence": "Making washi takes a lot of patience, because each piece of paper is made carefully by hand.",
+      "clause": "because each piece of paper is made carefully by hand",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-pre2.js",
+      "sentence": "Some people are happy about this, because tourists spend money in local shops and hotels.",
+      "clause": "because tourists spend money in local shops and hotels",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/basic-reading/structures/level-pre2.js",
+      "sentence": "In Kyoto, for example, local people sometimes cannot get on buses because they are full of visitors.",
+      "clause": "because they are full of visitors",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    }
+  ]
+}

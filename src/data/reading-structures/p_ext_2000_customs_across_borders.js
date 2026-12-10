@@ -124,7 +124,7 @@ export default Object.freeze([
       'while in another it admits fault': 'この another は another setting のことです。',
     },
   }),
-  st('[M {副詞節:理由| [接 Because] [S the two functions] [V look] [C identical] [M {前| from outside}]}], [S a sincere apology] [V can produce] [O an uproar] [M {前| rather than calm}].', {
+  st('[M {副詞節:原因| [接 Because] [S the two functions] [V look] [C identical] [M {前| from outside}]}], [S a sincere apology] [V can produce] [O an uproar] [M {前| rather than calm}].', {
     chunks: [
       ['Because the two functions look identical from outside,', 'この二つの働きは外からは同じに見えるので'],
       ['a sincere apology can produce an uproar', '誠実な謝罪が騒ぎを生むことがあります'],
@@ -500,7 +500,7 @@ export default Object.freeze([
       'Many festivals now serve two audiences at once:': 'コロンの後ろが two audiences の中身です。',
     },
   }),
-  st('[S A photogenic ritual] [V can survive] [M {副詞節:理由| [接 because] [S tourism] [V funds] [O it]}], [接 and] [V can] [M also] [V be changed] [M {前| by that very same attention}].', {
+  st('[S A photogenic ritual] [V can survive] [M {副詞節:原因| [接 because] [S tourism] [V funds] [O it]}], [接 and] [V can] [M also] [V be changed] [M {前| by that very same attention}].', {
     chunks: [
       ['A photogenic ritual can survive', '写真映えする儀礼は生き残ることができます'],
       ['because tourism funds it,', '観光がそれを支えるおかげで'],

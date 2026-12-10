@@ -286,7 +286,7 @@ export default Object.freeze([
       'before they accept a customer': 'they は Insurance companies を指します。',
     },
   }),
-  st('[M Yet] [S enforcement] [V remains] [C weak], [M {副詞節:理由| [接 because] [S no authority] [V can inspect] [O every launch]}].', {
+  st('[M Yet] [S enforcement] [V remains] [C weak], [M {副詞節:原因| [接 because] [S no authority] [V can inspect] [O every launch]}].', {
     chunks: [
       ['Yet enforcement remains weak,', 'それでも、決まりを守らせる力は弱いままです（なぜかは次へ）'],
       ['because no authority can inspect every launch', 'すべての打ち上げを調べられる機関は、どこにもないからです'],

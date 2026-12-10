@@ -96,7 +96,7 @@ export default Object.freeze([
       'becomes full': 'if の節の中では、未来のことでも現在形 becomes を使います。',
     },
   }),
-  st('[S The event] [V is] [C popular] [M {副詞節:理由| [接 because] [S children] [V can learn] [M {前| about their town}] [M {前| in a fun way}]}].', {
+  st('[S The event] [V is] [C popular] [M {副詞節:原因| [接 because] [S children] [V can learn] [M {前| about their town}] [M {前| in a fun way}]}].', {
     chunks: [
       ['The event', 'そのイベントは'],
       ['is popular', '人気があります'],

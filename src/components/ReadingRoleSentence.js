@@ -194,8 +194,8 @@ function roleColumn(segment, text, {
   showLabel,
   align,
 }) {
-  // M の札は、その要素の大きさで修飾語・修飾句・修飾節と呼び分ける。
-  const meta = translationRoleMeta(segment.role, parts[segment.index]?.size)
+  // M の札は働きで M副詞節（時）・M形容詞節（主格）と呼び、句と1語の M は M だけ。
+  const meta = translationRoleMeta(segment.role, parts[segment.index]?.modifierKind ?? '')
   // 接続詞・関係代名詞・同格の that など、つなぐ語の種類を役割の下に並べる。
   const connector = parts[segment.index]?.connector ?? ''
   // 接続語は、種類（接続詞・等位接続詞・接続副詞など）が分かるときは種類だけを出し、「接続 接続詞」と重ねない。
@@ -205,7 +205,7 @@ function roleColumn(segment, text, {
     {
       key,
       role: 'group',
-      'aria-label': `${meta.code}（${meta.label}）：${text.trim()}`,
+      'aria-label': meta.label ? `${meta.code}（${meta.label}）：${text.trim()}` : `${meta.code}：${text.trim()}`,
       ...(showLabel
         ? { 'data-reading-role': segment.role }
         : { 'data-reading-role-part': segment.role }),
@@ -239,7 +239,7 @@ function roleColumn(segment, text, {
                 ROLE_LABEL_CLASS[segment.role] ?? 'bg-brand-100 text-brand-800',
               ),
             },
-            meta.code === '接続' ? meta.code : `${meta.code} ${meta.label}`,
+            meta.code === '接続' || !meta.label ? meta.code : meta.code === 'M' ? `${meta.code}${meta.label}` : `${meta.code} ${meta.label}`,
           ),
         connector
           ? createElement(

@@ -539,7 +539,7 @@ export const BASIC_READING_STRUCTURES_PRE2 = Object.freeze({
         ['of certain plants.', 'ある種の植物の'],
       ],
     }),
-    bs('[M {副詞節:理由| [接 Because] [S the fibers] [V are] [C long]}], [S washi] [V is] [C {並列| thin | but very strong}].', {
+    bs('[M {副詞節:原因| [接 Because] [S the fibers] [V are] [C long]}], [S washi] [V is] [C {並列| thin | but very strong}].', {
       chunks: [
         ['Because the fibers are long,', '繊維が長いので'],
         ['washi is thin but very strong.', '和紙はうすいのにとてもじょうぶです'],
@@ -610,7 +610,7 @@ export const BASIC_READING_STRUCTURES_PRE2 = Object.freeze({
         ['to attract younger customers.', '若い客を引きつけるために'],
       ],
     }),
-    bs('[S {動名詞| [V Making] [O washi]}] [V takes] [O a lot {前| of patience}], [M {副詞節:理由| [接 because] [S each piece {前| of paper}] [V is made] [M carefully] [M {前| by hand}]}].', {
+    bs('[S {動名詞| [V Making] [O washi]}] [V takes] [O a lot {前| of patience}], [M {副詞節:原因| [接 because] [S each piece {前| of paper}] [V is made] [M carefully] [M {前| by hand}]}].', {
       chunks: [
         ['Making washi takes', '和紙を作るにはいります'],
         ['a lot of patience,', 'たいへんな根気が'],
@@ -899,7 +899,7 @@ export const BASIC_READING_STRUCTURES_PRE2 = Object.freeze({
         ['has been growing quickly.', '急速に増えています'],
       ],
     }),
-    bs('[S Some people] [V are] [C happy {前| about this}], [M {副詞節:理由| [接 because] [S tourists] [V spend] [O money] [M {前| in local {並列| shops | and hotels}}]}].', {
+    bs('[S Some people] [V are] [C happy {前| about this}], [M {副詞節:原因| [接 because] [S tourists] [V spend] [O money] [M {前| in local {並列| shops | and hotels}}]}].', {
       chunks: [
         ['Some people are happy about this,', 'これを喜ぶ人もいます'],
         ['because tourists spend money', 'なぜなら観光客がお金を使うからです'],
@@ -917,7 +917,7 @@ export const BASIC_READING_STRUCTURES_PRE2 = Object.freeze({
       marks: [[':', '前の「深刻な問題」が何かを、コロンの後ろで説明します（こみすぎていること）。']],
       rules: ['punctuation-map'],
     }),
-    bs('[M {前| In Kyoto}], [M {前| for example}], [S local people] [M sometimes] [V cannot get on] [O buses] [M {副詞節:理由| [接 because] [S they] [V are] [C full {前| of visitors}]}].', {
+    bs('[M {前| In Kyoto}], [M {前| for example}], [S local people] [M sometimes] [V cannot get on] [O buses] [M {副詞節:原因| [接 because] [S they] [V are] [C full {前| of visitors}]}].', {
       chunks: [
         ['In Kyoto, for example,', 'たとえば京都では'],
         ['local people sometimes cannot get on buses', '地元の人がバスに乗れないことがあります'],

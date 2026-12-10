@@ -118,7 +118,7 @@ export const BASIC_READING_STRUCTURES_4 = Object.freeze({
         ['as the new captain.', '新しいキャプテンとして'],
       ],
     }),
-    bs('[S Riku] [V was] [C surprised] [M {副詞節:理由| [接 because] [S he] [V was not] [C the best player {前| on the team}]}].', {
+    bs('[S Riku] [V was] [C surprised] [M {副詞節:原因| [接 because] [S he] [V was not] [C the best player {前| on the team}]}].', {
       chunks: [
         ['Riku was surprised', 'リクは驚きました'],
         ['because he was not', 'なぜなら、リクは〜ではなかったからです'],
@@ -286,7 +286,7 @@ export const BASIC_READING_STRUCTURES_4 = Object.freeze({
         ['and the photos of your school.', 'そして学校の写真を'],
       ],
     }),
-    bs('[S I] [V was] [C surprised] [M {that節| [接 that] [S students {前| in Japan}] [V clean] [O their own classrooms]}].', {
+    bs('[S I] [V was] [C surprised] [M {副詞節:原因| [接 that] [S students {前| in Japan}] [V clean] [O their own classrooms]}].', {
       chunks: [
         ['I was surprised', 'わたしは驚きました'],
         ['that students in Japan', '日本の生徒が'],
@@ -583,7 +583,7 @@ export const BASIC_READING_STRUCTURES_4 = Object.freeze({
         ['every year.', '毎年'],
       ],
     }),
-    bs('[S He] [V is] [C glad] [M {that節| [接 that] [S he] [V did not stop] [O his lessons]}].', {
+    bs('[S He] [V is] [C glad] [M {副詞節:原因| [接 that] [S he] [V did not stop] [O his lessons]}].', {
       chunks: [
         ['He is glad', 'カイトはよかったと思っています'],
         ['that he did not stop his lessons.', 'レッスンをやめなかったことを'],
@@ -642,7 +642,7 @@ export const BASIC_READING_STRUCTURES_4 = Object.freeze({
       },
       rules: ['svoc-core'],
     }),
-    bs('[接 But] [S she] [V is] [C proud {前| of it}], [M {副詞節:理由| [接 because] [S her parents] [V are] [C very busy]}].', {
+    bs('[接 But] [S she] [V is] [C proud {前| of it}], [M {副詞節:原因| [接 because] [S her parents] [V are] [C very busy]}].', {
       chunks: [
         ['But she is proud of it,', 'でも、ナナはそれをほこりに思っています'],
         ['because her parents are very busy.', 'なぜなら、両親がとても忙しいからです'],

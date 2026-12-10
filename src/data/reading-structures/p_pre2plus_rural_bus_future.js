@@ -55,7 +55,7 @@ export default Object.freeze([
     },
     rules: ['paragraph-map', 'cause-result', 'main-clause-skeleton'],
   }),
-  st('[S An elderly resident] [V had to change] [O three appointments] [M {副詞節:理由| [接 because] [S no bus] [V reached] [O the clinic]}].', {
+  st('[S An elderly resident] [V had to change] [O three appointments] [M {副詞節:原因| [接 because] [S no bus] [V reached] [O the clinic]}].', {
     chunks: [
       ['An elderly resident had to change three appointments', 'ある高齢の住民は、予約を三つ変えなければなりませんでした（なぜかは次へ）'],
       ['because no bus reached the clinic', '診療所まで行くバスが一つもなかったからです'],
@@ -150,7 +150,7 @@ export default Object.freeze([
       'and the route changes each day': 'the route はバスが通る道順です。予約に合わせて毎日変わります。',
     },
   }),
-  st('[M {副詞節:理由| [接 Because] [S the vehicle] [V is] [C smaller]}], [S the cost {前| for each trip}] [V dropped] [M {前| by about a third}].', {
+  st('[M {副詞節:原因| [接 Because] [S the vehicle] [V is] [C smaller]}], [S the cost {前| for each trip}] [V dropped] [M {前| by about a third}].', {
     chunks: [
       ['Because the vehicle is smaller,', '車両が小さいので'],
       ['the cost for each trip dropped', '1回の移動にかかる費用は下がりました（どれだけかは次へ）'],
@@ -194,7 +194,7 @@ export default Object.freeze([
       'and preferred a bus': 'and の後ろの preferred の主語も Some older residents です。prefer は「〜のほうを好む」。',
     },
   }),
-  st('[S Others] [V could not use] [O the app] [M {副詞節:理由| [接 because] [S the mobile signal] [V was] [C weak] [M {前| in the mountains}]}].', {
+  st('[S Others] [V could not use] [O the app] [M {副詞節:原因| [接 because] [S the mobile signal] [V was] [C weak] [M {前| in the mountains}]}].', {
     chunks: [
       ['Others could not use the app', 'ほかに、アプリを使えない人もいました（なぜかは次へ）'],
       ['because the mobile signal was weak', '携帯の電波が弱かったからです（どこでかは次へ）'],

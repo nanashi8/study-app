@@ -1181,7 +1181,7 @@ export default Object.freeze([
     },
   }),
   // 90
-  ls('[O {引用| “[S That] [V is] [C {副詞節:理由| [接 because] [S you] [V have done] [O a good action]}],”}] [V said] [S the Prince].', {
+  ls('[O {引用| “[S That] [V is] [C {副詞節:原因| [接 because] [S you] [V have done] [O a good action]}],”}] [V said] [S the Prince].', {
     p: true,
     ja: '「それは、きみが良いおこないをしたからだよ」と王子は言った。',
     chunks: [
@@ -1613,7 +1613,7 @@ export default Object.freeze([
     },
   }),
   // 125
-  ls('[仮S It] [V was] [C easy enough] [真S {to:名詞| [V to get in]}], [M {副詞節:理由| [接 as] [M there] [V was] [S a hole] [M {前| in the roof}]}].', {
+  ls('[仮S It] [V was] [C easy enough] [真S {to:名詞| [V to get in]}], [M {副詞節:原因| [接 as] [M there] [V was] [S a hole] [M {前| in the roof}]}].', {
     ja: '屋根に穴があいていたので、中に入るのはわけもなかった。',
     chunks: [
       ['It was easy enough to get in,', '中に入るのは、じゅうぶん簡単だった'],

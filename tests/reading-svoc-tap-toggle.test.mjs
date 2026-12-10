@@ -212,7 +212,7 @@ test('screens: 4画面の④で語を押すと中の文型に切り替わり、�
     const roles = () => sentence.evaluate((node) => [...node.querySelectorAll('[data-nested-role]')].map((item) => `${item.dataset.nestedLevel}:${item.textContent}`))
     assert.deepEqual(await roles(), ['0:S', '0:V', '0:O that節 ▸'])
     await sentence.locator('[data-reading-word="list"][data-nested-word-tap="open"]').click()
-    assert.deepEqual(await roles(), ['0:S', '0:V', '1:接', '1:S', '1:V', '1:M 修飾語', '1:C'])
+    assert.deepEqual(await roles(), ['0:S', '0:V', '1:接', '1:S', '1:V', '1:M', '1:C'])
     assert.equal(await sentence.locator('[data-nested-close]').textContent(), '▾ O that節')
     assert.equal(await page.locator('[data-reading-word-card]').count(), 0)
     await sentence.locator('[data-reading-word="helpful"][data-nested-word-tap="close"]').click()

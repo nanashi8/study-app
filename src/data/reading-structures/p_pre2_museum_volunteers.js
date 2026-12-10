@@ -70,7 +70,7 @@ export default Object.freeze([
       'who are not used to museums': 'be used to ＋ 名詞 で「〜に慣れている」。',
     },
   }),
-  st('[S The work] [V is] [M not always] [C easy] [M {副詞節:理由| [接 because] [S volunteers] [V must communicate] [M politely] [M {副詞節:時| [接 even when] [S the building] [V is] [C crowded]}]}].', {
+  st('[S The work] [V is] [M not always] [C easy] [M {副詞節:原因| [接 because] [S volunteers] [V must communicate] [M politely] [M {副詞節:時| [接 even when] [S the building] [V is] [C crowded]}]}].', {
     chunks: [
       ['The work', 'その仕事は'],
       ['is not always easy', 'いつも簡単だとは限りません'],

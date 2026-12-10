@@ -1,7 +1,7 @@
 import { st } from './entry.js'
 
 export default Object.freeze([
-  st('[S Societies] [M often] [V assume] [O {that節| [接 that] [S important events] [V will be remembered] [M simply {副詞節:理由| [接 because] [S they] [V are recorded] [M {前| in {並列| books, | archives, | or digital databases}}]}]}].', {
+  st('[S Societies] [M often] [V assume] [O {that節| [接 that] [S important events] [V will be remembered] [M simply {副詞節:原因| [接 because] [S they] [V are recorded] [M {前| in {並列| books, | archives, | or digital databases}}]}]}].', {
     chunks: [
       ['Societies often assume', '社会はよく考えます（内容は次へ）'],
       ['that', '〜だと'],
@@ -278,7 +278,7 @@ export default Object.freeze([
       ['who were absent from the original decision', '最初の決定の場にいなかった（人々の）'],
     ],
   }),
-  st('[S Such debates] [V are] [M rarely] [C simple] [M {副詞節:理由| [接 because] [S historical meaning] [V is] [M often] [C ambiguous]}].', {
+  st('[S Such debates] [V are] [M rarely] [C simple] [M {副詞節:原因| [接 because] [S historical meaning] [V is] [M often] [C ambiguous]}].', {
     chunks: [
       ['Such debates', 'そうした議論は'],
       ['are rarely simple', 'めったに単純ではありません'],
@@ -431,7 +431,7 @@ export default Object.freeze([
       'to distinguish careful revision from deliberate distortion': 'distinguish A from B で「AとBを見分ける」。',
     },
   }),
-  st('[S Digital platforms] [V intensify] [O this risk] [M {副詞節:理由| [接 because] [S they] [V reward] [O {並列| speed, | emotional certainty, | and loyalty {前| to a group}}] [M more readily {前| than patient investigation}]}].', {
+  st('[S Digital platforms] [V intensify] [O this risk] [M {副詞節:原因| [接 because] [S they] [V reward] [O {並列| speed, | emotional certainty, | and loyalty {前| to a group}}] [M more readily {前| than patient investigation}]}].', {
     chunks: [
       ['Digital platforms', 'デジタルのプラットフォームは'],
       ['intensify this risk', 'この危険を強めます'],

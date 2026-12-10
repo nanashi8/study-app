@@ -8,13 +8,16 @@ import { cx } from './ui.jsx'
 // ④文型：まず文全体の構造（主節の要素）だけを、1つの語に1本の役割の線で示し、語句の下に直訳を置く。
 // 中に節・句を持つ要素（名前に ▸）は、下線を押すとその部分がその中の文型（接・S・V・O・C・M）に切り替わり、
 // 開いた要素は薄い地と「▾ O that節」の札で示す（札を押すと閉じる）。内側の節・句も同じく押して開ける。
+// 開いた要素の中で、それ以上開けない下線（S・V など）を押すと、1つ外側の文型へ戻る（2026-12-10 利用者の依頼
+// 「下線をタップすると、全体の文型表示と節内の文型表示を双方向に切り替えられるようにしなさい」。
+// requests/2026-12-10-svoc-modifier-kinds.json）。
 // （2026-12-08 利用者の依頼「線は重複させずに、入れ子の解説で分解しなさい」「下線をタップすると入れ子の文型に
 //   切り替わるようにできるか」「まず全体の構造を表示し、節の中はタップで切り替えて詳細を表示する」）
 //   はじめ：  The class  found   (that a list <of ideas> was often helpful).
 //             S────────  V─────  O that節 ▸─────────────────────────────────
 //   O を押す：                   ▾ O that節
 //             The class  found   (that  a list <of ideas>  was  often  helpful).
-//             S────────  V─────  接──   S──────────────    V──  M修飾語 C──────
+//             S────────  V─────  接──   S──────────────    V──  M────  C──────
 //             クラスは   わかりました  アイデアの一覧は〜ということが  しばしば役に立った
 // 語句の区切りは③直訳と同じ（直訳の台帳）。and・or・but の並びは前と同じく改行して縦にそろえる。
 // 語ごとの入れ子の段は src/lib/nested-role-layout.js。
@@ -203,17 +206,18 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
     const start = Boolean(role) && !sameShown(before, piece)
     // 要素の終わり（次の語が別の要素）では、語の間のすき間に線を引かない。
     const end = gap && !sameShown(piece, nextInCell)
-    // 1語の要素（often の M 修飾語など）は、名前の幅だけ語の列を広げて、隣の要素の名前と重ねない。
+    // 1語の要素（often の M など）は、名前の幅だけ語の列を広げて、隣の要素の名前と重ねない。
     const single = start && role.words === 1
     // 開いている要素の線が残る語（関係詞節が付く名詞 The students など、内側の節・句に入らない語）は、押しても開かない。
     const canOpen = Boolean(role) && expandable.has(role.id) && !open.has(role.id)
     // 開いている要素の線が残る語（先行詞 a fact など）は、札に節の名前があるので、線には役割の記号だけを書く。
     const label = !role ? '' : open.has(role.id) ? role.code : `${role.label}${canOpen ? ' ▸' : ''}`
-    // 語を押したとき：開ける要素なら開き、開いた要素の中ならいちばん内側の開いた要素を閉じる。どちらでもない語（主節の1語の要素など）は押せない。
+    // 語・下線を押したとき：開ける要素なら開き、開いた要素の中ならいちばん内側の開いた要素を閉じる。どちらでもない語（主節の1語の要素など）は押せない。
     const innermost = opened.at(-1)
     const wordTap = canOpen
       ? { action: 'open', id: role.id, label: role.label }
       : innermost ? { action: 'close', id: innermost.id, label: innermost.label } : null
+    const lineTap = role ? wordTap : null
     return (
       <span
         key={piece.word}
@@ -272,34 +276,41 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
         </span>
         {role ? (
           <span
-            role={canOpen ? 'button' : undefined}
-            tabIndex={canOpen && start ? 0 : undefined}
-            onClick={canOpen ? () => toggle(role.id) : undefined}
-            onKeyDown={canOpen ? (event) => {
+            role={lineTap ? 'button' : undefined}
+            tabIndex={lineTap && start ? 0 : undefined}
+            onClick={lineTap ? () => toggle(lineTap.id) : undefined}
+            onKeyDown={lineTap ? (event) => {
               if (event.key !== 'Enter' && event.key !== ' ') return
               event.preventDefault()
-              toggle(role.id)
+              toggle(lineTap.id)
             } : undefined}
-            aria-label={canOpen && start ? `${role.label}の中の文型を見る` : undefined}
+            aria-label={lineTap && start
+              ? lineTap.action === 'open' ? `${role.label}の中の文型を見る` : `${lineTap.label}を閉じて外側の文型に戻す`
+              : undefined}
             className={cx(
-              'relative block h-[12px] border-b-2',
+              'relative h-[12px] border-b-2',
+              single ? 'flex items-end' : 'block',
               line,
               end && LINE_GAP,
               single && 'pr-1',
-              canOpen && 'cursor-pointer border-dashed active:opacity-60',
+              lineTap && 'cursor-pointer active:opacity-60',
+              canOpen && 'border-dashed',
             )}
             data-nested-role={start ? role.code : undefined}
             data-nested-level={shownPath(piece).depth}
             data-nested-name={start && role.modifierName ? role.modifierName : undefined}
             data-nested-text={start ? role.text : undefined}
             data-nested-toggle={canOpen ? role.id : undefined}
+            data-nested-line-tap={lineTap?.action}
           >
             {start && (
-              // 2語以上の要素の名前は、語の幅を押し広げないよう線の上に重ねる（同じ要素の続きの語の上にはみ出してよい）。
+              // 要素の名前は線の1px上に置き、どの要素も同じ高さにそろえる。2語以上の要素は語の幅を押し広げないよう線の上に重ねる
+              // （同じ要素の続きの語の上にはみ出してよい）。1語の要素は、名前の幅だけ語の列を広げるため流れの中に置き、箱を下そろえにする
+              // （2026-12-10、1語の札だけ上の余白で2px下がり、線に重なっていた）。
               <span
                 className={cx(
                   'whitespace-nowrap text-[9px] font-black leading-none',
-                  single ? 'block pl-px pt-[2px]' : 'absolute bottom-[1px] left-px z-[1]',
+                  single ? 'mb-px block pl-px' : 'absolute bottom-[1px] left-px z-[1]',
                   text,
                 )}
                 data-nested-role-label

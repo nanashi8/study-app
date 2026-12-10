@@ -80,11 +80,12 @@ test('svoc-nested: 全98本・全2,753文を、語ごとの入れ子の段（構
       continue
     }
     if (!layout.literalOk) problems.push(`${where}：直訳の語句が本文の語に合わない`)
-    // 語ごとの段は、構造台帳の語の要素（外側から内側）と同じ役割の並び（挿入文の段を除く）。
+    // 語ごとの段は、構造台帳の語の要素（外側から内側）と同じ役割の並び（挿入文の段と、名詞の後ろの関係詞節に足した
+    // M形容詞節の段を除く。関係詞節の段は tests/svoc-modifier-kinds.test.mjs が確かめる）。
     const words = layout.pieces.filter((piece) => piece.type === 'word')
     words.forEach((piece, wordIndex) => {
       const expected = structure.words[wordIndex].elements.map((element) => element.role).join('>')
-      const actual = piece.levels.filter((level) => level.role !== '挿入文').map((level) => level.role).join('>')
+      const actual = piece.levels.filter((level) => level.role !== '挿入文' && !level.relative).map((level) => level.role).join('>')
       if (expected !== actual) problems.push(`${where}：${piece.text} の段 ${actual}（台帳 ${expected}）`)
     })
     depths[layout.depth] = (depths[layout.depth] ?? 0) + 1
@@ -110,7 +111,7 @@ test('svoc-nested: 利用者の例の文は、外側が S・V・O（that節）�
   assert.deepEqual(levels, [
     'The:S@0', 'class:S@0', 'found:V@1',
     'that:O that節>接@2', 'a:O that節>S@2', 'list:O that節>S@2', 'of:O that節>S@2', 'ideas:O that節>S@2',
-    'was:O that節>V@3', 'often:O that節>M 修飾語@3', 'helpful:O that節>C@3',
+    'was:O that節>V@3', 'often:O that節>M@3', 'helpful:O that節>C@3',
   ])
   const layered = read('src/components/LayeredReadingText.jsx')
   assert.match(layered, /<NestedRoleSentence structure=\{structure\} literal=\{phrases\}/)

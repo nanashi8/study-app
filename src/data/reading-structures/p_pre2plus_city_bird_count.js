@@ -113,7 +113,7 @@ export default Object.freeze([
       'than distant or unsafe locations': 'than の後ろは、行きやすい場所と比べる相手です。',
     },
   }),
-  st('[S This] [V creates] [O a bias] [M {副詞節:理由| [接 because] [S some habitats] [V receive] [O many reports] [接 and] [S others] [V receive] [O few]}].', {
+  st('[S This] [V creates] [O a bias] [M {副詞節:原因| [接 because] [S some habitats] [V receive] [O many reports] [接 and] [S others] [V receive] [O few]}].', {
     chunks: [
       ['This creates a bias', 'このことが偏りを生みます'],
       ['because', 'なぜなら'],

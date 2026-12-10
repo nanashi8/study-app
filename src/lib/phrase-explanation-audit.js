@@ -267,7 +267,7 @@ function hasSpecificExplanation(phrase, expected) {
     'relative-or-interrogative': /(?:関係|先行詞|間接疑問|疑問詞|問い)/,
     'relative-determiner': /(?:関係限定詞|whose|先行詞)/,
     'clause-function': /(?:関係|先行詞|内容節|間接疑問|疑問詞|問い)/,
-    'clause-relation': /(?:理由|条件|時の(?:節|副詞節)|対比|譲歩|同時|内容節|間接疑問|省略)/,
+    'clause-relation': /(?:理由|原因|条件|時の(?:節|副詞節)|対比|対照|譲歩|同時|内容節|間接疑問|省略)/,
     'preposition-wh-clause': /(?:先行詞を含む|前置詞.*(?:関係|間接疑問)|前置詞の目的語|節全体.*対象)/,
     'coordination-scope': /(?:並列|共通|追加|選択|対比|切り替|一つ目|二つ目|新しい節)/,
     'negative-or-focus-scope': /(?:焦点|限定|否定|どちらも|どれ一つ|でさえ|もはや|後続V|範囲|neither|nor)/i,

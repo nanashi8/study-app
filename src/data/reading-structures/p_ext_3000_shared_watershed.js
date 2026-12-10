@@ -251,7 +251,7 @@ export default Object.freeze([
       'of a quiet variable': 'variable は「変わりうるもの・変数」。',
     },
   }),
-  st('[S Many aquatic animals] [V are] [M highly] [C susceptible {前| to thermal change}] [M {副詞節:理由| [接 because] [S they] [V cannot regulate] [O their own body heat]}].', {
+  st('[S Many aquatic animals] [V are] [M highly] [C susceptible {前| to thermal change}] [M {副詞節:原因| [接 because] [S they] [V cannot regulate] [O their own body heat]}].', {
     chunks: [
       ['Many aquatic animals are highly susceptible', '多くの水生動物はきわめて影響を受けやすいのです'],
       ['to thermal change', '温度の変化に'],
@@ -1399,7 +1399,7 @@ export default Object.freeze([
       'None of them is simply wrong,': 'none of … で「…のどれも〜ない」。',
     },
   }),
-  st('[S Work {前| across several disciplines}] [V is] [C slow] [M precisely] [M {副詞節:理由| [接 because] [S the separate vocabularies] [V have to be reconciled] [M first]}].', {
+  st('[S Work {前| across several disciplines}] [V is] [C slow] [M precisely] [M {副詞節:原因| [接 because] [S the separate vocabularies] [V have to be reconciled] [M first]}].', {
     chunks: [
       ['Work across several disciplines is slow', '複数の分野にまたがる仕事は遅いのです'],
       ['precisely because the separate vocabularies', 'まさに、別々の用語を'],

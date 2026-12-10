@@ -432,7 +432,7 @@ export default Object.freeze([
     },
   }),
   // 27
-  ls('[独 The Antipathies], [M {挿入| I think}] — ” {挿入文| ([S she] [V was] [C rather glad {that省略| [M there] [V was] [S no one {現在分詞>no one| [V listening]}]}], [M this time], [M {副詞節:理由| [接 as] [S it] [V didn’t sound] [M {前| at all}] [C the right word]}])} “ — [接 but] [S I] [V shall have to ask] [O1 them] [O2 {疑問詞節| [C what] [S the name {前| of the country}] [V is]}], [M {挿入| you know}].', {
+  ls('[独 The Antipathies], [M {挿入| I think}] — ” {挿入文| ([S she] [V was] [C rather glad {that省略| [M there] [V was] [S no one {現在分詞>no one| [V listening]}]}], [M this time], [M {副詞節:原因| [接 as] [S it] [V didn’t sound] [M {前| at all}] [C the right word]}])} “ — [接 but] [S I] [V shall have to ask] [O1 them] [O2 {疑問詞節| [C what] [S the name {前| of the country}] [V is]}], [M {挿入| you know}].', {
     ja: 'たしか「アンチパシーズ」とかいう人たち——」（今度ばかりは、誰も聞いていなくてかえってよかったと、アリスは思った。どうも正しい言葉には聞こえなかったからだ）「——でも、その人たちに、この国の名前を聞かなくちゃいけないわね。',
     chunks: [
       ['The Antipathies, I think — ”', '「アンチパシーズ」っていうんだったかしら——」'],
@@ -948,7 +948,7 @@ export default Object.freeze([
     },
   }),
   // 59（1つの文の続き）
-  ls('[接 for] [S she] [V had read] [O several nice little histories {前| about children {関係>children| [S who] [V had got] [C {並列| burnt, | and eaten up {前| by wild beasts} | and other unpleasant things}], [M all {副詞節:理由| [接 because] [S they] [V would not remember] [O the simple rules {関係省略:目的格(taught)>the simple rules| [S their friends] [V had taught] [O1 them]}: {前| such as, {並列| {that節| [接 that] [S a red-hot poker] [V will burn] [O you] [M {副詞節:条件| [接 if] [S you] [V hold] [O it] [M too long]}]}; | and {that節| [接 that] [M {副詞節:条件| [接 if] [S you] [V cut] [O your finger] [M very deeply] [M {前| with a knife}]}], [S it] [M usually] [V bleeds]}}}]}]}}];', {
+  ls('[接 for] [S she] [V had read] [O several nice little histories {前| about children {関係>children| [S who] [V had got] [C {並列| burnt, | and eaten up {前| by wild beasts} | and other unpleasant things}], [M all {副詞節:原因| [接 because] [S they] [V would not remember] [O the simple rules {関係省略:目的格(taught)>the simple rules| [S their friends] [V had taught] [O1 them]}: {前| such as, {並列| {that節| [接 that] [S a red-hot poker] [V will burn] [O you] [M {副詞節:条件| [接 if] [S you] [V hold] [O it] [M too long]}]}; | and {that節| [接 that] [M {副詞節:条件| [接 if] [S you] [V cut] [O your finger] [M very deeply] [M {前| with a knife}]}], [S it] [M usually] [V bleeds]}}}]}]}}];', {
     part: true,
     ja: 'というのも、アリスは、友だちが教えてくれた簡単な決まりを覚えようとしなかったばかりに、やけどをしたり、野獣に食べられたり、そのほかいろいろいやな目にあったりした子どもたちの、ちょっとした教訓のお話を、いくつも読んでいたからだ。決まりというのは、たとえば、真っ赤に焼けた火かき棒を長く持っていると、やけどをする、とか、ナイフで指をとても深く切ると、たいてい血が出る、とかいったことだ。',
     chunks: [

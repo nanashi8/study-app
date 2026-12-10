@@ -613,7 +613,7 @@ export const BASIC_READING_STRUCTURES_3 = Object.freeze({
         ['to live on their special food.', '特別な食べ物で生きていくための'],
       ],
     }),
-    bs('[M Today], [S koalas] [V are] [M {前| in danger}] [M {副詞節:理由| [接 because] [S people] [V have cut down] [O many {前| of their forests}]}].', {
+    bs('[M Today], [S koalas] [V are] [M {前| in danger}] [M {副詞節:原因| [接 because] [S people] [V have cut down] [O many {前| of their forests}]}].', {
       chunks: [
         ['Today,', '今'],
         ['koalas are in danger', 'コアラは危険にさらされています'],
@@ -670,7 +670,7 @@ export const BASIC_READING_STRUCTURES_3 = Object.freeze({
         ['at the summer concert.', '夏のコンサートで'],
       ],
     }),
-    bs('[S Mai] [V was] [C happy {前| for her friend}], [接 but] [S she] [M also] [V felt] [M a little] [C sad] [M {副詞節:理由| [接 because] [S she] [V wanted] [O {to:名詞| [V to play] [M alone]}], [M too]}].', {
+    bs('[S Mai] [V was] [C happy {前| for her friend}], [接 but] [S she] [M also] [V felt] [M a little] [C sad] [M {副詞節:原因| [接 because] [S she] [V wanted] [O {to:名詞| [V to play] [M alone]}], [M too]}].', {
       chunks: [
         ['Mai was happy for her friend,', 'マイは友達のことをうれしく思いました'],
         ['but she also felt a little sad', 'しかし少し悲しくもなりました'],

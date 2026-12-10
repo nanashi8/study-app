@@ -169,7 +169,7 @@ test('tap-drilldown: 4画面で下線を押すと中の文型に切り替わり�
       const back = await page.evaluate(() => document.querySelectorAll('[data-nested-level]:not([data-nested-level="0"])').length)
       if (back) problems.push(`${name}：札で閉じても内側の段が ${back} 残る`)
     }
-    // 利用者の例の文：はじめは S・V・O that節 ▸、O を押すと that節の中の 接・S・V・M 修飾語・C、札で戻る。
+    // 利用者の例の文：はじめは S・V・O that節 ▸、O を押すと that節の中の 接・S・V・M・C、札で戻る。
     await navigate('portal', {})
     await page.waitForTimeout(300)
     await navigate('reader', { passageId: 'p_3_ai_class_rules', readingView: 'svoc' })
@@ -178,7 +178,7 @@ test('tap-drilldown: 4画面で下線を押すと中の文型に切り替わり�
     const roles = () => sentence.evaluate((node) => [...node.querySelectorAll('[data-nested-role]')].map((item) => `${item.dataset.nestedLevel}:${item.textContent}`))
     assert.deepEqual(await roles(), ['0:S', '0:V', '0:O that節 ▸'])
     await sentence.locator('[data-nested-role="O"][data-nested-toggle]').click()
-    assert.deepEqual(await roles(), ['0:S', '0:V', '1:接', '1:S', '1:V', '1:M 修飾語', '1:C'])
+    assert.deepEqual(await roles(), ['0:S', '0:V', '1:接', '1:S', '1:V', '1:M', '1:C'])
     assert.equal(await sentence.locator('[data-nested-close]').textContent(), '▾ O that節')
     assert.deepEqual(await sentence.locator('[data-reading-literal-ja]').allTextContents(), ['クラスは', 'わかりました', 'アイデアの一覧は〜ということが', 'しばしば役に立った'])
     await sentence.locator('[data-nested-close]').click()
