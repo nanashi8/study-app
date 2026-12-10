@@ -380,6 +380,8 @@ export function buildPassage(p) {
 // ---- 試作画面 ----
 const KINDS = ['forward', 'contrast', 'reason', 'summary', 'example', 'add']
 export const VARIANTS = Object.freeze({
+  // 図形：重ね描き＝当初の指示の形（▷ ▷◁ ◁ ⬜︎ ◯）そのものを文字の上に重ねて描く（2026-12-11 の追加の指示）／枠＝前の試作の枠の形
+  shape: [['draw', '重ね描き'], ['frame', '枠']],
   andor: [['all', '全部'], ['clause', '節どうし'], ['none', '囲まない']],
   example: [['box', '⬜︎＋（ ）'], ['paren', '（ ）だけ']],
 })
@@ -430,7 +432,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hiragino San
 header{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
 header .crumb{font-size:13px;color:var(--sub)}
 header h1{font-size:20px;line-height:1.25;margin:2px 0 0;text-wrap:balance}
-.legend{display:grid;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.legend{display:grid;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px}
 .legend div{display:grid;grid-template-columns:7.4em 1fr auto;align-items:center;gap:10px}
 .legend .ex{font-size:14px;white-space:nowrap}
 .legend small{color:var(--sub);font-size:13px}
@@ -453,6 +455,13 @@ main{padding:4px 16px 28px}
 .colored .mk{--k:var(--kc)}.colored .pa{color:var(--summary)}
 .mk.forward{--kc:var(--forward)}.mk.contrast{--kc:var(--contrast)}.mk.reason{--kc:var(--reason)}.mk.summary,.mk.example{--kc:var(--summary)}.mk.add{--kc:var(--add)}
 .mk.add{padding:0 .75em}.mk.add svg{inset:-6px -1px;width:calc(100% + 2px);height:calc(100% + 12px)}
+/* 重ね描き：三角は文字の上下に大きくはみ出し、四角は◯と同じだけはみ出す */
+.mk svg.dr{inset:-6px -1px;width:calc(100% + 2px);height:calc(100% + 12px)}
+.mk.forward svg.dr{inset:-12px -9px -12px -2px;width:calc(100% + 11px);height:calc(100% + 24px)}
+.mk.reason svg.dr{inset:-12px -2px -12px -9px;width:calc(100% + 11px);height:calc(100% + 24px)}
+.mk.contrast svg.dr{inset:-12px -7px;width:calc(100% + 14px);height:calc(100% + 24px)}
+
+.mk polygon{stroke-linejoin:round}
 .mk.forward,.mk.contrast{padding-right:.85em}.mk.contrast,.mk.reason{padding-left:.85em}
 .mk.off svg{visibility:hidden}
 .pa{font-weight:800;color:var(--mk);margin:0 1px}
@@ -508,6 +517,7 @@ button:focus-visible{outline:3px solid var(--O);outline-offset:2px}
         <div class="steps" role="tablist" aria-label="長文の段を選ぶ" id="steps"></div>
       </div>
       <div class="panel" data-panel="marks">
+        <div class="line"><span>図形</span><div class="seg" id="shape"></div></div>
         <div class="line"><span>and・or</span><div class="seg" id="andor"></div></div>
         <div class="line"><span>例</span><div class="seg" id="example"></div></div>
       </div>
@@ -552,8 +562,21 @@ const SHAPE = {
   example: '<rect x="0" y="0" width="100" height="100"/>',
   add: '<ellipse cx="50" cy="50" rx="50" ry="50"/>',
 };
-const frame = k => '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + SHAPE[k].replace('/>', ' vector-effect="non-scaling-stroke"/>') + '</svg>';
-const state = { andor: 'all', example: 'box', panel: 'view' };
+// 重ね描き：◯と同じく、文字より大きく、文字の上に重ねて描く（場所は枠と同じなので、切り替えても文字は動かない）
+const DRAW = {
+  forward: '<polygon points="0,0 100,50 0,100"/>',
+  contrast: '<polygon points="0,0 50,50 0,100"/><polygon points="100,0 50,50 100,100"/>',
+  reason: '<polygon points="100,0 0,50 100,100"/>',
+  summary: '<rect x="0" y="0" width="100" height="100"/>',
+  example: '<rect x="0" y="0" width="100" height="100"/>',
+  add: '<ellipse cx="50" cy="50" rx="50" ry="50"/>',
+};
+const frame = (k, how) => {
+  const draw = (how || state.shape) === 'draw';
+  const body = (draw ? DRAW : SHAPE)[k].replace(/\/>/g, ' vector-effect="non-scaling-stroke"/>');
+  return '<svg class="' + (draw ? 'dr' : 'fr') + '" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + body + '</svg>';
+};
+const state = { shape: 'draw', andor: 'all', example: 'box', panel: 'view' };
 try { Object.assign(state, JSON.parse(localStorage.getItem('dm-proto') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('dm-proto', JSON.stringify(state)); } catch (e) {} };
 const shell = document.getElementById('shell');
@@ -624,6 +647,7 @@ function seg(id, key) {
     render();
   });
 }
+seg('shape', 'shape');
 seg('andor', 'andor');
 seg('example', 'example');
 const toggle = (id, cls, invert) => {
@@ -754,6 +778,7 @@ async function checkLayout(built) {
         const pressed = (id) => document.getElementById(id).getAttribute('aria-pressed') === 'true'
         const set = (id, on) => { if (pressed(id) !== on) document.getElementById(id).click() }
         const pick = (box, v) => document.querySelector('#' + box + ' button[data-v="' + v + '"]').click()
+        pick('shape', variants.shape[0][0])
         pick('andor', variants.andor[0][0])
         pick('example', variants.example[0][0])
         for (const id of toggles) set(id, id !== 'bColor')
@@ -767,12 +792,13 @@ async function checkLayout(built) {
           const at = now.findIndex((v, i) => v !== base[i])
           if (at >= 0) bad.push(label + '：' + (at + 1) + '文字目「' + base[at] + '」→「' + now[at] + '」')
         }
-        for (const [a] of variants.andor) for (const [e] of variants.example) {
+        for (const [h] of variants.shape) for (const [a] of variants.andor) for (const [e] of variants.example) {
+          pick('shape', h)
           pick('andor', a)
           pick('example', e)
           for (let mask = 0; mask < 1 << toggles.length; mask++) {
             toggles.forEach((id, i) => set(id, !!(mask & (1 << i))))
-            compare('and・or ' + a + '・例 ' + e + '・' + toggles.map((id, i) => id + (mask & (1 << i) ? '入' : '切')).join(' '))
+            compare('図形 ' + h + '・and・or ' + a + '・例 ' + e + '・' + toggles.map((id, i) => id + (mask & (1 << i) ? '入' : '切')).join(' '))
           }
           // 「全て」でまとめて切る・入れる
           document.getElementById('bAll').click()
@@ -784,7 +810,8 @@ async function checkLayout(built) {
       }, { toggles: LAYOUT_TOGGLES, variants: VARIANTS })
       console.log(`幅 ${width}px：${r.sentences}文・${r.chars}文字を ${r.states}通りで比べた`)
       if (r.sentences !== 25) problems.push(`幅 ${width}px：文の数が25ではなく ${r.sentences}`)
-      if (r.states !== 6 * 2 ** LAYOUT_TOGGLES.length + 12) problems.push(`幅 ${width}px：比べた通りが足りない（${r.states}）`)
+      const combos = VARIANTS.shape.length * VARIANTS.andor.length * VARIANTS.example.length
+      if (r.states !== combos * (2 ** LAYOUT_TOGGLES.length + 2)) problems.push(`幅 ${width}px：比べた通りが足りない（${r.states}）`)
       problems.push(...r.bad.slice(0, 20).map((b) => `幅 ${width}px ${b}`))
       await page.close()
     }
@@ -817,8 +844,23 @@ async function main() {
   const c = countMarks(all)
   const exampleCount = all.reduce((n, s) => n + s.marks.filter((m) => m.kind === 'example').length, 0)
   const parens = all.reduce((n, s) => n + s.marks.filter((m) => m.kind === 'example' && m.example).length, 0)
-  for (const key of ['andor', 'example']) if (!HTML.includes(`seg('${key}', '${key}')`)) problems.push(`切り替え ${key} が画面にない`)
+  for (const key of ['shape', 'andor', 'example']) if (!HTML.includes(`seg('${key}', '${key}')`)) problems.push(`切り替え ${key} が画面にない`)
   if (VARIANTS.andor.length !== 3 || VARIANTS.example.length !== 2 || 'under' in VARIANTS) problems.push('and・or の3通り・例の2通りの切り替えがそろっていない（二重下線の出し分けは置かない）')
+  // 重ね描き（2026-12-11 の追加の指示）：当初の指示の図形そのもの。▷ と ◁ は三角、▷◁ は向かい合う2つの三角、⬜︎ は四角、◯ は楕円
+  if (VARIANTS.shape?.map(([v]) => v).join() !== 'draw,frame') problems.push('図形の切り替え（重ね描き・枠）がない')
+  const draw = HTML.slice(HTML.indexOf('const DRAW = {'), HTML.indexOf('};', HTML.indexOf('const DRAW = {')))
+  const want = {
+    forward: ['0,0 100,50 0,100'], reason: ['100,0 0,50 100,100'],
+    contrast: ['0,0 50,50 0,100', '100,0 50,50 100,100'],
+  }
+  for (const [k, pts] of Object.entries(want)) {
+    const line = draw.split('\n').find((l) => l.trim().startsWith(k + ':')) ?? ''
+    const got = [...line.matchAll(/points="([^"]+)"/g)].map((m) => m[1])
+    if (got.join('|') !== pts.join('|')) problems.push(`重ね描きの ${k} が当初の図形（三角）になっていない：${got.join('|')}`)
+  }
+  for (const k of ['summary', 'example']) if (!new RegExp(k + ": '<rect").test(draw)) problems.push(`重ね描きの ${k} が四角でない`)
+  if (!/add: '<ellipse/.test(draw)) problems.push('重ね描きの並列・追加が楕円でない')
+  if (!/svg\.dr\{inset:-6px/.test(HTML)) problems.push('重ね描きが文字の外へはみ出して描かれていない')
   if (/rx="11"/.test(HTML) || !/add: '<ellipse/.test(HTML)) problems.push('並列・追加の枠が楕円になっていない')
   // 操作はすべて画面下部の枠に置く（本文の上に操作を置かない）。長文の切り替えは置かない
   const page = pageHtml()
