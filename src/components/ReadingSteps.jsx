@@ -90,6 +90,43 @@ export function ReadingStepTool({ pressed, className, children, ...rest }) {
   )
 }
 
+// ④文型のつなぎの語の目印の出し入れ（2026-12-11 本採用。requests/2026-12-10-discourse-marker-prototype.json）。
+// 記号（図形と大きい括弧の外の図形）・二重下線・（ ）を1つずつ、「全て」でまとめて出し入れする。見えなくするだけで場所は
+// 残すので、切り替えても本文の文字は動かない（CSS は src/index.css の .dm-hide-*）。学習の記録ではないので保存せず、
+// アプリを開いている間は長文を変えても同じにする。
+export const DISCOURSE_MARK_TOGGLES = Object.freeze([
+  Object.freeze({ id: 'mark', label: '記号', hideClass: 'dm-hide-mark' }),
+  Object.freeze({ id: 'ref', label: '二重下線', hideClass: 'dm-hide-ref' }),
+  Object.freeze({ id: 'paren', label: '（ ）', hideClass: 'dm-hide-paren' }),
+])
+let shownMarks = Object.freeze({ mark: true, ref: true, paren: true })
+
+export function DiscourseMarkTools({ shown, onChange }) {
+  const all = DISCOURSE_MARK_TOGGLES.every((item) => shown[item.id])
+  return (
+    <>
+      {DISCOURSE_MARK_TOGGLES.map((item) => (
+        <ReadingStepTool
+          key={item.id}
+          pressed={shown[item.id]}
+          onClick={() => onChange({ ...shown, [item.id]: !shown[item.id] })}
+          data-discourse-mark-toggle={item.id}
+        >
+          {item.label}
+        </ReadingStepTool>
+      ))}
+      <ReadingStepTool
+        pressed={all}
+        onClick={() => onChange(Object.fromEntries(DISCOURSE_MARK_TOGGLES.map((item) => [item.id, !all])))}
+        className="ring-1 ring-brand-400"
+        data-discourse-mark-toggle="all"
+      >
+        全て
+      </ReadingStepTool>
+    </>
+  )
+}
+
 // 見えている本文の一番上の文（②〜⑤を切り替えても同じ文から読み続けるため）。
 function topSentence(scroller) {
   if (!scroller) return null
@@ -115,6 +152,11 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
   const [drag, setDrag] = useState(0)
   const anchorRef = useRef(null)
   const previousStepRef = useRef(step)
+  const [marks, setMarks] = useState(shownMarks)
+  const changeMarks = (next) => {
+    shownMarks = Object.freeze(next)
+    setMarks(shownMarks)
+  }
 
   const setScroller = (node) => {
     innerScrollRef.current = node
@@ -153,7 +195,11 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
     },
   })
 
-  const shownTools = toolsFor ? toolsFor(step) : (isReadingTextStep(step) ? tools : null)
+  const screenTools = toolsFor ? toolsFor(step) : (isReadingTextStep(step) ? tools : null)
+  // ④文型では、道具の段の先頭に目印の出し入れを置く。
+  const shownTools = step === 'svoc'
+    ? <><DiscourseMarkTools shown={marks} onChange={changeMarks} />{screenTools}</>
+    : screenTools
   const bar = <ReadingStepBar step={step} onChange={change} tools={shownTools} />
   // ①〜⑥の切り替えは、画面下部の枠の「段」の欄へ描く（読み上げ中は左の縦の切り替えで「段」と「音声」を選ぶ）。
   // 枠のないサーバー描画（テスト）では、欄の下にそのまま描く。
@@ -168,7 +214,10 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
       <div ref={setScroller} className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-1" data-return-scroll={scrollKey}>
         <div
           ref={regionRef}
-          className="min-h-full touch-pan-y transition-transform duration-150"
+          className={cx(
+            'min-h-full touch-pan-y transition-transform duration-150',
+            ...DISCOURSE_MARK_TOGGLES.filter((item) => !marks[item.id]).map((item) => item.hideClass),
+          )}
           style={drag ? { transform: `translateX(${drag}px)`, transitionDuration: '0ms' } : undefined}
           data-reading-swipe-region
         >

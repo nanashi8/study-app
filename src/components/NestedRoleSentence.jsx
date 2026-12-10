@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { tokenize } from '../lib/text.js'
 import { nestedRolePieces } from '../lib/nested-role-layout.js'
+import { discourseMarksForWords } from '../lib/discourse-markers.js'
 import { PARALLEL_STACK_STYLE, layoutParallel } from '../lib/structure-parallel-layout.js'
 import { PARALLEL_LINE_CLASS } from './StructureDiagram.js'
 import { cx } from './ui.jsx'
@@ -21,6 +22,81 @@ import { cx } from './ui.jsx'
 //             クラスは   わかりました  アイデアの一覧は〜ということが  しばしば役に立った
 // 語句の区切りは③直訳と同じ（直訳の台帳）。and・or・but の並びは前と同じく改行して縦にそろえる。
 // 語ごとの入れ子の段は src/lib/nested-role-layout.js。
+// つなぎの語の目印（2026-12-11 本採用。requests/2026-12-10-discourse-marker-prototype.json、判定は src/lib/discourse-markers.js）：
+//   順接 ▷・逆接 ▷◁・理由 ◁・要約説明 ⬜︎・例 ⬜︎・並列追加 ◯ の図形を語の上に1色（墨色）で重ねて描く。図形は横が語＋約1文字
+//   （語の左右に .3em の余白）、縦は1.5文字の高さで、隣の語や , . に重ならない。2語以上のまとまり（for example など）は1つの図形。
+//   指示語と並べる語（this・it・one・first・another など）は二重下線、such as の内容は （ ）、for example・for instance・e.g. の
+//   文は文頭から文末まで大きい括弧。出し入れは画面下部の「段」の欄（ReadingSteps の記号・二重下線・（ ）・全て）で、
+//   見えなくするだけで場所は残す（文字は動かない）。
+const SVG_NS = 'http://www.w3.org/2000/svg'
+const MARK_SHAPES = Object.freeze({
+  forward: [['polygon', { points: '0,0 100,50 0,100' }]],
+  contrast: [['polygon', { points: '0,0 50,50 0,100' }], ['polygon', { points: '100,0 50,50 100,100' }]],
+  reason: [['polygon', { points: '100,0 0,50 100,100' }]],
+  summary: [['rect', { x: 0, y: 0, width: 100, height: 100 }]],
+  example: [['rect', { x: 0, y: 0, width: 100, height: 100 }]],
+  add: [['ellipse', { cx: 50, cy: 50, rx: 50, ry: 50 }]],
+})
+
+// 図形を、まとまりの語（data-dm-group）の場所に重ねて描く。行をまたぐまとまりは行ごとに描く。
+function drawDiscourseMarks(box) {
+  const overlay = box.querySelector(':scope > [data-dm-overlay]')
+  if (!overlay) return
+  overlay.replaceChildren()
+  const origin = box.getBoundingClientRect()
+  const groups = new Map()
+  for (const node of box.querySelectorAll('[data-dm-group]')) {
+    const key = node.getAttribute('data-dm-group')
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(node)
+  }
+  for (const nodes of groups.values()) {
+    const kind = nodes[0].getAttribute('data-dm-kind')
+    const rows = []
+    for (const node of nodes) {
+      const rect = node.getBoundingClientRect()
+      const middle = rect.top + rect.height / 2
+      const row = rows.find((item) => Math.abs(item.middle - middle) < rect.height / 2)
+      if (row) {
+        row.left = Math.min(row.left, rect.left)
+        row.right = Math.max(row.right, rect.right)
+      } else {
+        rows.push({ left: rect.left, right: rect.right, middle, size: parseFloat(getComputedStyle(node).fontSize) || 15 })
+      }
+    }
+    for (const row of rows) {
+      const svg = document.createElementNS(SVG_NS, 'svg')
+      svg.setAttribute('viewBox', '0 0 100 100')
+      svg.setAttribute('preserveAspectRatio', 'none')
+      svg.setAttribute('class', 'dm-shape')
+      svg.setAttribute('data-dm-shape', kind)
+      Object.assign(svg.style, {
+        left: `${row.left - origin.left}px`,
+        top: `${row.middle - origin.top - row.size * 0.75}px`,
+        width: `${row.right - row.left}px`,
+        height: `${row.size * 1.5}px`,
+      })
+      for (const [tag, attributes] of MARK_SHAPES[kind] ?? []) {
+        const shape = document.createElementNS(SVG_NS, tag)
+        for (const [name, value] of Object.entries(attributes)) shape.setAttribute(name, `${value}`)
+        shape.setAttribute('vector-effect', 'non-scaling-stroke')
+        svg.append(shape)
+      }
+      overlay.append(svg)
+    }
+  }
+}
+
+// for example などの文を囲む大きい括弧（（ ）より高く、文頭と文末に描く）。
+function BigParen({ side }) {
+  return (
+    <span className="dm-paren dm-big" aria-hidden="true" data-dm-big={side}>
+      <svg viewBox="0 0 10 100" preserveAspectRatio="none">
+        <path d={side === 'open' ? 'M9,1 C1,25 1,75 9,99' : 'M1,1 C9,25 9,75 1,99'} vectorEffect="non-scaling-stroke" />
+      </svg>
+    </span>
+  )
+}
 
 const ROLE_STYLE = Object.freeze({
   S: ['border-emerald-500', 'text-emerald-700'],
@@ -146,6 +222,7 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
         const over = label.getBoundingClientRect().right - right
         if (over > 0) label.style.transform = `translateX(-${Math.ceil(over)}px)`
       }
+      drawDiscourseMarks(box)
     }
     fit()
     if (typeof ResizeObserver === 'undefined') return undefined
@@ -156,6 +233,8 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
   const layout = nestedRolePieces(structure, literal, sentenceEn)
   if (!layout) return null
   const wordPieces = layout.pieces.filter((piece) => piece.type === 'word')
+  // つなぎの語の目印（語の番号ごと）。台帳と語がそろわない文（ない）は目印なし。
+  const marks = discourseMarksForWords(structure.markup, wordPieces.map((piece) => piece.text)) ?? []
   // 直訳は、語句の最後の語があるまとまりの下に1回だけ置く（並びの改行で語句が分かれても重ねない）。
   const lastWordOfPhrase = new Map()
   for (const piece of wordPieces) lastWordOfPhrase.set(piece.phrase, piece.word)
@@ -218,6 +297,21 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
       ? { action: 'open', id: role.id, label: role.label }
       : innermost ? { action: 'close', id: innermost.id, label: innermost.label } : null
     const lineTap = role ? wordTap : null
+    // つなぎの語の目印：図形のまとまりの語は data-dm-group で包み（図形は drawDiscourseMarks が重ねる）、指示語は二重下線。
+    const mark = marks[piece.word] ?? null
+    const markWord = (element) => {
+      const underlined = mark?.ref ? <span className="dm-ref" data-dm-ref="">{element}</span> : element
+      if (!mark?.kind) return underlined
+      return (
+        <span
+          className={cx('dm-word', mark.groupFirst && 'dm-first', mark.groupLast && 'dm-last')}
+          data-dm-group={mark.group}
+          data-dm-kind={mark.kind}
+        >
+          {underlined}
+        </span>
+      )
+    }
     return (
       <span
         key={piece.word}
@@ -247,8 +341,10 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
           </span>
         )}
         <span lang="en" className={cx('whitespace-nowrap text-[15px] leading-snug text-ink', gap && WORD_GAP)}>
+          {mark?.sentenceOpen && <BigParen side="open" />}
           {column.pre}
-          {contraction || !token || !wordTap ? (
+          {Array.from({ length: mark?.parenOpen ?? 0 }, (_, index) => <span key={`po${index}`} className="dm-paren" aria-hidden="true" data-dm-paren="open">（</span>)}
+          {markWord(contraction || !token || !wordTap ? (
             <span data-reading-word={token && !contraction ? token.key : undefined}>{piece.text}</span>
           ) : (
             <span
@@ -269,8 +365,10 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
             >
               {piece.text}
             </span>
-          )}
+          ))}
+          {Array.from({ length: mark?.parenClose ?? 0 }, (_, index) => <span key={`pc${index}`} className="dm-paren" aria-hidden="true" data-dm-paren="close">）</span>)}
           {column.post}
+          {mark?.sentenceClose && <BigParen side="close" />}
           {/* 語の間は余白で空けるので、読み上げ・文字のコピー用の空白は見えないように置く。 */}
           {gap && <span className="sr-only"> </span>}
         </span>
@@ -401,12 +499,13 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
   return (
     <div
       ref={boxRef}
-      className="flex flex-wrap items-start gap-x-2 gap-y-1.5"
+      className="relative flex flex-wrap items-start gap-x-2 gap-y-1.5"
       data-nested-role-sentence
       data-nested-depth={layout.depth}
       data-nested-open={open.size}
       aria-label="文の構造のS・V・O・C・Mと直訳。下線を押すと節・句の中の文型"
     >
+      <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-dm-overlay="" />
       {renderRow(row, 'n')}
     </div>
   )

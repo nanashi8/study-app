@@ -12,7 +12,8 @@
     "図形をもう少し小さくしなさい。\nfor exampleは、節を囲む括弧より大きい図形の括弧で始めから終わりまで文頭と文末を囲いなさい。\n試作しなさい。",
     "図形は隣の語や.や.等に見た目が干渉しないように少し小さくして試作しなさい。",
     "図形の横幅は一文字大きいくらい、縦幅は一文字の半分高さが大きいくらいで調整して試作しなさい。",
-    "目印は単色で良い、目印の見た目の変更機能は不要で試作しなさい。"
+    "目印は単色で良い、目印の見た目の変更機能は不要で試作しなさい。",
+    "本採用しなさい。"
   ],
   "sessions": [
     "d8c604a5-b78a-48e2-869f-a7aac7790a90"
@@ -131,11 +132,31 @@
     },
     {
       "id": "adopt-decision",
-      "text": "試作を見て、本採用するかと、どの選び方にするかを利用者が決める",
+      "text": "試作を見て、本採用するかと、どの選び方にするかを利用者が決める（2026-12-11 利用者の返事「本採用しなさい。」で、試作の見た目（単色・重ね描き・and・or は全部囲む・例は⬜︎＋（ ）、for example の文は大きい括弧）をそのまま採用）",
       "population": "試作の選び方すべて",
-      "check": "利用者の判断",
-      "status": "needs-user",
-      "question": "本採用するか（目印は単色・重ね描き・and・or は全部囲む・例は⬜︎＋（ ）に固定した試作で）。"
+      "check": "node -e \"const d=require('./requests/2026-12-10-discourse-marker-prototype.json');process.exitCode=d.asked.includes('本採用しなさい。')?0:1\"",
+      "status": "done"
+    },
+    {
+      "id": "app-lib",
+      "text": "つなぎの語・指示語・例の範囲の判定を試作の道具から src/lib/discourse-markers.js へ移し、アプリと試作の道具が同じ判定を使う。④文型の画面を使う長文すべてで、判定の語の並びが④の入れ子の表示の語の並びと1語ずつそろう",
+      "population": "④文型の画面を使う英語の長文98本（長文42本・基礎長文50本・名作の英語6作品）の全文",
+      "check": "node --test --test-name-pattern=app-lib tests/discourse-markers.test.mjs && node scripts/prototype-discourse-markers.mjs --check",
+      "status": "done"
+    },
+    {
+      "id": "app-svoc-marks",
+      "text": "アプリの④文型の画面（入れ子の文型の表示 NestedRoleSentence。98本・2,753文はすべて入れ子に組めるので、前の表示に落ちる文はない）に、つなぎの語の図形（順接▷・逆接▷◁・理由◁・要約説明⬜︎・例⬜︎・並列追加◯）を文字の上に1色で重ねて描き、指示語と並べる語に二重下線、such as の内容に ( )、for example・for instance・e.g. の文に文頭から文末まで大きい括弧を付ける。図形は横が語＋約1文字・縦1.5文字の高さで、隣の語や句読点に重ならない",
+      "population": "④文型の画面を使う長文98本の全文の、つなぎの語・指示語・並べる語・例のすべて（データで全件、画面は代表の長文で図形の大きさと重なりを測る）",
+      "check": "node --test --test-name-pattern=app-svoc-marks tests/discourse-markers.test.mjs && node --test tests/discourse-markers-screen.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "app-dock-toggles",
+      "text": "画面下部の枠の「段」の欄で、④文型のときに 記号・二重下線・（ ）・全て のボタンで目印をオンオフできる。消すときは見えなくするだけで、切り替えても本文の文字は動かない",
+      "population": "④文型の画面の目印の出し入れ：記号・二重下線・（ ） の全8通りと「全て」の切り入れ2回（代表の長文の25文のすべての語の位置を幅375pxで比べる）",
+      "check": "node --test --test-name-pattern=app-dock-toggles tests/discourse-markers.test.mjs && node --test tests/discourse-markers-screen.test.mjs",
+      "status": "done"
     }
   ]
 }

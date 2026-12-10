@@ -1,0 +1,136 @@
+// 長文の④文型のつなぎの語の目印（requests/2026-12-10-discourse-marker-prototype.json）。
+// 2026-12-10〜11 利用者の依頼で試作し、12-11「本採用しなさい。」でアプリへ組み込んだ。
+//   順接 ▷・逆接 ▷◁・理由 ◁・要約説明 ⬜︎・並列追加 ◯ の図形を語の上に1色で重ねて描き、例は ⬜︎ と内容の （ ）、
+//   for example・for instance・e.g. の文は文頭から文末まで大きい括弧、指示語と並べる語（this・it・one・first・another など）は二重下線。
+// 中身はデータで全件（④の画面を使う98本・2,753文）、画面は代表の長文で tests/discourse-markers-screen.test.mjs が確かめる。
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { ALL_PASSAGES } from '../src/data/passages.js'
+import { BASIC_READING_PASSAGES } from '../src/data/basic-reading/index.js'
+import { LITERATURE_SENTENCE_STRUCTURES } from '../src/data/literature-structures/index.js'
+import { literatureSentences } from '../src/data/literature-sentences.js'
+import { getLiteratureWork } from '../src/data/public-domain-literature.js'
+import { readingLiteralUnits } from '../src/data/reading-literal/index.js'
+import { analyzeReadingSentence } from '../src/lib/reading-grammar.js'
+import { analyzeBasicReadingSentence } from '../src/lib/basicReadingSentence.js'
+import { analyzeLiteratureSentence } from '../src/lib/literature-sentence-analysis.js'
+import { nestedRolePieces } from '../src/lib/nested-role-layout.js'
+import { DISCOURSE_MARK_KINDS, SENTENCE_EXAMPLES, discourseMarks, discourseMarksForWords } from '../src/lib/discourse-markers.js'
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+
+function englishSentences() {
+  const all = []
+  for (const passage of ALL_PASSAGES) {
+    passage.sentences.forEach((sentence, index) => all.push({ id: passage.id, index, en: sentence.en, analysis: analyzeReadingSentence(sentence) }))
+  }
+  for (const passage of BASIC_READING_PASSAGES) {
+    passage.sentences.forEach((sentence, index) => all.push({ id: passage.id, index, en: sentence.en, analysis: analyzeBasicReadingSentence(passage, index) }))
+  }
+  for (const id of Object.keys(LITERATURE_SENTENCE_STRUCTURES)) {
+    literatureSentences(getLiteratureWork(id)).forEach((sentence, index) => all.push({ id, index, en: sentence.en, analysis: analyzeLiteratureSentence(sentence) }))
+  }
+  return all
+}
+const SENTENCES = englishSentences()
+const norm = (text) => text.toLowerCase().replace(/[^a-z.]/g, '').replace(/\.$/, '')
+
+test('app-lib: 98本・2,753文で、判定の語が④の入れ子の表示の語へ文字の位置で1語ずつ移り、図形と二重下線が1つも欠けない', () => {
+  assert.equal(new Set(SENTENCES.map((item) => item.id)).size, 98)
+  assert.equal(SENTENCES.length, 2753)
+  const problems = []
+  const counts = Object.fromEntries(DISCOURSE_MARK_KINDS.map((kind) => [kind, 0]))
+  let refs = 0
+  for (const { id, index, en, analysis } of SENTENCES) {
+    const where = `${id}#${index + 1}`
+    const structure = analysis.structure
+    const layout = nestedRolePieces(structure, readingLiteralUnits(id, index, en), en)
+    if (!layout) {
+      problems.push(`${where}：入れ子の表示に組めない`)
+      continue
+    }
+    const words = layout.pieces.filter((piece) => piece.type === 'word').map((piece) => piece.text)
+    const shown = discourseMarksForWords(structure.markup, words)
+    const source = discourseMarks(structure.markup)
+    if (!source.balanced) problems.push(`${where}：台帳の括弧が閉じない`)
+    if (!shown) {
+      problems.push(`${where}：判定の語と画面の語の文字がそろわない`)
+      continue
+    }
+    const groups = new Set(source.words.filter((word) => word.kind).map((word) => word.group))
+    const firsts = shown.filter((word) => word.groupFirst)
+    if (firsts.length !== groups.size || shown.filter((word) => word.groupLast).length !== groups.size) {
+      problems.push(`${where}：図形のまとまりが画面の語へ移らない`)
+    }
+    if (shown.filter((word) => word.ref).length !== source.words.filter((word) => word.ref).length) problems.push(`${where}：二重下線が欠ける`)
+    for (const word of firsts) counts[word.kind] += 1
+    refs += shown.filter((word) => word.ref).length
+  }
+  assert.deepEqual(problems, [])
+  // 2026-12-11 時点の数（構造台帳を書き直すと動く。動いたら中身を読んで直す）
+  assert.deepEqual(counts, { forward: 218, contrast: 362, reason: 145, summary: 2, example: 28, add: 1481 })
+  assert.equal(refs, 1853)
+})
+
+test('app-svoc-marks: for example・for instance・e.g. の17文は文ごとの大きい括弧、such as の11か所は内容に （ ）', () => {
+  let sentenceExamples = 0
+  let suchAs = 0
+  const problems = []
+  for (const { id, index, analysis } of SENTENCES) {
+    const { words, marks } = discourseMarks(analysis.structure.markup)
+    for (const mark of marks.filter((item) => item.kind === 'example')) {
+      const text = words.slice(mark.a, mark.b + 1).map((word) => norm(word.text)).join(' ')
+      if (SENTENCE_EXAMPLES.includes(text)) {
+        sentenceExamples += 1
+        if (!mark.sentence || !words[0].sentenceOpen || !words.at(-1).sentenceClose) problems.push(`${id}#${index + 1}：「${text}」の文に大きい括弧がない`)
+      } else if (text === 'such as') {
+        suchAs += 1
+        const opens = words.reduce((sum, word) => sum + word.parenOpen, 0)
+        const closes = words.reduce((sum, word) => sum + word.parenClose, 0)
+        if (!mark.example || opens < 1 || opens !== closes) problems.push(`${id}#${index + 1}：such as の内容に （ ） がない`)
+        if (mark.example && mark.example.from !== mark.b + 1) problems.push(`${id}#${index + 1}：such as の （ が内容の頭にない`)
+      } else {
+        problems.push(`${id}#${index + 1}：知らない例のつなぎの語「${text}」`)
+      }
+    }
+  }
+  assert.deepEqual(problems, [])
+  assert.equal(sentenceExamples, 17)
+  assert.equal(suchAs, 11)
+})
+
+test('app-svoc-marks: 二重下線は指示語と並べる語だけ（接続詞・関係詞の that、形式主語の it、no one・one another は引かない）', () => {
+  const sample = (markup) => discourseMarks(markup).words.filter((word) => word.ref).map((word) => norm(word.text))
+  assert.deepEqual(sample('[S I] [V know] [O {名詞節|[接 that] [S this] [V is] [C true]}].'), ['this'])
+  assert.deepEqual(sample('[仮S It] [V is] [C hard] [真S {to|to say}].'), [])
+  assert.deepEqual(sample('[S No one] [V helped] [O one another].'), [])
+  assert.deepEqual(sample('[S One] [V stayed], [接 and] [S another] [V left].'), ['one', 'another'])
+})
+
+test('app-svoc-marks: ④の部品が目印を描き、図形の形・1色・出し入れの CSS がそろう', () => {
+  const nested = read('src/components/NestedRoleSentence.jsx')
+  assert.match(nested, /discourseMarksForWords\(structure\.markup, wordPieces\.map/)
+  assert.match(nested, /drawDiscourseMarks\(box\)/)
+  for (const shape of ["forward: [['polygon', { points: '0,0 100,50 0,100' }]]", "reason: [['polygon', { points: '100,0 0,50 100,100' }]]", "add: [['ellipse'"]) {
+    assert.ok(nested.includes(shape), shape)
+  }
+  assert.match(nested, /row\.size \* 1\.5/)
+  const css = read('src/index.css')
+  const block = css.slice(css.indexOf('.dm-word {'), css.indexOf('.dm-hide-paren .dm-paren'))
+  // 目印は1色（墨色）。色分けしない
+  assert.deepEqual([...new Set(block.match(/(?:stroke|color|text-decoration-color): [^;]+/g).map((rule) => rule.split(': ')[1]))], ['var(--color-ink)'])
+  assert.match(block, /\.dm-first \{\s*margin-left: 4px;\s*padding-left: 0\.3em;/)
+  assert.match(block, /\.dm-last \{\s*margin-right: 4px;\s*padding-right: 0\.3em;/)
+  // 出し入れは見えなくするだけ（場所を残す）
+  assert.match(css, /\.dm-hide-mark \[data-dm-overlay\] \{\s*visibility: hidden;/)
+  assert.match(css, /\.dm-hide-ref \.dm-ref \{\s*text-decoration-line: none;/)
+  assert.match(css, /\.dm-hide-paren \.dm-paren \{\s*visibility: hidden;/)
+  assert.doesNotMatch(block, /display: none/)
+})
+
+test('app-dock-toggles: 画面下部の「段」の欄で、④のときだけ 記号・二重下線・（ ）・全て を出す', () => {
+  const steps = read('src/components/ReadingSteps.jsx')
+  assert.match(steps, /step === 'svoc'\s*\? <><DiscourseMarkTools/)
+  for (const label of ["label: '記号'", "label: '二重下線'", "label: '（ ）'", '全て']) assert.ok(steps.includes(label), label)
+})
