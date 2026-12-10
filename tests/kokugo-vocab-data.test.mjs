@@ -166,7 +166,8 @@ test('常用漢字表にない字は、見出し（読みを出す）と問う�
       ['意味', item.meaning],
       ['例文', `${before}${'＿'.repeat(target.length)}${after}`],
       ['補足', item.note ?? ''],
-      ...kokugoVocabWrongChoices(item).map((choice) => ['誤りの説明', choice.note]),
+      // 意味を選ぶ分野の誤りの説明は「見出し（よみ）」の意味。と書くので、読みを添えた見出しは除いて確かめる。
+      ...kokugoVocabWrongChoices(item).map((choice) => ['誤りの説明', choice.note.replace(/^「[^」]*（[ぁ-ゖー、・ 　]+）」/u, '')]),
     ]
     for (const [field, text] of texts) {
       for (const match of text.matchAll(KANJI_RUN)) {
