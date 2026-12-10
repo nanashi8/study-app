@@ -393,12 +393,9 @@ export function buildPassage(p) {
 
 // ---- 試作画面 ----
 const KINDS = ['forward', 'contrast', 'reason', 'summary', 'example', 'add']
-export const VARIANTS = Object.freeze({
-  // 図形：重ね描き＝当初の指示の形（▷ ▷◁ ◁ ⬜︎ ◯）そのものを文字の上に重ねて描く（2026-12-11 の追加の指示）／枠＝前の試作の枠の形
-  shape: [['draw', '重ね描き'], ['frame', '枠']],
-  andor: [['all', '全部'], ['clause', '節どうし'], ['none', '囲まない']],
-  example: [['box', '⬜︎＋（ ）'], ['paren', '（ ）だけ']],
-})
+// 目印の見た目は1つに決める（2026-12-11 の追加の指示「目印は単色で良い、目印の見た目の変更機能は不要」）
+//   図形は当初の形を文字の上に重ねて描く・and・or は全部囲む・例は語を⬜︎で囲む（such as の内容は ( )、for example は文ごと大きい括弧）
+export const MARK_STYLE = Object.freeze({ shape: 'draw', andor: 'all', example: 'box' })
 // 表示の欄のオンオフ（2026-12-10 の追加の指示「表示のオンオフは、記号、二重下線、（）と全てで切り替える」）
 export const VIEW_TOGGLES = Object.freeze([
   ['bMk', '記号', 'nomk'], ['bDu', '二重下線', 'nodu'], ['bPa', '（ ）', 'nopa'],
@@ -417,7 +414,7 @@ function countMarks(sentences) {
 
 // 画面下部の枠の切り替え（アプリの下部の枠と同じく、左に縦に並べる）
 export const DOCK_PANELS = Object.freeze([
-  ['steps', '段'], ['marks', '目印'], ['view', '表示'],
+  ['steps', '段'], ['view', '表示'],
 ])
 
 const HTML = String.raw`<!DOCTYPE html>
@@ -463,29 +460,23 @@ main{padding:4px 16px 28px}
 /* 表示の切り替えは見えなくするだけで場所を残す（2026-12-10「文字を動かさずに」） */
 .plain .el::after,.plain .el .lb{visibility:hidden}
 .r-S,.r-仮S,.r-真S{--c:var(--S)}.r-V{--c:var(--V)}.r-O,.r-O1,.r-O2,.r-仮O,.r-真O{--c:var(--O)}.r-C{--c:var(--C)}.r-M{--c:var(--M)}
-.mk{position:relative;display:inline-block;padding:0 .5em;margin:0 4px}
+/* 2026-12-11「横幅は一文字大きいくらい、縦幅は一文字の半分高さが大きいくらい」：左右の余白は .3em ずつ（合わせて約1文字） */
+.mk{position:relative;display:inline-block;padding:0 .3em;margin:0 4px}
 .mk svg{position:absolute;inset:-3px 0;width:100%;height:calc(100% + 6px);overflow:visible;pointer-events:none}
-.mk polygon,.mk rect,.mk ellipse{fill:none;stroke:var(--k,var(--mk));stroke-width:1.6;stroke-linejoin:round}
-.colored .mk{--k:var(--kc)}.colored .pa{color:var(--summary)}
-.mk.forward{--kc:var(--forward)}.mk.contrast{--kc:var(--contrast)}.mk.reason{--kc:var(--reason)}.mk.summary,.mk.example{--kc:var(--summary)}.mk.add{--kc:var(--add)}
-.mk.add{padding:0 .75em}.mk.add svg{inset:-5px 0;width:100%;height:calc(100% + 10px)}
-/* 重ね描き：三角は文字の上下に大きくはみ出し、四角は◯と同じだけはみ出す */
+/* 目印は単色（墨色）。色分けはしない */
+.mk polygon,.mk rect,.mk ellipse{fill:none;stroke:var(--mk);stroke-width:1.6;stroke-linejoin:round}
 /* 2026-12-11「図形をもう少し小さく」「隣の語や . , に干渉しないように少し小さく」：
    図形は語の場所（左右の余白まで）の中だけに描き、横へはみ出さない。上下は三角5px・四角と◯3pxまで */
-.mk svg.dr{inset:-3px 0;width:100%;height:calc(100% + 6px)}
-.mk.forward svg.dr,.mk.reason svg.dr,.mk.contrast svg.dr{inset:-5px 0;width:100%;height:calc(100% + 10px)}
+.mk svg.dr{inset:auto;left:0;top:calc(50% - .75em);width:100%;height:1.5em}
 /* for example の文の大きい括弧：( ) より高く、文頭と文末に描く */
 .pb{display:inline-block;position:relative;width:.55em;height:1em;margin:0 2px;vertical-align:-.15em}
 .pb svg{position:absolute;left:0;top:-.5em;width:100%;height:calc(100% + 1em);overflow:visible}
 .pb path{fill:none;stroke:var(--mk);stroke-width:2;stroke-linecap:round}
-.colored .pb path{stroke:var(--summary)}
 
 .mk polygon{stroke-linejoin:round}
-.mk.forward,.mk.contrast{padding-right:.85em}.mk.contrast,.mk.reason{padding-left:.85em}
 .mk.off svg{visibility:hidden}
 .pa{font-weight:800;color:var(--mk);margin:0 1px}
 .du{text-decoration-line:underline;text-decoration-style:double;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--mk);text-decoration-skip-ink:none}
-.colored .du{text-decoration-color:#0284c7}
 .nomk .mk svg{visibility:hidden}
 .nodu .du{text-decoration:none}
 .nopa .pa{visibility:hidden}
@@ -535,11 +526,6 @@ button:focus-visible{outline:3px solid var(--O);outline-offset:2px}
         <div class="head" id="stepsHead">段 <small>試作は ④文型 だけ</small></div>
         <div class="steps" role="tablist" aria-label="長文の段を選ぶ" id="steps"></div>
       </div>
-      <div class="panel" data-panel="marks">
-        <div class="line"><span>図形</span><div class="seg" id="shape"></div></div>
-        <div class="line"><span>and・or</span><div class="seg" id="andor"></div></div>
-        <div class="line"><span>例</span><div class="seg" id="example"></div></div>
-      </div>
       <div class="panel" data-panel="view">
         <div class="tg" id="marksView">
           <button id="bMk" aria-pressed="true">記号</button>
@@ -550,7 +536,6 @@ button:focus-visible{outline:3px solid var(--O);outline-offset:2px}
         <div class="tg">
           <button id="bSvoc" aria-pressed="true">文型の下線</button>
           <button id="bJa" aria-pressed="true">和訳</button>
-          <button id="bColor" aria-pressed="false">色分け</button>
         </div>
       </div>
     </div>
@@ -558,7 +543,7 @@ button:focus-visible{outline:3px solid var(--O);outline-offset:2px}
 </div>
 <script>
 {
-const VARIANTS = __VARIANTS__;
+const STYLE = __STYLE__;
 const VIEW_TOGGLES = __VIEW_TOGGLES__;
 const PASSAGE = __PASSAGE__;
 const DOCK_PANELS = __DOCK_PANELS__;
@@ -573,15 +558,7 @@ const KINDS = [
 const UNDER = [['ref','指示語','this・it・they・one・first・another']];
 const STEPS = [['①','準備'],['②','語句'],['③','直訳'],['④','文型'],['⑤','和訳'],['⑥','問題']];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SHAPE = {
-  forward: '<polygon points="0,0 86,0 100,50 86,100 0,100"/>',
-  contrast: '<polygon points="0,0 100,0 86,50 100,100 0,100 14,50"/>',
-  reason: '<polygon points="14,0 100,0 100,100 14,100 0,50"/>',
-  summary: '<rect x="0" y="0" width="100" height="100"/>',
-  example: '<rect x="0" y="0" width="100" height="100"/>',
-  add: '<ellipse cx="50" cy="50" rx="50" ry="50"/>',
-};
-// 重ね描き：◯と同じく、文字より大きく、文字の上に重ねて描く（場所は枠と同じなので、切り替えても文字は動かない）
+// 図形：当初の指示の形（▷ ▷◁ ◁ ⬜︎ ◯）そのものを、文字の上に重ねて描く
 const DRAW = {
   forward: '<polygon points="0,0 100,50 0,100"/>',
   contrast: '<polygon points="0,0 50,50 0,100"/><polygon points="100,0 50,50 100,100"/>',
@@ -594,13 +571,10 @@ const DRAW = {
 const bigParen = d => '<span class="pa pb" aria-hidden="true"><svg viewBox="0 0 10 100" preserveAspectRatio="none"><path d="' + d + '" vector-effect="non-scaling-stroke"/></svg></span>';
 const BIG_OPEN = bigParen('M9,1 C1,25 1,75 9,99');
 const BIG_CLOSE = bigParen('M1,1 C9,25 9,75 1,99');
-const frame = (k, how) => {
-  const draw = (how || state.shape) === 'draw';
-  const body = (draw ? DRAW : SHAPE)[k].replace(/\/>/g, ' vector-effect="non-scaling-stroke"/>');
-  return '<svg class="' + (draw ? 'dr' : 'fr') + '" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + body + '</svg>';
-};
-const state = { shape: 'draw', andor: 'all', example: 'box', panel: 'view' };
-try { Object.assign(state, JSON.parse(localStorage.getItem('dm-proto') || '{}')); } catch (e) {}
+const frame = k => '<svg class="dr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + DRAW[k].replace(/\/>/g, ' vector-effect="non-scaling-stroke"/>') + '</svg>';
+// 見た目は決めたもの（STYLE）だけ。端末に残すのは開いている欄だけ
+const state = { ...STYLE, panel: 'view' };
+try { const saved = JSON.parse(localStorage.getItem('dm-proto') || '{}'); if (typeof saved.panel === 'string') state.panel = saved.panel; } catch (e) {}
 const save = () => { try { localStorage.setItem('dm-proto', JSON.stringify(state)); } catch (e) {} };
 const shell = document.getElementById('shell');
 const main = document.getElementById('main');
@@ -661,19 +635,6 @@ function render() {
     '<div><span class="ex"><span class="du ' + k + '" style="font-weight:700">' + n + '</span></span><small>' + esc(ex) + '</small><span class="count">' + (unders[k] || 0) + 'か所</span></div>'
   ).join('');
 }
-function seg(id, key) {
-  const box = document.getElementById(id);
-  box.innerHTML = VARIANTS[key].map(([v, n]) => '<button data-v="' + v + '" aria-pressed="' + (state[key] === v) + '">' + esc(n) + '</button>').join('');
-  box.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    state[key] = b.dataset.v; save();
-    for (const x of box.children) x.setAttribute('aria-pressed', x === b);
-    render();
-  });
-}
-seg('shape', 'shape');
-seg('andor', 'andor');
-seg('example', 'example');
 const toggle = (id, cls, invert) => {
   const b = document.getElementById(id);
   b.addEventListener('click', () => {
@@ -683,7 +644,6 @@ const toggle = (id, cls, invert) => {
   });
 };
 toggle('bSvoc', 'plain', true);
-toggle('bColor', 'colored', false);
 toggle('bJa', 'nja', true);
 // 記号・二重下線・（ ）をそれぞれ、また「全て」でまとめてオンオフする
 const allBtn = document.getElementById('bAll');
@@ -748,12 +708,12 @@ function writeOut(dir, built) {
   writeFileSync(join(dir, 'data', `${one.p.id}.json`), JSON.stringify(data))
   writeFileSync(join(dir, 'index.html'), pageHtml())
 }
-const pageHtml = () => HTML.replace('__VARIANTS__', JSON.stringify(VARIANTS)).replace('__DOCK_PANELS__', JSON.stringify(DOCK_PANELS))
+const pageHtml = () => HTML.replace('__STYLE__', JSON.stringify(MARK_STYLE)).replace('__DOCK_PANELS__', JSON.stringify(DOCK_PANELS))
   .replace('__VIEW_TOGGLES__', JSON.stringify(VIEW_TOGGLES)).replace('__PASSAGE__', JSON.stringify(PROTOTYPE_PASSAGE))
 
 // 表示の切り替えで本文の文字が動かないことを、ブラウザで全部の組み合わせを開いて確かめる
 // （2026-12-10 の追加の指示「文字を動かさずに、表示非表示の切り替えができるように」）
-export const LAYOUT_TOGGLES = Object.freeze(['bMk', 'bDu', 'bPa', 'bSvoc', 'bJa', 'bColor'])
+export const LAYOUT_TOGGLES = Object.freeze(['bMk', 'bDu', 'bPa', 'bSvoc', 'bJa'])
 async function checkLayout(built) {
   const dir = mkdtempSync(join(tmpdir(), 'dm-layout-'))
   const problems = []
@@ -801,11 +761,7 @@ async function checkLayout(built) {
         }
         const pressed = (id) => document.getElementById(id).getAttribute('aria-pressed') === 'true'
         const set = (id, on) => { if (pressed(id) !== on) document.getElementById(id).click() }
-        const pick = (box, v) => document.querySelector('#' + box + ' button[data-v="' + v + '"]').click()
-        pick('shape', variants.shape[0][0])
-        pick('andor', variants.andor[0][0])
-        pick('example', variants.example[0][0])
-        for (const id of toggles) set(id, id !== 'bColor')
+        for (const id of toggles) set(id, true)
         const base = snap()
         const bad = []
         let states = 0
@@ -816,13 +772,10 @@ async function checkLayout(built) {
           const at = now.findIndex((v, i) => v !== base[i])
           if (at >= 0) bad.push(label + '：' + (at + 1) + '文字目「' + base[at] + '」→「' + now[at] + '」')
         }
-        for (const [h] of variants.shape) for (const [a] of variants.andor) for (const [e] of variants.example) {
-          pick('shape', h)
-          pick('andor', a)
-          pick('example', e)
+        {
           for (let mask = 0; mask < 1 << toggles.length; mask++) {
             toggles.forEach((id, i) => set(id, !!(mask & (1 << i))))
-            compare('図形 ' + h + '・and・or ' + a + '・例 ' + e + '・' + toggles.map((id, i) => id + (mask & (1 << i) ? '入' : '切')).join(' '))
+            compare(toggles.map((id, i) => id + (mask & (1 << i) ? '入' : '切')).join(' '))
           }
           // 「全て」でまとめて切る・入れる
           document.getElementById('bAll').click()
@@ -830,12 +783,10 @@ async function checkLayout(built) {
           document.getElementById('bAll').click()
           compare('全て ' + (pressed('bAll') ? '入' : '切'))
         }
-        // 図形が隣の語や句読点に重ならない（2026-12-11 の追加の指示）。2px 以上あける。重ね描きと枠の両方で、図形の四角と、その語の外の文字を比べる
+        // 図形が隣の語や句読点に重ならない（2026-12-11 の追加の指示）。2px 以上あける。図形の四角と、その語の外の文字を比べる
         const overlaps = []
-        for (const [h] of variants.shape) {
-          pick('shape', h)
-          pick('andor', variants.andor[0][0])
-          pick('example', variants.example[0][0])
+        {
+          set('bAll', true)
           const chars = []
           const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
           for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -856,20 +807,44 @@ async function checkLayout(built) {
             for (const c of chars) {
               if (mk.contains(c.node)) continue
               if (c.r > box.left - 2 && c.l < box.right + 2 && c.b > box.top - 2 && c.t < box.bottom + 2) {
-                overlaps.push(h + '：「' + mk.textContent + '」の図形が「' + c.ch + '」に重なる')
+                overlaps.push('「' + mk.textContent + '」の図形が「' + c.ch + '」に重なる')
                 break
               }
             }
           }
         }
-        return { bad, overlaps, states, chars: base.length, sentences: main.querySelectorAll('.sent').length }
-      }, { toggles: LAYOUT_TOGGLES, variants: VARIANTS })
+        // 図形の大きさ（2026-12-11 の追加の指示）：横は語の幅＋約1文字（0.5〜0.7em）、縦は1文字の高さの1.5倍（1.5em）
+        const sizes = []
+        for (const svg of main.querySelectorAll('.mk svg.dr')) {
+          const mk = svg.parentElement
+          const em = parseFloat(getComputedStyle(mk).fontSize)
+          const rects = []
+          const tw = document.createTreeWalker(mk, NodeFilter.SHOW_TEXT)
+          for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+            const range = document.createRange()
+            range.selectNodeContents(n)
+            rects.push(...[...range.getClientRects()].filter((r) => r.width > 0))
+          }
+          const textW = Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left))
+          const box = svg.getBoundingClientRect()
+          const extra = (box.width - textW) / em
+          const h = box.height / em
+          if (extra < 0.5 || extra > 0.75 || Math.abs(h - 1.5) > 0.02) sizes.push('「' + mk.textContent + '」の図形：横は語より ' + extra.toFixed(2) + 'em、縦は ' + h.toFixed(2) + 'em')
+        }
+        const colors = new Set([...main.querySelectorAll('.mk svg *, .pb path')].map((x) => getComputedStyle(x).stroke))
+        main.querySelectorAll('.pa:not(.pb)').forEach((x) => colors.add(getComputedStyle(x).color))
+        main.querySelectorAll('.du').forEach((x) => colors.add(getComputedStyle(x).textDecorationColor))
+        return { colors: [...colors], bad, overlaps, sizes, shapes: main.querySelectorAll('.mk svg.dr').length, states, chars: base.length, sentences: main.querySelectorAll('.sent').length }
+      }, { toggles: LAYOUT_TOGGLES })
       console.log(`幅 ${width}px：${r.sentences}文・${r.chars}文字を ${r.states}通りで比べた`)
       if (r.sentences !== 25) problems.push(`幅 ${width}px：文の数が25ではなく ${r.sentences}`)
-      const combos = VARIANTS.shape.length * VARIANTS.andor.length * VARIANTS.example.length
-      if (r.states !== combos * (2 ** LAYOUT_TOGGLES.length + 2)) problems.push(`幅 ${width}px：比べた通りが足りない（${r.states}）`)
+      if (r.colors.length !== 1) problems.push(`幅 ${width}px：目印の色が1色でない（${r.colors.join(' / ')}）`)
+      console.log(`幅 ${width}px：目印の色 ${r.colors.length}色`)
+      if (r.states !== 2 ** LAYOUT_TOGGLES.length + 2) problems.push(`幅 ${width}px：比べた通りが足りない（${r.states}）`)
       problems.push(...r.bad.slice(0, 20).map((b) => `幅 ${width}px ${b}`))
       problems.push(...r.overlaps.map((b) => `幅 ${width}px ${b}`))
+      problems.push(...r.sizes.map((b) => `幅 ${width}px ${b}`))
+      console.log(`幅 ${width}px：重ね描きの図形 ${r.shapes}個の大きさを測り、外れ ${r.sizes.length}件`)
       console.log(`幅 ${width}px：図形と、その外の文字の重なり ${r.overlaps.length}件`)
       await page.close()
     }
@@ -919,14 +894,11 @@ async function main() {
       if (m.sentence && flat.some((w) => w.po || w.pc) && s.marks.every((x) => !x.example || x.sentence)) problems.push(`${p.id} ${i + 1}文目：for example の文に小さい ( ) が残っている`)
     }
   })
-  // 重ね描きは前の試作より小さく（2026-12-11 の2回の指示。横へはみ出さず、上下は三角5px・四角と◯3pxまで）
-  const insets = [...HTML.matchAll(/svg\.dr\{inset:([^;]+);/g)].map((m) => m[1].split(' ').map((v) => Math.abs(parseFloat(v))))
-  if (insets.length !== 2 || insets.some((v) => v[0] > 5 || v[1] !== 0) || insets[0][0] > 3) problems.push('重ね描きの図形が小さくなっていない（横へはみ出さない・上下は三角5px・ほか3pxまで）')
   if (!/\.pb svg\{[^}]*top:-\.5em/.test(HTML)) problems.push('for example の大きい括弧が ( ) より大きくない')
-  for (const key of ['shape', 'andor', 'example']) if (!HTML.includes(`seg('${key}', '${key}')`)) problems.push(`切り替え ${key} が画面にない`)
-  if (VARIANTS.andor.length !== 3 || VARIANTS.example.length !== 2 || 'under' in VARIANTS) problems.push('and・or の3通り・例の2通りの切り替えがそろっていない（二重下線の出し分けは置かない）')
+  // 目印の見た目を変える機能を置かない（2026-12-11 の追加の指示）：「目印」の欄・図形／and・or／例の切り替え・色分け
+  if (/data-panel="marks"|id="(shape|andor|example|bColor)"|function seg\(|colored|--kc/.test(HTML)) problems.push('目印の見た目を変える機能（目印の欄・切り替え・色分け）が残っている')
+  if (JSON.stringify(MARK_STYLE) !== JSON.stringify({ shape: 'draw', andor: 'all', example: 'box' })) problems.push('目印の見た目は 重ね描き・and・or は全部・例は⬜︎ に決める')
   // 重ね描き（2026-12-11 の追加の指示）：当初の指示の図形そのもの。▷ と ◁ は三角、▷◁ は向かい合う2つの三角、⬜︎ は四角、◯ は楕円
-  if (VARIANTS.shape?.map(([v]) => v).join() !== 'draw,frame') problems.push('図形の切り替え（重ね描き・枠）がない')
   const draw = HTML.slice(HTML.indexOf('const DRAW = {'), HTML.indexOf('};', HTML.indexOf('const DRAW = {')))
   const want = {
     forward: ['0,0 100,50 0,100'], reason: ['100,0 0,50 100,100'],
@@ -939,16 +911,14 @@ async function main() {
   }
   for (const k of ['summary', 'example']) if (!new RegExp(k + ": '<rect").test(draw)) problems.push(`重ね描きの ${k} が四角でない`)
   if (!/add: '<ellipse/.test(draw)) problems.push('重ね描きの並列・追加が楕円でない')
-  if (!/svg\.dr\{inset:-3px 0;/.test(HTML)) problems.push('重ね描きが文字の外へはみ出して描かれていない')
-  if (/rx="11"/.test(HTML) || !/add: '<ellipse/.test(HTML)) problems.push('並列・追加の枠が楕円になっていない')
   // 操作はすべて画面下部の枠に置く（本文の上に操作を置かない）。長文の切り替えは置かない
   const page = pageHtml()
   const body = page.slice(page.indexOf('<body>'), page.indexOf('<div class="dock"'))
   if (/<(button|select)\b/.test(body)) problems.push('画面下部の枠の外に操作（ボタン・選択）がある')
   if (/<select\b|id="(pick|prev|next)"|data-panel="pick"/.test(page)) problems.push('長文の切り替えが残っている')
-  if (DOCK_PANELS.map(([id]) => id).join() !== 'steps,marks,view') problems.push('下部の枠の欄は 段・目印・表示 の3つ')
+  if (DOCK_PANELS.map(([id]) => id).join() !== 'steps,view') problems.push('下部の枠の欄は 段・表示 の2つ')
   for (const [id] of DOCK_PANELS) if (!page.includes(`data-panel="${id}"`)) problems.push(`下部の枠に「${id}」の欄がない`)
-  for (const id of ['andor', 'example', 'bMk', 'bDu', 'bPa', 'bAll', 'bSvoc', 'bColor', 'bJa', 'steps']) {
+  for (const id of ['bMk', 'bDu', 'bPa', 'bAll', 'bSvoc', 'bJa', 'steps']) {
     const at = page.indexOf(`id="${id}"`)
     if (at < page.indexOf('<div class="dock"')) problems.push(`操作 ${id} が画面下部の枠にない`)
   }
@@ -1002,7 +972,7 @@ async function main() {
     console.error(`❌ ${problems.length}件\n${problems.slice(0, 40).join('\n')}`)
     process.exitCode = 1
   } else if (layout) {
-    console.log('✅ 表示の切り替えと目印の選び方のすべての組み合わせで、本文の文字が1文字も動かない')
+    console.log('✅ 表示の切り替えのすべての組み合わせで本文の文字が1文字も動かず、目印は1色で、図形は大きさどおり・外の文字に重ならない')
   } else if (check) {
     console.log('✅ 全長文の全文で、台帳と本文がそろい、例の（ ）・二重下線と、画面下部の枠の操作（段・目印・表示）がそろっている')
   }
