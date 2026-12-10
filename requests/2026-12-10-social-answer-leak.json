@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-10-social-answer-leak",
+  "title": "社会の問題文・語句の意味の文に、答えの一部が出ているものを全件見つけて直す",
+  "asked": [
+    "社会の問題と答えの組み合わせの品質が悪い。問題文中に答えの一部が表示さらているものがある。機械で確認できなければ、手動で確認修正しなさい。"
+  ],
+  "sessions": [
+    "98555117-0128-4743-bf86-5536276d7f4b"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "terms-no-leak",
+      "text": "社会の語句テスト（選ぶ・書く）で、問題に出す意味の文に答えの語句の一部（種類を表す末尾の語〔山脈・条約など〕だけのものを除く）が出ない。出るものは1件ずつ読み、意味の文を書き直すか、手がかりにならない理由を台帳に書く",
+      "population": "社会の全語句 5,470語（中学の地理・歴史・公民と高校の地理総合・歴史総合・地理探究・日本史探究）",
+      "check": "node --test tests/social-answer-leak.test.mjs",
+      "status": "done",
+      "progress": "5,470語中5,470語を確認。手がかりの出た1,356語の意味の文を1語ずつ読んで書き直し（3回読み直し）、残る4語は数字が偶然重なる・食品名がそのまま作物名になるなどの理由を台帳 docs/audits/social-answer-leak.json に記録"
+    },
+    {
+      "id": "short-choice-no-leak",
+      "text": "社会の選ぶ問題のうち答えが語句（文でない）の問題で、問題文に、正解にだけ入る答えの一部（種類を表す末尾の語だけのものを除く）が出ない。出るものは1件ずつ読み、問題文を書き直すか、手がかりにならない理由を台帳に書く。図の見出しも問題といっしょに見えるので、問題文と合わせて確かめる",
+      "population": "社会の選ぶ問題のうち答えが語句の 4,041問",
+      "check": "node --test tests/social-answer-leak.test.mjs",
+      "status": "done",
+      "progress": "4,041問中4,041問を確認。問題文の書き直し213問・図の見出しの書き直し54問・誤りの選択肢の入れかえ3問（日記の作品2か所・徳政一揆・国債費。国債費は前の書き直しの表 choiceRewrites.js の行を改めた）。手がかりにならない39問（名をすべて並べる問い・数字の偶然の一致・ひらがなの並びの偶然など）は理由を台帳に記録"
+    },
+    {
+      "id": "sentence-choice-no-leak",
+      "text": "社会の選ぶ問題のうち答えが文の問題で、問題文の漢字・カタカナの言葉（2字以上）が正解にだけ入るものを1件ずつ読み、問題文・選択肢を書き直すか、手がかりにならない理由を台帳に書く（ひらがなだけの一致は手がかりにならないので数えない）。図の見出しも合わせて確かめる",
+      "population": "社会の選ぶ問題のうち答えが文の 1,808問",
+      "check": "node --test tests/social-answer-leak.test.mjs",
+      "status": "done",
+      "progress": "1,808問中1,808問を確認。拾った80問を読み、問題文の書き直し24問・図の見出しの書き直し8問・誤りの選択肢の入れかえ2問。主題の語が重なるだけで答えが決まらない48問は理由を台帳に記録"
+    },
+    {
+      "id": "related-ledgers",
+      "text": "書き直した意味の文・問題文に合わせて、関係する台帳（選択肢の質・種類・根拠・日本語の読みなど）を押し直し、社会・理科の問題のテストが通る",
+      "population": "書き直した語句と問題すべて",
+      "check": "node --test tests/social-answer-leak.test.mjs tests/subject-choice-kind-audit.test.mjs tests/subject-term-kinds.test.mjs tests/subject-choice-match.test.mjs tests/choice-quality.test.mjs tests/junior-social-science-answers.test.mjs tests/junior-exam-questions.test.mjs tests/junior-social-science-review.test.mjs",
+      "status": "done",
+      "progress": "問いと選択肢の組み合わせ277問・正解の根拠（5問は根拠の文も直した）・入試の記録146問・選択肢の種類・語句の種類1,356語・単元の精査を押し直し、選択肢の質の台帳から解消した「自然」の記録125件を外した。関係するテスト9本が通る"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
