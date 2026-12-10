@@ -1,0 +1,64 @@
+{
+  "id": "2026-12-11-vocab-test-meaning-spelling",
+  "title": "英語の単語・熟語のテストを「意味」と「スペル」の2つの構成にし、スペルにつづりを並び替える問題を足す",
+  "asked": [
+    "英語の単語・熟語のテストを、意味とスペルという2つの構成にして、スペルを並び替える問題をスペルとして足しなさい。\n疑問点は私に確認しなさい。",
+    "（確認への回答1）切り替え方＝入口を2つに（各カードの「テスト」を意味とスペルの2つのボタンに）。並べる単位＝1文字ずつ。熟語の形＝全部を1文字ずつ。記録＝意味と別に持つ（一覧・進み具合も意味とスペルで別に数える）。",
+    "（確認への回答2）記号・当てはめ（A・B・~・...・比較級、句読点・アポストロフィ・ハイフン）＝単語の文字数を枠で指定したところにスペルを選ばせる。構文の例文（全文の構文 約300件）＝構文を作る決まり切った表現部分を文字数指定でスペルを並び替えるようにする。答え合わせ＝1文字ごとに。"
+  ],
+  "sessions": [
+    "016575fc-6f23-417a-b037-8889bc1c5458"
+  ],
+  "status": "open",
+  "decisions": [
+    "記号の扱い：英字（a〜z・A〜Z・à）だけを枠とタイルにする。空白・句読点・アポストロフィ・ハイフン・当てはめの記号（A・B・C・D・S・V・~・...・—・比較級）は枠にせず、その位置に初めから表示する。one's・do・doing は見出しに書かれた語なので枠にする。",
+    "構文の当てはめ形（not only A but also B など）は、当てはめの記号以外の語を全部枠にする。構文の例文形は、台帳 src/data/syntax-spelling-targets.js で1件ずつ決めた決まった表現の語だけを枠にし、ほかの語はそのまま表示する。",
+    "1文字ごと：次の枠に合う文字だけが置ける。違う文字を押すとその場で揺れて置けず、1回でも間違えたら不正解として記録する。「わからない」で答えを全部出して未回答として記録する。",
+    "記録は spellingSrs（語・熟語の id ごと）に意味の srs と別に持つ。",
+    "学習マップの適応バトル（EnglishMap）と龍脈の出題はテストの入口ではなく戦いの仕組みなので、意味の問題のまま。学習分析のおすすめ（意味の記録から弱い語を出す）も意味のまま。"
+  ],
+  "criteria": [
+    {
+      "id": "design-confirmed",
+      "text": "2つの構成の切り替え方・並び替えの単位・記録の扱い・熟語の並び替えの形・記号・構文・答え合わせを利用者に確かめる",
+      "population": "設計の疑問点7つ",
+      "check": "node -e \"const r=require('./requests/2026-12-11-vocab-test-meaning-spelling.json');process.exitCode=r.asked.length>=3?0:1\"",
+      "status": "done"
+    },
+    {
+      "id": "puzzle-all-items",
+      "text": "スペルの問題を、すべての英単語と熟語・構文で作れる（枠の文字をつなぐと見出しと一字残らず一致し、枠が1つ以上ある）",
+      "population": "英単語の全見出し語（ALL_WORDS）と熟語・構文の全件（PHRASES）",
+      "check": "node --test tests/spelling-quiz-data.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "syntax-targets-ledger",
+      "text": "構文の例文形の全件に、構文を作る決まった表現の語を1件ずつ決めた台帳がある（台帳の語が例文の中にあり、余りも抜けもない）",
+      "population": "構文（kind: syntax）のうち当てはめの記号を持たない例文形の全件",
+      "check": "node --test tests/spelling-quiz-data.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "spelling-screen",
+      "text": "スペルのテスト画面：意味（構文は和訳と例文）を見て、文字数の枠に1文字ずつタイルを置く。違う文字は置けず揺れる。終わったら正しいつづり・発音・意味・語の成り立ちを見せる。記録は spellingSrs",
+      "population": "英単語のスペルのテストと熟語・構文のスペルのテストの2画面（単語・記号つきの熟語・構文の例文の代表で開く）",
+      "check": "node --test tests/spelling-quiz-screen.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "entrances-two",
+      "text": "英単語・熟語のテストの入口をすべて「意味」と「スペル」の2つにする",
+      "population": "src の中で vocabQuiz・phraseQuiz へ入るテストの入口の全か所（除外は decisions に理由つきの2ファイル＝学習マップの適応バトルと学習分析のおすすめだけ）",
+      "check": "node --test tests/spelling-quiz-entrances.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "records-separate",
+      "text": "スペルの記録を意味と別に持ち、保存・進捗コード・同期・リセット・自作単語の削除と統合で意味の記録と同じに扱う。入口カードの進み具合と結果画面の「続けて」もスペルを別に数える",
+      "population": "永続項目の一覧（progressCode・cloudSync・progressReset・progressStateFromPayload）と英単語・熟語の入口カードの進み具合",
+      "check": "node --test tests/spelling-quiz-records.test.mjs",
+      "status": "done"
+    }
+  ]
+}

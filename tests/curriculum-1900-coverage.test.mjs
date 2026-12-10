@@ -141,6 +141,8 @@ test('一覧・暗記・テストの実画面に同形比較と専用開始ボ�
   assert.match(quiz, /<IdiomFormGuide item=\{item\}/)
   assert.match(guide, /同じ形で比べる/)
   assert.match(guide, /この形を暗記/)
-  assert.match(guide, /この形をテスト/)
+  // 2026-12-11、テストを意味とスペルの2つにした（requests/2026-12-11-vocab-test-meaning-spelling.json）。
+  assert.match(guide, /この形の意味をテスト/)
+  assert.match(guide, /この形のスペルをテスト/)
   assert.match(guide, /type: 'phraseList'/)
 })

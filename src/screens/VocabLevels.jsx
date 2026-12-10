@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { spellingQuizParams, withSpellingStatus } from '../lib/spellingQuiz.js'
 import { useStore } from '../store/useStore.js'
 import { LEVELS } from '../data/levels.js'
 import { ALL_WORDS, ETYMOLOGY_SUMMARY, wordsByLevel } from '../data/vocab.js'
@@ -41,9 +42,9 @@ function WeakFoundationRow({ weak, onStudy }) {
   )
 }
 
-function LevelCard({ level, srs, onStudy, onQuiz, onFields, onCatalog }) {
+function LevelCard({ level, srs, spellingSrs, onStudy, onQuiz, onSpellingQuiz, onFields, onCatalog }) {
   const p = levelProgress(level.id, srs)
-  const status = summarizeVocabularySrsItems(wordsByLevel(level.id), srs)
+  const status = withSpellingStatus(summarizeVocabularySrsItems(wordsByLevel(level.id), srs), wordsByLevel(level.id), spellingSrs)
   // 読み上げ名も同じ注記から作り、見えている案内と食い違わせない。
   const note = p.due > 0
     ? `復習が必要 ${p.due}語`
@@ -68,8 +69,10 @@ function LevelCard({ level, srs, onStudy, onQuiz, onFields, onCatalog }) {
       studyAriaLabel={`英検${level.label}の単語を暗記。${note}`}
       onStudy={onStudy}
       quizDisabled={!p.total}
-      quizAriaLabel={`英検${level.label}の単語テスト`}
+      quizAriaLabel={`英検${level.label}の単語の意味のテスト`}
       onQuiz={onQuiz}
+      spellingQuizAriaLabel={`英検${level.label}の単語のスペルのテスト`}
+      onSpellingQuiz={onSpellingQuiz}
       browseLabel="10分野で選ぶ"
       browseIcon={<Sparkles size={15} />}
       browseAriaLabel={`英検${level.label}の10分野を選ぶ`}
@@ -87,6 +90,7 @@ function LevelCard({ level, srs, onStudy, onQuiz, onFields, onCatalog }) {
 export function VocabLevelsScreen() {
   const navigate = useStore((s) => s.navigate)
   const srs = useStore((s) => s.srs)
+  const spellingSrs = useStore((s) => s.spellingSrs)
   const wordBookSets = useStore((s) => s.learningNotebook.sets)
   const [wordBookSheetOpen, setWordBookSheetOpen] = useState(false)
   // 単語帳の冊数（マイ単語もほかの単語帳と同じ1冊として数える）。
@@ -99,8 +103,8 @@ export function VocabLevelsScreen() {
 
   const study = (levelId, label) =>
     navigate('vocabStudy', { source: { type: 'level', levelId }, title: `英検${label}`, mode: 'study', returnTo: { screen: 'vocabLevels' } })
-  const quiz = (levelId, label) =>
-    navigate('vocabQuiz', { source: { type: 'level', levelId }, title: `英検${label}`, returnTo: { screen: 'vocabLevels' } })
+  const quiz = (levelId, label, extra = {}) =>
+    navigate('vocabQuiz', { source: { type: 'level', levelId }, title: `英検${label}`, returnTo: { screen: 'vocabLevels' }, ...extra })
 
   return (
     <div className="pb-6">
@@ -177,8 +181,10 @@ export function VocabLevelsScreen() {
             key={level.id}
             level={level}
             srs={srs}
+            spellingSrs={spellingSrs}
             onStudy={() => study(level.id, level.label)}
             onQuiz={() => quiz(level.id, level.label)}
+            onSpellingQuiz={() => quiz(level.id, level.label, spellingQuizParams())}
             onFields={() => navigate('vocabDecks', { levelId: level.id, view: 'fields' })}
             onCatalog={() => navigate('vocabDecks', { levelId: level.id, view: 'list' })}
           />

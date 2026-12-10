@@ -1,3 +1,4 @@
+import { spellingQuizParams } from '../lib/spellingQuiz.js'
 import { useStore } from '../store/useStore.js'
 import { getEtymologyPack, getRoot, getWord } from '../data/vocab.js'
 import { etymologyGlanceNote } from '../lib/etymologyGlance.js'
@@ -53,7 +54,8 @@ export function RootDetailScreen() {
     size: nextWords.length,
     returnTo: returnTarget,
   })
-  const quizWords = () => navigate('vocabQuiz', {
+  const quizWords = (extra = {}) => navigate('vocabQuiz', {
+    ...extra,
     source: { type: 'deck', ids: words.map((word) => word.id) },
     title: `${card.rootForm}（${card.rootMeaning}）のテスト`,
     size: Math.min(batchSize, words.length),
@@ -92,16 +94,26 @@ export function RootDetailScreen() {
               >
                 <Book size={18} /> 紐づく単語を暗記
               </Button>
-              <Button
-                full
-                variant="secondary"
-                onClick={quizWords}
-                disabled={!words.length}
-                aria-label={`${card.rootForm}に紐づく単語をテスト`}
-                data-etymology-word-quiz-action
-              >
-                <Cards size={18} /> 紐づく単語をテスト
-              </Button>
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  variant="secondary"
+                  onClick={() => quizWords()}
+                  disabled={!words.length}
+                  aria-label={`${card.rootForm}に紐づく単語の意味をテスト`}
+                  data-etymology-word-quiz-action
+                >
+                  <Cards size={18} /> 意味テスト
+                </Button>
+                <Button
+                  variant="secondary"
+                  onClick={() => quizWords(spellingQuizParams())}
+                  disabled={!words.length}
+                  aria-label={`${card.rootForm}に紐づく単語のスペルをテスト`}
+                  data-etymology-word-spelling-action
+                >
+                  <Cards size={18} /> スペルテスト
+                </Button>
+              </div>
             </div>
             <p className="text-center text-xs font-bold text-ink/50">
               暗記は、まだ覚えていない{nextWords.length}語から始めます。

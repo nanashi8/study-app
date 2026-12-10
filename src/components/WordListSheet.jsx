@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { NOTEBOOK_DOMAIN_BY_ID, notebookRefs } from '../lib/learningNotebook.js'
 import { wordBooksFromState } from '../lib/wordBooks.js'
-import { wordBookCanStudy, wordBookLaunchTarget } from '../lib/wordBookLaunch.js'
+import { wordBookCanStudy, wordBookHasSpelling, wordBookLaunchTarget } from '../lib/wordBookLaunch.js'
 import { CardSaveToggle } from './CardStudyControls.jsx'
 import { Sheet } from './Sheet.jsx'
 import {
@@ -96,7 +96,7 @@ export function WordBookStudySheet({ open, onClose, returnTo = { screen: 'vocabL
       setId: book.id,
       setTitle: book.title,
       domain: meta.id,
-      mode: canStudy ? mode : 'quiz',
+      mode: canStudy && mode === 'study' ? 'study' : 'quiz',
       count: book.ids.length,
     })
     close()
@@ -153,7 +153,7 @@ export function WordBookStudySheet({ open, onClose, returnTo = { screen: 'vocabL
                     />
                   )}
 
-                  <div className={cx('mt-2 grid gap-2', canStudy ? 'grid-cols-3' : 'grid-cols-2')}>
+                  <div className={cx('mt-2 grid gap-2', canStudy && !wordBookHasSpelling(meta.id) ? 'grid-cols-3' : 'grid-cols-2')}>
                     {canStudy && (
                       <Button size="sm" disabled={!book.ids.length} onClick={() => start(book, 'study')}>
                         暗記
@@ -165,8 +165,20 @@ export function WordBookStudySheet({ open, onClose, returnTo = { screen: 'vocabL
                       disabled={!book.ids.length}
                       onClick={() => start(book, 'quiz')}
                     >
-                      テスト
+                      {wordBookHasSpelling(meta.id) ? '意味テスト' : 'テスト'}
                     </Button>
+                    {/* 英単語と熟語・構文は、テストを意味とスペルの2つから選ぶ。 */}
+                    {wordBookHasSpelling(meta.id) && (
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        disabled={!book.ids.length}
+                        onClick={() => start(book, 'spelling')}
+                        data-spelling-quiz-entry
+                      >
+                        スペルテスト
+                      </Button>
+                    )}
                     <Button
                       size="sm"
                       variant="secondary"

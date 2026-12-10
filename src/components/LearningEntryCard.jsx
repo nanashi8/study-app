@@ -7,6 +7,7 @@ import { ArrowRight, Book, BookOpen, Cards } from './Icons.jsx'
 //   1段目：見出し（記号・題名・件数）
 //   2段目：暗記とテストの進み具合
 //   3段目：暗記／テスト（文法は参考書を読む「学習」／テスト。テストのない教材は onQuiz を渡さず、入口は1つ）
+//          英単語・熟語は onSpellingQuiz も渡し、暗記／意味テスト／スペルテストの3つにする
 //   4段目：任意の絞り込み入口／一覧を確認
 const NOTE_TONES = Object.freeze({
   muted: 'text-ink/45',
@@ -67,6 +68,9 @@ export function LearningEntryCard({
   quizAriaLabel,
   quizDisabled = false,
   onQuiz,
+  spellingQuizLabel = 'スペルテスト',
+  spellingQuizAriaLabel,
+  onSpellingQuiz,
   browseLabel,
   browseIcon,
   browseAriaLabel,
@@ -119,6 +123,8 @@ export function LearningEntryCard({
 
       {status && (
         <LearningStatusBars
+          spellingTitle={onSpellingQuiz ? 'スペルテスト' : undefined}
+          quizTitle={onSpellingQuiz ? '意味テスト' : undefined}
           progress={status}
           className="mt-3"
           compact
@@ -138,7 +144,7 @@ export function LearningEntryCard({
         </p>
       )}
 
-      <div className={cx('mt-3 grid gap-2', onQuiz ? 'grid-cols-2' : 'grid-cols-1')}>
+      <div className={cx('mt-3 grid gap-2', onQuiz && onSpellingQuiz ? 'grid-cols-3' : onQuiz ? 'grid-cols-2' : 'grid-cols-1')}>
         <Button
           variant="primary"
           size="sm"
@@ -156,7 +162,20 @@ export function LearningEntryCard({
             onClick={onQuiz}
             aria-label={quizAriaLabel}
           >
-            <Cards size={16} /> {quizLabel}
+            {/* 3つ並ぶときは絵を外し、ボタンの名前を1行に収める。 */}
+            {!onSpellingQuiz && <Cards size={16} />} {onSpellingQuiz && quizLabel === 'テスト' ? '意味テスト' : quizLabel}
+          </Button>
+        )}
+        {onQuiz && onSpellingQuiz && (
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={quizDisabled}
+            onClick={onSpellingQuiz}
+            aria-label={spellingQuizAriaLabel}
+            data-spelling-quiz-entry
+          >
+            {spellingQuizLabel}
           </Button>
         )}
       </div>

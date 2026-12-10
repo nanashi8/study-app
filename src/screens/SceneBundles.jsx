@@ -152,6 +152,7 @@ export function SceneBundlesScreen() {
         onClose={() => setOpenBundle(null)}
         onStudy={() => startBundle(openBundle, 'study')}
         onQuiz={() => startBundle(openBundle, 'quiz')}
+        onSpellingQuiz={() => startBundle(openBundle, 'spelling')}
         onRead={() => readPassage(openBundle.passageId)}
       />
     </div>

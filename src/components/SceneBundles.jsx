@@ -1,3 +1,4 @@
+import { withSpellingStatus } from '../lib/spellingQuiz.js'
 import { useMemo } from 'react'
 import { useStore } from '../store/useStore.js'
 import { getLevel } from '../data/levels.js'
@@ -68,8 +69,9 @@ function SentenceWithWord({ text, surface }) {
  * 場面の束の中身。暗記・テストへ進むボタン、束の語と本文での出方、単語帳へ入れるボタン、
  * 下端に「この長文を読む」を置く。bundle が null のあいだは何も描かない。
  */
-export function SceneBundleSheet({ bundle, onClose, onStudy, onQuiz, onRead }) {
+export function SceneBundleSheet({ bundle, onClose, onStudy, onQuiz, onSpellingQuiz, onRead }) {
   const srs = useStore((state) => state.srs)
+  const spellingSrs = useStore((state) => state.spellingSrs)
   const navigate = useStore((state) => state.navigate)
   // 束の語をまとめて、画面下部の「単語帳」で選んだ登録先に入れる（全部入っていれば外す）。
   const wordBook = useWordBookSlot((bundle?.wordIds ?? []).map(wordBookRef), {
@@ -81,7 +83,7 @@ export function SceneBundleSheet({ bundle, onClose, onStudy, onQuiz, onRead }) {
 
   const level = getLevel(passage.level)
   const total = bundle.wordIds.length
-  const status = summarizeSrsItems(bundle.wordIds, srs)
+  const status = withSpellingStatus(summarizeSrsItems(bundle.wordIds, srs), bundle.wordIds, spellingSrs, summarizeSrsItems)
 
   return (
     <>
@@ -100,12 +102,15 @@ export function SceneBundleSheet({ bundle, onClose, onStudy, onQuiz, onRead }) {
             「{passage.titleJa}」（{level.label}）の本文に出る{total}語です。暗記 → テスト → 本文の順に進めます。
           </p>
           <LearningStatusBars progress={status} compact units={{ learning: '語', quiz: '問' }} />
-          <div className="grid grid-cols-2 gap-2">
-            <Button onClick={onStudy} data-scene-bundle-study aria-label={`「${bundle.name}」の${total}語を暗記`}>
+          <div className="grid grid-cols-3 gap-2">
+            <Button size="sm" onClick={onStudy} data-scene-bundle-study aria-label={`「${bundle.name}」の${total}語を暗記`}>
               <Cards size={17} /> 暗記
             </Button>
-            <Button variant="secondary" onClick={onQuiz} data-scene-bundle-quiz aria-label={`「${bundle.name}」の${total}語をテスト`}>
-              テスト
+            <Button size="sm" variant="secondary" onClick={onQuiz} data-scene-bundle-quiz aria-label={`「${bundle.name}」の${total}語の意味をテスト`}>
+              意味テスト
+            </Button>
+            <Button size="sm" variant="secondary" onClick={onSpellingQuiz} data-scene-bundle-spelling data-spelling-quiz-entry aria-label={`「${bundle.name}」の${total}語のスペルをテスト`}>
+              スペルテスト
             </Button>
           </div>
 

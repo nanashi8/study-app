@@ -243,7 +243,7 @@ test('全50本の読解の準備で、テーマの読み方・読解ルール・
     assert.equal(params.continueTo.screen, 'basicReadingPrep')
     assert.equal(params.returnTo.params.passageId, id)
     await open('basicReadingPrep', { passageId: id })
-    await prepEntry('words').getByRole('button', { name: `${passage.titleJa}の単語をテスト` }).click()
+    await prepEntry('words').getByRole('button', { name: `${passage.titleJa}の単語の意味をテスト` }).click()
     await waitScreen('vocabQuiz')
     ;({ params } = await current())
     assert.deepEqual(params.source.ids, levelWords.map((word) => word.id), `${id}: 単語のテスト`)
@@ -268,8 +268,9 @@ test('全50本の読解の準備で、テーマの読み方・読解ルール・
     await open('basicReadingPrep', { passageId: id })
     const phraseButtons = prepEntry('phrases').getByRole('button')
     if (!levelPhrases.length) {
-      for (const name of ['暗記', 'テスト', '一覧で確認する']) {
-        assert.ok(await prepEntry('phrases').getByRole('button', { name: `${passage.titleJa}の熟語・表現を${name}` }).isDisabled(), `${id}: 熟語がないのに${name}を押せる`)
+      // テストは意味とスペルの2つ（2026-12-11、requests/2026-12-11-vocab-test-meaning-spelling.json）。
+      for (const name of ['を暗記', 'の意味をテスト', 'のスペルをテスト', 'を一覧で確認する']) {
+        assert.ok(await prepEntry('phrases').getByRole('button', { name: `${passage.titleJa}の熟語・表現${name}` }).isDisabled(), `${id}: 熟語がないのに${name}を押せる`)
       }
       assert.ok((await prepEntry('phrases').innerText()).includes('覚えておく熟語・表現はありません'))
       continue
@@ -281,7 +282,7 @@ test('全50本の読解の準備で、テーマの読み方・読解ルール・
     assert.deepEqual(params.source.items.map((item) => item.id), levelPhrases.map((phrase) => phrase.id), `${id}: 熟語の暗記`)
     assert.equal(params.continueTo.screen, 'basicReadingPrep')
     await open('basicReadingPrep', { passageId: id })
-    await prepEntry('phrases').getByRole('button', { name: `${passage.titleJa}の熟語・表現をテスト` }).click()
+    await prepEntry('phrases').getByRole('button', { name: `${passage.titleJa}の熟語・表現の意味をテスト` }).click()
     await waitScreen('phraseQuiz')
     ;({ params } = await current())
     assert.deepEqual(params.source.items.map((item) => item.id), levelPhrases.map((phrase) => phrase.id), `${id}: 熟語のテスト`)

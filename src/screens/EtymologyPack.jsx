@@ -1,3 +1,4 @@
+import { spellingQuizParams } from '../lib/spellingQuiz.js'
 import { useStore } from '../store/useStore.js'
 import { getEtymologyPack, getWord } from '../data/vocab.js'
 import { etymologyOriginFamilyMeta } from '../data/etymology-origin-families.js'
@@ -55,7 +56,8 @@ export function EtymologyPackScreen() {
     mode: 'study',
     returnTo: returnTarget,
   })
-  const quizWords = () => navigate('vocabQuiz', {
+  const quizWords = (extra = {}) => navigate('vocabQuiz', {
+    ...extra,
     source: { type: 'deck', ids: pack.studyIds },
     title: `${pack.rootForm}（${pack.rootMeaning}）に紐づく単語`,
     returnTo: returnTarget,
@@ -116,16 +118,26 @@ export function EtymologyPackScreen() {
             >
               <Book size={18} /> 紐づく単語を暗記
             </Button>
-            <Button
-              full
-              variant="secondary"
-              onClick={quizWords}
-              disabled={!words.length}
-              aria-label={`${pack.rootForm}に紐づく単語をテスト`}
-              data-etymology-word-quiz-action
-            >
-              <Cards size={18} /> 紐づく単語をテスト
-            </Button>
+            <div className="grid grid-cols-2 gap-2">
+              <Button
+                variant="secondary"
+                onClick={() => quizWords()}
+                disabled={!words.length}
+                aria-label={`${pack.rootForm}に紐づく単語の意味をテスト`}
+                data-etymology-word-quiz-action
+              >
+                <Cards size={18} /> 意味テスト
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => quizWords(spellingQuizParams())}
+                disabled={!words.length}
+                aria-label={`${pack.rootForm}に紐づく単語のスペルをテスト`}
+                data-etymology-word-spelling-action
+              >
+                <Cards size={18} /> スペルテスト
+              </Button>
+            </div>
           </div>
         </section>
 

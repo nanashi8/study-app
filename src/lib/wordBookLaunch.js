@@ -19,19 +19,26 @@ export function wordBookCanStudy(domain) {
   return NOTEBOOK_DOMAIN_BY_ID[domain]?.canStudy === true
 }
 
+/** 英単語と熟語・構文は、テストを「意味」と「スペル」の2つから選ぶ。 */
+export function wordBookHasSpelling(domain) {
+  return domain === 'vocab' || domain === 'phrases'
+}
+
 /**
- * 教材 domain の項目 ids を、mode（'study' 暗記 / 'quiz' テスト）で学ぶ画面と引数。
+ * 教材 domain の項目 ids を、mode（'study' 暗記 / 'quiz' テスト / 'spelling' スペルのテスト）で学ぶ画面と引数。
+ * spelling は英単語と熟語・構文だけ（ほかの教材では quiz と同じ）。
  * 暗記のない教材は、mode に関係なくテストの画面を返す。returnTo は、終わったあとに戻す画面。
  */
 export function wordBookLaunchTarget(domain, mode, ids, { title, returnTo } = {}) {
   if (!NOTEBOOK_DOMAIN_BY_ID[domain] || !Array.isArray(ids) || !ids.length) return null
   const study = mode === 'study' && wordBookCanStudy(domain)
   const back = returnTo ? { returnTo } : {}
+  const spelling = mode === 'spelling' && wordBookHasSpelling(domain) ? { quizType: 'spelling' } : {}
   switch (domain) {
     case 'vocab':
       return {
         screen: study ? 'vocabStudy' : 'vocabQuiz',
-        params: { source: { type: 'mylist', ids }, title, mode: study ? 'study' : 'quiz', ...back },
+        params: { source: { type: 'mylist', ids }, title, mode: study ? 'study' : 'quiz', ...spelling, ...back },
       }
     case 'phrases':
       return {
@@ -41,6 +48,7 @@ export function wordBookLaunchTarget(domain, mode, ids, { title, returnTo } = {}
           title,
           ...(study ? { mode: 'study' } : {}),
           engine: 'phrase',
+          ...spelling,
           ...back,
         },
       }

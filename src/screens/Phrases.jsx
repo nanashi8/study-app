@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { spellingQuizParams, withSpellingStatus } from '../lib/spellingQuiz.js'
 import { todayIndex, useScreenParam, useStore } from '../store/useStore.js'
 import { ChooserTile, ChooserTiles, ReviewTodayRow, TodayCard, WordBookTile } from '../components/ContentTop.jsx'
 import { contentReviewSummary, reviewTargetItems } from '../lib/contentReview.js'
@@ -75,6 +76,7 @@ const FEATURED_IDIOM_FORM_OPTIONS = Object.freeze(
 export function PhrasesScreen() {
   const navigate = useStore((s) => s.navigate)
   const srs = useStore((s) => s.srs)
+  const spellingSrs = useStore((s) => s.spellingSrs)
   // 種類・表示・絞り込みは params に置き、暗記・テストや別の画面から戻ったときも同じ見え方から続ける。
   const [kind, setKind] = useScreenParam('kind', readKind)
   const [view, setView] = useScreenParam('view', readListView)
@@ -127,7 +129,7 @@ export function PhrasesScreen() {
     selectedFamily?.title,
     meta.label,
   ].filter(Boolean).join(' ')
-  const status = summarizeSrsItems(items, srs)
+  const status = withSpellingStatus(summarizeSrsItems(items, srs), items, spellingSrs, summarizeSrsItems)
   const dueItems = items.filter((item) => srs[item.id]?.due <= todayIndex())
   const due = dueItems.length
 
@@ -148,12 +150,13 @@ export function PhrasesScreen() {
     ...selectedFormParams,
     returnTo: returnTarget,
   })
-  const quiz = () => navigate('phraseQuiz', {
+  const quiz = (extra = {}) => navigate('phraseQuiz', {
     source: selectedSource,
     title: selectedTitle,
     engine: 'phrase',
     ...selectedFormParams,
     returnTo: returnTarget,
+    ...extra,
   })
   const reviewDue = () =>
     navigate('phraseStudy', {
@@ -166,11 +169,12 @@ export function PhrasesScreen() {
     })
 
   // 入口カード（全範囲・級別）からそのまま暗記・テストを始める。
-  const startScope = ({ levelId, title, asQuiz = false }) =>
+  const startScope = ({ levelId, title, asQuiz = false, spelling = false }) =>
     navigate(asQuiz ? 'phraseQuiz' : 'phraseStudy', {
       source: { type: 'phrase', kind, ...(levelId ? { levelId } : {}) },
       title,
       ...(asQuiz ? {} : { mode: 'study' }),
+      ...(asQuiz && spelling ? spellingQuizParams() : {}),
       engine: 'phrase',
       returnTo: returnTarget,
     })
@@ -271,7 +275,7 @@ export function PhrasesScreen() {
           chip={<Chip color={meta.color}>全7級</Chip>}
           subtitle={meta.desc}
           countLabel={`全${PHRASE_COUNTS[kind].toLocaleString('ja-JP')}項目`}
-          status={summarizeSrsItems(kindItems, srs)}
+          status={withSpellingStatus(summarizeSrsItems(kindItems, srs), kindItems, spellingSrs, summarizeSrsItems)}
           units={{ learning: '項目', quiz: '問' }}
           note={kindDueItems.length > 0
             ? `復習が必要 ${kindDueItems.length}項目`
@@ -279,8 +283,10 @@ export function PhrasesScreen() {
           noteTone={kindDueItems.length > 0 ? 'alert' : 'muted'}
           studyAriaLabel={`${meta.label}の全範囲を暗記`}
           onStudy={() => startScope({ title: `${meta.label}・全範囲` })}
-          quizAriaLabel={`${meta.label}の全範囲をテスト`}
+          quizAriaLabel={`${meta.label}の全範囲の意味をテスト`}
           onQuiz={() => startScope({ title: `${meta.label}・全範囲`, asQuiz: true })}
+          spellingQuizAriaLabel={`${meta.label}の全範囲のスペルをテスト`}
+          onSpellingQuiz={() => startScope({ title: `${meta.label}・全範囲`, asQuiz: true, spelling: true })}
           catalogLabel="一覧を確認"
           catalogAriaLabel={`${meta.label}の全項目を一覧で確認する`}
           onCatalog={() => openCatalog('all')}
@@ -300,7 +306,7 @@ export function PhrasesScreen() {
               chip={<Chip color={level.color}>{level.cefr}</Chip>}
               subtitle={level.sub}
               countLabel={`全${levelItems.length}項目`}
-              status={summarizeSrsItems(levelItems, srs)}
+              status={withSpellingStatus(summarizeSrsItems(levelItems, srs), levelItems, spellingSrs, summarizeSrsItems)}
               units={{ learning: '項目', quiz: '問' }}
               note={levelDue > 0 ? `復習が必要 ${levelDue}項目` : '次の復習日まで待つ'}
               noteTone={levelDue > 0 ? 'alert' : 'muted'}
@@ -311,11 +317,18 @@ export function PhrasesScreen() {
                 title: `英検${level.label} ${meta.label}`,
               })}
               quizDisabled={!levelItems.length}
-              quizAriaLabel={`英検${level.label}の${meta.label}をテスト`}
+              quizAriaLabel={`英検${level.label}の${meta.label}の意味をテスト`}
               onQuiz={() => startScope({
                 levelId: level.id,
                 title: `英検${level.label} ${meta.label}`,
                 asQuiz: true,
+              })}
+              spellingQuizAriaLabel={`英検${level.label}の${meta.label}のスペルをテスト`}
+              onSpellingQuiz={() => startScope({
+                levelId: level.id,
+                title: `英検${level.label} ${meta.label}`,
+                asQuiz: true,
+                spelling: true,
               })}
               catalogLabel="一覧を確認"
               catalogAriaLabel={`英検${level.label}の${meta.label}を一覧で確認する`}
@@ -549,9 +562,10 @@ export function PhrasesScreen() {
             <div className="text-right text-xs font-bold text-ink/45">全{items.length}項目</div>
           </div>
           <LearningStatusBars progress={status} className="mt-3" compact units={{ learning: '項目', quiz: '問' }} />
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <Button onClick={study} disabled={!items.length}><Book size={16} /> 暗記</Button>
-            <Button variant="secondary" onClick={quiz} disabled={!items.length}><Cards size={16} /> テスト</Button>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            <Button size="sm" onClick={study} disabled={!items.length}><Book size={16} /> 暗記</Button>
+            <Button size="sm" variant="secondary" onClick={() => quiz()} disabled={!items.length}>意味テスト</Button>
+            <Button size="sm" variant="secondary" onClick={() => quiz(spellingQuizParams())} disabled={!items.length} data-spelling-quiz-entry>スペルテスト</Button>
           </div>
           {due > 0 && (
             <Button full variant="hint" className="mt-2" onClick={reviewDue}>

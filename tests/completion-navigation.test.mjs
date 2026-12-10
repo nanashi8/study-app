@@ -125,9 +125,10 @@ test('親階層へ直接戻す13画面はnavigateで履歴を積み直さない'
   assert.deepEqual(remaining.map(({ path }) => path), [])
 })
 
-test('共通結果画面へ到達する全7実装は明示した戻り先を引き継ぐ', () => {
+test('共通結果画面へ到達する全8実装は明示した戻り先を引き継ぐ', () => {
   const producers = screenSources().filter(({ source }) => source.includes("navigate('sessionResult'"))
-  assert.equal(producers.length, 7, '結果画面の生成元が増えたら戻り先監査も更新してください')
+  // 2026-12-11、英単語・熟語のスペルのテスト（screens/SpellingQuiz.jsx）で 7 から 8（requests/2026-12-11-vocab-test-meaning-spelling.json）。
+  assert.equal(producers.length, 8, '結果画面の生成元が増えたら戻り先監査も更新してください')
 
   for (const { path, source } of producers) {
     const start = source.indexOf("navigate('sessionResult'")

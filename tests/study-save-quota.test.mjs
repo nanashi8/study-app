@@ -221,6 +221,8 @@ test('記録を書くストアの全操作が、保存に失敗しても例外�
   const actions = [
     ['review', () => { receipt = state().review(word.id, 'remembered', 'vocab') }, 'srs'],
     ['reviseReview', () => { receipt = state().reviseReview(receipt, 'forgot') }, 'srs'],
+    // 英単語・熟語のスペルのテストの答え（2026-12-11、requests/2026-12-11-vocab-test-meaning-spelling.json）。
+    ['reviewSpelling', () => state().reviewSpelling(word.id, 'correct', 'vocab'), 'spellingSrs'],
     ['reviewEtymology', () => state().reviewEtymology('pack-test', 'remembered'), 'etymologySrs'],
     ['reviewKoten', () => state().reviewKoten(koten.id, 'remembered'), 'kotenSrs'],
     ['reviewKotenGrammar', () => state().reviewKotenGrammar('kg-test', 'correct'), 'kotenGrammarSrs'],

@@ -143,11 +143,11 @@ export function sceneBundleExamples(bundle) {
 }
 
 /**
- * 束の暗記（mode: 'study'）・テスト（'quiz'）を開く画面と引数。
+ * 束の暗記（mode: 'study'）・意味のテスト（'quiz'）・スペルのテスト（'spelling'）を開く画面と引数。
  * continueTo は結果画面の「次へ」の行き先、returnTo は途中でやめたときの戻り先。
  */
 export function sceneBundleLaunch(bundle, mode, { continueTo, returnTo } = {}) {
-  const quiz = mode === 'quiz'
+  const quiz = mode === 'quiz' || mode === 'spelling'
   const passage = getPassage(bundle.passageId)
   return {
     screen: quiz ? 'vocabQuiz' : 'vocabStudy',
@@ -156,6 +156,7 @@ export function sceneBundleLaunch(bundle, mode, { continueTo, returnTo } = {}) {
       size: bundle.wordIds.length,
       title: `${passage?.titleJa ?? '場面の束'}・${bundle.name}`,
       ...(quiz ? {} : { mode: 'study' }),
+      ...(mode === 'spelling' ? { quizType: 'spelling' } : {}),
       ...(continueTo ? { continueTo } : {}),
       ...(returnTo ? { returnTo } : {}),
     },

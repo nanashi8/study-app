@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { SpellingQuizScreen } from './SpellingQuiz.jsx'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import {
@@ -61,7 +62,15 @@ function streaksFromLog(log) {
   return { streak, wrongStreak, lastAnswer: log.at(-1) ?? null }
 }
 
+// テストは「意味」と「スペル」の2つ。入口で選んだ方（params.quizType）を開く。
 export function PhraseQuizScreen() {
+  const quizType = useStore((state) => state.params.quizType)
+  return quizType === 'spelling'
+    ? <SpellingQuizScreen engine="phrase" />
+    : <PhraseQuizMeaningScreen />
+}
+
+function PhraseQuizMeaningScreen() {
   const params = useStore((state) => state.params)
   const navigate = useStore((state) => state.navigate)
   const returnTo = useStore((state) => state.returnTo)

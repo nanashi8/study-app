@@ -503,7 +503,7 @@ test('全画面共通の読み上げ再生パネルに6操作を一つずつ備�
   assert.match(speakButton, /visibleSpeechButtons/)
 })
 
-test('読み上げを持つ全32 UIモジュールが共通プレイヤー経由になる', () => {
+test('読み上げを持つ全33 UIモジュールが共通プレイヤー経由になる', () => {
   const files = ['components', 'screens'].flatMap((directory) =>
     readdirSync(new URL(`../src/${directory}/`, import.meta.url))
       .filter((filename) => filename.endsWith('.jsx'))
@@ -528,8 +528,10 @@ test('読み上げを持つ全32 UIモジュールが共通プレイヤー経由
   // 2026-11-26、変化形の欄（WordInflections.jsx）に形ごとの発音ボタンを置いて 32（requests/2026-11-26-inflection-speech-and-quiz.json）。
   // 2026-12-07、一文の構文解説の窓（ReadingSentenceDetail.jsx）をなくし、本文の4段の部品（LayeredReadingText.jsx）が語・熟語を読むので 32 のまま
   // （requests/2026-12-07-reading-layered-views.json）。
-  assert.equal(speechUi.length, 32)
-  assert.equal(screenCount, 16)
+  // 2026-12-11、スペルのテスト（screens/SpellingQuiz.jsx）の答え合わせの発音ボタンで 33、画面は 17
+  // （requests/2026-12-11-vocab-test-meaning-spelling.json）。
+  assert.equal(speechUi.length, 33)
+  assert.equal(screenCount, 17)
   assert.ok(speechUi.some(({ path }) => path === 'components/WordStudyCard.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'components/PhraseStudyCard.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'components/CustomCardItems.jsx'))
