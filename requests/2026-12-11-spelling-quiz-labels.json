@@ -7,7 +7,7 @@
   "sessions": [
     "016575fc-6f23-417a-b037-8889bc1c5458"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "labels-meaning-spelling",
@@ -16,5 +16,8 @@
       "check": "node --test tests/spelling-quiz-entrances.test.mjs",
       "status": "done"
     }
+  ],
+  "shipped": [
+    "f7f435c2（公開の処理まで確かめた）"
   ]
 }
