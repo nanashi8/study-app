@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-10-audit-lock-queue",
+  "title": "複数セッションの監査・テストの順番待ちを減らす：機械全体の順番を重いテストだけにし（A）、順番を並んだ順にして何番目か・見込みの待ち時間を出す（B）",
+  "asked": [
+    "同じプロジェクトで複数セッションを依頼すると監査やテスト等でぶつかって遅延している気がするが状況を報告して、対応策を考えなさい。",
+    "推奨される方法で直しなさい。"
+  ],
+  "sessions": [
+    "e44c4242-291c-47b8-98bd-0c146b7ef1b6"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "lock-heavy-only",
+      "text": "全教材監査は最初に機械全体の順番を取らない。テストの道具（run-tests）は軽いテストの組を順番なしで流し、重いテスト（ブラウザ・開発サーバー）を実際に流すときだけ順番を取る。check:content・vite build・audit:dist・台帳の段は順番を待たない",
+      "population": "全教材監査の全7段（テスト・check:content・vite build・audit:dist・git diff --check・台帳の書き直し・台帳の確認）と、テストの2つの組（軽い・重い）",
+      "check": "node --test tests/test-lock-queue.test.mjs",
+      "status": "done",
+      "progress": "全監査の全7段のうち、順番を取りうるのはテストの段だけ（scripts/ の中で順番を取る道具は run-tests・preload・lock の3つだけ）。テストの2つの組のうち、軽い組は順番なしで流れ、重い組は控えで済まずに流すものがあるときだけ順番を取る（ほかの処理が順番を持つ中で、軽いテストだけの組は待たずに通過・重いテストは軽いテストのあとで待つことを確かめた）"
+    },
+    {
+      "id": "lock-fifo",
+      "text": "順番は並んだ順に渡し（後から来た処理が追い越さない）、待っている側に何番目か・前に並んでいるもの・見込みの待ち時間を出す。消えた処理の札は取り除く",
+      "population": "機械全体の順番を取るすべての処理（全教材監査の重いテスト・run-tests・commit と push の前の確認の重いテスト）",
+      "check": "node --test tests/test-lock-queue.test.mjs tests/no-process-exit.test.mjs",
+      "status": "done",
+      "progress": "順番を取る3つの入口（run-tests の重いテスト・確認の重いテスト・lock の関数）すべてが同じ札の並びを通る。5つの処理が並んで、5つとも並んだ順に始まった。消えた処理の札は取り除き、待つ側には何番目か・持っている処理・前に並ぶもの・控えから出した見込みの待ち時間を出す"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この変更のコミット",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

@@ -24,7 +24,7 @@ const TESTS = {
 
 function makeRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'study-app-audit-speed-'))
-  made.push(dir, `${dir}-cache`, `${dir}-lock`)
+  made.push(dir, `${dir}-cache`, `${dir}-lock`, `${dir}-lock.queue`, `${dir}-lock.stats.json`)
   for (const path of ['tests', 'data', 'listed', 'scripts/test-cache']) mkdirSync(join(dir, path), { recursive: true })
   copyFileSync('scripts/run-tests.mjs', join(dir, 'scripts/run-tests.mjs'))
   for (const name of readdirSync('scripts/test-cache')) copyFileSync(`scripts/test-cache/${name}`, join(dir, 'scripts/test-cache', name))
@@ -328,9 +328,12 @@ test('持ち主の処理が消えた順番は取り上げる', async () => {
 
 // commit と push の前の確認は、最初に順番を取らず、確認のテストが控えで済まずに流れるときだけ、そのテストが順番を取る
 // （2026-12-08、控えで済む確認がほかのセッションの全教材監査を最長54分待っていた。requests/2026-12-08-audit-commit-speed.json）。
-test('全監査は段ごとの時間を出し、全監査・テスト、commit と push の前の確認で実際に流すテストは順番を待つ', () => {
-  assert.match(readFileSync('scripts/record-content-audit.mjs', 'utf8'), /acquireTestLock\('全教材監査'\)[\s\S]*⏱ 全教材監査の時間/)
-  assert.match(readFileSync('scripts/run-tests.mjs', 'utf8'), /acquireTestLock\('テスト'\)\n  const env = \{/)
+// 2026-12-10、全監査も最初に順番を取らない。テストの道具が重いテストを実際に流すときだけ取る（requests/2026-12-10-audit-lock-queue.json）。
+test('全監査は段ごとの時間を出し、最初に順番を取らない。テストは重いテストを実際に流すときだけ、commit と push の前の確認で実際に流す重いテストは順番を待つ', () => {
+  const audit = readFileSync('scripts/record-content-audit.mjs', 'utf8')
+  assert.match(audit, /⏱ 全教材監査の時間/)
+  assert.doesNotMatch(audit, /acquireTestLock\(/)
+  assert.match(readFileSync('scripts/run-tests.mjs', 'utf8'), /let status = await run\('light'[\s\S]*heavyWillRun\(heavy, full\) \? acquireTestLock\('重いテスト'\)/)
   assert.doesNotMatch(readFileSync('scripts/check-requests.mjs', 'utf8'), /acquireTestLock\(/)
   assert.match(readFileSync('scripts/test-cache/preload.mjs', 'utf8'), /appendMiss\(MISS_LOG, owner, verdict\.reason\)\n    \}\n[\s\S]{0,400}if \(!process\.env\[LOCK_HELD_ENV\] && HEAVY_TEST\.test\(source\)\) acquireTestLock\(/)
 })

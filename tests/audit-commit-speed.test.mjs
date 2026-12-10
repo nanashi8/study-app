@@ -138,7 +138,7 @@ test('commit・push の前の確認のテストは、控えで済むときと軽
     assert.equal(hit.status, 0, hit.stderr)
     assert.ok(Date.now() - started < 15_000, `控えで済むのに ${Date.now() - started}ms かかった`)
     assert.match(readFileSync(join(root, 'hits'), 'utf8'), /tests\/a\.test\.mjs/)
-    assert.doesNotMatch(`${hit.stdout}${hit.stderr}`, /ほかのテストが終わるのを待っています/)
+    assert.doesNotMatch(`${hit.stdout}${hit.stderr}`, /順番待ち/)
     // テストを変えると流すことになり、順番を待つ（3秒で打ち切って、待っていたことを確かめる）。
     // 軽いテスト（ブラウザも開発サーバーも使わない）は、控えがなくて流すときも待たない。
     const light = runCheck(root, 15_000, 'tests/light.test.mjs')
@@ -147,7 +147,7 @@ test('commit・push の前の確認のテストは、控えで済むときと軽
     writeFileSync(join(root, 'tests', 'a.test.mjs'), "// playwright を使う重いテストの代わり\nimport test from 'node:test'\ntest('a2', () => {})\n")
     const miss = runCheck(root, 3_000)
     assert.notEqual(miss.status, 0)
-    assert.match(`${miss.stdout}${miss.stderr}`, /ほかのテストが終わるのを待っています（ほかのセッションの全教材監査/)
+    assert.match(`${miss.stdout}${miss.stderr}`, /⏳ 順番待ち：1番目（前に 1件）・いま持っている処理：ほかのセッションの全教材監査/)
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

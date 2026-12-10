@@ -7,8 +7,9 @@ import { homedir, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { envMs, runWithDeadline, stallWatcher } from './test-cache/deadline.mjs'
-import { acquireTestLock, HEAVY_TEST } from './test-cache/lock.mjs'
-import { lastDurationMs, missSummary } from './test-cache/store.mjs'
+import { acquireTestLock, HEAVY_TEST, LOCK_HELD_ENV } from './test-cache/lock.mjs'
+import { currentRecord, envSignature, evaluateRecord, lastDurationMs, missSummary } from './test-cache/store.mjs'
+import { treeState } from './test-cache/tree.mjs'
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const PRELOAD = join(ROOT, 'scripts/test-cache/preload.mjs')
@@ -88,15 +89,21 @@ async function run(group, files, concurrency, env) {
   return statuses.find((status) => status !== 0) ?? 0
 }
 
+/** 重いテストのうち、控えで済まずに実際に流すものがあるか（--full なら必ず流す）。 */
+export function heavyWillRun(files, full, root = ROOT, cacheDir = CACHE_DIR) {
+  if (full) return true
+  const signature = envSignature(root)
+  const now = Date.now()
+  let state
+  return files.some((file) => !evaluateRecord({ root, record: currentRecord(cacheDir, file), signature, now, state: () => (state ??= treeState(root)) }).hit)
+}
+
 async function main() {
   const full = process.argv.includes('--full')
   const { light, heavy } = testGroups()
   const logDir = mkdtempSync(join(tmpdir(), 'study-app-test-run-'))
   const hitLog = join(logDir, 'hits')
   const missLog = join(logDir, 'misses')
-  // ほかのセッションのテストと重ねない（メモリが足りなくなって両方遅れる）。全監査の中から呼ばれたときは待たない。
-  // 子に渡す環境を作る前に取る（子のテストが呼ぶ run-tests が、この順番を待たないように）。
-  acquireTestLock('テスト')
   const env = {
     ...process.env,
     NODE_OPTIONS: [process.env.NODE_OPTIONS, `--import=${pathToFileURL(PRELOAD).href}`].filter(Boolean).join(' '),
@@ -107,8 +114,20 @@ async function main() {
     AUDIT_TEST_MISS_LOG: missLog,
   }
   const startedAt = Date.now()
+  // 軽いテストの組は、機械全体の順番を待たずに流す（ほかのセッションの全監査と並べて流してよい。メモリを多く使うのは重いテスト）。
+  // 2026-12-10、全監査が最初から順番を持ち、軽いテストまで待たせていた（62回の待ちで合計755分。scripts/test-cache/lock.mjs）。
   let status = await run('light', light, LIGHT_CONCURRENCY, env)
-  if (status === 0) status = await run('heavy', heavy, HEAVY_CONCURRENCY, env)
+  if (status === 0 && heavy.length) {
+    // 重いテストの組は、実際に流すものがあるときだけ順番を取る（ほかのセッションの重いテストと重ねない）。全部が控えで済むなら待たない。
+    // 順番を取ったら、子の重いテストは同じ順番の中で動く（LOCK_HELD_ENV）。取らなかったときに途中で控えが外れたテストは、
+    // そのテストが自分で順番を取る（scripts/test-cache/preload.mjs）。
+    const release = heavyWillRun(heavy, full) ? acquireTestLock('重いテスト') : () => {}
+    try {
+      status = await run('heavy', heavy, HEAVY_CONCURRENCY, { ...env, ...(process.env[LOCK_HELD_ENV] ? { [LOCK_HELD_ENV]: '1' } : {}) })
+    } finally {
+      release()
+    }
+  }
   const hits = existsSync(hitLog) ? readFileSync(hitLog, 'utf8').trim().split('\n').filter(Boolean).length : 0
   const misses = missSummary(missLog)
   rmSync(logDir, { recursive: true, force: true })

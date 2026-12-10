@@ -1,0 +1,157 @@
+// 複数セッションの監査・テストの順番待ちを減らす（requests/2026-12-10-audit-lock-queue.json）。
+// 2026-12-10、全教材監査が最初から最後まで機械全体の順番を持ち、軽いテストや check:content まで待たせていた
+// （残っていた記録で62回の待ち・合計755分・最長78分）。順番も早い者勝ちで、後から来たものが追い越せた。
+//   A：全監査は最初に順番を取らず、テストの道具（run-tests.mjs）が重いテストを実際に流すときだけ取る。
+//   B：順番は並んだ順に渡し、待つ側に何番目か・前に並ぶもの・見込みの待ち時間を出す。
+import assert from 'node:assert/strict'
+import { spawn, spawnSync } from 'node:child_process'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { after, test } from 'node:test'
+import { pathToFileURL } from 'node:url'
+import { AUDIT_STEPS } from '../scripts/record-content-audit.mjs'
+import { liveTickets, queueDir, statsKind, waitLine } from '../scripts/test-cache/lock.mjs'
+
+const made = []
+after(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
+const temp = () => {
+  const dir = mkdtempSync(join(tmpdir(), 'study-app-lock-queue-'))
+  made.push(dir)
+  return dir
+}
+const LOCK = pathToFileURL('scripts/test-cache/lock.mjs').href
+const cleanEnv = (extra) => {
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(AUDIT_TEST_|NODE_OPTIONS$|NODE_TEST_)/.test(key)))
+  delete env.STUDY_APP_TEST_LOCK_HELD
+  return { ...env, STUDY_APP_TEST_LOCK_POLL_MS: '100', ...extra }
+}
+
+// 順番を取って holdMs 持つ処理。取った時刻と手放した時刻を出す。
+const holder = (lockDir, label, holdMs) => new Promise((resolve) => {
+  const child = spawn(process.execPath, ['--input-type=module', '-e', `
+import { acquireTestLock } from ${JSON.stringify(LOCK)}
+const release = acquireTestLock(${JSON.stringify(label)}, { log: (line) => console.error(line) })
+console.log('start', Date.now())
+await new Promise((done) => setTimeout(done, ${holdMs}))
+console.log('end', Date.now())
+release()
+`], { env: cleanEnv({ STUDY_APP_TEST_LOCK_DIR: lockDir }) })
+  let out = ''
+  let err = ''
+  child.stdout.on('data', (chunk) => { out += chunk })
+  child.stderr.on('data', (chunk) => { err += chunk })
+  child.on('close', () => resolve({ label, ...Object.fromEntries(out.trim().split('\n').map((line) => line.split(' ')).map(([kind, at]) => [kind, Number(at)])), err }))
+})
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+test('B：順番は並んだ順に渡る（後から並んだ処理が追い越さない）', async () => {
+  const lockDir = join(temp(), 'lock')
+  const first = holder(lockDir, '先に持つ', 1200)
+  await wait(400)
+  const waiting = []
+  for (const label of ['一つ目', '二つ目', '三つ目', '四つ目']) {
+    waiting.push(holder(lockDir, label, 80))
+    await wait(120)
+  }
+  const results = [await first, ...(await Promise.all(waiting))]
+  for (let index = 1; index < results.length; index++) {
+    assert.ok(results[index].start >= results[index - 1].end, `${results[index].label} が ${results[index - 1].label} より先に始まった：${JSON.stringify(results)}`)
+  }
+  // 待った処理は、何番目か・持っている処理を出す。
+  assert.match(results[2].err, /⏳ 順番待ち：[23]番目（前に [23]件）・いま持っている処理：/)
+  assert.match(results[4].err, /前に並ぶもの：/)
+  // 終わったら札は残らない。
+  assert.ok(!existsSync(queueDir(lockDir)), '並ぶ札のフォルダが残った')
+  // 持った時間の控えが、種類ごとに残る（次に待つ処理の見込みに使う）。
+  const stats = JSON.parse(readFileSync(`${lockDir}.stats.json`, 'utf8'))
+  assert.ok(stats['先に持つ']?.[0] >= 1000, JSON.stringify(stats))
+})
+
+test('B：消えた処理の札は取り除き、その札を待たない', async () => {
+  const lockDir = join(temp(), 'lock')
+  mkdirSync(queueDir(lockDir), { recursive: true })
+  writeFileSync(join(queueDir(lockDir), '000000000000001-00999999.json'), JSON.stringify({ pid: 999_999, label: '消えた処理', cwd: '/', at: Date.now() }))
+  const started = Date.now()
+  const result = await holder(lockDir, '後から', 10)
+  assert.ok(result.start - started < 5000, '消えた処理の札を待った')
+  assert.deepEqual(liveTickets(lockDir), [])
+})
+
+test('B：待つ側の1行は、何番目か・前に並ぶもの・控えから出した見込みの待ち時間を出す', () => {
+  const now = 10 * 60 * 1000
+  const stats = { 重いテスト: [6 * 60 * 1000, 8 * 60 * 1000], 確認のテスト: [60 * 1000] }
+  const owner = { label: '重いテスト', cwd: '/clone', at: now - 3 * 60 * 1000 }
+  const line = waitLine({ owner, ahead: [{ label: '重いテスト' }, { label: '確認のテスト tests/x.test.mjs' }], stats, now, waitedMs: 30_000 })
+  // 持っている処理の残り 7-3=4分、前の2つ 7分＋1分 → あと約12分。
+  assert.match(line, /3番目（前に 3件）/)
+  assert.match(line, /いま持っている処理：重いテスト・\/clone・3分前から/)
+  assert.match(line, /前に並ぶもの：重いテスト、確認のテスト tests\/x\.test\.mjs/)
+  assert.match(line, /見込みの待ち時間：あと約12分/)
+  assert.match(waitLine({ owner: { label: '初めての処理', cwd: '/', at: now }, ahead: [], stats, now }), /見込みの待ち時間：控えがなく不明/)
+  assert.equal(statsKind('確認のテスト tests/a.test.mjs'), '確認のテスト')
+})
+
+// テストの道具を写した小さなリポジトリ（tests/audit-speed.test.mjs と同じ作り）。
+// 控え（cache）と順番（lock）は、リポジトリの外の同じ使い捨てのフォルダに置く。
+function makeRepo(tests) {
+  const dir = join(temp(), 'repo')
+  for (const path of ['tests', 'scripts/test-cache']) mkdirSync(join(dir, path), { recursive: true })
+  copyFileSync('scripts/run-tests.mjs', join(dir, 'scripts/run-tests.mjs'))
+  for (const name of readdirSync('scripts/test-cache')) copyFileSync(`scripts/test-cache/${name}`, join(dir, 'scripts/test-cache', name))
+  for (const [name, body] of Object.entries(tests)) writeFileSync(join(dir, 'tests', name), body)
+  writeFileSync(join(dir, 'package-lock.json'), '{}')
+  return dir
+}
+const holdLock = (lockDir) => {
+  mkdirSync(lockDir, { recursive: true })
+  // 生きている処理（このテスト）が順番を持っている形にする。
+  writeFileSync(join(lockDir, 'owner.json'), JSON.stringify({ pid: process.pid, label: 'ほかのセッションの重いテスト', cwd: '/other', at: Date.now() }))
+}
+const tmpFor = (dir) => {
+  const path = join(dir, '..', 'tmp')
+  mkdirSync(path, { recursive: true })
+  return path
+}
+const runTests = (dir, timeout) => spawnSync(process.execPath, ['scripts/run-tests.mjs'], {
+  cwd: dir,
+  encoding: 'utf8',
+  timeout,
+  // 時間切れで止めた run-tests は、自分の一時フォルダ（記録）を消せない。使い捨てのフォルダの中を一時フォルダにする。
+  env: cleanEnv({ AUDIT_TEST_CACHE_DIR: join(dir, '..', 'cache'), STUDY_APP_TEST_LOCK_DIR: join(dir, '..', 'lock'), TMPDIR: `${tmpFor(dir)}/` }),
+})
+const LIGHT = `import { test } from 'node:test'; test('軽い', () => {})`
+// 重いテストの印（vite の build の呼び出し）。読んだものが分からないので、git のリポジトリでなければ毎回流す。
+// このファイル自体が重いテストに数えられないよう、印は分けて書く。
+const HEAVY = `import { test } from 'node:test'; const build = () => {}; test('重い', () => { build` + `({ }) })`
+
+test('A：ほかの処理が順番を持っていても、軽いテストだけのテストの組は待たずに流れる', () => {
+  const dir = makeRepo({ 'light-a.test.mjs': LIGHT, 'light-b.test.mjs': LIGHT })
+  holdLock(join(dir, '..', 'lock'))
+  const result = runTests(dir, 60_000)
+  assert.equal(result.status, 0, result.stdout + result.stderr)
+  assert.match(result.stdout, /2 ファイルのうち 2 ファイルを流した/)
+  assert.doesNotMatch(result.stderr, /順番待ち/)
+})
+
+test('A：重いテストを実際に流すときは、軽いテストを流してから順番を待つ', () => {
+  const dir = makeRepo({ 'light-a.test.mjs': LIGHT, 'heavy.test.mjs': HEAVY })
+  holdLock(join(dir, '..', 'lock'))
+  const result = runTests(dir, 8000)
+  // 順番を持つ処理が手放さないので、時間切れで止める。その前に軽いテストは流れていて、重いテストの順番を待っていた。
+  assert.equal(result.status, null, result.stdout + result.stderr)
+  assert.match(result.stdout, /✔ 軽い/)
+  assert.doesNotMatch(result.stdout, /✔ 重い/)
+  assert.match(result.stderr, /⏳ 順番待ち：1番目（前に 1件）・いま持っている処理：ほかのセッションの重いテスト/)
+})
+
+test('A：全教材監査は最初に順番を取らず、テスト以外の段（check:content・ビルド・台帳）は順番を待たない', () => {
+  const source = readFileSync('scripts/record-content-audit.mjs', 'utf8')
+  assert.doesNotMatch(source, /acquireTestLock/)
+  // 全7段のうち、順番を取りうるのはテストの段（run-tests.mjs と、その子のテストに読み込む preload.mjs）だけ。
+  // check:content・audit:dist・台帳の段が呼ぶ scripts/ の道具は、どれも順番を取らない。
+  assert.equal(AUDIT_STEPS.length, 7)
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)])
+  const lockers = walk('scripts').filter((file) => /\.m?js$/.test(file) && /acquireTestLock\(/.test(readFileSync(file, 'utf8'))).sort()
+  assert.deepEqual(lockers, ['scripts/run-tests.mjs', 'scripts/test-cache/lock.mjs', 'scripts/test-cache/preload.mjs'])
+})

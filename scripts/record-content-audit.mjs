@@ -3,7 +3,6 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { envMs, runWithDeadline, TIMED_OUT_STATUS } from './test-cache/deadline.mjs'
-import { acquireTestLock } from './test-cache/lock.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
@@ -27,8 +26,9 @@ export const AUDIT_STEPS = [
 ]
 
 async function main() {
-  // 機械全体で1つずつ流す（scripts/test-cache/lock.mjs）。段ごとの時間を最後にまとめて出す。
-  acquireTestLock('全教材監査')
+  // 最初に機械全体の順番を取らない。順番を取るのは、テストの段（run-tests.mjs）が重いテストを実際に流すときだけ。
+  // check:content・ビルド・台帳の段は、ほかのセッションの監査と並べて流す（2026-12-10、全監査が最初から順番を持ち、
+  // 62回の待ちで合計755分・最長78分待っていた。scripts/test-cache/lock.mjs）。段ごとの時間を最後にまとめて出す。
   const auditStartedAt = Date.now()
   const timings = []
   const elapsed = (from) => `${Math.round((Date.now() - from) / 1000)}秒`
