@@ -7,7 +7,7 @@
   "sessions": [
     "d8c604a5-b78a-48e2-869f-a7aac7790a90"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "such-as-paren",
@@ -23,5 +23,7 @@
       "check": "node --test tests/discourse-markers-screen.test.mjs",
       "status": "done"
     }
-  ]
+  ],
+  "closedAt": "2026-12-11",
+  "result": "539f807d で公開（such as 11か所を such as から例の終わりまで（ ）、二重下線を語の下の線にして役割の線・札と重ならない）"
 }
