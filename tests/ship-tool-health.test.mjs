@@ -57,7 +57,7 @@ test('公開の道具の終わり方は、どれも記録の種類を持ち、�
   for (const [, message] of calls.filter(([, , kind]) => !kind)) {
     assert.match(message, /commit の前の確認が通らない|全教材監査が通らない/, `種類のない fail：${message}`)
   }
-  for (const message of ['clone できない', 'clone へ移れない', '作業ツリーへ戻れない', 'npm ci が通らない', '3回やり直しても push できない', '監査が渡していないファイルを変えた']) {
+  for (const message of ['clone できない', 'clone へ移れない', '作業ツリーへ戻れない', 'npm ci が通らない', '\\$\\{ATTEMPTS\\}回やり直しても push できない', '監査が渡していないファイルを変えた']) {
     assert.match(source, new RegExp(`fail "${message}[^"]*"[^\\n]* tool`), message)
   }
   assert.match(source, /record success "公開まで通った"/)
@@ -195,4 +195,65 @@ test('重ねてぶつかったら、この機械が前に公開した版を元�
   const source = readFileSync('scripts/ship-from-clone.sh', 'utf8')
   assert.match(source, /if ! git merge-file -q "\$merged" "\$best" "\$file"; then[\s\S]*tool-health\.mjs" --shipped "\$file"[\s\S]*git merge-file -q "\$merged" "\$best" "\$file"; then retried=1; break 2; fi[\s\S]*fail "\$file は作業ツリーと origin の両方で同じ所が変わっていて重ならない/)
   assert.match(source, /record success "公開まで通った" "\{\\"sha\\":\\"\$SHA\\",\\"attempts\\":\$attempt,\\"shipped\\":\$shipped\}"/)
+})
+
+test('公開した版の記録は、clone を消す前に読む（消したあとに読むと、いつも空になる）', () => {
+  const source = readFileSync('scripts/ship-from-clone.sh', 'utf8')
+  const success = source.slice(source.indexOf('if git push -q origin HEAD:main'), source.indexOf('echo "✅ 公開まで通った'))
+  const shipped = success.indexOf('shipped=$(')
+  const cleanup = success.lastIndexOf('\n          cleanup\n')
+  const record = success.indexOf('record success')
+  assert.ok(shipped > 0 && shipped < cleanup && cleanup < record, success)
+  // clone を消すときは、先に clone の外へ出る（消したフォルダの中に残らない）。
+  assert.match(source, /cleanup\(\) \{ cd "\$REPO" 2>\/dev\/null; \[ "\$KEEP" = 1 \] \|\| rm -rf "\$CLONE"; \}/)
+  // push が済んだら公開の番を空ける。
+  assert.match(success, /echo "▶ push [^\n]*\n[^\n]*\n\s+node "\$SLOTS" --leave \$\$/)
+})
+
+test('台帳の押し直し忘れで監査が落ちたら、押し直しの道具と指示をその場で出す', async () => {
+  const { stampGuide } = await import('../scripts/checks/tool-health.mjs')
+  const log = [
+    '✖ tests/social-term-furigana.test.mjs (1200ms)',
+    "  'jtk-52-t11（アイヌ施策推進法）: 読み直したあとに変わった（読み直して --stamp jtk-52）',",
+    "  'jtk-52-t10: 読み直したあとに変わった（読み直して --stamp jtk-52）',",
+    "  'jtk-52-q18: 結んだあとに問題か要点の文が変わった（読み直して --restamp jtk-52）'",
+    '❌ 全教材監査を中止: node scripts/run-tests.mjs (exit 1)',
+  ].join('\n')
+  const lines = stampGuide(log)
+  assert.match(lines[0], /台帳の押し直し忘れかもしれない/)
+  assert.ok(lines.some((line) => /tests\/social-term-furigana\.test\.mjs が使う押し直しの道具：node scripts\/checks\/social-term-furigana\.mjs/.test(line)), lines.join('\n'))
+  assert.ok(lines.some((line) => /記録に出た指示：--stamp jtk-52（2か所）・--restamp jtk-52（1か所）/.test(line)), lines.join('\n'))
+  assert.match(lines.at(-1), /変わった台帳（docs\/audits\/…）も公開の道具に渡して流し直す/)
+  // 押し直しの指示は3種類（--stamp・--restamp・--write）とも拾う。助詞を指示の名前と取り違えない。
+  assert.ok(stampGuide('❌ 台帳が古い（読んでから --write）').some((line) => /--write（1か所）/.test(line)))
+  assert.ok(stampGuide('読み直して --stamp する').some((line) => /記録に出た指示：--stamp（1か所）/.test(line)))
+  // 押し直しの指示がない失敗では、何も出さない。
+  assert.deepEqual(stampGuide('✖ tests/x.test.mjs\nAssertionError: 1 !== 2'), [])
+  // 公開の道具は、自分の変更で落ちたとき（main の壊れ・道具の不具合でないとき）にこの案内を出す。
+  const source = readFileSync('scripts/ship-from-clone.sh', 'utf8')
+  assert.match(source, /\*\)\n[^\n]*\n\s+node "\$CLONE\/scripts\/checks\/tool-health\.mjs" --stamp-guide "\$part"[^\n]*\n\s+fail "全教材監査が通らない/)
+})
+
+test('落ちたあとの流し直しは、残っている clone を使う（clone と npm ci をやり直さない）', () => {
+  const source = readFileSync('scripts/ship-from-clone.sh', 'utf8')
+  const reusable = source.match(/^reusable\(\) \{\n([\s\S]*?)\n\}/m)?.[1] ?? ''
+  // 同じ origin の clone で、依存パッケージが入っているときだけ使う。
+  for (const part of ['-d "$CLONE/.git"', '-d "$CLONE/node_modules"', 'remote get-url origin', '= "$ORIGIN"']) assert.ok(reusable.includes(part), part)
+  assert.match(source, /if reusable; then echo "[^"]*"; refresh; else prepare; fi/)
+  const refresh = source.match(/^refresh\(\) \{\n([\s\S]*?)\n\}/m)?.[1] ?? ''
+  // 残った clone は、やりかけの載せ直しを捨て、origin の最新にそろえ、余分なファイルを消してから写す。
+  const order = ['git rebase --abort', 'git fetch -q origin main', 'git reset -q --hard origin/main', 'git clean -q -fd', 'overlay_all'].map((part) => refresh.indexOf(part))
+  assert.ok(order.every((at, index) => at >= 0 && (index === 0 || at > order[index - 1])), refresh)
+  // 依存が変わったとき・入っていないときだけ npm ci。落ちたら、半端な依存を残さない。
+  assert.match(refresh, /!= "\$lock_before" \] \|\| \[ ! -d node_modules \]; then\n\s+npm ci[^\n]*\|\| \{ rm -rf node_modules; fail/)
+})
+
+test('順番待ちの列のフォルダは消さず、持ち主を書く前の順番は作られた時刻で見る', () => {
+  const source = readFileSync('scripts/test-cache/lock.mjs', 'utf8')
+  // 空になった列を消すと、ちょうど並ぼうとした処理が札を置けずに落ちる。
+  assert.doesNotMatch(source, /rmdirSync/)
+  assert.match(source, /const putTicket = \(\) => \{\n\s+mkdirSync\(queueDir\(dir\), \{ recursive: true \}\)/)
+  // 長く待った処理が、いま作られたばかりの順番を取り上げない。
+  assert.match(source, /Date\.now\(\) - createdAt\(dir\) > 10_000/)
+  assert.doesNotMatch(source, /Date\.now\(\) - startedAt > 10_000/)
 })

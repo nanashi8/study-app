@@ -11,7 +11,7 @@ import { needsGitState } from './tree.mjs'
 // 合格の控えを使える長さ。日付で変わるテストや、たまに落ちるテストを見逃し続けないよう、1日で流し直す。
 export const RECORD_TTL_MS = 24 * 60 * 60 * 1000
 // 控えの形や道具を変えたら、前の控えを使わない。
-const TOOL_FILES = ['store.mjs', 'preload.mjs', 'tree.mjs'].map((name) => fileURLToPath(new URL(name, import.meta.url)))
+const TOOL_FILES = ['store.mjs', 'preload.mjs', 'tree.mjs', 'scopes.mjs'].map((name) => fileURLToPath(new URL(name, import.meta.url)))
 
 const sha = (value) => createHash('sha256').update(value).digest('hex').slice(0, 32)
 export const keyFor = (owner) => sha(owner)
@@ -80,11 +80,14 @@ export function evaluateRecord({ root, record, signature, now, state = () => nul
   if (record.signature !== signature) return { hit: false, reason: '環境が変わった' }
   if (now - record.passedAt > RECORD_TTL_MS) return { hit: false, reason: '1日たった' }
   // 読んだものが分からないテストの控えは、作業ツリーの中身（git を使うテストは HEAD と index も）が同じときだけ使う。
+  // 範囲を申告したテスト（scopes.mjs）は、範囲の中のファイルと、テスト自身が読んだファイル（下の deps）が同じなら使う。
   if (record.tree) {
-    const current = state()
-    if (!current || current.tree !== record.tree) return { hit: false, reason: '読んだものが分からないテストで、作業ツリーの中身が前回の合格と違う' }
+    const current = state(record.scope ?? null)
+    if (!current || current.tree !== record.tree) {
+      return { hit: false, reason: record.scope ? '読んだものが分からないテストで、申告した範囲の中身が前回の合格と違う' : '読んだものが分からないテストで、作業ツリーの中身が前回の合格と違う' }
+    }
     if (record.git && current.git !== record.git) return { hit: false, reason: 'git を読むテストで、HEAD か index が前回の合格と違う' }
-    return { hit: true }
+    if (!record.scope) return { hit: true }
   }
   for (const [kind, entries] of Object.entries(record.deps)) {
     for (const [rel, expected] of Object.entries(entries)) {
@@ -116,7 +119,7 @@ function addRecord(cacheDir, owner, record) {
  * state：流し始めたときと終わったときの作業ツリーの指紋（tree.mjs の treeState）。読んだものが分からないテストは、
  * 2つが同じとき（流している間に誰も中身を変えなかったとき）だけ、その指紋で控える。
  */
-export function saveRecord({ root, cacheDir, owner, signature, trace, startedAt, state }) {
+export function saveRecord({ root, cacheDir, owner, signature, trace, startedAt, state, scope = null }) {
   // 読んだものが分からないテスト：node 以外のコマンドを使った・ビルドは Rust の中で読む。読んだファイルで比べられないので、
   // 作業ツリーの中身の指紋で控える（全監査で通ったものを commit・push の前の確認で流し直さない。2026-11-05）。
   if (trace.uncacheable.size) {
@@ -124,10 +127,23 @@ export function saveRecord({ root, cacheDir, owner, signature, trace, startedAt,
     saveUncacheable(cacheDir, owner, reasons)
     const before = state?.before
     const after = state?.after?.()
-    if (!before || !after || before.tree !== after.tree || before.git !== after.git) return
+    if (!before || !after || before.tree !== after.tree) return
+    if (scope) {
+      // 範囲を申告したテスト：範囲の指紋と、テスト自身が読んだファイルで控える（HEAD・index は見ない）。
+      const deps = tracedDeps(root, trace, startedAt)
+      if (deps) addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - startedAt, tree: before.tree, scope: [...scope], deps })
+      return
+    }
+    if (before.git !== after.git) return
     addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - startedAt, tree: before.tree, git: needsGitState(reasons) ? before.git : undefined, deps: {} })
     return
   }
+  const deps = tracedDeps(root, trace, startedAt)
+  if (deps) addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - startedAt, deps })
+}
+
+/** テストが読んだファイルと今の中身。流している間に書き換わったファイルがあれば null（どの中身で合格したか分からない）。 */
+function tracedDeps(root, trace, startedAt) {
   const deps = {}
   for (const kind of Object.keys(READERS)) {
     deps[kind] = {}
@@ -135,7 +151,7 @@ export function saveRecord({ root, cacheDir, owner, signature, trace, startedAt,
       if (kind === 'read') {
         // 流している間に書き換わった（別のセッションの編集など）なら、どの中身で合格したか分からない。
         try {
-          if (statSync(join(root, rel)).mtimeMs > startedAt) return
+          if (statSync(join(root, rel)).mtimeMs > startedAt) return null
         } catch {
           // 消えたファイルは下で missing として控える。
         }
@@ -143,7 +159,7 @@ export function saveRecord({ root, cacheDir, owner, signature, trace, startedAt,
       deps[kind][rel] = READERS[kind](root, rel)
     }
   }
-  addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - startedAt, deps })
+  return deps
 }
 
 // 落ちたテストは、どの中身の控えも捨てる（同じ中身でまた落ちるかもしれない）。

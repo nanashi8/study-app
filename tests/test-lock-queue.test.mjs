@@ -62,7 +62,7 @@ test('B：順番は並んだ順に渡る（後から並んだ処理が追い越�
   assert.match(results[2].err, /⏳ 順番待ち：[23]番目（前に [23]件）・いま持っている処理：/)
   assert.match(results[4].err, /前に並ぶもの：/)
   // 終わったら札は残らない。
-  assert.ok(!existsSync(queueDir(lockDir)), '並ぶ札のフォルダが残った')
+  assert.deepEqual(readdirSync(queueDir(lockDir)), [], '並ぶ札が残った')
   // 持った時間の控えが、種類ごとに残る（次に待つ処理の見込みに使う）。
   const stats = JSON.parse(readFileSync(`${lockDir}.stats.json`, 'utf8'))
   assert.ok(stats['先に持つ']?.[0] >= 1000, JSON.stringify(stats))

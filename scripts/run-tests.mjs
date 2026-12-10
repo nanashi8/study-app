@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { envMs, runWithDeadline, stallWatcher } from './test-cache/deadline.mjs'
 import { acquireTestLock, HEAVY_TEST, LOCK_HELD_ENV } from './test-cache/lock.mjs'
 import { currentRecord, envSignature, evaluateRecord, lastDurationMs, missSummary } from './test-cache/store.mjs'
-import { treeState } from './test-cache/tree.mjs'
+import { treeStates } from './test-cache/tree.mjs'
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const PRELOAD = join(ROOT, 'scripts/test-cache/preload.mjs')
@@ -94,8 +94,8 @@ export function heavyWillRun(files, full, root = ROOT, cacheDir = CACHE_DIR) {
   if (full) return true
   const signature = envSignature(root)
   const now = Date.now()
-  let state
-  return files.some((file) => !evaluateRecord({ root, record: currentRecord(cacheDir, file), signature, now, state: () => (state ??= treeState(root)) }).hit)
+  const state = treeStates(root)
+  return files.some((file) => !evaluateRecord({ root, record: currentRecord(cacheDir, file), signature, now, state }).hit)
 }
 
 async function main() {

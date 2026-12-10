@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-10T06:28:40.983Z",
+  "auditedAt": "2026-12-10T08:58:33.533Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "cce55396346833d6c813e68e08bfdf521e65827f36ca2530a70e76c3ff5e1997",
+    "sha256": "5f6075bde99f62106956e49695046bc405f79b43fbd6d459a334b2ede4e42425",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -479,6 +479,7 @@
       "tests/session-size.test.mjs",
       "tests/sheet-layer.test.mjs",
       "tests/ship-from-clone-redo.test.mjs",
+      "tests/ship-slots.test.mjs",
       "tests/ship-tool-health.test.mjs",
       "tests/social-answer-leak.test.mjs",
       "tests/social-figure-check.test.mjs",
@@ -511,6 +512,7 @@
       "tests/teacher-school-life.test.mjs",
       "tests/test-lock-queue.test.mjs",
       "tests/test-method-split.test.mjs",
+      "tests/test-scope.test.mjs",
       "tests/test-temp-cleanup.test.mjs",
       "tests/tts-quality.test.mjs",
       "tests/unknown-choice.test.mjs",

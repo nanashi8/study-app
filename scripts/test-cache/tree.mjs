@@ -17,9 +17,10 @@ export const OUTSIDE_FINGERPRINT = Object.freeze(['docs/audits/content-audit-led
 /**
  * @param {string} root リポジトリの一番上
  * @param {typeof defaultSpawnSync} [spawnSync] テストの記録に入れない spawnSync（preload.mjs が包む前のもの）を渡す
+ * @param {readonly string[] | null} [scope] 範囲（scopes.mjs）。渡すと、tree は範囲の中のファイルだけの指紋になる
  * @returns {{ tree: string, git: string } | null} git のリポジトリでないときは null（使い回さない）
  */
-export function treeState(root, spawnSync = defaultSpawnSync) {
+export function treeState(root, spawnSync = defaultSpawnSync, scope = null) {
   // git のフックの中では、git がリポジトリの場所や index を環境変数で渡す。ここでは root のリポジトリを自分で見る。
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
   const git = (args, extra = {}) => spawnSync('git', args, { cwd: root, env: { ...env, ...extra }, encoding: 'utf8', maxBuffer: 1 << 30, timeout: 60_000 })
@@ -38,14 +39,27 @@ export function treeState(root, spawnSync = defaultSpawnSync) {
     if (existsSync(real)) copyFileSync(real, index)
     if (git(['add', '-A'], { GIT_INDEX_FILE: index }).status !== 0) return null
     if (git(['rm', '-q', '--cached', '--ignore-unmatch', '--', ...OUTSIDE_FINGERPRINT], { GIT_INDEX_FILE: index }).status !== 0) return null
-    const tree = git(['write-tree'], { GIT_INDEX_FILE: index })
+    const tree = scope
+      ? git(['ls-files', '-s', '-z', '--', ...scope], { GIT_INDEX_FILE: index })
+      : git(['write-tree'], { GIT_INDEX_FILE: index })
     if (tree.status !== 0) return null
+    if (scope) tree.stdout = `scope:${createHash('sha256').update(JSON.stringify(scope)).update(tree.stdout).digest('hex').slice(0, 40)}`
     const head = git(['rev-parse', '--verify', '-q', 'HEAD']).stdout.trim() || 'no-commit'
     const entries = (git(['ls-files', '-s', '-z']).stdout ?? '').split('\0').filter((entry) => !OUTSIDE_FINGERPRINT.includes(entry.split('\t')[1]))
     const staged = createHash('sha256').update(entries.join('\0')).digest('hex').slice(0, 32)
     return { tree: tree.stdout.trim(), git: `${head}:${staged}` }
   } finally {
     rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+/** 範囲ごとに1回だけ指紋を取る関数を返す（範囲なしは作業ツリー全体）。 */
+export function treeStates(root, spawnSync = defaultSpawnSync) {
+  const found = new Map()
+  return (scope = null) => {
+    const key = JSON.stringify(scope)
+    if (!found.has(key)) found.set(key, treeState(root, spawnSync, scope))
+    return found.get(key)
   }
 }
 
