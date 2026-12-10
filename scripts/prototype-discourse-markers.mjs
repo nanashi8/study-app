@@ -117,7 +117,41 @@ const PHRASES = [
   ['moreover', 'add'], ['furthermore', 'add'], ['additionally', 'add'], ['also', 'add'], ['namely', 'summary'],
   ['e.g', 'example'],
 ]
-const LIST_WORDS = new Set(['first', 'firstly', 'second', 'secondly', 'third', 'thirdly', 'finally', 'lastly'])
+// 二重下線を引く語（2026-12-10 利用者の追加の指示「指示語やfirstやoneやanotherに二重下線を引く」）
+//   ref … 指示語（前に出た語句・内容を指す語）
+//   seq … 並べる語（first・one・another など、いくつかを順に並べて示す語）
+const REF_WORDS = new Set(['this', 'that', 'these', 'those', 'such', 'it', 'its', 'they', 'them', 'their', 'former', 'latter'])
+const SEQ_WORDS = new Set(['first', 'firstly', 'second', 'secondly', 'third', 'thirdly', 'finally', 'lastly', 'one', 'another', 'others'])
+
+// 指示語と並べる語を探す。返すのは語の番号 → 'ref' | 'seq'
+export function findReferenceWords(words) {
+  const found = new Map()
+  for (let k = 0; k < words.length; k++) {
+    const n = norm(words[k].t)
+    const prev = norm(words[k - 1]?.t ?? '')
+    const next = norm(words[k + 1]?.t ?? '')
+    const rn = innermostRole(words[k])
+    const unit = [...words[k].path].reverse().find((x) => x.type === 'unit')
+    if (REF_WORDS.has(n)) {
+      if (n === 'that') {
+        // 接続詞の that（[接 that]）と、関係詞の節の頭の that は指示語ではない
+        if (rn?.role === '接') continue
+        if (unit && /^関係/.test(unit.label) && unit.first === k) continue
+      }
+      if ((n === 'it' || n === 'its') && rn && /^仮/.test(rn.role)) continue // 形式主語・形式目的語の it
+      if (n === 'such' && next === 'as') continue // such as は例のつなぎの語
+      if ((n === 'former' || n === 'latter') && prev !== 'the') continue
+      found.set(k, 'ref')
+    } else if (SEQ_WORDS.has(n)) {
+      if (n === 'one' && (['no', 'any', 'every'].includes(prev) || next === 'another')) continue // no one・one another
+      if (n === 'another' && prev === 'one') continue
+      found.set(k, 'seq')
+    } else if (n === 'other' && prev === 'the') {
+      found.set(k, 'seq') // the other
+    }
+  }
+  return found
+}
 
 const matchAt = (words, k, phrase) => {
   const parts = phrase.split(' ')
@@ -183,7 +217,6 @@ export function findMarkers(words) {
     else if (n === 'though' && alone && rn.role === 'M') take(k, k, 'contrast')
     else if (n === 'besides' && sentenceStart(k, words) && /,$/.test(words[k].t)) take(k, k, 'add')
     else if (n === 'further' && ['a', 'any'].includes(norm(words[k - 1]?.t ?? ''))) take(k, k, 'add')
-    else if (LIST_WORDS.has(n) && sentenceStart(k, words) && /,$/.test(words[k].t)) take(k, k, 'add')
     else if ((n === 'and' || n === 'or') && !/^whether$/.test(norm(words[k - 1]?.t ?? '')) &&
       !(n === 'and' && norm(words[k - 1]?.t ?? '') === norm(words[k + 1]?.t ?? ''))) {
       take(k, k, 'add', { andor: true, clause: false })
@@ -267,7 +300,8 @@ export function buildSentence(markup) {
   currentRoot = root
   const words = flattenWords(root)
   const marks = findMarkers(words)
-  const out = words.map((w) => ({ ...splitPunct(w.t) }))
+  const refs = findReferenceWords(words)
+  const out = words.map((w, i) => ({ ...splitPunct(w.t), ...(refs.has(i) ? { u: refs.get(i) } : {}) }))
   marks.forEach((m, g) => {
     for (let i = m.a; i <= m.b; i++) {
       Object.assign(out[i], { k: m.kind, g, ...(m.andor ? { ao: m.clause ? 'c' : 'p' } : {}) })
@@ -292,6 +326,7 @@ export function buildSentence(markup) {
     balanced,
     words,
     marks,
+    refs,
     els: els.map(({ role, label, w }) => ({ r: role, l: label, w })),
   }
 }
@@ -334,7 +369,7 @@ export function buildPassage(p) {
     for (const m of built.marks) {
       if (m.kind === 'example' && !m.example) problems.push(`${p.id} ${i + 1}文目：例「${built.words.slice(m.a, m.b + 1).map((w) => w.t).join(' ')}」の内容の範囲が決まらない`)
     }
-    return { ja: s.ja, para: s.para, els: built.els, marks: built.marks, words: built.words }
+    return { ja: s.ja, para: s.para, els: built.els, marks: built.marks, refs: built.refs, words: built.words }
   })
   return { problems, sentences }
 }
@@ -342,10 +377,10 @@ export function buildPassage(p) {
 // ---- 試作画面 ----
 const KINDS = ['forward', 'contrast', 'reason', 'summary', 'example', 'add']
 export const VARIANTS = Object.freeze({
-  andor: [['all', '全部囲む'], ['clause', '節どうしだけ'], ['none', '囲まない']],
-  example: [['box', '語を⬜︎＋（内容）'], ['paren', '（内容）だけ']],
+  andor: [['all', '全部'], ['clause', '節どうし'], ['none', '囲まない']],
+  example: [['box', '⬜︎＋（ ）'], ['paren', '（ ）だけ']],
+  under: [['all', '全部'], ['ref', '指示語'], ['seq', 'first・one'], ['none', '引かない']],
 })
-
 function countMarks(sentences) {
   const c = Object.fromEntries(KINDS.map((k) => [k, 0]))
   c.andClause = 0
@@ -356,39 +391,44 @@ function countMarks(sentences) {
   return c
 }
 
+// 画面下部の枠の切り替え（アプリの下部の枠と同じく、左に縦に並べる）
+export const DOCK_PANELS = Object.freeze([
+  ['steps', '段'], ['marks', '目印'], ['under', '下線'], ['view', '表示'], ['pick', '長文'],
+])
+
 const HTML = String.raw`<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>つなぎの語の目印の試作</title>
-<meta name="claude:search" content="英語長文の文型（S・V・O・C・M）の画面に、つなぎの語（ディスコースマーカー）を種類ごとの形の枠で囲んで目印にした試作画面。順接・逆接・理由・要約説明・並列追加を、矢印・向かい合う矢印・逆向きの矢印・四角・楕円で囲み、例はその内容をかっこで囲む。長文98本から選び、and・or の囲み方や例の見せ方を切り替えて見比べられる。">
+<meta name="claude:search" content="英語長文の文型（S・V・O・C・M）の画面に、つなぎの語（ディスコースマーカー）を種類ごとの形の枠で囲み、指示語や first・one・another に二重下線を引いた試作画面。順接・逆接・理由・要約説明・並列追加を、矢印・向かい合う矢印・逆向きの矢印・四角・楕円で囲み、例はその内容をかっこで囲む。学習アプリと同じ画面下部の枠で、長文98本の選択や囲み方・下線・表示を切り替える。">
 <style>
 /* VOICE  落ち着いた学習アプリの1画面。参考書に鉛筆で記号を書き込んだ気分
-   IDEA   英文に記号を書き込んだ参考書のページ。形だけで種類が分かる
-   PICTURE 本文そのもの。枠の形（▷ ▷◁ ◁ ⬜︎ ◯）と例の（ ）が主役
-   COLOUR and TYPE アプリと同じ白地・役割の色（S緑 V赤 O青 C黄 M紫）。枠は墨色、切り替えで色分け
-   LAYOUT  幅448pxの外枠（アプリと同じ）。上に長文の選択と凡例、下に本文、画面下部に切り替え */
+   IDEA   英文に記号を書き込んだ参考書のページ。形と二重下線だけで働きが分かる
+   PICTURE 本文そのもの。枠の形（▷ ▷◁ ◁ ⬜︎ ◯）・例の（ ）・指示語の二重下線が主役
+   COLOUR and TYPE アプリと同じ白地・藍の操作色・役割の色（S緑 V赤 O青 C黄 M紫）。枠と二重下線は墨色、切り替えで色分け
+   LAYOUT  幅448pxの外枠（アプリと同じ）。上に題と凡例、下に本文、操作はすべて画面下部の枠（左の縦の切り替え＋操作） */
 :root{color-scheme:light dark;--bg:light-dark(#f1f5f9,#0b1220);--card:light-dark(#fff,#111a2e);--ink:light-dark(#0f172a,#e2e8f0);--sub:light-dark(#64748b,#94a3b8);--line:light-dark(#e2e8f0,#1e293b);--mk:light-dark(#1e293b,#e2e8f0);
+--b50:light-dark(#eef2ff,#1e1b4b);--b100:light-dark(#e0e7ff,#312e81);--b500:#6366f1;--b600:#4f46e5;--b700:light-dark(#4338ca,#c7d2fe);--chip:light-dark(#f1f5f9,#1e293b);
 --S:light-dark(#10b981,#34d399);--V:light-dark(#f43f5e,#fb7185);--O:light-dark(#0ea5e9,#38bdf8);--C:light-dark(#f59e0b,#fbbf24);--M:light-dark(#8b5cf6,#a78bfa);--K:light-dark(#94a3b8,#64748b);
---forward:light-dark(#0f766e,#2dd4bf);--contrast:light-dark(#be123c,#fb7185);--reason:light-dark(#c2410c,#fb923c);--summary:light-dark(#4338ca,#818cf8);--add:light-dark(#475569,#cbd5e1)}
+--forward:light-dark(#0f766e,#2dd4bf);--contrast:light-dark(#be123c,#fb7185);--reason:light-dark(#c2410c,#fb923c);--summary:light-dark(#4338ca,#818cf8);--add:light-dark(#475569,#cbd5e1);--ref:light-dark(#0f172a,#f8fafc);--seq:light-dark(#0f172a,#f8fafc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-.shell{max-width:448px;margin:0 auto;min-height:100vh;background:var(--card);border-inline:1px solid var(--line)}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow:hidden}
+.shell{max-width:448px;height:100%;margin:0 auto;background:var(--card);border-inline:1px solid var(--line);display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
 header{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
-select{width:100%;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
-header h1{font-size:20px;line-height:1.25;margin:10px 0 0}
-.steps{display:flex;gap:4px;margin-top:10px}
-.steps span{flex:1;text-align:center;font-size:13px;padding:5px 0;border-radius:8px;background:light-dark(#f1f5f9,#1e293b);color:var(--sub)}
-.steps span.on{background:var(--ink);color:var(--card);font-weight:700}
-.legend{display:grid;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px}
+header .crumb{font-size:13px;color:var(--sub)}
+header h1{font-size:20px;line-height:1.25;margin:2px 0 0;text-wrap:balance}
+.legend{display:grid;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px}
 .legend div{display:grid;grid-template-columns:7.4em 1fr auto;align-items:center;gap:10px}
 .legend .ex{font-size:14px;white-space:nowrap}
 .legend small{color:var(--sub);font-size:13px}
 .count{font-size:13px;color:var(--sub);white-space:nowrap}
 .note{font-size:13px;color:var(--sub);padding:10px 16px 0;margin:0}
-main{padding:4px 16px 200px}
+main{padding:4px 16px 28px}
 .para{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)}
 .sent{margin:12px 0 4px}
 .no{font-size:12px;color:var(--sub);margin-right:4px}
@@ -407,42 +447,81 @@ main{padding:4px 16px 200px}
 .mk.forward,.mk.contrast{padding-right:.85em}.mk.contrast,.mk.reason{padding-left:.85em}
 .off{font-weight:inherit!important;padding:0!important;margin:0!important}.off svg{display:none}
 .pa{font-weight:800;color:var(--mk);margin:0 1px}
+.du{text-decoration-line:underline;text-decoration-style:double;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--mk);text-decoration-skip-ink:none}
+.colored .du.ref{text-decoration-color:#0284c7}.colored .du.seq{text-decoration-color:#9333ea}
 .ja{font-size:14px;color:var(--sub);margin:0 0 6px}
 .nja .ja{display:none}
-.dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(448px,100%);background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;gap:6px}
-.row{display:grid;grid-template-columns:4.6em 1fr;gap:6px;align-items:center;font-size:13px;color:var(--sub)}
-.seg{display:flex;gap:4px}
-.seg button,.tg button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:light-dark(#f8fafc,#1e293b);color:var(--ink);font:inherit;font-size:13px;padding:0 4px}
-.seg button[aria-pressed=true],.tg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
-.tg{display:flex;gap:4px}
-button:focus-visible,select:focus-visible{outline:3px solid var(--O);outline-offset:2px}
 .loading{color:var(--sub);padding:20px 0}
+/* 画面下部の枠（アプリの下部の枠と同じ作り：左に縦の切り替え、右に見出し1行＋操作1行） */
+.dock{display:flex;flex:none;border-top:1px solid var(--b100);background:var(--card);box-shadow:0 -10px 30px -22px rgba(15,23,42,.6);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{display:flex;flex-direction:column;gap:2px;width:44px;flex:none;padding:4px 0 4px 4px}
+.tabs button{flex:1;min-height:0;border:0;border-radius:6px;background:var(--chip);color:var(--sub);font:800 10px/1 inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--b600);color:#fff}
+.panels{display:grid;flex:1;min-width:0}
+.panel{grid-area:1/1;padding:6px 8px 8px;display:flex;flex-direction:column;gap:5px}
+.panel[aria-hidden=true]{visibility:hidden}
+.head{font-size:12px;font-weight:800;color:var(--b700);display:flex;gap:8px;align-items:center;min-height:18px}
+.head small{font-weight:600;color:var(--sub)}
+.line{display:grid;grid-template-columns:auto 1fr;white-space:nowrap;gap:6px;align-items:center;font-size:12px;color:var(--sub);font-weight:700}
+.seg{display:flex;gap:3px;background:var(--chip);border-radius:12px;padding:3px}
+.seg button,.tg button,.nav button{flex:1;min-height:38px;border-radius:9px;border:0;background:transparent;color:var(--b700);font:800 13px/1.1 inherit;padding:0 4px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--b500);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.tg,.nav{display:flex;gap:6px}
+.tg button,.nav button{background:var(--b50);border-radius:999px}
+.tg button[aria-pressed=true]{background:#10b981;color:#fff}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.steps button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--b700);display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;cursor:pointer;line-height:1.15}
+.steps button b{font-size:11px;font-weight:900}.steps button span{font-size:10px;font-weight:800;letter-spacing:-.06em;white-space:nowrap}
+.steps button[aria-selected=true]{background:var(--b500);color:#fff}
+select{width:100%;font:inherit;font-size:16px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 6px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--O);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="shell" id="shell">
-  <header>
-    <label for="pick" style="font-size:13px;color:var(--sub)">長文を選ぶ（全98本）</label>
-    <select id="pick"></select>
-    <h1 id="title">読み込み中…</h1>
-    <div class="steps"><span>①準備</span><span>②語句</span><span>③直訳</span><span class="on">④文型</span><span>⑤和訳</span><span>⑥問題</span></div>
-  </header>
-  <div class="legend" id="legend"></div>
-  <p class="note">つなぎの語の種類は、構造台帳の節の種類と接続詞の要素から機械で決めた試作です。S・V・O・C・M の下線は主節の要素だけです。</p>
-  <main id="main"><p class="loading">読み込み中…</p></main>
-  <nav class="dock" aria-label="表示の切り替え">
-    <div class="row"><span>and・or</span><div class="seg" id="andor"></div></div>
-    <div class="row"><span>例</span><div class="seg" id="example"></div></div>
-    <div class="tg">
-      <button id="bSvoc" aria-pressed="true">文型の下線</button>
-      <button id="bColor" aria-pressed="false">色分け</button>
-      <button id="bJa" aria-pressed="true">和訳</button>
+  <div class="scroll" id="scroller">
+    <header>
+      <div class="crumb" id="crumb">長文 ／ 試作</div>
+      <h1 id="title">読み込み中…</h1>
+    </header>
+    <div class="legend" id="legend"></div>
+    <p class="note">つなぎの語の種類と二重下線の語は、構造台帳の節の種類と要素から機械で決めた試作です。S・V・O・C・M の下線は主節の要素だけです。操作は画面下部の枠でします。</p>
+    <main id="main"><p class="loading">読み込み中…</p></main>
+  </div>
+  <div class="dock" data-study-dock>
+    <div class="tabs" role="group" aria-label="下部パネルの切り替え" id="tabs"></div>
+    <div class="panels">
+      <div class="panel" data-panel="steps">
+        <div class="head" id="stepsHead">段 <small>試作は ④文型 だけ</small></div>
+        <div class="steps" role="tablist" aria-label="長文の段を選ぶ" id="steps"></div>
+      </div>
+      <div class="panel" data-panel="marks">
+        <div class="line"><span>and・or</span><div class="seg" id="andor"></div></div>
+        <div class="line"><span>例</span><div class="seg" id="example"></div></div>
+      </div>
+      <div class="panel" data-panel="under">
+        <div class="head">二重下線 <small>指示語（this・it・they…）と first・one・another</small></div>
+        <div class="seg" id="under"></div>
+      </div>
+      <div class="panel" data-panel="view">
+        <div class="head">表示</div>
+        <div class="tg">
+          <button id="bSvoc" aria-pressed="true">文型の下線</button>
+          <button id="bColor" aria-pressed="false">色分け</button>
+          <button id="bJa" aria-pressed="true">和訳</button>
+        </div>
+      </div>
+      <div class="panel" data-panel="pick">
+        <select id="pick" aria-label="長文を選ぶ（全98本）"></select>
+        <div class="nav"><button id="prev">前の長文</button><button id="next">次の長文</button></div>
+      </div>
     </div>
-  </nav>
+  </div>
 </div>
 <script>
 {
 const VARIANTS = __VARIANTS__;
+const DOCK_PANELS = __DOCK_PANELS__;
 const KINDS = [
   ['forward','順接','therefore・so・as a result'],
   ['contrast','逆接','but・however・although'],
@@ -451,6 +530,8 @@ const KINDS = [
   ['example','例（ ）','for example・such as'],
   ['add','並列・追加','and・or・also・moreover'],
 ];
+const UNDER = [['ref','指示語','this・that・it・they・such'],['seq','並べる語','first・one・another・others']];
+const STEPS = [['①','準備'],['②','語句'],['③','直訳'],['④','文型'],['⑤','和訳'],['⑥','問題']];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SHAPE = {
   forward: '<polygon points="0,0 86,0 100,50 86,100 0,100"/>',
@@ -461,11 +542,12 @@ const SHAPE = {
   add: '<ellipse cx="50" cy="50" rx="50" ry="50"/>',
 };
 const frame = k => '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + SHAPE[k].replace('/>', ' vector-effect="non-scaling-stroke"/>') + '</svg>';
-const state = { andor: 'all', example: 'box' };
+const state = { andor: 'all', example: 'box', under: 'all', panel: 'marks' };
 try { Object.assign(state, JSON.parse(localStorage.getItem('dm-proto') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('dm-proto', JSON.stringify(state)); } catch (e) {} };
 const shell = document.getElementById('shell');
 const main = document.getElementById('main');
+const scroller = document.getElementById('scroller');
 let passage = null;
 let index = [];
 
@@ -476,6 +558,8 @@ const shown = w => {
   if (w.k === 'example' && state.example === 'paren') return false;
   return true;
 };
+const underOn = w => w.u && (state.under === 'all' || state.under === w.u);
+const core = w => underOn(w) ? '<span class="du ' + w.u + '">' + esc(w.core) + '</span>' : esc(w.core);
 function renderWords(ws) {
   let html = '';
   for (let i = 0; i < ws.length; i++) {
@@ -486,23 +570,27 @@ function renderWords(ws) {
     if (w.k != null && (i === 0 || ws[i - 1].g !== w.g)) {
       let j = i; const parts = [];
       while (j < ws.length && ws[j].g === w.g) { parts.push(ws[j]); j++; }
-      const inner = parts.map((p, n) => (n ? esc(p.pre) : '') + esc(p.core) + (n < parts.length - 1 ? esc(p.post) : '')).join(' ');
+      const inner = parts.map((p, n) => (n ? esc(p.pre) : '') + core(p) + (n < parts.length - 1 ? esc(p.post) : '')).join(' ');
       const last = parts[parts.length - 1];
       const on = shown(w);
       html += open + esc(w.pre) + '<span class="mk ' + w.k + (on ? '' : ' off') + '">' + (on ? frame(w.k) : '') + inner + '</span>' + ((last.pc || 0) ? '<span class="pa">）</span>'.repeat(last.pc) : '') + esc(last.post);
       i = j - 1;
       continue;
     }
-    html += esc(w.pre) + open + esc(w.core) + close + esc(w.post);
+    html += esc(w.pre) + open + core(w) + close + esc(w.post);
   }
   return html;
 }
 function render() {
   if (!passage) return;
   const counts = {};
+  const unders = {};
   let html = '';
   passage.sentences.forEach((s, i) => {
-    for (const el of s.els) for (const w of el.w) if (w.k != null && shown(w)) counts[w.g + ':' + i] = w.k;
+    for (const el of s.els) for (const w of el.w) {
+      if (w.k != null && shown(w)) counts[w.g + ':' + i] = w.k;
+      if (underOn(w)) unders[w.u] = (unders[w.u] || 0) + 1;
+    }
     const parts = s.els.map(el => '<span class="el r-' + esc(el.r) + '">' + renderWords(el.w) + (el.r ? '<span class="lb">' + esc(el.r + (el.l ? ' ' + el.l : '')) + '</span>' : '') + '</span>').join('');
     html += '<div class="sent' + (s.para && i ? ' para' : '') + '"><div class="en"><span class="no">' + (i + 1) + '</span>' + parts + '</div>' + (s.ja ? '<p class="ja">' + esc(s.ja) + '</p>' : '') + '</div>';
   });
@@ -511,6 +599,8 @@ function render() {
   for (const k of Object.values(counts)) byKind[k] = (byKind[k] || 0) + 1;
   document.getElementById('legend').innerHTML = KINDS.map(([k, n, ex]) =>
     '<div><span class="ex"><span class="mk ' + k + '">' + frame(k) + n + '</span></span><small>' + esc(ex) + '</small><span class="count">' + (byKind[k] || 0) + 'か所</span></div>'
+  ).join('') + UNDER.map(([k, n, ex]) =>
+    '<div><span class="ex"><span class="du ' + k + '" style="font-weight:700">' + n + '</span></span><small>' + esc(ex) + '</small><span class="count">' + (unders[k] || 0) + 'か所</span></div>'
   ).join('');
 }
 function seg(id, key) {
@@ -525,6 +615,7 @@ function seg(id, key) {
 }
 seg('andor', 'andor');
 seg('example', 'example');
+seg('under', 'under');
 const toggle = (id, cls, invert) => {
   const b = document.getElementById(id);
   b.addEventListener('click', () => {
@@ -537,19 +628,50 @@ toggle('bSvoc', 'plain', true);
 toggle('bColor', 'colored', false);
 toggle('bJa', 'nja', true);
 
+// 下部の枠の左の縦の切り替え
+const tabs = document.getElementById('tabs');
+const panels = [...document.querySelectorAll('.panel')];
+function showPanel(id) {
+  state.panel = id; save();
+  for (const b of tabs.children) b.setAttribute('aria-pressed', b.dataset.p === id);
+  for (const p of panels) p.setAttribute('aria-hidden', p.dataset.panel !== id);
+}
+tabs.innerHTML = DOCK_PANELS.map(([id, n]) => '<button data-p="' + id + '" aria-pressed="false">' + esc(n) + '</button>').join('');
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPanel(b.dataset.p); });
+showPanel(DOCK_PANELS.some(p => p[0] === state.panel) ? state.panel : 'marks');
+
+// 段（試作は④文型だけ。ほかを押したら見出しで知らせる）
+const steps = document.getElementById('steps');
+const stepsHead = document.getElementById('stepsHead');
+steps.innerHTML = STEPS.map(([n, l], i) => '<button role="tab" aria-selected="' + (i === 3) + '" data-i="' + i + '"><b>' + n + '</b><span>' + l + '</span></button>').join('');
+steps.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  stepsHead.innerHTML = b.dataset.i === '3' ? '段 <small>④文型を表示中</small>' : '段 <small>' + esc(STEPS[b.dataset.i].join('')) + 'は試作にありません（④文型だけ）</small>';
+});
+
 async function open(id) {
   main.innerHTML = '<p class="loading">読み込み中…</p>';
   const res = await fetch('data/' + encodeURIComponent(id) + '.json');
   passage = await res.json();
+  const meta = index.find(p => p.id === id) || {};
+  document.getElementById('crumb').textContent = [meta.group, meta.level, '試作'].filter(Boolean).join(' ／ ');
   document.getElementById('title').textContent = passage.title + (passage.titleJa ? '（' + passage.titleJa + '）' : '');
   render();
-  window.scrollTo(0, 0);
+  scroller.scrollTop = 0;
 }
 const pick = document.getElementById('pick');
-pick.addEventListener('change', () => { location.hash = pick.value.replace(/[^A-Za-z0-9-]/g, '-'); });
+const hashOf = id => id.replace(/[^A-Za-z0-9-]/g, '-');
+pick.addEventListener('change', () => { location.hash = hashOf(pick.value); });
+const step = d => {
+  const i = index.findIndex(p => p.id === pick.value);
+  const next = index[Math.max(0, Math.min(index.length - 1, i + d))];
+  if (next) location.hash = hashOf(next.id);
+};
+document.getElementById('prev').addEventListener('click', () => step(-1));
+document.getElementById('next').addEventListener('click', () => step(1));
 function fromHash() {
   const h = location.hash.slice(1);
-  const hit = index.find(p => p.id.replace(/[^A-Za-z0-9-]/g, '-') === h) || index.find(p => p.id === 'p_pre2plus_rural_bus_future') || index[0];
+  const hit = index.find(p => hashOf(p.id) === h) || index.find(p => p.id === 'p_pre2plus_rural_bus_future') || index[0];
   pick.value = hit.id;
   open(hit.id);
 }
@@ -558,7 +680,7 @@ fetch('data/index.json').then(r => r.json()).then(list => {
   const groups = {};
   for (const p of list) (groups[p.group] = groups[p.group] || []).push(p);
   pick.innerHTML = Object.entries(groups).map(([g, ps]) => '<optgroup label="' + esc(g + '（' + ps.length + '本）') + '">' +
-    ps.map(p => '<option value="' + esc(p.id) + '">' + esc((p.level ? p.level + '｜' : '') + p.title + '（目印' + p.marks + '）') + '</option>').join('') + '</optgroup>').join('');
+    ps.map(p => '<option value="' + esc(p.id) + '">' + esc((p.level ? p.level + '｜' : '') + p.title) + '</option>').join('') + '</optgroup>').join('');
   window.addEventListener('hashchange', fromHash);
   fromHash();
 });
@@ -580,7 +702,7 @@ function writeOut(dir, built) {
     index.push({ id: p.id, group: p.group, level: levelName(p), title: p.title, marks: sentences.reduce((n, s) => n + s.marks.length, 0) })
   }
   writeFileSync(join(dir, 'data', 'index.json'), `[\n${index.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`)
-  writeFileSync(join(dir, 'index.html'), HTML.replace('__VARIANTS__', JSON.stringify(VARIANTS)))
+  writeFileSync(join(dir, 'index.html'), HTML.replace('__VARIANTS__', JSON.stringify(VARIANTS)).replace('__DOCK_PANELS__', JSON.stringify(DOCK_PANELS)))
 }
 const LEVEL_NAMES = { 5: '5級', 4: '4級', 3: '3級', pre2: '準2級', pre2plus: '準2級プラス', 2: '2級', pre1: '準1級', 1: '1級' }
 const levelName = (p) => p.group === '名作' ? p.level : (LEVEL_NAMES[p.level] ?? p.level)
@@ -605,12 +727,55 @@ async function main() {
   const c = countMarks(all)
   const exampleCount = all.reduce((n, s) => n + s.marks.filter((m) => m.kind === 'example').length, 0)
   const parens = all.reduce((n, s) => n + s.marks.filter((m) => m.kind === 'example' && m.example).length, 0)
-  for (const key of ['andor', 'example']) if (!HTML.includes(`seg('${key}', '${key}')`)) problems.push(`切り替え ${key} が画面にない`)
-  if (VARIANTS.andor.length !== 3 || VARIANTS.example.length !== 2) problems.push('and・or の3通り・例の2通りの切り替えがそろっていない')
+  for (const key of ['andor', 'example', 'under']) if (!HTML.includes(`seg('${key}', '${key}')`)) problems.push(`切り替え ${key} が画面にない`)
+  if (VARIANTS.andor.length !== 3 || VARIANTS.example.length !== 2 || VARIANTS.under.length !== 4) problems.push('and・or の3通り・例の2通り・二重下線の4通りの切り替えがそろっていない')
   if (/rx="11"/.test(HTML) || !/add: '<ellipse/.test(HTML)) problems.push('並列・追加の枠が楕円になっていない')
+  // 操作はすべて画面下部の枠に置く（本文の上に操作を置かない）
+  const body = HTML.slice(HTML.indexOf('<body>'), HTML.indexOf('<div class="dock"'))
+  if (/<(button|select)\b/.test(body)) problems.push('画面下部の枠の外に操作（ボタン・選択）がある')
+  for (const [id] of DOCK_PANELS) if (!HTML.includes(`data-panel="${id}"`)) problems.push(`下部の枠に「${id}」の欄がない`)
+  for (const id of ['andor', 'example', 'under', 'bSvoc', 'bColor', 'bJa', 'pick', 'prev', 'next', 'steps']) {
+    const at = HTML.indexOf(`id="${id}"`)
+    if (at < HTML.indexOf('<div class="dock"')) problems.push(`操作 ${id} が画面下部の枠にない`)
+  }
+  // 二重下線：指示語・並べる語が1つもない長文は、全98本の中にあるはずがない（判定が働いているか）
+  const refCount = all.reduce((n, s) => n + [...s.refs.values()].filter((v) => v === 'ref').length, 0)
+  const seqCount = all.reduce((n, s) => n + [...s.refs.values()].filter((v) => v === 'seq').length, 0)
+  for (const { p, sentences } of built) {
+    sentences.forEach((s, i) => {
+      // 対象の語の全件が、二重下線か、外す理由（接続詞・関係詞の that、形式主語の it など）のどれかに当たる
+      s.words.forEach((w, k) => {
+        const n = norm(w.t)
+        if (!REF_WORDS.has(n) && !SEQ_WORDS.has(n)) return
+        if (s.refs.has(k)) return
+        const rn = innermostRole(w)
+        const unit = [...w.path].reverse().find((x) => x.type === 'unit')
+        const prev = norm(s.words[k - 1]?.t ?? '')
+        const next = norm(s.words[k + 1]?.t ?? '')
+        const reason =
+          (n === 'that' && (rn?.role === '接' || (unit && /^関係/.test(unit.label) && unit.first === k))) ||
+          ((n === 'it' || n === 'its') && /^仮/.test(rn?.role ?? '')) ||
+          (n === 'such' && next === 'as') ||
+          ((n === 'former' || n === 'latter') && prev !== 'the') ||
+          (n === 'one' && (['no', 'any', 'every'].includes(prev) || next === 'another')) ||
+          (n === 'another' && prev === 'one')
+        if (!reason) problems.push(`${p.id} ${i + 1}文目：「${w.t}」に二重下線がなく、外す理由もない`)
+      })
+      for (const [k, kind] of s.refs) {
+        const w = s.words[k]
+        const n = norm(w.t)
+        const rn = innermostRole(w)
+        if (n === 'that' && rn?.role === '接') problems.push(`${p.id} ${i + 1}文目：接続詞の that に二重下線`)
+        if (n === 'it' && /^仮/.test(rn?.role ?? '')) problems.push(`${p.id} ${i + 1}文目：形式主語の it に二重下線`)
+        if (!kind) problems.push(`${p.id} ${i + 1}文目：二重下線の種類がない`)
+      }
+      if (s.marks.some((m) => ['first', 'one', 'another'].includes(norm(s.words[m.a].t)))) problems.push(`${p.id} ${i + 1}文目：first・one・another が枠のまま`)
+    })
+  }
   console.log(`長文 ${built.length}本・${all.length}文`)
   console.log(`目印：順接 ${c.forward}・逆接 ${c.contrast}・理由 ${c.reason}・要約説明 ${c.summary}・例 ${c.example}・並列追加 ${c.add}（うち節どうしの and・or ${c.andClause}）`)
   console.log(`例の内容の（ ）：${parens}/${exampleCount}`)
+  console.log(`二重下線：指示語 ${refCount}・並べる語 ${seqCount}`)
   if (out) {
     writeOut(out, built)
     console.log(`書き出し：${out}`)
@@ -619,7 +784,7 @@ async function main() {
     console.error(`❌ ${problems.length}件\n${problems.slice(0, 40).join('\n')}`)
     process.exitCode = 1
   } else if (check) {
-    console.log('✅ 全長文の全文で、台帳と本文がそろい、例の（ ）と切り替えがそろっている')
+    console.log('✅ 全長文の全文で、台帳と本文がそろい、例の（ ）・二重下線と、画面下部の枠の切り替えがそろっている')
   }
 }
 
