@@ -20,6 +20,7 @@ import { MATH_UNITS, MATH_PROBLEMS } from '../../src/data/math.js'
 import { MATH_EXAM_LEVELS } from '../../src/data/math-exam.js'
 import { PRACTICE_LEVELS } from '../../src/data/subjects/meta.js'
 import { ALL_SUBJECT_UNITS } from '../../src/data/subjects/index.js'
+import { KOKUGO_VOCAB_DOMAINS, KOKUGO_VOCAB_LEVELS } from '../../src/data/kokugo-vocab/index.js'
 import { KNOWN_DUPLICATE_FORMS, PLURAL_ONLY_SENSES, singularCandidates } from '../../src/data/duplicate-forms.js'
 
 const CLASSICS = new Set(['koten-vocab', 'koten-grammar', 'koten-culture', 'koten-reading', 'kanbun-vocab', 'kanbun-grammar', 'kanbun-culture', 'kanbun-kundoku'])
@@ -72,6 +73,8 @@ const AXES = {
   literature: [{ name: '種類', of: (item) => item.kind, values: ['english', 'classical', 'kanbun'] }, { name: '難しさの目安', of: (item) => item.level }],
   math: [{ name: '単元', of: (item) => mathUnitOf.get(item.id), values: MATH_UNITS.map((unit) => unit.id) }],
   'math-history': [{ name: '部', of: (item) => item.part, values: ['basic', 'junior', 'senior'] }],
+  // 国語の語彙（2026-12-11）。公開した分野ごとの教材で、どれも中学・高校・大学入試の3つの段。
+  ...Object.fromEntries(KOKUGO_VOCAB_DOMAINS.map((domain) => [domain.contentId, [{ name: '段', of: (item) => item.level, values: KOKUGO_VOCAB_LEVELS.map((level) => level.id) }]])),
   'math-exam': [{ name: '段', of: (item) => item.level, values: Object.keys(MATH_EXAM_LEVELS) }, { name: '単元', of: (item) => item.unit, values: MATH_UNITS.map((unit) => unit.id) }],
   'social-terms': [{ name: '単元', of: (item) => item.unitId, values: [...subjectUnitIds] }],
   'social-practice': [{ name: '段', of: (item) => item.level, values: Object.keys(PRACTICE_LEVELS) }, { name: '単元', of: (item) => item.unitId, values: [...subjectUnitIds] }],

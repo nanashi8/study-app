@@ -7,6 +7,7 @@ import { KANBUN_VOCAB } from '../data/kanbun-vocab.js'
 import { KANBUN_GRAMMAR } from '../data/kanbun-grammar.js'
 import { KANBUN_CULTURE } from '../data/kanbun-culture.js'
 import { subjectTerms } from '../data/subjects/index.js'
+import { KOKUGO_VOCAB_DOMAINS, kokugoVocabItems } from '../data/kokugo-vocab/index.js'
 
 const entry = (id, label, contentId, screen, params, sourceFile, items) => Object.freeze({
   id,
@@ -31,6 +32,7 @@ export const NORMAL_LEARNING_RECORD_ENTRIES = Object.freeze([
   entry('kanbun-culture', '漢文常識', 'kanbun-culture', 'kanbunCatalog', { domain: 'culture' }, 'src/screens/KanbunCatalog.jsx', KANBUN_CULTURE),
   entry('social-terms', '社会の重要語句', 'social-terms', 'socialHome', {}, 'src/screens/SubjectHome.jsx', subjectTerms('social')),
   entry('science-terms', '理科の重要語句', 'science-terms', 'scienceHome', {}, 'src/screens/SubjectHome.jsx', subjectTerms('science')),
+  ...KOKUGO_VOCAB_DOMAINS.map((meta) => entry(meta.contentId, meta.label, meta.contentId, 'kokugoVocab', { domain: meta.id }, 'src/screens/KokugoVocab.jsx', kokugoVocabItems(meta.id))),
 ])
 
 export const NORMAL_LEARNING_RECORD_TOTAL = NORMAL_LEARNING_RECORD_ENTRIES.reduce(

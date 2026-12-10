@@ -357,7 +357,7 @@ test('学習記録の全永続項目は端末保存・画面発行・クラウ�
   assert.match(storeSource, /partialize:\s*selectProgressState/)
 })
 
-test('履歴リセットの7分類は全54永続項目を漏れなく一度だけ扱う', () => {
+test('履歴リセットの7分類は全55永続項目を漏れなく一度だけ扱う', () => {
   const groupIds = PROGRESS_RESET_GROUPS.map((group) => group.id)
   const combinedFields = [
     ...RESETTABLE_PROGRESS_FIELDS,
@@ -369,11 +369,12 @@ test('履歴リセットの7分類は全54永続項目を漏れなく一度だ�
   // 以前の「マイ単語」（myList）と古典・漢文の登録リストは単語帳へ移したので、保存項目には持たない。
   // 自作カード（英単語以外のカード・作ったカテゴリー・その記録）の3項目を足した（2026-09-30）。
   // 英単語・熟語のスペルのテストの記録（spellingSrs）を足した（2026-12-11、requests/2026-12-11-vocab-test-meaning-spelling.json）。
-  assert.equal(PERSISTED_PROGRESS_FIELDS.length, 54)
+  // 国語の語彙の記録（kokugoVocabSrs）を足した（2026-12-11、requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(PERSISTED_PROGRESS_FIELDS.length, 55)
   assert.equal(PERSISTED_PROGRESS_FIELDS.includes('myList'), false)
   assert.equal(PERSISTED_PROGRESS_FIELDS.includes('kotenWordList'), false)
   assert.equal(PERSISTED_PROGRESS_FIELDS.includes('kanbunCultureList'), false)
-  assert.equal(RESETTABLE_PROGRESS_FIELDS.length, 51) // spellingSrs を「復習の記録と予定」で消す（2026-12-11）
+  assert.equal(RESETTABLE_PROGRESS_FIELDS.length, 52) // spellingSrs・kokugoVocabSrs を「復習の記録と予定」で消す（2026-12-11）
   assert.equal(RESET_PRESERVED_PROGRESS_FIELDS.length, 3)
   assert.equal(new Set(combinedFields).size, combinedFields.length, '保存項目を二重分類しない')
   assert.deepEqual(

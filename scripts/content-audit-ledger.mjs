@@ -34,6 +34,7 @@ import { PUBLIC_DOMAIN_LITERATURE } from '../src/data/public-domain-literature.j
 import { getLiteratureReadingQuestions } from '../src/data/literature-reading.js'
 import { ALL_SUBJECT_QUESTIONS, ALL_SUBJECT_TERMS, termQuestion } from '../src/data/subjects/index.js'
 import { LEARNING_CONTENTS } from '../src/lib/learningContentProgress.js'
+import { KOKUGO_VOCAB_DOMAINS, KOKUGO_VOCAB_QUESTIONS } from '../src/data/kokugo-vocab/index.js'
 import {
   grammarQuestionNeedsMeaningCue,
   grammarRuleExplanationFor,
@@ -136,6 +137,10 @@ const GATE_CATALOG = Object.freeze({
     command: 'npm run audit:basic-reading && node --test tests/basic-reading-content.test.mjs tests/basic-reading-vocab.test.mjs tests/basic-reading-structures.test.mjs tests/basic-reading-screens.test.mjs',
     coverage: '基礎長文の5級×10本、30ルール×5級＝150のルールの学習（使う文・当てはめ方・4択と全選択肢の説明）、本文の全語の級と熟語、頻出テーマと級の語の分野、長さ、全611文の手書きの構造台帳（文の要素・節と句・語順訳・記号の働き）、画面（入口・級・長文・答え合わせ・記録・全文の一文の構文解説）',
   },
+  kokugoVocab: {
+    command: 'node --test tests/kokugo-vocab-data.test.mjs tests/kokugo-vocab-review.test.mjs tests/kokugo-vocab-screens.test.mjs',
+    coverage: '国語の語彙（漢字の書き・漢字の読み・四字熟語・ことわざ・慣用句・抽象語句）の公開した分野の全項目：欄の形、段、例文の印、3つの誤りの選択肢とその説明、誤りが本当に誤りか（同じ語・同じ意味でない）、常用漢字表にない字の読み、全件を読んだ記録の指紋、画面（入口・分野・暗記・テスト・一覧）',
+  },
   juniorSocialScience: {
     command: 'node --test tests/junior-social-science.test.mjs tests/junior-social-science-answers.test.mjs tests/junior-social-science-screens.test.mjs',
     coverage: '中学の社会・理科の全102単元（教科書の単元の並び）、重要語句1,151・演習918問、全選択肢・並べる項目の説明、数を入れる92問の検算と知識826問の読み直しの記録、常用漢字にない字の読み、画面（入口・単元・暗記・語句テスト・演習・出典）',
@@ -170,6 +175,8 @@ const CATEGORY_SPECIFIC_GATES = Object.freeze({
   'social-practice': ['juniorSocialScience'],
   'science-terms': ['juniorSocialScience'],
   'science-practice': ['juniorSocialScience'],
+  // 国語の語彙は、公開した分野ごとの教材（2026-12-11、requests/2026-12-11-kokugo-vocab-quiz.json）。
+  ...Object.fromEntries(KOKUGO_VOCAB_DOMAINS.map((domain) => [domain.contentId, ['kokugoVocab']])),
 })
 
 const itemId = (item, index) => String(item?.id ?? `index:${index}`)
@@ -378,6 +385,15 @@ function buildQuestionBanks() {
       choiceRationalesFor: (item) => item.tiles.map((tile) => tile.note),
       expectedChoiceCounts: [2, 3, 4, 5, 6],
     })),
+    // 国語の語彙のテスト（1語1問）。教材は4択（出題は3択＋わからない）で、どの選択肢にも説明を持つ
+    // （正解はその語の意味、誤りは同じ読みの別の語の意味・まちがえやすい書き方や読みの理由・ほかの語の意味）。
+    stringBank(
+      'kokugo-vocab',
+      '国語の語彙',
+      KOKUGO_VOCAB_QUESTIONS,
+      (item) => item.notes?.[item.answer],
+      { choiceRationalesFor: (item) => item.choices.map((choice) => item.notes?.[choice]) },
+    ),
     // 社会・理科の演習の選ぶ問題。教材は4択（出題は3択＋わからない）で、選択肢の文ごとの説明（notes）を全択に持つ。
     stringBank(
       'subject-practice-choices',

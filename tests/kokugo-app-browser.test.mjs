@@ -88,7 +88,8 @@ test('ポータルは7タイルを 英語・国語・数学・理科・社会・
   await waitScreen('portal')
   assert.deepEqual(await page.locator('.study-app-content button .font-display').allInnerTexts(), ORDER)
 
-  const sections = [['gendai', '現代文', 'gendaiHome'], ['koten', '古文', 'kotenList'], ['kanbun', '漢文', 'kanbunHome']]
+  // 2026-12-11、語彙（漢字・四字熟語・ことわざ・抽象語句）を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  const sections = [['gendai', '現代文', 'gendaiHome'], ['koten', '古文', 'kotenList'], ['kanbun', '漢文', 'kanbunHome'], ['vocab', '語彙', 'kokugoVocabHome']]
   for (const [id, label, screen] of sections) {
     await page.getByRole('button', { name: /国語アプリ/ }).first().click()
     await waitScreen('kokugoHome')

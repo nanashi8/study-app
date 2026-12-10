@@ -55,6 +55,10 @@ const BasicReadingScreen = lazyScreen(() => import('./screens/BasicReading.jsx')
 const BasicReadingPrepScreen = lazyScreen(() => import('./screens/BasicReadingLesson.jsx'), 'BasicReadingPrepScreen')
 const BasicReadingLessonScreen = lazyScreen(() => import('./screens/BasicReadingLesson.jsx'), 'BasicReadingLessonScreen')
 const KokugoHomeScreen = lazyScreen(() => import('./screens/KokugoHome.jsx'), 'KokugoHomeScreen')
+const KokugoVocabHomeScreen = lazyScreen(() => import('./screens/KokugoVocabHome.jsx'), 'KokugoVocabHomeScreen')
+const KokugoVocabScreen = lazyScreen(() => import('./screens/KokugoVocab.jsx'), 'KokugoVocabScreen')
+const KokugoVocabStudyScreen = lazyScreen(() => import('./screens/KokugoVocabStudy.jsx'), 'KokugoVocabStudyScreen')
+const KokugoVocabQuizScreen = lazyScreen(() => import('./screens/KokugoVocabQuiz.jsx'), 'KokugoVocabQuizScreen')
 const GendaiHomeScreen = lazyScreen(() => import('./screens/GendaiHome.jsx'), 'GendaiHomeScreen')
 const GendaiRulesScreen = lazyScreen(() => import('./screens/GendaiRules.jsx'), 'GendaiRulesScreen')
 const GendaiLessonScreen = lazyScreen(() => import('./screens/GendaiLesson.jsx'), 'GendaiLessonScreen')
@@ -193,6 +197,10 @@ const SCREENS = {
   reader: ReaderScreen,
   readingSummary: ReadingSummaryScreen,
   kokugoHome: KokugoHomeScreen,
+  kokugoVocabHome: KokugoVocabHomeScreen,
+  kokugoVocab: KokugoVocabScreen,
+  kokugoVocabStudy: KokugoVocabStudyScreen,
+  kokugoVocabQuiz: KokugoVocabQuizScreen,
   gendaiHome: GendaiHomeScreen,
   gendaiRules: GendaiRulesScreen,
   gendaiLesson: GendaiLessonScreen,

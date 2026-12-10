@@ -1,3 +1,5 @@
+import { KOKUGO_VOCAB_DOMAINS } from '../data/kokugo-vocab/index.js'
+
 const REVIEWABLE_CONTENT_CONFIG = Object.freeze({
   vocab: Object.freeze({ action: 'review', skill: 'vocab' }),
   usage: Object.freeze({ action: 'review', skill: 'usage' }),
@@ -10,6 +12,8 @@ const REVIEWABLE_CONTENT_CONFIG = Object.freeze({
   'kanbun-culture': Object.freeze({ action: 'reviewKanbun', domain: 'culture' }),
   'social-terms': Object.freeze({ action: 'reviewSubjectTerm', subject: 'social' }),
   'science-terms': Object.freeze({ action: 'reviewSubjectTerm', subject: 'science' }),
+  // 国語の語彙は、公開した分野だけ。記録は1つ（kokugoVocabSrs）なので、どの分野も同じ操作で残す。
+  ...Object.fromEntries(KOKUGO_VOCAB_DOMAINS.map((domain) => [domain.contentId, Object.freeze({ action: 'reviewKokugoVocab' })])),
 })
 
 const REVIEW_RESULTS = new Set(['remembered', 'forgot', 'correct', 'wrong'])

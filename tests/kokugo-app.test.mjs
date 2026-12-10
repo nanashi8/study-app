@@ -52,22 +52,24 @@ test('保存された並び：旧3タイルを含むものは新しい既定の�
   assert.deepEqual(normalizeHidden(['koten-quest', 'math-quest']), ['math-quest'])
 })
 
-test('国語アプリのホームに 現代文・古文・漢文 の入口がこの順に並び、それぞれのホームへ進む', () => {
+test('国語アプリのホームに 現代文・古文・漢文・語彙 の入口がこの順に並び、それぞれのホームへ進む', () => {
   const source = readFileSync(new URL('../src/screens/KokugoHome.jsx', import.meta.url), 'utf8')
   const entries = [...source.matchAll(/id: '(\w+)', label: '([^']+)', screen: '(\w+)'/g)].map((match) => match.slice(1))
   assert.deepEqual(entries, [
     ['gendai', '現代文', 'gendaiHome'],
     ['koten', '古文', 'kotenList'],
     ['kanbun', '漢文', 'kanbunHome'],
+    // 2026-12-11、語彙（漢字・四字熟語・ことわざ・抽象語句）を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
+    ['vocab', '語彙', 'kokugoVocabHome'],
   ])
   assert.match(source, /navigate\(section\.screen\)/)
   const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
   assert.match(app, /kokugoHome: KokugoHomeScreen,/)
 })
 
-test('古文・漢文・現代文の全画面は自分のホームへ、そのホームは国語アプリへ、国語アプリはスタディアプリへ戻る', () => {
+test('古文・漢文・現代文・語彙の全画面は自分のホームへ、そのホームは国語アプリへ、国語アプリはスタディアプリへ戻る', () => {
   const children = APP_HOMES.filter((home) => home.parent === 'kokugo')
-  assert.deepEqual(children.map((home) => [home.id, home.label]), [['gendai', '現代文'], ['koten', '古文'], ['kanbun', '漢文']])
+  assert.deepEqual(children.map((home) => [home.id, home.label]), [['gendai', '現代文'], ['koten', '古文'], ['kanbun', '漢文'], ['kokugoVocab', '国語の語彙']])
   let screens = 0
   for (const home of children) {
     for (const screen of home.screens) {
@@ -96,11 +98,11 @@ test('古文・漢文・現代文の全画面は自分のホームへ、その�
   }
 })
 
-test('メニューの「スタディアプリ」の行は 英語・国語（現代文・古文・漢文）・数学・理科・社会・名作 の順で、自作カードは次の節', () => {
+test('メニューの「スタディアプリ」の行は 英語・国語（現代文・古文・漢文・語彙）・数学・理科・社会・名作 の順で、自作カードは次の節', () => {
   const apps = APP_MENU_SECTIONS.find((section) => section.id === 'apps')
   assert.deepEqual(apps.items.map((item) => item.label), [
     'スタディアプリ ホーム', '英語アプリ',
-    '国語アプリ', '国語・現代文', '国語・古文', '国語・漢文',
+    '国語アプリ', '国語・現代文', '国語・古文', '国語・漢文', '国語・語彙',
     '数学アプリ', '理科アプリ', '社会アプリ', '名作に親しむ',
   ])
   assert.equal(apps.items[0].description, '英語・国語・数学・理科・社会・名作・自作カードから選ぶ')

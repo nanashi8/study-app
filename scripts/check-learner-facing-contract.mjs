@@ -443,14 +443,15 @@ if (actualMenuSections.join(',') !== expectedMenuSections.join(',')) {
 }
 const menuSectionCounts = APP_MENU_SECTIONS.map((section) => section.items.length)
 // 2026-12-08、国語アプリの行で「スタディアプリ」の節が 10 行、全 32 行になった（requests/2026-12-08-kokugo-app.json）。
-if (menuSectionCounts.join(',') !== '10,10,5,1,4,2') { // 2026-12-10、ディクテーションを学習サポートから英語の学習へ移した
+// 2026-12-11、国語の語彙の行（国語・語彙）で「スタディアプリ」の節が 11 行、全 33 行になった（requests/2026-12-11-kokugo-vocab-quiz.json）。
+if (menuSectionCounts.join(',') !== '11,10,5,1,4,2') { // 2026-12-10、ディクテーションを学習サポートから英語の学習へ移した
   errors.push(`メニューの項目数が不一致: ${menuSectionCounts.join(',')}`)
 }
 const appHomeEntry = APP_MENU_ITEMS.find((item) => item.kind === 'screen' && item.screen === 'portal')
 if (appHomeEntry?.label !== 'スタディアプリ ホーム') {
   errors.push('メニューからスタディアプリ ホームを直接開けない')
 }
-if (APP_MENU_ITEMS.length !== 32) errors.push(`メニューが全32項目ではない: ${APP_MENU_ITEMS.length}`)
+if (APP_MENU_ITEMS.length !== 33) errors.push(`メニューが全33項目ではない: ${APP_MENU_ITEMS.length}`)
 if (new Set(APP_MENU_SCREEN_DESTINATIONS).size !== APP_MENU_SCREEN_DESTINATIONS.length) {
   errors.push('メニューに重複した画面入口がある')
 }
@@ -491,7 +492,8 @@ if (PROGRESS_RESET_GROUPS.length !== 7) {
   errors.push(`履歴リセットが7分類ではない: ${PROGRESS_RESET_GROUPS.length}`)
 }
 // 2026-12-11、英単語・熟語のスペルのテストの記録（spellingSrs）で対象が 51（requests/2026-12-11-vocab-test-meaning-spelling.json）。
-if (RESETTABLE_PROGRESS_FIELDS.length !== 51 || RESET_PRESERVED_PROGRESS_FIELDS.length !== 3) {
+// 2026-12-11、国語の語彙の記録（kokugoVocabSrs）を「復習の記録と予定」に足して 52（requests/2026-12-11-kokugo-vocab-quiz.json）。
+if (RESETTABLE_PROGRESS_FIELDS.length !== 52 || RESET_PRESERVED_PROGRESS_FIELDS.length !== 3) {
   errors.push(`履歴リセットの対象数が不一致: 対象${RESETTABLE_PROGRESS_FIELDS.length}・保持${RESET_PRESERVED_PROGRESS_FIELDS.length}`)
 }
 if (new Set(coveredProgressFields).size !== coveredProgressFields.length) {

@@ -31,12 +31,15 @@ const EXPECTED_COUNTS = Object.freeze({
   // 2026-12-03、理科の語句76語を足した（requests/2026-12-02-choice-match-science-100.json）。
   // 2026-12-04、高校の物理の冊（語句468語・問題512問）と化学の冊（語句480語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
   'science-terms': 502 + 76 + 17 + 468 + 480 + 11,
+  // 2026-12-11、国語の語彙の漢字の書き（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  'kokugo-kanji-write': 1006,
 })
 
-test('指定11カテゴリの通常入口11,029項目を欠落なくスワイプ記録へ接続する', () => {
-  assert.equal(NORMAL_LEARNING_RECORD_ENTRIES.length, 11)
+test('指定12カテゴリの通常入口12,035項目を欠落なくスワイプ記録へ接続する', () => {
+  // 2026-12-11、国語の語彙の漢字の書きを足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(NORMAL_LEARNING_RECORD_ENTRIES.length, 12)
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
-  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89)
+  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006)
   assert.deepEqual(
     Object.fromEntries(NORMAL_LEARNING_RECORD_ENTRIES.map((entry) => [entry.id, entry.items.length])),
     EXPECTED_COUNTS,
@@ -61,7 +64,7 @@ test('指定11カテゴリの通常入口11,029項目を欠落なくスワイプ
   }
 })
 
-test('11カテゴリすべての通常画面そのものが共通スワイプ一覧を描画する', () => {
+test('12カテゴリすべての通常画面そのものが共通スワイプ一覧を描画する', () => {
   const sourceFiles = [...new Set(NORMAL_LEARNING_RECORD_ENTRIES.map((entry) => entry.sourceFile))]
   const sourceByFile = new Map(sourceFiles.map((sourceFile) => [
     sourceFile,
@@ -70,6 +73,7 @@ test('11カテゴリすべての通常画面そのものが共通スワイプ一
 
   assert.deepEqual(sourceFiles.sort(), [
     'src/screens/KanbunCatalog.jsx',
+    'src/screens/KokugoVocab.jsx',
     'src/screens/KotenCulture.jsx',
     'src/screens/KotenGrammar.jsx',
     'src/screens/KotenList.jsx',

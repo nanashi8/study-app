@@ -8,7 +8,7 @@ import test from 'node:test'
 
 const readJson = async (relative) => JSON.parse(await readFile(new URL(relative, import.meta.url), 'utf8'))
 
-test('全教材監査台帳は26カテゴリの母数・ゲート・ハッシュ・合否を保持する', async () => {
+test('全教材監査台帳は27カテゴリの母数・ゲート・ハッシュ・合否を保持する', async () => {
   const ledger = await readJson('../docs/audits/content-audit-ledger.json')
   assert.equal(ledger.schemaVersion, 1)
   assert.equal(ledger.result, 'pass')
@@ -16,8 +16,9 @@ test('全教材監査台帳は26カテゴリの母数・ゲート・ハッシュ
   // 2026-09-30、中学の社会・理科（重要語句・演習の4カテゴリ、2,069件）で24カテゴリになった。
   // 2026-10-28、基礎長文（50本・ルールの問題150問）で25カテゴリになった（requests/2026-10-28-basic-reading.json）。
   // 2026-12-04、現代文の読解（本文10本・問題30問）で26カテゴリになった（requests/2026-12-04-gendai-reading.json）。
-  assert.equal(ledger.scope.categoryCount, 26)
-  assert.equal(ledger.categories.length, 26)
+  // 2026-12-11、国語の語彙の漢字の書き（1,006語・1,006問）で27カテゴリになった（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(ledger.scope.categoryCount, 27)
+  assert.equal(ledger.categories.length, 27)
   // 2026-11-04、地理総合・歴史総合の語句と問題を足し、地理探究・日本史探究を加えて 21,632 から 24,195 項目になった。
   // 2026-11-13、文法の前置詞の3単元に選択問題54問を足して 24,249 項目・24,468 問になった（requests/2026-11-13-grammar-small-units.json）。
   // 2026-11-28、中学の入試の段に実際の公立高校入試をもとにした問題1998問を足した（requests/2026-11-28-junior-exam-questions.json）。
@@ -32,7 +33,7 @@ test('全教材監査台帳は26カテゴリの母数・ゲート・ハッシュ
   // 2026-12-05、現代文を2コースに分け入試の型の本文13本・問題73問を足し（requests/2026-12-05-gendai-exam-courses.json）、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-10、英作文のテーマ別を実際の入試の自由英作文21題で作り直し、14題から21題（7題ふえた）になった（requests/2026-12-10-writing-reorder-exam.json）。
-  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7)
+  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006)
   // 2026-10-25、数学の歴史のテスト252問を削除した。2026-10-28、基礎長文のルールの問題150問を足した。
   // 2026-11-04、社会の語句（1,417）と演習（1,146）を足して 21,851 から 24,414 問になった。
   // 2026-12-01、中学の社会の文で書く問題580問と語句テスト2,255問を足した。
@@ -40,7 +41,7 @@ test('全教材監査台帳は26カテゴリの母数・ゲート・ハッシュ
   // 同じ日、高校の社会4冊を共通テストの範囲を網羅するように広げた語句と問題（240＋263、250＋261）を足した。
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-10、英作文のテーマ別が14題から21題になった（requests/2026-12-10-writing-reorder-exam.json）。
-  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 30 + 240 + 263 + 250 + 261 + 143 + 147 + 73 + 35 + 57 + 65 + 89 + 7)
+  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 30 + 240 + 263 + 250 + 261 + 143 + 147 + 73 + 35 + 57 + 65 + 89 + 7 + 1006)
   assert.ok(ledger.scope.overallContentSha256)
   assert.ok(ledger.auditImplementation.sha256)
   for (const category of ledger.categories) {

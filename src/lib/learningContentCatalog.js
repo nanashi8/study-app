@@ -14,6 +14,7 @@ import {
 import { KANBUN_VOCAB_CATEGORIES } from '../data/kanbun-vocab.js'
 import { KANBUN_GRAMMAR_CATEGORIES } from '../data/kanbun-grammar.js'
 import { KANBUN_CULTURE_CATEGORIES } from '../data/kanbun-culture.js'
+import { KOKUGO_VOCAB_DOMAIN_BY_ID, KOKUGO_VOCAB_DOMAINS, KOKUGO_VOCAB_LEVEL_BY_ID } from '../data/kokugo-vocab/index.js'
 import { KANBUN_LEVEL_BY_ID } from '../data/kanbun-meta.js'
 import { LITERATURE_KIND_META } from '../data/public-domain-literature.js'
 import { MATH_PROBLEMS, MATH_UNITS } from '../data/math.js'
@@ -216,6 +217,14 @@ function presentationFor(contentId, item) {
       subtitle: item.answer || item.detail,
       field: labelFor(labels, item.category),
       level: KANBUN_LEVEL_BY_ID[item.level]?.shortLabel || '',
+    }
+  }
+  if (contentId.startsWith('kokugo-')) {
+    return {
+      title: item.title,
+      subtitle: item.domain === 'kanjiWrite' || item.domain === 'kanjiRead' ? `${item.yomi}・${item.meaning}` : item.meaning,
+      field: KOKUGO_VOCAB_DOMAIN_BY_ID[item.domain]?.label || '国語の語彙',
+      level: KOKUGO_VOCAB_LEVEL_BY_ID[item.level]?.label || '',
     }
   }
   if (contentId === 'kanbun-kundoku') {
@@ -490,6 +499,8 @@ export const LEARNING_CONTENT_CATALOG_ACTIONS = Object.freeze({
   'kanbun-grammar': { selection: 'many', verb: '暗記' },
   'kanbun-culture': { selection: 'many', verb: '暗記' },
   'kanbun-kundoku': { selection: 'many', verb: '問題へ' },
+  // 国語の語彙は、公開した分野だけ。
+  ...Object.fromEntries(KOKUGO_VOCAB_DOMAINS.map((domain) => [domain.contentId, { selection: 'many', verb: '暗記' }])),
   gendai: { selection: 'one', verb: '解く' },
   literature: { selection: 'one', verb: '読む' },
   math: { selection: 'one', verb: '解く' },
@@ -600,6 +611,9 @@ export function learningContentCatalogLaunch(
   }
   if (content.id === 'kanbun-kundoku') {
     return { screen: 'kanbunKundokuQuiz', params: { ...common, ids, preserveOrder: true } }
+  }
+  if (content.id.startsWith('kokugo-')) {
+    return { screen: 'kokugoVocabStudy', params: { ...common, domain: content.screenParams?.domain, ids, preserveOrder: true } }
   }
   if (content.id === 'literature') {
     return { screen: 'literatureReader', params: { workId: ids[0], returnTo } }

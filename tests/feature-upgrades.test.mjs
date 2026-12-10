@@ -195,9 +195,10 @@ test('メニューの全教材・個人機能は公開ルートに存在し、�
   )
 
   // 2026-12-08、国語アプリのホーム（kokugoHome）で 96。メニューは国語アプリの行で 32 行・画面の行 28。
-  assert.equal(publicScreens.size, 96)
-  assert.equal(APP_MENU_ITEMS.length, 32)
-  assert.equal(APP_MENU_SCREEN_DESTINATIONS.length, 28)
+  // 2026-12-11、国語の語彙の4画面（kokugoVocabHome・kokugoVocab・kokugoVocabStudy・kokugoVocabQuiz）で 100、メニューの教材の行「国語・語彙」で 33 行（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(publicScreens.size, 100)
+  assert.equal(APP_MENU_ITEMS.length, 33)
+  assert.equal(APP_MENU_SCREEN_DESTINATIONS.length, 29)
   assert.deepEqual(
     APP_MENU_SCREEN_DESTINATIONS.filter((screen) => !publicScreens.has(screen)),
     [],

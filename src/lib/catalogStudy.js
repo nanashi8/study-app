@@ -4,6 +4,7 @@
 // 一覧へ戻ったとき（切替・戻る・暗記の完了のどれでも）は、暗記で答えた項目を一覧から隠し、見ていたカードの行を画面に出す。
 // 答えたかどうかは、開いたときと戻ったときの学習の記録（一覧の行の memoryAt・memoryStatus）の差で決める。
 import { LEARNING_CONTENTS } from './learningContentProgress.js'
+import { KOKUGO_VOCAB_DOMAINS } from '../data/kokugo-vocab/index.js'
 import { learningContentCatalogLaunch, learningContentCatalogRows } from './learningContentCatalog.js'
 
 // 暗記の画面がある教材。ほかの教材（長文・数学・演習など）の一覧は、行を押したときの今の動きのまま。
@@ -12,6 +13,8 @@ export const CATALOG_STUDY_CONTENTS = Object.freeze([
   'koten-vocab', 'koten-grammar', 'koten-culture',
   'kanbun-vocab', 'kanbun-grammar', 'kanbun-culture',
   'social-terms', 'science-terms',
+  // 国語の語彙は、公開した分野だけ。
+  ...KOKUGO_VOCAB_DOMAINS.map((domain) => domain.contentId),
 ])
 
 export const catalogStudySupported = (contentId) => CATALOG_STUDY_CONTENTS.includes(contentId)

@@ -81,6 +81,8 @@ export function wordBookLaunchTarget(domain, mode, ids, { title, returnTo } = {}
       }
     case 'kanbunKundoku':
       return { screen: 'kanbunKundokuQuiz', params: { ids, title, ...back } }
+    case 'kokugoVocab':
+      return { screen: study ? 'kokugoVocabStudy' : 'kokugoVocabQuiz', params: { ids, title, ...back } }
     case 'socialTerms':
       return { screen: study ? 'socialStudy' : 'socialQuiz', params: { ids, title, ...back } }
     case 'scienceTerms':

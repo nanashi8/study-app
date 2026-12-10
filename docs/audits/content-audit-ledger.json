@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-10T18:06:27.996Z",
+  "auditedAt": "2026-12-10T19:43:19.673Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
   "failures": [],
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
-    "categoryCount": 26,
-    "learningItemCount": 36422,
-    "quizItemCount": 36721,
-    "storedAndGeneratedQuestionPathCount": 20724,
-    "storedAndGeneratedChoicePathCount": 81577,
-    "overallContentSha256": "60e15bb0c1ff1146d5511d18c6992edb707cd1c7e71fc878b65e319b14ee9b6b"
+    "categoryCount": 27,
+    "learningItemCount": 37428,
+    "quizItemCount": 37727,
+    "storedAndGeneratedQuestionPathCount": 21730,
+    "storedAndGeneratedChoicePathCount": 85601,
+    "overallContentSha256": "9d3568a83dad8c5c264aa7cf885e738c28aab4cdb1e6b9823d636c3fefc5c01c"
   },
   "completionCriteria": [
-    "全26教材カテゴリのID・母数・重複・内容ハッシュが一致する",
+    "全27教材カテゴリのID・母数・重複・内容ハッシュが一致する",
     "全問題バンクで選択肢が重複せず、正答が一つだけ存在し、問題別解説がある",
     "英語長文と学習診断の読解の正解・全誤答・わからない1,034経路で、本文の根拠を示す解説と出題した選択肢すべての説明を表示する",
     "英文法は全3,450問・全13,800選択肢に問題文固有の根拠を持つ",
@@ -118,13 +118,17 @@
       "command": "npm run audit:basic-reading && node --test tests/basic-reading-content.test.mjs tests/basic-reading-vocab.test.mjs tests/basic-reading-structures.test.mjs tests/basic-reading-screens.test.mjs",
       "coverage": "基礎長文の5級×10本、30ルール×5級＝150のルールの学習（使う文・当てはめ方・4択と全選択肢の説明）、本文の全語の級と熟語、頻出テーマと級の語の分野、長さ、全611文の手書きの構造台帳（文の要素・節と句・語順訳・記号の働き）、画面（入口・級・長文・答え合わせ・記録・全文の一文の構文解説）"
     },
+    "kokugoVocab": {
+      "command": "node --test tests/kokugo-vocab-data.test.mjs tests/kokugo-vocab-review.test.mjs tests/kokugo-vocab-screens.test.mjs",
+      "coverage": "国語の語彙（漢字の書き・漢字の読み・四字熟語・ことわざ・慣用句・抽象語句）の公開した分野の全項目：欄の形、段、例文の印、3つの誤りの選択肢とその説明、誤りが本当に誤りか（同じ語・同じ意味でない）、常用漢字表にない字の読み、全件を読んだ記録の指紋、画面（入口・分野・暗記・テスト・一覧）"
+    },
     "juniorSocialScience": {
       "command": "node --test tests/junior-social-science.test.mjs tests/junior-social-science-answers.test.mjs tests/junior-social-science-screens.test.mjs",
       "coverage": "中学の社会・理科の全102単元（教科書の単元の並び）、重要語句1,151・演習918問、全選択肢・並べる項目の説明、数を入れる92問の検算と知識826問の読み直しの記録、常用漢字にない字の読み、画面（入口・単元・暗記・語句テスト・演習・出典）"
     }
   },
   "auditImplementation": {
-    "sha256": "459076e3d393bf81b9cc968f00648b9e95521844530bcb6d747aad217a142728",
+    "sha256": "7c68c6b17bdc2e7f2a132287b9ef0a43b6bb0c8f451d419288b77067b88d160a",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -361,6 +365,10 @@
       "tests/kanbun.test.mjs",
       "tests/kokugo-app-browser.test.mjs",
       "tests/kokugo-app.test.mjs",
+      "tests/kokugo-vocab-data.test.mjs",
+      "tests/kokugo-vocab-kanji-write.test.mjs",
+      "tests/kokugo-vocab-review.test.mjs",
+      "tests/kokugo-vocab-screens.test.mjs",
       "tests/koten-culture.test.mjs",
       "tests/koten-curriculum.test.mjs",
       "tests/koten-grammar.test.mjs",
@@ -969,6 +977,29 @@
       "failures": []
     },
     {
+      "id": "kokugo-kanji-write",
+      "group": "kokugo",
+      "label": "漢字の書き",
+      "learningUnit": "語",
+      "quizUnit": "問",
+      "learningItemCount": 1006,
+      "quizItemCount": 1006,
+      "learningIdOrderSha256": "44c10d764b22ada1674c79932987610f57e0f00ab08f199204518065b690b7f9",
+      "quizIdOrderSha256": "1af2a402866174460f1b1209d1e6d797bc02533b19bbf546f43afd71a91a0654",
+      "contentSha256": "72615f034119d7a2af1c214fe9f0ddc4d3ff957683c9317613e82ad0564e0712",
+      "auditGateIds": [
+        "inventory",
+        "coreData",
+        "behavior",
+        "learnerCopy",
+        "routesAndProgress",
+        "kokugoVocab"
+      ],
+      "result": "pass",
+      "failureCount": 0,
+      "failures": []
+    },
+    {
       "id": "gendai",
       "group": "gendai",
       "label": "現代文の読解",
@@ -1317,6 +1348,18 @@
       "generalRationaleCount": 865,
       "choiceSpecificRationaleCount": 2746,
       "questionSetSha256": "e802617a4ccdd1b3efef95842bb75f58d747e28caef1a7c1d85388bd401fe88b",
+      "result": "pass",
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "id": "kokugo-vocab",
+      "label": "国語の語彙",
+      "questionCount": 1006,
+      "choiceCount": 4024,
+      "generalRationaleCount": 1006,
+      "choiceSpecificRationaleCount": 4024,
+      "questionSetSha256": "26773805f9742bcc24be3672d148e881c5d3cd6bb2db313882328b7bd4912f2e",
       "result": "pass",
       "failureCount": 0,
       "failures": []

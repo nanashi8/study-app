@@ -15,7 +15,7 @@ export const PROGRESS_RESET_GROUPS = Object.freeze([
   resetGroup(
     'review',
     '復習の記録と予定',
-    '英単語・語源・古典・漢文・社会・理科・自作カードの復習記録と予定',
+    '英単語・語源・古典・漢文・国語の語彙・社会・理科・自作カードの復習記録と予定',
     [
       'srs',
       'spellingSrs',
@@ -30,6 +30,7 @@ export const PROGRESS_RESET_GROUPS = Object.freeze([
       'kanbunKundokuSrs',
       'socialTermSrs',
       'scienceTermSrs',
+      'kokugoVocabSrs',
       'customCardSrs',
     ],
     // 復習記録を消すと、そこから作られる成績・分析だけが残って数字が合わなくなる。

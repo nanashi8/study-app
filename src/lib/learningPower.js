@@ -69,6 +69,36 @@ const SKILL_ROUTES = {
     label: '古典文法',
     actionLabel: '古典文法へ',
   },
+  kokugo_kanji_write: {
+    screen: 'kokugoVocab',
+    params: { domain: 'kanjiWrite' },
+    label: '漢字の書き',
+    actionLabel: '漢字の書きへ',
+  },
+  kokugo_kanji_read: {
+    screen: 'kokugoVocab',
+    params: { domain: 'kanjiRead' },
+    label: '漢字の読み',
+    actionLabel: '漢字の読みへ',
+  },
+  kokugo_yoji: {
+    screen: 'kokugoVocab',
+    params: { domain: 'yoji' },
+    label: '四字熟語',
+    actionLabel: '四字熟語へ',
+  },
+  kokugo_kotowaza: {
+    screen: 'kokugoVocab',
+    params: { domain: 'kotowaza' },
+    label: 'ことわざ・慣用句',
+    actionLabel: 'ことわざ・慣用句へ',
+  },
+  kokugo_abstract: {
+    screen: 'kokugoVocab',
+    params: { domain: 'abstract' },
+    label: '抽象語句',
+    actionLabel: '抽象語句へ',
+  },
   koten_culture: {
     screen: 'kotenCulture',
     label: '古典常識',

@@ -41,6 +41,13 @@ export const APP_HOMES = [
     ],
   },
   {
+    id: 'kokugoVocab',
+    screen: 'kokugoVocabHome',
+    label: '国語の語彙',
+    parent: 'kokugo',
+    screens: ['kokugoVocabHome', 'kokugoVocab', 'kokugoVocabStudy', 'kokugoVocabQuiz'],
+  },
+  {
     id: 'math',
     screen: 'mathMap',
     label: '数学アプリ',

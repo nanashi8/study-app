@@ -104,12 +104,13 @@ export const APP_MENU_SECTIONS = Object.freeze([
   section('apps', 'スタディアプリ', [
     screenItem('portal', 'スタディアプリ ホーム', '英語・国語・数学・理科・社会・名作・自作カードから選ぶ'),
     contentItem('home', '英語アプリ', '英検5級〜1級の主要学習', settingsOf(...Object.values(ENGLISH_CONTENT_SETTINGS))),
-    // 国語アプリの中に 現代文・古文・漢文 を置く。設定は古文・漢文の行で、それぞれ変える。
-    screenItem('kokugoHome', '国語アプリ', '現代文・古文・漢文から選ぶ'),
+    // 国語アプリの中に 現代文・古文・漢文・語彙 を置く。設定は古文・漢文・語彙の行で、それぞれ変える。
+    screenItem('kokugoHome', '国語アプリ', '現代文・古文・漢文・語彙から選ぶ'),
     // 現代文は設定の値を使わないので、押すとホームがそのまま開く。
     screenItem('gendaiHome', '国語・現代文', '評論・小説・随筆の読み方のルールと読解問題'),
     contentItem('kotenList', '国語・古文', '古典単語・文法・常識・短文', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
     contentItem('kanbunHome', '国語・漢文', '漢語・漢文法・漢文常識・返り点', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
+    contentItem('kokugoVocabHome', '国語・語彙', '漢字の書き・読み・四字熟語・ことわざ・抽象語句', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
     // 数学の歴史のテストは、問題数・正解したら自動で次へ・出題バランスを使う。
     contentItem('mathMap', '数学アプリ', '単元マップと理解度', settingsOf(QUESTION_TEST, STUDY_MIX)),
     // 社会・理科は、重要語句の暗記（カード）と語句テスト・演習（基礎・標準・入試）を使う。
@@ -198,6 +199,7 @@ const DAILY_GOAL_UNITS = Object.freeze({
   phrases: '項目',
   kotenList: '項目',
   kanbunHome: '項目',
+  kokugoVocabHome: '語',
   socialHome: '語句',
   scienceHome: '語句',
 })

@@ -85,7 +85,7 @@ const DAY = todayIndex(NOW)
 const idsOf = (items) => items.map((item) => item.id)
 const read = (relative) => readFileSync(new URL(relative, import.meta.url), 'utf8')
 
-// 学習記録の全12種類と、それぞれへ書くストアの操作。
+// 学習記録の全13種類と、それぞれへ書くストアの操作（2026-12-11、国語の語彙の kokugoVocabSrs を足した。requests/2026-12-11-kokugo-vocab-quiz.json）。
 const WRITERS = Object.freeze({
   srs: (id, result) => useStore.getState().review(id, result, 'vocab'),
   etymologySrs: (id, result) => useStore.getState().reviewEtymology(id, result),
@@ -99,6 +99,7 @@ const WRITERS = Object.freeze({
   kanbunKundokuSrs: (id, result) => useStore.getState().reviewKanbunKundoku(id, result),
   socialTermSrs: (id, result) => useStore.getState().reviewSubjectTerm('social', id, result),
   scienceTermSrs: (id, result) => useStore.getState().reviewSubjectTerm('science', id, result),
+  kokugoVocabSrs: (id, result) => useStore.getState().reviewKokugoVocab(id, result),
 })
 const FIELDS = Object.keys(WRITERS)
 
@@ -407,7 +408,7 @@ test('全24画面の出題口を数える（最上位・後回しの確かめの
 
 // ── 直近の答え ─────────────────────────────────────────
 
-test('直近の答え：暗記とテストを通して答えた順に5回まで残し、全12種類の記録で同じ', () => {
+test('直近の答え：暗記とテストを通して答えた順に5回まで残し、全13種類の記録で同じ', () => {
   assert.equal(REVIEW_MARK_LIMIT, 5)
   for (const field of FIELDS) {
     const entry = recordedEntry(field, [
@@ -612,7 +613,7 @@ test('最上位：級別の混合テスト（文法の形式の巡回）・リ�
 
 // ── しつこく出す ─────────────────────────────────────────
 
-test('しつこく：何度もまちがえたら段階0・復習日を今日にし、正解しても3回続けて成功するまで毎日出す（全12種類）', () => {
+test('しつこく：何度もまちがえたら段階0・復習日を今日にし、正解しても3回続けて成功するまで毎日出す（全13種類）', () => {
   for (const field of FIELDS) {
     withStore((setNow) => {
       useStore.setState({ [field]: {} })
@@ -807,7 +808,7 @@ test('忘れかける前：180日の試算（準2級・毎日 暗記10枚→テ�
 
 // ── 傾向で間隔を変える ────────────────────────────────────
 
-test('間隔：全12種類の記録で、同じ日のくり返しでは段階を上げず、間をあけた成功でのばす', () => {
+test('間隔：全13種類の記録で、同じ日のくり返しでは段階を上げず、間をあけた成功でのばす', () => {
   for (const field of FIELDS) {
     const sameDay = recordedEntry(field, [[0, 'remembered', 240], [0, 'correct', 180], [0, 'remembered', 120], [0, 'correct', 60]])
     assert.equal(sameDay.box, 1, `${field}: 同じ日に4回成功しても段階1`)
@@ -830,7 +831,7 @@ test('間隔：全12種類の記録で、同じ日のくり返しでは段階を
   }
 })
 
-test('間隔：1回のまちがいはこれまでどおり、2回目のまちがい（苦手）で段階0・今日からやり直す（全12種類）', () => {
+test('間隔：1回のまちがいはこれまでどおり、2回目のまちがい（苦手）で段階0・今日からやり直す（全13種類）', () => {
   for (const field of FIELDS) {
     withStore((setNow) => {
       const answer = (daysAgo, result) => {
@@ -888,12 +889,13 @@ test('一覧と学習結果：わたしの学習の一覧は全教材で苦手�
   const state = {
     srs: {}, etymologySrs: {}, kotenSrs: {}, kotenGrammarSrs: {}, kotenCultureSrs: {},
     kotenInterpretationSrs: {}, kanbunVocabSrs: {}, kanbunGrammarSrs: {}, kanbunCultureSrs: {},
-    kanbunKundokuSrs: {}, socialTermSrs: {}, scienceTermSrs: {}, contentQuizResults: {}, readingsDone: [],
+    kanbunKundokuSrs: {}, socialTermSrs: {}, scienceTermSrs: {}, kokugoVocabSrs: {}, contentQuizResults: {}, readingsDone: [],
     writingProgress: {}, mathDone: [], mathStoryLog: [], learningNotebook: null,
   }
   const srsContents = LEARNING_CONTENTS.filter((content) => content.kind === 'srs')
   // 2026-09-30、社会・理科の重要語句（social-terms・science-terms）で2つ増えた。
-  assert.equal(srsContents.length, 16)
+  // 2026-12-11、国語の語彙の漢字の書き（kokugo-kanji-write）で1つ増えた（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(srsContents.length, 17)
   for (const content of srsContents) {
     const [once, repeated] = [content.items[0].id, content.items[5].id]
     const store = {

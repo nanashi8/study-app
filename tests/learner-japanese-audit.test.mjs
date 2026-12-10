@@ -201,7 +201,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-10、英作文のテーマ別の分岐の処理（src/lib/writingBranch.js）で 409（requests/2026-12-10-writing-reorder-exam.json）。
   // 2026-12-11、英単語・熟語のスペルのテストの画面（src/screens/SpellingQuiz.jsx）と問題・入口の部品
   // （src/lib/spellingPuzzle.js・src/lib/spellingQuiz.js）で 412（requests/2026-12-11-vocab-test-meaning-spelling.json）。
-  assert.equal(result.learnerFiles, 412)
+  // 2026-12-11、国語の語彙の画面4つと部品1つ（KokugoVocabHome・KokugoVocab・KokugoVocabStudy・KokugoVocabQuiz・KokugoVocabParts）で 417（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(result.learnerFiles, 417)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -289,7 +290,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 表記が25減り、重複なしが16減った（requests/2026-12-10-writing-reorder-exam.json）。
   // 2026-12-11、英単語・熟語のスペルのテストの画面の文と、入口の「意味テスト」「スペルテスト」・読み上げ名・進み具合の帯の名前で 19304
   // （requests/2026-12-11-vocab-test-meaning-spelling.json）。
-  assert.equal(result.learnerJapaneseEntries, 19304)
+  // 2026-12-11、国語の語彙の画面・部品・表の文言で 19442（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(result.learnerJapaneseEntries, 19442)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -333,7 +335,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-10、数学の単元ページ①を読み物と道具箱にして 14236（requests/2026-12-10-math-learn-article.json）。
   // 2026-12-10、④文型の M の働きの名前（原因・対照・制限・格の名前など）で重なりのない文が 14243（requests/2026-12-10-svoc-modifier-kinds.json）。
   // 2026-12-11、英単語・熟語のスペルのテストの画面と入口の文で重なりのない文が 14253（requests/2026-12-11-vocab-test-meaning-spelling.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14253)
+  assert.equal(result.learnerUniqueJapaneseEntries, 14314)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -384,6 +386,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-08、英単語・熟語の行の語源（src/lib/catalogRowOrigin.js）で 1 ファイル増えた（requests/2026-12-08-catalog-tools-dock.json）。
   // 2026-12-09、一覧を確認の見え方を端末に保つ部品2ファイル（src/lib/catalogMemory.js・src/lib/useRememberedCatalog.js）で +2
   // （requests/2026-12-09-catalog-state-persist.json）。
+  // 2026-12-11、国語の語彙の画面・部品5ファイルとデータ6ファイル（src/data/kokugo-vocab/ の index と5分野）で +11（requests/2026-12-11-kokugo-vocab-quiz.json）。
   assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2
     // 2026-12-09、一覧から開く暗記の部品2ファイルで +2（requests/2026-12-09-catalog-detail-to-study.json）。
     + 2
@@ -402,7 +405,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-11、スペルのテストの画面・問題・入口の部品と構文の枠の台帳（src/data/syntax-spelling-targets.js）の4ファイルで +4
     // （requests/2026-12-11-vocab-test-meaning-spelling.json）。
-    + 4)
+    + 4 + 11)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -479,6 +482,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-09、④文型の語を押して入れ子の文型を開く・閉じる読み上げ名で 3 増えた（requests/2026-12-09-svoc-tap-toggles-nesting.json）。
   // 2026-12-09、一覧から開く暗記の部品の日本語で +20（requests/2026-12-09-catalog-detail-to-study.json）。
   // 2026-12-09、似た語の欄の説明文を消して -1（requests/2026-12-09-lookalike-kind-guide.json）。
+  // 2026-12-11、国語の語彙（データは分野ごとに1つの文字列で、画面・部品・表の文言が増えた）で +183（requests/2026-12-11-kokugo-vocab-quiz.json）。
   assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
     // 2026-12-09、語源の学ぶ画面のしぼった範囲の操作を画面下部の枠へ移して +7（requests/2026-12-09-roots-dock-duplicate.json）。
     + 7
@@ -500,7 +504,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // （requests/2026-12-10-social-answer-leak.json）。
     + 3440
     // 2026-12-11、英単語・熟語のスペルのテストの画面と入口の文で +71（requests/2026-12-11-vocab-test-meaning-spelling.json）。
-    + 71)
+    + 71 + 183)
   assert.equal(result.issues.length, 0)
 })
 

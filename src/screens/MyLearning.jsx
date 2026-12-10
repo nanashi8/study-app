@@ -44,6 +44,11 @@ const CONTENT_META = Object.freeze({
   'kanbun-grammar': { Icon: Lightbulb, tone: 'text-rose-800 bg-rose-50' },
   'kanbun-culture': { Icon: BookOpen, tone: 'text-rose-800 bg-rose-50' },
   'kanbun-kundoku': { Icon: Cards, tone: 'text-red-800 bg-red-50' },
+  'kokugo-kanji-write': { Icon: Book, tone: 'text-teal-800 bg-teal-50' },
+  'kokugo-kanji-read': { Icon: Book, tone: 'text-blue-800 bg-blue-50' },
+  'kokugo-yoji': { Icon: Lightbulb, tone: 'text-amber-800 bg-amber-50' },
+  'kokugo-kotowaza': { Icon: BookOpen, tone: 'text-pink-800 bg-pink-50' },
+  'kokugo-abstract': { Icon: Lightbulb, tone: 'text-indigo-800 bg-indigo-50' },
   literature: { Icon: BookOpen, tone: 'text-teal-700 bg-teal-50' },
   math: { Icon: MathRoot, tone: 'text-indigo-700 bg-indigo-50' },
 })
@@ -126,6 +131,10 @@ export function MyLearningScreen() {
   const dueTotal = contentRows.reduce((sum, content) => sum + content.due, 0)
 
   const openContent = (content) => {
+    if (content.screenParams) {
+      navigate(content.screen, content.screenParams)
+      return
+    }
     if (content.id.startsWith('kanbun-') && content.id !== 'kanbun-kundoku') {
       navigate(content.screen, { domain: content.id.replace('kanbun-', '') })
       return
