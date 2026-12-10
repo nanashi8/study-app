@@ -11,8 +11,10 @@
 //   node scripts/prototype-discourse-markers.mjs --check [--passage <長文id>] 全長文（または1本）を確かめる
 //     確かめること：構造台帳と本文の語が一字一句そろう・台帳の括弧が閉じる・例のつなぎの語すべてに（ ）の範囲がある・
 //     and・or の3通りの見せ方と例の2通りの見せ方が画面にある
-import { mkdirSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { tmpdir } from 'node:os'
+import { extname, join, resolve } from 'node:path'
 
 const DATA = new URL('../src/data/', import.meta.url)
 const load = (path) => import(new URL(path, DATA).href)
@@ -442,24 +444,25 @@ main{padding:4px 16px 28px}
 .el{display:inline-block;position:relative;line-height:1.6;margin-right:5px;padding-bottom:16px;vertical-align:top}
 .el::after{content:"";position:absolute;left:0;right:0;bottom:13px;border-bottom:2px solid var(--c,var(--K))}
 .el .lb{position:absolute;left:0;bottom:-3px;font-size:11px;font-weight:700;color:var(--c,var(--K));white-space:nowrap}
-.plain .el{padding-bottom:0;margin-right:4px}.plain .el::after,.plain .el .lb{display:none}
+/* 表示の切り替えは見えなくするだけで場所を残す（2026-12-10「文字を動かさずに」） */
+.plain .el::after,.plain .el .lb{visibility:hidden}
 .r-S,.r-仮S,.r-真S{--c:var(--S)}.r-V{--c:var(--V)}.r-O,.r-O1,.r-O2,.r-仮O,.r-真O{--c:var(--O)}.r-C{--c:var(--C)}.r-M{--c:var(--M)}
-.mk{position:relative;display:inline-block;padding:0 .5em;margin:0 1px;font-weight:700}
+.mk{position:relative;display:inline-block;padding:0 .5em;margin:0 1px}
 .mk svg{position:absolute;inset:-3px 0;width:100%;height:calc(100% + 6px);overflow:visible;pointer-events:none}
 .mk polygon,.mk rect,.mk ellipse{fill:none;stroke:var(--k,var(--mk));stroke-width:1.6;stroke-linejoin:round}
 .colored .mk{--k:var(--kc)}.colored .pa{color:var(--summary)}
 .mk.forward{--kc:var(--forward)}.mk.contrast{--kc:var(--contrast)}.mk.reason{--kc:var(--reason)}.mk.summary,.mk.example{--kc:var(--summary)}.mk.add{--kc:var(--add)}
 .mk.add{padding:0 .75em}.mk.add svg{inset:-6px -1px;width:calc(100% + 2px);height:calc(100% + 12px)}
 .mk.forward,.mk.contrast{padding-right:.85em}.mk.contrast,.mk.reason{padding-left:.85em}
-.off{font-weight:inherit!important;padding:0!important;margin:0!important}.off svg{display:none}
+.mk.off svg{visibility:hidden}
 .pa{font-weight:800;color:var(--mk);margin:0 1px}
 .du{text-decoration-line:underline;text-decoration-style:double;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--mk);text-decoration-skip-ink:none}
 .colored .du{text-decoration-color:#0284c7}
-.nomk .mk{font-weight:inherit;padding:0;margin:0}.nomk .mk svg{display:none}
+.nomk .mk svg{visibility:hidden}
 .nodu .du{text-decoration:none}
-.nopa .pa{display:none}
+.nopa .pa{visibility:hidden}
 .ja{font-size:14px;color:var(--sub);margin:0 0 6px}
-.nja .ja{display:none}
+.nja .ja{visibility:hidden}
 .loading{color:var(--sub);padding:20px 0}
 /* 画面下部の枠（アプリの下部の枠と同じ作り：左に縦の切り替え、右に見出し1行＋操作1行） */
 .dock{display:flex;flex:none;border-top:1px solid var(--b100);background:var(--card);box-shadow:0 -10px 30px -22px rgba(15,23,42,.6);padding-bottom:env(safe-area-inset-bottom)}
@@ -581,7 +584,7 @@ function renderWords(ws) {
       const inner = parts.map((p, n) => (n ? esc(p.pre) : '') + core(p) + (n < parts.length - 1 ? esc(p.post) : '')).join(' ');
       const last = parts[parts.length - 1];
       const on = shown(w);
-      html += open + esc(w.pre) + '<span class="mk ' + w.k + (on ? '' : ' off') + '">' + (on ? frame(w.k) : '') + inner + '</span>' + ((last.pc || 0) ? '<span class="pa">）</span>'.repeat(last.pc) : '') + esc(last.post);
+      html += open + esc(w.pre) + '<span class="mk ' + w.k + (on ? '' : ' off') + '">' + frame(w.k) + inner + '</span>' + ((last.pc || 0) ? '<span class="pa">）</span>'.repeat(last.pc) : '') + esc(last.post);
       i = j - 1;
       continue;
     }
@@ -700,11 +703,105 @@ function writeOut(dir, built) {
 const pageHtml = () => HTML.replace('__VARIANTS__', JSON.stringify(VARIANTS)).replace('__DOCK_PANELS__', JSON.stringify(DOCK_PANELS))
   .replace('__VIEW_TOGGLES__', JSON.stringify(VIEW_TOGGLES)).replace('__PASSAGE__', JSON.stringify(PROTOTYPE_PASSAGE))
 
+// 表示の切り替えで本文の文字が動かないことを、ブラウザで全部の組み合わせを開いて確かめる
+// （2026-12-10 の追加の指示「文字を動かさずに、表示非表示の切り替えができるように」）
+export const LAYOUT_TOGGLES = Object.freeze(['bMk', 'bDu', 'bPa', 'bSvoc', 'bJa', 'bColor'])
+async function checkLayout(built) {
+  const dir = mkdtempSync(join(tmpdir(), 'dm-layout-'))
+  const problems = []
+  let server
+  let browser
+  try {
+    writeOut(dir, built)
+    const types = { '.html': 'text/html; charset=utf-8', '.json': 'application/json' }
+    server = createServer((req, res) => {
+      const name = decodeURIComponent(new URL(req.url, 'http://x').pathname)
+      const path = join(dir, name === '/' ? 'index.html' : name)
+      try {
+        const body = readFileSync(path)
+        res.writeHead(200, { 'content-type': types[extname(path)] ?? 'application/octet-stream' })
+        res.end(body)
+      } catch {
+        res.writeHead(404)
+        res.end()
+      }
+    })
+    await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
+    const { chromium } = await import('playwright')
+    browser = await chromium.launch()
+    for (const width of [375, 448]) {
+      const page = await browser.newPage({ viewport: { width, height: 800 } })
+      await page.goto(`http://127.0.0.1:${server.address().port}/`)
+      await page.waitForSelector('#main .sent')
+      await page.evaluate(() => document.fonts.ready)
+      const r = await page.evaluate(({ toggles, variants }) => {
+        const main = document.getElementById('main')
+        const snap = () => {
+          const out = []
+          const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            const range = document.createRange()
+            for (let i = 0; i < n.data.length; i++) {
+              if (!n.data[i].trim()) continue
+              range.setStart(n, i)
+              range.setEnd(n, i + 1)
+              const b = range.getBoundingClientRect()
+              out.push(n.data[i] + '@' + Math.round(b.left * 10) / 10 + ',' + Math.round(b.top * 10) / 10)
+            }
+          }
+          return out
+        }
+        const pressed = (id) => document.getElementById(id).getAttribute('aria-pressed') === 'true'
+        const set = (id, on) => { if (pressed(id) !== on) document.getElementById(id).click() }
+        const pick = (box, v) => document.querySelector('#' + box + ' button[data-v="' + v + '"]').click()
+        pick('andor', variants.andor[0][0])
+        pick('example', variants.example[0][0])
+        for (const id of toggles) set(id, id !== 'bColor')
+        const base = snap()
+        const bad = []
+        let states = 0
+        const compare = (label) => {
+          const now = snap()
+          states++
+          if (now.length !== base.length) { bad.push(label + '：文字の数が ' + base.length + ' → ' + now.length); return }
+          const at = now.findIndex((v, i) => v !== base[i])
+          if (at >= 0) bad.push(label + '：' + (at + 1) + '文字目「' + base[at] + '」→「' + now[at] + '」')
+        }
+        for (const [a] of variants.andor) for (const [e] of variants.example) {
+          pick('andor', a)
+          pick('example', e)
+          for (let mask = 0; mask < 1 << toggles.length; mask++) {
+            toggles.forEach((id, i) => set(id, !!(mask & (1 << i))))
+            compare('and・or ' + a + '・例 ' + e + '・' + toggles.map((id, i) => id + (mask & (1 << i) ? '入' : '切')).join(' '))
+          }
+          // 「全て」でまとめて切る・入れる
+          document.getElementById('bAll').click()
+          compare('全て ' + (pressed('bAll') ? '入' : '切'))
+          document.getElementById('bAll').click()
+          compare('全て ' + (pressed('bAll') ? '入' : '切'))
+        }
+        return { bad, states, chars: base.length, sentences: main.querySelectorAll('.sent').length }
+      }, { toggles: LAYOUT_TOGGLES, variants: VARIANTS })
+      console.log(`幅 ${width}px：${r.sentences}文・${r.chars}文字を ${r.states}通りで比べた`)
+      if (r.sentences !== 25) problems.push(`幅 ${width}px：文の数が25ではなく ${r.sentences}`)
+      if (r.states !== 6 * 2 ** LAYOUT_TOGGLES.length + 12) problems.push(`幅 ${width}px：比べた通りが足りない（${r.states}）`)
+      problems.push(...r.bad.slice(0, 20).map((b) => `幅 ${width}px ${b}`))
+      await page.close()
+    }
+  } finally {
+    await browser?.close()
+    server?.close()
+    rmSync(dir, { recursive: true, force: true })
+  }
+  return problems
+}
+
 async function main() {
   const args = process.argv.slice(2)
   const out = args.includes('--out') ? resolve(args[args.indexOf('--out') + 1]) : null
   const only = args.includes('--passage') ? args[args.indexOf('--passage') + 1] : null
   const check = args.includes('--check')
+  const layout = args.includes('--check-layout')
   let passages = await loadPassages()
   if (only) passages = passages.filter((p) => p.id === only)
   const problems = []
@@ -779,9 +876,12 @@ async function main() {
     writeOut(out, built)
     console.log(`書き出し：${out}`)
   }
+  if (layout) problems.push(...(await checkLayout(built)))
   if (problems.length) {
     console.error(`❌ ${problems.length}件\n${problems.slice(0, 40).join('\n')}`)
     process.exitCode = 1
+  } else if (layout) {
+    console.log('✅ 表示の切り替えと目印の選び方のすべての組み合わせで、本文の文字が1文字も動かない')
   } else if (check) {
     console.log('✅ 全長文の全文で、台帳と本文がそろい、例の（ ）・二重下線と、画面下部の枠の操作（段・目印・表示）がそろっている')
   }
