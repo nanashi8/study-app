@@ -1,0 +1,68 @@
+{
+  "id": "2026-12-10-ship-tool-health",
+  "title": "編集から公開までが進まない原因を道具から取り除く：公開の道具・全教材監査・順番の不具合を直し、道具の不具合と main の壊れを検知して全セッションに知らせる",
+  "asked": [
+    "全教材監査とはなにをしているのか？\nまだ書く作業を完了させられないのか！？\n各作業\n何が障害となって編集作業がスムーズに行えないのか？改善策は？\n道具に不具合があれば直しなさい。道具に不具合が発生した場合は検知する仕組みを実装しなさい。もって、これらの問題を解決するようにしなさい。"
+  ],
+  "sessions": [
+    "e44c4242-291c-47b8-98bd-0c146b7ef1b6"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "explain-and-obstacles",
+      "text": "全教材監査が何をしているか（全段）と、今日の公開の道具の全実行の結果を障害の種類ごとに数え、改善策と合わせて docs/audits/edit-flow-obstacles-2026-12-10.md に書く",
+      "population": "全教材監査の全7段と、2026-12-10 に残っていた公開の道具の記録すべて（全セッションの scratchpad の ship*.log）",
+      "check": "node --test tests/ship-tool-health.test.mjs",
+      "status": "done",
+      "progress": "全教材監査の7段中7段と、今日の公開の道具の記録34回（通った15・clone できない10・監査が通らない7・終わらない2）を原因ごとに分け、改善策と合わせて docs/audits/edit-flow-obstacles-2026-12-10.md に書いた"
+    },
+    {
+      "id": "fix-workdir-overlap",
+      "text": "同じ作業場所（-w）で公開の道具が2つ同時に動くと互いの clone を消す（今日「clone できない」の1回）。2つ目は始めずに止め、理由を出す",
+      "population": "公開の道具の起動すべて",
+      "check": "node --test tests/ship-tool-health.test.mjs",
+      "status": "done",
+      "progress": "公開の道具の起動はすべて、作業場所の印を見てから始まる。生きている持ち主がいれば2つ目は clone を作らずに止まり、持ち主が消えた印は取り上げる（テストで確かめた）"
+    },
+    {
+      "id": "fix-redo-in-place",
+      "text": "待つ間に origin が進んだときのやり直しは、clone を消して作り直さず、同じ clone を origin の最新にそろえて渡したファイルを写し直す（npm ci は依存が変わったときだけ）。今日の「clone できない」9回の道を通らない",
+      "population": "公開の道具のやり直しの道すべて（中身が進んだとき・push が断られて載せ直せないとき）",
+      "check": "node --test tests/ship-tool-health.test.mjs tests/ship-from-clone-redo.test.mjs",
+      "status": "done",
+      "progress": "やり直しの道2つ（中身が進んだとき・5回断られたとき）とも refresh を通り、clone を消さずに origin の最新へそろえて写し直す。clone を作るのは初回の prepare 1か所だけで、作業ツリーへ戻ってから作る"
+    },
+    {
+      "id": "fix-ledger-test-order",
+      "text": "全教材監査は、テストのあとで監査台帳を書き直す。台帳が変わったら、台帳を読むテストを流し直す（今日、英作文のコミットが台帳の固定値のテストを落としたまま main に入り、ほかのセッションの監査が全部落ちた）",
+      "population": "全教材監査の全段のうち、台帳を書き直す段のあと",
+      "check": "node --test tests/ship-tool-health.test.mjs",
+      "status": "done",
+      "progress": "全監査の段のうち台帳を書き直す段のあと、台帳が変わっていれば台帳を読むテストを流し直す段が入る"
+    },
+    {
+      "id": "fix-lock-wait-not-hang",
+      "text": "順番待ちの列に並んでいるだけの処理を、固まりの見張りが「CPU が動かない」として止めない（今日、done の確認が順番を15分待って「固まった」と止められ commit できなかった）",
+      "population": "固まりの見張り（stallWatcher）を使う全部の道具：テストの道具・done の確認・全教材監査",
+      "check": "node --test tests/ship-tool-health.test.mjs",
+      "status": "done",
+      "progress": "固まりの見張り（stallWatcher）と時間切れ（runWithDeadline）は、順番待ちの列にいた時間を数えない。これを使う道具3つ（テストの道具・done の確認・全教材監査）すべてに効く。done の確認の外側の時間切れも3時間を見込む。並んで通る子は時間切れにならず、並んでいない子は時間切れになることを確かめた"
+    },
+    {
+      "id": "detect-tool-failures",
+      "text": "公開の道具の実行ごとに結果を記録し、道具の不具合（clone できない・固まった・作業場所の重なりなど）と、監査の失敗が自分の変更ではなく origin の main の壊れによるもの（main だけで同じテストが落ちる）を見分ける。利用者の発言ごとのフックで、全セッションに【道具の不具合】【main が壊れている】として知らせる",
+      "population": "公開の道具の終わり方すべて（成功・道具の不具合・main の壊れ・自分の変更の失敗・公開の失敗）",
+      "check": "node --test tests/ship-tool-health.test.mjs",
+      "status": "done",
+      "progress": "公開の道具の終わり方7種類（成功・道具の不具合・main の壊れ・自分の変更・ぶつかり・公開の処理・使い方）のうち、使い方以外の6種類を記録する。監査が落ちたら origin/main で流し直して main の壊れ・自分の変更・固まりを見分ける（テストで3つとも確かめた）。フックが【道具の不具合】【main が壊れている】を全セッションに出す"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この変更のコミット",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

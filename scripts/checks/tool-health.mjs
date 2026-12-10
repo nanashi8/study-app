@@ -1,0 +1,160 @@
+// 公開の道具（scripts/ship-from-clone.sh）の実行の記録と、道具の不具合・main の壊れの検知。
+// 2026-12-10、公開の道具が全セッションで「clone できない」で11回止まり（やり直しの道の不具合と、同じ作業場所での重なり）、
+// 英作文のコミットが台帳の固定値のテストを落としたまま main に入って、ほかのセッションの全教材監査が全部落ちた。
+// どれも、止まったセッションが自分の変更の失敗と思ってやり直すだけで、道具や main の不具合として気づかれなかった
+// （requests/2026-12-10-ship-tool-health.json）。
+//
+//   node scripts/checks/tool-health.mjs                      いまの知らせを出す（なければ何も出さない）
+//   node scripts/checks/tool-health.mjs --record <JSON>      実行の結果を1件記録する（公開の道具が呼ぶ）
+//   node scripts/checks/tool-health.mjs --shipped <ファイル>     この機械が公開したそのファイルの中身（blob）を新しい順に出す
+//   node scripts/checks/tool-health.mjs --origin-check <記録> 監査の記録で落ちたものを、写す前の origin/main で流し直す
+//                                                            （clone の中で呼ぶ。main でも落ちれば main の壊れ）
+//
+// 知らせは利用者の発言ごとのフック（scripts/check-requests.mjs --prompt）が全セッションに出す。
+//   【道具の不具合】：今の道具の版で起きた道具の失敗（clone できない・固まった・作業場所の重なりなど）。道具を直すと消える。
+//   【main が壊れている】：origin/main だけで落ちるテストや検査があり、そのあと公開が通っていない。
+import { createHash } from 'node:crypto'
+import { spawnSync } from 'node:child_process'
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { acquireTestLock, HEAVY_TEST } from '../test-cache/lock.mjs'
+
+const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)))
+export const SHIP_RUNS = () => process.env.STUDY_APP_SHIP_RUNS ?? join(homedir(), '.cache', 'study-app-ship-runs.jsonl')
+// 知らせに使う期間。これより古い記録は出さない。
+export const WINDOW_MS = 12 * 60 * 60 * 1000
+
+// 道具の版：公開の道具・全教材監査・テストの道具・順番・時間切れ。版が変われば（道具を直せば）前の版の不具合は出さない。
+export const TOOL_FILES = [
+  'scripts/ship-from-clone.sh',
+  'scripts/record-content-audit.mjs',
+  'scripts/run-tests.mjs',
+  'scripts/test-cache/lock.mjs',
+  'scripts/test-cache/deadline.mjs',
+  'scripts/checks/tool-health.mjs',
+]
+export function toolVersion(root = ROOT) {
+  const hash = createHash('sha256')
+  for (const file of TOOL_FILES) hash.update(existsSync(join(root, file)) ? readFileSync(join(root, file)) : '')
+  return hash.digest('hex').slice(0, 16)
+}
+
+/**
+ * 終わり方の種類。
+ *   success      公開まで通った
+ *   tool         道具の不具合（道具を直す）
+ *   main-broken  origin/main だけで落ちる（自分の変更ではない。main を直す）
+ *   change       自分の変更で監査・確認が落ちた（変更を直す）
+ *   conflict     作業ツリーと origin が同じ所を変えた（作業ツリーをそろえる）
+ *   deploy       公開の処理（GitHub のワークフロー）が失敗した・終わらない
+ *   usage        使い方の誤り
+ */
+export const KINDS = ['success', 'tool', 'main-broken', 'change', 'conflict', 'deploy', 'usage']
+
+export function recordRun(entry, path = SHIP_RUNS()) {
+  if (!KINDS.includes(entry.kind)) throw new Error(`知らない種類：${entry.kind}`)
+  mkdirSync(dirname(path), { recursive: true })
+  appendFileSync(path, `${JSON.stringify({ at: Date.now(), ...entry })}\n`)
+}
+
+export function readRuns(path = SHIP_RUNS(), { now = Date.now(), windowMs = WINDOW_MS } = {}) {
+  if (!existsSync(path)) return []
+  return readFileSync(path, 'utf8').split('\n').filter(Boolean).flatMap((line) => {
+    try {
+      return [JSON.parse(line)]
+    } catch {
+      return []
+    }
+  }).filter((run) => now - run.at <= windowMs)
+}
+
+const clock = (at) => new Date(at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
+
+/** 利用者の発言ごとに出す知らせ（なければ空）。 */
+export function toolHealthNotice({ root = ROOT, path = SHIP_RUNS(), now = Date.now() } = {}) {
+  const runs = readRuns(path, { now })
+  const lines = []
+  const version = toolVersion(root)
+  const tool = runs.filter((run) => run.kind === 'tool' && run.toolVersion === version)
+  if (tool.length) {
+    const byReason = new Map()
+    for (const run of tool) byReason.set(run.reason, [...(byReason.get(run.reason) ?? []), run])
+    lines.push(`【道具の不具合】今の道具の版で、公開の道具が道具の不具合で ${tool.length}回 止まった。自分の変更のせいではない。ほかの作業より先に道具を直す（scripts/checks/tool-health.mjs）。`)
+    for (const [reason, list] of byReason) {
+      const last = list.at(-1)
+      lines.push(`- ${reason}（${list.length}回・最後 ${clock(last.at)}・${last.work ?? ''}${last.log ? `・記録 ${last.log}` : ''}）`)
+    }
+  }
+  // main の壊れは、記録のあとに公開が通っていなければ出す（通ったなら main は直っている）。
+  const lastSuccess = Math.max(0, ...runs.filter((run) => run.kind === 'success').map((run) => run.at))
+  const broken = runs.filter((run) => run.kind === 'main-broken' && run.at > lastSuccess)
+  if (broken.length) {
+    const last = broken.at(-1)
+    lines.push(`【main が壊れている】origin/main（${String(last.origin ?? '').slice(0, 8)}）だけで落ちるものがあり、そのあと公開が通っていない（${broken.length}回・最後 ${clock(last.at)}）。`
+      + `どのセッションの全教材監査も落ちるので、ほかの作業より先に直す：${(last.failed ?? []).join('・') || last.reason}`)
+  }
+  return lines.join('\n')
+}
+
+/** この機械の公開の道具が公開したファイルの中身（blob）の並び。新しい順。期間を区切らない。 */
+export function shippedBlobs(file, path = SHIP_RUNS()) {
+  const runs = readRuns(path, { windowMs: Infinity })
+  return [...new Set(runs.filter((run) => run.kind === 'success' && run.shipped?.[file]).reverse().map((run) => run.shipped[file]))]
+}
+
+// 監査の記録（その回の分）から、落ちた段と落ちたテストのファイルを読む。
+export function failedFromLog(text) {
+  const step = text.match(/❌ 全教材監査を中止: (.+?) \((?:時間切れ・)?exit \d+\)/)?.[1] ?? null
+  const files = new Set()
+  for (const match of text.matchAll(/test at (tests\/[^\s:]+\.test\.mjs)/g)) files.add(match[1])
+  for (const match of text.matchAll(/^✖ (tests\/\S+\.test\.mjs)/gm)) files.add(match[1])
+  const hung = /が固まった|たっても終わらない（固まった）/.test(text)
+  return { step, files: [...files].sort(), hung }
+}
+
+/**
+ * 写す前の origin/main（clone の HEAD）で、落ちたものを流し直す。clone の中で呼ぶ。写したファイルは stash に逃がして戻す。
+ * 返り値 { verdict: 'main-broken' | 'change' | 'tool' | 'unknown', failed, step }。
+ */
+export function originCheck(logText, { cwd = process.cwd(), run = spawnSync } = {}) {
+  const { step, files, hung } = failedFromLog(logText)
+  if (hung) return { verdict: 'tool', step, failed: files, reason: '監査の中で固まった（時間切れで止めた）' }
+  let command
+  if (step && /run-tests\.mjs/.test(step) && files.length) command = [process.execPath, ['--test', ...files]]
+  else if (step && /check:content/.test(step)) command = ['npm', ['run', 'check:content']]
+  else return { verdict: 'unknown', step, failed: files }
+  const git = (...args) => run('git', args, { cwd, encoding: 'utf8' })
+  if (git('stash', 'push', '-u', '-q').status !== 0) return { verdict: 'tool', step, failed: files, reason: '写したファイルを逃がせない（git stash）' }
+  // 重いテストは、ほかのセッションの重いテストと重ねない（順番は並んだ順。lock.mjs）。
+  const heavy = files.some((file) => existsSync(join(cwd, file)) && HEAVY_TEST.test(readFileSync(join(cwd, file), 'utf8')))
+  const release = heavy ? acquireTestLock('main の確かめ') : () => {}
+  let result
+  try {
+    // テストの道具の環境（控え・順番を持つ印・node --test の子の印）は渡さない。渡すと結果が親へ流れて終了コードが当てにならない。
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(NODE_OPTIONS|NODE_TEST_|AUDIT_TEST_|STUDY_APP_TEST_LOCK_HELD)/.test(key)))
+    result = run(command[0], command[1], { cwd, encoding: 'utf8', timeout: 30 * 60 * 1000, env })
+  } finally {
+    release()
+  }
+  if (git('stash', 'pop', '-q').status !== 0) return { verdict: 'tool', step, failed: files, reason: '写したファイルを戻せない（git stash pop）' }
+  return { verdict: result.status === 0 ? 'change' : 'main-broken', step, failed: files.length ? files : [step] }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [mode, value] = process.argv.slice(2)
+  if (mode === '--record') {
+    recordRun({ toolVersion: toolVersion(), ...JSON.parse(value) })
+  } else if (mode === '--shipped') {
+    for (const blob of shippedBlobs(value)) console.log(blob)
+  } else if (mode === '--origin-check') {
+    console.log(JSON.stringify(originCheck(readFileSync(value, 'utf8'))))
+  } else if (!mode) {
+    const notice = toolHealthNotice()
+    if (notice) console.log(notice)
+  } else {
+    console.error('使い方: node scripts/checks/tool-health.mjs [--record <JSON> | --origin-check <監査の記録>]')
+    process.exitCode = 2
+  }
+}

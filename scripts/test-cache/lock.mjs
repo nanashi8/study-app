@@ -20,7 +20,7 @@ export const HEAVY_TEST = /playwright|createServer\(\{|startCustomCardBrowser|pr
 export const LOCK_HELD_ENV = 'STUDY_APP_TEST_LOCK_HELD'
 export const lockDir = () => process.env.STUDY_APP_TEST_LOCK_DIR ?? join(homedir(), '.cache', 'study-app-test-lock')
 // 持ち主の処理が消えていたら（強制終了など）、順番を取り上げる。念のため、これより古い順番も取り上げる。
-const STALE_MS = 3 * 60 * 60 * 1000
+export const STALE_MS = 3 * 60 * 60 * 1000
 // 取りに行く間隔。テストでは短くする（STUDY_APP_TEST_LOCK_POLL_MS）。
 const WAIT_MS = Number(process.env.STUDY_APP_TEST_LOCK_POLL_MS) || 2000
 const STATS_KEEP = 5
@@ -88,6 +88,14 @@ export function liveTickets(dir = lockDir(), now = Date.now()) {
     tickets.push({ ...ticket, name, path })
   }
   return tickets
+}
+
+/**
+ * いま順番待ちの列に並んでいる処理の pid（札の名前の後ろ半分）。固まりの見張り（deadline.mjs）が、並んでいるだけの処理を
+ * 「CPU が動かない」「長すぎる」として止めないために使う（2026-12-10、done の確認が順番を15分待って「固まった」と止められた）。
+ */
+export function waitingPids(dir = lockDir()) {
+  return new Set(liveTickets(dir).map((ticket) => ticket.pid))
 }
 
 const minutes = (ms) => `${Math.max(1, Math.round(ms / 60000))}分`

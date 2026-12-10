@@ -56,7 +56,8 @@ test('公開まで通す道具は、書き方が正しく、コミットの文�
   assert.match(typo.stdout, /❌ ファイルが見つからない：README\.md tests\/no-such\.test\.mjs/)
   // 手でやると起きた失敗を道具が防ぐ：npm ci のあとに監査、監査が通らなければ push しない、origin が進んだらやり直す。
   const source = read('scripts/ship-from-clone.sh')
-  assert.match(source, /npm ci --silent[\s\S]*npm run audit:all-content[\s\S]*\[ \$code -eq 0 \] \|\| fail/)
+  // 監査が通らなければ、main だけで落ちるか（main の壊れ）・固まったか（道具の不具合）を見分けて止める（2026-12-10）。
+  assert.match(source, /npm ci --silent[\s\S]*npm run audit:all-content[\s\S]*\[ \$code -eq 0 \] && return 0[\s\S]*fail "全教材監査が通らない/)
   assert.match(source, /git diff --name-only HEAD\.\.\.origin\/main/)
   assert.doesNotMatch(source, /--no-verify|core\.hooksPath/)
 })

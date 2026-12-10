@@ -184,14 +184,16 @@ const checkEnv = () => {
 // ないときは execSync の timeout で止める。
 export const CHECK_TIMEOUT_MS = 15 * 60 * 1000
 const DEADLINE = join(ROOT, 'scripts/test-cache/deadline.mjs')
+const LOCK_STALE_MS = 3 * 60 * 60 * 1000
 
 function runCheck(command) {
   const timeoutMs = Number(process.env.STUDY_APP_CHECK_TIMEOUT_MS) || CHECK_TIMEOUT_MS
   if (existsSync(DEADLINE)) {
     const result = spawnSync(process.execPath, [DEADLINE, '--timeout-ms', String(timeoutMs), '--label', `確認コマンド「${command}」`, '--', '/bin/sh', '-c', command], {
       cwd: ROOT, env: checkEnv(), stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 1 << 28,
-      // 道具そのものが止まったときの最後の砦（道具は timeoutMs で子・孫を止めて終わる）。
-      timeout: timeoutMs + 60 * 1000,
+      // 道具そのものが止まったときの最後の砦（道具は timeoutMs で子・孫を止めて終わる）。道具は順番待ちの列にいた時間を
+      // 数えないので、順番を取り上げるまでの3時間（lock.mjs）を足す（2026-12-10）。
+      timeout: timeoutMs + LOCK_STALE_MS + 60 * 1000,
     })
     if (result.status === 0) return { ok: true, output: '' }
     const output = `${result.stdout ?? ''}${result.stderr ?? ''}`.trim().split('\n').slice(-15).join('\n')
@@ -384,6 +386,16 @@ async function main() {
         deployNotice = ''
       }
     }
+    // 公開の道具の不具合と main の壊れを知らせる（scripts/checks/tool-health.mjs。2026-12-10）。
+    const toolHealth = join(ROOT, 'scripts/checks/tool-health.mjs')
+    let toolNotice = ''
+    if (existsSync(toolHealth)) {
+      try {
+        toolNotice = (await import(pathToFileURL(toolHealth).href)).toolHealthNotice({ root: ROOT })
+      } catch {
+        toolNotice = ''
+      }
+    }
     const context = [
       RULES,
       // commit・push の前の確認は git のフックがする。フックの場所が env で届いていなければ、確認が動かない。
@@ -393,6 +405,7 @@ async function main() {
       open ? `\n【開いている依頼】\n${open}` : '\n【開いている依頼】なし（新しい依頼なら、作業の前に requests/ へ書く）',
       problems.length ? `\n【台帳の誤り】\n${problems.join('\n')}` : '',
       deployNotice ? `\n${deployNotice}` : '',
+      toolNotice ? `\n${toolNotice}` : '',
     ].filter(Boolean).join('\n')
     console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: context } }))
     return 0

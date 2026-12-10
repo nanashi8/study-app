@@ -6,8 +6,12 @@
 import { spawn, spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { waitingPids } from './lock.mjs'
 
 export const TIMED_OUT_STATUS = 124
+// 機械全体の順番待ちの列（lock.mjs）に並んでいる間は、固まりではない。その時間は、時間切れにも「CPU が動かない」にも数えない
+// （2026-12-10、done の確認がほかのセッションの重いテストの後ろで15分並び、「固まった」と止められて commit できなかった）。
+const inLine = (table, pid, waiting) => waiting.size > 0 && (waiting.has(pid) || descendants(table, pid).some((row) => waiting.has(row.pid)))
 const POLL_MS = 5000
 
 const seconds = (text) => {
@@ -72,21 +76,28 @@ const brief = (command) => (command.length > 200 ? `${command.slice(0, 80)} … 
  *   maxMs      相手がこれより長く続いたら固まったとみなす
  * 返り値は (table, rootPid, now) => [{ pid, name, reason }]。
  */
-export function stallWatcher({ pick, idleMs, maxMs }) {
+export function stallWatcher({ pick, idleMs, maxMs, waiting = () => waitingPids() }) {
   const seen = new Map()
   // 一度知らせた相手は、もう知らせない（止めたあと、親が片付けるまで一覧に残ることがある）。
   const reported = new Set()
   return (table, rootPid, now = Date.now()) => {
     const stalled = []
     const alive = new Set()
+    const lined = waiting()
     for (const row of descendants(table, rootPid)) {
       // 終わって片付けを待っているだけのもの（<defunct>）は相手にしない。
       const name = /^[<(]/.test(row.command) || reported.has(row.pid) ? null : pick(row)
       if (!name) continue
       alive.add(row.pid)
       const cpu = row.cpu + descendants(table, row.pid).reduce((total, child) => total + child.cpu, 0)
-      const state = seen.get(row.pid) ?? { firstSeen: now, cpu, cpuChangedAt: now }
+      const state = seen.get(row.pid) ?? { firstSeen: now, cpu, cpuChangedAt: now, lastSeen: now }
       if (cpu !== state.cpu) Object.assign(state, { cpu, cpuChangedAt: now })
+      // 順番待ちの列に並んでいる間は、動かない時間にも続いた時間にも数えない。
+      if (inLine(table, row.pid, lined)) {
+        state.firstSeen += now - state.lastSeen
+        state.cpuChangedAt = now
+      }
+      state.lastSeen = now
       seen.set(row.pid, state)
       if (now - state.cpuChangedAt >= idleMs) stalled.push({ pid: row.pid, name, reason: `CPU が ${Math.round((now - state.cpuChangedAt) / 1000)}秒 動かない` })
       else if (now - state.firstSeen >= maxMs) stalled.push({ pid: row.pid, name, reason: `${duration(now - state.firstSeen)} たっても終わらない` })
@@ -108,12 +119,18 @@ export function runWithDeadline(command, args, { label = command, timeoutMs, wat
     const child = spawn(command, args, { stdio: 'inherit', ...options })
     const stalled = []
     let timedOut = false
+    // 順番待ちの列に並んでいた時間（時間切れに数えない）。
+    let lined = 0
+    let lastTick = startedAt
     const timer = setInterval(() => {
       const table = processTable()
-      if (timeoutMs && Date.now() - startedAt >= timeoutMs) {
+      const now = Date.now()
+      if (table && inLine(table, child.pid, waitingPids())) lined += now - lastTick
+      lastTick = now
+      if (timeoutMs && now - startedAt - lined >= timeoutMs) {
         timedOut = true
         clearInterval(timer)
-        log(`\n❌ ${label} が ${duration(timeoutMs)} たっても終わらない（固まった）ので止めた。残っていたプロセス：`)
+        log(`\n❌ ${label} が ${duration(timeoutMs)} たっても終わらない（固まった）ので止めた${lined ? `（順番待ちの ${duration(lined)} は数えていない）` : ''}。残っていたプロセス：`)
         for (const row of descendants(table ?? [], child.pid)) log(`   pid ${row.pid}・CPU ${row.cpu}秒・${brief(row.command)}`)
         killTree(child.pid, table)
         return
