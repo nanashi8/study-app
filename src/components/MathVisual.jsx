@@ -266,15 +266,16 @@ function AlgebraScene({ variant, values, color, markerId, label }) {
     const splitX = left + width * (3 / (3 + a))
     const splitY = top + height * (3 / (3 + b))
     const cells = [
-      { x: left, y: top, w: splitX - left, h: splitY - top, text: 'x²', fill: `${color}2c` },
-      { x: splitX, y: top, w: left + width - splitX, h: splitY - top, text: `${a}x`, fill: `${WARM}32` },
-      { x: left, y: splitY, w: splitX - left, h: top + height - splitY, text: `${b}x`, fill: `${GOOD}28` },
-      { x: splitX, y: splitY, w: left + width - splitX, h: top + height - splitY, text: String(a * b), fill: `${ROSE}25` },
+      { key: 'xx', x: left, y: top, w: splitX - left, h: splitY - top, text: 'x²', fill: `${color}2c` },
+      { key: 'ax', x: splitX, y: top, w: left + width - splitX, h: splitY - top, text: `${a}x`, fill: `${WARM}32` },
+      { key: 'bx', x: left, y: splitY, w: splitX - left, h: top + height - splitY, text: `${b}x`, fill: `${GOOD}28` },
+      { key: 'ab', x: splitX, y: splitY, w: left + width - splitX, h: top + height - splitY, text: String(a * b), fill: `${ROSE}25` },
     ]
+    // 鍵は位置で決める（a と b が同じだと「3x」が2つになり、文字を鍵にすると古い長方形が残る）。
     return (
       <Stage label={label} markerId={markerId} color={color}>
         {cells.map((cell) => (
-          <g key={cell.text}>
+          <g key={cell.key}>
             <rect x={cell.x} y={cell.y} width={cell.w} height={cell.h} fill={cell.fill} stroke={PAPER} strokeWidth="3" />
             <SvgText x={cell.x + cell.w / 2} y={cell.y + cell.h / 2} size={14}>{cell.text}</SvgText>
           </g>

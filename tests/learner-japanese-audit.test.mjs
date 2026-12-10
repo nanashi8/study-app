@@ -196,7 +196,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-09、一覧の行に渡す操作を行ごとに変わらない関数にする部品（src/lib/useRowCallback.js）で 406
   // （requests/2026-12-09-catalog-performance.json）。
   // 2026-12-09、行を20行ずつ描き足す部品（src/lib/useProgressiveCount.js）で 407（requests/2026-12-09-catalog-scroll-jank.json）。
-  assert.equal(result.learnerFiles, 407)
+  // 2026-12-10、数学の単元ページ①の道具箱に足した道具の図（src/components/MathUnitTools.jsx）で 408
+  // （requests/2026-12-10-math-learn-article.json）。
+  assert.equal(result.learnerFiles, 408)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -276,7 +278,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-09、一覧から開く暗記の切替（「一覧｜暗記」・読み上げ名・知らせの文）で 19156（requests/2026-12-09-catalog-detail-to-study.json）。
   // 2026-12-09、似た語の欄の同じ語源・遠い親戚・別の語源の説明文を消して 19155（requests/2026-12-09-lookalike-kind-guide.json）。
   // 2026-12-09、語源の学ぶ画面のしぼった範囲の操作を画面下部の枠へ移して 19162（requests/2026-12-09-roots-dock-duplicate.json）。
-  assert.equal(result.learnerJapaneseEntries, 19162)
+  // 2026-12-10、数学の単元ページ①を読み物（見出し・年表・コラム・まとめ・読む時間）と道具箱（道具の札・確かめの道具の図の文字・
+  // はじめの値にもどす）にして 19215（requests/2026-12-10-math-learn-article.json）。
+  assert.equal(result.learnerJapaneseEntries, 19215)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -317,7 +321,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-09、一覧から開く暗記の切替で重なりのない文が 14185（requests/2026-12-09-catalog-detail-to-study.json）。
   // 2026-12-09、似た語の欄の説明文を消して重なりのない文が 14184（requests/2026-12-09-lookalike-kind-guide.json）。
   // 2026-12-09、語源の学ぶ画面のしぼった範囲の操作を画面下部の枠へ移して 14186（requests/2026-12-09-roots-dock-duplicate.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14186)
+  // 2026-12-10、数学の単元ページ①を読み物と道具箱にして 14236（requests/2026-12-10-math-learn-article.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14236)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -376,7 +381,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-09、行を20行ずつ描き足す部品（src/lib/useProgressiveCount.js）で +1（requests/2026-12-09-catalog-scroll-jank.json）。
     + 1
     // 2026-12-09、選択肢の種類の直し（src/data/subjects/choiceKindFixes.js）で +1（requests/2026-12-09-subject-choice-kind-audit.json）。
-    + 1)
+    + 1
+    // 2026-12-10、数学の単元ページ①の読み物の見出しとリード文（src/data/math-unit-articles.js）・道具箱の道具（src/data/math-unit-tools.js）・
+    // 道具の図（src/components/MathUnitTools.jsx）で +3（requests/2026-12-10-math-learn-article.json）。
+    + 3)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -461,7 +469,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2061
     // 2026-12-09、社会の図の確かめ（海流・時代の帯の名前と注・地形の模式図・図の検査とテストの文）で +47
     // （requests/2026-12-09-social-figure-check.json）。
-    + 47)
+    + 47
+    // 2026-12-10、数学の単元ページ①を読み物と道具箱にした（見出しとリード文45単元・確かめの道具16個・道具の図・画面の文言・
+    // 歴史の話の文を分けたこと・検査とテストの文）で +240（requests/2026-12-10-math-learn-article.json）。
+    + 240)
   assert.equal(result.issues.length, 0)
 })
 

@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
-import { useStore, useScreenParam } from '../store/useStore.js'
+import { todayIndex, useStore, useScreenParam } from '../store/useStore.js'
 import { introForUnit } from '../data/math-intros.js'
 import { prereqOf, problemsForUnit, unitById } from '../data/math.js'
 import { chaptersForUnit } from '../data/math-history.js'
 import { mathExamKind, mathExamKindOf, MATH_EXAM_LEVELS } from '../data/math-exam.js'
 import { mathGuidedWork } from '../data/math-guided-work.js'
 import { mathUnitGuide, mathUnitTermsForProblem } from '../data/math-unit-guide.js'
+import { mathUnitArticle } from '../data/math-unit-articles.js'
+import { toolboxForUnit } from '../data/math-unit-tools.js'
 import { latestStudyLog } from '../lib/studyLog.js'
 import { latestMathExamAttempt } from '../lib/mathExamLog.js'
 import { MATH_EXAM_RESULTS } from '../lib/mathExam.js'
@@ -14,6 +16,9 @@ import {
 } from '../lib/mathUnitSteps.js'
 import { readChoice } from '../lib/screenParams.js'
 import { MathVisual } from '../components/MathVisual.jsx'
+import { MathHistoryVisual } from '../components/MathHistoryVisual.jsx'
+import { MathUnitToolVisual } from '../components/MathUnitTools.jsx'
+import { StudySelfCheck } from '../components/GrammarStudyRecord.jsx'
 import { MathBlock, MathText } from '../components/MathText.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import { Button, Chip, IconButton, cx } from '../components/ui.jsx'
@@ -25,13 +30,14 @@ import {
 import './MathIntro.css'
 
 // 数学の単元ページ。単元を3段で順に進める（lib/mathUnitSteps.js）。
-//  ① この単元で学ぶこと … 考え方のまとめ・歴史上の発見（困っていたこと・使い方）・動かして確かめる図
+//  ① この単元で学ぶこと … 読み物（歴史上の発見を、見出し・リード文・年表・話の全文・使われ方・まとめで読む）と、
+//                         そのあとの道具箱（単元の図・確かめの道具・歴史の話の図を、手で動かして確かめる）
 //  ② 例題 … 単元の用語集と、例題ごとの用語・考え方。例題を解く画面（mathSolve）でも解く前に用語と考え方を出す
 //  ③ 問題演習 … 入試演習を基礎→標準の順に、計算の経過を1行ずつ埋めて正解までたどる（mathExamSolve）
 // どの段を開いているかは params.step に置き、例題や演習から戻っても同じ段で開く。
 
-const defaultsFor = (intro) =>
-  Object.fromEntries((intro?.controls ?? []).map((control) => [control.id, control.initial]))
+const defaultsFor = (tool) =>
+  Object.fromEntries((tool?.controls ?? []).map((control) => [control.id, control.initial]))
 
 const readStep = readChoice(MATH_UNIT_STEP_IDS, null)
 
@@ -187,31 +193,149 @@ export function MathIntroScreen() {
   )
 }
 
-// ① この単元で学ぶこと：考え方のまとめ → 歴史上の発見と使い方 → 動かして確かめる。
+// ① この単元で学ぶこと：読み物（見出し・リード文・年表・歴史の話の全文・使われ方・まとめ）→ 道具箱（手で動かす道具）。
 function LearnStep({ unit, intro, guide, accent, mathStoryLog, navigate }) {
   const stories = chaptersForUnit(unit.id)
-  const defaults = useMemo(() => defaultsFor(intro), [intro])
-  const [session, setSession] = useState(() => ({ unitId: unit.id, values: defaults }))
-  const values = session.unitId === unit.id ? session.values : defaults
-  const setValue = (id, value) => {
-    setSession((current) => ({
-      unitId: unit.id,
-      values: { ...(current.unitId === unit.id ? current.values : defaults), [id]: value },
-    }))
-  }
-  const formula = intro.formula(values)
-  const insight = intro.insight(values)
-
+  const article = mathUnitArticle(unit.id)
+  const tools = toolboxForUnit(unit.id, intro, stories)
+  const recordMathStory = useStore((state) => state.recordMathStory)
   return (
-    <div className="mt-3 space-y-4">
-      <section className="rounded-2xl bg-hint-soft px-4 py-3.5" data-math-unit-idea={unit.id}>
+    <div className="mt-3 space-y-6">
+      <UnitArticle
+        unit={unit}
+        article={article}
+        guide={guide}
+        stories={stories}
+        accent={accent}
+        mathStoryLog={mathStoryLog}
+        navigate={navigate}
+        onRecord={(result) => stories.forEach((chapter) => recordMathStory(chapter.id, result))}
+      />
+      <section aria-label="道具箱" data-math-unit-toolbox={tools.length}>
+        <div className="rounded-2xl px-4 py-3.5 text-white" style={{ background: `linear-gradient(135deg, ${accent}, #312e81)` }}>
+          <p className="flex items-center gap-1.5 text-[11px] font-extrabold text-white/90"><Sparkles size={13} /> 読んだら、さわって確かめる</p>
+          <h3 className="mt-0.5 font-display text-lg font-extrabold">{`道具箱（${tools.length}個）`}</h3>
+          <p className="mt-1 text-[13px] font-bold leading-relaxed text-white/90">
+            {'つまみやボタンを動かすと、図と式がいっしょに変わる。読み物に出てきた考えを、自分の手で確かめよう。'}
+          </p>
+        </div>
+        <div className="mt-3 space-y-4">
+          {tools.map((tool, index) => (
+            <ToolCard key={tool.key} tool={tool} number={index + 1} unit={unit} accent={accent} />
+          ))}
+        </div>
+      </section>
+    </div>
+  )
+}
+
+const readingMinutes = (texts) => Math.max(1, Math.ceil(texts.join('').replace(/\$[^$]*\$/g, '').length / 500))
+
+/** 読み物。雑誌や百科事典の記事のように、見出し → リード文 → 年表 → 話ごとの本文 → まとめ の順に読む。 */
+function UnitArticle({ unit, article, guide, stories, accent, mathStoryLog, navigate, onRecord }) {
+  const timeline = [...stories].sort((a, b) => a.year - b.year)
+  const minutes = readingMinutes([
+    article.lead,
+    ...stories.flatMap((chapter) => [chapter.question, ...chapter.story, ...chapter.uses.map((use) => use.text)]),
+    ...guide.idea,
+  ])
+  return (
+    <article className="overflow-hidden rounded-[1.5rem] bg-white shadow-card" data-math-unit-article={unit.id}>
+      <header className="px-5 pb-4 pt-5" style={{ background: `linear-gradient(180deg, ${accent}14, #ffffff)` }}>
+        <p className="flex items-center gap-1.5 text-[11px] font-extrabold" style={{ color: accent }}>
+          <BookOpen size={13} />
+          <span>{`読み物・${unit.strand}`}</span>
+          <span className="text-ink/45">{`・読む時間 約${minutes}分`}</span>
+        </p>
+        <h3 className="mt-1.5 font-display text-[1.45rem] font-extrabold leading-snug text-ink" data-math-unit-article-headline>
+          {article.headline}
+        </h3>
+        <p className="mt-3 border-l-4 pl-3 text-[15px] font-bold leading-[1.9] text-ink/80" style={{ borderColor: accent }} data-math-unit-article-lead>
+          <MathText>{article.lead}</MathText>
+        </p>
+      </header>
+
+      {timeline.length > 1 && (
+        <aside className="mx-5 rounded-xl bg-paper px-3.5 py-3" aria-label="年表" data-math-unit-timeline>
+          <p className="text-[11px] font-extrabold text-ink/60">年表</p>
+          <ol className="mt-1.5 space-y-1.5 border-l-2 pl-3" style={{ borderColor: `${accent}55` }}>
+            {timeline.map((chapter) => (
+              <li key={chapter.id} className="relative text-[13px] leading-snug" data-math-unit-timeline-item={chapter.id}>
+                <span className="absolute -left-[1.05rem] top-1.5 h-2 w-2 rounded-full" style={{ background: accent }} aria-hidden="true" />
+                <span className="block text-[11px] font-extrabold text-ink/55">{chapter.era}</span>
+                <span className="font-extrabold text-ink">{chapter.title}</span>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )}
+
+      <div className="divide-y divide-violet-50" data-math-unit-history>
+        {stories.map((chapter, index) => {
+          const understood = latestStudyLog(mathStoryLog, chapter.id)?.result === 'understood'
+          return (
+            <section key={chapter.id} className="px-5 py-5" data-math-unit-story={chapter.id}>
+              <p className="text-[11px] font-extrabold text-ink/55">
+                {`${stories.length > 1 ? `話${index + 1}・` : ''}${chapter.era}・${chapter.place}`}
+              </p>
+              <h4 className="mt-1 font-display text-[1.1rem] font-extrabold leading-snug text-ink">
+                <span className="mr-1" aria-hidden="true">{chapter.emoji}</span>{chapter.headline}
+              </h4>
+              <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                {chapter.people.length > 0 && (
+                  <span className="text-[11px] font-bold text-ink/55">{`人物：${chapter.people.join('・')}`}</span>
+                )}
+                {understood && <Chip className="bg-emerald-100 text-emerald-800">理解した</Chip>}
+              </div>
+              <blockquote className="mt-3 rounded-r-xl border-l-4 px-3 py-2.5" style={{ borderColor: accent, background: `${accent}0d` }} data-math-unit-story-question>
+                <p className="text-[11px] font-extrabold" style={{ color: accent }}>困っていたこと</p>
+                <p className="mt-0.5 text-[15px] font-extrabold leading-relaxed text-ink/85"><MathText>{chapter.question}</MathText></p>
+              </blockquote>
+              <div className="mt-3 space-y-3" data-math-unit-story-body>
+                {chapter.story.map((paragraph, paragraphIndex) => (
+                  <p key={paragraphIndex} className="indent-[1em] text-[15px] font-medium leading-[1.95] text-ink/90" data-math-unit-story-paragraph>
+                    <MathText>{paragraph}</MathText>
+                  </p>
+                ))}
+              </div>
+              {chapter.uses.length > 0 && (
+                <div className="mt-4 rounded-xl bg-emerald-50/70 px-3.5 py-3" data-math-unit-uses>
+                  <p className="text-[11px] font-extrabold text-emerald-800">コラム　いまの使われ方</p>
+                  <ul className="mt-1.5 space-y-2">
+                    {chapter.uses.map((use) => (
+                      <li key={use.title} className="flex gap-2 text-[14px] leading-relaxed">
+                        <span aria-hidden="true">{use.emoji}</span>
+                        <span className="min-w-0">
+                          <span className="font-extrabold text-ink">{use.title}</span>
+                          <span className="font-medium text-ink/80">{'　'}<MathText>{use.text}</MathText></span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => navigate('mathStory', { chapterId: chapter.id })}
+                className="mt-3 inline-flex min-h-11 items-center gap-1 text-[13px] font-extrabold active:opacity-70"
+                style={{ color: accent }}
+                data-math-unit-story-open={chapter.id}
+              >
+                {'この話だけのページで読む'} <ArrowRight size={14} />
+              </button>
+            </section>
+          )
+        })}
+      </div>
+
+      <section className="mx-5 mb-5 rounded-2xl bg-hint-soft px-4 py-3.5" data-math-unit-idea={unit.id}>
         <div className="flex items-center gap-2">
           <Lightbulb size={18} className="shrink-0 text-amber-600" />
-          <h3 className="text-sm font-extrabold text-amber-900">身につける考え方</h3>
+          <h4 className="text-sm font-extrabold text-amber-900">まとめ：この単元で身につける考え方</h4>
         </div>
         <ul className="mt-2 space-y-1.5">
           {guide.idea.map((line) => (
-            <li key={line} className="flex gap-2 text-sm font-bold leading-relaxed text-amber-950/85">
+            <li key={line} className="flex gap-2 text-[14px] font-bold leading-relaxed text-amber-950/85">
               <span className="text-amber-600" aria-hidden="true">•</span>
               <span><MathText>{line}</MathText></span>
             </li>
@@ -219,100 +343,81 @@ function LearnStep({ unit, intro, guide, accent, mathStoryLog, navigate }) {
         </ul>
       </section>
 
-      <section data-math-unit-history>
-        <div className="flex items-center gap-2 px-1">
-          <BookOpen size={17} className="shrink-0 text-violet-700" />
-          <h3 className="text-sm font-extrabold text-violet-800">歴史上の発見と、画期的な使い方</h3>
+      {stories.length > 0 && (
+        <div className="px-5 pb-5" data-math-unit-article-check>
+          <StudySelfCheck
+            pageId={stories[0].id}
+            log={mathStoryLog}
+            today={todayIndex()}
+            question="読み物の話は理解できましたか。"
+            onRecord={onRecord}
+          />
         </div>
-        <div className="mt-2 space-y-3">
-          {stories.map((chapter) => {
-            const understood = latestStudyLog(mathStoryLog, chapter.id)?.result === 'understood'
-            return (
-              <article key={chapter.id} className="rounded-2xl bg-white p-4 shadow-card" data-math-unit-story={chapter.id}>
-                <div className="flex items-start gap-3">
-                  <span className="text-2xl" aria-hidden="true">{chapter.emoji}</span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-extrabold text-ink/60">
-                      {`${chapter.era}・${chapter.people.join('、') || chapter.place}`}
-                    </p>
-                    <h4 className="font-display text-base font-extrabold leading-snug text-ink">{chapter.headline}</h4>
-                  </div>
-                  {understood && <Chip className="shrink-0 bg-emerald-100 text-emerald-800">理解した</Chip>}
-                </div>
-                <div className="mt-3 rounded-xl bg-paper px-3 py-2.5">
-                  <p className="text-[11px] font-extrabold text-violet-700">困っていたこと</p>
-                  <p className="mt-0.5 text-sm font-bold leading-relaxed text-ink/85"><MathText>{chapter.question}</MathText></p>
-                </div>
-                <p className="mt-2 text-sm font-bold leading-relaxed text-ink/80" data-math-unit-story-lead>
-                  <MathText>{chapter.story[0]}</MathText>
-                </p>
-                {chapter.uses.length > 0 && (
-                  <div className="mt-3" data-math-unit-uses>
-                    <p className="text-[11px] font-extrabold text-emerald-800">今の使われ方</p>
-                    <ul className="mt-1 space-y-1.5">
-                      {chapter.uses.map((use) => (
-                        <li key={use.title} className="flex gap-2 text-sm leading-relaxed">
-                          <span aria-hidden="true">{use.emoji}</span>
-                          <span className="min-w-0">
-                            <span className="font-extrabold text-ink">{use.title}</span>
-                            <span className="font-bold text-ink/75">{'：'}<MathText>{use.text}</MathText></span>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                <button
-                  type="button"
-                  onClick={() => navigate('mathStory', { chapterId: chapter.id })}
-                  className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-violet-50 px-3 text-sm font-extrabold text-violet-800 active:bg-violet-100"
-                  data-math-unit-story-open={chapter.id}
-                >
-                  {understood ? '話を読み返す（図を動かす）' : '話を全部読んで、図を動かす'} <ArrowRight size={15} />
-                </button>
-              </article>
-            )
-          })}
-        </div>
-      </section>
+      )}
+    </article>
+  )
+}
 
-      <section
-        className="overflow-hidden rounded-[1.75rem] bg-white shadow-card"
-        style={{ '--intro-color': accent }}
-        aria-label={`${unit.title}の動く図`}
-        data-math-unit-visual
-      >
-        <div className="px-4 pt-3.5">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-extrabold text-violet-800">
-            <Sparkles size={13} /> 動かして確かめる
+const TOOL_SOURCE_LABELS = Object.freeze({ intro: 'この単元の図', extra: '確かめの道具', history: '歴史の話の図' })
+
+/** 道具箱の1つの道具。図・つまみ・いまの関係を1枚にまとめ、はじめの値にもどせる。 */
+function ToolCard({ tool, number, unit, accent }) {
+  const defaults = useMemo(() => defaultsFor(tool), [tool])
+  const [values, setValues] = useState(defaults)
+  const changed = tool.controls.some((control) => String(values[control.id]) !== String(defaults[control.id]))
+  const label = `${tool.title}。${tool.instruction}`
+  return (
+    <section
+      className="overflow-hidden rounded-[1.5rem] bg-white shadow-card"
+      style={{ '--intro-color': accent }}
+      aria-label={`道具${number}：${tool.title}`}
+      data-math-unit-tool={tool.key}
+      data-math-unit-tool-source={tool.source}
+      {...(tool.source === 'intro' ? { 'data-math-unit-visual': true } : {})}
+    >
+      <div className="px-4 pt-3.5">
+        <div className="flex items-center gap-2">
+          <span className="rounded-full px-2.5 py-1 text-[11px] font-extrabold text-white" style={{ background: accent }}>{`道具${number}`}</span>
+          <span className="text-[11px] font-extrabold text-ink/55">{TOOL_SOURCE_LABELS[tool.source]}</span>
+        </div>
+        <h4 className="mt-2 font-display text-base font-extrabold leading-snug text-ink">{tool.title}</h4>
+        <p className="mt-1 text-[13px] font-bold leading-relaxed text-ink/70">{tool.instruction}</p>
+      </div>
+      <div className="bg-gradient-to-b from-white to-paper px-2 pb-1 pt-2" data-math-unit-tool-figure>
+        {tool.source === 'intro' && <MathVisual intro={tool.intro} values={values} unit={unit} label={label} />}
+        {tool.source === 'extra' && <MathUnitToolVisual tool={tool.tool} values={values} color={accent} label={label} />}
+        {tool.source === 'history' && <MathHistoryVisual visual={tool.chapter.visual} values={values} color={accent} label={label} />}
+      </div>
+      <div className="space-y-3 border-t-2 border-violet-100 bg-violet-50/60 px-3 pb-4 pt-3" aria-label="図を動かす操作">
+        {tool.controls.map((control) => (
+          <VisualControl
+            key={control.id}
+            control={control}
+            value={values[control.id]}
+            color={accent}
+            onChange={(value) => setValues((current) => ({ ...current, [control.id]: value }))}
+          />
+        ))}
+        <div className="rounded-2xl bg-white px-4 py-3" data-math-unit-tool-relation>
+          <div className="flex items-center gap-2">
+            <Eye size={16} className="shrink-0 text-violet-700" />
+            <p className="text-xs font-extrabold text-violet-700">いま図に出ている関係</p>
           </div>
-          <h3 className="mt-2 font-display text-base font-extrabold leading-snug text-ink">{intro.question}</h3>
-          <p className="mt-1 text-xs font-bold leading-relaxed text-ink/70">{intro.instruction}</p>
+          <MathBlock tex={tool.formula(values)} className="mt-1 overflow-x-auto text-ink [&_.katex]:text-[1.1rem]" />
+          <p className="mt-1 text-sm font-bold leading-relaxed text-amber-900" data-math-unit-tool-insight><MathText>{tool.insight(values)}</MathText></p>
         </div>
-        <div className="bg-gradient-to-b from-white to-paper px-2 pb-1 pt-2">
-          <MathVisual intro={intro} values={values} unit={unit} label={`${intro.question}。${intro.instruction}`} />
-        </div>
-        <div className="space-y-3 border-t-2 border-violet-100 bg-violet-50/60 px-3 pb-4 pt-3" aria-label="図を動かす操作">
-          {intro.controls.map((control) => (
-            <VisualControl
-              key={control.id}
-              control={control}
-              value={values[control.id]}
-              color={accent}
-              onChange={(value) => setValue(control.id, value)}
-            />
-          ))}
-          <div className="rounded-2xl bg-white px-4 py-3">
-            <div className="flex items-center gap-2">
-              <Eye size={16} className="shrink-0 text-violet-700" />
-              <p className="text-xs font-extrabold text-violet-700">いま図に出ている関係</p>
-            </div>
-            <MathBlock tex={formula} className="mt-1 text-ink [&_.katex]:text-[1.15rem]" />
-            <p className="mt-1 text-sm font-bold leading-relaxed text-amber-900"><MathText>{insight}</MathText></p>
-          </div>
-        </div>
-      </section>
-    </div>
+        {changed && (
+          <button
+            type="button"
+            onClick={() => setValues(defaults)}
+            className="flex min-h-11 w-full items-center justify-center rounded-xl border-2 border-violet-200 bg-white text-sm font-extrabold text-violet-800 active:bg-violet-50"
+            data-math-unit-tool-reset
+          >
+            はじめの値にもどす
+          </button>
+        )}
+      </div>
+    </section>
   )
 }
 
@@ -443,7 +548,11 @@ export function VisualControl({ control, value, color, onChange }) {
         style={{ borderColor: `${color}70` }}
       >
         <legend className="px-1 text-sm font-extrabold text-ink">{control.label}</legend>
-        <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${control.options.length}, minmax(0, 1fr))` }}>
+        {/* 選ぶものが多いときは、1行に押しこまず折り返して並べる（文字が縦に割れないように）。 */}
+        <div
+          className={control.options.length > 4 ? 'flex flex-wrap gap-2' : 'grid gap-2'}
+          style={control.options.length > 4 ? undefined : { gridTemplateColumns: `repeat(${control.options.length}, minmax(0, 1fr))` }}
+        >
           {control.options.map((option) => {
             const selected = String(value) === String(option.value)
             return (
@@ -454,6 +563,7 @@ export function VisualControl({ control, value, color, onChange }) {
                 onClick={() => onChange(option.value)}
                 className={cx(
                   'flex min-h-12 items-center justify-center gap-1 rounded-xl border-2 px-2 py-2.5 text-sm font-extrabold transition-all focus-visible:outline-3 focus-visible:outline-offset-2 active:scale-[0.98]',
+                  control.options.length > 4 && 'min-w-12 whitespace-nowrap px-3',
                   selected
                     ? 'text-white shadow-md'
                     : 'border-slate-500 bg-white text-ink/80 shadow-sm active:bg-violet-50',

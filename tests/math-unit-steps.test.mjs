@@ -4,7 +4,9 @@
 //              歴史のコース・入試の総合演習・自作カード・内訳の入口は消えずに、単元の一覧のあとの「通して学ぶ」にある。
 //              学年別の単元一覧も、全45単元が3段の進み具合つきで単元ページへ行く。
 //   単元     … 全45単元のページに3段のタブがあり、初めて開くと①から。
-//              ①は考え方のまとめ・つながる歴史の話すべて（年代・人物・見出し・困っていたこと・話の書き出し・今の使われ方）・動く図、
+//              ①は読み物（見出し・リード文・年表・つながる歴史の話すべての年代・人物・見出し・困っていたこと・発見の筋道の全段落・
+//              いまの使われ方・まとめの考え方・理解したかの記録）のあとに道具箱（3つ以上。どの道具も操作すると図と関係が変わり、
+//              はじめの値にもどせる）。2026-12-10 に読み物と道具箱にした（requests/2026-12-10-math-learn-article.json）。
 //              ②は単元の用語集と例題すべて（例題ごとの用語）、③は基礎4問→標準4問の順。下のボタンで次の段・例題・演習へ進む。
 //   例題     … 全274問で、解く前に「この例題の用語」（例題に出てくる用語すべて）と「考え方」（着眼点・公式）が、
 //              計算の経過より上に出る。やめると単元ページの②へ戻る。
@@ -22,6 +24,8 @@ import { introForUnit } from '../src/data/math-intros.js'
 import { mathGuidedWork } from '../src/data/math-guided-work.js'
 import { MATH_EXAM_PROBLEMS } from '../src/data/math-exam.js'
 import { mathUnitGuide, mathUnitTermsForProblem } from '../src/data/math-unit-guide.js'
+import { mathUnitArticle } from '../src/data/math-unit-articles.js'
+import { toolboxForUnit } from '../src/data/math-unit-tools.js'
 import { mathPracticeProblems, mathPracticeStage } from '../src/lib/mathUnitSteps.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -183,43 +187,105 @@ test('ポータルの「数学アプリ」から学習マップが開き、全45
   assert.equal((await current()).params.unitId, 'pn')
 })
 
-test('全45単元のページは3段で、①考え方・歴史の発見と使い方・動く図、②用語集と例題、③基礎→標準の演習が並び、下のボタンで先へ進む', async () => {
+test('全45単元のページは3段で、①読み物→道具箱、②用語集と例題、③基礎→標準の演習が並び、下のボタンで先へ進む', async () => {
   const problems = []
   for (const unit of MATH_UNITS) {
     const guide = mathUnitGuide(unit.id)
     const chapters = chaptersForUnit(unit.id)
     await open('mathIntro', { unitId: unit.id })
-    const learn = await page.evaluate(() => ({
-      step: document.querySelector('[data-math-unit-page]')?.dataset.mathUnitStep,
-      tabs: [...document.querySelectorAll('[data-math-unit-step-tab]')].map((element) => element.dataset.mathUnitStepTab),
-      idea: [...document.querySelectorAll('[data-math-unit-idea] li')].map((element) => element.innerText.trim()),
-      stories: [...document.querySelectorAll('[data-math-unit-story]')].map((element) => ({
-        id: element.dataset.mathUnitStory,
-        text: element.innerText,
-        uses: element.querySelectorAll('[data-math-unit-uses] li').length,
-        open: Boolean(element.querySelector('[data-math-unit-story-open]')),
-      })),
-      visual: Boolean(document.querySelector('[data-math-unit-visual] svg, [data-math-unit-visual] canvas')),
-      controls: document.querySelectorAll('[data-math-unit-visual] fieldset').length,
-      next: document.querySelector('[data-math-unit-next]')?.innerText ?? '',
-    }))
+    const learn = await page.evaluate(() => {
+      const article = document.querySelector('[data-math-unit-article]')
+      const toolbox = document.querySelector('[data-math-unit-toolbox]')
+      return {
+        step: document.querySelector('[data-math-unit-page]')?.dataset.mathUnitStep,
+        tabs: [...document.querySelectorAll('[data-math-unit-step-tab]')].map((element) => element.dataset.mathUnitStepTab),
+        headline: document.querySelector('[data-math-unit-article-headline]')?.innerText ?? '',
+        lead: document.querySelector('[data-math-unit-article-lead]')?.innerText ?? '',
+        timeline: [...document.querySelectorAll('[data-math-unit-timeline-item]')].map((element) => element.dataset.mathUnitTimelineItem),
+        idea: [...document.querySelectorAll('[data-math-unit-idea] li')].map((element) => element.innerText.trim()),
+        stories: [...document.querySelectorAll('[data-math-unit-story]')].map((element) => ({
+          id: element.dataset.mathUnitStory,
+          text: element.innerText,
+          paragraphs: element.querySelectorAll('[data-math-unit-story-paragraph]').length,
+          uses: element.querySelectorAll('[data-math-unit-uses] li').length,
+          open: Boolean(element.querySelector('[data-math-unit-story-open]')),
+        })),
+        check: Boolean(document.querySelector('[data-math-unit-article-check] [data-grammar-self-check-result="understood"]')),
+        articleBeforeTools: Boolean(article && toolbox && (article.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        toolCount: Number(toolbox?.dataset.mathUnitToolbox ?? 0),
+        tools: [...document.querySelectorAll('[data-math-unit-tool]')].map((element) => ({
+          key: element.dataset.mathUnitTool,
+          figure: Boolean(element.querySelector('[data-math-unit-tool-figure] svg, [data-math-unit-tool-figure] canvas')),
+          controls: element.querySelectorAll('fieldset').length,
+          relation: Boolean(element.querySelector('[data-math-unit-tool-relation] .katex')),
+        })),
+        next: document.querySelector('[data-math-unit-next]')?.innerText ?? '',
+      }
+    })
     if (learn.step !== 'learn') problems.push(`${unit.id}: 初めて開いた段が ${learn.step}`)
     if (learn.tabs.join() !== 'learn,examples,practice') problems.push(`${unit.id}: 段のタブが ${learn.tabs.join()}`)
-    if (learn.idea.length !== guide.idea.length) problems.push(`${unit.id}: 考え方が ${learn.idea.length}/${guide.idea.length}`)
+    const article = mathUnitArticle(unit.id)
+    if (learn.headline !== article.headline) problems.push(`${unit.id}: 読み物の見出しが「${learn.headline}」`)
+    if (!learn.lead.includes(article.lead.slice(0, 12))) problems.push(`${unit.id}: リード文が出ていない`)
+    const expectedTimeline = chapters.length > 1 ? [...chapters].sort((a, b) => a.year - b.year).map((chapter) => chapter.id) : []
+    if (learn.timeline.join() !== expectedTimeline.join()) problems.push(`${unit.id}: 年表が ${learn.timeline.join()}`)
+    if (learn.idea.length !== guide.idea.length) problems.push(`${unit.id}: まとめの考え方が ${learn.idea.length}/${guide.idea.length}`)
     if (learn.stories.map((story) => story.id).join() !== chapters.map((chapter) => chapter.id).join()) {
       problems.push(`${unit.id}: 歴史の話が ${learn.stories.map((story) => story.id).join()}`)
     }
     for (const chapter of chapters) {
       const story = learn.stories.find((item) => item.id === chapter.id)
       if (!story) continue
-      for (const part of [chapter.era, chapter.headline, '困っていたこと', '今の使われ方', ...chapter.people]) {
+      for (const part of [chapter.era, chapter.headline, '困っていたこと', 'いまの使われ方', ...chapter.people]) {
         if (!story.text.includes(part)) problems.push(`${unit.id}/${chapter.id}: 「${part}」が出ていない`)
       }
+      if (story.paragraphs !== chapter.story.length) problems.push(`${unit.id}/${chapter.id}: 発見の筋道が ${story.paragraphs}/${chapter.story.length}段落`)
       if (story.uses !== chapter.uses.length) problems.push(`${unit.id}/${chapter.id}: 使われ方が ${story.uses}/${chapter.uses.length}`)
-      if (!story.open) problems.push(`${unit.id}/${chapter.id}: 話を全部読む入口がない`)
+      if (!story.open) problems.push(`${unit.id}/${chapter.id}: 話だけのページへの入口がない`)
     }
-    if (!learn.visual) problems.push(`${unit.id}: 動く図がない`)
-    if (learn.controls !== introForUnit(unit.id).controls.length) problems.push(`${unit.id}: 図の操作が ${learn.controls}`)
+    if (!learn.check) problems.push(`${unit.id}: 読み物の「理解した」の記録がない`)
+    if (!learn.articleBeforeTools) problems.push(`${unit.id}: 道具箱が読み物のあとにない`)
+    const toolbox = toolboxForUnit(unit.id, introForUnit(unit.id), chapters)
+    if (learn.toolCount !== toolbox.length || learn.tools.map((tool) => tool.key).join() !== toolbox.map((tool) => tool.key).join()) {
+      problems.push(`${unit.id}: 道具箱が ${learn.tools.map((tool) => tool.key).join()}`)
+    }
+    if (toolbox.length < 3) problems.push(`${unit.id}: 道具が${toolbox.length}つしかない`)
+    for (const [index, tool] of learn.tools.entries()) {
+      if (!tool.figure) problems.push(`${unit.id}/${tool.key}: 図がない`)
+      if (tool.controls !== toolbox[index]?.controls.length) problems.push(`${unit.id}/${tool.key}: 操作が ${tool.controls}`)
+      if (!tool.relation) problems.push(`${unit.id}/${tool.key}: いまの関係の式がない`)
+    }
+    // どの道具も、操作を1つ動かすと図と関係が変わり、はじめの値にもどせる。
+    for (const tool of toolbox) {
+      const card = page.locator(`[data-math-unit-tool="${tool.key}"]`)
+      // 図は、要素ごとに属性を名前の順に並べた形で比べる（付け直した属性は末尾に回るので、innerHTML のままだと見た目が同じでも変わる）。
+      const read = () => card.evaluate((element) => ({
+        figure: [...(element.querySelector('[data-math-unit-tool-figure]')?.querySelectorAll('*') ?? [])]
+          .map((node) => `${node.tagName}[${[...node.attributes].map((item) => `${item.name}=${item.value}`).sort().join(' ')}]${node.children.length ? '' : node.textContent}`)
+          .join('|'),
+        relation: element.querySelector('[data-math-unit-tool-relation]')?.innerText ?? '',
+      }))
+      const before = await read()
+      const control = tool.controls[0]
+      if (control.type === 'options') {
+        const other = control.options.findIndex((option) => String(option.value) !== String(control.initial))
+        await card.locator('fieldset').first().locator('button').nth(other).click()
+      } else {
+        const label = Number(control.initial) >= Number(control.max) ? '前の値' : '次の値'
+        await card.locator(`button[aria-label="${control.label}：${label}"]`).click()
+      }
+      await settle()
+      const after = await read()
+      if (after.figure === before.figure) problems.push(`${unit.id}/${tool.key}: 操作しても図が変わらない`)
+      if (after.relation === before.relation && after.figure === before.figure) problems.push(`${unit.id}/${tool.key}: 操作しても関係が変わらない`)
+      const reset = card.locator('[data-math-unit-tool-reset]')
+      if (!(await reset.count())) problems.push(`${unit.id}/${tool.key}: はじめの値にもどすボタンがない`)
+      else {
+        await reset.click()
+        await settle()
+        if ((await read()).figure !== before.figure) problems.push(`${unit.id}/${tool.key}: はじめの値にもどらない`)
+      }
+    }
     if (!learn.next.includes('②例題へ進む')) problems.push(`${unit.id}: ①の下のボタンが「${learn.next}」`)
     await checkWidth(`${unit.id} ①学ぶこと`)
 

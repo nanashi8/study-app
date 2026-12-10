@@ -1,8 +1,10 @@
 // 数学の単元ページ「①この単元で学ぶこと」に出る文が、中学生でも分かる平易な文かを確かめる
 // （requests/2026-12-08-math-learn-plain.json）。
-//   集める文 … 身につける考え方（math-unit-guide.js の idea）、動かして確かめる図の問い・案内・
-//              いま図に出ている関係の文（math-intros.js。図の値のすべての組み合わせ）、
-//              単元につながる歴史の話の見出し・困っていたこと・話の書き出し・今の使われ方（math-history）。
+//   集める文 … 身につける考え方（math-unit-guide.js の idea）、読み物の見出しとリード文（math-unit-articles.js）、
+//              単元につながる歴史の話の見出し・困っていたこと・発見の筋道の全段落・今の使われ方（math-history）、
+//              道具箱の道具すべて（単元の図 math-intros.js・確かめの道具 math-unit-tools.js・歴史の話の図）の
+//              題・案内・操作の名前と選ぶもの・値の表し方・いま図に出ている関係の文（図の値のすべての組み合わせ）。
+//              2026-12-10 に①を読み物と道具箱にしたとき（requests/2026-12-10-math-learn-article.json）、読み物と道具箱の文を足した。
 //   確かめること
 //     ・1文（。！？で区切る）が、数式 $…$ を除いて60字以内
 //     ・中学生が分からない語（HARD_WORDS）を使っていない
@@ -16,6 +18,8 @@ import { MATH_UNITS } from '../../src/data/math.js'
 import { chaptersForUnit } from '../../src/data/math-history.js'
 import { MATH_INTROS } from '../../src/data/math-intros.js'
 import { MATH_UNIT_GUIDE } from '../../src/data/math-unit-guide.js'
+import { MATH_UNIT_ARTICLES } from '../../src/data/math-unit-articles.js'
+import { toolboxForUnit } from '../../src/data/math-unit-tools.js'
 
 const LEDGER = fileURLToPath(new URL('../../docs/audits/math-learn-plain.json', import.meta.url))
 export const MAX_SENTENCE = 60
@@ -41,6 +45,7 @@ const mathless = (text) => text.replace(/\$[^$]*\$/g, '')
 const explainedRemoved = (text) => text
   .replace(/「[^「」]{1,12}」/g, '')
   .replace(/（[^（）]{1,12}）/g, '')
+  .replace(/言葉/g, '')
 export const sentencesOf = (text) => mathless(text).split(/(?<=[。！？])/).map((part) => part.trim()).filter(Boolean)
 
 const controlValues = (control) => control.type === 'options'
@@ -62,23 +67,34 @@ export function collectLearnTexts() {
   for (const unit of MATH_UNITS) {
     const guide = MATH_UNIT_GUIDE[unit.id]
     guide.idea.forEach((line, index) => add(`idea:${unit.id}:${index}`, `${unit.title}の考え方`, line))
+    const article = MATH_UNIT_ARTICLES[unit.id]
+    add(`article-headline:${unit.id}`, `${unit.title}の読み物の見出し`, article?.headline)
+    add(`article-lead:${unit.id}`, `${unit.title}の読み物のリード文`, article?.lead)
     const intro = MATH_INTROS[unit.id]
-    add(`intro-question:${unit.id}`, `${unit.title}の図の問い`, intro.question)
-    add(`intro-instruction:${unit.id}`, `${unit.title}の図の案内`, intro.instruction)
-    for (const control of intro.controls) {
-      add(`intro-control:${unit.id}:${control.id}`, `${unit.title}の図の操作の名前`, control.label)
-      if (control.type === 'options') control.options.forEach((option) => add(`intro-option:${unit.id}:${control.id}:${option.value}`, `${unit.title}の図の選択`, option.label))
-      else if (control.valueLabel) controlValues(control).forEach((value) => add(`intro-value:${unit.id}:${control.id}:${value}`, `${unit.title}の図の値`, control.valueLabel(value)))
-    }
-    for (const text of insightsOf(intro)) add(`intro-insight:${unit.id}:${text}`, `${unit.title}の図の関係`, text)
-    for (const chapter of chaptersForUnit(unit.id)) {
+    const chapters = chaptersForUnit(unit.id)
+    for (const chapter of chapters) {
       add(`history-headline:${chapter.id}`, `${chapter.title}の見出し`, chapter.headline)
       add(`history-question:${chapter.id}`, `${chapter.title}の困っていたこと`, chapter.question)
       add(`history-lead:${chapter.id}`, `${chapter.title}の話の書き出し`, chapter.story[0])
+      chapter.story.slice(1).forEach((paragraph, index) => add(`history-story:${chapter.id}:${index + 1}`, `${chapter.title}の話の${index + 2}段落目`, paragraph))
       chapter.uses.forEach((use) => {
         add(`history-use-title:${chapter.id}:${use.title}`, `${chapter.title}の使われ方の題`, use.title)
         add(`history-use:${chapter.id}:${use.title}`, `${chapter.title}の使われ方「${use.title}」`, use.text)
       })
+    }
+    // 道具箱の道具。単元の図は前からの鍵（intro-…）のまま、ほかは道具の鍵（tool-…）で集める。
+    for (const tool of toolboxForUnit(unit.id, intro, chapters)) {
+      const prefix = tool.source === 'intro' ? 'intro' : `tool:${tool.key}`
+      const where = tool.source === 'intro' ? `${unit.title}の図` : `${unit.title}の道具「${tool.title}」`
+      add(tool.source === 'intro' ? `intro-question:${unit.id}` : `${prefix}:title`, `${where}の問い`, tool.title)
+      add(tool.source === 'intro' ? `intro-instruction:${unit.id}` : `${prefix}:instruction`, `${where}の案内`, tool.instruction)
+      const keyOf = (kind, rest) => (tool.source === 'intro' ? `intro-${kind}:${unit.id}:${rest}` : `${prefix}:${kind}:${rest}`)
+      for (const control of tool.controls) {
+        add(keyOf('control', control.id), `${where}の操作の名前`, control.label)
+        if (control.type === 'options') control.options.forEach((option) => add(keyOf('option', `${control.id}:${option.value}`), `${where}の選択`, option.label))
+        else if (control.valueLabel) controlValues(control).forEach((value) => add(keyOf('value', `${control.id}:${value}`), `${where}の値`, control.valueLabel(value)))
+      }
+      for (const text of insightsOf(tool)) add(tool.source === 'intro' ? `intro-insight:${unit.id}:${text}` : `${prefix}:insight:${text}`, `${where}の関係`, text)
     }
   }
   return [...items.values()]
