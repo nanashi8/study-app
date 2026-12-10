@@ -7,7 +7,7 @@
   "sessions": [
     "a49f1d3a-2b6c-4fbb-8d65-934fc1c1b9f2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "theme-from-real-exams",
@@ -46,7 +46,8 @@
       "text": "全教材監査とクリーンな clone での確認を通し、main へ push して公開の処理が成功する",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "result": "検証用の clone（origin/main の最新に、この依頼の35ファイルだけを写したもの）で npm run audit:all-content が通り（テスト 112 ファイルを流し、ほかは前回の合格から変わらず）、5547cd71 を main へ push した。Deploy to GitHub Pages の run 48477774715 が success。公開版の assets/main-DuV1JRNB.js に新しい課題（wt_3_tour_choice の問い「Which tour is better to join, ...」と分岐）が入り、旧課題 wr_5_self_intro が0件であることを確かめた。途中、origin で日本語の見直し台帳と日本語の監査のテストが別の依頼（数学・現代文・文型）で変わっていたため、origin の最新の版にこの依頼の差分を重ね直した。写真の読み取りの WebKit のメモリのテスト1件が機械の混雑で一度落ちたが、単独で流すと通った（山 417MB）"
     }
   ]
 }
