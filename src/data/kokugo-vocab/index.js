@@ -51,7 +51,7 @@ const ALL_DOMAINS = Object.freeze([
 ])
 
 // 公開する分野。分野ごとに全件を書いて読み直してから公開する（依頼の進め方）。ここにない分野は、画面・記録の表・一覧に出さない。
-export const KOKUGO_VOCAB_READY_DOMAINS = Object.freeze(['kanjiWrite'])
+export const KOKUGO_VOCAB_READY_DOMAINS = Object.freeze(['kanjiWrite', 'kanjiRead'])
 
 export const KOKUGO_VOCAB_DOMAINS = Object.freeze(ALL_DOMAINS.filter((domain) => KOKUGO_VOCAB_READY_DOMAINS.includes(domain.id)))
 // 書いている途中の分野も含めた全分野（データの検査・読み直しの道具が使う）。

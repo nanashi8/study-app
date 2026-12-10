@@ -42,12 +42,11 @@ async function waitScreen(screen) {
   await settle()
 }
 
+// 同じ画面（暗記→暗記）へ一度に移ると、画面が描き直されず前の山が残る。ホームを一度描いてから移る。
 const go = async (screen, params = {}) => {
-  await page.evaluate(([name, value]) => {
-    const store = window.__vocabTest.store
-    store.getState().goHomeScreen('kokugoHome')
-    store.getState().navigate(name, value)
-  }, [screen, params])
+  await page.evaluate(() => window.__vocabTest.store.getState().goHomeScreen('kokugoHome'))
+  await waitScreen('kokugoHome')
+  await page.evaluate(([name, value]) => window.__vocabTest.store.getState().navigate(name, value), [screen, params])
   await waitScreen(screen)
 }
 

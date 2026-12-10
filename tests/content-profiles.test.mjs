@@ -7,10 +7,10 @@ import { spawnSync } from 'node:child_process'
 import { LEARNING_CONTENTS } from '../src/lib/learningContentProgress.js'
 import { PROFILES, contentProfile, profilesForFiles, screenFiles } from '../scripts/content-profiles.mjs'
 
-test('全27教材が表にあり、表にあるのは今の教材だけ', () => {
+test('全28教材が表にあり、表にあるのは今の教材だけ', () => {
   const ids = LEARNING_CONTENTS.map((content) => content.id).sort()
-  // 2026-12-11、国語の語彙の漢字の書きを足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
-  assert.equal(ids.length, 27)
+  // 2026-12-11、国語の語彙の漢字の書き・漢字の読みを足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(ids.length, 28)
   assert.deepEqual(Object.keys(PROFILES).sort(), ids)
 })
 
