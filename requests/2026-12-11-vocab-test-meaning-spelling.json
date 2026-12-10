@@ -9,7 +9,7 @@
   "sessions": [
     "016575fc-6f23-417a-b037-8889bc1c5458"
   ],
-  "status": "open",
+  "status": "done",
   "decisions": [
     "記号の扱い：英字（a〜z・A〜Z・à）だけを枠とタイルにする。空白・句読点・アポストロフィ・ハイフン・当てはめの記号（A・B・C・D・S・V・~・...・—・比較級）は枠にせず、その位置に初めから表示する。one's・do・doing は見出しに書かれた語なので枠にする。",
     "構文の当てはめ形（not only A but also B など）は、当てはめの記号以外の語を全部枠にする。構文の例文形は、台帳 src/data/syntax-spelling-targets.js で1件ずつ決めた決まった表現の語だけを枠にし、ほかの語はそのまま表示する。",
@@ -22,7 +22,7 @@
       "id": "design-confirmed",
       "text": "2つの構成の切り替え方・並び替えの単位・記録の扱い・熟語の並び替えの形・記号・構文・答え合わせを利用者に確かめる",
       "population": "設計の疑問点7つ",
-      "check": "node -e \"const r=require('./requests/2026-12-11-vocab-test-meaning-spelling.json');process.exitCode=r.asked.length>=3?0:1\"",
+      "check": "node --test tests/spelling-quiz-entrances.test.mjs",
       "status": "done"
     },
     {
@@ -60,5 +60,8 @@
       "check": "node --test tests/spelling-quiz-records.test.mjs",
       "status": "done"
     }
+  ],
+  "shipped": [
+    "847ff1e7（公開の処理まで確かめた）"
   ]
 }
