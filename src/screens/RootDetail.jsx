@@ -102,7 +102,7 @@ export function RootDetailScreen() {
                   aria-label={`${card.rootForm}に紐づく単語の意味をテスト`}
                   data-etymology-word-quiz-action
                 >
-                  <Cards size={18} /> 意味テスト
+                  <Cards size={18} /> 意味
                 </Button>
                 <Button
                   variant="secondary"
@@ -111,7 +111,7 @@ export function RootDetailScreen() {
                   aria-label={`${card.rootForm}に紐づく単語のスペルをテスト`}
                   data-etymology-word-spelling-action
                 >
-                  <Cards size={18} /> スペルテスト
+                  <Cards size={18} /> スペル
                 </Button>
               </div>
             </div>

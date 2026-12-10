@@ -175,7 +175,7 @@ test('構文の例文：和訳を見て、台帳の語だけを枠にし、ほ�
   )
 })
 
-test('入口：英単語の級のカードは「暗記・意味テスト・スペルテスト」が1行ずつに収まり、スペルテストからスペルの画面が開く', async () => {
+test('入口：英単語の級のカードは「暗記・意味・スペル」が1行ずつに収まり、スペルからスペルの画面が開く', async () => {
   await store(() => window.__spellingTest.store.getState().navigate('vocabLevels'))
   await page.waitForSelector('[data-spelling-quiz-entry]')
   const heights = await page.evaluate(() => {

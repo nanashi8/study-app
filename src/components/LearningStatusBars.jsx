@@ -165,7 +165,7 @@ export function LearningStatusBars({
           compact={compact}
           showLegend={showLegend}
           unit={units.quiz ?? ''}
-          title={progress?.spelling ? quizTitle ?? '意味テスト' : quizTitle}
+          title={progress?.spelling ? quizTitle ?? '意味' : quizTitle}
         />
       )}
       {showQuiz && progress?.spelling && (

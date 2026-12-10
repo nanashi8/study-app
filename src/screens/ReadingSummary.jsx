@@ -50,10 +50,10 @@ export function ReadingSummaryScreen() {
               <Book size={16} /> 暗記
             </Button>
             <Button size="sm" variant="secondary" onClick={() => navigate('vocabQuiz', { source: { type: 'mylist', ids }, title: passage.title, returnTo: { screen: 'readingSummary', params: { passageId } } })}>
-              意味テスト
+              意味
             </Button>
             <Button size="sm" variant="secondary" data-spelling-quiz-entry onClick={() => navigate('vocabQuiz', { source: { type: 'mylist', ids }, title: passage.title, returnTo: { screen: 'readingSummary', params: { passageId } }, ...spellingQuizParams() })}>
-              スペルテスト
+              スペル
             </Button>
           </div>
           <Button

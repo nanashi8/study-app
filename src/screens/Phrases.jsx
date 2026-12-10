@@ -564,8 +564,8 @@ export function PhrasesScreen() {
           <LearningStatusBars progress={status} className="mt-3" compact units={{ learning: '項目', quiz: '問' }} />
           <div className="mt-3 grid grid-cols-3 gap-2">
             <Button size="sm" onClick={study} disabled={!items.length}><Book size={16} /> 暗記</Button>
-            <Button size="sm" variant="secondary" onClick={() => quiz()} disabled={!items.length}>意味テスト</Button>
-            <Button size="sm" variant="secondary" onClick={() => quiz(spellingQuizParams())} disabled={!items.length} data-spelling-quiz-entry>スペルテスト</Button>
+            <Button size="sm" variant="secondary" onClick={() => quiz()} disabled={!items.length}>意味</Button>
+            <Button size="sm" variant="secondary" onClick={() => quiz(spellingQuizParams())} disabled={!items.length} data-spelling-quiz-entry>スペル</Button>
           </div>
           {due > 0 && (
             <Button full variant="hint" className="mt-2" onClick={reviewDue}>

@@ -233,12 +233,12 @@ function StudyRow({ label, count, unit, status, units, onStudy, onQuiz, onSpelli
           <Book size={16} /> 暗記
         </Button>
         <Button size="sm" variant="secondary" onClick={onQuiz} disabled={quizDisabled} data-custom-quiz={kind}>
-          {onSpellingQuiz ? '意味テスト' : <><Cards size={16} /> テスト</>}
+          {onSpellingQuiz ? '意味' : <><Cards size={16} /> テスト</>}
         </Button>
         {/* 英単語のカードは、意味とスペルの2つのテスト。 */}
         {onSpellingQuiz && (
           <Button size="sm" variant="secondary" onClick={onSpellingQuiz} disabled={quizDisabled} data-custom-spelling-quiz={kind} data-spelling-quiz-entry>
-            スペルテスト
+            スペル
           </Button>
         )}
       </div>

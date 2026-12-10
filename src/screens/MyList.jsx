@@ -360,7 +360,7 @@ function ProblemSetCard({
                     onClick={() => onStart(domain.id, items, set, 'quiz')}
                     className="min-h-9 rounded-md bg-slate-800 px-2 text-[9px] font-extrabold text-white"
                   >
-                    {wordBookHasSpelling(domain.id) ? '意味テスト' : 'テスト'}
+                    {wordBookHasSpelling(domain.id) ? '意味' : 'テスト'}
                   </button>
                   {/* 英単語と熟語・構文は、テストを意味とスペルの2つから選ぶ。 */}
                   {wordBookHasSpelling(domain.id) && (
@@ -370,7 +370,7 @@ function ProblemSetCard({
                       className="min-h-9 rounded-md bg-slate-800 px-2 text-[9px] font-extrabold text-white"
                       data-spelling-quiz-entry
                     >
-                      スペルテスト
+                      スペル
                     </button>
                   )}
                   {/* 英単語は、級の一覧確認と同じ画面で左右スワイプしながら確認できる。 */}

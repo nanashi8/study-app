@@ -92,7 +92,7 @@ test('英単語・熟語の入口カードは、意味のテストの数だけ�
     assert.ok(quiz > 0, `${rel} に入口カードがない`)
     assert.equal(spelling, quiz, `${rel}：意味のテスト ${quiz}か所・スペルのテスト ${spelling}か所`)
   }
-  // 入口カード以外のボタンの並び（意味テスト・スペルテストの2つ）。
+  // 入口カード以外のボタンの並び（意味・スペルの2つ。2026-12-11 に利用者の指示で「意味テスト」「スペルテスト」から短くした）。
   for (const rel of [
     'src/components/IdiomFormGuide.jsx',
     'src/screens/ReadingSummary.jsx',
@@ -103,8 +103,8 @@ test('英単語・熟語の入口カードは、意味のテストの数だけ�
     'src/screens/Phrases.jsx',
   ]) {
     const source = readFileSync(join(ROOT, rel), 'utf8')
-    assert.match(source, /意味テスト/, `${rel} に「意味テスト」がない`)
-    assert.match(source, /スペルテスト/, `${rel} に「スペルテスト」がない`)
+    assert.match(source, /[>'"]意味['"<]|>\s*意味\s*</, `${rel} に「意味」のボタンがない`)
+    assert.match(source, /[>'"]スペル['"<]|>\s*スペル\s*</, `${rel} に「スペル」のボタンがない`)
   }
   for (const rel of ['src/screens/RootDetail.jsx', 'src/screens/EtymologyPack.jsx']) {
     const source = readFileSync(join(ROOT, rel), 'utf8')
@@ -136,4 +136,14 @@ test('利用者に確かめた形（入口・1文字ずつ・記号・構文・1
     assert.ok(answers.includes(word), `確認への回答「${word}」が台帳にない`)
   }
   assert.ok(ledger.decisions.length >= 5)
+})
+
+test('入口と進み具合の名前は「意味」「スペル」で、「意味テスト」「スペルテスト」は画面に出さない', () => {
+  const found = files
+    .map((path) => relative(ROOT, path))
+    .filter((rel) => /意味テスト|スペルテスト/.test(readFileSync(join(ROOT, rel), 'utf8')))
+  assert.deepEqual(found, [], '「意味テスト」「スペルテスト」が残っている')
+  const card = readFileSync(join(ROOT, 'src/components/LearningEntryCard.jsx'), 'utf8')
+  assert.match(card, /spellingQuizLabel = 'スペル'/)
+  assert.match(card, /'意味' : quizLabel/)
 })
