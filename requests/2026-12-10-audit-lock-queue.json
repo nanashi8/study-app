@@ -8,7 +8,7 @@
   "sessions": [
     "e44c4242-291c-47b8-98bd-0c146b7ef1b6"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "lock-heavy-only",
@@ -47,7 +47,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この変更のコミット",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "検証用の clone で全教材監査を通し、cbf1821d（順番の直し）と 774739a3（公開の道具の直し・台帳の固定値）を main に push して、公開の処理の終わりまで確かめた（2コミット中2コミット）"
     }
   ]
 }
