@@ -9,7 +9,7 @@
   "sessions": [
     "131dd30d-e6fe-4a34-847f-46b2bade20ff"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "entry-screens",
@@ -72,8 +72,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる（分野ごとに公開）",
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo",
-      "progress": "漢字の書き（a9b6dee4）・漢字の読み（cf1de781）・四字熟語（31eb4457）を公開した（どれも公開の処理まで通った）。ことわざ・慣用句と抽象語句をまとめて公開する。"
+      "status": "done",
+      "progress": "5分野すべてを公開し、どれも公開の処理まで通った：漢字の書き（a9b6dee4）・漢字の読み（cf1de781）・四字熟語（31eb4457）・ことわざ・慣用句と抽象語句（25cc5ca1）。"
     }
   ]
 }
