@@ -308,6 +308,13 @@ export function discourseMarks(markup = '') {
     sentenceClose: false,
   }))
   marks.forEach((mark, group) => {
+    // 2026-12-11「such asは⬜︎で囲まなくて良い。（）で囲んでいるので」：such as は語に図形を付けず、例の （ ） だけを付ける
+    //（requests/2026-12-11-such-as-no-box.json）。
+    if (mark.kind === 'example' && norm(words[mark.a].t) === 'such' && mark.example) {
+      out[mark.example.from].parenOpen += 1
+      out[mark.example.to].parenClose += 1
+      return
+    }
     for (let i = mark.a; i <= mark.b; i++) {
       Object.assign(out[i], { kind: mark.kind, group, groupFirst: i === mark.a, groupLast: i === mark.b })
     }

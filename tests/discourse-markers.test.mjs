@@ -69,7 +69,8 @@ test('app-lib: 98本・2,753文で、判定の語が④の入れ子の表示の�
   }
   assert.deepEqual(problems, [])
   // 2026-12-11 時点の数（構造台帳を書き直すと動く。動いたら中身を読んで直す）
-  assert.deepEqual(counts, { forward: 218, contrast: 362, reason: 145, summary: 2, example: 28, add: 1481 })
+  // 2026-12-11、such as の11か所は ⬜︎ を付けず （ ） だけにしたので、例の図形は for example などの17文だけ（requests/2026-12-11-such-as-no-box.json）。
+  assert.deepEqual(counts, { forward: 218, contrast: 362, reason: 145, summary: 2, example: 17, add: 1481 })
   assert.equal(refs, 1853)
 })
 
@@ -92,6 +93,8 @@ test('app-svoc-marks: for example・for instance・e.g. の17文は文ごとの�
         // 2026-12-11「such asは例示で（）で括りなさい」：（ は such の前、） は例の終わり（requests/2026-12-11-discourse-marker-such-as-underline.json）
         if (mark.example && (mark.example.from !== mark.a || mark.example.to <= mark.b)) problems.push(`${id}#${index + 1}：such as から例の終わりまでが （ ） で括られていない`)
         if (!words[mark.a].parenOpen) problems.push(`${id}#${index + 1}：such の前に （ がない`)
+        // 2026-12-11「such asは⬜︎で囲まなくて良い。（）で囲んでいるので」（requests/2026-12-11-such-as-no-box.json）
+        for (let i = mark.a; i <= mark.b; i++) if (words[i].kind) problems.push(`${id}#${index + 1}：such as に図形が付いている`)
       } else {
         problems.push(`${id}#${index + 1}：知らない例のつなぎの語「${text}」`)
       }
