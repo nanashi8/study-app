@@ -9,6 +9,8 @@
 //   node scripts/checks/tool-health.mjs --shipped <ファイル>     この機械が公開したそのファイルの中身（blob）を新しい順に出す
 //   node scripts/checks/tool-health.mjs --origin-check <記録> 監査の記録で落ちたものを、写す前の origin/main で流し直す
 //                                                            （clone の中で呼ぶ。main でも落ちれば main の壊れ）
+//   node scripts/checks/tool-health.mjs --stamp-guide <記録>  監査の記録に台帳の押し直し忘れ（--stamp など）が出ていれば、
+//                                                            落ちたテストが使う押し直しの道具とコマンドを出す
 //
 // 知らせは利用者の発言ごとのフック（scripts/check-requests.mjs --prompt）が全セッションに出す。
 //   【道具の不具合】：今の道具の版で起きた道具の失敗（clone できない・固まった・作業場所の重なりなど）。道具を直すと消える。
@@ -34,6 +36,11 @@ export const TOOL_FILES = [
   'scripts/test-cache/lock.mjs',
   'scripts/test-cache/deadline.mjs',
   'scripts/checks/tool-health.mjs',
+  'scripts/checks/ship-slots.mjs',
+  'scripts/test-cache/store.mjs',
+  'scripts/test-cache/preload.mjs',
+  'scripts/test-cache/tree.mjs',
+  'scripts/test-cache/scopes.mjs',
 ]
 export function toolVersion(root = ROOT) {
   const hash = createHash('sha256')
@@ -142,6 +149,47 @@ export function originCheck(logText, { cwd = process.cwd(), run = spawnSync } = 
   return { verdict: result.status === 0 ? 'change' : 'main-broken', step, failed: files.length ? files : [step] }
 }
 
+/**
+ * 台帳の押し直し忘れの案内。中身を変えたあと、読み直した印の台帳（--stamp・--restamp・--write）を押し直さずに公開の道具を流すと、
+ * 全教材監査で初めて落ちる（2026-12-10、「全教材監査が通らない」7回の多く）。落ちた記録に出た押し直しの指示と、
+ * 落ちたテストが使う押し直しの道具（テストの文に出る scripts/…mjs のうち、その指示を受けるもの）を並べる。
+ * @returns {string[]} 出す行（押し直しの指示が記録になければ空）
+ */
+export function stampGuide(logText, { root = ROOT } = {}) {
+  const hints = new Map()
+  for (const match of logText.matchAll(/--(?:re)?stamp(?: (?!して|する|を|で|し|の)[A-Za-z0-9][A-Za-z0-9_-]*)?|--write\b/g)) hints.set(match[0], (hints.get(match[0]) ?? 0) + 1)
+  if (!hints.size) return []
+  const flags = [...new Set([...hints.keys()].map((hint) => hint.split(' ')[0]))]
+  const lines = ['▶ 台帳の押し直し忘れかもしれない（中身を変えたあと、読み直した印の台帳を押し直していない）']
+  const { files } = failedFromLog(logText)
+  let found = 0
+  for (const file of files) {
+    let source = ''
+    try {
+      source = readFileSync(join(root, file), 'utf8')
+    } catch {
+      continue
+    }
+    const scripts = [...new Set([...source.matchAll(/scripts\/[A-Za-z0-9_\/.-]+\.mjs/g)].map((match) => match[0]))].filter((script) => {
+      try {
+        const text = readFileSync(join(root, script), 'utf8')
+        return flags.some((flag) => text.includes(flag))
+      } catch {
+        return false
+      }
+    })
+    if (!scripts.length) continue
+    found += scripts.length
+    lines.push(`  ${file} が使う押し直しの道具：${scripts.map((script) => `node ${script}`).join('・')}`)
+  }
+  const shown = [...hints].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([hint, count]) => `${hint}（${count}か所）`)
+  lines.push(`  記録に出た指示：${shown.join('・')}${hints.size > 12 ? ` ほか${hints.size - 12}種類` : ''}`)
+  lines.push(found
+    ? '  作業ツリーで、変えた所を読み直してから上の道具に指示をつけて流し、変わった台帳（docs/audits/…）も公開の道具に渡して流し直す'
+    : '  作業ツリーで、落ちた検査の文（記録の ✖ と ❌）にある道具に指示をつけて流し、変わった台帳（docs/audits/…）も公開の道具に渡して流し直す')
+  return lines
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [mode, value] = process.argv.slice(2)
   if (mode === '--record') {
@@ -150,11 +198,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     for (const blob of shippedBlobs(value)) console.log(blob)
   } else if (mode === '--origin-check') {
     console.log(JSON.stringify(originCheck(readFileSync(value, 'utf8'))))
+  } else if (mode === '--stamp-guide') {
+    for (const line of stampGuide(readFileSync(value, 'utf8'))) console.log(line)
   } else if (!mode) {
     const notice = toolHealthNotice()
     if (notice) console.log(notice)
   } else {
-    console.error('使い方: node scripts/checks/tool-health.mjs [--record <JSON> | --origin-check <監査の記録>]')
+    console.error('使い方: node scripts/checks/tool-health.mjs [--record <JSON> | --shipped <ファイル> | --origin-check <監査の記録> | --stamp-guide <監査の記録>]')
     process.exitCode = 2
   }
 }

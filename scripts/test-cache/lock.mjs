@@ -8,7 +8,7 @@
 // 順番は並んだ順に渡す（前は2秒ごとに取りに行く早い者勝ちで、後から来たものが追い越せた）。並んだ処理は札（<順番>.queue/）を置き、
 // いちばん古い生きている札の処理だけが順番を取りに行く。待っている側には何番目か・前に並ぶもの・見込みの待ち時間を出す。
 // 見込みは、順番を持った時間の控え（<順番>.stats.json。種類ごとに最近の5回）の平均から出す。
-import { mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
@@ -32,6 +32,14 @@ const alive = (pid) => {
     return true
   } catch (error) {
     return error.code === 'EPERM'
+  }
+}
+// 順番のフォルダが作られた時刻（読めなければ、今＝作られたばかりとみなす）。
+const createdAt = (dir) => {
+  try {
+    return statSync(dir).mtimeMs
+  } catch {
+    return Date.now()
   }
 }
 const readOwner = (dir) => {
@@ -126,13 +134,18 @@ export function acquireTestLock(label, { log = (line) => console.error(line) } =
   // 札の名前は並んだ時刻の順に並ぶ（同じミリ秒でも pid で区別する）。
   const ticketName = `${String(startedAt).padStart(15, '0')}-${String(process.pid).padStart(8, '0')}.json`
   const ticketPath = join(queueDir(dir), ticketName)
-  writeFileSync(ticketPath, JSON.stringify({ pid: process.pid, label, cwd: process.cwd(), at: startedAt }))
+  // 札を置く。列のフォルダは消さないが、外から消されても置けるように、置くたびに作る。
+  const putTicket = () => {
+    mkdirSync(queueDir(dir), { recursive: true })
+    writeFileSync(ticketPath, JSON.stringify({ pid: process.pid, label, cwd: process.cwd(), at: startedAt }))
+  }
+  putTicket()
   let lastLog = 0
   for (;;) {
     const tickets = liveTickets(dir)
     const index = tickets.findIndex((ticket) => ticket.name === ticketName)
     // 自分の札が消えていたら（古すぎるとして取り除かれた）置き直す。
-    if (index < 0) writeFileSync(ticketPath, JSON.stringify({ pid: process.pid, label, cwd: process.cwd(), at: startedAt }))
+    if (index < 0) putTicket()
     let owner = readOwner(dir)
     if (index <= 0) {
       try {
@@ -143,7 +156,9 @@ export function acquireTestLock(label, { log = (line) => console.error(line) } =
         if (error.code !== 'EEXIST') throw error
         owner = readOwner(dir)
         // 作ったばかりで持ち主を書く前のときは、少し待てば書かれる。
-        const stale = owner ? (!alive(owner.pid) || Date.now() - owner.at > STALE_MS) : Date.now() - startedAt > 10_000
+        // 持ち主がまだ書かれていない順番は、作られてから10秒たっていれば取り上げる（自分が待った時間では決めない。
+        // 長く待った処理が、いま作られたばかりの順番を取り上げて2つが同時に持つことになる）。
+        const stale = owner ? (!alive(owner.pid) || Date.now() - owner.at > STALE_MS) : Date.now() - createdAt(dir) > 10_000
         if (stale) {
           rmSync(dir, { recursive: true, force: true })
           continue
@@ -156,12 +171,8 @@ export function acquireTestLock(label, { log = (line) => console.error(line) } =
     }
     sleep(WAIT_MS)
   }
+  // 列のフォルダは残す（空になった列を消すと、ちょうど並ぼうとした処理が札を置けずに落ちる）。
   rmSync(ticketPath, { force: true })
-  try {
-    rmdirSync(queueDir(dir))
-  } catch {
-    // ほかの札が残っている。
-  }
   const heldAt = Date.now()
   const waited = heldAt - startedAt
   if (waited > WAIT_MS) log(`⏳ 順番待ち ${Math.round(waited / 1000)}秒`)

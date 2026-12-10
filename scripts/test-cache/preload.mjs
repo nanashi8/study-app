@@ -10,6 +10,7 @@ import {
   appendHit, appendMiss, currentRecord, envSignature, evaluateRecord, GENERATED, loadTraces, removeRecord, saveRecord, saveTrace,
   usesTemp,
 } from './store.mjs'
+import { scopeOf } from './scopes.mjs'
 import { treeState } from './tree.mjs'
 import { acquireTestLock, HEAVY_TEST, LOCK_HELD_ENV } from './lock.mjs'
 
@@ -40,7 +41,9 @@ function start() {
     const owner = relative(ROOT, resolve(process.argv[1])).split('\\').join('/')
     const signature = envSignature(ROOT)
     let before
-    const state = () => (before ??= treeState(ROOT, rawSpawnSync))
+    // 範囲を申告したテスト（scopes.mjs）は、範囲の中だけの指紋で比べる。
+    const scope = scopeOf(owner)
+    const state = () => (before ??= treeState(ROOT, rawSpawnSync, scope))
     if (USE_CACHE) {
       const verdict = evaluateRecord({ root: ROOT, record: currentRecord(CACHE_DIR, owner), signature, now: startedAt, state })
       if (verdict.hit) {
@@ -90,7 +93,8 @@ function start() {
       }
       saveRecord({
         root: ROOT, cacheDir: CACHE_DIR, owner, signature, trace: merged, startedAt,
-        state: { before, after: () => treeState(ROOT, rawSpawnSync) },
+        state: { before, after: () => treeState(ROOT, rawSpawnSync, scope) },
+        scope,
       })
     })
     return
@@ -175,9 +179,11 @@ function installTrace() {
   // node 以外のコマンドは読んだものが分からない。ブラウザの本体だけはリポジトリを読まない（画面は開発サーバー経由で traced）。
   const isBrowser = (command) => /ms-playwright|chrome|chromium|webkit|firefox/i.test(command)
   const isNode = (command) => command === process.execPath || /^node(\s|$)/.test(command)
+  // 機械の様子を見るだけのコマンドは、リポジトリを読まない（処理の一覧・メモリの測り方・コマンドの場所・待つだけ）。
+  const readsNoFiles = (command) => /^(which|ps|notifyutil|footprint|sleep)$/.test(command.split(/\s+/)[0])
   const noteSpawn = (command, options) => {
     const text = String(command ?? '')
-    if (isBrowser(text)) return
+    if (isBrowser(text) || readsNoFiles(text)) return
     if (isNode(text) && !/[;&|]/.test(text) && (!options?.env || options.env.NODE_OPTIONS)) return
     trace.uncacheable.add(`command ${text.split(/\s+/)[0]}`)
   }

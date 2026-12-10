@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-10-ship-remaining-fixes",
+  "title": "編集から公開までの道具で、前に直した内容を確かめ直し、やっていなかった改善（毎回流れ直すテスト・同時に公開する数・台帳の押し忘れ）も直す",
+  "asked": [
+    "やっていないことを含めて、直した内容と一緒に確認修正しなさい。"
+  ],
+  "sessions": [
+    "e44c4242-291c-47b8-98bd-0c146b7ef1b6"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "previous-fixes-rechecked",
+      "text": "前に直した内容（順番は重いテストだけ・並んだ順、やり直しは clone を消さない、同じ作業場所で2つ動かさない、前に公開した版を元に重ね直す、台帳を書き直したら台帳を読むテストを流し直す、順番待ちを固まりに数えない、結果の記録と【道具の不具合】【main が壊れている】の知らせ）を、控えを使わずに流し直し、道具の文を読み直して、見つけた誤りを直す",
+      "population": "前の2つの依頼（audit-lock-queue の条件・ship-tool-health の7条件）で直した道具の全部：scripts/ship-from-clone.sh・scripts/checks/tool-health.mjs・scripts/test-cache/lock.mjs・deadline.mjs・scripts/run-tests.mjs・scripts/record-content-audit.mjs・scripts/check-requests.mjs",
+      "check": "node --test tests/ship-tool-health.test.mjs tests/ship-from-clone-redo.test.mjs tests/test-lock-queue.test.mjs",
+      "status": "done",
+      "progress": "前の2つの依頼で直した道具7ファイルを読み直し、道具のテスト14ファイル・107件を控えなしで流して全部通した。読み直しで誤りを4つ見つけて直した：公開した版の記録がいつも空（clone を消したあとに読んでいた。今日の公開3回とも空）・順番待ちの列のフォルダを消す競合・持ち主を書く前の順番を自分の待ち時間で取り上げる判定・公開の処理を待つ間も公開の番を持ち続ける"
+    },
+    {
+      "id": "always-rerun-tests-reduced",
+      "text": "作業ツリーのどこかが変わるたびに流れ直すテスト（読んだものが分からないテスト）のうち、読む範囲を決められるものは範囲を申告させ、範囲の外だけが変わったときは流し直さない。範囲を決められないもの（git の履歴を読むテスト）は理由を書いて残す",
+      "population": "読んだものが分からないテストの全部（控えの uncacheable に載る、今ある19本）",
+      "check": "node --test tests/test-scope.test.mjs",
+      "status": "done",
+      "progress": "読んだものが分からないテスト19本のうち9本を流し直さないようにした：8本は範囲を申告（scripts/test-cache/scopes.mjs）、1本（ocr-pipeline）は機械の様子を見るだけのコマンドを印から外した。重い3本（vocab-ocr-build・ocr-pipeline・audit-speed）は全部入る。残る10本は git の履歴・index を読む軽いテストで、申告しない理由を表に書いた"
+    },
+    {
+      "id": "ship-concurrency-limited",
+      "text": "公開の道具が同時に動くのを3つまでにし、4つ目からは並んだ順に待つ（何番目かを出す）。やり直しになった実行は先に push でき、「3回やり直しても push できない」で終わらない",
+      "population": "公開の道具（scripts/ship-from-clone.sh）のすべての起動と、push する道すべて",
+      "check": "node --test tests/ship-slots.test.mjs",
+      "status": "done",
+      "progress": "公開の道具の起動の道は1つ（使い方の誤りで止まる所より後・clone を作る前に並ぶ）、push の道は1つ（push の輪の先頭で番を待つ）、やり直しの道は1つ（番を持ってから写し直す）。同時に3つまで・並んだ順・やり直しは5回まで"
+    },
+    {
+      "id": "stamp-forgotten-guided",
+      "text": "台帳の押し直し（--stamp）を忘れて全教材監査が落ちたとき、公開の道具が押し直すコマンドをその場で出す。落ちたあとの流し直しは、残っている clone を使って clone と npm ci をやり直さない",
+      "population": "全教材監査の落ちた記録に出る押し直しのコマンドの全部と、公開の道具の1回目の準備の道",
+      "check": "node --test tests/ship-tool-health.test.mjs",
+      "status": "done",
+      "progress": "押し直しの指示3種類（--stamp・--restamp・--write）を記録から拾い、落ちたテストが使う押し直しの道具を出す。今日の落ちた記録（9テスト・道具9本）で出方を確かめた。1回目の準備は、残った clone が同じ origin で依存が入っていれば使う"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えたファイルの全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

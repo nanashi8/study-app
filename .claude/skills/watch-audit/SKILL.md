@@ -10,6 +10,7 @@ description: 全教材監査・テスト・公開の道具を裏で流してい�
 - 流すときは記録の最後に終了コードを書く（`…; echo "audit exit $?" >> 記録`）。通知の exit code は最後のコマンドのもの。
 - 10分たっても終わらなければ見に行く。記録の行数が増えているか、`ps -eo pid,etime,%cpu,command | grep <clone の場所>` で CPU が動いているか。
 - 「⏳ 順番待ち：N番目（前に◯件）・いま持っている処理：…・見込みの待ち時間：…」は機械全体の順番待ちで、固まりではない。順番を取るのは重いテスト（ブラウザ・開発サーバー）を実際に流すときだけで、並んだ順に渡る。持ち主は `cat ~/.cache/study-app-test-lock/owner.json`、並んでいる札は `ls ~/.cache/study-app-test-lock.queue`、見込みの控えは `~/.cache/study-app-test-lock.stats.json`。
+- 「⏳ 公開の順番待ち：N番目」「⏳ push を待つ」は公開の道具の順番（同時に3つまで・やり直した実行が先に push）で、固まりではない。今の並びは `node scripts/checks/ship-slots.mjs`、札は `ls ~/.cache/study-app-ship-slots`。持ち主の処理が消えた札は数えない。
 - 通ったかは記録の「audit exit 0」と「✅ 全教材監査と台帳記録が完了しました」で見る。
 
 ## 固まったとき

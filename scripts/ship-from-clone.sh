@@ -59,12 +59,16 @@ if [ -f "$WORK_LOCK" ] && kill -0 "$(cat "$WORK_LOCK" 2>/dev/null)" 2>/dev/null;
   exit 1
 fi
 echo $$ > "$WORK_LOCK"
-trap '[ "$(cat "$WORK_LOCK" 2>/dev/null)" = "$$" ] && rm -f "$WORK_LOCK"' EXIT
+SLOTS="$REPO/scripts/checks/ship-slots.mjs"
+trap '[ "$(cat "$WORK_LOCK" 2>/dev/null)" = "$$" ] && rm -f "$WORK_LOCK"; [ -f "$SLOTS" ] && node "$SLOTS" --leave $$ 2>/dev/null' EXIT
 # 作業ツリーにも手元の HEAD にもない名前は打ちまちがい（zsh で変数に入れたファイルの並びが1つの名前で渡った、など）。
 for file in "${FILES[@]}"; do
   [ -e "$REPO/$file" ] || git -C "$REPO" cat-file -e "HEAD:$file" 2>/dev/null || fail "ファイルが見つからない：$file" usage
 done
-cleanup() { [ "$KEEP" = 1 ] || rm -rf "$CLONE"; }
+cleanup() { cd "$REPO" 2>/dev/null; [ "$KEEP" = 1 ] || rm -rf "$CLONE"; }
+# 同時に公開するのは3つまで。4つ目からは並んだ順に待つ（scripts/checks/ship-slots.mjs。2026-12-10、5〜6セッションが同時に
+# 公開して origin が進み続け、やり直しが続いた）。使い方の誤りで止まる実行は、ここまで来ないので並ばない。
+node "$SLOTS" --enter $$ "$WORK" || fail "公開の順番に並べない" tool
 
 # 作業ツリーのファイルを clone（origin/main の最新）へ重ねる。作業ツリーの版がどの版から変えたものかは分からないので、
 # origin の履歴と手元の HEAD の版の中から、作業ツリーにいちばん近い版を元とみなし、作業ツリーの変更と origin の変更を
@@ -131,6 +135,12 @@ overlay() {
   rm -f "$best" "$merged"
 }
 
+# 前の実行が残した clone（監査が落ちて止まったあとなど）が同じ origin のもので、依存パッケージも入っていれば、消さずに使う。
+# 押し直し忘れなどで落ちて流し直すたびに、clone と npm ci（合わせて1〜2分）をやり直していた。
+reusable() {
+  [ -d "$CLONE/.git" ] && [ -d "$CLONE/node_modules" ] && [ "$(git -C "$CLONE" remote get-url origin 2>/dev/null)" = "$ORIGIN" ]
+}
+
 prepare() {
   # clone の外（作業ツリー）から作る（clone の中で clone を消すと作れない。2026-12-10）。
   cd "$REPO" || fail "作業ツリーへ戻れない" tool
@@ -138,7 +148,7 @@ prepare() {
   git clone -q "$ORIGIN" "$CLONE" || fail "clone できない" tool
   cd "$CLONE" || fail "clone へ移れない" tool
   overlay_all
-  npm ci --silent >> "$LOG" 2>&1 || fail "npm ci が通らない（$LOG）" tool
+  npm ci --silent >> "$LOG" 2>&1 || { rm -rf node_modules; fail "npm ci が通らない（$LOG）" tool; }
 }
 
 overlay_all() {
@@ -152,13 +162,16 @@ overlay_all() {
 refresh() {
   cd "$CLONE" 2>/dev/null || { prepare; return; }
   local lock_before
+  # 入っている依存パッケージが、どの package-lock.json のものか（npm ci が node_modules に残す控えと比べる）。
   lock_before=$(git rev-parse -q --verify origin/main:package-lock.json 2>/dev/null)
+  git rebase --abort 2>/dev/null
   git fetch -q origin main || fail "origin を取りこめない" tool
+  git checkout -q -B main origin/main 2>/dev/null || git reset -q --hard origin/main || fail "clone を origin の最新にそろえられない" tool
   git reset -q --hard origin/main || fail "clone を origin の最新にそろえられない" tool
   git clean -q -fd || fail "clone の余分なファイルを消せない" tool
   overlay_all
-  if [ "$(git rev-parse -q --verify HEAD:package-lock.json)" != "$lock_before" ]; then
-    npm ci --silent >> "$LOG" 2>&1 || fail "npm ci が通らない（$LOG）" tool
+  if [ "$(git rev-parse -q --verify HEAD:package-lock.json)" != "$lock_before" ] || [ ! -d node_modules ]; then
+    npm ci --silent >> "$LOG" 2>&1 || { rm -rf node_modules; fail "npm ci が通らない（$LOG）" tool; }
   fi
 }
 
@@ -182,7 +195,10 @@ audit() {
   case "$kind" in
     main-broken) fail "全教材監査が通らない：origin/main（$(git log --oneline -1 | cut -c1-60)）でも同じものが落ちる（$LOG）" main-broken "$extra" ;;
     tool) fail "全教材監査が通らない：監査の中で道具が固まった・止まった（$LOG）" tool "$extra" ;;
-    *) fail "全教材監査が通らない（exit $code、$LOG の ✖ と ❌ を見る）" change "$extra" ;;
+    *)
+      # 台帳の押し直し忘れなら、押し直す道具と指示をここで出す（記録を読みに行かせない）。
+      node "$CLONE/scripts/checks/tool-health.mjs" --stamp-guide "$part" 2>>"$LOG"
+      fail "全教材監査が通らない（exit $code、$LOG の ✖ と ❌ を見る。直して流し直すと、残した clone を使う）" change "$extra" ;;
   esac
 }
 
@@ -194,7 +210,7 @@ commit() {
   git add -A -- "${paths[@]}" 2>/dev/null
   if ! git commit -q -m "$MESSAGE
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- "${paths[@]}" > "$WORK/ship-commit.log" 2>&1; then
+Co-Authored-By: ${SHIP_COAUTHOR:-Claude Fable 5.2 <noreply@anthropic.com>}" -- "${paths[@]}" > "$WORK/ship-commit.log" 2>&1; then
     cat "$WORK/ship-commit.log"
     # 確かめのコマンドが固まって止められたのは道具の不具合（順番待ちは数えない。deadline.mjs）。
     if grep -q "固まった" "$WORK/ship-commit.log"; then fail "commit の前の確認が固まった（$WORK/ship-commit.log）" tool; fi
@@ -206,11 +222,20 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- "${paths[@]}" > "$WO
 
 # push する。待つ間に origin が進んだら、進んだ分が依頼台帳と文書だけなら載せ直して push し直し、
 # 中身が変わっていたら clone を作り直して全教材監査からやり直す（台帳が中身と合わなくなるので）。
-for attempt in 1 2 3; do
-  if [ "$attempt" = 1 ]; then prepare; else refresh; fi
+ATTEMPTS=5
+for attempt in $(seq 1 $ATTEMPTS); do
+  if [ "$attempt" = 1 ]; then
+    if reusable; then echo "▶ 前の実行が残した clone を使う（clone と npm ci をやり直さない）"; refresh; else prepare; fi
+  else
+    # やり直しになった実行は、先に push する番を持つ（ほかの実行は、この実行が push し終えるまで push を待つ）。
+    node "$SLOTS" --priority $$
+    refresh
+  fi
   audit
   commit
   for try in 1 2 3 4 5; do
+    # やり直しになったほかの実行が先に push する番を持っていれば、その push を待つ。
+    node "$SLOTS" --push-turn $$
     git fetch -q origin main
     changed=$(git diff --name-only HEAD...origin/main)
     if [ -n "$changed" ]; then
@@ -224,14 +249,17 @@ for attempt in 1 2 3; do
     if git push -q origin HEAD:main; then
       SHA=$(git rev-parse HEAD)
       echo "▶ push $(git log --oneline -1)"
+      # push が済んだら、公開の番を空ける（公開の処理を待つ間、次の実行を待たせない）。
+      node "$SLOTS" --leave $$
       # 公開の処理（main への push で動く全ワークフロー）を待つ。15分で打ち切る。
       for wait in $(seq 1 90); do
         runs=$(gh run list --branch main --limit 10 --json headSha,status,conclusion,name --jq "[.[] | select(.headSha == \"$SHA\")]" 2>/dev/null || echo '[]')
         if [ "$runs" != "[]" ] && ! echo "$runs" | grep -q -E '"status":"(in_progress|queued|waiting|requested|pending)"'; then
           if echo "$runs" | grep -q -E '"conclusion":"(failure|cancelled|timed_out)"'; then cleanup; fail "公開の処理が失敗した：$runs" deploy; fi
-          cleanup
           # 公開したファイルの中身（blob）も記録する。次にこの上で書いた変更を重ねるときの元に使う（overlay）。
+          # clone を消す前に読む（消したあとに読んで、記録がいつも空だった。2026-12-10）。
           shipped=$(for file in "${FILES[@]}"; do blob=$(git rev-parse -q --verify "HEAD:$file" 2>/dev/null) && printf '%s\t%s\n' "$file" "$blob"; done | node -e 'let t = ""; process.stdin.on("data", (c) => { t += c }).on("end", () => console.log(JSON.stringify(Object.fromEntries(t.trim().split("\n").filter(Boolean).map((l) => l.split("\t"))))))')
+          cleanup
           record success "公開まで通った" "{\"sha\":\"$SHA\",\"attempts\":$attempt,\"shipped\":$shipped}"
           echo "✅ 公開まで通った（$SHA）"
           exit 0
@@ -244,4 +272,4 @@ for attempt in 1 2 3; do
     echo "▶ push が断られた（$try 回目）。載せ直す"
   done
 done
-fail "3回やり直しても push できない（ほかのセッションの push が続いた）" tool
+fail "${ATTEMPTS}回やり直しても push できない（ほかのセッションの push が続いた）" tool
