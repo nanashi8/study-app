@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-10T02:31:46.503Z",
+  "auditedAt": "2026-12-10T04:05:37.335Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "b586efd1f712530b2023b38d8a8563cd95bddbe90e59a0129fe1c4b1f3722589",
+    "sha256": "c7f227b6527a8d02e7c496d1440a18acf21c3d760a2e8cc5436ff8b09c0850f2",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -294,6 +294,7 @@
       "tests/gendai-copyright.test.mjs",
       "tests/gendai-courses.test.mjs",
       "tests/gendai-diagrams.test.mjs",
+      "tests/gendai-passage-width.test.mjs",
       "tests/gendai-rules.test.mjs",
       "tests/gendai-screens.test.mjs",
       "tests/grammar-choice-notes.test.mjs",

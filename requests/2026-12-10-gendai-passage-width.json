@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-10-gendai-passage-width",
+  "title": "現代文の本文の右側の余白を使い、本文を画面の幅いっぱいに近く表示する",
+  "asked": [
+    "現代文の文章の表示の右側に余白が大きくあるので使って表示させなさい。"
+  ],
+  "sessions": [
+    "5d25790c-e743-40e2-a007-0a9272d5cc3c"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "passage-width",
+      "text": "現代文の問題画面（gendaiLesson）の本文の欄で、文字の並ぶ幅を画面の幅の88%以上に広げ、行の右端をそろえて（両端そろえ）右側に空きを残さない。文の番号・段落番号・傍線部・空欄は欠けずに出る",
+      "population": "現代文の全本文23本（高校入試・大学入試の両コース）を、375px と 448px（外枠の最大）の幅で開いたときの本文の欄",
+      "check": "node --test tests/gendai-passage-width.test.mjs",
+      "status": "done",
+      "progress": "23本×2つの幅（375px・448px）の46画面すべてで、本文の文字の幅が画面の89%以上（375px で 303px→335px）、段落の最後の行を除く全行の右端が2px以内、はみ出し0"
+    },
+    {
+      "id": "gendai-screens-still-pass",
+      "text": "現代文の画面のテスト（全23本の本文・問題・答え合わせ・375px で横にはみ出さない）が変わらず通る",
+      "population": "現代文の画面テスト1本（全23本）",
+      "check": "node --test tests/gendai-screens.test.mjs",
+      "status": "done",
+      "progress": "画面テスト4件中4件が通過（全23本）"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "scripts/ship-from-clone.sh（検証用の clone で全教材監査→push→公開の確認）。記録は /private/tmp/claude-501/s/041431909121/scratchpad/ship.log"
+    }
+  ]
+}

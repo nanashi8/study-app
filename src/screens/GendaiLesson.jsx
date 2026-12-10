@@ -437,7 +437,9 @@ function GendaiLesson({ passageId }) {
           <p className="px-1 text-xs font-bold text-ink/45">
             {'文の左上の小さな数字は、解説で使う文の番号です。'}
           </p>
-          <div className="space-y-5 rounded-3xl bg-white p-5 text-base leading-loose text-ink shadow-card" data-gendai-passage-text>
+          {/* 本文は画面の幅いっぱいに近く並べ、行の右端をそろえる（右側に空きを残さない。requests/2026-12-10-gendai-passage-width.json）。
+              外の欄の左右の余白（px-4）から -mx-2 で張り出し、枠の内側の余白も左右 12px にする。 */}
+          <div className="-mx-2 space-y-5 rounded-2xl bg-white px-3 py-5 text-justify text-base leading-loose text-ink shadow-card" data-gendai-passage-text>
             {paragraphs.map((paragraph, paragraphIndex) => {
               const first = passage.sentences[paragraph[0].index]
               return (
