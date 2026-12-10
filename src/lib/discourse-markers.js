@@ -253,7 +253,8 @@ function exampleScope(m, words, root) {
   const isSuch = norm(words[m.a].t) === 'such'
   if (isSuch) {
     const end = container.last
-    return end > m.b ? { from: m.b + 1, to: end } : null
+    // 2026-12-11「such asは例示で（）で括りなさい」：such as の語から例の終わりまでを （ ） で括る
+    return end > m.b ? { from: m.a, to: end } : null
   }
   let from = container.first
   let to = container.last
