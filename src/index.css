@@ -5536,3 +5536,75 @@ button { -webkit-tap-highlight-color: transparent; }
     font-size: 0.625rem;
   }
 }
+
+/* 長文の④文型のつなぎの語の目印（src/components/NestedRoleSentence.jsx。2026-12-11 本採用、
+   requests/2026-12-10-discourse-marker-prototype.json）。目印は1色（墨色）。
+   図形は横が語＋約1文字（左右に .3em）・縦1.5文字の高さ。出し入れは見えなくするだけで場所は残す（文字を動かさない）。 */
+.dm-word {
+  display: inline-block;
+}
+.dm-first {
+  margin-left: 4px;
+  padding-left: 0.3em;
+}
+.dm-last {
+  margin-right: 4px;
+  padding-right: 0.3em;
+}
+.dm-shape {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.dm-shape polygon,
+.dm-shape rect,
+.dm-shape ellipse {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.dm-ref {
+  text-decoration-line: underline;
+  text-decoration-style: double;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-ink);
+  text-decoration-skip-ink: none;
+}
+.dm-paren {
+  margin: 0 1px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+.dm-big {
+  position: relative;
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin: 0 2px;
+  vertical-align: -0.15em;
+}
+.dm-big svg {
+  position: absolute;
+  left: 0;
+  top: -0.4em;
+  width: 100%;
+  height: calc(100% + 0.7em);
+  overflow: visible;
+}
+.dm-big path {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.dm-hide-mark [data-dm-overlay] {
+  visibility: hidden;
+}
+.dm-hide-ref .dm-ref {
+  text-decoration-line: none;
+}
+.dm-hide-paren .dm-paren {
+  visibility: hidden;
+}

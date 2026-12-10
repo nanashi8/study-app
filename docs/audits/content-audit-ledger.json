@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-10T20:21:33.648Z",
+  "auditedAt": "2026-12-10T21:24:15.340Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -128,7 +128,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "7e22e526203ead5fee35fd1576fa37032c4ea97ddafa567658d08cf561fd4a10",
+    "sha256": "459dd9443a01f750af911c107f379bbd08929622c52715fe8b237eb0135785a3",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -272,6 +272,8 @@
       "tests/dictionary-inflection-lookup.test.mjs",
       "tests/dictionary-other-senses-screen.test.mjs",
       "tests/dictionary-other-senses.test.mjs",
+      "tests/discourse-markers-screen.test.mjs",
+      "tests/discourse-markers.test.mjs",
       "tests/dragon-vein.test.mjs",
       "tests/effect-cleanup-refs.test.mjs",
       "tests/english-content-quality.test.mjs",
