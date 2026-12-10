@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-11-discourse-marker-such-as-underline",
+  "title": "長文の④文型のつなぎの語の目印で、such as を例示として（ ）で括り、二重下線が文型の下線と重ならないようにする",
+  "asked": [
+    "such asは例示で（）で括りなさい。\n二重下線が文型表示と被るので修正しなさい。"
+  ],
+  "sessions": [
+    "d8c604a5-b78a-48e2-869f-a7aac7790a90"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "such-as-paren",
+      "text": "such as は例示として、such as から例の終わりまでを（ ）で括る（such as の語も括弧の中に入れる）",
+      "population": "④文型の画面を使う長文98本の中の such as すべて（11か所）",
+      "check": "node --test --test-name-pattern=\"such as\" tests/discourse-markers.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "underline-no-overlap",
+      "text": "二重下線（指示語・並べる語）が、④文型の役割の線と札（S・V・O・C・M など）に重ならない",
+      "population": "代表の長文の二重下線すべてと、同じ語の役割の線・札（画面で測る）。データは98本・2,753文の二重下線1,853か所",
+      "check": "node --test tests/discourse-markers-screen.test.mjs",
+      "status": "done"
+    }
+  ]
+}

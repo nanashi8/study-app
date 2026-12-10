@@ -87,6 +87,10 @@ function drawDiscourseMarks(box) {
   }
 }
 
+// such as の （ ） は、句・節の括弧の外に置く（2026-12-11「such asは例示で（）で括りなさい」）：（ は語の前の < などより前、
+// ） は閉じる句・節の括弧（> ) ]）のあと、文末の , . の前。語の後ろの記号のうち、閉じる句・節の括弧だけを返す。
+const closingBrackets = (post = '') => post.match(/^[>)\]]*/)[0]
+
 // for example などの文を囲む大きい括弧（（ ）より高く、文頭と文末に描く）。
 function BigParen({ side }) {
   return (
@@ -300,7 +304,10 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
     // つなぎの語の目印：図形のまとまりの語は data-dm-group で包み（図形は drawDiscourseMarks が重ねる）、指示語は二重下線。
     const mark = marks[piece.word] ?? null
     const markWord = (element) => {
-      const underlined = mark?.ref ? <span className="dm-ref" data-dm-ref="">{element}</span> : element
+      // 二重下線は文字の装飾ではなく、語のすぐ下に引く線（下の役割の線・札に重ねない。2026-12-11「二重下線が文型表示と被る」）。
+      const underlined = mark?.ref
+        ? <span className="dm-ref" data-dm-ref="">{element}<span className="dm-ref-line" aria-hidden="true" /></span>
+        : element
       if (!mark?.kind) return underlined
       return (
         <span
@@ -340,10 +347,10 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
             )}
           </span>
         )}
-        <span lang="en" className={cx('whitespace-nowrap text-[15px] leading-snug text-ink', gap && WORD_GAP)}>
+        <span lang="en" className={cx('dm-text whitespace-nowrap text-[15px] leading-snug text-ink', gap && WORD_GAP)}>
           {mark?.sentenceOpen && <BigParen side="open" />}
-          {column.pre}
           {Array.from({ length: mark?.parenOpen ?? 0 }, (_, index) => <span key={`po${index}`} className="dm-paren" aria-hidden="true" data-dm-paren="open">（</span>)}
+          {column.pre}
           {markWord(contraction || !token || !wordTap ? (
             <span data-reading-word={token && !contraction ? token.key : undefined}>{piece.text}</span>
           ) : (
@@ -366,8 +373,9 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
               {piece.text}
             </span>
           ))}
+          {mark?.parenClose ? closingBrackets(column.post) : column.post}
           {Array.from({ length: mark?.parenClose ?? 0 }, (_, index) => <span key={`pc${index}`} className="dm-paren" aria-hidden="true" data-dm-paren="close">）</span>)}
-          {column.post}
+          {mark?.parenClose ? column.post.slice(closingBrackets(column.post).length) : null}
           {mark?.sentenceClose && <BigParen side="close" />}
           {/* 語の間は余白で空けるので、読み上げ・文字のコピー用の空白は見えないように置く。 */}
           {gap && <span className="sr-only"> </span>}

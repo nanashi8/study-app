@@ -73,7 +73,7 @@ test('app-lib: 98本・2,753文で、判定の語が④の入れ子の表示の�
   assert.equal(refs, 1853)
 })
 
-test('app-svoc-marks: for example・for instance・e.g. の17文は文ごとの大きい括弧、such as の11か所は内容に （ ）', () => {
+test('app-svoc-marks: for example・for instance・e.g. の17文は文ごとの大きい括弧、such as の11か所は such as から例の終わりまで （ ）', () => {
   let sentenceExamples = 0
   let suchAs = 0
   const problems = []
@@ -89,7 +89,9 @@ test('app-svoc-marks: for example・for instance・e.g. の17文は文ごとの�
         const opens = words.reduce((sum, word) => sum + word.parenOpen, 0)
         const closes = words.reduce((sum, word) => sum + word.parenClose, 0)
         if (!mark.example || opens < 1 || opens !== closes) problems.push(`${id}#${index + 1}：such as の内容に （ ） がない`)
-        if (mark.example && mark.example.from !== mark.b + 1) problems.push(`${id}#${index + 1}：such as の （ が内容の頭にない`)
+        // 2026-12-11「such asは例示で（）で括りなさい」：（ は such の前、） は例の終わり（requests/2026-12-11-discourse-marker-such-as-underline.json）
+        if (mark.example && (mark.example.from !== mark.a || mark.example.to <= mark.b)) problems.push(`${id}#${index + 1}：such as から例の終わりまでが （ ） で括られていない`)
+        if (!words[mark.a].parenOpen) problems.push(`${id}#${index + 1}：such の前に （ がない`)
       } else {
         problems.push(`${id}#${index + 1}：知らない例のつなぎの語「${text}」`)
       }
@@ -124,7 +126,7 @@ test('app-svoc-marks: ④の部品が目印を描き、図形の形・1色・出
   assert.match(block, /\.dm-last \{\s*margin-right: 4px;\s*padding-right: 0\.3em;/)
   // 出し入れは見えなくするだけ（場所を残す）
   assert.match(css, /\.dm-hide-mark \[data-dm-overlay\] \{\s*visibility: hidden;/)
-  assert.match(css, /\.dm-hide-ref \.dm-ref \{\s*text-decoration-line: none;/)
+  assert.match(css, /\.dm-hide-ref \.dm-ref-line \{\s*visibility: hidden;/)
   assert.match(css, /\.dm-hide-paren \.dm-paren \{\s*visibility: hidden;/)
   assert.doesNotMatch(block, /display: none/)
 })

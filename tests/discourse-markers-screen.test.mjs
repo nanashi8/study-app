@@ -126,6 +126,33 @@ test('screen: ④で図形が語＋約1文字×1.5文字の大きさで重なら
     assert.deepEqual(bad, [], JSON.stringify(bad, null, 1))
     // この長文にある種類（順接・逆接・理由・例・並列追加）
     assert.deepEqual([...new Set(shapes.map((item) => item.kind))].sort(), ['add', 'contrast', 'example', 'forward', 'reason'])
+    // 二重下線は、④の役割の線と札（S・V・O・C・M など）に重ならない
+    // （2026-12-11「二重下線が文型表示と被るので修正しなさい」。requests/2026-12-11-discourse-marker-such-as-underline.json）
+    const underlineHits = await page.evaluate(() => {
+      const hits = []
+      let lines = 0
+      for (const line of document.querySelectorAll('.dm-ref-line')) {
+        lines += 1
+        const a = line.getBoundingClientRect()
+        const box = line.closest('[data-nested-role-sentence]')
+        const others = [
+          ...[...box.querySelectorAll('[data-nested-role-label]')].map((node) => [node.textContent, node.getBoundingClientRect()]),
+          // 役割の線（下の枠線の2px）
+          ...[...box.querySelectorAll('[data-nested-level]')].map((node) => {
+            const rect = node.getBoundingClientRect()
+            return ['線', { left: rect.left, right: rect.right, top: rect.bottom - 2, bottom: rect.bottom }]
+          }),
+        ]
+        for (const [name, b] of others) {
+          if (a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5) {
+            hits.push(`${line.parentElement.textContent}：${name}`)
+          }
+        }
+      }
+      return { lines, hits }
+    })
+    assert.ok(underlineHits.lines >= 5, `二重下線 ${underlineHits.lines}`)
+    assert.deepEqual(underlineHits.hits, [])
     // 目印は1色
     const colors = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-dm-shape] *, [data-dm-big] path')]
       .map((node) => getComputedStyle(node).stroke))])
@@ -140,7 +167,7 @@ test('screen: ④で図形が語＋約1文字×1.5文字の大きさで重なら
       .map((node) => [node.getAttribute('data-discourse-mark-toggle'), node.getAttribute('aria-pressed') === 'true'])))
     const shown = () => page.evaluate(() => ({
       mark: getComputedStyle(document.querySelector('[data-dm-overlay]')).visibility === 'visible',
-      ref: getComputedStyle(document.querySelector('[data-dm-ref]')).textDecorationLine.includes('underline'),
+      ref: getComputedStyle(document.querySelector('.dm-ref-line')).visibility === 'visible',
       paren: getComputedStyle(document.querySelector('[data-dm-big]')).visibility === 'visible',
     }))
     const click = async (id) => {
