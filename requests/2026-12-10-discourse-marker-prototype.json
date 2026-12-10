@@ -4,7 +4,8 @@
   "asked": [
     "英語長文の文型の画面で、\n順接の接続詞等に▷\n逆説の接続詞等に▷◁\n理由の接続詞等に◁\n要約・説明の接続詞に⬜︎\n並列や累加や追加の接続詞等に◯\nで囲って、ディスコースマーカーに目印を付けたらどうなるか試作画面を作れるか？",
     "andはor等のマークはもっと丸みをもたせて、⬜︎と区別が付くように試作しなさい。",
-    "例はその内容を（）で囲んで試作しなさい。すべての試作品を作りなさい。"
+    "例はその内容を（）で囲んで試作しなさい。すべての試作品を作りなさい。",
+    "指示語やfirstやoneやanotherに二重下線を引くように試作品を作り直しなさい。試作品も画面下部のコントロールで操作できるようにしなさい。"
   ],
   "sessions": [
     "d8c604a5-b78a-48e2-869f-a7aac7790a90"
@@ -42,12 +43,28 @@
       "status": "done"
     },
     {
+      "id": "double-underline",
+      "text": "指示語（this・that・these・those・such・it・they など）と、並べる語（first・second・finally・one・another・the other・others など）に二重下線を引く。first などは◯の枠から二重下線へ移す。関係代名詞・接続詞の that、形式主語の it、no one・one another は引かない",
+      "population": "98本・2,753文の中の指示語と並べる語すべて",
+      "check": "node scripts/prototype-discourse-markers.mjs --check",
+      "status": "done",
+      "result": "98本・2,753文で指示語1,505か所・並べる語362か所に二重下線。対象の語の残りは全件が外す理由（接続詞・関係詞の that、形式主語の it など）に当たる"
+    },
+    {
+      "id": "bottom-dock",
+      "text": "試作の操作をすべて、アプリと同じ画面下部の枠（左の縦の切り替え＋操作）に置く：段・目印（and・or、例）・下線（二重下線の出し方）・表示（文型の下線・色分け・和訳）・長文（98本の選択と前後）",
+      "population": "試作画面の操作すべて",
+      "check": "node scripts/prototype-discourse-markers.mjs --check",
+      "status": "done",
+      "result": "段・目印・下線・表示・長文の5つの欄を左の縦の切り替えで選ぶ。本文の上には操作を置かない"
+    },
+    {
       "id": "adopt-decision",
       "text": "試作を見て、本採用するかと、どの選び方にするかを利用者が決める",
       "population": "試作の選び方すべて",
       "check": "利用者の判断",
       "status": "needs-user",
-      "question": "本採用するか。and・or は全部／節どうしだけ／囲まないのどれか。例は語を⬜︎で囲むか（ ）だけか。"
+      "question": "本採用するか。and・or は全部／節どうしだけ／囲まないのどれか。例は語を⬜︎で囲むか（ ）だけか。二重下線は指示語と並べる語の両方に引くか。"
     }
   ]
 }
