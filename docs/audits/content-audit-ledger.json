@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-10T20:14:25.801Z",
+  "auditedAt": "2026-12-10T20:21:33.648Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
   "failures": [],
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
-    "categoryCount": 28,
-    "learningItemCount": 38425,
-    "quizItemCount": 38724,
-    "storedAndGeneratedQuestionPathCount": 22727,
-    "storedAndGeneratedChoicePathCount": 89589,
-    "overallContentSha256": "546c92e00f60628b8f2daff5c2272467293b230ab4415ddd39d533f0060ebefd"
+    "categoryCount": 29,
+    "learningItemCount": 39387,
+    "quizItemCount": 39686,
+    "storedAndGeneratedQuestionPathCount": 23689,
+    "storedAndGeneratedChoicePathCount": 93437,
+    "overallContentSha256": "5beca0ce17bdbd97d24ecb2ddb87e5ce807e71ef4ce4305a3d1ac12cdb1e3cbd"
   },
   "completionCriteria": [
-    "全28教材カテゴリのID・母数・重複・内容ハッシュが一致する",
+    "全29教材カテゴリのID・母数・重複・内容ハッシュが一致する",
     "全問題バンクで選択肢が重複せず、正答が一つだけ存在し、問題別解説がある",
     "英語長文と学習診断の読解の正解・全誤答・わからない1,034経路で、本文の根拠を示す解説と出題した選択肢すべての説明を表示する",
     "英文法は全3,450問・全13,800選択肢に問題文固有の根拠を持つ",
@@ -128,7 +128,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "668b4fb541ad1749b3a27b159fc4f8094ad205cf3daee4e07e710f785de3e8cc",
+    "sha256": "7e22e526203ead5fee35fd1576fa37032c4ea97ddafa567658d08cf561fd4a10",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -370,6 +370,7 @@
       "tests/kokugo-vocab-kanji-write.test.mjs",
       "tests/kokugo-vocab-review.test.mjs",
       "tests/kokugo-vocab-screens.test.mjs",
+      "tests/kokugo-vocab-yoji.test.mjs",
       "tests/koten-culture.test.mjs",
       "tests/koten-curriculum.test.mjs",
       "tests/koten-grammar.test.mjs",
@@ -1024,6 +1025,29 @@
       "failures": []
     },
     {
+      "id": "kokugo-yoji",
+      "group": "kokugo",
+      "label": "四字熟語",
+      "learningUnit": "語",
+      "quizUnit": "問",
+      "learningItemCount": 962,
+      "quizItemCount": 962,
+      "learningIdOrderSha256": "0fd45bd507100562bc0be7b570b6e66f5f007edce396d3ccd175cacc902bdf1c",
+      "quizIdOrderSha256": "66c403f71e44ecc649b093575fefd1c888a3fe83fc0c959093804ed616df0add",
+      "contentSha256": "240a1e4c3be3a86beb9abef527d3139b73fa735e1f1a93d33dd0ff2124c0b599",
+      "auditGateIds": [
+        "inventory",
+        "coreData",
+        "behavior",
+        "learnerCopy",
+        "routesAndProgress",
+        "kokugoVocab"
+      ],
+      "result": "pass",
+      "failureCount": 0,
+      "failures": []
+    },
+    {
       "id": "gendai",
       "group": "gendai",
       "label": "現代文の読解",
@@ -1379,11 +1403,11 @@
     {
       "id": "kokugo-vocab",
       "label": "国語の語彙",
-      "questionCount": 2003,
-      "choiceCount": 8012,
-      "generalRationaleCount": 2003,
-      "choiceSpecificRationaleCount": 8012,
-      "questionSetSha256": "448e47da01e076307cfa6983b9b8eb5863759d8d7d0f12eca581a8c65434af56",
+      "questionCount": 2965,
+      "choiceCount": 11860,
+      "generalRationaleCount": 2965,
+      "choiceSpecificRationaleCount": 11860,
+      "questionSetSha256": "a7ae5490cdfb6ba9af6d2db34112a731b114c84b58e0c7f9849ac80447686fe9",
       "result": "pass",
       "failureCount": 0,
       "failures": []

@@ -125,9 +125,9 @@ const FILL_LOCAL_STORAGE = () => {
   return used
 }
 
-test('全教材38,425項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
+test('全教材39,387項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
   const { state, itemCount, counts } = buildFullLearningState()
-  assert.equal(LEARNING_CONTENTS.length, 28)
+  assert.equal(LEARNING_CONTENTS.length, 29)
   // 2026-11-04、地理総合・歴史総合の語句と問題を足し、地理探究・日本史探究を加えて 21,632 から 24,195 項目になった。
   // 2026-11-28、中学の入試の段の問題1998問を足して 24,249 から 26,247 項目になった（requests/2026-11-28-junior-exam-questions.json）。
   // 2026-12-01、中学の社会の文で書く問題580問と語句2,255を足して 29,082 項目になった（requests/2026-12-01-junior-social-80.json）。
@@ -143,8 +143,8 @@ test('全教材38,425項目を暗記とテストで学んだ最大の記録（lo
   // 2026-12-05、現代文を高校入試・大学入試の2コースに分け、入試の型の本文13本を足して 36,169 項目になった（requests/2026-12-05-gendai-exam-courses.json）。
   // 2026-12-05、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足して 36,261 項目になった（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   // 2026-12-10、英作文のテーマ別を入試の自由英作文の21題に作り直して +7（requests/2026-12-10-writing-reorder-exam.json）。
-  // 2026-12-11、国語の語彙の漢字の書き1,006語を足して 37,428 項目、漢字の読み997語を足して 38,425 項目になった（requests/2026-12-11-kokugo-vocab-quiz.json）。
-  assert.equal(itemCount, 24249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997)
+  // 2026-12-11、国語の語彙の漢字の書き1,006語を足して 37,428 項目、漢字の読み997語を足して 38,425 項目、四字熟語962語を足して 39,387 項目になった（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(itemCount, 24249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962)
   const text = JSON.stringify({ state, version: 11 })
 
   const { context, page, errors } = await openPhone()

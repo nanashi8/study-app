@@ -894,8 +894,8 @@ test('一覧と学習結果：わたしの学習の一覧は全教材で苦手�
   }
   const srsContents = LEARNING_CONTENTS.filter((content) => content.kind === 'srs')
   // 2026-09-30、社会・理科の重要語句（social-terms・science-terms）で2つ増えた。
-  // 2026-12-11、国語の語彙の漢字の書き（kokugo-kanji-write）・漢字の読み（kokugo-kanji-read）で2つ増えた（requests/2026-12-11-kokugo-vocab-quiz.json）。
-  assert.equal(srsContents.length, 18)
+  // 2026-12-11、国語の語彙の漢字の書き（kokugo-kanji-write）・漢字の読み（kokugo-kanji-read）・四字熟語（kokugo-yoji）で3つ増えた（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(srsContents.length, 19)
   for (const content of srsContents) {
     const [once, repeated] = [content.items[0].id, content.items[5].id]
     const store = {
