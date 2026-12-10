@@ -340,7 +340,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-10、④文型の M の働きの名前（原因・対照・制限・格の名前など）で重なりのない文が 14243（requests/2026-12-10-svoc-modifier-kinds.json）。
   // 2026-12-11、英単語・熟語のスペルのテストの画面と入口の文で重なりのない文が 14253（requests/2026-12-11-vocab-test-meaning-spelling.json）。
   // 2026-12-11、④文型のつなぎの語の目印の出し入れのボタンと目印を決める部品で重なりのない文が 14319（requests/2026-12-10-discourse-marker-prototype.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14319)
+  // 2026-12-11、英単語・熟語のテストの入口の「意味テスト」「スペルテスト」を「意味」「スペル」にして（どちらもある文）、重なりのない文が 14317
+  // （requests/2026-12-11-spelling-quiz-labels.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14317)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。

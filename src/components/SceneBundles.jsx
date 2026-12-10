@@ -107,10 +107,10 @@ export function SceneBundleSheet({ bundle, onClose, onStudy, onQuiz, onSpellingQ
               <Cards size={17} /> 暗記
             </Button>
             <Button size="sm" variant="secondary" onClick={onQuiz} data-scene-bundle-quiz aria-label={`「${bundle.name}」の${total}語の意味をテスト`}>
-              意味テスト
+              意味
             </Button>
             <Button size="sm" variant="secondary" onClick={onSpellingQuiz} data-scene-bundle-spelling data-spelling-quiz-entry aria-label={`「${bundle.name}」の${total}語のスペルをテスト`}>
-              スペルテスト
+              スペル
             </Button>
           </div>
 

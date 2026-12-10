@@ -61,8 +61,8 @@ export function IdiomFormGuide({ item, familyId = null, returnTo = null, navigat
       </div>
       <div className="mt-3 grid grid-cols-3 gap-2">
         <Button size="sm" variant="secondary" onClick={open('phraseStudy')} aria-label="この形を暗記">暗記</Button>
-        <Button size="sm" onClick={open('phraseQuiz')} aria-label="この形の意味をテスト">意味テスト</Button>
-        <Button size="sm" onClick={open('phraseQuiz', spellingQuizParams())} aria-label="この形のスペルをテスト" data-spelling-quiz-entry>スペルテスト</Button>
+        <Button size="sm" onClick={open('phraseQuiz')} aria-label="この形の意味をテスト">意味</Button>
+        <Button size="sm" onClick={open('phraseQuiz', spellingQuizParams())} aria-label="この形のスペルをテスト" data-spelling-quiz-entry>スペル</Button>
       </div>
     </section>
   )

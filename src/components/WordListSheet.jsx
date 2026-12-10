@@ -165,7 +165,7 @@ export function WordBookStudySheet({ open, onClose, returnTo = { screen: 'vocabL
                       disabled={!book.ids.length}
                       onClick={() => start(book, 'quiz')}
                     >
-                      {wordBookHasSpelling(meta.id) ? '意味テスト' : 'テスト'}
+                      {wordBookHasSpelling(meta.id) ? '意味' : 'テスト'}
                     </Button>
                     {/* 英単語と熟語・構文は、テストを意味とスペルの2つから選ぶ。 */}
                     {wordBookHasSpelling(meta.id) && (
@@ -176,7 +176,7 @@ export function WordBookStudySheet({ open, onClose, returnTo = { screen: 'vocabL
                         onClick={() => start(book, 'spelling')}
                         data-spelling-quiz-entry
                       >
-                        スペルテスト
+                        スペル
                       </Button>
                     )}
                     <Button
