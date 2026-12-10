@@ -9,7 +9,7 @@
   "sessions": [
     "e9e60120-cbef-4975-ba01-b094c711dbd2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "modifier-kind-names",
@@ -56,7 +56,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この変更のコミット",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "検証用の clone で全教材監査（合計332秒）を通し 27f63832 を push、公開の処理まで通った。公開版の配布ファイルに M副詞節（・形容詞節・下線の切り替え（data-nested-line-tap）があることを確かめた"
     }
   ]
 }
