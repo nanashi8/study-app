@@ -463,18 +463,17 @@ main{padding:4px 16px 28px}
 /* 表示の切り替えは見えなくするだけで場所を残す（2026-12-10「文字を動かさずに」） */
 .plain .el::after,.plain .el .lb{visibility:hidden}
 .r-S,.r-仮S,.r-真S{--c:var(--S)}.r-V{--c:var(--V)}.r-O,.r-O1,.r-O2,.r-仮O,.r-真O{--c:var(--O)}.r-C{--c:var(--C)}.r-M{--c:var(--M)}
-.mk{position:relative;display:inline-block;padding:0 .5em;margin:0 1px}
+.mk{position:relative;display:inline-block;padding:0 .5em;margin:0 4px}
 .mk svg{position:absolute;inset:-3px 0;width:100%;height:calc(100% + 6px);overflow:visible;pointer-events:none}
 .mk polygon,.mk rect,.mk ellipse{fill:none;stroke:var(--k,var(--mk));stroke-width:1.6;stroke-linejoin:round}
 .colored .mk{--k:var(--kc)}.colored .pa{color:var(--summary)}
 .mk.forward{--kc:var(--forward)}.mk.contrast{--kc:var(--contrast)}.mk.reason{--kc:var(--reason)}.mk.summary,.mk.example{--kc:var(--summary)}.mk.add{--kc:var(--add)}
-.mk.add{padding:0 .75em}.mk.add svg{inset:-6px -1px;width:calc(100% + 2px);height:calc(100% + 12px)}
+.mk.add{padding:0 .75em}.mk.add svg{inset:-5px 0;width:100%;height:calc(100% + 10px)}
 /* 重ね描き：三角は文字の上下に大きくはみ出し、四角は◯と同じだけはみ出す */
-/* 2026-12-11「図形をもう少し小さく」：はみ出しを三角は上下7px・左右5px、四角と◯は上下4pxまでに */
-.mk svg.dr{inset:-4px -1px;width:calc(100% + 2px);height:calc(100% + 8px)}
-.mk.forward svg.dr{inset:-7px -5px -7px -1px;width:calc(100% + 6px);height:calc(100% + 14px)}
-.mk.reason svg.dr{inset:-7px -1px -7px -5px;width:calc(100% + 6px);height:calc(100% + 14px)}
-.mk.contrast svg.dr{inset:-7px -4px;width:calc(100% + 8px);height:calc(100% + 14px)}
+/* 2026-12-11「図形をもう少し小さく」「隣の語や . , に干渉しないように少し小さく」：
+   図形は語の場所（左右の余白まで）の中だけに描き、横へはみ出さない。上下は三角5px・四角と◯3pxまで */
+.mk svg.dr{inset:-3px 0;width:100%;height:calc(100% + 6px)}
+.mk.forward svg.dr,.mk.reason svg.dr,.mk.contrast svg.dr{inset:-5px 0;width:100%;height:calc(100% + 10px)}
 /* for example の文の大きい括弧：( ) より高く、文頭と文末に描く */
 .pb{display:inline-block;position:relative;width:.55em;height:1em;margin:0 2px;vertical-align:-.15em}
 .pb svg{position:absolute;left:0;top:-.5em;width:100%;height:calc(100% + 1em);overflow:visible}
@@ -831,13 +830,47 @@ async function checkLayout(built) {
           document.getElementById('bAll').click()
           compare('全て ' + (pressed('bAll') ? '入' : '切'))
         }
-        return { bad, states, chars: base.length, sentences: main.querySelectorAll('.sent').length }
+        // 図形が隣の語や句読点に重ならない（2026-12-11 の追加の指示）。2px 以上あける。重ね描きと枠の両方で、図形の四角と、その語の外の文字を比べる
+        const overlaps = []
+        for (const [h] of variants.shape) {
+          pick('shape', h)
+          pick('andor', variants.andor[0][0])
+          pick('example', variants.example[0][0])
+          const chars = []
+          const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            if (n.parentElement.closest('.lb')) continue
+            const range = document.createRange()
+            for (let i = 0; i < n.data.length; i++) {
+              if (!n.data[i].trim()) continue
+              range.setStart(n, i)
+              range.setEnd(n, i + 1)
+              const r = range.getBoundingClientRect()
+              // 文字の見える部分（行の高さの上下の空きを除いた字面）
+              chars.push({ node: n, ch: n.data[i], l: r.left, r: r.right, t: r.top + r.height * 0.18, b: r.bottom - r.height * 0.12 })
+            }
+          }
+          for (const svg of main.querySelectorAll('.mk svg')) {
+            const mk = svg.parentElement
+            const box = svg.getBoundingClientRect()
+            for (const c of chars) {
+              if (mk.contains(c.node)) continue
+              if (c.r > box.left - 2 && c.l < box.right + 2 && c.b > box.top - 2 && c.t < box.bottom + 2) {
+                overlaps.push(h + '：「' + mk.textContent + '」の図形が「' + c.ch + '」に重なる')
+                break
+              }
+            }
+          }
+        }
+        return { bad, overlaps, states, chars: base.length, sentences: main.querySelectorAll('.sent').length }
       }, { toggles: LAYOUT_TOGGLES, variants: VARIANTS })
       console.log(`幅 ${width}px：${r.sentences}文・${r.chars}文字を ${r.states}通りで比べた`)
       if (r.sentences !== 25) problems.push(`幅 ${width}px：文の数が25ではなく ${r.sentences}`)
       const combos = VARIANTS.shape.length * VARIANTS.andor.length * VARIANTS.example.length
       if (r.states !== combos * (2 ** LAYOUT_TOGGLES.length + 2)) problems.push(`幅 ${width}px：比べた通りが足りない（${r.states}）`)
       problems.push(...r.bad.slice(0, 20).map((b) => `幅 ${width}px ${b}`))
+      problems.push(...r.overlaps.map((b) => `幅 ${width}px ${b}`))
+      console.log(`幅 ${width}px：図形と、その外の文字の重なり ${r.overlaps.length}件`)
       await page.close()
     }
   } finally {
@@ -886,9 +919,9 @@ async function main() {
       if (m.sentence && flat.some((w) => w.po || w.pc) && s.marks.every((x) => !x.example || x.sentence)) problems.push(`${p.id} ${i + 1}文目：for example の文に小さい ( ) が残っている`)
     }
   })
-  // 重ね描きは前の試作より小さく（三角は上下7px・左右5px、四角と◯は上下4pxまで）
+  // 重ね描きは前の試作より小さく（2026-12-11 の2回の指示。横へはみ出さず、上下は三角5px・四角と◯3pxまで）
   const insets = [...HTML.matchAll(/svg\.dr\{inset:([^;]+);/g)].map((m) => m[1].split(' ').map((v) => Math.abs(parseFloat(v))))
-  if (insets.length !== 4 || insets.some((v) => Math.max(...v) > 7) || insets[0][0] > 4) problems.push('重ね描きの図形が小さくなっていない')
+  if (insets.length !== 2 || insets.some((v) => v[0] > 5 || v[1] !== 0) || insets[0][0] > 3) problems.push('重ね描きの図形が小さくなっていない（横へはみ出さない・上下は三角5px・ほか3pxまで）')
   if (!/\.pb svg\{[^}]*top:-\.5em/.test(HTML)) problems.push('for example の大きい括弧が ( ) より大きくない')
   for (const key of ['shape', 'andor', 'example']) if (!HTML.includes(`seg('${key}', '${key}')`)) problems.push(`切り替え ${key} が画面にない`)
   if (VARIANTS.andor.length !== 3 || VARIANTS.example.length !== 2 || 'under' in VARIANTS) problems.push('and・or の3通り・例の2通りの切り替えがそろっていない（二重下線の出し分けは置かない）')
@@ -906,7 +939,7 @@ async function main() {
   }
   for (const k of ['summary', 'example']) if (!new RegExp(k + ": '<rect").test(draw)) problems.push(`重ね描きの ${k} が四角でない`)
   if (!/add: '<ellipse/.test(draw)) problems.push('重ね描きの並列・追加が楕円でない')
-  if (!/svg\.dr\{inset:-4px/.test(HTML)) problems.push('重ね描きが文字の外へはみ出して描かれていない')
+  if (!/svg\.dr\{inset:-3px 0;/.test(HTML)) problems.push('重ね描きが文字の外へはみ出して描かれていない')
   if (/rx="11"/.test(HTML) || !/add: '<ellipse/.test(HTML)) problems.push('並列・追加の枠が楕円になっていない')
   // 操作はすべて画面下部の枠に置く（本文の上に操作を置かない）。長文の切り替えは置かない
   const page = pageHtml()
