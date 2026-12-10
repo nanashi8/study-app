@@ -42,6 +42,14 @@
       "progress": "押し直しの指示3種類（--stamp・--restamp・--write）を記録から拾い、落ちたテストが使う押し直しの道具を出す。今日の落ちた記録（9テスト・道具9本）で出方を確かめた。1回目の準備は、残った clone が同じ origin で依存が入っていれば使う"
     },
     {
+      "id": "cache-records-coexist",
+      "text": "道具の版（環境）のちがうセッションが同時に動いても、テストの合格の控えを消し合わない（公開の記録で見つけた誤り：全教材監査の中で通ったばかりの381本が、台帳を読むテストの流し直しの段でもう一度流れて約21分かかった）",
+      "population": "テストの合格の控えを書く道（scripts/test-cache/store.mjs の addRecord）と、控えを使えるか決める道（evaluateRecord）",
+      "check": "node --test tests/test-scope.test.mjs",
+      "status": "done",
+      "progress": "控えを書く道は1つ（addRecord）、使えるか決める道は1つ（evaluateRecord）。環境のちがう控えを残し、同じ環境・同じ中身は1件にまとめる。2つの環境で交互に書いても両方が使えることをテストで確かめた"
+    },
+    {
       "id": "shipped",
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えたファイルの全部",
