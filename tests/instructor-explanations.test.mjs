@@ -192,25 +192,27 @@ test('ディクテーション140文は、その文の区切りと文法の要�
   assert.equal(notes.size, 140)
 })
 
-test('英作文の答え合わせは、選んだ文のポイントと文法の説明を出し、決まり文句の講師解説を使わない', async () => {
+test('英作文の答え合わせは、並べた区切りのポイントと文法の説明を出し、決まり文句の講師解説を使わない', async () => {
   const source = await readFile(new URL('../src/screens/WritingPlay.jsx', import.meta.url), 'utf8')
   assert.doesNotMatch(source, /InstructorExplanation/, 'WritingPlay.jsx: 決まり文句の講師解説が戻っています')
   assert.match(source, /\{selected\.tip\}/, 'WritingPlay.jsx: 選んだ文のポイントがありません')
   assert.match(source, /\{selectedGrammar\.explanation\}/, 'WritingPlay.jsx: 文法の説明がありません')
 
-  const tips = new Set()
+  // 同じ区切り（同じ英文）を別の課題・別の経路で使うときだけ、同じポイントを持つ。
+  const tipBySegment = new Map()
   for (const exercise of WRITING_EXERCISES) {
-    for (const step of exercise.steps) {
-      for (const option of step.options) {
-        const label = `writing:${exercise.id}:${step.id}:${option.id}`
+    for (const node of Object.values(exercise.nodes)) {
+      for (const option of node.options) {
+        const label = `writing:${exercise.id}:${option.id}`
         assert.ok(normalize(option.tip).length >= 10, `${label} のポイントがありません`)
         assert.ok(normalize(getWritingGrammar(option.grammarId)?.explanation), `${label} の文法の説明がありません`)
-        assert.ok(!tips.has(option.tip), `${label} のポイントが別の文と同じです`)
-        tips.add(option.tip)
+        const seen = [...tipBySegment.entries()].find(([seg, tip]) => tip === option.tip && seg !== option.seg)
+        assert.ok(!seen, `${label} のポイントが別の英文と同じです`)
+        tipBySegment.set(option.seg, option.tip)
       }
     }
   }
-  assert.equal(tips.size, 330)
+  assert.equal(tipBySegment.size, 406)
 })
 
 // 数学は手計算のいらない計算の経過の穴埋めで解く（requests/2026-10-25-math-work-fill.json）。決まり文句の4段解説は置かず、

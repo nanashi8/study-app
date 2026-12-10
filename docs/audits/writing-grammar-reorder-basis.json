@@ -1,0 +1,51 @@
+{
+  "title": "文法別英作文（入試の整序問題の形）のもとにした入試",
+  "request": "requests/2026-12-10-writing-reorder-exam.json",
+  "method": "文法別の168問は、2026-12-08 から入試の整序と同じく日本文つきで文の前後を見せ、文法の要点を含む連続した部分だけを並べる（docs/audits/word-order-review.json の span）。2026-12-10 に自分で書く欄をやめ、どちらの進め方も語句の並べ替えにした。ヒントありは高校入試の並べかえと同じく与えられた語句をすべて使う形、チャレンジは型を伏せ、高校入試・大学入試の「一つ不要な語がある」形と同じく使わない語を1つまぜる（src/data/writing-exam-extras.js。まぜる語はその問題の誤りやすい点を作ってしまう語にし、解説で使わない理由を見せる）。",
+  "formats": [
+    {
+      "mode": "guide",
+      "label": "ヒントあり：与えられた語句をすべて使って並べる",
+      "kind": "高校入試",
+      "exam": "滋賀県立高等学校入学者選抜 一般選抜 学力検査（英語）",
+      "year": "令和4年度（2022年）",
+      "part": "大問3 問3",
+      "instruction": "【 】内の語を、意味が通るように並べかえなさい。",
+      "example": "There are [around / from / hunger / many / suffer / people / who] the world.",
+      "url": "https://www.pref.shiga.lg.jp/documents/16948/5315347_1.pdf"
+    },
+    {
+      "mode": "free",
+      "label": "チャレンジ：使わない語が1つまざった語の中から選んで並べる",
+      "kind": "高校入試",
+      "exam": "神奈川県公立高等学校入学者選抜 共通選抜 学力検査（英語）",
+      "year": "令和6年度（2024年）",
+      "part": "問4",
+      "instruction": "（ ）内の六つの語の中から五つを選んで正しい順番に並べたとき（それぞれ一つずつ不要な語があるので、その語は使用しないこと。）",
+      "example": "Jessica, ( 1. do 2. you 3. what 4. is 5. it 6. call ) in English?",
+      "url": "https://www.pref.kanagawa.jp/documents/107635/r6eigo_zen_mon.pdf"
+    },
+    {
+      "mode": "free",
+      "label": "チャレンジ：使わない語が1つまざった語の中から選んで並べる（追検査も同じ形）",
+      "kind": "高校入試",
+      "exam": "神奈川県公立高等学校入学者選抜 共通選抜 追検査 学力検査（英語）",
+      "year": "令和7年度（2025年）",
+      "part": "問4",
+      "instruction": "（ ）内の六つの語の中から五つを選んで正しい順番に並べたとき（それぞれ一つずつ不要な語があるので、その語は使用しないこと。）",
+      "example": "This is a picture ( 1. mountain 2. climbed 3. I 4. of 5. taking 6. the ) this summer.",
+      "url": "https://www.pref.kanagawa.jp/documents/118043/1_r7eigo_zen_mon_tui.pdf"
+    },
+    {
+      "mode": "both",
+      "label": "大学入試の整序：語句（a car's のようなまとまり）を含むカードを並べる",
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 中期日程 個別学力検査（英語）",
+      "year": "令和7年度（2025年）",
+      "part": "問題2 (d)",
+      "instruction": "与えられた語句を並べかえて文を完成させる。",
+      "example": "folds / down / small / enough / to / fit / in / a car's / trunk",
+      "url": "https://www.nagoya-cu.ac.jp/media/R7_chuki_english_answer.pdf"
+    }
+  ]
+}

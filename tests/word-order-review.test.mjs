@@ -14,6 +14,7 @@ import {
   wordOrderKeyForWritingOption,
 } from '../src/data/word-order-alternatives.js'
 import { writingWordTokens } from '../src/lib/writing.js'
+import { writingSegmentCards, writingSegmentText } from '../src/lib/writingBranch.js'
 
 // 並び替え問題の形と別解を全件読んだ台帳（2026-12-08）。文を変えた・足した問題は、
 // 読み直して docs/audits/word-order-review.json と src/data/word-order-alternatives.js を直す。
@@ -32,11 +33,13 @@ const examSentences = () => [
   ...WRITING_EXAM_QUESTIONS.map((item) => [item.id, item.answer]),
 ]
 
-// テーマ別英作文（文をまるごと並べる）。
-const themeSentences = () => WRITING_EXERCISES.flatMap((exercise) => exercise.steps.flatMap((step) => step.options.map((option) => [
-  wordOrderKeyForWritingOption(exercise.id, step.id, option.id),
-  option.text,
-])))
+// テーマ別英作文（入試の自由英作文の分岐、2026-12-10）。選んだ語句を含む区切りを語句カードで並べる。
+const themeOptions = () => WRITING_EXERCISES.flatMap((exercise) => Object.values(exercise.nodes).flatMap((node) => node.options.map((option) => ({
+  id: wordOrderKeyForWritingOption(exercise.id, option.id),
+  option,
+}))))
+const themeSentences = () => themeOptions().map(({ id, option }) => [id, writingSegmentText(option.seg)])
+const cardSignature = (seg) => writingSegmentCards(seg).map((card) => card.word).sort().join('\u0000')
 
 const tileSignature = (text) => writingWordTokens(text).map((token) => token.word).sort().join('\u0000')
 
@@ -45,21 +48,24 @@ test('語を並べる問題は全件、台帳で同じ文のまま判定され�
   const theme = themeSentences()
   const live = [...exam, ...theme]
   assert.equal(exam.length, 591)
-  assert.equal(theme.length, 330)
+  assert.equal(theme.length, 408)
   assert.equal(new Set(live.map(([id]) => id)).size, live.length, '並べる問題の鍵が重なっている')
   const unread = live.filter(([id, sentence]) => byId.get(id)?.sentence !== sentence)
   assert.deepEqual(unread, [], '台帳にない、または文が変わった問題（読み直して台帳を直す）')
   const liveIds = new Set(live.map(([id]) => id))
   assert.deepEqual(ledger.items.filter((item) => !liveIds.has(item.id)).map((item) => item.id), [])
-  assert.equal(ledger.items.length, 921)
+  assert.equal(ledger.items.length, 999)
   assert.deepEqual(ledger.counts, {
-    all: 921,
+    all: 999,
     span: 591,
-    whole: 330,
+    cards: 408,
     alternatives: ledger.items.filter((item) => item.verdict === 'alternatives').length,
   })
   for (const [id] of exam) assert.equal(byId.get(id).form, 'span', id)
-  for (const [id] of theme) assert.equal(byId.get(id).form, 'whole', id)
+  for (const { id, option } of themeOptions()) {
+    assert.equal(byId.get(id).form, 'cards', id)
+    assert.deepEqual(byId.get(id).cards, writingSegmentCards(option.seg).map((card) => card.word), `${id}: カードが変わった（読み直して台帳を直す）`)
+  }
 })
 
 test('台帳の並べる部分・前後・別解は、出題に使う表と一致し、判定には理由がある', () => {
@@ -79,17 +85,25 @@ test('台帳の並べる部分・前後・別解は、出題に使う表と一�
     }
   }
   const spanIds = new Set(ledger.items.filter((item) => item.form === 'span').map((item) => item.id))
-  const wholeIds = new Set(ledger.items.filter((item) => item.form === 'whole').map((item) => item.id))
+  const wholeIds = new Set(ledger.items.filter((item) => item.form === 'cards').map((item) => item.id))
   assert.deepEqual(Object.keys(WORD_ORDER_SPAN_ALTERNATIVES).filter((id) => !spanIds.has(id)), [])
   assert.deepEqual(Object.keys(WORD_ORDER_ALTERNATIVES).filter((id) => !wholeIds.has(id)), [])
   assert.equal(Object.keys(WORD_ORDER_SPAN_ALTERNATIVES).length, 28)
-  assert.equal(Object.keys(WORD_ORDER_ALTERNATIVES).length, 39)
+  assert.equal(Object.keys(WORD_ORDER_ALTERNATIVES).length, 16)
 })
 
 test('別解はどれも答えと同じカードだけでできていて、答えと重ならない', () => {
   for (const item of ledger.items) {
-    const answer = item.form === 'span' ? item.target : item.sentence
     assert.equal(new Set(item.alternatives).size, item.alternatives.length, item.id)
+    if (item.form === 'cards') {
+      const option = themeOptions().find(({ id }) => id === item.id).option
+      for (const text of item.alternatives) {
+        assert.notEqual(writingSegmentText(text), item.sentence, item.id)
+        assert.equal(cardSignature(text), cardSignature(option.seg), `${item.id}: ${text}`)
+      }
+      continue
+    }
+    const answer = item.target
     for (const text of item.alternatives) {
       assert.notEqual(text, answer, item.id)
       assert.equal(tileSignature(text), tileSignature(answer), `${item.id}: ${text}`)

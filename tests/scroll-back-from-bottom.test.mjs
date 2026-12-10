@@ -711,11 +711,11 @@ test('全96画面の縦に動く欄で、一番下から上へ戻れる', async 
 
 test('外枠の決まりを保つ：キーボードの間は外枠を縮めない（キーボードのすぐ上に置く欄のある画面は下端だけ合わせる）・シートは見えている範囲に収める・上下の余白の位置', async () => {
   const [phone] = phones
-  // 打つ欄のある画面：英作文の文法別トラック（WritingExam のチャレンジ）・英和辞書の検索・自作カードの登録。
+  // 打つ欄のある画面：英和辞書の検索・自作カードの登録。英作文の文法別は 2026-12-10 に並べ替えだけにして打つ欄をなくした
+  // （requests/2026-12-10-writing-reorder-exam.json）。
   // 自作カードの登録は「やめる・登録する」をキーボードのすぐ上に置く（data-keyboard-actions）。外枠の上端は動かさず、
   // 下端だけを見えている範囲の下端（キーボードの上端）に合わせる（requests/2026-09-30-custom-card-form-followup.json の keyboard-no-gap）。
   for (const [screen, selector, keyboardActions] of [
-    ['writingExam', 'textarea', false],
     ['vocabSearch', 'input', false],
     ['customWords', 'input', true],
   ]) {

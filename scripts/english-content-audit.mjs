@@ -43,10 +43,7 @@ import {
   WRITING_GRAMMAR_BY_ID,
   WRITING_LEVEL_PROFILES,
 } from '../src/data/writing.js'
-import {
-  recommendedWritingTrail,
-  writingCompletion,
-} from '../src/lib/writing.js'
+import { writingSegmentText, writingWordCountOf } from '../src/lib/writingBranch.js'
 import {
   DIAGNOSTIC_QUESTIONS,
   DIAGNOSTIC_READING_BANK,
@@ -362,11 +359,11 @@ for (const item of DICTATION_ITEMS) {
 
 const writingOptions = []
 for (const exercise of WRITING_EXERCISES) {
-  for (const step of exercise.steps) {
-    for (const option of step.options) {
-      const at = `英作文 ${exercise.id}/${step.id}/${option.id}`
+  for (const node of Object.values(exercise.nodes)) {
+    for (const option of node.options) {
+      const at = `英作文 ${exercise.id}/${option.id}`
       writingOptions.push({ ...option, id: at, level: exercise.level })
-      assert(hasEnglish(option.text), `${at}: 英文不足`)
+      assert(hasEnglish(writingSegmentText(option.seg)), `${at}: 英文不足`)
       assert(hasJapanese(option.ja), `${at}: 和訳不足`)
       assert(hasJapanese(option.tip), `${at}: 語順・文法解説不足`)
       const grammar = WRITING_GRAMMAR_BY_ID[option.grammarId]
@@ -483,19 +480,20 @@ const diagnosticDifficulty = averageWordsByLevel(
   LEVEL_ORDER,
   (item) => item.passage,
 )
+// 英作文の難しさは、級ごとの課題の語数の条件（上限）の平均で見る。高校入試の正答例は20語台で
+// 3級でも4級より短いことがあるため、入試が求める長さで比べる。模範解答は級の範囲に収まること、
+// どの経路も課題の語数の条件に収まることは tests/writing-theme-exam.test.mjs が全経路で確かめる。
 const writingDifficulty = Object.fromEntries(
   LEVEL_ORDER.map((level) => {
-    const completions = WRITING_EXERCISES
-      .filter((exercise) => exercise.level === level)
-      .map((exercise) => writingCompletion(exercise, recommendedWritingTrail(exercise)))
-    for (const completion of completions) {
-      const [minimum, maximum] = WRITING_LEVEL_PROFILES[level].wordRange
-      assert(
-        completion.wordCount >= minimum && completion.wordCount <= maximum,
-        `英作文 ${level}級: おすすめルート${completion.wordCount}語が設計範囲${minimum}〜${maximum}語外`,
-      )
+    const exercises = WRITING_EXERCISES.filter((exercise) => exercise.level === level)
+    const [minimum, maximum] = WRITING_LEVEL_PROFILES[level].wordRange
+    for (const exercise of exercises) {
+      for (const model of exercise.models) {
+        const count = writingWordCountOf(model)
+        assert(count >= minimum && count <= maximum, `英作文 ${exercise.id}: 模範解答${count}語が級の範囲${minimum}〜${maximum}語外`)
+      }
     }
-    return [level, round(average(completions.map((item) => item.wordCount)))]
+    return [level, round(average(exercises.map((exercise) => exercise.wordRange[1])))]
   }),
 )
 
@@ -545,7 +543,7 @@ const sourceChecks = [
   ['ListeningQuiz.jsx', [/\breview\(/, /UnknownChoiceButton/, /item\.questionJa/, /listeningChoiceNoteFor/]],
   ['DictationPlay.jsx', [/\breview\(/, /positionResults/, /item\.ja/, /dictationExplanationFor/]],
   ['components/ReadingComprehensionCheck.jsx', [/markReadingDone\(/, /recordSkillResult\(/, /UnknownChoiceButton/, /data-reading-explanation/, /<ReadingChoiceExplanations/]],
-  ['WritingPlay.jsx', [/recordWritingCompletion\(/, /writingTokenPositionResults/, /selected\.tip/, /toggleMyGrammar/]],
+  ['WritingPlay.jsx', [/recordWritingCompletion\(/, /writingSegmentPositionResults/, /selected\.tip/, /toggleMyGrammar/]],
   ['Diagnostic.jsx', [/recordDiagnosticResult\(/, /data-diagnostic-explanation/, /diagnosticChoiceNoteFor\(question, choice\)/, /question\.review/]],
 ]
 for (const [filename, patterns] of sourceChecks) {
@@ -567,7 +565,7 @@ const sections = [
   ['長文内容理解', readingQuestions, READING_LEVEL_ORDER],
   ['リスニング', LISTENING_ITEMS, READING_LEVEL_ORDER],
   ['ディクテーション', DICTATION_ITEMS, LEVEL_ORDER],
-  ['英作文の一文ルート', writingOptions, LEVEL_ORDER],
+  ['英作文の区切り', writingOptions, LEVEL_ORDER],
   ['診断専用読解', DIAGNOSTIC_READING_BANK, LEVEL_ORDER],
 ]
 const totalQuestionUnits = sections.reduce((sum, [, items]) => sum + items.length, 0)

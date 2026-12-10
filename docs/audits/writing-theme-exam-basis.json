@@ -1,0 +1,538 @@
+{
+  "title": "（書き直す前の文は消した）",
+  "request": "requests/2026-12-10-writing-reorder-exam.json",
+  "method": "（書き直す前の文は消した）",
+  "counts": {
+    "exercises": 21,
+    "highSchool": 9,
+    "university": 12,
+    "withOfficialModels": 9,
+    "officialModels": 14
+  },
+  "removed": [
+    "wr_5_self_intro",
+    "wr_5_favorite_day",
+    "wr_4_weekend_diary",
+    "wr_4_thank_you",
+    "wr_3_festival_email",
+    "wr_3_club_request",
+    "wr_pre2_uniforms",
+    "wr_pre2_volunteering",
+    "wr_2_learning_technology",
+    "wr_2_environment",
+    "wr_pre1_remote_work",
+    "wr_pre1_food_waste",
+    "wr_1_public_ai",
+    "wr_1_urban_resilience"
+  ],
+  "items": [
+    {
+      "id": "wt_5_important_thing",
+      "level": "5",
+      "title": "あなたにとって大切なものは？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        20,
+        40
+      ],
+      "kind": "高校入試",
+      "exam": "長野県公立高等学校入学者選抜 後期選抜 学力検査（英語）",
+      "year": "令和4年度（2022年3月）",
+      "part": "【問4】⑺",
+      "condition": "20語以上",
+      "questionUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2022eigo.pdf",
+      "answerUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2022eigoseitou.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "（書き直す前の文は消した）"
+      ],
+      "models": [
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_5_best_season",
+      "level": "5",
+      "title": "日本に来るならどの季節？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        15,
+        35
+      ],
+      "kind": "高校入試",
+      "exam": "静岡県公立高等学校入学者選抜 学力検査（英語）",
+      "year": "令和7年度（2025年3月5日実施）",
+      "part": "大問2 (6)",
+      "condition": "15語以上",
+      "questionUrl": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/063/460/r7eigo.pdf",
+      "answerUrl": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/063/460/r7seitou.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "I think spring is the best season. They can see beautiful cherry blossoms in many parks. It is not too hot or too cold."
+      ]
+    },
+    {
+      "id": "wt_5_local_food",
+      "level": "5",
+      "title": "地元の食べ物を買うのはよいこと？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        10,
+        30
+      ],
+      "kind": "高校入試",
+      "exam": "滋賀県立高等学校入学者選抜 一般選抜 学力検査（英語）",
+      "year": "令和4年度（2022年）",
+      "part": "大問3 問6",
+      "condition": "10語以上・知美さんと違う内容",
+      "questionUrl": "https://www.pref.shiga.lg.jp/documents/16948/5315347_1.pdf",
+      "answerUrl": "https://www.pref.shiga.lg.jp/documents/16948/5315375_1.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "（書き直す前の文は消した）"
+      ],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_4_movies",
+      "level": "4",
+      "title": "映画は家で見る？映画館で見る？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        20,
+        35
+      ],
+      "kind": "高校入試",
+      "exam": "滋賀県立高等学校入学者選抜 一般選抜 学力検査（英語）",
+      "year": "令和6年度（2024年）",
+      "part": "大問4",
+      "condition": "20語以上35語以内",
+      "questionUrl": "https://www.pref.shiga.lg.jp/documents/16948/5605092.pdf",
+      "answerUrl": "https://www.pref.shiga.lg.jp/documents/16948/5530404_1.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "（書き直す前の文は消した）",
+        "（書き直す前の文は消した）"
+      ],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "（書き直す前の文は消した）",
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_4_photo_place",
+      "level": "4",
+      "title": "写真家の友達をどこへ案内する？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        15,
+        35
+      ],
+      "kind": "高校入試",
+      "exam": "滋賀県立高等学校入学者選抜 一般選抜 学力検査（英語）",
+      "year": "令和4年度（2022年）",
+      "part": "大問4",
+      "condition": "15語以上35語以内",
+      "questionUrl": "https://www.pref.shiga.lg.jp/documents/16948/5315347_1.pdf",
+      "answerUrl": "https://www.pref.shiga.lg.jp/documents/16948/5315375_1.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "（書き直す前の文は消した）"
+      ],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_4_festival_ad",
+      "level": "4",
+      "title": "お祭りを知らせるならポスター？動画？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        20,
+        40
+      ],
+      "kind": "高校入試",
+      "exam": "長野県公立高等学校入学者選抜 後期選抜 学力検査（英語）",
+      "year": "令和6年度（2024年3月）",
+      "part": "【問3】⑹",
+      "condition": "20語以上",
+      "questionUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2024eigo.pdf",
+      "answerUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2024eigoseitou.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "（書き直す前の文は消した）"
+      ],
+      "models": [
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_3_tour_choice",
+      "level": "3",
+      "title": "留学生と参加するならどちらのツアー？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        20,
+        40
+      ],
+      "kind": "高校入試",
+      "exam": "長野県公立高等学校入学者選抜 後期選抜 学力検査（英語）",
+      "year": "令和8年度（2026年3月）",
+      "part": "【問3】⑹",
+      "condition": "20語以上",
+      "questionUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/r8eigo.pdf",
+      "answerUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/r8eigoseitou.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "（書き直す前の文は消した）",
+        "（書き直す前の文は消した）"
+      ],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "（書き直す前の文は消した）",
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_3_washi",
+      "level": "3",
+      "title": "和紙の体験はどちらにする？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        20,
+        40
+      ],
+      "kind": "高校入試",
+      "exam": "長野県公立高等学校入学者選抜 後期選抜 学力検査（英語）",
+      "year": "令和7年度（2025年3月）",
+      "part": "【問3】⑹",
+      "condition": "20語以上",
+      "questionUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/eigo.pdf",
+      "answerUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/eigoseitou.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "（書き直す前の文は消した）",
+        "（書き直す前の文は消した）"
+      ],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "（書き直す前の文は消した）",
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_3_packages",
+      "level": "3",
+      "title": "宅配便を受け取るよい方法は？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        20,
+        40
+      ],
+      "kind": "高校入試",
+      "exam": "長野県公立高等学校入学者選抜 後期選抜 学力検査（英語）",
+      "year": "令和5年度（2023年3月）",
+      "part": "【問4】⑹",
+      "condition": "20語以上",
+      "questionUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2023eigo.pdf",
+      "answerUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2023eigoseitou.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "（書き直す前の文は消した）"
+      ],
+      "models": [
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_pre2_sustainable_travel",
+      "level": "pre2",
+      "title": "環境にやさしい旅行のむずかしさ",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        35,
+        60
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 中期日程 個別学力検査（英語）",
+      "year": "令和6年度（2024年）",
+      "part": "問題1 設問6",
+      "condition": "60語以内・本文を写さない",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R6_chuki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R6_chuki_english_answer.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "（書き直す前の文は消した）",
+        "（書き直す前の文は消した）",
+        "（書き直す前の文は消した）"
+      ],
+      "note": "公表された解答例は（解答例1）〜（解答例3）の3つ。",
+      "models": [
+        "（書き直す前の文は消した）",
+        "（書き直す前の文は消した）",
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_pre2_alcohol_guideline",
+      "level": "pre2",
+      "title": "お酒の飲みすぎを防ぐ指針を提案する",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        30,
+        50
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 中期日程 個別学力検査（英語）",
+      "year": "令和7年度（2025年）",
+      "part": "問題1 設問7",
+      "condition": "50語以内・本文を写さない",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R7_chuki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R7_chuki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_pre2_technology_japan",
+      "level": "pre2",
+      "title": "日本の力を取り戻す技術は？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        35,
+        60
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 中期日程 個別学力検査（英語）",
+      "year": "令和8年度（2026年）",
+      "part": "問題1 設問6",
+      "condition": "60語以内・本文を写さない",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R8_chuki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R8_chuki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "I think care robots can help Japan recover. Japan has one of the oldest populations in the world, so there is a strong need for robots that help older people. If Japanese companies develop them first, they can sell them to other countries that will soon face the same problem."
+      ]
+    },
+    {
+      "id": "wt_2_slurping_noodles",
+      "level": "2",
+      "title": "外国人の隣で麺をすするのは問題？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        70,
+        100
+      ],
+      "kind": "大学入試",
+      "exam": "北海道大学 一般選抜 前期日程 個別学力検査（英語）",
+      "year": "令和8年度（2026年）",
+      "part": "読解問題 Question C",
+      "condition": "70〜100語・文をそのまま写さない",
+      "questionUrl": "https://www.hokudai.ac.jp/admission/R08_Aexam_English.pdf",
+      "answerUrl": "https://www.hokudai.ac.jp/admission/01_R8zenki_English_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "I do not think it is problematic to slurp noodles next to a foreigner. First, slurping is a part of Japanese food culture, and people visiting Japan can experience it as a cultural difference. Second, slurping has practical benefits that people from abroad may not know about. It cools hot noodles and makes the flavor stronger, so it is a reasonable way of eating. However, we should not make the sound too loud. In short, as long as we eat politely, slurping should be accepted in Japan."
+      ]
+    },
+    {
+      "id": "wt_2_inbound_tourism",
+      "level": "2",
+      "title": "外国人観光客を増やす政策に賛成？",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        70,
+        100
+      ],
+      "kind": "大学入試",
+      "exam": "北海道大学 一般選抜 前期日程 個別学力検査（英語）",
+      "year": "令和7年度（2025年）",
+      "part": "読解問題 Question C",
+      "condition": "70〜100語・立場と理由か例",
+      "questionUrl": "https://www.hokudai.ac.jp/admission/R07_Aexam_English.pdf",
+      "answerUrl": "https://www.hokudai.ac.jp/admission/01_R7zenki_English_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "I agree with the government's push for more inbound tourism. First, tourism brings money to local areas that are losing population. For example, many visitors stay at small inns and buy local products, which creates jobs in towns with few young people. Second, tourists can learn about Japanese culture directly by meeting local people. When they go back home, they share their experiences with their friends. However, crowded places need careful management so that local residents can live comfortably. Therefore, I believe the government should also help tourists visit less famous areas."
+      ]
+    },
+    {
+      "id": "wt_2_better_world",
+      "level": "2",
+      "title": "世界をよりよい場所にするためにできること",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        80,
+        100
+      ],
+      "kind": "大学入試",
+      "exam": "京都大学 一般選抜 個別学力検査（外国語・英語）",
+      "year": "令和8年度（2026年）",
+      "part": "大問Ⅳ",
+      "condition": "80語以上100語以内・主張の文で始め、裏づけ、最後の文で締める",
+      "questionUrl": "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR08_eqdocumentsR08_5M05-8947b3a61478121834c4ac70a00c229c.pdf",
+      "answerUrl": "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR08_eqdocumentsR08_5_M05-ec2f8a6a4cd11ac01de30b2807d0f039.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "One thing that could make the world a better place is reducing food waste. First, a large amount of food is thrown away every day, while many people around the world do not have enough to eat. If rich countries waste less, more food can reach those who need it. Second, wasted food creates greenhouse gases when it rots in landfills, which speeds up climate change. Buying only what we need and using leftovers are simple steps anyone can take. Small changes in each kitchen can make a big difference for the planet."
+      ]
+    },
+    {
+      "id": "wt_pre1_ai_imagination",
+      "level": "pre1",
+      "title": "AIの普及で人間の想像力は豊かになる？乏しくなる？",
+      "question": "Choose one of the two claims and write an English paragraph supporting it.",
+      "wordRange": [
+        80,
+        100
+      ],
+      "kind": "大学入試",
+      "exam": "京都大学 一般選抜 個別学力検査（外国語・英語）",
+      "year": "令和7年度（2025年）",
+      "part": "大問Ⅳ",
+      "condition": "80語以上100語以内・主張・論証・総括の文を含める",
+      "questionUrl": "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR07_eqdocumentsR07_5M05-d8d36bac3e06b6861f3cd42491e2846c.pdf",
+      "answerUrl": "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR07_eqdocumentsR07_5M05-fc31cc2bb68a563cf77d85e6e34c6291.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "I believe that the spread of artificial intelligence will make human imagination richer. First, AI can quickly turn rough ideas into pictures or music, so people without special skills can explore what they imagine. For example, a student who cannot draw well can describe a scene and see many versions of it in seconds. Second, AI takes over routine tasks, which gives us more time and energy for creative thinking. In conclusion, if we use AI as a partner rather than a replacement, it can expand our imagination."
+      ]
+    },
+    {
+      "id": "wt_pre1_politeness_rule",
+      "level": "pre1",
+      "title": "学校や部活の雰囲気をよくする礼儀のルール",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        120,
+        150
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 後期日程 個別学力検査（英語）",
+      "year": "令和6年度（2024年）",
+      "part": "自由英作文の大問（問題冊子の最後）",
+      "condition": "120〜150語",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R6_kouki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R6_kouki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_pre1_interesting_lesson",
+      "level": "pre1",
+      "title": "高校の授業で学んだいちばんおもしろいこと",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        120,
+        150
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 前期日程 個別学力検査（英語）",
+      "year": "令和7年度（2025年）",
+      "part": "自由英作文の大問（問題冊子の最後）",
+      "condition": "120〜150語・学んだことのない人にも分かるように",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R7_zenki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R7_zenki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_1_challenge_person",
+      "level": "1",
+      "title": "大きな困難を乗りこえた人",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        120,
+        150
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 前期日程 個別学力検査（英語）",
+      "year": "令和8年度（2026年）",
+      "part": "自由英作文の大問（問題冊子の最後）",
+      "condition": "120〜150語・背景と困難と乗りこえ方",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R8_zenki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R8_zenki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_1_young_politics",
+      "level": "1",
+      "title": "若者が政治に関心を持たない理由と対策",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        120,
+        150
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 後期日程 個別学力検査（英語）",
+      "year": "令和7年度（2025年）",
+      "part": "[4]（自由英作文）",
+      "condition": "120〜150語・理由1つと対策、具体例",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R7_kouki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R7_kouki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "（書き直す前の文は消した）"
+      ]
+    },
+    {
+      "id": "wt_1_business_npo",
+      "level": "1",
+      "title": "始めたい事業かNPO",
+      "question": "（書き直す前の文は消した）",
+      "wordRange": [
+        120,
+        150
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 後期日程 個別学力検査（英語）",
+      "year": "令和8年度（2026年）",
+      "part": "4（自由英作文）",
+      "condition": "120〜150語・事業かNPOの一方だけ",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R8_kouki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R8_kouki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "（書き直す前の文は消した）",
+      "models": [
+        "（書き直す前の文は消した）"
+      ]
+    }
+  ]
+}

@@ -23,11 +23,22 @@ const withFrame = (text, frame) => (frame
   ? [frame.before, text, frame.after].filter(Boolean).join(' ').replace(/\s+([.?!])/g, '$1')
   : text)
 
-const initialWordOrderState = (targetText, seed, initialText) => {
+// 使わない語（入試の「1語不要」）は、並べる語のあとに足してから混ぜる。
+const shuffledBank = (targetText, seed, extraWords) => {
+  if (!extraWords.length) return shuffledWritingTokens(targetText, seed)
+  const targetCount = writingWordTokens(targetText).length
+  return shuffledWritingTokens(`${targetText} ${extraWords.join(' ')}`, seed).map((token) => (
+    token.originalIndex >= targetCount
+      ? { ...token, id: `extra-${token.originalIndex}`, extra: true }
+      : token
+  ))
+}
+
+const initialWordOrderState = (targetText, seed, initialText, extraWords = []) => {
   const targetTokens = writingWordTokens(targetText)
   if (!initialText) {
     return {
-      wordBank: shuffledWritingTokens(targetText, seed),
+      wordBank: shuffledBank(targetText, seed, extraWords),
       answerTokens: [],
     }
   }
@@ -40,8 +51,8 @@ const initialWordOrderState = (targetText, seed, initialText) => {
   })
   const remainingIds = new Set(remaining.map((token) => token.id))
   return {
-    wordBank: shuffledWritingTokens(targetText, seed)
-      .filter((token) => remainingIds.has(token.id)),
+    wordBank: shuffledBank(targetText, seed, extraWords)
+      .filter((token) => token.extra || remainingIds.has(token.id)),
     answerTokens,
   }
 }
@@ -52,6 +63,8 @@ const initialWordOrderState = (targetText, seed, initialText) => {
 // 最後まで並べてから全部やり直すのではなく、間違えた1語をその場で直せる。
 // alternatives は同じカードで作れる別の正しい語順。どれに並べても正解にする（2026-12-08）。
 // frame（{ before, after }）を渡すと、入試の整序と同じく文の前後を表示し、targetText だけを並べる。
+// extraWords を渡すと、入試の「1語不要」と同じく使わない語をカードにまぜる。正しい語を全部正しく並べれば
+// 使わない語が残っていても完成で、使わない語を置くとその位置は赤になる。
 // onChange に渡す文は、前後をつけた文全体にする（画面は答えの文全体と比べる）。
 export function WordOrderExercise({
   targetText,
@@ -59,13 +72,15 @@ export function WordOrderExercise({
   frame = null,
   seed = targetText,
   initialText = '',
+  extraWords = [],
   checked = false,
   disabled = false,
   liveFeedback = false,
   onChange,
   className = '',
 }) {
-  const [initialState] = useState(() => initialWordOrderState(targetText, seed, arrangedPart(initialText, frame)))
+  const [initialState] = useState(() => initialWordOrderState(targetText, seed, arrangedPart(initialText, frame), extraWords))
+  const targetCount = writingWordTokens(targetText).length
   const [wordBank, setWordBank] = useState(initialState.wordBank)
   const [answerTokens, setAnswerTokens] = useState(initialState.answerTokens)
   const showResults = checked || liveFeedback
@@ -84,9 +99,10 @@ export function WordOrderExercise({
 
   const report = (tokens, bank) => {
     const text = withFrame(buildWritingTokenText(tokens), frame)
+    const rest = bank.filter((token) => !token.extra).length
     onChange?.(text, {
-      complete: bank.length === 0,
-      correct: bank.length === 0 && isWritingTokenOrderCorrect(tokens, targetText, alternatives),
+      complete: rest === 0 && tokens.length === targetCount,
+      correct: tokens.length === targetCount && isWritingTokenOrderCorrect(tokens, targetText, alternatives),
       wrongPosition: writingTokenPositionResults(tokens, targetText, alternatives).some(
         (correct) => !correct,
       ),
