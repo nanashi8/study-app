@@ -167,7 +167,6 @@ const allowedCurriculumQuizCopy = new Map([
   ['src/data/grammar-exam-patterns.js', ['クイズで一番多く正解した人は誰でも']],
   ['src/data/words-curriculum-1900-q-z.js', ['小テスト・クイズ']],
   ['src/data/words-etymology-completion.js', ['そのクイズは映画の雑学知識を試す']],
-  ['src/data/writing.js', ['対話型クイズは学習者の弱点を特定できます']],
 ])
 for (const file of files) {
   const relative = path.relative(projectRoot, file)

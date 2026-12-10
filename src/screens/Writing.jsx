@@ -3,7 +3,6 @@ import { useScreenParam, useStore } from '../store/useStore.js'
 import { LEVELS, getLevel } from '../data/levels.js'
 import {
   WRITING_LEVEL_PROFILES,
-  getWritingGrammar,
   writingExercisesByLevel,
 } from '../data/writing.js'
 import { writingExamUnitsByLevel } from '../data/writing-exam.js'
@@ -29,12 +28,12 @@ const MODES = [
 // 同じ2つの進め方でも、テーマ別と文法別では足場の出し方が違う。
 const MODE_NOTES = {
   theme: {
-    guide: '必須の型と、次の1語の頭文字',
-    free: '型は自分で選び、詰まればヒント',
+    guide: '候補の意味と、次のカードの頭文字',
+    free: '候補は英語だけ。詰まればヒント',
   },
   grammar: {
-    guide: '型を見て、単語カードで並べる',
-    free: '型を伏せて、自分の手で書く',
+    guide: '型を見て、語句カードを並べる',
+    free: '型を伏せ、使わない語が1つまざる',
   },
 }
 
@@ -42,16 +41,28 @@ const TRACKS = [
   {
     id: 'theme',
     title: 'テーマ別',
-    sub: '場面から一段落を組み立てる',
+    sub: '入試の自由英作文を語句を選んで組み立てる',
     icon: Sparkles,
   },
   {
     id: 'grammar',
     title: '文法別',
-    sub: '入試型の和文英訳で型を確かめる',
+    sub: '入試の並べかえ問題の形で型を確かめる',
     icon: Target,
   },
 ]
+
+// 一覧に見せる「書く順」。最初の候補をたどった経路の役割を、同じ名前は1回にして並べる。
+const writingThemeRoles = (exercise) => {
+  const roles = []
+  let nodeId = exercise.start
+  while (nodeId) {
+    const node = exercise.nodes[nodeId]
+    if (!roles.includes(node.role)) roles.push(node.role)
+    nodeId = node.options[0].next
+  }
+  return roles.slice(0, 6)
+}
 
 const readLevel = (value) => (LEVELS.some((item) => item.id === value) ? value : '5')
 const readMode = (value) => (value === 'free' ? 'free' : 'guide')
@@ -115,9 +126,9 @@ export function WritingScreen() {
             <div>
               <p className="text-[11px] font-extrabold text-cyan-200">英文を組み立てる</p>
               <h2 className="mt-1 font-display text-2xl font-extrabold leading-tight">
-                必要な型が先にわかる。
+                語句を選んで、並べて、
                 <br />
-                すぐ作文で使える。
+                入試の答案を組み立てる。
               </h2>
             </div>
             <div className="relative h-20 w-20 shrink-0">
@@ -130,8 +141,8 @@ export function WritingScreen() {
           </div>
           <p className="mt-4 max-w-sm text-sm font-bold leading-relaxed text-white/72">
             {track === 'grammar'
-              ? '文法単元ごとに「型 → 日本語の一文 → 英文」と進みます。入試や英検で問われる和文英訳の形で、その文法を本当に使えるかを1問ずつ確かめます。'
-              : '単元ごとに「使う場面 → 英文の型 → 最後の確認」を先に整理します。作りたい内容を選び、型を手掛かりに単語を並べて、導入から結論まで組み立てます。'}
+              ? '文法単元ごとに「型 → 日本語の一文 → 語句の並べ替え」と進みます。高校入試・大学入試の並べかえ問題の形で、その文法の語順を本当に組み立てられるかを1問ずつ確かめます。'
+              : '高校入試・大学入試の自由英作文のお題に答えます。書きたい語句を選ぶと、その語句を含むカードを並べ替え、次に選べる語句はそれまでの選択で変わります。答案ができるまで、選ぶ・並べるをくり返します。'}
           </p>
         </section>
 
@@ -267,7 +278,7 @@ export function WritingScreen() {
                   </div>
                   <p className="mt-1 text-sm font-bold leading-relaxed text-ink/60">
                     {track === 'grammar'
-                      ? `この級で問われる${examUnits.length}単元・${examQuestionCount}問を、日本語の一文から英文にして確かめます。`
+                      ? `この級で問われる${examUnits.length}単元・${examQuestionCount}問を、日本語の一文に合うように語句を並べて確かめます。`
                       : profile.goal}
                   </p>
                 </div>
@@ -291,7 +302,7 @@ export function WritingScreen() {
               <LearningStatusBars progress={status} className="mt-3" compact units={{ learning: '題', quiz: '題' }} />
               <p className="mt-2 text-[10px] font-bold text-ink/45">
                 {track === 'grammar'
-                  ? '1単元3問・答え合わせの結果をそのまま記録します'
+                  ? '1単元3問・並べ終えた結果をそのまま記録します'
                   : `${profile.target}・独立テストは未回答として表示`}
               </p>
             </div>
@@ -382,7 +393,7 @@ export function WritingScreen() {
         {track === 'theme' && (
           <section>
             <h2 className="mb-2.5 px-1 font-display text-base font-extrabold text-ink">
-              単元・ジャンル
+              入試のお題
             </h2>
             <div className="space-y-3">
               {exercises.map((exercise) => {
@@ -395,6 +406,7 @@ export function WritingScreen() {
                         navigate('writingPlay', {
                           exerciseId: exercise.id,
                           mode,
+                          returnTo: { screen: 'writing', params: { level, mode, track } },
                         })
                       }
                       className="w-full p-4 text-left transition-colors active:bg-brand-50/70"
@@ -421,63 +433,30 @@ export function WritingScreen() {
                           <p className="mt-1 text-xs font-bold leading-relaxed text-ink/52">
                             {exercise.scene}
                           </p>
-                          <p className="mt-2 rounded-xl bg-paper px-2.5 py-2 text-[11px] font-extrabold leading-relaxed text-ink/60">
-                            お題：{exercise.task}
+                          <p className="mt-2 rounded-xl bg-paper px-2.5 py-2 font-serif text-[12px] font-semibold leading-relaxed text-ink/70">
+                            {exercise.question}
                           </p>
-                          <div className="mt-2.5 rounded-xl border border-brand-100 bg-brand-50/55 px-2.5 py-2.5">
-                            <p className="text-[10px] font-extrabold tracking-wide text-brand-600">
-                              この単元で使う型
-                            </p>
-                            <p className="mt-1 text-[11px] font-bold leading-relaxed text-ink/55">
-                              {exercise.unitGuide.goal}
-                            </p>
-                            <div className="mt-2 flex flex-wrap gap-1.5">
-                              {exercise.unitGuide.knowledge
-                                .slice(0, 3)
-                                .map((knowledge) => {
-                                  const grammar = getWritingGrammar(
-                                    knowledge.grammarId,
-                                  )
-                                  return (
-                                    <span
-                                      key={`${exercise.id}-${knowledge.stepId}`}
-                                      className="rounded-lg bg-white px-2 py-1 text-[10px] font-extrabold text-brand-700 shadow-sm"
-                                    >
-                                      {grammar?.title}
-                                    </span>
-                                  )
-                                })}
-                              {exercise.unitGuide.knowledge.length > 3 && (
-                                <span className="rounded-lg bg-white px-2 py-1 text-[10px] font-extrabold text-ink/40 shadow-sm">
-                                  +{exercise.unitGuide.knowledge.length - 3}個
-                                </span>
-                              )}
-                            </div>
-                          </div>
+                          <p className="mt-1.5 text-[11px] font-bold leading-relaxed text-ink/55">
+                            {exercise.task}
+                          </p>
                         </div>
                         <span className="mt-2 text-brand-400">
                           <ArrowRight size={21} />
                         </span>
                       </div>
 
-                      <div className="mt-3 flex items-center gap-1 overflow-hidden">
-                        {exercise.steps.slice(0, 5).map((item, index) => (
-                          <span key={item.id} className="contents">
-                            <span
-                              className="shrink-0 rounded-full bg-paper px-2 py-1 text-[10px] font-extrabold text-ink/55"
-                            >
-                              {item.phase}
+                      <div className="mt-3 flex flex-wrap items-center gap-1" data-writing-roles>
+                        {writingThemeRoles(exercise).map((role, index) => (
+                          <span key={role} className="inline-flex items-center gap-1">
+                            {index > 0 && <ArrowRight size={11} className="text-brand-200" aria-hidden="true" />}
+                            <span className="rounded-full bg-paper px-2 py-1 text-[10px] font-extrabold text-ink/55">
+                              {role}
                             </span>
-                            {index < Math.min(exercise.steps.length, 5) - 1 && (
-                              <span className="h-px min-w-2 flex-1 bg-brand-100" />
-                            )}
                           </span>
                         ))}
-                        {exercise.steps.length > 5 && (
-                          <span className="shrink-0 text-[10px] font-extrabold text-ink/35">
-                            +{exercise.steps.length - 5}
-                          </span>
-                        )}
+                        <span className="ml-1 text-[10px] font-extrabold text-ink/40">
+                          {exercise.wordRange[0]}〜{exercise.wordRange[1]}語
+                        </span>
                       </div>
 
                       {progress?.lastText && (

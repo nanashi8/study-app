@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { getWritingExamUnit } from '../data/writing-exam.js'
+import { WRITING_EXAM_EXTRAS } from '../data/writing-exam-extras.js'
 import { getLevel } from '../data/levels.js'
 import {
   maskWritingSentence,
-  writingSentenceReview,
   writingWordCount,
   writingWordTokens,
 } from '../lib/writing.js'
@@ -22,10 +22,8 @@ import {
 } from '../components/ui.jsx'
 import {
   ArrowRight,
-  Cards,
   Check,
   Close,
-  Eye,
   Lightbulb,
   Refresh,
   Target,
@@ -54,6 +52,8 @@ function MissingUnit({ onBack }) {
 
 // 型と決まりの札。ヒントありでは最初から、チャレンジでは
 // 自分でヒントを開いたときだけ出す。
+// 進め方はどちらも入試の整序問題と同じ語句の並べ替え。チャレンジでは型を伏せ、
+// 使わない語を1つまぜる（WRITING_EXAM_EXTRAS）。
 function FormCard({ unit, level }) {
   return (
     <div className="rounded-2xl border border-brand-100 bg-white p-3.5 shadow-sm">
@@ -83,7 +83,7 @@ function FormCard({ unit, level }) {
 }
 
 // fixed は、単語カードで赤いカードを直しながら並べ終えたとき。
-function ExplanationCard({ question, correct, fixed = false, repeatAnswer = true }) {
+function ExplanationCard({ question, correct, fixed = false, extra = null }) {
   return (
     <div
       className={cx(
@@ -102,7 +102,7 @@ function ExplanationCard({ question, correct, fixed = false, repeatAnswer = true
         </span>
         <p className="font-display text-sm font-extrabold text-ink">
           {correct
-            ? 'この型で正しく書けています'
+            ? 'この型で正しく並べられました'
             : fixed
               ? '直して正しい語順になりました'
               : 'ここを直すと通ります'}
@@ -113,19 +113,22 @@ function ExplanationCard({ question, correct, fixed = false, repeatAnswer = true
           <SpeakButton text={question.answer} size="sm" />
           <div className="min-w-0">
             <p className="text-[10px] font-extrabold tracking-wide text-ink/40">
-              模範解答{repeatAnswer ? '' : 'を聞く'}
+              模範解答を聞く
             </p>
-            {repeatAnswer && (
-              <p lang="en" className="mt-0.5 font-display text-sm font-extrabold leading-relaxed text-ink">
-                {question.answer}
-              </p>
-            )}
           </div>
         </div>
+        {extra && (
+          <div className="rounded-xl bg-white/75 px-3 py-2.5" data-writing-exam-extra>
+            <p className="text-[10px] font-extrabold tracking-wide text-ink/40">
+              使わない語：<span lang="en" className="font-display text-ink">{extra.word}</span>
+            </p>
+            <p className="mt-0.5 text-[11px] font-bold leading-relaxed text-ink/70">{extra.why}</p>
+          </div>
+        )}
         {question.alt.length > 0 && (
           <div className="rounded-xl bg-white/75 px-3 py-2.5">
             <p className="text-[10px] font-extrabold tracking-wide text-ink/40">
-              こう書いても正解
+              こう並べても正解
             </p>
             {question.alt.map((item) => (
               <p
@@ -170,9 +173,7 @@ export function WritingExamScreen() {
   const mode = params.mode === 'free' ? 'free' : 'guide'
 
   const [index, setIndex] = useState(0)
-  const [typed, setTyped] = useState('')
   const [hintStep, setHintStep] = useState(0)
-  const [arranging, setArranging] = useState(mode === 'guide')
   const [arranged, setArranged] = useState(EMPTY_ARRANGEMENT)
   // この問題で、赤いカード（違う位置の語）を一度でも置いたか。
   const [misplaced, setMisplaced] = useState(false)
@@ -193,18 +194,15 @@ export function WritingExamScreen() {
   const level = getLevel(unit.level)
   const total = unit.questions.length
   const question = unit.questions[index]
-  const review = checked && !arranging ? writingSentenceReview(typed, question) : null
-  const arrangedResult = checked && arranging
+  const arrangedResult = checked
     ? results.find((item) => item.questionId === question.id)
     : null
-  const correct = arranging ? Boolean(arrangedResult?.correct) : Boolean(review?.correct)
-  const answerWordCount = writingWordTokens(question.answer).length
+  const correct = Boolean(arrangedResult?.correct)
+  const extra = mode === 'free' ? WRITING_EXAM_EXTRAS[question.id] ?? null : null
 
   const startQuestion = (nextIndex) => {
     setIndex(nextIndex)
-    setTyped('')
     setHintStep(0)
-    setArranging(mode === 'guide')
     setArranged(EMPTY_ARRANGEMENT)
     setMisplaced(false)
     setChecked(false)
@@ -225,14 +223,6 @@ export function WritingExamScreen() {
     ])
   }
 
-  // 自分で書いた英文は、答え合わせを押したときに模範解答と突き合わせる。
-  const check = () => {
-    settle({
-      correct: writingSentenceReview(typed, question).correct,
-      text: typed.trim(),
-    })
-  }
-
   // 単語カードは置いた瞬間に正誤が出るので、答え合わせを押させない。
   // すべて正しく並べ終えたところで解説を開き、結果を記録する。
   // 途中で赤いカードを置いた問題は「直して完成」として、型どおりには数えない。
@@ -240,14 +230,6 @@ export function WritingExamScreen() {
     setArranged({ text, ...state })
     if (state.wrongPosition) setMisplaced(true)
     if (state.correct) settle({ correct: !misplaced, text })
-  }
-
-  // 自分で書いた英文が模範解答と別の形でも正しいことはある。
-  // 本人の申告で記録を正解へ直せるようにする。
-  const acceptOwnSentence = () => {
-    setResults((items) => items.map((item) => (
-      item.questionId === question.id ? { ...item, correct: true } : item
-    )))
   }
 
   const finish = (allResults) => {
@@ -299,12 +281,12 @@ export function WritingExamScreen() {
               {level.emoji} {level.label}・{unit.topic}
             </Chip>
             <h1 className="mt-3 font-display text-2xl font-extrabold leading-tight">
-              {correctCount}／{total}問を、型どおりに書けました
+              {correctCount}／{total}問を、型どおりに並べられました
             </h1>
             <p className="mt-2 text-xs font-bold leading-relaxed text-white/75">
               {correctCount === total
                 ? 'この文法はもう英文にできます。別の文法単元へ進みましょう。'
-                : '直した問題は、日をおいてもう一度書くと形が残ります。'}
+                : '直した問題は、日をおいてもう一度並べると形が残ります。'}
             </p>
           </section>
 
@@ -405,7 +387,7 @@ export function WritingExamScreen() {
 
         <section className="mt-3">
           <p className="px-1 text-[11px] font-extrabold text-ink/45">
-            次の日本語を英語にしよう
+            日本語に合うように、語句を並べかえよう
           </p>
           <div
             className="mt-2 rounded-2xl border-l-4 bg-white px-4 py-3.5 shadow-sm"
@@ -415,7 +397,7 @@ export function WritingExamScreen() {
               {question.ja}
             </p>
             <p className="mt-1.5 text-[10px] font-extrabold text-ink/38">
-              模範解答は{answerWordCount}語
+              {extra ? '使わない語が1つまざっています' : '与えられた語句をすべて使います'}
             </p>
           </div>
         </section>
@@ -441,109 +423,36 @@ export function WritingExamScreen() {
         )}
 
         <section className="mt-3">
-          {arranging ? (
-            <>
-              {/* 注記は横に置くと375px幅で見出しへ重なるため、下の行へ回す。 */}
-              <div className="mb-2 px-1">
-                <p className="text-[11px] font-extrabold text-ink/48">
-                  与えられた語を並べる
-                </p>
-                <p className="text-[10px] font-bold text-ink/35">
-                  正しい位置ならすぐ緑。赤いカードは押して戻せます
-                </p>
-              </div>
-              {/* 自分で書く画面へ行って戻っても、置いたカードはそのまま残す。 */}
-              <WordOrderExercise
-                key={`${question.id}-order`}
-                {...orderProps}
-                seed={question.id}
-                initialText={arranged.text}
-                checked={checked}
-                liveFeedback
-                onChange={arrange}
-              />
-            </>
-          ) : (
-            <>
-              <label
-                htmlFor="writing-exam-input"
-                className="mb-2 block px-1 text-[11px] font-extrabold text-ink/48"
-              >
-                英文を書く
-              </label>
-              <textarea
-                id="writing-exam-input"
-                value={typed}
-                onChange={(event) => setTyped(event.target.value)}
-                readOnly={checked}
-                rows={3}
-                lang="en"
-                autoCapitalize="off"
-                autoCorrect="off"
-                spellCheck={false}
-                placeholder="英文をここに書く"
-                className="w-full rounded-2xl border-2 border-brand-200 bg-white px-3.5 py-3 font-display text-base font-extrabold leading-relaxed text-ink outline-none focus:border-brand-400"
-              />
-            </>
-          )}
+          {/* 注記は横に置くと375px幅で見出しへ重なるため、下の行へ回す。 */}
+          <div className="mb-2 px-1">
+            <p className="text-[11px] font-extrabold text-ink/48">
+              与えられた語句を並べる
+            </p>
+            <p className="text-[10px] font-bold text-ink/35">
+              正しい位置ならすぐ緑。赤いカードは押して戻せます
+            </p>
+          </div>
+          <WordOrderExercise
+            key={`${question.id}-order-${mode}`}
+            {...orderProps}
+            seed={question.id}
+            extraWords={extra ? [extra.word] : []}
+            initialText={arranged.text}
+            checked={checked}
+            liveFeedback
+            onChange={arrange}
+          />
         </section>
 
-        {!checked && (
+        {!checked && mode === 'free' && hintStep < 2 && (
           <section className="mt-3 flex flex-wrap gap-2">
-            {mode === 'free' && hintStep < 2 && (
-              <button
-                onClick={() => setHintStep(hintStep + 1)}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-2 text-[11px] font-extrabold text-amber-700 active:scale-95"
-              >
-                <Lightbulb size={15} />
-                {hintStep === 0 ? '型のヒントを見る' : '頭文字のヒントを見る'}
-              </button>
-            )}
-            {!arranging && (
-              <button
-                onClick={() => setArranging(true)}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-brand-50 px-3 py-2 text-[11px] font-extrabold text-brand-700 active:scale-95"
-              >
-                <Cards size={15} /> 単語カードで組み立てる
-              </button>
-            )}
-            {arranging && mode === 'free' && (
-              <button
-                onClick={() => setArranging(false)}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-brand-50 px-3 py-2 text-[11px] font-extrabold text-brand-700 active:scale-95"
-              >
-                <Eye size={15} /> 自分で書く画面へ戻る
-              </button>
-            )}
-          </section>
-        )}
-
-        {checked && review && !review.correct && (
-          <section className="mt-3 rounded-2xl bg-white px-3.5 py-3 shadow-sm">
-            <p className="text-[10px] font-extrabold tracking-wide text-ink/38">
-              あなたの英文
-            </p>
-            <p lang="en" className="mt-0.5 font-display text-sm font-extrabold leading-relaxed text-ink/75">
-              {typed.trim()}
-            </p>
-            {review.missing.length > 0 && (
-              <p className="mt-2 text-[11px] font-bold leading-relaxed text-rose-700">
-                足りない語：{review.missing.join(' / ')}
-              </p>
-            )}
-            {review.extra.length > 0 && (
-              <p className="mt-1 text-[11px] font-bold leading-relaxed text-amber-700">
-                模範解答にない語：{review.extra.join(' / ')}
-              </p>
-            )}
-            {!results.find((item) => item.questionId === question.id)?.correct && (
-              <button
-                onClick={acceptOwnSentence}
-                className="mt-2.5 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-[11px] font-extrabold text-emerald-700 active:scale-95"
-              >
-                <Check size={15} /> 自分の英文も正しいので正解にする
-              </button>
-            )}
+            <button
+              onClick={() => setHintStep(hintStep + 1)}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-2 text-[11px] font-extrabold text-amber-700 active:scale-95"
+            >
+              <Lightbulb size={15} />
+              {hintStep === 0 ? '型のヒントを見る' : '頭文字のヒントを見る'}
+            </button>
           </section>
         )}
 
@@ -551,8 +460,8 @@ export function WritingExamScreen() {
           <ExplanationCard
             question={question}
             correct={correct}
-            fixed={arranging && !correct}
-            repeatAnswer={!arranging}
+            fixed={!correct}
+            extra={extra}
           />
         )}
       </main>
@@ -563,25 +472,19 @@ export function WritingExamScreen() {
             {index + 1 >= total ? '結果を見る' : '次の問題へ'}
             <ArrowRight size={18} />
           </Button>
-        ) : arranging ? (
-          // 単語カードは並べながら正誤が分かるので、答え合わせのボタンは置かない。
+        ) : (
+          // 語句カードは並べながら正誤が分かるので、答え合わせのボタンは置かない。
           // テーマ別英作文と同じく、並べ終えるまで「次へ」を止めて残りを示す。
           <Button full size="lg" disabled>
             {remainingWords > 0 ? `あと${remainingWords}語を並べよう` : '赤いカードを直そう'}
-          </Button>
-        ) : (
-          <Button full size="lg" disabled={!typed.trim()} onClick={check}>
-            答え合わせ <Check size={18} />
           </Button>
         )}
         <p className="mt-2 text-center text-[10px] font-bold text-ink/35">
           {checked
             ? '型と誤りやすい点を読んでから次へ進みます'
-            : arranging
-              ? arranged.wrongPosition
-                ? '赤いカードを押して戻すと、その場で置き直せます'
-                : 'すべて正しく並べると、解説が開きます'
-              : '書いたところまでで答え合わせできます'}
+            : arranged.wrongPosition
+              ? '赤いカードを押して戻すと、その場で置き直せます'
+              : 'すべて正しく並べると、解説が開きます'}
         </p>
       </div>
     </div>

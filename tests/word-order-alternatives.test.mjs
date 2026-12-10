@@ -22,6 +22,12 @@ import {
   writingTokenPositionResults,
   writingWordTokens,
 } from '../src/lib/writing.js'
+import {
+  isWritingSegmentComplete,
+  writingSegmentCards,
+  writingSegmentNextCard,
+  writingSegmentPositionResults,
+} from '../src/lib/writingBranch.js'
 
 const readSource = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 
@@ -32,11 +38,25 @@ const examAnswer = (key) => [
   ...WRITING_EXAM_QUESTIONS,
 ].find((item) => item.id === key)?.answer
 
-const themeAnswer = (key) => {
-  const [exerciseId, stepId, optionId] = key.split(':')
-  return WRITING_EXERCISES.find((exercise) => exercise.id === exerciseId)
-    ?.steps.find((step) => step.id === stepId)
-    ?.options.find((option) => option.id === optionId)?.text
+// テーマ別英作文の候補（鍵は「課題の id:候補の id」）。
+const themeOption = (key) => {
+  const [exerciseId, optionId] = key.split(':')
+  const exercise = WRITING_EXERCISES.find((item) => item.id === exerciseId)
+  return Object.values(exercise?.nodes ?? {}).flatMap((node) => node.options).find((option) => option.id === optionId)
+}
+
+// テーマ別英作文の語句カードでも、別の並びに沿って置いたカードは全部「正しい位置」になり、
+// ヒントは合う並びの次のカードを指し、並べ終えたら完成になる。
+const assertFollowsSegment = (alt, seg, alternatives) => {
+  const cards = writingSegmentCards(alt)
+  for (let length = 1; length <= cards.length; length += 1) {
+    const placed = cards.slice(0, length)
+    assert.ok(writingSegmentPositionResults(placed, seg, alternatives).every(Boolean), `${alt} の ${length} 枚目`)
+    const next = writingSegmentNextCard(placed, seg, alternatives)
+    if (length < cards.length) assert.equal(next?.correction, false, `${alt} の ${length + 1} 枚目のヒント`)
+    else assert.equal(next, null)
+  }
+  assert.equal(isWritingSegmentComplete(cards, seg, alternatives), true, alt)
 }
 
 // 並べた途中のどの時点でも、別解に沿って置いたカードは全部「正しい位置」になり、
@@ -90,12 +110,12 @@ test('並べる部分の別解28問と、テーマ別英作文の別解39文が�
     }
   }
   for (const [key, alternatives] of Object.entries(WORD_ORDER_ALTERNATIVES)) {
-    const answer = themeAnswer(key)
-    assert.ok(answer, key)
-    assert.deepEqual(wordOrderAlternatives(key, answer), alternatives, key)
-    assertFollowsWholeOrder(answer, answer, alternatives)
+    const option = themeOption(key)
+    assert.ok(option, key)
+    assert.deepEqual(option.alt, alternatives, key)
+    assertFollowsSegment(option.seg, option.seg, alternatives)
     for (const text of alternatives) {
-      assertFollowsWholeOrder(text, answer, alternatives)
+      assertFollowsSegment(text, option.seg, alternatives)
       count += 1
     }
   }
@@ -123,9 +143,10 @@ test('並べる画面は、別解を部品と正誤の判定へ渡す', () => {
   assert.match(explanation, /choiceItems\.length > 0 \? '選択肢解説（3択すべて）' : '語順の解説'/)
 
   const theme = readSource('../src/screens/WritingPlay.jsx')
-  assert.match(theme, /writingTokenPositionResults\(answerTokens, selected\.text, orderAlternatives\)/)
-  assert.match(theme, /writingNextTokenGuide\(answerTokens, selected\.text, orderAlternatives\)/)
-  assert.match(theme, /wordOrderKeyForWritingOption\(exercise\.id, currentStep\.id, selected\.id\)/)
+  assert.match(theme, /writingSegmentPositionResults\(placed, selected\.seg, alternatives\)/)
+  assert.match(theme, /writingSegmentNextCard\(placed, selected\.seg, alternatives\)/)
+  assert.match(theme, /isWritingSegmentComplete\(placed, selected\.seg, alternatives\)/)
+  assert.match(theme, /const alternatives = selected\?\.alt \?\? \[\]/)
 
   const part = readSource('../src/components/WordOrderExercise.jsx')
   assert.match(part, /isWritingTokenOrderCorrect\(tokens, targetText, alternatives\)/)

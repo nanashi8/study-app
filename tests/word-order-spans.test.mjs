@@ -80,7 +80,7 @@ test('並べる部品は前後を表示し、前後をつけた文を画面へ�
   assert.match(part, /data-word-order-before/)
   assert.match(part, /data-word-order-after/)
   assert.match(part, /const text = withFrame\(buildWritingTokenText\(tokens\), frame\)/)
-  assert.match(part, /initialWordOrderState\(targetText, seed, arrangedPart\(initialText, frame\)\)/)
+  assert.match(part, /initialWordOrderState\(targetText, seed, arrangedPart\(initialText, frame\), extraWords\)/)
   assert.match(readSource('../src/screens/GrammarQuiz.jsx'), /\{\.\.\.wordOrderExerciseProps\(item\.id, item\.answer\)\}/)
   assert.match(readSource('../src/components/ReadingComprehensionCheck.jsx'), /\{\.\.\.wordOrderExerciseProps\(question\.id, question\.answer\)\}/)
   const exam = readSource('../src/screens/WritingExam.jsx')

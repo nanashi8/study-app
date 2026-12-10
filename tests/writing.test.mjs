@@ -5,172 +5,46 @@ import { readFileSync } from 'node:fs'
 import {
   WRITING_EXERCISES,
   WRITING_GRAMMAR,
-  WRITING_GRAMMAR_BY_ID,
   WRITING_LEVEL_ORDER,
   WRITING_LEVEL_PROFILES,
-  WRITING_UNIT_GUIDES,
   writingExercisesByLevel,
 } from '../src/data/writing.js'
-import { getWord } from '../src/data/vocab.js'
+import { MORE_WRITING_GRAMMAR } from '../src/data/writing-grammar-more.js'
 import {
   buildWritingTokenText,
-  buildWritingText,
   isWritingTokenOrderCorrect,
   maskWritingHintWord,
   writingHintLetterCount,
-  recommendedWritingTrail,
-  selectedWritingGrammarIds,
-  selectedWritingWordIds,
   shuffledWritingTokens,
   writingNextTokenGuide,
   writingTokenPositionResults,
-  writingCompletion,
   writingWordTokens,
-  writingWordCount,
 } from '../src/lib/writing.js'
+import {
+  writingSegmentCards,
+  writingSegmentPositionResults,
+} from '../src/lib/writingBranch.js'
 import {
   decodeProgress,
   encodeProgress,
   summarizePayload,
 } from '../src/lib/progressCode.js'
 
-test('英作文は全7級に2ジャンルずつあり、級別の作文能力を段階化する', () => {
-  assert.equal(WRITING_EXERCISES.length, 14)
+const allOptions = () => WRITING_EXERCISES.flatMap((exercise) =>
+  Object.values(exercise.nodes).flatMap((node) => node.options.map((option) => ({ exercise, node, option }))))
+
+test('テーマ別英作文は全7級に入試のお題が3題ずつあり、級ごとの目標を持つ', () => {
+  assert.equal(WRITING_EXERCISES.length, 21)
   for (const level of WRITING_LEVEL_ORDER) {
     const profile = WRITING_LEVEL_PROFILES[level]
     const exercises = writingExercisesByLevel(level)
     assert.ok(profile?.goal && profile?.target, level)
-    assert.equal(exercises.length, 2, level)
-    assert.ok(
-      exercises.every(
-        (exercise) =>
-          exercise.genre &&
-          exercise.scene &&
-          exercise.task &&
-          exercise.rubric.length >= 3,
-      ),
-      level,
-    )
-  }
-})
-
-test('全14単元・110段階・330選択肢は必須知識を基本ルートで実際に使う', () => {
-  assert.equal(Object.keys(WRITING_UNIT_GUIDES).length, 14)
-  let stepCount = 0
-  let optionCount = 0
-
-  for (const exercise of WRITING_EXERCISES) {
-    const guide = exercise.unitGuide
-    assert.equal(guide, WRITING_UNIT_GUIDES[exercise.id], exercise.id)
-    assert.ok(guide.goal.length >= 30, `${exercise.id}: goal`)
-    assert.ok(guide.knowledge.length >= 3, `${exercise.id}: knowledge`)
-    assert.equal(
-      new Set(guide.knowledge.map((item) => item.grammarId)).size,
-      guide.knowledge.length,
-      `${exercise.id}: duplicate knowledge`,
-    )
-
-    for (const knowledge of guide.knowledge) {
-      const grammar = WRITING_GRAMMAR_BY_ID[knowledge.grammarId]
-      const step = exercise.steps.find((item) => item.id === knowledge.stepId)
-      const recommended = step?.options.find((option) => option.recommended)
-
-      assert.ok(grammar, `${exercise.id}/${knowledge.grammarId}`)
-      assert.ok(step, `${exercise.id}/${knowledge.stepId}`)
-      assert.equal(
-        recommended?.grammarId,
-        knowledge.grammarId,
-        `${exercise.id}/${knowledge.stepId}: 基本ルートで必須型を使わない`,
-      )
-      assert.ok(knowledge.cue.length >= 12, `${exercise.id}/${knowledge.stepId}: cue`)
-      assert.ok(knowledge.check.length >= 12, `${exercise.id}/${knowledge.stepId}: check`)
-    }
-
-    for (const step of exercise.steps) {
-      stepCount += 1
-      optionCount += step.options.length
-      const recommended = step.options.find((option) => option.recommended)
-      assert.ok(
-        WRITING_GRAMMAR_BY_ID[recommended.grammarId]?.pattern,
-        `${exercise.id}/${step.id}: pattern`,
-      )
-      for (const option of step.options) {
-        assert.ok(
-          WRITING_GRAMMAR_BY_ID[option.grammarId]?.pattern && option.tip,
-          `${exercise.id}/${step.id}/${option.id}: 選択前後の手掛かり`,
-        )
-      }
+    assert.equal(exercises.length, 3, level)
+    for (const exercise of exercises) {
+      assert.ok(exercise.genre && exercise.scene && exercise.task && exercise.question, exercise.id)
+      assert.ok(exercise.rubric.length >= 2, exercise.id)
     }
   }
-
-  assert.equal(stepCount, 110)
-  assert.equal(optionCount, 330)
-})
-
-test('全英作文ルートの選択肢は文法解説と解決可能なマイ単語候補を持つ', () => {
-  const exerciseIds = new Set()
-  for (const exercise of WRITING_EXERCISES) {
-    assert.ok(!exerciseIds.has(exercise.id), exercise.id)
-    exerciseIds.add(exercise.id)
-    assert.ok(exercise.steps.length >= 5, exercise.id)
-
-    const stepIds = new Set()
-    for (const step of exercise.steps) {
-      assert.ok(!stepIds.has(step.id), `${exercise.id}/${step.id}`)
-      stepIds.add(step.id)
-      assert.ok(step.prompt && step.constraint && step.guide, `${exercise.id}/${step.id}`)
-      assert.ok(step.options.length >= 3, `${exercise.id}/${step.id}`)
-      assert.equal(
-        step.options.filter((option) => option.recommended).length,
-        1,
-        `${exercise.id}/${step.id}: recommended`,
-      )
-
-      const optionIds = new Set()
-      for (const option of step.options) {
-        assert.ok(!optionIds.has(option.id), `${exercise.id}/${step.id}/${option.id}`)
-        optionIds.add(option.id)
-        assert.ok(option.text && option.ja && option.tip, `${exercise.id}/${step.id}/${option.id}`)
-        assert.ok(
-          WRITING_GRAMMAR_BY_ID[option.grammarId],
-          `${exercise.id}/${step.id}/${option.id}: ${option.grammarId}`,
-        )
-        for (const wordId of option.wordIds) {
-          assert.ok(getWord(wordId), `${exercise.id}/${step.id}/${option.id}: ${wordId}`)
-        }
-      }
-    }
-  }
-})
-
-test('おすすめルートは全文を完成し、各級の練習語数に収まる', () => {
-  for (const exercise of WRITING_EXERCISES) {
-    const trail = recommendedWritingTrail(exercise)
-    const result = writingCompletion(exercise, trail)
-    const [minimum, maximum] = WRITING_LEVEL_PROFILES[exercise.level].wordRange
-    assert.equal(result.complete, true, exercise.id)
-    assert.equal(result.completedSteps, exercise.steps.length, exercise.id)
-    assert.ok(
-      result.wordCount >= minimum && result.wordCount <= maximum,
-      `${exercise.id}: ${result.wordCount} words`,
-    )
-    assert.ok(result.grammarIds.length >= 3, exercise.id)
-    assert.ok(result.wordIds.length >= 2, exercise.id)
-    assert.ok(result.checks.every((item) => item.met), exercise.id)
-  }
-})
-
-test('英文の連結は句読点前の空白を除き、選択語・文法を重複なく集計する', () => {
-  const exercise = WRITING_EXERCISES[0]
-  const trail = recommendedWritingTrail(exercise)
-  const text = buildWritingText(exercise, trail)
-  assert.ok(!/\s+[,.;:!?]/.test(text))
-  assert.equal(writingWordCount(text), writingCompletion(exercise, trail).wordCount)
-
-  const wordIds = selectedWritingWordIds(exercise, trail)
-  const grammarIds = selectedWritingGrammarIds(exercise, trail)
-  assert.equal(new Set(wordIds).size, wordIds.length)
-  assert.equal(new Set(grammarIds).size, grammarIds.length)
 })
 
 test('英作文の一文を単語カードへ分け、並び替えた語順を判定できる', () => {
@@ -242,18 +116,14 @@ test('ヒントは頭文字と文字数だけを出し、答えの語をその�
   assert.equal(maskWritingHintWord('“Yes,'), '“Y__,')
   assert.equal(writingHintLetterCount('“Yes,'), 3)
 
-  // 2文字以上の語は、ヒントだけでは書き写せない。
-  for (const exercise of WRITING_EXERCISES) {
-    for (const step of exercise.steps) {
-      for (const option of step.options) {
-        for (const token of writingWordTokens(option.text)) {
-          const masked = maskWritingHintWord(token.word)
-          assert.equal(masked.length, token.word.length, token.word)
-          if (writingHintLetterCount(token.word) > 1) {
-            assert.notEqual(masked, token.word, `${exercise.id}: ${token.word}`)
-            assert.ok(masked.includes('_'), `${exercise.id}: ${token.word}`)
-          }
-        }
+  // 2文字以上のカードは、ヒントだけでは書き写せない。
+  for (const { exercise, option } of allOptions()) {
+    for (const card of writingSegmentCards(option.seg)) {
+      const masked = maskWritingHintWord(card.word)
+      assert.equal(masked.length, card.word.length, card.word)
+      if (writingHintLetterCount(card.word) > 1) {
+        assert.notEqual(masked, card.word, `${exercise.id}: ${card.word}`)
+        assert.ok(masked.includes('_'), `${exercise.id}: ${card.word}`)
       }
     }
   }
@@ -261,41 +131,30 @@ test('ヒントは頭文字と文字数だけを出し、答えの語をその�
 
 test('英作文の画面は、開く操作なしに次の1語の答えを出さない', () => {
   const source = readFileSync(new URL('../src/screens/WritingPlay.jsx', import.meta.url), 'utf8')
-  assert.ok(source.includes('nextTokenGuide.masked'), '伏せ字のヒントを出していない')
+  assert.ok(source.includes('nextCard.masked'), '伏せ字のヒントを出していない')
   assert.ok(
-    source.includes('answerWordOpen ? nextTokenGuide.word : nextTokenGuide.masked'),
-    '答えの1語を、開いたときだけに限っていない',
+    source.includes('answerCardOpen ? nextCard.word : nextCard.masked'),
+    '答えのカードを、開いたときだけに限っていない',
   )
   assert.equal(
-    source.split('nextTokenGuide.word').length - 1,
+    source.split('nextCard.word').length - 1,
     1,
-    '答えの1語を、開く操作の外でも表示している',
+    '答えのカードを、開く操作の外でも表示している',
   )
 })
 
-test('全英作文選択肢の語カードを位置ごとに判定できる', () => {
+test('全区切りの語句カードを位置ごとに判定できる', () => {
   let optionCount = 0
-  let tokenCount = 0
-
-  for (const exercise of WRITING_EXERCISES) {
-    for (const step of exercise.steps) {
-      for (const option of step.options) {
-        const tokens = writingWordTokens(option.text)
-        const results = writingTokenPositionResults(tokens, option.text)
-        optionCount += 1
-        tokenCount += tokens.length
-
-        assert.ok(tokens.length > 0, `${exercise.id}/${step.id}/${option.id}`)
-        assert.ok(
-          results.every(Boolean),
-          `${exercise.id}/${step.id}/${option.id}`,
-        )
-      }
-    }
+  let cardCount = 0
+  for (const { exercise, option } of allOptions()) {
+    const cards = writingSegmentCards(option.seg)
+    optionCount += 1
+    cardCount += cards.length
+    assert.ok(cards.length > 1, `${exercise.id}/${option.id}`)
+    assert.ok(writingSegmentPositionResults(cards, option.seg, option.alt).every(Boolean), `${exercise.id}/${option.id}`)
   }
-
-  assert.ok(optionCount > 0)
-  assert.ok(tokenCount > optionCount)
+  assert.equal(optionCount, 408)
+  assert.ok(cardCount > optionCount)
 })
 
 test('同じseedの語カードは同じ順序になり、重複語も失わない', () => {
@@ -326,16 +185,17 @@ test('全マイ文法カードは一意で、解説・型・例文を備える',
     assert.ok(item.example?.en && item.example?.ja, item.id)
   }
 
-  const used = new Set(
-    WRITING_EXERCISES.flatMap((exercise) =>
-      exercise.steps.flatMap((step) =>
-        step.options.map((option) => option.grammarId),
-      ),
-    ),
+  // 2026-12-10 にテーマ別を入試のお題で作り直したとき、もとからあるカードのうち新しい課題で使わない
+  // 16枚は、マイ文法に保存した人のために残した（カードとして反復できる）。足したカードはどれも課題で使う。
+  const used = new Set(allOptions().map(({ option }) => option.grammarId))
+  for (const item of MORE_WRITING_GRAMMAR) assert.ok(used.has(item.id), `${item.id}: unused`)
+  assert.deepEqual(
+    WRITING_GRAMMAR.filter((item) => !used.has(item.id)).map((item) => item.id),
+    ['wg_be_intro', 'wg_lets', 'wg_past_time', 'wg_sequence', 'wg_email_opening', 'wg_invitation', 'wg_wh_question',
+      'wg_evidence', 'wg_causal', 'wg_counterresponse', 'wg_hedged_conclusion', 'wg_qualified_claim', 'wg_nominalization',
+      'wg_advanced_counter', 'wg_policy_condition', 'wg_synthesis'],
   )
-  for (const item of WRITING_GRAMMAR) {
-    assert.ok(used.has(item.id), `${item.id}: unused`)
-  }
+  for (const { option } of allOptions()) assert.ok(WRITING_GRAMMAR.some((item) => item.id === option.grammarId), option.id)
 })
 
 test('進捗コードはマイ文法と級別英作文履歴を保持する', () => {
@@ -346,7 +206,7 @@ test('進捗コードはマイ文法と級別英作文履歴を保持する', ()
     myList: ['student'],
     myGrammarList: ['wg_be_intro'],
     writingProgress: {
-      wr_5_self_intro: {
+      wt_5_important_thing: {
         completed: 2,
         lastText: 'I am a student.',
         lastMode: 'guide',
@@ -370,7 +230,7 @@ test('進捗コードはマイ文法と級別英作文履歴を保持する', ()
   }
   const restored = decodeProgress(encodeProgress(state))
   assert.deepEqual(restored.myGrammarList, ['wg_be_intro'])
-  assert.equal(restored.writingProgress.wr_5_self_intro.completed, 2)
+  assert.equal(restored.writingProgress.wt_5_important_thing.completed, 2)
   assert.equal(summarizePayload(restored).myGrammar, 1)
   assert.equal(summarizePayload(restored).writing, 1)
   assert.throws(

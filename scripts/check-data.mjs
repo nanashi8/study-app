@@ -170,6 +170,7 @@ import {
   WRITING_EXERCISES,
   WRITING_GRAMMAR,
 } from '../src/data/writing.js'
+import { branchPathText, branchPaths } from '../src/lib/writingBranch.js'
 import { hasBalancedParentheses, splitMeanings } from '../src/data/compact.js'
 import { HOMOGRAPH_SEPARATE_SENSES } from '../src/data/homographs.js'
 import { HOMOGRAPH_WORDS } from '../src/data/homograph-words.js'
@@ -2848,29 +2849,13 @@ for (const item of LISTENING_ITEMS) {
 for (const item of WRITING_GRAMMAR) {
   auditEnglish(`英作文文法 ${item.id}`, item.example?.en, { complete: true })
 }
+// テーマ別英作文は入試の自由英作文の分岐（src/lib/writingBranch.js）。全経路の完成した文章を英文として確かめる。
 for (const exercise of WRITING_EXERCISES) {
-  const stepIds = new Set()
-  for (const step of exercise.steps) {
-    const stepAt = `英作文 ${exercise.id}/${step.id}`
-    if (stepIds.has(step.id)) errors.push(`${stepAt}: 手順idが重複`)
-    stepIds.add(step.id)
-    const optionIds = new Set()
-    const optionTexts = new Set()
-    let recommended = 0
-    for (const option of step.options) {
-      auditEnglish(`${stepAt}/${option.id}`, option.text, { complete: true })
-      if (optionIds.has(option.id)) errors.push(`${stepAt}: 選択肢idが重複 (${option.id})`)
-      optionIds.add(option.id)
-      if (optionTexts.has(option.text)) errors.push(`${stepAt}: 同じ英文の選択肢が2つある (${option.text})`)
-      optionTexts.add(option.text)
-      if (option.recommended) recommended += 1
-    }
-    // 画面は recommended の1件を「おすすめ」として文法カードとともに示す。
-    // 0件だと助言が消え、2件以上だとどちらを指すか決まらない。
-    if (recommended !== 1) {
-      errors.push(`${stepAt}: おすすめの選択肢が${recommended}件（1件である必要がある）`)
-    }
+  for (const path of branchPaths(exercise)) {
+    const label = `英作文 ${exercise.id} ${path.map(({ option }) => option.id).join(' ')}`
+    auditEnglish(label, branchPathText(path), { complete: true })
   }
+  for (const model of exercise.models) auditEnglish(`英作文 ${exercise.id} 模範解答`, model, { complete: true })
 }
 if (errors.length) {
   console.error(`\n❌ データ検証 失敗（${errors.length}件）`)

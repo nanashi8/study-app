@@ -1,0 +1,538 @@
+{
+  "title": "テーマ別英作文（入試の自由英作文）のもとにした入試と模範解答",
+  "request": "requests/2026-12-10-writing-reorder-exam.json",
+  "method": "各課題のお題は、公開されている入試問題の自由英作文の問いの英文を使う（長いものは前後を省いた。日本語の場面の説明は本文を要約した）。公表された正答例・解答例がある課題は、その英文がどれも1本の経路（選び方）の文章と一字一句同じになるように作った。公表された例がない課題は、公表された出題の意図・採点の基準と問いの条件に沿って模範解答を作った。画面には入試の名前や出典を出さない（管理用の台帳）。",
+  "counts": {
+    "exercises": 21,
+    "highSchool": 9,
+    "university": 12,
+    "withOfficialModels": 9,
+    "officialModels": 14
+  },
+  "removed": [
+    "wr_5_self_intro",
+    "wr_5_favorite_day",
+    "wr_4_weekend_diary",
+    "wr_4_thank_you",
+    "wr_3_festival_email",
+    "wr_3_club_request",
+    "wr_pre2_uniforms",
+    "wr_pre2_volunteering",
+    "wr_2_learning_technology",
+    "wr_2_environment",
+    "wr_pre1_remote_work",
+    "wr_pre1_food_waste",
+    "wr_1_public_ai",
+    "wr_1_urban_resilience"
+  ],
+  "items": [
+    {
+      "id": "wt_5_important_thing",
+      "level": "5",
+      "title": "あなたにとって大切なものは？",
+      "question": "What is an important thing to you?",
+      "wordRange": [
+        20,
+        40
+      ],
+      "kind": "高校入試",
+      "exam": "長野県公立高等学校入学者選抜 後期選抜 学力検査（英語）",
+      "year": "令和4年度（2022年3月）",
+      "part": "【問4】⑺",
+      "condition": "20語以上",
+      "questionUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2022eigo.pdf",
+      "answerUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2022eigoseitou.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "My pencil case is very important to me because it was a present from my friends for my birthday. I want to use it for a long time."
+      ],
+      "models": [
+        "My pencil case is very important to me because it was a present from my friends for my birthday. I want to use it for a long time."
+      ]
+    },
+    {
+      "id": "wt_5_best_season",
+      "level": "5",
+      "title": "日本に来るならどの季節？",
+      "question": "Which is the best season to come to Japan? I want to know your opinion and the reason.",
+      "wordRange": [
+        15,
+        35
+      ],
+      "kind": "高校入試",
+      "exam": "静岡県公立高等学校入学者選抜 学力検査（英語）",
+      "year": "令和7年度（2025年3月5日実施）",
+      "part": "大問2 (6)",
+      "condition": "15語以上",
+      "questionUrl": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/063/460/r7eigo.pdf",
+      "answerUrl": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/063/460/r7seitou.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "正答例の表では英作文の欄が「（略）」で、採点基準は「会話の流れを踏まえ、自分の考えと理由が適切に伝わる表現であればよい」。模範解答は、この基準と問いに沿って作った。",
+      "models": [
+        "I think spring is the best season. They can see beautiful cherry blossoms in many parks. It is not too hot or too cold."
+      ]
+    },
+    {
+      "id": "wt_5_local_food",
+      "level": "5",
+      "title": "地元の食べ物を買うのはよいこと？",
+      "question": "I think it is good to buy the food produced in our local area not only for the environment but also for us.",
+      "wordRange": [
+        10,
+        30
+      ],
+      "kind": "高校入試",
+      "exam": "滋賀県立高等学校入学者選抜 一般選抜 学力検査（英語）",
+      "year": "令和4年度（2022年）",
+      "part": "大問3 問6",
+      "condition": "10語以上・知美さんと違う内容",
+      "questionUrl": "https://www.pref.shiga.lg.jp/documents/16948/5315347_1.pdf",
+      "answerUrl": "https://www.pref.shiga.lg.jp/documents/16948/5315375_1.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "I agree with Kenta because we can get fresh vegetables in season."
+      ],
+      "note": "問題と正答例は画像の PDF で、文字認識して読んだ。",
+      "models": [
+        "I agree with Kenta because we can get fresh vegetables in season."
+      ]
+    },
+    {
+      "id": "wt_4_movies",
+      "level": "4",
+      "title": "映画は家で見る？映画館で見る？",
+      "question": "I like watching movies at home, but my friend likes watching movies in a theater. How about you?",
+      "wordRange": [
+        20,
+        35
+      ],
+      "kind": "高校入試",
+      "exam": "滋賀県立高等学校入学者選抜 一般選抜 学力検査（英語）",
+      "year": "令和6年度（2024年）",
+      "part": "大問4",
+      "condition": "20語以上35語以内",
+      "questionUrl": "https://www.pref.shiga.lg.jp/documents/16948/5605092.pdf",
+      "answerUrl": "https://www.pref.shiga.lg.jp/documents/16948/5530404_1.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "I like watching movies in a theater. When I go to the theater, I can enjoy the latest movie. Also, I can enjoy the powerful sound there.",
+        "I like watching movies at home. I can watch my favorite movies on the internet in my free time. Also, watching movies at home is cheaper."
+      ],
+      "note": "問題と正答例は画像の PDF で、文字認識して読んだ。正答例は（例1）（例2）の2つ。",
+      "models": [
+        "I like watching movies in a theater. When I go to the theater, I can enjoy the latest movie. Also, I can enjoy the powerful sound there.",
+        "I like watching movies at home. I can watch my favorite movies on the internet in my free time. Also, watching movies at home is cheaper."
+      ]
+    },
+    {
+      "id": "wt_4_photo_place",
+      "level": "4",
+      "title": "写真家の友達をどこへ案内する？",
+      "question": "I want to take her to a nice place in Shiga to take pictures, but I don't know where to go. Could you give me good advice?",
+      "wordRange": [
+        15,
+        35
+      ],
+      "kind": "高校入試",
+      "exam": "滋賀県立高等学校入学者選抜 一般選抜 学力検査（英語）",
+      "year": "令和4年度（2022年）",
+      "part": "大問4",
+      "condition": "15語以上35語以内",
+      "questionUrl": "https://www.pref.shiga.lg.jp/documents/16948/5315347_1.pdf",
+      "answerUrl": "https://www.pref.shiga.lg.jp/documents/16948/5315375_1.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "You should take your friend to Omihachiman. You can see old houses along the streets and enjoy a boat tour. I am sure that she can take nice pictures."
+      ],
+      "note": "問題と正答例は画像の PDF で、文字認識して読んだ。",
+      "models": [
+        "You should take your friend to Omihachiman. You can see old houses along the streets and enjoy a boat tour. I am sure that she can take nice pictures."
+      ]
+    },
+    {
+      "id": "wt_4_festival_ad",
+      "level": "4",
+      "title": "お祭りを知らせるならポスター？動画？",
+      "question": "I have two ideas to do so – drawing paper posters or making festival videos. Can you tell me your opinion?",
+      "wordRange": [
+        20,
+        40
+      ],
+      "kind": "高校入試",
+      "exam": "長野県公立高等学校入学者選抜 後期選抜 学力検査（英語）",
+      "year": "令和6年度（2024年3月）",
+      "part": "【問3】⑹",
+      "condition": "20語以上",
+      "questionUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2024eigo.pdf",
+      "answerUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2024eigoseitou.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "I think drawing paper posters is better. We can put the posters in stations and shops. People who visit there can see them easily."
+      ],
+      "models": [
+        "I think drawing paper posters is better. We can put the posters in stations and shops. People who visit there can see them easily."
+      ]
+    },
+    {
+      "id": "wt_3_tour_choice",
+      "level": "3",
+      "title": "留学生と参加するならどちらのツアー？",
+      "question": "Which tour is better to join, the City Bus Tour or the Farm Tour?",
+      "wordRange": [
+        20,
+        40
+      ],
+      "kind": "高校入試",
+      "exam": "長野県公立高等学校入学者選抜 後期選抜 学力検査（英語）",
+      "year": "令和8年度（2026年3月）",
+      "part": "【問3】⑹",
+      "condition": "20語以上",
+      "questionUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/r8eigo.pdf",
+      "answerUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/r8eigoseitou.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "The City Bus Tour is better. If we explain the temple's history to them in English, they will understand it and feel happy.",
+        "The Farm Tour looks more exciting because the Australian students will enjoy learning how to cook jam by communicating with local farmers and us."
+      ],
+      "note": "正答例の temple’s の曲がったアポストロフィは、アプリの表記に合わせてまっすぐな ' にした。",
+      "models": [
+        "The City Bus Tour is better. If we explain the temple's history to them in English, they will understand it and feel happy.",
+        "The Farm Tour looks more exciting because the Australian students will enjoy learning how to cook jam by communicating with local farmers and us."
+      ]
+    },
+    {
+      "id": "wt_3_washi",
+      "level": "3",
+      "title": "和紙の体験はどちらにする？",
+      "question": "Your ideas are good. Which is better to do?",
+      "wordRange": [
+        20,
+        40
+      ],
+      "kind": "高校入試",
+      "exam": "長野県公立高等学校入学者選抜 後期選抜 学力検査（英語）",
+      "year": "令和7年度（2025年3月）",
+      "part": "【問3】⑹",
+      "condition": "20語以上",
+      "questionUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/eigo.pdf",
+      "answerUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/eigoseitou.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "Making washi book jackets is better because we can use them for a long time and make them with our favorite color of washi.",
+        "I think trying shodo on washi is better. We can enjoy the unique texture of washi by writing letters on it with a writing brush."
+      ],
+      "note": "正答例の「favorite [favourite] color [colour]」のイギリス式のつづりの併記は外した。令和7年度の資料はページの更新で URL が変わることがある（令和7年度の後期選抜のページから開く）。",
+      "models": [
+        "Making washi book jackets is better because we can use them for a long time and make them with our favorite color of washi.",
+        "I think trying shodo on washi is better. We can enjoy the unique texture of washi by writing letters on it with a writing brush."
+      ]
+    },
+    {
+      "id": "wt_3_packages",
+      "level": "3",
+      "title": "宅配便を受け取るよい方法は？",
+      "question": "We learned a lot of things about using the re-delivery system through these classes.",
+      "wordRange": [
+        20,
+        40
+      ],
+      "kind": "高校入試",
+      "exam": "長野県公立高等学校入学者選抜 後期選抜 学力検査（英語）",
+      "year": "令和5年度（2023年3月）",
+      "part": "【問4】⑹",
+      "condition": "20語以上",
+      "questionUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2023eigo.pdf",
+      "answerUrl": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2023eigoseitou.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "I think using the re-delivery system is a good way to get packages. If we tell our re-delivery plan to delivery drivers, we can make re-deliveries less."
+      ],
+      "models": [
+        "I think using the re-delivery system is a good way to get packages. If we tell our re-delivery plan to delivery drivers, we can make re-deliveries less."
+      ]
+    },
+    {
+      "id": "wt_pre2_sustainable_travel",
+      "level": "pre2",
+      "title": "環境にやさしい旅行のむずかしさ",
+      "question": "In your opinion, what might be challenging about implementing sustainable tourism principles when you travel?",
+      "wordRange": [
+        35,
+        60
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 中期日程 個別学力検査（英語）",
+      "year": "令和6年度（2024年）",
+      "part": "問題1 設問6",
+      "condition": "60語以内・本文を写さない",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R6_chuki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R6_chuki_english_answer.pdf",
+      "modelSource": "official",
+      "officialModels": [
+        "In my opinion, traveling slow might not be possible due to time, schedule, and money constraints. Travelers might only have the chance to travel on weekends, and cannot take extra holidays for a longer trip. Also, direct flights to certain destinations are not always available and such flights are almost certainly more expensive.",
+        "I believe sustainable travel poses several challenges for typical travelers. Packing light might mean having to give up some comfort and convenience. Recycling requires actively searching for proper disposal methods or facilities, which could be especially difficult in a new environment. Also, certain disabilities or health conditions could make walking or biking impractical.",
+        "I think the principle of “Stay Green” poses a challenge because greenwashing makes it tricky to identify truly eco-friendly options. Certified eco-lodging may be scarce. Staying in lodges or homestays also competes with the comfort and privacy of conventional hotels. Despite these challenges, it is important to practice sustainable principles."
+      ],
+      "note": "公表された解答例は（解答例1）〜（解答例3）の3つ。",
+      "models": [
+        "In my opinion, traveling slow might not be possible due to time, schedule, and money constraints. Travelers might only have the chance to travel on weekends, and cannot take extra holidays for a longer trip. Also, direct flights to certain destinations are not always available and such flights are almost certainly more expensive.",
+        "I believe sustainable travel poses several challenges for typical travelers. Packing light might mean having to give up some comfort and convenience. Recycling requires actively searching for proper disposal methods or facilities, which could be especially difficult in a new environment. Also, certain disabilities or health conditions could make walking or biking impractical.",
+        "I think the principle of “Stay Green” poses a challenge because greenwashing makes it tricky to identify truly eco-friendly options. Certified eco-lodging may be scarce. Staying in lodges or homestays also competes with the comfort and privacy of conventional hotels. Despite these challenges, it is important to practice sustainable principles."
+      ]
+    },
+    {
+      "id": "wt_pre2_alcohol_guideline",
+      "level": "pre2",
+      "title": "お酒の飲みすぎを防ぐ指針を提案する",
+      "question": "If you were a member of the alcohol advisory committee, what guideline(s) would you propose to limit alcohol intake? Propose one or more idea(s) and explain.",
+      "wordRange": [
+        30,
+        50
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 中期日程 個別学力検査（英語）",
+      "year": "令和7年度（2025年）",
+      "part": "問題1 設問7",
+      "condition": "50語以内・本文を写さない",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R7_chuki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R7_chuki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "公表された解答例にこの設問の英文の例はない。模範解答は問いの条件に沿って作った。",
+      "models": [
+        "I would propose that every bottle should show how many drinks it contains. Many people do not know how much alcohol they are drinking. If the number of drinks is shown clearly on the label, they can easily count and stop before they drink too much."
+      ]
+    },
+    {
+      "id": "wt_pre2_technology_japan",
+      "level": "pre2",
+      "title": "日本の力を取り戻す技術は？",
+      "question": "As a young person, which technological product or service do you think can help Japan recover as a leading global competitor?",
+      "wordRange": [
+        35,
+        60
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 中期日程 個別学力検査（英語）",
+      "year": "令和8年度（2026年）",
+      "part": "問題1 設問6",
+      "condition": "60語以内・本文を写さない",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R8_chuki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R8_chuki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "公表された解答例は採点の指針（Scoring Guideline）だけで、英文の例はない。模範解答は指針（問いに答えているか・言語の正確さ）に沿って作った。",
+      "models": [
+        "I think care robots can help Japan recover. Japan has one of the oldest populations in the world, so there is a strong need for robots that help older people. If Japanese companies develop them first, they can sell them to other countries that will soon face the same problem."
+      ]
+    },
+    {
+      "id": "wt_2_slurping_noodles",
+      "level": "2",
+      "title": "外国人の隣で麺をすするのは問題？",
+      "question": "At noodle restaurants in Japan, do you think it is problematic or not to slurp your noodles when eating them next to a foreigner?",
+      "wordRange": [
+        70,
+        100
+      ],
+      "kind": "大学入試",
+      "exam": "北海道大学 一般選抜 前期日程 個別学力検査（英語）",
+      "year": "令和8年度（2026年）",
+      "part": "読解問題 Question C",
+      "condition": "70〜100語・文をそのまま写さない",
+      "questionUrl": "https://www.hokudai.ac.jp/admission/R08_Aexam_English.pdf",
+      "answerUrl": "https://www.hokudai.ac.jp/admission/01_R8zenki_English_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "公表された資料は出題の意図（問題である／ない、どちらの立場でも説得的・論理的に述べられるかを問う）で、解答例はない。模範解答はこの意図に沿って作った。",
+      "models": [
+        "I do not think it is problematic to slurp noodles next to a foreigner. First, slurping is a part of Japanese food culture, and people visiting Japan can experience it as a cultural difference. Second, slurping has practical benefits that people from abroad may not know about. It cools hot noodles and makes the flavor stronger, so it is a reasonable way of eating. However, we should not make the sound too loud. In short, as long as we eat politely, slurping should be accepted in Japan."
+      ]
+    },
+    {
+      "id": "wt_2_inbound_tourism",
+      "level": "2",
+      "title": "外国人観光客を増やす政策に賛成？",
+      "question": "Do you agree or disagree with the Japanese government's push for more inbound tourism? State your opinion. Give examples or reasons to support your position.",
+      "wordRange": [
+        70,
+        100
+      ],
+      "kind": "大学入試",
+      "exam": "北海道大学 一般選抜 前期日程 個別学力検査（英語）",
+      "year": "令和7年度（2025年）",
+      "part": "読解問題 Question C",
+      "condition": "70〜100語・立場と理由か例",
+      "questionUrl": "https://www.hokudai.ac.jp/admission/R07_Aexam_English.pdf",
+      "answerUrl": "https://www.hokudai.ac.jp/admission/01_R7zenki_English_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "公表された資料は出題の意図で、解答例はない。模範解答は問いの条件に沿って作った。",
+      "models": [
+        "I agree with the government's push for more inbound tourism. First, tourism brings money to local areas that are losing population. For example, many visitors stay at small inns and buy local products, which creates jobs in towns with few young people. Second, tourists can learn about Japanese culture directly by meeting local people. When they go back home, they share their experiences with their friends. However, crowded places need careful management so that local residents can live comfortably. Therefore, I believe the government should also help tourists visit less famous areas."
+      ]
+    },
+    {
+      "id": "wt_2_better_world",
+      "level": "2",
+      "title": "世界をよりよい場所にするためにできること",
+      "question": "In English, write a paragraph explaining one thing that could be done to make the world a better place to live in.",
+      "wordRange": [
+        80,
+        100
+      ],
+      "kind": "大学入試",
+      "exam": "京都大学 一般選抜 個別学力検査（外国語・英語）",
+      "year": "令和8年度（2026年）",
+      "part": "大問Ⅳ",
+      "condition": "80語以上100語以内・主張の文で始め、裏づけ、最後の文で締める",
+      "questionUrl": "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR08_eqdocumentsR08_5M05-8947b3a61478121834c4ac70a00c229c.pdf",
+      "answerUrl": "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR08_eqdocumentsR08_5_M05-ec2f8a6a4cd11ac01de30b2807d0f039.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "公表された「解答又は解答例等及び出題意図」は、大問Ⅳについて出題意図（導入・展開・結論の流れで論理的な議論を展開できるか）だけを示す。模範解答はこの意図に沿って作った。",
+      "models": [
+        "One thing that could make the world a better place is reducing food waste. First, a large amount of food is thrown away every day, while many people around the world do not have enough to eat. If rich countries waste less, more food can reach those who need it. Second, wasted food creates greenhouse gases when it rots in landfills, which speeds up climate change. Buying only what we need and using leftovers are simple steps anyone can take. Small changes in each kitchen can make a big difference for the planet."
+      ]
+    },
+    {
+      "id": "wt_pre1_ai_imagination",
+      "level": "pre1",
+      "title": "AIの普及で人間の想像力は豊かになる？乏しくなる？",
+      "question": "Choose one of the two claims and write an English paragraph supporting it.",
+      "wordRange": [
+        80,
+        100
+      ],
+      "kind": "大学入試",
+      "exam": "京都大学 一般選抜 個別学力検査（外国語・英語）",
+      "year": "令和7年度（2025年）",
+      "part": "大問Ⅳ",
+      "condition": "80語以上100語以内・主張・論証・総括の文を含める",
+      "questionUrl": "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR07_eqdocumentsR07_5M05-d8d36bac3e06b6861f3cd42491e2846c.pdf",
+      "answerUrl": "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR07_eqdocumentsR07_5M05-fc31cc2bb68a563cf77d85e6e34c6291.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "公表された「出題意図等」は大問Ⅳについて出題意図だけを示す。模範解答はこの意図と3つの条件に沿って作った。",
+      "models": [
+        "I believe that the spread of artificial intelligence will make human imagination richer. First, AI can quickly turn rough ideas into pictures or music, so people without special skills can explore what they imagine. For example, a student who cannot draw well can describe a scene and see many versions of it in seconds. Second, AI takes over routine tasks, which gives us more time and energy for creative thinking. In conclusion, if we use AI as a partner rather than a replacement, it can expand our imagination."
+      ]
+    },
+    {
+      "id": "wt_pre1_politeness_rule",
+      "level": "pre1",
+      "title": "学校や部活の雰囲気をよくする礼儀のルール",
+      "question": "Explain in detail what rule or rules connected to politeness and respect you would like to introduce in your school or club in order to improve its atmosphere.",
+      "wordRange": [
+        120,
+        150
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 後期日程 個別学力検査（英語）",
+      "year": "令和6年度（2024年）",
+      "part": "自由英作文の大問（問題冊子の最後）",
+      "condition": "120〜150語",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R6_kouki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R6_kouki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "公表された解答例にこの大問の英文の例はない。模範解答は問いの条件に沿って作った。",
+      "models": [
+        "I would like to introduce a rule in my club: we thank someone by name at the end of every practice. In our soccer club, older members often give orders, and younger members rarely receive any positive words. As a result, some of them lose their motivation and quit. Under the new rule, each member would say one sentence such as \"Thank you, Ken, for carrying the balls today.\" This takes less than five minutes, but it shows that small efforts are noticed. Research shows that respect improves how people perform, and I believe it would work for students, too. Everyone would feel valued and would be more willing to help each other. In short, a small habit of politeness could make our group a warmer and stronger team."
+      ]
+    },
+    {
+      "id": "wt_pre1_interesting_lesson",
+      "level": "pre1",
+      "title": "高校の授業で学んだいちばんおもしろいこと",
+      "question": "What is the single most interesting thing you have learned in your high school lessons? Clearly explain what it is you learned and why it is so interesting for you.",
+      "wordRange": [
+        120,
+        150
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 前期日程 個別学力検査（英語）",
+      "year": "令和7年度（2025年）",
+      "part": "自由英作文の大問（問題冊子の最後）",
+      "condition": "120〜150語・学んだことのない人にも分かるように",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R7_zenki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R7_zenki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "公表された解答例にこの大問の英文の例はない。模範解答は問いの条件に沿って作った。",
+      "models": [
+        "The most interesting thing I have learned in my high school lessons is why the sky is blue. In physics, I learned that sunlight looks white but is actually a mixture of many colors. When sunlight enters the air, it hits tiny particles of gas. Blue light has a shorter wavelength than red light, so it is scattered much more in every direction. Because this scattered blue light reaches our eyes from all parts of the sky, the sky looks blue. This is interesting to me because it changed the way I see everyday things. Before the lesson, I had never asked why the sky has a color at all. Now I know that even a familiar sight can be explained by simple rules of nature."
+      ]
+    },
+    {
+      "id": "wt_1_challenge_person",
+      "level": "1",
+      "title": "大きな困難を乗りこえた人",
+      "question": "Write about a person who experienced significant challenge in their life — someone other than yourself.",
+      "wordRange": [
+        120,
+        150
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 前期日程 個別学力検査（英語）",
+      "year": "令和8年度（2026年）",
+      "part": "自由英作文の大問（問題冊子の最後）",
+      "condition": "120〜150語・背景と困難と乗りこえ方",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R8_zenki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R8_zenki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "公表された解答例にこの大問の英文の例はない。模範解答は問いの条件に沿って作った。ヘレン・ケラーの事実（1880年アラバマ州生まれ、2歳前の病気で視覚と聴覚を失う、1887年にアン・サリバンが来る、水と指文字、大学卒業、著作と障害者のための活動）は広く知られた伝記の事実に合わせた。",
+      "models": [
+        "The person I would like to write about is Helen Keller. She was born in Alabama in the United States in 1880. When she was less than two years old, a serious illness left her unable to see or hear. Because she could not communicate, she often became angry as a child. Her life changed when a teacher, Anne Sullivan, came to her home in 1887. Sullivan spelled words into Helen's hand, and one day, as water flowed over one hand, Helen understood that the letters spelled into the other meant \"water.\" After that, she learned words quickly. She later graduated from college and spent her life working for people with disabilities. Her story teaches me that patient support and strong will can overcome barriers that seem impossible."
+      ]
+    },
+    {
+      "id": "wt_1_young_politics",
+      "level": "1",
+      "title": "若者が政治に関心を持たない理由と対策",
+      "question": "What is one major reason that young Japanese people tend not to be interested in politics, and what can be done to improve this situation?",
+      "wordRange": [
+        120,
+        150
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 後期日程 個別学力検査（英語）",
+      "year": "令和7年度（2025年）",
+      "part": "[4]（自由英作文）",
+      "condition": "120〜150語・理由1つと対策、具体例",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R7_kouki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R7_kouki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "公表された解答例にこの大問の英文の例はない。模範解答は (1)(2) の条件に沿って作った。",
+      "models": [
+        "One major reason that young Japanese people are not interested in politics is that they do not see how it affects their daily lives. Politics often looks like a distant world of older politicians arguing on TV. For example, many students do not realize that decisions about school fees, bus fares, and part-time wages are all made through politics. Because this connection is invisible, voting seems meaningless to them. To improve this situation, schools should connect politics to issues students already care about. Students could research a local problem, such as the lack of safe bike lanes, and present a proposal to the city council. When they see their ideas being discussed by real decision-makers, they will understand that their voices matter. This experience would encourage them to vote and to stay involved."
+      ]
+    },
+    {
+      "id": "wt_1_business_npo",
+      "level": "1",
+      "title": "始めたい事業かNPO",
+      "question": "Imagine you are to start a business or an NPO (non-profit organization). What do you want to start? Why do you think there is a need to start this business or NPO?",
+      "wordRange": [
+        120,
+        150
+      ],
+      "kind": "大学入試",
+      "exam": "名古屋市立大学 一般選抜 後期日程 個別学力検査（英語）",
+      "year": "令和8年度（2026年）",
+      "part": "4（自由英作文）",
+      "condition": "120〜150語・事業かNPOの一方だけ",
+      "questionUrl": "https://www.nagoya-cu.ac.jp/media/R8_kouki_english.pdf",
+      "answerUrl": "https://www.nagoya-cu.ac.jp/media/R8_kouki_english_answer.pdf",
+      "modelSource": "own",
+      "officialModels": [],
+      "note": "公表された解答例は採点の基準（内容と構成・言語）だけで、英文の例はない。模範解答は基準（導入・本論・結論、根拠と例）に沿って作った。",
+      "models": [
+        "If I could start an NPO, I would create one that matches elderly people living alone with university students who need cheap housing. In many Japanese cities, the number of older people living by themselves is increasing, and some of them rarely talk to anyone for days. At the same time, students who move to cities often struggle with high rents. My NPO would connect these two groups. A student would live in a spare room for a low rent and, in return, spend time with the owner, for example by eating dinner together. The NPO would carefully interview both sides and visit regularly to prevent problems. This idea solves two problems at once without large costs. In conclusion, I believe this NPO is needed because it turns loneliness and high rents into a chance for mutual support."
+      ]
+    }
+  ]
+}

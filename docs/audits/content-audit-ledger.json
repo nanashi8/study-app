@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-10T04:21:17.330Z",
+  "auditedAt": "2026-12-10T05:12:03.584Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 26,
-    "learningItemCount": 36415,
-    "quizItemCount": 36714,
+    "learningItemCount": 36422,
+    "quizItemCount": 36721,
     "storedAndGeneratedQuestionPathCount": 20724,
     "storedAndGeneratedChoicePathCount": 81577,
-    "overallContentSha256": "f80430cf459ccc2fe840e9f2af948eaf50531bc650cecb67b7b947268da338f4"
+    "overallContentSha256": "e2c1e3870bd3d70a01207011679757d5b6f0cf6d3fd217eff25cdb64010f8aa1"
   },
   "completionCriteria": [
     "全26教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -124,7 +124,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "6571818be69025023b9975bac343d2fdb5235422df5d413f51d612a3bf5fe897",
+    "sha256": "8102f6573603c07e23b336556835ec063236a9aa861818a73b3465905d3f96e6",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -549,6 +549,9 @@
       "tests/word-requests.test.mjs",
       "tests/workflow-timeouts.test.mjs",
       "tests/writing-exam.test.mjs",
+      "tests/writing-grammar-reorder.test.mjs",
+      "tests/writing-reorder-screens.test.mjs",
+      "tests/writing-theme-exam.test.mjs",
       "tests/writing.test.mjs",
       "tests/wrong-review.test.mjs",
       "tests/xp-retirement.test.mjs"
@@ -755,11 +758,11 @@
       "label": "英作文",
       "learningUnit": "題",
       "quizUnit": "題",
-      "learningItemCount": 14,
-      "quizItemCount": 14,
-      "learningIdOrderSha256": "bff1f6c4170565aa1a45e048a4bbb4bee2e3405240cabeab814d6a4ec4b17361",
-      "quizIdOrderSha256": "bff1f6c4170565aa1a45e048a4bbb4bee2e3405240cabeab814d6a4ec4b17361",
-      "contentSha256": "e5ec265f994bd74f16fc56ddffd0447df2f6558c63cc7eeb088d4c7f9073d18b",
+      "learningItemCount": 21,
+      "quizItemCount": 21,
+      "learningIdOrderSha256": "c7cabf439a8d0289c547174c97b689a6dd297edcfa1afa3671e31230ede998f9",
+      "quizIdOrderSha256": "c7cabf439a8d0289c547174c97b689a6dd297edcfa1afa3671e31230ede998f9",
+      "contentSha256": "1946b3b68a13c8dcc4f46f2ff4f9106f7f6acb65dcb2a72320f43d803b909d8b",
       "auditGateIds": [
         "inventory",
         "coreData",

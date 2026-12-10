@@ -4,7 +4,7 @@
 // 文頭の語（大文字）と文末の記号はいつもカードの外に出す（大文字とピリオドで並びの両端が分かってしまうため）。
 // 9語以下の文は、文頭の語と文末の記号を除いた残り全部を並べる。10語以上の文は、並べる部分を1問ずつ読んで決めた（WORD_ORDER_SPANS）。
 // 並べる部分で正しい並びが1つに決まらないときは、別の正しい並びを全部正解にする（WORD_ORDER_SPAN_ALTERNATIVES）。
-// テーマ別英作文は作文を組み立てる練習なので、文をまるごと並べる形のまま（WORD_ORDER_ALTERNATIVES）。
+// テーマ別英作文は、選んだ語句を含む区切りを語句カードで並べる（WORD_ORDER_ALTERNATIVES）。
 // 1問ずつの判定は docs/audits/word-order-review.json（この表と一致させる）。
 // 載せたもの：副詞の位置（also・already・often・soon・again・therefore・sometimes・at last など）、
 // 並べた語の順（A, B, and C の A と B、A and B の入れかえ）、場所・時・手段の句の順、compare A with B の A と B。
@@ -209,56 +209,34 @@ export const WORD_ORDER_SPAN_ALTERNATIVES = Object.freeze({
   wx_1_agreement_1: ['of the students has her or his own'],
 })
 
-// テーマ別英作文：文をまるごと並べる。同じカードで作れる同じ意味の正しい英文。
-// 鍵は「題の id:段の id:選択肢の id」。
+// テーマ別英作文（入試の自由英作文の分岐）：選んだ語句を含む区切りを語句カードで並べる。
+// 同じカードで作れる同じ意味の正しい区切り（2026-12-10 に全408区切りを読んで決めた）。
+// 鍵は「課題の id:選ぶところの id.候補」、値は区切りと同じ [ ] { } の書き方の別の並び。
+// src/data/writing.js が候補の alt に入れ、画面は置いたカードにいちばん長く合う並びで正誤を出す。
 export const WORD_ORDER_ALTERNATIVES = Object.freeze({
-  'wr_4_weekend_diary:then:c': ['Then, we laughed and talked for a long time.'],
-  'wr_3_festival_email:feature:a': ['You can enjoy games, music, and food from many countries.'],
-  'wr_pre2_uniforms:balance:c': ['Schools also must listen to students who need special clothing.'],
-  'wr_2_learning_technology:target:c': ['It also can support learners who find large classes difficult.'],
-  'wr_2_learning_technology:conclusion:c': ['For these reasons, digital learning deserves support when guidance and access are guaranteed.'],
-  'wr_2_environment:problem:c': ['The amount of packaging and food thrown away in our community is unsustainable.'],
-  'wr_2_environment:community:b': ['This approach would share responsibility among businesses, citizens, and government.'],
-  'wr_2_environment:community:c': [
-    'The program also could create a cleaner and more sustainable community.',
-    'The program could also create a more sustainable and cleaner community.',
-    'The program also could create a more sustainable and cleaner community.',
+  'wt_5_best_season:autumn.b': ['Japanese [fruit] like apples and grapes is delicious in autumn.'],
+  'wt_3_tour_choice:bus1.a': ['If we explain to them [the temple\'s history] in English,'],
+  'wt_pre2_sustainable_travel:slow1.b': ['Many people can only take [a few days] off at a time.'],
+  'wt_pre2_sustainable_travel:light3.a': [
+    'Also, certain [health conditions] or disabilities could make walking or biking impractical.',
+    'Also, certain disabilities or [health conditions] could make biking or walking impractical.',
+    'Also, certain [health conditions] or disabilities could make biking or walking impractical.',
   ],
-  'wr_2_environment:conclusion:a': ['For these reasons, the town should combine incentives, information, and fair rules to reduce waste.'],
-  'wr_pre1_remote_work:context:b': ['Companies are reconsidering how and where their employees should work.'],
-  'wr_pre1_remote_work:claim:b': ['While flexible work should be supported, companies also must protect collaboration and employee well-being.'],
-  'wr_pre1_remote_work:benefit1:c': ['Employees may achieve a healthier balance between family and professional responsibilities.'],
-  'wr_pre1_remote_work:example1:c': ['Employees can use the time once spent commuting for study, exercise, or rest.'],
-  'wr_pre1_remote_work:risk:a': ['However, prolonged isolation can damage informal learning, motivation, and a sense of belonging.'],
-  'wr_pre1_remote_work:counter:a': ['Critics may argue that employees can solve these problems by simply communicating more often.'],
-  'wr_pre1_remote_work:response:b': ['Yet communication is effective only when companies provide spaces and time for it.'],
-  'wr_pre1_remote_work:policy:b': ['Companies should guarantee mental-health support, equipment, and equal promotion opportunities.'],
-  'wr_pre1_remote_work:conclusion:b': ['The most sustainable policy therefore is one that combines autonomy with meaningful human connection.'],
-  'wr_pre1_food_waste:context:a': ['The continued waste of edible food is both a social and an environmental failure.'],
-  'wr_pre1_food_waste:claim:c': ['An effective strategy must combine regulation, education, and changes in business practice.'],
-  'wr_pre1_food_waste:conclusion:a': ['On balance, lasting reductions in food waste require responsible businesses, informed consumers, and supportive regulation.'],
-  'wr_pre1_food_waste:conclusion:b': ['Rather than blaming one group, society should align incentives, information, and accountability across the entire food system.'],
-  'wr_1_public_ai:context:b': [
-    'Governments rely increasingly on automated systems to allocate benefits, answer inquiries, and detect fraud.',
-    'Governments increasingly rely on automated systems to answer inquiries, allocate benefits, and detect fraud.',
-    'Governments rely increasingly on automated systems to answer inquiries, allocate benefits, and detect fraud.',
+  'wt_pre2_technology_japan:anime1.b': ['Many [young fans] abroad become interested in Japanese language and culture through anime.'],
+  'wt_2_inbound_tourism:agree2.a': [
+    'Second, tourists can learn [directly] about Japanese culture by meeting local people.',
+    'Second, tourists can [directly] learn about Japanese culture by meeting local people.',
   ],
-  'wr_1_public_ai:risk_fairness:c': ['An opaque error can be especially harmful when it affects health care, housing, or financial support.'],
-  'wr_1_public_ai:counter:b': ['It is true that refusing automation would preserve inconsistent and slow systems; yet speed alone cannot define justice.'],
-  'wr_1_public_ai:condition1:a': ['Only when data sources, decision criteria, and error rates are independently auditable should an AI system be deployed.'],
-  'wr_1_public_ai:conclusion:b': ['Ultimately, legitimate public AI is not defined by sophistication, but by contestability, transparency, and equal access.'],
-  'wr_1_urban_resilience:context:b': ['The growing frequency of extreme weather has exposed weaknesses in housing, infrastructure, and public health systems.'],
-  'wr_1_urban_resilience:claim:a': ['Cities should invest aggressively in resilience, but only if protection is first directed toward the most vulnerable communities.'],
-  'wr_1_urban_resilience:infrastructure:a': ['By upgrading power grids, drainage, and transport links, cities can prevent local hazards from becoming systemic failures.'],
-  'wr_1_urban_resilience:social:a': ['Physical defenses are insufficient for residents who lack insurance, savings, or safe alternative housing.'],
-  'wr_1_urban_resilience:social:b': ['People whose health, work, or mobility limits their choices need targeted evacuation and income support.'],
-  'wr_1_urban_resilience:participation:b': ['Residents should help determine which routes, services, and shelters are genuinely usable.'],
-  'wr_1_urban_resilience:counter:c': ['Large infrastructure programs indeed may create debt and opportunities for political favoritism.'],
-  'wr_1_urban_resilience:condition1:a': ['Only when projects are independently evaluated for risk reduction, cost, and distributional impact should funding be approved.'],
-  'wr_1_urban_resilience:synthesis:b': ['The strongest strategy combines trusted institutions, robust infrastructure, and the capacity of residents to act together.'],
-  'wr_1_urban_resilience:synthesis:c': ['Adaptation succeeds when local knowledge and technical expertise correct each other’s blind spots.'],
-  'wr_1_urban_resilience:conclusion:b': ['Only a strategy that joins fairness, prevention, and public participation can convert climate risk into shared civic responsibility.'],
-  'wr_1_urban_resilience:conclusion:c': ['Resilience therefore should be judged not by the visibility of projects, but by whose lives become safer and more secure.'],
+  'wt_2_inbound_tourism:disEx2.a': ['For example, popular beaches and mountains have more [trash] than before.'],
+  'wt_2_better_world:food1.b': ['First, {wasted food} means wasted water, [money], and energy that {were used} {to produce it.}'],
+  'wt_2_better_world:edu1c.a': ['For example, they understand why hand washing and [clean water] are important.'],
+  'wt_pre1_politeness_rule:schoolCost.b': ['Even [shy] students can follow {this rule} because it requires only {a few words.}'],
+  'wt_pre1_interesting_lesson:sky1.a': ['In physics, I learned that sunlight looks white but actually is [a mixture of many colors].'],
+  'wt_pre1_interesting_lesson:dna4.b': ['{Each cell} only [reads] {the parts} {of the DNA} that it needs {for its own job.}'],
+  'wt_1_young_politics:r2.a': ['For example, {many students} {do not realize} that {decisions about} {bus fares,} [school fees], and {part-time wages} {are all made} {through politics.}'],
+  'wt_1_young_politics:v6.b': ['Then [politicians] would start listening seriously {to young people} and {making policies} {for them.}'],
+  'wt_1_business_npo:npo4.a': ['The NPO would interview both sides carefully and visit regularly to [prevent problems].'],
+  'wt_1_business_npo:biz3.a': ['{My company} would buy {these vegetables} {from nearby farms} {at} [a fair price] and deliver them {to schools} {every morning.}'],
 })
 
 const EMPTY = Object.freeze([])
@@ -313,8 +291,7 @@ export function wordOrderAlternatives(key, sentence) {
 export const isAcceptedAnswer = (key, answer, value) =>
   value === answer || wordOrderAlternatives(key, answer).includes(value)
 
-export const wordOrderKeyForWritingOption = (exerciseId, stepId, optionId) =>
-  `${exerciseId}:${stepId}:${optionId}`
+export const wordOrderKeyForWritingOption = (exerciseId, optionId) => `${exerciseId}:${optionId}`
 
 /** 試験の形の並び替えで、並べる部品（WordOrderExercise）へ渡すもの。 */
 export function wordOrderExerciseProps(key, sentence) {
