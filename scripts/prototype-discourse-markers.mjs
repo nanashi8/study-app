@@ -587,12 +587,9 @@ async function checkLayout(built) {
   return problems
 }
 
-async function main() {
-  const args = process.argv.slice(2)
-  const out = args.includes('--out') ? resolve(args[args.indexOf('--out') + 1]) : null
-  const only = args.includes('--passage') ? args[args.indexOf('--passage') + 1] : null
-  const check = args.includes('--check')
-  const layout = args.includes('--check-layout')
+// 確かめの本体（道具の --check・--check-layout と tests/discourse-marker-prototype.test.mjs が呼ぶ）。
+//   only … 長文の id（1本だけ確かめる）、layout … 画面を開いて文字の位置・図形の大きさ・重なり・色を測る、out … 書き出すフォルダ
+export async function prototypeChecks({ only = null, layout = false, out = null } = {}) {
   let passages = await loadPassages()
   if (only) passages = passages.filter((p) => p.id === only)
   const problems = []
@@ -690,15 +687,28 @@ async function main() {
       if (s.marks.some((m) => ['first', 'one', 'another'].includes(norm(s.words[m.a].t)))) problems.push(`${p.id} ${i + 1}文目：first・one・another が枠のまま`)
     })
   }
-  console.log(`長文 ${built.length}本・${all.length}文`)
-  console.log(`目印：順接 ${c.forward}・逆接 ${c.contrast}・理由 ${c.reason}・要約説明 ${c.summary}・例 ${c.example}・並列追加 ${c.add}（うち節どうしの and・or ${c.andClause}）`)
-  console.log(`例の内容の（ ）（such as など）：${parens}/${phraseExamples}・for example などの文の大きい括弧：${sentenceExamples}文（例の目印は全部で ${exampleCount}）`)
-  console.log(`二重下線（指示語・one・first・another など、1種類）：${refCount}`)
+  const lines = []
+  const log = (line) => lines.push(line)
+  log(`長文 ${built.length}本・${all.length}文`)
+  log(`目印：順接 ${c.forward}・逆接 ${c.contrast}・理由 ${c.reason}・要約説明 ${c.summary}・例 ${c.example}・並列追加 ${c.add}（うち節どうしの and・or ${c.andClause}）`)
+  log(`例の内容の（ ）（such as など）：${parens}/${phraseExamples}・for example などの文の大きい括弧：${sentenceExamples}文（例の目印は全部で ${exampleCount}）`)
+  log(`二重下線（指示語・one・first・another など、1種類）：${refCount}`)
   if (out) {
     writeOut(out, built)
-    console.log(`書き出し：${out}`)
+    log(`書き出し：${out}`)
   }
   if (layout) problems.push(...(await checkLayout(built)))
+  return { problems, lines, counts: c, sentences: all.length, passages: built.length, refCount, sentenceExamples, parens }
+}
+
+async function main() {
+  const args = process.argv.slice(2)
+  const out = args.includes('--out') ? resolve(args[args.indexOf('--out') + 1]) : null
+  const only = args.includes('--passage') ? args[args.indexOf('--passage') + 1] : null
+  const check = args.includes('--check')
+  const layout = args.includes('--check-layout')
+  const { problems, lines } = await prototypeChecks({ only, layout, out })
+  for (const line of lines) console.log(line)
   if (problems.length) {
     console.error(`❌ ${problems.length}件\n${problems.slice(0, 40).join('\n')}`)
     process.exitCode = 1

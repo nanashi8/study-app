@@ -1,0 +1,39 @@
+// 長文の④文型のつなぎの語の目印の試作（requests/2026-12-10-discourse-marker-prototype.json）を守り続ける。
+// 2026-12-10〜11 に試作を作り直し、12-11「本採用しなさい。」でアプリへ組み込んだ（アプリは tests/discourse-markers*.test.mjs）。
+// 試作の道具 scripts/prototype-discourse-markers.mjs の確かめ（prototypeChecks）をそのまま流す：
+//   data   … 98本・2,753文で台帳と本文がそろい、例の （ ）・大きい括弧・二重下線・図形の形・下部の枠の操作がそろう
+//   layout … 試作の画面を幅375pxと448pxで開き、表示の出し入れで文字が動かず、目印は1色、図形は大きさどおりで外の文字に重ならない
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { prototypeChecks } from '../scripts/prototype-discourse-markers.mjs'
+
+test('prototype-data: 試作の判定が98本・2,753文でそろい、1本（Who Will Drive the Village Bus?）の画面も作れる', async () => {
+  const all = await prototypeChecks()
+  assert.deepEqual(all.problems, [])
+  assert.equal(all.passages, 98)
+  assert.equal(all.sentences, 2753)
+  assert.deepEqual(
+    { forward: all.counts.forward, contrast: all.counts.contrast, reason: all.counts.reason, summary: all.counts.summary, example: all.counts.example, add: all.counts.add },
+    { forward: 218, contrast: 362, reason: 145, summary: 2, example: 28, add: 1481 },
+  )
+  assert.equal(all.refCount, 1853)
+  assert.equal(all.sentenceExamples, 17)
+  assert.equal(all.parens, 11)
+  const one = await prototypeChecks({ only: 'p_pre2plus_rural_bus_future' })
+  assert.deepEqual(one.problems, [])
+  assert.equal(one.passages, 1)
+  assert.equal(one.sentences, 25)
+})
+
+test('prototype-layout: 試作の画面で、表示の出し入れで文字が動かず、目印は1色、図形は大きさどおりで重ならない', { timeout: 600_000 }, async () => {
+  const { problems } = await prototypeChecks({ only: 'p_pre2plus_rural_bus_future', layout: true })
+  assert.deepEqual(problems, [])
+})
+
+test('adopt-decision: 利用者の返事「本採用しなさい。」が依頼台帳にあり、アプリへ組み込んである', async () => {
+  const { readFileSync } = await import('node:fs')
+  const ledger = JSON.parse(readFileSync(new URL('../requests/2026-12-10-discourse-marker-prototype.json', import.meta.url), 'utf8'))
+  assert.ok(ledger.asked.includes('本採用しなさい。'))
+  const nested = readFileSync(new URL('../src/components/NestedRoleSentence.jsx', import.meta.url), 'utf8')
+  assert.match(nested, /discourseMarksForWords/)
+})
