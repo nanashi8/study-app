@@ -392,7 +392,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 道具の図（src/components/MathUnitTools.jsx）で +3（requests/2026-12-10-math-learn-article.json）。
     + 3
     // 2026-12-10、英作文の課題・文法カード・使わない語・分岐の処理の6ファイルで +6（requests/2026-12-10-writing-reorder-exam.json）。
-    + 6)
+    + 6
+    // 2026-12-10、答えの一部が出ていた文の書き直し（src/data/subjects/answerLeakFixes.js）で +1（requests/2026-12-10-social-answer-leak.json）。
+    + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -485,7 +487,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 44
     // 2026-12-10、英作文の新しい課題の日本語（場面・問い・候補の意味・ポイント・文法カード・使わない語の理由）で +327
     // （requests/2026-12-10-writing-reorder-exam.json）。
-    + 327)
+    + 327
+    // 2026-12-10、社会の答えの一部が出ていた語句の意味・問題文・図の見出しの書き直しの表と、検査・テスト・台帳の文で +3440
+    // （requests/2026-12-10-social-answer-leak.json）。
+    + 3440)
   assert.equal(result.issues.length, 0)
 })
 

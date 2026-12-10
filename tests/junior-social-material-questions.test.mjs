@@ -5,6 +5,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { ALL_SUBJECT_UNITS, MATERIAL_QUESTIONS_PER_UNIT, materialSourceQuestions } from '../src/data/subjects/index.js'
+import { QUESTION_TEXT_LEAK_FIXES } from '../src/data/subjects/answerLeakFixes.js'
 
 const SOCIAL = ['geography', 'history', 'civics']
 const junior = ALL_SUBJECT_UNITS.filter((unit) => SOCIAL.includes(unit.book))
@@ -67,7 +68,8 @@ test('資料を読む問題は、単元の問題の一覧（入試の段）に�
   const problems = []
   const seen = new Map()
   for (const unit of junior) {
-    const texts = new Set(unit.questions.map((question) => question.text))
+    // 答えの一部が出ていた問題文は answerLeakFixes.js で書き直したので、元の文でも引く（requests/2026-12-10-social-answer-leak.json）。
+    const texts = new Set(unit.questions.flatMap((question) => [question.text, QUESTION_TEXT_LEAK_FIXES[question.id]?.[0]].filter(Boolean)))
     for (const question of materialSourceQuestions(unit.id)) {
       if (!texts.has(question.text)) problems.push(`${unit.id}: 一覧にない「${question.text.slice(0, 20)}」`)
       if (seen.has(question.text)) problems.push(`${unit.id}: ${seen.get(question.text)} と同じ問題文`)

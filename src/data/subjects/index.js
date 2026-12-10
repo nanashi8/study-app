@@ -47,6 +47,7 @@ import { HISTORY_EXTRA_TERMS } from './historyTerms.js'
 import { CIVICS_EXTRA_TERMS } from './civicsTerms.js'
 import { SUBJECTS, SUBJECT_IDS, PRACTICE_LEVEL_IDS } from './meta.js'
 import { CHOICE_KIND_FIXES } from './choiceKindFixes.js'
+import { CHOICE_LEAK_FIXES, FIGURE_CAPTION_LEAK_FIXES, QUESTION_TEXT_LEAK_FIXES, TERM_MEANING_LEAK_FIXES } from './answerLeakFixes.js'
 import { TERM_BROADER, TERM_KIND_FALLBACK, TERM_KIND_LAST_FALLBACK, TERM_KINDS, TERM_SAME_THINGS } from './termKinds.js'
 import { orderForStudy, pickInStudyOrder, rankQuestionsForStudy } from '../../lib/studyOrder.js'
 import { mixItemsForStudy, mixRankedForStudy, questionMixStockOf } from '../../lib/studyMix.js'
@@ -155,10 +156,20 @@ export const highAddedQuestions = (unitId) => HIGH_ADDED_SOURCES[unitId] ?? []
 
 const pad2 = (number) => String(number).padStart(2, '0')
 
+// 答えの一部が出ていた文の書き直し（answerLeakFixes.js）を当てる。元の文が合わなければ止める。
+function leakFixed(table, id, text, file = 'answerLeakFixes.js') {
+  const fix = table[id]
+  if (!fix) return text
+  if (fix[0] !== text) throw new Error(`${id}: 書き直す元の文「${fix[0]}」が今の文「${text}」と合わない（${file}）`)
+  return fix[1]
+}
+
 function finalizeTerm(unit, entry, index) {
-  const [term, meaning, extra = {}] = entry
+  const [term, rawMeaning, extra = {}] = entry
+  const id = `${unit.id}-t${pad2(index + 1)}`
+  const meaning = leakFixed(TERM_MEANING_LEAK_FIXES, id, rawMeaning)
   return Object.freeze({
-    id: `${unit.id}-t${pad2(index + 1)}`,
+    id,
     unitId: unit.id,
     subject: unit.subject,
     book: unit.book,
@@ -175,7 +186,8 @@ function rewriteChoices(id, choices) {
   const rewrites = CHOICE_REWRITES[id] ?? []
   const noteRewrites = NOTE_REWRITES[id] ?? []
   const kindFixes = CHOICE_KIND_FIXES[id] ?? []
-  if (!rewrites.length && !noteRewrites.length && !kindFixes.length) return choices
+  const leakFixes = CHOICE_LEAK_FIXES[id] ?? []
+  if (!rewrites.length && !noteRewrites.length && !kindFixes.length && !leakFixes.length) return choices
   const next = choices.map((choice) => [...choice])
   for (const [from, to, note] of rewrites) {
     const at = next.findIndex(([text]) => text === from)
@@ -197,7 +209,23 @@ function rewriteChoices(id, choices) {
     if (next.some(([text]) => text === to)) throw new Error(`${id}: 入れかえた選択肢「${to}」がほかの選択肢と同じ（choiceKindFixes.js）`)
     next[at] = [to, note]
   }
+  // 問題文に出る答えの一部を、誤りの選択肢にも入れて手がかりにしない入れかえ（answerLeakFixes.js）。
+  for (const [from, to, note] of leakFixes) {
+    const at = next.findIndex(([text]) => text === from)
+    if (at < 0) throw new Error(`${id}: 入れかえる選択肢「${from}」がない（answerLeakFixes.js）`)
+    if (at === 0) throw new Error(`${id}: 正解「${from}」は入れかえない（answerLeakFixes.js）`)
+    if (next.some(([text]) => text === to)) throw new Error(`${id}: 入れかえた選択肢「${to}」がほかの選択肢と同じ（answerLeakFixes.js）`)
+    next[at] = [to, note]
+  }
   return next
+}
+
+// 図の見出しに答えの一部が出ていたものの書き直し（answerLeakFixes.js）。
+function leakFixedFigure(id, figure) {
+  const fix = FIGURE_CAPTION_LEAK_FIXES[id]
+  if (!fix || !figure) return figure ?? null
+  if (figure.caption !== fix[0]) throw new Error(`${id}: 書き直す図の見出し「${fix[0]}」が今の見出し「${figure.caption}」と合わない（answerLeakFixes.js）`)
+  return { ...figure, caption: fix[1] }
 }
 
 function finalizeQuestion(unit, question, index) {
@@ -209,8 +237,8 @@ function finalizeQuestion(unit, question, index) {
     book: unit.book,
     level: question.level,
     kind,
-    text: question.text,
-    figure: question.figure ?? null,
+    text: leakFixed(QUESTION_TEXT_LEAK_FIXES, `${unit.id}-q${pad2(index + 1)}`, question.text),
+    figure: leakFixedFigure(`${unit.id}-q${pad2(index + 1)}`, question.figure),
     explanation: question.explanation ?? '',
     // 図を使う問題の「図の読み取り方」（図のどこを見て、どう判断するか）。答えたあとの解説に出す。
     read: Object.freeze([...(question.read ?? [])]),
