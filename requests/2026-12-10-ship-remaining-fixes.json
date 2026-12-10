@@ -7,7 +7,7 @@
   "sessions": [
     "e44c4242-291c-47b8-98bd-0c146b7ef1b6"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "previous-fixes-rechecked",
@@ -54,7 +54,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えたファイルの全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "変えた20ファイルを2回に分けて公開した（4325424f：19ファイル、3647b2f3：控えの直し3ファイル）。どちらも全教材監査（テスト383ファイル・失敗0）を通し、公開の処理の終わりまで確かめた。1回目は待つ間に origin の中身が変わり、やり直し（番を持って写し直す道）が1回動いて236秒で通った"
     }
   ]
 }
