@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-10-discourse-marker-prototype",
+  "title": "長文の④文型の画面で、ディスコースマーカー（つなぎの語）を種類ごとの形の枠で囲む試作画面を作る",
+  "asked": [
+    "英語長文の文型の画面で、\n順接の接続詞等に▷\n逆説の接続詞等に▷◁\n理由の接続詞等に◁\n要約・説明の接続詞に⬜︎\n並列や累加や追加の接続詞等に◯\nで囲って、ディスコースマーカーに目印を付けたらどうなるか試作画面を作れるか？",
+    "andはor等のマークはもっと丸みをもたせて、⬜︎と区別が付くように試作しなさい。",
+    "例はその内容を（）で囲んで試作しなさい。すべての試作品を作りなさい。"
+  ],
+  "sessions": [
+    "d8c604a5-b78a-48e2-869f-a7aac7790a90"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "prototype-shown",
+      "text": "④文型の見た目（主節の S・V・O・C・M の下線と札）に、つなぎの語の5種類の枠（順接▷・逆接▷◁・理由◁・要約説明⬜︎・並列追加◯）を重ねた試作画面を、実際の長文1本の全文で作って見せる。アプリ本体（src/）は変えない。並列・追加（and・or など）の◯は角のない楕円にして、⬜︎（要約・説明）と一目で区別が付くようにする（2026-12-10 追加の指示）",
+      "population": "試作に使う長文「Who Will Drive the Village Bus?」（p_pre2plus_rural_bus_future）の全25文と、その中のつなぎの語すべて",
+      "check": "node scripts/prototype-discourse-markers.mjs --check --passage p_pre2plus_rural_bus_future",
+      "status": "done"
+    },
+    {
+      "id": "all-passages",
+      "text": "④文型の画面を使う英語の長文すべてで、つなぎの語の目印の試作を作る（すべての試作品）。本文と構造台帳を突き合わせ、全文を1文も落とさず出す",
+      "population": "④文型の画面を使う英語の長文98本（長文42本・基礎長文50本・名作の英語6作品）の全文",
+      "check": "node scripts/prototype-discourse-markers.mjs --check",
+      "status": "done",
+      "result": "98本・2,753文すべてで台帳と本文の語がそろった（試作の公開版 https://claude.ai/artifact/BNFegRR6jvJ149QDa5CXLx ）"
+    },
+    {
+      "id": "example-parens",
+      "text": "例を示すつなぎの語（for example・for instance・such as）は、その例の内容を（ ）で囲む",
+      "population": "98本の中の例を示すつなぎの語すべて",
+      "check": "node scripts/prototype-discourse-markers.mjs --check",
+      "status": "done",
+      "result": "例のつなぎの語28か所すべてに（ ）の範囲（such as they の1か所は例ではないので外した）"
+    },
+    {
+      "id": "all-variants",
+      "text": "前回あげた判断待ちの選び方をすべて試作に入れて切り替えられるようにする：and・or を（全部囲む／節どうしをつなぐものだけ／囲まない）、例を（語を⬜︎で囲み内容を（ ）／内容を（ ）だけ）、文型の下線・色分け・和訳の出し入れ",
+      "population": "試作画面の切り替え（and・or の3通り×例の2通り）と98本",
+      "check": "node scripts/prototype-discourse-markers.mjs --check",
+      "status": "done"
+    },
+    {
+      "id": "adopt-decision",
+      "text": "試作を見て、本採用するかと、どの選び方にするかを利用者が決める",
+      "population": "試作の選び方すべて",
+      "check": "利用者の判断",
+      "status": "needs-user",
+      "question": "本採用するか。and・or は全部／節どうしだけ／囲まないのどれか。例は語を⬜︎で囲むか（ ）だけか。"
+    }
+  ]
+}
