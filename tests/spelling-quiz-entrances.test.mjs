@@ -128,3 +128,12 @@ test('単語帳・場面の束の行き先は、スペルを選ぶとスペル�
   assert.equal(spelling.screen, 'vocabQuiz')
   assert.equal(spelling.params.quizType, 'spelling')
 })
+
+test('利用者に確かめた形（入口・1文字ずつ・記号・構文・1文字ごとの正誤・記録）が依頼台帳に残っている', () => {
+  const ledger = JSON.parse(readFileSync(join(ROOT, 'requests/2026-12-11-vocab-test-meaning-spelling.json'), 'utf8'))
+  const answers = ledger.asked.join('\n')
+  for (const word of ['入口を2つに', '1文字ずつ', '意味と別に持つ', '文字数を枠で指定', '決まり切った表現部分', '1文字ごと']) {
+    assert.ok(answers.includes(word), `確認への回答「${word}」が台帳にない`)
+  }
+  assert.ok(ledger.decisions.length >= 5)
+})
