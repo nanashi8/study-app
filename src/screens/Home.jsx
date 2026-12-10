@@ -14,16 +14,17 @@ import {
 } from '../components/Icons.jsx'
 
 const PRIMARY_LEARNING_MODES = [
+  // 並びは 単語・語源・熟語・構文・文法・英作文・基礎長文・長文・リスニング・ディクテーション・英和辞書、最後に自作カード（2026-12-10 利用者指定）。
   { id: 'vocab', label: '単語', Icon: Book, color: '#6366f1', screen: 'vocabLevels' },
+  { id: 'etymology', label: '語源', Icon: Sprout, color: '#7c3aed', screen: 'roots' },
   { id: 'phrases', label: '熟語・構文', Icon: Sparkles, color: '#8b5cf6', screen: 'phrases' },
   { id: 'grammar', label: '文法', Icon: Lightbulb, color: '#f59e0b', screen: 'grammar' },
+  { id: 'writing', label: '英作文', Icon: Scroll, color: '#e11d48', screen: 'writing' },
+  { id: 'basic-reading', label: '基礎長文', Icon: BookOpen, color: '#059669', screen: 'basicReading' },
+  { id: 'reading', label: '長文', Icon: BookOpen, color: '#10b981', screen: 'readingList' },
   { id: 'listening', label: 'リスニング', Icon: Headphones, color: '#0284c7', screen: 'listening' },
   { id: 'dictation', label: 'ディクテーション', Icon: Keyboard, color: '#14b8a6', screen: 'dictation' },
-  { id: 'reading', label: '長文', Icon: BookOpen, color: '#10b981', screen: 'readingList' },
-  { id: 'basic-reading', label: '基礎長文', Icon: BookOpen, color: '#059669', screen: 'basicReading' },
-  { id: 'writing', label: '英作文', Icon: Scroll, color: '#e11d48', screen: 'writing' },
   { id: 'dictionary', label: '英和辞書', Icon: Search, color: '#0ea5e9', screen: 'vocabSearch' },
-  { id: 'etymology', label: '語源', Icon: Sprout, color: '#7c3aed', screen: 'roots' },
 ]
 
 function LearningModeButton({ mode, onOpen }) {

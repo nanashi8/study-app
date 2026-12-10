@@ -84,7 +84,7 @@ test('英語ホームは学習選択を直接表示し、終了したゲーム�
 
   assert.deepEqual(
     [...primaryModes.matchAll(/id: '([^']+)'/g)].map((match) => match[1]),
-    ['vocab', 'phrases', 'grammar', 'listening', 'dictation', 'reading', 'basic-reading', 'writing', 'dictionary', 'etymology'],
+    ['vocab', 'etymology', 'phrases', 'grammar', 'writing', 'basic-reading', 'reading', 'listening', 'dictation', 'dictionary'],
   )
   assert.match(home, /data-home-learning-menu/)
   assert.match(home, /PRIMARY_LEARNING_MODES\.map/)
@@ -95,7 +95,7 @@ test('英語ホームは学習選択を直接表示し、終了したゲーム�
   assert.match(home, /grid grid-cols-1 gap-2\.5"/)
   assert.doesNotMatch(home, /sm:grid-cols/)
   assert.doesNotMatch(home, /flex-1 truncate font-display/)
-  const orderedLabels = ['単語', '熟語・構文', '文法', 'リスニング', 'ディクテーション', '長文', '基礎長文', '英作文', '英和辞書', '語源']
+  const orderedLabels = ['単語', '語源', '熟語・構文', '文法', '英作文', '基礎長文', '長文', 'リスニング', 'ディクテーション', '英和辞書']
   let lastIndex = -1
   for (const label of orderedLabels) {
     const index = home.indexOf(`label: '${label}'`)

@@ -138,12 +138,11 @@ after(async () => {
   await vite?.close()
 })
 
-test('英語アプリの「コンテンツを選ぶ」で、「長文」のすぐ後に「基礎長文」が並び、押すと級の一覧が開く', async () => {
+test('英語アプリの「コンテンツを選ぶ」で、「基礎長文」のすぐ後に「長文」、最後に「自作カード」が並び、基礎長文を押すと級の一覧が開く', async () => {
   await open('home')
-  const modes = await page.locator('[data-home-mode-group="primary"] [data-home-mode]').evaluateAll((elements) => elements.map((element) => element.getAttribute('data-home-mode')))
-  const index = modes.indexOf('reading')
-  assert.ok(index >= 0)
-  assert.equal(modes[index + 1], 'basic-reading')
+  const modes = await page.locator('[data-home-mode-group="primary"] > *').evaluateAll((elements) => elements.map((element) => element.getAttribute('data-home-mode') ?? (element.hasAttribute('data-custom-cards-entry') ? 'custom-cards' : element.textContent)))
+  // 2026-12-10 利用者指定の並び。
+  assert.deepEqual(modes, ['vocab', 'etymology', 'phrases', 'grammar', 'writing', 'basic-reading', 'reading', 'listening', 'dictation', 'dictionary', 'custom-cards'])
   await page.click('[data-home-mode="basic-reading"]')
   await waitScreen('basicReading')
   const levels = await page.locator('[data-basic-reading-level]').evaluateAll((elements) => elements.map((element) => element.getAttribute('data-basic-reading-level')))

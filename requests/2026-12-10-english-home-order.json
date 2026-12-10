@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-10-english-home-order",
+  "title": "英語アプリの「コンテンツを選ぶ」の並びを 単語・語源・熟語・構文・文法・英作文・基礎長文・長文・リスニング・ディクテーション・英和辞書・自作カード にする",
+  "asked": [
+    "英語アプリ内のコンテンツの順番を、単語、語源、熟語・構文、文法、英作文、基礎長文、長文、リスニング、ディクテーション、英和辞書、自作カードにしなさい。"
+  ],
+  "sessions": [
+    "144c6f35-2e1b-41a8-be39-fe71b44d6bc0"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "home-order",
+      "text": "英語アプリのホーム（Home.jsx の「コンテンツを選ぶ」）の全11ボタンが、単語・語源・熟語・構文・文法・英作文・基礎長文・長文・リスニング・ディクテーション・英和辞書・自作カード の順に並ぶ",
+      "population": "英語アプリのホームに並ぶ教材のボタン全11個（10個の教材＋自作カード）",
+      "check": "node --test tests/english-home-order.test.mjs",
+      "status": "done",
+      "progress": "11個中11個が指定の順（データのテストと、ブラウザで開いたホームの並び）"
+    },
+    {
+      "id": "old-order-tests",
+      "text": "前の並びを固定していたテスト（readability-ui・basic-reading-screens）を新しい並びに合わせ、通す",
+      "population": "ホームの並びを確かめるテスト2本",
+      "check": "node --test tests/readability-ui.test.mjs tests/basic-reading-screens.test.mjs",
+      "status": "done",
+      "progress": "2本中2本を新しい並びに直して通過"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この変更のコミット",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
