@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { envMs, runWithDeadline, TIMED_OUT_STATUS } from './test-cache/deadline.mjs'
@@ -11,6 +13,14 @@ const testArgs = ['scripts/run-tests.mjs', ...(process.argv.includes('--full') ?
 
 const MINUTE = 60 * 1000
 const LEDGER = path.join(ROOT, 'scripts/content-audit-ledger.mjs')
+const LEDGER_FILE = path.join(ROOT, 'docs/audits/content-audit-ledger.json')
+const ledgerHash = () => (existsSync(LEDGER_FILE) ? createHash('sha256').update(readFileSync(LEDGER_FILE)).digest('hex') : '')
+
+// 台帳を書き直す段のあと、台帳が変わっていたら、台帳を読むテストを流し直す段（変わったテストだけ流れる）。
+// テストは台帳を書き直す前に流れるので、書き直した台帳を読むテスト（件数の固定値など）は確かめられていなかった。
+// 2026-12-10、英作文のテーマ別を14題→21題にしたコミットが、台帳の固定値のテストを落としたまま main に入り、
+// ほかの全セッションの全教材監査が落ちた（requests/2026-12-10-ship-tool-health.json）。
+export const RETEST_AFTER_LEDGER = { command: process.execPath, args: ['scripts/run-tests.mjs'], timeoutMs: 60 * MINUTE }
 
 // 全工程。どの段にも時間切れがある（固まった段を失敗にして、子・孫を止め、順番を手放す。scripts/test-cache/deadline.mjs）。
 // 2026-11-11、テストの段が開始3秒で固まり、7時間そのままだった。時間は、ふだんの長さ（テストは全部流して約30分、check:content は約90秒、ビルドは数秒）の数倍。
@@ -36,7 +46,12 @@ async function main() {
     if (timings.length) console.log(`\n⏱ 全教材監査の時間：${timings.join('・')}・合計 ${elapsed(auditStartedAt)}`)
   })
 
-  for (const { command, args, timeoutMs, quiet } of AUDIT_STEPS) {
+  const steps = [...AUDIT_STEPS]
+  let ledgerBefore = null
+  for (let index = 0; index < steps.length; index++) {
+    const { command, args, timeoutMs, quiet } = steps[index]
+    const writesLedger = args[0] === LEDGER && args.includes('--write')
+    if (writesLedger) ledgerBefore = ledgerHash()
     const shown = `${command === process.execPath ? 'node' : command} ${args.map((arg) => path.relative(ROOT, arg) && !path.relative(ROOT, arg).startsWith('..') && path.isAbsolute(arg) ? path.relative(ROOT, arg) : arg).join(' ')}`
     if (!quiet) console.log(`\n▶ ${shown}`)
     const stepStartedAt = Date.now()
@@ -53,6 +68,10 @@ async function main() {
       // process.exit は呼ばない（Node 25 は終了の途中で固まることがある）。ふつうに終わらせる。
       process.exitCode = timedOut ? TIMED_OUT_STATUS : status
       return
+    }
+    if (writesLedger && ledgerHash() !== ledgerBefore) {
+      console.log('\n▶ 監査台帳が変わったので、台帳を読むテストを流し直す')
+      steps.splice(index + 1, 0, RETEST_AFTER_LEDGER)
     }
   }
 

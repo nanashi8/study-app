@@ -22,18 +22,47 @@ while [ $# -gt 0 ]; do
     *) FILES+=("$1"); shift ;;
   esac
 done
-fail() { echo "❌ $1"; exit 1; }
-[ -n "$MESSAGE" ] || fail "コミットの文（-m）がない"
-[ ${#FILES[@]} -gt 0 ] || fail "写すファイルがない"
-REPO=$(git rev-parse --show-toplevel) || fail "リポジトリの中で動かす"
+REPO=""
+WORK_LOCK=""
+STARTED=$(date +%s)
+# 実行の結果を記録する（scripts/checks/tool-health.mjs。道具の不具合・main の壊れを全セッションに知らせる）。
+record() {
+  local kind="$1" reason="$2" extra="${3:-}"
+  # 使い方の誤りは道具の働きではないので記録しない（テストが道具を呼んでも記録が増えない）。
+  [ "$kind" != usage ] || return 0
+  [ -n "$REPO" ] && [ -f "$REPO/scripts/checks/tool-health.mjs" ] || return 0
+  node "$REPO/scripts/checks/tool-health.mjs" --record "$(node -e 'const [kind, reason, work, log, seconds, extra] = process.argv.slice(1); console.log(JSON.stringify({ kind, reason, work, log, seconds: Number(seconds), ...(extra ? JSON.parse(extra) : {}) }))' "$kind" "$reason" "${WORK:-}" "${LOG:-}" "$(( $(date +%s) - STARTED ))" "$extra")" 2>/dev/null || true
+}
+# 止める。2つ目の引数は終わり方の種類（tool-health.mjs の KINDS。道具の不具合は tool）。
+fail() {
+  local kind="${2:-change}"
+  record "$kind" "$1" "${3:-}"
+  case "$kind" in
+    tool) echo "❌ $1（道具の不具合。自分の変更のせいではない）" ;;
+    main-broken) echo "❌ $1（origin の main だけで落ちる。自分の変更のせいではない）" ;;
+    *) echo "❌ $1" ;;
+  esac
+  exit 1
+}
+[ -n "$MESSAGE" ] || fail "コミットの文（-m）がない" usage
+[ ${#FILES[@]} -gt 0 ] || fail "写すファイルがない" usage
+REPO=$(git rev-parse --show-toplevel) || fail "リポジトリの中で動かす" usage
 WORK=${WORK:-"${TMPDIR:-/tmp}/study-app-ship-$$"}
 CLONE="$WORK/ship-clone"
 LOG="$WORK/ship-audit.log"
-ORIGIN=$(git -C "$REPO" remote get-url origin) || fail "origin がない"
+ORIGIN=$(git -C "$REPO" remote get-url origin) || fail "origin がない" usage
 mkdir -p "$WORK"
+# 同じ作業場所で2つ動くと、互いの clone を消す（2026-12-10、「clone できない」の1回）。2つ目は始めずに止める。
+WORK_LOCK="$WORK/.ship.pid"
+if [ -f "$WORK_LOCK" ] && kill -0 "$(cat "$WORK_LOCK" 2>/dev/null)" 2>/dev/null; then
+  echo "❌ 同じ作業場所（$WORK）で公開の道具がもう動いている（pid $(cat "$WORK_LOCK")）。終わるのを待つか、別の -w を渡す"
+  exit 1
+fi
+echo $$ > "$WORK_LOCK"
+trap '[ "$(cat "$WORK_LOCK" 2>/dev/null)" = "$$" ] && rm -f "$WORK_LOCK"' EXIT
 # 作業ツリーにも手元の HEAD にもない名前は打ちまちがい（zsh で変数に入れたファイルの並びが1つの名前で渡った、など）。
 for file in "${FILES[@]}"; do
-  [ -e "$REPO/$file" ] || git -C "$REPO" cat-file -e "HEAD:$file" 2>/dev/null || fail "ファイルが見つからない：$file"
+  [ -e "$REPO/$file" ] || git -C "$REPO" cat-file -e "HEAD:$file" 2>/dev/null || fail "ファイルが見つからない：$file" usage
 done
 cleanup() { [ "$KEEP" = 1 ] || rm -rf "$CLONE"; }
 
@@ -74,13 +103,28 @@ overlay() {
     fi
   done
   rm -f "$candidate"
-  [ "$found" = 1 ] || { rm -f "$best"; fail "$file は手元にない新しいファイルなのに、origin に別の中身で入っている"; }
+  [ "$found" = 1 ] || { rm -f "$best"; fail "$file は手元にない新しいファイルなのに、origin に別の中身で入っている" conflict; }
   local merged
   merged=$(mktemp)
   cp "$REPO/$file" "$merged"
   if ! git merge-file -q "$merged" "$best" "$file"; then
-    rm -f "$best" "$merged"
-    fail "$file は作業ツリーと origin の両方で同じ所が変わっていて重ならない。作業ツリーをそろえてから流す"
+    # 違いの行数がいちばん少ない版が元とは限らない。clone から push していると手元の HEAD は古いまま残り、書き直したファイルは
+    # 古い HEAD の版のほうが行数で近く見えることがある（2026-12-10、自分が push した版の上に書いた変更が、古い HEAD を元にして
+    # ぶつかったと止まった）。この道具が前に公開した版（tool-health.mjs の記録）が origin の履歴にあれば、それを元にして重ね直す。
+    local shipped retried=0
+    for shipped in $(node "$REPO/scripts/checks/tool-health.mjs" --shipped "$file" 2>/dev/null); do
+      for sha in $(git log --format=%H -n 40 HEAD -- "$file"); do
+        [ "$(git rev-parse -q --verify "$sha:$file" 2>/dev/null)" = "$shipped" ] || continue
+        git show "$sha:$file" > "$best"
+        cp "$REPO/$file" "$merged"
+        if git merge-file -q "$merged" "$best" "$file"; then retried=1; break 2; fi
+      done
+    done
+    if [ "$retried" = 0 ]; then
+      rm -f "$best" "$merged"
+      fail "$file は作業ツリーと origin の両方で同じ所が変わっていて重ならない。作業ツリーをそろえてから流す" conflict
+    fi
+    echo "  $file は、前に公開した版を元にして重ねた"
   fi
   cmp -s "$merged" "$REPO/$file" || echo "  $file は origin でも変わっていたので、3方向で重ねた"
   cp "$merged" "$file"
@@ -88,42 +132,82 @@ overlay() {
 }
 
 prepare() {
-  # やり直しのときは clone の中にいる。消す前に外へ出る（消したフォルダの中では clone を作れない。2026-12-10）。
-  cd "$REPO" || fail "作業ツリーへ戻れない"
+  # clone の外（作業ツリー）から作る（clone の中で clone を消すと作れない。2026-12-10）。
+  cd "$REPO" || fail "作業ツリーへ戻れない" tool
   rm -rf "$CLONE"
-  git clone -q "$ORIGIN" "$CLONE" || fail "clone できない"
-  cd "$CLONE" || fail "clone へ移れない"
+  git clone -q "$ORIGIN" "$CLONE" || fail "clone できない" tool
+  cd "$CLONE" || fail "clone へ移れない" tool
+  overlay_all
+  npm ci --silent >> "$LOG" 2>&1 || fail "npm ci が通らない（$LOG）" tool
+}
+
+overlay_all() {
   for file in "${FILES[@]}"; do overlay "$file"; done
-  [ -n "$(git status --short)" ] || fail "写しても origin/main と同じ（変更がない）"
+  [ -n "$(git status --short)" ] || fail "写しても origin/main と同じ（変更がない）" usage
   echo "▶ $(git log --oneline -1) の上に ${#FILES[@]} ファイルを写した"
-  npm ci --silent >> "$LOG" 2>&1 || fail "npm ci が通らない（$LOG）"
+}
+
+# やり直し：clone を消して作り直さず、同じ clone を origin の最新にそろえて写し直す（npm ci は依存が変わったときだけ）。
+# 前は clone を消して作り直していて、clone の中で消して止まる不具合（2026-12-10 に9回）と、毎回の clone・npm ci の時間があった。
+refresh() {
+  cd "$CLONE" 2>/dev/null || { prepare; return; }
+  local lock_before
+  lock_before=$(git rev-parse -q --verify origin/main:package-lock.json 2>/dev/null)
+  git fetch -q origin main || fail "origin を取りこめない" tool
+  git reset -q --hard origin/main || fail "clone を origin の最新にそろえられない" tool
+  git clean -q -fd || fail "clone の余分なファイルを消せない" tool
+  overlay_all
+  if [ "$(git rev-parse -q --verify HEAD:package-lock.json)" != "$lock_before" ]; then
+    npm ci --silent >> "$LOG" 2>&1 || fail "npm ci が通らない（$LOG）" tool
+  fi
 }
 
 audit() {
   echo "▶ 全教材監査（記録 $LOG）"
-  npm run audit:all-content >> "$LOG" 2>&1
+  local part="$WORK/ship-audit-this-run.log"
+  npm run audit:all-content > "$part" 2>&1
   local code=$?
-  echo "audit exit $code" >> "$LOG"
-  grep -E "^テスト [0-9]+ ファイルのうち|⏱ 全教材監査の時間" "$LOG" | tail -2
-  [ $code -eq 0 ] || fail "全教材監査が通らない（exit $code、$LOG の ✖ と ❌ を見る）"
+  echo "audit exit $code" >> "$part"
+  cat "$part" >> "$LOG"
+  grep -E "^テスト [0-9]+ ファイルのうち|⏱ 全教材監査の時間" "$part" | tail -2
+  [ $code -eq 0 ] && return 0
+  # 落ちたものが、写す前の origin/main だけでも落ちるか（main の壊れ）、固まったか（道具の不具合）を見分ける。
+  echo "▶ 落ちたものを、写す前の origin/main で流し直して見分ける"
+  local verdict
+  verdict=$(node "$CLONE/scripts/checks/tool-health.mjs" --origin-check "$part" 2>>"$LOG" | tail -1)
+  local kind
+  kind=$(node -e 'try { console.log(JSON.parse(process.argv[1]).verdict) } catch { console.log("unknown") }' "$verdict")
+  local extra
+  extra=$(node -e 'try { const v = JSON.parse(process.argv[1]); console.log(JSON.stringify({ failed: v.failed, origin: process.argv[2] })) } catch { console.log("{}") }' "$verdict" "$(git rev-parse HEAD)")
+  case "$kind" in
+    main-broken) fail "全教材監査が通らない：origin/main（$(git log --oneline -1 | cut -c1-60)）でも同じものが落ちる（$LOG）" main-broken "$extra" ;;
+    tool) fail "全教材監査が通らない：監査の中で道具が固まった・止まった（$LOG）" tool "$extra" ;;
+    *) fail "全教材監査が通らない（exit $code、$LOG の ✖ と ❌ を見る）" change "$extra" ;;
+  esac
 }
 
 commit() {
   local paths=("${FILES[@]}" docs/audits/content-audit-ledger.json)
   local others
   others=$(git status --short --untracked-files=all | awk '{print $2}' | grep -v -x -F -f <(printf '%s\n' "${paths[@]}") || true)
-  [ -z "$others" ] || fail "監査が渡していないファイルを変えた：$others"
+  [ -z "$others" ] || fail "監査が渡していないファイルを変えた：$others" tool
   git add -A -- "${paths[@]}" 2>/dev/null
-  git commit -q -m "$MESSAGE
+  if ! git commit -q -m "$MESSAGE
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- "${paths[@]}" || fail "commit の前の確認が通らない"
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- "${paths[@]}" > "$WORK/ship-commit.log" 2>&1; then
+    cat "$WORK/ship-commit.log"
+    # 確かめのコマンドが固まって止められたのは道具の不具合（順番待ちは数えない。deadline.mjs）。
+    if grep -q "固まった" "$WORK/ship-commit.log"; then fail "commit の前の確認が固まった（$WORK/ship-commit.log）" tool; fi
+    fail "commit の前の確認が通らない（$WORK/ship-commit.log）"
+  fi
+  cat "$WORK/ship-commit.log"
   echo "▶ commit $(git log --oneline -1)"
 }
 
 # push する。待つ間に origin が進んだら、進んだ分が依頼台帳と文書だけなら載せ直して push し直し、
 # 中身が変わっていたら clone を作り直して全教材監査からやり直す（台帳が中身と合わなくなるので）。
 for attempt in 1 2 3; do
-  prepare
+  if [ "$attempt" = 1 ]; then prepare; else refresh; fi
   audit
   commit
   for try in 1 2 3 4 5; do
@@ -131,7 +215,7 @@ for attempt in 1 2 3; do
     changed=$(git diff --name-only HEAD...origin/main)
     if [ -n "$changed" ]; then
       if echo "$changed" | grep -q -v -E '^(requests/.*\.json|docs/.*\.md)$'; then
-        echo "▶ 待つ間に origin の中身が変わった（$(echo "$changed" | head -3 | tr '\n' ' ')…）。監査からやり直す"
+        echo "▶ 待つ間に origin の中身が変わった（$(echo "$changed" | head -3 | tr '\n' ' ')…）。origin の最新に写し直して監査からやり直す"
         continue 2
       fi
       git rebase -q origin/main || { git rebase --abort; continue 2; }
@@ -144,17 +228,20 @@ for attempt in 1 2 3; do
       for wait in $(seq 1 90); do
         runs=$(gh run list --branch main --limit 10 --json headSha,status,conclusion,name --jq "[.[] | select(.headSha == \"$SHA\")]" 2>/dev/null || echo '[]')
         if [ "$runs" != "[]" ] && ! echo "$runs" | grep -q -E '"status":"(in_progress|queued|waiting|requested|pending)"'; then
-          if echo "$runs" | grep -q -E '"conclusion":"(failure|cancelled|timed_out)"'; then cleanup; fail "公開の処理が失敗した：$runs"; fi
+          if echo "$runs" | grep -q -E '"conclusion":"(failure|cancelled|timed_out)"'; then cleanup; fail "公開の処理が失敗した：$runs" deploy; fi
           cleanup
+          # 公開したファイルの中身（blob）も記録する。次にこの上で書いた変更を重ねるときの元に使う（overlay）。
+          shipped=$(for file in "${FILES[@]}"; do blob=$(git rev-parse -q --verify "HEAD:$file" 2>/dev/null) && printf '%s\t%s\n' "$file" "$blob"; done | node -e 'let t = ""; process.stdin.on("data", (c) => { t += c }).on("end", () => console.log(JSON.stringify(Object.fromEntries(t.trim().split("\n").filter(Boolean).map((l) => l.split("\t"))))))')
+          record success "公開まで通った" "{\"sha\":\"$SHA\",\"attempts\":$attempt,\"shipped\":$shipped}"
           echo "✅ 公開まで通った（$SHA）"
           exit 0
         fi
         sleep 10
       done
       cleanup
-      fail "push したが、公開の処理が15分で終わらない（$SHA）"
+      fail "push したが、公開の処理が15分で終わらない（$SHA）" deploy
     fi
     echo "▶ push が断られた（$try 回目）。載せ直す"
   done
 done
-fail "3回やり直しても push できない"
+fail "3回やり直しても push できない（ほかのセッションの push が続いた）" tool

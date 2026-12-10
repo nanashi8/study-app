@@ -153,5 +153,6 @@ test('A：全教材監査は最初に順番を取らず、テスト以外の段�
   assert.equal(AUDIT_STEPS.length, 7)
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)])
   const lockers = walk('scripts').filter((file) => /\.m?js$/.test(file) && /acquireTestLock\(/.test(readFileSync(file, 'utf8'))).sort()
-  assert.deepEqual(lockers, ['scripts/run-tests.mjs', 'scripts/test-cache/lock.mjs', 'scripts/test-cache/preload.mjs'])
+  // tool-health.mjs は、公開の道具の監査が落ちたあと、落ちた重いテストを origin/main で流し直すときだけ取る（監査の段ではない）。
+  assert.deepEqual(lockers, ['scripts/checks/tool-health.mjs', 'scripts/run-tests.mjs', 'scripts/test-cache/lock.mjs', 'scripts/test-cache/preload.mjs'])
 })
