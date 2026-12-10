@@ -314,6 +314,7 @@ function freshNavigationState(screen) {
 
 export const createInitialLearningState = () => ({
   srs: {}, // wordId -> { box, correct, wrong, due, last }
+  spellingSrs: {}, // 英単語・熟語のスペルのテストの記録（id は srs と同じ。意味のテストと別に数える）
   etymologySrs: {}, // 旧語源専用SRS。既存の保存・同期データを読み戻す互換用。
   kotenSrs: {}, // 古文単語の wordId -> { box, ... }（英単語と別管理。idが衝突しないよう分離）
   kotenGrammarSrs: {}, // 古典文法の grammarId -> { box, ... }
@@ -656,6 +657,7 @@ export function progressStateFromPayload(payload = {}) {
   )
   return {
     srs: payload.srs ?? {},
+    spellingSrs: isPlainRecord(payload.spellingSrs) ? payload.spellingSrs : {},
     etymologySrs: payload.etymologySrs ?? {},
     kotenSrs: payload.kotenSrs ?? {},
     kotenGrammarSrs: payload.kotenGrammarSrs ?? {},
@@ -865,6 +867,23 @@ export const useStore = create(
         return receipt
       },
 
+      // スペルのテスト（つづりの並び替え）の答え。意味のテストの記録（srs）と別の欄に残す。
+      reviewSpelling: (itemId, result, skillHint = null) => {
+        if (!itemId) return null
+        let receipt = null
+        set((st) => {
+          const recorded = recordReviewState(st, {
+            field: 'spellingSrs',
+            itemId,
+            result,
+            skill: learningSkillForItem(itemId, skillHint),
+          })
+          receipt = recorded.receipt
+          return recorded.patch
+        })
+        return receipt
+      },
+
       // 前へ戻って答えを選び直したとき。その問題を答える前の記録へ戻してから新しい答えだけを記録し、
       // 正解数も入れ替える（回答数・学習時間は最初の回答のまま）。同じ問題を二重に数えない。
       reviseReview: (receipt, result) => {
@@ -1067,6 +1086,7 @@ export const useStore = create(
             customCards: st.customCards.filter((card) => !cards.has(card.id)),
             vocabHistory: st.vocabHistory.filter((id) => !words.has(id)),
             srs: dropReviewRecords(st.srs, [...words]),
+            spellingSrs: dropReviewRecords(st.spellingSrs, [...words]),
             customCardSrs: dropReviewRecords(st.customCardSrs, [...cards]),
             contentQuizResults: dropQuizResults(st.contentQuizResults, CUSTOM_CARD_QUIZ_DOMAIN, [...cards]),
             learningNotebook,
@@ -1126,6 +1146,7 @@ export const useStore = create(
             return {
               customWords: nextList,
               srs: mergeReviewRecords(st.srs, targetId, sources),
+              spellingSrs: mergeReviewRecords(st.spellingSrs, targetId, sources),
               vocabHistory: mergeHistoryIds(st.vocabHistory, targetId, sources),
               learningNotebook,
             }

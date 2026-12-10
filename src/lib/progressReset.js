@@ -18,6 +18,7 @@ export const PROGRESS_RESET_GROUPS = Object.freeze([
     '英単語・語源・古典・漢文・社会・理科・自作カードの復習記録と予定',
     [
       'srs',
+      'spellingSrs',
       'etymologySrs',
       'kotenSrs',
       'kotenGrammarSrs',

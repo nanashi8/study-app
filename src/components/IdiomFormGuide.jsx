@@ -1,3 +1,4 @@
+import { spellingQuizParams } from '../lib/spellingQuiz.js'
 import { useStore } from '../store/useStore.js'
 import {
   idiomBelongsToFormFamily,
@@ -19,9 +20,10 @@ export function IdiomFormGuide({ item, familyId = null, returnTo = null, navigat
 
   const ids = family.memberIds
   const title = `${family.title}（${family.count}件）`
-  const open = (screen) => (event) => {
+  const open = (screen, extra = {}) => (event) => {
     event.stopPropagation()
     navigate(screen, {
+      ...extra,
       source: { type: 'phraseList', ids },
       title,
       mode: screen === 'phraseStudy' ? 'study' : 'quiz',
@@ -57,9 +59,10 @@ export function IdiomFormGuide({ item, familyId = null, returnTo = null, navigat
           </div>
         ))}
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        <Button size="sm" variant="secondary" onClick={open('phraseStudy')}>この形を暗記</Button>
-        <Button size="sm" onClick={open('phraseQuiz')}>この形をテスト</Button>
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        <Button size="sm" variant="secondary" onClick={open('phraseStudy')} aria-label="この形を暗記">暗記</Button>
+        <Button size="sm" onClick={open('phraseQuiz')} aria-label="この形の意味をテスト">意味テスト</Button>
+        <Button size="sm" onClick={open('phraseQuiz', spellingQuizParams())} aria-label="この形のスペルをテスト" data-spelling-quiz-entry>スペルテスト</Button>
       </div>
     </section>
   )

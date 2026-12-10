@@ -71,6 +71,8 @@ export function progressStateFromCloud(data = {}, current = useStore.getState())
   )
   return {
     srs: data.srs ?? {},
+    // 古いクラウド保存にこの項目が無い場合、端末で残したスペルのテストの記録を消さない。
+    spellingSrs: data.spellingSrs ?? current.spellingSrs ?? {},
     etymologySrs: data.etymologySrs ?? {},
     kotenSrs: data.kotenSrs ?? {},
     kotenGrammarSrs: data.kotenGrammarSrs ?? {},

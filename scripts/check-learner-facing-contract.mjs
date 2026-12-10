@@ -490,7 +490,8 @@ if (resetGroupIds.join(',') !== ALL_PROGRESS_RESET_GROUP_IDS.join(',')) {
 if (PROGRESS_RESET_GROUPS.length !== 7) {
   errors.push(`履歴リセットが7分類ではない: ${PROGRESS_RESET_GROUPS.length}`)
 }
-if (RESETTABLE_PROGRESS_FIELDS.length !== 50 || RESET_PRESERVED_PROGRESS_FIELDS.length !== 3) {
+// 2026-12-11、英単語・熟語のスペルのテストの記録（spellingSrs）で対象が 51（requests/2026-12-11-vocab-test-meaning-spelling.json）。
+if (RESETTABLE_PROGRESS_FIELDS.length !== 51 || RESET_PRESERVED_PROGRESS_FIELDS.length !== 3) {
   errors.push(`履歴リセットの対象数が不一致: 対象${RESETTABLE_PROGRESS_FIELDS.length}・保持${RESET_PRESERVED_PROGRESS_FIELDS.length}`)
 }
 if (new Set(coveredProgressFields).size !== coveredProgressFields.length) {

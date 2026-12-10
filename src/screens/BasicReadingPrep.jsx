@@ -1,3 +1,4 @@
+import { spellingQuizParams, withSpellingStatus } from '../lib/spellingQuiz.js'
 import { useMemo, useState } from 'react'
 import { useScreenParam, useStore } from '../store/useStore.js'
 import {
@@ -62,13 +63,15 @@ export function BasicReadingPrepPanel({ onRead, scrollToTop }) {
     else groups.push({ phase: getReadingRulePhase(use.rule.phase), uses: [use] })
     return groups
   }, [])
-  const wordStatus = summarizeSrsItems(wordIds, srs)
-  const phraseStatus = summarizeSrsItems(phrases, srs)
+  const spellingSrs = useStore((state) => state.spellingSrs)
+  const wordStatus = withSpellingStatus(summarizeSrsItems(wordIds, srs), wordIds, spellingSrs, summarizeSrsItems)
+  const phraseStatus = withSpellingStatus(summarizeSrsItems(phrases, srs), phrases, spellingSrs, summarizeSrsItems)
   const returnTo = { screen: 'basicReadingPrep', params: { passageId } }
   const continueTo = { ...returnTo, label: '読解の準備に戻る' }
 
-  const studyWords = (asQuiz = false) =>
+  const studyWords = (asQuiz = false, spelling = false) =>
     navigate(asQuiz ? 'vocabQuiz' : 'vocabStudy', {
+      ...(asQuiz && spelling ? spellingQuizParams() : {}),
       source: { type: 'deck', ids: wordIds },
       size: wordIds.length,
       title: `${passage.titleJa}・英検${level.label}の単語`,
@@ -77,8 +80,9 @@ export function BasicReadingPrepPanel({ onRead, scrollToTop }) {
       returnTo,
     })
 
-  const studyPhrases = (asQuiz = false, items = phrases) =>
+  const studyPhrases = (asQuiz = false, items = phrases, spelling = false) =>
     navigate(asQuiz ? 'phraseQuiz' : 'phraseStudy', {
+      ...(asQuiz && spelling ? spellingQuizParams() : {}),
       source: { type: 'customPhrase', items },
       size: items.length,
       title: `${passage.titleJa}・熟語と表現`,
@@ -215,8 +219,10 @@ export function BasicReadingPrepPanel({ onRead, scrollToTop }) {
           studyAriaLabel={`${passage.titleJa}の単語を暗記`}
           onStudy={() => studyWords(false)}
           quizDisabled={!words.length}
-          quizAriaLabel={`${passage.titleJa}の単語をテスト`}
+          quizAriaLabel={`${passage.titleJa}の単語の意味をテスト`}
           onQuiz={() => studyWords(true)}
+          spellingQuizAriaLabel={`${passage.titleJa}の単語のスペルをテスト`}
+          onSpellingQuiz={() => studyWords(true, true)}
           catalogLabel="一覧を確認"
           catalogAriaLabel={`${passage.titleJa}の単語を一覧で確認する`}
           catalogDisabled={!words.length}
@@ -236,8 +242,10 @@ export function BasicReadingPrepPanel({ onRead, scrollToTop }) {
           studyAriaLabel={`${passage.titleJa}の熟語・表現を暗記`}
           onStudy={() => studyPhrases(false)}
           quizDisabled={!phrases.length}
-          quizAriaLabel={`${passage.titleJa}の熟語・表現をテスト`}
+          quizAriaLabel={`${passage.titleJa}の熟語・表現の意味をテスト`}
           onQuiz={() => studyPhrases(true)}
+          spellingQuizAriaLabel={`${passage.titleJa}の熟語・表現のスペルをテスト`}
+          onSpellingQuiz={() => studyPhrases(true, undefined, true)}
           catalogLabel="一覧を確認"
           catalogAriaLabel={`${passage.titleJa}の熟語・表現を一覧で確認する`}
           catalogDisabled={!phrases.length}

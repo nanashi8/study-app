@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { spellingQuizParams, withSpellingStatus } from '../lib/spellingQuiz.js'
 import { useStore } from '../store/useStore.js'
 import { catalogReturnState, readCatalogReturnState } from '../lib/catalogReturnState.js'
 import { recallCatalog } from '../lib/catalogMemory.js'
@@ -496,8 +497,8 @@ function VocabularyCatalog({
 }
 
 // 旧「デッキ」URLから来た保存済み履歴も壊さず、学習者には級内の10分野を見せる。
-function FieldCard({ field, level, srs, onStudy, onQuiz, onCatalog }) {
-  const status = summarizeVocabularySrsItems(field.wordIds, srs)
+function FieldCard({ field, level, srs, spellingSrs, onStudy, onQuiz, onSpellingQuiz, onCatalog }) {
+  const status = withSpellingStatus(summarizeVocabularySrsItems(field.wordIds, srs), field.wordIds, spellingSrs)
   const progress = wordProgress(field.wordIds.map(getWord).filter(Boolean), srs)
   // 読み上げ名も同じ注記から作り、見えている案内と食い違わせない。
   const note = progress.due > 0
@@ -521,8 +522,10 @@ function FieldCard({ field, level, srs, onStudy, onQuiz, onCatalog }) {
       studyDisabled={!progress.total}
       studyAriaLabel={`${field.field}を暗記。${note}`}
       onStudy={onStudy}
-      quizAriaLabel={`${field.field}の単語をテスト`}
+      quizAriaLabel={`${field.field}の単語の意味をテスト`}
       onQuiz={onQuiz}
+      spellingQuizAriaLabel={`${field.field}の単語のスペルをテスト`}
+      onSpellingQuiz={onSpellingQuiz}
       catalogLabel="一覧を確認"
       catalogAriaLabel={`英検${level.label}の${field.field}を一覧で確認する`}
       onCatalog={onCatalog}
@@ -533,6 +536,7 @@ function FieldCard({ field, level, srs, onStudy, onQuiz, onCatalog }) {
 export function VocabDecksScreen() {
   const navigate = useStore((state) => state.navigate)
   const srs = useStore((state) => state.srs)
+  const spellingSrs = useStore((state) => state.spellingSrs)
   const review = useStore((state) => state.review)
   const params = useStore((state) => state.params)
   const replaceParams = useStore((state) => state.replaceParams)
@@ -563,10 +567,11 @@ export function VocabDecksScreen() {
     setView('list')
   }
 
-  const open = (field, quiz = false) => navigate(quiz ? 'vocabQuiz' : 'vocabStudy', {
+  const open = (field, quiz = false, spelling = false) => navigate(quiz ? 'vocabQuiz' : 'vocabStudy', {
     source: { type: 'levelField', levelId, field: field.fieldId },
     title: `英検${level.label}・${field.field}`,
     ...(quiz ? {} : { mode: 'study' }),
+    ...(quiz && spelling ? spellingQuizParams() : {}),
     returnTo: { screen: 'vocabDecks', params: { levelId } },
   })
   // 一覧から語の詳細へ移る前に、一覧の見え方をこの画面の params へ残す。
@@ -664,8 +669,10 @@ export function VocabDecksScreen() {
             field={field}
             level={level}
             srs={srs}
+            spellingSrs={spellingSrs}
             onStudy={() => open(field)}
             onQuiz={() => open(field, true)}
+            onSpellingQuiz={() => open(field, true, true)}
             onCatalog={() => showList(field.fieldId)}
           />
         ))}

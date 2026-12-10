@@ -61,7 +61,11 @@ export function SessionResultScreen() {
   const goHome = useStore((state) => state.goHome)
   const stats = useStore((state) => state.stats)
   const settings = useContentSettings()
-  const srs = useStore((state) => state.srs)
+  const meaningSrs = useStore((state) => state.srs)
+  const spellingSrs = useStore((state) => state.spellingSrs)
+  // スペルのテストの回は、続きの数をスペルの記録で数える（意味の記録とは別）。
+  const isSpelling = params.quizType === 'spelling'
+  const srs = isSpelling ? spellingSrs : meaningSrs
   const learningAnalytics = useStore((state) => state.learningAnalytics)
   const skillStats = useStore((state) => state.skillStats)
   const streak = stats.streak
@@ -236,6 +240,7 @@ export function SessionResultScreen() {
       title,
       mode,
       engine,
+      ...(isSpelling ? { quizType: 'spelling' } : {}),
       replayScreen: params.replayScreen,
       size: params.size,
       continueTo: params.continueTo,
@@ -434,7 +439,7 @@ export function SessionResultScreen() {
       <div className="absolute right-3 top-3 z-20"><SpeechSettingsButton compact /></div>
       <div className="text-6xl animate-float">{message.emoji}</div>
       <h1 className="font-display text-2xl font-extrabold text-ink">{message.text}</h1>
-      <p className="-mt-3 text-sm font-bold text-ink/45">{title}・{mode === 'quiz' ? 'テスト' : '暗記'}</p>
+      <p className="-mt-3 text-sm font-bold text-ink/45">{title}・{mode === 'quiz' ? (isSpelling ? 'スペルのテスト' : isVocabResult || isPhrase ? '意味のテスト' : 'テスト') : '暗記'}</p>
       <ProgressRing value={accuracy} size={150} stroke={14} color={message.color}>
         <span className="font-display text-4xl font-extrabold text-ink">{percent}%</span>
         <span className="text-xs font-bold text-ink/45">{correct}/{total} 正解</span>

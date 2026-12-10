@@ -1,3 +1,4 @@
+import { spellingQuizParams } from '../lib/spellingQuiz.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { useScreenParam, useStore } from '../store/useStore.js'
@@ -210,10 +211,12 @@ function useStartStudy(subject, returnParams) {
       const ids = group.words.map((word) => word.id)
       if (!ids.length) return
       // 枚数はカード上部の「1回のカード数」に任せる。ここで頭打ちにしない。
+      // mode は study（暗記）・quiz（意味のテスト）・spelling（スペルのテスト）。
       navigate(mode === 'study' ? 'vocabStudy' : 'vocabQuiz', {
         source: { type: 'mylist', ids },
         title,
-        mode,
+        mode: mode === 'study' ? 'study' : 'quiz',
+        ...(mode === 'spelling' ? spellingQuizParams() : {}),
         returnTo,
       })
       return

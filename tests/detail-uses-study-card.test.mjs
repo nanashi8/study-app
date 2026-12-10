@@ -93,13 +93,13 @@ test('熟語・構文の暗記カードと、詳細を出す全か所が同じ�
   ]) {
     assert.match(read(file), /<PhraseDetailSheet\b/, `${file} が熟語の詳細を PhraseDetailSheet で出さない`)
   }
-  // 熟語・構文の成り立ちの見出しを描く所は、カードの部品とテストの答え合わせ（PhraseQuiz）だけ。
+  // 熟語・構文の成り立ちの見出しを描く所は、カードの部品とテストの答え合わせ（意味の PhraseQuiz・スペルの SpellingQuiz）だけ。
   // 英和辞書の行の中や読解の準備のシートに、別のレイアウトの詳細を残さない。
   const owners = sourceFiles('src/')
     .filter((file) => !file.startsWith('src/data/'))
     .filter((file) => /kind === 'syntax' \? 'この文のポイント' : '成り立ち'/.test(read(file)))
     .sort()
-  assert.deepEqual(owners, ['src/components/PhraseStudyCard.jsx', 'src/screens/PhraseQuiz.jsx'])
+  assert.deepEqual(owners, ['src/components/PhraseStudyCard.jsx', 'src/screens/PhraseQuiz.jsx', 'src/screens/SpellingQuiz.jsx'])
   // 英和辞書の熟語の行は、その場で開く別の詳細を持たない。
   const search = read('src/screens/VocabSearch.jsx')
   assert.ok(!search.includes('SyntaxFamilyGuide'), '英和辞書の行に熟語の詳細が残っている')

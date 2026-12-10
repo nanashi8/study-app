@@ -375,10 +375,17 @@ function studyScreens() {
     const file = componentFile.get(match[2])
     if (file) screensOf.set(file, [...(screensOf.get(file) ?? []), match[1]])
   }
+  // ほかの画面の中で開く画面ファイル。英単語・熟語のスペルのテスト（SpellingQuiz.jsx）は、vocabQuiz・phraseQuiz が
+  // params.quizType で開く（2026-12-11、requests/2026-12-11-vocab-test-meaning-spelling.json）。
+  for (const [file, hosts] of Object.entries(HOSTED_SCREEN_FILES)) screensOf.set(file, hosts)
   return readdirSync(new URL('../src/screens/', import.meta.url))
     .filter((file) => file.endsWith('.jsx') && /<SessionCounter\b/.test(read(`src/screens/${file}`)))
     .flatMap((file) => (screensOf.get(file.replace(/\.jsx$/, '')) ?? [undefined]).map((screen) => ({ file, screen })))
 }
+
+const HOSTED_SCREEN_FILES = Object.freeze({ SpellingQuiz: ['vocabQuiz', 'phraseQuiz'] })
+// 画面名ごとに1つ（同じ画面名を持つ2つのファイルは、画面の数では1つに数える）。
+const uniqueStudyScreens = () => [...new Map(studyScreens().map((entry) => [entry.screen, entry])).values()]
 
 let vite
 let modules
@@ -419,8 +426,10 @@ const renderDock = (patch) => withInitialState(patch, () => renderToStaticMarkup
 
 test('出題を全29画面に出す：暗記・テストのどの画面にも下部の「出題」があり、英単語はすべての出題元で出す', () => {
   const screens = studyScreens()
-  assert.equal(screens.length, 29)
-  assert.deepEqual([...modules.mix.STUDY_MIX_SCREENS].sort(), screens.map(({ screen }) => screen).sort())
+  // スペルのテスト（SpellingQuiz.jsx）は vocabQuiz・phraseQuiz の中で開くので、画面は 29 のまま、ファイルは 2 つ多い。
+  assert.equal(uniqueStudyScreens().length, 29)
+  assert.equal(screens.length, 31)
+  assert.deepEqual([...modules.mix.STUDY_MIX_SCREENS].sort(), uniqueStudyScreens().map(({ screen }) => screen).sort())
   for (const { file, screen } of screens) {
     const source = read(`src/screens/${file}`)
     // 問題を組むたびに、いまの教材の出題バランスを読む。
@@ -714,7 +723,7 @@ test('先の問題を組み直す：バーを動かすと、全29画面で表示
 
 test('出題バランスを教材の設定に並べる：30画面を開く教材の設定にどれも出題バランスがある', () => {
   const settingsOf = (screen) => APP_MENU_CONTENT_ITEMS.find((item) => item.screen === screen)?.settings ?? []
-  const screens = studyScreens().map(({ screen }) => screen)
+  const screens = uniqueStudyScreens().map(({ screen }) => screen)
   const owners = new Set()
   for (const screen of screens) {
     const owner = Object.entries(SCOPE_SCREENS).find(([, list]) => list.includes(screen))?.[0]

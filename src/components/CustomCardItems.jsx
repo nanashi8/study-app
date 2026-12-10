@@ -1,3 +1,4 @@
+import { withSpellingStatus } from '../lib/spellingQuiz.js'
 import { useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { getLevel, levelChipText } from '../data/levels.js'
@@ -219,7 +220,7 @@ export function categoryCaption(category) {
 }
 
 /** 暗記・テストの1行（英単語のカードか、ほかのカード）。 */
-function StudyRow({ label, count, unit, status, units, onStudy, onQuiz, quizDisabled, quizNote, kind }) {
+function StudyRow({ label, count, unit, status, units, onStudy, onQuiz, onSpellingQuiz, quizDisabled, quizNote, kind }) {
   return (
     <div className="rounded-xl bg-slate-50 p-2.5" data-custom-study-row={kind}>
       <div className="flex items-baseline justify-between gap-2">
@@ -227,13 +228,19 @@ function StudyRow({ label, count, unit, status, units, onStudy, onQuiz, quizDisa
         <span className="text-xs font-extrabold tabular-nums text-ink/45">{`${count}${unit}`}</span>
       </div>
       <LearningStatusBars progress={status} className="mt-2" compact units={units} />
-      <div className="mt-2 grid grid-cols-2 gap-2">
+      <div className={cx('mt-2 grid gap-2', onSpellingQuiz ? 'grid-cols-3' : 'grid-cols-2')}>
         <Button size="sm" onClick={onStudy} data-custom-study={kind}>
           <Book size={16} /> 暗記
         </Button>
         <Button size="sm" variant="secondary" onClick={onQuiz} disabled={quizDisabled} data-custom-quiz={kind}>
-          <Cards size={16} /> テスト
+          {onSpellingQuiz ? '意味テスト' : <><Cards size={16} /> テスト</>}
         </Button>
+        {/* 英単語のカードは、意味とスペルの2つのテスト。 */}
+        {onSpellingQuiz && (
+          <Button size="sm" variant="secondary" onClick={onSpellingQuiz} disabled={quizDisabled} data-custom-spelling-quiz={kind} data-spelling-quiz-entry>
+            スペルテスト
+          </Button>
+        )}
       </div>
       {quizNote && <p className="mt-1.5 text-[11px] font-bold leading-relaxed text-ink/45">{quizNote}</p>}
     </div>
@@ -247,6 +254,7 @@ function StudyRow({ label, count, unit, status, units, onStudy, onQuiz, quizDisa
 export function CustomCategoryBlock({ group, onStudy, onOpen, onCreate, onPhoto, onSettings }) {
   const { category, words, cards } = group
   const srs = useStore((state) => state.srs)
+  const spellingSrs = useStore((state) => state.spellingSrs)
   const cardSrs = useStore((state) => state.customCardSrs)
   const total = words.length + cards.length
   const quizzable = quizzableCustomCardIds(cards.map((card) => card.id))
@@ -291,10 +299,11 @@ export function CustomCategoryBlock({ group, onStudy, onOpen, onCreate, onPhoto,
               label="英単語のカード"
               count={words.length}
               unit="語"
-              status={summarizeVocabularySrsItems(words, srs)}
+              status={withSpellingStatus(summarizeVocabularySrsItems(words, srs), words, spellingSrs)}
               units={{ learning: '語', quiz: '問' }}
               onStudy={() => onStudy(group, 'word', 'study')}
               onQuiz={() => onStudy(group, 'word', 'quiz')}
+              onSpellingQuiz={() => onStudy(group, 'word', 'spelling')}
             />
           )}
           {cards.length > 0 && (

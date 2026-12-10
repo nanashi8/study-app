@@ -52,6 +52,7 @@ const isRecord = (value) =>
 // 項目追加時に各経路へ手書きで転記すると購読漏れが起きるため、ここを唯一の一覧にする。
 export const PERSISTED_PROGRESS_FIELDS = Object.freeze([
   'srs',
+  'spellingSrs',
   'etymologySrs',
   'kotenSrs',
   'kotenGrammarSrs',
@@ -171,6 +172,7 @@ export function decodeProgress(code) {
 
   const recordFields = [
     'srs',
+    'spellingSrs',
     'etymologySrs',
     'kotenSrs',
     'kotenGrammarSrs',

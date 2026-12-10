@@ -1,3 +1,4 @@
+import { spellingQuizParams } from '../lib/spellingQuiz.js'
 import { useStore } from '../store/useStore.js'
 import { getPassage } from '../data/passages.js'
 import { getWord } from '../data/vocab.js'
@@ -44,12 +45,15 @@ export function ReadingSummaryScreen() {
           <div className="text-4xl">🎯</div>
           <h2 className="mt-1 font-display text-lg font-extrabold text-ink">この長文に出てきた単語</h2>
           <p className="text-sm font-bold text-ink/50">{words.length}語をまとめて覚えよう</p>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <Button onClick={() => navigate('vocabStudy', { source: { type: 'mylist', ids }, title: passage.title, mode: 'study', returnTo: { screen: 'readingSummary', params: { passageId } } })}>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            <Button size="sm" onClick={() => navigate('vocabStudy', { source: { type: 'mylist', ids }, title: passage.title, mode: 'study', returnTo: { screen: 'readingSummary', params: { passageId } } })}>
               <Book size={16} /> 暗記
             </Button>
-            <Button variant="secondary" onClick={() => navigate('vocabQuiz', { source: { type: 'mylist', ids }, title: passage.title, returnTo: { screen: 'readingSummary', params: { passageId } } })}>
-              <Cards size={16} /> テスト
+            <Button size="sm" variant="secondary" onClick={() => navigate('vocabQuiz', { source: { type: 'mylist', ids }, title: passage.title, returnTo: { screen: 'readingSummary', params: { passageId } } })}>
+              意味テスト
+            </Button>
+            <Button size="sm" variant="secondary" data-spelling-quiz-entry onClick={() => navigate('vocabQuiz', { source: { type: 'mylist', ids }, title: passage.title, returnTo: { screen: 'readingSummary', params: { passageId } }, ...spellingQuizParams() })}>
+              スペルテスト
             </Button>
           </div>
           <Button

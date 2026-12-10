@@ -240,7 +240,8 @@ test('前の版が localStorage に残した記録を、前の版の読み戻し
     for (const field of PERSISTED_PROGRESS_FIELDS) {
       assert.equal(JSON.stringify(migrated[field]), JSON.stringify(expected[field]), `引き継いだ ${field} が前の版の読み戻しと違う`)
     }
-    assert.equal(PERSISTED_PROGRESS_FIELDS.length, 53)
+    // スペルのテストの記録（spellingSrs）で 54（2026-12-11、requests/2026-12-11-vocab-test-meaning-spelling.json）。
+    assert.equal(PERSISTED_PROGRESS_FIELDS.length, 54)
     assert.equal(await page.evaluate(() => window.__readIdb()), legacy, '引き継いだ記録をそのまま IndexedDB へ写していない')
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), KEY), null, 'localStorage の古い記録が残った')
     // 読み直しても、IndexedDB から同じ記録が戻る。

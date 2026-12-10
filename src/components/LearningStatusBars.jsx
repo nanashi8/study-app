@@ -69,6 +69,7 @@ export function LearningStatusLegend({ className = '' }) {
 
 function statusScheme(kind) {
   if (kind === 'quiz') return { keys: QUIZ_STATUS_KEYS, meta: QUIZ_STATUS_META, title: 'テスト' }
+  if (kind === 'spelling') return { keys: QUIZ_STATUS_KEYS, meta: QUIZ_STATUS_META, title: 'スペル' }
   if (kind === 'reference') return { keys: REFERENCE_STATUS_KEYS, meta: REFERENCE_STATUS_META, title: '学習' }
   return { keys: LEARNING_STATUS_KEYS, meta: LEARNING_STATUS_META, title: '暗記' }
 }
@@ -80,8 +81,11 @@ export function StatusDistributionBar({
   compact = false,
   showLegend = true,
   unit = '',
+  title: titleOverride,
 }) {
-  const { keys, meta, title } = statusScheme(kind)
+  const scheme = statusScheme(kind)
+  const { keys, meta } = scheme
+  const title = titleOverride ?? scheme.title
   const total = statusTotal(counts, keys)
   const aria = `${title}: 全${total}${unit}中 ${keys.map((key) => `${meta[key].label} ${counts?.[key] ?? 0}`).join('、')}`
 
@@ -139,6 +143,9 @@ export function LearningStatusBars({
   showLearning = true,
   showQuiz = true,
   showLegend = true,
+  // 英単語・熟語は、テストを意味とスペルの2本で見せる（progress.spelling があるとき）。
+  quizTitle,
+  spellingTitle = 'スペル',
 }) {
   return (
     <div className={cx('space-y-2.5', className)} data-learning-status-bars>
@@ -158,6 +165,17 @@ export function LearningStatusBars({
           compact={compact}
           showLegend={showLegend}
           unit={units.quiz ?? ''}
+          title={progress?.spelling ? quizTitle ?? '意味テスト' : quizTitle}
+        />
+      )}
+      {showQuiz && progress?.spelling && (
+        <StatusDistributionBar
+          kind="spelling"
+          counts={progress.spelling}
+          compact={compact}
+          showLegend={showLegend}
+          unit={units.quiz ?? ''}
+          title={spellingTitle}
         />
       )}
     </div>

@@ -104,7 +104,9 @@ test('同じ形を暗記・テストへ渡し、比較候補にも別の形を�
   assert.match(list, /params: \{ kind, levelFilter, familyFilter, query \}/)
   assert.match(guide, /idiomFormFamilyId: family\.id/)
   assert.match(guide, /この形を暗記/)
-  assert.match(guide, /この形をテスト/)
+  // 2026-12-11、テストを意味とスペルの2つにした（requests/2026-12-11-vocab-test-meaning-spelling.json）。
+  assert.match(guide, /この形の意味をテスト/)
+  assert.match(guide, /この形のスペルをテスト/)
   assert.match(study, /familyId=\{params\.idiomFormFamilyId\}/)
   assert.match(quiz, /familyId=\{params\.idiomFormFamilyId\}/)
 })

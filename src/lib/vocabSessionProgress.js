@@ -130,6 +130,8 @@ function sessionContinuation(
         engine: engine.engine,
         size: params.size,
         returnTo: params.returnTo,
+        // スペルのテストは、続きもスペルのテストで出す。
+        ...(params.quizType === 'spelling' ? { quizType: 'spelling' } : {}),
         [engine.cycleKey]: cycleIds,
       },
     },

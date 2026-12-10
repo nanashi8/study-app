@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { useScreenParam, useStore, todayIndex } from '../store/useStore.js'
 import { readChoice, readText } from '../lib/screenParams.js'
-import { wordBookLaunchTarget } from '../lib/wordBookLaunch.js'
+import { wordBookHasSpelling, wordBookLaunchTarget } from '../lib/wordBookLaunch.js'
 import { getEtymologyPack } from '../data/vocab.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { SpeakButton } from '../components/SpeakButton.jsx'
@@ -360,8 +360,19 @@ function ProblemSetCard({
                     onClick={() => onStart(domain.id, items, set, 'quiz')}
                     className="min-h-9 rounded-md bg-slate-800 px-2 text-[9px] font-extrabold text-white"
                   >
-                    テスト
+                    {wordBookHasSpelling(domain.id) ? '意味テスト' : 'テスト'}
                   </button>
+                  {/* 英単語と熟語・構文は、テストを意味とスペルの2つから選ぶ。 */}
+                  {wordBookHasSpelling(domain.id) && (
+                    <button
+                      type="button"
+                      onClick={() => onStart(domain.id, items, set, 'spelling')}
+                      className="min-h-9 rounded-md bg-slate-800 px-2 text-[9px] font-extrabold text-white"
+                      data-spelling-quiz-entry
+                    >
+                      スペルテスト
+                    </button>
+                  )}
                   {/* 英単語は、級の一覧確認と同じ画面で左右スワイプしながら確認できる。 */}
                   {domain.id === 'vocab' && (
                     <button
@@ -694,14 +705,16 @@ export function MyListScreen() {
     // 語源は「語根そのもの」と「紐づく英単語」の2通りで学べる。words は後者。
     const mode = domainId === 'etymology' && requestedMode === 'words'
       ? 'words'
-      : requestedMode === 'study' && STUDY_DOMAINS.has(domainId) ? 'study' : 'quiz'
+      : requestedMode === 'study' && STUDY_DOMAINS.has(domainId)
+        ? 'study'
+        : requestedMode === 'spelling' && wordBookHasSpelling(domainId) ? 'spelling' : 'quiz'
     const title = set?.title ?? `${meta.label}・マイノート`
     if (set) {
       recordNotebookSetLaunch({
         setId: set.id,
         setTitle: set.title,
         domain: domainId,
-        mode: mode === 'words' ? 'study' : mode,
+        mode: mode === 'words' ? 'study' : mode === 'spelling' ? 'quiz' : mode,
         count: ids.length,
       })
     }

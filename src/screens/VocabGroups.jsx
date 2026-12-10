@@ -1,3 +1,4 @@
+import { spellingQuizParams, withSpellingStatus } from '../lib/spellingQuiz.js'
 import { useStore } from '../store/useStore.js'
 import {
   ALL_WORDS,
@@ -11,9 +12,9 @@ import { Chip } from '../components/ui.jsx'
 import { LearningEntryCard } from '../components/LearningEntryCard.jsx'
 import { summarizeVocabularySrsItems } from '../lib/vocabScheduler.js'
 
-function FieldCard({ field, words, srs, onStudy, onQuiz, onCatalog }) {
+function FieldCard({ field, words, srs, spellingSrs, onStudy, onQuiz, onSpellingQuiz, onCatalog }) {
   const progress = wordProgress(words, srs)
-  const status = summarizeVocabularySrsItems(words, srs)
+  const status = withSpellingStatus(summarizeVocabularySrsItems(words, srs), words, spellingSrs)
   // 読み上げ名も同じ注記から作り、見えている案内と食い違わせない。
   const note = progress.due > 0
     ? `復習が必要 ${progress.due}語`
@@ -36,8 +37,10 @@ function FieldCard({ field, words, srs, onStudy, onQuiz, onCatalog }) {
       studyDisabled={!progress.total}
       studyAriaLabel={`${field.label}を暗記。${note}`}
       onStudy={onStudy}
-      quizAriaLabel={`${field.label}の単語をテスト`}
+      quizAriaLabel={`${field.label}の単語の意味をテスト`}
       onQuiz={onQuiz}
+      spellingQuizAriaLabel={`${field.label}の単語のスペルをテスト`}
+      onSpellingQuiz={onSpellingQuiz}
       catalogLabel="一覧を確認"
       catalogAriaLabel={`${field.label}の単語を一覧で確認する`}
       onCatalog={onCatalog}
@@ -48,15 +51,17 @@ function FieldCard({ field, words, srs, onStudy, onQuiz, onCatalog }) {
 export function VocabGroupsScreen() {
   const navigate = useStore((state) => state.navigate)
   const srs = useStore((state) => state.srs)
+  const spellingSrs = useStore((state) => state.spellingSrs)
   const fields = VOCAB_FIELD_GROUPS.map((field) => ({
     field,
     words: wordsByField(field.id),
   }))
 
-  const start = ({ field, quiz = false }) => navigate(quiz ? 'vocabQuiz' : 'vocabStudy', {
+  const start = ({ field, quiz = false, spelling = false }) => navigate(quiz ? 'vocabQuiz' : 'vocabStudy', {
     source: { type: 'field', field: field.id },
     title: `分野：${field.label}`,
     ...(quiz ? {} : { mode: 'study' }),
+    ...(quiz && spelling ? spellingQuizParams() : {}),
     returnTo: { screen: 'vocabGroups' },
   })
 
@@ -74,8 +79,10 @@ export function VocabGroupsScreen() {
             field={field}
             words={words}
             srs={srs}
+            spellingSrs={spellingSrs}
             onStudy={() => start({ field })}
             onQuiz={() => start({ field, quiz: true })}
+            onSpellingQuiz={() => start({ field, quiz: true, spelling: true })}
             onCatalog={() => navigate('vocabDecks', { field: field.id })}
           />
         ))}
