@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { after, test } from 'node:test'
 import { HEAVY_TEST } from '../scripts/test-cache/lock.mjs'
 import { TEST_SCOPES, UNSCOPED_REASONS } from '../scripts/test-cache/scopes.mjs'
+import { currentRecord, evaluateRecord, RECORDS_PER_TEST, saveRecord } from '../scripts/test-cache/store.mjs'
 
 const made = []
 after(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
@@ -80,7 +81,7 @@ test('範囲を申告したテストは、範囲の外だけが変わったと�
   assert.equal(run(dir).ran, 0, '何も変えなければ流れない')
 
   // 範囲の外の、だれも読まないファイル（依頼台帳や文書にあたる）。申告のないテストだけが流れ直す。
-  change(dir, 'outside/unread.txt', 'changed')
+  change(dir, 'outside/unread.txt', 'changed outside, nobody reads')
   const outside = run(dir)
   assert.equal(outside.ran, 1, outside.output)
   assert.match(outside.output, /1本 読んだものが分からないテストで、作業ツリーの中身が前回の合格と違う：unscoped-git/)
@@ -92,14 +93,15 @@ test('範囲を申告したテストは、範囲の外だけが変わったと�
   assert.doesNotMatch(committed.output.split('流し直した理由')[1] ?? '', /(?<!un)scoped-git/, committed.output)
 
   // 範囲の中。
-  change(dir, 'data/a.txt', 'b')
+  // 長さも変える（時刻を過去へ戻すので、同じ長さ・同じ秒だと git が変わっていないとみなす）。
+  change(dir, 'data/a.txt', 'changed inside')
   const inside = run(dir)
   assert.match(inside.output, /申告した範囲の中身が前回の合格と違う：scoped-git/, inside.output)
   assert.match(inside.output, /data\/a\.txt が変わった：system-command/, inside.output)
   assert.equal(run(dir).ran, 0)
 
   // 範囲の外でも、テストが自分で読んだファイル。
-  change(dir, 'outside/own.txt', 'changed')
+  change(dir, 'outside/own.txt', 'changed own file')
   const own = run(dir)
   assert.match(own.output, /outside\/own\.txt が変わった：scoped-git/, own.output)
 })
@@ -134,4 +136,31 @@ test('コマンドやビルドを使うテストは、範囲を申告するか�
 
 test('範囲の申告の表は、控えの道具の指紋に入る（表を変えたら前の控えを使わない）', () => {
   assert.match(readFileSync('scripts/test-cache/store.mjs', 'utf8'), /TOOL_FILES = \[[^\]]*'scopes\.mjs'/)
+})
+
+test('環境（道具の版）のちがう控えは消し合わない：直す前の道具と直した後の道具が同時に動いても、互いの合格を使える', () => {
+  const root = mkdtempSync(join(tmpdir(), 'study-app-test-scope-records-'))
+  made.push(root, `${root}-cache`)
+  mkdirSync(join(root, 'data'))
+  writeFileSync(join(root, 'data/a.txt'), 'a')
+  const past = new Date(Date.now() - 60_000)
+  utimesSync(join(root, 'data/a.txt'), past, past)
+  const cacheDir = `${root}-cache`
+  const owner = 'tests/x.test.mjs'
+  const trace = () => ({ read: new Set(['data/a.txt']), stat: new Set(), list: new Set(), rlist: new Set(), uncacheable: new Set() })
+  const save = (signature) => saveRecord({ root, cacheDir, owner, signature, trace: trace(), startedAt: Date.now() - 1000 })
+  const hit = (signature) => evaluateRecord({ root, record: currentRecord(cacheDir, owner), signature, now: Date.now() })
+  save('old-tools')
+  save('new-tools')
+  assert.equal(hit('new-tools').hit, true)
+  assert.equal(hit('old-tools').hit, true, '直した後の道具の合格が、直す前の道具の控えを消した')
+  // 交互に流しても増え続けない（同じ環境・同じ中身の控えは1件）。
+  save('old-tools')
+  save('new-tools')
+  assert.equal(currentRecord(cacheDir, owner).length, 2)
+  // どちらの環境でもない道具は使えない。中身が変われば、どの環境でも使えない（理由は今の環境の控えのものを出す）。
+  assert.deepEqual(hit('other-tools'), { hit: false, reason: '環境が変わった' })
+  writeFileSync(join(root, 'data/a.txt'), 'b')
+  assert.deepEqual(hit('old-tools'), { hit: false, reason: 'data/a.txt が変わった' })
+  assert.ok(RECORDS_PER_TEST >= 4)
 })

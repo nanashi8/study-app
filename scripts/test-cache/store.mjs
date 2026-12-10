@@ -74,7 +74,8 @@ export function evaluateRecord({ root, record, signature, now, state = () => nul
   if (Array.isArray(record)) {
     if (!record.length) return { hit: false, reason: '控えなし' }
     const verdicts = record.map((item) => evaluateRecord({ root, record: item, signature, now, state }))
-    return verdicts.find((verdict) => verdict.hit) ?? verdicts[0]
+    // 使える控えがなければ、今の環境の控えが外れた理由を出す（ほかの環境の控えの「環境が変わった」より役に立つ）。
+    return verdicts.find((verdict) => verdict.hit) ?? verdicts.find((verdict) => verdict.reason !== '環境が変わった') ?? verdicts[0]
   }
   if (!record) return { hit: false, reason: '控えなし' }
   if (record.signature !== signature) return { hit: false, reason: '環境が変わった' }
@@ -106,12 +107,15 @@ export function lastDurationMs(cacheDir, owner) {
   return found ? found.durationMs : null
 }
 
-// 控えを足す（同じ中身の古い控えと、使えなくなった控えは外す）。
+// 控えを足す（同じ中身の古い控えと、1日たった控えは外す）。
+// 環境（道具の版など）のちがう控えは消さずに残す。道具を直した日は、直す前の道具の clone と直した後の道具の clone が
+// 同時に動く。前はちがう環境の控えを消していたので、互いの控えを消し合い、通ったばかりのテストを流し直していた
+// （2026-12-10、全教材監査の中で通った381本が、台帳を読むテストの流し直しの段でもう一度流れて約21分）。
 function addRecord(cacheDir, owner, record) {
-  const key = JSON.stringify([record.tree ?? null, record.git ?? null, record.deps])
+  const key = JSON.stringify([record.signature, record.tree ?? null, record.git ?? null, record.deps])
   const kept = currentRecord(cacheDir, owner)
-    .filter((item) => item.signature === record.signature && record.passedAt - item.passedAt <= RECORD_TTL_MS)
-    .filter((item) => JSON.stringify([item.tree ?? null, item.git ?? null, item.deps]) !== key)
+    .filter((item) => record.passedAt - item.passedAt <= RECORD_TTL_MS)
+    .filter((item) => JSON.stringify([item.signature, item.tree ?? null, item.git ?? null, item.deps]) !== key)
   writeAtomic(recordPath(cacheDir, owner), JSON.stringify({ owner, records: [record, ...kept].slice(0, RECORDS_PER_TEST) }))
 }
 
