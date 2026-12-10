@@ -250,6 +250,13 @@ function rootHasSubjectAfter(conj, words) {
   return false
 }
 
+// 文ごと例になるつなぎの語（for example・for instance・e.g.）。such as は語句の例なので入らない
+export const SENTENCE_EXAMPLES = Object.freeze(['for example', 'for instance', 'e.g'])
+export function isSentenceExample(m, words) {
+  if (m.kind !== 'example') return false
+  const t = words.slice(m.a, m.b + 1).map((w) => norm(w.t)).join(' ').replace(/\.$/, '')
+  return SENTENCE_EXAMPLES.includes(t)
+}
 // 例の内容の範囲。such as は後ろの語句（入れ物の終わりまで）、for example は入れ物の中の文（逆接・順接の接続詞で切る）。
 function exampleScope(m, words) {
   const first = words[m.a]
@@ -308,6 +315,13 @@ export function buildSentence(markup) {
   marks.forEach((m, g) => {
     for (let i = m.a; i <= m.b; i++) {
       Object.assign(out[i], { k: m.kind, g, ...(m.andor ? { ao: m.clause ? 'c' : 'p' } : {}) })
+    }
+    // 2026-12-11 の追加の指示「for exampleは、節を囲む括弧より大きい図形の括弧で始めから終わりまで文頭と文末を囲い」
+    if (isSentenceExample(m, words)) {
+      m.sentence = true
+      out[0].so = 1
+      out[out.length - 1].sc = 1
+      return
     }
     if (m.example) {
       out[m.example.from].po = (out[m.example.from].po ?? 0) + 1
@@ -456,10 +470,16 @@ main{padding:4px 16px 28px}
 .mk.forward{--kc:var(--forward)}.mk.contrast{--kc:var(--contrast)}.mk.reason{--kc:var(--reason)}.mk.summary,.mk.example{--kc:var(--summary)}.mk.add{--kc:var(--add)}
 .mk.add{padding:0 .75em}.mk.add svg{inset:-6px -1px;width:calc(100% + 2px);height:calc(100% + 12px)}
 /* 重ね描き：三角は文字の上下に大きくはみ出し、四角は◯と同じだけはみ出す */
-.mk svg.dr{inset:-6px -1px;width:calc(100% + 2px);height:calc(100% + 12px)}
-.mk.forward svg.dr{inset:-12px -9px -12px -2px;width:calc(100% + 11px);height:calc(100% + 24px)}
-.mk.reason svg.dr{inset:-12px -2px -12px -9px;width:calc(100% + 11px);height:calc(100% + 24px)}
-.mk.contrast svg.dr{inset:-12px -7px;width:calc(100% + 14px);height:calc(100% + 24px)}
+/* 2026-12-11「図形をもう少し小さく」：はみ出しを三角は上下7px・左右5px、四角と◯は上下4pxまでに */
+.mk svg.dr{inset:-4px -1px;width:calc(100% + 2px);height:calc(100% + 8px)}
+.mk.forward svg.dr{inset:-7px -5px -7px -1px;width:calc(100% + 6px);height:calc(100% + 14px)}
+.mk.reason svg.dr{inset:-7px -1px -7px -5px;width:calc(100% + 6px);height:calc(100% + 14px)}
+.mk.contrast svg.dr{inset:-7px -4px;width:calc(100% + 8px);height:calc(100% + 14px)}
+/* for example の文の大きい括弧：( ) より高く、文頭と文末に描く */
+.pb{display:inline-block;position:relative;width:.55em;height:1em;margin:0 2px;vertical-align:-.15em}
+.pb svg{position:absolute;left:0;top:-.5em;width:100%;height:calc(100% + 1em);overflow:visible}
+.pb path{fill:none;stroke:var(--mk);stroke-width:2;stroke-linecap:round}
+.colored .pb path{stroke:var(--summary)}
 
 .mk polygon{stroke-linejoin:round}
 .mk.forward,.mk.contrast{padding-right:.85em}.mk.contrast,.mk.reason{padding-left:.85em}
@@ -548,7 +568,7 @@ const KINDS = [
   ['contrast','逆接','but・however・although'],
   ['reason','理由','because・since・for'],
   ['summary','要約・説明','in short・in other words'],
-  ['example','例（ ）','for example・such as'],
+  ['example','例','for example の文・such as（ ）'],
   ['add','並列・追加','and・or・also・moreover'],
 ];
 const UNDER = [['ref','指示語','this・it・they・one・first・another']];
@@ -571,6 +591,10 @@ const DRAW = {
   example: '<rect x="0" y="0" width="100" height="100"/>',
   add: '<ellipse cx="50" cy="50" rx="50" ry="50"/>',
 };
+// for example の文を囲む大きい括弧（( ) より大きく、上下にはみ出して描く）
+const bigParen = d => '<span class="pa pb" aria-hidden="true"><svg viewBox="0 0 10 100" preserveAspectRatio="none"><path d="' + d + '" vector-effect="non-scaling-stroke"/></svg></span>';
+const BIG_OPEN = bigParen('M9,1 C1,25 1,75 9,99');
+const BIG_CLOSE = bigParen('M1,1 C9,25 9,75 1,99');
 const frame = (k, how) => {
   const draw = (how || state.shape) === 'draw';
   const body = (draw ? DRAW : SHAPE)[k].replace(/\/>/g, ' vector-effect="non-scaling-stroke"/>');
@@ -601,17 +625,18 @@ function renderWords(ws) {
     const open = '<span class="pa">（</span>'.repeat(w.po || 0);
     const close = '<span class="pa">）</span>'.repeat(w.pc || 0);
     if (i) html += ' ';
+    if (w.so) html += BIG_OPEN;
     if (w.k != null && (i === 0 || ws[i - 1].g !== w.g)) {
       let j = i; const parts = [];
       while (j < ws.length && ws[j].g === w.g) { parts.push(ws[j]); j++; }
       const inner = parts.map((p, n) => (n ? esc(p.pre) : '') + core(p) + (n < parts.length - 1 ? esc(p.post) : '')).join(' ');
       const last = parts[parts.length - 1];
       const on = shown(w);
-      html += open + esc(w.pre) + '<span class="mk ' + w.k + (on ? '' : ' off') + '">' + frame(w.k) + inner + '</span>' + ((last.pc || 0) ? '<span class="pa">）</span>'.repeat(last.pc) : '') + esc(last.post);
+      html += open + esc(w.pre) + '<span class="mk ' + w.k + (on ? '' : ' off') + '">' + frame(w.k) + inner + '</span>' + ((last.pc || 0) ? '<span class="pa">）</span>'.repeat(last.pc) : '') + esc(last.post) + (last.sc ? BIG_CLOSE : '');
       i = j - 1;
       continue;
     }
-    html += esc(w.pre) + open + core(w) + close + esc(w.post);
+    html += esc(w.pre) + open + core(w) + close + esc(w.post) + (w.sc ? BIG_CLOSE : '');
   }
   return html;
 }
@@ -843,7 +868,28 @@ async function main() {
   const all = built.flatMap((b) => b.sentences)
   const c = countMarks(all)
   const exampleCount = all.reduce((n, s) => n + s.marks.filter((m) => m.kind === 'example').length, 0)
-  const parens = all.reduce((n, s) => n + s.marks.filter((m) => m.kind === 'example' && m.example).length, 0)
+  const parens = all.reduce((n, s) => n + s.marks.filter((m) => m.kind === 'example' && !m.sentence && m.example).length, 0)
+  const phraseExamples = all.reduce((n, s) => n + s.marks.filter((m) => m.kind === 'example' && !m.sentence).length, 0)
+  // for example・for instance・e.g. のある文は、文頭から文末まで大きい括弧で囲む
+  let sentenceExamples = 0
+  for (const { p, sentences } of built) sentences.forEach((s, i) => {
+    const has = s.marks.some((m) => m.sentence)
+    const flat = s.els.flatMap((el) => el.w)
+    const opens = flat.filter((w) => w.so).length
+    const closes = flat.filter((w) => w.sc).length
+    if (has) sentenceExamples++
+    if (has && !(flat[0].so && flat[flat.length - 1].sc && opens === 1 && closes === 1)) problems.push(`${p.id} ${i + 1}文目：for example の文が文頭から文末まで大きい括弧で囲まれていない`)
+    if (!has && (opens || closes)) problems.push(`${p.id} ${i + 1}文目：for example のない文に大きい括弧`)
+    for (const m of s.marks) {
+      const t = s.words.slice(m.a, m.b + 1).map((w) => norm(w.t)).join(' ').replace(/\.$/, '')
+      if (SENTENCE_EXAMPLES.includes(t) && !m.sentence) problems.push(`${p.id} ${i + 1}文目：「${t}」が文ごとの括弧になっていない`)
+      if (m.sentence && flat.some((w) => w.po || w.pc) && s.marks.every((x) => !x.example || x.sentence)) problems.push(`${p.id} ${i + 1}文目：for example の文に小さい ( ) が残っている`)
+    }
+  })
+  // 重ね描きは前の試作より小さく（三角は上下7px・左右5px、四角と◯は上下4pxまで）
+  const insets = [...HTML.matchAll(/svg\.dr\{inset:([^;]+);/g)].map((m) => m[1].split(' ').map((v) => Math.abs(parseFloat(v))))
+  if (insets.length !== 4 || insets.some((v) => Math.max(...v) > 7) || insets[0][0] > 4) problems.push('重ね描きの図形が小さくなっていない')
+  if (!/\.pb svg\{[^}]*top:-\.5em/.test(HTML)) problems.push('for example の大きい括弧が ( ) より大きくない')
   for (const key of ['shape', 'andor', 'example']) if (!HTML.includes(`seg('${key}', '${key}')`)) problems.push(`切り替え ${key} が画面にない`)
   if (VARIANTS.andor.length !== 3 || VARIANTS.example.length !== 2 || 'under' in VARIANTS) problems.push('and・or の3通り・例の2通りの切り替えがそろっていない（二重下線の出し分けは置かない）')
   // 重ね描き（2026-12-11 の追加の指示）：当初の指示の図形そのもの。▷ と ◁ は三角、▷◁ は向かい合う2つの三角、⬜︎ は四角、◯ は楕円
@@ -860,7 +906,7 @@ async function main() {
   }
   for (const k of ['summary', 'example']) if (!new RegExp(k + ": '<rect").test(draw)) problems.push(`重ね描きの ${k} が四角でない`)
   if (!/add: '<ellipse/.test(draw)) problems.push('重ね描きの並列・追加が楕円でない')
-  if (!/svg\.dr\{inset:-6px/.test(HTML)) problems.push('重ね描きが文字の外へはみ出して描かれていない')
+  if (!/svg\.dr\{inset:-4px/.test(HTML)) problems.push('重ね描きが文字の外へはみ出して描かれていない')
   if (/rx="11"/.test(HTML) || !/add: '<ellipse/.test(HTML)) problems.push('並列・追加の枠が楕円になっていない')
   // 操作はすべて画面下部の枠に置く（本文の上に操作を置かない）。長文の切り替えは置かない
   const page = pageHtml()
@@ -912,7 +958,7 @@ async function main() {
   }
   console.log(`長文 ${built.length}本・${all.length}文`)
   console.log(`目印：順接 ${c.forward}・逆接 ${c.contrast}・理由 ${c.reason}・要約説明 ${c.summary}・例 ${c.example}・並列追加 ${c.add}（うち節どうしの and・or ${c.andClause}）`)
-  console.log(`例の内容の（ ）：${parens}/${exampleCount}`)
+  console.log(`例の内容の（ ）（such as など）：${parens}/${phraseExamples}・for example などの文の大きい括弧：${sentenceExamples}文（例の目印は全部で ${exampleCount}）`)
   console.log(`二重下線（指示語・one・first・another など、1種類）：${refCount}`)
   if (out) {
     writeOut(out, built)
