@@ -7,7 +7,7 @@
   "sessions": [
     "e44c4242-291c-47b8-98bd-0c146b7ef1b6"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "explain-and-obstacles",
@@ -62,7 +62,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この変更のコミット",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "直した道具そのもので全教材監査を通し、7e5b0a33 を main に push して公開の処理の終わりまで確かめた（1コミット中1コミット）。この実行で、前に公開した版を元にした重ね直し・台帳を書き直したあとのテストの流し直し（22秒）・成功の記録が動いた"
     }
   ]
 }
