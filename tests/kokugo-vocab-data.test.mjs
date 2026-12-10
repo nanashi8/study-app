@@ -135,6 +135,12 @@ test('誤りの選択肢の説明は、なぜ誤りかを書く（「誤った�
   assert.deepEqual(problems, [])
 })
 
+// 依頼の約束「故事成語は由来も」。故事成語はどれも補足（由来）を持つ。
+test('故事成語には、どれも由来がある', () => {
+  const missing = ALL_ITEMS.filter((item) => item.domain === 'kotowaza' && item.kind === 'kojiseigo' && !item.note?.trim()).map((item) => item.id)
+  assert.deepEqual(missing, [])
+})
+
 test('誤りの読みは、辞書が認める別の読みになっていない', () => {
   const problems = []
   for (const item of ALL_ITEMS.filter((entry) => entry.domain === 'kanjiRead')) {

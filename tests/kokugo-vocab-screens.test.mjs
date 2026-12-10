@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { chromium } from 'playwright'
 import {
+  KOKUGO_VOCAB_ALL_DOMAINS,
   KOKUGO_VOCAB_DOMAINS,
   KOKUGO_VOCAB_LEVELS,
   kokugoVocabItems,
@@ -102,6 +103,8 @@ test('国語アプリ → 語彙 → 公開した分野を開くと、全範囲�
   await waitScreen('kokugoVocabHome')
   const entries = await page.locator('[data-kokugo-vocab-entry]').evaluateAll((elements) => elements.map((element) => element.dataset.kokugoVocabEntry))
   assert.deepEqual(entries, KOKUGO_VOCAB_DOMAINS.map((domain) => domain.id))
+  // 依頼の5分野（漢字の書き・漢字の読み・四字熟語・ことわざ・慣用句・抽象語句）がどれも入口に並ぶ。
+  assert.deepEqual(entries, KOKUGO_VOCAB_ALL_DOMAINS.map((domain) => domain.id))
   await noOverflow('語彙の入口')
 
   for (const domain of KOKUGO_VOCAB_DOMAINS) {
@@ -160,7 +163,7 @@ for (const domain of KOKUGO_VOCAB_DOMAINS) {
       const question = kokugoVocabQuestionOf(picked.find((item) => `${item.id}-q` === questionId))
       await noOverflow(`${questionId} の問題`)
       // 正解を選ぶと「正解したら自動で次へ」で答え合わせが閉じることがあるので、わからないを選んで答え合わせを見る。
-      await page.getByRole('button', { name: /わからない/ }).click()
+      await page.getByRole('button', { name: /^わからない/ }).click()
       await page.waitForSelector('[data-choice-explanations="kokugoVocab"]')
       const rows = await page.locator('[data-choice-explanation]').evaluateAll((elements) => elements.map((element) => element.innerText))
       assert.equal(rows.length, 3, `${questionId}: 3択の説明`)

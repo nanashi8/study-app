@@ -35,13 +35,15 @@ const EXPECTED_COUNTS = Object.freeze({
   'kokugo-kanji-write': 1006,
   'kokugo-kanji-read': 997,
   'kokugo-yoji': 962,
+  'kokugo-kotowaza': 985,
+  'kokugo-abstract': 987,
 })
 
-test('指定14カテゴリの通常入口13,994項目を欠落なくスワイプ記録へ接続する', () => {
-  // 2026-12-11、国語の語彙の漢字の書き・漢字の読み・四字熟語を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
-  assert.equal(NORMAL_LEARNING_RECORD_ENTRIES.length, 14)
+test('指定16カテゴリの通常入口15,966項目を欠落なくスワイプ記録へ接続する', () => {
+  // 2026-12-11、国語の語彙の漢字の書き・漢字の読み・四字熟語・ことわざ・慣用句・抽象語句を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(NORMAL_LEARNING_RECORD_ENTRIES.length, 16)
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
-  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962)
+  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987)
   assert.deepEqual(
     Object.fromEntries(NORMAL_LEARNING_RECORD_ENTRIES.map((entry) => [entry.id, entry.items.length])),
     EXPECTED_COUNTS,
@@ -66,7 +68,7 @@ test('指定14カテゴリの通常入口13,994項目を欠落なくスワイプ
   }
 })
 
-test('14カテゴリすべての通常画面そのものが共通スワイプ一覧を描画する', () => {
+test('16カテゴリすべての通常画面そのものが共通スワイプ一覧を描画する', () => {
   const sourceFiles = [...new Set(NORMAL_LEARNING_RECORD_ENTRIES.map((entry) => entry.sourceFile))]
   const sourceByFile = new Map(sourceFiles.map((sourceFile) => [
     sourceFile,

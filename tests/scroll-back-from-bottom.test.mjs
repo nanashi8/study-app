@@ -34,8 +34,8 @@ const SMALL_ONLY_SCREENS = []
 // 小さい画面でも中身が見えている範囲に収まり、縦に動く欄ができない画面（一番下で止まることもない）。
 // 2026-12-08、国語アプリのホーム（現代文・古文・漢文の入口3つだけ、requests/2026-12-08-kokugo-app.json）。
 // ここにない画面で欄がなくなったら、テストが止める。
-// 2026-12-11、国語の語彙のホーム（分野の入口5つだけ、requests/2026-12-11-kokugo-vocab-quiz.json）。
-const FITS_SCREENS = ['kokugoHome', 'kokugoVocabHome']
+// 2026-12-11、国語の語彙のホームを足したが、5分野の入口がそろって小さい画面で縦に動く欄ができたので外した（requests/2026-12-11-kokugo-vocab-quiz.json）。
+const FITS_SCREENS = ['kokugoHome']
 // 全画面を確かめるときに同時に動かす画面の数。
 const PHONES = 4
 

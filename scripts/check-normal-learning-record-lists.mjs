@@ -39,6 +39,8 @@ const EXPECTED_COUNTS = Object.freeze({
   'kokugo-kanji-write': 1006,
   'kokugo-kanji-read': 997,
   'kokugo-yoji': 962,
+  'kokugo-kotowaza': 985,
+  'kokugo-abstract': 987,
 })
 const EXPECTED_RESULTS = Object.freeze(['remembered', 'forgot', 'correct', 'wrong'])
 const contentById = new Map(LEARNING_CONTENTS.map((content) => [content.id, content]))
@@ -46,11 +48,11 @@ const contentById = new Map(LEARNING_CONTENTS.map((content) => [content.id, cont
 assert.deepEqual(
   NORMAL_LEARNING_RECORD_ENTRIES.map((entry) => entry.id),
   Object.keys(EXPECTED_COUNTS),
-  '通常入口の14一覧が監査台帳と一致しません',
+  '通常入口の16一覧が監査台帳と一致しません',
 )
 // 2026-12-04、高校の物理の冊の語句468語と化学の冊の語句480語を足した（requests/2026-12-04-high-school-common-test-100.json）。
-// 2026-12-11、国語の語彙の漢字の書き1,006語・漢字の読み997語・四字熟語962語を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
-assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962, '通常入口の監査母数が変わりました')
+// 2026-12-11、国語の語彙の漢字の書き1,006語・漢字の読み997語・四字熟語962語・ことわざ・慣用句985語・抽象語句987語を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
+assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987, '通常入口の監査母数が変わりました')
 
 for (const entry of NORMAL_LEARNING_RECORD_ENTRIES) {
   assert.equal(entry.items.length, EXPECTED_COUNTS[entry.id], `${entry.label}: 項目数`)
