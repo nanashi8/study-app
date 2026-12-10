@@ -75,6 +75,11 @@ export const PROFILES = {
     screens: /^kokugoVocab/,
     notes: ['分野を公開するときは KOKUGO_VOCAB_READY_DOMAINS に足し、PROFILES にも教材を足す', '中身を変えたら全件を読み直して kokugo-vocab-review を --stamp'],
   },
+  'kokugo-kanji-read': {
+    data: /^data\/kokugo-vocab\//,
+    screens: /^kokugoVocab/,
+    notes: ['漢字の書きと同じフォルダ・同じ画面。中身を変えたら全件を読み直して kokugo-vocab-review を --stamp'],
+  },
   gendai: { data: /^data\/gendai\//, screens: /^gendai/, notes: ['本文・問題を変えたら gendai-content-review を --stamp（npm run audit:gendai）'] },
   literature: {
     data: /^data\/(literature|public-domain-literature)/,
