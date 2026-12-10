@@ -29,7 +29,7 @@ export const CONTENTS = [
     // 現代文・古文・漢文は、国語アプリの中に置く（2026-12-08）。それぞれのホームは国語アプリのホームから開く。
     id: 'kokugo-quest',
     title: '国語アプリ',
-    subtitle: '現代文・古文・漢文を、読み方のルール・単語・文法・常識で学ぶ',
+    subtitle: '現代文・古文・漢文と、漢字・ことわざなどの語彙を学ぶ',
     emoji: '📚',
     color: '#b45309',
     screen: 'kokugoHome',

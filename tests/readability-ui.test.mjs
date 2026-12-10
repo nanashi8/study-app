@@ -12,7 +12,7 @@ async function jsxFiles(directory) {
   return nested.flat()
 }
 
-test('公開中の全96ルートは共通の可読性レイヤー・上部戻る・上部メニューを通る', async () => {
+test('公開中の全100ルートは共通の可読性レイヤー・上部戻る・上部メニューを通る', async () => {
   const [app, shell] = await Promise.all([
     readFile(new URL('../src/App.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/AppShell.jsx', import.meta.url), 'utf8'),
@@ -21,7 +21,8 @@ test('公開中の全96ルートは共通の可読性レイヤー・上部戻る
   const routeCount = (screenMap.match(/^  [A-Za-z][A-Za-z0-9]*:/gm) ?? []).length
 
   // 2026-12-08、国語アプリのホーム（kokugoHome）で 96。
-  assert.equal(routeCount, 96)
+  // 2026-12-11、国語の語彙の4画面で 100（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(routeCount, 100)
   assert.match(app, /<AppShell>/)
   assert.doesNotMatch(app, /BottomNav|nav=\{/)
   assert.match(shell, /study-app-surface/)

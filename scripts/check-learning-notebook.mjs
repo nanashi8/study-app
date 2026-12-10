@@ -13,6 +13,7 @@ import { KANBUN_GRAMMAR } from '../src/data/kanbun-grammar.js'
 import { KANBUN_CULTURE } from '../src/data/kanbun-culture.js'
 import { KANBUN_KUNDOKU_EXERCISES } from '../src/data/kanbun-kundoku.js'
 import { SUBJECTS, subjectQuestions, subjectTerms } from '../src/data/subjects/index.js'
+import { KOKUGO_VOCAB } from '../src/data/kokugo-vocab/index.js'
 import { customCardList, registerCustomCards } from '../src/lib/customCards.js'
 import {
   LEGACY_SAVED_LIST_FIELDS,
@@ -61,6 +62,7 @@ const sources = {
   kanbunGrammar: KANBUN_GRAMMAR,
   kanbunCulture: KANBUN_CULTURE,
   kanbunKundoku: KANBUN_KUNDOKU_EXERCISES,
+  kokugoVocab: KOKUGO_VOCAB,
   socialTerms: subjectTerms('social'),
   socialPractice: subjectQuestions('social'),
   scienceTerms: subjectTerms('science'),
@@ -70,7 +72,8 @@ const sources = {
 const domainCount = NOTEBOOK_DOMAIN_IDS.length
 
 // 2026-09-30、中学の社会・理科（重要語句・演習）で4つ、自作カードで1つ増えた。
-if (domainCount !== 19) fail(`教材の種類が19ではありません: ${domainCount}`)
+// 2026-12-11、国語の語彙で1つ増えた（requests/2026-12-11-kokugo-vocab-quiz.json）。
+if (domainCount !== 20) fail(`教材の種類が20ではありません: ${domainCount}`)
 for (const domain of NOTEBOOK_DOMAIN_IDS) {
   if (!sources[domain]) fail(`${domain}: 監査する正本データがありません`)
 }

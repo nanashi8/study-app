@@ -17,6 +17,7 @@ import { KANBUN_VOCAB, KANBUN_VOCAB_CATEGORIES } from '../data/kanbun-vocab.js'
 import { KANBUN_GRAMMAR, KANBUN_GRAMMAR_CATEGORIES } from '../data/kanbun-grammar.js'
 import { KANBUN_CULTURE, KANBUN_CULTURE_CATEGORIES } from '../data/kanbun-culture.js'
 import { KANBUN_KUNDOKU_EXERCISES, KANBUN_KUNDOKU_LEVELS } from '../data/kanbun-kundoku.js'
+import { KOKUGO_VOCAB, KOKUGO_VOCAB_DOMAIN_BY_ID, KOKUGO_VOCAB_LEVEL_BY_ID, plainSentence } from '../data/kokugo-vocab/index.js'
 import { KANBUN_LEVEL_BY_ID } from '../data/kanbun-meta.js'
 import { kanbunSearchText } from '../data/kanbun-content.js'
 import { kanbunPlainText } from './kanbun-marks.js'
@@ -224,6 +225,14 @@ const CATALOG = Object.freeze({
     // 訓読文は字の間に送り仮名が入るので、白文でも引けるようにする。
     search: [kanbunPlainText(item.marked), item.marked, item.clue, item.pitfall],
   })),
+  kokugoVocab: adapt('kokugoVocab', KOKUGO_VOCAB, (item) => ({
+    title: item.title,
+    subtitle: item.domain === 'kanjiRead' || item.domain === 'kanjiWrite' ? `${item.yomi}・${item.meaning}` : item.meaning,
+    detail: plainSentence(item.sentence),
+    category: KOKUGO_VOCAB_DOMAIN_BY_ID[item.domain]?.label ?? '',
+    level: KOKUGO_VOCAB_LEVEL_BY_ID[item.level]?.label ?? '',
+    search: [item.yomi, item.note, item.synonyms, item.antonyms, item.kindLabel],
+  })),
   socialTerms: adapt('socialTerms', subjectTerms('social'), subjectTermEntry),
   socialPractice: adapt('socialPractice', subjectQuestions('social'), subjectQuestionEntry),
   scienceTerms: adapt('scienceTerms', subjectTerms('science'), subjectTermEntry),
@@ -347,6 +356,7 @@ const SRS_FIELD_BY_DOMAIN = Object.freeze({
   kanbunGrammar: 'kanbunGrammarSrs',
   kanbunCulture: 'kanbunCultureSrs',
   kanbunKundoku: 'kanbunKundokuSrs',
+  kokugoVocab: 'kokugoVocabSrs',
   socialTerms: 'socialTermSrs',
   scienceTerms: 'scienceTermSrs',
   customCards: 'customCardSrs',

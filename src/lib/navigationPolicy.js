@@ -29,6 +29,8 @@ export const IN_PROGRESS_SCREENS = Object.freeze(new Set([
   'kanbunStudy',
   'kanbunQuiz',
   'kanbunKundokuQuiz',
+  'kokugoVocabStudy',
+  'kokugoVocabQuiz',
   'socialStudy',
   'socialQuiz',
   'socialPractice',

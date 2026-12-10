@@ -323,7 +323,7 @@ test('科目・種類・分野・項目の成績表、忘却曲線、学習導�
   assert.ok(report.prescriptions.some((item) => item.angle === '分野' || item.angle === '種類'))
 })
 
-test('全21分野の学習操作が対応する記録へ漏れなく反映される', () => {
+test('全26分野の学習操作が対応する記録へ漏れなく反映される', () => {
   const original = useStore.getState()
   useStore.setState({
     srs: {},
@@ -338,6 +338,7 @@ test('全21分野の学習操作が対応する記録へ漏れなく反映され
     kanbunKundokuSrs: {},
     socialTermSrs: {},
     scienceTermSrs: {},
+    kokugoVocabSrs: {},
     socialPracticeLog: {},
     sciencePracticeLog: {},
     writingProgress: {},
@@ -362,6 +363,8 @@ test('全21分野の学習操作が対応する記録へ漏れなく反映され
     useStore.getState().reviewKanbun('grammar', 'audit-kanbun-grammar', 'remembered')
     useStore.getState().reviewKanbun('culture', 'audit-kanbun-culture', 'remembered')
     useStore.getState().reviewKanbunKundoku('audit-kanbun-kundoku', 'correct')
+    // 国語の語彙は1つの記録に5分野が入り、id の頭（kw・kr・yj・kt・ab）で分野の技能を分ける（2026-12-11）。
+    for (const prefix of ['kw', 'kr', 'yj', 'kt', 'ab']) useStore.getState().reviewKokugoVocab(`${prefix}-audit`, 'remembered')
     useStore.getState().recordSkillResult('reading', 3, 4)
     useStore.getState().recordWritingCompletion({
       exerciseId: 'audit-writing',
@@ -392,6 +395,7 @@ test('全21分野の学習操作が対応する記録へ漏れなく反映され
     assert.equal(state.kanbunGrammarSrs['audit-kanbun-grammar'].box, 1)
     assert.equal(state.kanbunCultureSrs['audit-kanbun-culture'].box, 1)
     assert.equal(state.kanbunKundokuSrs['audit-kanbun-kundoku'].box, 1)
+    assert.equal(state.kokugoVocabSrs['kw-audit'].box, 1)
     assert.equal(state.skillStats.reading.answered, 4)
     assert.equal(state.writingProgress['audit-writing'].completed, 1)
     assert.equal(state.mathMastery['audit-math'], 80)

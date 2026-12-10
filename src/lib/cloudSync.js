@@ -85,6 +85,8 @@ export function progressStateFromCloud(data = {}, current = useStore.getState())
     // 古いクラウド保存にこの項目が無い場合、端末で残した社会・理科の暗記の記録を消さない。
     socialTermSrs: data.socialTermSrs ?? current.socialTermSrs ?? {},
     scienceTermSrs: data.scienceTermSrs ?? current.scienceTermSrs ?? {},
+    // 古いクラウド保存にこの項目が無い場合、端末で残した国語の語彙の記録を消さない。
+    kokugoVocabSrs: data.kokugoVocabSrs ?? current.kokugoVocabSrs ?? {},
     // 古いクラウド保存にこの項目が無い場合、端末で残した自作カードの記録を消さない。
     customCardSrs: data.customCardSrs ?? current.customCardSrs ?? {},
     customWords: customLibrary.words,

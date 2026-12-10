@@ -21,6 +21,7 @@ export const CATALOG_SCREENS = Object.freeze({
     identity: ['domain'],
     keys: ['level', 'category', 'query', 'filtersOpen', 'openId', 'groupType', 'openGroup', 'system', 'systemRow'],
   },
+  kokugoVocab: { identity: ['domain'], keys: ['level', 'query', 'openId', 'filtersOpen'] },
   socialHome: { identity: [], keys: ['catalogBook', 'query', 'openId', 'filtersOpen'] },
   scienceHome: { identity: [], keys: ['catalogBook', 'query', 'openId', 'filtersOpen'] },
   roots: { identity: [], keys: ['status', 'family', 'query', 'visible', 'filtersOpen', 'scopeOpen'] },

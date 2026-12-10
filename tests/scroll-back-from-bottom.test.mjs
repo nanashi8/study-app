@@ -34,7 +34,8 @@ const SMALL_ONLY_SCREENS = []
 // 小さい画面でも中身が見えている範囲に収まり、縦に動く欄ができない画面（一番下で止まることもない）。
 // 2026-12-08、国語アプリのホーム（現代文・古文・漢文の入口3つだけ、requests/2026-12-08-kokugo-app.json）。
 // ここにない画面で欄がなくなったら、テストが止める。
-const FITS_SCREENS = ['kokugoHome']
+// 2026-12-11、国語の語彙のホーム（分野の入口5つだけ、requests/2026-12-11-kokugo-vocab-quiz.json）。
+const FITS_SCREENS = ['kokugoHome', 'kokugoVocabHome']
 // 全画面を確かめるときに同時に動かす画面の数。
 const PHONES = 4
 
@@ -190,7 +191,7 @@ class Phone {
     return this.evaluate(async () => {
       const [
         vocab, passages, math, mathHistory, strands, grammarReference, writing, writingExam,
-        koten, kotenInterpretations, kotenGrammar, kotenCulture, literature, subjects,
+        koten, kotenInterpretations, kotenGrammar, kotenCulture, literature, subjects, kokugoVocab,
       ] = await Promise.all([
         '/src/data/vocab.js',
         '/src/data/passages.js',
@@ -206,6 +207,7 @@ class Phone {
         '/src/data/koten-culture.js',
         '/src/data/public-domain-literature.js',
         '/src/data/subjects/index.js',
+        '/src/data/kokugo-vocab/index.js',
       ].map((path) => import(path)))
       const ids = (items, count) => items.slice(0, count).map((item) => item.id)
       const rootPack = vocab.ETYMOLOGY_PACKS.find((pack) => String(pack.id).startsWith('root:'))
@@ -246,6 +248,10 @@ class Phone {
         kotenGrammarQuiz: { ids: ids(kotenGrammar.KOTEN_GRAMMAR, 10) },
         kotenCultureStudy: { ids: ids(kotenCulture.KOTEN_CULTURE, 10) },
         kotenCultureQuiz: { ids: ids(kotenCulture.KOTEN_CULTURE, 10) },
+        // 国語の語彙は、公開した最初の分野（2026-12-11）。
+        kokugoVocab: { domain: kokugoVocab.KOKUGO_VOCAB_DOMAINS[0].id },
+        kokugoVocabStudy: { domain: kokugoVocab.KOKUGO_VOCAB_DOMAINS[0].id, ids: ids(kokugoVocab.KOKUGO_VOCAB, 10) },
+        kokugoVocabQuiz: { domain: kokugoVocab.KOKUGO_VOCAB_DOMAINS[0].id, ids: ids(kokugoVocab.KOKUGO_VOCAB, 10) },
         // 自作カードは、seedFor が入れる決まった ID の見本のカード。
         customCardStudy: { ids: [1, 2, 3, 4, 5].map((index) => `c-scroll${index}`), title: '見本' },
         customCardQuiz: { ids: [1, 2, 3, 4, 5].map((index) => `c-scroll${index}`), title: '見本' },
@@ -597,8 +603,8 @@ test('直す前の作りでは、欄の下端から先の指でページがず�
   for (const [where, state] of Object.entries(fixed)) assertPageStill(state, `直した作り・${where}`)
 })
 
-test('全96画面で、見えている範囲のどの状態でもページそのものが動かない', async () => {
-  assert.equal(SCREEN_NAMES.length, 96) // 国語アプリのホームで 96（2026-12-08）
+test('全100画面で、見えている範囲のどの状態でもページそのものが動かない', async () => {
+  assert.equal(SCREEN_NAMES.length, 100) // 国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）
   const checked = new Set()
   await eachScreen(async (phone, screen) => {
     const opened = await phone.openScreen(screen, paramsByScreen[screen])
@@ -640,10 +646,10 @@ test('全96画面で、見えている範囲のどの状態でもページその
   }
   await phone.closeMenu()
   await phone.applyFrameState('normal')
-  assert.equal(checked.size, 96 * FRAME_STATES.length + FRAME_STATES.length)
+  assert.equal(checked.size, 100 * FRAME_STATES.length + FRAME_STATES.length)
 })
 
-test('全96画面の縦に動く欄で、一番下から上へ戻れる', async (t) => {
+test('全100画面の縦に動く欄で、一番下から上へ戻れる', async (t) => {
   const counts = new Map()
   const revealedScreens = []
   const smallScreens = []
@@ -702,7 +708,7 @@ test('全96画面の縦に動く欄で、一番下から上へ戻れる', async 
   t.diagnostic(`縦に動く欄のある画面 ${SCREEN_NAMES.length - without.length}/${SCREEN_NAMES.length}（欄 ${[...counts.values()].reduce((sum, count) => sum + count, 0)}、状態2つとメニューで ${total} 回）`)
   t.diagnostic(`中身を開いてからも確かめた画面 ${revealedScreens.length}：${revealedScreens.join('・')}`)
   t.diagnostic(`小さい画面（${SMALL_VIEWPORT.width}×${SMALL_VIEWPORT.height}）で確かめた画面 ${smallScreens.length}：${smallScreens.join('・')}`)
-  assert.equal(counts.size, 96)
+  assert.equal(counts.size, 100)
   // 標準の大きさで縦に動く欄がない画面は、決めた画面だけ（ほかの画面で欄がなくなったら理由を確かめる）。
   assert.deepEqual([...new Set(smallScreens)].filter((screen) => !FITS_SCREENS.includes(screen)).sort(), [...SMALL_ONLY_SCREENS].sort(), '標準の大きさで縦に動く欄がない画面')
   // どの画面にも、一番下まで送る縦の欄がある（中身が空の画面には中身を入れてから開く）。収まる画面は決めた画面だけ。

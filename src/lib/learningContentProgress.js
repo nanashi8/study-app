@@ -35,6 +35,7 @@ import {
 } from './contentProgress.js'
 import { summarizeVocabularySrsItems } from './vocabScheduler.js'
 
+import { KOKUGO_VOCAB_DOMAINS, KOKUGO_VOCAB_QUESTIONS, KOKUGO_VOCAB_QUIZ_DOMAIN, kokugoVocabItems } from '../data/kokugo-vocab/index.js'
 const MATH_ITEMS = Object.freeze(Object.values(MATH_PROBLEMS).flat())
 
 const localDayIndexAt = (timestamp = Date.now()) => {
@@ -92,6 +93,7 @@ export const LEARNING_CONTENT_GROUPS = Object.freeze([
   { id: 'classics', label: '古典' },
   { id: 'kanbun', label: '漢文' },
   { id: 'gendai', label: '現代文' },
+  { id: 'kokugo', label: '国語の語彙' },
   { id: 'other', label: '名作・数学' },
   { id: 'social', label: '社会' },
   { id: 'science', label: '理科' },
@@ -182,6 +184,14 @@ export const LEARNING_CONTENTS = Object.freeze([
   srsContent('kanbun-grammar', 'kanbun', '漢文法', '項目', 'kanbunCatalog', KANBUN_GRAMMAR, 'kanbunGrammarSrs'),
   srsContent('kanbun-culture', 'kanbun', '漢文常識', '項目', 'kanbunCatalog', KANBUN_CULTURE, 'kanbunCultureSrs'),
   srsContent('kanbun-kundoku', 'kanbun', '返り点・訓読', '問', 'kanbunKundoku', KANBUN_KUNDOKU_EXERCISES, 'kanbunKundokuSrs'),
+  // 国語の語彙：5分野を別々の教材として数える。記録は1つ（kokugoVocabSrs）で、テストは1語1問。
+  ...KOKUGO_VOCAB_DOMAINS.map((meta) => Object.freeze({
+    ...srsContent(
+      meta.contentId, 'kokugo', meta.label, meta.unit, 'kokugoVocab', kokugoVocabItems(meta.id), 'kokugoVocabSrs',
+      { questions: KOKUGO_VOCAB_QUESTIONS.filter((question) => question.domain === meta.id), domain: KOKUGO_VOCAB_QUIZ_DOMAIN },
+    ),
+    screenParams: Object.freeze({ domain: meta.id }),
+  })),
   // 現代文：学習は本文ごとの答え合わせ、テストはルールの問題ごと（1本に3問）で数える。
   completionContent(
     'gendai',

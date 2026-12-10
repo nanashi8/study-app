@@ -356,7 +356,7 @@ test('画面下の操作バーはviewportへ固定せず、本文の外の足元
   }
 })
 
-test('下端に接する操作欄37実装・追従欄4件・読み上げ欄を共通退避領域が守る', () => {
+test('下端に接する操作欄38実装・追従欄4件・読み上げ欄を共通退避領域が守る', () => {
   const footerImplementations = sourceFiles.flatMap(({ path, source }) => (
     source.split('\n')
       .filter((line) => line.includes('shrink-0') && line.includes('border-t'))
@@ -378,9 +378,11 @@ test('下端に接する操作欄37実装・追従欄4件・読み上げ欄を�
   // 英語の長文の下の大きなボタンの欄（受験長文・ロングリーディング・基礎長文・2つの準備の画面）の5つをなくし、
   // 6段の切り替えのコントロール（src/components/ReadingSteps.jsx）1つにまとめて 36（2026-12-07、requests/2026-12-07-reading-scroll-taller.json）。
   // スペルのテスト（screens/SpellingQuiz.jsx）の「次の問題へ」の欄で 37（2026-12-11、requests/2026-12-11-vocab-test-meaning-spelling.json）。
-  assert.equal(footerImplementations.length, 37)
+  // 国語の語彙のテスト（screens/KokugoVocabQuiz.jsx）の「次の問題へ」の欄で 38（2026-12-11、requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(footerImplementations.length, 38)
   assert.ok(footerImplementations.some(({ path }) => path === 'src/components/ReadingSteps.jsx'))
-  assert.equal(cardFooterUses, 9)
+  // 国語の語彙の暗記カード（screens/KokugoVocabStudy.jsx）で 10（2026-12-11、requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(cardFooterUses, 10)
   // 自作カードの「写真から作る」の「選んだ◯枚を登録する」の欄で、追従欄が1つ増えた（2026-10-22。教科書から単語追加の欄と同じ形）。
   // 英語の長文の本文の4段で、押した語の意味のカード（src/components/LayeredReadingText.jsx）で1つ増えた（2026-12-07）。
   assert.equal(stickyBottomControls.length, 4)

@@ -185,9 +185,19 @@ const MAX_BOX = MAX_SRS_BOX
 
 const DAY_MS = 86400000
 
+// 国語の語彙の id の頭 → 成績の技能（分野ごと）。src/data/kokugo-vocab/index.js の分野の表と同じ並び。
+const KOKUGO_VOCAB_SKILL_BY_PREFIX = Object.freeze({
+  kw: 'kokugo_kanji_write',
+  kr: 'kokugo_kanji_read',
+  yj: 'kokugo_yoji',
+  kt: 'kokugo_kotowaza',
+  ab: 'kokugo_abstract',
+})
+
 // 端末の現地日付を連続した日番号へ変換する。
 // UTC の経過時間をそのまま割ると日本では午前9時に日付が変わるため、
 // その時点のタイムゾーン差を加味して現地の午前0時で切り替える。
+
 export function localDayIndexAt(
   timestamp = Date.now(),
   timezoneOffsetMinutes = new Date(timestamp).getTimezoneOffset(),
@@ -326,6 +336,7 @@ export const createInitialLearningState = () => ({
   kanbunKundokuSrs: {}, // 返り点・訓読ドリルの exerciseId -> { box, ... }
   socialTermSrs: {}, // 社会の重要語句の termId -> { box, ... }
   scienceTermSrs: {}, // 理科の重要語句の termId -> { box, ... }
+  kokugoVocabSrs: {}, // 国語の語彙（漢字の書き・読み・四字熟語・ことわざ・抽象語句）の itemId -> { box, ... }
   customCardSrs: {}, // 自作カード（英単語以外のテンプレート）の cardId -> { box, ... }
   customWords: [], // 自作カードのうち英単語のテンプレートのもの（これまでの自作単語）
   customCards: [], // 自作カードのうち英単語以外のテンプレート（古文単語・漢語・その他・一問一答）のもの
@@ -669,6 +680,7 @@ export function progressStateFromPayload(payload = {}) {
     kanbunKundokuSrs: payload.kanbunKundokuSrs ?? {},
     socialTermSrs: payload.socialTermSrs ?? {},
     scienceTermSrs: payload.scienceTermSrs ?? {},
+    kokugoVocabSrs: payload.kokugoVocabSrs ?? {},
     customCardSrs: isPlainRecord(payload.customCardSrs) ? payload.customCardSrs : {},
     customWords: customLibrary.words,
     customCards: customLibrary.cards,
@@ -971,6 +983,20 @@ export const useStore = create(
         let receipt = null
         set((st) => {
           const recorded = recordReviewState(st, { field: 'kotenCultureSrs', itemId: cultureId, result, skill: 'koten_culture' })
+          receipt = recorded.receipt
+          return recorded.patch
+        })
+        return receipt
+      },
+
+      // 国語の語彙（5分野）は1つの記録にまとめ、id の頭（kw・kr・yj・kt・ab）で分野を分ける。暗記とテストを同じ記録でつなぐ。
+      reviewKokugoVocab: (itemId, result) => {
+        if (!itemId) return null
+        // id の頭が分からないとき（ふつうは起きない。記録の形を確かめるテストなど）は、漢字の書きとして数える。
+        const skill = KOKUGO_VOCAB_SKILL_BY_PREFIX[String(itemId).split('-')[0]] ?? KOKUGO_VOCAB_SKILL_BY_PREFIX.kw
+        let receipt = null
+        set((st) => {
+          const recorded = recordReviewState(st, { field: 'kokugoVocabSrs', itemId, result, skill })
           receipt = recorded.receipt
           return recorded.patch
         })

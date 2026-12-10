@@ -53,6 +53,8 @@ export const SCOPE_SCREENS = Object.freeze({
     'kotenCulture', 'kotenCultureStudy', 'kotenCultureQuiz',
   ],
   kanbunHome: ['kanbunHome', 'kanbunCatalog', 'kanbunQuiz', 'kanbunKundoku', 'kanbunKundokuQuiz'],
+  // 国語の語彙（漢字の書き・読み・四字熟語・ことわざ・抽象語句）。暗記・テストが問題数・答えの表示などにこの値を使う。
+  kokugoVocabHome: ['kokugoVocabHome', 'kokugoVocab', 'kokugoVocabStudy', 'kokugoVocabQuiz'],
   literatureLibrary: ['literatureLibrary', 'literatureReader'],
   // 数学アプリの画面。数学の歴史のテストと入試演習が、問題数と出題バランスに数学アプリの値を使う。
   mathMap: [

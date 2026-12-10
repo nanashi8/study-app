@@ -21,8 +21,9 @@ test('押した行から回した並びにする（末尾の次は先頭へ）',
   assert.deepEqual(rotateFrom(['a', 'b'], 'x'), ['a', 'b'])
 })
 
-test('暗記のある11教材はどれも暗記の画面を開け、戻り先と一覧の名前を運ぶ', () => {
-  assert.equal(CATALOG_STUDY_CONTENTS.length, 11)
+test('暗記のある12教材はどれも暗記の画面を開け、戻り先と一覧の名前を運ぶ', () => {
+  // 2026-12-11、国語の語彙の漢字の書きを足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(CATALOG_STUDY_CONTENTS.length, 12)
   for (const contentId of CATALOG_STUDY_CONTENTS) {
     const content = LEARNING_CONTENTS.find((item) => item.id === contentId)
     const ids = content.items.slice(0, 5).map((item) => item.id)

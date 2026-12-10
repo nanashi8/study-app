@@ -7,9 +7,10 @@ import { spawnSync } from 'node:child_process'
 import { LEARNING_CONTENTS } from '../src/lib/learningContentProgress.js'
 import { PROFILES, contentProfile, profilesForFiles, screenFiles } from '../scripts/content-profiles.mjs'
 
-test('全26教材が表にあり、表にあるのは今の教材だけ', () => {
+test('全27教材が表にあり、表にあるのは今の教材だけ', () => {
   const ids = LEARNING_CONTENTS.map((content) => content.id).sort()
-  assert.equal(ids.length, 26)
+  // 2026-12-11、国語の語彙の漢字の書きを足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(ids.length, 27)
   assert.deepEqual(Object.keys(PROFILES).sort(), ids)
 })
 
@@ -28,7 +29,8 @@ test('どの教材にもデータ・画面・関係するテストが見つか�
 
 test('データの正規表現は、ほかの教材群のデータを取りこまない（英語・古典・漢文・数学・社会理科で重ならない）', () => {
   const groupOf = (id) => (id.startsWith('koten') ? 'koten' : id.startsWith('kanbun') ? 'kanbun' : id.startsWith('math') ? 'math'
-    : /^(social|science)/.test(id) ? 'subjects' : id === 'gendai' ? 'gendai' : id === 'literature' ? 'literature' : 'english')
+    : /^(social|science)/.test(id) ? 'subjects' : id === 'gendai' ? 'gendai' : id === 'literature' ? 'literature'
+      : id.startsWith('kokugo') ? 'kokugo' : 'english')
   const owners = new Map()
   for (const id of Object.keys(PROFILES)) {
     for (const path of contentProfile(id).data) {

@@ -424,11 +424,12 @@ function withInitialState(patch, run) {
 }
 const renderDock = (patch) => withInitialState(patch, () => renderToStaticMarkup(React.createElement(modules.console.GlobalSpeechConsole)))
 
-test('出題を全29画面に出す：暗記・テストのどの画面にも下部の「出題」があり、英単語はすべての出題元で出す', () => {
+test('出題を全31画面に出す：暗記・テストのどの画面にも下部の「出題」があり、英単語はすべての出題元で出す', () => {
   const screens = studyScreens()
   // スペルのテスト（SpellingQuiz.jsx）は vocabQuiz・phraseQuiz の中で開くので、画面は 29 のまま、ファイルは 2 つ多い。
-  assert.equal(uniqueStudyScreens().length, 29)
-  assert.equal(screens.length, 31)
+  // 2026-12-11、国語の語彙の暗記・テスト（KokugoVocabStudy.jsx・KokugoVocabQuiz.jsx）で 31画面・33ファイル（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  assert.equal(uniqueStudyScreens().length, 31)
+  assert.equal(screens.length, 33)
   assert.deepEqual([...modules.mix.STUDY_MIX_SCREENS].sort(), uniqueStudyScreens().map(({ screen }) => screen).sort())
   for (const { file, screen } of screens) {
     const source = read(`src/screens/${file}`)
@@ -738,7 +739,7 @@ test('出題バランスを教材の設定に並べる：30画面を開く教材
     }
   }
   assert.deepEqual([...owners].sort(), [
-    'basicReading', 'dictation', 'grammar', 'kanbunHome', 'kotenList', 'listening', 'literatureLibrary', 'mathMap',
+    'basicReading', 'dictation', 'grammar', 'kanbunHome', 'kokugoVocabHome', 'kotenList', 'listening', 'literatureLibrary', 'mathMap',
     'phrases', 'readingList', 'roots', 'scienceHome', 'socialHome', 'vocabLevels', 'writing',
   ])
   assert.ok(settingsOf('home').includes('vocabMix'))

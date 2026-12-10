@@ -135,7 +135,7 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
   assert.match(advisor, /data-advisor-next-unit/)
   const expectedScreens = [
     // 2026-12-08、英語・国語（現代文・古文・漢文）・数学・理科・社会・名作の順にした。
-    'portal', 'home', 'kokugoHome', 'gendaiHome', 'kotenList', 'kanbunHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
+    'portal', 'home', 'kokugoHome', 'gendaiHome', 'kotenList', 'kanbunHome', 'kokugoVocabHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
     'vocabLevels', 'roots', 'phrases', 'grammar', 'writing', 'basicReading', 'readingList', 'listening', 'dictation', 'vocabSearch',
     'diagnostic', 'vocabCamera', 'wordRequests',
     // 自作カードは、区切り「カード自作」に置く（2026-09-30 利用者「カード自作のセクションを作るか？」）。
@@ -152,9 +152,10 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
   ])
   assert.deepEqual(
     APP_MENU_SECTIONS.map((section) => section.items.length),
-    [10, 10, 5, 1, 4, 2],
+    // 2026-12-11、国語の語彙の行（国語・語彙）を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
+    [11, 10, 5, 1, 4, 2],
   )
-  assert.equal(APP_MENU_ITEMS.length, 32)
+  assert.equal(APP_MENU_ITEMS.length, 33)
   assert.deepEqual(APP_MENU_SCREEN_DESTINATIONS, expectedScreens)
   assert.deepEqual(APP_MENU_ACTIONS, ['advisor', 'analytics', 'settings', 'reset'])
   assert.equal(new Set(APP_MENU_SCREEN_DESTINATIONS).size, expectedScreens.length)
@@ -257,7 +258,7 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
 
   // 学ぶ内容の行だけが設定を開く。ホーム・道具・保存・記録・設定の行は押すとそのまま開く。
   assert.deepEqual(APP_MENU_CONTENT_ITEMS.map((item) => item.screen), [
-    'home', 'kotenList', 'kanbunHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
+    'home', 'kotenList', 'kanbunHome', 'kokugoVocabHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
     'vocabLevels', 'roots', 'phrases', 'grammar', 'writing', 'basicReading', 'readingList', 'listening', 'dictation', 'vocabSearch',
     'diagnostic',
   ])
@@ -279,7 +280,7 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
   // 日本語の声は、訳や古典・漢文を読み上げる教材と、意味・例文の意味を読む英単語・熟語・構文の暗記カードを開く教材だけ。
   // 読み上げる範囲は、その暗記カードを開く教材だけ。
   assert.deepEqual(screensUsing('vocabMix'), [
-    'home', 'kotenList', 'kanbunHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
+    'home', 'kotenList', 'kanbunHome', 'kokugoVocabHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
     'vocabLevels', 'roots', 'phrases', 'grammar', 'writing', 'basicReading', 'readingList', 'listening', 'dictation',
   ])
   assert.deepEqual(
@@ -325,6 +326,8 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
       'screens/KanbunHome', 'screens/KanbunCatalog', 'screens/KanbunStudy', 'screens/KanbunQuiz',
       'screens/KanbunKundoku', 'screens/KanbunKundokuQuiz',
     ],
+    // 国語の語彙（2026-12-11、requests/2026-12-11-kokugo-vocab-quiz.json）。
+    kokugoVocabHome: ['screens/KokugoVocabHome', 'screens/KokugoVocab', 'screens/KokugoVocabStudy', 'screens/KokugoVocabQuiz'],
     // 社会と理科は同じ画面の部品を使う（画面名は socialHome・scienceHome など）。
     socialHome: [
       'screens/SubjectHome', 'screens/SubjectUnit', 'screens/SubjectStudy', 'screens/SubjectQuiz',

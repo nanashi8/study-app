@@ -69,6 +69,12 @@ export const PROFILES = {
   'kanbun-grammar': { data: /^data\/kanbun-grammar/, screens: /^kanbun(Catalog|Study|Quiz)/, notes: ['返り点の数は固定値'] },
   'kanbun-culture': { data: /^data\/kanbun-culture/, screens: /^kanbun(Catalog|Study|Quiz)/, notes: [] },
   'kanbun-kundoku': { data: /^data\/kanbun-kundoku/, screens: /^kanbunKundoku/, notes: ['訓読40題の点数は固定値'] },
+  // 国語の語彙（2026-12-11）。5分野のデータは1つのフォルダで、公開した分野だけが教材になる（KOKUGO_VOCAB_READY_DOMAINS）。
+  'kokugo-kanji-write': {
+    data: /^data\/kokugo-vocab\//,
+    screens: /^kokugoVocab/,
+    notes: ['分野を公開するときは KOKUGO_VOCAB_READY_DOMAINS に足し、PROFILES にも教材を足す', '中身を変えたら全件を読み直して kokugo-vocab-review を --stamp'],
+  },
   gendai: { data: /^data\/gendai\//, screens: /^gendai/, notes: ['本文・問題を変えたら gendai-content-review を --stamp（npm run audit:gendai）'] },
   literature: {
     data: /^data\/(literature|public-domain-literature)/,

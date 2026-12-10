@@ -35,6 +35,8 @@ const expected = [
   ['kanbun-grammar', 'src/screens/KanbunCatalog.jsx'],
   ['kanbun-culture', 'src/screens/KanbunCatalog.jsx'],
   ['kanbun-kundoku', 'src/screens/KanbunKundoku.jsx'],
+  // 国語の語彙は、公開した分野ごとの教材。分野のトップ（KokugoVocab.jsx）で進み具合を示す（2026-12-11）。
+  ['kokugo-kanji-write', 'src/screens/KokugoVocab.jsx'],
   ['gendai', 'src/screens/GendaiHome.jsx'],
   ['literature', 'src/screens/LiteratureLibrary.jsx'],
   ['math', 'src/screens/MathMap.jsx'],
@@ -66,6 +68,7 @@ assert.deepEqual(LEARNING_CONTENT_GROUPS.map((group) => group.id), [
   'classics',
   'kanbun',
   'gendai',
+  'kokugo',
   'other',
   'social',
   'science',

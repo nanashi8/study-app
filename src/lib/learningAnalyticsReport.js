@@ -39,6 +39,12 @@ import {
 } from './srs.js'
 import { vocabularyReviewMetrics } from './vocabScheduler.js'
 
+import {
+  KOKUGO_VOCAB_DOMAIN_BY_ID,
+  KOKUGO_VOCAB_DOMAINS,
+  KOKUGO_VOCAB_LEVEL_BY_ID,
+  getKokugoVocab,
+} from '../data/kokugo-vocab/index.js'
 const DAY_MS = 86400000
 const MIN_PREDICTION = 0.08
 const HALF_LIFE_DAYS = [0.4, 1.2, 2.6, 5.5, 11, 24, 50, 100, 180, 365]
@@ -54,6 +60,7 @@ export const LEARNING_REPORT_SUBJECTS = Object.freeze({
   english: { label: '英語', emoji: '🔤', color: '#2563eb' },
   koten: { label: '古典', emoji: '📜', color: '#b45309' },
   kanbun: { label: '漢文', emoji: '📕', color: '#9f1239' },
+  kokugo: { label: '国語の語彙', emoji: '✍️', color: '#0f766e' },
   math: { label: '数学', emoji: '📐', color: '#7c3aed' },
   social: { label: '社会', emoji: '🗾', color: '#0f766e' },
   science: { label: '理科', emoji: '🔬', color: '#15803d' },
@@ -76,6 +83,11 @@ export const LEARNING_REPORT_DOMAINS = Object.freeze({
   kanbunGrammar: { label: '漢文法', subject: 'kanbun', skill: 'kanbun_grammar', memory: true, test: true, color: '#be123c' },
   kanbunCulture: { label: '漢文常識', subject: 'kanbun', skill: 'kanbun_culture', memory: true, test: true, color: '#7c3aed' },
   kanbunKundoku: { label: '返り点・訓読', subject: 'kanbun', skill: 'kanbun_kundoku', memory: false, test: true, color: '#0369a1' },
+  // 国語の語彙は、公開した分野だけ（src/data/kokugo-vocab/index.js の KOKUGO_VOCAB_READY_DOMAINS）。
+  ...Object.fromEntries(KOKUGO_VOCAB_DOMAINS.map((meta) => [
+    meta.reportDomain,
+    { label: meta.label, subject: 'kokugo', skill: meta.skill, memory: true, test: true, color: meta.color },
+  ])),
   math: { label: '数学', subject: 'math', skill: 'math', memory: false, test: true, color: '#7c3aed' },
   socialTerms: { label: '社会の重要語句', subject: 'social', skill: 'social_terms', memory: true, test: true, color: '#0f766e' },
   socialPractice: { label: '社会の演習', subject: 'social', skill: 'social_practice', memory: false, test: true, color: '#0e7490' },
@@ -88,6 +100,9 @@ export const LEARNING_REPORT_DOMAINS = Object.freeze({
 const domainForSkill = Object.fromEntries(
   Object.entries(LEARNING_REPORT_DOMAINS).map(([domain, meta]) => [meta.skill, domain]),
 )
+
+// 国語の語彙の5分野の成績の分野名（kokugoKanjiWrite など）。
+const KOKUGO_REPORT_DOMAINS = new Set(KOKUGO_VOCAB_DOMAINS.map((meta) => meta.reportDomain))
 
 const kotenCategoryById = new Map(KOTEN_CATEGORIES.map((item) => [item.id, item]))
 const kotenGrammarCategoryById = new Map(
@@ -205,6 +220,14 @@ function descriptor(domain, item, fallbackId) {
       field: categoryMaps[domain].get(item?.category)?.label ?? '漢文全般',
       level: KANBUN_LEVEL_BY_ID[item?.level]?.label ?? '',
     }
+  }
+  if (KOKUGO_REPORT_DOMAINS.has(domain)) return {
+    catalogResolved: Boolean(item),
+    id,
+    title: item?.title ?? fallbackId,
+    subtitle: item?.meaning ?? '',
+    field: KOKUGO_VOCAB_DOMAIN_BY_ID[item?.domain]?.label ?? '国語の語彙',
+    level: KOKUGO_VOCAB_LEVEL_BY_ID[item?.level]?.label ?? '',
   }
   if (domain === 'kanbunKundoku') return {
     catalogResolved: Boolean(item),
@@ -429,6 +452,12 @@ function collectSrsRows(state, analysis, now) {
       rows.push(itemRow(domain, resolve(id), entry, analysis, now))
     }
   }
+  // 国語の語彙は1つの記録に5分野が入るので、項目の分野で成績の分野を分ける。分からない id は読み飛ばす。
+  for (const [id, entry] of Object.entries(state.kokugoVocabSrs ?? {})) {
+    const item = getKokugoVocab(id)
+    const domain = KOKUGO_VOCAB_DOMAIN_BY_ID[item?.domain]?.reportDomain
+    if (domain) rows.push(itemRow(domain, descriptor(domain, item, id), entry, analysis, now))
+  }
   return rows
 }
 
@@ -606,6 +635,10 @@ const COMPLETION_CONTENTS = Object.freeze({
   'social-terms': Object.freeze({ domain: 'socialTerms', get: getSubjectTerm }),
   'science-terms': Object.freeze({ domain: 'scienceTerms', get: getSubjectTerm }),
   'custom-cards': Object.freeze({ domain: 'customCards', get: getCustomCard }),
+  ...Object.fromEntries(KOKUGO_VOCAB_DOMAINS.map((meta) => [
+    meta.contentId,
+    Object.freeze({ domain: meta.reportDomain, get: (id) => (getKokugoVocab(id)?.domain === meta.id ? getKokugoVocab(id) : null) }),
+  ])),
 })
 
 export const STUDY_COMPLETION_CONTENT_IDS = Object.freeze(Object.keys(COMPLETION_CONTENTS))
@@ -831,6 +864,15 @@ export function learningLaunchFor(domain, ids = [], mode = 'test', title = '') {
     return {
       screen: mode === 'memory' ? 'kanbunStudy' : 'kanbunQuiz',
       params: { domain: kanbunDomain, ids: uniqueIds, title: title || '学習記録から選んだ漢文学習', size: uniqueIds.length },
+    }
+  }
+  if (KOKUGO_REPORT_DOMAINS.has(domain)) {
+    const meta = KOKUGO_VOCAB_DOMAINS.find((entry) => entry.reportDomain === domain)
+    const itemIds = uniqueIds.filter((id) => getKokugoVocab(id)?.domain === meta.id)
+    if (!itemIds.length) return { screen: 'kokugoVocab', params: { domain: meta.id } }
+    return {
+      screen: mode === 'memory' ? 'kokugoVocabStudy' : 'kokugoVocabQuiz',
+      params: { domain: meta.id, ids: itemIds, title: title || '学習記録から選んだ語', size: itemIds.length },
     }
   }
   if (domain === 'kanbunKundoku') return {
