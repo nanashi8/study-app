@@ -7,7 +7,7 @@
   "sessions": [
     "98555117-0128-4743-bf86-5536276d7f4b"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "terms-no-leak",
@@ -23,7 +23,7 @@
       "population": "社会の選ぶ問題のうち答えが語句の 4,041問",
       "check": "node --test tests/social-answer-leak.test.mjs",
       "status": "done",
-      "progress": "4,041問中4,041問を確認。問題文の書き直し213問・図の見出しの書き直し54問・誤りの選択肢の入れかえ3問（日記の作品2か所・徳政一揆・国債費。国債費は前の書き直しの表 choiceRewrites.js の行を改めた）。手がかりにならない39問（名をすべて並べる問い・数字の偶然の一致・ひらがなの並びの偶然など）は理由を台帳に記録"
+      "progress": "4,041問中4,041問を確認。問題文の書き直し213問・図の見出しの書き直し（同じ資料の設問にそろえた分をふくめ）109件・誤りの選択肢の入れかえ3問（日記の作品2か所・徳政一揆・国債費。国債費は前の書き直しの表 choiceRewrites.js の行を改めた）。手がかりにならない39問（名をすべて並べる問い・数字の偶然の一致・ひらがなの並びの偶然など）は理由を台帳に記録"
     },
     {
       "id": "sentence-choice-no-leak",
@@ -46,7 +46,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "全教材監査を通して b61feaff を main に push し、公開の処理（Deploy to GitHub Pages run 48482379594）が成功した。監査で見つかった連動する台帳（用語集の解説・図の判断・要点の黒塗り・年の食いちがい・ふりがな・漢字のかたまり・漢字語・図の見直し・中身の検査・見込み点・日本語の固定値）も押し直した"
     }
   ]
 }
