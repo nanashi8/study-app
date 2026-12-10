@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-11-such-as-no-box",
+  "title": "長文の④文型のつなぎの語の目印で、such as は（ ）で括るので ⬜︎ で囲まない",
+  "asked": [
+    "such asは⬜︎で囲まなくて良い。（）で囲んでいるので。"
+  ],
+  "sessions": [
+    "016575fc-6f23-417a-b037-8889bc1c5458"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "such-as-no-box",
+      "text": "such as の語には例の図形（⬜︎）を付けず、such as から例の終わりまでの（ ）だけを付ける。for example・for instance・e.g. の ⬜︎ と文の大きい括弧は今のまま",
+      "population": "④文型の画面を使う長文98本の中の such as すべて（11か所）と、for example・for instance・e.g. の17文",
+      "check": "node --test tests/discourse-markers.test.mjs",
+      "status": "done"
+    }
+  ]
+}
