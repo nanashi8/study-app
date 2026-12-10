@@ -88,6 +88,8 @@ overlay() {
 }
 
 prepare() {
+  # やり直しのときは clone の中にいる。消す前に外へ出る（消したフォルダの中では clone を作れない。2026-12-10）。
+  cd "$REPO" || fail "作業ツリーへ戻れない"
   rm -rf "$CLONE"
   git clone -q "$ORIGIN" "$CLONE" || fail "clone できない"
   cd "$CLONE" || fail "clone へ移れない"

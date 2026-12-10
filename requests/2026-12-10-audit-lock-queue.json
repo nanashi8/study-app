@@ -27,6 +27,22 @@
       "progress": "順番を取る3つの入口（run-tests の重いテスト・確認の重いテスト・lock の関数）すべてが同じ札の並びを通る。5つの処理が並んで、5つとも並んだ順に始まった。消えた処理の札は取り除き、待つ側には何番目か・持っている処理・前に並ぶもの・控えから出した見込みの待ち時間を出す"
     },
     {
+      "id": "ship-redo-clone",
+      "text": "公開の道具（scripts/ship-from-clone.sh）が、待つ間に origin が進んで監査からやり直すとき、消す clone の外へ出てから clone を作り直す（2026-12-10、clone の中で clone を消して「clone できない」で2回止まった）",
+      "population": "公開の道具が clone を作る道すべて（初回とやり直し。どちらも prepare を通る）",
+      "check": "node --test tests/ship-from-clone-redo.test.mjs",
+      "status": "done",
+      "progress": "clone を作る道 1つ（prepare。初回とやり直しの両方が通る）のうち1つで、作業ツリーへ戻ってから clone を消して作り直す"
+    },
+    {
+      "id": "main-ledger-counts",
+      "text": "公開の途中で main に入った英作文のコミット（5547cd71。テーマ別を14題→21題）が、全教材監査台帳のテストの固定値（学習項目数・出題数）を直しておらず、どのセッションの全監査も落ちる。固定値に7題を理由つきで足して通す（持ち主の依頼は閉じていた）",
+      "population": "全教材監査台帳のテストのうち件数の固定値で落ちた2つ（学習項目数 36,415→36,422・出題数 36,714→36,721）",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "done",
+      "progress": "2つ中2つを実測（台帳の writing カテゴリが 14→21）に合わせ、origin の最新の上でテストが通った"
+    },
+    {
       "id": "ship",
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この変更のコミット",
