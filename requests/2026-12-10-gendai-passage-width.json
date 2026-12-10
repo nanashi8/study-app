@@ -7,7 +7,7 @@
   "sessions": [
     "5d25790c-e743-40e2-a007-0a9272d5cc3c"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "passage-width",
@@ -30,8 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "scripts/ship-from-clone.sh（検証用の clone で全教材監査→push→公開の確認）。記録は /private/tmp/claude-501/s/041431909121/scratchpad/ship.log"
+      "status": "done",
+      "progress": "全教材監査（テスト373ファイル中、変わった50を流して合格・check:content・ビルド）を通し、3772e270 を main へ push、公開の処理の終わりまで確かめた"
     }
   ]
 }
