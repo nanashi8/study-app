@@ -7,7 +7,7 @@
   "sessions": [
     "144c6f35-2e1b-41a8-be39-fe71b44d6bc0"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "home-order",
@@ -30,7 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この変更のコミット",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "全教材監査（370ファイル中57を流し合格・check:content 合格）を通し、e6ebbedc を main へ push、公開の処理の終わりまで確認"
     }
   ]
 }
