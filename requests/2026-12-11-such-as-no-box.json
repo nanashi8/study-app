@@ -7,7 +7,7 @@
   "sessions": [
     "016575fc-6f23-417a-b037-8889bc1c5458"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "such-as-no-box",
@@ -16,5 +16,8 @@
       "check": "node --test tests/discourse-markers.test.mjs",
       "status": "done"
     }
+  ],
+  "shipped": [
+    "ba1d0ba7（公開の処理まで確かめた）"
   ]
 }
