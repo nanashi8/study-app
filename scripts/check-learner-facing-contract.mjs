@@ -443,7 +443,7 @@ if (actualMenuSections.join(',') !== expectedMenuSections.join(',')) {
 }
 const menuSectionCounts = APP_MENU_SECTIONS.map((section) => section.items.length)
 // 2026-12-08、国語アプリの行で「スタディアプリ」の節が 10 行、全 32 行になった（requests/2026-12-08-kokugo-app.json）。
-if (menuSectionCounts.join(',') !== '10,9,6,1,4,2') {
+if (menuSectionCounts.join(',') !== '10,10,5,1,4,2') { // 2026-12-10、ディクテーションを学習サポートから英語の学習へ移した
   errors.push(`メニューの項目数が不一致: ${menuSectionCounts.join(',')}`)
 }
 const appHomeEntry = APP_MENU_ITEMS.find((item) => item.kind === 'screen' && item.screen === 'portal')

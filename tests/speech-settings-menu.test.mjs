@@ -136,8 +136,8 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
   const expectedScreens = [
     // 2026-12-08、英語・国語（現代文・古文・漢文）・数学・理科・社会・名作の順にした。
     'portal', 'home', 'kokugoHome', 'gendaiHome', 'kotenList', 'kanbunHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
-    'vocabLevels', 'vocabSearch', 'writing', 'roots', 'readingList', 'basicReading', 'phrases', 'grammar', 'listening',
-    'diagnostic', 'dictation', 'vocabCamera', 'wordRequests',
+    'vocabLevels', 'roots', 'phrases', 'grammar', 'writing', 'basicReading', 'readingList', 'listening', 'dictation', 'vocabSearch',
+    'diagnostic', 'vocabCamera', 'wordRequests',
     // 自作カードは、区切り「カード自作」に置く（2026-09-30 利用者「カード自作のセクションを作るか？」）。
     'customWords',
     'myList', 'myLearning', 'myGrammar', 'progress',
@@ -152,7 +152,7 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
   ])
   assert.deepEqual(
     APP_MENU_SECTIONS.map((section) => section.items.length),
-    [10, 9, 6, 1, 4, 2],
+    [10, 10, 5, 1, 4, 2],
   )
   assert.equal(APP_MENU_ITEMS.length, 32)
   assert.deepEqual(APP_MENU_SCREEN_DESTINATIONS, expectedScreens)
@@ -258,8 +258,8 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
   // 学ぶ内容の行だけが設定を開く。ホーム・道具・保存・記録・設定の行は押すとそのまま開く。
   assert.deepEqual(APP_MENU_CONTENT_ITEMS.map((item) => item.screen), [
     'home', 'kotenList', 'kanbunHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
-    'vocabLevels', 'vocabSearch', 'writing', 'roots', 'readingList', 'basicReading', 'phrases', 'grammar', 'listening',
-    'diagnostic', 'dictation',
+    'vocabLevels', 'roots', 'phrases', 'grammar', 'writing', 'basicReading', 'readingList', 'listening', 'dictation', 'vocabSearch',
+    'diagnostic',
   ])
   assert.equal(APP_MENU_ITEMS.find((item) => item.screen === 'portal').settings, undefined)
   // 保存される設定は、どれもいずれかの教材の設定に並ぶ。
@@ -280,15 +280,15 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
   // 読み上げる範囲は、その暗記カードを開く教材だけ。
   assert.deepEqual(screensUsing('vocabMix'), [
     'home', 'kotenList', 'kanbunHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
-    'vocabLevels', 'writing', 'roots', 'readingList', 'basicReading', 'phrases', 'grammar', 'listening', 'dictation',
+    'vocabLevels', 'roots', 'phrases', 'grammar', 'writing', 'basicReading', 'readingList', 'listening', 'dictation',
   ])
   assert.deepEqual(
     screensUsing('ttsJapaneseVoiceURI'),
-    ['home', 'literatureLibrary', 'vocabLevels', 'vocabSearch', 'roots', 'readingList', 'basicReading', 'phrases'],
+    ['home', 'literatureLibrary', 'vocabLevels', 'roots', 'phrases', 'basicReading', 'readingList', 'vocabSearch'],
   )
   assert.deepEqual(
     screensUsing('speechRange'),
-    ['home', 'literatureLibrary', 'vocabLevels', 'vocabSearch', 'roots', 'readingList', 'basicReading', 'phrases'],
+    ['home', 'literatureLibrary', 'vocabLevels', 'roots', 'phrases', 'basicReading', 'readingList', 'vocabSearch'],
   )
   assert.deepEqual(screensUsing('speechRange'), screensUsing('autoSpeak').filter((screen) => screen !== 'dictation'))
   assert.equal(contentSettingsSummary({ settings: settingsOf('writing') }), '問題数・出題バランス・読み上げ')
