@@ -56,7 +56,7 @@ test('gendai-dm: 辞書に当たった候補のすべてに台帳の行がちょ
     }
   }
   assert.deepEqual(problems, [])
-  assert.equal(candidates, 464)
+  assert.equal(candidates, 466)
 })
 
 test('gendai-dm: 台帳は道具（判断の表）から書き出したものと同じ', () => {
@@ -72,7 +72,7 @@ test('gendai-dm: 記号・波線の数（読んだ判断が変わったら、こ
       counts[symbol] = (counts[symbol] ?? 0) + 1
     }
   }
-  assert.deepEqual(counts, { '▷◁': 58, '▷': 18, '◁': 21, '⬜︎': 13, '◯': 43, '（）': 10, '波': 124, '外': 177 })
+  assert.deepEqual(counts, { '▷◁': 58, '▷': 18, '◁': 21, '⬜︎': 13, '◯': 43, '（）': 10, '波': 125, '外': 178 })
 })
 
 test('gendai-dm: 例示（たとえば・例えば）は図形を付けず文を括弧で括り、逆接の図形は むしろ・かえって・ただし に付けない', () => {
@@ -92,6 +92,29 @@ test('gendai-dm: 例示（たとえば・例えば）は図形を付けず文を
   }
   assert.deepEqual(problems, [])
   assert.equal(examples, 10)
+})
+
+test('gendai-dm: もちろん・たしかに・確かに は文の中もすべて読み、強調なら波線・譲歩の前置きなら付けない（2026-12-11「強調されていれば波線」）', () => {
+  const found = []
+  for (const passage of GENDAI_PASSAGES) {
+    const rows = GENDAI_DISCOURSE_LEDGER[passage.id].map(parseLedgerRow)
+    const sentences = gendaiDiscourseMarks(passage)
+    passage.sentences.forEach((sentence, index) => {
+      for (const match of sentence.text.matchAll(/もちろん|たしかに|確かに/gu)) {
+        const nth = sentence.text.slice(0, match.index).split(match[0]).length
+        const row = rows.find((item) => item.sentence === index && item.word === match[0] && item.nth === nth)
+        found.push(`${passage.id} ${index + 1}:${match[0]}:${row?.symbol ?? 'なし'}`)
+        if (row?.symbol === '波') {
+          const wavy = sentences[index].wavy
+          assert.ok(wavy && wavy.start <= match.index && match.index < wavy.end, `${passage.id} 第${index + 1}文：波線が「${match[0]}」にかからない`)
+        }
+        if (row && row.symbol !== '波') assert.equal(row.symbol, '外', `${passage.id} 第${index + 1}文：記号を付けている`)
+      }
+    })
+  }
+  assert.deepEqual(found.filter((item) => item.endsWith(':なし')), [])
+  assert.equal(found.length, 9)
+  assert.deepEqual(found.filter((item) => item.endsWith(':波')), ['gd_ct_mitate 52:たしかに:波'])
 })
 
 test('gendai-dm: 小説には波線を引かない（強調の言い方があっても筆者の主張ではない）', () => {
