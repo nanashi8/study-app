@@ -1,7 +1,8 @@
 // 長文の④文型の画面で、つなぎの語（ディスコースマーカー）・指示語・例の範囲を構造台帳から決める。
 // 依頼: requests/2026-12-10-discourse-marker-prototype.json（2026-12-10〜11 利用者の依頼。試作を経て 12-11「本採用しなさい。」）
-//   順接 ▷・逆接 ▷◁・理由 ◁・要約・説明 ⬜︎・並列・追加 ◯ の図形を語に重ねて描き、例は ⬜︎ と内容の ( )、
-//   for example・for instance・e.g. の文は文頭から文末まで大きい括弧、指示語と並べる語（first・one・another など）は二重下線。
+//   順接 ▷・逆接 ▷◁（主張や話の流れが変わる表現だけ）・理由 ◁・要約・説明 ⬜︎・並列・追加 ◯ の図形を語に重ねて描く。
+//   例示の表現には図形を付けず括弧で括るだけ（for example・for instance・e.g. の文は文頭から文末まで大きい括弧、
+//   such as は such as から例の終わりまで （ ））。指示語と並べる語（first・one・another など）は二重下線。
 // 構造台帳の入れ子から語の役割を読み、副詞節の種類（副詞節:理由 など）と [接 …] の要素から機械で決める。
 // 画面は src/components/NestedRoleSentence.jsx、試作の道具は scripts/prototype-discourse-markers.mjs（同じ判定を使う）。
 
@@ -92,7 +93,11 @@ const nodeWords = (node, words) => words.slice(node.first, node.last + 1)
 const sentenceStart = (k, words) => k === 0 || /[.;:!?]["”’]?$/.test(words[k - 1].t) || /^[“‘"]/.test(words[k].t)
 
 // 副詞節の種類 → 目印の種類
-const CLAUSE_KIND = { 理由: 'reason', 原因: 'reason', 対比: 'contrast', 譲歩: 'contrast' }
+// 2026-12-11「逆説の図形は、主張や話の流れが変わる表現にのみ付けなさい」（requests/2026-12-11-example-paren-contrast-flow.json）：
+//   対比の while・whereas は2つを並べて比べるだけで流れは変わらないので付けない。譲歩の節は although・though・even though
+//   （前を認めてから主張へ向きを変える）だけに付け、even if・even when・whether・no matter（どちらでも変わらない条件）には付けない。
+const CLAUSE_KIND = { 理由: 'reason', 原因: 'reason' }
+const TURNING_CONCESSIONS = new Set(['although', 'though', 'even though'])
 // 単語・言い回しの目印（長いものから当てる）。cond は語の置かれ方で当てるかを決める。
 const PHRASES = [
   ['on the other hand', 'contrast'], ['in other words', 'summary'], ['to sum up', 'summary'], ['to put it simply', 'summary'],
@@ -100,7 +105,7 @@ const PHRASES = [
   ['in addition', 'add'], ['as well', 'add'], ['in contrast', 'contrast'], ['by contrast', 'contrast'], ['even so', 'contrast'],
   ['on the contrary', 'contrast'], ['in short', 'summary'], ['in brief', 'summary'], ['in summary', 'summary'],
   ['in conclusion', 'summary'], ['for example', 'example'], ['for instance', 'example'], ['such as', 'example'],
-  ['however', 'contrast'], ['nevertheless', 'contrast'], ['nonetheless', 'contrast'], ['instead', 'contrast'],
+  ['however', 'contrast'], ['nevertheless', 'contrast'], ['nonetheless', 'contrast'],
   ['therefore', 'forward'], ['thus', 'forward'], ['hence', 'forward'], ['consequently', 'forward'], ['accordingly', 'forward'],
   ['moreover', 'add'], ['furthermore', 'add'], ['additionally', 'add'], ['also', 'add'], ['namely', 'summary'],
   ['e.g', 'example'],
@@ -173,6 +178,7 @@ export function findMarkers(words, root) {
     if (label.startsWith('副詞節:') && parent.first === k) {
       const sort = label.slice(4).split(/[:>]/)[0]
       if (CLAUSE_KIND[sort] && text !== 'that') take(k, b, CLAUSE_KIND[sort])
+      else if (sort === '譲歩' && TURNING_CONCESSIONS.has(text)) take(k, b, 'contrast')
       else if (sort === '結果' && text.startsWith('so')) take(k, b, 'forward')
       continue
     }
@@ -194,6 +200,8 @@ export function findMarkers(words, root) {
       if (phrase === 'also' && norm(words[k - 1]?.t ?? '') === 'but') continue
       // such as they（そういう人たち）のように、後ろが代名詞なら例ではない
       if (phrase === 'such as' && /^(i|you|he|she|it|we|they)$/.test(norm(words[b + 1]?.t ?? ''))) continue
+      // however は文の副詞（コンマで区切る「しかし」）だけ。however reasonable …（どんなに…でも）は譲歩の条件で流れは変わらない
+      if (phrase === 'however' && !/[,;.!?][\u0022\u201d\u2019]?$/.test(words[b].t)) continue
       take(k, b, kind)
       break
     }
@@ -277,8 +285,10 @@ function innermostContainer(w, m, root) {
   return root
 }
 
-// 目印の種類（図形）：順接 ▷・逆接 ▷◁・理由 ◁・要約説明 ⬜︎・例 ⬜︎・並列追加 ◯
-export const DISCOURSE_MARK_KINDS = Object.freeze(['forward', 'contrast', 'reason', 'summary', 'example', 'add'])
+// 目印の種類（図形）：順接 ▷・逆接 ▷◁・理由 ◁・要約説明 ⬜︎・並列追加 ◯。
+// 例示（example）は判定の中だけの種類で、図形は描かない（2026-12-11「for exampleは例示の接続詞なので、⬜︎を付けないてください。
+// 例示の表現は（）で括るだけにしなさい」requests/2026-12-11-example-paren-contrast-flow.json）。
+export const DISCOURSE_MARK_KINDS = Object.freeze(['forward', 'contrast', 'reason', 'summary', 'add'])
 
 /**
  * 1文の目印を、構造台帳の語の並び（空白で区切った語。句読点は前の語に付く）ごとに返す。
@@ -308,26 +318,22 @@ export function discourseMarks(markup = '') {
     sentenceClose: false,
   }))
   marks.forEach((mark, group) => {
-    // 2026-12-11「such asは⬜︎で囲まなくて良い。（）で囲んでいるので」：such as は語に図形を付けず、例の （ ） だけを付ける
-    //（requests/2026-12-11-such-as-no-box.json）。
-    if (mark.kind === 'example' && norm(words[mark.a].t) === 'such' && mark.example) {
-      out[mark.example.from].parenOpen += 1
-      out[mark.example.to].parenClose += 1
+    // 例示の表現は語に図形を付けず、括弧で括るだけ（such as は 12-11 requests/2026-12-11-such-as-no-box.json、
+    // for example などは 12-11 requests/2026-12-11-example-paren-contrast-flow.json）。
+    if (mark.kind === 'example') {
+      // 2026-12-11「for exampleは、節を囲む括弧より大きい図形の括弧で始めから終わりまで文頭と文末を囲い」
+      if (isSentenceExample(mark, words)) {
+        mark.sentence = true
+        out[0].sentenceOpen = true
+        out.at(-1).sentenceClose = true
+      } else if (mark.example) {
+        out[mark.example.from].parenOpen += 1
+        out[mark.example.to].parenClose += 1
+      }
       return
     }
     for (let i = mark.a; i <= mark.b; i++) {
       Object.assign(out[i], { kind: mark.kind, group, groupFirst: i === mark.a, groupLast: i === mark.b })
-    }
-    // 2026-12-11「for exampleは、節を囲む括弧より大きい図形の括弧で始めから終わりまで文頭と文末を囲い」
-    if (isSentenceExample(mark, words)) {
-      mark.sentence = true
-      out[0].sentenceOpen = true
-      out.at(-1).sentenceClose = true
-      return
-    }
-    if (mark.example) {
-      out[mark.example.from].parenOpen += 1
-      out[mark.example.to].parenClose += 1
     }
   })
   return { balanced, words: out, marks }

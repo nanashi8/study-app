@@ -297,7 +297,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-11、国語の語彙の画面・部品・表の文言で 19442（requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 2026-12-11、長文の④文型のつなぎの語の目印の出し入れのボタン（記号・二重下線・全て）と、目印を決める部品の役割の名前で 19460
   // （requests/2026-12-10-discourse-marker-prototype.json）。
-  assert.equal(result.learnerJapaneseEntries, 19460)
+  // 2026-12-11、逆接を話の流れが変わる表現だけにして、譲歩の節を although などに限る判定の文字 '譲歩' が増えて 19461
+  //（requests/2026-12-11-example-paren-contrast-flow.json）。
+  assert.equal(result.learnerJapaneseEntries, 19461)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -519,7 +521,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-11、英単語・熟語のスペルのテストの画面と入口の文で +71（requests/2026-12-11-vocab-test-meaning-spelling.json）。
     + 71 + 183
     // 2026-12-11、④文型のつなぎの語の目印の出し入れのボタンと、目印を決める部品の役割の名前で +18（requests/2026-12-10-discourse-marker-prototype.json）。
-    + 18)
+    + 18
+    // 2026-12-11、譲歩の節を although などに限る判定の文字 '譲歩' で +1（requests/2026-12-11-example-paren-contrast-flow.json）。
+    + 1)
   assert.equal(result.issues.length, 0)
 })
 

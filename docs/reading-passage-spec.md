@@ -275,8 +275,12 @@ push の前に、クリーンな複製で次を全部通す。
 ### ④の目印の見た目（利用者が決めた形。変えるときは利用者に聞く）
 
 - 1色（墨色）で、図形は語の上に重ねて描く。順接 ▷、逆接 ▷◁、理由 ◁、要約説明 ⬜︎、並列追加 ◯（and・or は全部囲む）。
-- for example・for instance・e.g. は ⬜︎ と、文頭から文末までの大きい括弧。
-- such as は such as から例の終わりまでを （ ） で括り、⬜︎ は付けない（2026-12-11）。
+- 逆接 ▷◁ は、主張や話の流れが変わる表現にだけ付ける（2026-12-11）。付けるのは but・yet・and yet・however（コンマで区切る文の副詞）・
+  nevertheless・nonetheless・even so・on the contrary・on the other hand・by contrast・in contrast・though・although・even though。
+  付けないのは instead・instead of（代わりに）、対比の while・whereas（2つを並べて比べる）、譲歩の条件の even if・even when・whether・
+  no matter・however＋形容詞（どちらでも変わらない）。
+- 例示の表現には図形を付けず、括弧で括るだけ（2026-12-11）。for example・for instance・e.g. は文頭から文末までの大きい括弧、
+  such as は such as から例の終わりまでの （ ）。
 - 指示語（this・it・they など）と並べる語（one・first・another など）は同じ二重下線。二重下線は文型の線・札に重ねない。
 
 ### 目印を読む

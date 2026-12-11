@@ -124,8 +124,10 @@ test('screen: ④で図形が語＋約1文字×1.5文字の大きさで重なら
     const shapes = await page.evaluate(measure)
     const bad = shapes.filter((item) => item.extraEm < 0.5 || item.extraEm > 0.75 || Math.abs(item.heightEm - 1.5) > 0.02 || item.hits)
     assert.deepEqual(bad, [], JSON.stringify(bad, null, 1))
-    // この長文にある種類（順接・逆接・理由・例・並列追加）
-    assert.deepEqual([...new Set(shapes.map((item) => item.kind))].sort(), ['add', 'contrast', 'example', 'forward', 'reason'])
+    // この長文にある種類（順接・逆接・理由・並列追加）
+    // 2026-12-11、例示（for example など）には図形を描かない。この長文の for example の文は大きい括弧だけ
+    //（requests/2026-12-11-example-paren-contrast-flow.json）。
+    assert.deepEqual([...new Set(shapes.map((item) => item.kind))].sort(), ['add', 'contrast', 'forward', 'reason'])
     // 二重下線は、④の役割の線と札（S・V・O・C・M など）に重ならない
     // （2026-12-11「二重下線が文型表示と被るので修正しなさい」。requests/2026-12-11-discourse-marker-such-as-underline.json）
     const underlineHits = await page.evaluate(() => {

@@ -23,10 +23,10 @@ import { cx } from './ui.jsx'
 // 語句の区切りは③直訳と同じ（直訳の台帳）。and・or・but の並びは前と同じく改行して縦にそろえる。
 // 語ごとの入れ子の段は src/lib/nested-role-layout.js。
 // つなぎの語の目印（2026-12-11 本採用。requests/2026-12-10-discourse-marker-prototype.json、判定は src/lib/discourse-markers.js）：
-//   順接 ▷・逆接 ▷◁・理由 ◁・要約説明 ⬜︎・例 ⬜︎・並列追加 ◯ の図形を語の上に1色（墨色）で重ねて描く。図形は横が語＋約1文字
-//   （語の左右に .3em の余白）、縦は1.5文字の高さで、隣の語や , . に重ならない。2語以上のまとまり（for example など）は1つの図形。
-//   指示語と並べる語（this・it・one・first・another など）は二重下線、such as の内容は （ ）、for example・for instance・e.g. の
-//   文は文頭から文末まで大きい括弧。出し入れは画面下部の「段」の欄（ReadingSteps の記号・二重下線・（ ）・全て）で、
+//   順接 ▷・逆接 ▷◁（主張や話の流れが変わる表現だけ）・理由 ◁・要約説明 ⬜︎・並列追加 ◯ の図形を語の上に1色（墨色）で重ねて描く。
+//   図形は横が語＋約1文字（語の左右に .3em の余白）、縦は1.5文字の高さで、隣の語や , . に重ならない。2語以上のまとまり
+//   （on the other hand など）は1つの図形。指示語と並べる語（this・it・one・first・another など）は二重下線。例示の表現は図形を
+//   付けず括弧だけ（such as は such as から例の終わりまで （ ）、for example・for instance・e.g. の文は文頭から文末まで大きい括弧。12-11）。出し入れは画面下部の「段」の欄（ReadingSteps の記号・二重下線・（ ）・全て）で、
 //   見えなくするだけで場所は残す（文字は動かない）。
 const SVG_NS = 'http://www.w3.org/2000/svg'
 const MARK_SHAPES = Object.freeze({
