@@ -137,7 +137,7 @@ export default [
   "“Swallow, Swallow, little Swallow,”=「ツバメさん、ツバメさん、小さなツバメさん」と / said the Prince,=王子は言った / “will you not stay=「いてくれないか / with me=わたしといっしょに / one night longer?”=もう一晩」",
   "“It is winter,”=「冬です」と / answered the Swallow,=ツバメは答えた / “and the chill snow=「そして冷たい雪が / will soon be here=もうすぐここに来ます",
   "In Egypt=エジプトでは / the sun=太陽が / is warm=あたたかく / on the green palm-trees,=緑のヤシの木の上で / and the crocodiles=そしてワニは / lie=寝そべり / in the mud=泥の中に / and look lazily about them=そしてものうげにあたりを見ています",
-  "My companions=ぼくの仲間は / are building=作っています / a nest=巣を / in the Temple of Baalbec,=バールベックの神殿で / and the pink and white doves=そしてピンクと白のハトが / are watching them,=それを見て / and cooing=そしてクークー鳴いています / to each other=おたがいに",
+  "My companions=ぼくの仲間は / are building=作っています / a nest=巣を / in the Temple of Baalbec,=バールベックの神殿で / and the pink and white doves=そしてピンクと白のハトが / are watching them,=彼らを見て / and cooing=そしてクークー鳴いています / to each other=おたがいに",
   "Dear Prince,=王子さま / I must leave you,=ぼくはあなたを置いていかなければなりません / but I will never forget you,=でもあなたのことは決して忘れません / and next spring=そして来年の春 / I will bring you back=あなたに持ち帰ります / two beautiful jewels=二つの美しい宝石を / in place of those=それらのかわりに / you have given away=（それを）あなたが人にあげてしまった",
   "The ruby=ルビーは / shall be redder=もっと赤くなるでしょう / than a red rose,=赤いバラより / and the sapphire=そしてサファイアは / shall be as blue=同じくらい青くなるでしょう / as the great sea.”=大きな海と」",
   "“In the square below,”=「下の広場に」と / said the Happy Prince,=幸福な王子は言った / “there stands=「立っている / a little match-girl=小さなマッチ売りの少女が",

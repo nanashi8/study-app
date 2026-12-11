@@ -1,8 +1,8 @@
 // p_3_ai_class_rules（Rules We Wrote Ourselves）の直訳。1行が1文（本文の順）。形は src/lib/reading-literal.js。
 export default [
   "Last year,=去年 / many students=多くの生徒が / at our school=わたしたちの学校の / began using=使い始めました / AI chat tools=AIのチャットの道具を / for homework=宿題に",
-  "Some=ある人は / used=使い / them=それを / to check spelling,=つづりを確かめるために / and others=そしてほかの人は / asked=求めました / for ideas=アイデアを / before writing=書く前に",
-  "A few students=何人かの生徒は / copied=写し / whole answers=答えをまるごと / and did not read=そして読みませんでした / them=それを / carefully=注意深く",
+  "Some=ある人は / used=使い / them=それらを / to check spelling,=つづりを確かめるために / and others=そしてほかの人は / asked=求めました / for ideas=アイデアを / before writing=書く前に",
+  "A few students=何人かの生徒は / copied=写し / whole answers=答えをまるごと / and did not read=そして読みませんでした / them=それらを / carefully=注意深く",
   "One teacher=ある先生が / noticed=気づきました / that several reports=いくつかのレポートが〜ことに / used=使っている / the same unusual phrase=同じめずらしい言い回しを",
   "Teachers=先生たちは / were worried,=心配しました / but they=しかし彼らは / did not want=望みませんでした / to ban=禁止することを / the tools=その道具を / completely=完全に",
   "Instead,=そのかわりに / the school=学校は / asked=頼みました / each class=それぞれのクラスに / to write=書くように / its own rules=自分たちのきまりを",
@@ -20,7 +20,7 @@ export default [
   "They=生徒は / must also write=書かなければもなりません / a short note=短いメモを / about the parts=部分について / they changed themselves=（その部分を）自分で変えた",
   "The rules=きまりは / also ask=頼みもします / students=生徒に / to keep=とっておくように / their first draft=最初の下書きを",
   "Teachers=先生は / can then compare=そうすれば比べられます / the draft=下書きを / with the finished report=できあがったレポートと",
-  "The rules=きまりは / are not perfect,=完ぺきではありません / and we=そしてわたしたちは / will read them again=もう一度読みます / in March=3月に",
+  "The rules=きまりは / are not perfect,=完ぺきではありません / and we=そしてわたしたちは / will read them again=もう一度それらを読みます / in March=3月に",
   "Our class=わたしたちのクラスは / will collect=集めます / new examples=新しい例を / every month=毎月 / until then=そのときまで",
   "Some students=何人かの生徒は / still think=今も思っています / that any use=どんな使い方も〜と / of AI=AIの / is unfair=ずるい",
   "Others=ほかの人は / say=言います / that people=人々は〜と / will use=使うだろう / these tools=これらの道具を / at work=仕事で / in the future=将来",

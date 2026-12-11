@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-11-svoc-pronoun-literal-audit",
+  "title": "④文型の直訳で them が「それらを」になっていない誤りを直し、ほかに④の表示の誤りがないかを全文で確かめて直す",
+  "asked": [
+    "文型の指示語でthemの役がそれらをになっていない。そのほか文型の表示に誤りがないか確認しなさい。"
+  ],
+  "sessions": [
+    "d8c604a5-b78a-48e2-869f-a7aac7790a90"
+  ],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "pronoun-literal",
+      "text": "④の直訳で、指示語・代名詞（them・they・it・its・their・these・those・this・that・he・she・him・her など）の訳が、数（それ／それら）・指すもの（人／物）・役割（S は「は・が」、O は「を」など）に合い、訳し落としがない。全部を1か所ずつ読んだ台帳に記録する",
+      "population": "英語の長文98本・基礎長文・名作の英語の④の全2,753文に出る、指示語・代名詞のすべて",
+      "check": "node --test --test-name-pattern=pronoun tests/svoc-literal-audit.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "role-literal-match",
+      "text": "④の役割（S・V・O・C・M）と直訳が食いちがう語句（S なのに「を」、O なのに「は」など）を機械で全部拾い、1件ずつ読んで直すか、正しい理由を台帳に書く",
+      "population": "④の全2,753文の、直訳の語句のすべて",
+      "check": "node --test --test-name-pattern=role tests/svoc-literal-audit.test.mjs",
+      "status": "done"
+    }
+  ],
+  "closedNote": "全2,753文・直訳の語句16,617で拾った疑い863件を全部読んだ。直したのは25か所（複数の代名詞を単数の「それ」で訳した18・目的語の it・them の訳し落とし5・O なのに「は」2）。残る838件は正しいと決めて docs/audits/svoc-literal-review.json に記録（数に合う別の言い方5・名詞への言いかえや日本語で省く言い方658・英語の語順による見かけのずれ175）。構造台帳の S・V・O・C・M の切り方そのものは見直していない"
+}

@@ -10,7 +10,7 @@ export default [
   "Households=家庭は / may use=使うことがあります / less electricity=より少ない電気を / when bills compare=請求書が比べるとき / their use=その家の使用量を / with that of similar homes=似た家々のそれ（使用量）と",
   "Such interventions=そうした働きかけは / are sometimes called=ときに呼ばれます / nudges=ナッジと / because they alter=なぜなら、それらは変えるから / behavior=行動を / without formally removing options=選択肢を正式に取り除くことなく",
   "Their appeal=その魅力は / is clear=はっきりしています / in settings=場面では / where information is complex,=（そこでは）情報が複雑で / attention is limited,=注意に限りがあり / and delay carries real costs=そして先延ばしが本当の損失をともなう",
-  "A well-designed default=よく設計された初期設定は / may help=助けるかもしれません / people=人々が / carry out=実行するのを / an intention=意図を / they already have=（それを）すでに持っている / but repeatedly postpone=しかし何度も先延ばしにしている",
+  "A well-designed default=よく設計された初期設定は / may help=助けるかもしれません / people=人々が / carry out=実行するのを / an intention=意図を / they already have=（それを）彼らがすでに持っている / but repeatedly postpone=しかし何度も先延ばしにしている",
   "It=それは / can also reduce=減らすこともできます / the advantage=有利さを / enjoyed by people=人々に享受されている / who have more time, confidence,=（その人々は）より多くの時間、自信、 / or expert assistance=あるいは専門家の助けを持つ / for navigating procedures=手続きを進めるための",
   "The same feature=同じ仕組みが / can assist=助けることがあります / one group=ある集団を / while quietly creating=ひそかに作りながら / a new obstacle=新しい障害を / for another=別の集団にとっての",
   "The ethical difficulty=倫理上の難しさは / begins=始まります / with the fact=事実から / that influence and assistance=影響と支援が〜という / are not easily separated=簡単には分けられない（という）",
