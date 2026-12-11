@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-11-spelling-no-mistake-message",
+  "title": "スペルの問題で、違う文字を選んだときの「不正解として記録します」の文を出さない",
+  "asked": [
+    "違う文字を選んだので不正解として記録しますというメッセージは不要！",
+    "ざんねん、違う文字を1回選びました、不要！"
+  ],
+  "sessions": [
+    "016575fc-6f23-417a-b037-8889bc1c5458"
+  ],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "no-message",
+      "text": "スペルの問題で違う文字を押しても、答える途中に「不正解として記録します」の文を出さない（記録はこれまでどおり不正解）",
+      "population": "スペルの問題の画面（英単語・熟語・構文で共通の SpellingQuiz.jsx）",
+      "check": "node --test tests/spelling-quiz-screen.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "no-wrong-result-text",
+      "text": "スペルの問題で違う文字を選んで答え終えたとき、答え合わせに「ざんねん…」と「ちがう文字をn回選びました」を出さない（つづり・発音・意味・成り立ちはそのまま見せる）",
+      "population": "スペルの問題の答え合わせ（英単語・熟語・構文で共通の SpellingQuiz.jsx）",
+      "check": "node --test tests/spelling-quiz-screen.test.mjs",
+      "status": "done"
+    }
+  ]
+}
