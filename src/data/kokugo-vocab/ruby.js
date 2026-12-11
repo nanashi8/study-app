@@ -21,6 +21,8 @@ export const KOKUGO_RUBY_CHOICES = Object.freeze({
   'kt-腐れ縁は離れず': 'くさ|えん|はな',
   'kt-遼東の豕': 'りょうとう|いのこ',
   'kt-武士に二言はない': 'ぶし|にごん',
+  'kt-我が物顔': 'わ|ものがお',
+  'kt-暑さ寒さも彼岸まで': 'あつ|さむ|ひがん',
 })
 
 function splitRuns(title) {

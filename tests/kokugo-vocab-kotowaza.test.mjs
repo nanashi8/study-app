@@ -9,6 +9,12 @@ test('ことわざ・慣用句・故事成語は1,000件前後を公開し、全
   assertDomainDone('kotowaza')
 })
 
+// 高校の段を1,000件以上に広げた。入試に出た語を先に足し、足りない分は大学入試向けの定番の語で埋めた（requests/2026-12-11-kokugo-vocab-high-expand.json）。
+test('ことわざ・慣用句の高校の段は1,000件以上あり、足した語は全件に入試か定番の裏づけがある', () => {
+  assertDomainDone('kotowaza', { highMin: 1000 })
+})
+
+
 test('ことわざ・慣用句・故事成語は、どれにも種類があり、故事成語には由来がある', () => {
   const kinds = Object.values(KOKUGO_KOTOWAZA_KINDS).map((kind) => kind.id)
   for (const item of kokugoVocabItems('kotowaza')) {

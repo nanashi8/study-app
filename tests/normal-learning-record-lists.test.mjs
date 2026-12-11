@@ -31,19 +31,19 @@ const EXPECTED_COUNTS = Object.freeze({
   // 2026-12-03、理科の語句76語を足した（requests/2026-12-02-choice-match-science-100.json）。
   // 2026-12-04、高校の物理の冊（語句468語・問題512問）と化学の冊（語句480語・問題512問）を足した（requests/2026-12-04-high-school-common-test-100.json）。
   'science-terms': 502 + 76 + 17 + 468 + 480 + 11,
-  // 2026-12-11、国語の語彙の漢字の書き（requests/2026-12-11-kokugo-vocab-quiz.json）。
-  'kokugo-kanji-write': 1006,
-  'kokugo-kanji-read': 997,
-  'kokugo-yoji': 962,
-  'kokugo-kotowaza': 985,
-  'kokugo-abstract': 987,
+  // 2026-12-11、国語の語彙の漢字の書き（requests/2026-12-11-kokugo-vocab-quiz.json）。同じ日、高校の段を広げた（requests/2026-12-11-kokugo-vocab-high-expand.json）。
+  'kokugo-kanji-write': 1352,
+  'kokugo-kanji-read': 1383,
+  'kokugo-yoji': 1181,
+  'kokugo-kotowaza': 1343,
+  'kokugo-abstract': 1341,
 })
 
-test('指定16カテゴリの通常入口15,966項目を欠落なくスワイプ記録へ接続する', () => {
+test('指定16カテゴリの通常入口17,629項目を欠落なくスワイプ記録へ接続する', () => {
   // 2026-12-11、国語の語彙の漢字の書き・漢字の読み・四字熟語・ことわざ・慣用句・抽象語句を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
   assert.equal(NORMAL_LEARNING_RECORD_ENTRIES.length, 16)
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
-  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987)
+  assert.equal(NORMAL_LEARNING_RECORD_TOTAL, 9_308 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354)
   assert.deepEqual(
     Object.fromEntries(NORMAL_LEARNING_RECORD_ENTRIES.map((entry) => [entry.id, entry.items.length])),
     EXPECTED_COUNTS,
