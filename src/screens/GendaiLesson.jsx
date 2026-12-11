@@ -113,7 +113,7 @@ function SentenceText({ passage, index, checked }) {
   return parts.map((part, partIndex) => {
     if (part.mark) {
       return (
-        <span key={partIndex} className="underline decoration-sky-600 decoration-2 underline-offset-[5px]" data-gendai-mark={part.mark}>
+        <span key={partIndex} className="gd-sideline" data-gendai-mark={part.mark}>
           <MarkedPieces pieces={split[partIndex]} sentence={index} />
           <sup className="ml-0.5 text-[10px] font-black text-sky-700">{part.mark}</sup>
         </span>

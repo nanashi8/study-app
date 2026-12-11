@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-11-gendai-underline-broken",
+  "title": "現代文の設問の傍線部の下線が、つなぎの語の記号・波線と重なるところで切れたりずれたりしないようにする",
+  "asked": [
+    "現代文の設問の棒線部の見た目が寸断してずれて表示されている。"
+  ],
+  "sessions": [
+    "c2631fe2-1133-4097-aa8e-468b32d78945"
+  ],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "underline-continuous-all-marks",
+      "text": "全23本の本文のすべての傍線部で、下線が1行の中で途切れず、同じ高さの1本の線として描かれる（記号・波線・括弧の表示の有無にかかわらず）",
+      "population": "現代文の全23本の本文に出てくる傍線部すべて",
+      "check": "node --test tests/gendai-underline-continuous.test.mjs",
+      "status": "done"
+    }
+  ]
+}
