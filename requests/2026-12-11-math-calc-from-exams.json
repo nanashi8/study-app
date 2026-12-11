@@ -11,7 +11,7 @@
   "sessions": [
     "8a5cf5df-85be-42fc-b7dd-b23ccc7f46b5"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "calc-problems-from-exams",
@@ -58,7 +58,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "全教材監査（テスト412ファイル・check:content・ビルド）を通して c5d03b42 で main に push し、公開の処理まで通った。"
     }
   ]
 }
