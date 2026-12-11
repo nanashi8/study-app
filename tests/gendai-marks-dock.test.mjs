@@ -1,0 +1,156 @@
+// 現代文の本文の記号・括弧・波線の出し入れを、画面下部の枠の「記号」の欄から押す（依頼台帳 requests/2026-12-11-gendai-marks-dock.json）。
+// 記号を付けた国語の本文は現代文の全23本（古文・漢文には付けていない）。全23本を 375px で開き、次を確かめる。
+//   置き場所 … 出し入れの 記号・括弧・波線・全て は下部の枠の「記号」の欄にあり、本文の画面の中には置かない。凡例は本文の上に残す。
+//   出し入れ … 1つずつ押すと、その印だけが見えなくなり（記号の図形・例示の括弧・波線の絵）、もう一度押すと戻る。「全て」でまとめて切り替わる。
+//   動かない … どの切り替えでも本文の字の位置は動かない。
+//   出る間   … 本文の画面を離れると「記号」の欄は消える。見え方はアプリを開いている間、ほかの本文を開いても同じ。
+import test, { after, before } from 'node:test'
+import assert from 'node:assert/strict'
+import net from 'node:net'
+import { fileURLToPath } from 'node:url'
+import { createServer } from 'vite'
+import { chromium } from 'playwright'
+import { GENDAI_PASSAGES } from '../src/data/gendai/index.js'
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url))
+
+let vite
+let browser
+let page
+let base
+
+const freePort = () => new Promise((resolve, reject) => {
+  const server = net.createServer()
+  server.on('error', reject)
+  server.listen(0, '127.0.0.1', () => {
+    const { port } = server.address()
+    server.close(() => resolve(port))
+  })
+})
+
+before(async () => {
+  const port = await freePort()
+  vite = await createServer({
+    root: ROOT,
+    logLevel: 'silent',
+    cacheDir: 'node_modules/.vite-gendai-marks-dock-test',
+    optimizeDeps: { entries: ['index.html', 'src/**/*.{js,jsx}'] },
+    server: { port, host: '127.0.0.1', strictPort: true, hmr: false, watch: null },
+  })
+  await vite.listen()
+  base = `http://127.0.0.1:${port}/`
+  browser = await chromium.launch()
+  const context = await browser.newContext({ viewport: { width: 375, height: 740 }, deviceScaleFactor: 1 })
+  // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
+  await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
+  page = await context.newPage()
+  await page.goto(base)
+  await page.waitForSelector('.study-app-content', { timeout: 60_000 })
+  await page.evaluate(async () => {
+    const moduleUrl = performance.getEntriesByType('resource')
+      .map((entry) => entry.name)
+      .find((name) => new URL(name).pathname === '/src/store/useStore.js')
+    const { useStore } = await import(moduleUrl)
+    window.__marksDockTest = useStore
+  })
+})
+
+after(async () => {
+  await browser?.close()
+  await vite?.close()
+})
+
+const settle = () => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+
+async function openPassage(passageId) {
+  await page.evaluate((id) => window.__marksDockTest.getState().navigate('gendaiLesson', { passageId: id }), passageId)
+  await page.waitForSelector(`[data-gendai-lesson="${passageId}"] [data-gendai-passage-text]`, { timeout: 30_000 })
+  await page.waitForSelector('[data-gendai-marks-slot] [data-gendai-marks-dock]', { timeout: 10_000 })
+  await settle()
+}
+
+// 本文の字の位置・印の見え方・ボタンの置き場所を測る。
+const measure = () => {
+  const box = document.querySelector('[data-gendai-passage-text]')
+  const origin = box.getBoundingClientRect()
+  const positions = []
+  const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT)
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.parentElement.closest('[data-dm-overlay], [data-sentence-number]')) continue
+    const range = document.createRange()
+    range.selectNodeContents(node)
+    const r = range.getBoundingClientRect()
+    positions.push(`${Math.round(r.left - origin.left)},${Math.round(r.top - origin.top)}`)
+  }
+  const visibleShapes = [...box.querySelectorAll('[data-dm-overlay] svg')].filter((svg) => getComputedStyle(svg).visibility !== 'hidden').length
+  const visibleParens = [...box.querySelectorAll('[data-gendai-example-paren]')].filter((paren) => getComputedStyle(paren).visibility !== 'hidden').length
+  const visibleWaves = [...box.querySelectorAll('.gd-wavy')].filter((wave) => getComputedStyle(wave).backgroundImage !== 'none').length
+  const dock = document.querySelector('[data-gendai-marks-slot] [data-gendai-marks-dock]')
+  const toggles = Object.fromEntries([...(dock?.querySelectorAll('[data-gendai-dm-toggle]') ?? [])]
+    .map((button) => [button.dataset.gendaiDmToggle, button.getAttribute('aria-pressed')]))
+  const contentToggles = [...document.querySelectorAll('[data-gendai-dm-toggle]')].filter((button) => !button.closest('[data-gendai-marks-slot]')).length
+  const legendAbovePassage = (() => {
+    const legend = document.querySelector('[data-gendai-dm-legend]')
+    return Boolean(legend) && legend.getBoundingClientRect().bottom <= origin.top
+  })()
+  return { positions, visibleShapes, visibleParens, visibleWaves, toggles, contentToggles, legendAbovePassage, all: { shapes: box.querySelectorAll('[data-dm-overlay] svg').length, parens: box.querySelectorAll('[data-gendai-example-paren]').length, waves: box.querySelectorAll('.gd-wavy').length } }
+}
+
+const click = async (key) => {
+  await page.click(`[data-gendai-marks-slot] [data-gendai-dm-toggle="${key}"]`)
+  await settle()
+}
+
+test('現代文の全23本で、記号・括弧・波線を画面下部の枠の「記号」から出し入れでき、本文の字は動かない', { timeout: 600_000 }, async () => {
+  assert.equal(GENDAI_PASSAGES.length, 23)
+  const problems = []
+  const totals = { shapes: 0, parens: 0, waves: 0 }
+  for (const passage of GENDAI_PASSAGES) {
+    await openPassage(passage.id)
+    const start = await page.evaluate(measure)
+    const where = passage.id
+    for (const key of Object.keys(totals)) totals[key] += start.all[key]
+    if (start.contentToggles) problems.push(`${where}: 本文の画面の中に出し入れのボタンが ${start.contentToggles} 個ある`)
+    if (!start.legendAbovePassage) problems.push(`${where}: 凡例が本文の上にない`)
+    if (JSON.stringify(start.toggles) !== JSON.stringify({ mark: 'true', paren: 'true', wavy: 'true', all: 'true' })) problems.push(`${where}: 下部の枠のボタンが全部出ている状態でない（${JSON.stringify(start.toggles)}）`)
+    if (start.visibleShapes !== start.all.shapes || start.visibleParens !== start.all.parens || start.visibleWaves !== start.all.waves) problems.push(`${where}: 開いたときに隠れている印がある`)
+    const expectHidden = (state, label, { shapes = false, parens = false, waves = false }) => {
+      if (state.positions.join(' ') !== start.positions.join(' ')) problems.push(`${where} ${label}: 本文の字が動いた`)
+      if ((state.visibleShapes === 0) !== (shapes || start.all.shapes === 0) || (!shapes && state.visibleShapes !== start.all.shapes)) problems.push(`${where} ${label}: 記号の図形 ${state.visibleShapes}/${start.all.shapes}`)
+      if ((state.visibleParens === 0) !== (parens || start.all.parens === 0) || (!parens && state.visibleParens !== start.all.parens)) problems.push(`${where} ${label}: 括弧 ${state.visibleParens}/${start.all.parens}`)
+      if ((state.visibleWaves === 0) !== (waves || start.all.waves === 0) || (!waves && state.visibleWaves !== start.all.waves)) problems.push(`${where} ${label}: 波線 ${state.visibleWaves}/${start.all.waves}`)
+    }
+    for (const [key, hidden] of [['mark', { shapes: true }], ['paren', { parens: true }], ['wavy', { waves: true }]]) {
+      await click(key)
+      const off = await page.evaluate(measure)
+      expectHidden(off, `${key} を消す`, hidden)
+      if (off.toggles[key] !== 'false' || off.toggles.all !== 'false') problems.push(`${where}: ${key} を押してもボタンの状態が変わらない`)
+      await click(key)
+      expectHidden(await page.evaluate(measure), `${key} を戻す`, {})
+    }
+    await click('all')
+    expectHidden(await page.evaluate(measure), '全てを消す', { shapes: true, parens: true, waves: true })
+    await click('all')
+    expectHidden(await page.evaluate(measure), '全てを戻す', {})
+  }
+  assert.deepEqual(problems, [])
+  // 23本の印の合計（tests/gendai-discourse-marks.test.mjs の台帳の数と同じ本文。図形は行をまたぐと行ごとに描く）。
+  assert.ok(totals.shapes >= 153, `記号の図形 ${totals.shapes}`)
+  assert.equal(totals.parens, 20, '例示の10文の文頭と文末の括弧')
+  assert.ok(totals.waves > 0)
+})
+
+test('見え方はほかの本文を開いても同じで、本文の画面を離れると「記号」の欄は消える', { timeout: 120_000 }, async () => {
+  const [first, second] = GENDAI_PASSAGES
+  await openPassage(first.id)
+  await click('wavy')
+  await openPassage(second.id)
+  const state = await page.evaluate(measure)
+  assert.equal(state.toggles.wavy, 'false')
+  assert.equal(state.visibleWaves, 0)
+  await click('wavy')
+  await page.evaluate(() => window.__marksDockTest.getState().navigate('gendaiHome', {}))
+  await page.waitForFunction(() => !document.querySelector('[data-gendai-passage-text]'), null, { timeout: 10_000 })
+  await settle()
+  assert.equal(await page.locator('[data-gendai-marks-slot]').count(), 0)
+})

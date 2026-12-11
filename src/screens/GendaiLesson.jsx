@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useStore } from '../store/useStore.js'
 import {
   GENDAI_CHOICE_LABELS,
@@ -24,6 +25,9 @@ import { ArrowRight, ChevronDown, ChevronUp, Close, Lightbulb, Refresh } from '.
 import { getGendaiDiagram } from '../data/gendai/diagrams.js'
 import { GENDAI_MARK_LEGEND, gendaiDiscourseMarks, splitWithDiscourseMarks } from '../data/gendai/discourse-marks.js'
 import { drawDiscourseMarks } from '../lib/discourseMarkDraw.js'
+import { registerGendaiMarks } from '../lib/studyDock.js'
+import { ReadingStepTool } from '../components/ReadingSteps.jsx'
+import { useStudyDock } from '../components/WordBookSlot.jsx'
 import { GENDAI_COLOR } from './GendaiHome.jsx'
 
 const PARAGRAPH_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳']
@@ -141,41 +145,46 @@ function ExampleParen({ side }) {
   )
 }
 
-// 記号・括弧・波線の出し入れ（見えなくするだけで場所は残す。保存しない）。
+// 記号・括弧・波線の出し入れ（見えなくするだけで場所は残す。保存しない）。英語の長文の④の道具の段と同じく、画面下部の枠の
+// 「記号」の欄から押す（requests/2026-12-11-gendai-marks-dock.json）。本文をどこまでスクロールしても、下部から切り替えられる。
+// アプリを開いている間は、ほかの本文を開いても同じ見え方にする（英語の長文と同じ）。
 const DM_TOGGLES = Object.freeze([
   ['mark', '記号'],
   ['paren', '括弧'],
   ['wavy', '波線'],
 ])
-function DiscourseMarkToggles({ shown, onChange }) {
+let rememberedMarks = Object.freeze({ mark: true, paren: true, wavy: true })
+
+function DiscourseMarkDockTools({ shown, onChange }) {
   const all = DM_TOGGLES.every(([key]) => shown[key])
-  const button = (key, label, pressed, onClick) => (
-    <button
-      key={key}
-      type="button"
-      onClick={onClick}
-      aria-pressed={pressed}
-      data-gendai-dm-toggle={key}
-      className={cx(
-        'rounded-full border px-2.5 py-1 text-xs font-extrabold',
-        pressed ? 'border-ink bg-ink text-white' : 'border-ink/20 bg-white text-ink/60',
-      )}
-    >
+  const button = (key, label, pressed, onClick, className) => (
+    <ReadingStepTool key={key} pressed={pressed} onClick={onClick} className={className} data-gendai-dm-toggle={key}>
       {label}
-    </button>
+    </ReadingStepTool>
   )
   return (
-    <div className="space-y-1.5 px-1">
-      <div className="flex flex-wrap items-center gap-1.5">
-        {DM_TOGGLES.map(([key, label]) => button(key, label, shown[key], () => onChange({ ...shown, [key]: !shown[key] })))}
-        {button('all', '全て', all, () => onChange(Object.fromEntries(DM_TOGGLES.map(([key]) => [key, !all]))))}
-      </div>
-      <p className="flex flex-wrap gap-x-3 text-[11px] font-bold leading-relaxed text-ink/55" data-gendai-dm-legend>
-        {GENDAI_MARK_LEGEND.map(([symbol, label]) => (
-          <span key={label} className="whitespace-nowrap">{`${symbol} ${label}`}</span>
-        ))}
+    <section aria-label="本文の記号の出し入れ" className="px-2 py-1" data-gendai-marks-dock>
+      {/* 1段目：案内。 */}
+      <p className="mb-1 flex min-h-8 items-center truncate text-[11px] font-bold leading-snug text-ink/55" data-gendai-marks-hint>
+        {'押すと、本文の記号・括弧・波線を出し入れします。'}
       </p>
-    </div>
+      {/* 2段目：記号・括弧・波線・全て。 */}
+      <div className="flex min-h-11 items-center gap-1.5" data-gendai-marks-tools>
+        {DM_TOGGLES.map(([key, label]) => button(key, label, shown[key], () => onChange({ ...shown, [key]: !shown[key] })))}
+        {button('all', '全て', all, () => onChange(Object.fromEntries(DM_TOGGLES.map(([key]) => [key, !all]))), 'ring-1 ring-brand-400')}
+      </div>
+    </section>
+  )
+}
+
+// 記号の凡例（本文の上に出す。出し入れのボタンは画面下部の枠）。
+function DiscourseMarkLegend() {
+  return (
+    <p className="flex flex-wrap gap-x-3 px-1 text-[11px] font-bold leading-relaxed text-ink/55" data-gendai-dm-legend>
+      {GENDAI_MARK_LEGEND.map(([symbol, label]) => (
+        <span key={label} className="whitespace-nowrap">{`${symbol} ${label}`}</span>
+      ))}
+    </p>
   )
 }
 
@@ -427,7 +436,18 @@ function GendaiLesson({ passageId }) {
   const recorded = useRef(initial.checked)
   const questionsRef = useRef(null)
   const passageBoxRef = useRef(null)
-  const [shownMarks, setShownMarks] = useState({ mark: true, paren: true, wavy: true })
+  const [shownMarks, setShownMarksState] = useState(rememberedMarks)
+  const setShownMarks = (next) => {
+    rememberedMarks = Object.freeze(next)
+    setShownMarksState(rememberedMarks)
+  }
+  // 記号・括弧・波線の出し入れは、画面下部の枠の「記号」の欄へ描く。枠のないサーバー描画（テスト）では、凡例の下にそのまま描く。
+  const dock = useStudyDock()
+  useLayoutEffect(() => registerGendaiMarks(), [])
+  const markTools = <DiscourseMarkDockTools shown={shownMarks} onChange={setShownMarks} />
+  const dockedMarkTools = dock.gendaiMarksSlot
+    ? createPortal(markTools, dock.gendaiMarksSlot)
+    : (typeof window === 'undefined' ? markTools : null)
   const lessons = passage?.lessons ?? []
   // 全問を答え終えたら、点数を出し、読んだ本文として記録する。
   const checked = lessons.length > 0 && lessons.every((lesson) => answers[gendaiLessonKey(lesson)] != null)
@@ -537,7 +557,8 @@ function GendaiLesson({ passageId }) {
           </p>
           {/* 本文は画面の幅いっぱいに近く並べ、行の右端をそろえる（右側に空きを残さない。requests/2026-12-10-gendai-passage-width.json）。
               外の欄の左右の余白（px-4）から -mx-2 で張り出し、枠の内側の余白も左右 12px にする。 */}
-          <DiscourseMarkToggles shown={shownMarks} onChange={setShownMarks} />
+          <DiscourseMarkLegend />
+          {dockedMarkTools}
           <div
             ref={passageBoxRef}
             className={cx(
