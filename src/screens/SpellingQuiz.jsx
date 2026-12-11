@@ -405,7 +405,8 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
                     data-spelling-tile={tile.char}
                     data-spelling-tile-used={isUsed ? 'true' : undefined}
                     className={cx(
-                      'grid h-12 w-11 place-items-center rounded-xl border-2 font-display text-xl font-extrabold transition-all',
+                      // 2026-12-11 利用者の依頼で少し大きく（48×44px → 56×48px、文字も一段大きく）。
+                      'grid h-14 w-12 place-items-center rounded-xl border-2 font-display text-2xl font-extrabold transition-all',
                       isUsed
                         ? 'border-transparent bg-paper text-transparent'
                         : 'border-brand-100 bg-white text-ink shadow-sm active:scale-95 active:bg-brand-50',

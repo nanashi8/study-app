@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-11-spelling-tile-size",
+  "title": "スペルの問題で押す文字のボタンを少し大きくする",
+  "asked": ["スペルのボタンを少し大きくしてください。"],
+  "sessions": ["016575fc-6f23-417a-b037-8889bc1c5458"],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "tile-larger",
+      "text": "スペルの問題の文字のボタン（英単語・熟語・構文のすべての出題で同じ部品）を、前の 48×44px より大きくし、375px の画面で並びが崩れない",
+      "population": "スペルの問題の画面の文字のボタンすべて（SpellingQuiz.jsx の1か所の部品で描く）",
+      "check": "node --test tests/spelling-quiz-screen.test.mjs",
+      "status": "done"
+    }
+  ]
+}
