@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import {
   GENDAI_CHOICE_LABELS,
@@ -22,6 +22,8 @@ import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, Chip, IconButton, cx } from '../components/ui.jsx'
 import { ArrowRight, ChevronDown, ChevronUp, Close, Lightbulb, Refresh } from '../components/Icons.jsx'
 import { getGendaiDiagram } from '../data/gendai/diagrams.js'
+import { GENDAI_MARK_LEGEND, gendaiDiscourseMarks, splitWithDiscourseMarks } from '../data/gendai/discourse-marks.js'
+import { drawDiscourseMarks } from '../lib/discourseMarkDraw.js'
 import { GENDAI_COLOR } from './GendaiHome.jsx'
 
 const PARAGRAPH_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳']
@@ -74,13 +76,45 @@ function SentenceNumber({ number }) {
   )
 }
 
-// 1文を、傍線部（下線と記号）・空欄（【X】）の印をつけて描く。
+// つなぎの語の記号と波線（requests/2026-12-11-gendai-discourse-marks.json）。図形の語は data-dm-group で包み、
+// 図形は本文の箱の上に drawDiscourseMarks が重ねる（英語の長文の④文型と同じ形・1色）。波線は語の下に引く。
+function MarkedPieces({ pieces, sentence }) {
+  return pieces.map((piece, pieceIndex) => {
+    const wavy = piece.wavy ? 'gd-wavy' : null
+    if (piece.kind) {
+      // 1字ずつの部品にして、語の途中でも行を折り返せるようにする（折り返さない塊にすると、両端そろえの行の字の間が広がる）。
+      // 図形は同じまとまり（data-dm-group）の字を行ごとにまとめて描く。
+      const chars = Array.from(piece.text)
+      return (
+        <span key={pieceIndex} data-gendai-dm={piece.kind} {...(piece.wavy ? { 'data-gendai-wavy': '' } : {})}>
+          {chars.map((char, charIndex) => (
+            <span
+              key={charIndex}
+              className={cx(charIndex === 0 && 'gd-first', charIndex === chars.length - 1 && 'gd-last', wavy)}
+              data-dm-group={`${sentence}-${piece.group}`}
+              data-dm-kind={piece.kind}
+            >
+              {char}
+            </span>
+          ))}
+        </span>
+      )
+    }
+    return piece.wavy
+      ? <span key={pieceIndex} className="gd-wavy" data-gendai-wavy="">{piece.text}</span>
+      : <span key={pieceIndex}>{piece.text}</span>
+  })
+}
+
+// 1文を、傍線部（下線と記号）・空欄（【X】）・つなぎの語の記号・波線の印をつけて描く。
 function SentenceText({ passage, index, checked }) {
-  return gendaiSentenceParts(passage, index).map((part, partIndex) => {
+  const parts = gendaiSentenceParts(passage, index)
+  const split = splitWithDiscourseMarks(parts, gendaiDiscourseMarks(passage)[index])
+  return parts.map((part, partIndex) => {
     if (part.mark) {
       return (
         <span key={partIndex} className="underline decoration-sky-600 decoration-2 underline-offset-[5px]" data-gendai-mark={part.mark}>
-          {part.text}
+          <MarkedPieces pieces={split[partIndex]} sentence={index} />
           <sup className="ml-0.5 text-[10px] font-black text-sky-700">{part.mark}</sup>
         </span>
       )
@@ -92,8 +126,57 @@ function SentenceText({ passage, index, checked }) {
         </span>
       )
     }
-    return <span key={partIndex}>{part.text}</span>
+    return <MarkedPieces key={partIndex} pieces={split[partIndex]} sentence={index} />
   })
+}
+
+// 例示（「たとえば」）の文を文頭から文末まで囲む大きい括弧（英語の長文の for example の文と同じ形）。
+function ExampleParen({ side }) {
+  return (
+    <span className="gd-big" aria-hidden="true" data-gendai-example-paren={side}>
+      <svg viewBox="0 0 10 100" preserveAspectRatio="none">
+        <path d={side === 'open' ? 'M9,1 C1,25 1,75 9,99' : 'M1,1 C9,25 9,75 1,99'} vectorEffect="non-scaling-stroke" />
+      </svg>
+    </span>
+  )
+}
+
+// 記号・括弧・波線の出し入れ（見えなくするだけで場所は残す。保存しない）。
+const DM_TOGGLES = Object.freeze([
+  ['mark', '記号'],
+  ['paren', '括弧'],
+  ['wavy', '波線'],
+])
+function DiscourseMarkToggles({ shown, onChange }) {
+  const all = DM_TOGGLES.every(([key]) => shown[key])
+  const button = (key, label, pressed, onClick) => (
+    <button
+      key={key}
+      type="button"
+      onClick={onClick}
+      aria-pressed={pressed}
+      data-gendai-dm-toggle={key}
+      className={cx(
+        'rounded-full border px-2.5 py-1 text-xs font-extrabold',
+        pressed ? 'border-ink bg-ink text-white' : 'border-ink/20 bg-white text-ink/60',
+      )}
+    >
+      {label}
+    </button>
+  )
+  return (
+    <div className="space-y-1.5 px-1">
+      <div className="flex flex-wrap items-center gap-1.5">
+        {DM_TOGGLES.map(([key, label]) => button(key, label, shown[key], () => onChange({ ...shown, [key]: !shown[key] })))}
+        {button('all', '全て', all, () => onChange(Object.fromEntries(DM_TOGGLES.map(([key]) => [key, !all]))))}
+      </div>
+      <p className="flex flex-wrap gap-x-3 text-[11px] font-bold leading-relaxed text-ink/55" data-gendai-dm-legend>
+        {GENDAI_MARK_LEGEND.map(([symbol, label]) => (
+          <span key={label} className="whitespace-nowrap">{`${symbol} ${label}`}</span>
+        ))}
+      </p>
+    </div>
+  )
 }
 
 // 抜き出しの問題：本文の言葉をそのまま打ちこみ、「答える」を押すとその問題を答え合わせする。
@@ -343,9 +426,23 @@ function GendaiLesson({ passageId }) {
   const [closed, setClosed] = useState(initial.closed)
   const recorded = useRef(initial.checked)
   const questionsRef = useRef(null)
+  const passageBoxRef = useRef(null)
+  const [shownMarks, setShownMarks] = useState({ mark: true, paren: true, wavy: true })
   const lessons = passage?.lessons ?? []
   // 全問を答え終えたら、点数を出し、読んだ本文として記録する。
   const checked = lessons.length > 0 && lessons.every((lesson) => answers[gendaiLessonKey(lesson)] != null)
+
+  // つなぎの語の図形を、本文の箱の上に重ねて描く（幅が変わって行が折り返し直したら描き直す）。
+  useLayoutEffect(() => {
+    const box = passageBoxRef.current
+    if (!box) return undefined
+    const draw = () => drawDiscourseMarks(box)
+    draw()
+    if (typeof ResizeObserver === 'undefined') return undefined
+    const observer = new ResizeObserver(draw)
+    observer.observe(box)
+    return () => observer.disconnect()
+  })
 
   useEffect(() => {
     if (passage) writeDraft(passage.id, { answers, typed, closed, checked })
@@ -367,6 +464,7 @@ function GendaiLesson({ passageId }) {
   }
 
   const paragraphs = gendaiParagraphs(passage)
+  const discourse = gendaiDiscourseMarks(passage)
   const numbers = paragraphNumbers(passage, paragraphs)
   const answeredCount = lessons.filter((lesson) => answers[gendaiLessonKey(lesson)] != null).length
   const correctCount = lessons.filter((lesson) => gendaiIsCorrect(lesson, answers[gendaiLessonKey(lesson)])).length
@@ -439,7 +537,17 @@ function GendaiLesson({ passageId }) {
           </p>
           {/* 本文は画面の幅いっぱいに近く並べ、行の右端をそろえる（右側に空きを残さない。requests/2026-12-10-gendai-passage-width.json）。
               外の欄の左右の余白（px-4）から -mx-2 で張り出し、枠の内側の余白も左右 12px にする。 */}
-          <div className="-mx-2 space-y-5 rounded-2xl bg-white px-3 py-5 text-justify text-base leading-loose text-ink shadow-card" data-gendai-passage-text>
+          <DiscourseMarkToggles shown={shownMarks} onChange={setShownMarks} />
+          <div
+            ref={passageBoxRef}
+            className={cx(
+              'relative -mx-2 space-y-5 rounded-2xl bg-white px-3 py-5 text-justify text-base leading-loose text-ink shadow-card',
+              !shownMarks.mark && 'dm-hide-mark',
+              !shownMarks.wavy && 'gd-hide-wavy',
+              !shownMarks.paren && 'gd-hide-paren',
+            )}
+            data-gendai-passage-text
+          >
             {paragraphs.map((paragraph, paragraphIndex) => {
               const first = passage.sentences[paragraph[0].index]
               return (
@@ -457,13 +565,17 @@ function GendaiLesson({ passageId }) {
                     {paragraph.map(({ index }) => (
                       <span key={index} className="relative" data-gendai-sentence={index + 1}>
                         <SentenceNumber number={index + 1} />
+                        {discourse[index].example && <ExampleParen side="open" />}
                         <SentenceText passage={passage} index={index} checked={checked} />
+                        {discourse[index].example && <ExampleParen side="close" />}
                       </span>
                     ))}
                   </p>
                 </div>
               )
             })}
+            {/* 図形を重ねる層（最後に置き、space-y の間かくを先頭の段落に入れない） */}
+            <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-dm-overlay="" />
           </div>
           {(passage.materials ?? []).length > 0 && (
             <div className="space-y-3" data-gendai-materials>

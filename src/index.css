@@ -5618,3 +5618,53 @@ button { -webkit-tap-highlight-color: transparent; }
 .dm-hide-paren .dm-paren {
   visibility: hidden;
 }
+
+/* 現代文の本文の強調・筆者の主張の波線（src/screens/GendaiLesson.jsx。requests/2026-12-11-gendai-discourse-marks.json）。
+   つなぎの語の図形と同じ1色（墨色 #1e1b4b = --color-ink）。文字の下線（text-decoration）は日本語の字体で下がりすぎて
+   次の行の字にかかるので、字の箱の下端に波の絵を並べて描く。出し入れは絵を消すだけで場所は残す。 */
+.gd-wavy {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' viewBox='0 0 8 4'%3E%3Cpath d='M0 2 Q2 0 4 2 T8 2' fill='none' stroke='%231e1b4b' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 8px 4px;
+  padding-bottom: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.gd-hide-wavy .gd-wavy {
+  background-image: none;
+}
+/* 例示の文の大きい括弧（英語の長文の .dm-big と同じ形・大きさ） */
+.gd-big {
+  position: relative;
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin: 0 2px;
+  vertical-align: -0.15em;
+}
+.gd-big svg {
+  position: absolute;
+  left: 0;
+  top: -0.4em;
+  width: 100%;
+  height: calc(100% + 0.7em);
+  overflow: visible;
+}
+.gd-big path {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.gd-hide-paren .gd-big {
+  visibility: hidden;
+}
+/* 現代文の記号の語の左右の余白（図形が語＋約1文字の幅になる）。英語の .dm-first・.dm-last の外側の 4px は付けない
+   （両端そろえの行の終わりに空きが残る）。図形どうしは内側の余白で離れる。 */
+.gd-first {
+  padding-left: calc(0.3em + 2px);
+}
+.gd-last {
+  padding-right: calc(0.3em + 2px);
+}
