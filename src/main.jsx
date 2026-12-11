@@ -7,6 +7,8 @@ import { startSafeAreaSync } from './lib/safeArea.js'
 import { ErrorBoundary } from './components/ErrorBoundary.jsx'
 import { StoreReady } from './components/StoreReady.jsx'
 import { isChunkLoadError, reloadFresh } from './lib/appRecovery.js'
+import { startUpdateWatch } from './lib/appUpdate.js'
+import { useStore } from './store/useStore.js'
 
 // 上下のふち（時刻表示・ホームバー）に隠れないよう、実測して余白を合わせる。
 startSafeAreaSync()
@@ -15,6 +17,14 @@ startSafeAreaSync()
 window.addEventListener('unhandledrejection', (event) => {
   if (isChunkLoadError(event.reason)) reloadFresh()
 })
+
+// 新しい版が公開されていないかを自分から確かめ、入口・各アプリのホームにいるときに読み込み直す
+// （ほかの教科を開かなくても最新の状態になる。lib/appUpdate.js）。
+try {
+  startUpdateWatch({ store: useStore })
+} catch {
+  // 見張りを始められない端末（sessionStorage が使えないなど）でも、学習はそのまま続ける。
+}
 
 const root = document.getElementById('root')
 
