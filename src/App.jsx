@@ -92,6 +92,8 @@ const MathStoryScreen = lazyScreen(() => import('./screens/MathStory.jsx'), 'Mat
 const MathExamScreen = lazyScreen(() => import('./screens/MathExam.jsx'), 'MathExamScreen')
 const MathExamUnitScreen = lazyScreen(() => import('./screens/MathExamUnit.jsx'), 'MathExamUnitScreen')
 const MathExamSolveScreen = lazyScreen(() => import('./screens/MathExamSolve.jsx'), 'MathExamSolveScreen')
+const MathCalcScreen = lazyScreen(() => import('./screens/MathCalc.jsx'), 'MathCalcScreen')
+const MathCalcSolveScreen = lazyScreen(() => import('./screens/MathCalcSolve.jsx'), 'MathCalcSolveScreen')
 const GrammarScreen = lazyScreen(() => import('./screens/Grammar.jsx'), 'GrammarScreen')
 const GrammarQuizScreen = lazyScreen(() => import('./screens/GrammarQuiz.jsx'), 'GrammarQuizScreen')
 const GrammarDiagnosticScreen = lazyScreen(() => import('./screens/GrammarDiagnostic.jsx'), 'GrammarDiagnosticScreen')
@@ -224,6 +226,8 @@ const SCREENS = {
   mathExam: MathExamScreen,
   mathExamUnit: MathExamUnitScreen,
   mathExamSolve: MathExamSolveScreen,
+  mathCalc: MathCalcScreen,
+  mathCalcSolve: MathCalcSolveScreen,
   grammar: GrammarScreen,
   grammarQuiz: GrammarQuizScreen,
   grammarDiagnostic: GrammarDiagnosticScreen,

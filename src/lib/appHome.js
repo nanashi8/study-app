@@ -53,7 +53,7 @@ export const APP_HOMES = [
     label: '数学アプリ',
     screens: [
       'mathMap', 'mathUnits', 'mathIntro', 'mathSolve', 'mathHistory', 'mathStory',
-      'mathExam', 'mathExamUnit', 'mathExamSolve',
+      'mathExam', 'mathExamUnit', 'mathExamSolve', 'mathCalc', 'mathCalcSolve',
     ],
   },
   {

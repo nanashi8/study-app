@@ -61,6 +61,8 @@ const EXPECTED_COUNTS = Object.freeze({
   math: 274,
   'math-history': 71,
   'math-exam': 360,
+  // 2026-12-11、数学の入試の計算（21単元×20問）を足した（requests/2026-12-11-math-calc-from-exams.json）。
+  'math-calc': 420,
   // 社会は 2026-11-04 に地理総合・歴史総合を充実させ、地理探究・日本史探究を加えて、語句 1,216→2,633・演習 1,044→2,190。
   // 2026-12-04、高校の地理総合・歴史総合を共通テストの範囲を網羅するように広げ、語句240語・問題263問を足した（requests/2026-12-04-high-school-common-test-expand.json）。
   // 同じ日、地理探究・日本史探究に語句250語・問題261問を足した。
@@ -128,8 +130,9 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全31教材・43,022項目を一覧行へ重複も欠落もなく変換する', () => {
-  assert.equal(LEARNING_CONTENTS.length, 31)
+test('全32教材・43,442項目を一覧行へ重複も欠落もなく変換する', () => {
+  // 2026-12-11、数学の入試の計算の教材を足して32教材（requests/2026-12-11-math-calc-from-exams.json）。
+  assert.equal(LEARNING_CONTENTS.length, 32)
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、資料ごとに設問を2つ以上にするため、選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
@@ -139,7 +142,7 @@ test('全31教材・43,022項目を一覧行へ重複も欠落もなく変換す
   // 2026-12-05、現代文を高校入試・大学入試の2コースに分け、入試の型の本文13本を足した（requests/2026-12-05-gendai-exam-courses.json）。
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-10、英作文のテーマ別を入試の自由英作文の21題に作り直した（旧14題から +7、requests/2026-12-10-writing-reorder-exam.json）。
-  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354)
+  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 420)
   // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
@@ -250,7 +253,7 @@ test('日付を持たない読了記録と、日付を持つ作文・独立テ�
   assert.equal(writingRow.memoryAt, 20_000 * DAY_MS)
 })
 
-test('31教材すべてに既存の学習画面への開始契約と一覧への帰り先がある', () => {
+test('32教材すべてに既存の学習画面への開始契約と一覧への帰り先がある', () => {
   const expectedScreens = {
     vocab: 'vocabStudy',
     usage: 'phraseStudy',
@@ -279,6 +282,7 @@ test('31教材すべてに既存の学習画面への開始契約と一覧への
     math: 'mathSolve',
     'math-history': 'mathStory',
     'math-exam': 'mathExamSolve',
+    'math-calc': 'mathCalcSolve',
     'social-terms': 'socialStudy',
     'social-practice': 'socialPractice',
     'science-terms': 'scienceStudy',

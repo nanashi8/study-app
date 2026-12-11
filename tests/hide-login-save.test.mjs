@@ -229,7 +229,7 @@ test('アカウントの表示とログイン画面は、どこからも開け�
   assert.ok(!existsSync(join(ROOT, 'src/screens/Login.jsx')))
   const screenMap = app.slice(app.indexOf('const SCREENS = {'), app.indexOf('// 全公開画面'))
   const routes = [...screenMap.matchAll(/^ {2}([A-Za-z][A-Za-z0-9]*):/gm)].map((match) => match[1])
-  assert.equal(routes.length, 100) // 国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）、現代文アプリの3画面で 95（2026-12-04）、 出典の画面を外して 91 から 90（2026-11-04）、文法の実力診断の画面で 91（2026-11-13）、語形変化の学習ページで 92（2026-11-26）
+  assert.equal(routes.length, 102) // 数学の入試の計算の2画面で 102（2026-12-11）、国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）、現代文アプリの3画面で 95（2026-12-04）、 出典の画面を外して 91 から 90（2026-11-04）、文法の実力診断の画面で 91（2026-11-13）、語形変化の学習ページで 92（2026-11-26）
   assert.ok(!routes.includes('login'))
   assert.doesNotMatch(app, /LoginScreen|screens\/Login/)
 

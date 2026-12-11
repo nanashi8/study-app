@@ -175,6 +175,7 @@ import { appendMathExamLog, normalizeMathExamLog } from '../lib/mathExamLog.js'
 import { appendSubjectPracticeLog, normalizeSubjectPracticeLog } from '../lib/subjectPractice.js'
 import { SUBJECTS } from '../data/subjects/meta.js'
 import { MATH_EXAM_QUIZ_DOMAIN } from '../lib/mathExam.js'
+import { MATH_CALC_QUIZ_DOMAIN } from '../lib/mathCalc.js'
 import { createAppStorage } from '../lib/appStorage.js'
 
 // ── 学習ロジックの定数 ──────────────────────────────────────────────
@@ -1606,6 +1607,17 @@ export const useStore = create(
           contentQuizResults: recordContentQuizResultState(
             st.contentQuizResults,
             { domain: MATH_EXAM_QUIZ_DOMAIN, itemId: problemId, correct: result === 'solved' ? 1 : 0, total: 1 },
+          ),
+        })),
+
+      // 入試の計算の1問の結果。一手もまちがえずに最後まで選べたときだけ「正解」として問題ごとの結果に残し、
+      // 選び直した・わからないは解き直しに回す。記録は入試演習と同じ mathExamLog に残す（id が mc- で始まる）。
+      recordMathCalcAttempt: (problemId, result, seconds) =>
+        set((st) => ({
+          mathExamLog: appendMathExamLog(st.mathExamLog, problemId, { result, seconds, day: today() }),
+          contentQuizResults: recordContentQuizResultState(
+            st.contentQuizResults,
+            { domain: MATH_CALC_QUIZ_DOMAIN, itemId: problemId, correct: result === 'solved' ? 1 : 0, total: 1 },
           ),
         })),
 

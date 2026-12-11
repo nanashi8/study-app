@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-11T07:51:44.538Z",
+  "auditedAt": "2026-12-11T08:31:03.314Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
   "failures": [],
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
-    "categoryCount": 31,
-    "learningItemCount": 43022,
-    "quizItemCount": 43321,
+    "categoryCount": 32,
+    "learningItemCount": 43442,
+    "quizItemCount": 43741,
     "storedAndGeneratedQuestionPathCount": 27324,
     "storedAndGeneratedChoicePathCount": 107977,
-    "overallContentSha256": "7426ad6505e55edbf309ee0d0e63dc966e0d2825a20a4ed17b196758ae5a6ed6"
+    "overallContentSha256": "184097605a8af4ee43766dde1735ecfe657aee898a8cecdd61976d979b5380f5"
   },
   "completionCriteria": [
-    "全31教材カテゴリのID・母数・重複・内容ハッシュが一致する",
+    "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
     "全問題バンクで選択肢が重複せず、正答が一つだけ存在し、問題別解説がある",
     "英語長文と学習診断の読解の正解・全誤答・わからない1,034経路で、本文の根拠を示す解説と出題した選択肢すべての説明を表示する",
     "英文法は全3,450問・全13,800選択肢に問題文固有の根拠を持つ",
@@ -114,6 +114,10 @@
       "command": "node --test tests/math-exam.test.mjs tests/math-exam-answers.test.mjs tests/math-work.test.mjs",
       "coverage": "入試演習の全単元の基礎・標準問題と出題の型、全解答欄の正解の検算、全問の計算の経過の穴埋め（行ごとの考え方・全タイルの説明・解答欄の正解に行き着くこと）と読んだ記録、図の条件と描画"
     },
+    "mathCalc": {
+      "command": "node scripts/checks/math-calc-review.mjs && node --test tests/math-calc-drill.test.mjs tests/math-calc-drill-verify.test.mjs tests/math-calc-drill-screen.test.mjs",
+      "coverage": "数学の入試の計算の21単元×20問：全問の出どころの入試（試験・小問・公開のURL）、全段の正しい一手・考え方・式・説明つきの誤りの一手、全段を計算し直す検算、KaTeX の表示、全問を読んだ記録の指紋、画面（入口・一手を選ぶ・段が積み上がって送られる・結果）"
+    },
     "basicReading": {
       "command": "npm run audit:basic-reading && node --test tests/basic-reading-content.test.mjs tests/basic-reading-vocab.test.mjs tests/basic-reading-structures.test.mjs tests/basic-reading-screens.test.mjs",
       "coverage": "基礎長文の5級×10本、30ルール×5級＝150のルールの学習（使う文・当てはめ方・4択と全選択肢の説明）、本文の全語の級と熟語、頻出テーマと級の語の分野、長さ、全611文の手書きの構造台帳（文の要素・節と句・語順訳・記号の働き）、画面（入口・級・長文・答え合わせ・記録・全文の一文の構文解説）"
@@ -128,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "be344263d0f168d9e33ab516ffc63766dfbadab0850d93393aedf59a8021093f",
+    "sha256": "d6009041a3594ce6d64940a7409de853a3f71288f1205f80640aafdab53fdaf7",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -415,6 +419,9 @@
       "tests/lookalike-title-derived.test.mjs",
       "tests/mac-storage-2026-10-25.test.mjs",
       "tests/material-sources.test.mjs",
+      "tests/math-calc-drill-screen.test.mjs",
+      "tests/math-calc-drill-verify.test.mjs",
+      "tests/math-calc-drill.test.mjs",
       "tests/math-exam-answers.test.mjs",
       "tests/math-exam.test.mjs",
       "tests/math-history-no-quiz.test.mjs",
@@ -1220,6 +1227,29 @@
         "learnerCopy",
         "routesAndProgress",
         "mathExam"
+      ],
+      "result": "pass",
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "id": "math-calc",
+      "group": "other",
+      "label": "数学の入試の計算",
+      "learningUnit": "問",
+      "quizUnit": "問",
+      "learningItemCount": 420,
+      "quizItemCount": 420,
+      "learningIdOrderSha256": "dc4eea75ae8387fa3126d836957c3139903d0d6812be32db9beda282548c8842",
+      "quizIdOrderSha256": "dc4eea75ae8387fa3126d836957c3139903d0d6812be32db9beda282548c8842",
+      "contentSha256": "4d466e26b5d9c29310fc624abd0e79917dd16c9bc9e367b12cb927a0a463f2cc",
+      "auditGateIds": [
+        "inventory",
+        "coreData",
+        "behavior",
+        "learnerCopy",
+        "routesAndProgress",
+        "mathCalc"
       ],
       "result": "pass",
       "failureCount": 0,

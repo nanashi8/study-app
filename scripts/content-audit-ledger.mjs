@@ -133,6 +133,11 @@ const GATE_CATALOG = Object.freeze({
     command: 'node --test tests/math-exam.test.mjs tests/math-exam-answers.test.mjs tests/math-work.test.mjs',
     coverage: '入試演習の全単元の基礎・標準問題と出題の型、全解答欄の正解の検算、全問の計算の経過の穴埋め（行ごとの考え方・全タイルの説明・解答欄の正解に行き着くこと）と読んだ記録、図の条件と描画',
   },
+  // 2026-12-11、数学の入試の計算（requests/2026-12-11-math-calc-from-exams.json）。
+  mathCalc: {
+    command: 'node scripts/checks/math-calc-review.mjs && node --test tests/math-calc-drill.test.mjs tests/math-calc-drill-verify.test.mjs tests/math-calc-drill-screen.test.mjs',
+    coverage: '数学の入試の計算の21単元×20問：全問の出どころの入試（試験・小問・公開のURL）、全段の正しい一手・考え方・式・説明つきの誤りの一手、全段を計算し直す検算、KaTeX の表示、全問を読んだ記録の指紋、画面（入口・一手を選ぶ・段が積み上がって送られる・結果）',
+  },
   basicReading: {
     command: 'npm run audit:basic-reading && node --test tests/basic-reading-content.test.mjs tests/basic-reading-vocab.test.mjs tests/basic-reading-structures.test.mjs tests/basic-reading-screens.test.mjs',
     coverage: '基礎長文の5級×10本、30ルール×5級＝150のルールの学習（使う文・当てはめ方・4択と全選択肢の説明）、本文の全語の級と熟語、頻出テーマと級の語の分野、長さ、全611文の手書きの構造台帳（文の要素・節と句・語順訳・記号の働き）、画面（入口・級・長文・答え合わせ・記録・全文の一文の構文解説）',
@@ -171,6 +176,7 @@ const CATEGORY_SPECIFIC_GATES = Object.freeze({
   math: ['math'],
   'math-history': ['mathHistory'],
   'math-exam': ['mathExam'],
+  'math-calc': ['mathCalc'],
   'social-terms': ['juniorSocialScience'],
   'social-practice': ['juniorSocialScience'],
   'science-terms': ['juniorSocialScience'],

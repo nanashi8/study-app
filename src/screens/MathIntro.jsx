@@ -11,6 +11,7 @@ import { toolboxForUnit } from '../data/math-unit-tools.js'
 import { latestStudyLog } from '../lib/studyLog.js'
 import { latestMathExamAttempt } from '../lib/mathExamLog.js'
 import { MATH_EXAM_RESULTS } from '../lib/mathExam.js'
+import { MATH_CALC_PER_UNIT, isMathCalcUnit, mathCalcSolvedCount } from '../lib/mathCalc.js'
 import {
   MATH_UNIT_STEPS, MATH_UNIT_STEP_IDS, mathPracticeProblems, mathUnitStepProgress, nextMathUnitStep,
 } from '../lib/mathUnitSteps.js'
@@ -534,6 +535,33 @@ function PracticeStep({ unit, practice, mathExamLog, accent, navigate, returnHer
           </ol>
         </section>
       ))}
+      {/* 計算の単元は、実際の入試の計算問題を一手ずつ選んで復習する「入試の計算」へつなぐ。 */}
+      {isMathCalcUnit(unit.id) && (
+        <section data-math-unit-practice-calc>
+          <div className="flex items-center gap-2 px-1">
+            <Chip color="#0f766e" className="shrink-0 whitespace-nowrap">{`段階${levels.length + 1}：入試の計算`}</Chip>
+            <span className="text-xs font-bold text-ink/60">実際の入試の計算を、一手ずつ選んで考え方を確かめる</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate('mathCalcSolve', {
+              unitId: unit.id,
+              preserveOrder: true,
+              title: `${unit.title}の入試の計算`,
+              returnTo: returnHere,
+            })}
+            className="mt-2 flex w-full items-center gap-3 rounded-2xl bg-white p-3.5 text-left shadow-card active:scale-[0.99]"
+            data-math-unit-calc={unit.id}
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-xl" aria-hidden="true">🧮</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-extrabold text-ink">{`入試の計算 ${MATH_CALC_PER_UNIT}問`}</span>
+              <span className="block text-[11px] font-bold text-ink/55">{`紙と鉛筆なしで解く・正解 ${mathCalcSolvedCount(mathExamLog, unit.id)}/${MATH_CALC_PER_UNIT}`}</span>
+            </span>
+            <span className="shrink-0" style={{ color: accent }}><ArrowRight size={17} /></span>
+          </button>
+        </section>
+      )}
     </div>
   )
 }

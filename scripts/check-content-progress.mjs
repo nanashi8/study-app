@@ -46,6 +46,7 @@ const expected = [
   ['math', 'src/screens/MathMap.jsx'],
   ['math-history', 'src/screens/MathHistory.jsx'],
   ['math-exam', 'src/screens/MathExam.jsx'],
+  ['math-calc', 'src/screens/MathCalc.jsx'],
   // 社会・理科は、重要語句と演習を教科のホーム（社会と理科で共通の部品）で示す。
   ['social-terms', 'src/screens/SubjectHome.jsx'],
   ['social-practice', 'src/screens/SubjectHome.jsx'],

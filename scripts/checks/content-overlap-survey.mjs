@@ -18,6 +18,7 @@ import { LEARNING_CONTENTS } from '../../src/lib/learningContentProgress.js'
 import { LEVELS, READING_LEVELS } from '../../src/data/levels.js'
 import { MATH_UNITS, MATH_PROBLEMS } from '../../src/data/math.js'
 import { MATH_EXAM_LEVELS } from '../../src/data/math-exam.js'
+import { MATH_CALC_UNIT_IDS } from '../../src/lib/mathCalc.js'
 import { PRACTICE_LEVELS } from '../../src/data/subjects/meta.js'
 import { ALL_SUBJECT_UNITS } from '../../src/data/subjects/index.js'
 import { KOKUGO_VOCAB_DOMAINS, KOKUGO_VOCAB_LEVELS } from '../../src/data/kokugo-vocab/index.js'
@@ -76,6 +77,8 @@ const AXES = {
   // 国語の語彙（2026-12-11）。公開した分野ごとの教材で、どれも中学・高校の2つの段（12-11 に大学入試を高校へまとめた）。
   ...Object.fromEntries(KOKUGO_VOCAB_DOMAINS.map((domain) => [domain.contentId, [{ name: '段', of: (item) => item.level, values: KOKUGO_VOCAB_LEVELS.map((level) => level.id) }]])),
   'math-exam': [{ name: '段', of: (item) => item.level, values: Object.keys(MATH_EXAM_LEVELS) }, { name: '単元', of: (item) => item.unit, values: MATH_UNITS.map((unit) => unit.id) }],
+  // 数学の入試の計算（2026-12-11、requests/2026-12-11-math-calc-from-exams.json）。計算の21単元に20問ずつ。
+  'math-calc': [{ name: '単元', of: (item) => item.unit, values: MATH_CALC_UNIT_IDS }],
   'social-terms': [{ name: '単元', of: (item) => item.unitId, values: [...subjectUnitIds] }],
   'social-practice': [{ name: '段', of: (item) => item.level, values: Object.keys(PRACTICE_LEVELS) }, { name: '単元', of: (item) => item.unitId, values: [...subjectUnitIds] }],
   'science-terms': [{ name: '単元', of: (item) => item.unitId, values: [...subjectUnitIds] }],

@@ -234,6 +234,7 @@ class Phone {
         mathSolve: { unitId: mathUnit.id },
         mathExamUnit: { unitId: mathUnit.id },
         mathExamSolve: { unitId: mathUnit.id },
+        mathCalcSolve: { unitId: 'pn' },
         mathStory: { chapterId: mathHistory.MATH_HISTORY_CHAPTERS[0].id },
         grammarReference: { unitId: grammarReference.GRAMMAR_REFERENCE_UNITS[0].id },
         grammarStrandReference: { strandId: strands.GRAMMAR_STRANDS[0].id },
@@ -603,8 +604,8 @@ test('直す前の作りでは、欄の下端から先の指でページがず�
   for (const [where, state] of Object.entries(fixed)) assertPageStill(state, `直した作り・${where}`)
 })
 
-test('全100画面で、見えている範囲のどの状態でもページそのものが動かない', async () => {
-  assert.equal(SCREEN_NAMES.length, 100) // 国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）
+test('全102画面で、見えている範囲のどの状態でもページそのものが動かない', async () => {
+  assert.equal(SCREEN_NAMES.length, 102) // 数学の入試の計算の2画面で 102（2026-12-11）、国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）
   const checked = new Set()
   await eachScreen(async (phone, screen) => {
     const opened = await phone.openScreen(screen, paramsByScreen[screen])
@@ -646,10 +647,10 @@ test('全100画面で、見えている範囲のどの状態でもページそ�
   }
   await phone.closeMenu()
   await phone.applyFrameState('normal')
-  assert.equal(checked.size, 100 * FRAME_STATES.length + FRAME_STATES.length)
+  assert.equal(checked.size, 102 * FRAME_STATES.length + FRAME_STATES.length)
 })
 
-test('全100画面の縦に動く欄で、一番下から上へ戻れる', async (t) => {
+test('全102画面の縦に動く欄で、一番下から上へ戻れる', async (t) => {
   const counts = new Map()
   const revealedScreens = []
   const smallScreens = []
@@ -708,7 +709,7 @@ test('全100画面の縦に動く欄で、一番下から上へ戻れる', async
   t.diagnostic(`縦に動く欄のある画面 ${SCREEN_NAMES.length - without.length}/${SCREEN_NAMES.length}（欄 ${[...counts.values()].reduce((sum, count) => sum + count, 0)}、状態2つとメニューで ${total} 回）`)
   t.diagnostic(`中身を開いてからも確かめた画面 ${revealedScreens.length}：${revealedScreens.join('・')}`)
   t.diagnostic(`小さい画面（${SMALL_VIEWPORT.width}×${SMALL_VIEWPORT.height}）で確かめた画面 ${smallScreens.length}：${smallScreens.join('・')}`)
-  assert.equal(counts.size, 100)
+  assert.equal(counts.size, 102)
   // 標準の大きさで縦に動く欄がない画面は、決めた画面だけ（ほかの画面で欄がなくなったら理由を確かめる）。
   assert.deepEqual([...new Set(smallScreens)].filter((screen) => !FITS_SCREENS.includes(screen)).sort(), [...SMALL_ONLY_SCREENS].sort(), '標準の大きさで縦に動く欄がない画面')
   // どの画面にも、一番下まで送る縦の欄がある（中身が空の画面には中身を入れてから開く）。収まる画面は決めた画面だけ。
