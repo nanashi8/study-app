@@ -103,6 +103,9 @@ test('英単語：いちばん長い語でもはみ出さず、違う文字は�
   assert.equal(await page.locator('[data-spelling-slot]').count(), answer.length)
   assert.equal(await page.locator('[data-spelling-tile]').count(), answer.length)
   await assertNoOverflow(LONG_WORD.word)
+  // 2026-12-11 文字のボタンは前の 48×44px より大きい（利用者の依頼）。
+  const tileBox = await page.locator('[data-spelling-tile]').first().boundingBox()
+  assert.ok(tileBox.height >= 56 && tileBox.width >= 48, `文字のボタンが小さい: ${tileBox.width}×${tileBox.height}`)
   // 答える前は、つづり・発音を見せない。
   const before = await page.locator('[data-spelling-quiz]').innerText()
   assert.ok(!before.includes(LONG_WORD.word), '答える前につづりが見えている')
