@@ -111,6 +111,8 @@ export const APP_MENU_SECTIONS = Object.freeze([
     contentItem('kotenList', '国語・古文', '古典単語・文法・常識・短文', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
     contentItem('kanbunHome', '国語・漢文', '漢語・漢文法・漢文常識・返り点', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
     contentItem('kokugoVocabHome', '国語・語彙', '漢字の書き・読み・四字熟語・ことわざ・抽象語句', settingsOf(CARD_STUDY, QUESTION_TEST, STUDY_MIX)),
+    // 国語辞書：国語アプリの全教材の項目を、英和辞書と同じく見出し・読み・意味で引く（2026-12-12）。
+    screenItem('kokugoDictionary', '国語辞書', '語彙・古文・漢文・現代文の全項目を検索'),
     // 数学の歴史のテストは、問題数・正解したら自動で次へ・出題バランスを使う。
     contentItem('mathMap', '数学アプリ', '単元マップと理解度', settingsOf(QUESTION_TEST, STUDY_MIX)),
     // 社会・理科は、重要語句の暗記（カード）と語句テスト・演習（基礎・標準・入試）を使う。

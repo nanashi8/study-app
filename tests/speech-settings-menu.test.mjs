@@ -135,7 +135,9 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
   assert.match(advisor, /data-advisor-next-unit/)
   const expectedScreens = [
     // 2026-12-08、英語・国語（現代文・古文・漢文）・数学・理科・社会・名作の順にした。
-    'portal', 'home', 'kokugoHome', 'gendaiHome', 'kotenList', 'kanbunHome', 'kokugoVocabHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
+    'portal', 'home', 'kokugoHome', 'gendaiHome', 'kotenList', 'kanbunHome', 'kokugoVocabHome',
+    // 2026-12-12、国語辞書（requests/2026-12-12-kokugo-dictionary.json）。
+    'kokugoDictionary', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
     'vocabLevels', 'roots', 'phrases', 'grammar', 'writing', 'basicReading', 'readingList', 'listening', 'dictation', 'vocabSearch',
     'diagnostic', 'vocabCamera', 'wordRequests',
     // 自作カードは、区切り「カード自作」に置く（2026-09-30 利用者「カード自作のセクションを作るか？」）。
@@ -153,9 +155,10 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
   assert.deepEqual(
     APP_MENU_SECTIONS.map((section) => section.items.length),
     // 2026-12-11、国語の語彙の行（国語・語彙）を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
-    [11, 10, 5, 1, 4, 2],
+    // 2026-12-12、国語辞書の行を足した（requests/2026-12-12-kokugo-dictionary.json）。
+    [12, 10, 5, 1, 4, 2],
   )
-  assert.equal(APP_MENU_ITEMS.length, 33)
+  assert.equal(APP_MENU_ITEMS.length, 34)
   assert.deepEqual(APP_MENU_SCREEN_DESTINATIONS, expectedScreens)
   assert.deepEqual(APP_MENU_ACTIONS, ['advisor', 'analytics', 'settings', 'reset'])
   assert.equal(new Set(APP_MENU_SCREEN_DESTINATIONS).size, expectedScreens.length)

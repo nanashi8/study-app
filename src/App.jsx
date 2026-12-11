@@ -55,6 +55,7 @@ const BasicReadingScreen = lazyScreen(() => import('./screens/BasicReading.jsx')
 const BasicReadingPrepScreen = lazyScreen(() => import('./screens/BasicReadingLesson.jsx'), 'BasicReadingPrepScreen')
 const BasicReadingLessonScreen = lazyScreen(() => import('./screens/BasicReadingLesson.jsx'), 'BasicReadingLessonScreen')
 const KokugoHomeScreen = lazyScreen(() => import('./screens/KokugoHome.jsx'), 'KokugoHomeScreen')
+const KokugoDictionaryScreen = lazyScreen(() => import('./screens/KokugoDictionary.jsx'), 'KokugoDictionaryScreen')
 const KokugoVocabHomeScreen = lazyScreen(() => import('./screens/KokugoVocabHome.jsx'), 'KokugoVocabHomeScreen')
 const KokugoVocabScreen = lazyScreen(() => import('./screens/KokugoVocab.jsx'), 'KokugoVocabScreen')
 const KokugoVocabStudyScreen = lazyScreen(() => import('./screens/KokugoVocabStudy.jsx'), 'KokugoVocabStudyScreen')
@@ -199,6 +200,7 @@ const SCREENS = {
   reader: ReaderScreen,
   readingSummary: ReadingSummaryScreen,
   kokugoHome: KokugoHomeScreen,
+  kokugoDictionary: KokugoDictionaryScreen,
   kokugoVocabHome: KokugoVocabHomeScreen,
   kokugoVocab: KokugoVocabScreen,
   kokugoVocabStudy: KokugoVocabStudyScreen,

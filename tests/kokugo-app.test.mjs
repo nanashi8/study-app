@@ -103,6 +103,8 @@ test('メニューの「スタディアプリ」の行は 英語・国語（現�
   assert.deepEqual(apps.items.map((item) => item.label), [
     'スタディアプリ ホーム', '英語アプリ',
     '国語アプリ', '国語・現代文', '国語・古文', '国語・漢文', '国語・語彙',
+    // 2026-12-12、国語辞書の行（requests/2026-12-12-kokugo-dictionary.json）。
+    '国語辞書',
     '数学アプリ', '理科アプリ', '社会アプリ', '名作に親しむ',
   ])
   assert.equal(apps.items[0].description, '英語・国語・数学・理科・社会・名作・自作カードから選ぶ')

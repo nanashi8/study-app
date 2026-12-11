@@ -21,6 +21,8 @@ const EXPECTED = [
   'components/LearningContentCatalog.jsx',
   'components/NormalLearningRecordList.jsx',
   'screens/CustomWords.jsx',
+  // 2026-12-12、国語辞書の検索結果の続き（requests/2026-12-12-kokugo-dictionary.json）。
+  'screens/KokugoDictionary.jsx',
   'screens/MyList.jsx',
   'screens/Roots.jsx',
   'screens/VocabDecks.jsx',
