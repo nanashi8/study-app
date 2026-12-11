@@ -9,7 +9,7 @@ export const APP_HOMES = [
     id: 'kokugo',
     screen: 'kokugoHome',
     label: '国語アプリ',
-    screens: ['kokugoHome'],
+    screens: ['kokugoHome', 'kokugoDictionary'],
   },
   {
     id: 'gendai',

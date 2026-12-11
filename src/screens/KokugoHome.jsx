@@ -4,7 +4,7 @@ import {
   ContentMenuButton,
   ContentMenuSection,
 } from '../components/ContentMenu.jsx'
-import { BookOpen, Scroll, Book, Cards } from '../components/Icons.jsx'
+import { BookOpen, Scroll, Book, Cards, Search } from '../components/Icons.jsx'
 
 // 国語アプリの中に置く4つ。並びは 現代文・古文・漢文（2026-12-08 の依頼）と、語彙（漢字・四字熟語・ことわざ・抽象語句、2026-12-11 の依頼）。
 // それぞれのホームは今までの画面をそのまま使う。
@@ -32,6 +32,16 @@ export function KokugoHomeScreen() {
             data-kokugo-entry={section.id}
           />
         ))}
+      </ContentMenuSection>
+      {/* 国語辞書：4つの教材の全項目を、英和辞書と同じく見出し・読み・意味で引く（2026-12-12 の依頼）。 */}
+      <ContentMenuSection title="調べる" data-kokugo-dictionary-group>
+        <ContentMenuButton
+          icon={Search}
+          color="#0f766e"
+          label="国語辞書"
+          onClick={() => navigate('kokugoDictionary')}
+          data-kokugo-entry="dictionary"
+        />
       </ContentMenuSection>
     </ContentMenu>
   )

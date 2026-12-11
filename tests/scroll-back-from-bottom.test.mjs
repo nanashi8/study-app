@@ -32,12 +32,16 @@ const SMALL_VIEWPORT = { width: 375, height: 548 }
 // 2026-09-30、社会・理科の暗記カードの裏に解説（用語集の程度）を出すようになり、標準の大きさでも縦に動く欄ができたので外した。
 // 2026-12-12、英作文の文法別の練習画面から単元の説明の帯と2行の見出しを外し、並べる前は標準の大きさに収まるようになった
 // （requests/2026-12-12-writing-compose-choices.json）。小さい画面では縦に動く欄ができる。
-const SMALL_ONLY_SCREENS = ['writingExam']
+// 2026-12-12、国語アプリのホームに国語辞書の入口を足し、標準の大きさでは収まり、小さい画面で縦に動く欄ができる
+// （requests/2026-12-12-kokugo-dictionary.json）。
+const SMALL_ONLY_SCREENS = ['writingExam', 'kokugoHome']
 // 小さい画面でも中身が見えている範囲に収まり、縦に動く欄ができない画面（一番下で止まることもない）。
 // 2026-12-08、国語アプリのホーム（現代文・古文・漢文の入口3つだけ、requests/2026-12-08-kokugo-app.json）。
 // ここにない画面で欄がなくなったら、テストが止める。
 // 2026-12-11、国語の語彙のホームを足したが、5分野の入口がそろって小さい画面で縦に動く欄ができたので外した（requests/2026-12-11-kokugo-vocab-quiz.json）。
-const FITS_SCREENS = ['kokugoHome']
+// 2026-12-12、国語アプリのホームに国語辞書の入口（「調べる」の節）を足し、小さい画面で縦に動く欄ができたので外した（SMALL_ONLY_SCREENS へ）
+// （requests/2026-12-12-kokugo-dictionary.json）。
+const FITS_SCREENS = []
 // 全画面を確かめるときに同時に動かす画面の数。
 const PHONES = 4
 
@@ -232,6 +236,9 @@ class Phone {
         gendaiLesson: { passageId: 'gd_mayou' },
         literatureReader: { workId: literature.PUBLIC_DOMAIN_LITERATURE[0].id },
         vocabSearch: { q: 'take' },
+        // 国語辞書も、語を引いた結果の一覧を開く（2026-12-12、requests/2026-12-12-kokugo-dictionary.json）。
+        // 行の意味に「わからない」がある語（心・こころ）だと、中身を開く操作がその行を答えのボタンと見て押すので、ない語で開く。
+        kokugoDictionary: { q: 'かん' },
         mathIntro: { unitId: mathUnit.id },
         mathSolve: { unitId: mathUnit.id },
         mathExamUnit: { unitId: mathUnit.id },
@@ -606,8 +613,8 @@ test('直す前の作りでは、欄の下端から先の指でページがず�
   for (const [where, state] of Object.entries(fixed)) assertPageStill(state, `直した作り・${where}`)
 })
 
-test('全102画面で、見えている範囲のどの状態でもページそのものが動かない', async () => {
-  assert.equal(SCREEN_NAMES.length, 102) // 数学の入試の計算の2画面で 102（2026-12-11）、国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）
+test('全103画面で、見えている範囲のどの状態でもページそのものが動かない', async () => {
+  assert.equal(SCREEN_NAMES.length, 103) // 国語辞書の画面で 103（2026-12-12）、数学の入試の計算の2画面で 102（2026-12-11）、国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）
   const checked = new Set()
   await eachScreen(async (phone, screen) => {
     const opened = await phone.openScreen(screen, paramsByScreen[screen])
@@ -649,10 +656,10 @@ test('全102画面で、見えている範囲のどの状態でもページそ�
   }
   await phone.closeMenu()
   await phone.applyFrameState('normal')
-  assert.equal(checked.size, 102 * FRAME_STATES.length + FRAME_STATES.length)
+  assert.equal(checked.size, 103 * FRAME_STATES.length + FRAME_STATES.length)
 })
 
-test('全102画面の縦に動く欄で、一番下から上へ戻れる', async (t) => {
+test('全103画面の縦に動く欄で、一番下から上へ戻れる', async (t) => {
   const counts = new Map()
   const revealedScreens = []
   const smallScreens = []
@@ -711,7 +718,7 @@ test('全102画面の縦に動く欄で、一番下から上へ戻れる', async
   t.diagnostic(`縦に動く欄のある画面 ${SCREEN_NAMES.length - without.length}/${SCREEN_NAMES.length}（欄 ${[...counts.values()].reduce((sum, count) => sum + count, 0)}、状態2つとメニューで ${total} 回）`)
   t.diagnostic(`中身を開いてからも確かめた画面 ${revealedScreens.length}：${revealedScreens.join('・')}`)
   t.diagnostic(`小さい画面（${SMALL_VIEWPORT.width}×${SMALL_VIEWPORT.height}）で確かめた画面 ${smallScreens.length}：${smallScreens.join('・')}`)
-  assert.equal(counts.size, 102)
+  assert.equal(counts.size, 103) // 国語辞書の画面で 103（2026-12-12）
   // 標準の大きさで縦に動く欄がない画面は、決めた画面だけ（ほかの画面で欄がなくなったら理由を確かめる）。
   assert.deepEqual([...new Set(smallScreens)].filter((screen) => !FITS_SCREENS.includes(screen)).sort(), [...SMALL_ONLY_SCREENS].sort(), '標準の大きさで縦に動く欄がない画面')
   // どの画面にも、一番下まで送る縦の欄がある（中身が空の画面には中身を入れてから開く）。収まる画面は決めた画面だけ。

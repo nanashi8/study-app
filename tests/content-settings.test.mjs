@@ -76,6 +76,8 @@ test('値を持つ教材は、メニューの教材の行と画面の持ち主�
     'gendaiHome', 'gendaiRules', 'gendaiLesson',
     // 国語アプリのホームは、現代文・古文・漢文を選ぶだけ。
     'kokugoHome',
+    // 国語辞書は引いて詳しい欄を見るだけ。設定は、進んだ先の暗記・テストの画面が持ち主の教材のものを使う（2026-12-12、requests/2026-12-12-kokugo-dictionary.json）。
+    'kokugoDictionary',
   ]
   for (const route of routes) {
     assert.ok(
