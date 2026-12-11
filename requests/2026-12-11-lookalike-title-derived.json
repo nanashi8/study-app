@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-11-lookalike-title-derived",
+  "title": "「つづりが似た語は同じ語源？」の欄の見出しを「派生語等確認」に変える",
+  "asked": [
+    "綴りが似た語は同じ語源という表示は、派生語等確認に変更しなさい"
+  ],
+  "sessions": [
+    "ec013316-6b1a-4881-8623-75c2040091ce"
+  ],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "title-renamed",
+      "text": "学習者に見える「つづりが似た語は同じ語源？」の見出しを、出しているすべての場所で「派生語等確認」にし、古い見出しを src のどこにも残さない",
+      "population": "見出しを出す部品の全2か所（単語の画面の LookalikeWordSection・語源カードの画面の LookalikeCardSection）と、それを使う全画面（辞書ページ・暗記カードの裏・テストの答え・語源の暗記・テスト・カード詳細）、src の全ファイル",
+      "check": "node --test tests/lookalike-title-derived.test.mjs tests/lookalike-origins.test.mjs tests/lookalike-forms.test.mjs",
+      "status": "done",
+      "result": "見出しを出す部品の全2か所を「派生語等確認」にし、src の全ファイルに古い見出しがないことをテストで確かめた。中身（行の語・語源のつながりの印）は変えていない"
+    }
+  ]
+}

@@ -177,7 +177,7 @@ function SiblingLinks({ words }) {
 }
 
 /**
- * 単語の画面の「つづりが似た語は同じ語源？」。その語が入る語源カードごとに1つ出す。
+ * 単語の画面の「派生語等確認」。その語が入る語源カードごとに1つ出す。
  * - カードの語: カードの形とつづりが似た語を、カードの語根とのつながりの近い順に並べる。
  * - カードの形に似た語: まずカードの語とのつながり、続けて同じまとまりの語、ほかの似た語とのつながり。
  */
@@ -188,7 +188,7 @@ export function LookalikeWordSection({ word, onWord, collapsible = false, classN
   const count = [...sections, ...formSections].reduce((sum, section) => sum + section.rows.length, 0)
   return (
     <Foldable
-      title="つづりが似た語は同じ語源？"
+      title="派生語等確認"
       count={count}
       collapsible={collapsible}
       dataAttrs={{ className: cx('rounded-2xl bg-white px-3 py-2.5 ring-1 ring-slate-200', className), 'data-lookalike-word': word.id }}
@@ -257,13 +257,13 @@ function LookalikeFormSection({ word, section, onWord }) {
   )
 }
 
-/** 語源カードの画面の「つづりが似た語は同じ語源？」。カードに入れていない似た語と、この語根とのつながり。 */
+/** 語源カードの画面の「派生語等確認」。カードに入れていない似た語と、この語根とのつながり。 */
 export function LookalikeCardSection({ rootId, onWord, collapsible = false, className }) {
   const rows = lookalikeRowsForCard(rootId)
   if (!rows.length) return null
   return (
     <Foldable
-      title="つづりが似た語は同じ語源？"
+      title="派生語等確認"
       count={rows.length}
       collapsible={collapsible}
       dataAttrs={{ className: cx('rounded-2xl bg-white p-4 ring-1 ring-slate-200', className), 'data-lookalike-card': rootId }}
