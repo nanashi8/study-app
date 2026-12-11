@@ -7,7 +7,7 @@
   "sessions": [
     "d8c604a5-b78a-48e2-869f-a7aac7790a90"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "example-no-box",
@@ -30,5 +30,6 @@
       "check": "node --test tests/discourse-markers.test.mjs tests/reading-passage-completeness.test.mjs tests/project-skills.test.mjs",
       "status": "done"
     }
-  ]
+  ],
+  "closedNote": "fecaa199 で公開（全教材監査・push・公開の処理まで通った）"
 }
