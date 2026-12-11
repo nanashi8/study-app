@@ -77,9 +77,18 @@ const measure = () => {
       if (node.parentElement.closest('[data-sentence-number]')) continue
       const range = document.createRange()
       range.selectNodeContents(node)
-      for (const piece of range.getClientRects()) {
+      // つなぎの語の記号の字（requests/2026-12-11-gendai-discourse-marks.json）は、図形が覆う左右の余白までを字の場所として測る
+      const marked = node.parentElement.closest('[data-dm-group]')
+      for (const piece of marked ? marked.getClientRects() : range.getClientRects()) {
         if (!piece.width) continue
         // 上付きの記号（傍線部の ア など）は行の中で上にずれるので、断片の中央が何行目の高さに入るかで行を決める。
+        const key = Math.floor(((piece.top + piece.bottom) / 2 - rect.top) / lineHeight)
+        lines.set(key, Math.max(lines.get(key) ?? 0, piece.right))
+      }
+    }
+    // 例示の文の大きい括弧（字ではない絵）も行の中の場所として測る
+    for (const paren of paragraph.querySelectorAll('[data-gendai-example-paren]')) {
+      for (const piece of paren.getClientRects()) {
         const key = Math.floor(((piece.top + piece.bottom) / 2 - rect.top) / lineHeight)
         lines.set(key, Math.max(lines.get(key) ?? 0, piece.right))
       }

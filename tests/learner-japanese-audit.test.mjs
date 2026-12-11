@@ -206,7 +206,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-10-discourse-marker-prototype.json）。
   // 2026-12-11、新しい版を自分から確かめて読み込み直す部品（src/lib/appUpdate.js。画面に出す日本語は持たない）で 419
   // （requests/2026-12-11-app-update-check.json）。
-  assert.equal(result.learnerFiles, 419)
+  // 2026-12-11、現代文の本文のつなぎの語の記号と波線を描く部品（src/lib/discourseMarkDraw.js。画面に出す日本語は持たない）で 420
+  // （requests/2026-12-11-gendai-discourse-marks.json）。
+  assert.equal(result.learnerFiles, 420)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -299,7 +301,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-10-discourse-marker-prototype.json）。
   // 2026-12-11、逆接を話の流れが変わる表現だけにして、譲歩の節を although などに限る判定の文字 '譲歩' が増えて 19461
   //（requests/2026-12-11-example-paren-contrast-flow.json）。
-  assert.equal(result.learnerJapaneseEntries, 19461)
+  // 2026-12-11、現代文の本文の記号・括弧・波線の出し入れのボタン（記号・括弧・波線・全て）で 19465（requests/2026-12-11-gendai-discourse-marks.json）。
+  assert.equal(result.learnerJapaneseEntries, 19465)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -346,7 +349,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-11、④文型のつなぎの語の目印の出し入れのボタンと目印を決める部品で重なりのない文が 14319（requests/2026-12-10-discourse-marker-prototype.json）。
   // 2026-12-11、英単語・熟語のテストの入口の「意味テスト」「スペルテスト」を「意味」「スペル」にして（どちらもある文）、重なりのない文が 14317
   // （requests/2026-12-11-spelling-quiz-labels.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14317)
+  // 2026-12-11、現代文の本文の出し入れのボタンの「括弧」「波線」で重なりのない文が 14319（requests/2026-12-11-gendai-discourse-marks.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14319)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -420,7 +424,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-11、④文型のつなぎの語の目印を決める部品（src/lib/discourse-markers.js）で +1（requests/2026-12-10-discourse-marker-prototype.json）。
     + 1
     // 2026-12-11、新しい版を自分から確かめて読み込み直す部品（src/lib/appUpdate.js）で +1（requests/2026-12-11-app-update-check.json）。
-    + 1)
+    + 1
+    // 2026-12-11、現代文の本文の記号・波線の判定と台帳（src/data/gendai/discourse-marks.js・discourse-marks-ledger.js）と
+    // 図形を描く部品（src/lib/discourseMarkDraw.js）で +3（requests/2026-12-11-gendai-discourse-marks.json）。
+    + 3)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -523,7 +530,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-11、④文型のつなぎの語の目印の出し入れのボタンと、目印を決める部品の役割の名前で +18（requests/2026-12-10-discourse-marker-prototype.json）。
     + 18
     // 2026-12-11、譲歩の節を although などに限る判定の文字 '譲歩' で +1（requests/2026-12-11-example-paren-contrast-flow.json）。
-    + 1)
+    + 1
+    // 2026-12-11、現代文の本文の記号・波線の台帳（464行の語と付けない理由）・候補の辞書・凡例と出し入れのボタンで +597
+    // （requests/2026-12-11-gendai-discourse-marks.json）。
+    + 597)
   assert.equal(result.issues.length, 0)
 })
 
