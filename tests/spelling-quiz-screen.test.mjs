@@ -114,10 +114,15 @@ test('英単語：いちばん長い語でもはみ出さず、違う文字は�
   await page.locator(`[data-spelling-tile="${wrong}"]`).first().click()
   assert.equal(await page.locator('[data-spelling-slot="filled"]').count(), 0)
   assert.equal(await page.locator('.animate-shake').count(), 1)
-  assert.equal(await page.locator('[data-spelling-mistakes]').count(), 1)
+  // 2026-12-11 利用者の依頼で、答える途中に「不正解として記録します」の文を出さない。
+  assert.equal(await page.locator('[data-spelling-mistakes]').count(), 0)
+  assert.ok(!(await page.locator('[data-spelling-quiz]').innerText()).includes('不正解として記録'), '途中に記録の文が出ている')
   await typeAnswer(answer)
   await page.waitForSelector('[data-spelling-answer]')
   assert.equal(await page.locator('[data-spelling-correct]').innerText(), LONG_WORD.word)
+  // 2026-12-11 利用者の依頼で、違う文字を選んだ答え合わせに「ざんねん」と選んだ回数を出さない。
+  const answerText = await page.locator('[data-spelling-answer]').innerText()
+  assert.ok(!answerText.includes('ざんねん') && !answerText.includes('回選びました'), `答え合わせに不要な文: ${answerText}`)
   const records = await store((id) => {
     const state = window.__spellingTest.store.getState()
     return { spelling: state.spellingSrs[id]?.test?.lastResult ?? null, meaning: state.srs[id] ?? null }

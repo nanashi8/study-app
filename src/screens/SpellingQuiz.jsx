@@ -381,11 +381,6 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
               revealAll={finished}
             />
           </div>
-          {progress.mistakes > 0 && !finished && (
-            <p className="mt-2 text-xs font-extrabold text-rose-500" data-spelling-mistakes>
-              ちがう文字を選んだので不正解として記録します（{progress.mistakes}回）
-            </p>
-          )}
           <StudyReviewHistory entry={entry} className="mt-3" />
         </div>
 
@@ -425,9 +420,12 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
         {finished && (
           <ExplanationScope selfId={isPhrase ? null : item.id} onWord={saveBeforeDetail}>
             <div className="mx-auto mt-4 w-full max-w-xl animate-slide-up rounded-2xl bg-white p-4 shadow-card" data-spelling-answer>
-              <p className={cx('font-display text-lg font-extrabold', isCorrect ? 'text-emerald-600' : 'text-rose-500')}>
-                {isCorrect ? '正解！🎉' : outcome === 'unknown' ? '答えはこちら' : 'ざんねん…'}
-              </p>
+              {/* 2026-12-11 利用者の依頼で、違う文字を選んだときは「ざんねん…」と選んだ回数を出さない。 */}
+              {outcome !== 'wrong' && (
+                <p className={cx('font-display text-lg font-extrabold', isCorrect ? 'text-emerald-600' : 'text-rose-500')}>
+                  {isCorrect ? '正解！🎉' : '答えはこちら'}
+                </p>
+              )}
               <div className="mt-1 flex items-center gap-2">
                 <p className="font-display text-2xl font-extrabold text-ink" data-spelling-correct>{heading}</p>
                 <SpeakButton text={speech} size="sm" />
@@ -436,9 +434,6 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
               <p className="mt-1 font-bold text-ink">
                 <MeaningText>{item.meanings.join('・')}</MeaningText>
               </p>
-              {outcome === 'wrong' && (
-                <p className="mt-1 text-xs font-extrabold text-rose-500">ちがう文字を{progress.mistakes}回選びました</p>
-              )}
               {!isPhrase && <PronunciationNote word={item} className="mt-3" />}
               {!isPhrase && (etymologyCardsForWord(item).length > 0 || etymologyStoryForWord(item)) && (
                 <div className="mt-3 rounded-2xl bg-slate-50 p-3 text-left ring-1 ring-slate-200">
