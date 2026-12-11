@@ -195,3 +195,35 @@ test('入口：英単語の級のカードは「暗記・意味・スペル」�
   await page.locator('[data-spelling-quiz-entry]').first().click()
   await page.waitForSelector('[data-spelling-quiz="word"]', { timeout: 30_000 })
 })
+
+// 2026-12-11 利用者の依頼：「わからない」の隣のヒントは、押すたびに次の枠へ正しい1文字を入れる。
+// 最後までヒントで埋まれば答え合わせに進み、自分でつづれていないので不正解として記録する。
+test('ヒント：「わからない」の隣にあり、押すたびに次の1文字を埋め、使った問題は不正解として記録する', async () => {
+  const answer = spellingPuzzleForWord(LONG_WORD).answer
+  await store(() => window.__spellingTest.store.setState({ spellingSrs: {}, srs: {} }))
+  await openQuiz('vocabQuiz', {
+    source: { type: 'deck', ids: [LONG_WORD.id], preserveOrder: true },
+    title: '確認',
+    quizType: 'spelling',
+    size: 1,
+  })
+  const hintButton = page.locator('[data-spelling-hint]')
+  const unknownButton = page.getByRole('button', { name: /わからない/ })
+  const [hintBox, unknownBox] = [await hintButton.boundingBox(), await unknownButton.boundingBox()]
+  assert.ok(Math.abs(hintBox.y - unknownBox.y) < 2 && hintBox.x > unknownBox.x, 'ヒントが「わからない」の隣にない')
+  await assertNoOverflow('ヒントのボタン')
+  for (let count = 1; count <= 2; count += 1) {
+    await hintButton.click()
+    assert.equal(await page.locator('[data-spelling-slot="filled"]').count(), count)
+    assert.equal(await page.locator('[data-spelling-tile-used]').count(), count)
+    const filled = await page.locator('[data-spelling-slot="filled"]').allInnerTexts()
+    assert.equal(filled.join(''), answer.slice(0, count).join(''))
+  }
+  for (let count = 3; count <= answer.length; count += 1) await hintButton.click()
+  await page.waitForSelector('[data-spelling-answer]')
+  assert.equal(await page.locator('[data-spelling-correct]').innerText(), LONG_WORD.word)
+  assert.equal(
+    await store((id) => window.__spellingTest.store.getState().spellingSrs[id]?.test?.lastResult, LONG_WORD.id),
+    'wrong',
+  )
+})
