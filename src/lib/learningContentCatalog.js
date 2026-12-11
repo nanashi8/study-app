@@ -15,6 +15,7 @@ import { KANBUN_VOCAB_CATEGORIES } from '../data/kanbun-vocab.js'
 import { KANBUN_GRAMMAR_CATEGORIES } from '../data/kanbun-grammar.js'
 import { KANBUN_CULTURE_CATEGORIES } from '../data/kanbun-culture.js'
 import { KOKUGO_VOCAB_DOMAIN_BY_ID, KOKUGO_VOCAB_DOMAINS, KOKUGO_VOCAB_LEVEL_BY_ID } from '../data/kokugo-vocab/index.js'
+import { kokugoRubySegments } from '../data/kokugo-vocab/ruby.js'
 import { KANBUN_LEVEL_BY_ID } from '../data/kanbun-meta.js'
 import { LITERATURE_KIND_META } from '../data/public-domain-literature.js'
 import { MATH_PROBLEMS, MATH_UNITS } from '../data/math.js'
@@ -220,9 +221,12 @@ function presentationFor(contentId, item) {
     }
   }
   if (contentId.startsWith('kokugo-')) {
+    // 見出しにふりがなを付ける（12-11）。読みは見出しの上に出るので、説明の行には意味だけを出し、読みは検索の文に入れる。
     return {
       title: item.title,
-      subtitle: item.domain === 'kanjiWrite' || item.domain === 'kanjiRead' ? `${item.yomi}・${item.meaning}` : item.meaning,
+      titleRuby: kokugoRubySegments(item),
+      searchExtra: item.yomi || '',
+      subtitle: item.meaning,
       field: KOKUGO_VOCAB_DOMAIN_BY_ID[item.domain]?.label || '国語の語彙',
       level: KOKUGO_VOCAB_LEVEL_BY_ID[item.level]?.label || '',
     }
@@ -443,6 +447,7 @@ export function learningContentCatalogRows(
     const manualPriority = planEntry?.registered ? planEntry.priority : 0
     const searchText = [
       presentation.title,
+      presentation.searchExtra,
       presentation.subtitle,
       presentation.field,
       presentation.level,

@@ -116,6 +116,22 @@ const rowResult = (row, activity) => (
 
 // 一覧の行。中身（row）と操作が変わらなければ描き直さない（memo、2026-12-09）。
 // 1回記録するたびに表示中の全行（80行）を描き直していたため。操作は useRowCallback で行ごとに変わらない関数にして渡す。
+// 見出しのふりがな（国語の語彙。漢字のまとまりごとに読みを上に出す。12-11）。
+function TitleRuby({ segments }) {
+  return segments.map((segment, index) => (
+    segment.reading ? (
+      <ruby key={index} className="kokugo-title-ruby" data-title-ruby>
+        {segment.text}
+        <rp>（</rp>
+        <rt className="text-[0.55em] font-bold text-ink/55">{segment.reading}</rt>
+        <rp>）</rp>
+      </ruby>
+    ) : (
+      <span key={index}>{segment.text}</span>
+    )
+  ))
+}
+
 export const LearningRecordRow = memo(function LearningRecordRow({
   row,
   activity,
@@ -220,7 +236,9 @@ export const LearningRecordRow = memo(function LearningRecordRow({
         <span className="min-w-0 flex-1">
           <span className={cx('flex flex-wrap items-center gap-x-2 gap-y-1', actionsTop && actionsSpace)}>
             <strong lang={titleLanguage || undefined} className="break-words font-display text-lg font-extrabold leading-tight text-ink">
-              <SubjectSourceText source={textSource}>{title}</SubjectSourceText>
+              {row.titleRuby && !word.word
+                ? <TitleRuby segments={row.titleRuby} />
+                : <SubjectSourceText source={textSource}>{title}</SubjectSourceText>}
             </strong>
             {pos && (
               <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-extrabold text-brand-700">

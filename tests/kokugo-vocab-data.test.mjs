@@ -25,17 +25,17 @@ const LEVEL_IDS = new Set(KOKUGO_VOCAB_LEVELS.map((level) => level.id))
 const ALL_ITEMS = KOKUGO_VOCAB_ALL_DOMAINS.flatMap(({ id }) => KOKUGO_VOCAB_DRAFT_BY_DOMAIN[id])
 const hasNonJoyo = (run) => [...run].some((char) => char !== '々' && !JOYO.has(char))
 
-// 公開した分野の約束の件数（利用者の回答「各1,000件前後」）。前後の幅は 950〜1,100 とする。
+// 公開した分野の約束の件数（12-11 の最初の依頼「各1,000件前後」）。高校の段を各1,000件以上にする依頼
+// （requests/2026-12-11-kokugo-vocab-high-expand.json）は分野ごとのテスト（kokugo-vocab-<分野>.test.mjs）が確かめる。
 const MIN_READY = 950
-const MAX_READY = 1100
 
-test('公開した分野は、どれも1,000件前後あり、3つの段がそろう', () => {
+test('公開した分野は、どれも1,000件前後以上あり、中学・高校の2つの段がそろう', () => {
   assert.deepEqual(KOKUGO_VOCAB_DOMAINS.map((domain) => domain.id), KOKUGO_VOCAB_READY_DOMAINS)
   for (const { id } of KOKUGO_VOCAB_DOMAINS) {
     const items = KOKUGO_VOCAB_DRAFT_BY_DOMAIN[id]
-    assert.ok(items.length >= MIN_READY && items.length <= MAX_READY, `${id}: ${items.length}件`)
+    assert.ok(items.length >= MIN_READY, `${id}: ${items.length}件`)
     for (const level of LEVEL_IDS) {
-      assert.ok(items.filter((item) => item.level === level).length >= 150, `${id}: 段 ${level} が少ない`)
+      assert.ok(items.filter((item) => item.level === level).length >= 300, `${id}: 段 ${level} が少ない`)
     }
   }
   assert.equal(KOKUGO_VOCAB_QUESTIONS.length, KOKUGO_VOCAB.length)

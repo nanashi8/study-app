@@ -1,0 +1,80 @@
+{
+  "id": "2026-12-11-kokugo-vocab-high-expand",
+  "title": "国語の語彙を中学・高校の2段にし、高校を実際の入試で調べて各分野1,000件以上に広げ、一覧にふりがなを出す",
+  "asked": [
+    "区分は中学と高校の2つにしなさい。高校のコンテンツが少ない気がするので、実際の受験問題を調査してコンテンツを十分拡充しなさい。\nまた、一覧で確認の表示にふりがなを表示しなさい。",
+    "（確認への回答）高校の件数＝各分野1,000件以上（足す語は全部、実際の入試の出題で裏づけ、出題した試験を記録に書く）。過去問のPDF＝取得してよい（大学入試センターの共通テストと、大学が公開している国語の過去問。手元の作業用フォルダに置いて読むだけで、アプリにも GitHub にも載せない）。",
+    "（確認への回答）四字熟語・ことわざ・慣用句は入試の問題文にほとんど出ない（共通テスト6回・南山大6回など37万字で、今の四字熟語962語中27語・ことわざ985語中17語）ため、入試＋定番で裏づける：公開されている私大の過去問も集めて入試に出た語を先に足し、足りない分は大学入試向けの語彙で定番の語で埋め、台帳に「入試に出た」「定番」を分けて書く。"
+  ],
+  "sessions": [
+    "131dd30d-e6fe-4a34-847f-46b2bade20ff"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "two-levels",
+      "text": "5分野の全件が中学・高校の2段のどちらかに入り、入口の段・一覧のしぼり込み・説明の文が中学・高校の2つだけになる（大学入試の段をなくす）",
+      "population": "5分野の全件と、語彙の画面（分野のトップ・一覧・語彙のホーム）",
+      "check": "node --test tests/kokugo-vocab-levels.test.mjs",
+      "status": "done",
+      "progress": "5分野4,937件の全件が中学（1,727）か高校（3,210）に入る。大学入試の1,546件を高校へまとめ、段だけが変わったことを指紋で確かめてから読んだ記録を押し直した。入口・一覧のしぼり込み・語彙のホームの説明の文も中学・高校の2つにした。"
+    },
+    {
+      "id": "high-1000-kanjiWrite",
+      "text": "漢字の書きの高校の段が1,000件以上あり、新しく足した語は全件、実際の入試（試験名・年度）での出題が台帳 docs/audits/kokugo-vocab-exam-basis.json にある",
+      "population": "漢字の書きの高校の段の全件と、足した語の全件",
+      "check": "node --test tests/kokugo-vocab-kanji-write.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "high-1000-kanjiRead",
+      "text": "漢字の読みの高校の段が1,000件以上あり、新しく足した語は全件、実際の入試での出題が台帳にある",
+      "population": "漢字の読みの高校の段の全件と、足した語の全件",
+      "check": "node --test tests/kokugo-vocab-kanji-read.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "high-1000-yoji",
+      "text": "四字熟語の高校の段が1,000件以上あり、新しく足した語は全件、台帳に裏づけがある（集めた入試に出た語はその試験を、出ていない語は「定番」と書く。入試に出た語を先に足す）",
+      "population": "四字熟語の高校の段の全件と、足した語の全件",
+      "check": "node --test tests/kokugo-vocab-yoji.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "high-1000-kotowaza",
+      "text": "ことわざ・慣用句の高校の段が1,000件以上あり、新しく足した語は全件、台帳に裏づけがある（集めた入試に出た語はその試験を、出ていない語は「定番」と書く。入試に出た語を先に足す）",
+      "population": "ことわざ・慣用句の高校の段の全件と、足した語の全件",
+      "check": "node --test tests/kokugo-vocab-kotowaza.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "high-1000-abstract",
+      "text": "抽象語句の高校の段が1,000件以上あり、新しく足した語は全件、実際の入試での出題が台帳にある",
+      "population": "抽象語句の高校の段の全件と、足した語の全件",
+      "check": "node --test tests/kokugo-vocab-abstract.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "catalog-furigana",
+      "text": "一覧で確認の行で、読みを持つ語（漢字の書き・読み・四字熟語・ことわざ・抽象語句の漢語）の見出しにふりがなが付く。漢字の部分ごとに読みを当て、当てられない語は語全体に付ける",
+      "population": "5分野の読みを持つ全件",
+      "check": "node --test tests/kokugo-vocab-furigana.test.mjs",
+      "status": "done",
+      "progress": "読みを持つ4,697件の全件で、一覧で確認の行の見出しに漢字のまとまりごとのふりがなが付く（当て方が2通りになる12語は表で人が決めた）。読みのないカタカナ語216件と、かなだけの語24件には付けない。読みは見出しの上に出るので、説明の行は意味だけにした（読みは検索に残す）。画面テストで5分野の最初の行のふりがなが行の中に収まることを確かめた。"
+    },
+    {
+      "id": "all-items-reviewed",
+      "text": "足した語・段を変えた語を含む全件を読み直し、読んだ記録の指紋が今の中身と合う",
+      "population": "5分野の全件",
+      "check": "node --test tests/kokugo-vocab-review.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

@@ -39,7 +39,7 @@ export function KokugoVocabHomeScreen() {
       <div className="rounded-2xl border border-teal-100 bg-white p-4 shadow-sm">
         <p className="text-sm font-extrabold text-teal-950">学習の順序</p>
         <p className="mt-1 text-xs font-bold leading-relaxed text-teal-900/65">
-          {'どの分野も、中学・高校・大学入試の3つの段に分けています。'}
+          {'どの分野も、中学・高校の2つの段に分けています。高校の段は大学入試までです。'}
           {'暗記で意味と使い方をつかみ、テストで文の中から選べるかを確かめます。'}
         </p>
       </div>
