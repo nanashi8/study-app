@@ -10,7 +10,7 @@
   "sessions": [
     "131dd30d-e6fe-4a34-847f-46b2bade20ff"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "two-levels",
@@ -81,7 +81,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "段を2つにしてふりがなを付けた変更を 875e171a、高校の段を広げた変更を 1938ecac で、検証用の clone の全教材監査（教材43,022件）を通して main に push した。GitHub Pages の公開の処理は成功し、公開版の分割ファイルに足した語（後添え・得手に帆を揚げる）が入っていることを確かめた。"
     }
   ]
 }
