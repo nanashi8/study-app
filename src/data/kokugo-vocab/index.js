@@ -1,6 +1,6 @@
 // 国語アプリの「語彙」：漢字の書き・漢字の読み・四字熟語・ことわざ・慣用句・抽象語句の5分野。
 // 2026-12-11 の依頼（requests/2026-12-11-kokugo-vocab-quiz.json）。
-// どの分野も、段（中学・高校・大学入試）ごとに暗記とテストができる。
+// どの分野も、段（中学・高校）ごとに暗記とテストができる。高校の段は大学入試まで（2026-12-11 の依頼で大学入試の段を高校へまとめた。requests/2026-12-11-kokugo-vocab-high-expand.json）。
 // データは分野ごとのファイルに、1行1項目・「|」区切りで書く（書き方は各ファイルの先頭）。
 // 誤りの選択肢は、どれも説明を持つ（漢字の書き・読みは行に書き、ほかの3分野は同じ分野の見出し語を指し、その意味を説明にする）。
 
@@ -14,8 +14,7 @@ import { ABSTRACT_TEXT } from './abstract.js'
 
 export const KOKUGO_VOCAB_LEVELS = Object.freeze([
   Object.freeze({ id: 'jh', mark: '中', label: '中学', detail: '高校入試まで', color: '#0284c7' }),
-  Object.freeze({ id: 'hs', mark: '高', label: '高校', detail: '高校の教科書・定期テスト', color: '#7c3aed' }),
-  Object.freeze({ id: 'univ', mark: '大', label: '大学入試', detail: '共通テスト・私大・国公立大', color: '#be123c' }),
+  Object.freeze({ id: 'hs', mark: '高', label: '高校', detail: '高校の教科書から大学入試（共通テスト・国公立大・私大）まで', color: '#7c3aed' }),
 ])
 
 const LEVEL_BY_MARK = Object.fromEntries(KOKUGO_VOCAB_LEVELS.map((level) => [level.mark, level.id]))

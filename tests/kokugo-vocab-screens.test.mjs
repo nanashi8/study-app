@@ -16,6 +16,7 @@ import {
   kokugoVocabItems,
   kokugoVocabQuestionOf,
 } from '../src/data/kokugo-vocab/index.js'
+import { kokugoRubySegments } from '../src/data/kokugo-vocab/ruby.js'
 import { longestText, representatives } from './representatives.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -183,6 +184,17 @@ for (const domain of KOKUGO_VOCAB_DOMAINS) {
     const row = page.locator('[data-normal-learning-record-row-container]').first()
     const itemId = await row.getAttribute('data-normal-learning-record-row-container')
     assert.ok(items.some((item) => item.id === itemId), itemId)
+    // 見出しのふりがな（12-11）。読みを持つ語は、漢字のまとまりごとに読みが見出しの上に出て、行の中に収まる。
+    const first = items.find((item) => item.id === itemId)
+    const expected = kokugoRubySegments(first)
+    const ruby = await row.locator('[data-title-ruby]').evaluateAll((elements) => elements.map((element) => {
+      const rt = element.querySelector('rt')
+      const rowBox = element.closest('[data-normal-learning-record-row-container]').getBoundingClientRect()
+      const box = rt.getBoundingClientRect()
+      return { reading: rt.textContent, visible: box.height > 0 && box.top >= rowBox.top && box.right <= rowBox.right }
+    }))
+    assert.deepEqual(ruby.map((segment) => segment.reading), (expected ?? []).filter((segment) => segment.reading).map((segment) => segment.reading), itemId)
+    for (const segment of ruby) assert.ok(segment.visible, `${itemId}: ふりがな「${segment.reading}」が行からはみ出す`)
     await row.getByRole('button').first().click()
     await waitScreen('kokugoVocabStudy')
     const ids = await page.evaluate(() => window.__vocabTest.store.getState().params.ids)
