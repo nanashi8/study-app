@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-11-reading-passage-display-rule",
+  "title": "英語の長文を作るときに、6段の表示（④文型の下線・M の名前・並列・つなぎの語の図形・二重下線・例の括弧などを含む）をそろえることをルール化する",
+  "asked": [
+    "長文のコンテンツを作成する時は、同様に文型や図形や下線等表示を追加するのでルール化しておきなさい。疑問点は私に確認しなさい。",
+    "（確認への回答）対象＝英語の長文すべて（級別・時事・分野・語彙強化・基礎長文・名作の英語、今後足す種類も）。形＝スキル＋仕様書＋全件の検査。範囲＝6段すべて（①準備②語句③直訳④文型⑤和訳⑥問題）。確かめ方＝自動で付いた目印を新しい長文の全文で1文ずつ読み、誤りは判定を直し、読んだ記録を台帳に残す。"
+  ],
+  "sessions": [
+    "016575fc-6f23-417a-b037-8889bc1c5458"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "gate-all-passages",
+      "text": "英語の長文の全件（本数の固定値ではなく、長文の一覧から集めた全部）の全文に、6段の表示に要る台帳と表示がそろっていなければ監査が落ちる検査がある",
+      "population": "英語の長文の全種類（ALL_PASSAGES・基礎長文・名作の英語）の全文",
+      "check": "node --test tests/reading-passage-completeness.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "marker-review-ledger",
+      "text": "つなぎの語の図形・二重下線・括弧を1文ずつ読んだ記録の台帳があり、目印が変わった長文・新しい長文は読み直して押さないと落ちる。読む道具がある",
+      "population": "英語の長文の全件",
+      "check": "node --test tests/reading-passage-completeness.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "skill-and-spec",
+      "text": "長文を作るときのスキル（手順）と、仕様書の章（6段でそろえるもの・置き場所・検査）がある。CLAUDE.md のスキルの表に載る",
+      "population": "スキル reading-passage・docs/reading-passage-spec.md・CLAUDE.md",
+      "check": "node --test tests/project-skills.test.mjs tests/reading-passage-completeness.test.mjs",
+      "status": "done"
+    }
+  ]
+}

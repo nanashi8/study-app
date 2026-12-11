@@ -252,3 +252,55 @@ push の前に、クリーンな複製で次を全部通す。
 別の作業と同じ台帳・解析器を触るときは、コミットの直前に fetch と rebase をする。
 衝突しやすいのは `docs/audits/content-audit-ledger.json` と固定値のテストで、
 監査台帳は上流を採って作り直し、固定値は実測し直す。
+
+## 9. 長文を足すときにそろえる6段の表示
+
+2026-12-11 利用者「長文のコンテンツを作成する時は、同様に文型や図形や下線等表示を追加するのでルール化しておきなさい」で決めた
+（`requests/2026-12-11-reading-passage-display-rule.json`）。手順はスキル `reading-passage`。
+
+- **対象**：英語の長文すべて。級別・時事・分野・語彙強化（`ALL_PASSAGES`）、基礎長文（`BASIC_READING_PASSAGES`）、名作の英語
+  （`LITERATURE_SENTENCE_STRUCTURES` のある作品）。これから足す種類も同じ。
+- **範囲**：6段すべて（①準備 ②語句 ③直訳 ④文型 ⑤和訳 ⑥問題）を、全文そろえてから公開する。1文でも欠けたら公開しない。
+
+| 段 | 長文に足すもの | 置き場所 | 止める検査 |
+| --- | --- | --- | --- |
+| ①準備 | 語彙・読み方・読解ルール（級別は `vocab`、基礎長文は `lessons`・`phrases`、名作は作品の `focus` など） | 長文のデータ、`src/lib/readingPrepRules.js` | `tests/reading-passage-completeness.test.mjs`、`tests/reading-prep-alignment.test.mjs`、`tests/basic-reading-prep.test.mjs` |
+| ②語句 | 押した語の語義（文脈で決める語）・熟語の当たりの判断 | `src/data/passage-sense-glosses.js`、`scripts/data/reading-phrase-tap-review.tsv` → `node scripts/reading-phrase-taps.mjs` | `tests/passage-sense-glosses.test.mjs`、`tests/reading-layered-views.test.mjs` |
+| ③直訳 | 英語の語句の位置で訳した直訳（つなぐと本文と一語も違わない） | `src/data/reading-literal/<id>.js` | `tests/reading-literal-fine.test.mjs` |
+| ④文型 | 構造台帳（1文ずつ手で書く。3章〜4.5章の括弧・M の名前・並列）とキーポイントの判断 | 級別 `src/data/reading-structures/<id>.js`、基礎長文 `src/data/basic-reading/structures/`、名作 `src/data/literature-structures/`、`scripts/data/reading-keypoint-review.tsv` | `tests/reading-sentence-structures.test.mjs`、`tests/reading-keypoints.test.mjs`、`tests/reading-passage-completeness.test.mjs` |
+| ④の目印 | つなぎの語の図形・二重下線・例の括弧は構造台帳から自動で付く（`src/lib/discourse-markers.js`）。全文を読んで記録を押す | `docs/audits/discourse-marker-review.json` | `tests/discourse-markers.test.mjs`、`tests/reading-passage-completeness.test.mjs` |
+| ⑤和訳 | 文ごとの和訳と段落解説 | 長文のデータの `ja`、`src/data/reading-paragraph-guides.js` | `tests/reading-passage-completeness.test.mjs`、`tests/reading-sentence-structures.test.mjs` |
+| ⑥問題 | 内容理解の問題・選択肢の訳と解説（基礎長文はルールを使う問題） | `src/data/reading-questions.js` ほか、`src/data/literature-reading.js`、基礎長文の `lessons` | `tests/reading-passage-completeness.test.mjs`、`tests/reading-question-translations.test.mjs` |
+
+### ④の目印の見た目（利用者が決めた形。変えるときは利用者に聞く）
+
+- 1色（墨色）で、図形は語の上に重ねて描く。順接 ▷、逆接 ▷◁、理由 ◁、要約説明 ⬜︎、並列追加 ◯（and・or は全部囲む）。
+- for example・for instance・e.g. は ⬜︎ と、文頭から文末までの大きい括弧。
+- such as は such as から例の終わりまでを （ ） で括り、⬜︎ は付けない（2026-12-11）。
+- 指示語（this・it・they など）と並べる語（one・first・another など）は同じ二重下線。二重下線は文型の線・札に重ねない。
+
+### 目印を読む
+
+自動の判定は、分かっている形（接続詞の that・形式主語の it・no one など）は外しているが、それ以外の文の形では読み違えることがある。
+新しい長文と、構造台帳や判定を変えて目印が変わった長文は、次の道具で全文を1文ずつ読む。
+
+```bash
+node scripts/discourse-marker-review.mjs --sheet <長文の id>
+```
+
+誤りは、判定（`src/lib/discourse-markers.js`）か構造台帳を直す（判定を直したら、ほかの長文の目印も変わるので `--check` で出た長文を読み直す）。
+読み終えたら `--stamp <長文の id>` で記録を押す。押していない長文があると `tests/reading-passage-completeness.test.mjs` が落ちる。
+2026-12-11 より前からある98本は、本採用の時点の目印を基準として押した（1文ずつ読み直した記録ではない）。
+
+### 新しい種類の長文・読む画面を足すとき
+
+- 長文の集め方 `scripts/lib/english-reading-sentences.mjs`（`englishReadingSentences`・`englishReadingTextsWithAnalyses`）に足す。
+  直訳・キーポイント・熟語・目印の検査と道具は、ここから全件を集める。
+- 6段の部品 `ReadingSteps`・`LayeredReadingText` を使い、`prep`・`check`・`analysisFor`・`literalFor`・`keypointFor`・`phraseAt` を渡す。
+  読む画面の一覧は `tests/reading-passage-completeness.test.mjs` の `READERS`。
+
+### 動く固定値
+
+全件がそろってから、長文の本数と文の数の固定値（98本・2,753文）を実測で直す（スキル `fixed-counters`）。
+`tests/reading-literal-fine.test.mjs`・`tests/reading-keypoints.test.mjs`・`tests/reading-layered-views.test.mjs`・
+`tests/discourse-markers.test.mjs`（図形と二重下線の数も）。中身がそろわないまま数だけを直さない。
