@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-11-quiz-skip-swipe",
+  "title": "英単語・熟語のテスト（意味・スペル）で、答えずに次の問題へスキップしたり、左右のスワイプで問題を変えたりできるようにする",
+  "asked": [
+    "スペルを入力しなくても、次の問題へスキップしたり、左右のスワイプで問題を変えられるようにしなさい。不明点は私に確認しなさい。",
+    "（確認の答え）飛ばした問題＝記録せず後でまた出す（推奨）／スワイプの向き＝左へ払うと次・右へ払うと前（推奨）／途中まで文字を置いた問題へ戻ったとき＝最初からやり直す／意味のテスト（4択）にも付ける"
+  ],
+  "sessions": [
+    "016575fc-6f23-417a-b037-8889bc1c5458"
+  ],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "skip-button",
+      "text": "答える前は下のボタン（と上部の次の矢印）が「スキップ」になり、押すと記録を付けずに次のまだ答えていない問題へ移る。飛ばした問題は末尾の次に先頭へ回ってまた出て、全部答えると「結果を見る」で結果へ進む",
+      "population": "英単語・熟語のテストの3つの画面（意味の英単語 VocabQuiz・意味の熟語 PhraseQuiz・スペル SpellingQuiz）",
+      "check": "node --test tests/quiz-skip-swipe.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "swipe",
+      "text": "左へ払うと「次の問題へ／スキップ」と同じ（次のまだ答えていない問題へ。答えた問題は輪から抜け、末尾の次は先頭の飛ばした問題）、右へ払うと上部の「前」と同じ（1つ前の問題へ。答えた問題なら答え合わせを見直し、意味のテストは選び直せる）。払うだけでは記録を付けない",
+      "population": "同じ3つの画面",
+      "check": "node --test tests/quiz-skip-swipe.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "restart-on-return",
+      "text": "スペルで途中まで文字を置いた問題から離れて戻ると、枠は空・間違えた回数とヒントも無かったことになり最初から解き直す",
+      "population": "スペルの画面の全出題",
+      "check": "node --test tests/quiz-skip-swipe.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "regressions",
+      "text": "今ある3つの画面のテスト（出題順・続き・結果・記録・はみ出し）と全教材監査が通る",
+      "population": "全教材監査",
+      "check": "node --test tests/spelling-quiz-screen.test.mjs tests/quiz-skip-swipe.test.mjs",
+      "status": "done"
+    }
+  ]
+}

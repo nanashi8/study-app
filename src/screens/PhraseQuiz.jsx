@@ -1,9 +1,11 @@
 import { useMemo, useRef, useState } from 'react'
 import { SpellingQuizScreen } from './SpellingQuiz.jsx'
+import { quizForwardIndex } from '../lib/quizSkip.js'
+import { useQuizSwipe } from '../components/useQuizSwipe.js'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import {
-  answeredQuizIndexes,
+  answeredSessionIndexes,
   buildPhraseDeck,
   growDeck,
   pickPhraseDistractors,
@@ -119,7 +121,7 @@ function PhraseQuizMeaningScreen() {
   // 画面下部の「出題」を動かしたら、表示中と答えた問題を残して、先の問題を新しい割合で組み直す。
   useStudyMixRebuild({
     index,
-    answeredIndexes: answeredQuizIndexes(index, selections),
+    answeredIndexes: answeredSessionIndexes(selections),
     fixedOrder: source.preserveOrder === true,
     rebuild: (keepCount) => {
       const size = params.size ?? sessionSize
@@ -139,6 +141,9 @@ function PhraseQuizMeaningScreen() {
 
   // 前に答えてから戻ってきた問題は、答えを選び直せる。
   const reselectable = useRevisitedAnswer(index, selected !== null)
+  // 左右に払って問題を変える（左へ＝次・答える前ならスキップ、右へ＝前）。中身は下で決める。
+  const swipe = useRef({})
+  const swipeRef = useQuizSwipe({ onNext: () => swipe.current.next?.(), onPrevious: () => swipe.current.previous?.() })
 
   if (!deck.length) {
     return (
@@ -152,7 +157,10 @@ function PhraseQuizMeaningScreen() {
   }
 
   const answered = selected !== null
-  const answeredIndexes = answeredQuizIndexes(index, selections)
+  // 答えた問題の番号。スキップがあるので、今の位置より前でも答えていない問題がある。
+  const answeredIndexes = answeredSessionIndexes(selections)
+  // 次に開く問題（答える前ならスキップ先）。飛ばした問題は末尾の次に先頭へ回ってまた出る。
+  const forwardIndex = quizForwardIndex(index, deck.length, selections)
   const streakState = streaksFromLog(results.current.answerLog)
   const isCorrectPick = answered && selected === item.id
 
@@ -207,12 +215,16 @@ function PhraseQuizMeaningScreen() {
     results.current.answerLog.push(answer)
   }
 
+  // 次へ。答える前はスキップ（記録しない）。答えていない問題が残っていなければ結果へ。
   const next = () => {
-    if (index + 1 >= deck.length) finish()
-    else {
-      setIndex((current) => current + 1)
+    if (forwardIndex === null) {
+      if (answered) finish()
+      return
     }
+    setIndex(forwardIndex)
   }
+  const previous = () => setIndex((current) => Math.max(0, current - 1))
+  swipe.current = { next, previous }
 
   const feedback = isCorrectPick
     ? streakState.streak >= 5
@@ -227,9 +239,9 @@ function PhraseQuizMeaningScreen() {
       <QuestionSessionControls
         index={index}
         total={deck.length}
-        onPrevious={() => setIndex((current) => Math.max(0, current - 1))}
+        onPrevious={previous}
         onNext={next}
-        nextDisabled={!answered}
+        nextDisabled={!answered && forwardIndex === null}
         showAutoAdvance
         autoAdvanceSignal={isCorrectPick ? autoAdvanceSignal : null}
         progressColor={isDragonVein ? '#8b5cf6' : '#0ea5e9'}
@@ -261,7 +273,7 @@ function PhraseQuizMeaningScreen() {
         )}
       />
 
-      <div className="flex-1 overflow-y-auto px-3 pb-4">
+      <div ref={swipeRef} className="flex-1 overflow-y-auto px-3 pb-4" data-quiz-swipe data-quiz-item={item.id}>
         {isDragonVein && (
           <DragonVeinCipherStage
             source={source}
@@ -378,10 +390,19 @@ function PhraseQuizMeaningScreen() {
       </div>
 
       <div className="shrink-0 border-t border-brand-100 bg-white/90 p-3 pb-3 backdrop-blur">
-        <Button full size="lg" disabled={!answered} onClick={next}>
-          {index + 1 >= deck.length
-            ? isDragonVein ? '修復結果を確認' : '結果を見る'
-            : isDragonVein ? '次の断片へ' : '次の問題へ'} <ArrowRight size={18} />
+        <Button
+          full
+          size="lg"
+          variant={answered ? 'primary' : 'secondary'}
+          disabled={!answered && forwardIndex === null}
+          onClick={next}
+          data-quiz-skip={answered ? undefined : true}
+        >
+          {!answered
+            ? 'スキップ'
+            : forwardIndex === null
+              ? isDragonVein ? '修復結果を確認' : '結果を見る'
+              : isDragonVein ? '次の断片へ' : '次の問題へ'} <ArrowRight size={18} />
         </Button>
       </div>
     </div>
