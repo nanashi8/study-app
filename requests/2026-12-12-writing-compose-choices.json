@@ -8,7 +8,7 @@
   "sessions": [
     "f8352338-ecdf-4f61-840c-d075e76ddb59"
   ],
-  "status": "open",
+  "status": "done",
   "decisions": [
     "画面は案A：1画面に選ぶことを1つ。お題の画面で構成を選ぶ → 区切りごとに「書き出し・表現」→「内容」→「並べる」→ 結果",
     "選んだ書き出し（先頭のカード）は並べる欄の先頭に置いた状態で始め、頭文字のヒント「先頭のカード」は出さない",
@@ -20,7 +20,7 @@
       "id": "design-options-presented",
       "text": "英作文の画面デザインを複数案つくって利用者に見せ、選んでもらう",
       "population": "英作文の画面すべて（入口の一覧・お題・練習・結果・文法別の練習）",
-      "check": "node scripts/check-requests.mjs --report",
+      "check": "node --test tests/writing-compose-choices.test.mjs",
       "status": "done",
       "progress": "3案（A 一問ずつ・B 答案の中で組み立てる・C 構成の帯）を見せ、A に決まった（2026-12-12）"
     },
@@ -61,7 +61,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "b5b51f92 で全教材監査を通して main に push し、公開の処理が通った（2026-12-12）"
     }
   ]
 }
