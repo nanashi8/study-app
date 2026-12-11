@@ -28,6 +28,9 @@ import { cx } from './ui.jsx'
 //   （on the other hand など）は1つの図形。指示語と並べる語（this・it・one・first・another など）は二重下線。例示の表現は図形を
 //   付けず括弧だけ（such as は such as から例の終わりまで （ ）、for example・for instance・e.g. の文は文頭から文末まで大きい括弧。12-11）。出し入れは画面下部の「段」の欄（ReadingSteps の記号・二重下線・（ ）・全て）で、
 //   見えなくするだけで場所は残す（文字は動かない）。
+// 切り替えても英文は動かさない（2026-12-11 利用者の依頼「入れ子の表示を切り替えたときに、英文が上下に移動して見づらくならないように」。
+//   requests/2026-12-11-svoc-toggle-no-shift.json）：札の段は開いていなくても全部の語に取り、1語の要素の名前（語の列の幅を広げる）は、
+//   その語で出しうるどの段の名前でも入る幅を見えない写しで取っておく。開け閉めで行の高さも折り返しも変わらない。
 const SVG_NS = 'http://www.w3.org/2000/svg'
 const MARK_SHAPES = Object.freeze({
   forward: [['polygon', { points: '0,0 100,50 0,100' }]],
@@ -257,12 +260,6 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
   }
   const sameShown = (a, b) => Boolean(a && b && shownPath(a).role && shownPath(a).role.id === shownPath(b).role?.id)
   const startsAt = (piece, level) => !wordPieces[piece.word - 1]?.levels.some((other) => other.id === level.id)
-  // 見えている開いた要素があるか（閉じた外側の中で開いたままの要素は数えない）。
-  const anyOpen = open.size > 0 && wordPieces.some((piece) => {
-    const path = shownPath(piece)
-    return path.opened.length > 0 || Boolean(path.role && open.has(path.role.id))
-  })
-
   const renderColumn = (column, columnIndex, cell, hasHeader) => {
     const { piece } = column
     const token = tokenize(piece.text).find((item) => item.word)
@@ -295,6 +292,13 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
     const canOpen = Boolean(role) && expandable.has(role.id) && !open.has(role.id)
     // 開いている要素の線が残る語（先行詞 a fact など）は、札に節の名前があるので、線には役割の記号だけを書く。
     const label = !role ? '' : open.has(role.id) ? role.code : `${role.label}${canOpen ? ' ▸' : ''}`
+    // この語で1語の要素になりうる段の名前（開く前・開いたあとの両方）。語の列の幅をいちばん広い名前に合わせて取っておく
+    // （見えない・高さ0の写しを語の列に置く。どの段を見せても語の列の幅が変わらない）。
+    const reserve = [...new Set(piece.levels.flatMap((level) => (
+      level.words === 1 && startsAt(piece, level)
+        ? expandable.has(level.id) ? [`${level.label} ▸`, level.code] : [level.label]
+        : []
+    )))]
     // 語・下線を押したとき：開ける要素なら開き、開いた要素の中ならいちばん内側の開いた要素を閉じる。どちらでもない語（主節の1語の要素など）は押せない。
     const innermost = opened.at(-1)
     const wordTap = canOpen
@@ -327,7 +331,7 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
         data-nested-max={piece.levels.length - 1}
       >
         {hasHeader && (
-          <span className="relative block h-[14px]">
+          <span className="relative block h-[10px]" data-nested-header="">
             {openedHere.length > 0 && (
               // 開いている要素の札。押すと閉じて、外側の文型に戻る。
               <span className="absolute left-0 top-0 z-[1] flex gap-0.5 whitespace-nowrap">
@@ -336,7 +340,7 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
                     key={level.id}
                     type="button"
                     onClick={() => toggle(level.id)}
-                    className={cx('rounded px-0.5 text-[9px] font-black leading-[13px] active:bg-white', roleStyle(level.role)[1])}
+                    className={cx('rounded px-0.5 text-[9px] font-black leading-[10px] active:bg-white', roleStyle(level.role)[1])}
                     aria-label={`${level.label}を閉じて外側の文型に戻す`}
                     data-nested-close={level.code}
                   >
@@ -380,6 +384,13 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
           {/* 語の間は余白で空けるので、読み上げ・文字のコピー用の空白は見えないように置く。 */}
           {gap && <span className="sr-only"> </span>}
         </span>
+        {reserve.length > 0 && (
+          <span className="invisible grid h-0 overflow-hidden" aria-hidden="true" data-nested-reserve="">
+            {reserve.map((name) => (
+              <span key={name} className="col-start-1 row-start-1 whitespace-nowrap pl-px pr-2 text-[9px] font-black leading-none">{name}</span>
+            ))}
+          </span>
+        )}
         {role ? (
           <span
             role={lineTap ? 'button' : undefined}
@@ -433,8 +444,9 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
   }
 
   const renderCell = (cell, key) => {
-    // 文のどこかが開いていれば、すべての語句の上に札の段を取る（同じ行の英語の高さをそろえる）。
-    const hasHeader = anyOpen
+    // 札の段は、開ける要素のある文では開いていなくてもすべての語句の上に取る（開け閉めで英文が上下に動かないように。2026-12-11）。
+    // 開ける要素のない文は札が出ないので取らない。文の高さを抑えるため、段は札の字の高さ（10px）だけにする。
+    const hasHeader = expandable.size > 0
     const last = cell.columns.at(-1).piece
     const ja = layout.literalOk && lastWordOfPhrase.get(cell.phrase) === last.word ? literal[cell.phrase]?.ja : ''
     return (
