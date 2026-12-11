@@ -5631,6 +5631,20 @@ button { -webkit-tap-highlight-color: transparent; }
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+/* 傍線部の下線。text-decoration だと、記号の語の左右の余白（.gd-first・.gd-last）で線が切れ、波線の部品と高さもずれる。
+   傍線部の箱の背景に1本の線を引き、行ごとに切った箱（clone）の下のふちに同じ高さで通す（requests/2026-12-11-gendai-underline-broken.json）。 */
+.gd-sideline {
+  background-image: linear-gradient(#0284c7, #0284c7);
+  background-repeat: no-repeat;
+  background-position: left 0 bottom 1.5px;
+  background-size: 100% 1.5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* 傍線部の中の波線は、傍線の下に引く（重ねると見分けられない）。 */
+.gd-sideline .gd-wavy {
+  padding-bottom: 4px;
+}
 .gd-hide-wavy .gd-wavy {
   background-image: none;
 }
