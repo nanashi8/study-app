@@ -15,3 +15,40 @@ export function englishReadingSentences() {
   }
   return out
 }
+
+// 英語の長文の全件を、種類・文ごとの解析（④文型の構造を持つ）つきで返す。
+// 長文を足したときの全件の検査（tests/reading-passage-completeness.test.mjs）と、つなぎの語の目印を読む道具
+// （scripts/discourse-marker-review.mjs）が使う（2026-12-11、requests/2026-12-11-reading-passage-display-rule.json）。
+// 長文の新しい種類を足したら、ここに足す（足さないと、読む画面の数の検査で落ちる）。
+export async function englishReadingTextsWithAnalyses() {
+  const { analyzeReadingSentence } = await import('../../src/lib/reading-grammar.js')
+  const { analyzeBasicReadingSentence } = await import('../../src/lib/basicReadingSentence.js')
+  const { analyzeLiteratureSentence } = await import('../../src/lib/literature-sentence-analysis.js')
+  const out = []
+  for (const passage of ALL_PASSAGES) {
+    out.push({
+      id: passage.id,
+      kind: 'passage',
+      passage,
+      sentences: passage.sentences.map((sentence) => ({ en: sentence.en, ja: sentence.ja, analysis: analyzeReadingSentence(sentence) })),
+    })
+  }
+  for (const passage of BASIC_READING_PASSAGES) {
+    out.push({
+      id: passage.id,
+      kind: 'basic',
+      passage,
+      sentences: passage.sentences.map((sentence, index) => ({ en: sentence.en, ja: sentence.ja, analysis: analyzeBasicReadingSentence(passage, index) })),
+    })
+  }
+  for (const id of Object.keys(LITERATURE_SENTENCE_STRUCTURES)) {
+    const work = getLiteratureWork(id)
+    out.push({
+      id,
+      kind: 'literature',
+      passage: work,
+      sentences: literatureSentences(work).map((sentence) => ({ en: sentence.en, ja: sentence.ja, analysis: analyzeLiteratureSentence(sentence) })),
+    })
+  }
+  return out
+}

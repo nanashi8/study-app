@@ -1,0 +1,593 @@
+{
+  "description": "英語の長文の④文型のつなぎの語の目印（図形・二重下線・例の括弧）を1文ずつ読んだ記録。hash は全文の目印を読める形にした行の指紋。新しい長文・目印が変わった長文は node scripts/discourse-marker-review.mjs --sheet <id> で全文を読み、誤りを直してから --stamp <id> で押す（requests/2026-12-11-reading-passage-display-rule.json）。",
+  "texts": {
+    "br2_aging_society": {
+      "sentences": 14,
+      "hash": "4b01788f463f31c7",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br2_antibiotics": {
+      "sentences": 15,
+      "hash": "79f10072ba92c7d0",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br2_community_bus": {
+      "sentences": 17,
+      "hash": "20ff889e1cc29786",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br2_dolphins": {
+      "sentences": 15,
+      "hash": "e2a3844c507df0d4",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br2_false_news": {
+      "sentences": 15,
+      "hash": "4ec74f7312d9cdda",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br2_food_waste": {
+      "sentences": 15,
+      "hash": "28693cfeff53b979",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br2_four_day_week": {
+      "sentences": 14,
+      "hash": "3590b9197a97286a",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br2_homework": {
+      "sentences": 15,
+      "hash": "aee6d617eed5d934",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br2_renewable_energy": {
+      "sentences": 13,
+      "hash": "8a796433da9431a1",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br2_silk_mill": {
+      "sentences": 11,
+      "hash": "778dcac3f8a5ac97",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br3_basketball": {
+      "sentences": 12,
+      "hash": "25df46b5c29cfafe",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br3_breakfast": {
+      "sentences": 11,
+      "hash": "7df5f374900edecd",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br3_christmas_australia": {
+      "sentences": 14,
+      "hash": "384b82dd4ae51dcf",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br3_helen_keller": {
+      "sentences": 15,
+      "hash": "6cd70cfd50209680",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br3_homestay": {
+      "sentences": 17,
+      "hash": "ded4d68d8cd8efb0",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br3_koalas": {
+      "sentences": 13,
+      "hash": "8bde823d8c00963e",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br3_letter_in_bag": {
+      "sentences": 14,
+      "hash": "e52933494243f776",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br3_recycling": {
+      "sentences": 12,
+      "hash": "2493c1495d3aec29",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br3_river_clean_up": {
+      "sentences": 15,
+      "hash": "7b0069012776d99d",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br3_smartphones": {
+      "sentences": 10,
+      "hash": "c80ed89145155e6f",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br4_autumn_event": {
+      "sentences": 11,
+      "hash": "1c8020122aa74a0e",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br4_birthday_cake": {
+      "sentences": 8,
+      "hash": "04fa90fa26f10e04",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br4_elephants": {
+      "sentences": 9,
+      "hash": "937c0d77ac6bb0e4",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br4_email_emma": {
+      "sentences": 10,
+      "hash": "356e275c60399c7d",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br4_helping_home": {
+      "sentences": 10,
+      "hash": "f410a6cb7e381d47",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br4_himeji_trip": {
+      "sentences": 9,
+      "hash": "ca06e83e59dae194",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br4_my_uncle": {
+      "sentences": 7,
+      "hash": "d17f1b908d084f83",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br4_new_captain": {
+      "sentences": 9,
+      "hash": "2beb26aa6d88a1bf",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br4_piano": {
+      "sentences": 10,
+      "hash": "326ea204d5480afc",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br4_reading_club": {
+      "sentences": 11,
+      "hash": "b896a2dba894161c",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br5_big_game": {
+      "sentences": 9,
+      "hash": "af830f4c5097aa80",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br5_big_sale": {
+      "sentences": 9,
+      "hash": "9367a30cf6ee564d",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br5_card_for_lisa": {
+      "sentences": 9,
+      "hash": "f675836b09e22649",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br5_curry": {
+      "sentences": 9,
+      "hash": "05138adb66f3b7b1",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br5_family": {
+      "sentences": 12,
+      "hash": "87e8e0a05d526948",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br5_mr_sato": {
+      "sentences": 8,
+      "hash": "acaa445319288f49",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br5_penguins": {
+      "sentences": 8,
+      "hash": "097a0d0f25f03633",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br5_picnic_day": {
+      "sentences": 9,
+      "hash": "1733580a9db20119",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br5_school_day": {
+      "sentences": 10,
+      "hash": "38d19e44e4450a9c",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "br5_winter": {
+      "sentences": 10,
+      "hash": "35b2294cccb980d2",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "brp2_bees": {
+      "sentences": 16,
+      "hash": "dd16bd07af0865c1",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "brp2_community_cafe": {
+      "sentences": 14,
+      "hash": "171a01d1daebd6cb",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "brp2_curry": {
+      "sentences": 14,
+      "hash": "8156fde828571a90",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "brp2_online_classes": {
+      "sentences": 15,
+      "hash": "d9482c4dad790185",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "brp2_plastic": {
+      "sentences": 16,
+      "hash": "c0f4af2c3d449017",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "brp2_robots": {
+      "sentences": 14,
+      "hash": "0024cc3b53e4f7a9",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "brp2_sleep": {
+      "sentences": 14,
+      "hash": "5a4658f10ef69c63",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "brp2_tourism": {
+      "sentences": 14,
+      "hash": "6ee5fa0027fe3909",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "brp2_washi": {
+      "sentences": 14,
+      "hash": "5c0507e0ebc6f90b",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "brp2_work_experience": {
+      "sentences": 16,
+      "hash": "f4a17339ae30cb95",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "lit_en_alice_rabbit_hole": {
+      "sentences": 79,
+      "hash": "16c5fc5e71d02228",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "lit_en_gift_of_magi_opening": {
+      "sentences": 151,
+      "hash": "c3f0452254868917",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "lit_en_happy_prince_statue": {
+      "sentences": 210,
+      "hash": "d6c6f5d2546d40bf",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "lit_en_moby_dick_water_gazers": {
+      "sentences": 100,
+      "hash": "cf2aecfffec21a59",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "lit_en_pride_prejudice_netherfield": {
+      "sentences": 57,
+      "hash": "615bd89871e8480d",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "lit_en_tale_two_cities_times": {
+      "sentences": 27,
+      "hash": "bf1f2d83189281c2",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_1_choice_architecture": {
+      "sentences": 48,
+      "hash": "c99fe7d569ac16d4",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_1_collective_memory": {
+      "sentences": 46,
+      "hash": "c0c974de2052ad17",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_1_metric_fixation": {
+      "sentences": 48,
+      "hash": "205afc9c6f3ab592",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_1_synthetic_media_trust": {
+      "sentences": 56,
+      "hash": "6df2db96f0dacda6",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_2_disaster_translators": {
+      "sentences": 38,
+      "hash": "f0c26e696b172fb9",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_2_factory_museum": {
+      "sentences": 37,
+      "hash": "db2cc79ae7e364f3",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_2_injury_free_practice": {
+      "sentences": 36,
+      "hash": "cfd4cb5c66c8444d",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_2_online_health_claims": {
+      "sentences": 24,
+      "hash": "89602cc97ebbf7bb",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_2_quiet_technology": {
+      "sentences": 22,
+      "hash": "d1555d89e27056ce",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_2_space_debris": {
+      "sentences": 30,
+      "hash": "f64d724c95d01dd6",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_2_vertical_farming": {
+      "sentences": 26,
+      "hash": "be58b8998be4d6f7",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_3_ai_class_rules": {
+      "sentences": 25,
+      "hash": "686dd04111d0b39c",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_3_lunch_food_waste": {
+      "sentences": 17,
+      "hash": "9108d68bd372ab80",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_3_multilingual_town_guide": {
+      "sentences": 21,
+      "hash": "75a70e59e46d1b7d",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_3_school_garden": {
+      "sentences": 18,
+      "hash": "285fe3394cef74fa",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_4_bicycle_safety": {
+      "sentences": 13,
+      "hash": "1140c290082232fe",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_4_emergency_map": {
+      "sentences": 14,
+      "hash": "e4797f8ca178db91",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_4_library_event": {
+      "sentences": 13,
+      "hash": "d2a5171a455b5d2e",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_4_school_solar_roof": {
+      "sentences": 15,
+      "hash": "41252e0f3186442a",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_5_hot_summer_school": {
+      "sentences": 10,
+      "hash": "f43ec216a84185fd",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_5_lost_notebook": {
+      "sentences": 9,
+      "hash": "3a412ead20da2b1a",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_5_school_open_day": {
+      "sentences": 10,
+      "hash": "638b405fa3dccfd7",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_5_weather_field_trip": {
+      "sentences": 10,
+      "hash": "23ca8b90308620fe",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_ext_1000_civic_decisions": {
+      "sentences": 60,
+      "hash": "cac0ef96cfc613c4",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_ext_2000_customs_across_borders": {
+      "sentences": 108,
+      "hash": "5c6af78269a8fab2",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_ext_3000_shared_watershed": {
+      "sentences": 160,
+      "hash": "856b761b00c2c054",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_ext_4000_generational_city": {
+      "sentences": 200,
+      "hash": "07dfee8c11b92a8a",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre1_ai_and_work": {
+      "sentences": 42,
+      "hash": "e43e31fb51b490ea",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre1_cashless_inclusion": {
+      "sentences": 29,
+      "hash": "f19c0e799df4dba0",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre1_dark_sky_policy": {
+      "sentences": 35,
+      "hash": "1494e9484fa4935d",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre1_resilient_cities": {
+      "sentences": 30,
+      "hash": "34fce1cc7156f19d",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre2_crowded_town_tourism": {
+      "sentences": 24,
+      "hash": "84c3c628303ee3a2",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre2_later_school_start": {
+      "sentences": 20,
+      "hash": "6c549883a6c7e808",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre2_morning_market": {
+      "sentences": 29,
+      "hash": "829a8be0d725d724",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre2_museum_volunteers": {
+      "sentences": 19,
+      "hash": "80222604f0750047",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre2_phone_free_focus": {
+      "sentences": 24,
+      "hash": "e4a04a280fd0d2d9",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre2_pond_comeback": {
+      "sentences": 25,
+      "hash": "1d18f549b1cdd472",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre2_school_radio": {
+      "sentences": 31,
+      "hash": "ff2391a4f5b18f9e",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre2plus_city_bird_count": {
+      "sentences": 22,
+      "hash": "b0c1bde230a8f1dc",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre2plus_clothing_second_life": {
+      "sentences": 26,
+      "hash": "2b2b265383f0722f",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre2plus_repair_cafes": {
+      "sentences": 23,
+      "hash": "9a9f32422d4aa76c",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    },
+    "p_pre2plus_rural_bus_future": {
+      "sentences": 25,
+      "hash": "5ac70256ea2bc6eb",
+      "reviewed": "2026-12-11",
+      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+    }
+  }
+}
