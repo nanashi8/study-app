@@ -27,6 +27,7 @@ import { CustomEtymology, EtymologyBlock, PosBadge } from '../components/WordBit
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
+import { wordChoiceSpeechText } from '../lib/quizChoiceSpeech.js'
 import { DragonVeinCipherStage } from '../components/DragonVeinCipherStage.jsx'
 import { Button } from '../components/ui.jsx'
 import { Close, Check, ArrowRight } from '../components/Icons.jsx'
@@ -475,6 +476,7 @@ function VocabQuizMeaningScreen() {
               rows={options.map((option) => ({
                 id: option.id,
                 heading: option.word,
+                speech: wordChoiceSpeechText(option),
                 body: <MeaningText>{option.meanings.join('・')}</MeaningText>,
                 correct: option.id === word.id,
                 chosen: selected === option.id,

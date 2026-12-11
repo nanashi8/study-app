@@ -506,7 +506,7 @@ test('全画面共通の読み上げ再生パネルに6操作を一つずつ備�
   assert.match(speakButton, /visibleSpeechButtons/)
 })
 
-test('読み上げを持つ全33 UIモジュールが共通プレイヤー経由になる', () => {
+test('読み上げを持つ全34 UIモジュールが共通プレイヤー経由になる', () => {
   const files = ['components', 'screens'].flatMap((directory) =>
     readdirSync(new URL(`../src/${directory}/`, import.meta.url))
       .filter((filename) => filename.endsWith('.jsx'))
@@ -533,7 +533,9 @@ test('読み上げを持つ全33 UIモジュールが共通プレイヤー経由
   // （requests/2026-12-07-reading-layered-views.json）。
   // 2026-12-11、スペルのテスト（screens/SpellingQuiz.jsx）の答え合わせの発音ボタンで 33、画面は 17
   // （requests/2026-12-11-vocab-test-meaning-spelling.json）。
-  assert.equal(speechUi.length, 33)
+  // 2026-12-11、テストの答え合わせの選択肢の一覧（components/ChoiceExplanations.jsx）の行ごとの発音ボタンで 34、画面は 17 のまま
+  // （requests/2026-12-11-quiz-choice-speech.json）。
+  assert.equal(speechUi.length, 34)
   assert.equal(screenCount, 17)
   assert.ok(speechUi.some(({ path }) => path === 'components/WordStudyCard.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'components/PhraseStudyCard.jsx'))
