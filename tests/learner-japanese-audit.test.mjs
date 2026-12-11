@@ -542,7 +542,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-11、国語の語彙の段を中学・高校の2つにし、見出しのふりがなの当て方と人が決めた表で +20（requests/2026-12-11-kokugo-vocab-high-expand.json）。
     + 20
     // 2026-12-11、スペルの問題で違う文字を選んだときの文を消して -5（requests/2026-12-11-spelling-no-mistake-message.json）。
-    - 5)
+    - 5
+    // 同じ日、国語の語彙の高校の段を広げたときに見つけた、ふりがなの当て方が2通りになる語を表に足して +4（requests/2026-12-11-kokugo-vocab-high-expand.json）。
+    + 4)
   assert.equal(result.issues.length, 0)
 })
 

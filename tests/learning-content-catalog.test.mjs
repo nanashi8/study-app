@@ -50,12 +50,12 @@ const EXPECTED_COUNTS = Object.freeze({
   'kanbun-grammar': 131,
   'kanbun-culture': 95,
   'kanbun-kundoku': 40,
-  // 2026-12-11、国語の語彙の漢字の書き（requests/2026-12-11-kokugo-vocab-quiz.json）。
-  'kokugo-kanji-write': 1006,
-  'kokugo-kanji-read': 997,
-  'kokugo-yoji': 962,
-  'kokugo-kotowaza': 985,
-  'kokugo-abstract': 987,
+  // 2026-12-11、国語の語彙の漢字の書き（requests/2026-12-11-kokugo-vocab-quiz.json）。同じ日、高校の段を広げた（requests/2026-12-11-kokugo-vocab-high-expand.json）。
+  'kokugo-kanji-write': 1352,
+  'kokugo-kanji-read': 1383,
+  'kokugo-yoji': 1181,
+  'kokugo-kotowaza': 1343,
+  'kokugo-abstract': 1341,
   gendai: 23,
   literature: 12,
   math: 274,
@@ -128,7 +128,7 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全31教材・41,359項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全31教材・43,022項目を一覧行へ重複も欠落もなく変換する', () => {
   assert.equal(LEARNING_CONTENTS.length, 31)
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
@@ -139,7 +139,7 @@ test('全31教材・41,359項目を一覧行へ重複も欠落もなく変換す
   // 2026-12-05、現代文を高校入試・大学入試の2コースに分け、入試の型の本文13本を足した（requests/2026-12-05-gendai-exam-courses.json）。
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-10、英作文のテーマ別を入試の自由英作文の21題に作り直した（旧14題から +7、requests/2026-12-10-writing-reorder-exam.json）。
-  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987)
+  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354)
   // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
@@ -362,13 +362,13 @@ test('並び替え後の選択順を、英語・語源・漢文の既存デッ�
   )
 })
 
-test('英単語と指定16カテゴリの全24,895項目を学習・テストの連続スワイプ対象にする', () => {
+test('英単語と指定16カテゴリの全26,558項目を学習・テストの連続スワイプ対象にする', () => {
   assert.deepEqual(LEARNING_CONTENT_CATALOG_REVIEWABLE_IDS, EXPECTED_REVIEWABLE_CONTENT_IDS)
   const contents = EXPECTED_REVIEWABLE_CONTENT_IDS.map(contentById)
   assert.ok(contents.every(Boolean))
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
-  assert.equal(contents.reduce((sum, content) => sum + content.items.length, 0), 15_980 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987)
-  assert.equal(contents.slice(1).reduce((sum, content) => sum + content.items.length, 0), 7_051 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987)
+  assert.equal(contents.reduce((sum, content) => sum + content.items.length, 0), 15_980 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354)
+  assert.equal(contents.slice(1).reduce((sum, content) => sum + content.items.length, 0), 7_051 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354)
 
   const usageKinds = Object.fromEntries(
     [...new Set(contentById('usage').items.map((item) => item.kind))]
