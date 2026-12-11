@@ -204,7 +204,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-11、国語の語彙の画面4つと部品1つ（KokugoVocabHome・KokugoVocab・KokugoVocabStudy・KokugoVocabQuiz・KokugoVocabParts）で 417（requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 2026-12-11、長文の④文型のつなぎの語の目印を決める部品（src/lib/discourse-markers.js。画面に出す日本語は持たない）で 418
   // （requests/2026-12-10-discourse-marker-prototype.json）。
-  assert.equal(result.learnerFiles, 418)
+  // 2026-12-11、新しい版を自分から確かめて読み込み直す部品（src/lib/appUpdate.js。画面に出す日本語は持たない）で 419
+  // （requests/2026-12-11-app-update-check.json）。
+  assert.equal(result.learnerFiles, 419)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -414,6 +416,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // （requests/2026-12-11-vocab-test-meaning-spelling.json）。
     + 4 + 11
     // 2026-12-11、④文型のつなぎの語の目印を決める部品（src/lib/discourse-markers.js）で +1（requests/2026-12-10-discourse-marker-prototype.json）。
+    + 1
+    // 2026-12-11、新しい版を自分から確かめて読み込み直す部品（src/lib/appUpdate.js）で +1（requests/2026-12-11-app-update-check.json）。
     + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。

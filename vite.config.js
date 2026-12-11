@@ -33,11 +33,26 @@ function ocrModels() {
   }
 }
 
+// 版の番号：ビルドのたびに新しい番号をアプリ本体（__APP_VERSION__）と公開物（version.json）の両方に入れる。
+// アプリは version.json を確かめて、自分より新しい版が公開されていたら区切りのよい画面で読み込み直す（src/lib/appUpdate.js）。
+export const APP_VERSION = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+function appVersion() {
+  return {
+    name: 'app-version',
+    buildStart() {
+      if (this.meta.watchMode) return
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: `${JSON.stringify({ version: APP_VERSION })}\n` })
+    },
+  }
+}
+
 // base: './' keeps asset URLs relative so the build works under any
 // GitHub Pages path (https://<user>.github.io/<repo>/) without extra config.
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   base: './',
-  plugins: [react(), tailwindcss(), ocrModels()],
+  plugins: [react(), tailwindcss(), ocrModels(), appVersion()],
+  // 開発サーバーでは 'dev'（確かめない）。
+  define: { __APP_VERSION__: JSON.stringify(command === 'build' ? APP_VERSION : 'dev') },
   resolve: {
     // 写真の読み取りは GPU なしの版の ONNX Runtime で動かす（SDK の import もこちらへ向ける）。GPU 対応版は本体が大きく、
     // GPU を使わないときでも WebKit のメモリの山が 1,415MB になってスマホで落ちた。この版は 759MB（2026-11-02）。
@@ -59,4 +74,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

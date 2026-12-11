@@ -13,7 +13,7 @@
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { OCR_SERVED_FILES } from '../src/lib/ocrModels.js'
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import net from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -273,4 +273,54 @@ test('何枚読んでも、モデルは端末に置いたものを使い、取�
   const reads = results.filter((result) => result.browser === 'chromium').length
   assert.ok(reads >= 2, `Chromium で読んだのは ${reads} 枚`)
   assert.deepEqual([...modelRequests.chromium].sort(), Object.values(OCR_SERVED_FILES).sort())
+})
+
+// ── 版の番号と、新しい版への読み込み直し（src/lib/appUpdate.js。2026-12-11） ──
+test('本番のビルドは、版の番号を公開物（version.json）とアプリ本体の両方に、同じ値で入れる', () => {
+  const { version } = JSON.parse(readFileSync(join(outDir, 'version.json'), 'utf8'))
+  assert.match(version, /^[a-z0-9]+-[a-z0-9]+$/)
+  const holders = readdirSync(join(outDir, 'assets')).filter((file) => file.endsWith('.js') && readFileSync(join(outDir, 'assets', file), 'utf8').includes(version))
+  assert.ok(holders.length >= 1, 'アプリ本体に版の番号が入っていない')
+  // 読み取り専用のページ（ocr.html）はアプリ本体を読み込まないので、版の見張りも入らない。
+  assert.ok(!readFileSync(join(outDir, 'ocr.html'), 'utf8').includes('version.json'))
+})
+
+test('本番のビルドの画面で英語のホームを開いたまま新しい版が公開されると、ほかの教科を開かなくても読み込み直し、英語のホームへ戻る（くり返さない）', async () => {
+  const versionFile = join(outDir, 'version.json')
+  const original = readFileSync(versionFile, 'utf8')
+  const context = await browsers[0].newContext({ viewport: { width: 390, height: 844 } })
+  try {
+    const page = await context.newPage()
+    await page.clock.install()
+    const versionRequests = []
+    page.on('request', (request) => /version\.json/.test(request.url()) && versionRequests.push(request.url()))
+    let loads = 0
+    page.on('load', () => { loads += 1 })
+    await page.goto(base)
+    await page.getByText('学びたい主要コンテンツを選んでください。').waitFor()
+    await page.locator('button', { hasText: '英語' }).first().click()
+    await page.getByText('学びたい主要コンテンツを選んでください。').waitFor({ state: 'detached' })
+    // 同じ版の間は、時間がたっても読み込み直さない。
+    await page.clock.fastForward(16 * 60 * 1000)
+    await page.waitForTimeout(500)
+    assert.equal(loads, 1, '同じ版なのに読み込み直した')
+    assert.ok(versionRequests.length >= 2, `起動したときと一定時間ごとに確かめていない（${versionRequests.length}回）`)
+    assert.doesNotMatch(page.url(), /[?&]r=/)
+    // 新しい版が公開された。
+    writeFileSync(versionFile, JSON.stringify({ version: 'newer-version' }))
+    await page.clock.fastForward(16 * 60 * 1000)
+    await page.waitForURL(/\?r=\d+/, { timeout: 30_000 })
+    await page.waitForFunction(() => document.getElementById('root')?.childElementCount > 0)
+    // 入口ではなく、英語のホームへ戻っている。
+    await page.waitForTimeout(1500)
+    assert.equal(await page.getByText('学びたい主要コンテンツを選んでください。').count(), 0, '読み込み直したあと入口へ戻された')
+    // このビルドの本体は古い版のまま。同じ版への読み込み直しをくり返さない。
+    const after = loads
+    await page.clock.fastForward(5 * 60 * 1000)
+    await page.waitForTimeout(800)
+    assert.equal(loads, after, '同じ版へ続けて読み込み直した')
+  } finally {
+    writeFileSync(versionFile, original)
+    await context.close()
+  }
 })
