@@ -13,7 +13,7 @@ export default [
   "They=彼らは / photographed=写真にとりました / clear landmarks,=はっきりした目じるしを / such as a red bridge=たとえば赤い橋や / and a stone tower=石の塔などを",
   "Restaurant owners=料理店の店主たちは / checked=確かめました / names, prices, and business hours=名前や値段や営業時間を / for mistakes=まちがいがないか",
   "Next,=次に / exchange students=留学生たちが / used=使いました / the first version=最初の版を / without help=助けなしに / from the class=クラスからの",
-  "They=彼らは / understood=わかりました / the English=英語は / but sometimes missed=しかしときどき見落としました / a turn=曲がり角を / shown only by a street name=通りの名前だけで示された",
+  "They=彼らは / understood=わかりました / the English=英語を / but sometimes missed=しかしときどき見落としました / a turn=曲がり角を / shown only by a street name=通りの名前だけで示された",
   "One student=一人の生徒は / in a wheelchair=車いすの / also found=気づきもしました / that a short route=短い道には〜ことに / had=あった / many steps=たくさんの段が",
   "The class=クラスは / added=加えました / pictures, safer crossings,=写真やもっと安全な横断の場所や / and a longer route=そしてもっと長い道を / without steps=段のない",
   "The finished guide=できあがった案内は / is now available=今は手に入ります / at the station=駅で / and on the town website=そして町のウェブサイトで",

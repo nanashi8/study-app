@@ -12,7 +12,7 @@ export default [
   "They=彼らは / learned=知りました / that certain flowers=ある種の花が〜ということを / attract=引き寄せる / insects=虫を / that eat garden pests=（その虫は）畑の害虫を食べる / without harming=傷つけずに / the vegetables=野菜を",
   "The class=クラスは / planted=植えました / those flowers=その花を / around the garden,=畑のまわりに / and=そして / the number=数は / of damaged leaves=傷んだ葉の / soon=すぐに / decreased=減りました",
   "In July,=7月に / they=彼らは / picked=とりました / enough cucumbers and tomatoes=十分なキュウリとトマトを / to share=分けられるほど / with people=人たちと / at a nearby community center=近くの地域センターの",
-  "Instead of simply giving the food away,=食べ物をただあげてしまうのではなく / the students=生徒たちは / visited=訪ねました / the center=そのセンターを / and=そして / explained=説明しました / how they had grown it=どのようにそれを育てたかを",
+  "Instead of simply giving the food away,=食べ物をただあげてしまうのではなく / the students=生徒たちは / visited=訪ねました / the center=そのセンターを / and=そして / explained=説明しました / how they had grown it=どのように彼らがそれを育てたかを",
   "The older residents=年配の住民は / shared=教えてくれました / recipes=料理の作り方を / and=そして / suggested=すすめました / vegetables=野菜を / that the class could plant=（その野菜を）クラスが植えられる / in autumn=秋に",
   "The students=生徒たちは / used=使いました / this advice=この助言を / to plan=計画するために / a second garden,=二つ目の畑を / which made=そしてそのことが〜させました / the project=その活動を / continue=続け（させました） / beyond one school term=一つの学期をこえて",
   "The experience=その経験は / taught=教えました / them=彼らに / that protecting the environment=環境を守ることは〜ということを / can begin=始められる / with small daily actions=毎日の小さな行動から",

@@ -1,7 +1,7 @@
 // brp2_online_classes（Should Schools Use More Online Classes?）の直訳。1行が1文（本文の順）。形は src/lib/reading-literal.js。
 export default [
   "During the last few years,=ここ数年のあいだに / many schools=多くの学校が / have started=始めました / to use online classes=オンライン授業を使うことを",
-  "Some people=ある人々は / think=思っています / that schools=学校は〜と / should use=使うべきだ / them=それを / more often=もっとよく",
+  "Some people=ある人々は / think=思っています / that schools=学校は〜と / should use=使うべきだ / them=それらを / more often=もっとよく",
   "Online classes=オンライン授業には / have=あります / some clear good points=いくつかのはっきりしたよい点が",
   "Students=生徒は / can watch=見られます / a lesson=授業を / again and again,=何度も何度も / and they=そして彼らは / can study=勉強できます / at their own pace=自分のペースで",
   "Students=生徒は / who live far from school=（その生徒は）学校から遠くに住む / also save=節約もします / time=時間を",

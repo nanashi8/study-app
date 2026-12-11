@@ -30,7 +30,7 @@ export default [
   "Readers=読み手は / then=そうすれば / examine=調べます / a chain of custody=受けわたしの記録のつながりを / rather than the pixels themselves=画素そのものではなく",
   "A file=ファイルは / without such a record=そうした記録のない / is then treated=そうなると扱われます / as unverified=確かめられていないものとして / rather than false,=にせ物ではなく / so the approach=だからこのやり方は / fails=失敗しても / safely=安全です",
   "Several manufacturers and news organizations=いくつかの製造会社や報道の組織は / have already begun=すでに始めています / to adopt=取り入れることを / versions=版を / of this standard=この基準の",
-  "Provenance systems=出どころの仕組みは / carry=ともないます / their own risks,=それ自身の危険を / and those risks=そしてそれらの危険は / deserve=値します / equal attention=同じだけの注意に",
+  "Provenance systems=出どころの仕組みは / carry=ともないます / their own risks,=それら自身の危険を / and those risks=そしてそれらの危険は / deserve=値します / equal attention=同じだけの注意に",
   "Signing equipment=署名できる機材は / is expensive,=高いです / so the poorest witnesses=だからいちばん貧しい目撃者が / are least able=いちばんできません / to prove=証明することが / what they saw=自分が見たものを",
   "Metadata=付けられた情報は / that establishes authenticity=（それは）本物であることを示す / may also reveal=明らかにもするかもしれません / the location, the device,=場所や機器や / and the identity=そして身元を / of a source=情報を出した人の",
   "A system=仕組みは / designed to protect the public=人々を守るために作られた / can therefore endanger=だから危険にさらしうる / the people=人々を / who expose wrongdoing=（その人々は）不正を明るみに出す",

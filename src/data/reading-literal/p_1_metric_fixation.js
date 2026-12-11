@@ -1,6 +1,6 @@
 // p_1_metric_fixation（The Measure and the Mission）の直訳。1行が1文（本文の順）。形は src/lib/reading-literal.js。
 export default [
-  "Modern institutions=今の機関は / measure=はかります / almost everything=ほとんどすべてを / they hope to improve=（それを）よくしたいと望んでいる / in complex systems=複雑な仕組みの中で / with competing public purposes=ぶつかり合う公の目的を持つ",
+  "Modern institutions=今の機関は / measure=はかります / almost everything=ほとんどすべてを / they hope to improve=（それを）それらがよくしたいと望んでいる / in complex systems=複雑な仕組みの中で / with competing public purposes=ぶつかり合う公の目的を持つ",
   "Schools=学校は / compare=比べ / test scores,=テストの点を / hospitals=病院は / track=追い / waiting times,=待ち時間を / universities=大学は / count=数え / publications,=発表した論文を / and governments=そして政府は / publish=公表します / targets=目標を / for employment, safety, and environmental quality=雇用や安全や環境の質の",
   "Such indicators=そうした指標は / give=与えます / institutions=機関に / a common language=共通のことばを / for judging performance=成果を判断するための / across places=場所をこえて / and over time=そして時間をこえて",
   "They=それらは / can expose=明るみに出せます / failure=失敗を / that would otherwise remain hidden=（その失敗は）そうでなければ隠れたままだろう / behind confident speeches=自信たっぷりの演説や / or professional authority=あるいは専門家の権威のかげに",

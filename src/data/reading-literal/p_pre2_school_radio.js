@@ -25,7 +25,7 @@ export default [
   "Members=部員は / hesitate=ためらいます / before a difficult program,=むずかしい番組の前に / and some of them=そしてそのうちの何人かは / still shake=今もふるえます",
   "The adviser=顧問は / tells=言います / them=彼らに / that a small mistake=小さなまちがいは〜と / is not a failure=失敗ではない",
   "The club=部は / admits=認め / a mistake=まちがいを / and moves on=そして先へ進みます",
-  "They=彼らは / express=述べ / their own opinions=自分たちの意見を / briefly=短く / and leave=そしてまかせます / the rest=残りは / to the audience=聞き手に",
+  "They=彼らは / express=述べ / their own opinions=自分たちの意見を / briefly=短く / and leave=そしてまかせます / the rest=残りを / to the audience=聞き手に",
   "The club=部は / now=今は / has=持っています / a clear role=はっきりした役割を / in an emergency=緊急のときに",
   "If a disaster=もし災害が / stops=止めれば / the school bell,=学校のチャイムを / the radio room=放送室が / carries=伝えます / the announcement=お知らせを",
   "A battery=電池と / and a simple device=簡単な機器が / keep=保ちます / the speakers=スピーカーを / working=動いたままに / for two hours=2時間",
