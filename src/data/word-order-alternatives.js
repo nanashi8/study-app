@@ -209,35 +209,9 @@ export const WORD_ORDER_SPAN_ALTERNATIVES = Object.freeze({
   wx_1_agreement_1: ['of the students has her or his own'],
 })
 
-// テーマ別英作文（入試の自由英作文の分岐）：選んだ語句を含む区切りを語句カードで並べる。
-// 同じカードで作れる同じ意味の正しい区切り（2026-12-10 に全408区切りを読んで決めた）。
-// 鍵は「課題の id:選ぶところの id.候補」、値は区切りと同じ [ ] { } の書き方の別の並び。
-// src/data/writing.js が候補の alt に入れ、画面は置いたカードにいちばん長く合う並びで正誤を出す。
-export const WORD_ORDER_ALTERNATIVES = Object.freeze({
-  'wt_5_best_season:autumn.b': ['Japanese [fruit] like apples and grapes is delicious in autumn.'],
-  'wt_3_tour_choice:bus1.a': ['If we explain to them [the temple\'s history] in English,'],
-  'wt_pre2_sustainable_travel:slow1.b': ['Many people can only take [a few days] off at a time.'],
-  'wt_pre2_sustainable_travel:light3.a': [
-    'Also, certain [health conditions] or disabilities could make walking or biking impractical.',
-    'Also, certain disabilities or [health conditions] could make biking or walking impractical.',
-    'Also, certain [health conditions] or disabilities could make biking or walking impractical.',
-  ],
-  'wt_pre2_technology_japan:anime1.b': ['Many [young fans] abroad become interested in Japanese language and culture through anime.'],
-  'wt_2_inbound_tourism:agree2.a': [
-    'Second, tourists can learn [directly] about Japanese culture by meeting local people.',
-    'Second, tourists can [directly] learn about Japanese culture by meeting local people.',
-  ],
-  'wt_2_inbound_tourism:disEx2.a': ['For example, popular beaches and mountains have more [trash] than before.'],
-  'wt_2_better_world:food1.b': ['First, {wasted food} means wasted water, [money], and energy that {were used} {to produce it.}'],
-  'wt_2_better_world:edu1c.a': ['For example, they understand why hand washing and [clean water] are important.'],
-  'wt_pre1_politeness_rule:schoolCost.b': ['Even [shy] students can follow {this rule} because it requires only {a few words.}'],
-  'wt_pre1_interesting_lesson:sky1.a': ['In physics, I learned that sunlight looks white but actually is [a mixture of many colors].'],
-  'wt_pre1_interesting_lesson:dna4.b': ['{Each cell} only [reads] {the parts} {of the DNA} that it needs {for its own job.}'],
-  'wt_1_young_politics:r2.a': ['For example, {many students} {do not realize} that {decisions about} {bus fares,} [school fees], and {part-time wages} {are all made} {through politics.}'],
-  'wt_1_young_politics:v6.b': ['Then [politicians] would start listening seriously {to young people} and {making policies} {for them.}'],
-  'wt_1_business_npo:npo4.a': ['The NPO would interview both sides carefully and visit regularly to [prevent problems].'],
-  'wt_1_business_npo:biz3.a': ['{My company} would buy {these vegetables} {from nearby farms} {at} [a fair price] and deliver them {to schools} {every morning.}'],
-})
+// テーマ別英作文の区切りの別の正しい並びは、2026-12-12 から課題のデータ（writing-themes-*.js の segs）に
+// 書き出し・表現ごとに書く（requests/2026-12-12-writing-compose-choices.json）。
+export const WORD_ORDER_ALTERNATIVES = Object.freeze({})
 
 const EMPTY = Object.freeze([])
 const FINAL_MARK = /[.?!]$/
@@ -291,7 +265,7 @@ export function wordOrderAlternatives(key, sentence) {
 export const isAcceptedAnswer = (key, answer, value) =>
   value === answer || wordOrderAlternatives(key, answer).includes(value)
 
-export const wordOrderKeyForWritingOption = (exerciseId, optionId) => `${exerciseId}:${optionId}`
+export const wordOrderKeyForWritingOption = (exerciseId, optionId, exprKey) => `${exerciseId}:${optionId}~${exprKey}`
 
 /** 試験の形の並び替えで、並べる部品（WordOrderExercise）へ渡すもの。 */
 export function wordOrderExerciseProps(key, sentence) {

@@ -1,11 +1,13 @@
 // テーマ別英作文（入試の自由英作文）の分岐の処理。
 //
-// 1つの課題は、選ぶところ（node）の網でできている。node の候補（option）を1つ選ぶと、
-// その候補の語句（key）を含む区切り（seg）の語句カードを並べ替える。並べ終えると option.next の
-// node へ進み、次の候補はそれまでに選んだものに応じて変わる。next が null なら文章の終わり。
+// 1つの課題は、構成（plan）と選ぶところ（node）の網でできている（作りは src/data/writingThemeBuild.js）。
+//   お題の最初に構成を1つ選ぶ → 区切りごとに書き出し・文法表現（expr）を選ぶ → 内容（option）を選ぶ →
+//   先頭のカード（表現の lead）を置いた状態から、残りの語句カードを並べる → 構成の次の区切りへ。
+// 選んだもの（trail）は [{ nodeId, exprKey, optionId }] の並び。
 //
 // seg の書き方：語は空白で区切る。[ ] は選んだ語句（key）、{ } は語句のまとまりで、どちらも1枚のカードにする。
-// 句読点は直前の語のカードに付けたままにする（"Sunday," や "friends." が1枚）。
+// 句読点は直前の語のカードに付けたままにする（"Sunday," が1枚）。文の終わりの "." は seg に書かず、
+// 文章をつなぐときに足す（次の区切りが前の文に続く表現なら、"." を打たずに続ける）。
 
 const cleanSpace = (text) =>
   String(text)
@@ -13,13 +15,14 @@ const cleanSpace = (text) =>
     .replace(/\s+([,.;:!?])/g, '$1')
     .trim()
 
+const END_MARK = /[.!?]["”]?$/
+
 // [ ] と { } を外した英文。
 export function writingSegmentText(seg = '') {
   return cleanSpace(String(seg).replace(/[[\]{}]/g, ''))
 }
 
 // 並べ替えるカード。[ ] の中（選んだ語句）と { } の中（語句のまとまり）は1枚にする。
-// 長い区切りは { } で語句をまとめ、入試の整序問題くらいの枚数（12枚まで）にしてある。
 export function writingSegmentCards(seg = '') {
   const pieces = []
   const pattern = /([“"(]?)\[([^\]]+)\]([,.;:!?”")]*)|([“"(]?)\{([^}]+)\}([,.;:!?”")]*)|(\S+)/g
@@ -34,6 +37,17 @@ export function writingSegmentCards(seg = '') {
     originalIndex: index,
     ...(piece.key ? { key: true } : {}),
   }))
+}
+
+// 表現と内容から、区切りの全体（先頭のカードつき）を作る。lead は1枚のカード。
+export function writingStepSeg(expr, option) {
+  const rest = option?.segs?.[expr?.key] ?? ''
+  return expr?.lead ? `{${expr.lead}} ${rest}` : rest
+}
+
+// 同じカードでできる別の正しい並び（先頭のカードつき）。
+export function writingStepAlternatives(expr, option) {
+  return (option?.alts?.[expr?.key] ?? []).map((alt) => (expr?.lead ? `{${expr.lead}} ${alt}` : alt))
 }
 
 const seedToNumber = (seed) => {
@@ -51,16 +65,30 @@ export function shuffledWritingSegmentCards(seg = '', seed = seg, extraCards = [
     ...writingSegmentCards(seg),
     ...extraCards.map((word, index) => ({ id: `extra-${index}`, word, originalIndex: -1, extra: true })),
   ]
+  return shuffleCards(cards, seed)
+}
+
+function shuffleCards(cards, seed) {
   let state = seedToNumber(seed)
   for (let index = cards.length - 1; index > 0; index -= 1) {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0
     const swapIndex = state % (index + 1)
     ;[cards[index], cards[swapIndex]] = [cards[swapIndex], cards[index]]
   }
-  if (cards.length > 1 && cards.every((card, index) => card.originalIndex === index)) {
+  if (cards.length > 1 && cards.every((card, index) => card.originalIndex === cards[0].originalIndex + index)) {
     ;[cards[0], cards[1]] = [cards[1], cards[0]]
   }
   return cards
+}
+
+// 区切りを並べ始めるときのカード。先頭のカードは並べた欄に置いた状態（locked）で、残りを混ぜて手元に出す。
+export function writingStepStartCards(seg = '', seed = seg) {
+  const cards = writingSegmentCards(seg)
+  const [first, ...rest] = cards
+  return {
+    placed: first ? [{ ...first, locked: true }] : [],
+    bank: shuffleCards(rest, seed),
+  }
 }
 
 const matchedPrefixLength = (placed, target) => {
@@ -126,133 +154,301 @@ export function writingWordCountOf(text = '') {
   return String(text).match(/[A-Za-z0-9]+(?:[’'][A-Za-z]+)*(?:-[A-Za-z0-9]+)*/g)?.length ?? 0
 }
 
-// 選んだ候補の並び（trail＝[{ nodeId, optionId }]）から、進んだ所までを読む。
-export function resolveBranchTrail(exercise, trail = []) {
+// 区切りの英文を文章につなぐ。表現の join が空なら前の文に "." を打って新しい文、
+// ' ' や ', ' なら前の文に続ける。text は終わりの "." をまだ打っていない文章。
+export function joinWritingText(text = '', piece = '', join = '') {
+  if (!text) return piece
+  if (!piece) return text
+  if (join) return cleanSpace(`${text}${join}${piece}`)
+  return cleanSpace(`${END_MARK.test(text) ? text : `${text}.`} ${piece}`)
+}
+
+export function finishWritingText(text = '') {
+  const clean = cleanSpace(text)
+  if (!clean) return ''
+  return END_MARK.test(clean) ? clean : `${clean}.`
+}
+
+// 区切り（[{ expr, option }]）の並びから文章を作る。finish で最後の "." を打つ。
+export function composeWritingSteps(steps = [], { finish = true } = {}) {
+  let text = ''
+  for (const { expr, option } of steps) text = joinWritingText(text, writingSegmentText(writingStepSeg(expr, option)), expr.join)
+  return finish ? finishWritingText(text) : text
+}
+
+// 前の区切り（prev＝{ expr }）のあとに出せる表現。after のある表現は、前の表現がその鍵のときだけ出す。
+export function availableWritingExprs(node, prev = null) {
+  return (node?.exprs ?? []).filter((item) => !item.after || (prev && item.after.includes(prev.expr.key)))
+}
+
+// 構成の中で出せる内容の候補。only のある候補は、その番号の構成でだけ出す。
+export function availableWritingOptions(node, plan) {
+  const number = Number(String(plan?.id ?? '').replace(/^p/, ''))
+  return (node?.options ?? []).filter((item) => !item.only || item.only.includes(number))
+}
+
+export function writingPlan(exercise, planId) {
+  return exercise?.plans?.find((item) => item.id === planId) ?? null
+}
+
+// 次の区切りの node。next が文字ならその node、{ 区切り: node } なら構成の次の区切りで決まる。
+export function nextNodeIdFor(option, slot) {
+  if (!slot || option?.next == null) return null
+  return typeof option.next === 'string' ? option.next : option.next[slot] ?? null
+}
+
+// 選んだもの（trail）から、進んだ所までを読む。
+export function resolveBranchTrail(exercise, planId, trail = []) {
   const steps = []
-  let nodeId = exercise?.start ?? null
+  const plan = writingPlan(exercise, planId)
+  if (!plan) return { plan: null, steps, nextNodeId: null }
+  let nodeId = plan.start ?? exercise.start
   for (const entry of trail) {
     const node = nodeId ? exercise.nodes[nodeId] : null
     if (!node || entry.nodeId !== nodeId) break
-    const option = node.options.find((item) => item.id === entry.optionId)
-    if (!option) break
-    steps.push({ node, option })
-    nodeId = option.next
+    const expr = availableWritingExprs(node, steps.at(-1)).find((item) => item.key === entry.exprKey)
+    const option = availableWritingOptions(node, plan).find((item) => item.id === entry.optionId)
+    if (!expr || !option) break
+    steps.push({ node, expr, option })
+    nodeId = nextNodeIdFor(option, plan.slots[steps.length])
   }
-  return { steps, nextNodeId: nodeId }
+  return { plan, steps, nextNodeId: nodeId }
 }
 
-export function branchTrailText(exercise, trail = []) {
-  return cleanSpace(resolveBranchTrail(exercise, trail).steps.map(({ option }) => writingSegmentText(option.seg)).join(' '))
-}
-
-export function currentBranchNode(exercise, trail = []) {
-  const { nextNodeId } = resolveBranchTrail(exercise, trail)
+export function currentBranchNode(exercise, planId, trail = []) {
+  const { nextNodeId } = resolveBranchTrail(exercise, planId, trail)
   return nextNodeId ? exercise.nodes[nextNodeId] ?? null : null
 }
 
-// 全経路（選び方のすべての組み合わせ）を順に返す。経路は [{ node, option }] の並び。
-export function* branchPaths(exercise) {
-  const walk = function* (nodeId, path, seen) {
-    if (!nodeId) {
-      yield path
-      return
-    }
-    if (seen.has(nodeId)) throw new Error(`${exercise.id}: ${nodeId} で輪になっています`)
-    const node = exercise.nodes[nodeId]
-    if (!node) throw new Error(`${exercise.id}: ${nodeId} がありません`)
-    const nextSeen = new Set(seen).add(nodeId)
-    for (const option of node.options) {
-      yield* walk(option.next, [...path, { node, option }], nextSeen)
-    }
-  }
-  yield* walk(exercise.start, [], new Set())
-}
-
-export function branchPathText(path = []) {
-  return cleanSpace(path.map(({ option }) => writingSegmentText(option.seg)).join(' '))
-}
-
-// 経路の数（全部を並べずに数える）。
-export function branchPathCount(exercise) {
-  const memo = new Map()
-  const count = (nodeId) => {
-    if (!nodeId) return 1
-    if (memo.has(nodeId)) return memo.get(nodeId)
-    const node = exercise.nodes[nodeId]
-    const total = node.options.reduce((sum, option) => sum + count(option.next), 0)
-    memo.set(nodeId, total)
-    return total
-  }
-  return count(exercise.start)
-}
-
-// 経路の語数のいちばん少ない数と多い数（全部を並べずに求める）。
-export function branchWordRange(exercise) {
-  const memo = new Map()
-  const range = (nodeId) => {
-    if (!nodeId) return [0, 0]
-    if (memo.has(nodeId)) return memo.get(nodeId)
-    const node = exercise.nodes[nodeId]
-    let min = Infinity
-    let max = -Infinity
-    for (const option of node.options) {
-      const own = writingWordCountOf(writingSegmentText(option.seg))
-      const [restMin, restMax] = range(option.next)
-      min = Math.min(min, own + restMin)
-      max = Math.max(max, own + restMax)
-    }
-    memo.set(nodeId, [min, max])
-    return [min, max]
-  }
-  return range(exercise.start)
-}
-
-// 模範解答の文章になる経路（選び方）。見つからなければ null。
-export function branchTrailForText(exercise, text = '') {
-  const target = cleanSpace(text)
-  const walk = (nodeId, trail, sofar) => {
-    if (!nodeId) return sofar === target ? trail : null
-    const node = exercise.nodes[nodeId]
-    for (const option of node.options) {
-      const next = cleanSpace(`${sofar} ${writingSegmentText(option.seg)}`)
-      if (!target.startsWith(next)) continue
-      const found = walk(option.next, [...trail, { nodeId, optionId: option.id }], next)
-      if (found) return found
-    }
-    return null
-  }
-  return walk(exercise.start, [], '')
-}
-
-// 進み具合（何番目の選ぶところか / 最短・最長であといくつか）。
-export function branchRemainingSteps(exercise, nodeId) {
-  const memo = new Map()
-  const depth = (id) => {
-    if (!id) return [0, 0]
-    if (memo.has(id)) return memo.get(id)
-    const node = exercise.nodes[id]
-    let min = Infinity
-    let max = 0
-    for (const option of node.options) {
-      const [a, b] = depth(option.next)
-      min = Math.min(min, a + 1)
-      max = Math.max(max, b + 1)
-    }
-    memo.set(id, [min, max])
-    return [min, max]
-  }
-  return depth(nodeId)
-}
-
 // 文章を書き終えたときのまとめ（記録と結果の画面に使う）。
-export function branchCompletion(exercise, trail = []) {
-  const { steps, nextNodeId } = resolveBranchTrail(exercise, trail)
-  const text = cleanSpace(steps.map(({ option }) => writingSegmentText(option.seg)).join(' '))
+export function branchCompletion(exercise, planId, trail = []) {
+  const { plan, steps, nextNodeId } = resolveBranchTrail(exercise, planId, trail)
+  const text = composeWritingSteps(steps)
   return {
-    complete: Boolean(exercise) && steps.length > 0 && nextNodeId === null,
+    complete: Boolean(plan) && steps.length === plan.slots.length && nextNodeId === null,
     text,
     wordCount: writingWordCountOf(text),
-    grammarIds: [...new Set(steps.map(({ option }) => option.grammarId).filter(Boolean))],
+    grammarIds: [...new Set(steps.flatMap(({ expr, option }) => [expr.grammarId, option.grammarId]).filter(Boolean))],
     roles: steps.map(({ node }) => node.role),
   }
+}
+
+// 構成ごとに、区切りの並びをたどる。visit(nodeId, slotIndex) を各 node で1回ずつ呼ぶ。
+function walkPlan(exercise, plan, visit) {
+  const seen = new Set()
+  const go = (nodeId, index) => {
+    const key = `${nodeId}@${index}`
+    if (seen.has(key)) return
+    seen.add(key)
+    const node = exercise.nodes[nodeId]
+    visit(nodeId, index, node)
+    if (!node) return
+    const slot = plan.slots[index + 1]
+    if (!slot) return
+    for (const option of availableWritingOptions(node, plan)) {
+      const nextId = nextNodeIdFor(option, slot)
+      if (nextId) go(nextId, index + 1)
+      else visit(null, index + 1, null, { from: nodeId, option })
+    }
+  }
+  go(plan.start ?? exercise.start, 0)
+}
+
+// 構成の中で届く node と区切りの位置（テストと道具に使う）。行き先のない候補は missing に入る。
+export function planReach(exercise, plan) {
+  const nodes = []
+  const missing = []
+  walkPlan(exercise, plan, (nodeId, index, node, info) => {
+    if (nodeId && node) nodes.push({ nodeId, index, node })
+    else missing.push({ index, ...(info ?? { nodeId }) })
+  })
+  return { nodes, missing }
+}
+
+// 構成ごとの経路の数（全部を並べずに数える）。表現の選び方も数に入る。
+export function branchPathCount(exercise, plan) {
+  const memo = new Map()
+  const count = (nodeId, index, prev) => {
+    const key = `${nodeId}@${index}@${prev?.expr.key ?? ''}`
+    if (memo.has(key)) return memo.get(key)
+    const node = exercise.nodes[nodeId]
+    const slot = plan.slots[index + 1]
+    let total = 0
+    for (const option of availableWritingOptions(node, plan)) {
+      for (const expr of availableWritingExprs(node, prev)) {
+        total += slot ? count(nextNodeIdFor(option, slot), index + 1, { expr }) : 1
+      }
+    }
+    memo.set(key, total)
+    return total
+  }
+  return count(plan.start ?? exercise.start, 0, null)
+}
+
+// 構成ごとの経路の語数のいちばん少ない数と多い数（全部を並べずに求める）。
+export function branchWordRange(exercise, plan) {
+  const memo = new Map()
+  const range = (nodeId, index, prev) => {
+    const key = `${nodeId}@${index}@${prev?.expr.key ?? ''}`
+    if (memo.has(key)) return memo.get(key)
+    const node = exercise.nodes[nodeId]
+    const slot = plan.slots[index + 1]
+    let min = Infinity
+    let max = -Infinity
+    for (const option of availableWritingOptions(node, plan)) {
+      for (const expr of availableWritingExprs(node, prev)) {
+        const [restMin, restMax] = slot ? range(nextNodeIdFor(option, slot), index + 1, { expr }) : [0, 0]
+        const own = writingWordCountOf(writingSegmentText(writingStepSeg(expr, option)))
+        min = Math.min(min, own + restMin)
+        max = Math.max(max, own + restMax)
+      }
+    }
+    memo.set(key, [min, max])
+    return [min, max]
+  }
+  return range(plan.start ?? exercise.start, 0, null)
+}
+
+// 隣り合う2つの区切り（すべての組）。全経路の英文は、隣り合う組がどれも正しければ正しい
+// （つなぎ方は隣の区切りだけで決まる）。first は構成の最初の区切り（単独で文の頭になる）。
+export function* branchAdjacentPairs(exercise) {
+  for (const plan of exercise.plans) {
+    const { nodes } = planReach(exercise, plan)
+    for (const { node, index } of nodes) {
+      const slot = plan.slots[index + 1]
+      for (const option of availableWritingOptions(node, plan)) {
+        for (const expr of node.exprs) {
+          const step = { node, expr, option }
+          if (index === 0 && expr.after) continue
+          if (index === 0) yield { plan, index, first: true, last: plan.slots.length === 1, steps: [step] }
+          if (!slot) continue
+          const nextNode = exercise.nodes[nextNodeIdFor(option, slot)]
+          if (!nextNode) continue
+          for (const nextOption of availableWritingOptions(nextNode, plan)) {
+            for (const nextExpr of availableWritingExprs(nextNode, step)) {
+              yield {
+                plan,
+                index,
+                first: false,
+                last: index + 2 === plan.slots.length,
+                steps: [step, { node: nextNode, expr: nextExpr, option: nextOption }],
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 模範解答の文章になる構成と選び方。見つからなければ null。
+export function branchTrailForText(exercise, text = '') {
+  const target = cleanSpace(text)
+  for (const plan of exercise.plans ?? []) {
+    const walk = (nodeId, index, trail, steps) => {
+      const node = exercise.nodes[nodeId]
+      if (!node) return null
+      for (const option of availableWritingOptions(node, plan)) {
+        for (const expr of availableWritingExprs(node, steps.at(-1))) {
+          const nextSteps = [...steps, { expr, option }]
+          const sofar = composeWritingSteps(nextSteps, { finish: false })
+          if (!target.startsWith(sofar)) continue
+          const nextTrail = [...trail, { nodeId, exprKey: expr.key, optionId: option.id }]
+          const slot = plan.slots[index + 1]
+          if (!slot) {
+            if (finishWritingText(sofar) === target) return nextTrail
+            continue
+          }
+          const found = walk(nextNodeIdFor(option, slot), index + 1, nextTrail, nextSteps)
+          if (found) return found
+        }
+      }
+      return null
+    }
+    const trail = walk(plan.start ?? exercise.start, 0, [], [])
+    if (trail) return { planId: plan.id, trail }
+  }
+  return null
+}
+
+// 1つの構成の全経路（小さい課題の確かめ用。大きい課題は branchAdjacentPairs で確かめる）。
+export function* branchPaths(exercise, plan) {
+  const walk = function* (nodeId, index, path) {
+    const node = exercise.nodes[nodeId]
+    const slot = plan.slots[index + 1]
+    for (const option of availableWritingOptions(node, plan)) {
+      for (const expr of availableWritingExprs(node, path.at(-1))) {
+        const nextPath = [...path, { node, expr, option }]
+        if (!slot) yield nextPath
+        else yield* walk(nextNodeIdFor(option, slot), index + 1, nextPath)
+      }
+    }
+  }
+  yield* walk(plan.start ?? exercise.start, 0, [])
+}
+
+// 表現の after のために、ある前の表現のあとで出せる表現が1つもない所（行き止まり）。
+export function branchDeadEnds(exercise) {
+  const dead = []
+  for (const plan of exercise.plans ?? []) {
+    const seen = new Set()
+    const go = (nodeId, index, prev) => {
+      const key = `${nodeId}@${index}@${prev?.expr.key ?? ''}`
+      if (seen.has(key)) return
+      seen.add(key)
+      const node = exercise.nodes[nodeId]
+      if (!node) return
+      const exprs = availableWritingExprs(node, prev)
+      if (!exprs.length) dead.push(`${plan.id}:${nodeId} (前の表現 ${prev?.expr.key ?? 'なし'})`)
+      const slot = plan.slots[index + 1]
+      if (!slot) return
+      for (const option of availableWritingOptions(node, plan)) for (const expr of exprs) go(nextNodeIdFor(option, slot), index + 1, { expr })
+    }
+    go(plan.start ?? exercise.start, 0, null)
+  }
+  return dead
+}
+
+// 課題のすべての区切りの文（内容 × 表現）。テストと道具が全件を確かめるのに使う。
+export function* writingThemeSteps(exercise) {
+  for (const node of Object.values(exercise?.nodes ?? {})) {
+    for (const option of node.options) {
+      for (const expr of node.exprs) {
+        yield {
+          id: `${exercise.id}:${option.id}~${expr.key}`,
+          node,
+          option,
+          expr,
+          seg: writingStepSeg(expr, option),
+          alt: writingStepAlternatives(expr, option),
+        }
+      }
+    }
+  }
+}
+
+// 構成の index 番目の区切りが、そこで文を終えるか。次の区切りで出せる表現に前の文へ続けるもの（join）が
+// 1つもなければ終わる。終わる区切りは、最後のカードに "." を付けて並べる（文の終わりが決まり、語順が1つに決まる）。
+export function writingStepEndsSentence(exercise, plan, index, expr, option) {
+  const slot = plan?.slots?.[index + 1]
+  if (!slot) return true
+  const nextNode = exercise?.nodes?.[nextNodeIdFor(option, slot)]
+  if (!nextNode) return true
+  return availableWritingExprs(nextNode, { expr }).every((item) => !item.join)
+}
+
+const withFinalStop = (seg) => (/[.!?]["”]?$/.test(writingSegmentText(seg)) ? seg : `${seg}.`)
+
+// 並べるときの区切り（文を終えるなら最後のカードに "." を付ける）と、その別の正しい並び。
+export function writingStepSegInPlan(exercise, plan, index, expr, option) {
+  const seg = writingStepSeg(expr, option)
+  return writingStepEndsSentence(exercise, plan, index, expr, option) ? withFinalStop(seg) : seg
+}
+
+// 文を終えるときは "." の付いた最後のカードが決まるので、最後のカードが変わる別の並びは作れない（外す）。
+export function writingStepAlternativesInPlan(exercise, plan, index, expr, option) {
+  const alts = writingStepAlternatives(expr, option)
+  if (!writingStepEndsSentence(exercise, plan, index, expr, option)) return alts
+  const last = writingSegmentCards(writingStepSeg(expr, option)).at(-1)?.word
+  return alts.filter((alt) => writingSegmentCards(alt).at(-1)?.word === last).map(withFinalStop)
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-11T11:41:10.718Z",
+  "auditedAt": "2026-12-11T22:22:42.002Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 43741,
     "storedAndGeneratedQuestionPathCount": 27324,
     "storedAndGeneratedChoicePathCount": 107977,
-    "overallContentSha256": "184097605a8af4ee43766dde1735ecfe657aee898a8cecdd61976d979b5380f5"
+    "overallContentSha256": "e07ef7080598ed7b7d09676107d3226ec0a211679806ad6002b25aa65b371754"
   },
   "completionCriteria": [
     "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "169f7a9393f408d3051f6c206578a821fa49e13924f1bd4363c626b45af60963",
+    "sha256": "a2ab9cb20fc1387d379c4e5699b510469c6702844ca84e43fdb00355203e3e34",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -593,6 +593,7 @@
       "tests/word-relations.test.mjs",
       "tests/word-requests.test.mjs",
       "tests/workflow-timeouts.test.mjs",
+      "tests/writing-compose-choices.test.mjs",
       "tests/writing-exam.test.mjs",
       "tests/writing-grammar-reorder.test.mjs",
       "tests/writing-reorder-screens.test.mjs",
@@ -807,7 +808,7 @@
       "quizItemCount": 21,
       "learningIdOrderSha256": "c7cabf439a8d0289c547174c97b689a6dd297edcfa1afa3671e31230ede998f9",
       "quizIdOrderSha256": "c7cabf439a8d0289c547174c97b689a6dd297edcfa1afa3671e31230ede998f9",
-      "contentSha256": "1946b3b68a13c8dcc4f46f2ff4f9106f7f6acb65dcb2a72320f43d803b909d8b",
+      "contentSha256": "3aaa764a28b94f652b56d1c642c998e9d02c43a4cd88e6c10e3d21cab3360494",
       "auditGateIds": [
         "inventory",
         "coreData",

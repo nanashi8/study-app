@@ -1,8 +1,9 @@
 // 英作文（テーマ別・文法別）を、375px の Chromium の開発版のアプリで動かす
-// （依頼台帳 requests/2026-12-10-writing-reorder-exam.json の screens-connected）。
-// 入口の一覧が新しい課題を級ごとに3題ずつ並べること、テーマ別の代表（高校入試の短い課題をヒントありで、
-// 大学入試のいちばん長い課題をチャレンジで）を、候補を選ぶ → 語句カードを並べる → 次の候補が変わる、を
-// くり返して最後まで書き、記録が残ること、文法別のヒントありとチャレンジ（使わない語つき）を並べ終えることを確かめる。
+// （依頼台帳 requests/2026-12-10-writing-reorder-exam.json の screens-connected、
+// 2026-12-12 に構成・書き出し・内容を選ぶ形へ作り直した requests/2026-12-12-writing-compose-choices.json）。
+// 入口の一覧が級ごとに3題ずつ並べること、テーマ別の代表（高校入試の短い課題をヒントありで、大学入試の長い課題を
+// チャレンジで）を、構成を選ぶ → 区切りごとに書き出し・表現 → 内容 → 先頭のカードのあとを並べる、をくり返して
+// 最後まで書き、記録が残ること、文法別のヒントありとチャレンジ（使わない語つき）を並べ終えることを確かめる。
 // 全経路の文章と語数はデータのテスト（tests/writing-theme-exam.test.mjs）が全件見るので、画面は代表だけ開く。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
@@ -60,16 +61,26 @@ const clickButton = async (text) => {
   await settle()
 }
 
-// 候補を選び、その区切りのカードを正しい順に置く。置いたカードが全部緑になることも確かめる。
-async function chooseAndArrange(optionId) {
+// 書き出し・表現と内容を選び、先頭のカード（選んだ書き出し）のあとを正しい順に置く。
+// 先頭のカードは置いた状態で始まり、置いたカードが全部緑になることも確かめる。index は構成の中の何番目の区切りか。
+async function chooseAndArrange(planId, index, exprKey, optionId) {
+  await page.locator(`[data-writing-expr="${exprKey}"]`).click()
+  await settle()
+  assert.match(await page.locator('[data-writing-chosen-expr]').innerText(), /\S/, `${exprKey}: 選んだ書き出しが出ない`)
   await page.locator(`[data-writing-option="${optionId}"]`).click()
   await settle()
-  const cards = await page.evaluate((id) => {
+  const cards = await page.evaluate(([plan, at, key, id]) => {
     const { exercise, branch } = window.__writingTest
-    const option = Object.values(exercise().nodes).flatMap((node) => node.options).find((item) => item.id === id)
-    return branch.writingSegmentCards(option.seg).map((card) => card.word)
-  }, optionId)
-  for (const word of cards) {
+    const ex = exercise()
+    const node = ex.nodes[id.split('.')[0]]
+    const expr = node.exprs.find((item) => item.key === key)
+    const option = node.options.find((item) => item.id === id)
+    return branch.writingSegmentCards(branch.writingStepSegInPlan(ex, branch.writingPlan(ex, plan), at, expr, option)).map((card) => card.word)
+  }, [planId, index, exprKey, optionId])
+  const locked = page.locator('[data-writing-placed] [data-writing-locked]')
+  assert.equal(await locked.count(), 1, `${optionId}: 先頭のカードが置かれていない`)
+  assert.equal((await locked.innerText()).trim(), cards[0], `${optionId}: 先頭のカードが選んだ書き出しでない`)
+  for (const word of cards.slice(1)) {
     const button = page.locator('[data-writing-bank] button').filter({ hasText: new RegExp(`^${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }).first()
     await button.click({ timeout: 5_000 }).catch((error) => {
       throw new Error(`${optionId}: 「${word}」のカードを押せない（${error.message.split('\n')[0]}）`)
@@ -78,6 +89,7 @@ async function chooseAndArrange(optionId) {
   await settle()
   const placed = await page.locator('[data-writing-placed]').getAttribute('class')
   assert.match(placed, /border-emerald-400/, `${optionId}: 並べ終えても完成にならない`)
+  assert.ok(await page.locator('[data-writing-explanation]').isVisible(), `${optionId}: 語順の理由が出ない`)
   return cards
 }
 
@@ -134,27 +146,41 @@ test('英作文の入口は、テーマ別に入試のお題を級ごとに3題�
   assert.doesNotMatch(text, /自分の手で書く/)
 })
 
-test('高校入試の課題（ヒントあり）：選んだ語句で次の候補が変わり、最後まで並べると答案が完成して記録される', async () => {
+test('高校入試の課題（ヒントあり）：構成を選び、書き出し → 内容 → 並べるをくり返すと答案が完成し、先頭のカードの頭文字は出さない', async () => {
   await open('writingPlay', { exerciseId: 'wt_3_tour_choice', mode: 'guide' })
   assert.match(await page.locator('[data-writing-question]').innerText(), /Which tour is better to join/)
-  await clickButton('書き始める')
-  assert.equal(await page.locator('[data-writing-options] button').count(), 2)
-  await chooseAndArrange('tour.b')
-  await clickButton('次の語句を選ぶ')
-  // 農場ツアーを選んだので、次の候補は農場ツアーの理由だけになる。
+  assert.equal(await page.locator('[data-writing-plans] [data-writing-plan]').count(), 2)
+  await page.locator('[data-writing-plan="p1"]').click()
+  await settle()
+  // 書き出し・表現の候補は、説明つきで3つ（3級）。
+  assert.deepEqual(await page.locator('[data-writing-exprs] [data-writing-expr]').evaluateAll((items) => items.map((item) => item.dataset.writingExpr)), ['the', 'think', 'want'])
+  await chooseAndArrange('p1', 0, 'the', 'tour.b')
+  const text = await page.locator('.study-app-content').innerText()
+  assert.doesNotMatch(text, /先頭のカード/)
+  await clickButton('次の区切りへ')
+  // 農場ツアーを選んだので、次の内容の候補は農場ツアーの理由だけになる。
+  await page.locator('[data-writing-expr="because"]').click()
+  await settle()
   const optionIds = await page.locator('[data-writing-options] [data-writing-option]').evaluateAll((items) => items.map((item) => item.dataset.writingOption))
   assert.deepEqual(optionIds, ['farm1.a', 'farm1.b'])
-  // 違う位置に置いたカードは赤になり、押すと戻せる。
+  // 違う位置に置いたカードは赤になり、押すと戻せる。先頭のカードは戻せない。
   await page.locator('[data-writing-option="farm1.a"]').click()
   await settle()
   await page.locator('[data-writing-bank] button', { hasText: /^jam$/ }).click()
   assert.ok(await page.locator('[role="alert"]').isVisible())
-  await page.locator('[data-writing-placed] button').first().click()
+  await page.locator('[data-writing-placed] button').nth(1).click()
   await settle()
-  await clickButton('選び直す')
-  await chooseAndArrange('farm1.a')
-  await clickButton('次の語句を選ぶ')
-  await chooseAndArrange('farm2.a')
+  assert.equal(await page.locator('[data-writing-placed] [data-writing-locked]').count(), 1)
+  // ひとつ戻ると内容を、もうひとつ戻ると書き出しを選び直せる。
+  await page.locator('button[aria-label="ひとつ戻る"]').click()
+  await settle()
+  await page.locator('[data-writing-option="farm1.a"]').waitFor()
+  await page.locator('button[aria-label="ひとつ戻る"]').click()
+  await settle()
+  await page.locator('[data-writing-expr="because"]').waitFor()
+  await chooseAndArrange('p1', 1, 'because', 'farm1.a')
+  await clickButton('次の区切りへ')
+  await chooseAndArrange('p1', 2, 'by', 'farmHow.a')
   assert.equal(await overflow(), null)
   await clickButton('答案を完成する')
   const essay = await page.locator('[data-writing-essay]').innerText()
@@ -165,27 +191,28 @@ test('高校入試の課題（ヒントあり）：選んだ語句で次の候�
   assert.equal(record.lastText, essay)
 })
 
-test('大学入試の長い課題（チャレンジ）：候補は英語だけで、全部の区切りを並べて120語以上の答案になる', async () => {
+test('大学入試の長い課題（チャレンジ）：内容の候補は英語だけで、構成の区切りを全部並べて条件の語数の答案になる', async () => {
   await open('writingPlay', { exerciseId: 'wt_1_business_npo', mode: 'free' })
-  await clickButton('書き始める')
-  let steps = 0
-  for (;;) {
-    const first = await page.locator('[data-writing-options] [data-writing-option]').first()
-    // チャレンジでは候補の日本語を出さない（ヒントを開くまで）。
-    assert.equal(await page.locator('[data-writing-options] p.text-xs').count(), 0)
-    const id = await first.getAttribute('data-writing-option')
-    await chooseAndArrange(id)
-    assert.equal(await overflow(), null, id)
-    steps += 1
-    const done = await page.locator('button', { hasText: '答案を完成する' }).count()
-    if (done) break
-    await clickButton('次の語句を選ぶ')
+  await page.locator('[data-writing-plan="p2"]').click()
+  await settle()
+  const slots = await page.evaluate(() => window.__writingTest.exercise().plans.find((plan) => plan.id === 'p2').slots.length)
+  for (let index = 0; index < slots; index += 1) {
+    const exprKey = await page.locator('[data-writing-exprs] [data-writing-expr]').first().getAttribute('data-writing-expr')
+    await page.locator(`[data-writing-expr="${exprKey}"]`).click()
+    await settle()
+    // チャレンジでは内容の候補の日本語を出さない（「意味を見る」を押すまで）。
+    assert.equal(await page.locator('[data-writing-options] [data-writing-option] span span').count(), (await page.locator('[data-writing-options] [data-writing-option]').count()))
+    const optionId = await page.locator('[data-writing-options] [data-writing-option]').first().getAttribute('data-writing-option')
+    await page.locator('button[aria-label="ひとつ戻る"]').click()
+    await settle()
+    await chooseAndArrange('p2', index, exprKey, optionId)
+    assert.equal(await overflow(), null, optionId)
+    await clickButton(index + 1 === slots ? '答案を完成する' : '次の区切りへ')
   }
-  await clickButton('答案を完成する')
   const essay = await page.locator('[data-writing-essay]').innerText()
-  const model = await page.evaluate(() => window.__writingTest.writing.getWritingExercise('wt_1_business_npo').models[0])
-  assert.equal(essay, model)
-  assert.ok(steps >= 7, `${steps}区切り`)
+  const [min, max] = await page.evaluate(() => window.__writingTest.exercise().wordRange)
+  const words = essay.match(/[A-Za-z0-9]+(?:[’'][A-Za-z]+)*(?:-[A-Za-z0-9]+)*/g).length
+  assert.ok(words >= min && words <= max, `${words}語`)
   assert.equal(await overflow(), null)
 })
 

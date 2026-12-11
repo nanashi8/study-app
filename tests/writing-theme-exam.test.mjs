@@ -4,13 +4,20 @@ import { readFileSync } from 'node:fs'
 
 import { WRITING_EXERCISES, WRITING_GRAMMAR_BY_ID, WRITING_LEVEL_ORDER } from '../src/data/writing.js'
 import {
+  availableWritingExprs,
+  availableWritingOptions,
+  branchAdjacentPairs,
+  branchDeadEnds,
   branchPathCount,
-  branchPathText,
-  branchPaths,
   branchTrailForText,
   branchWordRange,
+  composeWritingSteps,
+  nextNodeIdFor,
+  planReach,
   writingSegmentCards,
   writingSegmentText,
+  writingStepAlternatives,
+  writingStepSeg,
   writingWordCountOf,
 } from '../src/lib/writingBranch.js'
 
@@ -68,69 +75,108 @@ test('画面にはもとにした入試の名前や出典を出さない', () =>
   }
 })
 
-test('どの課題も、選び方の全経路で行き止まりがなく、英文として完成し、語数が条件に収まる', () => {
+// 2026-12-12 から、構成（plans）を選び、区切りごとに書き出し・表現（exprs）→ 内容（options）を選ぶ
+// （requests/2026-12-12-writing-compose-choices.json）。全経路の英文は、隣り合う2つの区切りのつながりが
+// どれも正しければ正しいので、すべての隣り合う組（branchAdjacentPairs）を確かめ、語数は全経路の幅を数で求める。
+test('どの課題も、どの構成でも全経路に行き止まりがなく、語数が条件に収まり、隣り合う区切りがどれも英文としてつながる', () => {
   let paths = 0
+  let pairs = 0
   for (const exercise of WRITING_EXERCISES) {
     const [min, max] = exercise.wordRange
-    const [low, high] = branchWordRange(exercise)
-    assert.ok(low >= min && high <= max, `${exercise.id}: ${low}〜${high}語が ${min}〜${max}語の外`)
-    let count = 0
-    for (const path of branchPaths(exercise)) {
-      count += 1
-      const text = branchPathText(path)
-      const label = `${exercise.id}: ${path.map(({ option }) => option.id).join(' ')}`
-      assert.match(text, /^[A-Z]/, label)
+    assert.deepEqual(branchDeadEnds(exercise), [], `${exercise.id}: 出せる表現がない所`)
+    const used = new Set()
+    for (const plan of exercise.plans) {
+      const reach = planReach(exercise, plan)
+      assert.deepEqual(reach.missing, [], `${exercise.id}/${plan.id}: 行き先のない候補`)
+      for (const { nodeId, index, node } of reach.nodes) {
+        used.add(nodeId)
+        assert.equal(node.slot, plan.slots[index], `${exercise.id}/${plan.id}: ${nodeId} の区切りが構成と合わない`)
+        assert.ok(availableWritingOptions(node, plan).length >= 2, `${exercise.id}/${plan.id}/${nodeId}: 内容の候補が1つ`)
+      }
+      const [low, high] = branchWordRange(exercise, plan)
+      assert.ok(low >= min && high <= max, `${exercise.id}/${plan.id}: ${low}〜${high}語が ${min}〜${max}語の外`)
+      paths += branchPathCount(exercise, plan)
+    }
+    assert.deepEqual(Object.keys(exercise.nodes).filter((id) => !used.has(id)), [], `${exercise.id}: どの構成からも届かない区切り`)
+    for (const pair of branchAdjacentPairs(exercise)) {
+      pairs += 1
+      const text = composeWritingSteps(pair.steps)
+      const label = `${exercise.id}/${pair.plan.id}: ${pair.steps.map(({ option, expr }) => `${option.id}~${expr.key}`).join(' ')}`
+      if (pair.first) assert.match(text, /^[A-Z“"]/, label)
       assert.match(text, /[.!?]["”]?$/, label)
       assert.doesNotMatch(text, /[.!?]["”]? [a-z]/, `${label}: 文の頭が小文字`)
-      assert.doesNotMatch(text, /\s[,.;:!?]|\s{2}|[[\]{}]/, `${label}: 記号の前の空白・かっこ`)
+      assert.doesNotMatch(text, /\s[,.;:!?]|\s{2}|[[\]{}]|\.\./, `${label}: 記号の前の空白・かっこ・句点の重なり`)
       assert.doesNotMatch(text, /\b(\w+) \1\b/i, `${label}: 同じ語が続く`)
-      const words = writingWordCountOf(text)
-      assert.ok(words >= min && words <= max, `${label}: ${words}語`)
     }
-    assert.equal(count, branchPathCount(exercise), exercise.id)
-    paths += count
   }
-  assert.equal(paths, 1573)
+  assert.equal(paths, 703188)
+  assert.equal(pairs, 6046)
 })
 
-test('選んだ語句に応じて並べる語句が変わり、語順が決まるまで選ぶ・並べるが続く', () => {
+test('区切りごとに書き出し・表現を級に合わせて2〜3つ出し、選んだ表現と内容で並べるカードが変わる', () => {
   for (const exercise of WRITING_EXERCISES) {
-    const reachable = new Set()
-    const visit = (id) => {
-      if (!id || reachable.has(id)) return
-      reachable.add(id)
-      for (const option of exercise.nodes[id].options) visit(option.next)
+    const high = HIGH_SCHOOL_LEVELS.has(exercise.level)
+    const [fewest, most] = ['5', '4'].includes(exercise.level) ? [2, 2] : [2, 3]
+    assert.ok(exercise.plans.length >= 2 && exercise.plans.length <= 3, `${exercise.id}: 構成の数`)
+    for (const plan of exercise.plans) {
+      assert.ok(plan.label.includes('→') && plan.note.length > 10 && plan.slots.length >= 2, `${exercise.id}/${plan.id}`)
+      // 前の区切りの表現ごとに、出せる表現の数を確かめる。
+      const seen = new Set()
+      const walk = (nodeId, index, prev) => {
+        const key = `${nodeId}@${index}@${prev?.expr.key ?? ''}`
+        if (seen.has(key)) return
+        seen.add(key)
+        const node = exercise.nodes[nodeId]
+        const exprs = availableWritingExprs(node, prev)
+        assert.ok(exprs.length >= fewest && exprs.length <= most, `${exercise.id}/${plan.id}/${nodeId}: 書き出しが${exprs.length}つ`)
+        const slot = plan.slots[index + 1]
+        if (!slot) return
+        for (const option of availableWritingOptions(node, plan)) for (const expr of exprs) walk(nextNodeIdFor(option, slot), index + 1, { expr })
+      }
+      walk(plan.start ?? exercise.start, 0, null)
     }
-    visit(exercise.start)
-    assert.deepEqual(Object.keys(exercise.nodes).filter((id) => !reachable.has(id)), [], `${exercise.id}: たどり着けない選ぶところ`)
-    let shortest = Infinity
-    for (const path of branchPaths(exercise)) shortest = Math.min(shortest, path.length)
-    assert.ok(shortest >= 2, `${exercise.id}: 選ぶところが1つで終わる経路がある`)
     for (const node of Object.values(exercise.nodes)) {
       const label = `${exercise.id}/${node.id}`
-      assert.ok(node.options.length >= 2, `${label}: 候補が1つ`)
-      assert.ok(node.role && node.prompt, label)
-      // 兄弟の候補は、並べる語句カードの組がちがう（先に選んだ語で、並べる語が変わる）。
-      const signatures = node.options.map((option) => cardSignature(option.seg))
-      assert.equal(new Set(signatures).size, signatures.length, `${label}: 並べるカードが同じ候補がある`)
+      assert.ok(node.role && node.prompt && node.exprPrompt, label)
+      assert.equal(new Set(node.exprs.map((item) => item.key)).size, node.exprs.length, `${label}: 表現の鍵が重なる`)
+      for (const expr of node.exprs) {
+        const at = `${label}~${expr.key}`
+        assert.ok(expr.label?.length >= 3 && expr.note?.length > 5, at)
+        assert.ok(WRITING_GRAMMAR_BY_ID[expr.grammarId], `${at}: 文法カード ${expr.grammarId}`)
+        if (expr.join) assert.match(expr.lead, /^[a-z]/, `${at}: 前の文に続ける書き出しは小文字`)
+        else if (expr.lead) assert.match(expr.lead, /^[A-Z]/, `${at}: 文を始める書き出しは大文字`)
+        // 兄弟の内容は、同じ表現でも並べるカードの組がちがう。
+        const signatures = node.options.map((option) => cardSignature(writingStepSeg(expr, option)))
+        assert.equal(new Set(signatures).size, signatures.length, `${at}: 並べるカードが同じ内容がある`)
+      }
       const keys = node.options.map((option) => option.key)
       assert.equal(new Set(keys).size, keys.length, `${label}: 同じ語句の候補がある`)
       for (const option of node.options) {
         const at = `${exercise.id}/${option.id}`
-        assert.ok(option.seg.includes(option.key), `${at}: 選ぶ語句が区切りにない`)
-        const cards = writingSegmentCards(option.seg)
-        assert.equal(cards.filter((card) => card.key).length, (option.key.match(/\[/g) ?? []).length, `${at}: 選んだ語句のカード`)
-        assert.ok(cards.length >= 3 && cards.length <= MAX_CARDS, `${at}: カード${cards.length}枚`)
-        assert.ok(cards.every((card) => !/[[\]{}]/.test(card.word)), `${at}: カードにかっこが残る`)
         assert.ok(option.ja?.length >= 2 && option.tip?.length > 10, at)
-        assert.ok(WRITING_GRAMMAR_BY_ID[option.grammarId], `${at}: 文法カード ${option.grammarId}`)
-        for (const alt of option.alt ?? []) {
-          assert.equal(cardSignature(alt), cardSignature(option.seg), `${at}: 別の語順のカードがちがう`)
-          assert.notEqual(writingSegmentText(alt), writingSegmentText(option.seg), at)
+        if (option.grammarId) assert.ok(WRITING_GRAMMAR_BY_ID[option.grammarId], `${at}: 文法カード ${option.grammarId}`)
+        assert.deepEqual(Object.keys(option.segs).sort(), node.exprs.map((item) => item.key).sort(), `${at}: 表現ごとの語句がそろわない`)
+        // 同じ内容でも、表現を変えると並べるカード（先頭のカードを含む）の組が変わる。
+        const byExpr = node.exprs.map((expr) => cardSignature(writingStepSeg(expr, option)))
+        assert.equal(new Set(byExpr).size, byExpr.length, `${at}: 表現を変えてもカードが同じ`)
+        for (const expr of node.exprs) {
+          const seg = writingStepSeg(expr, option)
+          const where = `${at}~${expr.key}`
+          const cards = writingSegmentCards(seg)
+          assert.equal(cards.filter((card) => card.key).length, (option.key.match(/\[/g) ?? []).length, `${where}: 選んだ語句のカード`)
+          assert.ok(cards.length >= 3 && cards.length <= MAX_CARDS, `${where}: カード${cards.length}枚`)
+          assert.ok(cards.every((card) => !/[[\]{}]/.test(card.word)), `${where}: カードにかっこが残る`)
+          assert.doesNotMatch(writingSegmentText(seg), /[.]$/, `${where}: 区切りの終わりの "." は書かない（つなぐときに打つ）`)
+          for (const alt of writingStepAlternatives(expr, option)) {
+            assert.equal(cardSignature(alt), cardSignature(seg), `${where}: 別の語順のカードがちがう`)
+            assert.notEqual(writingSegmentText(alt), writingSegmentText(seg), where)
+            // 先頭のカードは置いた状態で始めるので、別の語順でも先頭は同じ。
+            assert.equal(writingSegmentCards(alt)[0].word, cards[0].word, `${where}: 別の語順の先頭のカードがちがう`)
+          }
         }
-        if (option.next !== null) assert.ok(exercise.nodes[option.next], `${at}: next ${option.next}`)
       }
     }
+    if (high) assert.ok(exercise.plans.every((plan) => plan.slots.length <= 4), exercise.id)
   }
 })
 
@@ -140,8 +186,8 @@ test('模範解答はどれも、ある選び方の経路の文章と一字一�
     assert.ok(exercise.models.length >= 1, exercise.id)
     for (const model of exercise.models) {
       models += 1
-      const trail = branchTrailForText(exercise, model)
-      assert.ok(trail, `${exercise.id}: 模範解答の経路がない ${model.slice(0, 50)}`)
+      const found = branchTrailForText(exercise, model)
+      assert.ok(found, `${exercise.id}: 模範解答の経路がない ${model.slice(0, 50)}`)
       const [min, max] = exercise.wordRange
       const words = writingWordCountOf(model)
       assert.ok(words >= min && words <= max, `${exercise.id}: 模範解答 ${words}語`)

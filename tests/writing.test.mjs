@@ -21,8 +21,10 @@ import {
   writingWordTokens,
 } from '../src/lib/writing.js'
 import {
+  isWritingSegmentComplete,
   writingSegmentCards,
   writingSegmentPositionResults,
+  writingThemeSteps,
 } from '../src/lib/writingBranch.js'
 import {
   decodeProgress,
@@ -30,8 +32,8 @@ import {
   summarizePayload,
 } from '../src/lib/progressCode.js'
 
-const allOptions = () => WRITING_EXERCISES.flatMap((exercise) =>
-  Object.values(exercise.nodes).flatMap((node) => node.options.map((option) => ({ exercise, node, option }))))
+// テーマ別のすべての区切りの文（内容 × 書き出し・表現、2026-12-12 から）。
+const allSteps = () => WRITING_EXERCISES.flatMap((exercise) => [...writingThemeSteps(exercise)].map((step) => ({ exercise, ...step })))
 
 test('テーマ別英作文は全7級に入試のお題が3題ずつあり、級ごとの目標を持つ', () => {
   assert.equal(WRITING_EXERCISES.length, 21)
@@ -117,8 +119,8 @@ test('ヒントは頭文字と文字数だけを出し、答えの語をその�
   assert.equal(writingHintLetterCount('“Yes,'), 3)
 
   // 2文字以上のカードは、ヒントだけでは書き写せない。
-  for (const { exercise, option } of allOptions()) {
-    for (const card of writingSegmentCards(option.seg)) {
+  for (const { exercise, seg } of allSteps()) {
+    for (const card of writingSegmentCards(seg)) {
       const masked = maskWritingHintWord(card.word)
       assert.equal(masked.length, card.word.length, card.word)
       if (writingHintLetterCount(card.word) > 1) {
@@ -133,7 +135,7 @@ test('英作文の画面は、開く操作なしに次の1語の答えを出さ�
   const source = readFileSync(new URL('../src/screens/WritingPlay.jsx', import.meta.url), 'utf8')
   assert.ok(source.includes('nextCard.masked'), '伏せ字のヒントを出していない')
   assert.ok(
-    source.includes('answerCardOpen ? nextCard.word : nextCard.masked'),
+    source.includes('answerKey === stepKey ? nextCard.word : nextCard.masked'),
     '答えのカードを、開いたときだけに限っていない',
   )
   assert.equal(
@@ -146,14 +148,15 @@ test('英作文の画面は、開く操作なしに次の1語の答えを出さ�
 test('全区切りの語句カードを位置ごとに判定できる', () => {
   let optionCount = 0
   let cardCount = 0
-  for (const { exercise, option } of allOptions()) {
-    const cards = writingSegmentCards(option.seg)
+  for (const { id, seg, alt } of allSteps()) {
+    const cards = writingSegmentCards(seg)
     optionCount += 1
     cardCount += cards.length
-    assert.ok(cards.length > 1, `${exercise.id}/${option.id}`)
-    assert.ok(writingSegmentPositionResults(cards, option.seg, option.alt).every(Boolean), `${exercise.id}/${option.id}`)
+    assert.ok(cards.length > 1, id)
+    assert.ok(writingSegmentPositionResults(cards, seg, alt).every(Boolean), id)
+    for (const text of alt) assert.ok(isWritingSegmentComplete(writingSegmentCards(text), seg, alt), `${id}: 別の語順が正解にならない`)
   }
-  assert.equal(optionCount, 408)
+  assert.equal(optionCount, 1008)
   assert.ok(cardCount > optionCount)
 })
 
@@ -187,15 +190,17 @@ test('全マイ文法カードは一意で、解説・型・例文を備える',
 
   // 2026-12-10 にテーマ別を入試のお題で作り直したとき、もとからあるカードのうち新しい課題で使わない
   // 16枚は、マイ文法に保存した人のために残した（カードとして反復できる）。足したカードはどれも課題で使う。
-  const used = new Set(allOptions().map(({ option }) => option.grammarId))
+  const used = new Set(allSteps().flatMap(({ option, expr }) => [expr.grammarId, option.grammarId]).filter(Boolean))
   for (const item of MORE_WRITING_GRAMMAR) assert.ok(used.has(item.id), `${item.id}: unused`)
   assert.deepEqual(
     WRITING_GRAMMAR.filter((item) => !used.has(item.id)).map((item) => item.id),
-    ['wg_be_intro', 'wg_lets', 'wg_past_time', 'wg_sequence', 'wg_email_opening', 'wg_invitation', 'wg_wh_question',
-      'wg_evidence', 'wg_causal', 'wg_counterresponse', 'wg_hedged_conclusion', 'wg_qualified_claim', 'wg_nominalization',
-      'wg_advanced_counter', 'wg_policy_condition', 'wg_synthesis'],
+    ['wg_be_intro', 'wg_email_opening', 'wg_invitation', 'wg_wh_question', 'wg_causal', 'wg_counterresponse',
+      'wg_hedged_conclusion', 'wg_qualified_claim', 'wg_nominalization', 'wg_advanced_counter', 'wg_policy_condition', 'wg_synthesis'],
   )
-  for (const { option } of allOptions()) assert.ok(WRITING_GRAMMAR.some((item) => item.id === option.grammarId), option.id)
+  for (const { id, expr, option } of allSteps()) {
+    assert.ok(WRITING_GRAMMAR.some((item) => item.id === expr.grammarId), id)
+    if (option.grammarId) assert.ok(WRITING_GRAMMAR.some((item) => item.id === option.grammarId), id)
+  }
 })
 
 test('進捗コードはマイ文法と級別英作文履歴を保持する', () => {
