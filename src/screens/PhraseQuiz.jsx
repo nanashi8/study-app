@@ -21,6 +21,7 @@ import { SyntaxFamilyGuide } from '../components/SyntaxFamilyGuide.jsx'
 import { IdiomFormGuide } from '../components/IdiomFormGuide.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
+import { phraseChoiceSpeechText } from '../lib/quizChoiceSpeech.js'
 import { DragonVeinCipherStage } from '../components/DragonVeinCipherStage.jsx'
 import { Button, Chip } from '../components/ui.jsx'
 import { ArrowRight, Check, Close } from '../components/Icons.jsx'
@@ -360,6 +361,7 @@ function PhraseQuizMeaningScreen() {
               rows={options.map((option) => ({
                 id: option.id,
                 heading: option.phrase,
+                speech: phraseChoiceSpeechText(option),
                 body: option.meanings.join('・'),
                 correct: option.id === item.id,
                 chosen: selected === option.id,
