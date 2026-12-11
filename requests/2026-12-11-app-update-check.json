@@ -8,7 +8,7 @@
   "sessions": [
     "e44c4242-291c-47b8-98bd-0c146b7ef1b6"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "version-published",
@@ -39,7 +39,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめ、公開版で version.json が配られていることを確かめる",
       "population": "この依頼で変えたファイルの全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "変えた7ファイルを全教材監査（テスト399ファイル・失敗0）に通して公開した（21ad1032）。公開版の version.json が配られ、その番号が公開版のアプリ本体の塊に入っていることを確かめた"
     }
   ]
 }
