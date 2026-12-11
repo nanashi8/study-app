@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-11-gendai-marks-dock",
+  "title": "現代文の本文の記号・括弧・波線の表示・非表示を、英語の長文と同じく画面下部の枠のコントロールで切り替える",
+  "asked": [
+    "国語の記号も、英語のように画面下部のコントロールで表示・非表示を切り替えられるようにしなさい。"
+  ],
+  "sessions": [
+    "c2631fe2-1133-4097-aa8e-468b32d78945"
+  ],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "dock-panel",
+      "text": "画面下部の枠に「記号」の欄があり、現代文の本文の画面が開いている間だけ出る。ほかの欄と同じ切り替えの並びに入る",
+      "population": "下部の枠の欄の組み合わせのすべて（steps・list・mask・marks・speech・mix・book の有無の全128通り）",
+      "check": "node --test tests/bottom-dock.test.mjs tests/reading-steps.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "all-passages-toggle-from-dock",
+      "text": "記号のある国語の本文（現代文の全23本）を開くと、下部の枠の「記号」から 記号・括弧・波線・全て を押して出し入れでき、本文の字は動かない。本文の上に出し入れのボタンを残さない（凡例は残す）",
+      "population": "記号・波線・括弧を付けた国語の本文の全23本（古文・漢文には記号がない）",
+      "check": "node --test tests/gendai-marks-dock.test.mjs tests/gendai-discourse-marks-screen.test.mjs",
+      "status": "done"
+    }
+  ]
+}

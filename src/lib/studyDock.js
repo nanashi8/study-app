@@ -13,6 +13,8 @@
 //   catalogSwitchSlot … 「一覧」の欄の2段目の「一覧｜暗記」の切替を置く要素（2026-12-09、lib/catalogStudy.js）
 //   subjectMask     … 社会・理科の単元の要点（黒塗りできる）が開いている数。1つ以上あれば、下部に「黒塗り」を出す（2026-12-09）
 //   subjectMaskSlot … 下部の「黒塗り」の欄の要素。単元のページが黒塗りの切り替え・全部見る・全部隠すをここへ描く
+//   gendaiMarks     … 現代文の本文（つなぎの語の記号・括弧・波線のある画面）が開いている数。1つ以上あれば、下部に「記号」を出す（2026-12-11）
+//   gendaiMarksSlot … 下部の「記号」の欄の要素。現代文の画面が 記号・括弧・波線・全て の出し入れをここへ描く
 const EMPTY = Object.freeze({
   wordBookButtons: 0,
   notice: null,
@@ -28,6 +30,8 @@ const EMPTY = Object.freeze({
   catalogSwitchSlot: null,
   subjectMask: 0,
   subjectMaskSlot: null,
+  gendaiMarks: 0,
+  gendaiMarksSlot: null,
 })
 
 let state = EMPTY
@@ -108,6 +112,17 @@ export function registerSubjectMask() {
   }
 }
 
+/** 現代文の本文（記号・括弧・波線のある画面）が開いたことを知らせる。返す関数で、閉じたことを知らせる。 */
+export function registerGendaiMarks() {
+  update({ gendaiMarks: state.gendaiMarks + 1 })
+  let registered = true
+  return () => {
+    if (!registered) return
+    registered = false
+    update({ gendaiMarks: Math.max(0, state.gendaiMarks - 1) })
+  }
+}
+
 // 下部の「一覧」の欄とその上に開く欄、「一覧」の中の2つの欄の要素を知らせる（なくなったら null）。
 const slotSetter = (key) => (node) => {
   if (state[key] !== node) update({ [key]: node })
@@ -118,6 +133,7 @@ export const setCatalogStatusSlot = slotSetter('catalogStatusSlot')
 export const setCatalogTabsSlot = slotSetter('catalogTabsSlot')
 export const setCatalogSwitchSlot = slotSetter('catalogSwitchSlot')
 export const setSubjectMaskSlot = slotSetter('subjectMaskSlot')
+export const setGendaiMarksSlot = slotSetter('gendaiMarksSlot')
 
 /** 単語帳ボタンの結果を下部の「単語帳」に出す。tone は ok（入れた・外した）か warn（入らない）。 */
 export function announceWordBook(text, tone = 'ok') {
@@ -140,16 +156,17 @@ export function closeWordBookSettings() {
 }
 
 // 下部の枠に並べる順（左の縦の切り替えの上から）。steps は英語の長文の①〜⑥の切り替え（2026-12-07）、
-// list は一覧を確認の記録の切替・件数・しぼり込み（2026-12-08）、mask は社会・理科の単元の要点の黒塗り（2026-12-09）。
-export const STUDY_DOCK_PANELS = Object.freeze(['steps', 'list', 'mask', 'speech', 'mix', 'book'])
+// list は一覧を確認の記録の切替・件数・しぼり込み（2026-12-08）、mask は社会・理科の単元の要点の黒塗り（2026-12-09）、
+// marks は現代文の本文の記号・括弧・波線の出し入れ（2026-12-11、英語の長文では「段」の④の道具の段にある）。
+export const STUDY_DOCK_PANELS = Object.freeze(['steps', 'list', 'mask', 'marks', 'speech', 'mix', 'book'])
 
 /**
  * いまの画面で下部の枠に出すもの。
- * 長文の段（steps）は英語の長文の6段の画面、一覧（list）は一覧を確認の画面、黒塗り（mask）は社会・理科の単元のページ、読み上げ（speech）は読み上げ列があるとき、出題（mix）は暗記・テストの全29画面、単語帳（book）は単語帳ボタンがあるとき。
+ * 長文の段（steps）は英語の長文の6段の画面、一覧（list）は一覧を確認の画面、黒塗り（mask）は社会・理科の単元のページ、記号（marks）は現代文の本文の画面、読み上げ（speech）は読み上げ列があるとき、出題（mix）は暗記・テストの全29画面、単語帳（book）は単語帳ボタンがあるとき。
  */
 // 一覧から開いた暗記の画面（catalogStudy）でも「一覧」を出し、「一覧｜暗記」の切替で一覧へ戻れるようにする（2026-12-09）。
-export function studyDockPanels({ speechVisible = false, mixContext = null, wordBookButtons = 0, readingSteps = 0, catalogTools = 0, catalogStudy = false, subjectMask = 0 } = {}) {
-  const available = { steps: readingSteps > 0, list: catalogTools > 0 || Boolean(catalogStudy), mask: subjectMask > 0, speech: Boolean(speechVisible), mix: Boolean(mixContext), book: wordBookButtons > 0 }
+export function studyDockPanels({ speechVisible = false, mixContext = null, wordBookButtons = 0, readingSteps = 0, catalogTools = 0, catalogStudy = false, subjectMask = 0, gendaiMarks = 0 } = {}) {
+  const available = { steps: readingSteps > 0, list: catalogTools > 0 || Boolean(catalogStudy), mask: subjectMask > 0, marks: gendaiMarks > 0, speech: Boolean(speechVisible), mix: Boolean(mixContext), book: wordBookButtons > 0 }
   return STUDY_DOCK_PANELS.filter((panel) => available[panel])
 }
 
