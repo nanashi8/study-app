@@ -43,7 +43,7 @@ import {
   WRITING_GRAMMAR_BY_ID,
   WRITING_LEVEL_PROFILES,
 } from '../src/data/writing.js'
-import { writingSegmentText, writingWordCountOf } from '../src/lib/writingBranch.js'
+import { writingSegmentText, writingThemeSteps, writingWordCountOf } from '../src/lib/writingBranch.js'
 import {
   DIAGNOSTIC_QUESTIONS,
   DIAGNOSTIC_READING_BANK,
@@ -357,17 +357,20 @@ for (const item of DICTATION_ITEMS) {
   assert(text(item.focus), `${at}: 聞き取り・文法解説の焦点不足`)
 }
 
+// テーマ別英作文は、内容（option）× 書き出し・表現（expr）ごとの区切りの文（2026-12-12 から）。
 const writingOptions = []
 for (const exercise of WRITING_EXERCISES) {
-  for (const node of Object.values(exercise.nodes)) {
-    for (const option of node.options) {
-      const at = `英作文 ${exercise.id}/${option.id}`
-      writingOptions.push({ ...option, id: at, level: exercise.level })
-      assert(hasEnglish(writingSegmentText(option.seg)), `${at}: 英文不足`)
-      assert(hasJapanese(option.ja), `${at}: 和訳不足`)
-      assert(hasJapanese(option.tip), `${at}: 語順・文法解説不足`)
-      const grammar = WRITING_GRAMMAR_BY_ID[option.grammarId]
-      assert(grammar, `${at}: 文法カード ${option.grammarId} がない`)
+  for (const step of writingThemeSteps(exercise)) {
+    const { option, expr, seg } = step
+    const at = `英作文 ${step.id}`
+    writingOptions.push({ ...option, seg, id: at, level: exercise.level })
+    assert(hasEnglish(writingSegmentText(seg)), `${at}: 英文不足`)
+    assert(hasJapanese(option.ja), `${at}: 和訳不足`)
+    assert(hasJapanese(option.tip), `${at}: 語順・文法解説不足`)
+    assert(hasJapanese(expr.note), `${at}: 書き出しの説明不足`)
+    for (const grammarId of [expr.grammarId, option.grammarId].filter(Boolean)) {
+      const grammar = WRITING_GRAMMAR_BY_ID[grammarId]
+      assert(grammar, `${at}: 文法カード ${grammarId} がない`)
       assert(
         !grammar ||
           (
@@ -543,7 +546,7 @@ const sourceChecks = [
   ['ListeningQuiz.jsx', [/\breview\(/, /UnknownChoiceButton/, /item\.questionJa/, /listeningChoiceNoteFor/]],
   ['DictationPlay.jsx', [/\breview\(/, /positionResults/, /item\.ja/, /dictationExplanationFor/]],
   ['components/ReadingComprehensionCheck.jsx', [/markReadingDone\(/, /recordSkillResult\(/, /UnknownChoiceButton/, /data-reading-explanation/, /<ReadingChoiceExplanations/]],
-  ['WritingPlay.jsx', [/recordWritingCompletion\(/, /writingSegmentPositionResults/, /selected\.tip/, /toggleMyGrammar/]],
+  ['WritingPlay.jsx', [/recordWritingCompletion\(/, /writingSegmentPositionResults/, /option\.tip/, /expr\.note/, /toggleMyGrammar/]],
   ['Diagnostic.jsx', [/recordDiagnosticResult\(/, /data-diagnostic-explanation/, /diagnosticChoiceNoteFor\(question, choice\)/, /question\.review/]],
 ]
 for (const [filename, patterns] of sourceChecks) {

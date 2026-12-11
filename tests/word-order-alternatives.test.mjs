@@ -27,6 +27,7 @@ import {
   writingSegmentCards,
   writingSegmentNextCard,
   writingSegmentPositionResults,
+  writingThemeSteps,
 } from '../src/lib/writingBranch.js'
 
 const readSource = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
@@ -37,13 +38,6 @@ const examAnswer = (key) => [
   ...ALL_EXTENDED_READING_PRACTICE_QUESTIONS,
   ...WRITING_EXAM_QUESTIONS,
 ].find((item) => item.id === key)?.answer
-
-// テーマ別英作文の候補（鍵は「課題の id:候補の id」）。
-const themeOption = (key) => {
-  const [exerciseId, optionId] = key.split(':')
-  const exercise = WRITING_EXERCISES.find((item) => item.id === exerciseId)
-  return Object.values(exercise?.nodes ?? {}).flatMap((node) => node.options).find((option) => option.id === optionId)
-}
 
 // テーマ別英作文の語句カードでも、別の並びに沿って置いたカードは全部「正しい位置」になり、
 // ヒントは合う並びの次のカードを指し、並べ終えたら完成になる。
@@ -96,7 +90,7 @@ test('挙げられた問題：then はカードの外に出し、compare A with 
   assert.equal(isWritingTokenOrderCorrect(wrong, frame.target, frame.alternatives), false)
 })
 
-test('並べる部分の別解28問と、テーマ別英作文の別解39文が、途中の色分け・ヒント・答え合わせのどれでも正解になる', () => {
+test('並べる部分の別解28問と、テーマ別英作文の別解67文が、途中の色分け・ヒント・答え合わせのどれでも正解になる', () => {
   let count = 0
   for (const [key, alternatives] of Object.entries(WORD_ORDER_SPAN_ALTERNATIVES)) {
     const answer = examAnswer(key)
@@ -109,17 +103,22 @@ test('並べる部分の別解28問と、テーマ別英作文の別解39文が�
       count += 1
     }
   }
-  for (const [key, alternatives] of Object.entries(WORD_ORDER_ALTERNATIVES)) {
-    const option = themeOption(key)
-    assert.ok(option, key)
-    assert.deepEqual(option.alt, alternatives, key)
-    assertFollowsSegment(option.seg, option.seg, alternatives)
-    for (const text of alternatives) {
-      assertFollowsSegment(text, option.seg, alternatives)
-      count += 1
+  // テーマ別英作文の別解は、2026-12-12 から課題のデータの segs に書き出し・表現ごとに書く。
+  let themeCount = 0
+  for (const exercise of WRITING_EXERCISES) {
+    for (const { id, seg, alt } of writingThemeSteps(exercise)) {
+      if (!alt.length) continue
+      assertFollowsSegment(seg, seg, alt)
+      for (const text of alt) {
+        assert.ok(text, id)
+        assertFollowsSegment(text, seg, alt)
+        themeCount += 1
+      }
     }
   }
-  assert.equal(count, Object.values(WORD_ORDER_SPAN_ALTERNATIVES).flat().length + Object.values(WORD_ORDER_ALTERNATIVES).flat().length)
+  assert.deepEqual(WORD_ORDER_ALTERNATIVES, {})
+  assert.equal(themeCount, 67)
+  assert.equal(count, Object.values(WORD_ORDER_SPAN_ALTERNATIVES).flat().length)
 })
 
 test('別解のない問題と選ぶ問題は、これまでどおり答えの文だけが正解', () => {
@@ -143,10 +142,10 @@ test('並べる画面は、別解を部品と正誤の判定へ渡す', () => {
   assert.match(explanation, /choiceItems\.length > 0 \? '選択肢解説（3択すべて）' : '語順の解説'/)
 
   const theme = readSource('../src/screens/WritingPlay.jsx')
-  assert.match(theme, /writingSegmentPositionResults\(placed, selected\.seg, alternatives\)/)
-  assert.match(theme, /writingSegmentNextCard\(placed, selected\.seg, alternatives\)/)
-  assert.match(theme, /isWritingSegmentComplete\(placed, selected\.seg, alternatives\)/)
-  assert.match(theme, /const alternatives = selected\?\.alt \?\? \[\]/)
+  assert.match(theme, /writingSegmentPositionResults\(placed, seg, alternatives\)/)
+  assert.match(theme, /writingSegmentNextCard\(placed, seg, alternatives\)/)
+  assert.match(theme, /isWritingSegmentComplete\(placed, seg, alternatives\)/)
+  assert.match(theme, /writingStepAlternativesInPlan\(exercise, plan, steps\.length, expr, option\)/)
 
   const part = readSource('../src/components/WordOrderExercise.jsx')
   assert.match(part, /isWritingTokenOrderCorrect\(tokens, targetText, alternatives\)/)

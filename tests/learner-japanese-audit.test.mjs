@@ -315,7 +315,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-11、英単語・熟語のテスト3画面（意味の英単語・意味の熟語・スペル）の下のボタンの「スキップ」で 19467（requests/2026-12-11-quiz-skip-swipe.json）。
   // 2026-12-11、数学の入試の計算の画面（一覧・解く画面・一手の部品）と入口・結果の文、3色バーの数え方で 19550（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-11、英単語・熟語のテストの答え合わせの選択肢の行の発音ボタンの名前（選択肢の発音）で 19551（requests/2026-12-11-quiz-choice-speech.json）。
-  assert.equal(result.learnerJapaneseEntries, 19551)
+  // 2026-12-12、英作文のテーマ別を構成・書き出し・内容を選ぶ形にし、入口の一覧・練習・結果・文法別の練習から飾りの帯と重なる説明を外して
+  // 19509（requests/2026-12-12-writing-compose-choices.json）。
+  assert.equal(result.learnerJapaneseEntries, 19509)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -367,7 +369,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-11、現代文の記号の出し入れを画面下部の枠の「記号」へ移した欄の名前と案内の文で、重なりのない文が 14317（requests/2026-12-11-gendai-marks-dock.json）。
   // 2026-12-11、数学の入試の計算の画面と入口・結果の文で、重なりのない文が 14379（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-11、答え合わせの選択肢の行の発音ボタンの名前（選択肢の発音）で、重なりのない文が 14380（requests/2026-12-11-quiz-choice-speech.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14380)
+  // 2026-12-12、英作文の画面を簡素にして、重複なしが 14380 から 14349 になった（requests/2026-12-12-writing-compose-choices.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14349)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -531,6 +534,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-09、一覧から開く暗記の部品の日本語で +20（requests/2026-12-09-catalog-detail-to-study.json）。
   // 2026-12-09、似た語の欄の説明文を消して -1（requests/2026-12-09-lookalike-kind-guide.json）。
   // 2026-12-11、国語の語彙（データは分野ごとに1つの文字列で、画面・部品・表の文言が増えた）で +183（requests/2026-12-11-kokugo-vocab-quiz.json）。
+  // 2026-12-12、英作文のテーマ別に構成・書き出し・表現（説明つき）を足し、内容の説明を書き直して +1082
+  // （requests/2026-12-12-writing-compose-choices.json）。
   assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
     // 2026-12-09、語源の学ぶ画面のしぼった範囲の操作を画面下部の枠へ移して +7（requests/2026-12-09-roots-dock-duplicate.json）。
     + 7
@@ -577,7 +582,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-11、現代文の「もちろん」「たしかに」を文の中も読んだ台帳の2行（譲歩・強調の判断）で +2（requests/2026-12-11-gendai-concession-wavy.json）。
     + 2
     // 2026-12-11、答え合わせの選択肢の行の発音ボタンの名前（選択肢の発音）で +1（requests/2026-12-11-quiz-choice-speech.json）。
-    + 1)
+    + 1 + 1082)
   assert.equal(result.issues.length, 0)
 })
 

@@ -15,7 +15,6 @@ import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import {
   Button,
   Card,
-  Chip,
   IconButton,
   ProgressBar,
   cx,
@@ -26,7 +25,6 @@ import {
   Close,
   Lightbulb,
   Refresh,
-  Target,
 } from '../components/Icons.jsx'
 
 // 単語カードは1問ごとに置き直す。問題を切り替えるたび、この空の並びへ戻す。
@@ -56,34 +54,18 @@ function MissingUnit({ onBack }) {
 // 使わない語を1つまぜる（WRITING_EXAM_EXTRAS）。
 function FormCard({ unit, level }) {
   return (
-    <div className="rounded-2xl border border-brand-100 bg-white p-3.5 shadow-sm">
-      <p className="text-[10px] font-extrabold tracking-wide text-brand-500">
-        英文の型
-      </p>
-      <p
-        className="mt-1 rounded-xl px-3 py-2 font-mono text-[11px] font-extrabold leading-relaxed"
-        style={{ background: `${level.color}14`, color: level.color }}
-      >
-        {unit.form}
-      </p>
-      <ul className="mt-2 space-y-1.5">
-        {unit.rule.map((rule) => (
-          <li key={rule} className="flex items-start gap-2">
-            <span className="mt-0.5 shrink-0 text-emerald-600">
-              <Check size={14} />
-            </span>
-            <span className="text-[11px] font-bold leading-relaxed text-ink/68">
-              {rule}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <p
+      className="rounded-xl px-3 py-2 font-mono text-[11px] font-extrabold leading-relaxed"
+      style={{ background: `${level.color}14`, color: level.color }}
+      data-writing-exam-form
+    >
+      {unit.form}
+    </p>
   )
 }
 
 // fixed は、単語カードで赤いカードを直しながら並べ終えたとき。
-function ExplanationCard({ question, correct, fixed = false, extra = null }) {
+function ExplanationCard({ question, correct, fixed = false, extra = null, rules = [] }) {
   return (
     <div
       className={cx(
@@ -140,6 +122,16 @@ function ExplanationCard({ question, correct, fixed = false, extra = null }) {
               </p>
             ))}
           </div>
+        )}
+        {rules.length > 0 && (
+          <ul className="space-y-1" data-writing-exam-rules>
+            {rules.map((rule) => (
+              <li key={rule} className="flex items-start gap-1.5 text-[11px] font-bold leading-relaxed text-ink/65">
+                <Check size={13} className="mt-0.5 shrink-0 text-emerald-600" />
+                {rule}
+              </li>
+            ))}
+          </ul>
         )}
         <div>
           <p className="text-[10px] font-extrabold tracking-wide text-brand-500">
@@ -273,17 +265,14 @@ export function WritingExamScreen() {
         </header>
 
         <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-4">
-          <section
-            className="rounded-[1.8rem] p-5 text-white shadow-pop"
-            style={{ background: `linear-gradient(135deg, ${level.color}, #1e1b4b)` }}
-          >
-            <Chip className="bg-white/12 text-white">
+          <section className="rounded-2xl bg-white p-4 shadow-sm">
+            <p className="text-[11px] font-extrabold text-ink/45">
               {level.emoji} {level.label}・{unit.topic}
-            </Chip>
-            <h1 className="mt-3 font-display text-2xl font-extrabold leading-tight">
+            </p>
+            <h1 className="mt-1 font-display text-xl font-extrabold leading-tight text-ink">
               {correctCount}／{total}問を、型どおりに並べられました
             </h1>
-            <p className="mt-2 text-xs font-bold leading-relaxed text-white/75">
+            <p className="mt-1.5 text-xs font-bold leading-relaxed text-ink/60">
               {correctCount === total
                 ? 'この文法はもう英文にできます。別の文法単元へ進みましょう。'
                 : '直した問題は、日をおいてもう一度並べると形が残ります。'}
@@ -368,24 +357,7 @@ export function WritingExamScreen() {
       </header>
 
       <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-4">
-        <section className="flex items-start gap-2.5 rounded-2xl bg-white px-3.5 py-3 shadow-sm">
-          <span
-            className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-            style={{ background: `${level.color}18`, color: level.color }}
-          >
-            <Target size={16} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-extrabold tracking-wide text-ink/38">
-              {level.label}・{unit.topic}
-            </p>
-            <p className="mt-0.5 text-[11px] font-bold leading-relaxed text-ink/62">
-              {unit.focus}
-            </p>
-          </div>
-        </section>
-
-        <section className="mt-3">
+        <section>
           <p className="px-1 text-[11px] font-extrabold text-ink/45">
             日本語に合うように、語句を並べかえよう
           </p>
@@ -423,15 +395,9 @@ export function WritingExamScreen() {
         )}
 
         <section className="mt-3">
-          {/* 注記は横に置くと375px幅で見出しへ重なるため、下の行へ回す。 */}
-          <div className="mb-2 px-1">
-            <p className="text-[11px] font-extrabold text-ink/48">
-              与えられた語句を並べる
-            </p>
-            <p className="text-[10px] font-bold text-ink/35">
-              正しい位置ならすぐ緑。赤いカードは押して戻せます
-            </p>
-          </div>
+          <p className="mb-2 px-1 text-[11px] font-bold text-ink/45">
+            正しい位置ならすぐ緑。赤いカードは押して戻せます
+          </p>
           <WordOrderExercise
             key={`${question.id}-order-${mode}`}
             {...orderProps}
@@ -462,6 +428,7 @@ export function WritingExamScreen() {
             correct={correct}
             fixed={!correct}
             extra={extra}
+            rules={unit.rule}
           />
         )}
       </main>
@@ -479,13 +446,6 @@ export function WritingExamScreen() {
             {remainingWords > 0 ? `あと${remainingWords}語を並べよう` : '赤いカードを直そう'}
           </Button>
         )}
-        <p className="mt-2 text-center text-[10px] font-bold text-ink/35">
-          {checked
-            ? '型と誤りやすい点を読んでから次へ進みます'
-            : arranged.wrongPosition
-              ? '赤いカードを押して戻すと、その場で置き直せます'
-              : 'すべて正しく並べると、解説が開きます'}
-        </p>
       </div>
     </div>
   )

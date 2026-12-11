@@ -8,7 +8,6 @@
 import { HIGH_SCHOOL_WRITING_THEMES } from './writing-themes-high-school.js'
 import { UNIVERSITY_WRITING_THEMES } from './writing-themes-university.js'
 import { MORE_WRITING_GRAMMAR } from './writing-grammar-more.js'
-import { WORD_ORDER_ALTERNATIVES, wordOrderKeyForWritingOption } from './word-order-alternatives.js'
 
 export const WRITING_LEVEL_ORDER = ['5', '4', '3', 'pre2', '2', 'pre1', '1']
 
@@ -364,20 +363,7 @@ export const WRITING_GRAMMAR_BY_ID = Object.fromEntries(
 
 const levelRank = (level) => WRITING_LEVEL_ORDER.indexOf(level)
 
-// 同じカードでできる別の正しい並び（word-order-alternatives.js）を候補の alt に入れる。
-const withAlternatives = (exercise) => ({
-  ...exercise,
-  nodes: Object.fromEntries(Object.entries(exercise.nodes).map(([nodeId, node]) => [nodeId, {
-    ...node,
-    options: node.options.map((option) => ({
-      ...option,
-      alt: [...(option.alt ?? []), ...(WORD_ORDER_ALTERNATIVES[wordOrderKeyForWritingOption(exercise.id, option.id)] ?? [])],
-    })),
-  }])),
-})
-
 export const WRITING_EXERCISES = [...HIGH_SCHOOL_WRITING_THEMES, ...UNIVERSITY_WRITING_THEMES]
-  .map(withAlternatives)
   .map((item, index) => ({ item, index }))
   .sort((a, b) => levelRank(a.item.level) - levelRank(b.item.level) || a.index - b.index)
   .map(({ item }) => item)

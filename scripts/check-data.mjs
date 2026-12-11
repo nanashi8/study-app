@@ -170,7 +170,7 @@ import {
   WRITING_EXERCISES,
   WRITING_GRAMMAR,
 } from '../src/data/writing.js'
-import { branchPathText, branchPaths } from '../src/lib/writingBranch.js'
+import { branchAdjacentPairs, composeWritingSteps } from '../src/lib/writingBranch.js'
 import { hasBalancedParentheses, splitMeanings } from '../src/data/compact.js'
 import { HOMOGRAPH_SEPARATE_SENSES } from '../src/data/homographs.js'
 import { HOMOGRAPH_WORDS } from '../src/data/homograph-words.js'
@@ -2849,11 +2849,13 @@ for (const item of LISTENING_ITEMS) {
 for (const item of WRITING_GRAMMAR) {
   auditEnglish(`英作文文法 ${item.id}`, item.example?.en, { complete: true })
 }
-// テーマ別英作文は入試の自由英作文の分岐（src/lib/writingBranch.js）。全経路の完成した文章を英文として確かめる。
+// テーマ別英作文は入試の自由英作文の分岐（src/lib/writingBranch.js）。全経路の英文は隣り合う2つの区切りの
+// つながりで決まるので、文を始める区切りから始まる隣り合う組を全部、完成した英文として確かめる（2026-12-12 から）。
 for (const exercise of WRITING_EXERCISES) {
-  for (const path of branchPaths(exercise)) {
-    const label = `英作文 ${exercise.id} ${path.map(({ option }) => option.id).join(' ')}`
-    auditEnglish(label, branchPathText(path), { complete: true })
+  for (const pair of branchAdjacentPairs(exercise)) {
+    if (pair.steps[0].expr.join) continue
+    const label = `英作文 ${exercise.id}/${pair.plan.id} ${pair.steps.map(({ option, expr }) => `${option.id}~${expr.key}`).join(' ')}`
+    auditEnglish(label, composeWritingSteps(pair.steps), { complete: true })
   }
   for (const model of exercise.models) auditEnglish(`英作文 ${exercise.id} 模範解答`, model, { complete: true })
 }
