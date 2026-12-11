@@ -8,7 +8,7 @@
   "sessions": [
     "016575fc-6f23-417a-b037-8889bc1c5458"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "gate-all-passages",
@@ -31,5 +31,8 @@
       "check": "node --test tests/project-skills.test.mjs tests/reading-passage-completeness.test.mjs",
       "status": "done"
     }
+  ],
+  "shipped": [
+    "af1bf75d（公開の処理まで確かめた）"
   ]
 }
