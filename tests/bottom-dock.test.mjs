@@ -424,12 +424,13 @@ function withInitialState(patch, run) {
 }
 const renderDock = (patch) => withInitialState(patch, () => renderToStaticMarkup(React.createElement(modules.console.GlobalSpeechConsole)))
 
-test('出題を全31画面に出す：暗記・テストのどの画面にも下部の「出題」があり、英単語はすべての出題元で出す', () => {
+test('出題を全32画面に出す：暗記・テストのどの画面にも下部の「出題」があり、英単語はすべての出題元で出す', () => {
   const screens = studyScreens()
   // スペルのテスト（SpellingQuiz.jsx）は vocabQuiz・phraseQuiz の中で開くので、画面は 29 のまま、ファイルは 2 つ多い。
   // 2026-12-11、国語の語彙の暗記・テスト（KokugoVocabStudy.jsx・KokugoVocabQuiz.jsx）で 31画面・33ファイル（requests/2026-12-11-kokugo-vocab-quiz.json）。
-  assert.equal(uniqueStudyScreens().length, 31)
-  assert.equal(screens.length, 33)
+  // 同じ日、数学の入試の計算を解く画面（MathCalcSolve.jsx）で 32画面・34ファイル（requests/2026-12-11-math-calc-from-exams.json）。
+  assert.equal(uniqueStudyScreens().length, 32)
+  assert.equal(screens.length, 34)
   assert.deepEqual([...modules.mix.STUDY_MIX_SCREENS].sort(), uniqueStudyScreens().map(({ screen }) => screen).sort())
   for (const { file, screen } of screens) {
     const source = read(`src/screens/${file}`)

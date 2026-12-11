@@ -26,6 +26,8 @@ import { MATH_HISTORY_CHAPTERS } from '../data/math-history.js'
 import { notYetMathStories, understoodMathStories } from './mathStoryLog.js'
 import { MATH_EXAM_PROBLEMS, MATH_EXAM_QUIZ_DOMAIN } from '../data/math-exam.js'
 import { latestMathExamAttempt } from './mathExamLog.js'
+import { MATH_CALC_PROBLEMS } from '../data/math-calc.js'
+import { MATH_CALC_QUIZ_DOMAIN } from './mathCalc.js'
 import { SUBJECTS, subjectQuestions, subjectTerms } from '../data/subjects/index.js'
 import { latestSubjectPractice } from './subjectPractice.js'
 import {
@@ -251,6 +253,27 @@ export const LEARNING_CONTENTS = Object.freeze([
     MATH_EXAM_QUIZ_DOMAIN,
     {
       reviewingIds: (state) => MATH_EXAM_PROBLEMS
+        .filter((problem) => {
+          const latest = latestMathExamAttempt(state.mathExamLog, problem.id)
+          return latest && latest.result !== 'solved'
+        })
+        .map((problem) => problem.id),
+    },
+  ),
+  // 数学の入試の計算：入試演習と同じ記録（mathExamLog）。いちばん新しい結果が「自力で正解」の問題を学習を終えた問題として数える。
+  completionContent(
+    'math-calc',
+    'other',
+    '数学の入試の計算',
+    '問',
+    'mathCalc',
+    MATH_CALC_PROBLEMS,
+    (state) => MATH_CALC_PROBLEMS
+      .filter((problem) => latestMathExamAttempt(state.mathExamLog, problem.id)?.result === 'solved')
+      .map((problem) => problem.id),
+    MATH_CALC_QUIZ_DOMAIN,
+    {
+      reviewingIds: (state) => MATH_CALC_PROBLEMS
         .filter((problem) => {
           const latest = latestMathExamAttempt(state.mathExamLog, problem.id)
           return latest && latest.result !== 'solved'

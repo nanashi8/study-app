@@ -1,0 +1,2091 @@
+{
+  "readMe": "数学の入試の計算（src/data/math-calc）の全問の出どころ。problems は問題ごとの試験（exams のキー）と小問。小問の数や文字を変えずに一手ずつに分けたもの、同じ大問を続けて解くもの（前の小問の結果を問題文に書いたもの）をふくむ。学習者の画面には出さない（出典は public/third-party-notices.txt）。",
+  "exams": {
+    "akita-r5": {
+      "name": "秋田県公立高等学校入学者選抜 一般選抜 学力検査 数学（令和5年度）",
+      "url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000071134_00/学力検査問題　数学.pdf"
+    },
+    "akita-r6": {
+      "name": "秋田県公立高等学校入学者選抜 一般選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000079874_00/R6_学力検査問題　数学.pdf"
+    },
+    "akita-r7": {
+      "name": "秋田県公立高等学校入学者選抜 一般選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000087348_00/（R7）学力検査問題　数学.pdf"
+    },
+    "aomori-r6": {
+      "name": "青森県立高等学校入学者選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R6suugaku-mondai.pdf"
+    },
+    "aomori-r7": {
+      "name": "青森県立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R7suugaku-mondai.pdf"
+    },
+    "aomori-r8": {
+      "name": "青森県立高等学校入学者選抜 学力検査 数学（令和8年度）",
+      "url": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R8suugaku-mondai.pdf"
+    },
+    "chibau-r2": {
+      "name": "千葉大学 先進科学プログラム 数学（令和2年度）",
+      "url": "https://www.cfs.chiba-u.jp/admission/results/200116/R2_I_Math.pdf"
+    },
+    "chibau-r7": {
+      "name": "千葉大学 先進科学プログラム 数学（令和7年度）",
+      "url": "https://www.cfs.chiba-u.jp/admission/files/pdf/R7_I_Math.pdf"
+    },
+    "chibau-r8": {
+      "name": "千葉大学 先進科学プログラム 数学（令和8年度）",
+      "url": "https://www.cfs.chiba-u.jp/admission/files/pdf/R8_I_Math.pdf"
+    },
+    "cit-25-01-1": {
+      "name": "日本大学生産工学部 一般選抜 第1期 数学（2025年度・問題1）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2025/09/2025_01_math_question_01.pdf"
+    },
+    "cit-25-01-2": {
+      "name": "日本大学生産工学部 一般選抜 第1期 数学（2025年度・問題2）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2025/09/2025_01_math_question_02.pdf"
+    },
+    "cit-25-02-1": {
+      "name": "日本大学生産工学部 一般選抜 第2期 数学（2025年度・問題1）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2025/09/2025_02_math_question_01.pdf"
+    },
+    "cit-25-02-2": {
+      "name": "日本大学生産工学部 一般選抜 第2期 数学（2025年度・問題2）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2025/09/2025_02_math_question_02.pdf"
+    },
+    "cit-26-01-1": {
+      "name": "日本大学生産工学部 一般選抜 第1期 数学（2026年度・問題1）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2026/06/2026_01_math_question_01.pdf"
+    },
+    "cit-26-01-2": {
+      "name": "日本大学生産工学部 一般選抜 第1期 数学（2026年度・問題2）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2026/06/2026_01_math_question_02.pdf"
+    },
+    "cit-26-02-1": {
+      "name": "日本大学生産工学部 一般選抜 第2期 数学（2026年度・問題1）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2026/06/2026_02_math_question_01.pdf"
+    },
+    "cit-26-02-2": {
+      "name": "日本大学生産工学部 一般選抜 第2期 数学（2026年度・問題2）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2026/06/2026_02_math_question_02.pdf"
+    },
+    "fukuoka-r7": {
+      "name": "福岡県公立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/249211.pdf"
+    },
+    "hokudai-r7": {
+      "name": "北海道大学 一般選抜 前期日程 数学（理系）（令和7年度）",
+      "url": "https://www.hokudai.ac.jp/admission/R07_Aexam_MathB.pdf"
+    },
+    "kanagawa-r6": {
+      "name": "神奈川県公立高等学校入学者選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.pref.kanagawa.jp/documents/107635/r6suugaku_zen_mon.pdf"
+    },
+    "kanagawa-r6t": {
+      "name": "神奈川県公立高等学校入学者選抜 学力検査 数学（令和6年度 追検査）",
+      "url": "https://www.pref.kanagawa.jp/documents/107635/r6suugaku_zen_mon_tui.pdf"
+    },
+    "kanagawa-r7": {
+      "name": "神奈川県公立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.kanagawa.jp/documents/118043/3_r7suugaku_zen_mon.pdf"
+    },
+    "kanagawa-r7t": {
+      "name": "神奈川県公立高等学校入学者選抜 学力検査 数学（令和7年度 追検査）",
+      "url": "https://www.pref.kanagawa.jp/documents/118043/3_r7suugaku_zen_mon_tui.pdf"
+    },
+    "kanagawa-r8": {
+      "name": "神奈川県公立高等学校入学者選抜 学力検査 数学（令和8年度）",
+      "url": "https://www.pref.kanagawa.jp/documents/131902/3_r8suugaku_zen_mon.pdf"
+    },
+    "kyoto-r3-zen": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和3年度 前期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2023/01/02-令和３年度　前期　数学.pdf"
+    },
+    "kyoto-r4-chu": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和4年度 中期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2022/12/R4選抜中期数学.pdf"
+    },
+    "kyoto-r4-zen": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和4年度 前期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2022/12/R4選抜前期数学.pdf"
+    },
+    "kyoto-r5-chu": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和5年度 中期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2023/06/令和5年度-中期-数学.pdf"
+    },
+    "kyoto-r5-zen": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和5年度 前期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2023/06/令和5年度-前期-数学.pdf"
+    },
+    "kyoto-r6-chu": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和6年度 中期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2024/04/令和6年度-中期-数学.pdf"
+    },
+    "kyoto-r6-zen": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和6年度 前期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2024/04/令和6年度-前期-数学.pdf"
+    },
+    "kyoto-r8-chu": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和8年度 中期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2022/12/中期-数学.pdf"
+    },
+    "kyoto-r8-zen": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和8年度 前期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2022/12/前期-数学.pdf"
+    },
+    "kyotsu-r6-hon-1A": {
+      "name": "大学入学共通テスト 令和6年度 本試験 数学Ⅰ・数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004685.pdf"
+    },
+    "kyotsu-r6-hon-2B": {
+      "name": "大学入学共通テスト 令和6年度 本試験 数学Ⅱ・数学B",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004690.pdf"
+    },
+    "kyotsu-r6-tui-1A": {
+      "name": "大学入学共通テスト 令和6年度 追・再試験 数学Ⅰ・数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004730.pdf"
+    },
+    "kyotsu-r6-tui-2B": {
+      "name": "大学入学共通テスト 令和6年度 追・再試験 数学Ⅱ・数学B",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004732.pdf"
+    },
+    "kyotsu-r7-hon-1A": {
+      "name": "大学入学共通テスト 令和7年度 本試験 数学Ⅰ，数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005956.pdf"
+    },
+    "kyotsu-r7-hon-2BC": {
+      "name": "大学入学共通テスト 令和7年度 本試験 数学Ⅱ，数学B，数学C",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005945.pdf"
+    },
+    "kyotsu-r7-tui-1A-old": {
+      "name": "大学入学共通テスト 令和7年度 追・再試験 旧数学Ⅰ・旧数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005998.pdf"
+    },
+    "kyotsu-r7-tui-2BC": {
+      "name": "大学入学共通テスト 令和7年度 追・再試験 数学Ⅱ，数学B，数学C",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005985.pdf"
+    },
+    "kyotsu-r8-hon-1A": {
+      "name": "大学入学共通テスト 令和8年度 本試験 数学Ⅰ，数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017544.pdf"
+    },
+    "kyotsu-r8-hon-2BC": {
+      "name": "大学入学共通テスト 令和8年度 本試験 数学Ⅱ，数学B，数学C",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017550.pdf"
+    },
+    "kyotsu-r8-tui-1A": {
+      "name": "大学入学共通テスト 令和8年度 追・再試験 数学Ⅰ，数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017583.pdf"
+    },
+    "kyotsu-r8-tui-2BC": {
+      "name": "大学入学共通テスト 令和8年度 追・再試験 数学Ⅱ，数学B，数学C",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017584.pdf"
+    },
+    "mie-r5-ko": {
+      "name": "三重県県立高等学校入学者選抜 学力検査 数学（令和5年度 後期）",
+      "url": "https://www.pref.mie.lg.jp/common/content/001065011.pdf"
+    },
+    "mie-r5-zen": {
+      "name": "三重県県立高等学校入学者選抜 学力検査 数学（令和5年度 前期）",
+      "url": "https://www.pref.mie.lg.jp/common/content/001058498.pdf"
+    },
+    "mie-r6-ko": {
+      "name": "三重県県立高等学校入学者選抜 学力検査 数学（令和6年度 後期）",
+      "url": "https://www.pref.mie.lg.jp/common/content/001125160.pdf"
+    },
+    "mie-r6-zen": {
+      "name": "三重県県立高等学校入学者選抜 学力検査 数学（令和6年度 前期）",
+      "url": "https://www.pref.mie.lg.jp/common/content/001118676.pdf"
+    },
+    "mie-r7-ko": {
+      "name": "三重県県立高等学校入学者選抜 学力検査 数学（令和7年度 後期）",
+      "url": "https://www.pref.mie.lg.jp/common/content/001184811.pdf"
+    },
+    "mie-r7-zen": {
+      "name": "三重県県立高等学校入学者選抜 学力検査 数学（令和7年度 前期）",
+      "url": "https://www.pref.mie.lg.jp/common/content/001177886.pdf"
+    },
+    "nagano-r4": {
+      "name": "長野県公立高等学校入学者選抜 学力検査 数学（令和4年度）",
+      "url": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2022suugaku.pdf"
+    },
+    "nagano-r5": {
+      "name": "長野県公立高等学校入学者選抜 学力検査 数学（令和5年度）",
+      "url": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2023suugaku.pdf"
+    },
+    "nagano-r6": {
+      "name": "長野県公立高等学校入学者選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2024suugaku.pdf"
+    },
+    "nagano-r7": {
+      "name": "長野県公立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/suugaku.pdf"
+    },
+    "nagano-r8": {
+      "name": "長野県公立高等学校入学者選抜 学力検査 数学（令和8年度）",
+      "url": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/r8suugaku.pdf"
+    },
+    "nu-a1-25": {
+      "name": "日本大学 一般選抜 A個別方式 第1期 数学（2025年度）",
+      "url": "https://www.mascat.nihon-u.ac.jp/data/pdf/entrance_exam/2025/a1_suugaku_q.pdf"
+    },
+    "nu-a1-26": {
+      "name": "日本大学 一般選抜 A個別方式 第1期 数学（2026年度）",
+      "url": "https://www.mascat.nihon-u.ac.jp/data/pdf/entrance_exam/2026/a1_suugaku_q.pdf"
+    },
+    "nu-a2-25": {
+      "name": "日本大学 一般選抜 A個別方式 第2期 数学（2025年度）",
+      "url": "https://www.mascat.nihon-u.ac.jp/data/pdf/entrance_exam/2025/a2_suugaku_q.pdf"
+    },
+    "nu-a2-26": {
+      "name": "日本大学 一般選抜 A個別方式 第2期 数学（2026年度）",
+      "url": "https://www.mascat.nihon-u.ac.jp/data/pdf/entrance_exam/2026/a2_suugaku_q.pdf"
+    },
+    "saga-2025": {
+      "name": "佐賀大学 一般選抜 理系数学（2025年度）",
+      "url": "https://www.sao.saga-u.ac.jp/PDF/exam/2025KRISU.pdf"
+    },
+    "shizuoka-r6": {
+      "name": "静岡県公立高等学校入学者選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/054/127/r6suugaku.pdf"
+    },
+    "shizuoka-r7": {
+      "name": "静岡県公立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/063/460/r7suugaku.pdf"
+    },
+    "shizuoka-r8": {
+      "name": "静岡県公立高等学校入学者選抜 学力検査 数学（令和8年度）",
+      "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/072/279/8math.pdf"
+    },
+    "tokyo-r2": {
+      "name": "東京都立高等学校入学者選抜 学力検査 数学（令和2年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/2s_kensa"
+    },
+    "tokyo-r3": {
+      "name": "東京都立高等学校入学者選抜 学力検査 数学（令和3年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/3s_kensa"
+    },
+    "tokyo-r4": {
+      "name": "東京都立高等学校入学者選抜 学力検査 数学（令和4年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/02_mondai"
+    },
+    "tokyo-r5": {
+      "name": "東京都立高等学校入学者選抜 学力検査 数学（令和5年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/math_mondai"
+    },
+    "tokyo-r6": {
+      "name": "東京都立高等学校入学者選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/math_mondai_2"
+    },
+    "tokyo-r7": {
+      "name": "東京都立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/yu20250221_su002"
+    },
+    "tokyo-r8": {
+      "name": "東京都立高等学校入学者選抜 学力検査 数学（令和8年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/nyu20260221_su102"
+    },
+    "tokyo2-r2": {
+      "name": "東京都立高等学校入学者選抜 第二次募集・分割後期募集 数学（令和2年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/02_s_2"
+    },
+    "tokyo2-r3": {
+      "name": "東京都立高等学校入学者選抜 第二次募集・分割後期募集 数学（令和3年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/02_s_3"
+    },
+    "tokyo2-r4": {
+      "name": "東京都立高等学校入学者選抜 第二次募集・分割後期募集 数学（令和4年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/02_s_4"
+    },
+    "tokyo2-r5": {
+      "name": "東京都立高等学校入学者選抜 第二次募集・分割後期募集 数学（令和5年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/02_math"
+    },
+    "tokyo2-r6": {
+      "name": "東京都立高等学校入学者選抜 第二次募集・分割後期募集 数学（令和6年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/2nd_2024_math_2"
+    },
+    "tokyo2-r7": {
+      "name": "東京都立高等学校入学者選抜 第二次募集・分割後期募集 数学（令和7年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/2_suugaku_mondai"
+    },
+    "tokyo2-r8": {
+      "name": "東京都立高等学校入学者選抜 第二次募集・分割後期募集 数学（令和8年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/r8_2_suugaku_02"
+    },
+    "uec-2024-kou": {
+      "name": "電気通信大学 一般選抜 後期日程 数学（2024年度）",
+      "url": "https://www.uec.ac.jp/education/undergraduate/admission/pdf/2024kou-a.pdf"
+    },
+    "uec-2024-zen": {
+      "name": "電気通信大学 一般選抜 前期日程 数学（2024年度）",
+      "url": "https://www.uec.ac.jp/education/undergraduate/admission/pdf/2024zen-a.pdf"
+    },
+    "uec-2025-kou": {
+      "name": "電気通信大学 一般選抜 後期日程 数学（2025年度）",
+      "url": "https://www.uec.ac.jp/education/undergraduate/admission/pdf/2025kou-a.pdf"
+    },
+    "uec-2025-zen": {
+      "name": "電気通信大学 一般選抜 前期日程 数学（2025年度）",
+      "url": "https://www.uec.ac.jp/education/undergraduate/admission/pdf/2025zen-a.pdf"
+    },
+    "uec-2026-kou": {
+      "name": "電気通信大学 一般選抜 後期日程 数学（2026年度）",
+      "url": "https://www.uec.ac.jp/education/undergraduate/admission/pdf/2026kou-a.pdf"
+    },
+    "uec-2026-zen": {
+      "name": "電気通信大学 一般選抜 前期日程 数学（2026年度）",
+      "url": "https://www.uec.ac.jp/education/undergraduate/admission/pdf/2026zen-a.pdf"
+    },
+    "wakayama-h22": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（平成22年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00153706_d/fil/sugaku_mondai.pdf"
+    },
+    "wakayama-h23": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（平成23年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00153687_d/fil/sugaku_mondai.pdf"
+    },
+    "wakayama-h25": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（平成25年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00153679_d/fil/sugaku_mondai.pdf"
+    },
+    "wakayama-h26": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（平成26年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00153634_d/fil/26sugaku_mondai.pdf"
+    },
+    "wakayama-h29": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（平成29年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00153624_d/fil/29sugaku_mondai.pdf"
+    },
+    "wakayama-h31": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（平成31年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00201027_d/fil/h31sugaku_mondai.pdf"
+    },
+    "wakayama-r2": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和2年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00203604_d/fil/r02sugaku_mondai.pdf"
+    },
+    "wakayama-r3": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和3年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00206803_d/fil/r03sugaku_mondai.pdf"
+    },
+    "wakayama-r4": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和4年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00209910_d/fil/07_R4suugaku_mon.pdf"
+    },
+    "wakayama-r5": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和5年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00212812_d/fil/21R5suugaku_monf.pdf"
+    },
+    "wakayama-r6": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00216307_d/fil/R6_suugaku_mon.pdf"
+    },
+    "wakayama-r7": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00219722_d/fil/R7_suugaku_mon.pdf"
+    },
+    "wakayama-r8": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和8年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00221870_d/fil/R8_suugaku_mon.pdf"
+    },
+    "yamanashi-r4": {
+      "name": "山梨大学 一般選抜 前期日程 数学Ⅰ・A・Ⅱ・B・Ⅲ（令和4年度）",
+      "url": "https://www.yamanashi.ac.jp/wp-content/uploads/2016/01/R04_ippana_Math3.pdf"
+    },
+    "yamanashi-r5": {
+      "name": "山梨大学 一般選抜 前期日程 数学Ⅰ・A・Ⅱ・B・Ⅲ（令和5年度）",
+      "url": "https://www.yamanashi.ac.jp/wp-content/uploads/2016/01/R05_ippana_Math3.pdf"
+    },
+    "yamanashi-r6": {
+      "name": "山梨大学 一般選抜 前期日程 数学Ⅰ・A・Ⅱ・B・Ⅲ（令和6年度）",
+      "url": "https://www.yamanashi.ac.jp/wp-content/uploads/2016/01/R06_ippana_Math3.pdf"
+    },
+    "yamanashi-r7": {
+      "name": "山梨大学 一般選抜 前期日程 数学Ⅰ・A・Ⅱ・B・Ⅲ（令和7年度）",
+      "url": "https://www.yamanashi.ac.jp/wp-content/uploads/2016/01/R07_ippana_Math3.pdf"
+    }
+  },
+  "problems": {
+    "mc-pn-01": {
+      "exam": "tokyo-r2",
+      "part": "〔問1〕"
+    },
+    "mc-pn-02": {
+      "exam": "tokyo-r3",
+      "part": "〔問1〕"
+    },
+    "mc-pn-03": {
+      "exam": "tokyo-r4",
+      "part": "〔問1〕"
+    },
+    "mc-pn-04": {
+      "exam": "tokyo-r5",
+      "part": "〔問1〕"
+    },
+    "mc-pn-05": {
+      "exam": "tokyo-r6",
+      "part": "〔問1〕"
+    },
+    "mc-pn-06": {
+      "exam": "tokyo-r7",
+      "part": "〔問1〕"
+    },
+    "mc-pn-07": {
+      "exam": "tokyo-r8",
+      "part": "〔問1〕"
+    },
+    "mc-pn-08": {
+      "exam": "tokyo2-r2",
+      "part": "〔問1〕"
+    },
+    "mc-pn-09": {
+      "exam": "tokyo2-r3",
+      "part": "〔問1〕"
+    },
+    "mc-pn-10": {
+      "exam": "tokyo2-r4",
+      "part": "〔問1〕"
+    },
+    "mc-pn-11": {
+      "exam": "tokyo2-r5",
+      "part": "〔問1〕"
+    },
+    "mc-pn-12": {
+      "exam": "tokyo2-r6",
+      "part": "〔問1〕"
+    },
+    "mc-pn-13": {
+      "exam": "tokyo2-r7",
+      "part": "〔問1〕"
+    },
+    "mc-pn-14": {
+      "exam": "tokyo2-r8",
+      "part": "〔問1〕"
+    },
+    "mc-pn-15": {
+      "exam": "kanagawa-r7",
+      "part": "問1(イ)"
+    },
+    "mc-pn-16": {
+      "exam": "kyoto-r5-zen",
+      "part": "1(1)"
+    },
+    "mc-pn-17": {
+      "exam": "kyoto-r8-chu",
+      "part": "1(1)"
+    },
+    "mc-pn-18": {
+      "exam": "kyoto-r6-zen",
+      "part": "1(1)"
+    },
+    "mc-pn-19": {
+      "exam": "mie-r7-zen",
+      "part": "1(1)"
+    },
+    "mc-pn-20": {
+      "exam": "wakayama-r6",
+      "part": "〔問1〕(2)"
+    },
+    "mc-expr1-01": {
+      "exam": "nagano-r7",
+      "part": "1(2)"
+    },
+    "mc-expr1-02": {
+      "exam": "nagano-r8",
+      "part": "1(2)"
+    },
+    "mc-expr1-03": {
+      "exam": "nagano-r8",
+      "part": "1(3)"
+    },
+    "mc-expr1-04": {
+      "exam": "nagano-r4",
+      "part": "1(2)"
+    },
+    "mc-expr1-05": {
+      "exam": "aomori-r8",
+      "part": "1(1)ウ"
+    },
+    "mc-expr1-06": {
+      "exam": "tokyo2-r3",
+      "part": "〔問2〕"
+    },
+    "mc-expr1-07": {
+      "exam": "tokyo2-r4",
+      "part": "〔問2〕"
+    },
+    "mc-expr1-08": {
+      "exam": "kyoto-r6-zen",
+      "part": "1(2)"
+    },
+    "mc-expr1-09": {
+      "exam": "kyoto-r8-chu",
+      "part": "1(2)"
+    },
+    "mc-expr1-10": {
+      "exam": "kyoto-r4-chu",
+      "part": "1(2)"
+    },
+    "mc-expr1-11": {
+      "exam": "mie-r7-zen",
+      "part": "1(2)"
+    },
+    "mc-expr1-12": {
+      "exam": "mie-r7-ko",
+      "part": "1(2)"
+    },
+    "mc-expr1-13": {
+      "exam": "mie-r5-zen",
+      "part": "1(2)"
+    },
+    "mc-expr1-14": {
+      "exam": "mie-r6-ko",
+      "part": "1(2)"
+    },
+    "mc-expr1-15": {
+      "exam": "mie-r6-zen",
+      "part": "1(2)"
+    },
+    "mc-expr1-16": {
+      "exam": "wakayama-h25",
+      "part": "〔問1〕(3)"
+    },
+    "mc-expr1-17": {
+      "exam": "akita-r7",
+      "part": "1(3)"
+    },
+    "mc-expr1-18": {
+      "exam": "kanagawa-r6",
+      "part": "問2(エ)"
+    },
+    "mc-expr1-19": {
+      "exam": "nagano-r5",
+      "part": "1(5)"
+    },
+    "mc-expr1-20": {
+      "exam": "aomori-r7",
+      "part": "1(2)"
+    },
+    "mc-eq1-01": {
+      "exam": "tokyo-r2",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-02": {
+      "exam": "tokyo-r3",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-03": {
+      "exam": "tokyo-r4",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-04": {
+      "exam": "tokyo-r5",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-05": {
+      "exam": "tokyo-r6",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-06": {
+      "exam": "tokyo-r7",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-07": {
+      "exam": "tokyo-r8",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-08": {
+      "exam": "tokyo2-r2",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-09": {
+      "exam": "tokyo2-r3",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-10": {
+      "exam": "tokyo2-r4",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-11": {
+      "exam": "tokyo2-r5",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-12": {
+      "exam": "tokyo2-r6",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-13": {
+      "exam": "tokyo2-r7",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-14": {
+      "exam": "tokyo2-r8",
+      "part": "〔問4〕"
+    },
+    "mc-eq1-15": {
+      "exam": "akita-r6",
+      "part": "1(6)"
+    },
+    "mc-eq1-16": {
+      "exam": "akita-r5",
+      "part": "1(6)"
+    },
+    "mc-eq1-17": {
+      "exam": "kyoto-r4-chu",
+      "part": "1(4)"
+    },
+    "mc-eq1-18": {
+      "exam": "mie-r7-ko",
+      "part": "1(4)"
+    },
+    "mc-eq1-19": {
+      "exam": "nagano-r6",
+      "part": "1(6)"
+    },
+    "mc-eq1-20": {
+      "exam": "mie-r7-zen",
+      "part": "1(8)"
+    },
+    "mc-calc2-01": {
+      "exam": "tokyo-r2",
+      "part": "〔問2〕"
+    },
+    "mc-calc2-02": {
+      "exam": "tokyo-r3",
+      "part": "〔問2〕"
+    },
+    "mc-calc2-03": {
+      "exam": "tokyo-r6",
+      "part": "〔問2〕"
+    },
+    "mc-calc2-04": {
+      "exam": "tokyo-r7",
+      "part": "〔問2〕"
+    },
+    "mc-calc2-05": {
+      "exam": "tokyo2-r8",
+      "part": "〔問2〕"
+    },
+    "mc-calc2-06": {
+      "exam": "tokyo2-r7",
+      "part": "〔問2〕"
+    },
+    "mc-calc2-07": {
+      "exam": "kanagawa-r6t",
+      "part": "問1(ウ)"
+    },
+    "mc-calc2-08": {
+      "exam": "kanagawa-r7",
+      "part": "問1(ウ)"
+    },
+    "mc-calc2-09": {
+      "exam": "kanagawa-r8",
+      "part": "問1(エ)"
+    },
+    "mc-calc2-10": {
+      "exam": "kyoto-r4-zen",
+      "part": "1(2)"
+    },
+    "mc-calc2-11": {
+      "exam": "kyoto-r6-zen",
+      "part": "1(3)"
+    },
+    "mc-calc2-12": {
+      "exam": "kyoto-r8-zen",
+      "part": "1(2)"
+    },
+    "mc-calc2-13": {
+      "exam": "shizuoka-r6",
+      "part": "1(1)イ"
+    },
+    "mc-calc2-14": {
+      "exam": "shizuoka-r7",
+      "part": "1(1)イ"
+    },
+    "mc-calc2-15": {
+      "exam": "akita-r7",
+      "part": "1(4)"
+    },
+    "mc-calc2-16": {
+      "exam": "mie-r7-zen",
+      "part": "1(3)"
+    },
+    "mc-calc2-17": {
+      "exam": "fukuoka-r7",
+      "part": "1(3)"
+    },
+    "mc-calc2-18": {
+      "exam": "akita-r6",
+      "part": "1(4)"
+    },
+    "mc-calc2-19": {
+      "exam": "aomori-r7",
+      "part": "1(1)ウ"
+    },
+    "mc-calc2-20": {
+      "exam": "aomori-r6",
+      "part": "1(1)エ"
+    },
+    "mc-simul-01": {
+      "exam": "tokyo-r2",
+      "part": "〔問5〕"
+    },
+    "mc-simul-02": {
+      "exam": "tokyo-r3",
+      "part": "〔問5〕"
+    },
+    "mc-simul-03": {
+      "exam": "tokyo-r4",
+      "part": "〔問5〕"
+    },
+    "mc-simul-04": {
+      "exam": "tokyo-r5",
+      "part": "〔問5〕"
+    },
+    "mc-simul-05": {
+      "exam": "tokyo-r6",
+      "part": "〔問5〕"
+    },
+    "mc-simul-06": {
+      "exam": "tokyo-r7",
+      "part": "〔問5〕"
+    },
+    "mc-simul-07": {
+      "exam": "tokyo-r8",
+      "part": "〔問5〕"
+    },
+    "mc-simul-08": {
+      "exam": "tokyo2-r2",
+      "part": "〔問5〕"
+    },
+    "mc-simul-09": {
+      "exam": "tokyo2-r3",
+      "part": "〔問5〕"
+    },
+    "mc-simul-10": {
+      "exam": "tokyo2-r4",
+      "part": "〔問5〕"
+    },
+    "mc-simul-11": {
+      "exam": "tokyo2-r5",
+      "part": "〔問5〕"
+    },
+    "mc-simul-12": {
+      "exam": "tokyo2-r6",
+      "part": "〔問5〕"
+    },
+    "mc-simul-13": {
+      "exam": "tokyo2-r7",
+      "part": "〔問5〕"
+    },
+    "mc-simul-14": {
+      "exam": "tokyo2-r8",
+      "part": "〔問5〕"
+    },
+    "mc-simul-15": {
+      "exam": "kanagawa-r6",
+      "part": "問2(ア)"
+    },
+    "mc-simul-16": {
+      "exam": "kanagawa-r7t",
+      "part": "問2(ア)"
+    },
+    "mc-simul-17": {
+      "exam": "kanagawa-r8",
+      "part": "問2(ア)"
+    },
+    "mc-simul-18": {
+      "exam": "kyoto-r3-zen",
+      "part": "1(5)"
+    },
+    "mc-simul-19": {
+      "exam": "kyoto-r8-zen",
+      "part": "1(4)"
+    },
+    "mc-simul-20": {
+      "exam": "kyoto-r5-zen",
+      "part": "1(4)"
+    },
+    "mc-expand-01": {
+      "exam": "kanagawa-r6",
+      "part": "問1(オ)"
+    },
+    "mc-expand-02": {
+      "exam": "kanagawa-r7t",
+      "part": "問1(オ)"
+    },
+    "mc-expand-03": {
+      "exam": "kyoto-r3-zen",
+      "part": "1(3)"
+    },
+    "mc-expand-04": {
+      "exam": "kyoto-r5-zen",
+      "part": "1(6)"
+    },
+    "mc-expand-05": {
+      "exam": "shizuoka-r6",
+      "part": "1(2)"
+    },
+    "mc-expand-06": {
+      "exam": "shizuoka-r8",
+      "part": "1(2)"
+    },
+    "mc-expand-07": {
+      "exam": "aomori-r6",
+      "part": "1(4)"
+    },
+    "mc-expand-08": {
+      "exam": "wakayama-r2",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-09": {
+      "exam": "wakayama-r3",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-10": {
+      "exam": "wakayama-r4",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-11": {
+      "exam": "wakayama-r5",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-12": {
+      "exam": "wakayama-r6",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-13": {
+      "exam": "wakayama-r7",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-14": {
+      "exam": "wakayama-r8",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-15": {
+      "exam": "wakayama-h23",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-16": {
+      "exam": "wakayama-h25",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-17": {
+      "exam": "wakayama-h26",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-18": {
+      "exam": "wakayama-h29",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-19": {
+      "exam": "wakayama-h31",
+      "part": "〔問1〕(5)"
+    },
+    "mc-expand-20": {
+      "exam": "wakayama-h22",
+      "part": "〔問1〕(5)"
+    },
+    "mc-factor-01": {
+      "exam": "kanagawa-r6t",
+      "part": "問2(ア)"
+    },
+    "mc-factor-02": {
+      "exam": "kanagawa-r7",
+      "part": "問2(ア)"
+    },
+    "mc-factor-03": {
+      "exam": "fukuoka-r7",
+      "part": "1(5)"
+    },
+    "mc-factor-04": {
+      "exam": "nagano-r6",
+      "part": "1(4)"
+    },
+    "mc-factor-05": {
+      "exam": "nagano-r5",
+      "part": "1(4)"
+    },
+    "mc-factor-06": {
+      "exam": "akita-r7",
+      "part": "1(8)"
+    },
+    "mc-factor-07": {
+      "exam": "kyoto-r4-zen",
+      "part": "1(6)"
+    },
+    "mc-factor-08": {
+      "exam": "kyoto-r5-chu",
+      "part": "1(5)"
+    },
+    "mc-factor-09": {
+      "exam": "kyoto-r6-chu",
+      "part": "1(4)"
+    },
+    "mc-factor-10": {
+      "exam": "kyoto-r8-chu",
+      "part": "1(5)"
+    },
+    "mc-factor-11": {
+      "exam": "kyoto-r8-zen",
+      "part": "1(6)"
+    },
+    "mc-factor-12": {
+      "exam": "shizuoka-r7",
+      "part": "1(2)"
+    },
+    "mc-factor-13": {
+      "exam": "wakayama-r2",
+      "part": "〔問2〕"
+    },
+    "mc-factor-14": {
+      "exam": "wakayama-r5",
+      "part": "〔問2〕"
+    },
+    "mc-factor-15": {
+      "exam": "wakayama-h23",
+      "part": "〔問2〕"
+    },
+    "mc-factor-16": {
+      "exam": "wakayama-h29",
+      "part": "〔問2〕"
+    },
+    "mc-factor-17": {
+      "exam": "mie-r7-ko",
+      "part": "1(5)"
+    },
+    "mc-factor-18": {
+      "exam": "mie-r5-ko",
+      "part": "1(4)"
+    },
+    "mc-factor-19": {
+      "exam": "mie-r6-ko",
+      "part": "1(5)"
+    },
+    "mc-factor-20": {
+      "exam": "akita-r6",
+      "part": "1(10)"
+    },
+    "mc-sqrt-01": {
+      "exam": "tokyo-r2",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-02": {
+      "exam": "tokyo-r3",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-03": {
+      "exam": "tokyo-r4",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-04": {
+      "exam": "tokyo-r5",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-05": {
+      "exam": "tokyo-r6",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-06": {
+      "exam": "tokyo-r7",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-07": {
+      "exam": "tokyo-r8",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-08": {
+      "exam": "tokyo2-r2",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-09": {
+      "exam": "tokyo2-r3",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-10": {
+      "exam": "tokyo2-r4",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-11": {
+      "exam": "tokyo2-r5",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-12": {
+      "exam": "tokyo2-r6",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-13": {
+      "exam": "tokyo2-r7",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-14": {
+      "exam": "tokyo2-r8",
+      "part": "〔問3〕"
+    },
+    "mc-sqrt-15": {
+      "exam": "kanagawa-r6",
+      "part": "問1(エ)"
+    },
+    "mc-sqrt-16": {
+      "exam": "kanagawa-r6t",
+      "part": "問1(オ)"
+    },
+    "mc-sqrt-17": {
+      "exam": "kanagawa-r7",
+      "part": "問1(オ)"
+    },
+    "mc-sqrt-18": {
+      "exam": "kanagawa-r7t",
+      "part": "問1(エ)"
+    },
+    "mc-sqrt-19": {
+      "exam": "kanagawa-r8",
+      "part": "問1(オ)"
+    },
+    "mc-sqrt-20": {
+      "exam": "kyoto-r5-zen",
+      "part": "1(3)"
+    },
+    "mc-eq2-01": {
+      "exam": "tokyo-r2",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-02": {
+      "exam": "tokyo-r3",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-03": {
+      "exam": "tokyo-r4",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-04": {
+      "exam": "tokyo-r5",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-05": {
+      "exam": "tokyo-r6",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-06": {
+      "exam": "tokyo-r7",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-07": {
+      "exam": "tokyo-r8",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-08": {
+      "exam": "tokyo2-r2",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-09": {
+      "exam": "tokyo2-r3",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-10": {
+      "exam": "tokyo2-r4",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-11": {
+      "exam": "tokyo2-r5",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-12": {
+      "exam": "tokyo2-r6",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-13": {
+      "exam": "tokyo2-r7",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-14": {
+      "exam": "tokyo2-r8",
+      "part": "〔問6〕"
+    },
+    "mc-eq2-15": {
+      "exam": "kanagawa-r7",
+      "part": "問2(イ)"
+    },
+    "mc-eq2-16": {
+      "exam": "kanagawa-r6",
+      "part": "問2(イ)"
+    },
+    "mc-eq2-17": {
+      "exam": "kyoto-r5-zen",
+      "part": "1(7)"
+    },
+    "mc-eq2-18": {
+      "exam": "shizuoka-r6",
+      "part": "1(3)"
+    },
+    "mc-eq2-19": {
+      "exam": "mie-r5-zen",
+      "part": "1(5)"
+    },
+    "mc-eq2-20": {
+      "exam": "aomori-r8",
+      "part": "1(4)"
+    },
+    "mc-realexpr-01": {
+      "exam": "nu-a1-25",
+      "part": "1 問1"
+    },
+    "mc-realexpr-02": {
+      "exam": "nu-a2-25",
+      "part": "1 問1"
+    },
+    "mc-realexpr-03": {
+      "exam": "nu-a2-25",
+      "part": "1 問2"
+    },
+    "mc-realexpr-04": {
+      "exam": "nu-a1-26",
+      "part": "1 問1"
+    },
+    "mc-realexpr-05": {
+      "exam": "nu-a1-26",
+      "part": "1 問2"
+    },
+    "mc-realexpr-06": {
+      "exam": "cit-26-01-2",
+      "part": "[1](1)"
+    },
+    "mc-realexpr-07": {
+      "exam": "cit-26-01-2",
+      "part": "[1](1)"
+    },
+    "mc-realexpr-08": {
+      "exam": "cit-26-02-2",
+      "part": "[1](1)"
+    },
+    "mc-realexpr-09": {
+      "exam": "cit-25-01-2",
+      "part": "[1](3)"
+    },
+    "mc-realexpr-10": {
+      "exam": "cit-25-02-2",
+      "part": "[1](1)"
+    },
+    "mc-realexpr-11": {
+      "exam": "kyotsu-r6-hon-1A",
+      "part": "第1問〔1〕"
+    },
+    "mc-realexpr-12": {
+      "exam": "kyotsu-r6-hon-1A",
+      "part": "第1問〔1〕"
+    },
+    "mc-realexpr-13": {
+      "exam": "kyotsu-r6-tui-1A",
+      "part": "第1問〔1〕"
+    },
+    "mc-realexpr-14": {
+      "exam": "kyotsu-r6-tui-1A",
+      "part": "第1問〔1〕"
+    },
+    "mc-realexpr-15": {
+      "exam": "kyotsu-r6-tui-1A",
+      "part": "第1問〔1〕"
+    },
+    "mc-realexpr-16": {
+      "exam": "kyotsu-r7-hon-1A",
+      "part": "第1問〔1〕"
+    },
+    "mc-realexpr-17": {
+      "exam": "kyotsu-r7-hon-1A",
+      "part": "第1問〔1〕"
+    },
+    "mc-realexpr-18": {
+      "exam": "kyotsu-r8-tui-1A",
+      "part": "第1問〔1〕"
+    },
+    "mc-realexpr-19": {
+      "exam": "kyotsu-r8-tui-1A",
+      "part": "第1問〔1〕"
+    },
+    "mc-realexpr-20": {
+      "exam": "kyotsu-r7-tui-1A-old",
+      "part": "第1問〔1〕"
+    },
+    "mc-qfn-01": {
+      "exam": "nu-a1-25",
+      "part": "1 問3"
+    },
+    "mc-qfn-02": {
+      "exam": "nu-a1-25",
+      "part": "1 問3"
+    },
+    "mc-qfn-03": {
+      "exam": "nu-a2-25",
+      "part": "1 問3"
+    },
+    "mc-qfn-04": {
+      "exam": "nu-a2-25",
+      "part": "1 問4"
+    },
+    "mc-qfn-05": {
+      "exam": "nu-a1-26",
+      "part": "1 問3"
+    },
+    "mc-qfn-06": {
+      "exam": "nu-a2-26",
+      "part": "1 問1"
+    },
+    "mc-qfn-07": {
+      "exam": "nu-a2-26",
+      "part": "1 問2"
+    },
+    "mc-qfn-08": {
+      "exam": "cit-26-01-2",
+      "part": "[1](2)"
+    },
+    "mc-qfn-09": {
+      "exam": "cit-26-01-2",
+      "part": "[1](2)"
+    },
+    "mc-qfn-10": {
+      "exam": "cit-26-02-2",
+      "part": "[1](2)"
+    },
+    "mc-qfn-11": {
+      "exam": "cit-25-01-2",
+      "part": "[1](1)"
+    },
+    "mc-qfn-12": {
+      "exam": "cit-25-02-2",
+      "part": "[1](2)"
+    },
+    "mc-qfn-13": {
+      "exam": "cit-25-02-2",
+      "part": "[1](2)"
+    },
+    "mc-qfn-14": {
+      "exam": "kyotsu-r8-hon-1A",
+      "part": "第2問〔1〕"
+    },
+    "mc-qfn-15": {
+      "exam": "kyotsu-r6-tui-1A",
+      "part": "第2問〔1〕"
+    },
+    "mc-qfn-16": {
+      "exam": "kyotsu-r6-tui-1A",
+      "part": "第2問〔1〕"
+    },
+    "mc-qfn-17": {
+      "exam": "kyotsu-r7-tui-1A-old",
+      "part": "第2問〔1〕"
+    },
+    "mc-qfn-18": {
+      "exam": "kyotsu-r7-tui-1A-old",
+      "part": "第2問〔1〕"
+    },
+    "mc-qfn-19": {
+      "exam": "kyotsu-r8-tui-1A",
+      "part": "第2問〔1〕"
+    },
+    "mc-qfn-20": {
+      "exam": "yamanashi-r7",
+      "part": "[1](2)"
+    },
+    "mc-trig-01": {
+      "exam": "nu-a1-25",
+      "part": "1 問4"
+    },
+    "mc-trig-02": {
+      "exam": "nu-a1-25",
+      "part": "1 問4"
+    },
+    "mc-trig-03": {
+      "exam": "nu-a2-25",
+      "part": "1 問5"
+    },
+    "mc-trig-04": {
+      "exam": "nu-a2-25",
+      "part": "1 問5"
+    },
+    "mc-trig-05": {
+      "exam": "nu-a1-26",
+      "part": "1 問4"
+    },
+    "mc-trig-06": {
+      "exam": "nu-a2-26",
+      "part": "1 問3"
+    },
+    "mc-trig-07": {
+      "exam": "nu-a1-25",
+      "part": "3"
+    },
+    "mc-trig-08": {
+      "exam": "nu-a1-25",
+      "part": "3"
+    },
+    "mc-trig-09": {
+      "exam": "nu-a1-25",
+      "part": "3"
+    },
+    "mc-trig-10": {
+      "exam": "nu-a1-25",
+      "part": "3"
+    },
+    "mc-trig-11": {
+      "exam": "nu-a1-26",
+      "part": "3"
+    },
+    "mc-trig-12": {
+      "exam": "nu-a1-26",
+      "part": "3"
+    },
+    "mc-trig-13": {
+      "exam": "nu-a2-26",
+      "part": "3"
+    },
+    "mc-trig-14": {
+      "exam": "nu-a2-26",
+      "part": "3"
+    },
+    "mc-trig-15": {
+      "exam": "nu-a2-26",
+      "part": "3"
+    },
+    "mc-trig-16": {
+      "exam": "nu-a2-26",
+      "part": "3"
+    },
+    "mc-trig-17": {
+      "exam": "cit-26-02-2",
+      "part": "[4](1)"
+    },
+    "mc-trig-18": {
+      "exam": "kyotsu-r8-tui-1A",
+      "part": "第1問〔2〕"
+    },
+    "mc-trig-19": {
+      "exam": "kyotsu-r8-tui-1A",
+      "part": "第1問〔2〕"
+    },
+    "mc-trig-20": {
+      "exam": "kyotsu-r8-tui-1A",
+      "part": "第1問〔2〕"
+    },
+    "mc-complex-01": {
+      "exam": "nu-a1-25",
+      "part": "2 問1"
+    },
+    "mc-complex-02": {
+      "exam": "nu-a1-25",
+      "part": "2 問1"
+    },
+    "mc-complex-03": {
+      "exam": "nu-a2-25",
+      "part": "2 問1"
+    },
+    "mc-complex-04": {
+      "exam": "nu-a2-25",
+      "part": "2 問1"
+    },
+    "mc-complex-05": {
+      "exam": "nu-a2-25",
+      "part": "2 問2"
+    },
+    "mc-complex-06": {
+      "exam": "nu-a1-26",
+      "part": "2 問1"
+    },
+    "mc-complex-07": {
+      "exam": "nu-a1-26",
+      "part": "2 問1"
+    },
+    "mc-complex-08": {
+      "exam": "nu-a2-26",
+      "part": "2 問1"
+    },
+    "mc-complex-09": {
+      "exam": "nu-a2-26",
+      "part": "2 問1"
+    },
+    "mc-complex-10": {
+      "exam": "cit-26-02-2",
+      "part": "[2](2)"
+    },
+    "mc-complex-11": {
+      "exam": "cit-26-02-2",
+      "part": "[2](2)"
+    },
+    "mc-complex-12": {
+      "exam": "cit-25-01-2",
+      "part": "[2](3)"
+    },
+    "mc-complex-13": {
+      "exam": "cit-25-02-2",
+      "part": "[2](3)"
+    },
+    "mc-complex-14": {
+      "exam": "cit-25-02-2",
+      "part": "[2](3)"
+    },
+    "mc-complex-15": {
+      "exam": "chibau-r8",
+      "part": "問1(1)"
+    },
+    "mc-complex-16": {
+      "exam": "chibau-r7",
+      "part": "問1(1)"
+    },
+    "mc-complex-17": {
+      "exam": "chibau-r2",
+      "part": "問1(1)"
+    },
+    "mc-complex-18": {
+      "exam": "uec-2024-kou",
+      "part": "[5](iv)"
+    },
+    "mc-complex-19": {
+      "exam": "uec-2024-kou",
+      "part": "[5](v)"
+    },
+    "mc-complex-20": {
+      "exam": "nu-a2-25",
+      "part": "2 問2"
+    },
+    "mc-trigfn-01": {
+      "exam": "nu-a1-25",
+      "part": "2 問4"
+    },
+    "mc-trigfn-02": {
+      "exam": "nu-a2-25",
+      "part": "2 問4"
+    },
+    "mc-trigfn-03": {
+      "exam": "nu-a1-26",
+      "part": "2 問3"
+    },
+    "mc-trigfn-04": {
+      "exam": "nu-a1-26",
+      "part": "2 問3"
+    },
+    "mc-trigfn-05": {
+      "exam": "nu-a1-26",
+      "part": "2 問4"
+    },
+    "mc-trigfn-06": {
+      "exam": "nu-a1-26",
+      "part": "2 問4"
+    },
+    "mc-trigfn-07": {
+      "exam": "cit-26-01-2",
+      "part": "[3](1)"
+    },
+    "mc-trigfn-08": {
+      "exam": "cit-26-01-2",
+      "part": "[3](1)"
+    },
+    "mc-trigfn-09": {
+      "exam": "cit-26-02-2",
+      "part": "[3](1)"
+    },
+    "mc-trigfn-10": {
+      "exam": "cit-25-01-2",
+      "part": "[3](1)"
+    },
+    "mc-trigfn-11": {
+      "exam": "cit-25-01-2",
+      "part": "[3](1)"
+    },
+    "mc-trigfn-12": {
+      "exam": "cit-25-02-2",
+      "part": "[3](1)"
+    },
+    "mc-trigfn-13": {
+      "exam": "chibau-r8",
+      "part": "問1(2)"
+    },
+    "mc-trigfn-14": {
+      "exam": "chibau-r7",
+      "part": "問1(2)"
+    },
+    "mc-trigfn-15": {
+      "exam": "chibau-r2",
+      "part": "問1(3)"
+    },
+    "mc-trigfn-16": {
+      "exam": "chibau-r2",
+      "part": "問1(3)"
+    },
+    "mc-trigfn-17": {
+      "exam": "chibau-r2",
+      "part": "問1(3)"
+    },
+    "mc-trigfn-18": {
+      "exam": "uec-2025-zen",
+      "part": "[1](i)"
+    },
+    "mc-trigfn-19": {
+      "exam": "uec-2025-kou",
+      "part": "[1](i)"
+    },
+    "mc-trigfn-20": {
+      "exam": "nu-a2-25",
+      "part": "2 問4"
+    },
+    "mc-explog-01": {
+      "exam": "nu-a1-25",
+      "part": "2 問5"
+    },
+    "mc-explog-02": {
+      "exam": "nu-a2-25",
+      "part": "2 問5"
+    },
+    "mc-explog-03": {
+      "exam": "nu-a1-26",
+      "part": "2 問5"
+    },
+    "mc-explog-04": {
+      "exam": "nu-a2-26",
+      "part": "2 問5"
+    },
+    "mc-explog-05": {
+      "exam": "nu-a2-26",
+      "part": "2 問5"
+    },
+    "mc-explog-06": {
+      "exam": "cit-26-01-2",
+      "part": "[2](3)"
+    },
+    "mc-explog-07": {
+      "exam": "cit-26-01-2",
+      "part": "[2](3)"
+    },
+    "mc-explog-08": {
+      "exam": "cit-26-02-2",
+      "part": "[2](3)"
+    },
+    "mc-explog-09": {
+      "exam": "cit-25-01-2",
+      "part": "[2](4)"
+    },
+    "mc-explog-10": {
+      "exam": "cit-25-02-2",
+      "part": "[2](4)"
+    },
+    "mc-explog-11": {
+      "exam": "cit-25-02-2",
+      "part": "[2](4)"
+    },
+    "mc-explog-12": {
+      "exam": "chibau-r8",
+      "part": "問1(3)"
+    },
+    "mc-explog-13": {
+      "exam": "chibau-r7",
+      "part": "問1(3)"
+    },
+    "mc-explog-14": {
+      "exam": "chibau-r2",
+      "part": "問1(2)"
+    },
+    "mc-explog-15": {
+      "exam": "yamanashi-r5",
+      "part": "[1](1)"
+    },
+    "mc-explog-16": {
+      "exam": "yamanashi-r4",
+      "part": "[1](1)"
+    },
+    "mc-explog-17": {
+      "exam": "kyotsu-r6-hon-2B",
+      "part": "第1問〔1〕"
+    },
+    "mc-explog-18": {
+      "exam": "kyotsu-r6-hon-2B",
+      "part": "第1問〔1〕"
+    },
+    "mc-explog-19": {
+      "exam": "kyotsu-r6-tui-2B",
+      "part": "第1問〔1〕"
+    },
+    "mc-explog-20": {
+      "exam": "kyotsu-r6-tui-2B",
+      "part": "第1問〔1〕"
+    },
+    "mc-diff-01": {
+      "exam": "kyotsu-r6-hon-2B",
+      "part": "第2問(1)"
+    },
+    "mc-diff-02": {
+      "exam": "kyotsu-r6-tui-2B",
+      "part": "第2問(1)"
+    },
+    "mc-diff-03": {
+      "exam": "kyotsu-r6-tui-2B",
+      "part": "第2問(1)"
+    },
+    "mc-diff-04": {
+      "exam": "kyotsu-r6-tui-2B",
+      "part": "第2問(1)"
+    },
+    "mc-diff-05": {
+      "exam": "kyotsu-r6-tui-2B",
+      "part": "第2問(2)"
+    },
+    "mc-diff-06": {
+      "exam": "kyotsu-r7-hon-2BC",
+      "part": "第3問(1)"
+    },
+    "mc-diff-07": {
+      "exam": "kyotsu-r7-hon-2BC",
+      "part": "第3問(1)"
+    },
+    "mc-diff-08": {
+      "exam": "kyotsu-r8-hon-2BC",
+      "part": "第3問(1)"
+    },
+    "mc-diff-09": {
+      "exam": "kyotsu-r8-hon-2BC",
+      "part": "第3問(1)(iii)"
+    },
+    "mc-diff-10": {
+      "exam": "kyotsu-r8-tui-2BC",
+      "part": "第3問(1)"
+    },
+    "mc-diff-11": {
+      "exam": "kyotsu-r8-tui-2BC",
+      "part": "第3問(1)"
+    },
+    "mc-diff-12": {
+      "exam": "kyotsu-r8-tui-2BC",
+      "part": "第3問(1)"
+    },
+    "mc-diff-13": {
+      "exam": "nu-a1-25",
+      "part": "4 問1"
+    },
+    "mc-diff-14": {
+      "exam": "nu-a2-25",
+      "part": "4 問1"
+    },
+    "mc-diff-15": {
+      "exam": "nu-a1-26",
+      "part": "4 問1"
+    },
+    "mc-diff-16": {
+      "exam": "nu-a2-26",
+      "part": "4 問1・問2"
+    },
+    "mc-diff-17": {
+      "exam": "cit-26-01-2",
+      "part": "[5](1)"
+    },
+    "mc-diff-18": {
+      "exam": "cit-25-02-2",
+      "part": "[5](1)"
+    },
+    "mc-diff-19": {
+      "exam": "cit-26-02-2",
+      "part": "[5](1)"
+    },
+    "mc-diff-20": {
+      "exam": "chibau-r7",
+      "part": "問6(2)"
+    },
+    "mc-integ-01": {
+      "exam": "kyotsu-r6-hon-2B",
+      "part": "第2問(1)(ii)"
+    },
+    "mc-integ-02": {
+      "exam": "kyotsu-r6-hon-2B",
+      "part": "第2問(1)(ii)"
+    },
+    "mc-integ-03": {
+      "exam": "kyotsu-r6-hon-2B",
+      "part": "第2問(2)"
+    },
+    "mc-integ-04": {
+      "exam": "kyotsu-r6-tui-2B",
+      "part": "第2問(3)"
+    },
+    "mc-integ-05": {
+      "exam": "kyotsu-r6-tui-2B",
+      "part": "第2問(4)"
+    },
+    "mc-integ-06": {
+      "exam": "kyotsu-r7-tui-2BC",
+      "part": "第3問(2)(ii)"
+    },
+    "mc-integ-07": {
+      "exam": "kyotsu-r7-tui-2BC",
+      "part": "第3問(2)(ii)"
+    },
+    "mc-integ-08": {
+      "exam": "kyotsu-r8-hon-2BC",
+      "part": "第3問(1)(iii)"
+    },
+    "mc-integ-09": {
+      "exam": "kyotsu-r8-tui-2BC",
+      "part": "第3問(1)"
+    },
+    "mc-integ-10": {
+      "exam": "nu-a1-25",
+      "part": "4 問3"
+    },
+    "mc-integ-11": {
+      "exam": "nu-a2-25",
+      "part": "4 問3"
+    },
+    "mc-integ-12": {
+      "exam": "nu-a1-26",
+      "part": "4 問3"
+    },
+    "mc-integ-13": {
+      "exam": "nu-a2-26",
+      "part": "4 問3"
+    },
+    "mc-integ-14": {
+      "exam": "cit-25-01-2",
+      "part": "[5]"
+    },
+    "mc-integ-15": {
+      "exam": "cit-26-01-2",
+      "part": "[5](2)"
+    },
+    "mc-integ-16": {
+      "exam": "cit-25-02-2",
+      "part": "[5](2)"
+    },
+    "mc-integ-17": {
+      "exam": "cit-26-02-2",
+      "part": "[5](2)"
+    },
+    "mc-integ-18": {
+      "exam": "chibau-r2",
+      "part": "問5"
+    },
+    "mc-integ-19": {
+      "exam": "chibau-r7",
+      "part": "問6(1)"
+    },
+    "mc-integ-20": {
+      "exam": "kyotsu-r7-tui-2BC",
+      "part": "第3問(1)"
+    },
+    "mc-seq-01": {
+      "exam": "kyotsu-r6-hon-2B",
+      "part": "第4問(1)"
+    },
+    "mc-seq-02": {
+      "exam": "kyotsu-r6-hon-2B",
+      "part": "第4問(2)"
+    },
+    "mc-seq-03": {
+      "exam": "kyotsu-r7-hon-2BC",
+      "part": "第4問(1)"
+    },
+    "mc-seq-04": {
+      "exam": "kyotsu-r7-tui-2BC",
+      "part": "第4問(1)"
+    },
+    "mc-seq-05": {
+      "exam": "kyotsu-r8-hon-2BC",
+      "part": "第4問(1)"
+    },
+    "mc-seq-06": {
+      "exam": "kyotsu-r8-tui-2BC",
+      "part": "第4問(1)"
+    },
+    "mc-seq-07": {
+      "exam": "cit-26-01-2",
+      "part": "[3](3)"
+    },
+    "mc-seq-08": {
+      "exam": "cit-26-01-2",
+      "part": "[3](3)"
+    },
+    "mc-seq-09": {
+      "exam": "cit-26-02-2",
+      "part": "[3](3)"
+    },
+    "mc-seq-10": {
+      "exam": "cit-26-02-2",
+      "part": "[3](3)"
+    },
+    "mc-seq-11": {
+      "exam": "cit-25-01-2",
+      "part": "[3](2)"
+    },
+    "mc-seq-12": {
+      "exam": "cit-25-02-2",
+      "part": "[3](2)"
+    },
+    "mc-seq-13": {
+      "exam": "chibau-r8",
+      "part": "問2"
+    },
+    "mc-seq-14": {
+      "exam": "chibau-r7",
+      "part": "問2"
+    },
+    "mc-seq-15": {
+      "exam": "chibau-r2",
+      "part": "問6(1)"
+    },
+    "mc-seq-16": {
+      "exam": "saga-2025",
+      "part": "[2](1)(2)"
+    },
+    "mc-seq-17": {
+      "exam": "yamanashi-r5",
+      "part": "[2](1)"
+    },
+    "mc-seq-18": {
+      "exam": "yamanashi-r5",
+      "part": "[2](2)"
+    },
+    "mc-seq-19": {
+      "exam": "uec-2025-zen",
+      "part": "[4](i)〜(iv)"
+    },
+    "mc-seq-20": {
+      "exam": "uec-2024-kou",
+      "part": "[4](ii)〜(iv)"
+    },
+    "mc-limit-01": {
+      "exam": "yamanashi-r5",
+      "part": "[3](1)"
+    },
+    "mc-limit-02": {
+      "exam": "yamanashi-r6",
+      "part": "[1](1)"
+    },
+    "mc-limit-03": {
+      "exam": "uec-2026-kou",
+      "part": "[5](i)"
+    },
+    "mc-limit-04": {
+      "exam": "uec-2026-kou",
+      "part": "[5](ii)"
+    },
+    "mc-limit-05": {
+      "exam": "uec-2026-kou",
+      "part": "[5](iii)"
+    },
+    "mc-limit-06": {
+      "exam": "uec-2026-kou",
+      "part": "[4](ii)"
+    },
+    "mc-limit-07": {
+      "exam": "uec-2025-kou",
+      "part": "[1](ii)"
+    },
+    "mc-limit-08": {
+      "exam": "uec-2025-kou",
+      "part": "[4](ii)"
+    },
+    "mc-limit-09": {
+      "exam": "uec-2025-kou",
+      "part": "[4](iii)"
+    },
+    "mc-limit-10": {
+      "exam": "uec-2025-kou",
+      "part": "[4](iv)"
+    },
+    "mc-limit-11": {
+      "exam": "uec-2025-kou",
+      "part": "[4](v)"
+    },
+    "mc-limit-12": {
+      "exam": "uec-2025-kou",
+      "part": "[5](iii)"
+    },
+    "mc-limit-13": {
+      "exam": "uec-2024-kou",
+      "part": "[5](i)"
+    },
+    "mc-limit-14": {
+      "exam": "uec-2024-kou",
+      "part": "[5](iii)"
+    },
+    "mc-limit-15": {
+      "exam": "uec-2025-zen",
+      "part": "[4](v)"
+    },
+    "mc-limit-16": {
+      "exam": "cit-25-02-1",
+      "part": "[4]"
+    },
+    "mc-limit-17": {
+      "exam": "uec-2026-zen",
+      "part": "[4](v)"
+    },
+    "mc-limit-18": {
+      "exam": "uec-2026-zen",
+      "part": "[2](iv)"
+    },
+    "mc-limit-19": {
+      "exam": "yamanashi-r7",
+      "part": "[4](4)"
+    },
+    "mc-limit-20": {
+      "exam": "hokudai-r7",
+      "part": "[3](2)"
+    },
+    "mc-diff3-01": {
+      "exam": "cit-26-01-1",
+      "part": "[5](1)"
+    },
+    "mc-diff3-02": {
+      "exam": "cit-26-02-1",
+      "part": "[5](1)"
+    },
+    "mc-diff3-03": {
+      "exam": "cit-25-01-1",
+      "part": "[5](1)"
+    },
+    "mc-diff3-04": {
+      "exam": "cit-25-02-1",
+      "part": "[5](1)"
+    },
+    "mc-diff3-05": {
+      "exam": "chibau-r2",
+      "part": "問2"
+    },
+    "mc-diff3-06": {
+      "exam": "chibau-r2",
+      "part": "問2"
+    },
+    "mc-diff3-07": {
+      "exam": "chibau-r8",
+      "part": "問7"
+    },
+    "mc-diff3-08": {
+      "exam": "saga-2025",
+      "part": "[3](1)"
+    },
+    "mc-diff3-09": {
+      "exam": "uec-2026-zen",
+      "part": "[1](i)"
+    },
+    "mc-diff3-10": {
+      "exam": "uec-2026-zen",
+      "part": "[2](i)"
+    },
+    "mc-diff3-11": {
+      "exam": "uec-2025-zen",
+      "part": "[2](i)(ii)"
+    },
+    "mc-diff3-12": {
+      "exam": "uec-2025-zen",
+      "part": "[1](iii)"
+    },
+    "mc-diff3-13": {
+      "exam": "uec-2024-zen",
+      "part": "[1](iii)(iv)"
+    },
+    "mc-diff3-14": {
+      "exam": "uec-2024-zen",
+      "part": "[2](ii)"
+    },
+    "mc-diff3-15": {
+      "exam": "uec-2026-kou",
+      "part": "[1](i)"
+    },
+    "mc-diff3-16": {
+      "exam": "uec-2025-kou",
+      "part": "[1](iii)(iv)"
+    },
+    "mc-diff3-17": {
+      "exam": "uec-2024-kou",
+      "part": "[1](i)〜(iii)"
+    },
+    "mc-diff3-18": {
+      "exam": "yamanashi-r4",
+      "part": "[3](1)"
+    },
+    "mc-diff3-19": {
+      "exam": "yamanashi-r4",
+      "part": "[3](2)"
+    },
+    "mc-diff3-20": {
+      "exam": "yamanashi-r6",
+      "part": "[4]"
+    },
+    "mc-integ3-01": {
+      "exam": "cit-26-01-1",
+      "part": "[5](2)"
+    },
+    "mc-integ3-02": {
+      "exam": "cit-26-02-1",
+      "part": "[5](2)"
+    },
+    "mc-integ3-03": {
+      "exam": "cit-25-01-1",
+      "part": "[5](2)"
+    },
+    "mc-integ3-04": {
+      "exam": "cit-25-02-1",
+      "part": "[5](2)"
+    },
+    "mc-integ3-05": {
+      "exam": "saga-2025",
+      "part": "[3](2)"
+    },
+    "mc-integ3-06": {
+      "exam": "uec-2026-zen",
+      "part": "[1](iv)"
+    },
+    "mc-integ3-07": {
+      "exam": "uec-2026-zen",
+      "part": "[2](iii)"
+    },
+    "mc-integ3-08": {
+      "exam": "uec-2026-zen",
+      "part": "[2](iv)(ア)"
+    },
+    "mc-integ3-09": {
+      "exam": "uec-2025-zen",
+      "part": "[1](iv)"
+    },
+    "mc-integ3-10": {
+      "exam": "uec-2025-zen",
+      "part": "[2](iii)"
+    },
+    "mc-integ3-11": {
+      "exam": "uec-2025-zen",
+      "part": "[2](iv)"
+    },
+    "mc-integ3-12": {
+      "exam": "uec-2024-zen",
+      "part": "[1](v)"
+    },
+    "mc-integ3-13": {
+      "exam": "uec-2024-zen",
+      "part": "[2](iii)"
+    },
+    "mc-integ3-14": {
+      "exam": "uec-2024-zen",
+      "part": "[2](iv)"
+    },
+    "mc-integ3-15": {
+      "exam": "uec-2026-kou",
+      "part": "[1](iii)"
+    },
+    "mc-integ3-16": {
+      "exam": "uec-2024-kou",
+      "part": "[1](v)"
+    },
+    "mc-integ3-17": {
+      "exam": "uec-2024-kou",
+      "part": "[5](ii)"
+    },
+    "mc-integ3-18": {
+      "exam": "uec-2026-kou",
+      "part": "[4](i)"
+    },
+    "mc-integ3-19": {
+      "exam": "yamanashi-r7",
+      "part": "[1](3)"
+    },
+    "mc-integ3-20": {
+      "exam": "yamanashi-r6",
+      "part": "[1](2)"
+    }
+  }
+}

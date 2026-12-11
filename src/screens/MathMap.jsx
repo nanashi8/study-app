@@ -11,6 +11,7 @@ import { summarizeCompletionItems } from '../lib/contentProgress.js'
 import { MATH_HISTORY_CHAPTERS } from '../data/math-history.js'
 import { MATH_EXAM_PROBLEMS } from '../data/math-exam.js'
 import { mathExamStatusCounts } from '../lib/mathExamLog.js'
+import { MATH_CALC_PER_UNIT, MATH_CALC_UNIT_IDS, mathCalcSolvedCount } from '../lib/mathCalc.js'
 import { studyLogStatusCounts } from '../lib/studyLog.js'
 import { MATH_UNIT_STEPS, mathUnitStepProgress } from '../lib/mathUnitSteps.js'
 
@@ -194,6 +195,29 @@ export function MathMapScreen() {
             </span>
           </span>
           <ArrowRight size={20} className="shrink-0 text-violet-700" />
+        </button>
+      </div>
+
+      {/* 実際の入試の計算問題を、一手ずつ選んで紙と鉛筆なしで復習する入試の計算 */}
+      <div className="px-4 pt-3">
+        <button
+          type="button"
+          onClick={() => navigate('mathCalc')}
+          className="flex w-full items-center gap-3 rounded-2xl bg-white p-4 text-left shadow-card transition-transform active:scale-[0.98]"
+          data-math-calc-entry
+        >
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-teal-100 text-2xl" aria-hidden="true">🧮</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[10px] font-extrabold text-teal-700">実際の入試の計算問題</span>
+            <span className="block font-display text-base font-extrabold text-ink">入試の計算</span>
+            <span className="mt-0.5 block text-xs font-bold leading-relaxed text-ink/55">
+              {`計算の${MATH_CALC_UNIT_IDS.length}単元に${MATH_CALC_PER_UNIT}問ずつ。紙と鉛筆なしで、次の一手を選んで考え方を復習する`}
+            </span>
+            <span className="mt-1 block text-[11px] font-extrabold text-emerald-700">
+              {`正解 ${mathCalcSolvedCount(mathExamLog)}/${MATH_CALC_UNIT_IDS.length * MATH_CALC_PER_UNIT}問`}
+            </span>
+          </span>
+          <ArrowRight size={20} className="shrink-0 text-teal-700" />
         </button>
       </div>
 

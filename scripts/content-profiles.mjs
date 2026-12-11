@@ -108,6 +108,12 @@ export const PROFILES = {
   },
   'math-history': { data: /^data\/math-history/, screens: /^mathHistory|^mathStory/, notes: ['math-history を --stamp'] },
   'math-exam': { data: /^data\/math-exam/, screens: /^mathExam/, notes: ['全740欄の検算の台帳'] },
+  // 2026-12-11、数学の入試の計算（requests/2026-12-11-math-calc-from-exams.json）。
+  'math-calc': {
+    data: /^data\/math-calc/,
+    screens: /^mathCalc/,
+    notes: ['全段を計算し直す検算（tests/math-calc-verify）。出どころは math-calc-basis、中身を変えたら math-calc-review を --stamp'],
+  },
   'social-terms': {
     data: /^data\/subjects\/(civics|geo|his|history|geography|jhs|maps|climate|projection|readings|socialTerm|termKinds|choiceRewrites|noteRewrites|meta|index|pointNotes\.js|pointNotes(Civics|Geo|His|Jhs))/,
     screens: /^(social|subject)/,

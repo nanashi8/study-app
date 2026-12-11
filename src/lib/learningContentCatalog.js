@@ -266,6 +266,16 @@ function presentationFor(contentId, item) {
       unitId: unit?.id || null,
     }
   }
+  if (contentId === 'math-calc') {
+    const unit = MATH_UNITS.find((candidate) => candidate.id === item.unit)
+    return {
+      title: item.type,
+      subtitle: unit?.title || '',
+      field: unit?.strand || '数学',
+      level: unit?.grade || '',
+      unitId: unit?.id || null,
+    }
+  }
   // 社会・理科：分野は冊（地理・1年など）、級の欄は単元名（演習は段階も）。
   if (SUBJECT_TERM_CONTENTS.has(contentId)) {
     const unit = getSubjectUnit(item.unitId)
@@ -511,6 +521,7 @@ export const LEARNING_CONTENT_CATALOG_ACTIONS = Object.freeze({
   math: { selection: 'one', verb: '解く' },
   'math-history': { selection: 'one', verb: '読む' },
   'math-exam': { selection: 'many', verb: '解く' },
+  'math-calc': { selection: 'many', verb: '解く' },
   'social-terms': { selection: 'many', verb: '暗記' },
   'social-practice': { selection: 'many', verb: '解く' },
   'science-terms': { selection: 'many', verb: '暗記' },
@@ -629,6 +640,12 @@ export function learningContentCatalogLaunch(
   if (content.id === 'math-exam') {
     return {
       screen: 'mathExamSolve',
+      params: { ...common, ids, preserveOrder: true },
+    }
+  }
+  if (content.id === 'math-calc') {
+    return {
+      screen: 'mathCalcSolve',
       params: { ...common, ids, preserveOrder: true },
     }
   }

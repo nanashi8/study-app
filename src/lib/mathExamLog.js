@@ -5,7 +5,8 @@
 import { MATH_EXAM_RESULT_IDS } from './mathExam.js'
 
 export const MATH_EXAM_LOG_LIMIT = 10
-const PROBLEM_ID = /^mx-[A-Za-z0-9]+-\d{2}$/
+// mx- は入試演習、mc- は入試の計算（src/data/math-calc.js）。どちらも同じ区分で1問ずつ残す。
+const PROBLEM_ID = /^m[xc]-[A-Za-z0-9]+-\d{2}$/
 const RESULT_SET = new Set(MATH_EXAM_RESULT_IDS)
 
 const isAttempt = (attempt) => Boolean(attempt)

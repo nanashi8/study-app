@@ -481,3 +481,23 @@ Data: The World Bank, World Development Indicators (https://data.worldbank.org/)
 licensed under the Creative Commons Attribution 4.0 International License
 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The numbers were
 selected and drawn as graphs for this app.
+
+==============================================================================
+4. Entrance examination problems used in the math calculation drills
+   (数学「入試の計算」)
+==============================================================================
+
+The calculation problems in the math drills are taken from published entrance
+examinations: prefectural public high school entrance examinations (Tokyo,
+Kanagawa, Kyoto, Shizuoka, Wakayama, Mie, Nagano, Aomori, Akita, Fukuoka,
+Hiroshima), the Common Test for University Admissions (National Center for
+University Entrance Examinations), and university entrance examinations of
+Nihon University, Chiba University, Hokkaido University, Saga University,
+University of Yamanashi and The University of Electro-Communications.
+Each problem was split into steps and explanations were added for this app.
+The exam and the question of every problem are listed in
+docs/audits/math-calc-basis.json of the source repository.
+
+出典：北海道大学 令和7年度 一般選抜（前期日程）数学（理系）問題
+（https://www.hokudai.ac.jp/admission/R07_Aexam_MathB.pdf）より、
+大問3 の定積分と極限を一手ずつの形に改変して使用。

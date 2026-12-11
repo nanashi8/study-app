@@ -210,7 +210,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-11-gendai-discourse-marks.json）。
   // 2026-12-11、テストのスキップの行き先を決める部品（src/lib/quizSkip.js。画面に出す日本語は持たない）で 421
   // （requests/2026-12-11-quiz-skip-swipe.json）。
-  assert.equal(result.learnerFiles, 421)
+  // 2026-12-11、数学の入試の計算の画面2つ・部品1つ・lib 1つで 425（requests/2026-12-11-math-calc-from-exams.json）。
+  assert.equal(result.learnerFiles, 425)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -310,7 +311,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-11-gendai-marks-dock.json）。
   // 2026-12-11、スペルの問題の「わからない」の隣にヒントのボタンを足して 19464（requests/2026-12-11-spelling-hint-button.json）。
   // 2026-12-11、英単語・熟語のテスト3画面（意味の英単語・意味の熟語・スペル）の下のボタンの「スキップ」で 19467（requests/2026-12-11-quiz-skip-swipe.json）。
-  assert.equal(result.learnerJapaneseEntries, 19467)
+  // 2026-12-11、数学の入試の計算の画面（一覧・解く画面・一手の部品）と入口・結果の文、3色バーの数え方で 19550（requests/2026-12-11-math-calc-from-exams.json）。
+  assert.equal(result.learnerJapaneseEntries, 19550)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -360,7 +362,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-11、現代文の本文の出し入れのボタンの「括弧」「波線」で重なりのない文が 14319（requests/2026-12-11-gendai-discourse-marks.json）。
   // 2026-12-11、スペルの問題で違う文字を選んだときの文を消して、重なりのない文が 14315（requests/2026-12-11-spelling-no-mistake-message.json）。
   // 2026-12-11、現代文の記号の出し入れを画面下部の枠の「記号」へ移した欄の名前と案内の文で、重なりのない文が 14317（requests/2026-12-11-gendai-marks-dock.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14317)
+  // 2026-12-11、数学の入試の計算の画面と入口・結果の文で、重なりのない文が 14379（requests/2026-12-11-math-calc-from-exams.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14379)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -441,7 +444,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-11、国語の語彙の見出しのふりがなの当て方（src/data/kokugo-vocab/ruby.js）で +1（requests/2026-12-11-kokugo-vocab-high-expand.json）。
     + 1
     // 2026-12-11、テストのスキップの行き先とスワイプの部品2ファイルで +2（requests/2026-12-11-quiz-skip-swipe.json）。
-    + 2)
+    + 2
+    // 2026-12-11、数学の入試の計算の問題の目次（src/data/math-calc.js）と単元の21ファイル、一手を選ぶ道具（src/lib/mathCalc.js）、
+    // 一手の部品（src/components/MathCalcMoves.jsx）、画面2つ（MathCalc.jsx・MathCalcSolve.jsx）で +26（requests/2026-12-11-math-calc-from-exams.json）。
+    + 26)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -559,7 +565,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-11、スペルの問題のヒントのボタンで +1（requests/2026-12-11-spelling-hint-button.json）。
     + 1
     // 2026-12-11、英単語・熟語のテスト3画面の「スキップ」で +3（requests/2026-12-11-quiz-skip-swipe.json）。
-    + 3)
+    + 3
+    // 2026-12-11、数学の入試の計算の420問（問題・一手・考え方・誤りの一手と説明）と画面の文、3色バーの数え方で +7299（requests/2026-12-11-math-calc-from-exams.json）。
+    + 7299)
   assert.equal(result.issues.length, 0)
 })
 
