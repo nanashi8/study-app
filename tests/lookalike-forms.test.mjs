@@ -117,7 +117,7 @@ test('contemporary・contempt・contemplate：3語とその形の画面で、元
   assert.match(blockHtml('contempt').replace(/<[^>]+>/gu, ''), /con＋tempt(?:（[^）]*）)? ではない/u)
   // テストの答え合わせでは見出しだけにしておき、押すと開く。
   const folded = blockHtml('contempt', { lookalikeCollapsed: true })
-  assert.ok(folded.includes('つづりが似た語は同じ語源？') && !folded.includes('data-lookalike-form-row='))
+  assert.ok(folded.includes('派生語等確認') && !folded.includes('data-lookalike-form-row='))
 })
 
 test('形が似た組：全見出し語 8,929語から3つの決まりで拾う 5,000組の全件を読み、まとまりに載せたか、載せない理由を書いた', () => {
@@ -204,7 +204,7 @@ test('単語の画面：まとまりに入る 1,666語の辞書ページ・暗�
     assert.equal(count(html, 'data-lookalike-form-row='), rows, `${id}: 行の数`)
     // テストの答え合わせでは見出しだけにしておき、押すと開く。
     const folded = renderToStaticMarkup(h(parts.LookalikeWordSection, { word, collapsible: true }))
-    assert.ok(folded.includes('つづりが似た語は同じ語源？') && !folded.includes('data-lookalike-form-row='), `${id}: 畳んだ欄`)
+    assert.ok(folded.includes('派生語等確認') && !folded.includes('data-lookalike-form-row='), `${id}: 畳んだ欄`)
   }
   assert.equal(sectionCount, lookalikeForms.reduce((sum, entry) => sum + entry.ids.length, 0))
   assert.equal(sectionCount, 1697, 'まとまりの欄の数（2つ以上のまとまりに入る語がある）')

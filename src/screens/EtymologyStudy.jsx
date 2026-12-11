@@ -364,7 +364,7 @@ export function EtymologyStudyScreen() {
                 )}
               </div>
 
-              {/* つづりが似た語は同じ語源か。暗記の途中なので見出しだけにしておき、語は開かない。 */}
+              {/* 派生語等確認の欄。暗記の途中なので見出しだけにしておき、語は開かない。 */}
               <LookalikeCardSection rootId={card.rootId} collapsible />
 
               <button

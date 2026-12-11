@@ -144,7 +144,7 @@ test('つづり注意の組：946組の全件に語源のつながりと説明�
   assert.equal(confusablesFor(getWord('weak')).find((item) => item.word.id === 'week').origin.kind, 'distant')
 })
 
-test('単語の画面：辞書ページ・暗記カードの裏・テストの答えに「つづりが似た語は同じ語源？」が出て、つづり注意の全行に語源が出る', () => {
+test('単語の画面：辞書ページ・暗記カードの裏・テストの答えに「派生語等確認」が出て、つづり注意の全行に語源が出る', () => {
   let words = 0
   for (const word of ALL_WORDS) {
     const sections = lookalikeSectionsForWord(word)
@@ -156,7 +156,7 @@ test('単語の画面：辞書ページ・暗記カードの裏・テストの�
     assert.equal(count(html, 'data-lookalike-row='), rows, `${word.id}: 行の数`)
     // テストの答え合わせでは見出しだけにしておき、押すと開く。
     const folded = renderToStaticMarkup(h(parts.LookalikeWordSection, { word, collapsible: true }))
-    assert.ok(folded.includes('つづりが似た語は同じ語源？') && !folded.includes('data-lookalike-row='), `${word.id}: 畳んだ欄`)
+    assert.ok(folded.includes('派生語等確認') && !folded.includes('data-lookalike-row='), `${word.id}: 畳んだ欄`)
   }
   // 似た語を持つカードの語（とその形）と、似た語（909語）。
   assert.ok(words > 2000, `似た語の欄を出す語 ${words}語`)
@@ -195,7 +195,7 @@ test('語源カードの画面：同じ語根の単語・カード・カード�
     assert.equal(count(html, 'data-lookalike-row='), Math.min(rows.length, ROW_LIMIT), `${card.rootId}: 行の数`)
     if (rows.length > ROW_LIMIT) assert.ok(html.includes(`ほかの似た語（${rows.length - ROW_LIMIT}組）も見る`), card.rootId)
     const folded = renderToStaticMarkup(h(parts.LookalikeCardSection, { rootId: card.rootId, collapsible: true }))
-    assert.ok(folded.includes('つづりが似た語は同じ語源？') && !folded.includes('data-lookalike-row='), `${card.rootId}: 畳んだ欄`)
+    assert.ok(folded.includes('派生語等確認') && !folded.includes('data-lookalike-row='), `${card.rootId}: 畳んだ欄`)
   }
   assert.equal(cards, 162)
   // 近い順（同じ語源→遠い親戚→はっきりしない→別の語源）に並ぶ。

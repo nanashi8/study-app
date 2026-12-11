@@ -112,7 +112,7 @@ export async function collectExplanationParagraphs() {
       store.useStore.getInitialState().params = { id: word.id }
       collect(word.id, word.word, renderToStaticMarkup(React.createElement(screen.WordDetailScreen)))
     }
-    // 語源の語根カード（暗記・テスト・カードの詳細・語根のページ）の「つづりが似た語は同じ語源？」も、同じ部品の解説の文。
+    // 語源の語根カード（暗記・テスト・カードの詳細・語根のページ）の「派生語等確認」も、同じ部品の解説の文。
     for (const rootId of new Set(origins.LOOKALIKE_ROOT_CARDS.map((card) => card.rootId))) {
       collect(`root:${rootId}`, rootId, renderToStaticMarkup(React.createElement(lookalike.LookalikeCardSection, { rootId })))
     }

@@ -290,7 +290,7 @@ export function EtymologyQuizScreen() {
                   : ''}
               </p>
             </div>
-            {/* つづりが似た語は同じ語源か。答えの説明が多いので見出しだけにしておく。 */}
+            {/* 派生語等確認の欄。答えの説明が多いので見出しだけにしておく。 */}
             <LookalikeCardSection rootId={card.rootId} collapsible className="mt-3" />
             <button
               type="button"
