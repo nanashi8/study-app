@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-11-svoc-toggle-no-shift",
+  "title": "④文型で入れ子の表示を切り替えても、英文が上下（と左右）に動かないようにする",
+  "asked": [
+    "文型画面で入れ子の表示を切り替えたときに、英文が上下に移動して見づらくならないようにしなさい。"
+  ],
+  "sessions": [
+    "d8c604a5-b78a-48e2-869f-a7aac7790a90"
+  ],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "layout-same-all-states",
+      "text": "④文型の入れ子の部品（NestedRoleSentence）で、閉じた状態と全部開いた状態とで、語ごとの英文の場所を決めるもの（札の段の高さ・1語の要素の名前の幅）が同じになる。札の段は開いていなくても全部の語に取り、1語の要素の名前はどの段の名前でも入る幅を取っておく",
+      "population": "英語の長文98本・基礎長文・名作の英語の④の全2,753文の、全部の語",
+      "check": "node --test --test-name-pattern=all-sentences tests/reading-svoc-toggle-no-shift.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "screens-no-move",
+      "text": "実際の画面で、語・下線・札を押して開くたびと閉じるたびに、全部の英語の語の場所（上下・左右）が1pxも動かない",
+      "population": "④を出す4画面（受験長文・ロングリーディング・基礎長文・名作の英語）の代表の長文で、押して開ける・閉じられる全部の切り替え",
+      "check": "node --test --test-name-pattern=screens tests/reading-svoc-toggle-no-shift.test.mjs",
+      "status": "done"
+    }
+  ],
+  "closedNote": "全2,753文・43,066語で、札の段と名前の幅の写しが開け閉めで同じ（名前の幅を取っておく語 12,737）。4画面の376回の切り替えで、英語の語は1pxも動かない（直す前は1回目で138〜2,214語が動いていた）。札の段は、開ける要素のない文には取らず、高さは10px にして、1文の高さを前の表示の3/4以下に保った"
+}
