@@ -29,7 +29,7 @@ import {
   useUnfinishedSessionRecord,
 } from '../components/QuestionSessionControls.jsx'
 import { Button, Chip, cx } from '../components/ui.jsx'
-import { ArrowRight } from '../components/Icons.jsx'
+import { ArrowRight, Lightbulb } from '../components/Icons.jsx'
 
 // スペルのテスト（つづりの並び替え）。英単語（engine: word）と熟語・構文（engine: phrase）で共通。
 //   意味を見て、文字数の枠に1文字ずつタイルを置く。次の枠に合う文字だけが置け、
@@ -172,7 +172,7 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
     setValue: setProgress,
     clear: clearProgress,
     values: progressValues,
-  } = useIndexedSessionState(index, { placed: 0, mistakes: 0, used: [] }, restore?.progress ?? {})
+  } = useIndexedSessionState(index, { placed: 0, mistakes: 0, hints: 0, used: [] }, restore?.progress ?? {})
   const [shake, setShake] = useState(null)
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
@@ -280,7 +280,18 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
     }
     const next = { ...progress, placed: progress.placed + 1, used: [...progress.used, tile.id] }
     setProgress(next)
-    if (next.placed >= puzzle.answer.length) settle(next.mistakes ? 'wrong' : 'correct')
+    if (next.placed >= puzzle.answer.length) settle(next.mistakes || next.hints ? 'wrong' : 'correct')
+  }
+
+  // ヒントは次の枠へ正しい1文字を入れる（2026-12-11 利用者の依頼）。自分でつづれていないので、使った問題は不正解として記録する。
+  const hint = () => {
+    if (finished) return
+    const expected = puzzle.answer[progress.placed]
+    const tile = tiles.find((candidate) => candidate.char === expected && !used.has(candidate.id))
+    if (!tile) return
+    const next = { ...progress, placed: progress.placed + 1, used: [...progress.used, tile.id], hints: (progress.hints ?? 0) + 1 }
+    setProgress(next)
+    if (next.placed >= puzzle.answer.length) settle('wrong')
   }
 
   const giveUp = () => {
@@ -413,7 +424,17 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
                 )
               })}
             </div>
-            <UnknownChoiceButton className="mt-3" onClick={giveUp} />
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <UnknownChoiceButton onClick={giveUp} />
+              <button
+                type="button"
+                onClick={hint}
+                data-spelling-hint
+                className="inline-flex w-full items-center justify-center gap-1 rounded-2xl border-2 border-amber-300 bg-hint-soft px-4 py-3 text-sm font-extrabold text-amber-800 transition-all active:scale-95"
+              >
+                <Lightbulb size={16} className="text-amber-500" /> ヒント
+              </button>
+            </div>
           </div>
         )}
 

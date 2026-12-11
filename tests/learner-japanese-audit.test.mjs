@@ -306,7 +306,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-11、スペルの問題で違う文字を選んだときの「不正解として記録します」「ざんねん…」「n回選びました」の文を消して 19459（requests/2026-12-11-spelling-no-mistake-message.json）。
   // 2026-12-11、現代文の本文の記号・括弧・波線の出し入れを画面下部の枠の「記号」へ移し（欄の名前・読み上げ名・案内の文）、19463
   // （requests/2026-12-11-gendai-marks-dock.json）。
-  assert.equal(result.learnerJapaneseEntries, 19463)
+  // 2026-12-11、スペルの問題の「わからない」の隣にヒントのボタンを足して 19464（requests/2026-12-11-spelling-hint-button.json）。
+  assert.equal(result.learnerJapaneseEntries, 19464)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -549,7 +550,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 同じ日、現代文の記号の出し入れを画面下部の枠の「記号」へ移して +4（requests/2026-12-11-gendai-marks-dock.json）。
     + 4
     // 同じ日、国語の語彙の高校の段を広げたときに見つけた、ふりがなの当て方が2通りになる語を表に足して +4（requests/2026-12-11-kokugo-vocab-high-expand.json）。
-    + 4)
+    + 4
+    // 2026-12-11、スペルの問題のヒントのボタンで +1（requests/2026-12-11-spelling-hint-button.json）。
+    + 1)
   assert.equal(result.issues.length, 0)
 })
 
