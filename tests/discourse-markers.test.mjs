@@ -69,8 +69,10 @@ test('app-lib: 98本・2,753文で、判定の語が④の入れ子の表示の�
   }
   assert.deepEqual(problems, [])
   // 2026-12-11 時点の数（構造台帳を書き直すと動く。動いたら中身を読んで直す）
-  // 2026-12-11、such as の11か所は ⬜︎ を付けず （ ） だけにしたので、例の図形は for example などの17文だけ（requests/2026-12-11-such-as-no-box.json）。
-  assert.deepEqual(counts, { forward: 218, contrast: 362, reason: 145, summary: 2, example: 17, add: 1481 })
+  // 2026-12-11、例示の表現（such as・for example など）は図形を付けず括弧だけ。逆接は主張や話の流れが変わる表現だけにして、
+  // instead 24・while 44・whereas 3・譲歩の条件（even if・even when・whether・no matter）7・however＋形容詞 5 の83か所を外した
+  //（requests/2026-12-11-example-paren-contrast-flow.json）。
+  assert.deepEqual(counts, { forward: 218, contrast: 279, reason: 145, summary: 2, add: 1481 })
   assert.equal(refs, 1853)
 })
 
@@ -85,6 +87,8 @@ test('app-svoc-marks: for example・for instance・e.g. の17文は文ごとの�
       if (SENTENCE_EXAMPLES.includes(text)) {
         sentenceExamples += 1
         if (!mark.sentence || !words[0].sentenceOpen || !words.at(-1).sentenceClose) problems.push(`${id}#${index + 1}：「${text}」の文に大きい括弧がない`)
+        // 2026-12-11「for exampleは例示の接続詞なので、⬜︎を付けないてください。例示の表現は（）で括るだけにしなさい」
+        for (let i = mark.a; i <= mark.b; i++) if (words[i].kind) problems.push(`${id}#${index + 1}：「${text}」に図形が付いている`)
       } else if (text === 'such as') {
         suchAs += 1
         const opens = words.reduce((sum, word) => sum + word.parenOpen, 0)
@@ -103,6 +107,33 @@ test('app-svoc-marks: for example・for instance・e.g. の17文は文ごとの�
   assert.deepEqual(problems, [])
   assert.equal(sentenceExamples, 17)
   assert.equal(suchAs, 11)
+})
+
+// 2026-12-11「逆説の図形は、主張や話の流れが変わる表現にのみ付けなさい」（requests/2026-12-11-example-paren-contrast-flow.json）
+const TURNING = new Set(['but', 'yet', 'and yet', 'however', 'nevertheless', 'nonetheless', 'even so', 'on the contrary', 'on the other hand',
+  'by contrast', 'in contrast', 'though', 'although', 'even though'])
+test('app-svoc-marks: 逆接 ▷◁ は主張や話の流れが変わる表現だけ（instead・対比の while・whereas・譲歩の条件・however＋形容詞には付けない）', () => {
+  const found = {}
+  const problems = []
+  for (const { id, index, analysis } of SENTENCES) {
+    const { words, marks } = discourseMarks(analysis.structure.markup)
+    for (const mark of marks.filter((item) => item.kind === 'contrast')) {
+      const text = words.slice(mark.a, mark.b + 1).map((word) => norm(word.text)).join(' ')
+      found[text] = (found[text] ?? 0) + 1
+      if (!TURNING.has(text)) problems.push(`${id}#${index + 1}：「${text}」は話の流れが変わる表現ではない`)
+      if (text === 'however' && !/[,;.!?][\u0022\u201d\u2019]?$/.test(words[mark.b].text)) problems.push(`${id}#${index + 1}：however＋形容詞（どんなに…でも）に逆接`)
+    }
+    words.forEach((word, k) => {
+      if (/^instead/.test(norm(word.text)) && word.kind) problems.push(`${id}#${index + 1}：instead に図形`)
+    })
+  }
+  assert.deepEqual(problems, [])
+  assert.deepEqual(found, { but: 177, however: 40, yet: 21, though: 16, although: 11, 'and yet': 6, 'even though': 3,
+    nevertheless: 1, 'by contrast': 1, 'on the other hand': 1, 'even so': 1, 'on the contrary': 1 })
+  const sample = (markup) => discourseMarks(markup).words.filter((word) => word.kind === 'contrast').map((word) => norm(word.text))
+  assert.deepEqual(sample('[S It] [V rained]. [M Instead], [S we] [V stayed] [M home].'), [])
+  assert.deepEqual(sample('[S He] [V stayed] [M {前|instead of going}].'), [])
+  assert.deepEqual(sample('[S It] [V rained]. [M However], [S we] [V went] [M out].'), ['however'])
 })
 
 test('app-svoc-marks: 二重下線は指示語と並べる語だけ（接続詞・関係詞の that、形式主語の it、no one・one another は引かない）', () => {

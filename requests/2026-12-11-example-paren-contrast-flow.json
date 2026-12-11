@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-11-example-paren-contrast-flow",
+  "title": "④文型の目印：for example など例示の表現は ⬜︎ を付けず括弧で括るだけにし、逆接の図形は主張や話の流れが変わる表現にだけ付ける（instead などを外す）。ルールも合わせて直す",
+  "asked": [
+    "for exampleは例示の接続詞なので、⬜︎を付けないてください。例示の表現は（）で括るだけにしなさい。扱いが違っているならば、ルールも確認修正しなさい。\n\ninsteadに逆説の接続詞のマークが付いているが、逆説の図形は、主張や話の流れが変わる表現にのみ付けなさい。"
+  ],
+  "sessions": [
+    "d8c604a5-b78a-48e2-869f-a7aac7790a90"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "example-no-box",
+      "text": "例示の表現（for example・for instance・e.g.・such as）のどれにも ⬜︎ などの図形を付けず、括弧で括るだけにする（for example などは文頭〜文末の大きい括弧、such as は such as から例の終わりまでの （ ））",
+      "population": "英語の長文98本・2,753文の、例示の表現のすべて（for example などの17文・such as の11か所）",
+      "check": "node --test tests/discourse-markers.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "contrast-only-flow-change",
+      "text": "逆接 ▷◁ は主張や話の流れが変わる表現（but・yet・and yet・however（文の副詞）・nevertheless・even so・on the contrary・on the other hand・by contrast・in contrast・though・although・even though）にだけ付ける。instead・instead of、対比の while・whereas、譲歩の条件（even if・even when・whether・no matter・however＋形容詞）には付けない",
+      "population": "英語の長文98本・2,753文で、今まで逆接の図形が付いていた362か所の全部",
+      "check": "node --test tests/discourse-markers.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "rules-updated",
+      "text": "決まり（仕様書 docs/reading-passage-spec.md 9章・スキル reading-passage・判定の注釈・目印を読む道具の出し方）を新しい扱いに直し、目印が変わった長文を全文読み直して記録を押し直す",
+      "population": "目印の決まりを書いた4か所と、目印の記録の台帳の98本",
+      "check": "node --test tests/discourse-markers.test.mjs tests/reading-passage-completeness.test.mjs tests/project-skills.test.mjs",
+      "status": "done"
+    }
+  ]
+}

@@ -14,7 +14,9 @@ test('prototype-data: 試作の判定が98本・2,753文でそろい、1本（Wh
   assert.equal(all.sentences, 2753)
   assert.deepEqual(
     { forward: all.counts.forward, contrast: all.counts.contrast, reason: all.counts.reason, summary: all.counts.summary, example: all.counts.example, add: all.counts.add },
-    { forward: 218, contrast: 362, reason: 145, summary: 2, example: 28, add: 1481 },
+    // 2026-12-11、逆接は主張や話の流れが変わる表現だけにして83か所を外した（requests/2026-12-11-example-paren-contrast-flow.json）。
+    // 試作の画面（過去の記録）は例を ⬜︎ で描いたままで、アプリは例示に図形を付けない（src/lib/discourse-markers.js の discourseMarks）。
+    { forward: 218, contrast: 279, reason: 145, summary: 2, example: 28, add: 1481 },
   )
   assert.equal(all.refCount, 1853)
   assert.equal(all.sentenceExamples, 17)

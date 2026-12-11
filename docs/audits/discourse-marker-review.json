@@ -9,9 +9,9 @@
     },
     "br2_antibiotics": {
       "sentences": 15,
-      "hash": "79f10072ba92c7d0",
+      "hash": "e2226086d879511a",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "br2_community_bus": {
       "sentences": 17,
@@ -27,21 +27,21 @@
     },
     "br2_false_news": {
       "sentences": 15,
-      "hash": "4ec74f7312d9cdda",
+      "hash": "98f36a3a1e0ec9de",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "br2_food_waste": {
       "sentences": 15,
-      "hash": "28693cfeff53b979",
+      "hash": "699ea098dfabd3ff",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "br2_four_day_week": {
       "sentences": 14,
-      "hash": "3590b9197a97286a",
+      "hash": "1f7206ff5407f2dc",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "br2_homework": {
       "sentences": 15,
@@ -51,9 +51,9 @@
     },
     "br2_renewable_energy": {
       "sentences": 13,
-      "hash": "8a796433da9431a1",
+      "hash": "7c87610ae4ab2fd8",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "br2_silk_mill": {
       "sentences": 11,
@@ -75,9 +75,9 @@
     },
     "br3_christmas_australia": {
       "sentences": 14,
-      "hash": "384b82dd4ae51dcf",
+      "hash": "05a98c4428ba8d8d",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "br3_helen_keller": {
       "sentences": 15,
@@ -105,9 +105,9 @@
     },
     "br3_recycling": {
       "sentences": 12,
-      "hash": "2493c1495d3aec29",
+      "hash": "d7f53b80aeebf207",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "br3_river_clean_up": {
       "sentences": 15,
@@ -117,9 +117,9 @@
     },
     "br3_smartphones": {
       "sentences": 10,
-      "hash": "c80ed89145155e6f",
+      "hash": "0a46022bb7bbee13",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "br4_autumn_event": {
       "sentences": 11,
@@ -147,9 +147,9 @@
     },
     "br4_helping_home": {
       "sentences": 10,
-      "hash": "f410a6cb7e381d47",
+      "hash": "acf134f270908b25",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "br4_himeji_trip": {
       "sentences": 9,
@@ -261,21 +261,21 @@
     },
     "brp2_online_classes": {
       "sentences": 15,
-      "hash": "d9482c4dad790185",
+      "hash": "8f96246bb1f09127",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "brp2_plastic": {
       "sentences": 16,
-      "hash": "c0f4af2c3d449017",
+      "hash": "9961fdb3c6fed1f3",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "brp2_robots": {
       "sentences": 14,
-      "hash": "0024cc3b53e4f7a9",
+      "hash": "fb28d1af845eb1e4",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "brp2_sleep": {
       "sentences": 14,
@@ -285,9 +285,9 @@
     },
     "brp2_tourism": {
       "sentences": 14,
-      "hash": "6ee5fa0027fe3909",
+      "hash": "04f8630586c94386",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "brp2_washi": {
       "sentences": 14,
@@ -303,33 +303,33 @@
     },
     "lit_en_alice_rabbit_hole": {
       "sentences": 79,
-      "hash": "16c5fc5e71d02228",
+      "hash": "2b3c3a718a4612d1",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "lit_en_gift_of_magi_opening": {
       "sentences": 151,
-      "hash": "c3f0452254868917",
+      "hash": "e8069a050ef7f7fa",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "lit_en_happy_prince_statue": {
       "sentences": 210,
-      "hash": "d6c6f5d2546d40bf",
+      "hash": "f5606bebfa151dfb",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "lit_en_moby_dick_water_gazers": {
       "sentences": 100,
-      "hash": "cf2aecfffec21a59",
+      "hash": "c2e89ac0937515fb",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "lit_en_pride_prejudice_netherfield": {
       "sentences": 57,
-      "hash": "615bd89871e8480d",
+      "hash": "2d496b1ea3fc77cd",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "lit_en_tale_two_cities_times": {
       "sentences": 27,
@@ -339,27 +339,27 @@
     },
     "p_1_choice_architecture": {
       "sentences": 48,
-      "hash": "c99fe7d569ac16d4",
+      "hash": "407eb6477f5f8415",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_1_collective_memory": {
       "sentences": 46,
-      "hash": "c0c974de2052ad17",
+      "hash": "f79bbedd92cdc607",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_1_metric_fixation": {
       "sentences": 48,
-      "hash": "205afc9c6f3ab592",
+      "hash": "82161a410a5f8674",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_1_synthetic_media_trust": {
       "sentences": 56,
-      "hash": "6df2db96f0dacda6",
+      "hash": "2700d5f460034e66",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_2_disaster_translators": {
       "sentences": 38,
@@ -381,15 +381,15 @@
     },
     "p_2_online_health_claims": {
       "sentences": 24,
-      "hash": "89602cc97ebbf7bb",
+      "hash": "9dd5980140e0972d",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_2_quiet_technology": {
       "sentences": 22,
-      "hash": "d1555d89e27056ce",
+      "hash": "9bafa8a9e1f16aee",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_2_space_debris": {
       "sentences": 30,
@@ -399,33 +399,33 @@
     },
     "p_2_vertical_farming": {
       "sentences": 26,
-      "hash": "be58b8998be4d6f7",
+      "hash": "096108f2db0c02e2",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_3_ai_class_rules": {
       "sentences": 25,
-      "hash": "686dd04111d0b39c",
+      "hash": "5feed9d39290315b",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_3_lunch_food_waste": {
       "sentences": 17,
-      "hash": "9108d68bd372ab80",
+      "hash": "5e05ab69512c9046",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_3_multilingual_town_guide": {
       "sentences": 21,
-      "hash": "75a70e59e46d1b7d",
+      "hash": "10c006b8258b9999",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_3_school_garden": {
       "sentences": 18,
-      "hash": "285fe3394cef74fa",
+      "hash": "b976f77b3fa7823e",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_4_bicycle_safety": {
       "sentences": 13,
@@ -471,33 +471,33 @@
     },
     "p_5_weather_field_trip": {
       "sentences": 10,
-      "hash": "23ca8b90308620fe",
+      "hash": "a85156fcc0034a55",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_ext_1000_civic_decisions": {
       "sentences": 60,
-      "hash": "cac0ef96cfc613c4",
+      "hash": "fcefdff003c0ab9a",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_ext_2000_customs_across_borders": {
       "sentences": 108,
-      "hash": "5c6af78269a8fab2",
+      "hash": "57c01300ed020650",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_ext_3000_shared_watershed": {
       "sentences": 160,
-      "hash": "856b761b00c2c054",
+      "hash": "3f56fc9c14f5b3a2",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_ext_4000_generational_city": {
       "sentences": 200,
-      "hash": "07dfee8c11b92a8a",
+      "hash": "70925b76fd8d6abf",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_pre1_ai_and_work": {
       "sentences": 42,
@@ -507,21 +507,21 @@
     },
     "p_pre1_cashless_inclusion": {
       "sentences": 29,
-      "hash": "f19c0e799df4dba0",
+      "hash": "98edacb4197497a9",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_pre1_dark_sky_policy": {
       "sentences": 35,
-      "hash": "1494e9484fa4935d",
+      "hash": "18a69ea94adedf9a",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_pre1_resilient_cities": {
       "sentences": 30,
-      "hash": "34fce1cc7156f19d",
+      "hash": "f1e343f0191d5222",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_pre2_crowded_town_tourism": {
       "sentences": 24,
@@ -531,9 +531,9 @@
     },
     "p_pre2_later_school_start": {
       "sentences": 20,
-      "hash": "6c549883a6c7e808",
+      "hash": "2b184df37f81eb4e",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_pre2_morning_market": {
       "sentences": 29,
@@ -549,9 +549,9 @@
     },
     "p_pre2_phone_free_focus": {
       "sentences": 24,
-      "hash": "e4a04a280fd0d2d9",
+      "hash": "50fee72f1f40c923",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_pre2_pond_comeback": {
       "sentences": 25,
@@ -567,27 +567,27 @@
     },
     "p_pre2plus_city_bird_count": {
       "sentences": 22,
-      "hash": "b0c1bde230a8f1dc",
+      "hash": "b2e296bac368715a",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_pre2plus_clothing_second_life": {
       "sentences": 26,
-      "hash": "2b2b265383f0722f",
+      "hash": "424815d3b4120556",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_pre2plus_repair_cafes": {
       "sentences": 23,
-      "hash": "9a9f32422d4aa76c",
+      "hash": "6ca28839a2198139",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     },
     "p_pre2plus_rural_bus_future": {
       "sentences": 25,
-      "hash": "5ac70256ea2bc6eb",
+      "hash": "df94a9868962f54a",
       "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
     }
   }
 }
