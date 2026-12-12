@@ -146,10 +146,17 @@ test('英作文の入口は、テーマ別に入試のお題を級ごとに3題�
 
 test('高校入試の課題（ヒントあり）：構成を選び、書き出しの語と内容を1回で選んで並べるをくり返すと答案が完成し、先頭のカードの頭文字は出さない', async () => {
   await open('writingPlay', { exerciseId: 'wt_3_tour_choice', mode: 'guide' })
-  assert.match(await page.locator('[data-writing-question]').innerText(), /Which tour is better to join/)
+  // はじめの画面の問題文は冊子のとおりの並び（チャット・広告・記事・設問の指示）で、問いには波線を引く
+  // （requests/2026-12-12-writing-real-exam.json）。
+  const sheet = page.locator('[data-writing-exam]')
+  assert.match(await sheet.locator('[data-writing-exam-mark="~"]').innerText(), /Which tour is better to join/)
+  assert.equal(await sheet.locator('[data-writing-exam-ads]').count(), 1)
+  assert.match(await sheet.locator('[data-writing-exam-ask]').innerText(), /〰〰線部の質問に対して/)
   assert.equal(await page.locator('[data-writing-plans] [data-writing-plan]').count(), 2)
   await page.locator('[data-writing-plan="p1"]').click()
   await settle()
+  // 組み立ての途中でも、問題文を開いて読み返せる。
+  assert.equal(await page.locator('[data-writing-exam-toggle] [data-writing-exam]').count(), 1)
   // 候補は構成の模範解答の書き出し（3本の模範解答の最初の一文）で、どれにも和訳がつく
   // （requests/2026-12-12-writing-model-tree.json）。
   assert.deepEqual(await page.locator('[data-writing-start]').evaluateAll((items) => items.map((item) => item.dataset.writingStart)), ['the:tour.a', 'think:tour.a', 'the:tour.b'])

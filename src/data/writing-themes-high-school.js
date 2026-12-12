@@ -241,23 +241,23 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     plans: [
       plan('立場→理由', '賛成か反対かと、その理由だけを短く書く', ['stance', 'reason'], [
         'I agree with Kenta because we can get fresh vegetables in season.',
-        'I think his idea is good. This is because we can talk with the farmers who grow the food.',
-        'I don\'t agree with Kenta because local food is sometimes more expensive.',
+        'I agree with this idea. This is because we can talk with the farmers who grow the food.',
+        'I disagree with Kenta because local food is sometimes more expensive.',
       ]),
       plan('立場→理由→もう一言', '理由のあとに、もう1つ言いたいことを足す', ['stance', 'reason', 'more'], [
         'I agree with Kenta because we can get fresh vegetables in season. Also, shopping at the market is fun.',
-        'I think his idea is good. This is because we can talk with the farmers who grow the food. Also, local food is delicious.',
-        'I don\'t agree with Kenta because local food is sometimes more expensive. Also, we need food from other countries.',
+        'I agree with this idea. This is because we can talk with the farmers who grow the food. Also, local food is delicious.',
+        'I disagree with Kenta because local food is sometimes more expensive. Also, we need food from other countries.',
       ]),
     ],
     start: 'stance',
     nodes: {
       stance: node('stance', '立場', '立場をどう書き出す？', '健太さんの意見に賛成？反対？', [
-        expr('agree', 'I', 'I agree / don\'t agree with 〈人〉', 'agree with 人 で「人に賛成する」と立場を言う', 'wg_agree_with'),
-        I_THINK,
+        expr('agree', 'I', 'I agree / disagree with 〈人〉', 'agree with 人 で「人に賛成する」、disagree with 人 で「人に反対する」と立場を言う', 'wg_agree_with'),
+        expr('idea', 'I', 'I agree / disagree with this idea', 'with の後ろに考え（this idea）を置いて、その考えに賛成か反対かを言う', 'wg_agree_with'),
       ], [
-        option('[agree]', '賛成', 'agree with 人 で「人に賛成する」。考えがよいと思うなら good。', { agree: '[agree] with Kenta', think: 'his idea is [good]' }, { reason: 'agreeWhy' }),
-        option('[don\'t agree]', '反対', '反対は don\'t agree with 人。考えがよくないと思うなら not good。', { agree: '[don\'t agree] with Kenta', think: 'his idea is [not good]' }, { reason: 'disagreeWhy' }),
+        option('[agree]', '賛成', 'agree with 人・考え で「〜に賛成する」。書き出しは I agree か I disagree と決まっている。', { agree: '[agree] with Kenta', idea: '[agree] with this idea' }, { reason: 'agreeWhy' }),
+        option('[disagree]', '反対', '反対は disagree with 人・考え。dis- が「〜しない」の意味を足す。', { agree: '[disagree] with Kenta', idea: '[disagree] with this idea' }, { reason: 'disagreeWhy' }),
       ]),
       agreeWhy: node('reason', '理由', '理由をどう書き出す？', '賛成の理由を選ぼう', [BECAUSE, THIS_IS_BECAUSE], [
         option('[fresh vegetables]', '旬の新鮮な野菜が手に入る', 'in season は「旬の」。get は「手に入れる」。', { because: 'we can get [fresh vegetables] in season', thisIs: 'we can get [fresh vegetables] in season' }, 'agreeMore'),
@@ -485,7 +485,7 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     title: 'お祭りを知らせるならポスター？動画？',
     emoji: '🪁',
     scene: '鈴さんが地元の大凧（おおだこ）合戦を発表し、「多くの人にお祭りを紹介したい。紙のポスターを描くか、お祭りの動画を作るか、どちらがよいと思う？」と問いかけました。',
-    question: 'I have two ideas to do so – drawing paper posters or making festival videos. Can you tell me your opinion?',
+    question: 'I have two ideas to do so – drawing paper posters or making festival videos. I don\'t know which idea is better. Can you tell me your opinion?',
     task: '2つのアイデアのどちらかを選び、あなたの考えとその理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['どちらのアイデアかを書いた', 'それで人に伝わる理由を書いた'],

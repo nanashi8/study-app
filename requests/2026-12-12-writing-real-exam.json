@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-12-writing-real-exam",
+  "title": "英作文のテーマ別21題を、実際の入試問題の冊子のとおりの演習問題にする（使う権利のない資料は、同じ力を測れる書き下ろしに改変する）",
+  "asked": [
+    "実際の入試問題を改変したものを出題しなさい。",
+    "実際の入試問題を演習問題にしなさい。",
+    "（確認への答え）対象＝テーマ別21題を本物に／問題文＝冊子のとおり全部／公開＝権利がないものは権利を侵害しないように改変して、元の問題と同様の成績を確認できる問題にしなさい。／解き方＝今の選んで並べる形"
+  ],
+  "sessions": [
+    "f8352338-ecdf-4f61-840c-d075e76ddb59"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "booklet-read",
+      "text": "21題すべてで元の問題冊子を読み、指示・条件・問い・資料の並びと、資料が答えに使わせる事実を台帳に記録する",
+      "population": "テーマ別の全21題",
+      "check": "node --test tests/writing-real-exam.test.mjs",
+      "status": "done",
+      "progress": "21題すべての問題冊子（PDF 20冊）を取り寄せて該当する大問を読み、載せたもの・省いた小問・改変したもの・元の文との重なりを docs/audits/writing-theme-exam-basis.json の items[].examSheet に記録した（21/21）"
+    },
+    {
+      "id": "exam-layout",
+      "text": "21題すべてで、画面の問題文を冊子のとおりの形（日本語の指示・語数などの条件・問い・資料）にする。指示・条件・問いは原文のとおり",
+      "population": "テーマ別の全21題",
+      "check": "node --test tests/writing-real-exam.test.mjs",
+      "status": "done",
+      "progress": "21題すべての画面の問題文を冊子の並び（導入の文・資料・注・設問の指示・条件・書き出し）にした（21/21）。指示・条件・問いは原文のとおり。小問を省いたので、北海道大学の前置き「questions A to C」だけ「the question below」にした。問いの英文を省略・言い換えていた4題（祭り・すすり麺・観光・政治）は冊子の文にそろえ、地元の食べ物の題は書き出し I agree / I disagree の条件に合わせて模範解答2本と書き出しを直した"
+    },
+    {
+      "id": "material-rewritten",
+      "text": "使う権利のない資料（会話・記事・広告・表の文）はすべて書き下ろしに改変し、元の資料と同じ事実・長さ・難しさで、模範解答129本がその資料と合う",
+      "population": "21題の資料すべて",
+      "check": "node --test tests/writing-real-exam.test.mjs",
+      "status": "done",
+      "progress": "資料のある11題すべてを書き下ろしにした（11/11）。高校入試7題と北海道大学2題は元の文と8語の連なりで突き合わせ、問いとして残した2文のほかに重なりはない。名古屋市立大学の3題は公開の冊子に本文がなく、出典の題と小問だけから一から書いた。模範解答が使う事実は資料に残した"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

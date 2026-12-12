@@ -8593,15 +8593,15 @@
       "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
-      "id": "wt_5_local_food:stance.a~think",
+      "id": "wt_5_local_food:stance.a~idea",
       "source": "テーマ別英作文の区切り",
-      "sentence": "I think his idea is good",
+      "sentence": "I agree with this idea",
       "cards": [
-        "I think",
-        "his",
-        "idea",
-        "is",
-        "good"
+        "I",
+        "agree",
+        "with",
+        "this",
+        "idea"
       ],
       "form": "cards",
       "alternatives": [],
@@ -8611,10 +8611,10 @@
     {
       "id": "wt_5_local_food:stance.b~agree",
       "source": "テーマ別英作文の区切り",
-      "sentence": "I don't agree with Kenta",
+      "sentence": "I disagree with Kenta",
       "cards": [
         "I",
-        "don't agree",
+        "disagree",
         "with",
         "Kenta"
       ],
@@ -8624,15 +8624,15 @@
       "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
-      "id": "wt_5_local_food:stance.b~think",
+      "id": "wt_5_local_food:stance.b~idea",
       "source": "テーマ別英作文の区切り",
-      "sentence": "I think his idea is not good",
+      "sentence": "I disagree with this idea",
       "cards": [
-        "I think",
-        "his",
-        "idea",
-        "is",
-        "not good"
+        "I",
+        "disagree",
+        "with",
+        "this",
+        "idea"
       ],
       "form": "cards",
       "alternatives": [],
