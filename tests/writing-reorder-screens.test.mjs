@@ -64,10 +64,8 @@ const clickButton = async (text) => {
 // 書き出し・表現と内容を選び、先頭のカード（選んだ書き出し）のあとを正しい順に置く。
 // 先頭のカードは置いた状態で始まり、置いたカードが全部緑になることも確かめる。index は構成の中の何番目の区切りか。
 async function chooseAndArrange(planId, index, exprKey, optionId) {
-  await page.locator(`[data-writing-expr="${exprKey}"]`).click()
-  await settle()
-  assert.match(await page.locator('[data-writing-chosen-expr]').innerText(), /\S/, `${exprKey}: 選んだ書き出しが出ない`)
-  await page.locator(`[data-writing-option="${optionId}"]`).click()
+  // 書き出しの語と内容は1回で選ぶ（2026-12-12、requests/2026-12-12-writing-start-word-choice.json）。
+  await page.locator(`[data-writing-start="${exprKey}:${optionId}"]`).click()
   await settle()
   const cards = await page.evaluate(([plan, at, key, id]) => {
     const { exercise, branch } = window.__writingTest
@@ -146,7 +144,7 @@ test('英作文の入口は、テーマ別に入試のお題を級ごとに3題�
   assert.doesNotMatch(text, /自分の手で書く/)
 })
 
-test('高校入試の課題（ヒントあり）：構成を選び、書き出し → 内容 → 並べるをくり返すと答案が完成し、先頭のカードの頭文字は出さない', async () => {
+test('高校入試の課題（ヒントあり）：構成を選び、書き出しの語と内容を1回で選んで並べるをくり返すと答案が完成し、先頭のカードの頭文字は出さない', async () => {
   await open('writingPlay', { exerciseId: 'wt_3_tour_choice', mode: 'guide' })
   assert.match(await page.locator('[data-writing-question]').innerText(), /Which tour is better to join/)
   assert.equal(await page.locator('[data-writing-plans] [data-writing-plan]').count(), 2)
@@ -159,25 +157,20 @@ test('高校入試の課題（ヒントあり）：構成を選び、書き出�
   assert.doesNotMatch(text, /先頭のカード/)
   await clickButton('次の区切りへ')
   // 農場ツアーを選んだので、次の内容の候補は農場ツアーの理由だけになる。
-  await page.locator('[data-writing-expr="because"]').click()
-  await settle()
-  const optionIds = await page.locator('[data-writing-options] [data-writing-option]').evaluateAll((items) => items.map((item) => item.dataset.writingOption))
-  assert.deepEqual(optionIds, ['farm1.a', 'farm1.b'])
+  const starts = await page.locator('[data-writing-expr="because"] [data-writing-start]').evaluateAll((items) => items.map((item) => item.dataset.writingStart))
+  assert.deepEqual(starts, ['because:farm1.a', 'because:farm1.b'])
   // 違う位置に置いたカードは赤になり、押すと戻せる。先頭のカードは戻せない。
-  await page.locator('[data-writing-option="farm1.a"]').click()
+  await page.locator('[data-writing-start="because:farm1.a"]').click()
   await settle()
   await page.locator('[data-writing-bank] button', { hasText: /^jam$/ }).click()
   assert.ok(await page.locator('[role="alert"]').isVisible())
   await page.locator('[data-writing-placed] button').nth(1).click()
   await settle()
   assert.equal(await page.locator('[data-writing-placed] [data-writing-locked]').count(), 1)
-  // ひとつ戻ると内容を、もうひとつ戻ると書き出しを選び直せる。
+  // ひとつ戻ると、書き出しの語と内容を選び直せる。
   await page.locator('button[aria-label="ひとつ戻る"]').click()
   await settle()
-  await page.locator('[data-writing-option="farm1.a"]').waitFor()
-  await page.locator('button[aria-label="ひとつ戻る"]').click()
-  await settle()
-  await page.locator('[data-writing-expr="because"]').waitFor()
+  await page.locator('[data-writing-start="because:farm1.a"]').waitFor()
   await chooseAndArrange('p1', 1, 'because', 'farm1.a')
   await clickButton('次の区切りへ')
   await chooseAndArrange('p1', 2, 'by', 'farmHow.a')
@@ -197,14 +190,10 @@ test('大学入試の長い課題（チャレンジ）：内容の候補は英�
   await settle()
   const slots = await page.evaluate(() => window.__writingTest.exercise().plans.find((plan) => plan.id === 'p2').slots.length)
   for (let index = 0; index < slots; index += 1) {
-    const exprKey = await page.locator('[data-writing-exprs] [data-writing-expr]').first().getAttribute('data-writing-expr')
-    await page.locator(`[data-writing-expr="${exprKey}"]`).click()
-    await settle()
     // チャレンジでは内容の候補の日本語を出さない（「意味を見る」を押すまで）。
-    assert.equal(await page.locator('[data-writing-options] [data-writing-option] span span').count(), (await page.locator('[data-writing-options] [data-writing-option]').count()))
-    const optionId = await page.locator('[data-writing-options] [data-writing-option]').first().getAttribute('data-writing-option')
-    await page.locator('button[aria-label="ひとつ戻る"]').click()
-    await settle()
+    const first = page.locator('[data-writing-start]').first()
+    assert.equal(await first.locator('span').count(), 1)
+    const [exprKey, optionId] = (await first.getAttribute('data-writing-start')).split(':')
     await chooseAndArrange('p2', index, exprKey, optionId)
     assert.equal(await overflow(), null, optionId)
     await clickButton(index + 1 === slots ? '答案を完成する' : '次の区切りへ')

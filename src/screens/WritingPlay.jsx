@@ -42,7 +42,7 @@ import { useWordBookSlot, wordBookSlotButtonText, wordBookSlotLabel } from '../c
 import { MeaningText } from '../components/MeaningText.jsx'
 
 // テーマ別英作文の練習画面（2026-12-12 に作り直し。requests/2026-12-12-writing-compose-choices.json）。
-// 1画面に選ぶことは1つ：お題と構成 → 区切りごとに 書き出し・表現 → 内容 → 並べる → 結果。
+// 1画面に選ぶことは1つ：お題と構成 → 区切りごとに 書き出しの語と内容（1回で選ぶ） → 並べる → 結果。
 // 選んだ書き出しは先頭のカードとして並べる欄に置いた状態で始めるので、「先頭のカード」の頭文字は出さない。
 
 function MissingWriting({ onBack }) {
@@ -289,7 +289,7 @@ function WritingPlayBody() {
   const [planId, setPlanId] = useState(null)
   // 選んだものの並び [{ nodeId, exprKey, optionId }]。
   const [trail, setTrail] = useState([])
-  // 今の区切りで選んでいるところ：expr（書き出し）→ content（内容）→ arrange（並べる）。
+  // 今の区切りで選んでいるところ：expr（書き出しの語と内容を選ぶ）→ arrange（並べる）。
   const [phase, setPhase] = useState('expr')
   const [expr, setExpr] = useState(null)
   const [option, setOption] = useState(null)
@@ -465,18 +465,15 @@ function WritingPlayBody() {
   const nextCard = seg && !segmentComplete ? writingSegmentNextCard(placed, seg, alternatives) : null
   const stepKey = nextCard ? `${trail.length}:${option?.id}:${expr?.key}:${nextCard.index}` : null
   const isLastStep = steps.length + 1 === total
-  const progressValue = (steps.length + (segmentComplete ? 1 : phase === 'arrange' ? 0.6 : phase === 'content' ? 0.3 : 0)) / total
+  const progressValue = (steps.length + (segmentComplete ? 1 : phase === 'arrange' ? 0.5 : 0)) / total
   const grammar = expr ? getWritingGrammar(expr.grammarId) : null
   const optionGrammar = option?.grammarId && option.grammarId !== expr?.grammarId ? getWritingGrammar(option.grammarId) : null
 
-  const chooseExpr = (item) => {
-    setExpr(item)
-    setPhase('content')
-  }
-
-  const chooseOption = (item) => {
-    const nextSeg = writingStepSegInPlan(exercise, plan, steps.length, expr, item)
-    const start = writingStepStartCards(nextSeg, `${exercise.id}:${item.id}:${expr.key}:${Date.now()}:${Math.random()}`)
+  // 書き出しの語と内容を1回で選び、選んだ書き出しを先頭に置いて並べる画面へ。
+  const chooseStart = (nextExpr, item) => {
+    const nextSeg = writingStepSegInPlan(exercise, plan, steps.length, nextExpr, item)
+    const start = writingStepStartCards(nextSeg, `${exercise.id}:${item.id}:${nextExpr.key}:${Date.now()}:${Math.random()}`)
+    setExpr(nextExpr)
     setOption(item)
     setPlaced(start.placed)
     setBank(start.bank)
@@ -497,7 +494,7 @@ function WritingPlayBody() {
     setBank((items) => [...items, card])
   }
 
-  // ひとつ戻る：並べたカード → 内容を選び直す → 書き出しを選び直す → 前の区切り → お題と構成。
+  // ひとつ戻る：並べたカード → 書き出しと内容を選び直す → 前の区切り → お題と構成。
   const goBack = () => {
     if (phase === 'arrange') {
       const last = placed.at(-1)
@@ -505,14 +502,10 @@ function WritingPlayBody() {
         returnCard(last)
         return
       }
+      setExpr(null)
       setOption(null)
       setPlaced([])
       setBank([])
-      setPhase('content')
-      return
-    }
-    if (phase === 'content') {
-      setExpr(null)
       setPhase('expr')
       return
     }
@@ -566,35 +559,29 @@ function WritingPlayBody() {
         {phase === 'expr' && (
           <section className="mt-2">
             <h1 className="px-1 font-display text-xl font-extrabold leading-tight text-ink">{node.exprPrompt}</h1>
+            <p className="mt-1 px-1 text-xs font-bold text-ink/50">書き出しの語と内容を選ぶと、続きの語句が出ます</p>
             <div className="mt-3 space-y-2.5" data-writing-exprs>
-              {exprs.map((item) => (
-                <ChoiceRow
-                  key={item.key}
-                  title={item.label}
-                  note={item.note}
-                  onClick={() => chooseExpr(item)}
-                  dataAttr={{ 'data-writing-expr': item.key }}
-                />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {phase === 'content' && expr && (
-          <section className="mt-2">
-            <h1 className="px-1 font-display text-xl font-extrabold leading-tight text-ink">{node.prompt}</h1>
-            <p className="mt-1 px-1 text-xs font-bold text-ink/50">
-              書き出し：<span className="font-display font-extrabold text-brand-700" data-writing-chosen-expr>{expr.label}</span>
-            </p>
-            <div className="mt-3 space-y-2.5" data-writing-options>
-              {options.map((item) => (
-                <ChoiceRow
-                  key={item.id}
-                  title={item.key.replace(/[[\]]/g, '')}
-                  note={mode === 'guide' || showMeanings ? item.ja : null}
-                  onClick={() => chooseOption(item)}
-                  dataAttr={{ 'data-writing-option': item.id }}
-                />
+              {exprs.map((item, groupIndex) => (
+                <div key={item.key} className="rounded-2xl border border-brand-100 bg-white p-3.5 shadow-sm" data-writing-expr={item.key}>
+                  <p className="font-display text-base font-extrabold text-ink">
+                    {item.lead ? `${item.join ? '…' : ''}${item.lead}` : '内容から書き出す'}
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-bold leading-relaxed text-ink/50">{item.note}</p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {options.map((choice) => (
+                      <button
+                        key={choice.id}
+                        onClick={() => chooseStart(item, choice)}
+                        className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-left transition-transform active:scale-95"
+                        data-writing-start={`${item.key}:${choice.id}`}
+                      >
+                        <span className="block font-display text-sm font-extrabold text-amber-900">{choice.key.replace(/[[\]]/g, '')}</span>
+                        {/* 内容の日本語は最初のまとまりにだけ出す（同じ説明をくり返さない）。 */}
+                        {groupIndex === 0 && (mode === 'guide' || showMeanings) && <span className="mt-0.5 block text-[10px] font-bold text-ink/55">{choice.ja}</span>}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
             {mode === 'free' && !showMeanings && (

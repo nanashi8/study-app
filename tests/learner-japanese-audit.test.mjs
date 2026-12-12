@@ -323,7 +323,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-12-kokugo-dictionary.json）。
   // 2026-12-12、国語辞書の読解の資料（用例・テーマの資料・テーマ別の一覧・本文に出てくる語・読み方を使う問題）で 19592
   // （requests/2026-12-12-kokugo-dictionary-reading-reference.json）。
-  assert.equal(result.learnerJapaneseEntries, 19592)
+  // 2026-12-12、英作文のテーマ別で書き出しの語と内容を1画面で選ぶようにし（案内の文・「内容から書き出す」を足し、「書き出し：」の行を外す）、
+  // 19593（requests/2026-12-12-writing-start-word-choice.json）。
+  assert.equal(result.learnerJapaneseEntries, 19593)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -378,7 +380,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-12、英作文の画面を簡素にして、重複なしが 14380 から 14349 になった（requests/2026-12-12-writing-compose-choices.json）。
   // 2026-12-12、国語辞書の画面と見出しの種類・欄の名前で、重なりのない文が 14369（requests/2026-12-12-kokugo-dictionary.json）。
   // 2026-12-12、国語辞書の読解の資料で、重なりのない文が 14400（requests/2026-12-12-kokugo-dictionary-reading-reference.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14400)
+  // 2026-12-12、英作文の書き出しの語と内容を1画面で選ぶ形にして、重複なしが 14400 から 14401 になった（requests/2026-12-12-writing-start-word-choice.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14401)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -549,6 +552,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-11、国語の語彙（データは分野ごとに1つの文字列で、画面・部品・表の文言が増えた）で +183（requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 2026-12-12、英作文のテーマ別に構成・書き出し・表現（説明つき）を足し、内容の説明を書き直して +1082
   // （requests/2026-12-12-writing-compose-choices.json）。
+  // 2026-12-12、英作文の書き出しの語と内容を1画面で選ぶ形にして +1（requests/2026-12-12-writing-start-word-choice.json）。
   assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
     // 2026-12-09、語源の学ぶ画面のしぼった範囲の操作を画面下部の枠へ移して +7（requests/2026-12-09-roots-dock-duplicate.json）。
     + 7
@@ -600,7 +604,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 46
     // 2026-12-12、抽象語句1,341語の評論のテーマ（語の id が日本語）とテーマごとの資料、現代文23本の要旨、
     // 読解の資料の画面と部品で +1550（requests/2026-12-12-kokugo-dictionary-reading-reference.json）。
-    + 1550)
+    + 1550 + 1)
   assert.equal(result.issues.length, 0)
 })
 
