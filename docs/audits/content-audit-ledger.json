@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-12T01:46:19.430Z",
+  "auditedAt": "2026-12-12T03:02:36.993Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "30c632e876c8524f7e05c4383775b05c9d44c95225f79dfe547286e7cf152f7a",
+    "sha256": "3c8810b1f0339b649c3c78a8e8ae3ee7011efd77bbfa9faa09f371da8637a851",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",

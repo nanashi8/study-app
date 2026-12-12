@@ -34,7 +34,9 @@ const SMALL_VIEWPORT = { width: 375, height: 548 }
 // （requests/2026-12-12-writing-compose-choices.json）。小さい画面では縦に動く欄ができる。
 // 2026-12-12、国語アプリのホームに国語辞書の入口を足し、標準の大きさでは収まり、小さい画面で縦に動く欄ができる
 // （requests/2026-12-12-kokugo-dictionary.json）。
-const SMALL_ONLY_SCREENS = ['writingExam', 'kokugoHome']
+// 2026-12-12、英作文のテーマ別のお題の画面を問題文と構成の候補だけにし、標準の大きさに収まるようになった
+// （requests/2026-12-12-writing-briefing-question-only.json）。小さい画面では縦に動く欄ができる。
+const SMALL_ONLY_SCREENS = ['writingExam', 'kokugoHome', 'writingPlay']
 // 小さい画面でも中身が見えている範囲に収まり、縦に動く欄ができない画面（一番下で止まることもない）。
 // 2026-12-08、国語アプリのホーム（現代文・古文・漢文の入口3つだけ、requests/2026-12-08-kokugo-app.json）。
 // ここにない画面で欄がなくなったら、テストが止める。
