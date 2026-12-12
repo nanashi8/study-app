@@ -232,7 +232,7 @@ test('英単語の暗記・テストも、苦手 → 今日の候補を出し切
       assigned.srs[id] = recorded([hit], { skill: 'vocab' })
       assigned.rest.push(id)
     }
-    const options = { srs: assigned.srs, purpose, now: NOW, day: DAY }
+    const options = { srs: assigned.srs, purpose, now: NOW, day: DAY, followFamilies: false }
 
     const all = buildDeck(source, { ...options, size: 0 })
     assert.equal(all.length, words.length, `${purpose}: 全部を選ぶと全語`)

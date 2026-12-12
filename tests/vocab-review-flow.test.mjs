@@ -546,7 +546,7 @@ test('「まだ」1回は同日中の通常学習を占有せず、何度も「�
     assert.equal(metrics.coolingDown, true)
     assert.equal(metrics.shouldAutoAppear, false)
   }
-  const onceSameDay = buildDeck({ type: 'level', levelId: '3' }, { srs: once, size: 10, purpose: 'study', now, day })
+  const onceSameDay = buildDeck({ type: 'level', levelId: '3' }, { srs: once, size: 10, purpose: 'study', now, day, followFamilies: false })
   assert.equal(onceSameDay.length, 10)
   assert.equal(onceSameDay.every((word) => unseenIds.has(word.id)), true)
 
@@ -558,7 +558,7 @@ test('「まだ」1回は同日中の通常学習を占有せず、何度も「�
     assert.equal(metrics.coolingDown, false)
     assert.equal(metrics.shouldAutoAppear, true)
   }
-  const sameDay = buildDeck({ type: 'level', levelId: '3' }, { srs: twice, size: 10, purpose: 'study', now, day })
+  const sameDay = buildDeck({ type: 'level', levelId: '3' }, { srs: twice, size: 10, purpose: 'study', now, day, followFamilies: false })
   assert.equal(sameDay.length, 10)
   assert.equal(sameDay.slice(0, 7).every((word) => failedIds.has(word.id)), true, '苦手の語が先頭')
   assert.equal(sameDay.slice(7).every((word) => unseenIds.has(word.id)), true, '新しい語も混ぜる')
@@ -567,7 +567,7 @@ test('「まだ」1回は同日中の通常学習を占有せず、何度も「�
     const nextDayNow = now + 86_400_000
     const nextDay = buildDeck(
       { type: 'level', levelId: '3' },
-      { srs, size: 10, purpose: 'study', now: nextDayNow, day: day + 1 },
+      { srs, size: 10, purpose: 'study', now: nextDayNow, day: day + 1, followFamilies: false },
     )
     assert.equal(nextDay.filter((word) => failedIds.has(word.id)).length, 7)
     assert.equal(nextDay.filter((word) => unseenIds.has(word.id)).length, 3)
@@ -591,7 +591,7 @@ test('通常テストも苦手語だけで埋めず、支援配分でも10語中
 
   const deck = buildDeck(
     { type: 'level', levelId: 'pre2' },
-    { srs, size: 10, purpose: 'quiz', now, day },
+    { srs, size: 10, purpose: 'quiz', now, day, followFamilies: false },
   )
   assert.equal(deck.length, 10)
   assert.equal(deck.filter((word) => failedIds.has(word.id)).length, 7)

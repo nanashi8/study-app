@@ -58,6 +58,7 @@ import {
 import { wordBookSlotNotice, wordBookSlotStatus } from '../src/lib/wordBookSlot.js'
 import { decodeProgress, encodeProgress } from '../src/lib/progressCode.js'
 import { progressStateFromCloud } from '../src/lib/cloudSync.js'
+import { isFamilyFollower } from '../src/lib/wordFamilyFollow.js'
 import {
   createInitialLearningState,
   migratePersistedState,
@@ -538,6 +539,8 @@ test('今の出題順の上で：出題バランスの6段が、全29画面の�
     ]
     for (const source of sources) {
       for (const purpose of ['study', 'quiz']) {
+        // 級の回は苦手の語のすぐあとに派生語を足す（tests/struggling-word-families.test.mjs）。
+        // ここで確かめるのは範囲から選んだ語の枠なので、足した派生語は除いて見る。
         const build = (share) => buildDeck(source, {
           srs: wordRecords.srs,
           size: 10,
@@ -545,7 +548,7 @@ test('今の出題順の上で：出題バランスの6段が、全29画面の�
           freshShareOverride: share,
           now: NOW,
           day: todayIndex(NOW),
-        })
+        }).filter((word) => !isFamilyFollower(word))
         const onlyFresh = build(1).map((word) => wordRecords.kindOf.get(word.id))
         assert.ok(onlyFresh.length > 0 && !onlyFresh.includes('missed') && !onlyFresh.includes('struggling'), `${source.type} ${purpose} 未修だけ: ${onlyFresh}`)
         const onlyReview = build(0).map((word) => wordRecords.kindOf.get(word.id))

@@ -559,7 +559,7 @@ test('最上位：英単語は級・分野の自動の回、出題バランス�
   for (const purpose of ['study', 'quiz']) {
     const assigned = assignRoles(idsOf(words), 'srs', purpose)
     const struggling = [assigned.role.strugglingToday, assigned.role.strugglingBefore]
-    const options = { srs: assigned.srs, size: 10, purpose, now: NOW, day: DAY }
+    const options = { srs: assigned.srs, size: 10, purpose, now: NOW, day: DAY, followFamilies: false }
     assertStrugglingFirst(idsOf(buildDeck({ type: 'level', levelId: '3' }, options)), struggling, `${purpose}・級`)
     assertStrugglingFirst(idsOf(buildDeck({ type: 'all' }, options)), struggling, `${purpose}・全語`)
     for (const mix of ['review-only', 'review-heavy', 'even', 'fresh-heavy']) {
@@ -582,7 +582,7 @@ test('最上位：英単語は級・分野の自動の回、出題バランス�
   assert.ok(rootWords.length >= 3, '語根 port の語')
   for (const purpose of ['study', 'quiz']) {
     const srs = { [rootWords[2].id]: recordedEntry('srs', [[0, purpose === 'quiz' ? 'wrong' : 'forgot', 90], [0, 'wrong', 30]]) }
-    const deck = buildDeck({ type: 'root', rootId: 'port' }, { srs, size: 10, purpose, now: NOW, day: DAY })
+    const deck = buildDeck({ type: 'root', rootId: 'port' }, { srs, size: 10, purpose, now: NOW, day: DAY, followFamilies: false })
     assert.equal(deck[0].id, rootWords[2].id, `${purpose}・語根`)
   }
 })
@@ -665,7 +665,7 @@ test('しつこく：英単語の自動の回では、苦手の語を今日の�
     recordedEntry('srs', [[0, 'forgot', 90], [0, 'forgot', 30]]),
   ]))
   for (const purpose of ['study', 'quiz']) {
-    const deck = buildDeck({ type: 'level', levelId: 'pre2' }, { srs, size: 10, purpose, now: NOW, day: DAY })
+    const deck = buildDeck({ type: 'level', levelId: 'pre2' }, { srs, size: 10, purpose, now: NOW, day: DAY, followFamilies: false })
     assert.deepEqual(new Set(idsOf(deck.slice(0, 4))), new Set(idsOf(struggling)), `${purpose}: 苦手の語を先頭にまとめる`)
     assert.equal(deck.length, 10)
     assert.ok(deck.slice(4).some((word) => !srs[word.id]), `${purpose}: 新しい語も混ぜる`)
