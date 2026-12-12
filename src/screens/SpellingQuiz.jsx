@@ -32,6 +32,7 @@ import { Button, Chip, cx } from '../components/ui.jsx'
 import { ArrowRight, Lightbulb } from '../components/Icons.jsx'
 import { quizForwardIndex } from '../lib/quizSkip.js'
 import { useQuizSwipe } from '../components/useQuizSwipe.js'
+import { WordFamilyMark } from '../components/WordFamilyMark.jsx'
 
 // スペルのテスト（つづりの並び替え）。英単語（engine: word）と熟語・構文（engine: phrase）で共通。
 //   意味を見て、文字数の枠に1文字ずつタイルを置く。次の枠に合う文字だけが置け、
@@ -400,6 +401,7 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
           {isPhrase
             ? <Chip color={item.kind === 'syntax' ? '#8b5cf6' : '#0ea5e9'} className="self-start">{phraseKind(item)}</Chip>
             : <PosBadge pos={item.pos} className="self-start" />}
+          {!isPhrase && <WordFamilyMark item={item} hideHeadWord className="mt-1" />}
           <p className="mt-2 text-lg font-extrabold leading-relaxed text-ink" data-spelling-prompt>
             <MeaningText>{prompt}</MeaningText>
           </p>

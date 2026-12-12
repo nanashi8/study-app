@@ -17,6 +17,7 @@ import { useCardAutoSpeech } from '../components/useCardAutoSpeech.js'
 import { RevealAnswersToggle } from '../components/RevealAnswers.jsx'
 import { exampleSpeechAllowed } from '../lib/speechGuard.js'
 import { WordStudyCard } from '../components/WordStudyCard.jsx'
+import { WordFamilyMark } from '../components/WordFamilyMark.jsx'
 import { Button } from '../components/ui.jsx'
 import { ArrowRight } from '../components/Icons.jsx'
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
@@ -394,6 +395,7 @@ export function VocabStudyScreen() {
         onIndexChange={moveToCard}
         className="flex-1 overflow-y-auto px-4 pb-4"
       >
+        <WordFamilyMark item={word} className="mx-auto mb-2 w-fit" />
         <WordStudyCard
           key={word.id}
           word={word}

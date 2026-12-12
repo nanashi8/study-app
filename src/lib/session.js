@@ -23,6 +23,11 @@ import {
   studyOrderKey,
 } from './studyOrder.js'
 import {
+  attachStrugglingFamilies,
+  countRangeCards,
+  takeRangeCards,
+} from './wordFamilyFollow.js'
+import {
   composeStudyMix,
   interleaveProportionally,
   latestStudyOutcome,
@@ -503,6 +508,8 @@ export function buildDeck(
     excludeIds = [],
     cycleIds = [],
     freshShareOverride = null,
+    // 苦手の語のすぐあとに派生語を続けるか（範囲の語の出題順だけを確かめるテストは false）。
+    followFamilies = true,
     now = Date.now(),
     day = todayIndex(now),
   } = {},
@@ -534,11 +541,21 @@ export function buildDeck(
   // その割合で「復習」と「未修」の枠を組む（manualVocabMixShares）。並びを選んで始めた回は上で返している。
   // size が 0（数えるとき・全部を選んだとき）も、同じ割合で出せる語をすべて並べる。
   // 何度もまちがえている語は、未修の語と混ぜる前に、いちばん先へまとめて出す（composeStudyMix）。
+  // 級・分野・品詞・全語の回は、苦手の語のすぐあとに、同じ級・ほかの級の派生語（word-forms.js のまとまり）を
+  // 定着していても全部続ける（wordFamilyFollow.js）。数えるとき（size が 0）は付けない。派生語は枚数に足す。
+  const withFamilies = (deck) => (
+    followFamilies && size && isAutomaticVocabularySource(source)
+      ? attachStrugglingFamilies(deck, {
+        isStruggling: (word) => keys.get(word.id)?.stage === STUDY_ORDER_STAGE.struggling,
+        rangeIds: new Set(wordsForSource(source).map((word) => word.id)),
+      })
+      : deck
+  )
   if (Number.isFinite(freshShareOverride)) {
     const shares = manualVocabMixShares(pool, srs, {
       size, freshShare: freshShareOverride, cycleIds, now, day,
     })
-    return composeStudyMix(shares, isStruggling)
+    return withFamilies(composeStudyMix(shares, isStruggling))
   }
   if (!isAutomaticVocabularySource(source)) return size ? pool.slice(0, size) : pool
 
@@ -566,7 +583,7 @@ export function buildDeck(
       ...pool.filter((word) => !used.has(word.id)).slice(0, size - deck.length),
     )
   }
-  return deck.slice(0, size)
+  return withFamilies(deck.slice(0, size))
 }
 
 /**
@@ -577,7 +594,8 @@ export function growDeck(existingDeck, keepCount, freshDeck, targetSize) {
   const kept = existingDeck.slice(0, Math.min(keepCount, existingDeck.length))
   const keptIds = new Set(kept.map((item) => item.id))
   const fresh = freshDeck.filter((item) => !keptIds.has(item.id))
-  return [...kept, ...fresh].slice(0, targetSize)
+  // 英単語の苦手の語に付けた派生語は枚数に数えない（wordFamilyFollow.js）。
+  return [...kept, ...takeRangeCards(fresh, targetSize - countRangeCards(kept))]
 }
 
 /** 答えた問題の位置（小さい順）。values は問題の位置 → 回答（未回答は null か値なし）。 */
@@ -619,7 +637,7 @@ export function restartSessionCount(existingDeck, answeredIndexes, currentIndex,
   const usedIds = new Set(existingDeck.map((item) => item.id))
   const fresh = freshDeck.filter((item) => !usedIds.has(item.id))
   return {
-    deck: [...remaining, ...fresh].slice(0, Math.max(0, size)),
+    deck: takeRangeCards([...remaining, ...fresh], Math.max(0, size)),
     answeredItems,
   }
 }

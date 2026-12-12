@@ -37,6 +37,7 @@ import { isDragonVeinSource } from '../lib/dragonVein.js'
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
 import { useStudyMixRebuild } from '../components/StudyMix.jsx'
 import { StudyReviewHistory } from '../components/StudyReviewHistory.jsx'
+import { WordFamilyMark } from '../components/WordFamilyMark.jsx'
 import {
   QuestionSessionControls,
   ReselectNote,
@@ -393,6 +394,7 @@ function VocabQuizMeaningScreen() {
           isDragonVein ? 'rounded-2xl px-4 py-3' : 'rounded-[2rem] p-6',
         )}>
           <PosBadge pos={word.pos} className="self-start" />
+          <WordFamilyMark item={word} className="mt-1" />
           <div className="flex w-full items-center justify-center gap-3">
             <div>
               <h2 className={cx(
