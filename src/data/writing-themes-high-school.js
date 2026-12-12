@@ -253,11 +253,11 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     start: 'stance',
     nodes: {
       stance: node('stance', '立場', '立場をどう書き出す？', '健太さんの意見に賛成？反対？', [
-        expr('agree', 'I', 'I agree / don\'t agree with 〈人〉', 'agree with 人 で「人に賛成する」と立場を言う', 'wg_agree_with'),
-        I_THINK,
+        expr('agree', 'I', 'I agree / disagree with 〈人〉', 'agree with 人 で「人に賛成する」、disagree with 人 で「人に反対する」と立場を言う', 'wg_agree_with'),
+        expr('idea', 'I', 'I agree / disagree with this idea', 'with の後ろに考え（this idea）を置いて、その考えに賛成か反対かを言う', 'wg_agree_with'),
       ], [
-        option('[agree]', '賛成', 'agree with 人 で「人に賛成する」。考えがよいと思うなら good。', { agree: '[agree] with Kenta', think: '（書き直す前の文は消した）' }, { reason: 'agreeWhy' }),
-        option('[don\'t agree]', '反対', '反対は don\'t agree with 人。考えがよくないと思うなら not good。', { agree: '（書き直す前の文は消した）', think: '（書き直す前の文は消した）' }, { reason: 'disagreeWhy' }),
+        option('[agree]', '賛成', 'agree with 人・考え で「〜に賛成する」。書き出しは I agree か I disagree と決まっている。', { agree: '[agree] with Kenta', idea: '[agree] with this idea' }, { reason: 'agreeWhy' }),
+        option('[disagree]', '反対', '反対は disagree with 人・考え。dis- が「〜しない」の意味を足す。', { agree: '[disagree] with Kenta', idea: '[disagree] with this idea' }, { reason: 'disagreeWhy' }),
       ]),
       agreeWhy: node('reason', '理由', '理由をどう書き出す？', '賛成の理由を選ぼう', [BECAUSE, THIS_IS_BECAUSE], [
         option('[fresh vegetables]', '（書き直す前の文は消した）', 'in season は「旬の」。get は「手に入れる」。', { because: '（書き直す前の文は消した）', thisIs: '（書き直す前の文は消した）' }, 'agreeMore'),

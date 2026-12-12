@@ -119,11 +119,13 @@ test('英作文の画面は1画面に選ぶことを1つにし、飾りの大き
   assert.match(play, /data-writing-start=\{`\$\{item\.key\}:\$\{choice\.id\}`\}/)
   assert.match(play, /onClick=\{\(\) => chooseStart\(item, choice\)\}/)
   assert.equal((play.match(/<h1 /g) ?? []).length, 3, '見出しは お題の構成・書き出しと内容・並べる の各画面に1つ')
-  // お題の画面の「どの構成で書く？」より上は問題文（場面・英語の問い・書くことの指示）だけ（2026-12-12、
-  // requests/2026-12-12-writing-briefing-question-only.json）。採点で見られるところの一覧は出さない。
+  // お題の画面の「どの構成で書く？」より上は問題文だけ（2026-12-12、requests/2026-12-12-writing-briefing-question-only.json）。
+  // 同じ日から、問題文は要約した場面・問い・指示ではなく、もとにした入試の冊子のとおりの並び
+  // （requests/2026-12-12-writing-real-exam.json）。採点で見られるところの一覧は出さない。
   const briefing = play.slice(play.indexOf('function WritingThemeBriefing'), play.indexOf('どの構成で書く？'))
   assert.doesNotMatch(briefing, /rubric/)
-  assert.deepEqual([...new Set([...briefing.matchAll(/\{exercise\.(\w+)\}/g)].map((m) => m[1]))], ['scene', 'question', 'task'])
+  assert.deepEqual([...new Set([...briefing.matchAll(/\{exercise\.(\w+)\}/g)].map((m) => m[1]))], [])
+  assert.match(briefing, /<WritingExamSheet exam=\{getWritingThemeExam\(exercise\.id\)\} \/>/)
   // 入口は、切り替え2つ・級・一覧だけ。
   assert.match(list, /function Segmented/)
   assert.doesNotMatch(list, /data-writing-roles|profile\.skills|英文を組み立てる/)

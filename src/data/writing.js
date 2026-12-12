@@ -6,6 +6,8 @@
 // writing-themes-university.js（準2級〜1級）。並べ終えた区切りごとに文法カード（WRITING_GRAMMAR）を見せる。
 
 import { WRITING_STEP_TRANSLATIONS } from './writing-theme-translations.js'
+import { HIGH_SCHOOL_THEME_EXAMS } from './writing-theme-exams-high-school.js'
+import { UNIVERSITY_THEME_EXAMS } from './writing-theme-exams-university.js'
 import { HIGH_SCHOOL_WRITING_THEMES } from './writing-themes-high-school.js'
 import { UNIVERSITY_WRITING_THEMES } from './writing-themes-university.js'
 import { MORE_WRITING_GRAMMAR } from './writing-grammar-more.js'
@@ -383,3 +385,7 @@ export const getWritingGrammar = (id) => WRITING_GRAMMAR_BY_ID[id]
 // 区切りの文（内容 × 表現）の和訳。
 export const getWritingStepTranslation = (exerciseId, optionId, exprKey) =>
   WRITING_STEP_TRANSLATIONS[`${exerciseId}:${optionId}~${exprKey}`] ?? null
+
+// テーマ別の問題文（もとにした入試の問題冊子のとおりの並び。requests/2026-12-12-writing-real-exam.json）。
+export const WRITING_THEME_EXAMS = Object.freeze({ ...HIGH_SCHOOL_THEME_EXAMS, ...UNIVERSITY_THEME_EXAMS })
+export const getWritingThemeExam = (exerciseId) => WRITING_THEME_EXAMS[exerciseId] ?? null

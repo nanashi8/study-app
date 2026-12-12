@@ -1,0 +1,89 @@
+// 英作文のテーマ別21題の問題文が、もとにした入試の問題冊子のとおりの並びになっていることを確かめる
+// （requests/2026-12-12-writing-real-exam.json）。
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { WRITING_EXERCISES, WRITING_THEME_EXAMS } from '../src/data/writing.js'
+
+const themes = WRITING_EXERCISES.filter((exercise) => exercise.id.startsWith('wt_'))
+const basis = JSON.parse(readFileSync(new URL('../docs/audits/writing-theme-exam-basis.json', import.meta.url), 'utf8'))
+const MARK = /\[\[([^|\]]*)\|([^\]]+)\]\]/gu
+const plain = (text) => text.replace(MARK, '$2')
+const normalize = (text) => plain(text).replace(/[’ʼ]/gu, "'").replace(/[‒–—]/gu, '-').replace(/[０-９]/gu, (digit) => String.fromCharCode(digit.charCodeAt(0) - 0xfee0)).replace(/\s+/gu, ' ').trim()
+const blockTexts = (block) => [block.text, block.title, block.lead, ...(block.paras ?? []), ...(block.lines ?? []).map((line) => (Array.isArray(line) ? line[1] : line)), ...(block.items ?? []).flatMap((item) => (typeof item === 'string' ? [item] : Array.isArray(item) ? [] : [item.title, ...(item.lines ?? [])]))].filter(Boolean)
+const examText = (exam) => exam.blocks.flatMap(blockTexts).join('\n')
+
+// 資料（会話・発表・記事・広告・図表）を書き下ろしにした題。ほかの9題は指示と問いだけで、資料がない。
+const ADAPTED = ['wt_5_important_thing', 'wt_5_local_food', 'wt_4_festival_ad', 'wt_3_tour_choice', 'wt_3_washi', 'wt_3_packages', 'wt_pre2_sustainable_travel', 'wt_pre2_alcohol_guideline', 'wt_pre2_technology_japan', 'wt_2_slurping_noodles', 'wt_2_inbound_tourism']
+
+test('テーマ別の全21題に、冊子のとおりの問題文があり、読んだ記録と指紋が台帳と合う', () => {
+  assert.equal(themes.length, 21)
+  assert.deepEqual(Object.keys(WRITING_THEME_EXAMS).sort(), themes.map((exercise) => exercise.id).sort())
+  for (const exercise of themes) {
+    const exam = WRITING_THEME_EXAMS[exercise.id]
+    assert.ok(exam.part, `${exercise.id}: 大問の番号`)
+    assert.ok(exam.blocks.some((block) => block.t === 'ask' || block.t === 'question'), `${exercise.id}: 設問の指示か問い`)
+    const item = basis.items.find((entry) => entry.id === exercise.id)
+    assert.ok(item?.examSheet?.read && item.examSheet.note, `${exercise.id}: 冊子を読んだ記録`)
+    assert.equal(item.examSheet.adapted, exam.adapted, `${exercise.id}: 台帳の改変の印`)
+    const fingerprint = createHash('sha256').update(JSON.stringify(exam)).digest('hex').slice(0, 16)
+    assert.equal(item.examSheet.fingerprint, fingerprint, `${exercise.id}: 問題文が変わった（読み直して台帳の fingerprint を押し直す）`)
+  }
+})
+
+test('問いの英文と語数の条件が、冊子の問題文の中にそのまま入っている', () => {
+  for (const exercise of themes) {
+    const exam = WRITING_THEME_EXAMS[exercise.id]
+    const text = normalize(examText(exam))
+    // 京都大学の令和7年度は、問いが日本語の指示（英文の問いはない）。
+    if (exercise.id !== 'wt_pre1_ai_imagination') assert.ok(text.includes(normalize(exercise.question)), `${exercise.id}: 問いの英文が問題文にない`)
+    const conditions = normalize(exam.blocks.filter((block) => ['ask', 'question', 'conditions'].includes(block.t)).flatMap(blockTexts).join(' '))
+    const numbers = conditions.match(/\d+/gu)?.map(Number) ?? []
+    assert.ok(numbers.includes(exercise.wordRange[0]) || numbers.includes(exercise.wordRange[1]), `${exercise.id}: 語数の条件（${exercise.wordRange}）が指示にない`)
+  }
+})
+
+test('資料のある題はすべて書き下ろしで、資料のない題は指示と問いだけ', () => {
+  assert.deepEqual(themes.filter((exercise) => WRITING_THEME_EXAMS[exercise.id].adapted).map((exercise) => exercise.id).sort(), [...ADAPTED].sort())
+  for (const exercise of themes) {
+    const exam = WRITING_THEME_EXAMS[exercise.id]
+    const materials = exam.blocks.filter((block) => ['chat', 'ads', 'figures'].includes(block.t) || (block.t === 'passage' && normalize(block.paras.join(' ')) !== normalize(exercise.question)))
+    if (exam.adapted) assert.ok(materials.length > 0, `${exercise.id}: 書き下ろしの資料がない`)
+    // 資料のない題の passage・chat は問いの文そのもの（先生の問いかけ・ルーシーの質問）。
+    else for (const block of materials) assert.ok(normalize(blockTexts(block).join(' ')).includes(normalize(exercise.question)) || block.t === 'chat', `${exercise.id}: 改変していない資料がある`)
+  }
+})
+
+test('下線・波線の印は閉じていて、設問が指す番号の下線が資料にある。注のある語はすべて注にある', () => {
+  for (const exercise of themes) {
+    const exam = WRITING_THEME_EXAMS[exercise.id]
+    const text = examText(exam)
+    assert.ok(!/\[\[|\]\]/u.test(text.replace(MARK, '')), `${exercise.id}: 閉じていない印`)
+    const marks = [...text.matchAll(MARK)].map((match) => match[1])
+    for (const block of exam.blocks.filter((entry) => entry.t === 'ask')) {
+      for (const [, number] of block.text.matchAll(/下線部([①-⑳])/gu)) assert.ok(marks.includes(number), `${exercise.id}: 下線部${number}が資料にない`)
+      if (block.text.includes('〰〰線部')) assert.ok(marks.includes('~'), `${exercise.id}: 波線が資料にない`)
+    }
+    const noted = exam.blocks.filter((block) => block.t === 'notes').flatMap((block) => block.items.map(([word]) => word.toLowerCase()))
+    for (const [, word] of text.matchAll(/\*([A-Za-z][A-Za-z-]*)/gu)) {
+      assert.ok(noted.some((entry) => entry.startsWith(word.toLowerCase()) || word.toLowerCase().startsWith(entry.replace(/\(s\).*$/u, '').split(' ')[0])), `${exercise.id}: *${word} の注がない`)
+    }
+  }
+})
+
+test('書き出しが決まっている題は、模範解答がどれもその書き出しで始まる', () => {
+  for (const exercise of themes) {
+    const starters = WRITING_THEME_EXAMS[exercise.id].blocks.find((block) => block.t === 'starters')
+    if (!starters) continue
+    for (const model of exercise.models) assert.ok(starters.items.some((start) => model.startsWith(`${start} `)), `${exercise.id}: ${model}`)
+  }
+  assert.ok(WRITING_THEME_EXAMS.wt_5_local_food.blocks.some((block) => block.t === 'starters'))
+})
+
+test('英作文の画面は、はじめと組み立ての途中に冊子のとおりの問題文を出す', () => {
+  const source = readFileSync(new URL('../src/screens/WritingPlay.jsx', import.meta.url), 'utf8')
+  assert.equal(source.match(/<WritingExamSheet exam=\{getWritingThemeExam\(exercise\.id\)\} \/>/gu)?.length, 2)
+  assert.ok(source.includes('data-writing-exam-toggle'))
+  assert.ok(!/exercise\.(scene|task)\b/u.test(source), '要約した場面・指示は画面に出さない')
+})

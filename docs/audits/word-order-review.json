@@ -8593,15 +8593,15 @@
       "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
-      "id": "wt_5_local_food:stance.a~think",
+      "id": "wt_5_local_food:stance.a~idea",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I agree with this idea",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I",
+        "agree",
+        "with",
+        "this",
+        "idea"
       ],
       "form": "cards",
       "alternatives": [],
@@ -8611,12 +8611,12 @@
     {
       "id": "wt_5_local_food:stance.b~agree",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I disagree with Kenta",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I",
+        "disagree",
+        "with",
+        "Kenta"
       ],
       "form": "cards",
       "alternatives": [],
@@ -8624,15 +8624,15 @@
       "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
-      "id": "wt_5_local_food:stance.b~think",
+      "id": "wt_5_local_food:stance.b~idea",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I disagree with this idea",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I",
+        "disagree",
+        "with",
+        "this",
+        "idea"
       ],
       "form": "cards",
       "alternatives": [],
