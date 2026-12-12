@@ -120,3 +120,60 @@ test('現代文の読み方のルールは、詳しい欄からルールの一�
   await page.locator('[data-kokugo-dictionary-go="open"]').click()
   await waitScreen('gendaiRules')
 })
+
+// 2026-12-12 の依頼（requests/2026-12-12-kokugo-dictionary-reading-reference.json）：読解の資料。
+test('読解の資料：テーマ別に抽象語句を一覧し、テーマの資料と本文での使われ方を見て、用例から本文へ進む', async () => {
+  await page.evaluate(() => window.__dictTest.store.getState().navigate('kokugoHome'))
+  await waitScreen('kokugoHome')
+  await page.evaluate(() => window.__dictTest.store.getState().navigate('kokugoDictionary'))
+  await waitScreen('kokugoDictionary')
+  assert.equal(await page.locator('[data-kokugo-dictionary-theme-entry]').count(), 12)
+
+  // 「近代・歴史・時間」のテーマを開くと、テーマの資料と、そのテーマの抽象語句だけが並ぶ。
+  await page.locator('[data-kokugo-dictionary-theme-entry="modern"]').click()
+  await settle()
+  assert.equal(await page.locator('[data-kokugo-dictionary-theme-filter="modern"]').count(), 1)
+  assert.match(await page.locator('[data-kokugo-dictionary-theme="modern"]').innerText(), /対立の軸[\s\S]*近代 ⇔ 前近代[\s\S]*読むときの着眼点/)
+  const rows = await page.locator('[data-kokugo-dictionary-entry]').evaluateAll((items) => items.map((item) => item.dataset.kokugoDictionaryEntry))
+  assert.ok(rows.includes('abstract:ab-近代'), rows.join(' '))
+  assert.ok(rows.every((id) => id.startsWith('abstract:')))
+
+  // 抽象語句「記憶」：テーマの資料と、現代文の本文での使われ方。用例を押すとその本文を開く。
+  await page.locator('[data-kokugo-dictionary-theme-filter] button').click()
+  await search('記憶')
+  await page.locator('[data-kokugo-dictionary-entry="abstract:ab-記憶"]').click()
+  await page.locator('[data-kokugo-dictionary-detail="abstract:ab-記憶"]').waitFor()
+  assert.equal(await page.locator('[data-kokugo-dictionary-theme="self"]').count(), 1)
+  const usage = page.locator('[data-kokugo-dictionary-usage]').first()
+  assert.match(await usage.innerText(), /記録と記憶/)
+  await usage.click()
+  await waitScreen('gendaiLesson')
+  assert.equal(await page.evaluate(() => window.__dictTest.store.getState().params.passageId), 'gd_kiroku')
+  await page.evaluate(() => window.__dictTest.store.getState().back())
+  await waitScreen('kokugoDictionary')
+  assert.equal(await page.locator('[data-kokugo-dictionary-input]').inputValue(), '記憶')
+
+  // 古文単語「かばかり」の用例は『徒然草』の文で、押すとその文の位置で名作を開く。
+  await search('かばかり')
+  await page.locator('[data-kokugo-dictionary-entry="kotenWord:k414"]').click()
+  const kotenUsage = page.locator('[data-kokugo-dictionary-usage]').first()
+  await kotenUsage.waitFor()
+  assert.match(await kotenUsage.innerText(), /徒然草/)
+  await kotenUsage.click()
+  await waitScreen('literatureReader')
+  assert.deepEqual(
+    await page.evaluate(() => { const { workId, sentence } = window.__dictTest.store.getState().params; return { workId, sentence } }),
+    { workId: 'lit_ja_tsurezure_ishimizu', sentence: 1 },
+  )
+  await page.evaluate(() => window.__dictTest.store.getState().back())
+  await waitScreen('kokugoDictionary')
+
+  // 現代文の本文の項目には、要旨・対比の軸・本文に出てくる語があり、語を押すとその項目へ移る。
+  await search('雨の名前')
+  await page.locator('[data-kokugo-dictionary-entry="gendaiPassage:gd_ct_ame"]').click()
+  const detail = page.locator('[data-kokugo-dictionary-detail="gendaiPassage:gd_ct_ame"]')
+  await detail.waitFor()
+  assert.match(await detail.innerText(), /要旨[\s\S]*対比の軸[\s\S]*本文に出てくる語/)
+  await page.locator('[data-kokugo-dictionary-keyword="kotowaza:kt-狐の嫁入り"]').click()
+  await page.locator('[data-kokugo-dictionary-detail="kotowaza:kt-狐の嫁入り"]').waitFor()
+})
