@@ -23,6 +23,7 @@ import { KANBUN_CULTURE } from '../data/kanbun-culture.js'
 import { KANBUN_KUNDOKU_EXERCISES } from '../data/kanbun-kundoku.js'
 import { KANBUN_LEVEL_BY_ID } from '../data/kanbun-meta.js'
 import { GENDAI_COURSES, GENDAI_PASSAGES, GENDAI_RULES } from '../data/gendai/index.js'
+import { GENDAI_PASSAGE_SUMMARIES } from '../data/gendai/passage-summaries.js'
 import { wordBookLaunchTarget } from './wordBookLaunch.js'
 
 // 大きなくくり（絞り込みのタブ）。
@@ -250,6 +251,7 @@ function gendaiRuleEntry(rule) {
 }
 
 function gendaiPassageEntry(passage) {
+  const reference = GENDAI_PASSAGE_SUMMARIES[passage.id]
   return {
     type: 'gendaiPassage',
     itemId: passage.id,
@@ -260,6 +262,9 @@ function gendaiPassageEntry(passage) {
     fields: [
       field('文章の種類', passage.subkind),
       field('あらすじ', passage.lead),
+      // 本文を読んで書いた要旨と読むときの軸（2026-12-12、読解の資料）。
+      field('要旨', reference?.summary),
+      field(passage.kind === 'novel' ? '心情の動き' : '対比の軸', reference?.axis),
     ],
     target: { screen: 'gendaiLesson', params: { passageId: passage.id } },
     targetLabel: 'この文章を読む',

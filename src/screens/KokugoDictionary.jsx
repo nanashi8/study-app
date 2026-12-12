@@ -10,6 +10,15 @@ import {
   normalizeKokugoQuery,
   searchKokugoDictionary,
 } from '../lib/kokugoDictionary.js'
+import {
+  ABSTRACT_THEMES,
+  ABSTRACT_THEME_BY_KEY,
+  kokugoEntryTheme,
+  kokugoEntryUsages,
+  kokugoPassageReference,
+  kokugoRuleLessons,
+  kokugoThemeEntries,
+} from '../lib/kokugoReadingReference.js'
 import { wordBookCanStudy } from '../lib/wordBookLaunch.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { Sheet } from '../components/Sheet.jsx'
@@ -20,6 +29,9 @@ import { Search, Close, ArrowRight } from '../components/Icons.jsx'
 
 // 国語辞書：国語アプリの全教材（語彙・古文・漢文・現代文）の項目を、英和辞書と同じく1本の見出しから引く。
 // 2026-12-12 の依頼（requests/2026-12-12-kokugo-dictionary.json）。見出しと索引は lib/kokugoDictionary.js。
+// 同じ日の依頼（requests/2026-12-12-kokugo-dictionary-reading-reference.json）で、読解の資料も兼ねるようにした：
+// 本文での使われ方（用例）・抽象語句の評論のテーマと資料・テーマ別の一覧・現代文の本文の要旨と本文に出てくる語・
+// 読み方のルールを使う問題。資料は lib/kokugoReadingReference.js。
 
 const COLOR = '#0f766e'
 // 一度に並べる見出しの数。続きは「続きを表示」で足していく。
@@ -63,9 +75,140 @@ function EntryRow({ entry, onOpen }) {
   )
 }
 
+// 欄の見出し。詳しい欄の中の資料の欄は、どれも同じ形で始める。
+function SectionTitle({ children }) {
+  return <h3 className="text-[11px] font-black text-teal-700">{children}</h3>
+}
+
+// 評論のテーマの資料：ひとことの説明・対立の軸・よくある論の運び・読むときの着眼点。
+function ThemeReference({ theme, onList }) {
+  return (
+    <section className="space-y-2 rounded-2xl bg-indigo-50 px-3 py-2.5" data-kokugo-dictionary-theme={theme.id}>
+      <SectionTitle>{`評論のテーマ「${theme.label}」の資料`}</SectionTitle>
+      <p className="text-sm font-bold leading-relaxed text-ink">{theme.summary}</p>
+      <div>
+        <p className="text-[11px] font-black text-indigo-700">対立の軸</p>
+        <ul className="mt-1 flex flex-wrap gap-1.5">
+          {theme.axes.map((axis) => (
+            <li key={axis} className="rounded-lg bg-white px-2 py-0.5 text-xs font-extrabold text-indigo-800 ring-1 ring-indigo-100">{axis}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p className="text-[11px] font-black text-indigo-700">よくある論の運び</p>
+        <p className="mt-0.5 text-sm font-bold leading-relaxed text-ink">{theme.flow}</p>
+      </div>
+      <div>
+        <p className="text-[11px] font-black text-indigo-700">読むときの着眼点</p>
+        <ul className="mt-0.5 space-y-1">
+          {theme.points.map((point) => (
+            <li key={point} className="text-sm font-bold leading-relaxed text-ink">{`・${point}`}</li>
+          ))}
+        </ul>
+      </div>
+      {onList && (
+        <button
+          type="button"
+          onClick={() => onList(theme.id)}
+          className="w-full rounded-xl bg-white px-3 py-2 text-xs font-extrabold text-indigo-700 ring-1 ring-indigo-200 active:bg-indigo-100"
+          data-kokugo-dictionary-theme-list={theme.id}
+        >
+          {`このテーマの語（${kokugoThemeEntries(theme.id).length}語）を一覧で見る`}
+        </button>
+      )}
+    </section>
+  )
+}
+
+// 本文での使われ方：その語が使われている読解本文の文。押すとその本文（または項目）を開く。
+function UsageList({ entry, onOpenTarget }) {
+  const usages = useMemo(() => kokugoEntryUsages(entry), [entry])
+  if (!usages.total) return null
+  return (
+    <section className="space-y-1.5" data-kokugo-dictionary-usages={usages.total}>
+      <SectionTitle>本文での使われ方</SectionTitle>
+      {usages.items.map((item) => {
+        const at = item.term ? item.text.indexOf(item.term) : -1
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onOpenTarget(item.target)}
+            className="block w-full rounded-2xl bg-amber-50 px-3 py-2 text-left active:bg-amber-100"
+            data-kokugo-dictionary-usage={item.id}
+          >
+            <span className="block text-[10px] font-black text-amber-700">{`${item.sourceLabel}「${item.title}」`}</span>
+            <span className="mt-0.5 block text-sm font-bold leading-relaxed text-ink">
+              {at >= 0 ? (
+                <>
+                  {item.text.slice(0, at)}
+                  <mark className="rounded bg-amber-200 px-0.5 text-ink">{item.term}</mark>
+                  {item.text.slice(at + item.term.length)}
+                </>
+              ) : item.text}
+            </span>
+          </button>
+        )
+      })}
+      {usages.total > usages.items.length && (
+        <p className="px-1 text-[11px] font-bold text-ink/45">{`ほかに${usages.total - usages.items.length}文で使われています`}</p>
+      )}
+    </section>
+  )
+}
+
+// 現代文の本文に出てくる辞書の語（抽象語句・四字熟語・ことわざ）。押すとその項目を開く。
+function PassageKeywords({ keywords, onOpenEntry }) {
+  if (!keywords.length) return null
+  return (
+    <section className="space-y-1.5" data-kokugo-dictionary-keywords={keywords.length}>
+      <SectionTitle>{`本文に出てくる語（${keywords.length}語）`}</SectionTitle>
+      <ul className="flex flex-wrap gap-1.5">
+        {keywords.map((item) => (
+          <li key={item.id}>
+            <button
+              type="button"
+              onClick={() => onOpenEntry(item.id)}
+              className="rounded-lg bg-white px-2 py-1 text-xs font-extrabold text-teal-800 ring-1 ring-teal-200 active:bg-teal-50"
+              data-kokugo-dictionary-keyword={item.id}
+            >
+              {item.head}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+// 読み方のルールを使う問題。押すとその本文を開く。
+function RuleLessons({ lessons, onOpenTarget }) {
+  if (!lessons.length) return null
+  return (
+    <section className="space-y-1.5" data-kokugo-dictionary-rule-lessons={lessons.length}>
+      <SectionTitle>{`この読み方を使う問題（${lessons.length}問）`}</SectionTitle>
+      {lessons.map((lesson) => (
+        <button
+          key={lesson.id}
+          type="button"
+          onClick={() => onOpenTarget(lesson.target)}
+          className="block w-full rounded-2xl bg-sky-50 px-3 py-2 text-left active:bg-sky-100"
+          data-kokugo-dictionary-rule-lesson={lesson.id}
+        >
+          <span className="block text-[10px] font-black text-sky-700">{`現代文「${lesson.title}」`}</span>
+          <span className="mt-0.5 block text-sm font-bold leading-relaxed text-ink">{lesson.text}</span>
+        </button>
+      ))}
+    </section>
+  )
+}
+
 // 見出しを押して開く、項目の詳しい欄。下に、その項目を学ぶ行き先と単語帳ボタンを置く。
-function EntrySheet({ entry, onClose, onGo }) {
+function EntrySheet({ entry, onClose, onGo, onOpenTarget, onOpenEntry, onListTheme }) {
   const studyable = entry?.notebook && wordBookCanStudy(entry.notebook)
+  const theme = entry ? kokugoEntryTheme(entry) : null
+  const passage = entry ? kokugoPassageReference(entry) : null
+  const lessons = entry ? kokugoRuleLessons(entry) : []
   return (
     <Sheet
       open={Boolean(entry)}
@@ -108,6 +251,11 @@ function EntrySheet({ entry, onClose, onGo }) {
               </div>
             ))}
           </dl>
+          <UsageList entry={entry} onOpenTarget={onOpenTarget} />
+          {passage && <PassageKeywords keywords={passage.keywords} onOpenEntry={onOpenEntry} />}
+          <RuleLessons lessons={lessons} onOpenTarget={onOpenTarget} />
+          {theme && <ThemeReference theme={theme} onList={onListTheme} />}
+          {passage?.theme && <ThemeReference theme={passage.theme} onList={onListTheme} />}
         </div>
       )}
     </Sheet>
@@ -122,31 +270,61 @@ export function KokugoDictionaryScreen() {
   const [q, setQ] = useState(() => (typeof params.q === 'string' ? params.q : ''))
   const [group, setGroup] = useState(() => (TABS.some((tab) => tab.id === params.group) ? params.group : 'all'))
   const [paging, setPaging] = useState(() => ({
-    key: `${group}\u001f${normalizeKokugoQuery(q)}`,
+    key: `${group}\u001f${normalizeKokugoQuery(q)}\u001f${ABSTRACT_THEME_BY_KEY[params.theme] ? params.theme : ''}`,
     count: Number.isInteger(params.shown) && params.shown > PAGE ? params.shown : PAGE,
   }))
+  // 評論のテーマ別の一覧を見ているときのテーマ（抽象語句をテーマで絞る）。
+  const [themeId, setThemeId] = useState(() => (ABSTRACT_THEME_BY_KEY[params.theme] ? params.theme : null))
+  const theme = themeId ? ABSTRACT_THEME_BY_KEY[themeId] : null
   const [openId, setOpenId] = useState(null)
   const opened = openId ? KOKUGO_DICTIONARY_BY_ID[openId] : null
 
   const query = normalizeKokugoQuery(q)
-  const pool = useMemo(() => searchKokugoDictionary(query), [query])
+  const pool = useMemo(() => {
+    if (!theme) return searchKokugoDictionary(query)
+    const words = kokugoThemeEntries(theme.id)
+    if (!query) return words
+    const hits = new Set(searchKokugoDictionary(query))
+    return words.filter((entry) => hits.has(entry))
+  }, [query, theme])
   const counts = useMemo(() => {
     const tally = { all: pool.length, vocab: 0, koten: 0, kanbun: 0, gendai: 0 }
     for (const entry of pool) tally[entry.group] += 1
     return tally
   }, [pool])
   const listed = useMemo(() => (group === 'all' ? pool : pool.filter((entry) => entry.group === group)), [group, pool])
-  const pagingKey = `${group}\u001f${query}`
+  const pagingKey = `${group}\u001f${query}\u001f${themeId ?? ''}`
   const shown = paging.key === pagingKey ? paging.count : PAGE
 
-  const go = (entry, mode) => {
-    const back = { q, group, shown }
+  const backParams = () => {
+    const back = { q, group, shown, theme: themeId }
     replaceParams({ ...params, ...back })
+    return back
+  }
+  const go = (entry, mode) => {
+    const back = backParams()
     const target = kokugoEntryTarget(entry, mode, { screen: 'kokugoDictionary', params: back })
     if (!target) return
     setOpenId(null)
     navigate(target.screen, target.params)
   }
+  // 用例・問題から本文へ。辞書の別の項目を指すときは、その項目の詳しい欄を開く。
+  const openTarget = (target) => {
+    if (target.entryId) {
+      setOpenId(target.entryId)
+      return
+    }
+    backParams()
+    setOpenId(null)
+    navigate(target.screen, target.params)
+  }
+  const listTheme = (id) => {
+    setOpenId(null)
+    setThemeId(id)
+    setQ('')
+    setGroup('all')
+  }
+  const showList = Boolean(query || theme)
 
   return (
     <div className="flex h-full flex-col">
@@ -174,9 +352,18 @@ export function KokugoDictionaryScreen() {
           )}
         </div>
 
-        {query && (
+        {theme && (
+          <div className="mt-2 flex items-center gap-2 rounded-2xl bg-indigo-50 px-3 py-2" data-kokugo-dictionary-theme-filter={theme.id}>
+            <span className="min-w-0 flex-1 text-xs font-extrabold text-indigo-800">{`評論のテーマ「${theme.label}」の抽象語句`}</span>
+            <IconButton onClick={() => setThemeId(null)} className="h-7 w-7" aria-label="テーマの絞り込みを外す">
+              <Close size={14} />
+            </IconButton>
+          </div>
+        )}
+
+        {showList && (
           <>
-            <div className="mt-2 flex gap-1.5 overflow-x-auto pb-0.5" role="group" aria-label="教材で絞り込む">
+            {!theme && <div className="mt-2 flex gap-1.5 overflow-x-auto pb-0.5" role="group" aria-label="教材で絞り込む">
               {TABS.map((tab) => (
                 <button
                   key={tab.id}
@@ -191,16 +378,21 @@ export function KokugoDictionaryScreen() {
                   {tab.label} {counts[tab.id]}
                 </button>
               ))}
-            </div>
+            </div>}
             <p className="mt-2 px-1 text-xs font-bold text-ink/40" data-kokugo-dictionary-count={listed.length}>
-              {`「${q.trim()}」に当たる${listed.length}件`}
+              {query ? `「${q.trim()}」に当たる${listed.length}件` : `${listed.length}語`}
             </p>
           </>
         )}
       </div>
 
       <div className="no-scrollbar mt-1 flex-1 overflow-y-auto px-4 pb-4" data-return-scroll="kokugo-dictionary">
-        {!query ? (
+        {theme && !query && (
+          <div className="mb-2">
+            <ThemeReference theme={theme} />
+          </div>
+        )}
+        {!showList ? (
           <div className="px-2 py-8 text-center">
             <div className="text-4xl">📖</div>
             <p className="mt-3 font-extrabold text-ink/70">調べたい言葉を入力</p>
@@ -210,6 +402,23 @@ export function KokugoDictionaryScreen() {
                 <li key={type.id}><KindBadge type={type.id} /></li>
               ))}
             </ul>
+            <section className="mt-7 text-left" aria-label="評論のテーマ別に見る">
+              <h2 className="px-1 text-xs font-black text-ink/50">評論のテーマ別に見る（読解の資料）</h2>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {ABSTRACT_THEMES.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => listTheme(item.id)}
+                    className="rounded-2xl bg-white px-3 py-2 text-left shadow-sm active:bg-indigo-50"
+                    data-kokugo-dictionary-theme-entry={item.id}
+                  >
+                    <span className="block text-sm font-extrabold text-indigo-800">{item.label}</span>
+                    <span className="block text-[11px] font-bold text-ink/45">{`${kokugoThemeEntries(item.id).length}語`}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
           </div>
         ) : listed.length === 0 ? (
           <p className="px-6 py-12 text-center text-sm font-bold text-ink/40" data-kokugo-dictionary-empty>
@@ -229,7 +438,14 @@ export function KokugoDictionaryScreen() {
         )}
       </div>
 
-      <EntrySheet entry={opened} onClose={() => setOpenId(null)} onGo={go} />
+      <EntrySheet
+        entry={opened}
+        onClose={() => setOpenId(null)}
+        onGo={go}
+        onOpenTarget={openTarget}
+        onOpenEntry={setOpenId}
+        onListTheme={listTheme}
+      />
     </div>
   )
 }

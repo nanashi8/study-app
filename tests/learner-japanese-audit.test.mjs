@@ -214,7 +214,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-11、英単語・熟語のテストの答え合わせで選択肢の行が読む英語を決める部品（src/lib/quizChoiceSpeech.js。画面に出す日本語は持たない）で 426
   // （requests/2026-12-11-quiz-choice-speech.json）。
   // 2026-12-12、国語辞書の画面（src/screens/KokugoDictionary.jsx）と見出しの索引（src/lib/kokugoDictionary.js）で 428（requests/2026-12-12-kokugo-dictionary.json）。
-  assert.equal(result.learnerFiles, 428)
+  // 2026-12-12、国語辞書の読解の資料（src/lib/kokugoReadingReference.js）で 429（requests/2026-12-12-kokugo-dictionary-reading-reference.json）。
+  assert.equal(result.learnerFiles, 429)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -320,7 +321,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 19509（requests/2026-12-12-writing-compose-choices.json）。
   // 2026-12-12、国語辞書の画面（見出し・検索の欄・絞り込み・詳しい欄・行き先のボタン）と、見出しの種類・欄の名前で 19555
   // （requests/2026-12-12-kokugo-dictionary.json）。
-  assert.equal(result.learnerJapaneseEntries, 19555)
+  // 2026-12-12、国語辞書の読解の資料（用例・テーマの資料・テーマ別の一覧・本文に出てくる語・読み方を使う問題）で 19592
+  // （requests/2026-12-12-kokugo-dictionary-reading-reference.json）。
+  assert.equal(result.learnerJapaneseEntries, 19592)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -374,7 +377,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-11、答え合わせの選択肢の行の発音ボタンの名前（選択肢の発音）で、重なりのない文が 14380（requests/2026-12-11-quiz-choice-speech.json）。
   // 2026-12-12、英作文の画面を簡素にして、重複なしが 14380 から 14349 になった（requests/2026-12-12-writing-compose-choices.json）。
   // 2026-12-12、国語辞書の画面と見出しの種類・欄の名前で、重なりのない文が 14369（requests/2026-12-12-kokugo-dictionary.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14369)
+  // 2026-12-12、国語辞書の読解の資料で、重なりのない文が 14400（requests/2026-12-12-kokugo-dictionary-reading-reference.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14400)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -462,7 +466,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-11、答え合わせの選択肢の行が読む英語を決める部品（src/lib/quizChoiceSpeech.js）で +1（requests/2026-12-11-quiz-choice-speech.json）。
     + 1
     // 2026-12-12、国語辞書の画面（src/screens/KokugoDictionary.jsx）と見出しの索引（src/lib/kokugoDictionary.js）で +2（requests/2026-12-12-kokugo-dictionary.json）。
-    + 2)
+    + 2
+    // 2026-12-12、国語辞書の読解の資料（src/lib/kokugoReadingReference.js）・抽象語句の評論のテーマ（src/data/kokugo-vocab/abstract-themes.js）・
+    // 現代文の要旨（src/data/gendai/passage-summaries.js）で +3（requests/2026-12-12-kokugo-dictionary-reading-reference.json）。
+    + 3)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -590,7 +597,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-11、答え合わせの選択肢の行の発音ボタンの名前（選択肢の発音）で +1（requests/2026-12-11-quiz-choice-speech.json）。
     + 1 + 1082
     // 2026-12-12、国語辞書の画面と見出しの種類・欄の名前で +46（requests/2026-12-12-kokugo-dictionary.json）。
-    + 46)
+    + 46
+    // 2026-12-12、抽象語句1,341語の評論のテーマ（語の id が日本語）とテーマごとの資料、現代文23本の要旨、
+    // 読解の資料の画面と部品で +1550（requests/2026-12-12-kokugo-dictionary-reading-reference.json）。
+    + 1550)
   assert.equal(result.issues.length, 0)
 })
 
