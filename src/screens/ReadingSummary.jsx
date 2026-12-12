@@ -83,7 +83,7 @@ export function ReadingSummaryScreen() {
           openHint="詳細"
           badgeFor={(item) => <WordLevelBadge word={item} marks={{ 'data-reading-summary-word-level': item.id }} />}
           actionsFor={(item) => <WordRowActions word={item} />}
-          actionsSpace="pr-[4.5rem]"
+          actionsSpace="pr-24"
           emptyMessage="この長文に出てきた単語はありません。"
         />
 
