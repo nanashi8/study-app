@@ -8,7 +8,7 @@
   "sessions": [
     "f8352338-ecdf-4f61-840c-d075e76ddb59"
   ],
-  "status": "open",
+  "status": "done",
   "decisions": [
     "区切りごとの選ぶ画面は1つ：書き出しの語（表現）ごとに、内容の語句を並べ、1回押すとその書き出しと内容に決まって並べる画面へ進む。別の「内容を選ぶ」画面はなくす"
   ],
@@ -26,7 +26,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "c8c40799 で全教材監査を通して main に push し、公開の処理が通った（2026-12-12）"
     }
   ]
 }
