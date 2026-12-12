@@ -150,8 +150,9 @@ export const LearningRecordRow = memo(function LearningRecordRow({
   // カードの右下に重ねて置くボタン（発音・単語帳など）。button の入れ子にしないよう行の外に置き、行と一緒に横へ動かす。
   // 語源を出す行（英単語・熟語）は、語源をカードの幅いっぱいに使うため右上に置く。
   actions = null,
-  // 右上に置いたボタンのぶん、見出しの行の右に空ける幅（ボタン1つ＝pr-10、2つ＝pr-[4.5rem]）。
-  actionsSpace = 'pr-10',
+  // 右上に置いたボタンのぶん、見出しの行の右に空ける幅（ボタン1つ＝pr-16、2つ＝pr-24）。
+  // ボタンの押せる範囲（見た目の丸の外へ 16px ずつ広げた分）まで空け、「暗記 ›」の印と重ねない（2026-12-12）。
+  actionsSpace = 'pr-16',
 }) {
   const word = rowWord(row)
   const id = word.id ?? row.id
@@ -289,15 +290,20 @@ export const LearningRecordRow = memo(function LearningRecordRow({
           </span>
         )}
       </button>
+      {/* ボタンの丸（32px）の外を 16px ずつ押せるようにする（2026-12-12）。丸を少し外すと下の行に当たり、
+          詳細や暗記へ進んでいたため。外側の余白は負の margin で打ち消し、丸の位置は変えない。
+          余白を押したら、いちばん近いボタンを押したことにする。 */}
       {actions && (
         <div
           className={cx(
-            'absolute right-1.5 flex items-center gap-0.5 transition-transform',
+            'absolute right-1.5 -m-4 flex items-center gap-0.5 p-4 transition-transform',
             actionsTop ? 'top-1.5' : 'bottom-1',
             swipeOffset ? 'duration-0' : 'duration-200',
           )}
           style={swipeStyle(swipeOffset)}
+          onClick={pressNearestAction}
           data-learning-record-actions={id}
+          data-learning-record-actions-hit-slop="16"
         >
           {actions}
         </div>
@@ -305,6 +311,26 @@ export const LearningRecordRow = memo(function LearningRecordRow({
     </div>
   )
 })
+
+// 行のボタンの余白を押したとき、押した点にいちばん近いボタンを押す（ボタンそのものを押したときは何もしない）。
+export function pressNearestAction(event) {
+  if (event.target.closest?.('button')) return
+  const buttons = [...event.currentTarget.querySelectorAll('button')]
+    .filter((button) => !button.disabled)
+  let nearest = null
+  let best = Infinity
+  for (const button of buttons) {
+    const box = button.getBoundingClientRect()
+    const dx = event.clientX - (box.left + box.width / 2)
+    const dy = event.clientY - (box.top + box.height / 2)
+    const distance = dx * dx + dy * dy
+    if (distance < best) {
+      best = distance
+      nearest = button
+    }
+  }
+  nearest?.click()
+}
 
 // 英単語の一覧の行。カードの右下にその語の発音ボタンを置く。
 export function VocabularyHistoryRow(props) {

@@ -89,7 +89,7 @@ export function NormalLearningRecordList({
   // 行の見出しの行に足す印（押せないもの）と、カードの右下に置くボタンを返す。
   badgeFor,
   actionsFor,
-  // 右上に置くボタンのぶん見出しの右に空ける幅（ボタンが2つなら pr-[4.5rem]）。
+  // 右上に置くボタンのぶん見出しの右に空ける幅（ボタンが2つなら pr-24）。
   actionsSpace,
   renderAfter,
   // renderAfter の中身が「項目」とこの値だけで決まるときに渡す。同じなら前の中身を使い、行の下を描き直さない

@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-12-catalog-speak-hit-area",
+  "title": "一覧で確認の行の発音ボタンの押せる範囲を広げ、外れて詳細へ進まないようにする",
+  "asked": [
+    "一覧で確認の発音ボタンの判定が狭く、詳細に画面遷移してしまうので、範囲を広げなさい。",
+    "発音ボタンを押して、詳細画面に遷移しないようにしろ"
+  ],
+  "sessions": [
+    "5a41cf14-48e7-4f31-b0e1-568cc365f227"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "row-action-hit-area",
+      "text": "一覧の行（LearningRecordRow）の右上・右下に置く発音などのボタンは、見た目の丸（32px）より広い 64px 四方（丸の外 16px）を押せ、その範囲を押しても行の詳細・暗記へ進まない。見出しの行の右の空きもその範囲に合わせて広げ、「暗記 ›」の印と重ならない",
+      "population": "LearningRecordRow の actions を使う全ての一覧（英単語の一覧で確認 VocabularyHistoryRow・長文の単語まとめ ReadingSummary）",
+      "check": "node --test tests/catalog-row-speak-hit-area.test.mjs",
+      "status": "done",
+      "progress": "行の部品 LearningRecordRow の発音などのボタンの置き場を、見た目の位置は変えずに丸の外 16px ずつ押せるように広げ（1つで 64px 四方）、余白を押したらいちばん近いボタンを押す。見出しの行の右の空きを pr-10→pr-16（ボタン2つは pr-[4.5rem]→pr-24）に広げた。英単語5級の一覧の6行・長文の単語まとめの6行で、丸の左・下の 6px と 14px 外、左下 10px 外を押すと読み上げて画面は一覧のまま（直す前は vocabStudy へ進んだ）。WebKit（iPhone 13）の指のタップでも丸の外 14px まで一覧のまま。catalog-tools-dock の全一覧で押せる範囲が見出しの印と重ならない"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
