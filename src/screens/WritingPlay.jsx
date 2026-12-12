@@ -213,14 +213,6 @@ function WritingThemeBriefing({ exercise, onClose, onChoosePlan, onResume }) {
             <SpeakButton text={exercise.question} size="sm" />
           </div>
           <p className="mt-3 text-xs font-bold leading-relaxed text-ink/70">{exercise.task}</p>
-          <ul className="mt-2 space-y-1" data-writing-rubric>
-            {exercise.rubric.map((item) => (
-              <li key={item} className="flex items-start gap-1.5 text-[11px] font-bold leading-relaxed text-ink/55">
-                <Check size={13} className="mt-0.5 shrink-0 text-emerald-600" />
-                {item}
-              </li>
-            ))}
-          </ul>
         </section>
 
         {onResume && (

@@ -115,6 +115,11 @@ test('英作文の画面は1画面に選ぶことを1つにし、飾りの大き
   // 練習画面は、書き出し・内容・並べるのどれか1つだけを出す。
   for (const phase of ['expr', 'content', 'arrange']) assert.match(play, new RegExp(`phase === '${phase}'`))
   assert.equal((play.match(/<h1 /g) ?? []).length, 4, '見出しは お題の構成・書き出し・内容・並べる の各画面に1つ')
+  // お題の画面の「どの構成で書く？」より上は問題文（場面・英語の問い・書くことの指示）だけ（2026-12-12、
+  // requests/2026-12-12-writing-briefing-question-only.json）。採点で見られるところの一覧は出さない。
+  const briefing = play.slice(play.indexOf('function WritingThemeBriefing'), play.indexOf('どの構成で書く？'))
+  assert.doesNotMatch(briefing, /rubric/)
+  assert.deepEqual([...new Set([...briefing.matchAll(/\{exercise\.(\w+)\}/g)].map((m) => m[1]))], ['scene', 'question', 'task'])
   // 入口は、切り替え2つ・級・一覧だけ。
   assert.match(list, /function Segmented/)
   assert.doesNotMatch(list, /data-writing-roles|profile\.skills|英文を組み立てる/)
