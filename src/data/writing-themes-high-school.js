@@ -28,12 +28,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '質問に対するあなたの答えと、その理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['大切なものを1つ答えた', '理由を書いた', 'その物とのこれからを書いた'],
-    models: [
-      '（書き直す前の文は消した）',
-    ],
     plans: [
-      plan('答え→理由→これから', '大切な理由を言い、最後にこれからのことを書く', ['answer', 'reason', 'future']),
-      plan('答え→理由→様子→これから', '理由のあとに、その物の様子を足してくわしく書く', ['answer', 'reason', 'detail', 'future']),
+      plan('答え→理由→これから', '大切な理由を言い、最後にこれからのことを書く', ['answer', 'reason', 'future'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
+      plan('答え→理由→様子→これから', '理由のあとに、その物の様子を足してくわしく書く', ['answer', 'reason', 'detail', 'future'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
     ],
     start: 'thing',
     nodes: {
@@ -134,12 +139,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: 'あなたの考えと理由を15語以上の英語で書く。',
     wordRange: [15, 35],
     rubric: ['いちばんよい季節を答えた', 'その季節にできることを書いた', '天気のことをそえた'],
-    models: [
-      'I think spring is the best season. They can see beautiful cherry blossoms in many parks. It is not too hot or too cold.',
-    ],
     plans: [
-      plan('答え→できること→天気', 'その季節にできることを先に書き、最後に天気をそえる', ['answer', 'activity', 'weather']),
-      plan('答え→天気→できること', '天気を先に書き、最後にその季節にできることで結ぶ', ['answer', 'weather', 'activity']),
+      plan('答え→できること→天気', 'その季節にできることを先に書き、最後に天気をそえる', ['answer', 'activity', 'weather'], [
+        'I think spring is the best season. They can see beautiful cherry blossoms in many parks. It is not too hot or too cold.',
+        'Your family should come to Japan in spring. They will enjoy a picnic under the cherry trees. The weather is warm and nice.',
+        'I think summer is the best season. They can go to summer festivals and see fireworks. It is very hot, so they should bring a hat.',
+      ]),
+      plan('答え→天気→できること', '天気を先に書き、最後にその季節にできることで結ぶ', ['answer', 'weather', 'activity'], [
+        'I think spring is the best season. It is not too hot or too cold. They can see beautiful cherry blossoms in many parks.',
+        'Your family should come to Japan in spring. The weather is warm and nice. They will enjoy a picnic under the cherry trees.',
+        'I think summer is the best season. It is very hot, so they should bring a hat. They can go to summer festivals and see fireworks.',
+      ]),
     ],
     start: 'season',
     nodes: {
@@ -228,12 +238,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '健太さんの意見について、あなたの考えとその理由を10語以上の英語で書く。知美さんが話したこと（燃料・環境）とは違う内容にする。',
     wordRange: [10, 30],
     rubric: ['賛成か反対かを書いた', '知美さんと違う理由を書いた'],
-    models: [
-      '（書き直す前の文は消した）',
-    ],
     plans: [
-      plan('立場→理由', '賛成か反対かと、その理由だけを短く書く', ['stance', 'reason']),
-      plan('立場→理由→もう一言', '理由のあとに、もう1つ言いたいことを足す', ['stance', 'reason', 'more']),
+      plan('立場→理由', '賛成か反対かと、その理由だけを短く書く', ['stance', 'reason'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
+      plan('立場→理由→もう一言', '理由のあとに、もう1つ言いたいことを足す', ['stance', 'reason', 'more'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
     ],
     start: 'stance',
     nodes: {
@@ -275,13 +290,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: 'あなた自身の考えとその理由を20語以上35語以内の英語で書く。',
     wordRange: [20, 35],
     rubric: ['どちらが好きかを書いた', '理由を書いた'],
-    models: [
-      '（書き直す前の文は消した）',
-      '（書き直す前の文は消した）',
-    ],
     plans: [
-      plan('答え→理由1→理由2', 'よいところを2つ書いて、好きな理由を重ねる', ['answer', 'reason1', 'reason2']),
-      plan('答え→理由→まとめ', 'よいところを1つ書き、最後に「だから〜」とまとめる', ['answer', 'reason1', 'close']),
+      plan('答え→理由1→理由2', 'よいところを2つ書いて、好きな理由を重ねる', ['answer', 'reason1', 'reason2'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
+      plan('答え→理由→まとめ', 'よいところを1つ書き、最後に「だから〜」とまとめる', ['answer', 'reason1', 'close'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
     ],
     start: 'place',
     nodes: {
@@ -372,12 +391,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: 'あなた自身の考えとその理由を15語以上35語以内の英語で書く。',
     wordRange: [15, 35],
     rubric: ['連れて行く場所を勧めた', 'そこで見られるものを書いた', '一言をそえた'],
-    models: [
-      '（書き直す前の文は消した）',
-    ],
     plans: [
-      plan('勧める場所→見られるもの→結び', '見られるものを書き、最後に相手への一言で結ぶ', ['place', 'see', 'end']),
-      plan('勧める場所→見られるもの→アドバイス', '見られるものを書き、最後にいつ行くとよいかを助言する', ['place', 'see', 'tip']),
+      plan('勧める場所→見られるもの→結び', '見られるものを書き、最後に相手への一言で結ぶ', ['place', 'see', 'end'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
+      plan('勧める場所→見られるもの→アドバイス', '見られるものを書き、最後にいつ行くとよいかを助言する', ['place', 'see', 'tip'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
     ],
     start: 'place',
     nodes: {
@@ -465,12 +489,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '2つのアイデアのどちらかを選び、あなたの考えとその理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['どちらのアイデアかを書いた', 'それで人に伝わる理由を書いた'],
-    models: [
-      '（書き直す前の文は消した）',
-    ],
     plans: [
-      plan('答え→理由→見る人', 'よいところを書き、見る人がどうなるかで結ぶ', ['idea', 'reason1', 'reason2']),
-      plan('答え→理由→見る人→結び', '見る人のことのあとに、お祭りへの願いを足す', ['idea', 'reason1', 'reason2', 'close']),
+      plan('答え→理由→見る人', 'よいところを書き、見る人がどうなるかで結ぶ', ['idea', 'reason1', 'reason2'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
+      plan('答え→理由→見る人→結び', '見る人のことのあとに、お祭りへの願いを足す', ['idea', 'reason1', 'reason2', 'close'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
     ],
     start: 'idea',
     nodes: {
@@ -587,13 +616,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '2つのツアーからどちらか1つを選び、選んだツアーとその理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['どちらのツアーかを書いた', '留学生にとってのよさを理由にした'],
-    models: [
-      '（書き直す前の文は消した）',
-      '（書き直す前の文は消した）',
-    ],
     plans: [
-      plan('答え→理由→くわしく', '理由のあとに、留学生がどう楽しめるかをくわしく足す', ['claim', 'reason', 'more']),
-      plan('答え→理由→呼びかけ', '理由のあとに、「いっしょに〜しよう」と呼びかけて結ぶ', ['claim', 'reason', 'close']),
+      plan('答え→理由→くわしく', '理由のあとに、留学生がどう楽しめるかをくわしく足す', ['claim', 'reason', 'more'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
+      plan('答え→理由→呼びかけ', '理由のあとに、「いっしょに〜しよう」と呼びかけて結ぶ', ['claim', 'reason', 'close'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
     ],
     start: 'tour',
     nodes: {
@@ -735,13 +768,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '2つのアイデアからどちらか1つを選び、選んだアイデアとその理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['どちらのアイデアかを書いた', '和紙のよさに結びつく理由を書いた'],
-    models: [
-      '（書き直す前の文は消した）',
-      '（書き直す前の文は消した）',
-    ],
     plans: [
-      plan('答え→理由→くわしく', '理由のあとに、そのよさをくわしく足す', ['claim', 'reason', 'more']),
-      plan('答え→理由→結び', '理由のあとに、フランスの生徒にとってどうなるかで結ぶ', ['claim', 'reason', 'close']),
+      plan('答え→理由→くわしく', '理由のあとに、そのよさをくわしく足す', ['claim', 'reason', 'more'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
+      plan('答え→理由→結び', '理由のあとに、フランスの生徒にとってどうなるかで結ぶ', ['claim', 'reason', 'close'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
     ],
     start: 'idea',
     nodes: {
@@ -871,12 +908,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '荷物の受け取り方についてのあなたの考えと、その理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['よいと思う受け取り方を書いた', 'その方法で何がよくなるかを書いた'],
-    models: [
-      '（書き直す前の文は消した）',
-    ],
     plans: [
-      plan('考え→やり方→結果', 'やり方を書き、それで何がよくなるかで結ぶ', ['claim', 'reason', 'result']),
-      plan('考え→やり方→結果→まとめ', '結果のあとに、だれのためになるかをまとめる', ['claim', 'reason', 'result', 'close']),
+      plan('考え→やり方→結果', 'やり方を書き、それで何がよくなるかで結ぶ', ['claim', 'reason', 'result'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
+      plan('考え→やり方→結果→まとめ', '結果のあとに、だれのためになるかをまとめる', ['claim', 'reason', 'result', 'close'], [
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+        '（書き直す前の文は消した）',
+      ]),
     ],
     start: 'way',
     nodes: {

@@ -63,7 +63,10 @@ async function checkReview(label, expectedText) {
   await ui.page.waitForFunction(() => window.__spoken.length > 0)
   await ui.page.waitForTimeout(300)
   const spoken = await ui.page.evaluate(() => window.__spoken.join(' '))
-  assert.equal(spoken.replace(/\s+/gu, ' ').trim(), target.text.replace(/\s+/gu, ' ').trim(), `${label}: 押した行だけを読む`)
+  // 語句・単語として読むとき、冠詞の a は弱いアで読ませるため声には uh と渡す（src/lib/tts.js の weakArticleSpeechText）。
+  // 押した行の文と比べるときは a に戻す（2026-12-12、選択肢に a のある熟語が出ると落ちていた）。
+  const heard = spoken.replace(/(^|[^\p{L}\p{N}.'’-])uh(?=$|[^\p{L}\p{N}.'’-])/gu, '$1a')
+  assert.equal(heard.replace(/\s+/gu, ' ').trim(), target.text.replace(/\s+/gu, ' ').trim(), `${label}: 押した行だけを読む`)
   await ui.checkWidth(`${label}の答え合わせ`)
 }
 

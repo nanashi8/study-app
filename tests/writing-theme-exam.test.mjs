@@ -193,7 +193,7 @@ test('模範解答はどれも、ある選び方の経路の文章と一字一�
       assert.ok(words >= min && words <= max, `${exercise.id}: 模範解答 ${words}語`)
     }
   }
-  assert.equal(models, 26)
+  assert.equal(models, 129)
 })
 
 test('級の順に、高校入試（5級〜3級）から大学入試（準2級〜1級）へ並ぶ', () => {

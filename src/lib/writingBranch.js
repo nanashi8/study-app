@@ -452,3 +452,63 @@ export function writingStepAlternativesInPlan(exercise, plan, index, expr, optio
   const last = writingSegmentCards(writingStepSeg(expr, option)).at(-1)?.word
   return alts.filter((alt) => writingSegmentCards(alt).at(-1)?.word === last).map(withFinalStop)
 }
+
+// ── 模範解答から作る樹形図（2026-12-12、requests/2026-12-12-writing-model-tree.json）──
+// 構成ごとの模範解答（plan.models、3本）の文だけを候補にする。区切りの候補は、今の区切り（前の内容で決まる node）に
+// ある模範解答の文のうち、前の表現のあとに続けられるもの。別の模範解答の文でも、同じ node にあってつながるなら選べる
+// （乗り換え）。どの道筋も模範解答の文の組み合わせになる。
+
+const modelTrailCache = new WeakMap()
+
+// 構成の模範解答それぞれの選び方（trail）。
+export function planModelTrails(exercise, plan) {
+  if (!plan) return []
+  if (!modelTrailCache.has(plan)) {
+    const only = { ...exercise, plans: [plan] }
+    modelTrailCache.set(plan, (plan.models ?? []).map((text) => branchTrailForText(only, text)?.trail ?? null))
+  }
+  return modelTrailCache.get(plan)
+}
+
+const modelStepKey = (index, nodeId, exprKey, optionId) => `${index}|${nodeId}|${exprKey}|${optionId}`
+const modelStepSetCache = new WeakMap()
+
+export function planModelStepKeys(exercise, plan) {
+  if (!plan) return new Set()
+  if (!modelStepSetCache.has(plan)) {
+    const keys = new Set()
+    for (const trail of planModelTrails(exercise, plan)) {
+      ;(trail ?? []).forEach((entry, index) => keys.add(modelStepKey(index, entry.nodeId, entry.exprKey, entry.optionId)))
+    }
+    modelStepSetCache.set(plan, keys)
+  }
+  return modelStepSetCache.get(plan)
+}
+
+// 今の区切りの候補（模範解答の文だけ）。steps は選んだ区切りの並び（resolveBranchTrail の steps）。
+export function writingModelCandidates(exercise, plan, steps = []) {
+  const index = steps.length
+  const nodeId = index === 0 ? (plan?.start ?? exercise?.start) : nextNodeIdFor(steps.at(-1).option, plan?.slots?.[index])
+  const node = nodeId ? exercise?.nodes?.[nodeId] : null
+  if (!node || index >= (plan?.slots?.length ?? 0)) return []
+  const keys = planModelStepKeys(exercise, plan)
+  const candidates = []
+  for (const option of availableWritingOptions(node, plan)) {
+    for (const expr of availableWritingExprs(node, steps.at(-1))) {
+      if (keys.has(modelStepKey(index, node.id, expr.key, option.id))) candidates.push({ node, expr, option })
+    }
+  }
+  return candidates
+}
+
+// 模範解答の樹形図の全道筋（構成ごと）。テストと道具に使う。
+export function* writingModelPaths(exercise, plan) {
+  const walk = function* (steps) {
+    if (steps.length === plan.slots.length) {
+      yield steps
+      return
+    }
+    for (const candidate of writingModelCandidates(exercise, plan, steps)) yield* walk([...steps, candidate])
+  }
+  yield* walk([])
+}
