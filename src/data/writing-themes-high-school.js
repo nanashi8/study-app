@@ -28,12 +28,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '質問に対するあなたの答えと、その理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['大切なものを1つ答えた', '理由を書いた', 'その物とのこれからを書いた'],
-    models: [
-      'My pencil case is very important to me because it was a present from my friends for my birthday. I want to use it for a long time.',
-    ],
     plans: [
-      plan('答え→理由→これから', '大切な理由を言い、最後にこれからのことを書く', ['answer', 'reason', 'future']),
-      plan('答え→理由→様子→これから', '理由のあとに、その物の様子を足してくわしく書く', ['answer', 'reason', 'detail', 'future']),
+      plan('答え→理由→これから', '大切な理由を言い、最後にこれからのことを書く', ['answer', 'reason', 'future'], [
+        'My pencil case is very important to me because it was a present from my friends for my birthday. I want to use it for a long time.',
+        'I have a very important pencil case. This is because my mother bought it for me. I will take it to school every day.',
+        'My bike is very important to me because I ride it to school every day. I want to go to many places with it.',
+      ]),
+      plan('答え→理由→様子→これから', '理由のあとに、その物の様子を足してくわしく書く', ['answer', 'reason', 'detail', 'future'], [
+        'My pencil case is very important to me because it was a present from my friends for my birthday. It has a picture of a flower on it. I want to use it for a long time.',
+        'I have a very important pencil case. This is because my mother bought it for me. There is a picture of a cat on it. I will take it to school every day.',
+        'My bike is very important to me because I ride it to school every day. It has a big basket on it. I want to go to many places with it.',
+      ]),
     ],
     start: 'thing',
     nodes: {
@@ -134,12 +139,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: 'あなたの考えと理由を15語以上の英語で書く。',
     wordRange: [15, 35],
     rubric: ['いちばんよい季節を答えた', 'その季節にできることを書いた', '天気のことをそえた'],
-    models: [
-      'I think spring is the best season. They can see beautiful cherry blossoms in many parks. It is not too hot or too cold.',
-    ],
     plans: [
-      plan('答え→できること→天気', 'その季節にできることを先に書き、最後に天気をそえる', ['answer', 'activity', 'weather']),
-      plan('答え→天気→できること', '天気を先に書き、最後にその季節にできることで結ぶ', ['answer', 'weather', 'activity']),
+      plan('答え→できること→天気', 'その季節にできることを先に書き、最後に天気をそえる', ['answer', 'activity', 'weather'], [
+        'I think spring is the best season. They can see beautiful cherry blossoms in many parks. It is not too hot or too cold.',
+        'Your family should come to Japan in spring. They will enjoy a picnic under the cherry trees. The weather is warm and nice.',
+        'I think summer is the best season. They can go to summer festivals and see fireworks. It is very hot, so they should bring a hat.',
+      ]),
+      plan('答え→天気→できること', '天気を先に書き、最後にその季節にできることで結ぶ', ['answer', 'weather', 'activity'], [
+        'I think spring is the best season. It is not too hot or too cold. They can see beautiful cherry blossoms in many parks.',
+        'Your family should come to Japan in spring. The weather is warm and nice. They will enjoy a picnic under the cherry trees.',
+        'I think summer is the best season. It is very hot, so they should bring a hat. They can go to summer festivals and see fireworks.',
+      ]),
     ],
     start: 'season',
     nodes: {
@@ -228,12 +238,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '健太さんの意見について、あなたの考えとその理由を10語以上の英語で書く。知美さんが話したこと（燃料・環境）とは違う内容にする。',
     wordRange: [10, 30],
     rubric: ['賛成か反対かを書いた', '知美さんと違う理由を書いた'],
-    models: [
-      'I agree with Kenta because we can get fresh vegetables in season.',
-    ],
     plans: [
-      plan('立場→理由', '賛成か反対かと、その理由だけを短く書く', ['stance', 'reason']),
-      plan('立場→理由→もう一言', '理由のあとに、もう1つ言いたいことを足す', ['stance', 'reason', 'more']),
+      plan('立場→理由', '賛成か反対かと、その理由だけを短く書く', ['stance', 'reason'], [
+        'I agree with Kenta because we can get fresh vegetables in season.',
+        'I think his idea is good. This is because we can talk with the farmers who grow the food.',
+        'I don\'t agree with Kenta because local food is sometimes more expensive.',
+      ]),
+      plan('立場→理由→もう一言', '理由のあとに、もう1つ言いたいことを足す', ['stance', 'reason', 'more'], [
+        'I agree with Kenta because we can get fresh vegetables in season. Also, shopping at the market is fun.',
+        'I think his idea is good. This is because we can talk with the farmers who grow the food. Also, local food is delicious.',
+        'I don\'t agree with Kenta because local food is sometimes more expensive. Also, we need food from other countries.',
+      ]),
     ],
     start: 'stance',
     nodes: {
@@ -275,13 +290,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: 'あなた自身の考えとその理由を20語以上35語以内の英語で書く。',
     wordRange: [20, 35],
     rubric: ['どちらが好きかを書いた', '理由を書いた'],
-    models: [
-      'I like watching movies in a theater. When I go to the theater, I can enjoy the latest movie. Also, I can enjoy the powerful sound there.',
-      'I like watching movies at home. I can watch my favorite movies on the internet in my free time. Also, watching movies at home is cheaper.',
-    ],
     plans: [
-      plan('答え→理由1→理由2', 'よいところを2つ書いて、好きな理由を重ねる', ['answer', 'reason1', 'reason2']),
-      plan('答え→理由→まとめ', 'よいところを1つ書き、最後に「だから〜」とまとめる', ['answer', 'reason1', 'close']),
+      plan('答え→理由1→理由2', 'よいところを2つ書いて、好きな理由を重ねる', ['answer', 'reason1', 'reason2'], [
+        'I like watching movies in a theater. When I go to the theater, I can enjoy the latest movie. Also, I can enjoy the powerful sound there.',
+        'I like watching movies at home. I can watch my favorite movies on the internet in my free time. Also, watching movies at home is cheaper.',
+        'Watching movies in a theater is more fun for me. When I go to the theater, the big screen makes movies more exciting. Also, I can share the exciting time with my friends.',
+      ]),
+      plan('答え→理由→まとめ', 'よいところを1つ書き、最後に「だから〜」とまとめる', ['answer', 'reason1', 'close'], [
+        'I like watching movies in a theater. When I go to the theater, I can enjoy the latest movie. So I go to the theater every month.',
+        'Watching movies in a theater is more fun for me. When I go to the theater, the big screen makes movies more exciting. That is why I often go to the theater with my family.',
+        'I like watching movies at home. I can watch my favorite movies on the internet in my free time. So I watch movies at home every weekend.',
+      ]),
     ],
     start: 'place',
     nodes: {
@@ -372,12 +391,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: 'あなた自身の考えとその理由を15語以上35語以内の英語で書く。',
     wordRange: [15, 35],
     rubric: ['連れて行く場所を勧めた', 'そこで見られるものを書いた', '一言をそえた'],
-    models: [
-      'You should take your friend to Omihachiman. You can see old houses along the streets and enjoy a boat tour. I am sure that she can take nice pictures.',
-    ],
     plans: [
-      plan('勧める場所→見られるもの→結び', '見られるものを書き、最後に相手への一言で結ぶ', ['place', 'see', 'end']),
-      plan('勧める場所→見られるもの→アドバイス', '見られるものを書き、最後にいつ行くとよいかを助言する', ['place', 'see', 'tip']),
+      plan('勧める場所→見られるもの→結び', '見られるものを書き、最後に相手への一言で結ぶ', ['place', 'see', 'end'], [
+        'You should take your friend to Omihachiman. You can see old houses along the streets and enjoy a boat tour. I am sure that she can take nice pictures.',
+        'I think Omihachiman is a good place to take pictures. She can take pictures of the boats on the old canal. I hope she will enjoy her visit to Shiga.',
+        'You should take your friend to Hikone Castle. You can see cherry blossoms around the castle in spring. I am sure that she will enjoy her visit to Shiga.',
+      ]),
+      plan('勧める場所→見られるもの→アドバイス', '見られるものを書き、最後にいつ行くとよいかを助言する', ['place', 'see', 'tip'], [
+        'You should take your friend to Omihachiman. You can see old houses along the streets and enjoy a boat tour. She should go there early in the morning.',
+        'I think Omihachiman is a good place to take pictures. She can take pictures of the boats on the old canal. It is a good idea to go there on a sunny day.',
+        'You should take your friend to Hikone Castle. You can see cherry blossoms around the castle in spring. She should go there on a sunny day.',
+      ]),
     ],
     start: 'place',
     nodes: {
@@ -465,12 +489,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '2つのアイデアのどちらかを選び、あなたの考えとその理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['どちらのアイデアかを書いた', 'それで人に伝わる理由を書いた'],
-    models: [
-      'I think drawing paper posters is better. We can put the posters in stations and shops. People who visit there can see them easily.',
-    ],
     plans: [
-      plan('答え→理由→見る人', 'よいところを書き、見る人がどうなるかで結ぶ', ['idea', 'reason1', 'reason2']),
-      plan('答え→理由→見る人→結び', '見る人のことのあとに、お祭りへの願いを足す', ['idea', 'reason1', 'reason2', 'close']),
+      plan('答え→理由→見る人', 'よいところを書き、見る人がどうなるかで結ぶ', ['idea', 'reason1', 'reason2'], [
+        'I think drawing paper posters is better. We can put the posters in stations and shops. People who visit there can see them easily.',
+        'We should draw paper posters for the festival. It is easy to draw the big kites on the posters. So people who cannot read Japanese can understand them, too.',
+        'I think making festival videos is better. We can show the big kites moving in the videos. People who watch them will want to visit the festival.',
+      ]),
+      plan('答え→理由→見る人→結び', '見る人のことのあとに、お祭りへの願いを足す', ['idea', 'reason1', 'reason2', 'close'], [
+        'I think drawing paper posters is better. We can put the posters in stations and shops. People who visit there can see them easily. I hope many people will come to the festival.',
+        'We should draw paper posters for the festival. It is easy to draw the big kites on the posters. So people who cannot read Japanese can understand them, too. Then more people will know about it.',
+        'I think making festival videos is better. We can show the big kites moving in the videos. People who watch them will want to visit the festival. I hope more people will know about it.',
+      ]),
     ],
     start: 'idea',
     nodes: {
@@ -587,13 +616,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '2つのツアーからどちらか1つを選び、選んだツアーとその理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['どちらのツアーかを書いた', '留学生にとってのよさを理由にした'],
-    models: [
-      'The City Bus Tour is better. If we explain the temple\'s history to them in English, they will understand it and feel happy.',
-      'The Farm Tour looks more exciting because the Australian students will enjoy learning how to cook jam by communicating with local farmers and us.',
-    ],
     plans: [
-      plan('答え→理由→くわしく', '理由のあとに、留学生がどう楽しめるかをくわしく足す', ['claim', 'reason', 'more']),
-      plan('答え→理由→呼びかけ', '理由のあとに、「いっしょに〜しよう」と呼びかけて結ぶ', ['claim', 'reason', 'close']),
+      plan('答え→理由→くわしく', '理由のあとに、留学生がどう楽しめるかをくわしく足す', ['claim', 'reason', 'more'], [
+        'The City Bus Tour is better. If we explain the temple\'s history to them in English, they will understand it and feel happy.',
+        'The Farm Tour looks more exciting because the Australian students will enjoy learning how to cook jam by communicating with local farmers and us.',
+        'I think the City Bus Tour is better than the Farm Tour. This is because we can show them our city from the bus. So they will make good memories here.',
+      ]),
+      plan('答え→理由→呼びかけ', '理由のあとに、「いっしょに〜しよう」と呼びかけて結ぶ', ['claim', 'reason', 'close'], [
+        'The City Bus Tour is better because we can explain the temple\'s history to them in English. Let\'s be a good guide for them.',
+        'I want to join the City Bus Tour with them. If we show them our city from the bus, we will have a great time together.',
+        'I think the Farm Tour is better than the City Bus Tour. This is because the Australian students will enjoy learning how to cook jam. Let\'s make delicious jam with them.',
+      ]),
     ],
     start: 'tour',
     nodes: {
@@ -735,13 +768,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '2つのアイデアからどちらか1つを選び、選んだアイデアとその理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['どちらのアイデアかを書いた', '和紙のよさに結びつく理由を書いた'],
-    models: [
-      'Making washi book jackets is better because we can use them for a long time and make them with our favorite color of washi.',
-      'I think trying shodo on washi is better. We can enjoy the unique texture of washi by writing letters on it with a writing brush.',
-    ],
     plans: [
-      plan('答え→理由→くわしく', '理由のあとに、そのよさをくわしく足す', ['claim', 'reason', 'more']),
-      plan('答え→理由→結び', '理由のあとに、フランスの生徒にとってどうなるかで結ぶ', ['claim', 'reason', 'close']),
+      plan('答え→理由→くわしく', '理由のあとに、そのよさをくわしく足す', ['claim', 'reason', 'more'], [
+        'Making washi book jackets is better because we can use them for a long time and make them with our favorite color of washi.',
+        'I think trying shodo on washi is better. We can enjoy the unique texture of washi by writing letters on it with a writing brush.',
+        'I think making washi book jackets is better. This is because the students can take home what they make and remember Japan when they see them.',
+      ]),
+      plan('答え→理由→結び', '理由のあとに、フランスの生徒にとってどうなるかで結ぶ', ['claim', 'reason', 'close'], [
+        'Making washi book jackets is better because we can use them for a long time. I am sure that the students from France will enjoy it.',
+        'We should make washi book jackets with them. The reason is that the students can take home what they make. So it will be a good memory for them.',
+        'I think trying shodo on washi is better because we can enjoy the unique texture of washi. I hope the students from France will enjoy it.',
+      ]),
     ],
     start: 'idea',
     nodes: {
@@ -871,12 +908,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     task: '荷物の受け取り方についてのあなたの考えと、その理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['よいと思う受け取り方を書いた', 'その方法で何がよくなるかを書いた'],
-    models: [
-      'I think using the re-delivery system is a good way to get packages. If we tell our re-delivery plan to delivery drivers, we can make re-deliveries less.',
-    ],
     plans: [
-      plan('考え→やり方→結果', 'やり方を書き、それで何がよくなるかで結ぶ', ['claim', 'reason', 'result']),
-      plan('考え→やり方→結果→まとめ', '結果のあとに、だれのためになるかをまとめる', ['claim', 'reason', 'result', 'close']),
+      plan('考え→やり方→結果', 'やり方を書き、それで何がよくなるかで結ぶ', ['claim', 'reason', 'result'], [
+        'I think using the re-delivery system is a good way to get packages. If we tell our re-delivery plan to delivery drivers, we can make re-deliveries less.',
+        'We should use the re-delivery system in a better way. When we choose the time when we are at home, we can let drivers come only once.',
+        'I think using delivery lockers is a good way to get packages. We can go there when we are free and we don\'t have to wait at home.',
+      ]),
+      plan('考え→やり方→結果→まとめ', '結果のあとに、だれのためになるかをまとめる', ['claim', 'reason', 'result', 'close'], [
+        'I think using the re-delivery system is a good way to get packages. If we tell our re-delivery plan to delivery drivers, we can make re-deliveries less. This will help both drivers and us.',
+        'We should use the re-delivery system in a better way. When we choose the time when we are at home, we can let drivers come only once. I hope this will be good for the environment, too.',
+        'I think using delivery lockers is a good way to get packages. We can go there when we are free and we don\'t have to wait at home. This will be good for the environment, too.',
+      ]),
     ],
     start: 'way',
     nodes: {

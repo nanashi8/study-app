@@ -5,6 +5,7 @@
 // （src/lib/writingBranch.js）。課題は writing-themes-high-school.js（5級〜3級）と
 // writing-themes-university.js（準2級〜1級）。並べ終えた区切りごとに文法カード（WRITING_GRAMMAR）を見せる。
 
+import { WRITING_STEP_TRANSLATIONS } from './writing-theme-translations.js'
 import { HIGH_SCHOOL_WRITING_THEMES } from './writing-themes-high-school.js'
 import { UNIVERSITY_WRITING_THEMES } from './writing-themes-university.js'
 import { MORE_WRITING_GRAMMAR } from './writing-grammar-more.js'
@@ -378,3 +379,7 @@ export const writingExercisesByLevel = (level) =>
 export const getWritingExercise = (id) => WRITING_EXERCISES_BY_ID[id]
 
 export const getWritingGrammar = (id) => WRITING_GRAMMAR_BY_ID[id]
+
+// 区切りの文（内容 × 表現）の和訳。
+export const getWritingStepTranslation = (exerciseId, optionId, exprKey) =>
+  WRITING_STEP_TRANSLATIONS[`${exerciseId}:${optionId}~${exprKey}`] ?? null

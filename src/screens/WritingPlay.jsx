@@ -4,12 +4,11 @@ import {
   WRITING_LEVEL_ORDER,
   getWritingExercise,
   getWritingGrammar,
+  getWritingStepTranslation,
 } from '../data/writing.js'
 import { getLevel } from '../data/levels.js'
 import { ALL_WORDS } from '../data/vocab.js'
 import {
-  availableWritingExprs,
-  availableWritingOptions,
   branchCompletion,
   composeWritingSteps,
   isWritingSegmentComplete,
@@ -19,8 +18,11 @@ import {
   writingSegmentNextCard,
   writingSegmentPositionResults,
   writingStepAlternativesInPlan,
+  writingStepSeg,
   writingStepSegInPlan,
   writingStepStartCards,
+  writingModelCandidates,
+  writingSegmentText,
   writingWordCountOf,
 } from '../lib/writingBranch.js'
 import { SpeakButton } from '../components/SpeakButton.jsx'
@@ -243,6 +245,12 @@ function WritingThemeBriefing({ exercise, onClose, onChoosePlan, onResume }) {
   )
 }
 
+// 候補に見せる書き出し：表現の書き出しの語（前の文に続くものは「…」から）か、内容から書き出すなら最初の語句。
+function candidateStart(expr, option) {
+  if (expr.lead) return `${expr.join ? '…' : ''}${expr.lead}`
+  return writingSegmentText(writingStepSeg(expr, option)).split(' ').slice(0, 2).join(' ')
+}
+
 // 書いた答案（ここまでの区切り）。長くなったら枠の中で送って読む。
 function DraftBox({ text, words, range }) {
   return (
@@ -295,7 +303,6 @@ function WritingPlayBody() {
   const [option, setOption] = useState(null)
   const [placed, setPlaced] = useState([])
   const [bank, setBank] = useState([])
-  const [showMeanings, setShowMeanings] = useState(false)
   const [hintKey, setHintKey] = useState(null)
   const [answerKey, setAnswerKey] = useState(null)
   const [finished, setFinished] = useState(false)
@@ -322,7 +329,6 @@ function WritingPlayBody() {
     setOption(null)
     setPlaced([])
     setBank([])
-    setShowMeanings(false)
     setHintKey(null)
     setAnswerKey(null)
   }
@@ -379,10 +385,10 @@ function WritingPlayBody() {
 
           <details className="mt-3 rounded-2xl bg-white p-4 shadow-sm" data-writing-models>
             <summary className="cursor-pointer font-display text-sm font-extrabold text-ink">
-              模範解答を見る（{exercise.models.length}つ）
+              この構成の模範解答を見る（{plan?.models.length ?? 0}本）
             </summary>
             <div className="mt-3 space-y-2.5">
-              {exercise.models.map((model) => (
+              {(plan?.models ?? []).map((model) => (
                 <div key={model} className="rounded-xl bg-paper p-3" data-writing-model>
                   <div className="flex items-start justify-between gap-2">
                     <p className="font-serif text-[14px] leading-relaxed text-ink">{model}</p>
@@ -451,8 +457,8 @@ function WritingPlayBody() {
   if (!plan || !node) return <MissingWriting onBack={leave} />
 
   const total = plan.slots.length
-  const exprs = availableWritingExprs(node, steps.at(-1))
-  const options = availableWritingOptions(node, plan)
+  // 候補は構成の模範解答の文だけ（つながる文なら別の模範解答の文にも乗り換えられる）。
+  const candidates = writingModelCandidates(exercise, plan, steps)
   const draft = composeWritingSteps(steps, { finish: false })
   // 文を終える区切りは、最後のカードに "." が付く（語順が1つに決まる）。
   const seg = expr && option ? writingStepSegInPlan(exercise, plan, steps.length, expr, option) : ''
@@ -559,39 +565,25 @@ function WritingPlayBody() {
         {phase === 'expr' && (
           <section className="mt-2">
             <h1 className="px-1 font-display text-xl font-extrabold leading-tight text-ink">{node.exprPrompt}</h1>
-            <p className="mt-1 px-1 text-xs font-bold text-ink/50">書き出しの語と内容を選ぶと、続きの語句が出ます</p>
+            <p className="mt-1 px-1 text-xs font-bold text-ink/50">模範解答の書き出しから選ぶと、続きの語句が出ます</p>
             <div className="mt-3 space-y-2.5" data-writing-exprs>
-              {exprs.map((item, groupIndex) => (
-                <div key={item.key} className="rounded-2xl border border-brand-100 bg-white p-3.5 shadow-sm" data-writing-expr={item.key}>
-                  <p className="font-display text-base font-extrabold text-ink">
-                    {item.lead ? `${item.join ? '…' : ''}${item.lead}` : '内容から書き出す'}
-                  </p>
-                  <p className="mt-0.5 text-[11px] font-bold leading-relaxed text-ink/50">{item.note}</p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    {options.map((choice) => (
-                      <button
-                        key={choice.id}
-                        onClick={() => chooseStart(item, choice)}
-                        className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-left transition-transform active:scale-95"
-                        data-writing-start={`${item.key}:${choice.id}`}
-                      >
-                        <span className="block font-display text-sm font-extrabold text-amber-900">{choice.key.replace(/[[\]]/g, '')}</span>
-                        {/* 内容の日本語は最初のまとまりにだけ出す（同じ説明をくり返さない）。 */}
-                        {groupIndex === 0 && (mode === 'guide' || showMeanings) && <span className="mt-0.5 block text-[10px] font-bold text-ink/55">{choice.ja}</span>}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+              {candidates.map(({ expr: item, option: choice }) => (
+                <button
+                  key={`${item.key}:${choice.id}`}
+                  onClick={() => chooseStart(item, choice)}
+                  className="flex w-full items-center gap-3 rounded-2xl border border-brand-100 bg-white px-4 py-3.5 text-left shadow-sm transition-all active:scale-[0.99] active:border-brand-300 active:bg-brand-50"
+                  data-writing-start={`${item.key}:${choice.id}`}
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-base font-extrabold text-ink">{candidateStart(item, choice)} …</span>
+                    <span className="mt-1 block text-xs font-bold leading-relaxed text-ink/60" data-writing-translation>
+                      {getWritingStepTranslation(exercise.id, choice.id, item.key)}
+                    </span>
+                  </span>
+                  <ArrowRight size={17} className="shrink-0 text-brand-300" />
+                </button>
               ))}
             </div>
-            {mode === 'free' && !showMeanings && (
-              <button
-                onClick={() => setShowMeanings(true)}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-2 text-xs font-extrabold text-amber-700"
-              >
-                <Lightbulb size={14} /> 意味を見る
-              </button>
-            )}
           </section>
         )}
 
@@ -604,6 +596,9 @@ function WritingPlayBody() {
               {segmentComplete
                 ? 'この語順になる理由を読んでから次へ'
                 : '選んだ書き出しは置いてあります。正しい位置ならすぐ緑、赤いカードは押して戻せます'}
+            </p>
+            <p className="mt-2 rounded-xl bg-brand-50 px-3 py-2 text-sm font-bold leading-relaxed text-ink/80" data-writing-arrange-translation>
+              {getWritingStepTranslation(exercise.id, option.id, expr.key)}
             </p>
 
             <div

@@ -63,7 +63,7 @@ test('全21題で、模範解答となるような構成をお題の最初に2�
     }
   }
   assert.equal(plans, 43)
-  assert.equal(models, 26)
+  assert.equal(models, 129)
 })
 
 test('区切りごとに書き出し・文法表現の候補を説明つきで出し、選んだ表現で並べるカードが変わる', () => {

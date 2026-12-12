@@ -150,15 +150,19 @@ test('高校入試の課題（ヒントあり）：構成を選び、書き出�
   assert.equal(await page.locator('[data-writing-plans] [data-writing-plan]').count(), 2)
   await page.locator('[data-writing-plan="p1"]').click()
   await settle()
-  // 書き出し・表現の候補は、説明つきで3つ（3級）。
-  assert.deepEqual(await page.locator('[data-writing-exprs] [data-writing-expr]').evaluateAll((items) => items.map((item) => item.dataset.writingExpr)), ['the', 'think', 'want'])
+  // 候補は構成の模範解答の書き出し（3本の模範解答の最初の一文）で、どれにも和訳がつく
+  // （requests/2026-12-12-writing-model-tree.json）。
+  assert.deepEqual(await page.locator('[data-writing-start]').evaluateAll((items) => items.map((item) => item.dataset.writingStart)), ['the:tour.a', 'think:tour.a', 'the:tour.b'])
+  assert.equal(await page.locator('[data-writing-translation]').count(), 3)
   await chooseAndArrange('p1', 0, 'the', 'tour.b')
+  assert.match(await page.locator('[data-writing-arrange-translation]').innerText(), /農場ツアーのほうがおもしろそう/)
   const text = await page.locator('.study-app-content').innerText()
   assert.doesNotMatch(text, /先頭のカード/)
   await clickButton('次の区切りへ')
   // 農場ツアーを選んだので、次の内容の候補は農場ツアーの理由だけになる。
-  const starts = await page.locator('[data-writing-expr="because"] [data-writing-start]').evaluateAll((items) => items.map((item) => item.dataset.writingStart))
-  assert.deepEqual(starts, ['because:farm1.a', 'because:farm1.b'])
+  // 農場ツアーを選んだので、次の候補は農場ツアーの模範解答の理由だけになる。
+  const starts = await page.locator('[data-writing-start]').evaluateAll((items) => items.map((item) => item.dataset.writingStart))
+  assert.deepEqual(starts, ['because:farm1.a'])
   // 違う位置に置いたカードは赤になり、押すと戻せる。先頭のカードは戻せない。
   await page.locator('[data-writing-start="because:farm1.a"]').click()
   await settle()
@@ -178,7 +182,8 @@ test('高校入試の課題（ヒントあり）：構成を選び、書き出�
   await clickButton('答案を完成する')
   const essay = await page.locator('[data-writing-essay]').innerText()
   assert.equal(essay, 'The Farm Tour looks more exciting because the Australian students will enjoy learning how to cook jam by communicating with local farmers and us.')
-  assert.equal(await page.locator('[data-writing-model]').count(), 2)
+  // 結果には、選んだ構成の模範解答3本を出す。
+  assert.equal(await page.locator('[data-writing-model]').count(), 3)
   const record = await page.evaluate(() => window.__writingTest.store.getState().writingProgress.wt_3_tour_choice)
   assert.equal(record.completed, 1)
   assert.equal(record.lastText, essay)
@@ -190,9 +195,11 @@ test('大学入試の長い課題（チャレンジ）：内容の候補は英�
   await settle()
   const slots = await page.evaluate(() => window.__writingTest.exercise().plans.find((plan) => plan.id === 'p2').slots.length)
   for (let index = 0; index < slots; index += 1) {
-    // チャレンジでは内容の候補の日本語を出さない（「意味を見る」を押すまで）。
+    // 候補は模範解答の文だけ（1〜3つ）で、どれにも和訳がつく。
+    const count = await page.locator('[data-writing-start]').count()
+    assert.ok(count >= 1 && count <= 3, `${index}: 候補${count}つ`)
+    assert.equal(await page.locator('[data-writing-translation]').count(), count)
     const first = page.locator('[data-writing-start]').first()
-    assert.equal(await first.locator('span').count(), 1)
     const [exprKey, optionId] = (await first.getAttribute('data-writing-start')).split(':')
     await chooseAndArrange('p2', index, exprKey, optionId)
     assert.equal(await overflow(), null, optionId)

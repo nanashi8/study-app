@@ -6,8 +6,9 @@
 //   3. 内容（option）を選ぶ。option.segs[表現の鍵] が、先頭のカードのあとに並べる語句。
 //   4. 並べ終えると、構成の次の区切りの node（option.next）へ進む。構成の区切りが尽きたら答案の完成。
 
-// 構成。label＝区切りの並びの名前（主張→理由→まとめ）、note＝どんな答案になるか、slots＝区切りの並び。
-export const plan = (label, note, slots) => ({ label, note, slots })
+// 構成。label＝区切りの並びの名前（主張→理由→まとめ）、note＝どんな答案になるか、slots＝区切りの並び、
+// models＝この構成の模範解答3本（2026-12-12 から。区切りごとの候補はこの模範解答の文だけで、つながる文なら乗り換えられる）。
+export const plan = (label, note, slots, models = []) => ({ label, note, slots, models })
 
 // 書き出し・文法表現。
 //   key＝鍵（option.segs の鍵）、lead＝先頭のカード（'' なら内容の語句 key から書き出す）、
@@ -49,5 +50,7 @@ export const theme = (data) => {
     ]),
   )
   const plans = data.plans.map((item, index) => ({ ...item, id: `p${index + 1}` }))
-  return { ...data, plans, nodes }
+  // 課題の模範解答は、構成ごとの模範解答をまとめたもの（同じ文章は1つ）。
+  const models = [...new Set(plans.flatMap((item) => item.models))]
+  return { ...data, models, plans, nodes }
 }
