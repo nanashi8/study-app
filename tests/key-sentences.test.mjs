@@ -82,10 +82,14 @@ test('wavy: キーセンテンスには赤と波線の両方が付く（英語�
   }
 })
 
-test('screen-parts: ④の文の箱と現代文の文に薄い赤の背景、「赤」で色だけを消す（場所は残す）', () => {
+test('screen-parts: ④は英文の行だけの薄い赤の帯・現代文は文に薄い赤の背景、「赤」で色だけを消す（場所は残す）', () => {
   const nested = read('src/components/NestedRoleSentence.jsx')
-  assert.match(nested, /keySentence && 'dm-key'/)
+  assert.match(nested, /keySentence && 'dm-key isolate'/)
   assert.match(nested, /data-dm-key=/)
+  // ④の赤は文の箱でなく、英文の字の行（.dm-text の中身）ごとの帯（requests/2026-12-13-key-sentence-english-only.json）
+  assert.match(nested, /function drawKeyBands\(box\)/)
+  assert.match(nested, /querySelectorAll\('\.dm-text'\)/)
+  assert.match(nested, /-z-10" aria-hidden="true" data-dm-key-overlay=""/)
   const steps = read('src/components/ReadingSteps.jsx')
   assert.match(steps, /id: 'key', label: '赤', hideClass: 'dm-hide-key'/)
   const gendai = read('src/screens/GendaiLesson.jsx')
@@ -93,11 +97,12 @@ test('screen-parts: ④の文の箱と現代文の文に薄い赤の背景、「
   assert.match(gendai, /discourse\[index\]\.key && 'gd-key'/)
   assert.match(gendai, /!shownMarks\.key && 'gd-hide-key'/)
   const css = read('src/index.css')
-  assert.match(css, /\.dm-key \{\s*background-color: #fee2e2;\s*box-shadow: 0 0 0 4px #fee2e2;/)
-  assert.match(css, /\.dm-hide-key \.dm-key \{\s*background-color: transparent;\s*box-shadow: none;/)
+  assert.match(css, /\.dm-key-band \{\s*position: absolute;\s*background-color: #fee2e2;/)
+  assert.match(css, /\.dm-hide-key \.dm-key-band \{\s*visibility: hidden;/)
+  assert.doesNotMatch(css, /\.dm-key \{/)
   assert.match(css, /\.gd-key \{\s*background-color: #fee2e2;/)
   assert.match(css, /\.gd-hide-key \.gd-key \{\s*background-color: transparent;/)
-  for (const block of [css.slice(css.indexOf('.dm-key {'), css.indexOf('.dm-hide-key')), css.slice(css.indexOf('.gd-key {'), css.indexOf('.gd-hide-key'))]) {
+  for (const block of [css.slice(css.indexOf('.dm-key-band {'), css.indexOf('.dm-hide-key')), css.slice(css.indexOf('.gd-key {'), css.indexOf('.gd-hide-key'))]) {
     assert.doesNotMatch(block, /padding|margin/)
   }
 })

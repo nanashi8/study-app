@@ -45,7 +45,7 @@ node scripts/discourse-marker-review.mjs --sheet <長文の id>
   候補の数の固定値（tests/english-emphasis-wavy.test.mjs）は、新しい候補を全部読んでから直す。
   波線は筆者の主張とキーセンテンスだけで、whether・疑問詞の節を並べるだけの部分と会話の発言には引かない（範囲は RANGES）。
 - 評論文なら、全段落を読んでキーセンテンス（段落の要旨・筆者の主張の1文）を決め、scripts/key-sentences.mjs の ENGLISH に段落ごとの文番号か
-  理由の記号を書き、`node scripts/key-sentences.mjs` → `node scripts/english-emphasis-wavy.mjs` の順に流す（④で薄い赤の背景と波線になる）。
+  理由の記号を書き、`node scripts/key-sentences.mjs` → `node scripts/english-emphasis-wavy.mjs` の順に流す（④で英文の行だけの薄い赤の帯と波線になる）。
   物語・お知らせ・手紙などは長文ごと理由を書く。現代文の評論は GENDAI に同じように書く（仕様書 9章）。
 
 ## 4. 新しい種類の長文・読む画面
