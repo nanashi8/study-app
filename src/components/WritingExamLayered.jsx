@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import { LayeredReadingText } from './LayeredReadingText.jsx'
-import { writingExamReading, writingExamWordMeaning } from '../lib/writingExamReading.js'
+import { writingExamReading, writingExamWordMeaning } from '../lib/writingExamLayers.js'
 import { writingTextPieces } from '../lib/writingExamText.js'
 import { cx } from './ui.jsx'
 

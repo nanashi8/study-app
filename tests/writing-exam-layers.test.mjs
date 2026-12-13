@@ -14,7 +14,7 @@ import { WRITING_EXAM_READING } from '../src/data/writing-exam-reading/index.js'
 import { WRITING_EXAM_WORDS } from '../src/data/writing-exam-reading/words.js'
 import { getWord } from '../src/data/vocab.js'
 import { writingExamUnits } from '../src/lib/writingExamText.js'
-import { writingExamReading, writingExamReadingProblems, writingExamWordsWithoutMeaning } from '../src/lib/writingExamReading.js'
+import { writingExamReading, writingExamReadingProblems, writingExamWordsWithoutMeaning } from '../src/lib/writingExamLayers.js'
 
 const ROOT = new URL('..', import.meta.url)
 const read = (path) => readFileSync(new URL(path, ROOT), 'utf8')
