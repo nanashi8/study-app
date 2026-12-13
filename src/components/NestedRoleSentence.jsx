@@ -74,6 +74,41 @@ function drawWavyLines(box) {
   }
 }
 
+// キーセンテンスの薄い赤を、英文の字の行（.dm-text の余白を除いた中身）だけに行ごとの帯で敷く。
+// 文の箱全体を塗ると、役割の線・札・直訳の段まで赤くなる（requests/2026-12-13-key-sentence-english-only.json）。
+function drawKeyBands(box) {
+  const overlay = box.querySelector(':scope > [data-dm-key-overlay]')
+  if (!overlay) return
+  overlay.replaceChildren()
+  if (!box.hasAttribute('data-dm-key')) return
+  const origin = box.getBoundingClientRect()
+  const rows = []
+  for (const node of box.querySelectorAll('.dm-text')) {
+    const rect = node.getBoundingClientRect()
+    const style = getComputedStyle(node)
+    const top = rect.top + (Number.parseFloat(style.paddingTop) || 0)
+    const bottom = rect.bottom - (Number.parseFloat(style.paddingBottom) || 0)
+    const row = rows.find((item) => Math.abs(item.top - top) < 2)
+    if (row) {
+      row.left = Math.min(row.left, rect.left)
+      row.right = Math.max(row.right, rect.right)
+      row.bottom = Math.max(row.bottom, bottom)
+    } else {
+      rows.push({ left: rect.left, right: rect.right, top, bottom })
+    }
+  }
+  for (const row of rows) {
+    const band = document.createElement('span')
+    band.className = 'dm-key-band'
+    band.setAttribute('data-dm-key-band', '')
+    band.style.left = `${row.left - origin.left - 3}px`
+    band.style.width = `${Math.max(0, row.right - row.left + 6)}px`
+    band.style.top = `${row.top - origin.top - 1}px`
+    band.style.height = `${Math.max(0, row.bottom - row.top + 2)}px`
+    overlay.append(band)
+  }
+}
+
 // 図形を、まとまりの語（data-dm-group）の場所に重ねて描く。行をまたぐまとまりは行ごとに描く。
 function drawDiscourseMarks(box) {
   const overlay = box.querySelector(':scope > [data-dm-overlay]')
@@ -264,6 +299,7 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
       }
       drawDiscourseMarks(box)
       drawWavyLines(box)
+      drawKeyBands(box)
     }
     fit()
     if (typeof ResizeObserver === 'undefined') return undefined
@@ -559,13 +595,14 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
   return (
     <div
       ref={boxRef}
-      className={cx('relative flex flex-wrap items-start gap-x-2 gap-y-1.5', marks.some((mark) => mark.wavy) && 'dm-has-wavy', keySentence && 'dm-key')}
+      className={cx('relative flex flex-wrap items-start gap-x-2 gap-y-1.5', marks.some((mark) => mark.wavy) && 'dm-has-wavy', keySentence && 'dm-key isolate')}
       data-nested-role-sentence
       data-dm-key={keySentence ? '' : undefined}
       data-nested-depth={layout.depth}
       data-nested-open={open.size}
       aria-label="文の構造のS・V・O・C・Mと直訳。下線を押すと節・句の中の文型"
     >
+      <span className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true" data-dm-key-overlay="" />
       <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-dm-overlay="" />
       <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-dm-wavy-overlay="" />
       {renderRow(row, 'n')}

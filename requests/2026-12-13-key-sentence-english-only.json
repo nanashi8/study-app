@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-13-key-sentence-english-only",
+  "title": "英語の長文の④文型で、キーセンテンスの薄い赤を英文の字の行だけに塗る（役割の線・札・直訳の段は塗らない）",
+  "asked": [
+    "キーセンテンスは英文のところだけ濡れないか。"
+  ],
+  "sessions": [
+    "d8c604a5-b78a-48e2-869f-a7aac7790a90"
+  ],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "english-rows-only",
+      "text": "④文型のキーセンテンスの文は、英文の字の行（.dm-text の中身の高さ）だけが薄い赤になり、文の箱そのもの・役割の線・札・直訳の段は塗らない。赤の出し入れで字が動かない",
+      "population": "英語の長文のキーセンテンス492文（画面では online_health の6文を代表に、全部の帯が英文の行の上下に収まることを確かめる）",
+      "check": "node --test tests/key-sentences-screen.test.mjs tests/key-sentences.test.mjs",
+      "status": "done"
+    }
+  ]
+}

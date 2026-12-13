@@ -5636,16 +5636,17 @@ button { -webkit-tap-highlight-color: transparent; }
 .dm-hide-wavy .dm-wavy-line {
   visibility: hidden;
 }
-/* 評論文のキーセンテンス（requests/2026-12-13-key-sentence-red.json）。文の背景を薄い赤で塗る。
-   余白（padding）ではなく影で塗りを外へ広げるので、出し入れで字は動かない。 */
-.dm-key {
+/* 評論文のキーセンテンス（requests/2026-12-13-key-sentence-red.json）。薄い赤は英文の字の行だけに敷く
+   （requests/2026-12-13-key-sentence-english-only.json。文の箱全体だと役割の線・札・直訳まで赤くなる）。
+   帯は NestedRoleSentence の drawKeyBands が行ごとに置き、文の箱（isolate）の中で字の後ろ（z-index:-10）に描く。出し入れで字は動かない。 */
+.dm-key-band {
+  position: absolute;
   background-color: #fee2e2;
-  box-shadow: 0 0 0 4px #fee2e2;
-  border-radius: 6px;
+  border-radius: 4px;
+  pointer-events: none;
 }
-.dm-hide-key .dm-key {
-  background-color: transparent;
-  box-shadow: none;
+.dm-hide-key .dm-key-band {
+  visibility: hidden;
 }
 
 /* 現代文の本文の強調・筆者の主張の波線（src/screens/GendaiLesson.jsx。requests/2026-12-11-gendai-discourse-marks.json）。
