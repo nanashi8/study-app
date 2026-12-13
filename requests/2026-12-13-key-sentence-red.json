@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-13-key-sentence-red",
+  "title": "英語の長文の波線は筆者の主張・キーセンテンスだけにし（並べるだけの表現には引かない）、評論文のキーセンテンスの背景を赤で塗る",
+  "asked": [
+    "whether orは強調表現なのか？並べているだけでは？",
+    "その表現が筆者の主張やキーセンテンスでなければ、ただの並びとして波線は付与しない。\n\n評論文でキーセンテンスならば、キーセンテンスの背景を赤塗りつぶしにしてみなさい。\n\n疑問点は私に確認しなさい。",
+    "（確認への答え）波線の範囲＝並びの部分は外す（筆者の主張・キーセンテンスの文だけに波線を残し、その文の中でも whether A or B などの並べるだけの部分には引かない）。赤で塗る評論文＝現代文の評論にも、英語は評論すべて（物語・お知らせ・メールを除く説明・意見の長文）。キーセンテンスの数＝キーセンテンスが段落にあれば段落ごとに。赤の見た目＝薄い赤の背景（キーセンテンスは赤と波線の両方）。英語で赤を出す段＝④文型だけ。"
+  ],
+  "sessions": [
+    "d8c604a5-b78a-48e2-869f-a7aac7790a90"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "decide-rules",
+      "text": "波線の範囲・キーセンテンスの決め方・赤の見た目・対象の長文を利用者に確かめる",
+      "population": "この依頼の決まりごと",
+      "check": "node -e \"const d=require('./requests/2026-12-13-key-sentence-red.json');process.exitCode=d.asked.length>=3?0:1\"",
+      "status": "done",
+      "progress": "2回の確認で4点と追加の2点を決めた（asked の3つ目）"
+    },
+    {
+      "id": "wavy-claim-only",
+      "text": "英語の長文の波線を、筆者の主張・キーセンテンスの文だけにし、その文の中でも whether A or B・間接疑問を並べるだけの部分には引かない",
+      "population": "今の波線の文151文と、キーセンテンスにした文すべて",
+      "check": "node --test tests/english-emphasis-wavy.test.mjs tests/key-sentences.test.mjs",
+      "status": "done",
+      "progress": "波線は筆者の主張の文（候補526か所を読んだ波163）とキーセンテンス492文だけにした（合わせて559文）。会話の発言の3か所から外し、whether・疑問詞の節を並べるだけの部分を23文で外した（readers should check whether … は readers should check まで）。whether … or の8文のうち主張でもキーセンテンスでもない文には引いていない"
+    },
+    {
+      "id": "english-key-sentences",
+      "text": "英語の評論の全段落を読み、キーセンテンスがあれば段落ごとにその文を決め（なければ理由）、④文型でその文の背景を薄い赤で塗り、波線も引く。段の欄の「赤」で字を動かさずに出し入れする",
+      "population": "英語の評論すべて（受験長文・ロングリーディングの説明・意見の本文、基礎長文の説明22本・意見8本、英作文の問題文の説明・意見の本文）の全段落。物語・お知らせ・メール・手紙・名作は外し、外した理由を台帳に書く",
+      "check": "node --test tests/key-sentences.test.mjs tests/key-sentences-screen.test.mjs",
+      "status": "done",
+      "progress": "英語の長文118本を全部判断し、評論の段落585を1つずつ読んで492段落でキーセンテンスを決めた（残り93段落は例・手順・並べるだけ・ほかの人の考え・導入・会話・広告・図表・見出し・問題の指示として理由を書いた）。物語・名作・お知らせ・手紙・メール・生活文・問題文だけの英作文は長文ごと外した。④で文の箱の背景を薄い赤（#fee2e2）にし、波線も引く。段の欄の「赤」で色だけを消す（字は動かない。画面テストで確かめた）"
+    },
+    {
+      "id": "gendai-key-sentences",
+      "text": "現代文の評論の全段落を読み、キーセンテンスがあれば段落ごとにその文を決め、本文の画面でその文の背景を薄い赤で塗り、波線も引く。下部の枠の「記号」の欄の出し入れに「赤」を足す",
+      "population": "現代文の評論（kind が criticism の本文）すべての全段落",
+      "check": "node --test tests/key-sentences.test.mjs tests/key-sentences-screen.test.mjs",
+      "status": "done",
+      "progress": "現代文の評論15本・109段落を全部読み、106段落でキーセンテンスを決めた（残り3段落は例・古典の引用として理由を書いた）。本文で文の背景を薄い赤にし、文頭の記号の語の後ろから文末まで波線も引く。下部の枠の「記号」の欄に「赤」を足した（色を消しても波線は残る。字は動かない）"
+    },
+    {
+      "id": "rules-docs",
+      "text": "仕様書・スキルにキーセンテンスと波線の決まりを書き、長文を足したときに段落の読み漏れを止める",
+      "population": "長文・現代文を足す・書き直すときの決まりと検査",
+      "check": "node --test tests/key-sentences.test.mjs tests/project-skills.test.mjs",
+      "status": "done",
+      "progress": "仕様書9章に、波線を主張・キーセンテンスだけにする決まりと並びの部分を外す決まり、キーセンテンスの対象・決め方・道具を書き、スキル reading-passage に手順を書いた。新しい長文はキーセンテンスの判断がないと tests/key-sentences.test.mjs が落ちる"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

@@ -178,7 +178,7 @@ test('screen: ④で図形が語＋約1文字×1.5文字の大きさで重なら
     }
     const start = await positions()
     // 2026-12-13 に 波線 を足した（requests/2026-12-13-english-emphasis-wavy.json。この長文に波線の文はない。確かめは english-emphasis-wavy-screen）
-    assert.deepEqual(await pressed(), { mark: true, ref: true, paren: true, wavy: true, all: true })
+    assert.deepEqual(await pressed(), { mark: true, ref: true, paren: true, wavy: true, key: true, all: true })
     const ids = ['mark', 'ref', 'paren']
     const moved = []
     let combos = 0

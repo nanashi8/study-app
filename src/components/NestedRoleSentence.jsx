@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { tokenize } from '../lib/text.js'
 import { nestedRolePieces } from '../lib/nested-role-layout.js'
-import { discourseMarksForWords } from '../lib/discourse-markers.js'
+import { discourseMarks, discourseMarksForWords } from '../lib/discourse-markers.js'
 import { PARALLEL_STACK_STYLE, layoutParallel } from '../lib/structure-parallel-layout.js'
 import { PARALLEL_LINE_CLASS } from './StructureDiagram.js'
 import { cx } from './ui.jsx'
@@ -276,6 +276,8 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
   const wordPieces = layout.pieces.filter((piece) => piece.type === 'word')
   // つなぎの語の目印（語の番号ごと）。台帳と語がそろわない文（ない）は目印なし。
   const marks = discourseMarksForWords(structure.markup, wordPieces.map((piece) => piece.text)) ?? []
+  // 評論文のキーセンテンスは、文の背景を薄い赤で塗る（requests/2026-12-13-key-sentence-red.json）。
+  const keySentence = discourseMarks(structure.markup).key
   // 直訳は、語句の最後の語があるまとまりの下に1回だけ置く（並びの改行で語句が分かれても重ねない）。
   const lastWordOfPhrase = new Map()
   for (const piece of wordPieces) lastWordOfPhrase.set(piece.phrase, piece.word)
@@ -557,8 +559,9 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
   return (
     <div
       ref={boxRef}
-      className={cx('relative flex flex-wrap items-start gap-x-2 gap-y-1.5', marks.some((mark) => mark.wavy) && 'dm-has-wavy')}
+      className={cx('relative flex flex-wrap items-start gap-x-2 gap-y-1.5', marks.some((mark) => mark.wavy) && 'dm-has-wavy', keySentence && 'dm-key')}
       data-nested-role-sentence
+      data-dm-key={keySentence ? '' : undefined}
       data-nested-depth={layout.depth}
       data-nested-open={open.size}
       aria-label="文の構造のS・V・O・C・Mと直訳。下線を押すと節・句の中の文型"

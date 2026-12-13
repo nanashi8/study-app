@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-13T03:20:24.674Z",
+  "auditedAt": "2026-12-13T04:55:47.294Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "2eca4a5977e739cd3e87627e292cc82993e0c7c40beb13e3a999c121fff6870b",
+    "sha256": "bef719fd1a1be67dc5f81b8c72175f5a48c9e732b6c69f0c6a5022844f523e68",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -378,6 +378,8 @@
       "tests/junior-social-written.test.mjs",
       "tests/kanbun-mark-rendering.test.mjs",
       "tests/kanbun.test.mjs",
+      "tests/key-sentences-screen.test.mjs",
+      "tests/key-sentences.test.mjs",
       "tests/kokugo-app-browser.test.mjs",
       "tests/kokugo-app.test.mjs",
       "tests/kokugo-dictionary-browser.test.mjs",

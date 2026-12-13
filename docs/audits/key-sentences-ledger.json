@@ -1,0 +1,926 @@
+{
+  "description": "評論文のキーセンテンス（段落の要旨・筆者の主張を述べる文）を、全段落を1つずつ読んで決めた台帳。行は「¶段落:文番号:文」か「¶段落:外:付けない理由」。長文ごと評論でないものは理由の文字列。書き出しの道具は node scripts/key-sentences.mjs（requests/2026-12-13-key-sentence-red.json）",
+  "english": {
+    "p_5_lost_notebook": "外:物語の文章で、評論ではない",
+    "p_4_library_event": "外:お知らせ・案内の文章で、評論ではない",
+    "p_3_school_garden": [
+      "¶1:2:At first, many students thought the work would be simple, but they soon learned that plants need careful attention.",
+      "¶2:6:After that, the garden changed quickly.",
+      "¶3:10:They learned that certain flowers attract insects that eat garden pests without harming the vegetables.",
+      "¶4:15:The students used this advice to plan a second garden, which made the project continue beyond one school term.",
+      "¶5:16:The experience taught them that protecting the environment can begin with small daily actions."
+    ],
+    "p_pre2_museum_volunteers": [
+      "¶1:2:One city museum recently began a volunteer program for high school students who are interested in local culture.",
+      "¶2:外:出来事や手順を順に述べる段落で、要旨をまとめる文がない",
+      "¶3:9:However, many students say the program gives them a useful sense of responsibility.",
+      "¶4:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶5:13:For the museum, the benefit is clear as well.",
+      "¶6:19:The program shows that learning about the past can help people build stronger relationships in the present."
+    ],
+    "p_pre2plus_repair_cafes": [
+      "¶1:4:In response, communities in several countries have started events called repair cafes.",
+      "¶2:6:A repair cafe is different from a normal repair shop.",
+      "¶3:12:Supporters say repair cafes offer both environmental and social benefits.",
+      "¶4:23:Their greatest value may be that they turn a private problem, a broken object, into a public lesson about waste, skills, and responsibility."
+    ],
+    "p_2_quiet_technology": [
+      "¶1:2:In recent years, however, some of the most useful technologies have been designed to be almost invisible.",
+      "¶2:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶3:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶4:10:These cases suggest that successful technology is not always the technology that attracts the most attention.",
+      "¶5:11:Cost is still an important factor, and cities must consider whether new systems can be maintained for many years.",
+      "¶6:16:City leaders therefore need to ask where a new system will have the greatest effect and who might be left out.",
+      "¶7:18:Several cities have therefore begun small trial programs before introducing a system everywhere.",
+      "¶8:21:Technology should be judged not by how modern it appears, but by whether it solves a real problem for the people who use the space."
+    ],
+    "p_pre1_resilient_cities": [
+      "¶1:3:Today, many planners argue that cities need a broader framework that connects transportation, housing, energy, and public health.",
+      "¶2:4:One reason is that a measure designed for a single purpose can have unexpected consequences in another area.",
+      "¶3:13:Planners must therefore examine not only whether an intervention works physically but also how its costs and benefits are distributed.",
+      "¶4:14:Good policy must be based on evidence from the actual community rather than on attractive ideas copied from other cities.",
+      "¶5:25:A city that takes resilience seriously must therefore evaluate projects over a long period rather than only during the year in which they are introduced.",
+      "¶6:27:Finally, adaptation plans must remain flexible.",
+      "¶7:30:As climate conditions remain uncertain, the cities that adapt most successfully will probably be those that combine technical knowledge with public participation."
+    ],
+    "p_1_collective_memory": [
+      "¶1:2:Yet collective memory is a far more fragile phenomenon than the existence of records might suggest.",
+      "¶2:14:Preservation, therefore, is not merely the retention of data; it includes maintaining the pathways that make data intelligible and discoverable.",
+      "¶3:18:A healthy culture of memory therefore requires both independence and accountability.",
+      "¶4:27:Rather, a mature society keeps multiple perspectives in conversation while refusing to treat evidence as optional.",
+      "¶5:28:Education plays a central role in sustaining that discipline, but the task is more demanding than adding a few historical dates to a curriculum.",
+      "¶6:35:Digital platforms intensify this risk because they reward speed, emotional certainty, and loyalty to a group more readily than patient investigation.",
+      "¶7:39:The alternative is not to abandon moderation, but to combine it with accessible evidence, independent review, and explanations that users can examine rather than merely obey.",
+      "¶8:41:For this reason, public memory cannot be protected by experts alone.",
+      "¶9:45:Remembering, in this sense, is not a passive act of storage but an active practice of civic discipline."
+    ],
+    "p_5_school_open_day": "外:お知らせ・案内の文章で、評論ではない",
+    "p_4_bicycle_safety": "外:お知らせ・案内の文章で、評論ではない",
+    "p_3_lunch_food_waste": [
+      "¶1:1:Students at one junior high school noticed that a lot of food was left in the cafeteria after lunch.",
+      "¶2:7:They discovered that waste was greatest on days when every student received the same large portion.",
+      "¶3:8:The students suggested offering two plate sizes at the start of lunch.",
+      "¶4:11:After one month, food waste was almost half of the earlier amount.",
+      "¶5:14:The project taught them that reducing food waste does not require one perfect rule for everyone."
+    ],
+    "p_pre2_later_school_start": [
+      "¶1:2:Sleep researchers explain that the body clock often changes during the teenage years.",
+      "¶2:5:Several studies report that students at these schools sleep longer on ordinary weekdays.",
+      "¶3:8:A later start, however, can cause practical problems for families and communities.",
+      "¶4:14:Because each community is different, changing the clock alone is not a complete solution.",
+      "¶5:18:It is that school policies should take evidence about teenage sleep seriously."
+    ],
+    "p_pre2plus_city_bird_count": [
+      "¶1:2:Many research groups need more information, so they invite ordinary people to join projects known as citizen science.",
+      "¶2:5:When thousands of people send reports, researchers can discover patterns that a small team might miss.",
+      "¶3:8:However, large numbers of reports cannot automatically ensure reliable data in practice.",
+      "¶4:12:Good projects reduce these problems through clear training and careful design.",
+      "¶5:18:Citizen science is valuable not because volunteers replace professionals, but because the two groups contribute different strengths."
+    ],
+    "p_2_online_health_claims": [
+      "¶1:3:Yet these details alone do not show whether the health claim is reliable.",
+      "¶2:4:A careful reader first asks who produced the message and what evidence is actually available.",
+      "¶3:8:Sample size is one important clue.",
+      "¶4:12:Another common mistake is to treat correlation as proof of cause.",
+      "¶5:18:Financial interests behind a study provide useful context for readers.",
+      "¶6:24:Responsible readers are not people who doubt everything; they are people who match their confidence to the quality of the evidence."
+    ],
+    "p_pre1_cashless_inclusion": [
+      "¶1:1:Cashless payment has recently moved from a convenient option to the expected form of payment in many shops, transport systems, and public facilities.",
+      "¶2:4:These benefits are real, but they are not shared equally.",
+      "¶3:8:Privacy is a different concern.",
+      "¶4:13:These measures can expand participation, but they do not solve every problem.",
+      "¶5:18:This does not make cash universally superior, but it shows why a preferred tool can depend on a person’s circumstances rather than technical knowledge alone.",
+      "¶6:19:Some governments therefore require essential businesses to accept cash while encouraging digital innovation elsewhere.",
+      "¶7:23:The broader lesson is that innovation should be judged by the range of people who can use it, not only by the speed of its average transaction.",
+      "¶8:29:A genuinely modern system is not one that eliminates older tools as quickly as possible, but one that combines convenience, privacy, inclusion, and flexibility in practice."
+    ],
+    "p_1_metric_fixation": [
+      "¶1:3:Such indicators give institutions a common language for judging performance across places and over time.",
+      "¶2:5:The difficulty begins when a useful measure becomes the institution’s practical definition of success.",
+      "¶3:14:A narrow target may consequently punish the very risk taking required for genuine learning.",
+      "¶4:19:The relevant choice is neither perfect numbers nor pure wisdom, because neither exists.",
+      "¶5:20:Better systems treat indicators as evidence within a process of judgment rather than as automatic verdicts.",
+      "¶6:25:Second, metrics should be interpreted with qualitative evidence from the people represented by them.",
+      "¶7:28:Third, organizations must examine how people adapt once a measure carries consequences.",
+      "¶8:32:Transparency is important, yet publishing more data is not sufficient.",
+      "¶9:40:Those who design indicators should therefore be answerable for their consequences, including the administrative labor they create.",
+      "¶10:41:A mature culture of evaluation recognizes that important purposes cannot always be fully quantified.",
+      "¶11:45:Metrics are most valuable when they create questions rather than close them."
+    ],
+    "p_5_weather_field_trip": "外:お知らせ・案内の文章で、評論ではない",
+    "p_4_emergency_map": [
+      "¶1:2:Last year, junior high school students decided to make a safer walking map.",
+      "¶2:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶3:8:When the first map was ready, families tested it on a rainy afternoon.",
+      "¶4:12:The students changed the map and printed copies for schools and shops."
+    ],
+    "p_3_multilingual_town_guide": [
+      "¶1:3:They decided to create a walking guide in Japanese and easy English.",
+      "¶2:8:The class therefore chose practical information instead of listing every famous place.",
+      "¶3:外:出来事や手順を順に述べる段落で、要旨をまとめる文がない",
+      "¶4:16:The class added pictures, safer crossings, and a longer route without steps.",
+      "¶5:20:The students learned that good translation requires more than replacing words."
+    ],
+    "p_pre2_phone_free_focus": [
+      "¶1:3:One high school tested a daily phone-free hour instead of banning phones all day.",
+      "¶2:外:出来事や手順を順に述べる段落で、要旨をまとめる文がない",
+      "¶3:12:The phone-free classes finished slightly more questions and reported fewer interruptions.",
+      "¶4:14:The result did not mean that every student liked the plan.",
+      "¶5:20:Reducing messages could support attention, but it could not replace clear teaching.",
+      "¶6:24:The goal is not simply to remove phones, but to build habits that protect attention."
+    ],
+    "p_pre2plus_clothing_second_life": [
+      "¶1:2:Yet many useful clothes are thrown away because styles change or small parts break.",
+      "¶2:5:A group of schools created a clothing exchange with a repair station.",
+      "¶3:10:Clothes that could not be worn were not automatically counted as useless.",
+      "¶4:15:Counting exchanged items alone would give an incomplete answer.",
+      "¶5:19:The project also had to consider hygiene, personal taste, and dignity.",
+      "¶6:26:A useful second life begins with exchange and repair, but it also depends on durable design and fewer unnecessary purchases."
+    ],
+    "p_2_vertical_farming": [
+      "¶1:1:Vertical farms grow crops on stacked shelves inside buildings rather than across wide fields.",
+      "¶2:外:事柄を並べる段落で、まとめる文がない",
+      "¶3:7:These advantages, however, do not make every vertical farm environmentally efficient.",
+      "¶4:12:Vertical farms are currently best suited to leafy vegetables and herbs that grow quickly.",
+      "¶5:18:Public support should therefore be based on transparent evidence rather than exciting images alone.",
+      "¶6:19:Useful comparisons examine the whole life of a system.",
+      "¶7:26:The technology is most valuable when its limits are measured as carefully as its promises."
+    ],
+    "p_pre1_dark_sky_policy": [
+      "¶1:4:This excess is known as light pollution, though the phrase describes several different problems.",
+      "¶2:外:事柄を並べる段落で、まとめる文がない",
+      "¶3:12:A policy that treats every lamp as equally harmful will therefore lose public trust.",
+      "¶4:14:It is where light is needed, how much is useful, what color it should be, and when it should operate.",
+      "¶5:18:These changes sound simple, but good policy requires more than replacing equipment.",
+      "¶6:22:Several communities have begun with small trials rather than immediate town-wide rules.",
+      "¶7:27:Economic arguments can strengthen the case for careful lighting, but they can also distort it.",
+      "¶8:35:Protecting the night is therefore not a return to the past but a more disciplined use of modern light."
+    ],
+    "p_1_choice_architecture": [
+      "¶1:3:These features form a choice architecture: the environment within which people decide.",
+      "¶2:5:Behavioral researchers have shown that small changes in this environment can influence large numbers of decisions.",
+      "¶3:9:Such interventions are sometimes called nudges because they alter behavior without formally removing options.",
+      "¶4:14:The ethical difficulty begins with the fact that influence and assistance are not easily separated.",
+      "¶5:22:This response is persuasive as far as it goes, yet inevitability does not settle who may design, for whom, or toward what end.",
+      "¶6:23:Transparency is often proposed as the first safeguard.",
+      "¶7:28:A second safeguard is easy and genuine refusal.",
+      "¶8:32:Distribution therefore provides a third test of ethical design.",
+      "¶9:36:Even a successful intervention should not become permanent without review.",
+      "¶10:41:Democratic oversight is especially important when choice architecture is used by public institutions.",
+      "¶11:48:Convenience becomes ethically defensible only when the people whose behavior is shaped can understand, refuse, and contest the terms of that convenience."
+    ],
+    "p_5_hot_summer_school": "外:学校の様子を紹介する生活文で、要旨を論じる評論ではない",
+    "p_4_school_solar_roof": [
+      "¶1:2:The panels change sunlight into electricity for the classrooms.",
+      "¶2:7:Some students thought the panels were broken, but the weather was the real reason.",
+      "¶3:8:The school also uses the panels in an emergency.",
+      "¶4:12:The panels do not solve every problem."
+    ],
+    "p_3_ai_class_rules": [
+      "¶1:1:Last year, many students at our school began using AI chat tools for homework.",
+      "¶2:6:Instead, the school asked each class to write its own rules.",
+      "¶3:13:The AI group finished faster, but their sentences were often too general.",
+      "¶4:16:Our rules therefore include one important step.",
+      "¶5:25:Our teacher told us that learning to judge information is the real skill."
+    ],
+    "p_pre2_crowded_town_tourism": [
+      "¶1:1:A small mountain town near a famous shrine has become popular with foreign visitors.",
+      "¶2:6:However, residents soon noticed problems that the first reports had not mentioned.",
+      "¶3:10:The town council did not want to stop tourism, so it looked for practical answers.",
+      "¶4:15:A local group also suggested a small fee for large tour buses.",
+      "¶5:20:After the first season, complaints about noise decreased, but the streets were still crowded at noon."
+    ],
+    "p_pre2plus_rural_bus_future": [
+      "¶1:2:Yet the number of passengers has decreased steadily as young people moved to cities.",
+      "¶2:5:One village ended its afternoon service last spring, and the effect appeared quickly.",
+      "¶3:10:They discovered that most trips were short and happened at predictable times.",
+      "¶4:13:The village then tested a small bus that comes only when someone books it.",
+      "¶5:17:However, the system created new difficulties that planners had not expected.",
+      "¶6:23:Neither approach can succeed if no one is willing to drive.",
+      "¶7:25:Whether such support arrives in time will depend on decisions made in the next few years."
+    ],
+    "p_2_space_debris": [
+      "¶1:4:However, the same orbits also hold used rocket parts, broken satellites, and countless small fragments.",
+      "¶2:6:At such speeds, even a small piece can destroy an expensive spacecraft.",
+      "¶3:12:If this process continues, certain orbits could become too dangerous to use.",
+      "¶4:15:Several solutions have been proposed, and none of them is simple.",
+      "¶5:20:The deeper difficulty is political rather than technical.",
+      "¶6:25:Some progress has already been made.",
+      "¶7:30:The orbits around the Earth are a shared resource, and shared resources fail when each user acts alone."
+    ],
+    "p_pre1_ai_and_work": [
+      "¶1:4:Public discussion often moves between two extremes, promising mass unemployment or effortless wealth.",
+      "¶2:5:The current technology differs from earlier automation in one important respect.",
+      "¶3:10:Careful studies describe change at the level of tasks rather than whole occupations.",
+      "¶4:15:This pattern has appeared before in other fields.",
+      "¶5:19:Such examples should encourage caution rather than comfort.",
+      "¶6:24:The distribution of gains is therefore a central question.",
+      "¶7:30:Education systems face a related difficulty.",
+      "¶8:39:Evaluation is as important as ambition, since untested programs consume budgets that could support proven ones.",
+      "¶9:42:It is more useful to ask who decides how these systems are used and who is protected during the transition."
+    ],
+    "p_1_synthetic_media_trust": [
+      "¶1:3:It depended on a production process that was expensive, slow, and difficult to conceal.",
+      "¶2:6:Synthetic media has weakened this assumption rather than destroyed it outright.",
+      "¶3:10:The obvious concern is that false material will be believed by people who have no reason to doubt it.",
+      "¶4:14:A subtler danger works in the opposite direction and may prove more damaging.",
+      "¶5:25:Detection therefore deserves continued investment, but it cannot carry the whole burden of public trust.",
+      "¶6:26:A second approach records where a file originated instead of asking what it looks like.",
+      "¶7:31:Provenance systems carry their own risks, and those risks deserve equal attention.",
+      "¶8:36:Technical measures are less important than the institutions that interpret and apply them.",
+      "¶9:41:Platform labels are a weaker instrument than they first appear to be.",
+      "¶10:46:The real goal is careful judgment rather than the universal suspicion that spreads so easily.",
+      "¶11:49:The burden of this new work is distributed very unevenly across the world.",
+      "¶12:56:Belief never rested on the image alone, and the present task is to rebuild the arrangements that made evidence trustworthy."
+    ],
+    "p_pre2_pond_comeback": [
+      "¶1:3:Last spring, the science club and a local wildlife group decided to restore the habitat.",
+      "¶2:7:Residents had released a foreign fish into the pond many years before.",
+      "¶3:14:The data from six months revealed a steady decline in the foreign population.",
+      "¶4:18:Their teacher explained that a damaged habitat needs several seasons to become stable.",
+      "¶5:24:The students say that it is much harder to protect a habitat than to damage one."
+    ],
+    "p_pre2_morning_market": [
+      "¶1:4:Today about thirty suppliers join, and the number of visitors keeps rising.",
+      "¶2:9:This direct contact builds confidence, and it lowers complaints about the goods.",
+      "¶3:12:The cheerful scene hides much quiet work.",
+      "¶4:18:Money is the hardest part of the routine.",
+      "¶5:29:They explain that a market brings people together, and goods come second."
+    ],
+    "p_2_injury_free_practice": [
+      "¶1:4:She asked every member to keep a simple record after practice.",
+      "¶2:7:Most damage appeared after a sudden rise in weekly distance.",
+      "¶3:13:The club then changed three daily habits.",
+      "¶4:18:The hardest change was not physical.",
+      "¶5:26:In the second year, the club counted one hurt member.",
+      "¶6:36:A team can act early when it measures its own practice."
+    ],
+    "p_2_factory_museum": [
+      "¶1:5:The town council first planned to pull the building down.",
+      "¶2:6:Former workers asked for a delay of one year.",
+      "¶3:11:The numbers were not encouraging at first.",
+      "¶4:16:The citizens group answered with a different plan.",
+      "¶5:21:The council accepted the second plan by a narrow vote.",
+      "¶6:31:The building has become a monument to ordinary work.",
+      "¶7:32:The result is not a complete success."
+    ],
+    "p_pre2_school_radio": [
+      "¶1:1:The radio club at our school almost stopped two years ago.",
+      "¶2:4:A new adviser asked the club to study its own audience.",
+      "¶3:10:The club changed the program in three ways.",
+      "¶4:15:The topics changed too.",
+      "¶5:22:The audience grew, but the work became heavier.",
+      "¶6:27:The club now has a clear role in an emergency."
+    ],
+    "p_2_disaster_translators": [
+      "¶1:4:Foreign residents read the warning but did not move.",
+      "¶2:9:The warning was accurate in Japanese and useless in practice.",
+      "¶3:17:Translation alone did not solve the problem.",
+      "¶4:18:The town needed people who could interpret in the shelter itself.",
+      "¶5:23:The group visits language classes and local organizations every spring.",
+      "¶6:32:Simple language is not a service for foreign residents alone.",
+      "¶7:38:They argue that real safety grows from contact between people in ordinary times."
+    ],
+    "p_ext_1000_civic_decisions": [
+      "¶1:3:Representation is therefore a practice rather than a title.",
+      "¶2:6:None of these steps replaces the duty to explain the decision to the constituency that granted the power.",
+      "¶3:7:Speaking is only half of representation, because listening decides whose problem becomes the next item.",
+      "¶4:12:The habit of answering questions in public turns an official body into a representative one.",
+      "¶5:13:Rules become real only when everyone can find out their content and their limits.",
+      "¶6:19:This slow procedure protects the innocent far more often than it protects the guilty.",
+      "¶7:21:A clear law with a small penalty often changes behavior more than a harsh law full of loopholes.",
+      "¶8:23:Rights and duties appear together, because a right that entitles one person makes some action obligatory for another.",
+      "¶9:27:Openness is therefore not a courtesy that officials may offer but a condition for honest debate.",
+      "¶10:30:The two problems look alike on a screen, and yet they need completely different answers.",
+      "¶11:32:Every medium shapes what it carries, because a broadcast compresses while a document accumulates.",
+      "¶12:36:What matters most is that a citizen can reach the original figure without asking anyone for permission.",
+      "¶13:38:A budget is the clearest statement that a government ever makes about what it truly values.",
+      "¶14:42:Competition is valuable mainly because it produces reliable information about price.",
+      "¶15:45:Growth matters, but distribution decides who is able to turn that growth into security.",
+      "¶16:48:A budget that plans for the second outcome is not pessimistic; it is simply honest.",
+      "¶17:49:A good decision is firm enough to guide action and open enough to be revised when the evidence changes.",
+      "¶18:54:Humility in public life is not a weakness, because it is a way of keeping options open.",
+      "¶19:55:Globalization has made it much harder to separate local choices from distant ones.",
+      "¶20:60:A decision that can be revised is not a weak one, because it expects citizens to keep watching."
+    ],
+    "p_ext_2000_customs_across_borders": [
+      "¶1:1:A greeting is the shortest conversation a culture holds with a stranger, and it carries far more information than its few words suggest.",
+      "¶2:6:Neither habit is more polite than the other, because each simply answers a different question about where a person belongs.",
+      "¶3:10:Their ease is not a talent so much as long practice with the small rules that surround any introduction.",
+      "¶4:11:Apologies carry much the same hidden structure, and they are misread even more often than greetings are.",
+      "¶5:18:The useful conclusion is not that greetings are arbitrary, but that they are learned, and can therefore be learned again.",
+      "¶6:20:What appears on the table matters far less than the obligations the meal quietly creates between host and guest.",
+      "¶7:25:The effort rather than the expense is what a guest is generally expected to notice and to acknowledge.",
+      "¶8:29:Guests who are asked to sit in a particular place receive information, and not merely a chair.",
+      "¶9:33:Guests who anticipate the local rhythm avoid arriving hungry at a house that has not yet begun to cook.",
+      "¶10:34:What counts as edible is also a local judgment rather than a fixed biological fact.",
+      "¶11:37:Festivals look like exceptions to daily life, and yet they usually restate what a community values most.",
+      "¶12:42:Neither change makes the festival false, since meaning is assigned by the people who actually keep it year after year.",
+      "¶13:43:Music, dancing, and calligraphy often carry the parts of belief that formal doctrine states rather poorly or leaves out completely.",
+      "¶14:46:Superstition and principle are much harder to separate than outsiders usually assume them to be.",
+      "¶15:49:Many festivals now serve two audiences at once: the community that keeps them and the visitors who photograph them.",
+      "¶16:54:Reading a festival well therefore means asking who keeps it, who pays for it, and who is left out.",
+      "¶17:55:Objects outlive the people who made them, and they carry memory in a way that paper documents cannot.",
+      "¶18:58:A souvenir bought at a temple gate belongs to two systems of meaning at the very same time.",
+      "¶19:63:When a workshop closes, the loss is not a product but a set of decisions that nobody ever recorded.",
+      "¶20:64:Catastrophe accelerates this kind of loss, and so, much less obviously, does a period of sudden wealth.",
+      "¶21:68:A myth is not a failed history, because it is a compressed argument about how people should act.",
+      "¶22:70:Every act of preservation is at the same time an act of selection that someone has to make.",
+      "¶23:74:A dialect is not a corrupted version of a standard, because it is a variety with a history of its own.",
+      "¶24:76:Migration is often described as a single decision, though it is normally a long sequence of smaller ones.",
+      "¶25:81:A suburban district that looks random is often an accurate record of who arrived in which decade.",
+      "¶26:82:Trade has always carried words along with the commodities that were being bought and sold across long distances.",
+      "¶27:87:Registers separate people inside a single language as firmly as national borders separate them outside it.",
+      "¶28:90:What looks like confusion from outside is, seen from inside, ordinary and very often quite deliberate.",
+      "¶29:91:A stereotype is a compressed observation that has quietly stopped being tested against any new evidence at all.",
+      "¶30:94:Words such as always and every are among the clearest signals that a description has stopped being precise.",
+      "¶31:99:If no answer to that question is available at all, the statement is an attitude rather than a description.",
+      "¶32:101:The difficulty is that comparisons usually flatter the culture that happens to supply the standard of measurement.",
+      "¶33:104:It is the recognition that a practice usually makes sense inside conditions the visitor has not yet seen.",
+      "¶34:107:It is to notice that one’s own habits are also local, also learned, and also open to question."
+    ],
+    "p_ext_3000_shared_watershed": [
+      "¶1:3:That single difference explains a great deal of the trouble that shared river basins tend to produce later.",
+      "¶2:7:A basin therefore behaves far less like a simple pipe than like a sponge with a very uneven surface.",
+      "¶3:11:The contrast between those two patterns matters far more than the average figure that most reports choose to quote.",
+      "¶4:13:What a river actually contains is therefore partly a record of what the wind has picked up along the way.",
+      "¶5:20:The first practical step in any river basin is therefore a plain one, which is simply to keep the numbers year after year.",
+      "¶6:21:A river is not merely a volume of moving water, because it is also a corridor along which living things travel.",
+      "¶7:27:The result is not simply a loss but a new arrangement whose winners are very hard to predict in advance.",
+      "¶8:31:This asymmetry between damage and repair is probably the single most important fact about all living systems.",
+      "¶9:35:Preventing the arrival is far cheaper than any campaign of removal that follows a failure to prevent it.",
+      "¶10:40:The useful question is never whether the science is fully certain, but rather which parts of it are settled enough to act on.",
+      "¶11:41:Agriculture takes more water out of most river basins than every city and every factory combined.",
+      "¶12:44:Soil is the part of the whole system that is easiest to damage and hardest to replace.",
+      "¶13:48:Fertilizer that a plant does not take up does not simply vanish from the field where it was spread.",
+      "¶14:54:A field can therefore become steadily less productive while every single season still looks successful at harvest.",
+      "¶15:58:That arrangement is neither dishonest nor unstable, but it does depend on a market that stays open.",
+      "¶16:63:Separating drinking water from waste water is therefore the oldest and cheapest public health measure that is known.",
+      "¶17:67:Reports that compare two regions must also state how hard each of them actually looked for cases.",
+      "¶18:71:Protein and clean water are therefore treated together in any program that seriously expects to see results.",
+      "¶19:76:Programs that ignore this part of the harm will consistently underestimate what a full recovery is going to cost.",
+      "¶20:77:Distance quietly decides how much of any of this treatment a household is actually able to obtain.",
+      "¶21:84:Maintenance therefore competes for money against new projects that the public can actually see and even admire.",
+      "¶22:88:It is also the cheapest new supply that is available to almost every older city in the world.",
+      "¶23:89:Roads change a basin quite as much as any dam, although they are rarely counted as water projects at all.",
+      "¶24:95:Rules that require the second of these uses to sit higher are cheap while a district is still being built.",
+      "¶25:98:Deferring maintenance is not really saving money, because it is borrowing against a repair that only grows larger.",
+      "¶26:101:Water and energy are so closely linked together that neither of them can be planned on its own.",
+      "¶27:105:A dam is the most visible machine in any basin and also the hardest one to evaluate honestly.",
+      "¶28:112:These gains are quiet ones, and added together they often exceed what an entire new power plant could supply.",
+      "¶29:116:Cybersecurity therefore belongs inside a water plan rather than only inside some separate technology plan.",
+      "¶30:120:Writing down how a machine actually works is therefore an ordinary and necessary part of keeping the machine running.",
+      "¶31:123:A number is therefore a summary of a human decision quite as much as a summary of the world.",
+      "¶32:124:An average conceals the distribution that produced it, and that distribution is usually what really matters.",
+      "¶33:131:Honest reports state the baseline first, because a reader cannot check any of the claims without it.",
+      "¶34:133:Causation requires a mechanism, a clear sequence in time, and a case that fails when the mechanism is absent.",
+      "¶35:138:None of them is simply wrong, and none of their separate pictures is complete on its own.",
+      "¶36:143:Every treaty about a shared river is an attempt to answer that one basic asymmetry somehow.",
+      "¶37:147:An agreement that only asks the other side for restraint is a request rather than a bargain.",
+      "¶38:150:What holds an agreement together is usually the cost of leaving it rather than any penalty stated inside it.",
+      "¶39:155:Treating it as folklore rather than as real evidence discards information that cannot be recovered later.",
+      "¶40:160:A shared river is finally governed by whether the neighbors who live along it can still talk to one another."
+    ],
+    "p_ext_4000_generational_city": [
+      "¶1:1:A city is above all a machine for moving costs and benefits across time, although it is very rarely described in quite those terms.",
+      "¶2:7:The choice of that single number therefore settles the answer long before any piece of evidence has actually been examined.",
+      "¶3:11:That gap quietly rewards those decisions whose benefits appear at once and whose costs appear only after the next election has passed.",
+      "¶4:16:Recognizing the pattern is far more useful than blaming the particular individuals who happen to hold public office at the time.",
+      "¶5:19:A city that plans in generations does not thereby become any wiser, but it does become considerably harder to surprise.",
+      "¶6:24:The order in which problems arrive on a public agenda is therefore itself an important political outcome in its own right as well.",
+      "¶7:28:The error appears only at the moment when that one vivid case is treated as though it were entirely typical.",
+      "¶8:32:Removing it entirely would leave a city perfectly accurate about the present and quite incapable of building anything at all.",
+      "¶9:36:Design therefore matters far more than persuasion for anything at all that has to continue for several decades.",
+      "¶10:37:Trust behaves much more like a stock that is slowly accumulated than like a flow that arrives each year.",
+      "¶11:44:Any honest account of a labor reform therefore has to name who gains from it and who loses by it.",
+      "¶12:45:A skill is not at all the same thing as a certificate, because it is a set of judgments that are built by long repetition.",
+      "¶13:52:Making a procedure simpler is valuable, but it should always begin by asking what each step was originally built for.",
+      "¶14:53:Automation removes particular tasks rather than whole occupations in almost every single case that has been carefully recorded.",
+      "¶15:60:Timing, rather than generosity, therefore decides how much a transition program of this kind actually achieves.",
+      "¶16:62:The difference usually lies in the conditions that surround the decision rather than in the quality of the decision itself at all.",
+      "¶17:68:Measuring income by itself hides most of what actually determines how a sudden shock is going to be absorbed.",
+      "¶18:69:Time is the resource that inequality distributes most unevenly and that public policy notices least often.",
+      "¶19:75:Transport policy is therefore education policy as well, although the two are almost never discussed in the same room.",
+      "¶20:78:What it changes is the list of things that a fair comparison between two individuals would have to hold constant.",
+      "¶21:83:Both of those statements are entirely true, and any policy that admits only one of them will sooner or later be resisted.",
+      "¶22:87:Those two roles pull housing policy in opposite directions, and they cannot both be fully satisfied at the same time.",
+      "¶23:92:The very same instrument therefore builds security for one household and steadily removes it from the next.",
+      "¶24:95:When a risk becomes common rather than rare, that pool stops functioning properly and prices rise very sharply indeed.",
+      "¶25:99:Treating a market outcome as a verdict about fairness therefore confuses a mechanism with a considered judgment.",
+      "¶26:102:Its value comes from being consistently predictable rather than from being clever in any one particular case.",
+      "¶27:108:Reform therefore requires knowing which particular kind of case each step was originally built to catch.",
+      "¶28:112:Naming the responsible office well in advance is therefore a technical measure rather than any form of punishment.",
+      "¶29:115:Genuinely useful transparency states the decision, the reason for it, the alternatives, and the date of the next review.",
+      "¶30:119:The ability to reverse an earlier decision in public is the clearest available sign that an institution is still fully alive.",
+      "¶31:123:Schools matter so much because they are the one part of that larger system that policy can reach directly.",
+      "¶32:128:Changing what is examined is therefore by far the fastest available way to change what is actually taught.",
+      "¶33:131:Measuring only what happens to be easy therefore produces a system that quietly discards almost everything else of value.",
+      "¶34:136:Short and practical formats that can be repeated reach far more adults than long degree programs ever do.",
+      "¶35:140:A city that cannot consult its own past will keep on repeating experiments that it has already run once before.",
+      "¶36:141:Health is produced for the most part outside hospitals, and it is measured almost entirely inside them.",
+      "¶37:148:That difference in visibility explains most of the lasting imbalance in the way that health money is used.",
+      "¶38:151:A policy that shifts care from an institution to a family has merely moved a cost rather than removed it.",
+      "¶39:156:Discussing the question well in advance is unpleasant, and it is the only point at which it can be discussed at all.",
+      "¶40:159:Pretending that no such choice is being made merely hides the choice rather than actually avoiding it in any way.",
+      "¶41:161:Every new tool that a city adopts creates a new capability and a new dependence on it at exactly the same moment.",
+      "¶42:167:Keeping several options open is expensive in ordinary years and is the reason a city survives an unusual one.",
+      "¶43:171:That very value is exactly why the limits have to be agreed before the data is ever gathered.",
+      "¶44:176:Testing at full scale before any wide deployment is therefore not simple caution but a matter of ordinary arithmetic.",
+      "¶45:178:It is that the current arrangement has one specific failure which this particular tool would in fact actually address.",
+      "¶46:184:Decisions that cannot be reversed therefore deserve a much higher standard of evidence than decisions that can.",
+      "¶47:185:Uncertainty is really an argument for keeping options open rather than an argument for doing nothing at all.",
+      "¶48:189:A clearly stated review date is much the cheapest instrument for building revision into almost any decision.",
+      "¶49:194:Any procedure that counts only the voices actually present in the room will systematically favor the people of the present.",
+      "¶50:200:What it does guarantee is that a mistake will be found at a time when there is still time to put it right."
+    ],
+    "br5_family": "外:物語の文章で、評論ではない",
+    "br5_school_day": "外:物語の文章で、評論ではない",
+    "br5_big_game": "外:物語の文章で、評論ではない",
+    "br5_mr_sato": [
+      "¶1:1:Mr. Sato, our English teacher, likes many things.",
+      "¶2:4:He also likes sports.",
+      "¶3:8:All the students in our class like him very much."
+    ],
+    "br5_curry": "外:物語の文章で、評論ではない",
+    "br5_picnic_day": "外:お知らせ・案内の文章で、評論ではない",
+    "br5_penguins": [
+      "¶1:1:Penguins are birds, but they cannot go up into the sky.",
+      "¶2:3:There are many kinds of penguins.",
+      "¶3:6:Penguins eat fish in the sea."
+    ],
+    "br5_winter": [
+      "¶1:外:ほかの人の考えを紹介する段落で、筆者の主張・要旨の文がない",
+      "¶2:5:I think winter is wonderful.",
+      "¶3:10:So I think winter is the best!"
+    ],
+    "br5_big_sale": "外:お知らせ・案内の文章で、評論ではない",
+    "br5_card_for_lisa": "外:手紙・メールの文章で、評論ではない",
+    "br4_autumn_event": "外:お知らせ・案内の文章で、評論ではない",
+    "br4_new_captain": "外:物語の文章で、評論ではない",
+    "br4_himeji_trip": "外:物語の文章で、評論ではない",
+    "br4_email_emma": "外:手紙・メールの文章で、評論ではない",
+    "br4_birthday_cake": "外:物語の文章で、評論ではない",
+    "br4_reading_club": "外:お知らせ・案内の文章で、評論ではない",
+    "br4_piano": "外:物語の文章で、評論ではない",
+    "br4_helping_home": [
+      "¶1:1:Many children in Japan help their families at home.",
+      "¶2:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶3:10:So children should try to help at home a little every day."
+    ],
+    "br4_my_uncle": [
+      "¶1:外:話題を出す導入（問いかけ・背景）で、要旨の文がない",
+      "¶2:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶3:6:I think we do not have to choose our work now."
+    ],
+    "br4_elephants": [
+      "¶1:1:Elephants are the largest animals living on land.",
+      "¶2:3:Elephants use their long noses, called trunks, in many ways.",
+      "¶3:5:Elephants eat a lot of grass and leaves every day."
+    ],
+    "br3_river_clean_up": "外:お知らせ・案内の文章で、評論ではない",
+    "br3_homestay": "外:手紙・メールの文章で、評論ではない",
+    "br3_helen_keller": [
+      "¶1:外:出来事や手順を順に述べる段落で、要旨をまとめる文がない",
+      "¶2:外:出来事や手順を順に述べる段落で、要旨をまとめる文がない",
+      "¶3:15:It shows that courage and support from others can help people do amazing things."
+    ],
+    "br3_christmas_australia": [
+      "¶1:2:However, in Australia, it comes in summer.",
+      "¶2:4:Many Australian families spend Christmas Day at the beach or in the park.",
+      "¶3:14:This custom shows that the same festival can look very different in different places."
+    ],
+    "br3_koalas": [
+      "¶1:外:ほかの人の考えを紹介する段落で、筆者の主張・要旨の文がない",
+      "¶2:7:The leaves also give koalas very little energy, so they need to sleep a lot to save energy.",
+      "¶3:8:So koalas are not lazy.",
+      "¶4:10:Today, koalas are in danger because people have cut down many of their forests."
+    ],
+    "br3_letter_in_bag": "外:物語の文章で、評論ではない",
+    "br3_recycling": [
+      "¶1:外:ほかの人の考えを紹介する段落で、筆者の主張・要旨の文がない",
+      "¶2:3:I believe recycling is important.",
+      "¶3:10:But if everyone does a little, it can make a big difference."
+    ],
+    "br3_basketball": [
+      "¶1:1:Basketball is one of the most popular sports in the world.",
+      "¶2:5:Naismith wanted to create a game that students could play inside.",
+      "¶3:12:It is amazing that a simple idea from one teacher became such a popular global sport."
+    ],
+    "br3_breakfast": [
+      "¶1:1:Many people say that breakfast is the most important meal of the day.",
+      "¶2:4:In the morning, our brains need food to start working.",
+      "¶3:9:Try to eat something every morning, and you will feel the difference."
+    ],
+    "br3_smartphones": [
+      "¶1:外:話題を出す導入（問いかけ・背景）で、要旨の文がない",
+      "¶2:3:Smartphones are useful, but they also cause some problems: students may sleep less, study less, and spend less time with their families.",
+      "¶3:5:I think the most important thing is to make our own rules."
+    ],
+    "brp2_work_experience": "外:手紙・メールの文章で、評論ではない",
+    "brp2_plastic": [
+      "¶1:2:However, a lot of plastic ends up in the ocean, and this has become a serious problem.",
+      "¶2:3:Plastic does not disappear easily.",
+      "¶3:7:Many countries are now trying to reduce plastic waste.",
+      "¶4:16:Recycling is essential, but solving this problem will need the cooperation of every individual."
+    ],
+    "brp2_robots": [
+      "¶1:1:Robots are no longer only in factories.",
+      "¶2:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶3:8:Robots are good at repeating the same work, but they are not good at understanding people's feelings.",
+      "¶4:14:Rather than fearing robots, we should expect to learn new ways of working with them."
+    ],
+    "brp2_sleep": [
+      "¶1:2:However, many high school students in Japan sleep less than seven hours.",
+      "¶2:3:Sleep is important for both the body and the brain.",
+      "¶3:6:People who do not get enough sleep often feel drowsy in the daytime.",
+      "¶4:8:One reason for the lack of sleep is the use of smartphones at night.",
+      "¶5:14:Sleep is essential for both our physical and mental health."
+    ],
+    "brp2_washi": [
+      "¶1:1:Washi, a kind of paper made by hand in Japan, has a history of more than 1,300 years.",
+      "¶2:6:This is because washi lasts for a very long time.",
+      "¶3:14:By using washi products, we can help preserve this valuable tradition for the future."
+    ],
+    "brp2_bees": [
+      "¶1:2:But bees do much more than make honey.",
+      "¶2:5:Many of the fruits and vegetables that we eat would not grow well without bees.",
+      "¶3:7:A scientist named Karl von Frisch found that bees dance to tell other bees where flowers are.",
+      "¶4:16:Bees are small, but they are essential to our lives."
+    ],
+    "brp2_curry": [
+      "¶1:2:However, curry is not originally a Japanese food.",
+      "¶2:3:Curry came from India, but it was introduced to Japan by Britain about 150 years ago.",
+      "¶3:8:After that, curry spread to schools and homes, and it became a favorite dish of many families.",
+      "¶4:14:It is interesting that a dish from India became part of Japanese culture through Britain."
+    ],
+    "brp2_tourism": [
+      "¶1:外:話題を出す導入（問いかけ・背景）で、要旨の文がない",
+      "¶2:3:On the other hand, some popular places have a serious problem: they are too crowded.",
+      "¶3:6:In my opinion, tourists can help towns, but only if their visits are managed well."
+    ],
+    "brp2_online_classes": [
+      "¶1:外:ほかの人の考えを紹介する段落で、筆者の主張・要旨の文がない",
+      "¶2:3:Online classes have some clear good points.",
+      "¶3:7:However, I believe that students still need to go to school.",
+      "¶4:10:However, some students find it difficult to concentrate at home because of noise or other things around them.",
+      "¶5:13:The best way may be to use both kinds of classes wisely."
+    ],
+    "brp2_community_cafe": "外:物語の文章で、評論ではない",
+    "br2_renewable_energy": [
+      "¶1:2:However, burning these fuels creates large amounts of emissions, which are one of the main causes of global warming.",
+      "¶2:3:To deal with this problem, many countries are turning to renewable energy, such as solar and wind power.",
+      "¶3:6:Renewable energy also has some weak points.",
+      "¶4:12:Therefore, governments need a comprehensive plan that balances clean energy with the conservation of nature."
+    ],
+    "br2_antibiotics": [
+      "¶1:1:Before the twentieth century, a small cut could sometimes kill a person.",
+      "¶2:5:Since then, they have saved millions of lives.",
+      "¶3:8:Even so, some people take antibiotics when they have a cold, and this creates a serious problem.",
+      "¶4:11:For this reason, patients should take antibiotics only when a doctor tells them to."
+    ],
+    "br2_false_news": [
+      "¶1:2:Social media is fast and convenient, but it also has a dark side: misinformation can spread very quickly.",
+      "¶2:3:One study found that false news spread faster than true news on social media.",
+      "¶3:外:ほかの人の考えを紹介する段落で、筆者の主張・要旨の文がない",
+      "¶4:7:In my view, the most effective solution is education."
+    ],
+    "br2_homework": [
+      "¶1:外:ほかの人の考えを紹介する段落で、筆者の主張・要旨の文がない",
+      "¶2:外:ほかの人の考えを紹介する段落で、筆者の主張・要旨の文がない",
+      "¶3:6:Although homework has its problems, I do not think schools should stop giving it.",
+      "¶4:15:After all, the main aim of homework should be to foster a love of learning."
+    ],
+    "br2_aging_society": [
+      "¶1:1:Japan has one of the oldest populations in the world.",
+      "¶2:4:This situation causes several problems.",
+      "¶3:7:To deal with these challenges, Japan is trying various solutions.",
+      "¶4:14:A society with many older people is not only a problem; it can also be a chance to create a society where people of all ages can play an active role."
+    ],
+    "br2_four_day_week": [
+      "¶1:2:Recently, however, some companies have been testing a new idea: a four-day work week.",
+      "¶2:5:At the end of the trial, most of the companies decided to continue the system.",
+      "¶3:8:However, the system may not work for every type of business.",
+      "¶4:12:What matters most may be finding a way of working that fits both the company and its workers."
+    ],
+    "br2_silk_mill": [
+      "¶1:2:To earn money from abroad, the government decided to produce more silk, which was in great demand in Europe.",
+      "¶2:3:In 1872, the government built the Tomioka Silk Mill in Gunma, a large factory that used machines from France.",
+      "¶3:7:In this way, the new methods spread across the country, silk became one of Japan's most important exports, and the textile industry grew rapidly."
+    ],
+    "br2_dolphins": [
+      "¶1:1:Dolphins are known as some of the most intelligent animals on Earth, along with apes.",
+      "¶2:3:First, dolphins seem to recognize themselves.",
+      "¶3:6:Dolphins can also communicate in complex ways.",
+      "¶4:11:Studying dolphins shows us that animals can be intelligent in many different ways.",
+      "¶5:14:Some species are now endangered, so international efforts are needed to protect their habitats."
+    ],
+    "br2_food_waste": [
+      "¶1:1:Every year, millions of tons of food are thrown away in Japan, even though much of it could still be eaten.",
+      "¶2:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶3:6:Food waste is not only a waste of money; it also harms the environment.",
+      "¶4:14:Reducing waste is not only an individual responsibility but also a challenge for the whole food industry, and even minimal changes can help."
+    ],
+    "br2_community_bus": "外:手紙・メールの文章で、評論ではない",
+    "lit_en_moby_dick_water_gazers": "外:物語の文章で、評論ではない",
+    "lit_en_pride_prejudice_netherfield": "外:物語の文章で、評論ではない",
+    "lit_en_tale_two_cities_times": "外:物語の文章で、評論ではない",
+    "lit_en_alice_rabbit_hole": "外:物語の文章で、評論ではない",
+    "lit_en_happy_prince_statue": "外:物語の文章で、評論ではない",
+    "lit_en_gift_of_magi_opening": "外:物語の文章で、評論ではない",
+    "wt_5_important_thing": [
+      "¶1:3:Now I know that they can teach us a lot, and so can my grandfather.",
+      "¶2:7:Thanks to him, children learn to value their toys.",
+      "¶3:14:I find the story interesting, and I want younger children to keep using old things, too.",
+      "¶4:外:結びのあいさつ・問いかけで、要旨の文がない"
+    ],
+    "wt_5_best_season": "外:会話と問いだけで、評論の本文がない",
+    "wt_5_local_food": [
+      "¶1:4:I believe that food is closely connected to the environment.",
+      "¶2:7:This means that more than 60% of our food comes from other countries.",
+      "¶3:19:I think that is one good way to protect the environment.",
+      "¶4:25:Let’s buy only the food we are going to eat.",
+      "¶5:27:When we pay attention to what we eat each day, we may find ways to solve environmental problems.",
+      "¶6:外:図表の題・行で、文の段落ではない",
+      "¶7:外:図表の題・行で、文の段落ではない",
+      "¶8:外:図表の題・行で、文の段落ではない",
+      "¶9:外:図表の題・行で、文の段落ではない",
+      "¶10:外:図表の題・行で、文の段落ではない",
+      "¶11:外:図表の題・行で、文の段落ではない",
+      "¶12:54:I think it is good to buy the food produced in our local area not only for the environment but also for us."
+    ],
+    "wt_4_movies": "外:問題の指示と問いだけで、評論の本文がない",
+    "wt_4_photo_place": "外:問題の指示と問いだけで、評論の本文がない",
+    "wt_4_festival_ad": [
+      "¶1:3:It means a lot to me, and I want it to continue for a long time.",
+      "¶2:外:出来事や手順を順に述べる段落で、要旨をまとめる文がない",
+      "¶3:10:All the kites at this festival are made by hand.",
+      "¶4:15:I believe that the festival can make all of us one big team.",
+      "¶5:外:結びのあいさつ・問いかけで、要旨の文がない"
+    ],
+    "wt_3_tour_choice": [
+      "¶1:外:会話の発言で、評論の段落ではない",
+      "¶2:外:会話の発言で、評論の段落ではない",
+      "¶3:外:見出し（題）で、文の段落ではない",
+      "¶4:外:広告・案内の文で、評論の段落ではない",
+      "¶5:外:見出し（題）で、文の段落ではない",
+      "¶6:外:広告・案内の文で、評論の段落ではない",
+      "¶7:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶8:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶9:20:When we know the history of a place, our visit there becomes a good memory.",
+      "¶10:23:Our company, however, offers tours of small towns for foreign tourists.",
+      "¶11:24:What makes our tours special is the chance they give tourists to talk with people who live in the town.",
+      "¶12:32:What matters most is that the guides understand what the tourists want to know and what the local people want to share.",
+      "¶13:33:We hope that foreign tourists will learn about life in small towns and make good memories by talking with local people.",
+      "¶14:外:会話の発言で、評論の段落ではない",
+      "¶15:外:会話の発言で、評論の段落ではない",
+      "¶16:外:会話の発言で、評論の段落ではない"
+    ],
+    "wt_3_washi": [
+      "¶1:外:見出し（題）で、文の段落ではない",
+      "¶2:外:広告・案内の文で、評論の段落ではない",
+      "¶3:外:広告・案内の文で、評論の段落ではない",
+      "¶4:外:広告・案内の文で、評論の段落ではない",
+      "¶5:9:When they are damaged, they are restored, and washi plays a big part in this work.",
+      "¶6:11:First, washi is strong.",
+      "¶7:14:Second, some kinds of washi are very thin.",
+      "¶8:17:For these reasons, washi is necessary for restoring paintings and documents.",
+      "¶9:外:見出し（題）で、文の段落ではない",
+      "¶10:21:Still, washi is a valuable part of Japan’s culture.",
+      "¶11:外:話題を出す導入（問いかけ・背景）で、要旨の文がない",
+      "¶12:外:事柄を並べる段落で、まとめる文がない",
+      "¶13:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶14:33:I hope you will use washi in your daily life, too.",
+      "¶15:外:会話の発言で、評論の段落ではない",
+      "¶16:外:会話の発言で、評論の段落ではない",
+      "¶17:外:会話の発言で、評論の段落ではない",
+      "¶18:外:会話の発言で、評論の段落ではない"
+    ],
+    "wt_3_packages": [
+      "¶1:外:話題を出す導入（問いかけ・背景）で、要旨の文がない",
+      "¶2:5:Because of so many re-deliveries, delivery drivers have become busier.",
+      "¶3:7:In my opinion, asking for re-delivery is not a good idea.",
+      "¶4:外:会話の発言で、評論の段落ではない",
+      "¶5:外:会話の発言で、評論の段落ではない",
+      "¶6:外:会話の発言で、評論の段落ではない",
+      "¶7:15:When re-deliveries increase, delivery drivers have to work more.",
+      "¶8:外:会話の発言で、評論の段落ではない",
+      "¶9:外:会話の発言で、評論の段落ではない",
+      "¶10:外:会話の発言で、評論の段落ではない",
+      "¶11:外:見出し（題）で、文の段落ではない",
+      "¶12:外:広告・案内の文で、評論の段落ではない",
+      "¶13:外:会話の発言で、評論の段落ではない",
+      "¶14:外:会話の発言で、評論の段落ではない",
+      "¶15:外:会話の発言で、評論の段落ではない",
+      "¶16:外:会話の発言で、評論の段落ではない",
+      "¶17:外:会話の発言で、評論の段落ではない",
+      "¶18:外:会話の発言で、評論の段落ではない",
+      "¶19:外:会話の発言で、評論の段落ではない",
+      "¶20:外:会話の発言で、評論の段落ではない",
+      "¶21:外:会話の発言で、評論の段落ではない",
+      "¶22:外:会話の発言で、評論の段落ではない"
+    ],
+    "wt_pre2_sustainable_travel": [
+      "¶1:外:見出し（題）で、文の段落ではない",
+      "¶2:5:The following eight principles can help travelers lower their impact without giving up the pleasure of seeing the world.",
+      "¶3:7:Instead of taking many short trips, take fewer and longer ones.",
+      "¶4:11:When you must fly, choose direct flights, because take-offs and landings burn the most fuel.",
+      "¶5:14:A lighter bag means a lighter plane.",
+      "¶6:17:Look for hotels that save water and energy, or for certified eco-lodges.",
+      "¶7:23:Find out how to sort your trash, and if there is nowhere to recycle, consider carrying your bottles and cans until you find a place that can take them.",
+      "¶8:25:Eat at locally owned restaurants, try dishes made with local ingredients, and buy souvenirs from local artisans rather than from mass-market chains.",
+      "¶9:28:Never buy products made from endangered animals or plants, and avoid attractions that let tourists hold or ride wild animals.",
+      "¶10:31:Stay on marked paths, take your trash home, and leave natural places as you found them.",
+      "¶11:33:None of these principles is difficult on its own, but following all of them takes planning.",
+      "¶12:外:問題の指示・問いで、評論の段落ではない",
+      "¶13:外:問題の指示・問いで、評論の段落ではない"
+    ],
+    "wt_pre2_alcohol_guideline": [
+      "¶1:外:見出し（題）で、文の段落ではない",
+      "¶2:3:More and more scientists now say that this idea was wrong.",
+      "¶3:6:Researchers point out that many of the older studies were flawed.",
+      "¶4:11:Advice about drinking differs from country to country.",
+      "¶5:15:Part of the problem is that people often do not know how much they are drinking.",
+      "¶6:19:Experts agree on one simple message: when it comes to alcohol, less is better, and none is best for health.",
+      "¶7:外:問題の指示・問いで、評論の段落ではない",
+      "¶8:外:問題の指示・問いで、評論の段落ではない"
+    ],
+    "wt_pre2_technology_japan": [
+      "¶1:外:見出し（題）で、文の段落ではない",
+      "¶2:2:For decades, people around the world looked to the United States and Japan as the leaders of high technology.",
+      "¶3:6:Its conclusion was that China’s technological standing had moved past that of the United States.",
+      "¶4:7:China’s rise had been fast.",
+      "¶5:12:Japan stayed strong in many areas, but it no longer stood clearly at the front.",
+      "¶6:14:The study showed that technological leadership is never permanent.",
+      "¶7:外:問題の指示・問いで、評論の段落ではない",
+      "¶8:外:問題の指示・問いで、評論の段落ではない"
+    ],
+    "wt_2_slurping_noodles": [
+      "¶1:外:問題の指示・問いで、評論の段落ではない",
+      "¶2:2:The word “noodle harassment” describes the feeling that noisy slurping of noodles is unpleasant or even stressful for people nearby.",
+      "¶3:10:This shows that, in Japanese culture, eating noodles in this way can be seen as something good.",
+      "¶4:11:Slurping also has practical advantages.",
+      "¶5:19:In places like these, it is worth thinking again about what slurping noodles means.",
+      "¶6:外:問題の指示・問いで、評論の段落ではない",
+      "¶7:外:問題の指示・問いで、評論の段落ではない",
+      "¶8:外:問題の指示・問いで、評論の段落ではない"
+    ],
+    "wt_2_inbound_tourism": [
+      "¶1:外:問題の指示・問いで、評論の段落ではない",
+      "¶2:5:At the same time, rapid growth can bring too many visitors to famous places, a problem known as overtourism, and it can make those places difficult to manage in a sustainable way.",
+      "¶3:6:For Japan, tourists from abroad are an important way to bring new life to the economy.",
+      "¶4:13:However, not everyone welcomes this push.",
+      "¶5:20:Even so, the government must find a balance between developing tourism and protecting the quality of life of local people.",
+      "¶6:外:問題の指示・問いで、評論の段落ではない",
+      "¶7:外:問題の指示・問いで、評論の段落ではない",
+      "¶8:外:問題の指示・問いで、評論の段落ではない"
+    ],
+    "wt_2_better_world": "外:問題の指示と問いだけで、評論の本文がない",
+    "wt_pre1_politeness_rule": "外:問題の指示と問いだけで、評論の本文がない",
+    "wt_pre1_interesting_lesson": "外:問題の指示と問いだけで、評論の本文がない",
+    "wt_1_challenge_person": "外:問題の指示と問いだけで、評論の本文がない",
+    "wt_1_young_politics": "外:問題の指示と問いだけで、評論の本文がない",
+    "wt_1_business_npo": "外:問題の指示と問いだけで、評論の本文がない"
+  },
+  "gendai": {
+    "gd_ib_naosu": [
+      "¶1:5:では、わざわざ手間をかけて、ものを直して使うことには、どんな意味があるのだろうか。",
+      "¶2:7:しかし、直して使うことには、値段や速さでははかれない値打ちがある。",
+      "¶3:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶4:25:修理とは、ものが使われてきた時間ごと、そのものを受け入れ直すことなのである。",
+      "¶5:30:手をかけた分だけ、ものとのつきあいが深まったのである。",
+      "¶6:35:直そうとすることは、ふだんは見えない仕組みに目を向けることでもある。",
+      "¶7:38:直す経験は、目の前のものだけでなく、これから出会うものとのつきあい方まで変えていくのだ。",
+      "¶8:42:私が勧めたいのは、壊れたときに、すぐに捨てるのではなく、一度だけ「直せないだろうか」と考えてみることである。"
+    ],
+    "gd_ib_hougen": [
+      "¶1:5:それぞれの土地で、そこに暮らす人々が長い時間をかけて育ててきた言葉である。",
+      "¶2:9:一つの言葉に、その土地の人々が何度も味わってきた気持ちの形が、ぴったりと収まっているのである。",
+      "¶3:14:言葉が通じるかどうかだけでなく、だれと話しているかによって、同じ言葉の重みが変わるのである。",
+      "¶4:17:方言が口をついて出るのは、相手との間にへだてのない場面である。",
+      "¶5:21:ことばの居場所とは、その言葉がいちばん生き生きと働く、人と人との間柄のことである。",
+      "¶6:29:方言の値打ちは、その言葉が使われる間柄とともにあるのである。",
+      "¶7:33:明治時代になって、全国どこでも通じる言葉が必要になり、学校の教育や新聞、のちにはラジオやテレビを通して、共通語が広まっていった。",
+      "¶8:34:共通語の役割は、育った土地のちがう人どうしが、誤解なく用件を伝え合えるようにすることである。",
+      "¶9:39:今では、各地で方言を見直す動きが広がり、方言で書かれた看板や、地域の言葉を学ぶ授業も見られるようになった。"
+    ],
+    "gd_waiting": [
+      "¶1:3:待つことは、相手を想像する時間でもあったのである。",
+      "¶2:7:便利な道具は、待つ時間を私たちの暮らしから次々に取りのぞいてきたのだ。",
+      "¶3:10:しかし、待つ時間がなくなるにつれて、私たちは相手を思いえがく時間まで手放してしまったのではないか。",
+      "¶4:14:すぐに答えが返ってくる時代だからこそ、私たちは、あえて待つことの意味を問い直す必要がある。"
+    ],
+    "gd_yohaku": [
+      "¶1:3:そこでは、描かれていない所は、まだ仕上がっていない所と考えられやすい。",
+      "¶2:7:霧の向こうに続く山なみや、遠くの水の流れを、自分の心の中で思いえがくのである。",
+      "¶3:10:余白とは、作り手と見る人が、いっしょに絵を仕上げるための場なのだ。",
+      "¶4:12:少なく置くことで、見る人の心が、そこにない多くのものへと向かうのである。"
+    ],
+    "gd_kotoba_map": [
+      "¶1:4:違うのは、切れ目なく変わっていく色を、どこで区切って名前をつけるかである。",
+      "¶2:7:切れ目のない世界に線を引き、ここからここまでを一つのまとまりとして見るための、頭の中の区切り方のことである。",
+      "¶3:12:ことばを学ぶとは、世界の見え方そのものを書きかえることなのである。"
+    ],
+    "gd_failure": [
+      "¶1:5:つまり、失敗は次に進むための手がかりなのである。",
+      "¶2:9:このように、失敗は、先を見通す力を人に与える。",
+      "¶3:14:失敗を許す場こそが、人を育てるのである。"
+    ],
+    "gd_utsuroi": [
+      "¶1:1:私たちは、満開の桜や、雲のない夜の満月を、もっとも美しいものと考えがちである。",
+      "¶2:7:作者は、散りかけた花や、雲にかくれた月にも、心を動かすものがあると考えた。",
+      "¶3:10:移り変わるもの、欠けたものの中に美しさを見つける目が、ここにはある。",
+      "¶4:12:移り変わりの全体を見る目を持つことで、ものの美しさはかえって深まるのである。"
+    ],
+    "gd_mayou": [
+      "¶1:3:迷うことは、時間のむだであり、避けるべきことのように見える。",
+      "¶2:4:けれども、私には迷ったおかげで覚えた町がいくつもある。",
+      "¶3:外:例・体験を述べる段落で、要旨をまとめる文がない",
+      "¶4:10:住んでいる町でさえ、近道を探して知らない路地に入ると、見慣れたはずの町が別の顔を見せる。",
+      "¶5:14:そうして町は、一本の線ではなく、広がりを持った場所として頭の中に残る。",
+      "¶6:16:しかし、迷うことで、人は町を自分だけの地図として覚えていくのである。"
+    ],
+    "gd_kiroku": [
+      "¶1:1:旅先で美しい景色に出会うと、私たちはすぐにスマートフォンを取り出して写真を撮る。",
+      "¶2:4:写真に撮った景色ほど、そのときの風の冷たさや、においを思い出せないのである。",
+      "¶3:9:つまり、記録は記憶を眠らせるのである。",
+      "¶4:12:問題は、記録に任せきりにして、自分の目で見ることをやめてしまうことだ。",
+      "¶5:15:記録と記憶は、そのような順番で手を結ぶとき、もっともよく働くのである。"
+    ],
+    "gd_toi": [
+      "¶1:2:だから、問いが育たない。",
+      "¶2:3:問いは、答えの見つからない時間の中で育つものである。",
+      "¶3:7:それが、問いを持ち続けるためのいちばんの近道なのかもしれない。"
+    ],
+    "gd_ct_mitate": [
+      "¶1:5:庭に置かれているのは砂と石なのに、見る人の前には、そこにない大きな景色が広がっている。",
+      "¶2:13:見る人が石を島として受け取ったとき、はじめてそこに島が現れるのである。",
+      "¶3:21:そこでは、自然は人の手で整えられることによって美しくなると考えられている。",
+      "¶4:24:何を「完成」と考えるかの違いである。",
+      "¶5:34:むしろ、見る人が自分の目で景色を立ち上げる、その働きの中にこそ、庭の楽しみがあると考えたのである。",
+      "¶6:40:白い砂と石だけの庭が今も多くの人を引きつけるのは、そこで私たちが、景色を受け取る側から、景色を生み出す側へと立場を変えるからではないだろうか。",
+      "¶7:44:日本独特の美意識だという説明は、まちがってはいないが、半分しか言い当てていないのである。",
+      "¶8:49:見立てる力は、人間がもともと持っている心の働きなのである。",
+      "¶9:56:それは、見立てる力のあるなしではなく、何を何に見立てるかという約束事にある。",
+      "¶10:66:見立ての芸術は、文化の外にいる人を閉め出すものではなく、約束事を学ぼうとする人に、いつでも開かれているのである。"
+    ],
+    "gd_ct_kaku": [
+      "¶1:1:話すときと書くときとでは、同じことを伝えようとしても、言葉の選び方がずいぶん違う。",
+      "¶2:9:話し言葉が短くても通じるのは、話している二人が同じ場所と時間を分け合っているからである。",
+      "¶3:15:これに対して、書き言葉の相手は、書いている人の目の前にいない。",
+      "¶4:21:つまり、書くとは、目の前にいない相手に向けて、言葉だけで意味を組み立てることである。",
+      "¶5:29:話していれば相手が補ってくれた部分を、書くときには書き手が一人で引き受けなければならない。",
+      "¶6:37:書くことは、伝えるための手段であると同時に、自分の考えを確かめ、組み立て直す働きも持っているのである。",
+      "¶7:39:目の前にいない相手を思い描き、その人に言葉だけで伝わるように考えを整える力を養うことである。",
+      "¶8:43:スマートフォンで送り合う短いメッセージは、文字で書かれているが、その性質は手紙よりも会話に近い。",
+      "¶9:50:つまり、メッセージのやりとりでは、書く人と読む人が、ほぼ同じ時間を分け合っている。",
+      "¶10:56:それは、言葉が記録として残ることだ。",
+      "¶11:61:そのとき、言葉は、やりとりの流れから切り離されて読まれる。",
+      "¶12:66:短いやりとりの中にも、ときには、問い返すことのできない読み手が現れるのである。"
+    ],
+    "gd_pv_jikan": [
+      "¶1:6:しかし、時間はほんとうに、そのように一様に流れるものなのだろうか。",
+      "¶2:11:同じ「一つの時」でも、季節によって長さが違っていたのである。",
+      "¶3:23:そこでの時間は、空っぽの入れ物のようなものではなく、それぞれの時期に起こる出来事そのものであった。",
+      "¶4:28:それまで町ごとに太陽の位置に合わせて決めていた時刻は、鉄道の時刻表のために、一つの基準にそろえられていった。",
+      "¶5:32:時間というもののとらえ方そのものが、大きく変わったのである。",
+      "¶6:34:時計の時間は、出来事から切り離されている。",
+      "¶7:48:時計の時間は、見知らぬ人どうしが力を合わせて働くための、共通の物差しとなったのである。",
+      "¶8:51:時間は、使えば減る財産のようなものになったのである。",
+      "¶9:外:古典の引用とその訳を示す段落で、要旨の文がない",
+      "¶10:61:ここで注目したいのは、長明が時間を、目盛りで数える量としてではなく、移り変わりそのものとしてとらえていることである。",
+      "¶11:73:問題は、時計の時間があまりにも当たり前になったために、私たちがもう一つの時間の存在を忘れかけていることにある。",
+      "¶12:78:それぞれの出来事には、それぞれにふさわしい時間がある。",
+      "¶13:84:言いたいのは、時計の時間の下には、いつも出来事の時間が流れているということである。",
+      "¶14:88:時計の時間は、人と人とが約束を交わすための時間であり、出来事の時間は、人が生き、物が育つための時間である。"
+    ],
+    "gd_pv_monogatari": [
+      "¶1:10:私は、それを、自分について語ることのできる「物語」だと考えている。",
+      "¶2:14:数えきれないほどの出来事の中から、自分を表すのにふさわしいと思うものを選び、それらを「だから」「それで」とつないで、相手に分かる話にしているのである。",
+      "¶3:20:ここで言う物語とは、出来事を選び、それらに順序とつながりを与えたもののことである。",
+      "¶4:30:同じ出来事でも、どのような物語の中に置くかによって、その意味はまったく変わってしまう。",
+      "¶5:39:私たちが自分だと感じているのは、出来事の山ではなく、その山の中に引かれた一本の道筋のほう、つまり、出来事をつないで語る物語のほうなのである。",
+      "¶6:48:語り直しとは、すでに語った過去の出来事を、今の自分の地点から選び直し、つなぎ直すことである。",
+      "¶7:57:そこでは、過去が新しい物語の中に置き直され、その人自身もまた、新しい自分として立ち上がってくる。",
+      "¶8:58:自分とは、書き終えられることのない一冊の本のようなものだ。",
+      "¶9:71:物語は、語り手と聞き手のあいだで作られていくのである。",
+      "¶10:76:他人の物語は、ときに、人を一つの役に閉じこめるおりにもなる。",
+      "¶11:80:だからこそ、私たちには、自分の物語を自分で語り直す自由が必要である。",
+      "¶12:89:出来事を選び、つなぎ、語り、また語り直す、その働きの中に、自分はそのつど立ち現れる。"
+    ],
+    "gd_pv_wakaru": [
+      "¶1:5:わかりやすさは、今や説明のよしあしを決める、ほとんど唯一の物差しになっているように見える。",
+      "¶2:13:わかりやすい説明は、忙しい私たちにとって、何よりありがたいものになった。",
+      "¶3:14:わかりやすさに大きな値打ちがあることは、言うまでもない。",
+      "¶4:23:私は、この二つのあいだには、思っている以上に大きなへだたりがあると考える。",
+      "¶5:26:わかりやすい説明を聞いたときの「わかった」という感じは、多くの場合、説明の筋道を、話し手といっしょになぞることができたという感じである。",
+      "¶6:36:私は、理解するとは、教わったことを、教わったのとは違う場面に当てはめ、自分の言葉で説明し直せるようになることだと考える。",
+      "¶7:43:さらに注意したいのは、わかりやすさが、多くの場合、何かを切り落とすことによって成り立っているということである。",
+      "¶8:58:わかりやすさは、物の見方そのものを、知らないうちに単純にしてしまうことがある。",
+      "¶9:62:大切なのは、わからなさを抱えたまま考え続ける力を持つことだと私は思う。",
+      "¶10:74:わからなさは、考えることを始めさせる力でもあるのだ。",
+      "¶11:77:言いたいのは、わかりやすい説明を聞いて「わかった」と感じたときこそ、その説明が何を切り落としているかに目を向けたい、ということだ。",
+      "¶12:81:わかりやすさは、理解の終わりではなく、始まりにすぎない。"
+    ]
+  }
+}

@@ -8,6 +8,8 @@
 // 強調表現・筆者の主張の波線は、人が1か所ずつ読んだ台帳から書き出した src/data/english-emphasis-wavy.js で決める
 // （2026-12-13「英語の強調表現にも、国語のように波線を付しなさい。」requests/2026-12-13-english-emphasis-wavy.json）。
 import { ENGLISH_EMPHASIS_WAVY } from '../data/english-emphasis-wavy.js'
+// 評論文のキーセンテンス（2026-12-13「キーセンテンスの背景を赤塗りつぶしにしてみなさい」requests/2026-12-13-key-sentence-red.json）
+import { ENGLISH_KEY_SENTENCES } from '../data/key-sentences.js'
 
 const ROLES = ['挿入文', '仮S', '真S', '仮O', '真O', 'O1', 'O2', 'S', 'V', 'O', 'C', 'M', '接', '独']
 const ROLE_AT = new RegExp(`^\\[(${ROLES.join('|')})\\s`)
@@ -304,6 +306,7 @@ export const DISCOURSE_MARK_KINDS = Object.freeze(['forward', 'contrast', 'reaso
  *     wavy / wavyFirst / wavyLast … 強調表現・筆者の主張の波線を引く語と、その始まり・終わりの語
  *   marks … [{ a, b, kind, sentence, example }]（a〜b は語の番号）
  *   wavy  … [始まり, 終わり] | null（波線の語の範囲）。options.wavy を false にすると台帳を読まない（台帳を書き出す道具が使う）
+ *   key   … 評論文のキーセンテンスか（文の背景を薄い赤で塗る）
  */
 export function discourseMarks(markup = '', options = {}) {
   const { root, balanced } = parseMarkup(`${markup}`)
@@ -351,7 +354,8 @@ export function discourseMarks(markup = '', options = {}) {
       Object.assign(out[i], { kind: mark.kind, group, groupFirst: i === mark.a, groupLast: i === mark.b })
     }
   })
-  return { balanced, words: out, marks, wavy }
+  const key = ENGLISH_KEY_SENTENCES.has(letterKey(words.map((word) => word.t).join('')))
+  return { balanced, words: out, marks, wavy, key }
 }
 
 const letterKey = (text) => `${text}`.toLowerCase().replace(/[^a-z0-9]/g, '')

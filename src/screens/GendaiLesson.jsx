@@ -152,8 +152,10 @@ const DM_TOGGLES = Object.freeze([
   ['mark', '記号'],
   ['paren', '括弧'],
   ['wavy', '波線'],
+  // 評論文のキーセンテンスの赤の背景（requests/2026-12-13-key-sentence-red.json）
+  ['key', '赤'],
 ])
-let rememberedMarks = Object.freeze({ mark: true, paren: true, wavy: true })
+let rememberedMarks = Object.freeze({ mark: true, paren: true, wavy: true, key: true })
 
 function DiscourseMarkDockTools({ shown, onChange }) {
   const all = DM_TOGGLES.every(([key]) => shown[key])
@@ -166,7 +168,7 @@ function DiscourseMarkDockTools({ shown, onChange }) {
     <section aria-label="本文の記号の出し入れ" className="px-2 py-1" data-gendai-marks-dock>
       {/* 1段目：案内。 */}
       <p className="mb-1 flex min-h-8 items-center truncate text-[11px] font-bold leading-snug text-ink/55" data-gendai-marks-hint>
-        {'押すと、本文の記号・括弧・波線を出し入れします。'}
+        {'押すと、本文の記号・括弧・波線・赤を出し入れします。'}
       </p>
       {/* 2段目：記号・括弧・波線・全て。 */}
       <div className="flex min-h-11 items-center gap-1.5" data-gendai-marks-tools>
@@ -566,6 +568,7 @@ function GendaiLesson({ passageId }) {
               !shownMarks.mark && 'dm-hide-mark',
               !shownMarks.wavy && 'gd-hide-wavy',
               !shownMarks.paren && 'gd-hide-paren',
+              !shownMarks.key && 'gd-hide-key',
             )}
             data-gendai-passage-text
           >
@@ -584,7 +587,12 @@ function GendaiLesson({ passageId }) {
                       <span className="mr-1 font-black text-sky-700" data-gendai-paragraph-number>{PARAGRAPH_NUMBERS[numbers[paragraphIndex] - 1]}</span>
                     )}
                     {paragraph.map(({ index }) => (
-                      <span key={index} className="relative" data-gendai-sentence={index + 1}>
+                      <span
+                        key={index}
+                        className={cx('relative', discourse[index].key && 'gd-key')}
+                        data-gendai-sentence={index + 1}
+                        data-gendai-key={discourse[index].key ? '' : undefined}
+                      >
                         <SentenceNumber number={index + 1} />
                         {discourse[index].example && <ExampleParen side="open" />}
                         <SentenceText passage={passage} index={index} checked={checked} />
