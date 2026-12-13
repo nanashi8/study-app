@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { useStore } from '../store/useStore.js'
 import { appHomeForScreen, isAppHomeScreen, upperHomeForScreen } from '../lib/appHome.js'
 import { applyRequestedScreenPlace, noteScreenTap } from '../lib/screenScroll.js'
@@ -12,7 +12,8 @@ import {
   requestedCatalogScroll,
 } from '../lib/catalogMemory.js'
 import { IconButton, cx } from './ui.jsx'
-import { ChevronLeft, Menu } from './Icons.jsx'
+import { ChevronLeft, Menu, SpeakerMuted, SpeakerWave } from './Icons.jsx'
+import { isSpeechMuted, loadSpeechMute, subscribeSpeechMute, toggleSpeechMuted } from '../lib/speechMute.js'
 import { GlobalSpeechConsole } from './SpeechConsole.jsx'
 import { SaveFailureNotice } from './SaveFailureNotice.jsx'
 
@@ -190,6 +191,7 @@ export function AppShell({ children, showGlobalMenu = true }) {
               >
                 {homeLabel}
               </button>
+              <SpeechMuteButton disabled={menuOpen} />
               <button
                 type="button"
                 onClick={() => openSpeechSettings()}
@@ -220,6 +222,35 @@ export function AppShell({ children, showGlobalMenu = true }) {
         />
       </div>
     </div>
+  )
+}
+
+const mutedOnServer = () => false
+
+// 上部バーのミュートは、学習の記録とは別に端末から読み戻す（起動時に1回）。
+// ストア（useStore.js）で読むと、読み上げの部品まで読み込まれ、window の無いテストで止まる。
+if (typeof window !== 'undefined') loadSpeechMute()
+
+// 上部バーのミュート。押すたびに消音と解除を切り替える。
+// 消音の間は自動で鳴る読み上げを止め、自分で押した読み上げ（🔊・再生パネル）は鳴らす（lib/speechMute.js）。
+function SpeechMuteButton({ disabled }) {
+  const muted = useSyncExternalStore(subscribeSpeechMute, isSpeechMuted, mutedOnServer)
+  const Icon = muted ? SpeakerMuted : SpeakerWave
+  return (
+    <button
+      type="button"
+      onClick={toggleSpeechMuted}
+      disabled={disabled}
+      aria-label={muted ? '音を出す' : '音を消す'}
+      aria-pressed={muted}
+      data-speech-mute-button
+      className={cx(
+        'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full active:bg-brand-50 disabled:text-brand-300 disabled:active:bg-transparent',
+        muted ? 'text-rose-600' : 'text-brand-700',
+      )}
+    >
+      <Icon size={20} />
+    </button>
   )
 }
 
