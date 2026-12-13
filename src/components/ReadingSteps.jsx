@@ -107,8 +107,10 @@ export const DISCOURSE_MARK_TOGGLES = Object.freeze([
   Object.freeze({ id: 'paren', label: '（ ）', hideClass: 'dm-hide-paren' }),
   // 強調表現・筆者の主張の波線（2026-12-13「英語の強調表現にも、国語のように波線を付しなさい。」requests/2026-12-13-english-emphasis-wavy.json）
   Object.freeze({ id: 'wavy', label: '波線', hideClass: 'dm-hide-wavy' }),
+  // 評論文のキーセンテンスの赤の背景（2026-12-13 requests/2026-12-13-key-sentence-red.json）
+  Object.freeze({ id: 'key', label: '赤', hideClass: 'dm-hide-key' }),
 ])
-let shownMarks = Object.freeze({ mark: true, ref: true, paren: true, wavy: true })
+let shownMarks = Object.freeze({ mark: true, ref: true, paren: true, wavy: true, key: true })
 
 export function DiscourseMarkTools({ shown, onChange }) {
   const all = DISCOURSE_MARK_TOGGLES.every((item) => shown[item.id])

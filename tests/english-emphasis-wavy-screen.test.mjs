@@ -28,7 +28,8 @@ const freePort = () => new Promise((resolve, reject) => {
 test('screen: ④で波線が語の下にほかの線と重ならずにつながり、「波線」の出し入れで文字が動かない', { timeout: 300_000 }, async () => {
   const text = (await englishReadingTextsWithAnalyses()).find((item) => item.id === PASSAGE)
   const wavySentences = text.sentences.filter((sentence) => discourseMarks(sentence.analysis.structure.markup).wavy).length
-  assert.equal(wavySentences, 5)
+  // 主張の文とキーセンテンス（2026-12-13 に波線も引くことにした）を合わせて11文
+  assert.equal(wavySentences, 11)
 
   const { chromium } = await import('playwright')
   const port = await freePort()

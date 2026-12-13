@@ -157,7 +157,8 @@ test('gendai-dm: 全990文で、記号・波線で切った部品をつなぐと
   }
   assert.deepEqual(problems, [])
   assert.equal(marks, 153)
-  assert.equal(wavy, 113)
+  // 2026-12-13、評論のキーセンテンス106文にも波線を引くことにして、波線の文が 113 から 159 になった（requests/2026-12-13-key-sentence-red.json）
+  assert.equal(wavy, 159)
 })
 
 test('gendai-dm: 画面は台帳から描き、図形の形・大きさは英語の長文の④文型と同じ', () => {

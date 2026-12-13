@@ -17,12 +17,14 @@ const texts = await englishReadingTextsWithAnalyses()
 test('ledger: 候補の全か所が台帳の行になり、書き出した台帳と画面のデータが道具の判断と同じ', () => {
   assert.equal(read('docs/audits/english-emphasis-wavy-ledger.json'), ledgerJson(built.ledger), 'node scripts/english-emphasis-wavy.mjs で書き直す')
   assert.equal(read('src/data/english-emphasis-wavy.js'), wavyModule(built.wavy), 'node scripts/english-emphasis-wavy.mjs で書き直す')
-  // 2026-12-13 の時点：構造を持つ3,118文（118本）で候補 526か所（物語 112・問い 5・読んで決めた 409）、波 166・波線の文 151
+  // 2026-12-13 の時点：構造を持つ3,118文（118本）で候補 526か所（物語 112・問い 5・読んで決めた 409）、波 163
+  // （会話の発言の3か所を外した。requests/2026-12-13-key-sentence-red.json）。波線の文は、主張の文とキーセンテンス 492文を合わせて 559
   assert.equal(built.candidates, 526)
   const rows = Object.values(built.ledger).flat()
   assert.equal(rows.length, built.candidates)
-  assert.equal(rows.filter((row) => row.split(':')[2] === '波').length, 166)
-  assert.equal(Object.keys(built.wavy).length, 151)
+  assert.equal(rows.filter((row) => row.split(':')[2] === '波').length, 163)
+  assert.equal(built.keyWaves, 492)
+  assert.equal(Object.keys(built.wavy).length, 559)
   // 行はどれも 波 か、付けない理由のある 外
   for (const row of rows) assert.match(row, /^\d+:[^:]+:(?:波(?::[^:]+)?|外:.{8,})$/, row)
 })
@@ -63,13 +65,16 @@ test('story: 物語（名作・物語の長文）の文には波線を引かな�
 test('range: 波線は文頭のつなぎの語の記号の後ろ（または台帳の始まりの語）から文末まで、画面の語に移しても同じ', () => {
   let shown = 0
   for (const text of texts) {
-    text.sentences.forEach((sentence) => {
+    text.sentences.forEach((sentence, index) => {
       const markup = sentence.analysis?.structure?.markup
       if (!markup) return
       const { words, wavy, marks } = discourseMarks(markup)
       if (!wavy) return
       shown += 1
-      assert.equal(wavy[1], words.length - 1, sentence.en)
+      // 文末まで。ただし whether・疑問詞の節を並べるだけの部分を外した文（RANGES）はその手前まで
+      const narrowed = built.ranges[`${text.id} ${index + 1}`]
+      if (!narrowed?.includes('~') || narrowed.endsWith('~')) assert.equal(wavy[1], words.length - 1, sentence.en)
+      else assert.ok(wavy[1] < words.length - 1, sentence.en)
       const head = marks.find((mark) => mark.a === 0 && mark.kind !== 'example')
       assert.ok(wavy[0] >= (head ? head.b + 1 : 0) || wavy[0] === 0, sentence.en)
       // 文頭のつなぎの語の図形には波線を重ねない
@@ -80,7 +85,7 @@ test('range: 波線は文頭のつなぎの語の記号の後ろ（または台�
       assert.deepEqual(screen.map((word) => word.wavy), words.map((word) => word.wavy))
     })
   }
-  assert.equal(shown, 151)
+  assert.equal(shown, 559)
   assert.ok(Object.values(ENGLISH_EMPHASIS_WAVY).every(([a, b]) => a <= b))
 })
 
@@ -92,6 +97,24 @@ test('decisions: 利用者が見て分かる例（強調構文・What … is・d
   assert.match(rowOf('p_3_school_garden', '3:have to'), /:外:事実/)
   assert.match(rowOf('p_4_library_event', '8:should'), /:外:お知らせ/)
   assert.match(rowOf('p_pre1_dark_sky_policy', '13:should'), /:外:問い/)
+  // 会話の発言は文章の筆者の主張ではないので引かない（2026-12-13）
+  assert.match(rowOf('wt_3_packages', '47:should'), /:外:会話の発言/)
+})
+
+test('listing: whether A or B・疑問詞の節を並べるだけの部分には波線を引かない（2026-12-13 の確認への答え）', () => {
+  const sentenceOf = (id, n) => texts.find((text) => text.id === id).sentences[n - 1]
+  const waved = (id, n) => {
+    const { words } = discourseMarks(sentenceOf(id, n).analysis.structure.markup)
+    return words.filter((word) => word.wavy).map((word) => word.text).join(' ')
+  }
+  assert.equal(waved('p_2_online_health_claims', 19), 'readers should check')
+  assert.equal(waved('p_2_online_health_claims', 4), 'A careful reader first asks')
+  // キーセンテンスなので文頭から。後ろの whether 節だけを外す
+  assert.equal(waved('p_2_quiet_technology', 11), 'Cost is still an important factor, and cities must consider')
+  // whether … or の文で、主張でもキーセンテンスでもない文には引かない
+  for (const [id, n] of [['p_pre1_dark_sky_policy', 13], ['p_ext_2000_customs_across_borders', 51], ['p_1_choice_architecture', 43]]) {
+    assert.equal(waved(id, n), '', `${id} ${n}`)
+  }
 })
 
 test('screen-parts: ④の語に波線の部品を置き、「波線」で見えなくするだけ（場所は残す）。波は1色', () => {
@@ -102,7 +125,7 @@ test('screen-parts: ④の語に波線の部品を置き、「波線」で見え
   assert.match(nested, /data-dm-wavy-overlay=""/)
   const steps = read('src/components/ReadingSteps.jsx')
   assert.match(steps, /id: 'wavy', label: '波線', hideClass: 'dm-hide-wavy'/)
-  assert.match(steps, /wavy: true \}\)/)
+  assert.match(steps, /wavy: true, key: true \}\)/)
   const css = read('src/index.css')
   assert.match(css, /\.dm-hide-wavy \.dm-wavy-line \{\s*visibility: hidden;/)
   const block = css.slice(css.indexOf('.dm-wavy-line {'), css.indexOf('.dm-hide-wavy'))

@@ -85,6 +85,8 @@ const measure = () => {
   const visibleShapes = [...box.querySelectorAll('[data-dm-overlay] svg')].filter((svg) => getComputedStyle(svg).visibility !== 'hidden').length
   const visibleParens = [...box.querySelectorAll('[data-gendai-example-paren]')].filter((paren) => getComputedStyle(paren).visibility !== 'hidden').length
   const visibleWaves = [...box.querySelectorAll('.gd-wavy')].filter((wave) => getComputedStyle(wave).backgroundImage !== 'none').length
+  // 評論文のキーセンテンスの赤の背景（2026-12-13 requests/2026-12-13-key-sentence-red.json）
+  const visibleKeys = [...box.querySelectorAll('[data-gendai-key]')].filter((node) => getComputedStyle(node).backgroundColor !== 'rgba(0, 0, 0, 0)').length
   const dock = document.querySelector('[data-gendai-marks-slot] [data-gendai-marks-dock]')
   const toggles = Object.fromEntries([...(dock?.querySelectorAll('[data-gendai-dm-toggle]') ?? [])]
     .map((button) => [button.dataset.gendaiDmToggle, button.getAttribute('aria-pressed')]))
@@ -93,7 +95,7 @@ const measure = () => {
     const legend = document.querySelector('[data-gendai-dm-legend]')
     return Boolean(legend) && legend.getBoundingClientRect().bottom <= origin.top
   })()
-  return { positions, visibleShapes, visibleParens, visibleWaves, toggles, contentToggles, legendAbovePassage, all: { shapes: box.querySelectorAll('[data-dm-overlay] svg').length, parens: box.querySelectorAll('[data-gendai-example-paren]').length, waves: box.querySelectorAll('.gd-wavy').length } }
+  return { positions, visibleShapes, visibleParens, visibleWaves, visibleKeys, toggles, contentToggles, legendAbovePassage, all: { shapes: box.querySelectorAll('[data-dm-overlay] svg').length, parens: box.querySelectorAll('[data-gendai-example-paren]').length, waves: box.querySelectorAll('.gd-wavy').length, keys: box.querySelectorAll('[data-gendai-key]').length } }
 }
 
 const click = async (key) => {
@@ -101,10 +103,10 @@ const click = async (key) => {
   await settle()
 }
 
-test('現代文の全23本で、記号・括弧・波線を画面下部の枠の「記号」から出し入れでき、本文の字は動かない', { timeout: 600_000 }, async () => {
+test('現代文の全23本で、記号・括弧・波線・赤を画面下部の枠の「記号」から出し入れでき、本文の字は動かない', { timeout: 600_000 }, async () => {
   assert.equal(GENDAI_PASSAGES.length, 23)
   const problems = []
-  const totals = { shapes: 0, parens: 0, waves: 0 }
+  const totals = { shapes: 0, parens: 0, waves: 0, keys: 0 }
   for (const passage of GENDAI_PASSAGES) {
     await openPassage(passage.id)
     const start = await page.evaluate(measure)
@@ -112,15 +114,16 @@ test('現代文の全23本で、記号・括弧・波線を画面下部の枠の
     for (const key of Object.keys(totals)) totals[key] += start.all[key]
     if (start.contentToggles) problems.push(`${where}: 本文の画面の中に出し入れのボタンが ${start.contentToggles} 個ある`)
     if (!start.legendAbovePassage) problems.push(`${where}: 凡例が本文の上にない`)
-    if (JSON.stringify(start.toggles) !== JSON.stringify({ mark: 'true', paren: 'true', wavy: 'true', all: 'true' })) problems.push(`${where}: 下部の枠のボタンが全部出ている状態でない（${JSON.stringify(start.toggles)}）`)
-    if (start.visibleShapes !== start.all.shapes || start.visibleParens !== start.all.parens || start.visibleWaves !== start.all.waves) problems.push(`${where}: 開いたときに隠れている印がある`)
-    const expectHidden = (state, label, { shapes = false, parens = false, waves = false }) => {
+    if (JSON.stringify(start.toggles) !== JSON.stringify({ mark: 'true', paren: 'true', wavy: 'true', key: 'true', all: 'true' })) problems.push(`${where}: 下部の枠のボタンが全部出ている状態でない（${JSON.stringify(start.toggles)}）`)
+    if (start.visibleShapes !== start.all.shapes || start.visibleParens !== start.all.parens || start.visibleWaves !== start.all.waves || start.visibleKeys !== start.all.keys) problems.push(`${where}: 開いたときに隠れている印がある`)
+    const expectHidden = (state, label, { shapes = false, parens = false, waves = false, keys = false }) => {
       if (state.positions.join(' ') !== start.positions.join(' ')) problems.push(`${where} ${label}: 本文の字が動いた`)
       if ((state.visibleShapes === 0) !== (shapes || start.all.shapes === 0) || (!shapes && state.visibleShapes !== start.all.shapes)) problems.push(`${where} ${label}: 記号の図形 ${state.visibleShapes}/${start.all.shapes}`)
       if ((state.visibleParens === 0) !== (parens || start.all.parens === 0) || (!parens && state.visibleParens !== start.all.parens)) problems.push(`${where} ${label}: 括弧 ${state.visibleParens}/${start.all.parens}`)
       if ((state.visibleWaves === 0) !== (waves || start.all.waves === 0) || (!waves && state.visibleWaves !== start.all.waves)) problems.push(`${where} ${label}: 波線 ${state.visibleWaves}/${start.all.waves}`)
+      if ((state.visibleKeys === 0) !== (keys || start.all.keys === 0) || (!keys && state.visibleKeys !== start.all.keys)) problems.push(`${where} ${label}: 赤 ${state.visibleKeys}/${start.all.keys}`)
     }
-    for (const [key, hidden] of [['mark', { shapes: true }], ['paren', { parens: true }], ['wavy', { waves: true }]]) {
+    for (const [key, hidden] of [['mark', { shapes: true }], ['paren', { parens: true }], ['wavy', { waves: true }], ['key', { keys: true }]]) {
       await click(key)
       const off = await page.evaluate(measure)
       expectHidden(off, `${key} を消す`, hidden)
@@ -129,7 +132,7 @@ test('現代文の全23本で、記号・括弧・波線を画面下部の枠の
       expectHidden(await page.evaluate(measure), `${key} を戻す`, {})
     }
     await click('all')
-    expectHidden(await page.evaluate(measure), '全てを消す', { shapes: true, parens: true, waves: true })
+    expectHidden(await page.evaluate(measure), '全てを消す', { shapes: true, parens: true, waves: true, keys: true })
     await click('all')
     expectHidden(await page.evaluate(measure), '全てを戻す', {})
   }
@@ -138,6 +141,8 @@ test('現代文の全23本で、記号・括弧・波線を画面下部の枠の
   assert.ok(totals.shapes >= 153, `記号の図形 ${totals.shapes}`)
   assert.equal(totals.parens, 20, '例示の10文の文頭と文末の括弧')
   assert.ok(totals.waves > 0)
+  // 評論15本のキーセンテンス106文（tests/key-sentences.test.mjs）
+  assert.equal(totals.keys, 106)
 })
 
 test('見え方はほかの本文を開いても同じで、本文の画面を離れると「記号」の欄は消える', { timeout: 120_000 }, async () => {

@@ -3,15 +3,15 @@
   "texts": {
     "br2_aging_society": {
       "sentences": 14,
-      "hash": "4b01788f463f31c7",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "d4203ec44fb67dbf",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br2_antibiotics": {
       "sentences": 15,
-      "hash": "d7b226e1b83022fe",
+      "hash": "da4c69097bd8dd3a",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "br2_community_bus": {
       "sentences": 17,
@@ -21,69 +21,69 @@
     },
     "br2_dolphins": {
       "sentences": 15,
-      "hash": "e2a3844c507df0d4",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "c514f909e999c5f4",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br2_false_news": {
       "sentences": 15,
-      "hash": "de52ba0d90937481",
+      "hash": "bc294ac1a6e815f0",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "br2_food_waste": {
       "sentences": 15,
-      "hash": "699ea098dfabd3ff",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "083ff8536eab5f66",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br2_four_day_week": {
       "sentences": 14,
-      "hash": "879c384014c70313",
+      "hash": "0f21ca742b64545d",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "br2_homework": {
       "sentences": 15,
-      "hash": "d347d5dc47d0aeb8",
+      "hash": "1a52ff960e76617e",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "br2_renewable_energy": {
       "sentences": 13,
-      "hash": "7c87610ae4ab2fd8",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "4ec47b39e8773dbc",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br2_silk_mill": {
       "sentences": 11,
-      "hash": "778dcac3f8a5ac97",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "1ff71728ff2b2455",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br3_basketball": {
       "sentences": 12,
-      "hash": "25df46b5c29cfafe",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "5c32a040c5b4b825",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br3_breakfast": {
       "sentences": 11,
-      "hash": "7df5f374900edecd",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "c22c10a6d5d7fb2f",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br3_christmas_australia": {
       "sentences": 14,
-      "hash": "05a98c4428ba8d8d",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "34b1c2fff2f6907c",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br3_helen_keller": {
       "sentences": 15,
-      "hash": "6cd70cfd50209680",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "76ceadd37b6a67a7",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br3_homestay": {
       "sentences": 17,
@@ -93,9 +93,9 @@
     },
     "br3_koalas": {
       "sentences": 13,
-      "hash": "8bde823d8c00963e",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "8c8685bb269de94a",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br3_letter_in_bag": {
       "sentences": 14,
@@ -105,9 +105,9 @@
     },
     "br3_recycling": {
       "sentences": 12,
-      "hash": "b9d250bc90a069cb",
+      "hash": "c9abac40b2d97e5e",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "br3_river_clean_up": {
       "sentences": 15,
@@ -117,9 +117,9 @@
     },
     "br3_smartphones": {
       "sentences": 10,
-      "hash": "ccbb13258221f882",
+      "hash": "ce91a304a2baa252",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "br4_autumn_event": {
       "sentences": 11,
@@ -135,9 +135,9 @@
     },
     "br4_elephants": {
       "sentences": 9,
-      "hash": "937c0d77ac6bb0e4",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "283fb812bde81297",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br4_email_emma": {
       "sentences": 10,
@@ -147,9 +147,9 @@
     },
     "br4_helping_home": {
       "sentences": 10,
-      "hash": "1e54788da1535dc0",
+      "hash": "3214bc093bea3050",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "br4_himeji_trip": {
       "sentences": 9,
@@ -213,15 +213,15 @@
     },
     "br5_mr_sato": {
       "sentences": 8,
-      "hash": "acaa445319288f49",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "dc913bd04483819b",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br5_penguins": {
       "sentences": 8,
-      "hash": "097a0d0f25f03633",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "64dfefc86a2c2ec3",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br5_picnic_day": {
       "sentences": 9,
@@ -243,9 +243,9 @@
     },
     "brp2_bees": {
       "sentences": 16,
-      "hash": "dd16bd07af0865c1",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "28f36bf4217eeeaa",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "brp2_community_cafe": {
       "sentences": 14,
@@ -255,45 +255,45 @@
     },
     "brp2_curry": {
       "sentences": 14,
-      "hash": "8156fde828571a90",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "3ab5cbd49d4a37dc",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "brp2_online_classes": {
       "sentences": 15,
-      "hash": "9336e81e773bc6e7",
+      "hash": "c1c413c0ea6e18fd",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "brp2_plastic": {
       "sentences": 16,
-      "hash": "9961fdb3c6fed1f3",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "38e077a719482b23",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "brp2_robots": {
       "sentences": 14,
-      "hash": "26e483b2b32a7f06",
+      "hash": "37b9213e1eccb1fe",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "brp2_sleep": {
       "sentences": 14,
-      "hash": "5a4658f10ef69c63",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "63adedd76501f299",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "brp2_tourism": {
       "sentences": 14,
-      "hash": "7c2158d2a9e27b81",
+      "hash": "b9780c900ee660c4",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "brp2_washi": {
       "sentences": 14,
-      "hash": "5c0507e0ebc6f90b",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "8ae1d6eb7295683b",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "brp2_work_experience": {
       "sentences": 16,
@@ -339,93 +339,93 @@
     },
     "p_1_choice_architecture": {
       "sentences": 48,
-      "hash": "5eff23c47f41c813",
+      "hash": "34c0c996f55ba561",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_1_collective_memory": {
       "sentences": 46,
-      "hash": "3092d829f9c47a59",
+      "hash": "a5387d35fcffcd41",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_1_metric_fixation": {
       "sentences": 48,
-      "hash": "853c78af99c7cf08",
+      "hash": "7f833433b01031b3",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_1_synthetic_media_trust": {
       "sentences": 56,
-      "hash": "8db74efb212656f9",
+      "hash": "629d916a82dfc943",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_2_disaster_translators": {
       "sentences": 38,
-      "hash": "f0c26e696b172fb9",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "e3c9c53d74eca1e0",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_2_factory_museum": {
       "sentences": 37,
-      "hash": "db2cc79ae7e364f3",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "ca9370ed934faedd",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_2_injury_free_practice": {
       "sentences": 36,
-      "hash": "cfd4cb5c66c8444d",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "7465d6b029284238",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_2_online_health_claims": {
       "sentences": 24,
-      "hash": "632efa213c1b8711",
+      "hash": "487cc01ecb1b1800",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_2_quiet_technology": {
       "sentences": 22,
-      "hash": "fed709690179319e",
+      "hash": "005ccf701ba4e5cb",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_2_space_debris": {
       "sentences": 30,
-      "hash": "342d2c147766e9b4",
+      "hash": "3c83d868f0ac12c1",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_2_vertical_farming": {
       "sentences": 26,
-      "hash": "1db7a08e704c544b",
+      "hash": "63cc2aa254361a25",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_3_ai_class_rules": {
       "sentences": 25,
-      "hash": "5feed9d39290315b",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "5c3f75662c8b546c",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_3_lunch_food_waste": {
       "sentences": 17,
-      "hash": "5e05ab69512c9046",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "8b0fb5d985d176ea",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_3_multilingual_town_guide": {
       "sentences": 21,
-      "hash": "10c006b8258b9999",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "661b893c93c31144",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_3_school_garden": {
       "sentences": 18,
-      "hash": "b976f77b3fa7823e",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "7b37870749f20a2e",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_4_bicycle_safety": {
       "sentences": 13,
@@ -435,9 +435,9 @@
     },
     "p_4_emergency_map": {
       "sentences": 14,
-      "hash": "e4797f8ca178db91",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "18fe1e5142fd6e16",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_4_library_event": {
       "sentences": 13,
@@ -447,9 +447,9 @@
     },
     "p_4_school_solar_roof": {
       "sentences": 15,
-      "hash": "41252e0f3186442a",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "c38cfe01ec572944",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_5_hot_summer_school": {
       "sentences": 10,
@@ -477,117 +477,117 @@
     },
     "p_ext_1000_civic_decisions": {
       "sentences": 60,
-      "hash": "03f1e12fad504f12",
+      "hash": "b08cc84935b9bd35",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_ext_2000_customs_across_borders": {
       "sentences": 108,
-      "hash": "106e4a548dd8147e",
+      "hash": "0aab1d20f3ced0e8",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_ext_3000_shared_watershed": {
       "sentences": 160,
-      "hash": "e2ed81ba21633359",
+      "hash": "2dc6825b89a25988",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_ext_4000_generational_city": {
       "sentences": 200,
-      "hash": "836a79b04aa0907e",
+      "hash": "05ac424f00cdecd8",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_pre1_ai_and_work": {
       "sentences": 42,
-      "hash": "6691ae37cdf3a918",
+      "hash": "c9a7215b979cd397",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_pre1_cashless_inclusion": {
       "sentences": 29,
-      "hash": "da32761a7ed7a300",
+      "hash": "81698206c04c9186",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_pre1_dark_sky_policy": {
       "sentences": 35,
-      "hash": "d35190fc5540dd7b",
+      "hash": "e24831759370ba09",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_pre1_resilient_cities": {
       "sentences": 30,
-      "hash": "26c2cac71f19ef91",
+      "hash": "3f115974907c3a9b",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_pre2_crowded_town_tourism": {
       "sentences": 24,
-      "hash": "84c3c628303ee3a2",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "ec26bdcac11fc496",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre2_later_school_start": {
       "sentences": 20,
-      "hash": "864363be0b506fc7",
+      "hash": "73c58750c8bba84c",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_pre2_morning_market": {
       "sentences": 29,
-      "hash": "829a8be0d725d724",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "405217eb57e44424",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre2_museum_volunteers": {
       "sentences": 19,
-      "hash": "80222604f0750047",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "cec62694a67dc86b",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre2_phone_free_focus": {
       "sentences": 24,
-      "hash": "e7c75cf0f5944ecc",
+      "hash": "96ce04d24f51ed4b",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_pre2_pond_comeback": {
       "sentences": 25,
-      "hash": "1d18f549b1cdd472",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "4dccddfb42c85165",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre2_school_radio": {
       "sentences": 31,
-      "hash": "ff2391a4f5b18f9e",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "62e73e791fbc952f",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre2plus_city_bird_count": {
       "sentences": 22,
-      "hash": "d57f7ea5ceb14624",
+      "hash": "733418c3e39db3dd",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "p_pre2plus_clothing_second_life": {
       "sentences": 26,
-      "hash": "424815d3b4120556",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "1249e9b6e5433160",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre2plus_repair_cafes": {
       "sentences": 23,
-      "hash": "6ca28839a2198139",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "38f5a4a8df91a92e",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre2plus_rural_bus_future": {
       "sentences": 25,
-      "hash": "df94a9868962f54a",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "9548ffd56c57cd9f",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_1_business_npo": {
       "sentences": 6,
@@ -615,39 +615,39 @@
     },
     "wt_2_inbound_tourism": {
       "sentences": 27,
-      "hash": "b160ecf756b57274",
+      "hash": "eada82c25aa83a0e",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "wt_2_slurping_noodles": {
       "sentences": 24,
-      "hash": "06d8cb4a0e908755",
+      "hash": "9331087fa55010d8",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "wt_3_packages": {
       "sentences": 51,
-      "hash": "5498c2df3d89baeb",
+      "hash": "c5dacf721ee5bcb2",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "wt_3_tour_choice": {
       "sentences": 40,
-      "hash": "0ebfe766f964f367",
+      "hash": "41771f092f0a271c",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "wt_3_washi": {
       "sentences": 43,
-      "hash": "f519e8f836b154d4",
+      "hash": "a2d5febd637d576b",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "wt_4_festival_ad": {
       "sentences": 19,
-      "hash": "f8abbf927231defa",
+      "hash": "5b722c8dea9512c2",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "wt_4_movies": {
       "sentences": 2,
@@ -669,15 +669,15 @@
     },
     "wt_5_important_thing": {
       "sentences": 19,
-      "hash": "75969ea917a80003",
+      "hash": "84017eb385abad45",
       "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_5_local_food": {
       "sentences": 54,
-      "hash": "29d24fc5113a124d",
+      "hash": "5ed7a80f5a8b0943",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "wt_pre1_interesting_lesson": {
       "sentences": 6,
@@ -693,21 +693,21 @@
     },
     "wt_pre2_alcohol_guideline": {
       "sentences": 24,
-      "hash": "dafcadf464b3e4ca",
+      "hash": "d5c979e20eac839b",
       "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_pre2_sustainable_travel": {
       "sentences": 38,
-      "hash": "a1d63cfa9e6dc013",
+      "hash": "b8a41de43f673c28",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     },
     "wt_pre2_technology_japan": {
       "sentences": 19,
-      "hash": "b111c573aec63429",
+      "hash": "e0f175f18385e396",
       "reviewed": "2026-12-13",
-      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
     }
   }
 }

@@ -282,6 +282,16 @@ push の前に、クリーンな複製で次を全部通す。
 - 例示の表現には図形を付けず、括弧で括るだけ（2026-12-11）。for example・for instance・e.g. は文頭から文末までの大きい括弧、
   such as は such as から例の終わりまでの （ ）。
 - 指示語（this・it・they など）と並べる語（one・first・another など）は同じ二重下線。二重下線は文型の線・札に重ねない。
+- 評論文のキーセンテンスは、文の背景を薄い赤（#fee2e2）で塗り、波線も引く（2026-12-13「評論文でキーセンテンスならば、
+  キーセンテンスの背景を赤塗りつぶしにしてみなさい」と確認への答え、`requests/2026-12-13-key-sentence-red.json`）。英語は④文型だけに出し、
+  段の欄の「赤」で出し入れする（色だけを消し、字は動かさない）。現代文の評論の本文にも同じ赤を付ける（下部の枠の「記号」の欄の「赤」）。
+  - 対象は評論（説明・意見の文章）。物語・名作・お知らせ・手紙・メール・学校の様子を紹介する生活文・問題の指示だけの英作文は付けない。
+  - キーセンテンスは段落ごとに、段落の要旨か筆者の主張を述べる1文。例・体験・手順・並べるだけの段落、ほかの人の考えの紹介、導入の問いかけ、
+    会話・広告・図表・見出しのまとまりには付けない（理由を台帳に書く）。
+  - 判断は `scripts/key-sentences.mjs`（ENGLISH・GENDAI。段落ごとに文番号か理由の記号）に書き、`node scripts/key-sentences.mjs` で
+    台帳 `docs/audits/key-sentences-ledger.json` と画面のデータ `src/data/key-sentences.js` を書き直す。そのあと波線の道具
+    `node scripts/english-emphasis-wavy.mjs` も流す（キーセンテンスの波線はそこで書き出す）。長文を足すと判断のない長文として
+    `tests/key-sentences.test.mjs` が落ちるので、全段落を読んで書く。
 - 強調表現・筆者の主張の文は波線（2026-12-13「英語の強調表現にも、国語のように波線を付しなさい。」
   `requests/2026-12-13-english-emphasis-wavy.json`）。現代文の波線と同じ波・1色で、語の下（二重下線のさらに下）に、
   文頭のつなぎの語の記号の後ろから文末まで引く（主張が後ろの節だけのときは、台帳に始まりの語を書く）。出し入れは「波線」。
@@ -294,6 +304,10 @@ push の前に、クリーンな複製で次を全部通す。
     範囲を限る only、not only A but also B（並べる言い方）、not の文と逆接の but の文が並ぶだけのもの、譲歩（後の but で打ち消す前置き）、
     様子の副詞（explain clearly）、語を強めるだけの the very・very … indeed・really、名詞の matter・no matter、事実の否定の never、
     裏づけの事実を出す in fact、推し量りの I think、英作文の問題の指示。
+  - 2026-12-13「その表現が筆者の主張やキーセンテンスでなければ、ただの並びとして波線は付与しない」（`requests/2026-12-13-key-sentence-red.json`）：
+    波線は筆者の主張の文とキーセンテンスだけ。会話の発言には引かない。その文の中でも、調べる・問う中身として whether（〜かどうか）や
+    疑問詞の節を並べるだけの部分には引かない（readers should check whether … は readers should check まで）。範囲は道具の RANGES に書く。
+    疑問詞の節そのものが主張の中身のとき（It is where light is needed, …）は縮めない。
   - どこに引くかは人が1か所ずつ文を読んで決める。判断は `scripts/english-emphasis-wavy.mjs`（DEFAULTS と DECISIONS）に書き、
     `node scripts/english-emphasis-wavy.mjs` で台帳 `docs/audits/english-emphasis-wavy-ledger.json` と画面のデータ
     `src/data/english-emphasis-wavy.js` を書き直す（`--list` で候補と今の判断を出す）。長文を足すと候補の数の固定値
@@ -326,7 +340,7 @@ node scripts/discourse-marker-review.mjs --sheet <長文の id>
 
 ### 動く固定値
 
-波線の候補・波・波線の文の数（526か所・166・151、物語112）は `tests/english-emphasis-wavy.test.mjs`。
+波線の候補・波・波線の文の数（526か所・163・559、物語112）は `tests/english-emphasis-wavy.test.mjs`、キーセンテンスの数（英語492・現代文106・英語の評論の段落585）は `tests/key-sentences.test.mjs`。
 
 全件がそろってから、長文の本数と文の数の固定値（98本・2,753文）を実測で直す（スキル `fixed-counters`）。
 `tests/reading-literal-fine.test.mjs`・`tests/reading-keypoints.test.mjs`・`tests/reading-layered-views.test.mjs`・

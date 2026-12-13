@@ -128,9 +128,13 @@ const WORD_INTENSIFIER = '外:語の意味を強める副詞（本当に・と�
 const IN_FACT_EVIDENCE = '外:裏づけの事実を出す in fact（実際）で、筆者の主張ではない'
 const GUESS = '外:推し量り（〜だろうと思う）の I think で、筆者の主張ではない'
 const INSTRUCTION = '外:問題の指示（答え方の決まり）で、筆者の主張ではない'
+// 2026-12-13「その表現が筆者の主張やキーセンテンスでなければ、ただの並びとして波線は付与しない」（requests/2026-12-13-key-sentence-red.json）
+const CHAT = '外:会話の発言で、文章の筆者の主張ではない'
 
 // 文を読んで、ふつうの判断から変えたもの。「長文id 文番号:言い方(#何個目)」→ 波（:波線の始まりの語）・外:理由
 const DECISIONS = {
+  'wt_3_tour_choice 4:it is important': CHAT,
+  'wt_3_packages 47:should': CHAT,
   'p_4_library_event 7:need to': NOTICE,
   'p_4_library_event 8:should': NOTICE,
   'p_4_library_event 10:not … but': BUT_CLAUSE,
@@ -360,7 +364,7 @@ const DECISIONS = {
   'wt_4_festival_ad 13:really': WORD_INTENSIFIER,
   'wt_3_tour_choice 6:need to': NOTICE,
   'wt_3_tour_choice 18:only': LIMIT,
-  'wt_3_tour_choice 37:need to': '波:we',
+  'wt_3_tour_choice 37:need to': CHAT,
   'wt_3_washi 8:must': '波:we',
   'wt_3_packages 15:have to': FACT,
   'wt_3_packages 18:I think': GUESS,
@@ -387,10 +391,50 @@ const DECISIONS = {
   'wt_1_business_npo 6:only': INSTRUCTION,
 }
 
+// 波線の範囲を、文を読んで縮めたもの（「長文id 文番号」→「始まりの語~終わりの語」。空ならふつうの始まり・文末）。
+// 2026-12-13 の確認への答え「並びの部分は外す」：主張・キーセンテンスの文の中でも、調べる・問う中身として whether（〜かどうか）や
+// 疑問詞の節（how・what・who など）を並べるだけの部分には引かない（requests/2026-12-13-key-sentence-red.json）。
+// 疑問詞の節そのものが主張の中身のとき（It is where light is needed, …・not by how …, but by whether …）は縮めない。
+const RANGES = {
+  'p_2_quiet_technology 11': '~consider',
+  'p_2_quiet_technology 13': '~clearly',
+  'p_2_quiet_technology 16': '~ask',
+  'p_pre1_resilient_cities 13': '~examine',
+  'p_2_online_health_claims 3': '~show',
+  'p_2_online_health_claims 4': '~asks',
+  'p_2_online_health_claims 7': '~examine',
+  'p_2_online_health_claims 19': 'readers~check',
+  'p_1_collective_memory 19': '~ask',
+  'p_1_collective_memory 29': '~learn',
+  'p_1_metric_fixation 28': '~examine',
+  'p_1_metric_fixation 46': '~reveal',
+  'p_pre1_dark_sky_policy 20': '~learn',
+  'p_1_choice_architecture 22': '~settle',
+  'p_pre1_ai_and_work 42': '~ask',
+  'br2_false_news 8': '~check',
+  'p_ext_2000_customs_across_borders 54': '~asking',
+  'p_ext_4000_generational_city 44': '~name',
+  'p_ext_4000_generational_city 52': '~asking',
+  'p_ext_4000_generational_city 108': '~knowing',
+  'p_ext_3000_shared_watershed 157': '~see',
+  'wt_3_tour_choice 32': '~understand',
+  'p_pre2plus_rural_bus_future 25': 'will~',
+}
+
 export async function buildLedger() {
   const { discourseMarks, parseMarkup, flattenWords, innermostRole } = await import('../src/lib/discourse-markers.js')
   const { englishReadingTextsWithAnalyses } = await import('./lib/english-reading-sentences.mjs')
   const texts = await englishReadingTextsWithAnalyses()
+  const { ENGLISH_KEY_SENTENCES } = await import(`../src/data/key-sentences.js?${Date.now()}`)
+  const findWord = (words, spec, key) => {
+    const [word, nth = '1'] = spec.split('#')
+    let seen = 0
+    const at = words.findIndex((item) => norm(item.text) === norm(word) && ++seen === Number(nth))
+    if (at < 0) throw new Error(`${key} の波線の範囲の語 ${spec} が文にない`)
+    return at
+  }
+  const usedRanges = new Set()
+  let keyWaves = 0
   const ledger = {}
   const wavy = {}
   const used = new Set()
@@ -432,6 +476,19 @@ export async function buildLedger() {
         const b = words.length - 1
         range = range ? [Math.min(range[0], a), b] : [a, b]
       }
+      // キーセンテンスには波線も引く（赤の背景と両方。2026-12-13 の確認への答え）
+      if (ENGLISH_KEY_SENTENCES.has(letterKey(sentence.en))) {
+        keyWaves += 1
+        const head = marks.find((mark) => mark.a === 0 && mark.kind !== 'example')
+        const a = head ? head.b + 1 : 0
+        range = range ? [Math.min(range[0], a), words.length - 1] : [a, words.length - 1]
+      }
+      const rangeKey = `${text.id} ${index + 1}`
+      if (range && RANGES[rangeKey]) {
+        usedRanges.add(rangeKey)
+        const [from, to] = RANGES[rangeKey].split('~')
+        range = [from ? findWord(words, from, rangeKey) : range[0], to ? findWord(words, to, rangeKey) : range[1]]
+      }
       if (range) {
         const sentenceKey = letterKey(words.map((item) => item.text).join(''))
         if (wavy[sentenceKey] && wavy[sentenceKey].join() !== range.join()) throw new Error(`${text.id} ${index + 1} と同じ文に別の波線がある`)
@@ -442,7 +499,9 @@ export async function buildLedger() {
   }
   const unused = Object.keys(DECISIONS).filter((key) => !used.has(key))
   if (unused.length) throw new Error(`本文に当たらない判断: ${unused.join(' / ')}`)
-  return { ledger, wavy, listing, candidates }
+  const unusedRanges = Object.keys(RANGES).filter((key) => !usedRanges.has(key))
+  if (unusedRanges.length) throw new Error(`波線のない文の範囲の直し: ${unusedRanges.join(' / ')}`)
+  return { ledger, wavy, listing, candidates, keyWaves, ranges: RANGES }
 }
 
 export function ledgerJson(ledger) {

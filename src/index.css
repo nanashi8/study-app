@@ -5636,6 +5636,17 @@ button { -webkit-tap-highlight-color: transparent; }
 .dm-hide-wavy .dm-wavy-line {
   visibility: hidden;
 }
+/* 評論文のキーセンテンス（requests/2026-12-13-key-sentence-red.json）。文の背景を薄い赤で塗る。
+   余白（padding）ではなく影で塗りを外へ広げるので、出し入れで字は動かない。 */
+.dm-key {
+  background-color: #fee2e2;
+  box-shadow: 0 0 0 4px #fee2e2;
+  border-radius: 6px;
+}
+.dm-hide-key .dm-key {
+  background-color: transparent;
+  box-shadow: none;
+}
 
 /* 現代文の本文の強調・筆者の主張の波線（src/screens/GendaiLesson.jsx。requests/2026-12-11-gendai-discourse-marks.json）。
    つなぎの語の図形と同じ1色（墨色 #1e1b4b = --color-ink）。文字の下線（text-decoration）は日本語の字体で下がりすぎて
@@ -5665,6 +5676,17 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .gd-hide-wavy .gd-wavy {
   background-image: none;
+}
+/* 評論文のキーセンテンス（requests/2026-12-13-key-sentence-red.json）。英語の長文の .dm-key と同じ薄い赤で、文の背景を行ごとに塗る。
+   波線の絵は背景の絵（background-image）なので、色（background-color）を消しても波線は残る。 */
+.gd-key {
+  background-color: #fee2e2;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.gd-hide-key .gd-key {
+  background-color: transparent;
 }
 /* 例示の文の大きい括弧（英語の長文の .dm-big と同じ形・大きさ） */
 .gd-big {

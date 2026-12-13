@@ -11,6 +11,9 @@
 // 本文で辞書に当たった語は、すべて台帳で記号・波線か、付けない理由（外）のどれかになっていなければならない
 // （tests/gendai-discourse-marks.test.mjs）。
 import { GENDAI_DISCOURSE_LEDGER } from './discourse-marks-ledger.js'
+// 評論文のキーセンテンス（2026-12-13「評論文でキーセンテンスならば、キーセンテンスの背景を赤塗りつぶしにしてみなさい」
+// requests/2026-12-13-key-sentence-red.json）。キーセンテンスは文の背景を薄い赤で塗り、文全体に波線も引く。
+import { GENDAI_KEY_SENTENCES } from '../key-sentences.js'
 
 // 台帳の記号 → 図形の種類（英語の長文と同じ名前）。波は波線。
 export const GENDAI_MARK_SYMBOLS = Object.freeze({
@@ -108,10 +111,12 @@ export function parseLedgerRow(row) {
 //   wavy  … { start, end } | null（波線の範囲。波の行の「始まりの語」から文末の句点の前まで。始まりの語がなければ、
 //            文頭の記号の語・読点の後から）
 //   rows  … 台帳の行（読んだ位置つき。確かめに使う）
+//   key   … 評論文のキーセンテンスか（文の背景を薄い赤で塗り、文頭の記号の語の後ろから文末まで波線を引く）
 const cache = new Map()
 export function gendaiDiscourseMarks(passage) {
   if (cache.has(passage.id)) return cache.get(passage.id)
-  const sentences = passage.sentences.map(() => ({ marks: [], wavy: null, example: false, rows: [] }))
+  const keys = new Set(GENDAI_KEY_SENTENCES[passage.id] ?? [])
+  const sentences = passage.sentences.map((_, index) => ({ marks: [], wavy: null, example: false, rows: [], key: keys.has(index) }))
   for (const raw of GENDAI_DISCOURSE_LEDGER[passage.id] ?? []) {
     const row = parseLedgerRow(raw)
     const text = passage.sentences[row.sentence]?.text ?? ''
@@ -136,6 +141,7 @@ export function gendaiDiscourseMarks(passage) {
   }
   for (const [index, target] of sentences.entries()) {
     target.marks.sort((a, b) => a.start - b.start)
+    if (target.key) target.wavy = { start: -1, end: passage.sentences[index].text.replace(/[。！？」]+$/u, '').length }
     if (target.wavy && target.wavy.start < 0) {
       // 始まりの語を書いていない波線は、文頭の記号の語とその後の読点の後から引く
       const text = passage.sentences[index].text
