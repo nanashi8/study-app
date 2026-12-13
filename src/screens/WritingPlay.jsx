@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { useStore } from '../store/useStore.js'
+import { useMemo, useRef, useState } from 'react'
+import { useScreenParam, useStore } from '../store/useStore.js'
 import {
   WRITING_LEVEL_ORDER,
   getWritingExercise,
@@ -27,7 +27,9 @@ import {
   writingWordCountOf,
 } from '../lib/writingBranch.js'
 import { SpeakButton } from '../components/SpeakButton.jsx'
-import { WritingExamSheet } from '../components/WritingExamSheet.jsx'
+import { WritingExamLayered } from '../components/WritingExamLayered.jsx'
+import { ReadingSteps, nextReadingStep, readReadingStep, readingStepsOf } from '../components/ReadingSteps.jsx'
+import { useHorizontalSwipe } from '../components/useHorizontalSwipe.js'
 import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import { Button, IconButton, ProgressBar, cx } from '../components/ui.jsx'
 import {
@@ -202,40 +204,99 @@ function ChoiceRow({ title, note, onClick, dataAttr }) {
   )
 }
 
-// はじめの画面：お題と、書く構成を選ぶ。
+// はじめの画面：お題を長文読解と同じ段（①語句 ②直訳 ③文型 ④和訳 ⑤問題）で読み、⑤で書く構成を選ぶ
+// （requests/2026-12-13-writing-exam-layers.json）。指で払うか、画面下部の枠の段で切り替える。
+const WRITING_EXAM_STEPS = Object.freeze(['words', 'literal', 'svoc', 'japanese', 'check'])
+const WRITING_EXAM_TEXT_STEPS = Object.freeze(['words', 'literal', 'svoc', 'japanese'])
+const WRITING_ASK_BLOCKS = new Set(['ask', 'question', 'conditions', 'starters'])
+
 function WritingThemeBriefing({ exercise, onClose, onChoosePlan, onResume }) {
+  const exam = getWritingThemeExam(exercise.id)
+  const [step, setStep] = useScreenParam('writingExamView', (value) => readReadingStep(value, 'words', WRITING_EXAM_STEPS))
+  const askBlocks = exam.blocks.flatMap((block, index) => (WRITING_ASK_BLOCKS.has(block.t) ? [index] : []))
+  const check = (
+    <div className="pt-3" data-writing-exam-check>
+      <section className="rounded-2xl bg-white p-4 shadow-sm">
+        <WritingExamLayered exerciseId={exercise.id} exam={exam} view="words" blocks={askBlocks} />
+      </section>
+
+      {onResume && (
+        <Button full size="lg" className="mt-4" onClick={onResume}>
+          書きかけの答案へ戻る <ArrowRight size={18} />
+        </Button>
+      )}
+
+      <section className="mt-5">
+        <h1 className="px-1 font-display text-xl font-extrabold text-ink">どの構成で書く？</h1>
+        <p className="mt-1 px-1 text-xs font-bold text-ink/50">
+          {exercise.wordRange[0]}〜{exercise.wordRange[1]}語の答案を、区切りごとに組み立てます
+        </p>
+        <div className="mt-3 space-y-2.5" data-writing-plans>
+          {exercise.plans.map((plan) => (
+            <ChoiceRow
+              key={plan.id}
+              title={plan.label}
+              note={plan.note}
+              onClick={() => onChoosePlan(plan.id)}
+              dataAttr={{ 'data-writing-plan': plan.id }}
+            />
+          ))}
+        </div>
+      </section>
+    </div>
+  )
   return (
     <div className="flex h-full flex-col bg-paper">
       <PlayHeader exercise={exercise} level={getLevel(exercise.level)} value={null} onClose={onClose} />
-      <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-4">
-        <section className="rounded-2xl bg-white p-4 shadow-sm">
-          <WritingExamSheet exam={getWritingThemeExam(exercise.id)} />
-        </section>
-
-        {onResume && (
-          <Button full size="lg" className="mt-4" onClick={onResume}>
-            書きかけの答案へ戻る <ArrowRight size={18} />
-          </Button>
+      <ReadingSteps
+        step={step}
+        onStepChange={setStep}
+        stepIds={WRITING_EXAM_STEPS}
+        prep={null}
+        check={check}
+        renderText={(view) => (
+          <section className="mt-3 rounded-2xl bg-white p-3 shadow-sm">
+            <WritingExamLayered exerciseId={exercise.id} exam={exam} view={view} />
+          </section>
         )}
+        scrollKey="writing-exam"
+      />
+    </div>
+  )
+}
 
-        <section className="mt-5">
-          <h1 className="px-1 font-display text-xl font-extrabold text-ink">どの構成で書く？</h1>
-          <p className="mt-1 px-1 text-xs font-bold text-ink/50">
-            {exercise.wordRange[0]}〜{exercise.wordRange[1]}語の答案を、区切りごとに組み立てます
-          </p>
-          <div className="mt-3 space-y-2.5" data-writing-plans>
-            {exercise.plans.map((plan) => (
-              <ChoiceRow
-                key={plan.id}
-                title={plan.label}
-                note={plan.note}
-                onClick={() => onChoosePlan(plan.id)}
-                dataAttr={{ 'data-writing-plan': plan.id }}
-              />
-            ))}
-          </div>
-        </section>
-      </main>
+// 組み立ての途中に開く問題文。①語句〜④和訳を、ボタンか指で払って切り替える（構成の選び直しは出さない）。
+function WritingExamMidway({ exercise }) {
+  const exam = getWritingThemeExam(exercise.id)
+  const [view, setView] = useState('words')
+  const regionRef = useRef(null)
+  const steps = readingStepsOf(WRITING_EXAM_TEXT_STEPS)
+  useHorizontalSwipe(regionRef, {
+    onEnd: (direction) => setView((current) => nextReadingStep(current, direction, WRITING_EXAM_TEXT_STEPS)),
+  })
+  return (
+    <div className="mt-3" data-writing-exam-midway={view}>
+      <div className="grid grid-cols-4 gap-1" role="tablist" aria-label="問題文の段">
+        {steps.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={item.id === view}
+            onClick={() => setView(item.id)}
+            data-writing-exam-midway-tab={item.id}
+            className={cx(
+              'min-h-9 rounded-xl text-[11px] font-extrabold transition-colors',
+              item.id === view ? 'bg-brand-500 text-white' : 'bg-brand-50 text-brand-700 active:bg-brand-100',
+            )}
+          >
+            {item.number}{item.label}
+          </button>
+        ))}
+      </div>
+      <div ref={regionRef} className="mt-3 touch-pan-y">
+        <WritingExamLayered exerciseId={exercise.id} exam={exam} view={view} />
+      </div>
     </div>
   )
 }
@@ -551,9 +612,7 @@ function WritingPlayBody() {
       <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-3">
         <details className="mb-3 rounded-2xl bg-white px-4 py-2.5 shadow-sm" data-writing-exam-toggle>
           <summary className="cursor-pointer text-xs font-extrabold text-brand-600">問題文を見る</summary>
-          <div className="mt-3">
-            <WritingExamSheet exam={getWritingThemeExam(exercise.id)} />
-          </div>
+          <WritingExamMidway exercise={exercise} />
         </details>
         <DraftBox text={shownText} words={writingWordCountOf(shownText)} range={exercise.wordRange} />
 

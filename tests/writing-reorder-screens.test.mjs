@@ -152,11 +152,23 @@ test('高校入試の課題（ヒントあり）：構成を選び、書き出�
   assert.match(await sheet.locator('[data-writing-exam-mark="~"]').innerText(), /Which tour is better to join/)
   assert.equal(await sheet.locator('[data-writing-exam-ads]').count(), 1)
   assert.match(await sheet.locator('[data-writing-exam-ask]').innerText(), /〰〰線部の質問に対して/)
+  // 問題文は長文と同じ段で読む（requests/2026-12-13-writing-exam-layers.json）。下部の枠の段は①語句〜⑤問題の5つで、
+  // ③文型では英文ごとに入れ子の文型の線、⑤問題に設問の指示と構成の選択がある。
+  assert.deepEqual(await page.locator('[data-reading-step-tab]').evaluateAll((tabs) => tabs.map((tab) => tab.dataset.readingStepTab)), ['words', 'literal', 'svoc', 'japanese', 'check'])
+  await page.locator('[data-reading-step-tab="svoc"]').click()
+  await settle()
+  assert.ok(await page.locator('[data-writing-exam-layered="svoc"] [data-reading-svoc]').count() >= 30)
+  await page.locator('[data-reading-step-tab="check"]').click()
+  await settle()
+  assert.match(await page.locator('[data-writing-exam-check] [data-writing-exam-ask]').innerText(), /〰〰線部の質問に対して/)
   assert.equal(await page.locator('[data-writing-plans] [data-writing-plan]').count(), 2)
   await page.locator('[data-writing-plan="p1"]').click()
   await settle()
   // 組み立ての途中でも、問題文を開いて読み返せる。
+  // 組み立ての途中の問題文は①〜④だけを切り替える（構成の選択は出さない）。
   assert.equal(await page.locator('[data-writing-exam-toggle] [data-writing-exam]').count(), 1)
+  assert.deepEqual(await page.locator('[data-writing-exam-midway-tab]').evaluateAll((tabs) => tabs.map((tab) => tab.dataset.writingExamMidwayTab)), ['words', 'literal', 'svoc', 'japanese'])
+  assert.equal(await page.locator('[data-writing-exam-toggle] [data-writing-plans]').count(), 0)
   // 候補は構成の模範解答の書き出し（3本の模範解答の最初の一文）で、どれにも和訳がつく
   // （requests/2026-12-12-writing-model-tree.json）。
   assert.deepEqual(await page.locator('[data-writing-start]').evaluateAll((items) => items.map((item) => item.dataset.writingStart)), ['the:tour.a', 'think:tour.a', 'the:tour.b'])
@@ -197,7 +209,7 @@ test('高校入試の課題（ヒントあり）：構成を選び、書き出�
 })
 
 test('大学入試の長い課題（チャレンジ）：内容の候補は英語だけで、構成の区切りを全部並べて条件の語数の答案になる', async () => {
-  await open('writingPlay', { exerciseId: 'wt_1_business_npo', mode: 'free' })
+  await open('writingPlay', { exerciseId: 'wt_1_business_npo', mode: 'free', writingExamView: 'check' })
   await page.locator('[data-writing-plan="p2"]').click()
   await settle()
   const slots = await page.evaluate(() => window.__writingTest.exercise().plans.find((plan) => plan.id === 'p2').slots.length)

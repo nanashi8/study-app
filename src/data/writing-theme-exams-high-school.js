@@ -61,7 +61,7 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         title: '【知美さんの発表資料】',
         items: [
           { title: '[Graph 1] Japan’s Food Self-Sufficiency Rate', rows: [['Food Produced in Japan', '37%'], ['Food Imported from Other Countries', '63%']] },
-          { title: '[Graph 2] Food Mileage（Food Mileage = Weight × Distance、単位は千億 t・km）', rows: [['Japan', '9.0'], ['Korea', '3.2'], ['the U.S.', '3.0'], ['the U.K.', '1.9'], ['Germany', '1.7'], ['France', '1.0']] },
+          { title: '[Graph 2] Food Mileage (Food Mileage = Weight × Distance)', unit: '単位は千億 t・km', rows: [['Japan', '9.0'], ['Korea', '3.2'], ['the U.S.', '3.0'], ['the U.K.', '1.9'], ['Germany', '1.7'], ['France', '1.0']] },
           { title: '[Graph 3] Food Waste in Japan', rows: [['Waste from Industry', '52%'], ['Waste from Home', '48%']] },
         ],
       },

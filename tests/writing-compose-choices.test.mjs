@@ -124,8 +124,13 @@ test('英作文の画面は1画面に選ぶことを1つにし、飾りの大き
   // （requests/2026-12-12-writing-real-exam.json）。採点で見られるところの一覧は出さない。
   const briefing = play.slice(play.indexOf('function WritingThemeBriefing'), play.indexOf('どの構成で書く？'))
   assert.doesNotMatch(briefing, /rubric/)
-  assert.deepEqual([...new Set([...briefing.matchAll(/\{exercise\.(\w+)\}/g)].map((m) => m[1]))], [])
-  assert.match(briefing, /<WritingExamSheet exam=\{getWritingThemeExam\(exercise\.id\)\} \/>/)
+  // 2026-12-13 から、問題文は段（①語句 ②直訳 ③文型 ④和訳 ⑤問題）で読み、「どの構成で書く？」は⑤の中
+  // （requests/2026-12-13-writing-exam-layers.json）。
+  // 構成の選択より上に、課題の要約（場面・問い・指示）を出さない。問題文は課題の id で引く。
+  assert.deepEqual([...new Set([...briefing.matchAll(/\{exercise\.(\w+)\}/g)].map((m) => m[1]))], ['id'])
+  const briefingAll = play.slice(play.indexOf('function WritingThemeBriefing'), play.indexOf('function WritingExamMidway'))
+  assert.match(briefingAll, /<ReadingSteps[\s\S]*stepIds=\{WRITING_EXAM_STEPS\}/)
+  assert.match(briefing, /<WritingExamLayered exerciseId=\{exercise\.id\} exam=\{exam\} view="words" blocks=\{askBlocks\} \/>/)
   // 入口は、切り替え2つ・級・一覧だけ。
   assert.match(list, /function Segmented/)
   assert.doesNotMatch(list, /data-writing-roles|profile\.skills|英文を組み立てる/)

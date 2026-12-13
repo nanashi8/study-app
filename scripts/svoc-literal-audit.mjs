@@ -42,7 +42,7 @@ export async function svocLiteralFindings() {
   for (const text of texts) {
     text.sentences.forEach((sentence, index) => {
       sentences += 1
-      const literal = readingLiteralUnits(text.id, index, sentence.en)
+      const literal = sentence.literal ?? readingLiteralUnits(text.id, index, sentence.en)
       units += literal.length
       for (const unit of literal) {
         const words = new Set(unit.en.toLowerCase().match(/[a-z]+/g) ?? [])
@@ -56,6 +56,8 @@ export async function svocLiteralFindings() {
         if (has(SINGULAR) && !has(PLURAL) && !has(MALE) && !has(FEMALE) && /彼/.test(unit.ja)) add('pronoun-person', text.id, index, unit.en, unit.ja, '物を彼')
         if (!JA_POINTER.test(unit.ja)) add('pronoun-drop', text.id, index, unit.en, unit.ja, '代名詞の訳が見えない')
       }
+      // 英作文の問題文の見出し・時刻などの文でないまとまりは構造を持たない（requests/2026-12-13-writing-exam-layers.json）。
+      if (!sentence.analysis?.structure) return
       const layout = nestedRolePieces(sentence.analysis.structure, literal, sentence.en)
       if (!layout) return
       const pieces = layout.pieces.filter((piece) => piece.type === 'word')

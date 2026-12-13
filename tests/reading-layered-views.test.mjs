@@ -109,7 +109,8 @@ test('4つの画面が同じ部品で本文を描き、段は useScreenParam で
   // 払う向き：指を右から左（next）で次の段、左から右（previous）で前の段。
   const component = read('src/components/ReadingSteps.jsx')
   assert.match(component, /useHorizontalSwipe\(regionRef/)
-  assert.match(component, /nextReadingStep\(step, direction\)/)
+  // 2026-12-13 から、段の一部だけを使う画面（英作文の5段）のために使う段の並びも渡す（requests/2026-12-13-writing-exam-layers.json）。
+  assert.match(component, /nextReadingStep\(step, direction, stepIds\)/)
 })
 
 test('全98本・全2,753文を4段すべてで描ける（①単語 ②直訳 ③SVOC＋直訳＋キーポイント ④日本語訳）', () => {

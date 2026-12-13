@@ -43,6 +43,7 @@ node scripts/discourse-marker-review.mjs --sheet <長文の id>
 
 - 全件の集め方 scripts/lib/english-reading-sentences.mjs に足す（直訳・キーポイント・熟語・目印の検査と道具はここから集める）。
 - 読む画面は 6段の部品（src/components/ReadingSteps.jsx・src/components/LayeredReadingText.jsx）を使い、tests/reading-passage-completeness.test.mjs の `READERS` に足す。
+- 段の一部だけを使う画面（英作文の問題文の5段など）は `stepIds` を渡す。英作文の台帳と決まりは仕様書9章「新しい種類の長文・読む画面を足すとき」。
 
 ## 5. 確かめて公開する
 

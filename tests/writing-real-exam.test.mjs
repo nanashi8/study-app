@@ -83,7 +83,9 @@ test('書き出しが決まっている題は、模範解答がどれもその�
 
 test('英作文の画面は、はじめと組み立ての途中に冊子のとおりの問題文を出す', () => {
   const source = readFileSync(new URL('../src/screens/WritingPlay.jsx', import.meta.url), 'utf8')
-  assert.equal(source.match(/<WritingExamSheet exam=\{getWritingThemeExam\(exercise\.id\)\} \/>/gu)?.length, 2)
+  // 2026-12-13 から、問題文は段（①語句〜④和訳・⑤問題）で読む部品で描く（requests/2026-12-13-writing-exam-layers.json）。
+  assert.match(source, /<WritingExamLayered exerciseId=\{exercise\.id\} exam=\{exam\} view=\{view\} \/>/u)
+  assert.match(source, /<WritingExamMidway exercise=\{exercise\} \/>/u)
   assert.ok(source.includes('data-writing-exam-toggle'))
   assert.ok(!/exercise\.(scene|task)\b/u.test(source), '要約した場面・指示は画面に出さない')
 })

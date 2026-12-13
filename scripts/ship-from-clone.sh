@@ -62,8 +62,10 @@ echo $$ > "$WORK_LOCK"
 SLOTS="$REPO/scripts/checks/ship-slots.mjs"
 trap '[ "$(cat "$WORK_LOCK" 2>/dev/null)" = "$$" ] && rm -f "$WORK_LOCK"; [ -f "$SLOTS" ] && node "$SLOTS" --leave $$ 2>/dev/null' EXIT
 # 作業ツリーにも手元の HEAD にもない名前は打ちまちがい（zsh で変数に入れたファイルの並びが1つの名前で渡った、など）。
+# 共有の作業ツリーは手元の HEAD が古いことがあるので、origin の main にある名前（ほかのセッションが公開したファイルを消すとき）も受け付ける
+# （2026-12-13、requests/2026-12-13-writing-exam-layers.json で消した部品が渡せなかった）。
 for file in "${FILES[@]}"; do
-  [ -e "$REPO/$file" ] || git -C "$REPO" cat-file -e "HEAD:$file" 2>/dev/null || fail "ファイルが見つからない：$file" usage
+  [ -e "$REPO/$file" ] || git -C "$REPO" cat-file -e "HEAD:$file" 2>/dev/null || git -C "$REPO" cat-file -e "origin/main:$file" 2>/dev/null || fail "ファイルが見つからない：$file" usage
 done
 cleanup() { cd "$REPO" 2>/dev/null; [ "$KEEP" = 1 ] || rm -rf "$CLONE"; }
 # 同時に公開するのは3つまで。4つ目からは並んだ順に待つ（scripts/checks/ship-slots.mjs。2026-12-10、5〜6セッションが同時に
@@ -207,7 +209,13 @@ commit() {
   local others
   others=$(git status --short --untracked-files=all | awk '{print $2}' | grep -v -x -F -f <(printf '%s\n' "${paths[@]}") || true)
   [ -z "$others" ] || fail "監査が渡していないファイルを変えた：$others" tool
-  git add -A -- "${paths[@]}" 2>/dev/null
+  # 消したファイルは写すときに git rm 済みなので、add には今あるファイルと index にあるファイルだけを渡す（消した名前がまざると
+  # add 全体が失敗し、新しいファイルが commit に入らなかった。2026-12-13、requests/2026-12-13-writing-exam-layers.json）。
+  local addable=()
+  for path in "${paths[@]}"; do
+    { [ -e "$path" ] || git ls-files --error-unmatch -- "$path" >/dev/null 2>&1; } && addable+=("$path")
+  done
+  git add -A -- "${addable[@]}"
   if ! git commit -q -m "$MESSAGE
 
 Co-Authored-By: ${SHIP_COAUTHOR:-Claude Fable 5.2 <noreply@anthropic.com>}" -- "${paths[@]}" > "$WORK/ship-commit.log" 2>&1; then

@@ -27,7 +27,12 @@ const READERS = {
   'src/components/ExtendedReader.jsx': 'passage',
   'src/screens/BasicReadingLesson.jsx': 'basic',
   'src/screens/LiteratureReader.jsx': 'literature',
+  // 英作文のテーマ別の問題文（①語句 ②直訳 ③文型 ④和訳 ⑤問題。requests/2026-12-13-writing-exam-layers.json）。
+  // 段の本文は src/components/WritingExamLayered.jsx が LayeredReadingText に渡す。
+  'src/screens/WritingPlay.jsx': 'writing',
 }
+// 段の本文の中身を別の部品が渡す画面（画面のファイルと、その部品のファイルの両方から props を探す）。
+const READER_PARTS = { 'src/screens/WritingPlay.jsx': ['src/components/WritingExamLayered.jsx'] }
 
 test('6段で読む画面はどれも、全件の集め方に入っている種類の長文を読み、6段すべてに中身を渡す', () => {
   const files = []
@@ -44,25 +49,32 @@ test('6段で読む画面はどれも、全件の集め方に入っている種�
   const kinds = new Set(TEXTS.map((text) => text.kind))
   for (const [file, kind] of Object.entries(READERS)) {
     assert.ok(kinds.has(kind), `${file} の長文の種類 ${kind} が全件の集め方にない`)
-    const source = read(file)
-    for (const prop of ['prep=', 'check=', 'literalFor=', 'keypointFor=', 'phraseAt=', 'analysisFor=']) {
+    const source = [file, ...(READER_PARTS[file] ?? [])].map(read).join('\n')
+    // 英作文は①準備・キーポイント・熟語の当たりを付けない（利用者の選択）。
+    const props = kind === 'writing' ? ['prep=', 'check=', 'literalFor=', 'analysisFor='] : ['prep=', 'check=', 'literalFor=', 'keypointFor=', 'phraseAt=', 'analysisFor=']
+    for (const prop of props) {
       assert.ok(source.includes(prop), `${file} が6段の ${prop} を渡していない`)
     }
   }
 })
 
 test('英語の長文の全件・全文に、②語句〜⑤和訳の表示に要るもの（構造台帳・入れ子の表示・目印・直訳・和訳・段落解説）がある', () => {
+  // 英作文の問題文（kind: writing）は文の一覧（キーポイント・熟語の台帳が使う）には入れず、解析つきの全件にだけ入れる。
   const ids = Object.keys(englishReadingSentences())
-  assert.deepEqual(TEXTS.map((text) => text.id), ids)
+  assert.deepEqual(TEXTS.filter((text) => text.kind !== 'writing').map((text) => text.id), ids)
+  assert.ok(TEXTS.some((text) => text.kind === 'writing'))
   assert.equal(new Set(ids).size, ids.length, '長文の id が重なる')
   const problems = []
   for (const text of TEXTS) {
-    if (!READING_PARAGRAPH_GUIDES[text.id]?.length) problems.push(`${text.id}：段落解説がない`)
+    // 英作文の問題文は段落解説を付けない（利用者の選択）。
+    if (text.kind !== 'writing' && !READING_PARAGRAPH_GUIDES[text.id]?.length) problems.push(`${text.id}：段落解説がない`)
     text.sentences.forEach((sentence, index) => {
       const where = `${text.id}#${index + 1}`
       if (!`${sentence.ja ?? ''}`.trim()) problems.push(`${where}：⑤の和訳がない`)
-      const literal = readingLiteralUnits(text.id, index, sentence.en)
+      const literal = sentence.literal ?? readingLiteralUnits(text.id, index, sentence.en)
       if (!literal?.length) problems.push(`${where}：③の直訳がない`)
+      // 英作文の問題文の見出し・時刻・表の行は文でないので、構造を持たない（③で直訳だけを出す）。
+      if (sentence.fragment) return
       const structure = sentence.analysis?.structure
       if (!structure?.markup) {
         problems.push(`${where}：④の構造台帳がない`)
@@ -90,6 +102,8 @@ test('英語の長文の全件に、①準備と⑥問題の中身がある', ()
       if (!getReadingQuestions(text.id).length) problems.push(`${text.id}：⑥の問題がない`)
     } else if (text.kind === 'basic') {
       if (!text.passage.lessons?.length) problems.push(`${text.id}：①⑥の読解ルールと問題（lessons）がない`)
+    } else if (text.kind === 'writing') {
+      if (!text.passage.blocks.some((block) => block.t === 'ask' || block.t === 'question')) problems.push(`${text.id}：⑤の設問の指示がない`)
     } else if (text.kind === 'literature') {
       if (!getLiteratureReadingQuestions(text.id, text.passage).length) problems.push(`${text.id}：⑥の読解チェックがない`)
     } else {
