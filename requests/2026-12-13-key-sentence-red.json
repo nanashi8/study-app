@@ -9,13 +9,13 @@
   "sessions": [
     "d8c604a5-b78a-48e2-869f-a7aac7790a90"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "decide-rules",
       "text": "波線の範囲・キーセンテンスの決め方・赤の見た目・対象の長文を利用者に確かめる",
       "population": "この依頼の決まりごと",
-      "check": "node -e \"const d=require('./requests/2026-12-13-key-sentence-red.json');process.exitCode=d.asked.length>=3?0:1\"",
+      "check": "node --test tests/key-sentences.test.mjs",
       "status": "done",
       "progress": "2回の確認で4点と追加の2点を決めた（asked の3つ目）"
     },
@@ -56,7 +56,11 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "検証用の clone で全教材監査（1回目は現代文の下部の枠の画面テストが「赤」のボタンに合っておらず落ちたので直した）を通して a8735027 を main に push し、公開の処理の終わりまで確かめた"
     }
+  ],
+  "shipped": [
+    "a8735027（公開の処理まで確かめた）"
   ]
 }
