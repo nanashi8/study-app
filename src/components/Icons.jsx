@@ -31,6 +31,7 @@ export const Lock = (p) => base(<><rect x="5" y="10" width="14" height="10" rx="
 export const Chart = (p) => base(<><path d="M4 20V10" /><path d="M10 20V4" /><path d="M16 20v-6" /><path d="M3 20h18" /></>, p)
 export const Speaker = (p) => base(<><path d="M4 9v6h4l5 4V5L8 9H4z" /></>, { ...p, fill: 'currentColor', strokeWidth: 1.4 })
 export const SpeakerWave = (p) => base(<><path d="M3 9v6h4l5 4V5L7 9H3z" /><path d="M16 8a5 5 0 0 1 0 8" /><path d="M19 5a9 9 0 0 1 0 14" /></>, p)
+export const SpeakerMuted = (p) => base(<><path d="M3 9v6h4l5 4V5L7 9H3z" /><path d="M16 9l6 6" /><path d="M22 9l-6 6" /></>, p)
 export const Play = (p) => base(<path d="m8 5 11 7-11 7z" />, { ...p, fill: 'currentColor', strokeWidth: 1.5 })
 export const Pause = (p) => base(<><path d="M8 5v14" /><path d="M16 5v14" /></>, { ...p, strokeWidth: 3 })
 export const Stop = (p) => base(<rect x="6" y="6" width="12" height="12" rx="1" />, { ...p, fill: 'currentColor', strokeWidth: 1.5 })

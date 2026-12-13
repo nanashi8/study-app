@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { isSpeechMuted } from '../lib/speechMute.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { buildDictationDeck, DICTATION_PROFILES } from '../data/dictation.js'
@@ -124,7 +125,8 @@ export function DictationPlayScreen() {
   useEffect(() => {
     setNormalPlays(0)
     setSlowPlays(0)
-    if (settings.autoSpeak !== false) play()
+    // 上部バーでミュートしている間は自動で流さない（再生ボタンを押せば流れる）。
+    if (settings.autoSpeak !== false && !isSpeechMuted()) play()
     return dismissSpeechPlayer
     // 設問が変わったときだけ、その級の速度で自動再生する。
     // eslint-disable-next-line react-hooks/exhaustive-deps

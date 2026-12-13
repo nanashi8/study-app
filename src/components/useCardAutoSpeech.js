@@ -9,6 +9,7 @@ import {
   syncCardSpeechState,
 } from '../lib/cardSpeechPanel.js'
 import { normalizeSpeechRange } from '../lib/speechRange.js'
+import { isSpeechMuted } from '../lib/speechMute.js'
 
 const playerVisible = () => getSpeechPlayerSnapshot().visible
 const hiddenOnServer = () => false
@@ -49,7 +50,8 @@ export function useCardAutoSpeech({ speechKey, items, spellingHidden, answerOpen
       spellingHidden,
       answerOpen,
       range,
-      autoSpeak: settings.autoSpeak,
+      // 上部バーでミュートしている間は自動で読まない（パネルへ入れて止めておき、「再生」を押せば読む）。
+      autoSpeak: settings.autoSpeak && !isSpeechMuted(),
       options,
     })
     // 速さ・声を変えても、いまのカードは読み直さない（次のカードから）。
