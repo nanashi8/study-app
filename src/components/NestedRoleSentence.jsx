@@ -41,6 +41,39 @@ const MARK_SHAPES = Object.freeze({
   add: [['ellipse', { cx: 50, cy: 50, rx: 50, ry: 50 }]],
 })
 
+// 強調表現・筆者の主張の波線（requests/2026-12-13-english-emphasis-wavy.json）を、波線の語（data-dm-wavy）の行ごとに、
+// 行の最初の語の左から最後の語の文字の右まで1本で引く（語の間のすき間・要素の名前の幅でも切らない）。
+// 波線は箱の直下の [data-dm-wavy-overlay] に描く（「記号」の出し入れとは別に「波線」で出し入れする）。
+function drawWavyLines(box) {
+  const overlay = box.querySelector(':scope > [data-dm-wavy-overlay]')
+  if (!overlay) return
+  overlay.replaceChildren()
+  const nodes = [...box.querySelectorAll('[data-dm-wavy]')]
+  if (!nodes.length) return
+  const origin = box.getBoundingClientRect()
+  const rows = []
+  for (const node of nodes) {
+    const rect = node.getBoundingClientRect()
+    const right = rect.right - (Number.parseFloat(getComputedStyle(node).paddingRight) || 0)
+    const row = rows.find((item) => Math.abs(item.bottom - rect.bottom) < 2)
+    if (row) {
+      row.left = Math.min(row.left, rect.left)
+      row.right = Math.max(row.right, right)
+    } else {
+      rows.push({ left: rect.left, right, bottom: rect.bottom })
+    }
+  }
+  for (const row of rows) {
+    const line = document.createElement('span')
+    line.className = 'dm-wavy-line'
+    line.setAttribute('data-dm-wavy-line', '')
+    line.style.left = `${row.left - origin.left}px`
+    line.style.width = `${Math.max(0, row.right - row.left)}px`
+    line.style.top = `${row.bottom - origin.top - 6}px`
+    overlay.append(line)
+  }
+}
+
 // 図形を、まとまりの語（data-dm-group）の場所に重ねて描く。行をまたぐまとまりは行ごとに描く。
 function drawDiscourseMarks(box) {
   const overlay = box.querySelector(':scope > [data-dm-overlay]')
@@ -230,6 +263,7 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
         if (over > 0) label.style.transform = `translateX(-${Math.ceil(over)}px)`
       }
       drawDiscourseMarks(box)
+      drawWavyLines(box)
     }
     fit()
     if (typeof ResizeObserver === 'undefined') return undefined
@@ -351,7 +385,11 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
             )}
           </span>
         )}
-        <span lang="en" className={cx('dm-text whitespace-nowrap text-[15px] leading-snug text-ink', gap && WORD_GAP)}>
+        <span
+          lang="en"
+          className={cx('dm-text whitespace-nowrap text-[15px] leading-snug text-ink', gap && WORD_GAP)}
+          data-dm-wavy={mark?.wavy ? (mark.wavyFirst ? 'first' : mark.wavyLast ? 'last' : '') : undefined}
+        >
           {mark?.sentenceOpen && <BigParen side="open" />}
           {Array.from({ length: mark?.parenOpen ?? 0 }, (_, index) => <span key={`po${index}`} className="dm-paren" aria-hidden="true" data-dm-paren="open">（</span>)}
           {column.pre}
@@ -519,13 +557,14 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
   return (
     <div
       ref={boxRef}
-      className="relative flex flex-wrap items-start gap-x-2 gap-y-1.5"
+      className={cx('relative flex flex-wrap items-start gap-x-2 gap-y-1.5', marks.some((mark) => mark.wavy) && 'dm-has-wavy')}
       data-nested-role-sentence
       data-nested-depth={layout.depth}
       data-nested-open={open.size}
       aria-label="文の構造のS・V・O・C・Mと直訳。下線を押すと節・句の中の文型"
     >
       <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-dm-overlay="" />
+      <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-dm-wavy-overlay="" />
       {renderRow(row, 'n')}
     </div>
   )

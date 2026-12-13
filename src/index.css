@@ -5618,6 +5618,24 @@ button { -webkit-tap-highlight-color: transparent; }
 .dm-hide-paren .dm-paren {
   visibility: hidden;
 }
+/* 強調表現・筆者の主張の波線（requests/2026-12-13-english-emphasis-wavy.json。現代文の .gd-wavy と同じ波・1色）。
+   波線のある文だけ語の下のすき間を9pxにし、二重下線（字の下2pxまで）と役割の線の札（線の箱より2px上へ出る）の間に、
+   どちらとも1pxあけて引く（語のすき間の下から6px上・高さ3px）。線は NestedRoleSentence の drawWavyLines が行ごとに1本で置く。 */
+.dm-has-wavy .dm-text {
+  padding-bottom: 9px;
+}
+.dm-wavy-line {
+  position: absolute;
+  height: 3px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='3' viewBox='0 0 8 3'%3E%3Cpath d='M0 1.5 Q2 0 4 1.5 T8 1.5' fill='none' stroke='%231e1b4b' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: 8px 3px;
+  pointer-events: none;
+}
+.dm-hide-wavy .dm-wavy-line {
+  visibility: hidden;
+}
 
 /* 現代文の本文の強調・筆者の主張の波線（src/screens/GendaiLesson.jsx。requests/2026-12-11-gendai-discourse-marks.json）。
    つなぎの語の図形と同じ1色（墨色 #1e1b4b = --color-ink）。文字の下線（text-decoration）は日本語の字体で下がりすぎて

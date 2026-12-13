@@ -282,6 +282,22 @@ push の前に、クリーンな複製で次を全部通す。
 - 例示の表現には図形を付けず、括弧で括るだけ（2026-12-11）。for example・for instance・e.g. は文頭から文末までの大きい括弧、
   such as は such as から例の終わりまでの （ ）。
 - 指示語（this・it・they など）と並べる語（one・first・another など）は同じ二重下線。二重下線は文型の線・札に重ねない。
+- 強調表現・筆者の主張の文は波線（2026-12-13「英語の強調表現にも、国語のように波線を付しなさい。」
+  `requests/2026-12-13-english-emphasis-wavy.json`）。現代文の波線と同じ波・1色で、語の下（二重下線のさらに下）に、
+  文頭のつなぎの語の記号の後ろから文末まで引く（主張が後ろの節だけのときは、台帳に始まりの語を書く）。出し入れは「波線」。
+  - 候補の言い方：must・should・ought to・have to・need to・It is important など・It is … that の強調構文・What … is・
+    do＋動詞（強調の do）・indeed・in fact・above all・most importantly・certainly・surely・clearly など・no doubt・of course・
+    really・I think／I believe など・the point is など・matter(s)・never・the very・not A but B・only。
+  - 引くのは、筆者が言い切る主張（〜すべきだ・〜しなければならない・〜が大切だ）と、強調の形で言う筆者の考え。
+  - 引かないもの（理由を台帳に書く）：物語（名作・物語の長文）の文、問いの文、お知らせ・案内・決まりの中身、
+    事実・場面の説明の must・have to（〜しなければならなかった）、ほかの人の考えの紹介（Critics argue など）、問い・疑問詞の節の中、
+    範囲を限る only、not only A but also B（並べる言い方）、not の文と逆接の but の文が並ぶだけのもの、譲歩（後の but で打ち消す前置き）、
+    様子の副詞（explain clearly）、語を強めるだけの the very・very … indeed・really、名詞の matter・no matter、事実の否定の never、
+    裏づけの事実を出す in fact、推し量りの I think、英作文の問題の指示。
+  - どこに引くかは人が1か所ずつ文を読んで決める。判断は `scripts/english-emphasis-wavy.mjs`（DEFAULTS と DECISIONS）に書き、
+    `node scripts/english-emphasis-wavy.mjs` で台帳 `docs/audits/english-emphasis-wavy-ledger.json` と画面のデータ
+    `src/data/english-emphasis-wavy.js` を書き直す（`--list` で候補と今の判断を出す）。長文を足すと候補の数の固定値
+    （`tests/english-emphasis-wavy.test.mjs`）が落ちるので、新しい候補を全部読んで判断を書いてから数を直す。
 
 ### 目印を読む
 
@@ -309,6 +325,8 @@ node scripts/discourse-marker-review.mjs --sheet <長文の id>
   文の一覧（`englishReadingSentences`。キーポイント・熟語の台帳が使う）には入れない。段落解説・キーポイント・熟語の当たりは付けない（利用者の選択）。
 
 ### 動く固定値
+
+波線の候補・波・波線の文の数（526か所・166・151、物語112）は `tests/english-emphasis-wavy.test.mjs`。
 
 全件がそろってから、長文の本数と文の数の固定値（98本・2,753文）を実測で直す（スキル `fixed-counters`）。
 `tests/reading-literal-fine.test.mjs`・`tests/reading-keypoints.test.mjs`・`tests/reading-layered-views.test.mjs`・

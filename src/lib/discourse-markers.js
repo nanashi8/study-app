@@ -5,6 +5,9 @@
 //   such as は such as から例の終わりまで （ ））。指示語と並べる語（first・one・another など）は二重下線。
 // 構造台帳の入れ子から語の役割を読み、副詞節の種類（副詞節:理由 など）と [接 …] の要素から機械で決める。
 // 画面は src/components/NestedRoleSentence.jsx、試作の道具は scripts/prototype-discourse-markers.mjs（同じ判定を使う）。
+// 強調表現・筆者の主張の波線は、人が1か所ずつ読んだ台帳から書き出した src/data/english-emphasis-wavy.js で決める
+// （2026-12-13「英語の強調表現にも、国語のように波線を付しなさい。」requests/2026-12-13-english-emphasis-wavy.json）。
+import { ENGLISH_EMPHASIS_WAVY } from '../data/english-emphasis-wavy.js'
 
 const ROLES = ['挿入文', '仮S', '真S', '仮O', '真O', 'O1', 'O2', 'S', 'V', 'O', 'C', 'M', '接', '独']
 const ROLE_AT = new RegExp(`^\\[(${ROLES.join('|')})\\s`)
@@ -298,9 +301,11 @@ export const DISCOURSE_MARK_KINDS = Object.freeze(['forward', 'contrast', 'reaso
  *     ref         … 指示語・並べる語（二重下線）
  *     parenOpen / parenClose … such as の内容の ( ) をこの語の前・後ろに付ける数
  *     sentenceOpen / sentenceClose … for example などの文を囲む大きい括弧を、この語の前（文頭）・後ろ（文末）に付ける
+ *     wavy / wavyFirst / wavyLast … 強調表現・筆者の主張の波線を引く語と、その始まり・終わりの語
  *   marks … [{ a, b, kind, sentence, example }]（a〜b は語の番号）
+ *   wavy  … [始まり, 終わり] | null（波線の語の範囲）。options.wavy を false にすると台帳を読まない（台帳を書き出す道具が使う）
  */
-export function discourseMarks(markup = '') {
+export function discourseMarks(markup = '', options = {}) {
   const { root, balanced } = parseMarkup(`${markup}`)
   const words = flattenWords(root)
   const marks = findMarkers(words, root)
@@ -316,7 +321,17 @@ export function discourseMarks(markup = '') {
     parenClose: 0,
     sentenceOpen: false,
     sentenceClose: false,
+    wavy: false,
+    wavyFirst: false,
+    wavyLast: false,
   }))
+  const wavy = options.wavy === false ? null : ENGLISH_EMPHASIS_WAVY[letterKey(words.map((word) => word.t).join(''))] ?? null
+  if (wavy) {
+    for (let i = wavy[0]; i <= wavy[1]; i++) {
+      if (!out[i]) continue
+      Object.assign(out[i], { wavy: true, wavyFirst: i === wavy[0], wavyLast: i === wavy[1] })
+    }
+  }
   marks.forEach((mark, group) => {
     // 例示の表現は語に図形を付けず、括弧で括るだけ（such as は 12-11 requests/2026-12-11-such-as-no-box.json、
     // for example などは 12-11 requests/2026-12-11-example-paren-contrast-flow.json）。
@@ -336,7 +351,7 @@ export function discourseMarks(markup = '') {
       Object.assign(out[i], { kind: mark.kind, group, groupFirst: i === mark.a, groupLast: i === mark.b })
     }
   })
-  return { balanced, words: out, marks }
+  return { balanced, words: out, marks, wavy }
 }
 
 const letterKey = (text) => `${text}`.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -376,6 +391,9 @@ export function discourseMarksForWords(markup, wordTexts = []) {
       parenClose: last ? word.parenClose : 0,
       sentenceOpen: k === 0 && words[0].sentenceOpen,
       sentenceClose: k === from.length - 1 && words.at(-1).sentenceClose,
+      wavy: word.wavy,
+      wavyFirst: word.wavyFirst && first,
+      wavyLast: word.wavyLast && last,
     }
   })
 }

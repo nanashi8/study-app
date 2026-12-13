@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-13-english-emphasis-wavy",
+  "title": "英語の長文の④文型で、強調表現・筆者の主張の文に、現代文と同じ波線を引く",
+  "asked": [
+    "英語の強調表現にも、国語のように波線を付しなさい。"
+  ],
+  "sessions": [
+    "d8c604a5-b78a-48e2-869f-a7aac7790a90"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "candidates-all-read",
+      "text": "英語の長文の全文で、強調表現・筆者の主張の言い方（must・should・It is … that の強調構文・do＋動詞・indeed・in fact・above all など）の候補を辞書で全部拾い、1か所ずつ読んで、波線を引くか、引かない理由を台帳に書く",
+      "population": "④文型の構造を持つ英語の長文の全文（受験長文42本・基礎長文50本・名作の英語6本・英作文の問題文20本の118本のうち、構造を持つ3,118文）の中の候補すべて",
+      "check": "node --test tests/english-emphasis-wavy.test.mjs && node scripts/discourse-marker-review.mjs --check",
+      "status": "done",
+      "progress": "候補の言い方24種（must・should・have to・need to・It is important・It is … that・What … is・do＋動詞・indeed・in fact・above all・certainly など・I think・the point is・matter(s)・never・the very・not … but・only ほか）で3,118文から526か所を拾い、全部読んだ。物語の文112か所・問いの文5か所は現代文と同じく引かない。残り409か所を1か所ずつ読み、波166・引かない243（お知らせ・事実の must・ほかの人の考え・範囲を限る only・not only … but also など、理由を台帳に書いた）。波線の文は151文（40本）"
+    },
+    {
+      "id": "screen-wavy",
+      "text": "④文型の画面で、台帳が波線にした文に、現代文と同じ見た目の波線を引き、記号の段の出し入れ（波線・全て）で字を動かさずに出し入れする",
+      "population": "④文型を出す画面（受験長文・基礎長文・名作の英語・英作文の問題文）",
+      "check": "node --test tests/english-emphasis-wavy-screen.test.mjs",
+      "status": "done",
+      "progress": "④の入れ子の表示（NestedRoleSentence）で、波線の文の語の下（二重下線と札の間、どちらとも1pxあける）に、行ごとに1本の波線を現代文と同じ波・墨色で引く。画面下部の段の欄に「波線」を足し、「全て」でもまとめて出し入れする（見えなくするだけで字は動かない）。画面テストで代表1本（波線5文）の重なり・つながり・出し入れを確かめ、既存の目印の画面テストも通る"
+    },
+    {
+      "id": "rules-docs",
+      "text": "仕様書（docs/reading-passage-spec.md）とスキル reading-passage に波線の決まりを書き、長文を足したときの全件の検査でも波線の台帳の書き漏れを止める",
+      "population": "長文を足す・書き直すときの決まりと検査",
+      "check": "node --test tests/english-emphasis-wavy.test.mjs tests/project-skills.test.mjs",
+      "status": "done",
+      "progress": "仕様書9章に候補の言い方・引く／引かない決まり・台帳の道具を、スキル reading-passage の3節に読む手順を書いた。目印を読む道具（discourse-marker-review）は波線を 〰{ … } で出し、波線が変わった40本は読んで押し直した（新しい長文は波線も含めて読まないと押せない）。候補の数の固定値で、新しい候補の読み忘れを止める"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
