@@ -54,7 +54,7 @@ export async function englishReadingTextsWithAnalyses() {
   // 文でないまとまり（見出し・時刻・表の行）は構造を持たない（fragment）。段落解説・キーポイントは付けない（利用者の選択）。
   // 英文のない課題（問いが日本語の指示だけ）は数えない。
   const { WRITING_THEME_EXAMS } = await import('../../src/data/writing.js')
-  const { writingExamReading } = await import('../../src/lib/writingExamReading.js')
+  const { writingExamReading } = await import('../../src/lib/writingExamLayers.js')
   for (const [id, exam] of Object.entries(WRITING_THEME_EXAMS)) {
     const units = writingExamReading(id)
     if (!units.length) continue
