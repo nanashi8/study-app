@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-13T01:15:58.613Z",
+  "auditedAt": "2026-12-13T03:20:24.674Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "a86cc8789b6b31f743076c33dc265da2b7dac850f6bbde42bdb259e9a759a5b8",
+    "sha256": "2eca4a5977e739cd3e87627e292cc82993e0c7c40beb13e3a999c121fff6870b",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -284,6 +284,8 @@
       "tests/dragon-vein.test.mjs",
       "tests/effect-cleanup-refs.test.mjs",
       "tests/english-content-quality.test.mjs",
+      "tests/english-emphasis-wavy-screen.test.mjs",
+      "tests/english-emphasis-wavy.test.mjs",
       "tests/english-font.test.mjs",
       "tests/english-home-order.test.mjs",
       "tests/english-question-formats.test.mjs",

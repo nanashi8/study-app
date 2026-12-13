@@ -38,6 +38,11 @@ node scripts/discourse-marker-review.mjs --sheet <長文の id>
 - 誤りは判定（src/lib/discourse-markers.js）か構造台帳を直す。判定を直したら `node scripts/discourse-marker-review.mjs --check` で目印が変わったほかの長文も出るので、それも読み直す。
 - 読み終えたら `node scripts/discourse-marker-review.mjs --stamp <長文の id>` で記録を押す（docs/audits/discourse-marker-review.json）。
 - 見た目（1色・重ね描き・図形の形・二重下線を文型の線に重ねない）は利用者が決めた形。変えるときは利用者に聞く。
+- 強調表現・筆者の主張の波線（〰{ … } で出る）は自動では決まらない。候補の言い方（must・should・強調構文・do＋動詞・indeed など）に当たった所を
+  `node scripts/english-emphasis-wavy.mjs --list` で全部出し、1か所ずつ文を読んで、scripts/english-emphasis-wavy.mjs の DECISIONS に
+  波（主張が後ろの節だけなら `波:始まりの語`）か付けない理由を書き、`node scripts/english-emphasis-wavy.mjs` で書き直す。
+  引く・引かないの決まりは仕様書 9章（物語・問い・お知らせ・事実の must・ほかの人の考えなどには引かない）。
+  候補の数の固定値（tests/english-emphasis-wavy.test.mjs）は、新しい候補を全部読んでから直す。
 
 ## 4. 新しい種類の長文・読む画面
 

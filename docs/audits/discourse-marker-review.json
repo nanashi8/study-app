@@ -9,9 +9,9 @@
     },
     "br2_antibiotics": {
       "sentences": 15,
-      "hash": "e2226086d879511a",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "d7b226e1b83022fe",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br2_community_bus": {
       "sentences": 17,
@@ -27,9 +27,9 @@
     },
     "br2_false_news": {
       "sentences": 15,
-      "hash": "98f36a3a1e0ec9de",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "de52ba0d90937481",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br2_food_waste": {
       "sentences": 15,
@@ -39,15 +39,15 @@
     },
     "br2_four_day_week": {
       "sentences": 14,
-      "hash": "1f7206ff5407f2dc",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "879c384014c70313",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br2_homework": {
       "sentences": 15,
-      "hash": "aee6d617eed5d934",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "d347d5dc47d0aeb8",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br2_renewable_energy": {
       "sentences": 13,
@@ -105,9 +105,9 @@
     },
     "br3_recycling": {
       "sentences": 12,
-      "hash": "d7f53b80aeebf207",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "b9d250bc90a069cb",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br3_river_clean_up": {
       "sentences": 15,
@@ -117,9 +117,9 @@
     },
     "br3_smartphones": {
       "sentences": 10,
-      "hash": "0a46022bb7bbee13",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "ccbb13258221f882",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br4_autumn_event": {
       "sentences": 11,
@@ -147,9 +147,9 @@
     },
     "br4_helping_home": {
       "sentences": 10,
-      "hash": "acf134f270908b25",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "1e54788da1535dc0",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br4_himeji_trip": {
       "sentences": 9,
@@ -159,9 +159,9 @@
     },
     "br4_my_uncle": {
       "sentences": 7,
-      "hash": "d17f1b908d084f83",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "c6636118ed8f7c0b",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "br4_new_captain": {
       "sentences": 9,
@@ -237,9 +237,9 @@
     },
     "br5_winter": {
       "sentences": 10,
-      "hash": "35b2294cccb980d2",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "3ead323256391f15",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "brp2_bees": {
       "sentences": 16,
@@ -261,9 +261,9 @@
     },
     "brp2_online_classes": {
       "sentences": 15,
-      "hash": "8f96246bb1f09127",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "9336e81e773bc6e7",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "brp2_plastic": {
       "sentences": 16,
@@ -273,9 +273,9 @@
     },
     "brp2_robots": {
       "sentences": 14,
-      "hash": "fb28d1af845eb1e4",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "26e483b2b32a7f06",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "brp2_sleep": {
       "sentences": 14,
@@ -285,9 +285,9 @@
     },
     "brp2_tourism": {
       "sentences": 14,
-      "hash": "04f8630586c94386",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "7c2158d2a9e27b81",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "brp2_washi": {
       "sentences": 14,
@@ -339,27 +339,27 @@
     },
     "p_1_choice_architecture": {
       "sentences": 48,
-      "hash": "407eb6477f5f8415",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "5eff23c47f41c813",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_1_collective_memory": {
       "sentences": 46,
-      "hash": "f79bbedd92cdc607",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "3092d829f9c47a59",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_1_metric_fixation": {
       "sentences": 48,
-      "hash": "82161a410a5f8674",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "853c78af99c7cf08",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_1_synthetic_media_trust": {
       "sentences": 56,
-      "hash": "2700d5f460034e66",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "8db74efb212656f9",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_2_disaster_translators": {
       "sentences": 38,
@@ -381,27 +381,27 @@
     },
     "p_2_online_health_claims": {
       "sentences": 24,
-      "hash": "9dd5980140e0972d",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "632efa213c1b8711",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_2_quiet_technology": {
       "sentences": 22,
-      "hash": "9bafa8a9e1f16aee",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "fed709690179319e",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_2_space_debris": {
       "sentences": 30,
-      "hash": "f64d724c95d01dd6",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "342d2c147766e9b4",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_2_vertical_farming": {
       "sentences": 26,
-      "hash": "096108f2db0c02e2",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "1db7a08e704c544b",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_3_ai_class_rules": {
       "sentences": 25,
@@ -477,51 +477,51 @@
     },
     "p_ext_1000_civic_decisions": {
       "sentences": 60,
-      "hash": "fcefdff003c0ab9a",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "03f1e12fad504f12",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_ext_2000_customs_across_borders": {
       "sentences": 108,
-      "hash": "57c01300ed020650",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "106e4a548dd8147e",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_ext_3000_shared_watershed": {
       "sentences": 160,
-      "hash": "3f56fc9c14f5b3a2",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "e2ed81ba21633359",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_ext_4000_generational_city": {
       "sentences": 200,
-      "hash": "70925b76fd8d6abf",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "836a79b04aa0907e",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre1_ai_and_work": {
       "sentences": 42,
-      "hash": "e43e31fb51b490ea",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "6691ae37cdf3a918",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre1_cashless_inclusion": {
       "sentences": 29,
-      "hash": "98edacb4197497a9",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "da32761a7ed7a300",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre1_dark_sky_policy": {
       "sentences": 35,
-      "hash": "18a69ea94adedf9a",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "d35190fc5540dd7b",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre1_resilient_cities": {
       "sentences": 30,
-      "hash": "f1e343f0191d5222",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "26c2cac71f19ef91",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre2_crowded_town_tourism": {
       "sentences": 24,
@@ -531,9 +531,9 @@
     },
     "p_pre2_later_school_start": {
       "sentences": 20,
-      "hash": "2b184df37f81eb4e",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "864363be0b506fc7",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre2_morning_market": {
       "sentences": 29,
@@ -549,9 +549,9 @@
     },
     "p_pre2_phone_free_focus": {
       "sentences": 24,
-      "hash": "50fee72f1f40c923",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "e7c75cf0f5944ecc",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre2_pond_comeback": {
       "sentences": 25,
@@ -567,9 +567,9 @@
     },
     "p_pre2plus_city_bird_count": {
       "sentences": 22,
-      "hash": "b2e296bac368715a",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "d57f7ea5ceb14624",
+      "reviewed": "2026-12-13",
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "p_pre2plus_clothing_second_life": {
       "sentences": 26,
@@ -615,39 +615,39 @@
     },
     "wt_2_inbound_tourism": {
       "sentences": 27,
-      "hash": "344b7237327d88ab",
+      "hash": "b160ecf756b57274",
       "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_2_slurping_noodles": {
       "sentences": 24,
-      "hash": "e351d237de45bf94",
+      "hash": "06d8cb4a0e908755",
       "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_3_packages": {
       "sentences": 51,
-      "hash": "a35aff9ce7fe8e54",
+      "hash": "5498c2df3d89baeb",
       "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_3_tour_choice": {
       "sentences": 40,
-      "hash": "22d4267c9910504d",
+      "hash": "0ebfe766f964f367",
       "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_3_washi": {
       "sentences": 43,
-      "hash": "e906ec9144742225",
+      "hash": "f519e8f836b154d4",
       "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_4_festival_ad": {
       "sentences": 19,
-      "hash": "20cb3580a117723d",
+      "hash": "f8abbf927231defa",
       "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_4_movies": {
       "sentences": 2,
@@ -675,9 +675,9 @@
     },
     "wt_5_local_food": {
       "sentences": 54,
-      "hash": "edbed4f3abb24f71",
+      "hash": "29d24fc5113a124d",
       "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_pre1_interesting_lesson": {
       "sentences": 6,
@@ -699,15 +699,15 @@
     },
     "wt_pre2_sustainable_travel": {
       "sentences": 38,
-      "hash": "cb541e3bf20fb65c",
+      "hash": "a1d63cfa9e6dc013",
       "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_pre2_technology_japan": {
       "sentences": 19,
-      "hash": "00ea52de0eebaaa9",
+      "hash": "b111c573aec63429",
       "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "note": "2026-12-13 強調表現・筆者の主張の波線を足した（requests/2026-12-13-english-emphasis-wavy.json）。波線の候補を1か所ずつ読み、波線を引いた全文の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     }
   }
 }
