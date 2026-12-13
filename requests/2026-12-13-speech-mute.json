@@ -8,13 +8,13 @@
   "sessions": [
     "4d4c1d90-e226-43bc-b560-19847e989d9f"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "mute-button-top-bar",
       "text": "上部バー（戻る・アプリ名・メニュー）のメニューの左に、ミュートの切り替えボタン（スピーカーの絵・aria-pressed・押すと消音／解除）を置く",
       "population": "上部バーを出す全画面（AppShell の共通の上部バー1か所。上部バーを出さない画面は対象外）",
-      "check": "node --test --test-name-pattern=上部バー tests/speech-mute.test.mjs",
+      "check": "node --test tests/speech-mute.test.mjs",
       "status": "done",
       "progress": "上部バーの1か所（AppShell の共通の上部バー）に置いた。画面で押して消音→「音を出す」・aria-pressed=true を確かめた"
     },
@@ -22,7 +22,7 @@
       "id": "mute-stops-auto-speech",
       "text": "ミュート中は、自動で鳴る読み上げをすべて鳴らさない（英単語・熟語・構文の暗記カードの自動読み上げ、書き取りの出題時の自動再生）",
       "population": "src のうち読み上げを始める全呼び出し（playSpeechItems・speak・speakWith の全か所）を、自動か押した操作かに分け、自動の全経路",
-      "check": "node --test --test-name-pattern=自動 tests/speech-mute.test.mjs",
+      "check": "node --test tests/speech-mute.test.mjs",
       "status": "done",
       "progress": "読み上げを始める全13か所のうち自動の2経路（カード・書き取りの出題時）の2/2でミュートを見る。画面で英検5級の暗記カードを開いて自動の読み上げが0回"
     },
@@ -30,7 +30,7 @@
       "id": "manual-still-plays",
       "text": "ミュート中でも、自分で押した読み上げ（🔊ボタン・再生パネルの再生・長文の読み上げなど）は鳴らす",
       "population": "押した操作で始まる読み上げの全経路（自動でない playSpeechItems の全呼び出し）",
-      "check": "node --test --test-name-pattern=押した tests/speech-mute.test.mjs",
+      "check": "node --test tests/speech-mute.test.mjs",
       "status": "done",
       "progress": "押した操作の11か所の11/11はミュートを見ない。画面でミュート中に🔊を押して both が鳴った"
     },
@@ -38,7 +38,7 @@
       "id": "mute-stops-current",
       "text": "ミュートにした瞬間に読み上げ中の声を止める。下部の再生パネルは閉じない",
       "population": "読み上げ中・一時停止中・止まっている再生パネルの3状態",
-      "check": "node --test --test-name-pattern=止める tests/speech-mute.test.mjs",
+      "check": "node --test tests/speech-mute.test.mjs",
       "status": "done",
       "progress": "読み上げ中・一時停止中・止まっているの3/3状態で、声を止めてパネルは閉じない"
     },
@@ -46,7 +46,7 @@
       "id": "mute-persists-on-device",
       "text": "ミュートの状態を端末に保存し、閉じて開き直しても保つ。学習記録（進捗コード・同期）には載せない",
       "population": "ミュートの2状態（オン・オフ）の保存と読み戻し",
-      "check": "node --test --test-name-pattern=端末 tests/speech-mute.test.mjs",
+      "check": "node --test tests/speech-mute.test.mjs",
       "status": "done",
       "progress": "オン・オフの2/2を保存して読み戻す。画面で読み込み直してもミュートのまま。進捗コードには載せない"
     },
@@ -55,7 +55,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "e12ffbc6 で全教材監査（429テストファイル・check:content・ビルド）を通して main に push し、公開まで通った"
     }
   ]
 }
