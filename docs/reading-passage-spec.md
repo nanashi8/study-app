@@ -302,6 +302,11 @@ node scripts/discourse-marker-review.mjs --sheet <長文の id>
   直訳・キーポイント・熟語・目印の検査と道具は、ここから全件を集める。
 - 6段の部品 `ReadingSteps`・`LayeredReadingText` を使い、`prep`・`check`・`analysisFor`・`literalFor`・`keypointFor`・`phraseAt` を渡す。
   読む画面の一覧は `tests/reading-passage-completeness.test.mjs` の `READERS`。
+- 段の一部だけを使う画面は、`ReadingSteps` に `stepIds` で使う段を並べて渡す（番号は①から振り直す）。
+  英作文のテーマ別の問題文（2026-12-13、`requests/2026-12-13-writing-exam-layers.json`）は ①語句 ②直訳 ③文型 ④和訳 ⑤問題 の5段で、
+  台帳は `src/data/writing-exam-reading/<課題id>.js`（まとまりごとに `en`・`ja`・`lit`・`st`。見出し・時刻などの文でないまとまりは `st` を書かない）、
+  まとまりの切り方は `src/lib/writingExamText.js`。解析つきの全件（`englishReadingTextsWithAnalyses`）にだけ `kind: 'writing'` で入り、
+  文の一覧（`englishReadingSentences`。キーポイント・熟語の台帳が使う）には入れない。段落解説・キーポイント・熟語の当たりは付けない（利用者の選択）。
 
 ### 動く固定値
 

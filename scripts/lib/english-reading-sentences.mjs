@@ -50,5 +50,26 @@ export async function englishReadingTextsWithAnalyses() {
       sentences: literatureSentences(work).map((sentence) => ({ en: sentence.en, ja: sentence.ja, analysis: analyzeLiteratureSentence(sentence) })),
     })
   }
+  // 英作文のテーマ別の問題文（2026-12-13、requests/2026-12-13-writing-exam-layers.json）。①語句 ②直訳 ③文型 ④和訳 ⑤問題の段で読む。
+  // 文でないまとまり（見出し・時刻・表の行）は構造を持たない（fragment）。段落解説・キーポイントは付けない（利用者の選択）。
+  // 英文のない課題（問いが日本語の指示だけ）は数えない。
+  const { WRITING_THEME_EXAMS } = await import('../../src/data/writing.js')
+  const { writingExamReading } = await import('../../src/lib/writingExamReading.js')
+  for (const [id, exam] of Object.entries(WRITING_THEME_EXAMS)) {
+    const units = writingExamReading(id)
+    if (!units.length) continue
+    out.push({
+      id,
+      kind: 'writing',
+      passage: exam,
+      sentences: units.map((unit) => ({
+        en: unit.en,
+        ja: unit.ja,
+        literal: unit.literal,
+        fragment: unit.fragment,
+        analysis: unit.structure ? { structure: unit.structure } : null,
+      })),
+    })
+  }
   return out
 }

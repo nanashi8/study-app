@@ -588,6 +588,126 @@
       "hash": "df94a9868962f54a",
       "reviewed": "2026-12-11",
       "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+    },
+    "wt_1_business_npo": {
+      "sentences": 6,
+      "hash": "93b7f99406f945c3",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_1_challenge_person": {
+      "sentences": 7,
+      "hash": "912d5e36684443cc",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_1_young_politics": {
+      "sentences": 13,
+      "hash": "b107358c42f35811",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_2_better_world": {
+      "sentences": 2,
+      "hash": "5b2f222e85e67a13",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_2_inbound_tourism": {
+      "sentences": 27,
+      "hash": "344b7237327d88ab",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_2_slurping_noodles": {
+      "sentences": 24,
+      "hash": "e351d237de45bf94",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_3_packages": {
+      "sentences": 51,
+      "hash": "a35aff9ce7fe8e54",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_3_tour_choice": {
+      "sentences": 40,
+      "hash": "22d4267c9910504d",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_3_washi": {
+      "sentences": 43,
+      "hash": "e906ec9144742225",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_4_festival_ad": {
+      "sentences": 19,
+      "hash": "20cb3580a117723d",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_4_movies": {
+      "sentences": 2,
+      "hash": "fa03fad2820bfb17",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_4_photo_place": {
+      "sentences": 3,
+      "hash": "04594569275f606f",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_5_best_season": {
+      "sentences": 4,
+      "hash": "f58a77e2f8c7d859",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_5_important_thing": {
+      "sentences": 19,
+      "hash": "75969ea917a80003",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_5_local_food": {
+      "sentences": 54,
+      "hash": "edbed4f3abb24f71",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_pre1_interesting_lesson": {
+      "sentences": 6,
+      "hash": "db80ac8808f072ac",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_pre1_politeness_rule": {
+      "sentences": 7,
+      "hash": "c2b5006d47e3d08a",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_pre2_alcohol_guideline": {
+      "sentences": 24,
+      "hash": "dafcadf464b3e4ca",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_pre2_sustainable_travel": {
+      "sentences": 38,
+      "hash": "cb541e3bf20fb65c",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+    },
+    "wt_pre2_technology_japan": {
+      "sentences": 19,
+      "hash": "00ea52de0eebaaa9",
+      "reviewed": "2026-12-13",
+      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
     }
   }
 }

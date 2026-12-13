@@ -27,17 +27,24 @@ export const READING_TEXT_STEPS = Object.freeze(['words', 'literal', 'svoc', 'ja
 export const isReadingTextStep = (step) => READING_TEXT_STEPS.includes(step)
 
 // 画面の params に置く値を6段のどれかに読みそろえる（戻ってきたときも同じ段で読み続ける）。
-export const readReadingStep = (value, fallback = 'words') => (STEP_IDS.includes(value) ? value : fallback)
+export const readReadingStep = (value, fallback = 'words', ids = STEP_IDS) => (ids.includes(value) ? value : fallback)
 
-export function nextReadingStep(step, direction) {
-  const index = STEP_IDS.indexOf(readReadingStep(step))
+// 段の一部だけを使う画面（英作文の問題文は ①語句 ②直訳 ③文型 ④和訳 ⑤問題。requests/2026-12-13-writing-exam-layers.json）は、
+// 使う段の id を並べて渡す。番号は使う段の順に①から振り直す。
+export const readingStepsOf = (ids = STEP_IDS) => ids.map((id, index) => Object.freeze({
+  ...READING_STEPS.find((item) => item.id === id),
+  number: String.fromCharCode(0x2460 + index),
+}))
+
+export function nextReadingStep(step, direction, ids = STEP_IDS) {
+  const index = ids.indexOf(readReadingStep(step, ids[0], ids))
   const next = direction === 'next' ? index + 1 : direction === 'previous' ? index - 1 : index
-  return STEP_IDS[Math.max(0, Math.min(STEP_IDS.length - 1, next))]
+  return ids[Math.max(0, Math.min(ids.length - 1, next))]
 }
 
 // 画面下部の枠（読み上げ・単語帳と同じ枠。左の縦の切り替えで「段」を選ぶ）に出す、細い2段のコントロール。
 // 下の段に①〜⑥、上の段にその段で使う道具（ないときは出さない）。
-export function ReadingStepBar({ step, onChange, tools = null }) {
+export function ReadingStepBar({ step, onChange, tools = null, steps = READING_STEPS }) {
   return (
     <nav
       className="px-1 pb-1.5 pt-1"
@@ -49,8 +56,8 @@ export function ReadingStepBar({ step, onChange, tools = null }) {
           {tools}
         </div>
       )}
-      <div className="grid grid-cols-6 gap-0.5" role="tablist" aria-label="長文の段を選ぶ">
-        {READING_STEPS.map((item) => (
+      <div className="grid gap-0.5" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} role="tablist" aria-label="長文の段を選ぶ">
+        {steps.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -146,7 +153,8 @@ function topSentence(scroller) {
  * scrollKey … 戻ったときの位置を残す欄の名前（data-return-scroll）
  * scrollRef … 欄の要素を画面へ渡す（読み上げ中の文へ送るときなど）
  */
-export function ReadingSteps({ step, onStepChange, prep, check, renderText, tools = null, toolsFor = null, scrollKey, scrollRef, className }) {
+export function ReadingSteps({ step, onStepChange, prep, check, renderText, tools = null, toolsFor = null, scrollKey, scrollRef, className, stepIds = STEP_IDS }) {
+  const steps = readingStepsOf(stepIds)
   const innerScrollRef = useRef(null)
   const regionRef = useRef(null)
   const [drag, setDrag] = useState(0)
@@ -190,7 +198,7 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
     onDrag: (offset) => setDrag(Math.max(-60, Math.min(60, offset * 0.35))),
     onEnd: (direction) => {
       setDrag(0)
-      const next = nextReadingStep(step, direction)
+      const next = nextReadingStep(step, direction, stepIds)
       if (next !== step) change(next)
     },
   })
@@ -200,7 +208,7 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
   const shownTools = step === 'svoc'
     ? <><DiscourseMarkTools shown={marks} onChange={changeMarks} />{screenTools}</>
     : screenTools
-  const bar = <ReadingStepBar step={step} onChange={change} tools={shownTools} />
+  const bar = <ReadingStepBar step={step} onChange={change} tools={shownTools} steps={steps} />
   // ①〜⑥の切り替えは、画面下部の枠の「段」の欄へ描く（読み上げ中は左の縦の切り替えで「段」と「音声」を選ぶ）。
   // 枠のないサーバー描画（テスト）では、欄の下にそのまま描く。
   const { readingStepsSlot } = useStudyDock()

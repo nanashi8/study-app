@@ -76,6 +76,37 @@ function TapWords({ text, onWord, activeKey, wordStart = 0, activeIndices = null
   })
 }
 
+// 英作文の問題文（requests/2026-12-13-writing-exam-layers.json）は、①語句④和訳で問題冊子の下線の印 [[③|…]] と注の * を
+// そのまま見せる（sentence.display）。印の中と外を分けて押せる語を並べ、語の番号は文の頭から数え続ける。
+const DISPLAY_MARK = /\[\[([^|\]]*)\|([^\]]+)\]\]/gu
+const wordCount = (text) => tokenize(text).filter((token) => token.word).length
+function DisplayTapWords({ text, onWord, activeIndices }) {
+  const parts = []
+  let last = 0
+  let words = 0
+  const plainPart = (body, key) => {
+    const start = words
+    words += wordCount(body)
+    return <TapWords key={key} text={body} onWord={onWord} activeIndices={activeIndices} wordStart={start} />
+  }
+  for (const match of text.matchAll(DISPLAY_MARK)) {
+    if (match.index > last) parts.push(plainPart(text.slice(last, match.index), `t${last}`))
+    const [, label, body] = match
+    const wavy = label === '~'
+    parts.push(
+      <span key={`m${match.index}`} data-writing-exam-mark={label || 'line'}>
+        {label && !wavy && <span className="mr-0.5 font-sans text-[11px] font-bold text-ink/60">{label}</span>}
+        <span className={wavy ? 'underline decoration-wavy decoration-ink/70 underline-offset-4' : 'underline decoration-ink/70 decoration-2 underline-offset-4'}>
+          {plainPart(body, `b${match.index}`)}
+        </span>
+      </span>,
+    )
+    last = match.index + match[0].length
+  }
+  if (last < text.length) parts.push(plainPart(text.slice(last), `t${last}`))
+  return parts
+}
+
 // 語句ごとの直訳。英語の語句の真下に、その語句の訳を置く。
 function LiteralPhrases({ phrases, onWord, activeKey, compact = false }) {
   return (
@@ -187,6 +218,8 @@ function WordCard({ word, onClose, onDetail }) {
  * renderNumber … (item) => 文の番号の表示
  * afterParagraph … (paragraphIndex) => 段落の下に足すもの（段落解説など）
  * phraseAt     … (index, wordIndex) => { id, phrase, meaning, indices } | null（①④で押した語を含む熟語。熟語の意味だけを出す）
+ * paragraphClassName … ①の段落の形（既定は字下げと両端そろえ。会話・広告の行は字下げしない）
+ * spacing      … 段落どうしの間（既定 space-y-8）
  */
 export function LayeredReadingText({
   view,
@@ -201,6 +234,8 @@ export function LayeredReadingText({
   phraseAt = () => null,
   sentenceRef = null,
   className = '',
+  paragraphClassName = null,
+  spacing = null,
 }) {
   const navigate = useStore((state) => state.navigate)
   const recordVocabHistory = useStore((state) => state.recordVocabHistory)
@@ -310,11 +345,19 @@ export function LayeredReadingText({
         <div key={item.index} className={activeClass(item)} {...sentenceAttributes(item)} data-sentence-translation-pair>
           <p className={firstInParagraph ? 'relative indent-[1.5em] text-justify' : 'relative text-justify'} lang="en" data-reading-paragraph-first={firstInParagraph || undefined}>
             {renderNumber?.(item)}
-            <TapWords
-              text={item.sentence.en}
-              onWord={(token, wordIndex) => tapWord(token, item.index, wordIndex)}
-              activeIndices={activeIndicesFor(item.index)}
-            />
+            {item.sentence.display ? (
+              <DisplayTapWords
+                text={item.sentence.display}
+                onWord={(token, wordIndex) => tapWord(token, item.index, wordIndex)}
+                activeIndices={activeIndicesFor(item.index)}
+              />
+            ) : (
+              <TapWords
+                text={item.sentence.en}
+                onWord={(token, wordIndex) => tapWord(token, item.index, wordIndex)}
+                activeIndices={activeIndicesFor(item.index)}
+              />
+            )}
           </p>
           <p
             lang="ja"
@@ -332,19 +375,27 @@ export function LayeredReadingText({
   return (
     <div className={className} data-reading-layered={currentView}>
       <div>
-        <div className="space-y-8 text-lg leading-loose text-ink">
+        <div className={cx(spacing ?? 'space-y-8', 'text-lg leading-loose text-ink')}>
           {paragraphs.map((paragraph, paragraphIndex) => (
             <section key={paragraphIndex} data-reading-paragraph>
               {currentView === 'words' ? (
-                <p className="indent-[1.5em] text-justify" lang="en" data-reading-paragraph-first>
+                <p className={paragraphClassName ?? 'indent-[1.5em] text-justify'} lang="en" data-reading-paragraph-first>
                   {paragraph.map((item) => (
                     <span key={item.index} className={activeClass(item)} {...sentenceAttributes(item)}>
                       {renderNumber?.(item)}
-                      <TapWords
-                        text={item.sentence.en}
-                        onWord={(token, wordIndex) => tapWord(token, item.index, wordIndex)}
-                        activeIndices={activeIndicesFor(item.index)}
-                      />{' '}
+                      {item.sentence.display ? (
+                        <DisplayTapWords
+                          text={item.sentence.display}
+                          onWord={(token, wordIndex) => tapWord(token, item.index, wordIndex)}
+                          activeIndices={activeIndicesFor(item.index)}
+                        />
+                      ) : (
+                        <TapWords
+                          text={item.sentence.en}
+                          onWord={(token, wordIndex) => tapWord(token, item.index, wordIndex)}
+                          activeIndices={activeIndicesFor(item.index)}
+                        />
+                      )}{' '}
                     </span>
                   ))}
                 </p>
