@@ -7,6 +7,7 @@ import {
   Bookmark,
   Refresh,
 } from './Icons.jsx'
+import { CompletionSound } from './CompletionSound.jsx'
 
 // 暗記を終えたときの共通の結果画面。英単語・熟語・語源・古典・漢文のどの教材でも、
 // 同じ順番で「今日の成果 → 次にすること → このあとの復習予定 → 今回学んだ項目」を見せる。
@@ -67,6 +68,7 @@ export function StudyCompletionReport({
       aria-label={`${contentLabel}の学習結果`}
       data-study-completion-report={contentId}
     >
+      <CompletionSound />
       <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-6">
         <div className="mx-auto w-full max-w-xl space-y-3">
           <header

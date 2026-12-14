@@ -24,6 +24,8 @@ import {
   Eye,
   Refresh,
 } from '../components/Icons.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 export function WritingGrammarReviewScreen() {
   const navigate = useStore((s) => s.navigate)
@@ -104,6 +106,7 @@ export function WritingGrammarReviewScreen() {
   if (finished) {
     return (
       <div className="relative flex min-h-full flex-col bg-gradient-to-b from-violet-700 to-brand-900 px-5 pb-10 pt-8 text-white">
+        <CompletionSound />
         <div className="absolute right-3 top-3">
           <SpeechSettingsButton compact inverse />
         </div>
@@ -150,6 +153,7 @@ export function WritingGrammarReviewScreen() {
     if (recordedAnswer !== null) {
       if (!reselectable) return
       // 前へ戻って選び直したときは、このカードの最初の答えを置き換える（記録も集計も二重に数えない）。
+      playResultSound(result)
       receipts.set(index, reviseReview(receipts.get(index), result))
       setResults((current) => ({
         remembered: Math.max(0, current.remembered + (result === 'remembered' ? 1 : -1)),
@@ -158,6 +162,7 @@ export function WritingGrammarReviewScreen() {
       setRecordedAnswer(result)
       return
     }
+    playResultSound(result)
     receipts.set(index, review(item.id, result, 'grammar'))
     setResults((current) => ({
       ...current,

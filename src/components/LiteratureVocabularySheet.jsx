@@ -6,6 +6,7 @@ import { RevealAnswersToggle } from './RevealAnswers.jsx'
 import { StudyAnswerListButton, useStudyAnswerLog } from './CardStudyControls.jsx'
 import { Button, Chip, ProgressBar, cx } from './ui.jsx'
 import { Book, Check, Search } from './Icons.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
 
 const FILTERS = Object.freeze([
   { id: 'all', label: 'すべて' },
@@ -120,6 +121,7 @@ export function LiteratureVocabularySheet({
     if (!entry) return
     const result = rememberedNow ? 'remembered' : 'forgot'
     answerLog.record(entry, rememberedNow)
+    playResultSound(result)
     if (entry.reviewDomain === 'koten') reviewKoten(entry.id, result)
     else if (entry.reviewDomain === 'kanbun') reviewKanbun('vocab', entry.id, result)
     else review(entry.id, result, entry.reviewSkill)

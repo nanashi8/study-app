@@ -42,6 +42,7 @@ import {
   swipeStyle,
 } from './VocabularyHistoryRow.jsx'
 import { LoadMoreButton } from './LoadMoreButton.jsx'
+import { playMarkSound } from '../lib/soundEffects.js'
 
 const CATALOG_PAGE_SIZE = 80
 
@@ -371,6 +372,7 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
         ? recordActivityMeta.leftLabel
         : recordActivityMeta.rightLabel
       if (!reviewLearningContent(content.id, row.id, result)) return
+      playMarkSound(result)
       setDismissedReviewByActivity((current) => {
         const next = new Set(current[recordActivity])
         next.add(row.id)

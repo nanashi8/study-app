@@ -30,6 +30,8 @@ import {
   useIndexedSessionState,
   useRevisitedAnswer,
 } from '../components/QuestionSessionControls.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 function shuffle(arr) {
   const a = [...arr]
@@ -125,6 +127,7 @@ export function KotenQuizScreen() {
     const pct = Math.round((correctCount / total) * 100)
     return (
       <div className="flex h-full flex-col items-center justify-center gap-5 p-8 text-center">
+        <CompletionSound />
         <div className="text-6xl">{pct >= 80 ? '🏆' : pct >= 50 ? '👏' : '📚'}</div>
         <div>
           <p className="font-display text-2xl font-extrabold text-ink">{correctCount} / {total} 正解</p>
@@ -155,12 +158,14 @@ export function KotenQuizScreen() {
     const result = resultOf(optId)
     if (answered) {
       // 前へ戻って選び直したときは、この問題の最初の答えを置き換える（正解数も記録も二重に数えない）。
+      playResultSound(result)
       receipts.set(i, reviseReview(receipts.get(i), result))
       setCorrectCount((n) => n + (result === 'correct') - (resultOf(selected) === 'correct'))
       setSelected(optId)
       return
     }
     setSelected(optId)
+    playResultSound(result)
     receipts.set(i, reviewKoten(word.id, result))
     if (result === 'correct') {
       setCorrectCount((n) => n + 1)

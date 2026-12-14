@@ -38,6 +38,7 @@ import {
   useRevisitedAnswer,
   useUnfinishedSessionRecord,
 } from '../components/QuestionSessionControls.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
 
 // 長文の準備で足す固有表現は、暗記カードと同じく「表現」と呼ぶ。
 const itemKind = (item) =>
@@ -198,12 +199,14 @@ function PhraseQuizMeaningScreen() {
     const answer = resultOf(optionId)
     if (answered) {
       // 前へ戻って選び直したときは、この問題の最初の答えを置き換える（正解数も記録も二重に数えない）。
+      playResultSound(answer)
       receipts.set(index, reviseReview(receipts.get(index), answer))
       reviseQuizTally(results.current, item.id, resultOf(selected), answer, answerLogPositions.current[index])
       setSelected(optionId)
       return
     }
     setSelected(optionId)
+    playResultSound(answer)
     receipts.set(index, review(item.id, answer, 'usage'))
     results.current[answer] += 1
     if (answer === 'correct') {

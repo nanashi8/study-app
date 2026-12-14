@@ -40,6 +40,7 @@ import {
   useRevisitedAnswer,
   useUnfinishedSessionRecord,
 } from '../components/QuestionSessionControls.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
 
 // 空所 ___ を下線つきの空欄として表示。
 function renderQuestion(q) {
@@ -187,6 +188,7 @@ export function GrammarQuizScreen() {
       }
       if (opt === selected) return
       // 前へ戻って選び直したときは、この問題の最初の答えを置き換える（正解数も記録も二重に数えない）。
+      playResultSound(answer)
       receipts.set(i, reviseReview(receipts.get(i), answer))
       reviseQuizTally(results.current, item.id, resultOf(selected), answer)
       if (diagnostic) recordDiagnosticAnswer(item.id, answer === 'correct')
@@ -194,6 +196,7 @@ export function GrammarQuizScreen() {
       return
     }
     setSelected(opt)
+    playResultSound(answer)
     receipts.set(i, review(item.id, answer, 'grammar'))
     if (diagnostic) recordDiagnosticAnswer(item.id, answer === 'correct')
     results.current[answer]++

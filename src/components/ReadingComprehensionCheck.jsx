@@ -15,6 +15,7 @@ import { WordOrderExercise } from './WordOrderExercise.jsx'
 import { isAcceptedAnswer, wordOrderExerciseProps } from '../data/word-order-alternatives.js'
 import { Button, Card, cx } from './ui.jsx'
 import { Refresh } from './Icons.jsx'
+import { playAnswerSound, playCompleteSoon } from '../lib/soundEffects.js'
 
 const draftKey = (passageId) => `study-app:reading-check:v2:${passageId}`
 
@@ -72,6 +73,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
   useEffect(() => {
     if (!checked || recorded.current) return
     recorded.current = true
+    playCompleteSoon()
     markReadingDone(passageId)
     recordContentQuizResult('reading', passageId, correct, questions.length)
     recordSkillResult('reading', correct, questions.length)
@@ -80,11 +82,13 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
   const choose = (questionIndex, choice) => {
     if (graded(questionIndex)) return
     setAnswers((current) => ({ ...current, [questionIndex]: choice }))
+    playAnswerSound(isAcceptedAnswer(questions[questionIndex].id, questions[questionIndex].answer, choice))
   }
 
   const arrange = (questionIndex, text, status) => {
     if (graded(questionIndex) || !status.complete) return
     setAnswers((current) => ({ ...current, [questionIndex]: text }))
+    playAnswerSound(isAcceptedAnswer(questions[questionIndex].id, questions[questionIndex].answer, text))
   }
 
   const retry = () => {

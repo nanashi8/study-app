@@ -29,6 +29,7 @@ import { registerGendaiMarks } from '../lib/studyDock.js'
 import { ReadingStepTool } from '../components/ReadingSteps.jsx'
 import { useStudyDock } from '../components/WordBookSlot.jsx'
 import { GENDAI_COLOR } from './GendaiHome.jsx'
+import { playAnswerSound, playCompleteSoon } from '../lib/soundEffects.js'
 
 const PARAGRAPH_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳']
 const draftKey = (passageId) => `study-app:gendai:v2:${passageId}`
@@ -499,6 +500,9 @@ function GendaiLesson({ passageId }) {
     const key = gendaiLessonKey(lesson)
     if (answers[key] != null || value == null) return
     setAnswers((current) => ({ ...current, [key]: value }))
+    playAnswerSound(gendaiIsCorrect(lesson, value))
+    // 最後の問題に答えたら、続けて完了の音。
+    if (lessons.every((item) => item === lesson || answers[gendaiLessonKey(item)] != null)) playCompleteSoon()
     recordContentQuizResult(GENDAI_QUIZ_DOMAIN, gendaiQuestionId(passage, lesson), gendaiIsCorrect(lesson, value) ? 1 : 0, 1)
   }
 

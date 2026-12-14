@@ -46,6 +46,7 @@ import {
   Check,
   SpeakerWave,
 } from '../components/Icons.jsx'
+import { playAnswerSound, playSound } from '../lib/soundEffects.js'
 
 const NARRATION_PAUSE_MS = {
   original: 260,
@@ -319,6 +320,9 @@ export function LiteratureReaderScreen() {
   }
 
   const answerQuestion = (questionId, choiceIndex) => {
+    if (questionAnswers[questionId] != null) return
+    const question = readingQuestions.find((item) => item.id === questionId)
+    if (question) playAnswerSound(choiceIndex === question.answer)
     setQuestionAnswers((answers) => (
       answers[questionId] == null
         ? { ...answers, [questionId]: choiceIndex }
@@ -327,6 +331,7 @@ export function LiteratureReaderScreen() {
   }
 
   const completeWork = () => {
+    playSound('complete')
     if (isEnglish && allQuestionsAnswered && readingQuestions.length) {
       recordContentQuizResult(
         'literature',

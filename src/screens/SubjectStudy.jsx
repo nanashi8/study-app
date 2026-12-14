@@ -34,6 +34,8 @@ import {
   useIndexedSessionState,
   useRevisitedAnswer,
 } from '../components/QuestionSessionControls.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 // 社会・理科の重要語句の暗記カード。表は語句、裏は意味と解説（用語集の程度の説明）。
 // 出題順は全教材共通の決まり（lib/studyOrder.js）で、出題バランス（画面下部の「出題」）を当てる。
@@ -167,11 +169,13 @@ function SubjectStudyScreen({ subject }) {
     const result = ok ? 'remembered' : 'forgot'
     if (recordedAnswer !== null) {
       if (!reselectable) return
+      playResultSound(result)
       receipts.set(index, reviseReview(receipts.get(index), result))
       setRecordedAnswer(ok)
       answerLog.record(term, ok)
       return
     }
+    playResultSound(result)
     receipts.set(index, reviewTerm(subject, term.id, result))
     answerLog.record(term, ok)
     const nextAnswers = { ...recordedAnswers, [index]: ok }
@@ -189,6 +193,7 @@ function SubjectStudyScreen({ subject }) {
   if (done) {
     return (
       <div className="flex h-full flex-col bg-slate-50">
+        <CompletionSound />
         <StudyCompletionReport
           report={completionReport()}
           contentId={meta.termDomain}

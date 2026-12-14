@@ -149,6 +149,7 @@ test('並べる画面は、別解を部品と正誤の判定へ渡す', () => {
 
   const part = readSource('../src/components/WordOrderExercise.jsx')
   assert.match(part, /isWritingTokenOrderCorrect\(tokens, targetText, alternatives\)/)
-  assert.equal((part.match(/writingTokenPositionResults\([^)]*, alternatives\)/g) ?? []).length, 2)
+  // 表示・報告の2つと、置いた1語の正誤で効果音を鳴らす1つ（2026-12-15、requests/2026-12-15-sound-effects.json）。
+  assert.equal((part.match(/writingTokenPositionResults\([^)]*, alternatives\)/g) ?? []).length, 3)
   assert.match(part, /この語順でも正解/)
 })

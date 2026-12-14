@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useStore } from '../store/useStore.js'
 import { appHomeForScreen, isAppHomeScreen, upperHomeForScreen } from '../lib/appHome.js'
 import { applyRequestedScreenPlace, noteScreenTap } from '../lib/screenScroll.js'
@@ -13,7 +13,7 @@ import {
 } from '../lib/catalogMemory.js'
 import { IconButton, cx } from './ui.jsx'
 import { ChevronLeft, Menu, SpeakerMuted, SpeakerWave } from './Icons.jsx'
-import { isSpeechMuted, loadSpeechMute, subscribeSpeechMute, toggleSpeechMuted } from '../lib/speechMute.js'
+import { SOUND_KINDS, getSoundSettings, loadSpeechMute, setAllSoundOff, subscribeSpeechMute, toggleSoundOff } from '../lib/speechMute.js'
 import { GlobalSpeechConsole } from './SpeechConsole.jsx'
 import { SaveFailureNotice } from './SaveFailureNotice.jsx'
 
@@ -225,32 +225,109 @@ export function AppShell({ children, showGlobalMenu = true }) {
   )
 }
 
-const mutedOnServer = () => false
+const soundsOnServer = () => NO_SOUND_OFF
+const NO_SOUND_OFF = Object.freeze(Object.fromEntries(SOUND_KINDS.map((kind) => [kind.id, false])))
 
 // 上部バーのミュートは、学習の記録とは別に端末から読み戻す（起動時に1回）。
 // ストア（useStore.js）で読むと、読み上げの部品まで読み込まれ、window の無いテストで止まる。
 if (typeof window !== 'undefined') loadSpeechMute()
 
-// 上部バーのミュート。押すたびに消音と解除を切り替える。
-// 消音の間は自動で鳴る読み上げを止め、自分で押した読み上げ（🔊・再生パネル）は鳴らす（lib/speechMute.js）。
+// 上部バーのミュート。押すと音の種類ごとの切り替え（自動の読み上げ・正解／不正解・暗記カード・完了）の欄が開く。
+// 自動の読み上げをオフにしても、自分で押した読み上げ（🔊・再生パネル）は鳴らす（lib/speechMute.js）。
+// 効果音は lib/soundEffects.js が種類ごとの切り替えを見て鳴らす。全部オフのときだけボタンを消音の印にする。
 function SpeechMuteButton({ disabled }) {
-  const muted = useSyncExternalStore(subscribeSpeechMute, isSpeechMuted, mutedOnServer)
-  const Icon = muted ? SpeakerMuted : SpeakerWave
+  const settings = useSyncExternalStore(subscribeSpeechMute, getSoundSettings, soundsOnServer)
+  const [open, setOpen] = useState(false)
+  const allOff = SOUND_KINDS.every((kind) => settings[kind.id])
+  const anyOff = SOUND_KINDS.some((kind) => settings[kind.id])
+  const Icon = allOff ? SpeakerMuted : SpeakerWave
+  useEffect(() => {
+    if (disabled) setOpen(false)
+  }, [disabled])
   return (
-    <button
-      type="button"
-      onClick={toggleSpeechMuted}
-      disabled={disabled}
-      aria-label={muted ? '音を出す' : '音を消す'}
-      aria-pressed={muted}
-      data-speech-mute-button
-      className={cx(
-        'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full active:bg-brand-50 disabled:text-brand-300 disabled:active:bg-transparent',
-        muted ? 'text-rose-600' : 'text-brand-700',
+    <div className="relative shrink-0">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        disabled={disabled}
+        aria-label="音の切り替え"
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        data-speech-mute-button
+        data-sound-state={allOff ? 'all-off' : anyOff ? 'some-off' : 'all-on'}
+        className={cx(
+          'relative inline-flex h-11 w-11 items-center justify-center rounded-full active:bg-brand-50 disabled:text-brand-300 disabled:active:bg-transparent',
+          allOff ? 'text-rose-600' : 'text-brand-700',
+        )}
+      >
+        <Icon size={20} />
+        {anyOff && !allOff && (
+          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500" aria-hidden="true" />
+        )}
+      </button>
+      {open && (
+        <>
+          <button
+            type="button"
+            aria-label="音の切り替えを閉じる"
+            className="fixed inset-0 z-40 cursor-default"
+            onClick={() => setOpen(false)}
+            data-sound-panel-backdrop
+          />
+          <div
+            role="dialog"
+            aria-label="音の切り替え"
+            data-sound-panel
+            className="absolute right-0 top-full z-50 mt-1 w-64 rounded-2xl border border-brand-100 bg-white p-2 shadow-lg"
+          >
+            <ul className="space-y-1">
+              {SOUND_KINDS.map((kind) => {
+                const on = !settings[kind.id]
+                return (
+                  <li key={kind.id}>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={on}
+                      onClick={() => toggleSoundOff(kind.id)}
+                      data-sound-kind={kind.id}
+                      className="flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left active:bg-brand-50"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-extrabold text-ink">{kind.label}</span>
+                        <span className="block text-[11px] text-ink/60">{kind.note}</span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={cx(
+                          'relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors',
+                          on ? 'bg-brand-500' : 'bg-ink/20',
+                        )}
+                      >
+                        <span
+                          className={cx(
+                            'absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform',
+                            on ? 'translate-x-5' : 'translate-x-0.5',
+                          )}
+                        />
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+            <button
+              type="button"
+              onClick={() => setAllSoundOff(!allOff)}
+              data-sound-all
+              className="mt-1 w-full rounded-xl px-2 py-2 text-sm font-extrabold text-brand-700 active:bg-brand-50"
+            >
+              {allOff ? 'すべて鳴らす' : 'すべて消す'}
+            </button>
+          </div>
+        </>
       )}
-    >
-      <Icon size={20} />
-    </button>
+    </div>
   )
 }
 

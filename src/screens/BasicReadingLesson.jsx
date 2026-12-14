@@ -31,6 +31,7 @@ import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, Chip, IconButton, cx } from '../components/ui.jsx'
 import { ArrowRight, BookOpen, Close, Refresh, SpeakerWave } from '../components/Icons.jsx'
+import { playAnswerSound, playCompleteSoon } from '../lib/soundEffects.js'
 
 const draftKey = (passageId) => `study-app:basic-reading:v1:${passageId}`
 
@@ -218,11 +219,14 @@ function BasicReadingLesson({ passageId, defaultStep }) {
   const choose = (rule, value) => {
     if (checked || answers[rule] != null) return
     setAnswers((current) => ({ ...current, [rule]: value }))
+    const lesson = lessons.find((item) => item.rule === rule)
+    if (lesson) playAnswerSound(value === lesson.choices[lesson.answer][0])
   }
 
   const check = () => {
     if (!answeredAll) return
     setChecked(true)
+    playCompleteSoon()
     markReadingDone(passage.id)
     for (const lesson of lessons) {
       const correct = answers[lesson.rule] === lesson.choices[lesson.answer][0]
