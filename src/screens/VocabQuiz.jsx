@@ -33,6 +33,8 @@ import { Button } from '../components/ui.jsx'
 import { Close, Check, ArrowRight } from '../components/Icons.jsx'
 import { cx } from '../components/ui.jsx'
 import { UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
+import { WordSentenceQuestion } from '../components/WordSentenceQuestion.jsx'
+import { pickWordSentence, sentenceDue } from '../lib/wordSentences.js'
 import { isDragonVeinSource } from '../lib/dragonVein.js'
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
 import { useStudyMixRebuild } from '../components/StudyMix.jsx'
@@ -165,6 +167,12 @@ function VocabQuizMeaningScreen() {
   )
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
+  // 何問かに1問差し込む「5語を含む短い英文」の問題（2026-12-14 利用者の依頼）。龍脈の解読には差し込まない。
+  // 答えた数が区切りに来たら、次へ進む前に、直前の語を多く含む英文を出す。5語の結果は意味のテストの記録へ。
+  const [sentenceQuestion, setSentenceQuestion] = useState(null)
+  const answeredWordOrder = useRef([])
+  const usedSentenceIds = useRef(new Set())
+  const sentencePending = useRef(false)
   const results = useRef(
     restore
       ? {
@@ -288,15 +296,30 @@ function VocabQuizMeaningScreen() {
     }
     answerLogPositions.current[index] = results.current.answerLog.length
     results.current.answerLog.push(answer)
+    answeredWordOrder.current.push(word.id)
+    if (!isDragonVein && sentenceDue(answeredWordOrder.current.length)) sentencePending.current = true
   }
 
   // 次へ。答える前はスキップ（記録しない）。答えていない問題が残っていなければ結果へ。
-  const next = () => {
+  const advance = () => {
     if (forwardIndex === null) {
       if (answered) finish()
       return
     }
     setIndex(forwardIndex)
+  }
+  const next = () => {
+    // 区切りに来ていて、まだ問題が残っていれば、先に英文の問題を出す。
+    if (answered && sentencePending.current && forwardIndex !== null) {
+      sentencePending.current = false
+      const sentence = pickWordSentence([...answeredWordOrder.current].reverse().slice(0, 5), usedSentenceIds.current)
+      if (sentence) {
+        usedSentenceIds.current.add(sentence.id)
+        setSentenceQuestion(sentence)
+        return
+      }
+    }
+    advance()
   }
   const previous = () => setIndex((current) => Math.max(0, current - 1))
   swipe.current = { next, previous }
@@ -334,6 +357,23 @@ function VocabQuizMeaningScreen() {
     : selected === UNKNOWN_CHOICE_ID
       ? '未解読として記録。意味と語源を確かめよう'
       : '組み合わせが合わない。意味と語源を見直そう'
+
+  if (sentenceQuestion) {
+    return (
+      <div className="flex h-full flex-col overflow-y-auto px-4 py-4" data-vocab-quiz-sentence>
+        <WordSentenceQuestion
+          key={sentenceQuestion.id}
+          sentence={sentenceQuestion}
+          mode="meaning"
+          onComplete={(answers) => answers.forEach(({ wordId, result }) => review(wordId, result, 'vocab'))}
+          onContinue={() => {
+            setSentenceQuestion(null)
+            advance()
+          }}
+        />
+      </div>
+    )
+  }
 
   return (
     <div className={cx('flex h-full flex-col', isDragonVein && 'dragon-vein-quiz-screen')}>
