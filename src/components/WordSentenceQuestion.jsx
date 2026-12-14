@@ -9,7 +9,7 @@ import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
 //   meaning  … 5語の下の空所に、5枚の意味のタイル（その文の5語の文中の意味）を入れる。
 //   spelling … 空所5つの英文と和訳を見て、5枚の英単語のタイル（英文の形のまま）を空所に入れる。
 // 意味・スペルは、語（空所）を押してからタイルを入れる。押さなければ左から順。
-// まちがえたタイルは揺れて、その語は不正解（wrong）。わからないで開いた語は unknown。
+// まちがえたタイルは揺れて、その語は不正解（wrong）。わからないを押すと、答えている語だけ答えを開いて unknown（最後の1語でも同じ）。
 // 全部決まったら onComplete([{ wordId, result }])、「次へ」で onContinue。
 
 const shuffled = (list) => {
@@ -68,19 +68,18 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
     if (Object.keys(nextFilled).length === targets.length) complete(nextResults)
   }
 
+  // わからない：答えている語（押した語、なければ左から最初の空き）だけ答えを開いて unknown にする。
+  // 残りの語は続けて答える。最後の1語でも、タイルを入れずに押せば unknown（1枚残りで正解にしない）。
+  // 先にまちがえていた語は wrong のまま。
   const giveUp = () => {
-    if (done) return
-    const nextFilled = { ...filled }
-    const nextResults = { ...results }
-    targets.forEach((_, index) => {
-      if (nextFilled[index] === undefined) {
-        nextFilled[index] = index
-        nextResults[index] = nextResults[index] ?? 'unknown'
-      }
-    })
+    if (done || current < 0) return
+    const nextFilled = { ...filled, [current]: current }
+    const nextResults = { ...results, [current]: results[current] ?? 'unknown' }
     setFilled(nextFilled)
     setResults(nextResults)
-    complete(nextResults)
+    setSelected(null)
+    setShake(null)
+    if (Object.keys(nextFilled).length === targets.length) complete(nextResults)
   }
 
   const choose = (index) => {
@@ -252,7 +251,7 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
               )
             })}
           </div>
-          <UnknownChoiceButton onClick={giveUp} label="わからない（残りの答えを見る）" className="mt-3" />
+          <UnknownChoiceButton onClick={giveUp} label="わからない（この語の答えを見る）" className="mt-3" />
         </>
       )}
 
