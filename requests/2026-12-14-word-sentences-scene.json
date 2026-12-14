@@ -8,7 +8,7 @@
   "sessions": [
     "8043ed60-11f0-433b-a9c0-073952e6f5b0"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "scene-rewrite-all",
@@ -39,7 +39,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "全教材監査を通して b6f0381b を main に push し、公開の処理の終わりまで確かめた（✅ 公開まで通った）"
     }
   ]
 }
