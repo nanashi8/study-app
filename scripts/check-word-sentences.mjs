@@ -25,8 +25,11 @@ function formMatches(word, form) {
 }
 
 // 読んだ記録：英文・和訳・5語（形・id・文中の意味）の指紋。文を変えたら記録と合わなくなる。
+// READ_PASS は読んだ回の印。2026-12-14 依頼 word-sentences-scene で「1つの場面として筋が通るか」を読む回に
+// 変えたので、前の回の記録は使えない（全文を読み直して押し直す）。
+export const READ_PASS = 'scene-2026-12-14'
 export const fingerprint = (sentence) => createHash('sha256')
-  .update(JSON.stringify([sentence.en, sentence.ja, sentence.targets.map((t) => [t.form, t.wordId, t.gloss])]))
+  .update(JSON.stringify([READ_PASS, sentence.en, sentence.ja, sentence.targets.map((t) => [t.form, t.wordId, t.gloss])]))
   .digest('hex').slice(0, 16)
 const readReviewed = () => (existsSync(REVIEW_PATH) ? JSON.parse(readFileSync(REVIEW_PATH, 'utf8')) : {})
 

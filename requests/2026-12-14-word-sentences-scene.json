@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-14-word-sentences-scene",
+  "title": "5語を含む英文を、5語のまま1つの場面として筋の通る文に全部書き直す",
+  "asked": [
+    "もう少し分かりやすい文章にならないか？入試英語と比べてはそこまで難しいわけではないか？",
+    "（A 2文に分ける／B 5語のまま場面から書き直す／C 3語に減らす への答え）B"
+  ],
+  "sessions": [
+    "8043ed60-11f0-433b-a9c0-073952e6f5b0"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "scene-rewrite-all",
+      "text": "5語を含む英文を全部、1文・5語のまま、1つの場面として筋の通る文に書き直す。筋が通るように同じ級の中で5語の組み合わせを組み直してよい。今の文で筋が通るものは読んだうえで残す。全文を1文ずつ読み、この書き直しの記録（指紋に書き直しの回の印を入れ、前の記録は使えない）を押す",
+      "population": "5語を含む英文の全文（全7級。書き直す前は1,963文）",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done",
+      "progress": "全7級1,905文を書き直して読んだ（書き直す前は1,963文）。3級〜1級は5語を場面ごとに組み直して全文を新しく書き、4級も全文を書き直した（182→143文）。5級は238文を読んで、5語を並べただけの6文を書き直し、残り232文は筋が通っていたので残した。読んだ記録は READ_PASS（scene-2026-12-14）入りの指紋で全1,905文に押し直した（docs/audits/word-sentences-reviewed.json）。和訳の新しい漢字語157件を読み、常用外の字の3語（寓意・毅然・呆然）は書き直した"
+    },
+    {
+      "id": "cover-all-words",
+      "text": "組み直したあとも、全見出し語がどれかの英文の5語に入り、形・級・文中の意味・18語以内の決まりを守る",
+      "population": "英単語の全見出し語 8,929語",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done",
+      "progress": "8,929語中8,929語が1,905文のどれかの5語に入った（5級238・4級143・3級199・準2級266・2級381・準1級482・1級196文）。端で同じ語を重ねたのは4級2語・3級3語・2級3語・1級2語・準1級4語。形・級・文中の意味・18語以内はすべて満たす"
+    },
+    {
+      "id": "screens-still-work",
+      "text": "書き直した英文で、暗記・意味・スペルの英文の問題と、暗記の保存のテストがそのまま動く",
+      "population": "英文の問題を差し込む3画面（VocabStudy・VocabQuiz・SpellingQuiz）",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done",
+      "progress": "暗記・意味・スペルの画面テスト（tests/word-sentence-questions.test.mjs 7件）が通った。暗記の保存のテストは公開の全教材監査で流す"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
