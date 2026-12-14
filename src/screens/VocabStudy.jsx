@@ -37,6 +37,8 @@ import {
   ringRemaining,
 } from '../lib/studyRing.js'
 import { useWordBookSlot, wordBookSlotLabel } from '../components/WordBookSlot.jsx'
+import { WordSentenceQuestion } from '../components/WordSentenceQuestion.jsx'
+import { pickWordSentence, sentenceDue } from '../lib/wordSentences.js'
 import { wordBookRef } from '../lib/wordBooks.js'
 import {
   nextUnansweredSessionIndex,
@@ -113,6 +115,11 @@ export function VocabStudyScreen() {
   ))
   const [i, setI] = useState(restore?.i ?? 0)
   const [flipped, setFlipped] = useState(restore?.flipped ?? revealAll)
+  // 何枚かに1回差し込む「5語を含む短い英文」の確認（2026-12-14 利用者の依頼）。
+  // 直前に答えた語を多く含む英文を出し、5語それぞれの覚えた／まだを暗記の記録に入れる。
+  const [sentenceQuestion, setSentenceQuestion] = useState(null)
+  const answeredWordOrder = useRef([])
+  const usedSentenceIds = useRef(new Set())
   // 直前に「まだ」「覚えた」を押したカードの番号。押したカードは輪から抜けるので、
   // 押し間違えたときだけここへ戻って選び直す。
   const [lastAnswered, setLastAnswered] = useState(null)
@@ -289,8 +296,21 @@ export function VocabStudyScreen() {
     const nextAnswers = { ...recordedAnswers, [i]: remembered }
     setRecordedAnswer(remembered)
     setLastAnswered(i)
+    answeredWordOrder.current.push(word.id)
     if (Object.keys(nextAnswers).length >= deck.length) finish(nextAnswers)
-    else moveToCard(nextUnansweredSessionIndex(i, deck.length, nextAnswers), nextAnswers)
+    else {
+      const nextIndex = nextUnansweredSessionIndex(i, deck.length, nextAnswers)
+      const sentence = sentenceDue(Object.keys(nextAnswers).length)
+        ? pickWordSentence([...answeredWordOrder.current].reverse().slice(0, 5), usedSentenceIds.current)
+        : null
+      if (sentence) {
+        // 英文の確認を先に出し、「次へ」で次のカードへ移る（次のカードの読み上げを英文の上で始めない）。
+        usedSentenceIds.current.add(sentence.id)
+        setSentenceQuestion({ sentence, resume: () => moveToCard(nextIndex, nextAnswers) })
+      } else {
+        moveToCard(nextIndex, nextAnswers)
+      }
+    }
   }
 
   const moveToCard = (nextIndex, answers = recordedAnswers) => {
@@ -320,6 +340,23 @@ export function VocabStudyScreen() {
     navigate(screen, referenceParams)
   }
   const openRelatedWord = (id) => saveBeforeReference('wordDetail', { id })
+
+  if (sentenceQuestion) {
+    return (
+      <div className="flex h-full flex-col overflow-y-auto px-4 py-4" data-vocab-study-sentence>
+        <WordSentenceQuestion
+          key={sentenceQuestion.sentence.id}
+          sentence={sentenceQuestion.sentence}
+          mode="study"
+          onComplete={(answers) => answers.forEach(({ wordId, result }) => review(wordId, result, 'vocab'))}
+          onContinue={() => {
+            sentenceQuestion.resume()
+            setSentenceQuestion(null)
+          }}
+        />
+      </div>
+    )
+  }
 
   return (
     <div className="flex h-full flex-col">

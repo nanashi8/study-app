@@ -1,0 +1,289 @@
+import { useMemo, useState } from 'react'
+import { sentenceParts } from '../lib/wordSentences.js'
+import { getWord } from '../data/vocab.js'
+import { Button, cx } from './ui.jsx'
+import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
+
+// 英単語の暗記・意味・スペルに何問かに1問差し込む「5語を含む短い英文」の問題（2026-12-14 利用者の依頼）。
+//   study    … 5語を押すとその語の下に英文の中での意味が出る。5語とも開くと和訳。語ごとに覚えた／まだ。
+//   meaning  … 5語の下の空所に、5枚の意味のタイル（その文の5語の文中の意味）を入れる。
+//   spelling … 空所5つの英文と和訳を見て、5枚の英単語のタイル（英文の形のまま）を空所に入れる。
+// 意味・スペルは、語（空所）を押してからタイルを入れる。押さなければ左から順。
+// まちがえたタイルは揺れて、その語は不正解（wrong）。わからないで開いた語は unknown。
+// 全部決まったら onComplete([{ wordId, result }])、「次へ」で onContinue。
+
+const shuffled = (list) => {
+  const copy = [...list]
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1))
+    ;[copy[index], copy[swap]] = [copy[swap], copy[index]]
+  }
+  return copy
+}
+
+const RESULT_LABEL = {
+  correct: '正解',
+  wrong: 'まちがえた',
+  unknown: 'わからない',
+  remembered: '覚えた',
+  forgot: 'まだ',
+}
+
+export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue }) {
+  const parts = useMemo(() => sentenceParts(sentence), [sentence])
+  const order = useMemo(() => shuffled(sentence.targets.map((_, index) => index)), [sentence])
+  const [opened, setOpened] = useState({})
+  const [marks, setMarks] = useState({})
+  const [filled, setFilled] = useState({})
+  const [results, setResults] = useState({})
+  const [selected, setSelected] = useState(null)
+  const [shake, setShake] = useState(null)
+  const [done, setDone] = useState(false)
+
+  const targets = sentence.targets
+  const open = (index) => filled[index] === undefined
+  // 答える先：押した語（まだ空いていれば）、なければ左から最初の空き。
+  const current = selected !== null && open(selected)
+    ? selected
+    : targets.findIndex((_, index) => open(index))
+
+  const complete = (finalResults) => {
+    setDone(true)
+    onComplete?.(targets.map((target, index) => ({ wordId: target.wordId, result: finalResults[index] })))
+  }
+
+  const place = (tile) => {
+    if (done || current < 0 || Object.values(filled).includes(tile)) return
+    if (tile !== current) {
+      setResults((before) => ({ ...before, [current]: 'wrong' }))
+      setShake({ tile, at: Date.now() })
+      return
+    }
+    const nextFilled = { ...filled, [current]: tile }
+    const nextResults = { ...results, [current]: results[current] ?? 'correct' }
+    setFilled(nextFilled)
+    setResults(nextResults)
+    setSelected(null)
+    setShake(null)
+    if (Object.keys(nextFilled).length === targets.length) complete(nextResults)
+  }
+
+  const giveUp = () => {
+    if (done) return
+    const nextFilled = { ...filled }
+    const nextResults = { ...results }
+    targets.forEach((_, index) => {
+      if (nextFilled[index] === undefined) {
+        nextFilled[index] = index
+        nextResults[index] = nextResults[index] ?? 'unknown'
+      }
+    })
+    setFilled(nextFilled)
+    setResults(nextResults)
+    complete(nextResults)
+  }
+
+  const choose = (index) => {
+    if (done || !open(index)) return
+    setSelected(index)
+    setShake(null)
+  }
+
+  const allOpened = targets.every((_, index) => opened[index])
+  const allMarked = targets.every((_, index) => marks[index])
+
+  const finishStudy = () => {
+    if (!allMarked || done) return
+    complete(Object.fromEntries(targets.map((_, index) => [index, marks[index]])))
+    onContinue?.()
+  }
+
+  const tileText = (index) => {
+    const target = targets[index]
+    if (mode === 'meaning') return target.gloss
+    // 文頭の大文字は小文字にして、どれが先頭の語か分からないようにする（I・固有名詞はそのまま）。
+    const word = target.form
+    const head = getWord(target.wordId)?.word ?? ''
+    if (sentence.en.startsWith(word) && !/^[A-Z]/.test(head)) return word[0].toLowerCase() + word.slice(1)
+    return word
+  }
+
+  const lead = mode === 'study'
+    ? '色の付いた5語を押すと、この英文の中での意味が出ます。'
+    : mode === 'meaning'
+      ? '5語の下の空所に、この英文の中での意味を入れます。先に語を押すと、その語から答えられます。'
+      : '和訳を見て、空所に入る英単語を選びます。先に空所を押すと、その空所から答えられます。'
+
+  return (
+    <div className="mx-auto w-full max-w-xl" data-word-sentence={mode} data-word-sentence-id={sentence.id}>
+      <p className="text-xs font-extrabold text-brand-700">{'英文で確かめる'}</p>
+      <p className="mt-1 text-sm font-bold text-ink/60">{lead}</p>
+
+      <div className="mt-3 rounded-2xl bg-white px-4 py-3 text-lg font-bold leading-[2.6] text-ink shadow-card" data-word-sentence-text>
+        {parts.map((part, partIndex) => {
+          if (part.target === undefined) return <span key={partIndex}>{part.text}</span>
+          const index = part.target
+          const target = targets[index]
+          const result = results[index]
+          if (mode === 'study') {
+            return (
+              <button
+                key={partIndex}
+                type="button"
+                onClick={() => setOpened((before) => ({ ...before, [index]: !before[index] }))}
+                className="mx-0.5 inline-flex flex-col items-center align-top leading-tight"
+                aria-expanded={Boolean(opened[index])}
+                data-sentence-target={index}
+              >
+                <span className={cx(
+                  'rounded px-0.5 border-b-[3px]',
+                  opened[index] ? 'border-brand-500 bg-brand-50' : 'border-brand-200',
+                )}>{target.form}</span>
+                <span className="min-h-4 text-xs font-extrabold text-brand-700">{opened[index] ? target.gloss : ''}</span>
+              </button>
+            )
+          }
+          const isCurrent = !done && index === current
+          const placed = filled[index] !== undefined
+          const blankClass = cx(
+            'inline-flex items-center justify-center rounded-lg border-2 px-2 align-middle leading-none',
+            placed && result === 'correct' && 'border-emerald-400 bg-correct-soft text-emerald-800',
+            placed && result !== 'correct' && 'border-rose-400 bg-wrong-soft text-rose-800',
+            !placed && isCurrent && 'border-brand-500 bg-brand-50 text-brand-700',
+            !placed && !isCurrent && 'border-dashed border-brand-200 text-ink/40',
+          )
+          if (mode === 'meaning') {
+            return (
+              <button
+                key={partIndex}
+                type="button"
+                onClick={() => choose(index)}
+                className="mx-0.5 inline-flex flex-col items-center align-top leading-tight"
+                data-sentence-target={index}
+                aria-current={isCurrent ? 'true' : undefined}
+              >
+                <span className={cx('rounded px-0.5 border-b-[3px]', isCurrent ? 'border-amber-400 bg-amber-50' : 'border-brand-200')}>{target.form}</span>
+                <span className={cx(blankClass, 'mt-1 h-7 min-w-14 text-xs')} data-sentence-blank={index}>
+                  {placed ? target.gloss : index + 1}
+                </span>
+              </button>
+            )
+          }
+          return (
+            <button
+              key={partIndex}
+              type="button"
+              onClick={() => choose(index)}
+              className={cx(blankClass, 'mx-0.5 h-9 min-w-16 text-base')}
+              data-sentence-target={index}
+              data-sentence-blank={index}
+              aria-current={isCurrent ? 'true' : undefined}
+            >
+              {placed ? target.form : index + 1}
+            </button>
+          )
+        })}
+      </div>
+
+      {(mode === 'spelling' || (mode === 'study' && allOpened) || done) && (
+        <div className="mt-3 rounded-2xl bg-white px-4 py-3 shadow-card" data-word-sentence-ja>
+          <p className="text-xs font-bold text-ink/45">{'和訳'}</p>
+          <p className="mt-0.5 font-bold text-ink">{sentence.ja}</p>
+        </div>
+      )}
+      {mode === 'study' && !allOpened && (
+        <p className="mt-3 text-center text-xs font-bold text-ink/45">{'5語の意味を全部開くと、和訳が出ます。'}</p>
+      )}
+
+      {mode === 'study' && (
+        <div className="mt-3 divide-y divide-brand-50 rounded-2xl bg-white px-4 shadow-card">
+          {targets.map((target, index) => (
+            <div key={target.wordId} className="flex items-center gap-2 py-2.5" data-sentence-mark-row={target.wordId}>
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-base font-extrabold text-ink">{target.form}</p>
+                <p className="text-xs font-bold text-ink/50">{opened[index] ? target.gloss : '押すと意味'}</p>
+              </div>
+              {['forgot', 'remembered'].map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setMarks((before) => ({ ...before, [index]: value }))}
+                  aria-pressed={marks[index] === value}
+                  className={cx(
+                    'rounded-full border px-3 py-1.5 text-xs font-extrabold',
+                    marks[index] === value && value === 'remembered' && 'border-emerald-400 bg-correct-soft text-emerald-800',
+                    marks[index] === value && value === 'forgot' && 'border-rose-400 bg-wrong-soft text-rose-800',
+                    marks[index] !== value && 'border-brand-100 bg-white text-ink/55',
+                  )}
+                  data-sentence-mark={value}
+                >
+                  {RESULT_LABEL[value]}
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {mode !== 'study' && !done && current >= 0 && (
+        <>
+          <p className="mt-4 text-sm font-extrabold text-ink">
+            {mode === 'meaning' ? `${targets[current].form} の意味は？` : `空所 ${current + 1} に入る語は？`}
+          </p>
+          <div className="mt-2 flex flex-wrap justify-center gap-2" data-sentence-tiles>
+            {order.map((tile) => {
+              const used = Object.values(filled).includes(tile)
+              return (
+                <button
+                  key={`${shake?.tile === tile ? shake.at : 0}-${tile}`}
+                  type="button"
+                  disabled={used}
+                  onClick={() => place(tile)}
+                  className={cx(
+                    'min-h-11 rounded-xl border-2 border-brand-100 bg-white px-3.5 py-1.5 font-bold text-ink active:scale-[0.97]',
+                    mode === 'spelling' && 'font-display text-base',
+                    used && 'invisible',
+                    shake?.tile === tile && 'animate-shake border-rose-400 bg-wrong-soft',
+                  )}
+                  data-sentence-tile={tile}
+                >
+                  {tileText(tile)}
+                </button>
+              )
+            })}
+          </div>
+          <UnknownChoiceButton onClick={giveUp} label="わからない（残りの答えを見る）" className="mt-3" />
+        </>
+      )}
+
+      {mode !== 'study' && done && (
+        <div className="mt-3 rounded-2xl bg-white px-4 py-3 shadow-card" data-sentence-result>
+          <p className="font-display text-base font-extrabold text-ink">
+            {`${targets.filter((_, index) => results[index] === 'correct').length} / ${targets.length} 語 正解`}
+          </p>
+          <ul className="mt-1 divide-y divide-brand-50">
+            {targets.map((target, index) => (
+              <li key={target.wordId} className="flex items-center justify-between gap-2 py-1.5 text-sm font-bold">
+                <span><span className="font-display text-ink">{target.form}</span>{'　'}<span className="text-ink/60">{target.gloss}</span></span>
+                <span className={cx(
+                  'shrink-0 rounded-full px-2 py-0.5 text-xs font-extrabold',
+                  results[index] === 'correct' ? 'bg-correct-soft text-emerald-700' : 'bg-wrong-soft text-rose-700',
+                )}>{RESULT_LABEL[results[index]]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="mt-4">
+        {mode === 'study' ? (
+          <Button full size="lg" disabled={!allMarked} onClick={finishStudy} data-sentence-continue>
+            {allMarked ? '次へ' : '5語すべてに覚えた／まだを付けます'}
+          </Button>
+        ) : done ? (
+          <Button full size="lg" onClick={onContinue} data-sentence-continue>{'次へ'}</Button>
+        ) : null}
+      </div>
+    </div>
+  )
+}

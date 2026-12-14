@@ -33,6 +33,8 @@ import { ArrowRight, Lightbulb } from '../components/Icons.jsx'
 import { quizForwardIndex } from '../lib/quizSkip.js'
 import { useQuizSwipe } from '../components/useQuizSwipe.js'
 import { WordFamilyMark } from '../components/WordFamilyMark.jsx'
+import { WordSentenceQuestion } from '../components/WordSentenceQuestion.jsx'
+import { pickWordSentence, sentenceDue } from '../lib/wordSentences.js'
 
 // スペルのテスト（つづりの並び替え）。英単語（engine: word）と熟語・構文（engine: phrase）で共通。
 //   意味を見て、文字数の枠に1文字ずつタイルを置く。次の枠に合う文字だけが置け、
@@ -182,6 +184,12 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
   const [shake, setShake] = useState(null)
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
+  // 何問かに1問差し込む「5語を含む短い英文」の空所の問題（2026-12-14 利用者の依頼）。英単語のスペルだけ。
+  // 答えた数が区切りに来たら、次へ進む前に、直前の語を多く含む英文を出す。5語の結果はスペルの記録へ。
+  const [sentenceQuestion, setSentenceQuestion] = useState(null)
+  const answeredWordOrder = useRef([])
+  const usedSentenceIds = useRef(new Set())
+  const sentencePending = useRef(false)
   const results = useRef(restore?.results
     ? { ...restore.results, wrongIds: [...restore.results.wrongIds], answerLog: [...restore.results.answerLog] }
     : { correct: 0, wrong: 0, unknown: 0, wrongIds: [], answerLog: [] })
@@ -278,6 +286,8 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
       results.current.wrongIds.push(item.id)
     }
     results.current.answerLog.push(answer)
+    answeredWordOrder.current.push(item.id)
+    if (engineId === 'word' && sentenceDue(answeredWordOrder.current.length)) sentencePending.current = true
   }
 
   const press = (tile) => {
@@ -319,12 +329,25 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
     setIndex(target)
   }
   // 次へ。答える前はスキップ（記録しない）。答えていない問題が残っていなければ結果へ。
-  const next = () => {
+  const advance = () => {
     if (forwardIndex === null) {
       if (finished) finish()
       return
     }
     leaveTo(forwardIndex)
+  }
+  const next = () => {
+    // 区切りに来ていて、まだ問題が残っていれば、先に英文の問題を出す。
+    if (finished && sentencePending.current && forwardIndex !== null) {
+      sentencePending.current = false
+      const sentence = pickWordSentence([...answeredWordOrder.current].reverse().slice(0, 5), usedSentenceIds.current)
+      if (sentence) {
+        usedSentenceIds.current.add(sentence.id)
+        setSentenceQuestion(sentence)
+        return
+      }
+    }
+    advance()
   }
   const previous = () => leaveTo(Math.max(0, index - 1))
   swipe.current = { next, previous }
@@ -357,6 +380,23 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
   const prompt = isPhrase
     ? (item.category === 'grammar-example' ? item.example?.ja ?? item.meaning : quizMeaning(item))
     : quizMeaning(item)
+
+  if (sentenceQuestion) {
+    return (
+      <div className="flex h-full flex-col overflow-y-auto px-4 py-4" data-spelling-quiz-sentence>
+        <WordSentenceQuestion
+          key={sentenceQuestion.id}
+          sentence={sentenceQuestion}
+          mode="spelling"
+          onComplete={(answers) => answers.forEach(({ wordId, result }) => reviewSpelling(wordId, result, engine.skill))}
+          onContinue={() => {
+            setSentenceQuestion(null)
+            advance()
+          }}
+        />
+      </div>
+    )
+  }
 
   return (
     <div className="flex h-full flex-col" data-spelling-quiz={engineId}>
