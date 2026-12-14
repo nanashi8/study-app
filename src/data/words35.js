@@ -10,7 +10,7 @@ const RAW = [
   ['commotion', '名', '1', '騒ぎ・動揺', 'There was a commotion outside.', '外で騒ぎが起きた。', 'ラテン com+motio(動き)→ motion と同系。', { syn: [{ w: 'uproar', m: '大騒ぎ' }], ant: [{ w: 'calm', m: '静けさ' }], field: '一般' }],
   ['uproar', '名', '1', '大騒ぎ・激しい抗議', 'The decision caused an uproar.', 'その決定は大騒ぎを引き起こした。', 'オランダ oproer(反乱)。', { syn: [{ w: 'commotion', m: '騒ぎ' }, { w: 'outcry', m: '抗議' }], field: '社会' }],
   ['riot', '名', '1', '暴動', 'A riot broke out in the city.', '都市で暴動が起きた。', '古フランス riote(口論)。', { syn: [{ w: 'revolt', m: '反乱' }, { w: 'uprising', m: '蜂起' }], field: '政治' }],
-  ['feud', '名', '1', '確執・宿恨', 'The two families have a long feud.', '両家は長年の確執がある。', '古フランス faide(敵意)。', { syn: [{ w: 'conflict', m: '対立' }, { w: 'quarrel', m: '争い' }], ant: [{ w: 'peace', m: '和解' }], field: '社会' }],
+  ['feud', '名', '1', '長年の争い・根深いうらみ', 'The two families have a long feud.', '両家は長年の争いを続けている。', '古フランス faide(敵意)。', { syn: [{ w: 'conflict', m: '対立' }, { w: 'quarrel', m: '争い' }], ant: [{ w: 'peace', m: '和解' }], field: '社会' }],
   ['quarrel', '名', 'pre1', '口論・けんか・口論する(動)', 'They had a quarrel over money.', '彼らはお金のことで口論した。', 'ラテン queri(不平を言う)。', { syn: [{ w: 'argument', m: '口論' }, { w: 'dispute', m: '論争' }], ant: [{ w: 'reconciliation', m: '和解' }], field: '社会' }],
   ['clash', '名', 'pre1', '衝突・不一致・ぶつかる(動)', 'There was a clash of opinions.', '意見の衝突があった。', '擬音語(16世紀)。', { syn: [{ w: 'conflict', m: '衝突' }], field: '社会' }],
   ['truce', '名', '1', '休戦・停戦', 'They agreed to a truce.', '彼らは休戦に合意した。', '古英語 trēow(信義)→ true と同系。', { syn: [{ w: 'ceasefire', m: '停戦' }, { w: 'armistice', m: '休戦' }], ant: [{ w: 'war', m: '戦争' }], field: '軍事' }],

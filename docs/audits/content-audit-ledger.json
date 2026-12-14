@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-14T10:08:07.354Z",
+  "auditedAt": "2026-12-14T21:31:42.132Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 43741,
     "storedAndGeneratedQuestionPathCount": 27324,
     "storedAndGeneratedChoicePathCount": 107977,
-    "overallContentSha256": "c60c6a7747526cc41e322a04dcc01b2543bd1711507baa197ba08e90808b98af"
+    "overallContentSha256": "d96687e1f09cea61dbfaf3c6449be8e942e5f3bfaa5a1047a9c3c22f54adc2bd"
   },
   "completionCriteria": [
     "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "d706f9e0f8d1e2fae77ddde17f6ef78bb36e5f4384d7cef29d8b958c7b9b0847",
+    "sha256": "d123a3c5ca31a49f937711427a44070dc63bd6fc786c083002715ca050c24aa0",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -330,6 +330,7 @@
       "tests/grammar-unit-balance.test.mjs",
       "tests/grammar-unit-formats.test.mjs",
       "tests/grammar-usage-quality.test.mjs",
+      "tests/hard-meaning-words.test.mjs",
       "tests/heteronyms.test.mjs",
       "tests/hide-login-save.test.mjs",
       "tests/high-chemistry.test.mjs",
@@ -628,7 +629,7 @@
       "quizItemCount": 8929,
       "learningIdOrderSha256": "cd10218924b5ca52e52a7a8731a47c1ecb9a7f17d482d5ea4696294e3cb7a42b",
       "quizIdOrderSha256": "cd10218924b5ca52e52a7a8731a47c1ecb9a7f17d482d5ea4696294e3cb7a42b",
-      "contentSha256": "ef01d3160d531e85317215da4a54e19798ca17c6f29e01b4c1df1c3d2fbe5fea",
+      "contentSha256": "7bb4cb22d63ae1e37ec38483dc40a57a83f5bdef1852aec2dbfda8cb6614f90b",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -773,7 +774,7 @@
       "quizItemCount": 42,
       "learningIdOrderSha256": "5a73640787e6fb7d0e952cc3e4b513903f10cee089c479e8f91d9a8d8bf0215b",
       "quizIdOrderSha256": "5a73640787e6fb7d0e952cc3e4b513903f10cee089c479e8f91d9a8d8bf0215b",
-      "contentSha256": "69210977cdb312c19d6d1ca603a795b79d08cbeac185b00b2b54fc6e7e846a08",
+      "contentSha256": "5ccef90d06d8656642f6960fce54c48dfed80b9c379f448bd64d399667db1bf2",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1679,7 +1680,7 @@
       "環境・科学・医療・政策",
       "社会総合・経済・心理・科学技術"
     ],
-    "contentSha256": "594569111b9c0649df59a68d717a52b61fc0f5ce4d254506a70143dcabdc3188"
+    "contentSha256": "be252785f4a72bc5eee5e4e3a57688af50c06386fb3d3b7a92816466b66518a4"
   },
   "grammarDetail": {
     "sourceQuestionCount": 3450,

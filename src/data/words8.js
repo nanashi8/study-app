@@ -83,7 +83,7 @@ const RAW = [
   ["aesthetic","形","1","美的な","The design has aesthetic value.","そのデザインは美的価値がある。","ギリシャ aisthesis(感覚)→美を感じる→「美的な」。",{"field":"性質・状態"}],
   ["affinity","名","1","親近感・親和性","I feel an affinity with her.","私は彼女に親近感を覚える。","ラテン ad(〜に)+finis(境界)→境を接する→「親近感」。final と同源。",{"field":"一般"}],
   ["aloof","形","1","よそよそしい・離れて","He stayed aloof from the group.","彼は集団から距離を置いた。","元は航海用語 a+luff(船首を風上へ)→距離を取る→「よそよそしい」。",{"field":"性質・状態"}],
-  ["ambivalent","形","1","相反する感情を持つ","I feel ambivalent about moving.","引っ越しについて、私は相反する感情を持っている。","ラテン ambi(両方)+valere(力をもつ)→両方の気持ち→「相反する感情の」。",{"field":"心理"}],
+  ["ambivalent","形","1","反対の気持ちを同時に持つ","I feel ambivalent about moving.","引っ越しについて、私は行きたい気持ちと行きたくない気持ちという反対の気持ちを同時に持っている。","ラテン ambi(両方)+valere(力をもつ)→両方の気持ち→「相反する感情の」。",{"field":"心理"}],
   ["ample","形","1","十分な・広々とした","There is ample time.","時間は十分にある。","ラテン amplus(広い・豊かな)→「十分な」。",{"field":"性質・状態"}],
   ["anonymous","形","1","匿名の","The donor wished to be anonymous.","寄付者は匿名を望んだ。","ギリシャ an(無)+onyma(名)→名前がない→「匿名の」。",{"field":"性質・状態"}],
   ["apathy","名","1","無関心","Voter apathy is a problem.","有権者の無関心は問題だ。","ギリシャ a(無)+pathos(感情)→感情がない→「無関心」。sympathy と同源。",{"field":"一般"}],
@@ -99,9 +99,9 @@ const RAW = [
   ["conspicuous","形","1","目立つ","She felt conspicuous in red.","赤い服で彼女は目立った。",{"parts":[{"t":"con","kind":"prefix","gloss":"強意"},{"t":"spic","kind":"root","gloss":"見る","root":"spect"},{"t":"uous","kind":"suffix","gloss":"〜の"}],"note":"よく(con)見える(spic)→「目立つ」。"},{"field":"性質・状態"}],
   ["contend","動","1","主張する・争う","He contends that the test is unfair.","彼はその試験が不公平だと主張する。",{"parts":[{"t":"con","kind":"prefix","gloss":"共に"},{"t":"tend","kind":"root","gloss":"張る","root":"tend"}],"note":"互いに(con)張り合う(tend)→「争う・主張する」。"},{"field":"動作・行為"}],
   ["cordial","形","1","心からの・友好的な","They gave us a cordial welcome.","彼らは心からの歓迎をしてくれた。","ラテン cor(心)→「心からの」。courage と同源。",{"field":"性質・状態"}],
-  ["corroborate","動","1","裏付ける・確証する","New evidence corroborated her story.","新たな証拠が彼女の話を裏付けた。","ラテン com(強意)+robur(力・樫)→強める→「裏付ける」。robust と同源。",{"field":"動作・行為"}],
+  ["corroborate","動","1","裏付ける","New evidence corroborated her story.","新たな証拠が彼女の話を裏付けた。","ラテン com(強意)+robur(力・樫)→強める→「裏付ける」。robust と同源。",{"field":"動作・行為"}],
   ["covet","動","1","切望する・むやみに欲しがる","He coveted his neighbor's car.","彼は隣人の車を欲しがった。","ラテン cupiditas(欲望)→「切望する」。",{"field":"動作・行為"}],
-  ["credulous","形","1","だまされやすい・軽信的な","Credulous people believe anything.","だまされやすい人は何でも信じる。","ラテン credere(信じる)→信じやすい→「だまされやすい」。credit と同源。",{"field":"性質・状態"}],
+  ["credulous","形","1","だまされやすい・すぐ信じこむ","Credulous people believe anything.","だまされやすい人は何でも信じる。","ラテン credere(信じる)→信じやすい→「だまされやすい」。credit と同源。",{"field":"性質・状態"}],
 ]
 
 export const WORDS_MORE7 = RAW.map(expandCompact)

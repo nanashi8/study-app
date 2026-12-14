@@ -49,7 +49,7 @@ const RAW = [
   ['wig', '名', '2', 'かつら', 'The actor wore a gray wig to play an old man.', 'その俳優は老人の役を演じるために、白髪のかつらをかぶった。', 'periwig(かつら)の短縮。', { syn: [{ w: 'hairpiece', m: 'かつら' }, { w: 'toupee', m: '部分かつら' }], field: '一般' }],
   ['willow', '名', '2', '柳', 'An old willow tree hangs over the river near my school.', '学校の近くの川には、古い柳の木が枝を垂らしている。', '古英語 welig(柳)。', { syn: [{ w: 'tree', m: '木' }], field: '科学' }],
   ['wink', '動', '3', 'ウインクする・まばたきする・ウインク(名)', 'The magician winked at me before he began the trick.', '手品師は手品を始める前に私にウインクした。', '古英語 wincian(まばたく)。', { syn: [{ w: 'blink', m: 'まばたきする' }, { w: 'flicker', m: 'ちらつく' }], field: '社会' }],
-  ['wit', '名', 'pre1', '機知・才知・知恵', "Ms. Rivera's quick wit kept the audience laughing all evening.", 'リベラさんの鋭い機知に、観客は一晩中笑い続けた。', '古英語 wit(知力)。', { syn: [{ w: 'humor', m: 'ユーモア' }, { w: 'intelligence', m: '知性' }], ant: [{ w: 'dullness', m: '鈍さ' }], fam: [{ w: 'witty', m: '機知に富んだ' }], field: '一般' }],
+  ['wit', '名', 'pre1', '機知・知恵', "Ms. Rivera's quick wit kept the audience laughing all evening.", 'リベラさんの鋭い機知に、観客は一晩中笑い続けた。', '古英語 wit(知力)。', { syn: [{ w: 'humor', m: 'ユーモア' }, { w: 'intelligence', m: '知性' }], ant: [{ w: 'dullness', m: '鈍さ' }], fam: [{ w: 'witty', m: '機知に富んだ' }], field: '一般' }],
   ['wizard', '名', '2', '魔法使い・名人', 'The wizard turned the frog into a prince.', '魔法使いはカエルを王子に変えた。', 'wise(賢い)+ -ard。', { syn: [{ w: 'sorcerer', m: '魔術師' }, { w: 'expert', m: '名人' }], ant: [{ w: 'novice', m: '初心者' }], field: '一般' }],
   ['womb', '名', 'pre1', '子宮・物事を生み出す場', "Babies can hear their mother's voice while still in the womb.", '赤ちゃんは、まだ子宮の中にいるうちから母親の声を聞くことができる。', '古英語 wamb(腹)。', { syn: [{ w: 'uterus', m: '子宮' }], field: '医学' }],
   ['worm', '名', '3', '虫・ミミズ', 'A worm moved through the wet soil.', 'ミミズが湿った土の中を進んだ。', '古英語 wyrm(虫)。', { syn: [{ w: 'maggot', m: 'うじ虫' }, { w: 'larva', m: '幼虫' }], field: '科学' }],
@@ -68,10 +68,10 @@ const RAW = [
   ['ape', '名', '2', '類人猿・まねる(動)', 'Our teacher explained that gorillas are apes, not monkeys.', '先生は、ゴリラはサルではなく類人猿だと説明した。', '古英語 apa(サル)。', { syn: [{ w: 'monkey', m: 'サル' }, { w: 'primate', m: '霊長類' }], field: '科学' }],
   ['apron', '名', '3', 'エプロン・前掛け', 'The cafe staff all wear green aprons.', 'そのカフェの店員はみんな緑のエプロンをつけている。', '中英語 napron(布)→ napkin と同系。', { syn: [{ w: 'pinafore', m: 'エプロン' }], field: '一般' }],
   ['axe', '名', '2', 'おの・斧', 'The camp leader chopped firewood with an axe.', 'キャンプのリーダーは、おので薪を割った。', '古英語 æcs(おの)。', { syn: [{ w: 'hatchet', m: '手おの' }], field: '技術' }],
-  ['bait', '名', '2', 'えさ・おとり・えさをつける(動)', 'We used bread as bait to catch fish in the pond.', '私たちは池で魚を釣るために、パンをえさにした。', '古ノルド beita(草を食わせる)。', { syn: [{ w: 'lure', m: '擬似餌' }, { w: 'decoy', m: 'おとり' }], field: '一般' }],
+  ['bait', '名', '2', 'えさ・おとり・えさをつける(動)', 'We used bread as bait to catch fish in the pond.', '私たちは池で魚を釣るために、パンをえさにした。', '古ノルド beita(草を食わせる)。', { syn: [{ w: 'lure', m: 'にせのえさ' }, { w: 'decoy', m: 'おとり' }], field: '一般' }],
   ['barrel', '名', '2', '樽・銃身', 'We collect rainwater in a big barrel to water the garden.', '私たちは庭に水をやるために、大きな樽に雨水をためている。', '古フランス baril(樽)。', { syn: [{ w: 'cask', m: '樽' }, { w: 'keg', m: '小樽' }], field: '一般' }],
   ['beak', '名', '2', 'くちばし', 'The bird cracked the seed open with its strong beak.', 'その鳥は強いくちばしで種を割った。', '古フランス bec(くちばし)。', { syn: [], field: '科学' }],
-  ['beam', '名', '2', '梁・光線・ほほ笑む(動)', 'Tom hit his head on a low beam in the old house.', 'トムはその古い家で、低い梁に頭をぶつけた。', '古英語 beam(木・梁)。', { syn: [{ w: 'ray', m: '光線' }, { w: 'rafter', m: '垂木' }], field: '建築' }],
+  ['beam', '名', '2', '梁・光線・ほほ笑む(動)', 'Tom hit his head on a low beam in the old house.', 'トムはその古い家で、低い梁に頭をぶつけた。', '古英語 beam(木・梁)。', { syn: [{ w: 'ray', m: '光線' }, { w: 'rafter', m: '屋根を支える木' }], field: '建築' }],
   ['blade', '名', '2', '刃・葉身', 'The blade of this knife is sharp, so hold it carefully.', 'このナイフの刃は鋭いので、注意して持ちなさい。', '古英語 blæd(葉・刃)。', { syn: [{ w: 'edge', m: '刃' }, { w: 'knife', m: 'ナイフ' }], field: '一般' }],
 ]
 

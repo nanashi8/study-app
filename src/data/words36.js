@@ -5,7 +5,7 @@ const RAW = [
   // 伝達・抑圧の動詞
   ['mumble', '動', 'pre1', 'もぐもぐ言う・口ごもる', "Don't mumble; speak clearly.", '口ごもらず、はっきり話して。', '中英語 momelen(擬音)。', { syn: [{ w: 'mutter', m: 'つぶやく' }, { w: 'murmur', m: '小声で言う' }], ant: [{ w: 'enunciate', m: 'はっきり言う' }], field: '動作・行為' }],
   ['boast', '動', 'pre1', '自慢する・誇る', 'He boasts about his car.', '彼は自分の車を自慢する。', '中英語 bost(自慢)。', { syn: [{ w: 'brag', m: '自慢する' }, { w: 'show off', m: '見せびらかす' }], field: '動作・行為' }],
-  ['brag', '動', 'pre1', '自慢する・吹聴する', 'She bragged about winning.', '彼女は勝ったことを吹聴した。', '由来不確か(14世紀)。', { syn: [{ w: 'boast', m: '自慢する' }], field: '動作・行為' }],
+  ['brag', '動', 'pre1', '自慢する・言いふらす', 'She bragged about winning.', '彼女は勝ったことを自慢した。', '由来不確か(14世紀)。', { syn: [{ w: 'boast', m: '自慢する' }], field: '動作・行為' }],
   ['vow', '動', 'pre1', '誓う・誓い(名)', 'They vowed to stay together.', '彼らは共にいると誓った。', 'ラテン votum(誓い)→ vote と同系。', { syn: [{ w: 'pledge', m: '誓約する' }, { w: 'swear', m: '誓う' }], field: '動作・行為' }],
   ['pledge', '動', 'pre1', '誓約する・固く約束する・誓約(名)', 'They pledged their support.', '彼らは支援を約束した。', '古フランス plege(保証)。', { syn: [{ w: 'promise', m: '約束する' }, { w: 'vow', m: '誓う' }], field: '動作・行為' }],
   ['confide', '動', '1', '打ち明ける・信頼して話す', 'She confided her fears to me.', '彼女は不安を私に打ち明けた。', 'ラテン con+fidere(信じる)→ confidence と同系。', { syn: [{ w: 'tell', m: '打ち明ける' }, { w: 'reveal', m: '明かす' }], field: '心理' }],
@@ -35,11 +35,11 @@ const RAW = [
   ['stipulation', '名', '1', '規定・条件', 'They accepted the stipulation.', '彼らはその条件を受け入れた。', 'ラテン stipulari(約束する)。', { syn: [{ w: 'condition', m: '条件' }], field: '法律' }],
   ['loophole', '名', '1', '抜け穴・盲点', 'They exploited a tax loophole.', '彼らは税の抜け穴を利用した。', 'loop(輪・狭間)+hole(穴)。', { syn: [{ w: 'gap', m: '抜け穴' }], field: '法律' }],
   ['mandate', '名', '1', '権限・命令・任期', 'The government has a clear mandate.', '政府は国民から明確な権限を与えられている。', 'ラテン manus(手)+dare(与える)→手渡す。', { syn: [{ w: 'authority', m: '権限' }, { w: 'order', m: '命令' }], field: '政治' }],
-  ['decree', '名', '1', '法令・布告・命じる(動)', 'The king issued a decree.', '王は布告を出した。', 'ラテン decretum(決定)。', { syn: [{ w: 'order', m: '命令' }, { w: 'edict', m: '勅令' }], field: '法律' }],
+  ['decree', '名', '1', '法令・公式の発表・命じる(動)', 'The king issued a decree.', '王は法令を出した。', 'ラテン decretum(決定)。', { syn: [{ w: 'order', m: '命令' }, { w: 'edict', m: '王の命令' }], field: '法律' }],
   ['ordinance', '名', '1', '条例・法令', 'A city ordinance bans noise.', '市の条例が騒音を禁じる。', 'ラテン ordinare(整える)→ order と同系。', { syn: [{ w: 'regulation', m: '規則' }, { w: 'law', m: '法' }], field: '法律' }],
   ['protocol', '名', '1', '儀礼・手順・規約', 'They followed strict protocol.', '彼らは厳格な手順に従った。', 'ギリシャ protos(最初)+kolla(のり)→巻物の最初の紙。', { syn: [{ w: 'procedure', m: '手順' }, { w: 'etiquette', m: '礼儀' }], field: '社会' }],
   // 明瞭さの形容詞
-  ['terse', '形', '1', 'そっけない・簡潔な', 'He gave a terse reply.', '彼はそっけない返事をした。', 'ラテン tersus(磨かれた・滑らかな)。', { syn: [{ w: 'curt', m: 'ぶっきらぼうな' }, { w: 'brief', m: '簡潔な' }], ant: [{ w: 'wordy', m: '冗長な' }], field: '性質・状態' }],
+  ['terse', '形', '1', 'そっけない・簡潔な', 'He gave a terse reply.', '彼はそっけない返事をした。', 'ラテン tersus(磨かれた・滑らかな)。', { syn: [{ w: 'curt', m: 'ぶっきらぼうな' }, { w: 'brief', m: '簡潔な' }], ant: [{ w: 'wordy', m: 'だらだらと長い' }], field: '性質・状態' }],
   ['inarticulate', '形', '1', '口下手な・不明瞭な', 'He was inarticulate with nerves.', '彼は緊張で言葉が出なかった。', 'in(否定)+articulate(明瞭な)。', { syn: [{ w: 'tongue-tied', m: '口ごもる' }], ant: [{ w: 'eloquent', m: '雄弁な' }], field: '性質・状態' }],
   ['repetitive', '形', 'pre1', '繰り返しの多い・単調な', 'The work is repetitive.', 'その仕事は単調だ。', 'repeat(繰り返す)+ -itive。', { syn: [{ w: 'monotonous', m: '単調な' }], ant: [{ w: 'varied', m: '変化に富む' }], field: '性質・状態' }],
   // 評価の形容詞

@@ -4091,6 +4091,21 @@
     "p_ext_4000_generational_city#89|purchase": {
       "verdict": "same",
       "fp": "862962cc0893"
+    },
+    "p_1_collective_memory#43|deliberate": {
+      "fp": "2648e28adde7",
+      "verdict": "other",
+      "note": "動詞の deliberate＝ほかの意味「よく話し合って考える」"
+    },
+    "p_1_metric_fixation#34|deliberation": {
+      "fp": "3eb0ead884ae",
+      "verdict": "same",
+      "note": "公開での熟議＝よく話し合うこと"
+    },
+    "p_1_synthetic_media_trust#30|provenance": {
+      "fp": "cc818ad970b3",
+      "verdict": "same",
+      "note": "来歴の仕組み＝出所を示す仕組み"
     }
   }
 }
