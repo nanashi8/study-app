@@ -8,7 +8,7 @@
   "sessions": [
     "ab3cf70c-bf58-4021-b438-85fad9805440"
   ],
-  "status": "open",
+  "status": "done",
   "decisions": [
     "音はファイルを置かず、端末の音の部品（Web Audio）でその場で作る（権利の心配がなく、読み込みもない）。",
     "種類は4つ：自動の読み上げ（今のミュートが止めていたもの）・正解／不正解・暗記カード（覚えた／まだ）・学習の完了。",
@@ -62,7 +62,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "検証用の clone で全教材監査を通し、a7853c4b を main に push して公開の処理の終わりまで確認（1回目は固定値2つで落ち、理由を書いて直した）"
     }
   ]
 }
