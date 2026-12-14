@@ -16,7 +16,19 @@ import {
   sentenceParts,
 } from '../src/lib/wordSentences.js'
 
+import { ALL_WORDS } from '../src/data/vocab.js'
+import { auditWordSentences } from '../scripts/check-word-sentences.mjs'
+
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
+
+test('全見出し語（全級8,929語）が、同じ級の5語を含む英文のどれかに入り、全英文の形・級・長さがそろい、読んだ記録と合う', () => {
+  const { sentences, population, problems, missing, unreviewed } = auditWordSentences()
+  assert.equal(population.length, ALL_WORDS.length)
+  assert.deepEqual(problems, [])
+  assert.deepEqual(missing.map((word) => word.id), [])
+  assert.deepEqual(unreviewed.map((sentence) => sentence.id), [])
+  assert.equal(sentences.length, WORD_SENTENCES.length)
+})
 
 test('全英文が5語の位置で区切れ、区切りの間の文字をつなぐと元の英文に戻る', () => {
   assert.ok(WORD_SENTENCES.length > 0)

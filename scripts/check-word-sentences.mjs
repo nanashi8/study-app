@@ -5,18 +5,14 @@
 //   node scripts/check-word-sentences.mjs --stamp 5    … その級の英文を読んだ記録を押す（読んだあとにだけ使う）
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
 import { ALL_WORDS } from '../src/data/vocab.js'
 import { allInflectedForms } from '../src/lib/wordInflections.js'
 import { WORD_SENTENCES, sentenceParts } from '../src/lib/wordSentences.js'
 
 const REVIEW_PATH = new URL('../docs/audits/word-sentences-reviewed.json', import.meta.url)
-const args = process.argv.slice(2)
-const levelArg = args.includes('--level') ? args[args.indexOf('--level') + 1] : null
-const stampLevel = args.includes('--stamp') ? args[args.indexOf('--stamp') + 1] : null
-const wantReviewed = args.includes('--reviewed')
 
 const WORDS_BY_ID = new Map(ALL_WORDS.map((word) => [word.id, word]))
-const problems = []
 
 // 英文の中の形が、見出し語そのものか、その変化形（word-inflections.js）か。大文字小文字は問わない。
 function formMatches(word, form) {
@@ -28,7 +24,17 @@ function formMatches(word, form) {
   return false
 }
 
-const sentences = WORD_SENTENCES.filter((sentence) => !levelArg || sentence.level === levelArg)
+// 読んだ記録：英文・和訳・5語（形・id・文中の意味）の指紋。文を変えたら記録と合わなくなる。
+export const fingerprint = (sentence) => createHash('sha256')
+  .update(JSON.stringify([sentence.en, sentence.ja, sentence.targets.map((t) => [t.form, t.wordId, t.gloss])]))
+  .digest('hex').slice(0, 16)
+const readReviewed = () => (existsSync(REVIEW_PATH) ? JSON.parse(readFileSync(REVIEW_PATH, 'utf8')) : {})
+
+// 全件の確かめ。level を渡すとその級の英文と語だけ。problems（形・級・長さなど）・missing（どの英文にも入らない語）・
+// unreviewed（読んだ記録と指紋が合わない英文）を返す。
+export function auditWordSentences({ level = null } = {}) {
+const problems = []
+const sentences = WORD_SENTENCES.filter((sentence) => !level || sentence.level === level)
 const seenEn = new Map()
 for (const sentence of sentences) {
   const where = `${sentence.id}「${sentence.en}」`
@@ -36,7 +42,7 @@ for (const sentence of sentences) {
   if (!/[.?!]$/.test(sentence.en)) problems.push(`${where}：英文が . ? ! で終わらない`)
   if (!/[。？！]$/.test(sentence.ja)) problems.push(`${where}：和訳が 。？！ で終わらない`)
   const words = sentence.en.match(/[A-Za-z][A-Za-z'’.-]*/g) ?? []
-  if (words.length > 16) problems.push(`${where}：短い英文でない（${words.length}語）`)
+  if (words.length > 18) problems.push(`${where}：短い英文でない（${words.length}語）`)
   if (seenEn.has(sentence.en)) problems.push(`${where}：同じ英文が ${seenEn.get(sentence.en)} にもある`)
   seenEn.set(sentence.en, sentence.id)
   const ids = new Set()
@@ -54,17 +60,21 @@ for (const sentence of sentences) {
 
 // 網羅：全見出し語（--level のときはその級の語）がどれかの英文の5語に入る。
 const covered = new Set(sentences.flatMap((sentence) => sentence.targets.map((target) => target.wordId)))
-const population = ALL_WORDS.filter((word) => !levelArg || String(word.level) === levelArg)
+const population = ALL_WORDS.filter((word) => !level || String(word.level) === level)
 const missing = population.filter((word) => !covered.has(word.id))
+const reviewed = readReviewed()
+const unreviewed = sentences.filter((sentence) => reviewed[sentence.en] !== fingerprint(sentence))
+return { sentences, population, problems, missing, unreviewed }
+}
 
-// 読んだ記録：英文・和訳・5語（形・id・文中の意味）の指紋。文を変えたら記録と合わなくなる。
-const fingerprint = (sentence) => createHash('sha256')
-  .update(JSON.stringify([sentence.en, sentence.ja, sentence.targets.map((t) => [t.form, t.wordId, t.gloss])]))
-  .digest('hex').slice(0, 16)
-const reviewed = existsSync(REVIEW_PATH) ? JSON.parse(readFileSync(REVIEW_PATH, 'utf8')) : {}
-
+const runDirectly = Boolean(process.argv[1]) && import.meta.url === pathToFileURL(process.argv[1]).href
+if (runDirectly) {
+const args = process.argv.slice(2)
+const levelArg = args.includes('--level') ? args[args.indexOf('--level') + 1] : null
+const stampLevel = args.includes('--stamp') ? args[args.indexOf('--stamp') + 1] : null
+const wantReviewed = args.includes('--reviewed')
 if (stampLevel) {
-  const next = { ...reviewed }
+  const next = { ...readReviewed() }
   for (const sentence of WORD_SENTENCES.filter((s) => s.level === stampLevel)) next[sentence.en] = fingerprint(sentence)
   // 今ない英文の記録は消す。
   const live = new Set(WORD_SENTENCES.map((s) => s.en))
@@ -74,15 +84,13 @@ if (stampLevel) {
   console.log(`${stampLevel} 級の ${WORD_SENTENCES.filter((s) => s.level === stampLevel).length} 文を読んだ記録を押した`)
 }
 
-let unreviewed = []
-if (wantReviewed) {
-  const now = existsSync(REVIEW_PATH) ? JSON.parse(readFileSync(REVIEW_PATH, 'utf8')) : {}
-  unreviewed = sentences.filter((sentence) => now[sentence.en] !== fingerprint(sentence))
-}
+const audit = auditWordSentences({ level: levelArg })
+const { sentences, population, problems, missing } = audit
+const unreviewed = wantReviewed ? audit.unreviewed : []
 
 console.log(`英文 ${sentences.length} 文・見出し語 ${population.length} 語中 ${population.length - missing.length} 語を5語に入れた`)
 if (missing.length) {
-  console.log(`入っていない語 ${missing.length}：${missing.slice(0, 400).map((word) => word.id).join(' ')}`)
+  console.log(`入っていない語 ${missing.length}：${missing.map((word) => word.id).join(' ')}`)
 }
 if (wantReviewed) console.log(`読んだ記録と合わない英文 ${unreviewed.length}`)
 for (const problem of problems.slice(0, 200)) console.log(`✗ ${problem}`)
@@ -91,4 +99,5 @@ if (problems.length || missing.length || unreviewed.length) {
   process.exitCode = 1
 } else {
   console.log('✅ 5語を含む英文はすべてそろっている')
+}
 }

@@ -273,8 +273,20 @@ test('利用者の場面：localStorage がいっぱいの端末で、準1級・
       status: document.querySelector('[data-question-session-controls] [data-question-session-progress]')?.innerText ?? '',
       screen: window.__store.getState().screen,
     }))
+    // 5枚ごとに差し込む「5語を含む短い英文」の確認（requests/2026-12-14-five-word-sentences.json）は、
+    // 5語に覚えたを付けて進める。英文の5語には100枚の外の語も入るので、記録の数は100より増えうる。
+    const answerSentence = async () => {
+      if (!(await page.locator('[data-word-sentence]').count())) return false
+      for (const mark of await page.locator('[data-sentence-mark="remembered"]').all()) await mark.click()
+      await page.locator('[data-sentence-continue]').click()
+      await page.waitForFunction(() => !document.querySelector('[data-word-sentence]'))
+      return true
+    }
     const seen = []
+    let sentences = 0
     for (let count = 0; count < 100; count += 1) {
+      if (await answerSentence()) sentences += 1
+      await page.waitForSelector('[data-vocab-study-actions]')
       const before = await card()
       assert.equal(before.screen, 'vocabStudy', `${count + 1}枚目の前に暗記を抜けた`)
       seen.push(before.head)
@@ -282,20 +294,23 @@ test('利用者の場面：localStorage がいっぱいの端末で、準1級・
       await page.getByRole('button', { name: label, exact: true }).click()
       await page.waitForFunction((head) => (
         window.__store.getState().screen !== 'vocabStudy'
+        || document.querySelector('[data-word-sentence]')
         || document.querySelector('.study-app-content h2')?.textContent !== head
       ), before.head, { timeout: 5_000 }).catch(() => {})
       const afterCard = await card()
       if (count < 99) assert.notEqual(afterCard.head, before.head, `${count + 1}枚目（${before.head}）で次のカードへ進まなかった`)
     }
+    if (await answerSentence()) sentences += 1
     await page.waitForFunction(() => window.__store.getState().screen === 'sessionResult')
     assert.equal(new Set(seen).size, 100)
+    assert.ok(sentences >= 19, `5語の英文の確認が ${sentences} 回しか出なかった`)
     assert.equal(await page.locator('[data-save-failure-notice]').count(), 0, '保存できたのに知らせが出た')
     const answered = await page.evaluate(() => Object.keys(window.__store.getState().srs).length)
-    assert.equal(answered, 100)
-    await waitSaved(page, 'Object.keys(state.srs).length === 100')
+    assert.ok(answered >= 100, `記録が ${answered} 語しかない`)
+    await waitSaved(page, `Object.keys(state.srs).length === ${answered}`)
     await load(page, true)
     const kept = await page.evaluate(() => Object.keys(window.__store.getState().srs).length)
-    assert.equal(kept, 100, '読み直したら記録が消えた')
+    assert.equal(kept, answered, '読み直したら記録が消えた')
     assert.equal(await page.evaluate(() => localStorage.getItem('eigo-quest')), null)
     assert.deepEqual(errors, [])
   } finally {

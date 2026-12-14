@@ -22,36 +22,41 @@
       "id": "sentences-cover-all-words",
       "text": "全英単語の見出し語を、同じ級の学ぶ語5つを含む短い英文（和訳つき）のどれかの5語に入れる。5語には英文の中での意味（文中の意味）を書く。5つにそろわない端は、同じ級のほかの語を重ねて使ってよい",
       "population": "英単語の全見出し語 8,929語（ALL_WORDS、全級・全品詞）",
-      "check": "node scripts/check-word-sentences.mjs",
-      "status": "todo"
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done",
+      "progress": "8,929語中8,929語が1,963文のどれかの5語に入った（5級609・4級713・3級992・準2級1,330・2級1,902・準1級2,406・1級977。5語はすべて英文と同じ級。形は見出し語か word-inflections.js の変化形、英文は18語以内）"
     },
     {
       "id": "sentences-read",
       "text": "全英文を1文ずつ読み、5語がカードの見出し語としてその文で使われ、文中の意味・和訳が合うことを確かめて記録を押す（文を変えたら押し直す）",
-      "population": "書いた全英文（約1,800文）とその全5語",
-      "check": "node scripts/check-word-sentences.mjs --reviewed",
-      "status": "todo"
+      "population": "書いた全英文 1,963文とその全5語",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done",
+      "progress": "1,963文中1,963文を読んで記録を押した（docs/audits/word-sentences-reviewed.json）。読む中で準2級・2級・準1級の約150文を、5語を並べただけの不自然な文から書き直した"
     },
     {
       "id": "study-insert",
       "text": "英単語の暗記カードで、何枚かに1回、出している語を含む英文のカードを差し込む。5語に色を付け、押すとその語の下に文中の意味が出て、5語とも開くと和訳が出る。5語それぞれに覚えた／まだを付け、暗記の記録に語ごとに入れる",
       "population": "英単語の暗記カードの全入口（級・分野・単語帳・一覧から暗記など、VocabStudy を開く全経路）",
       "check": "node --test tests/word-sentence-questions.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "VocabStudy の中で5枚答えるごとに差し込むので、VocabStudy を開く全経路に出る。画面テストで、英文の確認・語を押して文中の意味・5語に覚えた／まだ・srs への記録を確かめた"
     },
     {
       "id": "meaning-insert",
       "text": "英単語の意味のテストで、何問かに1問、英文の問題を差し込む。英文の5語の下の空所に、5枚の意味のタイル（その文の5語の文中の意味）を入れる。好きな語（語か空所）を押してから入れ、押さなければ左から。まちがえると揺れてその語は不正解。結果を意味のテストの記録に語ごとに入れる",
       "population": "英単語の意味のテストの全入口（VocabQuiz を開く全経路）",
       "check": "node --test tests/word-sentence-questions.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "VocabQuiz の中で5問ごとに差し込むので、VocabQuiz を開く全経路に出る（龍脈の出題だけは差し込まない）。画面テストで、語を押してからタイル・まちがいは不正解として srs に入ることを確かめた"
     },
     {
       "id": "spelling-insert",
       "text": "英単語のスペルのテストで、何問かに1問、英文の問題を差し込む。空所5つの英文と和訳を見て、5枚の英単語のタイル（英文の形のまま）を空所に入れる。好きな空所を押してから入れ、押さなければ左から。結果をスペルの記録（spellingSrs）に語ごとに入れる",
       "population": "英単語のスペルのテストの全入口（SpellingQuiz を開く全経路）",
       "check": "node --test tests/word-sentence-questions.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "SpellingQuiz の英単語（engine word）で5問ごとに差し込む。熟語のスペルは5語の英文の対象でないので差し込まない。画面テストで空所5つ・和訳・タイル・spellingSrs への記録を確かめた"
     },
     {
       "id": "ship",
