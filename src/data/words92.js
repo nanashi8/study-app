@@ -2,7 +2,7 @@
 import { expandCompact } from './compact.js'
 
 const RAW = [
-  ['dispersed', '形', '1', '散らばった・分散した', 'The members of our family are widely dispersed across three countries.', '私たちの家族は、3つの国に広く散らばって暮らしている。', 'disperse(分散させる)+ -ed。', { syn: [{ w: 'scattered', m: '散在した' }, { w: 'spread', m: '広がった' }], ant: [{ w: 'concentrated', m: '集中した' }], fam: [{ w: 'disperse', m: '分散させる' }], field: '一般' }],
+  ['dispersed', '形', '1', '散らばった・分散した', 'The members of our family are widely dispersed across three countries.', '私たちの家族は、3つの国に広く散らばって暮らしている。', 'disperse(分散させる)+ -ed。', { syn: [{ w: 'scattered', m: 'あちこちにある' }, { w: 'spread', m: '広がった' }], ant: [{ w: 'concentrated', m: '集中した' }], fam: [{ w: 'disperse', m: '分散させる' }], field: '一般' }],
   ['dissimilar', '形', '1', '似ていない・異なる', 'The twins look alike but have dissimilar tastes in music.', 'その双子は見た目はそっくりだが、音楽の好みは似ていない。', 'dis(否定)+similar(似た)。', { syn: [{ w: 'different', m: '異なる' }, { w: 'divergent', m: '相違する' }], ant: [{ w: 'similar', m: '似た' }], fam: [{ w: 'similar', m: '似た' }], field: '一般' }],
   ['distinguishable', '形', '1', '見分けられる・識別できる', 'In the thick fog, the mountains were barely distinguishable from the clouds.', '濃い霧の中で、山々は雲とほとんど見分けがつかなかった。', 'distinguish(区別する)+ -able。', { syn: [{ w: 'discernible', m: '識別できる' }, { w: 'identifiable', m: '特定できる' }], ant: [{ w: 'indistinguishable', m: '見分けられない' }], fam: [{ w: 'distinguish', m: '区別する' }], field: '一般' }],
   ['divergent', '形', '1', '相違する・分岐する', 'The two scientists hold divergent views on why the lake is shrinking.', 'その2人の科学者は、湖が縮小している理由について見解が相違している。', 'diverge(分岐する)+ -ent。', { syn: [{ w: 'differing', m: '異なる' }, { w: 'conflicting', m: '対立する' }], ant: [{ w: 'convergent', m: '収束する' }], fam: [{ w: 'diverge', m: '分岐する' }], field: '学問' }],

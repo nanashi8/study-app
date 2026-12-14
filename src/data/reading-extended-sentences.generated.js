@@ -503,7 +503,7 @@ export const EXTENDED_READING_GENERATED = Object.freeze({
       },
       {
         "en": "The king issued a decree.",
-        "ja": "王は布告を出した。",
+        "ja": "王は法令を出した。",
         "targetId": "decree",
         "targetWord": "decree",
         "field": "法律",
@@ -1565,7 +1565,7 @@ export const EXTENDED_READING_GENERATED = Object.freeze({
       },
       {
         "en": "The two families have a long feud.",
-        "ja": "両家は長年の確執がある。",
+        "ja": "両家は長年の争いを続けている。",
         "targetId": "feud",
         "targetWord": "feud",
         "field": "社会",
@@ -12173,7 +12173,7 @@ export const EXTENDED_READING_GENERATED = Object.freeze({
       },
       {
         "en": "I feel ambivalent about moving.",
-        "ja": "引っ越しについて、私は相反する感情を持っている。",
+        "ja": "引っ越しについて、私は行きたい気持ちと行きたくない気持ちという反対の気持ちを同時に持っている。",
         "targetId": "ambivalent",
         "targetWord": "ambivalent",
         "field": "心理",

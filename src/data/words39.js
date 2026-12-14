@@ -19,7 +19,7 @@ const RAW = [
   // 抽象名詞
   ['discrepancy', '名', '1', '食い違い・不一致', 'There is a discrepancy in the figures.', '数字に食い違いがある。', 'ラテン dis+crepare(音を立てる)→不協和。', { syn: [{ w: 'inconsistency', m: '矛盾' }], ant: [{ w: 'agreement', m: '一致' }], field: '一般' }],
   ['equilibrium', '名', '1', '均衡・平衡', 'The market reached equilibrium.', '市場は均衡に達した。', 'ラテン aequus(等しい)+libra(てんびん)。', { syn: [{ w: 'balance', m: '均衡' }, { w: 'stability', m: '安定' }], ant: [{ w: 'imbalance', m: '不均衡' }], field: '科学' }],
-  ['epitome', '名', '1', '典型・縮図', 'She is the epitome of grace.', '彼女は優雅さの典型だ。', 'ギリシャ epi+temnein(切る)→要約。', { syn: [{ w: 'embodiment', m: '権化' }, { w: 'model', m: '典型' }], field: '一般' }],
+  ['epitome', '名', '1', '典型・縮図', 'She is the epitome of grace.', '彼女は優雅さの典型だ。', 'ギリシャ epi+temnein(切る)→要約。', { syn: [{ w: 'embodiment', m: '体現' }, { w: 'model', m: '典型' }], field: '一般' }],
   ['nuance', '名', '1', '微妙な差・ニュアンス', 'He missed the nuance of the word.', '彼はその語の微妙な意味を逃した。', 'フランス nuance(色合い)→ラテン nubes(雲)。', { syn: [{ w: 'subtlety', m: '微妙さ' }, { w: 'shade', m: '色合い' }], fam: [{ w: 'nuanced', m: '微妙な' }], field: '言語' }],
   ['paradigm', '名', '1', 'パラダイム・模範・枠組み', 'It marked a paradigm shift.', 'それはパラダイムの転換を示した。', 'ギリシャ para+deiknynai(示す)。', { syn: [{ w: 'model', m: '模範' }, { w: 'framework', m: '枠組み' }], field: '科学' }],
   ['trajectory', '名', '1', '軌道・軌跡', 'The coach used a video to show the trajectory of the ball.', 'コーチは動画を使って、ボールの軌道を見せた。', 'ラテン trans+jacere(投げる)→ ject と同系。', { syn: [{ w: 'path', m: '経路' }, { w: 'course', m: '進路' }], field: '科学' }],
@@ -29,8 +29,8 @@ const RAW = [
   ['detrimental', '形', '1', '有害な・不利な', 'Smoking is detrimental to health.', '喫煙は健康に有害だ。', 'ラテン de+terere(すり減らす)。', { syn: [{ w: 'harmful', m: '有害な' }, { w: 'damaging', m: '損なう' }], ant: [{ w: 'beneficial', m: '有益な' }], fam: [{ w: 'detriment', m: '損害' }], field: '性質・状態' }],
   ['inclusive', '形', 'pre1', '包括的な・すべてを含む', 'The price is inclusive of tax.', 'その価格は税込みだ。', 'include(含む)+ -ive。', { syn: [{ w: 'comprehensive', m: '包括的な' }], ant: [], fam: [{ w: 'inclusion', m: '包含' }, { w: 'include', m: '含む' }], field: '性質・状態' }],
   ['subsequent', '形', '1', 'その後の・続いて起こる', 'The first test failed, but subsequent tests showed that the engine worked well.', '最初の試験は失敗したが、その後の試験でエンジンがよく動くことが分かった。', 'ラテン sub+sequi(続く)→ sequence と同系。', { syn: [{ w: 'later', m: 'のちの' }], ant: [{ w: 'previous', m: '以前の' }], fam: [{ w: 'subsequently', m: 'その後' }], field: '性質・状態' }],
-  ['ubiquitous', '形', '1', '至る所にある・遍在する', 'Smartphones are now ubiquitous.', '今やスマホは至る所にある。', 'ラテン ubique(どこにでも)。', { syn: [{ w: 'omnipresent', m: '遍在する' }, { w: 'widespread', m: '広く普及した' }], ant: [{ w: 'rare', m: 'まれな' }], field: '性質・状態' }],
-  ['peripheral', '形', '1', '周辺の・末梢の・重要でない', 'Skilled soccer players use their peripheral vision to spot open teammates.', '上手なサッカー選手は周辺視野を使って、フリーの味方を見つける。', 'ギリシャ peri(周り)+pherein(運ぶ)。', { syn: [{ w: 'secondary', m: '二次的な' }, { w: 'marginal', m: '周辺の' }], ant: [{ w: 'central', m: '中心的な' }], field: '性質・状態' }],
+  ['ubiquitous', '形', '1', '至る所にある・どこにでもある', 'Smartphones are now ubiquitous.', '今やスマホは至る所にある。', 'ラテン ubique(どこにでも)。', { syn: [{ w: 'omnipresent', m: 'どこにでもある' }, { w: 'widespread', m: '広く普及した' }], ant: [{ w: 'rare', m: 'まれな' }], field: '性質・状態' }],
+  ['peripheral', '形', '1', '周辺の・重要でない', 'Skilled soccer players use their peripheral vision to spot open teammates.', '上手なサッカー選手は周辺視野を使って、フリーの味方を見つける。', 'ギリシャ peri(周り)+pherein(運ぶ)。', { syn: [{ w: 'secondary', m: '二次的な' }, { w: 'marginal', m: '周辺の' }], ant: [{ w: 'central', m: '中心的な' }], field: '性質・状態' }],
   ['integral', '形', '1', '不可欠な・全体を成す', 'Trust is integral to teamwork.', '信頼はチームワークに不可欠だ。', 'ラテン integer(完全な)→ integrity と同系。', { syn: [{ w: 'essential', m: '不可欠な' }, { w: 'fundamental', m: '基本的な' }], ant: [{ w: 'peripheral', m: '周辺的な' }], field: '性質・状態' }],
 ]
 

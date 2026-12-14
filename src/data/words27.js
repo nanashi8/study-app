@@ -33,7 +33,7 @@ const RAW = [
   ['ideology', '名', '1', 'イデオロギー・思想', 'They share a political ideology.', '彼らは政治思想を共有する。', 'idea(観念)+logy(学)。', { field: '政治' }],
   ['norm', '名', '1', '規範・基準', 'It goes against social norms.', 'それは社会規範に反する。', 'ラテン norma(物差し)→ normal と同源。', { syn: [{ w: 'standard', m: '基準' }, { w: 'rule', m: '規則' }], field: '社会' }],
   // 上級動詞
-  ['deduce', '動', '1', '推論する・演繹する', 'We can deduce the answer.', '私たちは答えを推論できる。', 'ラテン de+ducere(導く)→ duct と同源。', { syn: [{ w: 'infer', m: '推論する' }, { w: 'conclude', m: '結論づける' }], field: '動作・行為' }],
+  ['deduce', '動', '1', '推論する・（理屈から）結論を導き出す', 'We can deduce the answer.', '私たちは答えを推論できる。', 'ラテン de+ducere(導く)→ duct と同源。', { syn: [{ w: 'infer', m: '推論する' }, { w: 'conclude', m: '結論づける' }], field: '動作・行為' }],
   ['deplete', '動', '1', '激減させる・枯渇させる', 'We are depleting natural resources.', '私たちは天然資源を枯渇させている。', 'ラテン de+plere(満たす)→の逆。', { syn: [{ w: 'exhaust', m: '使い果たす' }], ant: [{ w: 'replenish', m: '補充する' }], field: '動作・行為' }],
   ['discard', '動', 'pre1', '捨てる・処分する', 'Discard the old batteries.', '古い電池を捨てて。', 'dis(離れて)+card(カードを捨てる)。', { syn: [{ w: 'throw away', m: '捨てる' }, { w: 'dispose of', m: '処分する' }], ant: [{ w: 'keep', m: '取っておく' }], field: '動作・行為' }],
   ['disperse', '動', '1', '分散させる・散る', 'The crowd dispersed quickly.', '群衆はすぐに散った。', 'ラテン dis+spargere(まく)。', { syn: [{ w: 'scatter', m: '散らす' }], ant: [{ w: 'gather', m: '集める' }], field: '動作・行為' }],

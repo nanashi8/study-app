@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-15-hard-meaning-words",
+  "title": "英単語の意味の欄から、論駁のように中高生が意味を取れない漢語をなくし、ふつうの言葉か短い説明に書き直す",
+  "asked": [
+    "英単語の意味に論駁等の分かりづらい意味がないか",
+    "硬い語を除いて直しなさい。"
+  ],
+  "sessions": [
+    "f2aa3f36-a093-45d6-8979-87085a717fa7"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "rewrite-hard-words",
+      "text": "英単語の意味の欄（見出しの意味・ほかの意味・類義語・反対語・派生語・ほかの品詞の形・別の品詞の意味）に出る、論駁と同じ型の分かりにくい漢語（2026-12-14 に漢字語7,616種類を全部読んで選んだ233語。硬いが高校で分かる約190語は利用者の指示で除く）を、1か所ずつ文脈を見て、ふつうの言葉か短い説明に書き直す。233語は台帳 src/data/hard-meaning-words.js に残し、意味の欄に戻ってこないようにする",
+      "population": "英単語の意味の欄の全訳語（延べ35,870件）に出る233語、延べ421か所",
+      "check": "node --test tests/hard-meaning-words.test.mjs",
+      "status": "done",
+      "progress": "233語・延べ421か所（異なり290の訳語）を1か所ずつ文脈を見て書き直した（例：論駁→反論、宿恨→根深いうらみ、如才ない→気配りのうまい、遍在する→どこにでもある）。同じ欄にほかの訳があって意味が重なる43種類は、その区切りを消した（例：弟子・門弟→弟子、ルビー・紅玉→ルビー）。書き直したあと、英単語の意味の欄の全訳語（延べ35,870件）で233語は0か所。台帳 src/data/hard-meaning-words.js と tests/hard-meaning-words.test.mjs が戻りを止める"
+    },
+    {
+      "id": "linked-ledgers",
+      "text": "書き直した訳語に合わせて、読みの台帳（meaning-readings.js）・読み違えの台帳（japanese-speech-readings.js）・意味の読み上げのかなの台帳・学習者の日本語の台帳・品詞の印の理由・例文が学ぶ意味で使われているかの台帳・関連する固定値をそろえ、書き直した訳語と例文の和訳を読んで押し直す",
+      "population": "書き直した訳語のすべて",
+      "check": "node --test tests/hard-meaning-words.test.mjs tests/learner-japanese-audit.test.mjs tests/card-speech-range.test.mjs tests/meaning-speech-kana.test.mjs tests/meaning-pos-marks.test.mjs",
+      "status": "done",
+      "progress": "新しい訳語216件・漢字語3語を全部読んで学習者の日本語の台帳に入れた。使われなくなった読み14語を meaning-readings.js から外した。意味の読み上げのかなは、意味が変わった170語を文の中で読み、163語の読みを決め直して7語（意味がかなだけになった語）を外し --stamp（8,325→8,322語・16,322→16,380か所）。読み違えの台帳は合わなくなった13語の行（意味10・例文3）を外した（852→839語・985→970組）。例文の和訳に同じ語が残って意味と食い違った例文は、42件の和訳を新しい意味で読める文に直し、8件は言い換えとして台帳に記録した（うち長文の本文から写した3件は本文を変えない。docs/audits/example-sense-review/batch-hard-meaning-words.tsv）。語彙強化長文の写し3行も合わせた。npm run check:content は exit 0"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

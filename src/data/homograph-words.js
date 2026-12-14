@@ -285,7 +285,7 @@ export const HOMOGRAPH_WORDS = Object.freeze([
   Object.freeze({
     id: 'pawn_2', word: 'pawn', homographOf: 'pawn',
     pos: '動', level: 'pre1', field: '経済',
-    meaning: '質に入れる・質草にする',
+    meaning: '質に入れる',
     example: Object.freeze({ en: 'He had to pawn his watch to pay the rent.', ja: '彼は家賃を払うために腕時計を質に入れなければならなかった。' }),
     etymology: Object.freeze({ note: '古フランス語 pan(担保・質)から。チェスの歩や手先の pawn(古フランス語 peon=歩兵)とは別の語。' }),
   }),

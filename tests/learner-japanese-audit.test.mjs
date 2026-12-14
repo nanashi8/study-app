@@ -511,7 +511,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-14、5語を含む短い英文（src/data/word-sentences/ の index と7級）・仕組み（src/lib/wordSentences.js）・
     // 部品（src/components/WordSentenceQuestion.jsx）で +10（requests/2026-12-14-five-word-sentences.json）。
-    + 10)
+    + 10
+    // 2026-12-15、英単語の意味の欄に使わない分かりにくい漢語の台帳（src/data/hard-meaning-words.js）で +1（requests/2026-12-15-hard-meaning-words.json）。
+    + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -657,7 +659,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2
     // 2026-12-14、5語を含む短い英文（全7級の和訳・文中の意味）と問題の部品の文言（requests/2026-12-14-five-word-sentences.json）。
     // 同日、5語を場面ごとに組み直して全文を書き直し、1,963文から1,905文になって +11438（requests/2026-12-14-word-sentences-scene.json）。
-    + 11438)
+    + 11438
+    // 2026-12-15、英単語の意味の欄に使わない分かりにくい漢語の台帳（233語）と、その語を書き直した訳語と例文の和訳の出入り、当てていた読み違えの読みを外したことで +172
+    // （requests/2026-12-15-hard-meaning-words.json）。
+    + 172)
   assert.equal(result.issues.length, 0)
 })
 

@@ -4,7 +4,7 @@ import { expandCompact } from './compact.js'
 const RAW = [
   ['emergency', '名', '3', '緊急事態・非常時', 'In an emergency, use the stairs, not the elevator.', '非常時には、エレベーターではなく階段を使いなさい。', 'emerge(現れる)+ -ency。', { syn: [{ w: 'crisis', m: '危機' }, { w: 'urgency', m: '緊急' }], ant: [{ w: 'routine', m: '日常' }], fam: [{ w: 'emerge', m: '現れる' }], field: '一般' }],
   ['errand', '名', '2', '用事・使い走り', 'Mom sent me on an errand to buy milk and eggs.', '母に牛乳と卵を買うお使いを頼まれた。', '古英語 ærende(伝言)。', { syn: [{ w: 'task', m: '用事' }, { w: 'chore', m: '雑用' }], field: '一般' }],
-  ['estate', '名', 'pre1', '地所・財産・私有地', "The family's estate includes a large house and a forest.", 'その一家の地所には、大きな家と森がある。', '古フランス estat(状態)→ state と同系。', { syn: [{ w: 'property', m: '不動産' }, { w: 'manor', m: '荘園' }], field: 'ビジネス' }],
+  ['estate', '名', 'pre1', '土地・財産・私有地', "The family's estate includes a large house and a forest.", 'その一家の土地には、大きな家と森がある。', '古フランス estat(状態)→ state と同系。', { syn: [{ w: 'property', m: '不動産' }, { w: 'manor', m: '荘園' }], field: 'ビジネス' }],
   ['fare', '名', '3', '運賃・料金', 'How much is the bus fare to the next town?', '隣町までのバス運賃はいくらですか？', '古英語 faru(旅)→ far と同系。', { syn: [{ w: 'fee', m: '料金' }, { w: 'charge', m: '料金' }], field: '交通' }],
   ['feast', '名', '2', '祝宴・ごちそう・満喫する(動)', 'The whole village was invited to the wedding feast.', '村じゅうの人が婚礼の祝宴に招かれた。', 'ラテン festus(祝祭の)→ festival と同系。', { syn: [{ w: 'banquet', m: '宴会' }, { w: 'celebration', m: '祝宴' }], ant: [{ w: 'famine', m: '飢饉' }], field: '社会' }],
   ['fellow', '名', 'pre1', '仲間・同輩・男・特別研究員', 'He is a friendly fellow who talks to everyone.', '彼はだれにでも話しかける人なつこい男だ。', '古英語 feolaga(共同出資者)。', { syn: [{ w: 'companion', m: '仲間' }, { w: 'colleague', m: '同僚' }], ant: [{ w: 'stranger', m: '見知らぬ人' }], field: '社会' }],

@@ -6,7 +6,7 @@ const RAW = [
   ["independent","形","2","独立した・自立した","She is financially independent.","彼女は経済的に自立している。",{"parts":[{"t":"in","kind":"prefix","gloss":"〜でない"},{"t":"de","kind":"prefix","gloss":"下に"},{"t":"pend","kind":"root","gloss":"ぶら下がる","root":"pend"}],"note":"ぶら下がら(depend)ない(in)→「独立した」。"},{"field":"性質・状態"}],
   ["suspend","動","pre1","一時停止する・つるす","The game was suspended by rain.","試合は雨で一時中断された。",{"parts":[{"t":"sus","kind":"prefix","gloss":"下に"},{"t":"pend","kind":"root","gloss":"ぶら下げる","root":"pend"}],"note":"下に(sus=sub)ぶら下げる(pend)→宙づり→「一時停止する」。"},{"field":"動作・行為"}],
   ["expense","名","2","費用・出費","Travel expenses are high.","旅費は高い。",{"parts":[{"t":"ex","kind":"prefix","gloss":"外へ"},{"t":"pens","kind":"root","gloss":"払う","root":"pend"}],"note":"外へ(ex)払い出す(pens)→「費用・出費」。"},{"field":"経済"}],
-  ["pension","名","1","年金・恩給","He lives on a pension.","彼は年金で暮らしている。",{"parts":[{"t":"pens","kind":"root","gloss":"払う","root":"pend"},{"t":"ion","kind":"suffix","gloss":"〜もの"}],"note":"定期的に払われる(pens)もの→「年金」。"},{"field":"一般"}],
+  ["pension","名","1","年金","He lives on a pension.","彼は年金で暮らしている。",{"parts":[{"t":"pens","kind":"root","gloss":"払う","root":"pend"},{"t":"ion","kind":"suffix","gloss":"〜もの"}],"note":"定期的に払われる(pens)もの→「年金」。"},{"field":"一般"}],
   ["attend","動","pre2","出席する・世話をする","I attend a piano lesson on Sundays.","私は日曜にピアノのレッスンに通う。",{"parts":[{"t":"at","kind":"prefix","gloss":"〜へ"},{"t":"tend","kind":"root","gloss":"伸ばす・向ける","root":"tend"}],"note":"心を〜へ(at=ad)向ける(tend)→「出席する・世話をする」。"},{"field":"動作・行為"}],
   ["extend","動","2","延長する・広げる","They extended the deadline.","彼らは締め切りを延長した。",{"parts":[{"t":"ex","kind":"prefix","gloss":"外へ"},{"t":"tend","kind":"root","gloss":"伸ばす","root":"tend"}],"note":"外へ(ex)伸ばす(tend)→「延長する・広げる」。"},{"field":"動作・行為"}],
   ["intend","動","pre1","意図する・〜するつもりだ","I intend to study abroad.","私は留学するつもりだ。",{"parts":[{"t":"in","kind":"prefix","gloss":"〜へ"},{"t":"tend","kind":"root","gloss":"向ける","root":"tend"}],"note":"心を〜へ(in)向ける(tend)→「意図する」。"},{"field":"動作・行為"}],
@@ -58,7 +58,7 @@ const RAW = [
   ["reluctant","形","pre1","気が進まない・いやがる","He was reluctant to help.","彼は手伝うのを嫌がった。",{"note":"ラテン reluctārī「抵抗する」→「気が進まない」。","origin":"ラテン語 reluctārī"},{"syn":[{"w":"unwilling","m":"気が進まない"}],"ant":[{"w":"willing","m":"進んで〜する"}],"field":"性質・状態"}],
   ["prevail","動","1","広く行き渡る・打ち勝つ","Justice will prevail.","正義は勝つ。",{"parts":[{"t":"pre","kind":"prefix","gloss":"より上に"},{"t":"vail","kind":"root","gloss":"強い","root":"val"}],"note":"ラテン valēre「強い」→より上に強くある→「勝る・行き渡る」。value と同源。","origin":"ラテン語 praevalēre"},{"field":"動作・行為"}],
   ["versatile","形","1","多才な・用途の広い","He is a versatile player.","彼は多才な選手だ。",{"parts":[{"t":"vers","kind":"root","gloss":"回る・向きを変える","root":"vers"},{"t":"atile","kind":"suffix","gloss":"〜できる"}],"note":"いろいろな方へ向きを変えられる(vers)→「多才な」。"},{"field":"性質・状態"}],
-  ["redundant","形","1","冗長な・余分な","Remove the redundant words.","余分な語を取り除きなさい。",{"note":"ラテン redundāre「あふれ返る」(unda=波)→必要以上→「冗長な」。abundant と同根。","origin":"ラテン語 redundāre"},{"field":"性質・状態"}],
+  ["redundant","形","1","だらだらと長い・余分な","Remove the redundant words.","余分な語を取り除きなさい。",{"note":"ラテン redundāre「あふれ返る」(unda=波)→必要以上→「冗長な」。abundant と同根。","origin":"ラテン語 redundāre"},{"field":"性質・状態"}],
   ["lucid","形","1","明快な・澄んだ","She gave a lucid explanation.","彼女は明快な説明をした。",{"note":"ラテン lūcēre「光る」(lux=光)→澄んで分かりやすい→「明快な」。","origin":"ラテン語 lūcidus"},{"field":"性質・状態"}],
   ["tedious","形","1","退屈な・長たらしい","The meeting was long and tedious.","会議は長くて退屈だった。",{"note":"ラテン taedium「うんざり・飽き」に由来。","origin":"ラテン語 taedium"},{"field":"性質・状態"}],
 ]

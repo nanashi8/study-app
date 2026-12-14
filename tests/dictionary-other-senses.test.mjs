@@ -57,7 +57,8 @@ test('ほかの意味143件の訳語の全体と「・」で区切った1つず�
     // 検索画面と同じ入口（単語・熟語・構文をまとめた検索の、単語の分）でも出る。
     assert.ok(searchDictionary(sense.meaning, { type: 'word' }).some((entry) => entry.word.id === word.id), `${word.id}: 「${sense.meaning}」で出ない`)
   }
-  assert.equal(queries, 393)
+  // 2026-12-15、deliberate のほかの意味「熟議する・よく話し合って考える」を「よく話し合って考える」1つにして 393 → 391（requests/2026-12-15-hard-meaning-words.json）。
+  assert.equal(queries, 391)
 })
 
 test('順位：ほかの意味で当たった語は、代表義で当たった語の次、例文などで当たった語より上に並ぶ', () => {
@@ -145,6 +146,7 @@ test('単語帳の画面のノートの検索でも、辞書の語のほかの�
       assert.ok(searchNotebookItems('vocab', query).some((item) => item.id === word.id), `${word.id}: ノートで「${query}」から出ない`)
     }
   }
-  assert.equal(queries, 393)
+  // 2026-12-15、deliberate のほかの意味「熟議する・よく話し合って考える」を「よく話し合って考える」1つにして 393 → 391（requests/2026-12-15-hard-meaning-words.json）。
+  assert.equal(queries, 391)
   assert.ok(searchNotebookItems('vocab', '権利').some((item) => item.id === 'right'))
 })

@@ -33,7 +33,7 @@ const RAW = [
   ["hurricane","名","pre1","ハリケーン・暴風","The hurricane caused floods.","ハリケーンは洪水を引き起こした。","スペイン huracán(カリブ先住民語)。",{"syn":[{"w":"typhoon","m":"台風"},{"w":"storm","m":"嵐"}],"field":"地理"}],
   ["territory","名","pre1","領土・縄張り","They defended their territory.","彼らは縄張りを守った。","ラテン terra(土地)→ terrain と同系。",{"syn":[{"w":"region","m":"地域"},{"w":"domain","m":"領域"}],"field":"地理"}],
   ["landscape","名","pre1","風景・景色","The landscape was beautiful.","その風景は美しかった。","オランダ landschap(土地の眺め)。",{"syn":[{"w":"scenery","m":"景色"},{"w":"view","m":"眺め"}],"field":"地理"}],
-  ["enterprise","名","1","企業・事業・進取の気性","She started a new enterprise.","彼女は新事業を始めた。","フランス entre+prendre(間に取る)→ comprehend と同系。",{"syn":[{"w":"business","m":"事業"},{"w":"venture","m":"冒険的事業"}],"field":"ビジネス"}],
+  ["enterprise","名","1","企業・事業・冒険心","She started a new enterprise.","彼女は新事業を始めた。","フランス entre+prendre(間に取る)→ comprehend と同系。",{"syn":[{"w":"business","m":"事業"},{"w":"venture","m":"冒険的事業"}],"field":"ビジネス"}],
   ["firm","名","pre2","会社・堅い(形)","My sister works for a small design firm.","姉は小さなデザイン会社で働いている。","ラテン firmus(堅い)→ confirm と同系。",{"syn":[{"w":"company","m":"会社"}],"ant":[{"w":"soft","m":"柔らかい"}],"field":"ビジネス"}],
   ["colleague","名","pre2","同僚","My colleague helped me.","同僚が私を助けてくれた。","ラテン com+legare(任命する)→ delegate と同系。",{"syn":[{"w":"coworker","m":"同僚"}],"field":"ビジネス"}],
   ["client","名","pre2","依頼人・顧客","The lawyer met his client.","弁護士は依頼人に会った。","ラテン cliens(従属者)。",{"syn":[{"w":"customer","m":"顧客"}],"field":"ビジネス"}],

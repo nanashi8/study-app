@@ -196,8 +196,10 @@ test('端末の声が読み違えやすい語は、台帳の読みをかなで�
       assert.equal(applyJapaneseSpeechReadings(source[part], list), text)
     }
   }
-  assert.equal(Object.keys(JAPANESE_SPEECH_READINGS).length, 852)
-  assert.equal(pairs, 985)
+  // 2026-12-15、分かりにくい漢語（黙従・相反する・予示する など）を意味と例文の和訳から書き直し、当てていた読みを外して
+  // 852 → 839語、985 → 970組（requests/2026-12-15-hard-meaning-words.json）。
+  assert.equal(Object.keys(JAPANESE_SPEECH_READINGS).length, 839)
+  assert.equal(pairs, 970)
 
   const japanese = (items) => items.map((item) => item.segments.filter((segment) => segment.lang === 'ja-JP').map((segment) => segment.text))
   // 後＝あと、間＝あいだ、数と助数詞は数字も含めて読む。

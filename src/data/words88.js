@@ -27,7 +27,7 @@ const RAW = [
   ['mirth', '名', '1', '笑い騒ぎ・陽気', "Aunt Clara's silly jokes filled the dinner table with mirth.", 'クララおばさんのばかげた冗談で、夕食の食卓は笑い騒ぎに包まれた。', '古英語 myrgth(喜び)→ merry と同系。', { syn: [{ w: 'merriment', m: '陽気' }, { w: 'glee', m: '大喜び' }], ant: [{ w: 'sorrow', m: '悲しみ' }], field: '心理' }],
   ['largesse', '名', '1', '気前のよさ・施し', 'Thanks to the largesse of a local businessman, the school got new computers.', '地元の実業家の気前のよさのおかげで、その学校は新しいパソコンを手に入れた。', '古フランス largesse(気前のよさ)→ large と同系。', { syn: [{ w: 'generosity', m: '寛大さ' }, { w: 'munificence', m: '物惜しみしないこと' }], ant: [{ w: 'stinginess', m: 'けち' }], field: '社会' }],
   ['lull', '動', '1', '寝かしつける・なだめる・小休止(名)', 'The gentle rocking of the train lulled the baby to sleep.', '電車のやさしい揺れが、赤ちゃんを寝かしつけてくれた。', '中英語 lullen(あやす音)。', { syn: [{ w: 'soothe', m: 'なだめる' }, { w: 'calm', m: '落ち着かせる' }], ant: [{ w: 'agitate', m: 'かき立てる' }], field: '一般' }],
-  ['brevity', '名', '1', '簡潔さ・短さ', "Our teacher praised the brevity of Ami's speech, which lasted just one minute.", '先生は、わずか1分で終わったアミのスピーチの簡潔さをほめた。', 'ラテン brevis(短い)→ brief と同系。', { syn: [{ w: 'conciseness', m: '簡潔' }, { w: 'shortness', m: '短さ' }], ant: [{ w: 'verbosity', m: '冗長' }], fam: [{ w: 'brief', m: '簡潔な' }], field: '言語' }],
+  ['brevity', '名', '1', '簡潔さ・短さ', "Our teacher praised the brevity of Ami's speech, which lasted just one minute.", '先生は、わずか1分で終わったアミのスピーチの簡潔さをほめた。', 'ラテン brevis(短い)→ brief と同系。', { syn: [{ w: 'conciseness', m: '簡潔' }, { w: 'shortness', m: '短さ' }], ant: [{ w: 'verbosity', m: 'だらだらと長いこと' }], fam: [{ w: 'brief', m: '簡潔な' }], field: '言語' }],
 ]
 
 export const WORDS_MORE87 = RAW.map(expandCompact)

@@ -34,7 +34,7 @@ const RAW = [
   ['undermine', '動', '1', '弱らせる・むしばむ', 'Doubt undermined his confidence.', '疑念が彼の自信をむしばんだ。', 'under(下)+mine(坑道を掘る)→土台を崩す。', { syn: [{ w: 'weaken', m: '弱める' }], ant: [{ w: 'strengthen', m: '強める' }], field: '動作・行為' }],
   ['validate', '動', '1', '正当性を証明する・有効にする', 'The data validates the theory.', 'そのデータは理論を裏づける。', 'ラテン validus(強い)→ valid と同源。', { syn: [{ w: 'confirm', m: '確認する' }, { w: 'verify', m: '検証する' }], ant: [{ w: 'invalidate', m: '無効にする' }], field: '動作・行為' }],
   // 学術形容詞
-  ['analogous', '形', '1', '類似した・相似の', 'The heart is analogous to a pump.', '心臓はポンプに似ている。', 'ギリシャ analogos(比例した)。', { syn: [{ w: 'similar', m: '似た' }, { w: 'comparable', m: '比較できる' }], field: '性質・状態' }],
+  ['analogous', '形', '1', '類似した', 'The heart is analogous to a pump.', '心臓はポンプに似ている。', 'ギリシャ analogos(比例した)。', { syn: [{ w: 'similar', m: '似た' }, { w: 'comparable', m: '比較できる' }], field: '性質・状態' }],
   ['compatible', '形', 'pre1', '互換性のある・相性のよい', 'These parts are compatible.', 'これらの部品は互換性がある。', 'ラテン com+pati(共に感じる)→ passion と同系。', { ant: [{ w: 'incompatible', m: '相いれない' }], field: '技術' }],
   ['conceptual', '形', '1', '概念的な', 'It is a conceptual model.', 'それは概念的な模型だ。', 'concept(概念)+ -ual→ cept と同系。', { syn: [{ w: 'abstract', m: '抽象的な' }], field: '性質・状態' }],
   ['concise', '形', '1', '簡潔な', 'Keep your answer concise.', '回答は簡潔に。', 'ラテン con+caedere(切る)→ precise と同系。', { syn: [{ w: 'brief', m: '短い' }, { w: 'succinct', m: '簡潔な' }], ant: [{ w: 'lengthy', m: '長たらしい' }], field: '性質・状態' }],

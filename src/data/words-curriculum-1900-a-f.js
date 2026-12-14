@@ -84,7 +84,7 @@ clip	動	3	切り取る・切り抜く	She clipped the article from the newspape
 colorful	形	3	色彩豊かな・多彩な	Colorful flags decorated the street.	色鮮やかな旗が通りを飾った。	color（色）＋-ful（〜に満ちた）から、「色に満ちた」を表す。	性質・状態
 comedy	名	3	喜劇・コメディー	The comedy made the whole audience laugh.	その喜劇は観客全員を笑わせた。	ギリシャ語 komoidia（祝祭の歌・喜劇）を経て、笑いを中心とする作品を表す。	芸術
 congestion	名	2	混雑・うっ血	The city introduced buses to reduce traffic congestion.	その市は交通渋滞を減らすためバスを導入した。	ラテン語 con-（一緒に）＋gerere（運ぶ・集める）から、物が一か所に詰まる状態を表す。	交通
-cortex	名	2	皮質・外皮	The cerebral cortex processes complex information.	大脳皮質は複雑な情報を処理する。	ラテン語 cortex（樹皮・外側の層）から、器官の外層を指す専門語になった。	医学
+cortex	名	2	(脳などの)外側の層・外皮	The cerebral cortex processes complex information.	大脳皮質は複雑な情報を処理する。	ラテン語 cortex（樹皮・外側の層）から、器官の外層を指す専門語になった。	医学
 counterpart	名	pre2	対応する人・物	The minister met her French counterpart.	その大臣はフランスの同職者と会談した。	counter-（対応する）＋part（役割・部分）から、別の組織で同じ役割を持つものを表す。	社会
 county	名	2	郡・州に相当する行政区	The county opened a new public library.	その郡は新しい公共図書館を開設した。	古フランス語 conte（伯爵）の領地を表す語から、行政区画の名になった。	政治
 cue	名	2	合図・きっかけ	The lights were her cue to enter the stage.	照明が彼女の舞台登場の合図だった。	舞台台本の合図を示した文字 Q と結び付ける説が有力で、演技開始の合図を表すようになった。	コミュニケーション

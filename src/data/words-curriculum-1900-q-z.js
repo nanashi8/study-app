@@ -17,7 +17,7 @@ regain	動	pre2	取り戻す	The patient gradually regained her strength.	患者
 relay	名	3	リレー・中継	Our class won the four-hundred-meter relay.	私たちのクラスは400メートルリレーで優勝した。	古フランス語 relaier（交代させる）から、交代で受け渡す競技や中継を表す。	スポーツ
 researcher	名	3	研究者	The researcher collected water samples from the river.	研究者は川から水の試料を採取した。	research（研究する）＋人を表す -er。	学問
 restroom	名	4	トイレ・化粧室	The restroom is beside the main entrance.	トイレは正面入口の横にある。	rest（休む）＋room（部屋）の婉曲的な複合語で、公共施設のトイレを表す。	食・生活
-rhyme	名	2	韻・押韻	The last two lines end in rhyme.	最後の2行は韻を踏んで終わる。	古フランス語 rime を経て、「詩行の末尾で音が対応すること」を表す。	文学
+rhyme	名	2	韻・韻を踏むこと	The last two lines end in rhyme.	最後の2行は韻を踏んで終わる。	古フランス語 rime を経て、「詩行の末尾で音が対応すること」を表す。	文学
 rid	動	pre2	取り除く・免れさせる	The town plans to rid the river of plastic waste.	町は川からプラスチックごみを取り除く計画だ。	古ノルド語 rythja（取り除く）に由来し、rid A of B の形で使うことが多い。	動作・行為
 robot	名	3	ロボット	The robot sorts packages by size.	そのロボットは荷物を大きさ別に仕分ける。	チェコ語 robota（強制労働）をもとに戯曲で作られ、機械の働き手を表すようになった。	技術
 row	名	4	列・並び	We sat in the front row.	私たちは最前列に座った。	「列」は古英語 raw に由来する。口論を表す row は別系統で発音も /raʊ/ と異なる。	一般
@@ -25,7 +25,7 @@ royal	形	pre2	王室の・王の	The royal palace is open to visitors today.	�
 rub	動	2	こする・すり込む	Rub the surface gently with a soft cloth.	柔らかい布で表面を優しくこすってください。	中英語 rubben にさかのぼる語で、摩擦を加える動作を表す。	動作・行為
 rugby	名	4	ラグビー	She joined the school rugby club.	彼女は学校のラグビー部に入った。	競技が発達した英国の Rugby School の地名に由来する。	スポーツ
 runner	名	3	走者・ランナー	The final runner crossed the line first.	最後の走者が最初にゴール線を越えた。	run（走る）＋人を表す -er。	スポーツ
-scan	動	pre2	詳しく調べる・走査する	The machine scans each ticket at the gate.	その機械は改札で各切符を読み取る。	ラテン語 scandere（詩の韻律を区切る）から、順に細かく調べる意味へ広がった。	技術
+scan	動	pre2	詳しく調べる・(機械で)読み取る	The machine scans each ticket at the gate.	その機械は改札で各切符を読み取る。	ラテン語 scandere（詩の韻律を区切る）から、順に細かく調べる意味へ広がった。	技術
 seafood	名	3	魚介類	The market sells fresh local seafood.	その市場は新鮮な地元の魚介類を売っている。	sea（海）＋food（食べ物）の複合語。	食・生活
 seasonal	形	2	季節の・季節ごとの	The cafe uses seasonal fruit in its desserts.	そのカフェはデザートに旬の果物を使う。	season（季節）＋-al（〜に関する）。	時間・数量
 semester	名	3	学期（主に2学期制の）	The spring semester begins next week.	春学期は来週始まる。	ラテン語 sex（6）＋mensis（月）から「6か月」を表し、学期の意味になった。	教育

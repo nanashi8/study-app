@@ -28,7 +28,7 @@ const RAW = [
   ['reckon', '動', 'pre1', '思う・計算する・みなす', 'I reckon it will rain.', '雨になると思う。', '古英語 gerecenian(数える)。', { syn: [{ w: 'suppose', m: '思う' }, { w: 'calculate', m: '計算する' }], field: '動作・行為' }],
   ['foresee', '動', '1', '予見する・見越す', 'No one could foresee the result.', '誰も結果を予見できなかった。', 'fore(前もって)+see(見る)。', { syn: [{ w: 'predict', m: '予測する' }, { w: 'anticipate', m: '予期する' }], field: '動作・行為' }],
   ['envision', '動', '1', '思い描く・心に描く', 'She envisioned a better future.', '彼女はより良い未来を思い描いた。', 'en(中に)+vision(像)→ vis と同系。', { syn: [{ w: 'imagine', m: '想像する' }, { w: 'visualize', m: '視覚化する' }], field: '動作・行為' }],
-  ['scrutinize', '動', '1', '精査する・じっくり調べる', 'They scrutinized the contract.', '彼らは契約を精査した。', 'ラテン scrutari(ぼろを調べる)。', { syn: [{ w: 'examine', m: '調べる' }, { w: 'inspect', m: '検査する' }], field: '動作・行為' }],
+  ['scrutinize', '動', '1', 'じっくり調べる', 'They scrutinized the contract.', '彼らは契約をじっくり調べた。', 'ラテン scrutari(ぼろを調べる)。', { syn: [{ w: 'examine', m: '調べる' }, { w: 'inspect', m: '検査する' }], field: '動作・行為' }],
   ['deem', '動', '1', '〜とみなす・思う', 'They deemed it necessary.', '彼らはそれを必要とみなした。', '古英語 dēman(判断する)→ doom と同系。', { syn: [{ w: 'consider', m: 'みなす' }, { w: 'regard', m: 'みなす' }], field: '動作・行為' }],
   // 社会・文化
   ['etiquette', '名', '1', '礼儀作法・エチケット', 'Table etiquette matters here.', 'ここでは食事の作法が大切だ。', 'フランス étiquette(札・規則)→ ticket と同系。', { syn: [{ w: 'manners', m: '作法' }], field: '社会' }],
@@ -42,7 +42,7 @@ const RAW = [
   // 上級形容詞
   ['widespread', '形', 'pre1', '広範囲の・広まった', 'The disease is widespread.', 'その病気は広く蔓延している。', 'wide(広く)+spread(広がった)。', { syn: [{ w: 'prevalent', m: '広く行き渡った' }, { w: 'common', m: '一般的な' }], ant: [{ w: 'rare', m: 'まれな' }], field: '性質・状態' }],
   ['rampant', '形', '1', '蔓延した・はびこる', 'Corruption was rampant.', '汚職が横行していた。', '古フランス ramper(這い上がる)→ ramp と同系。', { syn: [{ w: 'widespread', m: '広まった' }, { w: 'uncontrolled', m: '抑えられない' }], field: '性質・状態' }],
-  ['sparse', '形', '1', 'まばらな・希薄な', 'The area has a sparse population.', 'その地域は人口がまばらだ。', 'ラテン spargere(まく)→ disperse と同系。', { syn: [{ w: 'scattered', m: '散在した' }], ant: [{ w: 'dense', m: '密集した' }], field: '性質・状態' }],
+  ['sparse', '形', '1', 'まばらな・希薄な', 'The area has a sparse population.', 'その地域は人口がまばらだ。', 'ラテン spargere(まく)→ disperse と同系。', { syn: [{ w: 'scattered', m: 'あちこちにある' }], ant: [{ w: 'dense', m: '密集した' }], field: '性質・状態' }],
   ['deficient', '形', '1', '不足した・欠陥のある', 'The diet is deficient in iron.', 'その食事は鉄分が不足している。', 'ラテン de+facere(する)→ deficit と同系。', { syn: [{ w: 'lacking', m: '欠けた' }, { w: 'inadequate', m: '不十分な' }], ant: [{ w: 'sufficient', m: '十分な' }], field: '性質・状態' }],
   ['fashionable', '形', 'pre1', '流行の・おしゃれな', 'She wears fashionable clothes.', '彼女はおしゃれな服を着る。', 'fashion(流行)+ -able。', { syn: [{ w: 'stylish', m: 'しゃれた' }, { w: 'trendy', m: '流行の' }], ant: [{ w: 'old-fashioned', m: '時代遅れの' }], field: '性質・状態' }],
   // 上級動詞（社会・態度）

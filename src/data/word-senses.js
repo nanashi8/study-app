@@ -741,8 +741,8 @@ export const WORD_SENSES = Object.freeze({
   ]),
   deliberate: Object.freeze([
     Object.freeze({
-      pos: '動', level: '1', meaning: '熟議する・よく話し合って考える',
-      example: Object.freeze({ en: 'The committee deliberated for hours before the vote.', ja: '委員会は採決の前に何時間も熟議した。' }),
+      pos: '動', level: '1', meaning: 'よく話し合って考える',
+      example: Object.freeze({ en: 'The committee deliberated for hours before the vote.', ja: '委員会は採決の前に何時間もよく話し合って考えた。' }),
     }),
   ]),
   population: Object.freeze([

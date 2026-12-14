@@ -88,7 +88,7 @@ const RAW = [
   ["strict","形","3","厳しい・厳格な","My teacher is very strict.","私の先生はとても厳しい。","ラテン stringere(締める)→ strain と同源。",{"field":"性質・状態"}],
   ["stubborn","形","pre1","頑固な","He is too stubborn to listen.","彼は頑固で人の話を聞かない。","中英語 stiborn(由来不確か)。",{"field":"性質・状態"}],
   ["subtle","形","1","微妙な・かすかな","There is a subtle difference.","微妙な違いがある。","ラテン subtilis(きめ細かい)。",{"field":"性質・状態"}],
-  ["superficial","形","1","表面的な・浅薄な","His knowledge is superficial.","彼の知識は表面的だ。","ラテン super(上)+facies(面)→ face と同源。",{"field":"性質・状態"}],
+  ["superficial","形","1","表面的な・考えの浅い","His knowledge is superficial.","彼の知識は表面的だ。","ラテン super(上)+facies(面)→ face と同源。",{"field":"性質・状態"}],
   ["superior","形","pre1","優れた・上位の","This model is superior to that.","この型はあれより優れている。","ラテン superior(より上の)→ super。",{"field":"性質・状態"}],
   ["swift","形","pre1","迅速な・素早い","They took swift action.","彼らは迅速に行動した。","古英語 swift「速い」。",{"field":"性質・状態"}],
   ["temporary","形","pre2","一時的な","It is only a temporary job.","それは一時的な仕事にすぎない。","ラテン tempus(時)→ temporal と同源。",{"field":"性質・状態"}],

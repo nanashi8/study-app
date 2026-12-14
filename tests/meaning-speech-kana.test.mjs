@@ -17,9 +17,13 @@ test('英単語の全見出し語で、意味の漢字はすべて台帳のか�
   assert.deepEqual(problems, [])
   assert.equal(ALL_WORDS.length, 8929)
   // 意味を足したり書き直したりして数が変わったら、その語の読みを文の中で読んで台帳へ足し、--stamp で押し直す。
-  assert.equal(wordsWithKanji, 8325)
-  assert.equal(runs, 16322)
-  assert.equal(Object.keys(MEANING_SPEECH_KANA).length, 8325)
+  // 2026-12-15、分かりにくい漢語の書き直しで、意味がかなだけになった5語（revere・longing・omnipresent・frumpy・languid）と
+  // 漢字の訳語を消してカタカナだけになった2語（ruby・nozzle）が外れ、前は読み違えの台帳でかなになっていた意味に漢字の説明が
+  // 入った4語（feud・consecrate・appeasement・licentious）が入って 8,325 → 8,322 語。
+  // 説明の言葉にしたので、かたまりは 16,322 → 16,380（requests/2026-12-15-hard-meaning-words.json）。
+  assert.equal(wordsWithKanji, 8322)
+  assert.equal(runs, 16380)
+  assert.equal(Object.keys(MEANING_SPEECH_KANA).length, 8322)
   const withKanji = ALL_WORDS.filter((word) => /\p{Script=Han}/u.test(spokenMeaning(word.id)))
   assert.deepEqual(withKanji.map((word) => word.id), [])
 })
