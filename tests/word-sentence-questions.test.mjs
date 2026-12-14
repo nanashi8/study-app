@@ -213,3 +213,46 @@ test('スペル：5問答えると空所5つの英文と和訳が出て、空所
   await page.locator('[data-sentence-continue]').click()
   await page.waitForSelector('[data-spelling-tile]')
 })
+
+// 2026-12-14 追加の指示「最後の語が残った場合でも分からないを押したら、その扱いで」。
+// わからないは答えている語だけを unknown にして答えを開き、残りは続けて答える。最後の1語でも同じ。
+test('意味・スペル：わからないは答えている語だけを「わからない」にし、残りが最後の1語でも、押せば「わからない」として記録に入る', async () => {
+  for (const mode of ['meaning', 'spelling']) {
+    await store(() => window.__sentenceTest.store.setState({ srs: {}, spellingSrs: {} }))
+    const spelling = mode === 'spelling'
+    await open('vocabQuiz', { source: SOURCE, title: '確認', size: SOURCE.ids.length, ...(spelling ? { quizType: 'spelling' } : {}) },
+      spelling ? '[data-spelling-quiz]' : 'text=この単語の意味は？')
+    for (let count = 0; count < 5; count += 1) {
+      await page.waitForSelector(spelling ? '[data-spelling-tile]' : 'text=この単語の意味は？')
+      await page.getByRole('button', { name: /わからない/ }).first().click()
+      await page.locator('[data-question-next]').first().click()
+      await page.waitForTimeout(120)
+    }
+    await page.waitForSelector(`[data-word-sentence="${mode}"]`)
+    const field = spelling ? 'spellingSrs' : 'srs'
+    const last = SENTENCE.targets.length - 1
+    const before = await records(field)
+    const unknownButton = page.locator('[data-word-sentence]').getByRole('button', { name: /わからない/ })
+    // 1語目（左から最初の空き）でわからない → その語だけ開いて、2語目が答える先になる。
+    await unknownButton.click()
+    assert.equal(await page.locator('[data-sentence-result]').count(), 0, 'わからないで残りの語まで終わった')
+    assert.equal(await page.locator('[data-sentence-target="1"][aria-current="true"]').count(), 1, '次の語が答える先にならない')
+    assert.equal(await page.locator('[data-sentence-tile="0"]').isVisible(), false, 'わからないにした語のタイルが残る')
+    // 2〜4語目は正しく入れ、最後の1語（タイルは1枚だけ）はタイルを入れずにわからない。
+    for (let index = 1; index < last; index += 1) await page.locator(`[data-sentence-tile="${index}"]`).click()
+    assert.equal(await page.locator(`[data-sentence-tile="${last}"]`).isVisible(), true)
+    await unknownButton.click()
+    await page.waitForSelector('[data-sentence-result]')
+    assert.ok((await page.locator('[data-sentence-result]').innerText()).includes(`${last - 1} / 5 語 正解`))
+    const after = await records(field)
+    // 5問の段階でも同じ語をわからないで答えているので、記録が動いたこと（わからないの数が増えた）も確かめる。
+    const unknownCount = (json) => JSON.parse(json)?.test?.unknown ?? 0
+    for (const id of [TARGET_IDS[0], TARGET_IDS[last]]) {
+      assert.equal(unknownCount(after[id]), unknownCount(before[id]) + 1, `${mode}：${id} のわからないの数が1つ増えない`)
+    }
+    assert.ok(after[TARGET_IDS[0]].includes('"lastResult":"unknown"'), `${mode}：1語目がわからないとして入らない`)
+    assert.ok(after[TARGET_IDS[last]].includes('"lastResult":"unknown"'), `${mode}：最後の1語がわからないとして入らない`)
+    for (let index = 1; index < last; index += 1) assert.ok(after[TARGET_IDS[index]].includes('"lastResult":"correct"'), `${mode}：${index + 1}語目が正解として入らない`)
+    await page.locator('[data-sentence-continue]').click()
+  }
+})
