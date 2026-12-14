@@ -8,7 +8,7 @@
   "sessions": [
     "f2aa3f36-a093-45d6-8979-87085a717fa7"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "rewrite-hard-words",
@@ -20,18 +20,19 @@
     },
     {
       "id": "linked-ledgers",
-      "text": "書き直した訳語に合わせて、読みの台帳（meaning-readings.js）・読み違えの台帳（japanese-speech-readings.js）・意味の読み上げのかなの台帳・学習者の日本語の台帳・品詞の印の理由・例文が学ぶ意味で使われているかの台帳・関連する固定値をそろえ、書き直した訳語と例文の和訳を読んで押し直す",
+      "text": "書き直した訳語に合わせて、読みの台帳（meaning-readings.js）・読み違えの台帳（japanese-speech-readings.js）・意味の読み上げのかなの台帳・学習者の日本語の台帳・品詞の印の理由・例文が学ぶ意味で使われているかの台帳・使い分けカードの候補の台帳・長文の準備の語の意味の台帳・解説の英単語の台帳・関連する固定値をそろえ、書き直した訳語と例文の和訳を読んで押し直す",
       "population": "書き直した訳語のすべて",
       "check": "node --test tests/hard-meaning-words.test.mjs tests/learner-japanese-audit.test.mjs tests/card-speech-range.test.mjs tests/meaning-speech-kana.test.mjs tests/meaning-pos-marks.test.mjs",
       "status": "done",
-      "progress": "新しい訳語216件・漢字語3語を全部読んで学習者の日本語の台帳に入れた。使われなくなった読み14語を meaning-readings.js から外した。意味の読み上げのかなは、意味が変わった170語を文の中で読み、163語の読みを決め直して7語（意味がかなだけになった語）を外し --stamp（8,325→8,322語・16,322→16,380か所）。読み違えの台帳は合わなくなった13語の行（意味10・例文3）を外した（852→839語・985→970組）。例文の和訳に同じ語が残って意味と食い違った例文は、42件の和訳を新しい意味で読める文に直し、8件は言い換えとして台帳に記録した（うち長文の本文から写した3件は本文を変えない。docs/audits/example-sense-review/batch-hard-meaning-words.tsv）。語彙強化長文の写し3行も合わせた。npm run check:content は exit 0"
+      "progress": "新しい訳語216件・漢字語3語を全部読んで学習者の日本語の台帳に入れた。使われなくなった読み14語を meaning-readings.js から外した。意味の読み上げのかなは、意味が変わった170語を文の中で読み、163語の読みを決め直して7語（意味がかなだけになった語）を外し --stamp（8,325→8,322語・16,322→16,380か所）。読み違えの台帳は合わなくなった13語の行（意味10・例文3）を外した（852→839語・985→970組）。例文の和訳に同じ語が残って意味と食い違った例文は、42件の和訳を新しい意味で読める文に直し、8件は言い換えとして台帳に記録した（うち長文の本文から写した3件は本文を変えない。docs/audits/example-sense-review/batch-hard-meaning-words.tsv）。語彙強化長文の写し3行も合わせた。npm run check:content は exit 0。全教材監査で見つかった連動する台帳も直した：使い分けカードの候補は、書き直した訳語で新しく重なった182組（単語162・熟語20）を全部読んで理由を書き（ほとんどは字がたまたま重なっただけの「別」、近い意味の組は「近」「解」）、候補でなくなった古い行11を外した。長文の準備の語は deliberate・deliberation・provenance の3か所を読んで記録した。解説の英単語の台帳は、語の成り立ちの文の7か所を読んで記録した"
     },
     {
       "id": "ship",
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "全教材監査を通して 2a0dd900 を main に push し、公開の処理の終わりまで確かめた（✅ 公開まで通った）。監査は3回目で通った（1回目・2回目は上の連動する台帳で落ちた）"
     }
   ]
 }
