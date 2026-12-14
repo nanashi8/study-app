@@ -26,6 +26,7 @@ import {
   Lightbulb,
   Refresh,
 } from '../components/Icons.jsx'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 // 単語カードは1問ごとに置き直す。問題を切り替えるたび、この空の並びへ戻す。
 const EMPTY_ARRANGEMENT = {
@@ -252,6 +253,7 @@ export function WritingExamScreen() {
     const correctCount = results.filter((item) => item.correct).length
     return (
       <div className="flex h-full flex-col bg-paper">
+        <CompletionSound />
         <header className="relative z-20 shrink-0 border-b border-brand-100 bg-white/92 px-3 pb-3 pt-2 backdrop-blur">
           <div className="flex items-center gap-2">
             <IconButton onClick={leave} aria-label="単元一覧へ戻る">

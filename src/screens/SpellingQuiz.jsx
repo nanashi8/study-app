@@ -35,6 +35,7 @@ import { useQuizSwipe } from '../components/useQuizSwipe.js'
 import { WordFamilyMark } from '../components/WordFamilyMark.jsx'
 import { WordSentenceQuestion } from '../components/WordSentenceQuestion.jsx'
 import { pickWordSentence, sentenceDue } from '../lib/wordSentences.js'
+import { playResultSound } from '../lib/soundEffects.js'
 
 // スペルのテスト（つづりの並び替え）。英単語（engine: word）と熟語・構文（engine: phrase）で共通。
 //   意味を見て、文字数の枠に1文字ずつタイルを置く。次の枠に合う文字だけが置け、
@@ -277,6 +278,7 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
 
   const settle = (answer) => {
     setOutcome(answer)
+    playResultSound(answer)
     reviewSpelling(item.id, answer, engine.skill)
     results.current[answer] += 1
     if (answer === 'correct') {

@@ -23,6 +23,7 @@ import {
   dragonVeinSourceKind,
   isDragonVeinSource,
 } from '../lib/dragonVein.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 function inferSkill({ engine, replayScreen }) {
   if (engine === 'grammar') return 'grammar'
@@ -344,6 +345,7 @@ export function SessionResultScreen() {
     const mainComplete = dragonVeinMainComplete(dragonVeinProgress)
     return (
       <div className="dragon-vein-result-screen relative min-h-full overflow-x-hidden px-3 pb-8 pt-3 text-center">
+        <CompletionSound />
         {percent >= 80 && <Confetti />}
         <div className="absolute right-3 top-3 z-20"><SpeechSettingsButton compact /></div>
         <section className="mx-auto w-full max-w-xl" data-testid="dragon-vein-result" aria-label={`${node.name}の龍脈修復結果`}>
@@ -405,6 +407,7 @@ export function SessionResultScreen() {
   if (studyCompletion) {
     return (
       <div className="relative flex h-full flex-col overflow-x-hidden bg-slate-50">
+        <CompletionSound />
         <div className="relative z-20 flex shrink-0 justify-end px-3 pt-3"><SpeechSettingsButton compact /></div>
         <StudyCompletionReport
           report={studyCompletion}
@@ -435,6 +438,7 @@ export function SessionResultScreen() {
 
   return (
     <div className="relative flex min-h-full flex-col items-center gap-5 overflow-x-hidden px-6 pb-8 pt-8 text-center">
+      <CompletionSound />
       {percent >= 80 && <Confetti />}
       <div className="absolute right-3 top-3 z-20"><SpeechSettingsButton compact /></div>
       <div className="text-6xl animate-float">{message.emoji}</div>

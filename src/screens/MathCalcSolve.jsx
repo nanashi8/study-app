@@ -21,6 +21,8 @@ import { ArrowRight, BookOpen, Refresh } from '../components/Icons.jsx'
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
 import { StudyMixEmptyNotice, currentStudyMixShare, useStudyMixRebuild } from '../components/StudyMix.jsx'
 import { QuestionSessionControls, useIndexedSessionState } from '../components/QuestionSessionControls.jsx'
+import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 // 数学の入試の計算。紙と鉛筆を使わずに、一手ずつ選んで考え方を復習する（lib/mathCalc.js）。
 // 段ごとに次の一手を選ぶと、考え方とその一手を当てた式が下に積み上がる。誤りの一手は、なぜ違うかを出して選び直させる。
@@ -149,6 +151,7 @@ export function MathCalcSolveScreen() {
     const counts = { solved: tally.solved, wrong: tally.wrong, unknown: tally.unknown }
     return (
       <div className="flex h-full flex-col overflow-y-auto p-6 text-center" data-math-calc-result>
+        <CompletionSound />
         <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
           <div className="text-6xl">{tally.solved === total ? '🏆' : tally.solved * 2 >= total ? '✨' : '📚'}</div>
           <div>
@@ -263,7 +266,12 @@ export function MathCalcSolveScreen() {
         <MathCalcMoves
           problem={problem}
           state={calc}
-          onPick={(choice) => change(pickMove(calc, problem, choice))}
+          onPick={(choice) => {
+            const next = pickMove(calc, problem, choice)
+            // 一手ごとに、正しい一手（○）・まちがえた一手（×）の音を鳴らす。
+            if (next !== calc) playAnswerSound(choice === 'ok')
+            change(next)
+          }}
           reviewed={Boolean(record)}
         />
 
@@ -286,7 +294,10 @@ export function MathCalcSolveScreen() {
           </Button>
         ) : (
           <div className="grid grid-cols-[auto_1fr] items-center gap-2">
-            <Button variant="secondary" onClick={() => change(giveUp(calc, problem))} data-math-calc-unknown>
+            <Button variant="secondary" onClick={() => {
+              playResultSound('unknown')
+              change(giveUp(calc, problem))
+            }} data-math-calc-unknown>
               わからない
             </Button>
             <p className="text-center text-xs font-bold text-ink/50" data-math-calc-left>{`残りの一手 あと${left}手`}</p>

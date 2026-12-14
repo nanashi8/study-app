@@ -23,6 +23,7 @@ import { ArrowRight, Check, Close, Sparkles, Target, Trophy } from '../component
 import { getGrammar } from '../data/grammar.js'
 import { GrammarChoiceExplanations } from '../components/GrammarChoiceExplanations.jsx'
 import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 const LEVEL_BY_ID = Object.fromEntries(DIAGNOSTIC_LEVELS.map((level) => [level.id, level]))
 const SKILL_BY_ID = Object.fromEntries(DIAGNOSTIC_SKILLS.map((skill) => [skill.id, skill]))
@@ -967,6 +968,7 @@ export function DiagnosticScreen() {
   if (phase === 'result' && result && guidance) {
     return (
       <div ref={rootRef} className="min-h-full">
+        <CompletionSound />
         <Result
           result={result}
           history={safeHistory}

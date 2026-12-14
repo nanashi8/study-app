@@ -3,6 +3,7 @@ import { sentenceParts } from '../lib/wordSentences.js'
 import { getWord } from '../data/vocab.js'
 import { Button, cx } from './ui.jsx'
 import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
+import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
 
 // 英単語の暗記・意味・スペルに何問かに1問差し込む「5語を含む短い英文」の問題（2026-12-14 利用者の依頼）。
 //   study    … 5語を押すとその語の下に英文の中での意味が出る。5語とも開くと和訳。語ごとに覚えた／まだ。
@@ -55,10 +56,12 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
   const place = (tile) => {
     if (done || current < 0 || Object.values(filled).includes(tile)) return
     if (tile !== current) {
+      playAnswerSound(false)
       setResults((before) => ({ ...before, [current]: 'wrong' }))
       setShake({ tile, at: Date.now() })
       return
     }
+    playAnswerSound(true)
     const nextFilled = { ...filled, [current]: tile }
     const nextResults = { ...results, [current]: results[current] ?? 'correct' }
     setFilled(nextFilled)
@@ -73,6 +76,7 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
   // 先にまちがえていた語は wrong のまま。
   const giveUp = () => {
     if (done || current < 0) return
+    playResultSound('unknown')
     const nextFilled = { ...filled, [current]: current }
     const nextResults = { ...results, [current]: results[current] ?? 'unknown' }
     setFilled(nextFilled)
@@ -206,7 +210,10 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
                 <button
                   key={value}
                   type="button"
-                  onClick={() => setMarks((before) => ({ ...before, [index]: value }))}
+                  onClick={() => {
+                    if (marks[index] !== value) playResultSound(value)
+                    setMarks((before) => ({ ...before, [index]: value }))
+                  }}
                   aria-pressed={marks[index] === value}
                   className={cx(
                     'rounded-full border px-3 py-1.5 text-xs font-extrabold',

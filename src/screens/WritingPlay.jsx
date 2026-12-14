@@ -46,6 +46,8 @@ import {
 import { wordBookRef } from '../lib/wordBooks.js'
 import { useWordBookSlot, wordBookSlotButtonText, wordBookSlotLabel } from '../components/WordBookSlot.jsx'
 import { MeaningText } from '../components/MeaningText.jsx'
+import { playAnswerSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 // テーマ別英作文の練習画面（2026-12-12 に作り直し。requests/2026-12-12-writing-compose-choices.json）。
 // 1画面に選ぶことは1つ：お題と構成 → 区切りごとに 書き出しの語と内容（1回で選ぶ） → 並べる → 結果。
@@ -422,6 +424,7 @@ function WritingPlayBody() {
     const plan = writingPlan(exercise, planId)
     return (
       <div className="flex h-full flex-col bg-paper">
+        <CompletionSound />
         <PlayHeader exercise={exercise} level={level} value={1} label="完成" onClose={leave} />
         <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-4">
           <section className="rounded-2xl bg-white p-4 shadow-sm">
@@ -548,6 +551,12 @@ function WritingPlayBody() {
     if (segmentComplete) return
     setBank((items) => items.filter((item) => item.id !== card.id))
     setPlaced((items) => [...items, card])
+    // 置いた瞬間に正誤が出るので、置いた1枚が赤なら不正解の音、区切りを正しく並べ終えたら正解の音を鳴らす。
+    if (seg) {
+      const nextPlaced = [...placed, card]
+      if (writingSegmentPositionResults(nextPlaced, seg, alternatives).at(-1) === false) playAnswerSound(false)
+      else if (isWritingSegmentComplete(nextPlaced, seg, alternatives)) playAnswerSound(true)
+    }
   }
 
   const returnCard = (card) => {

@@ -45,6 +45,8 @@ import {
   ArrowRight,
   Lightbulb,
 } from '../components/Icons.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 // 渡された id 配列から学習デッキを作る。一覧で選んだ順（preserveOrder）でなければ、
 // いまの記録から全教材共通の出題順に並べる（「もう一度」のたびに並べ直す）。
@@ -192,11 +194,13 @@ export function KotenStudyScreen() {
     if (recordedAnswer !== null) {
       if (!reselectable) return
       // 前へ戻って選び直したときは、このカードの最初の答えを置き換える（記録も集計も二重に数えない）。
+      playResultSound(result)
       receipts.set(i, reviseReview(receipts.get(i), result))
       setRecordedAnswer(ok)
       answerLog.record(word, ok)
       return
     }
+    playResultSound(result)
     receipts.set(i, reviewKoten(word.id, result))
     answerLog.record(word, ok)
     const nextAnswers = { ...recordedAnswers, [i]: ok }
@@ -223,6 +227,7 @@ export function KotenStudyScreen() {
     // 終わったあとは英単語と同じ結果画面。今日の成果・次にすること・復習予定・今回の語を同じ順で見せる。
     return (
       <div className="flex h-full flex-col bg-slate-50">
+        <CompletionSound />
         <StudyCompletionReport
           report={completionReport()}
           contentId="koten-vocab"

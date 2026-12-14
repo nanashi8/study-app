@@ -27,6 +27,8 @@ import { ArrowRight, BookOpen, Refresh } from '../components/Icons.jsx'
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
 import { StudyMixEmptyNotice, currentStudyMixShare, useStudyMixRebuild } from '../components/StudyMix.jsx'
 import { QuestionSessionControls, useIndexedSessionState } from '../components/QuestionSessionControls.jsx'
+import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 // 数学の入試演習。手で計算せずに、計算の経過を1行ずつ穴埋めして解く（lib/mathWork.js）。
 // 行ごとの考え方（なぜその操作をするのか）は、ヒントボタンを押したときだけ開く。最後の行が解答欄の答えになる。
@@ -155,6 +157,8 @@ export function MathExamSolveScreen() {
     const result = workResult(lines, work, { unknown })
     const seconds = Math.max(1, Math.floor((Date.now() - (draft?.startedAt ?? Date.now())) / 1000))
     // 問題ごとの記録（入試演習の記録と、出題の順に使う問題ごとの結果）に残す。
+    // 行ごとの音は答え合わせのたびに鳴らす。「わからない」で終えたときだけ、ここで不正解の音を鳴らす。
+    if (unknown) playResultSound('unknown')
     recordAttempt(problem.id, result, seconds)
     setRecord({ result, seconds, work })
     setTally((current) => ({ ...current, [result]: current[result] + 1, seconds: current.seconds + seconds }))
@@ -173,6 +177,7 @@ export function MathExamSolveScreen() {
     const missedUnits = [...new Set(missed.map((item) => item.unit))].map(unitById).filter(Boolean)
     return (
       <div className="flex h-full flex-col overflow-y-auto p-6 text-center" data-math-exam-result>
+        <CompletionSound />
         <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
           <div className="text-6xl">{tally.solved === total ? '🏆' : tally.solved * 2 >= total ? '✨' : '📚'}</div>
           <div>
@@ -311,6 +316,8 @@ export function MathExamSolveScreen() {
           onHint={(lineIndex) => changeWork((current) => openWorkHint(current, lineIndex))}
           onCheck={(lineIndex) => {
             const next = checkLine(work, lines[lineIndex], lineIndex)
+            // 行の答え合わせごとに、正しく埋めたか（○）・まちがえた空所があるか（×）の音を鳴らす。
+            if (next !== work) playAnswerSound(next[lineIndex]?.solved === true)
             changeWork(() => next)
             // 最後の行まで正しく埋めたら、そのまま解き終わりにする。
             if (workLinesDone(lines, next) === fillLineIndexes(lines).length) finish(false, next)

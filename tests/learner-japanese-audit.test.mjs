@@ -222,7 +222,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-13、上部バーのミュートの部品（src/lib/speechMute.js。画面に出す日本語は持たない）で 435（requests/2026-12-13-speech-mute.json）。
   // 2026-12-14、5語を含む短い英文の問題の部品（src/components/WordSentenceQuestion.jsx）と仕組み（src/lib/wordSentences.js）で 437
   // （requests/2026-12-14-five-word-sentences.json）。
-  assert.equal(result.learnerFiles, 437)
+  // 2026-12-15、効果音の部品（src/lib/soundEffects.js）と完了の音を鳴らす部品（src/components/CompletionSound.jsx）で 439
+  // （requests/2026-12-15-sound-effects.json。ミュートの欄の4種類の名前は src/lib/speechMute.js に書いた）。
+  assert.equal(result.learnerFiles, 439)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -344,7 +346,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-13、上部バーのミュートのボタンの名前（「音を消す」「音を出す」）で 19615（requests/2026-12-13-speech-mute.json）。
   // 2026-12-14、5語を含む短い英文の問題の部品の文言（案内・和訳・覚えた／まだ・正解の数・わからない）と仕組みの止め文で 19637
   // （requests/2026-12-14-five-word-sentences.json）。
-  assert.equal(result.learnerJapaneseEntries, 19637)
+  // 2026-12-15、ミュートの欄の4種類の名前と説明・「すべて消す」「すべて鳴らす」・「音の切り替え」の文言で 19649（ボタンの名前
+  // 「音を消す」「音を出す」は外した。requests/2026-12-15-sound-effects.json）。
+  assert.equal(result.learnerJapaneseEntries, 19649)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -406,7 +410,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-13、英作文の問題文を段で読む部品の文言で、重なりなしが 14418（requests/2026-12-13-writing-exam-layers.json）。
   // 2026-12-13、上部バーのミュートのボタンの名前（「音を消す」「音を出す」）で、重なりなしが 14420（requests/2026-12-13-speech-mute.json）。
   // 2026-12-14、5語を含む短い英文の問題の部品の文言と仕組みの止め文で、重なりなしが 14435（requests/2026-12-14-five-word-sentences.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14435)
+  // 2026-12-15、ミュートの欄の種類の名前と説明などで、重なりなしが 14446（requests/2026-12-15-sound-effects.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14446)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -461,7 +466,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-12、英作文の区切りの文の和訳（src/data/writing-theme-translations.js）を足して +1（requests/2026-12-12-writing-model-tree.json）。
   // 2026-12-12、英作文の問題文のデータ2つと部品1つを足して +3（requests/2026-12-12-writing-real-exam.json）。
   // 2026-12-13、英作文の問題文の台帳 src/data/writing-exam-reading/ の25ファイルと処理を足して +26（requests/2026-12-13-writing-exam-layers.json）。
-  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2
+  // 2026-12-15、効果音の部品 src/lib/soundEffects.js と src/components/CompletionSound.jsx で +2（requests/2026-12-15-sound-effects.json）。
+  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
     // 2026-12-09、一覧から開く暗記の部品2ファイルで +2（requests/2026-12-09-catalog-detail-to-study.json）。
     + 2
     // 2026-12-09、一覧の行の操作の部品（src/lib/useRowCallback.js）で +1（requests/2026-12-09-catalog-performance.json）。
@@ -662,7 +668,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 11438
     // 2026-12-15、英単語の意味の欄に使わない分かりにくい漢語の台帳（233語）と、その語を書き直した訳語と例文の和訳の出入り、当てていた読み違えの読みを外したことで +172
     // （requests/2026-12-15-hard-meaning-words.json）。
-    + 172)
+    + 172
+    // 2026-12-15、ミュートの欄の種類の名前と説明・効果音の部品の止め文などで +12（requests/2026-12-15-sound-effects.json）。
+    + 12)
   assert.equal(result.issues.length, 0)
 })
 

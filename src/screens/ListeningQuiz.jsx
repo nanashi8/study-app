@@ -39,6 +39,7 @@ import {
   useRevisitedAnswer,
   useUnfinishedSessionRecord,
 } from '../components/QuestionSessionControls.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
 
 const PROMPTS = Object.freeze({
   response: '最後の発話に対する、最も自然な応答を選んでください。',
@@ -223,6 +224,7 @@ export function ListeningQuizScreen() {
     const answer = resultOf(choiceId)
     if (answered) {
       // 前へ戻って選び直したときは、この問題の最初の答えを置き換える（正解数も記録も二重に数えない）。
+      playResultSound(answer)
       receipts.set(i, reviseReview(receipts.get(i), answer))
       reviseQuizTally(results.current, item.id, resultOf(selected), answer)
       setSelected(choiceId)
@@ -230,6 +232,7 @@ export function ListeningQuizScreen() {
     }
     setSelected(choiceId)
     setShowTranscript(true)
+    playResultSound(answer)
     receipts.set(i, review(item.id, answer, 'listening'))
     results.current[answer] += 1
     if (answer === 'correct') {

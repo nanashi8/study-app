@@ -24,6 +24,7 @@ import { CatalogListStudySwitch, useCatalogStudy } from './CatalogStudySwitch.js
 import { catalogStudyKnows } from '../lib/catalogStudy.js'
 import { useRowCallback } from '../lib/useRowCallback.js'
 import { useProgressiveCount } from '../lib/useProgressiveCount.js'
+import { playMarkSound } from '../lib/soundEffects.js'
 
 const DEFAULT_PAGE_SIZE = 80
 const NO_ROWS = new Set()
@@ -198,6 +199,7 @@ export function NormalLearningRecordList({
   const swipeRow = (row, direction) => {
     const result = vocabularyCatalogResultForDirection(activity, direction)
     if (!result || !reviewLearningContent(contentId, row.id, result)) return
+    playMarkSound(result)
     const label = direction === 'left' ? activityMeta.leftLabel : activityMeta.rightLabel
     setListState((current) => {
       const next = new Set(current.dismissed[activity])

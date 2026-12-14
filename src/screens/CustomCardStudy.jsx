@@ -38,6 +38,8 @@ import {
   pickCustomCards,
   templateFor,
 } from '../lib/customCards.js'
+import { playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 // 自作カード（英単語以外のテンプレート）の暗記カード。表は用語・問題・古語・漢語と読み・漢字・品詞、裏は意味・答えとほかの欄。
 // 出題順は全教材共通の決まり（lib/studyOrder.js）で、出題バランス（画面下部の「出題」）を当てる。
@@ -177,11 +179,13 @@ export function CustomCardStudyScreen() {
     const result = ok ? 'remembered' : 'forgot'
     if (recordedAnswer !== null) {
       if (!reselectable) return
+      playResultSound(result)
       receipts.set(index, reviseReview(receipts.get(index), result))
       setRecordedAnswer(ok)
       answerLog.record(card, ok)
       return
     }
+    playResultSound(result)
     receipts.set(index, reviewCard(card.id, result))
     answerLog.record(card, ok)
     const nextAnswers = { ...recordedAnswers, [index]: ok }
@@ -199,6 +203,7 @@ export function CustomCardStudyScreen() {
   if (done) {
     return (
       <div className="flex h-full flex-col bg-slate-50">
+        <CompletionSound />
         <StudyCompletionReport
           report={completionReport()}
           contentId="custom-cards"

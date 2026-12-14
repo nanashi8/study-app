@@ -47,6 +47,7 @@ import {
   useIndexedSessionState,
   useRevisitedAnswer,
 } from '../components/QuestionSessionControls.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
 
 const sessionKey = (params) => (
   `vocab-study|${JSON.stringify(params.source ?? { type: 'due' })}|${params.title ?? ''}|${params.size ?? ''}`
@@ -286,11 +287,13 @@ export function VocabStudyScreen() {
     if (recordedAnswer !== null) {
       if (!reselectable) return
       // 前へ戻って選び直したときは、このカードの最初の答えを置き換える（記録も集計も二重に数えない）。
+      playResultSound(result)
       receipts.set(i, reviseReview(receipts.get(i), result))
       results.current = reviseStudyAnswer(results.current, word.id, recordedAnswer, remembered)
       setRecordedAnswer(remembered)
       return
     }
+    playResultSound(result)
     receipts.set(i, review(word.id, result, 'vocab'))
     results.current = recordStudyAnswer(results.current, word.id, remembered)
     const nextAnswers = { ...recordedAnswers, [i]: remembered }

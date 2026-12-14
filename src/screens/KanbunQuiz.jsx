@@ -33,6 +33,8 @@ import {
   Close,
   Lightbulb,
 } from '../components/Icons.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 const ALL_QUESTIONS = 9999 // 在庫数を数えるための十分大きな上限
 
@@ -187,6 +189,7 @@ export function KanbunQuizScreen() {
     if (selected !== null) {
       // 前へ戻って選び直したときは、この問題の最初の答えを置き換える（正解数も記録も二重に数えない）。
       const previous = resultOf(selected)
+      playResultSound(result)
       receipts.set(index, reviseReview(receipts.get(index), result))
       setCorrectCount((count) => count + (result === 'correct') - (previous === 'correct'))
       setUnknownCount((count) => count + (result === 'unknown') - (previous === 'unknown'))
@@ -201,6 +204,7 @@ export function KanbunQuizScreen() {
       return
     }
     setSelected(choiceId)
+    playResultSound(result)
     receipts.set(index, review(domain, question.itemId, result))
     if (result === 'correct') {
       setCorrectCount((count) => count + 1)
@@ -224,6 +228,7 @@ export function KanbunQuizScreen() {
     const percentage = Math.round((correctCount / total) * 100)
     return (
       <div className="flex h-full flex-col overflow-y-auto p-6 text-center">
+        <CompletionSound />
         <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
           <div className="text-6xl">{percentage >= 80 ? '🏆' : percentage >= 50 ? '📕' : '🧭'}</div>
           <div>

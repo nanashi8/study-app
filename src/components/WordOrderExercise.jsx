@@ -9,6 +9,7 @@ import {
 } from '../lib/writing.js'
 import { Check, Close } from './Icons.jsx'
 import { cx } from './ui.jsx'
+import { playAnswerSound } from '../lib/soundEffects.js'
 
 // 前後を表示する形（frame）では、保存された文から前後を外して、並べた部分だけを取り出す。
 const arrangedPart = (text, frame) => {
@@ -117,6 +118,11 @@ export function WordOrderExercise({
     setWordBank(nextBank)
     setAnswerTokens(nextAnswer)
     report(nextAnswer, nextBank)
+    // 置いた瞬間に正誤を出すときは、置いた1語が赤なら不正解の音、正しく並べ終えたら正解の音を鳴らす。
+    if (liveFeedback) {
+      if (writingTokenPositionResults(nextAnswer, targetText, alternatives).at(-1) === false) playAnswerSound(false)
+      else if (nextAnswer.length === targetCount && isWritingTokenOrderCorrect(nextAnswer, targetText, alternatives)) playAnswerSound(true)
+    }
   }
 
   const returnWord = (token) => {

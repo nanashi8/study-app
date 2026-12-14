@@ -24,6 +24,8 @@ import {
   pickCustomCardQuestions,
   templateFor,
 } from '../lib/customCards.js'
+import { playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 // 自作カード（英単語以外のテンプレート）のテスト。問いの欄を読んで答えを選ぶ（教材は4択、出題は3択＋わからない）。
 // その他は意味を読んで用語を、一問一答は問題を読んで答えを、古文単語・漢語は語を読んで意味を選ぶ。
@@ -123,6 +125,7 @@ export function CustomCardQuizScreen() {
     recordQuizResult(CUSTOM_CARD_QUIZ_DOMAIN, question.cardId, result === 'correct' ? 1 : 0, 1)
     if (selected !== null) {
       const previous = resultOf(selected)
+      playResultSound(result)
       receipts.set(index, reviseReview(receipts.get(index), result))
       setCorrectCount((count) => count + (result === 'correct') - (previous === 'correct'))
       setUnknownCount((count) => count + (result === 'unknown') - (previous === 'unknown'))
@@ -133,6 +136,7 @@ export function CustomCardQuizScreen() {
       return
     }
     setSelected(choice)
+    playResultSound(result)
     receipts.set(index, reviewCard(question.cardId, result))
     if (result === 'correct') {
       setCorrectCount((count) => count + 1)
@@ -154,6 +158,7 @@ export function CustomCardQuizScreen() {
     const percentage = Math.round((correctCount / total) * 100)
     return (
       <div className="flex h-full flex-col overflow-y-auto p-6 text-center" data-custom-card-quiz-result>
+        <CompletionSound />
         <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
           <div className="text-6xl">{percentage >= 80 ? '🏆' : percentage >= 50 ? '✨' : '📚'}</div>
           <div>

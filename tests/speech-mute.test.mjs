@@ -92,12 +92,13 @@ function memoryStorage(initial = {}) {
 
 const ITEMS = [{ label: 'apple', text: 'apple', style: 'word' }, { label: 'りんご', text: 'りんご', lang: 'ja-JP' }]
 
-test('上部バー：メニューの左にミュートの切り替えボタンがあり、押すと消音と解除を切り替える', () => {
+test('上部バー：メニューの左にミュートのボタンがあり、押すと種類ごとの切り替えが開き、自動の読み上げを切り替えられる', () => {
   const shell = read('src/components/AppShell.jsx')
   const bar = shell.slice(shell.indexOf('data-global-menu-bar'), shell.indexOf('data-global-menu-button'))
   assert.ok(bar.includes('<SpeechMuteButton'), '上部バーの中・メニューのボタンより前にない')
   const button = shell.slice(shell.indexOf('function SpeechMuteButton'))
-  for (const part of ['onClick={toggleSpeechMuted}', 'aria-pressed={muted}', "'音を出す'", "'音を消す'", 'SpeakerMuted', 'SpeakerWave', 'useSyncExternalStore(subscribeSpeechMute, isSpeechMuted']) {
+  // 2026-12-15 から、押すと種類ごとの切り替えの欄が開く（tests/sound-effects.test.mjs）。
+  for (const part of ['setOpen((value) => !value)', "aria-label=\"音の切り替え\"", 'aria-expanded={open}', 'role="switch"', 'toggleSoundOff(kind.id)', 'SpeakerMuted', 'SpeakerWave', 'useSyncExternalStore(subscribeSpeechMute, getSoundSettings']) {
     assert.ok(button.includes(part), `ボタンに ${part} がない`)
   }
   let calls = 0
@@ -182,18 +183,21 @@ test('止める：ミュートにした瞬間に読み上げ中・一時停止�
 })
 
 test('端末：ミュートは端末の別の名前に保存して読み戻し、学習記録（進捗コード・同期）には載せない', async () => {
+  const savedValue = (muted) => ({ muted, off: { speech: muted, answer: false, card: false, complete: false } })
   for (const value of [true, false]) {
     const storage = memoryStorage()
     await loadSpeechMute(storage)
     setSpeechMuted(value)
-    assert.deepEqual(storage.values[SPEECH_MUTE_NAME], value ? { muted: true } : undefined)
+    assert.deepEqual(storage.values[SPEECH_MUTE_NAME], value ? savedValue(true) : undefined)
     setSpeechMuted(!value)
     setSpeechMuted(value)
-    assert.deepEqual(storage.values[SPEECH_MUTE_NAME], { muted: value })
-    // 開き直し：保存した値を読み戻す。
-    setSpeechMuted(!value)
-    await loadSpeechMute(memoryStorage({ [SPEECH_MUTE_NAME]: { muted: value } }))
-    assert.equal(isSpeechMuted(), value)
+    assert.deepEqual(storage.values[SPEECH_MUTE_NAME], savedValue(value))
+    // 開き直し：保存した値を読み戻す。種類別にする前の保存（{ muted }）も自動の読み上げとして引き継ぐ。
+    for (const stored of [savedValue(value), { muted: value }]) {
+      setSpeechMuted(!value)
+      await loadSpeechMute(memoryStorage({ [SPEECH_MUTE_NAME]: stored }))
+      assert.equal(isSpeechMuted(), value)
+    }
   }
   // 読み戻す前に押した値は、保存の値で上書きしない。
   const storage = memoryStorage({ [SPEECH_MUTE_NAME]: { muted: false } })
@@ -202,7 +206,7 @@ test('端末：ミュートは端末の別の名前に保存して読み戻し�
   setSpeechMuted(true)
   await loading
   assert.equal(isSpeechMuted(), true)
-  assert.deepEqual(storage.values[SPEECH_MUTE_NAME], { muted: true })
+  assert.deepEqual(storage.values[SPEECH_MUTE_NAME], { muted: true, off: { speech: true, answer: false, card: false, complete: false } })
   setSpeechMuted(false)
 
   assert.match(read('src/components/AppShell.jsx'), /loadSpeechMute\(\)/)

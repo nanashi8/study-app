@@ -5,6 +5,7 @@ import {
   formatStudyDay,
   grammarReferenceHistory,
 } from '../lib/grammarReferenceLog.js'
+import { playSound } from '../lib/soundEffects.js'
 
 // 文法の参考書の学習記録。読み終えたら「まだまだ」「理解した」を押し、
 // 押した日と結果を、目次・級をまたいだ一覧・ページの末尾に履歴として並べる。
@@ -50,7 +51,11 @@ export function StudySelfCheck({ pageId, log, today, question, onRecord }) {
               key={result}
               type="button"
               aria-pressed={on}
-              onClick={() => onRecord(result)}
+              onClick={() => {
+                // 「理解した」「まだまだ」は暗記カードの「覚えた」「まだ」と同じ音（押し直した結果が変わるときだけ）。
+                if (!on) playSound(result === 'understood' ? 'know' : 'again')
+                onRecord(result)
+              }}
               className={cx(
                 'flex min-h-12 items-center justify-center gap-1.5 rounded-xl border-2 px-2 text-sm font-extrabold transition-transform active:scale-[0.98]',
                 on ? 'text-white' : 'bg-white',

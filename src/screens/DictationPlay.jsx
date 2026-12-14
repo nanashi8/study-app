@@ -32,6 +32,7 @@ import {
   useRevisitedAnswer,
   useUnfinishedSessionRecord,
 } from '../components/QuestionSessionControls.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
 
 const clampRate = (rate) => Math.max(0.55, Math.min(1.25, rate))
 
@@ -188,6 +189,7 @@ export function DictationPlayScreen() {
     setResult(checked)
     if (redo?.index === i) {
       // 並べ直した英文は、最初の答え合わせの記録を置き換える（正解数も記録も二重に数えない）。
+      playResultSound(outcome)
       receipts.set(i, reviseReview(receipts.get(i), outcome))
       reviseQuizTally(
         results.current,
@@ -198,6 +200,7 @@ export function DictationPlayScreen() {
       setRedo(null)
       return
     }
+    playResultSound(outcome)
     receipts.set(i, review(item.id, outcome, 'dictation'))
     if (checked.passed) {
       results.current.correct++

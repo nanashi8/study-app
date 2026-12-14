@@ -30,6 +30,8 @@ import { ArrowRight, BookOpen, Check, Close, Refresh } from '../components/Icons
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
 import { StudyMixEmptyNotice, currentStudyMixShare, useStudyMixRebuild } from '../components/StudyMix.jsx'
 import { QuestionSessionControls, useIndexedSessionState } from '../components/QuestionSessionControls.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 // 社会・理科の演習。選ぶ（3択＋わからない）・数を入れる（数字キー）・並べる（順に押す）・文で書く（書いてから模範解答と
 // 採点の観点を見て、観点ごとに自分で採点する）の4つの形。
@@ -307,6 +309,7 @@ function SubjectPracticeScreen({ subject }) {
     if (!checked.filled) return
     const result = unknown ? 'unknown' : checked.correct ? 'correct' : 'wrong'
     const seconds = Math.max(1, Math.round((Date.now() - (startedAt.current[index] ?? Date.now())) / 1000))
+    playResultSound(result)
     recordPractice(subject, question.id, result, seconds)
     setRecord({ result, response })
     setTally((current) => ({ ...current, [result]: current[result] + 1 }))
@@ -325,6 +328,7 @@ function SubjectPracticeScreen({ subject }) {
       .filter(Boolean)
     return (
       <div className="flex h-full flex-col overflow-y-auto p-6 text-center" data-subject-practice-result>
+        <CompletionSound />
         <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
           <div className="text-6xl">{tally.correct === total ? '🏆' : tally.correct * 2 >= total ? '✨' : '📚'}</div>
           <div>

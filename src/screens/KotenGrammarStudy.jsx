@@ -48,6 +48,8 @@ import {
   ArrowRight,
   Lightbulb,
 } from '../components/Icons.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 const SESSION_SIZE = 20
 
@@ -196,11 +198,13 @@ export function KotenGrammarStudyScreen() {
     if (recordedAnswer !== null) {
       if (!reselectable) return
       // 前へ戻って選び直したときは、このカードの最初の答えを置き換える（記録も集計も二重に数えない）。
+      playResultSound(result)
       receipts.set(index, reviseReview(receipts.get(index), result))
       setRecordedAnswer(ok)
       answerLog.record(item, ok)
       return
     }
+    playResultSound(result)
     receipts.set(index, reviewGrammar(item.id, result))
     answerLog.record(item, ok)
     const nextAnswers = { ...recordedAnswers, [index]: ok }
@@ -227,6 +231,7 @@ export function KotenGrammarStudyScreen() {
     // 終わったあとは英単語と同じ結果画面。今日の成果・次にすること・復習予定・今回の項目を同じ順で見せる。
     return (
       <div className="flex h-full flex-col bg-slate-50">
+        <CompletionSound />
         <StudyCompletionReport
           report={completionReport()}
           contentId="koten-grammar"

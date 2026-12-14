@@ -38,6 +38,7 @@ import {
   useIndexedSessionState,
   useRevisitedAnswer,
 } from '../components/QuestionSessionControls.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
 
 const itemKind = phraseCardKind
 
@@ -187,12 +188,14 @@ export function PhraseStudyScreen() {
     if (recordedAnswer !== null) {
       if (!reselectable) return
       // 前へ戻って選び直したときは、このカードの最初の答えを置き換える（記録も集計も二重に数えない）。
+      playResultSound(result)
       receipts.set(i, reviseReview(receipts.get(i), result))
       results.current = reviseStudyAnswer(results.current, item.id, recordedAnswer, remembered)
       setRecordedAnswer(remembered)
       answerLog.record(item, remembered)
       return
     }
+    playResultSound(result)
     receipts.set(i, review(item.id, result, 'usage'))
     results.current = recordStudyAnswer(results.current, item.id, remembered)
     answerLog.record(item, remembered)

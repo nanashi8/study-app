@@ -10,6 +10,8 @@ import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, ProgressBar, IconButton, cx } from '../components/ui.jsx'
 import { Close, ArrowRight, Lightbulb, Target } from '../components/Icons.jsx'
+import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 // 数学の単元ページの「②例題」。手で計算せずに、計算の経過を1行ずつ穴埋めして進む（lib/mathWork.js）。
 //  ① 用語と考え方 … 例題に出てくる用語（意味つき）と、この型の着眼点・公式を解く前に読む
@@ -68,6 +70,7 @@ export function MathSolveScreen() {
     const pct = score.total ? Math.round((score.correct / score.total) * 100) : 0
     return (
       <div className="flex h-full flex-col items-center justify-center gap-5 p-8 text-center">
+        <CompletionSound />
         <div className="text-6xl">{pct >= 80 ? '🏆' : pct >= 50 ? '✨' : '💪'}</div>
         <div>
           <p className="font-display text-2xl font-extrabold text-ink">おつかれさま！</p>
@@ -91,6 +94,8 @@ export function MathSolveScreen() {
   // 解き終わり（全行を埋めた、または「わからない」）。わからないで終えた問題は、全行を自力で埋められなかった行として数える。
   const finishProblem = (unknown, state = work) => {
     if (solved) return
+    // 行ごとの音は答え合わせのたびに鳴らす。「わからない」で終えたときだけ、ここで不正解の音を鳴らす。
+    if (unknown) playResultSound('unknown')
     const result = unknown ? { correct: 0, total: fillLineIndexes(lines).length } : workLineScore(lines, state)
     markMathDone(p.id)
     recordContentQuizResult('math', p.id, result.correct, result.total)
@@ -146,6 +151,8 @@ export function MathSolveScreen() {
           onHint={(lineIndex) => setWork((current) => openWorkHint(current, lineIndex))}
           onCheck={(lineIndex) => {
             const next = checkLine(work, lines[lineIndex], lineIndex)
+            // 行の答え合わせごとに、正しく埋めたか（○）・まちがえた空所があるか（×）の音を鳴らす。
+            if (next !== work) playAnswerSound(next[lineIndex]?.solved === true)
             setWork(next)
             // 最後の行まで正しく埋めたら、そのまま解き終わりにする。
             if (workLinesDone(lines, next) === fillLineIndexes(lines).length) finishProblem(false, next)

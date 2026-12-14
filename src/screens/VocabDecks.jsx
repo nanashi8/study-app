@@ -47,6 +47,7 @@ import {
   VocabularyHistoryRow,
 } from '../components/VocabularyHistoryRow.jsx'
 import { LoadMoreButton } from '../components/LoadMoreButton.jsx'
+import { playMarkSound } from '../lib/soundEffects.js'
 
 const CATALOG_PAGE_SIZE = 80
 
@@ -209,6 +210,7 @@ function VocabularyCatalog({
     const result = vocabularyCatalogResultForDirection(activity, swipeDirection)
     if (!result) return
     const label = swipeDirection === 'left' ? activityMeta.leftLabel : activityMeta.rightLabel
+    playMarkSound(result)
     review(row.word.id, result, 'vocab')
     setDismissedByActivity((current) => {
       const next = new Set(current[activity])

@@ -18,6 +18,8 @@ import {
   useAnswerReceipts,
   useRevisitedAnswer,
 } from '../components/QuestionSessionControls.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
+import { CompletionSound } from '../components/CompletionSound.jsx'
 
 const ALL_EXERCISES = 9999 // 在庫数を数えるための十分大きな上限
 
@@ -109,6 +111,7 @@ export function KanbunKundokuQuizScreen() {
     if (redo?.index === index) {
       // 並べ直した問題は、最初の答えの記録を置き換える（正解数も記録も二重に数えない）。
       const wasCorrect = isCorrectKanbunKundokuOrder(exercise, redo.state.selectedIds)
+      playResultSound(isCorrect ? 'correct' : 'wrong')
       receipts.set(index, reviseReview(receipts.get(index), isCorrect ? 'correct' : 'wrong'))
       setCorrectCount((count) => count + (isCorrect ? 1 : 0) - (wasCorrect ? 1 : 0))
       if (isCorrect) setWeakIds((ids) => ids.filter((id) => id !== exercise.id))
@@ -117,6 +120,7 @@ export function KanbunKundokuQuizScreen() {
       setAnswered(true)
       return
     }
+    playResultSound(isCorrect ? 'correct' : 'wrong')
     receipts.set(index, review(exercise.id, isCorrect ? 'correct' : 'wrong'))
     if (isCorrect) {
       setCorrectCount((count) => count + 1)
@@ -171,6 +175,7 @@ export function KanbunKundokuQuizScreen() {
     const percentage = Math.round((correctCount / total) * 100)
     return (
       <div className="flex h-full flex-col overflow-y-auto p-6 text-center">
+        <CompletionSound />
         <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
           <div className="text-6xl">{percentage >= 80 ? '🏆' : '↩️'}</div>
           <div>

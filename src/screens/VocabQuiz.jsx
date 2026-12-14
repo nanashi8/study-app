@@ -48,6 +48,7 @@ import {
   useRevisitedAnswer,
   useUnfinishedSessionRecord,
 } from '../components/QuestionSessionControls.jsx'
+import { playResultSound } from '../lib/soundEffects.js'
 
 const sessionKey = (params) => (
   `vocab|${JSON.stringify(params.source ?? { type: 'due' })}|${params.title ?? ''}|${params.size ?? ''}`
@@ -280,12 +281,14 @@ function VocabQuizMeaningScreen() {
     const answer = resultOf(optionId)
     if (answered) {
       // 前へ戻って選び直したときは、この問題の最初の答えを置き換える（正解数も記録も二重に数えない）。
+      playResultSound(answer)
       receipts.set(index, reviseReview(receipts.get(index), answer))
       reviseQuizTally(results.current, word.id, resultOf(selected), answer, answerLogPositions.current[index])
       setSelected(optionId)
       return
     }
     setSelected(optionId)
+    playResultSound(answer)
     receipts.set(index, review(word.id, answer, 'vocab'))
     results.current[answer] += 1
     if (answer === 'correct') {
