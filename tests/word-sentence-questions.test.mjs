@@ -1,7 +1,8 @@
-// 英単語の暗記・意味・スペルに何問かに1問差し込む「5語を含む短い英文」（依頼 requests/2026-12-14-five-word-sentences.json）。
-// 英文のデータ（全見出し語が5語に入る・形・級・読んだ記録）は scripts/check-word-sentences.mjs が全件で確かめる。
-// ここでは、仕組み（区切り・差し込む英文の選び方）と、3つの画面で差し込まれて押して答えられ、
-// 5語の結果が今の記録（暗記・意味は srs、スペルは spellingSrs）に語ごとに入ることを確かめる。
+// 英単語の暗記・意味・スペルに10問ごとに差し込む「10語を含む文章」（依頼 requests/2026-12-14-five-word-sentences.json を
+// requests/2026-12-15-ten-word-passages.json で10語・1〜3文・45語以内・入試の題材の文章に置き換えた）。
+// 文章のデータ（全見出し語が10語に入る・形・級・題材・長さ・読んだ記録）は scripts/check-word-sentences.mjs が全件で確かめる。
+// ここでは、仕組み（区切り・差し込む文章の選び方・オン・オフ）と、3つの画面で差し込まれて押して答えられ、
+// 10語の結果が今の記録（暗記・意味は srs、スペルは spellingSrs）に語ごとに入ること、画面下部の枠の切り替えで差し込まないことを確かめる。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import net from 'node:net'
@@ -11,6 +12,9 @@ import { chromium } from 'playwright'
 import {
   WORD_SENTENCES,
   WORD_SENTENCE_INTERVAL,
+  WORD_SENTENCE_WORDS,
+  recentForSentence,
+  wordSentenceInsertOn,
   pickWordSentence,
   sentenceDue,
   sentenceParts,
@@ -21,7 +25,7 @@ import { auditWordSentences } from '../scripts/check-word-sentences.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
-test('全見出し語（全級8,929語）が、同じ級の5語を含む英文のどれかに入り、全英文の形・級・長さがそろい、読んだ記録と合う', () => {
+test('全見出し語（全級8,929語）が、同じ級の10語を含む文章のどれかに入り、全文章の形・級・題材・長さがそろい、読んだ記録と合う', () => {
   const { sentences, population, problems, missing, unreviewed } = auditWordSentences()
   assert.equal(population.length, ALL_WORDS.length)
   assert.deepEqual(problems, [])
@@ -30,19 +34,24 @@ test('全見出し語（全級8,929語）が、同じ級の5語を含む英文�
   assert.equal(sentences.length, WORD_SENTENCES.length)
 })
 
-test('全英文が5語の位置で区切れ、区切りの間の文字をつなぐと元の英文に戻る', () => {
+test('全文章が10語の位置で区切れ、区切りの間の文字をつなぐと元の文章に戻る', () => {
   assert.ok(WORD_SENTENCES.length > 0)
   for (const sentence of WORD_SENTENCES) {
     const parts = sentenceParts(sentence)
-    assert.equal(parts.filter((part) => part.target !== undefined).length, 5, sentence.en)
+    assert.equal(parts.filter((part) => part.target !== undefined).length, WORD_SENTENCE_WORDS, sentence.en)
     const joined = parts.map((part) => (part.target === undefined ? part.text : sentence.targets[part.target].form)).join('')
     assert.equal(joined, sentence.en)
   }
 })
 
-test('答えた数が区切り（5問）に来たときだけ差し込み、直前の語を多く含む英文を、同じ回で2度出さずに選ぶ', () => {
-  assert.equal(WORD_SENTENCE_INTERVAL, 5)
-  assert.deepEqual([0, 1, 4, 5, 9, 10].map(sentenceDue), [false, false, false, true, false, true])
+test('答えた数が区切り（10問）に来たときだけ差し込み（切り替えがオフなら差し込まない）、直前の10語を多く含む文章を、同じ回で2度出さずに選ぶ', () => {
+  assert.equal(WORD_SENTENCE_INTERVAL, 10)
+  assert.equal(WORD_SENTENCE_WORDS, 10)
+  assert.deepEqual([0, 1, 9, 10, 19, 20].map((count) => sentenceDue(count)), [false, false, false, true, false, true])
+  assert.deepEqual([10, 20].map((count) => sentenceDue(count, false)), [false, false])
+  assert.equal(wordSentenceInsertOn({}), true)
+  assert.equal(wordSentenceInsertOn({ wordSentenceInsert: false }), false)
+  assert.deepEqual(recentForSentence(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k']), ['k', 'j', 'i', 'h', 'g', 'f', 'e', 'd', 'c', 'b'])
   const sentence = WORD_SENTENCES[0]
   const ids = sentence.targets.map((target) => target.wordId)
   assert.equal(pickWordSentence([...ids].reverse()).id, sentence.id)
@@ -95,7 +104,7 @@ after(async () => {
 
 const store = (fn, arg) => page.evaluate(fn, arg)
 
-// 代表：英文に先頭の語・文中の語がそろう最初の英文。その5語＋もう1語で6問の回にする（5問答えると差し込まれる）。
+// 代表：文章に先頭の語・文中の語がそろう最初の文章。その10語＋もう1語で11問の回にする（10問答えると差し込まれる）。
 const SENTENCE = WORD_SENTENCES[0]
 const TARGET_IDS = SENTENCE.targets.map((target) => target.wordId)
 const EXTRA_ID = WORD_SENTENCES.find((sentence) => sentence.level === SENTENCE.level && sentence.targets.every((target) => !TARGET_IDS.includes(target.wordId))).targets[0].wordId
@@ -137,23 +146,23 @@ async function answerTiles({ firstWrong }) {
   await page.waitForSelector('[data-sentence-result]')
 }
 
-test('暗記：5枚答えると英文の確認が出て、語を押すと文中の意味、5語に覚えた／まだを付けると暗記の記録（srs）に入り次のカードへ', async () => {
+test('暗記：10枚答えると文章の確認が出て、語を押すと文中の意味、10語に覚えた／まだを付けると暗記の記録（srs）に入り次のカードへ', async () => {
   await store(() => window.__sentenceTest.store.setState({ srs: {}, spellingSrs: {} }))
   await open('vocabStudy', { source: SOURCE, title: '確認', size: SOURCE.ids.length }, '[data-vocab-study-actions]')
-  for (let count = 0; count < 5; count += 1) {
+  for (let count = 0; count < WORD_SENTENCE_INTERVAL; count += 1) {
     await page.getByRole('button', { name: /覚えた👍/ }).click()
     await page.waitForTimeout(80)
   }
   await page.waitForSelector('[data-word-sentence="study"]')
   assert.equal(await page.locator('[data-word-sentence-id]').getAttribute('data-word-sentence-id'), SENTENCE.id)
   const beforeMarks = await records('srs')
-  // 和訳は5語とも開くまで出ない。
+  // 和訳は10語とも開くまで出ない。
   assert.equal(await page.locator('[data-word-sentence-ja]').count(), 0)
-  for (let index = 0; index < 5; index += 1) await page.locator(`[data-sentence-target="${index}"]`).click()
+  for (let index = 0; index < SENTENCE.targets.length; index += 1) await page.locator(`[data-sentence-target="${index}"]`).click()
   const text = await page.locator('[data-word-sentence-text]').innerText()
   for (const target of SENTENCE.targets) assert.ok(text.includes(target.gloss), `文中の意味が出ない：${target.gloss}`)
   assert.ok((await page.locator('[data-word-sentence-ja]').innerText()).includes(SENTENCE.ja))
-  await assertNoOverflow('暗記の英文')
+  await assertNoOverflow('暗記の文章')
   // まだ付け終わらないうちは次へ進めない。
   assert.equal(await page.locator('[data-sentence-continue]').isDisabled(), true)
   for (const [index, wordId] of TARGET_IDS.entries()) {
@@ -166,10 +175,10 @@ test('暗記：5枚答えると英文の確認が出て、語を押すと文中�
   assert.ok(afterMarks[TARGET_IDS[0]].includes('forgot') || afterMarks[TARGET_IDS[0]] !== afterMarks[TARGET_IDS[1]], 'まだ と 覚えた が同じ記録になった')
 })
 
-test('意味：5問答えると英文の問題が出て、語を押してから意味のタイルを入れ、まちがえた語は不正解として srs に入る', async () => {
+test('意味：10問答えると文章の問題が出て、語を押してから意味のタイルを入れ、まちがえた語は不正解として srs に入る', async () => {
   await store(() => window.__sentenceTest.store.setState({ srs: {}, spellingSrs: {} }))
   await open('vocabQuiz', { source: SOURCE, title: '確認', size: SOURCE.ids.length }, 'text=この単語の意味は？')
-  for (let count = 0; count < 5; count += 1) {
+  for (let count = 0; count < WORD_SENTENCE_INTERVAL; count += 1) {
     await page.waitForSelector('text=この単語の意味は？')
     await page.getByRole('button', { name: /わからない/ }).first().click()
     await page.locator('[data-question-next]').first().click()
@@ -178,9 +187,9 @@ test('意味：5問答えると英文の問題が出て、語を押してから�
   await page.waitForSelector('[data-word-sentence="meaning"]')
   const beforeAnswer = await records('srs')
   await answerTiles({ firstWrong: true })
-  await assertNoOverflow('意味の英文')
+  await assertNoOverflow('意味の文章')
   const result = await page.locator('[data-sentence-result]').innerText()
-  assert.ok(result.includes('4 / 5 語 正解'), result)
+  assert.ok(result.includes(`${WORD_SENTENCE_WORDS - 1} / ${WORD_SENTENCE_WORDS} 語 正解`), result)
   const afterAnswer = await records('srs')
   for (const id of TARGET_IDS) assert.notEqual(afterAnswer[id], beforeAnswer[id], `${id} の意味の記録が変わらない`)
   assert.ok(afterAnswer[TARGET_IDS.at(-1)].includes('wrong'), '揺れた語が不正解として残らない')
@@ -188,10 +197,10 @@ test('意味：5問答えると英文の問題が出て、語を押してから�
   await page.waitForSelector('text=この単語の意味は？')
 })
 
-test('スペル：5問答えると空所5つの英文と和訳が出て、空所を押してから英単語のタイルを入れ、結果は spellingSrs に入る', async () => {
+test('スペル：10問答えると空所10の文章と和訳が出て、空所を押してから英単語のタイルを入れ、結果は spellingSrs に入る', async () => {
   await store(() => window.__sentenceTest.store.setState({ srs: {}, spellingSrs: {} }))
   await open('vocabQuiz', { source: SOURCE, title: '確認', size: SOURCE.ids.length, quizType: 'spelling' }, '[data-spelling-quiz]')
-  for (let count = 0; count < 5; count += 1) {
+  for (let count = 0; count < WORD_SENTENCE_INTERVAL; count += 1) {
     await page.waitForSelector('[data-spelling-tile]')
     await page.getByRole('button', { name: /わからない/ }).first().click()
     await page.locator('[data-question-next]').first().click()
@@ -199,17 +208,17 @@ test('スペル：5問答えると空所5つの英文と和訳が出て、空所
   }
   await page.waitForSelector('[data-word-sentence="spelling"]')
   assert.ok((await page.locator('[data-word-sentence-ja]').innerText()).includes(SENTENCE.ja))
-  // 答える前は英文に5語のつづりを出さない（空所の番号だけ）。
+  // 答える前は文章に10語のつづりを出さない（空所の番号だけ）。
   const blanks = await page.locator('[data-sentence-blank]').allInnerTexts()
-  assert.deepEqual(blanks.map((text) => text.trim()), ['1', '2', '3', '4', '5'])
+  assert.deepEqual(blanks.map((text) => text.trim()), SENTENCE.targets.map((_, index) => String(index + 1)))
   const beforeSrs = await records('srs')
   const beforeSpelling = await records('spellingSrs')
   await answerTiles({ firstWrong: false })
-  await assertNoOverflow('スペルの英文')
-  assert.ok((await page.locator('[data-sentence-result]').innerText()).includes('5 / 5 語 正解'))
+  await assertNoOverflow('スペルの文章')
+  assert.ok((await page.locator('[data-sentence-result]').innerText()).includes(`${WORD_SENTENCE_WORDS} / ${WORD_SENTENCE_WORDS} 語 正解`))
   const afterSpelling = await records('spellingSrs')
   for (const id of TARGET_IDS) assert.notEqual(afterSpelling[id], beforeSpelling[id], `${id} のスペルの記録が変わらない`)
-  assert.deepEqual(await records('srs'), beforeSrs, 'スペルの英文が意味の記録（srs）を動かした')
+  assert.deepEqual(await records('srs'), beforeSrs, 'スペルの文章が意味の記録（srs）を動かした')
   await page.locator('[data-sentence-continue]').click()
   await page.waitForSelector('[data-spelling-tile]')
 })
@@ -222,7 +231,7 @@ test('意味・スペル：わからないは答えている語だけを「わ�
     const spelling = mode === 'spelling'
     await open('vocabQuiz', { source: SOURCE, title: '確認', size: SOURCE.ids.length, ...(spelling ? { quizType: 'spelling' } : {}) },
       spelling ? '[data-spelling-quiz]' : 'text=この単語の意味は？')
-    for (let count = 0; count < 5; count += 1) {
+    for (let count = 0; count < WORD_SENTENCE_INTERVAL; count += 1) {
       await page.waitForSelector(spelling ? '[data-spelling-tile]' : 'text=この単語の意味は？')
       await page.getByRole('button', { name: /わからない/ }).first().click()
       await page.locator('[data-question-next]').first().click()
@@ -238,14 +247,14 @@ test('意味・スペル：わからないは答えている語だけを「わ�
     assert.equal(await page.locator('[data-sentence-result]').count(), 0, 'わからないで残りの語まで終わった')
     assert.equal(await page.locator('[data-sentence-target="1"][aria-current="true"]').count(), 1, '次の語が答える先にならない')
     assert.equal(await page.locator('[data-sentence-tile="0"]').isVisible(), false, 'わからないにした語のタイルが残る')
-    // 2〜4語目は正しく入れ、最後の1語（タイルは1枚だけ）はタイルを入れずにわからない。
+    // 2〜9語目は正しく入れ、最後の1語（タイルは1枚だけ）はタイルを入れずにわからない。
     for (let index = 1; index < last; index += 1) await page.locator(`[data-sentence-tile="${index}"]`).click()
     assert.equal(await page.locator(`[data-sentence-tile="${last}"]`).isVisible(), true)
     await unknownButton.click()
     await page.waitForSelector('[data-sentence-result]')
-    assert.ok((await page.locator('[data-sentence-result]').innerText()).includes(`${last - 1} / 5 語 正解`))
+    assert.ok((await page.locator('[data-sentence-result]').innerText()).includes(`${last - 1} / ${WORD_SENTENCE_WORDS} 語 正解`))
     const after = await records(field)
-    // 5問の段階でも同じ語をわからないで答えているので、記録が動いたこと（わからないの数が増えた）も確かめる。
+    // 10問の段階でも同じ語をわからないで答えているので、記録が動いたこと（わからないの数が増えた）も確かめる。
     const unknownCount = (json) => JSON.parse(json)?.test?.unknown ?? 0
     for (const id of [TARGET_IDS[0], TARGET_IDS[last]]) {
       assert.equal(unknownCount(after[id]), unknownCount(before[id]) + 1, `${mode}：${id} のわからないの数が1つ増えない`)
@@ -255,4 +264,84 @@ test('意味・スペル：わからないは答えている語だけを「わ�
     for (let index = 1; index < last; index += 1) assert.ok(after[TARGET_IDS[index]].includes('"lastResult":"correct"'), `${mode}：${index + 1}語目が正解として入らない`)
     await page.locator('[data-sentence-continue]').click()
   }
+})
+
+// 2026-12-15 依頼「下部コントローラーで、その出題を挿入するかしないかオンオフできるように」。
+// 画面下部の枠の「出題」の切り替えは英単語の暗記・意味・スペルに共通の1つ（出題バランスと同じく開いた教材の値。
+// メニューの設定にも同じ切り替えがある）。オフにすると10問答えても差し込まない。
+// 保存された切り替えの値（教材ごとの値があればそれ、なければ全体の値）。
+const savedInsertValue = () => {
+  const { byContent = {}, wordSentenceInsert } = window.__sentenceTest.store.getState().settings
+  const scoped = Object.values(byContent).map((values) => values?.wordSentenceInsert).filter((value) => value !== undefined)
+  return scoped.length ? scoped.every((value) => value !== false) : wordSentenceInsert !== false
+}
+
+test('画面下部の枠の「出題」の切り替えで文章の問題の差し込みをオフにすると、暗記・意味・スペルとも10問答えても差し込まない', async () => {
+  await store(() => window.__sentenceTest.store.setState({ srs: {}, spellingSrs: {} }))
+  await open('vocabStudy', { source: SOURCE, title: '確認', size: SOURCE.ids.length }, '[data-vocab-study-actions]')
+  // 出題の欄に切り替えがあり、既定はオン。押すとオフになり、設定に保存される。
+  const toggle = page.locator('[data-word-sentence-toggle]').first()
+  assert.equal(await toggle.getAttribute('data-word-sentence-toggle'), 'on')
+  await toggle.evaluate((element) => element.click())
+  await page.waitForSelector('[data-word-sentence-toggle="off"]', { state: 'attached' })
+  assert.equal(await store(savedInsertValue), false)
+  for (let count = 0; count < WORD_SENTENCE_INTERVAL; count += 1) {
+    await page.getByRole('button', { name: /覚えた👍/ }).click()
+    await page.waitForTimeout(80)
+  }
+  await page.waitForSelector('[data-vocab-study-actions]')
+  assert.equal(await page.locator('[data-word-sentence]').count(), 0, '暗記：オフなのに文章の問題が出た')
+  for (const spelling of [false, true]) {
+    await open('vocabQuiz', { source: SOURCE, title: '確認', size: SOURCE.ids.length, ...(spelling ? { quizType: 'spelling' } : {}) },
+      spelling ? '[data-spelling-quiz]' : 'text=この単語の意味は？')
+    for (let count = 0; count < WORD_SENTENCE_INTERVAL; count += 1) {
+      await page.waitForSelector(spelling ? '[data-spelling-tile]' : 'text=この単語の意味は？')
+      await page.getByRole('button', { name: /わからない/ }).first().click()
+      await page.locator('[data-question-next]').first().click()
+      await page.waitForTimeout(120)
+    }
+    await page.waitForSelector(spelling ? '[data-spelling-tile]' : 'text=この単語の意味は？')
+    assert.equal(await page.locator('[data-word-sentence]').count(), 0, `${spelling ? 'スペル' : '意味'}：オフなのに文章の問題が出た`)
+  }
+  // オンに戻すと、出題の欄も設定もオンになる。
+  await page.locator('[data-word-sentence-toggle]').first().evaluate((element) => element.click())
+  await page.waitForSelector('[data-word-sentence-toggle="on"]', { state: 'attached' })
+  assert.equal(await store(savedInsertValue), true)
+})
+
+// 10語の文章では、文中の意味が同じ語（職人・craftsman と workman など）が1本に2つ入ることがある。
+// 見た目で区別できないタイルは、どちらを入れても正解にする（入れかえたタイルは、もう一方の語の答えに使える）。
+test('意味：文中の意味が同じタイルが2枚ある文章では、どちらのタイルを入れても正解になる', async () => {
+  const duplicated = WORD_SENTENCES.find((sentence) => {
+    const glosses = sentence.targets.map((target) => target.gloss)
+    return new Set(glosses).size < glosses.length
+  })
+  assert.ok(duplicated, '文中の意味が同じ語を2つ含む文章がない')
+  const ids = duplicated.targets.map((target) => target.wordId)
+  const extra = WORD_SENTENCES.find((sentence) => sentence.level === duplicated.level && sentence.targets.every((target) => !ids.includes(target.wordId))).targets[0].wordId
+  const source = { type: 'deck', ids: [...ids, extra], preserveOrder: true }
+  await store(() => window.__sentenceTest.store.setState({ srs: {}, spellingSrs: {} }))
+  await open('vocabQuiz', { source, title: '確認', size: source.ids.length }, 'text=この単語の意味は？')
+  for (let count = 0; count < WORD_SENTENCE_INTERVAL; count += 1) {
+    await page.waitForSelector('text=この単語の意味は？')
+    await page.getByRole('button', { name: /わからない/ }).first().click()
+    await page.locator('[data-question-next]').first().click()
+    await page.waitForTimeout(120)
+  }
+  await page.waitForSelector(`[data-word-sentence="meaning"][data-word-sentence-id="${duplicated.id}"]`)
+  const glosses = duplicated.targets.map((target) => target.gloss)
+  const first = glosses.findIndex((gloss, index) => glosses.indexOf(gloss) !== index)
+  const twin = glosses.indexOf(glosses[first])
+  // 後ろの語を先に押し、前の語のタイル（同じ意味）を入れる → 揺れずに入る。
+  await page.locator(`[data-sentence-target="${first}"]`).click()
+  await page.locator(`[data-sentence-tile="${twin}"]`).click()
+  assert.equal(await page.locator('.animate-shake').count(), 0, '同じ意味のタイルで揺れた')
+  // 残りは前から順に、使っていないタイルで答える。
+  for (let index = 0; index < glosses.length; index += 1) {
+    if (index === first) continue
+    await page.locator(`[data-sentence-tile="${index === twin ? first : index}"]`).click()
+  }
+  await page.waitForSelector('[data-sentence-result]')
+  assert.ok((await page.locator('[data-sentence-result]').innerText()).includes(`${WORD_SENTENCE_WORDS} / ${WORD_SENTENCE_WORDS} 語 正解`))
+  await page.locator('[data-sentence-continue]').click()
 })

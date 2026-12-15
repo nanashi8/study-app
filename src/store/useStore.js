@@ -256,6 +256,7 @@ const DEFAULT_SETTINGS = {
   hideSpelling: false, // 英単語・熟語の暗記で、意味を先に見せ、スペルと発音はカードを開くまで隠す
   autoAdvanceCorrect: true, // テストで正解したら、短い確認時間の後に次の問題へ進む
   vocabMix: VOCAB_MIX_DEFAULT, // 単語の通常セッションで復習と未修をどちらへ寄せるか
+  wordSentenceInsert: true, // 英単語の暗記・意味・スペルに10問ごとに10語の文章の問題を差し込むか（画面下部の枠の「出題」で切り替え）
 }
 
 export function normalizeSettings(settings) {
@@ -267,6 +268,7 @@ export function normalizeSettings(settings) {
     ]),
   )
   normalized.vocabMix = normalizeVocabMix(normalized.vocabMix)
+  normalized.wordSentenceInsert = normalized.wordSentenceInsert !== false
   normalized.speechRange = normalizeSpeechRange(normalized.speechRange)
   // 「答えを開いたまま」と「スペルを隠す」は同時に成り立たない。両方ONで届いたら、前からある開いたままを残す。
   normalized.hideSpelling = normalized.hideSpelling === true && normalized.revealAnswers !== true

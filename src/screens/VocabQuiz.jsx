@@ -34,7 +34,7 @@ import { Close, Check, ArrowRight } from '../components/Icons.jsx'
 import { cx } from '../components/ui.jsx'
 import { UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { WordSentenceQuestion } from '../components/WordSentenceQuestion.jsx'
-import { pickWordSentence, sentenceDue } from '../lib/wordSentences.js'
+import { pickWordSentence, recentForSentence, sentenceDue, wordSentenceInsertOn } from '../lib/wordSentences.js'
 import { isDragonVeinSource } from '../lib/dragonVein.js'
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
 import { useStudyMixRebuild } from '../components/StudyMix.jsx'
@@ -102,7 +102,10 @@ function VocabQuizMeaningScreen() {
   const saveQuizSession = useStore((state) => state.saveQuizSession)
   const clearQuizSession = useStore((state) => state.clearQuizSession)
   const selectedStudentId = useStore((state) => state.battleStudentId)
-  const { vocabMix } = useContentSettings()
+  const contentSettings = useContentSettings()
+  const { vocabMix } = contentSettings
+  // 画面下部の枠の「出題」で、文章の問題を差し込むかを切り替える（既定はオン）。
+  const insertSentence = wordSentenceInsertOn(contentSettings)
   const source = params.source ?? { type: 'due' }
   const isDragonVein = isDragonVeinSource(source)
 
@@ -300,7 +303,7 @@ function VocabQuizMeaningScreen() {
     answerLogPositions.current[index] = results.current.answerLog.length
     results.current.answerLog.push(answer)
     answeredWordOrder.current.push(word.id)
-    if (!isDragonVein && sentenceDue(answeredWordOrder.current.length)) sentencePending.current = true
+    if (!isDragonVein && sentenceDue(answeredWordOrder.current.length, insertSentence)) sentencePending.current = true
   }
 
   // 次へ。答える前はスキップ（記録しない）。答えていない問題が残っていなければ結果へ。
@@ -315,7 +318,7 @@ function VocabQuizMeaningScreen() {
     // 区切りに来ていて、まだ問題が残っていれば、先に英文の問題を出す。
     if (answered && sentencePending.current && forwardIndex !== null) {
       sentencePending.current = false
-      const sentence = pickWordSentence([...answeredWordOrder.current].reverse().slice(0, 5), usedSentenceIds.current)
+      const sentence = insertSentence ? pickWordSentence(recentForSentence(answeredWordOrder.current), usedSentenceIds.current) : null
       if (sentence) {
         usedSentenceIds.current.add(sentence.id)
         setSentenceQuestion(sentence)

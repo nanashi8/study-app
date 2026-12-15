@@ -273,8 +273,9 @@ test('利用者の場面：localStorage がいっぱいの端末で、準1級・
       status: document.querySelector('[data-question-session-controls] [data-question-session-progress]')?.innerText ?? '',
       screen: window.__store.getState().screen,
     }))
-    // 5枚ごとに差し込む「5語を含む短い英文」の確認（requests/2026-12-14-five-word-sentences.json）は、
-    // 5語に覚えたを付けて進める。英文の5語には100枚の外の語も入るので、記録の数は100より増えうる。
+    // 10枚ごとに差し込む「10語を含む文章」の確認（requests/2026-12-14-five-word-sentences.json を
+    // requests/2026-12-15-ten-word-passages.json で10語にした）は、10語に覚えたを付けて進める。
+    // 文章の10語には100枚の外の語も入るので、記録の数は100より増えうる。
     const answerSentence = async () => {
       if (!(await page.locator('[data-word-sentence]').count())) return false
       for (const mark of await page.locator('[data-sentence-mark="remembered"]').all()) await mark.click()
@@ -303,7 +304,7 @@ test('利用者の場面：localStorage がいっぱいの端末で、準1級・
     if (await answerSentence()) sentences += 1
     await page.waitForFunction(() => window.__store.getState().screen === 'sessionResult')
     assert.equal(new Set(seen).size, 100)
-    assert.ok(sentences >= 19, `5語の英文の確認が ${sentences} 回しか出なかった`)
+    assert.ok(sentences >= 9, `10語の文章の確認が ${sentences} 回しか出なかった`)
     assert.equal(await page.locator('[data-save-failure-notice]').count(), 0, '保存できたのに知らせが出た')
     const answered = await page.evaluate(() => Object.keys(window.__store.getState().srs).length)
     assert.ok(answered >= 100, `記録が ${answered} 語しかない`)

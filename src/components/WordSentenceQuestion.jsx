@@ -5,10 +5,12 @@ import { Button, cx } from './ui.jsx'
 import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
 import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
 
-// 英単語の暗記・意味・スペルに何問かに1問差し込む「5語を含む短い英文」の問題（2026-12-14 利用者の依頼）。
-//   study    … 5語を押すとその語の下に英文の中での意味が出る。5語とも開くと和訳。語ごとに覚えた／まだ。
-//   meaning  … 5語の下の空所に、5枚の意味のタイル（その文の5語の文中の意味）を入れる。
-//   spelling … 空所5つの英文と和訳を見て、5枚の英単語のタイル（英文の形のまま）を空所に入れる。
+// 英単語の暗記・意味・スペルに10問ごとに差し込む「10語を含む文章」の問題（2026-12-14 の5語の英文を、
+// 2026-12-15 の依頼で10語・1〜3文の文章にした）。
+//   study    … 10語を押すとその語の下に文章の中での意味が出る。10語とも開くと和訳。語ごとに覚えた／まだ。
+//   meaning  … 10語の下の空所に、10枚の意味のタイル（その文章の10語の文中の意味）を入れる。
+//   spelling … 空所10の文章と和訳を見て、10枚の英単語のタイル（文章の形のまま）を空所に入れる。
+// 同じ文中の意味・同じつづりのタイルが2枚あるときは、どちらを入れても正解にする（見た目で区別できないため）。
 // 意味・スペルは、語（空所）を押してからタイルを入れる。押さなければ左から順。
 // まちがえたタイルは揺れて、その語は不正解（wrong）。わからないを押すと、答えている語だけ答えを開いて unknown（最後の1語でも同じ）。
 // 全部決まったら onComplete([{ wordId, result }])、「次へ」で onContinue。
@@ -53,9 +55,12 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
     onComplete?.(targets.map((target, index) => ({ wordId: target.wordId, result: finalResults[index] })))
   }
 
+  // タイルの見た目（意味のテストは文中の意味、スペルは形）。同じ見た目のタイルは入れかえても正解。
+  const tileFace = (index) => (mode === 'meaning' ? targets[index].gloss : targets[index].form.toLowerCase())
+
   const place = (tile) => {
     if (done || current < 0 || Object.values(filled).includes(tile)) return
-    if (tile !== current) {
+    if (tile !== current && tileFace(tile) !== tileFace(current)) {
       playAnswerSound(false)
       setResults((before) => ({ ...before, [current]: 'wrong' }))
       setShake({ tile, at: Date.now() })
@@ -77,7 +82,12 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
   const giveUp = () => {
     if (done || current < 0) return
     playResultSound('unknown')
-    const nextFilled = { ...filled, [current]: current }
+    // 同じ見た目のタイルを先に入れかえて使っていたら、残っている同じ見た目のタイルで埋める。
+    const usedTiles = Object.values(filled)
+    const ownTile = usedTiles.includes(current)
+      ? targets.findIndex((_, index) => !usedTiles.includes(index) && tileFace(index) === tileFace(current))
+      : current
+    const nextFilled = { ...filled, [current]: ownTile }
     const nextResults = { ...results, [current]: results[current] ?? 'unknown' }
     setFilled(nextFilled)
     setResults(nextResults)
@@ -112,14 +122,14 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
   }
 
   const lead = mode === 'study'
-    ? '色の付いた5語を押すと、この英文の中での意味が出ます。'
+    ? '色の付いた10語を押すと、この文章の中での意味が出ます。'
     : mode === 'meaning'
-      ? '5語の下の空所に、この英文の中での意味を入れます。先に語を押すと、その語から答えられます。'
+      ? '10語の下の空所に、この文章の中での意味を入れます。先に語を押すと、その語から答えられます。'
       : '和訳を見て、空所に入る英単語を選びます。先に空所を押すと、その空所から答えられます。'
 
   return (
     <div className="mx-auto w-full max-w-xl" data-word-sentence={mode} data-word-sentence-id={sentence.id}>
-      <p className="text-xs font-extrabold text-brand-700">{'英文で確かめる'}</p>
+      <p className="text-xs font-extrabold text-brand-700">{'文章で確かめる'}</p>
       <p className="mt-1 text-sm font-bold text-ink/60">{lead}</p>
 
       <div className="mt-3 rounded-2xl bg-white px-4 py-3 text-lg font-bold leading-[2.6] text-ink shadow-card" data-word-sentence-text>
@@ -195,7 +205,7 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
         </div>
       )}
       {mode === 'study' && !allOpened && (
-        <p className="mt-3 text-center text-xs font-bold text-ink/45">{'5語の意味を全部開くと、和訳が出ます。'}</p>
+        <p className="mt-3 text-center text-xs font-bold text-ink/45">{'10語の意味を全部開くと、和訳が出ます。'}</p>
       )}
 
       {mode === 'study' && (
@@ -284,7 +294,7 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
       <div className="mt-4">
         {mode === 'study' ? (
           <Button full size="lg" disabled={!allMarked} onClick={finishStudy} data-sentence-continue>
-            {allMarked ? '次へ' : '5語すべてに覚えた／まだを付けます'}
+            {allMarked ? '次へ' : '10語すべてに覚えた／まだを付けます'}
           </Button>
         ) : done ? (
           <Button full size="lg" onClick={onContinue} data-sentence-continue>{'次へ'}</Button>

@@ -55,6 +55,8 @@ export function studyMixContext(screen, params = {}) {
   const source = params?.source ?? null
   return {
     fixedOrder: params?.preserveOrder === true || source?.preserveOrder === true,
+    // 英単語の暗記・意味・スペル（vocabQuiz にスペルも入る）は、10問ごとに10語の文章の問題を差し込むかを切り替えられる。
+    wordSentence: screen === 'vocabStudy' || screen === 'vocabQuiz',
     adaptive: (screen === 'vocabStudy' || screen === 'vocabQuiz')
       && isAutomaticVocabularySource(source ?? { type: 'due' }),
   }
@@ -69,6 +71,8 @@ export function studyMixContext(screen, params = {}) {
 export function VocabMixConsole({ context = null, titled = true } = {}) {
   const settings = useContentSettings()
   const setSetting = useStore((store) => store.setSetting)
+  // 文章の問題の差し込み（英単語の暗記・意味・スペルに共通の1つ。メニューの設定にも置く）。
+  const insertSentence = settings.wordSentenceInsert !== false
   const value = normalizeVocabMix(settings.vocabMix)
   const step = vocabMixStep(value)
   const fixedOrder = context?.fixedOrder === true
@@ -102,6 +106,18 @@ export function VocabMixConsole({ context = null, titled = true } = {}) {
             </>
           )}
         </p>
+        {context?.wordSentence && (
+          <button
+            type="button"
+            onClick={() => setSetting('wordSentenceInsert', !insertSentence)}
+            aria-pressed={insertSentence}
+            aria-label={`10問ごとの文章の問題：${insertSentence ? 'オン' : 'オフ'}`}
+            data-word-sentence-toggle={insertSentence ? 'on' : 'off'}
+            className={`h-7 shrink-0 rounded-lg px-2 text-[9px] font-extrabold ${insertSentence ? 'bg-brand-600 text-white active:bg-brand-700' : 'bg-slate-100 text-ink/55 active:bg-slate-200'}`}
+          >
+            {`文章 ${insertSentence ? 'オン' : 'オフ'}`}
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setSetting('vocabMix', 'auto')}

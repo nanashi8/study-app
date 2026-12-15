@@ -207,7 +207,7 @@ const SettingTargetContext = createContext({ scopes: null })
 
 // 見比べるときの値。未設定と既定値の違いで「教材ごとに異なる」にしない。
 function comparableSettingValue(key, value) {
-  if (key === 'autoAdvanceCorrect') return value !== false
+  if (key === 'autoAdvanceCorrect' || key === 'wordSentenceInsert') return value !== false
   if (key === 'revealAnswers' || key === 'hideSpelling') return value === true
   if (key === 'autoSpeak' || key === 'showPhonetic') return Boolean(value)
   if (key === 'vocabMix') return normalizeVocabMix(value)
@@ -471,6 +471,24 @@ function AutoAdvanceSetting() {
   )
 }
 
+function WordSentenceInsertSetting() {
+  const insert = useSettingField('wordSentenceInsert')
+
+  return (
+    <SettingRow
+      title="10問ごとの文章の問題"
+      desc="英単語の暗記・意味・スペルで、10問ごとに直前の語を含む10語の文章を出し、文中の意味やつづりを確かめます。学習中は画面下部の「出題」でも切り替えられます"
+      mixed={insert.mixed}
+    >
+      <Toggle
+        label="10問ごとの文章の問題"
+        on={!insert.mixed && insert.value !== false}
+        onChange={insert.set}
+      />
+    </SettingRow>
+  )
+}
+
 function VocabMixSetting() {
   const vocabMix = useSettingField('vocabMix')
 
@@ -545,6 +563,7 @@ const SETTING_CONTROLS = {
   sessionSize: SessionSizeSetting,
   autoAdvanceCorrect: AutoAdvanceSetting,
   vocabMix: VocabMixSetting,
+  wordSentenceInsert: WordSentenceInsertSetting,
   dailyGoal: DailyGoalSetting,
   ttsRate: SpeechRateSetting,
   ttsVoiceURI: EnglishVoiceSetting,

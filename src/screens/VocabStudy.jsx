@@ -39,7 +39,7 @@ import {
 } from '../lib/studyRing.js'
 import { useWordBookSlot, wordBookSlotLabel } from '../components/WordBookSlot.jsx'
 import { WordSentenceQuestion } from '../components/WordSentenceQuestion.jsx'
-import { pickWordSentence, sentenceDue } from '../lib/wordSentences.js'
+import { pickWordSentence, recentForSentence, sentenceDue, wordSentenceInsertOn } from '../lib/wordSentences.js'
 import { wordBookRef } from '../lib/wordBooks.js'
 import {
   nextUnansweredSessionIndex,
@@ -304,8 +304,8 @@ export function VocabStudyScreen() {
     if (Object.keys(nextAnswers).length >= deck.length) finish(nextAnswers)
     else {
       const nextIndex = nextUnansweredSessionIndex(i, deck.length, nextAnswers)
-      const sentence = sentenceDue(Object.keys(nextAnswers).length)
-        ? pickWordSentence([...answeredWordOrder.current].reverse().slice(0, 5), usedSentenceIds.current)
+      const sentence = sentenceDue(Object.keys(nextAnswers).length, wordSentenceInsertOn(settings))
+        ? pickWordSentence(recentForSentence(answeredWordOrder.current), usedSentenceIds.current)
         : null
       if (sentence) {
         // 英文の確認を先に出し、「次へ」で次のカードへ移る（次のカードの読み上げを英文の上で始めない）。
