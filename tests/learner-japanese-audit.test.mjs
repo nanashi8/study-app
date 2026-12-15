@@ -224,7 +224,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-14-five-word-sentences.json）。
   // 2026-12-15、効果音の部品（src/lib/soundEffects.js）と完了の音を鳴らす部品（src/components/CompletionSound.jsx）で 439
   // （requests/2026-12-15-sound-effects.json。ミュートの欄の4種類の名前は src/lib/speechMute.js に書いた）。
-  assert.equal(result.learnerFiles, 439)
+  // 2026-12-15、一覧を確認で選んで単語帳へ入れる部品（src/components/CatalogWordBookSelect.jsx）と教材と単語帳の種類の対応
+  // （src/lib/catalogWordBook.js）で 441（requests/2026-12-15-catalog-select-word-book.json）。
+  assert.equal(result.learnerFiles, 441)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -355,7 +357,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-15、画面下部の枠の「出題」に文章の問題の差し込みの切り替え（表示名「文章 オン／オフ」と読み上げ名）を足して 2 増えた
   // （英文の問題の文言の「5語」「英文」は「10語」「文章」に書きかえ。requests/2026-12-15-ten-word-passages.json）。
   // 同じ切り替えをメニューの設定（見出し・説明・切り替えの名前・行の短い名前）にも置いて 4 増えた。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4)
+  // 2026-12-15、一覧を確認で選んで単語帳へ入れる操作（選ぶ・全選択・全解除・選択中・空き・入れる・やめるの表示名と読み上げ名21、
+  // 空きが足りない・全部入っているの知らせ2、選んでいる行の読み上げ名1、単位「語」1）で 25 増えた（requests/2026-12-15-catalog-select-word-book.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -421,7 +425,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-15、下の級の土台の語の欄の文言で、重なりなしが 14447（requests/2026-12-15-lower-level-family-first.json）。
   // 2026-12-15、出題の欄の文章の問題の切り替えの表示名と読み上げ名で、重なりなしが 14449（requests/2026-12-15-ten-word-passages.json）。
   // 同じ切り替えをメニューの設定にも置き、見出し（切り替えの名前と同じ）・説明・行の短い名前で 3 増えて 14452。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14452)
+  // 2026-12-15、一覧を確認で選んで単語帳へ入れる操作の文言（25件のうち同じ文の重なりを除く）で、重なりなしが 14469
+  // （requests/2026-12-15-catalog-select-word-book.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14469)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -537,7 +543,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // （requests/2026-12-15-reading-phrase-arc-gloss.json）。
     + 1
     // 2026-12-15、長文の②語句の段の文法の働きの印の表（src/data/reading-role-labels.js）で +1（requests/2026-12-15-aux-role-labels.json）。
-    + 1)
+    + 1
+    // 2026-12-15、一覧を確認で選んで単語帳へ入れる部品（src/components/CatalogWordBookSelect.jsx・src/lib/catalogWordBook.js）で +2
+    // （requests/2026-12-15-catalog-select-word-book.json）。
+    + 2)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -710,7 +719,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 4100
     // 2026-12-15、5語の英文1,905文を10語の文章897本（和訳と文中の意味）に置き換えて -673、出題の欄の文章の問題の
     // 切り替えの文言で +2、同じ切り替えをメニューの設定にも置いて +4（requests/2026-12-15-ten-word-passages.json）。
-    - 673 + 2 + 4)
+    - 673 + 2 + 4
+    // 2026-12-15、一覧を確認で選んで単語帳へ入れる操作の表示名・読み上げ名と知らせの文で +25（requests/2026-12-15-catalog-select-word-book.json）。
+    + 25)
   assert.equal(result.issues.length, 0)
 })
 

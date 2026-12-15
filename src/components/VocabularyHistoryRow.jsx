@@ -153,6 +153,10 @@ export const LearningRecordRow = memo(function LearningRecordRow({
   // 右上に置いたボタンのぶん、見出しの行の右に空ける幅（ボタン1つ＝pr-16、2つ＝pr-24）。
   // ボタンの押せる範囲（見た目の丸の外へ 16px ずつ広げた分）まで空け、「暗記 ›」の印と重ねない（2026-12-12）。
   actionsSpace = 'pr-16',
+  // 単語帳に入れる項目を選んでいるあいだ（2026-12-15、CatalogWordBookSelect.jsx）。行を押すと選ぶ・外す（onOpen が切り替える）。
+  // スワイプの記録はしない。selected は選んでいるか。
+  selecting = false,
+  selected = false,
 }) {
   const word = rowWord(row)
   const id = word.id ?? row.id
@@ -173,12 +177,13 @@ export const LearningRecordRow = memo(function LearningRecordRow({
 
   // 行は指に合わせて横へずれ、下に敷いた左右の操作名が見える。
   useHorizontalSwipe(rowRef, {
-    onDrag: (offset) => setSwipeOffset(Math.max(
+    onDrag: (offset) => !selecting && setSwipeOffset(Math.max(
       -SWIPE_PREVIEW_MAX_DISTANCE,
       Math.min(SWIPE_PREVIEW_MAX_DISTANCE, offset),
     )),
     onEnd: (direction) => {
       setSwipeOffset(0)
+      if (selecting) return
       const side = learningContentCatalogSwipeSide(direction)
       if (side) onSwipe(side)
     },
@@ -189,7 +194,7 @@ export const LearningRecordRow = memo(function LearningRecordRow({
   }
 
   const handleKeyDown = (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    if (selecting || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
     event.preventDefault()
     onSwipe(event.key === 'ArrowLeft' ? 'left' : 'right')
   }
@@ -214,9 +219,13 @@ export const LearningRecordRow = memo(function LearningRecordRow({
         type="button"
         onClick={openDetails}
         onKeyDown={handleKeyDown}
-        aria-label={`${title}、${meaning}、${origin?.text ? `${origin.label}：${origin.text}、` : ''}${shownNote ? `${shownNote}、` : ''}現在は${resultMeta.label}。${canOpen ? `タップで${openLabel}。` : ''}左にスワイプで${activityMeta.leftLabel}、右にスワイプで${activityMeta.rightLabel}`}
+        aria-label={selecting
+          ? `${title}、${meaning}。${selected ? '選んでいます。タップで外す' : 'タップで選ぶ'}`
+          : `${title}、${meaning}、${origin?.text ? `${origin.label}：${origin.text}、` : ''}${shownNote ? `${shownNote}、` : ''}現在は${resultMeta.label}。${canOpen ? `タップで${openLabel}。` : ''}左にスワイプで${activityMeta.leftLabel}、右にスワイプで${activityMeta.rightLabel}`}
+        aria-pressed={selecting ? selected : undefined}
         className={cx(
-          'relative block min-h-20 w-full touch-pan-y rounded-xl border border-slate-200 bg-white px-3 py-3 text-left outline-none transition-[background-color,border-color,box-shadow,transform] focus-visible:border-brand-400 focus-visible:ring-2 focus-visible:ring-brand-200',
+          'relative block min-h-20 w-full touch-pan-y rounded-xl border px-3 py-3 text-left outline-none transition-[background-color,border-color,box-shadow,transform] focus-visible:border-brand-400 focus-visible:ring-2 focus-visible:ring-brand-200',
+          selecting && selected ? 'border-brand-500 bg-brand-50 ring-1 ring-brand-500' : 'border-slate-200 bg-white',
           swipeOffset ? 'duration-0' : 'duration-200',
         )}
         style={swipeStyle(swipeOffset)}
@@ -229,11 +238,25 @@ export const LearningRecordRow = memo(function LearningRecordRow({
         data-learning-record-item={id}
         data-learning-record-activity={activity}
         data-learning-record-status={resultMeta.label}
+        data-learning-record-selected={selecting ? String(selected) : undefined}
       >
         <span className="flex w-full items-start gap-3">
-        <span className={cx('mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xl font-extrabold', resultMeta.className)} aria-hidden="true">
-          {resultMeta.symbol}
-        </span>
+        {/* 選んでいるあいだは、記録の印の代わりに選んだかの印を出す。 */}
+        {selecting ? (
+          <span
+            className={cx(
+              'mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 text-xl font-extrabold',
+              selected ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white text-transparent',
+            )}
+            aria-hidden="true"
+          >
+            ✓
+          </span>
+        ) : (
+          <span className={cx('mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xl font-extrabold', resultMeta.className)} aria-hidden="true">
+            {resultMeta.symbol}
+          </span>
+        )}
         <span className="min-w-0 flex-1">
           <span className={cx('flex flex-wrap items-center gap-x-2 gap-y-1', actionsTop && actionsSpace)}>
             <strong lang={titleLanguage || undefined} className="break-words font-display text-lg font-extrabold leading-tight text-ink">
@@ -250,7 +273,7 @@ export const LearningRecordRow = memo(function LearningRecordRow({
             <span className={cx('rounded-full px-2 py-0.5 text-[10px] font-extrabold', resultMeta.className)}>
               {resultMeta.label}
             </span>
-            {canOpen && (
+            {canOpen && !selecting && (
               <span className="ml-auto shrink-0 text-[10px] font-extrabold text-brand-600">
                 {openHint} ›
               </span>

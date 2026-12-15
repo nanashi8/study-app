@@ -11,6 +11,8 @@
 //   catalogRecordLists … 記録の一覧（NormalLearningRecordList）の数。一覧を確認の画面では、その切替と件数も「一覧」へ描く
 //   catalogStatusSlot / catalogTabsSlot … 「一覧」の欄の1段目（件数・案内）と2段目の左（記録の切替）の要素
 //   catalogSwitchSlot … 「一覧」の欄の2段目の「一覧｜暗記」の切替を置く要素（2026-12-09、lib/catalogStudy.js）
+//   catalogSelectButtonSlot … 「一覧」の欄の1段目の右端。単語帳に入れるための「選ぶ」ボタンを置く要素（2026-12-15）
+//   catalogSelectBarSlot … 「一覧」の欄の2段に重ねる要素。選んでいるあいだ、選択中・空き・全選択・全解除・単語帳に入れるをここへ描く
 //   subjectMask     … 社会・理科の単元の要点（黒塗りできる）が開いている数。1つ以上あれば、下部に「黒塗り」を出す（2026-12-09）
 //   subjectMaskSlot … 下部の「黒塗り」の欄の要素。単元のページが黒塗りの切り替え・全部見る・全部隠すをここへ描く
 //   gendaiMarks     … 現代文の本文（つなぎの語の記号・括弧・波線のある画面）が開いている数。1つ以上あれば、下部に「記号」を出す（2026-12-11）
@@ -28,6 +30,8 @@ const EMPTY = Object.freeze({
   catalogStatusSlot: null,
   catalogTabsSlot: null,
   catalogSwitchSlot: null,
+  catalogSelectButtonSlot: null,
+  catalogSelectBarSlot: null,
   subjectMask: 0,
   subjectMaskSlot: null,
   gendaiMarks: 0,
@@ -132,6 +136,8 @@ export const setCatalogSheetSlot = slotSetter('catalogSheetSlot')
 export const setCatalogStatusSlot = slotSetter('catalogStatusSlot')
 export const setCatalogTabsSlot = slotSetter('catalogTabsSlot')
 export const setCatalogSwitchSlot = slotSetter('catalogSwitchSlot')
+export const setCatalogSelectButtonSlot = slotSetter('catalogSelectButtonSlot')
+export const setCatalogSelectBarSlot = slotSetter('catalogSelectBarSlot')
 export const setSubjectMaskSlot = slotSetter('subjectMaskSlot')
 export const setGendaiMarksSlot = slotSetter('gendaiMarksSlot')
 

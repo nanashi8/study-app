@@ -472,7 +472,10 @@ test('マイ学習の入口を一覧確認へ統一し、英単語と指定11カ
   assert.match(vocabularyHistoryRow, /type="button"/)
   assert.match(vocabularyHistoryRow, /onClick=\{openDetails\}/)
   assert.match(vocabularyHistoryRow, /data-vocab-catalog-open-word/)
-  assert.doesNotMatch(vocabularyHistoryRow, /aria-pressed|type="checkbox"/)
+  // 記録の一覧の行は、単語帳に入れる項目を選んでいるあいだ（下部の「選ぶ」、2026-12-15）だけ選ぶ形になる。
+  assert.doesNotMatch(vocabularyHistoryRow, /type="checkbox"/)
+  assert.match(vocabularyHistoryRow, /aria-pressed=\{selecting \? selected : undefined\}/)
+  assert.equal(vocabularyHistoryRow.match(/aria-pressed/g).length, 1)
   assert.match(catalog, /if \(supportsDirectReview\) return rows/)
   assert.match(catalog, /navigate\('wordDetail', \{ id: row\.id \}\)/)
   assert.match(catalog, /<CatalogRecordCounts/)

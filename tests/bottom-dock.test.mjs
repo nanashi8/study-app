@@ -874,7 +874,7 @@ test('単語帳ボタンは登録先に入れる：押すと入れ、もう一�
     assert.equal(partial.added, 2)
     assert.equal(useStore.getState().toggleWordBookSlot(many).action, 'remove')
     assert.deepEqual(setOf(ids[0]).refs, [])
-    // 登録先が500項目でいっぱいなら入れない。
+    // 登録先が1,000項目でいっぱいなら入れない。
     const full = ALL_WORDS.filter((word) => word.id !== 'abandon').slice(0, NOTEBOOK_LIMITS.itemsPerSet).map((word) => `vocab:${word.id}`)
     useStore.getState().setNotebookSetRefs(ids[0], full, true)
     const refused = toggle()
@@ -887,8 +887,8 @@ test('単語帳ボタンは登録先に入れる：押すと入れ、もう一�
     // 下部に出す知らせ。入れた先と結果を先に書き、項目の名前は最後に添える。
     assert.equal(wordBookSlotNotice({ action: 'add', bookTitle: 'テスト範囲', requested: 1, added: 1 }, { label: 'abandon', refs }), '「テスト範囲」に入れました（abandon）')
     assert.equal(wordBookSlotNotice({ action: 'remove', bookTitle: 'テスト範囲' }, { label: 'abandon', refs }), '「テスト範囲」から外しました（abandon）')
-    assert.equal(wordBookSlotNotice({ action: 'add', bookTitle: 'マイ単語', requested: 12, added: 8 }, { refs: Array(12).fill('vocab:x') }), '「マイ単語」に8語入れました（500項目まで）')
-    assert.equal(wordBookSlotNotice({ action: 'full', bookTitle: 'マイ単語' }, { refs }), '「マイ単語」は500項目まで入っています')
+    assert.equal(wordBookSlotNotice({ action: 'add', bookTitle: 'マイ単語', requested: 12, added: 8 }, { refs: Array(12).fill('vocab:x') }), '「マイ単語」に8語入れました（1,000項目まで）')
+    assert.equal(wordBookSlotNotice({ action: 'full', bookTitle: 'マイ単語' }, { refs }), '「マイ単語」は1,000項目まで入っています')
     assert.equal(wordBookSlotNotice({ action: 'noBook' }, { refs }), '単語帳がありません。作ると入れられます')
   } finally {
     useStore.setState(original, true)

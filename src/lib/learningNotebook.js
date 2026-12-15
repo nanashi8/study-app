@@ -48,7 +48,7 @@ export const NOTEBOOK_LIMITS = Object.freeze({
   setTitleLength: 60,
   setDescriptionLength: 300,
   sets: 40,
-  itemsPerSet: 500,
+  itemsPerSet: 1000,
   sessions: 40,
 })
 
@@ -215,7 +215,7 @@ export function createStarterLearningNotebook() {
 /**
  * 以前の保存配列（「教材:ID」の並び）を、固定IDの単語帳へ移す共通の手順。
  *
- * - 1冊500項目を超える分は「名前2」「名前3」…へ続ける。40冊に届いたら、それ以上は作らない。
+ * - 1冊1,000項目を超える分は「名前2」「名前3」…へ続ける。40冊に届いたら、それ以上は作らない。
  * - すでに移した項目は入れ直さない（同じ保存を何度読んでも増えない）。
  * - 以前の保存はノートの「保存中」も兼ねていたので、移した項目はノートに保存したまま残す
  *   （40冊に届いて単語帳へ入らなかった項目も、ノートからは消えない）。
@@ -675,7 +675,7 @@ export function setNotebookSetItem(
 }
 
 /**
- * まとめて入れる・外す（長文の全語を単語帳へ、など）。1冊500項目を超える分は入れない。
+ * まとめて入れる・外す（長文の全語を単語帳へ、など）。1冊1,000項目を超える分は入れない。
  * すでに入っている項目は入れ直さず、入っていない項目を外そうとしても何も変えない。
  */
 export function setNotebookSetItems(
