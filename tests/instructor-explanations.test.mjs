@@ -467,5 +467,6 @@ test('名作の読解チェックは、教材の全選択肢に本文に照ら�
     assert.ok(question, `literature:${id} は存在しない問題の説明です`)
     assert.equal(list.length, question.choices.length, `literature:${id} の説明の数が選択肢の数と違います`)
   }
-  assert.equal(notes, 72)
+  // 2026-12-15、ライクロフトの私記の3問×4択の説明を足した（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(notes, 72 + 12)
 })

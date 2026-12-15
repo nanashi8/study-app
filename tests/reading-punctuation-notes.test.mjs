@@ -57,8 +57,10 @@ test('長文読解42本の全1,518文：記号のある16文の : 4個・; 12個
 
 test('名作英語6作品の全624文：— 53個・: 28個・; 100個のすべてに、その文での働きの説明がある', () => {
   const result = tally(literatureEnglishSentences())
-  assert.equal(result.sentences, 624)
-  assert.deepEqual(result.byMark, { '—': 53, ':': 28, ';': 100 })
+  // 2026-12-15、ギッシング『ヘンリー・ライクロフトの私記』の「春」第1節・第2節を足して英語7作品（83文・12段落・204区切り・1,452語）（requests/2026-12-15-ryecroft-literature.json）。
+  // ライクロフトの私記の記号は — 6個・: 3個・; 22個。
+  assert.equal(result.sentences, 624 + 83)
+  assert.deepEqual(result.byMark, { '—': 53 + 6, ':': 28 + 3, ';': 100 + 22 })
 })
 
 // 2026-12-07、文を押して開く一文の構文解説の窓をなくした（requests/2026-12-07-reading-layered-views.json）。

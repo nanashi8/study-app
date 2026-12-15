@@ -5,8 +5,8 @@
     "理由": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
   },
   "counts": {
-    "原因": 40,
-    "理由": 82
+    "原因": 41,
+    "理由": 84
   },
   "items": [
     {
@@ -650,6 +650,27 @@
       "file": "src/data/literature-structures/happy-prince.js",
       "sentence": "“As he is no longer beautiful he is no longer useful,” said the Art Professor at the University.",
       "clause": "As he is no longer beautiful",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/henry-ryecroft.js",
+      "sentence": "But a hope that fooled me, for never a page of my writing deserved to live.",
+      "clause": "for never a page of my writing deserved to live",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
+    },
+    {
+      "file": "src/data/literature-structures/henry-ryecroft.js",
+      "sentence": "If it come from on high, with what decency do you fret and fume because it is not paid for in heavy cash?",
+      "clause": "because it is not paid for in heavy cash",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/literature-structures/henry-ryecroft.js",
+      "sentence": "To me, this little book-room is beautiful, and chiefly because it is home.",
+      "clause": "because it is home",
       "kind": "理由",
       "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
     },

@@ -130,6 +130,26 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
       'They show that Della cannot count.',
     ], 2, '金額の反復と短い断片は、わずかな所持金とクリスマス前日の切迫感を強めます。'),
   ]),
+  lit_en_ryecroft_spring: Object.freeze([
+    question('ryecroft-q1', 'Why has the writer not used his pen for more than a week?', [
+      'He has been ill in bed for seven days.',
+      'His old penholder is broken.',
+      'He no longer has to write in order to earn a living.',
+      'He has lost interest in books.',
+    ], 2, 'in my happiness や、お金を稼ぐことを三十年以上も目的にしなければならなかったという話から、今は生活のために書かなくてよくなったとわかります。'),
+    question('ryecroft-q2', 'What does the writer say about authors who are angry at the world’s neglect?', [
+      'They are right, because the world has broken faith with them.',
+      'They have no just cause, because no one asked them to publish.',
+      'They should become shoemakers instead.',
+      'They will surely be famous while they are alive.',
+    ], 1, 'Who asked him to publish? と問いを重ね、頼まれていない作品で世間を責めるのは筋違いだと言っています。'),
+    question('ryecroft-q3', 'Why is the little book-room beautiful to the writer?', [
+      'Because its wall-paper has a fine tint and design.',
+      'Because it is large enough for many guests.',
+      'Because he can see the sea from it.',
+      'Chiefly because it is his home.',
+    ], 3, 'this little book-room is beautiful, and chiefly because it is home. と書かれています。'),
+  ]),
 })
 
 const LITERATURE_QUESTION_EVIDENCE = Object.freeze({
@@ -151,6 +171,9 @@ const LITERATURE_QUESTION_EVIDENCE = Object.freeze({
   'magi-q1': 'One dollar and eighty-seven cents',
   'magi-q2': 'bulldozing the grocer',
   'magi-q3': 'One dollar and eighty-seven cents',
+  'ryecroft-q1': 'in my happiness',
+  'ryecroft-q2': 'Who asked him to publish?',
+  'ryecroft-q3': 'chiefly because it is home',
 })
 
 const QUESTION_CACHE = new WeakMap()

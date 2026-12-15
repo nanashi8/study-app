@@ -3081,3 +3081,98 @@ lit_en_gift_of_magi_opening	148	curr1900_idm_4_these_days	these days	keep
 lit_en_gift_of_magi_opening	148	jr_idm_let_s_do	let it be said	drop
 lit_en_gift_of_magi_opening	148	curr1900_idm_3_it_is_said_that_blank	it be said that	drop
 lit_en_gift_of_magi_opening	149	curr_idm_3_such_as	such as	keep
+lit_en_ryecroft_spring	1	curr_idm_4_more_than	more than	keep
+lit_en_ryecroft_spring	3	jr_idm_such_a_blank	such a	keep
+lit_en_ryecroft_spring	4	curr1900_idm_3_have_to	had to	keep
+lit_en_ryecroft_spring	4	curr1900_idm_pre2_live_a_blank_life	lived for living's sake, as all life|living's sake, as all life	drop
+lit_en_ryecroft_spring	5	curr_idm_4_more_than	more than	keep
+lit_en_ryecroft_spring	5	jr_idm_begin_to_do	began to support	keep
+lit_en_ryecroft_spring	5	curr1900_idm_3_have_to	had to	keep
+lit_en_ryecroft_spring	5	exam_syn_regard_a_as_b	regard it as	keep
+lit_en_ryecroft_spring	9	curr_idm_3_day_after_day	day after day	keep
+lit_en_ryecroft_spring	9	curr_idm_5_how_many	how many	keep
+lit_en_ryecroft_spring	10	exam_idm_at_least	at least	keep
+lit_en_ryecroft_spring	10	curr1900_idm_pre2_remember_doing	remember buying	keep
+lit_en_ryecroft_spring	11	curr_idm_1_by_the_same_token	By the same token	keep
+lit_en_ryecroft_spring	12	curr_idm_4_from_a_to_b	from end to	keep
+lit_en_ryecroft_spring	15	curr_idm_5_how_many	How many	drop
+lit_en_ryecroft_spring	15	curr1900_idm_1_many_a	many a	keep
+lit_en_ryecroft_spring	15	curr_idm_pre2_take_up	taken it up	drop
+lit_en_ryecroft_spring	16	curr1900_idm_3_have_to	had to	keep
+lit_en_ryecroft_spring	17	curr_idm_pre2_above_all	Above all	keep
+lit_en_ryecroft_spring	17	curr_idm_3_such_as	such as	keep
+lit_en_ryecroft_spring	17	curr_idm_2_all_but	all but	keep
+lit_en_ryecroft_spring	18	syn_there_is	There was	keep
+lit_en_ryecroft_spring	18	curr_idm_pre2_take_up	took up	drop
+lit_en_ryecroft_spring	19	jr_idm_hope_that_blank	hope that	drop
+lit_en_ryecroft_spring	19	curr_idm_4_write_to	writing deserved to	drop
+lit_en_ryecroft_spring	22	jr_idm_no_one	no injustice; thank Heaven I	drop
+lit_en_ryecroft_spring	22	syn_enough_to	enough not to rail	keep
+lit_en_ryecroft_spring	23	curr1900_idm_3_even_if	even if	keep
+lit_en_ryecroft_spring	24	jr_idm_ask_a_to_do	asked him to publish	keep
+lit_en_ryecroft_spring	26	curr_idm_1_break_with	broken faith with	drop
+lit_en_ryecroft_spring	27	curr_idm_2_turn_out	turn me out	keep
+lit_en_ryecroft_spring	29	curr_idm_pre2_at_most	at most	keep
+lit_en_ryecroft_spring	30	idm_come_from	come from	drop
+lit_en_ryecroft_spring	30	curr_idm_5_come_with	come from on high, with	drop
+lit_en_ryecroft_spring	30	curr_idm_3_come_on	come from on	drop
+lit_en_ryecroft_spring	30	exam_idm_pay_for	paid for	keep
+lit_en_ryecroft_spring	31	syn_there_is	there is	keep
+lit_en_ryecroft_spring	32	curr1900_idm_2_blank_to_come	to come	keep
+lit_en_ryecroft_spring	32	curr1900_idm_2_will_do	will know	drop
+lit_en_ryecroft_spring	33	curr_idm_pre2_care_for	care for	keep
+lit_en_ryecroft_spring	34	curr1900_idm_3_want_to	want to	keep
+lit_en_ryecroft_spring	38	curr_idm_pre1_turn_to	turn to	keep
+lit_en_ryecroft_spring	40	curr_idm_4_from_a_to_b	from one framed print to	keep
+lit_en_ryecroft_spring	42	curr_idm_3_hear_of	hear singing of|hear the rustle of	drop
+lit_en_ryecroft_spring	43	jr_idm_all_day_long	all day long	keep
+lit_en_ryecroft_spring	45	syn_enough_to	enough to render	keep
+lit_en_ryecroft_spring	45	idm_afraid_of	afraid of	keep
+lit_en_ryecroft_spring	47	curr1900_idm_pre2_by_the_time	By my breakfast-time	drop
+lit_en_ryecroft_spring	48	curr_idm_3_hear_of	hear even a clink of	drop
+lit_en_ryecroft_spring	50	syn_there_is	There is	keep
+lit_en_ryecroft_spring	50	curr1900_idm_4_call_me_blank	calling upon me	drop
+lit_en_ryecroft_spring	51	curr_idm_2_owe_a_to_b	owe a letter to	keep
+lit_en_ryecroft_spring	51	curr1900_idm_2_leave_a_to_b	leave it till to	drop
+lit_en_ryecroft_spring	53	curr1900_idm_pre2_have_a_look_at	have not yet looked at	drop
+lit_en_ryecroft_spring	53	idm_look_at	looked at	keep
+lit_en_ryecroft_spring	54	idm_come_from	come back tired from	drop
+lit_en_ryecroft_spring	54	curr_idm_5_come_back	come back	keep
+lit_en_ryecroft_spring	54	curr1900_idm_pre2_be_tired_from	tired from	drop
+lit_en_ryecroft_spring	54	curr1900_idm_2_what_blank_is	what the noisy world is	drop
+lit_en_ryecroft_spring	57	syn_enough_to	enough to allow	keep
+lit_en_ryecroft_spring	57	curr1900_idm_2_be_to_do	is to be	drop
+lit_en_ryecroft_spring	57	curr_idm_4_less_than	less than	keep
+lit_en_ryecroft_spring	57	curr1900_idm_2_at_ease	at one's ease	keep
+lit_en_ryecroft_spring	59	jr_idm_no_one	no unkindly draught; I	drop
+lit_en_ryecroft_spring	60	curr_idm_2_as_to	As to	keep
+lit_en_ryecroft_spring	60	jr_idm_as_blank_as_blank	As to such trifles as	drop
+lit_en_ryecroft_spring	61	jr_idm_let_s_do	let beauty of detail be added	drop
+lit_en_ryecroft_spring	63	jr_idm_part_of	part of	keep
+lit_en_ryecroft_spring	65	curr1900_idm_2_at_the_moment	At any moment	drop
+lit_en_ryecroft_spring	66	curr_idm_1_for_all	For all	drop
+lit_en_ryecroft_spring	66	curr_idm_pre2_all_the_time	all that time	drop
+lit_en_ryecroft_spring	66	curr1900_idm_4_more_and_more	more and more	keep
+lit_en_ryecroft_spring	66	curr1900_idm_2_as_blank_go	as life went	drop
+lit_en_ryecroft_spring	66	curr_idm_3_go_on	went on	keep
+lit_en_ryecroft_spring	66	curr1900_idm_2_at_the_moment	at the moment	drop
+lit_en_ryecroft_spring	66	curr1900_idm_pre1_the_moment	the moment	drop
+lit_en_ryecroft_spring	66	curr_idm_2_all_but	all but	keep
+lit_en_ryecroft_spring	67	curr_idm_3_at_last	at last	keep
+lit_en_ryecroft_spring	68	curr1900_idm_4_see_you	see you	drop
+lit_en_ryecroft_spring	70	jr_idm_not_a_but_b	not live; but	drop
+lit_en_ryecroft_spring	70	curr1900_idm_4_shall_i_blank	should I	drop
+lit_en_ryecroft_spring	71	curr_idm_3_think_of	think with compassion of	keep
+lit_en_ryecroft_spring	71	curr1900_idm_2_will_do	will ever	drop
+lit_en_ryecroft_spring	72	jr_idm_like_to_do	like to add	drop
+lit_en_ryecroft_spring	72	curr_idm_pre1_add_to	add to	keep
+lit_en_ryecroft_spring	72	curr_idm_1_for_all	For all|for all	drop
+lit_en_ryecroft_spring	72	curr_idm_3_such_as	such as	drop
+lit_en_ryecroft_spring	73	exc_idm_in_vain	In vain	keep
+lit_en_ryecroft_spring	74	curr1900_idm_pre2_on_earth	on this little earth	keep
+lit_en_ryecroft_spring	75	curr1900_idm_2_be_to_do	Are to the	drop
+lit_en_ryecroft_spring	76	curr1900_idm_3_have_blank_off	have always worshipped wisdom afar off	drop
+lit_en_ryecroft_spring	79	curr1900_idm_2_will_do	will it	drop
+lit_en_ryecroft_spring	80	jr_idm_let_s_do	let it be confessed	drop
+lit_en_ryecroft_spring	82	jr_idm_away_from	away from	keep
+lit_en_ryecroft_spring	82	curr1900_idm_2_will_do	would be	drop

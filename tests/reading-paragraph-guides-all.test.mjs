@@ -31,7 +31,8 @@ function paragraphCounts() {
 
 test('英語の長文98本の全段落に、役割・要旨・前後関係・読み方の段落解説がある', () => {
   const counts = paragraphCounts()
-  assert.equal(Object.keys(counts).length, 98)
+  // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』（83文）を足して 99本・2,836文（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(Object.keys(counts).length, 98 + 1)
   const problems = []
   let paragraphs = 0
   for (const [id, count] of Object.entries(counts)) {
@@ -53,13 +54,14 @@ test('英語の長文98本の全段落に、役割・要旨・前後関係・読
   assert.deepEqual(problems, [])
   // 新しく書いたのは60本・531段落（ロングリーディング4本144・基礎長文50本176・名作の英語6作品211）。
   const more = Object.entries(MORE_READING_PARAGRAPH_GUIDES)
-  assert.equal(more.length, 60)
-  assert.equal(more.reduce((sum, [, guides]) => sum + guides.length, 0), 531)
+  // 2026-12-15、ライクロフトの私記の12段落を足して 61本・543段落（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(more.length, 60 + 1)
+  assert.equal(more.reduce((sum, [, guides]) => sum + guides.length, 0), 531 + 12)
   const sumOf = (prefix) => more.filter(([id]) => id.startsWith(prefix)).reduce((sum, [, guides]) => sum + guides.length, 0)
   assert.equal(sumOf('p_ext_'), 144)
   assert.equal(sumOf('br'), 176)
-  assert.equal(sumOf('lit_en_'), 211)
-  assert.ok(paragraphs > 531)
+  assert.equal(sumOf('lit_en_'), 211 + 12)
+  assert.ok(paragraphs > 531 + 12)
 })
 
 test('ロングリーディングは節ごとの段落を足すと全体の段落の数になる（節の途中から段落が始まらない）', () => {

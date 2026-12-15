@@ -90,7 +90,8 @@ function renderEnglish(work, index, view) {
 }
 
 test('全12作品の読む画面は、本文全体を段落ごとに続けて描き、どの文も押せる（全674文）', () => {
-  assert.equal(works().length, 12)
+  // 2026-12-15、名作にライクロフトの私記（83文）を足した（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(works().length, 13)
   let sentenceTotal = 0
   for (const work of works()) {
     const sentences = mods.sentences.literatureSentences(work)
@@ -119,7 +120,7 @@ test('全12作品の読む画面は、本文全体を段落ごとに続けて描
     }
     sentenceTotal += sentences.length
   }
-  assert.equal(sentenceTotal, 674)
+  assert.equal(sentenceTotal, 674 + 83) // 2026-12-15、ライクロフトの私記の83文
 })
 
 test('訳の表示を入れると段落ごとに文の訳を全部出し、漢文は書き下し文も文ごとに出せる', () => {
@@ -184,7 +185,7 @@ test('全674文を描く：英語は本文の③の段で台帳の文の要素�
       }
     }
   }
-  assert.equal(rendered, 674)
+  assert.equal(rendered, 674 + 83) // 2026-12-15、ライクロフトの私記の83文
 })
 
 test('解説の下で前の文・次の文へ移れ、最初と最後では行き止まりのボタンが押せない', () => {

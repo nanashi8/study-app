@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-15-ryecroft-literature",
+  "title": "ギッシング『ヘンリー・ライクロフトの私記』を、英語の原文と自分で作った和訳で名作に足す",
+  "asked": [
+    "ヘンリーライクロフトの私記って著作権切れてる？",
+    "英語の原文を使い、和訳は自分で作り、名作に追加しなさい。"
+  ],
+  "sessions": [
+    "d2638020-a28e-46f2-8af8-38d5ddfc0921"
+  ],
+  "status": "open",
+  "scopeNote": "ほかの英語名作6作品と同じく、長い作品は「5,000語以内で完結する単位を全文」収録する決まり（public-domain-literature.js の coverage）に合わせ、冒頭の「春（SPRING）」第1節・第2節を全文収録する（12段落・1,452語・83文）。第1節だけでは3段落で、名作の「場面（段落）5つ以上」の決まりに届かないため第2節まで入れた。作品全体（序文と4季・約6万語）は収録しない（報告に書く）",
+  "criteria": [
+    {
+      "id": "text-from-gutenberg",
+      "text": "Project Gutenberg eBook #1463 の英語の原文から、春 第1節・第2節を一字一句そのまま（段落も原文どおり）収録し、出典・権利の根拠（作者 1857–1903、初出 1903年）と原文の指紋を作品の情報に書く",
+      "population": "春 第1節・第2節の全文（12段落・1,452語・83文）",
+      "check": "node --test tests/literature.test.mjs tests/literature-sentence-structures.test.mjs",
+      "status": "done",
+      "progress": "Project Gutenberg eBook #1463 の原文から「春」第1節・第2節の12段落・83文・1,452語を収録し、台帳の文をつなぐと原文と一字一句同じ（指紋 c4fc7be9…）。行の途中で切れた self-torments をつなぎ、引用符を “ ” に、2行の詩は「/」でつないだ。出典・権利（作者 1857–1903・初出 1903年）を作品の情報に書いた"
+    },
+    {
+      "id": "own-translation-all-sentences",
+      "text": "全文に、自分で作った和訳（文ごとの ja）・語順訳の区切り（chunks）・まとまりの注を書く。市販の訳は使わない",
+      "population": "春 第1節・第2節の全文",
+      "check": "node --test tests/literature-sentence-structures.test.mjs tests/literature.test.mjs",
+      "status": "done",
+      "progress": "83文中83文に自分で書いた和訳（ja）・語順訳の区切り（204区切り・どれも12語以内）・まとまりの注を書いた。市販の訳は見ていない"
+    },
+    {
+      "id": "six-steps-complete",
+      "text": "名作の英語の6段（①準備 ②語句 ③直訳 ④文型 ⑤和訳 ⑥問題）を全文そろえる：構造台帳・直訳・語句の語義と熟語の判断・キーポイントの判断・段落解説・内容理解の問題・記号の働き",
+      "population": "春 第1節・第2節の全文（6段すべて）",
+      "check": "node --test tests/reading-passage-completeness.test.mjs tests/reading-literal-fine.test.mjs tests/reading-keypoints.test.mjs tests/reading-punctuation-notes.test.mjs",
+      "status": "done",
+      "progress": "83文中83文で6段がそろった：①準備（作品の読みどころ・単語552枚）②語句（熟語の当たり95件を判断・文脈の意味1,386件、うち427件を読んで決めた・働きの印182件、13件を台帳で直した・不定詞12か所の用法の印、訳2件を台帳で直した）③直訳83文（代名詞の見直し5件、3件を直した）④文型（構造台帳83文・キーポイント14文、外した候補7文に理由）⑤和訳と段落解説12段落 ⑥問題3問・選択肢12件の説明。記号の働き — 6・: 3・; 22 をすべて説明した"
+    },
+    {
+      "id": "markers-read",
+      "text": "④のつなぎの語の目印・二重下線・括弧、強調の波線の候補、キーセンテンスの判断を全文読んで記録を押す",
+      "population": "春 第1節・第2節の全文",
+      "check": "node --test tests/discourse-markers.test.mjs tests/english-emphasis-wavy.test.mjs tests/key-sentences.test.mjs",
+      "status": "done",
+      "progress": "83文の目印を1文ずつ読んだ。誤り9か所（that is の that・数の one・quite another・from one … to another・if one・the first freshness・then to・even so long・all such as）を判定で直し、判定の直しで変わったほかの6本の文も読み直して記録を押した。強調の波線の候補24か所はどれも物語の文として引かない。キーセンテンスは物語の文章として外した"
+    },
+    {
+      "id": "vocabulary-and-screens",
+      "text": "名作の一覧・全文表示・文の解説のシート・作品の単語（語彙カード）・朗読の区切りに新しい作品が出る",
+      "population": "名作の画面（一覧・読む画面・文の解説・単語）",
+      "check": "node --test tests/literature-vocabulary.test.mjs tests/literature.test.mjs",
+      "status": "done",
+      "progress": "名作の一覧に7作品目として出る・読む画面の①〜⑥の6段（④文型・⑤和訳・⑥問題を開いて確かめた）・作品の単語552枚（辞書にない語62種の意味と、文脈で意味が変わる121か所の意味を足した）・朗読の区切り204"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

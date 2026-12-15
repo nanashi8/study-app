@@ -24,8 +24,9 @@ function reviewRows() {
 test('全98本・全2,753文に、キーポイントを載せるかの判断がある', () => {
   const all = englishReadingSentences()
   const rows = reviewRows()
-  assert.equal(Object.keys(all).length, 98)
-  assert.equal(rows.length, 2753)
+  // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』（83文）を足して 99本・2,836文（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(Object.keys(all).length, 98 + 1)
+  assert.equal(rows.length, 2753 + 83)
   const expected = Object.entries(all).flatMap(([id, list]) => list.map((_, index) => `${id}#${index + 1}`))
   assert.deepEqual(rows.map((row) => `${row.id}#${row.number}`), expected)
   for (const row of rows) {
@@ -62,5 +63,6 @@ test('1本につき特に読み違えやすい数文（10文に1〜2文、5級�
     if (count < min || count > max) problems.push(`${id}：${list.length}文に${count}文（${min}〜${max}）`)
   }
   assert.deepEqual(problems, [])
-  assert.equal(Object.keys(READING_KEYPOINTS).length, 291)
+  // 2026-12-15、ライクロフトの私記の83文のうち読み違えやすい14文に載せた（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(Object.keys(READING_KEYPOINTS).length, 291 + 14)
 })

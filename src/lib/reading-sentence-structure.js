@@ -266,7 +266,8 @@ export const SINGLE_PREPOSITIONS = new Set([
   'before', 'behind', 'below', 'beneath', 'beside', 'besides', 'between', 'beyond', 'by',
   'concerning', 'despite', 'down', 'during', 'except', 'for', 'from', 'in', 'including', 'inside',
   'into', 'like', 'near', 'of', 'off', 'on', 'onto', 'outside', 'over', 'past', 'per', 'regarding',
-  'round', 'since', 'than', 'through', 'throughout', 'to', 'toward', 'towards', 'under', 'underneath',
+  // save は〜を除いての意味の古い前置詞（except と同じ）、till は until と同じ（ライクロフトの私記の save dressing of meals・till to-morrow morning、2026-12-15）。
+  'round', 'save', 'since', 'than', 'through', 'throughout', 'till', 'to', 'toward', 'towards', 'under', 'underneath',
   'unlike', 'until', 'up', 'upon', 'versus', 'via', 'with', 'within', 'without',
 ])
 

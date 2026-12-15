@@ -15,7 +15,8 @@ const unread = (kinds) => result.findings.filter((finding) => kinds.includes(fin
 
 test('pronoun: 全2,753文の直訳で、指示語・代名詞の数・人と物・訳し落としの疑いは、全部読んで正しいと決めたものだけ', () => {
   // 2026-12-13 から、英作文の問題文の408まとまりも同じ物差しで拾う（requests/2026-12-13-writing-exam-layers.json）。2,753＋408。
-  assert.equal(result.sentences, 2753 + 408)
+  // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』（83文）を足して 99本・2,836文（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(result.sentences, 2753 + 408 + 83)
   assert.deepEqual(unread(['pronoun-number', 'pronoun-person', 'pronoun-drop']), [])
   // 利用者の例：AI の授業のきまりの them は「それらを」。
   const passage = ALL_PASSAGES.find((item) => item.id === 'p_3_ai_class_rules')

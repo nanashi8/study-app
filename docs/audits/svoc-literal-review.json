@@ -1,7 +1,7 @@
 {
   "about": "④文型の直訳を、指示語・代名詞の訳と役割と助詞の食いちがいで全件拾い、1件ずつ読んで正しいと決めたもの（scripts/svoc-literal-audit.mjs）。誤りは直訳の台帳を直した",
-  "sentences": 3161,
-  "units": 18573,
+  "sentences": 3244,
+  "units": 19068,
   "reviewed": {
     "br2_aging_society#10|role-case|stay healthy and active.=健康で活動的でいるのを": "英語の語順で訳すので、要素の最後の語句が中の修飾語・目的語で終わる。または否定・対比の「は」、名詞にした句の「〜のを・〜かを」",
     "br2_aging_society#13|role-case|reduce=減らすのを": "英語の語順で訳すので、要素の最後の語句が中の修飾語・目的語で終わる。または否定・対比の「は」、名詞にした句の「〜のを・〜かを」",
@@ -625,6 +625,10 @@
     "lit_en_pride_prejudice_netherfield#52|pronoun-drop|“Depend upon it,=「当てにしていいよ": "指すものの名詞に言いかえた（ゾウは・ケンは）か、日本語で主語・持ち主を省く自然な言い方（家族と・手に）。目的語の訳し落としは直した",
     "lit_en_pride_prejudice_netherfield#57|pronoun-drop|was to get her daughters married:=娘たちを結婚させることで": "指すものの名詞に言いかえた（ゾウは・ケンは）か、日本語で主語・持ち主を省く自然な言い方（家族と・手に）。目的語の訳し落としは直した",
     "lit_en_pride_prejudice_netherfield#7|pronoun-drop|“Do not you want to know=「知りたくないの": "指すものの名詞に言いかえた（ゾウは・ケンは）か、日本語で主語・持ち主を省く自然な言い方（家族と・手に）。目的語の訳し落としは直した",
+    "lit_en_ryecroft_spring#17|pronoun-drop|such as this,=今日のような": "ライクロフトの私記：this は今日（この日）を指し「今日のような」、#38 は真主語の that 節の終わりの語句で役割の助詞ではない、my は「わが」、you は本に呼びかける「お前」と訳しており、どれも指す語の訳がある",
+    "lit_en_ryecroft_spring#38|role-case|that Fashion does not turn to your stall.=流行が 向かないことは あなたの売り台に": "ライクロフトの私記：this は今日（この日）を指し「今日のような」、#38 は真主語の that 節の終わりの語句で役割の助詞ではない、my は「わが」、you は本に呼びかける「お前」と訳しており、どれも指す語の訳がある",
+    "lit_en_ryecroft_spring#67|pronoun-drop|have my home=わが家を持っている": "ライクロフトの私記：this は今日（この日）を指し「今日のような」、#38 は真主語の that 節の終わりの語句で役割の助詞ではない、my は「わが」、you は本に呼びかける「お前」と訳しており、どれも指す語の訳がある",
+    "lit_en_ryecroft_spring#68|pronoun-drop|to see you;=お前を見るための": "ライクロフトの私記：this は今日（この日）を指し「今日のような」、#38 は真主語の that 節の終わりの語句で役割の助詞ではない、my は「わが」、you は本に呼びかける「お前」と訳しており、どれも指す語の訳がある",
     "lit_en_tale_two_cities_times#1|pronoun-drop|it was the age of foolishness,=おろかさの時代であった": "指すものの名詞に言いかえた（ゾウは・ケンは）か、日本語で主語・持ち主を省く自然な言い方（家族と・手に）。目的語の訳し落としは直した",
     "lit_en_tale_two_cities_times#1|pronoun-drop|it was the age of wisdom,=知恵の時代であり": "指すものの名詞に言いかえた（ゾウは・ケンは）か、日本語で主語・持ち主を省く自然な言い方（家族と・手に）。目的語の訳し落としは直した",
     "lit_en_tale_two_cities_times#1|pronoun-drop|it was the epoch of belief,=信じる時期であり": "指すものの名詞に言いかえた（ゾウは・ケンは）か、日本語で主語・持ち主を省く自然な言い方（家族と・手に）。目的語の訳し落としは直した",

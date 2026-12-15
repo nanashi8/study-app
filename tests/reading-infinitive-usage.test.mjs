@@ -29,7 +29,8 @@ test('不定詞の to は全件、用法の印と訳のまとまりになり、�
   // have to・want to・ought to・going to などの to 15か所（台帳）は印を外し、454か所を用法のまとまりにした。用法は構造台帳から 443、
   // 人が読んだ台帳 scripts/data/reading-infinitive-review.tsv から 11。訳は直訳から 327、台帳に人が書いたもの 127。
   assert.equal(bare, 0)
-  assert.equal(infinitives.length, 454)
+  // 2026-12-15、名作にライクロフトの私記を足して12か所（用法はどれも構造台帳から、訳は2か所を台帳で直した。requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(infinitives.length, 454 + 12)
   const problems = []
   for (const item of infinitives) {
     const words = wordsOf(item.id, item.n)

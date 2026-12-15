@@ -71,10 +71,11 @@ test('英語6作品の全624文に手書きの構造台帳があり、書き方�
   const works = literatureByKind('english')
   assert.deepEqual(
     works.map((work) => LITERATURE_SENTENCE_STRUCTURES[work.id]?.length ?? 0),
-    [100, 57, 27, 79, 210, 151],
+    [100, 57, 27, 79, 210, 151, 83],
   )
   const all = englishSentences()
-  assert.equal(all.length, 624)
+  // 2026-12-15、ギッシング『ヘンリー・ライクロフトの私記』の「春」第1節・第2節を足して英語7作品（83文・12段落・204区切り・1,452語）（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(all.length, 624 + 83)
   for (const { sentence, entry } of all) {
     const structure = buildSentenceStructure(sentence.text, entry.markup, entry)
     assert.deepEqual(structure.errors, [], `${sentence.id}: ${sentence.text}`)
@@ -145,7 +146,7 @@ test('語順訳のまとまりは12語以内で英語と日本語が対になり
       assert.ok(entry.chunks.some((chunk) => chunk.en === key), `${sentence.id}: notes のキーが語順訳にない: ${key}`)
     }
   }
-  assert.equal(chunkCount, 1575)
+  assert.equal(chunkCount, 1575 + 204)
 })
 
 test('一文の構文解説は台帳から作る：構造図・要素・語順訳の役割がすべて台帳どおりで、自動の解析を使わない', () => {

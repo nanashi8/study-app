@@ -21,7 +21,8 @@ const withoutMarks = (marked) => plain(marked.replace(/[()<>]/g, '').replace(/�
 // 英語名作の構文解説は、場面ごとではなく本文の1文ごと。文の要素は手で書いた構造台帳から作る。
 test('英語名作6作品の全624文は、原文を変えずに文の要素（S・V・O・C・M）を示す', () => {
   const works = literatureByKind('english')
-  assert.equal(works.length, 6)
+  // 2026-12-15、ギッシング『ヘンリー・ライクロフトの私記』の「春」第1節・第2節を足して英語7作品（83文・12段落・204区切り・1,452語）（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(works.length, 7)
   let total = 0
   for (const work of works) {
     for (const sentence of literatureSentences(work)) {
@@ -47,7 +48,7 @@ test('英語名作6作品の全624文は、原文を変えずに文の要素（S
       }
     }
   }
-  assert.equal(total, 624)
+  assert.equal(total, 624 + 83)
 })
 
 test('英語名作は各作品3問・4択・根拠の文付きの読解チェックを持ち、根拠の文は本文で押せる文', () => {

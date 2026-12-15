@@ -52,6 +52,7 @@ import L_brp2_washi from './brp2_washi.js'
 import L_brp2_work_experience from './brp2_work_experience.js'
 import L_lit_en_alice_rabbit_hole from './lit_en_alice_rabbit_hole.js'
 import L_lit_en_gift_of_magi_opening from './lit_en_gift_of_magi_opening.js'
+import L_lit_en_ryecroft_spring from './lit_en_ryecroft_spring.js'
 import L_lit_en_happy_prince_statue from './lit_en_happy_prince_statue.js'
 import L_lit_en_moby_dick_water_gazers from './lit_en_moby_dick_water_gazers.js'
 import L_lit_en_pride_prejudice_netherfield from './lit_en_pride_prejudice_netherfield.js'
@@ -152,6 +153,7 @@ export const READING_LITERAL = Object.freeze({
   "brp2_work_experience": L_brp2_work_experience,
   "lit_en_alice_rabbit_hole": L_lit_en_alice_rabbit_hole,
   "lit_en_gift_of_magi_opening": L_lit_en_gift_of_magi_opening,
+  "lit_en_ryecroft_spring": L_lit_en_ryecroft_spring,
   "lit_en_happy_prince_statue": L_lit_en_happy_prince_statue,
   "lit_en_moby_dick_water_gazers": L_lit_en_moby_dick_water_gazers,
   "lit_en_pride_prejudice_netherfield": L_lit_en_pride_prejudice_netherfield,

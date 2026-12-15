@@ -20,8 +20,9 @@ test('押せる語と熟語の全件で、下線の下の意味が決まって�
   // 2026-12-15：全46,151件（意味が1つ 15,748・③直訳の訳で決まる 13,417・人が読んで決めた 16,986）。
   // 同じ日、熟語の a・one・所有の語・-self の語を熟語の語に入れ（requests/2026-12-15-phrase-arc-article-gap.json）、
   // それらの語の1語ずつの意味が熟語の意味に畳まれて 46,007件（意味が1つ 15,732・直訳 13,414・読んだ 16,861）。
-  assert.equal(glosses.size, 46007)
-  assert.deepEqual(counts, { one: 15732, auto: 13414, read: 16861 })
+  // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』を足して 1,386件（人が読んで決めた 427件。requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(glosses.size, 46007 + 1386)
+  assert.deepEqual(counts, { one: 15732 + 606, auto: 13414 + 353, read: 16861 + 427 })
 })
 
 test('下線の下の意味は1つで、品詞名・別の意味の並び・説明の文を含まない', () => {
@@ -67,6 +68,7 @@ test('下線の下の意味は⑤和訳の言い方にそろう（improve は「
   const aligned = [...glosses.values()].filter((entry) => entry.fromSentence)
   // 2026-12-15：⑤和訳の言い方にそろえたのは 818件（本文・台帳・辞書を変えたら数え直して理由を書く）。
   // 同じ日、熟語の a・one を熟語の語に入れて、熟語に畳まれた語と新しく1語になった語（scores on scores of の前の scores）で 819件。
-  assert.equal(aligned.length, 819)
+  // 2026-12-15、ライクロフトの私記の6件で 825件。
+  assert.equal(aligned.length, 819 + 6)
   assert.equal(readingContextGloss('p_2_quiet_technology', 19, 6, ''), '改善する')
 })
