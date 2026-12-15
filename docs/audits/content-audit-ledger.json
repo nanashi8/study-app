@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-15T22:08:45.337Z",
+  "auditedAt": "2026-12-15T22:37:57.816Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "7d8c795a48cba74728d17ed617361f5bd2eecde3dc91de82ef984cd1faf5c68e",
+    "sha256": "243135fb1dba71c1db26a11ba8e86e225d7bd13905273f149b58c50ad45584f0",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -571,6 +571,7 @@
       "tests/subject-written-kind.test.mjs",
       "tests/svoc-literal-audit.test.mjs",
       "tests/svoc-modifier-kinds.test.mjs",
+      "tests/swipe-drag-no-rerender.test.mjs",
       "tests/syntax-families.test.mjs",
       "tests/teacher-school-life.test.mjs",
       "tests/test-lock-queue.test.mjs",
