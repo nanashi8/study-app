@@ -181,6 +181,7 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
                 analysisFor={(index) => sentenceAnalyses[index]}
                 literalFor={(index) => readingLiteralUnits(passage.id, index, passage.sentences[index].en)}
                 phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
+                contextId={passage.id}
                 resolveWord={(key, index) => resolvePassageWord(key, passage.sentences[index]?.gloss)}
                 keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
               />

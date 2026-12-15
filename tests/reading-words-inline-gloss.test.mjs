@@ -42,10 +42,10 @@ test('②の段の語の並びは2通りとも、開いた語の意味を受け�
   // 英作文の印つきの英文も、印の中と外の語の並びへ glossFor を渡す。
   assert.match(source, /<TapWords key=\{key\} [^>]*glossFor=\{glossFor\}/)
   // 語の真下に意味（5語を含む英文の単語確認と同じ縦の並び）。開いた語は aria-expanded。
-  assert.match(source, /opened && 'inline-flex [^']*flex-col/)
+  assert.match(source, /single && 'inline-flex [^']*flex-col/)
   assert.match(source, /data-reading-word-gloss/)
-  assert.match(source, /aria-expanded=\{glossFor \? opened : undefined\}/)
+  assert.match(source, /aria-expanded=\{glossFor \? Boolean\(entry\) : undefined\}/)
   // 開いた語をもう一度押すと閉じ、段を移ると全部閉じる。
-  assert.match(source, /const closing = currentView === 'words'/)
+  assert.match(source, /if \(currentView === 'words' && openedEntry\)/)
   assert.match(source, /setOpenedGlosses\(\{\}\)/)
 })

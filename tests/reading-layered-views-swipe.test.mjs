@@ -98,7 +98,11 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
       await first.click()
       await page.waitForSelector('[data-reading-word-gloss]', { timeout: 5_000 })
       assert.equal(await first.getAttribute('aria-expanded'), 'true', `${name}：押した語が開く`)
-      assert.ok((await first.locator('[data-reading-word-gloss]').textContent()).trim(), `${name}：語の下の意味`)
+      // 下線の下は文脈で決まる意味1つ（品詞名・別の意味の並びなし）。下の箱は今までどおり辞書の意味を全部出す
+      // （requests/2026-12-15-reading-phrase-arc-gloss.json。全件は tests/reading-context-gloss.test.mjs）。
+      const glossText = (await first.locator('[data-reading-word-gloss]').textContent()).trim()
+      assert.ok(glossText, `${name}：語の下の意味`)
+      assert.doesNotMatch(glossText, /[／;；・。]|詞[）)]/, `${name}：語の下の意味は1つ「${glossText}」`)
       const box = await first.evaluate((node) => {
         const [word, gloss] = node.children
         const a = word.getBoundingClientRect()
@@ -154,13 +158,38 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     await out.click()
     await page.waitForSelector('[data-reading-phrase-card]', { timeout: 5_000 })
     assert.match(await page.locator('[data-reading-word-card]').first().textContent(), /carry out/)
-    // 押した out の真下には、熟語 carry out の意味が出る。
     const phraseMeaning = (await page.locator('[data-reading-phrase-card]').locator('xpath=..').locator('[data-reading-word-meaning]').textContent()).trim()
-    // 開くと語の文字に意味が足されて hasText で選び直せないので、開いた語（aria-expanded）から読む。
-    const opened = page.locator('[data-reading-word][aria-expanded="true"]')
-    assert.equal(await opened.count(), 1)
-    assert.match(await opened.locator(':scope > span').first().textContent(), /^out$/)
-    assert.equal((await opened.locator('[data-reading-word-gloss]').textContent()).trim(), phraseMeaning)
+    // 熟語の語の下線を曲線でつないだまとまりが1つ、熟語の意味はその下に1つだけ（requests/2026-12-15-reading-phrase-arc-gloss.json）。
+    // 開いた語は熟語の語ぜんぶ（carry・out）。
+    assert.equal(await page.locator('[data-reading-word][aria-expanded="true"]').count(), 2)
+    const group = page.locator('[data-reading-phrase-group]')
+    assert.equal(await group.count(), 1)
+    assert.equal(await group.locator('[data-reading-word-gloss]').count(), 1)
+    assert.equal((await group.locator('[data-reading-phrase-gloss]').textContent()).trim(), phraseMeaning)
+    assert.match(await group.locator('path').getAttribute('d'), /^M[\d.]+,[\d.]+ L[\d.]+,[\d.]+ Q[\d.]+,[\d.]+ [\d.]+,[\d.]+ L/)
+    // 熟語のほかの語（carry）を押すと、まとまりごと閉じる。
+    await group.locator('[data-reading-word]', { hasText: /^carry$/ }).click()
+    assert.equal(await page.locator('[data-reading-phrase-group]').count(), 0)
+    assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0)
+
+    // 間に熟語でない語が入る熟語（have a cold の a）も、最初の語から最後の語までを1つのまとまりにし、意味は1つだけ。
+    await page.evaluate(async () => {
+      const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
+        .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
+      const { useStore } = await import(moduleUrl)
+      useStore.getState().navigate('basicReadingLesson', { passageId: 'br2_antibiotics', readingView: 'words' })
+    })
+    await page.waitForSelector('[data-reading-swipe-region]', { timeout: 30_000 })
+    const cold = page.locator('[data-reading-sentence="8"] [data-reading-word]', { hasText: /^cold$/ }).first()
+    await cold.scrollIntoViewIfNeeded()
+    await cold.click()
+    const gapGroup = page.locator('[data-reading-phrase-group]')
+    assert.equal(await gapGroup.count(), 1)
+    assert.deepEqual((await gapGroup.locator('[data-reading-word]').allTextContents()).map((text) => text.trim()), ['have', 'a', 'cold'])
+    assert.equal(await gapGroup.locator('[data-reading-phrase-word]').count(), 2)
+    assert.equal(await gapGroup.locator('[data-reading-word-gloss]').count(), 1)
+    assert.equal((await gapGroup.locator('[data-reading-phrase-gloss]').textContent()).trim(), '風邪をひいている')
+    assert.match(await gapGroup.locator('path').getAttribute('d'), / Q/)
   } finally {
     await browser.close()
     await vite.close()

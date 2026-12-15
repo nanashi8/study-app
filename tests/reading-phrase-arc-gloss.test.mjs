@@ -1,0 +1,87 @@
+// 長文の②語句の段で、熟語は語の下線を曲線でつないでまとまりに見せ、熟語の意味は下線の下に1つだけ出す
+// （requests/2026-12-15-reading-phrase-arc-gloss.json、試作）。
+// 2026-12-15 利用者：熟語は線を曲線でつないで、まとまりで意味を成しているように見えるようにして、熟語のどれかで意味を出したら、
+// 下線の下に意味を熟語の意味を一つしか出さないようにしたものを試作しなさい。
+// 長文の熟語の台帳（READING_PHRASE_TAPS）の全件について、熟語のどの語を押しても、画面と同じ部品（TapWords）が
+// 最初の語から最後の語までを1つのまとまりにし、熟語の語に印を付け、熟語の意味を1つだけ出すことを描いて確かめる。
+// 曲線の形と、押して開く・閉じる動きは tests/reading-layered-views-swipe.test.mjs が代表（続いた熟語・間に語が入る熟語）を開いて確かめる。
+import test, { after, before } from 'node:test'
+import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
+import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createServer } from 'vite'
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url))
+const count = (html, attr) => (html.match(new RegExp(`${attr}(?=[=\\s>])`, 'g')) || []).length
+
+let vite
+let m
+let sentencesOf
+
+before(async () => {
+  vite = await createServer({ root: ROOT, configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
+  const load = (path) => vite.ssrLoadModule(path)
+  m = {
+    ...(await load('/src/components/LayeredReadingText.jsx')),
+    ...(await load('/src/data/passages.js')),
+    ...(await load('/src/data/basic-reading/index.js')),
+    ...(await load('/src/data/public-domain-literature.js')),
+    ...(await load('/src/data/literature-sentences.js')),
+    ...(await load('/src/data/reading-phrase-taps.js')),
+    ...(await load('/src/lib/text.js')),
+  }
+  const byId = new Map([
+    ...m.ALL_PASSAGES.map((passage) => [passage.id, passage.sentences]),
+    ...m.BASIC_READING_PASSAGES.map((passage) => [passage.id, passage.sentences]),
+  ])
+  sentencesOf = (id) => byId.get(id) ?? m.literatureSentences(m.getLiteratureWork(id))
+})
+
+after(async () => {
+  await vite?.close()
+})
+
+test('熟語の全件で、どの語を押しても、最初から最後の語までが1つのまとまりになり、熟語の意味は1つだけ出る', () => {
+  const problems = []
+  let phrases = 0
+  let gapped = 0
+  let taps = 0
+  for (const [id, byNumber] of Object.entries(m.READING_PHRASE_TAPS)) {
+    const sentences = sentencesOf(id)
+    for (const [number, list] of Object.entries(byNumber)) {
+      const sentence = sentences[Number(number) - 1]
+      const words = m.tokenize(sentence.en).filter((token) => token.word).length
+      for (const [, phrase, , indices] of list) {
+        phrases += 1
+        if (indices.some((value, order) => order && value !== indices[order - 1] + 1)) gapped += 1
+        for (const wordIndex of indices) {
+          taps += 1
+          // 画面で押したときと同じく、その語を含むいちばん長い熟語を開く。
+          const opened = m.readingPhraseAt(id, Number(number) - 1, wordIndex)
+          const where = `${id}#${number} ${phrase}（${wordIndex}語目）`
+          if (!opened?.meaning) { problems.push(`${where}：熟語の意味がない`); continue }
+          if (Math.max(...opened.indices) >= words) { problems.push(`${where}：熟語の語が文の外`); continue }
+          const html = renderToStaticMarkup(React.createElement(m.TapWords, {
+            text: sentence.en,
+            onWord() {},
+            glossFor: [{ indices: opened.indices, gloss: opened.meaning, phrase: true }],
+          }))
+          if (count(html, 'data-reading-phrase-group') !== 1) problems.push(`${where}：まとまりが1つでない`)
+          if (count(html, 'data-reading-word-gloss') !== 1) problems.push(`${where}：意味が1つでない`)
+          if (count(html, 'data-reading-phrase-word') !== opened.indices.length) problems.push(`${where}：印を付けた語の数`)
+          if (!html.includes(opened.meaning.replace(/&/g, '&amp;'))) problems.push(`${where}：熟語の意味が出ない`)
+          // まとまりの中の語は、最初の語から最後の語まで（間の語も含む）。
+          const group = html.slice(html.indexOf('data-reading-phrase-group'))
+          const inGroup = count(group.slice(0, group.indexOf('data-reading-phrase-gloss')), 'data-reading-word')
+          const span = Math.max(...opened.indices) - Math.min(...opened.indices) + 1
+          if (inGroup < span) problems.push(`${where}：まとまりの語 ${inGroup} < ${span}`)
+        }
+      }
+    }
+  }
+  assert.deepEqual(problems, [])
+  assert.equal(phrases, 1881)
+  assert.equal(gapped, 362)
+  assert.ok(taps > 3000, `押した語 ${taps}`)
+})

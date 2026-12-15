@@ -58,6 +58,7 @@ export function WritingExamLayered({ exerciseId, exam, view, blocks = null }) {
           analysisFor={analysisFor}
           literalFor={literalFor}
           resolveWord={resolveWord}
+          contextId={`writing:${exerciseId}`}
           paragraphClassName={lineClass}
           spacing="space-y-0"
           className="text-[15px]"

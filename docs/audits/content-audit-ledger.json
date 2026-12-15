@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-15T02:50:30.061Z",
+  "auditedAt": "2026-12-15T04:02:56.800Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "3ca4496491bf5e5654ffc44c838e118596e4dfad0909a6ff57c9ccf826a3fa5d",
+    "sha256": "61d9fd8836bc81a74736b97a025577efb46bdcdd2e120239cc1a3fa62b7e4339",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -476,6 +476,7 @@
       "tests/quiz-choice-speech.test.mjs",
       "tests/quiz-skip-swipe.test.mjs",
       "tests/readability-ui.test.mjs",
+      "tests/reading-context-gloss.test.mjs",
       "tests/reading-entry-title.test.mjs",
       "tests/reading-instant-check.test.mjs",
       "tests/reading-interleaved-translation.test.mjs",
@@ -489,6 +490,7 @@
       "tests/reading-paragraph-layout.test.mjs",
       "tests/reading-parallel-layout.test.mjs",
       "tests/reading-passage-completeness.test.mjs",
+      "tests/reading-phrase-arc-gloss.test.mjs",
       "tests/reading-phrase-explanations.test.mjs",
       "tests/reading-prep-alignment.test.mjs",
       "tests/reading-prep-record-list.test.mjs",

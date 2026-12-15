@@ -1,0 +1,60 @@
+// 長文の②語句の段で、下線の下に出す意味は「その文の中で決まる意味」1つで、品詞名をつけない（requests/2026-12-15-reading-phrase-arc-gloss.json）。
+// 2026-12-15 利用者：下線の下の意味は長文での意味が一つ表示されれば良いのではないか？品詞名もいらないな。
+// 下線の下は文脈で決まる意味を、下の箱の、表示は今まで通りで。（和訳を参考に）全件揃えて公開。
+// 対象は長文の全98本と英作文の問題文の押せる語すべて（数字だけの語を除く）と熟語の当たりすべて。
+// 意味が2つ以上の語・熟語は、③直訳の訳で1つに決まるもの以外を、人が⑤和訳と③直訳を読んで決めた台帳
+// scripts/data/reading-context-gloss-decisions.tsv で決める（scripts/reading-context-glosses.mjs）。
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { contextGlossProblems } from '../scripts/reading-context-glosses.mjs'
+import { readingContextGloss } from '../src/data/reading-context-glosses.js'
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const { glosses, problems } = contextGlossProblems()
+
+test('押せる語と熟語の全件で、下線の下の意味が決まっていて、表と台帳が今の本文・辞書と合う', () => {
+  assert.deepEqual(problems, [])
+  const counts = { one: 0, auto: 0, read: 0 }
+  for (const { how } of glosses.values()) counts[how] += 1
+  // 2026-12-15：全46,151件（意味が1つ 15,748・③直訳の訳で決まる 13,417・人が読んで決めた 16,986）。
+  assert.equal(glosses.size, 46151)
+  assert.deepEqual(counts, { one: 15748, auto: 13417, read: 16986 })
+})
+
+test('下線の下の意味は1つで、品詞名・別の意味の並び・説明の文を含まない', () => {
+  const bad = []
+  for (const [key, { gloss }] of glosses) {
+    if (!gloss) bad.push(`${key}：空`)
+    else if (/[／;；・。]/u.test(gloss)) bad.push(`${key}：${gloss}`)
+    else if (/(?:名詞|動詞|形容詞|副詞|前置詞|接続詞|代名詞|助動詞|冠詞|疑問詞|関係詞)/u.test(gloss) || /[（(](?:名|動|形|副)[）)]/u.test(gloss)) bad.push(`${key}：品詞名 ${gloss}`)
+    else if (gloss.length > 16) bad.push(`${key}：長い ${gloss}`)
+  }
+  assert.deepEqual(bad, [])
+})
+
+test('画面の引き方（readingContextGloss）が全件で決めた意味を返す', () => {
+  const differ = []
+  for (const [key, { gloss, meaning }] of glosses) {
+    const [id, n, slot] = key.split('\t')
+    // 意味が1つの語は表に書かず、画面が辞書の意味（下の箱に出す意味）から同じ規則で出す。
+    const shown = readingContextGloss(id, Number(n) - 1, slot, meaning)
+    if (shown !== gloss) differ.push(`${key}：${shown} ≠ ${gloss}`)
+  }
+  assert.deepEqual(differ, [])
+})
+
+test('②語句の段を描く5画面が、文脈の意味の表の鍵（長文・作品の id、英作文は writing:<課題>）を渡す', () => {
+  const component = read('src/components/LayeredReadingText.jsx')
+  assert.match(component, /gloss: readingContextGloss\(contextId, index, shown\.slot, shown\.ja \?\? ''\)/)
+  // 下の意味のカードは今までどおり辞書の意味（word.ja）を全部出す。
+  assert.match(component, /<MeaningText>\{word\.ja\}<\/MeaningText>/)
+  const screens = {
+    'src/screens/Reader.jsx': 'contextId={passage.id}',
+    'src/components/ExtendedReader.jsx': 'contextId={passage.id}',
+    'src/screens/BasicReadingLesson.jsx': 'contextId={passage.id}',
+    'src/screens/LiteratureReader.jsx': 'contextId={work.id}',
+    'src/components/WritingExamLayered.jsx': 'contextId={`writing:${exerciseId}`}',
+  }
+  for (const [file, prop] of Object.entries(screens)) assert.ok(read(file).includes(prop), `${file}：${prop}`)
+})
