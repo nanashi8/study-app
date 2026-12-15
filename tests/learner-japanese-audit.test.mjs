@@ -527,7 +527,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-15、語源解説の語の語源・一言・組ごとの違いの台帳（src/data/lookalike-word-origins.js・lookalike-word-gists.js・
     // lookalike-pair-differences.js）で +3（requests/2026-12-15-lookalike-origin-summary.json）。
-    + 3)
+    + 3
+    // 2026-12-15、長文の②語句の段で下線の下に出す文脈の意味の表（src/data/reading-context-glosses.js）で +1
+    // （requests/2026-12-15-reading-phrase-arc-gloss.json）。
+    + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -688,7 +691,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // （requests/2026-12-15-lookalike-origin-summary.json）。
     + 4398
     // 同じ依頼で、行ごとの長い説明を外して解説の英単語の台帳（src/data/explanation-words.js）から出なくなった177行を外し、-14。
-    - 14)
+    - 14
+    // 2026-12-15、長文の②語句の段で下線の下に出す文脈の意味の表（src/data/reading-context-glosses.js。意味が2つ以上の語・熟語の、
+    // 文脈で決めた意味の文字列）で +30259（requests/2026-12-15-reading-phrase-arc-gloss.json）。
+    + 30259)
   assert.equal(result.issues.length, 0)
 })
 

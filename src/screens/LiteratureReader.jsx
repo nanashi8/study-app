@@ -612,6 +612,7 @@ export function LiteratureReaderScreen() {
               analysisFor={(index) => analyzeLiteratureSentence(sentences[index])}
               literalFor={(index) => readingLiteralUnits(work.id, index, sentences[index].en)}
               phraseAt={(index, wordIndex) => readingPhraseAt(work.id, index, wordIndex)}
+              contextId={work.id}
               resolveWord={(key, index) => resolveLiteratureSentenceWord(work, sentences[index], key)}
               keypointFor={(index) => readingKeypointFor(sentences[index])}
               currentIndex={playbackActive || currentSentence > 0 ? currentSentence : -1}

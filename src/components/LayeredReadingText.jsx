@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { tokenize } from '../lib/text.js'
 import { playSpeechItems } from '../lib/speech-player.js'
@@ -14,6 +14,7 @@ import { useWordBookSlot, wordBookSlotButtonText } from './WordBookSlot.jsx'
 import { Bookmark, BookmarkFilled, Close, Lightbulb, Link } from './Icons.jsx'
 import { cx } from './ui.jsx'
 import { readingWordExtra } from '../data/reading-word-extra.js'
+import { readingContextGloss, readingPhraseSlot } from '../data/reading-context-glosses.js'
 
 // 英語の長文の本文を、4つの見え方で描く（受験長文・ロングリーディング・基礎長文・名作の英語で共通）。
 // 6段（ReadingSteps.jsx）の②〜⑤に当たる。
@@ -24,10 +25,13 @@ import { readingWordExtra } from '../data/reading-word-extra.js'
 //   japanese  … 英文の下に日本語訳
 // 段の切り替えと指で払う操作は ReadingSteps が持つ。
 // 英文の段落は両端そろえ（text-justify。行の右端のでこぼこをなくす。語の途中では切らない。2026-12-08）。
-// ②語句の段で開いた語の意味（openedGlosses。鍵は「文の番号:文の中の語の番号」）は、5語を含む英文の単語確認と同じく、
+// ②語句の段で開いた語の意味（openedGlosses。文の番号ごとの [{ indices, gloss, phrase }]）は、5語を含む英文の単語確認と同じく、
 // 押すと語の真下に開き、もう一度押すと閉じ（下のカードもその語なら閉じる）、いくつでも開いておける。段を移ると全部閉じる。
 // 意味を開いた段落は、両端そろえをやめて左にそろえる（意味の幅で行の語どうしの間が大きく空くため）。意味のない語は「—」。
 // （requests/2026-12-15-reading-words-inline-gloss.json）
+// 下線の下に出す意味は、文脈で決まる意味1つ（品詞名なし）。表 src/data/reading-context-glosses.js を、画面が渡す鍵 contextId
+// （長文・作品の id、英作文の問題文は writing:<課題の id>）で引く。下の意味のカードは今までどおり辞書の意味を全部出す
+// （requests/2026-12-15-reading-phrase-arc-gloss.json）。
 const VIEW_IDS = ['words', 'literal', 'svoc', 'japanese']
 const readView = (value) => (VIEW_IDS.includes(value) ? value : 'words')
 
@@ -39,58 +43,131 @@ const structureDisplayParts = (parts = []) => parts.map((part) => ({
   connector: part.connector ?? '',
 }))
 
+// 熟語の語の下線を、語と語の間で下へたわむ曲線でつなぐ（requests/2026-12-15-reading-phrase-arc-gloss.json）。
+// 熟語の最初の語から最後の語までを1つのまとまり（data-reading-phrase-group）にし、熟語の意味はつないだ下線の下に1つだけ出す。
+// 間に熟語でない語が入る熟語（have a cold の a）も、最初から最後の語まで曲線でつなぐ。線は語の位置を測って SVG で描く。
+function PhraseGroup({ gloss, children }) {
+  const rowRef = useRef(null)
+  const [path, setPath] = useState('')
+  useLayoutEffect(() => {
+    const row = rowRef.current
+    if (!row) return undefined
+    const draw = () => {
+      const base = row.getBoundingClientRect()
+      const boxes = [...row.querySelectorAll('[data-reading-phrase-word]')].map((node) => node.getBoundingClientRect())
+      if (!boxes.length) return
+      const y = Math.max(...boxes.map((box) => box.bottom)) - base.top + 1
+      let d = ''
+      boxes.forEach((box, order) => {
+        const left = box.left - base.left + 1
+        const right = box.right - base.left - 1
+        if (order === 0) d += `M${left},${y}`
+        else {
+          const before = boxes[order - 1].right - base.left - 1
+          d += ` Q${(before + left) / 2},${y + 9} ${left},${y}`
+        }
+        d += ` L${right},${y}`
+      })
+      setPath(d)
+    }
+    draw()
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(draw) : null
+    observer?.observe(row)
+    return () => observer?.disconnect()
+  }, [children])
+  return (
+    <span className="inline-flex flex-col items-center indent-0 leading-tight" data-reading-phrase-group>
+      <span ref={rowRef} className="relative whitespace-nowrap pb-2">
+        {children}
+        <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+          <path d={path} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="text-brand-500" />
+        </svg>
+      </span>
+      <span lang="ja" className="max-w-[12em] whitespace-normal pt-0.5 text-center font-sans text-xs font-extrabold text-brand-700" data-reading-word-gloss data-reading-phrase-gloss>
+        {gloss || '—'}
+      </span>
+    </span>
+  )
+}
+
 // 押せる語の並び。語でない記号はそのまま出す。
 // wordStart：この並びの最初の語が、文の頭から何番目の語か（熟語の表の語の番号と合わせる）。
 // activeIndices：押した熟語の語の番号。熟語の語は全部に色を付ける。
-// glossFor：②語句の段だけ。(index) => 開いた語の意味（開いていなければ undefined）。開いた語は、5語を含む英文の
-// 単語確認（WordSentenceQuestion）と同じく、語の真下に意味を出す（requests/2026-12-15-reading-words-inline-gloss.json）。
-function TapWords({ text, onWord, activeKey, wordStart = 0, activeIndices = null, glossFor = null }) {
+// glossFor：②語句の段だけ。その文で開いた意味の並び [{ indices, gloss, phrase }]。1語は、5語を含む英文の単語確認
+// （WordSentenceQuestion）と同じく語の真下に意味を出す（requests/2026-12-15-reading-words-inline-gloss.json）。
+// 熟語は PhraseGroup で下線を曲線でつなぎ、意味を1つだけ出す。並びの中に最初と最後の語がそろわない熟語
+// （英作文の印をまたぐもの）は、まとまりにできないので最初の語の下に熟語の意味を1つ出す。
+export function TapWords({ text, onWord, activeKey, wordStart = 0, activeIndices = null, glossFor = null }) {
+  const opened = glossFor ?? []
+  const entryOf = (index) => opened.find((entry) => entry.indices.includes(index))
   let wordIndex = wordStart - 1
-  return tokenize(text).map((token, tokenIndex) => {
-    if (token.space) return ' '
-    if (!token.word) return <span key={tokenIndex}>{token.pre}</span>
+  const items = tokenize(text).map((token, tokenIndex) => {
+    if (token.space) return { node: ' ' }
+    if (!token.word) return { node: <span key={tokenIndex}>{token.pre}</span> }
     wordIndex += 1
     const index = wordIndex
-    // [S it][V ’s] のような短縮形の後ろ半分は、語として引かない。
     if (/['’]$/.test(token.pre) && /^(?:s|ll|ve|re|m|d)$/i.test(token.word)) {
-      return <span key={tokenIndex}>{`${token.pre}${token.word}${token.post}`}</span>
+      return { node: <span key={tokenIndex}>{`${token.pre}${token.word}${token.post}`}</span>, index }
     }
     const active = activeIndices ? activeIndices.includes(index) : activeKey === token.key
-    const gloss = glossFor ? glossFor(index) : undefined
-    const opened = gloss !== undefined
-    return (
-      <span key={tokenIndex}>
-        {token.pre}
-        <span
-          role="button"
-          tabIndex={0}
-          onClick={() => onWord(token, index)}
-          onKeyDown={(event) => {
-            if (event.key !== 'Enter' && event.key !== ' ') return
-            event.preventDefault()
-            onWord(token, index)
-          }}
-          aria-expanded={glossFor ? opened : undefined}
-          className={cx(
-            'cursor-pointer rounded px-px transition-colors active:bg-brand-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-400',
-            opened && 'inline-flex max-w-[9em] flex-col items-center text-center indent-0 leading-tight',
-            active && !opened && 'bg-brand-200',
-          )}
-          data-reading-word={token.key}
-        >
-          {opened ? (
-            <>
-              <span className={cx('rounded px-0.5 border-b-[3px] border-brand-500', active ? 'bg-brand-200' : 'bg-brand-50')}>{token.word}</span>
-              <span lang="ja" className="whitespace-normal pt-0.5 font-sans text-xs font-extrabold text-brand-700" data-reading-word-gloss>
-                {gloss || '—'}
-              </span>
-            </>
-          ) : token.word}
+    const entry = entryOf(index)
+    const phraseWord = Boolean(entry?.phrase)
+    const single = entry && !entry.phrase
+    return {
+      index,
+      node: (
+        <span key={tokenIndex}>
+          {token.pre}
+          <span
+            role="button"
+            tabIndex={0}
+            onClick={() => onWord(token, index)}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return
+              event.preventDefault()
+              onWord(token, index)
+            }}
+            aria-expanded={glossFor ? Boolean(entry) : undefined}
+            className={cx(
+              'cursor-pointer rounded px-px transition-colors active:bg-brand-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-400',
+              single && 'inline-flex max-w-[9em] flex-col items-center text-center indent-0 leading-tight',
+              phraseWord && (active ? 'bg-brand-200' : 'bg-brand-50'),
+              active && !entry && 'bg-brand-200',
+            )}
+            data-reading-word={token.key}
+            data-reading-phrase-word={phraseWord || undefined}
+          >
+            {single ? (
+              <>
+                <span className={cx('rounded px-0.5 border-b-[3px] border-brand-500', active ? 'bg-brand-200' : 'bg-brand-50')}>{token.word}</span>
+                <span lang="ja" className="whitespace-normal pt-0.5 font-sans text-xs font-extrabold text-brand-700" data-reading-word-gloss>
+                  {entry.gloss || '—'}
+                </span>
+              </>
+            ) : token.word}
+          </span>
+          {token.post}
         </span>
-        {token.post}
-      </span>
-    )
+      ),
+    }
   })
+  const out = []
+  for (let at = 0; at < items.length; at += 1) {
+    const entry = items[at].index === undefined ? null : entryOf(items[at].index)
+    const first = entry?.phrase && Math.min(...entry.indices) === items[at].index
+    const lastAt = first ? items.findIndex((item) => item.index === Math.max(...entry.indices)) : -1
+    if (first && lastAt >= at) {
+      out.push(<PhraseGroup key={`g${at}`} gloss={entry.gloss}>{items.slice(at, lastAt + 1).map((item) => item.node)}</PhraseGroup>)
+      at = lastAt
+      continue
+    }
+    if (first) {
+      out.push(<PhraseGroup key={`g${at}`} gloss={entry.gloss}>{items[at].node}</PhraseGroup>)
+      continue
+    }
+    out.push(items[at].node)
+  }
+  return out
 }
 
 // 英作文の問題文（requests/2026-12-13-writing-exam-layers.json）は、①語句④和訳で問題冊子の下線の印 [[③|…]] と注の * を
@@ -249,6 +326,7 @@ export function LayeredReadingText({
   renderNumber = null,
   afterParagraph = null,
   phraseAt = () => null,
+  contextId = null,
   sentenceRef = null,
   className = '',
   paragraphClassName = null,
@@ -269,15 +347,11 @@ export function LayeredReadingText({
   }
 
   const tapWord = (token, index, wordIndex = null) => {
-    const glossKey = wordIndex == null ? null : `${index}:${wordIndex}`
-    const closing = currentView === 'words' && glossKey !== null && openedGlosses[glossKey] !== undefined
-    if (closing) {
-      setOpenedGlosses((before) => {
-        const rest = { ...before }
-        delete rest[glossKey]
-        return rest
-      })
-      if (activeWord?.index === index && activeWord?.tapped === wordIndex) setActiveWord(null)
+    const sentenceOpened = openedGlosses[index] ?? []
+    const openedEntry = wordIndex == null ? null : sentenceOpened.find((entry) => entry.indices.includes(wordIndex))
+    if (currentView === 'words' && openedEntry) {
+      setOpenedGlosses((before) => ({ ...before, [index]: (before[index] ?? []).filter((entry) => entry !== openedEntry) }))
+      if (activeWord?.index === index && openedEntry.indices.includes(activeWord?.tapped)) setActiveWord(null)
       return
     }
     const phrase = wordIndex == null ? null : phraseAt(index, wordIndex)
@@ -289,7 +363,7 @@ export function LayeredReadingText({
         voiceURI: settings.ttsVoiceURI,
         japaneseVoiceURI: settings.ttsJapaneseVoiceURI,
       })
-      shown = { key: token.key, word: phrase.phrase, index, ja: phrase.meaning, id: null, phraseId: phrase.id, indices: phrase.indices, tapped: wordIndex }
+      shown = { key: token.key, word: phrase.phrase, index, ja: phrase.meaning, id: null, phraseId: phrase.id, indices: phrase.indices, tapped: wordIndex, slot: readingPhraseSlot(phrase), isPhrase: true }
     } else {
       playSpeechItems([{ text: token.word, label: token.word, style: 'word' }], {
         title: '単語の読み上げ',
@@ -300,15 +374,19 @@ export function LayeredReadingText({
       const resolved = resolveWord(token.key, index)
       const meaning = resolved?.ja ? resolved : readingWordExtra(token.key) ?? resolved
       if (meaning?.id) recordVocabHistory(meaning.id)
-      shown = { key: token.key, word: token.word, index, ja: meaning?.ja ?? null, id: meaning?.id ?? null, indices: wordIndex == null ? null : [wordIndex], tapped: wordIndex }
+      shown = { key: token.key, word: token.word, index, ja: meaning?.ja ?? null, id: meaning?.id ?? null, indices: wordIndex == null ? null : [wordIndex], tapped: wordIndex, slot: String(wordIndex) }
     }
     setActiveWord(shown)
-    if (currentView === 'words' && glossKey !== null) {
-      setOpenedGlosses((before) => ({ ...before, [glossKey]: shown.ja ?? '' }))
+    if (currentView === 'words' && wordIndex != null) {
+      const entry = { indices: shown.indices, gloss: readingContextGloss(contextId, index, shown.slot, shown.ja ?? ''), phrase: Boolean(shown.isPhrase) }
+      const lo = Math.min(...entry.indices)
+      const hi = Math.max(...entry.indices)
+      const apart = (other) => Math.max(...other.indices) < lo || Math.min(...other.indices) > hi
+      setOpenedGlosses((before) => ({ ...before, [index]: [...(before[index] ?? []).filter(apart), entry] }))
     }
   }
-  const glossFor = (index) => (wordIndex) => openedGlosses[`${index}:${wordIndex}`]
-  const hasOpenedGloss = (index) => Object.keys(openedGlosses).some((key) => key.startsWith(`${index}:`))
+  const glossFor = (index) => openedGlosses[index] ?? []
+  const hasOpenedGloss = (index) => (openedGlosses[index] ?? []).length > 0
   const activeKeyFor = (index) => (activeWord?.index === index ? activeWord.key : null)
   const activeIndicesFor = (index) => (activeWord?.index === index ? activeWord.indices ?? [] : [])
   // ③は色分けの下線が主役なので、重要語の地の色は付けない（どの語も押せば意味が出る）。

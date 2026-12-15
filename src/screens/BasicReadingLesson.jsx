@@ -308,6 +308,7 @@ function BasicReadingLesson({ passageId, defaultStep }) {
                 analysisFor={(index) => analyzeBasicReadingSentence(passage, index)}
                 literalFor={(index) => readingLiteralUnits(passage.id, index, passage.sentences[index].en)}
                 phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
+                contextId={passage.id}
                 resolveWord={(key) => basicReadingWordMeaning(passage, key)}
                 keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
                 renderNumber={(item) => <SentenceNumber number={item.index + 1} />}
