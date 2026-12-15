@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-15-katakana-lookalike-gaps",
+  "title": "deliberately に delivery（デリバリー）との違いが出ていないような、取り違えやすい似た語の抜けを全件洗い出して足す",
+  "asked": [
+    "deliberately\n配達のデリバリーとの違いが言及されていない。他にも同じようなことがあるのでは。"
+  ],
+  "sessions": [
+    "f2aa3f36-a093-45d6-8979-87085a717fa7"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "deliberately-delivery",
+      "text": "deliberately（deliberate・deliberation）の画面で、deliver・delivery（デリバリー）とつづりが似ていて別の語源であること、何が違うかを出す",
+      "population": "deliberate・deliberately・deliberation と deliver・delivery・deliverance の組",
+      "check": "node --test tests/katakana-lookalike-survey.test.mjs",
+      "status": "done",
+      "progress": "deliberate・deliberately・deliberation と deliver・delivery の6組をつづり注意に載せ、全部に別の語源の説明を書いた（deliberate はラテン語 dēlīberāre「よく考える」、lībra「てんびん」から。deliver は dē-＋ līberāre「自由にする」から）。3語の画面に deliver・delivery が「別の語源」で出ることを tests/katakana-lookalike-survey.test.mjs で確かめた。deliverance は deliberate の仲間とすでに形の似た語の欄で比べている"
+    },
+    {
+      "id": "survey-all-gaps",
+      "text": "これまでの2つの洗い出し（つづり注意の1字違いなど・形の似た語の頭4文字）の決まりから漏れた、似て見える組を全件読み、取り違えやすい組はつづり注意に載せて語源のつながりを書き、載せない組は理由を記録する。漏れの原因は2つ：頭の同じ部分から de- などの接頭辞の形を除くと4文字未満になる組（deli）、日本人がカタカナで同じに読む b と v・l と r の違い",
+      "population": "全見出し語の組のうち、つづりを小文字にして v→b・l→r・重ね字を1字にした形で頭が5文字以上同じで、短い方の語のほぼ全部（1文字以内の残り）が頭に入る組から、つづり注意の洗い出しの母集団・形の似た語の母集団・同じ語の形のまとまりを除いたもの（scripts/checks/katakana-lookalikes.mjs）",
+      "check": "node --test tests/katakana-lookalike-survey.test.mjs",
+      "status": "done",
+      "progress": "母集団538組を全件読んだ。つづり注意に載せた組は49組（今回47組・前から2組）、載せない組は489組（別語400・元の組58・遠縁29・派生語3・変化形1）。理由の略号に「元の組」「派生語」を足した。載せた47組は、alive と arrive、celebrate と cerebral、flagrant と fragrance、level と rebel（どちらもレベル）、globe と grove、deplore と deploy、empire と empirical、desert と deserve、deserve と dessert など"
+    },
+    {
+      "id": "linked-ledgers",
+      "text": "足した組に連動する台帳（つづり注意の語源 lookalike-confusables.js、使い分けカードの候補、学習者の日本語の台帳など）をそろえ、関係するテストを通す",
+      "population": "足した組に連動する全台帳",
+      "check": "node --test tests/katakana-lookalike-survey.test.mjs tests/confusables-survey.test.mjs tests/lookalike-origins.test.mjs",
+      "status": "done",
+      "progress": "つづり注意の語源（lookalike-confusables.js）に47組の説明を書いた。depose と deposit は語根カード pos の判定にそろえて「はっきりしない」にした。使い分けカードの候補に出た47組は読んで、40組を別・7組を解で記録した。固定値は lookalike-origins.test.mjs（946→993組、行数 +94）と learner-japanese-audit.test.mjs（ソース全体の日本語 +47）。最新の公開版の写しで関係するテスト19件と npm run check:content が通った。全教材監査で見つかった連動：派生語の見直しの台帳の古い行（empire|empirical の2行）、名指しの台帳の古い行（revolt>revolve）、解説の英単語の台帳で新しい説明文の語89か所を読んで記録、tests/lookalike-forms.test.mjs の判定が重なる組 811→814"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

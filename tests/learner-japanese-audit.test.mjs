@@ -675,7 +675,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-15、ミュートの欄の種類の名前と説明・効果音の部品の止め文などで +12（requests/2026-12-15-sound-effects.json）。
     + 12
     // 2026-12-15、下の級の土台の語の欄と印の文言で +1（requests/2026-12-15-lower-level-family-first.json）。
-    + 1)
+    + 1
+    // 2026-12-15、カタカナで似て見える組47組の語源のつながりの説明（deliberate と delivery など）で +47
+    // （requests/2026-12-15-katakana-lookalike-gaps.json）。
+    + 47)
   assert.equal(result.issues.length, 0)
 })
 
