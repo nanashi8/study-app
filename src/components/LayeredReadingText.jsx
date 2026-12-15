@@ -15,6 +15,7 @@ import { Bookmark, BookmarkFilled, Close, Lightbulb, Link } from './Icons.jsx'
 import { cx } from './ui.jsx'
 import { readingWordExtra } from '../data/reading-word-extra.js'
 import { readingContextGloss, readingPhraseSlot } from '../data/reading-context-glosses.js'
+import { readingRoleAt } from '../data/reading-role-labels.js'
 
 // 英語の長文の本文を、4つの見え方で描く（受験長文・ロングリーディング・基礎長文・名作の英語で共通）。
 // 6段（ReadingSteps.jsx）の②〜⑤に当たる。
@@ -32,6 +33,9 @@ import { readingContextGloss, readingPhraseSlot } from '../data/reading-context-
 // 下線の下に出す意味は、文脈で決まる意味1つ（品詞名なし）。表 src/data/reading-context-glosses.js を、画面が渡す鍵 contextId
 // （長文・作品の id、英作文の問題文は writing:<課題の id>）で引く。下の意味のカードは今までどおり辞書の意味を全部出す
 // （requests/2026-12-15-reading-phrase-arc-gloss.json）。
+// 単独では意味のない文法の働きをする語（完了の has・進行の are・不定詞の to・関係詞など）は、文脈の意味の代わりに働きの印を出す。
+// be・have・do は本動詞まで曲線でつないで「現完 働く」のように印と本動詞の意味、ほかは印だけ（src/data/reading-role-labels.js、
+// requests/2026-12-15-aux-role-labels.json）。押した語が印のまとまりに入っていれば、熟語よりも先にそのまとまりを開く。
 const VIEW_IDS = ['words', 'literal', 'svoc', 'japanese']
 const readView = (value) => (VIEW_IDS.includes(value) ? value : 'words')
 
@@ -390,7 +394,10 @@ export function LayeredReadingText({
     }
     setActiveWord(shown)
     if (currentView === 'words' && wordIndex != null) {
-      const entry = { indices: shown.indices, gloss: readingContextGloss(contextId, index, shown.slot, shown.ja ?? ''), phrase: Boolean(shown.isPhrase) }
+      const role = readingRoleAt(contextId, index, wordIndex)
+      const entry = role
+        ? { indices: role.indices, gloss: role.gloss, phrase: role.indices.length > 1 }
+        : { indices: shown.indices, gloss: readingContextGloss(contextId, index, shown.slot, shown.ja ?? ''), phrase: Boolean(shown.isPhrase) }
       const lo = Math.min(...entry.indices)
       const hi = Math.max(...entry.indices)
       const apart = (other) => Math.max(...other.indices) < lo || Math.min(...other.indices) > hi
