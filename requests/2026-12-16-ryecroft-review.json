@@ -7,7 +7,7 @@
   "sessions": [
     "d2638020-a28e-46f2-8af8-38d5ddfc0921"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "machine-checks",
@@ -30,7 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "312cf0d1 で main に push し、全教材監査と公開の処理まで通った"
     }
   ]
 }
