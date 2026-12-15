@@ -16,6 +16,7 @@ import { cx } from './ui.jsx'
 import { readingWordExtra } from '../data/reading-word-extra.js'
 import { readingContextGloss, readingPhraseSlot } from '../data/reading-context-glosses.js'
 import { readingRoleAt } from '../data/reading-role-labels.js'
+import { INFINITIVE_USAGES } from '../data/reading-infinitive-usages.js'
 
 // 英語の長文の本文を、4つの見え方で描く（受験長文・ロングリーディング・基礎長文・名作の英語で共通）。
 // 6段（ReadingSteps.jsx）の②〜⑤に当たる。
@@ -38,6 +39,8 @@ import { readingRoleAt } from '../data/reading-role-labels.js'
 // 単独では意味のない文法の働きをする語（完了の has・進行の are・不定詞の to・関係詞など）は、文脈の意味の代わりに働きの印を出す。
 // be・have・do は本動詞まで曲線でつないで「現完 働く」のように印と本動詞の意味、ほかは印だけ（src/data/reading-role-labels.js、
 // requests/2026-12-15-aux-role-labels.json）。押した語が印のまとまりに入っていれば、熟語よりも先にそのまとまりを開く。
+// 不定詞の to は to から本動詞までを1つのまとまりにし、下線の下は「不副 対処するために」のように用法の印と和訳に合わせた訳、
+// 下の意味のカードは用法の名前・訳し方・この文での訳（辞書の to の意味は出さない。requests/2026-12-15-infinitive-usage-gloss.json）。
 const VIEW_IDS = ['words', 'literal', 'svoc', 'japanese']
 const OPENED_GLOSSES = new Map()
 const readView = (value) => (VIEW_IDS.includes(value) ? value : 'words')
@@ -265,6 +268,19 @@ function KeyPoint({ point }) {
   )
 }
 
+// 不定詞のまとまりを押したときのカードの中身：用法の名前・訳し方・この文での訳（requests/2026-12-15-infinitive-usage-gloss.json）。
+function InfinitiveUsage({ usage, sentenceJa }) {
+  const info = INFINITIVE_USAGES[usage]
+  if (!info) return null
+  return (
+    <div className="mt-0.5 space-y-0.5" data-reading-infinitive-card={usage}>
+      <div className="text-sm font-extrabold text-brand-700" data-reading-infinitive-name>{info.name}</div>
+      <div className="text-xs font-bold text-ink/65" data-reading-infinitive-hint>{`訳し方：${info.hint}`}</div>
+      {sentenceJa && <div className="text-xs font-bold text-ink/65" data-reading-infinitive-sentence>{`この文では：${sentenceJa}`}</div>}
+    </div>
+  )
+}
+
 // 押した単語の意味。本文の下に重ねて出し、×で閉じる。
 function WordCard({ word, onClose, onDetail }) {
   const wordBook = useWordBookSlot(word?.id ? [wordBookRef(word.id)] : [], { label: word?.word })
@@ -277,9 +293,13 @@ function WordCard({ word, onClose, onDetail }) {
           <div className="min-w-0 flex-1">
             <div lang="en" className="font-display text-lg font-extrabold text-ink">{word.word}</div>
             {word.phraseId && <div className="text-[10px] font-extrabold text-brand-500" data-reading-phrase-card={word.phraseId}>熟語</div>}
-            <div className="text-sm font-bold text-ink/65" data-reading-word-meaning>
-              {word.ja ? <MeaningText>{word.ja}</MeaningText> : '（発音を確認できます）'}
-            </div>
+            {word.usage ? (
+              <InfinitiveUsage usage={word.usage} sentenceJa={word.usageJa} />
+            ) : (
+              <div className="text-sm font-bold text-ink/65" data-reading-word-meaning>
+                {word.ja ? <MeaningText>{word.ja}</MeaningText> : '（発音を確認できます）'}
+              </div>
+            )}
           </div>
           <button
             type="button"
@@ -370,6 +390,12 @@ export function LayeredReadingText({
     setActiveWord(null)
   }
 
+  // 文の押せる語の並び（語の番号は TapWords と同じ数え方。英作文の問題文は印の記号を外した display）。
+  const sentenceWords = (index) => {
+    const item = paragraphs.flat().find((entry) => entry.index === index)
+    const text = (item?.sentence.display ?? item?.sentence.en ?? '').replace(DISPLAY_MARK, '$2')
+    return tokenize(text).filter((token) => token.word).map((token) => token.word)
+  }
   const tapWord = (token, index, wordIndex = null) => {
     const sentenceOpened = openedGlosses[index] ?? []
     const openedEntry = wordIndex == null ? null : sentenceOpened.find((entry) => entry.indices.includes(wordIndex))
@@ -379,8 +405,18 @@ export function LayeredReadingText({
       return
     }
     const phrase = wordIndex == null ? null : phraseAt(index, wordIndex)
+    const infinitive = wordIndex == null ? null : readingRoleAt(contextId, index, wordIndex)
     let shown
-    if (phrase) {
+    if (infinitive?.usage) {
+      const text = infinitive.indices.map((at) => sentenceWords(index)[at]).filter(Boolean).join(' ')
+      playSpeechItems([{ text, label: text, style: 'word' }], {
+        title: '単語の読み上げ',
+        rate: settings.ttsRate,
+        voiceURI: settings.ttsVoiceURI,
+        japaneseVoiceURI: settings.ttsJapaneseVoiceURI,
+      })
+      shown = { key: token.key, word: text, index, ja: null, id: null, indices: infinitive.indices, tapped: wordIndex, slot: String(wordIndex), usage: infinitive.usage, usageJa: infinitive.unitJa }
+    } else if (phrase) {
       playSpeechItems([{ text: phrase.phrase, label: phrase.phrase, style: 'word' }], {
         title: '熟語の読み上げ',
         rate: settings.ttsRate,

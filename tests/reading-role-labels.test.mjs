@@ -17,7 +17,7 @@ const { bySentence, problems } = roleLabelProblems()
 const items = [...bySentence.values()].flat()
 const sentenceWords = new Map()
 for (const text of contextGlossTexts()) for (const [i, sentence] of text.sentences.entries()) sentenceWords.set(`${text.id}\t${i + 1}`, tokenize(sentence.text).filter((token) => token.word).map((token) => token.word))
-const LABELS = /^(?:否)?(?:仮)?(?:現完|過完|未完|完)?(?:進)?(?:受)?$|^(?:否|疑|強|否疑|仮|不|形主|形目|強構|非人|誘|関代|関副|接|不冠|定冠)$/u
+const LABELS = /^(?:否)?(?:仮)?(?:現完|過完|未完|完)?(?:進)?(?:受)?$|^(?:否|疑|強|否疑|仮|形主|形目|強構|非人|誘|関代|関副|接|不冠|定冠)$|^不(?:名|形|副|補)(?:受|進|現完)?$/u
 
 test('全件で印が決まっていて、表と台帳が今の本文・文脈の意味と合う', () => {
   assert.deepEqual(problems, [])
@@ -27,7 +27,11 @@ test('全件で印が決まっていて、表と台帳が今の本文・文脈�
   assert.deepEqual(counts, {
     // 不冠は、a few・such a・What a などの a を熟語の語に入れて、熟語と重なる冠詞のまとまり51件を熟語の曲線にした
     // （requests/2026-12-15-phrase-arc-article-gap.json）。
-    定冠: 2406, 不冠: 1643, 不: 471, 受: 414, 関代: 323, 接: 275, 現完: 138, 進: 107, 否: 96, 誘: 61, 過完: 60, 形主: 40, 関副: 31,
+    // 「不」471か所は、不定詞の用法の印（不名・不形・不副・不補）のまとまり454か所にした（requests/2026-12-15-infinitive-usage-gloss.json）。
+    // to be reduced・to have spread のような to のあとの受け身・進行・完了はそのまとまりに入れて印の後ろに足し（不形受）、受 414→406・
+    // 現完 138→137・進 107→106。前置詞・have to・want to などの to 23か所は印を外した。
+    定冠: 2406, 不冠: 1643, 不副: 163, 不名: 108, 不補: 87, 不形: 85, 不形受: 3, 不副受: 3, 不補受: 2, 不名受: 1, 不補進: 1, 不補現完: 1,
+    受: 406, 関代: 323, 接: 275, 現完: 137, 進: 106, 否: 96, 誘: 61, 過完: 60, 形主: 40, 関副: 31,
     疑: 23, 現完受: 15, 否受: 14, 形目: 12, 完: 11, 非人: 10, 進受: 8, 否過完: 7, 否現完: 6, 過完受: 6, 否進: 5, 強: 4, 現完進: 4,
     否現完受: 3, 強構: 3, 否疑: 2, 仮: 1, 過完進: 1, 仮過完: 1,
   })
@@ -49,7 +53,7 @@ test('画面は表からまとまりを引き、押した語が印のまとま�
   const [[key, [first]]] = [...bySentence.entries()]
   const [id, n] = key.split('\t')
   const found = readingRoleAt(id, Number(n) - 1, first.indices[0])
-  assert.deepEqual(found, { indices: first.indices, gloss: first.gloss })
+  assert.deepEqual({ indices: found.indices, gloss: found.gloss }, { indices: first.indices, gloss: first.gloss })
   const component = read('src/components/LayeredReadingText.jsx')
   assert.match(component, /const role = readingRoleAt\(contextId, index, wordIndex\)/)
   assert.match(component, /\? \{ indices: role\.indices, gloss: role\.gloss, phrase: role\.indices\.length > 1 \}/)
