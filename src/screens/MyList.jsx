@@ -629,6 +629,7 @@ export function MyListScreen() {
   const moveNotebookSetItem = useStore((state) => state.moveNotebookSetItem)
   const moveNotebookSet = useStore((state) => state.moveNotebookSet)
   const recordNotebookSetLaunch = useStore((state) => state.recordNotebookSetLaunch)
+  const selectNotebookSet = useStore((state) => state.selectNotebookSet)
   const state = useStore(useShallow((current) => ({
     srs: current.srs,
     etymologySrs: current.etymologySrs,
@@ -710,6 +711,8 @@ export function MyListScreen() {
         : requestedMode === 'spelling' && wordBookHasSpelling(domainId) ? 'spelling' : 'quiz'
     const title = set?.title ?? `${meta.label}・マイノート`
     if (set) {
+      // 使っている単語帳を登録先にする。学習中のカードの単語帳ボタンで、その単語帳から外せる（2026-12-15）。
+      selectNotebookSet(set.id)
       recordNotebookSetLaunch({
         setId: set.id,
         setTitle: set.title,
@@ -976,7 +979,10 @@ export function MyListScreen() {
                     onMoveSet={moveNotebookSet}
                     onRemove={(setId, domainId, itemId) => setNotebookSetItem(setId, domainId, itemId, false)}
                     onStart={startDomain}
-                    onOpenWordList={(target) => navigate('vocabDecks', { wordBookId: target.id })}
+                    onOpenWordList={(target) => {
+                      selectNotebookSet(target.id)
+                      navigate('vocabDecks', { wordBookId: target.id })
+                    }}
                   />
                 ))}
               </div>

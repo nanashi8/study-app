@@ -135,8 +135,10 @@ test('4つの画面で本文の欄が広がり、読み上げ中も縮まず、�
         .filter((tab) => tab.querySelector('span:last-child').scrollWidth > tab.clientWidth).map((tab) => tab.textContent))
       if (cut.length) problems.push(`${name}：段の名前が切れる ${cut.join('・')}`)
       await page.evaluate(async () => {
+        // 読み込みの記録（performance の resource、既定で250件まで）から外れたときは、同じパスを直接読む（2026-12-16、
+        // 混んだ全教材監査で記録に見つからず undefined を読みに行って落ちた。requests/2026-12-15-word-book-remove.json）。
         const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
-          .find((entryName) => new URL(entryName).pathname === '/src/lib/speech-player.js')
+          .find((entryName) => new URL(entryName).pathname === '/src/lib/speech-player.js') ?? '/src/lib/speech-player.js'
         const { dismissSpeechPlayer } = await import(moduleUrl)
         dismissSpeechPlayer()
       })
