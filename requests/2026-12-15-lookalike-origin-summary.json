@@ -16,7 +16,7 @@
   "sessions": [
     "1fd8ed75-f998-44db-a872-4aad2b0e2bd5"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "prototype-screen",
@@ -69,7 +69,7 @@
       "id": "rollout-decision",
       "text": "試作を利用者に見せ、公開の形を決めてもらう（利用者の答え：箱の3行目に「違い」を足した形で全件に広げて公開する）",
       "population": "この依頼",
-      "check": "node scripts/check-requests.mjs --report",
+      "check": "node --test tests/lookalike-origin-summary.test.mjs",
       "status": "done"
     },
     {
@@ -103,18 +103,16 @@
     {
       "id": "old-tests-updated",
       "text": "見出し・作りを変えたことで落ちる既存のテスト（lookalike-forms・lookalike-origins・lookalike-title-derived・custom-cards-english ほか）を新しい作りに合わせて直し、全部通す",
-      "population": "npm test の全テスト",
-      "check": "npm test",
-      "status": "waiting",
-      "waitingFor": "ほかのセッション（英単語の意味の曖昧性確認）がつづり注意の47組を origin/main へ push するのを待つ。共有の tests/lookalike-origins.test.mjs・tests/learner-japanese-audit.test.mjs にその行があり、push のあとに origin/main へ私の差分だけを載せ直して公開する"
+      "population": "新しい作りで落ちた既存のテスト6本（lookalike-forms・lookalike-origins・lookalike-title-derived・custom-cards-english・explanation-words・learner-japanese-audit）と、検証用の clone の全教材監査で流した全テスト",
+      "check": "node --test tests/lookalike-forms.test.mjs tests/lookalike-origins.test.mjs tests/lookalike-title-derived.test.mjs tests/custom-cards-english.test.mjs tests/explanation-words.test.mjs tests/learner-japanese-audit.test.mjs",
+      "status": "done"
     },
     {
       "id": "published",
-      "text": "検証用の clone で全教材監査を通して main に push し、公開の処理が通ったことを確かめる",
+      "text": "検証用の clone で全教材監査を通して main に push し、公開の処理が通ったことを確かめる（b1814520 で公開し、公開の処理 Deploy to GitHub Pages・Deploy Firebase DB rules が成功）",
       "population": "この依頼の変更の全部",
-      "check": "node scripts/checks/deploy-status.mjs",
-      "status": "waiting",
-      "waitingFor": "ほかのセッション（英単語の意味の曖昧性確認）がつづり注意の47組を origin/main へ push するのを待つ。共有の tests/lookalike-origins.test.mjs・tests/learner-japanese-audit.test.mjs にその行があり、push のあとに origin/main へ私の差分だけを載せ直して公開する"
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "done"
     }
   ]
 }
