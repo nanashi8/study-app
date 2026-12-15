@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-15-phrase-arc-article-gap",
+  "title": "長文の②語句の段で、for a long time の a のように熟語の語なのに曲線でつながらない語をなくす",
+  "asked": [
+    "for a long timeで曲線が結ばれていないものがある。"
+  ],
+  "sessions": [
+    "392876be-4061-4b89-beb3-96230d8e14bd"
+  ],
+  "status": "open",
+  "decisions": [
+    "原因：熟語の表を作る道具 scripts/reading-phrase-taps.mjs が、見出しの置き場所の語（stop A from doing の A、on one's own の one's）を外す一覧に、小文字の冠詞 a と数の one も入れていた。そのため for a long time の a、a lot of の a、one of の one が熟語の語から抜け、a に下線も曲線も付かなかった（For の下線から long へ曲線が a の下をくぐる、a few・one of は1語だけの下線）。",
+    "直し方：見出しの大文字の A・B など（中身が入る置き場所）は今までどおり外す。小文字の a（an も当てる）・one は熟語の語として当てる。one's・oneself は本文の所有の語（their・his など）・-self の語に当て、熟語の語にする。do・doing・someone・something などの中身の置き場所は、本文に同じつづりの語があるときだけ当てる（something of a の something）。"
+  ],
+  "criteria": [
+    {
+      "id": "fixed-words-all-linked",
+      "text": "熟語の見出しの、中身の置き場所でない語（a・an・one、one's・oneself に当たる所有・-self の語を含む）が、本文の当たった語句の中にあれば、すべて熟語の語の番号に入り、曲線でつながる",
+      "population": "長文・作品・基礎長文の熟語の表の全件（1,881件、直す前の数）",
+      "check": "node --test tests/reading-phrase-arc-article-gap.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "context-glosses-follow",
+      "text": "熟語の語の番号が変わった熟語の、下線の下の文脈の意味（reading-context-glosses の表と台帳）と働きの印の表が新しい番号に合い、決まらない行がない",
+      "population": "語の番号が変わった熟語の全件",
+      "check": "node scripts/reading-context-glosses.mjs --check && node scripts/reading-phrase-taps.mjs --check && node --test tests/reading-context-gloss.test.mjs tests/reading-phrase-arc-gloss.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "screen-for-a-long-time",
+      "text": "画面で br2_renewable_energy の1文目 For a long time を押すと、For・a・long・time の4語に下線が付き、曲線で1つにつながって「長い間」が出る",
+      "population": "for a long time の当たり2件（br2_renewable_energy 1文目・brp2_washi 6文目）。画面では代表として br2_renewable_energy を開く",
+      "check": "node --test tests/reading-phrase-arc-article-gap.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

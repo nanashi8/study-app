@@ -187,7 +187,8 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.equal(await page.locator('[data-reading-phrase-group]').count(), 0)
     assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0)
 
-    // 間に熟語でない語が入る熟語（have a cold の a）も、最初の語から最後の語までを1つのまとまりにし、意味は1つだけ。
+    // 冠詞の入る熟語（have a cold の a）も、a を熟語の語として下線を引き、最初の語から最後の語までを1つのまとまりにし、意味は1つだけ
+    // （a を熟語の語から外していたため a に下線がなかった。requests/2026-12-15-phrase-arc-article-gap.json）。
     await page.evaluate(async () => {
       const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
         .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
@@ -201,11 +202,31 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     const gapGroup = page.locator('[data-reading-phrase-group]')
     assert.equal(await gapGroup.count(), 1)
     assert.deepEqual((await gapGroup.locator('[data-reading-word]').allTextContents()).map((text) => text.trim()), ['have', 'a', 'cold'])
-    assert.equal(await gapGroup.locator('[data-reading-phrase-word]').count(), 2)
+    assert.equal(await gapGroup.locator('[data-reading-phrase-word]').count(), 3)
     assert.equal(await gapGroup.locator('[data-reading-word-gloss]').count(), 1)
     assert.equal((await gapGroup.locator('[data-reading-phrase-gloss]').textContent()).trim(), '風邪をひいている')
     assert.match(await gapGroup.locator('[data-reading-phrase-arc]').getAttribute('d'), /^M[\d.]+,[\d.]+ Q/)
     assert.ok(Number(await gapGroup.locator('[data-reading-phrase-arc]').getAttribute('stroke-width')) < Number(await gapGroup.locator('[data-reading-phrase-underline]').getAttribute('stroke-width')))
+
+    await cold.click()
+    // For a long time（br2_renewable_energy の1文目）は、For・a・long・time の4語に下線を引き、曲線で1つにつなぐ
+    // （requests/2026-12-15-phrase-arc-article-gap.json。全件は tests/reading-phrase-arc-article-gap.test.mjs）。
+    await page.evaluate(async () => {
+      const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
+        .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
+      const { useStore } = await import(moduleUrl)
+      useStore.getState().navigate('basicReadingLesson', { passageId: 'br2_renewable_energy', readingView: 'words' })
+    })
+    await page.waitForSelector('[data-reading-swipe-region]', { timeout: 30_000 })
+    const forLongTimeA = page.locator('[data-reading-sentence="1"] [data-reading-word]', { hasText: /^a$/ }).first()
+    await forLongTimeA.scrollIntoViewIfNeeded()
+    await forLongTimeA.click()
+    const forLongTimeGroup = page.locator('[data-reading-phrase-group]')
+    assert.equal(await forLongTimeGroup.count(), 1)
+    assert.deepEqual((await forLongTimeGroup.locator('[data-reading-phrase-word]').allTextContents()).map((text) => text.trim()), ['For', 'a', 'long', 'time'])
+    assert.equal((await forLongTimeGroup.locator('[data-reading-phrase-gloss]').textContent()).trim(), '長い間')
+    assert.equal((await forLongTimeGroup.locator('[data-reading-phrase-underline]').getAttribute('d')).split('M').length - 1, 4, '4語すべてに下線')
+    assert.equal((await forLongTimeGroup.locator('[data-reading-phrase-arc]').getAttribute('d')).split('M').length - 1, 3, '語と語の間の曲線が3本')
 
     // 文法の働きの印（requests/2026-12-15-aux-role-labels.json）：完了の have は本動詞（shown）まで曲線でつなぎ「現完 示された」、
     // 関係代名詞は印だけ（関代）。全件は tests/reading-role-labels.test.mjs。
