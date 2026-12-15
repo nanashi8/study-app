@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-15T14:36:46.139Z",
+  "auditedAt": "2026-12-15T15:27:37.956Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "c12fbefa0e91401c333b28cb5f324accb93007e4f6eadbf51ad3b1acb33e0d07",
+    "sha256": "0c06ade31d06cdead69e85cc687a5b90935dce8da7e3bcf63c3e7b8694c8eeb0",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -599,6 +599,7 @@
       "tests/vocab-result-navigation.test.mjs",
       "tests/vocab-review-flow.test.mjs",
       "tests/vocab-session-progression.test.mjs",
+      "tests/word-book-remove.test.mjs",
       "tests/word-books.test.mjs",
       "tests/word-forms-review.test.mjs",
       "tests/word-forms.test.mjs",

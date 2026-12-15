@@ -133,7 +133,7 @@ import {
   updateNotebookSet as updateNotebookSetState,
 } from '../lib/learningNotebook.js'
 import { updateLearningContentPlan } from '../lib/learningContentPlan.js'
-import { wordBookAddAction, wordBookSlotAction, wordBookSlotStatus } from '../lib/wordBookSlot.js'
+import { wordBookAddAction, wordBookRemoveAction, wordBookSlotAction, wordBookSlotStatus } from '../lib/wordBookSlot.js'
 import {
   ALL_PROGRESS_RESET_GROUP_IDS,
   RESET_PRESERVED_PROGRESS_FIELDS,
@@ -1487,6 +1487,25 @@ export const useStore = create(
         get().setNotebookSetRefs(status.book.id, status.refs, true)
         const after = new Set(get().learningNotebook.sets.find((item) => item.id === status.book.id)?.refs ?? [])
         return { ...result, added: status.refs.filter((ref) => after.has(ref)).length - status.present }
+      },
+
+      // 一覧を確認で選んだ項目のうち、登録先に入っているものをまとめて外す（2026-12-15、requests/2026-12-15-word-book-remove.json）。
+      // remove（外した）・absent（どれも入っていない）・noBook・none。学習の記録とメモは残す。
+      removeFromWordBookSlot: (refs) => {
+        const status = wordBookSlotStatus(get().learningNotebook, refs)
+        const action = wordBookRemoveAction(status)
+        const result = {
+          action,
+          bookId: status.book?.id ?? null,
+          bookTitle: status.book?.title ?? '',
+          requested: status.present,
+          added: 0,
+          removed: 0,
+        }
+        if (action !== 'remove') return result
+        get().setNotebookSetRefs(status.book.id, status.refs, false)
+        const after = new Set(get().learningNotebook.sets.find((item) => item.id === status.book.id)?.refs ?? [])
+        return { ...result, removed: status.present - status.refs.filter((ref) => after.has(ref)).length }
       },
 
       // 単語帳へ1項目を入れる・外す。英単語を入れたときは辞書履歴にも残す（どの冊でも同じ）。

@@ -68,6 +68,16 @@ export function wordBookAddAction(status) {
 }
 
 /**
+ * 一覧で選んだ項目をまとめて登録先から外すときにすること（2026-12-15、requests/2026-12-15-word-book-remove.json）。
+ * remove（入っているものを外す）・absent（どれも入っていない）・noBook（単語帳がない）・none（選んでいない）。
+ */
+export function wordBookRemoveAction(status) {
+  if (!status.refs.length) return 'none'
+  if (!status.book) return 'noBook'
+  return status.present ? 'remove' : 'absent'
+}
+
+/**
  * 押した結果を下部の「単語帳」に出す1行。label は押した項目の名前（1項目のとき）。
  * result は { action, bookTitle, requested, added, removed }（ストアの toggleWordBookSlot の戻り値）。
  */
@@ -82,7 +92,11 @@ export function wordBookSlotNotice(result, { label = '', refs = [] } = {}) {
         ? `${book}に${result.added}${unit}入れました（${LIMIT_TEXT}項目まで）`
         : `${book}に入れました（${name}）`
     case 'remove':
-      return `${book}から外しました（${name}）`
+      return result.removed > 1
+        ? `${book}から${count(result.removed)}${unit}外しました`
+        : `${book}から外しました（${name}）`
+    case 'absent':
+      return `${book}には入っていません（${name}）`
     case 'full':
       return `${book}は${LIMIT_TEXT}項目まで入っています`
     // 一覧で選んでまとめて入れたとき（addToWordBookSlot）。

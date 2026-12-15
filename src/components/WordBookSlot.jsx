@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useStore } from '../store/useStore.js'
 import {
   NOTEBOOK_DOMAIN_BY_ID,
@@ -20,6 +20,11 @@ import {
 import { Sheet } from './Sheet.jsx'
 import { Button, cx } from './ui.jsx'
 import { Check, ChevronDown, ChevronUp, Gear, Plus } from './Icons.jsx'
+import { importWithRetry } from '../lib/appRecovery.js'
+
+// 入っている項目の一覧（1つずつ外す）。名前の引き当てが全教材のデータを読むので、欄を開いたときだけ読み込む。
+const WordBookItemList = lazy(() => importWithRetry(() => import('./WordBookItemList.jsx'))
+  .then((module) => ({ default: module.WordBookItemList })))
 
 // 単語帳ボタンの登録先（スロット）。画面下部の「単語帳」で1冊を選び、どの画面の単語帳ボタンも、その冊へ入れる・外す。
 // 登録先は learningNotebook.activeSetId（選んでいない・消したときは並びの先頭の冊）。
@@ -163,6 +168,26 @@ export function WordBookEditPanel({ book, index, total, editing, onEditing }) {
           <ChevronDown size={18} />
         </button>
       </div>
+
+      {/* 入っている項目を1つずつ外す（2026-12-15、requests/2026-12-15-word-book-remove.json）。 */}
+      <details
+        className="rounded-lg bg-white ring-1 ring-slate-200"
+        open={Boolean(editing.items)}
+        onToggle={(event) => {
+          const open = event.currentTarget.open
+          if (open !== Boolean(editing.items)) onEditing({ ...editing, items: open })
+        }}
+        data-word-book-items-panel
+      >
+        <summary className="min-h-10 cursor-pointer px-3 py-2.5 text-xs font-extrabold text-ink/70" data-word-book-items-open>
+          入っている項目を外す（{(book.refs ?? book.set?.refs ?? []).length}項目）
+        </summary>
+        {editing.items && (
+          <Suspense fallback={<p className="px-3 py-3 text-[11px] font-bold text-ink/50">読み込み中…</p>}>
+            <WordBookItemList bookId={book.id} />
+          </Suspense>
+        )}
+      </details>
 
       {editing.confirmDelete ? (
         <div className="rounded-lg border border-rose-200 bg-rose-50 p-2.5" data-word-book-delete-confirm>

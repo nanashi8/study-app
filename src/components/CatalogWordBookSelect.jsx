@@ -13,6 +13,8 @@ import { cx } from './ui.jsx'
 //   ・選択モードの「一覧」は、選択中の数・登録先の空き・全選択・全解除・単語帳に入れる・やめる
 //   ・全選択は、いまのしぼり込みで一覧に出る行（隠した行を除く）の全部。まだ描いていない行も選ぶ
 //   ・入れたら選択モードを抜ける。入っていない項目が空きより多いときは1つも入れずに知らせ、選んだまま残す
+//   ・「外す」は、選んだ項目のうち登録先に入っているものを外す（入っているものがなければ押せない。2026-12-15、
+//     requests/2026-12-15-word-book-remove.json）。単語帳の一覧から開いたときは、その単語帳が登録先になっている
 // もとから行を押すと選ぶ教材の一覧（英文法など、LearningContentCatalog）は、その選択をそのまま使い（selected・setSelected を渡す）、
 // 1つ以上選んでいるあいだ同じ操作を出す。
 const count = (value) => value.toLocaleString('ja-JP')
@@ -120,6 +122,14 @@ export function CatalogWordBookSelect({ selection, unit = '項目' }) {
     dock.catalogSelectButtonSlot,
   )
 
+  const remove = () => {
+    const result = useStore.getState().removeFromWordBookSlot(refs)
+    if (result.action === 'none') return
+    setHolding((current) => current + 1)
+    announceWordBook(wordBookSlotNotice(result, { refs }), result.action === 'remove' ? 'ok' : 'warn')
+    if (result.action === 'remove') selection.stop()
+  }
+
   const missing = status.refs.length - status.present
   const over = Boolean(status.book) && missing > status.room
   const bar = active && dock.catalogSelectBarSlot && createPortal(
@@ -169,6 +179,18 @@ export function CatalogWordBookSelect({ selection, unit = '項目' }) {
           data-catalog-select-add
         >
           {bookTitle ? `「${bookTitle}」に入れる` : '単語帳に入れる'}
+        </button>
+        <button
+          type="button"
+          onClick={remove}
+          disabled={!status.present}
+          aria-label={bookTitle
+            ? `選んだうち単語帳「${bookTitle}」に入っている${count(status.present)}${unit}を外す`
+            : '単語帳から外す'}
+          className="min-h-11 shrink-0 rounded-xl border border-rose-300 bg-white px-2.5 text-xs font-extrabold text-rose-700 active:bg-rose-50 disabled:border-slate-200 disabled:text-ink/35"
+          data-catalog-select-remove={status.present}
+        >
+          {status.present ? `外す ${count(status.present)}` : '外す'}
         </button>
         {!always && (
           <button

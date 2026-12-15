@@ -77,6 +77,7 @@ export function WordBookStudySheet({ open, onClose, returnTo = { screen: 'vocabL
   const learningNotebook = useStore((store) => store.learningNotebook)
   const navigate = useStore((store) => store.navigate)
   const recordNotebookSetLaunch = useStore((store) => store.recordNotebookSetLaunch)
+  const selectNotebookSet = useStore((store) => store.selectNotebookSet)
   // 歯車で開いている単語帳の設定。{ id, title, confirmDelete } で、閉じるたびに破棄する一時状態。
   const [editing, setEditing] = useState(null)
 
@@ -92,6 +93,8 @@ export function WordBookStudySheet({ open, onClose, returnTo = { screen: 'vocabL
   const start = (book, mode) => {
     const target = wordBookLaunchTarget(meta.id, mode, book.ids, { title: book.title, returnTo })
     if (!target) return
+    // 使っている単語帳を登録先にする。学習中のカードの単語帳ボタンで、その単語帳から外せる（2026-12-15）。
+    selectNotebookSet(book.id)
     recordNotebookSetLaunch({
       setId: book.id,
       setTitle: book.title,
@@ -106,6 +109,8 @@ export function WordBookStudySheet({ open, onClose, returnTo = { screen: 'vocabL
   // 英単語は級の一覧確認と同じ画面で左右スワイプしながら、ほかの教材はマイ学習ノートのその冊で確認する。
   const openList = (book) => {
     if (!book.ids.length) return
+    // 一覧の「選ぶ」で外す・入れる先も、開いた単語帳にする（2026-12-15）。
+    selectNotebookSet(book.id)
     close()
     if (meta.id === 'vocab') navigate('vocabDecks', { wordBookId: book.id })
     else navigate('myList', { tab: 'sets', setId: book.id })
