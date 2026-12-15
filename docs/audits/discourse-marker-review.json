@@ -243,9 +243,9 @@
     },
     "brp2_bees": {
       "sentences": 16,
-      "hash": "28f36bf4217eeeaa",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "hash": "91c02bf88e2d2a14",
+      "reviewed": "2026-12-15",
+      "note": "2026-12-15 判定の直し（数の one・from one … to another・一般の人の one から二重下線を外す）で変わった文を読み直した"
     },
     "brp2_community_cafe": {
       "sentences": 14,
@@ -303,15 +303,15 @@
     },
     "lit_en_alice_rabbit_hole": {
       "sentences": 79,
-      "hash": "2b3c3a718a4612d1",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "5e76fc573ebc9afc",
+      "reviewed": "2026-12-15",
+      "note": "2026-12-15 判定の直し（数の one・from one … to another・一般の人の one から二重下線を外す）で変わった文を読み直した"
     },
     "lit_en_gift_of_magi_opening": {
       "sentences": 151,
-      "hash": "e8069a050ef7f7fa",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "e78f206a9929ed04",
+      "reviewed": "2026-12-15",
+      "note": "2026-12-15 判定の直し（数の one・from one … to another・一般の人の one から二重下線を外す）で変わった文を読み直した"
     },
     "lit_en_happy_prince_statue": {
       "sentences": 210,
@@ -330,6 +330,12 @@
       "hash": "2d496b1ea3fc77cd",
       "reviewed": "2026-12-11",
       "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+    },
+    "lit_en_ryecroft_spring": {
+      "sentences": 83,
+      "hash": "e3ca463458364f1a",
+      "reviewed": "2026-12-15",
+      "note": "2026-12-15 ライクロフトの私記の全83文を1文ずつ読んだ。that is の that・数の one・quite another・from one … to another・if one・the first freshness・then to・even so long・all such as の目印を判定で外した"
     },
     "lit_en_tale_two_cities_times": {
       "sentences": 27,
@@ -495,15 +501,15 @@
     },
     "p_ext_4000_generational_city": {
       "sentences": 200,
-      "hash": "05ac424f00cdecd8",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
+      "hash": "bc4e7558735af008",
+      "reviewed": "2026-12-15",
+      "note": "2026-12-15 判定の直し（数の one・from one … to another・一般の人の one から二重下線を外す）で変わった文を読み直した"
     },
     "p_pre1_ai_and_work": {
       "sentences": 42,
-      "hash": "c9a7215b979cd397",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
+      "hash": "25ef08b802dc2411",
+      "reviewed": "2026-12-15",
+      "note": "2026-12-15 判定の直し（数の one・from one … to another・一般の人の one から二重下線を外す）で変わった文を読み直した"
     },
     "p_pre1_cashless_inclusion": {
       "sentences": 29,
@@ -603,9 +609,9 @@
     },
     "wt_1_young_politics": {
       "sentences": 13,
-      "hash": "b107358c42f35811",
-      "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "hash": "ed6713cb4bf11cb7",
+      "reviewed": "2026-12-15",
+      "note": "2026-12-15 判定の直し（数の one・from one … to another・一般の人の one から二重下線を外す）で変わった文を読み直した"
     },
     "wt_2_better_world": {
       "sentences": 2,

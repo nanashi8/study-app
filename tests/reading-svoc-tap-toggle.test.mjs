@@ -68,7 +68,8 @@ test('all-sentences: ④の部品は語を押しても意味を引かず、全2,
   assert.match(svocBranch, /<NestedRoleSentence structure=\{structure\} literal=\{phrases\} sentenceEn=\{item\.sentence\.en\} \/>/)
 
   const all = sentences()
-  assert.equal(all.length, 2753)
+  // 2026-12-15、名作にライクロフトの私記（83文）を足した（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(all.length, 2753 + 83)
   const problems = []
   let openWords = 0
   let closeWords = 0

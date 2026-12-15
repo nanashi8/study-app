@@ -64,7 +64,8 @@ function englishSentences() {
 
 test('svoc-nested: 全98本・全2,753文を、語ごとの入れ子の段（構造台帳の要素の並び）と直訳の語句で組める', () => {
   const sentences = englishSentences()
-  assert.equal(sentences.length, 2753)
+  // 2026-12-15、名作にライクロフトの私記（83文）を足した（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(sentences.length, 2753 + 83)
   const problems = []
   const depths = {}
   for (const { id, index, en, analysis } of sentences) {

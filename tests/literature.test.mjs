@@ -29,10 +29,11 @@ import { createLearningAnalytics } from '../src/lib/learningAnalytics.js'
 import { useStore } from '../src/store/useStore.js'
 
 test('名作に親しむは英語6作品・古典3作品・漢文3作品を一意IDで収録する', () => {
-  assert.equal(literatureByKind('english').length, 6)
+  // 2026-12-15、ギッシング『ヘンリー・ライクロフトの私記』の「春」第1節・第2節を足して英語7作品（83文・12段落・204区切り・1,452語）（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(literatureByKind('english').length, 7)
   assert.equal(literatureByKind('classical').length, 3)
   assert.equal(literatureByKind('kanbun').length, 3)
-  assert.equal(PUBLIC_DOMAIN_LITERATURE.length, 12)
+  assert.equal(PUBLIC_DOMAIN_LITERATURE.length, 13)
   assert.equal(
     new Set(PUBLIC_DOMAIN_LITERATURE.map((work) => work.id)).size,
     PUBLIC_DOMAIN_LITERATURE.length,
@@ -52,8 +53,8 @@ test('名作に親しむは英語6作品・古典3作品・漢文3作品を一�
 test('英語名作6作品は5,000語以内の章または短編を全文収録する', () => {
   const works = literatureByKind('english')
   // 高慢と偏見は、本文の途中に入っていた挿絵の説明（“He came down to see the place”・7語）を本文から外した（2026-09-29）。
-  assert.deepEqual(works.map((work) => work.coverage.sourceWordCount), [2237, 853, 1015, 2162, 3499, 2071])
-  assert.deepEqual(works.map(literatureWordCount), [2217, 849, 1004, 2143, 3472, 2073])
+  assert.deepEqual(works.map((work) => work.coverage.sourceWordCount), [2237, 853, 1015, 2162, 3499, 2071, 1452])
+  assert.deepEqual(works.map(literatureWordCount), [2217, 849, 1004, 2143, 3472, 2073, 1441])
   for (const work of works) {
     const fullText = work.scenes.map((scene) => scene.original).join(' ')
     assert.ok(work.coverage.sourceWordCount <= 5000, work.id)
@@ -106,8 +107,9 @@ test('全247場面（英語は段落）が原文・訳と、間で区切った�
       assert.ok(literatureWordCount(work) >= 130, `${work.id}: 長文語数`)
     }
   }
-  assert.equal(sceneCount, 247)
-  assert.equal(segmentCount, 1725)
+  // 2026-12-15、ギッシング『ヘンリー・ライクロフトの私記』の「春」第1節・第2節を足して英語7作品（83文・12段落・204区切り・1,452語）（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(sceneCount, 247 + 12)
+  assert.equal(segmentCount, 1725 + 204)
 })
 
 // 英語の和訳と語順訳の日本語は、文ごとの構造台帳（literature-structures/）が持つ。
@@ -126,8 +128,9 @@ test('英語名作6作品の全624文の和訳と全1,575区切りの対応す�
       }
     }
   }
-  assert.equal(sentenceCount, 624)
-  assert.equal(segmentCount, 1575)
+  // 2026-12-15、ギッシング『ヘンリー・ライクロフトの私記』の「春」第1節・第2節を足して英語7作品（83文・12段落・204区切り・1,452語）（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(sentenceCount, 624 + 83)
+  assert.equal(segmentCount, 1575 + 204)
 })
 
 test('朗読順は全作品・全区切りで必ず原文→対応する日本語になる', () => {

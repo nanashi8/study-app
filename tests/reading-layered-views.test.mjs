@@ -114,8 +114,9 @@ test('4つの画面が同じ部品で本文を描き、段は useScreenParam で
 })
 
 test('全98本・全2,753文を4段すべてで描ける（①単語 ②直訳 ③SVOC＋直訳＋キーポイント ④日本語訳）', () => {
-  assert.equal(texts.length, 98)
-  assert.equal(texts.reduce((sum, text) => sum + text.sentences.length, 0), 2753)
+  // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』（83文）を足して 99本・2,836文（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(texts.length, 98 + 1)
+  assert.equal(texts.reduce((sum, text) => sum + text.sentences.length, 0), 2753 + 83)
   const problems = []
   let keypoints = 0
   for (const text of texts) {
@@ -149,7 +150,7 @@ test('全98本・全2,753文を4段すべてで描ける（①単語 ②直訳 �
     }
   }
   assert.deepEqual(problems, [])
-  assert.equal(keypoints, 291)
+  assert.equal(keypoints, 291 + 14) // ライクロフトの私記の14文（2026-12-15）
 })
 
 test('①で押した語は意味を出し、熟語の中の語は熟語の意味だけを出す（数字だけの語は発音だけ）', () => {

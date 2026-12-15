@@ -57,7 +57,8 @@ const count = (html, pattern) => (html.match(pattern) ?? []).length
 
 test('overview-first: 全2,753文を、はじめは主節の段だけ・どの語にも線1本で描き、中に節・句を持つ要素は押せる', () => {
   const all = sentences()
-  assert.equal(all.length, 2753)
+  // 2026-12-15、名作にライクロフトの私記（83文）を足した（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(all.length, 2753 + 83)
   const problems = []
   let toggles = 0
   let expandableSentences = 0
@@ -82,7 +83,8 @@ test('overview-first: 全2,753文を、はじめは主節の段だけ・どの�
   }
   assert.deepEqual(problems.slice(0, 30), [], `${problems.length}件`)
   // 節・句の入れ子を持つ文（2段以上）は 1,773文。
-  assert.equal(expandableSentences, 1773)
+  // 2026-12-15、ライクロフトの私記の83文のうち46文（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(expandableSentences, 1773 + 46)
   console.log(`押して中を開ける要素 ${toggles}・文 ${expandableSentences}`)
 })
 

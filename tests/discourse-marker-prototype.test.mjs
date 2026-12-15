@@ -10,17 +10,19 @@ import { prototypeChecks } from '../scripts/prototype-discourse-markers.mjs'
 test('prototype-data: 試作の判定が98本・2,753文でそろい、1本（Who Will Drive the Village Bus?）の画面も作れる', async () => {
   const all = await prototypeChecks()
   assert.deepEqual(all.problems, [])
-  assert.equal(all.passages, 98)
-  assert.equal(all.sentences, 2753)
+  // 2026-12-15、名作にライクロフトの私記（83文）を足した（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(all.passages, 98 + 1)
+  assert.equal(all.sentences, 2753 + 83)
   assert.deepEqual(
     { forward: all.counts.forward, contrast: all.counts.contrast, reason: all.counts.reason, summary: all.counts.summary, example: all.counts.example, add: all.counts.add },
     // 2026-12-11、逆接は主張や話の流れが変わる表現だけにして83か所を外した（requests/2026-12-11-example-paren-contrast-flow.json）。
     // 試作の画面（過去の記録）は例を ⬜︎ で描いたままで、アプリは例示に図形を付けない（src/lib/discourse-markers.js の discourseMarks）。
-    { forward: 218, contrast: 279, reason: 145, summary: 2, example: 28, add: 1481 },
+    // 2026-12-15、ライクロフトの私記で 順接 +1・逆接 +9・理由 +3・例 +1（such as）・並列追加 +37。
+    { forward: 218 + 1, contrast: 279 + 9, reason: 145 + 3, summary: 2, example: 28 + 1, add: 1481 + 37 },
   )
-  assert.equal(all.refCount, 1853)
+  assert.equal(all.refCount, 1853 + 47 - 6) // 2026-12-15、ライクロフトの私記 +47、数の one などを外したほかの6本 -6
   assert.equal(all.sentenceExamples, 17)
-  assert.equal(all.parens, 11)
+  assert.equal(all.parens, 11 + 1)
   const one = await prototypeChecks({ only: 'p_pre2plus_rural_bus_future' })
   assert.deepEqual(one.problems, [])
   assert.equal(one.passages, 1)

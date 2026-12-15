@@ -68,7 +68,8 @@ function columns(html) {
 
 test('all-sentences: 全2,753文で、閉じた状態と全部開いた状態とで札の段と名前の幅の写しが語ごとに同じ', () => {
   const all = sentences()
-  assert.equal(all.length, 2753)
+  // 2026-12-15、名作にライクロフトの私記（83文）を足した（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(all.length, 2753 + 83)
   const problems = []
   let words = 0
   let reserved = 0

@@ -28,8 +28,9 @@ const MAX_WORDS = 10
 
 test('英語の長文の全98本・全2,753文に、本文の語と合う直訳がある', () => {
   const texts = englishReadingTexts()
-  assert.equal(texts.length, 98)
-  assert.equal(texts.reduce((sum, text) => sum + text.sentences.length, 0), 2753)
+  // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』（83文）を足して 99本・2,836文（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(texts.length, 98 + 1)
+  assert.equal(texts.reduce((sum, text) => sum + text.sentences.length, 0), 2753 + 83)
   assert.deepEqual(Object.keys(READING_LITERAL).sort(), texts.map((text) => text.id).sort())
   const problems = []
   for (const text of texts) {

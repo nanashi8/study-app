@@ -594,7 +594,8 @@ export async function prototypeChecks({ only = null, layout = false, out = null 
   if (only) passages = passages.filter((p) => p.id === only)
   const problems = []
   if (!passages.length) problems.push(`長文が見つからない：${only}`)
-  if (!only && passages.length !== 98) problems.push(`④文型の画面を使う長文は98本のはずが ${passages.length} 本`)
+  // 2026-12-15、名作にライクロフトの私記を足して99本（requests/2026-12-15-ryecroft-literature.json）。
+  if (!only && passages.length !== 99) problems.push(`④文型の画面を使う長文は99本のはずが ${passages.length} 本`)
   const built = []
   for (const p of passages) {
     const r = buildPassage(p)
@@ -673,7 +674,17 @@ export async function prototypeChecks({ only = null, layout = false, out = null 
           ((n === 'former' || n === 'latter') && prev !== 'the') ||
           (n === 'one' && (['no', 'any', 'every'].includes(prev) || next === 'another')) ||
           (n === 'another' && prev === 'one') ||
-          (/^(second|third)$/.test(n) && prev === 'a')
+          (/^(second|third)$/.test(n) && prev === 'a') ||
+          // 2026-12-15 に判定へ足した例外（src/lib/discourse-markers.js の findReferenceWords と同じ）：that is の that・数の one（one or two・one alone）・
+          // quite another・from one … to another・一般の人の one（if one・when one）・the first freshness
+          (n === 'that' && unit?.label === '挿入' && next === 'is') ||
+          (n === 'one' && ['or', 'and'].includes(next) && /^(?:two|three)$/.test(norm(s.words[k + 2]?.t ?? ''))) ||
+          (n === 'one' && s.words.slice(k + 1, k + 5).some((x) => norm(x.t) === 'alone')) ||
+          (n === 'another' && prev === 'quite') ||
+          (n === 'one' && prev === 'from' && s.words.slice(k + 1, k + 6).some((x, j, list) => norm(x.t) === 'to' && /^another/.test(norm(list[j + 1]?.t ?? '')))) ||
+          (n === 'another' && prev === 'to' && s.words.slice(Math.max(0, k - 6), k).some((x, j, list) => norm(x.t) === 'from' && norm(list[j + 1]?.t ?? '') === 'one')) ||
+          (n === 'one' && ['if', 'when'].includes(prev)) ||
+          (n === 'first' && prev === 'the' && next === 'freshness')
         if (!reason) problems.push(`${p.id} ${i + 1}文目：「${w.t}」に二重下線がなく、外す理由もない`)
       })
       for (const [k, kind] of s.refs) {

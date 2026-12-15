@@ -150,7 +150,8 @@ test('基礎長文50本のルールの問題150問：1問選ぶたびにその�
 
 test('名作の英語6作品の読解チェック：選ぶとその問題だけすぐ答え合わせする', { timeout: 300_000 }, async () => {
   const works = PUBLIC_DOMAIN_LITERATURE.filter((work) => work.kind === 'english')
-  assert.equal(works.length, 6)
+  // 2026-12-15、名作にライクロフトの私記（83文）を足した（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(works.length, 7)
   let questions = 0
   for (const work of works) {
     await open('literatureReader', { workId: work.id, readingView: 'check' })

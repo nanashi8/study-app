@@ -82,7 +82,8 @@ function walk(nodes, visit, parent = null) {
 }
 
 test('modifier-kind-names: 全2,753文の M の段は「M」か働きの名前で、副詞節の M はすべて M副詞節（利用者の種類）', () => {
-  assert.equal(sentences.length, 2753)
+  // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』（83文）を足して 99本・2,836文（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(sentences.length, 2753 + 83)
   const problems = []
   const counts = {}
   let adverbElements = 0
@@ -152,11 +153,12 @@ test('cause-reason-split: 理由・原因の副詞節122件すべてが、1件�
   const key = (item) => `${item.file}\t${item.sentence}\t${item.clause}`
   const recorded = new Map(ledger.items.map((item) => [key(item), item.kind]))
   const items = collectCauseReasonClauses()
-  assert.equal(items.length, 122)
+  // 2026-12-15、ライクロフトの私記の3件（理由2・原因1）を読んで足した（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(items.length, 122 + 3)
   const problems = items.filter((item) => recorded.get(key(item)) !== item.kind).map((item) => `${item.file}：${item.clause}（記録 ${recorded.get(key(item))}・台帳 ${item.kind}）`)
   assert.deepEqual(problems, [])
   assert.equal(ledger.items.length, items.length)
-  assert.deepEqual(ledger.counts, { 原因: 40, 理由: 82 })
+  assert.deepEqual(ledger.counts, { 原因: 40 + 1, 理由: 82 + 2 })
   // 原因の例（気持ちの原因・出来事の原因）と、理由の例（行動の理由・判断の根拠）。
   const kindOf = (clause) => items.find((item) => item.clause === clause)?.kind
   assert.equal(kindOf('because she can use the story in English class'), '原因')

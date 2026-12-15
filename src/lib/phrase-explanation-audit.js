@@ -2177,9 +2177,10 @@ export function auditPhraseExplanations() {
     PASSAGES.length === 38 &&
     readingSentences.length === 990 &&
     longTargets.length === 33 &&
-    PUBLIC_DOMAIN_LITERATURE.length === 12 &&
-    literatureSceneCount === 247 &&
-    literatureSegmentCount === 1725 &&
+    // 2026-12-15 Ryecroft: +1 work, +12 scenes, +204 segments (requests/2026-12-15-ryecroft-literature.json)
+    PUBLIC_DOMAIN_LITERATURE.length === 13 &&
+    literatureSceneCount === 247 + 12 &&
+    literatureSegmentCount === 1725 + 204 &&
     readingMeaningMultiRoleCount > 0 &&
     longMeaningMultiRoleCount > 0 &&
     confirmedRuleCount === READING_PHRASE_RULES.length &&

@@ -364,7 +364,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-15、長文の②語句の段で不定詞の to を押したカードの「この文では：」の文で 1 増えた（requests/2026-12-15-infinitive-usage-gloss.json）。
   // 2026-12-15、単語帳から外す操作（歯車の欄の「入っている項目を外す」・読み込み中・空の文、項目の行の読み上げ名と外した知らせ、
   // 一覧の「外す」の表示名と読み上げ名、まとめて外した・入っていないの知らせ）で 15 増えた（requests/2026-12-15-word-book-remove.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15)
+  // 2026-12-15、つなぎの語の目印の判定（src/lib/discourse-markers.js）に、that is の that を外す条件のまとまりの種類の名前 '挿入' を足して 1 増えた
+  // （画面に出る文ではない。requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -559,6 +561,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-15、単語帳の歯車の欄で項目を外す部品（src/components/WordBookItemList.jsx）と項目の並び（src/lib/wordBookItems.js）で +2
     // （requests/2026-12-15-word-book-remove.json）。
+    + 2
+    // 2026-12-15、名作のライクロフトの私記の構造台帳（src/data/literature-structures/henry-ryecroft.js）と直訳（src/data/reading-literal/lit_en_ryecroft_spring.js）で +2
+    // （requests/2026-12-15-ryecroft-literature.json）。
     + 2)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
@@ -743,7 +748,13 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // （用法の鍵は英字。requests/2026-12-15-infinitive-usage-gloss.json）。
     + 461
     // 2026-12-15、単語帳から外す操作の文言（学習者画面に数えた15件と同じ）で +15（requests/2026-12-15-word-book-remove.json）。
-    + 15)
+    + 15
+    // 2026-12-15、名作にライクロフトの私記を足して +1957：構造台帳 580・直訳 83・文脈の意味の表 780・働きの印 182・作品の単語 193・
+    // 熟語の表 52・段落解説 48・キーポイント 14・設問と選択肢の説明 15・作品の情報 9・目印の判定 1（requests/2026-12-15-ryecroft-literature.json）。
+    + 1957
+    // 同じ依頼で、不定詞の用法の仕組み（requests/2026-12-15-infinitive-usage-gloss.json）がライクロフトの私記の不定詞12か所に文の訳を足して +12、
+    // 不定詞のまとまりと重なった 47文の受け身の印の行を外して -1。
+    + 12 - 1)
   assert.equal(result.issues.length, 0)
 })
 

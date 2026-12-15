@@ -86,9 +86,11 @@ test('熟語の全件で、どの語を押しても、最初から最後の語�
     }
   }
   assert.deepEqual(problems, [])
-  assert.equal(phrases, 1881)
+  // 2026-12-15、ライクロフトの私記の熟語の当たり52件（requests/2026-12-15-ryecroft-literature.json）。
+  assert.equal(phrases, 1881 + 52)
   // 2026-12-15：間に語が入る熟語 362件。同じ日、have a cold の a などを熟語の語に入れて、間が埋まった熟語が減り 335件
   // （requests/2026-12-15-phrase-arc-article-gap.json）。
-  assert.equal(gapped, 335)
+  // 2026-12-15、ライクロフトの私記で間に語が入る熟語10件（regard it as・ask him to・owe a letter to など）。
+  assert.equal(gapped, 335 + 10)
   assert.ok(taps > 3000, `押した語 ${taps}`)
 })

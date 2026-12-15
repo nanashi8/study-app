@@ -135,6 +135,7 @@ export function findReferenceWords(words) {
         // 接続詞の that（[接 that]）と、関係詞の節の頭の that は指示語ではない
         if (rn?.role === '接') continue
         if (unit && /^関係/.test(unit.label) && unit.first === k) continue
+        if (unit?.label === '挿入' && next === 'is') continue // that is（つまり）は言い換えの差し込み
       }
       if ((n === 'it' || n === 'its') && rn && /^仮/.test(rn.role)) continue // 形式主語・形式目的語の it
       if (n === 'such' && next === 'as') continue // such as は例のつなぎの語
@@ -143,6 +144,16 @@ export function findReferenceWords(words) {
     } else if (SEQ_WORDS.has(n)) {
       if (n === 'one' && (['no', 'any', 'every'].includes(prev) || next === 'another')) continue // no one・one another
       if (n === 'another' && prev === 'one') continue
+      // 数・強め・決まった言い方の one・another・first は並べる語ではない（ライクロフトの私記 2026-12-15）：
+      // one or two（一、二の）・one test, and one alone（ただ一つ）・quite another（まったく別の）・
+      // from one … to another（次々に）・if one has（人が〜なら：一般の人の one）・the first freshness（いちばん初めの）
+      if (n === 'one' && ['or', 'and'].includes(next) && /^(?:two|three)$/.test(norm(words[k + 2]?.t ?? ''))) continue
+      if (n === 'one' && (next === 'alone' || words.slice(k + 1, k + 5).some((x) => norm(x.t) === 'alone'))) continue
+      if (n === 'another' && prev === 'quite') continue
+      if (n === 'one' && prev === 'from' && words.slice(k + 1, k + 6).some((x, i, list) => norm(x.t) === 'to' && /^another/.test(norm(list[i + 1]?.t ?? '')))) continue
+      if (n === 'another' && prev === 'to' && words.slice(Math.max(0, k - 6), k).some((x, i, list) => norm(x.t) === 'from' && norm(list[i + 1]?.t ?? '') === 'one')) continue
+      if (n === 'one' && ['if', 'when'].includes(prev)) continue
+      if (n === 'first' && prev === 'the' && next === 'freshness') continue
       if (/^(second|third)$/.test(n) && prev === 'a') continue // a third（3分の1）などの分数
       found.set(k, 'ref')
     } else if (n === 'other' && prev === 'the') {
@@ -205,6 +216,10 @@ export function findMarkers(words, root) {
       if (phrase === 'also' && norm(words[k - 1]?.t ?? '') === 'but') continue
       // such as they（そういう人たち）のように、後ろが代名詞なら例ではない
       if (phrase === 'such as' && /^(i|you|he|she|it|we|they)$/.test(norm(words[b + 1]?.t ?? ''))) continue
+      // all such as dwell …（〜するような人たちすべて）の as は関係詞で、例ではない
+      if (phrase === 'such as' && norm(words[k - 1]?.t ?? '') === 'all') continue
+      // even so long（それほど長くでも）は so が後ろの語を強めるだけで、逆接の even so（それでも）ではない
+      if (phrase === 'even so' && !/[,;.!?]$/.test(words[b].t) && words[b + 1] && !/^[,;.!?]/.test(words[b + 1].t)) continue
       // however は文の副詞（コンマで区切る「しかし」）だけ。however reasonable …（どんなに…でも）は譲歩の条件で流れは変わらない
       if (phrase === 'however' && !/[,;.!?][\u0022\u201d\u2019]?$/.test(words[b].t)) continue
       take(k, b, kind)
@@ -213,7 +228,8 @@ export function findMarkers(words, root) {
     if (used.has(k)) continue
     const rn = innermostRole(words[k])
     const alone = rn && rn.first === k && rn.last === k
-    if (n === 'then' && alone && rn.role === 'M') take(k, k, 'forward')
+    // it amuses me then to see …（そのとき）のように、後ろに to が続く then は時を表し、順接ではない
+    if (n === 'then' && alone && rn.role === 'M' && norm(words[k + 1]?.t ?? '') !== 'to') take(k, k, 'forward')
     else if (n === 'so' && sentenceStart(k, words) && /,$/.test(words[k].t)) take(k, k, 'forward')
     else if (n === 'yet' && sentenceStart(k, words)) take(k, k, 'contrast')
     else if (n === 'though' && alone && rn.role === 'M') take(k, k, 'contrast')

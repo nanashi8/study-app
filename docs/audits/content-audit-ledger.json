@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-15T15:27:37.956Z",
+  "auditedAt": "2026-12-15T16:13:02.687Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 32,
-    "learningItemCount": 43442,
-    "quizItemCount": 43741,
-    "storedAndGeneratedQuestionPathCount": 27324,
-    "storedAndGeneratedChoicePathCount": 107977,
-    "overallContentSha256": "d96687e1f09cea61dbfaf3c6449be8e942e5f3bfaa5a1047a9c3c22f54adc2bd"
+    "learningItemCount": 43443,
+    "quizItemCount": 43742,
+    "storedAndGeneratedQuestionPathCount": 27327,
+    "storedAndGeneratedChoicePathCount": 107989,
+    "overallContentSha256": "72958fa409eab6ecad03f13f07dbb26dac23400b7010159641a310ea27ef71e0"
   },
   "completionCriteria": [
     "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "0c06ade31d06cdead69e85cc687a5b90935dce8da7e3bcf63c3e7b8694c8eeb0",
+    "sha256": "7d8c795a48cba74728d17ed617361f5bd2eecde3dc91de82ef984cd1faf5c68e",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -1177,11 +1177,11 @@
       "label": "名作に親しむ",
       "learningUnit": "作品",
       "quizUnit": "作品",
-      "learningItemCount": 12,
-      "quizItemCount": 12,
-      "learningIdOrderSha256": "70a5ff32a814dd8e6ca40a77736c291f531329ade8b38e80d527cf30e6defbc9",
-      "quizIdOrderSha256": "70a5ff32a814dd8e6ca40a77736c291f531329ade8b38e80d527cf30e6defbc9",
-      "contentSha256": "da8c76b94a6a924deaf8b5d83e9ce1463ac25f06e261d3a8eed3799e6b2a7243",
+      "learningItemCount": 13,
+      "quizItemCount": 13,
+      "learningIdOrderSha256": "5693f4ebeb0bbffb71f2b795027765f10da05a71bd8b93cb78c2806231e4335f",
+      "quizIdOrderSha256": "5693f4ebeb0bbffb71f2b795027765f10da05a71bd8b93cb78c2806231e4335f",
+      "contentSha256": "e84b95a968c0ca9bb537b6238418d2f896acfbd14eeb7316b4b413501d3b46bb",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1467,11 +1467,11 @@
     {
       "id": "literature-reading",
       "label": "名作英語読解",
-      "questionCount": 18,
-      "choiceCount": 72,
-      "generalRationaleCount": 18,
-      "choiceSpecificRationaleCount": 72,
-      "questionSetSha256": "ed678575f9bb0b08cc89330f2602de31277f7a6c70b3227a7ba80f7a2cd1a831",
+      "questionCount": 21,
+      "choiceCount": 84,
+      "generalRationaleCount": 21,
+      "choiceSpecificRationaleCount": 84,
+      "questionSetSha256": "c994bb9071ac38e137d133cca8bfd1e96660952227ac9a63e6def400efb3378d",
       "result": "pass",
       "failureCount": 0,
       "failures": []
