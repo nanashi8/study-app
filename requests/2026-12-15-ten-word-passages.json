@@ -8,13 +8,13 @@
   "sessions": [
     "7c9ddd3b-0e7d-45d1-8fa4-1628ae99b23b"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "passages-cover-all-words",
       "text": "全英単語の見出し語を、同じ級の学ぶ語10個を含む文章（1〜3文・45語以内・和訳つき）のどれかの10語に入れる。10語には文章の中での意味を書く。10にそろわない端は同じ級のほかの語を重ねてよい。5語の英文は残さない",
       "population": "英単語の全見出し語 8,929語（ALL_WORDS、全級・全品詞）と、書いた全文章",
-      "check": "node scripts/check-word-sentences.mjs",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
       "status": "done",
       "progress": "8,929語中8,929語が897本の文章のどれかの10語に入った（5級62・4級72・3級100・準2級133・2級191・準1級241・1級98本）。どれも同じ級の10語・1〜3文・45語以内。前の5語の英文1,905文はすべて置き換えた（src/data/word-sentences/level-*.js）"
     },
@@ -22,7 +22,7 @@
       "id": "passages-exam-topics",
       "text": "全文章に入試の長文の題材を1つ付ける（5〜3級は高校入試の題材の表、準2級〜1級は大学入試の題材の表から）。表にない題材・級に合わない表の題材は止める",
       "population": "書いた全文章",
-      "check": "node scripts/check-word-sentences.mjs",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
       "status": "done",
       "progress": "897本中897本に題材を付けた（5〜3級は高校入試の18題材、準2級〜1級は大学入試の20題材の表から。scripts/check-word-sentences.mjs が表にない題材を止める）"
     },
@@ -30,7 +30,7 @@
       "id": "passages-read",
       "text": "全文章を1つずつ読み、10語がカードの見出し語としてその文章で使われ、文中の意味・和訳が合い、題材の内容として入試に出そうな筋の通った文章であることを確かめて記録を押す（この回の印を入れた指紋。前の5語の記録は使えない）",
       "population": "書いた全文章とその全10語",
-      "check": "node scripts/check-word-sentences.mjs --reviewed",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
       "status": "done",
       "progress": "897本中897本を読み直し、筋の通らない・和訳と食い違う22本を書き直してから記録を押した（READ_PASS ten-word-passage-2026-12-15、docs/audits/word-sentences-reviewed.json）。語のまとまりの都合で、2つの話題を1本に並べた文章が一部ある（1文ずつは筋が通る）"
     },
@@ -54,8 +54,9 @@
       "id": "ship",
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更全部",
-      "check": "node scripts/check-word-sentences.mjs --reviewed",
-      "status": "todo"
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done",
+      "progress": "ba0b8a70 で全教材監査（テスト439ファイル・check:content・ビルド）を通して main に push し、公開の処理まで通った。各条件の check は tests/word-sentence-questions.test.mjs（全見出し語8,929語・全897本の形・題材・長さ・読んだ記録、3画面の差し込み、オン・オフ）と tests/speech-settings-menu.test.mjs（メニューの設定）で npm test が守る"
     }
   ]
 }
