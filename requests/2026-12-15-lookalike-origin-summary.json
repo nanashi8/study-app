@@ -1,0 +1,120 @@
+{
+  "id": "2026-12-15-lookalike-origin-summary",
+  "title": "つづりが似た語の欄を「混同注意」にし、各行の1行目で「◯◯とは別の語源／◯◯と同じ語源」と何と比べたかを簡潔に言う（まず画面の試作）",
+  "asked": [
+    "綴りが似ている、じゃなくて、〜とは別の、語源であると、分かりやすく簡潔に書けないか。\n同じ語源\n別の語源\n混同注意\nとか？",
+    "試作してみ",
+    "画面を試作してみろ",
+    "遠い親戚も同じ語源には違いなくない？\n試作し直せ\n何語か試作してみろ",
+    "語源解説\n同じ語源の語\n違う語源の語\nで試作してみなさい。語と語源を表示しなさい。",
+    "同じ語源、違う語源、混同注意の表示の余白や行間を詰めてリストっぽい見た目にならないか、試作しなさい。",
+    "いや、箱を並べる形でよい。箱の中身を詰めて",
+    "使い分けかは何がどう違うか書かれていないので区別がつかないものがある。",
+    "（どの欄かを聞いた答え）語源解説の箱",
+    "この形で全件に広げて公開しなさい"
+  ],
+  "sessions": [
+    "1fd8ed75-f998-44db-a872-4aad2b0e2bd5"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "prototype-screen",
+      "text": "アプリの画面で試作する：単語の画面の「派生語等確認」と「つづりが似ていて間違えやすい語」、語源カードの画面の「派生語等確認」の見出しを「混同注意」にし、前置きの「〜とつづりが似た語／似ている」をなくし、各行の1行目に、比べる相手（いま見ている語・語根）の名前を入れた「◯◯とは別の語源」「◯◯と同じ語源」「◯◯と遠い親戚」「◯◯とのつながりははっきりしない」を出す",
+      "population": "似た語の欄を出す3つの部品（LookalikeWordSection の語根の段・形の段、LookalikeCardSection、ConfusableSection の語源の行）の全行",
+      "check": "node --test tests/lookalike-origin-summary.test.mjs",
+      "status": "done",
+      "progress": "作業ツリーで試作（未コミット）。単語の画面の語根の段 8,730行・形の段 2,844行（3,646語）、語源カードの画面 449行、つづり注意の語源 473組の両向きの全行で、1行目が「比べる相手＋同じ語源／遠い親戚／はっきりしない／別の語源」になることを tests/lookalike-origin-summary.test.mjs で確かめた。元の語（ūmēre「湿っている」から など）は1行目にまだ入れていない。古い見出しを確かめる既存テスト4本（lookalike-forms・lookalike-origins・lookalike-title-derived・custom-cards-english）は落ちたままで、公開を決めたら直す"
+    },
+    {
+      "id": "distant-is-same",
+      "text": "遠い親戚は同じ語源の一つとして出す：印は「同じ語源」、1行目は「◯◯とさかのぼると同じ語源」。印の種類は同じ語源・別の語源・はっきりしないの3つだけを画面に出す",
+      "population": "似た語の欄の全行（単語の画面の語根の段・形の段、語源カードの画面、つづり注意の語源）",
+      "check": "node --test tests/lookalike-origin-summary.test.mjs",
+      "status": "done",
+      "progress": "印の名前は lookalikeKindLabel で遠い親戚を「同じ語源」に（色も同じ語源と同じ）、1行目は「◯◯とさかのぼると同じ語源」。似た語の欄の全行（語根の段 8,730・形の段 2,844・カード 449・つづり注意 473組）で確かめた。下の長い説明の文の中の「遠い親戚」という言葉はまだ残している"
+    },
+    {
+      "id": "sample-words-origin-head",
+      "text": "何語か（humiliate・human・contempt・adapt・語根 humil / hum のカード）で、1行目に元の語まで書いた形（「humiliate とは別の語源。ūmēre「湿っている」から」）を試作し、画面の写真で見せる",
+      "population": "試作の5画面（humiliate・human・contempt・adapt の単語の画面、語根 humil / hum のカードの画面）に出る似た語の全行",
+      "check": "node --test tests/lookalike-origin-summary.test.mjs",
+      "status": "done",
+      "progress": "試作の5画面の21行すべてに元の語の短い説明を src/data/lookalike-origin-heads.js に書き、写真6枚で見せた。のちに「語源解説」の形へ置き換えた"
+    },
+    {
+      "id": "origin-groups-prototype",
+      "text": "似た語の欄を、見出し「語源解説」の下に「同じ語源の語」（遠い親戚・同じまとまりの語を含む）と「違う語源の語」に分けて並べ、1語ずつ語（品詞・つづり・意味）とその語の語源を出す形で試作する。いま見ている語（語源カードでは語根）の語源も最初に出す",
+      "population": "試作の6画面（humiliate・human・contempt・adapt の単語の画面、adapt のつづり注意、語根 humil / hum のカードの画面）に出る全部の語",
+      "check": "node --test tests/lookalike-origin-summary.test.mjs",
+      "status": "done",
+      "progress": "見出し「語源解説」、見ている語の語源、「同じ語源の語」「違う語源の語」（はっきりしない語は3つ目の段）に分け、語ごとに品詞・つづり・意味・語源を出す形に組み直した。段分けは全3,646語・全カードで確かめ、語ごとの語源は試作の6画面に出る44語に書いた（src/data/lookalike-word-origins.js）。写真6枚で見せた。語ごとの長い説明（行の説明）は画面から外した"
+    },
+    {
+      "id": "compact-list",
+      "text": "「同じ語源の語」「違う語源の語」の語は箱を並べる形のまま（利用者の指示で、1語1行のリストはやめた）、箱の中身を詰める：1行目に品詞・つづり・意味、2行目に語源、箱の内側の余白・行間・箱どうしの間を詰める。混同注意（つづり）の行も詰める",
+      "population": "語源解説の欄（単語の画面・語源カードの画面）の全行と、混同注意（つづり）の全行",
+      "check": "node --test tests/lookalike-origin-summary.test.mjs",
+      "status": "done",
+      "progress": "語は箱を並べる形に戻し、箱の中を詰めた（内側の余白 10px→上下6px・左右8px、1行目に品詞・つづり・意味を1行で、2行目に語源、行間を詰め、箱どうしの間 6px→4px）。混同注意（つづり）は行の上下の余白を半分にし、印と語源を1行に続けた。部品で全行が同じ形（語源解説は全3,646語・全カード、つづり注意は全組）。写真6枚で見せた"
+    },
+    {
+      "id": "box-usage-difference",
+      "text": "語源解説の箱ごとに、いま見ている語（語源カードでは語根の語）とその語が何がどう違うか（意味・使う場面・品詞の違い）を、両方の語の名前を出した一文で書く。試作の5画面の全部の箱に書き、画面の写真で見せる",
+      "population": "試作の5画面（humiliate・human・contempt・adapt の単語の画面、語根 humil / hum のカードの画面）の語源解説に並ぶ全部の箱（60箱）",
+      "check": "node --test tests/lookalike-origin-summary.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "rollout-decision",
+      "text": "試作を利用者に見せ、公開の形を決めてもらう（利用者の答え：箱の3行目に「違い」を足した形で全件に広げて公開する）",
+      "population": "この依頼",
+      "check": "node scripts/check-requests.mjs --report",
+      "status": "done"
+    },
+    {
+      "id": "origin-all-words",
+      "text": "語源解説に出る全部の語（見ている語と箱の語）に語源の行を出す。試作で手書きした語はその文、ほかはアプリが単語カードに出す確認済みの語源の本文",
+      "population": "語源解説（単語の画面・語源カードの画面）に出る全部の語 3,789語",
+      "check": "node --test tests/lookalike-origin-summary.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "word-gists-all",
+      "text": "語源解説に出る全部の語に、何をする・何を言う語か（使う場面・品詞の働き）の一言を1語ずつ手で書く",
+      "population": "語源解説に出る全部の語 3,789語",
+      "check": "node --test tests/lookalike-origin-summary.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "close-pairs-contrast",
+      "text": "意味の言葉（漢字の語）が重なり、一言を並べるだけでは区別しにくい組は、1組ずつ手で両方の語の名前を出した対比の文を書く",
+      "population": "語源解説の単語の画面に並ぶ組のうち、2語の意味の漢字の語が重なる全部の組 553組（向きを区別しない）",
+      "check": "node --test tests/lookalike-origin-summary.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "difference-all-pairs",
+      "text": "語源解説の全部の箱に「違い」の行を出し、文に見ている語（語源カードでは語根）と箱の語の両方の名前を入れる",
+      "population": "語源解説の全部の箱 39,482箱（単語の画面 38,472・語源カードの画面 1,010）",
+      "check": "node --test tests/lookalike-origin-summary.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "old-tests-updated",
+      "text": "見出し・作りを変えたことで落ちる既存のテスト（lookalike-forms・lookalike-origins・lookalike-title-derived・custom-cards-english ほか）を新しい作りに合わせて直し、全部通す",
+      "population": "npm test の全テスト",
+      "check": "npm test",
+      "status": "waiting",
+      "waitingFor": "ほかのセッション（英単語の意味の曖昧性確認）がつづり注意の47組を origin/main へ push するのを待つ。共有の tests/lookalike-origins.test.mjs・tests/learner-japanese-audit.test.mjs にその行があり、push のあとに origin/main へ私の差分だけを載せ直して公開する"
+    },
+    {
+      "id": "published",
+      "text": "検証用の clone で全教材監査を通して main に push し、公開の処理が通ったことを確かめる",
+      "population": "この依頼の変更の全部",
+      "check": "node scripts/checks/deploy-status.mjs",
+      "status": "waiting",
+      "waitingFor": "ほかのセッション（英単語の意味の曖昧性確認）がつづり注意の47組を origin/main へ push するのを待つ。共有の tests/lookalike-origins.test.mjs・tests/learner-japanese-audit.test.mjs にその行があり、push のあとに origin/main へ私の差分だけを載せ直して公開する"
+    }
+  ]
+}

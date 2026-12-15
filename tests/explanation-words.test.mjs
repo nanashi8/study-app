@@ -52,10 +52,10 @@ const mentionIn = (wordId, textPart, run) => {
 
 test('全件：全見出し語の辞書ページと語根カードの欄の解説で、印のない英字・リンクのない見出し語・意味のない語・読んでいない所・古い台帳の行が0件', () => {
   const vocabCount = data.vocab.ALL_WORDS.length
-  const pages = new Set(data.paragraphs.map((paragraph) => paragraph.wordId))
   assert.ok(vocabCount >= 8900, `見出し語が少ない: ${vocabCount}`)
-  assert.ok(data.paragraphs.length >= 48000, `解説の段落が少ない: ${data.paragraphs.length}`)
-  assert.ok([...pages].some((id) => id.startsWith('root:')), '語根カードの欄を描いていない')
+  // 2026-12-15、似た語の欄を「語源解説」の箱にし、行ごとの長い説明を外して、段落は約48,000から約37,400になった
+  // （語根カードの欄は語・語源・違いの箱だけで、解説の段落を持たない。requests/2026-12-15-lookalike-origin-summary.json）。
+  assert.ok(data.paragraphs.length >= 37000, `解説の段落が少ない: ${data.paragraphs.length}`)
   const { problems, staleReviews } = result
   for (const [name, items] of Object.entries(problems)) {
     assert.deepEqual(items.slice(0, 5).map((item) => item.key ?? item.text ?? item), [], `${name}: ${items.length}件`)
@@ -74,9 +74,9 @@ test('取り違え：同じつづりの別の語は文の意味どおりの見�
   // 「「意味する」の mean とは別の語」は、意味を書いた「意味する」の mean へつなぐ。
   assert.equal(mentionIn('meanwhile', '中間の時間', 'mean#2').link, 'mean')
   // ラテン語 tenet「彼は持っている」は英単語 tenet（主義）ではない。
-  assert.equal(mentionIn('root:tain', 'tenēre', 'tenet').kind, 'foreign')
-  // 「「大群」の host は」は host_2、文に内部の id（host_2）は書かない。
-  assert.equal(mentionIn('root:hospit', '「大群」の host', 'host').link, 'host_2')
+  assert.equal(mentionIn('tenet', 'tenēre', 'tenet').kind, 'foreign')
+  // differre「延ばす」の語源の文の defer は「従う」の defer ではなく「延期する」の defer_2。文に内部の id（defer_2）は書かない。
+  assert.equal(mentionIn('refer', 'differre', 'defer').link, 'defer_2')
   assert.ok(!data.paragraphs.some((paragraph) => /[A-Za-z]_\d/u.test(paragraph.text)))
 })
 
@@ -127,5 +127,7 @@ test('見た目：リンクの付いた語は WordLink 1つで描き、どの欄
   const className = [...classes][0]
   const sources = ['WordRelations', 'LookalikeOrigins', 'WordBits', 'UsageGuideCards', 'GrammarRoles'].map((file) => read(`src/components/${file}.jsx`))
   assert.ok(sources.every((source) => !source.includes(className)))
-  assert.match(read('src/components/LookalikeOrigins.jsx'), /<WordLink wordId=\{sibling\.id\}/u)
+  // 語源解説の語は箱（押すとその語へ移るボタン）で並べ、つづり注意の行の相手の語源は解説の部品で出す。
+  assert.match(read('src/components/LookalikeOrigins.jsx'), /data-lookalike-word-card=\{word\.id\}/u)
+  assert.match(read('src/components/LookalikeOrigins.jsx'), /<ExplainedText>\{lookalikeWordOrigin\(rowId\)\}<\/ExplainedText>/u)
 })

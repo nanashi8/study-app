@@ -350,7 +350,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 「音を消す」「音を出す」は外した。requests/2026-12-15-sound-effects.json）。
   // 2026-12-15、まちがえた語の答え合わせに添える下の級の土台の語の欄（見出し「下の級の土台の語」と、印の「土台の語」）で 19650
   // （requests/2026-12-15-lower-level-family-first.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650)
+  // 2026-12-15、似た語の欄を「語源解説」の箱（語源・違いの行）にし、古い前置きと行ごとの説明を外して 2 減った
+  // （requests/2026-12-15-lookalike-origin-summary.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -522,7 +524,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 部品（src/components/WordSentenceQuestion.jsx）で +10（requests/2026-12-14-five-word-sentences.json）。
     + 10
     // 2026-12-15、英単語の意味の欄に使わない分かりにくい漢語の台帳（src/data/hard-meaning-words.js）で +1（requests/2026-12-15-hard-meaning-words.json）。
-    + 1)
+    + 1
+    // 2026-12-15、語源解説の語の語源・一言・組ごとの違いの台帳（src/data/lookalike-word-origins.js・lookalike-word-gists.js・
+    // lookalike-pair-differences.js）で +3（requests/2026-12-15-lookalike-origin-summary.json）。
+    + 3)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -678,7 +683,12 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-15、カタカナで似て見える組47組の語源のつながりの説明（deliberate と delivery など）で +47
     // （requests/2026-12-15-katakana-lookalike-gaps.json）。
-    + 47)
+    + 47
+    // 2026-12-15、語源解説の3,789語の一言・組ごとの違い567組・手で短く書いた語源44語と、箱の部品の文言で +4398
+    // （requests/2026-12-15-lookalike-origin-summary.json）。
+    + 4398
+    // 同じ依頼で、行ごとの長い説明を外して解説の英単語の台帳（src/data/explanation-words.js）から出なくなった177行を外し、-14。
+    - 14)
   assert.equal(result.issues.length, 0)
 })
 

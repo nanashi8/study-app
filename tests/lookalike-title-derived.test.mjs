@@ -13,9 +13,11 @@ function files(dir) {
   })
 }
 
-test('欄を出す部品の全2か所の見出しが「派生語等確認」', () => {
+// 2026-12-15 の依頼（requests/2026-12-15-lookalike-origin-summary.json）で、見出しは「語源解説」に変えた。
+test('欄を出す部品の全2か所の見出しが「語源解説」', () => {
   const source = readFileSync('src/components/LookalikeOrigins.jsx', 'utf8')
-  assert.equal(source.match(/title="派生語等確認"/g)?.length, 2)
+  assert.equal(source.match(/title="語源解説"/g)?.length, 2)
+  assert.equal(source.match(/title="派生語等確認"/g)?.length, undefined)
 })
 
 test('src の全ファイルに古い見出しが残っていない', () => {

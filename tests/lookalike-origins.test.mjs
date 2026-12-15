@@ -22,6 +22,7 @@ import {
   cardFamilyIds,
   cardFormShownIn,
   isAffixCard,
+  lookalikeOriginGroups,
   lookalikeRowsForCard,
   lookalikeSectionsForWord,
 } from '../src/lib/lookalikeOrigins.js'
@@ -30,9 +31,13 @@ import { lookalikeOriginGaps, storyClaimConflicts } from '../scripts/checks/look
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
 const h = React.createElement
 const count = (html, attribute) => html.split(attribute).length - 1
-// 画面ではじめに見せる行の数と、1行にはじめに並べる語のカードの数（src/components/LookalikeOrigins.jsx の ROW_LIMIT・WORD_LIMIT）。
-const ROW_LIMIT = 4
-const WORD_LIMIT = 4
+// 段（同じ語源の語・違う語源の語・はっきりしない語）ごとにはじめに並べる語の箱の数（src/components/LookalikeOrigins.jsx の WORD_LIMIT）。
+const WORD_LIMIT = 5
+// 単語の画面の語源解説の段：語根カードの似た語と形の似た語のまとまりを合わせ、同じまとまりの語は同じ語源の段に入れる。
+const wordGroups = (word) => {
+  const all = [...lookalikeSectionsForWord(word), ...lookalikeFormSectionsForWord(word)]
+  return lookalikeOriginGroups(all.flatMap((section) => section.rows), { extraSame: all.flatMap((section) => section.siblings ?? []), exclude: [word.id] })
+}
 
 let vite
 let parts
@@ -101,9 +106,11 @@ test('humiliate と human：どちらの語の画面でも「遠い親戚」と�
   // 画面の部品にも出る（辞書ページ・暗記カードの裏・テストの答えの「語の成り立ち」の欄）。
   for (const id of ['humiliate', 'human']) {
     const html = renderToStaticMarkup(h(bits.EtymologyBlock, { word: getWord(id), onWord: () => {} }))
-    assert.ok(html.includes('data-lookalike-word'), id)
-    assert.ok(html.includes('遠い親戚'), id)
-    assert.ok(html.includes(id === 'human' ? '>humiliate<' : '>human<'), id)
+    // 遠い親戚は「同じ語源の語」の段に並べる。
+    assert.ok(html.includes(`data-lookalike-word="${id}"`), id)
+    assert.ok(html.includes('同じ語源の語'), id)
+    const same = wordGroups(getWord(id)).find((group) => group.group === 'same')
+    assert.ok(same.words.some((word) => word.id === (id === 'human' ? 'humiliate' : 'human')), id)
   }
 })
 
@@ -145,19 +152,18 @@ test('つづり注意の組：993組の全件に語源のつながりと説明�
   assert.equal(confusablesFor(getWord('weak')).find((item) => item.word.id === 'week').origin.kind, 'distant')
 })
 
-test('単語の画面：辞書ページ・暗記カードの裏・テストの答えに「派生語等確認」が出て、つづり注意の全行に語源が出る', () => {
+test('単語の画面：辞書ページ・暗記カードの裏・テストの答えに「語源解説」が出て、つづり注意の全行に語源が出る', () => {
   let words = 0
   for (const word of ALL_WORDS) {
     const sections = lookalikeSectionsForWord(word)
     if (!sections.length) continue
     words += 1
     const html = renderToStaticMarkup(h(parts.LookalikeWordSection, { word, onWord: () => {} }))
-    assert.equal(count(html, 'data-lookalike-section='), sections.length, `${word.id}: 欄の数`)
-    const rows = sections.reduce((sum, section) => sum + Math.min(section.rows.length, ROW_LIMIT), 0)
-    assert.equal(count(html, 'data-lookalike-row='), rows, `${word.id}: 行の数`)
+    const groups = wordGroups(word)
+    assert.equal(count(html, 'data-lookalike-group='), groups.length, `${word.id}: 段の数`)
     // テストの答え合わせでは見出しだけにしておき、押すと開く。
     const folded = renderToStaticMarkup(h(parts.LookalikeWordSection, { word, collapsible: true }))
-    assert.ok(folded.includes('派生語等確認') && !folded.includes('data-lookalike-row='), `${word.id}: 畳んだ欄`)
+    assert.ok(folded.includes('語源解説') && !folded.includes('data-lookalike-word-card='), `${word.id}: 畳んだ欄`)
   }
   // 似た語を持つカードの語（とその形）と、似た語（909語）。
   assert.ok(words > 2000, `似た語の欄を出す語 ${words}語`)
@@ -174,7 +180,7 @@ test('単語の画面：辞書ページ・暗記カードの裏・テストの�
   // 3画面は、語の成り立ちの欄（EtymologyBlock）とつづり注意の欄を通して出す。
   const wordBits = read('src/components/WordBits.jsx')
   assert.match(wordBits, /<LookalikeWordSection word=\{word\} onWord=\{onWord\} collapsible=\{lookalikeCollapsed\} \/>/)
-  assert.match(read('src/components/WordRelations.jsx'), /<OriginNote origin=\{item\.origin\} \/>/)
+  assert.match(read('src/components/WordRelations.jsx'), /<OriginNote origin=\{item\.origin\} rowId=\{item\.word\.id\} \/>/)
   // 属性の中に => があるので、EtymologyBlock の開きから閉じ（/>）までを見る。
   const blockOf = (file) => read(file).match(/<EtymologyBlock\b[\s\S]*?\/>/)?.[0] ?? ''
   // 辞書ページと暗記カードは同じカードの部品（WordStudyCard）。語へ移る方法は画面が部品へ渡す。
@@ -193,10 +199,9 @@ test('語源カードの画面：同じ語根の単語・カード・カード�
     cards += 1
     for (const row of rows) assert.ok(row.label && row.note && row.words.length, `${card.rootId}: ${row.kind}`)
     const html = renderToStaticMarkup(h(parts.LookalikeCardSection, { rootId: card.rootId, onWord: () => {} }))
-    assert.equal(count(html, 'data-lookalike-row='), Math.min(rows.length, ROW_LIMIT), `${card.rootId}: 行の数`)
-    if (rows.length > ROW_LIMIT) assert.ok(html.includes(`ほかの似た語（${rows.length - ROW_LIMIT}組）も見る`), card.rootId)
+    assert.equal(count(html, 'data-lookalike-group='), lookalikeOriginGroups(rows).length, `${card.rootId}: 段の数`)
     const folded = renderToStaticMarkup(h(parts.LookalikeCardSection, { rootId: card.rootId, collapsible: true }))
-    assert.ok(folded.includes('派生語等確認') && !folded.includes('data-lookalike-row='), `${card.rootId}: 畳んだ欄`)
+    assert.ok(folded.includes('語源解説') && !folded.includes('data-lookalike-word-card='), `${card.rootId}: 畳んだ欄`)
   }
   assert.equal(cards, 162)
   // 近い順（同じ語源→遠い親戚→はっきりしない→別の語源）に並ぶ。
@@ -247,26 +252,26 @@ test('語の成り立ち：本文が名指しした語のつながりが似た�
   }
 })
 
-// 1行にはじめに出る語のカード（品詞・単語・意味）が、そのとおり HTML に出ているか。
-const assertWordCards = (html, rows, label) => {
+// 段ごとにはじめに出る語の箱（品詞・単語・意味・語源・違い）が、そのとおり HTML に出ているか。
+const assertWordCards = (html, groups, label) => {
   let cards = 0
-  for (const row of rows) {
-    for (const word of row.words.slice(0, WORD_LIMIT)) {
+  for (const group of groups) {
+    for (const word of group.words.slice(0, WORD_LIMIT)) {
       cards += 1
-      const card = html.match(new RegExp(`data-lookalike-word-card="${word.id}"[\\s\\S]*?</button>`))?.[0] ?? ''
+      const card = html.match(new RegExp(`data-lookalike-word-card="${word.id}"[\\s\\S]*?data-lookalike-difference="${word.id}"[\\s\\S]*?</span></span>`))?.[0] ?? ''
       assert.ok(card.includes(`>${word.word}<`), `${label}: ${word.id} の単語`)
       if (word.pos) assert.ok(card.includes(`>${word.pos}<`), `${label}: ${word.id} の品詞`)
-      const meaning = word.meanings?.[0] ?? word.meaning
-      assert.ok(meaning && card.includes('text-ink/55'), `${label}: ${word.id} の意味`)
+      assert.ok(card.includes('text-ink/50'), `${label}: ${word.id} の意味`)
+      assert.ok(card.includes(`data-lookalike-word-origin="${word.id}"`), `${label}: ${word.id} の語源`)
     }
-    if (row.words.length > WORD_LIMIT) assert.ok(html.includes(`ほか${row.words.length - WORD_LIMIT}語も見る`), `${label}: ほかの語`)
+    if (group.words.length > WORD_LIMIT) assert.ok(html.includes(`ほか${group.words.length - WORD_LIMIT}語も見る`), `${label}: ほかの語`)
   }
-  assert.equal(count(html, 'data-lookalike-word-card='), cards, `${label}: 語のカードの数`)
+  assert.equal(count(html, 'data-lookalike-word-card='), cards, `${label}: 語の箱の数`)
   return cards
 }
 
-test('同じ語源・別の語源の語をカードで：単語の画面と語源カードの画面の全行の語が、品詞・単語・意味のカードで出る', () => {
-  // 母集団: 似た語の欄を出す全見出し語の全欄（語根カードの似た語・形の似た語のまとまり）と、似た語を持つ語根カード162枚。
+test('同じ語源・違う語源の語を箱で：単語の画面と語源カードの画面の全段の語が、品詞・単語・意味・語源・違いの箱で出る', () => {
+  // 母集団: 似た語の欄を出す全見出し語の語源解説（語根カードの似た語・形の似た語のまとまり）と、似た語を持つ語根カード162枚。
   let words = 0
   let cards = 0
   for (const word of ALL_WORDS) {
@@ -275,23 +280,22 @@ test('同じ語源・別の語源の語をカードで：単語の画面と語�
     if (!sections.length && !formSections.length) continue
     words += 1
     const html = renderToStaticMarkup(h(parts.LookalikeWordSection, { word, onWord: () => {} }))
-    const rows = [...sections, ...formSections].flatMap((section) => section.rows.slice(0, ROW_LIMIT))
-    cards += assertWordCards(html, rows, word.id)
+    cards += assertWordCards(html, wordGroups(word), word.id)
   }
-  assert.ok(words > 2000 && cards > words, `語 ${words}・カード ${cards}`)
+  assert.ok(words > 2000 && cards > words, `語 ${words}・箱 ${cards}`)
   let cardScreens = 0
   for (const card of LOOKALIKE_ROOT_CARDS) {
     const rows = lookalikeRowsForCard(card.rootId)
     if (!rows.length) continue
     cardScreens += 1
     const html = renderToStaticMarkup(h(parts.LookalikeCardSection, { rootId: card.rootId, onWord: () => {} }))
-    assertWordCards(html, rows.slice(0, ROW_LIMIT), card.rootId)
+    assertWordCards(html, lookalikeOriginGroups(rows), card.rootId)
   }
   assert.equal(cardScreens, 162)
   // 語を開けない所（カードの暗記の途中など）でも、カードの形で出す（ボタンにしない）。
   const still = renderToStaticMarkup(h(parts.LookalikeCardSection, { rootId: 'miss' }))
   assert.match(still, /<div class="[^"]*" data-lookalike-word-card="mitigate">[\s\S]*?>mitigate<[\s\S]*?>和らげる/)
-  assert.ok(!still.includes('<button type="button" class="flex min-h-12'))
+  assert.ok(!still.includes('<button type="button" class="flex w-full'))
 })
 
 test('語根の形がつづりに見えない語には「語根 X とつづりが似た語」の欄を出さない（mitigate に actual・exactly を並べない）', () => {
