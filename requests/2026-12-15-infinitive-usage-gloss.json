@@ -8,9 +8,12 @@
   "sessions": [
     "392876be-4061-4b89-beb3-96230d8e14bd"
   ],
-  "status": "open",
+  "status": "done",
   "decisions": [
-    "To deal with this problem は⑤和訳が「この問題に対処するために」で、名詞的用法ではなく副詞的用法（目的）。用法は④文型の構造台帳に人が読んで書いた {to:名詞|}・{to:補語|}・{to:副詞(目的)|}・{to:形容詞>名詞|} などから決める。"
+    "To deal with this problem は⑤和訳が「この問題に対処するために」で、名詞的用法ではなく副詞的用法（目的）。用法は④文型の構造台帳に人が読んで書いた {to:名詞|}・{to:補語|}・{to:副詞(目的)|}・{to:形容詞>名詞|} などから決める。",
+    "用法の鍵は英字（noun・adjective・purpose・adverbAdjective・degree・cause・result・complement・wh・idiom・beTo）。下線の下の印は 不名（名詞的用法・疑問詞＋to）・不形（形容詞的用法）・不副（副詞的用法・独立不定詞）・不補（allow O to do などの補語・be to）。補語の不定詞は3つの用法のどれでもないので、確認で出した3つの印に「不補」を足した。",
+    "訳は③直訳の語句（英語のまとまりに対応した訳）の中の本動詞の部分を採る。⑤和訳を先に見る形も試したが、同じ語の別の箇所や文の続きまで取る誤りが多かったのでやめた。To deal with は直訳が「この問題に対応するために」なので「対応するために」（和訳は「対処するため」）。",
+    "to popular spots などの前置詞の to 8か所と、have to・want to・ought to・going to・get to know など熟語の中の to 15か所は不定詞の印を外した（下線の下はふつうの文脈の意味）。"
   ],
   "criteria": [
     {
@@ -18,21 +21,25 @@
       "text": "不定詞の印の付く to のすべてで、to から動詞（熟語なら熟語の最後の語）までを1つのまとまりにし、下線の下に用法の印（不名・不形・不副 など）と、⑤和訳・③直訳の言い方にそろえた訳を出す",
       "population": "長文・作品・基礎長文・英作文の問題文の、不定詞の印の付く to の全件（直す前 471か所・86本）",
       "check": "node --test tests/reading-infinitive-usage.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "直す前の「不」471か所に人が読んで不と決めた6か所を足した477か所のうち、454か所を用法のまとまりにした（不副163・不名108・不補87・不形85、受け身などつき11）。残り23か所は不定詞でない to として印を外した。用法は構造台帳から443・台帳から11、訳は直訳から327・台帳に書いた127。「不」だけの印は0か所（454/454）"
     },
     {
       "id": "card-usage-name",
       "text": "不定詞のまとまりの語を押すと、下のボックスに用法の名前（例「不定詞の副詞的用法（目的）」）とその用法の訳し方、この文での訳を出し、辞書の to の意味は出さない",
       "population": "不定詞のまとまりの全件（部品の描き分けはデータで全件、画面は代表として br2_renewable_energy の To deal with を開く）",
       "check": "node --test tests/reading-infinitive-usage.test.mjs tests/reading-layered-views-swipe.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "不定詞のまとまり454か所すべてに、用法の名前と訳し方の表（11種類）と直訳の訳がある（454/454）。画面で To deal with を押し、カードに「不定詞の副詞的用法（目的）」「訳し方：〜するために」「この文では：この問題に対応するために」が出て、辞書の意味の欄が出ないことを確認"
     },
     {
       "id": "ledgers-follow",
       "text": "下線の下の文脈の意味の表・働きの印の表・日本語の台帳が新しい印と訳に合う",
       "population": "働きの印の表の全件",
       "check": "node scripts/reading-role-labels.mjs --check && node scripts/reading-context-glosses.mjs --check && node --test tests/reading-role-labels.test.mjs tests/reading-context-gloss.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "働きの印の表・文脈の意味の表は今の決め方と合い、学習者向け日本語の台帳に新しい印など12語を足した。固定値（印の数・日本語の件数・読み上げの呼び出しの数）は理由を書いて直した"
     }
-  ]
+  ],
+  "shipped": "72bcef35"
 }
