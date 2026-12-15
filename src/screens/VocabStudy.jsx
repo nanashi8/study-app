@@ -17,7 +17,8 @@ import { useCardAutoSpeech } from '../components/useCardAutoSpeech.js'
 import { RevealAnswersToggle } from '../components/RevealAnswers.jsx'
 import { exampleSpeechAllowed } from '../lib/speechGuard.js'
 import { WordStudyCard } from '../components/WordStudyCard.jsx'
-import { WordFamilyMark } from '../components/WordFamilyMark.jsx'
+import { LowerLevelFamilyNote, WordFamilyMark } from '../components/WordFamilyMark.jsx'
+import { reviewTrendForEntry } from '../lib/reviewHistory.js'
 import { Button } from '../components/ui.jsx'
 import { ArrowRight } from '../components/Icons.jsx'
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
@@ -462,6 +463,10 @@ export function VocabStudyScreen() {
             </button>
           )}
         />
+        {/* 最後の答えが「まだ」「不正解」の語は、開いた裏に下の級の土台の語を添える（2026-12-15）。 */}
+        {flipped && reviewTrendForEntry(entry).latest === 0 && (
+          <LowerLevelFamilyNote word={word} className="mt-3" />
+        )}
       </CardSwipeRegion>
 
       {/* フッター操作。意味を開いたかに関わらず「まだ／覚えた」だけを置く。

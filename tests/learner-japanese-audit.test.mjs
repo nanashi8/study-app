@@ -348,7 +348,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-14-five-word-sentences.json）。
   // 2026-12-15、ミュートの欄の4種類の名前と説明・「すべて消す」「すべて鳴らす」・「音の切り替え」の文言で 19649（ボタンの名前
   // 「音を消す」「音を出す」は外した。requests/2026-12-15-sound-effects.json）。
-  assert.equal(result.learnerJapaneseEntries, 19649)
+  // 2026-12-15、まちがえた語の答え合わせに添える下の級の土台の語の欄（見出し「下の級の土台の語」と、印の「土台の語」）で 19650
+  // （requests/2026-12-15-lower-level-family-first.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -411,7 +413,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-13、上部バーのミュートのボタンの名前（「音を消す」「音を出す」）で、重なりなしが 14420（requests/2026-12-13-speech-mute.json）。
   // 2026-12-14、5語を含む短い英文の問題の部品の文言と仕組みの止め文で、重なりなしが 14435（requests/2026-12-14-five-word-sentences.json）。
   // 2026-12-15、ミュートの欄の種類の名前と説明などで、重なりなしが 14446（requests/2026-12-15-sound-effects.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14446)
+  // 2026-12-15、下の級の土台の語の欄の文言で、重なりなしが 14447（requests/2026-12-15-lower-level-family-first.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14447)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -670,7 +673,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // （requests/2026-12-15-hard-meaning-words.json）。
     + 172
     // 2026-12-15、ミュートの欄の種類の名前と説明・効果音の部品の止め文などで +12（requests/2026-12-15-sound-effects.json）。
-    + 12)
+    + 12
+    // 2026-12-15、下の級の土台の語の欄と印の文言で +1（requests/2026-12-15-lower-level-family-first.json）。
+    + 1)
   assert.equal(result.issues.length, 0)
 })
 

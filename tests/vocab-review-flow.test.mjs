@@ -400,7 +400,8 @@ test('全級の暗記は復習中→未学習を先に出し、今日の候補�
     assert.deepEqual(ordered.slice(0, 2), [reviewing.id, unlearned.id], `英検${level.label}は復習中→未学習の順`)
     assert.equal(ordered.length, materialSize, `英検${level.label}は今日の候補のあとに定着語を続けて出せる`)
     assert.deepEqual(
-      buildDeck(source, { srs, size: 2, purpose: 'study', now, day }).map((word) => word.id),
+      // 範囲の語の並びだけを見る（まちがえた語の前に付ける下の級の語は tests/lower-level-family-first.test.mjs）。
+      buildDeck(source, { srs, size: 2, purpose: 'study', now, day, followFamilies: false }).map((word) => word.id),
       [reviewing.id, unlearned.id],
       `英検${level.label}は今日の候補で足りる回に定着語を混ぜない`,
     )

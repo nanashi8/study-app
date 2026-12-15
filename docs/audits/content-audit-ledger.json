@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-14T22:57:06.211Z",
+  "auditedAt": "2026-12-15T01:53:32.843Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "6e5068d2729f5cc5cafaf2e3765bdf54152cc3f345b66165446e99efe2845a16",
+    "sha256": "aa7e32afeb6ad25928e271ec6ebd2d33100fae2b34b823be2775923c450b3087",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -426,6 +426,7 @@
       "tests/lookalike-kind-guide.test.mjs",
       "tests/lookalike-origins.test.mjs",
       "tests/lookalike-title-derived.test.mjs",
+      "tests/lower-level-family-first.test.mjs",
       "tests/mac-storage-2026-10-25.test.mjs",
       "tests/material-sources.test.mjs",
       "tests/math-calc-drill-screen.test.mjs",

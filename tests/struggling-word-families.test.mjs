@@ -1,4 +1,5 @@
 // 英単語の苦手の語のすぐあとに、同じ級・ほかの級の派生語（word-forms.js のまとまり）を全部続ける（2026-12-12 の依頼）。
+// 2026-12-15 から、下の級の語は苦手の語のすぐ前に出す（tests/lower-level-family-first.test.mjs）。
 // word-forms.js の全まとまりの全語を1語ずつ苦手にして、級の回（暗記・テスト）を組んで確かめる。
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -15,6 +16,7 @@ import {
 import { STUDY_ORDER_STAGE, studyOrderKey } from '../src/lib/studyOrder.js'
 import {
   countRangeCards,
+  lowerLevelFamilyIds,
   wordFamilyMarkLabel,
   wordFamilyMemberIds,
 } from '../src/lib/wordFamilyFollow.js'
@@ -56,7 +58,14 @@ function checkFamilies(deck, headId, source, size) {
   assert.equal(new Set(ids).size, ids.length, `${headId}: 同じ語を重ねて出した`)
   const at = ids.indexOf(headId)
   assert.ok(at >= 0, `${headId}: 苦手の語が回にない`)
-  const members = wordFamilyMemberIds(headId)
+  const lower = lowerLevelFamilyIds(headId)
+  const members = wordFamilyMemberIds(headId).filter((id) => !lower.includes(id))
+  const leading = deck.slice(at - lower.length, at)
+  assert.deepEqual(
+    leading.map((item) => item.id).sort(),
+    [...lower].sort(),
+    `${headId}: 下の級の語がすぐ前にない`,
+  )
   const following = deck.slice(at + 1, at + 1 + members.length)
   assert.deepEqual(
     following.map((item) => item.id).sort(),
@@ -64,7 +73,7 @@ function checkFamilies(deck, headId, source, size) {
     `${headId}: 派生語がすぐあとに続いていない`,
   )
   const range = rangeIds(source)
-  for (const item of following) {
+  for (const item of [...leading, ...following]) {
     assert.equal(item.familyOf?.id, headId, `${headId}→${item.id}: 印の元の語`)
     assert.equal(item.familyOf.levelId, range.has(item.id) ? null : WORDS_BY_ID[item.id].level, `${headId}→${item.id}: 印の級`)
   }
@@ -116,15 +125,12 @@ test('分野・品詞・全語の回と、出題バランスを手で指定し�
   }
 })
 
-test('一覧で選んだ語・単語帳・今日の復習・先取り復習・語根の回と、数えるときは派生語を足さない', () => {
+test('一覧で並びを選んだ回・自作単語の回と、数えるときは派生語を足さない（単語帳・復習・語根の回は 12-15 から足す）', () => {
   const head = 'ability'
   const srs = { [head]: STRUGGLING }
   const sources = [
     { type: 'deck', ids: [head, 'apple'], preserveOrder: true },
-    { type: 'deck', ids: [head, 'apple'] },
-    { type: 'due' },
-    { type: 'review' },
-    { type: 'root', rootId: 'cap' },
+    { type: 'custom', words: [{ ...WORDS_BY_ID[head] }] },
   ]
   for (const source of sources) {
     const deck = buildDeck(source, { srs, size: SIZE, now: NOW, day: DAY })

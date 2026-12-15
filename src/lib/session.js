@@ -16,6 +16,7 @@ import { LEVELS } from '../data/levels.js'
 import { LEVEL_ORDER, enemyLevelIndex, clampPos } from './adaptive.js'
 import { todayIndex } from '../store/useStore.js'
 import { hasVocabularyReviewEvidence, vocabularyReviewMetrics } from './vocabScheduler.js'
+import { reviewTrendForEntry } from './reviewHistory.js'
 import {
   STUDY_ORDER_STAGE,
   compareStudyOrderKeys,
@@ -541,13 +542,18 @@ export function buildDeck(
   // その割合で「復習」と「未修」の枠を組む（manualVocabMixShares）。並びを選んで始めた回は上で返している。
   // size が 0（数えるとき・全部を選んだとき）も、同じ割合で出せる語をすべて並べる。
   // 何度もまちがえている語は、未修の語と混ぜる前に、いちばん先へまとめて出す（composeStudyMix）。
-  // 級・分野・品詞・全語の回は、苦手の語のすぐあとに、同じ級・ほかの級の派生語（word-forms.js のまとまり）を
-  // 定着していても全部続ける（wordFamilyFollow.js）。数えるとき（size が 0）は付けない。派生語は枚数に足す。
+  // 苦手の語のすぐあとに、同じ級・ほかの級の派生語（word-forms.js のまとまり）を定着していても全部続ける（2026-12-12）。
+  // 最後の答えが「まだ」「不正解」の語は、下の級の語（feasibility なら feasible）を全部すぐ前に出す（2026-12-15）。
+  // 一覧で並びを選んだ回（上で返している）・自作単語・数えるとき（size が 0）は付けない。付けた語は枚数に足す。
   const withFamilies = (deck) => (
-    followFamilies && size && isAutomaticVocabularySource(source)
+    followFamilies && size && source.type !== 'custom'
       ? attachStrugglingFamilies(deck, {
         isStruggling: (word) => keys.get(word.id)?.stage === STUDY_ORDER_STAGE.struggling,
-        rangeIds: new Set(wordsForSource(source).map((word) => word.id)),
+        isMissed: (word) => keys.has(word.id) && reviewTrendForEntry(srs[word.id]).latest === 0,
+        // 今日の復習・先取り復習は、記録で選んだ語が範囲（全語から選ぶので、辞書全体を範囲にしない）。
+        rangeIds: new Set(
+          (source.type === 'due' || source.type === 'review' ? stock : wordsForSource(source)).map((word) => word.id),
+        ),
       })
       : deck
   )
@@ -557,7 +563,7 @@ export function buildDeck(
     })
     return withFamilies(composeStudyMix(shares, isStruggling))
   }
-  if (!isAutomaticVocabularySource(source)) return size ? pool.slice(0, size) : pool
+  if (!isAutomaticVocabularySource(source)) return size ? withFamilies(pool.slice(0, size)) : pool
 
   // 自動のときは「今日の候補」（出題順の0〜2段：苦手・復習・未学習／未回答）から組み、苦手の語をいちばん先に出す。
   // 今日1回「まだ」「不正解」になった語、定着の確認、復習日前の語は、今日の候補があるうちは暗記にもテストにも混ぜない。
