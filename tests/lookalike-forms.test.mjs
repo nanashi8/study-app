@@ -25,13 +25,14 @@ import {
   readLookalikeFormsSurvey,
 } from '../scripts/checks/lookalike-forms.mjs'
 import { lookalikeVerdicts, storyClaimConflicts } from '../scripts/checks/lookalike-origins.mjs'
+import { lookalikeOriginGroups, lookalikeSectionsForWord } from '../src/lib/lookalikeOrigins.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
 const h = React.createElement
 const count = (html, attribute) => html.split(attribute).length - 1
-// 画面ではじめに見せる行の数（src/components/LookalikeOrigins.jsx の ROW_LIMIT）。
-const ROW_LIMIT = 4
+// 段ごとにはじめに見せる語の数（src/components/LookalikeOrigins.jsx の WORD_LIMIT）。
+const WORD_LIMIT = 5
 
 let vite
 let parts
@@ -103,13 +104,13 @@ test('contemporary・contempt・contemplate：3語とその形の画面で、元
   // 3画面（辞書ページ・暗記カードの裏・テストの答え）が出す「語の成り立ち」の欄。
   for (const id of contemp) {
     const html = blockHtml(id)
-    assert.ok(html.includes('data-lookalike-form-section="contemp"'), id)
+    assert.ok(html.includes(`data-lookalike-word="${id}"`), id)
     assert.ok(html.includes('見分け方'), id)
     for (const other of contemp.filter((x) => x !== id)) assert.ok(html.includes(`>${getWord(other).word}<`), `${id} の画面に ${other}`)
   }
   for (const id of ['tempt', 'temptation', 'tempting', 'attempt']) {
     const html = blockHtml(id)
-    assert.ok(html.includes('data-lookalike-form-section="tempt"'), id)
+    assert.ok(html.includes('data-lookalike-word-card="contempt"'), id)
     // 解説の文の英単語はリンクの部品で描き、意味を添えることがあるので、タグを外した文で確かめる。
     assert.match(html.replace(/<[^>]+>/gu, ''), /con＋tempt(?:（[^）]*）)? ではない/u, id)
     assert.ok(html.includes('>contempt<'), id)
@@ -117,7 +118,7 @@ test('contemporary・contempt・contemplate：3語とその形の画面で、元
   assert.match(blockHtml('contempt').replace(/<[^>]+>/gu, ''), /con＋tempt(?:（[^）]*）)? ではない/u)
   // テストの答え合わせでは見出しだけにしておき、押すと開く。
   const folded = blockHtml('contempt', { lookalikeCollapsed: true })
-  assert.ok(folded.includes('派生語等確認') && !folded.includes('data-lookalike-form-row='))
+  assert.ok(folded.includes('語源解説') && !folded.includes('data-lookalike-word-card='))
 })
 
 test('形が似た組：全見出し語 8,929語から3つの決まりで拾う 5,000組の全件を読み、まとまりに載せたか、載せない理由を書いた', () => {
@@ -198,18 +199,22 @@ test('単語の画面：まとまりに入る 1,666語の辞書ページ・暗�
       const kinds = section.rows.map((row) => order[row.kind])
       assert.deepEqual(kinds, [...kinds].sort((a, b) => a - b), `${id} ${section.form}: 近い順`)
     }
+    // まとまりの行の語は、語源解説の「同じ語源の語」「違う語源の語」の段に箱で並ぶ（段ごとにはじめは5語）。
     const html = renderToStaticMarkup(h(parts.LookalikeWordSection, { word, onWord: () => {} }))
-    assert.equal(count(html, 'data-lookalike-form-section='), sections.length, `${id}: まとまりの数`)
-    const rows = sections.reduce((sum, section) => sum + Math.min(section.rows.length, ROW_LIMIT), 0)
-    assert.equal(count(html, 'data-lookalike-form-row='), rows, `${id}: 行の数`)
+    const all = [...lookalikeSectionsForWord(word), ...lookalikeFormSectionsForWord(word)]
+    const groups = lookalikeOriginGroups(all.flatMap((section) => section.rows), { extraSame: all.flatMap((section) => section.siblings ?? []), exclude: [id] })
+    assert.equal(count(html, 'data-lookalike-word-card='), groups.reduce((sum, group) => sum + Math.min(group.words.length, WORD_LIMIT), 0), `${id}: 箱の数`)
+    for (const section of sections) {
+      for (const row of section.rows) for (const other of row.words) assert.ok(groups.some((group) => group.words.some((w) => w.id === other.id)), `${id}: ${other.id} が段にない`)
+    }
     // テストの答え合わせでは見出しだけにしておき、押すと開く。
     const folded = renderToStaticMarkup(h(parts.LookalikeWordSection, { word, collapsible: true }))
-    assert.ok(folded.includes('派生語等確認') && !folded.includes('data-lookalike-form-row='), `${id}: 畳んだ欄`)
+    assert.ok(folded.includes('語源解説') && !folded.includes('data-lookalike-word-card='), `${id}: 畳んだ欄`)
   }
   assert.equal(sectionCount, lookalikeForms.reduce((sum, entry) => sum + entry.ids.length, 0))
   assert.equal(sectionCount, 1697, 'まとまりの欄の数（2つ以上のまとまりに入る語がある）')
   // 語は品詞・単語・意味のカードで、押すとその語へ移れる（カードはボタン）。
-  const html = renderToStaticMarkup(h(parts.LookalikeWordSection, { word: getWord('temple'), onWord: () => {} }))
+  const html = renderToStaticMarkup(h(parts.LookalikeWordSection, { word: getWord('attempt'), onWord: () => {} }))
   assert.match(html, /<button type="button"[^>]*data-lookalike-word-card="tempt">[\s\S]*?>動<[\s\S]*?>tempt<[\s\S]*?>誘惑する</)
   // 似て見える部分だけが同じ由来の語（over- の語どうし）は同じ由来の語として並べず、つながりも決めない。
   const overseas = lookalikeFormSectionsForWord(getWord('overseas')).find((section) => section.form === 'over')

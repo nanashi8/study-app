@@ -1,7 +1,10 @@
 // つづりが似た語は語源がつながっているのか（src/data/lookalike-origins.js）を、画面と確認スクリプトのために引く。
 // - 語根カードの似た語の母集団の決め方（どのカード・どの形・どの語を比べるか）もここに置き、
 //   scripts/checks/lookalike-origins.mjs と画面で同じ決まりを使う。
-import { ETYMOLOGY_PACKS, getWord } from '../data/vocab.js'
+import { LOOKALIKE_WORD_ORIGINS } from '../data/lookalike-word-origins.js'
+import { LOOKALIKE_PAIR_DIFFERENCES } from '../data/lookalike-pair-differences.js'
+import { LOOKALIKE_WORD_GISTS } from '../data/lookalike-word-gists.js'
+import { ETYMOLOGY_PACKS, etymologyStoryForWord, getWord } from '../data/vocab.js'
 import { WORD_FORM_GROUPS } from '../data/word-forms.js'
 import {
   CONFUSABLE_ORIGINS,
@@ -162,7 +165,73 @@ const KIND_ORDER = { same: 0, distant: 1, unclear: 2, unrelated: 3 }
 const byKind = (a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]
 const wordsOf = (ids) => ids.map((id) => getWord(id)).filter(Boolean)
 
-export const lookalikeKindLabel = (kind) => LOOKALIKE_KINDS[kind] ?? ''
+// 画面に出す印の名前。遠い親戚（さかのぼると同じ古い語根）も同じ語源の一つなので「同じ語源」と出す。
+const DISPLAY_KIND_LABELS = { distant: '同じ語源', unrelated: '違う語源' }
+export const lookalikeKindLabel = (kind) => DISPLAY_KIND_LABELS[kind] ?? LOOKALIKE_KINDS[kind] ?? ''
+
+/** 語源解説で語ごとに添える短い語源。書いていない語は空。 */
+/**
+ * 語源解説に出す語の語源の1行。手で短く書いた語（lookalike-word-origins.js）はそれを、
+ * ほかは単語カードに出す確認済みの語源の本文（etymologyStoryForWord）を出す。
+ */
+export function lookalikeWordOrigin(id) {
+  if (LOOKALIKE_WORD_ORIGINS[id]) return LOOKALIKE_WORD_ORIGINS[id]
+  const word = getWord(id)
+  return (word && etymologyStoryForWord(word)?.note) || ''
+}
+/** 語の「何をする・何を言う語か」の一言（lookalike-word-gists.js）。 */
+export const lookalikeWordGist = (id) => LOOKALIKE_WORD_GISTS[id] ?? ''
+
+/**
+ * 語源解説の箱の「何がどう違うか」。baseKey は見ている語の id（語源カードは 'root:語根の id'）。
+ * 組ごとに手で書いた対比の文（lookalike-pair-differences.js）があればそれを、なければ2語の一言を並べて文にする。
+ */
+export function lookalikePairDifference(baseKey, id) {
+  const pairKey = String(baseKey).startsWith('root:') ? `${baseKey}|${id}` : [baseKey, id].sort().join('|')
+  if (LOOKALIKE_PAIR_DIFFERENCES[pairKey]) return LOOKALIKE_PAIR_DIFFERENCES[pairKey]
+  const partner = getWord(id)
+  const partnerGist = lookalikeWordGist(id)
+  if (!partner || !partnerGist) return ''
+  if (String(baseKey).startsWith('root:')) {
+    const card = ETYMOLOGY_PACKS.find((pack) => pack.rootId === String(baseKey).slice(5))
+    if (!card) return ''
+    return `語根 ${card.rootForm} の語は「${card.rootMeaning}」を表す。${partner.word} は${partnerGist}。`
+  }
+  const base = getWord(baseKey)
+  const baseGist = lookalikeWordGist(baseKey)
+  if (!base || !baseGist) return ''
+  return `${base.word} は${baseGist}。${partner.word} は${partnerGist}。`
+}
+
+// 語源解説の段。同じ語源（遠い親戚を含む）・違う語源・はっきりしない。
+const GROUP_OF_KIND = { same: 'same', distant: 'same', unrelated: 'different', unclear: 'unclear' }
+export const ORIGIN_GROUP_TITLES = Object.freeze({ same: '同じ語源の語', different: '違う語源の語', unclear: '語源のつながりがはっきりしない語' })
+
+/**
+ * 似た語の行を、語源解説の段ごとの語の並びにまとめる。同じ語を2度並べない。
+ * extraSame は同じまとまりの語（humane に対する human）で、同じ語源の段の先頭に入れる。
+ * [{ group, title, words: [語] }]
+ */
+export function lookalikeOriginGroups(rows, { extraSame = [], exclude = [] } = {}) {
+  const seen = new Set(exclude)
+  const groups = { same: [], different: [], unclear: [] }
+  const add = (group, word) => {
+    if (!word?.id || seen.has(word.id)) return
+    seen.add(word.id)
+    groups[group].push(word)
+  }
+  for (const word of extraSame) add('same', word)
+  for (const row of rows) for (const word of row.words) add(GROUP_OF_KIND[row.kind], word)
+  return Object.entries(groups)
+    .filter(([, words]) => words.length)
+    .map(([group, words]) => ({ group, title: ORIGIN_GROUP_TITLES[group], words }))
+}
+
+/** 語源カードの画面で比べる相手の名前（語根 hum）。 */
+export function lookalikeCardBase(rootId) {
+  const card = CARDS_BY_ROOT.get(rootId)
+  return card ? `語根 ${String(card.rootForm).split('/')[0].trim()}` : ''
+}
 
 /**
  * 語根カードの似た語の欄（カードの画面用）。カードの語根とのつながりの近い順に、まとまりを並べる。
@@ -182,7 +251,7 @@ const cardNamedNotes = (card) => {
 }
 
 /**
- * 単語の画面に出す「派生語等確認」。語が出てくるカードごとに1つの欄を返す。
+ * 単語の画面に出す「語源解説」の元の欄。語が出てくるカードごとに1つの欄を返す。
  * - カードの語（とその形のまとまり）: カードの似た語のまとまりを、カードの語根とのつながりで並べる。
  *   語根の形がつづりに見えない語（ag のカードの mitigate）には、この欄を出さない。
  * - 似た語: まずカードの語とのつながり（その語のまとまりの説明）、続けて同じカードのほかの似た語とのつながり。

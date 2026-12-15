@@ -168,7 +168,7 @@ test('辞書ページに16欄すべてが出る', async () => {
   for (const [key, value] of Object.entries(SHOWN)) assert.ok(text.includes(value), `辞書ページの ${key}：${value}`)
   assert.ok(text.includes('形'), '品詞')
   // 辞書ページのカードは暗記カードと同じ部品（WordStudyCard）。例文は暗記カードと同じく見出しを付けない（本文は SHOWN で確かめる）。
-  for (const heading of ['使い方・使い分け', '派生語', 'ほかの意味', '意味が同じ・近い語', '意味が反対・対照の語', 'つづりが似ていて間違えやすい語', 'カードに書いた熟語・構文', '語の成り立ち']) {
+  for (const heading of ['使い方・使い分け', '派生語', 'ほかの意味', '意味が同じ・近い語', '意味が反対・対照の語', '混同注意（つづり）', 'カードに書いた熟語・構文', '語の成り立ち']) {
     assert.ok(text.includes(heading), `辞書ページの欄の見出し：${heading}`)
   }
   await ui.checkWidth('英単語のカードの辞書ページ')

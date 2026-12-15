@@ -374,7 +374,7 @@ export function ConfusableSection({ word, items, onWord, showPhonetic = true }) 
   if (!items.length) return null
   return (
     <div data-word-confusables>
-      <SectionTitle className="text-rose-500">つづりが似ていて間違えやすい語</SectionTitle>
+      <SectionTitle className="text-rose-500">混同注意（つづり）</SectionTitle>
       <p className="-mt-1 text-[11px] font-bold text-ink/45">{'色つきの文字が '}<span data-explain-kind="self">{word.word}</span>{' とちがう所'}</p>
       <ul className="divide-y divide-rose-50" data-speech-group>
         {items.map((item) => {
@@ -407,7 +407,7 @@ export function ConfusableSection({ word, items, onWord, showPhonetic = true }) 
             </>
           )
           return (
-            <li key={item.word.id ?? item.word.word} className="py-2">
+            <li key={item.word.id ?? item.word.word} className="py-1">
               <div className="flex items-center gap-2">
                 <RowSpeakButton text={item.word.word} />
                 {canOpen ? (
@@ -430,7 +430,7 @@ export function ConfusableSection({ word, items, onWord, showPhonetic = true }) 
                   )}
                   <UsageNote text={item.usageNote} />
                   {/* 2語の語源がつながっているか（同じ語源・遠い親戚・別の語源・はっきりしない）。 */}
-                  <OriginNote origin={item.origin} />
+                  <OriginNote origin={item.origin} rowId={item.word.id} />
                   <UsageGuideLink text={item.word.word} wordId={item.word.id ?? null} />
                 </div>
               )}
