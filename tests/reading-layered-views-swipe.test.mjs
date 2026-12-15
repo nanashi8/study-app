@@ -121,7 +121,10 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
       await first.click()
       await page.getByRole('button', { name: '意味を閉じる' }).click()
       assert.equal(await page.locator('[data-reading-word-card]').count(), 0)
-      // 段を移ると開いた意味は閉じる（下の払う確かめで③へ移る）。
+      // 払って段を移り、②へ戻っても、開いた語の下線と意味は残る（requests/2026-12-15-article-not-gloss-swipe.json。
+      // 2026-12-15 利用者：画面をスワイプして戻ると下線の表示状態がリセットされてしまう）。
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 1, `${name}：カードを閉じても語の意味は残る`)
+      const keptGloss = (await page.locator('[data-reading-word-gloss]').first().textContent()).trim()
 
       const seen = []
       for (let i = 0; i < 4; i += 1) {
@@ -143,6 +146,13 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
       }
       assert.deepEqual(back, ['japanese', 'svoc', 'literal', 'words'], `${name}：左から右へ払う`)
       assert.equal(await page.locator('[data-reading-step-tab][aria-selected="true"]').first().getAttribute('data-reading-step-tab'), 'words')
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 1, `${name}：払って戻っても開いた語の意味が残る`)
+      assert.equal((await page.locator('[data-reading-word-gloss]').first().textContent()).trim(), keptGloss)
+      assert.equal(await first.getAttribute('aria-expanded'), 'true', `${name}：払って戻っても押した語は開いたまま`)
+      // 払った直後の click は、払う部品が開閉を動かさないように止める（useHorizontalSwipe の CLICK_SUPPRESS_MS）。過ぎてから押す。
+      await page.waitForTimeout(600)
+      await first.click()
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0, `${name}：もう一度押すと閉じる（払ったあと）`)
     }
 
     // 熟語の中の語を押すと、熟語の意味だけを出す（受験長文の carry out）。
@@ -218,6 +228,23 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     await relative.scrollIntoViewIfNeeded()
     await relative.click()
     assert.equal((await relative.locator('[data-reading-word-gloss]').textContent()).trim(), '関代')
+    await relative.click()
+    // 冠詞は名詞まで（形容詞も入れて）曲線でつなぎ「不冠・定冠 名詞のまとまりの訳」、be と not と本動詞もつなぐ
+    // （requests/2026-12-15-article-not-gloss-swipe.json。全件は tests/reading-role-labels.test.mjs）。
+    const article = page.locator('[data-reading-sentence="14"] [data-reading-word]').nth(0)
+    await article.scrollIntoViewIfNeeded()
+    await article.click()
+    const articleGroup = page.locator('[data-reading-phrase-group]')
+    assert.equal(await articleGroup.count(), 1)
+    assert.deepEqual((await articleGroup.locator('[data-reading-phrase-word]').allTextContents()).map((text) => text.trim()), ['The', 'ethical', 'difficulty'])
+    assert.equal((await articleGroup.locator('[data-reading-word-gloss]').textContent()).trim(), '定冠 倫理的な困難')
+    await article.click()
+    const are = page.locator('[data-reading-sentence="14"] [data-reading-word]').nth(11)
+    await are.click()
+    const notGroup = page.locator('[data-reading-phrase-group]')
+    assert.deepEqual((await notGroup.locator('[data-reading-phrase-word]').allTextContents()).map((text) => text.trim()), ['are', 'not', 'separated'])
+    assert.match((await notGroup.locator('[data-reading-word-gloss]').textContent()).trim(), /^否受 /)
+    await are.click()
 
     // 間の語が多くて1行に収まらない熟語（not only … but also）は、まとまりの中で折り返し、段落の外へはみ出さない
     // （requests/2026-12-15-phrase-arc-thinner.json）。折り返しでは曲線を行の端へのばして次の行へ続ける。

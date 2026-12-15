@@ -9,20 +9,25 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { roleLabelProblems } from '../scripts/reading-role-labels.mjs'
 import { readingRoleAt } from '../src/data/reading-role-labels.js'
+import { contextGlossTexts } from '../scripts/reading-context-glosses.mjs'
+import { tokenize } from '../src/lib/text.js'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const { bySentence, problems } = roleLabelProblems()
 const items = [...bySentence.values()].flat()
-const LABELS = /^(?:仮)?(?:現完|過完|未完|完)?(?:進)?(?:受)?$|^(?:否|疑|強|否疑|仮|不|形主|形目|強構|非人|誘|関代|関副|接)$/u
+const sentenceWords = new Map()
+for (const text of contextGlossTexts()) for (const [i, sentence] of text.sentences.entries()) sentenceWords.set(`${text.id}\t${i + 1}`, tokenize(sentence.text).filter((token) => token.word).map((token) => token.word))
+const LABELS = /^(?:否)?(?:仮)?(?:現完|過完|未完|完)?(?:進)?(?:受)?$|^(?:否|疑|強|否疑|仮|不|形主|形目|強構|非人|誘|関代|関副|接|不冠|定冠)$/u
 
 test('全件で印が決まっていて、表と台帳が今の本文・文脈の意味と合う', () => {
   assert.deepEqual(problems, [])
   const counts = {}
   for (const item of items) counts[item.label] = (counts[item.label] ?? 0) + 1
-  // 2026-12-15 の数（本文・台帳を変えたら数え直して理由を書く）。
+  // 2026-12-15 の数（本文・台帳を変えたら数え直して理由を書く）。不冠・定冠は同じ日の依頼（requests/2026-12-15-article-not-gloss-swipe.json）で足した。
   assert.deepEqual(counts, {
-    不: 471, 受: 429, 関代: 323, 接: 275, 現完: 144, 進: 112, 否: 95, 過完: 67, 誘: 61, 形主: 40, 関副: 31, 疑: 23, 現完受: 18,
-    形目: 12, 完: 11, 非人: 10, 進受: 8, 過完受: 6, 強: 4, 現完進: 4, 強構: 3, 否疑: 2, 仮: 1, 過完進: 1, 仮過完: 1,
+    定冠: 2406, 不冠: 1694, 不: 471, 受: 414, 関代: 323, 接: 275, 現完: 138, 進: 107, 否: 96, 誘: 61, 過完: 60, 形主: 40, 関副: 31,
+    疑: 23, 現完受: 15, 否受: 14, 形目: 12, 完: 11, 非人: 10, 進受: 8, 否過完: 7, 否現完: 6, 過完受: 6, 否進: 5, 強: 4, 現完進: 4,
+    否現完受: 3, 強構: 3, 否疑: 2, 仮: 1, 過完進: 1, 仮過完: 1,
   })
 })
 
@@ -31,6 +36,7 @@ test('印は決めた名前だけで、be・have・do のまとまりは「印 �
   for (const item of items) {
     if (!item.label || !LABELS.test(item.label)) bad.push(`名前 ${item.label}`)
     if (item.kind === 'chain' && item.main >= 0 && !new RegExp(`^${item.label} \\S`).test(item.gloss)) bad.push(`まとまり ${item.gloss}`)
+    if (item.kind === 'article' && !new RegExp(`^${item.label} \\S`).test(item.gloss)) bad.push(`冠詞 ${item.gloss}`)
     if (item.kind === 'single' && item.main < 0 && !item.meaning && item.gloss !== item.label) bad.push(`1語 ${item.gloss}`)
     if (/[／;；。]|beの過去分詞|三人称|haveの/.test(item.gloss)) bad.push(`意味 ${item.gloss}`)
   }
@@ -45,4 +51,29 @@ test('画面は表からまとまりを引き、押した語が印のまとま�
   const component = read('src/components/LayeredReadingText.jsx')
   assert.match(component, /const role = readingRoleAt\(contextId, index, wordIndex\)/)
   assert.match(component, /\? \{ indices: role\.indices, gloss: role\.gloss, phrase: role\.indices\.length > 1 \}/)
+})
+
+// 2026-12-15 利用者：冠詞と名詞のセットも、冠詞の役割を印として表示して、不定冠詞とか。和訳に沿った訳を添えられるかな？
+// doとnotとrunをつながないと（確認への答え：不冠・定冠／冠詞から名詞まで／名詞のまとまりの訳）。
+test('冠詞は名詞までのまとまりで「不冠・定冠 まとまりの訳」になり、not・never は be・have・do のまとまりに入る', () => {
+  const article = items.filter((item) => item.kind === 'article')
+  assert.equal(article.length, 4100) // 定冠 2406・不冠 1694
+  assert.ok(article.every((item) => item.indices.length >= 2 && /^(?:不冠|定冠) \S/.test(item.gloss)), '冠詞だけのまとまりがある')
+  assert.ok(!article.some((item) => /[^も]の$/u.test(item.gloss)), '「の」で終わる訳（名詞のない訳）がある')
+  const bad = []
+  for (const [key, list] of bySentence) {
+    const words = sentenceWords.get(key)
+    for (const item of list) {
+      if (item.kind !== 'chain' || item.indices.length < 2) continue
+      const from = Math.min(...item.indices), to = Math.max(...item.indices)
+      for (let i = from; i <= to; i += 1) if (/^(?:not|never)$/i.test(words[i]) && !item.indices.includes(i)) bad.push(`${key} ${i}`)
+      if (item.indices.some((i) => /^(?:not|never)$/i.test(words[i])) && !item.label.includes('否')) bad.push(`${key} 否がない ${item.gloss}`)
+    }
+  }
+  assert.deepEqual(bad, [], 'be・have・do と本動詞のあいだの not・never がまとまりに入っていない')
+  // 例：p_2_quiet_technology 20文目 a design は「不冠 設計」、改善する は文脈の意味の表（tests/reading-context-gloss.test.mjs）。
+  const found = readingRoleAt('p_2_quiet_technology', 19, 7)
+  assert.deepEqual(found?.gloss, '不冠 設計')
+  const read = readFileSync(new URL('../scripts/reading-role-labels.mjs', import.meta.url), 'utf8')
+  assert.match(read, /not|never/)
 })

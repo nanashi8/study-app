@@ -1,0 +1,58 @@
+{
+  "id": "2026-12-15-article-not-gloss-swipe",
+  "title": "長文の②語句の段：冠詞と名詞のまとまりに冠詞の働きの印と和訳に沿った訳、否定の not もまとまりに入れる、下線の下の意味を⑤和訳に合わせる、段を払って戻っても開いた意味を残す",
+  "asked": [
+    "冠詞と名詞のセットも、冠詞の役割を印として表示して、不定冠詞とか。和訳に沿った訳を添えられるかな？\ndoとnotとrunをつながないと\n和訳の中の意味と下線部の意味が異なるものがある。improveは和訳で改善するだが、下線の下はよくするとなっている\n画面をスワイプして戻ると下線の表示状態がリセットされてしまう。",
+    "（確認への答え）冠詞の印の名前＝不冠・定冠。まとめる範囲＝冠詞から名詞まで（間の形容詞にも下線）。添える訳＝名詞のまとまりの訳（不冠 長い期間）。"
+  ],
+  "sessions": [
+    "a6cf224e-0812-4d2c-94a2-3222ce68c400"
+  ],
+  "status": "open",
+  "decisions": [
+    "冠詞の印は a・an＝不冠、the＝定冠。冠詞から名詞まで（間の形容詞・数・副詞を含む）を曲線でまとめ、全部の語に下線を引き、下線の下は「不冠 長い期間」のように印と名詞のまとまりの訳。",
+    "not・never・n't も助動詞と本動詞のまとまりに入れ、下線を引く。",
+    "be・have の打ち消し（are not shared）は、印の前に否を付けて「否受 分ける」のようにする（do の打ち消しの「否」と同じ考え）。"
+  ],
+  "criteria": [
+    {
+      "id": "article-groups",
+      "text": "冠詞から名詞までが曲線でまとまり、下線の下に「不冠／定冠 名詞のまとまりの訳」が出る",
+      "population": "長文98本と英作文の問題文の a・an・the の全件（熟語の中の冠詞を除く）",
+      "check": "node --test tests/reading-role-labels.test.mjs",
+      "status": "done",
+      "progress": "冠詞のまとまり4,100件（定冠 2,406・不冠 1,694）に印と訳。名詞1語 2,618件は文脈の意味、2語以上 1,482件のうち⑤和訳から採れなかった637件と、採れたが切れていた・境目がずれていた約140件、名詞の訳が動詞・形容詞の形だった約80件を人が読んで台帳に書いた（scripts/data/reading-role-label-review.tsv の meaning・range）。名詞が熟語に入る所（a big difference の difference など）は熟語を優先し、冠詞と形容詞だけのまとまりにした。"
+    },
+    {
+      "id": "not-in-chain",
+      "text": "否定の not（n't を含む）が助動詞と本動詞のまとまりに入り、下線が引かれる（曲線の下をくぐるだけにしない）",
+      "population": "文法の働きの印のまとまりのうち not・never を間に含むもの全件",
+      "check": "node --test tests/reading-role-labels.test.mjs",
+      "status": "done",
+      "progress": "be・have・do と本動詞のあいだの not・never 全件がまとまりに入る（テストで全件）。be・have の打ち消し40件は印の前に否を付けた（否受 14・否過完 7・否現完 6・否進 5・否現完受 3 など）。"
+    },
+    {
+      "id": "gloss-follows-translation",
+      "text": "下線の下の意味が⑤和訳の訳し方と食い違わない（辞書の意味のうち⑤和訳に出ている意味があれば、それを出す）",
+      "population": "②語句の段で押せる語と熟語の当たり全46,151件",
+      "check": "node --test tests/reading-context-gloss.test.mjs",
+      "status": "done",
+      "progress": "46,151件のうち818件を⑤和訳の言い方にそろえた（improve＝改善する）。辞書の意味のうち1つだけが⑤和訳にそのまま出ていて、同じ文のほかの語の意味と重ならないときだけ。⑤和訳に辞書の意味が出ない語（意訳）はそのまま。"
+    },
+    {
+      "id": "keep-on-swipe",
+      "text": "段を払って②から③〜⑥へ移り、②へ戻っても、開いた下線と意味がそのまま残る",
+      "population": "②語句の段を持つ全5画面（受験長文・ロングリーディング・基礎長文・名作の英語・英作文の問題文）。画面では代表を開く",
+      "check": "node --test tests/reading-layered-views-swipe.test.mjs",
+      "status": "done",
+      "progress": "開いた意味を長文ごとに覚えるようにした（全5画面が同じ部品 LayeredReadingText）。画面テストは代表の4画面（受験長文・ロングリーディング・基礎長文・名作の英語）で、払って戻っても開いた語と意味が残ることを確かめた。"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

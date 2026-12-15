@@ -10,6 +10,7 @@
 //   node scripts/reading-role-labels.mjs            表 src/data/reading-role-labels.js を書き直す
 //   node scripts/reading-role-labels.mjs --check    表が今の決め方と合うかだけを確かめる
 //   node scripts/reading-role-labels.mjs --list <ファイル> [種類]   決めた結果を TSV で書き出す（読む用）
+// 否定の not・never は、助動詞と本動詞のまとまりに入れて下線を引く（requests/2026-12-15-article-not-gloss-swipe.json）。
 import { readFileSync, writeFileSync } from 'node:fs'
 import { tokenize } from '../src/lib/text.js'
 import { contextGlossTexts, buildContextGlosses } from './reading-context-glosses.mjs'
@@ -153,9 +154,13 @@ function auxChains(view) {
     } else continue
     if (main >= 0) {
       const mainPhrase = view.phraseOf[main]
-      const all = new Set([...indices, main, ...(mainPhrase?.indices ?? [])])
+      const negators = []
+      for (let at = head + 1; at < main; at += 1) if (['not', 'never'].includes(view.words[at])) negators.push(at)
+      const all = new Set([...indices, ...negators, main, ...(mainPhrase?.indices ?? [])])
       for (const at of all) used.add(at)
-      chains.push({ indices: [...all].sort((a, b) => a - b), label: labels.join(''), main })
+      // be・have の打ち消し（are not shared）は、働きの印の前に否を付ける（否受・否現完）。
+      const label = negators.length > 0 && !labels.some((name) => name.includes('否')) ? `否${labels.join('')}` : labels.join('')
+      chains.push({ indices: [...all].sort((a, b) => a - b), label, main })
     }
   }
   return chains
@@ -196,6 +201,91 @@ function singleLabels(view, chainWords) {
   return out
 }
 
+const NP_STOP = new Set(['of', 'in', 'on', 'at', 'to', 'for', 'with', 'by', 'from', 'about', 'into', 'over', 'under', 'through', 'between', 'among', 'during', 'without', 'against', 'after', 'before', 'since', 'until', 'like', 'as', 'than', 'and', 'or', 'but', 'so', 'because', 'if', 'when', 'while', 'although', 'though', 'that', 'which', 'who', 'whom', 'whose', 'where', 'what', 'not', 'there', 'a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'am', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'can', 'could', 'may', 'might', 'must', 'should', 'shall', 'it', 'they', 'he', 'she', 'we', 'you', 'i', 'them', 'him', 'her', 'us', 'me', 'this', 'these', 'those', 'how', 'why', 'whether', 'than', 'also', 'even', 'only', 'just', 'still', 'then', 'now', 'here', 'yet', 'up', 'down', 'out', 'off', 'away', 'back', 'around', 'across', 'along', 'per', 'via', 'toward', 'towards', 'within', 'beyond', 'behind', 'beside', 'near', 'upon', 'onto', 'unless', 'whereas', 'once', 'every', 'each', 'therefore', 'however', 'thus', 'hence', 'instead', 'meanwhile', 'indeed', 'perhaps', 'already', 'never', 'always', 'often', 'sometimes', 'usually', 'all', 'both', 'again', 'alone', 'further', 'itself', 'themselves', 'himself', 'herself', 'yourself', 'myself', 'ourselves', 'something', 'anything', 'nothing', 'everything', 'someone', 'anyone', 'everyone', 'nobody'])
+const NP_ADVERB = new Set(['very', 'most', 'more', 'less', 'least', 'so', 'too', 'quite', 'rather', 'fairly', 'really', 'extremely', 'highly', 'relatively', 'increasingly', 'surprisingly', 'particularly', 'especially', 'entirely', 'completely', 'truly', 'genuinely', 'slightly', 'much', 'far', 'well'])
+const attributive = (gloss) => /(?:い|な|の|た|だ|的|的な|ある|すぎる|一つの|新しい)$/u.test(String(gloss ?? '').replace(/[（）()〜]/g, '')) || /^\d/.test(gloss ?? '')
+const verbEnding = (gloss) => /(?:う|く|ぐ|す|つ|ぬ|ぶ|む|る)$/u.test(String(gloss ?? '').replace(/[（）()〜]/g, '')) && !/(?:い|な|の)$/u.test(String(gloss ?? ''))
+const nounGloss = (text) => String(text ?? '').replace(/^〜/, '').replace(/〜$/, '').replace(/（[^）]*）/g, '')
+const nounLike = (gloss) => !attributive(gloss) && !verbEnding(gloss) && !/(?:た|だ|に|く)$/u.test(String(gloss ?? ''))
+// 名詞のまとまりの訳：各語の意味（の頭の部分）が③直訳・⑤和訳の中にまとまって出ていれば、その部分（学校全体・長い期間）を採る。
+function phraseInTranslation(parts, view, indices) {
+  const keys = parts.map((part) => {
+    const plain = part.replace(/(?:の|な)$/u, '')
+    return plain.match(/^[\u3400-\u9fff々ァ-ヴー]+/u)?.[0] ?? plain.slice(0, 3)
+  }).filter((key) => key.length >= 1)
+  if (keys.length !== parts.length) return null
+  const units = [...new Set(indices.map((at) => view.unitJaOf[at]).filter(Boolean))]
+  for (const ja of [units.join(''), view.ja]) {
+    const spans = keys.map((key) => {
+      const at = ja.indexOf(key)
+      return at < 0 ? null : [at, at + key.length]
+    })
+    if (spans.some((span) => !span)) continue
+    const start = Math.min(...spans.map((span) => span[0]))
+    let end = Math.max(...spans.map((span) => span[1]))
+    // いちばん後ろの語は、その語の意味の全体（調べ・問い・お祭り）が和訳に続いていれば、そこまで取る。なければ漢字・カタカナの続き。
+    const lastIndex = spans.findIndex((span) => span[1] === end)
+    const full = parts[lastIndex].replace(/(?:の|な)$/u, '')
+    const fullAt = ja.indexOf(full, spans[lastIndex][0] - 2)
+    if (fullAt >= 0 && fullAt <= spans[lastIndex][0]) end = Math.max(end, fullAt + full.length)
+    else while (end < ja.length && /[ァ-ヴー\u3400-\u9fff々]/u.test(ja[end])) end += 1
+    const text = ja.slice(start, end)
+    if (text.length <= keys.join('').length + 8) return text
+  }
+  return null
+}
+
+/**
+ * 冠詞から名詞までのまとまり（requests/2026-12-15-article-not-gloss-swipe.json）。a・an＝不冠、the＝定冠。
+ * 冠詞のあとの語を、句読点・前置詞・接続詞・動詞の前まで読み、形容詞らしい語（意味がい・な・の…で終わる）は続け、
+ * 名詞らしい語は次も名詞らしければ続ける（複合名詞）。下線の下は「印 各語の文脈の意味をつないだ名詞のまとまりの訳」。
+ */
+function articleGroups(view, taken) {
+  const out = []
+  for (const [at, word] of view.words.entries()) {
+    if (!['a', 'an', 'the'].includes(word) || view.phraseOf[at] || taken.has(at)) continue
+    const indices = [at]
+    const parts = []
+    let j = at + 1
+    while (j < view.words.length) {
+      const w = view.words[j]
+      if (NP_STOP.has(w) || taken.has(j)) break
+      let last = j
+      if (view.phraseOf[j]) {
+        const phrase = view.phraseOf[j]
+        const contiguous = phrase.indices[0] === j && phrase.indices.every((value, k) => k === 0 || value === phrase.indices[k - 1] + 1)
+        if (!contiguous || verbEnding(phrase.gloss) || phrase.indices.some((value) => taken.has(value) || NP_STOP.has(view.words[value]))) break
+        indices.push(...phrase.indices)
+        parts.push(nounGloss(phrase.gloss))
+        last = phrase.indices[phrase.indices.length - 1]
+      } else {
+        indices.push(j)
+        parts.push(nounGloss(view.glossOf[j]))
+      }
+      if (/[,.;:!?)”"’]/.test(view.tokens[last].post ?? '')) break
+      const next = view.words[last + 1]
+      if (!next || NP_STOP.has(next) || taken.has(last + 1)) break
+      const gloss = view.phraseOf[j] ? view.phraseOf[j].gloss : view.glossOf[j]
+      const nextGloss = view.phraseOf[last + 1] ? view.phraseOf[last + 1].gloss : view.glossOf[last + 1]
+      if (/[a-z]{3,}ly$/.test(w) && !NP_ADVERB.has(w)) {
+        if (/(?:ed|ing)$/.test(next) || attributive(nextGloss)) { j = last + 1; continue }
+        indices.pop(); parts.pop()
+        break
+      }
+      if (NP_ADVERB.has(w) || attributive(gloss) || /^\d/.test(w)) { j = last + 1; continue }
+      const plural = /[^su]s$/.test(w) && !/(?:ss|us|is)$/.test(w)
+      if (!plural && nounLike(nextGloss) && !/[a-z]{3,}ly$/.test(next)) { j = last + 1; continue }
+      break
+    }
+    if (indices.length < 2) continue
+    const words = parts.filter(Boolean)
+    const fromTranslation = words.length > 1 ? phraseInTranslation(words, view, indices) : null
+    const joined = words.reduce((text, part, k) => (k > 0 && nounLike(words[k - 1]) && nounLike(part) ? `${text}の${part}` : `${text}${part}`), '')
+    out.push({ indices, label: word === 'the' ? '定冠' : '不冠', main: -1, meaning: fromTranslation ?? joined, fromTranslation: Boolean(fromTranslation), multi: words.length > 1 })
+  }
+  return out
+}
+
 /** 形式の it の候補（人が読んで決める）。 */
 function formalItCandidates(view, chainWords) {
   const out = []
@@ -213,8 +303,8 @@ export function readReview() {
   try { text = readFileSync(REVIEW_PATH, 'utf8') } catch { return review }
   for (const line of text.split('\n')) {
     if (!line || line.startsWith('#')) continue
-    const [id, n, slot, word, label, meaning] = line.split('\t')
-    review.set(`${id}\t${n}\t${slot}`, { word, label, meaning: meaning || '' })
+    const [id, n, slot, word, label, meaning, range] = line.split('\t')
+    review.set(`${id}\t${n}\t${slot}`, { word, label, meaning: meaning || '', indices: range ? range.split(',').map(Number) : null })
   }
   return review
 }
@@ -236,6 +326,8 @@ export function buildRoleLabels() {
       if (single.phrase) items.push({ indices: single.phrase.indices, label: single.label, main: single.index, kind: 'chain' })
       else items.push({ indices: [single.index], label: single.label, main: -1, kind: 'single' })
     }
+    const takenWords = new Set(items.flatMap((item) => item.indices))
+    for (const group of articleGroups(view, takenWords)) items.push({ ...group, kind: 'article' })
     for (const at of formalItCandidates(view, chainWords)) candidates.push({ key: `${key}\t${at}`, view, at })
     // 人が読んだ台帳：語の番号の行で印を上書きする（「-」は印なし）。連なりは先頭の語の番号で上書きする。
     const finalItems = []
@@ -246,7 +338,7 @@ export function buildRoleLabels() {
         used.add(reviewKey)
         if (decided.word !== view.words[item.indices[0]]) problems.push(`${reviewKey}：台帳の語 ${decided.word} が本文の ${view.words[item.indices[0]]} と違う`)
         if (decided.label === '-') continue
-        finalItems.push({ ...item, label: decided.label, meaning: decided.meaning })
+        finalItems.push({ ...item, label: decided.label, meaning: decided.meaning || item.meaning, indices: decided.indices ?? item.indices })
         continue
       }
       finalItems.push(item)

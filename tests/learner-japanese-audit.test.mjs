@@ -699,7 +699,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 30259
     // 2026-12-15、長文の②語句の段の文法の働きの印の表（src/data/reading-role-labels.js。印と「印 本動詞の意味」の文字列）で +2152
     // （requests/2026-12-15-aux-role-labels.json）。
-    + 2152)
+    + 2152
+    // 2026-12-15、同じ表に冠詞から名詞までのまとまり（「不冠・定冠 名詞のまとまりの訳」）4,100件を足して +4100
+    // （requests/2026-12-15-article-not-gloss-swipe.json）。
+    + 4100)
   assert.equal(result.issues.length, 0)
 })
 
