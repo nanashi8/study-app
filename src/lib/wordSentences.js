@@ -1,19 +1,26 @@
-// 英単語の暗記・意味・スペルに何問かに1問差し込む「5語を含む短い英文」（2026-12-14 利用者の依頼）。
-// 英文は src/data/word-sentences/ に級ごとに手で書いた。1文に同じ級の見出し語が5つ入り、
-// 5語にはその英文の中での意味（文中の意味）を添える。全見出し語がどれかの英文の5語に入る
-// （scripts/check-word-sentences.mjs が確かめる）。
+// 英単語の暗記・意味・スペルに何問かに1問差し込む「10語を含む文章」（2026-12-14 の5語の英文を、
+// 2026-12-15 の依頼 requests/2026-12-15-ten-word-passages.json で10語の文章に置き換えた）。
+// 文章は src/data/word-sentences/ に級ごとに手で書いた。1つの文章（1〜3文・45語以内）に同じ級の見出し語が10入り、
+// 10語にはその文章の中での意味（文中の意味）を添える。題材は入試の長文に出そうなもの（5〜3級は高校入試、
+// 準2級〜1級は大学入試）。全見出し語がどれかの文章の10語に入る（scripts/check-word-sentences.mjs が確かめる）。
+// 画面下部の枠の「出題」で差し込みをオフにできる（設定 wordSentenceInsert、既定はオン）。
 import { WORD_SENTENCE_LEVELS } from '../data/word-sentences/index.js'
 
-// 何問（何枚）答えるごとに英文の問題を1回差し込むか。
-export const WORD_SENTENCE_INTERVAL = 5
+// 何問（何枚）答えるごとに文章の問題を1回差し込むか。1つの文章に入る学ぶ語の数と同じ。
+export const WORD_SENTENCE_INTERVAL = 10
+export const WORD_SENTENCE_WORDS = 10
 
-// 英文1つを、画面と確認の道具が使う形にする。
-// targets は英文に出てくる順。form は英文の中の形（plays・Sunday など）、wordId は見出し語の id。
+// 差し込むか（画面下部の枠の「出題」の切り替え）。既定はオン。
+export const wordSentenceInsertOn = (settings) => settings?.wordSentenceInsert !== false
+
+// 文章1つを、画面と確認の道具が使う形にする。
+// topic は入試の長文の題材。targets は文章に出てくる順。form は文章の中の形（plays・Sunday など）、wordId は見出し語の id。
 export function toWordSentence(row, level, index) {
-  const [en, ja, targets] = row
+  const [topic, en, ja, targets] = row
   return {
     id: `${level}-${index + 1}`,
     level,
+    topic,
     en,
     ja,
     targets: targets.map(([form, wordId, gloss]) => ({ form, wordId, gloss })),
@@ -84,7 +91,10 @@ export function pickWordSentence(recentWordIds = [], usedSentenceIds = new Set()
   return best
 }
 
-// 答えた数が区切りに来たら差し込む。英語の見出し語（辞書の語）だけが英文を持つ。
-export function sentenceDue(answeredCount) {
-  return answeredCount > 0 && answeredCount % WORD_SENTENCE_INTERVAL === 0
+// 直前に答えた語（新しい順）のうち、差し込む文章を選ぶのに見る数。
+export const recentForSentence = (answeredWordOrder) => [...answeredWordOrder].reverse().slice(0, WORD_SENTENCE_INTERVAL)
+
+// 答えた数が区切りに来たら差し込む。英語の見出し語（辞書の語）だけが文章を持つ。enabled が false なら差し込まない。
+export function sentenceDue(answeredCount, enabled = true) {
+  return enabled !== false && answeredCount > 0 && answeredCount % WORD_SENTENCE_INTERVAL === 0
 }

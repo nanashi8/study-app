@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useStore, currentContentSettings } from '../store/useStore.js'
+import { useStore, useContentSettings, currentContentSettings } from '../store/useStore.js'
 import {
   answeredSessionIndexes,
   buildDeck,
@@ -34,7 +34,7 @@ import { quizForwardIndex } from '../lib/quizSkip.js'
 import { useQuizSwipe } from '../components/useQuizSwipe.js'
 import { LowerLevelFamilyNote, WordFamilyMark } from '../components/WordFamilyMark.jsx'
 import { WordSentenceQuestion } from '../components/WordSentenceQuestion.jsx'
-import { pickWordSentence, sentenceDue } from '../lib/wordSentences.js'
+import { pickWordSentence, recentForSentence, sentenceDue, wordSentenceInsertOn } from '../lib/wordSentences.js'
 import { playResultSound } from '../lib/soundEffects.js'
 
 // スペルのテスト（つづりの並び替え）。英単語（engine: word）と熟語・構文（engine: phrase）で共通。
@@ -132,6 +132,9 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
   const navigate = useStore((state) => state.navigate)
   const returnTo = useStore((state) => state.returnTo)
   const reviewSpelling = useStore((state) => state.reviewSpelling)
+  // 画面下部の枠の「出題」で、文章の問題を差し込むかを切り替える（既定はオン。英単語だけ）。
+  const contentSettings = useContentSettings()
+  const insertSentence = engineId === 'word' && wordSentenceInsertOn(contentSettings)
   const saveQuizSession = useStore((state) => state.saveQuizSession)
   const clearQuizSession = useStore((state) => state.clearQuizSession)
   const source = params.source ?? engine.defaultSource
@@ -289,7 +292,7 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
     }
     results.current.answerLog.push(answer)
     answeredWordOrder.current.push(item.id)
-    if (engineId === 'word' && sentenceDue(answeredWordOrder.current.length)) sentencePending.current = true
+    if (engineId === 'word' && sentenceDue(answeredWordOrder.current.length, insertSentence)) sentencePending.current = true
   }
 
   const press = (tile) => {
@@ -342,7 +345,7 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
     // 区切りに来ていて、まだ問題が残っていれば、先に英文の問題を出す。
     if (finished && sentencePending.current && forwardIndex !== null) {
       sentencePending.current = false
-      const sentence = pickWordSentence([...answeredWordOrder.current].reverse().slice(0, 5), usedSentenceIds.current)
+      const sentence = insertSentence ? pickWordSentence(recentForSentence(answeredWordOrder.current), usedSentenceIds.current) : null
       if (sentence) {
         usedSentenceIds.current.add(sentence.id)
         setSentenceQuestion(sentence)

@@ -352,7 +352,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-15-lower-level-family-first.json）。
   // 2026-12-15、似た語の欄を「語源解説」の箱（語源・違いの行）にし、古い前置きと行ごとの説明を外して 2 減った
   // （requests/2026-12-15-lookalike-origin-summary.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2)
+  // 2026-12-15、画面下部の枠の「出題」に文章の問題の差し込みの切り替え（表示名「文章 オン／オフ」と読み上げ名）を足して 2 増えた
+  // （英文の問題の文言の「5語」「英文」は「10語」「文章」に書きかえ。requests/2026-12-15-ten-word-passages.json）。
+  // 同じ切り替えをメニューの設定（見出し・説明・切り替えの名前・行の短い名前）にも置いて 4 増えた。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -416,7 +419,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-14、5語を含む短い英文の問題の部品の文言と仕組みの止め文で、重なりなしが 14435（requests/2026-12-14-five-word-sentences.json）。
   // 2026-12-15、ミュートの欄の種類の名前と説明などで、重なりなしが 14446（requests/2026-12-15-sound-effects.json）。
   // 2026-12-15、下の級の土台の語の欄の文言で、重なりなしが 14447（requests/2026-12-15-lower-level-family-first.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14447)
+  // 2026-12-15、出題の欄の文章の問題の切り替えの表示名と読み上げ名で、重なりなしが 14449（requests/2026-12-15-ten-word-passages.json）。
+  // 同じ切り替えをメニューの設定にも置き、見出し（切り替えの名前と同じ）・説明・行の短い名前で 3 増えて 14452。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14452)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -702,7 +707,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2152
     // 2026-12-15、同じ表に冠詞から名詞までのまとまり（「不冠・定冠 名詞のまとまりの訳」）4,100件を足して +4100
     // （requests/2026-12-15-article-not-gloss-swipe.json）。
-    + 4100)
+    + 4100
+    // 2026-12-15、5語の英文1,905文を10語の文章897本（和訳と文中の意味）に置き換えて -673、出題の欄の文章の問題の
+    // 切り替えの文言で +2、同じ切り替えをメニューの設定にも置いて +4（requests/2026-12-15-ten-word-passages.json）。
+    - 673 + 2 + 4)
   assert.equal(result.issues.length, 0)
 })
 

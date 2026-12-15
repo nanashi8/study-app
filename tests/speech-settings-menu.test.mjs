@@ -215,6 +215,8 @@ test('共通メニューから保存される学習・音声・コンテンツ�
     'hideSpelling',
     'autoAdvanceCorrect',
     'vocabMix',
+    // 2026-12-15：10問ごとの文章の問題を差し込むか（requests/2026-12-15-ten-word-passages.json）。
+    'wordSentenceInsert',
   ])
 
   assert.match(source, /data-settings-central-panel/)
