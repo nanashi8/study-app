@@ -8,7 +8,7 @@
   "sessions": [
     "d2638020-a28e-46f2-8af8-38d5ddfc0921"
   ],
-  "status": "open",
+  "status": "done",
   "scopeNote": "ほかの英語名作6作品と同じく、長い作品は「5,000語以内で完結する単位を全文」収録する決まり（public-domain-literature.js の coverage）に合わせ、冒頭の「春（SPRING）」第1節・第2節を全文収録する（12段落・1,452語・83文）。第1節だけでは3段落で、名作の「場面（段落）5つ以上」の決まりに届かないため第2節まで入れた。作品全体（序文と4季・約6万語）は収録しない（報告に書く）",
   "criteria": [
     {
@@ -56,7 +56,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "032832e8 で main に push し、全教材監査（全テスト・check:content・ビルド・監査台帳 32カテゴリ・教材43,443件）と公開の処理まで通った"
     }
   ]
 }
