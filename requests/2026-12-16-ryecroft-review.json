@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-16-ryecroft-review",
+  "title": "このセッションで足した『ヘンリー・ライクロフトの私記』の中身を確かめ、見つけた誤りを直す",
+  "asked": [
+    "このセッションで実装したコンテンツをかくにんしなさい。"
+  ],
+  "sessions": [
+    "d2638020-a28e-46f2-8af8-38d5ddfc0921"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "machine-checks",
+      "text": "公開版（origin/main）で、この作品に関係する検査と道具を流し直し、すべて通ることを確かめる",
+      "population": "名作・長文の6段・目印・波線・キーセンテンス・文脈の意味・働きの印・不定詞・直訳の見直し・日本語の見直し・データ検証・監査台帳の検査と道具",
+      "check": "node --test tests/literature.test.mjs tests/literature-sentence-structures.test.mjs tests/reading-passage-completeness.test.mjs tests/reading-literal-fine.test.mjs",
+      "status": "done",
+      "progress": "公開版（9d566e37）で関係するテスト104件がすべて通り、熟語・文脈の意味・働きの印・目印・直訳の見直し・理由と原因・日本語の見直し・データ検証・監査台帳の道具8つもすべて通った"
+    },
+    {
+      "id": "translations-reread",
+      "text": "83文の和訳・語順訳・直訳を全文読み直し、日本語として不自然・原文とずれる訳を直す（連動する②の台帳もそろえる）",
+      "population": "春 第1節・第2節の全83文の和訳と、語順訳・直訳",
+      "check": "node --test tests/literature-sentence-structures.test.mjs tests/reading-literal-fine.test.mjs tests/reading-context-gloss.test.mjs",
+      "status": "done",
+      "progress": "83文中83文の和訳を読み直し、3文を直した：8文 in my happiness を「幸せになったとたんに」→「幸せな身の上になった今」（とたんにの意味は原文にない）、15文「どれほど何度」→「いったい何度」（和訳・語順訳・直訳と②の台帳2行）、18文 ダッシュで始まる和訳を「子どものころよりも遠い昔のことに思えるが、…」に。残り80文と問題3問・選択肢12件の説明は直す所がなかった"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

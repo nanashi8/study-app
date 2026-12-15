@@ -14,7 +14,7 @@ export default [
   "The penholder=そのペン軸は / shone=光っていた / with its new varnish,=その新しいニスで / now it is=今それは〜だ / plain brown wood=ただの茶色い木 / from end to end=端から端まで",
   "On my forefinger=私の人さし指に / it=それは / has made=作った / a callosity=たこを",
   "Old companion,=古い相棒よ / yet old enemy=それでいて古い敵よ",
-  "How many a time=どれほど何度 / have I taken it up,=私はそれを手に取ったことか / loathing the necessity,=その必要をひどく嫌いながら / heavy in head and heart,=頭と心が重く / my hand shaking,=私の手はふるえ / my eyes sick-dazzled=私の目は疲れてくらくらして",
+  "How many a time=いったい何度 / have I taken it up,=私はそれを手に取ったことか / loathing the necessity,=その必要をひどく嫌いながら / heavy in head and heart,=頭と心が重く / my hand shaking,=私の手はふるえ / my eyes sick-dazzled=私の目は疲れてくらくらして",
   "How I dreaded=私はどれほど恐れたことか / the white page=白い紙を / I had to foul=（それを）私は汚さなければならなかった / with ink=インクで",
   "Above all,=とりわけ / on days=日々に / such as this,=今日のような / when the blue eyes of Spring=（そのとき）春の青い目が / laughed=笑った / from between rosy clouds,=ばら色の雲の間から / when the sunlight=（そのとき）日の光が / shimmered upon my table=私の机の上できらめいた / and made me long,=そして私に恋しがらせた / long all but to madness,=ほとんど狂うほどに恋しがらせた / for the scent=香りを / of the flowering earth,=花咲く大地の / for the green=緑を / of hillside larches,=丘の斜面のカラマツの / for the singing=歌を / of the skylark=ヒバリの / above the downs=丘陵の上の",
   "There was a time —=ある時期があった—— / it seems further away=それはもっと遠く思える / than childhood —=子ども時代より—— / when I took up my pen=（その時期に）私はペンを取った / with eagerness;=意気込んで / if my hand trembled=もし私の手がふるえたなら / it was with hope=それは希望によってだった",

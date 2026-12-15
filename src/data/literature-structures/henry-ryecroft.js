@@ -111,7 +111,7 @@ export default Object.freeze([
   }),
   // 8
   ls('[M Why] [V do] [S I], [M {前| in my happiness}], [V let] [O it] [C {原形| [V lie] [M there] [C neglected], [M {分詞構文:付帯状況| [V gathering] [O dust]}]}]?', {
-    ja: 'なぜ私は、幸せになったとたんに、ペン軸をほうったままにして、ほこりをかぶらせておくのだろう。',
+    ja: 'なぜ私は、幸せな身の上になった今、ペン軸をほうったままにして、ほこりをかぶらせておくのだろう。',
     chunks: [
       ['Why do I, in my happiness,', 'なぜ私は、幸せの中で'],
       ['let it lie there neglected, gathering dust?', 'それをほうったまま置いて、ほこりをかぶらせておくのか'],
@@ -208,9 +208,9 @@ export default Object.freeze([
   }),
   // 15
   ls('[M How many a time] [V have] [S I] [V taken] [O it] [M up], [M {分詞構文:付帯状況| [V loathing] [O the necessity]}], [M heavy {前| in {並列| head | and heart}}], [M {分詞構文:付帯状況| [S my hand] [V shaking]}], [M {分詞構文:付帯状況| [S my eyes] [V sick-dazzled]}]!', {
-    ja: 'どれほど何度、私はそれを手に取ったことか。そうしなければならないことを心底いやがり、頭も心も重く、手はふるえ、目は疲れてくらくらしながら。',
+    ja: 'いったい何度、私はそれを手に取ったことか。そうしなければならないことを心底いやがり、頭も心も重く、手はふるえ、目は疲れてくらくらしながら。',
     chunks: [
-      ['How many a time have I taken it up,', 'どれほど何度、私はそれを手に取ったことか'],
+      ['How many a time have I taken it up,', 'いったい何度、私はそれを手に取ったことか'],
       ['loathing the necessity, heavy in head and heart,', 'その必要を心底いやがり、頭も心も重く'],
       ['my hand shaking, my eyes sick-dazzled!', '手はふるえ、目は疲れてくらくらしながら'],
     ],
@@ -257,7 +257,7 @@ export default Object.freeze([
   }),
   // 18
   ls('[M There] [V was] [S a time] — {挿入文| [S it] [V seems] [C further away {副詞節:比較(省略)| [接 than] [S childhood]}]} — [M {関係>a time| [M when] [S I] [V took up] [O my pen] [M {前| with eagerness}]}]; [M {副詞節:条件| [接 if] [S my hand] [V trembled]}] [S it] [V was] [C {前| with hope}].', {
-    ja: '——子どものころよりも遠い昔に思えるが——意気込んでペンを取った時期もあった。手がふるえたとしても、それは希望のためだった。',
+    ja: '子どものころよりも遠い昔のことに思えるが、意気込んでペンを取った時期もあった。手がふるえたとしても、それは希望のためだった。',
     chunks: [
       ['There was a time —', 'ある時期があった——'],
       ['it seems further away than childhood —', 'それは子どものころより遠く思える——'],

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-15T16:13:02.687Z",
+  "auditedAt": "2026-12-15T22:08:45.337Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 43742,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "72958fa409eab6ecad03f13f07dbb26dac23400b7010159641a310ea27ef71e0"
+    "overallContentSha256": "13c28e03421d11f9c8a4ed31eae75c78942c82f07a7bb4e0959b4e881378ed25"
   },
   "completionCriteria": [
     "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -1181,7 +1181,7 @@
       "quizItemCount": 13,
       "learningIdOrderSha256": "5693f4ebeb0bbffb71f2b795027765f10da05a71bd8b93cb78c2806231e4335f",
       "quizIdOrderSha256": "5693f4ebeb0bbffb71f2b795027765f10da05a71bd8b93cb78c2806231e4335f",
-      "contentSha256": "e84b95a968c0ca9bb537b6238418d2f896acfbd14eeb7316b4b413501d3b46bb",
+      "contentSha256": "310f1035add1b847de6a83d04a3fd016147e7a62676fa8a6c13e35caf2d909d5",
       "auditGateIds": [
         "inventory",
         "coreData",
