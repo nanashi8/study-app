@@ -197,6 +197,28 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.match(await gapGroup.locator('[data-reading-phrase-arc]').getAttribute('d'), /^M[\d.]+,[\d.]+ Q/)
     assert.ok(Number(await gapGroup.locator('[data-reading-phrase-arc]').getAttribute('stroke-width')) < Number(await gapGroup.locator('[data-reading-phrase-underline]').getAttribute('stroke-width')))
 
+    // 文法の働きの印（requests/2026-12-15-aux-role-labels.json）：完了の have は本動詞（shown）まで曲線でつなぎ「現完 示された」、
+    // 関係代名詞は印だけ（関代）。全件は tests/reading-role-labels.test.mjs。
+    await page.evaluate(async () => {
+      const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
+        .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
+      const { useStore } = await import(moduleUrl)
+      useStore.getState().navigate('reader', { passageId: 'p_1_choice_architecture', readingView: 'words' })
+    })
+    await page.waitForSelector('[data-reading-swipe-region]', { timeout: 30_000 })
+    const have = page.locator('[data-reading-sentence="5"] [data-reading-word]').nth(2)
+    await have.scrollIntoViewIfNeeded()
+    await have.click()
+    const roleGroup = page.locator('[data-reading-phrase-group]')
+    assert.equal(await roleGroup.count(), 1)
+    assert.deepEqual((await roleGroup.locator('[data-reading-phrase-word]').allTextContents()).map((text) => text.trim()), ['have', 'shown'])
+    assert.match((await roleGroup.locator('[data-reading-word-gloss]').textContent()).trim(), /^現完 /)
+    await have.click()
+    const relative = page.locator('[data-reading-sentence="3"] [data-reading-word]').nth(9)
+    await relative.scrollIntoViewIfNeeded()
+    await relative.click()
+    assert.equal((await relative.locator('[data-reading-word-gloss]').textContent()).trim(), '関代')
+
     // 間の語が多くて1行に収まらない熟語（not only … but also）は、まとまりの中で折り返し、段落の外へはみ出さない
     // （requests/2026-12-15-phrase-arc-thinner.json）。折り返しでは曲線を行の端へのばして次の行へ続ける。
     await page.evaluate(async () => {

@@ -1,0 +1,111 @@
+# 長文の②語句の段の、文法の働きの印を人が読んで決めた台帳（scripts/reading-role-labels.mjs）。印が「-」なら印を付けない。
+# 長文・作品の id	文の番号	語の番号	語	印
+p_2_quiet_technology	20	3	it	形目
+p_1_collective_memory	7	0	it	形主
+p_1_metric_fixation	24	10	it	形目
+p_pre1_ai_and_work	42	0	it	形主
+p_pre2_pond_comeback	24	4	it	形主
+p_ext_1000_civic_decisions	55	3	it	形目
+p_ext_2000_customs_across_borders	30	7	it	形主
+p_ext_3000_shared_watershed	45	0	it	形主
+br3_christmas_australia	10	0	it	形主
+br3_koalas	6	3	it	形主
+br3_basketball	4	2	it	非人
+br3_basketball	12	0	it	形主
+brp2_work_experience	11	10	it	形主
+brp2_sleep	7	11	it	形目
+brp2_sleep	9	9	it	非人
+brp2_sleep	9	14	it	形主
+brp2_curry	14	0	it	形主
+brp2_online_classes	10	4	it	形目
+br2_false_news	6	3	it	形主
+br2_four_day_week	9	10	it	形主
+br2_dolphins	12	11	it	形主
+br2_community_bus	3	7	it	形主
+lit_en_moby_dick_water_gazers	4	51	it	形主
+lit_en_moby_dick_water_gazers	4	75	it	形目
+lit_en_moby_dick_water_gazers	54	38	it	形目
+lit_en_moby_dick_water_gazers	74	25	it	形主
+lit_en_moby_dick_water_gazers	86	2	it	強構
+lit_en_moby_dick_water_gazers	86	19	it	形目
+lit_en_moby_dick_water_gazers	89	2	it	形目
+lit_en_moby_dick_water_gazers	93	5	it	強構
+lit_en_moby_dick_water_gazers	99	24	it	形主
+lit_en_pride_prejudice_netherfield	1	0	it	形主
+lit_en_pride_prejudice_netherfield	23	1	it	形主
+lit_en_pride_prejudice_netherfield	35	5	it	形主
+lit_en_tale_two_cities_times	4	3	it	形主
+lit_en_tale_two_cities_times	12	0	it	形主
+lit_en_tale_two_cities_times	13	0	it	形主
+lit_en_alice_rabbit_hole	4	4	it	形目
+lit_en_alice_rabbit_hole	4	33	it	形主
+lit_en_alice_rabbit_hole	5	26	it	形主
+lit_en_alice_rabbit_hole	10	15	it	非人
+lit_en_alice_rabbit_hole	21	41	it	形主
+lit_en_alice_rabbit_hole	42	43	it	形主
+lit_en_alice_rabbit_hole	57	0	it	形主
+lit_en_alice_rabbit_hole	73	1	it's	形主
+lit_en_alice_rabbit_hole	78	28	it	形主
+lit_en_happy_prince_statue	125	0	it	形主
+lit_en_happy_prince_statue	184	0	it	強構
+lit_en_gift_of_magi_opening	148	12	it	形主
+writing:wt_5_local_food	54	2	it	形主
+writing:wt_4_festival_ad	11	16	it	形主
+writing:wt_3_tour_choice	4	0	it	形主
+writing:wt_3_packages	44	2	it	形主
+writing:wt_pre2_technology_japan	13	12	it	形目
+writing:wt_2_slurping_noodles	19	4	it	形主
+writing:wt_2_slurping_noodles	23	22	it	形主
+writing:wt_2_inbound_tourism	18	16	it	形目
+writing:wt_1_young_politics	5	1	it	形主
+p_5_weather_field_trip	8	1	it	非人
+br5_picnic_day	9	1	it	非人
+br4_himeji_trip	3	4	it	非人
+lit_en_happy_prince_statue	33	24	it	非人
+lit_en_happy_prince_statue	73	0	it	非人
+lit_en_happy_prince_statue	89	12	it	非人
+lit_en_happy_prince_statue	136	0	it	非人
+p_2_quiet_technology	2	10	have	現完受	設計する
+p_pre1_resilient_cities	20	12	is	受	必要とする
+p_2_online_health_claims	7	8	was	受	設計する
+p_pre1_dark_sky_policy	14	4	is	受	必要とする
+p_1_choice_architecture	21	8	be	受	設計する
+p_ext_3000_shared_watershed	93	4	is	受	さらす
+p_ext_4000_generational_city	79	5	is	進	大目に見る
+p_ext_4000_generational_city	147	9	be	受	写真をとる
+brp2_bees	6	1	have	現完	研究する
+br2_aging_society	7	6	is	進	試す
+br2_community_bus	13	1	are	受	〜に専念する
+lit_en_pride_prejudice_netherfield	27	2	have	現完	持つ
+lit_en_alice_rabbit_hole	4	41	have	完	不思議に思う
+lit_en_alice_rabbit_hole	11	14	was	受	札をつける
+lit_en_happy_prince_statue	33	25	is	進	雨が降る
+lit_en_happy_prince_statue	76	11	were	受	彫刻する
+lit_en_happy_prince_statue	80	15	have	現完	注文する
+lit_en_gift_of_magi_opening	86	8	be	受	重荷を負わせる
+lit_en_gift_of_magi_opening	110	6	were	受	数える
+lit_en_gift_of_magi_opening	125	14	had	過完	崇拝する
+writing:wt_2_inbound_tourism	15	4	have	現完	〜しなければならない
+p_pre1_dark_sky_policy	2	13	to	不	
+br2_antibiotics	11	13	to	不	
+br2_dolphins	12	8	to	不	
+lit_en_alice_rabbit_hole	60	19	to	不	
+lit_en_gift_of_magi_opening	41	24	to	不	
+writing:wt_5_important_thing	7	5	to	不	
+lit_en_moby_dick_water_gazers	100	33	there	誘	
+lit_en_happy_prince_statue	11	2	there	誘	
+lit_en_gift_of_magi_opening	125	1	there	誘	
+p_1_metric_fixation	27	1	does	否	言い訳にする
+p_2_disaster_translators	4	6	did	否	動く
+lit_en_alice_rabbit_hole	42	44	didn't	否	問題になる
+lit_en_gift_of_magi_opening	13	1	did	否	言葉を超える
+writing:wt_3_tour_choice	6	2	doesn't	否	必要とする
+lit_en_pride_prejudice_netherfield	4	5	had	過完	
+lit_en_gift_of_magi_opening	42	0	had	仮過完	〜である
+p_ext_4000_generational_city	70	3	to	-	
+brp2_sleep	9	19	to	-	
+lit_en_happy_prince_statue	32	19	to	-	
+lit_en_happy_prince_statue	63	4	to	-	
+lit_en_alice_rabbit_hole	79	3	to	-	
+lit_en_gift_of_magi_opening	73	12	to	-	
+writing:wt_2_inbound_tourism	18	23	to	-	

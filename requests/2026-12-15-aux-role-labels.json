@@ -1,0 +1,47 @@
+{
+  "id": "2026-12-15-aux-role-labels",
+  "title": "長文の②語句の段の下線の下で、完了・進行・受け身・仮定法などを作る be・have・do の文法上の働きが分かる表示にする（現完has・過完had・進are・仮were など）",
+  "asked": [
+    "現在完了形を作るhasは三単現のhasではなくて、現完hasにしてはどうか？文法的な役割が分かるように。過完haveとか、進areとか、仮wereとか。\n疑問点は私に確認しなさい。",
+    "（確認への答え）印の形＝現完（印だけ）。印を付ける働き＝単独で意味のない文法的な役割を持つもの全て（不定詞の to・形式の it/there・関係詞・接続詞の that/if/whether も全部）。ふつうの is＝変更なし。重なる形＝本動詞まで（has been working）曲線でまとめる。働きが1つの形（has done・is built）もつなぐ。まとめたときの下線の下＝印と印を適用した動詞の意味を、和訳に沿って表示。印の名前＝印が重複しなければ短縮してよい。疑問・否定の do も本動詞までつなぐ。"
+  ],
+  "sessions": [
+    "a6cf224e-0812-4d2c-94a2-3222ce68c400"
+  ],
+  "status": "open",
+  "decisions": [
+    "今の下線の下では、has は96件が「haveの三人称単数」、had は100件が「haveの過去」、is は617件が「〜です」のように、完了・進行・受け身で使われた語も辞書の形の説明か be動詞の意味で出ている（2026-12-15 に数えた）。",
+    "印の名前（重ならないものは1字に短くした）：現完・過完・未完（完了）、進（進行）、受（受け身）、仮（仮定法）、疑・否・強（疑問・否定・強調の do）、不（不定詞の to）、形主・形目（形式主語・形式目的語の it）、強構（強調構文の it）、誘（〜があるの there）、関代・関副（関係詞）、接（名詞の節を導く that・if・whether）。重なるときは語順につなげる（現完進・現完受・進受）。助動詞（would など）＋have＋過去分詞の仮定法は「仮完」とする（文法で決まるので作業者が決めた）。",
+    "be・have・do の働き（完了・進行・受け身・仮定法の had・疑問/否定/強調の do）は、助動詞から本動詞までを曲線でつなぎ、下線の下に「印 本動詞のその文での意味」を出す（例：現完進 働く）。本動詞が熟語なら熟語の意味。間の not・副詞・主語は曲線の下をくぐる。",
+    "to・it・there・関係詞・接続詞は1語で、下線の下は印だけ（その語自体に意味がないため）。",
+    "ふつうの be（He is a student の is）は今のまま（利用者の指示「変更なし」）。下の意味のカードは今までどおり辞書の意味を全部出す。",
+    "天気・時刻を表す it（it rains・it is still daytime）も単独で意味がないので「非人」（非人称）の印を付けた（作業者が決めた）。助動詞（must・could・would・ought to など）＋have＋過去分詞は「完」、仮定法の had＋過去分詞（If I had known・Had he been）は「仮過完」。",
+    "熟語の中の to（want to・have to・decide to・be able to など）と be going to は、熟語の意味（〜したい・〜しなければならない など）が出るので印を付けない。there is / are の熟語は、熟語ごとに「誘 〜がある」。",
+    "決め方：be・have・do・to・there・関係詞・接続詞は規則で決め、形式の it は候補246件を全件読んで決めた（形主40・形目12・強構3・非人10）。規則の結果は、完了・仮定法・do の172件を全件、受け身・進行の527件のうち200件と本動詞の意味が名詞の形になった29件、印が付かなかった怪しい行812件（to 547・there 67 を含む）を読み、見つけた型を規則に直し、規則で直せない行は台帳（scripts/data/reading-role-label-review.tsv）に書いた。"
+  ],
+  "criteria": [
+    {
+      "id": "aux-chains",
+      "text": "完了・進行・受け身・仮定法の had・疑問/否定/強調の do を作る be・have・do は、本動詞まで曲線でつながり、下線の下に「印 本動詞の意味」が出る",
+      "population": "長文98本と英作文の問題文の be動詞（am・is・are・was・were・be・been・being）・have（have・has・had）・do（do・does・did）の全件",
+      "check": "node --test tests/reading-role-labels.test.mjs",
+      "status": "done",
+      "progress": "be・have・do の印のまとまり 926件（受429・現完144・進112・否95・過完67・疑23・現完受18・完11・進受8・過完受6・強4・現完進4・否疑2・過完進1・仮過完1・仮1）。全件で印の名前が決めたものだけ・まとまりの下線の下が「印 本動詞の意味」・品詞名や形の説明（三人称・beの過去分詞）を含まないことをテストで確認。画面では完了（have shown）・否定（do not run）を開いて確認"
+    },
+    {
+      "id": "single-labels",
+      "text": "不定詞の to・形式の it（形主・形目・強構）・存在の there・関係詞（関代・関副）・名詞の節を導く that/if/whether は、下線の下に印だけが出る",
+      "population": "長文98本と英作文の問題文の to・it・there・who・whom・whose・which・that・what・where・when・why・how・if・whether の全件",
+      "check": "node --test tests/reading-role-labels.test.mjs",
+      "status": "done",
+      "progress": "1語の印 1,165件（不471・関代323・接275・形主40・関副31・形目12・非人10・強構3）と、there の誘61件（熟語ごと）。全件で下線の下が印だけ（there の熟語は印と熟語の意味）であることをテストで確認。画面では関代を開いて確認"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
