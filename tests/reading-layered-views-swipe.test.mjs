@@ -166,7 +166,12 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.equal(await group.count(), 1)
     assert.equal(await group.locator('[data-reading-word-gloss]').count(), 1)
     assert.equal((await group.locator('[data-reading-phrase-gloss]').textContent()).trim(), phraseMeaning)
-    assert.match(await group.locator('path').getAttribute('d'), /^M[\d.]+,[\d.]+ L[\d.]+,[\d.]+ Q[\d.]+,[\d.]+ [\d.]+,[\d.]+ L/)
+    // 語の下の下線（太さ3）と、語と語をつなぐ曲線（太さ2。下線より少し細く、requests/2026-12-15-phrase-arc-thinner.json）は別の線。
+    const underline = group.locator('[data-reading-phrase-underline]')
+    const arc = group.locator('[data-reading-phrase-arc]')
+    assert.match(await underline.getAttribute('d'), /^M[\d.]+,[\d.]+ L[\d.]+,[\d.]+ M[\d.]+,[\d.]+ L[\d.]+,[\d.]+$/)
+    assert.match(await arc.getAttribute('d'), /^M[\d.]+,[\d.]+ Q[\d.]+,[\d.]+ [\d.]+,[\d.]+$/)
+    assert.ok(Number(await arc.getAttribute('stroke-width')) < Number(await underline.getAttribute('stroke-width')), '曲線は下線より細い')
     // 熟語のほかの語（carry）を押すと、まとまりごと閉じる。
     await group.locator('[data-reading-word]', { hasText: /^carry$/ }).click()
     assert.equal(await page.locator('[data-reading-phrase-group]').count(), 0)
@@ -189,7 +194,31 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.equal(await gapGroup.locator('[data-reading-phrase-word]').count(), 2)
     assert.equal(await gapGroup.locator('[data-reading-word-gloss]').count(), 1)
     assert.equal((await gapGroup.locator('[data-reading-phrase-gloss]').textContent()).trim(), '風邪をひいている')
-    assert.match(await gapGroup.locator('path').getAttribute('d'), / Q/)
+    assert.match(await gapGroup.locator('[data-reading-phrase-arc]').getAttribute('d'), /^M[\d.]+,[\d.]+ Q/)
+    assert.ok(Number(await gapGroup.locator('[data-reading-phrase-arc]').getAttribute('stroke-width')) < Number(await gapGroup.locator('[data-reading-phrase-underline]').getAttribute('stroke-width')))
+
+    // 間の語が多くて1行に収まらない熟語（not only … but also）は、まとまりの中で折り返し、段落の外へはみ出さない
+    // （requests/2026-12-15-phrase-arc-thinner.json）。折り返しでは曲線を行の端へのばして次の行へ続ける。
+    await page.evaluate(async () => {
+      const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
+        .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
+      const { useStore } = await import(moduleUrl)
+      useStore.getState().navigate('basicReadingLesson', { passageId: 'br2_food_waste', readingView: 'words' })
+    })
+    await page.waitForSelector('[data-reading-swipe-region]', { timeout: 30_000 })
+    const only = page.locator('[data-reading-sentence="14"] [data-reading-word]', { hasText: /^only$/ }).first()
+    await only.scrollIntoViewIfNeeded()
+    await only.click()
+    const longGroup = page.locator('[data-reading-phrase-group]')
+    assert.equal(await longGroup.count(), 1)
+    const fit = await longGroup.evaluate((node) => {
+      const group = node.getBoundingClientRect()
+      const paragraph = node.closest('[data-reading-paragraph-first]').getBoundingClientRect()
+      return { inside: group.left >= paragraph.left - 1 && group.right <= paragraph.right + 1, page: document.documentElement.scrollWidth <= window.innerWidth }
+    })
+    assert.deepEqual(fit, { inside: true, page: true })
+    // 1行目から2行目へ続くので、曲線は行の端へのばす1本と次の行の1本を含む（3本以上）。
+    assert.ok((await longGroup.locator('[data-reading-phrase-arc]').getAttribute('d')).split('M').length - 1 >= 3)
   } finally {
     await browser.close()
     await vite.close()

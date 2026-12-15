@@ -46,9 +46,12 @@ const structureDisplayParts = (parts = []) => parts.map((part) => ({
 // 熟語の語の下線を、語と語の間で下へたわむ曲線でつなぐ（requests/2026-12-15-reading-phrase-arc-gloss.json）。
 // 熟語の最初の語から最後の語までを1つのまとまり（data-reading-phrase-group）にし、熟語の意味はつないだ下線の下に1つだけ出す。
 // 間に熟語でない語が入る熟語（have a cold の a）も、最初から最後の語まで曲線でつなぐ。線は語の位置を測って SVG で描く。
+// 語の下の下線（太さ 3）と、語と語をつなぐ曲線（太さ 2。下線より少し細く）は別の線にする（requests/2026-12-15-phrase-arc-thinner.json）。
+// 間の語が多くて1行に収まらない熟語（not only … but also）は、まとまりの中で行を折り返す。折り返すところは、前の語から行の右端まで
+// 曲線をのばし、次の行の左端から次の語へ曲線を続ける（画面の外へはみ出さない）。
 function PhraseGroup({ gloss, children }) {
   const rowRef = useRef(null)
-  const [path, setPath] = useState('')
+  const [path, setPath] = useState({ lines: '', arcs: '' })
   useLayoutEffect(() => {
     const row = rowRef.current
     if (!row) return undefined
@@ -56,19 +59,27 @@ function PhraseGroup({ gloss, children }) {
       const base = row.getBoundingClientRect()
       const boxes = [...row.querySelectorAll('[data-reading-phrase-word]')].map((node) => node.getBoundingClientRect())
       if (!boxes.length) return
-      const y = Math.max(...boxes.map((box) => box.bottom)) - base.top + 1
-      let d = ''
+      const yOf = (box) => box.bottom - base.top + 1
+      const rowRight = base.width
+      const arc = (from, to, y) => `M${from},${y} Q${(from + to) / 2},${y + 9} ${to},${y}`
+      let lines = ''
+      let arcs = ''
       boxes.forEach((box, order) => {
         const left = box.left - base.left + 1
         const right = box.right - base.left - 1
-        if (order === 0) d += `M${left},${y}`
-        else {
-          const before = boxes[order - 1].right - base.left - 1
-          d += ` Q${(before + left) / 2},${y + 9} ${left},${y}`
+        const y = yOf(box)
+        if (order > 0) {
+          const prev = boxes[order - 1]
+          const before = prev.right - base.left - 1
+          const yBefore = yOf(prev)
+          const pieces = Math.abs(prev.top - box.top) < 4
+            ? [arc(before, left, Math.max(y, yBefore))]
+            : [arc(before, rowRight, yBefore), arc(0, left, y)]
+          arcs += `${arcs ? ' ' : ''}${pieces.join(' ')}`
         }
-        d += ` L${right},${y}`
+        lines += `${lines ? ' ' : ''}M${left},${y} L${right},${y}`
       })
-      setPath(d)
+      setPath({ lines, arcs })
     }
     draw()
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(draw) : null
@@ -76,11 +87,12 @@ function PhraseGroup({ gloss, children }) {
     return () => observer?.disconnect()
   }, [children])
   return (
-    <span className="inline-flex flex-col items-center indent-0 leading-tight" data-reading-phrase-group>
-      <span ref={rowRef} className="relative whitespace-nowrap pb-2">
+    <span className="inline-flex max-w-full flex-col items-center indent-0 leading-tight" data-reading-phrase-group>
+      <span ref={rowRef} className="relative max-w-full whitespace-normal pb-2 text-left leading-loose">
         {children}
         <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-          <path d={path} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="text-brand-500" />
+          <path d={path.lines} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="text-brand-500" data-reading-phrase-underline />
+          <path d={path.arcs} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-brand-500" data-reading-phrase-arc />
         </svg>
       </span>
       <span lang="ja" className="max-w-[12em] whitespace-normal pt-0.5 text-center font-sans text-xs font-extrabold text-brand-700" data-reading-word-gloss data-reading-phrase-gloss>

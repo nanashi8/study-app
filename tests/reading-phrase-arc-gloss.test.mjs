@@ -76,6 +76,11 @@ test('熟語の全件で、どの語を押しても、最初から最後の語�
           const inGroup = count(group.slice(0, group.indexOf('data-reading-phrase-gloss')), 'data-reading-word')
           const span = Math.max(...opened.indices) - Math.min(...opened.indices) + 1
           if (inGroup < span) problems.push(`${where}：まとまりの語 ${inGroup} < ${span}`)
+          // 下線（太さ3）と、語と語をつなぐ曲線（太さ2。下線より細く。requests/2026-12-15-phrase-arc-thinner.json）は別の線。
+          const widths = (selector) => [...html.matchAll(new RegExp(`<path[^>]*${selector}[^>]*>`, 'g'))].map((m) => Number(m[0].match(/stroke-width="([\d.]+)"/)?.[1]))
+          const [line] = widths('data-reading-phrase-underline')
+          const [arc] = widths('data-reading-phrase-arc')
+          if (!(arc < line)) problems.push(`${where}：曲線の太さ ${arc} が下線 ${line} より細くない`)
         }
       }
     }

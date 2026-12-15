@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-15-phrase-arc-thinner",
+  "title": "長文の②語句の段で、熟語の語と語をつなぐ曲線を下線より少し細くする（飛び飛びの熟語の見え方も答える）",
+  "asked": [
+    "曲線は下線より少し細くしなさい。熟語を構成する語が飛び飛びになる場合はどんなはうになってる？"
+  ],
+  "sessions": [
+    "a6cf224e-0812-4d2c-94a2-3222ce68c400"
+  ],
+  "status": "open",
+  "decisions": [
+    "語の下の下線は今の太さ（3）のまま、語と語をつなぐ曲線だけを 2 にする。下線と曲線は別の線として描く。",
+    "飛び飛びの熟語の見え方は、画面の写真を撮って答える（間の語の下を曲線がくぐる）。",
+    "飛び飛びの熟語を写真で確かめたところ、間の語が多い熟語（not only … but also、It takes … to）でまとまりが1行に収まらず画面の左へはみ出していた。まとまりの中で行を折り返し、折り返しでは前の語から行の右端まで曲線をのばして、次の行の左端から次の語へ続ける形に直した。"
+  ],
+  "criteria": [
+    {
+      "id": "thinner-arc",
+      "text": "熟語のまとまりで、語と語をつなぐ曲線の線の太さが、語の下の下線の太さより細い",
+      "population": "熟語の台帳の全1,881件（2語以上の熟語はすべて曲線を持つ。間に語が入る362件を含む）。画面では続いた熟語と飛び飛びの熟語を開く",
+      "check": "node --test tests/reading-phrase-arc-gloss.test.mjs tests/reading-layered-views-swipe.test.mjs",
+      "status": "done",
+      "progress": "熟語の台帳の全1,881件（間に語が入る362件を含む）で、曲線（太さ2）が下線（太さ3）より細いことを描いて確認（1,881/1,881）。画面では carry out（続いた熟語）と have a cold（飛び飛び）を開いて確認"
+    },
+    {
+      "id": "no-overflow",
+      "text": "間の語が多くて1行に収まらない熟語も、まとまりが段落の外・画面の外へはみ出さず、折り返したところで曲線が次の行へ続く",
+      "population": "熟語の台帳の全1,881件のうち、まとまりが1行に収まらないもの（画面の幅で決まる）。代表として not only … but also を開く",
+      "check": "node --test tests/reading-layered-views-swipe.test.mjs",
+      "status": "done",
+      "progress": "代表の not only … but also（基礎長文 br2_food_waste 14文目）を375pxの画面で開き、まとまりが段落の内側に収まり、ページが横にはみ出さず、曲線が行の端と次の行へ続くことを確認（1/1）。全件を画面で開いてはいない（折り返しは画面の幅で決まるため、作りで全件に効く）"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
