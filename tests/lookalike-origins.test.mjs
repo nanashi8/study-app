@@ -124,9 +124,10 @@ test('語根カードの似た語：母集団（語根カード 277枚の形に�
   }
 })
 
-test('つづり注意の組：946組の全件に語源のつながりと説明があり、語根カードの台帳と食いちがわない', () => {
+test('つづり注意の組：993組の全件に語源のつながりと説明があり、語根カードの台帳と食いちがわない', () => {
   const gaps = lookalikeOriginGaps()
-  assert.equal(gaps.confusables, 946)
+  // 12-15 にカタカナで似て見える組を47組足した（requests/2026-12-15-katakana-lookalike-gaps.json）。
+  assert.equal(gaps.confusables, 993)
   assert.deepEqual(gaps.confusableMissing.slice(0, 20), [], '書いていない組')
   assert.deepEqual(gaps.confusableStale.slice(0, 20), [], '母集団にない組')
   assert.deepEqual(gaps.conflicts.slice(0, 20), [], '語根カードの台帳と食いちがう組')
@@ -138,7 +139,7 @@ test('つづり注意の組：946組の全件に語源のつながりと説明�
       assert.ok(item.origin?.label && item.origin.note, `${word.id} と ${item.word.word}`)
     }
   }
-  assert.equal(rows, 915 * 2 + 31, 'つづり注意の欄の行数（見出し語どうしの組は両方の語に出る）')
+  assert.equal(rows, (915 + 47) * 2 + 31, 'つづり注意の欄の行数（見出し語どうしの組は両方の語に出る）')
   assert.equal(confusablesFor(getWord('cure')).find((item) => item.word.id === 'care').origin.kind, 'unrelated')
   assert.equal(confusablesFor(getWord('state')).find((item) => item.word.id === 'statue').origin.kind, 'same')
   assert.equal(confusablesFor(getWord('weak')).find((item) => item.word.id === 'week').origin.kind, 'distant')

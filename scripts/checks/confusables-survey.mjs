@@ -22,6 +22,8 @@ export const CONFUSABLE_SKIP_REASONS = {
   反対語: 'un-・in- などを付けた反対の意味の組で、反対語として覚える',
   接頭辞: 're-・over- などを付けた語で、元の語と同じ仲間として覚える',
   遠縁: '語源ではつながるが、意味が離れて別の語として覚える（まとまりの見直しで決めた組）',
+  元の組: '2語の元の語どうし（collect と correct、deliver と derive）の組をつづり注意に載せたので、形のちがう語どうしの組み合わせ（collection と correct、delivery と derive）は載せない',
+  派生語: '一方が他方から作られた語（infant と infancy、reflect と reflex）で、同じ仲間として覚える',
 }
 
 const pairKey = (a, b) => [a, b].sort().join('|')

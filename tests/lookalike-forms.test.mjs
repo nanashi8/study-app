@@ -228,7 +228,7 @@ test('単語の画面：まとまりに入る 1,666語の辞書ページ・暗�
 })
 
 test('食いちがい：つづり注意・語根カードの似た語の台帳と、語の成り立ちの名指しと食いちがわず、見つけた本文の誤りを直した', () => {
-  // 形の似た語の台帳で決めた 4,455組のうち、ほかの台帳でも判定がある 811組が同じ判定。
+  // 形の似た語の台帳で決めた 4,455組のうち、ほかの台帳でも判定がある 811組が同じ判定（12-15 にカタカナで似て見える組をつづり注意に足して 814組。requests/2026-12-15-katakana-lookalike-gaps.json）。
   const { checked, conflicts } = lookalikeFormConflicts()
   assert.deepEqual(conflicts, [])
   assert.equal(checked, 4455)
@@ -244,7 +244,7 @@ test('食いちがい：つづり注意・語根カードの似た語の台帳�
       }
     }
   }
-  assert.equal(both, 811)
+  assert.equal(both, 814)
 
   // 語の成り立ち 8,929件が名指しした語（「X と同じ語源」「遠い親戚」「X とは別の語源」）のうち、台帳で判定できるもの。
   const { claims, conflicts: storyConflicts } = storyClaimConflicts()
