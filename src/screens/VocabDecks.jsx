@@ -8,6 +8,7 @@ import { catalogStudyKnows } from '../lib/catalogStudy.js'
 import { useRowCallback } from '../lib/useRowCallback.js'
 import { useProgressiveCount } from '../lib/useProgressiveCount.js'
 import { CatalogListStudySwitch, useCatalogStudy } from '../components/CatalogStudySwitch.jsx'
+import { CatalogWordBookSelect, useCatalogWordBookSelection } from '../components/CatalogWordBookSelect.jsx'
 import { getLevel } from '../data/levels.js'
 import {
   VOCAB_FIELD_GROUPS,
@@ -248,7 +249,13 @@ function VocabularyCatalog({
 
   // 行に渡す操作は、行ごとに変わらない関数にする（行の memo が効くように、lib/useRowCallback.js）。
   const swipeFor = useRowCallback((row, swipeDirection) => handleSwipe(row, swipeDirection))
+  // 下部の「選ぶ」で語を選び、登録先の単語帳へまとめて入れる（2026-12-15）。全選択は、いま一覧に出る語（隠した語を除く）の全部。
+  const selection = useCatalogWordBookSelection({ contentId: 'vocab', ids: remainingRows.map((row) => row.word.id) })
   const openFor = useRowCallback((row) => {
+    if (selection.selecting) {
+      selection.toggle(row.word.id)
+      return
+    }
     if (!study.open(row.word.id)) openWord(row.word.id)
   })
 
@@ -311,11 +318,13 @@ function VocabularyCatalog({
           )}
           guide={(
             <p
-              className="whitespace-nowrap text-[10px] font-extrabold text-brand-700"
+              className="shrink-0 whitespace-nowrap text-[10px] font-extrabold leading-tight text-brand-700"
               aria-label={`左スワイプで${activityMeta.leftLabel}、右スワイプで${activityMeta.rightLabel}。スワイプ後は一時的に非表示になります。`}
               data-vocab-catalog-swipe-guide
             >
-              <span aria-hidden="true">← {activityMeta.leftLabel}｜{activityMeta.rightLabel} →</span>
+              {/* 下部の「選ぶ」のぶん幅を空けるよう、左右の案内を2行に積む（2026-12-15）。 */}
+              <span aria-hidden="true" className="block">← {activityMeta.leftLabel}</span>
+              <span aria-hidden="true" className="block text-right">{activityMeta.rightLabel} →</span>
             </p>
           )}
           toggleProps={{ 'data-vocab-catalog-tools-toggle': true }}
@@ -446,6 +455,7 @@ function VocabularyCatalog({
       </div>
 
       <CatalogListStudySwitch study={study} />
+      <CatalogWordBookSelect selection={selection} unit="語" />
       <div ref={listRef} className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-3" data-vocab-catalog-list>
         <div className="space-y-2">
           {visibleRows.slice(0, drawnCount).map((row) => (
@@ -456,6 +466,8 @@ function VocabularyCatalog({
               onSwipe={swipeFor(row)}
               // 行を押すと、この一覧の並びでその語から暗記を開く。教材にない語（自作の単語など）は今の詳細のまま。
               onOpen={openFor(row)}
+              selecting={selection.selecting}
+              selected={selection.selecting && selection.isSelected(row.word.id)}
               openLabel={catalogStudyKnows('vocab', row.word.id) ? `${row.word.word}から暗記する` : undefined}
               openHint={catalogStudyKnows('vocab', row.word.id) ? '暗記' : undefined}
             />

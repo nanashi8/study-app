@@ -24,6 +24,7 @@ import { CatalogListStudySwitch, useCatalogStudy } from './CatalogStudySwitch.js
 import { catalogStudyKnows } from '../lib/catalogStudy.js'
 import { useRowCallback } from '../lib/useRowCallback.js'
 import { useProgressiveCount } from '../lib/useProgressiveCount.js'
+import { CatalogWordBookSelect, useCatalogWordBookSelection } from './CatalogWordBookSelect.jsx'
 import { playMarkSound } from '../lib/soundEffects.js'
 
 const DEFAULT_PAGE_SIZE = 80
@@ -176,6 +177,11 @@ export function NormalLearningRecordList({
     },
   })
 
+  // 一覧を確認の画面では、下部の「選ぶ」で項目を選び、登録先の単語帳へまとめて入れる（2026-12-15）。
+  // 全選択は、いま一覧に出る行（隠した行を除く）の全部。
+  const selection = useCatalogWordBookSelection({ contentId, ids: remainingRows.map((row) => row.id) })
+  const selecting = docked && selection.selecting
+
   const afterCache = useRef(new WeakMap())
   const afterFor = (row) => {
     if (afterKey === undefined) return renderAfter(row.item, row)
@@ -190,6 +196,10 @@ export function NormalLearningRecordList({
   // 呼ばれるのは描き終えたあとなので、下で作る swipeRow を使える。
   const swipeFor = useRowCallback((row, direction) => swipeRow(row, direction))
   const openFor = useRowCallback((row) => {
+    if (selecting) {
+      selection.toggle(row.id)
+      return
+    }
     if (study.open(row.id)) return
     if (typeof onOpen === 'function') onOpen(row.item, row)
   })
@@ -246,11 +256,13 @@ export function NormalLearningRecordList({
   )
   const swipeGuide = (
     <p
-      className="whitespace-nowrap text-[10px] font-extrabold text-brand-700"
+      className="shrink-0 whitespace-nowrap text-[10px] font-extrabold leading-tight text-brand-700"
       aria-label={`左スワイプで${activityMeta.leftLabel}、右スワイプで${activityMeta.rightLabel}`}
       data-normal-learning-record-swipe-guide
     >
-      <span aria-hidden="true">← {activityMeta.leftLabel}｜{activityMeta.rightLabel} →</span>
+      {/* 下部の「選ぶ」のぶん幅を空けるよう、左右の案内を2行に積む（2026-12-15）。 */}
+              <span aria-hidden="true" className="block">← {activityMeta.leftLabel}</span>
+              <span aria-hidden="true" className="block text-right">{activityMeta.rightLabel} →</span>
     </p>
   )
   // 数えるのは呼び出し側が絞り込んだ項目だけ。内訳はスワイプで記録するたびに動く。
@@ -277,6 +289,7 @@ export function NormalLearningRecordList({
           {createPortal(<>{recordCounts}{swipeGuide}</>, dock.catalogStatusSlot)}
           {createPortal(activityTabs, dock.catalogTabsSlot)}
           <CatalogListStudySwitch study={study} />
+          <CatalogWordBookSelect selection={selection} unit={itemUnit} />
         </>
       ) : dock.catalogTools && typeof window !== 'undefined' ? null : (
         // タブと件数の行は、スクロールしても見えるように見出しの下へ貼りつける。数は記録のたびに変わる。
@@ -314,7 +327,9 @@ export function NormalLearningRecordList({
               activity={activity}
               onSwipe={swipeFor(row)}
               // 暗記のある教材は、行を押すとその行から暗記を開く。教材にない項目（長文だけの表現など）は今の詳細のまま。
-              onOpen={study.supported || typeof onOpen === 'function' ? openFor(row) : undefined}
+              onOpen={selecting || study.supported || typeof onOpen === 'function' ? openFor(row) : undefined}
+              selecting={selecting}
+              selected={selecting && selection.isSelected(row.id)}
               openLabel={catalogStudyKnows(contentId, row.id) ? `${row.title}から暗記する` : openLabel}
               openHint={catalogStudyKnows(contentId, row.id) ? '暗記' : openHint}
               titleLanguage={titleLanguage}

@@ -138,8 +138,8 @@ test('マイ単語も名前つきの単語帳も、名前の変更・並べ替�
   }
 })
 
-test('まとめて入れると500項目までで止め、外すときは指定した語だけを外す', () => {
-  const full = setNotebookSetItems(createStarterLearningNotebook(), MY_WORDS_SET_ID, 'vocab', ids(520), true, 1)
+test('まとめて入れると1,000項目までで止め、外すときは指定した語だけを外す', () => {
+  const full = setNotebookSetItems(createStarterLearningNotebook(), MY_WORDS_SET_ID, 'vocab', ids(1020), true, 1)
   assert.equal(full.sets[0].refs.length, NOTEBOOK_LIMITS.itemsPerSet)
   const removed = setNotebookSetItems(full, MY_WORDS_SET_ID, 'vocab', ids(3), false, 2)
   assert.deepEqual(removed.sets[0].refs.slice(0, 2), ids(2, 3).map((id) => `vocab:${id}`))
@@ -162,9 +162,9 @@ test('以前の「マイ単語」（myList）は、単語帳の1冊「マイ単�
   // 空の myList でも、以前は誰にでもあった「マイ単語」を用意する。
   assert.deepEqual(foldLegacyMyWords(undefined, []).sets.map((set) => [set.title, set.refs]), [['マイ単語', []]])
 
-  // 1冊500項目を超える分は「マイ単語2」へ続ける。
-  const many = foldLegacyMyWords(undefined, ids(620), { timestamp: 5 })
-  assert.deepEqual(many.sets.map((set) => [set.title, set.refs.length]), [['マイ単語', 500], ['マイ単語2', 120]])
+  // 1冊1,000項目を超える分は「マイ単語2」へ続ける。
+  const many = foldLegacyMyWords(undefined, ids(1120), { timestamp: 5 })
+  assert.deepEqual(many.sets.map((set) => [set.title, set.refs.length]), [['マイ単語', 1000], ['マイ単語2', 120]])
   // 40冊に届いていれば冊は増やさないが、語はノートに保存したまま残す。
   let crowded = createLearningNotebook()
   for (let index = 0; index < NOTEBOOK_LIMITS.sets; index++) {

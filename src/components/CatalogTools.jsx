@@ -7,6 +7,8 @@ import {
   registerCatalogTools,
   setCatalogStatusSlot,
   setCatalogSwitchSlot,
+  setCatalogSelectBarSlot,
+  setCatalogSelectButtonSlot,
   setCatalogTabsSlot,
 } from '../lib/studyDock.js'
 
@@ -96,13 +98,15 @@ export function CatalogTools({
     <>
       {viewTabs}
       {createPortal(
-        <section aria-label="一覧の表示としぼり込み" className="px-2 py-1" data-catalog-dock>
+        <section aria-label="一覧の表示としぼり込み" className="relative px-2 py-1" data-catalog-dock>
           {/* 1段目：絞り込んだ範囲の数と内訳、スワイプの案内。 */}
           <div className="mb-1 flex min-h-8 items-center gap-1.5" data-catalog-tools-status-row>
             <div ref={setCatalogStatusSlot} className="flex min-w-0 flex-1 items-center gap-1.5" data-catalog-dock-status>
               {status && <div className="min-w-0 flex-1">{status}</div>}
             </div>
             {guide}
+            {/* 単語帳に入れるための「選ぶ」ボタン。単語帳に入る教材の一覧が描く（CatalogWordBookSelect.jsx）。 */}
+            <div ref={setCatalogSelectButtonSlot} className="shrink-0 empty:hidden" data-catalog-dock-select-button />
           </div>
           {/* 2段目：記録の切替としぼり込みボタン。 */}
           <div className="flex min-h-11 items-center justify-between gap-1.5" data-catalog-tools-controls-row>
@@ -113,6 +117,8 @@ export function CatalogTools({
             <div ref={setCatalogSwitchSlot} className="shrink-0 empty:hidden" data-catalog-dock-switch />
             {toggle}
           </div>
+          {/* 選んでいるあいだ、2段の上に選択の操作を重ねる（CatalogWordBookSelect.jsx）。 */}
+          <div ref={setCatalogSelectBarSlot} className="absolute inset-0 empty:hidden" data-catalog-dock-select-bar />
         </section>,
         dock.catalogSlot,
       )}

@@ -8,6 +8,7 @@ import { catalogStudyKnows } from '../lib/catalogStudy.js'
 import { useRowCallback } from '../lib/useRowCallback.js'
 import { useProgressiveCount } from '../lib/useProgressiveCount.js'
 import { CatalogListStudySwitch, useCatalogStudy } from './CatalogStudySwitch.jsx'
+import { CatalogWordBookSelect, useCatalogWordBookSelection } from './CatalogWordBookSelect.jsx'
 import { selectProgressState } from '../lib/progressCode.js'
 import { LEARNING_CONTENTS } from '../lib/learningContentProgress.js'
 import {
@@ -474,7 +475,20 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
   // 行に渡す操作は、行ごとに変わらない関数にする（行の memo が効くように、lib/useRowCallback.js）。
   // 呼ばれるのは描き終えたあとなので、下で作る関数を使える。
   const swipeFor = useRowCallback((row, swipeDirection) => handleRowSwipe(row, swipeDirection))
-  const openFor = useRowCallback((row) => openRecordRow(row))
+  // 単語帳に入る教材は、下部の「一覧」から選んだ項目を登録先の単語帳へまとめて入れる（2026-12-15）。
+  // 記録できる教材は「選ぶ」で選択モードに入り、もとから押すと選ぶ教材（英文法など）はその選択をそのまま使う。
+  // 全選択は、いま一覧に出る行（隠した行を除く）の全部。
+  const selection = useCatalogWordBookSelection(supportsDirectReview
+    ? { contentId: content.id, ids: remainingRows.map((row) => row.id) }
+    : { contentId: content.id, ids: remainingRows.map((row) => row.id), selected: selectedIds, setSelected: setSelectedIds })
+  const selectingRecords = supportsDirectReview && selection.selecting
+  const openFor = useRowCallback((row) => {
+    if (selectingRecords) {
+      selection.toggle(row.id)
+      return
+    }
+    openRecordRow(row)
+  })
 
   // いまの見え方を端末へ保存し続ける。教材・一覧の種類ごとに別に保つ。
   useRememberedCatalog(`content:${content.id}:${catalogView}`, (scrollTop) => catalogReturnState({
@@ -554,11 +568,13 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
           ) : null}
           guide={supportsDirectReview ? (
             <p
-              className="whitespace-nowrap text-[10px] font-extrabold text-brand-700"
+              className="shrink-0 whitespace-nowrap text-[10px] font-extrabold leading-tight text-brand-700"
               aria-label={`左スワイプで${recordActivityMeta.leftLabel}、右スワイプで${recordActivityMeta.rightLabel}。スワイプ後は一時的に非表示になります。`}
               data-learning-catalog-swipe-guide
             >
-              <span aria-hidden="true">← {recordActivityMeta.leftLabel}｜{recordActivityMeta.rightLabel} →</span>
+              {/* 下部の「選ぶ」のぶん幅を空けるよう、左右の案内を2行に積む（2026-12-15）。 */}
+              <span aria-hidden="true" className="block">← {recordActivityMeta.leftLabel}</span>
+              <span aria-hidden="true" className="block text-right">{recordActivityMeta.rightLabel} →</span>
             </p>
           ) : null}
           toggleProps={{ 'data-learning-catalog-tools-toggle': true }}
@@ -718,6 +734,7 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
       </div>
 
       <CatalogListStudySwitch study={study} />
+      <CatalogWordBookSelect key={content.id} selection={selection} unit={content.unit} />
       <div ref={listRef} className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-3" data-learning-catalog-list>
         {/* 記録できる教材の数と案内は上の部分（しぼり込みの部品）に置く。ここは1件ずつ学ぶ教材だけ。 */}
         {supportsDirectReview ? null : (
@@ -743,6 +760,8 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
               activity={recordActivity}
               onSwipe={swipeFor(row)}
               onOpen={openFor(row)}
+              selecting={selectingRecords}
+              selected={selectingRecords && selection.isSelected(row.id)}
               openLabel={catalogStudyKnows(content.id, row.id) ? `${row.title}から暗記する` : undefined}
               openHint={catalogStudyKnows(content.id, row.id) ? '暗記' : undefined}
             /> : <LearningRecordRow
@@ -751,6 +770,8 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
               activity={recordActivity}
               onSwipe={swipeFor(row)}
               onOpen={openFor(row)}
+              selecting={selectingRecords}
+              selected={selectingRecords && selection.isSelected(row.id)}
               openLabel={catalogStudyKnows(content.id, row.id) ? `${row.title}から暗記する` : `この${content.unit}を${action.verb}`}
               openHint={catalogStudyKnows(content.id, row.id) ? '暗記' : action.verb}
               titleLanguage={content.group === 'english' ? 'en' : 'ja'}

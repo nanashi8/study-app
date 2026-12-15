@@ -133,7 +133,7 @@ import {
   updateNotebookSet as updateNotebookSetState,
 } from '../lib/learningNotebook.js'
 import { updateLearningContentPlan } from '../lib/learningContentPlan.js'
-import { wordBookSlotAction, wordBookSlotStatus } from '../lib/wordBookSlot.js'
+import { wordBookAddAction, wordBookSlotAction, wordBookSlotStatus } from '../lib/wordBookSlot.js'
 import {
   ALL_PROGRESS_RESET_GROUP_IDS,
   RESET_PRESERVED_PROGRESS_FIELDS,
@@ -1448,7 +1448,7 @@ export const useStore = create(
         })),
 
       // 単語帳ボタン：登録先の冊に refs（「教材:ID」の並び）を入れる。全部入っていれば外す。
-      // 登録先がいっぱい（500項目）・単語帳がないときは何も変えない。結果を返し、画面下部で知らせる。
+      // 登録先がいっぱい（1,000項目）・単語帳がないときは何も変えない。結果を返し、画面下部で知らせる。
       toggleWordBookSlot: (refs) => {
         const status = wordBookSlotStatus(get().learningNotebook, refs)
         const action = wordBookSlotAction(status)
@@ -1469,11 +1469,31 @@ export const useStore = create(
           : { ...result, removed: status.present - now }
       },
 
+      // 一覧を確認で選んだ項目を、登録先へまとめて入れる（外さない、2026-12-15）。
+      // 入っていない項目が登録先の空きより多いときは1つも入れず、空き（room）を返して画面下部で知らせる。
+      addToWordBookSlot: (refs) => {
+        const status = wordBookSlotStatus(get().learningNotebook, refs)
+        const action = wordBookAddAction(status)
+        const result = {
+          action,
+          bookId: status.book?.id ?? null,
+          bookTitle: status.book?.title ?? '',
+          requested: status.refs.length - status.present,
+          room: status.room,
+          added: 0,
+          removed: 0,
+        }
+        if (action !== 'add') return result
+        get().setNotebookSetRefs(status.book.id, status.refs, true)
+        const after = new Set(get().learningNotebook.sets.find((item) => item.id === status.book.id)?.refs ?? [])
+        return { ...result, added: status.refs.filter((ref) => after.has(ref)).length - status.present }
+      },
+
       // 単語帳へ1項目を入れる・外す。英単語を入れたときは辞書履歴にも残す（どの冊でも同じ）。
       setNotebookSetItem: (setId, domain, itemId, included) =>
         get().setNotebookSetRefs(setId, [`${domain}:${itemId}`], included),
 
-      // まとめて入れる・外す（長文や写真の読み取りの全語など）。1冊500項目を超える分は入らない。
+      // まとめて入れる・外す（長文や写真の読み取りの全語など）。1冊1,000項目を超える分は入らない。
       setNotebookSetItems: (setId, domain, itemIds, included) =>
         get().setNotebookSetRefs(
           setId,
