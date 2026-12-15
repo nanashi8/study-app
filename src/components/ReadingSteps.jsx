@@ -161,7 +161,6 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
   const steps = readingStepsOf(stepIds)
   const innerScrollRef = useRef(null)
   const regionRef = useRef(null)
-  const [drag, setDrag] = useState(0)
   const anchorRef = useRef(null)
   const previousStepRef = useRef(step)
   const [marks, setMarks] = useState(shownMarks)
@@ -198,10 +197,20 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
     }
   }, [step])
 
+  // 指に合わせて本文を横へずらす。動かすたびに本文（数千の語）を描き直すと、指の動き1回に
+  // 30〜170ms（CPU 4倍減速）かかって指に付いてこなかった（2026-12-16 requests/2026-12-16-swipe-performance.json）。
+  // そこで React の state にせず、欄の style を直接書き換える（暗記カードの CardSwipeRegion と同じ）。
+  const placeRegion = (offset) => {
+    const region = regionRef.current
+    if (!region) return
+    region.style.transitionDuration = offset ? '0ms' : ''
+    region.style.transform = offset ? `translateX(${offset}px)` : ''
+  }
+
   useHorizontalSwipe(regionRef, {
-    onDrag: (offset) => setDrag(Math.max(-60, Math.min(60, offset * 0.35))),
+    onDrag: (offset) => placeRegion(Math.max(-60, Math.min(60, offset * 0.35))),
     onEnd: (direction) => {
-      setDrag(0)
+      placeRegion(0)
       const next = nextReadingStep(step, direction, stepIds)
       if (next !== step) change(next)
     },
@@ -230,7 +239,6 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
             'min-h-full touch-pan-y transition-transform duration-150',
             ...DISCOURSE_MARK_TOGGLES.filter((item) => !marks[item.id]).map((item) => item.hideClass),
           )}
-          style={drag ? { transform: `translateX(${drag}px)`, transitionDuration: '0ms' } : undefined}
           data-reading-swipe-region
         >
           {step === 'prep' ? prep : step === 'check' ? check : renderText(step)}

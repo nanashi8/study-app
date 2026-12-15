@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-16-swipe-performance",
+  "title": "スワイプ操作の動きが重い原因を突き止めて改善する",
+  "asked": [
+    "アプリのスワイプ操作の動きが重い原因を突き止めて改善しなさい。"
+  ],
+  "sessions": [
+    "30fd728a-235e-45c1-a69c-c952933399b6"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "cause-measured",
+      "text": "スワイプのある全部の場所で、指の動き1回あたりの処理時間を実ブラウザ（CPU 4倍減速）で測り、重い場所と原因を台帳に書く",
+      "population": "useHorizontalSwipe を使う全6か所（暗記カード CardSwipeRegion・一覧の行 CatalogItemRow・VocabularyHistoryRow・長文の段 ReadingSteps・テスト useQuizSwipe（3画面）・英作文の問題文 WritingExamMidway）",
+      "check": "node --test tests/swipe-drag-no-rerender.test.mjs",
+      "status": "done",
+      "progress": "6か所中6か所を確かめた（実ブラウザ・CPU 4倍減速・指の動き1回あたり）。長文の段（ReadingSteps）：受験長文 32〜171ms・ロングリーディング 15〜57ms（1フレームの持ち時間16msを大きく越える）。暗記カード 0.1〜0.8ms・長文の単語まとめの行 1.4ms・テスト（意味）0ms は軽い。英作文の問題文は onDrag なし。原因：長文の段が指の動きのたびに setDrag で本文の欄（数千の語の部品と、文ごとの描画後の位置の測り直し）を描き直していた"
+    },
+    {
+      "id": "drag-no-big-rerender",
+      "text": "指の動きのたびに大きな中身（長文の本文・暗記カード）を React で描き直さない。動かす量は要素の style へ直接書く",
+      "population": "useHorizontalSwipe の onDrag を持つ全4か所（CardSwipeRegion・ReadingSteps・CatalogItemRow・VocabularyHistoryRow）。本文やカードを包む2か所は描き直しなし、1行だけ描き直す2か所は理由を書いて残す",
+      "check": "node --test tests/swipe-drag-no-rerender.test.mjs",
+      "status": "done",
+      "progress": "onDrag を持つ4か所中4か所。長文の段は style を直接書く形に直し、指の動き1回が 1.3〜6ms に（直す前 15〜195ms）。暗記カードは前から style を直接書く。一覧の行2か所は描き直すのが1行だけで 1.4ms のため state のまま残した（テストの表に理由）",
+      "notes": "指を離したあとの段の切り替え（とくに④文型）は本番版・CPU 4倍減速で 受験長文 約240ms・名作の英語 約540ms かかる。文ごとの位置の測り直しをまとめる書き換え（配置の計算 189回→2回）を試したが時間は変わらず（本文の部品の数そのものの描画が大半）、効果がないので戻した。ここは直していない"
+    },
+    {
+      "id": "reading-swipe-still-works",
+      "text": "長文の4画面（受験長文・ロングリーディング・基礎長文・名作の英語）で、払うと段が移り、短く戻すと元の位置へ戻る",
+      "population": "長文の段を使う4画面",
+      "check": "node --test tests/reading-layered-views-swipe.test.mjs",
+      "status": "done",
+      "progress": "4画面中4画面で、払うと②→③→④→⑤→⑥、逆で②へ戻る（tests/reading-layered-views-swipe.test.mjs 通過）。短く引いて離すと、動かしている間は指に付いて動き（translateX(-10.5px)）、離すと transform が消えて②のまま（4画面中4画面を実ブラウザで確かめた）"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
