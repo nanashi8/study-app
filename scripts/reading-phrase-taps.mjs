@@ -3,6 +3,7 @@
 // 熟語の見出しの語（変化形を含む）に当たる語の番号を求め、src/data/reading-phrase-taps.js に書く。
 // 使い方：node scripts/reading-phrase-taps.mjs（--check で、書き出しと台帳が合っているかだけを確かめる）
 import { readFileSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
 import { PHRASES_BY_ID } from '../src/data/phrases.js'
 import { literalWords } from '../src/lib/reading-literal.js'
 import { verbForms, nounForms, OCR_IRREGULAR_FORMS } from '../src/lib/ocrWordForms.js'
@@ -14,11 +15,29 @@ const root = new URL('..', import.meta.url).pathname
 const reviewPath = `${root}scripts/data/reading-phrase-tap-review.tsv`
 const outPath = `${root}src/data/reading-phrase-taps.js`
 
-// 見出しの中で、本文の語に当てない置き場所の語。
-const PLACEHOLDERS = new Set(['a', 'b', 'c', 's', 'v', 'do', 'doing', 'done', 'one', "one's", 'oneself', 'someone', 'something', 'sb', 'sth', '比較級'])
+// 見出しの中の置き場所の語。大文字の A・B・S・V は中身が入る置き場所なので本文の語に当てない。
+// 小文字の a（冠詞）・one（数）は熟語の語として当てる（for a long time の a、one of の one。
+// requests/2026-12-15-phrase-arc-article-gap.json：a を外していたため、a に下線も曲線も付かなかった）。
+// one's・oneself は本文の所有の語（their・his など）・-self の語に当てる（on their own、by himself）。
+// do・doing・someone・something などは、見出しの最後なら中身の置き場所（going to do の do は本文の動詞）なので当てず、
+// あとに熟語の語が続くなら熟語の語として当てる（have A to do with B の do、something of a の something）。
+const SLOT_WORDS = new Set(['do', 'doing', 'done', 'someone', 'something', 'sb', 'sth', '比較級'])
+const POSSESSIVES = ['my', 'your', 'his', 'her', 'its', 'our', 'their', "one's"]
+const REFLEXIVES = ['myself', 'yourself', 'himself', 'herself', 'itself', 'ourselves', 'yourselves', 'themselves', 'oneself']
 
-function headWords(phrase) {
-  return literalWords(phrase.replace(/[~〜…]|\.\.\./g, ' ')).map((item) => item.word).filter((word) => !PLACEHOLDERS.has(word))
+export function headWords(phrase) {
+  const text = phrase.replace(/[~〜…—]|\.\.\./g, ' ')
+  const items = literalWords(text)
+  return items.flatMap((item, order) => {
+    const raw = text.slice(item.start, item.end)
+    if (/^[ABCSV]$/.test(raw)) return []
+    if (item.word === "one's") return [{ word: item.word, forms: new Set(POSSESSIVES) }]
+    if (item.word === 'oneself') return [{ word: item.word, forms: new Set(REFLEXIVES) }]
+    if (SLOT_WORDS.has(item.word)) return order === items.length - 1 ? [] : [{ word: item.word, forms: new Set([item.word]) }]
+    if (item.word === 'a') return [{ word: item.word, forms: new Set(['a', 'an']) }]
+    if (item.word === 'the') return [{ word: item.word, forms: new Set(['the']) }]
+    return [{ word: item.word, forms: formsOf(item.word) }]
+  })
 }
 
 function formsOf(word) {
@@ -56,17 +75,39 @@ export function buildPhraseTaps() {
       continue
     }
     // 見出しの語を前から順に、当たった語句の中で探す（なくてもよい語 be・a・the などは飛ばす）。
-    const heads = headWords(phrase.phrase).map(formsOf)
+    const heads = headWords(phrase.phrase).map((head) => head.forms)
     const indices = []
+    const matched = []
     let k = 0
-    for (const forms of heads) {
+    for (const [order, forms] of heads.entries()) {
       let found = -1
       // Clean-Up・grown-up・there's のように、ハイフンや短縮形で1語になった語は、部分で当てる。
       for (let j = k; j < span.length; j += 1) if (forms.has(span[j]) || span[j].split(/[-']/).some((part) => forms.has(part))) { found = j; break }
       if (found < 0) continue
       indices.push(start + found)
+      matched.push({ forms, at: found, order })
       k = found + 1
     }
+    // 照合の当たりの語句が見出しの最後の語の手前で切れたとき（something of a の a）は、見出しの前の語がそろっていれば、
+    // 語句のすぐ後ろに続く語に当てる。
+    if (matched.length && matched.every((item, order) => item.order === order)) {
+      let next = span.length
+      for (const forms of heads.slice(matched.length)) {
+        if (!forms.has(words[start + next])) break
+        indices.push(start + next)
+        matched.push({ forms, at: next, order: matched.length })
+        next += 1
+      }
+    }
+    // 同じ語が2度ある語句（scores on scores of、as you are as handsome as any）は、前から当てると先の語に当たるので、
+    // 後ろの語から順に、次の語の手前でいちばん近い同じ語へ寄せる（熟語の語どうしをいちばん近くにする）。
+    for (let order = matched.length - 2; order >= 0; order -= 1) {
+      const { forms, at } = matched[order]
+      for (let j = Math.min(matched[order + 1].at, span.length) - 1; j > at; j -= 1) {
+        if (forms.has(span[j]) || span[j].split(/[-']/).some((part) => forms.has(part))) { matched[order].at = j; break }
+      }
+    }
+    indices.splice(0, indices.length, ...matched.map((item) => start + item.at))
     if (!indices.length) {
       problems.push(`${id}#${number} ${phraseId}：見出しの語が見つからない`)
       continue
@@ -110,15 +151,18 @@ function render(taps) {
   return lines.join('\n')
 }
 
-const { taps, problems } = buildPhraseTaps()
-if (problems.length) {
-  console.error(problems.join('\n'))
-  process.exitCode = 1
-} else if (process.argv.includes('--check')) {
-  const same = readFileSync(outPath, 'utf8') === render(taps)
-  console.log(same ? '熟語の表は台帳と合っています' : '熟語の表が台帳と合いません（node scripts/reading-phrase-taps.mjs で作り直す）')
-  if (!same) process.exitCode = 1
-} else {
-  writeFileSync(outPath, render(taps))
-  console.log(`${Object.values(taps).reduce((sum, item) => sum + Object.values(item).reduce((s, list) => s + list.length, 0), 0)}件を書きました`)
+// 道具として流したときだけ書く（テストは buildPhraseTaps・headWords を読むだけ）。
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const { taps, problems } = buildPhraseTaps()
+  if (problems.length) {
+    console.error(problems.join('\n'))
+    process.exitCode = 1
+  } else if (process.argv.includes('--check')) {
+    const same = readFileSync(outPath, 'utf8') === render(taps)
+    console.log(same ? '熟語の表は台帳と合っています' : '熟語の表が台帳と合いません（node scripts/reading-phrase-taps.mjs で作り直す）')
+    if (!same) process.exitCode = 1
+  } else {
+    writeFileSync(outPath, render(taps))
+    console.log(`${Object.values(taps).reduce((sum, item) => sum + Object.values(item).reduce((s, list) => s + list.length, 0), 0)}件を書きました`)
+  }
 }

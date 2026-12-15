@@ -25,7 +25,9 @@ test('全件で印が決まっていて、表と台帳が今の本文・文脈�
   for (const item of items) counts[item.label] = (counts[item.label] ?? 0) + 1
   // 2026-12-15 の数（本文・台帳を変えたら数え直して理由を書く）。不冠・定冠は同じ日の依頼（requests/2026-12-15-article-not-gloss-swipe.json）で足した。
   assert.deepEqual(counts, {
-    定冠: 2406, 不冠: 1694, 不: 471, 受: 414, 関代: 323, 接: 275, 現完: 138, 進: 107, 否: 96, 誘: 61, 過完: 60, 形主: 40, 関副: 31,
+    // 不冠は、a few・such a・What a などの a を熟語の語に入れて、熟語と重なる冠詞のまとまり51件を熟語の曲線にした
+    // （requests/2026-12-15-phrase-arc-article-gap.json）。
+    定冠: 2406, 不冠: 1643, 不: 471, 受: 414, 関代: 323, 接: 275, 現完: 138, 進: 107, 否: 96, 誘: 61, 過完: 60, 形主: 40, 関副: 31,
     疑: 23, 現完受: 15, 否受: 14, 形目: 12, 完: 11, 非人: 10, 進受: 8, 否過完: 7, 否現完: 6, 過完受: 6, 否進: 5, 強: 4, 現完進: 4,
     否現完受: 3, 強構: 3, 否疑: 2, 仮: 1, 過完進: 1, 仮過完: 1,
   })
@@ -57,7 +59,7 @@ test('画面は表からまとまりを引き、押した語が印のまとま�
 // doとnotとrunをつながないと（確認への答え：不冠・定冠／冠詞から名詞まで／名詞のまとまりの訳）。
 test('冠詞は名詞までのまとまりで「不冠・定冠 まとまりの訳」になり、not・never は be・have・do のまとまりに入る', () => {
   const article = items.filter((item) => item.kind === 'article')
-  assert.equal(article.length, 4100) // 定冠 2406・不冠 1694
+  assert.equal(article.length, 4049) // 定冠 2406・不冠 1643（a few などの a を熟語の語にして 51件減った）
   assert.ok(article.every((item) => item.indices.length >= 2 && /^(?:不冠|定冠) \S/.test(item.gloss)), '冠詞だけのまとまりがある')
   assert.ok(!article.some((item) => /[^も]の$/u.test(item.gloss)), '「の」で終わる訳（名詞のない訳）がある')
   const bad = []
