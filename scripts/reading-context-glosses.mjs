@@ -164,13 +164,16 @@ export function readDecisions() {
 }
 
 /** すべての対象の、下線の下に出す意味。{ glosses: Map(key → { gloss, how }), left: [target], stale: [..], unused: [..] } */
+const FUNCTION_WORDS = new Set(['a', 'an', 'the', 'to', 'too', 'that', 'and', 'or', 'but', 'of', 'in', 'on', 'at', 'for', 'with', 'by', 'from', 'as', 'it', 'its', 'they', 'them', 'their', 'this', 'these', 'those', 'so', 'such', 'more', 'most', 'some', 'any', 'all', 'one', 'no', 'not', 'very', 'than', 'if', 'when', 'while', 'who', 'which', 'what', 'where', 'how', 'why', 'there', 'here', 'he', 'she', 'him', 'her', 'his', 'we', 'us', 'our', 'you', 'your', 'i', 'me', 'my', 'be', 'is', 'are', 'was', 'were', 'been', 'being', 'am', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'can', 'could', 'may', 'might', 'must', 'should', 'shall', 'up', 'down', 'out', 'off', 'over', 'under', 'about', 'into', 'through', 'after', 'before', 'also', 'only', 'just', 'still', 'even', 'then', 'now', 'well', 'much', 'many', 'each', 'every', 'other', 'another', 'own', 'same'])
+
 export function buildContextGlosses() {
   const decisions = readDecisions()
   const used = new Set()
   const glosses = new Map()
   const left = []
   const stale = []
-  for (const target of contextGlossTargets()) {
+  const targets = contextGlossTargets()
+  for (const target of targets) {
     if (isSingleGloss(target.meaning)) {
       glosses.set(target.key, { gloss: target.senses[0], how: 'one', meaning: target.meaning })
       continue
@@ -191,6 +194,35 @@ export function buildContextGlosses() {
       continue
     }
     left.push({ ...target, candidates: hit })
+  }
+  // ⑤和訳に合わせる（requests/2026-12-15-article-not-gloss-swipe.json。2026-12-15 利用者：improve は和訳で「改善する」なのに、
+  // 下線の下は「よくする」）。内容語で、決めた意味が⑤和訳に出ず、辞書の意味のうち1つだけが⑤和訳にそのままの形で出ていて、
+  // その言い方が同じ文の別の語の意味でないときは、⑤和訳の言い方にそろえる。
+  const bySentence = new Map()
+  for (const target of targets) {
+    const key = `${target.id}\t${target.n}`
+    if (!bySentence.has(key)) bySentence.set(key, [])
+    bySentence.get(key).push(target)
+  }
+  const plainCore = (text) => String(text ?? '').replace(/〜/g, '').replace(/（[^）]*）/g, '')
+  for (const list of bySentence.values()) {
+    for (const target of list) {
+      const decided = glosses.get(target.key)
+      if (!decided || decided.how === 'one' || target.senses.length < 2 || FUNCTION_WORDS.has(target.word.toLowerCase())) continue
+      const current = plainCore(decided.gloss)
+      if (!current || /^（/.test(decided.gloss) || target.sentenceJa.includes(current)) continue
+      const hit = target.senses.filter((sense) => core(sense).length >= 2 && target.sentenceJa.includes(core(sense)))
+      if (hit.length !== 1 || hit[0] === decided.gloss) continue
+      const wanted = core(hit[0])
+      if (wanted.length < 2) continue
+      // 動詞の意味を名詞の意味に（object の「物」を「反対する」に）変えない：今の意味と置きかえる意味の、動詞らしさがそろうときだけ。
+      const verbLike = (text) => /(?:う|く|ぐ|す|つ|ぬ|ぶ|む|る|た|だ)$/u.test(plainCore(text))
+      if (verbLike(decided.gloss) !== verbLike(hit[0])) continue
+      const stem = target.word.toLowerCase().slice(0, 5)
+      const takenByOther = list.some((other) => other !== target && other.word.toLowerCase().slice(0, 5) !== stem && plainCore(glosses.get(other.key)?.gloss).includes(wanted))
+      if (takenByOther) continue
+      glosses.set(target.key, { ...decided, gloss: hit[0], how: decided.how === 'read' ? 'read' : 'auto', fromSentence: true })
+    }
   }
   const unused = [...decisions.keys()].filter((key) => !used.has(key))
   return { glosses, left, stale, unused }

@@ -45,7 +45,9 @@ test('②の段の語の並びは2通りとも、開いた語の意味を受け�
   assert.match(source, /single && 'inline-flex [^']*flex-col/)
   assert.match(source, /data-reading-word-gloss/)
   assert.match(source, /aria-expanded=\{glossFor \? Boolean\(entry\) : undefined\}/)
-  // 開いた語をもう一度押すと閉じ、段を移ると全部閉じる。
+  // 開いた語をもう一度押すと閉じる。段を移っても閉じず、長文ごとに覚えて②へ戻ったときにそのまま出す
+  // （2026-12-15 利用者：画面をスワイプして戻ると下線の表示状態がリセットされてしまう。requests/2026-12-15-article-not-gloss-swipe.json）。
   assert.match(source, /if \(currentView === 'words' && openedEntry\)/)
-  assert.match(source, /setOpenedGlosses\(\{\}\)/)
+  assert.doesNotMatch(source, /setOpenedGlosses\(\{\}\)/)
+  assert.match(source, /OPENED_GLOSSES\.set\(openedKey, next\)/)
 })

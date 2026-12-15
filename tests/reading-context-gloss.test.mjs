@@ -58,3 +58,12 @@ test('②語句の段を描く5画面が、文脈の意味の表の鍵（長文�
   }
   for (const [file, prop] of Object.entries(screens)) assert.ok(read(file).includes(prop), `${file}：${prop}`)
 })
+
+// 2026-12-15 利用者：和訳の中の意味と下線部の意味が異なるものがある。improveは和訳で改善するだが、下線の下はよくするとなっている
+// （requests/2026-12-15-article-not-gloss-swipe.json）。辞書の意味のうち1つだけが⑤和訳にそのまま出ていれば、その言い方にそろえる。
+test('下線の下の意味は⑤和訳の言い方にそろう（improve は「改善する」）', () => {
+  const aligned = [...glosses.values()].filter((entry) => entry.fromSentence)
+  // 2026-12-15：⑤和訳の言い方にそろえたのは 818件（本文・台帳・辞書を変えたら数え直して理由を書く）。
+  assert.equal(aligned.length, 818)
+  assert.equal(readingContextGloss('p_2_quiet_technology', 19, 6, ''), '改善する')
+})

@@ -33,10 +33,13 @@ import { readingRoleAt } from '../data/reading-role-labels.js'
 // 下線の下に出す意味は、文脈で決まる意味1つ（品詞名なし）。表 src/data/reading-context-glosses.js を、画面が渡す鍵 contextId
 // （長文・作品の id、英作文の問題文は writing:<課題の id>）で引く。下の意味のカードは今までどおり辞書の意味を全部出す
 // （requests/2026-12-15-reading-phrase-arc-gloss.json）。
+// 開いた意味は長文ごとに覚えておき（OPENED_GLOSSES）、段を払って③〜⑥へ移ってから②へ戻っても、開いた下線と意味をそのまま出す
+// （requests/2026-12-15-article-not-gloss-swipe.json）。
 // 単独では意味のない文法の働きをする語（完了の has・進行の are・不定詞の to・関係詞など）は、文脈の意味の代わりに働きの印を出す。
 // be・have・do は本動詞まで曲線でつないで「現完 働く」のように印と本動詞の意味、ほかは印だけ（src/data/reading-role-labels.js、
 // requests/2026-12-15-aux-role-labels.json）。押した語が印のまとまりに入っていれば、熟語よりも先にそのまとまりを開く。
 const VIEW_IDS = ['words', 'literal', 'svoc', 'japanese']
+const OPENED_GLOSSES = new Map()
 const readView = (value) => (VIEW_IDS.includes(value) ? value : 'words')
 
 const structureDisplayParts = (parts = []) => parts.map((part) => ({
@@ -352,14 +355,19 @@ export function LayeredReadingText({
   const recordVocabHistory = useStore((state) => state.recordVocabHistory)
   const settings = useContentSettings()
   const [activeWord, setActiveWord] = useState(null)
-  const [openedGlosses, setOpenedGlosses] = useState({})
+  const openedKey = contextId ? `${contextId}#${paragraphs[0]?.[0]?.index ?? 0}` : null
+  const [openedGlosses, setOpenedState] = useState(() => (openedKey && OPENED_GLOSSES.get(openedKey)) || {})
+  const setOpenedGlosses = (update) => setOpenedState((before) => {
+    const next = typeof update === 'function' ? update(before) : update
+    if (openedKey) OPENED_GLOSSES.set(openedKey, next)
+    return next
+  })
   const currentView = readView(view)
-  // 段を変えたら、前の段で押した語の意味は閉じる。
+  // 段を変えたら、下の意味のカードだけ閉じる（開いた下線と意味は残す）。
   const [shownView, setShownView] = useState(currentView)
   if (shownView !== currentView) {
     setShownView(currentView)
     setActiveWord(null)
-    setOpenedGlosses({})
   }
 
   const tapWord = (token, index, wordIndex = null) => {
