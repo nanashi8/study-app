@@ -17,13 +17,17 @@ import { readingWordExtra } from '../data/reading-word-extra.js'
 
 // 英語の長文の本文を、4つの見え方で描く（受験長文・ロングリーディング・基礎長文・名作の英語で共通）。
 // 6段（ReadingSteps.jsx）の②〜⑤に当たる。
-//   words     … 英文だけ。単語・熟語を押すと意味が出る
+//   words     … 英文だけ。単語・熟語を押すと、その語の真下に意味が出る（もう一度押すと閉じる。5語を含む英文の単語確認と同じ形）
 //   literal   … 英語の語句の真下に、その語句の直訳（語順訳）
 //   svoc      … 文の入れ子（主節の要素 → その中の節・句の要素 …）を語句の下に外側から1段ずつの役割の線で示し、
 //               いちばん下に語句ごとの直訳（NestedRoleSentence.jsx。2026-12-08）。難しい文は前にキーポイント
 //   japanese  … 英文の下に日本語訳
 // 段の切り替えと指で払う操作は ReadingSteps が持つ。
 // 英文の段落は両端そろえ（text-justify。行の右端のでこぼこをなくす。語の途中では切らない。2026-12-08）。
+// ②語句の段で開いた語の意味（openedGlosses。鍵は「文の番号:文の中の語の番号」）は、5語を含む英文の単語確認と同じく、
+// 押すと語の真下に開き、もう一度押すと閉じ（下のカードもその語なら閉じる）、いくつでも開いておける。段を移ると全部閉じる。
+// 意味を開いた段落は、両端そろえをやめて左にそろえる（意味の幅で行の語どうしの間が大きく空くため）。意味のない語は「—」。
+// （requests/2026-12-15-reading-words-inline-gloss.json）
 const VIEW_IDS = ['words', 'literal', 'svoc', 'japanese']
 const readView = (value) => (VIEW_IDS.includes(value) ? value : 'words')
 
@@ -38,7 +42,9 @@ const structureDisplayParts = (parts = []) => parts.map((part) => ({
 // 押せる語の並び。語でない記号はそのまま出す。
 // wordStart：この並びの最初の語が、文の頭から何番目の語か（熟語の表の語の番号と合わせる）。
 // activeIndices：押した熟語の語の番号。熟語の語は全部に色を付ける。
-function TapWords({ text, onWord, activeKey, wordStart = 0, activeIndices = null }) {
+// glossFor：②語句の段だけ。(index) => 開いた語の意味（開いていなければ undefined）。開いた語は、5語を含む英文の
+// 単語確認（WordSentenceQuestion）と同じく、語の真下に意味を出す（requests/2026-12-15-reading-words-inline-gloss.json）。
+function TapWords({ text, onWord, activeKey, wordStart = 0, activeIndices = null, glossFor = null }) {
   let wordIndex = wordStart - 1
   return tokenize(text).map((token, tokenIndex) => {
     if (token.space) return ' '
@@ -50,6 +56,8 @@ function TapWords({ text, onWord, activeKey, wordStart = 0, activeIndices = null
       return <span key={tokenIndex}>{`${token.pre}${token.word}${token.post}`}</span>
     }
     const active = activeIndices ? activeIndices.includes(index) : activeKey === token.key
+    const gloss = glossFor ? glossFor(index) : undefined
+    const opened = gloss !== undefined
     return (
       <span key={tokenIndex}>
         {token.pre}
@@ -62,13 +70,22 @@ function TapWords({ text, onWord, activeKey, wordStart = 0, activeIndices = null
             event.preventDefault()
             onWord(token, index)
           }}
+          aria-expanded={glossFor ? opened : undefined}
           className={cx(
             'cursor-pointer rounded px-px transition-colors active:bg-brand-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-400',
-            active && 'bg-brand-200',
+            opened && 'inline-flex max-w-[9em] flex-col items-center text-center indent-0 leading-tight',
+            active && !opened && 'bg-brand-200',
           )}
           data-reading-word={token.key}
         >
-          {token.word}
+          {opened ? (
+            <>
+              <span className={cx('rounded px-0.5 border-b-[3px] border-brand-500', active ? 'bg-brand-200' : 'bg-brand-50')}>{token.word}</span>
+              <span lang="ja" className="whitespace-normal pt-0.5 font-sans text-xs font-extrabold text-brand-700" data-reading-word-gloss>
+                {gloss || '—'}
+              </span>
+            </>
+          ) : token.word}
         </span>
         {token.post}
       </span>
@@ -80,14 +97,14 @@ function TapWords({ text, onWord, activeKey, wordStart = 0, activeIndices = null
 // そのまま見せる（sentence.display）。印の中と外を分けて押せる語を並べ、語の番号は文の頭から数え続ける。
 const DISPLAY_MARK = /\[\[([^|\]]*)\|([^\]]+)\]\]/gu
 const wordCount = (text) => tokenize(text).filter((token) => token.word).length
-function DisplayTapWords({ text, onWord, activeIndices }) {
+function DisplayTapWords({ text, onWord, activeIndices, glossFor = null }) {
   const parts = []
   let last = 0
   let words = 0
   const plainPart = (body, key) => {
     const start = words
     words += wordCount(body)
-    return <TapWords key={key} text={body} onWord={onWord} activeIndices={activeIndices} wordStart={start} />
+    return <TapWords key={key} text={body} onWord={onWord} activeIndices={activeIndices} wordStart={start} glossFor={glossFor} />
   }
   for (const match of text.matchAll(DISPLAY_MARK)) {
     if (match.index > last) parts.push(plainPart(text.slice(last, match.index), `t${last}`))
@@ -241,16 +258,30 @@ export function LayeredReadingText({
   const recordVocabHistory = useStore((state) => state.recordVocabHistory)
   const settings = useContentSettings()
   const [activeWord, setActiveWord] = useState(null)
+  const [openedGlosses, setOpenedGlosses] = useState({})
   const currentView = readView(view)
   // 段を変えたら、前の段で押した語の意味は閉じる。
   const [shownView, setShownView] = useState(currentView)
   if (shownView !== currentView) {
     setShownView(currentView)
     setActiveWord(null)
+    setOpenedGlosses({})
   }
 
   const tapWord = (token, index, wordIndex = null) => {
+    const glossKey = wordIndex == null ? null : `${index}:${wordIndex}`
+    const closing = currentView === 'words' && glossKey !== null && openedGlosses[glossKey] !== undefined
+    if (closing) {
+      setOpenedGlosses((before) => {
+        const rest = { ...before }
+        delete rest[glossKey]
+        return rest
+      })
+      if (activeWord?.index === index && activeWord?.tapped === wordIndex) setActiveWord(null)
+      return
+    }
     const phrase = wordIndex == null ? null : phraseAt(index, wordIndex)
+    let shown
     if (phrase) {
       playSpeechItems([{ text: phrase.phrase, label: phrase.phrase, style: 'word' }], {
         title: '熟語の読み上げ',
@@ -258,20 +289,26 @@ export function LayeredReadingText({
         voiceURI: settings.ttsVoiceURI,
         japaneseVoiceURI: settings.ttsJapaneseVoiceURI,
       })
-      setActiveWord({ key: token.key, word: phrase.phrase, index, ja: phrase.meaning, id: null, phraseId: phrase.id, indices: phrase.indices })
-      return
+      shown = { key: token.key, word: phrase.phrase, index, ja: phrase.meaning, id: null, phraseId: phrase.id, indices: phrase.indices, tapped: wordIndex }
+    } else {
+      playSpeechItems([{ text: token.word, label: token.word, style: 'word' }], {
+        title: '単語の読み上げ',
+        rate: settings.ttsRate,
+        voiceURI: settings.ttsVoiceURI,
+        japaneseVoiceURI: settings.ttsJapaneseVoiceURI,
+      })
+      const resolved = resolveWord(token.key, index)
+      const meaning = resolved?.ja ? resolved : readingWordExtra(token.key) ?? resolved
+      if (meaning?.id) recordVocabHistory(meaning.id)
+      shown = { key: token.key, word: token.word, index, ja: meaning?.ja ?? null, id: meaning?.id ?? null, indices: wordIndex == null ? null : [wordIndex], tapped: wordIndex }
     }
-    playSpeechItems([{ text: token.word, label: token.word, style: 'word' }], {
-      title: '単語の読み上げ',
-      rate: settings.ttsRate,
-      voiceURI: settings.ttsVoiceURI,
-      japaneseVoiceURI: settings.ttsJapaneseVoiceURI,
-    })
-    const resolved = resolveWord(token.key, index)
-    const meaning = resolved?.ja ? resolved : readingWordExtra(token.key) ?? resolved
-    if (meaning?.id) recordVocabHistory(meaning.id)
-    setActiveWord({ key: token.key, word: token.word, index, ja: meaning?.ja ?? null, id: meaning?.id ?? null, indices: wordIndex == null ? null : [wordIndex] })
+    setActiveWord(shown)
+    if (currentView === 'words' && glossKey !== null) {
+      setOpenedGlosses((before) => ({ ...before, [glossKey]: shown.ja ?? '' }))
+    }
   }
+  const glossFor = (index) => (wordIndex) => openedGlosses[`${index}:${wordIndex}`]
+  const hasOpenedGloss = (index) => Object.keys(openedGlosses).some((key) => key.startsWith(`${index}:`))
   const activeKeyFor = (index) => (activeWord?.index === index ? activeWord.key : null)
   const activeIndicesFor = (index) => (activeWord?.index === index ? activeWord.indices ?? [] : [])
   // ③は色分けの下線が主役なので、重要語の地の色は付けない（どの語も押せば意味が出る）。
@@ -379,7 +416,7 @@ export function LayeredReadingText({
           {paragraphs.map((paragraph, paragraphIndex) => (
             <section key={paragraphIndex} data-reading-paragraph>
               {currentView === 'words' ? (
-                <p className={paragraphClassName ?? 'indent-[1.5em] text-justify'} lang="en" data-reading-paragraph-first>
+                <p className={cx(paragraphClassName ?? 'indent-[1.5em] text-justify', paragraph.some((item) => hasOpenedGloss(item.index)) && '!text-left')} lang="en" data-reading-paragraph-first>
                   {paragraph.map((item) => (
                     <span key={item.index} className={activeClass(item)} {...sentenceAttributes(item)}>
                       {renderNumber?.(item)}
@@ -388,12 +425,14 @@ export function LayeredReadingText({
                           text={item.sentence.display}
                           onWord={(token, wordIndex) => tapWord(token, item.index, wordIndex)}
                           activeIndices={activeIndicesFor(item.index)}
+                          glossFor={glossFor(item.index)}
                         />
                       ) : (
                         <TapWords
                           text={item.sentence.en}
                           onWord={(token, wordIndex) => tapWord(token, item.index, wordIndex)}
                           activeIndices={activeIndicesFor(item.index)}
+                          glossFor={glossFor(item.index)}
                         />
                       )}{' '}
                     </span>

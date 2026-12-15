@@ -1,7 +1,7 @@
 // 英語の長文の4段を、実際のブラウザで指で払って行き来する（requests/2026-12-07-reading-layered-views.json の swipe-real-browser）。
 // 2026-12-07 利用者：右にスワイプすると画面がかわり…（指を右から左へ払うと次の段、左から右で前の段）。
 // 4つの画面（受験長文・ロングリーディング・基礎長文・名作の英語）を開発版で開き、本文を指でなでて①→④→①と移ることと、
-// ①で語を押すと意味が出ること、熟語の中の語を押すと熟語の意味だけが出ることを確かめる。
+// ②で語を押すとその語の真下に意味が出ること、熟語の中の語を押すと熟語の意味だけが出ることを確かめる。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import net from 'node:net'
@@ -90,12 +90,34 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
       await page.waitForTimeout(200)
       assert.equal(await currentView(page), 'words', `${name}：②語句から始める`)
 
-      // ①：語を押すと意味のカードが出る。
-      await page.locator('[data-reading-word]').first().click()
+      // ②：語を押すと、その語の真下に意味が出る（5語を含む英文の単語確認と同じ形。requests/2026-12-15-reading-words-inline-gloss.json）。
+      // ほかの語を押しても前の語の意味は残り、もう一度押すと閉じる。下の意味のカード（詳しく・単語帳）も最後に押した語のぶん出る。
+      const words = page.locator('[data-reading-sentence="1"] [data-reading-word]')
+      const first = words.nth(0)
+      const second = words.nth(2)
+      await first.click()
+      await page.waitForSelector('[data-reading-word-gloss]', { timeout: 5_000 })
+      assert.equal(await first.getAttribute('aria-expanded'), 'true', `${name}：押した語が開く`)
+      assert.ok((await first.locator('[data-reading-word-gloss]').textContent()).trim(), `${name}：語の下の意味`)
+      const box = await first.evaluate((node) => {
+        const [word, gloss] = node.children
+        const a = word.getBoundingClientRect()
+        const b = gloss.getBoundingClientRect()
+        return { below: b.top >= a.bottom - 1, overlap: b.left < a.right && b.right > a.left }
+      })
+      assert.ok(box.below && box.overlap, `${name}：意味が語の真下にある ${JSON.stringify(box)}`)
       await page.waitForSelector('[data-reading-word-card]', { timeout: 5_000 })
-      assert.ok((await page.locator('[data-reading-word-meaning]').first().textContent()).trim(), `${name}：意味`)
+      assert.ok((await page.locator('[data-reading-word-meaning]').first().textContent()).trim(), `${name}：カードの意味`)
+      await second.click()
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 2, `${name}：前に開いた語の意味が残る`)
+      await second.click()
+      await first.click()
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0, `${name}：もう一度押すと閉じる`)
+      assert.equal(await page.locator('[data-reading-word-card]').count(), 0, `${name}：閉じた語のカードも閉じる`)
+      await first.click()
       await page.getByRole('button', { name: '意味を閉じる' }).click()
       assert.equal(await page.locator('[data-reading-word-card]').count(), 0)
+      // 段を移ると開いた意味は閉じる（下の払う確かめで③へ移る）。
 
       const seen = []
       for (let i = 0; i < 4; i += 1) {
@@ -132,6 +154,13 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     await out.click()
     await page.waitForSelector('[data-reading-phrase-card]', { timeout: 5_000 })
     assert.match(await page.locator('[data-reading-word-card]').first().textContent(), /carry out/)
+    // 押した out の真下には、熟語 carry out の意味が出る。
+    const phraseMeaning = (await page.locator('[data-reading-phrase-card]').locator('xpath=..').locator('[data-reading-word-meaning]').textContent()).trim()
+    // 開くと語の文字に意味が足されて hasText で選び直せないので、開いた語（aria-expanded）から読む。
+    const opened = page.locator('[data-reading-word][aria-expanded="true"]')
+    assert.equal(await opened.count(), 1)
+    assert.match(await opened.locator(':scope > span').first().textContent(), /^out$/)
+    assert.equal((await opened.locator('[data-reading-word-gloss]').textContent()).trim(), phraseMeaning)
   } finally {
     await browser.close()
     await vite.close()
