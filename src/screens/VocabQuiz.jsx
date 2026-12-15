@@ -39,7 +39,7 @@ import { isDragonVeinSource } from '../lib/dragonVein.js'
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
 import { useStudyMixRebuild } from '../components/StudyMix.jsx'
 import { StudyReviewHistory } from '../components/StudyReviewHistory.jsx'
-import { WordFamilyMark } from '../components/WordFamilyMark.jsx'
+import { LowerLevelFamilyNote, WordFamilyMark } from '../components/WordFamilyMark.jsx'
 import {
   QuestionSessionControls,
   ReselectNote,
@@ -513,6 +513,8 @@ function VocabQuizMeaningScreen() {
               <span className="font-display">{word.word}</span> ＝ <MeaningText>{word.meanings.join('・')}</MeaningText>
             </p>
             <PronunciationNote word={word} className="mt-3" />
+            {/* 不正解・わからないのときは、下の級の土台の語（feasibility なら feasible）を添える（2026-12-15）。 */}
+            {!isCorrectPick && <LowerLevelFamilyNote word={word} className="mt-3" />}
             {/* 答え合わせは、選択肢の中身と語の成り立ちだけを出す。例文は暗記カードと辞書で見る。 */}
             <ChoiceExplanations
               title="選択肢の単語と意味"

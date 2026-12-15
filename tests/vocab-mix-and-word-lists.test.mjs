@@ -100,8 +100,9 @@ test('「未修だけ」は まだ・不正解 を、「復習だけ」は未修
     memory: { passes: 1, remembered: 0, forgot: 1, lastAt, lastJudgment: 'forgot', marks: [0] },
   })
   const studied = (srs) => (word) => Boolean(srs[word.id])
+  // 範囲の語の割合だけを見る（まちがえた語の前後に付ける同じまとまりの語は、tests/lower-level-family-first.test.mjs）。
   const build = (srs, mix, purpose, size = 10) => buildDeck(source, {
-    srs, size, purpose, now, day, freshShareOverride: vocabMixFreshShare(mix),
+    srs, size, purpose, now, day, freshShareOverride: vocabMixFreshShare(mix), followFamilies: false,
   })
 
   // 今日40語を「覚えた」（復習日は明日）。未修が残るうちは、未修の枠に学んだ語を入れない。
@@ -220,7 +221,7 @@ test('未修の枠は未修が尽きたら 覚えた・正解 を出題順に、
       return [word.id, entries[swap[kind] ?? kind]]
     }))
     const build = (srs, mix) => buildDeck(source, {
-      srs, size: 10, purpose, now, day, freshShareOverride: vocabMixFreshShare(mix),
+      srs, size: 10, purpose, now, day, freshShareOverride: vocabMixFreshShare(mix), followFamilies: false,
     })
     const kindsOf = (deck) => deck.map((word) => kinds.get(word.id))
     const missedCount = (deck) => kindsOf(deck).filter((kind) => kind === 'missed').length
