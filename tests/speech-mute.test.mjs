@@ -32,7 +32,8 @@ const CALL_SITES = Object.freeze({
   'src/screens/LiteratureReader.jsx': { kind: 'manual', count: 1 },
   'src/screens/BasicReadingLesson.jsx': { kind: 'manual', count: 1 },
   'src/screens/Reader.jsx': { kind: 'manual', count: 1 },
-  'src/components/LayeredReadingText.jsx': { kind: 'manual', count: 2 },
+  // 押した単語・熟語に、不定詞のまとまり（To deal with）を押したときの読み上げを足して3（requests/2026-12-15-infinitive-usage-gloss.json）。
+  'src/components/LayeredReadingText.jsx': { kind: 'manual', count: 3 },
   'src/components/SpeechSettings.jsx': { kind: 'manual', count: 2 },
   'src/components/SpeakButton.jsx': { kind: 'manual', count: 1 },
   'src/components/LongSentenceTranslation.jsx': { kind: 'manual', count: 1 },

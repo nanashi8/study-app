@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-15-infinitive-usage-gloss",
+  "title": "長文の②語句の段で、不定詞の to を動詞までつなぎ、用法の印と和訳に合う訳を出し、下のボックスに用法の名前と文の訳を出す",
+  "asked": [
+    "to deal withで、toが不としか表示されないが、〜すること、で下に出るボックスには、不定詞の名詞的用法なり、和訳にあった訳を表示するべきではないか？",
+    "（確認への答え）下線の下：動詞までつなぎ用法と訳（to から動詞まで、熟語は熟語の最後まで曲線でつなぎ「不副 対処するために」。用法の印は 不名・不形・不副、訳は和訳の言い方にそろえる）。下のボックス：用法の名前と文の訳（「不定詞の副詞的用法（目的）〜するために」と、この文での訳。辞書の to の意味は出さない）"
+  ],
+  "sessions": [
+    "392876be-4061-4b89-beb3-96230d8e14bd"
+  ],
+  "status": "open",
+  "decisions": [
+    "To deal with this problem は⑤和訳が「この問題に対処するために」で、名詞的用法ではなく副詞的用法（目的）。用法は④文型の構造台帳に人が読んで書いた {to:名詞|}・{to:補語|}・{to:副詞(目的)|}・{to:形容詞>名詞|} などから決める。"
+  ],
+  "criteria": [
+    {
+      "id": "usage-label-all",
+      "text": "不定詞の印の付く to のすべてで、to から動詞（熟語なら熟語の最後の語）までを1つのまとまりにし、下線の下に用法の印（不名・不形・不副 など）と、⑤和訳・③直訳の言い方にそろえた訳を出す",
+      "population": "長文・作品・基礎長文・英作文の問題文の、不定詞の印の付く to の全件（直す前 471か所・86本）",
+      "check": "node --test tests/reading-infinitive-usage.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "card-usage-name",
+      "text": "不定詞のまとまりの語を押すと、下のボックスに用法の名前（例「不定詞の副詞的用法（目的）」）とその用法の訳し方、この文での訳を出し、辞書の to の意味は出さない",
+      "population": "不定詞のまとまりの全件（部品の描き分けはデータで全件、画面は代表として br2_renewable_energy の To deal with を開く）",
+      "check": "node --test tests/reading-infinitive-usage.test.mjs tests/reading-layered-views-swipe.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "ledgers-follow",
+      "text": "下線の下の文脈の意味の表・働きの印の表・日本語の台帳が新しい印と訳に合う",
+      "population": "働きの印の表の全件",
+      "check": "node scripts/reading-role-labels.mjs --check && node scripts/reading-context-glosses.mjs --check && node --test tests/reading-role-labels.test.mjs tests/reading-context-gloss.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

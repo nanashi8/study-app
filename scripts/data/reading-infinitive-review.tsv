@@ -1,0 +1,145 @@
+# 長文の②語句の段の不定詞の to のうち、④文型の構造台帳から用法が決まらないものを人が読んで決めた台帳（scripts/lib/infinitive-usage.mjs）。
+# 用法：src/data/reading-infinitive-usages.js の鍵（noun・adjective・purpose・complement・idiom・beTo など）、不定詞でない to は「-」。訳を書けば和訳から探した訳の代わりに出す。
+# 長文・作品の id	文の番号	語の番号	to	用法	訳
+p_ext_4000_generational_city	68	16	to	-	
+lit_en_moby_dick_water_gazers	60	51	to	idiom	言わないまでも
+lit_en_pride_prejudice_netherfield	10	68	to	beTo	来る
+lit_en_pride_prejudice_netherfield	14	4	to	idiom	もちろん
+lit_en_pride_prejudice_netherfield	28	9	to	-	
+lit_en_tale_two_cities_times	9	27	to	idiom	奇妙な話だが
+lit_en_tale_two_cities_times	25	9	to	-	
+lit_en_alice_rabbit_hole	4	40	to	-	
+lit_en_alice_rabbit_hole	46	16	to	beTo	見えなかった
+lit_en_alice_rabbit_hole	47	41	to	beTo	外に出られる
+lit_en_alice_rabbit_hole	78	0	to	idiom	たしかに
+lit_en_gift_of_magi_opening	22	13	to	adjective	買う
+writing:wt_5_local_food	23	18	to	-	
+writing:wt_5_local_food	25	8	to	-	
+writing:wt_3_tour_choice	32	12	to	-	
+writing:wt_3_tour_choice	32	20	to	-	
+writing:wt_3_packages	15	6	to	-	
+writing:wt_pre2_sustainable_travel	1	2	to	adjective	旅をする
+writing:wt_pre2_sustainable_travel	8	13	to	-	
+writing:wt_2_inbound_tourism	15	6	to	-	
+writing:wt_pre1_politeness_rule	7	15	to	-	
+writing:wt_1_young_politics	11	12	to	-	
+writing:wt_1_business_npo	3	3	to	beTo	始める
+writing:wt_1_business_npo	4	4	to	-	
+p_pre2plus_repair_cafes	9	4	to		身につける
+p_2_quiet_technology	2	13	to		目立たない
+p_pre1_resilient_cities	29	8	to		改める
+p_1_collective_memory	39	4	to		やめること
+p_pre2_later_school_start	16	13	to		過ごしてよい
+p_pre2plus_city_bird_count	10	7	to		行き
+p_pre1_cashless_inclusion	28	3	to		保つこと
+p_1_metric_fixation	15	17	to		行う
+p_1_metric_fixation	17	17	to		唱え
+p_pre2_phone_free_focus	17	5	to		許可できる
+p_pre1_ai_and_work	17	3	to		運営する
+p_1_synthetic_media_trust	40	6	to		壊れ
+p_pre2_pond_comeback	18	10	to		安定するには
+p_ext_1000_civic_decisions	28	10	to		本当だと
+p_ext_1000_civic_decisions	50	10	to		そのまま残す
+p_ext_2000_customs_across_borders	30	0	to		ふるまうには
+p_ext_2000_customs_across_borders	46	13	to		そうだと
+p_ext_2000_customs_across_borders	71	16	to		ひび割れる
+p_ext_2000_customs_across_borders	98	17	to		成り立たなくなるには
+p_ext_3000_shared_watershed	20	16	to		取り続けること
+p_ext_3000_shared_watershed	36	12	to		記述し
+p_ext_3000_shared_watershed	95	8	to		置く
+p_ext_3000_shared_watershed	114	6	to		応答的に
+p_ext_3000_shared_watershed	135	11	to		成り立たなくなるには
+p_ext_4000_generational_city	130	5	to		改める
+p_ext_4000_generational_city	139	18	to		削られる
+p_ext_4000_generational_city	197	4	to		誤りうる
+p_ext_4000_generational_city	197	19	to		正しい
+p_ext_4000_generational_city	200	19	to		直せる
+br4_reading_club	11	0	to		入るには
+br4_helping_home	7	5	to		注意深くなること
+br4_helping_home	8	6	to		身につける
+br4_elephants	7	18	to		飼うの
+br3_river_clean_up	2	8	to		手伝う
+brp2_robots	4	4	to		話す時間を多くとれる
+brp2_sleep	7	13	to		集中するの
+brp2_sleep	9	17	to		寝つくの
+brp2_bees	13	10	to		用意するために
+br2_antibiotics	10	12	to		治し
+br2_homework	7	3	to		出すこと
+br2_aging_society	14	17	to		つくる
+br2_silk_mill	4	12	to		手伝うために
+br2_dolphins	12	14	to		飼うこと
+br2_community_bus	2	3	to		お知らせ
+br2_community_bus	3	10	to		行き
+lit_en_moby_dick_water_gazers	2	19	to		心を引く
+lit_en_moby_dick_water_gazers	4	57	to		止めること
+lit_en_moby_dick_water_gazers	4	78	to		海へ出ること
+lit_en_moby_dick_water_gazers	16	28	to		眺めよう
+lit_en_moby_dick_water_gazers	38	2	to		かいてみせること
+lit_en_moby_dick_water_gazers	46	20	to		海へ出ること
+lit_en_moby_dick_water_gazers	54	25	to		気になりすぎるようになること
+lit_en_moby_dick_water_gazers	54	36	to		そう思われること
+lit_en_moby_dick_water_gazers	59	9	to		面倒を見ること
+lit_en_moby_dick_water_gazers	80	19	to		根だと
+lit_en_moby_dick_water_gazers	86	23	to		出ようと
+lit_en_pride_prejudice_netherfield	37	21	to		請け合うために
+lit_en_pride_prejudice_netherfield	41	6	to		ほめる
+lit_en_pride_prejudice_netherfield	53	24	to		わからせるには
+lit_en_pride_prejudice_netherfield	54	5	to		分かり
+lit_en_tale_two_cities_times	11	19	to		切り落とされ
+lit_en_tale_two_cities_times	12	30	to		倒れ
+lit_en_tale_two_cities_times	13	51	to		護送車になる
+lit_en_tale_two_cities_times	14	37	to		神を信じない裏切り者である
+lit_en_tale_two_cities_times	15	11	to		自慢できるほどの
+lit_en_tale_two_cities_times	20	10	to		止まって差し出す
+lit_en_alice_rabbit_hole	6	17	to		飛びこむのを見るのに
+lit_en_alice_rabbit_hole	23	17	to		口にするには
+lit_en_alice_rabbit_hole	45	5	to		むだにされる
+lit_en_alice_rabbit_hole	51	3	to		出ること
+lit_en_alice_rabbit_hole	61	10	to		味見をすること
+lit_en_alice_rabbit_hole	72	21	to		涙が浮かぶほど
+lit_en_alice_rabbit_hole	72	32	to		たたこうとしたこと
+lit_en_alice_rabbit_hole	72	60	to		二人のふりをするの
+lit_en_alice_rabbit_hole	73	10	to		ふりをするなんて
+lit_en_happy_prince_statue	32	17	to		眠る
+lit_en_happy_prince_statue	55	15	to		着る
+lit_en_happy_prince_statue	58	4	to		飲ませてやれる
+lit_en_happy_prince_statue	80	18	to		刺しゅうされる
+lit_en_gift_of_magi_opening	41	27	to		値打ちを下げてやるために
+lit_en_gift_of_magi_opening	86	7	to		しょって立たなければならない
+lit_en_gift_of_magi_opening	126	11	to		さすのに
+writing:wt_5_important_thing	8	12	to		手入れのしかた
+writing:wt_5_important_thing	13	11	to		粗末にしてはいけない
+writing:wt_5_important_thing	14	10	to		使い続ける
+writing:wt_3_tour_choice	6	4	to		完璧である
+writing:wt_3_tour_choice	29	4	to		知って
+writing:wt_3_washi	6	13	to		着るのに
+writing:wt_3_washi	35	14	to		見つける
+writing:wt_3_packages	8	2	to		人になること
+writing:wt_3_packages	20	4	to		届くために
+writing:wt_3_packages	29	4	to		行くこと
+writing:wt_pre2_sustainable_travel	18	7	to		環境にやさしいと
+writing:wt_pre2_sustainable_travel	23	12	to		リサイクルできる
+writing:wt_pre2_technology_japan	3	28	to		なり
+writing:wt_pre2_technology_japan	13	28	to		遅れをとるの
+writing:wt_pre2_technology_japan	15	3	to		上位にいつづける
+writing:wt_2_slurping_noodles	7	22	to		遠慮する
+writing:wt_2_slurping_noodles	13	25	to		引き出すために
+writing:wt_2_slurping_noodles	23	27	to		すするの
+writing:wt_2_inbound_tourism	6	9	to		もたらす
+writing:wt_pre1_politeness_rule	3	20	to		上げるために
+writing:wt_1_young_politics	8	8	to		無関心である
+brp2_sleep	9	19	to	-	
+br2_antibiotics	11	13	to	complement	（抗生物質を）飲むように
+p_pre1_dark_sky_policy	2	13	to		活用できる
+lit_en_alice_rabbit_hole	60	19	to		体をこわす
+writing:wt_5_important_thing	7	5	to		大切にすること
+p_4_bicycle_safety	5	7	to		止まる
+p_2_online_health_claims	20	13	to		評価しやすい
+p_pre1_ai_and_work	33	13	to		点をつけやすい
+p_ext_2000_customs_across_borders	4	12	to		先に立つと
+p_ext_3000_shared_watershed	33	19	to		読む
+br3_river_clean_up	7	13	to		飲む
+lit_en_alice_rabbit_hole	1	19	to		する
+lit_en_alice_rabbit_hole	34	4	to		する
+lit_en_happy_prince_statue	134	3	to		言いに
+lit_en_gift_of_magi_opening	8	4	to		する

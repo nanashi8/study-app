@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { tokenize } from '../src/lib/text.js'
 import { contextGlossTexts, buildContextGlosses } from './reading-context-glosses.mjs'
 import { readingPhraseSlot } from '../src/data/reading-context-glosses.js'
+import { infinitiveUsageAt, infinitiveMeaning, readInfinitiveReview, usageLabel } from './lib/infinitive-usage.mjs'
 
 const root = new URL('..', import.meta.url).pathname
 const REVIEW_PATH = `${root}scripts/data/reading-role-label-review.tsv`
@@ -166,6 +167,54 @@ function auxChains(view) {
   return chains
 }
 
+/**
+ * 不定詞の to のまとまり（requests/2026-12-15-infinitive-usage-gloss.json）。to から本動詞（熟語なら熟語の最後の語）までをつなぎ、
+ * 印は用法（不名・不形・不副・不補）、下線の下は「印 和訳の言い方の訳」。to のあとの be・have の受け身・完了はまとまりに入れ、
+ * 印の後ろにその印を足す（不補受）。前置詞の to なら null（印を付けない）、用法が決まらなければ undefined（「不」のまま）。
+ */
+function infinitiveItem(view, at, items, review, usedKeys, problems) {
+  const key = `${view.id}\t${view.n}\t${at}`
+  const decided = review.get(key)
+  if (decided) {
+    usedKeys.add(key)
+    if (decided.word !== view.words[at]) problems.push(`${key}：不定詞の台帳の語 ${decided.word} が本文の ${view.words[at]} と違う`)
+  }
+  const found = decided?.usage ? { usage: decided.usage, vWords: [] } : infinitiveUsageAt(view.id, view.n - 1, view.words, at)
+  if (!found) {
+    problems.push(`${key}：不定詞の用法が決まらない（${view.words.slice(at, at + 6).join(' ')}）`)
+    return undefined
+  }
+  if (found.usage === '-') return null
+  const indices = new Set([at])
+  for (let offset = 1; offset < found.vWords.length; offset += 1) {
+    const word = view.words[at + offset]
+    if (word !== found.vWords[offset] || ['and', 'or', 'but', 'to'].includes(word)) break
+    indices.add(at + offset)
+  }
+  if (indices.size === 1) {
+    const next = nextIndex(view, at)
+    if (next >= 0) indices.add(next)
+  }
+  for (const index of [...indices]) {
+    const phrase = view.phraseOf[index]
+    if (phrase && phrase.indices[0] >= at) for (const value of phrase.indices) indices.add(value)
+  }
+  let main = [...indices].filter((index) => index > at && !adverb(view.words[index]))[0] ?? -1
+  let auxLabel = ''
+  const aux = items.find((item) => item.kind === 'chain' && item.indices.some((index) => index !== at && indices.has(index)))
+  if (aux) {
+    items.splice(items.indexOf(aux), 1)
+    for (const index of aux.indices) indices.add(index)
+    auxLabel = aux.label
+    if (aux.main >= 0) main = aux.main
+  }
+  const sorted = [...indices].sort((a, b) => a - b)
+  const units = [...new Set(sorted.map((index) => view.unitJaOf[index]).filter(Boolean))]
+  const meaning = decided?.meaning || infinitiveMeaning(main >= 0 ? meaningAt(view, main) : '', units, view.ja)
+  if (!meaning) problems.push(`${key}：不定詞の訳が和訳・直訳に見つからない（${view.words.slice(at, at + 6).join(' ')}｜${main >= 0 ? meaningAt(view, main) : ''}｜${view.ja}）`)
+  return { indices: sorted, label: `${usageLabel(found.usage)}${auxLabel}`, main: -1, meaning, usage: found.usage, unitJa: units.join(' '), kind: 'infinitive' }
+}
+
 /** 1語の印（to・it・there・関係詞・接続詞）。{ index, label } */
 function singleLabels(view, chainWords) {
   const out = []
@@ -313,6 +362,8 @@ export function readReview() {
 export function buildRoleLabels() {
   const review = readReview()
   const used = new Set()
+  const infinitiveReview = readInfinitiveReview()
+  const infinitiveUsed = new Set()
   const bySentence = new Map()
   const candidates = []
   const problems = []
@@ -323,6 +374,15 @@ export function buildRoleLabels() {
     const chainWords = new Set(chains.flatMap((chain) => chain.indices))
     for (const chain of chains) items.push({ ...chain, kind: 'chain' })
     for (const single of singleLabels(view, chainWords)) {
+      if (single.label === '不') {
+        if (items.some((item) => item.kind === 'infinitive' && item.indices.includes(single.index))) continue
+        const infinitive = infinitiveItem(view, single.index, items, infinitiveReview, infinitiveUsed, problems)
+        if (infinitive === null) continue
+        if (infinitive) {
+          items.push(infinitive)
+          continue
+        }
+      }
       if (single.phrase) items.push({ indices: single.phrase.indices, label: single.label, main: single.index, kind: 'chain' })
       else items.push({ indices: [single.index], label: single.label, main: -1, kind: 'single' })
     }
@@ -348,6 +408,15 @@ export function buildRoleLabels() {
       const at = Number(reviewKey.split('\t')[2])
       used.add(reviewKey)
       if (decided.word !== view.words[at]) problems.push(`${reviewKey}：台帳の語 ${decided.word} が本文の ${view.words[at]} と違う`)
+      if (decided.label === '不') {
+        // 人が読んで不定詞と決めた to も、用法の印と訳のまとまりにする（requests/2026-12-15-infinitive-usage-gloss.json）。
+        const infinitive = infinitiveItem(view, at, finalItems, infinitiveReview, infinitiveUsed, problems)
+        if (infinitive === null) continue
+        if (infinitive) {
+          finalItems.push(infinitive)
+          continue
+        }
+      }
       if (decided.label !== '-') finalItems.push({ indices: [at], label: decided.label, main: -1, kind: 'single' })
     }
     for (const item of finalItems) {
@@ -363,6 +432,7 @@ export function buildRoleLabels() {
     view.items = finalItems
   }
   for (const reviewKey of review.keys()) if (!used.has(reviewKey)) problems.push(`${reviewKey}：台帳の行が今の本文の文にない`)
+  for (const reviewKey of infinitiveReview.keys()) if (!infinitiveUsed.has(reviewKey)) problems.push(`${reviewKey}：不定詞の台帳の行が今の本文の不定詞にない`)
   return { bySentence, candidates, problems }
 }
 
@@ -371,7 +441,7 @@ function render(bySentence) {
   for (const [key, items] of bySentence) {
     const [id, n] = key.split('\t')
     table[id] ??= {}
-    table[id][n] = items.map((item) => [item.indices.join(','), item.gloss])
+    table[id][n] = items.map((item) => (item.usage ? [item.indices.join(','), item.gloss, item.usage, item.unitJa] : [item.indices.join(','), item.gloss]))
   }
   const head = readFileSync(OUT_PATH, 'utf8').split(MARK)[0]
   const lines = Object.entries(table).map(([id, byNumber]) => `  ${JSON.stringify(id)}: ${JSON.stringify(byNumber)},`)

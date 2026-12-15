@@ -359,7 +359,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ切り替えをメニューの設定（見出し・説明・切り替えの名前・行の短い名前）にも置いて 4 増えた。
   // 2026-12-15、一覧を確認で選んで単語帳へ入れる操作（選ぶ・全選択・全解除・選択中・空き・入れる・やめるの表示名と読み上げ名21、
   // 空きが足りない・全部入っているの知らせ2、選んでいる行の読み上げ名1、単位「語」1）で 25 増えた（requests/2026-12-15-catalog-select-word-book.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25)
+  // 2026-12-15、長文の②語句の段で不定詞の to を押したカードの「この文では：」の文で 1 増えた（requests/2026-12-15-infinitive-usage-gloss.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -427,7 +428,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同じ切り替えをメニューの設定にも置き、見出し（切り替えの名前と同じ）・説明・行の短い名前で 3 増えて 14452。
   // 2026-12-15、一覧を確認で選んで単語帳へ入れる操作の文言（25件のうち同じ文の重なりを除く）で、重なりなしが 14469
   // （requests/2026-12-15-catalog-select-word-book.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14469)
+  // 2026-12-15、不定詞の to のカードの「この文では：」の文で、重なりなしが 14470（requests/2026-12-15-infinitive-usage-gloss.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14470)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -546,7 +548,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-15、一覧を確認で選んで単語帳へ入れる部品（src/components/CatalogWordBookSelect.jsx・src/lib/catalogWordBook.js）で +2
     // （requests/2026-12-15-catalog-select-word-book.json）。
-    + 2)
+    + 2
+    // 2026-12-15、不定詞の用法の名前と訳し方の表（src/data/reading-infinitive-usages.js）で +1（requests/2026-12-15-infinitive-usage-gloss.json）。
+    + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -725,7 +729,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-15、熟語の a・one・所有の語・-self の語を熟語の語に入れ、それらの語の1語ずつの文脈の意味が熟語の意味に畳まれ、
     // 熟語と重なる冠詞のまとまり51件が熟語の曲線になって、文脈の意味の表と働きの印の表の文字列が合わせて -179
     // （requests/2026-12-15-phrase-arc-article-gap.json）。
-    - 179)
+    - 179
+    // 2026-12-15、働きの印の表の不定詞のまとまり454か所の「印 訳」と③直訳の訳、用法の名前と訳し方の表で +461
+    // （用法の鍵は英字。requests/2026-12-15-infinitive-usage-gloss.json）。
+    + 461)
   assert.equal(result.issues.length, 0)
 })
 

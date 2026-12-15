@@ -227,6 +227,21 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.equal((await forLongTimeGroup.locator('[data-reading-phrase-gloss]').textContent()).trim(), '長い間')
     assert.equal((await forLongTimeGroup.locator('[data-reading-phrase-underline]').getAttribute('d')).split('M').length - 1, 4, '4語すべてに下線')
     assert.equal((await forLongTimeGroup.locator('[data-reading-phrase-arc]').getAttribute('d')).split('M').length - 1, 3, '語と語の間の曲線が3本')
+    await forLongTimeA.click()
+    // 不定詞の To deal with（同じ長文の3文目）は、to から with までを曲線でつなぎ「不副 対応するために」、下のカードは用法の名前と
+    // この文での訳（requests/2026-12-15-infinitive-usage-gloss.json。全件は tests/reading-infinitive-usage.test.mjs）。
+    const infinitiveTo = page.locator('[data-reading-sentence="3"] [data-reading-word]').first()
+    await infinitiveTo.scrollIntoViewIfNeeded()
+    await infinitiveTo.click()
+    const infinitiveGroup = page.locator('[data-reading-phrase-group]')
+    assert.equal(await infinitiveGroup.count(), 1)
+    assert.deepEqual((await infinitiveGroup.locator('[data-reading-phrase-word]').allTextContents()).map((text) => text.trim()), ['To', 'deal', 'with'])
+    assert.equal((await infinitiveGroup.locator('[data-reading-phrase-gloss]').textContent()).trim(), '不副 対応するために')
+    assert.equal((await page.locator('[data-reading-infinitive-name]').textContent()).trim(), '不定詞の副詞的用法（目的）')
+    assert.match(await page.locator('[data-reading-infinitive-sentence]').textContent(), /この文では：この問題に対応するために/)
+    assert.equal(await page.locator('[data-reading-word-meaning]').count(), 0)
+    await infinitiveTo.click()
+
 
     // 文法の働きの印（requests/2026-12-15-aux-role-labels.json）：完了の have は本動詞（shown）まで曲線でつなぎ「現完 示された」、
     // 関係代名詞は印だけ（関代）。全件は tests/reading-role-labels.test.mjs。
