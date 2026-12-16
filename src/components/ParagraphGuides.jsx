@@ -1,4 +1,5 @@
 import { ArrowRight, BookOpen } from './Icons.jsx'
+import { READING_RULES_BY_ID } from '../data/reading-rules.js'
 
 // 段落解説（英語の長文の4画面で共通。②〜⑤の段で、画面下部の「段落解説」を押すと出す）。
 // guides … [{ role, summary, connection, strategy }]（段落の順。src/data/reading-paragraph-guides.js）
@@ -49,6 +50,13 @@ export function ParagraphGuideNote({ guide, number }) {
       <p className="mt-1 text-xs font-bold text-ink/55">
         読み方：{guide.strategy}
       </p>
+      {(guide.applied ?? []).map((item) => (
+        // 段落ごとの通し解説：当てはめたルールと分かったこと（requests/2026-12-16-rule-application-references.json）。
+        <div key={item.rule} className="mt-1.5 rounded-lg bg-white/80 px-2.5 py-1.5 text-xs font-bold leading-relaxed" data-paragraph-applied={item.rule}>
+          <p className="text-violet-700">{'当てはめたルール：'}{READING_RULES_BY_ID[item.rule]?.title ?? ''}</p>
+          <p className="mt-0.5 text-ink/70">{'分かったこと：'}{item.found}</p>
+        </div>
+      ))}
     </div>
   )
 }

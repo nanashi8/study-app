@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-16T09:23:07.334Z",
+  "auditedAt": "2026-12-16T09:45:00.009Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "bc12a202d4f04708a70ebeb622691960f26b0a95bf23579986064078f802b9a6",
+    "sha256": "2a652c5817d71331ee876fc91efb5a0e67adf0c506c6cd3a6f3b43bcffae5ebf",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -460,6 +460,7 @@
       "tests/ocr-models-fetch-retry.test.mjs",
       "tests/ocr-pipeline.test.mjs",
       "tests/passage-sense-glosses.test.mjs",
+      "tests/passage-walkthrough.test.mjs",
       "tests/phonetic-stress.test.mjs",
       "tests/photo-ocr-dense-page.test.mjs",
       "tests/phrase-dictionary-search.test.mjs",

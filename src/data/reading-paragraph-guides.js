@@ -2,6 +2,7 @@
 // 段落の数と順番は本文と一致させる（検査で照合する）。
 
 import { MORE_READING_PARAGRAPH_GUIDES } from './reading-paragraph-guides-more.js'
+import { READING_PARAGRAPH_APPLICATIONS } from './reading-paragraph-applications.js'
 
 const guide = (role, summary, connection, strategy) => Object.freeze({
   role,
@@ -1485,7 +1486,14 @@ const EXAM_PARAGRAPH_GUIDES = Object.freeze({
 export { guide }
 
 // 英語の長文すべての段落解説（受験長文38本と、2026-12-07 に書いたロングリーディング・基礎長文・名作の英語の60本）。
-export const READING_PARAGRAPH_GUIDES = Object.freeze({
-  ...EXAM_PARAGRAPH_GUIDES,
-  ...MORE_READING_PARAGRAPH_GUIDES,
-})
+// 段落ごとの通し解説（当てはめたルールと分かったこと）を applied に入れる（requests/2026-12-16-rule-application-references.json）。
+const withApplied = (id, guides) => Object.freeze(guides.map((guide, index) => {
+  const row = READING_PARAGRAPH_APPLICATIONS[id]?.[index]
+  if (!row) return guide
+  return Object.freeze({ ...guide, applied: Object.freeze([Object.freeze({ rule: row[0], found: row[1] })]) })
+}))
+
+export const READING_PARAGRAPH_GUIDES = Object.freeze(Object.fromEntries(
+  Object.entries({ ...EXAM_PARAGRAPH_GUIDES, ...MORE_READING_PARAGRAPH_GUIDES })
+    .map(([id, guides]) => [id, withApplied(id, guides)]),
+))

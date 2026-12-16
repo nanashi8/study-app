@@ -6191,6 +6191,7 @@ export function analyzePassageParagraphs(passage) {
       summary: reviewedGuides[index]?.summary ?? '',
       connection: reviewedGuides[index]?.connection ?? '',
       strategy: reviewedGuides[index]?.strategy ?? '',
+      applied: reviewedGuides[index]?.applied ?? [],
       sentences: paragraph,
     }))
   }
