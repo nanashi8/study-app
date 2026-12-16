@@ -7,7 +7,7 @@
   "sessions": [
     "eee05613-8a02-4cb0-9d8b-065ad42fd708"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "rerun-checks",
@@ -30,7 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "検証用の clone で全教材監査を通して e74727f2 を main に push し、公開の処理の終わりまで確かめた（1回目は学習者の日本語の件数の固定値が4減ったので理由を書いて合わせた）"
     }
   ]
 }
