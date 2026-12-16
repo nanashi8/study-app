@@ -7,28 +7,31 @@
   "sessions": [
     "5ed6dbbc-3bca-4a27-8164-297ddeba6f56"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "refresh-in-every-catalog",
       "text": "「スワイプで隠した…を一覧へ戻す」を持つ一覧のすべてに、いつでも押せる「再表示」を置く。再表示は、しぼり込み・並び・検索・学習とテストの切替をそのままに、いまの記録と時刻で一覧を作り直す（学習状況でしぼった語の固定をいまの状況で取り直し、隠した行も戻し、表示件数を最初に戻す）。隠した行を戻すボタンは別に残す",
       "population": "隠した行を戻すボタンを持つ一覧の全3部品：英単語の一覧（src/screens/VocabDecks.jsx の VocabularyCatalog。級・10分野・単語帳から開く）・教材の一覧（src/components/LearningContentCatalog.jsx）・ふつうの記録の一覧（src/components/NormalLearningRecordList.jsx。長文の語・場面の束などを並べる画面）",
       "check": "node --test tests/catalog-refresh-latest.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "隠した行を戻すボタンを持つ一覧3部品中3部品に「再表示（同じ条件で最新の状態）」を置いた（src を全部見て、戻すボタンを持つのはこの3部品だけとテストで確かめる）。再表示は今の時刻で作り直し、隠した行を学習・テストとも戻し、表示件数を最初に戻す。英単語の一覧は学習状況でしぼった語の固定を今の状況で取り直す。しぼり込み・並び・検索・切替は変えない。戻すボタンは隠した行があるときだけ並べて出す。空の一覧の「一覧を再表示」も「同じ条件で再表示」に"
     },
     {
       "id": "refresh-works-in-browser",
       "text": "実際のブラウザで、学習状況「まだ」でしぼった英単語の一覧で語を覚えたあと再表示を押すと、その語が一覧から消え（いまの状況で取り直す）、しぼり込みの条件は「まだ」のまま",
       "population": "英単語の一覧（代表の画面。中身の作り直しは3部品ともデータのテストで確かめる）",
       "check": "node --test tests/catalog-refresh-latest.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "375px の Chromium で英検5級の一覧を「まだ」でしぼり2語→一覧の外で1語を覚えても残る（母数の固定）→再表示で1語に減り、しぼり込みは「まだ」のまま（tests/catalog-refresh-latest.test.mjs）"
     },
     {
       "id": "shipped",
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "96ba5cec で全教材監査を通して main へ push し、公開の処理まで通った"
     }
   ]
 }
