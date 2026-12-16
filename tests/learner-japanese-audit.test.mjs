@@ -574,6 +574,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2
     // 2026-12-16、長文読解ルールの「本文で使うと」のデータ（src/data/reading-rule-applications.js）で +1
     // （requests/2026-12-16-rule-application-references.json）。
+    + 1
+    // 同じ依頼で、英語の長文の指示語・代名詞の中身の表（src/data/reading-references.js）で +1。
     + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
@@ -769,7 +771,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 30
     // 2026-12-16、長文読解30ルールの「本文で使うと」（長文の題・場所・手順の当てはめ・読み取れたこと）とカードの欄の文で +157
     // （requests/2026-12-16-rule-application-references.json）。
-    + 157)
+    + 157
+    // 同じ依頼で、英語の長文の指示語・代名詞が指す中身の表（src/data/reading-references.js、中身2,185語と画面に足す「（＝」）で +2186。
+    + 2186)
   assert.equal(result.issues.length, 0)
 })
 
