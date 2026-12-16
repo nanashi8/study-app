@@ -72,6 +72,27 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     const context = await browser.newContext({ viewport: { width: 375, height: 760 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
     // 外への通信（Firebase・フォント）は止める。開発版の Firebase は本番のデータベースにつながっている。
     await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
+    // 読み上げは端末の声を使わず、読んだ文を記録する（押し直しでも読む・曲線のまとまりを全部読む。requests/2026-12-16-reading-words-retap-speech.json）。
+    await context.addInitScript(() => {
+      window.__spoken = []
+      const synth = {
+        getVoices: () => [],
+        cancel: () => {},
+        pause: () => {},
+        resume: () => {},
+        speaking: false,
+        pending: false,
+        paused: false,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        speak: (utterance) => {
+          window.__spoken.push(utterance.text)
+          setTimeout(() => utterance.onend?.({}), 0)
+        },
+      }
+      Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true })
+    })
+    const spoken = (page) => page.evaluate(() => [...window.__spoken])
     const page = await context.newPage()
     const cdp = await context.newCDPSession(page)
     await page.goto(base)
@@ -91,7 +112,8 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
       assert.equal(await currentView(page), 'words', `${name}：②語句から始める`)
 
       // ②：語を押すと、その語の真下に意味が出る（5語を含む英文の単語確認と同じ形。requests/2026-12-15-reading-words-inline-gloss.json）。
-      // ほかの語を押しても前の語の意味は残り、もう一度押すと閉じる。下の意味のカード（詳しく・単語帳）も最後に押した語のぶん出る。
+      // ほかの語を押しても前の語の意味は残り、もう一度押しても閉じない（requests/2026-12-16-reading-words-retap-speech.json）。
+      // 下の意味のカード（詳しく・単語帳）も最後に押した語のぶん出る。
       const words = page.locator('[data-reading-sentence="1"] [data-reading-word]')
       const first = words.nth(0)
       const second = words.nth(2)
@@ -114,16 +136,18 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
       assert.ok((await page.locator('[data-reading-word-meaning]').first().textContent()).trim(), `${name}：カードの意味`)
       await second.click()
       assert.equal(await page.locator('[data-reading-word-gloss]').count(), 2, `${name}：前に開いた語の意味が残る`)
-      await second.click()
+      await page.getByRole('button', { name: '意味を閉じる' }).click()
+      const spokenBefore = (await spoken(page)).length
       await first.click()
-      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0, `${name}：もう一度押すと閉じる`)
-      assert.equal(await page.locator('[data-reading-word-card]').count(), 0, `${name}：閉じた語のカードも閉じる`)
-      await first.click()
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 2, `${name}：もう一度押しても意味は消えない`)
+      await page.waitForFunction((count) => window.__spoken.length > count, spokenBefore, { timeout: 5_000 })
+      assert.equal(await first.getAttribute('aria-expanded'), 'true', `${name}：もう一度押しても開いたまま`)
+      await page.waitForSelector('[data-reading-word-card]', { timeout: 5_000 })
       await page.getByRole('button', { name: '意味を閉じる' }).click()
       assert.equal(await page.locator('[data-reading-word-card]').count(), 0)
       // 払って段を移り、②へ戻っても、開いた語の下線と意味は残る（requests/2026-12-15-article-not-gloss-swipe.json。
       // 2026-12-15 利用者：画面をスワイプして戻ると下線の表示状態がリセットされてしまう）。
-      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 1, `${name}：カードを閉じても語の意味は残る`)
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 2, `${name}：カードを閉じても語の意味は残る`)
       const keptGloss = (await page.locator('[data-reading-word-gloss]').first().textContent()).trim()
 
       const seen = []
@@ -146,13 +170,13 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
       }
       assert.deepEqual(back, ['japanese', 'svoc', 'literal', 'words'], `${name}：左から右へ払う`)
       assert.equal(await page.locator('[data-reading-step-tab][aria-selected="true"]').first().getAttribute('data-reading-step-tab'), 'words')
-      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 1, `${name}：払って戻っても開いた語の意味が残る`)
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 2, `${name}：払って戻っても開いた語の意味が残る`)
       assert.equal((await page.locator('[data-reading-word-gloss]').first().textContent()).trim(), keptGloss)
       assert.equal(await first.getAttribute('aria-expanded'), 'true', `${name}：払って戻っても押した語は開いたまま`)
       // 払った直後の click は、払う部品が開閉を動かさないように止める（useHorizontalSwipe の CLICK_SUPPRESS_MS）。過ぎてから押す。
       await page.waitForTimeout(600)
       await first.click()
-      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0, `${name}：もう一度押すと閉じる（払ったあと）`)
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 2, `${name}：もう一度押しても消えない（払ったあと）`)
     }
 
     // 熟語の中の語を押すと、熟語の意味だけを出す（受験長文の carry out）。
@@ -171,8 +195,10 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     const phraseMeaning = (await page.locator('[data-reading-phrase-card]').locator('xpath=..').locator('[data-reading-word-meaning]').textContent()).trim()
     // 熟語の語の下線を曲線でつないだまとまりが1つ、熟語の意味はその下に1つだけ（requests/2026-12-15-reading-phrase-arc-gloss.json）。
     // 開いた語は熟語の語ぜんぶ（carry・out）。
-    assert.equal(await page.locator('[data-reading-word][aria-expanded="true"]').count(), 2)
-    const group = page.locator('[data-reading-phrase-group]')
+    // 押し直しても閉じないので、前のループで開いた1文目の語も開いたまま。熟語の文の中だけを見る（requests/2026-12-16-reading-words-retap-speech.json）。
+    const outSentence = out.locator('xpath=ancestor::*[@data-reading-sentence][1]')
+    assert.equal(await outSentence.locator('[data-reading-word][aria-expanded="true"]').count(), 2)
+    const group = outSentence.locator('[data-reading-phrase-group]')
     assert.equal(await group.count(), 1)
     assert.equal(await group.locator('[data-reading-word-gloss]').count(), 1)
     assert.equal((await group.locator('[data-reading-phrase-gloss]').textContent()).trim(), phraseMeaning)
@@ -182,10 +208,10 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.match(await underline.getAttribute('d'), /^M[\d.]+,[\d.]+ L[\d.]+,[\d.]+ M[\d.]+,[\d.]+ L[\d.]+,[\d.]+$/)
     assert.match(await arc.getAttribute('d'), /^M[\d.]+,[\d.]+ Q[\d.]+,[\d.]+ [\d.]+,[\d.]+$/)
     assert.ok(Number(await arc.getAttribute('stroke-width')) < Number(await underline.getAttribute('stroke-width')), '曲線は下線より細い')
-    // 熟語のほかの語（carry）を押すと、まとまりごと閉じる。
+    // 熟語のほかの語（carry）を押しても、まとまりは閉じない（requests/2026-12-16-reading-words-retap-speech.json）。
     await group.locator('[data-reading-word]', { hasText: /^carry$/ }).click()
-    assert.equal(await page.locator('[data-reading-phrase-group]').count(), 0)
-    assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0)
+    assert.equal(await group.count(), 1)
+    assert.equal(await outSentence.locator('[data-reading-word-gloss]').count(), 1)
 
     // 冠詞の入る熟語（have a cold の a）も、a を熟語の語として下線を引き、最初の語から最後の語までを1つのまとまりにし、意味は1つだけ
     // （a を熟語の語から外していたため a に下線がなかった。requests/2026-12-15-phrase-arc-article-gap.json）。
@@ -208,7 +234,6 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.match(await gapGroup.locator('[data-reading-phrase-arc]').getAttribute('d'), /^M[\d.]+,[\d.]+ Q/)
     assert.ok(Number(await gapGroup.locator('[data-reading-phrase-arc]').getAttribute('stroke-width')) < Number(await gapGroup.locator('[data-reading-phrase-underline]').getAttribute('stroke-width')))
 
-    await cold.click()
     // For a long time（br2_renewable_energy の1文目）は、For・a・long・time の4語に下線を引き、曲線で1つにつなぐ
     // （requests/2026-12-15-phrase-arc-article-gap.json。全件は tests/reading-phrase-arc-article-gap.test.mjs）。
     await page.evaluate(async () => {
@@ -227,21 +252,20 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.equal((await forLongTimeGroup.locator('[data-reading-phrase-gloss]').textContent()).trim(), '長い間')
     assert.equal((await forLongTimeGroup.locator('[data-reading-phrase-underline]').getAttribute('d')).split('M').length - 1, 4, '4語すべてに下線')
     assert.equal((await forLongTimeGroup.locator('[data-reading-phrase-arc]').getAttribute('d')).split('M').length - 1, 3, '語と語の間の曲線が3本')
-    await forLongTimeA.click()
     // 不定詞の To deal with（同じ長文の3文目）は、to から with までを曲線でつなぎ「不副 対応するために」、下のカードは用法の名前と
     // この文での訳（requests/2026-12-15-infinitive-usage-gloss.json。全件は tests/reading-infinitive-usage.test.mjs）。
     const infinitiveTo = page.locator('[data-reading-sentence="3"] [data-reading-word]').first()
     await infinitiveTo.scrollIntoViewIfNeeded()
     await infinitiveTo.click()
-    const infinitiveGroup = page.locator('[data-reading-phrase-group]')
+    // 押し直しても閉じないので、開いたまとまりは文ごとに見る（requests/2026-12-16-reading-words-retap-speech.json）。
+    const infinitiveGroup = page.locator('[data-reading-sentence="3"] [data-reading-phrase-group]')
     assert.equal(await infinitiveGroup.count(), 1)
     assert.deepEqual((await infinitiveGroup.locator('[data-reading-phrase-word]').allTextContents()).map((text) => text.trim()), ['To', 'deal', 'with'])
     assert.equal((await infinitiveGroup.locator('[data-reading-phrase-gloss]').textContent()).trim(), '不副 対応するために')
     assert.equal((await page.locator('[data-reading-infinitive-name]').textContent()).trim(), '不定詞の副詞的用法（目的）')
     assert.match(await page.locator('[data-reading-infinitive-sentence]').textContent(), /この文では：この問題に対応するために/)
     assert.equal(await page.locator('[data-reading-word-meaning]').count(), 0)
-    await infinitiveTo.click()
-
+    await page.waitForFunction(() => window.__spoken.at(-1) === 'To deal with', null, { timeout: 5_000 })
 
     // 文法の働きの印（requests/2026-12-15-aux-role-labels.json）：完了の have は本動詞（shown）まで曲線でつなぎ「現完 示された」、
     // 関係代名詞は印だけ（関代）。全件は tests/reading-role-labels.test.mjs。
@@ -255,32 +279,36 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     const have = page.locator('[data-reading-sentence="5"] [data-reading-word]').nth(2)
     await have.scrollIntoViewIfNeeded()
     await have.click()
-    const roleGroup = page.locator('[data-reading-phrase-group]')
+    // 押し直しても閉じないので、開いたまとまりは文ごとに見る（requests/2026-12-16-reading-words-retap-speech.json）。
+    const roleGroup = page.locator('[data-reading-sentence="5"] [data-reading-phrase-group]')
     assert.equal(await roleGroup.count(), 1)
     assert.deepEqual((await roleGroup.locator('[data-reading-phrase-word]').allTextContents()).map((text) => text.trim()), ['have', 'shown'])
     assert.match((await roleGroup.locator('[data-reading-word-gloss]').textContent()).trim(), /^現完 /)
-    await have.click()
+    // 曲線でつながる語を本文の順に全部読む（押した have だけではない）。押し直しても同じに読む。
+    await page.waitForFunction(() => window.__spoken.at(-1) === 'have shown', null, { timeout: 5_000 })
+    await page.evaluate(() => { window.__spoken.length = 0 })
+    await roleGroup.locator('[data-reading-phrase-word]', { hasText: /^shown$/ }).click()
+    await page.waitForFunction(() => window.__spoken.at(-1) === 'have shown', null, { timeout: 5_000 })
+    assert.equal(await roleGroup.count(), 1, '押し直してもまとまりは開いたまま')
     const relative = page.locator('[data-reading-sentence="3"] [data-reading-word]').nth(9)
     await relative.scrollIntoViewIfNeeded()
     await relative.click()
     assert.equal((await relative.locator('[data-reading-word-gloss]').textContent()).trim(), '関代')
-    await relative.click()
     // 冠詞は名詞まで（形容詞も入れて）曲線でつなぎ「不冠・定冠 名詞のまとまりの訳」、be と not と本動詞もつなぐ
     // （requests/2026-12-15-article-not-gloss-swipe.json。全件は tests/reading-role-labels.test.mjs）。
     const article = page.locator('[data-reading-sentence="14"] [data-reading-word]').nth(0)
     await article.scrollIntoViewIfNeeded()
     await article.click()
-    const articleGroup = page.locator('[data-reading-phrase-group]')
+    const articleGroup = page.locator('[data-reading-sentence="14"] [data-reading-phrase-group]')
     assert.equal(await articleGroup.count(), 1)
     assert.deepEqual((await articleGroup.locator('[data-reading-phrase-word]').allTextContents()).map((text) => text.trim()), ['The', 'ethical', 'difficulty'])
     assert.equal((await articleGroup.locator('[data-reading-word-gloss]').textContent()).trim(), '定冠 倫理的な困難')
-    await article.click()
     const are = page.locator('[data-reading-sentence="14"] [data-reading-word]').nth(11)
     await are.click()
-    const notGroup = page.locator('[data-reading-phrase-group]')
+    const notGroup = page.locator('[data-reading-sentence="14"] [data-reading-phrase-group]').filter({ has: page.locator('[data-reading-phrase-word]', { hasText: /^are$/ }) })
     assert.deepEqual((await notGroup.locator('[data-reading-phrase-word]').allTextContents()).map((text) => text.trim()), ['are', 'not', 'separated'])
     assert.match((await notGroup.locator('[data-reading-word-gloss]').textContent()).trim(), /^否受 /)
-    await are.click()
+    await page.waitForFunction(() => window.__spoken.at(-1) === 'are not separated', null, { timeout: 5_000 })
 
     // 間の語が多くて1行に収まらない熟語（not only … but also）は、まとまりの中で折り返し、段落の外へはみ出さない
     // （requests/2026-12-15-phrase-arc-thinner.json）。折り返しでは曲線を行の端へのばして次の行へ続ける。
@@ -294,7 +322,7 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     const only = page.locator('[data-reading-sentence="14"] [data-reading-word]', { hasText: /^only$/ }).first()
     await only.scrollIntoViewIfNeeded()
     await only.click()
-    const longGroup = page.locator('[data-reading-phrase-group]')
+    const longGroup = page.locator('[data-reading-sentence="14"] [data-reading-phrase-group]')
     assert.equal(await longGroup.count(), 1)
     const fit = await longGroup.evaluate((node) => {
       const group = node.getBoundingClientRect()

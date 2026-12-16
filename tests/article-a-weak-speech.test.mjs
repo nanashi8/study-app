@@ -19,8 +19,10 @@ const countPlaceholders = (text) => [...text.matchAll(PLACEHOLDER_A)].length
 
 test('長文4画面で押した語・熟語は、短い読み方（word）で読む', () => {
   const source = read('src/components/LayeredReadingText.jsx')
-  assert.match(source, /playSpeechItems\(\[\{ text: phrase\.phrase, label: phrase\.phrase, style: 'word' \}\]/)
-  assert.match(source, /playSpeechItems\(\[\{ text: token\.word, label: token\.word, style: 'word' \}\]/)
+  // ②語句の段では曲線でつながるまとまりの語を読む（groupText。requests/2026-12-16-reading-words-retap-speech.json）。どれも word で読む。
+  assert.match(source, /const spoken = groupText \|\| phrase\.phrase/)
+  assert.match(source, /const spoken = groupText \|\| token\.word/)
+  assert.equal((source.match(/playSpeechItems\(\[\{ text: spoken, label: spoken, style: 'word' \}\]/g) ?? []).length, 3)
   for (const path of ['src/screens/Reader.jsx', 'src/components/ExtendedReader.jsx', 'src/screens/BasicReadingLesson.jsx', 'src/screens/LiteratureReader.jsx']) {
     assert.match(read(path), /phraseAt=\{\(index, wordIndex\) => readingPhraseAt\(/, path)
   }

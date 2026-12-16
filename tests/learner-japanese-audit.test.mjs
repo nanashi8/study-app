@@ -228,7 +228,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （src/lib/catalogWordBook.js）で 441（requests/2026-12-15-catalog-select-word-book.json）。
   // 2026-12-15、単語帳の歯車の欄で入っている項目を1つずつ外す部品（src/components/WordBookItemList.jsx）と項目の並び
   // （src/lib/wordBookItems.js）で 443（requests/2026-12-15-word-book-remove.json）。
-  assert.equal(result.learnerFiles, 443)
+  // 2026-12-16、長文の②で押した語が開くまとまりと読み上げの文を決める部品（src/lib/readingTapGroup.js）で 444
+  // （requests/2026-12-16-reading-words-retap-speech.json）。
+  assert.equal(result.learnerFiles, 444)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -581,6 +583,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 同じ依頼で、英語の長文の指示語・代名詞の中身の表（src/data/reading-references.js）で +1。
     + 1
     // 同じ依頼で、段落ごとの通し解説の表（src/data/reading-paragraph-applications.js）で +1。
+    + 1
+    // 2026-12-16、長文の②で押した語が開くまとまりと読み上げの文を決める部品 src/lib/readingTapGroup.js で +1（requests/2026-12-16-reading-words-retap-speech.json）。
     + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
