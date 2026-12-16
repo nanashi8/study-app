@@ -134,7 +134,7 @@ function ReportHeader({ profile, analysis, dueCount }) {
           <dd className="mt-0.5 font-display text-xl font-extrabold tabular-nums text-slate-950">{formatCount(analysis.scored)}</dd>
         </div>
         <div className="p-3">
-          <dt className="text-[10px] font-extrabold text-slate-500">学習済み項目</dt>
+          <dt className="text-[10px] font-extrabold text-slate-500">記録のある項目</dt>
           <dd className="mt-0.5 font-display text-xl font-extrabold tabular-nums text-slate-950">{formatCount(analysis.learnedItems)}</dd>
         </div>
         <div className="p-3">

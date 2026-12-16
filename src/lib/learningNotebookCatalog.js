@@ -1,3 +1,5 @@
+import { hasReviewEvidence } from './contentProgress.js'
+import { vocabularyReviewMetrics } from './vocabScheduler.js'
 import { ALL_WORDS, ETYMOLOGY_PACKS, customWordList, getCustomWord } from '../data/vocab.js'
 import { isCustomWordId } from './customWords.js'
 import { LEVELS } from '../data/levels.js'
@@ -416,13 +418,18 @@ export function notebookLearningSummary(state = {}, day = Infinity) {
     for (const itemId of Object.keys(srs)) {
       if (!CATALOG_MAPS[domain].has(itemId)) continue
       const progress = notebookItemProgress(state, domain, itemId, day)
-      if (!progress.entry) continue
+      // 学習の痕跡がない入れ物は数えない。英単語の「今日の復習」は単語画面と同じ判定（まちがえた直後・忘れかけも含む）。
+      // 2026-12-16 まで、英単語だけ復習日の来た語しか数えず、単語画面の「今日の復習」と違う数になっていた。
+      if (!progress.entry || !hasReviewEvidence(progress.entry)) continue
       const summary = domains[domain]
       summary.studied += 1
       summary.attempts += progress.attempts
       summary.correct += progress.correct
       summary.wrong += progress.wrong
-      if (progress.due) summary.due += 1
+      const due = domain === 'vocab'
+        ? vocabularyReviewMetrics(progress.entry, Number.isFinite(day) ? { day } : {}).needsReview
+        : progress.due
+      if (due) summary.due += 1
     }
   }
   return {

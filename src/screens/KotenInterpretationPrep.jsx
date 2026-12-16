@@ -1,3 +1,4 @@
+import { learningStatusForSrsEntry } from '../lib/contentProgress.js'
 import { useMemo, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
@@ -83,7 +84,8 @@ export function KotenInterpretationPrepScreen() {
   // 重要語・文法が、どれも登録先の単語帳に入っているか。
   const allWordsSaved = wordsBook.inBook
   const allGrammarSaved = grammarBook.inBook
-  const learnedWords = words.filter((word) => kotenSrs[word.id]).length
+  // 「学習済み」は、古典単語の棒（学習済＝最後に「覚えた」）と同じ数え方（2026-12-16 まで記録があるだけの語も数えていた）。
+  const learnedWords = words.filter((word) => learningStatusForSrsEntry(kotenSrs[word.id]) === 'learned').length
 
   const tabs = [
     { id: 'words', label: `単語 ${words.length}`, emoji: '📖' },
@@ -185,7 +187,7 @@ export function KotenInterpretationPrepScreen() {
 
             <div className="mt-3 space-y-2">
               {words.map((word) => {
-                const learned = Boolean(kotenSrs[word.id])
+                const learned = learningStatusForSrsEntry(kotenSrs[word.id]) === 'learned'
                 return (
                   <div key={word.id} className="flex items-start gap-2 rounded-2xl bg-white p-3 shadow-sm">
                     <div className="min-w-0 flex-1">

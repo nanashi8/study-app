@@ -386,7 +386,7 @@ function memoryEvidence(analysis) {
   return {
     available: true,
     text:
-      `学習済み${analysis.learnedItems}項目のうち、これまでの正解と不正解から、もう一度確認する項目を${fragile}件選びました。`,
+      `記録のある${analysis.learnedItems}項目のうち、これまでの正解と不正解から、もう一度確認する項目を${fragile}件選びました。`,
   }
 }
 
