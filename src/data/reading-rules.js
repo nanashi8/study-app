@@ -5,6 +5,28 @@ import { EXTENDED_PASSAGE_READING_APPROACHES } from './reading-extended-approach
 
 const freeze = (items) => Object.freeze(items)
 
+// 米英の読解の授業で使う用語を、中高生が読める日本語の名前と一文の説明にしたもの（2026-12-16 試作。
+// requests/2026-12-16-reading-terms-prototype.json）。名前は日本語を先に、英語の名前は横に小さく添える。
+// それを使う長文読解ルールのカードに「使う言葉」として出す（rule がそのルール）。
+// signal words は、アプリ全体の用語に合わせて「接続語」と呼ぶ。
+export const READING_TERMS = freeze([
+  ['topic', 'paragraph-map', '話題', 'topic', '何についての段落か。1〜2語で言える。'],
+  ['topic-sentence', 'paragraph-map', '中心文', 'topic sentence', '段落でいちばん言いたいことを書いた文。段落の最初とは限らない。'],
+  ['main-idea', 'paragraph-map', '要旨', 'main idea', '話題について、筆者が言いたいこと。短い文で言う。'],
+  ['implied-main-idea', 'paragraph-map', '書かれていない要旨', 'implied main idea', '中心文がない段落では、支える文をまとめて、要旨を自分で一文にする。'],
+  ['supporting-details', 'paragraph-map', '支える文', 'supporting details', '中心文を支える理由・例・数字を書いた文。'],
+  ['concluding-sentence', 'paragraph-map', 'しめくくりの文', 'concluding sentence', '段落の最後で、言いたいことをもう一度言う文。ない段落も多い。'],
+  ['summarizing', 'example-restatement', '短くまとめる', 'summarizing', '例を省き、言いたいことだけを一、二文にする。'],
+  ['prediction', 'genre-prediction', '先を予想する', 'predicting', '題名や接続語から、次に来る内容を予想しながら読む。'],
+  ['text-structure', 'genre-prediction', '文章の組み立て', 'text structure', '比べる・原因と結果・問題と解決・時間の順・説明の五つの型。'],
+  ['signal-words', 'logic-connectors', '接続語', 'signal words', 'however・as a result など、前後の関係や次の内容を知らせる語。'],
+  ['context-clues', 'unknown-word-context', '前後の手がかり', 'context clues', '知らない語の意味を、前後の文の言い換えや例から推す。'],
+  ['thesis', 'author-stance', '筆者の主張', 'thesis', '文章全体で、筆者がいちばん言いたいこと。'],
+  ['inference', 'author-stance', '書かれていないことを読み取る', 'making inferences', '本文の内容から、はっきり書かれていない考えを引き出す。'],
+  ['text-evidence', 'evidence-backtrack', '本文の根拠', 'text evidence', '答えを選んだ理由になる、本文の箇所。'],
+  ['monitoring', 'repair-monitor', '分かっているか確かめる', 'monitoring', '読みながら、話が合っているかを自分で確かめる。'],
+].map(([id, rule, name, en, text]) => Object.freeze({ id, rule, name, en, text })))
+
 const makeRule = (
   id,
   phase,
@@ -29,6 +51,7 @@ const makeRule = (
   caution,
   origin: options.origin || 'core',
   diagram: options.diagram ? Object.freeze(options.diagram) : null,
+  terms: freeze(READING_TERMS.filter((term) => term.rule === id)),
 })
 
 export const READING_RULE_PHASES = freeze([
@@ -82,14 +105,14 @@ export const READING_RULES = freeze([
     'paragraph-map',
     'orient',
     'standard',
-    '段落ごとの役割を、一言でメモする',
-    '各段落を「問題」「調査」「結果」「限界」のような役割の言葉で、一言にまとめる。',
-    '段落の最初の文、くり返し出てくる語、段落の最後の文',
-    ['段落ごとに、中心になる語を一つ選ぶ', '内容の要約ではなく、役割の名前を付ける', '段落どうしを矢印でつなぎ、流れを見る'],
-    'The survey found two problems. The team then changed the design.',
-    '調査で二つの問題が見つかり、その後、チームは設計を変えた。',
-    '一文ずつ訳すだけでは、段落の役割は見えてこない。メモは十数文字で足りる。',
-    { origin: 'added', diagram: { type: 'flow', nodes: ['問題', '調査', '結果', '限界'] } },
+    '段落ごとに中心文を探し、要旨を一言でつかむ',
+    '段落の話題をつかみ、いちばん言いたいことを書いた中心文を、理由や例を書いた支える文と分ける。',
+    '段落の中でくり返し出てくる語、段落の最初と最後の文、however・but のあとの文、in short・therefore で始まる文',
+    ['くり返し出てくる語から、段落の話題をつかむ', '中心文を探し、理由・例・数字を書いた支える文と分ける', '要旨を一言でメモし、段落どうしを矢印でつないで流れを見る'],
+    'Some people say homework is useless. However, short homework helps students remember lessons. In one study, students who reviewed for ten minutes remembered more.',
+    '宿題は役に立たないと言う人もいる。しかし、短い宿題は授業の内容を覚えるのに役立つ。ある研究では、10分の復習をした生徒のほうが多くを覚えていた。（中心文は2文目）',
+    '中心文は、段落の最初の文とは限らない。however のあとや段落の最後に来ることも、書かれていないこともある。書かれていなければ、支える文をまとめて要旨を自分で一文にする。',
+    { origin: 'added', diagram: { type: 'layers', nodes: ['話題：何についての段落か', '中心文：いちばん言いたいこと', '支える文：理由・例・数字'] } },
   ),
   makeRule(
     'genre-prediction',

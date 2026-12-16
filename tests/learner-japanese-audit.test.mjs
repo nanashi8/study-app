@@ -366,7 +366,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 一覧の「外す」の表示名と読み上げ名、まとめて外した・入っていないの知らせ）で 15 増えた（requests/2026-12-15-word-book-remove.json）。
   // 2026-12-15、つなぎの語の目印の判定（src/lib/discourse-markers.js）に、that is の that を外す条件のまとまりの種類の名前 '挿入' を足して 1 増えた
   // （画面に出る文ではない。requests/2026-12-15-ryecroft-literature.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1)
+  // 2026-12-16、長文読解ルールのカードに「使う言葉」の見出しを足して 1 増えた（用語の名前と説明はルールのデータ。
+  // requests/2026-12-16-reading-terms-prototype.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -437,7 +439,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-15、不定詞の to のカードの「この文では：」の文で、重なりなしが 14470（requests/2026-12-15-infinitive-usage-gloss.json）。
   // 2026-12-15、単語帳から外す操作の文言（15件のうち、ほかの画面と同じ文を除く）で 9 増えて、重なりなしが 14479
   // （requests/2026-12-15-word-book-remove.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14479)
+  // 2026-12-16、長文読解ルールのカードの「使う言葉」と、中心文の赤の背景のボタンの名前「中心文」で、重なりなしが 14481
+  // （requests/2026-12-16-reading-terms-prototype.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -754,7 +758,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1957
     // 同じ依頼で、不定詞の用法の仕組み（requests/2026-12-15-infinitive-usage-gloss.json）がライクロフトの私記の不定詞12か所に文の訳を足して +12、
     // 不定詞のまとまりと重なった 47文の受け身の印の行を外して -1。
-    + 12 - 1)
+    + 12 - 1
+    // 2026-12-16、長文読解ルールに米英の読解の用語15個（名前と一文の説明）を足して +30（requests/2026-12-16-reading-terms-prototype.json）。
+    + 30)
   assert.equal(result.issues.length, 0)
 })
 
