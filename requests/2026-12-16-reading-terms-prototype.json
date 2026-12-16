@@ -1,0 +1,60 @@
+{
+  "id": "2026-12-16-reading-terms-prototype",
+  "title": "米英の読解教育の用語（topic sentence・main idea など）を自然な日本語の名前と一文の説明にして、英語の長文読解ルールと中心文の赤の背景に取り入れる試作",
+  "asked": [
+    "キーセンテンスって英語の文章に存在するの？そういう決まりがあるの？",
+    "もっと詳しく教えて",
+    "それは、米英では読解力を高めるためにどのように教育されているか？また、このアプリの英語でのキーセンテンスをトピックセンテンスに置き換えた方が学習者にとって良いか？",
+    "トピックセンテンス等、米英の英語教育で取使われている用語の日本語訳で取り入れいるか？",
+    "それぞれを自然な日本語に訳して、中高生が本格的に英語を学んだときに負担にならないように解説できそうか？",
+    "試作してみなさい"
+  ],
+  "sessions": [
+    "eee05613-8a02-4cb0-9d8b-065ad42fd708"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "terms-in-rules",
+      "text": "回答で示した15の用語（話題・中心文・要旨・書かれていない要旨・支える文・しめくくりの文・筆者の主張・文章の組み立て・接続語・前後の手がかり・書かれていないことを読み取る・短くまとめる・分かっているか確かめる・本文の根拠・先を予想する）を、それを使う長文読解ルールに日本語の名前・英語の名前・一文の説明で載せ、ルールのカード（全文の形と畳んだ形の両方）に「使う言葉」として出す",
+      "population": "回答で示した用語の表の15行すべて（signal words は、アプリ全体の用語に合わせて「目印の語」ではなく「接続語」にする）",
+      "check": "node --test tests/reading-terms.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "paragraph-rule",
+      "text": "「段落ごとの役割」のルールを、話題をつかみ中心文を探して要旨を一言でまとめるルールに書き直し、中心文が段落の最初とは限らないこと・書かれていない段落もあることを教える（ルールの数30は変えない）",
+      "population": "長文読解30ルールのうち paragraph-map の1つ",
+      "check": "node --test tests/reading-terms.test.mjs tests/reading-rules-and-expansion.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "key-label",
+      "text": "評論の中心文の薄い赤の背景の出し入れのボタンの名前を「赤」から「中心文」にし、案内の文も合わせる",
+      "population": "英語の長文の④文型の段の欄と、現代文の下部の枠の「記号」の欄の2か所",
+      "check": "node --test tests/reading-terms.test.mjs tests/key-sentences.test.mjs tests/key-sentences-screen.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "no-first-sentence-rule",
+      "text": "段落解説の機械の文から「第1文をトピックセンテンスとして」を消し、中心文が最初の文と決めつける説明を学習者の画面に出さない",
+      "population": "src/ の学習者に見える文すべて（コメントを除く）",
+      "check": "node --test tests/reading-terms.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "readable-japanese",
+      "text": "足した名前と説明が、中高生の読める日本語の検査（常用漢字・学習者の日本語の台帳）を通る",
+      "population": "このとき足した・変えた学習者に見える日本語すべて",
+      "check": "node --test tests/learner-japanese-audit.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

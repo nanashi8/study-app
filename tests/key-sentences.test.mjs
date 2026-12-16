@@ -91,9 +91,10 @@ test('screen-parts: ④は英文の行だけの薄い赤の帯・現代文は文
   assert.match(nested, /querySelectorAll\('\.dm-text'\)/)
   assert.match(nested, /-z-10" aria-hidden="true" data-dm-key-overlay=""/)
   const steps = read('src/components/ReadingSteps.jsx')
-  assert.match(steps, /id: 'key', label: '赤', hideClass: 'dm-hide-key'/)
+  // ボタンの名前は「中心文」（requests/2026-12-16-reading-terms-prototype.json）
+  assert.match(steps, /id: 'key', label: '中心文', hideClass: 'dm-hide-key'/)
   const gendai = read('src/screens/GendaiLesson.jsx')
-  assert.match(gendai, /\['key', '赤'\]/)
+  assert.match(gendai, /\['key', '中心文'\]/)
   assert.match(gendai, /discourse\[index\]\.key && 'gd-key'/)
   assert.match(gendai, /!shownMarks\.key && 'gd-hide-key'/)
   const css = read('src/index.css')

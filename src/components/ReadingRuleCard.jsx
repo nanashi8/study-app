@@ -80,6 +80,30 @@ export function ReadingRuleDiagram({ diagram, className }) {
   )
 }
 
+// 米英の読解の授業で使う用語を、日本語の名前・英語の名前・一文の説明で出す（requests/2026-12-16-reading-terms-prototype.json）。
+export function ReadingRuleTerms({ terms, compact = false, className }) {
+  if (!terms?.length) return null
+  return (
+    <div
+      className={cx('rounded-xl border border-sky-100 bg-sky-50/70', compact ? 'px-2.5 py-2' : 'px-3 py-2.5', className)}
+      data-reading-rule-terms
+    >
+      <p className={cx('font-extrabold text-sky-800', compact ? 'text-[11px]' : 'text-xs')}>{'使う言葉'}</p>
+      <dl className={cx('mt-1', compact ? 'space-y-1' : 'space-y-1.5')}>
+        {terms.map((term) => (
+          <div key={term.id} data-reading-term={term.id}>
+            <dt className={cx('font-extrabold text-ink', compact ? 'text-xs' : 'text-sm')}>
+              {term.name}
+              <span lang="en" className="ml-1.5 text-[11px] font-bold text-ink/45">{term.en}</span>
+            </dt>
+            <dd className={cx('font-bold leading-relaxed text-ink/65', compact ? 'text-[11px]' : 'text-xs')}>{term.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
 export function ReadingRuleCard({ rule, compact = false, className }) {
   if (!rule) return null
 
@@ -115,6 +139,7 @@ export function ReadingRuleCard({ rule, compact = false, className }) {
             ))}
           </ol>
           {rule.diagram && <ReadingRuleDiagram diagram={rule.diagram} className="mt-2" />}
+          <ReadingRuleTerms terms={rule.terms} compact className="mt-2" />
           <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-2 text-[11px] font-bold leading-relaxed text-amber-900">
             読み違いに注意：{rule.caution}
           </p>
@@ -152,6 +177,8 @@ export function ReadingRuleCard({ rule, compact = false, className }) {
       </ol>
 
       {rule.diagram && <ReadingRuleDiagram diagram={rule.diagram} className="mt-3" />}
+
+      <ReadingRuleTerms terms={rule.terms} className="mt-3" />
 
       <div className="mt-3 rounded-xl border-l-4 border-emerald-300 bg-emerald-50 px-3 py-2.5">
         <p lang="en" className="text-sm font-extrabold leading-relaxed text-ink">{rule.example.en}</p>
