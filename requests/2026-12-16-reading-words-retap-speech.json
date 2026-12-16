@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-16-reading-words-retap-speech",
+  "title": "長文の②語句の段で、開いた下線の語をもう一度押しても意味を消さず、曲線でつながる語のまとまりを読み上げる",
+  "asked": [
+    "語句でタップして表示した下線部の語句をもう一度タップすると、非表示する必要はないが非表示にされ、タップした下線部が曲線でつながる語の発音もされない不具合がある。"
+  ],
+  "sessions": [
+    "3b182446-6458-4e3c-81e1-80ed6fc3a472"
+  ],
+  "status": "open",
+  "notes": "2026-12-15 の依頼（requests/2026-12-15-reading-words-inline-gloss.json）で「もう一度押すと消える」を入れていた。今回の利用者の指示で押し直しても消さない動きに変える（その依頼のテストの文も書き換える）。",
+  "criteria": [
+    {
+      "id": "retap-keeps-gloss",
+      "text": "②語句の段を持つすべての画面で、意味を開いた下線の語をもう一度押しても下線と意味は消えず、読み上げと下の意味のカードは最初に押したときと同じに出る",
+      "population": "②語句の段を描く LayeredReadingText を使う全画面（英語の長文・基礎長文・名作の英語・語彙強化長文・英作文の問題文の5つ）",
+      "check": "node --test tests/reading-words-retap-speech.test.mjs tests/reading-words-inline-gloss.test.mjs tests/reading-layered-views-swipe.test.mjs",
+      "status": "done",
+      "progress": "②語句の段を描く5画面すべてが LayeredReadingText の同じ tapWord を通る（5/5）。押し直しで閉じる分かれ道を消し、代表の4画面で押し直しても意味が残り・読み上げが出ることを画面テストで確かめた。前の依頼（2026-12-15-reading-words-inline-gloss）の「もう一度押すと閉じる」のテストは閉じない動きに書き換えた"
+    },
+    {
+      "id": "group-speech",
+      "text": "②語句の段で、曲線でつながる語のまとまり（熟語・冠詞と名詞・受け身・完了・不定詞などの働きのまとまり）のどの語を押しても、まとまりの語を本文の順に全部読み上げる",
+      "population": "語の働きの台帳 READING_ROLE_LABELS の2語以上のまとまり全件と、長文の熟語の照合で2語以上になる全件",
+      "check": "node --test tests/reading-words-retap-speech.test.mjs",
+      "status": "done",
+      "progress": "2語以上のまとまり7,447件（働きの印と熟語）の押せる語17,168語のすべてで、開いたまとまりの語を本文の順に全部読む。例外は熟語の中の形式主語の it の3語（押すと「形主」の1語の印が開き曲線が出ないので、表示どおり it だけ読む。テストに名前で残した）"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えたファイル全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

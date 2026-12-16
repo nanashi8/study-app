@@ -1,6 +1,6 @@
 // 長文の②語句の段で、押した語の真下に意味を出す（requests/2026-12-15-reading-words-inline-gloss.json）。
 // 2026-12-15 利用者：長文の語句画面では、表示した単語の意味を、単語の5語短文単語確認のように、押したら意味が表示されるようにしなさい。
-// ②語句の段を描くのは LayeredReadingText だけで、使う画面は5つ。画面の動き（真下に出る・残る・もう一度押すと閉じる）は
+// ②語句の段を描くのは LayeredReadingText だけで、使う画面は5つ。画面の動き（真下に出る・残る・もう一度押しても消えない）は
 // tests/reading-layered-views-swipe.test.mjs が代表の4画面を開いて確かめる。ここでは、5画面すべてがこの部品の②を通ることと、
 // ②の段の語の並びが2通り（ふつうの英文・英作文の印つきの英文）とも開いた意味を受け取ることを確かめる。
 import test from 'node:test'
@@ -45,9 +45,10 @@ test('②の段の語の並びは2通りとも、開いた語の意味を受け�
   assert.match(source, /single && 'inline-flex [^']*flex-col/)
   assert.match(source, /data-reading-word-gloss/)
   assert.match(source, /aria-expanded=\{glossFor \? Boolean\(entry\) : undefined\}/)
-  // 開いた語をもう一度押すと閉じる。段を移っても閉じず、長文ごとに覚えて②へ戻ったときにそのまま出す
+  // 開いた語をもう一度押しても閉じない（2026-12-16 利用者：非表示する必要はない。requests/2026-12-16-reading-words-retap-speech.json）。
+  // 段を移っても閉じず、長文ごとに覚えて②へ戻ったときにそのまま出す
   // （2026-12-15 利用者：画面をスワイプして戻ると下線の表示状態がリセットされてしまう。requests/2026-12-15-article-not-gloss-swipe.json）。
-  assert.match(source, /if \(currentView === 'words' && openedEntry\)/)
+  assert.doesNotMatch(source, /openedEntry/)
   assert.doesNotMatch(source, /setOpenedGlosses\(\{\}\)/)
   assert.match(source, /OPENED_GLOSSES\.set\(openedKey, next\)/)
 })

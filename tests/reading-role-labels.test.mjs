@@ -59,8 +59,12 @@ test('画面は表からまとまりを引き、押した語が印のまとま�
   const found = readingRoleAt(id, Number(n) - 1, first.indices[0])
   assert.deepEqual({ indices: found.indices, gloss: found.gloss }, { indices: first.indices, gloss: first.gloss })
   const component = read('src/components/LayeredReadingText.jsx')
-  assert.match(component, /const role = readingRoleAt\(contextId, index, wordIndex\)/)
-  assert.match(component, /\? \{ indices: role\.indices, gloss: role\.gloss, phrase: role\.indices\.length > 1 \}/)
+  // 開くまとまりは src/lib/readingTapGroup.js が、印のまとまり → 熟語 → 1語の順に決める（requests/2026-12-16-reading-words-retap-speech.json）。
+  assert.match(component, /const infinitive = wordIndex == null \? null : readingRoleAt\(contextId, index, wordIndex\)/)
+  assert.match(component, /readingTapGroup\(contextId, index, wordIndex, phrase\)/)
+  assert.match(component, /\? \{ indices: group, gloss: role\.gloss, phrase: role\.indices\.length > 1 \}/)
+  const tapGroup = read('src/lib/readingTapGroup.js')
+  assert.match(tapGroup, /if \(role\) return role\.indices\n  if \(phrase\) return phrase\.indices/)
 })
 
 // 2026-12-15 利用者：冠詞と名詞のセットも、冠詞の役割を印として表示して、不定冠詞とか。和訳に沿った訳を添えられるかな？

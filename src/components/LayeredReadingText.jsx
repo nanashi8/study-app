@@ -17,11 +17,12 @@ import { cx } from './ui.jsx'
 import { readingWordExtra } from '../data/reading-word-extra.js'
 import { readingContextGloss, readingPhraseSlot } from '../data/reading-context-glosses.js'
 import { readingRoleAt } from '../data/reading-role-labels.js'
+import { readingTapGroup, readingGroupSpeech } from '../lib/readingTapGroup.js'
 import { INFINITIVE_USAGES } from '../data/reading-infinitive-usages.js'
 
 // 英語の長文の本文を、4つの見え方で描く（受験長文・ロングリーディング・基礎長文・名作の英語で共通）。
 // 6段（ReadingSteps.jsx）の②〜⑤に当たる。
-//   words     … 英文だけ。単語・熟語を押すと、その語の真下に意味が出る（もう一度押すと閉じる。5語を含む英文の単語確認と同じ形）
+//   words     … 英文だけ。単語・熟語を押すと、その語の真下に意味が出る（もう一度押しても閉じない。5語を含む英文の単語確認と同じ形）
 //   literal   … 英語の語句の真下に、その語句の直訳（語順訳）
 //   svoc      … 文の入れ子（主節の要素 → その中の節・句の要素 …）を語句の下に外側から1段ずつの役割の線で示し、
 //               いちばん下に語句ごとの直訳（NestedRoleSentence.jsx。2026-12-08）。難しい文は前にキーポイント
@@ -29,7 +30,8 @@ import { INFINITIVE_USAGES } from '../data/reading-infinitive-usages.js'
 // 段の切り替えと指で払う操作は ReadingSteps が持つ。
 // 英文の段落は両端そろえ（text-justify。行の右端のでこぼこをなくす。語の途中では切らない。2026-12-08）。
 // ②語句の段で開いた語の意味（openedGlosses。文の番号ごとの [{ indices, gloss, phrase }]）は、5語を含む英文の単語確認と同じく、
-// 押すと語の真下に開き、もう一度押すと閉じ（下のカードもその語なら閉じる）、いくつでも開いておける。段を移ると全部閉じる。
+// 押すと語の真下に開き、もう一度押しても閉じず読み上げとカードを出し直し（requests/2026-12-16-reading-words-retap-speech.json）、
+// いくつでも開いておける。
 // 意味を開いた段落は、両端そろえをやめて左にそろえる（意味の幅で行の語どうしの間が大きく空くため）。意味のない語は「—」。
 // （requests/2026-12-15-reading-words-inline-gloss.json）
 // 下線の下に出す意味は、文脈で決まる意味1つ（品詞名なし）。表 src/data/reading-context-glosses.js を、画面が渡す鍵 contextId
@@ -391,6 +393,9 @@ export function LayeredReadingText({
     setActiveWord(null)
   }
 
+  // 語を押したとき（tapWord）：開いた下線の語をもう一度押しても、意味は消さずに読み上げと下の意味のカードを出し直す
+  // （2026-12-16 利用者：もう一度タップすると、非表示する必要はないが非表示にされ…。requests/2026-12-16-reading-words-retap-speech.json）。
+  // ②では、曲線でつながるまとまり（働きの印・熟語）の語を本文の順に全部読む（src/lib/readingTapGroup.js）。
   // 文の押せる語の並び（語の番号は TapWords と同じ数え方。英作文の問題文は印の記号を外した display）。
   const sentenceWords = (index) => {
     const item = paragraphs.flat().find((entry) => entry.index === index)
@@ -398,19 +403,15 @@ export function LayeredReadingText({
     return tokenize(text).filter((token) => token.word).map((token) => token.word)
   }
   const tapWord = (token, index, wordIndex = null) => {
-    const sentenceOpened = openedGlosses[index] ?? []
-    const openedEntry = wordIndex == null ? null : sentenceOpened.find((entry) => entry.indices.includes(wordIndex))
-    if (currentView === 'words' && openedEntry) {
-      setOpenedGlosses((before) => ({ ...before, [index]: (before[index] ?? []).filter((entry) => entry !== openedEntry) }))
-      if (activeWord?.index === index && openedEntry.indices.includes(activeWord?.tapped)) setActiveWord(null)
-      return
-    }
     const phrase = wordIndex == null ? null : phraseAt(index, wordIndex)
     const infinitive = wordIndex == null ? null : readingRoleAt(contextId, index, wordIndex)
+    const group = currentView === 'words' && wordIndex != null ? readingTapGroup(contextId, index, wordIndex, phrase) : null
+    const groupText = group && group.length > 1 ? readingGroupSpeech(sentenceWords(index), group) : ''
     let shown
     if (infinitive?.usage) {
-      const text = infinitive.indices.map((at) => sentenceWords(index)[at]).filter(Boolean).join(' ')
-      playSpeechItems([{ text, label: text, style: 'word' }], {
+      const text = readingGroupSpeech(sentenceWords(index), infinitive.indices)
+      const spoken = groupText || text
+      playSpeechItems([{ text: spoken, label: spoken, style: 'word' }], {
         title: '単語の読み上げ',
         rate: settings.ttsRate,
         voiceURI: settings.ttsVoiceURI,
@@ -418,7 +419,8 @@ export function LayeredReadingText({
       })
       shown = { key: token.key, word: text, index, ja: null, id: null, indices: infinitive.indices, tapped: wordIndex, slot: String(wordIndex), usage: infinitive.usage, usageJa: infinitive.unitJa }
     } else if (phrase) {
-      playSpeechItems([{ text: phrase.phrase, label: phrase.phrase, style: 'word' }], {
+      const spoken = groupText || phrase.phrase
+      playSpeechItems([{ text: spoken, label: spoken, style: 'word' }], {
         title: '熟語の読み上げ',
         rate: settings.ttsRate,
         voiceURI: settings.ttsVoiceURI,
@@ -426,7 +428,8 @@ export function LayeredReadingText({
       })
       shown = { key: token.key, word: phrase.phrase, index, ja: phrase.meaning, id: null, phraseId: phrase.id, indices: phrase.indices, tapped: wordIndex, slot: readingPhraseSlot(phrase), isPhrase: true }
     } else {
-      playSpeechItems([{ text: token.word, label: token.word, style: 'word' }], {
+      const spoken = groupText || token.word
+      playSpeechItems([{ text: spoken, label: spoken, style: 'word' }], {
         title: '単語の読み上げ',
         rate: settings.ttsRate,
         voiceURI: settings.ttsVoiceURI,
@@ -439,9 +442,9 @@ export function LayeredReadingText({
     }
     setActiveWord(shown)
     if (currentView === 'words' && wordIndex != null) {
-      const role = readingRoleAt(contextId, index, wordIndex)
+      const role = infinitive
       const entry = role
-        ? { indices: role.indices, gloss: role.gloss, phrase: role.indices.length > 1 }
+        ? { indices: group, gloss: role.gloss, phrase: role.indices.length > 1 }
         : { indices: shown.indices, gloss: readingContextGloss(contextId, index, shown.slot, shown.ja ?? ''), phrase: Boolean(shown.isPhrase) }
       // 指示語・代名詞は、指す中身を「（＝中身）」で足す（requests/2026-12-16-rule-application-references.json）。
       entry.gloss = withReference(entry.gloss, readingReferenceFor(contextId, index, entry.indices))
