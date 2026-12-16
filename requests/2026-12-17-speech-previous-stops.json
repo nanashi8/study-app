@@ -7,7 +7,7 @@
   "sessions": [
     "386604bb-61f6-484e-99f2-850b01ba06fa"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "previous-while-playing-stops",
@@ -38,7 +38,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "f088b364 を全教材監査（655秒・audit exit 0）を通して main に push し、公開の処理まで通った"
     }
   ]
 }
