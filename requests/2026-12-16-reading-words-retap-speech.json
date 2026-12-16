@@ -7,7 +7,7 @@
   "sessions": [
     "3b182446-6458-4e3c-81e1-80ed6fc3a472"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "2026-12-15 の依頼（requests/2026-12-15-reading-words-inline-gloss.json）で「もう一度押すと消える」を入れていた。今回の利用者の指示で押し直しても消さない動きに変える（その依頼のテストの文も書き換える）。",
   "criteria": [
     {
@@ -31,7 +31,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えたファイル全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "463d4548 で全教材監査を通して main に push し、公開の処理まで通った"
     }
   ]
 }
