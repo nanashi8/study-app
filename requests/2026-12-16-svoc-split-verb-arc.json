@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-16-svoc-split-verb-arc",
+  "title": "④文型の段で、間に語がはさまって飛び飛びになった V（will also talk・Do you know）の下線を曲線でつなぐ",
+  "asked": [
+    "文型画面で飛び飛びのVを曲線で繋げないか？"
+  ],
+  "sessions": [
+    "dd4dbab3-c552-4ce3-b289-7fbfedae8bef"
+  ],
+  "status": "open",
+  "decisions": [
+    "構造台帳は飛び飛びの V を [V are not] [M easily] [V separated] のように V の要素2つで書く。同じ節に V が2つある組は全部で1,588組あり、多くは and でつないだ別の動詞（says … and writes）や、セミコロンでつないだ別の節なので、つなぐのは1つの動詞が分かれた組だけにする。",
+    "つなぐ組の決め方：同じ節（同じ親の要素）で続く2つの V のうち、前の V が助動詞・be・have・do・not だけでできていて（to で始まらない）、間の語が全部その節の M・S（仮S を含む）・挿入文で、前の V の前と間の主語が1つまで、間に主語があるとき（倒置）は後ろの V のすぐあと（M を飛ばして）に主語が来ないこと。主語が2つあるのは別の節（it was indeed: she was、There were a king …; there were a king …）。決め方で外れる do you think（which product do you think can help …）は、読んで1つの動詞と決めた例外にした。",
+    "全教材監査で学習者向け日本語の固定値が4件増えて止まった。原因は src/lib/nested-role-layout.js のコードに書いた役割の名前の文字列 仮S・挿入文 を、監査が日本語の文言として数えたこと。役割の名前は NESTED_ROLE_CODE の鍵から引くようにして、件数を元の19,696件に戻した（作業ツリーの固定値のテストにはほかのセッションの書きかけがあり、渡せないため）。"
+  ],
+  "criteria": [
+    {
+      "id": "pairs-all-decided",
+      "text": "④文型で描く全文の、同じ節に V が2つ以上ある組を全件、つなぐ（飛び飛びの V）・つながない（別の動詞・別の節）に分け、理由とともに台帳 docs/audits/svoc-split-verb-arcs.json に残す。台帳は構造台帳と食い違うとテストが止める",
+      "population": "構造台帳を持つ全文（長文・基礎長文・名作の英語・英作文の問題文）の、同じ節で続く V の組の全件（1,588組、着手時の数）",
+      "check": "node --test tests/svoc-split-verb-arc.test.mjs",
+      "status": "done",
+      "progress": "構造台帳を持つ3,201文の、同じ節で続く V の組1,588組を全件分けた（つなぐ399組＝決め方398・読んで決めた例外1〈do you think〉、つながない1,189組＝間に接・O・C 1,061・前の V に本動詞 50・節の要素の外 71・主語が2つ 7）。「主語が2つ」「本動詞」「要素の外」の組は全件読み、別の動詞・別の節と確かめた"
+    },
+    {
+      "id": "screen-draws-arcs",
+      "text": "④文型の画面で、つなぐ組の前の V の下線の終わりから後ろの V の下線の始まりまでを、語の間で下へたわむ曲線で描く（行をまたぐときは行の端まで・次の行の頭から）。入れ子を開いて中の節の V が見えたときも描き、見えていない段の V は描かない。つながない組には描かない",
+      "population": "つなぐ組の全件（データで全件）と、画面は代表（長文・名作の倒置・行をまたぐ組・開いた節の中の組）",
+      "check": "node --test tests/svoc-split-verb-arc.test.mjs",
+      "status": "done",
+      "progress": "つなぐ399組はデータで全件。画面は375pxで代表6文（同じ行・つながない組・閉じた節で描かない・開いた節で描く・基礎長文・行をまたぐ倒置）を開き、曲線の本数・切れ目・V の線の端から端までを確かめた（6/6）"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更の全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

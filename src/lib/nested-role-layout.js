@@ -196,3 +196,119 @@ export function nestedRolePieces(structure, literal = [], sentenceEn = '') {
       : piece)),
   }
 }
+
+// 飛び飛びの V（requests/2026-12-16-svoc-split-verb-arc.json。利用者「文型画面で飛び飛びのVを曲線で繋げないか？」）。
+// 構造台帳は will also talk を [V will] [M also] [V talk]、Do you know を [V Do] [S you] [V know] のように V の要素2つで書く。
+// 同じ節（同じ親の要素、主節なら文全体）で続く2つの V の組を全部見て、1つの動詞が分かれた組だけを「つなぐ」にする。
+//   つなぐ：前の V が助動詞・be・have・do・not だけ（to で始まらない）で、間の語が全部その節の M・S（仮S）・挿入文、
+//           前の V の前と間の主語（S・仮S）が1つまでで、間に主語があるときは後ろの V のすぐあとに主語が来ない。
+//   つながない：間に 接・O・C などがある（別の動詞 says … and writes・意味の終わった V）、前の V に本動詞がある、
+//           間の語がその節の要素に入らない、主語が2つ（別の節 it was indeed: she was）。
+const AUXILIARY_WORDS = new Set([
+  'can', 'could', 'will', 'would', 'shall', 'should', 'may', 'might', 'must', 'cannot', 'ought',
+  'do', 'does', 'did', 'be', 'is', 'am', 'are', 'was', 'were', 'been', 'being', 'have', 'has', 'had',
+  'not', 'never', 'to', 'll', 'd', 've', 's', 'm', 're',
+  'can’t', 'won’t', 'wouldn’t', 'couldn’t', 'shouldn’t', 'don’t', 'doesn’t', 'didn’t',
+  'isn’t', 'aren’t', 'wasn’t', 'weren’t', 'haven’t', 'hasn’t', 'hadn’t', 'n’t',
+].flatMap((word) => [word, word.replace(/’/g, "'")]))
+// 役割の名前は NESTED_ROLE_CODE の鍵から引く（台帳の役割の名前と同じ）。
+const ROLE = Object.freeze(Object.fromEntries(Object.keys(NESTED_ROLE_CODE).map((role) => [role, role])))
+const BETWEEN_ROLES = new Set([ROLE.M, ROLE.S, ROLE.仮S, ROLE.挿入文])
+const SUBJECT_ROLES = new Set([ROLE.S, ROLE.仮S])
+// 決め方では外れるが、読んで1つの動詞と決めた組（前の V|間|後ろの V、小文字）。
+// which product do you think can help …：疑問詞の主語のあとに do you think がはさまり、主語が2つに数えられる
+// （wt_pre2_technology_japan の19文目）。
+const REVIEWED_SPLIT_VERBS = new Set(['do|you|think'])
+
+/**
+ * 同じ節で続く V の組の全件と、つなぐかどうか。words は nestedWordLevels の返り値。
+ * [{ from, to, fromText, betweenText, toText, link, reason }]。from・to は V の段の id。
+ * reason（理由の鍵）：split はつなぐ、between は間に M・S・挿入文でない要素、outside は間の語が節の要素に入らない、
+ *   main-verb は前の V に本動詞がある・to で始まる、two-subjects は主語が2つ、split-reviewed は読んで決めた例外（つなぐ）。
+ */
+export function verbPairDecisions(words) {
+  if (!words) return []
+  const verbs = new Map()
+  words.forEach((word, index) => word.levels.forEach((level, depth) => {
+    if (level.role !== 'V') return
+    if (!verbs.has(level.id)) verbs.set(level.id, { level, depth, parent: depth ? word.levels[depth - 1].id : null, indices: [] })
+    verbs.get(level.id).indices.push(index)
+  }))
+  const list = [...verbs.values()]
+  // 節の中の要素（同じ親・同じ深さ）。間の語がどの要素に入るか。
+  const elementAt = (index, depth, parent) => {
+    const levels = words[index].levels
+    if (depth > 0 && levels[depth - 1]?.id !== parent) return null
+    return levels[depth] ?? null
+  }
+  const pairs = []
+  list.forEach((first) => {
+    const sameClause = list.filter((other) => other.parent === first.parent && other.depth === first.depth)
+    const at = sameClause.indexOf(first)
+    const second = sameClause[at + 1]
+    if (!second) return
+    const previous = sameClause[at - 1] ?? null
+    const textOf = (from, to) => words.slice(from, to).map((word) => word.word).join(' ')
+    const fromWords = first.indices.map((index) => words[index].word.toLowerCase())
+    const start = first.indices.at(-1) + 1
+    const end = second.indices[0]
+    let outside = false
+    const between = []
+    for (let index = start; index < end; index++) {
+      const element = elementAt(index, first.depth, first.parent)
+      if (!element) outside = true
+      else if (!between.includes(element)) between.push(element)
+    }
+    // 主語の数え方：前の V の前（1つ前の V のあとから）と間の主語が2つ以上なら別の節（it was indeed: she was）。
+    // 間に主語があり（倒置）、後ろの V のすぐあと（M を飛ばして）に主語が来れば、後ろの V は自分の主語を持つ別の節
+    // （There were a king …; there were a king …）。
+    const subjectsIn = (from, to) => {
+      const found = new Set()
+      for (let index = from; index < to; index++) {
+        const element = elementAt(index, first.depth, first.parent)
+        if (element && SUBJECT_ROLES.has(element.role)) found.add(element.id)
+      }
+      return found
+    }
+    const before = subjectsIn(previous ? previous.indices.at(-1) + 1 : 0, first.indices[0])
+    const inside = subjectsIn(start, end)
+    // 後ろの V のすぐあと（M・挿入文を飛ばして最初の要素）が主語か。
+    let subjectAfter = false
+    for (let index = second.indices.at(-1) + 1; index < words.length; index++) {
+      const element = elementAt(index, first.depth, first.parent)
+      if (!element) break
+      if (element.role === ROLE.M || element.role === ROLE.挿入文) continue
+      subjectAfter = SUBJECT_ROLES.has(element.role)
+      break
+    }
+    const twoSubjects = before.size + inside.size > 1 || (inside.size > 0 && subjectAfter)
+    const reason = outside
+      ? 'outside'
+      : !between.every((element) => BETWEEN_ROLES.has(element.role))
+        ? 'between'
+        : fromWords[0] === 'to' || !fromWords.every((word) => AUXILIARY_WORDS.has(word))
+          ? 'main-verb'
+          : twoSubjects
+            ? 'two-subjects'
+            : 'split'
+    const fromText = textOf(first.indices[0], start)
+    const betweenText = textOf(start, end)
+    const toText = textOf(end, second.indices.at(-1) + 1)
+    const reviewed = reason !== 'split' && REVIEWED_SPLIT_VERBS.has(`${fromText}|${betweenText}|${toText}`.toLowerCase())
+    pairs.push({
+      from: first.level.id,
+      to: second.level.id,
+      fromText,
+      betweenText,
+      toText,
+      link: reason === 'split' || reviewed,
+      reason: reviewed ? 'split-reviewed' : reason,
+    })
+  })
+  return pairs
+}
+
+// つなぐ V の組だけ [{ from, to }]（画面で曲線を描く）。
+export function splitVerbLinks(words) {
+  return verbPairDecisions(words).filter((pair) => pair.link).map(({ from, to }) => ({ from, to }))
+}
