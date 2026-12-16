@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-17-speech-previous-stops",
+  "title": "再生パネルで、再生中に前へ戻ると元の位置へ戻ってしまう・停止が押せない不具合を直し、前へ戻ったら止める",
+  "asked": [
+    "音声コントロールを再生中に前の文に戻ってもバグって戻れない。停止ボタンが押せない時がある。前の文に連打して戻ってもすぐに元の位置に戻る重大なバグある。巻き戻したら、ついでに停止させなさい。"
+  ],
+  "sessions": [
+    "386604bb-61f6-484e-99f2-850b01ba06fa"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "previous-while-playing-stops",
+      "text": "再生中・一時停止中・読み終わりのどの状態でも、前へを押すと1つ前へ移って止まり（読み始めない）、連打した数だけ戻ったまま、勝手に先へ進まない。再生を押すと戻った先から読む",
+      "population": "共通の再生パネル（speech-player.js）を使う全読み上げ：長文・基礎長文・語彙強化長文・名作・長文の和訳・リスニング以外の暗記カード・単語の読み上げ。状態 再生中／一時停止中／停止中／読み終わりの4つ",
+      "check": "node --test tests/speech-previous-stops.test.mjs",
+      "status": "done",
+      "progress": "再生中・一時停止中・停止中・読み終わりの4状態すべてで、前へは移って止まり読まない（4/4）。連打3回で3つ戻ったまま（テスト）。次へは再生中なら従来どおり読む"
+    },
+    {
+      "id": "cancel-does-not-advance",
+      "text": "端末が止めた（打ち切った）読み上げの終わりの知らせを、読み終わりとして扱わず、次の文へ勝手に進まない（元の位置へ戻る不具合の原因）",
+      "population": "tts.js の読み上げの1発話ずつ（onend・onerror）全部",
+      "check": "node --test tests/speech-previous-stops.test.mjs",
+      "status": "done",
+      "progress": "onerror の canceled・interrupted の2種は続きを読まない（2/2）。鳴っている声を止めた直後は120ms置いてから渡し、待つ間に止めたら渡さない"
+    },
+    {
+      "id": "stop-always-pressable",
+      "text": "再生パネルに読める列があるあいだ、停止はいつでも押せて、押せば鳴っている音声を止める",
+      "population": "読める列のある再生パネルの全状態（再生中・一時停止中・停止中・読み終わり）",
+      "check": "node --test tests/speech-previous-stops.test.mjs",
+      "status": "done",
+      "progress": "読める列のある4状態すべてで停止が押せる（4/4）。停止中に押しても端末の声を止める"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

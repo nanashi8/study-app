@@ -140,7 +140,7 @@ test('読み終わったあとに前へを押しても読まずに移る', () =>
   })
 })
 
-test('再生中に前へ・次へを押したときは、移った文を読む（従来どおり）', () => {
+test('再生中に次へを押したときは、移った文を読む（前へは止める：speech-previous-stops.test.mjs）', () => {
   withMockSpeech((queued) => {
     startPassage()
     assert.equal(nextSpeechItem(), true)

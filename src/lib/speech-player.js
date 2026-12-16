@@ -138,7 +138,8 @@ function controlsFor(status = playerState.status) {
     canPause: status === 'playing',
     canPrevious: navigationEnabled && session.index > 0,
     canNext: navigationEnabled && session.index < session.items.length - 1,
-    canStop: status === 'playing' || status === 'paused',
+    // 停止は読める列があるあいだいつでも押せる。端末の声が知らせなしに鳴り続けていても、押せば止まる。
+    canStop: true,
   }
 }
 
@@ -371,11 +372,13 @@ function moveSpeechPlayer(delta) {
   const nextIndex = clamp(session.index + delta, 0, session.items.length - 1)
   if (nextIndex === session.index) return false
   session.index = nextIndex
-  // 読んでいる途中なら、移った先を読む。読み直せない列（リスニングの問題）は、移るほかに読む手段がないので読む。
-  if (playerState.status === 'playing' || !session.allowReplay) {
+  // 読み直せない列（リスニングの問題）は、移るほかに読む手段がないので読む。
+  // 次へは、読んでいる途中なら移った先を読む。前へ（巻き戻し）は、読んでいる途中でも移って止める（2026-12-17 利用者の指示）。
+  // 連打しても1つずつ戻ったまま、勝手に先へ進まない。「再生」で戻った先から読む。
+  if (!session.allowReplay || (delta > 0 && playerState.status === 'playing')) {
     return startCurrentItem({ reason: delta < 0 ? 'previous' : 'next' })
   }
-  // 止めている間（停止・一時停止・読み終わり）は、読まずに移るだけ。続けて押せば1つずつ移れ、「再生」で移った先から読む。
+  // 止めている間（停止・一時停止・読み終わり）と前へは、読まずに移るだけ。続けて押せば1つずつ移れ、「再生」で移った先から読む。
   // 一時停止していた音声は捨てる（再開すると移る前の文の続きを読んでしまう）。
   runToken += 1
   clearContinuation()

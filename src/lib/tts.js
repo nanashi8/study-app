@@ -395,6 +395,13 @@ export function createNaturalSpeechPlan(
 
 let playbackGeneration = 0
 let speechManuallyPaused = false
+// 端末の声を止めた（cancel）時刻。止めた直後に次を渡すと、端末（とくに iOS の Safari）が止める処理を
+// あとから行って新しい発話まで打ち切り、その終わりの知らせで先の文へ進んでしまう（前へを連打しても元の位置へ戻った原因、2026-12-17）。
+// 鳴っている声を止めた直後は、少し間を置いてから渡す。
+let lastCancelAt = -Infinity
+export const SPEAK_AFTER_CANCEL_MS = 120
+// 打ち切られた発話の知らせ（onerror の canceled・interrupted）。読み終わりではないので、続きを読まない。
+const INTERRUPTED_SPEECH_ERRORS = new Set(['canceled', 'interrupted'])
 const pendingSpeechTimers = new Set()
 
 function clearPendingSpeechTimers() {
@@ -403,11 +410,15 @@ function clearPendingSpeechTimers() {
 }
 
 function scheduleSpeechContinuation(callback, delay) {
-  const timer = window.setTimeout(() => {
-    pendingSpeechTimers.delete(timer)
+  // その場で呼ぶ setTimeout（テストの代わり）でも動くよう、呼ばれたかを先に記録する。
+  let timer = null
+  let fired = false
+  timer = window.setTimeout(() => {
+    fired = true
+    if (timer !== null) pendingSpeechTimers.delete(timer)
     callback()
   }, delay)
-  pendingSpeechTimers.add(timer)
+  if (!fired) pendingSpeechTimers.add(timer)
 }
 
 function playSpeechPlan(
@@ -467,7 +478,14 @@ function playSpeechPlan(
       }
     }
     utterance.onend = continuePlan
-    utterance.onerror = continuePlan
+    utterance.onerror = (event) => {
+      // 打ち切られた発話は読み終わりではない。続きも次の文も読まない（止めた側が次を決める）。
+      if (INTERRUPTED_SPEECH_ERRORS.has(event?.error)) {
+        unitFinished = true
+        return
+      }
+      continuePlan()
+    }
     try {
       if (!speechManuallyPaused) window.speechSynthesis.resume()
       window.speechSynthesis.speak(utterance)
@@ -476,6 +494,12 @@ function playSpeechPlan(
     }
   }
 
+  // 止めた直後なら、端末が止め終わるまで少し待ってから読み始める（待つ間に止められたら読まない）。
+  const wait = SPEAK_AFTER_CANCEL_MS - (Date.now() - lastCancelAt)
+  if (wait > 0 && typeof window !== 'undefined' && typeof window.setTimeout === 'function') {
+    scheduleSpeechContinuation(() => playAt(0), wait)
+    return
+  }
   playAt(0)
 }
 
@@ -535,7 +559,12 @@ export function stopSpeaking() {
   playbackGeneration += 1
   speechManuallyPaused = false
   if (typeof window !== 'undefined') clearPendingSpeechTimers()
-  if (isTTSSupported()) window.speechSynthesis.cancel()
+  if (isTTSSupported()) {
+    const synth = window.speechSynthesis
+    // 鳴っている（待っている）発話を止めたときだけ、次を渡す前に間を置く。静かなときはすぐ読む。
+    if (synth.speaking || synth.pending) lastCancelAt = Date.now()
+    synth.cancel()
+  }
 }
 
 /** 現在の発話位置を保ったまま一時停止する。 */

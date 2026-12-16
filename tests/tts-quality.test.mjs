@@ -402,8 +402,12 @@ test('共通の再生パネルは同じ位置から一時停止を再開し、�
     assert.equal(nextSpeechItem(), true)
     assert.equal(getSpeechPlayerSnapshot().index, 1)
     assert.equal(queued.at(-1).text, 'second phrase')
+    // 前へ（巻き戻し）は、再生中でも移って止める（2026-12-17）。再生で戻った先から読む。
     assert.equal(previousSpeechItem(), true)
     assert.equal(getSpeechPlayerSnapshot().index, 0)
+    assert.equal(getSpeechPlayerSnapshot().status, 'stopped')
+    assert.equal(playSpeechPlayer(), true)
+    assert.equal(queued.at(-1).text, 'first phrase')
 
     assert.equal(setSpeechPlayerRate(1.1), true)
     assert.equal(getSpeechPlayerSnapshot().rate, 1.1)
