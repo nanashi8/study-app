@@ -1021,7 +1021,7 @@
   {
    "id": "d785149dda72",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 471,
+   "line": 482,
    "kind": "record",
    "verdict": "ok",
    "text": "if (answered.length) setSwipeMessage(`暗記で答えた${answered.length.toLocaleString('ja-JP')}${content.unit}を学習の一覧から隠しました。`)"
@@ -1029,7 +1029,7 @@
   {
    "id": "ea8a6d16111a",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 531,
+   "line": 542,
    "kind": "data-count",
    "verdict": "ok",
    "text": "const countLabel = `${content.items.length.toLocaleString('ja-JP')}${content.unit}`"
@@ -1037,7 +1037,7 @@
   {
    "id": "1f0d22855d2d",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 543,
+   "line": 554,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={`${content.label}・全${countLabel}`}"
@@ -1045,7 +1045,7 @@
   {
    "id": "d9f962bca886",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 604,
+   "line": 615,
    "kind": "list-count",
    "verdict": "ok",
    "text": "aria-label={`${option.label}。済み${count.toLocaleString('ja-JP')}${content.unit}、全${filteredRows.length.toLocaleString('ja-JP')}${content.unit}`}"
@@ -1053,7 +1053,7 @@
   {
    "id": "15de48db4542",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 629,
+   "line": 640,
    "kind": "record",
    "verdict": "ok",
    "text": "{viewMeta.label}<span className=\"ml-0.5 tabular-nums\">{viewCounts[viewId].toLocaleString('ja-JP')}</span>"
@@ -1061,7 +1061,7 @@
   {
    "id": "f1165ff8430b",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 637,
+   "line": 648,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`教材を選ぶ（${LEARNING_CONTENTS.length}教材・全${total.toLocaleString('ja-JP')}項目）`}"
@@ -1069,23 +1069,24 @@
   {
    "id": "a1b728c24ff2",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 648,
+   "line": 659,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{item.label}（{item.items.length.toLocaleString('ja-JP')}{item.unit}）"
   },
   {
-   "id": "22e28a193271",
+   "id": "5a0e8557f475",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 702,
+   "line": 712,
    "kind": "data-count",
    "verdict": "ok",
-   "text": "? `スワイプで隠した${dismissedReviewIds.size.toLocaleString('ja-JP')}${content.unit}を一覧へ戻す`"
+   "text": "{`スワイプで隠した${dismissedReviewIds.size.toLocaleString('ja-JP')}${content.unit}を一覧へ戻す`}",
+   "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数"
   },
   {
    "id": "c6810324abf6",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 713,
+   "line": 733,
    "kind": "data-count",
    "verdict": "ok",
    "text": "復習どき {dueRows.length.toLocaleString('ja-JP')}{content.unit}を選ぶ"
@@ -1093,7 +1094,7 @@
   {
    "id": "e887cc42cce6",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 721,
+   "line": 741,
    "kind": "list-count",
    "verdict": "ok",
    "text": "表示中の{visibleRows.length.toLocaleString('ja-JP')}{content.unit}を選ぶ"
@@ -1101,7 +1102,7 @@
   {
    "id": "e7672b6741b9",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 744,
+   "line": 764,
    "kind": "list-count",
    "verdict": "ok",
    "text": "? `${swipeMeta.label}${viewRows.length.toLocaleString('ja-JP')}${content.unit}から${filteredRows.length.toLocaleString('ja-JP')}${content.unit}が一致・${visibleRows.length.toLocaleString('ja-JP')}${content.unit}を表示`"
@@ -1109,7 +1110,7 @@
   {
    "id": "23fa5cd53145",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 745,
+   "line": 765,
    "kind": "list-count",
    "verdict": "ok",
    "text": ": `全${countLabel}・${swipeMeta.label}${viewRows.length.toLocaleString('ja-JP')}${content.unit}のうち${visibleRows.length.toLocaleString('ja-JP')}${content.unit}を表示`}"
@@ -1117,7 +1118,7 @@
   {
    "id": "8eb0247955fe",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 829,
+   "line": 849,
    "kind": "list-count",
    "verdict": "ok",
    "text": "さらに{Math.min(CATALOG_PAGE_SIZE, remainingRows.length - visible).toLocaleString('ja-JP')}{content.unit}を表示"
@@ -1125,7 +1126,7 @@
   {
    "id": "6c1ff26463df",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 838,
+   "line": 858,
    "kind": "selection",
    "verdict": "ok",
    "text": "選択中 {selectedRows.length.toLocaleString('ja-JP')}{content.unit}"
@@ -1133,7 +1134,7 @@
   {
    "id": "0bc7539e6f44",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 849,
+   "line": 869,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `選んだ${selectedRows.length.toLocaleString('ja-JP')}${content.unit}を${action.verb}`"
@@ -1141,7 +1142,7 @@
   {
    "id": "6b7b729723a5",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 857,
+   "line": 877,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `選択中の${selectedRows.length.toLocaleString('ja-JP')}${content.unit}をすべて解除`"
@@ -1149,7 +1150,7 @@
   {
    "id": "376def446f03",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 862,
+   "line": 882,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `${selectedRows.length.toLocaleString('ja-JP')}${content.unit} 解除`"
@@ -1719,7 +1720,7 @@
   {
    "id": "7d1f7e36cedb",
    "file": "src/components/NormalLearningRecordList.jsx",
-   "line": 176,
+   "line": 177,
    "kind": "record",
    "verdict": "ok",
    "text": "if (answered.length) setMessage(`暗記で答えた${answered.length.toLocaleString('ja-JP')}${itemUnit}を学習の一覧から隠しました。`)"
@@ -1727,7 +1728,7 @@
   {
    "id": "93db4b779a0b",
    "file": "src/components/NormalLearningRecordList.jsx",
-   "line": 248,
+   "line": 260,
    "kind": "data-count",
    "verdict": "ok",
    "text": "aria-label={`${option.label}。済み${count.toLocaleString('ja-JP')}${itemUnit}、全${rows.length.toLocaleString('ja-JP')}${itemUnit}`}"
@@ -1735,15 +1736,16 @@
   {
    "id": "0367c4ec8e57",
    "file": "src/components/NormalLearningRecordList.jsx",
-   "line": 363,
+   "line": 375,
    "kind": "result",
    "verdict": "ok",
-   "text": "{`スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}${itemUnit}を一覧へ戻す`}"
+   "text": "{`スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}${itemUnit}を一覧へ戻す`}",
+   "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数"
   },
   {
    "id": "1b2bfc5f86c8",
    "file": "src/components/NormalLearningRecordList.jsx",
-   "line": 375,
+   "line": 397,
    "kind": "list-count",
    "verdict": "ok",
    "text": "さらに{Math.min(pageSize, remainingRows.length - visible).toLocaleString('ja-JP')}{itemUnit}を表示"
@@ -8932,7 +8934,7 @@
   {
    "id": "a785dc726562",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 246,
+   "line": 261,
    "kind": "record",
    "verdict": "ok",
    "text": "if (answered.length) setSwipeMessage(`暗記で答えた${answered.length.toLocaleString('ja-JP')}語を学習の一覧から隠しました。`)"
@@ -8940,7 +8942,7 @@
   {
    "id": "ef89b2f61902",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 352,
+   "line": 367,
    "kind": "list-count",
    "verdict": "ok",
    "text": "aria-label={`${option.label}。済み${count.toLocaleString('ja-JP')}語、全${filteredRows.length.toLocaleString('ja-JP')}語`}"
@@ -8948,7 +8950,7 @@
   {
    "id": "2766445d1bb8",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 383,
+   "line": 398,
    "kind": "data-count",
    "verdict": "ok",
    "text": "? `すべての分野（${option.count.toLocaleString('ja-JP')}語）`"
@@ -8956,23 +8958,24 @@
   {
    "id": "49af832d7ba5",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 384,
+   "line": 399,
    "kind": "data-count",
    "verdict": "ok",
    "text": ": `${option.emoji} ${option.label}（${option.count.toLocaleString('ja-JP')}語）`}"
   },
   {
-   "id": "22f890a1cd1f",
+   "id": "6d646e7bbe0f",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 448,
+   "line": 462,
    "kind": "result",
    "verdict": "ok",
-   "text": "? `スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}語を一覧へ戻す`"
+   "text": "{`スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}語を一覧へ戻す`}",
+   "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数"
   },
   {
    "id": "9ac75252e537",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 505,
+   "line": 529,
    "kind": "list-count",
    "verdict": "ok",
    "text": "さらに{Math.min(CATALOG_PAGE_SIZE, remainingRows.length - visible).toLocaleString('ja-JP')}語を表示"
@@ -8980,7 +8983,7 @@
   {
    "id": "c55f6379bf23",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 519,
+   "line": 543,
    "kind": "record",
    "verdict": "ok",
    "text": "? `復習が必要 ${progress.due}語`"
@@ -8988,7 +8991,7 @@
   {
    "id": "d595844523a9",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 521,
+   "line": 545,
    "kind": "record",
    "verdict": "ok",
    "text": "? `次に学ぶ ${progress.ready}語・1回10語`"
@@ -8996,7 +8999,7 @@
   {
    "id": "bf19fb1df529",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 529,
+   "line": 553,
    "kind": "data-count",
    "verdict": "ok",
    "text": "chip={<Chip color={level.color}>{field.size.toLocaleString('ja-JP')}語</Chip>}"
@@ -9004,7 +9007,7 @@
   {
    "id": "31da4e5a30ba",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 672,
+   "line": 696,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={toc ? `全${toc.size.toLocaleString('ja-JP')}語を10分野から学習` : undefined}"

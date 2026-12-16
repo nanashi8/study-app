@@ -374,7 +374,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （中身はルールのデータ。requests/2026-12-16-rule-application-references.json）。
   // 同日、段落解説の欄に通し解説の見出し「当てはめたルール：」「分かったこと：」を足して 2 増えた
   // （中身は src/data/reading-paragraph-applications.js。requests/2026-12-16-rule-application-references.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2)
+  // 2026-12-17、一覧を確認の全3部品（英単語・教材・ふつうの記録の一覧）に「再表示（同じ条件で最新の状態）」を足し、
+  // 再表示した知らせ・空の一覧の「同じ条件で再表示」と、隠した行を戻した知らせの文を書きかえて 9 増えた
+  // （requests/2026-12-17-catalog-refresh-latest.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -449,7 +452,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-16-reading-terms-prototype.json）。
   // 同日、ルールのカードの「本文で使うと」の欄で +3（requests/2026-12-16-rule-application-references.json）。
   // 同日、段落解説の欄の通し解説の見出し2つで +2（requests/2026-12-16-rule-application-references.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2)
+  // 2026-12-17、一覧を確認の「再表示（同じ条件で最新の状態）」と、その知らせ・空の一覧のボタン、隠した行を戻した知らせで +7
+  // （3部品で同じ文の重なりを除く。requests/2026-12-17-catalog-refresh-latest.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -787,7 +792,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 777
     // 2026-12-16、長文の監査で代名詞の this・that の②の意味を直し、文脈の意味の表と働きの印の表の日本語が 4 減った
     // （requests/2026-12-16-reading-content-audit.json）。
-    - 4)
+    - 4
+    // 2026-12-17、一覧を確認の全3部品に「再表示（同じ条件で最新の状態）」とその処理・注記を足して +9
+    // （requests/2026-12-17-catalog-refresh-latest.json）。
+    + 9)
   assert.equal(result.issues.length, 0)
 })
 

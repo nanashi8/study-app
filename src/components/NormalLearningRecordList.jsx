@@ -111,7 +111,8 @@ export function NormalLearningRecordList({
   const dock = useStudyDock()
   useLayoutEffect(() => registerCatalogRecordList(), [])
   const docked = Boolean(dock.catalogTools && dock.catalogStatusSlot && dock.catalogTabsSlot)
-  const [now] = useState(() => Date.now())
+  // 一覧を作った時刻。「再表示」で今の時刻に取り直す。
+  const [now, setNow] = useState(() => Date.now())
   const content = LEARNING_CONTENTS.find((candidate) => candidate.id === contentId)
   const normalizedItems = Array.isArray(items) ? items : []
   const itemKey = normalizedItems.map((item) => item?.id ?? item).join('\u001f')
@@ -225,7 +226,18 @@ export function NormalLearningRecordList({
       dismissed: { ...current.dismissed, [activity]: NO_ROWS },
       shown: null,
     }))
-    setMessage(`${activity === 'test' ? 'テスト' : '学習'}の一覧を再表示しました。`)
+    setMessage(`スワイプで隠した${itemUnit}を${activity === 'test' ? 'テスト' : '学習'}の一覧へ戻しました。`)
+  }
+
+  // 再表示：学習とテストの切替はそのままに、いまの記録と時刻で一覧を作り直す。隠した行も戻す（2026-12-17）。
+  const refreshRows = () => {
+    setNow(Date.now())
+    setListState((current) => ({
+      ...current,
+      dismissed: { memory: NO_ROWS, test: NO_ROWS },
+      shown: null,
+    }))
+    setMessage('同じ条件で、いまの記録の一覧を再表示しました。')
   }
 
   const activityTabs = (
@@ -352,17 +364,27 @@ export function NormalLearningRecordList({
         </p>
       )}
 
-      {dismissedIds.size > 0 && (
+      <div className={dismissedIds.size ? 'grid grid-cols-2 gap-2' : ''}>
+        {dismissedIds.size > 0 && (
+          <Button
+            full
+            variant="secondary"
+            onClick={restoreRows}
+            data-normal-learning-record-restore
+          >
+            {`スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}${itemUnit}を一覧へ戻す`}
+          </Button>
+        )}
         <Button
           full
           variant="secondary"
-          onClick={restoreRows}
+          onClick={refreshRows}
           aria-label="一覧を再表示"
-          data-normal-learning-record-restore
+          data-normal-learning-record-refresh
         >
-          {`スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}${itemUnit}を一覧へ戻す`}
+          {'再表示（同じ条件で最新の状態）'}
         </Button>
-      )}
+      </div>
 
       {visible < remainingRows.length && (
         <LoadMoreButton

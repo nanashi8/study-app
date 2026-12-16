@@ -138,7 +138,8 @@ function VocabularyCatalog({
     memory: new Set(),
     test: new Set(),
   })
-  const [now] = useState(() => Date.now())
+  // 一覧を作った時刻。「再表示」で今の時刻に取り直す（復習日の来た語・忘れかけの語を、いまの時刻で数え直す）。
+  const [now, setNow] = useState(() => Date.now())
   const listRef = useRef(null)
   // しぼり込み・並び・学習とテストの切替を変えたら、表示件数は最初の数へ戻す。
   const pagingKey = [activity, sort, direction, fieldFilter, statusFilter].join('')
@@ -224,7 +225,21 @@ function VocabularyCatalog({
   const restoreList = () => {
     setDismissedByActivity((current) => ({ ...current, [activity]: new Set() }))
     setPaging({ key: pagingKey, visible: CATALOG_PAGE_SIZE })
-    setSwipeMessage(`${activity === 'test' ? 'テスト' : '学習'}の一覧を再表示しました。`)
+    setSwipeMessage(`スワイプで隠した語を${activity === 'test' ? 'テスト' : '学習'}の一覧へ戻しました。`)
+  }
+
+  // 再表示：しぼり込み・並び・学習とテストの切替はそのままに、いまの記録と時刻で一覧を作り直す（2026-12-17）。
+  // 学習状況でしぼった語の固定も、いまの状況で取り直す（「まだ」でしぼって覚えた語は、ここで一覧から外れる）。
+  // 隠した行も戻す（開き直したときと同じ一覧）。
+  const refreshList = () => {
+    const latest = Date.now()
+    const latestRows = vocabularyCatalogActivityRows(words, srs, { activity, sort, direction, now: latest })
+    setNow(latest)
+    setStatusSnapshot({ filter: statusFilter, ids: vocabularyCatalogStatusSnapshot(latestRows, statusFilter) })
+    setDismissedByActivity({ memory: new Set(), test: new Set() })
+    setPaging({ key: pagingKey, visible: CATALOG_PAGE_SIZE })
+    if (listRef.current) listRef.current.scrollTop = 0
+    setSwipeMessage('同じ条件で、いまの記録の一覧を再表示しました。')
   }
 
   // 行を押す・下部の「暗記」で、この一覧の並び（隠した語を除く）を暗記で開く（lib/catalogStudy.js）。
@@ -436,18 +451,27 @@ function VocabularyCatalog({
               </button>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={restoreList}
-            disabled={!dismissedIds.size}
-            className="min-h-11 w-full rounded-xl border border-brand-200 bg-white px-2 text-xs font-extrabold text-brand-700 active:bg-brand-50 disabled:text-ink/35"
-            aria-label="一覧を再表示"
-            data-vocab-catalog-restore
-          >
-            {dismissedIds.size
-              ? `スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}語を一覧へ戻す`
-              : '一覧を再表示'}
-          </button>
+          <div className={dismissedIds.size ? 'grid grid-cols-2 gap-2' : ''}>
+            {dismissedIds.size > 0 && (
+              <button
+                type="button"
+                onClick={restoreList}
+                className="min-h-11 w-full rounded-xl border border-brand-200 bg-white px-2 text-xs font-extrabold text-brand-700 active:bg-brand-50"
+                data-vocab-catalog-restore
+              >
+                {`スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}語を一覧へ戻す`}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={refreshList}
+              className="min-h-11 w-full rounded-xl border border-brand-200 bg-white px-2 text-xs font-extrabold text-brand-700 active:bg-brand-50"
+              aria-label="一覧を再表示"
+              data-vocab-catalog-refresh
+            >
+              {'再表示（同じ条件で最新の状態）'}
+            </button>
+          </div>
         </CatalogTools>
         <p className="sr-only" aria-live="polite" data-vocab-catalog-swipe-message>
           {swipeMessage}
@@ -482,13 +506,13 @@ function VocabularyCatalog({
                   ? 'この一覧をすべて確認しました。同じ語彙をもう一度確認できます。'
                   : `「${statusFilter === 'all' ? fieldFilterLabel : statusFilterLabel(statusFilter)}」の語はありません。しぼり込みを「すべて」に戻すと、全語を確認できます。`}
             </p>
-            {dismissedIds.size > 0 && (
+            {(dismissedIds.size > 0 || statusFilter !== 'all') && (
               <Button
                 variant="secondary"
                 className="mt-3"
-                onClick={restoreList}
+                onClick={refreshList}
               >
-                一覧を再表示
+                同じ条件で再表示
               </Button>
             )}
           </div>
