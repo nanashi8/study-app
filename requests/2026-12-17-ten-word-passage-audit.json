@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-17-ten-word-passage-audit",
+  "title": "10語の文章（897本）を全文監査し、訳の分からない文章と、単語の使い方（使う場面・意味）がまちがっている所を直す",
+  "asked": [
+    "訳の分からない文章があるので監査訂正しなさい。単語の使用場面が間違っていないかも確認しなさい。"
+  ],
+  "sessions": [
+    "7c9ddd3b-0e7d-45d1-8fa4-1628ae99b23b"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "passages-make-sense",
+      "text": "全文章を1本ずつ読み直し、英文として筋が通らない・場面がつながらない・寄せ集めに見える文章、不自然な英語、和訳が日本語として分からない・英文と合わない文章を書き直す。読み直した回の印（READ_PASS）を新しくして全文章の記録を押し直す（前の記録は使えない）",
+      "population": "10語の文章 全7級 897本（src/data/word-sentences/level-*.js）の英文と和訳",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done",
+      "progress": "全7級897本を1本ずつ読み、452本を書き直した（5級7・4級19・3級45・準2級44・2級95・準1級191・1級51）。多かった型は、2つの別の話を並べただけの文章（例：空港で旅のクイズ、地下室の話から「一方、経済では」）と、準2級後半〜1級の形容詞・副詞・動詞を同じ意味で5つずつ重ねただけで場面のない文章（例：absolutely, totally, and utterly false）。どれも1つの場面（人物・場所・できごと）にまとめ直し、和訳も書き直した。READ_PASS を ten-word-passage-audit-2026-12-17 にして全897本の記録を押し直し、check-word-sentences.mjs --reviewed で合わない文章0。残した445本は1つの場面として読めるものだが、5級・4級には日常の物の名前を並べた素朴な文章が残る"
+    },
+    {
+      "id": "word-usage-correct",
+      "text": "全文章の学ぶ10語すべてについて、その語がその場面で正しく使われているか（品詞・意味・よくある結びつき・主語や目的語との組み合わせ）と、文中の意味の欄が英文と和訳に合っているかを確かめ、まちがいは文章ごと書き直す",
+      "population": "897本の学ぶ語 8,970組（見出し語 8,929語を全部含む）",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done",
+      "progress": "897本の8,970組を読み、使い方がまちがっていたものは文章ごと書き直した。例：otherwise を「〜のせいで」の意味で使っていた（pre2-69）、判決前の人を convict と呼んでいた（2-28）、glimpse of its fragrance（香りをちらりと見る）（pre2-128）、atoms form a mixture（原子が混合物を作る）（pre2-10）、stipulates a stipulation の重複（pre1-96）、biennial event held biennially の重複（pre1-182）、dissimilar copies barely distinguishable の矛盾（pre1-236）、噴水の水を飲む（5-44）、やかんが鳴ったのでお茶ができた（5-45）、a great sale（5-43）、heartened everyone's feelings（3-54）。使い方が変わった語は文中の意味の欄も直した（intellectual＝知識人、infancy＝初期、fulfillment＝達成感、utility＝実用ソフト など）。和訳の新しい漢字語42語を読んで日本語の台帳に入れた（常用外の字は0）"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更全部",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

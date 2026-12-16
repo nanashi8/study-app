@@ -41,7 +41,10 @@ function formMatches(word, form) {
 // 読んだ記録：題材・文章・和訳・10語（形・id・文中の意味）の指紋。文章を変えたら記録と合わなくなる。
 // READ_PASS は読んだ回の印。2026-12-15 依頼 ten-word-passages で10語の文章に置き換え、「入試に出そうな題材の、
 // 筋の通った文章か」を読む回にしたので、前の5語の英文の記録は使えない（全文章を読んで押す）。
-export const READ_PASS = 'ten-word-passage-2026-12-15'
+// 2026-12-17 依頼 ten-word-passage-audit で全897本を読み直し、2つの話の寄せ集め・語を並べただけで筋のない文章・
+// 語の使い方のずれを452本書き直した。「1つの場面として訳が分かるか・語がその場面で正しく使われているか」を
+// 読む回にしたので、前の回の記録は使えない。
+export const READ_PASS = 'ten-word-passage-audit-2026-12-17'
 export const fingerprint = (sentence) => createHash('sha256')
   .update(JSON.stringify([READ_PASS, sentence.topic, sentence.en, sentence.ja, sentence.targets.map((t) => [t.form, t.wordId, t.gloss])]))
   .digest('hex').slice(0, 16)
