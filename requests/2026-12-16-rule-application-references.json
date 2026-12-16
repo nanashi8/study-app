@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-16-rule-application-references",
+  "title": "長文読解ルールを本文に当てはめるとどう読み解けるかを見せ、英語の長文の指示語の中身を示す",
+  "asked": [
+    "ルールを適用して読解に臨むとどのように読み解けるかも、生徒が知りたいところだろう\nルールが適用できなければ何のためのルールなのか分からない\n指示語の中身も必要だろう",
+    "（確認への答え）ルールの当てはめ＝両方（ルールのカードに本文の実例を30ルールすべて、長文ごとに段落ごとの通し解説）。指示語の場所＝②語句の段で語の真下。指示語に数える語＝代名詞も全部（it・they・them・its・their・this・these・those・such・one に加え he・she・his・her、this advice のような名詞の前の this・these も入れる。何も指さない it は外す）。対象＝英語の長文99本すべて"
+  ],
+  "sessions": [
+    "eee05613-8a02-4cb0-9d8b-065ad42fd708"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "decide-scope",
+      "text": "ルールの当てはめを見せる場所と形、指示語に数える語と見せる場所、対象の長文を利用者に確かめる",
+      "population": "この依頼の決まりごと",
+      "check": "node --test tests/rule-application.test.mjs",
+      "status": "done",
+      "progress": "4点を確かめた（asked の2つ目）"
+    },
+    {
+      "id": "rule-application",
+      "text": "長文読解30ルールのすべてのカードに「本文で使うと」の欄を足し、実際の長文の箇所で3つの手順を当てはめて何が読み取れたかを示す",
+      "population": "長文読解30ルールすべて",
+      "check": "node --test tests/rule-application.test.mjs",
+      "status": "done",
+      "progress": "30ルール中30ルールのカード（全文の形と畳んだ形）に「本文で使うと」を足した。28ルールは準2級「学校の『スマホなしの1時間』」で通し、この長文にない形のセミコロン（服に役立つ「二度目の生」）と受け身（便利さが静かに選択を形づくるとき）だけ別の長文から取った。英文は本文と一字ちがわず、手順1〜3をそれぞれ当てはめ、読み取れたことを書いた"
+    },
+    {
+      "id": "passage-walkthrough",
+      "text": "英語の長文の全段落に、当てはめたルールと、それで分かったことを段落解説に足す（段落ごとの通し解説）",
+      "population": "段落解説のある英語の長文99本・775段落すべて",
+      "check": "node --test tests/passage-walkthrough.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "reference-contents",
+      "text": "英語の長文の指示語・代名詞を全部読み、それぞれが指す中身を決め、②語句の段で押した語の真下の意味に「（＝中身）」として出す",
+      "population": "英語の長文99本・2,836文の指示語・代名詞すべて（it・its・they・them・their・this・these・those・such・one・ones・he・him・his・she・her。this advice のような名詞の前の this・these も入れる。何も指さない it・総称の one などは読んで外し、理由を台帳に書く）",
+      "check": "node --test tests/reference-contents.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-16T08:15:30.649Z",
+  "auditedAt": "2026-12-16T08:59:49.662Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "59fd79a247d7270940a01582e3feef58406c4bc42d3fad9ed62b76719d1ba0db",
+    "sha256": "bf34675c15fdaff1fd204a957878bc930c4c19f1438f54d9570a6c1408cf4a4e",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -526,6 +526,7 @@
       "tests/review-completion-icon.test.mjs",
       "tests/roots-dock.test.mjs",
       "tests/rpg.test.mjs",
+      "tests/rule-application.test.mjs",
       "tests/safe-area.test.mjs",
       "tests/scene-bundles.test.mjs",
       "tests/school-life-visuals.test.mjs",
