@@ -9,7 +9,7 @@
   "sessions": [
     "5ed6dbbc-3bca-4a27-8164-297ddeba6f56"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "inventory-all-sites",
@@ -40,7 +40,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "8f2dc08a で全教材監査を通して main へ push し、公開の処理まで通った（ship-from-clone.sh の ✅）"
     }
   ]
 }
