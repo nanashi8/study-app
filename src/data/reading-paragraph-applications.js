@@ -114,7 +114,7 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
     ["negation-scope","do not solve every problem は部分否定。技能を教えることや安い口座は参加を広げるが、すべての問題は解かない"],
     ["reference-chain","This does not make cash universally superior の This は、前の文の「封筒の現金は見えるが、デジタルの残高は分かれて見えにくい」こと"],
     ["author-stance","Critics argue … は批判する人の意見。筆者はその反対を大切だと認めたうえで、Policy can reduce the burden … と負担を軽くする方法を示す"],
-    ["contrast-concession","not only by the speed … but by the range of people の後ろが筆者の評価の基準：使える人の広さ"],
+    ["contrast-concession","by the range of people who can use it, not only by the speed で、筆者の評価の基準は平均の速さだけでなく、使える人の広さだと分かる"],
     ["contrast-concession","not one that eliminates older tools … but one that combines … の but の後ろが、筆者の考える「本当に現代的な仕組み」"],
   ],
   "p_1_metric_fixation": [
@@ -128,7 +128,7 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
     ["contrast-concession","Transparency is important, yet … で「データを多く出すだけでは足りない」と条件を付け、意味のある透明性の中身（なぜ選んだか・何を省くか）が続く"],
     ["cause-result","If 下への監視が増えて上の説明責任が増えないなら、正しさがかえって弱まる。therefore の後ろが結論：指標を作る人がその結果に答えるべき"],
     ["contrast-concession","cannot precisely measure …, yet … cannot responsibly ignore … で、測れなくても無視できないという筆者の考えをつかむ"],
-    ["contrast-concession","not when … close them but when they create questions の後ろが筆者の結論：指標は問いを生むときに最も役に立つ"],
+    ["contrast-concession","when they create questions rather than close them で、指標が最も役に立つのは問いを閉じるときではなく、問いを生むときだと分かる（筆者の結論）"],
   ],
   "p_5_weather_field_trip": [
     ["reading-mode","お知らせなので、on Friday・at eight の日時と brings の後ろの持ち物だけを押さえる"],
@@ -915,7 +915,7 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
     ["reading-mode","Who are you? の短い問いから、王子とツバメの会話が始まる"],
     ["contrast-concession","I am the Happy Prince. の「幸福な」という名前と、泣いている姿の食いちがいに注目する"],
     ["reading-mode","Why are you weeping then? で、ツバメがその食いちがいをそのまま問う"],
-    ["contrast-concession","生きていたころは悲しみを知らなかった、but now … I can see all the ugliness and all the misery で、今は町の苦しみが見えて泣くのだと分かる"],
+    ["contrast-concession","生きていたころは悲しみを知らなかった。And now that I am dead … I can see all the ugliness and all the misery で、死んだ今は町の苦しみが見えて泣くのだと分かる"],
     ["reference-chain","is he not solid gold? の he は王子の像。ツバメは心の中で思っただけで、口には出さなかった"],
     ["reference-chain","her little boy is lying ill の her は、お針子（まずしい家の女の人）。熱のある子がオレンジをほしがって泣いている"],
     ["contrast-concession","王子の頼みに対して、I am waited for in Egypt で、ツバメはエジプトへ行きたい気持ちを返す"],

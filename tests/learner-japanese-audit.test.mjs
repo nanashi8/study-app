@@ -780,7 +780,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 同じ依頼で、英語の長文の指示語・代名詞が指す中身の表（src/data/reading-references.js、中身2,185語と画面に足す「（＝」）で +2186。
     + 2186
     // 同じ依頼で、段落ごとの通し解説（src/data/reading-paragraph-applications.js の775段落と、段落解説の欄の見出し）で +777。
-    + 777)
+    + 777
+    // 2026-12-16、長文の監査で代名詞の this・that の②の意味を直し、文脈の意味の表と働きの印の表の日本語が 4 減った
+    // （requests/2026-12-16-reading-content-audit.json）。
+    - 4)
   assert.equal(result.issues.length, 0)
 })
 

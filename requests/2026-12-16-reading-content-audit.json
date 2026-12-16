@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-16-reading-content-audit",
+  "title": "英語の長文コンテンツ（99本・6段・段落解説・キーポイント・指示語・通し解説・設問）を監査し、見つけた誤りを直す",
+  "asked": [
+    "長文コンテンツを監査しなさい"
+  ],
+  "sessions": [
+    "eee05613-8a02-4cb0-9d8b-065ad42fd708"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "rerun-checks",
+      "text": "長文にかかわる全部のテストと検査を、控えを使わずに origin の最新の clone で流し直し、落ちたものを直す",
+      "population": "tests/ の長文・名作・基礎長文・読解ルール・文型・直訳・目印・中心文・指示語・通し解説にかかわる全テストと、scripts/checks の長文の検査（basic-reading・basic-reading-structures・reading-prep-alignment）と check:content",
+      "check": "node --test tests/reading-content-audit.test.mjs",
+      "status": "done",
+      "progress": "origin の最新（3777b527）を clone し、長文にかかわるテスト78ファイル・344件を控えなしで流した（通過343・落ち0・飛ばし1：外の Excel を読むテストで長文と関係なし）。長文の検査3本（basic-reading・basic-reading-structures・reading-prep-alignment）と check:content もすべて通った"
+    },
+    {
+      "id": "wide-checks",
+      "text": "物差しを広げて、英語の長文99本の全文・全設問を機械で照合し、出たものを全件読んで直すか理由を書く（各段がそろうか、②の文脈の意味と指示語の中身の食い違い、⑥の正解が選択肢にあり説明があるか、段落解説と段落の数、通し解説・指示語の中身が本文と合うか など）",
+      "population": "英語の長文99本・2,836文と、その全設問・全段落",
+      "check": "node --test tests/reading-content-audit.test.mjs",
+      "status": "done",
+      "progress": "物差しを広げて全件を照合した。(1) 設問：受験長文・ロングリーディング・基礎長文・名作の英語の480問すべてで、問い・選択肢・正解・解説・根拠の文・ルールを確かめ、問題0。(2) 段落ごとの通し解説775段落の英語の引用を本文と照合し、言い方を変えて引いていた3か所（metric_fixation P11・cashless_inclusion P7・happy_prince P25）を本文どおりに直した。残る7か所は型の書き方などわざとで、理由をテストに書いた。第N文の番号の範囲外は0。(3) 指示語の中身がある this・that・these・those 331語の②の意味を照合し、代名詞なのに「この・その・〜ということ」になっていた28か所を「これ・それ」に直した（文脈の意味の台帳に24行を足し4行を直した。that の4か所は働きの印「接」も外れた）。熟語の中の語（in this way・that time など）5か所は熟語の意味が出るので直す対象でなく、these・those の意味が一つしかない語（これら(の)・あれら(の)）6か所は辞書の意味のままにした"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
