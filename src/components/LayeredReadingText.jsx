@@ -4,6 +4,7 @@ import { tokenize } from '../lib/text.js'
 import { playSpeechItems } from '../lib/speech-player.js'
 import { wordBookRef } from '../lib/wordBooks.js'
 import { READING_RULES_BY_ID } from '../data/reading-rules.js'
+import { readingReferenceFor, withReference } from '../data/reading-references.js'
 import { STRUCTURE_DISPLAY_ROLE } from '../lib/reading-sentence-structure.js'
 import { ReadingRoleSentence } from './ReadingRoleSentence.js'
 import { NestedRoleSentence } from './NestedRoleSentence.jsx'
@@ -442,6 +443,8 @@ export function LayeredReadingText({
       const entry = role
         ? { indices: role.indices, gloss: role.gloss, phrase: role.indices.length > 1 }
         : { indices: shown.indices, gloss: readingContextGloss(contextId, index, shown.slot, shown.ja ?? ''), phrase: Boolean(shown.isPhrase) }
+      // 指示語・代名詞は、指す中身を「（＝中身）」で足す（requests/2026-12-16-rule-application-references.json）。
+      entry.gloss = withReference(entry.gloss, readingReferenceFor(contextId, index, entry.indices))
       const lo = Math.min(...entry.indices)
       const hi = Math.max(...entry.indices)
       const apart = (other) => Math.max(...other.indices) < lo || Math.min(...other.indices) > hi
