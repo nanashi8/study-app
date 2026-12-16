@@ -28,8 +28,25 @@ export const QUIZ_STATUS_KEYS = Object.freeze([
   'unanswered',
 ])
 
+// 学習の痕跡（復習日・答えた時刻・箱・正誤・暗記やテストの回数・最後の答え）がある記録か。
+// 痕跡のない入れ物（{}・{ box: 0 }・{ memory: {} } など）は、どの画面でも学習前として数える。
+// 2026-12-16、英単語の入口カードだけが痕跡を見て学習前にし、一覧と他教材は「まだ（復習中）」に数えて、
+// 同じ語の数が画面ごとに食い違っていた。判定をここ1つにそろえる。
+const countOf = (value) => (Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0)
+export const hasReviewEvidence = (entry) => (
+  Number.isFinite(entry?.due)
+  || Number.isFinite(entry?.lastAt)
+  || Number.isFinite(entry?.last)
+  || countOf(entry?.box) > 0
+  || countOf(entry?.correct) + countOf(entry?.wrong) > 0
+  || countOf(entry?.memory?.passes) > 0
+  || countOf(entry?.test?.attempts) > 0
+  || ['remembered', 'forgot'].includes(entry?.memory?.lastJudgment)
+  || ['correct', 'wrong', 'unknown'].includes(entry?.test?.lastResult)
+)
+
 export function learningStatusForSrsEntry(entry) {
-  if (!isRecord(entry)) return 'unlearned'
+  if (!isRecord(entry) || !hasReviewEvidence(entry)) return 'unlearned'
 
   const judgment = entry.memory?.lastJudgment
   if (judgment === 'remembered') return 'learned'

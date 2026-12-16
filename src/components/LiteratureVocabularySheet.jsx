@@ -1,3 +1,4 @@
+import { learningStatusForSrsEntry } from '../lib/contentProgress.js'
 import { useEffect, useMemo, useState } from 'react'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { Sheet } from './Sheet.jsx'
@@ -101,8 +102,9 @@ export function LiteratureVocabularySheet({
     })
   }, [filter, query, vocabulary])
 
+  // 「学習済み」は、ほかの画面の棒（学習済＝最後に「覚えた」）と同じ数え方。記録があるだけの語は数えない（2026-12-16）。
   const learnedCount = (vocabulary?.entries ?? []).filter(
-    (entry) => Boolean(reviewEntryState(entry, stores)),
+    (entry) => learningStatusForSrsEntry(reviewEntryState(entry, stores)) === 'learned',
   ).length
 
   const startCards = () => {
@@ -234,7 +236,7 @@ export function LiteratureVocabularySheet({
 
             <div className="space-y-2">
               {filteredEntries.map((entry) => {
-                const learned = Boolean(reviewEntryState(entry, stores))
+                const learned = learningStatusForSrsEntry(reviewEntryState(entry, stores)) === 'learned'
                 return (
                   <article
                     key={entry.id}

@@ -368,7 +368,10 @@ function itemRow(domain, item, entry, analysis, now, overrides = {}) {
   const gradeScore = accuracyForGrade == null
     ? Math.round(model.current * 100)
     : Math.round((accuracyForGrade * 0.55 + model.current * 0.35 + (Math.min(box, GRADE_STAGE_CAP) / GRADE_STAGE_CAP) * 0.1) * 100)
-  const due = Number.isFinite(source.due) && source.due <= localDayIndex(now)
+  // 英単語の「今日の復習」は単語画面と同じ判定（まちがえた直後・忘れかけも含む）。ほかは復習日の来た項目（2026-12-16）。
+  const due = domain === 'vocab'
+    ? vocabularyReviewMetrics(entry, { now, day: localDayIndex(now) }).needsReview
+    : Number.isFinite(source.due) && source.due <= localDayIndex(now)
   const lastJudgment = memory?.lastJudgment === 'remembered'
     ? '覚えた'
     : memory?.lastJudgment === 'forgot'

@@ -1,4 +1,5 @@
 import { vocabularyLearningStatus, vocabularyReviewMetrics } from './vocabScheduler.js'
+import { hasReviewEvidence } from './contentProgress.js'
 
 export const ETYMOLOGY_MASTER_BOX = 4
 export const ETYMOLOGY_SESSION_SIZE = 10
@@ -129,7 +130,8 @@ export function etymologyCardPriorityRank(entry, day = localDay()) {
 }
 
 export function etymologyKnowledgeStatus(entry) {
-  if (!entry) return 'unstarted'
+  // 学習の痕跡がない入れ物は、ほかの画面の数え方（hasReviewEvidence）と同じく、まだ手を付けていない。
+  if (!entry || !hasReviewEvidence(entry)) return 'unstarted'
   return boxOf(entry) >= ETYMOLOGY_MASTER_BOX ? 'mastered' : 'learning'
 }
 
@@ -153,7 +155,7 @@ export function etymologyProgress(packs = [], etymologySrs = {}, day = localDay(
     const entry = etymologySrs[pack.id]
     const status = etymologyKnowledgeStatus(entry)
     result[status] += 1
-    if (entry) result.started += 1
+    if (status !== 'unstarted') result.started += 1
     if (isEtymologyDue(entry, day)) result.due += 1
     result.points += Math.min(boxOf(entry), ETYMOLOGY_MASTER_BOX)
   }

@@ -388,13 +388,11 @@ export function RootsScreen() {
             今日復習 {progress.due}
           </span>
         </div>
+        {/* 上の「語源カードの全範囲」の棒と同じ数え方（最後の暗記の答え）。2026-12-16 まで箱の段階で数え、
+            同じ画面の2本の棒が同じ「学習済・復習中・未学習」で違う数を出していた。 */}
         <StatusDistributionBar
           kind="learning"
-          counts={{
-            learned: progress.mastered,
-            reviewing: progress.learning,
-            unlearned: progress.unstarted,
-          }}
+          counts={cardStatus.learning}
           className="mt-3"
           compact
           unit="枚"

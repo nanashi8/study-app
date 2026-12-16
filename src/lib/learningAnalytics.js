@@ -1,3 +1,4 @@
+import { hasReviewEvidence } from './contentProgress.js'
 import {
   LONG_TERM_SRS_BOX,
   MAX_SRS_BOX,
@@ -409,7 +410,8 @@ export function learningSkillForItem(itemId, hint) {
 function collectSrsEntries(stores) {
   return (Array.isArray(stores) ? stores : [])
     .flatMap((store) => Object.values(store && typeof store === 'object' ? store : {}))
-    .filter((entry) => entry && typeof entry === 'object')
+    // 学習の痕跡がない入れ物は数えない（ほかの画面の「取り組み」と同じ。2026-12-16）。
+    .filter((entry) => entry && typeof entry === 'object' && hasReviewEvidence(entry))
 }
 
 function percentage(count, total) {

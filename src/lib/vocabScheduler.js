@@ -1,4 +1,5 @@
 import {
+  hasReviewEvidence,
   learningStatusForSrsEntry,
   quizStatusForSrsEntry,
 } from './contentProgress.js'
@@ -57,15 +58,8 @@ const latestOutcome = (entry) => {
 
 // 暗記の自己判定がまだでも、テストを解いた語は「一度は学んだ語」として扱う。
 // 級別一覧の件数や復習導線が、テストだけの日を未着手と誤認しないための土台。
-export const hasVocabularyReviewEvidence = (entry) => (
-  Number.isFinite(entry?.due)
-  || Number.isFinite(entry?.lastAt)
-  || Number.isFinite(entry?.last)
-  || count(entry?.box) > 0
-  || count(entry?.correct) + count(entry?.wrong) > 0
-  || count(entry?.memory?.passes) > 0
-  || count(entry?.test?.attempts) > 0
-)
+// 学習の痕跡の判定は、全教材の数え方と同じもの（contentProgress.js の hasReviewEvidence）を使う。
+export const hasVocabularyReviewEvidence = hasReviewEvidence
 
 const weightedRate = (marks = []) => {
   if (!marks.length) return null
