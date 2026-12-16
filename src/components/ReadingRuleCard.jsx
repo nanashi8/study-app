@@ -1,4 +1,5 @@
 import { getReadingRulePhase, READING_RULE_LEVELS } from '../data/reading-rules.js'
+import { READING_RULE_APPLICATIONS } from '../data/reading-rule-applications.js'
 import { Chip, cx } from './ui.jsx'
 
 const DIAGRAM_LABELS = Object.freeze({
@@ -104,6 +105,33 @@ export function ReadingRuleTerms({ terms, compact = false, className }) {
   )
 }
 
+// 実際の長文の箇所でルールの手順を当てはめると、何が読み取れるか（requests/2026-12-16-rule-application-references.json）。
+export function ReadingRuleApplication({ ruleId, compact = false, className }) {
+  const use = READING_RULE_APPLICATIONS[ruleId]
+  if (!use) return null
+  return (
+    <section
+      className={cx('rounded-xl border border-violet-100 bg-violet-50/60', compact ? 'px-2.5 py-2' : 'px-3 py-2.5', className)}
+      data-reading-rule-application={ruleId}
+    >
+      <p className={cx('font-extrabold text-violet-800', compact ? 'text-[11px]' : 'text-xs')}>{'本文で使うと'}</p>
+      <p className={cx('mt-0.5 font-bold text-ink/55', compact ? 'text-[11px]' : 'text-xs')}>{`「${use.title}」の${use.at}`}</p>
+      <p lang="en" className={cx('mt-1.5 font-extrabold leading-relaxed text-ink', compact ? 'text-xs' : 'text-sm')}>{use.en}</p>
+      <ol className="mt-1.5 space-y-1">
+        {use.steps.map((step, index) => (
+          <li key={step} className={cx('flex gap-2 font-bold leading-relaxed text-ink/70', compact ? 'text-[11px]' : 'text-xs')}>
+            <span className="font-black text-violet-600">{index + 1}</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+      <p className={cx('mt-1.5 rounded-lg bg-white/80 px-2 py-1.5 font-bold leading-relaxed text-violet-900', compact ? 'text-[11px]' : 'text-xs')}>
+        <span className="font-black">{'読み取れたこと：'}</span>{use.found}
+      </p>
+    </section>
+  )
+}
+
 export function ReadingRuleCard({ rule, compact = false, className }) {
   if (!rule) return null
 
@@ -140,6 +168,7 @@ export function ReadingRuleCard({ rule, compact = false, className }) {
           </ol>
           {rule.diagram && <ReadingRuleDiagram diagram={rule.diagram} className="mt-2" />}
           <ReadingRuleTerms terms={rule.terms} compact className="mt-2" />
+          <ReadingRuleApplication ruleId={rule.id} compact className="mt-2" />
           <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-2 text-[11px] font-bold leading-relaxed text-amber-900">
             読み違いに注意：{rule.caution}
           </p>
@@ -184,6 +213,8 @@ export function ReadingRuleCard({ rule, compact = false, className }) {
         <p lang="en" className="text-sm font-extrabold leading-relaxed text-ink">{rule.example.en}</p>
         <p className="mt-1 text-xs font-bold leading-relaxed text-emerald-800">{rule.example.ja}</p>
       </div>
+
+      <ReadingRuleApplication ruleId={rule.id} className="mt-3" />
 
       <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2.5 text-xs font-bold leading-relaxed text-amber-950">
         <span className="font-black">読み違いに注意：</span>{rule.caution}
