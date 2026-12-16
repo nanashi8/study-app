@@ -8,7 +8,7 @@
   "sessions": [
     "eee05613-8a02-4cb0-9d8b-065ad42fd708"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "decide-scope",
@@ -47,7 +47,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "検証用の clone で全教材監査を通して3回に分けて main に push し、どれも公開の処理の終わりまで確かめた：ルールのカードの「本文で使うと」28d66a1b、指示語の中身 5c191f70、段落ごとの通し解説 6467ad67。日本語の件数・漢字語の台帳で落ちたものは、言い方を直すか台帳に足して流し直した"
     }
   ]
 }
