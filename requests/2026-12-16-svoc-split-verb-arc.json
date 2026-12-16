@@ -7,11 +7,12 @@
   "sessions": [
     "dd4dbab3-c552-4ce3-b289-7fbfedae8bef"
   ],
-  "status": "open",
+  "status": "done",
   "decisions": [
     "構造台帳は飛び飛びの V を [V are not] [M easily] [V separated] のように V の要素2つで書く。同じ節に V が2つある組は全部で1,588組あり、多くは and でつないだ別の動詞（says … and writes）や、セミコロンでつないだ別の節なので、つなぐのは1つの動詞が分かれた組だけにする。",
     "つなぐ組の決め方：同じ節（同じ親の要素）で続く2つの V のうち、前の V が助動詞・be・have・do・not だけでできていて（to で始まらない）、間の語が全部その節の M・S（仮S を含む）・挿入文で、前の V の前と間の主語が1つまで、間に主語があるとき（倒置）は後ろの V のすぐあと（M を飛ばして）に主語が来ないこと。主語が2つあるのは別の節（it was indeed: she was、There were a king …; there were a king …）。決め方で外れる do you think（which product do you think can help …）は、読んで1つの動詞と決めた例外にした。",
-    "全教材監査で学習者向け日本語の固定値が4件増えて止まった。原因は src/lib/nested-role-layout.js のコードに書いた役割の名前の文字列 仮S・挿入文 を、監査が日本語の文言として数えたこと。役割の名前は NESTED_ROLE_CODE の鍵から引くようにして、件数を元の19,696件に戻した（作業ツリーの固定値のテストにはほかのセッションの書きかけがあり、渡せないため）。"
+    "全教材監査で学習者向け日本語の固定値が4件増えて止まった。原因は src/lib/nested-role-layout.js のコードに書いた役割の名前の文字列 仮S・挿入文 を、監査が日本語の文言として数えたこと。役割の名前は NESTED_ROLE_CODE の鍵から引くようにして、件数を元の19,696件に戻した（作業ツリーの固定値のテストにはほかのセッションの書きかけがあり、渡せないため）。",
+    "2026-12-16 公開（92d0e6cb）。V の線に足した data-nested-shown-id を data-nested-role と data-nested-level の間に置いたら、属性の並びで役割を読む名作の全文表示のテスト（Call me Ishmael. の V・O・C）が V を拾えなくなったので、属性の並びの最後へ移した。"
   ],
   "criteria": [
     {
@@ -35,7 +36,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更の全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "92d0e6cb で、検証用の clone の全教材監査（テスト・check:content・ビルド・台帳、合計399秒、audit exit 0）を通して main に push し、公開の処理まで通った"
     }
   ]
 }
