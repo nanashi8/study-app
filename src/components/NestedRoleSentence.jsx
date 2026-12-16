@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { tokenize } from '../lib/text.js'
-import { nestedRolePieces } from '../lib/nested-role-layout.js'
+import { nestedRolePieces, nestedWordLevels, splitVerbLinks } from '../lib/nested-role-layout.js'
 import { discourseMarks, discourseMarksForWords } from '../lib/discourse-markers.js'
 import { PARALLEL_STACK_STYLE, layoutParallel } from '../lib/structure-parallel-layout.js'
 import { PARALLEL_LINE_CLASS } from './StructureDiagram.js'
@@ -72,6 +72,45 @@ function drawWavyLines(box) {
     line.style.top = `${row.bottom - origin.top - 6}px`
     overlay.append(line)
   }
+}
+
+// 飛び飛びの V（will also talk・Do you know）を、前の V の線の終わりから後ろの V の線の始まりまで、語の間で下へたわむ曲線で
+// つなぐ（requests/2026-12-16-svoc-split-verb-arc.json。つなぐ組は nested-role-layout.js の splitVerbLinks）。
+// 線を引いている段の V だけをつなぐ（閉じた節の中の V は線がないので描かない）。行をまたぐときは、前の V から行の右端まで、
+// 次の行の左端から後ろの V まで曲線を続ける（②語句の熟語の曲線と同じ形）。
+function drawVerbArcs(box, links) {
+  const overlay = box.querySelector(':scope > [data-nested-verb-arc-overlay]')
+  if (!overlay) return
+  overlay.replaceChildren()
+  if (!links.length) return
+  const origin = box.getBoundingClientRect()
+  const svg = document.createElementNS(SVG_NS, 'svg')
+  svg.setAttribute('class', 'absolute inset-0 h-full w-full overflow-visible')
+  const arc = (from, to, y) => `M${from},${y} Q${(from + to) / 2},${y + 6} ${to},${y}`
+  for (const { from, to } of links) {
+    const before = box.querySelectorAll(`[data-nested-shown-id="${from}"]`)
+    const after = box.querySelectorAll(`[data-nested-shown-id="${to}"]`)
+    if (!before.length || !after.length) continue
+    const end = before[before.length - 1].getBoundingClientRect()
+    const start = after[0].getBoundingClientRect()
+    const x1 = end.right - origin.left
+    const x2 = start.left - origin.left
+    const y1 = end.bottom - origin.top - 1
+    const y2 = start.bottom - origin.top - 1
+    const d = Math.abs(end.bottom - start.bottom) < 4 && x2 > x1
+      ? arc(x1, x2, Math.max(y1, y2))
+      : `${arc(x1, origin.width, y1)} ${arc(0, x2, y2)}`
+    const path = document.createElementNS(SVG_NS, 'path')
+    path.setAttribute('d', d)
+    path.setAttribute('fill', 'none')
+    path.setAttribute('stroke', 'currentColor')
+    path.setAttribute('stroke-width', '2')
+    path.setAttribute('stroke-linecap', 'round')
+    path.setAttribute('class', 'text-rose-500')
+    path.setAttribute('data-nested-verb-arc', `${from}-${to}`)
+    svg.append(path)
+  }
+  overlay.append(svg)
 }
 
 // キーセンテンスの薄い赤を、英文の字の行（.dm-text の余白を除いた中身）だけに行ごとの帯で敷く。
@@ -286,6 +325,8 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
     else next.add(id)
     return next
   })
+  // 飛び飛びの V の組（段の id は nestedWordLevels が毎回同じ順で振る）。
+  const verbLinks = splitVerbLinks(nestedWordLevels(structure))
   // 行の終わり近くで始まる節・句の名前（M 副詞節（条件）など）は右の端を越えることがある。越える分だけ左へずらす。
   useLayoutEffect(() => {
     const box = boxRef.current
@@ -298,6 +339,7 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
         if (over > 0) label.style.transform = `translateX(-${Math.ceil(over)}px)`
       }
       drawDiscourseMarks(box)
+      drawVerbArcs(box, verbLinks)
       drawWavyLines(box)
       drawKeyBands(box)
     }
@@ -495,6 +537,7 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
             data-nested-text={start ? role.text : undefined}
             data-nested-toggle={canOpen ? role.id : undefined}
             data-nested-line-tap={lineTap?.action}
+            data-nested-shown-id={role.role === 'V' ? role.id : undefined}
           >
             {start && (
               // 要素の名前は線の1px上に置き、どの要素も同じ高さにそろえる。2語以上の要素は語の幅を押し広げないよう線の上に重ねる
@@ -605,6 +648,7 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
       <span className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true" data-dm-key-overlay="" />
       <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-dm-overlay="" />
       <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-dm-wavy-overlay="" />
+      <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-nested-verb-arc-overlay="" />
       {renderRow(row, 'n')}
     </div>
   )
