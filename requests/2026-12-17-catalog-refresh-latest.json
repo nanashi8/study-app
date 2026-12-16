@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-17-catalog-refresh-latest",
+  "title": "一覧を確認に、スワイプで隠した語を戻すほかに、同じ条件で最新の状態を取り直す「再表示」を置く",
+  "asked": [
+    "スワイプで隠した語を戻すの他に、再表示で同じ条件の最新の状態を取得するようにしなさい。"
+  ],
+  "sessions": [
+    "5ed6dbbc-3bca-4a27-8164-297ddeba6f56"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "refresh-in-every-catalog",
+      "text": "「スワイプで隠した…を一覧へ戻す」を持つ一覧のすべてに、いつでも押せる「再表示」を置く。再表示は、しぼり込み・並び・検索・学習とテストの切替をそのままに、いまの記録と時刻で一覧を作り直す（学習状況でしぼった語の固定をいまの状況で取り直し、隠した行も戻し、表示件数を最初に戻す）。隠した行を戻すボタンは別に残す",
+      "population": "隠した行を戻すボタンを持つ一覧の全3部品：英単語の一覧（src/screens/VocabDecks.jsx の VocabularyCatalog。級・10分野・単語帳から開く）・教材の一覧（src/components/LearningContentCatalog.jsx）・ふつうの記録の一覧（src/components/NormalLearningRecordList.jsx。長文の語・場面の束などを並べる画面）",
+      "check": "node --test tests/catalog-refresh-latest.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "refresh-works-in-browser",
+      "text": "実際のブラウザで、学習状況「まだ」でしぼった英単語の一覧で語を覚えたあと再表示を押すと、その語が一覧から消え（いまの状況で取り直す）、しぼり込みの条件は「まだ」のまま",
+      "population": "英単語の一覧（代表の画面。中身の作り直しは3部品ともデータのテストで確かめる）",
+      "check": "node --test tests/catalog-refresh-latest.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

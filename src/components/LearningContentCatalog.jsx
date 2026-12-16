@@ -262,7 +262,8 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
   })
   const [swipeMessage, setSwipeMessage] = useState('')
   const [toolsOpen, setToolsOpen] = useState(restored?.toolsOpen ?? false)
-  const [now] = useState(() => Date.now())
+  // 一覧を作った時刻。「再表示」で今の時刻に取り直す（復習どきを、いまの時刻で数え直す）。
+  const [now, setNow] = useState(() => Date.now())
   const listRef = useRef(null)
   const content = LEARNING_CONTENTS.find((item) => item.id === contentId) ?? LEARNING_CONTENTS[0]
   const isVocabulary = content.id === 'vocab'
@@ -430,7 +431,17 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
       [recordActivity]: new Set(),
     }))
     setPaging({ key: pagingKey, visible: CATALOG_PAGE_SIZE })
-    setSwipeMessage(`${recordActivity === 'test' ? 'テスト' : '学習'}の一覧を再表示しました。`)
+    setSwipeMessage(`スワイプで隠した${content.unit}を${recordActivity === 'test' ? 'テスト' : '学習'}の一覧へ戻しました。`)
+  }
+
+  // 再表示：教材・一覧・並び・検索・学習とテストの切替はそのままに、いまの記録と時刻で一覧を作り直す（2026-12-17）。
+  // 隠した行も戻す（開き直したときと同じ一覧）。
+  const refreshList = () => {
+    setNow(Date.now())
+    setDismissedReviewByActivity({ memory: new Set(), test: new Set() })
+    setPaging({ key: pagingKey, visible: CATALOG_PAGE_SIZE })
+    if (listRef.current) listRef.current.scrollTop = 0
+    setSwipeMessage('同じ条件で、いまの記録の一覧を再表示しました。')
   }
 
   const selectRows = (items) => setSelectedIds((current) => {
@@ -690,18 +701,27 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
           </div>
 
           {supportsDirectReview ? (
-            <button
-              type="button"
-              onClick={restoreReviewList}
-              disabled={!dismissedReviewIds.size}
-              className="min-h-11 w-full rounded-xl border border-brand-200 bg-white px-2 text-xs font-extrabold text-brand-700 active:bg-brand-50 disabled:text-ink/35"
-              aria-label="一覧を再表示"
-              data-learning-catalog-restore
-            >
-              {dismissedReviewIds.size
-                ? `スワイプで隠した${dismissedReviewIds.size.toLocaleString('ja-JP')}${content.unit}を一覧へ戻す`
-                : '一覧を再表示'}
-            </button>
+            <div className={dismissedReviewIds.size ? 'grid grid-cols-2 gap-2' : ''}>
+              {dismissedReviewIds.size > 0 && (
+                <button
+                  type="button"
+                  onClick={restoreReviewList}
+                  className="min-h-11 w-full rounded-xl border border-brand-200 bg-white px-2 text-xs font-extrabold text-brand-700 active:bg-brand-50"
+                  data-learning-catalog-restore
+                >
+                  {`スワイプで隠した${dismissedReviewIds.size.toLocaleString('ja-JP')}${content.unit}を一覧へ戻す`}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={refreshList}
+                className="min-h-11 w-full rounded-xl border border-brand-200 bg-white px-2 text-xs font-extrabold text-brand-700 active:bg-brand-50"
+                aria-label="一覧を再表示"
+                data-learning-catalog-refresh
+              >
+                {'再表示（同じ条件で最新の状態）'}
+              </button>
+            </div>
           ) : action.selection === 'many' ? (
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -810,9 +830,9 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
               <Button
                 variant="secondary"
                 className="mt-3"
-                onClick={restoreReviewList}
+                onClick={refreshList}
               >
-                一覧を再表示
+                同じ条件で再表示
               </Button>
             )}
           </div>
