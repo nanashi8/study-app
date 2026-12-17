@@ -1,6 +1,5 @@
 # id	n	slot	word	gloss	fp（英文と⑤和訳の指紋）
 p_5_lost_notebook	3	0	On	〜に	3232a2ed60
-p_5_lost_notebook	3	3	has	haveの三人称単数	3232a2ed60
 p_5_lost_notebook	3	6	and	〜と	3232a2ed60
 p_5_lost_notebook	4	3	because	〜なので	35fac19c4b
 p_5_lost_notebook	4	4	her	彼女の	35fac19c4b
@@ -14,7 +13,6 @@ p_5_lost_notebook	8	4	and	そして	e2becbe2b4
 p_5_lost_notebook	8	10	it	それ	e2becbe2b4
 p_5_lost_notebook	9	3	because	〜なので	fa12eff99e
 p_5_lost_notebook	9	5	can	〜できる	fa12eff99e
-p_4_library_event	1	3	has	haveの三人称単数	bf3a0cf5d4
 p_4_library_event	1	11	of	〜の	bf3a0cf5d4
 p_4_library_event	2	1	can	〜できる	604ec97e71
 p_4_library_event	2	8	and	そして	604ec97e71
@@ -628,7 +626,6 @@ p_1_collective_memory	20	20	it	それを	6d74e6056c
 p_1_collective_memory	20	21	and	そして	6d74e6056c
 p_1_collective_memory	20	24	receive	受ける	6d74e6056c
 p_1_collective_memory	21	0	Nor	〜もまた…ない	c0cad40b68
-p_1_collective_memory	21	1	does	doの三人称単数	c0cad40b68
 p_1_collective_memory	21	2	greater	より多い	c0cad40b68
 p_1_collective_memory	21	5	guarantee	保証する	c0cad40b68
 p_1_collective_memory	22	3	may	〜かもしれない	d88d3311ed
@@ -749,7 +746,6 @@ p_1_collective_memory	46	7	will	〜だろう	e252dc99ea
 p_1_collective_memory	46	p:exam_syn_prevent_a_from_doing:9,11	prevent A from doing	Aが〜するのを防ぐ	e252dc99ea
 p_1_collective_memory	46	13	their	彼らの	e252dc99ea
 p_1_collective_memory	46	19	they	彼らが	e252dc99ea
-p_5_school_open_day	1	2	has	haveの三人称単数	85a955cc93
 p_5_school_open_day	2	p:curr_idm_5_come_with:1,4	come with	〜と一緒に来る	28d4a2037d
 p_5_school_open_day	3	4	and	そして	26ac529318
 p_5_school_open_day	5	0	After	〜の後で	9f05611cec
@@ -1165,7 +1161,7 @@ p_pre1_cashless_inclusion	6	18	for	〜のために	30d9bb04ac
 p_pre1_cashless_inclusion	7	1	these	これら(の)	38e03f1c76
 p_pre1_cashless_inclusion	7	2	users	利用者たち	38e03f1c76
 p_pre1_cashless_inclusion	7	3	refusing	拒否すること	38e03f1c76
-p_pre1_cashless_inclusion	7	5	does	doの三人称単数	38e03f1c76
+p_pre1_cashless_inclusion	7	5	does	する	38e03f1c76
 p_pre1_cashless_inclusion	7	p:curr_idm_4_more_than:6,7	more than	〜より多い	38e03f1c76
 p_pre1_cashless_inclusion	7	12	it	それは	38e03f1c76
 p_pre1_cashless_inclusion	7	13	can	〜することがある	38e03f1c76
@@ -1573,7 +1569,7 @@ p_3_multilingual_town_guide	15	0	One	1人の	309848ad3a
 p_3_multilingual_town_guide	15	2	in	〜に乗った	309848ad3a
 p_3_multilingual_town_guide	15	5	also	〜もまた	309848ad3a
 p_3_multilingual_town_guide	15	6	found	気づいた	309848ad3a
-p_3_multilingual_town_guide	15	11	had	haveの過去	309848ad3a
+p_3_multilingual_town_guide	15	11	had	あった	309848ad3a
 p_3_multilingual_town_guide	15	12	many	たくさんの	309848ad3a
 p_3_multilingual_town_guide	16	2	added	追加した	7e506c8072
 p_3_multilingual_town_guide	16	6	and	〜と	7e506c8072
@@ -1720,7 +1716,7 @@ p_pre2plus_clothing_second_life	13	11	than	〜よりも	affd35694b
 p_pre2plus_clothing_second_life	13	13	with	〜のある	affd35694b
 p_pre2plus_clothing_second_life	14	p:curr1900_idm_3_want_to:2,3	want to	〜したい	d10cdd83d3
 p_pre2plus_clothing_second_life	15	4	would	〜だろう	aadf7d2fb3
-p_pre2plus_clothing_second_life	16	2	has	haveの三人称単数	ad71d5e51e
+p_pre2plus_clothing_second_life	16	2	has	ある	ad71d5e51e
 p_pre2plus_clothing_second_life	16	3	little	ほとんど〜ない	ad71d5e51e
 p_pre2plus_clothing_second_life	16	6	if	もし〜なら	ad71d5e51e
 p_pre2plus_clothing_second_life	16	7	it	それが	ad71d5e51e
@@ -2008,7 +2004,7 @@ p_1_choice_architecture	1	6	it	それが	6b3696f512
 p_1_choice_architecture	2	4	also	〜もまた	6df23538a1
 p_1_choice_architecture	2	15	and	そして	6df23538a1
 p_1_choice_architecture	2	19	someone	誰か	6df23538a1
-p_1_choice_architecture	2	20	does	doの三人称単数	6df23538a1
+p_1_choice_architecture	2	20	does	する	6df23538a1
 p_1_choice_architecture	2	21	nothing	何も〜ない	6df23538a1
 p_1_choice_architecture	3	0	These	これら(の)	5fcac010a9
 p_1_choice_architecture	3	2	form	作る	5fcac010a9
@@ -2122,7 +2118,6 @@ p_1_choice_architecture	26	5	is	〜です	feb910720a
 p_1_choice_architecture	26	12	users	利用者たち	feb910720a
 p_1_choice_architecture	26	p:curr_idm_2_act_on:16,17	act on	〜に基づいて行動する	feb910720a
 p_1_choice_architecture	27	0	Nor	〜もまた…ない	770182b28a
-p_1_choice_architecture	27	1	does	doの三人称単数	770182b28a
 p_1_choice_architecture	27	p:curr_idm_pre1_impose_a_on_b:9,12	impose A on B	AをBに課す	770182b28a
 p_1_choice_architecture	27	p:idm_be_able_to:16,17	be able to	〜できる	770182b28a
 p_1_choice_architecture	29	2	is	〜です	be434b458b
@@ -2200,7 +2195,6 @@ p_1_choice_architecture	43	8	real	本当の	776fef675d
 p_1_choice_architecture	44	2	should	〜すべきだ	e30494255c
 p_1_choice_architecture	44	3	describe	描写する	e30494255c
 p_1_choice_architecture	44	4	not	〜ない	e30494255c
-p_1_choice_architecture	44	9	does	doの三人称単数	e30494255c
 p_1_choice_architecture	44	10	but	〜だが	e30494255c
 p_1_choice_architecture	44	16	over	〜よりも	e30494255c
 p_1_choice_architecture	45	2	is	〜です	f64acba707
@@ -2971,7 +2965,7 @@ p_pre2_pond_comeback	8	12	late	遅すぎた	7fd50eb02e
 p_pre2_pond_comeback	9	8	and	そして	ef823b3b08
 p_pre2_pond_comeback	9	9	it	それは	ef823b3b08
 p_pre2_pond_comeback	9	10	destroys	だめにする	ef823b3b08
-p_pre2_pond_comeback	10	2	had	haveの過去	be63847154
+p_pre2_pond_comeback	10	2	had	いた	be63847154
 p_pre2_pond_comeback	10	3	no	1つも〜ない	be63847154
 p_pre2_pond_comeback	10	7	so	だから	be63847154
 p_pre2_pond_comeback	10	8	its	それの	be63847154
@@ -3119,7 +3113,6 @@ p_2_injury_free_practice	30	3	covered	まかなった	a6adaf5f69
 p_2_injury_free_practice	30	10	for	〜のために	a6adaf5f69
 p_2_injury_free_practice	31	3	reached	届いた	f632dd276a
 p_2_injury_free_practice	32	2	warns	注意する	582003e012
-p_2_injury_free_practice	32	6	has	haveの三人称単数	582003e012
 p_2_injury_free_practice	33	1	cannot	〜できない	432802133f
 p_2_injury_free_practice	33	2	predict	予測する	432802133f
 p_2_injury_free_practice	33	5	and	そして	432802133f
@@ -3241,7 +3234,6 @@ p_pre2_school_radio	25	5	and	そして	2c25e8e78c
 p_pre2_school_radio	26	2	their	彼らの	bcbd6cd3bb
 p_pre2_school_radio	26	6	and	そして	bcbd6cd3bb
 p_pre2_school_radio	26	p:curr1900_idm_2_leave_a_to_b:7,10	leave A to B	AをBにゆだねる	bcbd6cd3bb
-p_pre2_school_radio	27	3	has	haveの三人称単数	d6d1ca41fa
 p_pre2_school_radio	28	0	If	もし〜なら	438e5cecaa
 p_pre2_school_radio	29	9	working	動いている	6879caff6c
 p_pre2_school_radio	29	10	for	〜の間	6879caff6c
@@ -3298,7 +3290,7 @@ p_2_disaster_translators	31	3	noticed	気づいた	5418eaf2c2
 p_2_disaster_translators	32	2	is	〜です	007765d84c
 p_2_disaster_translators	32	3	not	〜ない	007765d84c
 p_2_disaster_translators	32	6	for	〜のために	007765d84c
-p_2_disaster_translators	34	3	has	haveの三人称単数	cc45ba5fa7
+p_2_disaster_translators	34	3	has	いる	cc45ba5fa7
 p_2_disaster_translators	34	4	no	1つも〜ない	cc45ba5fa7
 p_2_disaster_translators	34	p:curr1900_idm_pre2_at_all:9,10	at all	少しでも	cc45ba5fa7
 p_2_disaster_translators	35	2	without	〜なしで	7596348580
@@ -3356,7 +3348,6 @@ p_ext_1000_civic_decisions	13	5	everyone	みんな	009b8276d8
 p_ext_1000_civic_decisions	13	6	can	〜できる	009b8276d8
 p_ext_1000_civic_decisions	13	9	their	彼らの	009b8276d8
 p_ext_1000_civic_decisions	13	12	their	彼らの	009b8276d8
-p_ext_1000_civic_decisions	14	2	has	haveの三人称単数	f743b0788e
 p_ext_1000_civic_decisions	14	4	over	〜に対する	f743b0788e
 p_ext_1000_civic_decisions	15	1	those	あれら(の)	423d82bec2
 p_ext_1000_civic_decisions	15	3	its	それの	423d82bec2
@@ -3617,7 +3608,7 @@ p_ext_2000_customs_across_borders	14	9	themselves	それ自体	0e59a322c4
 p_ext_2000_customs_across_borders	14	10	and	〜て	0e59a322c4
 p_ext_2000_customs_across_borders	14	12	rarely	めったに〜ない	0e59a322c4
 p_ext_2000_customs_across_borders	14	15	intact	無傷の	0e59a322c4
-p_ext_2000_customs_across_borders	15	2	has	haveの三人称単数	68cd1975ee
+p_ext_2000_customs_across_borders	15	2	has	ある	68cd1975ee
 p_ext_2000_customs_across_borders	15	5	since	〜なので	68cd1975ee
 p_ext_2000_customs_across_borders	15	8	may	〜かもしれない	68cd1975ee
 p_ext_2000_customs_across_borders	15	9	be	〜である	68cd1975ee
@@ -3769,7 +3760,7 @@ p_ext_2000_customs_across_borders	53	8	it	それは	b7cf14087b
 p_ext_2000_customs_across_borders	53	9	may	〜かもしれない	b7cf14087b
 p_ext_2000_customs_across_borders	53	p:curr_idm_pre1_serve_a_purpose:10,11	serve a purpose	目的を果たす	b7cf14087b
 p_ext_2000_customs_across_borders	53	16	never	決して〜ない	b7cf14087b
-p_ext_2000_customs_across_borders	53	17	had	haveの過去	b7cf14087b
+p_ext_2000_customs_across_borders	53	17	had	持っていた	b7cf14087b
 p_ext_2000_customs_across_borders	53	19	could	〜できた	b7cf14087b
 p_ext_2000_customs_across_borders	53	20	not	〜ない	b7cf14087b
 p_ext_2000_customs_across_borders	54	5	means	〜ということだ	7aea9b4764
@@ -3824,7 +3815,7 @@ p_ext_2000_customs_across_borders	64	7	so	そう	259a7a68aa
 p_ext_2000_customs_across_borders	64	8	much	ずっと	259a7a68aa
 p_ext_2000_customs_across_borders	64	9	less	より少なく	259a7a68aa
 p_ext_2000_customs_across_borders	64	10	obviously	目立って	259a7a68aa
-p_ext_2000_customs_across_borders	64	11	does	doの三人称単数	259a7a68aa
+p_ext_2000_customs_across_borders	64	11	does	同じ働きをする	259a7a68aa
 p_ext_2000_customs_across_borders	65	11	can	〜することがある	81fdc531a1
 p_ext_2000_customs_across_borders	66	3	such	そのような	111858af99
 p_ext_2000_customs_across_borders	66	7	may	〜かもしれない	111858af99
@@ -3863,7 +3854,6 @@ p_ext_2000_customs_across_borders	74	3	not	〜ない	50662166a7
 p_ext_2000_customs_across_borders	74	10	because	〜なので	50662166a7
 p_ext_2000_customs_across_borders	74	11	it	それは	50662166a7
 p_ext_2000_customs_across_borders	74	15	with	〜のある	50662166a7
-p_ext_2000_customs_across_borders	75	7	did	doの過去	7755d271d6
 p_ext_2000_customs_across_borders	75	9	for	〜のために	7755d271d6
 p_ext_2000_customs_across_borders	75	11	and	〜と	7755d271d6
 p_ext_2000_customs_across_borders	75	12	economic	経済的な	7755d271d6
@@ -3903,9 +3893,8 @@ p_ext_2000_customs_across_borders	84	9	that	その	453f52f55b
 p_ext_2000_customs_across_borders	84	10	originally	もとは	453f52f55b
 p_ext_2000_customs_across_borders	85	3	quite	まったく	f9924b5909
 p_ext_2000_customs_across_borders	85	p:jr_idm_as_blank_as_blank:4,6	as ... as ~	〜と同じくらい…	f9924b5909
-p_ext_2000_customs_across_borders	85	8	does	doの三人称単数	f9924b5909
 p_ext_2000_customs_across_borders	85	10	it	それは	f9924b5909
-p_ext_2000_customs_across_borders	85	12	does	doの三人称単数	f9924b5909
+p_ext_2000_customs_across_borders	85	12	does	する	f9924b5909
 p_ext_2000_customs_across_borders	85	13	so	そう	f9924b5909
 p_ext_2000_customs_across_borders	85	14	rather	むしろ	f9924b5909
 p_ext_2000_customs_across_borders	86	9	one	1つの	a24c9301c6
@@ -4002,7 +3991,6 @@ p_ext_3000_shared_watershed	3	p:curr_idm_2_a_great_deal_of:4,5,6,7	a great deal 
 p_ext_3000_shared_watershed	3	11	shared	分け合う	a7cb759138
 p_ext_3000_shared_watershed	3	p:exam_syn_tend_to_do:14,15	tend to do	〜する傾向がある	a7cb759138
 p_ext_3000_shared_watershed	4	p:curr1900_idm_2_fall_on:2,3	fall on	〜に当たる	1bc535aa6b
-p_ext_3000_shared_watershed	4	22	does	doの三人称単数	1bc535aa6b
 p_ext_3000_shared_watershed	5	9	all	すべて	8c8a89f46f
 p_ext_3000_shared_watershed	5	p:curr1900_idm_2_slow_down:10,13	slow down	速度を落とす	8c8a89f46f
 p_ext_3000_shared_watershed	5	14	and	〜て	8c8a89f46f
@@ -4122,7 +4110,7 @@ p_ext_3000_shared_watershed	27	p:jr_idm_not_a_but_b:3,7	not A but B	Aではな�
 p_ext_3000_shared_watershed	27	4	simply	ただ	6931a9dbdd
 p_ext_3000_shared_watershed	27	14	very	とても	6931a9dbdd
 p_ext_3000_shared_watershed	28	2	along	〜沿いの	c748863f0d
-p_ext_3000_shared_watershed	28	6	does	doの三人称単数	c748863f0d
+p_ext_3000_shared_watershed	28	6	does	する	c748863f0d
 p_ext_3000_shared_watershed	28	7	far	はるかな	c748863f0d
 p_ext_3000_shared_watershed	28	9	useful	役に立つ	c748863f0d
 p_ext_3000_shared_watershed	28	11	than	〜よりも	c748863f0d
@@ -4152,7 +4140,7 @@ p_ext_3000_shared_watershed	33	3	they	それらは	d8fd987a23
 p_ext_3000_shared_watershed	33	4	simply	ただの	d8fd987a23
 p_ext_3000_shared_watershed	33	p:exam_idm_look_like:5,6	look like	〜のように見える	d8fd987a23
 p_ext_3000_shared_watershed	33	15	nobody	誰も〜ない	d8fd987a23
-p_ext_3000_shared_watershed	33	16	has	haveの三人称単数	d8fd987a23
+p_ext_3000_shared_watershed	33	16	has	ある	d8fd987a23
 p_ext_3000_shared_watershed	34	4	can	〜することがある	a9ed3348ca
 p_ext_3000_shared_watershed	34	p:curr_idm_4_a_few:15,16	a few	少数の	a9ed3348ca
 p_ext_3000_shared_watershed	34	17	short	ほんの	a9ed3348ca
@@ -4320,7 +4308,7 @@ p_ext_3000_shared_watershed	72	10	on	〜の上に	a1d3573320
 p_ext_3000_shared_watershed	72	11	paper	紙	a1d3573320
 p_ext_3000_shared_watershed	72	14	very	とても	a1d3573320
 p_ext_3000_shared_watershed	72	15	little	ほとんど〜ない	a1d3573320
-p_ext_3000_shared_watershed	73	2	does	doの三人称単数	33b8341354
+p_ext_3000_shared_watershed	73	2	does	もたらす	33b8341354
 p_ext_3000_shared_watershed	73	p:curr_idm_4_a_kind_of:3,4,5	a kind of	一種の	33b8341354
 p_ext_3000_shared_watershed	73	8	no	1つも〜ない	33b8341354
 p_ext_3000_shared_watershed	73	10	can	〜できる	33b8341354
@@ -4525,7 +4513,7 @@ p_ext_3000_shared_watershed	114	14	it	それは	db835639fa
 p_ext_3000_shared_watershed	114	15	makes	〜にする	db835639fa
 p_ext_3000_shared_watershed	115	4	can	〜できる	e5c86835dd
 p_ext_3000_shared_watershed	115	5	now	今	e5c86835dd
-p_ext_3000_shared_watershed	115	10	has	haveの三人称単数	e5c86835dd
+p_ext_3000_shared_watershed	115	10	has	ある	e5c86835dd
 p_ext_3000_shared_watershed	115	11	nothing	何も〜ない	e5c86835dd
 p_ext_3000_shared_watershed	115	p:curr1900_idm_pre2_at_all:12,13	at all	少しでも	e5c86835dd
 p_ext_3000_shared_watershed	115	15	wrong	間違った	e5c86835dd
@@ -4885,7 +4873,6 @@ p_ext_4000_generational_city	26	11	than	〜よりも	293bddcbb5
 p_ext_4000_generational_city	26	16	quiet	静かな	293bddcbb5
 p_ext_4000_generational_city	27	2	not	〜ない	1c2cee632b
 p_ext_4000_generational_city	27	5	because	〜なので	1c2cee632b
-p_ext_4000_generational_city	27	11	does	doの三人称単数	1c2cee632b
 p_ext_4000_generational_city	27	18	of	〜の	1c2cee632b
 p_ext_4000_generational_city	28	9	one	1つの	ac91a81bfc
 p_ext_4000_generational_city	28	15	though	〜だけれども	ac91a81bfc
@@ -4963,7 +4950,6 @@ p_ext_4000_generational_city	42	11	only	〜だけ	87d6b0de90
 p_ext_4000_generational_city	42	12	through	〜を通り抜けて	87d6b0de90
 p_ext_4000_generational_city	42	18	one	1人	87d6b0de90
 p_ext_4000_generational_city	42	21	it	それ	87d6b0de90
-p_ext_4000_generational_city	42	22	does	doの三人称単数	87d6b0de90
 p_ext_4000_generational_city	43	10	no	1つも〜ない	aef0dc542f
 p_ext_4000_generational_city	43	11	average	平均の	aef0dc542f
 p_ext_4000_generational_city	43	13	is	〜です	aef0dc542f
@@ -5389,7 +5375,7 @@ p_ext_4000_generational_city	142	12	far	はるかな	417e80b38c
 p_ext_4000_generational_city	142	13	more	より多くの	417e80b38c
 p_ext_4000_generational_city	142	16	any	どんな〜も	417e80b38c
 p_ext_4000_generational_city	142	18	ever	これまでに	417e80b38c
-p_ext_4000_generational_city	142	19	does	doの三人称単数	417e80b38c
+p_ext_4000_generational_city	142	19	does	説明する	417e80b38c
 p_ext_4000_generational_city	144	0	Moving	前倒しすること	a54b7f2b11
 p_ext_4000_generational_city	144	5	earlier	前に	a54b7f2b11
 p_ext_4000_generational_city	144	8	because	〜なので	a54b7f2b11
@@ -5549,7 +5535,6 @@ p_ext_4000_generational_city	176	p:curr_idm_pre1_a_matter_of:14,15,16	a matter o
 p_ext_4000_generational_city	177	p:curr_idm_2_in_favor_of:3,4,5	in favor of	〜に賛成して	ed5031376c
 p_ext_4000_generational_city	177	11	very	とても	ed5031376c
 p_ext_4000_generational_city	177	12	rarely	めったに〜ない	ed5031376c
-p_ext_4000_generational_city	178	6	has	haveの三人称単数	93651d3237
 p_ext_4000_generational_city	178	7	one	1つの	93651d3237
 p_ext_4000_generational_city	178	14	would	〜だろう	93651d3237
 p_ext_4000_generational_city	178	p:curr_idm_3_in_fact:15,16	in fact	実は	93651d3237
@@ -8003,7 +7988,6 @@ lit_en_moby_dick_water_gazers	28	0	Yet	けれども	747e43035b
 lit_en_moby_dick_water_gazers	28	1	here	ここに	747e43035b
 lit_en_moby_dick_water_gazers	28	3	all	すべて	747e43035b
 lit_en_moby_dick_water_gazers	29	1	me	私に	da2c49be73
-lit_en_moby_dick_water_gazers	29	2	does	doの三人称単数	da2c49be73
 lit_en_moby_dick_water_gazers	29	13	all	すべての	da2c49be73
 lit_en_moby_dick_water_gazers	29	14	those	あれら(の)	da2c49be73
 lit_en_moby_dick_water_gazers	31	2	are	〜です	0c2b3eaaed
@@ -8086,7 +8070,6 @@ lit_en_moby_dick_water_gazers	43	16	among	〜の間に(3つ以上)	1f3cb6e9cc
 lit_en_moby_dick_water_gazers	43	19	is	〜です	1f3cb6e9cc
 lit_en_moby_dick_water_gazers	44	9	travel	旅行する	5bdc5f6d34
 lit_en_moby_dick_water_gazers	44	10	your	あなたの	5bdc5f6d34
-lit_en_moby_dick_water_gazers	45	1	did	doの過去	411c98fc5f
 lit_en_moby_dick_water_gazers	45	7	upon	〜すると	411c98fc5f
 lit_en_moby_dick_water_gazers	45	9	receiving	手にする	411c98fc5f
 lit_en_moby_dick_water_gazers	45	18	him	自分に	411c98fc5f
@@ -8106,15 +8089,12 @@ lit_en_moby_dick_water_gazers	46	18	other	ほかの	1349a51e5e
 lit_en_moby_dick_water_gazers	46	19	crazy	たまらない	1349a51e5e
 lit_en_moby_dick_water_gazers	47	1	upon	〜の時に	0c51f22866
 lit_en_moby_dick_water_gazers	47	3	first	最初の	0c51f22866
-lit_en_moby_dick_water_gazers	47	8	did	doの過去	0c51f22866
 lit_en_moby_dick_water_gazers	47	p:jr_idm_such_a_blank:12,13	such a ~	とても〜な	0c51f22866
 lit_en_moby_dick_water_gazers	47	17	first	最初の	0c51f22866
 lit_en_moby_dick_water_gazers	47	18	told	告げられた	0c51f22866
 lit_en_moby_dick_water_gazers	47	24	were	〜だった	0c51f22866
 lit_en_moby_dick_water_gazers	47	25	now	今	0c51f22866
-lit_en_moby_dick_water_gazers	48	1	did	doの過去	4b0a6915eb
 lit_en_moby_dick_water_gazers	48	5	hold	みなす	4b0a6915eb
-lit_en_moby_dick_water_gazers	49	1	did	doの過去	0a67b06201
 lit_en_moby_dick_water_gazers	49	5	it	それに	0a67b06201
 lit_en_moby_dick_water_gazers	50	1	all	すべての	b3b2d51391
 lit_en_moby_dick_water_gazers	50	2	this	これ	b3b2d51391
@@ -8389,7 +8369,7 @@ lit_en_moby_dick_water_gazers	86	20	into	〜の中へ	0318b6945b
 lit_en_moby_dick_water_gazers	86	21	my	私の	0318b6945b
 lit_en_moby_dick_water_gazers	86	22	head	頭	0318b6945b
 lit_en_moby_dick_water_gazers	86	29	this	これ	0318b6945b
-lit_en_moby_dick_water_gazers	86	38	has	haveの三人称単数	0318b6945b
+lit_en_moby_dick_water_gazers	86	38	has	している	0318b6945b
 lit_en_moby_dick_water_gazers	86	43	me	わたしを	0318b6945b
 lit_en_moby_dick_water_gazers	86	44	and	そして	0318b6945b
 lit_en_moby_dick_water_gazers	86	48	and	そして	0318b6945b
@@ -8448,7 +8428,7 @@ lit_en_moby_dick_water_gazers	93	83	under	〜のもとに	6914a0bc0a
 lit_en_moby_dick_water_gazers	93	84	various	さまざまな	6914a0bc0a
 lit_en_moby_dick_water_gazers	93	87	me	わたしに	6914a0bc0a
 lit_en_moby_dick_water_gazers	93	94	I	私は	6914a0bc0a
-lit_en_moby_dick_water_gazers	93	95	did	doの過去	6914a0bc0a
+lit_en_moby_dick_water_gazers	93	95	did	演じた	6914a0bc0a
 lit_en_moby_dick_water_gazers	93	96	besides	〜に加えて	6914a0bc0a
 lit_en_moby_dick_water_gazers	93	97	cajoling	おだてる	6914a0bc0a
 lit_en_moby_dick_water_gazers	93	98	me	わたしを	6914a0bc0a
@@ -8668,7 +8648,7 @@ lit_en_pride_prejudice_netherfield	27	8	but	しかし	a894f8f913
 lit_en_pride_prejudice_netherfield	27	9	I	私は	a894f8f913
 lit_en_pride_prejudice_netherfield	27	15	anything	何か	a894f8f913
 lit_en_pride_prejudice_netherfield	28	0	When	〜とき	de140ce4c1
-lit_en_pride_prejudice_netherfield	28	3	has	haveの三人称単数	de140ce4c1
+lit_en_pride_prejudice_netherfield	28	3	has	いる	de140ce4c1
 lit_en_pride_prejudice_netherfield	28	4	five	5	de140ce4c1
 lit_en_pride_prejudice_netherfield	28	7	she	彼女は	de140ce4c1
 lit_en_pride_prejudice_netherfield	28	8	ought	〜すべきだ	de140ce4c1
@@ -8677,7 +8657,7 @@ lit_en_pride_prejudice_netherfield	28	p:curr_idm_3_think_of:12,13	think of	〜�
 lit_en_pride_prejudice_netherfield	28	p:curr1900_idm_pre1_of_ones_own:13,14,15	of one's own	自分自身の	de140ce4c1
 lit_en_pride_prejudice_netherfield	29	0	In	〜で	fe7ceffdc2
 lit_en_pride_prejudice_netherfield	29	1	such	そのような	fe7ceffdc2
-lit_en_pride_prejudice_netherfield	29	5	has	haveの三人称単数	fe7ceffdc2
+lit_en_pride_prejudice_netherfield	29	5	has	ある	fe7ceffdc2
 lit_en_pride_prejudice_netherfield	29	8	much	多くの	fe7ceffdc2
 lit_en_pride_prejudice_netherfield	30	0	But	しかし	1dcd67eca9
 lit_en_pride_prejudice_netherfield	30	1	my	私の	1dcd67eca9
@@ -8777,7 +8757,7 @@ lit_en_pride_prejudice_netherfield	41	14	silly	ばかな	cd1bb449a6
 lit_en_pride_prejudice_netherfield	41	15	and	そして	cd1bb449a6
 lit_en_pride_prejudice_netherfield	41	16	ignorant	物知らずな	cd1bb449a6
 lit_en_pride_prejudice_netherfield	41	20	but	しかし	cd1bb449a6
-lit_en_pride_prejudice_netherfield	41	22	has	haveの三人称単数	cd1bb449a6
+lit_en_pride_prejudice_netherfield	41	22	has	ある	cd1bb449a6
 lit_en_pride_prejudice_netherfield	41	23	something	何か	cd1bb449a6
 lit_en_pride_prejudice_netherfield	41	24	more	より多くの	cd1bb449a6
 lit_en_pride_prejudice_netherfield	41	26	quickness	頭の回転の速さ	cd1bb449a6
@@ -9096,7 +9076,6 @@ lit_en_tale_two_cities_times	26	32	and	そして	86409f7046
 lit_en_tale_two_cities_times	26	33	carried	ふるった	86409f7046
 lit_en_tale_two_cities_times	26	34	their	彼らの	86409f7046
 lit_en_tale_two_cities_times	26	37	with	〜で	86409f7046
-lit_en_tale_two_cities_times	27	1	did	doの過去	ba8e9db2ff
 lit_en_tale_two_cities_times	27	4	one	一	ba8e9db2ff
 lit_en_tale_two_cities_times	27	11	their	彼らの	ba8e9db2ff
 lit_en_tale_two_cities_times	27	13	and	そして	ba8e9db2ff
@@ -9147,7 +9126,6 @@ lit_en_alice_rabbit_hole	2	54	her	彼女の	01a3ec101d
 lit_en_alice_rabbit_hole	3	3	so	とても	4c1de06dc9
 lit_en_alice_rabbit_hole	3	4	very	とても	4c1de06dc9
 lit_en_alice_rabbit_hole	4	0	nor	〜もまた…ない	42b83e82e1
-lit_en_alice_rabbit_hole	4	1	did	doの過去	42b83e82e1
 lit_en_alice_rabbit_hole	4	5	so	とても	42b83e82e1
 lit_en_alice_rabbit_hole	4	p:jr_idm_out_of:8,9	out of	〜から外れた	42b83e82e1
 lit_en_alice_rabbit_hole	4	p:jr_idm_say_to_oneself:16,17,18	say to oneself	心の中で思う	42b83e82e1
@@ -9179,7 +9157,7 @@ lit_en_alice_rabbit_hole	5	27	flashed	ふと浮かんだ	ac826b75d0
 lit_en_alice_rabbit_hole	5	29	her	彼女の	ac826b75d0
 lit_en_alice_rabbit_hole	5	30	mind	心	ac826b75d0
 lit_en_alice_rabbit_hole	5	32	she	彼女は	ac826b75d0
-lit_en_alice_rabbit_hole	5	33	had	haveの過去	ac826b75d0
+lit_en_alice_rabbit_hole	5	33	had	（それまでに）〜したことがある	ac826b75d0
 lit_en_alice_rabbit_hole	5	34	never	決して〜ない	ac826b75d0
 lit_en_alice_rabbit_hole	5	35	before	以前に	ac826b75d0
 lit_en_alice_rabbit_hole	5	p:curr_idm_3_either_a_or_b:40,43	either A or B	AかBのどちらか	ac826b75d0
@@ -9440,7 +9418,6 @@ lit_en_alice_rabbit_hole	43	14	she	彼女は	53b18e6335
 lit_en_alice_rabbit_hole	43	25	her	彼女の	53b18e6335
 lit_en_alice_rabbit_hole	43	28	Now	今	53b18e6335
 lit_en_alice_rabbit_hole	43	31	me	私を	53b18e6335
-lit_en_alice_rabbit_hole	43	34	did	doの過去	53b18e6335
 lit_en_alice_rabbit_hole	43	35	you	あなた	53b18e6335
 lit_en_alice_rabbit_hole	43	36	ever	これまでに	53b18e6335
 lit_en_alice_rabbit_hole	43	40	when	〜すると	53b18e6335
@@ -9994,7 +9971,7 @@ lit_en_happy_prince_statue	16	8	through	〜を通り抜けて	80a25749c1
 lit_en_happy_prince_statue	17	0	It	それは	e71c039c72
 lit_en_happy_prince_statue	17	1	is	〜です	e71c039c72
 lit_en_happy_prince_statue	17	9	she	彼女は	e71c039c72
-lit_en_happy_prince_statue	17	10	has	haveの三人称単数	e71c039c72
+lit_en_happy_prince_statue	17	10	has	ある	e71c039c72
 lit_en_happy_prince_statue	17	11	no	1つも〜ない	e71c039c72
 lit_en_happy_prince_statue	17	13	and	そして	e71c039c72
 lit_en_happy_prince_statue	17	15	too	〜すぎる	e71c039c72
@@ -10021,7 +9998,7 @@ lit_en_happy_prince_statue	19	10	tire	うんざりする	90bc4d0c91
 lit_en_happy_prince_statue	19	11	of	〜の	90bc4d0c91
 lit_en_happy_prince_statue	19	12	his	彼の	90bc4d0c91
 lit_en_happy_prince_statue	20	0	She	彼女は	9c22541dac
-lit_en_happy_prince_statue	20	1	has	haveの三人称単数	9c22541dac
+lit_en_happy_prince_statue	20	1	has	ある	9c22541dac
 lit_en_happy_prince_statue	20	2	no	1つも〜ない	9c22541dac
 lit_en_happy_prince_statue	20	4	he	彼は	9c22541dac
 lit_en_happy_prince_statue	20	7	I	私は	9c22541dac
@@ -10156,7 +10133,6 @@ lit_en_happy_prince_statue	44	0	When	〜とき	549c2d9f0f
 lit_en_happy_prince_statue	44	1	I	私は	549c2d9f0f
 lit_en_happy_prince_statue	44	2	was	〜だった	549c2d9f0f
 lit_en_happy_prince_statue	44	4	and	そして	549c2d9f0f
-lit_en_happy_prince_statue	44	5	had	haveの過去	549c2d9f0f
 lit_en_happy_prince_statue	44	12	I	私は	549c2d9f0f
 lit_en_happy_prince_statue	44	16	what	何	549c2d9f0f
 lit_en_happy_prince_statue	44	18	were	〜だった	549c2d9f0f
@@ -10224,7 +10200,7 @@ lit_en_happy_prince_statue	54	3	thin	やせた	afe71d3060
 lit_en_happy_prince_statue	54	5	worn	やつれた	afe71d3060
 lit_en_happy_prince_statue	54	6	and	そして	afe71d3060
 lit_en_happy_prince_statue	54	7	she	彼女は	afe71d3060
-lit_en_happy_prince_statue	54	8	has	haveの三人称単数	afe71d3060
+lit_en_happy_prince_statue	54	8	has	ある	afe71d3060
 lit_en_happy_prince_statue	54	9	coarse	がさがさの	afe71d3060
 lit_en_happy_prince_statue	54	12	all	すべて	afe71d3060
 lit_en_happy_prince_statue	54	13	pricked	刺しあとだらけの	afe71d3060
@@ -10237,10 +10213,10 @@ lit_en_happy_prince_statue	55	8	for	〜のための	d24d57f3cf
 lit_en_happy_prince_statue	56	9	her	彼女の	b85ce65399
 lit_en_happy_prince_statue	56	14	ill	病気の	b85ce65399
 lit_en_happy_prince_statue	57	0	He	彼は	743b3ca164
-lit_en_happy_prince_statue	57	1	has	haveの三人称単数	743b3ca164
+lit_en_happy_prince_statue	57	1	has	ある	743b3ca164
 lit_en_happy_prince_statue	57	4	and	そして	743b3ca164
 lit_en_happy_prince_statue	58	0	His	彼の	d223b66742
-lit_en_happy_prince_statue	58	2	has	haveの三人称単数	d223b66742
+lit_en_happy_prince_statue	58	2	has	ある	d223b66742
 lit_en_happy_prince_statue	58	6	him	彼を	d223b66742
 lit_en_happy_prince_statue	58	10	so	だから	d223b66742
 lit_en_happy_prince_statue	58	11	he	彼は	d223b66742
@@ -10411,7 +10387,6 @@ lit_en_happy_prince_statue	93	3	he	彼は	6334ddec86
 lit_en_happy_prince_statue	93	4	flew	飛んでいった	6334ddec86
 lit_en_happy_prince_statue	93	5	down	下へ	6334ddec86
 lit_en_happy_prince_statue	93	9	and	そして	6334ddec86
-lit_en_happy_prince_statue	93	10	had	haveの過去	6334ddec86
 lit_en_happy_prince_statue	94	p:jr_idm_what_a_blank:0,1	What a ~ !	なんて〜なのだろう	f492e6518e
 lit_en_happy_prince_statue	94	9	as	〜するとき	f492e6518e
 lit_en_happy_prince_statue	94	10	he	彼は	f492e6518e
@@ -10504,7 +10479,6 @@ lit_en_happy_prince_statue	112	7	his	彼の	d5305cfe8e
 lit_en_happy_prince_statue	112	9	are	〜です	d5305cfe8e
 lit_en_happy_prince_statue	112	14	and	そして	d5305cfe8e
 lit_en_happy_prince_statue	112	15	he	彼は	d5305cfe8e
-lit_en_happy_prince_statue	112	16	has	haveの三人称単数	d5305cfe8e
 lit_en_happy_prince_statue	112	18	and	そして	d5305cfe8e
 lit_en_happy_prince_statue	112	19	dreamy	夢見るような	d5305cfe8e
 lit_en_happy_prince_statue	113	0	He	彼は	be9ff24b22
@@ -10524,7 +10498,7 @@ lit_en_happy_prince_statue	115	1	will	〜しよう	7296899af2
 lit_en_happy_prince_statue	115	2	wait	いる	7296899af2
 lit_en_happy_prince_statue	115	3	with	〜といっしょに	7296899af2
 lit_en_happy_prince_statue	115	4	you	あなたと	7296899af2
-lit_en_happy_prince_statue	115	13	had	haveの過去	7296899af2
+lit_en_happy_prince_statue	115	13	had	持っていた	7296899af2
 lit_en_happy_prince_statue	116	p:curr1900_idm_4_shall_i_blank:0,1	Shall I ~ ?	〜しましょうか	ddd7682cf8
 lit_en_happy_prince_statue	116	3	him	彼に	ddd7682cf8
 lit_en_happy_prince_statue	116	4	another	もう1つの	ddd7682cf8
@@ -10574,7 +10548,7 @@ lit_en_happy_prince_statue	126	1	this	これ	9ef4aa0d78
 lit_en_happy_prince_statue	126	2	he	彼は	9ef4aa0d78
 lit_en_happy_prince_statue	126	3	darted	さっと飛びこんだ	9ef4aa0d78
 lit_en_happy_prince_statue	126	4	and	そして	9ef4aa0d78
-lit_en_happy_prince_statue	127	3	had	haveの過去	345ce57236
+lit_en_happy_prince_statue	127	3	had	していた	345ce57236
 lit_en_happy_prince_statue	127	4	his	彼の	345ce57236
 lit_en_happy_prince_statue	127	8	his	彼の	345ce57236
 lit_en_happy_prince_statue	127	10	so	だから	345ce57236
@@ -10673,7 +10647,7 @@ lit_en_happy_prince_statue	143	11	some	いくらかの	26956200ff
 lit_en_happy_prince_statue	143	13	and	そして	26956200ff
 lit_en_happy_prince_statue	143	14	she	彼女は	26956200ff
 lit_en_happy_prince_statue	144	0	She	彼女は	d0f90aa239
-lit_en_happy_prince_statue	144	1	has	haveの三人称単数	d0f90aa239
+lit_en_happy_prince_statue	144	1	has	はいている	d0f90aa239
 lit_en_happy_prince_statue	144	2	no	1つも〜ない	d0f90aa239
 lit_en_happy_prince_statue	144	4	or	または	d0f90aa239
 lit_en_happy_prince_statue	144	6	and	そして	d0f90aa239
@@ -10773,7 +10747,6 @@ lit_en_happy_prince_statue	160	15	and	そして	42a1d2dbf6
 lit_en_happy_prince_statue	160	16	worships	あがめる	42a1d2dbf6
 lit_en_happy_prince_statue	161	5	that	その	f85bdd373c
 lit_en_happy_prince_statue	161	10	and	そして	f85bdd373c
-lit_en_happy_prince_statue	161	11	has	haveの三人称単数	f85bdd373c
 lit_en_happy_prince_statue	161	16	it	それに	f85bdd373c
 lit_en_happy_prince_statue	162	5	sail	わたる	9269930bd5
 lit_en_happy_prince_statue	162	6	over	〜の上を	9269930bd5
@@ -10892,7 +10865,7 @@ lit_en_happy_prince_statue	180	6	he	彼は	b0d8a845ad
 lit_en_happy_prince_statue	180	7	was	〜だった	b0d8a845ad
 lit_en_happy_prince_statue	180	p:jr_idm_be_going_to_do:8,9	be going to do	もうすぐ〜する	b0d8a845ad
 lit_en_happy_prince_statue	181	0	He	彼は	d2f5e0230c
-lit_en_happy_prince_statue	181	1	had	haveの過去	d2f5e0230c
+lit_en_happy_prince_statue	181	1	had	あった	d2f5e0230c
 lit_en_happy_prince_statue	181	2	just	ちょうど	d2f5e0230c
 lit_en_happy_prince_statue	181	7	to	〜に	d2f5e0230c
 lit_en_happy_prince_statue	182	3	he	彼は	aad1da2e3c
@@ -11040,7 +11013,6 @@ lit_en_gift_of_magi_opening	7	5	be	〜である	3aa1f7915a
 lit_en_gift_of_magi_opening	8	3	nothing	何も〜ない	800c15e33f
 lit_en_gift_of_magi_opening	8	8	down	下へ	800c15e33f
 lit_en_gift_of_magi_opening	8	14	and	そして	800c15e33f
-lit_en_gift_of_magi_opening	9	2	did	doの過去	a0ea481de8
 lit_en_gift_of_magi_opening	9	3	it	それ	a0ea481de8
 lit_en_gift_of_magi_opening	10	1	instigates	浮かばせる	45cd81e3b6
 lit_en_gift_of_magi_opening	10	9	up	構成して	45cd81e3b6
@@ -11052,7 +11024,7 @@ lit_en_gift_of_magi_opening	13	0	It	それは	8feecda7b0
 lit_en_gift_of_magi_opening	13	3	exactly	ちょうど	8feecda7b0
 lit_en_gift_of_magi_opening	13	6	but	しかし	8feecda7b0
 lit_en_gift_of_magi_opening	13	7	it	それは	8feecda7b0
-lit_en_gift_of_magi_opening	13	9	had	haveの過去	8feecda7b0
+lit_en_gift_of_magi_opening	13	9	had	持っていた	8feecda7b0
 lit_en_gift_of_magi_opening	13	10	that	その	8feecda7b0
 lit_en_gift_of_magi_opening	13	11	word	語	8feecda7b0
 lit_en_gift_of_magi_opening	13	12	on	〜の上に	8feecda7b0
@@ -11106,7 +11078,7 @@ lit_en_gift_of_magi_opening	22	1	would	〜だろう	64687dc440
 lit_en_gift_of_magi_opening	22	2	be	〜である	64687dc440
 lit_en_gift_of_magi_opening	22	5	and	そして	64687dc440
 lit_en_gift_of_magi_opening	22	6	she	彼女は	64687dc440
-lit_en_gift_of_magi_opening	22	7	had	haveの過去	64687dc440
+lit_en_gift_of_magi_opening	22	7	had	持っていた	64687dc440
 lit_en_gift_of_magi_opening	22	8	only	〜だけ	64687dc440
 lit_en_gift_of_magi_opening	22	11	with	〜で	64687dc440
 lit_en_gift_of_magi_opening	23	0	She	彼女は	5ac89f4a3c
@@ -11184,7 +11156,6 @@ lit_en_gift_of_magi_opening	41	16	her	彼女の	613c60ea04
 lit_en_gift_of_magi_opening	41	22	some	いくらかの	613c60ea04
 lit_en_gift_of_magi_opening	41	26	just	ただ	613c60ea04
 lit_en_gift_of_magi_opening	41	29	Her	彼女の	613c60ea04
-lit_en_gift_of_magi_opening	42	3	been	beの過去分詞	41c90ba231
 lit_en_gift_of_magi_opening	42	6	with	〜を持った	41c90ba231
 lit_en_gift_of_magi_opening	42	7	all	すべての	41c90ba231
 lit_en_gift_of_magi_opening	42	8	his	彼の	41c90ba231
@@ -11209,7 +11180,7 @@ lit_en_gift_of_magi_opening	44	8	almost	ほとんど	2f5f83d845
 lit_en_gift_of_magi_opening	44	11	for	〜にとって	2f5f83d845
 lit_en_gift_of_magi_opening	44	12	her	彼女の	2f5f83d845
 lit_en_gift_of_magi_opening	45	2	she	彼女は	1e78d5b9c5
-lit_en_gift_of_magi_opening	45	3	did	doの過去	1e78d5b9c5
+lit_en_gift_of_magi_opening	45	3	did	結った	1e78d5b9c5
 lit_en_gift_of_magi_opening	45	4	it	それを	1e78d5b9c5
 lit_en_gift_of_magi_opening	45	5	up	（結い）上げて	1e78d5b9c5
 lit_en_gift_of_magi_opening	45	8	and	〜て	1e78d5b9c5
@@ -11385,7 +11356,6 @@ lit_en_gift_of_magi_opening	82	15	she	彼女は	40c05d4c73
 lit_en_gift_of_magi_opening	82	16	turned	なった	40c05d4c73
 lit_en_gift_of_magi_opening	82	18	for	〜の間	40c05d4c73
 lit_en_gift_of_magi_opening	83	0	She	彼女は	41feeb9329
-lit_en_gift_of_magi_opening	83	1	had	haveの過去	41feeb9329
 lit_en_gift_of_magi_opening	83	5	saying	お祈りする	41feeb9329
 lit_en_gift_of_magi_opening	83	10	about	〜について	41feeb9329
 lit_en_gift_of_magi_opening	83	17	she	彼女は	41feeb9329
@@ -11711,7 +11681,6 @@ lit_en_ryecroft_spring	6	0	I	私は	99b92fbb7a
 lit_en_ryecroft_spring	6	1	could	〜できる	99b92fbb7a
 lit_en_ryecroft_spring	6	2	imagine	〜な気がする	99b92fbb7a
 lit_en_ryecroft_spring	6	10	me	私に	99b92fbb7a
-lit_en_ryecroft_spring	7	0	Has	haveの三人称単数	a2e4a88b13
 lit_en_ryecroft_spring	7	1	it	それは	a2e4a88b13
 lit_en_ryecroft_spring	8	3	in	〜の中に	8b69701067
 lit_en_ryecroft_spring	8	4	my	私の	8b69701067
@@ -11793,7 +11762,6 @@ lit_en_ryecroft_spring	27	20	them	それらを	179784ffd6
 lit_en_ryecroft_spring	27	21	back	返して	179784ffd6
 lit_en_ryecroft_spring	27	23	his	彼の	179784ffd6
 lit_en_ryecroft_spring	27	24	hands	手	179784ffd6
-lit_en_ryecroft_spring	27	27	has	haveの三人称単数	179784ffd6
 lit_en_ryecroft_spring	27	28	just	正当な	179784ffd6
 lit_en_ryecroft_spring	28	6	bargained	取り決めた	3b676fe92c
 lit_en_ryecroft_spring	28	9	for	〜について	3b676fe92c
@@ -11950,7 +11918,6 @@ lit_en_ryecroft_spring	61	6	is	〜です	d668bf51e9
 lit_en_ryecroft_spring	61	8	let	〜させる	d668bf51e9
 lit_en_ryecroft_spring	61	14	if	もし〜なら	d668bf51e9
 lit_en_ryecroft_spring	61	15	one	人	d668bf51e9
-lit_en_ryecroft_spring	61	16	has	haveの三人称単数	d668bf51e9
 lit_en_ryecroft_spring	62	5	is	〜です	4f2e4e67ee
 lit_en_ryecroft_spring	62	7	and	そして	4f2e4e67ee
 lit_en_ryecroft_spring	62	9	because	〜なので	4f2e4e67ee
@@ -11974,14 +11941,13 @@ lit_en_ryecroft_spring	65	8	forth	外へ	e58f6c1944
 lit_en_ryecroft_spring	65	9	by	〜によって	e58f6c1944
 lit_en_ryecroft_spring	65	12	by	〜によって	e58f6c1944
 lit_en_ryecroft_spring	66	1	all	すべての	c3e98d4abc
-lit_en_ryecroft_spring	66	4	did	doの過去	c3e98d4abc
 lit_en_ryecroft_spring	66	7	within	〜以内に	c3e98d4abc
-lit_en_ryecroft_spring	66	20	had	haveの過去	c3e98d4abc
+lit_en_ryecroft_spring	66	20	had	帯びた	c3e98d4abc
 lit_en_ryecroft_spring	66	p:curr1900_idm_4_more_and_more:21,22,23	more and more	ますます多くの	c3e98d4abc
 lit_en_ryecroft_spring	66	25	emphasis	強く響くこと	c3e98d4abc
 lit_en_ryecroft_spring	66	p:curr_idm_3_go_on:28,29	go on	たつ	c3e98d4abc
 lit_en_ryecroft_spring	66	30	and	そして	c3e98d4abc
-lit_en_ryecroft_spring	66	42	had	haveの過去	c3e98d4abc
+lit_en_ryecroft_spring	66	42	had	（それまでに）〜していた	c3e98d4abc
 lit_en_ryecroft_spring	66	45	abandoned	捨てかけた	c3e98d4abc
 lit_en_ryecroft_spring	67	2	my	私の	59a39189f4
 lit_en_ryecroft_spring	68	13	whilst	〜のうちは	362757fe67
@@ -11994,7 +11960,6 @@ lit_en_ryecroft_spring	69	2	is	〜です	3d46dde2c5
 lit_en_ryecroft_spring	70	2	I	私は	e43a54d558
 lit_en_ryecroft_spring	70	8	if	もし〜なら	e43a54d558
 lit_en_ryecroft_spring	70	9	I	私は	e43a54d558
-lit_en_ryecroft_spring	70	10	did	doの過去	e43a54d558
 lit_en_ryecroft_spring	70	11	even	〜でも	e43a54d558
 lit_en_ryecroft_spring	70	14	should	〜するはずだ	e43a54d558
 lit_en_ryecroft_spring	70	15	I	私は	e43a54d558
@@ -12164,7 +12129,7 @@ writing:wt_5_local_food	8	8	showed	わかった	ef8ab9e19e
 writing:wt_5_local_food	8	9	me	私に	ef8ab9e19e
 writing:wt_5_local_food	8	12	is	〜です	ef8ab9e19e
 writing:wt_5_local_food	8	13	true	本当の	ef8ab9e19e
-writing:wt_5_local_food	9	1	had	haveの過去	211617c9df
+writing:wt_5_local_food	9	1	had	食べた	211617c9df
 writing:wt_5_local_food	9	3	grilled	焼いた	211617c9df
 writing:wt_5_local_food	9	5	and	そして	211617c9df
 writing:wt_5_local_food	10	2	came	〜のものだった	f3a42cb12e
@@ -12220,7 +12185,7 @@ writing:wt_5_local_food	23	10	was	〜だった	719d56bfa3
 writing:wt_5_local_food	23	11	too	〜すぎる	719d56bfa3
 writing:wt_5_local_food	23	15	and	そして	719d56bfa3
 writing:wt_5_local_food	23	16	I	私は	719d56bfa3
-writing:wt_5_local_food	23	17	had	haveの過去	719d56bfa3
+writing:wt_5_local_food	23	17	had	〜しなければならなかった	719d56bfa3
 writing:wt_5_local_food	23	18	to	〜しなければならない	719d56bfa3
 writing:wt_5_local_food	23	20	it	それを	719d56bfa3
 writing:wt_5_local_food	23	21	away	捨てて	719d56bfa3
@@ -12272,7 +12237,6 @@ writing:wt_5_local_food	51	8	showed	教えた	16c2851b73
 writing:wt_5_local_food	51	9	me	私に	16c2851b73
 writing:wt_5_local_food	51	15	his	彼の	16c2851b73
 writing:wt_5_local_food	52	0	We	私たちは	e6c1a8903a
-writing:wt_5_local_food	52	1	had	haveの過去	e6c1a8903a
 writing:wt_5_local_food	52	2	those	あれら(の)	e6c1a8903a
 writing:wt_5_local_food	52	8	and	そして	e6c1a8903a
 writing:wt_5_local_food	52	11	my	私の	e6c1a8903a
@@ -12812,7 +12776,7 @@ writing:wt_3_packages	51	11	through	〜を通り抜けて	31156eecb1
 writing:wt_pre2_sustainable_travel	1	5	Sustainably	環境にやさしく	bd09314f33
 writing:wt_pre2_sustainable_travel	2	9	but	しかし	bf0a7d4a62
 writing:wt_pre2_sustainable_travel	2	10	it	それは	bf0a7d4a62
-writing:wt_pre2_sustainable_travel	2	11	has	haveの三人称単数	bf0a7d4a62
+writing:wt_pre2_sustainable_travel	2	11	has	ある	bf0a7d4a62
 writing:wt_pre2_sustainable_travel	2	14	for	〜にとっての	bf0a7d4a62
 writing:wt_pre2_sustainable_travel	3	5	found	明らかにした	d55ebbc430
 writing:wt_pre2_sustainable_travel	3	17	once	〜すると	d55ebbc430
@@ -12982,7 +12946,7 @@ writing:wt_pre2_alcohol_guideline	8	18	they	彼ら	ac0b6c6d73
 writing:wt_pre2_alcohol_guideline	8	20	were	〜だった	ac0b6c6d73
 writing:wt_pre2_alcohol_guideline	9	3	followed	追いかけて調べた	b298ece415
 writing:wt_pre2_alcohol_guideline	9	10	through	〜を通り抜けて	b298ece415
-writing:wt_pre2_alcohol_guideline	9	15	does	doの三人称単数	b298ece415
+writing:wt_pre2_alcohol_guideline	9	15	does	もたらす	b298ece415
 writing:wt_pre2_alcohol_guideline	10	0	When	〜とき	e9d395dd53
 writing:wt_pre2_alcohol_guideline	10	1	these	これら(の)	e9d395dd53
 writing:wt_pre2_alcohol_guideline	10	8	moderate	ほどほどの	e9d395dd53
@@ -13094,7 +13058,7 @@ writing:wt_pre2_technology_japan	13	10	would	〜だろう	c3c499c5ea
 writing:wt_pre2_technology_japan	13	11	find	〜と分かる	c3c499c5ea
 writing:wt_pre2_technology_japan	13	20	better	よりよく	c3c499c5ea
 writing:wt_pre2_technology_japan	13	21	than	〜よりも	c3c499c5ea
-writing:wt_pre2_technology_japan	13	24	did	doの過去	c3c499c5ea
+writing:wt_pre2_technology_japan	13	24	did	育てた	c3c499c5ea
 writing:wt_pre2_technology_japan	13	25	but	しかし	c3c499c5ea
 writing:wt_pre2_technology_japan	14	4	technological	技術の	0fb3b5d475
 writing:wt_pre2_technology_japan	14	6	is	〜です	0fb3b5d475
@@ -13151,7 +13115,7 @@ writing:wt_2_slurping_noodles	7	17	no	1つも〜ない	e8c3d6c03f
 writing:wt_2_slurping_noodles	7	19	for	〜にとって	e8c3d6c03f
 writing:wt_2_slurping_noodles	7	20	Japanese	日本人の	e8c3d6c03f
 writing:wt_2_slurping_noodles	7	21	diners	食べる人	e8c3d6c03f
-writing:wt_2_slurping_noodles	8	1	has	haveの三人称単数	04b6dafb81
+writing:wt_2_slurping_noodles	8	1	has	ある	04b6dafb81
 writing:wt_2_slurping_noodles	8	7	and	そして	04b6dafb81
 writing:wt_2_slurping_noodles	8	8	some	いくつかの	04b6dafb81
 writing:wt_2_slurping_noodles	8	9	people	人々	04b6dafb81
@@ -13169,7 +13133,7 @@ writing:wt_2_slurping_noodles	10	1	shows	わかる	dae1338fe0
 writing:wt_2_slurping_noodles	10	11	can	〜することがある	dae1338fe0
 writing:wt_2_slurping_noodles	10	14	as	〜として	dae1338fe0
 writing:wt_2_slurping_noodles	11	1	also	〜もまた	2f5e75eb6d
-writing:wt_2_slurping_noodles	11	2	has	haveの三人称単数	2f5e75eb6d
+writing:wt_2_slurping_noodles	11	2	has	ある	2f5e75eb6d
 writing:wt_2_slurping_noodles	12	1	we	私たちは	0122f09fcc
 writing:wt_2_slurping_noodles	12	5	through	〜を通り抜けて	0122f09fcc
 writing:wt_2_slurping_noodles	12	6	both	両方の	0122f09fcc

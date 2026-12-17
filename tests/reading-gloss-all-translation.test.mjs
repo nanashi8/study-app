@@ -16,7 +16,9 @@ test('下線の意味は全件、和訳に出る・働きの印・1文ずつ読�
   assert.equal(rows.length, contextGlossTargets().length, '画面に出る下線の意味の数が、押せる語・熟語の数と合わない')
   const count = { translation: 0, role: 0, read: 0 }
   for (const row of rows) count[row.kind]++
-  assert.ok(count.read >= 13475, `1文ずつ読んだ下線が ${count.read} しかない`)
+  // 2026-12-17、変化形の説明（haveの三人称単数 など）を和訳の言い方（あります など）に直し、和訳に出る下線に移った34件が減った
+  // （requests/2026-12-17-form-description-glosses.json）。
+  assert.ok(count.read >= 13475 - 34, `1文ずつ読んだ下線が ${count.read} しかない`)
   const problems = unreadGlosses(rows)
   assert.deepEqual(problems.slice(0, 20).map((row) => `${row.id}#${row.n} ${row.slot} ${row.word}=${row.gloss}：${row.reason}`), [])
   assert.equal(problems.length, 0)
