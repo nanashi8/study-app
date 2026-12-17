@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-17-form-description-glosses",
+  "title": "長文の②語句の段で、has の下線の下に「haveの三人称単数」のような変化形の説明が出るのを、その文での意味（あります など）に直す",
+  "asked": [
+    "she has english classのところは、hasの下線の説明はありますでいいんじゃないの？"
+  ],
+  "sessions": [
+    "2ca71a33-05df-4136-b178-7b51a3711d6d"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "no-form-description-gloss",
+      "text": "②語句の段で押せる語の下線の下（働きの印で隠れない語）に、「haveの三人称単数」「doの過去」「beの過去分詞」のような変化形の説明を出さず、⑤和訳に合うその文での意味を出す（she has English … classes の has は「あります」）",
+      "population": "長文98本・名作の英語・英作文の問題文の②語句の段で、押せる語の下線の下に出る意味の全件（46,591件）。そのうち変化形の説明になっていたのは311件で、画面に出る78件（has 30・had 17・does 16・did 14・been 1）は1件ずつ読んで決める。残りの233件は現完などの働きの印が出て、説明は画面に出ない",
+      "check": "node --test tests/reading-form-description-gloss.test.mjs",
+      "status": "done",
+      "progress": "下線の意味46,591件のうち、働きの印の出ない語30,497件を全件確かめ、変化形の説明は0件。画面に出ていた78件（has 30・had 17・does 16・did 14・been 1）を英文と⑤和訳を並べて1件ずつ読み、台帳 scripts/data/reading-context-gloss-decisions.tsv に意味を書いた（she has English … classes の has は「あります」）。疑問・倒置の do は前例の「（疑問の文を作る）」「（語順を入れかえる）」にした"
+    },
+    {
+      "id": "translation-read-restamped",
+      "text": "下線の意味を⑤和訳と照らした読みの台帳（reading-gloss-translation-read.tsv）で、変化形の説明のまま「読んだ」とされていた行を読み直して押し直す",
+      "population": "reading-gloss-translation-read.tsv の行のうち、意味が変化形の説明になっていた全行",
+      "check": "node --test tests/reading-gloss-all-translation.test.mjs tests/reading-context-gloss.test.mjs",
+      "status": "done",
+      "progress": "読みの台帳で変化形の説明のまま押されていた行を読み直して --stamp（78件のうち34件は意味が⑤和訳に出るので機械の確かめに移った）。全件が和訳と照らして確かめてある"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この変更のコミット",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

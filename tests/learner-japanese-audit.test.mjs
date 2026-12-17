@@ -850,7 +850,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 28
     // 2026-12-17、長文の②語句の段の下線の意味の全件を⑤和訳と照らして読み、和訳と合わない意味を人が決めた意味に直して
     // （文脈の意味の表 src/data/reading-context-glosses.js に1語ずつの意味が増え）+2117（requests/2026-12-17-all-gloss-translation-check.json）。
-    + 2117)
+    + 2117
+    // 2026-12-17、has・had・does・did・been の下線の下の変化形の説明（haveの三人称単数 など）を、文脈の意味の表に
+    // 1語ずつ書いた意味（あります など）に直して +78（requests/2026-12-17-form-description-glosses.json）。
+    + 78)
   assert.equal(result.issues.length, 0)
 })
 
