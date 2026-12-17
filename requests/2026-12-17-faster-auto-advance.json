@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-17-faster-auto-advance",
+  "title": "テストで正解したあと自動で次の問題へ進むまでの待ち時間を短くする（1.4秒→0.7秒）",
+  "asked": [
+    "自動で次へ画面を遷移するときの速度を速めなさい。"
+  ],
+  "sessions": [
+    "05ba572c-dabc-45f1-bf29-84cab41fba31"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "auto-advance-delay-shorter",
+      "text": "正解したあと自動で次の問題（最後は結果）へ進むまでの待ち時間を 1,400ms から 700ms に短くする。待ち時間は共通の部品の1つの定数だけが持ち、ほかに時間をおいて画面を移す処理を置かない",
+      "population": "自動で次へ進む全16画面（英単語・熟語・スペル・文法・語源・リスニング・書き取り・古文単語・古典文法・古文解釈・古典常識・漢文・漢文訓読・国語の語彙・社会理科・自作カードのテスト）。どれも QuestionSessionControls の autoAdvanceSignal を通る",
+      "check": "node --test tests/question-session-controls.test.mjs",
+      "status": "done",
+      "progress": "自動で次へ進む16画面中16画面が共通の部品の待ち時間（700ms）だけで進む。待ち時間の setTimeout は部品の1か所だけ、画面ごとの待ち時間は0"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

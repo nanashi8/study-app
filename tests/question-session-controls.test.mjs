@@ -73,7 +73,25 @@ test('共通操作は44px以上で、状態名と読み上げ名を持つ', () =
   assert.match(source, /前の\$\{itemLabel\}へ/)
   assert.match(source, /次の\$\{itemLabel\}へ/)
   assert.match(source, /正解したら自動で次へ進む設定はオン/)
-  assert.match(source, /CORRECT_AUTO_ADVANCE_DELAY_MS = 1400/)
+  // 2026-12-17 依頼で 1.4秒から短くした。正解の色を見てすぐ次へ進む速さ。
+  assert.match(source, /CORRECT_AUTO_ADVANCE_DELAY_MS = 700\b/)
+})
+
+test('正解後に自動で次へ進む全画面は、共通の待ち時間だけで進み、画面ごとの待ち時間を持たない', async () => {
+  const { readdirSync } = await import('node:fs')
+  const screens = readdirSync(new URL('../src/screens/', import.meta.url))
+    .filter((name) => name.endsWith('.jsx'))
+    .map((name) => `src/screens/${name}`)
+    .filter((path) => /showAutoAdvance/.test(read(path)))
+  assert.equal(screens.length, 16)
+  for (const path of screens) {
+    const source = read(path)
+    assert.match(source, /autoAdvanceSignal=/, `${path}: 正解と自動送りがつながっていない`)
+    assert.doesNotMatch(source, /setTimeout\([^)]*(onNext|goNext|handleNext|advance)/i, `${path}: 画面で別の待ち時間を持っている`)
+  }
+  const controls = read('src/components/QuestionSessionControls.jsx')
+  assert.equal(controls.match(/setTimeout\(/g)?.length, 1, '自動送りの待ち時間は1か所だけ')
+  assert.match(controls, /\}, CORRECT_AUTO_ADVANCE_DELAY_MS\)/)
 })
 
 // 語源カードの暗記・テストも同じバーを使う（問題数を選べる20画面の母数とは別に数える）。
