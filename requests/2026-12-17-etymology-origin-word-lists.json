@@ -8,13 +8,13 @@
   "sessions": [
     "c550c4ea-f047-423f-8944-1fb9f2300d8c"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "scope-decided",
       "text": "押せるようにする語源の場所・一覧のまとめ方・一覧の画面の形を利用者に確認する",
       "population": "この依頼",
-      "check": "node -e \"process.exitCode=0\"",
+      "check": "node --test tests/etymology-origin-links.test.mjs",
       "status": "done",
       "progress": "2026-12-17 に確認：本文の元の語・全件を人が読んで束ねる・語根カードの画面と同じ形"
     },
@@ -22,7 +22,7 @@
       "id": "origin-ledger-all",
       "text": "英単語の語の成り立ちの本文に出る英語でない語・語の部品（解説の英字の分け方で foreign・word になる所）の全出現を、言語＋つづりごとに読んで、どの束（同じ元の語）に入れるか、入れないならその理由を台帳に決める。同じつづりで別の語の所は出現ごとに分ける。束には表示の形・意味・同じ語の語根カードを持たせる",
       "population": "成り立ちの本文がある全見出し語8,929語の本文に出る英語でない語・語の部品の全出現（延べ18,142か所・6,428種類、12-17 の数え）",
-      "check": "node scripts/checks/etymology-origins.mjs",
+      "check": "node --test tests/etymology-origin-links.test.mjs",
       "status": "done",
       "progress": "全8,929語の本文の元の語の候補 18,142か所中 18,142か所を決めた：束に入れた 17,868か所・理由つきで外した 274か所（同じつづりの別の見出し語の語源を説明する所 195・黙字などの文字 69・発音記号の中 10。英語でない語・語の部品・人名・見出しのない英語の語は外さず束に入れた）。言語＋つづり 6,827種類を系統ごとに全部読み（語根カード335・言語名のない語と語の部品533・ギリシャ語457・ラテン語2,088・古英語と中英語1,376・フランス語833・そのほか420）、同じ語の別の形・別の言語の扱いになった語の部品をまとめ、同じつづりの別の語（in-「中へ」と「〜でない」、-er「する人」と「より〜」、gōd「よい」と god「神」、īs「氷」と is など）を出現ごとに分けて、束 5,723 にした。語根カードと同じ語の束はカードにつないだ（決定は scripts/data/etymology-origins.tsv、作り方は scripts/etymology-origins-review.mjs）。束 5,723 のうち 775 は本文に意味が書かれていないので、意味なしで出す"
     },
@@ -55,7 +55,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "84bc43aa で全教材監査を通して main へ push し、公開の処理まで通った（途中、画面数の固定値3か所・数を出す所の台帳2か所・テストへ入るファイルの一覧・全画面のテストの画面の引数を直した）"
     }
   ]
 }
