@@ -7,7 +7,7 @@
   "sessions": [
     "86d9ce41-bb07-4da9-9785-53e1a235a29e"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "dock-panel-custom",
@@ -54,7 +54,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "52f5193c で全教材監査を通して main に push し、公開の処理まで通った"
     }
   ]
 }
