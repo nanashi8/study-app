@@ -3,7 +3,8 @@ import { getLevel } from '../data/levels.js'
 import { READING_RULES_BY_ID } from '../data/reading-rules.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { Button, Card, cx } from '../components/ui.jsx'
-import { ArrowRight, BookOpen, Check, Lightbulb } from '../components/Icons.jsx'
+import { BookOpen, Check, Lightbulb } from '../components/Icons.jsx'
+import { ReadingEntryButtons, ReadingGenreWords } from '../components/ReadingEntryParts.jsx'
 import {
   READING_KEY_POINT_GROUPS,
   READING_KEY_POINT_ITEMS,
@@ -82,17 +83,11 @@ function ReadingKeyPointCatalog() {
         )}
 
         {items.map((item) => {
-          const page = readingKeyPointsFor(item.id)
           const level = item.level ? getLevel(item.level) : null
           const done = readingsDone.includes(item.id)
           return (
             <Card key={item.id} className="overflow-hidden" data-reading-key-point-item={item.id} data-return-row={item.id}>
-              <button
-                type="button"
-                onClick={() => navigate('readingKeyPoints', { passageId: item.id })}
-                className="flex w-full items-start gap-3 p-4 text-left active:bg-brand-50"
-                aria-label={`${item.title}の読解の要点を見る`}
-              >
+              <div className="flex items-start gap-3 p-4">
                 <span
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-2xl"
                   style={level ? { backgroundColor: `${level.color}22` } : undefined}
@@ -100,21 +95,22 @@ function ReadingKeyPointCatalog() {
                 >
                   {item.emoji}
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-display text-base font-extrabold leading-snug text-ink">{item.title}</span>
-                  <span className="block truncate text-[11px] font-extrabold text-brand-600">{item.subtitle}</span>
-                  <span className="mt-1 line-clamp-2 block text-xs font-bold leading-relaxed text-ink/60">{page.gist?.text}</span>
-                  <span className="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] font-bold text-ink/45">
-                    <span>{`段落${page.flow.length}・キーポイント${page.keypoints.length}`}</span>
-                    {done && (
-                      <span className="inline-flex items-center gap-0.5 text-emerald-600">
-                        <Check size={12} /> 読了
-                      </span>
-                    )}
-                  </span>
-                </span>
-                <ArrowRight size={18} className="mt-1 shrink-0 text-brand-500" />
-              </button>
+                <div className="min-w-0 flex-1">
+                  <h2 className="font-display text-base font-extrabold leading-snug text-ink">{item.title}</h2>
+                  <p className="truncate text-[11px] font-extrabold text-brand-600">{item.subtitle}</p>
+                  <ReadingGenreWords genre={item.genre} words={item.words} />
+                  {done && (
+                    <p className="mt-1 inline-flex items-center gap-0.5 text-[11px] font-bold text-emerald-600">
+                      <Check size={12} /> 読了
+                    </p>
+                  )}
+                </div>
+              </div>
+              <ReadingEntryButtons
+                title={item.title}
+                onKeyPoints={() => navigate('readingKeyPoints', { passageId: item.id })}
+                onRead={() => navigate(item.open.screen, item.open.params)}
+              />
             </Card>
           )
         })}
@@ -139,7 +135,7 @@ function ReadingKeyPointPage({ id }) {
 
   return (
     <div className="pb-6" data-reading-key-point-page={item.id}>
-      <ScreenHeader title={item.title} subtitle={`読解の要点・${item.subtitle}`} />
+      <ScreenHeader title={item.title} subtitle={`読解の要点・${item.genre}・${item.words.toLocaleString('ja-JP')}語`} />
 
       <div className="space-y-3 px-4 pt-3">
         {gist && (

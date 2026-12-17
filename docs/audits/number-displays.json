@@ -51,7 +51,7 @@
   "session-position": 206,
   "result": 153,
   "selection": 44,
-  "list-count": 49,
+  "list-count": 50,
   "figure": 161,
   "not-shown": 54
  },
@@ -1829,6 +1829,14 @@
    "kind": "result",
    "verdict": "ok",
    "text": "{`選ぶと、その問題をすぐ答え合わせします（${Object.keys(answers).length}/${questions.length}問）`}"
+  },
+  {
+   "id": "c6bb99ecf8fd",
+   "file": "src/components/ReadingEntryParts.jsx",
+   "line": 13,
+   "kind": "list-count",
+   "verdict": "ok",
+   "text": "<span data-reading-word-count={words}>{`${words.toLocaleString('ja-JP')}語`}</span>"
   },
   {
    "id": "af837583109b",
@@ -3737,7 +3745,7 @@
   {
    "id": "5ef95a8904e2",
    "file": "src/screens/BasicReading.jsx",
-   "line": 63,
+   "line": 65,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black text-brand-500\">{index + 1}</span>"
@@ -3745,7 +3753,7 @@
   {
    "id": "06a79aab28c4",
    "file": "src/screens/BasicReading.jsx",
-   "line": 77,
+   "line": 79,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label={`読んだ長文と、ルールの問題の最近の結果を、全${BASIC_READING_PASSAGES.length}本・${BASIC_READING_QUESTIONS.length}問でまとめて表示`}"
@@ -3753,7 +3761,7 @@
   {
    "id": "5a4c1e8aaf93",
    "file": "src/screens/BasicReading.jsx",
-   "line": 111,
+   "line": 113,
    "kind": "result",
    "verdict": "ok",
    "text": "{passages.length}本・30ルール ・ 読んだ長文 {done}/{passages.length} ・ 正解 {correct}/{total}問"
@@ -3761,23 +3769,23 @@
   {
    "id": "125a064521bb",
    "file": "src/screens/BasicReading.jsx",
-   "line": 167,
+   "line": 169,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label={`英検${level.label}の${passages.length}本・${passages.length * 3}問の、読んだ長文とルールの問題の最近の結果`}"
   },
   {
-   "id": "5fdb37c305e5",
+   "id": "df0af3d5cb71",
    "file": "src/screens/BasicReading.jsx",
-   "line": 195,
+   "line": 197,
    "kind": "session-position",
    "verdict": "ok",
-   "text": "<p className=\"text-[10px] font-black text-ink/40\">{index + 1}本目 ・ {BASIC_READING_KINDS[passage.kind]}</p>"
+   "text": "<p className=\"text-[10px] font-black text-ink/40\">{index + 1}本目</p>"
   },
   {
    "id": "4b3c20e353d6",
    "file": "src/screens/BasicReading.jsx",
-   "line": 208,
+   "line": 211,
    "kind": "result",
    "verdict": "ok",
    "text": "<Check size={12} /> 正解 {result.correct}/{result.total}問"
@@ -3785,7 +3793,7 @@
   {
    "id": "f72ce4cefb65",
    "file": "src/screens/BasicReading.jsx",
-   "line": 234,
+   "line": 242,
    "kind": "data-count",
    "verdict": "ok",
    "text": "right={level ? <Chip color={level.color}>{basicReadingPassagesForLevel(levelId).length}本</Chip> : null}"
@@ -8036,23 +8044,23 @@
   {
    "id": "8c21a24d162d",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 40,
+   "line": 41,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={`英語の長文${READING_KEY_POINT_ITEMS.length}本。文章の流れと主張、読み違えやすい文のキーポイント`}"
   },
   {
-   "id": "e79d2adc2725",
+   "id": "400fcff244fe",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 108,
+   "line": 138,
    "kind": "data-count",
    "verdict": "ok",
-   "text": "<span>{`段落${page.flow.length}・キーポイント${page.keypoints.length}`}</span>"
+   "text": "<ScreenHeader title={item.title} subtitle={`読解の要点・${item.genre}・${item.words.toLocaleString('ja-JP')}語`} />"
   },
   {
    "id": "94eed10ba3ae",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 161,
+   "line": 157,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black\">{`P${index + 1}`}</span> {paragraph.role}"
@@ -8060,7 +8068,7 @@
   {
    "id": "ff8d353f1b72",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 172,
+   "line": 168,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<h2 className=\"text-xs font-extrabold\">{`キーポイント（${keypoints.length}）`}</h2>"
@@ -8068,7 +8076,7 @@
   {
    "id": "4b40e737375a",
    "file": "src/screens/ReadingList.jsx",
-   "line": 34,
+   "line": 37,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={`全${ALL_PASSAGES.length}題。タイトルを押すと本文の語句の段から読めます`}"
@@ -8076,7 +8084,7 @@
   {
    "id": "896a80d28d6d",
    "file": "src/screens/ReadingList.jsx",
-   "line": 45,
+   "line": 48,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"text-xs font-black text-white/75\">全{ALL_PASSAGES.length}題の本文で使える</p>"
@@ -8084,7 +8092,7 @@
   {
    "id": "d9dca139db3a",
    "file": "src/screens/ReadingList.jsx",
-   "line": 84,
+   "line": 87,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"mt-2 text-[10px] font-bold text-ink/45\">読了と読解チェックの最近の結果を、全{ALL_PASSAGES.length}題でまとめて表示</p>"

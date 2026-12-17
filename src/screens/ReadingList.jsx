@@ -6,6 +6,9 @@ import { ScreenHeader } from '../components/AppShell.jsx'
 import { Card, Chip } from '../components/ui.jsx'
 import { LearningStatusBars } from '../components/LearningStatusBars.jsx'
 import { summarizeCompletionItems } from '../lib/contentProgress.js'
+import { passageWordCount } from '../data/reading-study.js'
+import { readingGenreFor } from '../data/reading-genres.js'
+import { ReadingEntryButtons, ReadingGenreWords } from '../components/ReadingEntryParts.jsx'
 import { Check, ArrowRight, Lightbulb } from '../components/Icons.jsx'
 
 const levelOrder = Object.fromEntries(READING_LEVELS.map((l, i) => [l.id, i]))
@@ -89,7 +92,7 @@ export function ReadingListScreen() {
           const done = readingsDone.includes(p.id)
           return (
             <Card key={p.id} className="overflow-hidden" data-return-row={p.id}>
-              {/* タイトル（カードの上の部分）を押すと、本文を②語句の段で開く（2026-12-08。準備から読むボタンと本文から始めるボタンはなくした）。 */}
+              {/* タイトル（カードの上の部分）を押すと、本文を②語句の段で開く。下の2つのボタンは要点の確認と本文を読む。 */}
               <div
                 role="button"
                 tabIndex={0}
@@ -117,6 +120,7 @@ export function ReadingListScreen() {
                     </Chip>
                   </div>
                   <p className="truncate text-sm font-bold text-ink/55">{p.titleJa}</p>
+                  <ReadingGenreWords genre={readingGenreFor(p.id)} words={passageWordCount(p)} />
                   <p className="mt-0.5 truncate text-[11px] font-extrabold text-brand-600">
                     {p.theme}
                   </p>
@@ -139,6 +143,11 @@ export function ReadingListScreen() {
                   )}
                 </div>
               </div>
+              <ReadingEntryButtons
+                title={p.titleJa}
+                onKeyPoints={() => navigate('readingKeyPoints', { passageId: p.id })}
+                onRead={() => navigate('reader', { passageId: p.id, readingView: 'words' })}
+              />
             </Card>
           )
         })}
