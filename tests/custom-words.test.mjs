@@ -201,12 +201,12 @@ test('自作カードの画面は登録・書き換え・削除とファイル�
   assert.match(home, /CUSTOM_CARD_SCREENS = Object\.freeze\(\['customWords'/)
   assert.match(form, /data-custom-card-form/)
   assert.match(screen, /data-custom-word-save/)
-  assert.match(items, /data-custom-word-delete/)
+  // 削除は画面下部の「編集」の欄で選んで行う（2026-12-17、requests/2026-12-17-custom-cards-dock.json）。
+  assert.match(read('../src/components/CustomCardEdit.jsx'), /data-custom-edit-action="delete"/)
   assert.match(screen, /data-custom-words-file-input/)
   assert.match(screen, /data-custom-words-import-choice/)
   assert.match(screen, /saveCustomEntry/)
-  assert.match(screen, /deleteCustomWord/)
-  assert.match(screen, /deleteCustomCard/)
+  assert.match(screen, /deleteCustomEntries/)
   assert.match(screen, /importCustomLibrary/)
   // 登録したカードは、選んだ単語帳（最初は単語帳ボタンの登録先）に入り、暗記・テストへつながる。
   assert.match(form, /data-custom-word-book-select/)

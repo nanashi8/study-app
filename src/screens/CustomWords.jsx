@@ -10,11 +10,18 @@ import {
   CustomEntryCard,
   categoryCaption,
 } from '../components/CustomCardItems.jsx'
-import { CustomEditBar, MergeEntriesSheet, MoveEntriesSheet } from '../components/CustomCardEdit.jsx'
+import {
+  CustomCategoryDock,
+  CustomDock,
+  CustomDockButton,
+  CustomDockPanel,
+  MergeEntriesSheet,
+  MoveEntriesSheet,
+} from '../components/CustomCardEdit.jsx'
 import { CustomCardPhotoView } from '../components/CustomCardPhoto.jsx'
 import { activeNotebookSetId } from '../lib/learningNotebook.js'
-import { Button, Card, EmptyState, IconButton, cx } from '../components/ui.jsx'
-import { ArrowRight, Check, Close, Download, Gear, Plus, Search, Upload } from '../components/Icons.jsx'
+import { Button, Card, EmptyState, cx } from '../components/ui.jsx'
+import { ArrowRight, Check, Close, Download, Search, Upload } from '../components/Icons.jsx'
 import {
   CUSTOM_CARD_LIMITS,
   CUSTOM_CARD_TEMPLATES,
@@ -93,6 +100,7 @@ function CategoryListView({ subject }) {
   const [sheet, setSheet] = useState(null)
   const [notice, setNotice] = useState('')
   const groups = customCategoryGroups(library, { subject })
+  const totalCards = groups.reduce((sum, group) => sum + group.words.length + group.cards.length, 0)
   const base = subject ? { subject } : {}
 
   const openForm = (form) => navigate('customWords', { ...base, form })
@@ -105,35 +113,6 @@ function CategoryListView({ subject }) {
         subtitle="テンプレートを選んで登録し、教科・カテゴリーごとに暗記・テストする"
       />
       <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" data-return-scroll="custom-words" data-custom-words-home={subject ?? 'all'}>
-        <div className="space-y-2">
-          <Button
-            full
-            onClick={() => openForm(subject ? { category: subjectCategoryId(subject) } : {})}
-            data-custom-word-add
-          >
-            <Plus size={17} /> カードを作る
-          </Button>
-          <Button
-            full
-            size="sm"
-            variant="secondary"
-            onClick={() => navigate('customWords', { ...base, view: 'photo', ...(subject ? { category: subjectCategoryId(subject) } : {}) })}
-            data-custom-photo-open
-          >
-            <span aria-hidden="true">📷</span> 写真から作る
-          </Button>
-          <Button
-            full
-            size="sm"
-            variant="secondary"
-            onClick={() => setSheet({ category: null })}
-            disabled={library.categories.length >= CUSTOM_CARD_LIMITS.categories}
-            data-custom-category-add
-          >
-            <Plus size={16} /> カテゴリーを作る
-          </Button>
-        </div>
-
         {notice && (
           <p className="rounded-2xl bg-emerald-50 px-4 py-3 text-xs font-extrabold leading-relaxed text-emerald-800" role="status" data-custom-edit-notice>
             {notice}
@@ -142,7 +121,7 @@ function CategoryListView({ subject }) {
 
         {groups.length === 0 ? (
           <EmptyState icon="✍️" title="まだ自作カードはありません">
-            {'「カードを作る」でテンプレートを選んで登録すると、ここで教科・カテゴリーごとに暗記・テストできます。'}
+            {'画面下部の「カードを作る」でテンプレートを選んで登録すると、ここで教科・カテゴリーごとに暗記・テストできます。'}
             {'教科を選んだカードは、その教科のアプリにも出ます。'}
           </EmptyState>
         ) : (
@@ -153,9 +132,6 @@ function CategoryListView({ subject }) {
                   group={group}
                   onStudy={startStudy}
                   onOpen={(category) => navigate('customWords', { ...base, category: category.id })}
-                  onCreate={(category) => openForm({ category: category.id })}
-                  onPhoto={(category) => navigate('customWords', { ...base, view: 'photo', category: category.id })}
-                  onSettings={group.category.kind === 'custom' ? (category) => setSheet({ category }) : null}
                 />
               </li>
             ))}
@@ -168,16 +144,36 @@ function CategoryListView({ subject }) {
           </p>
         )}
 
-        <button
-          type="button"
-          onClick={() => navigate('customWords', { ...base, view: 'file' })}
-          className="flex min-h-12 w-full items-center justify-between rounded-2xl bg-white px-4 text-left text-sm font-extrabold text-ink/70 shadow-card"
-          data-custom-words-file-open
-        >
-          {'カードの一覧をファイルで編集（Excel・テキストエディタ）'}
-          <ArrowRight size={17} className="shrink-0 text-ink/30" />
-        </button>
       </div>
+
+      {/* 作る・写真・カテゴリー・ファイルは、画面下部の枠の「編集」の欄にまとめる（2026-12-17）。 */}
+      <CustomDock>
+        <CustomDockPanel status={`${scopeTitle(subject, '自作カード')}・${totalCards}枚・${groups.length}分類`}>
+          <CustomDockButton
+            tone="primary"
+            label="カードを作る"
+            onClick={() => openForm(subject ? { category: subjectCategoryId(subject) } : {})}
+            data-custom-word-add
+          />
+          <CustomDockButton
+            label="写真から作る"
+            onClick={() => navigate('customWords', { ...base, view: 'photo', ...(subject ? { category: subjectCategoryId(subject) } : {}) })}
+            data-custom-photo-open
+          />
+          <CustomDockButton
+            label="カテゴリー|を作る"
+            onClick={() => setSheet({ category: null })}
+            disabled={library.categories.length >= CUSTOM_CARD_LIMITS.categories}
+            data-custom-category-add
+          />
+          <CustomDockButton
+            label="ファイル|で編集"
+            aria-label="カードの一覧をファイルで編集（Excel・テキストエディタ）"
+            onClick={() => navigate('customWords', { ...base, view: 'file' })}
+            data-custom-words-file-open
+          />
+        </CustomDockPanel>
+      </CustomDock>
 
       {sheet && (
         <CustomCategorySheet
@@ -240,8 +236,6 @@ function CategoryView({ subject, categoryId, mergedFrom }) {
   const cardSrs = useStore((state) => state.customCardSrs)
   const navigate = useStore((state) => state.navigate)
   const replaceParams = useStore((state) => state.replaceParams)
-  const deleteCustomWord = useStore((state) => state.deleteCustomWord)
-  const deleteCustomCard = useStore((state) => state.deleteCustomCard)
   const deleteCustomEntries = useStore((state) => state.deleteCustomEntries)
   const moveCustomEntries = useStore((state) => state.moveCustomEntries)
   const [sheet, setSheet] = useState(false)
@@ -344,19 +338,9 @@ function CategoryView({ subject, categoryId, mergedFrom }) {
       <ScreenHeader
         title={category.title}
         subtitle={categoryCaption(category)}
-        right={category.kind === 'custom' ? (
-          <IconButton onClick={() => setSheet(true)} aria-label={`カテゴリー「${category.title}」の設定`} data-custom-category-settings={category.id}>
-            <Gear size={22} />
-          </IconButton>
-        ) : null}
       />
       <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" data-return-scroll="custom-words" data-custom-category-view={category.id}>
-        <CustomCategoryBlock
-          group={group}
-          onStudy={startStudy}
-          onCreate={() => navigate('customWords', { ...base, form: { category: category.id } })}
-          onPhoto={() => navigate('customWords', { ...base, view: 'photo', category: category.id })}
-        />
+        <CustomCategoryBlock group={group} onStudy={startStudy} />
 
         {notice && (
           <p className="rounded-2xl bg-emerald-50 px-4 py-3 text-xs font-extrabold leading-relaxed text-emerald-800" role="status" data-custom-edit-notice>
@@ -365,7 +349,7 @@ function CategoryView({ subject, categoryId, mergedFrom }) {
         )}
 
         {total > 0 && (
-          <div className="flex items-stretch gap-2">
+          <div className="flex items-stretch">
             <label className="flex min-w-0 flex-1 items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 shadow-sm">
               <Search size={18} className="shrink-0 text-ink/35" />
               <input
@@ -380,31 +364,12 @@ function CategoryView({ subject, categoryId, mergedFrom }) {
                 data-custom-category-search
               />
             </label>
-            <button
-              type="button"
-              onClick={() => {
-                if (editing) {
-                  finishEditing()
-                  return
-                }
-                setNotice('')
-                setEditing(true)
-              }}
-              aria-pressed={editing}
-              className={cx(
-                'min-h-11 shrink-0 rounded-2xl px-4 text-sm font-extrabold shadow-sm',
-                editing ? 'bg-brand-600 text-white' : 'bg-white text-brand-700',
-              )}
-              data-custom-edit-toggle
-            >
-              {editing ? '終わる' : '編集'}
-            </button>
           </div>
         )}
 
         {editing && (
           <p className="px-1 text-[11px] font-bold leading-relaxed text-ink/50" data-custom-edit-hint>
-            {'カードを押して選び、下の欄で書き換える・別の分類へ移す・1枚に統合する・削除ができます。'}
+            {'カードを押して選び、画面下部の「編集」で書き換える・別の分類へ移す・1枚に統合する・削除ができます。'}
             {'統合できるのは、同じテンプレートのカードどうしです。'}
           </p>
         )}
@@ -422,8 +387,6 @@ function CategoryView({ subject, categoryId, mergedFrom }) {
                 mode={editing ? 'select' : 'list'}
                 selected={selectedVisibleSet.has(entryKey(kind, entry.id))}
                 onToggleSelect={toggleSelect}
-                onEdit={(editKind, target) => navigate('customWords', { ...base, form: { kind: editKind, id: target.id } })}
-                onDelete={(deleteKind, id) => (deleteKind === 'word' ? deleteCustomWord(id) : deleteCustomCard(id))}
                 onOpenWord={(id) => navigate('wordDetail', { id })}
               />
             </li>
@@ -436,8 +399,20 @@ function CategoryView({ subject, categoryId, mergedFrom }) {
         )}
       </div>
 
-      {editing && (
-        <CustomEditBar
+      {/* 作る・写真・選んで編集・カテゴリーの設定と、選んだカードの操作は、画面下部の枠の「編集」の欄にまとめる（2026-12-17）。 */}
+      <CustomDock>
+        <CustomCategoryDock
+          category={category}
+          total={total}
+          editing={editing}
+          onStartEditing={() => {
+            setNotice('')
+            setEditing(true)
+          }}
+          onFinishEditing={finishEditing}
+          onCreate={() => navigate('customWords', { ...base, form: { category: category.id } })}
+          onPhoto={() => navigate('customWords', { ...base, view: 'photo', category: category.id })}
+          onSettings={category.kind === 'custom' ? () => setSheet(true) : null}
           count={selectedVisible.length}
           visibleCount={visibleKeys.length}
           allSelected={allSelected}
@@ -451,7 +426,7 @@ function CategoryView({ subject, categoryId, mergedFrom }) {
           onDelete={deleteSelected}
           confirmDelete={confirmDelete}
         />
-      )}
+      </CustomDock>
 
       {editSheet === 'move' && (
         <MoveEntriesSheet

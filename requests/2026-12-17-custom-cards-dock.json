@@ -1,0 +1,60 @@
+{
+  "id": "2026-12-17-custom-cards-dock",
+  "title": "自作カードの作成・編集・削除などの操作を、ほかの画面と同じように画面下部の枠にまとめる",
+  "asked": [
+    "自作カードの作成、編集、削除等のコントロールを、他と同じように画面下部のコントロールにまとめるようにしなさい。"
+  ],
+  "sessions": [
+    "86d9ce41-bb07-4da9-9785-53e1a235a29e"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "dock-panel-custom",
+      "text": "画面下部の枠に「編集」（自作カードの作成・編集）の欄を足し、自作カードの一覧の2つの見え方（分類の一覧・分類1つのカード）で出す。ほかの欄（一覧・黒塗り・記号）と同じく、画面が欄へ描く（createPortal）",
+      "population": "下部の枠の欄の全組み合わせ（steps・list・mask・marks・custom・speech・mix・book の 2^8 通り）と、自作カードの一覧の2つの見え方",
+      "check": "node --test tests/custom-cards-dock.test.mjs tests/bottom-dock.test.mjs",
+      "status": "done",
+      "progress": "下部の枠の欄の組み合わせ 255通り（2^8-1）すべてで並び・前に出すものを確かめ、自作カードの一覧の2つの見え方（分類の一覧7通り＝全体＋6教科、分類1つのカード7分類）で「編集」の欄が前に出る"
+    },
+    {
+      "id": "controls-moved",
+      "text": "作成・編集・削除などの操作（カードを作る・写真から作る・カテゴリーを作る・ファイルで編集・カテゴリーの設定・選んで編集・全部選ぶ・書き換える・別の分類へ移す・1枚に統合する・削除）は下部の枠だけにあり、本文（分類のまとまり・カードの行・本文の上のボタン）には残らない",
+      "population": "自作カードの一覧の作成・編集・削除の操作 全11種",
+      "check": "node --test tests/custom-cards-dock.test.mjs",
+      "status": "done",
+      "progress": "操作11種すべてが下部の枠だけにあり、本文に0件。分類の一覧7通り・分類1つのカード7分類・その編集中7分類の計21画面で確かめた"
+    },
+    {
+      "id": "screens-work",
+      "text": "自作カードの画面テスト（作る・続けて作る・写真・編集・移す・統合・削除・カテゴリー・ファイル・教科・キーボード・下まで戻る）が下部の枠の操作で通る",
+      "population": "自作カードを開く画面テスト 全ファイル",
+      "check": "node --test tests/custom-cards-screens.test.mjs tests/custom-cards-edit-screens.test.mjs tests/custom-cards-continue.test.mjs tests/custom-cards-photo-screens.test.mjs tests/custom-cards-subjects.test.mjs tests/custom-cards-keyboard.test.mjs tests/custom-cards-edit.test.mjs tests/custom-words.test.mjs",
+      "status": "done",
+      "progress": "自作カードを開く画面テスト8ファイル（ほかに枠の組み合わせ・長文の段・出題バランスのテスト）がすべて通る"
+    },
+    {
+      "id": "ship-tool-merge-base",
+      "text": "公開の道具が、作業ツリーと origin の両方で変わったファイルを重ね直すとき、同じ作業場所（-w）から公開した版だけを元にする。ほかのセッションが公開した版（origin の今の版）を元にして、そのセッションの変更を上書きしない（この依頼の公開で、長文の①準備の固定値と数の台帳を上書きしかけた）",
+      "population": "公開の記録から元の版を選ぶ所（tool-health.mjs の shippedBlobs と ship-from-clone.sh の重ね直し）1か所",
+      "check": "node --test tests/ship-tool-health.test.mjs",
+      "status": "done",
+      "progress": "作業場所ごとに分けて選ぶことを3通り（自分・ほか・記録なし）で確かめ、道具が --work \"$WORK\" を渡すことを確かめた"
+    },
+    {
+      "id": "secrets-audit-buffer",
+      "text": "秘密の検査が git の無視するファイルの一覧を読むとき、受け取り枠（既定1MB）を超えて ENOBUFS で落ちない（一覧が 1,052,605バイトになり、公開の道具が「main が壊れている」と知らせた）",
+      "population": "秘密の検査が git の出力を読む所（tests/public-secrets-audit.test.mjs の git の呼び出し）全部",
+      "check": "node --test tests/public-secrets-audit.test.mjs",
+      "status": "done",
+      "progress": "受け取り枠を512MBにし、一覧が1MBを超えた検証用の clone で5件とも通った"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

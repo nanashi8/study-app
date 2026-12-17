@@ -125,23 +125,25 @@ test('分類のまとまり（教科6つ・作ったカテゴリー）、分類1
   ]
 
   // メニューから開いたホーム：作ったカテゴリーと、カードのある教科6つのまとまり。
+  // 分類ごとの「写真から作る」は、分類を開いた画面下部の「編集」の欄にある（2026-12-17、requests/2026-12-17-custom-cards-dock.json）。
   for (const block of blocks) {
     await ui.open('customWords', {})
-    await page.locator(`[data-custom-category-photo="${block.id}"]`).click()
+    await page.locator(`[data-custom-category-open="${block.id}"]`).click()
+    await page.locator(`[data-study-dock] [data-custom-category-photo="${block.id}"]`).click()
     await waitPhotoView()
     const state = await photoState()
     assert.deepEqual([state.category, state.template], [block.id, block.template], block.id)
   }
   await ui.open('customWords', {})
-  await ui.checkWidth('自作カードのホーム（3つのボタン）')
+  await ui.checkWidth('自作カードのホーム（画面下部の4つのボタン）')
 
   // 教科（社会）のホーム：社会の分類と、社会に表示するカテゴリー。
   await ui.open('customWords', { subject: 'social' })
-  for (const id of ['subject:social', created.id]) assert.equal(await page.locator(`[data-custom-category-photo="${id}"]`).count(), 1, id)
+  for (const id of ['subject:social', created.id]) assert.equal(await page.locator(`[data-custom-category-open="${id}"]`).count(), 1, id)
 
   // 分類1つの画面。
   await ui.open('customWords', { category: created.id })
-  await page.locator(`[data-custom-category-view] [data-custom-category-photo="${created.id}"]`).click()
+  await page.locator(`[data-study-dock] [data-custom-category-photo="${created.id}"]`).click()
   await waitPhotoView()
   assert.deepEqual((await photoState()).category, created.id)
 

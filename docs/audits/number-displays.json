@@ -46,8 +46,8 @@
   }
  ],
  "counts": {
-  "record": 132,
-  "data-count": 388,
+  "record": 136,
+  "data-count": 389,
   "session-position": 205,
   "result": 153,
   "selection": 44,
@@ -185,25 +185,41 @@
    "text": "{count}冊"
   },
   {
-   "id": "88643a6888f9",
+   "id": "0807faa554e5",
    "file": "src/components/CustomCardEdit.jsx",
-   "line": 38,
-   "kind": "data-count",
+   "line": 118,
+   "kind": "record",
    "verdict": "ok",
-   "text": "{count ? `${count}枚を選んでいます` : 'カードを押して選んでください'}"
+   "text": "<CustomDockPanel status={`${category.title}・${total}枚`}>"
   },
   {
-   "id": "de8f1d9db8fe",
+   "id": "26b47cad04f7",
    "file": "src/components/CustomCardEdit.jsx",
-   "line": 61,
+   "line": 134,
+   "kind": "record",
+   "verdict": "ok",
+   "text": "status={count ? `${count}枚を選んでいます` : 'カードを押して選んでください'}"
+  },
+  {
+   "id": "e69990048988",
+   "file": "src/components/CustomCardEdit.jsx",
+   "line": 135,
+   "kind": "record",
+   "verdict": "ok",
+   "text": "statusData={{ 'data-custom-edit-count': count }}"
+  },
+  {
+   "id": "1b0701a88025",
+   "file": "src/components/CustomCardEdit.jsx",
+   "line": 148,
    "kind": "selection",
    "verdict": "ok",
-   "text": "{confirmDelete ? `${count}枚を本当に消す` : '削除'}"
+   "text": "label={confirmDelete ? `${count}枚を|本当に消す` : '削除'}"
   },
   {
    "id": "1c3f951c6073",
    "file": "src/components/CustomCardEdit.jsx",
-   "line": 106,
+   "line": 195,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`${count}枚を移す`}"
@@ -211,7 +227,7 @@
   {
    "id": "bff05c86bc39",
    "file": "src/components/CustomCardEdit.jsx",
-   "line": 112,
+   "line": 201,
    "kind": "list-count",
    "verdict": "ok",
    "text": "{`選んだ${count}枚を、ほかの教科かカテゴリーへ移します。暗記・テストの記録と単語帳はそのまま残ります。`}"
@@ -219,7 +235,7 @@
   {
    "id": "03058e10becf",
    "file": "src/components/CustomCardEdit.jsx",
-   "line": 201,
+   "line": 290,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`${items.length}枚を1枚に統合する`}"
@@ -227,7 +243,7 @@
   {
    "id": "1660db477207",
    "file": "src/components/CustomCardEdit.jsx",
-   "line": 258,
+   "line": 347,
    "kind": "list-count",
    "verdict": "ok",
    "text": "{`${item.label}が${item.limit}字を超えるので、超えた${item.length - item.limit}字は入りません。`}"
@@ -235,7 +251,7 @@
   {
    "id": "ec7680bc7ef4",
    "file": "src/components/CustomCardEdit.jsx",
-   "line": 265,
+   "line": 354,
    "kind": "list-count",
    "verdict": "ok",
    "text": "<li>{`ほかの${items.length - 1}枚は消えます。`}</li>"
@@ -275,7 +291,7 @@
   {
    "id": "e7ddae4d80ba",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 228,
+   "line": 208,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"text-xs font-extrabold tabular-nums text-ink/45\">{`${count}${unit}`}</span>"
@@ -283,7 +299,7 @@
   {
    "id": "4ee4b145a788",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 276,
+   "line": 256,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"shrink-0 text-xs font-extrabold tabular-nums text-ink/45\">{`${total}枚`}</span>"
@@ -291,7 +307,7 @@
   {
    "id": "f007677b759f",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 300,
+   "line": 269,
    "kind": "list-count",
    "verdict": "ok",
    "text": "count={words.length}"
@@ -299,15 +315,23 @@
   {
    "id": "cc84e6e3bbf6",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 313,
+   "line": 282,
    "kind": "list-count",
    "verdict": "ok",
    "text": "count={cards.length}"
   },
   {
+   "id": "299e000fcc7e",
+   "file": "src/components/CustomCardItems.jsx",
+   "line": 303,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "{total === 0 ? 'カードを作る・設定を開く' : 'カードを見る・作る・編集'}"
+  },
+  {
    "id": "4bb89a03a2ef",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 492,
+   "line": 441,
    "kind": "selection",
    "verdict": "ok",
    "text": "{`中のカード${cardCount}枚を「${mergeTargetTitle}」へ移して、このカテゴリーを消します。`}"
@@ -315,7 +339,7 @@
   {
    "id": "1ee30ffef963",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 521,
+   "line": 470,
    "kind": "selection",
    "verdict": "ok",
    "text": "? cardCount ? `中のカード${cardCount}枚も消えます。本当に消す` : '本当に消す'"
@@ -1945,7 +1969,7 @@
   {
    "id": "72dddfd84b97",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 132,
+   "line": 133,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{state.count ? `${state.index + 1}/${state.count}` : '—'}"
@@ -1953,7 +1977,7 @@
   {
    "id": "f5b406439162",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 140,
+   "line": 141,
    "kind": "result",
    "verdict": "ok",
    "text": "value={state.rate}"
@@ -1961,7 +1985,7 @@
   {
    "id": "52603b874d8c",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 146,
+   "line": 147,
    "kind": "result",
    "verdict": "ok",
    "text": "<option key={rate} value={rate}>{rate.toFixed(1)}倍</option>"
@@ -4143,9 +4167,17 @@
    "text": "total={deck.length}"
   },
   {
+   "id": "5808f5436f82",
+   "file": "src/screens/CustomWords.jsx",
+   "line": 151,
+   "kind": "record",
+   "verdict": "ok",
+   "text": "<CustomDockPanel status={`${scopeTitle(subject, '自作カード')}・${totalCards}枚・${groups.length}分類`}>"
+  },
+  {
    "id": "05a233e43f3a",
    "file": "src/screens/CustomWords.jsx",
-   "line": 196,
+   "line": 192,
    "kind": "selection",
    "verdict": "ok",
    "text": "`「${sheet.category.title}」のカード${result.movedCount}枚を「${categoryTitle(useStore.getState().customCategories, result.category)}」へまとめました。`,"
@@ -4153,7 +4185,7 @@
   {
    "id": "809588ab2ca7",
    "file": "src/screens/CustomWords.jsx",
-   "line": 258,
+   "line": 252,
    "kind": "data-count",
    "verdict": "ok",
    "text": "mergedFrom?.title ? `「${mergedFrom.title}」のカード${mergedFrom.count ?? 0}枚を、ここへまとめました。` : ''"
@@ -4161,7 +4193,7 @@
   {
    "id": "25f2e137c00b",
    "file": "src/screens/CustomWords.jsx",
-   "line": 325,
+   "line": 319,
    "kind": "selection",
    "verdict": "ok",
    "text": "setNotice(`${result.movedCount}枚を「${categoryTitle(useStore.getState().customCategories, target)}」へ移しました。`)"
@@ -4169,7 +4201,7 @@
   {
    "id": "3a276962b7a5",
    "file": "src/screens/CustomWords.jsx",
-   "line": 334,
+   "line": 328,
    "kind": "selection",
    "verdict": "ok",
    "text": "setNotice(`${result.deletedCount}枚を消しました。`)"
@@ -4177,7 +4209,7 @@
   {
    "id": "efe40ea10688",
    "file": "src/screens/CustomWords.jsx",
-   "line": 433,
+   "line": 396,
    "kind": "list-count",
    "verdict": "ok",
    "text": "<LoadMoreButton size=\"sm\" count={shownCount} onMore={() => setShownCount((count) => count + ENTRY_PAGE_SIZE)} data-custom-entry-more>"
@@ -4185,15 +4217,23 @@
   {
    "id": "f8275c3f9dec",
    "file": "src/screens/CustomWords.jsx",
-   "line": 434,
+   "line": 397,
    "kind": "list-count",
    "verdict": "ok",
    "text": "{`さらに${Math.min(ENTRY_PAGE_SIZE, entries.length - shownCount)}枚を表示（${shownCount}/${entries.length}枚）`}"
   },
   {
+   "id": "f6f8a214ccec",
+   "file": "src/screens/CustomWords.jsx",
+   "line": 406,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "total={total}"
+  },
+  {
    "id": "8a5e0d5cbb24",
    "file": "src/screens/CustomWords.jsx",
-   "line": 441,
+   "line": 416,
    "kind": "selection",
    "verdict": "ok",
    "text": "count={selectedVisible.length}"
@@ -4201,7 +4241,7 @@
   {
    "id": "8a5e0d5cbb24-1",
    "file": "src/screens/CustomWords.jsx",
-   "line": 459,
+   "line": 434,
    "kind": "selection",
    "verdict": "ok",
    "text": "count={selectedVisible.length}"
@@ -4209,7 +4249,7 @@
   {
    "id": "2e069f090bfe",
    "file": "src/screens/CustomWords.jsx",
-   "line": 471,
+   "line": 446,
    "kind": "data-count",
    "verdict": "ok",
    "text": "setNotice(`${count}枚を「${title}」の1枚に統合しました。`)"
@@ -4217,7 +4257,7 @@
   {
    "id": "f4d25c918136",
    "file": "src/screens/CustomWords.jsx",
-   "line": 612,
+   "line": 587,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `「${saved.title}」を登録しました（${categoryTitle(library.categories, saved.category)}：${savedTotal}枚）。続けて次のカードを入れられます。`"
@@ -4225,7 +4265,7 @@
   {
    "id": "58c9e9cdf0f3",
    "file": "src/screens/CustomWords.jsx",
-   "line": 764,
+   "line": 739,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `${result.addedCount}枚のカードに入れ替えました。`"
@@ -4233,7 +4273,7 @@
   {
    "id": "4857e97c3d47",
    "file": "src/screens/CustomWords.jsx",
-   "line": 765,
+   "line": 740,
    "kind": "selection",
    "verdict": "ok",
    "text": "+ (result.skippedCount ? `${result.skippedCount}枚は上限を超えるため入りませんでした。` : '')"
@@ -4241,7 +4281,7 @@
   {
    "id": "e1f6c162c05d",
    "file": "src/screens/CustomWords.jsx",
-   "line": 766,
+   "line": 741,
    "kind": "selection",
    "verdict": "ok",
    "text": ": `${result.addedCount}枚を足し、${result.updatedCount}枚を書き換えました。`"
@@ -4249,7 +4289,7 @@
   {
    "id": "0e14a4f08454",
    "file": "src/screens/CustomWords.jsx",
-   "line": 767,
+   "line": 742,
    "kind": "selection",
    "verdict": "ok",
    "text": "+ (result.replacedCount ? `テンプレートが変わった${result.replacedCount}枚を置き換えました。` : '')"
@@ -4257,7 +4297,7 @@
   {
    "id": "c97c97bbb9c8",
    "file": "src/screens/CustomWords.jsx",
-   "line": 768,
+   "line": 743,
    "kind": "selection",
    "verdict": "ok",
    "text": "+ (result.categoryCount ? `カテゴリーを${result.categoryCount}個作りました。` : '')"
@@ -4265,7 +4305,7 @@
   {
    "id": "f02c010441b2",
    "file": "src/screens/CustomWords.jsx",
-   "line": 769,
+   "line": 744,
    "kind": "selection",
    "verdict": "ok",
    "text": "+ (result.skippedCount ? `${result.skippedCount}枚は上限を超えるため見送りました。` : ''),"
@@ -4273,7 +4313,7 @@
   {
    "id": "83d77f222ae8",
    "file": "src/screens/CustomWords.jsx",
-   "line": 899,
+   "line": 874,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{pending.kind === 'table' && pending.rowCount ? `（表は${pending.rowCount}行）` : ''}"
@@ -4281,7 +4321,7 @@
   {
    "id": "1fd7f213cc1f",
    "file": "src/screens/CustomWords.jsx",
-   "line": 918,
+   "line": 893,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"text-xs font-extrabold text-rose-700\">{`読めなかった行（${pending.errors.length}行）`}</p>"
@@ -4289,7 +4329,7 @@
   {
    "id": "1545d2b113fc",
    "file": "src/screens/CustomWords.jsx",
-   "line": 924,
+   "line": 899,
    "kind": "list-count",
    "verdict": "ok",
    "text": "<li className=\"text-[11px] font-bold leading-relaxed text-rose-800\">{`ほか${pending.errors.length - 20}行`}</li>"
@@ -4297,7 +4337,7 @@
   {
    "id": "4266264f9522",
    "file": "src/screens/CustomWords.jsx",
-   "line": 931,
+   "line": 906,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"text-xs font-extrabold text-amber-800\">{`読み込みで変えた・読まなかった所（${pending.warnings.length}件）`}</p>"
@@ -4305,7 +4345,7 @@
   {
    "id": "582c5ca811c6",
    "file": "src/screens/CustomWords.jsx",
-   "line": 937,
+   "line": 912,
    "kind": "list-count",
    "verdict": "ok",
    "text": "<li className=\"text-[11px] font-bold leading-relaxed text-amber-900\">{`ほか${pending.warnings.length - 20}件`}</li>"

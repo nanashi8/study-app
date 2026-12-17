@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useStore } from '../store/useStore.js'
 import { Sheet } from './Sheet.jsx'
 import { Button, cx } from './ui.jsx'
 import { CustomEntryCard } from './CustomCardItems.jsx'
 import { NEW_CATEGORY_OPTION } from './CustomCardForm.jsx'
+import { useStudyDock } from './WordBookSlot.jsx'
+import { registerCustomEdit } from '../lib/studyDock.js'
 import {
   CUSTOM_CARD_LIMITS,
   SUBJECT_CATEGORIES,
@@ -18,7 +21,7 @@ import {
   mergeWordsPreview,
 } from '../lib/customCardsEdit.js'
 
-// 自作カードの編集（カードの一覧で「編集」を押したとき）：選んだカードの操作の欄と、移動・統合のシート。
+// 自作カードの作成・編集：画面下部の枠の「編集」の欄（作る・選んだカードの操作）と、移動・統合のシート。
 // 計算は lib/customCardsEdit.js、保存はストアの moveCustomEntries・mergeCustomEntries・deleteCustomEntries。
 
 const selectClass = 'mt-1 h-11 w-full rounded-lg border border-slate-300 bg-white px-2 text-sm font-bold text-ink outline-none focus:border-brand-500'
@@ -27,41 +30,127 @@ const inputClass = 'mt-1 h-11 w-full rounded-lg border border-slate-300 bg-white
 const entryTitle = (item) => (item.kind === 'word' ? item.entry.word : item.entry.front)
 
 /**
- * 編集のときの下の欄：選んでいる枚数、全部選ぶ、書き換える（1枚）・別の分類へ移す・1枚に統合する（2枚以上）・削除。
+ * 画面下部の枠の「編集」の欄。自作カードの一覧（分類の一覧・分類1つのカード）が、作成・編集・削除の操作をここへ描く（2026-12-17）。
+ * ほかの欄と同じく、見出し1行（いまの状態と小さな操作）＋操作1行（4つまでのボタン）に収める。
+ * 枠のないサーバー描画（テスト）では、その場に描く。
+ */
+export function CustomDock({ children }) {
+  const dock = useStudyDock()
+  useLayoutEffect(() => registerCustomEdit(), [])
+  if (dock.customEditSlot) return createPortal(children, dock.customEditSlot)
+  return typeof window === 'undefined' ? <div className="shrink-0 border-t border-brand-100">{children}</div> : null
+}
+
+/** 「編集」の欄の中身：status は見出し行の文、tools は見出し行の右の小さなボタン、children は操作1行のボタン。 */
+export function CustomDockPanel({ status, statusData = {}, tools = null, children }) {
+  return (
+    <section aria-label="自作カードの作成・編集" className="px-2 py-1" data-custom-dock>
+      <div className="mb-1 flex h-8 min-w-0 items-center gap-1">
+        <p className="min-w-0 flex-1 truncate text-[11px] font-extrabold leading-tight text-ink" {...statusData}>{status}</p>
+        {tools}
+      </div>
+      <div className="grid grid-cols-4 gap-0.5" data-custom-dock-actions>
+        {children}
+      </div>
+    </section>
+  )
+}
+
+/**
+ * 「編集」の欄の操作1行のボタン。名前は2行まで折り返して、押せる高さ（44px）に収める。
+ * 名前の「|」の所でだけ折り返す（「カテゴリーを作|る」のように語の途中で切らない）。
+ */
+export function CustomDockButton({ label, onClick, disabled = false, tone = 'plain', ...rest }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className={cx(
+        'flex min-h-11 min-w-0 items-center justify-center rounded-lg px-0.5 text-center text-[10px] font-extrabold leading-tight transition-colors [word-break:keep-all]',
+        tone === 'primary' && 'bg-brand-600 text-white active:bg-brand-700',
+        tone === 'plain' && 'bg-slate-100 text-ink/70 active:bg-slate-200',
+        tone === 'danger' && 'bg-rose-600 text-white active:bg-rose-700',
+        'disabled:cursor-not-allowed disabled:opacity-35',
+      )}
+      {...rest}
+    >
+      <span>
+        {String(label).split('|').map((part, index) => (
+          <span key={index}>{index > 0 && <wbr />}{part}</span>
+        ))}
+      </span>
+    </button>
+  )
+}
+
+/** 「編集」の欄の見出し行の小さなボタン（全部選ぶ・終わる）。 */
+export function CustomDockTool({ label, onClick, disabled = false, pressed, ...rest }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-pressed={pressed}
+      className={cx(
+        'h-7 shrink-0 rounded-lg px-2 text-[10px] font-extrabold transition-colors disabled:text-ink/30',
+        pressed ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-700 active:bg-brand-100',
+      )}
+      {...rest}
+    >
+      {label}
+    </button>
+  )
+}
+
+/**
+ * 分類1つのカードの「編集」の欄。
+ * ふだんは カードを作る・写真から作る・選んで編集・カテゴリーの設定（自分のカテゴリーだけ）。
+ * 「選んで編集」を押すと、選んでいる枚数・全部選ぶ・終わると、書き換える（1枚）・移す・統合（2枚以上）・削除に変わる。
  * 削除は1回目で確かめの文に変わり、2回目で消す。
  */
-export function CustomEditBar({ count, visibleCount, allSelected, onToggleAll, onEdit, onMove, onMerge, onDelete, confirmDelete }) {
+export function CustomCategoryDock({
+  category, total, editing, onStartEditing, onFinishEditing, onCreate, onPhoto, onSettings,
+  count, visibleCount, allSelected, onToggleAll, onEdit, onMove, onMerge, onDelete, confirmDelete,
+}) {
+  if (!editing) {
+    return (
+      <CustomDockPanel status={`${category.title}・${total}枚`}>
+        <CustomDockButton tone="primary" label="カードを作る" onClick={onCreate} data-custom-category-create={category.id} />
+        <CustomDockButton label="写真から作る" onClick={onPhoto} data-custom-category-photo={category.id} />
+        <CustomDockButton label="選んで編集" disabled={!total} onClick={onStartEditing} aria-pressed={false} data-custom-edit-toggle />
+        <CustomDockButton
+          label="カテゴリー|設定"
+          disabled={!onSettings}
+          onClick={onSettings ?? undefined}
+          aria-label={onSettings ? `カテゴリー「${category.title}」の設定` : '教科の分類は設定を変えられません'}
+          data-custom-category-settings={category.id}
+        />
+      </CustomDockPanel>
+    )
+  }
   return (
-    <div className="shrink-0 space-y-2 border-t border-slate-200 bg-white/95 p-3 backdrop-blur" data-custom-edit-bar>
-      <div className="flex items-center justify-between gap-2">
-        <p className="min-w-0 text-sm font-extrabold text-ink" data-custom-edit-count={count}>
-          {count ? `${count}枚を選んでいます` : 'カードを押して選んでください'}
-        </p>
-        <button
-          type="button"
-          onClick={onToggleAll}
-          disabled={!visibleCount}
-          className="min-h-10 shrink-0 rounded-lg px-2 text-xs font-extrabold text-brand-700 active:bg-brand-50 disabled:text-ink/30"
-          data-custom-edit-all
-        >
-          {allSelected ? '選ぶのをやめる' : '全部選ぶ'}
-        </button>
-      </div>
-      <div className="grid grid-cols-2 gap-2">
-        <Button size="sm" variant="secondary" disabled={count !== 1} onClick={onEdit} data-custom-edit-action="edit">
-          書き換える
-        </Button>
-        <Button size="sm" variant="secondary" disabled={count < 1} onClick={onMove} data-custom-edit-action="move">
-          別の分類へ移す
-        </Button>
-        <Button size="sm" variant="secondary" disabled={count < 2} onClick={onMerge} data-custom-edit-action="merge">
-          1枚に統合する
-        </Button>
-        <Button size="sm" variant={confirmDelete ? 'danger' : 'secondary'} disabled={count < 1} onClick={onDelete} data-custom-edit-action="delete">
-          {confirmDelete ? `${count}枚を本当に消す` : '削除'}
-        </Button>
-      </div>
-    </div>
+    <CustomDockPanel
+      status={count ? `${count}枚を選んでいます` : 'カードを押して選んでください'}
+      statusData={{ 'data-custom-edit-count': count }}
+      tools={(
+        <>
+          <CustomDockTool label={allSelected ? '選ぶのをやめる' : '全部選ぶ'} onClick={onToggleAll} disabled={!visibleCount} data-custom-edit-all />
+          <CustomDockTool label="終わる" pressed onClick={onFinishEditing} data-custom-edit-toggle />
+        </>
+      )}
+    >
+      <CustomDockButton label="書き換える" disabled={count !== 1} onClick={onEdit} data-custom-edit-action="edit" />
+      <CustomDockButton label="別の分類へ|移す" disabled={count < 1} onClick={onMove} data-custom-edit-action="move" />
+      <CustomDockButton label="1枚に|統合する" disabled={count < 2} onClick={onMerge} data-custom-edit-action="merge" />
+      <CustomDockButton
+        tone={confirmDelete ? 'danger' : 'plain'}
+        label={confirmDelete ? `${count}枚を|本当に消す` : '削除'}
+        disabled={count < 1}
+        onClick={onDelete}
+        data-custom-edit-action="delete"
+      />
+    </CustomDockPanel>
   )
 }
 

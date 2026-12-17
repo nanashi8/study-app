@@ -192,8 +192,15 @@ test('重ねてぶつかったら、この機械が前に公開した版を元�
   recordRun({ kind: 'success', reason: '公開まで通った', shipped: { 'a.txt': 'blob-new', 'b.txt': 'blob-b' }, at: 3 }, runs)
   assert.deepEqual(shippedBlobs('a.txt', runs), ['blob-new', 'blob-old'])
   assert.deepEqual(shippedBlobs('c.txt', runs), [])
+  // 元にするのは同じ作業場所（-w）から公開した版だけ。ほかのセッションが公開した版（origin の今の版）を元にすると、
+  // 3方向の重ねが「手元の版で上書き」になり、そのセッションの変更を消す（2026-12-17、requests/2026-12-17-custom-cards-dock.json）。
+  recordRun({ kind: 'success', reason: '公開まで通った', work: '/w/mine', shipped: { 'd.txt': 'blob-mine' }, at: 4 }, runs)
+  recordRun({ kind: 'success', reason: '公開まで通った', work: '/w/other', shipped: { 'd.txt': 'blob-other' }, at: 5 }, runs)
+  assert.deepEqual(shippedBlobs('d.txt', runs), ['blob-other', 'blob-mine'])
+  assert.deepEqual(shippedBlobs('d.txt', runs, { work: '/w/mine' }), ['blob-mine'])
+  assert.deepEqual(shippedBlobs('d.txt', runs, { work: '/w/none' }), [])
   const source = readFileSync('scripts/ship-from-clone.sh', 'utf8')
-  assert.match(source, /if ! git merge-file -q "\$merged" "\$best" "\$file"; then[\s\S]*tool-health\.mjs" --shipped "\$file"[\s\S]*git merge-file -q "\$merged" "\$best" "\$file"; then retried=1; break 2; fi[\s\S]*fail "\$file は作業ツリーと origin の両方で同じ所が変わっていて重ならない/)
+  assert.match(source, /if ! git merge-file -q "\$merged" "\$best" "\$file"; then[\s\S]*tool-health\.mjs" --shipped "\$file" --work "\$WORK"[\s\S]*git merge-file -q "\$merged" "\$best" "\$file"; then retried=1; break 2; fi[\s\S]*fail "\$file は作業ツリーと origin の両方で同じ所が変わっていて重ならない/)
   assert.match(source, /record success "公開まで通った" "\{\\"sha\\":\\"\$SHA\\",\\"attempts\\":\$attempt,\\"shipped\\":\$shipped\}"/)
 })
 

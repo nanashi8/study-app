@@ -61,8 +61,11 @@ const GIT_ENV = {
   GIT_COMMITTER_NAME: 'test',
   GIT_COMMITTER_EMAIL: 'test@example.com',
 }
+// 受け取り枠は広くとる。既定の1MBでは、git が無視するファイルの一覧（node_modules の中の画面テストごとの vite の控え）が
+// 1,052,605バイトになって ENOBUFS で落ちた（2026-12-17、requests/2026-12-17-custom-cards-dock.json）。
 const git = (dir, ...args) => execFileSync('git', ['-C', dir, '-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false', ...args], {
   encoding: 'utf8',
+  maxBuffer: 512 * 1024 * 1024,
   env: GIT_ENV,
   stdio: ['ignore', 'pipe', 'pipe'],
 })
