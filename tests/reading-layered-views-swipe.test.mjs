@@ -66,6 +66,66 @@ async function swipe(page, cdp, dx) {
 
 const currentView = (page) => page.locator('[data-reading-steps]').first().getAttribute('data-reading-steps')
 
+// 開いている下線の下の意味を全部測る（requests/2026-12-17-reading-gloss-gap.json）。
+// gap：下線の下端から意味の文字の上端まで。1語でも熟語・働きのまとまりでも同じ（差 1px 未満）。
+// center：意味の真ん中と、その下線（熟語は最後の行の下線）の真ん中の差。arc：曲線の下端が意味の文字の上端より上か。
+// spread：同じ行の下線の高さの差（1語と熟語の語で同じ高さに引く）。line：熟語の SVG の下線が、語の枠の下線の場所の真ん中に引かれているか。
+async function glossGeometry(page) {
+  return page.evaluate(() => {
+    const textTop = (node) => {
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      return range.getBoundingClientRect()
+    }
+    const glosses = []
+    for (const gloss of document.querySelectorAll('[data-reading-swipe-region] [data-reading-word-gloss]')) {
+      const text = textTop(gloss)
+      const group = gloss.closest('[data-reading-phrase-group]')
+      let under
+      let middle
+      let arcBottom = -Infinity
+      let line = 0
+      if (group) {
+        const boxes = [...group.querySelectorAll('[data-reading-phrase-word] [data-reading-word-underline]')].map((node) => node.getBoundingClientRect())
+        under = Math.max(...boxes.map((box) => box.bottom))
+        const last = boxes.filter((box) => Math.abs(box.bottom - under) < 4)
+        middle = (Math.min(...last.map((box) => box.left)) + Math.max(...last.map((box) => box.right))) / 2
+        const arc = group.querySelector('[data-reading-phrase-arc]')
+        if (arc.getAttribute('d')) arcBottom = arc.getBoundingClientRect().bottom + Number(arc.getAttribute('stroke-width')) / 2
+        line = group.querySelector('[data-reading-phrase-underline]').getBoundingClientRect().bottom - (under - 1.5)
+      } else {
+        const box = gloss.previousElementSibling.getBoundingClientRect()
+        under = box.bottom
+        middle = (box.left + box.right) / 2
+      }
+      glosses.push({
+        text: gloss.textContent.trim(),
+        phrase: Boolean(group),
+        gap: text.top - under,
+        center: (text.left + text.right) / 2 - middle,
+        arc: text.top - arcBottom,
+        line,
+      })
+    }
+    const rows = new Map()
+    for (const node of document.querySelectorAll('[data-reading-swipe-region] [data-reading-word-underline]')) {
+      const box = node.getBoundingClientRect()
+      const key = Math.round(box.top / 8)
+      rows.set(key, [...(rows.get(key) ?? []), box.bottom])
+    }
+    const spread = Math.max(0, ...[...rows.values()].map((list) => Math.max(...list) - Math.min(...list)))
+    return { glosses, spread }
+  })
+}
+
+// 測った意味が、1語の意味と同じ距離・真ん中・曲線にかからない・同じ行の下線が同じ高さか。
+function assertGlossGeometry({ glosses, spread }, gap, where) {
+  assert.ok(glosses.length > 0, `${where}：開いた意味がない`)
+  const off = glosses.filter((item) => Math.abs(item.gap - gap) >= 1 || Math.abs(item.center) >= 1 || item.arc < 0 || Math.abs(item.line) >= 0.6)
+  assert.deepEqual(off.map((item) => `${item.text}（${item.phrase ? 'まとまり' : '1語'}）距離${item.gap.toFixed(1)} 真ん中${item.center.toFixed(1)} 曲線${item.arc.toFixed(1)} 線${item.line.toFixed(1)}`), [], `${where}：1語の距離 ${gap.toFixed(1)}`)
+  assert.ok(spread < 1, `${where}：同じ行の下線の高さの差 ${spread}`)
+}
+
 test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と移り、逆へ払うと②へ戻る', { timeout: 240_000 }, async () => {
   const { vite, browser, base } = await openDevBrowser()
   try {
@@ -99,6 +159,7 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     await page.waitForSelector('.study-app-content', { timeout: 60_000 })
     await page.waitForTimeout(1500)
 
+    const screenGeometry = []
     for (const { name, screen, params } of SCREENS) {
       await page.evaluate(async ([to, args]) => {
         const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
@@ -140,6 +201,8 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
       const spokenBefore = (await spoken(page)).length
       await first.click()
       assert.equal(await page.locator('[data-reading-word-gloss]').count(), 2, `${name}：もう一度押しても意味は消えない`)
+      // 画面ごとの下線と意味の位置は、1語の距離が分かったあと（受験長文の carry out）でまとめて比べる（requests/2026-12-17-reading-gloss-gap.json）。
+      screenGeometry.push([name, await glossGeometry(page)])
       await page.waitForFunction((count) => window.__spoken.length > count, spokenBefore, { timeout: 5_000 })
       assert.equal(await first.getAttribute('aria-expanded'), 'true', `${name}：もう一度押しても開いたまま`)
       await page.waitForSelector('[data-reading-word-card]', { timeout: 5_000 })
@@ -208,6 +271,14 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.match(await underline.getAttribute('d'), /^M[\d.]+,[\d.]+ L[\d.]+,[\d.]+ M[\d.]+,[\d.]+ L[\d.]+,[\d.]+$/)
     assert.match(await arc.getAttribute('d'), /^M[\d.]+,[\d.]+ Q[\d.]+,[\d.]+ [\d.]+,[\d.]+$/)
     assert.ok(Number(await arc.getAttribute('stroke-width')) < Number(await underline.getAttribute('stroke-width')), '曲線は下線より細い')
+    // 下線から意味までの距離は、1語と熟語で同じ（requests/2026-12-17-reading-gloss-gap.json。前は熟語だけ 13px 遠かった）。
+    const carryGeometry = await glossGeometry(page)
+    const singles = carryGeometry.glosses.filter((item) => !item.phrase)
+    assert.ok(singles.length > 0 && carryGeometry.glosses.some((item) => item.phrase), '1語と熟語の意味が両方ある')
+    const singleGap = singles[0].gap
+    assertGlossGeometry(carryGeometry, singleGap, '受験長文 carry out')
+    for (const [name, geometry] of screenGeometry) assertGlossGeometry(geometry, singleGap, `${name}の1文目`)
+    assert.equal(screenGeometry.length, SCREENS.length)
     // 熟語のほかの語（carry）を押しても、まとまりは閉じない（requests/2026-12-16-reading-words-retap-speech.json）。
     await group.locator('[data-reading-word]', { hasText: /^carry$/ }).click()
     assert.equal(await group.count(), 1)
@@ -233,6 +304,7 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.equal((await gapGroup.locator('[data-reading-phrase-gloss]').textContent()).trim(), '風邪をひいている')
     assert.match(await gapGroup.locator('[data-reading-phrase-arc]').getAttribute('d'), /^M[\d.]+,[\d.]+ Q/)
     assert.ok(Number(await gapGroup.locator('[data-reading-phrase-arc]').getAttribute('stroke-width')) < Number(await gapGroup.locator('[data-reading-phrase-underline]').getAttribute('stroke-width')))
+    assertGlossGeometry(await glossGeometry(page), singleGap, '基礎長文 have a cold（間に語が入る熟語）')
 
     // For a long time（br2_renewable_energy の1文目）は、For・a・long・time の4語に下線を引き、曲線で1つにつなぐ
     // （requests/2026-12-15-phrase-arc-article-gap.json。全件は tests/reading-phrase-arc-article-gap.test.mjs）。
@@ -266,6 +338,7 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.match(await page.locator('[data-reading-infinitive-sentence]').textContent(), /この文では：この問題に対応するために/)
     assert.equal(await page.locator('[data-reading-word-meaning]').count(), 0)
     await page.waitForFunction(() => window.__spoken.at(-1) === 'To deal with', null, { timeout: 5_000 })
+    assertGlossGeometry(await glossGeometry(page), singleGap, '基礎長文 For a long time・To deal with（不定詞のまとまり）')
 
     // 文法の働きの印（requests/2026-12-15-aux-role-labels.json）：完了の have は本動詞（shown）まで曲線でつなぎ「現完 示された」、
     // 関係代名詞は印だけ（関代）。全件は tests/reading-role-labels.test.mjs。
@@ -309,6 +382,7 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.deepEqual((await notGroup.locator('[data-reading-phrase-word]').allTextContents()).map((text) => text.trim()), ['are', 'not', 'separated'])
     assert.match((await notGroup.locator('[data-reading-word-gloss]').textContent()).trim(), /^否受 /)
     await page.waitForFunction(() => window.__spoken.at(-1) === 'are not separated', null, { timeout: 5_000 })
+    assertGlossGeometry(await glossGeometry(page), singleGap, '受験長文 働きの印のまとまり')
 
     // 間の語が多くて1行に収まらない熟語（not only … but also）は、まとまりの中で折り返し、段落の外へはみ出さない
     // （requests/2026-12-15-phrase-arc-thinner.json）。折り返しでは曲線を行の端へのばして次の行へ続ける。
@@ -332,6 +406,7 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     assert.deepEqual(fit, { inside: true, page: true })
     // 1行目から2行目へ続くので、曲線は行の端へのばす1本と次の行の1本を含む（3本以上）。
     assert.ok((await longGroup.locator('[data-reading-phrase-arc]').getAttribute('d')).split('M').length - 1 >= 3)
+    assertGlossGeometry(await glossGeometry(page), singleGap, '基礎長文 not only … but also（行を折り返す熟語）')
   } finally {
     await browser.close()
     await vite.close()

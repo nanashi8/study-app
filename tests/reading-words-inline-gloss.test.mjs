@@ -42,7 +42,8 @@ test('②の段の語の並びは2通りとも、開いた語の意味を受け�
   // 英作文の印つきの英文も、印の中と外の語の並びへ glossFor を渡す。
   assert.match(source, /<TapWords key=\{key\} [^>]*glossFor=\{glossFor\}/)
   // 語の真下に意味（5語を含む英文の単語確認と同じ縦の並び）。開いた語は aria-expanded。
-  assert.match(source, /single && 'inline-flex [^']*flex-col/)
+  // 熟語の語も1語と同じ縦の枠にし、下線から意味までの距離を1語とそろえる（requests/2026-12-17-reading-gloss-gap.json）。
+  assert.match(source, /entry && 'inline-flex [^']*flex-col/)
   assert.match(source, /data-reading-word-gloss/)
   assert.match(source, /aria-expanded=\{glossFor \? Boolean\(entry\) : undefined\}/)
   // 開いた語をもう一度押しても閉じない（2026-12-16 利用者：非表示する必要はない。requests/2026-12-16-reading-words-retap-speech.json）。

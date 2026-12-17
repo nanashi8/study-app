@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-17T00:45:50.718Z",
+  "auditedAt": "2026-12-17T01:00:02.890Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "2f8d18725d3fbbb2b87a92756b05d8c5bd3411cc8493bd3f2e9f292795745685",
+    "sha256": "f5af9ddd889bc2ad8795ccd9475794c1908ab217d984df30b73adaeb953a1bf9",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -487,6 +487,7 @@
       "tests/reading-content-audit.test.mjs",
       "tests/reading-context-gloss.test.mjs",
       "tests/reading-entry-title.test.mjs",
+      "tests/reading-gloss-gap.test.mjs",
       "tests/reading-infinitive-usage.test.mjs",
       "tests/reading-instant-check.test.mjs",
       "tests/reading-interleaved-translation.test.mjs",
