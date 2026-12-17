@@ -358,7 +358,8 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
   swipe.current = { next, previous }
 
   // 解説の中の語のリンクや辞書を開くときは、続きを退避してから移る（戻ると同じ問題から）。
-  const saveBeforeDetail = (targetId = item.id) => {
+  // screen を渡すと、単語の詳細の代わりにその画面へ（語の成り立ちの元の語から、同じ元の語の単語の一覧へ）。
+  const saveBeforeDetail = (targetId = item.id, screen = 'wordDetail', screenParams = { id: targetId }) => {
     handOffSession()
     saveQuizSession({
       key: sessionKey(engineId, params),
@@ -375,8 +376,9 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
         answerLog: [...results.current.answerLog],
       },
     })
-    navigate('wordDetail', { id: targetId })
+    navigate(screen, screenParams)
   }
+  const openOrigin = (bundleId) => saveBeforeDetail(item.id, 'originWords', { bundleId })
 
   const isCorrect = outcome === 'correct'
   const heading = isPhrase ? item.phrase : item.word
@@ -510,7 +512,7 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
         )}
 
         {finished && (
-          <ExplanationScope selfId={isPhrase ? null : item.id} onWord={saveBeforeDetail}>
+          <ExplanationScope selfId={isPhrase ? null : item.id} onWord={saveBeforeDetail} onOrigin={openOrigin}>
             <div className="mx-auto mt-4 w-full max-w-xl animate-slide-up rounded-2xl bg-white p-4 shadow-card" data-spelling-answer>
               {/* 2026-12-11 利用者の依頼で、違う文字を選んだときは「ざんねん…」と選んだ回数を出さない。 */}
               {outcome !== 'wrong' && (

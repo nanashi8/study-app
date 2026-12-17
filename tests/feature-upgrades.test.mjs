@@ -198,7 +198,8 @@ test('メニューの全教材・個人機能は公開ルートに存在し、�
   // 2026-12-11、国語の語彙の4画面（kokugoVocabHome・kokugoVocab・kokugoVocabStudy・kokugoVocabQuiz）で 100、メニューの教材の行「国語・語彙」で 33 行（requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 2026-12-11、数学の入試の計算の2画面（mathCalc・mathCalcSolve）で 102。メニューの行は変わらない（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-12、国語辞書の画面（kokugoDictionary）で 103、メニューの画面の行「国語辞書」で 34 行・画面の行 30（requests/2026-12-12-kokugo-dictionary.json）。
-  assert.equal(publicScreens.size, 103)
+  // 2026-12-17、語の成り立ちの元の語から開く同じ語源の単語の一覧（originWords）で 104。メニューの行は変わらない（requests/2026-12-17-etymology-origin-word-lists.json）。
+  assert.equal(publicScreens.size, 104)
   assert.equal(APP_MENU_ITEMS.length, 34)
   assert.equal(APP_MENU_SCREEN_DESTINATIONS.length, 30)
   assert.deepEqual(

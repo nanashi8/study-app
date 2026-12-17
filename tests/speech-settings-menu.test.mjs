@@ -117,7 +117,8 @@ test('途中でやめたテストも、答えた分だけを一度その分野�
   // 単語の詳細を見て戻る間は続きを退避するので、そこでも数えない。
   assert.match(
     read('../src/screens/VocabQuiz.jsx'),
-    /const saveBeforeDetail = \((?:targetId = word\.id)?\) => \{\n[^}]*handOffSession\(\)/,
+    // 2026-12-17、語の成り立ちの元の語から同じ語源の単語の一覧へも、同じ退避で移る（screen・screenParams を足した）。
+    /const saveBeforeDetail = \((?:targetId = word\.id(?:, screen = 'wordDetail', screenParams = \{ id: targetId \})?)?\) => \{\n[^}]*handOffSession\(\)/,
   )
 })
 

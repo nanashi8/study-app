@@ -116,7 +116,8 @@ export function WordStudyCard({
           <ArrowRight size={20} className="rotate-90" />
         </div>
       ) : (
-        <ExplanationScope selfId={word.id} onWord={openWord}>
+        <ExplanationScope selfId={word.id} onWord={openWord} onOrigin={(bundleId) => navigateTo('originWords', { bundleId })}>
+          {/* 語の成り立ちの本文の元の語からは、同じ元の語の単語の一覧へ（暗記の途中なら記録を残してから）。 */}
         <div className="mt-5 space-y-4 animate-slide-up">
           {/* 意味 */}
           <div className="rounded-2xl bg-brand-50 p-4">
