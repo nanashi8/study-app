@@ -14,7 +14,9 @@ const sentences = englishReadingSentences()
 const entries = []
 for (const [id, byNumber] of Object.entries(READING_PHRASE_TAPS)) {
   for (const [number, list] of Object.entries(byNumber)) {
-    const words = literalWords(sentences[id][Number(number) - 1]).map((item) => item.word)
+    // 英作文の問題文（writing:<課題>）の当たりは、2語以上で1つの名詞になる語の並び（熟語の id なし。
+    // requests/2026-12-17-compound-noun-gloss.json）だけで、見出しの語の検査の対象外。
+    const words = literalWords(sentences[id]?.[Number(number) - 1] ?? '').map((item) => item.word)
     for (const [phraseId, phrase, , indices] of list) entries.push({ id, number, phraseId, phrase, indices, words })
   }
 }

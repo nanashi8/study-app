@@ -204,7 +204,10 @@ test('熟語は全2,753文の照合の当たりを全件、台帳で判断した
   const keep = review.filter((line) => line.endsWith('\tkeep')).length
   const taps = Object.values(m.READING_PHRASE_TAPS).flatMap((byNumber) => Object.values(byNumber).flat())
   assert.equal(taps.filter(([phraseId]) => phraseId).length, keep)
-  assert.equal(taps.filter(([phraseId]) => !phraseId).length, m.READING_SPAN_EXTRA.length)
+  // 熟語の id のない当たりは、a.m.・p.m. の略語（READING_SPAN_EXTRA）と、2語以上で1つの名詞になる語の並びの台帳の全行
+  // （英作文の問題文を含む。requests/2026-12-17-compound-noun-gloss.json）。
+  const compounds = read('scripts/data/reading-compound-nouns.tsv').split('\n').filter((line) => line && !line.startsWith('#')).length
+  assert.equal(taps.filter(([phraseId]) => !phraseId).length, m.READING_SPAN_EXTRA.length + compounds)
 })
 
 test('文を押して開く「一文の構文解説」の窓は4つの画面にない', () => {

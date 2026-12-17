@@ -67,8 +67,11 @@ test('曲線でつながる2語以上のまとまりは全件、どの語を押�
   // 2026-12-16 の数（台帳・照合を変えたら数え直して理由を書く）。
   // 2026-12-17、働きのまとまりの訳を全件読み直し（requests/2026-12-17-role-gloss-grammar.json）、There were の were・there is not の not・
   // 所有格の名詞まで下線を広げて 17 増え、a.m. などの誤った10件を外して、7,447 → 7,454・押せる語 17,168 → 17,363。
-  assert.equal(groups.length, 7447 + 7, '働きの印と熟語の2語以上のまとまり')
-  assert.equal(taps, 17168 + 195, 'まとまりに入る押せる語')
+  // 2026-12-17、junior high school（中学校）のように2語以上で1つの名詞になる語の並び749件を熟語の表に入れ、熟語の当たりの取り違え2件
+  // （at a high school・Each region of）を外し、the early summer の冠詞のまとまりが1件増えて 8,202・押せる語 18,920
+  // （requests/2026-12-17-compound-noun-gloss.json）。
+  assert.equal(groups.length, 7447 + 7 + 749 - 2 + 1, '働きの印と熟語の2語以上のまとまり')
+  assert.equal(taps, 17168 + 195 + 1557, 'まとまりに入る押せる語')
 })
 
 test('②の部品は押し直しで閉じず、開くまとまりと読み上げを同じ関数で決める', () => {

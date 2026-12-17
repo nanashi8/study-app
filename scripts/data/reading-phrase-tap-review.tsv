@@ -1398,7 +1398,7 @@ p_ext_4000_generational_city	200	curr1900_idm_pre2_at_a_time	at a time	drop
 p_ext_4000_generational_city	200	jr_idm_at_the_time	at a time	drop
 p_ext_4000_generational_city	200	syn_there_is	there is	keep
 br5_family	2	jr_idm_live_in	live in	keep
-br5_family	4	curr_idm_5_at_school	at a high school	keep
+br5_family	4	curr_idm_5_at_school	at a high school	drop
 br5_family	7	jr_idm_blank_years_old	years old	keep
 br5_family	7	curr1900_idm_4_very_much	very much	keep
 br5_family	12	curr_idm_5_every_morning	every morning	keep
@@ -1861,7 +1861,7 @@ brp2_curry	7	jr_idm_at_the_time	at the same time	drop
 brp2_curry	8	curr1900_idm_2_become_of	became a favorite dish of	drop
 brp2_curry	11	syn_so_that	so familiar that	keep
 brp2_curry	11	exam_syn_regard_a_as_b	regard it as	keep
-brp2_curry	12	jr_idm_each_of	Each region of	keep
+brp2_curry	12	jr_idm_each_of	Each region of	drop
 brp2_curry	12	curr1900_idm_pre1_sort_of_kind_of	kind of	drop
 brp2_curry	12	curr_idm_3_such_as	such as	keep
 brp2_curry	14	curr1900_idm_2_become_of	became part of	drop

@@ -21,10 +21,14 @@ test('押せる語と熟語の全件で、下線の下の意味が決まって�
   // 同じ日、熟語の a・one・所有の語・-self の語を熟語の語に入れ（requests/2026-12-15-phrase-arc-article-gap.json）、
   // それらの語の1語ずつの意味が熟語の意味に畳まれて 46,007件（意味が1つ 15,732・直訳 13,414・読んだ 16,861）。
   // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』を足して 1,386件（人が読んで決めた 427件。requests/2026-12-15-ryecroft-literature.json）。
-  assert.equal(glosses.size, 46007 + 1386)
   // 2026-12-16、長文の監査で、代名詞として使われた this・that の意味（この・その・〜ということ）を「これ・それ」に直した24件を
   // ③直訳から決まる意味から人が読んで決めた意味に移した（requests/2026-12-16-reading-content-audit.json）。
-  assert.deepEqual(counts, { one: 15732 + 606, auto: 13414 + 353 - 24, read: 16861 + 427 + 24 })
+  // 2026-12-17、junior high school（中学校）のように2語以上で1つの名詞になる語の並び749件を熟語の表に入れ、
+  // まとまりの語の1語ずつの意味がまとまりの意味に畳まれて 802件減った（まとまりは意味が1つ +237・直訳 −524・読んだ −515。
+  // at a high school・Each region of の熟語の当たりの取り違え2件を外し、audits「監査」を読んで決めた意味に移した。
+  // requests/2026-12-17-compound-noun-gloss.json）。
+  assert.equal(glosses.size, 46007 + 1386 - 802)
+  assert.deepEqual(counts, { one: 15732 + 606 + 237, auto: 13414 + 353 - 24 - 524, read: 16861 + 427 + 24 - 515 })
 })
 
 test('下線の下の意味は1つで、品詞名・別の意味の並び・説明の文を含まない', () => {
@@ -71,6 +75,8 @@ test('下線の下の意味は⑤和訳の言い方にそろう（improve は「
   // 2026-12-15：⑤和訳の言い方にそろえたのは 818件（本文・台帳・辞書を変えたら数え直して理由を書く）。
   // 同じ日、熟語の a・one を熟語の語に入れて、熟語に畳まれた語と新しく1語になった語（scores on scores of の前の scores）で 819件。
   // 2026-12-15、ライクロフトの私記の6件で 825件。
-  assert.equal(aligned.length, 819 + 6)
+  // 2026-12-17、2語以上で1つの名詞になる語の並びを熟語の表に入れ、まとまりに畳まれた語の31件が減って 794件
+  // （requests/2026-12-17-compound-noun-gloss.json）。
+  assert.equal(aligned.length, 819 + 6 - 31)
   assert.equal(readingContextGloss('p_2_quiet_technology', 19, 6, ''), '改善する')
 })

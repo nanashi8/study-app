@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-17T03:20:44.553Z",
+  "auditedAt": "2026-12-17T03:47:40.450Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 43742,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "13c28e03421d11f9c8a4ed31eae75c78942c82f07a7bb4e0959b4e881378ed25"
+    "overallContentSha256": "52b8e87b79def8dd473ce95faa10e9d7626e08e6cce57a7c16ed7e618ba94b77"
   },
   "completionCriteria": [
     "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "87a5080348468e3f12dc1153ca413d5d8b166d0ae89a176dfee3c77dda97377e",
+    "sha256": "fcd7f7322df2052963c856850b9cb828f6192b862fb272a9ad049bbbe8ce70a9",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -487,6 +487,7 @@
       "tests/quiz-skip-swipe.test.mjs",
       "tests/readability-ui.test.mjs",
       "tests/reading-check-question-ja.test.mjs",
+      "tests/reading-compound-nouns.test.mjs",
       "tests/reading-content-audit.test.mjs",
       "tests/reading-context-gloss.test.mjs",
       "tests/reading-entry-title.test.mjs",
@@ -1200,7 +1201,7 @@
       "quizItemCount": 13,
       "learningIdOrderSha256": "5693f4ebeb0bbffb71f2b795027765f10da05a71bd8b93cb78c2806231e4335f",
       "quizIdOrderSha256": "5693f4ebeb0bbffb71f2b795027765f10da05a71bd8b93cb78c2806231e4335f",
-      "contentSha256": "310f1035add1b847de6a83d04a3fd016147e7a62676fa8a6c13e35caf2d909d5",
+      "contentSha256": "5881271bfd215ff298b24f99ced13488b6e150fa51f2acc79ae0ca824bd7b736",
       "auditGateIds": [
         "inventory",
         "coreData",

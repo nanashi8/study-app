@@ -30,12 +30,16 @@ before(async () => {
     ...(await load('/src/data/literature-sentences.js')),
     ...(await load('/src/data/reading-phrase-taps.js')),
     ...(await load('/src/lib/text.js')),
+    ...(await load('/src/lib/writingExamLayers.js')),
   }
   const byId = new Map([
     ...m.ALL_PASSAGES.map((passage) => [passage.id, passage.sentences]),
     ...m.BASIC_READING_PASSAGES.map((passage) => [passage.id, passage.sentences]),
   ])
-  sentencesOf = (id) => byId.get(id) ?? m.literatureSentences(m.getLiteratureWork(id))
+  // 英作文の問題文（writing:<課題>）の当たりは、2語以上で1つの名詞になる語の並び（requests/2026-12-17-compound-noun-gloss.json）。
+  // 画面と同じく、印つきの英文から印の記号を外した文で描く。
+  const writing = (id) => m.writingExamReading(id.slice('writing:'.length)).map((unit) => ({ en: (unit.display ?? unit.en).replace(/\[\[([^|\]]*)\|([^\]]+)\]\]/gu, '$2') }))
+  sentencesOf = (id) => (id.startsWith('writing:') ? writing(id) : byId.get(id) ?? m.literatureSentences(m.getLiteratureWork(id)))
 })
 
 after(async () => {
@@ -87,10 +91,13 @@ test('熟語の全件で、どの語を押しても、最初から最後の語�
   }
   assert.deepEqual(problems, [])
   // 2026-12-15、ライクロフトの私記の熟語の当たり52件（requests/2026-12-15-ryecroft-literature.json）。
-  assert.equal(phrases, 1881 + 52)
+  // 2026-12-17、2語以上で1つの名詞になる語の並び749件（中学校・高校など）を熟語の表に入れ、熟語の当たりの取り違え2件
+  // （at a high school・Each region of）を外した（requests/2026-12-17-compound-noun-gloss.json）。
+  assert.equal(phrases, 1881 + 52 + 749 - 2)
   // 2026-12-15：間に語が入る熟語 362件。同じ日、have a cold の a などを熟語の語に入れて、間が埋まった熟語が減り 335件
   // （requests/2026-12-15-phrase-arc-article-gap.json）。
   // 2026-12-15、ライクロフトの私記で間に語が入る熟語10件（regard it as・ask him to・owe a letter to など）。
-  assert.equal(gapped, 335 + 10)
+  // 2026-12-17、間に語が入る熟語の取り違え2件（at a high school の at school・Each region of の each of）を外した。
+  assert.equal(gapped, 335 + 10 - 2)
   assert.ok(taps > 3000, `押した語 ${taps}`)
 })

@@ -30,12 +30,16 @@ before(async () => {
     ...(await load('/src/data/literature-sentences.js')),
     ...(await load('/src/data/reading-phrase-taps.js')),
     ...(await load('/src/lib/text.js')),
+    ...(await load('/src/lib/writingExamLayers.js')),
   }
   const byId = new Map([
     ...m.ALL_PASSAGES.map((passage) => [passage.id, passage.sentences]),
     ...m.BASIC_READING_PASSAGES.map((passage) => [passage.id, passage.sentences]),
   ])
-  sentencesOf = (id) => byId.get(id) ?? m.literatureSentences(m.getLiteratureWork(id))
+  // 英作文の問題文（writing:<課題>）の当たりは、2語以上で1つの名詞になる語の並び（requests/2026-12-17-compound-noun-gloss.json）。
+  // 画面と同じく、印つきの英文から印の記号を外した文で描く。
+  const writing = (id) => m.writingExamReading(id.slice('writing:'.length)).map((unit) => ({ en: (unit.display ?? unit.en).replace(/\[\[([^|\]]*)\|([^\]]+)\]\]/gu, '$2') }))
+  sentencesOf = (id) => (id.startsWith('writing:') ? writing(id) : byId.get(id) ?? m.literatureSentences(m.getLiteratureWork(id)))
 })
 
 after(async () => {
