@@ -175,7 +175,9 @@ export function buildContextGlosses() {
   const stale = []
   const targets = contextGlossTargets()
   for (const target of targets) {
-    if (isSingleGloss(target.meaning)) {
+    // 辞書の意味が1つでも、⑤和訳と照らして人が決めた行があればそれを使う（First, の「最初の」を「まず」に。
+    // requests/2026-12-17-all-gloss-translation-check.json）。
+    if (isSingleGloss(target.meaning) && !decisions.has(target.key)) {
       glosses.set(target.key, { gloss: target.senses[0], how: 'one', meaning: target.meaning })
       continue
     }

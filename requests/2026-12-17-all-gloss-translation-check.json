@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-17-all-gloss-translation-check",
+  "title": "長文の②語句の段の下線の下の意味を、First,（まず）の誤りを含めて全件⑤和訳と照らして確かめ、和訳に合わないものを直す",
+  "asked": [
+    "First, の意味も間違っている。\n全ての下線部が和訳に照らし合わせて正しいかも確認しなさい。"
+  ],
+  "sessions": [
+    "0471f407-f20e-474d-baeb-4eac4659e4a2"
+  ],
+  "status": "open",
+  "notes": "前の依頼 requests/2026-12-17-compound-noun-gloss.json（2語以上で1つの名詞）の続き。語ごとの意味を和訳にそろえる作業は requests/2026-12-16-phrase-arc-be-and-gloss-translation.json（ほかのセッション・使用量の上限で止まり利用者の返事待ち、作業は公開されていない）と重なるが、その作業の写しは古い main の上にあり、この依頼で今の main の全件を改めて読む。",
+  "criteria": [
+    {
+      "id": "first-usage",
+      "text": "first の下線の下の意味が、文の中の使い方（文頭の First,・副詞の「まず・最初に」／形容詞の「最初の」／名詞の「最初の人・もの」）と⑤和訳に合う",
+      "population": "長文・名作・英作文の問題文の本文の first の全件（熟語の外の 66か所と熟語の中のもの）",
+      "check": "node --test tests/reading-gloss-all-translation.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "all-glosses-checked",
+      "text": "②語句の段で下線の下に出る意味の全件を⑤和訳と照らす。和訳に同じ言い方がそのまま出る（動詞・形容詞は語幹で）ものは照らした記録を機械で出し、出ないものは1文ずつ人が読んで、和訳に合う意味に直すか、和訳には出ないが正しい理由（機能語・和訳が意訳など）を台帳に書く",
+      "population": "長文・名作・英作文の問題文で下線の下に意味が出る全件（文脈の意味の表の対象 46,591件のうち画面に出るもの）。働きの印のまとまりの訳 5,611件は requests/2026-12-17-role-gloss-grammar.json で全件を和訳と照らして読んだ台帳があり、指紋で今の本文・和訳と合うことを確かめる",
+      "check": "node --test tests/reading-gloss-all-translation.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えたファイル全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ],
+  "result": "下線の下の意味 46,591件を全件照らした：⑤和訳に言い方がそのまま出る 19,227件は機械で、働きの印のまとまりに入る 13,887件はまとまりの訳の台帳で、残る 13,477件は英文と⑤和訳を並べて1文ずつ読んだ（内容語 2,868文・機能語 3,080文）。和訳と合わない意味 約7,100件を直した（内容語：直した3,013・足した2,801、機能語：直した568・足した734）。直した誤りの型：文頭の First, の「最初の」→「まず」、助動詞 may の「5月」16件、関係代名詞の that の「その」259件→「（〜する）もの」（関代の印がつく）、名詞を並べる and の「そして」→「〜と」、予定の will の「〜だろう」→「〜する」、過去の was の「〜である」→「〜だった」、生き物・物の their の「彼らの」→「その」、at（生徒が学校の）・like（〜のような）など前置詞の取り違え、名作の but（ただの・さえ）・one（人・一）など。読んだ結果は scripts/data/reading-gloss-translation-read.tsv（英文と和訳の指紋つき）に残し、tests/reading-gloss-all-translation.test.mjs が守る。"
+}
