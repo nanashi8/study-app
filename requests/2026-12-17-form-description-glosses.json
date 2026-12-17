@@ -7,7 +7,7 @@
   "sessions": [
     "2ca71a33-05df-4136-b178-7b51a3711d6d"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "no-form-description-gloss",
@@ -30,7 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この変更のコミット",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "全教材監査（失敗0件）を通して 5f0d437a を main に push し、公開の処理の終わりまで確かめた"
     }
   ]
 }
