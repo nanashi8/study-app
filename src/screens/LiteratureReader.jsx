@@ -35,6 +35,8 @@ import { readingKeypointFor } from '../data/reading-keypoints.js'
 import { readingLiteralUnits } from '../data/reading-literal/index.js'
 import { readingPhraseAt } from '../data/reading-phrase-taps.js'
 import { LiteratureSentenceSheet } from '../components/LiteratureSentenceSheet.jsx'
+import { SvocMarkGuide } from '../components/SvocMarkGuide.jsx'
+import { markGuideForText } from '../lib/markGuide.js'
 import { LiteratureVocabularySheet } from '../components/LiteratureVocabularySheet.jsx'
 import { useWordBookSlot, wordBookSlotButtonText } from '../components/WordBookSlot.jsx'
 import { Button, Card, Chip, cx } from '../components/ui.jsx'
@@ -91,6 +93,17 @@ export function LiteratureReaderScreen() {
   const work = getLiteratureWork(workId)
   const sentences = useMemo(() => (work ? literatureSentences(work) : []), [work])
   const paragraphs = useMemo(() => (work ? literatureParagraphs(work) : []), [work])
+  // 英語の作品の①準備に出す④文型の記号の見方（2026-12-17 requests/2026-12-17-prep-mark-guide.json）
+  const markGuide = useMemo(() => {
+    if (work?.kind !== 'english') return null
+    const starts = new Set(paragraphs.map((paragraph) => paragraph.sentences[0]?.index))
+    return markGuideForText(work.id, sentences.map((sentence, index) => ({
+      en: sentence.en,
+      ja: sentence.ja,
+      paragraphStart: starts.has(index),
+      markup: analyzeLiteratureSentence(sentence)?.structure?.markup,
+    })))
+  }, [work, sentences, paragraphs])
   const steps = useMemo(() => buildLiteratureNarration(work), [work])
   const vocabulary = useMemo(() => buildLiteratureVocabulary(work), [work])
   const [sentenceIndex, setSentenceIndex] = useScreenParam('sentence', readPosition)
@@ -593,6 +606,7 @@ export function LiteratureReaderScreen() {
           <div className="space-y-4">
             {heroSection}
             {prepCard}
+            <SvocMarkGuide guide={markGuide} onOpenSvoc={() => setStep('svoc')} contextId={work.id} />
             {ttsNotice}
             <Button full size="lg" onClick={() => setStep('words')} data-literature-read-text>
               本文を読む <ArrowRight size={18} />

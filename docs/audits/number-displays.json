@@ -47,8 +47,8 @@
  ],
  "counts": {
   "record": 132,
-  "data-count": 386,
-  "session-position": 203,
+  "data-count": 388,
+  "session-position": 205,
   "result": 153,
   "selection": 44,
   "list-count": 49,
@@ -451,7 +451,7 @@
   {
    "id": "e482b63b3ea8",
    "file": "src/components/ExtendedReader.jsx",
-   "line": 233,
+   "line": 234,
    "kind": "session-position",
    "verdict": "ok",
    "text": "節 {sectionIndex + 1}/{passage.sections.length}"
@@ -3087,6 +3087,38 @@
    "text": "{(figure.labels ?? []).map((label, index) => <Label key={`l-${index}`} x={label.x} y={label.y} size={label.size ?? 9.5}>{label.text}</Label>)}"
   },
   {
+   "id": "c29d2c47420a",
+   "file": "src/components/SvocMarkGuide.jsx",
+   "line": 79,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "{present ? `${kind.count}か所` : 'この長文になし'}"
+  },
+  {
+   "id": "21e013e37c36",
+   "file": "src/components/SvocMarkGuide.jsx",
+   "line": 91,
+   "kind": "session-position",
+   "verdict": "ok",
+   "text": "<span className=\"font-black text-brand-500\">{index + 1}</span>"
+  },
+  {
+   "id": "c5263aec248c",
+   "file": "src/components/SvocMarkGuide.jsx",
+   "line": 135,
+   "kind": "session-position",
+   "verdict": "ok",
+   "text": "{index + 1}"
+  },
+  {
+   "id": "f123805c3ead",
+   "file": "src/components/SvocMarkGuide.jsx",
+   "line": 166,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "<div className=\"text-xs font-extrabold text-brand-600\">{`この長文の中心文（全${guide.paragraphs.length}段落のうち${keyCount}段落）`}</div>"
+  },
+  {
    "id": "00d9633bcf94",
    "file": "src/components/VocabularyHistoryRow.jsx",
    "line": 75,
@@ -3833,7 +3865,7 @@
   {
    "id": "2bdd74bb636c",
    "file": "src/screens/BasicReadingLesson.jsx",
-   "line": 301,
+   "line": 302,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold text-ink/60\">本文 {basicReadingWordCount(passage)}語</span>"
@@ -3841,7 +3873,7 @@
   {
    "id": "4ca039ad7673",
    "file": "src/screens/BasicReadingLesson.jsx",
-   "line": 340,
+   "line": 341,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"rounded-2xl bg-brand-50 p-3 text-center\" data-basic-reading-score={`${correctCount}/${lessons.length}`}>"
@@ -3849,7 +3881,7 @@
   {
    "id": "2ed80193e39d",
    "file": "src/screens/BasicReadingLesson.jsx",
-   "line": 341,
+   "line": 342,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"font-display text-lg font-extrabold text-brand-700\">{correctCount}/{lessons.length}問 正解</p>"
@@ -3857,7 +3889,7 @@
   {
    "id": "14cfa80d16ae",
    "file": "src/screens/BasicReadingLesson.jsx",
-   "line": 360,
+   "line": 361,
    "kind": "result",
    "verdict": "ok",
    "text": "{`選ぶと、その問題をすぐ答え合わせします（${Object.keys(answers).length}/${lessons.length}問）`}"
@@ -3865,7 +3897,7 @@
   {
    "id": "1515aaef5a90",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 48,
+   "line": 62,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label: `この長文の単語${wordIds.length}語`,"
@@ -3873,7 +3905,7 @@
   {
    "id": "80ec76f8697c",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 124,
+   "line": 138,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>本文 {basicReadingWordCount(passage)}語</span>"
@@ -3881,7 +3913,7 @@
   {
    "id": "5d0c18741f31",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 125,
+   "line": 139,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>英検{level.label}の単語 {words.length}語</span>"
@@ -3889,7 +3921,7 @@
   {
    "id": "c6cb4ce6c026",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 126,
+   "line": 140,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>熟語・表現 {phrases.length}項目</span>"
@@ -3897,7 +3929,7 @@
   {
    "id": "0e23a6ccf8dc",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 146,
+   "line": 160,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -3905,7 +3937,7 @@
   {
    "id": "1e29a41e5022",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 160,
+   "line": 174,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<div className=\"mt-0.5 font-display text-lg font-extrabold text-ink\">読解ルール {passageRules.length}件</div>"
@@ -3913,7 +3945,7 @@
   {
    "id": "94630f679ef7",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 214,
+   "line": 230,
    "kind": "data-count",
    "verdict": "ok",
    "text": "countLabel={`全${words.length}語`}"
@@ -3921,7 +3953,7 @@
   {
    "id": "5542882eb7fc",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 237,
+   "line": 253,
    "kind": "data-count",
    "verdict": "ok",
    "text": "countLabel={`全${phrases.length}項目`}"
@@ -3929,7 +3961,7 @@
   {
    "id": "531ea131aff0",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 238,
+   "line": 254,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={phrases.length ? '本文の言い回しを、まとまりのまま暗記する' : 'この長文には、覚えておく熟語・表現はありません'}"
@@ -3937,7 +3969,7 @@
   {
    "id": "79671440f24a",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 271,
+   "line": 287,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{ id: 'words', label: `単語 ${words.length}` },"
@@ -3945,7 +3977,7 @@
   {
    "id": "ea0d8d67d78b",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 272,
+   "line": 288,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{ id: 'phrases', label: `熟語・表現 ${phrases.length}` },"
@@ -3953,7 +3985,7 @@
   {
    "id": "7ea8c5934d9c",
    "file": "src/screens/BasicReadingPrep.jsx",
-   "line": 306,
+   "line": 322,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{wordBookSlotButtonText({ bookTitle: wordsBook.bookTitle, inBook: wordsBook.inBook, what: `全${wordIds.length}語を` })}"
@@ -6746,7 +6778,7 @@
   {
    "id": "bf2f88c9ba31",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 130,
+   "line": 143,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label: work ? `${work.titleJa}の${sharedWordKind}${sharedWordIds.length}語` : '',"
@@ -6754,7 +6786,7 @@
   {
    "id": "0707b8cdcda2",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 134,
+   "line": 147,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label: work ? `${work.titleJa}の古典文法${work.grammarIds.length}項目` : '',"
@@ -6762,7 +6794,7 @@
   {
    "id": "14244d5729d3",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 405,
+   "line": 418,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"block text-lg font-extrabold text-sky-800\">{sentences.length}</span>"
@@ -6770,7 +6802,7 @@
   {
    "id": "9bcf0a9412e1",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 418,
+   "line": 431,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{vocabulary.entries.length}"
@@ -6778,7 +6810,7 @@
   {
    "id": "077a6a33eaab",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 433,
+   "line": 446,
    "kind": "data-count",
    "verdict": "ok",
    "text": "aria-label={wordBookSlotButtonText({ bookTitle: wordsBook.bookTitle, inBook: wordsBook.inBook, what: `${sharedWordKind}${sharedWordIds.length}語を` })}"
@@ -6786,7 +6818,7 @@
   {
    "id": "03d9304bf3ad",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 436,
+   "line": 449,
    "kind": "record",
    "verdict": "ok",
    "text": "<Bookmark size={16} /> 単語帳 {savedWordCount}/{sharedWordIds.length}"
@@ -6794,7 +6826,7 @@
   {
    "id": "2c54e6eb5d58",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 468,
+   "line": 481,
    "kind": "record",
    "verdict": "ok",
    "text": "<Chip color=\"#059669\">{answeredQuestionCount}/{readingQuestions.length} 回答</Chip>"
@@ -6802,7 +6834,7 @@
   {
    "id": "04b83601830f",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 575,
+   "line": 588,
    "kind": "record",
    "verdict": "ok",
    "text": "? `読解チェックを完了する（${answeredQuestionCount}/${readingQuestions.length}）`"
@@ -6810,7 +6842,7 @@
   {
    "id": "2235d9e6fce6",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 689,
+   "line": 703,
    "kind": "data-count",
    "verdict": "ok",
    "text": "全文・{paragraphs.length}段落"
@@ -6818,7 +6850,7 @@
   {
    "id": "f7b806a48460",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 795,
+   "line": 809,
    "kind": "data-count",
    "verdict": "ok",
    "text": "aria-label={wordBookSlotButtonText({ bookTitle: grammarBook.bookTitle, inBook: grammarBook.inBook, what: `古典文法${work.grammarIds.length}項目を` })}"
@@ -6826,7 +6858,7 @@
   {
    "id": "0e4bac270063",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 798,
+   "line": 812,
    "kind": "record",
    "verdict": "ok",
    "text": "<Bookmark size={16} /> 単語帳 {savedGrammarCount}/{work.grammarIds.length}"
@@ -8060,7 +8092,7 @@
   {
    "id": "b660353b5ab9",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 69,
+   "line": 84,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label: `この長文の必須語彙${prepWordIds.length}語`,"
@@ -8068,7 +8100,7 @@
   {
    "id": "60eb0d50d732",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 168,
+   "line": 183,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>本文 {passageWordCount(passage)}語</span>"
@@ -8076,7 +8108,7 @@
   {
    "id": "14da5888c3bf",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 169,
+   "line": 184,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>テーマ必須語彙 {words.length}語</span>"
@@ -8084,7 +8116,7 @@
   {
    "id": "b52278b49492",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 170,
+   "line": 185,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>熟語・表現 {phrases.length}項目</span>"
@@ -8092,7 +8124,7 @@
   {
    "id": "2c26feca4fb1",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 202,
+   "line": 217,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -8100,7 +8132,7 @@
   {
    "id": "f16638bc094a",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 217,
+   "line": 232,
    "kind": "data-count",
    "verdict": "ok",
    "text": "読解ルール {passageRules.length}件"
@@ -8108,7 +8140,7 @@
   {
    "id": "3a3f0818ad25",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 273,
+   "line": 290,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{sceneBundles.length}束・{sceneBundleWordCount(sceneBundles)}語"
@@ -8116,7 +8148,7 @@
   {
    "id": "547ebd678a7b",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 295,
+   "line": 312,
    "kind": "data-count",
    "verdict": "ok",
    "text": "countLabel={`全${words.length}語`}"
@@ -8124,7 +8156,7 @@
   {
    "id": "34d3e039a1df",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 318,
+   "line": 335,
    "kind": "data-count",
    "verdict": "ok",
    "text": "countLabel={`全${phrases.length}項目`}"
@@ -8132,7 +8164,7 @@
   {
    "id": "72c29be44b31",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 356,
+   "line": 373,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{ id: 'words', label: `必須語彙 ${words.length}` },"
@@ -8140,7 +8172,7 @@
   {
    "id": "13bad83d804f",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 357,
+   "line": 374,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{ id: 'phrases', label: `熟語・表現 ${phrases.length}` },"
@@ -8148,7 +8180,7 @@
   {
    "id": "032bb719898a",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 391,
+   "line": 408,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{wordBookSlotButtonText({ bookTitle: wordsBook.bookTitle, inBook: allSaved, what: `全${wordIds.length}語を` })}"

@@ -163,6 +163,7 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
             {sectionIntro}
             <ReadingPrepPanel
               onRead={() => setStep('words')}
+              onOpenSvoc={() => setStep('svoc')}
               scrollToTop={() => { if (scrollRef.current) scrollRef.current.scrollTop = 0 }}
             />
           </div>

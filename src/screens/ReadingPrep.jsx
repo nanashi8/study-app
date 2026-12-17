@@ -7,6 +7,9 @@ import { getReadingStudy, passageWordCount } from '../data/reading-study.js'
 import { getReadingRulePhase, readingApproachForPassage } from '../data/reading-rules.js'
 import { readingPrepRulesForPassage } from '../lib/readingPrepRules.js'
 import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
+import { SvocMarkGuide } from '../components/SvocMarkGuide.jsx'
+import { markGuideForText } from '../lib/markGuide.js'
+import { analyzeReadingSentence } from '../lib/reading-grammar.js'
 import { PhraseDetailSheet } from '../components/PhraseDetailSheet.jsx'
 import { LearningEntryCard } from '../components/LearningEntryCard.jsx'
 import { LearningViewTabs } from '../components/LearningViewTabs.jsx'
@@ -35,8 +38,8 @@ const readPrepView = (value) => (value === 'list' ? 'list' : 'prep')
 const readListTab = (value) => (value === 'phrases' ? value : 'words')
 
 // 受験長文・ロングリーディングの①準備の段（2026-12-07、別の画面から読む画面の①へ移した）。
-// onRead … 本文（②）へ進む。scrollToTop … 準備と一覧を切り替えたとき、欄を先頭へ戻す。
-export function ReadingPrepPanel({ onRead, scrollToTop }) {
+// onRead … 本文（②）へ進む。onOpenSvoc … ④文型へ進む。scrollToTop … 準備と一覧を切り替えたとき、欄を先頭へ戻す。
+export function ReadingPrepPanel({ onRead, onOpenSvoc, scrollToTop }) {
   const params = useStore((state) => state.params)
   const passageId = params.passageId
   const navigate = useStore((state) => state.navigate)
@@ -61,6 +64,18 @@ export function ReadingPrepPanel({ onRead, scrollToTop }) {
   // 読解画面が文ごと・設問ごとに出すルールを全部集めるので、本文の解析は一度だけにする。
   const passageRules = useMemo(
     () => (passage ? readingPrepRulesForPassage(passage).map((entry) => entry.rule) : []),
+    [passage],
+  )
+  // ④文型の記号の見方（2026-12-17 requests/2026-12-17-prep-mark-guide.json）。記号は④と同じ構造台帳から付ける。
+  const markGuide = useMemo(
+    () => (passage
+      ? markGuideForText(passage.id, passage.sentences.map((sentence) => ({
+        en: sentence.en,
+        ja: sentence.ja,
+        paragraphStart: sentence.paragraphStart,
+        markup: analyzeReadingSentence(sentence).structure?.markup,
+      })))
+      : null),
     [passage],
   )
   // 必須語彙は、画面下部の「単語帳」で選んだ登録先にまとめて入れる（全部入っていれば外す）。
@@ -243,6 +258,8 @@ export function ReadingPrepPanel({ onRead, scrollToTop }) {
           ))}
         </div>
       </Card>
+
+      <SvocMarkGuide className="mb-4" guide={markGuide} onOpenSvoc={onOpenSvoc} contextId={passage.id} />
 
       {/* 事前学習：ほかの教材と同じ「暗記／テスト／一覧を確認」の並び */}
       <div className="px-1 pb-2">

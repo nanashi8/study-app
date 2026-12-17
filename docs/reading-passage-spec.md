@@ -264,7 +264,7 @@ push の前に、クリーンな複製で次を全部通す。
 
 | 段 | 長文に足すもの | 置き場所 | 止める検査 |
 | --- | --- | --- | --- |
-| ①準備 | 語彙・読み方・読解ルール（級別は `vocab`、基礎長文は `lessons`・`phrases`、名作は作品の `focus` など） | 長文のデータ、`src/lib/readingPrepRules.js` | `tests/reading-passage-completeness.test.mjs`、`tests/reading-prep-alignment.test.mjs`、`tests/basic-reading-prep.test.mjs` |
+| ①準備 | 語彙・読み方・読解ルール（級別は `vocab`、基礎長文は `lessons`・`phrases`、名作は作品の `focus` など）。④文型の記号の見方（記号ごとの解説・その長文の実例・段落ごとの中心文）は④の目印とキーセンテンスの判断から自動で出る | 長文のデータ、`src/lib/readingPrepRules.js`、記号の解説 `src/data/mark-guide.js`（`src/lib/markGuide.js`） | `tests/reading-passage-completeness.test.mjs`、`tests/reading-prep-alignment.test.mjs`、`tests/basic-reading-prep.test.mjs`、`tests/prep-mark-guide.test.mjs` |
 | ②語句 | 押した語の語義（文脈で決める語）・熟語の当たりの判断 | `src/data/passage-sense-glosses.js`、`scripts/data/reading-phrase-tap-review.tsv` → `node scripts/reading-phrase-taps.mjs` | `tests/passage-sense-glosses.test.mjs`、`tests/reading-layered-views.test.mjs` |
 | ③直訳 | 英語の語句の位置で訳した直訳（つなぐと本文と一語も違わない） | `src/data/reading-literal/<id>.js` | `tests/reading-literal-fine.test.mjs` |
 | ④文型 | 構造台帳（1文ずつ手で書く。3章〜4.5章の括弧・M の名前・並列）とキーポイントの判断 | 級別 `src/data/reading-structures/<id>.js`、基礎長文 `src/data/basic-reading/structures/`、名作 `src/data/literature-structures/`、`scripts/data/reading-keypoint-review.tsv` | `tests/reading-sentence-structures.test.mjs`、`tests/reading-keypoints.test.mjs`、`tests/reading-passage-completeness.test.mjs` |
@@ -314,6 +314,16 @@ push の前に、クリーンな複製で次を全部通す。
     `node scripts/english-emphasis-wavy.mjs` で台帳 `docs/audits/english-emphasis-wavy-ledger.json` と画面のデータ
     `src/data/english-emphasis-wavy.js` を書き直す（`--list` で候補と今の判断を出す）。長文を足すと候補の数の固定値
     （`tests/english-emphasis-wavy.test.mjs`）が落ちるので、新しい候補を全部読んで判断を書いてから数を直す。
+
+### ①準備の記号の見方（2026-12-17）
+
+2026-12-17 利用者「長文の準備で、記号やトピックセンテンス等の解説を追加して、④文型でルールを適用した読解や記号による判断方法を絡めて解説しなさい。」
+（`requests/2026-12-17-prep-mark-guide.json`）。①準備に「記号の見方と読み方」の欄（`src/components/SvocMarkGuide.jsx`）を出す。
+
+- 記号とルールで読む手順（`MARK_READING_STEPS`）、トピックセンテンス（中心文）の見つけ方と、その長文の段落ごとの中心文か付けない理由、
+  記号の全9種類（▷ ▷◁ ◁ ⬜︎ ◯・二重下線・例の括弧・波線・赤）ごとの意味・見分ける語・判断のしかた・④での見え方・読解ルール・その長文の実例。
+- 実例と中心文は④と同じ判定（`discourseMarks`）とキーセンテンスの段落の判断（`ENGLISH_KEY_PARAGRAPHS`。`node scripts/key-sentences.mjs` が書き出す）から作る。
+  長文を足すと自動で出る。記号の種類を足したら `MARK_GUIDE_KINDS` に解説を書く（書かないと `tests/prep-mark-guide.test.mjs` が落ちる）。
 
 ### 目印を読む
 

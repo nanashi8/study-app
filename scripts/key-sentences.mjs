@@ -35,6 +35,15 @@ const LETTER = '外:手紙・メールの文章で、評論ではない'
 const LIFE = '外:学校の様子を紹介する生活文で、要旨を論じる評論ではない'
 const ONLY_QUESTION = '外:問題の指示と問いだけで、評論の本文がない'
 const CHAT_ONLY = '外:会話と問いだけで、評論の本文がない'
+// 長文ごとの理由の記号（画面のデータ KEY_SKIP_WHOLE の鍵）
+const WHOLE_CODES = {
+  [STORY]: 'story',
+  [NOTICE]: 'notice',
+  [LETTER]: 'letter',
+  [LIFE]: 'life',
+  [ONLY_QUESTION]: 'question',
+  [CHAT_ONLY]: 'chat',
+}
 
 export const ENGLISH = {
   // ---- 基礎長文（説明22本・意見8本）
@@ -183,6 +192,8 @@ export async function englishParagraphs() {
 export async function buildKeySentences() {
   const ledger = { english: {}, gendai: {} }
   const englishKeys = {}
+  // 長文ごとの段落の判断（①準備の記号の見方が、段落ごとの中心文と付けない理由を出す。2026-12-17 requests/2026-12-17-prep-mark-guide.json）
+  const englishParagraphKeys = {}
   const problems = []
   for (const { text, paragraphs } of await englishParagraphs()) {
     let decision = ENGLISH[text.id]
@@ -196,12 +207,14 @@ export async function buildKeySentences() {
     }
     if (typeof decision === 'string') {
       ledger.english[text.id] = decision
+      englishParagraphKeys[text.id] = WHOLE_CODES[decision]
       continue
     }
     if (decision.length !== paragraphs.length) {
       problems.push(`${text.id}：段落 ${paragraphs.length} に判断が ${decision.length}（段落が変わったら読み直す）`)
       continue
     }
+    englishParagraphKeys[text.id] = decision.map((item) => (typeof item === 'string' ? item : item - 1))
     ledger.english[text.id] = decision.map((item, p) => {
       if (typeof item === 'string') return `¶${p + 1}:${REASONS[item]}`
       const index = item - 1
@@ -238,7 +251,7 @@ export async function buildKeySentences() {
     })
   }
   for (const id of Object.keys(ENGLISH)) if (!ledger.english[id] && !problems.some((line) => line.startsWith(id))) problems.push(`${id}：長文にない判断`)
-  return { ledger, englishKeys, gendaiKeys, problems }
+  return { ledger, englishKeys, gendaiKeys, englishParagraphKeys, problems }
 }
 
 export function ledgerJson(ledger) {
@@ -249,7 +262,9 @@ export function ledgerJson(ledger) {
   }, null, 2)}\n`
 }
 
-export function keyModule(englishKeys, gendaiKeys) {
+const reasonText = (text) => text.replace(/^外:/, '')
+
+export function keyModule(englishKeys, gendaiKeys, englishParagraphKeys = {}) {
   return `// 評論文のキーセンテンス（人が全段落を読んで決めた台帳 docs/audits/key-sentences-ledger.json から書き出した）。
 // 依頼: requests/2026-12-13-key-sentence-red.json。書き出しの道具: node scripts/key-sentences.mjs
 // ENGLISH_KEY_SENTENCES … 英語の長文の文の英字と数字だけを小文字で並べたもの（④文型でその文の背景を薄い赤で塗り、波線を引く）
@@ -260,18 +275,29 @@ ${Object.keys(englishKeys).map((key) => `  ${JSON.stringify(key)},`).join('\n')}
 export const GENDAI_KEY_SENTENCES = Object.freeze({
 ${Object.entries(gendaiKeys).map(([id, list]) => `  ${id}: Object.freeze([${list.join(', ')}]),`).join('\n')}
 })
+// ENGLISH_KEY_PARAGRAPHS … 英語の長文 id → 段落ごとのキーセンテンスの文の番号（0から）か、付けない理由の記号（KEY_SKIP_REASONS）。
+//   長文ごと評論でないものは、理由の記号1つ（KEY_SKIP_WHOLE）
+export const KEY_SKIP_REASONS = Object.freeze({
+${Object.entries(REASONS).map(([code, text]) => `  ${code}: ${JSON.stringify(reasonText(text))},`).join('\n')}
+})
+export const KEY_SKIP_WHOLE = Object.freeze({
+${Object.entries(WHOLE_CODES).map(([text, code]) => `  ${code}: ${JSON.stringify(reasonText(text))},`).join('\n')}
+})
+export const ENGLISH_KEY_PARAGRAPHS = Object.freeze({
+${Object.entries(englishParagraphKeys).map(([id, value]) => `  ${id}: ${typeof value === 'string' ? JSON.stringify(value) : `Object.freeze([${value.map((item) => JSON.stringify(item)).join(', ')}])`},`).join('\n')}
+})
 `
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]
 if (isMain) {
-  const { ledger, englishKeys, gendaiKeys, problems } = await buildKeySentences()
+  const { ledger, englishKeys, gendaiKeys, englishParagraphKeys, problems } = await buildKeySentences()
   if (problems.length) {
     console.log(problems.join('\n'))
     process.exitCode = 1
   } else {
     writeFileSync(LEDGER, ledgerJson(ledger))
-    writeFileSync(DATA, keyModule(englishKeys, gendaiKeys))
+    writeFileSync(DATA, keyModule(englishKeys, gendaiKeys, englishParagraphKeys))
     console.log(`台帳を書き直しました（英語のキーセンテンス ${Object.keys(englishKeys).length}文・現代文 ${Object.values(gendaiKeys).flat().length}文）`)
   }
 }
