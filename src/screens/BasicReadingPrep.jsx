@@ -10,7 +10,9 @@ import { basicReadingApproach } from '../data/basic-reading/approaches.js'
 import { getLevel } from '../data/levels.js'
 import { getReadingRulePhase } from '../data/reading-rules.js'
 import { basicReadingLevelWords, basicReadingPhrases, basicReadingWordCount } from '../lib/basicReading.js'
-import { basicReadingPassageRules } from '../lib/basicReadingSentence.js'
+import { analyzeBasicReadingSentence, basicReadingPassageRules } from '../lib/basicReadingSentence.js'
+import { markGuideForText } from '../lib/markGuide.js'
+import { SvocMarkGuide } from '../components/SvocMarkGuide.jsx'
 import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
 import { LearningEntryCard } from '../components/LearningEntryCard.jsx'
 import { LearningViewTabs } from '../components/LearningViewTabs.jsx'
@@ -29,7 +31,7 @@ const readListTab = (value) => (value === 'phrases' ? 'phrases' : 'words')
 // 基礎長文の読解の準備。長文（読解の準備）と同じ作りで、テーマの読み方と読解ルールの紹介、
 // 本文に出るその級の単語と熟語・表現の「暗記／テスト／一覧を確認」を並べる。
 // 2026-12-07 から、別の画面ではなく基礎長文の学習の①準備の段に出す（onRead で②本文へ進む）。
-export function BasicReadingPrepPanel({ onRead, scrollToTop }) {
+export function BasicReadingPrepPanel({ onRead, onOpenSvoc, scrollToTop }) {
   const params = useStore((state) => state.params)
   const passageId = params.passageId
   const navigate = useStore((state) => state.navigate)
@@ -41,6 +43,18 @@ export function BasicReadingPrepPanel({ onRead, scrollToTop }) {
 
   const passage = getBasicReadingPassage(passageId)
   const passageRules = useMemo(() => (passage ? basicReadingPassageRules(passage) : []), [passage])
+  // ④文型の記号の見方（2026-12-17 requests/2026-12-17-prep-mark-guide.json）。記号は④と同じ構造台帳から付ける。
+  const markGuide = useMemo(
+    () => (passage
+      ? markGuideForText(passage.id, passage.sentences.map((sentence, index) => ({
+        en: sentence.en,
+        ja: sentence.ja,
+        paragraphStart: sentence.paragraphStart,
+        markup: analyzeBasicReadingSentence(passage, index)?.structure?.markup,
+      })))
+      : null),
+    [passage],
+  )
   const words = passage ? basicReadingLevelWords(passage) : []
   const wordIds = words.map((word) => word.id)
   // 単語は、画面下部の「単語帳」で選んだ登録先にまとめて入れる（全部入っていれば外す）。
@@ -197,6 +211,8 @@ export function BasicReadingPrepPanel({ onRead, scrollToTop }) {
           ))}
         </div>
       </Card>
+
+      <SvocMarkGuide className="mb-4" guide={markGuide} onOpenSvoc={onOpenSvoc} contextId={passage.id} />
 
       {/* 事前学習：ほかの教材と同じ「暗記／テスト／一覧を確認」の並び */}
       <div className="px-1 pb-2">

@@ -232,7 +232,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-16-reading-words-retap-speech.json）。
   // 2026-12-17、同じ語源の単語の一覧の画面（src/screens/OriginWords.jsx）と本文の元の語を束へつなぐ部品（src/lib/etymologyOrigins.js）で 446
   // （requests/2026-12-17-etymology-origin-word-lists.json）。
-  assert.equal(result.learnerFiles, 446)
+  // 2026-12-17、長文の①準備の記号の見方の部品（src/components/SvocMarkGuide.jsx）と、その長文の実例・中心文を集める部品
+  // （src/lib/markGuide.js）で 448（requests/2026-12-17-prep-mark-guide.json）。
+  assert.equal(result.learnerFiles, 448)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -384,7 +386,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-17、語の成り立ちの元の語から開く同じ語源の単語の一覧の画面（src/screens/OriginWords.jsx。見出し・言語がないときの「語の部品」・
   // この語だけの知らせ・暗記とテストのボタンと読み上げ名・暗記とテストの題・カードへの入口・一覧の説明と行の名前・見つからないときの文）で 28 増えた
   // （requests/2026-12-17-etymology-origin-word-lists.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28)
+  // 2026-12-17、長文の①準備の記号の見方（src/components/SvocMarkGuide.jsx の見出し・説明・欄の名前・数の文・ボタンと、
+  // src/lib/markGuide.js の注釈の文。記号ごとの解説の中身は src/data/mark-guide.js）で 22 増えた（requests/2026-12-17-prep-mark-guide.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -465,7 +469,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // requests/2026-12-17-reading-check-question-ja.json）。
   // 2026-12-17、同じ語源の単語の一覧の画面の文言（28件のうち、語根カードの画面と同じ文・同じ画面で重なる文を除く）で +12
   // （requests/2026-12-17-etymology-origin-word-lists.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1 + 12)
+  // 2026-12-17、長文の①準備の記号の見方の文言（22件のうち、ほかの画面と同じ文を除く）で +21（requests/2026-12-17-prep-mark-guide.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1 + 12 + 21)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -604,6 +609,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-17、同じ語源の単語の一覧の画面（src/screens/OriginWords.jsx）・本文の元の語を束へつなぐ部品（src/lib/etymologyOrigins.js）・
     // 束の台帳（src/data/etymology-origins.js）で +3（requests/2026-12-17-etymology-origin-word-lists.json）。
+    + 3
+    // 2026-12-17、長文の①準備の記号の見方の部品（src/components/SvocMarkGuide.jsx）・実例と中心文を集める部品（src/lib/markGuide.js）・
+    // 記号ごとの解説（src/data/mark-guide.js）で +3（requests/2026-12-17-prep-mark-guide.json）。
     + 3)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
@@ -818,7 +826,11 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     - 12
     // 2026-12-17、本文の元の語の束の台帳（src/data/etymology-origins.js。5,723束の言語名と本文に書かれた意味）で +10679、
     // 同じ語源の単語の一覧の画面の文言で +28（requests/2026-12-17-etymology-origin-word-lists.json）。
-    + 10679 + 28)
+    + 10679 + 28
+    // 2026-12-17、長文の①準備の記号の見方：記号9種類の解説・読む手順6段・中心文の見つけ方・評論でない長文の代わりに追う点
+    // （src/data/mark-guide.js）、中心文の段落を付けない理由18件（src/data/key-sentences.js）、部品の文言22件で +123
+    // （requests/2026-12-17-prep-mark-guide.json）。
+    + 123)
   assert.equal(result.issues.length, 0)
 })
 

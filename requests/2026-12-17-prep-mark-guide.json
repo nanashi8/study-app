@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-17-prep-mark-guide",
+  "title": "英語の長文の①準備に、④文型の記号（▷ ▷◁ ◁ ⬜︎ ◯・二重下線・例の括弧・波線・赤のキーセンテンス）とトピックセンテンス（中心文）の解説を足し、④でルールを当てて読む手順と記号での判断のしかたを、その長文の実例と結んで解説する",
+  "asked": [
+    "長文の準備で、記号やトピックセンテンス等の解説を追加して、④文型でルールを適用した読解や記号による判断方法を絡めて解説しなさい。"
+  ],
+  "sessions": [
+    "2ca71a33-05df-4136-b178-7b51a3711d6d"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "guide-on-every-prep",
+      "text": "①準備の段がある英語の長文のすべてで、①準備に「④文型の記号の見方」の欄が出る（受験長文・ロングリーディングの ReadingPrepPanel、基礎長文の BasicReadingPrepPanel、名作の英語の①）",
+      "population": "①準備のある英語の長文の全99本（受験長文・ロングリーディング42本・基礎長文50本・名作の英語7作品）と、①準備を描く3つの部品",
+      "check": "node --test tests/prep-mark-guide.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "symbol-explanations",
+      "text": "記号の種類ごとに、何を表すか・見分ける語・判断のしかた（読むときにどうするか）・④文型でどう見えるか（主節と M の節の関係など）・使う読解ルールを書く",
+      "population": "④文型の記号の全9種類（順接▷・逆接▷◁・理由◁・要約説明⬜︎・並列追加◯・二重下線・例の括弧・波線・キーセンテンスの赤）",
+      "check": "node --test tests/prep-mark-guide.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "passage-examples",
+      "text": "その長文の④に出る記号の種類ごとに、その長文の実例の文（記号の付く語を示し、和訳つき）を出し、判断のしかたと結ぶ",
+      "population": "全99本で、④に1か所以上出る（長文, 記号の種類）の組の全件",
+      "check": "node --test tests/prep-mark-guide.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "topic-sentences",
+      "text": "トピックセンテンス（中心文）の見つけ方を解説し、評論の長文ではその長文のキーセンテンスを段落の番号つきで全部並べる。キーセンテンスのない長文（物語など）には、赤が付かない理由と代わりに追う点を書く",
+      "population": "全99本（キーセンテンスのある66本はその全キーセンテンス、ない33本は理由）",
+      "check": "node --test tests/prep-mark-guide.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "procedure",
+      "text": "④文型で記号とルールを当てて読む手順（中心文の主節の S・V をつかむ → 逆接の後ろを主張として読む → 理由・例の M を支えとして読む → 指示語の指す内容を前から探す など）を、手順ごとに読解ルールへつないで解説する",
+      "population": "手順の全段と、各段が指す読解ルール（READING_RULES にある id）",
+      "check": "node --test tests/prep-mark-guide.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "screen",
+      "text": "画面で①準備を開くと欄が出て、④文型へ進むボタンで④に移る（代表の長文：受験長文・基礎長文・名作の英語）",
+      "population": "①準備を描く3つの部品の代表3本",
+      "check": "node --test tests/prep-mark-guide-screen.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この変更のコミット",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

@@ -280,6 +280,7 @@ function BasicReadingLesson({ passageId, defaultStep }) {
         prep={(
           <BasicReadingPrepPanel
             onRead={() => setStep('words')}
+            onOpenSvoc={() => setStep('svoc')}
             scrollToTop={() => { if (scrollRef.current) scrollRef.current.scrollTop = 0 }}
           />
         )}

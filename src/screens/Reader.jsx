@@ -121,6 +121,7 @@ export function ReaderScreen({ defaultStep = 'words' }) {
         prep={(
           <ReadingPrepPanel
             onRead={() => setStep('words')}
+            onOpenSvoc={() => setStep('svoc')}
             scrollToTop={() => { if (scrollRef.current) scrollRef.current.scrollTop = 0 }}
           />
         )}

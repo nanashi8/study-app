@@ -17,7 +17,7 @@ const built = await buildKeySentences()
 test('ledger: 英語の全長文・現代文の評論の全段落に判断があり、書き出した台帳と画面のデータが判断と同じ', () => {
   assert.deepEqual(built.problems, [])
   assert.equal(read('docs/audits/key-sentences-ledger.json'), ledgerJson(built.ledger), 'node scripts/key-sentences.mjs で書き直す')
-  assert.equal(read('src/data/key-sentences.js'), keyModule(built.englishKeys, built.gendaiKeys), 'node scripts/key-sentences.mjs で書き直す')
+  assert.equal(read('src/data/key-sentences.js'), keyModule(built.englishKeys, built.gendaiKeys, built.englishParagraphKeys), 'node scripts/key-sentences.mjs で書き直す')
   // 2026-12-13 の時点：英語の評論の段落からキーセンテンス 492文、現代文の評論15本・109段落から 106文
   assert.equal(ENGLISH_KEY_SENTENCES.size, 492)
   assert.equal(Object.keys(GENDAI_KEY_SENTENCES).length, 15)
