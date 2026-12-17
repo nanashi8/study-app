@@ -1,5 +1,5 @@
 import { spellingQuizParams, withSpellingStatus } from '../lib/spellingQuiz.js'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useScreenParam, useStore } from '../store/useStore.js'
 import { getPassage } from '../data/passages.js'
 import { getLevel } from '../data/levels.js'
@@ -15,23 +15,18 @@ import { LearningEntryCard } from '../components/LearningEntryCard.jsx'
 import { LearningViewTabs } from '../components/LearningViewTabs.jsx'
 import { NormalLearningRecordList } from '../components/NormalLearningRecordListLoader.jsx'
 import { useWordBookSlot, wordBookSlotButtonText } from '../components/WordBookSlot.jsx'
-import { SceneBundleRows, SceneBundleSheet } from '../components/SceneBundles.jsx'
 import { wordBookRef } from '../lib/wordBooks.js'
 import { Button, Card, Chip, cx } from '../components/ui.jsx'
 import { summarizeSrsItems } from '../lib/contentProgress.js'
 import { scrollScreenToTop } from '../lib/screenScroll.js'
-import {
-  getSceneBundle,
-  sceneBundleLaunch,
-  sceneBundleWordCount,
-  sceneBundlesForPassage,
-} from '../lib/sceneBundles.js'
+import { readingKeyPointsFor } from '../lib/readingKeyPoints.js'
 import {
   ArrowRight,
   BookOpen,
   Bookmark,
   Cards,
   Check,
+  Lightbulb,
 } from '../components/Icons.jsx'
 
 const readPrepView = (value) => (value === 'list' ? 'list' : 'prep')
@@ -43,23 +38,11 @@ export function ReadingPrepPanel({ onRead, onOpenSvoc, scrollToTop }) {
   const params = useStore((state) => state.params)
   const passageId = params.passageId
   const navigate = useStore((state) => state.navigate)
-  const replaceParams = useStore((state) => state.replaceParams)
   const srs = useStore((state) => state.srs)
   // 表示とタブは params に置き、語の詳細や暗記から戻ったときも同じ一覧・同じ位置から続ける。
   const [view, setView] = useScreenParam('view', readPrepView)
   const [tab, setTab] = useScreenParam('listTab', readListTab)
   const [detail, setDetail] = useState(null)
-  // 場面の束の暗記・テストから戻ったときは、その束を開いたままにして、次のテストや本文へ進めるようにする。
-  const [openBundle, setOpenBundle] = useState(() => {
-    const bundle = getSceneBundle(params.bundleId)
-    return bundle?.passageId === passageId ? bundle : null
-  })
-
-  // 開き直す束は一度だけ使う。残すと、次に別の画面から戻ったときにも同じ束が開いてしまう。
-  useEffect(() => {
-    if (params.bundleId) replaceParams({ ...params, bundleId: undefined })
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
   const passage = getPassage(passageId)
   // 読解画面が文ごと・設問ごとに出すルールを全部集めるので、本文の解析は一度だけにする。
   const passageRules = useMemo(
@@ -92,7 +75,7 @@ export function ReadingPrepPanel({ onRead, onOpenSvoc, scrollToTop }) {
 
   const level = getLevel(passage.level)
   const { words, phrases } = getReadingStudy(passage)
-  const sceneBundles = sceneBundlesForPassage(passage.id)
+  const keyPoints = readingKeyPointsFor(passage.id)
   const passageApproach = readingApproachForPassage(passage)
   const passageRuleGroups = passageRules.reduce((groups, rule) => {
     const last = groups.at(-1)
@@ -133,20 +116,6 @@ export function ReadingPrepPanel({ onRead, onOpenSvoc, scrollToTop }) {
       continueTo,
       returnTo: { screen: 'readingPrep', params: { passageId } },
     })
-
-  // 場面の束は、終えたらこの準備画面の同じ束へ戻る。本文から戻る先（params.returnTo）も持ち越す。
-  const studyBundle = (bundle, mode) => {
-    const target = {
-      screen: 'readingPrep',
-      params: { passageId, bundleId: bundle.id, ...(params.returnTo ? { returnTo: params.returnTo } : {}) },
-    }
-    const { screen, params: launchParams } = sceneBundleLaunch(bundle, mode, {
-      continueTo: { ...target, label: '場面の束に戻る' },
-      returnTo: target,
-    })
-    setOpenBundle(null)
-    navigate(screen, launchParams)
-  }
 
   const readPassage = () => onRead?.()
 
@@ -273,34 +242,35 @@ export function ReadingPrepPanel({ onRead, onOpenSvoc, scrollToTop }) {
       </div>
 
       <div className="space-y-3">
-        {sceneBundles.length > 0 && (
-          <Card className="overflow-hidden" data-reading-prep-scenes>
-            <div className="flex items-start gap-3 px-4 pb-3 pt-4">
+        {keyPoints && (
+          // 読解の要点（requests/2026-12-18-reading-key-points.json。場面の束の欄を置きかえた）。
+          <Card className="overflow-hidden" data-reading-prep-key-points>
+            <button
+              type="button"
+              onClick={() => navigate('readingKeyPoints', { passageId: passage.id })}
+              className="flex w-full items-start gap-3 p-4 text-left active:bg-brand-50"
+              aria-label={`${passage.titleJa}の読解の要点を見る`}
+            >
               <span
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
                 style={{ backgroundColor: `${level.color}22`, color: level.color }}
                 aria-hidden="true"
               >
-                <Cards size={22} />
+                <Lightbulb size={22} />
               </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-lg font-extrabold text-ink">場面の束</h3>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center justify-between gap-2">
+                  <span className="font-display text-lg font-extrabold text-ink">{'読解の要点'}</span>
                   <span className="shrink-0 text-xs font-extrabold tabular-nums text-ink/45">
-                    {sceneBundles.length}束・{sceneBundleWordCount(sceneBundles)}語
+                    {`読み方の要点${keyPoints.keypoints.length}文`}
                   </span>
-                </div>
-                <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/50">
-                  本文の場面ごとに分けた語を、1束ずつ暗記する
-                </p>
-              </div>
-            </div>
-            <SceneBundleRows
-              bundles={sceneBundles}
-              srs={srs}
-              onOpen={setOpenBundle}
-              className="border-t border-slate-100"
-            />
+                </span>
+                <span className="mt-0.5 block text-xs font-bold leading-relaxed text-ink/50">
+                  {'文章の流れと主張、読み違えやすい文を先に見ておく'}
+                </span>
+              </span>
+              <ArrowRight size={18} className="mt-1 shrink-0 text-brand-500" />
+            </button>
           </Card>
         )}
 
@@ -444,18 +414,6 @@ export function ReadingPrepPanel({ onRead, onOpenSvoc, scrollToTop }) {
           </Button>
         </>
       )}
-
-      <SceneBundleSheet
-        bundle={openBundle}
-        onClose={() => setOpenBundle(null)}
-        onStudy={() => studyBundle(openBundle, 'study')}
-        onQuiz={() => studyBundle(openBundle, 'quiz')}
-        onSpellingQuiz={() => studyBundle(openBundle, 'spelling')}
-        onRead={() => {
-          setOpenBundle(null)
-          readPassage()
-        }}
-      />
 
       {/* 熟語・表現の詳細は、暗記カードと同じカードを開いた面で出す。 */}
       <PhraseDetailSheet

@@ -10,7 +10,7 @@ import { ScreenHeader } from '../components/AppShell.jsx'
 import { Card, Chip, cx } from '../components/ui.jsx'
 import { LearningStatusBars } from '../components/LearningStatusBars.jsx'
 import { summarizeCompletionItems } from '../lib/contentProgress.js'
-import { ArrowRight, Check, Headphones } from '../components/Icons.jsx'
+import { ArrowRight, Check, Headphones, Lightbulb } from '../components/Icons.jsx'
 import { readChoice } from '../lib/screenParams.js'
 
 const FILTERS = [
@@ -85,6 +85,25 @@ export function LiteratureLibraryScreen() {
           <p className="mt-2 text-[10px] font-bold leading-relaxed text-ink/45">
             英語名作は読解チェックの結果、古典・漢文は読了状況を表示します。
           </p>
+        </Card>
+
+        <Card className="overflow-hidden" data-reading-key-points-entry data-return-row="readingKeyPoints">
+          <button
+            type="button"
+            onClick={() => navigate('readingKeyPoints', { group: 'literature' })}
+            className="flex w-full items-center gap-3 p-4 text-left active:bg-teal-50"
+          >
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-700">
+              <Lightbulb size={21} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-base font-extrabold text-ink">{'英語の名作の読解の要点'}</span>
+              <span className="mt-0.5 block text-xs font-bold leading-relaxed text-ink/50">
+                {'作品ごとに、場面の流れと要点・読み違えやすい文の読み方をまとめて見る'}
+              </span>
+            </span>
+            <ArrowRight size={19} className="shrink-0 text-teal-600" />
+          </button>
         </Card>
 
         <div className="grid grid-cols-4 rounded-2xl bg-teal-100 p-1">

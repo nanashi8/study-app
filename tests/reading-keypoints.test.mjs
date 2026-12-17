@@ -9,7 +9,7 @@ import { englishReadingSentences } from '../scripts/lib/english-reading-sentence
 
 const REVIEW = new URL('../scripts/data/reading-keypoint-review.tsv', import.meta.url)
 const DECISIONS = new Set(['載せる', 'その本のより読み違えやすい文を選んだ', '読み違えやすい形なし'])
-// 5級・4級の受験長文と基礎長文は 0〜1文。
+// 5級・4級の受験長文と基礎長文は 0〜1文（読解の要点のため、2026-12-18 から全本に1文以上ある。全本1文以上は tests/reading-key-points.test.mjs）。
 const EASY = /^(?:p_[54]_|br[54]_)/
 
 function reviewRows() {
@@ -64,5 +64,6 @@ test('1本につき特に読み違えやすい数文（10文に1〜2文、5級�
   }
   assert.deepEqual(problems, [])
   // 2026-12-15、ライクロフトの私記の83文のうち読み違えやすい14文に載せた（requests/2026-12-15-ryecroft-literature.json）。
-  assert.equal(Object.keys(READING_KEYPOINTS).length, 291 + 14)
+  // 2026-12-18、読解の要点のため、キーポイントが1つもなかった5級・4級の21本に1文ずつ足した（requests/2026-12-18-reading-key-points.json）。
+  assert.equal(Object.keys(READING_KEYPOINTS).length, 291 + 14 + 21)
 })

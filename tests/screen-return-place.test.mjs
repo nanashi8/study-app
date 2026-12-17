@@ -174,12 +174,12 @@ test('進む画面は先頭から、戻る画面は離れたときの位置と�
 
     // 戻り先の指定で戻る：指定に無い見え方（準備画面の一覧・タブ・本文から戻る先）は、
     // 離れたときの params で補う。
-    const toBundles = { screen: 'sceneBundles', params: { levelId: 'pre2' } }
+    const toBundles = { screen: 'readingKeyPoints', params: { levelId: 'pre2' } }
     useStore.setState({
       screen: 'vocabStudy',
       params: { returnTo: { screen: 'readingPrep', params: { passageId: 'p1' } } },
       stack: [
-        { screen: 'sceneBundles', params: { levelId: 'pre2' } },
+        { screen: 'readingKeyPoints', params: { levelId: 'pre2' } },
         {
           screen: 'readingPrep',
           params: { passageId: 'p1', view: 'list', listTab: 'phrases', returnTo: toBundles },
@@ -195,17 +195,17 @@ test('進む画面は先頭から、戻る画面は離れたときの位置と�
       listTab: 'phrases',
       returnTo: toBundles,
     })
-    assert.deepEqual(useStore.getState().stack, [{ screen: 'sceneBundles', params: { levelId: 'pre2' } }])
+    assert.deepEqual(useStore.getState().stack, [{ screen: 'readingKeyPoints', params: { levelId: 'pre2' } }])
     assert.deepEqual(requestedScreenPlace(), place)
 
-    // 指定した値はそのまま使う（場面の束は、暗記を終えたら同じ束を開き直す）。
+    // 指定した値はそのまま使う（読解の要点の一覧へ、選んだ級と組で戻る）。
     useStore.setState({
       screen: 'vocabStudy',
-      params: { returnTo: { screen: 'sceneBundles', params: { levelId: 'pre2', bundleId: 'b1' } } },
-      stack: [{ screen: 'sceneBundles', params: { levelId: '2' }, place }],
+      params: { returnTo: { screen: 'readingKeyPoints', params: { levelId: 'pre2', group: 'basic' } } },
+      stack: [{ screen: 'readingKeyPoints', params: { levelId: '2' }, place }],
     })
     useStore.getState().globalBack()
-    assert.deepEqual(useStore.getState().params, { levelId: 'pre2', bundleId: 'b1' })
+    assert.deepEqual(useStore.getState().params, { levelId: 'pre2', group: 'basic' })
 
     // 一覧の条件だけを変える操作は、頼んだ位置を変えない。
     useStore.getState().replaceParams({ levelId: '2' })
@@ -273,7 +273,7 @@ test('一覧の見え方は params に置き、戻ったときも同じ一覧・
 test('押した行と画面の中の欄に目印を付け、表示のたびに先頭へ戻す処理を置かない', () => {
   const rows = {
     'src/screens/ReadingList.jsx': /data-return-row=\{p\.id\}/,
-    'src/screens/SceneBundles.jsx': /data-return-row=\{passage\.id\}/,
+    'src/screens/ReadingKeyPoints.jsx': /data-return-row=\{item\.id\}/,
     'src/screens/Roots.jsx': /data-return-row=\{card\.id\}/,
     'src/screens/Grammar.jsx': /data-return-row=\{unit\.id\}/,
     'src/screens/LiteratureLibrary.jsx': /data-return-row=\{work\.id\}/,

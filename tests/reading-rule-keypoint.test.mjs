@@ -32,6 +32,13 @@ test('長文読解の画面・部品は、欄を合図・キーポイントと�
   assert.ok(files.length >= 10, `長文読解の画面・部品 ${files.length} 本`)
   for (const file of files) {
     const text = readFileSync(join(root, file), 'utf8')
+    // 読解の要点のページ（2026-12-18、requests/2026-12-18-reading-key-points.json）は、③の段の文ごとの「キーポイント」
+    // （LayeredReadingText.jsx。ルールの欄の目印とは別のもの）を長文ごとに並べるので、その見出しにだけキーポイントと書く。
+    // ルールの欄（rule.signal）は出さない。
+    if (file === 'src/screens/ReadingKeyPoints.jsx') {
+      assert.doesNotMatch(text, /合図|rule\.signal/, file)
+      continue
+    }
     assert.doesNotMatch(text, /合図|キーポイント/, file)
   }
   const expected = {

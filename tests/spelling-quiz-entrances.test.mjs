@@ -4,7 +4,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { SCENE_BUNDLES, sceneBundleLaunch } from '../src/lib/sceneBundles.js'
 import { wordBookLaunchTarget } from '../src/lib/wordBookLaunch.js'
 
 const ROOT = new URL('..', import.meta.url).pathname
@@ -58,7 +57,6 @@ test('vocabQuiz・phraseQuiz へ入るファイルは、すべてスペルのテ
   assert.deepEqual(entrances.sort(), [
     'src/components/IdiomFormGuide.jsx',
     'src/lib/learningAnalyticsReport.js',
-    'src/lib/sceneBundles.js',
     'src/lib/wordBookLaunch.js',
     'src/screens/BasicReadingPrep.jsx',
     'src/screens/CustomWords.jsx',
@@ -85,7 +83,6 @@ test('英単語・熟語の入口カードは、意味のテストの数だけ�
     'src/screens/Phrases.jsx',
     'src/screens/ReadingPrep.jsx',
     'src/screens/BasicReadingPrep.jsx',
-    'src/screens/SceneBundles.jsx',
   ]
   for (const rel of cardFiles) {
     const source = readFileSync(join(ROOT, rel), 'utf8')
@@ -98,7 +95,6 @@ test('英単語・熟語の入口カードは、意味のテストの数だけ�
   for (const rel of [
     'src/components/IdiomFormGuide.jsx',
     'src/screens/ReadingSummary.jsx',
-    'src/components/SceneBundles.jsx',
     'src/components/WordListSheet.jsx',
     'src/screens/MyList.jsx',
     'src/components/CustomCardItems.jsx',
@@ -115,7 +111,7 @@ test('英単語・熟語の入口カードは、意味のテストの数だけ�
   assert.match(readFileSync(join(ROOT, 'src/screens/OriginWords.jsx'), 'utf8'), /data-origin-word-spelling-action/, 'OriginWords.jsx にスペルのテストのボタンがない')
 })
 
-test('単語帳・場面の束の行き先は、スペルを選ぶとスペルのテストになる', () => {
+test('単語帳の行き先は、スペルを選ぶとスペルのテストになる', () => {
   for (const domain of ['vocab', 'phrases']) {
     const meaning = wordBookLaunchTarget(domain, 'quiz', ['x'], { title: 't' })
     const spelling = wordBookLaunchTarget(domain, 'spelling', ['x'], { title: 't' })
@@ -125,11 +121,7 @@ test('単語帳・場面の束の行き先は、スペルを選ぶとスペル�
   }
   // 英単語・熟語のほかの教材は、スペルを渡しても今までのテストのまま。
   assert.equal(wordBookLaunchTarget('grammar', 'spelling', ['x'], {}).params.quizType, undefined)
-  const bundle = SCENE_BUNDLES[0]
-  assert.equal(sceneBundleLaunch(bundle, 'quiz').params.quizType, undefined)
-  const spelling = sceneBundleLaunch(bundle, 'spelling')
-  assert.equal(spelling.screen, 'vocabQuiz')
-  assert.equal(spelling.params.quizType, 'spelling')
+  // 場面の束（2026-12-18 に読解の要点へ置きかえてなくした。requests/2026-12-18-reading-key-points.json）の行き先は確かめない。
 })
 
 test('利用者に確かめた形（入口・1文字ずつ・記号・構文・1文字ごとの正誤・記録）が依頼台帳に残っている', () => {

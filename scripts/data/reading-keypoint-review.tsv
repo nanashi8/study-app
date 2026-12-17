@@ -2,7 +2,7 @@
 p_5_lost_notebook	1		読み違えやすい形なし
 p_5_lost_notebook	2		読み違えやすい形なし
 p_5_lost_notebook	3		読み違えやすい形なし
-p_5_lost_notebook	4		読み違えやすい形なし
+p_5_lost_notebook	4	理由を表す節	載せる
 p_5_lost_notebook	5		読み違えやすい形なし
 p_5_lost_notebook	6		読み違えやすい形なし
 p_5_lost_notebook	7		読み違えやすい形なし
@@ -187,7 +187,7 @@ p_5_school_open_day	5		読み違えやすい形なし
 p_5_school_open_day	6		読み違えやすい形なし
 p_5_school_open_day	7		読み違えやすい形なし
 p_5_school_open_day	8		読み違えやすい形なし
-p_5_school_open_day	9		読み違えやすい形なし
+p_5_school_open_day	9	条件を表す節	載せる
 p_5_school_open_day	10		読み違えやすい形なし
 p_4_bicycle_safety	1		読み違えやすい形なし
 p_4_bicycle_safety	2		読み違えやすい形なし
@@ -201,7 +201,7 @@ p_4_bicycle_safety	9		読み違えやすい形なし
 p_4_bicycle_safety	10		読み違えやすい形なし
 p_4_bicycle_safety	11		読み違えやすい形なし
 p_4_bicycle_safety	12		読み違えやすい形なし
-p_4_bicycle_safety	13		読み違えやすい形なし
+p_4_bicycle_safety	13	that の名詞節・関係代名詞の節	載せる
 p_3_lunch_food_waste	1	長い主語6	その本のより読み違えやすい文を選んだ
 p_3_lunch_food_waste	2	譲歩を表す副詞節	その本のより読み違えやすい文を選んだ
 p_3_lunch_food_waste	3		読み違えやすい形なし
@@ -369,7 +369,7 @@ p_5_weather_field_trip	4		読み違えやすい形なし
 p_5_weather_field_trip	5		読み違えやすい形なし
 p_5_weather_field_trip	6		読み違えやすい形なし
 p_5_weather_field_trip	7		読み違えやすい形なし
-p_5_weather_field_trip	8		読み違えやすい形なし
+p_5_weather_field_trip	8	条件を表す節	載せる
 p_5_weather_field_trip	9		読み違えやすい形なし
 p_5_weather_field_trip	10		読み違えやすい形なし
 p_4_emergency_map	1		読み違えやすい形なし
@@ -572,7 +572,7 @@ p_5_hot_summer_school	3		読み違えやすい形なし
 p_5_hot_summer_school	4		読み違えやすい形なし
 p_5_hot_summer_school	5		読み違えやすい形なし
 p_5_hot_summer_school	6		読み違えやすい形なし
-p_5_hot_summer_school	7	文頭の長い修飾	その本のより読み違えやすい文を選んだ
+p_5_hot_summer_school	7	指示する語句	載せる
 p_5_hot_summer_school	8		読み違えやすい形なし
 p_5_hot_summer_school	9		読み違えやすい形なし
 p_5_hot_summer_school	10		読み違えやすい形なし
@@ -1527,7 +1527,7 @@ br5_family	7		読み違えやすい形なし
 br5_family	8		読み違えやすい形なし
 br5_family	9		読み違えやすい形なし
 br5_family	10		読み違えやすい形なし
-br5_family	11		読み違えやすい形なし
+br5_family	11	指示する語	載せる
 br5_family	12		読み違えやすい形なし
 br5_school_day	1		読み違えやすい形なし
 br5_school_day	2		読み違えやすい形なし
@@ -1547,8 +1547,8 @@ br5_big_game	5		読み違えやすい形なし
 br5_big_game	6		読み違えやすい形なし
 br5_big_game	7		読み違えやすい形なし
 br5_big_game	8		読み違えやすい形なし
-br5_big_game	9		読み違えやすい形なし
-br5_mr_sato	1	同格の名詞句	その本のより読み違えやすい文を選んだ
+br5_big_game	9	逆接	載せる
+br5_mr_sato	1	挿入	載せる
 br5_mr_sato	2		読み違えやすい形なし
 br5_mr_sato	3		読み違えやすい形なし
 br5_mr_sato	4		読み違えやすい形なし
@@ -1562,7 +1562,7 @@ br5_curry	3		読み違えやすい形なし
 br5_curry	4		読み違えやすい形なし
 br5_curry	5		読み違えやすい形なし
 br5_curry	6		読み違えやすい形なし
-br5_curry	7		読み違えやすい形なし
+br5_curry	7	受け身	載せる
 br5_curry	8		読み違えやすい形なし
 br5_curry	9		読み違えやすい形なし
 br5_picnic_day	1		読み違えやすい形なし
@@ -1573,14 +1573,14 @@ br5_picnic_day	5		読み違えやすい形なし
 br5_picnic_day	6		読み違えやすい形なし
 br5_picnic_day	7		読み違えやすい形なし
 br5_picnic_day	8		読み違えやすい形なし
-br5_picnic_day	9		読み違えやすい形なし
+br5_picnic_day	9	条件を表す節	載せる
 br5_penguins	1		読み違えやすい形なし
 br5_penguins	2		読み違えやすい形なし
 br5_penguins	3		読み違えやすい形なし
 br5_penguins	4		読み違えやすい形なし
 br5_penguins	5		読み違えやすい形なし
 br5_penguins	6		読み違えやすい形なし
-br5_penguins	7	同格の名詞句	その本のより読み違えやすい文を選んだ
+br5_penguins	7	同格の名詞句	載せる
 br5_penguins	8		読み違えやすい形なし
 br5_winter	1		読み違えやすい形なし
 br5_winter	2		読み違えやすい形なし
@@ -1590,7 +1590,7 @@ br5_winter	5	that が省略された名詞節	その本のより読み違えや�
 br5_winter	6		読み違えやすい形なし
 br5_winter	7		読み違えやすい形なし
 br5_winter	8	that が省略された名詞節	その本のより読み違えやすい文を選んだ
-br5_winter	9		読み違えやすい形なし
+br5_winter	9	譲歩	載せる
 br5_winter	10	that が省略された名詞節	その本のより読み違えやすい文を選んだ
 br5_big_sale	1		読み違えやすい形なし
 br5_big_sale	2	同格の名詞句,記号,長い主語10	その本のより読み違えやすい文を選んだ
@@ -1605,7 +1605,7 @@ br5_card_for_lisa	1		読み違えやすい形なし
 br5_card_for_lisa	2		読み違えやすい形なし
 br5_card_for_lisa	3		読み違えやすい形なし
 br5_card_for_lisa	4		読み違えやすい形なし
-br5_card_for_lisa	5		読み違えやすい形なし
+br5_card_for_lisa	5	関係代名詞の節	載せる
 br5_card_for_lisa	6		読み違えやすい形なし
 br5_card_for_lisa	7	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
 br5_card_for_lisa	8		読み違えやすい形なし
@@ -1615,7 +1615,7 @@ br4_autumn_event	2		読み違えやすい形なし
 br4_autumn_event	3		読み違えやすい形なし
 br4_autumn_event	4	記号	その本のより読み違えやすい文を選んだ
 br4_autumn_event	5		読み違えやすい形なし
-br4_autumn_event	6	同格の名詞句,記号,長い主語12	その本のより読み違えやすい文を選んだ
+br4_autumn_event	6	コロン・並列	載せる
 br4_autumn_event	7	記号	その本のより読み違えやすい文を選んだ
 br4_autumn_event	8		読み違えやすい形なし
 br4_autumn_event	9		読み違えやすい形なし
@@ -1629,20 +1629,20 @@ br4_new_captain	5		読み違えやすい形なし
 br4_new_captain	6		読み違えやすい形なし
 br4_new_captain	7		読み違えやすい形なし
 br4_new_captain	8		読み違えやすい形なし
-br4_new_captain	9	構文	その本のより読み違えやすい文を選んだ
+br4_new_captain	9	逆接	載せる
 br4_himeji_trip	1		読み違えやすい形なし
 br4_himeji_trip	2	同格の名詞句	その本のより読み違えやすい文を選んだ
 br4_himeji_trip	3		読み違えやすい形なし
 br4_himeji_trip	4		読み違えやすい形なし
 br4_himeji_trip	5		読み違えやすい形なし
-br4_himeji_trip	6		読み違えやすい形なし
+br4_himeji_trip	6	指示する語	載せる
 br4_himeji_trip	7		読み違えやすい形なし
 br4_himeji_trip	8	文頭の長い修飾	その本のより読み違えやすい文を選んだ
 br4_himeji_trip	9		読み違えやすい形なし
 br4_email_emma	1		読み違えやすい形なし
 br4_email_emma	2		読み違えやすい形なし
 br4_email_emma	3		読み違えやすい形なし
-br4_email_emma	4		読み違えやすい形なし
+br4_email_emma	4	指示する語句	載せる
 br4_email_emma	5		読み違えやすい形なし
 br4_email_emma	6	並列	その本のより読み違えやすい文を選んだ
 br4_email_emma	7		読み違えやすい形なし
@@ -1654,7 +1654,7 @@ br4_birthday_cake	2		読み違えやすい形なし
 br4_birthday_cake	3		読み違えやすい形なし
 br4_birthday_cake	4		読み違えやすい形なし
 br4_birthday_cake	5		読み違えやすい形なし
-br4_birthday_cake	6		読み違えやすい形なし
+br4_birthday_cake	6	受け身	載せる
 br4_birthday_cake	7	文頭の長い修飾	その本のより読み違えやすい文を選んだ
 br4_birthday_cake	8		読み違えやすい形なし
 br4_reading_club	1		読み違えやすい形なし
@@ -1664,14 +1664,14 @@ br4_reading_club	4		読み違えやすい形なし
 br4_reading_club	5		読み違えやすい形なし
 br4_reading_club	6		読み違えやすい形なし
 br4_reading_club	7	文頭の長い修飾	その本のより読み違えやすい文を選んだ
-br4_reading_club	8		読み違えやすい形なし
+br4_reading_club	8	部分否定	載せる
 br4_reading_club	9		読み違えやすい形なし
 br4_reading_club	10	長い主語7	その本のより読み違えやすい文を選んだ
 br4_reading_club	11		読み違えやすい形なし
 br4_piano	1		読み違えやすい形なし
 br4_piano	2		読み違えやすい形なし
 br4_piano	3		読み違えやすい形なし
-br4_piano	4	長い主語6	その本のより読み違えやすい文を選んだ
+br4_piano	4	関係代名詞の節・長い主語	載せる
 br4_piano	5		読み違えやすい形なし
 br4_piano	6		読み違えやすい形なし
 br4_piano	7		読み違えやすい形なし
@@ -1697,7 +1697,7 @@ br4_my_uncle	6	that が省略された名詞節	その本のより読み違え�
 br4_my_uncle	7	関係代名詞 what の節	その本のより読み違えやすい文を選んだ
 br4_elephants	1		読み違えやすい形なし
 br4_elephants	2		読み違えやすい形なし
-br4_elephants	3		読み違えやすい形なし
+br4_elephants	3	挿入	載せる
 br4_elephants	4		読み違えやすい形なし
 br4_elephants	5		読み違えやすい形なし
 br4_elephants	6		読み違えやすい形なし

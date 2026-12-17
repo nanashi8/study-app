@@ -19,7 +19,8 @@ import {
 test('prep-words-appear: 準備の語は本文に出て、重点語ケースの語は本文の語と分けて持つ（画面には出さない）', () => {
   const result = prepWordsAppearGaps()
   assert.deepEqual(result.gaps, [])
-  assert.ok(result.pairs >= 2400, `長文×語の組 ${result.pairs}`)
+  // 2026-12-18、場面の束（準備の語の一部）を読解の要点に置きかえてなくし、組は 1,724（requests/2026-12-18-reading-key-points.json）。
+  assert.ok(result.pairs >= 1700, `長文×語の組 ${result.pairs}`)
   for (const passage of ALL_PASSAGES) {
     const { words, caseWords } = getReadingStudy(passage)
     if (passage.extended) {
@@ -38,7 +39,8 @@ test('prep-words-sense: 準備の語の本文での意味をカードで学べ�
   const result = prepSenseGap()
   assert.deepEqual(result.problems, [])
   assert.deepEqual(result.stale, [])
-  assert.ok(result.occurrences >= 3000)
+  // 2026-12-18、場面の束をなくして本文での出方は 2,452（束だけの語の台帳の行 285 を外した）。
+  assert.ok(result.occurrences >= 2400)
   // 本文の意味がカードに無かった13語は、カード裏のほかの意味に足した。
   for (const id of ['perform', 'moderation', 'circulation', 'deliberate', 'population', 'heavy', 'grow', 'organize', 'judge', 'track', 'narrow', 'script', 'plant']) {
     assert.ok((getWord(id).otherSenses ?? []).length > 0, `${id} のほかの意味`)

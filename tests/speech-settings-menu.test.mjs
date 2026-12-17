@@ -355,8 +355,8 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
     writing: ['screens/Writing', 'screens/WritingPlay', 'screens/WritingExam', 'screens/WritingGrammarReview'],
     roots: ['screens/Roots', 'screens/RootDetail', 'screens/EtymologyPack', 'screens/EtymologyStudy', 'screens/EtymologyQuiz'],
     readingList: [
-      'screens/ReadingList', 'screens/ReadingPrep', 'screens/Reader', 'screens/ReadingSummary', 'screens/SceneBundles',
-      'components/ExtendedReader', 'components/LongSentenceTranslation', 'components/SceneBundles',
+      'screens/ReadingList', 'screens/ReadingPrep', 'screens/Reader', 'screens/ReadingSummary', 'screens/ReadingKeyPoints',
+      'components/ExtendedReader', 'components/LongSentenceTranslation',
     ],
     basicReading: ['screens/BasicReading', 'screens/BasicReadingLesson'],
     phrases: ['screens/Phrases', 'screens/PhraseStudy', 'screens/PhraseQuiz'],
@@ -518,7 +518,7 @@ test('全画面共通の読み上げ再生パネルに6操作を一つずつ備�
   assert.match(speakButton, /visibleSpeechButtons/)
 })
 
-test('読み上げを持つ全34 UIモジュールが共通プレイヤー経由になる', () => {
+test('読み上げを持つ全33 UIモジュールが共通プレイヤー経由になる', () => {
   const files = ['components', 'screens'].flatMap((directory) =>
     readdirSync(new URL(`../src/${directory}/`, import.meta.url))
       .filter((filename) => filename.endsWith('.jsx'))
@@ -547,7 +547,8 @@ test('読み上げを持つ全34 UIモジュールが共通プレイヤー経由
   // （requests/2026-12-11-vocab-test-meaning-spelling.json）。
   // 2026-12-11、テストの答え合わせの選択肢の一覧（components/ChoiceExplanations.jsx）の行ごとの発音ボタンで 34、画面は 17 のまま
   // （requests/2026-12-11-quiz-choice-speech.json）。
-  assert.equal(speechUi.length, 34)
+  // 2026-12-18、場面の束（components/SceneBundles.jsx の語の発音ボタン）を読解の要点に置きかえてなくし、33（requests/2026-12-18-reading-key-points.json）。
+  assert.equal(speechUi.length, 33)
   assert.equal(screenCount, 17)
   assert.ok(speechUi.some(({ path }) => path === 'components/WordStudyCard.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'components/PhraseStudyCard.jsx'))

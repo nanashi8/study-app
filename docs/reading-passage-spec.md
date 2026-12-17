@@ -25,7 +25,7 @@
 | 読み方（5段階の手順） | `PASSAGE_READING_APPROACHES` | `extendedReadingAudit` |
 | 設問・選択肢の訳と解説 | `reading-*-questions.js`・`reading-question-translations*.js`・`reading-choice-notes.js` | `tests/reading-question-translations.test.mjs` |
 | タップした語の語義 | `src/data/passage-sense-glosses.js` | `tests/passage-sense-glosses.test.mjs` |
-| 場面の束 | `src/data/scene-bundles.js` | `tests/scene-bundles.test.mjs` |
+| 読解の要点の主張・結末 | `src/data/reading-gists.js` | `tests/reading-key-points.test.mjs`（英語の長文すべてに主張・結末とキーポイント1つ以上） |
 
 ## 2. 作る順番
 
@@ -42,7 +42,7 @@
    場所の副詞はM、help・ask＋O＋to は SVOC、teach＋人＋that は SVOO。受け身で目的語がなければ SV。
 4. **構造台帳を1文ずつ手で書く**（3章）。書いたら、構造図・つなぐ語の解説・一文に戻す例を全部読む。
 5. **段落解説・読み方・設問**を本文と照らして書く。
-6. **語義・場面の束**を足す。
+6. **語義・読解の要点**（主張・結末を `reading-gists.js` に、読み違えやすい文のキーポイントを `reading-keypoints.js` に）を足す。
 7. **検査**（8章）を通し、固定値をそろえて push し、デプロイが成功するまで確かめる。
 
 ## 2.5 最初の仕様の決まりが、今の画面のどこで満たされているか
