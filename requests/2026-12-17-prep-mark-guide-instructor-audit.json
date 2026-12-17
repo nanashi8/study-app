@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-17-prep-mark-guide-instructor-audit",
+  "title": "長文の①準備の「記号の見方と読み方」を、一流予備校・塾の講師の目で全件監査して直す（記号9種類の解説・読む手順・中心文の解説・その長文の実例・段落ごとの中心文）",
+  "asked": [
+    "コンテンツを一流予備校・塾の講師として監査修正しなさい。"
+  ],
+  "sessions": [
+    "2ca71a33-05df-4136-b178-7b51a3711d6d"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "explanations",
+      "text": "解説の文（記号9種類の意味・見分ける手がかり・判断のしかた・④での見え方・読解ルール、読む手順6段、中心文の見つけ方、評論でない長文の代わりに追う点）を全部読み、文法・読解の誤り、言いすぎ、学習者が誤解する書き方を直す。読んだ記録を指紋つきで残す",
+      "population": "src/data/mark-guide.js の解説の全項目（記号9種類×6欄・手順6段・中心文の解説・代わりに追う点6種）",
+      "check": "node --test tests/prep-mark-guide-audit.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "examples",
+      "text": "その長文の実例を、記号の判断のしかたが分かる文になるように選び直し、全件を読んで、記号の付く語がその種類の働きをしているか・例としてふさわしいかを確かめる。合わないものは直し、読んだ記録を指紋つきで残す",
+      "population": "全99本で④に1か所以上出る（長文, 記号の種類）の組の全件（前回 550組）の実例",
+      "check": "node --test tests/prep-mark-guide-audit.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "key-sentences",
+      "text": "①準備に並べる段落ごとの中心文を、段落の全文と照らして全件読み、段落の要旨・筆者の主張を述べる文になっているかを確かめる。誤りは中心文の判断（scripts/key-sentences.mjs）を直して書き出し直す",
+      "population": "中心文を並べる66本の全段落（463段落、中心文438文）",
+      "check": "node --test tests/prep-mark-guide-audit.test.mjs tests/key-sentences.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この変更のコミット",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

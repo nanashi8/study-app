@@ -9,9 +9,9 @@
     },
     "br2_antibiotics": {
       "sentences": 15,
-      "hash": "da4c69097bd8dd3a",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
+      "hash": "f50ab1ded81c046f",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "br2_community_bus": {
       "sentences": 17,
@@ -63,9 +63,9 @@
     },
     "br3_basketball": {
       "sentences": 12,
-      "hash": "5c32a040c5b4b825",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "hash": "118f92b6a910ae89",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "br3_breakfast": {
       "sentences": 11,
@@ -87,9 +87,9 @@
     },
     "br3_homestay": {
       "sentences": 17,
-      "hash": "ded4d68d8cd8efb0",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "eccf732f26957b33",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "br3_koalas": {
       "sentences": 13,
@@ -153,9 +153,9 @@
     },
     "br4_himeji_trip": {
       "sentences": 9,
-      "hash": "ca06e83e59dae194",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "8929540216785df6",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "br4_my_uncle": {
       "sentences": 7,
@@ -165,21 +165,21 @@
     },
     "br4_new_captain": {
       "sentences": 9,
-      "hash": "2beb26aa6d88a1bf",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "75ddb687c319a1cf",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "br4_piano": {
       "sentences": 10,
-      "hash": "326ea204d5480afc",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "8acb79aac8876bae",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "br4_reading_club": {
       "sentences": 11,
-      "hash": "b896a2dba894161c",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "44c7ae3234bbe10b",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "br5_big_game": {
       "sentences": 9,
@@ -225,9 +225,9 @@
     },
     "br5_picnic_day": {
       "sentences": 9,
-      "hash": "1733580a9db20119",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "bf3473435df52fbc",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "br5_school_day": {
       "sentences": 10,
@@ -249,9 +249,9 @@
     },
     "brp2_community_cafe": {
       "sentences": 14,
-      "hash": "171a01d1daebd6cb",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "24a765118277ad67",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "brp2_curry": {
       "sentences": 14,
@@ -279,9 +279,9 @@
     },
     "brp2_sleep": {
       "sentences": 14,
-      "hash": "63adedd76501f299",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "hash": "f88fc6d66c29d37a",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "brp2_tourism": {
       "sentences": 14,
@@ -297,51 +297,51 @@
     },
     "brp2_work_experience": {
       "sentences": 16,
-      "hash": "f4a17339ae30cb95",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "2ac95d176a7e7e51",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "lit_en_alice_rabbit_hole": {
       "sentences": 79,
-      "hash": "5e76fc573ebc9afc",
-      "reviewed": "2026-12-15",
-      "note": "2026-12-15 判定の直し（数の one・from one … to another・一般の人の one から二重下線を外す）で変わった文を読み直した"
+      "hash": "b20404787b153f5a",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "lit_en_gift_of_magi_opening": {
       "sentences": 151,
-      "hash": "e78f206a9929ed04",
-      "reviewed": "2026-12-15",
-      "note": "2026-12-15 判定の直し（数の one・from one … to another・一般の人の one から二重下線を外す）で変わった文を読み直した"
+      "hash": "d653278fd8c5516c",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "lit_en_happy_prince_statue": {
       "sentences": 210,
-      "hash": "f5606bebfa151dfb",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "120a0ba00f1f5f2c",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "lit_en_moby_dick_water_gazers": {
       "sentences": 100,
-      "hash": "c2e89ac0937515fb",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "539e60afc266d87d",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "lit_en_pride_prejudice_netherfield": {
       "sentences": 57,
-      "hash": "2d496b1ea3fc77cd",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "7111bb5d15a5a4e4",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "lit_en_ryecroft_spring": {
       "sentences": 83,
-      "hash": "e3ca463458364f1a",
-      "reviewed": "2026-12-15",
-      "note": "2026-12-15 ライクロフトの私記の全83文を1文ずつ読んだ。that is の that・数の one・quite another・from one … to another・if one・the first freshness・then to・even so long・all such as の目印を判定で外した"
+      "hash": "abbe8d241cb84ab5",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "lit_en_tale_two_cities_times": {
       "sentences": 27,
-      "hash": "bf1f2d83189281c2",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "8f4f497696c5b322",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "p_1_choice_architecture": {
       "sentences": 48,
@@ -357,9 +357,9 @@
     },
     "p_1_metric_fixation": {
       "sentences": 48,
-      "hash": "7f833433b01031b3",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
+      "hash": "e05b4af0f5b8ca2e",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "p_1_synthetic_media_trust": {
       "sentences": 56,
@@ -375,9 +375,9 @@
     },
     "p_2_factory_museum": {
       "sentences": 37,
-      "hash": "ca9370ed934faedd",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "hash": "99268d8a066cf1f5",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "p_2_injury_free_practice": {
       "sentences": 36,
@@ -429,9 +429,9 @@
     },
     "p_3_school_garden": {
       "sentences": 18,
-      "hash": "7b37870749f20a2e",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "hash": "08bd2de1fe918435",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "p_4_bicycle_safety": {
       "sentences": 13,
@@ -447,9 +447,9 @@
     },
     "p_4_library_event": {
       "sentences": 13,
-      "hash": "d2a5171a455b5d2e",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "9d32b820e2b0c6dd",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "p_4_school_solar_roof": {
       "sentences": 15,
@@ -477,33 +477,33 @@
     },
     "p_5_weather_field_trip": {
       "sentences": 10,
-      "hash": "a85156fcc0034a55",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 例示に図形を付けない・逆接は話の流れが変わる表現だけにした変更で、変わった文を前後で並べて読んだ（requests/2026-12-11-example-paren-contrast-flow.json）"
+      "hash": "a3ecc3be261955ef",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "p_ext_1000_civic_decisions": {
       "sentences": 60,
-      "hash": "b08cc84935b9bd35",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
+      "hash": "e6cd5d112c576603",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "p_ext_2000_customs_across_borders": {
       "sentences": 108,
-      "hash": "0aab1d20f3ced0e8",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
+      "hash": "64c18fa2f581d7a1",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "p_ext_3000_shared_watershed": {
       "sentences": 160,
-      "hash": "2dc6825b89a25988",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
+      "hash": "22004f177011e1c7",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "p_ext_4000_generational_city": {
       "sentences": 200,
-      "hash": "bc4e7558735af008",
-      "reviewed": "2026-12-15",
-      "note": "2026-12-15 判定の直し（数の one・from one … to another・一般の人の one から二重下線を外す）で変わった文を読み直した"
+      "hash": "e1b8515c83dc7476",
+      "reviewed": "2026-12-17",
+      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
     },
     "p_pre1_ai_and_work": {
       "sentences": 42,

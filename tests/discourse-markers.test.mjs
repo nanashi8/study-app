@@ -75,9 +75,13 @@ test('app-lib: 98本・2,753文で、判定の語が④の入れ子の表示の�
   //（requests/2026-12-11-example-paren-contrast-flow.json）。
   // 2026-12-15、ライクロフトの私記（83文）で 順接 +1（thus）・逆接 +9（but 6・yet 3）・理由 +3（for・because 2）・並列追加 +37。
   // 同じ日、数の one・from one … to another・一般の人の one を並べる語から外した（requests/2026-12-15-ryecroft-literature.json）。
-  assert.deepEqual(counts, { forward: 218 + 1, contrast: 279 + 9, reason: 145 + 3, summary: 2, add: 1481 + 37 })
+  // 2026-12-17、講師の目の監査で as well as she could（できる限り）・just as well（同じくらい）・shrink any further（これ以上）の並列追加 -3
+  // （requests/2026-12-17-prep-mark-guide-instructor-audit.json）。
+  assert.deepEqual(counts, { forward: 218 + 1, contrast: 279 + 9, reason: 145 + 3, summary: 2, add: 1481 + 37 - 3 })
   // 2026-12-15、ライクロフトの私記で +47、数の one などを外したほかの6本で -6。
-  assert.equal(refs, 1853 + 47 - 6)
+  // 2026-12-17、講師の目の監査で、人が「何も指さない」と決めた指示語（関係詞の that・天気の it・this year の this・those who など）-87 と、
+  // at first・in the first place・for the first time の first -13（requests/2026-12-17-prep-mark-guide-instructor-audit.json）。
+  assert.equal(refs, 1853 + 47 - 6 - 87 - 13)
 })
 
 test('app-svoc-marks: for example・for instance・e.g. の17文は文ごとの大きい括弧、such as の11か所は such as から例の終わりまで （ ）', () => {

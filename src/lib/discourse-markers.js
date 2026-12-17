@@ -7,6 +7,7 @@
 // 画面は src/components/NestedRoleSentence.jsx、試作の道具は scripts/prototype-discourse-markers.mjs（同じ判定を使う）。
 // 強調表現・筆者の主張の波線は、人が1か所ずつ読んだ台帳から書き出した src/data/english-emphasis-wavy.js で決める
 // （2026-12-13「英語の強調表現にも、国語のように波線を付しなさい。」requests/2026-12-13-english-emphasis-wavy.json）。
+import { READING_REFERENCE_SKIPS } from '../data/reading-references.js'
 import { ENGLISH_EMPHASIS_WAVY } from '../data/english-emphasis-wavy.js'
 // 評論文のキーセンテンス（2026-12-13「キーセンテンスの背景を赤塗りつぶしにしてみなさい」requests/2026-12-13-key-sentence-red.json）
 import { ENGLISH_KEY_SENTENCES } from '../data/key-sentences.js'
@@ -154,6 +155,9 @@ export function findReferenceWords(words) {
       if (n === 'another' && prev === 'to' && words.slice(Math.max(0, k - 6), k).some((x, i, list) => norm(x.t) === 'from' && norm(list[i + 1]?.t ?? '') === 'one')) continue
       if (n === 'one' && ['if', 'when'].includes(prev)) continue
       if (n === 'first' && prev === 'the' && next === 'freshness') continue
+      // at first（最初は）・in the first place（そもそも）・for the first time（初めて）は熟語で、並べる語ではない（2026-12-17 講師の目の監査）
+      if (n === 'first' && prev === 'at') continue
+      if (n === 'first' && prev === 'the' && ['place', 'time'].includes(next) && ['in', 'for'].includes(norm(words[k - 2]?.t ?? ''))) continue
       if (/^(second|third)$/.test(n) && prev === 'a') continue // a third（3分の1）などの分数
       found.set(k, 'ref')
     } else if (n === 'other' && prev === 'the') {
@@ -220,6 +224,10 @@ export function findMarkers(words, root) {
       if (phrase === 'such as' && norm(words[k - 1]?.t ?? '') === 'all') continue
       // even so long（それほど長くでも）は so が後ろの語を強めるだけで、逆接の even so（それでも）ではない
       if (phrase === 'even so' && !/[,;.!?]$/.test(words[b].t) && words[b + 1] && !/^[,;.!?]/.test(words[b + 1].t)) continue
+      // as well as she could（できる限り）・just as well（同じくらい）は比べる言い方で、付け足しではない
+      // （2026-12-17 講師の目の監査 requests/2026-12-17-prep-mark-guide-instructor-audit.json）
+      if (phrase === 'as well' && norm(words[k - 1]?.t ?? '') === 'just') continue
+      if (phrase === 'as well' && norm(words[b + 1]?.t ?? '') === 'as' && /^(i|you|he|she|it|we|they)$/.test(norm(words[b + 2]?.t ?? ''))) continue
       // however は文の副詞（コンマで区切る「しかし」）だけ。however reasonable …（どんなに…でも）は譲歩の条件で流れは変わらない
       if (phrase === 'however' && !/[,;.!?][\u0022\u201d\u2019]?$/.test(words[b].t)) continue
       take(k, b, kind)
@@ -234,7 +242,8 @@ export function findMarkers(words, root) {
     else if (n === 'yet' && sentenceStart(k, words)) take(k, k, 'contrast')
     else if (n === 'though' && alone && rn.role === 'M') take(k, k, 'contrast')
     else if (n === 'besides' && sentenceStart(k, words) && /,$/.test(words[k].t)) take(k, k, 'add')
-    else if (n === 'further' && ['a', 'any'].includes(norm(words[k - 1]?.t ?? ''))) take(k, k, 'add')
+    // a further problem（さらなる問題）は付け足し。shrink any further:（これ以上）のように後ろに名詞が続かないものは程度で、付け足しではない
+    else if (n === 'further' && ['a', 'any'].includes(norm(words[k - 1]?.t ?? '')) && !/[,.;:!?]$/.test(words[k].t) && words[k + 1]) take(k, k, 'add')
     else if ((n === 'and' || n === 'or') && !/^whether$/.test(norm(words[k - 1]?.t ?? '')) &&
       !(n === 'and' && norm(words[k - 1]?.t ?? '') === norm(words[k + 1]?.t ?? ''))) {
       take(k, k, 'add', { andor: true, clause: false })
@@ -329,6 +338,13 @@ export function discourseMarks(markup = '', options = {}) {
   const words = flattenWords(root)
   const marks = findMarkers(words, root)
   const refs = findReferenceWords(words)
+  // 人が1語ずつ読んで「何も指さない」と決めた語（関係詞の that・天気の it・this year の this・those who など）は
+  // 二重下線を引かない（2026-12-17 講師の目の監査 requests/2026-12-17-prep-mark-guide-instructor-audit.json）
+  for (const [slot, word] of READING_REFERENCE_SKIPS[letterKey(words.map((item) => item.t).join(''))] ?? []) {
+    // 並べる語（one・first・another など）は利用者の指示（2026-12-10）で引くので、台帳の判断を当てるのは指示語だけ
+    if (!REF_WORDS.has(word)) continue
+    if (refs.has(slot) && letterKey(words[slot]?.t ?? '').replace(/[0-9]/g, '') === word) refs.delete(slot)
+  }
   const out = words.map((word, index) => ({
     text: word.t,
     kind: null,
