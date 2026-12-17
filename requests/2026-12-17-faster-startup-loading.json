@@ -7,7 +7,7 @@
   "sessions": [
     "05ba572c-dabc-45f1-bf29-84cab41fba31"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "作業前（2026-12-17、公開中の main 06874909 の次の版をビルドして測った）：入口が出るまでに JS・CSS を 9.48MB（gzip 後）読み、回線 10Mbps・遅延 40ms・CPU 4倍遅い条件で約10.5秒。原因は入口のファイル main.js 19.6MB と Icons.js 12.5MB に、ほぼ全教材のデータが静的な import で入っていること（連鎖は useStore.js → vocab.js、AppShell → SpeechConsole → CatalogStudySwitch → learningContentProgress、SpeechSettings → LearningAnalytics → learningAnalyticsReport）。教材のデータを1か所直すだけで入口のファイル名が変わり、更新のたびに全部を読み直していた。",
   "criteria": [
     {
@@ -39,7 +39,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "331ae427 で全教材監査（audit exit 0）を通して main に push し、公開の処理まで通った。公開中のサイトの入口のファイルは gzip 後 合計約0.32MB（main 0.23MB・CSS 0.06MB ほか）。監査で落ちた3つ（教材の表の道具と下部の枠のテストが deferredScreen の画面を拾わない・一覧をあとから読むので画面テストが行を待たない・サーバー描画のテストが一覧を待たない）は、拾い方・待ち方・描き方を直した"
     }
   ]
 }
