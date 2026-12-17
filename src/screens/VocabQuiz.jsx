@@ -331,7 +331,8 @@ function VocabQuizMeaningScreen() {
   swipe.current = { next, previous }
 
   // 解説の中の語のリンクからは、その語の辞書ページへ（targetId）。
-  const saveBeforeDetail = (targetId = word.id) => {
+  // screen を渡すと、単語の詳細の代わりにその画面へ（語の成り立ちの元の語から、同じ元の語の単語の一覧へ）。
+  const saveBeforeDetail = (targetId = word.id, screen = 'wordDetail', screenParams = { id: targetId }) => {
     // 単語の詳細を見て戻る間は続きを退避するので、ここでは記録しない。
     handOffSession()
     saveQuizSession({
@@ -353,8 +354,9 @@ function VocabQuizMeaningScreen() {
         battleLog: [...results.current.answerLog],
       },
     })
-    navigate('wordDetail', { id: targetId })
+    navigate(screen, screenParams)
   }
+  const openOrigin = (bundleId) => saveBeforeDetail(word.id, 'originWords', { bundleId })
 
   const feedback = isCorrectPick
     ? streakState.streak >= 5
@@ -504,7 +506,7 @@ function VocabQuizMeaningScreen() {
         </div>
 
         {answered && (
-          <ExplanationScope selfId={word.id} onWord={saveBeforeDetail}>
+          <ExplanationScope selfId={word.id} onWord={saveBeforeDetail} onOrigin={openOrigin}>
           <div className="mx-auto mt-4 w-full max-w-xl animate-slide-up rounded-2xl bg-white p-4 shadow-card">
             <p className={cx(
               'font-display text-lg font-extrabold',

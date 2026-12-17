@@ -24,7 +24,8 @@ test('公開中の全103ルートは共通の可読性レイヤー・上部戻�
   // 2026-12-11、国語の語彙の4画面で 100（requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 2026-12-11、数学の入試の計算の2画面（mathCalc・mathCalcSolve）で 102（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-12、国語辞書の画面（kokugoDictionary）で 103（requests/2026-12-12-kokugo-dictionary.json）。
-  assert.equal(routeCount, 103)
+  // 2026-12-17、語の成り立ちの元の語から開く同じ語源の単語の一覧（originWords）で 104（requests/2026-12-17-etymology-origin-word-lists.json）。
+  assert.equal(routeCount, 104)
   assert.match(app, /<AppShell>/)
   assert.doesNotMatch(app, /BottomNav|nav=\{/)
   assert.match(shell, /study-app-surface/)

@@ -74,7 +74,11 @@ test('取り違え：同じつづりの別の語は文の意味どおりの見�
   // 「「意味する」の mean とは別の語」は、意味を書いた「意味する」の mean へつなぐ。
   assert.equal(mentionIn('meanwhile', '中間の時間', 'mean#2').link, 'mean')
   // ラテン語 tenet「彼は持っている」は英単語 tenet（主義）ではない。
-  assert.equal(mentionIn('tenet', 'tenēre', 'tenet').kind, 'foreign')
+  // 2026-12-17 から、語の成り立ちの本文の元の語は、英単語ではなく同じ元の語の単語の一覧へのリンク（origin）になる
+  // （requests/2026-12-17-etymology-origin-word-lists.json）。英単語の見出しへはつながない。
+  const tenet = mentionIn('tenet', 'tenēre', 'tenet')
+  assert.equal(tenet.kind, 'origin')
+  assert.equal(tenet.link ?? null, null)
   // differre「延ばす」の語源の文の defer は「従う」の defer ではなく「延期する」の defer_2。文に内部の id（defer_2）は書かない。
   assert.equal(mentionIn('refer', 'differre', 'defer').link, 'defer_2')
   assert.ok(!data.paragraphs.some((paragraph) => /[A-Za-z]_\d/u.test(paragraph.text)))
@@ -103,7 +107,8 @@ test('部品：辞書ページ・暗記カードの裏・テストの答え合�
   for (const file of ['src/components/WordStudyCard.jsx', 'src/screens/VocabQuiz.jsx']) {
     const source = read(file)
     assert.match(source, /import \{[^}]*ExplanationScope[^}]*\} from '(?:\.\.\/components|\.)\/ExplainedText.jsx'/u, file)
-    assert.match(source, /<ExplanationScope selfId=\{word\.id\} onWord=\{\w+\}>/u, file)
+    // 2026-12-17、元の語から同じ語源の単語の一覧を開く onOrigin も渡す（requests/2026-12-17-etymology-origin-word-lists.json）。
+    assert.match(source, /<ExplanationScope selfId=\{word\.id\} onWord=\{\w+\}(?: onOrigin=\{.+\})?>/u, file)
     assert.match(source, /<EtymologyBlock\b/u, file)
   }
   // 解説の文を出す部品は、どれも ExplainedText を通す。

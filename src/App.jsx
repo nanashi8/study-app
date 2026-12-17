@@ -25,6 +25,7 @@ const VocabQuizScreen = lazyScreen(() => import('./screens/VocabQuiz.jsx'), 'Voc
 const SessionResultScreen = lazyScreen(() => import('./screens/SessionResult.jsx'), 'SessionResultScreen')
 const WordDetailScreen = lazyScreen(() => import('./screens/WordDetail.jsx'), 'WordDetailScreen')
 const RootDetailScreen = lazyScreen(() => import('./screens/RootDetail.jsx'), 'RootDetailScreen')
+const OriginWordsScreen = lazyScreen(() => import('./screens/OriginWords.jsx'), 'OriginWordsScreen')
 const EtymologyPackScreen = lazyScreen(
   () => import('./screens/EtymologyPack.jsx'),
   'EtymologyPackScreen',
@@ -178,6 +179,7 @@ const SCREENS = {
   sessionResult: SessionResultScreen,
   wordDetail: WordDetailScreen,
   rootDetail: RootDetailScreen,
+  originWords: OriginWordsScreen,
   etymologyPack: EtymologyPackScreen,
   roots: RootsScreen,
   etymologyStudy: EtymologyStudyScreen,

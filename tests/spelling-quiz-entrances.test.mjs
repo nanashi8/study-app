@@ -64,6 +64,8 @@ test('vocabQuiz・phraseQuiz へ入るファイルは、すべてスペルのテ
     'src/screens/CustomWords.jsx',
     'src/screens/EnglishMap.jsx',
     'src/screens/EtymologyPack.jsx',
+    // 2026-12-17、語の成り立ちの元の語から開く同じ語源の単語の一覧（意味・スペルの2つのボタン。requests/2026-12-17-etymology-origin-word-lists.json）。
+    'src/screens/OriginWords.jsx',
     'src/screens/Phrases.jsx',
     'src/screens/ReadingPrep.jsx',
     'src/screens/ReadingSummary.jsx',
@@ -110,6 +112,7 @@ test('英単語・熟語の入口カードは、意味のテストの数だけ�
     const source = readFileSync(join(ROOT, rel), 'utf8')
     assert.match(source, /data-etymology-word-spelling-action/, `${rel} にスペルのテストのボタンがない`)
   }
+  assert.match(readFileSync(join(ROOT, 'src/screens/OriginWords.jsx'), 'utf8'), /data-origin-word-spelling-action/, 'OriginWords.jsx にスペルのテストのボタンがない')
 })
 
 test('単語帳・場面の束の行き先は、スペルを選ぶとスペルのテストになる', () => {

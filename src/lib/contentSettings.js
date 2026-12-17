@@ -80,6 +80,8 @@ export const SHARED_SCREENS = Object.freeze({
   kotenStudy: { primary: 'kotenList', scopes: ['kotenList', 'literatureLibrary'] },
   kanbunStudy: { primary: 'kanbunHome', scopes: ['kanbunHome', 'literatureLibrary'] },
   wordDetail: { primary: 'vocabSearch', scopes: [...ENGLISH_CONTENT_SCREENS, 'literatureLibrary'] },
+  // 語の成り立ちの元の語から開く、同じ語源の単語の一覧。辞書ページと同じく、開いた教材の値を使う。
+  originWords: { primary: 'vocabSearch', scopes: [...ENGLISH_CONTENT_SCREENS, 'literatureLibrary'] },
   sessionResult: { primary: null, scopes: null },
   // 自作カードの暗記・テストは、開いた教科のアプリの値を使う（教科のアプリから開くと params.subject に教科が入る）。
   // メニューから開いたときは全体の値を使う。

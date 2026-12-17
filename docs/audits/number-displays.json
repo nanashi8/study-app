@@ -46,8 +46,8 @@
   }
  ],
  "counts": {
-  "record": 131,
-  "data-count": 385,
+  "record": 132,
+  "data-count": 386,
   "session-position": 203,
   "result": 153,
   "selection": 44,
@@ -1080,8 +1080,8 @@
    "line": 712,
    "kind": "data-count",
    "verdict": "ok",
-   "text": "{`スワイプで隠した${dismissedReviewIds.size.toLocaleString('ja-JP')}${content.unit}を一覧へ戻す`}",
-   "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数"
+   "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数",
+   "text": "{`スワイプで隠した${dismissedReviewIds.size.toLocaleString('ja-JP')}${content.unit}を一覧へ戻す`}"
   },
   {
    "id": "c6810324abf6",
@@ -1739,8 +1739,8 @@
    "line": 375,
    "kind": "result",
    "verdict": "ok",
-   "text": "{`スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}${itemUnit}を一覧へ戻す`}",
-   "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数"
+   "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数",
+   "text": "{`スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}${itemUnit}を一覧へ戻す`}"
   },
   {
    "id": "1b2bfc5f86c8",
@@ -1777,7 +1777,7 @@
   {
    "id": "3121063bfef1",
    "file": "src/components/ReadingChoiceExplanations.jsx",
-   "line": 17,
+   "line": 10,
    "kind": "data-count",
    "verdict": "ok",
    "text": "title={`選択肢解説（${question.choices.length}択すべて）`}"
@@ -1793,7 +1793,7 @@
   {
    "id": "23d850d42aa2",
    "file": "src/components/ReadingComprehensionCheck.jsx",
-   "line": 254,
+   "line": 260,
    "kind": "result",
    "verdict": "ok",
    "text": "{correct}/{questions.length}問 正解"
@@ -1801,7 +1801,7 @@
   {
    "id": "0741446b2f6b",
    "file": "src/components/ReadingComprehensionCheck.jsx",
-   "line": 264,
+   "line": 270,
    "kind": "result",
    "verdict": "ok",
    "text": "{`選ぶと、その問題をすぐ答え合わせします（${Object.keys(answers).length}/${questions.length}問）`}"
@@ -3105,7 +3105,7 @@
   {
    "id": "78e56c6a5201",
    "file": "src/components/WordBits.jsx",
-   "line": 155,
+   "line": 156,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<Check size={12} className=\"mr-1 inline\" />関連する{card.coverageIds.length}語"
@@ -3113,7 +3113,7 @@
   {
    "id": "c6786fc89951",
    "file": "src/components/WordBits.jsx",
-   "line": 290,
+   "line": 292,
    "kind": "list-count",
    "verdict": "ok",
    "text": "残り{words.length - visibleWords.length}語をカードで見る"
@@ -6802,7 +6802,7 @@
   {
    "id": "04b83601830f",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 572,
+   "line": 575,
    "kind": "record",
    "verdict": "ok",
    "text": "? `読解チェックを完了する（${answeredQuestionCount}/${readingQuestions.length}）`"
@@ -6810,7 +6810,7 @@
   {
    "id": "2235d9e6fce6",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 686,
+   "line": 689,
    "kind": "data-count",
    "verdict": "ok",
    "text": "全文・{paragraphs.length}段落"
@@ -6818,7 +6818,7 @@
   {
    "id": "f7b806a48460",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 792,
+   "line": 795,
    "kind": "data-count",
    "verdict": "ok",
    "text": "aria-label={wordBookSlotButtonText({ bookTitle: grammarBook.bookTitle, inBook: grammarBook.inBook, what: `古典文法${work.grammarIds.length}項目を` })}"
@@ -6826,7 +6826,7 @@
   {
    "id": "0e4bac270063",
    "file": "src/screens/LiteratureReader.jsx",
-   "line": 795,
+   "line": 798,
    "kind": "record",
    "verdict": "ok",
    "text": "<Bookmark size={16} /> 単語帳 {savedGrammarCount}/{work.grammarIds.length}"
@@ -7714,6 +7714,22 @@
    "text": "count={sets.length}"
   },
   {
+   "id": "b8c9a8e7714f",
+   "file": "src/screens/OriginWords.jsx",
+   "line": 92,
+   "kind": "record",
+   "verdict": "ok",
+   "text": "<p className=\"text-center text-xs font-bold text-ink/50\">暗記は、まだ覚えていない{nextWords.length}語から始めます。</p>"
+  },
+  {
+   "id": "5556a956ecce",
+   "file": "src/screens/OriginWords.jsx",
+   "line": 116,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "<span className=\"shrink-0 text-xs font-extrabold text-violet-700\">{words.length}語</span>"
+  },
+  {
    "id": "c399b1bb9e91",
    "file": "src/screens/PhraseQuiz.jsx",
    "line": 66,
@@ -8406,7 +8422,7 @@
   {
    "id": "0fdb112e0a01",
    "file": "src/screens/SpellingQuiz.jsx",
-   "line": 410,
+   "line": 412,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -8414,7 +8430,7 @@
   {
    "id": "0fdb112e0a01-1",
    "file": "src/screens/SpellingQuiz.jsx",
-   "line": 420,
+   "line": 422,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -8969,8 +8985,8 @@
    "line": 462,
    "kind": "result",
    "verdict": "ok",
-   "text": "{`スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}語を一覧へ戻す`}",
-   "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数"
+   "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数",
+   "text": "{`スワイプで隠した${dismissedIds.size.toLocaleString('ja-JP')}語を一覧へ戻す`}"
   },
   {
    "id": "9ac75252e537",
@@ -9175,7 +9191,7 @@
   {
    "id": "c803cddf6d8e",
    "file": "src/screens/VocabQuiz.jsx",
-   "line": 361,
+   "line": 363,
    "kind": "result",
    "verdict": "ok",
    "text": "? `連続${streakState.streak}正解！ 記憶の文脈が一気につながった`"
@@ -9183,7 +9199,7 @@
   {
    "id": "ed8246b79098",
    "file": "src/screens/VocabQuiz.jsx",
-   "line": 388,
+   "line": 390,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -9191,7 +9207,7 @@
   {
    "id": "ed8246b79098-1",
    "file": "src/screens/VocabQuiz.jsx",
-   "line": 398,
+   "line": 400,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -9199,7 +9215,7 @@
   {
    "id": "ed8246b79098-2",
    "file": "src/screens/VocabQuiz.jsx",
-   "line": 433,
+   "line": 435,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"

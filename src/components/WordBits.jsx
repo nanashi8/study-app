@@ -12,6 +12,7 @@ import { Chip, cx } from './ui.jsx'
 import { MeaningText } from './MeaningText.jsx'
 import { LookalikeWordSection } from './LookalikeOrigins.jsx'
 import { ExplainedText } from './ExplainedText.jsx'
+import { originLinksOf } from '../lib/etymologyOrigins.js'
 import { PosBadge } from './PosBadge.jsx'
 
 export { PosBadge }
@@ -207,7 +208,8 @@ export function EtymologyBlock({ word, onRoot, onPack, onWord, lookalikeCollapse
     <div className="space-y-2.5" data-reviewed-etymology-cards>
       {story && (
         <div className="rounded-2xl bg-amber-50 px-4 py-3 ring-1 ring-amber-100" data-reviewed-word-story>
-          <p className="text-sm font-bold leading-relaxed text-ink"><ExplainedText>{story.note}</ExplainedText></p>
+          {/* 本文の元の語（ラテン語 tempus など）は、同じ元の語から来た単語の一覧へのリンク。 */}
+          <p className="text-sm font-bold leading-relaxed text-ink"><ExplainedText originLinks={originLinksOf(word.id, story.note)}>{story.note}</ExplainedText></p>
         </div>
       )}
       {cards.length > 0 && (

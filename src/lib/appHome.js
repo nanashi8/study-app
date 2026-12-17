@@ -80,7 +80,7 @@ export const APP_HOMES = [
     label: '英語アプリ',
     screens: [
       'home', 'vocabLevels', 'vocabGroups', 'vocabDecks', 'vocabStudy', 'vocabQuiz',
-      'sessionResult', 'wordDetail', 'rootDetail', 'etymologyPack', 'roots',
+      'sessionResult', 'wordDetail', 'rootDetail', 'originWords', 'etymologyPack', 'roots',
       'etymologyStudy', 'etymologyQuiz', 'myList',
       'vocabCamera', 'readingList', 'readingRules', 'basicReading', 'basicReadingPrep', 'basicReadingLesson',
       'readingPrep', 'sceneBundles', 'reader', 'readingSummary', 'phrases', 'phraseStudy', 'phraseQuiz',
