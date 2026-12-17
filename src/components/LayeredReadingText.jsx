@@ -62,28 +62,36 @@ const structureDisplayParts = (parts = []) => parts.map((part) => ({
 // 語の下の下線（太さ 3）と、語と語をつなぐ曲線（太さ 2。下線より少し細く）は別の線にする（requests/2026-12-15-phrase-arc-thinner.json）。
 // 間の語が多くて1行に収まらない熟語（not only … but also）は、まとまりの中で行を折り返す。折り返すところは、前の語から行の右端まで
 // 曲線をのばし、次の行の左端から次の語へ曲線を続ける（画面の外へはみ出さない）。
+// 下線の下の意味の位置は、1語でも熟語・働きのまとまりでも同じにする（requests/2026-12-17-reading-gloss-gap.json。
+// 熟語の行だけ行の高さが広く、下に余白も取っていたため、意味が下線から 17.5px 離れていた。1語は 4.5px）。
+// 熟語の語も1語と同じ枠（WORD_FACE）で、同じ太さの下線の場所を空け、線はその場所に引く。意味は最後の行の下線のすぐ下へ寄せ、
+// 1語と同じ GLOSS_FACE（上の余白も同じ）で出す。曲線は意味の文字にかからない深さにする。
+const WORD_FACE = 'rounded px-0.5 border-b-[3px]'
+const GLOSS_FACE = 'whitespace-normal pt-1 font-sans text-xs font-extrabold text-brand-700'
+
 function PhraseGroup({ gloss, children }) {
   const rowRef = useRef(null)
-  const [path, setPath] = useState({ lines: '', arcs: '' })
+  const [path, setPath] = useState({ lines: '', arcs: '', pull: 0, shift: 0 })
   useLayoutEffect(() => {
     const row = rowRef.current
     if (!row) return undefined
     const draw = () => {
       const base = row.getBoundingClientRect()
-      const boxes = [...row.querySelectorAll('[data-reading-phrase-word]')].map((node) => node.getBoundingClientRect())
+      const boxes = [...row.querySelectorAll('[data-reading-phrase-word] [data-reading-word-underline]')].map((node) => node.getBoundingClientRect())
       if (!boxes.length) return
-      const yOf = (box) => box.bottom - base.top + 1
+      // 線の中心は、語の枠の下の太さ3の場所の真ん中。
+      const yOf = (box) => box.bottom - base.top - 1.5
       const rowRight = base.width
-      const arc = (from, to, y) => `M${from},${y} Q${(from + to) / 2},${y + 9} ${to},${y}`
+      const arc = (from, to, y) => `M${from},${y} Q${(from + to) / 2},${y + 8} ${to},${y}`
       let lines = ''
       let arcs = ''
       boxes.forEach((box, order) => {
-        const left = box.left - base.left + 1
-        const right = box.right - base.left - 1
+        const left = box.left - base.left + 1.5
+        const right = box.right - base.left - 1.5
         const y = yOf(box)
         if (order > 0) {
           const prev = boxes[order - 1]
-          const before = prev.right - base.left - 1
+          const before = prev.right - base.left - 1.5
           const yBefore = yOf(prev)
           const pieces = Math.abs(prev.top - box.top) < 4
             ? [arc(before, left, Math.max(y, yBefore))]
@@ -92,7 +100,13 @@ function PhraseGroup({ gloss, children }) {
         }
         lines += `${lines ? ' ' : ''}M${left},${y} L${right},${y}`
       })
-      setPath({ lines, arcs })
+      // 意味は、いちばん下の行の下線の下端から始め（1語の意味と同じ距離）、その行の下線の真ん中に置く
+      // （まとまりの幅には最後の語の後ろの読点なども入るので、まとまりの真ん中に置くとずれる）。
+      const lowest = Math.max(...boxes.map((box) => box.bottom))
+      const lastLine = boxes.filter((box) => Math.abs(box.bottom - lowest) < 4)
+      const middle = (Math.min(...lastLine.map((box) => box.left)) + Math.max(...lastLine.map((box) => box.right))) / 2 - base.left
+      const round = (value) => Math.round(value * 10) / 10
+      setPath({ lines, arcs, pull: Math.min(0, round(lowest - base.top - base.height)), shift: round(middle - base.width / 2) })
     }
     draw()
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(draw) : null
@@ -101,14 +115,14 @@ function PhraseGroup({ gloss, children }) {
   }, [children])
   return (
     <span className="inline-flex max-w-full flex-col items-center indent-0 leading-tight" data-reading-phrase-group>
-      <span ref={rowRef} className="relative max-w-full whitespace-normal pb-2 text-left leading-loose">
+      <span ref={rowRef} className="relative max-w-full whitespace-normal text-left leading-loose">
         {children}
         <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
           <path d={path.lines} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="text-brand-500" data-reading-phrase-underline />
           <path d={path.arcs} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-brand-500" data-reading-phrase-arc />
         </svg>
       </span>
-      <span lang="ja" className="max-w-[12em] whitespace-normal pt-0.5 text-center font-sans text-xs font-extrabold text-brand-700" data-reading-word-gloss data-reading-phrase-gloss>
+      <span lang="ja" className={cx('max-w-[12em] text-center', GLOSS_FACE)} style={{ position: 'relative', marginTop: `${path.pull}px`, left: `${path.shift}px` }} data-reading-word-gloss data-reading-phrase-gloss>
         {gloss || '—'}
       </span>
     </span>
@@ -155,19 +169,21 @@ export function TapWords({ text, onWord, activeKey, wordStart = 0, activeIndices
             aria-expanded={glossFor ? Boolean(entry) : undefined}
             className={cx(
               'cursor-pointer rounded px-px transition-colors active:bg-brand-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-400',
-              single && 'inline-flex max-w-[9em] flex-col items-center text-center indent-0 leading-tight',
-              phraseWord && (active ? 'bg-brand-200' : 'bg-brand-50'),
+              entry && 'inline-flex flex-col items-center text-center indent-0 leading-tight',
+              single && 'max-w-[9em]',
               active && !entry && 'bg-brand-200',
             )}
             data-reading-word={token.key}
             data-reading-phrase-word={phraseWord || undefined}
           >
-            {single ? (
+            {entry ? (
               <>
-                <span className={cx('rounded px-0.5 border-b-[3px] border-brand-500', active ? 'bg-brand-200' : 'bg-brand-50')}>{token.word}</span>
-                <span lang="ja" className="whitespace-normal pt-0.5 font-sans text-xs font-extrabold text-brand-700" data-reading-word-gloss>
-                  {entry.gloss || '—'}
-                </span>
+                <span className={cx(WORD_FACE, single ? 'border-brand-500' : 'border-transparent', active ? 'bg-brand-200' : 'bg-brand-50')} data-reading-word-underline>{token.word}</span>
+                {single && (
+                  <span lang="ja" className={GLOSS_FACE} data-reading-word-gloss>
+                    {entry.gloss || '—'}
+                  </span>
+                )}
               </>
             ) : token.word}
           </span>
