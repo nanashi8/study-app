@@ -36,12 +36,15 @@ const START_PLACES = [
   },
   {
     id: 'category',
-    label: '分類ごとの「カードを作る」',
+    label: '分類の画面下部の「カードを作る」',
     async open() {
+      // 分類ごとの「カードを作る」は、分類を開いた画面下部の「編集」の欄にある（2026-12-17、requests/2026-12-17-custom-cards-dock.json）。
       await ui.open('customWords', {})
-      await ui.page.click(`[data-custom-category-create="${midterm}"]`)
+      await ui.page.click(`[data-custom-category-open="${midterm}"]`)
+      await ui.page.click(`[data-study-dock] [data-custom-category-create="${midterm}"]`)
     },
-    back: {},
+    // midterm は before で作るので、読むときに決める。
+    get back() { return { category: midterm } },
   },
   {
     id: 'subject',
@@ -161,7 +164,8 @@ test('5つのテンプレート × 登録を始める所4つ：登録しても�
 
       // 「終わる」で元の画面へ戻り、登録したカードが並ぶ。
       await ui.page.click('[data-custom-word-cancel]')
-      await ui.page.waitForSelector('[data-custom-words-home]')
+      // 分類の画面から始めたときは、分類の画面（data-custom-category-view）へ戻る。
+      await ui.page.waitForSelector(place.back.category ? '[data-custom-category-view]' : '[data-custom-words-home]')
       const current = await ui.current()
       assert.deepEqual(current.params, place.back, `${where}：元の画面へ戻る`)
       const block = ui.page.locator(`[data-custom-category="${category}"]`)

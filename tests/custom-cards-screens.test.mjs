@@ -89,8 +89,10 @@ test('メニューの行「自作カード」から開き、上部のバーは�
   assert.equal(await ui.topBarLabel(), 'スタディアプリ')
   const text = await ui.mainText()
   assert.ok(text.includes('自作カード'))
-  assert.ok(text.includes('カードを作る'))
-  assert.ok(text.includes('カテゴリーを作る'))
+  // 作る・カテゴリーを作るは画面下部の枠の「編集」の欄にある（2026-12-17、requests/2026-12-17-custom-cards-dock.json）。
+  const dock = await ui.page.innerText('[data-study-dock]')
+  assert.ok(dock.includes('カードを作る'))
+  assert.ok(dock.replace(/\s/g, '').includes('カテゴリーを作る'))
   await ui.checkWidth('自作カードの入口')
 })
 
@@ -205,8 +207,10 @@ test('カテゴリーのカードの一覧：5つのテンプレートのカー�
   await ui.checkWidth('カテゴリーのカードの一覧')
 
   // 書き換え：その他のカードを開き、意味を変えて戻る（書き換えは元の画面へ戻る）。
-  const card = ui.page.locator('[data-custom-entry-kind="card"]', { hasText: TYPED.otherPlain.front })
-  await card.locator('[data-custom-entry-edit]').click()
+  // 書き換えは、画面下部の「編集」の「選んで編集」で1枚を選んで「書き換える」（2026-12-17、requests/2026-12-17-custom-cards-dock.json）。
+  await ui.page.click('[data-study-dock] [data-custom-edit-toggle]')
+  await ui.page.locator('[data-custom-entry-kind="card"]', { hasText: TYPED.otherPlain.front }).locator('[data-custom-entry-select]').click()
+  await ui.page.click('[data-study-dock] [data-custom-edit-action="edit"]')
   await ui.page.waitForSelector('[data-custom-card-form]')
   assert.equal(await ui.page.inputValue('[data-custom-card-input="front"]'), TYPED.otherPlain.front)
   await fill('back', '書き換えた意味')
@@ -274,8 +278,9 @@ test('カテゴリーのシート：作る・名前・表示する教科（そ�
   const created = customCategories.find((category) => category.title === '期末理科')
   assert.deepEqual([created.subject, created.template], ['science', 'qa'])
 
-  // そのカテゴリーで「カードを作る」と、最初のテンプレートは一問一答。
-  await ui.page.click(`[data-custom-category-create="${created.id}"]`)
+  // そのカテゴリーを開いて画面下部の「カードを作る」と、最初のテンプレートは一問一答。
+  await ui.page.click(`[data-custom-category-open="${created.id}"]`)
+  await ui.page.click(`[data-study-dock] [data-custom-category-create="${created.id}"]`)
   await ui.page.waitForSelector('[data-custom-card-form]')
   assert.equal(await ui.page.getAttribute('[data-custom-card-template][aria-checked="true"]', 'data-custom-card-template'), 'qa')
   await fill('front', '植物が光を使って養分をつくるはたらきは？')
@@ -291,14 +296,15 @@ test('カテゴリーのシート：作る・名前・表示する教科（そ�
   await ui.waitScreen('customWords')
   assert.ok((await ui.mainText()).includes('期末理科'))
 
-  // 名前を変え、並べ替える。
-  await ui.page.click(`[data-custom-category-settings="${created.id}"]`)
+  // 名前を変え、並べ替える（カテゴリーの設定は、開いた分類の画面下部の「編集」の欄にある）。
+  await ui.page.click(`[data-custom-category-open="${created.id}"]`)
+  await ui.page.click(`[data-study-dock] [data-custom-category-settings="${created.id}"]`)
   await ui.page.waitForSelector(`[data-custom-category-sheet="${created.id}"]`)
   await ui.page.fill('[data-custom-category-title]', '2学期期末理科')
   await ui.page.click('[data-custom-category-save]')
   ;({ customCategories } = await ui.state(['customCategories']))
   assert.equal(customCategories.find((category) => category.id === created.id).title, '2学期期末理科')
-  await ui.page.click(`[data-custom-category-settings="${created.id}"]`)
+  await ui.page.click(`[data-study-dock] [data-custom-category-settings="${created.id}"]`)
   await ui.page.click('[data-custom-category-move="up"]')
   ;({ customCategories } = await ui.state(['customCategories']))
   assert.equal(customCategories[0].id, created.id, '上へ動く')

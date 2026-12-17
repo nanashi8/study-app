@@ -118,7 +118,9 @@ overlay() {
     # 古い HEAD の版のほうが行数で近く見えることがある（2026-12-10、自分が push した版の上に書いた変更が、古い HEAD を元にして
     # ぶつかったと止まった）。この道具が前に公開した版（tool-health.mjs の記録）が origin の履歴にあれば、それを元にして重ね直す。
     local shipped retried=0
-    for shipped in $(node "$REPO/scripts/checks/tool-health.mjs" --shipped "$file" 2>/dev/null); do
+    # 元にするのは、同じ作業場所（-w）から公開した版だけ。ほかのセッションが公開した版（origin の今の版）を元にすると、
+    # そのセッションの変更を消して上書きする（2026-12-17）。
+    for shipped in $(node "$REPO/scripts/checks/tool-health.mjs" --shipped "$file" --work "$WORK" 2>/dev/null); do
       for sha in $(git log --format=%H -n 40 HEAD -- "$file"); do
         [ "$(git rev-parse -q --verify "$sha:$file" 2>/dev/null)" = "$shipped" ] || continue
         git show "$sha:$file" > "$best"

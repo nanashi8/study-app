@@ -31,6 +31,7 @@ import {
   setReadingStepsSlot,
   setSubjectMaskSlot,
   setGendaiMarksSlot,
+  setCustomEditSlot,
   studyDockPanels,
   studyDockShowing,
 } from '../lib/studyDock.js'
@@ -176,6 +177,7 @@ const DOCK_PANELS = Object.freeze({
   list: Object.freeze({ label: '一覧', name: '一覧の表示としぼり込み' }),
   mask: Object.freeze({ label: '黒塗り', name: '要点の黒塗り' }),
   marks: Object.freeze({ label: '記号', name: '本文の記号の出し入れ' }),
+  custom: Object.freeze({ label: '編集', name: '自作カードの作成・編集' }),
   speech: Object.freeze({ label: '音声', name: '読み上げ' }),
   mix: Object.freeze({ label: '出題', name: '出題バランス' }),
   book: Object.freeze({ label: '単語帳', name: '単語帳の登録先' }),
@@ -190,6 +192,7 @@ const BOOK_NOTICE_MS = 4000
  *   一覧     … 一覧を確認の画面。記録の切替・件数・しぼり込みボタンを置き、しぼり込みなどは枠の上に開く
  *   黒塗り   … 社会・理科の単元のページ。要点の黒塗りの切り替え・全部見る・全部隠す
  *   記号     … 現代文の本文の画面。つなぎの語の記号・例示の括弧・波線の出し入れ
+ *   編集     … 自作カードの一覧。カードを作る・写真から作る・カテゴリー・ファイル、選んで書き換える・移す・統合・削除
  *   読み上げ … 読み上げ列があるとき（英単語・熟語・構文の暗記カードは、カードを出しているあいだずっと）
  *   出題     … 暗記・テストの全29画面（studyMixContext）
  *   単語帳   … 単語帳ボタンが画面に出ているとき。単語帳の設定（登録先を選ぶ窓）もここから開く
@@ -252,6 +255,7 @@ export function GlobalSpeechConsole() {
     catalogStudy: Boolean(params?.catalogStudy),
     subjectMask: dock.subjectMask,
     gendaiMarks: dock.gendaiMarks,
+    customEdit: dock.customEdit,
   })
   const sheet = <WordBookSlotSheet />
   if (!panels.length) return sheet
@@ -290,6 +294,8 @@ export function GlobalSpeechConsole() {
     if (id === 'mask') return <div ref={setSubjectMaskSlot} data-subject-mask-slot />
     // 現代文の本文の記号・括弧・波線の出し入れ。現代文の画面がこの欄へ描く（GendaiLesson.jsx）。
     if (id === 'marks') return <div ref={setGendaiMarksSlot} data-gendai-marks-slot />
+    // 自作カードの作成・編集・削除。自作カードの画面がこの欄へ描く（CustomWords.jsx・CustomCardEdit.jsx）。
+    if (id === 'custom') return <div ref={setCustomEditSlot} data-custom-edit-slot />
     if (id === 'list') {
       // 一覧から開いた暗記の画面では、「一覧｜暗記」の切替だけを出す（一覧へ戻る）。
       if (!dock.catalogTools && params?.catalogStudy) return <CatalogStudyReturnSwitch catalogStudy={params.catalogStudy} />

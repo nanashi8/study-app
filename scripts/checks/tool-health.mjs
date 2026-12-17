@@ -6,7 +6,7 @@
 //
 //   node scripts/checks/tool-health.mjs                      いまの知らせを出す（なければ何も出さない）
 //   node scripts/checks/tool-health.mjs --record <JSON>      実行の結果を1件記録する（公開の道具が呼ぶ）
-//   node scripts/checks/tool-health.mjs --shipped <ファイル>     この機械が公開したそのファイルの中身（blob）を新しい順に出す
+//   node scripts/checks/tool-health.mjs --shipped <ファイル> [--work <作業場所>]  この機械が（その作業場所から）公開したそのファイルの中身（blob）を新しい順に出す
 //   node scripts/checks/tool-health.mjs --origin-check <記録> 監査の記録で落ちたものを、写す前の origin/main で流し直す
 //                                                            （clone の中で呼ぶ。main でも落ちれば main の壊れ）
 //   node scripts/checks/tool-health.mjs --stamp-guide <記録>  監査の記録に台帳の押し直し忘れ（--stamp など）が出ていれば、
@@ -105,10 +105,18 @@ export function toolHealthNotice({ root = ROOT, path = SHIP_RUNS(), now = Date.n
   return lines.join('\n')
 }
 
-/** この機械の公開の道具が公開したファイルの中身（blob）の並び。新しい順。期間を区切らない。 */
-export function shippedBlobs(file, path = SHIP_RUNS()) {
+/**
+ * この機械の公開の道具が公開したファイルの中身（blob）の並び。新しい順。期間を区切らない。
+ * work を渡すと、その作業場所（-w）から公開したものだけ。ほかのセッションが公開した版を元にして重ねると、
+ * 元＝origin の今の版になって、そのセッションの変更を消してしまう（2026-12-17、長文の①準備の固定値と数の台帳を
+ * 自作カードの公開が上書きしかけた。requests/2026-12-17-custom-cards-dock.json）。
+ */
+export function shippedBlobs(file, path = SHIP_RUNS(), { work = null } = {}) {
   const runs = readRuns(path, { windowMs: Infinity })
-  return [...new Set(runs.filter((run) => run.kind === 'success' && run.shipped?.[file]).reverse().map((run) => run.shipped[file]))]
+  return [...new Set(runs
+    .filter((run) => run.kind === 'success' && run.shipped?.[file] && (!work || run.work === work))
+    .reverse()
+    .map((run) => run.shipped[file]))]
 }
 
 // 監査の記録（その回の分）から、落ちた段と落ちたテストのファイルを読む。
@@ -195,7 +203,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (mode === '--record') {
     recordRun({ toolVersion: toolVersion(), ...JSON.parse(value) })
   } else if (mode === '--shipped') {
-    for (const blob of shippedBlobs(value)) console.log(blob)
+    // --shipped <ファイル> [--work <作業場所>]：作業場所を渡すと、そこから公開した版だけ。
+    const at = process.argv.indexOf('--work')
+    for (const blob of shippedBlobs(value, SHIP_RUNS(), { work: at > 0 ? process.argv[at + 1] : null })) console.log(blob)
   } else if (mode === '--origin-check') {
     console.log(JSON.stringify(originCheck(readFileSync(value, 'utf8'))))
   } else if (mode === '--stamp-guide') {

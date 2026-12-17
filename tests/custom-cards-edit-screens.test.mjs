@@ -47,8 +47,9 @@ const openSocial = async () => {
 }
 
 const startEditing = async () => {
-  await ui.page.click('[data-custom-edit-toggle]')
-  await ui.page.waitForSelector('[data-custom-edit-bar]')
+  // 「選んで編集」は画面下部の枠の「編集」の欄にある（2026-12-17、requests/2026-12-17-custom-cards-dock.json）。
+  await ui.page.click('[data-study-dock] [data-custom-edit-toggle]')
+  await ui.page.waitForSelector('[data-study-dock] [data-custom-edit-count]')
 }
 
 const select = async (id) => {
@@ -79,10 +80,12 @@ test('一覧の「編集」でカードを選ぶ：枚数と操作の欄が出�
   await ui.page.click('[data-custom-edit-all]')
   assert.equal((await ui.page.innerText('[data-custom-edit-count]')).trim(), '2枚を選んでいます')
   await ui.checkWidth('編集で選ぶ')
-  // 終わると、元の一覧（カードの下に単語帳・書き換える・削除）。
+  // 終わると、元の一覧（カードの下に単語帳。下部の「編集」は 作る・写真・選んで編集・設定 に戻る）。
   await ui.page.click('[data-custom-edit-toggle]')
-  assert.equal(await ui.page.locator('[data-custom-edit-bar]').count(), 0)
-  assert.ok(await ui.page.locator('[data-custom-entry-edit]').count())
+  assert.equal(await ui.page.locator('[data-custom-edit-count]').count(), 0)
+  assert.equal(await ui.page.locator('[data-custom-entry-select]').count(), 0)
+  assert.ok(await ui.page.locator('[data-custom-word-book]').count())
+  assert.equal(await ui.page.locator(`[data-study-dock] [data-custom-category-create="${SOCIAL}"]`).count(), 1)
 })
 
 test('書き換える（1枚を選んで）：登録の画面で直すと、元の一覧へ戻る', async () => {
@@ -116,7 +119,7 @@ test('1枚に統合する：残すカードを選び、統合したあとの中�
   await ui.page.click('[data-custom-merge-run]')
   await ui.page.waitForSelector('[data-custom-edit-notice]')
   assert.equal(await notice(), '2枚を「扇状地」の1枚に統合しました。')
-  assert.equal(await ui.page.locator('[data-custom-edit-bar]').count(), 0, '統合したら編集を終える')
+  assert.equal(await ui.page.locator('[data-custom-edit-count]').count(), 0, '統合したら編集を終える')
   const state = await ui.state(['customCards', 'customCardSrs', 'learningNotebook'])
   const fans = state.customCards.filter((card) => card.front === '扇状地')
   assert.deepEqual(fans.map((card) => card.id), [ids.fan1])
@@ -188,7 +191,7 @@ test('ほかの分類にまとめる（カテゴリーの設定）：中のカ�
   const { customCategories } = await ui.state(['customCategories'])
   const created = customCategories.find((category) => category.title === '期末テスト')
   await ui.open('customWords', { category: created.id })
-  await ui.page.click(`[data-custom-category-settings="${created.id}"]`)
+  await ui.page.click(`[data-study-dock] [data-custom-category-settings="${created.id}"]`)
   await ui.page.waitForSelector('[data-custom-category-merge]')
   await ui.page.selectOption('[data-custom-category-merge-target]', SOCIAL)
   await ui.page.click('[data-custom-category-merge-run]')
@@ -246,10 +249,10 @@ test('どの分類の画面（教科6つ・作ったカテゴリー）でも、�
     const disabled = await ui.page.locator('[data-custom-edit-action]').evaluateAll((buttons) => Object.fromEntries(buttons.map((button) => [button.getAttribute('data-custom-edit-action'), button.disabled])))
     assert.deepEqual(disabled, { edit: true, move: false, merge: false, delete: false }, `${where}：操作の欄`)
     await ui.checkWidth(`${where}の編集`)
-    // 編集を終えると、元の一覧（カードの下の操作つき）に戻る。
+    // 編集を終えると、元の一覧に戻る。
     await ui.page.click('[data-custom-edit-toggle]')
-    assert.equal(await ui.page.locator('[data-custom-edit-bar]').count(), 0, `${where}：編集を終える`)
-    assert.ok(await ui.page.locator(`[data-custom-entry-id="${word.id}"] [data-custom-entry-edit]`).count(), `${where}：元の一覧`)
+    assert.equal(await ui.page.locator('[data-custom-edit-count]').count(), 0, `${where}：編集を終える`)
+    assert.ok(await ui.page.locator(`[data-custom-entry-id="${word.id}"] [data-custom-word-book]`).count(), `${where}：元の一覧`)
   }
 })
 

@@ -8,7 +8,7 @@ import { LearningStatusBars } from './LearningStatusBars.jsx'
 import { Sheet } from './Sheet.jsx'
 import { useWordBookSlot, wordBookSlotLabel } from './WordBookSlot.jsx'
 import { Button, Card, Chip, cx } from './ui.jsx'
-import { ArrowRight, Book, Bookmark, BookmarkFilled, Cards, Check, ChevronDown, ChevronUp, Gear } from './Icons.jsx'
+import { ArrowRight, Book, Bookmark, BookmarkFilled, Cards, Check, ChevronDown, ChevronUp } from './Icons.jsx'
 import {
   CUSTOM_CARD_LIMITS,
   CUSTOM_CARD_TEMPLATES,
@@ -105,14 +105,13 @@ function EntryContent({ kind, entry, speak = true }) {
 
 /**
  * 一覧のカード1枚。英単語のカード（kind: 'word'）と、ほかのテンプレートのカード（kind: 'card'）を同じ形で出す。
- * mode は list（下の段に 単語帳・書き換える・削除）・select（編集で選ぶ。押すと選ぶ・外す）・preview（統合の見本。操作なし）。
+ * mode は list（下の段に 単語帳。書き換える・削除は画面下部の「編集」の欄）・select（編集で選ぶ。押すと選ぶ・外す）・preview（統合の見本。操作なし）。
  */
-export function CustomEntryCard({ kind, entry, srsEntry, onEdit, onDelete, onOpenWord, mode = 'list', selected = false, onToggleSelect }) {
+export function CustomEntryCard({ kind, entry, srsEntry, onOpenWord, mode = 'list', selected = false, onToggleSelect }) {
   const english = kind === 'word'
   const domain = english ? 'vocab' : 'customCards'
   const title = english ? entry.word : entry.front
   const wordBook = useWordBookSlot([`${domain}:${entry.id}`], { label: title })
-  const [confirmDelete, setConfirmDelete] = useState(false)
   const data = {
     'data-custom-entry-id': entry.id,
     'data-custom-entry-kind': kind,
@@ -161,8 +160,9 @@ export function CustomEntryCard({ kind, entry, srsEntry, onEdit, onDelete, onOpe
       <EntryContent kind={kind} entry={entry} />
       <StudyReviewHistory entry={srsEntry} className="mt-2 items-start" />
 
-      <div className="mt-2.5 grid grid-cols-3 gap-1.5 border-t border-slate-200 pt-2.5">
-        {/* 押すと、画面下部の「単語帳」で選んだ登録先に入れる（もう一度押すと外す）。 */}
+      <div className="mt-2.5 border-t border-slate-200 pt-2.5">
+        {/* 押すと、画面下部の「単語帳」で選んだ登録先に入れる（もう一度押すと外す）。
+            書き換える・削除は、画面下部の「編集」の欄で選んで行う（2026-12-17）。 */}
         <button
           type="button"
           onClick={wordBook.press}
@@ -170,32 +170,12 @@ export function CustomEntryCard({ kind, entry, srsEntry, onEdit, onDelete, onOpe
           aria-label={wordBookSlotLabel({ itemLabel: title, bookTitle: wordBook.bookTitle, inBook: wordBook.inBook })}
           data-custom-word-book
           className={cx(
-            'flex min-h-10 items-center justify-center gap-1 rounded-lg border px-1 text-[10px] font-extrabold',
+            'flex min-h-10 w-full items-center justify-center gap-1 rounded-lg border px-1 text-[11px] font-extrabold',
             wordBook.inBook ? 'border-hint/30 bg-hint/10 text-hint' : 'border-slate-300 bg-white text-ink/60',
           )}
         >
           {wordBook.inBook ? <BookmarkFilled size={14} /> : <Bookmark size={14} />}
           単語帳
-        </button>
-        <button
-          type="button"
-          onClick={() => onEdit(kind, entry)}
-          className="min-h-10 rounded-lg border border-slate-300 bg-white px-1 text-[10px] font-extrabold text-ink/70"
-          data-custom-entry-edit
-        >
-          書き換える
-        </button>
-        <button
-          type="button"
-          onClick={() => (confirmDelete ? onDelete(kind, entry.id) : setConfirmDelete(true))}
-          onBlur={() => setConfirmDelete(false)}
-          data-custom-word-delete
-          className={cx(
-            'min-h-10 rounded-lg border px-1 text-[10px] font-extrabold',
-            confirmDelete ? 'border-rose-300 bg-rose-50 text-rose-700' : 'border-slate-300 bg-white text-ink/70',
-          )}
-        >
-          {confirmDelete ? '本当に消す' : '削除'}
         </button>
       </div>
       {english && onOpenWord && (
@@ -248,10 +228,10 @@ function StudyRow({ label, count, unit, status, units, onStudy, onQuiz, onSpelli
 }
 
 /**
- * 分類（教科・自分のカテゴリー）のまとまり。枚数、英単語のカードとほかのカードの暗記・テスト、カードを見る・作る入口。
- * 作ったカテゴリーだけ歯車（名前・表示する教科・最初に選ぶテンプレート・並び・削除）を持つ。
+ * 分類（教科・自分のカテゴリー）のまとまり。枚数、英単語のカードとほかのカードの暗記・テスト、分類を開く入口。
+ * 作る・写真から作る・カテゴリーの設定（名前・表示する教科・最初に選ぶテンプレート・並び・削除）は、開いた分類の画面下部の「編集」の欄にある。
  */
-export function CustomCategoryBlock({ group, onStudy, onOpen, onCreate, onPhoto, onSettings }) {
+export function CustomCategoryBlock({ group, onStudy, onOpen }) {
   const { category, words, cards } = group
   const srs = useStore((state) => state.srs)
   const spellingSrs = useStore((state) => state.spellingSrs)
@@ -274,22 +254,11 @@ export function CustomCategoryBlock({ group, onStudy, onOpen, onCreate, onPhoto,
           <p className="text-[11px] font-bold leading-snug text-ink/50">{categoryCaption(category)}</p>
         </div>
         <span className="shrink-0 text-xs font-extrabold tabular-nums text-ink/45">{`${total}枚`}</span>
-        {onSettings && (
-          <button
-            type="button"
-            onClick={() => onSettings(category)}
-            aria-label={`カテゴリー「${category.title}」の設定`}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-ink/45 active:bg-slate-100"
-            data-custom-category-settings={category.id}
-          >
-            <Gear size={20} />
-          </button>
-        )}
       </div>
 
       {total === 0 ? (
         <p className="mt-3 rounded-xl bg-slate-50 px-3 py-2.5 text-xs font-bold leading-relaxed text-ink/50">
-          {'まだカードがありません。下の「カードを作る」から登録すると、ここで暗記・テストできます。'}
+          {'まだカードがありません。画面下部の「カードを作る」から登録すると、ここで暗記・テストできます。'}
         </p>
       ) : (
         <div className="mt-3 space-y-2">
@@ -323,37 +292,17 @@ export function CustomCategoryBlock({ group, onStudy, onOpen, onCreate, onPhoto,
         </div>
       )}
 
-      <div className={cx('mt-2 grid gap-2', [onOpen, onPhoto].filter(Boolean).length === 2 ? 'grid-cols-3' : onOpen || onPhoto ? 'grid-cols-2' : 'grid-cols-1')}>
-        {onOpen && (
-          <button
-            type="button"
-            onClick={() => onOpen(category)}
-            disabled={total === 0}
-            className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-brand-50 px-2 text-xs font-extrabold text-brand-700 disabled:opacity-50"
-            data-custom-category-open={category.id}
-          >
-            カードを見る
-          </button>
-        )}
+      {/* 作る・写真から作る・カテゴリーの設定は、画面下部の「編集」の欄にまとめる（2026-12-17）。ここは開く入口だけ。 */}
+      {onOpen && (
         <button
           type="button"
-          onClick={() => onCreate(category)}
-          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-paper px-2 text-xs font-extrabold text-brand-600"
-          data-custom-category-create={category.id}
+          onClick={() => onOpen(category)}
+          className="mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand-50 px-2 text-xs font-extrabold text-brand-700"
+          data-custom-category-open={category.id}
         >
-          カードを作る
+          {total === 0 ? 'カードを作る・設定を開く' : 'カードを見る・作る・編集'}
         </button>
-        {onPhoto && (
-          <button
-            type="button"
-            onClick={() => onPhoto(category)}
-            className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-paper px-2 text-xs font-extrabold text-brand-600"
-            data-custom-category-photo={category.id}
-          >
-            写真から作る
-          </button>
-        )}
-      </div>
+      )}
     </Card>
   )
 }
