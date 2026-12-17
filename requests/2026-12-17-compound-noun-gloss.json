@@ -7,7 +7,7 @@
   "sessions": [
     "0471f407-f20e-474d-baeb-4eac4659e4a2"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "原因：②語句の段の下線は、辞書の熟語に当たらない語を1語ずつ引くため、junior high school は junior「中学の」・high「高い」・school「学校」と3つに分かれ、high の「高い」は文の意味に合わない。辞書の熟語ではない複合名詞（high school・post office など）を1つのまとまりにする仕組みは a.m.・p.m. の READING_SPAN_EXTRA だけだった。 結果：まとまり749件（台帳 scripts/data/reading-compound-nouns.tsv）。候補5,868件（1回目2,081・2回目3,787）を全件読み、判断と理由を scripts/data/reading-compound-noun-candidates.tsv に残した。読んで見つけた別の型も直した：名作の共通辞書の引き違い（the moon rose→バラ を「のぼった」、singed→歌う を「毛をこがした」）、1語の意味の取り違え5件（chests 胸→箱、rude 失礼な→粗末な、serious 深刻な→きびしい、journey 旅→通勤、audits 監査する→監査）、熟語の当たりの取り違え2件（at a high school を at school「学校で」、Each region of を each of）。語ごとの意味を⑤和訳の言い方にそろえる全件の作業は requests/2026-12-16-phrase-arc-be-and-gloss-translation.json（ほかのセッション・利用者の判断待ち）で、この依頼では扱っていない。",
   "criteria": [
     {
@@ -39,7 +39,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えたファイル全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "1d4901b4 で全教材監査を通して main に push し、公開の処理まで通った（ship-from-clone.sh「✅ 公開まで通った」）"
     }
   ]
 }
