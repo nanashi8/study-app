@@ -7,56 +7,63 @@
   "sessions": [
     "2ca71a33-05df-4136-b178-7b51a3711d6d"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "guide-on-every-prep",
       "text": "①準備の段がある英語の長文のすべてで、①準備に「④文型の記号の見方」の欄が出る（受験長文・ロングリーディングの ReadingPrepPanel、基礎長文の BasicReadingPrepPanel、名作の英語の①）",
       "population": "①準備のある英語の長文の全99本（受験長文・ロングリーディング42本・基礎長文50本・名作の英語7作品）と、①準備を描く3つの部品",
       "check": "node --test tests/prep-mark-guide.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "①準備のある英語の長文99本中99本（受験長文・ロングリーディング42本・基礎長文50本・名作の英語7作品）で欄が出る。①準備を描く3部品（ReadingPrepPanel・BasicReadingPrepPanel・名作の英語の①）中3部品に組み込み、受験長文・ロングリーディング・基礎長文・名作の4画面から④文型へ進める"
     },
     {
       "id": "symbol-explanations",
       "text": "記号の種類ごとに、何を表すか・見分ける語・判断のしかた（読むときにどうするか）・④文型でどう見えるか（主節と M の節の関係など）・使う読解ルールを書く",
       "population": "④文型の記号の全9種類（順接▷・逆接▷◁・理由◁・要約説明⬜︎・並列追加◯・二重下線・例の括弧・波線・キーセンテンスの赤）",
       "check": "node --test tests/prep-mark-guide.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "記号9種類中9種類に、意味・見分ける手がかり・判断のしかた（2〜3段）・④文型での見え方（主節・M の節の名前・S・V で）・読解ルール（READING_RULES にある id）を書いた（src/data/mark-guide.js）。用語は読解ルールの用語の表に合わせ「トピックセンテンス」は「中心文（topic sentence）」と書く（tests/reading-terms.test.mjs の決まり）"
     },
     {
       "id": "passage-examples",
       "text": "その長文の④に出る記号の種類ごとに、その長文の実例の文（記号の付く語を示し、和訳つき）を出し、判断のしかたと結ぶ",
       "population": "全99本で、④に1か所以上出る（長文, 記号の種類）の組の全件",
       "check": "node --test tests/prep-mark-guide.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "④に1か所以上出る（長文, 記号の種類）の組 550組中550組に、その長文の実例の文（記号の付く語の印・第N段落・和訳）を出した。実例は④と同じ判定（discourseMarks）から選ぶので④の記号と必ず一致する"
     },
     {
       "id": "topic-sentences",
       "text": "トピックセンテンス（中心文）の見つけ方を解説し、評論の長文ではその長文のキーセンテンスを段落の番号つきで全部並べる。キーセンテンスのない長文（物語など）には、赤が付かない理由と代わりに追う点を書く",
       "population": "全99本（キーセンテンスのある66本はその全キーセンテンス、ない33本は理由）",
       "check": "node --test tests/prep-mark-guide.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "99本中99本：中心文のある66本は全段落（463段落中、中心文のある段落の全438文）を段落の番号つきで並べ、中心文のない段落は理由（例・体験の段落など）を出す。長文ごと評論でない33本は理由（物語・お知らせ・手紙・生活文）と代わりに追う点を出す。段落ごとの判断は中心文の台帳から ENGLISH_KEY_PARAGRAPHS として書き出した"
     },
     {
       "id": "procedure",
       "text": "④文型で記号とルールを当てて読む手順（中心文の主節の S・V をつかむ → 逆接の後ろを主張として読む → 理由・例の M を支えとして読む → 指示語の指す内容を前から探す など）を、手順ごとに読解ルールへつないで解説する",
       "population": "手順の全段と、各段が指す読解ルール（READING_RULES にある id）",
       "check": "node --test tests/prep-mark-guide.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "読む手順6段中6段に読解ルールを2つずつつなぎ（全12件が READING_RULES にある）、記号9種類すべてを手順か中心文の解説で使う"
     },
     {
       "id": "screen",
       "text": "画面で①準備を開くと欄が出て、④文型へ進むボタンで④に移る（代表の長文：受験長文・基礎長文・名作の英語）",
       "population": "①準備を描く3つの部品の代表3本",
       "check": "node --test tests/prep-mark-guide-screen.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "代表3本中3本（受験長文 p_2_quiet_technology・基礎長文 br5_penguins・名作の英語 lit_en_happy_prince_statue）を幅375pxで開き、欄・記号9種類・手順・段落ごとの中心文（名作は理由）が出て、記号の欄を開くと実例と印が見え、横にはみ出さず、「④文型で記号を見る」で④に移った"
     },
     {
       "id": "ship",
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この変更のコミット",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "検証用の clone で全教材監査を通し、a79242e8 を main に push して公開の処理の終わりまで確かめた（1コミット中1コミット）"
     }
   ]
 }
