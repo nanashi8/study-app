@@ -343,7 +343,8 @@ function articleGroups(view, taken) {
       }
       if (NP_ADVERB.has(w) || attributive(gloss) || /^\d/.test(w)) { j = last + 1; continue }
       const plural = /[^su]s$/.test(w) && !/(?:ss|us|is)$/.test(w)
-      if (!plural && nounLike(nextGloss) && !/[a-z]{3,}ly$/.test(next)) { j = last + 1; continue }
+      // 次の語の意味が副詞（First,・first の「まず・最初に」）なら名詞のまとまりに入れない（requests/2026-12-17-all-gloss-translation-check.json）。
+      if (!plural && nounLike(nextGloss) && !/[a-z]{3,}ly$/.test(next) && !/^one$/i.test(next) && !/^(?:まず|最初に|初めて|最後に|すぐに)$|^〜|[ては]$/u.test(nextGloss ?? '')) { j = last + 1; continue }
       break
     }
     if (indices.length < 2) continue

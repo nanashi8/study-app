@@ -847,7 +847,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     - 287
     // 2026-12-17、講師の目の監査で①準備の記号の解説に判断のしかた5段（not A but B・then の2通り・新しい論点・one と another など）を足し、
     // 実例の読み方の一言と「前の文」の見出しで +28（requests/2026-12-17-prep-mark-guide-instructor-audit.json）。
-    + 28)
+    + 28
+    // 2026-12-17、長文の②語句の段の下線の意味の全件を⑤和訳と照らして読み、和訳と合わない意味を人が決めた意味に直して
+    // （文脈の意味の表 src/data/reading-context-glosses.js に1語ずつの意味が増え）+2117（requests/2026-12-17-all-gloss-translation-check.json）。
+    + 2117)
   assert.equal(result.issues.length, 0)
 })
 

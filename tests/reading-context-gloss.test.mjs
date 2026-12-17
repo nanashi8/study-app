@@ -28,7 +28,11 @@ test('押せる語と熟語の全件で、下線の下の意味が決まって�
   // at a high school・Each region of の熟語の当たりの取り違え2件を外し、audits「監査」を読んで決めた意味に移した。
   // requests/2026-12-17-compound-noun-gloss.json）。
   assert.equal(glosses.size, 46007 + 1386 - 802)
-  assert.deepEqual(counts, { one: 15732 + 606 + 237, auto: 13414 + 353 - 24 - 524, read: 16861 + 427 + 24 - 515 })
+  // 2026-12-17、下線の意味の全件を⑤和訳と照らして1文ずつ読み、和訳と合わない意味を人が決めた意味に直した
+  // （First, の「最初の」→「まず」、助動詞 may の「5月」→「〜かもしれない」、関係詞 that の「その」など。
+  // 意味が1つの語も台帳の行で直せるようにした。意味が1つ −1,853・直訳 −1,947・読んだ +3,800。
+  // requests/2026-12-17-all-gloss-translation-check.json）。
+  assert.deepEqual(counts, { one: 15732 + 606 + 237 - 1853, auto: 13414 + 353 - 24 - 524 - 1947, read: 16861 + 427 + 24 - 515 + 3800 })
 })
 
 test('下線の下の意味は1つで、品詞名・別の意味の並び・説明の文を含まない', () => {
@@ -77,6 +81,8 @@ test('下線の下の意味は⑤和訳の言い方にそろう（improve は「
   // 2026-12-15、ライクロフトの私記の6件で 825件。
   // 2026-12-17、2語以上で1つの名詞になる語の並びを熟語の表に入れ、まとまりに畳まれた語の31件が減って 794件
   // （requests/2026-12-17-compound-noun-gloss.json）。
-  assert.equal(aligned.length, 819 + 6 - 31)
+  // 2026-12-17、下線の意味を⑤和訳と照らして人が決め直し、和訳の言い方にそろえる処理を通らなくなった27件が減って 767件
+  // （requests/2026-12-17-all-gloss-translation-check.json）。
+  assert.equal(aligned.length, 819 + 6 - 31 - 27)
   assert.equal(readingContextGloss('p_2_quiet_technology', 19, 6, ''), '改善する')
 })
