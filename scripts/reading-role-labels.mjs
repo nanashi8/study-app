@@ -12,6 +12,7 @@
 //   node scripts/reading-role-labels.mjs --list <ファイル> [種類]   決めた結果を TSV で書き出す（読む用）
 // 否定の not・never は、助動詞と本動詞のまとまりに入れて下線を引く（requests/2026-12-15-article-not-gloss-swipe.json）。
 import { readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { tokenize } from '../src/lib/text.js'
 import { contextGlossTexts, buildContextGlosses } from './reading-context-glosses.mjs'
 import { readingPhraseSlot } from '../src/data/reading-context-glosses.js'
@@ -19,6 +20,25 @@ import { infinitiveUsageAt, infinitiveMeaning, readInfinitiveReview, usageLabel 
 
 const root = new URL('..', import.meta.url).pathname
 const REVIEW_PATH = `${root}scripts/data/reading-role-label-review.tsv`
+// 訳を持つまとまりの全件を人が和訳と照らして読み、印と訳を決めた台帳（requests/2026-12-17-role-gloss-grammar.json）。
+// 2026-12-17 利用者：下線部が過去完了なのに、過去完了の訳になっていない！下線部をタップしたときの訳は和訳を尊重した
+// 文法的に正しいものでなければならない。全て入念に監査修正しなさい。
+// 行：長文・作品の id ⇥ 文の番号 ⇥ 語の番号の並び ⇥ まとまりの語 ⇥ 印（「-」は印を外す） ⇥ 訳 ⇥ 文の指紋（英文と和訳）
+//     ⇥（あれば）下線を引き直す語の番号の並び（There were の were・there is not の not を入れるなど）。
+// 英文か和訳が変わると指紋が合わなくなり、読み直しを求める。
+export const GLOSS_REVIEW_PATH = `${root}scripts/data/reading-role-gloss-review.tsv`
+export const sentenceFingerprint = (en, ja) => createHash('sha1').update(`${en}\n${ja}`).digest('hex').slice(0, 10)
+export function readGlossReview(path = GLOSS_REVIEW_PATH) {
+  const review = new Map()
+  let text = ''
+  try { text = readFileSync(path, 'utf8') } catch { return review }
+  for (const line of text.split('\n')) {
+    if (!line || line.startsWith('#')) continue
+    const [id, n, indices, words, label, gloss, fp, range] = line.split('\t')
+    review.set(`${id}\t${n}\t${indices}`, { words, label, gloss: gloss ?? '', fp, range: range ? range.split(',').map(Number) : null })
+  }
+  return review
+}
 const OUT_PATH = `${root}src/data/reading-role-labels.js`
 const MARK = '// ↓ ここから下は scripts/reading-role-labels.mjs が書く'
 
@@ -362,6 +382,9 @@ export function readReview() {
 export function buildRoleLabels() {
   const review = readReview()
   const used = new Set()
+  const glossReview = readGlossReview()
+  const glossUsed = new Set()
+  const unread = []
   const infinitiveReview = readInfinitiveReview()
   const infinitiveUsed = new Set()
   const bySentence = new Map()
@@ -428,12 +451,45 @@ export function buildRoleLabels() {
       }
       item.gloss = meaning ? `${item.label} ${meaning}` : item.label
     }
+    // 人が和訳と照らして決めた印と訳（訳を持つまとまりの全件。読んでいないまとまりは問題として止める）。
+    const fp = sentenceFingerprint(view.en, view.ja)
+    const kept = []
+    for (const item of finalItems) {
+      item.indices = [...item.indices].sort((a, b) => a - b)
+      const glossKey = `${key}\t${item.indices.join(',')}`
+      const decided = glossReview.get(glossKey)
+      const words = item.indices.map((at) => view.words[at]).join(' ')
+      item.autoGloss = item.gloss
+      if (!decided) {
+        if (item.gloss !== item.label) unread.push({ key: glossKey, label: item.label, words, gloss: item.gloss, kind: item.kind, usage: item.usage ?? null, fp })
+        kept.push(item)
+        continue
+      }
+      glossUsed.add(glossKey)
+      if (decided.words !== words) problems.push(`${glossKey}：訳の台帳の語「${decided.words}」が本文の「${words}」と違う`)
+      if (decided.fp !== fp) problems.push(`${glossKey}：英文か和訳が変わった（訳の台帳を読み直す）`)
+      if (decided.label === '-') continue
+      item.label = decided.label
+      item.gloss = decided.gloss ? `${decided.label} ${decided.gloss}` : decided.label
+      if (decided.range) item.indices = decided.range
+      kept.push(item)
+    }
+    const seen = new Map()
+    for (const item of kept) {
+      for (const at of item.indices) {
+        if (seen.has(at)) problems.push(`${key}\t${at}：語「${view.words[at]}」が二つのまとまり（${seen.get(at)}・${item.label}）に入っている`)
+        seen.set(at, item.label)
+      }
+    }
+    finalItems.splice(0, finalItems.length, ...kept)
     if (finalItems.length) bySentence.set(key, finalItems)
     view.items = finalItems
   }
   for (const reviewKey of review.keys()) if (!used.has(reviewKey)) problems.push(`${reviewKey}：台帳の行が今の本文の文にない`)
+  for (const glossKey of glossReview.keys()) if (!glossUsed.has(glossKey)) problems.push(`${glossKey}：訳の台帳の行が今のまとまりにない`)
+  for (const item of unread) problems.push(`${item.key}：訳を持つまとまり「${item.words}」（${item.gloss}）を和訳と照らして読んでいない`)
   for (const reviewKey of infinitiveReview.keys()) if (!infinitiveUsed.has(reviewKey)) problems.push(`${reviewKey}：不定詞の台帳の行が今の本文の不定詞にない`)
-  return { bySentence, candidates, problems }
+  return { bySentence, candidates, problems, unread }
 }
 
 function render(bySentence) {

@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-17-role-gloss-grammar",
+  "title": "長文の②語句の段で、文法の働きのまとまり（過去完了・現在完了・受け身・進行・否定・不定詞・冠詞と名詞など）を押したときの訳を、和訳に合い文法的に正しい訳に全件直す",
+  "asked": [
+    "下線部が過去完了なのに、過去完了の訳になっていない！下線部をタップしたときの訳は和訳を尊重した文法的に正しいものでなければならない。全て入念に監査修正しなさい。"
+  ],
+  "sessions": [
+    "3b182446-6458-4e3c-81e1-80ed6fc3a472"
+  ],
+  "status": "open",
+  "notes": "1語・熟語の下線の訳を和訳に合わせる作業は、別セッションの依頼 requests/2026-12-16-phrase-arc-be-and-gloss-translation.json（3,200文中1,100文まで読んで止まっている）が持つ。この依頼は、働きの印のまとまり（scripts/reading-role-labels.mjs が作る表 src/data/reading-role-labels.js）の訳を受け持つ。働きのまとまりの訳は、今は印に本動詞の文脈の意味（辞書の形）を付けているだけで、時制・受け身・否定・進行が訳に出ていない。",
+  "criteria": [
+    {
+      "id": "verb-groups-read",
+      "text": "be・have・do のまとまり（完了・受け身・進行・否定・疑問・強調・仮定とその組み合わせ）の全件を1つずつ和訳と照らして読み、印の後ろの訳を、和訳に合い時制・態・否定・進行が文法的に正しい日本語にする（例：had grown＝育っていた、was taught＝教えられた、is being built＝建てられている）",
+      "population": "src/data/reading-role-labels.js の be・have・do のまとまり全件（長文98本・名作・英作文の問題文）",
+      "check": "node --test tests/reading-role-gloss-grammar.test.mjs",
+      "status": "done",
+      "progress": "be・have・do のまとまり939件を全件、和訳と照らして読み、印と訳を決めた（訳を直したのはほぼ全件。完了・受け身・進行・否定が訳に出ていなかった）。印の誤り（can have を完了、is, seen を受け身、be living を進行、do more than を強調など）6件を外し、would have などの仮定の完了8件を仮完に、am come を現完に、are not used を否受にした"
+    },
+    {
+      "id": "other-groups-read",
+      "text": "訳を持つほかの働きのまとまり（不定詞の4用法とその受け身・進行・完了、there is の誘、冠詞から名詞までのまとまり）の全件を和訳と照らして読み、誤りを直す",
+      "population": "src/data/reading-role-labels.js の訳を持つまとまりのうち be・have・do のまとまり以外の全件",
+      "check": "node --test tests/reading-role-gloss-grammar.test.mjs",
+      "status": "done",
+      "progress": "there is のまとまり43件（there were・there is not の were・not まで下線を広げて過去・否定を訳に出し、the lights there の there を誘から外した）、不定詞466件（用法に合う訳に直し、try to live を名詞的用法に、not to copy は not から下線）、冠詞から名詞までのまとまり4,161件（a.m. を冠詞と取り違えた4件を外し、the event＝出来事・a tear＝裂け目などの訳の誤り、所有格や形容詞で切れて名詞まで届いていない下線を直した）をすべて読んだ。計5,609件"
+    },
+    {
+      "id": "grammar-gate",
+      "text": "読んだ訳を台帳に、本文の語と和訳の指紋つきで残し、本文・和訳が変わったら読み直しを求める。働きの印と訳の形が合わない（完了・受け身・否定・進行の印なのにその形の訳でない）ものを機械でも止める",
+      "population": "src/data/reading-role-labels.js の訳を持つまとまり全件",
+      "check": "node --test tests/reading-role-gloss-grammar.test.mjs tests/reading-role-labels.test.mjs",
+      "status": "done",
+      "progress": "読んだ訳を scripts/data/reading-role-gloss-review.tsv に英文と和訳の指紋つきで5,610行残し、tests/reading-role-gloss-grammar.test.mjs が、読んでいないまとまり・指紋の食い違い・印と訳の形の食い違い（完了・受け身・進行・否定・疑問・仮定の完了）を止める。形の例外は状態・感情の受け身52件と be going to 2件を名前で認めた"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えたファイル全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

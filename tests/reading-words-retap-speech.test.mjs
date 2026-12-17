@@ -65,8 +65,10 @@ test('曲線でつながる2語以上のまとまりは全件、どの語を押�
   assert.deepEqual(problems, [])
   assert.deepEqual(singles.sort(), [...SINGLE_ROLE_IN_PHRASE].sort(), '1語だけ開く例外の表が今と合う')
   // 2026-12-16 の数（台帳・照合を変えたら数え直して理由を書く）。
-  assert.equal(groups.length, 7447, '働きの印と熟語の2語以上のまとまり')
-  assert.equal(taps, 17168, 'まとまりに入る押せる語')
+  // 2026-12-17、働きのまとまりの訳を全件読み直し（requests/2026-12-17-role-gloss-grammar.json）、There were の were・there is not の not・
+  // 所有格の名詞まで下線を広げて 17 増え、a.m. などの誤った10件を外して、7,447 → 7,454・押せる語 17,168 → 17,363。
+  assert.equal(groups.length, 7447 + 7, '働きの印と熟語の2語以上のまとまり')
+  assert.equal(taps, 17168 + 195, 'まとまりに入る押せる語')
 })
 
 test('②の部品は押し直しで閉じず、開くまとまりと読み上げを同じ関数で決める', () => {

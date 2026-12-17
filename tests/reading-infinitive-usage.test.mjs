@@ -36,7 +36,9 @@ test('不定詞の to は全件、用法の印と訳のまとまりになり、�
     const words = wordsOf(item.id, item.n)
     const where = `${item.id}#${item.n} ${item.indices.map((at) => words[at]).join(' ')}`
     if (!INFINITIVE_USAGES[item.usage]) problems.push(`${where}：用法の鍵 ${item.usage} がない`)
-    if (words[item.indices[0]] !== 'to') problems.push(`${where}：まとまりが to で始まらない`)
+    // 否定の不定詞（not to copy）は not から下線を引く（2026-12-17、requests/2026-12-17-role-gloss-grammar.json）。
+    const first = /^(?:not|never)$/i.test(words[item.indices[0]]) ? 1 : 0
+    if (words[item.indices[first]] !== 'to') problems.push(`${where}：まとまりが to で始まらない`)
     const match = /^(不[名形副補])(受|進|現完)? (\S.*)$/u.exec(item.gloss)
     if (!match) {
       problems.push(`${where}：下線の下が「印 訳」の形でない（${item.gloss}）`)

@@ -802,7 +802,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 9
     // 2026-12-17、英語の名作の読解チェックの質問の和訳21と、長文の答え合わせの見出し「設問の和訳」を消した -1 で +20
     // （requests/2026-12-17-reading-check-question-ja.json）。
-    + 20)
+    + 20
+    // 2026-12-17、長文の②語句の段の働きのまとまりの訳を全件読み直して直し（scripts/data/reading-role-gloss-review.tsv。
+    // requests/2026-12-17-role-gloss-grammar.json）、表 src/data/reading-role-labels.js の日本語が 12 減った（同じ訳にそろって重なった分と、外した印の分）。
+    - 12)
   assert.equal(result.issues.length, 0)
 })
 
