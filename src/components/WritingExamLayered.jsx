@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import { LayeredReadingText } from './LayeredReadingText.jsx'
 import { writingExamReading, writingExamWordMeaning } from '../lib/writingExamLayers.js'
 import { writingTextPieces } from '../lib/writingExamText.js'
+import { readingPhraseAt } from '../data/reading-phrase-taps.js'
 import { cx } from './ui.jsx'
 
 // 英作文のテーマ別の問題文を、長文読解と同じ段（①語句 ②直訳 ③文型 ④和訳）で描く
@@ -59,6 +60,9 @@ export function WritingExamLayered({ exerciseId, exam, view, blocks = null }) {
           literalFor={literalFor}
           resolveWord={resolveWord}
           contextId={`writing:${exerciseId}`}
+          // junior high school（中学校）のように2語以上で1つの名詞になる語の並びを、長文と同じ表から曲線でつなぐ
+          // （requests/2026-12-17-compound-noun-gloss.json）。
+          phraseAt={(index, wordIndex) => readingPhraseAt(`writing:${exerciseId}`, index, wordIndex)}
           paragraphClassName={lineClass}
           spacing="space-y-0"
           className="text-[15px]"

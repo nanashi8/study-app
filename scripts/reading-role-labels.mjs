@@ -440,7 +440,8 @@ export function buildRoleLabels() {
           continue
         }
       }
-      if (decided.label !== '-') finalItems.push({ indices: [at], label: decided.label, main: -1, kind: 'single' })
+      // 台帳に下線の範囲があれば使う（the Georgia Institute of Technology のように、熟語の表のまとまりにかかる冠詞）。
+      if (decided.label !== '-') finalItems.push({ indices: decided.indices ?? [at], label: decided.label, main: -1, kind: decided.indices && /冠$/u.test(decided.label) ? 'article' : 'single' })
     }
     for (const item of finalItems) {
       let meaning = item.meaning || (item.main >= 0 ? meaningAt(view, item.main) : '')

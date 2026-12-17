@@ -68,7 +68,9 @@ test('全12作品・全247場面の本文語彙が未対応0件で全3,799枚の
   assert.equal(sceneCount, 247 + 12)
   assert.equal(occurrenceCount, 11908 + 1441)
   assert.equal(coveredCount, 11908 + 1441)
-  assert.equal(cardCount, 3799 + 552)
+  // 2026-12-17、賢者の贈り物の a little singed cat の singed を sing「歌う」でなく singe「こがす」の語義にして、予習カードが1枚増えた
+  // （the moon rose の rose は rise のカードへ。requests/2026-12-17-compound-noun-gloss.json）。
+  assert.equal(cardCount, 3799 + 552 + 1)
 })
 
 test('英語6作品は本文11,758語・出現形3,902種を全件解決し、共通辞書2,880語へ接続する', () => {

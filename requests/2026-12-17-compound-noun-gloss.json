@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-17-compound-noun-gloss",
+  "title": "長文の②語句の段で、junior high school のように2語以上で1つの名詞になる語が、1語ずつのずれた意味（中学の・高い・学校）で出る誤りを、全件読んで、まとまりの意味（中学校）で出す",
+  "asked": [
+    "長文で下線の意味でjunior high schoolは中学校にするべきではないか、同様の誤りがないか、全て入念に複数回確認しなさい。同様の指摘はすでに数回しています。手動で念入りに確認しなさい。"
+  ],
+  "sessions": [
+    "0471f407-f20e-474d-baeb-4eac4659e4a2"
+  ],
+  "status": "open",
+  "notes": "原因：②語句の段の下線は、辞書の熟語に当たらない語を1語ずつ引くため、junior high school は junior「中学の」・high「高い」・school「学校」と3つに分かれ、high の「高い」は文の意味に合わない。辞書の熟語ではない複合名詞（high school・post office など）を1つのまとまりにする仕組みは a.m.・p.m. の READING_SPAN_EXTRA だけだった。 結果：まとまり749件（台帳 scripts/data/reading-compound-nouns.tsv）。候補5,868件（1回目2,081・2回目3,787）を全件読み、判断と理由を scripts/data/reading-compound-noun-candidates.tsv に残した。読んで見つけた別の型も直した：名作の共通辞書の引き違い（the moon rose→バラ を「のぼった」、singed→歌う を「毛をこがした」）、1語の意味の取り違え5件（chests 胸→箱、rude 失礼な→粗末な、serious 深刻な→きびしい、journey 旅→通勤、audits 監査する→監査）、熟語の当たりの取り違え2件（at a high school を at school「学校で」、Each region of を each of）。語ごとの意味を⑤和訳の言い方にそろえる全件の作業は requests/2026-12-16-phrase-arc-be-and-gloss-translation.json（ほかのセッション・利用者の判断待ち）で、この依頼では扱っていない。",
+  "criteria": [
+    {
+      "id": "compound-candidates-read-1",
+      "text": "隣り合う内容語の組（2語・3語）のうち、どれかの語の下線の意味が⑤和訳に出ない組を全件、1組ずつ和訳と並べて読み、1つの名詞（日本語で1語のまとまり）として出すべきものを台帳に入れ、入れないものも理由つきで台帳に残す（1回目）",
+      "population": "長文・名作・英作文の問題文の全文で、熟語の当たりの外にある隣り合う内容語の組のうち、どれかの語の下線の意味が和訳に出ない組の全件",
+      "check": "node --test tests/reading-compound-nouns.test.mjs",
+      "status": "done",
+      "progress": "1回目の候補2,081件を全件読み、まとまり593件（1語の取り違え2件を含む）"
+    },
+    {
+      "id": "compound-candidates-read-2",
+      "text": "1回目と別の見方でもう一度全件を見直し、1回目の漏れを足す（2回目：和訳に出るかどうかに関係なく、名詞・形容詞の並びを英語の並びの種類ごとに全部）。さらに、まとまりにした全件を⑤和訳と並べて読み直し（3回目）、同じ英語の並びがほかの文でまとまりになっていない所と、和訳の側から拾った施設・組織・学校の名詞（〜校・〜部・〜場・〜店など）を見直す",
+      "population": "1回目と同じ全文。2回目は熟語の当たりの外の名詞・形容詞の並び全件（3,787件・3,487種類）、3回目はまとまり全件と、和訳に施設・組織・学校の名詞がある文の全件（形態素解析で拾った454文、1語の意味で足りるものを除いた108文）",
+      "check": "node --test tests/reading-compound-nouns.test.mjs",
+      "status": "done",
+      "progress": "2回目で116件、3回目で同じ並びの37件・和訳の側の11件を足した（まとまり計749件）"
+    },
+    {
+      "id": "compound-shown-as-unit",
+      "text": "台帳でまとまりにした語の組は、②語句の段で曲線でつながり、下線の下に和訳に合ったまとまりの意味（中学校・高校など）が1つだけ出る",
+      "population": "台帳の keep の行の全件",
+      "check": "node --test tests/reading-compound-nouns.test.mjs",
+      "status": "done",
+      "progress": "749件全件が熟語の表で曲線につながり、下線の下に台帳の意味が出る（英作文の問題文を含む）。high school は全20か所が中学校・高校"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えたファイル全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

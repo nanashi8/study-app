@@ -37,7 +37,8 @@ test('全件で印が決まっていて、表と台帳が今の本文・文脈�
     // requests/2026-12-17-role-gloss-grammar.json）。a.m. の a を不冠と取り違えた4件・there を誘と取り違えた1件・can have などを完了と
     // 取り違えた1件・is, seen や is returned など受け身でない2件・be living・is not saving・do more than の3件と、to be burdened の中に
     // 重ねて入っていた受け身1件を外し、would have などの仮定の完了8件を仮完に、am come を現完に、are not used を否受に、try to live を不名にした。
-    定冠: 2406 + 73, 不冠: 1643 + 39 - 4, 不副: 163 - 1, 不名: 108 + 7 + 1, 不補: 87 + 2, 不形: 85 + 2, 不形受: 3 + 1, 不副受: 3, 不補受: 2, 不名受: 1,
+    // 2026-12-17、early summer を「初夏」のまとまりにして the early summer が定冠のまとまりになった（requests/2026-12-17-compound-noun-gloss.json）。
+    定冠: 2406 + 73 + 1, 不冠: 1643 + 39 - 4, 不副: 163 - 1, 不名: 108 + 7 + 1, 不補: 87 + 2, 不形: 85 + 2, 不形受: 3 + 1, 不副受: 3, 不補受: 2, 不名受: 1,
     不補進: 1, 不補現完: 1,
     受: 406 + 5 - 4, 関代: 323 + 16, 接: 275 + 6 - 4, 現完: 137 + 12 + 1, 進: 106 + 2 - 1, 否: 96 + 3 - 1, 誘: 61 + 4 - 1 - 5, 否誘: 5, 過完: 60, 形主: 40, 関副: 31 + 2,
     疑: 23 + 1, 現完受: 15, 否受: 14 + 2 + 1, 形目: 12, 完: 11 + 1 - 9, 仮完: 8, 非人: 10, 進受: 8, 否過完: 7, 否現完: 6 + 1, 過完受: 6, 否進: 5 - 1, 強: 4 - 1,
@@ -75,7 +76,8 @@ test('画面は表からまとまりを引き、押した語が印のまとま�
 // doとnotとrunをつながないと（確認への答え：不冠・定冠／冠詞から名詞まで／名詞のまとまりの訳）。
 test('冠詞は名詞までのまとまりで「不冠・定冠 まとまりの訳」になり、not・never は be・have・do のまとまりに入る', () => {
   const article = items.filter((item) => item.kind === 'article')
-  assert.equal(article.length, 4049 + 112 - 4) // a.m. の4件を外した（2026-12-17）。 定冠 2406・不冠 1643（a few などの a を熟語の語にして 51件減った）
+  // 2026-12-17、early summer（初夏）を熟語の表のまとまりにして the early summer が冠詞のまとまりになった（requests/2026-12-17-compound-noun-gloss.json）。
+  assert.equal(article.length, 4049 + 112 - 4 + 1) // a.m. の4件を外した（2026-12-17）。 定冠 2406・不冠 1643（a few などの a を熟語の語にして 51件減った）
   // ↑ 2026-12-15、ライクロフトの私記の 定冠 73・不冠 39 を足して 4,161件。
   assert.ok(article.every((item) => item.indices.length >= 2 && /^(?:不冠|定冠) \S/.test(item.gloss)), '冠詞だけのまとまりがある')
   assert.ok(!article.some((item) => /[^も]の$/u.test(item.gloss)), '「の」で終わる訳（名詞のない訳）がある')

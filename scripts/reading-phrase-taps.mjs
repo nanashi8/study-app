@@ -11,8 +11,26 @@ import { IRREGULAR_WORD_FORMS } from '../src/data/phrase-irregular-links.js'
 import { englishReadingSentences } from './lib/english-reading-sentences.mjs'
 import { READING_SPAN_EXTRA } from '../src/data/reading-word-extra.js'
 
+import { writingExamReading } from '../src/lib/writingExamLayers.js'
+
 const root = new URL('..', import.meta.url).pathname
 const reviewPath = `${root}scripts/data/reading-phrase-tap-review.tsv`
+const compoundPath = `${root}scripts/data/reading-compound-nouns.tsv`
+
+// 英作文の問題文の文（画面と同じく、印つきの英文から印の記号を外したもの）。
+const DISPLAY_MARK = /\[\[([^|\]]*)\|([^\]]+)\]\]/gu
+const writingText = (exerciseId, index) => {
+  const unit = writingExamReading(exerciseId)[index]
+  return unit ? (unit.display ?? unit.en).replace(DISPLAY_MARK, '$2') : ''
+}
+
+/** 2語以上で1つの名詞になる語の並びの台帳。[{ id, number, indices, phrase, meaning }] */
+export function readCompoundNouns() {
+  return readFileSync(compoundPath, 'utf8').split('\n').filter((line) => line && !line.startsWith('#')).map((line) => {
+    const [id, number, indices, phrase, meaning] = line.split('\t')
+    return { id, number: Number(number), indices: indices.split(',').map(Number), phrase, meaning }
+  })
+}
 const outPath = `${root}src/data/reading-phrase-taps.js`
 
 // 見出しの中の置き場所の語。大文字の A・B・S・V は中身が入る置き場所なので本文の語に当てない。
@@ -122,6 +140,23 @@ export function buildPhraseTaps() {
       continue
     }
     ;((taps[id] ??= {})[number] ??= []).push([null, phrase, meaning, indices])
+  }
+  // junior high school（中学校）のように、2語以上で1つの名詞になる語の並び（requests/2026-12-17-compound-noun-gloss.json）。
+  // 台帳 scripts/data/reading-compound-nouns.tsv。英作文の問題文（writing:<課題>）も同じ表に入れ、画面が同じ引き方で使う。
+  for (const { id, number, indices, phrase, meaning } of readCompoundNouns()) {
+    const text = id.startsWith('writing:') ? writingText(id.slice(8), number - 1) : sentences[id]?.[number - 1]
+    const words = literalWords(text ?? '').map((item) => item.word.toLowerCase().replace(/’/g, "'"))
+    if (literalWords(phrase).map((item) => item.word.toLowerCase()).join(' ') !== indices.map((index) => words[index]).join(' ')) {
+      problems.push(`${id}#${number}：「${phrase}」が語の番号 ${indices} に当たらない`)
+      continue
+    }
+    const list = ((taps[id] ??= {})[number] ??= [])
+    const clash = list.find(([, , , other]) => other.some((index) => indices.includes(index)))
+    if (clash) {
+      problems.push(`${id}#${number}：「${phrase}」が熟語「${clash[1]}」と語が重なる`)
+      continue
+    }
+    list.push([null, phrase, meaning, indices])
   }
   return { taps, problems }
 }

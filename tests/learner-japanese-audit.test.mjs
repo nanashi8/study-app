@@ -836,7 +836,12 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // （requests/2026-12-17-prep-mark-guide.json）。
     + 123
     // 2026-12-17、自作カードの操作を画面下部の枠の「編集」の欄にまとめた文言で +8（requests/2026-12-17-custom-cards-dock.json）。
-    + 8)
+    + 8
+    // 2026-12-17、junior high school（中学校）のように2語以上で1つの名詞になる語の並び749件を熟語の表に入れ
+    // （src/data/reading-phrase-taps.js の日本語が増え）、まとまりの語の1語ずつの意味が文脈の意味の表
+    // （src/data/reading-context-glosses.js）から消えて、差し引き -287（名作の rose・singed の文ごとの語義と注記を含む。
+    // requests/2026-12-17-compound-noun-gloss.json）。
+    - 287)
   assert.equal(result.issues.length, 0)
 })
 

@@ -390,8 +390,13 @@ export const LITERATURE_ENGLISH_CONTEXT_GLOSS = Object.freeze({
     dreams: contextGloss('夢にも思う'),
     's7:as': contextGloss('〜しながら・〜するとき'),
     's8:as': contextGloss('〜しながら・〜するとき'),
+    // the moon rose の rose は rise の過去形（共通辞書の「バラ」ではない。requests/2026-12-17-compound-noun-gloss.json）。
+    's101:rose': contextGloss('のぼった（rise の過去形）', 'rise'),
+    's133:rose': contextGloss('のぼった（rise の過去形）', 'rise'),
   }),
   lit_en_gift_of_magi_opening: Object.freeze({
+    // a little singed cat の singed は singe（こがす）の過去分詞（共通辞書の sing「歌う」ではない）。
+    's130:singed': contextGloss('毛をこがした（singe の過去分詞）', null),
     saved: contextGloss('貯めた・節約して残した'),
     bulldozing: contextGloss('強引に値切ること'),
     vegetable: contextGloss('野菜を売る'),

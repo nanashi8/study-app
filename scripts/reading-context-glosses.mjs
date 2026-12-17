@@ -66,14 +66,15 @@ export function contextGlossTexts() {
     if (!units.length) continue
     texts.push({
       id: `writing:${id}`,
-      sentences: units.map((unit) => ({
+      sentences: units.map((unit, index) => ({
         en: unit.en,
         // 画面は印つきの英文（display）から語を数える。印の記号を外すと語の並びは同じ。
         text: (unit.display ?? unit.en).replace(DISPLAY_MARK, '$2'),
         ja: unit.ja ?? '',
         units: unit.literal ?? [],
         meaningOf: (key) => screenMeaning(writingExamWordMeaning(key), key),
-        phraseAt: () => null,
+        // 2語以上で1つの名詞になる語の並び（requests/2026-12-17-compound-noun-gloss.json）は、熟語の表に入っている。
+        phraseAt: (wordIndex) => readingPhraseAt(`writing:${id}`, index, wordIndex),
       })),
     })
   }
