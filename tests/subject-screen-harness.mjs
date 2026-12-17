@@ -52,7 +52,7 @@ export async function startSubjectScreens({ width = 375, height = 740, cacheDir 
     }, [screen, params])
     await page.waitForFunction((name) => {
       const main = document.querySelector('.study-app-content')
-      return window.__subjectTest?.store.getState().screen === name && main && !main.innerText.includes('画面を読み込み中')
+      return window.__subjectTest?.store.getState().screen === name && main && !main.innerText.includes('画面を読み込み中') && !main.querySelector('[data-record-list-loading]')
     }, screen, { timeout: 30_000 })
     await settle()
   }

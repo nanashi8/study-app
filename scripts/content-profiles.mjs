@@ -145,7 +145,7 @@ const read = (path) => readFileSync(join(ROOT, path), 'utf8')
 // App.jsx の画面名 → 画面のファイル。
 export function screenFiles() {
   const app = read('src/App.jsx')
-  const components = Object.fromEntries([...app.matchAll(/const (\w+) = lazyScreen\(\s*\(\) => import\('\.\/(screens\/[\w.-]+)'\)/g)].map(([, name, file]) => [name, `src/${file}`]))
+  const components = Object.fromEntries([...app.matchAll(/const (\w+) = (?:lazyScreen|deferredScreen)\(\s*\(\) => import\('\.\/(screens\/[\w.-]+)'\)/g)].map(([, name, file]) => [name, `src/${file}`]))
   return Object.fromEntries([...app.matchAll(/^ {2}(\w+): (\w+),$/gm)].filter(([, , component]) => components[component]).map(([, screen, component]) => [screen, components[component]]))
 }
 

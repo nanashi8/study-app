@@ -4,11 +4,11 @@ import { useStore } from './store/useStore.js'
 import { useAuth } from './store/useAuth.js'
 import { pullOrInit, startAutoSave } from './lib/cloudSync.js'
 import { AppShell } from './components/AppShell.jsx'
-import { SpeechSettingsSheet } from './components/SpeechSettings.jsx'
 import { PortalScreen } from './screens/Portal.jsx'
 import { learnerDestination } from './lib/learnerVisibility.js'
 import { ErrorBoundary } from './components/ErrorBoundary.jsx'
 import { importWithRetry } from './lib/appRecovery.js'
+import { loadDeferredData } from './lib/deferredData.js'
 
 // ポータル初期表示で全語彙・数式・QR読取などを一括取得しないよう、各画面を遅延読込する。
 // named export の画面を React.lazy が要求する default export へ変換する小さなアダプタ。
@@ -16,13 +16,32 @@ import { importWithRetry } from './lib/appRecovery.js'
 const lazyScreen = (loader, name) =>
   lazy(() => importWithRetry(loader).then((module) => ({ default: module[name] })))
 
+// 記録の保存が後から読む処理（文法の系統・実力診断・社会理科の記録・一覧の確認・進捗コード。lib/deferredData.js）を
+// 呼ぶ画面は、それを読み終えてから開く。ほかの画面とポータルは待たない（2026-12-17、起動を軽くするため）。
+// どの画面がここに入るかは tests/startup-bundle.test.mjs が import をたどって確かめる。
+const deferredScreen = (loader, name) =>
+  lazy(() => Promise.all([importWithRetry(loader), loadDeferredData()]).then(([module]) => ({ default: module[name] })))
+
+// メニュー（設定シート）は全体の進み具合のために辞書を使うので、開いたときに読む。
+const SpeechSettingsSheet = lazyScreen(() => import('./components/SpeechSettings.jsx'), 'SpeechSettingsSheet')
+
+function SpeechSettingsSlot() {
+  const open = useStore((state) => state.speechSettingsOpen)
+  if (!open) return null
+  return (
+    <Suspense fallback={null}>
+      <SpeechSettingsSheet />
+    </Suspense>
+  )
+}
+
 const HomeScreen = lazyScreen(() => import('./screens/Home.jsx'), 'HomeScreen')
 const VocabLevelsScreen = lazyScreen(() => import('./screens/VocabLevels.jsx'), 'VocabLevelsScreen')
 const VocabGroupsScreen = lazyScreen(() => import('./screens/VocabGroups.jsx'), 'VocabGroupsScreen')
 const VocabDecksScreen = lazyScreen(() => import('./screens/VocabDecks.jsx'), 'VocabDecksScreen')
 const VocabStudyScreen = lazyScreen(() => import('./screens/VocabStudy.jsx'), 'VocabStudyScreen')
 const VocabQuizScreen = lazyScreen(() => import('./screens/VocabQuiz.jsx'), 'VocabQuizScreen')
-const SessionResultScreen = lazyScreen(() => import('./screens/SessionResult.jsx'), 'SessionResultScreen')
+const SessionResultScreen = deferredScreen(() => import('./screens/SessionResult.jsx'), 'SessionResultScreen')
 const WordDetailScreen = lazyScreen(() => import('./screens/WordDetail.jsx'), 'WordDetailScreen')
 const RootDetailScreen = lazyScreen(() => import('./screens/RootDetail.jsx'), 'RootDetailScreen')
 const OriginWordsScreen = lazyScreen(() => import('./screens/OriginWords.jsx'), 'OriginWordsScreen')
@@ -43,12 +62,12 @@ const MyListScreen = lazyScreen(() => import('./screens/MyList.jsx'), 'MyListScr
 const CustomWordsScreen = lazyScreen(() => import('./screens/CustomWords.jsx'), 'CustomWordsScreen')
 const CustomCardStudyScreen = lazyScreen(() => import('./screens/CustomCardStudy.jsx'), 'CustomCardStudyScreen')
 const CustomCardQuizScreen = lazyScreen(() => import('./screens/CustomCardQuiz.jsx'), 'CustomCardQuizScreen')
-const MyLearningScreen = lazyScreen(
+const MyLearningScreen = deferredScreen(
   () => import('./screens/MyLearning.jsx'),
   'MyLearningScreen',
 )
 const VocabCameraScreen = lazyScreen(() => import('./screens/VocabCamera.jsx'), 'VocabCameraScreen')
-const ProgressScreen = lazyScreen(() => import('./screens/Progress.jsx'), 'ProgressScreen')
+const ProgressScreen = deferredScreen(() => import('./screens/Progress.jsx'), 'ProgressScreen')
 const SettingsScreen = lazyScreen(() => import('./screens/Settings.jsx'), 'SettingsScreen')
 const ReadingListScreen = lazyScreen(() => import('./screens/ReadingList.jsx'), 'ReadingListScreen')
 const ReadingRulesScreen = lazyScreen(() => import('./screens/ReadingRules.jsx'), 'ReadingRulesScreen')
@@ -96,9 +115,9 @@ const MathExamUnitScreen = lazyScreen(() => import('./screens/MathExamUnit.jsx')
 const MathExamSolveScreen = lazyScreen(() => import('./screens/MathExamSolve.jsx'), 'MathExamSolveScreen')
 const MathCalcScreen = lazyScreen(() => import('./screens/MathCalc.jsx'), 'MathCalcScreen')
 const MathCalcSolveScreen = lazyScreen(() => import('./screens/MathCalcSolve.jsx'), 'MathCalcSolveScreen')
-const GrammarScreen = lazyScreen(() => import('./screens/Grammar.jsx'), 'GrammarScreen')
-const GrammarQuizScreen = lazyScreen(() => import('./screens/GrammarQuiz.jsx'), 'GrammarQuizScreen')
-const GrammarDiagnosticScreen = lazyScreen(() => import('./screens/GrammarDiagnostic.jsx'), 'GrammarDiagnosticScreen')
+const GrammarScreen = deferredScreen(() => import('./screens/Grammar.jsx'), 'GrammarScreen')
+const GrammarQuizScreen = deferredScreen(() => import('./screens/GrammarQuiz.jsx'), 'GrammarQuizScreen')
+const GrammarDiagnosticScreen = deferredScreen(() => import('./screens/GrammarDiagnostic.jsx'), 'GrammarDiagnosticScreen')
 const GrammarReferenceScreen = lazyScreen(() => import('./screens/GrammarReference.jsx'), 'GrammarReferenceScreen')
 const InflectionStudyScreen = lazyScreen(() => import('./screens/InflectionStudy.jsx'), 'InflectionStudyScreen')
 const GrammarStrandReferenceScreen = lazyScreen(
@@ -157,12 +176,12 @@ const SocialHomeScreen = lazyScreen(() => import('./screens/SubjectHome.jsx'), '
 const ScienceHomeScreen = lazyScreen(() => import('./screens/SubjectHome.jsx'), 'ScienceHomeScreen')
 const SocialUnitScreen = lazyScreen(() => import('./screens/SubjectUnit.jsx'), 'SocialUnitScreen')
 const ScienceUnitScreen = lazyScreen(() => import('./screens/SubjectUnit.jsx'), 'ScienceUnitScreen')
-const SocialStudyScreen = lazyScreen(() => import('./screens/SubjectStudy.jsx'), 'SocialStudyScreen')
-const ScienceStudyScreen = lazyScreen(() => import('./screens/SubjectStudy.jsx'), 'ScienceStudyScreen')
-const SocialQuizScreen = lazyScreen(() => import('./screens/SubjectQuiz.jsx'), 'SocialQuizScreen')
-const ScienceQuizScreen = lazyScreen(() => import('./screens/SubjectQuiz.jsx'), 'ScienceQuizScreen')
-const SocialPracticeScreen = lazyScreen(() => import('./screens/SubjectPractice.jsx'), 'SocialPracticeScreen')
-const SciencePracticeScreen = lazyScreen(() => import('./screens/SubjectPractice.jsx'), 'SciencePracticeScreen')
+const SocialStudyScreen = deferredScreen(() => import('./screens/SubjectStudy.jsx'), 'SocialStudyScreen')
+const ScienceStudyScreen = deferredScreen(() => import('./screens/SubjectStudy.jsx'), 'ScienceStudyScreen')
+const SocialQuizScreen = deferredScreen(() => import('./screens/SubjectQuiz.jsx'), 'SocialQuizScreen')
+const ScienceQuizScreen = deferredScreen(() => import('./screens/SubjectQuiz.jsx'), 'ScienceQuizScreen')
+const SocialPracticeScreen = deferredScreen(() => import('./screens/SubjectPractice.jsx'), 'SocialPracticeScreen')
+const SciencePracticeScreen = deferredScreen(() => import('./screens/SubjectPractice.jsx'), 'SciencePracticeScreen')
 const KanbunKundokuQuizScreen = lazyScreen(
   () => import('./screens/KanbunKundokuQuiz.jsx'),
   'KanbunKundokuQuizScreen',
@@ -301,7 +320,7 @@ function MainApp() {
           </Suspense>
         </ErrorBoundary>
       </AppShell>
-      <SpeechSettingsSheet />
+      <SpeechSettingsSlot />
     </>
   )
 }

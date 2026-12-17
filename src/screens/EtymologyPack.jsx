@@ -9,7 +9,7 @@ import {
 } from '../lib/etymologyProgress.js'
 import { summarizeVocabularySrsItems } from '../lib/vocabScheduler.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
-import { NormalLearningRecordList } from '../components/NormalLearningRecordList.jsx'
+import { NormalLearningRecordList } from '../components/NormalLearningRecordListLoader.jsx'
 import { WordLevelBadge } from '../components/WordLevelBadge.jsx'
 import { StatusDistributionBar } from '../components/LearningStatusBars.jsx'
 import { Button, Card } from '../components/ui.jsx'

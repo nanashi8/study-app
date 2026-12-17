@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import {
   dismissSpeechPlayer,
@@ -24,7 +24,12 @@ import {
 } from './Icons.jsx'
 import { VocabMixConsole, studyMixContext } from './VocabMixConsole.jsx'
 import { WordBookSlotConsole, WordBookSlotSheet, useStudyDock } from './WordBookSlot.jsx'
-import { CatalogStudyReturnSwitch } from './CatalogStudySwitch.jsx'
+import { importWithRetry } from '../lib/appRecovery.js'
+
+// 「一覧｜暗記」の切替は教材の進み具合（全教材のデータ）を使うので、一覧から開いた暗記の画面で初めて読む。
+// 下部の枠は入口から読むので、ここで静的に読むと全教材のデータが入口に入る（2026-12-17）。
+const CatalogStudyReturnSwitch = lazy(() =>
+  importWithRetry(() => import('./CatalogStudySwitch.jsx')).then((module) => ({ default: module.CatalogStudyReturnSwitch })))
 import {
   setCatalogSheetSlot,
   setCatalogSlot,
@@ -298,7 +303,13 @@ export function GlobalSpeechConsole() {
     if (id === 'custom') return <div ref={setCustomEditSlot} data-custom-edit-slot />
     if (id === 'list') {
       // 一覧から開いた暗記の画面では、「一覧｜暗記」の切替だけを出す（一覧へ戻る）。
-      if (!dock.catalogTools && params?.catalogStudy) return <CatalogStudyReturnSwitch catalogStudy={params.catalogStudy} />
+      if (!dock.catalogTools && params?.catalogStudy) {
+        return (
+          <Suspense fallback={null}>
+            <CatalogStudyReturnSwitch catalogStudy={params.catalogStudy} />
+          </Suspense>
+        )
+      }
       return (
         <>
           <div ref={setCatalogSlot} data-catalog-dock-slot />

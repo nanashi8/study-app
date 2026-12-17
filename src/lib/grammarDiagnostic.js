@@ -6,6 +6,7 @@ import { getGrammar, grammarPracticeByTopic } from '../data/grammar.js'
 import { grammarQuestionType } from '../data/grammar-format-expansion.js'
 import { GRAMMAR_STRANDS } from '../data/grammar-strands.js'
 import { grammarVariationKey } from './grammarDeck.js'
+import { emptyGrammarDiagnostic } from './grammarDiagnosticEmpty.js'
 
 export const GRAMMAR_DIAGNOSTIC_ROUND = 10
 
@@ -108,9 +109,7 @@ export function pickGrammarDiagnosticQuestion(unit, { attempt = 0, slot = 0, srs
   return best
 }
 
-export function emptyGrammarDiagnostic() {
-  return { current: null, history: [] }
-}
+export { emptyGrammarDiagnostic }
 
 const HISTORY_LIMIT = 50
 

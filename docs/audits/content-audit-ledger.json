@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-17T11:28:25.701Z",
+  "auditedAt": "2026-12-17T15:35:50.212Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "66c8a893c1147443a0bd63d528530669d99ac8b5c5cd9641ba8da0da5e646fff",
+    "sha256": "98c0e011fcce2cec08a0fbf8758561f6ecfee5ebf23c651a03b2976b2755defe",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -571,6 +571,7 @@
       "tests/spelling-quiz-records.test.mjs",
       "tests/spelling-quiz-screen.test.mjs",
       "tests/srs-maintenance-review.test.mjs",
+      "tests/startup-bundle.test.mjs",
       "tests/struggling-word-families.test.mjs",
       "tests/study-card-ring.test.mjs",
       "tests/study-order.test.mjs",

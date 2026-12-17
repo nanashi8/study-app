@@ -1,6 +1,11 @@
-import { Children, cloneElement, isValidElement, useState } from 'react'
+import { Children, cloneElement, isValidElement, lazy, Suspense, useState } from 'react'
 import { useStore } from '../store/useStore.js'
-import { WordBookStudySheet } from './WordListSheet.jsx'
+import { importWithRetry } from '../lib/appRecovery.js'
+
+// 単語帳の窓は全教材の単語帳を引き当てるので（英単語の辞書などを使う）、押して開いたときに読む。
+// 各アプリのホームが静的に読むと、漢文・数学のホームでも英単語の辞書を読んでいた（2026-12-17）。
+const WordBookStudySheet = lazy(() =>
+  importWithRetry(() => import('./WordListSheet.jsx')).then((module) => ({ default: module.WordBookStudySheet })))
 import { cx } from './ui.jsx'
 import { Cards, Check, ChevronRight, Refresh } from './Icons.jsx'
 
@@ -128,11 +133,16 @@ export function ChooserTile({ icon, iconClassName, label, children, wide = false
  */
 export function WordBookTile({ domain, returnTo, ...props }) {
   const [open, setOpen] = useState(false)
+  // 一度開いたら置いたままにして、閉じる動きを残す。
+  const [opened, setOpened] = useState(false)
   const count = useStore((state) => state.learningNotebook.sets.length)
   return (
     <>
       <ChooserTile
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpened(true)
+          setOpen(true)
+        }}
         aria-haspopup="dialog"
         aria-label={`単語帳を選んで学ぶ。${count}冊`}
         data-content-word-books={domain}
@@ -143,12 +153,16 @@ export function WordBookTile({ domain, returnTo, ...props }) {
       >
         {count}冊
       </ChooserTile>
-      <WordBookStudySheet
-        open={open}
-        onClose={() => setOpen(false)}
-        domain={domain}
-        returnTo={returnTo}
-      />
+      {opened && (
+        <Suspense fallback={null}>
+          <WordBookStudySheet
+            open={open}
+            onClose={() => setOpen(false)}
+            domain={domain}
+            returnTo={returnTo}
+          />
+        </Suspense>
+      )}
     </>
   )
 }

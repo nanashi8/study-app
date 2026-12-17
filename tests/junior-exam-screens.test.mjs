@@ -57,7 +57,7 @@ async function boot() {
 async function waitScreen(screen) {
   await page.waitForFunction((name) => {
     const main = document.querySelector('.study-app-content')
-    return window.__subjectTest?.store.getState().screen === name && main && !main.innerText.includes('画面を読み込み中')
+    return window.__subjectTest?.store.getState().screen === name && main && !main.innerText.includes('画面を読み込み中') && !main.querySelector('[data-record-list-loading]')
   }, screen, { timeout: 30_000 })
   await settle()
 }

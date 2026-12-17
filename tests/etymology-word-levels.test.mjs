@@ -4,7 +4,7 @@ import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import React from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
+import { prerender } from 'react-dom/static'
 import { createServer } from 'vite'
 
 import { ETYMOLOGY_PACKS, getWord } from '../src/data/vocab.js'
@@ -56,21 +56,24 @@ const rowLevels = (html, attr) => {
 }
 
 // サーバー描画では、zustand はストアの今の値ではなく初期値（getInitialState）を読む。初期値を一時的に差し替えて描く。
-const renderScreen = (Screen, params) => {
+// 一覧（NormalLearningRecordList）は一覧を出すときに読むので（2026-12-17、requests/2026-12-17-faster-startup-loading.json）、
+// 読み終えるのを待ってから描く prerender で描く。
+const renderScreen = async (Screen, params) => {
   const initial = screens.store.useStore.getInitialState()
   const saved = initial.params
   initial.params = params
   try {
-    return renderToStaticMarkup(React.createElement(Screen))
+    const { prelude } = await prerender(React.createElement(Screen))
+    return await new Response(prelude).text()
   } finally {
     initial.params = saved
   }
 }
 
-test('level-badge-on-every-word-card: カード詳細の全340枚で、行ごとに級の印を出す', () => {
+test('level-badge-on-every-word-card: カード詳細の全340枚で、行ごとに級の印を出す', async () => {
   let rows = 0
   for (const pack of ETYMOLOGY_PACKS) {
-    const html = renderScreen(screens.pack.EtymologyPackScreen, { packId: pack.id })
+    const html = await renderScreen(screens.pack.EtymologyPackScreen, { packId: pack.id })
     const shown = rowLevels(html, 'data-etymology-pack-word-level')
     assert.ok(shown.length > 0, `${pack.id}: 行がある`)
     assert.equal(shown.length, Math.min(pack.studyIds.length, 80), `${pack.id}: 最初の表示の行の数`)
@@ -82,11 +85,11 @@ test('level-badge-on-every-word-card: カード詳細の全340枚で、行ごと
   assert.ok(rows > 3000)
 })
 
-test('level-badge-on-every-word-card: 語根の一覧の全カードで、行ごとに級の印を出す', () => {
+test('level-badge-on-every-word-card: 語根の一覧の全カードで、行ごとに級の印を出す', async () => {
   const rootCards = ETYMOLOGY_PACKS.filter((pack) => pack.id === `root:${pack.rootId}`)
   assert.ok(rootCards.length > 0)
   for (const card of rootCards) {
-    const html = renderScreen(screens.root.RootDetailScreen, { rootId: card.rootId })
+    const html = await renderScreen(screens.root.RootDetailScreen, { rootId: card.rootId })
     const shown = rowLevels(html, 'data-root-detail-word-level')
     assert.equal(shown.length, Math.min(card.studyIds.length, 80), `${card.id}: 最初の表示の行の数`)
     for (const row of shown) {

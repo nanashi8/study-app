@@ -8,7 +8,7 @@
 // 英単語以外のテンプレートのカードと、カードの分類（教科・カテゴリー）は lib/customCards.js。
 // JSONファイルの書き出し・読み込みは lib/customLibrary.js（英単語・カード・カテゴリーをまとめて持つ）。
 import { LEVELS } from '../data/levels.js'
-import { VOCAB_FIELDS, VOCAB_POS } from '../data/vocab.js'
+import { VOCAB_FIELDS, VOCAB_POS } from '../data/vocab-fields.js'
 import { DEFAULT_CATEGORY_ID, isCategoryKey } from './customCards.js'
 
 export const CUSTOM_WORD_PREFIX = 'u-'

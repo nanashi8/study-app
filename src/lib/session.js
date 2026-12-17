@@ -36,6 +36,7 @@ import {
   studyMixShares,
   studyMixStockOf,
 } from './studyMix.js'
+import { isAutomaticVocabularySource } from './vocabSources.js'
 
 export const SESSION_SIZE = 10
 
@@ -161,17 +162,7 @@ export function wordsForSource(source = {}) {
 // 下の適応プロファイルで新しい語・別の語を30〜60%に調整する。
 export const AUTOMATIC_VOCAB_REVIEW_SHARE = 0.6
 
-const AUTOMATIC_VOCAB_SOURCES = new Set([
-  'all',
-  'field',
-  'pos',
-  'level',
-  'levelField',
-])
-
-export function isAutomaticVocabularySource(source = {}) {
-  return AUTOMATIC_VOCAB_SOURCES.has(source.type)
-}
+export { isAutomaticVocabularySource } from './vocabSources.js'
 
 // 通常セッションの新しい語・別の語の割合は固定しない。
 // 復習の滞留量と直近の失敗率に応じて、広げる → 両立 → 定着優先へ移る。

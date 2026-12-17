@@ -5,7 +5,7 @@ import {
 } from '../data/math.js'
 import { Card, ProgressRing, cx } from '../components/ui.jsx'
 import { LearningStatusBars } from '../components/LearningStatusBars.jsx'
-import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
+import { SpeechSettingsButton } from '../components/SpeechSettingsButton.jsx'
 import { Check, ArrowRight, Lightbulb, ChevronLeft } from '../components/Icons.jsx'
 import { summarizeCompletionItems } from '../lib/contentProgress.js'
 import { MATH_HISTORY_CHAPTERS } from '../data/math-history.js'
