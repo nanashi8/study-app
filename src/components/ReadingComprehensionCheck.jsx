@@ -147,8 +147,14 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
                   {practiceMeta.label}
                 </span>
               )}
-              {orderQuestion ? question.questionJa : question.q}
+              {orderQuestion ? question.questionJa : <span lang="en">{question.q}</span>}
             </legend>
+            {/* 英文の質問には、答える前から真下に和訳を出す（2026-12-17）。練習問題の和訳は下の欄にある。 */}
+            {!practiceMeta && !orderQuestion && (
+              <p className="-mt-1 mb-2 text-xs font-bold leading-relaxed text-ink/60" data-reading-question-ja>
+                {question.questionJa}
+              </p>
+            )}
             {practiceMeta && !orderQuestion && (
               <p className="mb-2 rounded-xl bg-violet-50 px-3 py-2 text-xs font-bold leading-relaxed text-violet-900">
                 {question.questionJa}<br />
