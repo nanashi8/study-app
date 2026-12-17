@@ -7,7 +7,7 @@
   "sessions": [
     "05ba572c-dabc-45f1-bf29-84cab41fba31"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "auto-advance-delay-shorter",
@@ -22,7 +22,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "29572efa で全教材監査（566秒・audit exit 0）を通して main に push し、公開の処理まで通った"
     }
   ]
 }
