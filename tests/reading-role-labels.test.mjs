@@ -17,7 +17,7 @@ const { bySentence, problems } = roleLabelProblems()
 const items = [...bySentence.values()].flat()
 const sentenceWords = new Map()
 for (const text of contextGlossTexts()) for (const [i, sentence] of text.sentences.entries()) sentenceWords.set(`${text.id}\t${i + 1}`, tokenize(sentence.text).filter((token) => token.word).map((token) => token.word))
-const LABELS = /^(?:否)?(?:仮)?(?:現完|過完|未完|完)?(?:進)?(?:受)?$|^(?:否|疑|強|否疑|仮|形主|形目|強構|非人|誘|関代|関副|接|不冠|定冠)$|^不(?:名|形|副|補)(?:受|進|現完)?$/u
+const LABELS = /^(?:否)?(?:仮)?(?:現完|過完|未完|完)?(?:進)?(?:受)?$|^(?:否|疑|強|否疑|仮|形主|形目|強構|非人|誘|否誘|関代|関副|接|不冠|定冠)$|^不(?:名|形|副|補)(?:受|進|現完)?$/u
 
 test('全件で印が決まっていて、表と台帳が今の本文・文脈の意味と合う', () => {
   assert.deepEqual(problems, [])
@@ -33,10 +33,14 @@ test('全件で印が決まっていて、表と台帳が今の本文・文脈�
     // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』を足して 182件（不定詞12か所を含む。requests/2026-12-15-ryecroft-literature.json）。
     // 2026-12-16、代名詞の that（that of similar homes・I cannot do that など）4か所の意味を「〜ということ」から「それ」に直し、接の印が外れた
     // （requests/2026-12-16-reading-content-audit.json）。
-    定冠: 2406 + 73, 不冠: 1643 + 39, 不副: 163, 不名: 108 + 7, 不補: 87 + 2, 不形: 85 + 2, 不形受: 3 + 1, 不副受: 3, 不補受: 2, 不名受: 1,
+    // 2026-12-17、訳を持つまとまり5,609件を和訳と照らして読み、印の誤りを直した（scripts/data/reading-role-gloss-review.tsv、
+    // requests/2026-12-17-role-gloss-grammar.json）。a.m. の a を不冠と取り違えた4件・there を誘と取り違えた1件・can have などを完了と
+    // 取り違えた1件・is, seen や is returned など受け身でない2件・be living・is not saving・do more than の3件と、to be burdened の中に
+    // 重ねて入っていた受け身1件を外し、would have などの仮定の完了8件を仮完に、am come を現完に、are not used を否受に、try to live を不名にした。
+    定冠: 2406 + 73, 不冠: 1643 + 39 - 4, 不副: 163 - 1, 不名: 108 + 7 + 1, 不補: 87 + 2, 不形: 85 + 2, 不形受: 3 + 1, 不副受: 3, 不補受: 2, 不名受: 1,
     不補進: 1, 不補現完: 1,
-    受: 406 + 5, 関代: 323 + 16, 接: 275 + 6 - 4, 現完: 137 + 12, 進: 106 + 2, 否: 96 + 3, 誘: 61 + 4, 過完: 60, 形主: 40, 関副: 31 + 2,
-    疑: 23 + 1, 現完受: 15, 否受: 14 + 2, 形目: 12, 完: 11 + 1, 非人: 10, 進受: 8, 否過完: 7, 否現完: 6 + 1, 過完受: 6, 否進: 5, 強: 4,
+    受: 406 + 5 - 4, 関代: 323 + 16, 接: 275 + 6 - 4, 現完: 137 + 12 + 1, 進: 106 + 2 - 1, 否: 96 + 3 - 1, 誘: 61 + 4 - 1 - 5, 否誘: 5, 過完: 60, 形主: 40, 関副: 31 + 2,
+    疑: 23 + 1, 現完受: 15, 否受: 14 + 2 + 1, 形目: 12, 完: 11 + 1 - 9, 仮完: 8, 非人: 10, 進受: 8, 否過完: 7, 否現完: 6 + 1, 過完受: 6, 否進: 5 - 1, 強: 4 - 1,
     現完進: 4 + 1, 否現完受: 3, 強構: 3, 否疑: 2, 仮: 1, 過完進: 1, 仮過完: 1, 完受: 1,
   })
 })
@@ -71,7 +75,7 @@ test('画面は表からまとまりを引き、押した語が印のまとま�
 // doとnotとrunをつながないと（確認への答え：不冠・定冠／冠詞から名詞まで／名詞のまとまりの訳）。
 test('冠詞は名詞までのまとまりで「不冠・定冠 まとまりの訳」になり、not・never は be・have・do のまとまりに入る', () => {
   const article = items.filter((item) => item.kind === 'article')
-  assert.equal(article.length, 4049 + 112) // 定冠 2406・不冠 1643（a few などの a を熟語の語にして 51件減った）
+  assert.equal(article.length, 4049 + 112 - 4) // a.m. の4件を外した（2026-12-17）。 定冠 2406・不冠 1643（a few などの a を熟語の語にして 51件減った）
   // ↑ 2026-12-15、ライクロフトの私記の 定冠 73・不冠 39 を足して 4,161件。
   assert.ok(article.every((item) => item.indices.length >= 2 && /^(?:不冠|定冠) \S/.test(item.gloss)), '冠詞だけのまとまりがある')
   assert.ok(!article.some((item) => /[^も]の$/u.test(item.gloss)), '「の」で終わる訳（名詞のない訳）がある')
