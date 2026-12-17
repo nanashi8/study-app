@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-17-reading-check-question-ja",
+  "title": "読解チェックの英文の質問に、答える前から和訳を付ける",
+  "asked": [
+    "読解チェックの英文の質問には和訳も付けなさい。"
+  ],
+  "sessions": [
+    "dd95e128-3c41-432b-9e80-a674e7ea315c"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "reading-check-questions-ja",
+      "text": "英語の長文（級別・時事・分野・語彙強化）の読解チェックで、英文の質問の真下に和訳を、答える前から出す（並び替え以外の英文の設問すべて。答え合わせの欄で同じ和訳をくり返さない）",
+      "population": "読解チェックの内容の設問 全42長文・183問（英文の質問）",
+      "check": "node --test tests/reading-check-question-ja.test.mjs",
+      "status": "done",
+      "progress": "183問中183問の質問の真下に和訳を出す（答え合わせの「設問の和訳」の欄は消した）。375px の画面で p_5_lost_notebook を開いて確かめた"
+    },
+    {
+      "id": "literature-check-questions-ja",
+      "text": "名作（英語の作品）の読解チェックの英文の質問に和訳を書き、質問の真下に答える前から出す",
+      "population": "英語の名作 全7作品・21問",
+      "check": "node --test tests/reading-check-question-ja.test.mjs",
+      "status": "done",
+      "progress": "7作品21問中21問に和訳を書き、質問の真下に出す。375px の画面で lit_en_alice_rabbit_hole を開いて確かめた"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

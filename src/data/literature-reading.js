@@ -1,13 +1,41 @@
 // 英語名作の読解チェック（作品ごとに3問）。根拠は本文の文で示し、押すとその文の構文解説が開く。
 import { literatureSentences } from './literature-sentences.js'
 
+// 英文の質問の和訳。読解チェックで質問の真下に、答える前から出す（2026-12-17）。
+const LITERATURE_QUESTION_PROMPT_JA = Object.freeze({
+  'moby-q1': 'マンハトー（マンハッタン）の通りは、人々をどの方向へ連れて行くように思えますか。',
+  'moby-q2': '水辺のまわりにいるさまざまな大勢の人々に共通していることは何ですか。',
+  'moby-q3': '最後の問いかけは、海についてどんなことを示していますか。',
+  'pride-q1': '冒頭で「真理」として示されているのは、だれの思い込みですか。',
+  'pride-q2': 'ベネット夫人が新しい借り主のことをこれほどよく知っているのはなぜですか。',
+  'pride-q3': 'ベネット夫人がその知らせに関心を持っていることを、いちばんはっきり表しているのは何ですか。',
+  'cities-q1': '語り手は、その時代をまずどのように表していますか。',
+  'cities-q2': '「superlative degree ... only（最上級でしか…ない）」という言い方は、どんな態度を批判していますか。',
+  'cities-q3': '両国の支配者たちは何を信じていましたか。',
+  'alice-q1': 'アリスが疲れてきたのはなぜですか。',
+  'alice-q2': 'アリスがついにぱっと立ち上がったのは、何がきっかけですか。',
+  'alice-q3': 'アリスがウサギのあとを追う前に考えなかったことは何ですか。',
+  'prince-q1': '幸福な王子の像はどこに立っていましたか。',
+  'prince-q2': '町の議員が「それほど役には立たないが」と付け足したのはなぜですか。',
+  'prince-q3': '話の初めのほうで話す人たちに共通していることは何ですか。',
+  'magi-q1': 'デラはいくらお金を持っていましたか。',
+  'magi-q2': '1セント硬貨の多くは、どのようにしてためたものでしたか。',
+  'magi-q3': 'くり返される金額と、短く切れた文は、主にどんな効果を生んでいますか。',
+  'ryecroft-q1': '書き手が1週間よりも長くペンを使っていないのはなぜですか。',
+  'ryecroft-q2': '世間に相手にされないことに腹を立てている作家について、書き手は何と言っていますか。',
+  'ryecroft-q3': '書き手にとって、その小さな書斎が美しいのはなぜですか。',
+})
+
 const question = (id, prompt, choices, answer, explanation) => Object.freeze({
   id,
   prompt,
+  promptJa: LITERATURE_QUESTION_PROMPT_JA[id] ?? '',
   choices: Object.freeze(choices),
   answer,
   explanation,
 })
+
+export { LITERATURE_QUESTION_PROMPT_JA }
 
 export const LITERATURE_READING_QUESTIONS = Object.freeze({
   lit_en_moby_dick_water_gazers: Object.freeze([

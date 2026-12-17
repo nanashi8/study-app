@@ -377,7 +377,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-17、一覧を確認の全3部品（英単語・教材・ふつうの記録の一覧）に「再表示（同じ条件で最新の状態）」を足し、
   // 再表示した知らせ・空の一覧の「同じ条件で再表示」と、隠した行を戻した知らせの文を書きかえて 9 増えた
   // （requests/2026-12-17-catalog-refresh-latest.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9)
+  // 2026-12-17、長文の読解チェックの設問の和訳を答える前から質問の真下に出し、答え合わせの欄の見出し「設問の和訳」を消して 1 減った
+  // （和訳の中身は設問のデータ。requests/2026-12-17-reading-check-question-ja.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -454,7 +456,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 同日、段落解説の欄の通し解説の見出し2つで +2（requests/2026-12-16-rule-application-references.json）。
   // 2026-12-17、一覧を確認の「再表示（同じ条件で最新の状態）」と、その知らせ・空の一覧のボタン、隠した行を戻した知らせで +7
   // （3部品で同じ文の重なりを除く。requests/2026-12-17-catalog-refresh-latest.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7)
+  // 同日、長文の読解チェックの答え合わせの見出し「設問の和訳」を消して -1（設問の和訳は質問の真下へ。
+  // requests/2026-12-17-reading-check-question-ja.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -795,7 +799,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     - 4
     // 2026-12-17、一覧を確認の全3部品に「再表示（同じ条件で最新の状態）」とその処理・注記を足して +9
     // （requests/2026-12-17-catalog-refresh-latest.json）。
-    + 9)
+    + 9
+    // 2026-12-17、英語の名作の読解チェックの質問の和訳21と、長文の答え合わせの見出し「設問の和訳」を消した -1 で +20
+    // （requests/2026-12-17-reading-check-question-ja.json）。
+    + 20)
   assert.equal(result.issues.length, 0)
 })
 

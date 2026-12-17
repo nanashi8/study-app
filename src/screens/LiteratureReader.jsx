@@ -489,6 +489,9 @@ export function LiteratureReaderScreen() {
                     <p lang="en" className="text-sm font-extrabold leading-relaxed text-ink">
                       {questionIndex + 1}. {item.prompt}
                     </p>
+                    <p className="mt-1 text-xs font-bold leading-relaxed text-ink/60" data-reading-question-ja>
+                      {item.promptJa}
+                    </p>
                     <div className="mt-2 space-y-2">
                       {shownChoices.map(({ choice, choiceIndex }, displayIndex) => (
                         <button
