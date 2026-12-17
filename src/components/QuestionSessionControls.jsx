@@ -4,7 +4,7 @@ import { ringIndexAfter } from '../lib/studyRing.js'
 import { ChevronLeft, ChevronRight } from './Icons.jsx'
 import { ProgressBar, cx } from './ui.jsx'
 
-export const CORRECT_AUTO_ADVANCE_DELAY_MS = 1400
+export const CORRECT_AUTO_ADVANCE_DELAY_MS = 700
 
 export function nextUnansweredSessionIndex(index, total, answeredValues) {
   return ringIndexAfter(index, total, answeredValues, 'next')
