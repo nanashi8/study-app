@@ -390,7 +390,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // src/lib/markGuide.js の注釈の文。記号ごとの解説の中身は src/data/mark-guide.js）で 22 増えた（requests/2026-12-17-prep-mark-guide.json）。
   // 2026-12-17、自作カードの作成・編集・削除の操作を画面下部の枠の「編集」の欄にまとめ（欄の名前・見出し行の文・折り返しの印つきのボタンの名前・
   // 分類を開く入口の名前・画面下部を指す案内）、本文のボタンを消して 8 増えた（requests/2026-12-17-custom-cards-dock.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8)
+  // 2026-12-17、講師の目の監査で、①準備の実例に読み方の一言（src/lib/markGuide.js の ▷◁・▷・◁・◯・⬜︎・This is because の型の文と
+  // 物語での書き分け）と「前の文」の見出しを足して 23 増えた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -474,7 +476,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-17、長文の①準備の記号の見方の文言（22件のうち、ほかの画面と同じ文を除く）で +21（requests/2026-12-17-prep-mark-guide.json）。
   // 2026-12-17、自作カードの操作を画面下部の枠の「編集」の欄にまとめた文言（新しい見出し行の文・ボタンの名前・案内）で +13
   // （requests/2026-12-17-custom-cards-dock.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13)
+  // 2026-12-17、講師の目の監査で足した①準備の実例の読み方の一言と「前の文」で +23（requests/2026-12-17-prep-mark-guide-instructor-audit.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -841,7 +844,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // （src/data/reading-phrase-taps.js の日本語が増え）、まとまりの語の1語ずつの意味が文脈の意味の表
     // （src/data/reading-context-glosses.js）から消えて、差し引き -287（名作の rose・singed の文ごとの語義と注記を含む。
     // requests/2026-12-17-compound-noun-gloss.json）。
-    - 287)
+    - 287
+    // 2026-12-17、講師の目の監査で①準備の記号の解説に判断のしかた5段（not A but B・then の2通り・新しい論点・one と another など）を足し、
+    // 実例の読み方の一言と「前の文」の見出しで +28（requests/2026-12-17-prep-mark-guide-instructor-audit.json）。
+    + 28)
   assert.equal(result.issues.length, 0)
 })
 

@@ -1,0 +1,36 @@
+{
+  "readMe": "長文の①準備の「記号の見方と読み方」を、一流予備校・塾の講師の目で全件読んだ記録（requests/2026-12-17-prep-mark-guide-instructor-audit.json）。解説の文・実例と一言・中心文のどれかが変わると指紋が合わなくなる。node scripts/prep-mark-guide-review.mjs --sheet で読み直してから --stamp で押し直す。",
+  "reviewedAt": "2026-12-17",
+  "findings": [
+    "解説：▷ の then は「それから」（出来事の順）と「そうなると・その上で」（前を受けた結果）の2通りに付くのに、結果・結論だけを書いていた → 2通りの見分け方を足した",
+    "解説：so that を結果の節とだけ書き、目的の so that（〜するように）と取り違えやすかった → 結果の , so that（その結果〜）だけが M副詞節（結果）で、目的の so that には付かないと書いた",
+    "解説：however を but と同じ「文をつなぐ語」と書いていた → but は接続詞、however はコンマで区切る文の M と書き分けた",
+    "解説：◁ を「前の内容の理由を後ろから足す」と書いていたが、Because 節は文頭にも来る → 文の前にも後ろにも来ると直し、since（〜以来）・as（〜とき）の意味では付かないこと、for の後ろの節がそのまま理由になることを足した",
+    "解説：▷◁ に、2つを並べるだけの while・whereas や even if に付かないこと、Some people say A. However, B. / It is true that A, but B. / not A but B の型、物語では出来事や気持ちの変わり目になることを足した",
+    "解説：◯ に、also・in addition・moreover の後ろは新しい論点で数えること、not only A but also B は B を強めることを足した。二重下線に、it・they と this・that の指し方の違い、one・another・the other の使い分けを足した。中心文の手がかりに「for example の直前の抽象的な文」を足した",
+    "実例：最初に出る文を選んでいたため、判断の分かりにくい文（and の名詞の並び・時の then・関係詞節の中の because など）が実例になっていた → 判断が一目で分かる言い方（However・therefore・because・in addition・this など）を優先して選び直した",
+    "実例の一言：however・therefore が文の途中に挟まる文で、後ろだけを切り出して主語の抜けた断片を「向きの変わった先」「結論」と書いていた → 文全体を指す書き方にした",
+    "実例の一言：This was because 〜 の because 節（補語）を M副詞節と書いていた → This is because 〜 の型として書き分けた。関係詞節・that 節の中の because（Tasks that seemed safe because … など）で外側の主節を結論と書いていた → 節の中に入った副詞節には一言を付けない",
+    "実例の一言：物語（名作・物語の長文）に「ここを重く読む」「結論」と評論の言い方を付けていた → 物語では「話の流れや気持ちが変わる」「前の出来事を受けて起きたこと」と書き分けた。会話（引用符）と25語を超える切り出しには一言を付けない",
+    "④の記号の誤り：as well as she could（できる限り）・just as well（同じくらい）・shrink any further（これ以上）に並列・追加の◯が付いていた → 判定（src/lib/discourse-markers.js）から外した",
+    "④の記号の誤り：人が1語ずつ読んで「何も指さない」と決めた語（関係詞の that・天気の it・this year の this・those who など87語）に二重下線が付いていた → 指示語の台帳の判断を④の二重下線にも使う（READING_REFERENCE_SKIPS）。at first・in the first place・for the first time の first も並べる語ではないので外した"
+  ],
+  "keySentenceNotes": [
+    "中心文438文（66本・463段落）を段落の和訳と照らして全部読んだ。どれも段落の要旨・筆者の主張・段落の話題のいずれかを述べていて、判断を変える誤りはなかった",
+    "境目として残したもの：br4_elephants ¶3 は文5（ゾウは毎日たくさん食べる）。後半は動物園の話へ移るが、段落の話題の文として残す",
+    "境目として残したもの：p_4_school_solar_roof ¶1 は文2（パネルは日光を電気に変える）。導入の段落で、パネルの働きが話題",
+    "境目として残したもの：br3_breakfast ¶3 は文9（毎朝何か食べてみて）。朝食を抜く若者の話のあとの筆者の勧めが主張",
+    "物語風の説明文（p_2_factory_museum・p_2_injury_free_practice・p_pre2_school_radio など）の出来事の文は、段落の出来事の要約として残す"
+  ],
+  "explanations": "99af5ef2a2b8861c",
+  "examples": "074d8e0b995737af",
+  "keySentences": "3f8900cdf985df6c",
+  "counts": {
+    "kinds": 9,
+    "steps": 6,
+    "examples": 548,
+    "notes": 285,
+    "paragraphs": 463,
+    "keySentences": 438
+  }
+}

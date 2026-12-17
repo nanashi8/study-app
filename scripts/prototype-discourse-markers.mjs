@@ -684,7 +684,10 @@ export async function prototypeChecks({ only = null, layout = false, out = null 
           (n === 'one' && prev === 'from' && s.words.slice(k + 1, k + 6).some((x, j, list) => norm(x.t) === 'to' && /^another/.test(norm(list[j + 1]?.t ?? '')))) ||
           (n === 'another' && prev === 'to' && s.words.slice(Math.max(0, k - 6), k).some((x, j, list) => norm(x.t) === 'from' && norm(list[j + 1]?.t ?? '') === 'one')) ||
           (n === 'one' && ['if', 'when'].includes(prev)) ||
-          (n === 'first' && prev === 'the' && next === 'freshness')
+          (n === 'first' && prev === 'the' && next === 'freshness') ||
+          // 2026-12-17 講師の目の監査で足した例外：at first（最初は）・in the first place（そもそも）・for the first time（初めて）
+          (n === 'first' && prev === 'at') ||
+          (n === 'first' && prev === 'the' && ['place', 'time'].includes(next) && ['in', 'for'].includes(norm(s.words[k - 2]?.t ?? '')))
         if (!reason) problems.push(`${p.id} ${i + 1}文目：「${w.t}」に二重下線がなく、外す理由もない`)
       })
       for (const [k, kind] of s.refs) {

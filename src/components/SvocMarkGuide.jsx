@@ -100,8 +100,20 @@ function KindCard({ kind }) {
             <div className="text-[11px] font-extrabold text-ink/45">
               {`この長文の例（第${kind.example.paragraph}段落）`}
             </div>
+            {kind.example.prev && (
+              <div className="mb-1.5 border-l-2 border-ink/15 pl-2" data-mark-guide-prev>
+                <div className="text-[10px] font-extrabold text-ink/40">{'前の文'}</div>
+                <p className="text-[12px] font-bold leading-relaxed text-ink/55" lang="en">{kind.example.prev.en}</p>
+                {kind.example.prev.ja && <p className="text-[11px] font-bold leading-relaxed text-ink/45">{kind.example.prev.ja}</p>}
+              </div>
+            )}
             <MarkedExample kind={kind.id} symbol={kind.symbol} words={kind.example.words} />
             {kind.example.ja && <p className="mt-0.5 text-[11px] font-bold leading-relaxed text-ink/55">{kind.example.ja}</p>}
+            {kind.example.note && (
+              <p className="mt-1.5 rounded-md bg-white px-2 py-1.5 text-[11px] font-extrabold leading-relaxed text-brand-700" data-mark-guide-note>
+                {kind.example.note}
+              </p>
+            )}
           </div>
         )}
         <div>
