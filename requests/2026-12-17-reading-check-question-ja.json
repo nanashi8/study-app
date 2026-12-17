@@ -7,7 +7,7 @@
   "sessions": [
     "dd95e128-3c41-432b-9e80-a674e7ea315c"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "reading-check-questions-ja",
@@ -30,7 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "8fe43931 で全教材監査を通して main に push し、公開の処理の終わりまで確かめた"
     }
   ]
 }
