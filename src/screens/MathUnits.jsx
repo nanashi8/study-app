@@ -2,7 +2,7 @@ import { useStore } from '../store/useStore.js'
 import { unitsByGrade } from '../data/math.js'
 import { MATH_UNIT_STEPS, mathUnitStepProgress } from '../lib/mathUnitSteps.js'
 import { Chip, cx } from '../components/ui.jsx'
-import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
+import { SpeechSettingsButton } from '../components/SpeechSettingsButton.jsx'
 import { ArrowRight, Check, ChevronLeft } from '../components/Icons.jsx'
 
 // 単元一覧（中学＋高校を学年ごとにグループ表示）。単元ごとに3段（①学ぶこと ②例題 ③問題演習）の進み具合を出す。

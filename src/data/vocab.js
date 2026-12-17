@@ -174,6 +174,12 @@ import {
 } from './etymology-reviewed-cards.js'
 import { buildReviewedWordNotes } from './etymology-word-note-review.js'
 import { sha256Hex } from '../lib/hash.js'
+import { VOCAB_FIELD_GROUPS } from './vocab-fields.js'
+import { getCustomWord } from './custom-word-registry.js'
+
+// 分野・品詞の定数と自作単語の引き当て表は、入口（記録の保存・自作カード）が辞書の本体を読まずに使えるよう別のファイルに置く。
+export { VOCAB_FIELD_GROUPS, VOCAB_FIELDS, VOCAB_POS } from './vocab-fields.js'
+export { registerCustomWords, getCustomWord, customWordList } from './custom-word-registry.js'
 
 // 語根オートリンクの検出器（精度重視・形態素分解＋除外リスト）。
 const ROOT_MATCHERS = buildRootMatchers(LEARNING_ROOTS)
@@ -611,21 +617,7 @@ export const homographsFor = (wordOrId) => {
 // 利用者が自分で登録した語（自作単語）は、辞書本体には入れずここへ置く。
 // ALL_WORDS・級別件数・語源カード・監査台帳は辞書だけの固定値のまま保ち、
 // ID の引き当てだけを共有して暗記・テスト・マイ単語へ乗せるための一段。
-const CUSTOM_WORDS_BY_ID = new Map()
-
-export function registerCustomWords(words = []) {
-  CUSTOM_WORDS_BY_ID.clear()
-  for (const word of Array.isArray(words) ? words : []) {
-    if (word?.id) CUSTOM_WORDS_BY_ID.set(word.id, word)
-  }
-  return CUSTOM_WORDS_BY_ID.size
-}
-
-export const getCustomWord = (id) => CUSTOM_WORDS_BY_ID.get(id) ?? null
-
-export const customWordList = () => [...CUSTOM_WORDS_BY_ID.values()]
-
-export const getWord = (id) => WORDS_BY_ID[id] ?? CUSTOM_WORDS_BY_ID.get(id)
+export const getWord = (id) => WORDS_BY_ID[id] ?? getCustomWord(id) ?? undefined
 
 const WORDS_BY_LEVEL = new Map()
 for (const word of ALL_WORDS) {
@@ -655,92 +647,6 @@ export const wordsByLevel = (levelId) =>
   WORDS_BY_LEVEL.get(levelId) ?? []
 
 export const levelCount = (levelId) => wordsByLevel(levelId).length
-
-// 全語彙の分類学習で使う分野・品詞インデックス。
-// 元データの細分類は語源整理・誤答生成・旧 source 互換のため保持し、
-// 学習者には中高生が見通しを持ちやすい10テーマへまとめて見せる。
-export const VOCAB_FIELD_GROUPS = [
-  {
-    id: 'daily',
-    label: '基本・日常',
-    emoji: '🏠',
-    color: '#0ea5e9',
-    description: '基本語、家族、食事、時間など',
-    sourceFields: ['一般', '機能語', '時間・数量', '家族・人', '食・生活', '料理'],
-  },
-  {
-    id: 'action',
-    label: '動作・変化',
-    emoji: '🏃',
-    color: '#f97316',
-    description: '行動、出来事、ものごとの変化',
-    sourceFields: ['動作・行為'],
-  },
-  {
-    id: 'qualities',
-    label: '性質・様子',
-    emoji: '🎨',
-    color: '#8b5cf6',
-    description: '人やものの特徴、状態、程度',
-    sourceFields: ['性質・状態', '様子・程度', '副詞'],
-  },
-  {
-    id: 'mind',
-    label: '心・コミュニケーション',
-    emoji: '💭',
-    color: '#ec4899',
-    description: '感情、考え、ことば、伝え合い',
-    sourceFields: ['心理', 'コミュニケーション', '言語'],
-  },
-  {
-    id: 'school-culture',
-    label: '学校・文化・スポーツ',
-    emoji: '🎓',
-    color: '#6366f1',
-    description: '学習、文学、芸術、音楽、スポーツ',
-    sourceFields: ['教育', '学問', '文学', '芸術', '音楽', 'スポーツ'],
-  },
-  {
-    id: 'society-life',
-    label: '社会・くらし',
-    emoji: '🏙️',
-    color: '#14b8a6',
-    description: '社会、メディア、交通、まちと産業',
-    sourceFields: ['社会', 'メディア', '交通', '農業', '建築'],
-  },
-  {
-    id: 'work-economy',
-    label: '仕事・経済',
-    emoji: '💼',
-    color: '#f59e0b',
-    description: '仕事、会社、お金、経済の動き',
-    sourceFields: ['経済', 'ビジネス'],
-  },
-  {
-    id: 'civics-history',
-    label: '政治・法律・歴史',
-    emoji: '⚖️',
-    color: '#64748b',
-    description: '政治、制度、法律、歴史、宗教',
-    sourceFields: ['政治', '法律', '軍事', '宗教', '歴史'],
-  },
-  {
-    id: 'science-health',
-    label: '科学・技術・健康',
-    emoji: '🔬',
-    color: '#06b6d4',
-    description: '科学、IT、数と測定、医療',
-    sourceFields: ['科学', '技術', '測定', '情報', '数学', '医学'],
-  },
-  {
-    id: 'nature-earth',
-    label: '自然・環境・地理',
-    emoji: '🌿',
-    color: '#22c55e',
-    description: '自然、天気、環境、世界の地域',
-    sourceFields: ['自然', '気象', '環境', '地理'],
-  },
-]
 
 const groupWordsBy = (key) => {
   const groups = new Map()
@@ -781,17 +687,6 @@ for (const word of ALL_WORDS) {
   if (group) WORDS_BY_LEARNING_FIELD.get(group.id).push(word)
 }
 
-export const VOCAB_FIELDS = VOCAB_FIELD_GROUPS.map((group) => group.label)
-
-export const VOCAB_POS = [
-  { id: '名', label: '名詞' },
-  { id: '動', label: '動詞' },
-  { id: '形', label: '形容詞' },
-  { id: '副', label: '副詞' },
-  { id: '前', label: '前置詞' },
-  { id: '接', label: '接続詞' },
-  { id: '代', label: '代名詞' },
-]
 
 // 新しい10分野は id/label のどちらでも選べる。旧版の細分類名が渡された
 // 場合は従来と同じ狭い集合を返し、古いセッション source を壊さない。

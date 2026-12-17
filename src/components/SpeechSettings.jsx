@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createContext, lazy, Suspense, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { useStore } from '../store/useStore.js'
 import { useAuth } from '../store/useAuth.js'
@@ -46,7 +46,6 @@ import {
   Lightbulb,
   Link,
   MathRoot,
-  Menu,
   Refresh,
   Search,
   SpeakerWave,
@@ -57,7 +56,11 @@ import { PortalSettingsPanel } from './PortalSettings.jsx'
 import { ProgressBackupPanel } from './ProgressBackup.jsx'
 import { overallProgress } from '../lib/session.js'
 import { buildLearningPowerProfile } from '../lib/learningPower.js'
-import { LearningAnalyticsPanel } from './LearningAnalytics.jsx'
+import { importWithRetry } from '../lib/appRecovery.js'
+
+// 学習の分析は社会・理科・数学の全データを使うので、メニューの「分析」を開いたときに読む（2026-12-17）。
+const LearningAnalyticsPanel = lazy(() =>
+  importWithRetry(() => import('./LearningAnalytics.jsx')).then((module) => ({ default: module.LearningAnalyticsPanel })))
 import {
   LearningAdvisorPanel,
 } from './LearningAdvisor.jsx'
@@ -73,6 +76,11 @@ import {
   PROGRESS_RESET_GROUPS,
   normalizeProgressResetGroupIds,
 } from '../lib/progressReset.js'
+
+// メニューを開くボタンは各画面が読むので、メニューの本体を読まずに使えるよう別のファイルに置く（2026-12-17）。
+import { SpeechSettingsButton } from './SpeechSettingsButton.jsx'
+
+export { SpeechSettingsButton }
 
 const VOICE_GROUPS = [
   { quality: 'high', label: '高品質音声' },
@@ -936,36 +944,6 @@ export function AppMenuPanel({
   )
 }
 
-export function SpeechSettingsButton({
-  className = '',
-  compact = false,
-  inverse = false,
-  label = 'メニュー',
-}) {
-  const openSpeechSettings = useStore((state) => state.openSpeechSettings)
-
-  return (
-    <button
-      type="button"
-      onClick={() => openSpeechSettings()}
-      aria-label={`${label}を開く`}
-      aria-haspopup="dialog"
-      data-settings-menu-trigger
-      data-speech-settings-trigger
-      className={cx(
-        'inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full font-extrabold transition-transform active:scale-90',
-        compact ? 'w-11' : 'min-w-16 px-2.5',
-        inverse
-          ? 'bg-white/15 text-white active:bg-white/25'
-          : 'bg-brand-50 text-brand-700 active:bg-brand-100',
-        className,
-      )}
-    >
-      <Menu size={compact ? 20 : 18} />
-      {!compact && <span className="text-[11px]">{label}</span>}
-    </button>
-  )
-}
 
 function MenuBackButton({ onClick }) {
   return (
@@ -1301,27 +1279,29 @@ function SpeechSettingsSheetBody() {
       ) : view === 'analytics' ? (
         <>
           <MenuBackButton onClick={() => showView('menu')} />
-          <LearningAnalyticsPanel
-            learningAnalytics={learningState.learningAnalytics}
-            srs={learningState.srs}
-            etymologySrs={learningState.etymologySrs}
-            kotenSrs={learningState.kotenSrs}
-            kotenGrammarSrs={learningState.kotenGrammarSrs}
-            kotenCultureSrs={learningState.kotenCultureSrs}
-            kotenInterpretationSrs={learningState.kotenInterpretationSrs}
-            kanbunVocabSrs={learningState.kanbunVocabSrs}
-            kanbunGrammarSrs={learningState.kanbunGrammarSrs}
-            kanbunCultureSrs={learningState.kanbunCultureSrs}
-            kanbunKundokuSrs={learningState.kanbunKundokuSrs}
-            socialTermSrs={learningState.socialTermSrs}
-            scienceTermSrs={learningState.scienceTermSrs}
-            skillStats={learningState.skillStats}
-            diagnosticHistory={learningState.diagnosticHistory}
-            stats={learningState.stats}
-            dueCount={dueCount}
-            onOpenDiagnostic={() => openScreen('diagnostic')}
-            onNavigate={openScreen}
-          />
+          <Suspense fallback={null}>
+            <LearningAnalyticsPanel
+              learningAnalytics={learningState.learningAnalytics}
+              srs={learningState.srs}
+              etymologySrs={learningState.etymologySrs}
+              kotenSrs={learningState.kotenSrs}
+              kotenGrammarSrs={learningState.kotenGrammarSrs}
+              kotenCultureSrs={learningState.kotenCultureSrs}
+              kotenInterpretationSrs={learningState.kotenInterpretationSrs}
+              kanbunVocabSrs={learningState.kanbunVocabSrs}
+              kanbunGrammarSrs={learningState.kanbunGrammarSrs}
+              kanbunCultureSrs={learningState.kanbunCultureSrs}
+              kanbunKundokuSrs={learningState.kanbunKundokuSrs}
+              socialTermSrs={learningState.socialTermSrs}
+              scienceTermSrs={learningState.scienceTermSrs}
+              skillStats={learningState.skillStats}
+              diagnosticHistory={learningState.diagnosticHistory}
+              stats={learningState.stats}
+              dueCount={dueCount}
+              onOpenDiagnostic={() => openScreen('diagnostic')}
+              onNavigate={openScreen}
+            />
+          </Suspense>
         </>
       ) : view === 'reset' ? (
         <>

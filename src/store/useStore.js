@@ -41,13 +41,9 @@ import {
   mergeWordsPreview,
   moveEntriesToCategory,
 } from '../lib/customCardsEdit.js'
-import { registerCustomWords } from '../data/vocab.js'
-import { getGrammarStrand, grammarStrandLevels } from '../data/grammar-strands.js'
-import {
-  clampStrandPos,
-  nextStrandPosition,
-  resolveStrandPosition,
-} from '../lib/grammarStrand.js'
+import { registerCustomWords } from '../data/custom-word-registry.js'
+// 文法の系統・実力診断・社会理科の一覧・一覧の確認の処理は、入口を軽くするため後から読む（lib/deferredData.js）。
+import { deferredData } from '../lib/deferredData.js'
 import {
   createLearningAnalytics,
   learningSkillForItem,
@@ -162,18 +158,11 @@ import {
   normalizeContentOverrides,
   settingsScopeFor,
 } from '../lib/contentSettings.js'
-import { learningContentCatalogReviewCommand } from '../lib/learningContentCatalogReview.js'
 import { appendGrammarReferenceLog, normalizeGrammarReferenceLog } from '../lib/grammarReferenceLog.js'
-import {
-  emptyGrammarDiagnostic,
-  normalizeGrammarDiagnostic,
-  recordGrammarDiagnosticAnswer,
-  startGrammarDiagnostic,
-} from '../lib/grammarDiagnostic.js'
+import { emptyGrammarDiagnostic } from '../lib/grammarDiagnosticEmpty.js'
 import { appendMathStoryLog, normalizeMathStoryLog } from '../lib/mathStoryLog.js'
 import { appendMathExamLog, normalizeMathExamLog } from '../lib/mathExamLog.js'
 import { appendSubjectPracticeLog, normalizeSubjectPracticeLog } from '../lib/subjectPractice.js'
-import { SUBJECTS } from '../data/subjects/meta.js'
 import { MATH_EXAM_QUIZ_DOMAIN } from '../lib/mathExam.js'
 import { MATH_CALC_QUIZ_DOMAIN } from '../lib/mathCalc.js'
 import { createAppStorage } from '../lib/appStorage.js'
@@ -712,7 +701,7 @@ export function progressStateFromPayload(payload = {}) {
     diagnosticSeed: payload.diagnosticSeed ?? null,
     engPos: payload.engPos ?? null,
     grammarStrandPos: payload.grammarStrandPos ?? {},
-    grammarDiagnostic: normalizeGrammarDiagnostic(payload.grammarDiagnostic),
+    grammarDiagnostic: deferredData().normalizeGrammarDiagnostic(payload.grammarDiagnostic),
     battleRelicLevel: payload.battleRelicLevel ?? null,
     battleStars,
     battleXpSpent: normalizeLegacyXp(payload.battleXpSpent),
@@ -970,7 +959,7 @@ export const useStore = create(
 
       // 社会・理科の重要語句。暗記カードと語句テストを同じ記録（教科ごと）でつなぐ。
       reviewSubjectTerm: (subject, termId, result) => {
-        const meta = SUBJECTS[subject]
+        const meta = deferredData().SUBJECTS[subject]
         if (!meta) return null
         let receipt = null
         set((st) => {
@@ -1053,7 +1042,7 @@ export const useStore = create(
       // 一覧の連続スワイプも、各教材の暗記・テスト画面と同じ書き込み口を使う。
       // 新しい進捗領域を作らず、進捗コード・クラウド同期・リセットとの互換を保つ。
       reviewLearningContent: (contentId, itemId, result) => {
-        const command = learningContentCatalogReviewCommand(contentId, itemId, result)
+        const command = deferredData().learningContentCatalogReviewCommand(contentId, itemId, result)
         const action = command ? get()[command.action] : null
         if (typeof action !== 'function') return false
         action(...command.args)
@@ -1631,9 +1620,9 @@ export const useStore = create(
 
       // 文法の実力診断：範囲を選んで始め直す・1問ごとの答えを残す（文法テストの画面から呼ぶ）。
       startGrammarDiagnostic: (scopeId) =>
-        set((st) => ({ grammarDiagnostic: startGrammarDiagnostic(st.grammarDiagnostic, scopeId, today()) })),
+        set((st) => ({ grammarDiagnostic: deferredData().startGrammarDiagnostic(st.grammarDiagnostic, scopeId, today()) })),
       recordGrammarDiagnosticAnswer: (itemId, ok) =>
-        set((st) => ({ grammarDiagnostic: recordGrammarDiagnosticAnswer(st.grammarDiagnostic, itemId, ok, today()) })),
+        set((st) => ({ grammarDiagnostic: deferredData().recordGrammarDiagnosticAnswer(st.grammarDiagnostic, itemId, ok, today()) })),
 
       recordMathStory: (pageId, result) =>
         set((st) => ({
@@ -1664,7 +1653,7 @@ export const useStore = create(
 
       // 社会・理科の演習の1問の結果。正解のときだけ「正解」として問題ごとの結果に残し、不正解・わからないは解き直しへ。
       recordSubjectPractice: (subject, questionId, result, seconds) => {
-        const meta = SUBJECTS[subject]
+        const meta = deferredData().SUBJECTS[subject]
         if (!meta) return
         set((st) => ({
           [meta.practiceLogField]: appendSubjectPracticeLog(st[meta.practiceLogField], questionId, { result, seconds, day: today() }),
@@ -1803,6 +1792,7 @@ export const useStore = create(
       // 系統や級が不正なときは何も変えない（保存が壊れて学習が止まるのを防ぐ）。
       advanceGrammarStrand: (strandId, accuracy) =>
         set((st) => {
+          const { getGrammarStrand, nextStrandPosition, resolveStrandPosition } = deferredData()
           const strand = getGrammarStrand(strandId)
           if (!strand || !Number.isFinite(accuracy)) return {}
           const current = resolveStrandPosition(strand, st.srs, st.grammarStrandPos?.[strandId])
@@ -1815,6 +1805,7 @@ export const useStore = create(
       // 学習者が段を選び直したときに現在地を合わせる。
       setGrammarStrandPos: (strandId, pos) =>
         set((st) => {
+          const { clampStrandPos, getGrammarStrand, grammarStrandLevels } = deferredData()
           const strand = getGrammarStrand(strandId)
           if (!strand || !Number.isFinite(pos)) return {}
           const stageCount = grammarStrandLevels(strand).length

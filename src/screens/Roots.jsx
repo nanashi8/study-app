@@ -24,7 +24,7 @@ import { readChoice, readCount, readListView, readOpen, readText } from '../lib/
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { LearningEntryCard } from '../components/LearningEntryCard.jsx'
 import { LearningViewTabs } from '../components/LearningViewTabs.jsx'
-import { NormalLearningRecordList } from '../components/NormalLearningRecordList.jsx'
+import { NormalLearningRecordList } from '../components/NormalLearningRecordListLoader.jsx'
 import { StatusDistributionBar } from '../components/LearningStatusBars.jsx'
 import { Card, IconButton, cx } from '../components/ui.jsx'
 import { ArrowRight, Search } from '../components/Icons.jsx'

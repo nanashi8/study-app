@@ -30,7 +30,7 @@ import { SpeakButton } from '../components/SpeakButton.jsx'
 import { WritingExamLayered } from '../components/WritingExamLayered.jsx'
 import { ReadingSteps, nextReadingStep, readReadingStep, readingStepsOf } from '../components/ReadingSteps.jsx'
 import { useHorizontalSwipe } from '../components/useHorizontalSwipe.js'
-import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
+import { SpeechSettingsButton } from '../components/SpeechSettingsButton.jsx'
 import { Button, IconButton, ProgressBar, cx } from '../components/ui.jsx'
 import {
   ArrowRight,

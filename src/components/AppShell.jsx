@@ -58,7 +58,7 @@ export function AppShell({ children, showGlobalMenu = true }) {
     const scrollArea = scrollAreaRef.current
     if (!scrollArea || requestedCatalogScroll() === null) return undefined
     let frame = 0
-    const started = Date.now()
+    let started = Date.now()
     const stop = () => {
       cancelAnimationFrame(frame)
       clearCatalogScrollRequest()
@@ -88,6 +88,11 @@ export function AppShell({ children, showGlobalMenu = true }) {
         if (Math.abs(element.scrollTop - top) > 1) reached = false
       }
       const now = Date.now()
+      // 一覧をあとから読む画面（NormalLearningRecordListLoader.jsx）は、読み終えて行が並んでから数え始める。
+      if (scrollArea.querySelector('[data-record-list-loading]')) {
+        started = now
+        reached = false
+      }
       if (reached) reachedAt ||= now
       else reachedAt = 0
       if ((reachedAt && now - reachedAt > 400) || now - started > 2500) return stop()

@@ -367,7 +367,7 @@ test('スペルを隠しているあいだの再生パネルは、つづり・�
 function studyScreens() {
   const app = read('src/App.jsx')
   const componentFile = new Map(
-    [...app.matchAll(/const (\w+) = lazyScreen\(\s*\(\) => import\('\.\/screens\/(\w+)\.jsx'\)/g)]
+    [...app.matchAll(/const (\w+) = (?:lazyScreen|deferredScreen)\(\s*\(\) => import\('\.\/screens\/(\w+)\.jsx'\)/g)]
       .map((match) => [match[1], match[2]]),
   )
   // 社会・理科のように、1つのファイルが教科ごとの2つの画面を持つこともある。

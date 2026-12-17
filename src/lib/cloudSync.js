@@ -46,7 +46,8 @@ import { normalizeGrammarReferenceLog } from './grammarReferenceLog.js'
 import { normalizeMathStoryLog } from './mathStoryLog.js'
 import { normalizeMathExamLog } from './mathExamLog.js'
 import { normalizeSubjectPracticeLog } from './subjectPractice.js'
-import { normalizeGrammarDiagnostic } from './grammarDiagnostic.js'
+// 文法の実力診断のそろえ方は文法のデータを使うので、入口を軽くするため後から読む（lib/deferredData.js）。
+import { deferredData, loadDeferredData } from './deferredData.js'
 
 const node = (uid) => ref(db, `students/${uid}`)
 
@@ -132,7 +133,7 @@ export function progressStateFromCloud(data = {}, current = useStore.getState())
       : null,
     engPos: data.engPos ?? null,
     grammarStrandPos: data.grammarStrandPos ?? {},
-    grammarDiagnostic: normalizeGrammarDiagnostic(data.grammarDiagnostic),
+    grammarDiagnostic: deferredData().normalizeGrammarDiagnostic(data.grammarDiagnostic),
     battleRelicLevel:
       Number.isSafeInteger(data.battleRelicLevel)
       && data.battleRelicLevel >= 1
@@ -167,6 +168,7 @@ export async function pullOrInit(uid, email) {
   const snap = await get(node(uid))
   if (snap.exists()) {
     const d = snap.val() || {}
+    await loadDeferredData()
     const cur = useStore.getState()
     useStore.setState(progressStateFromCloud(d, cur))
   } else {

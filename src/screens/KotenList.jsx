@@ -11,7 +11,7 @@ import { ScreenHeader } from '../components/AppShell.jsx'
 import { LearningEntryCard } from '../components/LearningEntryCard.jsx'
 import { LearningViewTabs } from '../components/LearningViewTabs.jsx'
 import { CatalogTools } from '../components/CatalogTools.jsx'
-import { NormalLearningRecordList } from '../components/NormalLearningRecordList.jsx'
+import { NormalLearningRecordList } from '../components/NormalLearningRecordListLoader.jsx'
 import {
   ContentMenu,
   ContentMenuButton,

@@ -316,8 +316,10 @@ test('文法モードへのつなぎ：入口・文法テストでの記録・�
 test('記録の保存：端末の保存・進捗コード・同期・記録の消去に入り、壊れた値は空に戻す', async () => {
   assert.ok(PERSISTED_PROGRESS_FIELDS.includes('grammarDiagnostic'))
   assert.ok(RESETTABLE_PROGRESS_FIELDS.includes('grammarDiagnostic'))
-  assert.match(read('src/lib/cloudSync.js'), /grammarDiagnostic: normalizeGrammarDiagnostic\(data\.grammarDiagnostic\)/)
-  assert.match(read('src/store/useStore.js'), /grammarDiagnostic: normalizeGrammarDiagnostic\(payload\.grammarDiagnostic\)/)
+  // 診断のそろえ方は文法のデータを使うので、記録の保存とクラウド同期は後から読む処理（lib/deferredData.js）から呼ぶ
+  // （2026-12-17、requests/2026-12-17-faster-startup-loading.json）。
+  assert.match(read('src/lib/cloudSync.js'), /grammarDiagnostic: deferredData\(\)\.normalizeGrammarDiagnostic\(data\.grammarDiagnostic\)/)
+  assert.match(read('src/store/useStore.js'), /grammarDiagnostic: deferredData\(\)\.normalizeGrammarDiagnostic\(payload\.grammarDiagnostic\)/)
   assert.deepEqual(normalizeGrammarDiagnostic(null), { current: null, history: [] })
   assert.deepEqual(normalizeGrammarDiagnostic({ current: { scope: 'nope', units: {} }, history: 'x' }), { current: null, history: [] })
   // 途中まで解いた記録を保存の形（JSON）で往復しても、続きから同じ問題が出る。

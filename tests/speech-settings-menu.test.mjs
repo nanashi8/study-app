@@ -48,9 +48,15 @@ test('上部の一つの共通メニューを全画面から開き、その中�
   assert.doesNotMatch(settings, /data-menu-extras|screen: 'storyAlbum'|screen: 'afterSchoolChronicle'|GameSettingsPanel|龍脈/)
   assert.doesNotMatch(settings, />\s*おまけ\s*</)
   assert.doesNotMatch(app, /storyAlbum: StoryAlbumScreen|afterSchoolChronicle: AfterSchoolChronicleScreen/)
-  assert.match(settings, /data-settings-menu-trigger/)
-  assert.match(settings, /<Menu /)
-  assert.match(settings, /data-speech-settings-trigger/)
+  // 各画面のメニューを開くボタンは、メニューの本体を読まずに使えるよう別のファイルに置き、本体から export し直す（2026-12-17、
+  // requests/2026-12-17-faster-startup-loading.json）。
+  const button = read('../src/components/SpeechSettingsButton.jsx')
+  // メニューの本体の中でもボタンを使うので、export … from だけでなく import する（12-17 に参照できず描画に失敗した）。
+  assert.match(settings, /import \{ SpeechSettingsButton \} from '\.\/SpeechSettingsButton\.jsx'/)
+  assert.match(settings, /export \{ SpeechSettingsButton \}/)
+  assert.match(button, /data-settings-menu-trigger/)
+  assert.match(button, /<Menu /)
+  assert.match(button, /data-speech-settings-trigger/)
 })
 
 test('学習の途中で戻る・メニューから移るときも、保存確認を挟まない', () => {

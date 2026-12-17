@@ -11,7 +11,7 @@ import {
   dismissSpeechPlayer,
   playSpeechItems,
 } from '../lib/speech-player.js'
-import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
+import { SpeechSettingsButton } from '../components/SpeechSettingsButton.jsx'
 import { Button, Chip, IconButton } from '../components/ui.jsx'
 import { Close, SpeakerWave, ArrowRight, BookOpen } from '../components/Icons.jsx'
 import { ReadingComprehensionCheck } from '../components/ReadingComprehensionCheck.jsx'

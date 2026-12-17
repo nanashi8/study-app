@@ -1,5 +1,5 @@
 import { useStore, useContentSettings } from '../store/useStore.js'
-import { isAutomaticVocabularySource } from '../lib/session.js'
+import { isAutomaticVocabularySource } from '../lib/vocabSources.js'
 import {
   VOCAB_MIX_STEPS,
   describeVocabMix,

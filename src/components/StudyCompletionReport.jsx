@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button, Card, ProgressBar } from './ui.jsx'
 import { StudyAnswerListButton } from './CardStudyControls.jsx'
-import { NormalLearningRecordList } from './NormalLearningRecordList.jsx'
+import { NormalLearningRecordList } from './NormalLearningRecordListLoader.jsx'
 import {
   ArrowRight,
   Bookmark,

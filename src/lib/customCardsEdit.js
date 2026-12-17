@@ -7,7 +7,7 @@
 //          複数行の欄は行を重ねずに並べ、1行の欄は残すカードの文のまま、ほかの文を解説（英単語は使い方・メモ）へ
 //          「欄の名前：文」で足す。欄の字数の上限を超えるときは cut で知らせる（画面が統合の前に見せる）。
 // 記録  … 統合で残すのは、残すカードの記録。残すカードに記録がなければ、ほかのカードのうち学習の進んだ記録。
-import { VOCAB_POS } from '../data/vocab.js'
+import { VOCAB_POS } from '../data/vocab-fields.js'
 import {
   CUSTOM_CARD_LIMITS,
   currentTemplateId,

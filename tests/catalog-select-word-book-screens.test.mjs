@@ -87,7 +87,7 @@ async function open(screen, params) {
   await page.evaluate(([name, screenParams]) => window.__selectTest.store.getState().navigate(name, screenParams), [screen, params])
   await page.waitForFunction(() => {
     const main = document.querySelector('.study-app-content')
-    return main && !main.innerText.includes('画面を読み込み中') && document.querySelector('[data-catalog-dock]')
+    return main && !main.innerText.includes('画面を読み込み中') && !main.querySelector('[data-record-list-loading]') && document.querySelector('[data-catalog-dock]')
   }, null, { timeout: 30_000 })
   await page.waitForTimeout(100)
 }

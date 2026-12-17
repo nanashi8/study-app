@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-17-faster-startup-loading",
+  "title": "更新したときの入口（トップページ）と各アプリのホームの読み込みを速くする",
+  "asked": [
+    "更新時のトップページ等のローディングも遅い"
+  ],
+  "sessions": [
+    "05ba572c-dabc-45f1-bf29-84cab41fba31"
+  ],
+  "status": "open",
+  "notes": "作業前（2026-12-17、公開中の main 06874909 の次の版をビルドして測った）：入口が出るまでに JS・CSS を 9.48MB（gzip 後）読み、回線 10Mbps・遅延 40ms・CPU 4倍遅い条件で約10.5秒。原因は入口のファイル main.js 19.6MB と Icons.js 12.5MB に、ほぼ全教材のデータが静的な import で入っていること（連鎖は useStore.js → vocab.js、AppShell → SpeechConsole → CatalogStudySwitch → learningContentProgress、SpeechSettings → LearningAnalytics → learningAnalyticsReport）。教材のデータを1か所直すだけで入口のファイル名が変わり、更新のたびに全部を読み直していた。",
+  "criteria": [
+    {
+      "id": "entry-without-content-data",
+      "text": "入口（src/main.jsx）から静的な import でたどれるファイルに、教材の本体のデータ（単語・熟語・長文・文法・古典・漢文・国語・数学・社会・理科・名作・英作文など）を入れない。入口でたどれるファイルの合計を、作業前の 39.9MB から大きく減らす",
+      "population": "src/main.jsx から静的な import でたどれる全ファイル（作業前 654ファイル・39.9MB）",
+      "check": "node --test tests/startup-bundle.test.mjs",
+      "status": "done",
+      "progress": "入口から静的にたどれるファイルは 654ファイル・39.9MB → 85ファイル・1.0MB（ソース）。入口のデータは小さな表5つ（contents・levels・vocab-fields・custom-word-registry・heteronyms）だけ。ビルドで入口が読む JS・CSS は gzip 後 9.48MB → 約0.29MB（JS 約0.26MB・CSS 0.06MB）。重い処理は lib/deferredData.js で後から読み、それを呼ぶ12画面だけが待つ（104画面中。tests/startup-bundle.test.mjs が import をたどって確かめる）"
+    },
+    {
+      "id": "update-reload-every-home-faster",
+      "text": "更新で読み込み直したときに戻る全11画面（入口と各アプリのホーム）のどれも、作業前より短い時間で出る。測り方と前後の数字を台帳に残す",
+      "population": "更新のあとに戻る画面 SAFE_SCREENS の全11画面：portal home kokugoHome gendaiHome kotenList kanbunHome kokugoVocabHome mathMap socialHome scienceHome literatureLibrary",
+      "check": "node --test tests/startup-bundle.test.mjs",
+      "status": "done",
+      "progress": "11画面中11画面が作業前より速い。測り方：本番ビルドを gzip で配り、Playwright で回線 10Mbps・遅延40ms・CPU 4倍遅い条件、更新で戻る仕組み（sessionStorage の sa-update-resume）で各画面へ戻し、main に中身が出て「読み込み中」が消えるまでの時間（3回の中央値）。作業前→作業後：portal 10.0→0.5秒・home 10.3→1.1・kokugoHome 10.3→1.1・gendaiHome 10.4→1.6・kotenList 10.3→1.9・kanbunHome 10.3→1.2・kokugoVocabHome 10.3→2.4・mathMap 10.4→1.9・socialHome 10.4→7.2・scienceHome 10.4→7.2・literatureLibrary 10.4→5.8。社会・理科のホームは社会理科の全データ（約3.5MB gzip）、名作のホームは作品のデータが使う英単語の辞書を読むため、まだ遅い（この依頼では分けていない）"
+    },
+    {
+      "id": "data-change-keeps-entry-cached",
+      "text": "教材のデータだけを直した更新で、トップページを出すために読み直すのは入口（約0.23MB gzip）だけにする。入口に教材のデータを入れないので、データを直しても入口が読み直す量は小さい。ファイル名（ハッシュ）は import する相手の名前を含むので連鎖して変わり、入口の main の名前も変わる（この仕組みでは止められない）",
+      "population": "入口でたどれる全ファイル（85）と、教材のデータの全ファイル",
+      "check": "node --test tests/startup-bundle.test.mjs",
+      "status": "done",
+      "progress": "社会のデータ（src/data/subjects/geography.js）を1文字変えてビルドし直して比べた：名前が変わったファイルは gzip 後 8.17MB（社会理科のデータ 3.5MB を含む）、名前が同じでキャッシュを使えるのは 6.43MB。入口に並ぶ7ファイルのうち変わったのは main（0.23MB）だけで、トップページを出すのに読み直すのは作業前の 9.48MB から 0.23MB。後から読む部品・各画面は開いたとき（または裏で）読む。tests/startup-bundle.test.mjs が入口にデータが戻らないことを止める"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

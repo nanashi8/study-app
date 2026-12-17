@@ -165,7 +165,7 @@ async function go(screen, params = {}) {
   await page.evaluate(([name, screenParams]) => window.__removeTest.store.getState().navigate(name, screenParams), [screen, params])
   await page.waitForFunction((name) => {
     const main = document.querySelector('.study-app-content')
-    return window.__removeTest.store.getState().screen === name && main && !main.innerText.includes('画面を読み込み中')
+    return window.__removeTest.store.getState().screen === name && main && !main.innerText.includes('画面を読み込み中') && !main.querySelector('[data-record-list-loading]')
   }, screen, { timeout: 30_000 })
 }
 

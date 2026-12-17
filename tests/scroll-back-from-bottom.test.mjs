@@ -296,7 +296,7 @@ class Phone {
       }, [screen, params])
       await this.page.waitForFunction(() => {
         const main = document.querySelector('.study-app-content')
-        return window.__scrollTest && main && !main.innerText.includes('画面を読み込み中')
+        return window.__scrollTest && main && !main.innerText.includes('画面を読み込み中') && !main.querySelector('[data-record-list-loading]')
       }, null, { timeout: 30_000 }).catch(() => {})
       await this.page.waitForTimeout(120)
       await this.settle()

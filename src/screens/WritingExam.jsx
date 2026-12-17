@@ -11,7 +11,7 @@ import {
 import { WordOrderExercise } from '../components/WordOrderExercise.jsx'
 import { wordOrderExerciseProps } from '../data/word-order-alternatives.js'
 import { SpeakButton } from '../components/SpeakButton.jsx'
-import { SpeechSettingsButton } from '../components/SpeechSettings.jsx'
+import { SpeechSettingsButton } from '../components/SpeechSettingsButton.jsx'
 import {
   Button,
   Card,

@@ -34,7 +34,7 @@ async function open(screen, params) {
   await page.evaluate(([name, values]) => window.__writingTest.store.getState().navigate(name, values), [screen, params])
   await page.waitForFunction((name) => {
     const main = document.querySelector('.study-app-content')
-    return window.__writingTest.store.getState().screen === name && main && !main.innerText.includes('画面を読み込み中')
+    return window.__writingTest.store.getState().screen === name && main && !main.innerText.includes('画面を読み込み中') && !main.querySelector('[data-record-list-loading]')
   }, screen, { timeout: 30_000 })
   await settle()
 }

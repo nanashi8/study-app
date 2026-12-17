@@ -81,7 +81,7 @@ async function open(screen, params) {
 
 const waitRows = () => page.waitForFunction(() => {
   const main = document.querySelector('.study-app-content')
-  return main && !main.innerText.includes('画面を読み込み中') && document.querySelector('[data-learning-record-item]')
+  return main && !main.innerText.includes('画面を読み込み中') && !main.querySelector('[data-record-list-loading]') && document.querySelector('[data-learning-record-item]')
 }, null, { timeout: 30_000 })
 
 const rowIds = () => page.$$eval('[data-learning-record-item]', (rows) => rows.map((row) => row.getAttribute('data-learning-record-item')))
