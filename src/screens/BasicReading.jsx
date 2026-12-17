@@ -1,6 +1,5 @@
 import { useStore } from '../store/useStore.js'
 import {
-  BASIC_READING_KINDS,
   BASIC_READING_LEVEL_IDS,
   BASIC_READING_PASSAGES,
   BASIC_READING_QUESTIONS,
@@ -22,6 +21,9 @@ import { ScreenHeader } from '../components/AppShell.jsx'
 import { Card, Chip } from '../components/ui.jsx'
 import { LearningStatusBars } from '../components/LearningStatusBars.jsx'
 import { ArrowRight, Check, Lightbulb } from '../components/Icons.jsx'
+import { ReadingEntryButtons, ReadingGenreWords } from '../components/ReadingEntryParts.jsx'
+import { readingGenreFor } from '../data/reading-genres.js'
+import { basicReadingWordCount } from '../lib/basicReading.js'
 
 // 長文1本の結果：読み終えたか、ルールの問題の直近の正解数。
 function passageResult(passage, readingsDone, quizResults) {
@@ -170,7 +172,7 @@ function PassageList({ levelId, navigate, readingsDone, quizResults }) {
         const result = passageResult(passage, readingsDone, quizResults)
         return (
           <Card key={passage.id} className="overflow-hidden" data-return-row={passage.id} data-basic-reading-passage={passage.id}>
-            {/* タイトル（カードの上の部分）を押すと、本文を②語句の段で開く（2026-12-08。準備から読むボタンと本文から始めるボタンはなくした）。 */}
+            {/* タイトル（カードの上の部分）を押すと、本文を②語句の段で開く。下の2つのボタンは要点の確認と本文を読む。 */}
             <div
               role="button"
               tabIndex={0}
@@ -192,9 +194,10 @@ function PassageList({ levelId, navigate, readingsDone, quizResults }) {
                 {passage.emoji}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-black text-ink/40">{index + 1}本目 ・ {BASIC_READING_KINDS[passage.kind]}</p>
+                <p className="text-[10px] font-black text-ink/40">{index + 1}本目</p>
                 <h3 className="font-display text-base font-extrabold leading-snug text-ink">{passage.title}</h3>
                 <p className="text-sm font-bold text-ink/55">{passage.titleJa}</p>
+                <ReadingGenreWords genre={readingGenreFor(passage.id, passage)} words={basicReadingWordCount(passage)} />
                 <p className="mt-0.5 text-[11px] font-extrabold text-brand-600">{basicReadingThemeLabel(passage)}</p>
                 <div className="mt-1.5 flex flex-wrap gap-1">
                   {passage.lessons.map((lesson) => (
@@ -210,6 +213,11 @@ function PassageList({ levelId, navigate, readingsDone, quizResults }) {
                 )}
               </div>
             </div>
+            <ReadingEntryButtons
+              title={passage.titleJa}
+              onKeyPoints={() => navigate('readingKeyPoints', { passageId: passage.id })}
+              onRead={() => navigate('basicReadingLesson', { passageId: passage.id, readingView: 'words' })}
+            />
           </Card>
         )
       })}

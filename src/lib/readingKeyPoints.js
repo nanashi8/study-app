@@ -5,7 +5,10 @@
 import { READING_LEVELS } from '../data/levels.js'
 import { ALL_PASSAGES } from '../data/passages.js'
 import { BASIC_READING_PASSAGES } from '../data/basic-reading/index.js'
-import { PUBLIC_DOMAIN_LITERATURE } from '../data/public-domain-literature.js'
+import { PUBLIC_DOMAIN_LITERATURE, literatureWordCount } from '../data/public-domain-literature.js'
+import { passageWordCount } from '../data/reading-study.js'
+import { readingGenreFor } from '../data/reading-genres.js'
+import { basicReadingWordCount } from './basicReading.js'
 import { literatureSentences } from '../data/literature-sentences.js'
 import { READING_PARAGRAPH_GUIDES } from '../data/reading-paragraph-guides.js'
 import { READING_KEYPOINTS } from '../data/reading-keypoints.js'
@@ -32,6 +35,8 @@ export const READING_KEY_POINT_ITEMS = Object.freeze([
     title: passage.titleJa,
     subtitle: passage.theme ?? passage.title,
     emoji: passage.emoji,
+    genre: readingGenreFor(passage.id),
+    words: passageWordCount(passage),
     open: { screen: 'reader', params: { passageId: passage.id, readingView: 'words' } },
   })),
   ...[...BASIC_READING_PASSAGES].sort(byLevel).map((passage) => Object.freeze({
@@ -41,6 +46,8 @@ export const READING_KEY_POINT_ITEMS = Object.freeze([
     title: passage.titleJa,
     subtitle: passage.title,
     emoji: passage.emoji,
+    genre: readingGenreFor(passage.id, passage),
+    words: basicReadingWordCount(passage),
     open: { screen: 'basicReadingLesson', params: { passageId: passage.id, readingView: 'words' } },
   })),
   ...ENGLISH_WORKS.map((work) => Object.freeze({
@@ -50,6 +57,8 @@ export const READING_KEY_POINT_ITEMS = Object.freeze([
     title: work.titleJa,
     subtitle: `${work.authorJa ?? work.author}『${work.title}』`,
     emoji: work.emoji,
+    genre: readingGenreFor(work.id),
+    words: literatureWordCount(work),
     open: { screen: 'literatureReader', params: { workId: work.id } },
   })),
 ])

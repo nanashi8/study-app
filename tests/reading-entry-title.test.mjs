@@ -1,8 +1,11 @@
 // 長文の入口のカード（requests/2026-12-08-reading-svoc-rows.json）。
 // 2026-12-08 利用者：長文の入口の準備して読む、本文から読むのボタンを廃止して、タイトルをタップしたら語句に移動するようにしなさい。
 //   本文◯語、必須語彙◯語、場面の束◯の表示は不要。（①準備・基礎長文の本文の上の数も消すかを聞いた答え）入口だけ消す
-// entry-title-tap … 受験長文・ロングリーディングの一覧の全42本と、基礎長文の一覧の全50本で、ボタンがなく、カードの上を押すと②語句の段で開く。
-// entry-no-counts … 2つの一覧のカードに「本文◯語」「必須語彙等◯項目」「単語・熟語◯項目」「場面の束◯」が出ない。
+// entry-title-tap … 受験長文・ロングリーディングの一覧の全42本と、基礎長文の一覧の全50本で、カードの上を押すと②語句の段で開く。
+// entry-no-counts … 2つの一覧のカードに「必須語彙等◯項目」「単語・熟語◯項目」「場面の束◯」が出ない。
+// 2026-12-18 利用者「長文のタイトルとともに、受験生が読むためのジャンル名と語数は表示しなさい」「要点の確認と本文を読むは、
+//   長文のタイトルと一緒に表示すれば良い」で、カードに語数とジャンル名、［要点の確認］［本文を読む］の2つのボタンを出す
+//   （requests/2026-12-18-reading-entry-genre.json。12-08 の「本文◯語は不要・ボタン廃止」を上書きした。タイトルを押すと本文、は残す）。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -17,7 +20,8 @@ test('entry-title-tap・entry-no-counts: 2つの一覧の作り（ボタンと�
   const basic = read('src/screens/BasicReading.jsx')
   for (const [name, source] of [['ReadingList', list], ['BasicReading', basic]]) {
     assert.doesNotMatch(source, /準備して読む|本文から読む|data-reading-start|data-basic-reading-start/, `${name}：ボタン`)
-    assert.doesNotMatch(source, /本文 \{|必須語彙等|単語・熟語 \{|場面の束 \{/, `${name}：数の表示`)
+    assert.doesNotMatch(source, /必須語彙等|単語・熟語 \{|場面の束 \{/, `${name}：数の表示`)
+    assert.match(source, /<ReadingEntryButtons/, `${name}：要点の確認と本文を読む`)
   }
   assert.match(list, /navigate\('reader', \{ passageId: p\.id, readingView: 'words' \}\)/)
   assert.match(basic, /navigate\('basicReadingLesson', \{ passageId: passage\.id, readingView: 'words' \}\)/)
@@ -35,7 +39,7 @@ const freePort = () => new Promise((resolve, reject) => {
   })
 })
 
-test('entry-title-tap: 全92本のカードの上を押すと、その長文が②語句の段で開く。カードに数とボタンがない', { timeout: 300_000 }, async () => {
+test('entry-title-tap: 全92本のカードの上を押すと、その長文が②語句の段で開く。カードにジャンル名・語数と2つのボタンがある', { timeout: 300_000 }, async () => {
   const { createServer } = await import('vite')
   const { chromium } = await import('playwright')
   const { ALL_PASSAGES } = await import('../src/data/passages.js')
@@ -72,8 +76,11 @@ test('entry-title-tap: 全92本のカードの上を押すと、その長文が�
     let opened = 0
     const checkCard = async (card, name) => {
       const text = await card.textContent()
-      if (/本文 ?\d+語|必須語彙|単語・熟語 ?\d|場面の束 ?\d/.test(text)) problems.push(`${name}：数の表示「${text.slice(0, 60)}」`)
-      if (await card.locator('button').count()) problems.push(`${name}：ボタンが残っている`)
+      if (/必須語彙|単語・熟語 ?\d|場面の束 ?\d/.test(text)) problems.push(`${name}：数の表示「${text.slice(0, 60)}」`)
+      if (await card.locator('[data-reading-genre]').count() !== 1) problems.push(`${name}：ジャンル名`)
+      if (!/\d語/.test(await card.locator('[data-reading-word-count]').textContent())) problems.push(`${name}：語数`)
+      const buttons = await card.locator('button').allTextContents()
+      if (buttons.length !== 2 || !buttons[0].includes('要点の確認') || !buttons[1].includes('本文を読む')) problems.push(`${name}：ボタン ${buttons.join('／')}`)
     }
     for (const passage of ALL_PASSAGES) {
       await open('readingList', {})

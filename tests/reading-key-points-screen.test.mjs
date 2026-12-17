@@ -80,7 +80,8 @@ test('screen: 入口から読解の要点の一覧と代表3本のページを�
         const data = readingKeyPointsFor(item.id)
         await page.locator(`[data-reading-key-point-level="${data.item.level}"]`).click()
       }
-      await row.locator('button').click()
+      assert.equal(await row.locator('[data-reading-genre]').count(), 1, item.id)
+      await row.locator('[data-reading-entry-key-points]').click()
       const view = page.locator(`[data-reading-key-point-page="${item.id}"]`)
       await view.waitFor({ timeout: 30_000 })
       const data = readingKeyPointsFor(item.id)
