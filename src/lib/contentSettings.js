@@ -39,7 +39,7 @@ export const SCOPE_SCREENS = Object.freeze({
   vocabSearch: ['vocabSearch'],
   writing: ['writing', 'writingPlay', 'writingExam', 'writingGrammarReview', 'myGrammar'],
   roots: ['roots', 'rootDetail', 'etymologyPack', 'etymologyStudy', 'etymologyQuiz'],
-  readingList: ['readingList', 'readingRules', 'readingPrep', 'sceneBundles', 'reader', 'readingSummary'],
+  readingList: ['readingList', 'readingRules', 'readingPrep', 'readingKeyPoints', 'reader', 'readingSummary'],
   basicReading: ['basicReading', 'basicReadingPrep', 'basicReadingLesson'],
   phrases: ['phrases'],
   grammar: ['grammar', 'grammarQuiz', 'grammarDiagnostic', 'grammarReference', 'grammarStrandReference', 'inflectionStudy'],

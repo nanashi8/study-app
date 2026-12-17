@@ -47,9 +47,9 @@ export const PROFILES = {
     notes: ['公開カードは指紋（hash）固定。変化が除去だけと証明してから押し直す'],
   },
   reading: {
-    data: /^data\/(reading-(?!literal\/br)|passages|passage-|long-sentence|scene-bundles)/,
+    data: /^data\/(reading-(?!literal\/br)|passages|passage-|long-sentence|reading-gists)/,
     screens: /^(reading|reader|passage)/,
-    notes: ['長文を足すと語順訳・文型表・指紋・場面の束までそろえて初めて通る', 'gloss を変えると語順訳の区切り・指紋が動く'],
+    notes: ['長文を足すと語順訳・文型表・指紋・読解の要点（主張・結末とキーポイント）までそろえて初めて通る', 'gloss を変えると語順訳の区切り・指紋が動く'],
   },
   'basic-reading': {
     data: /^data\/(basic-reading\/|reading-literal\/br)/,

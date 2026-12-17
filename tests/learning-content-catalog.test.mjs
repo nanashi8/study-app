@@ -600,7 +600,9 @@ test('一覧から始めた各教材は選択順と一覧への帰り先を受�
   assert.match(math, /params\.problemIds/)
   assert.match(math, /params\.returnTo\?\.screen/)
   assert.match(writing, /params\.returnTo\?\.screen/)
-  assert.match(readingPrep, /returnTo: params\.returnTo/)
+  // 読解の準備から始める暗記・テストは準備（読む画面の①の段）へ戻り、本文から戻る先は読む画面が持つ。
+  // 場面の束が持ち越していた params.returnTo は、束をなくして（2026-12-18、requests/2026-12-18-reading-key-points.json）確かめない。
+  assert.match(readingPrep, /returnTo: \{ screen: 'readingPrep', params: \{ passageId \} \}/)
   assert.match(reader, /readingSummary', \{ passageId, returnTo: params\.returnTo \}/)
   assert.match(summary, /教材一覧へ戻る/)
 })

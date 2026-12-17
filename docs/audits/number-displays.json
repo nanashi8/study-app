@@ -46,9 +46,9 @@
   }
  ],
  "counts": {
-  "record": 136,
-  "data-count": 389,
-  "session-position": 205,
+  "record": 134,
+  "data-count": 383,
+  "session-position": 206,
   "result": 153,
   "selection": 44,
   "list-count": 49,
@@ -155,7 +155,7 @@
   {
    "id": "dbcb4a3aaa45",
    "file": "src/components/ContentTop.jsx",
-   "line": 59,
+   "line": 64,
    "kind": "record",
    "verdict": "ok",
    "text": "? `${due}${unit}を今日復習`"
@@ -163,7 +163,7 @@
   {
    "id": "a96ef3eb9179",
    "file": "src/components/ContentTop.jsx",
-   "line": 89,
+   "line": 94,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{tiles.length === 1 ? cloneElement(tiles[0], { wide: true }) : tiles}"
@@ -171,7 +171,7 @@
   {
    "id": "390b74ba3250",
    "file": "src/components/ContentTop.jsx",
-   "line": 137,
+   "line": 147,
    "kind": "data-count",
    "verdict": "ok",
    "text": "aria-label={`単語帳を選んで学ぶ。${count}冊`}"
@@ -179,7 +179,7 @@
   {
    "id": "8f38d750bccd",
    "file": "src/components/ContentTop.jsx",
-   "line": 144,
+   "line": 154,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{count}冊"
@@ -1879,78 +1879,6 @@
    "text": "<div className=\"grid gap-0.5\" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} role=\"tablist\" aria-label=\"長文の段を選ぶ\">"
   },
   {
-   "id": "798603bcf060",
-   "file": "src/components/SceneBundles.jsx",
-   "line": 30,
-   "kind": "record",
-   "verdict": "ok",
-   "text": "aria-label={`場面の束${bundle.number}「${bundle.name}」。${total}語のうち${learned}語を暗記済み`}"
-  },
-  {
-   "id": "53e9e6a01d1f",
-   "file": "src/components/SceneBundles.jsx",
-   "line": 43,
-   "kind": "record",
-   "verdict": "ok",
-   "text": "{learned}/{total}語"
-  },
-  {
-   "id": "d2d4c394f603",
-   "file": "src/components/SceneBundles.jsx",
-   "line": 63,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "{text.slice(match.index + surface.length)}"
-  },
-  {
-   "id": "f0b35c703dee",
-   "file": "src/components/SceneBundles.jsx",
-   "line": 78,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "label: bundle ? `場面の束「${bundle.name}」の${bundle.wordIds.length}語` : '',"
-  },
-  {
-   "id": "2556c0cc9431",
-   "file": "src/components/SceneBundles.jsx",
-   "line": 102,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "「{passage.titleJa}」（{level.label}）の本文に出る{total}語です。暗記 → テスト → 本文の順に進めます。"
-  },
-  {
-   "id": "27cf127b9b8b",
-   "file": "src/components/SceneBundles.jsx",
-   "line": 106,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "<Button size=\"sm\" onClick={onStudy} data-scene-bundle-study aria-label={`「${bundle.name}」の${total}語を暗記`}>"
-  },
-  {
-   "id": "b9948f436426",
-   "file": "src/components/SceneBundles.jsx",
-   "line": 109,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "<Button size=\"sm\" variant=\"secondary\" onClick={onQuiz} data-scene-bundle-quiz aria-label={`「${bundle.name}」の${total}語の意味をテスト`}>"
-  },
-  {
-   "id": "25a463ed03c9",
-   "file": "src/components/SceneBundles.jsx",
-   "line": 112,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "<Button size=\"sm\" variant=\"secondary\" onClick={onSpellingQuiz} data-scene-bundle-spelling data-spelling-quiz-entry aria-label={`「${bundle.name}」の${total}語のスペルをテスト`}>"
-  },
-  {
-   "id": "dda05232570c",
-   "file": "src/components/SceneBundles.jsx",
-   "line": 154,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "{wordBookSlotButtonText({ bookTitle: wordBook.bookTitle, inBook: wordBook.inBook, what: `この束の${total}語を` })}"
-  },
-  {
    "id": "8ce6a64180ae",
    "file": "src/components/SessionSize.jsx",
    "line": 117,
@@ -1969,7 +1897,7 @@
   {
    "id": "72dddfd84b97",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 133,
+   "line": 138,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{state.count ? `${state.index + 1}/${state.count}` : '—'}"
@@ -1977,7 +1905,7 @@
   {
    "id": "f5b406439162",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 141,
+   "line": 146,
    "kind": "result",
    "verdict": "ok",
    "text": "value={state.rate}"
@@ -1985,7 +1913,7 @@
   {
    "id": "52603b874d8c",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 147,
+   "line": 152,
    "kind": "result",
    "verdict": "ok",
    "text": "<option key={rate} value={rate}>{rate.toFixed(1)}倍</option>"
@@ -1993,7 +1921,7 @@
   {
    "id": "db2f2f825fe1",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 240,
+   "line": 248,
    "kind": "result",
    "verdict": "ok",
    "text": "desc={rate.mixed ? '次の再生から反映します。' : `現在 ${rate.value.toFixed(1)}倍。次の再生から反映します。`}"
@@ -2001,7 +1929,7 @@
   {
    "id": "fce91a1ed3c7",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 249,
+   "line": 257,
    "kind": "result",
    "verdict": "ok",
    "text": "value={rate.value}"
@@ -2009,7 +1937,7 @@
   {
    "id": "de5edf8f9013",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 425,
+   "line": 433,
    "kind": "data-count",
    "verdict": "ok",
    "text": "const current = sessionSize.value === SESSION_SIZE_ALL ? '全部' : `${sessionSize.value ?? 10}問`"
@@ -2017,7 +1945,7 @@
   {
    "id": "69160bccf674",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 430,
+   "line": 438,
    "kind": "data-count",
    "verdict": "ok",
    "text": "desc={`${sessionSize.mixed ? '' : `現在 ${current}・`}学習中は「1/10」の表示をタップしても変更できます`}"
@@ -2025,7 +1953,7 @@
   {
    "id": "da671cd4bb12",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 1028,
+   "line": 1006,
    "kind": "selection",
    "verdict": "ok",
    "text": "{selected.size}/{PROGRESS_RESET_GROUPS.length}"
@@ -2033,7 +1961,7 @@
   {
    "id": "b43f74831294",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 1076,
+   "line": 1054,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `選択した${selected.size}項目をリセット`"
@@ -3129,7 +3057,7 @@
   {
    "id": "c5263aec248c",
    "file": "src/components/SvocMarkGuide.jsx",
-   "line": 135,
+   "line": 147,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -3137,7 +3065,7 @@
   {
    "id": "f123805c3ead",
    "file": "src/components/SvocMarkGuide.jsx",
-   "line": 166,
+   "line": 178,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<div className=\"text-xs font-extrabold text-brand-600\">{`この長文の中心文（全${guide.paragraphs.length}段落のうち${keyCount}段落）`}</div>"
@@ -3337,7 +3265,7 @@
   {
    "id": "ec7937e34588",
    "file": "src/components/WritingExamLayered.jsx",
-   "line": 92,
+   "line": 96,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{item.numbered && <span className=\"pt-1 text-xs font-bold text-ink/55\">{index + 1}</span>}"
@@ -3345,7 +3273,7 @@
   {
    "id": "f915fe94c300",
    "file": "src/components/WritingExamLayered.jsx",
-   "line": 154,
+   "line": 158,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{!item.lead && <span>{index + 1}.</span>}"
@@ -3833,7 +3761,7 @@
   {
    "id": "125a064521bb",
    "file": "src/screens/BasicReading.jsx",
-   "line": 148,
+   "line": 167,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label={`英検${level.label}の${passages.length}本・${passages.length * 3}問の、読んだ長文とルールの問題の最近の結果`}"
@@ -3841,7 +3769,7 @@
   {
    "id": "5fdb37c305e5",
    "file": "src/screens/BasicReading.jsx",
-   "line": 176,
+   "line": 195,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<p className=\"text-[10px] font-black text-ink/40\">{index + 1}本目 ・ {BASIC_READING_KINDS[passage.kind]}</p>"
@@ -3849,7 +3777,7 @@
   {
    "id": "4b3c20e353d6",
    "file": "src/screens/BasicReading.jsx",
-   "line": 189,
+   "line": 208,
    "kind": "result",
    "verdict": "ok",
    "text": "<Check size={12} /> 正解 {result.correct}/{result.total}問"
@@ -3857,7 +3785,7 @@
   {
    "id": "f72ce4cefb65",
    "file": "src/screens/BasicReading.jsx",
-   "line": 215,
+   "line": 234,
    "kind": "data-count",
    "verdict": "ok",
    "text": "right={level ? <Chip color={level.color}>{basicReadingPassagesForLevel(levelId).length}本</Chip> : null}"
@@ -6794,7 +6722,7 @@
   {
    "id": "86b4ae1b6854",
    "file": "src/screens/LiteratureLibrary.jsx",
-   "line": 114,
+   "line": 133,
    "kind": "record",
    "verdict": "ok",
    "text": "{total}作品・読了 {done}"
@@ -6802,7 +6730,7 @@
   {
    "id": "2d029dc6d2fd",
    "file": "src/screens/LiteratureLibrary.jsx",
-   "line": 159,
+   "line": 178,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>{literatureParagraphs(work).length}段落・{literatureSentences(work).length}文</span>"
@@ -6810,7 +6738,7 @@
   {
    "id": "b6ee8abc9b9b",
    "file": "src/screens/LiteratureLibrary.jsx",
-   "line": 160,
+   "line": 179,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{work.kind === 'english' && <span>原文 {literatureWordCount(work)}語</span>}"
@@ -8106,9 +8034,41 @@
    "text": "<div className=\"font-display text-2xl font-extrabold text-amber-700\">{preview.summary.streak}</div>"
   },
   {
+   "id": "8c21a24d162d",
+   "file": "src/screens/ReadingKeyPoints.jsx",
+   "line": 40,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "subtitle={`英語の長文${READING_KEY_POINT_ITEMS.length}本。文章の流れと主張、読み違えやすい文のキーポイント`}"
+  },
+  {
+   "id": "e79d2adc2725",
+   "file": "src/screens/ReadingKeyPoints.jsx",
+   "line": 108,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "<span>{`段落${page.flow.length}・キーポイント${page.keypoints.length}`}</span>"
+  },
+  {
+   "id": "94eed10ba3ae",
+   "file": "src/screens/ReadingKeyPoints.jsx",
+   "line": 161,
+   "kind": "session-position",
+   "verdict": "ok",
+   "text": "<span className=\"font-black\">{`P${index + 1}`}</span> {paragraph.role}"
+  },
+  {
+   "id": "ff8d353f1b72",
+   "file": "src/screens/ReadingKeyPoints.jsx",
+   "line": 172,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "<h2 className=\"text-xs font-extrabold\">{`キーポイント（${keypoints.length}）`}</h2>"
+  },
+  {
    "id": "4b40e737375a",
    "file": "src/screens/ReadingList.jsx",
-   "line": 35,
+   "line": 34,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={`全${ALL_PASSAGES.length}題。タイトルを押すと本文の語句の段から読めます`}"
@@ -8116,7 +8076,7 @@
   {
    "id": "896a80d28d6d",
    "file": "src/screens/ReadingList.jsx",
-   "line": 46,
+   "line": 45,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"text-xs font-black text-white/75\">全{ALL_PASSAGES.length}題の本文で使える</p>"
@@ -8124,7 +8084,7 @@
   {
    "id": "d9dca139db3a",
    "file": "src/screens/ReadingList.jsx",
-   "line": 85,
+   "line": 84,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"mt-2 text-[10px] font-bold text-ink/45\">読了と読解チェックの最近の結果を、全{ALL_PASSAGES.length}題でまとめて表示</p>"
@@ -8132,7 +8092,7 @@
   {
    "id": "b660353b5ab9",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 84,
+   "line": 67,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label: `この長文の必須語彙${prepWordIds.length}語`,"
@@ -8140,7 +8100,7 @@
   {
    "id": "60eb0d50d732",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 183,
+   "line": 152,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>本文 {passageWordCount(passage)}語</span>"
@@ -8148,7 +8108,7 @@
   {
    "id": "14da5888c3bf",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 184,
+   "line": 153,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>テーマ必須語彙 {words.length}語</span>"
@@ -8156,7 +8116,7 @@
   {
    "id": "b52278b49492",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 185,
+   "line": 154,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>熟語・表現 {phrases.length}項目</span>"
@@ -8164,7 +8124,7 @@
   {
    "id": "2c26feca4fb1",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 217,
+   "line": 186,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -8172,23 +8132,23 @@
   {
    "id": "f16638bc094a",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 232,
+   "line": 201,
    "kind": "data-count",
    "verdict": "ok",
    "text": "読解ルール {passageRules.length}件"
   },
   {
-   "id": "3a3f0818ad25",
+   "id": "9eaecd6e4153",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 290,
+   "line": 265,
    "kind": "data-count",
    "verdict": "ok",
-   "text": "{sceneBundles.length}束・{sceneBundleWordCount(sceneBundles)}語"
+   "text": "{`読み方の要点${keyPoints.keypoints.length}文`}"
   },
   {
    "id": "547ebd678a7b",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 312,
+   "line": 282,
    "kind": "data-count",
    "verdict": "ok",
    "text": "countLabel={`全${words.length}語`}"
@@ -8196,7 +8156,7 @@
   {
    "id": "34d3e039a1df",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 335,
+   "line": 305,
    "kind": "data-count",
    "verdict": "ok",
    "text": "countLabel={`全${phrases.length}項目`}"
@@ -8204,7 +8164,7 @@
   {
    "id": "72c29be44b31",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 373,
+   "line": 343,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{ id: 'words', label: `必須語彙 ${words.length}` },"
@@ -8212,7 +8172,7 @@
   {
    "id": "13bad83d804f",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 374,
+   "line": 344,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{ id: 'phrases', label: `熟語・表現 ${phrases.length}` },"
@@ -8220,7 +8180,7 @@
   {
    "id": "032bb719898a",
    "file": "src/screens/ReadingPrep.jsx",
-   "line": 408,
+   "line": 378,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{wordBookSlotButtonText({ bookTitle: wordsBook.bookTitle, inBook: allSaved, what: `全${wordIds.length}語を` })}"
@@ -8394,22 +8354,6 @@
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`カードに載らない語をふくめ${ETYMOLOGY_WORD_STORIES.length.toLocaleString()}語すべての成り立ちを、単語画面から読めます。`}"
-  },
-  {
-   "id": "fd71be564234",
-   "file": "src/screens/SceneBundles.jsx",
-   "line": 68,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "subtitle={`全${SCENE_BUNDLE_SUMMARY.bundles}束・${SCENE_BUNDLE_SUMMARY.words.toLocaleString('ja-JP')}語。束を暗記してから長文へ`}"
-  },
-  {
-   "id": "c999db28e1d3",
-   "file": "src/screens/SceneBundles.jsx",
-   "line": 109,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "<span>場面の束 {bundles.length}・{sceneBundleWordCount(bundles)}語</span>"
   },
   {
    "id": "a48d93dd6fc9",

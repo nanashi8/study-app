@@ -1,5 +1,5 @@
 {
-  "about": "読解の準備に出る語（テーマ必須語彙・場面の束）が本文に出る文のうち、本文の和訳にカードの訳語（代表義・ほかの意味）が入っていない組を1組ずつ読んだ結果（requests/2026-10-09-reading-prep-alignment.json）。キーは「長文id#文の番号|見出し語id」、fp は本文の英文の指紋。verdict は same＝カードと同じ意味（和訳が言い換えている）、form＝派生・活用の形で意味はカードの語から分かる、pos＝品詞が変わるだけ、other＝カード裏のほかの意味で使う、phrase＝熟語の一部として使う。本文の意味がカードに無かった13語（perform・moderation・circulation・deliberate・population・heavy・grow・organize・judge・track・narrow・script・plant）は、src/data/word-senses.js にほかの意味を足して直した。",
+  "about": "読解の準備に出る語（テーマ必須語彙。場面の束は 2026-12-18 に読解の要点へ置きかえてなくし、束だけの語の行を外した）が本文に出る文のうち、本文の和訳にカードの訳語（代表義・ほかの意味）が入っていない組を1組ずつ読んだ結果（requests/2026-10-09-reading-prep-alignment.json）。キーは「長文id#文の番号|見出し語id」、fp は本文の英文の指紋。verdict は same＝カードと同じ意味（和訳が言い換えている）、form＝派生・活用の形で意味はカードの語から分かる、pos＝品詞が変わるだけ、other＝カード裏のほかの意味で使う、phrase＝熟語の一部として使う。本文の意味がカードに無かった13語（perform・moderation・circulation・deliberate・population・heavy・grow・organize・judge・track・narrow・script・plant）は、src/data/word-senses.js にほかの意味を足して直した。",
   "reviewed": {
     "p_5_lost_notebook#0|high": {
       "verdict": "phrase",
@@ -131,10 +131,6 @@
       "verdict": "same",
       "fp": "f73506490247"
     },
-    "p_3_school_garden#13|share": {
-      "verdict": "same",
-      "fp": "6bce2dd8bfa2"
-    },
     "p_3_school_garden#14|garden": {
       "verdict": "same",
       "fp": "b0ff774d6b21"
@@ -174,17 +170,9 @@
       "verdict": "same",
       "fp": "4a1288a56fd1"
     },
-    "p_pre2_museum_volunteers#5|crowded": {
-      "verdict": "same",
-      "fp": "4a1288a56fd1"
-    },
     "p_pre2_museum_volunteers#6|uncertainty": {
       "verdict": "same",
       "fp": "0975470ed949"
-    },
-    "p_pre2_museum_volunteers#7|approach": {
-      "verdict": "same",
-      "fp": "5f2188ec92f6"
     },
     "p_pre2_museum_volunteers#7|incorrect": {
       "verdict": "same",
@@ -214,18 +202,6 @@
       "verdict": "same",
       "fp": "adb3bfd36043"
     },
-    "p_pre2_museum_volunteers#14|label": {
-      "verdict": "same",
-      "fp": "455cdff0676b"
-    },
-    "p_pre2_museum_volunteers#15|label": {
-      "verdict": "same",
-      "fp": "cc6776a60c53"
-    },
-    "p_pre2_museum_volunteers#16|remove": {
-      "verdict": "same",
-      "fp": "cdf0459b567d"
-    },
     "p_pre2_museum_volunteers#18|program": {
       "verdict": "same",
       "fp": "15ee8da1a9f9"
@@ -238,17 +214,9 @@
       "verdict": "same",
       "fp": "68412a86e13d"
     },
-    "p_pre2plus_repair_cafes#1|damaged": {
-      "verdict": "same",
-      "fp": "c796494ef506"
-    },
     "p_pre2plus_repair_cafes#2|waste": {
       "verdict": "same",
       "fp": "2525d12f86a2"
-    },
-    "p_pre2plus_repair_cafes#3|response": {
-      "verdict": "same",
-      "fp": "b053212d5ecb"
     },
     "p_pre2plus_repair_cafes#3|repair": {
       "verdict": "pos",
@@ -292,10 +260,6 @@
       "verdict": "same",
       "fp": "c8af184be678"
     },
-    "p_pre2plus_repair_cafes#13|valuable": {
-      "verdict": "same",
-      "fp": "e5035ccfdd97"
-    },
     "p_pre2plus_repair_cafes#15|device": {
       "verdict": "same",
       "fp": "282b23f6ad7f"
@@ -317,10 +281,6 @@
       "note": "repair cafe の repair は名詞（修理）",
       "fp": "00fd0934a719"
     },
-    "p_pre2plus_repair_cafes#20|critic": {
-      "verdict": "same",
-      "fp": "2fddbd61c7ef"
-    },
     "p_pre2plus_repair_cafes#20|obtain": {
       "verdict": "same",
       "fp": "2fddbd61c7ef"
@@ -332,10 +292,6 @@
     "p_pre2plus_repair_cafes#22|waste": {
       "verdict": "same",
       "fp": "319d977fd0e7"
-    },
-    "p_2_quiet_technology#1|recent": {
-      "verdict": "same",
-      "fp": "41aa1dd398e0"
     },
     "p_2_quiet_technology#1|technology": {
       "verdict": "same",
@@ -353,18 +309,6 @@
       "verdict": "same",
       "fp": "66a94bedca09"
     },
-    "p_2_quiet_technology#7|control": {
-      "verdict": "same",
-      "fp": "7f763aa80d58"
-    },
-    "p_2_quiet_technology#9|case": {
-      "verdict": "same",
-      "fp": "fd0e9fb1d06e"
-    },
-    "p_2_quiet_technology#9|attract": {
-      "verdict": "same",
-      "fp": "fd0e9fb1d06e"
-    },
     "p_2_quiet_technology#11|concern": {
       "verdict": "same",
       "fp": "e6eca7509b71"
@@ -373,50 +317,17 @@
       "verdict": "same",
       "fp": "cb7ac83a3b69"
     },
-    "p_2_quiet_technology#17|trial": {
-      "verdict": "same",
-      "fp": "71d6b5a0b4ff"
-    },
     "p_pre1_resilient_cities#0|extreme": {
       "verdict": "same",
       "fp": "169be5db45b4"
-    },
-    "p_pre1_resilient_cities#1|separate": {
-      "verdict": "pos",
-      "note": "形容詞 separate（別々の）",
-      "fp": "04fbf439b664"
-    },
-    "p_pre1_resilient_cities#2|planner": {
-      "verdict": "same",
-      "fp": "97a581722d42"
     },
     "p_pre1_resilient_cities#5|conditioner": {
       "verdict": "same",
       "fp": "ca88cd854045"
     },
-    "p_pre1_resilient_cities#8|pleasant": {
-      "verdict": "same",
-      "fp": "946c10099ab8"
-    },
-    "p_pre1_resilient_cities#10|illustrate": {
-      "verdict": "same",
-      "fp": "c89790c09cd2"
-    },
-    "p_pre1_resilient_cities#11|force": {
-      "verdict": "same",
-      "fp": "6ceb4bca0c42"
-    },
-    "p_pre1_resilient_cities#12|planner": {
-      "verdict": "same",
-      "fp": "e272e7f5bb51"
-    },
     "p_pre1_resilient_cities#13|copied": {
       "verdict": "same",
       "fp": "2c6706987ff1"
-    },
-    "p_pre1_resilient_cities#16|nevertheless": {
-      "verdict": "same",
-      "fp": "20e989a0b6ae"
     },
     "p_pre1_resilient_cities#17|failure": {
       "verdict": "same",
@@ -426,86 +337,25 @@
       "verdict": "same",
       "fp": "029aa728f370"
     },
-    "p_pre1_resilient_cities#18|drain": {
-      "verdict": "same",
-      "fp": "029aa728f370"
-    },
-    "p_pre1_resilient_cities#23|tight": {
-      "verdict": "same",
-      "fp": "47f37416a757"
-    },
-    "p_pre1_resilient_cities#25|absence": {
-      "verdict": "same",
-      "fp": "34df1bcf608e"
-    },
-    "p_pre1_resilient_cities#27|migration": {
-      "verdict": "same",
-      "fp": "efafe3a1b80f"
-    },
     "p_1_collective_memory#1|collective": {
       "verdict": "same",
       "fp": "7cf60d051b4c"
-    },
-    "p_1_collective_memory#6|enormous": {
-      "verdict": "same",
-      "fp": "6cd20324cf93"
-    },
-    "p_1_collective_memory#8|compete": {
-      "verdict": "same",
-      "fp": "705fdc312c1e"
-    },
-    "p_1_collective_memory#8|reflect": {
-      "verdict": "form",
-      "note": "reflection（熟考）は reflect（熟考する）の名詞形",
-      "fp": "705fdc312c1e"
-    },
-    "p_1_collective_memory#8|invisible": {
-      "verdict": "same",
-      "fp": "705fdc312c1e"
     },
     "p_1_collective_memory#9|integrity": {
       "verdict": "same",
       "fp": "a09d6d5fc69d"
     },
-    "p_1_collective_memory#11|neglect": {
-      "verdict": "same",
-      "fp": "28a702eaa993"
-    },
     "p_1_collective_memory#16|scrutiny": {
       "verdict": "same",
       "fp": "b8f7df72daa6"
-    },
-    "p_1_collective_memory#18|uncomfortable": {
-      "verdict": "same",
-      "fp": "aefd81d43b39"
-    },
-    "p_1_collective_memory#19|scarce": {
-      "verdict": "same",
-      "fp": "dfb794af5990"
     },
     "p_1_collective_memory#21|consultation": {
       "verdict": "same",
       "fp": "26f43120c077"
     },
-    "p_1_collective_memory#21|reproduce": {
-      "verdict": "same",
-      "fp": "26f43120c077"
-    },
-    "p_1_collective_memory#22|consequently": {
-      "verdict": "same",
-      "fp": "92729ed7c19b"
-    },
     "p_1_collective_memory#23|ambiguous": {
       "verdict": "same",
       "fp": "f370e964933e"
-    },
-    "p_1_collective_memory#24|achievement": {
-      "verdict": "same",
-      "fp": "4563561ba7a1"
-    },
-    "p_1_collective_memory#25|erase": {
-      "verdict": "same",
-      "fp": "a088a3890e46"
     },
     "p_1_collective_memory#26|perspective": {
       "verdict": "same",
@@ -515,25 +365,9 @@
       "verdict": "same",
       "fp": "fbf75132f7ae"
     },
-    "p_1_collective_memory#28|construct": {
-      "verdict": "same",
-      "fp": "bebd29f9336d"
-    },
-    "p_1_collective_memory#30|assign": {
-      "verdict": "same",
-      "fp": "292c000f4a67"
-    },
     "p_1_collective_memory#32|cynicism": {
       "verdict": "same",
       "fp": "df4393c2dc88"
-    },
-    "p_1_collective_memory#38|abandon": {
-      "verdict": "same",
-      "fp": "61ff52b997e3"
-    },
-    "p_1_collective_memory#39|reasoning": {
-      "verdict": "same",
-      "fp": "38a9646b76bd"
     },
     "p_1_collective_memory#42|collective": {
       "verdict": "same",
@@ -762,10 +596,6 @@
       "verdict": "same",
       "fp": "40331847fd5d"
     },
-    "p_3_lunch_food_waste#10|almost": {
-      "verdict": "same",
-      "fp": "40331847fd5d"
-    },
     "p_3_lunch_food_waste#11|nobody": {
       "verdict": "same",
       "fp": "320044e2a2b5"
@@ -813,22 +643,10 @@
       "note": "teenage（10代の）は teenager と同じ語の形",
       "fp": "e21378058ab7"
     },
-    "p_pre2_later_school_start#4|ordinary": {
-      "verdict": "same",
-      "fp": "55f99567c836"
-    },
     "p_pre2_later_school_start#5|few": {
       "verdict": "form",
       "note": "fewer は few の比較級",
       "fp": "53ac0d20d85e"
-    },
-    "p_pre2_later_school_start#5|arrival": {
-      "verdict": "same",
-      "fp": "53ac0d20d85e"
-    },
-    "p_pre2_later_school_start#6|although": {
-      "verdict": "same",
-      "fp": "3394a344c424"
     },
     "p_pre2_later_school_start#6|score": {
       "verdict": "same",
@@ -841,10 +659,6 @@
     "p_pre2_later_school_start#7|community": {
       "verdict": "same",
       "fp": "10efb7979e3f"
-    },
-    "p_pre2_later_school_start#8|cost": {
-      "verdict": "same",
-      "fp": "f318bf16a85c"
     },
     "p_pre2_later_school_start#12|willing": {
       "verdict": "same",
@@ -903,15 +717,7 @@
       "verdict": "same",
       "fp": "f149e95107c6"
     },
-    "p_pre2plus_city_bird_count#5|disappear": {
-      "verdict": "same",
-      "fp": "ba284ea97b3f"
-    },
     "p_pre2plus_city_bird_count#6|habitat": {
-      "verdict": "same",
-      "fp": "2e1d5e1e8e48"
-    },
-    "p_pre2plus_city_bird_count#6|condition": {
       "verdict": "same",
       "fp": "2e1d5e1e8e48"
     },
@@ -919,17 +725,9 @@
       "verdict": "same",
       "fp": "b4faa3b68c56"
     },
-    "p_pre2plus_city_bird_count#8|similar": {
-      "verdict": "same",
-      "fp": "b4faa3b68c56"
-    },
     "p_pre2plus_city_bird_count#10|bias": {
       "verdict": "same",
       "fp": "840abf015328"
-    },
-    "p_pre2plus_city_bird_count#12|provide": {
-      "verdict": "same",
-      "fp": "ef6862902615"
     },
     "p_pre2plus_city_bird_count#14|record": {
       "verdict": "same",
@@ -939,19 +737,11 @@
       "verdict": "same",
       "fp": "df5ff7ea2a96"
     },
-    "p_pre2plus_city_bird_count#16|similar": {
-      "verdict": "same",
-      "fp": "df5ff7ea2a96"
-    },
     "p_pre2plus_city_bird_count#17|valuable": {
       "verdict": "same",
       "fp": "c6b1fff0a075"
     },
     "p_pre2plus_city_bird_count#17|contribute": {
-      "verdict": "same",
-      "fp": "c6b1fff0a075"
-    },
-    "p_pre2plus_city_bird_count#17|strength": {
       "verdict": "same",
       "fp": "c6b1fff0a075"
     },
@@ -975,21 +765,9 @@
       "verdict": "same",
       "fp": "5dbd9caec3ca"
     },
-    "p_2_online_health_claims#8|apply": {
-      "verdict": "same",
-      "fp": "07bd9e287d1f"
-    },
     "p_2_online_health_claims#9|compare": {
       "verdict": "same",
       "fp": "6e311fc609f7"
-    },
-    "p_2_online_health_claims#12|suppose": {
-      "verdict": "same",
-      "fp": "b61cd1c11c0a"
-    },
-    "p_2_online_health_claims#13|relaxed": {
-      "verdict": "same",
-      "fp": "e428124e6fb7"
     },
     "p_2_online_health_claims#15|consider": {
       "verdict": "same",
@@ -1007,25 +785,9 @@
       "verdict": "same",
       "fp": "6b2d7382c917"
     },
-    "p_2_online_health_claims#18|false": {
-      "verdict": "same",
-      "fp": "c1ae9407f26c"
-    },
-    "p_2_online_health_claims#19|statement": {
-      "verdict": "same",
-      "fp": "a2d6f2ac0aa8"
-    },
     "p_2_online_health_claims#19|conflict": {
       "verdict": "same",
       "fp": "a2d6f2ac0aa8"
-    },
-    "p_2_online_health_claims#20|promise": {
-      "verdict": "same",
-      "fp": "1c8255dcc19e"
-    },
-    "p_2_online_health_claims#20|false": {
-      "verdict": "same",
-      "fp": "1c8255dcc19e"
     },
     "p_2_online_health_claims#21|reasonably": {
       "verdict": "same",
@@ -1039,22 +801,9 @@
       "verdict": "same",
       "fp": "960ff0de8a3c"
     },
-    "p_pre1_cashless_inclusion#1|handle": {
-      "verdict": "form",
-      "note": "handling（取り扱い）は handle の形",
-      "fp": "89a77ee372b3"
-    },
     "p_pre1_cashless_inclusion#1|merchant": {
       "verdict": "same",
       "fp": "89a77ee372b3"
-    },
-    "p_pre1_cashless_inclusion#3|equally": {
-      "verdict": "same",
-      "fp": "9e87bd8ee3f3"
-    },
-    "p_pre1_cashless_inclusion#4|suitable": {
-      "verdict": "same",
-      "fp": "73763934a045"
     },
     "p_pre1_cashless_inclusion#4|access": {
       "verdict": "same",
@@ -1064,19 +813,7 @@
       "verdict": "same",
       "fp": "73763934a045"
     },
-    "p_pre1_cashless_inclusion#4|document": {
-      "verdict": "same",
-      "fp": "73763934a045"
-    },
-    "p_pre1_cashless_inclusion#5|struggle": {
-      "verdict": "same",
-      "fp": "381cae12686c"
-    },
     "p_pre1_cashless_inclusion#5|fee": {
-      "verdict": "same",
-      "fp": "381cae12686c"
-    },
-    "p_pre1_cashless_inclusion#5|interface": {
       "verdict": "same",
       "fp": "381cae12686c"
     },
@@ -1084,106 +821,33 @@
       "verdict": "same",
       "fp": "87858af55e87"
     },
-    "p_pre1_cashless_inclusion#8|link": {
-      "verdict": "same",
-      "fp": "144db3616c15"
-    },
-    "p_pre1_cashless_inclusion#8|payment": {
-      "verdict": "same",
-      "fp": "144db3616c15"
-    },
-    "p_pre1_cashless_inclusion#9|detect": {
-      "verdict": "same",
-      "fp": "064fe32caed9"
-    },
-    "p_pre1_cashless_inclusion#9|fraud": {
-      "verdict": "same",
-      "fp": "064fe32caed9"
-    },
     "p_pre1_cashless_inclusion#10|alternative": {
       "verdict": "same",
       "fp": "3201d93fe358"
-    },
-    "p_pre1_cashless_inclusion#11|response": {
-      "verdict": "same",
-      "fp": "8db4e0c367e1"
-    },
-    "p_pre1_cashless_inclusion#13|payment": {
-      "verdict": "same",
-      "fp": "53be8aba64d6"
     },
     "p_pre1_cashless_inclusion#13|failure": {
       "verdict": "same",
       "fp": "53be8aba64d6"
     },
-    "p_pre1_cashless_inclusion#14|nor": {
-      "verdict": "same",
-      "fp": "aa24e5b48df9"
-    },
     "p_pre1_cashless_inclusion#14|inclusion": {
       "verdict": "same",
       "fp": "aa24e5b48df9"
-    },
-    "p_pre1_cashless_inclusion#17|prefer": {
-      "verdict": "form",
-      "note": "preferred（好ましい）は prefer の形",
-      "fp": "2a212239abec"
     },
     "p_pre1_cashless_inclusion#18|require": {
       "verdict": "same",
       "fp": "e2675eaec149"
     },
-    "p_pre1_cashless_inclusion#19|critic": {
-      "verdict": "same",
-      "fp": "7244237a11ad"
-    },
     "p_pre1_cashless_inclusion#19|merchant": {
       "verdict": "same",
       "fp": "7244237a11ad"
-    },
-    "p_pre1_cashless_inclusion#19|payment": {
-      "verdict": "same",
-      "fp": "7244237a11ad"
-    },
-    "p_pre1_cashless_inclusion#20|objection": {
-      "verdict": "same",
-      "fp": "dd4c8b0c4385"
-    },
-    "p_pre1_cashless_inclusion#20|margin": {
-      "verdict": "same",
-      "fp": "dd4c8b0c4385"
-    },
-    "p_pre1_cashless_inclusion#21|tax": {
-      "verdict": "same",
-      "fp": "3bc2c92f8ea5"
     },
     "p_pre1_cashless_inclusion#21|incentive": {
       "verdict": "same",
       "fp": "3bc2c92f8ea5"
     },
-    "p_pre1_cashless_inclusion#23|payment": {
-      "verdict": "same",
-      "fp": "db0761f179ee"
-    },
-    "p_pre1_cashless_inclusion#24|wasteful": {
-      "verdict": "same",
-      "fp": "f75c756e0daf"
-    },
     "p_pre1_cashless_inclusion#25|failure": {
       "verdict": "same",
       "fp": "2b6c7b6949cd"
-    },
-    "p_pre1_cashless_inclusion#26|payment": {
-      "verdict": "same",
-      "fp": "20178a1fe7b2"
-    },
-    "p_pre1_cashless_inclusion#27|meaningful": {
-      "verdict": "same",
-      "fp": "a14cd7c0e2fe"
-    },
-    "p_pre1_cashless_inclusion#28|eliminate": {
-      "verdict": "same",
-      "fp": "6e6bf45ec004"
     },
     "p_pre1_cashless_inclusion#28|convenience": {
       "verdict": "same",
@@ -1193,92 +857,27 @@
       "verdict": "same",
       "fp": "6e6bf45ec004"
     },
-    "p_1_metric_fixation#0|compete": {
-      "verdict": "same",
-      "fp": "28a7a147961c"
-    },
     "p_1_metric_fixation#2|performance": {
       "verdict": "same",
       "fp": "9f320598de88"
-    },
-    "p_1_metric_fixation#3|expose": {
-      "verdict": "same",
-      "fp": "61ca26eddd19"
-    },
-    "p_1_metric_fixation#5|representation": {
-      "verdict": "same",
-      "fp": "8922d7c18236"
     },
     "p_1_metric_fixation#5|objective": {
       "verdict": "same",
       "fp": "8922d7c18236"
     },
-    "p_1_metric_fixation#7|pursue": {
-      "verdict": "same",
-      "fp": "df41ae62dc7c"
-    },
     "p_1_metric_fixation#7|underlying": {
       "verdict": "same",
       "fp": "df41ae62dc7c"
     },
-    "p_1_metric_fixation#9|devote": {
-      "verdict": "same",
-      "fp": "5376b99ee879"
-    },
     "p_1_metric_fixation#9|neglect": {
       "verdict": "same",
       "fp": "5376b99ee879"
-    },
-    "p_1_metric_fixation#9|rank": {
-      "verdict": "form",
-      "note": "ranking（順位）は rank の形",
-      "fp": "5376b99ee879"
-    },
-    "p_1_metric_fixation#10|transfer": {
-      "verdict": "same",
-      "fp": "e58b8bc32c62"
-    },
-    "p_1_metric_fixation#11|equivalent": {
-      "verdict": "same",
-      "fp": "d2aee76cad42"
-    },
-    "p_1_metric_fixation#13|genuine": {
-      "verdict": "same",
-      "fp": "795d1750009a"
-    },
-    "p_1_metric_fixation#17|celebrate": {
-      "verdict": "same",
-      "fp": "ca879c15f8e9"
-    },
-    "p_1_metric_fixation#17|intention": {
-      "verdict": "same",
-      "fp": "ca879c15f8e9"
-    },
-    "p_1_metric_fixation#18|wisdom": {
-      "verdict": "same",
-      "fp": "ee73ce794ed4"
-    },
-    "p_1_metric_fixation#21|multiple": {
-      "verdict": "same",
-      "fp": "a0781879bfd7"
-    },
-    "p_1_metric_fixation#21|illuminate": {
-      "verdict": "same",
-      "fp": "a0781879bfd7"
-    },
-    "p_1_metric_fixation#23|eliminate": {
-      "verdict": "same",
-      "fp": "bc4b9f3954c0"
     },
     "p_1_metric_fixation#24|metric": {
       "verdict": "same",
       "fp": "1d935ea9da34"
     },
     "p_1_metric_fixation#26|context": {
-      "verdict": "same",
-      "fp": "22b894fded4a"
-    },
-    "p_1_metric_fixation#26|excuse": {
       "verdict": "same",
       "fp": "22b894fded4a"
     },
@@ -1302,33 +901,13 @@
       "verdict": "same",
       "fp": "58f63eaa0197"
     },
-    "p_1_metric_fixation#32|missing": {
-      "verdict": "same",
-      "fp": "58f63eaa0197"
-    },
     "p_1_metric_fixation#32|threshold": {
       "verdict": "same",
       "fp": "58f63eaa0197"
     },
-    "p_1_metric_fixation#33|omit": {
-      "verdict": "same",
-      "fp": "23f289995e72"
-    },
     "p_1_metric_fixation#37|discretion": {
       "verdict": "same",
       "fp": "1391d218a5c5"
-    },
-    "p_1_metric_fixation#39|administrative": {
-      "verdict": "same",
-      "fp": "c47f7e121f1c"
-    },
-    "p_1_metric_fixation#39|labor": {
-      "verdict": "same",
-      "fp": "c47f7e121f1c"
-    },
-    "p_1_metric_fixation#42|inability": {
-      "verdict": "same",
-      "fp": "5ba04d79b379"
     },
     "p_1_metric_fixation#44|metric": {
       "verdict": "same",
@@ -1337,14 +916,6 @@
     "p_1_metric_fixation#45|feedback": {
       "verdict": "same",
       "fp": "5090def31a40"
-    },
-    "p_1_metric_fixation#46|substitute": {
-      "verdict": "same",
-      "fp": "708024ffd33c"
-    },
-    "p_1_metric_fixation#47|compete": {
-      "verdict": "same",
-      "fp": "9cc9e409dbfc"
     },
     "p_5_weather_field_trip#1|meet": {
       "verdict": "same",
@@ -1619,10 +1190,6 @@
       "verdict": "same",
       "fp": "840f93750a87"
     },
-    "p_pre2_phone_free_focus#5|steady": {
-      "verdict": "same",
-      "fp": "ecb11426e0e2"
-    },
     "p_pre2_phone_free_focus#5|attention": {
       "verdict": "same",
       "fp": "ecb11426e0e2"
@@ -1634,10 +1201,6 @@
     "p_pre2_phone_free_focus#8|student": {
       "verdict": "same",
       "fp": "5e54a8b35bf7"
-    },
-    "p_pre2_phone_free_focus#9|trial": {
-      "verdict": "same",
-      "fp": "9d76e5f75bbd"
     },
     "p_pre2_phone_free_focus#10|alone": {
       "verdict": "same",
@@ -1664,10 +1227,6 @@
       "fp": "de1bdabad5bd"
     },
     "p_pre2_phone_free_focus#12|few": {
-      "verdict": "same",
-      "fp": "de1bdabad5bd"
-    },
-    "p_pre2_phone_free_focus#12|extra": {
       "verdict": "same",
       "fp": "de1bdabad5bd"
     },
@@ -1706,10 +1265,6 @@
       "fp": "0d3e27c27453"
     },
     "p_pre2_phone_free_focus#16|therefore": {
-      "verdict": "same",
-      "fp": "a111bc05fd5e"
-    },
-    "p_pre2_phone_free_focus#16|allow": {
       "verdict": "same",
       "fp": "a111bc05fd5e"
     },
@@ -1779,10 +1334,6 @@
       "verdict": "same",
       "fp": "b9e2b470a308"
     },
-    "p_pre2_phone_free_focus#23|remove": {
-      "verdict": "same",
-      "fp": "5e6d1c0374d9"
-    },
     "p_pre2_phone_free_focus#23|phone": {
       "verdict": "same",
       "fp": "5e6d1c0374d9"
@@ -1790,14 +1341,6 @@
     "p_pre2_phone_free_focus#23|attention": {
       "verdict": "same",
       "fp": "5e6d1c0374d9"
-    },
-    "p_pre2plus_clothing_second_life#5|describe": {
-      "verdict": "same",
-      "fp": "07d8d53f4e3c"
-    },
-    "p_pre2plus_clothing_second_life#6|rather": {
-      "verdict": "same",
-      "fp": "8cbc43f863ae"
     },
     "p_pre2plus_clothing_second_life#7|visitor": {
       "verdict": "same",
@@ -1815,14 +1358,6 @@
       "verdict": "phrase",
       "note": "be counted as（〜とみなされる）",
       "fp": "feb7761087dc"
-    },
-    "p_pre2plus_clothing_second_life#10|colorful": {
-      "verdict": "same",
-      "fp": "2b83eaa35381"
-    },
-    "p_pre2plus_clothing_second_life#12|mixture": {
-      "verdict": "same",
-      "fp": "278c30163a3e"
     },
     "p_pre2plus_clothing_second_life#13|waste": {
       "verdict": "same",
@@ -1917,16 +1452,7 @@
       "verdict": "same",
       "fp": "18599e8691f9"
     },
-    "p_2_vertical_farming#8|balance": {
-      "verdict": "pos",
-      "note": "動詞の balance（釣り合わせる・埋め合わせる）",
-      "fp": "22c818063a50"
-    },
     "p_2_vertical_farming#9|produce": {
-      "verdict": "same",
-      "fp": "0b9046b0d08e"
-    },
-    "p_2_vertical_farming#9|balance": {
       "verdict": "same",
       "fp": "0b9046b0d08e"
     },
@@ -1962,10 +1488,6 @@
       "verdict": "same",
       "fp": "91c423410e42"
     },
-    "p_2_vertical_farming#17|image": {
-      "verdict": "same",
-      "fp": "91c423410e42"
-    },
     "p_2_vertical_farming#18|system": {
       "verdict": "same",
       "fp": "9f2d34483075"
@@ -1982,19 +1504,7 @@
       "verdict": "same",
       "fp": "95c977418fad"
     },
-    "p_2_vertical_farming#21|fair": {
-      "verdict": "same",
-      "fp": "af0ae2bbc55b"
-    },
-    "p_2_vertical_farming#21|distant": {
-      "verdict": "same",
-      "fp": "af0ae2bbc55b"
-    },
     "p_2_vertical_farming#22|farm": {
-      "verdict": "same",
-      "fp": "d602f3cd33da"
-    },
-    "p_2_vertical_farming#22|unlikely": {
       "verdict": "same",
       "fp": "d602f3cd33da"
     },
@@ -2014,10 +1524,6 @@
       "verdict": "same",
       "fp": "8dc77ba178e9"
     },
-    "p_2_vertical_farming#24|strength": {
-      "verdict": "same",
-      "fp": "8dc77ba178e9"
-    },
     "p_2_vertical_farming#24|resilient": {
       "verdict": "same",
       "fp": "8dc77ba178e9"
@@ -2030,10 +1536,6 @@
       "verdict": "same",
       "fp": "8dc77ba178e9"
     },
-    "p_2_vertical_farming#25|valuable": {
-      "verdict": "same",
-      "fp": "15dbbbcec8bb"
-    },
     "p_pre1_dark_sky_policy#0|night": {
       "verdict": "same",
       "fp": "d7747470946a"
@@ -2041,10 +1543,6 @@
     "p_pre1_dark_sky_policy#1|light": {
       "verdict": "form",
       "note": "lighting（照明）は light の形",
-      "fp": "ba4ae85f5611"
-    },
-    "p_pre1_dark_sky_policy#1|extend": {
-      "verdict": "same",
       "fp": "ba4ae85f5611"
     },
     "p_pre1_dark_sky_policy#3|pollution": {
@@ -2055,29 +1553,13 @@
       "verdict": "same",
       "fp": "ea11545d07af"
     },
-    "p_pre1_dark_sky_policy#5|aim": {
-      "verdict": "same",
-      "fp": "ea11545d07af"
-    },
-    "p_pre1_dark_sky_policy#5|visibility": {
-      "verdict": "same",
-      "fp": "ea11545d07af"
-    },
     "p_pre1_dark_sky_policy#6|disturb": {
       "verdict": "same",
       "fp": "058f79e8375e"
     },
-    "p_pre1_dark_sky_policy#7|exhausted": {
-      "verdict": "same",
-      "fp": "f738fe9ddab4"
-    },
     "p_pre1_dark_sky_policy#8|light": {
       "verdict": "form",
       "note": "lighting（照明）は light の形",
-      "fp": "b760c5f14372"
-    },
-    "p_pre1_dark_sky_policy#8|objection": {
-      "verdict": "same",
       "fp": "b760c5f14372"
     },
     "p_pre1_dark_sky_policy#9|reasonably": {
@@ -2085,14 +1567,6 @@
       "fp": "0926fd505fd0"
     },
     "p_pre1_dark_sky_policy#9|worker": {
-      "verdict": "same",
-      "fp": "0926fd505fd0"
-    },
-    "p_pre1_dark_sky_policy#9|visible": {
-      "verdict": "same",
-      "fp": "0926fd505fd0"
-    },
-    "p_pre1_dark_sky_policy#9|shift": {
       "verdict": "same",
       "fp": "0926fd505fd0"
     },
@@ -2108,10 +1582,6 @@
       "verdict": "same",
       "fp": "6656301a79f7"
     },
-    "p_pre1_dark_sky_policy#12|relevant": {
-      "verdict": "same",
-      "fp": "ebde7b8e84ba"
-    },
     "p_pre1_dark_sky_policy#12|community": {
       "verdict": "same",
       "fp": "ebde7b8e84ba"
@@ -2120,31 +1590,11 @@
       "verdict": "same",
       "fp": "68f8706ecef0"
     },
-    "p_pre1_dark_sky_policy#16|motion": {
-      "verdict": "same",
-      "fp": "57609e166d76"
-    },
-    "p_pre1_dark_sky_policy#16|maintain": {
-      "verdict": "same",
-      "fp": "57609e166d76"
-    },
     "p_pre1_dark_sky_policy#16|night": {
       "verdict": "same",
       "fp": "57609e166d76"
     },
-    "p_pre1_dark_sky_policy#17|equipment": {
-      "verdict": "same",
-      "fp": "69b789a70266"
-    },
     "p_pre1_dark_sky_policy#21|community": {
-      "verdict": "same",
-      "fp": "1dd5e1267a38"
-    },
-    "p_pre1_dark_sky_policy#21|trial": {
-      "verdict": "same",
-      "fp": "1dd5e1267a38"
-    },
-    "p_pre1_dark_sky_policy#21|immediate": {
       "verdict": "same",
       "fp": "1dd5e1267a38"
     },
@@ -2152,48 +1602,12 @@
       "verdict": "same",
       "fp": "60ca89f7bd83"
     },
-    "p_pre1_dark_sky_policy#22|crossing": {
-      "verdict": "same",
-      "fp": "60ca89f7bd83"
-    },
-    "p_pre1_dark_sky_policy#23|incident": {
-      "verdict": "same",
-      "fp": "a1f872151133"
-    },
-    "p_pre1_dark_sky_policy#23|comfort": {
-      "verdict": "same",
-      "fp": "a1f872151133"
-    },
-    "p_pre1_dark_sky_policy#25|trial": {
-      "verdict": "same",
-      "fp": "4ce67c56a317"
-    },
-    "p_pre1_dark_sky_policy#25|comfort": {
-      "verdict": "same",
-      "fp": "4ce67c56a317"
-    },
     "p_pre1_dark_sky_policy#26|light": {
       "verdict": "form",
       "note": "lighting（照明）は light の形",
       "fp": "a6c626dee81c"
     },
-    "p_pre1_dark_sky_policy#26|distort": {
-      "verdict": "same",
-      "fp": "a6c626dee81c"
-    },
-    "p_pre1_dark_sky_policy#29|deserve": {
-      "verdict": "same",
-      "fp": "1199437bd667"
-    },
-    "p_pre1_dark_sky_policy#29|visible": {
-      "verdict": "same",
-      "fp": "1199437bd667"
-    },
     "p_pre1_dark_sky_policy#31|specify": {
-      "verdict": "same",
-      "fp": "00bcf0c55ef1"
-    },
-    "p_pre1_dark_sky_policy#31|justify": {
       "verdict": "same",
       "fp": "00bcf0c55ef1"
     },
@@ -2205,15 +1619,6 @@
       "verdict": "same",
       "fp": "dea7f56a4103"
     },
-    "p_pre1_dark_sky_policy#33|occur": {
-      "verdict": "same",
-      "fp": "dea7f56a4103"
-    },
-    "p_pre1_dark_sky_policy#34|discipline": {
-      "verdict": "form",
-      "note": "disciplined（節度のある）は discipline の形",
-      "fp": "83be080120b7"
-    },
     "p_1_choice_architecture#2|architecture": {
       "verdict": "same",
       "fp": "fcaa3adf0925"
@@ -2222,15 +1627,7 @@
       "verdict": "same",
       "fp": "4e850e34adf3"
     },
-    "p_1_choice_architecture#3|metaphor": {
-      "verdict": "same",
-      "fp": "4e850e34adf3"
-    },
     "p_1_choice_architecture#3|public": {
-      "verdict": "same",
-      "fp": "4e850e34adf3"
-    },
-    "p_1_choice_architecture#3|arrange": {
       "verdict": "same",
       "fp": "4e850e34adf3"
     },
@@ -2238,77 +1635,21 @@
       "verdict": "same",
       "fp": "4e850e34adf3"
     },
-    "p_1_choice_architecture#5|retirement": {
-      "verdict": "same",
-      "fp": "be9a3aad96d0"
-    },
     "p_1_choice_architecture#6|choice": {
       "verdict": "same",
       "fp": "3948417d7e3b"
-    },
-    "p_1_choice_architecture#7|similar": {
-      "verdict": "same",
-      "fp": "acf42b77764d"
     },
     "p_1_choice_architecture#8|nudge": {
       "verdict": "same",
       "fp": "7ce761e639b9"
     },
-    "p_1_choice_architecture#9|appeal": {
-      "verdict": "pos",
-      "note": "名詞の appeal（魅力・訴える力）",
-      "fp": "473fdc846920"
-    },
     "p_1_choice_architecture#9|setting": {
       "verdict": "same",
       "fp": "473fdc846920"
     },
-    "p_1_choice_architecture#10|postpone": {
-      "verdict": "same",
-      "fp": "98d33097734e"
-    },
-    "p_1_choice_architecture#11|assist": {
-      "verdict": "form",
-      "note": "assistance（援助）は assist の名詞形",
-      "fp": "38c99d83fe44"
-    },
-    "p_1_choice_architecture#11|navigate": {
-      "verdict": "same",
-      "fp": "38c99d83fe44"
-    },
-    "p_1_choice_architecture#12|feature": {
-      "verdict": "same",
-      "fp": "d2504efcc421"
-    },
-    "p_1_choice_architecture#12|assist": {
-      "verdict": "same",
-      "fp": "d2504efcc421"
-    },
-    "p_1_choice_architecture#12|obstacle": {
-      "verdict": "same",
-      "fp": "d2504efcc421"
-    },
-    "p_1_choice_architecture#13|assist": {
-      "verdict": "form",
-      "note": "assistance（援助）は assist の名詞形",
-      "fp": "ae87dba2c96f"
-    },
     "p_1_choice_architecture#15|public": {
       "verdict": "same",
       "fp": "866e7198bc92"
-    },
-    "p_1_choice_architecture#16|cancel": {
-      "verdict": "form",
-      "note": "cancellation（解約）は cancel の名詞形",
-      "fp": "f6d39b929558"
-    },
-    "p_1_choice_architecture#17|friction": {
-      "verdict": "same",
-      "fp": "c631276750ee"
-    },
-    "p_1_choice_architecture#17|distribute": {
-      "verdict": "same",
-      "fp": "c631276750ee"
     },
     "p_1_choice_architecture#18|nudge": {
       "verdict": "same",
@@ -2318,21 +1659,9 @@
       "verdict": "same",
       "fp": "2d7794080907"
     },
-    "p_1_choice_architecture#20|advance": {
-      "verdict": "same",
-      "fp": "2d7794080907"
-    },
-    "p_1_choice_architecture#21|settle": {
-      "verdict": "same",
-      "fp": "bb8b39f02481"
-    },
     "p_1_choice_architecture#22|safeguard": {
       "verdict": "same",
       "fp": "4d764107644d"
-    },
-    "p_1_choice_architecture#23|deliberately": {
-      "verdict": "same",
-      "fp": "25bfefd125a3"
     },
     "p_1_choice_architecture#27|safeguard": {
       "verdict": "same",
@@ -2355,22 +1684,9 @@
       "verdict": "same",
       "fp": "c8cace8d1ee1"
     },
-    "p_1_choice_architecture#32|exclude": {
-      "verdict": "same",
-      "fp": "976e9b669117"
-    },
-    "p_1_choice_architecture#35|permanent": {
-      "verdict": "same",
-      "fp": "72fb7d5c7f57"
-    },
     "p_1_choice_architecture#35|review": {
       "verdict": "same",
       "fp": "72fb7d5c7f57"
-    },
-    "p_1_choice_architecture#36|exploit": {
-      "verdict": "form",
-      "note": "exploitable（悪用できる）は exploit の形",
-      "fp": "e0eeb6399c12"
     },
     "p_1_choice_architecture#37|review": {
       "verdict": "same",
@@ -2380,24 +1696,7 @@
       "verdict": "same",
       "fp": "41fa7f7c2b63"
     },
-    "p_1_choice_architecture#38|exploit": {
-      "verdict": "same",
-      "fp": "41fa7f7c2b63"
-    },
-    "p_1_choice_architecture#39|schedule": {
-      "verdict": "form",
-      "note": "scheduled（予定された）は schedule の形",
-      "fp": "1a206a3228d9"
-    },
     "p_1_choice_architecture#39|review": {
-      "verdict": "same",
-      "fp": "1a206a3228d9"
-    },
-    "p_1_choice_architecture#39|informative": {
-      "verdict": "same",
-      "fp": "1a206a3228d9"
-    },
-    "p_1_choice_architecture#39|survive": {
       "verdict": "same",
       "fp": "1a206a3228d9"
     },
@@ -2425,10 +1724,6 @@
       "verdict": "same",
       "fp": "5a45b43cd4d9"
     },
-    "p_1_choice_architecture#43|plausible": {
-      "verdict": "same",
-      "fp": "5a45b43cd4d9"
-    },
     "p_1_choice_architecture#44|nudge": {
       "verdict": "same",
       "fp": "2d5c2ef48357"
@@ -2440,10 +1735,6 @@
     "p_1_choice_architecture#46|distribution": {
       "verdict": "same",
       "fp": "6ccb05009e6f"
-    },
-    "p_1_choice_architecture#47|contest": {
-      "verdict": "same",
-      "fp": "8e505ba8706c"
     },
     "p_5_hot_summer_school#1|last": {
       "verdict": "same",
@@ -2547,10 +1838,6 @@
       "verdict": "same",
       "fp": "7c501bb0960e"
     },
-    "p_3_ai_class_rules#2|copy": {
-      "verdict": "same",
-      "fp": "7c501bb0960e"
-    },
     "p_3_ai_class_rules#2|carefully": {
       "verdict": "same",
       "fp": "7c501bb0960e"
@@ -2566,10 +1853,6 @@
     "p_3_ai_class_rules#7|helpful": {
       "verdict": "same",
       "fp": "e5f67838e24c"
-    },
-    "p_3_ai_class_rules#8|copy": {
-      "verdict": "same",
-      "fp": "97f06423bbc5"
     },
     "p_3_ai_class_rules#8|honest": {
       "verdict": "same",
@@ -2684,10 +1967,6 @@
       "verdict": "same",
       "fp": "58f4a0ae085c"
     },
-    "p_pre2_crowded_town_tourism#5|mention": {
-      "verdict": "same",
-      "fp": "cd07ba505e85"
-    },
     "p_pre2_crowded_town_tourism#6|crowded": {
       "verdict": "same",
       "fp": "8c37fe489b16"
@@ -2699,14 +1978,6 @@
     "p_pre2_crowded_town_tourism#7|private": {
       "verdict": "same",
       "fp": "f3d5ed550a1f"
-    },
-    "p_pre2_crowded_town_tourism#8|neighbor": {
-      "verdict": "same",
-      "fp": "3145727468d2"
-    },
-    "p_pre2_crowded_town_tourism#8|collect": {
-      "verdict": "same",
-      "fp": "3145727468d2"
     },
     "p_pre2_crowded_town_tourism#8|themselves": {
       "verdict": "same",
@@ -2724,21 +1995,9 @@
       "verdict": "same",
       "fp": "ff7674f341a6"
     },
-    "p_pre2_crowded_town_tourism#14|tour": {
-      "verdict": "same",
-      "fp": "c9e4abc750cc"
-    },
-    "p_pre2_crowded_town_tourism#16|tour": {
-      "verdict": "same",
-      "fp": "77a009ffe993"
-    },
     "p_pre2_crowded_town_tourism#16|put": {
       "verdict": "phrase",
       "note": "put pressure on（〜に負担をかける）",
-      "fp": "77a009ffe993"
-    },
-    "p_pre2_crowded_town_tourism#16|pressure": {
-      "verdict": "same",
       "fp": "77a009ffe993"
     },
     "p_pre2_crowded_town_tourism#16|private": {
@@ -2778,17 +2037,9 @@
       "verdict": "same",
       "fp": "de1d71245df1"
     },
-    "p_pre2plus_rural_bus_future#2|several": {
-      "verdict": "same",
-      "fp": "1f2c6fd5c278"
-    },
     "p_pre2plus_rural_bus_future#2|route": {
       "verdict": "same",
       "fp": "1f2c6fd5c278"
-    },
-    "p_pre2plus_rural_bus_future#3|further": {
-      "verdict": "same",
-      "fp": "8279c03d3198"
     },
     "p_pre2plus_rural_bus_future#3|retirement": {
       "verdict": "same",
@@ -2803,10 +2054,6 @@
       "fp": "f78c9fd9477c"
     },
     "p_pre2plus_rural_bus_future#7|office": {
-      "verdict": "same",
-      "fp": "06f1d1b3e325"
-    },
-    "p_pre2plus_rural_bus_future#7|restore": {
       "verdict": "same",
       "fp": "06f1d1b3e325"
     },
@@ -2839,21 +2086,9 @@
       "note": "stressful（負担の大きい）は stress の形",
       "fp": "14f8d2b8ff27"
     },
-    "p_pre2plus_rural_bus_future#15|fixed": {
-      "verdict": "same",
-      "fp": "14f8d2b8ff27"
-    },
     "p_pre2plus_rural_bus_future#16|system": {
       "verdict": "same",
       "fp": "46749f99f018"
-    },
-    "p_pre2plus_rural_bus_future#16|planner": {
-      "verdict": "same",
-      "fp": "46749f99f018"
-    },
-    "p_pre2plus_rural_bus_future#17|prefer": {
-      "verdict": "same",
-      "fp": "9be9d23699f5"
     },
     "p_pre2plus_rural_bus_future#18|signal": {
       "verdict": "same",
@@ -2871,25 +2106,12 @@
       "verdict": "same",
       "fp": "181001a57a3d"
     },
-    "p_pre2plus_rural_bus_future#22|approach": {
-      "verdict": "same",
-      "fp": "181001a57a3d"
-    },
-    "p_pre2plus_rural_bus_future#22|willing": {
-      "verdict": "same",
-      "fp": "181001a57a3d"
-    },
     "p_pre2plus_rural_bus_future#23|training": {
       "verdict": "same",
       "fp": "19345b45250c"
     },
     "p_pre2plus_rural_bus_future#24|such": {
       "verdict": "same",
-      "fp": "b9ddb730e182"
-    },
-    "p_pre2plus_rural_bus_future#24|support": {
-      "verdict": "pos",
-      "note": "名詞の support（支援）",
       "fp": "b9ddb730e182"
     },
     "p_2_space_debris#1|weather": {
@@ -2904,19 +2126,11 @@
       "verdict": "same",
       "fp": "825a3ce2df1a"
     },
-    "p_2_space_debris#1|remote": {
-      "verdict": "same",
-      "fp": "825a3ce2df1a"
-    },
     "p_2_space_debris#1|community": {
       "verdict": "same",
       "fp": "825a3ce2df1a"
     },
     "p_2_space_debris#4|centimeter": {
-      "verdict": "same",
-      "fp": "8d3283f87380"
-    },
-    "p_2_space_debris#4|bullet": {
       "verdict": "same",
       "fp": "8d3283f87380"
     },
@@ -2928,22 +2142,6 @@
       "verdict": "form",
       "note": "continuously（絶えず）は continuous の副詞形",
       "fp": "3e02477b1b43"
-    },
-    "p_2_space_debris#9|single": {
-      "verdict": "same",
-      "fp": "3f17146aee22"
-    },
-    "p_2_space_debris#10|strike": {
-      "verdict": "same",
-      "fp": "4a93b5380c52"
-    },
-    "p_2_space_debris#11|certain": {
-      "verdict": "same",
-      "fp": "5e3fac635438"
-    },
-    "p_2_space_debris#13|emergency": {
-      "verdict": "same",
-      "fp": "98b8881642ae"
     },
     "p_2_space_debris#13|service": {
       "verdict": "same",
@@ -2961,21 +2159,9 @@
       "verdict": "same",
       "fp": "3876e6b26477"
     },
-    "p_2_space_debris#20|belong": {
-      "verdict": "same",
-      "fp": "0c56313880cf"
-    },
-    "p_2_space_debris#20|single": {
-      "verdict": "same",
-      "fp": "0c56313880cf"
-    },
     "p_2_space_debris#21|advantage": {
       "verdict": "same",
       "fp": "e4d833d5ac2c"
-    },
-    "p_2_space_debris#26|accept": {
-      "verdict": "same",
-      "fp": "59a3439c3282"
     },
     "p_2_space_debris#27|enforcement": {
       "verdict": "same",
@@ -3001,14 +2187,6 @@
       "verdict": "same",
       "fp": "cf4658e3ed68"
     },
-    "p_pre1_ai_and_work#2|revive": {
-      "verdict": "same",
-      "fp": "cf4658e3ed68"
-    },
-    "p_pre1_ai_and_work#3|wealth": {
-      "verdict": "same",
-      "fp": "e11da0206618"
-    },
     "p_pre1_ai_and_work#5|replace": {
       "verdict": "same",
       "fp": "f2a3103daddb"
@@ -3025,17 +2203,9 @@
       "verdict": "same",
       "fp": "fe37f8e9d04c"
     },
-    "p_pre1_ai_and_work#6|resemble": {
-      "verdict": "same",
-      "fp": "fe37f8e9d04c"
-    },
     "p_pre1_ai_and_work#7|task": {
       "verdict": "same",
       "fp": "019f66936e3a"
-    },
-    "p_pre1_ai_and_work#8|analyst": {
-      "verdict": "same",
-      "fp": "42e69fc8ecad"
     },
     "p_pre1_ai_and_work#9|task": {
       "verdict": "same",
@@ -3045,10 +2215,6 @@
       "verdict": "same",
       "fp": "a1be169c1b8e"
     },
-    "p_pre1_ai_and_work#11|weigh": {
-      "verdict": "same",
-      "fp": "3354ef9c6e5a"
-    },
     "p_pre1_ai_and_work#11|uncertainty": {
       "verdict": "same",
       "fp": "3354ef9c6e5a"
@@ -3057,78 +2223,22 @@
       "verdict": "same",
       "fp": "3cd8fe6a5c31"
     },
-    "p_pre1_ai_and_work#13|attract": {
-      "verdict": "same",
-      "fp": "c38ee8c231a9"
-    },
     "p_pre1_ai_and_work#15|machine": {
       "verdict": "same",
       "fp": "bd405a8eb9d1"
-    },
-    "p_pre1_ai_and_work#15|clerk": {
-      "verdict": "same",
-      "fp": "bd405a8eb9d1"
-    },
-    "p_pre1_ai_and_work#17|collapse": {
-      "verdict": "same",
-      "fp": "2c16aef5d9a8"
-    },
-    "p_pre1_ai_and_work#17|decade": {
-      "verdict": "same",
-      "fp": "2c16aef5d9a8"
-    },
-    "p_pre1_ai_and_work#18|caution": {
-      "verdict": "same",
-      "fp": "35dd6f366fe9"
     },
     "p_pre1_ai_and_work#20|aggregate": {
       "verdict": "pos",
       "note": "形容詞の aggregate（全体をまとめた）",
       "fp": "8e203d883c13"
     },
-    "p_pre1_ai_and_work#28|law": {
-      "verdict": "same",
-      "fp": "20c07f1f2a16"
-    },
-    "p_pre1_ai_and_work#31|remain": {
-      "verdict": "same",
-      "fp": "a9b1bd192e0b"
-    },
-    "p_pre1_ai_and_work#32|reward": {
-      "verdict": "same",
-      "fp": "fb955f4652a7"
-    },
-    "p_pre1_ai_and_work#33|currently": {
-      "verdict": "same",
-      "fp": "fc96bb69352e"
-    },
-    "p_pre1_ai_and_work#33|lack": {
-      "verdict": "same",
-      "fp": "fc96bb69352e"
-    },
-    "p_pre1_ai_and_work#35|emphasize": {
-      "verdict": "same",
-      "fp": "edc204b40870"
-    },
     "p_pre1_ai_and_work#37|continuous": {
       "verdict": "same",
       "fp": "faa4a13b749b"
     },
-    "p_pre1_ai_and_work#38|ambition": {
-      "verdict": "same",
-      "fp": "fa7cf7e76ce0"
-    },
-    "p_pre1_ai_and_work#38|consume": {
-      "verdict": "same",
-      "fp": "fa7cf7e76ce0"
-    },
     "p_pre1_ai_and_work#41|system": {
       "verdict": "same",
       "fp": "1d6ac4e9c7f6"
-    },
-    "p_1_synthetic_media_trust#2|production": {
-      "verdict": "same",
-      "fp": "9ea07f1dc149"
     },
     "p_1_synthetic_media_trust#2|expensive": {
       "verdict": "same",
@@ -3142,10 +2252,6 @@
       "verdict": "same",
       "fp": "cdb9d94ed0b0"
     },
-    "p_1_synthetic_media_trust#3|possess": {
-      "verdict": "same",
-      "fp": "cdb9d94ed0b0"
-    },
     "p_1_synthetic_media_trust#5|assumption": {
       "verdict": "same",
       "fp": "f16431665c79"
@@ -3154,45 +2260,11 @@
       "verdict": "same",
       "fp": "06ef98b298e4"
     },
-    "p_1_synthetic_media_trust#10|fabricated": {
-      "verdict": "same",
-      "fp": "2eba804eac5d"
-    },
-    "p_1_synthetic_media_trust#11|audience": {
-      "verdict": "same",
-      "fp": "419b02b2ecfe"
-    },
-    "p_1_synthetic_media_trust#13|subtle": {
-      "verdict": "form",
-      "note": "subtler は subtle の比較級",
-      "fp": "2759f7ddcbd1"
-    },
-    "p_1_synthetic_media_trust#14|audience": {
-      "verdict": "same",
-      "fp": "2ea0cff50aa9"
-    },
-    "p_1_synthetic_media_trust#14|fake": {
-      "verdict": "pos",
-      "note": "動詞の fake（偽造する）の受け身",
-      "fp": "2ea0cff50aa9"
-    },
-    "p_1_synthetic_media_trust#16|dividend": {
-      "verdict": "same",
-      "fp": "40bbecacaba6"
-    },
-    "p_1_synthetic_media_trust#16|dishonest": {
-      "verdict": "same",
-      "fp": "40bbecacaba6"
-    },
     "p_1_synthetic_media_trust#16|fabrication": {
       "verdict": "same",
       "fp": "40bbecacaba6"
     },
     "p_1_synthetic_media_trust#17|skill": {
-      "verdict": "same",
-      "fp": "935da55d8af3"
-    },
-    "p_1_synthetic_media_trust#17|manufacture": {
       "verdict": "same",
       "fp": "935da55d8af3"
     },
@@ -3204,10 +2276,6 @@
       "verdict": "same",
       "fp": "0d31045402c0"
     },
-    "p_1_synthetic_media_trust#25|originate": {
-      "verdict": "same",
-      "fp": "3a40b2d8e482"
-    },
     "p_1_synthetic_media_trust#26|capture": {
       "verdict": "pos",
       "note": "名詞の capture（撮影・取りこむこと）",
@@ -3218,42 +2286,17 @@
       "note": "chain of custody（証拠の保管の連鎖）",
       "fp": "8b6e5180039d"
     },
-    "p_1_synthetic_media_trust#29|standard": {
-      "verdict": "same",
-      "fp": "41984bac65e7"
-    },
     "p_1_synthetic_media_trust#31|equipment": {
       "verdict": "same",
       "fp": "2b22cb7634a9"
-    },
-    "p_1_synthetic_media_trust#32|establish": {
-      "verdict": "same",
-      "fp": "fc9ec34ad17a"
-    },
-    "p_1_synthetic_media_trust#33|wrongdoing": {
-      "verdict": "same",
-      "fp": "a277b97448d4"
-    },
-    "p_1_synthetic_media_trust#34|selective": {
-      "verdict": "same",
-      "fp": "ad17cae35080"
     },
     "p_1_synthetic_media_trust#34|disclosure": {
       "verdict": "same",
       "fp": "ad17cae35080"
     },
-    "p_1_synthetic_media_trust#36|dispute": {
-      "verdict": "pos",
-      "note": "動詞の dispute（争う）の過去分詞",
-      "fp": "58cdf31bded9"
-    },
     "p_1_synthetic_media_trust#38|newsroom": {
       "verdict": "same",
       "fp": "ecc2080af96b"
-    },
-    "p_1_synthetic_media_trust#39|appearance": {
-      "verdict": "same",
-      "fp": "38f13366cc40"
     },
     "p_1_synthetic_media_trust#40|label": {
       "verdict": "same",
@@ -3268,15 +2311,7 @@
       "note": "by default（特に何もしなければ）",
       "fp": "4529aa1816d8"
     },
-    "p_1_synthetic_media_trust#42|imply": {
-      "verdict": "same",
-      "fp": "c7140027bdf5"
-    },
     "p_1_synthetic_media_trust#42|label": {
-      "verdict": "same",
-      "fp": "c7140027bdf5"
-    },
-    "p_1_synthetic_media_trust#42|expand": {
       "verdict": "same",
       "fp": "c7140027bdf5"
     },
@@ -3284,49 +2319,13 @@
       "verdict": "same",
       "fp": "75514c4e496e"
     },
-    "p_1_synthetic_media_trust#44|recommend": {
-      "verdict": "same",
-      "fp": "158872c81bc3"
-    },
-    "p_1_synthetic_media_trust#45|universal": {
-      "verdict": "same",
-      "fp": "9fe3e162d065"
-    },
-    "p_1_synthetic_media_trust#45|suspicion": {
-      "verdict": "same",
-      "fp": "9fe3e162d065"
-    },
     "p_1_synthetic_media_trust#49|newsroom": {
-      "verdict": "same",
-      "fp": "efc7e37b54b2"
-    },
-    "p_1_synthetic_media_trust#49|employ": {
-      "verdict": "same",
-      "fp": "efc7e37b54b2"
-    },
-    "p_1_synthetic_media_trust#49|rural": {
       "verdict": "same",
       "fp": "efc7e37b54b2"
     },
     "p_1_synthetic_media_trust#50|material": {
       "verdict": "same",
       "fp": "1c19aba349ac"
-    },
-    "p_1_synthetic_media_trust#51|manufacture": {
-      "verdict": "same",
-      "fp": "de5b59930a05"
-    },
-    "p_1_synthetic_media_trust#54|consistent": {
-      "verdict": "same",
-      "fp": "ab50355c4f68"
-    },
-    "p_1_synthetic_media_trust#54|weight": {
-      "verdict": "same",
-      "fp": "ab50355c4f68"
-    },
-    "p_1_synthetic_media_trust#55|arrangement": {
-      "verdict": "same",
-      "fp": "68cb377908b8"
     },
     "p_pre2_pond_comeback#4|student": {
       "verdict": "same",
@@ -3341,17 +2340,9 @@
       "note": "itself（それ自体）は self の形",
       "fp": "9a3c584033e7"
     },
-    "p_pre2_pond_comeback#8|destroy": {
-      "verdict": "same",
-      "fp": "fdced54e9e04"
-    },
     "p_pre2_pond_comeback#8|plant": {
       "verdict": "same",
       "fp": "fdced54e9e04"
-    },
-    "p_pre2_pond_comeback#9|natural": {
-      "verdict": "same",
-      "fp": "9e1ebb3be6c1"
     },
     "p_pre2_pond_comeback#10|single": {
       "verdict": "same",
@@ -3410,18 +2401,9 @@
       "verdict": "same",
       "fp": "4ba2d2929888"
     },
-    "p_pre2_morning_market#4|price": {
-      "verdict": "same",
-      "fp": "4ba2d2929888"
-    },
     "p_pre2_morning_market#7|therefore": {
       "verdict": "same",
       "fp": "fb9580e75317"
-    },
-    "p_pre2_morning_market#8|contact": {
-      "verdict": "pos",
-      "note": "名詞の contact（接触・やりとり）",
-      "fp": "d2cae9695239"
     },
     "p_pre2_morning_market#8|lower": {
       "verdict": "same",
@@ -3429,11 +2411,6 @@
     },
     "p_pre2_morning_market#9|visitor": {
       "verdict": "same",
-      "fp": "b0468c2f4b8b"
-    },
-    "p_pre2_morning_market#9|contact": {
-      "verdict": "pos",
-      "note": "名詞の contact（接触・やりとり）",
       "fp": "b0468c2f4b8b"
     },
     "p_pre2_morning_market#12|requirement": {
@@ -3480,41 +2457,17 @@
       "verdict": "same",
       "fp": "8276e533d9eb"
     },
-    "p_pre2_morning_market#26|meeting": {
-      "verdict": "same",
-      "fp": "8276e533d9eb"
-    },
     "p_2_injury_free_practice#0|member": {
       "verdict": "same",
       "fp": "8053ccddb29b"
-    },
-    "p_2_injury_free_practice#0|injured": {
-      "verdict": "same",
-      "fp": "8053ccddb29b"
-    },
-    "p_2_injury_free_practice#0|single": {
-      "verdict": "same",
-      "fp": "8053ccddb29b"
-    },
-    "p_2_injury_free_practice#1|case": {
-      "verdict": "same",
-      "fp": "8195565a43fe"
     },
     "p_2_injury_free_practice#3|member": {
       "verdict": "same",
       "fp": "d15ff782df50"
     },
-    "p_2_injury_free_practice#6|damage": {
-      "verdict": "same",
-      "fp": "f65ebcafb3f5"
-    },
     "p_2_injury_free_practice#6|sudden": {
       "verdict": "same",
       "fp": "f65ebcafb3f5"
-    },
-    "p_2_injury_free_practice#8|raise": {
-      "verdict": "same",
-      "fp": "f3537374768d"
     },
     "p_2_injury_free_practice#11|stress": {
       "verdict": "same",
@@ -3528,14 +2481,6 @@
       "verdict": "same",
       "fp": "bd702f053f63"
     },
-    "p_2_injury_free_practice#16|fixed": {
-      "verdict": "same",
-      "fp": "bd702f053f63"
-    },
-    "p_2_injury_free_practice#17|physical": {
-      "verdict": "same",
-      "fp": "41c15b8a5576"
-    },
     "p_2_injury_free_practice#20|separate": {
       "verdict": "same",
       "fp": "785be2e7a32b"
@@ -3545,10 +2490,6 @@
       "fp": "785be2e7a32b"
     },
     "p_2_injury_free_practice#22|pressure": {
-      "verdict": "same",
-      "fp": "7e6aaf88bb18"
-    },
-    "p_2_injury_free_practice#22|raise": {
       "verdict": "same",
       "fp": "7e6aaf88bb18"
     },
@@ -3564,21 +2505,9 @@
       "verdict": "same",
       "fp": "eed87a16b0cd"
     },
-    "p_2_injury_free_practice#27|improve": {
-      "verdict": "same",
-      "fp": "075e99cd55d5"
-    },
-    "p_2_injury_free_practice#27|although": {
-      "verdict": "same",
-      "fp": "075e99cd55d5"
-    },
     "p_2_injury_free_practice#29|leader": {
       "verdict": "same",
       "fp": "f59b1776ac38"
-    },
-    "p_2_injury_free_practice#32|damage": {
-      "verdict": "same",
-      "fp": "7b758a53c985"
     },
     "p_2_injury_free_practice#33|range": {
       "verdict": "same",
@@ -3588,23 +2517,11 @@
       "verdict": "same",
       "fp": "cb99bff93c27"
     },
-    "p_2_factory_museum#5|former": {
-      "verdict": "same",
-      "fp": "09b64d9e0d5f"
-    },
-    "p_2_factory_museum#5|delay": {
-      "verdict": "same",
-      "fp": "09b64d9e0d5f"
-    },
     "p_2_factory_museum#7|material": {
       "verdict": "same",
       "fp": "1d2dcb7225f1"
     },
     "p_2_factory_museum#7|process": {
-      "verdict": "same",
-      "fp": "1d2dcb7225f1"
-    },
-    "p_2_factory_museum#7|detail": {
       "verdict": "same",
       "fp": "1d2dcb7225f1"
     },
@@ -3628,17 +2545,9 @@
       "verdict": "same",
       "fp": "1eb116e97840"
     },
-    "p_2_factory_museum#18|produce": {
-      "verdict": "same",
-      "fp": "1eb116e97840"
-    },
     "p_2_factory_museum#18|revenue": {
       "verdict": "same",
       "fp": "1eb116e97840"
-    },
-    "p_2_factory_museum#26|former": {
-      "verdict": "same",
-      "fp": "fe196f3ea89c"
     },
     "p_2_factory_museum#28|ancestor": {
       "verdict": "same",
@@ -3651,10 +2560,6 @@
     "p_2_factory_museum#30|ordinary": {
       "verdict": "same",
       "fp": "7a4ad4023c70"
-    },
-    "p_2_factory_museum#33|public": {
-      "verdict": "same",
-      "fp": "ef3f30fc7ff5"
     },
     "p_pre2_school_radio#3|audience": {
       "verdict": "same",
@@ -3673,24 +2578,7 @@
       "verdict": "same",
       "fp": "45397894c1e7"
     },
-    "p_pre2_school_radio#15|reporter": {
-      "verdict": "same",
-      "fp": "23b78257f40e"
-    },
-    "p_pre2_school_radio#15|nurse": {
-      "verdict": "phrase",
-      "note": "school nurse（保健の先生）",
-      "fp": "23b78257f40e"
-    },
     "p_pre2_school_radio#20|official": {
-      "verdict": "same",
-      "fp": "2db82239b448"
-    },
-    "p_pre2_school_radio#20|disaster": {
-      "verdict": "same",
-      "fp": "2db82239b448"
-    },
-    "p_pre2_school_radio#20|practice": {
       "verdict": "same",
       "fp": "2db82239b448"
     },
@@ -3738,14 +2626,6 @@
       "verdict": "same",
       "fp": "c7d50ad230d9"
     },
-    "p_2_disaster_translators#6|polite": {
-      "verdict": "same",
-      "fp": "cd8e82140229"
-    },
-    "p_2_disaster_translators#6|invitation": {
-      "verdict": "same",
-      "fp": "cd8e82140229"
-    },
     "p_2_disaster_translators#8|warning": {
       "verdict": "same",
       "fp": "e4ceea5205ce"
@@ -3754,29 +2634,9 @@
       "verdict": "same",
       "fp": "fc3da9bc80fa"
     },
-    "p_2_disaster_translators#11|common": {
-      "verdict": "same",
-      "fp": "e1e97f6bbed0"
-    },
     "p_2_disaster_translators#11|notices": {
       "verdict": "same",
       "fp": "e1e97f6bbed0"
-    },
-    "p_2_disaster_translators#11|notice": {
-      "verdict": "same",
-      "fp": "e1e97f6bbed0"
-    },
-    "p_2_disaster_translators#12|notice": {
-      "verdict": "same",
-      "fp": "84599ec51216"
-    },
-    "p_2_disaster_translators#13|notice": {
-      "verdict": "same",
-      "fp": "1c48702dee85"
-    },
-    "p_2_disaster_translators#18|course": {
-      "verdict": "same",
-      "fp": "875bc8336cb2"
     },
     "p_2_disaster_translators#23|warning": {
       "verdict": "same",
@@ -3786,15 +2646,7 @@
       "verdict": "same",
       "fp": "2683fb6b469e"
     },
-    "p_2_disaster_translators#26|system": {
-      "verdict": "same",
-      "fp": "90c07aedc693"
-    },
     "p_2_disaster_translators#28|notices": {
-      "verdict": "same",
-      "fp": "1b1c9839d74f"
-    },
-    "p_2_disaster_translators#28|notice": {
       "verdict": "same",
       "fp": "1b1c9839d74f"
     },
@@ -3806,15 +2658,7 @@
       "verdict": "same",
       "fp": "0dda791e3ea5"
     },
-    "p_2_disaster_translators#34|power": {
-      "verdict": "same",
-      "fp": "694c61684d7d"
-    },
     "p_2_disaster_translators#36|network": {
-      "verdict": "same",
-      "fp": "0d20c6c5a2f7"
-    },
-    "p_2_disaster_translators#36|neighbor": {
       "verdict": "same",
       "fp": "0d20c6c5a2f7"
     },
@@ -4091,11 +2935,6 @@
     "p_ext_4000_generational_city#89|purchase": {
       "verdict": "same",
       "fp": "862962cc0893"
-    },
-    "p_1_collective_memory#43|deliberate": {
-      "fp": "2648e28adde7",
-      "verdict": "other",
-      "note": "動詞の deliberate＝ほかの意味「よく話し合って考える」"
     },
     "p_1_metric_fixation#34|deliberation": {
       "fp": "3eb0ead884ae",

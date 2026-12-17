@@ -3,7 +3,7 @@
 // （requests/2026-10-09-reading-prep-alignment.json）。
 //
 // 見るもの
-//   1. 準備に出る語（テーマ必須語彙・場面の束）が本文に出るか。重点語ケースの語は節の重点語ケースに出るか
+//   1. 準備に出る語（テーマ必須語彙）が本文に出るか。重点語ケースの語は節の重点語ケースに出るか
 //   2. 準備に出る語の、本文で使われる意味をカード（代表義・ほかの意味）で学べるか
 //      本文の和訳にカードの訳語が入っていれば通す。入っていない組は1組ずつ読んだ台帳で決める
 //   3. 本文を読むのに要る語（長文の級と同じか上の級の内容語）が、すべて準備に入っているか
@@ -25,7 +25,7 @@ import { splitMeanings } from '../../src/data/compact.js'
 import { PHRASES } from '../../src/data/phrases.js'
 import { READING_LEVELS } from '../../src/data/levels.js'
 import { readingApproachForPassage, READING_RULES_BY_ID } from '../../src/data/reading-rules.js'
-import { sceneBundlesForPassage, sceneWordForms } from '../../src/lib/sceneBundles.js'
+import { passageWordForms } from '../../src/lib/passageWordForms.js'
 import { readingPrepRulesForPassage, readerRuleCounts } from '../../src/lib/readingPrepRules.js'
 import { glossShownIn } from './example-learned-sense.mjs'
 
@@ -40,19 +40,17 @@ export const fingerprint = (text) => createHash('sha256').update(String(text)).d
 const WORD_TOKENS = /[A-Za-z]+(?:['’][A-Za-z]+)*/g
 const LEVEL_RANK = new Map(READING_LEVELS.map((level, index) => [level.id, index]))
 
-/** 準備に出る語（テーマ必須語彙・場面の束）の id。 */
+/** 準備に出る語（テーマ必須語彙）の id。場面の束は 2026-12-18 になくした（requests/2026-12-18-reading-key-points.json）。 */
 export function prepWordIds(passage) {
-  const ids = new Set(getReadingStudy(passage).words.map((word) => word.id))
-  for (const bundle of sceneBundlesForPassage(passage.id)) bundle.wordIds.forEach((id) => ids.add(id))
-  return ids
+  return new Set(getReadingStudy(passage).words.map((word) => word.id))
 }
 
-// 本文の語の形（原形・規則変化・不規則変化）→ 準備の語。場面の束と同じ照らし方（sceneWordForms）で、
+// 本文の語の形（原形・規則変化・不規則変化）→ 準備の語。passageWordForms で、
 // researchers を researcher の形として数える（本文のタップは語族の research を引く）。
 function prepWordsByForm(passage) {
   const byForm = new Map()
   for (const id of prepWordIds(passage)) {
-    for (const form of sceneWordForms(getWord(id))) {
+    for (const form of passageWordForms(getWord(id))) {
       if (!byForm.has(form)) byForm.set(form, new Set())
       byForm.get(form).add(id)
     }
@@ -70,7 +68,7 @@ export function prepWordsAppearGaps() {
     const tokens = new Set(passage.sentences.flatMap((sentence) => sentenceTokens(sentence.en)))
     for (const id of prepWordIds(passage)) {
       pairs += 1
-      const surface = [...sceneWordForms(getWord(id))].some((form) => tokens.has(form))
+      const surface = [...passageWordForms(getWord(id))].some((form) => tokens.has(form))
       if (!body.has(id) && !surface) gaps.push(`${passage.id}: ${id} が本文に出ない`)
     }
     const caseIds = new Set((passage.sections ?? []).flatMap((section) => section.targetVocabularyIds ?? []))

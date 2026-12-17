@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-17T15:35:50.212Z",
+  "auditedAt": "2026-12-17T21:55:01.417Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "98c0e011fcce2cec08a0fbf8758561f6ecfee5ebf23c651a03b2976b2755defe",
+    "sha256": "12c4cbc19c8f63a46ffec27b318338b720e7974c139710704ea8ab493025b2f9",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -499,6 +499,8 @@
       "tests/reading-instant-check.test.mjs",
       "tests/reading-interleaved-translation.test.mjs",
       "tests/reading-japanese-integrity.test.mjs",
+      "tests/reading-key-points-screen.test.mjs",
+      "tests/reading-key-points.test.mjs",
       "tests/reading-keypoints.test.mjs",
       "tests/reading-layered-views-swipe.test.mjs",
       "tests/reading-layered-views.test.mjs",
@@ -546,7 +548,6 @@
       "tests/rpg.test.mjs",
       "tests/rule-application.test.mjs",
       "tests/safe-area.test.mjs",
-      "tests/scene-bundles.test.mjs",
       "tests/school-life-visuals.test.mjs",
       "tests/science-question-answer-match.test.mjs",
       "tests/screen-return-place.test.mjs",

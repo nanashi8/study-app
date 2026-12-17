@@ -767,7 +767,7 @@ function notebookWithBooks(titles) {
 // その意味の窓をなくし、ExtendedReader.jsx が抜けて 37（requests/2026-12-07-reading-cases-and-guides.json）。自作カードの一覧のカードは CustomCardItems.jsx。
 const WORD_BOOK_FILES = [
   'components/CustomCardItems.jsx', 'components/GrammarReferenceParts.jsx', 'components/LayeredReadingText.jsx',
-  'components/SceneBundles.jsx', 'screens/CustomCardQuiz.jsx', 'screens/CustomCardStudy.jsx', 'screens/DictationPlay.jsx', 'screens/EtymologyQuiz.jsx',
+  'screens/CustomCardQuiz.jsx', 'screens/CustomCardStudy.jsx', 'screens/DictationPlay.jsx', 'screens/EtymologyQuiz.jsx',
   'screens/EtymologyStudy.jsx', 'screens/GrammarQuiz.jsx', 'screens/KanbunCatalog.jsx', 'screens/KanbunKundokuQuiz.jsx',
   'screens/KanbunQuiz.jsx', 'screens/KanbunStudy.jsx', 'screens/KotenCulture.jsx', 'screens/KotenCultureQuiz.jsx',
   'screens/KotenCultureStudy.jsx', 'screens/KotenGrammar.jsx', 'screens/KotenGrammarQuiz.jsx', 'screens/KotenGrammarStudy.jsx',
@@ -837,8 +837,9 @@ test('下部の単語帳：登録先を切り替え、単語帳の設定を開�
     modules.dock.closeWordBookSettings()
   }
 
-  // 単語帳ボタンのある全37ファイルが、押すと登録先へ入れる部品（useWordBookSlot か、それを使う WordBookToggle・WordBookButton）を使う。
-  assert.equal(WORD_BOOK_FILES.length, 37)
+  // 単語帳ボタンのある全36ファイルが、押すと登録先へ入れる部品（useWordBookSlot か、それを使う WordBookToggle・WordBookButton）を使う。
+  // 2026-12-18、場面の束の部品（components/SceneBundles.jsx）をなくして 37 から 36（requests/2026-12-18-reading-key-points.json）。
+  assert.equal(WORD_BOOK_FILES.length, 36)
   for (const file of WORD_BOOK_FILES) {
     const source = read(`src/${file}`)
     assert.match(source, /useWordBookSlot\(|<WordBookToggle\b|<WordBookButton\b/, file)
