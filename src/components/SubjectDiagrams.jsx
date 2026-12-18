@@ -243,7 +243,7 @@ function TimeZoneDiagram({ cities = [], base = { lon: 135, hour: 10, date: '1月
       {ticks.map((lon) => (
         <g key={lon}>
           <line x1={x(lon)} x2={x(lon)} y1={y - (lon % 45 === 0 ? 6 : 3.5)} y2={y + (lon % 45 === 0 ? 6 : 3.5)} stroke={INK} strokeWidth="1" />
-          {lon % 45 === 0 && (
+          {lon % 45 === 0 && (cities.some((city) => city.lon === lon) || !cities.some((city) => city.lon !== lon && Math.abs(x(city.lon) - x(lon)) < 30)) && (
             <Label x={x(lon)} y={y + 18} size={8.5} anchor="middle" color={MUTED}>{lon === 0 ? '0度' : lon === 180 ? '180度' : `${lon > 0 ? '東' : '西'}${Math.abs(lon)}`}</Label>
           )}
         </g>
@@ -263,6 +263,8 @@ function TimeZoneDiagram({ cities = [], base = { lon: 135, hour: 10, date: '1月
           <g key={city.name}>
             <line x1={cxp} x2={cxp} y1={top + 14} y2={y} stroke={BLUE} strokeWidth="1" strokeDasharray="2 2" />
             <circle cx={cxp} cy={y} r="3.6" fill={BLUE} stroke="#ffffff" strokeWidth="1" />
+            {/* 都市の経度は、45度ごとの目もりになくても数直線の下に書く（2026-12-18、ロサンゼルスの西経120度が読めなかった） */}
+            {city.lon % 45 !== 0 && <Label x={Math.max(16, cxp)} y={y + 18} size={8.5} weight="800" anchor="middle" color={BLUE}>{`${city.lon > 0 ? '東' : '西'}${Math.abs(city.lon)}`}</Label>}
             <Label x={clampX(cxp, city.name, 9.5)} y={top} size={9.5} weight="800" anchor="middle" color={BLUE}>{city.name}</Label>
             <Label x={clampX(cxp, second, 8.5)} y={top + 11} size={8.5} weight="700" anchor="middle">{second}</Label>
           </g>
@@ -284,7 +286,7 @@ function TerritoryDiagram() {
     { x: 262, label: '200海里（約370km）' },
   ]
   return (
-    <svg viewBox="0 0 300 240" className="h-auto w-full" role="img" aria-label="国の領域と排他的経済水域の断面図" data-subject-diagram="territory">
+    <svg viewBox="0 0 300 252" className="h-auto w-full" role="img" aria-label="国の領域と排他的経済水域の断面図" data-subject-diagram="territory">
       <rect x="4" y="30" width={110 - 4} height={sea - 30} fill="#fef3c7" opacity="0.8" />
       <Label x={40} y={52} size={10.5} weight="800" color="#92400e">領空</Label>
       <Label x={20} y={66} size={8.5} color="#92400e">（領土と領海の上空）</Label>
@@ -309,7 +311,10 @@ function TerritoryDiagram() {
         <g key={`d-${mark.label}`}>
           <line x1={coast} x2={mark.x} y1={sea + 82 + index * 15} y2={sea + 82 + index * 15} stroke={MUTED} strokeWidth="0.9" />
           <line x1={mark.x} x2={mark.x} y1={sea + 78 + index * 15} y2={sea + 86 + index * 15} stroke={MUTED} strokeWidth="0.9" />
-          <Label x={mark.x + 3} y={sea + 85 + index * 15} size={8.5} color={INK} anchor={mark.x > 200 ? 'end' : 'start'}>{mark.label}</Label>
+          {/* 右はしの目もり（200海里）は、右に書くと図からはみ出し、左に書くと寸法の線が文字の上を通るので、線の下に書く（2026-12-18） */}
+          {mark.x > 200
+            ? <Label x={mark.x} y={sea + 97 + index * 15} size={8.5} color={INK} anchor="end">{mark.label}</Label>
+            : <Label x={mark.x + 3} y={sea + 85 + index * 15} size={8.5} color={INK}>{mark.label}</Label>}
         </g>
       ))}
       <Label x={296} y={20} size={8.5} color={MUTED} anchor="end">※ 距離は実際の比ではない</Label>

@@ -288,6 +288,13 @@ function PitDwellingDiagram() {
 // 唐の都長安にならい、道路で碁盤の目のように区切った都。北の中央に平城宮、そこから南へ朱雀大路がのびる。
 // 東（右）が左京、西（左）が右京で、左京の北東に外京が張り出す。東大寺は外京の東、興福寺は外京の中にある。
 // 東市（左京八条）・西市（右京八条）、薬師寺（右京六条）・唐招提寺（右京五条）も、およその位置に示す。
+// 地名の下じき（白い札）。ます目の線や都の外わくが、名前と読みがなの上を通らないようにする（2026-12-18）。
+function Plate({ x, y, text, size = 9, anchor = 'start' }) {
+  const width = [...text].length * size + 6
+  const left = anchor === 'end' ? x - width + 3 : anchor === 'middle' ? x - width / 2 : x - 3
+  return <rect x={left} y={y - size * 1.75} width={width} height={size * 1.75 + 4} rx="3" fill="#ffffff" fillOpacity="0.94" />
+}
+
 function HeijokyoDiagram() {
   const x0 = 40
   const y0 = 34
@@ -317,16 +324,22 @@ function HeijokyoDiagram() {
       <Label x={gx(4) + 4} y={gy(6) + 4} size={9} weight="800" color={RED}>朱雀大路</Label>
       <Label x={gx(4)} y={gy(rows) + 13} size={9} weight="800" anchor="middle" color={RED}>羅城門</Label>
       {place(6, 7, '#0f766e')}
+      <Plate x={gx(7) + 2} y={gy(7) + 13} text="東市" size={9} anchor="start" />
       <Label x={gx(7) + 2} y={gy(7) + 13} size={9} weight="800" color="#0f766e">東市</Label>
       {place(1, 7, '#0f766e')}
+      <Plate x={gx(1) - 2} y={gy(7) + 13} text="西市" size={9} anchor="end" />
       <Label x={gx(1) - 2} y={gy(7) + 13} size={9} weight="800" anchor="end" color="#0f766e">西市</Label>
       {place(1, 4, '#b45309')}
+      <Plate x={gx(1) - 2} y={gy(4) + 13} text="唐招提寺" size={9} anchor="end" />
       <Label x={gx(1) - 2} y={gy(4) + 13} size={9} weight="800" anchor="end" color="#92400e">唐招提寺</Label>
       {place(1, 5, '#b45309')}
+      <Plate x={gx(1) - 2} y={gy(5) + 13} text="薬師寺" size={9} anchor="end" />
       <Label x={gx(1) - 2} y={gy(5) + 13} size={9} weight="800" anchor="end" color="#92400e">薬師寺</Label>
       {place(cols + 1, 2, '#b45309')}
+      <Plate x={gx(cols + 1) + cw / 2} y={gy(2) - 3} text="興福寺" size={9} anchor="middle" />
       <Label x={gx(cols + 1) + cw / 2} y={gy(2) - 3} size={9} weight="800" anchor="middle" color="#92400e">興福寺</Label>
       <rect x={gx(cols + extra) + 6} y={gy(0) + 6} width="22" height="22" fill="#b45309" />
+      <Plate x={gx(cols + extra) + 17} y={gy(2) + 4} text="東大寺" size={9} anchor="middle" />
       <Label x={gx(cols + extra) + 17} y={gy(2) + 4} size={9} weight="800" anchor="middle" color="#92400e">東大寺</Label>
       <Label x={gx(2)} y={gy(0) - 6} size={9.5} weight="800" anchor="middle">右京（西）</Label>
       <Label x={gx(6)} y={gy(0) - 6} size={9.5} weight="800" anchor="middle">左京（東）</Label>

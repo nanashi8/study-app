@@ -241,6 +241,32 @@ function SustainabilityBalanceDiagram() {
   )
 }
 
+// ── 大都市の内部構造（模式図）─────────────────────────────────────────────
+//   { name: 'cityStructure' }
+// 中心業務地区（都心）を中心に、外へ向かって商業地・工業地・住宅地（郊外）が広がる。郊外から都心へ通勤する。
+// （2026-12-18、箱が並ぶだけで、都心から外へ広がる位置の関係が読めなかった）
+function CityStructureDiagram() {
+  return (
+    <svg viewBox="0 0 300 236" className="h-auto w-full" role="img" aria-label="大都市の内部構造" data-subject-diagram="cityStructure">
+      <circle cx="150" cy="118" r="112" fill="#dbeafe" stroke="#60a5fa" />
+      <circle cx="150" cy="118" r="80" fill="#fef3c7" stroke="#f59e0b" />
+      <circle cx="150" cy="118" r="46" fill="#334155" />
+      <path d="M150,118 L232,62 A100,100 0 0,1 250,118 Z" fill="#e5e7eb" stroke="#94a3b8" opacity="0.95" />
+      <Halo x={150} y={113} u={1} size={10} weight="800" anchor="middle" color="#ffffff" haloColor="#334155">中心業務地区</Halo>
+      <Halo x={150} y={128} u={1} size={9} anchor="middle" color="#e2e8f0" haloColor="#334155">本社・銀行・官公庁</Halo>
+      <Label x={150} y={54} size={10} weight="800" anchor="middle" color="#92400e">商業地</Label>
+      <Label x={150} y={66} size={9} anchor="middle" color="#92400e">百貨店・専門店</Label>
+      <Label x={226} y={92} size={9.5} weight="800" anchor="middle" color="#334155">工業地</Label>
+      <Label x={224} y={105} size={9} anchor="middle" color="#334155">港や鉄道の近く</Label>
+      <Label x={150} y={24} size={10} weight="800" anchor="middle" color="#1d4ed8">住宅地・郊外</Label>
+      <Label x={62} y={204} size={9} weight="800" anchor="middle" color="#1d4ed8">ニュータウン</Label>
+      <path d="M70,190 C88,170 104,156 118,146" fill="none" stroke="#1d4ed8" strokeWidth="2" />
+      <path d="M118,146 l-9,1 l5,-8 z" fill="#1d4ed8" />
+      <Label x={84} y={164} size={9} weight="800" anchor="middle" color="#1d4ed8">通勤</Label>
+    </svg>
+  )
+}
+
 export const GEOGRAPHY_DIAGRAMS = Object.freeze({
   riverLandforms: RiverLandformsDiagram,
   pyramidTypes: PyramidTypesDiagram,
@@ -248,4 +274,5 @@ export const GEOGRAPHY_DIAGRAMS = Object.freeze({
   chartTypes: ChartTypesDiagram,
   compactCity: CompactCityDiagram,
   sustainabilityBalance: SustainabilityBalanceDiagram,
+  cityStructure: CityStructureDiagram,
 })

@@ -20,10 +20,10 @@ import { MATH_VISUAL_COLORS } from '../lib/mathVisualColors.js'
 //     angles?: [{ at: 'B', from: 'A', to: 'C', label?, r? }],
 //     rights?: [{ at: 'H', from: 'A', to: 'B' }],
 //     ticks?: [{ seg: ['A', 'B'], n: 1 }],      // 同じ長さの印
-//     texts?: [{ at: [x, y] | ['A', 'B'], text, dx?, dy? }], // ['A','B'] は線分の中点の外側
+//     texts?: [{ at: [x, y] | ['A', 'B'], text, dx?, dy?, size?, color?, anchor? }], // ['A','B'] は線分の中点の外側
 //     dots?: [[x, y], …],                      // 名前のない点（散布図など）
 //     paths?: [{ pts: ['A', [x, y], …], dash?, color? }],   // 折れ線（ばね・波の形など。点の名前か座標）
-//     arrows?: [{ from, to, label?, color?, dash? }],       // 矢印（力・速度・電流の向き。理科の sketch の図で使う）
+//     arrows?: [{ from, to, label?, color?, dash?, side?, labelAt?, gap?, anchor? }], // 矢印（力・速度・電流の向き。理科の sketch の図で使う）
 //   }
 const { ink: INK, muted: MUTED, grid: GRID } = MATH_VISUAL_COLORS
 const ACCENT = '#6d28d9'
@@ -192,7 +192,7 @@ export function MathExamFigure({ figure, className = '' }) {
     )
   }
 
-  const textAt = ({ at: where, text, dx = 0, dy = 0, size = 12 }, index) => {
+  const textAt = ({ at: where, text, dx = 0, dy = 0, size = 12, color = INK, anchor = 'middle' }, index) => {
     let x
     let y
     if (Array.isArray(where) && typeof where[0] !== 'number') {
@@ -210,7 +210,7 @@ export function MathExamFigure({ figure, className = '' }) {
     } else {
       ;[x, y] = toSvg(where)
     }
-    return <Label key={`text-${index}`} x={x + dx} y={y + dy} size={size} weight={700}>{text}</Label>
+    return <Label key={`text-${index}`} x={x + dx} y={y + dy} size={size} weight={700} fill={color} anchor={anchor}>{text}</Label>
   }
 
   const axes = figure.axes
@@ -365,8 +365,14 @@ export function MathExamFigure({ figure, className = '' }) {
             <path d={pathOf([[x1, y1], [x2 - ux * head * 0.8, y2 - uy * head * 0.8]])} stroke={color} strokeWidth={2.2} strokeLinecap="round" strokeDasharray={arrow.dash ? '5 4' : undefined} />
             <path d={`${pathOf([left, tip, right])} Z`} fill={color} stroke="none" />
             {arrow.label && (() => {
+              // labelAt（線の上の位置 0〜1、既定 0.5）と gap（線から離す長さ、既定 13）で、名前がほかの線や文字と重ならない所へ置く。
+              // anchor: 'start' | 'end' で、名前を線の横に寄せて書く（縦の矢印の右・左など）。
               const side = arrow.side ?? 1
-              return <Label x={(x1 + x2) / 2 - uy * 13 * side} y={(y1 + y2) / 2 + ux * 13 * side} size={12} fill={color}>{arrow.label}</Label>
+              const t = arrow.labelAt ?? 0.5
+              const gap = arrow.gap ?? 13
+              const lx = x1 + (x2 - x1) * t - uy * gap * side
+              const ly = y1 + (y2 - y1) * t + ux * gap * side
+              return <Label x={lx} y={ly} size={12} fill={color} anchor={arrow.anchor ?? 'middle'}>{arrow.label}</Label>
             })()}
           </g>
         )

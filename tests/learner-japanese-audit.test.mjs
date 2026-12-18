@@ -421,7 +421,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-18、英米の学校で教える読み方の道具の見出しと説明で 2 増えた（requests/2026-12-18-reading-terms-us-uk-review.json）。
   // 2026-12-18、現代文の読解の要点のページ・①準備・③構造・ルールの図・一覧のカードの2つのボタン・押した語の意味のカードの見出しと説明で 75 増えた
   // （中身の文は src/data/gendai のデータ。requests/2026-12-18-gendai-reading-structure.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2 + 75)
+  // 2026-12-18、社会・理科の分かりにくい図の書き直しで、図の部品に書いた名前（SDGs の17の目標の名前・ハザードマップの凡例・
+  // 三権分立など関係図の矢印の名前・都市の構造や水の電気分解のモデルの図の文字など）で 84 増えた（requests/2026-12-18-subject-figure-clarity.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2 + 75 + 84)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -517,7 +519,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-18、「講師：」「講師のひとこと：」の札を消して -2（requests/2026-12-18-remove-instructor-labels.json）。
   // 2026-12-18、英米の学校で教える読み方の道具の見出しと説明で +2（requests/2026-12-18-reading-terms-us-uk-review.json）。
   // 2026-12-18、現代文の読解の要点・①準備・③構造・ルールの図・一覧のカードの見出しと説明で +54（requests/2026-12-18-gendai-reading-structure.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54)
+  // 2026-12-18、社会・理科の分かりにくい図の書き直しで、図の部品に書いた名前（SDGs の目標の名前・凡例・関係図の矢印の名前など）で +69
+  // （requests/2026-12-18-subject-figure-clarity.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54 + 69)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -680,7 +684,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-18、現代文の論理の印と構造の台帳 src/data/gendai/logic-figures.js・ルールの図 rule-figures.js・読む前に決めることと要旨 key-points.js、
     // 組み立て src/lib/gendaiLogic.js、部品 src/components/GendaiReadingParts.jsx・GendaiFigureMarks.jsx、要点の画面 src/screens/GendaiKeyPoints.jsx で +7
     // （requests/2026-12-18-gendai-reading-structure.json）。
-    + 7)
+    + 7
+    // 2026-12-18、分かりにくい図の書き直しの表 src/data/subjects/figureClarityFixTable.js と当てる部品 figureClarityFixes.js で +2
+    // （requests/2026-12-18-subject-figure-clarity.json）。
+    + 2)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -941,7 +948,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 読み方の型・画面の見出しと説明で +1712（requests/2026-12-18-gendai-reading-structure.json）。
     + 1712
     // 2026-12-18、現代文の札を4文字以内にするため、印の語句を5か所外し・移して -4（requests/2026-12-18-gendai-badge-max-4.json）。
-    - 4)
+    - 4
+    // 2026-12-18、分かりにくい図の書き直し（図ごとの直しの表 figureClarityFixTable.js の地名・凡例・矢印の名前・注記と、
+    // 理由のコメント、図の部品に書いた名前・説明）で +712（requests/2026-12-18-subject-figure-clarity.json）。
+    + 712)
   assert.equal(result.issues.length, 0)
 })
 

@@ -160,13 +160,14 @@ function VolcanoLifeDiagram() {
 // 上：1つの地震でも、ゆれの大きさ（震度）は場所ごとにちがい、ふつう震央から遠いほど小さくなる（例）。マグニチュードは1つの地震に1つの値。
 // 下：マグニチュードが1大きいとエネルギーは約32倍、2大きいと約1000倍。小さな正方形1つが、もとの地震のエネルギー。
 function QuakeScaleDiagram() {
-  const cx = 84
-  const cy = 76
+  // 輪を大きくして、震度の数字が輪の帯の中に1つずつ入るようにする（2026-12-18、数字が輪の上に詰まって重なっていた）
+  const cx = 96
+  const cy = 72
   const rings = [
-    { rx: 70, ry: 45, fill: '#fef9c3' },
-    { rx: 56, ry: 36, fill: '#fde68a' },
-    { rx: 40, ry: 26, fill: '#fdba74' },
-    { rx: 22, ry: 15, fill: '#f87171' },
+    { rx: 90, ry: 50, fill: '#fef9c3' },
+    { rx: 70, ry: 40, fill: '#fde68a' },
+    { rx: 48, ry: 29, fill: '#fdba74' },
+    { rx: 25, ry: 19, fill: '#f87171' },
   ]
   const unit = 3
   const grid = (x, y, cols, rows) => {
@@ -186,16 +187,17 @@ function QuakeScaleDiagram() {
       {rings.map((ring) => <ellipse key={ring.rx} cx={cx} cy={cy} rx={ring.rx} ry={ring.ry} fill={ring.fill} stroke="#ffffff" />)}
       <path d={`M${cx - 4},${cy - 4} L${cx + 4},${cy + 4} M${cx + 4},${cy - 4} L${cx - 4},${cy + 4}`} stroke={INK} strokeWidth="2" />
       <Callout from={[cx - 3, cy - 3]} to={[34, 30]} text="震央" size={9} />
-      <T x={cx} y={cy + 13} size={9} weight="800" anchor="middle">6弱</T>
-      {[['5強', 31], ['5弱', 48], ['4', 63], ['3', 78]].map(([text, dx]) => (
+      <T x={cx} y={cy + 15} size={9} weight="800" anchor="middle">6弱</T>
+      {[['5強', 37], ['5弱', 59], ['4', 80], ['3', 97]].map(([text, dx]) => (
         <T key={text} x={cx + dx} y={cy + 4} size={9} weight="800" anchor="middle">{text}</T>
       ))}
-      <T x={172} y={42} size={10} weight="800">マグニチュード</T>
-      <T x={172} y={66} size={18} weight="800" color={RED}>M7.0</T>
-      <T x={172} y={82} size={8.5}>1つの地震に1つの値</T>
-      <T x={172} y={100} size={8.5}>震央から遠いほど、</T>
-      <T x={172} y={112} size={8.5}>震度は小さくなる</T>
-      <line x1="4" y1="126" x2="296" y2="126" stroke="#cbd5e1" />
+      <T x={200} y={42} size={10} weight="800">マグニチュード</T>
+      <T x={200} y={66} size={18} weight="800" color={RED}>M7.0</T>
+      <T x={200} y={82} size={8.5}>1つの地震に</T>
+      <T x={200} y={93} size={8.5}>1つの値</T>
+      <T x={200} y={108} size={8.5}>震央から遠いほど、</T>
+      <T x={200} y={119} size={8.5}>震度は小さくなる</T>
+      <line x1="4" y1="128" x2="296" y2="128" stroke="#cbd5e1" />
       <T x={6} y={142} size={9.5} weight="800">マグニチュードとエネルギーの大きさ</T>
       {grid(8, 154, 32, 32)}
       <rect x={120} y={190} width={unit} height={unit} fill="#b91c1c" />
@@ -406,34 +408,41 @@ function HabitablePlanetsDiagram() {
 }
 
 // ── SDGsの17の目標と理科 ─────────────────────────────────────────────────────
-//   { name: 'sdgsGrid', highlight: { 6: '水', … } }
+//   { name: 'sdgsGrid', highlight: { 6: '水', … }, highlightLabel? }（highlight の目標の箱に色を付ける。名前はどの箱にも書く）
 // 17の目標を番号で並べ、highlight の目標に色をつけて、その内容を短く書く。
-function SdgsGridDiagram({ highlight = {} }) {
-  const w = 44
-  const h = 52
-  const gap = 4
+// 17の目標は、どれも番号と短い名前を書く（2026-12-18、番号の箱だけで、何の目標か図から読めなかった）。
+const SDG_NAMES = Object.freeze(['貧困を\nなくす', '飢餓を\nゼロに', '健康と\n福祉', '質の高い\n教育', 'ジェンダー\n平等', '安全な水\nとトイレ', 'エネル\nギー', '働きがい\n経済成長', '産業と\n技術革新', '不平等を\nなくす', 'まち\nづくり', 'つくる\nつかう', '気候\n変動', '海の\n豊かさ', '陸の\n豊かさ', '平和と\n公正', 'パートナー\nシップ'])
+
+function SdgsGridDiagram({ highlight = {}, highlightLabel = '理科の学習とつながりが深い目標（表の6つ）' }) {
+  // 1行に5つ。375px の画面で名前の文字が8px以上になる大きさ（2026-12-18、1行6つでは7px だった）。
+  const w = 55
+  const h = 54
+  const gap = 3
+  const marked = Object.keys(highlight).length > 0
   return (
-    <svg viewBox="0 0 300 200" className="h-auto w-full" role="img" aria-label="SDGsの17の目標" data-subject-diagram="sdgsGrid">
+    <svg viewBox={`0 0 300 ${marked ? 248 : 230}`} className="h-auto w-full" role="img" aria-label="SDGsの17の目標" data-subject-diagram="sdgsGrid">
       {Array.from({ length: 17 }, (_, i) => {
         const n = i + 1
-        const col = i % 6
-        const row = Math.floor(i / 6)
-        const x = 8 + col * (w + gap)
+        const col = i % 5
+        const row = Math.floor(i / 5)
+        const x = 6 + col * (w + gap)
         const y = 6 + row * (h + gap)
-        const text = highlight[n]
+        const on = Boolean(highlight[n])
+        const fill = marked ? (on ? '#ccfbf1' : '#f8fafc') : '#eff6ff'
+        const ink = marked ? (on ? '#134e4a' : '#475569') : '#1e3a8a'
         return (
           <g key={n}>
-            <rect x={x} y={y} width={w} height={h} rx="6" fill={text ? '#ccfbf1' : '#f1f5f9'} stroke={text ? '#0f766e' : '#cbd5e1'} strokeWidth={text ? 1.6 : 1} />
-            <text x={x + w / 2} y={y + 18} fontSize="13" fontWeight="800" textAnchor="middle" fill={text ? '#134e4a' : '#94a3b8'}>{n}</text>
-            {text && <T x={x + w / 2} y={y + 33} size={8.5} weight="800" anchor="middle" color="#134e4a" halo="#ccfbf1" gap={10.5}>{text}</T>}
+            <rect x={x} y={y} width={w} height={h} rx="6" fill={fill} stroke={marked ? (on ? '#0f766e' : '#cbd5e1') : '#93c5fd'} strokeWidth={on ? 1.6 : 1} />
+            <text x={x + w / 2} y={y + 14} fontSize="11.5" fontWeight="800" textAnchor="middle" fill={ink}>{n}</text>
+            <T x={x + w / 2} y={y + 29} size={9} weight="800" anchor="middle" color={ink} halo={fill} gap={10.5}>{SDG_NAMES[i]}</T>
           </g>
         )
       })}
       {/* 色をつけた目標があるときだけ、色の説明を出す（2026-12-09、色のない公民の図にも説明が出ていた）。 */}
-      {Object.keys(highlight).length > 0 && (
+      {marked && (
         <g>
-          <rect x="8" y="182" width="12" height="10" rx="2" fill="#ccfbf1" stroke="#0f766e" />
-          <T x={24} y={191} size={8.5}>理科の学習とつながりが深い目標（表の6つ）</T>
+          <rect x="6" y="232" width="12" height="10" rx="2" fill="#ccfbf1" stroke="#0f766e" />
+          <T x={22} y={241} size={9}>{highlightLabel}</T>
         </g>
       )}
     </svg>

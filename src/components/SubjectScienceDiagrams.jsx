@@ -1886,8 +1886,9 @@ function PressureSystemsDiagram({ view = 'top' }) {
       {/* 等圧線 → 風の矢印 → 気圧の数字の順にかき、矢印が数字にかからないようにする。 */}
       {high.map(([r]) => <circle key={`h${r}`} cx="76" cy="92" r={r} fill="none" stroke={LINE} strokeWidth="1" />)}
       {low.map(([r]) => <circle key={`l${r}`} cx="224" cy="92" r={r} fill="none" stroke={LINE} strokeWidth="1" />)}
-      {[0, 1, 2, 3].map((k) => <g key={`hf${k}`}>{flow(spiral(76, 92, 14, 58, (k * Math.PI) / 2 + 0.3, 0.9), '#2563eb')}</g>)}
-      {[0, 1, 2, 3].map((k) => <g key={`lf${k}`}>{flow(spiral(224, 92, 62, 14, (k * Math.PI) / 2 + 0.3, -0.9), '#dc2626')}</g>)}
+      {/* 風の矢印は、上（気圧の数字を書く所）をあけて3本にする（2026-12-18、矢印が数字に重なって読めなかった）。 */}
+      {[0, 1, 2].map((k) => <g key={`hf${k}`}>{flow(spiral(76, 92, 14, 58, 5.7 + k * 1.8, 0.9), '#2563eb')}</g>)}
+      {[0, 1, 2].map((k) => <g key={`lf${k}`}>{flow(spiral(224, 92, 62, 14, 6.4 + k * 1.75, -0.7), '#dc2626')}</g>)}
       {high.map(([r, text]) => <Label key={text} x={76} y={92 - r + 4} anchor="middle" size={8.5} color={LINE}>{text}</Label>)}
       {low.map(([r, text]) => <Label key={text} x={224} y={92 - r + 4} anchor="middle" size={8.5} color={LINE}>{text}</Label>)}
       <Label x={76} y={96} anchor="middle" size={12} weight="800" color="#1d4ed8">高</Label>
@@ -2540,7 +2541,7 @@ function SeriesParallelDiagram({ show }) {
 function MeterConnectionDiagram() {
   const wire = { fill: 'none', stroke: INK, strokeWidth: 1.4 }
   return (
-    <svg viewBox="0 0 300 172" className="h-auto w-full" role="img" aria-label="電流計と電圧計のつなぎ方" data-subject-diagram="meterConnection">
+    <svg viewBox="0 0 300 182" className="h-auto w-full" role="img" aria-label="電流計と電圧計のつなぎ方" data-subject-diagram="meterConnection">
       <rect x="40" y="80" width="200" height="60" {...wire} />
       <path d="M110,80 L110,40 L128,40 M152,40 L170,40 L170,80" {...wire} />
       <circle cx="110" cy="80" r="2.6" fill={INK} />
@@ -2553,7 +2554,10 @@ function MeterConnectionDiagram() {
       <Label x={126} y={160} anchor="middle" size={8.5} color="#b91c1c">＋</Label>
       <Label x={154} y={160} anchor="middle" size={8.5} color="#1d4ed8">－</Label>
       <Label x={176} y={36} size={9} weight="800" color="#1d4ed8">電圧計（並列につなぐ）</Label>
-      <Label x={224} y={116} anchor="end" size={9} weight="800" color="#b91c1c">電流計（直列につなぐ）</Label>
+      {/* 電流計の名前は、記号Ⓐのすぐ下に書き、線で結ぶ（2026-12-18、抵抗器のすぐ下にあり、どれが電流計か読みにくかった） */}
+      <line x1="246" y1="122" x2="262" y2="150" stroke="#b91c1c" strokeWidth="0.9" />
+      <Label x={296} y={162} anchor="end" size={9} weight="800" color="#b91c1c">電流計</Label>
+      <Label x={296} y={175} anchor="end" size={8.5} weight="800" color="#b91c1c">（直列につなぐ）</Label>
       <Label x={140} y={102} anchor="middle" size={8.5} color={LINE}>抵抗器</Label>
     </svg>
   )
@@ -3282,7 +3286,9 @@ function HomologousLimbsDiagram() {
   const HAND = '#ca8a04'
   const bone = (x1, y1, x2, y2, color, w = 5) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={w} strokeLinecap="round" />
   return (
-    <svg viewBox="0 0 300 206" className="h-auto w-full" role="img" aria-label="相同器官" data-subject-diagram="homologousLimbs">
+    <svg viewBox="0 0 300 236" className="h-auto w-full" role="img" aria-label="相同器官" data-subject-diagram="homologousLimbs">
+      {/* 体の外形（うすい色）をかき、骨の並び方と、はたらき（つかむ・水をかく・飛ぶ）を比べられるようにする（2026-12-18、骨の棒と線だけで形が見分けにくかった） */}
+      <path d="M40,30 Q36,60 36,86 Q34,110 34,132 Q24,146 26,170 Q30,182 50,182 Q70,182 74,170 Q76,146 66,132 Q66,110 64,86 Q64,60 60,30 Z" fill="#fde7d6" stroke="#d6a585" strokeWidth="0.9" />
       {[[UPPER, '上腕の骨', 20], [FORE, '前腕の骨', 116], [HAND, '手の骨', 212]].map(([color, name, x]) => (
         <g key={name}>
           <line x1={x} y1="12" x2={x + 16} y2="12" stroke={color} strokeWidth="5" strokeLinecap="round" />
@@ -3305,10 +3311,17 @@ function HomologousLimbsDiagram() {
       {bone(226, 40, 238, 74, UPPER, 6)}
       {bone(240, 80, 264, 122, FORE, 4)}
       {[[294, 170], [282, 178], [266, 184], [250, 178]].map(([x, y]) => <g key={x}>{bone(268, 126, x, y, HAND, 2.2)}</g>)}
+      {bone(264, 122, 272, 112, HAND, 2.2)}
+      <Label x={276} y={110} size={9} color={LINE}>親指</Label>
 
       <Label x={50} y={200} anchor="middle" size={9} weight="800">ヒトの腕</Label>
       <Label x={150} y={200} anchor="middle" size={9} weight="800">クジラの胸びれ</Label>
       <Label x={256} y={200} anchor="middle" size={9} weight="800">コウモリの翼</Label>
+      <Label x={50} y={214} anchor="middle" size={9} color={LINE}>物をつかむ</Label>
+      <Label x={150} y={214} anchor="middle" size={9} color={LINE}>水をかく</Label>
+      <Label x={256} y={214} anchor="middle" size={9} color={LINE}>空を飛ぶ</Label>
+      {/* 375px の画面で8px以上になる大きさ。3つとも指が5本であることは1行にまとめる（2026-12-18） */}
+      <Label x={150} y={230} anchor="middle" size={9} weight="700">どれも指は5本で、骨の並び方が同じ</Label>
     </svg>
   )
 }
@@ -4681,9 +4694,9 @@ function SatoyamaDiagram() {
 //   { name: 'hazardMap' }
 // 川の近くの低い土地ほど、洪水のときの浸水が深いと予想される（色がこいほど深い）。
 // 山ぎわは土砂災害の危険がある。避難場所は、浸水の心配が少ない高い所にある。
-function HazardMapDiagram() {
+function HazardMapDiagram({ route = false }) {
   return (
-    <svg viewBox="0 0 300 222" className="h-auto w-full" role="img" aria-label="ハザードマップの例" data-subject-diagram="hazardMap">
+    <svg viewBox="0 0 300 236" className="h-auto w-full" role="img" aria-label="ハザードマップの例" data-subject-diagram="hazardMap">
       <rect x="0" y="0" width="300" height="176" fill="#fef08a" />
       <path d="M40,0 L150,0 C152,24 168,48 196,66 C226,86 262,104 300,114 L300,176 L204,176 C178,154 150,140 122,128 C94,114 68,94 56,64 C48,44 42,22 40,0 Z" fill="#fda4af" />
       <path d="M72,0 L122,0 C126,26 140,50 166,70 C198,94 250,116 300,124 L300,158 C262,156 222,144 188,126 C150,108 114,90 94,62 C84,44 76,22 72,0 Z" fill="#e879f9" />
@@ -4696,6 +4709,18 @@ function HazardMapDiagram() {
       <path d="M96,0 C102,38 120,68 152,90 C188,114 240,132 300,140" fill="none" stroke="#2563eb" strokeWidth="8" />
       <path d="M24,166 L64,150 L152,90 L206,40 L236,32" fill="none" stroke="#64748b" strokeWidth="2.4" />
       <rect x="0" y="0" width="300" height="176" fill="none" stroke="#cbd5e1" strokeWidth="1" />
+      {/* 町の家（川の近くの低い土地）と、高台の避難場所へにげる道すじ（2026-12-18、家や町がなく、灰色の線にも説明がなく、どこが危ないか・どう逃げるかが読めなかった） */}
+      {[[116, 112], [130, 120], [144, 126], [158, 134], [122, 134], [172, 140], [138, 142]].map(([x, y]) => (
+        <path key={`h-${x}`} d={`M${x - 5},${y} L${x},${y - 5} L${x + 5},${y} L${x + 5},${y + 5} L${x - 5},${y + 5} Z`} fill="#ffffff" stroke="#334155" strokeWidth="0.9" />
+      ))}
+      {/* 避難の道すじは学ぶ要点の図（route: true）だけに描く。問題の図では答え（どこへ逃げるか）になるので描かない */}
+      {route && (
+        <g>
+          <path d="M112,124 C96,132 78,138 54,148" fill="none" stroke="#16a34a" strokeWidth="2.2" strokeDasharray="5 3" />
+          <path d="M50,150 L59,150 L55.4,142.8 Z" fill="#16a34a" />
+          <Label x={84} y={128} size={8.5} weight="800" color="#15803d" anchor="middle">にげる</Label>
+        </g>
+      )}
       {[[256, 30], [36, 154]].map(([x, y]) => (
         <g key={x}>
           <rect x={x - 8} y={y - 8} width="16" height="16" rx="3" fill="#16a34a" />
@@ -4716,6 +4741,14 @@ function HazardMapDiagram() {
       <text x={24} y={210} fontSize="8.5" fontWeight="700" fill={INK}>土砂災害の危険がある所</text>
       <rect x="150" y="202" width="12" height="10" rx="2" fill="#16a34a" />
       <text x={166} y={210} fontSize="8.5" fontWeight="700" fill={INK}>避難場所</text>
+      {route && <path d="M220,207 L232,207" stroke="#16a34a" strokeWidth="2.2" strokeDasharray="4 2" />}
+      {route && <text x={236} y={210} fontSize="8.5" fontWeight="700" fill={INK}>避難の道すじ</text>}
+      <path d="M8,225 L20,225" stroke="#64748b" strokeWidth="2.4" />
+      <text x={24} y={228} fontSize="8.5" fontWeight="700" fill={INK}>道路</text>
+      <path d="M60,225 L72,225" stroke="#a8a29e" strokeWidth="0.8" />
+      <text x={76} y={228} fontSize="8.5" fontWeight="700" fill={INK}>等高線（土地の高さ）</text>
+      <path d="M166,220 L171,215 L176,220 L176,225 L166,225 Z" fill="#ffffff" stroke="#334155" strokeWidth="0.9" />
+      <text x={180} y={228} fontSize="8.5" fontWeight="700" fill={INK}>家</text>
     </svg>
   )
 }

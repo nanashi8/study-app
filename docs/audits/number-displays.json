@@ -52,8 +52,8 @@
   "result": 153,
   "selection": 44,
   "list-count": 51,
-  "figure": 161,
-  "not-shown": 54
+  "figure": 167,
+  "not-shown": 56
  },
  "sites": [
   {
@@ -2529,7 +2529,7 @@
   {
    "id": "0cc4c61602b2",
    "file": "src/components/SubjectCivicsDiagrams.jsx",
-   "line": 14,
+   "line": 15,
    "kind": "figure",
    "verdict": "ok",
    "text": "{sub && <text x={x} y={y + 13} textAnchor=\"middle\" fontSize=\"9.5\" fontWeight=\"700\" fill={dark ? '#e2e8f0' : '#92400e'}>{sub}</text>}"
@@ -2583,6 +2583,14 @@
    "text": "const common = { x, y, fontSize: size, fontWeight: weight, textAnchor: anchor }"
   },
   {
+   "id": "0b97d5284118",
+   "file": "src/components/SubjectDiagrams.jsx",
+   "line": 267,
+   "kind": "figure",
+   "verdict": "ok",
+   "text": "{city.lon % 45 !== 0 && <Label x={Math.max(16, cxp)} y={y + 18} size={8.5} weight=\"800\" anchor=\"middle\" color={BLUE}>{`${city.lon > 0 ? '東' : '西'}${Math.abs(city.lon)}`}</Label>}"
+  },
+  {
    "id": "f36a90fa8949",
    "file": "src/components/SubjectEarthDiagrams.jsx",
    "line": 109,
@@ -2593,31 +2601,39 @@
   {
    "id": "06d9bbd59264",
    "file": "src/components/SubjectEarthDiagrams.jsx",
-   "line": 224,
+   "line": 226,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "return <path d={`M${points.join(' L')} Z`} fill={RED} stroke=\"#7f1d1d\" strokeWidth=\"0.8\" />"
   },
   {
-   "id": "940e065b2e24",
+   "id": "ca1b93ad06c3",
    "file": "src/components/SubjectEarthDiagrams.jsx",
-   "line": 427,
+   "line": 435,
    "kind": "figure",
    "verdict": "ok",
-   "text": "<text x={x + w / 2} y={y + 18} fontSize=\"13\" fontWeight=\"800\" textAnchor=\"middle\" fill={text ? '#134e4a' : '#94a3b8'}>{n}</text>"
+   "text": "<text x={x + w / 2} y={y + 14} fontSize=\"11.5\" fontWeight=\"800\" textAnchor=\"middle\" fill={ink}>{n}</text>"
   },
   {
    "id": "0781572f1672",
    "file": "src/components/SubjectFigure.jsx",
-   "line": 62,
+   "line": 68,
    "kind": "figure",
    "verdict": "ok",
    "text": "<span className=\"mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-extrabold text-white\">{index + 1}</span>"
   },
   {
+   "id": "e7cc45ada846",
+   "file": "src/components/SubjectFigure.jsx",
+   "line": 86,
+   "kind": "figure",
+   "verdict": "ok",
+   "text": "? { ...source, vertical: false, columns: [source.columns[0], ...source.rows.map((row) => row[0])], rows: source.columns.slice(1).map((head, index) => [head, ...source.rows.map((row) => row[index + 1])]) }"
+  },
+  {
    "id": "120ea60dc505",
    "file": "src/components/SubjectFigure.jsx",
-   "line": 108,
+   "line": 119,
    "kind": "figure",
    "verdict": "ok",
    "text": "<th key={column} scope=\"col\" className={`border border-slate-300 bg-slate-100 px-2 py-1.5 font-extrabold ${(columnIndex === 0 && shortHeads && [...String(column)].length <= 7) || [...String(column)].length <= 3 ? 'whites"
@@ -2625,31 +2641,71 @@
   {
    "id": "7f6c6eb1337c",
    "file": "src/components/SubjectFigure.jsx",
-   "line": 118,
+   "line": 129,
    "kind": "figure",
    "verdict": "ok",
    "text": ": <td key={cellIndex} className={`border border-slate-300 px-2 py-1.5 leading-relaxed ${[...String(cell)].length <= 3 ? 'whitespace-nowrap' : ''} ${highlight.has(rowIndex) ? 'bg-amber-50' : 'bg-white'}`}><SubjectText>{ce"
   },
   {
-   "id": "6785dd455a62",
+   "id": "7fc37ec0a45f",
    "file": "src/components/SubjectFigure.jsx",
-   "line": 145,
+   "line": 155,
    "kind": "figure",
    "verdict": "ok",
-   "text": "<text x={labelWidth + w + 4} y={y + 15} fontSize=\"10.5\" fontWeight=\"700\" fill={INK}>{`${value.toLocaleString('ja-JP', figure.digits === undefined ? undefined : { minimumFractionDigits: figure.digits, maximumFractionDigit"
+   "text": "const valueText = (value) => `${value.toLocaleString('ja-JP', figure.digits === undefined ? undefined : { minimumFractionDigits: figure.digits, maximumFractionDigits: figure.digits })}${figure.unit ?? ''}`"
   },
   {
-   "id": "fa861314201d",
+   "id": "d176f1dc5501",
    "file": "src/components/SubjectFigure.jsx",
-   "line": 217,
+   "line": 212,
    "kind": "not-shown",
    "verdict": "ok",
-   "text": "{series.points.map(([x, y]) => <circle key={`${x}-${y}`} cx={sx(x)} cy={sy(y)} r=\"2.8\" fill={color} />)}"
+   "text": "if (points.length < 3) return `M${points.map(([x, y]) => `${x},${y}`).join(' L')}`"
+  },
+  {
+   "id": "3aa0c31c2fda",
+   "file": "src/components/SubjectFigure.jsx",
+   "line": 253,
+   "kind": "figure",
+   "verdict": "ok",
+   "text": "d += ` C${x0 + h},${y0 + m[i] * h} ${x1 - h},${y1 - m[i + 1] * h} ${x1},${y1}`"
+  },
+  {
+   "id": "f3cade3ab9fa",
+   "file": "src/components/SubjectFigure.jsx",
+   "line": 308,
+   "kind": "figure",
+   "verdict": "ok",
+   "text": "{y2Axis.ticks.map((y) => <text key={y} x={width - right + 4} y={y2Axis.at(y) + 3.5} fontSize=\"10\" fill={rightSeries[0]?.color ?? SERIES_COLORS[1]}>{y}</text>)}"
+  },
+  {
+   "id": "de6b27952ff9",
+   "file": "src/components/SubjectFigure.jsx",
+   "line": 338,
+   "kind": "figure",
+   "verdict": "ok",
+   "text": "<text x={x} y={y - 5} textAnchor=\"middle\" fontSize=\"10\" fontWeight=\"800\" fill={color} stroke=\"#ffffff\" strokeWidth=\"2.5\" paintOrder=\"stroke\">{series.points[at][1]}</text>"
+  },
+  {
+   "id": "3ec5231af79c",
+   "file": "src/components/SubjectFigure.jsx",
+   "line": 347,
+   "kind": "not-shown",
+   "verdict": "ok",
+   "text": "<path d={`${d} L${screen.at(-1)[0]},${syS(Math.max(yMin, 0))} L${screen[0][0]},${syS(Math.max(yMin, 0))} Z`} fill={color} fillOpacity=\"0.18\" stroke=\"none\" data-lines-area />"
+  },
+  {
+   "id": "c3ae51959bd4",
+   "file": "src/components/SubjectFigure.jsx",
+   "line": 350,
+   "kind": "not-shown",
+   "verdict": "ok",
+   "text": "{(seriesDots(series) || series.line === false) && series.points.map(([x, y]) => <circle key={`${x}-${y}`} cx={sx(x)} cy={syS(y)} r={series.line === false ? 4 : 2.8} fill={color} />)}"
   },
   {
    "id": "a444dac1b24a",
    "file": "src/components/SubjectFigure.jsx",
-   "line": 243,
+   "line": 380,
    "kind": "figure",
    "verdict": "ok",
    "text": "<span className=\"mt-px flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-slate-700 text-[10px] text-white\">{index + 1}</span>"
@@ -2729,7 +2785,7 @@
   {
    "id": "54d43d48cab7",
    "file": "src/components/SubjectHistoryDiagrams.jsx",
-   "line": 310,
+   "line": 317,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "{Array.from({ length: cols - 1 }, (_, i) => <line key={`v${i}`} x1={gx(i + 1)} x2={gx(i + 1)} y1={gy(0)} y2={gy(rows)} stroke=\"#cbd5e1\" strokeWidth=\"0.8\" />)}"
@@ -2737,7 +2793,7 @@
   {
    "id": "08d8b8c04d33",
    "file": "src/components/SubjectHistoryDiagrams.jsx",
-   "line": 311,
+   "line": 318,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "{Array.from({ length: rows - 1 }, (_, i) => <line key={`h${i}`} x1={gx(0)} x2={gx(cols)} y1={gy(i + 1)} y2={gy(i + 1)} stroke=\"#cbd5e1\" strokeWidth=\"0.8\" />)}"
@@ -2745,7 +2801,7 @@
   {
    "id": "41619a9b2941",
    "file": "src/components/SubjectHistoryDiagrams.jsx",
-   "line": 312,
+   "line": 319,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "{Array.from({ length: extra - 1 }, (_, i) => <line key={`ev${i}`} x1={gx(cols + i + 1)} x2={gx(cols + i + 1)} y1={gy(0)} y2={gy(extraRows)} stroke=\"#e7d68a\" strokeWidth=\"0.8\" />)}"
@@ -2753,7 +2809,7 @@
   {
    "id": "01d5049a5f23",
    "file": "src/components/SubjectHistoryDiagrams.jsx",
-   "line": 313,
+   "line": 320,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "{Array.from({ length: extraRows - 1 }, (_, i) => <line key={`eh${i}`} x1={gx(cols)} x2={gx(cols + extra)} y1={gy(i + 1)} y2={gy(i + 1)} stroke=\"#e7d68a\" strokeWidth=\"0.8\" />)}"
@@ -2761,7 +2817,7 @@
   {
    "id": "9314b81652c7",
    "file": "src/components/SubjectMapFigures.jsx",
-   "line": 234,
+   "line": 285,
    "kind": "figure",
    "verdict": "ok",
    "text": "{textAt && <Halo x={textX} y={textAt[1]} u={u} size={arrow.textSize ?? 10} weight=\"800\" color={arrow.textColor ?? color}>{arrow.text}</Halo>}"
@@ -2769,7 +2825,7 @@
   {
    "id": "14dd0646bbfe",
    "file": "src/components/SubjectMapFigures.jsx",
-   "line": 301,
+   "line": 352,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "const clipId = `world-clip-${Math.round(box.x)}-${Math.round(box.y)}-${Math.round(box.w)}`"
@@ -2777,7 +2833,7 @@
   {
    "id": "f2039670b57e",
    "file": "src/components/SubjectMapFigures.jsx",
-   "line": 440,
+   "line": 499,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "const clipId = `japan-clip-${Math.round(box.x)}-${Math.round(box.y)}-${Math.round(box.w)}`"
@@ -2785,7 +2841,7 @@
   {
    "id": "6a6b096f78d3",
    "file": "src/components/SubjectMapFigures.jsx",
-   "line": 530,
+   "line": 593,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "return <Halo key={`d-${distance}`} x={x + 2 * u} y={y} u={u} size={8.5} color=\"#475569\">{`${distance.toLocaleString('ja-JP')}km`}</Halo>"
@@ -2977,7 +3033,7 @@
   {
    "id": "a8499b8608ca",
    "file": "src/components/SubjectScienceDiagrams.jsx",
-   "line": 3132,
+   "line": 3136,
    "kind": "figure",
    "verdict": "ok",
    "text": "{colors.map((color, i) => <g key={i}>{bar(x + (i - (colors.length - 1) / 2) * 10, y, color)}</g>)}"
@@ -2985,7 +3041,7 @@
   {
    "id": "fc56f92bd400",
    "file": "src/components/SubjectScienceDiagrams.jsx",
-   "line": 3206,
+   "line": 3210,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "return <path d={`M${points.join(' L')} Z`} fill=\"#fde68a\" stroke=\"#a16207\" strokeWidth=\"1.2\" />"
@@ -2993,7 +3049,7 @@
   {
    "id": "4a1684788d15",
    "file": "src/components/SubjectScienceDiagrams.jsx",
-   "line": 3338,
+   "line": 3349,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "<path d={`M${bounds[i] + 1},46 L${bounds[i] + 1},50 L${bounds[i + 1] - 1},50 L${bounds[i + 1] - 1},46`} fill=\"none\" stroke={LINE} strokeWidth=\"0.8\" />"
@@ -3001,7 +3057,7 @@
   {
    "id": "2fe489cbc326",
    "file": "src/components/SubjectScienceDiagrams.jsx",
-   "line": 3347,
+   "line": 3358,
    "kind": "figure",
    "verdict": "ok",
    "text": "<Label x={64 + i * 34} y={198} anchor=\"middle\" size={8.5}>{`${i + 1}本目`}</Label>"
@@ -3009,7 +3065,7 @@
   {
    "id": "858bd28ea7be",
    "file": "src/components/SubjectScienceDiagrams.jsx",
-   "line": 3972,
+   "line": 3983,
    "kind": "figure",
    "verdict": "ok",
    "text": "{name ? <text x={x + dx} y={y + dy} fontSize=\"9\" fontWeight=\"800\" textAnchor={anchor} fill=\"#f8fafc\">{name}</text> : null}"
@@ -3017,7 +3073,7 @@
   {
    "id": "1460fe63367d",
    "file": "src/components/SubjectScienceDiagrams.jsx",
-   "line": 4105,
+   "line": 4116,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "return { d, alpha: (Math.acos(Math.max(-1, Math.min(1, cos))) * 180) / Math.PI }"
@@ -3025,7 +3081,7 @@
   {
    "id": "8e5f40f0bf0c",
    "file": "src/components/SubjectScienceDiagrams.jsx",
-   "line": 4370,
+   "line": 4381,
    "kind": "figure",
    "verdict": "ok",
    "text": "{points.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 1.3 : 0.8} fill=\"#e0f2fe\" />)}"
@@ -3033,10 +3089,18 @@
   {
    "id": "50506a50cfa6",
    "file": "src/components/SubjectScienceDiagrams.jsx",
-   "line": 4522,
+   "line": 4533,
    "kind": "figure",
    "verdict": "ok",
    "text": "{i < rows.length - 1 ? <Arrow from={[cx, y0 + 35]} to={[cx, y0 + 46]} color={LINE} width={1.2} /> : null}"
+  },
+  {
+   "id": "e87db460ae43",
+   "file": "src/components/SubjectScienceDiagrams.jsx",
+   "line": 4743,
+   "kind": "figure",
+   "verdict": "ok",
+   "text": "{route && <text x={236} y={210} fontSize=\"8.5\" fontWeight=\"700\" fill={INK}>避難の道すじ</text>}"
   },
   {
    "id": "ffb0d46475d5",
@@ -3073,7 +3137,7 @@
   {
    "id": "27ee90bc63f9",
    "file": "src/components/SubjectSourceFigures.jsx",
-   "line": 67,
+   "line": 68,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "{(figure.rivers ?? []).map((points, index) => <path key={`r-${index}`} d={path(points)} fill=\"none\" stroke={RIVER} strokeWidth=\"2.4\" strokeLinecap=\"round\" />)}"
@@ -3081,7 +3145,7 @@
   {
    "id": "cb178d154273",
    "file": "src/components/SubjectSourceFigures.jsx",
-   "line": 96,
+   "line": 97,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "{(figure.labels ?? []).map((label, index) => <Label key={`l-${index}`} x={label.x} y={label.y} size={label.size ?? 9.5}>{label.text}</Label>)}"
@@ -4905,7 +4969,7 @@
   {
    "id": "5d6f48806299",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 267,
+   "line": 274,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"text-[11px] font-extrabold text-ink/50\">{`本文から抜き出して書く（${lesson.length}字）`}</span>"
@@ -4913,7 +4977,7 @@
   {
    "id": "731bb9b9f613",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 278,
+   "line": 285,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"mt-1 block text-right text-[11px] font-bold text-ink/40\" data-gendai-extract-count>{`${[...typed.replace(/[\\s\\u3000]/gu, '')].length}字`}</span>"
@@ -4921,7 +4985,7 @@
   {
    "id": "ac866f29162c",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 339,
+   "line": 346,
    "kind": "data-count",
    "verdict": "ok",
    "text": "heading: `${GENDAI_CHOICE_LABELS[position]}　${text}`,"
@@ -4929,7 +4993,7 @@
   {
    "id": "09037731af83",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 349,
+   "line": 356,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<legend className=\"sr-only\">{`問${index + 1}`}</legend>"
@@ -4937,7 +5001,7 @@
   {
    "id": "c21d86da4d4e",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 351,
+   "line": 358,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"text-xs font-black text-ink/45\">問{index + 1}</span>"
@@ -4945,7 +5009,7 @@
   {
    "id": "8c711a939c20",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 382,
+   "line": 389,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"shrink-0 font-black\">{GENDAI_CHOICE_LABELS[position]}</span>"
@@ -4953,7 +5017,7 @@
   {
    "id": "005197014cfa",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 421,
+   "line": 428,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{!extract && <ChoiceExplanations title={`選択肢の説明（${rows.length}つすべて）`} name=\"gendai\" rows={rows} />}"
@@ -4961,7 +5025,7 @@
   {
    "id": "4cb3bcfaf729",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 717,
+   "line": 724,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"rounded-2xl bg-sky-50 p-3 text-center\" data-gendai-score={`${correctCount}/${lessons.length}`}>"
@@ -4969,7 +5033,7 @@
   {
    "id": "40840d8397f8",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 718,
+   "line": 725,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"font-display text-lg font-extrabold text-sky-800\">{correctCount}/{lessons.length}問 正解</p>"
@@ -4977,7 +5041,7 @@
   {
    "id": "b91c99a9d21b",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 738,
+   "line": 745,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<Button full size=\"lg\" onClick={goToNextQuestion} data-gendai-progress={`${answeredCount}/${lessons.length}`}>"
@@ -4985,7 +5049,7 @@
   {
    "id": "e2ae906e320a",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 739,
+   "line": 746,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{`まだ答えていない問題へ（${answeredCount}/${lessons.length}問）`}"
