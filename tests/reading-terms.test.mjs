@@ -5,6 +5,8 @@
 //   ・「段落ごとの役割」のルールは、中心文・要旨のルールになり、中心文が最初の文とは限らないと教える
 //   ・中心文の赤の背景の出し入れのボタンは「中心文」（英語の長文の④と現代文）
 //   ・「第1文をトピックセンテンス」のように、中心文を最初の文と決めつける文を学習者に出さない
+// 2026-12-18、英米の呼び名に合わせて赤の文をトピックセンテンス（中心文）にした（requests/2026-12-18-reading-key-points-guides.json）。
+//   英語の長文ではトピックセンテンス、現代文は国語の呼び名の中心文のまま。決めつける文を止めるのは続ける。
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -16,7 +18,7 @@ const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf
 // 回答で示した用語の表の15行（日本語の名前 → 英語の名前）。signal words はアプリ全体の用語の「接続語」。
 const EXPECTED = [
   ['話題', 'topic'],
-  ['中心文', 'topic sentence'],
+  ['トピックセンテンス（中心文）', 'topic sentence'],
   ['要旨', 'main idea'],
   ['書かれていない要旨', 'implied main idea'],
   ['支える文', 'supporting details'],
@@ -61,23 +63,23 @@ test('ルールのカードは、全文の形と畳んだ形の両方で「使�
   assert.match(card, /lang="en"[^>]*>\{term\.en\}/)
 })
 
-test('段落のルールは、話題・中心文・支える文・要旨のルールで、中心文が最初の文とは限らないと教える', () => {
+test('段落のルールは、話題・トピックセンテンス・支える文・要旨のルールで、トピックセンテンスが最初の文とは限らないと教える', () => {
   const rule = READING_RULES_BY_ID['paragraph-map']
-  assert.match(rule.title, /中心文/)
+  assert.match(rule.title, /トピックセンテンス/)
   assert.match(rule.title, /要旨/)
   assert.match(rule.short, /支える文/)
   assert.match(rule.caution, /最初の文とは限らない/)
   assert.match(rule.caution, /書かれていない/)
   assert.ok(rule.signal.includes('however'))
-  assert.deepEqual(rule.diagram.nodes.map((node) => node.split('：')[0]), ['話題', '中心文', '支える文'])
+  assert.deepEqual(rule.diagram.nodes.map((node) => node.split('：')[0]), ['話題', 'トピックセンテンス', '支える文'])
   assert.deepEqual(
     rule.terms.map((term) => term.name),
-    ['話題', '中心文', '要旨', '書かれていない要旨', '支える文', 'しめくくりの文'],
+    ['話題', 'トピックセンテンス（中心文）', '要旨', '書かれていない要旨', '支える文', 'しめくくりの文'],
   )
 })
 
-test('中心文の赤の背景の出し入れのボタンは「中心文」（英語の長文の④と現代文の2か所）', () => {
-  assert.match(read('src/components/ReadingSteps.jsx'), /id: 'key', label: '中心文', hideClass: 'dm-hide-key'/)
+test('赤の背景の出し入れのボタンは、英語の長文の④は「トピックセンテンス」、現代文は「中心文」', () => {
+  assert.match(read('src/components/ReadingSteps.jsx'), /id: 'key', label: 'トピックセンテンス', hideClass: 'dm-hide-key'/)
   const gendai = read('src/screens/GendaiLesson.jsx')
   assert.match(gendai, /\['key', '中心文'\]/)
   assert.match(gendai, /\{'本文の記号・括弧・波線・中心文の赤を出し入れします。'\}/)
@@ -92,12 +94,12 @@ function* sourceFiles(dir) {
   }
 }
 
-test('中心文を最初の文と決めつける文（第1文をトピックセンテンス など）を src に置かない', () => {
+test('トピックセンテンス（中心文）を最初の文と決めつける文（第1文をトピックセンテンス など）を src に置かない', () => {
   const found = []
   for (const path of sourceFiles(new URL('../src', import.meta.url).pathname)) {
     const text = readFileSync(path, 'utf8')
-    if (/トピックセンテンス|第1文を(中心文|要旨)|最初の文が(中心文|要旨)/.test(text)) found.push(path)
+    if (/第1文[をが](トピックセンテンス|中心文|要旨)|最初の文[をが](トピックセンテンス|中心文|要旨)|段落の1文目＝(トピックセンテンス|中心文)(?!」と決めつけるのは)/.test(text)) found.push(path)
   }
   assert.deepEqual(found, [])
-  assert.match(read('src/lib/reading-grammar.js'), /中心文は最初の文とは限りません。/)
+  assert.match(read('src/lib/reading-grammar.js'), /トピックセンテンスは最初の文とは限りません。/)
 })

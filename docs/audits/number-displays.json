@@ -48,7 +48,7 @@
  "counts": {
   "record": 134,
   "data-count": 383,
-  "session-position": 207,
+  "session-position": 208,
   "result": 153,
   "selection": 44,
   "list-count": 50,
@@ -1839,6 +1839,14 @@
    "text": "<span data-reading-word-count={words}>{`${words.toLocaleString('ja-JP')}語`}</span>"
   },
   {
+   "id": "e6f8625e999f",
+   "file": "src/components/ReadingInstructorSections.jsx",
+   "line": 97,
+   "kind": "session-position",
+   "verdict": "ok",
+   "text": "<span className=\"flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-600 text-[10px] font-black text-white\">{index + 1}</span>"
+  },
+  {
    "id": "af837583109b",
    "file": "src/components/ReadingPracticeExplanation.jsx",
    "line": 21,
@@ -1857,7 +1865,7 @@
   {
    "id": "ba47a6c55f58",
    "file": "src/components/ReadingRuleCard.jsx",
-   "line": 123,
+   "line": 125,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black text-violet-600\">{index + 1}</span>"
@@ -1865,7 +1873,7 @@
   {
    "id": "5c383ce9dbc4",
    "file": "src/components/ReadingRuleCard.jsx",
-   "line": 164,
+   "line": 166,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black text-brand-500\">{index + 1}</span>"
@@ -1873,7 +1881,7 @@
   {
    "id": "c75ed625428c",
    "file": "src/components/ReadingRuleCard.jsx",
-   "line": 201,
+   "line": 204,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -3049,7 +3057,7 @@
   {
    "id": "c29d2c47420a",
    "file": "src/components/SvocMarkGuide.jsx",
-   "line": 79,
+   "line": 81,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{present ? `${kind.count}か所` : 'この長文になし'}"
@@ -3057,7 +3065,7 @@
   {
    "id": "21e013e37c36",
    "file": "src/components/SvocMarkGuide.jsx",
-   "line": 91,
+   "line": 93,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black text-brand-500\">{index + 1}</span>"
@@ -3065,18 +3073,18 @@
   {
    "id": "c5263aec248c",
    "file": "src/components/SvocMarkGuide.jsx",
-   "line": 147,
+   "line": 150,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
   },
   {
-   "id": "f123805c3ead",
+   "id": "6eeeb736e212",
    "file": "src/components/SvocMarkGuide.jsx",
-   "line": 178,
+   "line": 182,
    "kind": "data-count",
    "verdict": "ok",
-   "text": "<div className=\"text-xs font-extrabold text-brand-600\">{`この長文の中心文（全${guide.paragraphs.length}段落のうち${keyCount}段落）`}</div>"
+   "text": "<div className=\"text-xs font-extrabold text-brand-600\">{`この長文のトピックセンテンス（全${guide.paragraphs.length}段落のうち${keyCount}段落）`}</div>"
   },
   {
    "id": "00d9633bcf94",
@@ -8044,7 +8052,7 @@
   {
    "id": "400fcff244fe",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 39,
+   "line": 44,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<ScreenHeader title={item.title} subtitle={`読解の要点・${item.genre}・${item.words.toLocaleString('ja-JP')}語`} />"
@@ -8052,7 +8060,7 @@
   {
    "id": "94eed10ba3ae",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 58,
+   "line": 63,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black\">{`P${index + 1}`}</span> {paragraph.role}"
@@ -8060,7 +8068,7 @@
   {
    "id": "ff8d353f1b72",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 69,
+   "line": 74,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<h2 className=\"text-xs font-extrabold\">{`キーポイント（${keypoints.length}）`}</h2>"
@@ -8068,7 +8076,7 @@
   {
    "id": "30a08b3c69d2",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 94,
+   "line": 103,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -8076,7 +8084,7 @@
   {
    "id": "bd8ef0eea831",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 108,
+   "line": 117,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<h2 className=\"mt-0.5 font-display text-lg font-extrabold text-ink\">{`読解ルール ${guides.ruleCount}件`}</h2>"

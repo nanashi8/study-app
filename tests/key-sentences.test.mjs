@@ -91,8 +91,9 @@ test('screen-parts: ④は英文の行だけの薄い赤の帯・現代文は文
   assert.match(nested, /querySelectorAll\('\.dm-text'\)/)
   assert.match(nested, /-z-10" aria-hidden="true" data-dm-key-overlay=""/)
   const steps = read('src/components/ReadingSteps.jsx')
-  // ボタンの名前は「中心文」（requests/2026-12-16-reading-terms-prototype.json）
-  assert.match(steps, /id: 'key', label: '中心文', hideClass: 'dm-hide-key'/)
+  // ボタンの名前は「中心文」（requests/2026-12-16-reading-terms-prototype.json）。英語の長文は 2026-12-18 に「トピックセンテンス」
+  // （requests/2026-12-18-reading-key-points-guides.json）。現代文は中心文のまま。
+  assert.match(steps, /id: 'key', label: 'トピックセンテンス', hideClass: 'dm-hide-key'/)
   const gendai = read('src/screens/GendaiLesson.jsx')
   assert.match(gendai, /\['key', '中心文'\]/)
   assert.match(gendai, /discourse\[index\]\.key && 'gd-key'/)

@@ -6208,7 +6208,7 @@ export function analyzePassageParagraphs(passage) {
       strategy:
         paragraph.length === 1
           ? 'この一文が段落の要旨です。主語Sと述語Vを取り、前段落とのつながりを確認します。'
-          : `いちばん言いたいことを書いた中心文を探し、残りの${paragraph.length - 1}文を理由・具体例・結果として整理します。中心文は最初の文とは限りません。`,
+          : `いちばん言いたいことを書いたトピックセンテンスを探し、残りの${paragraph.length - 1}文を理由・具体例・結果として整理します。トピックセンテンスは最初の文とは限りません。`,
       sentences: paragraph,
     }
   })

@@ -188,14 +188,14 @@ function countIn(kind, marks) {
 const PREV_KINDS = new Set(['contrast', 'forward', 'summary', 'add', 'example', 'ref'])
 
 /**
- * id        … 長文・作品の id（中心文の段落の判断・指示語の台帳を引く）
+ * id        … 長文・作品の id（トピックセンテンスの段落の判断・指示語の台帳を引く）
  * sentences … 本文の順の [{ en, ja, markup, paragraphStart }]（markup は④文型の構造台帳。ない文は記号なし）
  * 返すもの：
  *   kinds      … MARK_GUIDE_KINDS の順に [{ ...kind, count, example }]。example は判断のしかたが分かる文を選ぶ
  *                { index, paragraph, en, ja, words, note, prev }（この長文に出なければ count 0・example null）
  *                note … 構造か人の台帳から確かに言える読み方の一言（言えなければ空）
  *                prev … 前の文 { en, ja }（つながりを見る種類だけ）
- *   paragraphs … 段落ごとの中心文 [{ paragraph, sentence: { index, en, ja, words } | null, reason }]
+ *   paragraphs … 段落ごとのトピックセンテンス [{ paragraph, sentence: { index, en, ja, words } | null, reason }]
  *   whole      … 長文ごと評論でないときの理由（そのときは paragraphs は空）
  *   wholeAdvice … そのとき代わりに追う点
  */
@@ -212,7 +212,7 @@ export function markGuideForText(id, sentences = []) {
       marks: sentence.markup ? discourseMarks(sentence.markup) : null,
     }
   })
-  // 物語の長文（中心文の台帳で長文ごと物語とした長文）は、一言を物語の読み方で書く
+  // 物語の長文（トピックセンテンスの台帳で長文ごと物語とした長文）は、一言を物語の読み方で書く
   const story = ENGLISH_KEY_PARAGRAPHS[id] === 'story'
   const kinds = MARK_GUIDE_KINDS.map((kind) => {
     let count = 0

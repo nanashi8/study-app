@@ -238,7 +238,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 自動出題の種類）で 454（requests/2026-12-17-faster-startup-loading.json）。
   // 2026-12-18、学習者画面のファイルが 454 から 455 になった（requests/2026-12-18-reading-entry-genre.json：長文の一覧のカードのジャンル名・語数と要点の確認・本文を読むの部品 src/components/ReadingEntryParts.jsx、ジャンル名の表 src/data/reading-genres.js）。
   // 2026-12-18、要点のページに①準備と同じ読み方の中身を載せる src/lib/readingKeyPointGuides.js を足して 456（requests/2026-12-18-reading-key-points-guides.json）。
-  assert.equal(result.learnerFiles, 454 + 1 + 1)
+  // 2026-12-18、講師の解説・文の役割・パラグラフリーディングの部品 src/components/ReadingInstructorSections.jsx で 457（同じ依頼）。
+  assert.equal(result.learnerFiles, 454 + 1 + 1 + 1)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -405,7 +406,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-18-reading-key-points-merge.json）。
   // 2026-12-18、要点のページに①準備と同じ読み方の中身（テーマの読み方・読解ルールの欄の見出しと説明・問題で学ぶ・記号の見方）を載せて 9 増えた
   // （requests/2026-12-18-reading-key-points-guides.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9)
+  // 2026-12-18、要点のページの講師の解説・文の役割・パラグラフリーディングの見出しと、講師のひとことの見出しで 5 増えた
+  // （中身は src/data のデータ。requests/2026-12-18-reading-key-points-guides.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -496,7 +499,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-18、重複なしが 14560 から 14562 になった（requests/2026-12-18-reading-entry-genre.json：長文の一覧のカードのジャンル名・語数と要点の確認・本文を読むの部品 src/components/ReadingEntryParts.jsx、ジャンル名の表 src/data/reading-genres.js）。
   // 2026-12-18、読解の要点の一覧の画面と、3つの一覧の上の入口のカードをなくして（長文のリストと重なるため）、重複なしが 14562 から 14554 になった（requests/2026-12-18-reading-key-points-merge.json）。
   // 2026-12-18、要点のページの読み方の中身のうち、準備の段にない文（読解ルールの欄の名前の文と名作の説明）で +2（requests/2026-12-18-reading-key-points-guides.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2)
+  // 2026-12-18、講師の解説の見出しと、赤の文の呼び名をトピックセンテンスにした文で +6（requests/2026-12-18-reading-key-points-guides.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -644,7 +648,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 後から読む処理の2つ・空の診断の記録・自動出題の種類）で +8（requests/2026-12-17-faster-startup-loading.json）。
     + 8 + 2
     // 2026-12-18、要点のページの読み方の中身 src/lib/readingKeyPointGuides.js で +1（requests/2026-12-18-reading-key-points-guides.json）。
-    + 1)
+    + 1
+    // 2026-12-18、講師の解説 src/data/reading-instructor-notes.js・講師のひとことと文の役割 src/data/reading-instructor-guide.js・
+    // 部品 src/components/ReadingInstructorSections.jsx で +3（同じ依頼）。
+    + 3)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -889,7 +896,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 548743 から 548727 になった（requests/2026-12-18-reading-key-points-merge.json）。
     - 16
     // 2026-12-18、要点のページに①準備と同じ読み方の中身を載せて +9（requests/2026-12-18-reading-key-points-guides.json）。
-    + 9)
+    + 9
+    // 2026-12-18、英語の長文99本の講師の解説と文の役割、読解ルール30件・記号9種類・読む手順6つの講師のひとこと、
+    // 文の役割とパラグラフリーディングの説明、赤の文の呼び名をトピックセンテンスにした文で +596（同じ依頼）。
+    + 596)
   assert.equal(result.issues.length, 0)
 })
 

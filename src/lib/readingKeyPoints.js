@@ -61,6 +61,12 @@ export const READING_KEY_POINT_ITEMS = Object.freeze([
 const ITEMS_BY_ID = new Map(READING_KEY_POINT_ITEMS.map((item) => [item.id, item]))
 export const getReadingKeyPointItem = (id) => ITEMS_BY_ID.get(id) ?? null
 
+/** 長文1本の本文の文（{ en, ja }。要点のページの講師の解説と文の役割が、文番号から引く）。 */
+export function readingKeyPointSentences(id) {
+  const item = getReadingKeyPointItem(id)
+  return item ? sentencesOf(item).map((sentence) => ({ en: sentence.en, ja: sentence.ja ?? '' })) : []
+}
+
 function sentencesOf(item) {
   if (item.group === 'passage') return ALL_PASSAGES.find((passage) => passage.id === item.id)?.sentences ?? []
   if (item.group === 'basic') return BASIC_READING_PASSAGES.find((passage) => passage.id === item.id)?.sentences ?? []

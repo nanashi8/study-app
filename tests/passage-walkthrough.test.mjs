@@ -1,6 +1,6 @@
 // 英語の長文の段落ごとの通し解説（requests/2026-12-16-rule-application-references.json）。
 //   ・段落解説のある英語の長文99本・775段落のすべてに、当てはめたルールと分かったことがある
-//   ・中心文に触れるときは、中心文の台帳（docs/audits/key-sentences-ledger.json）の番号と合う
+//   ・トピックセンテンス（中心文）に触れるときは、中心文の台帳（docs/audits/key-sentences-ledger.json）の番号と合う
 //   ・段落解説の欄（4つの画面で共通の ParagraphGuideNote）に「当てはめたルール」「分かったこと」を出す
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -42,7 +42,7 @@ test('中心文に触れる通し解説は、中心文の台帳の番号と合�
   for (const [id, rows] of Object.entries(READING_PARAGRAPH_APPLICATIONS)) {
     const keys = Array.isArray(ledger[id]) ? ledger[id] : []
     rows.forEach(([, found], index) => {
-      const at = found.match(/中心文は第(\d+)文/)?.[1]
+      const at = found.match(/(?:トピックセンテンス|中心文)は第(\d+)文/)?.[1]
       if (!at) return
       checked += 1
       const key = keys.find((row) => row.startsWith(`¶${index + 1}:`))?.match(/^¶\d+:(\d+):/)?.[1]
