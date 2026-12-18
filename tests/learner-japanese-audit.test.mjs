@@ -243,7 +243,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-18-reading-key-points-no-spoiler.json）。
   // 2026-12-18、記号を④文型と同じ図形で描く部品 src/components/MarkFigure.jsx と src/lib/markTextParts.js で 461
   // （requests/2026-12-18-key-points-mark-figures.json）。
-  assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2)
+  // 2026-12-18、現代文の読解の要点・①準備・③構造の部品（src/components/GendaiReadingParts.jsx・GendaiFigureMarks.jsx）、
+  // 要点の画面（src/screens/GendaiKeyPoints.jsx）、印と構造の組み立て（src/lib/gendaiLogic.js）で 465（requests/2026-12-18-gendai-reading-structure.json）。
+  assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -417,7 +419,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-18-reading-key-points-no-spoiler.json）。
   // 2026-12-18、「講師：」「講師のひとこと：」の札を消して 2 減った（見出しは言いかえ。requests/2026-12-18-remove-instructor-labels.json）。
   // 2026-12-18、英米の学校で教える読み方の道具の見出しと説明で 2 増えた（requests/2026-12-18-reading-terms-us-uk-review.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2)
+  // 2026-12-18、現代文の読解の要点のページ・①準備・③構造・ルールの図・一覧のカードの2つのボタン・押した語の意味のカードの見出しと説明で 75 増えた
+  // （中身の文は src/data/gendai のデータ。requests/2026-12-18-gendai-reading-structure.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2 + 75)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -512,7 +516,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-18、要点のページを読む前の道具だけにし、④文型・⑤・⑥に読み方の解説を移して +5（requests/2026-12-18-reading-key-points-no-spoiler.json）。
   // 2026-12-18、「講師：」「講師のひとこと：」の札を消して -2（requests/2026-12-18-remove-instructor-labels.json）。
   // 2026-12-18、英米の学校で教える読み方の道具の見出しと説明で +2（requests/2026-12-18-reading-terms-us-uk-review.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2)
+  // 2026-12-18、現代文の読解の要点・①準備・③構造・ルールの図・一覧のカードの見出しと説明で +54（requests/2026-12-18-gendai-reading-structure.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -671,7 +676,11 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // （requests/2026-12-18-key-points-mark-figures.json）。
     + 2
     // 2026-12-18、英米の学校で教える読み方の道具のデータ src/data/reading-strategy-tools.js で +1（requests/2026-12-18-reading-terms-us-uk-review.json）。
-    + 1)
+    + 1
+    // 2026-12-18、現代文の論理の印と構造の台帳 src/data/gendai/logic-figures.js・ルールの図 rule-figures.js・読む前に決めることと要旨 key-points.js、
+    // 組み立て src/lib/gendaiLogic.js、部品 src/components/GendaiReadingParts.jsx・GendaiFigureMarks.jsx、要点の画面 src/screens/GendaiKeyPoints.jsx で +7
+    // （requests/2026-12-18-gendai-reading-structure.json）。
+    + 7)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -927,7 +936,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     - 2
     // 2026-12-18、「赤の文」をトピックセンテンスに言い換え、逆接・譲歩・対比の説明を書き直し、用語2つと英米の読み方の道具6つを足して +80
     // （requests/2026-12-18-reading-terms-us-uk-review.json）。
-    + 80)
+    + 80
+    // 2026-12-18、現代文の論理の印と構造の台帳（全23本・254段落の印の語句）・ルール35件の図・読む前に決めること23本・小説と随筆の要旨6本・
+    // 読み方の型・画面の見出しと説明で +1712（requests/2026-12-18-gendai-reading-structure.json）。
+    + 1712)
   assert.equal(result.issues.length, 0)
 })
 

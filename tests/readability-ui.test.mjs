@@ -25,7 +25,8 @@ test('公開中の全103ルートは共通の可読性レイヤー・上部戻�
   // 2026-12-11、数学の入試の計算の2画面（mathCalc・mathCalcSolve）で 102（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-12、国語辞書の画面（kokugoDictionary）で 103（requests/2026-12-12-kokugo-dictionary.json）。
   // 2026-12-17、語の成り立ちの元の語から開く同じ語源の単語の一覧（originWords）で 104（requests/2026-12-17-etymology-origin-word-lists.json）。
-  assert.equal(routeCount, 104)
+  // 2026-12-18、現代文の読解の要点（gendaiKeyPoints）で 105（requests/2026-12-18-gendai-reading-structure.json）。
+  assert.equal(routeCount, 105)
   assert.match(app, /<AppShell>/)
   assert.doesNotMatch(app, /BottomNav|nav=\{/)
   assert.match(shell, /study-app-surface/)

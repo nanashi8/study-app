@@ -47,11 +47,11 @@
  ],
  "counts": {
   "record": 134,
-  "data-count": 381,
-  "session-position": 207,
+  "data-count": 383,
+  "session-position": 208,
   "result": 153,
   "selection": 44,
-  "list-count": 50,
+  "list-count": 51,
   "figure": 161,
   "not-shown": 54
  },
@@ -481,9 +481,33 @@
    "text": "節 {sectionIndex + 1}/{passage.sections.length}"
   },
   {
+   "id": "88b132159f29",
+   "file": "src/components/GendaiReadingParts.jsx",
+   "line": 49,
+   "kind": "session-position",
+   "verdict": "ok",
+   "text": "<span className=\"mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sky-700 text-[11px] font-black text-white\">{index + 1}</span>"
+  },
+  {
+   "id": "8f8bde2f94c9",
+   "file": "src/components/GendaiReadingParts.jsx",
+   "line": 81,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "<h2 className=\"mt-0.5 font-display text-lg font-extrabold text-ink\">{`読解ルール ${ruleIds.length}件`}</h2>"
+  },
+  {
+   "id": "0ac0731a66c9",
+   "file": "src/components/GendaiReadingParts.jsx",
+   "line": 124,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "{a.length > 0 && b.length > 0 && <p className=\"text-center text-[10px] font-black text-ink/40\">{'A ⇔ B（比べられている二つ）'}</p>}"
+  },
+  {
    "id": "c5efb3c893b9",
    "file": "src/components/GendaiRuleCard.jsx",
-   "line": 27,
+   "line": 28,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -1897,7 +1921,7 @@
   {
    "id": "7aa48ac766cb",
    "file": "src/components/ReadingSteps.jsx",
-   "line": 59,
+   "line": 62,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "<div className=\"grid gap-0.5\" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} role=\"tablist\" aria-label=\"長文の段を選ぶ\">"
@@ -4817,31 +4841,31 @@
   {
    "id": "a9f8cfbba15a",
    "file": "src/screens/GendaiHome.jsx",
-   "line": 51,
+   "line": 52,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<p className=\"text-[10px] font-black text-ink/40\">{index + 1}本目 ・ {passage.subkind}</p>"
   },
   {
-   "id": "440d35c7bfb1",
+   "id": "3a37d522994d",
    "file": "src/screens/GendaiHome.jsx",
-   "line": 61,
-   "kind": "data-count",
+   "line": 57,
+   "kind": "list-count",
    "verdict": "ok",
-   "text": "<span className=\"inline-flex items-center gap-0.5 whitespace-nowrap\"><Book size={12} /> 本文 {gendaiTotalCharCount(passage).toLocaleString()}字</span>"
+   "text": "<span data-gendai-char-count={gendaiTotalCharCount(passage)}>{`${gendaiTotalCharCount(passage).toLocaleString('ja-JP')}字`}</span>"
   },
   {
-   "id": "74f45079d038",
+   "id": "c29c1c16d1c0",
    "file": "src/screens/GendaiHome.jsx",
-   "line": 62,
+   "line": 67,
    "kind": "data-count",
    "verdict": "ok",
-   "text": "<span className=\"whitespace-nowrap\">・ 問題 {passage.lessons.length}問</span>"
+   "text": "<span className=\"inline-flex items-center gap-0.5 whitespace-nowrap\"><Book size={12} /> 問題 {passage.lessons.length}問</span>"
   },
   {
    "id": "1edaec786932",
    "file": "src/screens/GendaiHome.jsx",
-   "line": 65,
+   "line": 70,
    "kind": "result",
    "verdict": "ok",
    "text": "<Check size={12} /> 正解 {result.correct}/{result.total}問"
@@ -4849,7 +4873,7 @@
   {
    "id": "05d72792ab67",
    "file": "src/screens/GendaiHome.jsx",
-   "line": 119,
+   "line": 136,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black text-sky-700\">{index + 1}.</span>"
@@ -4857,7 +4881,7 @@
   {
    "id": "61fea1573b47",
    "file": "src/screens/GendaiHome.jsx",
-   "line": 135,
+   "line": 152,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"mt-1 block font-display text-lg font-extrabold\">{`${GENDAI_RULE_PHASES.length}つの段階・${rules.length}のルール`}</span>"
@@ -4865,15 +4889,23 @@
   {
    "id": "44307c0ab250",
    "file": "src/screens/GendaiHome.jsx",
-   "line": 154,
+   "line": 171,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<h2 className=\"font-display text-lg font-extrabold text-ink\">{`${track.label} ${trackPassages.length}本`}</h2>"
   },
   {
+   "id": "27652e4b1a6f",
+   "file": "src/screens/GendaiKeyPoints.jsx",
+   "line": 29,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "subtitle={`読解の要点・${GENDAI_KINDS[passage.kind]}・${gendaiTotalCharCount(passage).toLocaleString('ja-JP')}字`}"
+  },
+  {
    "id": "5d6f48806299",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 204,
+   "line": 267,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"text-[11px] font-extrabold text-ink/50\">{`本文から抜き出して書く（${lesson.length}字）`}</span>"
@@ -4881,7 +4913,7 @@
   {
    "id": "731bb9b9f613",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 215,
+   "line": 278,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"mt-1 block text-right text-[11px] font-bold text-ink/40\" data-gendai-extract-count>{`${[...typed.replace(/[\\s\\u3000]/gu, '')].length}字`}</span>"
@@ -4889,7 +4921,7 @@
   {
    "id": "ac866f29162c",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 276,
+   "line": 339,
    "kind": "data-count",
    "verdict": "ok",
    "text": "heading: `${GENDAI_CHOICE_LABELS[position]}　${text}`,"
@@ -4897,7 +4929,7 @@
   {
    "id": "09037731af83",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 286,
+   "line": 349,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<legend className=\"sr-only\">{`問${index + 1}`}</legend>"
@@ -4905,7 +4937,7 @@
   {
    "id": "c21d86da4d4e",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 288,
+   "line": 351,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"text-xs font-black text-ink/45\">問{index + 1}</span>"
@@ -4913,7 +4945,7 @@
   {
    "id": "8c711a939c20",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 319,
+   "line": 382,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"shrink-0 font-black\">{GENDAI_CHOICE_LABELS[position]}</span>"
@@ -4921,7 +4953,7 @@
   {
    "id": "005197014cfa",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 358,
+   "line": 421,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{!extract && <ChoiceExplanations title={`選択肢の説明（${rows.length}つすべて）`} name=\"gendai\" rows={rows} />}"
@@ -4929,7 +4961,7 @@
   {
    "id": "4cb3bcfaf729",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 643,
+   "line": 717,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"rounded-2xl bg-sky-50 p-3 text-center\" data-gendai-score={`${correctCount}/${lessons.length}`}>"
@@ -4937,7 +4969,7 @@
   {
    "id": "40840d8397f8",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 644,
+   "line": 718,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"font-display text-lg font-extrabold text-sky-800\">{correctCount}/{lessons.length}問 正解</p>"
@@ -4945,18 +4977,18 @@
   {
    "id": "b91c99a9d21b",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 667,
+   "line": 738,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<Button full size=\"lg\" onClick={goToNextQuestion} data-gendai-progress={`${answeredCount}/${lessons.length}`}>"
   },
   {
-   "id": "5232cc11d16c",
+   "id": "e2ae906e320a",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 668,
+   "line": 739,
    "kind": "session-position",
    "verdict": "ok",
-   "text": "{`次の問題へ（${answeredCount}/${lessons.length}問）`}"
+   "text": "{`まだ答えていない問題へ（${answeredCount}/${lessons.length}問）`}"
   },
   {
    "id": "db4c25cc8851",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-18T04:55:18.598Z",
+  "auditedAt": "2026-12-18T07:08:23.440Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "4bc708acd09e7379512f0b89eb131d05d7adee946ad7d857b00fc7aaa162a8d0",
+    "sha256": "2cf23fd80c7d318e552a18d4e23f7de39f2fa84adbd47ec7856dec228989c603",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -317,11 +317,19 @@
       "tests/gendai-diagrams.test.mjs",
       "tests/gendai-discourse-marks-screen.test.mjs",
       "tests/gendai-discourse-marks.test.mjs",
+      "tests/gendai-entry-cards.test.mjs",
+      "tests/gendai-key-points.test.mjs",
+      "tests/gendai-literary-objective.test.mjs",
+      "tests/gendai-logic-figures.test.mjs",
       "tests/gendai-marks-dock.test.mjs",
       "tests/gendai-passage-width.test.mjs",
+      "tests/gendai-rules-figures.test.mjs",
       "tests/gendai-rules.test.mjs",
       "tests/gendai-screens.test.mjs",
+      "tests/gendai-steps.test.mjs",
+      "tests/gendai-structure-diagrams.test.mjs",
       "tests/gendai-underline-continuous.test.mjs",
+      "tests/gendai-word-taps.test.mjs",
       "tests/grammar-choice-notes.test.mjs",
       "tests/grammar-deck.test.mjs",
       "tests/grammar-diagnostic-screen.test.mjs",

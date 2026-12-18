@@ -1,6 +1,7 @@
 import { useScreenParam, useStore } from '../store/useStore.js'
 import {
   GENDAI_COURSES_BY_ID,
+  GENDAI_KINDS,
   GENDAI_QUESTIONS,
   GENDAI_QUIZ_DOMAIN,
   GENDAI_RULES_BY_ID,
@@ -50,6 +51,11 @@ function PassageCard({ passage, index, readingsDone, quizResults, navigate }) {
         <div className="min-w-0 flex-1">
           <p className="text-[10px] font-black text-ink/40">{index + 1}本目 ・ {passage.subkind}</p>
           <h3 className="font-display text-base font-extrabold leading-snug text-ink">{passage.title}</h3>
+          {/* 題名とともに、文章の種類と字数（英語の長文の一覧のカードと同じ形。requests/2026-12-18-gendai-reading-structure.json） */}
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] font-black text-ink/60" data-gendai-genre-chars>
+            <span className="rounded-full bg-violet-50 px-1.5 py-0.5 text-violet-700" data-gendai-genre={passage.kind}>{GENDAI_KINDS[passage.kind]}</span>
+            <span data-gendai-char-count={gendaiTotalCharCount(passage)}>{`${gendaiTotalCharCount(passage).toLocaleString('ja-JP')}字`}</span>
+          </p>
           <div className="mt-1.5 flex flex-wrap gap-1">
             {rules.map((ruleId) => (
               <span key={ruleId} className="rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-extrabold text-sky-700">
@@ -58,8 +64,7 @@ function PassageCard({ passage, index, readingsDone, quizResults, navigate }) {
             ))}
           </div>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold text-ink/40">
-            <span className="inline-flex items-center gap-0.5 whitespace-nowrap"><Book size={12} /> 本文 {gendaiTotalCharCount(passage).toLocaleString()}字</span>
-            <span className="whitespace-nowrap">・ 問題 {passage.lessons.length}問</span>
+            <span className="inline-flex items-center gap-0.5 whitespace-nowrap"><Book size={12} /> 問題 {passage.lessons.length}問</span>
             {result.done && (
               <span className="inline-flex items-center gap-0.5 whitespace-nowrap text-emerald-600">
                 <Check size={12} /> 正解 {result.correct}/{result.total}問
@@ -68,16 +73,28 @@ function PassageCard({ passage, index, readingsDone, quizResults, navigate }) {
           </div>
         </div>
       </div>
-      <div className="border-t border-brand-100 bg-brand-50/40 p-3">
+      {/* ［要点の確認］［本文を読む］の2つ（英語の長文の一覧と同じ）。 */}
+      <div className="grid grid-cols-2 gap-2 border-t border-brand-100 bg-brand-50/40 p-3" data-gendai-entry-buttons>
         <Button
           full
           size="sm"
-          className="min-h-12"
+          variant="secondary"
+          className="min-h-11"
+          data-gendai-key-points-open={passage.id}
+          aria-label={`${passage.title}の要点を確認する`}
+          onClick={() => navigate('gendaiKeyPoints', { passageId: passage.id })}
+        >
+          <Lightbulb size={15} /> 要点の確認
+        </Button>
+        <Button
+          full
+          size="sm"
+          className="min-h-11"
           data-gendai-start={passage.id}
-          aria-label={`${passage.title}の本文を読んで解く`}
+          aria-label={`${passage.title}の本文を読む`}
           onClick={() => navigate('gendaiLesson', { passageId: passage.id })}
         >
-          本文を読んで解く <ArrowRight size={16} />
+          本文を読む <ArrowRight size={15} />
         </Button>
       </div>
     </Card>
@@ -111,9 +128,9 @@ export function GendaiHomeScreen() {
           <h2 className="font-display text-base font-extrabold text-ink">進め方</h2>
           <ol className="mt-2 grid gap-1.5">
             {[
-              '読み方のルールで、段階ごとの手順を確かめる。',
-              '本文を1本選び、本文の前の説明と文章の種類から、何をつかむかを決めて読む。',
-              'ルールを使って問題を解き、答え合わせで本文のどの文が根拠かを確かめる。',
+              '［要点の確認］で、読む前に決めることと、使う記号・印・読解ルールを確かめる。',
+              '［本文を読む］で、①準備 ②本文 ③構造 ④問題の順に、記号と論理の印を追いながら読む。',
+              '③構造の図で段落の組み立てを確かめてから、④問題で答え合わせし、本文のどの文が根拠かを確かめる。',
             ].map((text, index) => (
               <li key={text} className="flex gap-2 text-sm font-bold leading-relaxed text-ink/70">
                 <span className="font-black text-sky-700">{index + 1}.</span>

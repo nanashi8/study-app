@@ -292,7 +292,12 @@ test('全23本で、本文・本文の前の説明・文章の見出し・資料
   await page.evaluate(() => sessionStorage.clear())
   for (const passage of GENDAI_PASSAGES) {
     await open('gendaiLesson', { passageId: passage.id })
-    const text = await page.locator('[data-gendai-passage-text]').innerText()
+    // 論理の印の札（A・B・＝ など。requests/2026-12-18-gendai-reading-structure.json）は本文の字ではないので除いて比べる。
+    const text = await page.locator('[data-gendai-passage-text]').evaluate((box) => {
+      const copy = box.cloneNode(true)
+      copy.querySelectorAll('[data-gendai-logic-badge]').forEach((badge) => badge.remove())
+      return copy.textContent
+    })
     const plain = text.replace(/\s/gu, '')
     for (const [index, sentence] of passage.sentences.entries()) {
       const blanks = (passage.blanks ?? []).filter((blank) => blank.sentence === index)
@@ -318,6 +323,9 @@ test('全23本で、本文・本文の前の説明・文章の見出し・資料
       await shot(`materials-${passage.id}`)
     }
 
+    // 問題は④問題の段（requests/2026-12-18-gendai-reading-structure.json で本文の画面を ①準備 ②本文 ③構造 ④問題 に分けた）。
+    await open('gendaiLesson', { passageId: passage.id, readingView: 'check' })
+    await page.waitForSelector('[data-gendai-step-check]')
     // 1問目は正解、2問目はまちがい、3問目からは「わからない」で答える。抜き出しは打ちこむ。
     for (const [index, lesson] of passage.lessons.entries()) {
       const questionId = gendaiQuestionId(passage, lesson)

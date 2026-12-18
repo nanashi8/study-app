@@ -1,0 +1,239 @@
+import { cx } from './ui.jsx'
+import { MarkText } from './MarkFigure.jsx'
+import { FigureMarkSample, LogicBadge } from './GendaiFigureMarks.jsx'
+import { GENDAI_FIGURE_MARKS } from '../data/gendai/rule-figures.js'
+import { GENDAI_BEFORE_READING, GENDAI_BLOCK_GUIDES, GENDAI_TYPE_GUIDES } from '../data/gendai/key-points.js'
+import { GENDAI_KINDS, GENDAI_RULES_BY_ID } from '../data/gendai/index.js'
+import { gendaiGistOf, gendaiLogicFor } from '../lib/gendaiLogic.js'
+import { GendaiRuleCard } from './GendaiRuleCard.jsx'
+
+// 現代文の読解の要点・①準備・③構造の部品（requests/2026-12-18-gendai-reading-structure.json）。
+// 利用者「現代文についても、読解のルールと図形を駆使した読解方法を、英語長文のコンテンツのような構成で作りなさい」。
+
+/** 記号と論理の印の見方（全13種類）。ids を渡すとその印だけ。 */
+export function GendaiMarkGuide({ ids = Object.keys(GENDAI_FIGURE_MARKS), title = '記号と印の見方' }) {
+  return (
+    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-mark-guide={ids.length}>
+      <h2 className="font-display text-base font-extrabold text-ink">{title}</h2>
+      <p className="mt-1 text-xs font-bold leading-relaxed text-ink/55">
+        {'つなぎの語の記号は②本文に、論理の印は②本文の語句の下線と③構造の図に出ます。どの文にも同じ印が付くので、印だけを追っても文章の骨組みがたどれます。'}
+      </p>
+      <dl className="mt-3 space-y-2.5">
+        {ids.map((id) => {
+          const mark = GENDAI_FIGURE_MARKS[id]
+          return (
+            <div key={id} className="flex gap-3" data-gendai-mark-guide-item={id}>
+              <dt className="flex w-24 shrink-0 items-start justify-center pt-0.5"><FigureMarkSample id={id} /></dt>
+              <dd className="min-w-0">
+                <p className="text-sm font-extrabold text-ink">{mark.label}<span className="ml-1.5 text-[10px] font-bold text-ink/40">{mark.where}</span></p>
+                <p className="text-xs font-bold leading-relaxed text-ink/65">{mark.note}</p>
+              </dd>
+            </div>
+          )
+        })}
+      </dl>
+    </section>
+  )
+}
+
+/** 文章の種類ごとの読み方の型。 */
+export function GendaiTypeGuide({ kind }) {
+  const guide = GENDAI_TYPE_GUIDES[kind]
+  if (!guide) return null
+  return (
+    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-type-guide={kind}>
+      <h2 className="font-display text-base font-extrabold text-ink">{guide.title}</h2>
+      <ol className="mt-2 space-y-1.5">
+        {guide.steps.map((step, index) => (
+          <li key={step} className="flex gap-2 text-sm font-bold leading-relaxed text-ink/75">
+            <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sky-700 text-[11px] font-black text-white">{index + 1}</span>
+            <span className="min-w-0"><MarkText>{step}</MarkText></span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 rounded-xl bg-sky-50 px-3 py-2 text-xs font-bold leading-relaxed text-sky-900" data-gendai-block-guide>
+        <span className="font-black">{'段落のまとまりの分け方：'}</span>{GENDAI_BLOCK_GUIDES[kind]}
+      </p>
+    </section>
+  )
+}
+
+/**
+ * 読む前の道具（読解の要点のページと①準備で同じ中身）。本文の中身（主張・結末・答え・本文の文）は出さない。
+ * onOpenRules … 読み方のルールの一覧を開く
+ */
+export function GendaiPrepGuide({ passage, onOpenRules }) {
+  const ruleIds = [...new Set((passage?.lessons ?? []).map((lesson) => lesson.rule))]
+  return (
+    <div className="space-y-3" data-gendai-prep-guide={passage?.id}>
+      <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-before-reading>
+        <h2 className="text-xs font-extrabold text-indigo-700">{'読む前に決めること'}</h2>
+        <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink"><MarkText>{GENDAI_BEFORE_READING[passage.id]}</MarkText></p>
+        <p className="mt-2 text-xs font-bold leading-relaxed text-ink/55">
+          {'段落ごとの中心文・対比・言い換えの図は③構造、答えの根拠は④問題で答えたあとに確かめます。'}
+        </p>
+      </section>
+      <GendaiTypeGuide kind={passage.kind} />
+      <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-prep-rules={ruleIds.length}>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <div className="text-xs font-extrabold text-ink/45">{'この本文の問題で使う'}</div>
+            <h2 className="mt-0.5 font-display text-lg font-extrabold text-ink">{`読解ルール ${ruleIds.length}件`}</h2>
+          </div>
+          {onOpenRules && (
+            <button type="button" onClick={onOpenRules} className="shrink-0 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-extrabold text-sky-700" data-gendai-prep-open-rules>
+              {'ルールの一覧'}
+            </button>
+          )}
+        </div>
+        <div className="mt-3 space-y-2">
+          {ruleIds.map((id) => (
+            <GendaiRuleCard key={id} rule={GENDAI_RULES_BY_ID[id]} compact />
+          ))}
+        </div>
+      </section>
+      <GendaiMarkGuide />
+    </div>
+  )
+}
+
+// 本文の語句を、③構造の図に出す（空欄の答えは出さない。図の語句は台帳で空欄にかからないことを確かめてある）。
+function Phrase({ member, mark = member.mark }) {
+  return (
+    <span className="inline-flex max-w-full items-baseline gap-1" data-gendai-structure-phrase={member.sentence}>
+      <LogicBadge mark={mark} />
+      <span className="min-w-0 text-sm font-bold leading-relaxed text-ink/85">{member.text}</span>
+      <span className="shrink-0 text-[9px] font-black text-ink/30">{`第${member.sentence}文`}</span>
+    </span>
+  )
+}
+
+// まとまりの中の印を、種類ごとの図にする。
+function LinkFigure({ link }) {
+  const by = (mark) => link.members.filter((member) => member.mark === mark)
+  if (link.kind === 'contrast') {
+    const a = by('A')
+    const b = by('B')
+    return (
+      <div className="grid gap-1.5" data-gendai-structure-figure="contrast">
+        {[['A', a], ['B', b]].map(([mark, list]) => list.length > 0 && (
+          <div key={mark} className={cx('rounded-lg px-2 py-1.5 ring-1', mark === 'A' ? 'bg-sky-50 ring-sky-100' : 'bg-orange-50 ring-orange-100')}>
+            <ul className="space-y-1">{list.map((member) => <li key={`${member.sentence}-${member.start}`}><Phrase member={member} /></li>)}</ul>
+          </div>
+        ))}
+        {a.length > 0 && b.length > 0 && <p className="text-center text-[10px] font-black text-ink/40">{'A ⇔ B（比べられている二つ）'}</p>}
+      </div>
+    )
+  }
+  if (link.kind === 'restate') {
+    return (
+      <ul className="space-y-1 rounded-lg bg-emerald-50 px-2 py-1.5 ring-1 ring-emerald-100" data-gendai-structure-figure="restate">
+        {link.members.map((member, index) => (
+          <li key={`${member.sentence}-${member.start}`} className="flex items-baseline gap-1">
+            {index > 0 && <span className="text-xs font-black text-emerald-600">＝</span>}
+            <Phrase member={member} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  if (link.kind === 'evidence') {
+    return (
+      <ul className="space-y-1 rounded-lg bg-amber-50 px-2 py-1.5 ring-1 ring-amber-100" data-gendai-structure-figure="evidence">
+        {link.members.map((member) => <li key={`${member.sentence}-${member.start}`}><Phrase member={member} /></li>)}
+      </ul>
+    )
+  }
+  // 具体と抽象・因果は、左の語句から右の語句への矢印。
+  const [from, to] = link.kind === 'abstract' ? ['具', '抽'] : ['因', '果']
+  return (
+    <div className={cx('rounded-lg px-2 py-1.5 ring-1', link.kind === 'abstract' ? 'bg-violet-50 ring-violet-100' : 'bg-teal-50 ring-teal-100')} data-gendai-structure-figure={link.kind}>
+      <ul className="space-y-1">{by(from).map((member) => <li key={`${member.sentence}-${member.start}`}><Phrase member={member} /></li>)}</ul>
+      <p className="py-0.5 pl-1 text-sm font-black text-ink/35" aria-hidden="true">{'↓'}</p>
+      <ul className="space-y-1">{by(to).map((member) => <li key={`${member.sentence}-${member.start}`}><Phrase member={member} /></li>)}</ul>
+    </div>
+  )
+}
+
+// 本文の文を、空欄を【X】のままで出す。
+function maskedSentence(passage, number) {
+  let text = passage.sentences[number - 1]?.text ?? ''
+  for (const blank of passage.blanks ?? []) {
+    if (blank.sentence === number - 1) text = text.replace(blank.text, `【 ${blank.id} 】`)
+  }
+  return text
+}
+
+const LINK_KIND_ORDER = Object.freeze(['contrast', 'restate', 'abstract', 'cause', 'evidence'])
+const LINK_KIND_TITLES = Object.freeze({ contrast: '対比', restate: '言い換え', abstract: '具体 → 抽象', cause: '原因 → 結果', evidence: '心情の根拠（本文の表現）' })
+
+/** ③構造：段落のまとまりごとの構造図と、最後に要旨。 */
+export function GendaiStructure({ passage }) {
+  const logic = gendaiLogicFor(passage)
+  const gist = gendaiGistOf(passage)
+  if (!logic) return null
+  const literary = passage.kind === 'novel' || passage.kind === 'essay'
+  return (
+    <div className="space-y-3" data-gendai-structure={passage.id}>
+      <p className="px-1 text-xs font-bold leading-relaxed text-ink/55">
+        {literary
+          ? '場面・まとまりごとに、本文の表現（動・言・景・情）と、比べられている表現（A ⇔ B）、きっかけ（因 → 果）を並べました。図の言葉はすべて本文のままです。気持ちは、この表現から言えることだけを考えます。'
+          : '段落のまとまりごとに、役割・中心文と、対比・言い換え・具体と抽象・因果の図を並べました。図の言葉はすべて本文のままです。'}
+      </p>
+      {logic.blocks.map((block, blockIndex) => {
+        const [from, to] = block.range
+        const byKind = LINK_KIND_ORDER.flatMap((kind) => block.links.filter((link) => link.kind === kind))
+        return (
+          <section key={blockIndex} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-structure-block={`${from}-${to}`} data-gendai-structure-role={block.role}>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-sky-700 px-2 py-0.5 text-[11px] font-black text-white">
+                {from === to ? `第${from}段落` : `第${from}〜${to}段落`}
+              </span>
+              <h3 className="font-display text-base font-extrabold text-ink">{block.label}</h3>
+            </div>
+            <p className="mt-1 text-xs font-bold leading-relaxed text-ink/55"><MarkText>{block.how}</MarkText></p>
+            {block.centers.length > 0 && (
+              <div className="mt-2 space-y-1" data-gendai-structure-centers={block.centers.length}>
+                {block.centers.map((number) => (
+                  <p key={number} className="rounded-lg bg-rose-50 px-2.5 py-1.5 text-sm font-bold leading-relaxed text-ink/85">
+                    <span className="mr-1 text-[10px] font-black text-rose-700">{`中心文・第${number}文`}</span>
+                    {maskedSentence(passage, number)}
+                  </p>
+                ))}
+              </div>
+            )}
+            {byKind.length > 0 && (
+              <div className="mt-2 space-y-2">
+                {/* 見出しは種類ごとに1回（同じ見出しを並べない）。心情の根拠は、まとまりの中の表現を1つの一覧にまとめる。 */}
+                {LINK_KIND_ORDER.filter((kind) => byKind.some((link) => link.kind === kind)).map((kind) => {
+                  const links = byKind.filter((link) => link.kind === kind)
+                  const shown = kind === 'evidence'
+                    ? [{ ...links[0], members: links.flatMap((link) => link.members).sort((a, b) => a.sentence - b.sentence || a.start - b.start) }]
+                    : links
+                  return (
+                    <div key={kind} className="space-y-1.5" data-gendai-structure-link={kind}>
+                      <p className="text-[11px] font-black text-ink/50">{LINK_KIND_TITLES[kind]}</p>
+                      {shown.map((link) => <LinkFigure key={link.index} link={link} />)}
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+            {byKind.length === 0 && (
+              <p className="mt-2 text-xs font-bold leading-relaxed text-ink/50" data-gendai-structure-plain>
+                {Object.entries(logic.plain).filter(([number]) => Number(number) >= from && Number(number) <= to).map(([, reason]) => reason).join(' ')}
+              </p>
+            )}
+          </section>
+        )
+      })}
+      {gist && (
+        <section className="rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200" data-gendai-gist={passage.id}>
+          <h3 className="font-display text-base font-extrabold text-amber-900">{gist.label}</h3>
+          <p className="mt-1 text-sm font-bold leading-relaxed text-ink/85">{gist.text}</p>
+          <p className="mt-2 text-[11px] font-bold leading-relaxed text-ink/50">{`${GENDAI_KINDS[passage.kind]}・本文を読み終えてから確かめる`}</p>
+        </section>
+      )}
+    </div>
+  )
+}

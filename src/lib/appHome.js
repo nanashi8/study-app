@@ -16,7 +16,7 @@ export const APP_HOMES = [
     screen: 'gendaiHome',
     label: '現代文',
     parent: 'kokugo',
-    screens: ['gendaiHome', 'gendaiRules', 'gendaiLesson'],
+    screens: ['gendaiHome', 'gendaiRules', 'gendaiLesson', 'gendaiKeyPoints'],
   },
   {
     id: 'koten',

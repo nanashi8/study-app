@@ -75,6 +75,8 @@ const measure = () => {
     const lines = new Map()
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (node.parentElement.closest('[data-sentence-number]')) continue
+      // 論理の印の札は語句の上に浮かせた絵で、行の字ではない（requests/2026-12-18-gendai-reading-structure.json）。
+      if (node.parentElement.closest('[data-gendai-logic-badge]')) continue
       const range = document.createRange()
       range.selectNodeContents(node)
       // つなぎの語の記号の字（requests/2026-12-11-gendai-discourse-marks.json）は、図形が覆う左右の余白までを字の場所として測る
