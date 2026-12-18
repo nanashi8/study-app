@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-18-remove-instructor-labels",
+  "title": "画面に出る「講師の〜」という表現を消す",
+  "asked": [
+    "講師のなんとかという表現は消しなさい"
+  ],
+  "sessions": [
+    "1311b31c-8aa4-4202-8588-c4de9f73e0b7"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "no-instructor-labels",
+      "text": "学習者に見える文言から「講師」という表現（講師のひとこと・講師：・読む前に決めること（講師）・講師の解説 など）をすべて消す。中身の解説の文は残す",
+      "population": "src の学習者に見える文言すべて（画面・部品・データ）",
+      "check": "node --test tests/no-instructor-labels.test.mjs",
+      "status": "done",
+      "progress": "画面に出ていた4か所を消した：要点のページの「読む前に決めること（講師）」→「読む前に決めること」、⑥の「講師の解説：設問の解き方」→「設問の解き方」、④文型の文の下の「講師：」と、読解ルール・記号・読む手順に添える「講師のひとこと：」は札を外して中身の文だけにした。src/screens・src/components の全ファイル（注釈を除く）と読み方の解説のデータ3ファイルに「講師」がないことをテストで確かめた。英単語の意味としての「講師」（lecturer など）は訳語なので残した"
+    },
+    {
+      "id": "audit-and-ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

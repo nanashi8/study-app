@@ -95,7 +95,7 @@ export function LiteratureReaderScreen() {
   const work = getLiteratureWork(workId)
   const sentences = useMemo(() => (work ? literatureSentences(work) : []), [work])
   const paragraphs = useMemo(() => (work ? literatureParagraphs(work) : []), [work])
-  // ④文型に出す段落ごとの読み方と文ごとの講師の一言（英語の作品だけ。requests/2026-12-18-reading-key-points-no-spoiler.json）
+  // ④文型に出す段落ごとの読み方と文ごとの読み方の一言（英語の作品だけ。requests/2026-12-18-reading-key-points-no-spoiler.json）
   const svocGuide = useMemo(() => (work?.kind === 'english' ? svocReadingGuideFor(work.id) : null), [work])
   // 英語の作品の①準備に出す④文型の記号の見方（2026-12-17 requests/2026-12-17-prep-mark-guide.json）
   const markGuide = useMemo(() => {

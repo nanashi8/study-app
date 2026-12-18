@@ -7,9 +7,9 @@ import {
   SENTENCE_ROLE_SETS,
 } from '../data/reading-instructor-guide.js'
 
-// 要点のページに載せる、読解方法の講師の解説（requests/2026-12-18-reading-key-points-guides.json）。
+// 要点のページに載せる、読解方法の解説（requests/2026-12-18-reading-key-points-guides.json）。
 // 読む前の要点のページに出す、文章の種類ごとの読み方の型・パラグラフリーディング、ルールと記号に添える講師のひとこと。
-// 本文の中身に触れる解説（文の役割の文・講師の一言・言い換え）は④文型（SvocReadingGuide.jsx）に出す
+// 本文の中身に触れる解説（文の役割の文・読み方の一言・言い換え）は④文型（SvocReadingGuide.jsx）に出す
 // （requests/2026-12-18-reading-key-points-no-spoiler.json）。
 
 /** 文章の種類ごとの読み方の型（論説・説明文は段落の型、物語はストーリーマップ、案内・手紙は目的とお願い）。
@@ -65,7 +65,7 @@ export function ParagraphReading({ genre }) {
   )
 }
 
-/** 読解ルール・記号・読む手順に添える、講師のひとこと。 */
+/** 読解ルール・記号・読む手順に添える、読み方のひとこと（見出しの札は付けない。requests/2026-12-18-remove-instructor-labels.json）。 */
 export function InstructorNote({ text, className, compact = false }) {
   if (!text) return null
   return (
@@ -73,7 +73,7 @@ export function InstructorNote({ text, className, compact = false }) {
       className={cx('rounded-lg border-l-4 border-indigo-300 bg-indigo-50/70 font-bold leading-relaxed text-ink/75', compact ? 'px-2.5 py-1.5 text-[11px]' : 'px-3 py-2 text-xs', className)}
       data-instructor-note
     >
-      <span className="font-black text-indigo-700">{'講師のひとこと：'}</span>{text}
+      {text}
     </p>
   )
 }

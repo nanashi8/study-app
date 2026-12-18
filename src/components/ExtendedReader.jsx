@@ -74,7 +74,7 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
     () => (passage.annotated ? passage.sentences.map((item) => analyzeReadingSentence(item)) : []),
     [passage],
   )
-  // ④文型に出す段落ごとの読み方と文ごとの講師の一言（requests/2026-12-18-reading-key-points-no-spoiler.json）
+  // ④文型に出す段落ごとの読み方と文ごとの読み方の一言（requests/2026-12-18-reading-key-points-no-spoiler.json）
   const svocGuide = useMemo(() => svocReadingGuideFor(passage.id), [passage])
   const layeredParagraphs = useMemo(
     () => paragraphs.map((paragraph) => paragraph.map((sentence) => ({
