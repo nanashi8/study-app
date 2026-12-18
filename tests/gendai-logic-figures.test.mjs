@@ -77,3 +77,21 @@ test('②本文に、台帳の全語句の下線と、語句ごとに1つの札�
   }
   assert.ok(ranges >= 700, `印の語句 ${ranges}`)
 })
+
+// 利用者「記号の幅は最大4文字を目安にしなさい。」（requests/2026-12-18-gendai-badge-max-4.json）。
+// 1つの語句に付く札（印と組の番号）を合わせて4文字以内。同じ語句に印が3つ重なると超えるので、台帳で2つまでにする。
+test('②本文の札は、1つの語句に付く札を合わせて4文字以内（全23本・全部の札）', () => {
+  let groups = 0
+  const over = []
+  for (const passage of GENDAI_PASSAGES) {
+    for (const [index, list] of gendaiLogicFor(passage).marks.entries()) {
+      for (const range of list) {
+        const text = range.labels.map((label) => label.label).join('')
+        if ([...text].length > 4) over.push(`${passage.id} 第${index + 1}文「${passage.sentences[index].text.slice(range.start, range.end)}」: ${text}`)
+        groups += 1
+      }
+    }
+  }
+  assert.deepEqual(over, [])
+  assert.ok(groups >= 770, `札 ${groups}`)
+})
