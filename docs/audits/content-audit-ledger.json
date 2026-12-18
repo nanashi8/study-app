@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-18T16:27:04.100Z",
+  "auditedAt": "2026-12-18T18:57:14.009Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "afad55c0138d5d75762c0d0298aceb05284ae5d164488d4474928edfc559ea13",
+    "sha256": "b54a24b24a8968ddf70fa1ac0c2b2610fddbd39f919e72f541dd2518fdbd14b5",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -241,6 +241,7 @@
       "tests/classics-koten-vocab-kanji-level.test.mjs",
       "tests/classics-koten-vocab-master.test.mjs",
       "tests/classics-screens.test.mjs",
+      "tests/common-reading-rules.test.mjs",
       "tests/companion-story-album.test.mjs",
       "tests/completion-navigation.test.mjs",
       "tests/confusables-survey.test.mjs",

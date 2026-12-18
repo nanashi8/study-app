@@ -1,0 +1,1745 @@
+{
+ "about": "ルールのもとになった表（教材コンテンツ.xlsx の「読解100」「現代文」シート）の全行と、アプリの全ルールを1件ずつ照らした台帳（requests/2026-12-19-common-reading-rules.json の source-collation）。summary は表の文を写さず自分の言葉で要約したもの。status：reflected＝アプリのルールに入っている、partial＝一部だけ入っている、not-in-app＝アプリのどのルールにもない（rules は近いルール）。verdict：from-sheet＝表から来て中身も合う、from-sheet-widened＝表から来て表より広げた、from-sheet-narrowed＝表の中身の一部を落とした、partly-from-sheet＝一部だけ表にある、not-in-sheet-labeled-sheet＝「表から」の印なのに表にない（一人歩き）、not-in-sheet-labeled-added＝表になく「追加」の印、from-sheet-labeled-added＝「追加」の印だが表にもある",
+ "englishSheet": [
+  {
+   "row": "B1",
+   "summary": "精読は文の終わりまで見てから意味を取る",
+   "rules": [
+    "main-clause-skeleton"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B2",
+   "summary": "ざっと見るときは等位接続詞と動詞の数を手がかりにする",
+   "rules": [
+    "finite-verb-check",
+    "parallel-shape"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B3",
+   "summary": "等位接続詞の前後は同じ形で並ぶ",
+   "rules": [
+    "parallel-shape"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B4",
+   "summary": "主節は接続詞・関係詞の付かないS＋V",
+   "rules": [
+    "main-clause-skeleton"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B5",
+   "summary": "動詞の数から接続詞・関係詞の数が分かる",
+   "rules": [
+    "finite-verb-check"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B6",
+   "summary": "接続詞から節の括弧を開き、2つ目の動詞の前で閉じる",
+   "rules": [
+    "finite-verb-check"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B7",
+   "summary": "節は2つ目の動詞の手前で終わる",
+   "rules": [
+    "finite-verb-check"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B8",
+   "summary": "主節の文型を見るとき、句や従属節はひとかたまりに扱う",
+   "rules": [
+    "main-clause-skeleton"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B9",
+   "summary": "和訳は主節の S・V から先に作る",
+   "rules": [
+    "main-clause-skeleton"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B10",
+   "summary": "初めて出る名詞の the は後ろに説明がある合図",
+   "rules": [
+    "noun-boundary"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B11",
+   "summary": "意味は文法の判断を先に、文脈の判断を後にする",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B12",
+   "summary": "冠詞は名詞のまとまりの始まりを示す",
+   "rules": [
+    "noun-boundary"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B13",
+   "summary": "that に続く文がそろっていれば接続詞、欠けていれば関係代名詞",
+   "rules": [
+    "that-diagnosis"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B14",
+   "summary": "同じ形のくり返しでは2回目以降に省略がある",
+   "rules": [
+    "parallel-shape"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B15",
+   "summary": "2つのコンマの間を飛ばしてつながれば挿入",
+   "rules": [
+    "insertion"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B16",
+   "summary": "挿入は前と同格か、副詞の代わり",
+   "rules": [
+    "insertion"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B17",
+   "summary": "as の働きを後ろの形で見分ける",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B18",
+   "summary": "to 不定詞・-ing・過去分詞があれば、それを軸に前後をまとめる",
+   "rules": [
+    "ing-ed-role",
+    "infinitive-role"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B19",
+   "summary": "所有格は主語・目的語の関係を表すことがある",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B20",
+   "summary": "SVC では S＝C、SVO では S≠O",
+   "rules": [
+    "svoc-core"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B21",
+   "summary": "SVOC の O と C は主語と述語の関係",
+   "rules": [
+    "svoc-core"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B22",
+   "summary": "論理をつなぐ副詞は文頭に移して訳す",
+   "rules": [
+    "logic-connectors"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B23",
+   "summary": "接続詞ごとに節の働き（名詞・形容詞・副詞）が決まる",
+   "rules": [
+    "that-diagnosis",
+    "wh-clause"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B24",
+   "summary": "what 節は全体で名詞、後ろは不完全",
+   "rules": [
+    "wh-clause"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B25",
+   "summary": "名詞は述語の形に直して訳してよい",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B26",
+   "summary": "not＋強い語は部分否定",
+   "rules": [
+    "negation-scope"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B27",
+   "summary": "not は後ろだけを打ち消す（all・both などを除く）",
+   "rules": [
+    "negation-scope"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B28",
+   "summary": "後ろが不完全になる語の一覧",
+   "rules": [
+    "that-diagnosis",
+    "relative-clause"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B29",
+   "summary": "形容詞の働きは、名詞の説明か補語の2つ",
+   "rules": [
+    "svoc-core"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B30",
+   "summary": "動詞の意味は後ろの形（文型）で決まる",
+   "rules": [
+    "svoc-core"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B31",
+   "summary": "so A that B の that は副詞節",
+   "rules": [
+    "that-diagnosis"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B32",
+   "summary": "省略は直前の同類の語から補う",
+   "rules": [
+    "parallel-shape"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B33",
+   "summary": "同じ形の対応する位置の語句は意味が対応する",
+   "rules": [
+    "parallel-shape"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B34",
+   "summary": "副詞節の that の4つの読み方",
+   "rules": [
+    "that-diagnosis"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B35",
+   "summary": "分詞構文の5つの意味",
+   "rules": [
+    "ing-ed-role"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B36",
+   "summary": "接続詞が足りないときに考える5つの可能性",
+   "rules": [
+    "finite-verb-check",
+    "relative-clause"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B37",
+   "summary": "関係代名詞の省略の見つけ方",
+   "rules": [
+    "relative-clause"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B38",
+   "summary": "関係副詞の省略の見つけ方",
+   "rules": [
+    "relative-clause"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B39",
+   "summary": "主節の主語より前は副詞のまとまり",
+   "rules": [
+    "main-clause-skeleton"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B40",
+   "summary": "主節は必ず完全な文",
+   "rules": [
+    "main-clause-skeleton"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B41",
+   "summary": "前置詞 as は＝の関係",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B42",
+   "summary": "動詞の働きをする名詞は、動詞の文型で読む",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B43",
+   "summary": "A of B の of の意味の決め方",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B44",
+   "summary": "要求・提案の that 節の should・原形",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B45",
+   "summary": "接続詞のない S＋V の挿入は主節になる",
+   "rules": [
+    "insertion"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B46",
+   "summary": "that 節を目的語にとる動詞は思考・発言",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B47",
+   "summary": "コンマの後ろの関係代名詞は省けない",
+   "rules": [
+    "relative-clause"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B48",
+   "summary": "名詞＋-ing の3つの読み方",
+   "rules": [
+    "ing-ed-role",
+    "postmodifier"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B49",
+   "summary": "副詞の働きの to 不定詞が表す6つの意味",
+   "rules": [
+    "infinitive-role"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B50",
+   "summary": "受け身は、能動の文の目的語が主語に回った形",
+   "rules": [
+    "passive-active"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B51",
+   "summary": "名詞の役割は主語・目的語・補語・前置詞の目的語",
+   "rules": [
+    "svoc-core"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B52",
+   "summary": "受け身の性質（目的語が1つ減る など）",
+   "rules": [
+    "passive-active"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B53",
+   "summary": "助動詞の過去形は仮定法を疑う",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B54",
+   "summary": "仮定法の文中の現在に近い時制は現実",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B55",
+   "summary": "how 節の性質",
+   "rules": [
+    "wh-clause"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B56",
+   "summary": "what 節の訳し方の言い換え",
+   "rules": [
+    "wh-clause"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B57",
+   "summary": "コンマは結びつかないことを示すだけで、意味の切れ目とは限らない",
+   "rules": [
+    "punctuation-map"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B58",
+   "summary": "修飾の働きの -ing・-ed の訳し分け",
+   "rules": [
+    "ing-ed-role"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B59",
+   "summary": "準動詞の否定は not を前に置く",
+   "rules": [
+    "negation-scope"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B60",
+   "summary": "疑問詞＋to 不定詞",
+   "rules": [
+    "wh-clause",
+    "infinitive-role"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B61",
+   "summary": "前置詞＋関係代名詞の性質",
+   "rules": [
+    "relative-clause"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B62",
+   "summary": "-ing が動名詞か名詞かの見分け",
+   "rules": [
+    "ing-ed-role"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B63",
+   "summary": "補語に名詞が来る条件",
+   "rules": [
+    "svoc-core"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B64",
+   "summary": "数量を表す形容詞は名詞にもなる",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B65",
+   "summary": "It is ＋語句＋ that の文が強調か形式主語かの見分け",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B66",
+   "summary": "what・which の直後の名詞は同格",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B67",
+   "summary": "不完全な形の不定詞の見分け",
+   "rules": [
+    "infinitive-role"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B68",
+   "summary": "for ＋人で to 不定詞の動作をする人を示す",
+   "rules": [
+    "infinitive-role"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B69",
+   "summary": "比べるものは文法上も意味上も同類",
+   "rules": [
+    "comparison-pairs"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B70",
+   "summary": "to 不定詞の基本の意味は「これから〜する」",
+   "rules": [
+    "infinitive-role"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B71",
+   "summary": "be＋to 不定詞の2つの読み方",
+   "rules": [
+    "infinitive-role"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B72",
+   "summary": "接続詞が2つ続いたら後ろの節を先に訳す",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B73",
+   "summary": "接続詞 so の2つの読み方",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B74",
+   "summary": "英語は核心→説明、日本語は説明→核心の順で情報を出す",
+   "rules": [
+    "postmodifier"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B75",
+   "summary": "感情の動詞の使い分け",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B76",
+   "summary": "知らない動詞は後ろの形から意味を推す",
+   "rules": [
+    "unknown-word-context"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B77",
+   "summary": "代名詞に形容詞がかかる例外",
+   "rules": [
+    "reference-chain"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B78",
+   "summary": "ダッシュとコロンの後ろは前の一部の説明や具体例",
+   "rules": [
+    "punctuation-map"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B79",
+   "summary": "同じ形が前後にあれば、ほぼ同じ意味",
+   "rules": [
+    "parallel-shape",
+    "example-restatement"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B80",
+   "summary": "SVOC の意味の2つの分け方",
+   "rules": [
+    "svoc-core"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B81",
+   "summary": "役割のない名詞は同格（まれに分詞構文）",
+   "rules": [
+    "insertion"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B82",
+   "summary": "with＋A＋B の付帯状況",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B83",
+   "summary": "仮定法の条件を現実から読む",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B84",
+   "summary": "疑問文と反語の見分け",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B85",
+   "summary": "助動詞 should ＋ have ＋過去分詞の3通りの意味",
+   "rules": [],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B86",
+   "summary": "知らない語の意味を決める3つの方法（語の部分・後ろの形・同じ形の箇所）",
+   "rules": [
+    "unknown-word-context"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B87",
+   "summary": "継続用法の関係詞の3つの論理関係",
+   "rules": [
+    "relative-clause"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B88",
+   "summary": "what＋「人が思う」S＋V の挿入を飛ばして読む",
+   "rules": [
+    "insertion"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B89",
+   "summary": "セミコロンの前後の論理関係は5通り",
+   "rules": [
+    "punctuation-map"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B90",
+   "summary": "nor の性質（省略・倒置）",
+   "rules": [
+    "negation-scope",
+    "parallel-shape"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B91",
+   "summary": "否定の副詞が先頭なら倒置",
+   "rules": [
+    "negation-scope"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B92",
+   "summary": "修飾部分の働きは準動詞から考える",
+   "rules": [
+    "ing-ed-role",
+    "infinitive-role"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B93",
+   "summary": "名詞に後ろからかかる部分の先頭は形容詞の働きの語",
+   "rules": [
+    "postmodifier"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "B94",
+   "summary": "分詞構文の前の役割のない名詞は意味上の主語",
+   "rules": [
+    "ing-ed-role"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B95",
+   "summary": "have to が熟語か、不定詞の形容詞的用法か",
+   "rules": [
+    "infinitive-role"
+   ],
+   "status": "not-in-app"
+  },
+  {
+   "row": "B96",
+   "summary": "形容詞的用法の不定詞と名詞の3つの関係",
+   "rules": [
+    "infinitive-role"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B97",
+   "summary": "コンマだけで並ぶ同じ形は同格",
+   "rules": [
+    "parallel-shape",
+    "insertion"
+   ],
+   "status": "partial"
+  },
+  {
+   "row": "B98",
+   "summary": "名詞を動詞に戻して不定詞を述語的に訳す",
+   "rules": [
+    "infinitive-role"
+   ],
+   "status": "not-in-app"
+  }
+ ],
+ "gendaiSheet": [
+  {
+   "row": "C2",
+   "summary": "答えの根拠は本文の中にある",
+   "rules": [
+    "basis-in-text"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C3",
+   "summary": "印象や感覚で解かず、論理で読む",
+   "rules": [
+    "set-aside-impressions"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C4",
+   "summary": "段落番号があれば設問を先に見る（並べ替えの問題）",
+   "rules": [
+    "check-questions-first"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C5",
+   "summary": "空欄・傍線部は前後を見る。接続語・指示語に注目する",
+   "rules": [
+    "around-blank",
+    "connectives",
+    "demonstratives"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C6",
+   "summary": "二つ残ったら違いを本文で確かめる",
+   "rules": [
+    "last-two"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C7",
+   "summary": "結論を積み重ねる構造。筆者独自の言葉は文脈で。接続語・指示語",
+   "rules": [
+    "stacked-conclusions",
+    "author-terms",
+    "connectives",
+    "demonstratives"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C8",
+   "summary": "主張は言い方を変えてくり返される",
+   "rules": [
+    "repeated-claim"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C9",
+   "summary": "評論は主張・具体例（体験・引用）・たとえでできている",
+   "rules": [
+    "claim-example-figure"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C10",
+   "summary": "先入観をおさえ、くり返される主張を重ねて読む",
+   "rules": [
+    "set-aside-impressions",
+    "repeated-claim"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C11",
+   "summary": "言葉の意味は文脈で決める",
+   "rules": [
+    "author-terms"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C12",
+   "summary": "本文にない内容をふくむ選択肢を外す",
+   "rules": [
+    "outside-text"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C13",
+   "summary": "例外を認めない強い言葉の選択肢を疑う",
+   "rules": [
+    "too-strong"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C14",
+   "summary": "長い選択肢は区切って確かめる",
+   "rules": [
+    "split-choice"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C15",
+   "summary": "対比では言いたいことは片方にある",
+   "rules": [
+    "contrast-one-side"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C16",
+   "summary": "小説はより客観的に読む",
+   "rules": [
+    "feeling-evidence",
+    "set-aside-impressions"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C17",
+   "summary": "心情は動作・せりふ・景色・文体に表れる",
+   "rules": [
+    "feeling-evidence"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C18",
+   "summary": "心情の証拠を集め、前後の心情をつなぐ",
+   "rules": [
+    "feeling-evidence",
+    "feeling-change",
+    "connectives",
+    "demonstratives"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C19",
+   "summary": "評論・小説・随筆でつかむものが違う",
+   "rules": [
+    "genre-target"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C20",
+   "summary": "指示内容は先に答えを考える",
+   "rules": [
+    "answer-before-choices"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C21",
+   "summary": "記述は本文のキーワードを集めてまとめる",
+   "rules": [
+    "keywords-to-answer"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C22",
+   "summary": "自分の主張を持ちこまない",
+   "rules": [
+    "basis-in-text",
+    "set-aside-impressions"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C23",
+   "summary": "接続語と指示語は文脈の根拠",
+   "rules": [
+    "connectives",
+    "demonstratives"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C24",
+   "summary": "問い方によって答えの形が変わる",
+   "rules": [
+    "check-questions-first",
+    "answer-conditions"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C25",
+   "summary": "題名は主題の手がかり",
+   "rules": [
+    "title-theme"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C26",
+   "summary": "短い文章は文と文を結びつけて読む",
+   "rules": [
+    "between-sentences"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C27",
+   "summary": "引用された古文・漢文は主張と重ねて読む",
+   "rules": [
+    "quoted-classics"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C28",
+   "summary": "答えに使う所に線を引いておく",
+   "rules": [
+    "keywords-to-answer"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C29",
+   "summary": "要約は要点を拾い、具体例をけずり、つなぐ",
+   "rules": [
+    "summary-steps"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C30",
+   "summary": "長い文章も骨組みの数文を拾って読む",
+   "rules": [
+    "long-text-skeleton"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C31",
+   "summary": "記述は該当箇所に線を引き、字数に合わせる",
+   "rules": [
+    "keywords-to-answer"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C32",
+   "summary": "文化論・文明論の対比と、際立たせたい特徴",
+   "rules": [
+    "culture-civilization"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C33",
+   "summary": "説明問題は傍線部の型に合わせて言い換える",
+   "rules": [
+    "explain-line"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C34",
+   "summary": "答えの書き方は、設問が付けた条件に合わせる",
+   "rules": [
+    "answer-conditions"
+   ],
+   "status": "reflected"
+  },
+  {
+   "row": "C35",
+   "summary": "引用は主張の証拠。訳を問われなければ細かく訳さなくてよい",
+   "rules": [
+    "quoted-classics"
+   ],
+   "status": "reflected"
+  }
+ ],
+ "appRules": [
+  {
+   "lang": "en",
+   "id": "purpose-first",
+   "label": "あとで追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "reading-mode",
+   "label": "あとで追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "paragraph-map",
+   "label": "あとで追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "genre-prediction",
+   "label": "あとで追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "finite-verb-check",
+   "label": "表から",
+   "sheetRows": [
+    "B2",
+    "B5",
+    "B6",
+    "B7",
+    "B36"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "main-clause-skeleton",
+   "label": "表から",
+   "sheetRows": [
+    "B1",
+    "B4",
+    "B8",
+    "B9",
+    "B39",
+    "B40"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "svoc-core",
+   "label": "表から",
+   "sheetRows": [
+    "B20",
+    "B21",
+    "B29",
+    "B30",
+    "B51",
+    "B80"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "noun-boundary",
+   "label": "表から",
+   "sheetRows": [
+    "B12"
+   ],
+   "verdict": "from-sheet",
+   "note": "冠詞で名詞のまとまりの始まりを示す（B12）。「初めて出る名詞の the は後ろに説明がある」（B10）はアプリにない"
+  },
+  {
+   "lang": "en",
+   "id": "parallel-shape",
+   "label": "表から",
+   "sheetRows": [
+    "B2",
+    "B3",
+    "B14",
+    "B32",
+    "B33",
+    "B79",
+    "B97"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "insertion",
+   "label": "表から",
+   "sheetRows": [
+    "B15",
+    "B16",
+    "B81",
+    "B97"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "punctuation-map",
+   "label": "表から",
+   "sheetRows": [
+    "B57",
+    "B78",
+    "B89"
+   ],
+   "verdict": "from-sheet",
+   "note": "ダッシュ・コロン（B78）、セミコロン（B89）、コンマ（B57）。セミコロンの5通りの論理関係はアプリでは「関係の深い二つの文」にまとめられている"
+  },
+  {
+   "lang": "en",
+   "id": "that-diagnosis",
+   "label": "表から",
+   "sheetRows": [
+    "B13",
+    "B23",
+    "B28"
+   ],
+   "verdict": "from-sheet-widened",
+   "note": "表は後ろが完全か不完全かで接続詞と関係代名詞を分ける（B13）。アプリは同格と指示語の that を足している（中身は正しい）"
+  },
+  {
+   "lang": "en",
+   "id": "wh-clause",
+   "label": "表から",
+   "sheetRows": [
+    "B23",
+    "B24",
+    "B55",
+    "B56"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "relative-clause",
+   "label": "表から",
+   "sheetRows": [
+    "B28",
+    "B36",
+    "B37",
+    "B38"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "postmodifier",
+   "label": "表から",
+   "sheetRows": [
+    "B48",
+    "B74",
+    "B93"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "infinitive-role",
+   "label": "表から",
+   "sheetRows": [
+    "B18",
+    "B49",
+    "B67",
+    "B92",
+    "B96"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "ing-ed-role",
+   "label": "表から",
+   "sheetRows": [
+    "B18",
+    "B35",
+    "B48",
+    "B58",
+    "B62",
+    "B92"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "passive-active",
+   "label": "表から",
+   "sheetRows": [
+    "B50",
+    "B52"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "comparison-pairs",
+   "label": "表から",
+   "sheetRows": [
+    "B69"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "negation-scope",
+   "label": "表から",
+   "sheetRows": [
+    "B26",
+    "B27"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "logic-connectors",
+   "label": "表から",
+   "sheetRows": [
+    "B22"
+   ],
+   "verdict": "not-in-sheet-labeled-sheet",
+   "note": "表にあるのは「論理をつなぐ副詞は文頭に移して訳す」（B22）だけ。接続語を追加・対比・因果・条件・言い換えに分ける中身は表にない"
+  },
+  {
+   "lang": "en",
+   "id": "contrast-concession",
+   "label": "表から",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-sheet",
+   "note": "表に当たる行がない（逆接・譲歩で筆者が重く見る側の読み方は表にない）"
+  },
+  {
+   "lang": "en",
+   "id": "cause-result",
+   "label": "表から",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-sheet",
+   "note": "表に当たる行がない（因果の向きの読み方は表にない）"
+  },
+  {
+   "lang": "en",
+   "id": "example-restatement",
+   "label": "表から",
+   "sheetRows": [
+    "B79"
+   ],
+   "verdict": "partly-from-sheet",
+   "note": "表にあるのは「同じ形が並べばほぼ同じ意味」（B79・B97）まで。for example の例がどの言葉の例かをさかのぼる中身は表にない"
+  },
+  {
+   "lang": "en",
+   "id": "reference-chain",
+   "label": "あとで追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "unknown-word-context",
+   "label": "あとで追加",
+   "sheetRows": [
+    "B76",
+    "B86"
+   ],
+   "verdict": "from-sheet-labeled-added",
+   "note": "アプリでは「あとで追加」の印だが、表にも知らない語の意味の決め方（B76・B86）がある"
+  },
+  {
+   "lang": "en",
+   "id": "author-stance",
+   "label": "あとで追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "evidence-backtrack",
+   "label": "あとで追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "distractor-strength",
+   "label": "あとで追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "en",
+   "id": "repair-monitor",
+   "label": "あとで追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "basis-in-text",
+   "label": "表から",
+   "sheetRows": [
+    "C2",
+    "C22"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "set-aside-impressions",
+   "label": "表から",
+   "sheetRows": [
+    "C3",
+    "C10",
+    "C16",
+    "C22"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "check-questions-first",
+   "label": "表から",
+   "sheetRows": [
+    "C4",
+    "C24"
+   ],
+   "verdict": "from-sheet-widened",
+   "note": "表は「段落に番号があれば並べ替えの問題の可能性があるので設問を先に見る」（C4）と「問われ方で答え方が変わる」（C24）。アプリは番号のない文章にも広げている"
+  },
+  {
+   "lang": "ja",
+   "id": "title-theme",
+   "label": "表から",
+   "sheetRows": [
+    "C25"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "genre-target",
+   "label": "表から",
+   "sheetRows": [
+    "C19"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "repeated-claim",
+   "label": "表から",
+   "sheetRows": [
+    "C8",
+    "C10"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "stacked-conclusions",
+   "label": "表から",
+   "sheetRows": [
+    "C7"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "claim-example-figure",
+   "label": "表から",
+   "sheetRows": [
+    "C9"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "contrast-one-side",
+   "label": "表から",
+   "sheetRows": [
+    "C15"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "culture-civilization",
+   "label": "表から",
+   "sheetRows": [
+    "C32"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "long-text-skeleton",
+   "label": "表から",
+   "sheetRows": [
+    "C30"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "quoted-classics",
+   "label": "表から",
+   "sheetRows": [
+    "C27",
+    "C35"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "long-essay-blocks",
+   "label": "入試の形に合わせて追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "author-terms",
+   "label": "表から",
+   "sheetRows": [
+    "C7",
+    "C11"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "connectives",
+   "label": "表から",
+   "sheetRows": [
+    "C5",
+    "C7",
+    "C18",
+    "C23"
+   ],
+   "verdict": "from-sheet-widened",
+   "note": "表は接続語と指示語を文脈の根拠とする（C5・C7・C23）まで。「しかし」の後に筆者の言いたいことが来やすい、「つまり」の後はまとめ、はアプリが足した中身"
+  },
+  {
+   "lang": "ja",
+   "id": "demonstratives",
+   "label": "表から",
+   "sheetRows": [
+    "C5",
+    "C7",
+    "C18",
+    "C23"
+   ],
+   "verdict": "from-sheet-widened",
+   "note": "表は指示語を文脈の根拠とする（C5・C7・C23）まで。「たいてい前を指す」はアプリが足した中身"
+  },
+  {
+   "lang": "ja",
+   "id": "between-sentences",
+   "label": "表から",
+   "sheetRows": [
+    "C26"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "feeling-evidence",
+   "label": "表から",
+   "sheetRows": [
+    "C16",
+    "C17",
+    "C18"
+   ],
+   "verdict": "from-sheet-narrowed",
+   "note": "表は心情が動作・せりふ・風景描写・文体に表れるとする（C17・C18）。アプリは文体（文の調子）を落としている"
+  },
+  {
+   "lang": "ja",
+   "id": "feeling-change",
+   "label": "表から",
+   "sheetRows": [
+    "C18"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "multiple-texts",
+   "label": "入試の形に合わせて追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "notes-discussion",
+   "label": "入試の形に合わせて追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "charts-and-text",
+   "label": "入試の形に合わせて追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "practical-purpose",
+   "label": "入試の形に合わせて追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "around-blank",
+   "label": "表から",
+   "sheetRows": [
+    "C5"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "answer-before-choices",
+   "label": "表から",
+   "sheetRows": [
+    "C20"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "outside-text",
+   "label": "表から",
+   "sheetRows": [
+    "C12"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "too-strong",
+   "label": "表から",
+   "sheetRows": [
+    "C13"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "split-choice",
+   "label": "表から",
+   "sheetRows": [
+    "C14"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "last-two",
+   "label": "表から",
+   "sheetRows": [
+    "C6"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "content-match",
+   "label": "入試の形に合わせて追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "explain-line",
+   "label": "表から",
+   "sheetRows": [
+    "C33"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "answer-conditions",
+   "label": "表から",
+   "sheetRows": [
+    "C24",
+    "C34"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "keywords-to-answer",
+   "label": "表から",
+   "sheetRows": [
+    "C21",
+    "C28",
+    "C31"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "summary-steps",
+   "label": "表から",
+   "sheetRows": [
+    "C29"
+   ],
+   "verdict": "from-sheet",
+   "note": ""
+  },
+  {
+   "lang": "ja",
+   "id": "extract-exact",
+   "label": "入試の形に合わせて追加",
+   "sheetRows": [],
+   "verdict": "not-in-sheet-labeled-added",
+   "note": ""
+  }
+ ],
+ "summary": {
+  "englishSheetRows": 98,
+  "englishStatus": {
+   "reflected": 24,
+   "partial": 33,
+   "not-in-app": 41
+  },
+  "gendaiSheetRows": 34,
+  "appVerdicts": {
+   "not-in-sheet-labeled-added": 16,
+   "from-sheet": 39,
+   "from-sheet-widened": 4,
+   "not-in-sheet-labeled-sheet": 3,
+   "partly-from-sheet": 1,
+   "from-sheet-labeled-added": 1,
+   "from-sheet-narrowed": 1
+  }
+ }
+}
