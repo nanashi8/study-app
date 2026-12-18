@@ -1,5 +1,6 @@
 import { Card, cx } from './ui.jsx'
 import { MarkText } from './MarkFigure.jsx'
+import { readingStrategyToolsFor } from '../data/reading-strategy-tools.js'
 import {
   PARAGRAPH_READING,
   PARAGRAPH_READING_GENRES,
@@ -62,6 +63,55 @@ export function ParagraphReading({ genre }) {
           <li key={caution} className="text-[11px] font-bold leading-relaxed text-amber-900"><MarkText>{caution}</MarkText></li>
         ))}
       </ul>
+    </Card>
+  )
+}
+
+/** 英米の英語教育で使う読み方の道具（下見・筆者の目的・文章の組み立て・主張と根拠・物語の要約の型・語の意味の手がかり）。
+ * 文章の種類に合うものだけを、押して開く形で出す（requests/2026-12-18-reading-terms-us-uk-review.json）。 */
+export function ReadingStrategyTools({ genre }) {
+  const tools = readingStrategyToolsFor(genre)
+  if (!tools.length) return null
+  return (
+    <Card className="p-4" data-reading-strategy-tools={tools.length}>
+      <h2 className="text-xs font-extrabold text-sky-700">{'英米の学校で教える読み方'}</h2>
+      <p className="mt-1 text-xs font-bold leading-relaxed text-ink/60">{'この文章の種類で使える読み方です。押すと、使い方が開きます。'}</p>
+      <div className="mt-3 space-y-2">
+        {tools.map((tool) => (
+          <details key={tool.id} className="group rounded-xl border border-sky-100 bg-white" data-reading-strategy-tool={tool.id}>
+            <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5">
+              <span className="min-w-0 flex-1 text-sm font-extrabold text-ink">
+                {tool.name}
+                <span className="ml-1.5 text-[11px] font-bold text-ink/45" lang="en">{tool.en}</span>
+              </span>
+              <span className="text-xs font-black text-sky-500 transition-transform group-open:rotate-90" aria-hidden="true">›</span>
+            </summary>
+            <div className="space-y-2 border-t border-sky-100 px-3 pb-3 pt-2.5 text-xs font-bold leading-relaxed text-ink/70">
+              <p><MarkText>{tool.text}</MarkText></p>
+              {tool.steps && (
+                <ol className="space-y-1">
+                  {tool.steps.map((step, index) => (
+                    <li key={step} className="flex gap-2">
+                      <span className="font-black text-sky-600">{index + 1}</span>
+                      <span><MarkText>{step}</MarkText></span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {tool.rows && (
+                <dl className="space-y-1.5">
+                  {tool.rows.map(([name, text]) => (
+                    <div key={name} className="rounded-lg bg-sky-50/70 px-2.5 py-1.5">
+                      <dt className="font-extrabold text-ink">{name}</dt>
+                      <dd className="mt-0.5"><MarkText>{text}</MarkText></dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
     </Card>
   )
 }

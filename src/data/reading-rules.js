@@ -20,6 +20,9 @@ export const READING_TERMS = freeze([
   ['prediction', 'genre-prediction', '先を予想する', 'predicting', '題名や接続語から、次に来る内容を予想しながら読む。'],
   ['text-structure', 'genre-prediction', '文章の組み立て', 'text structure', '比べる・原因と結果・問題と解決・時間の順・説明の五つの型。'],
   ['signal-words', 'logic-connectors', '接続語', 'signal words', 'however・as a result など、前後の関係や次の内容を知らせる語。'],
+  // 2026-12-18、逆接の説明の見直しで、譲歩と対比を分けて足した（requests/2026-12-18-reading-terms-us-uk-review.json）。
+  ['concession', 'contrast-concession', '譲歩', 'concession', '認めてから言いたいことを述べる言い方（although など）。重いのは主節。'],
+  ['compare-contrast', 'contrast-concession', '対比', 'contrast', '2つを並べて違いを示す言い方（whereas など）。どちらが重いとは限らない。'],
   ['context-clues', 'unknown-word-context', '前後の手がかり', 'context clues', '知らない語の意味を、前後の文の言い換えや例から推す。'],
   ['thesis', 'author-stance', '筆者の主張', 'thesis', '文章全体で、筆者がいちばん言いたいこと。'],
   ['inference', 'author-stance', '書かれていないことを読み取る', 'making inferences', '本文の内容から、はっきり書かれていない考えを引き出す。'],
@@ -368,7 +371,7 @@ export const READING_RULES = freeze([
     ['前半から、「ふつうはこうなる」という予想を立てる', '後半で、その予想がどうくつがえるかをつかむ', '段落の結論とつながるのは、どちらの側か確かめる'],
     'Although the tool was useful, it could not replace clear teaching.',
     'その道具は役に立ったが、分かりやすい指導の代わりにはならなかった。',
-    '後半がいつも筆者の結論とは限らない。続く文や段落の最後まで読んで確かめる。',
+    '後半がいつも筆者の結論とは限らない。although の節が文の後ろに来ることもあり、重く読むのは位置ではなく主節。on the other hand・whereas の対比は、どちらが重いとは限らないので、続く文や段落の最後まで読んで確かめる。',
     { diagram: { type: 'turn', nodes: ['予想：役に立つ道具', 'しかし', '実際：指導の代わりにはならない'] } },
   ),
   makeRule(

@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-18-reading-terms-us-uk-review",
+  "title": "「赤の文」を適切な言い方にし、逆接の説明を見直し、英米の英語教育を調べて読解の要点の中身に活かす",
+  "asked": [
+    "赤の文という表現を適切な表現に言い換えなさい。逆説の接続詞の説明も見直しなさい。英米の英語教育について入念に調べて、コンテンツの参考資料としながら、読解の要点にコンテンツとして活かせないか見直しなさい。"
+  ],
+  "sessions": [
+    "1311b31c-8aa4-4202-8588-c4de9f73e0b7"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "no-red-sentence",
+      "text": "学習者に見える文言の「赤の文」（赤のない段落・赤をつなぐ など、色で文を呼ぶ言い方）を、トピックセンテンスなど内容で呼ぶ言い方に言い換える。色は④での見え方の説明としてだけ書く",
+      "population": "src の学習者に見える文言すべて（英語の長文の読み方の説明・ルール・記号の見方・解説のデータと部品）",
+      "check": "node --test tests/reading-terms-us-uk.test.mjs",
+      "status": "done",
+      "progress": "色で文を呼ぶ言い方7か所（記号の見方の判断のしかた3つと④での見え方、読む手順1の題と本文、トピックセンテンスのひとこと、パラグラフリーディングの手順、読む前に決めること2本、「赤（トピックセンテンス）は付きません」）を、トピックセンテンスと内容で呼ぶ言い方にした。色は「④では薄い赤の帯が付く」と見え方の説明だけに残した。英語の長文の読み方のファイル全部（データ・道具・部品・画面）で、テストが止める"
+    },
+    {
+      "id": "contrast-explanation",
+      "text": "逆接の接続語（▷◁）の説明を見直す：等位接続詞 but・yet、接続副詞 however・nevertheless など、従属接続詞（譲歩）although・though・even though、対比の while・whereas・on the other hand を品詞と働きで正しく分け、「後ろがいつも言いたいこと」と決めつけない読み方にする",
+      "population": "逆接・譲歩・対比を説明する文すべて（記号の見方・読む手順・読解ルール・読み方のひとこと・トピックセンテンスの見つけ方・講師の解説の文）",
+      "check": "node --test tests/reading-terms-us-uk.test.mjs",
+      "status": "done",
+      "progress": "逆接の記号（▷◁）の説明を、逆接（but・however）・譲歩（although・It is true that … but）・対比（on the other hand・whereas）の3つの働きに分け、品詞（等位接続詞・接続副詞・従属接続詞、however の前はピリオドかセミコロン）を書いた。「前は認める内容、後ろが言いたいこと」と位置で決める言い方をやめ、重く読むのは主節（譲歩の節が後ろに来ても同じ）、対比は段落の結論で決める、とした。直した所：記号の見方の名前・見分ける語・意味・判断のしかた・④での見え方、読む手順2、トピックセンテンスの見つけ方、記号と手順と読解ルールのひとこと、読解ルールの注意、④の段落の解説の手がかり。用語の表に「譲歩」「対比」を足した"
+    },
+    {
+      "id": "us-uk-research",
+      "text": "英米の英語教育（米の Common Core の読解の基準、英の National Curriculum、読解指導で使われる方法）を調べ、参考資料の記録を docs に残す（画面には出典を出さない決まり）",
+      "population": "調べた資料すべて",
+      "check": "node --test tests/reading-terms-us-uk.test.mjs",
+      "status": "done",
+      "progress": "米の Common Core（読解の anchor standards）、英の National Curriculum（Key stage 3・4）、文章の組み立ての5つの型と目印の語、譲歩と対比の区別（British Council・KTH・VOA）、They Say / I Say の譲歩と反論の型、物語の要約 Somebody Wanted But So Then、筆者の目的、主張・根拠・理由づけ、文脈の手がかり、下見と予測を調べ、docs/reading-us-uk-references.md に資料（12以上のURL）と活かした所・活かさなかったものを書いた。Common Core の公式の頁は開けず、学区の配布資料の写しで確かめた"
+    },
+    {
+      "id": "us-uk-content",
+      "text": "調べた結果から、読解の要点に活かせる読み方（中身をばらさない読む前の道具）を選んで載せる",
+      "population": "英語の長文 99本の読解の要点のページ",
+      "check": "node --test tests/reading-terms-us-uk.test.mjs",
+      "status": "done",
+      "progress": "要点のページに「英米の学校で教える読み方」を足し、下見・筆者の目的・文章の組み立ての5つの型・主張と根拠と理由づけ（譲歩と反論の型を含む）・物語を一文にまとめる型・知らない語の意味を推す手がかりの6つから、文章の種類に合うものを出す（99本すべてに3〜5つ）。どれも本文の中身に触れない一般の道具"
+    },
+    {
+      "id": "audit-and-ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

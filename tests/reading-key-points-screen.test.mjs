@@ -13,6 +13,7 @@ import { svocReadingGuideFor } from '../src/lib/svocReadingGuide.js'
 import { readingKeyPointGuidesFor } from '../src/lib/readingKeyPointGuides.js'
 import { READING_INSTRUCTOR_NOTES } from '../src/data/reading-instructor-notes.js'
 import { PARAGRAPH_READING_GENRES } from '../src/data/reading-instructor-guide.js'
+import { readingStrategyToolsFor } from '../src/data/reading-strategy-tools.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SHOT = process.env.READING_KEY_POINTS_SHOT ?? ''
@@ -95,6 +96,9 @@ test('screen: 3つの一覧の代表のカードから要点のページを開�
       // 道具：読む前に決めること・読み方の型・（論説・説明文は）パラグラフリーディング・読解ルール・記号の見方・講師のひとこと。
       assert.ok(text.includes(note.lead.slice(0, 20)), `${item.id}：読む前に決めること`)
       assert.equal(await view.locator('[data-reading-type-guide]').count(), 1, `${item.id}：読み方の型`)
+      // 英米の学校で教える読み方の道具（requests/2026-12-18-reading-terms-us-uk-review.json）。
+      assert.equal(await view.locator('[data-reading-strategy-tools]').count(), 1, `${item.id}：英米の読み方`)
+      assert.equal(await view.locator('[data-reading-strategy-tool]').count(), readingStrategyToolsFor(data.item.genre).length, `${item.id}：道具の数`)
       const essay = PARAGRAPH_READING_GENRES.includes(data.item.genre)
       assert.equal(await view.locator('[data-reading-paragraph-reading]').count(), essay ? 1 : 0, `${item.id}：パラグラフリーディング`)
       assert.equal(await view.locator('[data-reading-key-point-rule]').count(), guides.ruleCount, `${item.id}：読解ルール`)
@@ -114,7 +118,7 @@ test('screen: 3つの一覧の代表のカードから要点のページを開�
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${item.id}：横のはみ出し`)
       if (SHOT) await page.screenshot({ path: `${SHOT}-${item.group}.png`, fullPage: true })
       if (SHOT) {
-        for (const [name, selector] of [['lead', '[data-reading-before-lead]'], ['type', '[data-reading-type-guide]'], ['paragraph', '[data-reading-paragraph-reading]'], ['marks', '[data-prep-mark-guide]'], ['kinds', '[data-mark-guide-kinds]']]) {
+        for (const [name, selector] of [['lead', '[data-reading-before-lead]'], ['type', '[data-reading-type-guide]'], ['paragraph', '[data-reading-paragraph-reading]'], ['marks', '[data-prep-mark-guide]'], ['kinds', '[data-mark-guide-kinds]'], ['tools', '[data-reading-strategy-tools]']]) {
           if (await view.locator(selector).count() === 0) continue
           await view.locator(selector).evaluate((element) => element.scrollIntoView({ block: 'start' }))
           await page.screenshot({ path: `${SHOT}-${item.group}-${name}.png` })

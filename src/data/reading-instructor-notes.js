@@ -72,7 +72,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     roles: Object.freeze([[1, 'purpose'], [6, 'supporting'], [12, 'request'], [13, 'concluding']]),
   }),
   p_4_emergency_map: Object.freeze({
-    lead: '4段落の説明文で、パラグラフリーディングが使えます。各段落のトピックセンテンス（④文型の赤）を探して段落の話題を一言にし、so や Because の文で「何が理由で、どうしたか」を矢印でつなぎながら読みます。',
+    lead: '4段落の説明文で、パラグラフリーディングが使えます。各段落のトピックセンテンス（④文型で薄い赤の帯が付く文）を探して段落の話題を一言にし、so や Because の文で「何が理由で、どうしたか」を矢印でつなぎながら読みます。',
     points: Object.freeze([
       Object.freeze([2, '第1段落の1文目は背景（大雨で道に水があふれる）で、言いたいことは2文目の「安全な地図を作ることにした」です。背景の文を読み流し、トピックセンテンスで段落の話題をつかみます。']),
       Object.freeze([5, 'so（▷）の前が理由（水がすぐ上がる）、後ろが対策（別の道に印を付けた）です。理由と対策の組は、Why を聞く設問の定番です。']),
@@ -380,7 +380,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   p_ext_1000_civic_decisions: Object.freeze({
-    lead: '約1,000語・20段落の長い論説文で、各段落が短い主張を1つずつ持っています。全部を同じ重さで読むと時間が足りません。まず各段落のトピックセンテンス（赤）だけを追って「どの段落に何の話があるか」の地図を作り、設問で聞かれた段落だけを精読します。',
+    lead: '約1,000語・20段落の長い論説文で、各段落が短い主張を1つずつ持っています。全部を同じ重さで読むと時間が足りません。まず各段落のトピックセンテンスだけを追って「どの段落に何の話があるか」の地図を作り、設問で聞かれた段落だけを精読します。',
     points: Object.freeze([
       Object.freeze([3, 'a practice rather than a title（肩書ではなく、実際の行い）が、文章全体を通す主張の1つ目です。therefore で、前の2文目（仕組みを知る人の声しか届かない）から導かれています。']),
       Object.freeze([27, 'not a courtesy ... but a condition の対比で、「情報を開くことは、役人の親切ではなく、正直な議論の条件だ」と述べます。not A but B の B が筆者の主張で、設問の正解はこちらです。']),

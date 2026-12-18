@@ -7,7 +7,7 @@ import { MarkText } from '../components/MarkFigure.jsx'
 import { getReadingKeyPointItem } from '../lib/readingKeyPoints.js'
 import { readingKeyPointGuidesFor } from '../lib/readingKeyPointGuides.js'
 import { readingInstructorNoteFor } from '../data/reading-instructor-notes.js'
-import { ParagraphReading, ReadingTypeGuide } from '../components/ReadingInstructorSections.jsx'
+import { ParagraphReading, ReadingStrategyTools, ReadingTypeGuide } from '../components/ReadingInstructorSections.jsx'
 
 // 読解の要点（requests/2026-12-18-reading-key-points.json。「場面の束から読む」を置きかえた）。
 // 長文1本（params.passageId）のページだけを出す。長文の一覧は「長文を読む」・基礎長文・名作の一覧と重なるので持たず、
@@ -53,6 +53,7 @@ function ReadingKeyPointPage({ id }) {
 
         <ReadingTypeGuide genre={item.genre} />
         <ParagraphReading genre={item.genre} />
+        <ReadingStrategyTools genre={item.genre} />
 
         {guides && guides.ruleCount > 0 && (
           <Card className="p-4" data-reading-key-point-rules={guides.ruleCount}>
