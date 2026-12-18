@@ -48,10 +48,13 @@ fail() {
 [ ${#FILES[@]} -gt 0 ] || fail "写すファイルがない" usage
 REPO=$(git rev-parse --show-toplevel) || fail "リポジトリの中で動かす" usage
 WORK=${WORK:-"${TMPDIR:-/tmp}/study-app-ship-$$"}
-CLONE="$WORK/ship-clone"
-LOG="$WORK/ship-audit.log"
 ORIGIN=$(git -C "$REPO" remote get-url origin) || fail "origin がない" usage
 mkdir -p "$WORK"
+# 作業場所は絶対パスにする。相対パス（-w ../ship）のままだと、clone の中へ移ったあとで記録の場所を見失い、
+# 「npm ci が通らない」と道具の不具合に数えていた（2026-12-18）。
+WORK=$(cd "$WORK" && pwd) || fail "作業場所に入れない（$WORK）" usage
+CLONE="$WORK/ship-clone"
+LOG="$WORK/ship-audit.log"
 # 同じ作業場所で2つ動くと、互いの clone を消す（2026-12-10、「clone できない」の1回）。2つ目は始めずに止める。
 WORK_LOCK="$WORK/.ship.pid"
 if [ -f "$WORK_LOCK" ] && kill -0 "$(cat "$WORK_LOCK" 2>/dev/null)" 2>/dev/null; then

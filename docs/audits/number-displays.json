@@ -47,7 +47,7 @@
  ],
  "counts": {
   "record": 134,
-  "data-count": 383,
+  "data-count": 382,
   "session-position": 206,
   "result": 153,
   "selection": 44,
@@ -3769,7 +3769,7 @@
   {
    "id": "125a064521bb",
    "file": "src/screens/BasicReading.jsx",
-   "line": 169,
+   "line": 150,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label={`英検${level.label}の${passages.length}本・${passages.length * 3}問の、読んだ長文とルールの問題の最近の結果`}"
@@ -3777,7 +3777,7 @@
   {
    "id": "df0af3d5cb71",
    "file": "src/screens/BasicReading.jsx",
-   "line": 197,
+   "line": 178,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<p className=\"text-[10px] font-black text-ink/40\">{index + 1}本目</p>"
@@ -3785,7 +3785,7 @@
   {
    "id": "4b3c20e353d6",
    "file": "src/screens/BasicReading.jsx",
-   "line": 211,
+   "line": 192,
    "kind": "result",
    "verdict": "ok",
    "text": "<Check size={12} /> 正解 {result.correct}/{result.total}問"
@@ -3793,7 +3793,7 @@
   {
    "id": "f72ce4cefb65",
    "file": "src/screens/BasicReading.jsx",
-   "line": 242,
+   "line": 223,
    "kind": "data-count",
    "verdict": "ok",
    "text": "right={level ? <Chip color={level.color}>{basicReadingPassagesForLevel(levelId).length}本</Chip> : null}"
@@ -6722,7 +6722,7 @@
   {
    "id": "3d6e8a52d4b5",
    "file": "src/screens/LiteratureLibrary.jsx",
-   "line": 76,
+   "line": 78,
    "kind": "record",
    "verdict": "ok",
    "text": "<span>{literatureCompletionCount(readingsDone)}/{PUBLIC_DOMAIN_LITERATURE.length}作品</span>"
@@ -6730,26 +6730,26 @@
   {
    "id": "86b4ae1b6854",
    "file": "src/screens/LiteratureLibrary.jsx",
-   "line": 133,
+   "line": 116,
    "kind": "record",
    "verdict": "ok",
    "text": "{total}作品・読了 {done}"
   },
   {
+   "id": "527b5784adc8",
+   "file": "src/screens/LiteratureLibrary.jsx",
+   "line": 152,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "{work.kind === 'english' && <ReadingGenreWords genre={readingGenreFor(work.id)} words={literatureWordCount(work)} />}"
+  },
+  {
    "id": "2d029dc6d2fd",
    "file": "src/screens/LiteratureLibrary.jsx",
-   "line": 178,
+   "line": 162,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>{literatureParagraphs(work).length}段落・{literatureSentences(work).length}文</span>"
-  },
-  {
-   "id": "b6ee8abc9b9b",
-   "file": "src/screens/LiteratureLibrary.jsx",
-   "line": 179,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "{work.kind === 'english' && <span>原文 {literatureWordCount(work)}語</span>}"
   },
   {
    "id": "bf2f88c9ba31",
@@ -8042,17 +8042,9 @@
    "text": "<div className=\"font-display text-2xl font-extrabold text-amber-700\">{preview.summary.streak}</div>"
   },
   {
-   "id": "8c21a24d162d",
-   "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 41,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "subtitle={`英語の長文${READING_KEY_POINT_ITEMS.length}本。文章の流れと主張、読み違えやすい文のキーポイント`}"
-  },
-  {
    "id": "400fcff244fe",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 138,
+   "line": 32,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<ScreenHeader title={item.title} subtitle={`読解の要点・${item.genre}・${item.words.toLocaleString('ja-JP')}語`} />"
@@ -8060,7 +8052,7 @@
   {
    "id": "94eed10ba3ae",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 157,
+   "line": 51,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black\">{`P${index + 1}`}</span> {paragraph.role}"
@@ -8068,7 +8060,7 @@
   {
    "id": "ff8d353f1b72",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 168,
+   "line": 62,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<h2 className=\"text-xs font-extrabold\">{`キーポイント（${keypoints.length}）`}</h2>"
@@ -8092,7 +8084,7 @@
   {
    "id": "d9dca139db3a",
    "file": "src/screens/ReadingList.jsx",
-   "line": 87,
+   "line": 68,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"mt-2 text-[10px] font-bold text-ink/45\">読了と読解チェックの最近の結果を、全{ALL_PASSAGES.length}題でまとめて表示</p>"

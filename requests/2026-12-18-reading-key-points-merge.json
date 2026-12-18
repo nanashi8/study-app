@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-18-reading-key-points-merge",
+  "title": "読解の要点の一覧をなくし、要点は長文を読むの各カードの［要点の確認］からだけ開く",
+  "asked": [
+    "「長文を読む」の中の長文のリストと「読解の要点」の中のリストが重複するので、長文を読む直下にまとめなさい。"
+  ],
+  "sessions": [
+    "1311b31c-8aa4-4202-8588-c4de9f73e0b7"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "no-duplicate-catalog",
+      "text": "読解の要点の一覧（長文の2つ目のリスト）と、そこへ行く入口のカードをなくす。長文を読む・基礎長文・名作の一覧から読解の要点の一覧へ行く入口は出さない",
+      "population": "読解の要点の一覧1画面と入口のカード3枚（長文を読む・基礎長文・名作に親しむ）",
+      "check": "node --test tests/reading-key-points-merge.test.mjs",
+      "status": "done",
+      "progress": "読解の要点の一覧の画面（組と級のタブ・99枚のカード）と、入口のカード3枚（長文を読む・基礎長文・名作に親しむ）をなくした。要点の画面は長文1本（passageId）のページだけで、src の行き先4か所（長文を読む・基礎長文・名作・読解の準備）はどれも長文1本を開く"
+    },
+    {
+      "id": "every-passage-reachable",
+      "text": "英語の長文の全部の要点が、その長文が並ぶ一覧のカードの［要点の確認］から開ける（長文を読む42本・基礎長文50本・名作の英語7作品）",
+      "population": "英語の長文 99本",
+      "check": "node --test tests/reading-key-points-merge.test.mjs",
+      "status": "done",
+      "progress": "99本中99本。長文を読む42本・基礎長文50本は前からカードに［要点の確認］があり、名作の英語7作品は名作に親しむのカードに［要点の確認］［本文を読む］とジャンル名・語数を足した（「原文◯語」は語数の欄へ）。画面では3つの一覧の代表1本ずつを押して要点のページと本文へ進むことを確かめた（tests/reading-key-points-screen.test.mjs）"
+    },
+    {
+      "id": "ship-tool-relative-work",
+      "text": "公開の道具（scripts/ship-from-clone.sh）が、作業場所を相対パス（-w ../ship）で渡されても記録の場所を見失わない（この依頼の1回目の公開で「npm ci が通らない」と道具の不具合に数えて止まったため）",
+      "population": "公開の道具の作業場所の扱い（-w の値すべて）",
+      "check": "node --test tests/project-skills.test.mjs",
+      "status": "done",
+      "progress": "作業場所を作ったあとすぐ絶対パスにしてから clone と記録の場所を決めるようにした。相対パスで道具を動かし、絶対パスで扱われることを確かめた"
+    },
+    {
+      "id": "audit-and-ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

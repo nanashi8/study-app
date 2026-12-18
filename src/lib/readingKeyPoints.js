@@ -14,19 +14,14 @@ import { READING_PARAGRAPH_GUIDES } from '../data/reading-paragraph-guides.js'
 import { READING_KEYPOINTS } from '../data/reading-keypoints.js'
 import { READING_GISTS } from '../data/reading-gists.js'
 
-export const READING_KEY_POINT_GROUPS = Object.freeze([
-  Object.freeze({ id: 'passage', label: '長文' }),
-  Object.freeze({ id: 'basic', label: '基礎長文' }),
-  Object.freeze({ id: 'literature', label: '名作の英語' }),
-])
-
 const LEVEL_ORDER = new Map(READING_LEVELS.map((level, index) => [level.id, index]))
 const byLevel = (a, b) => (LEVEL_ORDER.get(a.level) ?? 99) - (LEVEL_ORDER.get(b.level) ?? 99)
 
 // 英語の名作（古文・漢文の作品は id が lit_en_ で始まらない）。
 const ENGLISH_WORKS = PUBLIC_DOMAIN_LITERATURE.filter((work) => work.id.startsWith('lit_en_'))
 
-/** 長文1本の行き先と見出し。open は本文を読む画面。 */
+/** 長文1本の行き先と見出し。open は本文を読む画面。group は本文の取り出し先（長文・基礎長文・名作の英語）。
+ * 一覧の画面は持たない。要点のページは、長文が並ぶ各一覧のカードの［要点の確認］から開く（requests/2026-12-18-reading-key-points-merge.json）。 */
 export const READING_KEY_POINT_ITEMS = Object.freeze([
   ...[...ALL_PASSAGES].sort((a, b) => byLevel(a, b) || Number(a.extended) - Number(b.extended)).map((passage) => Object.freeze({
     id: passage.id,
@@ -65,12 +60,6 @@ export const READING_KEY_POINT_ITEMS = Object.freeze([
 
 const ITEMS_BY_ID = new Map(READING_KEY_POINT_ITEMS.map((item) => [item.id, item]))
 export const getReadingKeyPointItem = (id) => ITEMS_BY_ID.get(id) ?? null
-
-/** その組の級（READING_LEVELS の順）。名作は級で分けない。 */
-export function readingKeyPointLevels(groupId) {
-  const ids = new Set(READING_KEY_POINT_ITEMS.filter((item) => item.group === groupId && item.level).map((item) => item.level))
-  return READING_LEVELS.filter((level) => ids.has(level.id))
-}
 
 function sentencesOf(item) {
   if (item.group === 'passage') return ALL_PASSAGES.find((passage) => passage.id === item.id)?.sentences ?? []

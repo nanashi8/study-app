@@ -10,7 +10,9 @@ import { ScreenHeader } from '../components/AppShell.jsx'
 import { Card, Chip, cx } from '../components/ui.jsx'
 import { LearningStatusBars } from '../components/LearningStatusBars.jsx'
 import { summarizeCompletionItems } from '../lib/contentProgress.js'
-import { ArrowRight, Check, Headphones, Lightbulb } from '../components/Icons.jsx'
+import { ArrowRight, Check, Headphones } from '../components/Icons.jsx'
+import { ReadingEntryButtons, ReadingGenreWords } from '../components/ReadingEntryParts.jsx'
+import { readingGenreFor } from '../data/reading-genres.js'
 import { readChoice } from '../lib/screenParams.js'
 
 const FILTERS = [
@@ -87,25 +89,6 @@ export function LiteratureLibraryScreen() {
           </p>
         </Card>
 
-        <Card className="overflow-hidden" data-reading-key-points-entry data-return-row="readingKeyPoints">
-          <button
-            type="button"
-            onClick={() => navigate('readingKeyPoints', { group: 'literature' })}
-            className="flex w-full items-center gap-3 p-4 text-left active:bg-teal-50"
-          >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-700">
-              <Lightbulb size={21} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-display text-base font-extrabold text-ink">{'英語の名作の読解の要点'}</span>
-              <span className="mt-0.5 block text-xs font-bold leading-relaxed text-ink/50">
-                {'作品ごとに、場面の流れと要点・読み違えやすい文の読み方をまとめて見る'}
-              </span>
-            </span>
-            <ArrowRight size={19} className="shrink-0 text-teal-600" />
-          </button>
-        </Card>
-
         <div className="grid grid-cols-4 rounded-2xl bg-teal-100 p-1">
           {FILTERS.map((item) => (
             <button
@@ -166,6 +149,7 @@ export function LiteratureLibraryScreen() {
                         {work.title}
                       </h3>
                       <p className="mt-0.5 text-sm font-bold text-ink/55">{work.titleJa}</p>
+                      {work.kind === 'english' && <ReadingGenreWords genre={readingGenreFor(work.id)} words={literatureWordCount(work)} />}
                       <p className="mt-2 text-xs font-bold leading-relaxed text-ink/45">
                         {work.blurb}
                       </p>
@@ -176,9 +160,16 @@ export function LiteratureLibraryScreen() {
                   <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink/5 pt-3 text-[11px] font-extrabold text-ink/40">
                     <span>{work.authorJa}（{work.authorYears}）</span>
                     <span>{literatureParagraphs(work).length}段落・{literatureSentences(work).length}文</span>
-                    {work.kind === 'english' && <span>原文 {literatureWordCount(work)}語</span>}
                   </div>
                 </button>
+                {/* 英語の作品は、ほかの長文の一覧と同じく、要点の確認と本文を読むのボタンを置く（読解の要点はこのボタンから開く）。 */}
+                {work.kind === 'english' && (
+                  <ReadingEntryButtons
+                    title={work.titleJa}
+                    onKeyPoints={() => navigate('readingKeyPoints', { passageId: work.id })}
+                    onRead={() => navigate('literatureReader', { workId: work.id })}
+                  />
+                )}
               </Card>
             )
           })}

@@ -236,6 +236,8 @@ class Phone {
         readingPrep: { passageId },
         reader: { passageId },
         readingSummary: { passageId },
+        // 読解の要点は長文1本のページだけ（一覧の画面は 2026-12-18 になくした。requests/2026-12-18-reading-key-points-merge.json）。
+        readingKeyPoints: { passageId },
         basicReading: { level: '2' },
         basicReadingPrep: { passageId: 'br2_food_waste' },
         basicReadingLesson: { passageId: 'br2_food_waste' },
