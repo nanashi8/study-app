@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-18-gendai-logic-badge-below",
+  "title": "現代文の②本文の論理の印の札（A・B・＝・具・抽・因・果・動・言・景・情）を、英語の④文型の記号のように語句の下に置き、本文の字と重ならないようにする",
+  "asked": [
+    "英語の文型記号のような位置に本文と被らないように表示できないか。"
+  ],
+  "sessions": [
+    "97e03695-77c1-496a-8fe1-e34c9d1d0a7f"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "badges-below-no-overlap",
+      "text": "札を、語句の頭の字の下（語句の下線のさらに下）に置き、どの札も本文の字・ほかの札と重ならない。札は語句の頭の字の真下から始まる",
+      "population": "全23本の②本文の札の全部（論理の印の語句774か所の札）を、375px と 448px の幅で",
+      "check": "node --test tests/gendai-logic-badge-position.test.mjs",
+      "status": "done",
+      "progress": "全23本の札を375px・448pxの両方で測り、重なり0件（札は語句の頭の字の真下・下線の下）。本文の行の高さを 1.55rem から 3.05 倍に広げ、札は本文の中だけ一回り小さく（11px）、文の番号は字に2px寄せた。前から本文の行の高さはアプリ全体の読みやすさの決まりに上書きされ、leading-loose が効いていなかったので、同じ強さで後ろに書いて上書きした"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更の全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

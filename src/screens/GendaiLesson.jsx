@@ -76,7 +76,7 @@ function StepTitle({ step, children }) {
 function SentenceNumber({ number }) {
   return (
     <span
-      className="pointer-events-none absolute -left-1 -top-2 select-none text-[9px] font-black leading-none text-ink/30"
+      className="pointer-events-none absolute -left-1 -top-1 select-none text-[9px] font-black leading-none text-ink/30"
       aria-hidden="true"
       data-sentence-number
     >
@@ -115,7 +115,7 @@ function LayeredPiece({ piece, layers, children }) {
     const first = piece.logicFirst
     node = (
       <span className={cx('gd-logic', `gd-logic-${LOGIC_CLASS[logic.labels[0].mark] ?? 'eq'}`)} data-gendai-logic={logic.labels.map((label) => label.label).join(' ')}>
-        {/* 札は語句の頭の字の上に浮かせる（幅を取らないので、行の折り返しと両端そろえが変わらず、本文の字の並びにも入らない）。 */}
+        {/* 札は語句の頭の字の下に置く（英語の④文型の役割の名前の位置。幅を取らないので、行の折り返しと両端そろえが変わらず、本文の字の並びにも入らない）。 */}
         {first && (
           <span className="gd-logic-anchor">
             <span className="gd-logic-badges">
@@ -642,7 +642,7 @@ function GendaiLesson({ passageId }) {
       <div
         ref={passageBoxRef}
         className={cx(
-          'relative -mx-1 space-y-5 rounded-2xl bg-white px-3 py-5 text-justify text-base leading-loose text-ink shadow-card',
+          'gd-passage-lines relative -mx-1 space-y-5 rounded-2xl bg-white px-3 py-5 text-justify text-base text-ink shadow-card',
           !shownMarks.mark && 'dm-hide-mark',
           !shownMarks.wavy && 'gd-hide-wavy',
           !shownMarks.paren && 'gd-hide-paren',
