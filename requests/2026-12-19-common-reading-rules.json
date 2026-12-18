@@ -11,7 +11,7 @@
   "sessions": [
     "1ee0d1d1-30b1-48b3-b523-19133ff9f1a9"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "draft-maps-all-rules",
@@ -100,14 +100,16 @@
       "text": "公開の道具が、新しく足したテストの失敗を「origin の main だけで落ちる（main が壊れている）」と取りちがえた不具合を直す（2026-12-19、この依頼の公開で tests/common-reading-rules.test.mjs が落ち、全セッションに【main が壊れている】が出た）。写す前の origin にないテストのファイルは、origin で流し直す対象から外し、外したものしか残らなければ自分の変更と判定する",
       "population": "originCheck が流し直す、落ちたテストのファイルの全件（origin にあるもの・ないもの）",
       "check": "node --test tests/ship-tool-health.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "落ちたテストのうち origin にないもの・あるものの2通りをテストに足し、tests/ship-tool-health.test.mjs（18本）が通った"
     },
     {
       "id": "shipped",
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えた全ファイル",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "1回目は、作業ツリーのほかのセッションの未コミットの題から文書を書き出したため落ちた（文書から今のルールの題を外して直した）。2回目に全教材監査を通して a576799f を push し、公開まで通った"
     }
   ]
 }
