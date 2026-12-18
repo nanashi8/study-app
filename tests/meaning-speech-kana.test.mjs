@@ -24,9 +24,10 @@ test('英単語の全見出し語で、意味の漢字はすべて台帳のか�
   // 入った4語（feud・consecrate・appeasement・licentious）が入って 8,325 → 8,322 語。
   // 説明の言葉にしたので、かたまりは 16,322 → 16,380（requests/2026-12-15-hard-meaning-words.json）。
   // 2026-12-18、英和辞書の抜けの見出し語で、漢字のある意味の語が +272（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(wordsWithKanji, 8322 + 272)
-  assert.equal(runs, 16380 + 574)
-  assert.equal(Object.keys(MEANING_SPEECH_KANA).length, 8322 + 272)
+  // 2026-12-19、同じ依頼の d〜h で、漢字のある意味の語が +251。
+  assert.equal(wordsWithKanji, 8322 + 272 + 251)
+  assert.equal(runs, 16380 + 574 + 500)
+  assert.equal(Object.keys(MEANING_SPEECH_KANA).length, 8322 + 272 + 251)
   const withKanji = ALL_WORDS.filter((word) => /\p{Script=Han}/u.test(spokenMeaning(word.id)))
   assert.deepEqual(withKanji.map((word) => word.id), [])
 })

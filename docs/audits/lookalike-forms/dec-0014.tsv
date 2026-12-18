@@ -46,8 +46,8 @@ A	deflation	切り方
 A	inflate	切り方
 A	inflation	切り方
 Z	同源	defrost frost
-C	gene	gene genetic / general generalist generalize generally generate generation generosity generous generously degenerate	gene（遺伝子）・genetic はギリシャ語 genos「生まれ」、general・generate・generous はラテン語 genus「生まれ・種族」から来た語で、同じ古い語根から分かれた遠い親戚。
-K	gene	general	distant	gene・genetic の元のギリシャ語 genos・genesis と、general・generate の元のラテン語 genus「生まれ・種族」は、同じ古い語根から分かれた遠い親戚。
+# 2026-12-19、gen のカード（genus・genos を同じ仲間とする）に合わせ、遠い親戚のまとまりから同源へ（requests/2026-12-18-dictionary-basic-word-gaps.json）
+Z	同源	gene genetic genetically genetics general generalist generalize generally generate generation generator generic generosity generous generously degenerate
 C	delet	delete / deleterious	deleterious（有害な）はギリシャ語 dēlētērios「害を与える」から来た語で、delete（削除する。ラテン語 dēlēre「消し去る」）とは別の語。
 C	liberate	liberate / deliberately	deliberate（故意の・慎重な）は de＋liberate（解放する）ではなく、dē-「すっかり」＋ lībrāre「てんびんにかける」（lībra「てんびん」から）から来た語。
 C	light	light lighten lighting lightning enlighten enlightening enlightenment / light_2 lighten_2 / delight delighted delightful	light（光）と light（軽い）は、たまたま同じつづりになった別の語。delight（喜び）は de＋light ではなく、ラテン語 dēlectāre「楽しませる」から来た語で、gh はあとから light に似せて加えられたつづり。

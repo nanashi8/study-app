@@ -6,9 +6,7 @@ import assert from 'node:assert/strict'
 import { ALL_WORDS } from '../src/data/vocab.js'
 import { inflectionLookup, searchDictionary } from '../src/lib/dictionary.js'
 import { ADDED_HEADWORDS, auditBasicWordCoverage, basicWordPopulation } from '../scripts/checks/basic-word-coverage.mjs'
-import { WORDS_MORE140 } from '../src/data/words141.js'
-import { WORDS_MORE141 } from '../src/data/words142.js'
-import { WORDS_MORE142 } from '../src/data/words143.js'
+import { readdirSync } from 'node:fs'
 
 test('母集団は第1段・第2段の英小文字だけの語 10,713語で、外した語の台帳に誤りがない', () => {
   assert.equal(basicWordPopulation().length, 10713)
@@ -16,9 +14,14 @@ test('母集団は第1段・第2段の英小文字だけの語 10,713語で、�
   assert.deepEqual(result.problems, [])
 })
 
-test('ADDED_HEADWORDS は、この依頼で足した見出し語（words141.js 以降と同じつづりの別の語 bat_2・cricket_2）の数', () => {
-  const added = [...WORDS_MORE140, ...WORDS_MORE141, ...WORDS_MORE142].map((word) => word.id)
-  const homographs = ['bat_2', 'cricket_2']
+// この依頼で足した単語ファイル（words141.js 以降）と、同じつづりの別の語。
+const ADDED_FILES = readdirSync(new URL('../src/data/', import.meta.url)).filter((name) => /^words(\d+)\.js$/.test(name) && Number(name.match(/\d+/)[0]) >= 141)
+const ADDED_HOMOGRAPHS = ['bat_2', 'cricket_2']
+
+test('ADDED_HEADWORDS は、この依頼で足した見出し語（words141.js 以降と同じつづりの別の語）の数', async () => {
+  const added = []
+  for (const name of ADDED_FILES) for (const word of Object.values(await import(`../src/data/${name}`))[0]) added.push(word.id)
+  const homographs = ADDED_HOMOGRAPHS
   for (const id of homographs) assert.ok(ALL_WORDS.some((word) => word.id === id), id)
   assert.equal(new Set(added).size, added.length)
   assert.equal(added.length + homographs.length, ADDED_HEADWORDS)

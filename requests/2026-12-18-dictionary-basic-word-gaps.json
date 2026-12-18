@@ -29,7 +29,7 @@
       "population": "english-words-10 と english-words-20 の英小文字だけの語 10,713語（2026-12-18 の始めは引けない語 2,186語）",
       "check": "node scripts/checks/basic-word-coverage.mjs",
       "status": "todo",
-      "progress": "2026-12-18 第1回の公開：頭文字 a〜c は母集団の全語が引ける（見出し語 301語・同じつづりの別の語 bat_2・cricket_2・既にある語に動詞などのほかの意味を足した40件と変化形）。外した語は20語（下品な語 bastard・bastards・bugger・buggers・crap・cums・ass、切れ端 cs、人名 cumming、まれな語 assort・assorting・assorts・baud・buss・bearding・cased・cant・char・chars、別の形 backwards）。d〜z の 1,713語はまだ"
+      "progress": "2026-12-18 第1回の公開：頭文字 a〜c は母集団の全語が引ける（見出し語 301語・同じつづりの別の語 bat_2・cricket_2・既にある語に動詞などのほかの意味を足した40件と変化形）。外した語は20語（下品な語 bastard・bastards・bugger・buggers・crap・cums・ass、切れ端 cs、人名 cumming、まれな語 assort・assorting・assorts・baud・buss・bearding・cased・cant・char・chars、別の形 backwards）。2026-12-19 第2回：頭文字 d〜h も母集団の全語が引ける（見出し語 269語・既にある語のほかの意味と変化形、外した語 18語は docs/audits/basic-word-coverage.json）。i〜z の 1,291語はまだ"
     },
     {
       "id": "new-words-complete",
@@ -37,7 +37,7 @@
       "population": "この依頼で足した見出し語・品詞の全部（全見出し語を走査する既存のゲートで確かめる）",
       "check": "node scripts/run-tests.mjs && npm run check:content",
       "status": "todo",
-      "progress": "a〜c の 303語はすべての台帳と全テスト・中身の検査を通した（10語の文章 34本を足した）。d〜z はまだ"
+      "progress": "a〜c の 303語はすべての台帳と全テスト・中身の検査を通した（10語の文章 34本を足した）。d〜h の 269語も同じ台帳をそろえ、10語の文章 31本を足した（公開前の全テストは確認中）。i〜z はまだ"
     },
     {
       "id": "dictionary-screen",

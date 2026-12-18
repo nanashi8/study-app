@@ -87,8 +87,9 @@ function checkFamilies(deck, headId, source, size) {
 
 test('word-forms.js の全まとまりの全語を苦手にした級の回で、派生語を全部すぐあとに続ける（暗記・テスト）', () => {
   // 2026-12-18、英和辞書の抜けを見出し語にして形のまとまりが 1,905 → 1,957、語が 4,822 → 4,999（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(WORD_FORM_GROUPS.length, 1957)
-  assert.equal(ALL_MEMBERS.length, 4999)
+  // 2026-12-19、同じ依頼の d〜h で形のまとまりが 1,957 → 2,017。
+  assert.equal(WORD_FORM_GROUPS.length, 1957 + 60)
+  assert.equal(ALL_MEMBERS.length, 4999 + 187)
   let checked = 0
   for (const id of ALL_MEMBERS) {
     const word = WORDS_BY_ID[id]
@@ -104,7 +105,7 @@ test('word-forms.js の全まとまりの全語を苦手にした級の回で、
     }
     checked += 1
   }
-  assert.equal(checked, 4999)
+  assert.equal(checked, 4999 + 187)
 })
 
 test('分野・品詞・全語の回と、出題バランスを手で指定した回でも続ける', () => {

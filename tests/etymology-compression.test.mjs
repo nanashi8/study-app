@@ -268,7 +268,8 @@ test('既存語源パックを固定し、2種の補完語と同じつづりの�
   // 2026-12-18、英和辞書の抜けを見出し語にした（同じつづりの別の語2つは別の名前空間なので ADDED_HEADWORDS - 2）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   assert.equal(legacyWords.length, 8216 + ADDED_HEADWORDS - 2)
   // 2026-12-18、英和辞書の抜けを見出し語にして、旧パックが82増えた（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(legacyPacks.length, 2782)
+  // 2026-12-19、同じ依頼の d〜h を足して、保存互換の旧パックが61増えた（scripts/check-etymology-learning-quality.mjs の retiredLegacyPacks と同じ）。
+  assert.equal(legacyPacks.length, 2782 + 61)
   assert.equal(completionWords.length, 215)
   assert.equal(curriculum1900Words.length, 420)
   // 2026-12-18、同じつづりの別の語 bat_2・cricket_2 を足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。

@@ -36,8 +36,8 @@ export const ETYMOLOGY_QUALITY_TARGETS = Object.freeze({
   publicWords: 4026,
   publicLinks: 6330,
   quarantinedWords: 4903 + ADDED_HEADWORDS,
-  // 2026-12-18、英和辞書の抜けを見出し語にして、保存互換の旧パックが83増えた。
-  retiredLegacyPacks: 2991 + 83,
+  // 2026-12-18、英和辞書の抜けを見出し語にして、保存互換の旧パックが83増えた。2026-12-19、d〜h を足して61増えた。
+  retiredLegacyPacks: 2991 + 83 + 61,
   wordStories: 8929 + ADDED_HEADWORDS,
 })
 

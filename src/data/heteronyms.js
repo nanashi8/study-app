@@ -137,4 +137,6 @@ export const HETERONYM_CANDIDATES_REVIEWED = Object.freeze([
   'vehement', 'versatile', 'versus', 'when', 'windy', 'yourself', 'zealot',
   // 2026-12-18 英和辞書の抜けを埋めた語（requests/2026-12-18-dictionary-basic-word-gaps.json）。発音辞書の読みの揺れで、意味は変わらない。
   'akin', 'automobile', 'cannot',
+  // 2026-12-19、英和辞書の抜けを見出し語にした（d〜h）。発音辞書の読みの差は強勢の置き方だけで、品詞や意味では変わらない。
+  'effectiveness', 'emotionally',
 ])

@@ -696,7 +696,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 7
     // 2026-12-18、分かりにくい図の書き直しの表 src/data/subjects/figureClarityFixTable.js と当てる部品 figureClarityFixes.js で +2
     // （requests/2026-12-18-subject-figure-clarity.json）。
-    + 2 + 3)
+    + 2 + 3
+    // 2026-12-19、同じ依頼（英和辞書の抜け）の d〜h のデータ words144.js・words145.js・words146.js で +3。
+    + 3)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -965,7 +967,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-18、長文の②語句の段の道具「下線と意味」で +1（requests/2026-12-18-reading-gloss-visibility.json）。
     + 1
     // 2026-12-18、「下線を消す」とコードの断片の分かれで +2（requests/2026-12-18-reading-gloss-clear.json）。
-    + 2 + 3018 + 5)
+    + 2 + 3018 + 5
+    // 2026-12-19、同じ依頼の d〜h の見出し語・ほかの意味・関連語の説明・10語の文章などで +2881。
+    + 2881)
   assert.equal(result.issues.length, 0)
 })
 

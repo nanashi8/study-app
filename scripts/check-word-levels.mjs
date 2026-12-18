@@ -86,7 +86,8 @@ function main() {
     for (const item of source) {
       if (!LEVELS.includes(item.level)) continue
       const at = rank(item.level)
-      for (const token of new Set(englishOf(item).join(' ').toLowerCase().match(/[a-z']+/g) ?? [])) {
+      // 曲がったアポストロフィ（Don’t）も ' と同じに読む。読まないと don と t に割れ、don（身に着ける）が4級に出たことになる（2026-12-19）。
+      for (const token of new Set(englishOf(item).join(' ').toLowerCase().replace(/’/g, "'").match(/[a-z']+/g) ?? [])) {
         const seen = easiest.get(token)
         if (seen === undefined || at < seen) easiest.set(token, at)
       }
@@ -106,7 +107,8 @@ function main() {
     for (const form of inflections(word.word)) {
       // 活用形が別の見出し語と同じつづりなら（clothe の3単現 clothes と名詞 clothes）、その語が出た証拠にしない
       // （2026-12-18、requests/2026-12-18-dictionary-basic-word-gaps.json）。
-      if (form !== word.word.toLowerCase() && wordByHead.has(form)) continue
+      // ほかの見出し語の活用形とも同じつづりなら（doe の複数形 does と do の3単現）、同じく証拠にしない（2026-12-19）。
+      if (form !== word.word.toLowerCase() && (wordByHead.has(form) || (owners.get(form) ?? []).some((other) => other !== word.word.toLowerCase()))) continue
       const at = easiest.get(form)
       if (at !== undefined && (found === undefined || at < found)) found = at
     }
