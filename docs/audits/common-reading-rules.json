@@ -1,0 +1,1334 @@
+{
+  "about": "英語の長文と現代文の読解ルールを、言語に依らない目的ごとにまとめた共通の体系（requests/2026-12-19-common-reading-rules.json）。文はすべて新しく書いた。今のアプリのルール（en・ja の id）は、どの共通ルールに入るかだけを示す。アプリの画面・データはまだ変えていない（利用者の指示「まず体系の文書だけ」）。文書は node scripts/common-reading-rules-doc.mjs で docs/common-reading-rules.md に書き出す",
+  "principle": {
+    "title": "言語がちがっても、読む目的は同じ",
+    "text": "英語でも日本語でも、読解は「書き手が何を言いたいかを、本文の言葉を証拠にしてつかむ」ことです。ちがうのは、言いたいことを並べる順番と、どこまで書いてくれるかです。英語は大事なこと（核心）を先に言ってから説明を足し、説明をはぶかずに書く傾向があります。日本語は説明を先に置いて大事なことを後ろに回し、書いていない結びつきを読み手が補う傾向があります。この体系では、目的を共通のルールにし、言語ごとのちがいは各ルールの「英語では／日本語では」に書きます。",
+    "sources": [
+      "dokkai100-b74",
+      "hinds-gmu"
+    ]
+  },
+  "sources": [
+    {
+      "id": "dokkai100-b74",
+      "label": "利用者の表（教材コンテンツ.xlsx「読解100」B74 行）：英語は核心→説明、日本語は説明→核心の順で情報を出す、という行（文は写さず要約）",
+      "url": "",
+      "short": "利用者の表「読解100」B74"
+    },
+    {
+      "id": "hinds-gmu",
+      "label": "George Mason University, Written Accents「Reader-Responsible vs. Writer-Responsible」（Hinds の類型：英語は書き手責任、日本語は読み手責任。言い方は傾向として書かれている）",
+      "url": "https://writtenaccents.gmu.edu/research-findings/reader-writer-responsible",
+      "short": "Hinds の書き手責任・読み手責任（George Mason University）"
+    },
+    {
+      "id": "ccss-reading",
+      "label": "Common Core State Standards の読む力の到達目標（DePaul 大学の一覧）：本文の証拠を引く・推論（RL.1/RI.1）、人物の反応と変化（RL.3）、中心となる考えと要約（RI.2）、同じ話題の二つの文章を比べる（RI.9）",
+      "url": "https://teacher.depaul.edu/Documents/CommonCoreK-12ReadingStandardswithBoldfacedTerms.pdf",
+      "short": "Common Core State Standards の読む力の到達目標"
+    },
+    {
+      "id": "saitama-shushoku",
+      "label": "埼玉県の学力調査の分析（中学国語）：修飾と被修飾の関係を問う問題の正答率が低く、誤答の31.8%が主語・述語の関係と取り違えた選択肢",
+      "url": "https://www.pref.saitama.lg.jp/documents/78093/p044-p055tyuukoku_1.pdf",
+      "short": "埼玉県の学力調査の分析（中学国語）"
+    },
+    {
+      "id": "iwasaki-kakko",
+      "label": "岩崎拓也（筑波大学）プレジデントオンライン：かぎかっこは会話のほか、題名・ふつうと違う使い方の語・強調にも使われ、括弧の使い分けに決まったルールはない",
+      "url": "https://president.jp/articles/-/78690",
+      "short": "岩崎拓也「括弧の使い分け」"
+    },
+    {
+      "id": "kokukyo-negation",
+      "label": "国強塾「現代文の部分否定を図解」：部分否定と全否定の区別、「必ずしも〜ない」と「必ず〜ない」を入れかえない、選択肢で「こともある」が「常に」に強められていないかを見る",
+      "url": "https://sukyojuku.com/kokukyojuku/kokugo-principles/negation-scope/",
+      "short": "国強塾「現代文の部分否定を図解」"
+    },
+    {
+      "id": "ijuin-joho",
+      "label": "伊集院郁子・工藤嘉名子（2014）「日本人大学生の意見文における『譲歩』の論理性」東京外国語大学留学生日本語教育センター論集40：「確かに〜。しかし、〜。」が典型的な譲歩と反論の形",
+      "url": "https://tufs.repo.nii.ac.jp/record/7180/files/jlc040003.pdf",
+      "short": "伊集院・工藤（2014）「意見文における譲歩の論理性」"
+    },
+    {
+      "id": "hamada-monitoring",
+      "label": "濵田秀行「物語・小説の読みの授業研究の展望と課題―メタ認知能力育成の観点から―」東京大学大学院教育学研究科紀要49：理解のつまずきに気づき、読みを調整するモニタリング",
+      "url": "https://repository.dl.itc.u-tokyo.ac.jp/record/31219/files/edu_49_33.pdf",
+      "short": "濵田秀行「物語・小説の読みの授業研究の展望と課題」"
+    },
+    {
+      "id": "meijigakuin-summary",
+      "label": "明治学院大学 2025年度 出題の意図（英語）：英文エッセーを150〜180字以内の日本語で要約する問題",
+      "url": "https://www.meijigakuin.ac.jp/admission/assets/ito_2025_J1.pdf",
+      "short": "明治学院大学 2025年度 出題の意図（英語）"
+    },
+    {
+      "id": "prepscholar-questions",
+      "label": "PrepScholar「The Best Way to Read the ACT Reading Passage」：設問を先に読むのを多くの生徒にいちばんの方法とし、本文を先にざっと読む方法も試して比べるよう勧める",
+      "url": "https://blog.prepscholar.com/the-best-way-to-read-the-act-reading-passage",
+      "short": "PrepScholar（ACT の本文の読み方）"
+    },
+    {
+      "id": "nakayama-paraphrase",
+      "label": "中山じゅんいち（成増塾）「マーク式読解問題の解法」：正解は本文の該当箇所を言い換えた選択肢。紛らわしい誤答は本文の該当箇所なしには見分けにくい",
+      "url": "https://note.com/nakayama_junic/n/n78755ff4c16c",
+      "short": "中山じゅんいち「マーク式読解問題の解法」"
+    },
+    {
+      "id": "terao-2017",
+      "label": "寺尾尚大・石井秀宗・野口裕之（2017）「キーセンテンスと錯乱枝の語の重複・設問タイプが錯乱枝の選択率に及ぼす影響」データ分析の理論と応用6(1)：否定語・対義語・因果関係の取り違えの誤答を作り、能力別の選ばれ方を調べた。本文と同じ語を含む誤答は、明示された情報を問う設問で下位の受検者に選ばれやすかった",
+      "url": "https://www.jstage.jst.go.jp/article/bdajcs/6/1/6_63/_html/-char/ja",
+      "short": "寺尾・石井・野口（2017）錯乱枝の選択率"
+    },
+    {
+      "id": "magoosh-traps",
+      "label": "Magoosh「Common SAT Critical Reading Traps」：極端な言葉、一語だけ誤り、引用行の周りの語を使ってねじる、本文では正しいが問いに答えない、世の中では正しいが本文にない、本文に出てこない話題",
+      "url": "https://magoosh.com/sat/common-sat-critical-reading-traps/",
+      "short": "Magoosh（SAT の読解のわな）"
+    },
+    {
+      "id": "achievable-traps",
+      "label": "Achievable「ACT Reading Test Traps」：本文の語を使い回す、極端な言葉、本文では正しいが問いに関係しない",
+      "url": "https://app.achievable.me/study/act/learn/act-reading-test-traps",
+      "short": "Achievable（ACT の読解のわな）"
+    },
+    {
+      "id": "fatskills-traps",
+      "label": "Fatskills「ACT Reading: Eliminating Wrong Answers」：極端すぎる、本文の範囲の外、反対",
+      "url": "https://www.fatskills.com/act/chapter/act-reading-reading-strategies-eliminating-wrong-answers-too-extreme-out-of-scope-opposite",
+      "short": "Fatskills（ACT の誤答の外し方）"
+    },
+    {
+      "id": "jukusen-kokugo",
+      "label": "塾選ジャーナル（監修 布施川天馬）共通テスト国語の解き方：2択で迷ったら疑う誤答の型（本文にない・主語や対象のすり替え・因果の逆・一部を全部に・程度を強める・前半だけ正しい・設問の答えになっていない・心情を一般的な感覚で補う・資料の目的に合わない・理由になっていない・周辺の出来事と取り違え）と、文節に区切って照らす決め方",
+      "url": "https://bestjuku.com/shingaku/s-article/64455/",
+      "short": "塾選ジャーナル（共通テスト国語）"
+    },
+    {
+      "id": "wikibooks-kokugo",
+      "label": "ウィキブックス「共通テスト 国語対策」：本文に具体的な記述がない・順序が逆・「全て」などの過剰な表現・本文から読み取れない選択肢を外す",
+      "url": "https://ja.wikibooks.org/wiki/%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88_%E5%9B%BD%E8%AA%9E%E5%AF%BE%E7%AD%96",
+      "short": "ウィキブックス「共通テスト 国語対策」"
+    },
+    {
+      "id": "toshin-2023",
+      "label": "東進 2023年度共通テスト 国語の分析：小説の問いで、末尾が過剰な感情の表現になっている選択肢が誤り。本文にない内容の選択肢を外す",
+      "url": "https://www.toshin.com/kyotsutest/2023/analysis_kokugo.html",
+      "short": "東進 2023年度共通テスト国語の分析"
+    }
+  ],
+  "phases": [
+    {
+      "id": "prepare",
+      "step": 1,
+      "label": "読む前に構える",
+      "purpose": "何を探しながら読むかを、読み始める前に決める。"
+    },
+    {
+      "id": "sentence",
+      "step": 2,
+      "label": "一文の骨組みをつかむ",
+      "purpose": "一文の中で、だれが・どうするの中心と、説明がかかる先をつかむ。言語ごとの道具がいちばんちがう段。"
+    },
+    {
+      "id": "links",
+      "step": 3,
+      "label": "文と文のつながりを追う",
+      "purpose": "つなぎの言葉・指す言葉・言い換えで、前の文と次の文の関係を決める。"
+    },
+    {
+      "id": "structure",
+      "step": 4,
+      "label": "文章の骨組みをつかむ",
+      "purpose": "主張と、それを支える例・対比・他人の意見を分け、全体の主張にまとめる。"
+    },
+    {
+      "id": "feelings",
+      "step": 5,
+      "label": "気持ちを追う",
+      "purpose": "物語・随筆で、書かれた証拠から気持ちとその変化をつかむ。"
+    },
+    {
+      "id": "materials",
+      "step": 6,
+      "label": "資料と結びつける",
+      "purpose": "複数の文章・図表・ノート・案内文を、本文の対応する所と結びつける。"
+    },
+    {
+      "id": "choose",
+      "step": 7,
+      "label": "根拠で選ぶ",
+      "purpose": "設問と選択肢を本文の根拠と照らし、誤りの型で外していく。"
+    },
+    {
+      "id": "write",
+      "step": 8,
+      "label": "書いて答える",
+      "purpose": "本文の言葉を集め、設問の条件に合わせて書く。"
+    }
+  ],
+  "rules": [
+    {
+      "id": "basis-only-text",
+      "phase": "prepare",
+      "title": "答えの材料は、本文の中だけに求める",
+      "short": "正しそうに見えるかどうかではなく、本文のどこに書いてあるかで決めます。常識や自分の意見と合うものでも、本文に根拠のない中身は答えに使いません。",
+      "steps": [
+        "選んだ答えを支える本文の文を見つける",
+        "見つけた文に線を引き、答えと並べて比べる",
+        "支える文が見つからない答えは候補から外す"
+      ],
+      "exampleEn": {
+        "en": "The article says: \"Many visitors came by train.\"",
+        "ja": "記事は「多くの客が電車で来た」としか言っていない。だから「電車は最もよい旅の手段だ」を選んではいけない。"
+      },
+      "exampleJa": {
+        "text": "本文：「この町では、祭りの日に人出が増える。」",
+        "reading": "「祭りが町の経済を支えている」は本文のどこにも出てこないので、正しそうでも選ばない。"
+      },
+      "difference": "英語の授業では「本文の証拠を引いて考えを支える」ことが到達目標になっています。日本語の現代文では「根拠は本文にある」と教えられます。どちらも、読み手の知識で補った答えを誤りとします。",
+      "caution": "本文と同じ語が入っているだけでは根拠になりません。言っている中身が同じかどうかを確かめます。",
+      "marks": [
+        "evidence"
+      ],
+      "en": [],
+      "ja": [
+        "basis-in-text",
+        "set-aside-impressions"
+      ],
+      "sources": [
+        "ccss-reading"
+      ]
+    },
+    {
+      "id": "questions-first",
+      "phase": "prepare",
+      "title": "設問に先に目を通し、探すものを決めてから読む",
+      "short": "何を聞かれるかによって、本文のどこを丁寧に読むかが変わります。理由を聞くのか、言い換えを聞くのか、内容に合うものを選ぶのか、段落を並べ替えるのかを先に確かめます。",
+      "steps": [
+        "設問の文だけを先に読み、問われている形を確かめる",
+        "設問の中の人名・数字・目立つ語に線を引く",
+        "本文でその語が出た所を、ほかより丁寧に読む"
+      ],
+      "exampleEn": {
+        "en": "Q: Why did the club change its meeting day?  Text: The club moved its meetings to Friday because many members had tests on Thursdays.",
+        "ja": "設問が理由を聞いているので、本文の because 以下を丁寧に読む。部員の多くが木曜に試験があったので、部はミーティングを金曜に移した。"
+      },
+      "exampleJa": {
+        "text": "設問：「傍線部のように言えるのはなぜか。」",
+        "reading": "理由を聞いているので、傍線部の前後の「〜から」「〜ため」の文を探しながら読む。段落番号のある文章なら、段落の並べ替えや役割を聞く設問があるかも先に見る。"
+      },
+      "difference": "日本語の現代文の解説では、段落に番号が付いた文章で設問を先に見るよう勧めます。英語の試験対策では、設問を先に読む方法を勧める解説が多い一方、本文を先にざっと読む方法をすすめる解説もあり、両方を試して自分に合う方を選ぶよう勧めています。",
+      "caution": "設問を先に読んでも、選択肢の中身で本文の読み方を決めつけない。選択肢には誤りがまじっています。",
+      "marks": [],
+      "en": [],
+      "ja": [
+        "check-questions-first"
+      ],
+      "sources": [
+        "prepscholar-questions"
+      ]
+    },
+    {
+      "id": "kind-and-title",
+      "phase": "prepare",
+      "title": "文章の種類と題名から、つかむものと話の流れを予想する",
+      "short": "物語では登場人物の心の動き、説明文なら仕組み、評論・論説文なら筆者の考えとその理由、案内文なら条件をつかみます。題名は話題の手がかりなので、読む前に「何について、どう進みそうか」を予想しておきます。",
+      "steps": [
+        "題名と書き出しから、文章の種類と話題の見当をつける",
+        "種類に合わせて、つかむものを一つか二つ決める",
+        "予想とちがう流れになったら、つかむものを決め直す"
+      ],
+      "exampleEn": {
+        "en": "Title: \"Should Schools Ban Phones?\"",
+        "ja": "「学校は携帯電話を禁止すべきか」という題なので、賛成と反対の理由、そして筆者の結論を探しながら読む。"
+      },
+      "exampleJa": {
+        "text": "題：「ことばと沈黙」",
+        "reading": "「ことば」と「沈黙」を比べる文章だと予想し、筆者がどちらにどんな値打ちを見ているかを探しながら読む。"
+      },
+      "difference": "英語の論説文は、題や最初の段落で書き手の立場が示されやすい書き方です。日本語の評論は、題が話題だけを示し、立場は後ろの方で分かることが多くあります。予想は英語では早めに確かめられ、日本語では読み進めながら直していきます。",
+      "caution": "予想は仮のもの。本文が予想とちがえば、本文に合わせます。",
+      "marks": [],
+      "en": [
+        "purpose-first",
+        "genre-prediction"
+      ],
+      "ja": [
+        "title-theme",
+        "genre-target"
+      ],
+      "sources": [
+        "hinds-gmu"
+      ]
+    },
+    {
+      "id": "reading-speed",
+      "phase": "prepare",
+      "title": "ざっと読む所と、ゆっくり読む所を分ける",
+      "short": "全部を同じ速さで読むと、大事な所に時間が残りません。話題の紹介や、例・数字が続く所は何の例かだけをつかんで進み、話の向きが変わる所・まとめの所・設問に関わる所で速度を落とします。",
+      "steps": [
+        "例や数字が続く所は、何の例かだけをつかんで先へ進む",
+        "向きを変える語やまとめの語が出たら、速度を落とす",
+        "設問に関わる所に戻ったときは、一文ずつ確かめる"
+      ],
+      "exampleEn": {
+        "en": "Sales rose in 2019, in 2020 and again in 2021. However, the trend reversed in 2022.",
+        "ja": "年ごとの数字はざっと見て、However の後ろの「2022年に流れが逆になった」をゆっくり読む。"
+      },
+      "exampleJa": {
+        "text": "「たとえば、……。また、……。さらに、……。つまり、人は道具に合わせて体の使い方を変えてきたのだ。」",
+        "reading": "三つの例はざっと読み、「つまり」の後ろをゆっくり読む。"
+      },
+      "difference": "英語は主張を先に言ってから例を並べることが多く、速度を落とす場所は段落の頭になりやすい。日本語は例を並べた後でまとめることが多く、段落の終わりになりやすい。",
+      "caution": "ざっと読む所でも、何についての例かは必ずつかんでおく。",
+      "marks": [
+        "contrast",
+        "summary"
+      ],
+      "en": [
+        "reading-mode"
+      ],
+      "ja": [
+        "long-text-skeleton"
+      ],
+      "sources": [
+        "dokkai100-b74"
+      ]
+    },
+    {
+      "id": "core-of-sentence",
+      "phase": "sentence",
+      "title": "一文の中心（何が・どうする）を先につかむ",
+      "short": "長い文でも、意味の芯は「何が」と「どうする（どんなだ）」の組です。説明の部分や挟み込まれた部分をいったん外して、この組を先に見つけると、文の意味の骨が決まります。",
+      "steps": [
+        "文の述語（英語なら主語とペアの動詞）に線を引く",
+        "その述語の主語を探す（日本語で省かれていれば前の文から補う）",
+        "外した説明の部分を、あとから中心に足して読む"
+      ],
+      "exampleEn": {
+        "en": "The volunteers who cleaned the park last spring finally received a prize.",
+        "ja": "中心は The volunteers … received（ボランティアたちは受けた）。去年の春に公園を掃除したボランティアたちは、ついに賞を受けた。"
+      },
+      "exampleJa": {
+        "text": "「昨年から町の図書館で続けられてきた読み聞かせの会は、今月で百回目を迎えた。」",
+        "reading": "中心は「会は―迎えた」。その前の長い部分は「会」の説明。"
+      },
+      "difference": "英語は主語と動詞が文の前の方に並び、主語をはぶきません。日本語は述語が文の最後に来て、主語がよく省かれます。英語では動詞を、日本語では文末の述語を先に探します。英語の表（読解100）の行の多くは、英語でこの段をこなすための細かい道具です。",
+      "caution": "日本語の主語は「は」「が」が付いた語とは限りません。述語に「何が？」と問いかけて確かめます。",
+      "marks": [
+        "corePair"
+      ],
+      "en": [
+        "finite-verb-check",
+        "main-clause-skeleton",
+        "svoc-core",
+        "noun-boundary",
+        "insertion"
+      ],
+      "ja": [],
+      "sources": [
+        "saitama-shushoku"
+      ]
+    },
+    {
+      "id": "what-attaches-where",
+      "phase": "sentence",
+      "title": "説明の語句が、どの語にかかるかを決める",
+      "short": "説明の語句は、かかる相手を取りちがえると意味が変わります。英語は名詞の後ろから、日本語は名詞の前から説明します。説明のまとまりの始まりと終わり、そしてどの語に結びつくかを確かめます。",
+      "steps": [
+        "説明のまとまりの始まりと終わりに括弧を付ける",
+        "括弧から、説明される語へ矢印を引く",
+        "矢印の先の語と組にして読み、意味が通るかを確かめる"
+      ],
+      "exampleEn": {
+        "en": "I borrowed the book on the desk that my sister bought.",
+        "ja": "that my sister bought は desk ではなく book にかかる。姉が買った、机の上の本を借りた。"
+      },
+      "exampleJa": {
+        "text": "「急いで駅に向かう人を見かけた。」",
+        "reading": "「急いで」は「見かけた」ではなく「向かう」にかかる。急いでいたのは見かけられた人。"
+      },
+      "difference": "英語は核心（名詞）を言ってから後ろに説明を足し、日本語は説明を先に置いてから核心を言います。英語では説明を後ろへ探し、日本語では前へ探します。日本の中学生の調査でも、かかり先を主語・述語と取りちがえる誤りが多く見られます。",
+      "caution": "かかり先の候補が二つあるときは、両方で読んでみて、前後の文と合う方を選ぶ。",
+      "marks": [
+        "modifier"
+      ],
+      "en": [
+        "that-diagnosis",
+        "wh-clause",
+        "relative-clause",
+        "postmodifier",
+        "infinitive-role",
+        "ing-ed-role",
+        "passive-active",
+        "parallel-shape"
+      ],
+      "ja": [],
+      "sources": [
+        "dokkai100-b74",
+        "saitama-shushoku"
+      ]
+    },
+    {
+      "id": "punctuation-clues",
+      "phase": "sentence",
+      "title": "記号から、そこで起きていることを読む",
+      "short": "記号は、そこで何が起きているかを知らせます。英語のコロンやダッシュの後ろには、前の一部をくわしく言う説明や例が続きやすく、一方のセミコロンは、つながりの強い二つの文の間に置かれます。日本語のかぎかっこは、引用・題名のほか、ふつうとちがう意味で使う語や強めたい語を示します。",
+      "steps": [
+        "記号を丸で囲む",
+        "記号の後ろが、説明・例・引用・特別な意味の語のどれかを決める",
+        "特別な意味の語なら、筆者がそれを言い換えた所を探す"
+      ],
+      "exampleEn": {
+        "en": "She had one goal: to finish the race.",
+        "ja": "コロンの後ろが one goal の中身。彼女には目標が一つあった。それはレースを完走することだ。"
+      },
+      "exampleJa": {
+        "text": "「ここでいう『豊かさ』とは、持ち物の数ではない。」",
+        "reading": "かぎかっこの語は辞書の意味ではなく、筆者の使い方で読む。後ろに筆者の言い換えが来るはず。"
+      },
+      "difference": "英語の記号は役割がおおむね決まっています。ただし、英語のコンマは意味の切れ目とは限らない点に注意します。日本語のかぎかっこには決まった使い分けのルールがなく、文脈で役割を決めます。",
+      "caution": "記号だけで決めず、記号の前後の中身で役割を確かめる。",
+      "marks": [
+        "symbol"
+      ],
+      "en": [
+        "punctuation-map"
+      ],
+      "ja": [],
+      "sources": [
+        "iwasaki-kakko"
+      ]
+    },
+    {
+      "id": "negation-comparison-scope",
+      "phase": "sentence",
+      "title": "打ち消しと比べる言葉の届く範囲を見きわめる",
+      "short": "「全部〜ない」と「全部が〜とはいえない」は別の意味です。打ち消しが、文全体にかかるのか、「全部・いつも・必ず」のような語にだけかかるのかを確かめます。比べる文では、比べる二つと、比べる観点を取り出します。",
+      "steps": [
+        "打ち消しの語と、「全部・いつも・必ず」などの語に線を引く",
+        "打ち消しがそれらの語の前か後ろか（日本語では文末の形）を確かめる",
+        "比べる文では、二つの物と、比べる観点をメモする"
+      ],
+      "exampleEn": {
+        "en": "Not all the members agreed.",
+        "ja": "メンバー全員が賛成したわけではない（賛成しなかった人もいた）。「だれも賛成しなかった」ではない。"
+      },
+      "exampleJa": {
+        "text": "「値段の高い店の料理が、必ずしもおいしいとは限らない。」",
+        "reading": "「高い店の料理はおいしくない」とは言っていない。おいしくない場合もある、と言っているだけ。"
+      },
+      "difference": "英語は not の位置で、日本語は文末の「とは限らない」「わけではない」で部分的な打ち消しを作ります。日本語は打ち消しが文の最後に来るので、文の終わりまで読んでから判断します。",
+      "caution": "選択肢で「〜こともある」が「いつも〜」「決して〜ない」にふくらまされていないかも、同じ目で見る。",
+      "marks": [
+        "negation"
+      ],
+      "en": [
+        "comparison-pairs",
+        "negation-scope"
+      ],
+      "ja": [],
+      "sources": [
+        "kokukyo-negation"
+      ]
+    },
+    {
+      "id": "connectives",
+      "phase": "links",
+      "title": "つなぎの言葉から、前と後ろの関係を決める",
+      "short": "つなぎの言葉は、次に何が来るかの予告です。付け足し・逆向き・理由・結果・言い換え・例のどれかを決め、前後の中身で確かめます。",
+      "steps": [
+        "つなぎの言葉を図形で囲む",
+        "関係の種類（付け足し・逆向き・理由・結果・言い換え・例）を決める",
+        "前と後ろを読み比べ、その関係で筋が通るかを確かめる"
+      ],
+      "exampleEn": {
+        "en": "The road was closed, so we took the train.",
+        "ja": "so の後ろが結果。道路が通れなかったので、私たちは電車に乗った。"
+      },
+      "exampleJa": {
+        "text": "「雨が強くなった。そのため、試合は中止になった。」",
+        "reading": "「そのため」で、前が理由、後ろが結果。"
+      },
+      "difference": "英語では however や therefore が文の途中に入ることがあり、日本語に直すときは文の頭に移して読みます。日本語のつなぎの言葉は文の頭に来やすい一方、「〜が」「〜ので」のように文の中の語尾で関係を示すことも多くあります。",
+      "caution": "つなぎの言葉がなくても関係はある。ないときは前後を読んで関係を補う（「書かれていない間を補う」）。",
+      "marks": [
+        "contrast",
+        "forward",
+        "reason",
+        "summary",
+        "addition",
+        "example"
+      ],
+      "en": [
+        "logic-connectors",
+        "cause-result"
+      ],
+      "ja": [
+        "connectives"
+      ],
+      "sources": []
+    },
+    {
+      "id": "reference-words",
+      "phase": "links",
+      "title": "指す言葉は、受けている中身に入れかえて読む",
+      "short": "it・this や「それ」「このような」は、前に出た語や内容を受けています。受けている中身に入れかえると、前の文との結びつきが見えます。",
+      "steps": [
+        "指す言葉に二重線を引く",
+        "直前の文から、数（一つか複数か）と意味が合う中身を探す",
+        "見つけた中身に置き換えて、文の意味が通るかを確かめる"
+      ],
+      "exampleEn": {
+        "en": "Some towns plant trees along their streets. This keeps the roads cooler in summer.",
+        "ja": "This は「通り沿いに木を植えること」。それが夏に道路を涼しく保つ。"
+      },
+      "exampleJa": {
+        "text": "「古い駅舎を図書館として使うことにした。この試みは、町の人に喜ばれた。」",
+        "reading": "「この試み」＝古い駅舎を図書館として使うこと。"
+      },
+      "difference": "英語では代名詞の数（it か they か）が手がかりになります。日本語には数の区別がないので、意味のまとまりで探します。どちらも、指す中身が一語ではなく文全体のことがあります。",
+      "caution": "指す中身を聞く設問では、選択肢を読む前に、自分で答えを出しておく。",
+      "marks": [
+        "reference"
+      ],
+      "en": [
+        "reference-chain"
+      ],
+      "ja": [
+        "demonstratives",
+        "answer-before-choices"
+      ],
+      "sources": []
+    },
+    {
+      "id": "word-meaning-in-context",
+      "phase": "links",
+      "title": "知らない語や、筆者だけの使い方の語は、前後から意味を決める",
+      "short": "辞書にある意味や、ふだんの感覚が、その文章での意味と合うとは限りません。前後から言い換え・例・反対の語を探して、その文章の中での意味を一つに決めます。",
+      "steps": [
+        "意味の分からない語・特別な使い方の語に丸を付ける",
+        "前後から、言い換え・例・反対の語を探す",
+        "見つけた手がかりで意味を決め、文に当てはめて確かめる"
+      ],
+      "exampleEn": {
+        "en": "The trail was arduous; even strong hikers needed many breaks.",
+        "ja": "後ろの「体力のある人でも何度も休んだ」から、arduous は「きつい」と分かる。"
+      },
+      "exampleJa": {
+        "text": "「筆者の言う『遊び』とは、仕事と仕事の間にある心のゆとりである。」",
+        "reading": "ここでの「遊び」は、遊ぶことではなく「ゆとり」。"
+      },
+      "difference": "英語では語の部分（un-・-ful など）や、後ろに続く形からも意味を推せます。日本語では漢字が手がかりになる一方、筆者が独自の意味で使う語が多いので、文章の中の定義を優先します。",
+      "caution": "推した意味は仮のもの。後ろで別の手がかりが出たら直す。",
+      "marks": [
+        "symbol"
+      ],
+      "en": [
+        "unknown-word-context"
+      ],
+      "ja": [
+        "author-terms"
+      ],
+      "sources": []
+    },
+    {
+      "id": "fill-the-gap",
+      "phase": "links",
+      "title": "書かれていない、文と文の間を補う",
+      "short": "文と文の間には、書いていない結びつきがひそんでいます。二つの文をつなぐ考えを一つ足すと、筆者の意図がはっきりします。",
+      "steps": [
+        "つながりが飛んでいると感じる二つの文に印を付ける",
+        "二つを結ぶ考えを、自分の言葉で一文にする",
+        "補った一文が、本文のほかの所と食いちがわないかを確かめる"
+      ],
+      "exampleEn": {
+        "en": "Mia looked at the forecast. She put an umbrella in her bag.",
+        "ja": "間に「雨の予報だった」が省かれている。ミアは天気予報を見て、かばんに傘を入れた。"
+      },
+      "exampleJa": {
+        "text": "「会場は駅から遠い。当日は早めに家を出よう。」",
+        "reading": "間に「遅れるかもしれない」という考えが省かれている。"
+      },
+      "difference": "英語は書き手が説明を尽くす書き方（書き手責任）、日本語は読み手が補う書き方（読み手責任）とされます。これは決まりではなく傾向です。日本語の方がこの読み方を使う場面が多いものの、英語の授業でも本文から推論することが到達目標にあり、英語の試験にも推論を問う設問があります。",
+      "caution": "補ってよいのは、本文から一歩で言えることだけ。自分の考えを足しすぎない（「答えの材料は本文の中だけに」）。",
+      "marks": [],
+      "en": [],
+      "ja": [
+        "between-sentences"
+      ],
+      "sources": [
+        "hinds-gmu",
+        "ccss-reading"
+      ]
+    },
+    {
+      "id": "main-idea",
+      "phase": "structure",
+      "title": "段落ごとの中心をつかみ、つないで全体の主張にする",
+      "short": "段落には、最も伝えたいことが一つあります。段落ごとの中心を一文にし、それをつなぐと文章全体の主張になります。言い方を変えてくり返される考えは、主張の目印です。",
+      "steps": [
+        "段落ごとに、くり返し出る語と、まとめの文を探す",
+        "段落の中心を、自分の言葉で一文にする",
+        "各段落の一文を並べ、全体で何を言っているかをまとめる"
+      ],
+      "exampleEn": {
+        "en": "Sleep matters for students. Those who sleep longer remember more, and they feel calmer in class.",
+        "ja": "1文目が中心（生徒にとって睡眠は大切だ）。2文目はそれを支える。"
+      },
+      "exampleJa": {
+        "text": "「道具は人の手の延長である。……つまり、道具を使うとき、人は道具と一つになっている。」",
+        "reading": "二つの文は言い方がちがうだけで、同じ主張をくり返している。"
+      },
+      "difference": "英語の説明文は、中心の文が段落の初めに来やすい書き方です。日本語の評論は、同じ考えを表現を替えてくり返し、中心が段落や文章の終わりに来やすい書き方です。どちらも「最初の文が中心」と決めつけずに確かめます。",
+      "caution": "例やたとえの文を中心と取りちがえない。",
+      "marks": [
+        "topic",
+        "emphasis"
+      ],
+      "en": [
+        "paragraph-map"
+      ],
+      "ja": [
+        "repeated-claim",
+        "stacked-conclusions",
+        "long-essay-blocks"
+      ],
+      "sources": [
+        "hinds-gmu",
+        "dokkai100-b74"
+      ]
+    },
+    {
+      "id": "claim-and-examples",
+      "phase": "structure",
+      "title": "主張と、それを支える例・たとえ・引用を分ける",
+      "short": "文章の文は、主張か、主張を支えるもの（例・体験・数字・引用・たとえ）かに分かれます。設問の答えの核になるのは主張の方です。例は、前のどの主張の例なのかをさかのぼって確かめます。",
+      "steps": [
+        "例・たとえ・引用の始まりの合図に印を付ける",
+        "その例が前のどの主張の裏づけかを、たどって探す",
+        "例を外して、主張だけで筋が通るかを確かめる"
+      ],
+      "exampleEn": {
+        "en": "Small habits can change a life. For instance, one writer wrote just 100 words a day and finished a novel.",
+        "ja": "For instance 以下は「小さな習慣が人生を変えうる」の例。"
+      },
+      "exampleJa": {
+        "text": "「人は暮らす土地に合わせて住まいを変える。たとえば、雪の多い地方の家は屋根が急だ。」",
+        "reading": "「たとえば」以下は、前の文の主張を支える例。"
+      },
+      "difference": "英語では for example（たとえば）と such as のように例の合図が決まった形で出ます。日本語では「たとえば」のほか、体験談・古文の引用・たとえ話で主張を支えることも多く、合図の言葉がないこともあります。",
+      "caution": "引用された古文やたとえは、主張さえとらえていれば一語ずつ訳さなくてよい。",
+      "marks": [
+        "example"
+      ],
+      "en": [
+        "example-restatement"
+      ],
+      "ja": [
+        "claim-example-figure",
+        "quoted-classics"
+      ],
+      "sources": []
+    },
+    {
+      "id": "contrast-side",
+      "phase": "structure",
+      "title": "比べる所と向きを変える所では、筆者の軸足がある側をつかむ",
+      "short": "二つを比べたり、逆向きの言葉で話を変えたりする所では、筆者が言いたいのはふつう片方です。残りの片方は、主張を際立たせるための引き立て役です。",
+      "steps": [
+        "比べられている二つに、それぞれ別の印を付ける",
+        "逆向きの言葉の前と後ろの、どちらに筆者の評価の言葉が付いているかを見る",
+        "筆者の側の内容を一文にまとめる"
+      ],
+      "exampleEn": {
+        "en": "Remote work saves time. However, many teams solve problems faster face to face.",
+        "ja": "筆者が重く見るのは However 以下（顔を合わせた方が早く問題を解ける）。"
+      },
+      "exampleJa": {
+        "text": "「西洋の庭は形を整えて見せる。それに対して日本の庭は、自然のままの姿を生かす。」",
+        "reading": "比べているのは日本の庭の特色を浮かび上がらせるため。筆者の関心は日本の庭の側。"
+      },
+      "difference": "英語では however や although の後ろに筆者の考えが来やすい書き方です。日本語の評論、とくに文化論・文明論は、日本と西洋、今と昔を比べて、片方の特徴を浮かび上がらせることが多くあります。",
+      "caution": "比べている二つの両方に筆者が賛成していることもある。評価の言葉で確かめる。",
+      "marks": [
+        "contrast",
+        "compare"
+      ],
+      "en": [
+        "contrast-concession"
+      ],
+      "ja": [
+        "contrast-one-side",
+        "culture-civilization"
+      ],
+      "sources": []
+    },
+    {
+      "id": "author-vs-others",
+      "phase": "structure",
+      "title": "筆者の考えと、ほかの人の意見・世間の見方を分ける",
+      "short": "文章には筆者の考えのほかに、世間の通説や反対の意見も出てきます。その意見の持ち主と、言い切りの強さを分けて読みます。",
+      "steps": [
+        "「〜と言われる」「〜と考える人もいる」のような、他人の意見を示す言葉に印を付ける",
+        "その後で筆者が賛成しているのか、反論しているのかを見分ける",
+        "筆者の考えだけを取り出し、言い切りの強さ（かもしれない・べきだ）もそのまま写す"
+      ],
+      "exampleEn": {
+        "en": "Many believe that video games waste time. I see it differently: some games train careful planning.",
+        "ja": "Many believe の部分は世間の見方。筆者の考えは I see it differently 以下（計画を立てる力を育てるゲームもある）。"
+      },
+      "exampleJa": {
+        "text": "「確かに、便利さは暮らしを楽にした。しかし、それと引きかえに失ったものもある。」",
+        "reading": "「確かに」の部分は一度認めた世間の見方。筆者の考えは「しかし」の後ろ。"
+      },
+      "difference": "英語は say・claim・argue など、だれの意見かを示す言葉が多く使われます。日本語は「確かに〜。しかし〜。」のように、相手の見方を一度認めてから自分の考えを述べる形（譲歩）が典型です。",
+      "caution": "筆者の言い切りの強さを変えて読まない。「かもしれない」を「だ」と読むと、言いすぎの選択肢を選んでしまう。",
+      "marks": [
+        "others",
+        "contrast"
+      ],
+      "en": [
+        "author-stance"
+      ],
+      "ja": [],
+      "sources": [
+        "ijuin-joho"
+      ]
+    },
+    {
+      "id": "feelings-evidence",
+      "phase": "feelings",
+      "title": "気持ちは、行動・せりふ・景色の書き方から拾い、変化をつなぐ",
+      "short": "物語では、心の動きは、言葉で名指しされるより、行動・せりふ・景色・文の調子で表されます。変化の前・引き金・変化の後の三つをつないでとらえます。",
+      "steps": [
+        "気持ちが表れている行動・せりふ・景色に線を引く",
+        "場面ごとに、気持ちを一語で書く",
+        "気持ちが変わった所と、そのきっかけになった出来事を結ぶ"
+      ],
+      "exampleEn": {
+        "en": "Ken stared at the floor and said nothing. Then his friend smiled at him, and Ken finally looked up.",
+        "ja": "下を向いて黙る（落ちこみ）→友だちの笑顔（きっかけ）→顔を上げる（立ち直り）。"
+      },
+      "exampleJa": {
+        "text": "「彼女は返事の来ないスマホを机に伏せ、窓をたたく雨を見ていた。」",
+        "reading": "伏せたスマホと雨の景色から、さびしさや不安が読める。"
+      },
+      "difference": "英語の授業でも、人物の気持ちや動機、出来事への反応と変化を読むことが学年ごとの到達目標になっています。日本語の小説では、景色の書き方に気持ちを重ねる書き方がとくに多くあります。",
+      "caution": "自分ならどう感じるかで決めない。本文の行動・せりふを証拠にする。選択肢では、本文より強い感情の言葉に注意する。",
+      "marks": [
+        "feeling"
+      ],
+      "en": [],
+      "ja": [
+        "feeling-evidence",
+        "feeling-change"
+      ],
+      "sources": [
+        "ccss-reading",
+        "toshin-2023"
+      ]
+    },
+    {
+      "id": "multiple-sources",
+      "phase": "materials",
+      "title": "複数の文章や資料は、共通する話題とちがう所を並べて結びつける",
+      "short": "二つの文章、図表、ノート、案内文などを一緒に出す問題では、それぞれが本文のどこと対応するかを結びます。共通する話題と、立場や数値がちがう所を先に整理します。",
+      "steps": [
+        "それぞれの資料の話題と目的（だれに・何のため）を一行で書く",
+        "共通する所とちがう所を表にする",
+        "設問が聞く項目だけ、資料の数値や言葉を本文と照らす"
+      ],
+      "exampleEn": {
+        "en": "Article: \"Driving is the fastest way downtown.\"  Chart: at rush hour, bus 20 minutes, car 25 minutes.",
+        "ja": "図表は、ラッシュの時間には車がいちばん速いとは言えないことを示す。記事と図表のずれが設問の的になる。"
+      },
+      "exampleJa": {
+        "text": "文章Ⅰは読書の楽しさを、文章Ⅱは読書の時間が減っていることを述べる。",
+        "reading": "共通する話題は「読書」。ちがいは、値打ちを語るか、現状を語るか。"
+      },
+      "difference": "英語の授業では、同じ話題の二つの文章の要点を比べることが到達目標にあります。日本の共通テストは、英語でも国語でも、複数の文章・図表・実用的な文章を並べて出す問題があります。",
+      "caution": "図表は、設問が聞く項目の見出しと単位を先に確かめ、ほかの数値に深入りしない。",
+      "marks": [],
+      "en": [],
+      "ja": [
+        "multiple-texts",
+        "notes-discussion",
+        "charts-and-text",
+        "practical-purpose"
+      ],
+      "sources": [
+        "ccss-reading"
+      ]
+    },
+    {
+      "id": "paraphrase-locate",
+      "phase": "choose",
+      "title": "設問と選択肢の言葉を、本文の言い換えの所と結びつける",
+      "short": "正しい選択肢は、本文の言葉をそのまま使わず、言い換えて作られることが多くあります。設問・選択肢の中心の言葉と同じ意味の所を本文で探し、その前後まで読んで決めます。",
+      "steps": [
+        "設問・選択肢の中心の語に線を引く",
+        "同じ中身を言っている本文の箇所（同じ語・言い換え）を探す",
+        "見つけた所の前後の文まで読んでから、合うか合わないかを決める"
+      ],
+      "exampleEn": {
+        "en": "Text: The town opened two new bus routes.  Choice: It improved public transportation.",
+        "ja": "two new bus routes を public transportation と言い換えている。"
+      },
+      "exampleJa": {
+        "text": "本文：「人は道具に頼りすぎると、自分で考えなくなる。」　選択肢：「道具への依存は、考える力を弱める。」",
+        "reading": "本文の言葉を言い換えて作った選択肢。中身が同じなら正しい。"
+      },
+      "difference": "英語でも日本語でも、正解の選択肢は本文の言い換えで作られることが多く、ちがいはありません。",
+      "caution": "本文と同じ語が多い選択肢ほど疑う（誤りの型「同じ語で釣る」）。",
+      "marks": [
+        "evidence"
+      ],
+      "en": [
+        "evidence-backtrack"
+      ],
+      "ja": [
+        "around-blank",
+        "content-match"
+      ],
+      "sources": [
+        "nakayama-paraphrase",
+        "jukusen-kokugo"
+      ]
+    },
+    {
+      "id": "reject-wrong-types",
+      "phase": "choose",
+      "title": "誤りの選択肢の型を知り、型に当てて外す",
+      "short": "誤りの選択肢には決まった作り方があります（下の「誤りの選択肢の型」の11種）。型を知っていると、どこが本文とずれているかを速く見つけられます。",
+      "steps": [
+        "選択肢を、主語・対象・中身・強さのまとまりに区切る",
+        "区切った一つずつを本文と照らし、ずれた所に型の名前を書く",
+        "ずれが一か所でも見つかれば、候補から消す"
+      ],
+      "exampleEn": {
+        "en": "Text: A few shops stay open late.  Option: Every shop stays open late.",
+        "ja": "A few を Every に強めた「言いすぎ」の型。"
+      },
+      "exampleJa": {
+        "text": "本文：「雨の日は客が減ることがある。」　選択肢：「雨の日は必ず客が減る。」",
+        "reading": "「ことがある」を「必ず」に強めた「言いすぎ」の型。"
+      },
+      "difference": "型は英語でも日本語でもほぼ同じです。英語の試験対策では extreme・out of scope・opposite、日本語では「本文にない」「言いすぎ」「すり替え」などと呼ばれます。",
+      "caution": "強い言葉があるだけで外さない。本文も同じ強さで言っていれば正しい。",
+      "marks": [],
+      "en": [
+        "distractor-strength"
+      ],
+      "ja": [
+        "outside-text",
+        "too-strong",
+        "split-choice"
+      ],
+      "sources": [
+        "magoosh-traps",
+        "jukusen-kokugo",
+        "wikibooks-kokugo"
+      ]
+    },
+    {
+      "id": "last-two",
+      "phase": "choose",
+      "title": "二つに絞れたら、ちがう所だけを本文で決める",
+      "short": "最後に残る二つは、どちらも大部分が本文に合っています。共通する部分を比べても決まらないので、ちがっている言葉だけを取り出し、本文の根拠で決めます。迷ったときに疑う型は「本文にない」「常識で補う」「言いすぎ」「因果の取りちがえ」「すり替え」「半分だけ正しい」「問いに答えていない」です。",
+      "steps": [
+        "二つの選択肢を並べ、ちがう言葉に印を付ける",
+        "ちがう言葉の部分だけを本文と照らす",
+        "本文で言えない方を外し、言える方を選ぶ"
+      ],
+      "exampleEn": {
+        "en": "A: …since the bridge was old.  B: …since the bridge was crowded.",
+        "ja": "ちがいは old と crowded だけ。本文が橋の古さを理由として挙げているかを見る。"
+      },
+      "exampleJa": {
+        "text": "ア「……ので、悲しくなった。」　イ「……ので、くやしくなった。」",
+        "reading": "ちがいは気持ちの言葉だけ。本文の行動・せりふがどちらの気持ちを示すかで決める。"
+      },
+      "difference": "ちがいはありません。日本語の解説は選択肢を文節ごとに区切って照らすよう勧め、英語の解説は、ほぼ正しい中に一語だけ誤りがある選択肢に注意するよう勧めます。",
+      "caution": "どうしても決まらないときも、「なんとなく」で選ばず、ちがう言葉の根拠を本文で探し直す。",
+      "marks": [],
+      "en": [],
+      "ja": [
+        "last-two"
+      ],
+      "sources": [
+        "jukusen-kokugo",
+        "magoosh-traps"
+      ]
+    },
+    {
+      "id": "repair-reading",
+      "phase": "choose",
+      "title": "筋が通らなくなったら、手前に戻って読み直す",
+      "short": "つかんだ内容が前後とかみ合わなくなったら、どこかで読みちがえています。そのまま進まず、読みちがえやすい所から順に戻って確かめます。",
+      "steps": [
+        "食いちがいに気づいた文に印を付ける",
+        "主語・打ち消し・指す言葉・つなぎの言葉の順に、直前の文から確かめ直す",
+        "直した読みで、食いちがいが消えるかを確かめる"
+      ],
+      "exampleEn": {
+        "en": "Few people came, so the event was canceled.",
+        "ja": "few を「多くの」と読むと、中止の理由が合わない。few は「ほとんど〜ない」。ほとんど人が来なかったので、催しは中止になった。"
+      },
+      "exampleJa": {
+        "text": "「彼はその知らせに喜んだ。それなのに、顔はくもっていた。」",
+        "reading": "合わないと感じたら、「それなのに」で向きが変わることを確かめる。喜びと別の気持ちが同時にあると読む。"
+      },
+      "difference": "母語の日本語は読みちがいに気づきにくいので、意識して確かめる練習が要ります。理解のつまずきに気づいて読みを調整することは、国語の読みの授業研究でも大事な力として扱われています。",
+      "caution": "読み直しは、最初から全部ではなく、食いちがった所の直前から始める。",
+      "marks": [],
+      "en": [
+        "repair-monitor"
+      ],
+      "ja": [],
+      "sources": [
+        "hamada-monitoring"
+      ]
+    },
+    {
+      "id": "written-answers",
+      "phase": "write",
+      "title": "書く問題は、本文の言葉を集め、設問の条件に合わせて組み立てる",
+      "short": "説明・要約・抜き出しは、本文の大事な言葉を集めてつなぐ作業です。字数、本文の言葉を使うのか自分の言葉で言い換えるのか、といった設問の条件で、言葉の選び方が決まります。",
+      "steps": [
+        "答えに使う本文の所に線を引き、大事な言葉を集める",
+        "例やたとえを外し、集めた言葉を筋の通る順につなぐ",
+        "字数と設問の条件（本文の言葉か・自分の言葉か・何字の抜き出しか）に合わせて整える"
+      ],
+      "exampleEn": {
+        "en": "Summarize the passage in Japanese (within 80 characters).",
+        "ja": "主張の文と理由の文だけを残し、例を外して日本語でまとめる。英文を一文ずつ訳してつなぐのではない。"
+      },
+      "exampleJa": {
+        "text": "設問：「傍線部『ことばは道具ではない』とはどういうことか、説明せよ。」",
+        "reading": "分かりにくい言い方を、本文の別の所の言い換えに置き換えて説明する。前に「つまり」があれば、前の部分をまとめ直す。"
+      },
+      "difference": "英語の入試にも、英文を日本語で要約する問題があります（例：明治学院大学は150〜180字）。英語の授業でも、中心となる考えと大事な細部をまとめることが到達目標です。本文の言葉をそのまま写す抜き出しは、日本語の現代文に多い形です。",
+      "caution": "字数に足りないからといって、本文にないことを足さない。",
+      "marks": [
+        "evidence"
+      ],
+      "en": [],
+      "ja": [
+        "explain-line",
+        "answer-conditions",
+        "keywords-to-answer",
+        "summary-steps",
+        "extract-exact"
+      ],
+      "sources": [
+        "meijigakuin-summary",
+        "ccss-reading"
+      ]
+    }
+  ],
+  "distractorTypes": {
+    "about": "英語と日本語の試験対策・研究から集めた誤りの選択肢の型。sources の数が、その型を挙げた資料の数（英語4資料・日本語4資料の計8資料）。型ごとの出る割合を数えた資料は見つからなかった（寺尾ほか2017 は、型ごとに受検者の能力別の選ばれ方を調べた研究）。lastTwo は、塾選ジャーナルが「2択で迷ったら疑う型」として挙げた型（ほかの資料は2択の段階を分けていない）",
+    "types": [
+      {
+        "id": "outside-text",
+        "name": "本文にない",
+        "text": "本文に根拠のない中身がまじっている。",
+        "enExample": "The passage never discusses the cost, but the choice says the plan was expensive.",
+        "jaExample": "本文が値段にふれていないのに「費用がかかる」と言う。",
+        "sources": [
+          "magoosh-traps",
+          "fatskills-traps",
+          "jukusen-kokugo",
+          "wikibooks-kokugo",
+          "toshin-2023"
+        ],
+        "lastTwo": true
+      },
+      {
+        "id": "common-sense",
+        "name": "常識で補う",
+        "text": "世の中では正しいが、本文は言っていない。心情を一般的な感覚で決めつけるのも同じ型。",
+        "enExample": "Exercise is good for health (true, but not what the passage says).",
+        "jaExample": "「友だちに会えてうれしかった」と、本文にない気持ちを当たり前のように補う。",
+        "sources": [
+          "magoosh-traps",
+          "jukusen-kokugo"
+        ],
+        "lastTwo": true
+      },
+      {
+        "id": "too-strong",
+        "name": "言いすぎ",
+        "text": "本文の「ことがある・一部」を「必ず・すべて」に強める。感情の言葉を本文より強めるのも同じ型。",
+        "enExample": "some → all, may → must",
+        "jaExample": "「減ることがある」→「必ず減る」",
+        "sources": [
+          "magoosh-traps",
+          "achievable-traps",
+          "fatskills-traps",
+          "jukusen-kokugo",
+          "wikibooks-kokugo",
+          "kokukyo-negation",
+          "toshin-2023"
+        ],
+        "lastTwo": true
+      },
+      {
+        "id": "opposite",
+        "name": "逆・反対",
+        "text": "打ち消しを足したり外したり、反対の意味の語に替えたりして、本文と逆のことを言う。",
+        "enExample": "The passage says the policy helped; the choice says it hurt.",
+        "jaExample": "本文「役に立った」→選択肢「役に立たなかった」",
+        "sources": [
+          "terao-2017",
+          "fatskills-traps",
+          "magoosh-traps"
+        ],
+        "lastTwo": false
+      },
+      {
+        "id": "cause-swap",
+        "name": "因果の取りちがえ",
+        "text": "原因と結果を逆にしたり、本文にない因果でつないだりする。",
+        "enExample": "Text: Prices rose because demand grew.  Choice: Demand grew because prices rose.",
+        "jaExample": "本文「人が増えたので店ができた」→選択肢「店ができたので人が増えた」",
+        "sources": [
+          "terao-2017",
+          "jukusen-kokugo"
+        ],
+        "lastTwo": true
+      },
+      {
+        "id": "subject-swap",
+        "name": "すり替え",
+        "text": "主語・対象・指す中身を別のものにすり替える。周りの別の出来事と取りちがえるのも同じ型。",
+        "enExample": "The passage praises the teachers; the choice praises the parents.",
+        "jaExample": "本文で筆者が批判するのは「制度」なのに、選択肢では「人々」を批判する。",
+        "sources": [
+          "jukusen-kokugo",
+          "magoosh-traps"
+        ],
+        "lastTwo": true
+      },
+      {
+        "id": "half-right",
+        "name": "半分だけ正しい",
+        "text": "前半は本文どおりで、後半（または一語）だけがずれている。",
+        "enExample": "Correct about the date, wrong about the place.",
+        "jaExample": "「〜を残しつつ（正しい）、新しい規則を作った（本文にない）」",
+        "sources": [
+          "magoosh-traps",
+          "jukusen-kokugo"
+        ],
+        "lastTwo": true
+      },
+      {
+        "id": "not-the-answer",
+        "name": "問いに答えていない",
+        "text": "中身は本文どおりだが、設問が聞いていることの答えになっていない。理由を聞かれているのに理由になっていない、資料の目的に合わない、もこの型。",
+        "enExample": "Q asks why; the choice only restates what happened.",
+        "jaExample": "「なぜか」と聞かれて、本文の出来事をそのまま言いかえただけの選択肢。",
+        "sources": [
+          "magoosh-traps",
+          "achievable-traps",
+          "jukusen-kokugo"
+        ],
+        "lastTwo": true
+      },
+      {
+        "id": "same-words",
+        "name": "同じ語で釣る",
+        "text": "本文の語をそのまま使って正しそうに見せるが、意味がずれている。正解はむしろ言い換えで作られることが多い。",
+        "enExample": "Reuses words from the quoted line but changes their meaning.",
+        "jaExample": "本文の印象的な語句を並べただけで、筆者の主張とはつながらない選択肢。",
+        "sources": [
+          "terao-2017",
+          "magoosh-traps",
+          "achievable-traps",
+          "jukusen-kokugo"
+        ],
+        "lastTwo": false
+      },
+      {
+        "id": "order-swap",
+        "name": "順序の取りちがえ",
+        "text": "本文の出来事・手順の順番を入れかえる。",
+        "enExample": "The passage says they tested the idea first, then built it; the choice reverses the order.",
+        "jaExample": "本文「調べてから作った」→選択肢「作ってから調べた」",
+        "sources": [
+          "wikibooks-kokugo"
+        ],
+        "lastTwo": false
+      },
+      {
+        "id": "partial-negation",
+        "name": "部分否定と全否定の取りちがえ",
+        "text": "「全部が〜わけではない」を「全部〜ない」に、またはその逆に読みかえる。",
+        "enExample": "Not all members agreed → No members agreed.",
+        "jaExample": "「必ずしもおいしいとは限らない」→「おいしくない」",
+        "sources": [
+          "kokukyo-negation"
+        ],
+        "lastTwo": false
+      }
+    ]
+  },
+  "oneSidedSearch": {
+    "about": "下書きで片方の言語のルールしかなかった共通ルール13件について、もう片方の言語の読解に同じ読み方があるかをウェブで調べた結果（2026-12-19）。found＝もう片方の言語でも教えられている／試験で使われていると、出どころの本文で確かめた。13件とも見つかったので、全部を両方の言語の共通ルールとして体系に入れた。ただし、アプリのその言語のルールはまだない（missingIn の言語のルールを足すのは、体系を画面に入れるときの作業）",
+    "items": [
+      {
+        "rule": "basis-only-text",
+        "missingIn": "en",
+        "found": true,
+        "sources": [
+          "ccss-reading"
+        ],
+        "note": "米国の読む力の到達目標に、本文の証拠を引いて分析を支えることがある（RL.1・RI.1）"
+      },
+      {
+        "rule": "questions-first",
+        "missingIn": "en",
+        "found": true,
+        "sources": [
+          "prepscholar-questions"
+        ],
+        "note": "米国の ACT 対策で、設問を先に読む方法を多くの生徒にすすめている。ただし本文を先に読む方法を推す解説もあり、意見が分かれる"
+      },
+      {
+        "rule": "core-of-sentence",
+        "missingIn": "ja",
+        "found": true,
+        "sources": [
+          "saitama-shushoku"
+        ],
+        "note": "国語でも主語・述語の関係を学び、学力調査の分析は文の中の主語・述語を常にとらえることを大事だとしている"
+      },
+      {
+        "rule": "what-attaches-where",
+        "missingIn": "ja",
+        "found": true,
+        "sources": [
+          "saitama-shushoku"
+        ],
+        "note": "国語で修飾・被修飾の関係を学ぶ。中学生の調査で正答率が低く、誤答の31.8%が主語・述語と取りちがえた選択肢"
+      },
+      {
+        "rule": "punctuation-clues",
+        "missingIn": "ja",
+        "found": true,
+        "sources": [
+          "iwasaki-kakko"
+        ],
+        "note": "日本語のかぎかっこは、題名・ふつうとちがう使い方の語・強調を示す。ただし使い分けの決まりはない"
+      },
+      {
+        "rule": "negation-comparison-scope",
+        "missingIn": "ja",
+        "found": true,
+        "sources": [
+          "kokukyo-negation"
+        ],
+        "note": "現代文でも部分否定と全否定の区別を教え、選択肢で「こともある」が「常に」に強められていないかを見るよう説く"
+      },
+      {
+        "rule": "author-vs-others",
+        "missingIn": "ja",
+        "found": true,
+        "sources": [
+          "ijuin-joho"
+        ],
+        "note": "日本語の意見文では「確かに〜。しかし、〜。」が典型的な譲歩と反論の形（研究）"
+      },
+      {
+        "rule": "repair-reading",
+        "missingIn": "ja",
+        "found": true,
+        "sources": [
+          "hamada-monitoring"
+        ],
+        "note": "国語の読みの授業研究で、理解のつまずきに気づいて読みを調整するモニタリングが扱われている"
+      },
+      {
+        "rule": "fill-the-gap",
+        "missingIn": "en",
+        "found": true,
+        "sources": [
+          "ccss-reading",
+          "hinds-gmu"
+        ],
+        "note": "米国の到達目標に、本文から推論すること（RL.1・RI.1）がある。英語は書き手責任の書き方とされ、補う場面は日本語より少ない傾向"
+      },
+      {
+        "rule": "feelings-evidence",
+        "missingIn": "en",
+        "found": true,
+        "sources": [
+          "ccss-reading"
+        ],
+        "note": "米国の到達目標に、人物の気持ち・動機、出来事への反応と変化を読むこと（RL.3）がある"
+      },
+      {
+        "rule": "multiple-sources",
+        "missingIn": "en",
+        "found": true,
+        "sources": [
+          "ccss-reading"
+        ],
+        "note": "米国の到達目標に、同じ話題の二つの文章の要点を比べること（RI.9）がある"
+      },
+      {
+        "rule": "last-two",
+        "missingIn": "en",
+        "found": true,
+        "sources": [
+          "magoosh-traps"
+        ],
+        "note": "SAT 対策で、ほぼ正しい中に一語だけ誤りがある選択肢（rotten fruit）を見抜くよう説く"
+      },
+      {
+        "rule": "written-answers",
+        "missingIn": "en",
+        "found": true,
+        "sources": [
+          "meijigakuin-summary",
+          "ccss-reading"
+        ],
+        "note": "英語の入試に英文を日本語で要約する問題がある（明治学院大学 150〜180字）。米国の到達目標にも要約（RI.2）がある"
+      }
+    ]
+  },
+  "marks": {
+    "about": "目印の刷新案（docs/reading-marks-proposal.html）。図形は1種類ずつ手で描いた案A（おすすめ）と案B。色は今と同じ墨色1色。英語と日本語に同じ形を使う。利用者が選ぶまで、アプリの今の目印は変えない",
+    "kinds": [
+      {
+        "id": "contrast",
+        "name": "逆接",
+        "now": "▷◁（語を左右からはさむ向かい合う三角）",
+        "a": "語の上の折り返す矢印",
+        "b": "語の左右の向かい合う三角（今の形を輪郭だけに）"
+      },
+      {
+        "id": "forward",
+        "name": "順接・結果",
+        "now": "▷（語の後ろの右向き三角）",
+        "a": "語の下から右へのびる矢印",
+        "b": "語の後ろの右向き三角"
+      },
+      {
+        "id": "reason",
+        "name": "理由",
+        "now": "◁（語の前の左向き三角）",
+        "a": "語の下から左へ戻る矢印",
+        "b": "語の前の左向き三角"
+      },
+      {
+        "id": "summary",
+        "name": "言い換え・まとめ",
+        "now": "⬜︎（語を囲む四角）",
+        "a": "「＝」の札つきの四角",
+        "b": "四角"
+      },
+      {
+        "id": "addition",
+        "name": "付け足し・並列",
+        "now": "◯（語を囲む丸）",
+        "a": "「＋」の札と下線",
+        "b": "語を囲む丸"
+      },
+      {
+        "id": "example",
+        "name": "例",
+        "now": "例の範囲を囲む（ ）",
+        "a": "かぎ形の括弧と「例」の札",
+        "b": "丸い括弧"
+      },
+      {
+        "id": "reference",
+        "name": "指す言葉",
+        "now": "二重下線",
+        "a": "二重下線と、前へ戻る矢印",
+        "b": "二重下線"
+      },
+      {
+        "id": "emphasis",
+        "name": "主張・強調",
+        "now": "波線",
+        "a": "波線",
+        "b": "太い下線"
+      },
+      {
+        "id": "sideline",
+        "name": "設問の傍線",
+        "now": "傍線（背景の1本線）",
+        "a": "実線と設問の記号（ア・イ…）",
+        "b": "両端に縦の小さな線の付いた実線"
+      },
+      {
+        "id": "evidence",
+        "name": "答えの根拠",
+        "now": "",
+        "a": "点線の下線",
+        "b": "下線と終わりのチェック"
+      },
+      {
+        "id": "corePair",
+        "name": "一文の中心（主語・述語）",
+        "now": "",
+        "a": "主語と述語の下線を弧でつなぎ「主」「述」の札",
+        "b": "主語を角の丸い枠、述語を四角で囲む"
+      },
+      {
+        "id": "modifier",
+        "name": "かかり先",
+        "now": "",
+        "a": "説明の語句の括弧から、かかる語への弧の矢印",
+        "b": "下の括弧から折れ線の矢印"
+      },
+      {
+        "id": "symbol",
+        "name": "記号・特別な使い方の語",
+        "now": "",
+        "a": "点線の丸",
+        "b": "左上のかぎ形"
+      },
+      {
+        "id": "negation",
+        "name": "打ち消しの届く範囲",
+        "now": "",
+        "a": "打ち消しの語に「×」の札、届く範囲に上の括弧",
+        "b": "打ち消しの語に斜線つきの下線"
+      },
+      {
+        "id": "topic",
+        "name": "段落の中心文",
+        "now": "（①準備の段で赤い文）",
+        "a": "行の左の太い縦線",
+        "b": "文頭の星"
+      },
+      {
+        "id": "compare",
+        "name": "比べる二つ",
+        "now": "",
+        "a": "「A」「B」の札と下線",
+        "b": "片方を実線、片方を破線の下線"
+      },
+      {
+        "id": "others",
+        "name": "他人の意見・世間の見方",
+        "now": "",
+        "a": "点線の吹き出し",
+        "b": "大きな〝 〟"
+      },
+      {
+        "id": "feeling",
+        "name": "気持ちの証拠",
+        "now": "",
+        "a": "しずく形の札と下線",
+        "b": "語の上の小さな波"
+      }
+    ]
+  }
+}

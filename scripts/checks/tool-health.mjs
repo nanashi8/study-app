@@ -136,14 +136,21 @@ export function failedFromLog(text) {
 export function originCheck(logText, { cwd = process.cwd(), run = spawnSync } = {}) {
   const { step, files, hung } = failedFromLog(logText)
   if (hung) return { verdict: 'tool', step, failed: files, reason: '監査の中で固まった（時間切れで止めた）' }
-  let command
-  if (step && /run-tests\.mjs/.test(step) && files.length) command = [process.execPath, ['--test', ...files]]
-  else if (step && /check:content/.test(step)) command = ['npm', ['run', 'check:content']]
-  else return { verdict: 'unknown', step, failed: files }
+  const tests = step && /run-tests\.mjs/.test(step) && files.length
+  if (!tests && !(step && /check:content/.test(step))) return { verdict: 'unknown', step, failed: files }
   const git = (...args) => run('git', args, { cwd, encoding: 'utf8' })
   if (git('stash', 'push', '-u', '-q').status !== 0) return { verdict: 'tool', step, failed: files, reason: '写したファイルを逃がせない（git stash）' }
+  // 写す前の origin にないテスト（この公開で新しく足したテスト）は、origin では流せない。流すと「ファイルがない」で落ちて、
+  // 自分の変更の失敗を main の壊れと取りちがえる（2026-12-19、tests/common-reading-rules.test.mjs で全セッションに
+  // 【main が壊れている】が出た。requests/2026-12-19-common-reading-rules.json）。origin にあるものだけ流し、なければ自分の変更。
+  const onOrigin = tests ? files.filter((file) => existsSync(join(cwd, file))) : []
+  if (tests && !onOrigin.length) {
+    if (git('stash', 'pop', '-q').status !== 0) return { verdict: 'tool', step, failed: files, reason: '写したファイルを戻せない（git stash pop）' }
+    return { verdict: 'change', step, failed: files, reason: '落ちたテストは、どれも写す前の origin にない（新しく足したテスト）' }
+  }
+  const command = tests ? [process.execPath, ['--test', ...onOrigin]] : ['npm', ['run', 'check:content']]
   // 重いテストは、ほかのセッションの重いテストと重ねない（順番は並んだ順。lock.mjs）。
-  const heavy = files.some((file) => existsSync(join(cwd, file)) && HEAVY_TEST.test(readFileSync(join(cwd, file), 'utf8')))
+  const heavy = onOrigin.some((file) => HEAVY_TEST.test(readFileSync(join(cwd, file), 'utf8')))
   const release = heavy ? acquireTestLock('main の確かめ') : () => {}
   let result
   try {

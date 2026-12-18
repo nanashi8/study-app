@@ -138,6 +138,22 @@ test('落ちたテストが写す前の origin/main でも落ちれば main の�
   assert.equal(originCheck('❌ x が固まった（CPU が 300秒 動かない）ので止めた', { cwd: mine }).verdict, 'tool')
 })
 
+test('落ちたテストが写す前の origin にない（新しく足した）なら、main の壊れではなく自分の変更', () => {
+  // 2026-12-19、新しいテストが落ちたのを origin で流し直すと「ファイルがない」で落ち、main の壊れと取りちがえた。
+  const added = repoWith(PASS, PASS)
+  writeFileSync(join(added, 'tests', 'new.test.mjs'), FAIL)
+  const log = 'test at tests/new.test.mjs:1:1\n❌ 全教材監査を中止: node scripts/run-tests.mjs (exit 1)\n'
+  const verdict = originCheck(log, { cwd: added })
+  assert.equal(verdict.verdict, 'change')
+  assert.deepEqual(verdict.failed, ['tests/new.test.mjs'])
+  assert.equal(readFileSync(join(added, 'tests', 'new.test.mjs'), 'utf8'), FAIL, '写したファイルは元に戻る')
+  // origin にあるテストもいっしょに落ちていれば、それだけを origin で流して見分ける。
+  const both = repoWith(FAIL, FAIL)
+  writeFileSync(join(both, 'tests', 'new.test.mjs'), FAIL)
+  const mixed = 'test at tests/a.test.mjs:1:1\ntest at tests/new.test.mjs:1:1\n❌ 全教材監査を中止: node scripts/run-tests.mjs (exit 1)\n'
+  assert.equal(originCheck(mixed, { cwd: both }).verdict, 'main-broken')
+})
+
 test('全教材監査は台帳を書き直して台帳が変わったら、台帳を読むテストを流し直す', () => {
   const source = readFileSync('scripts/record-content-audit.mjs', 'utf8')
   assert.deepEqual(RETEST_AFTER_LEDGER.args, ['scripts/run-tests.mjs'])
