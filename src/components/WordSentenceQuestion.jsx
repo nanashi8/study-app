@@ -104,6 +104,14 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
 
   const allOpened = targets.every((_, index) => opened[index])
   const allMarked = targets.every((_, index) => marks[index])
+  const unmarkedCount = targets.filter((_, index) => !marks[index]).length
+
+  // まとめて付ける：まだ印のない語だけに付ける（先に1語ずつ付けた印は変えない）。
+  const markRest = (value) => {
+    if (done || unmarkedCount === 0) return
+    playResultSound(value)
+    setMarks((before) => Object.fromEntries(targets.map((_, index) => [index, before[index] ?? value])))
+  }
 
   const finishStudy = () => {
     if (!allMarked || done) return
@@ -293,9 +301,34 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
 
       <div className="mt-4">
         {mode === 'study' ? (
-          <Button full size="lg" disabled={!allMarked} onClick={finishStudy} data-sentence-continue>
-            {allMarked ? '次へ' : '10語すべてに覚えた／まだを付けます'}
-          </Button>
+          allMarked ? (
+            <Button full size="lg" onClick={finishStudy} data-sentence-continue>{'次へ'}</Button>
+          ) : (
+            <div className="rounded-2xl bg-white px-4 py-3 shadow-card" data-sentence-mark-rest-row>
+              <p className="text-center text-sm font-bold text-ink/60" data-sentence-continue-note>
+                {`あと${unmarkedCount}語に覚えた／まだを付けると、次へ進めます。`}
+              </p>
+              <p className="mt-2 text-xs font-bold text-ink/50">
+                {unmarkedCount === targets.length ? `${targets.length}語にまとめて付ける` : `残りの${unmarkedCount}語にまとめて付ける`}
+              </p>
+              <div className="mt-1.5 grid grid-cols-2 gap-2">
+                {['forgot', 'remembered'].map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => markRest(value)}
+                    className={cx(
+                      'min-h-11 rounded-xl border-2 bg-white px-3 text-sm font-extrabold',
+                      value === 'remembered' ? 'border-emerald-300 text-emerald-800' : 'border-rose-300 text-rose-800',
+                    )}
+                    data-sentence-mark-rest={value}
+                  >
+                    {`全部${RESULT_LABEL[value]}`}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )
         ) : done ? (
           <Button full size="lg" onClick={onContinue} data-sentence-continue>{'次へ'}</Button>
         ) : null}

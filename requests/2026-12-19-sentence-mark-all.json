@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-19-sentence-mark-all",
+  "title": "暗記の文章の確認で、10語すべてに覚えた／まだを付けるボタンが押せない",
+  "asked": [
+    "10語全ての覚えた・まだを付けるというボタンが押せない。"
+  ],
+  "sessions": [
+    "ba58000a-b7fc-4216-a269-6ef7d33a8f55"
+  ],
+  "status": "done",
+  "notes": "原因：『10語すべてに覚えた／まだを付けます』は、10語に1つずつ印を付け終わるまで disabled にした案内で、押せるボタンに見えていた。データ（897本）は全部10語とも印の行が出ており壊れていない。直し方：印のない語にまとめて付ける『残りを全部 まだ／覚えた』を置き、押せない案内のボタンをなくす。",
+  "criteria": [
+    {
+      "id": "bulk-mark-buttons",
+      "text": "暗記の文章の確認に、印のない語へまとめて覚えた／まだを付けるボタンがあり、押すと全10語に印が付いて次へ進める（先に付けた印は変えない）",
+      "population": "暗記の文章の確認（WordSentenceQuestion の study。使う画面は VocabStudy の1つ）",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "no-unpressable-button",
+      "text": "印を付け終わる前に、押せないボタン（disabled）に指示の文を書いて出さない。付け終わる前は残りの語数を文で出す",
+      "population": "WordSentenceQuestion の study の下のボタン",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "all-passages-have-rows",
+      "text": "全文章で10語とも本文と印の行に出る（まとめて付けた印が全語に届く）",
+      "population": "全7級の文章 897本",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done"
+    }
+  ]
+}
