@@ -49,6 +49,11 @@ import {
   useRevisitedAnswer,
 } from '../components/QuestionSessionControls.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
+import { CardConfirmDrill, ConfirmDrillButton } from '../components/CardConfirmDrill.jsx'
+import { confirmDrillPuzzle } from '../lib/confirmDrill.js'
+
+// まだ・確認・覚えた の3つを並べるときは、375px でも1行に収まるよう文字を一段小さくする。
+const THREE_ANSWERS = 'whitespace-nowrap px-1 text-base'
 
 const sessionKey = (params) => (
   `vocab-study|${JSON.stringify(params.source ?? { type: 'due' })}|${params.title ?? ''}|${params.size ?? ''}`
@@ -125,6 +130,8 @@ export function VocabStudyScreen() {
   // 直前に「まだ」「覚えた」を押したカードの番号。押したカードは輪から抜けるので、
   // 押し間違えたときだけここへ戻って選び直す。
   const [lastAnswered, setLastAnswered] = useState(null)
+  // 「確認」の書き取りを開いているカードの番号（2026-12-19）。終えると「まだ」と記録する。
+  const [confirming, setConfirming] = useState(null)
   const {
     value: recordedAnswer,
     setValue: setRecordedAnswer,
@@ -176,6 +183,8 @@ export function VocabStudyScreen() {
     },
   })
   const word = deck[i]
+  // 「確認」はスペルを並べられる項目にだけ出す（英字のない自作単語には出さない）。
+  const confirmable = Boolean(confirmDrillPuzzle(word, 'word'))
   // 答えたあと戻ってきたカードは、「覚えた／まだ」を選び直せる。
   const reselectable = useRevisitedAnswer(i, recordedAnswer !== null)
   const entry = useStore((state) => (word ? state.srs[word.id] : null))
@@ -345,6 +354,22 @@ export function VocabStudyScreen() {
   }
   const openRelatedWord = (id) => saveBeforeReference('wordDetail', { id })
 
+  if (confirming === i && confirmable) {
+    // 「確認」の書き取り。スペルを決めた回数だけ並べ、黒塗りの意味を確かめて「確認」で終えると「まだ」と記録する。
+    return (
+      <CardConfirmDrill
+        key={`${i}:${word.id}`}
+        item={word}
+        engine="word"
+        onComplete={() => {
+          setConfirming(null)
+          answer(false)
+        }}
+        onCancel={() => setConfirming(null)}
+      />
+    )
+  }
+
   if (sentenceQuestion) {
     return (
       <div className="flex h-full flex-col overflow-y-auto px-4 py-4" data-vocab-study-sentence>
@@ -477,18 +502,23 @@ export function VocabStudyScreen() {
         )}
         {recordedAnswer !== null && reselectable ? (
           // 答えたあと戻ってきたカード。いまの答えを示したまま、もう一方を押すと選び直せる。
-          <StudyAnswerReselect remembered={recordedAnswer} onAnswer={answer} />
+          <StudyAnswerReselect
+            remembered={recordedAnswer}
+            onAnswer={answer}
+            middle={confirmable ? <ConfirmDrillButton onClick={() => setConfirming(i)} /> : null}
+          />
         ) : recordedAnswer !== null ? (
           <Button full size="lg" variant={recordedAnswer ? 'success' : 'danger'} disabled>
             {recordedAnswer ? '覚えた' : 'まだ'}（回答済み）
           </Button>
         ) : (
           // 意味を見ずに思い出せた日は、開かないまま答えて次のカードへ進める。
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="danger" size="lg" onClick={() => answer(false)}>
+          <div className={confirmable ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-2 gap-2'}>
+            <Button variant="danger" size="lg" className={confirmable ? THREE_ANSWERS : ''} onClick={() => answer(false)}>
               まだ🤔
             </Button>
-            <Button variant="success" size="lg" onClick={() => answer(true)}>
+            {confirmable && <ConfirmDrillButton onClick={() => setConfirming(i)} />}
+            <Button variant="success" size="lg" className={confirmable ? THREE_ANSWERS : ''} onClick={() => answer(true)}>
               覚えた👍
             </Button>
           </div>

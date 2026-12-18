@@ -23,6 +23,8 @@ import {
   Stop,
 } from './Icons.jsx'
 import { VocabMixConsole, studyMixContext } from './VocabMixConsole.jsx'
+import { ConfirmDrillConsole } from './ConfirmDrillConsole.jsx'
+import { confirmDrillScreen } from '../lib/confirmRounds.js'
 import { WordBookSlotConsole, WordBookSlotSheet, useStudyDock } from './WordBookSlot.jsx'
 import { importWithRetry } from '../lib/appRecovery.js'
 
@@ -185,6 +187,7 @@ const DOCK_PANELS = Object.freeze({
   custom: Object.freeze({ label: '編集', name: '自作カードの作成・編集' }),
   speech: Object.freeze({ label: '音声', name: '読み上げ' }),
   mix: Object.freeze({ label: '出題', name: '出題バランス' }),
+  confirm: Object.freeze({ label: '確認', name: '確認でスペルを並べる回数' }),
   book: Object.freeze({ label: '単語帳', name: '単語帳の登録先' }),
 })
 // 押した結果を見せるために「単語帳」を前に出しておく時間（ミリ秒）。そのあとは元の切り替えに戻す。
@@ -198,6 +201,7 @@ const BOOK_NOTICE_MS = 4000
  *   黒塗り   … 社会・理科の単元のページ。要点の黒塗りの切り替え・全部見る・全部隠す
  *   記号     … 現代文の本文の画面。つなぎの語の記号・例示の括弧・波線の出し入れ
  *   編集     … 自作カードの一覧。カードを作る・写真から作る・カテゴリー・ファイル、選んで書き換える・移す・統合・削除
+ *   確認     … 英単語・熟語の暗記。「確認」でスペルを並べる回数（1〜5回）
  *   読み上げ … 読み上げ列があるとき（英単語・熟語・構文の暗記カードは、カードを出しているあいだずっと）
  *   出題     … 暗記・テストの全29画面（studyMixContext）
  *   単語帳   … 単語帳ボタンが画面に出ているとき。単語帳の設定（登録先を選ぶ窓）もここから開く
@@ -261,6 +265,7 @@ export function GlobalSpeechConsole() {
     subjectMask: dock.subjectMask,
     gendaiMarks: dock.gendaiMarks,
     customEdit: dock.customEdit,
+    confirmDrill: confirmDrillScreen(screen),
   })
   const sheet = <WordBookSlotSheet />
   if (!panels.length) return sheet
@@ -290,6 +295,8 @@ export function GlobalSpeechConsole() {
       )
     }
     if (id === 'mix') return <VocabMixConsole context={mix} titled={!shared} />
+    // 英単語・熟語の暗記の「確認」でスペルを並べる回数（2026-12-19）。
+    if (id === 'confirm') return <ConfirmDrillConsole titled={!shared} />
     // 英語の長文の①〜⑥の切り替え。長文の画面がこの欄へ描く（ReadingSteps.jsx）。
     if (id === 'steps') return <div ref={setReadingStepsSlot} data-reading-steps-slot />
     // 一覧を確認の記録の切替・件数・しぼり込みボタン。一覧の画面がこの欄へ描く（CatalogTools.jsx）。

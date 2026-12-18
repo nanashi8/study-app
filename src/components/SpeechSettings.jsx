@@ -24,6 +24,7 @@ import {
   vocabMixStep,
 } from '../lib/vocabMix.js'
 import { SPEECH_RANGES, normalizeSpeechRange } from '../lib/speechRange.js'
+import { CONFIRM_ROUNDS, normalizeConfirmRounds } from '../lib/confirmRounds.js'
 import {
   ENGLISH_SETTING_SCOPES,
   SETTING_SCOPES,
@@ -220,6 +221,7 @@ function comparableSettingValue(key, value) {
   if (key === 'autoSpeak' || key === 'showPhonetic') return Boolean(value)
   if (key === 'vocabMix') return normalizeVocabMix(value)
   if (key === 'speechRange') return normalizeSpeechRange(value)
+  if (key === 'confirmRounds') return normalizeConfirmRounds(value)
   if (key === 'ttsVoiceURI' || key === 'ttsJapaneseVoiceURI') return value || null
   return value
 }
@@ -497,6 +499,39 @@ function WordSentenceInsertSetting() {
   )
 }
 
+function ConfirmRoundsSetting() {
+  const confirmRounds = useSettingField('confirmRounds')
+  const rounds = normalizeConfirmRounds(confirmRounds.value)
+
+  return (
+    <SettingRow
+      title="「確認」でスペルを並べる回数"
+      desc={`${confirmRounds.mixed ? '' : `現在 ${rounds}回・`}英単語・熟語の暗記で「確認」を押すと、スペルをこの回数だけ並べてから（1回目だけ見本あり）、黒塗りの意味を思い出して確かめます。学習中は画面下部の「確認」でも変えられます`}
+      mixed={confirmRounds.mixed}
+      stacked
+    >
+      <div className="grid grid-cols-5 gap-2">
+        {CONFIRM_ROUNDS.map((value) => (
+          <button
+            key={value}
+            type="button"
+            onClick={() => confirmRounds.set(value)}
+            aria-pressed={!confirmRounds.mixed && rounds === value}
+            className={cx(
+              'min-h-11 rounded-xl text-sm font-extrabold transition-colors',
+              !confirmRounds.mixed && rounds === value
+                ? 'bg-brand-500 text-white'
+                : 'bg-brand-50 text-brand-700',
+            )}
+          >
+            {value}回
+          </button>
+        ))}
+      </div>
+    </SettingRow>
+  )
+}
+
 function VocabMixSetting() {
   const vocabMix = useSettingField('vocabMix')
 
@@ -572,6 +607,7 @@ const SETTING_CONTROLS = {
   autoAdvanceCorrect: AutoAdvanceSetting,
   vocabMix: VocabMixSetting,
   wordSentenceInsert: WordSentenceInsertSetting,
+  confirmRounds: ConfirmRoundsSetting,
   dailyGoal: DailyGoalSetting,
   ttsRate: SpeechRateSetting,
   ttsVoiceURI: EnglishVoiceSetting,

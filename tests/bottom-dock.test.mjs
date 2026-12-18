@@ -926,20 +926,21 @@ test('単語帳ボタンは登録先に入れる：押すと入れ、もう一�
 })
 
 test('下部の枠：長文の段・一覧・黒塗り・記号・読み上げ・出題・単語帳の使えるものを左の縦の切り替えで選び、どれも見出し1行＋操作1行に収める', () => {
-  // 255通りの組み合わせ。並びは 長文の段→一覧→黒塗り→記号→編集→読み上げ→出題→単語帳（長文の段は 2026-12-07、requests/2026-12-07-reading-steps-in-dock.json。
+  // 511通りの組み合わせ。並びは 長文の段→一覧→黒塗り→記号→編集→読み上げ→出題→確認→単語帳（長文の段は 2026-12-07、requests/2026-12-07-reading-steps-in-dock.json。
   // 一覧は 2026-12-08、requests/2026-12-08-catalog-tools-dock.json。黒塗りは 2026-12-09、requests/2026-12-09-subject-mask-in-dock.json。
   // 記号（現代文の本文の記号・括弧・波線の出し入れ）は 2026-12-11、requests/2026-12-11-gendai-marks-dock.json。
-  // 編集（自作カードの作成・編集・削除）は 2026-12-17、requests/2026-12-17-custom-cards-dock.json）。
-  assert.deepEqual(STUDY_DOCK_PANELS, ['steps', 'list', 'mask', 'marks', 'custom', 'speech', 'mix', 'book'])
+  // 編集（自作カードの作成・編集・削除）は 2026-12-17、requests/2026-12-17-custom-cards-dock.json。
+  // 確認（英単語・熟語の暗記の「確認」でスペルを並べる回数）は 2026-12-19、requests/2026-12-19-card-confirm-drill.json）。
+  assert.deepEqual(STUDY_DOCK_PANELS, ['steps', 'list', 'mask', 'marks', 'custom', 'speech', 'mix', 'confirm', 'book'])
   const combos = []
-  for (let bits = 0; bits < 256; bits += 1) {
-    const [steps, list, mask, marks, custom, speechVisible, mix, book] = [0, 1, 2, 3, 4, 5, 6, 7].map((at) => Boolean(bits & (1 << at)))
-    const panels = studyDockPanels({ speechVisible, mixContext: mix ? {} : null, wordBookButtons: book ? 1 : 0, readingSteps: steps ? 1 : 0, catalogTools: list ? 1 : 0, subjectMask: mask ? 1 : 0, gendaiMarks: marks ? 1 : 0, customEdit: custom ? 1 : 0 })
-    const expected = STUDY_DOCK_PANELS.filter((panel) => ({ steps, list, mask, marks, custom, speech: speechVisible, mix, book })[panel])
+  for (let bits = 0; bits < 512; bits += 1) {
+    const [steps, list, mask, marks, custom, speechVisible, mix, confirm, book] = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((at) => Boolean(bits & (1 << at)))
+    const panels = studyDockPanels({ speechVisible, mixContext: mix ? {} : null, wordBookButtons: book ? 1 : 0, readingSteps: steps ? 1 : 0, catalogTools: list ? 1 : 0, subjectMask: mask ? 1 : 0, gendaiMarks: marks ? 1 : 0, customEdit: custom ? 1 : 0, confirmDrill: confirm })
+    const expected = STUDY_DOCK_PANELS.filter((panel) => ({ steps, list, mask, marks, custom, speech: speechVisible, mix, confirm, book })[panel])
     assert.deepEqual(panels, expected)
     if (panels.length) combos.push(panels)
   }
-  assert.equal(combos.length, 255)
+  assert.equal(combos.length, 511)
   for (const panels of combos) {
     // はじめは並びの先頭。自分で選んだもの、単語帳ボタンの結果（単語帳）を優先する。
     assert.equal(studyDockShowing(panels), panels[0])

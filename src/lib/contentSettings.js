@@ -6,6 +6,7 @@ import {
 import { appHomeForScreen } from './appHome.js'
 import { normalizeVocabMix } from './vocabMix.js'
 import { normalizeSpeechRange } from './speechRange.js'
+import { normalizeConfirmRounds } from './confirmRounds.js'
 
 // 設定の値は教材ごとに持つ。保存は「全体の値（settings の各キー）＋教材ごとの値（settings.byContent）」で、
 // 教材ごとの値が無いキーは全体の値を使う。教材の ID はメニューの教材の行の画面 ID。
@@ -129,7 +130,7 @@ export function settingsScopeFor({ screen, stack = [], params = null } = {}) {
 // 「自動」の声は null。クラウド（Realtime Database）は null を保存しないので、教材ごとの値では空文字で持つ。
 const VOICE_KEYS = new Set(['ttsVoiceURI', 'ttsJapaneseVoiceURI'])
 // 決まった値から選ぶ設定は、知らない値を既定の値へ直して読む。
-const CHOICE_NORMALIZERS = Object.freeze({ vocabMix: normalizeVocabMix, speechRange: normalizeSpeechRange })
+const CHOICE_NORMALIZERS = Object.freeze({ vocabMix: normalizeVocabMix, speechRange: normalizeSpeechRange, confirmRounds: normalizeConfirmRounds })
 // 片方をONにすると、もう片方を外す組。
 const EXCLUSIVE_KEYS = Object.freeze({ revealAnswers: 'hideSpelling', hideSpelling: 'revealAnswers' })
 
