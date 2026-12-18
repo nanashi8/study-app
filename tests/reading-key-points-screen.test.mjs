@@ -9,6 +9,7 @@ import net from 'node:net'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { readingKeyPointsFor } from '../src/lib/readingKeyPoints.js'
+import { readingKeyPointGuidesFor } from '../src/lib/readingKeyPointGuides.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SHOT = process.env.READING_KEY_POINTS_SHOT ?? ''
@@ -80,13 +81,42 @@ test('screen: 3つの一覧の代表のカードから要点のページを開�
       assert.equal(await view.locator('[data-reading-gist]').innerText().then((text) => text.includes(data.gist.text)), true, item.id)
       assert.equal(await view.locator('[data-reading-key-point-paragraph]').count(), data.flow.length, item.id)
       assert.equal(await view.locator('[data-reading-key-point]').count(), data.keypoints.length, item.id)
-      // 上から：主張・結末 → 文章の流れ → キーポイント → 本文を読む。
-      const tops = await Promise.all(['[data-reading-gist]', '[data-reading-key-point-flow]', '[data-reading-key-point-list]', '[data-reading-key-point-read]']
+      // 読み方の中身（requests/2026-12-18-reading-key-points-guides.json）：テーマの読み方・この本文で使う読解ルール・記号（図形）の見方。
+      const guides = readingKeyPointGuidesFor(item.id)
+      assert.equal(await view.locator('[data-reading-key-point-approach]').count(), guides.approach ? 1 : 0, `${item.id}：テーマの読み方`)
+      assert.equal(await view.locator('[data-reading-key-point-rule]').count(), guides.ruleCount, `${item.id}：読解ルール`)
+      assert.equal(await view.locator('[data-prep-mark-guide] [data-mark-guide-kind]').count(), guides.markGuide.kinds.length, `${item.id}：記号の見方`)
+      // 上から：主張・結末 → 文章の流れ → キーポイント → （テーマの読み方）→ 読解ルール → 記号の見方 → 本文を読む。
+      const order = ['[data-reading-gist]', '[data-reading-key-point-flow]', '[data-reading-key-point-list]',
+        ...(guides.approach ? ['[data-reading-key-point-approach]'] : []), '[data-reading-key-point-rules]', '[data-prep-mark-guide]', '[data-reading-key-point-read]']
+      const tops = await Promise.all(order
         .map((selector) => view.locator(selector).boundingBox().then((box) => box.y)))
       assert.deepEqual([...tops].sort((a, b) => a - b), tops, `${item.id}：並び`)
       // 横にはみ出さない。
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${item.id}：横のはみ出し`)
       if (SHOT) await page.screenshot({ path: `${SHOT}-${item.group}.png`, fullPage: true })
+      if (SHOT) {
+        for (const [name, selector] of [['rules', '[data-reading-key-point-rules]'], ['marks', '[data-prep-mark-guide]']]) {
+          await view.locator(selector).evaluate((element) => element.scrollIntoView({ block: 'start' }))
+          await page.screenshot({ path: `${SHOT}-${item.group}-${name}.png` })
+        }
+      }
+      // 記号の見方から、その長文の④文型の段を開ける。
+      await view.locator('[data-mark-guide-open-svoc]').click()
+      await page.waitForFunction(async ({ screen }) => {
+        const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
+          .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
+        const { useStore } = await import(moduleUrl)
+        const state = useStore.getState()
+        return state.screen === screen && state.params.readingView === 'svoc'
+      }, { screen: item.readScreen }, { timeout: 30_000 })
+      await page.evaluate(async () => {
+        const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
+          .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
+        const { useStore } = await import(moduleUrl)
+        useStore.getState().back()
+      })
+      await view.waitFor({ timeout: 30_000 })
       await view.locator('[data-reading-key-point-read]').click()
       await page.waitForFunction(async (screen) => {
         const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)

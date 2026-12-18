@@ -47,8 +47,8 @@
  ],
  "counts": {
   "record": 134,
-  "data-count": 382,
-  "session-position": 206,
+  "data-count": 383,
+  "session-position": 207,
   "result": 153,
   "selection": 44,
   "list-count": 50,
@@ -8044,7 +8044,7 @@
   {
    "id": "400fcff244fe",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 32,
+   "line": 39,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<ScreenHeader title={item.title} subtitle={`読解の要点・${item.genre}・${item.words.toLocaleString('ja-JP')}語`} />"
@@ -8052,7 +8052,7 @@
   {
    "id": "94eed10ba3ae",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 51,
+   "line": 58,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black\">{`P${index + 1}`}</span> {paragraph.role}"
@@ -8060,10 +8060,26 @@
   {
    "id": "ff8d353f1b72",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 62,
+   "line": 69,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<h2 className=\"text-xs font-extrabold\">{`キーポイント（${keypoints.length}）`}</h2>"
+  },
+  {
+   "id": "30a08b3c69d2",
+   "file": "src/screens/ReadingKeyPoints.jsx",
+   "line": 94,
+   "kind": "session-position",
+   "verdict": "ok",
+   "text": "{index + 1}"
+  },
+  {
+   "id": "bd8ef0eea831",
+   "file": "src/screens/ReadingKeyPoints.jsx",
+   "line": 108,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "<h2 className=\"mt-0.5 font-display text-lg font-extrabold text-ink\">{`読解ルール ${guides.ruleCount}件`}</h2>"
   },
   {
    "id": "4b40e737375a",
