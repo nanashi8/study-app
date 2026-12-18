@@ -163,11 +163,20 @@ test('暗記：10枚答えると文章の確認が出て、語を押すと文中
   for (const target of SENTENCE.targets) assert.ok(text.includes(target.gloss), `文中の意味が出ない：${target.gloss}`)
   assert.ok((await page.locator('[data-word-sentence-ja]').innerText()).includes(SENTENCE.ja))
   await assertNoOverflow('暗記の文章')
-  // まだ付け終わらないうちは次へ進めない。
-  assert.equal(await page.locator('[data-sentence-continue]').isDisabled(), true)
+  // まだ付け終わらないうちは次へのボタンを出さず、残りの語数を文で出す（2026-12-19、押せないボタンに
+  // 「10語すべてに覚えた／まだを付けます」と書いて、押せるボタンに見えていた。requests/2026-12-19-sentence-mark-all.json）。
+  assert.equal(await page.locator('[data-sentence-continue]').count(), 0, '付け終わる前に次へのボタンが出ている')
+  assert.equal(await page.locator('[data-word-sentence] button:disabled').count(), 0, '押せないボタンが残っている')
+  assert.ok((await page.locator('[data-sentence-continue-note]').innerText()).includes(`あと${TARGET_IDS.length}語`))
+  // 1語だけ1つずつ「まだ」を付け、残りは「全部覚えた」でまとめて付ける。先に付けた印は変わらない。
+  await page.locator(`[data-sentence-mark-row="${TARGET_IDS[0]}"] [data-sentence-mark="forgot"]`).click()
+  assert.ok((await page.locator('[data-sentence-mark-rest-row]').innerText()).includes(`残りの${TARGET_IDS.length - 1}語`))
+  await page.locator('[data-sentence-mark-rest="remembered"]').click()
   for (const [index, wordId] of TARGET_IDS.entries()) {
-    await page.locator(`[data-sentence-mark-row="${wordId}"] [data-sentence-mark="${index === 0 ? 'forgot' : 'remembered'}"]`).click()
+    const expected = index === 0 ? 'forgot' : 'remembered'
+    assert.equal(await page.locator(`[data-sentence-mark-row="${wordId}"] [data-sentence-mark="${expected}"]`).getAttribute('aria-pressed'), 'true', `${wordId} に ${expected} が付かない`)
   }
+  assert.equal(await page.locator('[data-sentence-mark-rest-row]').count(), 0, '付け終わってもまとめて付けるボタンが残る')
   await page.locator('[data-sentence-continue]').click()
   await page.waitForSelector('[data-vocab-study-actions]')
   const afterMarks = await records('srs')
