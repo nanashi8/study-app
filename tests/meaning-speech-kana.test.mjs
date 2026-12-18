@@ -5,6 +5,7 @@ import { ALL_WORDS, getWord } from '../src/data/vocab.js'
 import { MEANING_SPEECH_KANA } from '../src/data/meaning-speech-kana.js'
 import { applyMeaningSpeechKana, cardJapaneseSpeechTexts, cardSpeechItems } from '../src/lib/cardSpeech.js'
 import { meaningSpeechKanaProblems, reviewProblems } from '../scripts/checks/meaning-speech-kana.mjs'
+import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const review = JSON.parse(readFileSync(new URL('../docs/audits/meaning-speech-kana-review.json', import.meta.url), 'utf8'))
 const spokenMeaning = (id) => {
@@ -15,15 +16,17 @@ const spokenMeaning = (id) => {
 test('英単語の全見出し語で、意味の漢字はすべて台帳のかなで読み、声に漢字の読みを決めさせない', () => {
   const { problems, wordsWithKanji, runs } = meaningSpeechKanaProblems()
   assert.deepEqual(problems, [])
-  assert.equal(ALL_WORDS.length, 8929)
+  // 2026-12-18、英和辞書で引けなかった簡単な英単語を見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(ALL_WORDS.length, 8929 + ADDED_HEADWORDS)
   // 意味を足したり書き直したりして数が変わったら、その語の読みを文の中で読んで台帳へ足し、--stamp で押し直す。
   // 2026-12-15、分かりにくい漢語の書き直しで、意味がかなだけになった5語（revere・longing・omnipresent・frumpy・languid）と
   // 漢字の訳語を消してカタカナだけになった2語（ruby・nozzle）が外れ、前は読み違えの台帳でかなになっていた意味に漢字の説明が
   // 入った4語（feud・consecrate・appeasement・licentious）が入って 8,325 → 8,322 語。
   // 説明の言葉にしたので、かたまりは 16,322 → 16,380（requests/2026-12-15-hard-meaning-words.json）。
-  assert.equal(wordsWithKanji, 8322)
-  assert.equal(runs, 16380)
-  assert.equal(Object.keys(MEANING_SPEECH_KANA).length, 8322)
+  // 2026-12-18、英和辞書の抜けの見出し語で、漢字のある意味の語が +272（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(wordsWithKanji, 8322 + 272)
+  assert.equal(runs, 16380 + 574)
+  assert.equal(Object.keys(MEANING_SPEECH_KANA).length, 8322 + 272)
   const withKanji = ALL_WORDS.filter((word) => /\p{Script=Han}/u.test(spokenMeaning(word.id)))
   assert.deepEqual(withKanji.map((word) => word.id), [])
 })

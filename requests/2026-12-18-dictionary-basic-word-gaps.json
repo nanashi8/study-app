@@ -1,0 +1,57 @@
+{
+  "id": "2026-12-18-dictionary-basic-word-gaps",
+  "title": "英和辞書に band など簡単な英単語の見出し語がない。ほかの簡単な語の抜けを洗い出して埋める",
+  "asked": [
+    "英和辞書にbandがない。ほかにも簡易な英単語に漏れがあるのでは？",
+    "（範囲の問いへの答え）第2段まで（推奨）",
+    "（見出し語はあるのに引けない形への答え）品詞と見出し語を足す（推奨）"
+  ],
+  "sessions": [
+    "e401c5ec-0126-43aa-b938-8cfe734c137f"
+  ],
+  "status": "open",
+  "decisions": [
+    "2026-12-18 利用者の決定：「簡易な英単語」は依存パッケージ wordlist-english（SCOWL）の第1段 english-words-10 と第2段 english-words-20 の英小文字だけの語（合わせて10,713語）。",
+    "2026-12-18 利用者の決定：見出し語はあるのに引けない形（designed→design、badly→bad など）は、元の語に品詞と変化形を足し、意味の離れた語（badly・printer など）は見出し語にする。"
+  ],
+  "criteria": [
+    {
+      "id": "scope-decided",
+      "text": "「簡易な英単語」の母集団を決める",
+      "population": "wordlist-english の english-words-10 と english-words-20",
+      "check": "node -e \"const r=require('./requests/2026-12-18-dictionary-basic-word-gaps.json');process.exitCode=r.decisions?.length>=2?0:1\"",
+      "status": "done",
+      "progress": "利用者が第2段まで・品詞と見出し語を足す、と決めた（decisions）"
+    },
+    {
+      "id": "coverage-all",
+      "text": "母集団のどの語も、英和辞書で見出し語として引けるか、変化形の台帳から見出し語へ戻れるか、見出し語にしない理由（実在しない切れ端・固有の名前・下品な語・別つづり・略語）を docs/audits/basic-word-coverage.json に書いてある。外した語は報告で全部明示する",
+      "population": "english-words-10 と english-words-20 の英小文字だけの語 10,713語（2026-12-18 の始めは引けない語 2,186語）",
+      "check": "node scripts/checks/basic-word-coverage.mjs",
+      "status": "todo",
+      "progress": "2026-12-18 第1回の公開：頭文字 a〜c は母集団の全語が引ける（見出し語 301語・同じつづりの別の語 bat_2・cricket_2・既にある語に動詞などのほかの意味を足した40件と変化形）。外した語は20語（下品な語 bastard・bastards・bugger・buggers・crap・cums・ass、切れ端 cs、人名 cumming、まれな語 assort・assorting・assorts・baud・buss・bearding・cased・cant・char・chars、別の形 backwards）。d〜z の 1,713語はまだ"
+    },
+    {
+      "id": "new-words-complete",
+      "text": "足した見出し語・品詞のすべてが、ほかの見出し語と同じ欄（意味・例文と和訳・語源・発音記号・級・分野）と、見出し語ごとの台帳（変化形・ほかの品詞の形・同じ品詞の派生語・別の品詞の意味・関連語の使い分け・意味の読みとかな・学習者の日本語・語の成り立ち・元の語の束・つづり注意・使い分けカードの候補など）を持ち、全テストと中身の検査が通る",
+      "population": "この依頼で足した見出し語・品詞の全部（全見出し語を走査する既存のゲートで確かめる）",
+      "check": "node scripts/run-tests.mjs && npm run check:content",
+      "status": "todo",
+      "progress": "a〜c の 303語はすべての台帳と全テスト・中身の検査を通した（10語の文章 34本を足した）。d〜z はまだ"
+    },
+    {
+      "id": "dictionary-screen",
+      "text": "英和辞書の画面で band を引くと band の見出し語が出て、辞書ページが開く（画面で確かめる）",
+      "population": "英和辞書の検索（データは coverage-all で全件、画面は代表の band）",
+      "check": "node --test tests/basic-word-coverage.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "published",
+      "text": "検証用の clone で全教材監査を通して main へ push し、公開の処理が成功する",
+      "population": "この依頼の変更の全部",
+      "check": "git fetch -q origin main && git merge-base --is-ancestor HEAD origin/main",
+      "status": "todo"
+    }
+  ]
+}

@@ -62,7 +62,7 @@ export function readTsv(file = TSV) {
   for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
     if (!line || line.startsWith('#')) continue
     const cells = line.split('\t')
-    if (cells[0] === 'B') bundles.set(cells[1], { language: cells[2], form: cells[3], meaning: cells[4], rootId: cells[5] || '' })
+    if (cells[0] === 'B') bundles.set(cells[1], { language: cells[2], form: cells[3], meaning: cells[4] ?? '', rootId: cells[5] || '' })
     else if (cells[0] === 'F') forms.set(cells[1], { decision: cells[2], fp: cells[3], draft: cells[4] === '?' })
     else if (cells[0] === 'O') occurrences.set(cells[1], { decision: cells[2], draft: cells[3] === '?' })
   }
@@ -71,7 +71,7 @@ export function readTsv(file = TSV) {
 
 export function writeTsv({ bundles, forms, occurrences }, file = TSV) {
   const lines = ['# 語の成り立ちの本文の元の語の束（scripts/etymology-origins-review.mjs）。B=束・F=言語|つづりの決定・O=出現ごとの決定。最後の ? は下書きのまま。']
-  for (const [id, b] of [...bundles].sort(([a], [b]) => a.localeCompare(b))) lines.push(['B', id, b.language, b.form, b.meaning, b.rootId].join('\t'))
+  for (const [id, b] of [...bundles].sort(([a], [b]) => a.localeCompare(b))) lines.push(['B', id, b.language, b.form, b.meaning, b.rootId].join('\t').replace(/\t+$/u, ''))
   for (const [form, f] of [...forms].sort(([a], [b]) => a.localeCompare(b))) lines.push(['F', form, f.decision, f.fp, f.draft ? '?' : ''].join('\t').replace(/\t$/u, ''))
   for (const [key, o] of [...occurrences].sort(([a], [b]) => a.localeCompare(b))) lines.push(['O', key, o.decision, o.draft ? '?' : ''].join('\t').replace(/\t$/u, ''))
   fs.writeFileSync(file, `${lines.join('\n')}\n`)

@@ -38,7 +38,8 @@ if (addPath) {
       continue
     }
     if (before?.note && !note?.trim() && !force.has(id)) continue
-    hints[id] = note?.trim() ? { kana, note: note.trim() } : { kana }
+    // 使う場面（scene）など、ほかの欄は残す（2026-12-18、書き直しで全語の scene が消えていた）。
+    hints[id] = { ...before, kana, ...(note?.trim() ? { note: note.trim() } : {}) }
     if (!ids.includes(id)) ids.push(id)
   }
 }
@@ -50,8 +51,9 @@ if (conflicts.length) {
 const quote = (text) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
 const keyOf = (id) => (/^[A-Za-z_][A-Za-z0-9_]*$/.test(id) ? id : quote(id))
 const lines = Object.keys(hints).sort().map((id) => {
-  const { kana, note } = hints[id]
-  return `  ${keyOf(id)}: { kana: ${quote(kana)}${note ? `, note: ${quote(note)}` : ''} },`
+  const { kana, scene, note, ...rest } = hints[id]
+  if (Object.keys(rest).length) throw new Error(`${id}: 書き出せない欄がある（${Object.keys(rest).join('・')}）`)
+  return `  ${keyOf(id)}: { kana: ${quote(kana)}${scene ? `, scene: ${quote(scene)}` : ''}${note ? `, note: ${quote(note)}` : ''} },`
 })
 const HINTS_PATH = new URL('../src/data/loanword-hints.js', import.meta.url)
 const source = readFileSync(HINTS_PATH, 'utf8')

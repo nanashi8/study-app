@@ -629,4 +629,18 @@ export const HOMOGRAPH_WORDS = Object.freeze([
     usage: 'bow and arrow（弓矢）。発音は /ˈboʊ/ で、「お辞儀する」の bow（/ˈbaʊ/）とは同じつづりの別の語。',
     etymology: Object.freeze({ note: '古英語 boga(弓)から。お辞儀する bow(古英語 būgan)とは別の語で、発音も /boʊ/ と異なる。' }),
   }),
+  Object.freeze({
+    id: 'bat_2', word: 'bat', homographOf: 'bat',
+    pos: '名', level: '3', field: '自然',
+    meaning: 'コウモリ',
+    example: Object.freeze({ en: 'Bats fly out of the cave at night.', ja: 'コウモリは夜になると洞窟から飛び出す。' }),
+    etymology: Object.freeze({ note: 'スカンジナビアの語 bakke から。「バット」の bat(古英語 batt)とは別の語で、つづりが同じになっただけ。' }),
+  }),
+  Object.freeze({
+    id: 'cricket_2', word: 'cricket', homographOf: 'cricket',
+    pos: '名', level: 'pre2', field: '自然',
+    meaning: 'コオロギ',
+    example: Object.freeze({ en: 'We heard crickets singing in the grass.', ja: '草むらでコオロギが鳴くのが聞こえた。' }),
+    etymology: Object.freeze({ note: '古フランス語 criquet(鳴き声をまねた語)から。球技の cricket とは別の語で、つづりが同じになっただけ。' }),
+  }),
 ])

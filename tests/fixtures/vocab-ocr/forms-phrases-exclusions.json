@@ -54,7 +54,10 @@
     "were>been": "be の形のカード（were）を compromise が別の動詞として変化させた形。been は be の形として be の候補に出る",
     "were>being": "be の形のカード（were）を compromise が別の動詞として変化させた形。being は be の形として be の候補に出る",
     "were>is": "be の形のカード（were）を compromise が別の動詞として変化させた形。is は be の形として be の候補に出る",
-    "were>was": "be の形のカード（were）を compromise が別の動詞として変化させた形。was は be の形として be の候補に出る"
+    "were>was": "be の形のカード（were）を compromise が別の動詞として変化させた形。was は be の形として be の候補に出る",
+    "cannot>canned": "cannot（can not）を compromise が別の動詞 cannot として変化させた形。canned は名詞・動詞の can（缶）の形として can_2 の候補に出る",
+    "cannot>canning": "cannot（can not）を compromise が別の動詞 cannot として変化させた形。canning は名詞・動詞の can（缶）の形として can_2 の候補に出る",
+    "cannot>cans": "cannot（can not）を compromise が別の動詞 cannot として変化させた形。cans は名詞・動詞の can（缶）の形として can_2 の候補に出る"
   },
   "phraseExampleExclusions": {
     "exam_syn_spend_time_doing": "例文（He spends an hour reading）は time の代わりに an hour を使い、見出しの time が文にない",

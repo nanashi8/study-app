@@ -4,7 +4,7 @@
 //   - 文字列  → etymology.note になる（簡潔な由来）
 //   - オブジェクト → そのまま etymology（parts で語根リンクも可）
 // extra（8番目）は補助情報のオブジェクト（任意）。1語に全部入りで持たせる：
-//   { syn: [{w,m}], ant: [{w,m}], der: [{w,m}], fam: [{w,m}], usage: "使い方", field: "分野", origin: "由来" }
+//   { syn: [{w,m}], ant: [{w,m}], der: [{w,m}], fam: [{w,m}], usage: "使い方", field: "分野", origin: "由来", phonetic: "/IPA/" }
 //   syn=類義語 / ant=反対語 / der=派生語 / fam=語族(基語＋関連形, w=英単語, m=主な意味) / usage=使い分け / field=分野。
 //   （後方互換：extra が文字列なら etymology.origin として扱う）
 // IPA は省略可（npm run phonetics が CMU 辞書から自動補完）。すべての語に語源を付ける方針。
@@ -85,6 +85,8 @@ export function expandCompact([word, pos, level, meaning, en, ja, ety, extra]) {
     if (extra.fam?.length) entry.family = extra.fam
     if (extra.usage) entry.usage = extra.usage
     if (extra.field) entry.field = extra.field
+    // 発音辞書 CMU にない語だけ、発音記号を手で書く（/ˈæʃkæn/ の形）。
+    if (extra.phonetic) entry.phonetic = extra.phonetic
   }
   if (etymology) entry.etymology = etymology
   return entry

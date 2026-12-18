@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs'
 import { ALL_WORDS, etymologyCardsForWord, etymologyStoryForWord } from '../src/data/vocab.js'
 import { quizMeaning } from '../src/data/compact.js'
 import { startCustomCardBrowser } from './custom-cards-browser.mjs'
+import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const KINDS = {
@@ -27,7 +28,8 @@ test('語の種類：辞書の8,929語すべてに本文があり、語根カー
     const roots = etymologyCardsForWord(word).length > 0
     counts[story && roots ? 'rootsAndStory' : story ? 'storyOnly' : roots ? 'rootsOnly' : 'none'] += 1
   }
-  assert.deepEqual(counts, { rootsAndStory: 4_026, storyOnly: 4_903, rootsOnly: 0, none: 0 })
+  // 2026-12-18、英和辞書の抜けを見出し語にした（語根カードのない本文だけの語）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.deepEqual(counts, { rootsAndStory: 4_026, storyOnly: 4_903 + ADDED_HEADWORDS, rootsOnly: 0, none: 0 })
   assert.ok(etymologyCardsForWord(ALL_WORDS.find((word) => word.id === KINDS.rootsAndStory)).length > 0)
   assert.equal(etymologyCardsForWord(ALL_WORDS.find((word) => word.id === KINDS.storyOnly)).length, 0)
 })

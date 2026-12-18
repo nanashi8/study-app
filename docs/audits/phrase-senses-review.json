@@ -64,9 +64,6 @@
   "both|curr_idm_3_both_of": "機能語",
   "but|curr1900_idm_pre1_but_for": "機能語",
   "by|curr_idm_pre2_get_by": "機能語",
-  "common|curr1900_idm_2_have_a_in_common_with_b": "成句",
-  "common|curr_idm_pre1_in_common": "成句",
-  "common|exam_idm_in_common_with": "成句",
   "day|curr_idm_3_day_after_day": "同品詞",
   "death|curr1900_idm_2_to_death": "同品詞",
   "down|curr_idm_2_get_down_to": "機能語",
@@ -275,6 +272,9 @@
   "short|exc_idm_in_short_supply": "同品詞",
   "strange|exc_idm_strange_to_say": "同品詞",
   "up|exc_idm_it_is_up_to": "機能語",
-  "vain|exc_idm_in_vain": "成句"
+  "vain|exc_idm_in_vain": "成句",
+  "apart|curr_idm_pre2_apart_from": "成句",
+  "aside|curr1900_idm_pre2_aside_from": "成句",
+  "badly|exc_idm_be_badly_off": "成句"
  }
 }

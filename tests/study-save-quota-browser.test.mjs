@@ -17,6 +17,7 @@ import { createServer } from 'vite'
 import { PERSISTED_PROGRESS_FIELDS } from '../src/lib/progressCode.js'
 import { LEARNING_CONTENTS } from '../src/lib/learningContentProgress.js'
 import { buildFullLearningState } from './study-save-quota-state.mjs'
+import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const KEY = 'eigo-quest'
@@ -148,7 +149,9 @@ test('全教材43,442項目を暗記とテストで学んだ最大の記録（lo
   // 同じ日、数学の入試の計算420問を足して 43,442 項目・32教材になった（requests/2026-12-11-math-calc-from-exams.json）。
   assert.equal(itemCount, 24249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 420
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
-    + 1)
+    + 1
+    // 2026-12-18、英和辞書で引けなかった基本語を見出し語にした（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+    + ADDED_HEADWORDS)
   const text = JSON.stringify({ state, version: 11 })
 
   const { context, page, errors } = await openPhone()

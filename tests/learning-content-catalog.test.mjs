@@ -30,10 +30,12 @@ import {
   learningContentPlanEntry,
   updateLearningContentPlan,
 } from '../src/lib/learningContentPlan.js'
+import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const DAY_MS = 86_400_000
 const EXPECTED_COUNTS = Object.freeze({
-  vocab: 8929,
+  // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  vocab: 8929 + ADDED_HEADWORDS,
   usage: 2348,
   grammar: 4484,
   listening: 160,
@@ -142,9 +144,10 @@ test('全32教材・43,442項目を一覧行へ重複も欠落もなく変換す
   // 2026-12-05、現代文を高校入試・大学入試の2コースに分け、入試の型の本文13本を足した（requests/2026-12-05-gendai-exam-courses.json）。
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-10、英作文のテーマ別を入試の自由英作文の21題に作り直した（旧14題から +7、requests/2026-12-10-writing-reorder-exam.json）。
+  // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
   assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 420
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
-    + 1)
+    + 1 + ADDED_HEADWORDS)
   // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
@@ -373,7 +376,8 @@ test('英単語と指定16カテゴリの全26,558項目を学習・テストの
   const contents = EXPECTED_REVIEWABLE_CONTENT_IDS.map(contentById)
   assert.ok(contents.every(Boolean))
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
-  assert.equal(contents.reduce((sum, content) => sum + content.items.length, 0), 15_980 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354)
+  // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(contents.reduce((sum, content) => sum + content.items.length, 0), 15_980 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + ADDED_HEADWORDS)
   assert.equal(contents.slice(1).reduce((sum, content) => sum + content.items.length, 0), 7_051 + 2255 + 2 + 76 + 17 + 468 + 480 + 240 + 250 + 57 + 44 + 89 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354)
 
   const usageKinds = Object.fromEntries(

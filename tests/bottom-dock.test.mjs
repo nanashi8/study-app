@@ -67,6 +67,7 @@ import {
   todayIndex,
   useStore,
 } from '../src/store/useStore.js'
+import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const DAY_MS = 86_400_000
@@ -304,10 +305,11 @@ test('例文を読み上げない：単語を発音しないカードと辞書�
       }
     }
   }
-  assert.equal(ALL_WORDS.length, 8929)
+  // 2026-12-18、英和辞書で引けなかった簡単な英単語を見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(ALL_WORDS.length, 8929 + ADDED_HEADWORDS)
   assert.equal(PHRASES.length, 2348)
   assert.equal(silentHeads, 103)
-  assert.equal(checked, (8929 + 2348) * 12)
+  assert.equal(checked, (8929 + ADDED_HEADWORDS + 2348) * 12)
   // 使い方で発音が変わる語は、台帳の全語で例文も読まない。
   for (const word of ALL_WORDS.filter((item) => heteronymFor(item))) assert.equal(exampleSpeechAllowed(word), false, word.id)
 

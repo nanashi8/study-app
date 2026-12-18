@@ -344,6 +344,10 @@ const same = (note) => D('same', 'same', note)
 
 // 拾った組の分け方（2026-10-02 に1組ずつ読んで決めた）。キーは「物差しの組の id:id|id」（id は文字の順）。
 export const OTHER_PAIRS = {
+  // 2026-12-18 英和辞書の抜けを埋めた見出し語の組（requests/2026-12-18-dictionary-basic-word-gaps.json）
+  'vocab:bacteria|bacterium': form('bacterium は bacteria の単数形。bacteria（準1級）は複数形で「細菌」をまとめて言い、bacterium（1級）は細菌1つを言う。辞書で単数形を引けるように見出しにした'),
+  'vocab:chord|cord': diff('spelling', 'chord（和音）と cord（ひも・電気のコード）は同じ発音でつづりの h だけが違う別の語。カタカナではどちらもコードになり、訳語が重なる'),
+  'vocab:blob|block': diff('spelling', 'blob（どろっとしたかたまり）と block（四角いかたまり・区画）はつづりが近い別の語で、訳語の「かたまり」が重なるだけ'),
   // ── 英単語：同じ語の別の形 ──
   'vocab:acknowledgement|acknowledgment': form('つづりの違い（acknowledgement と acknowledgment）だけの同じ語を2つの見出しで登録。どちらも準1級・名詞で、意味も「承認・認めること・謝辞」で同じ'),
   'vocab:claim|claims': form('複数形 claims（準1級・名詞「主張・請求」）の見出し。claim（3級）が名詞の「主張」を持ち、「請求」も単数の claim の意味で、複数形だけの意味はない'),

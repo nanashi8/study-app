@@ -615,4 +615,8 @@ export const MEANING_READINGS = Object.freeze([
   ['躁状態', 'そうじょうたい'],
   ['躊躇', 'ちゅうちょ'],
   ['闊歩', 'かっぽ'],
+  // 2026-12-18 英和辞書の抜けを埋めた見出し語の意味（requests/2026-12-18-dictionary-basic-word-gaps.json）
+  ['検閲官', 'けんえつかん'],
+  ['検閲', 'けんえつ'],
+  ['恐喝', 'きょうかつ'],
 ].map((entry) => Object.freeze(entry)))

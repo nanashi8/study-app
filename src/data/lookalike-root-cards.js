@@ -53,6 +53,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   cept: [
     [U, 'capital capitalism capitalist capitalize captain cape capitulate recapitulate', 'ラテン語 caput「頭」の仲間（caput のカード）。頭→「首都・資本・大文字」、頭に立つ人→「船長・主将」、陸の頭のように突き出た所→「岬」、見出しごとの条項→「降伏する」「要約する」。capere「取る」とは別の語。'],
     [U, 'capricious', 'イタリア語 capriccio「気まぐれ」から（capo「頭」＋ riccio「ハリネズミ」で、こわくて髪が逆立つことから、という説がある）。capere「取る」とは関係ない。'],
+    [U, 'cap', '古英語 cæppe「頭おおい」から、もとは後期ラテン語 cappa「頭巾」。capere「取る」とは別の語。'],
   ],
   // mit / miss ＝ 送る（ラテン語 mittere）
   miss: [
@@ -184,6 +185,10 @@ export const ROOT_LOOKALIKES = Object.freeze({
   bat: [
     [S, 'battery', 'フランス語 batterie「打つこと・大砲の列」（battre「打つ」、後期ラテン語 battuere から）から。並べた大砲→並べてつないだ電池→「電池」。このカードと同じ battuere から。'],
     [U, 'bathroom', 'bath「入浴」（古英語 bæþ）＋ room「部屋」。英語にもとからある語で、battuere とは関係ない。'],
+    [U, 'bat', '「バット」の bat は古英語 batt「こん棒」から（後期ラテン語 battuere「打つ」とつながるかははっきりしない）。'],
+    [U, 'bat_2', '「コウモリ」の bat はスカンジナビアの語 bakke から来た別の語。battuere「打つ」とは関係ない。'],
+    [U, 'batch', '古英語 bæcce「焼いたもの」（bacan「焼く」）から。battuere「打つ」とは関係ない。'],
+    [U, 'bath', '古英語 bæþ「入浴」から。battuere「打つ」とは関係ない。'],
   ],
   // capit / chief ＝ 頭・先頭（ラテン語 caput）
   caput: [
@@ -201,6 +206,8 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'incarcerate', 'ラテン語 in-「中へ」＋ carcer「ろう屋」→「投獄する」。carrus とは関係ない。'],
     [U, 'incarnation', 'ラテン語 in-「中へ」＋ carō（carnis）「肉」→肉体を持つこと→「化身」。carrus とは関係ない。'],
     [U, 'carrot', 'ギリシャ語 karōton（ラテン語 carōta）から。carrus とは関係ない。'],
+    [U, 'cardboard cartoon cartridge', 'card・cart- はギリシャ語 khartēs「パピルスの紙」（ラテン語 charta）から。carrus「車」とは関係ない。'],
+    [U, 'carpet', '古フランス語 carpite から、もとはラテン語 carpere「（羊毛を）むしる」。carrus「車」とは関係ない。'],
   ],
   // cast ＝ 投げる（古ノルド語 kasta）
   cast: [
@@ -216,11 +223,13 @@ export const ROOT_LOOKALIKES = Object.freeze({
   // cide / cise ＝ 切る（ラテン語 caedere）
   cide: [
     [U, 'accident accidental accidentally incident', 'ラテン語 cadere「落ちる」の仲間（cid / cas のカード）。ふりかかる→「事故・出来事」。caedere「切る」とは別の語。'],
+    [U, 'cider', '古フランス語 sidre から、もとはギリシャ語 sikera「強い酒」。caedere「切る」とは関係ない。'],
   ],
   // clin ＝ 傾く（ラテン語 clīnāre）
   clin: [
     [D, 'clinic', 'ギリシャ語 klinikos「寝台の」（klinē「寝台」、klinein「もたれる・傾ける」から）。ラテン語 clīnāre「傾ける」とは、どちらも「傾く」を表す古い語根から分かれた遠い親戚。'],
     [U, 'cling', '古英語 clingan「くっつく・縮む」から。英語にもとからある語で、clīnāre とは関係ない。'],
+    [D, 'clinical', 'clinic「診療所」はギリシャ語 klinē「寝台」から。ラテン語 clīnāre「傾ける」と同じ「傾く」の古い語根から来た遠い親戚で、意味は「病床」から。'],
   ],
   // cor / cord ＝ 心・心臓（ラテン語 cor / cordis）
   cord: [
@@ -257,6 +266,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'curfew', '古フランス語 cuevrefeu「火を覆え」（covrir「覆う」＋ feu「火」）から。夜に火を消す合図→「門限・外出禁止令」。cover の仲間で、cūra とは関係ない。'],
     [U, 'curry', 'タミル語 kari「汁・ソース」から（ポルトガル語などを経た語）。cūra とは関係ない。'],
     [U, 'curmudgeon', '16世紀から使われている語で、由来は分かっていないが、cūra から来たという記録はない。'],
+    [U, 'curly', 'curl「巻き毛」（中英語 crul「巻いた」）＋ -y。cūra「世話」とは関係ない。'],
   ],
   // cur / curr / curs ＝ 走る・流れる（ラテン語 currere）
   curr: [
@@ -269,6 +279,8 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'curfew', '古フランス語 cuevrefeu「火を覆え」（covrir「覆う」＋ feu「火」）から。夜に火を消す合図→「門限・外出禁止令」。cover の仲間で、currere とは関係ない。'],
     [U, 'curry', 'タミル語 kari「汁・ソース」から（ポルトガル語などを経た語）。currere とは関係ない。'],
     [U, 'curmudgeon', '16世紀から使われている語で、由来は分かっていないが、currere から来たという記録はない。'],
+    [U, 'curly', 'curl「巻き毛」（中英語 crul「巻いた」）＋ -y。currere「走る」とは関係ない。'],
+    [U, 'curiously', 'curious「好奇心の強い」（ラテン語 cūriōsus、cūra「世話」から）＋ -ly。currere「走る」とは関係ない。'],
   ],
   // fa / fam / fabl ＝ 話す（ラテン語 fārī）
   fari: [
@@ -455,6 +467,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // aud / audi ＝ 聞く（ラテン語 audīre）
   aud: [
+    [S, 'audible audio', 'ラテン語 audīre「聞く」から（audible は audībilis「聞くことができる」、audio は audiō「私は聞く」）。このカードと同じ audīre から。'],
     [U, 'audacious audacity', 'ラテン語 audēre「思い切ってする」（audāx「大胆な」）から。audīre「聞く」とは別の語。'],
   ],
   // magn ＝ 大きい（ラテン語 magnus）
@@ -545,6 +558,8 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'cast castaway', '古ノルド語 kasta「投げる」から（cast のカード）。cadere とは関係ない。'],
     [U, 'castle', 'ラテン語 castellum「とりで」から。cadere・cāsus とは関係ない。'],
     [U, 'castigate', 'ラテン語 castīgāre「正す・罰する」（castus「清い」＋ agere「する」）から。cadere とは関係ない。'],
+    [U, 'cassette', 'フランス語 cassette「小さな箱」（casse「箱」、ラテン語 capsa から）。cadere「落ちる」とは関係ない。'],
+    [U, 'cider', '古フランス語 sidre から、もとはギリシャ語 sikera「強い酒」。cadere「落ちる」とは関係ない。'],
   ],
   // civ / cit ＝ 市民（ラテン語 cīvis）
   civ: [
@@ -715,6 +730,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   'ge-bear': [
     [U, 'bear', '古英語 bera「クマ」から（もとは「茶色いもの」とされる）。「耐える・運ぶ」の bear（古英語 beran）とは別の語。'],
     [U, 'beard', '古英語 beard「ひげ」から。beran「運ぶ・産む」とは関係ない。'],
+    [U, 'bearded', 'beard「あごひげ」（古英語 beard）＋ -ed。bear「運ぶ・産む」とは関係ない。'],
   ],
   // whole / heal / holy ＝ 欠けがない・健全（古英語 hāl）
   'ge-whole': [
@@ -814,7 +830,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   apt: [
     [S, 'adapt', 'ラテン語 adaptāre（ad-「〜に」＋ aptāre「合わせる」、aptus「適した」から）→「適応する」。このカードと同じ aptus から。'],
     [U, 'attract attractive attraction attend attendance attendant attention attentive inattentive attempt attain attribute attest attenuate', 'ラテン語 ad-「〜の方へ」が t の前で at- になった語（attract は ad- ＋ trahere「引く」、attend は ad- ＋ tendere「伸ばす」、attribute は ad- ＋ tribuere「割り当てる」など）。apt「適した」とは関係ない。', 'affix'],
-    [U, 'attach attack', '古フランス語 estachier「くいで留める」・イタリア語 attaccare「取りつく」から（どちらもゲルマン語の「くい」から来たとされる）。aptus とは関係ない。'],
+    [U, 'attach attachment attack', '古フランス語 estachier「くいで留める」・イタリア語 attaccare「取りつく」から（どちらもゲルマン語の「くい」から来たとされる）。aptus とは関係ない。'],
     [U, 'attorney', '古フランス語 atorné「任命された人」（atorner「割り当てる」、a-「〜に」＋ torner「回す」から）→代わりを任された人→「弁護士」。aptus とは関係ない。'],
   ],
   // salv / sav / saf ＝ 無事な・救う（ラテン語 salvus）
@@ -843,6 +859,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [S, 'acute acutely acuity', 'ラテン語 acūtus「とがった」（acuere「鋭くする」から）→「鋭い・急性の」。このカードと同じ語根から。'],
     [S, 'acrid acrimony acrimonious', 'ラテン語 ācer「鋭い」の仲間（ācrimōnia「鋭さ・辛さ」）→「辛らつな・とげとげしい」。このカードと同じ ācer から。'],
     [U, 'across', 'a-「〜に」＋ cross「十字・横切る」（ラテン語 crux「十字架」から）→「〜を横切って」。ācer とは関係ない。'],
+    [D, 'acronym', 'ギリシャ語 akron「先・頭」＋ onoma「名前」から。akron（とがった先）はラテン語 ācer「鋭い」と同じ「とがった」の古い語から来た遠い親戚。'],
   ],
   // divid / devi ＝ 分ける（ラテン語 dīvidere）
   divid: [
@@ -940,6 +957,26 @@ export const ROOT_LOOKALIKES = Object.freeze({
   // germ ＝ 芽（ラテン語 germen）
   germ: [
     [U, 'germany', 'ラテン語 Germānia「ゲルマン人の地」から。ゲルマン人を指す Germānī という名はラテン語ではないとされ、由来ははっきりしない（ガリアのことばから来たとする説がある）。germane の元の germānus「同じ親から生まれた」（germen「芽」の仲間）とは別の語とされる。'],
+  ],
+  // auto ＝ 自分（ギリシャ語 autos）
+  auto: [
+    [S, 'automobile', 'ギリシャ語 autos「自分で」＋ ラテン語 mōbilis「動ける」から。このカードと同じ autos から。'],
+  ],
+  // astro ＝ 星（ギリシャ語 astron）
+  astro: [
+    [S, 'asterisk', 'ギリシャ語 asteriskos「小さな星」（astēr「星」）から。astēr と astron はどちらも「星」の語で、このカードと同じ語源。'],
+  ],
+  bene: [
+    [U, 'beneath', '古英語 beneoþan（be-「〜のそばに」＋ neoþan「下に」）から。ラテン語 bene「よく」とは関係ない。'],
+  ],
+  bio: [
+    [S, 'biochemistry', 'ギリシャ語 bios「生命」＋ chemistry「化学」から。このカードと同じ bios から。'],
+  ],
+  circ: [
+    [S, 'circa', 'ラテン語 circā「〜のまわりに・およそ」から。circus「輪」の仲間で、このカードと同じ語源。'],
+  ],
+  camp: [
+    [S, 'campus', 'ラテン語 campus「野原」から。このカードと同じ campus から。'],
   ],
 })
 

@@ -41,7 +41,8 @@ test('長文42本の準備は、必須語彙も熟語・表現も既存SRSへ記
   }
   // 2026-10-09：テーマ必須語彙を本文に出る語にそろえ（本文を読むのに要る語を足し、語彙強化長文の重点語ケースの語は別に出す）、
   // 本文に出る熟語47件を足し、本文の形と合わない熟語を入れ替えた（requests/2026-10-09-reading-prep-alignment.json）。
-  assert.equal(words, 1_724)
+  // 2026-12-18、英和辞書の抜けを見出し語にして、cannot が準備の語に入った（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(words, 1_725)
   assert.equal(caseWords, 1_484)
   assert.equal(phrases, 251)
 })

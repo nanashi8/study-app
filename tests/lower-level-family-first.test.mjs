@@ -72,9 +72,10 @@ function checkLowerBefore(deck, headId, label) {
 }
 
 test('下の級の語がある全語の母集団（word-forms.js の4,822語中2,180語・延べ3,117組）', () => {
-  assert.equal(ALL_MEMBERS.length, 4822)
-  assert.equal(HEADS.length, 2180)
-  assert.equal(HEADS.reduce((sum, id) => sum + lowerLevelFamilyIds(id).length, 0), 3117)
+  // 2026-12-18、英和辞書の抜けを見出し語にして形のまとまりに入れた（4,822 → 4,999 語、組 3,117 → 3,319）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(ALL_MEMBERS.length, 4999)
+  assert.equal(HEADS.length, 2292)
+  assert.equal(HEADS.reduce((sum, id) => sum + lowerLevelFamilyIds(id).length, 0), 3319)
   assert.deepEqual(lowerLevelFamilyIds('feasibility'), ['feasible'])
   for (const id of HEADS) {
     for (const lowerId of lowerLevelFamilyIds(id)) {
@@ -102,7 +103,8 @@ test('全2,180語を1回まちがえた回で、下の級の語を全部すぐ�
     }
     checked += 1
   }
-  assert.equal(checked, 2180)
+  // 2026-12-18、英和辞書の抜けを見出し語にして、下の級の語がある語が 2,180 → 2,292（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(checked, 2292)
 })
 
 test('答えが正解・覚えたの語には付けない', () => {
@@ -189,7 +191,7 @@ test('答え合わせに添える下の級の語の中身（2,180語・延べ3,1
       pairs += 1
     }
   }
-  assert.equal(pairs, 3117)
+  assert.equal(pairs, 3319)
   assert.deepEqual(lowerLevelFamilyWords('feasibility').map((w) => [w.word, w.levelLabel, w.meaning]), [['feasible', '2級', '実行可能な']])
   for (const [file, pattern] of [
     ['src/screens/VocabStudy.jsx', /flipped && reviewTrendForEntry\(entry\)\.latest === 0 && \(\s*<LowerLevelFamilyNote word=\{word\}/],

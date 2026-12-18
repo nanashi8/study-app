@@ -92,9 +92,10 @@ test('「◯◯を含む熟語・構文」の全行（ほかの品詞の形の�
     }
   }
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
-  assert.equal(words, 1765)
-  assert.equal(rows, 7128)
-  assert.deepEqual(kinds, { idiom: 6984, syntax: 144 })
+  // 2026-12-18、引けなかった基本語（band・cannot など）を見出し語にし、その語を含む熟語・構文の欄が出る語が増えた（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(words, 1765 + 51)
+  assert.equal(rows, 7128 + 130)
+  assert.deepEqual(kinds, { idiom: 6984 + 130, syntax: 144 })
 })
 
 test('「同じ意味の熟語」の全行も級つきのカード', () => {

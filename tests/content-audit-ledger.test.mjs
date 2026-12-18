@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
+import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const readJson = async (relative) => JSON.parse(await readFile(new URL(relative, import.meta.url), 'utf8'))
 
@@ -38,7 +39,9 @@ test('全教材監査台帳は32カテゴリの母数・ゲート・ハッシュ
     // 2026-12-11、数学の入試の計算420問（requests/2026-12-11-math-calc-from-exams.json）。
     + 420
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
-    + 1)
+    + 1
+    // 2026-12-18、英和辞書で引けなかった基本語を見出し語にした（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+    + ADDED_HEADWORDS)
   // 2026-10-25、数学の歴史のテスト252問を削除した。2026-10-28、基礎長文のルールの問題150問を足した。
   // 2026-11-04、社会の語句（1,417）と演習（1,146）を足して 21,851 から 24,414 問になった。
   // 2026-12-01、中学の社会の文で書く問題580問と語句テスト2,255問を足した。
@@ -51,7 +54,9 @@ test('全教材監査台帳は32カテゴリの母数・ゲート・ハッシュ
     // 2026-12-11、数学の入試の計算420問（1問を一手ずつ解いて1問と数える）（requests/2026-12-11-math-calc-from-exams.json）。
     + 420
     // 2026-12-15、名作にライクロフトの私記を足した（読解チェックの作品として1つ。requests/2026-12-15-ryecroft-literature.json）。
-    + 1)
+    + 1
+    // 2026-12-18、英和辞書で引けなかった基本語を見出し語にした（1語を1問。requests/2026-12-18-dictionary-basic-word-gaps.json）。
+    + ADDED_HEADWORDS)
   assert.ok(ledger.scope.overallContentSha256)
   assert.ok(ledger.auditImplementation.sha256)
   for (const category of ledger.categories) {
@@ -127,11 +132,13 @@ test('問題別解説と選択肢別根拠を混同せず、記録済み台帳�
   assert.equal(ledger.extendedReadingDetail.targetVocabularyCount, 1_484)
   // 2026-10-09、読解の準備の整合（requests/2026-10-09-reading-prep-alignment.json、8bca277a）で語彙強化長文の本文を直し、
   // 本文に出る辞書の語が 1,942 から 1,940（21.75% から 21.73%）に、増えた語が 2,002 から 2,004 になった（合わせた数 3,944 は同じ）。台帳はそのとき作り直したが、ここが残っていた。
-  assert.equal(ledger.extendedReadingDetail.baselineCoveredVocabulary, 1_940)
-  assert.equal(ledger.extendedReadingDetail.baselineCoveragePercent, 21.73)
-  assert.equal(ledger.extendedReadingDetail.combinedCoveredVocabulary, 3_944)
-  assert.equal(ledger.extendedReadingDetail.combinedCoveragePercent, 44.17)
-  assert.equal(ledger.extendedReadingDetail.coverageGain, 2_004)
+  // 2026-12-18、引けなかった基本語を見出し語にし（requests/2026-12-18-dictionary-basic-word-gaps.json）、本文に出る辞書の語が 1,940 から 1,942 に、
+  // 合わせた数が 3,944 から 3,948 に、増えた語が 2,004 から 2,006 になった（割合は辞書の語 9,232 で割る）。
+  assert.equal(ledger.extendedReadingDetail.baselineCoveredVocabulary, 1_942)
+  assert.equal(ledger.extendedReadingDetail.baselineCoveragePercent, 21.04)
+  assert.equal(ledger.extendedReadingDetail.combinedCoveredVocabulary, 3_948)
+  assert.equal(ledger.extendedReadingDetail.combinedCoveragePercent, 42.76)
+  assert.equal(ledger.extendedReadingDetail.coverageGain, 2_006)
   assert.equal(ledger.extendedReadingDetail.unresolvedExtendedTokenCount, 0)
   assert.deepEqual(ledger.extendedReadingDetail.practiceTypeCounts, {
     'word-order': 4,
