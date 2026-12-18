@@ -8,7 +8,7 @@
   "sessions": [
     "74141a78-ac56-4f90-bb4d-5e745eb414b5"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "開いた語の組は長文ごとに覚え（LayeredReadingText の OPENED_GLOSSES）、アプリを読み込み直すまで消えなかった（requests/2026-12-18-reading-gloss-visibility.json の「下線と意味」は隠すだけ）。段の欄の「下線と意味」の隣に「下線を消す」を置き、今の長文で開いた下線と意味・下の意味のカードを全部消す。ほかの長文で開いた下線は消さない。隠していたときは、消したあと出す状態に戻す。",
   "criteria": [
     {
@@ -24,7 +24,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えたファイル全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "e1fad5eb で全教材監査を検証用の clone で通して main に push し、公開の処理まで通った"
     }
   ]
 }
