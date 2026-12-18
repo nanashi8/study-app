@@ -14,7 +14,7 @@
   "sessions": [
     "1311b31c-8aa4-4202-8588-c4de9f73e0b7"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "guides-all-passages",
@@ -77,7 +77,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "80696bd8（準備と同じ読み方の中身）と 742a881c（講師の解説・文の役割・パラグラフリーディング・講師のひとこと・トピックセンテンスの呼び名）で、全教材監査を通して main に push し、公開の処理が成功したことを公開の道具で確かめた"
     }
   ]
 }
