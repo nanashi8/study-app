@@ -160,7 +160,7 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     await page.waitForTimeout(1500)
 
     const screenGeometry = []
-    for (const { name, screen, params } of SCREENS) {
+    for (const [screenAt, { name, screen, params }] of SCREENS.entries()) {
       await page.evaluate(async ([to, args]) => {
         const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
           .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
@@ -259,6 +259,21 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
       assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0, `${name}：もう一度隠すと、押した語も隠れる`)
       await glossToggle.click()
       assert.equal(await page.locator('[data-reading-word-gloss]').count(), 2, `${name}：もう一度出しても同じ組`)
+      // 段の欄の「下線を消す」で、今の長文で開いた下線と意味を全部消す（2026-12-18 利用者：下線を全部消すボタンを足しなさい。
+      // requests/2026-12-18-reading-gloss-clear.json）。最初の受験長文は消さずに残し、あとの長文で消しても残ることを下で確かめる。
+      if (screenAt > 0) {
+        await page.locator('[data-reading-gloss-toggle]').click()
+        await page.locator('[data-reading-gloss-clear]').click()
+        assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0, `${name}：消すと下線と意味が全部消える`)
+        assert.equal(await page.locator('[data-reading-gloss-toggle]').getAttribute('aria-pressed'), 'true', `${name}：消すと出す状態に戻る`)
+        assert.equal(await first.getAttribute('aria-expanded'), 'false')
+        assert.equal(await page.locator('[data-reading-word-card]').count(), 0, `${name}：下の意味のカードも閉じる`)
+        await page.click('[data-reading-step-tab="literal"]')
+        await page.click('[data-reading-step-tab="words"]')
+        assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0, `${name}：段を移って戻っても消えたまま`)
+        await first.click()
+        assert.equal(await page.locator('[data-reading-word-gloss]').count(), 1, `${name}：消したあとも押せばまた出る`)
+      }
     }
 
     // 熟語の中の語を押すと、熟語の意味だけを出す（受験長文の carry out）。
@@ -278,6 +293,8 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     // 熟語の語の下線を曲線でつないだまとまりが1つ、熟語の意味はその下に1つだけ（requests/2026-12-15-reading-phrase-arc-gloss.json）。
     // 開いた語は熟語の語ぜんぶ（carry・out）。
     // 押し直しても閉じないので、前のループで開いた1文目の語も開いたまま。熟語の文の中だけを見る（requests/2026-12-16-reading-words-retap-speech.json）。
+    // あとの長文で「下線を消す」を押しても、最初の受験長文でループの中に開いた1文目の2語は残る（requests/2026-12-18-reading-gloss-clear.json）。
+    assert.equal(await page.locator('[data-reading-sentence="1"] [data-reading-word][aria-expanded="true"]').count(), 2, 'ほかの長文で消しても、この長文の下線は残る')
     const outSentence = out.locator('xpath=ancestor::*[@data-reading-sentence][1]')
     assert.equal(await outSentence.locator('[data-reading-word][aria-expanded="true"]').count(), 2)
     const group = outSentence.locator('[data-reading-phrase-group]')

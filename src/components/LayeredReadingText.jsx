@@ -410,6 +410,18 @@ export function LayeredReadingText({
   const currentView = readView(view)
   // 開いた語の下線と意味の出し入れ（段の欄の「下線と意味」。requests/2026-12-18-reading-gloss-visibility.json）。
   const glossVisibility = useReadingGlossVisibility()
+  // 「下線を消す」を押したら、今の長文（contextId）で開いた語の組と下の意味のカードを全部消す。ほかの長文の組は残す
+  // （requests/2026-12-18-reading-gloss-clear.json）。押した回数を覚え、変わったら描くときに消す（effect で消すと、
+  // 消す前の下線が一度描かれる）。初めて描いたときは消さない。
+  const [seenCleared, setSeenCleared] = useState(glossVisibility.cleared)
+  if (seenCleared !== glossVisibility.cleared) {
+    setSeenCleared(glossVisibility.cleared)
+    for (const key of [...OPENED_GLOSSES.keys()]) {
+      if (key === openedKey || (contextId && key.startsWith(`${contextId}#`))) OPENED_GLOSSES.delete(key)
+    }
+    setOpenedState({})
+    setActiveWord(null)
+  }
   // 段を変えたら、下の意味のカードだけ閉じる（開いた下線と意味は残す）。
   const [shownView, setShownView] = useState(currentView)
   if (shownView !== currentView) {
