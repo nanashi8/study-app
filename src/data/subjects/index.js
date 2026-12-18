@@ -48,6 +48,7 @@ import { CIVICS_EXTRA_TERMS } from './civicsTerms.js'
 import { SUBJECTS, SUBJECT_IDS, PRACTICE_LEVEL_IDS } from './meta.js'
 import { CHOICE_KIND_FIXES } from './choiceKindFixes.js'
 import { CHOICE_LEAK_FIXES, FIGURE_CAPTION_LEAK_FIXES, QUESTION_TEXT_LEAK_FIXES, TERM_MEANING_LEAK_FIXES } from './answerLeakFixes.js'
+import { clarityFixedFigure } from './figureClarityFixes.js'
 import { TERM_BROADER, TERM_KIND_FALLBACK, TERM_KIND_LAST_FALLBACK, TERM_KINDS, TERM_SAME_THINGS } from './termKinds.js'
 import { orderForStudy, pickInStudyOrder, rankQuestionsForStudy } from '../../lib/studyOrder.js'
 import { mixItemsForStudy, mixRankedForStudy, questionMixStockOf } from '../../lib/studyMix.js'
@@ -238,7 +239,8 @@ function finalizeQuestion(unit, question, index) {
     level: question.level,
     kind,
     text: leakFixed(QUESTION_TEXT_LEAK_FIXES, `${unit.id}-q${pad2(index + 1)}`, question.text),
-    figure: leakFixedFigure(`${unit.id}-q${pad2(index + 1)}`, question.figure),
+    // 分かりにくかった図の書き直し（figureClarityFixes.js）。
+    figure: clarityFixedFigure(`${unit.id}-q${pad2(index + 1)}`, leakFixedFigure(`${unit.id}-q${pad2(index + 1)}`, question.figure)),
     explanation: question.explanation ?? '',
     // 図を使う問題の「図の読み取り方」（図のどこを見て、どう判断するか）。答えたあとの解説に出す。
     read: Object.freeze([...(question.read ?? [])]),
@@ -296,6 +298,7 @@ function finalizeUnit(subject, bookId, source, order) {
       const { mark: ownMarks = [], add: ownAdd = [], show: ownShow = [], ...rest } = point
       return Object.freeze({
         ...rest,
+        ...(rest.figure ? { figure: clarityFixedFigure(`${source.id}-p${index + 1}`, rest.figure) } : {}),
         marks: Object.freeze([...ownMarks, ...(notes?.mark ?? [])]),
         add: Object.freeze([...ownAdd, ...(notes?.add ?? [])]),
         // その要点では見せる重要語句（requests/2026-12-03-subject-point-mask-quality.json）。

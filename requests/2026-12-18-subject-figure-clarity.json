@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-18-subject-figure-clarity",
+  "title": "中学・高校の社会・理科の図で、表現が乏しく分かりにくいものを改善する",
+  "asked": [
+    "中学高校社会理科の図の表現度が低く分かりづらいものについて改善しなさい。"
+  ],
+  "sessions": [
+    "43fd57be-3e0b-4ee4-9e1c-997841ce965d"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "ship-tool-relative-work",
+      "text": "道具の不具合「npm ci が通らない（../ship）」を直す：公開の道具に相対の作業場所（-w ../ship）を渡しても、clone へ移ったあとに場所がずれない（同じ日にほかのセッションも同じ直しを origin へ入れたので、そちらを使い、直しを守るテストだけを足した）",
+      "population": "公開の道具 scripts/ship-from-clone.sh の作業場所の受け取り（-w）1か所",
+      "check": "node --test tests/ship-from-clone-work-path.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "all-figures-reviewed",
+      "text": "中学・高校の社会・理科の全図を描いて1枚ずつ見て、表現が乏しく分かりにくいかを判定し、判定と理由を台帳に書く",
+      "population": "社会・理科の全305単元の要点・問題・図の組の中の図すべて（延べ6,663枚、同じ図は1つにまとめる）",
+      "check": "node --test tests/subject-figure-clarity.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "weak-figures-improved",
+      "text": "分かりにくいと判定した図をすべて描き直す（外すなら理由を台帳に書く）",
+      "population": "上の判定で分かりにくいとした図すべて",
+      "check": "node --test tests/subject-figure-clarity.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "related-ledgers",
+      "text": "図を変えた単元の台帳（社会の図の見直し・図の判断・答えの読み直し・単元の読み直し・図の充実のテスト）をそろえる",
+      "population": "図を変えた全単元",
+      "check": "node --test tests/social-figure-check.test.mjs tests/junior-social-science-figures.test.mjs tests/junior-social-science-answers.test.mjs tests/junior-social-science-review.test.mjs tests/junior-social-science-figure-enrich.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

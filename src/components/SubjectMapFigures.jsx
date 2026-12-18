@@ -17,16 +17,19 @@ import {
 // 文字や記号は、画面での大きさ（図の幅を約300pxとして）がどの切り出しでも同じになるように、切り出した幅に合わせて大きさを決める。
 //   view   … 切り出す範囲。{ lon: [西, 東], lat: [南, 北] }（西経・南緯は負の数）。無ければ地図の全体。
 //            世界地図は西経25.5度（大西洋）で切れているので、その線をまたぐ範囲は切り出せない（テストが止める）。
-//   marks  … 国・県に付ける記号。{ USA: 'A' } / { 'JP-13': 'A' }
+//   marks  … 国・県に付ける記号。{ USA: 'A' } / { 'JP-13': 'A' }。markNames: { USA: 'アメリカ合衆国' } で記号の横に名前も書く（学ぶ要点の図）
 //   fills  … 国・県の色。{ USA: '#fde68a' }
 //   grid   … 緯線・経線を引く間隔（度）。例 30。gridLabels: false で目盛りの文字を出さない。gridLabelEvery: 2 で経線の文字を1本おきに。
 //            gridLabelSide: 'right' で緯線の文字を右のふちに置く（左のふちの文字が国の記号の下にかくれるとき）
 //   parallels / meridians … 1本ずつ引く緯線・経線。[{ lat: 22, text: '北緯22度', side?: 'right' }] / [{ lon: 25, text: '東経25度' }]
 //   lines  … 特別な緯線・経線（世界地図）。['equator', 'tropicN', 'tropicS', 'primeMeridian', 'meridian180', 'meridian135']
-//   points … 緯度・経度で置く点。[{ lon, lat, label?: 'A', text?: '東京', side?: 'left' | 'right', color?, shape?: 'circle' | 'square' | 'triangle' | 'diamond' }]
+//   points … 緯度・経度で置く点。[{ lon, lat, label?: 'A', text?: '東京', side?: 'left' | 'right' | 'above' | 'below', color?, shape?: 'circle' | 'square' | 'triangle' | 'diamond' }]
 //            （地名は、図の右寄りなら点の左、ほかは右。side で決められる。種類で分けるときは color と shape を両方変え、legend に同じ色と形を書く）
 //   legend … 凡例。[[名前, 色, 形?], …]（形は points の shape。形がなければ色の四角）
+//   symbolKey … 記号の名前の一覧を地図の下に出す。[['A', 'インド'], …]（記号が近く、地図の中に名前を書くと重なるとき）
 //   arrows … 緯度・経度を順にたどる矢印。[{ path: [[lon, lat], …], color?, dashed?, text?, textAt?: [lon, lat], head?: false（矢じりなしの線）, width?: 線の太さ（帯のように太く引くとき）, textSize?, textColor? }]
+//   areas  … うすい色の面で表す範囲（模式）。[{ path: [[lon, lat], …], color, opacity?, dashed? }]（凡例は legend に同じ色）。
+//            世界地図では陸の形で切り取る（海の範囲は landClip: false）
 //   labels … 緯度・経度に置く文字（海・山脈など）。[{ lon, lat, text, color?, size?, italic? }]
 //   states: true … 州で色分け（hideLegend: true で凡例を出さない。同じ凡例の図を並べるとき）
 //   rivers … 大河の線（世界地図）。['yangtze', 'huanghe']（id は maps.js の WORLD_MAP.rivers。川の名前は labels で置く）
@@ -112,6 +115,21 @@ function PointShape({ x, y, r, shape = 'circle', color = INK, stroke }) {
   return <circle cx={x} cy={y} r={r} {...common} />
 }
 
+/** 記号の名前の一覧（地図のすぐ下）。記号が近く、地図の中に名前を書くと重なる図で使う（2026-12-18）。 */
+function SymbolKey({ items }) {
+  if (!items?.length) return null
+  return (
+    <div className="mt-1.5 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11.5px] font-bold text-ink/80" data-subject-symbol-key>
+      {items.map(([symbol, name]) => (
+        <span key={symbol} className="inline-flex items-center gap-1">
+          <i className="inline-flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink bg-white text-[10px] font-extrabold not-italic text-ink">{symbol}</i>
+          <SubjectText>{name}</SubjectText>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 /** 記号（白い丸に文字）。u は画面の1pxにあたる図の長さ。 */
 function Mark({ x, y, label, u, tone = INK, box = null }) {
   const r = 8.5 * u
@@ -130,8 +148,26 @@ function Mark({ x, y, label, u, tone = INK, box = null }) {
 }
 
 /** 点（小さな丸と地名）。図の右寄りの点は、地名を左に置く。地名が図の外へはみ出すときは、反対の側へ移すか内側へ寄せる。 */
-function Point({ x, y, label, text, u, flip = false, box = null, color, shape }) {
+function Point({ x, y, label, text, u, flip = false, box = null, color, shape, vertical = null }) {
   const styled = Boolean(color || shape)
+  // side: 'above' | 'below' … 地名を点の上か下のまん中に置く（となりの点の地名と横に重なるとき。2026-12-18）
+  if (vertical && text) {
+    const r = (label ? 8.5 : styled ? 4.4 : 3.2) * u
+    const width = textWidth(text, 10 * u)
+    let cx = x
+    if (box) cx = Math.min(Math.max(cx, box.x + 2 * u + width / 2), box.x + box.w - 2 * u - width / 2)
+    const ty = vertical === 'above' ? y - r - 3 * u : y + r + 10 * u
+    return (
+      <g data-subject-map-point>
+        {label
+          ? <Mark x={x} y={y} label={label} u={u} box={box} />
+          : styled
+            ? <PointShape x={x} y={y} r={4.4 * u} shape={shape} color={color ?? INK} stroke={1.2 * u} />
+            : <circle cx={x} cy={y} r={3.2 * u} fill={INK} stroke="#ffffff" strokeWidth={1.2 * u} />}
+        <Halo x={cx} y={ty} u={u} size={10} weight="800" anchor="middle">{text}</Halo>
+      </g>
+    )
+  }
   const gap = (label ? 11 : styled ? 7 : 5) * u
   let left = flip
   let textX = left ? x - gap : x + gap
@@ -209,6 +245,21 @@ function arrowHead(points, u, color) {
       fill={color}
     />
   )
+}
+
+/** 範囲（農業の地域・植民地・気団など）を、うすい色の面で表す。{ path: [[lon, lat], …], color, opacity? }（模式の範囲） */
+function Areas({ areas, project, projectPath, u }) {
+  return (areas ?? []).map((area, index) => {
+    const projected = projectPath ? projectPath(area.path) : { points: area.path.map(([lon, lat]) => project(lon, lat)), copies: [] }
+    const toD = (line) => `${line.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join(' ')} Z`
+    const style = { fill: area.color ?? '#fde68a', fillOpacity: area.opacity ?? 0.55, stroke: area.stroke ?? area.color ?? '#f59e0b', strokeWidth: 1 * u, strokeDasharray: area.dashed ? `${4 * u} ${3 * u}` : undefined, strokeLinejoin: 'round' }
+    return (
+      <g key={`area-${index}`} data-subject-map-area>
+        <path d={toD(projected.points)} {...style} />
+        {projected.copies.map((copy, c) => <path key={c} d={toD(copy)} {...style} />)}
+      </g>
+    )
+  })
 }
 
 function Arrows({ arrows, project, projectPath, u, box }) {
@@ -304,6 +355,8 @@ export function WorldMapFigure({ figure }) {
       <svg viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} className="h-auto w-full" role="img" aria-label={figure.caption ?? '世界地図'} data-subject-figure-world>
         <defs>
           <clipPath id={clipId}><rect x={box.x} y={box.y} width={box.w} height={box.h} /></clipPath>
+          {/* 範囲（areas）の面は陸の形で切り取る（海の上へはみ出さない）。landClip: false で切り取らない（海の範囲） */}
+          {figure.areas && <clipPath id={`${clipId}-land`}>{WORLD_MAP.countries.filter((country) => country.d).map((country) => <path key={country.code} d={country.d} />)}</clipPath>}
         </defs>
         <g clipPath={`url(#${clipId})`}>
           <rect x={box.x} y={box.y} width={box.w} height={box.h} fill={SEA} />
@@ -374,23 +427,29 @@ export function WorldMapFigure({ figure }) {
             return (
               <g key={line}>
                 <line x1={x} x2={x} y1={box.y} y2={box.y + box.h} stroke={LINE_RED} strokeWidth={1.4 * u} strokeDasharray={`${5 * u} ${3 * u}`} />
-                <Halo x={x + 3 * u} y={box.y + (12 + column * 13) * u} u={u} size={9.5} weight="800" color="#b91c1c">{meta.label}</Halo>
+                <Halo x={x + 3 * u} y={box.y + (12 + column * 15) * u} u={u} size={9.5} weight="800" color="#b91c1c">{meta.label}</Halo>
               </g>
             )
           })}
+          <g clipPath={figure.landClip === false ? undefined : `url(#${clipId}-land)`}>
+            <Areas areas={figure.areas} project={projectWorld} projectPath={(path) => projectWorldPath(path, figure.view)} u={u} />
+          </g>
           <Labels labels={figure.labels} project={projectWorld} u={u} box={box} />
           <Arrows arrows={figure.arrows} project={projectWorld} projectPath={(path) => projectWorldPath(path, figure.view)} u={u} box={box} />
           {WORLD_MAP.countries.filter((country) => marks[country.code]).map((country) => (
-            <Mark key={country.code} x={country.x} y={country.y} label={marks[country.code]} u={u} box={box} />
+            figure.markNames?.[country.code]
+              ? <Point key={country.code} x={country.x} y={country.y} label={marks[country.code]} text={figure.markNames[country.code]} u={u} flip={figure.markSides?.[country.code] ? figure.markSides[country.code] === 'left' : country.x > box.x + box.w * 0.62} box={box} vertical={['above', 'below'].includes(figure.markSides?.[country.code]) ? figure.markSides[country.code] : null} />
+              : <Mark key={country.code} x={country.x} y={country.y} label={marks[country.code]} u={u} box={box} />
           ))}
           {(figure.points ?? []).map((point, index) => {
             const [x, y] = projectWorld(point.lon, point.lat)
-            return <Point key={`point-${index}`} x={x} y={y} label={point.label} text={point.text} u={u} flip={point.side ? point.side === 'left' : x > box.x + box.w * 0.62} box={box} color={point.color} shape={point.shape} />
+            return <Point key={`point-${index}`} x={x} y={y} label={point.label} text={point.text} u={u} flip={point.side ? point.side === 'left' : x > box.x + box.w * 0.62} box={box} color={point.color} shape={point.shape} vertical={['above', 'below'].includes(point.side) ? point.side : null} />
           })}
         </g>
       </svg>
       {figure.states && !figure.hideLegend && <Legend items={Object.values(WORLD_STATE_META)} />}
       {figure.legend && <Legend items={figure.legend.map(([label, color, shape]) => ({ label, color, shape }))} />}
+      <SymbolKey items={figure.symbolKey} />
     </div>
   )
 }
@@ -461,18 +520,22 @@ export function JapanMapFigure({ figure }) {
           {showInset && <circle cx={territories.senkaku.x} cy={territories.senkaku.y} r={2.6 * u} fill={figure.regions ? JAPAN_REGION_META.kyushu.color : '#cbd5e1'} stroke="#64748b" strokeWidth={0.7 * u} />}
           {lakes.map((lake) => <path key={lake.name} d={lake.d} fill="#bfdbfe" stroke="#93c5fd" strokeWidth={0.6 * u} />)}
           {figure.grid && <JapanGrid step={figure.grid} box={box} u={u} showLabels={figure.gridLabels !== false} />}
+          <Areas areas={figure.areas} project={project} u={u} />
           <Labels labels={figure.labels} project={project} u={u} box={box} />
           <Arrows arrows={figure.arrows} project={project} u={u} box={box} />
           {prefectures.filter((pref) => marks[pref.code]).map((pref) => (
-            <Mark key={pref.code} x={pref.x} y={pref.y} label={marks[pref.code]} u={u} box={box} />
+            figure.markNames?.[pref.code]
+              ? <Point key={pref.code} x={pref.x} y={pref.y} label={marks[pref.code]} text={figure.markNames[pref.code]} u={u} flip={figure.markSides?.[pref.code] ? figure.markSides[pref.code] === 'left' : pref.x > box.x + box.w * 0.62} box={box} vertical={['above', 'below'].includes(figure.markSides?.[pref.code]) ? figure.markSides[pref.code] : null} />
+              : <Mark key={pref.code} x={pref.x} y={pref.y} label={marks[pref.code]} u={u} box={box} />
           ))}
           {(figure.points ?? []).map((point, index) => {
             const [x, y] = project(point.lon, point.lat)
-            return <Point key={`point-${index}`} x={x} y={y} label={point.label} text={point.text} u={u} flip={point.side ? point.side === 'left' : x > box.x + box.w * 0.62} box={box} color={point.color} shape={point.shape} />
+            return <Point key={`point-${index}`} x={x} y={y} label={point.label} text={point.text} u={u} flip={point.side ? point.side === 'left' : x > box.x + box.w * 0.62} box={box} color={point.color} shape={point.shape} vertical={['above', 'below'].includes(point.side) ? point.side : null} />
           })}
         </g>
       </svg>
       {figure.regions && <Legend items={Object.values(JAPAN_REGION_META)} />}
+      <SymbolKey items={figure.symbolKey} />
       {figure.legend && <Legend items={figure.legend.map(([label, color, shape]) => ({ label, color, shape }))} />}
     </div>
   )
@@ -581,7 +644,7 @@ export function WorldOverviewFigure({ figure }) {
       <Arrows arrows={figure.arrows} project={project} u={u} box={box} />
       {(figure.points ?? []).map((point, index) => {
         const [px, py] = project(point.lon, point.lat)
-        return <Point key={`point-${index}`} x={px} y={py} label={point.label} text={point.text} u={u} flip={point.side ? point.side === 'left' : px > width * 0.62} box={box} color={point.color} shape={point.shape} />
+        return <Point key={`point-${index}`} x={px} y={py} label={point.label} text={point.text} u={u} flip={point.side ? point.side === 'left' : px > width * 0.62} box={box} color={point.color} shape={point.shape} vertical={['above', 'below'].includes(point.side) ? point.side : null} />
       })}
       {(figure.labels ?? []).map((label, index) => (
         <Halo key={index} x={clampTextX(x(label.lon), label.text, (label.size ?? 10) * u, box, 'middle', 2 * u)} y={y(label.lat)} u={u} size={label.size ?? 10} weight="800" color={label.color ?? INK} anchor="middle">{label.text}</Halo>

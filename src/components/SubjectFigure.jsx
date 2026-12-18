@@ -12,11 +12,17 @@ import { CLIMATE_STATIONS } from '../data/subjects/climate.js'
 export { JAPAN_REGION_META, WORLD_STATE_META } from './SubjectMapFigures.jsx'
 
 // 社会・理科の図。要点と演習の問題が、データ（figure）で図を指定する。種類は次のとおり。
-//   table    … 表。{ columns, rows, note?, layout?: 'cards' | 'grid' }（列が4つ以上で長い文があれば、行ごとのカードで見せる。
+//   table    … 表。{ columns, rows, note?, layout?: 'cards' | 'grid', vertical?（横に長い表を縦に並べて見せる） }（列が4つ以上で長い文があれば、行ごとのカードで見せる。
 //               列が2つのカードは欄が1つなので、欄の見出しを出さない）
-//   bars     … 横棒グラフ。{ unit, items: [[名前, 値], …], note?, digits?（小数の桁をそろえる） }
+//   bars     … 横棒グラフ。{ unit, items: [[名前, 値], …], note?, digits?（小数の桁をそろえる）, refs?: [{ value, text }]（基準の線）,
+//               colors?: [色, …]（棒ごとの色）, legend?: [[名前, 色], …], min?（マイナスの値は0の線から左へ） }
 //   lines    … 折れ線グラフ。{ x: { label, ticks? }, y: { label, min?, max?, step? }, series: [{ name, points: [[x, y], …] }],
 //               marks?: [{ x? | y?, text?, at?（横の線の文字を置く x） }] }
+//               系列の curve: 'smooth' はなめらかな曲線（式の形の模式の線）、area: true は線の下をうすくぬる（面積が仕事・エネルギーの図）、
+//               dots: true/false で点の印を出す・出さない（ふつうは点が12以下の折れ線だけ印を出す）。notes: [{ x, y, text }] は線の近くの文字。
+//               y2: { label, min?, max?, step? } と系列の axis: 'right' で、単位のちがう2つ目の量を右の縦軸で描く。x.tickLabels: { 値: 文字 } で目もりを名前に。
+//               系列の levels: true は、点を結ばずに1つずつ横の線（エネルギー準位など）、line: false は点だけ、
+//               dotsAt: [[x, y], …] は式から細かく描いた線の上に、読み取る値の点の印だけを置く
 //   climate  … 雨温図。{ station: 'tokyo', judge?, hideName?, label?, axis? }（SubjectClimateFigure.jsx）
 //   japanMap … 日本地図。worldMap … 世界地図（SubjectMapFigures.jsx。切り出し・緯線経線・点・矢印・文字）
 //   azimuthalMap … 東京を中心とした、中心からの距離と方位が正しい地図（正距方位図法）
@@ -73,7 +79,12 @@ const tableAsCards = (figure) =>
   figure.layout === 'cards' ||
   (figure.layout !== 'grid' && figure.columns.length >= 4 && figure.rows.some((row) => row.slice(1).some((cell) => [...String(cell)].length > 20)))
 
-function TableFigure({ figure }) {
+function TableFigure({ figure: source }) {
+  // vertical: true … 1行目が数の並びの横に長い表を、縦に並べて見せる（データの形は変えない。2026-12-18、列が9つで
+  // 375pxの画面からはみ出していた）。
+  const figure = source.vertical
+    ? { ...source, vertical: false, columns: [source.columns[0], ...source.rows.map((row) => row[0])], rows: source.columns.slice(1).map((head, index) => [head, ...source.rows.map((row) => row[index + 1])]) }
+    : source
   const highlight = new Set(figure.highlight ?? [])
   if (tableAsCards(figure)) {
     // 欄が1つだけのカードに、同じ見出しを何枚も並べない。
@@ -126,27 +137,59 @@ function TableFigure({ figure }) {
 }
 
 function BarsFigure({ figure }) {
-  const max = figure.max ?? Math.max(...figure.items.map(([, value]) => value))
+  const values = figure.items.map(([, value]) => value)
+  const max = figure.max ?? Math.max(...values)
+  // マイナスの値（経済成長率・沸点など）は、0の線から左へのばす（2026-12-18、−1%が0の線に1本の線で描かれ、マイナスと読めなかった）。
+  const min = Math.min(0, figure.min ?? 0, ...values)
+  const refs = figure.refs ?? []
   const rowHeight = 26
   const labelWidth = figure.labelWidth ?? 92
   const width = 340
   const barWidth = width - labelWidth - 60
-  const height = figure.items.length * rowHeight + 6
+  const top = refs.length ? 14 : 0
+  const height = top + figure.items.length * rowHeight + 6
   const highlight = new Set(figure.highlight ?? [])
+  const at = (value) => labelWidth + ((value - min) / (max - min || 1)) * barWidth
+  const zero = at(0)
+  const colorOf = (index) => figure.colors?.[index] ?? (highlight.has(index) ? '#be123c' : SERIES_COLORS[0])
+  const valueText = (value) => `${value.toLocaleString('ja-JP', figure.digits === undefined ? undefined : { minimumFractionDigits: figure.digits, maximumFractionDigits: figure.digits })}${figure.unit ?? ''}`
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="h-auto w-full" role="img" aria-label={figure.caption ?? '棒グラフ'} data-subject-figure-bars>
-      {figure.items.map(([label, value], index) => {
-        const y = 4 + index * rowHeight
-        const w = Math.max(1, (value / max) * barWidth)
-        return (
-          <g key={label}>
-            <text x={labelWidth - 6} y={y + 15} textAnchor="end" fontSize="11" fontWeight="700" fill={INK}>{label}</text>
-            <rect x={labelWidth} y={y + 4} width={w} height={rowHeight - 10} rx="3" fill={highlight.has(index) ? '#be123c' : SERIES_COLORS[0]} opacity="0.85" />
-            <text x={labelWidth + w + 4} y={y + 15} fontSize="10.5" fontWeight="700" fill={INK}>{`${value.toLocaleString('ja-JP', figure.digits === undefined ? undefined : { minimumFractionDigits: figure.digits, maximumFractionDigits: figure.digits })}${figure.unit ?? ''}`}</text>
+    <div>
+      <svg viewBox={`0 0 ${width} ${height}`} className="h-auto w-full" role="img" aria-label={figure.caption ?? '棒グラフ'} data-subject-figure-bars>
+        {/* 基準の線（昼夜間人口比率の100・pH 7 など）。線より長いか短いかで読む。 */}
+        {refs.map((ref) => (
+          <g key={ref.value} data-bars-ref>
+            <line x1={at(ref.value)} x2={at(ref.value)} y1={top - 2} y2={height - 2} stroke="#475569" strokeWidth="1.2" strokeDasharray="4 3" />
+            <text x={at(ref.value)} y={10} textAnchor="middle" fontSize="10" fontWeight="800" fill="#475569">{ref.text}</text>
           </g>
-        )
-      })}
-    </svg>
+        ))}
+        {min < 0 && <line x1={zero} x2={zero} y1={top} y2={height - 2} stroke={INK} strokeWidth="1" />}
+        {figure.items.map(([label, value], index) => {
+          const y = top + 4 + index * rowHeight
+          const x0 = Math.min(zero, at(value))
+          const w = Math.max(1, Math.abs(at(value) - zero))
+          const negative = value < 0
+          return (
+            <g key={label}>
+              <text x={labelWidth - 6} y={y + 15} textAnchor="end" fontSize="11" fontWeight="700" fill={INK}>{label}</text>
+              <rect x={x0} y={y + 4} width={w} height={rowHeight - 10} rx="3" fill={colorOf(index)} opacity="0.85" stroke={figure.colors ? '#334155' : 'none'} strokeWidth={figure.colors ? 0.6 : 0} />
+              {/* マイナスの値の文字は、0の線の右に置く（棒の左には名前があるので）。基準の線と重なっても読めるよう白でふちどる。 */}
+              <text x={negative ? zero + 4 : x0 + w + 4} y={y + 15} fontSize="10.5" fontWeight="700" fill={INK} stroke="#ffffff" strokeWidth="3" paintOrder="stroke">{valueText(value)}</text>
+            </g>
+          )
+        })}
+      </svg>
+      {figure.legend && (
+        <div className="mt-1 flex flex-wrap justify-center gap-3 text-[11px] font-bold text-ink/70">
+          {figure.legend.map(([text, color]) => (
+            <span key={text} className="inline-flex items-center gap-1">
+              <i className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: color }} />
+              <SubjectText>{text}</SubjectText>
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -157,26 +200,95 @@ const niceStep = (span) => {
   return (unit <= 1 ? 1 : unit <= 2 ? 2 : unit <= 5 ? 5 : 10) * power
 }
 
+// 折れ線の点の印。点が多い線（12より多い。式から描いた波や曲線）と、なめらかな曲線（curve: 'smooth'。式の形を表す模式の線）は
+// 印を出さない（2026-12-18、波形に30個以上の点の印が並び、波の形が点で読みにくかった）。実際に測った値の点を曲線に重ねるときは dots: true。
+export function seriesDots(series) {
+  if (series.dots !== undefined) return series.dots
+  return series.curve !== 'smooth' && series.points.length <= 12
+}
+
+/** 点を通るなめらかな線（単調な区間ではふくらまない3次の曲線。x が同じ点が続く所（段差）はまっすぐつなぐ）。 */
+export function smoothPath(points) {
+  if (points.length < 3) return `M${points.map(([x, y]) => `${x},${y}`).join(' L')}`
+  const runs = []
+  let run = [points[0]]
+  for (const point of points.slice(1)) {
+    if (point[0] > run.at(-1)[0] + 1e-9) run.push(point)
+    else {
+      runs.push(run)
+      run = [point]
+    }
+  }
+  runs.push(run)
+  let d = ''
+  runs.forEach((part, runIndex) => {
+    d += runIndex === 0 ? `M${part[0][0]},${part[0][1]}` : ` L${part[0][0]},${part[0][1]}`
+    if (part.length === 1) return
+    if (part.length === 2) {
+      d += ` L${part[1][0]},${part[1][1]}`
+      return
+    }
+    const n = part.length
+    const dx = part.slice(1).map((p, i) => p[0] - part[i][0])
+    const slope = part.slice(1).map((p, i) => (p[1] - part[i][1]) / dx[i])
+    const m = part.map((_, i) => (i === 0 ? slope[0] : i === n - 1 ? slope[n - 2] : slope[i - 1] * slope[i] <= 0 ? 0 : (slope[i - 1] + slope[i]) / 2))
+    for (let i = 0; i < n - 1; i++) {
+      if (slope[i] === 0) {
+        m[i] = 0
+        m[i + 1] = 0
+        continue
+      }
+      const a = m[i] / slope[i]
+      const b = m[i + 1] / slope[i]
+      const h = Math.hypot(a, b)
+      if (h > 3) {
+        m[i] = (3 * a * slope[i]) / h
+        m[i + 1] = (3 * b * slope[i]) / h
+      }
+    }
+    for (let i = 0; i < n - 1; i++) {
+      const [x0, y0] = part[i]
+      const [x1, y1] = part[i + 1]
+      const h = dx[i] / 3
+      d += ` C${x0 + h},${y0 + m[i] * h} ${x1 - h},${y1 - m[i + 1] * h} ${x1},${y1}`
+    }
+  })
+  return d
+}
+
 function LinesFigure({ figure }) {
   const width = 340
   const height = 220
   const left = 44
-  const right = 12
+  // 右の縦軸（y2。単位のちがう2つ目の量）があるときは、右にも目もりの文字の場所をとる。
+  const right = figure.y2 ? 44 : 12
   const top = 12
   const bottom = 38
+  const leftSeries = figure.series.filter((series) => series.axis !== 'right')
+  const rightSeries = figure.series.filter((series) => series.axis === 'right')
   const points = figure.series.flatMap((series) => series.points)
   const xs = figure.x.ticks ?? [...new Set(points.map(([x]) => x))].sort((a, b) => a - b)
   // 横の軸は、目もりの外にある値（最後の年など）も入るように広げる。
   const xMin = figure.x.min ?? Math.min(...xs, ...points.map(([x]) => x))
   const xMax = figure.x.max ?? Math.max(...xs, ...points.map(([x]) => x))
-  const yMin = figure.y.min ?? Math.min(0, ...points.map(([, y]) => y))
-  const yMaxRaw = figure.y.max ?? Math.max(...points.map(([, y]) => y))
-  const yStep = figure.y.step ?? niceStep(yMaxRaw - yMin)
-  const yMax = figure.y.max ?? Math.ceil(yMaxRaw / yStep) * yStep
+  const scale = (axis, list) => {
+    const values = list.flatMap((series) => series.points.map(([, y]) => y))
+    const min = axis.min ?? Math.min(0, ...values)
+    const maxRaw = axis.max ?? Math.max(...values)
+    const step = axis.step ?? niceStep(maxRaw - min)
+    const max = axis.max ?? Math.ceil(maxRaw / step) * step
+    const ticks = []
+    for (let y = min; y <= max + 1e-9; y += step) ticks.push(Math.round(y * 1000) / 1000)
+    return { min, max, ticks, at: (y) => height - bottom - ((y - min) / (max - min || 1)) * (height - top - bottom) }
+  }
+  const yAxis = scale(figure.y, figure.y2 ? leftSeries : figure.series)
+  const y2Axis = figure.y2 ? scale(figure.y2, rightSeries) : null
+  const yMin = yAxis.min
   const sx = (x) => left + ((x - xMin) / (xMax - xMin || 1)) * (width - left - right)
-  const sy = (y) => height - bottom - ((y - yMin) / (yMax - yMin || 1)) * (height - top - bottom)
-  const yTicks = []
-  for (let y = yMin; y <= yMax + 1e-9; y += yStep) yTicks.push(Math.round(y * 1000) / 1000)
+  const sy = yAxis.at
+  const syOf = (series) => (series.axis === 'right' && y2Axis ? y2Axis.at : sy)
+  const yTicks = yAxis.ticks
+  const tickText = (x) => figure.x.tickLabels?.[x] ?? x
   return (
     <div>
       <svg viewBox={`0 0 ${width} ${height}`} className="h-auto w-full" role="img" aria-label={figure.caption ?? '折れ線グラフ'} data-subject-figure-lines>
@@ -188,12 +300,19 @@ function LinesFigure({ figure }) {
         ))}
         {/* 横の目もりの文字は、縦の目もりのいちばん下の文字（左下の角）と重ならない高さに置く。 */}
         {xs.map((x) => (
-          <text key={x} x={sx(x)} y={height - bottom + 16} textAnchor="middle" fontSize="10" fill={INK}>{x}</text>
+          <text key={x} x={sx(x)} y={height - bottom + 16} textAnchor="middle" fontSize="10" fill={INK}>{tickText(x)}</text>
         ))}
+        {y2Axis && (
+          <g data-lines-y2>
+            <line x1={width - right} x2={width - right} y1={top} y2={height - bottom} stroke={INK} />
+            {y2Axis.ticks.map((y) => <text key={y} x={width - right + 4} y={y2Axis.at(y) + 3.5} fontSize="10" fill={rightSeries[0]?.color ?? SERIES_COLORS[1]}>{y}</text>)}
+            <text x={width - 10} y={(top + height - bottom) / 2} textAnchor="middle" fontSize="10.5" fontWeight="700" fill={rightSeries[0]?.color ?? SERIES_COLORS[1]} transform={`rotate(90 ${width - 10} ${(top + height - bottom) / 2})`}>{figure.y2.label}</text>
+          </g>
+        )}
         <line x1={left} x2={left} y1={top} y2={height - bottom} stroke={INK} />
         <line x1={left} x2={width - right} y1={height - bottom} y2={height - bottom} stroke={INK} />
         <text x={(left + width - right) / 2} y={height - 6} textAnchor="middle" fontSize="10.5" fontWeight="700" fill={INK}>{figure.x.label}</text>
-        <text x={10} y={(top + height - bottom) / 2} textAnchor="middle" fontSize="10.5" fontWeight="700" fill={INK} transform={`rotate(-90 10 ${(top + height - bottom) / 2})`}>{figure.y.label}</text>
+        <text x={10} y={(top + height - bottom) / 2} textAnchor="middle" fontSize="10.5" fontWeight="700" fill={figure.y2 ? leftSeries[0]?.color ?? SERIES_COLORS[0] : INK} transform={`rotate(-90 10 ${(top + height - bottom) / 2})`}>{figure.y.label}</text>
         {(figure.marks ?? []).map((mark, index) => (
           <g key={`mark-${index}`}>
             {mark.x !== undefined && <line x1={sx(mark.x)} x2={sx(mark.x)} y1={top} y2={height - bottom} stroke="#94a3b8" strokeDasharray="3 3" />}
@@ -205,26 +324,44 @@ function LinesFigure({ figure }) {
         ))}
         {figure.series.map((series, index) => {
           const color = series.color ?? SERIES_COLORS[index % SERIES_COLORS.length]
+          const syS = syOf(series)
+          const screen = series.points.map(([x, y]) => [sx(x), syS(y)])
+          const d = series.curve === 'smooth' ? smoothPath(screen) : `M${screen.map(([x, y]) => `${x},${y}`).join(' L')}`
+          // levels: とびとびの値（エネルギー準位など）を、点を結ばずに1つずつ横の線で描く。幅は横の軸の0.6目もり分。
+          if (series.levels) {
+            const half = ((width - left - right) / Math.max(1, xs.length)) * 0.32
+            return (
+              <g key={series.name ?? index} data-lines-levels>
+                {screen.map(([x, y], at) => (
+                  <g key={at}>
+                    <line x1={x - half} x2={x + half} y1={y} y2={y} stroke={color} strokeWidth="3" strokeLinecap="round" />
+                    <text x={x} y={y - 5} textAnchor="middle" fontSize="10" fontWeight="800" fill={color} stroke="#ffffff" strokeWidth="2.5" paintOrder="stroke">{series.points[at][1]}</text>
+                  </g>
+                ))}
+              </g>
+            )
+          }
           return (
             <g key={series.name ?? index}>
-              <polyline
-                points={series.points.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')}
-                fill="none"
-                stroke={color}
-                strokeWidth="2.2"
-                strokeDasharray={series.dashed ? '5 4' : undefined}
-              />
-              {series.points.map(([x, y]) => <circle key={`${x}-${y}`} cx={sx(x)} cy={sy(y)} r="2.8" fill={color} />)}
+              {series.area && (
+                <path d={`${d} L${screen.at(-1)[0]},${syS(Math.max(yMin, 0))} L${screen[0][0]},${syS(Math.max(yMin, 0))} Z`} fill={color} fillOpacity="0.18" stroke="none" data-lines-area />
+              )}
+              {series.line !== false && <path d={d} fill="none" stroke={color} strokeWidth="2.2" strokeLinejoin="round" strokeDasharray={series.dashed ? '5 4' : undefined} />}
+              {(seriesDots(series) || series.line === false) && series.points.map(([x, y]) => <circle key={`${x}-${y}`} cx={sx(x)} cy={syS(y)} r={series.line === false ? 4 : 2.8} fill={color} />)}
+              {(series.dotsAt ?? []).map(([x, y]) => <circle key={`at-${x}-${y}`} cx={sx(x)} cy={syS(y)} r="2.8" fill={color} />)}
             </g>
           )
         })}
+        {(figure.notes ?? []).map((note, index) => (
+          <text key={`note-${index}`} x={sx(note.x)} y={(note.axis === 'right' && y2Axis ? y2Axis.at : sy)(note.y)} textAnchor={note.anchor ?? 'middle'} fontSize="10" fontWeight="800" fill={note.color ?? '#475569'} stroke="#ffffff" strokeWidth="2.5" paintOrder="stroke">{note.text}</text>
+        ))}
       </svg>
       {figure.series.length > 1 && (
         <div className="mt-1 flex flex-wrap justify-center gap-3 text-[11px] font-bold text-ink/70">
           {figure.series.map((series, index) => (
             <span key={series.name} className="inline-flex items-center gap-1">
               <i className="inline-block h-1 w-4 rounded" style={{ backgroundColor: series.color ?? SERIES_COLORS[index % SERIES_COLORS.length] }} />
-              <SubjectText>{series.name}</SubjectText>
+              <SubjectText>{figure.y2 ? `${series.name}（${series.axis === 'right' ? '右' : '左'}の目もり）` : series.name}</SubjectText>
             </span>
           ))}
         </div>

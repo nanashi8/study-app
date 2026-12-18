@@ -2,7 +2,7 @@
 // 変化を考える・風の向きや強さを判断するために使う。陸地の形はかかない模式図（座標は横0〜100・縦0〜70）。
 //   { type: 'weatherMap', caption,
 //     isobars: [{ points: [[x, y], …], closed?, value?（hPa。線のそばに書く）, labelAt?（文字を置く点の番号）, bold? }],
-//     centers: [{ x, y, kind: 'high' | 'low', value? }],
+//     centers: [{ x, y, kind: 'high' | 'low', value?, valueSide?: 'right' }],
 //     fronts: [{ kind: 'cold' | 'warm' | 'stationary' | 'occluded', points: [[x, y], …] }],
 //     places: [{ x, y, name }] }
 // 前線の記号は、前線が進む向き（点の並びの右側）に付ける。寒冷前線は三角、温暖前線は半円、停滞前線は両側に交互、
@@ -117,7 +117,10 @@ export function WeatherMapFigure({ figure }) {
         return (
           <g key={`center-${index}`} data-weather-center={center.kind}>
             <text x={x} y={y + 6} textAnchor="middle" fontSize="17" fontWeight="900" fill={high ? COLD : WARM}>{high ? '高' : '低'}</text>
-            {center.value !== undefined && <text x={x} y={y + 19} textAnchor="middle" fontSize="10.5" fontWeight="700" fill={INK}>{center.value}</text>}
+            {/* 中心の気圧は、前線の線と重なっても読めるよう白でふちどる。valueSide: 'right' で記号の右に置く（前線が下へのびるとき）。 */}
+            {center.value !== undefined && (center.valueSide === 'right'
+              ? <text x={x + 12} y={y + 4} fontSize="10.5" fontWeight="700" fill={INK} stroke="#ffffff" strokeWidth="3" paintOrder="stroke">{center.value}</text>
+              : <text x={x} y={y + 19} textAnchor="middle" fontSize="10.5" fontWeight="700" fill={INK} stroke="#ffffff" strokeWidth="3" paintOrder="stroke">{center.value}</text>)}
           </g>
         )
       })}

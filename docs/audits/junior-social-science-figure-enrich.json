@@ -300,7 +300,7 @@
     },
     "chm-01#2": {
       "decision": "visual",
-      "sha256": "3ac6c2521138a83d8a7c87a208a35038bcde327d480ba8954f93f0ccf4ef5273"
+      "sha256": "aeb2e6cfcc893dbbf0bb156eb992bd0aab19235ffc299bc8e6ed75be2e1777bd"
     },
     "chm-01#3": {
       "decision": "text",
@@ -371,7 +371,7 @@
     },
     "chm-03#5": {
       "decision": "visual",
-      "sha256": "29ed1b254cd5a56d649ef402ef5726d81066965b5c1f3a848f26bb2b9a017188"
+      "sha256": "88c6cfc0c7d3cc8e70abe562cb66e9c1506b311636c950e9541d8d59d05b74ab"
     },
     "chm-03#6": {
       "decision": "visual",
@@ -469,7 +469,7 @@
     },
     "chm-07#2": {
       "decision": "visual",
-      "sha256": "21493404c45e48af47837c8eda3ec2b33de6932610e356800f822d8532f6031c"
+      "sha256": "0c3613739356fe84d82ec3d0f0de84dea2208c53acd8ab9557e0d74cc9878385"
     },
     "chm-07#3": {
       "decision": "visual",
@@ -570,7 +570,7 @@
     },
     "chm-10#5": {
       "decision": "visual",
-      "sha256": "faee172ccd78c89b33084cdfdf2822f7cf3ae5e1e55d805752d25599928646e0"
+      "sha256": "b9b830a55bd050f3e6234216f8862a7b2343903ab87d79ac2cc6ee6c7b064e81"
     },
     "chm-10#6": {
       "decision": "text",
@@ -594,7 +594,7 @@
     },
     "chm-11#4": {
       "decision": "visual",
-      "sha256": "dddebe1d9f374ad4260bbe7f925f376fe881c3bc6689099de3a8ffb289c91c4a"
+      "sha256": "db41b71214aa0e377f110a32f20a6e8f3fa84667c6c65489698c872b31d42979"
     },
     "chm-11#5": {
       "decision": "text",
@@ -653,7 +653,7 @@
     },
     "chm-13#4": {
       "decision": "visual",
-      "sha256": "00cac0f5df0ac7947e61524543c539b6049ac0fc7f58bdbc33ee047fca7b3ad5"
+      "sha256": "3aa318e65d93097d2f80e8cf9ef99f6a9cbef0091f07c3e16b15652cc1cd7266"
     },
     "chm-13#5": {
       "decision": "text",
@@ -672,7 +672,7 @@
     },
     "chm-14#2": {
       "decision": "visual",
-      "sha256": "fa1ec0ae6ae5e2181ede54d48db87413247f224c0d32a641fe4c9d9f35c83135"
+      "sha256": "7ae7f0ad8ee8b15764f3e238eedb755c0545489f9b06707531bc8765444ef8bb"
     },
     "chm-14#3": {
       "decision": "text",
@@ -695,7 +695,7 @@
     },
     "chm-15#1": {
       "decision": "visual",
-      "sha256": "f51c0e5d367b36361c6efdb110b11a6fe5e356ba7c75a0525a78bdab46ff8ced"
+      "sha256": "0447672457357f0768030424be88c6d4fe65bd09901ce044c2761060af5ee0b3"
     },
     "chm-15#2": {
       "decision": "text",
@@ -718,7 +718,7 @@
     },
     "chm-15#6": {
       "decision": "visual",
-      "sha256": "980da844ac3199ee5d6551a003e4768628fc8fe83f6e1da9ce96c36ba0d73aaa"
+      "sha256": "b1edeecb67495ee4f5311c10f186831640d0168c6a84eb13368f7d2e0f5c1a41"
     },
     "chm-16#1": {
       "decision": "text",
@@ -761,7 +761,7 @@
     },
     "chm-17#3": {
       "decision": "visual",
-      "sha256": "4ef02dde25dd280ea74ab8e9c863a632e02139fb946fe57d6b0301b815382fdb"
+      "sha256": "ec893c27ec1936e0d7ee780aacb469a5262486982054b056b3ac7b492e183262"
     },
     "chm-17#4": {
       "decision": "text",
@@ -788,7 +788,7 @@
     },
     "chm-18#3": {
       "decision": "visual",
-      "sha256": "d7df659de3452cdd20636117197de934d36f33064a0620318d78b4a86b8d5b2d"
+      "sha256": "03d41c4eda33eaf16cfb988e27971e139f1473b4ffb6662404ad90426cddbede"
     },
     "chm-18#4": {
       "decision": "text",
@@ -829,7 +829,7 @@
     },
     "chm-19#6": {
       "decision": "visual",
-      "sha256": "5278f3bf3996f9dd5b90a9f1a4e17e4074b42c9bfc8415271c13f1b190fe58c4"
+      "sha256": "8493149cf9ba945ba55abefe882c06dd84a76cb906fdb697f98528fee235b662"
     },
     "chm-20#1": {
       "decision": "text",
@@ -863,7 +863,7 @@
     },
     "chm-21#1": {
       "decision": "visual",
-      "sha256": "dbbef0efffe095d9969e917c897c65c48082ecc26fdfaf58892396b2fe23ea4b"
+      "sha256": "a1b72b491219879993138f3dae50775dfc2485d91a9a71cb986590dacbd34afb"
     },
     "chm-21#2": {
       "decision": "text",
@@ -892,7 +892,7 @@
     },
     "chm-22#1": {
       "decision": "visual",
-      "sha256": "8284e9d07294f27a12caa69a30a4fcb360710c9079133a0d911d55d058aaef9d"
+      "sha256": "af7b12d46376062ce09266f73e72ec3d7bf0950f594c0161ffec54f1646f7684"
     },
     "chm-22#2": {
       "decision": "text",
@@ -906,11 +906,11 @@
     },
     "chm-22#4": {
       "decision": "visual",
-      "sha256": "5295f018ad4f09367183cce7cb240795f578708e3f8635f900777e31ea17556c"
+      "sha256": "519b5083455ea72a6472f7552cc5ab02dc361e0e718aa7aa126af610d46618c4"
     },
     "chm-22#5": {
       "decision": "visual",
-      "sha256": "09e6de40686d07014ad818b2b0737264ad08f3f0a5b5fbefaf24dd6e416303fb"
+      "sha256": "2c48bca8cc020fe374ca5d6449442824a97842326820f5cac2ba676dde37c2d9"
     },
     "chm-22#6": {
       "decision": "text",
@@ -919,7 +919,7 @@
     },
     "chm-23#1": {
       "decision": "visual",
-      "sha256": "89a4e9e3db279a5e7a6c9301ef96fe0a1073c21cdc9b1263457510c322237ae7"
+      "sha256": "9852cbe2a6b0cafb6049d7bc0b1d9b2702f4846dbb7988070301e48f2366f778"
     },
     "chm-23#2": {
       "decision": "text",
@@ -943,7 +943,7 @@
     },
     "chm-23#6": {
       "decision": "visual",
-      "sha256": "88683765050cb5b2840b58688a9e7bc982910f9aa405564651edda97b441da1b"
+      "sha256": "4223492823d7df5096261ed87cae5a4d3beee0501525d8e7d967ea05ba76b3a0"
     },
     "chm-24#1": {
       "decision": "text",
@@ -952,7 +952,7 @@
     },
     "chm-24#2": {
       "decision": "visual",
-      "sha256": "c67d79dadb71422857d2b5ef9ea148c714e63bb138cf7e65b2d70c9d39e339d1"
+      "sha256": "7d9d70df1ffe87a7518be71fe7f298675b3cf014bba9ceae35d4a4ab4a66213e"
     },
     "chm-24#3": {
       "decision": "text",
@@ -1081,7 +1081,7 @@
     },
     "chm-28#4": {
       "decision": "visual",
-      "sha256": "3444876e7e7c3ba26005119665d88d8b27e1cfd4007ccdcaf93b3c9102e268ff"
+      "sha256": "8c146720ce8086b19c506277c164fa012cb62becf2e4ff04a8edbd7bc2eee7b2"
     },
     "chm-28#5": {
       "decision": "text",
@@ -1210,7 +1210,7 @@
     },
     "chm-32#6": {
       "decision": "visual",
-      "sha256": "06f01e909274f87a53fe188bc5bfd3f4aad14cee842f97350ff27e8d60ff6fe9"
+      "sha256": "a8eeba925b337152aee934013b4e431e5ec12b8fd7b601858fddbe9a0b3d33a4"
     },
     "civ-01#1": {
       "decision": "visual",
@@ -1289,7 +1289,7 @@
     },
     "civ-04#4": {
       "decision": "visual",
-      "sha256": "d0a645b985bde68be323392d4e90b01c6d45b8470e972dcd94242c960bfa91a3"
+      "sha256": "7d2f3b109802d9b159c95a4e7ca58c10ba2283c130d2382940444e117903c9da"
     },
     "civ-04#5": {
       "decision": "text",
@@ -1379,7 +1379,7 @@
     },
     "civ-08#5": {
       "decision": "visual",
-      "sha256": "d49e2775c902fc49977cee2ece3f9925b1077b0451795d75e63896e70500f5f2"
+      "sha256": "8873b9a9d703ef270832caeb6dbf8a8f0fc211e71b336f1881f99cae6cfabc73"
     },
     "civ-09#1": {
       "decision": "text",
@@ -1388,7 +1388,7 @@
     },
     "civ-09#2": {
       "decision": "visual",
-      "sha256": "1b3ab77f7228c48048c1788d8139d84102038ba9259b553a4480094923de22ab"
+      "sha256": "a24664ebc01c7128043ee4930c667d04b832ebd456c954a7c50bfe52b2eef09a"
     },
     "civ-09#3": {
       "decision": "visual",
@@ -1404,7 +1404,7 @@
     },
     "civ-10#1": {
       "decision": "visual",
-      "sha256": "f30f8f9d27f53ca3d2695c97f82728f67dafbdf1691568783cccc616bfe4ca0f"
+      "sha256": "c9fe720da6b3b436c32058d21f4045c5ff5b9e11aa1deefad6bf273373628a3a"
     },
     "civ-10#2": {
       "decision": "visual",
@@ -1452,7 +1452,7 @@
     },
     "civ-12#3": {
       "decision": "visual",
-      "sha256": "cb5c9307ec4a665654cd74e9761d00f80393e0606ec4718c56551241bc3286e5"
+      "sha256": "f0dac356288edbaea1695e62bbc6d3d87992d5dec602988c319e911750786f4a"
     },
     "civ-12#4": {
       "decision": "visual",
@@ -1513,7 +1513,7 @@
     },
     "civ-15#3": {
       "decision": "visual",
-      "sha256": "afdac82e29eec4a59aefbe58ab2ef66e98a89451e57c3d05898cc9e23107e0b1"
+      "sha256": "c24f7f9543ad1b5cd7b288f9dafc6d858f776f7594e10fe60a51007566c5b9e5"
     },
     "civ-15#4": {
       "decision": "visual",
@@ -1591,7 +1591,7 @@
     },
     "geo-01#1": {
       "decision": "visual",
-      "sha256": "bf13f66b67c56baf65ccb93a818977b026516f9950360ea5699e8f240e1ad9c9"
+      "sha256": "ae17476c31668885079976f2e4a92cdfd8724e8ef1bc620f41b8b92e2d59446d"
     },
     "geo-01#2": {
       "decision": "visual",
@@ -1611,7 +1611,7 @@
     },
     "geo-02#1": {
       "decision": "visual",
-      "sha256": "c3d275933c59d81b1474f8d9a9a78690f7743e6e0bfa5af9264282cc6c6d6600"
+      "sha256": "44c52559beacda182e5927b91aff9baa677bdccb55bb9024d9a37e7d6662737d"
     },
     "geo-02#2": {
       "decision": "visual",
@@ -1687,7 +1687,7 @@
     },
     "geo-05#4": {
       "decision": "visual",
-      "sha256": "5df69081ca283666e260265ea13b28e31f15b47af5a1aec9af0fbea79cd0c893"
+      "sha256": "28373dbc7cebf503c320d9ef904e6152b1488a16b5dc6b4b7908356597968123"
     },
     "geo-05#5": {
       "decision": "visual",
@@ -1723,11 +1723,11 @@
     },
     "geo-07#3": {
       "decision": "visual",
-      "sha256": "bf436ffdf4368a96485b78c473dab3d306de011005cefbaf3d5f9f0f9905d8be"
+      "sha256": "f9353a0a8691eeb3ab0ff423e8af1fe093906a52fdae4424b5011f209315f134"
     },
     "geo-07#4": {
       "decision": "visual",
-      "sha256": "028546041b6a009a42cab59b3d93997ebbdf1f404b37e43399564e746bf09e38"
+      "sha256": "c8cfdac82fc9e9059eade0b3150261e097ed1d731b0d9d119f56e6e40388a420"
     },
     "geo-07#5": {
       "decision": "visual",
@@ -1743,7 +1743,7 @@
     },
     "geo-08#3": {
       "decision": "visual",
-      "sha256": "b5310c9acee346b0d51be2d4be2651a4b91dd3080ac5d61668bf1cab09e2ffa7"
+      "sha256": "9f87c49523fc5ef6450e30a9b095105a3841fa97a09ec98f4098882b7c54a511"
     },
     "geo-08#4": {
       "decision": "visual",
@@ -1763,7 +1763,7 @@
     },
     "geo-09#3": {
       "decision": "visual",
-      "sha256": "719db1330024b3f9d655dfa7c27fae91c3bb0bc363f54b526ebe7714325262cf"
+      "sha256": "e3adba6b79eb260cdfab7bf22d570687de7bb1b0288b69d8c06d7faa43af55d1"
     },
     "geo-09#4": {
       "decision": "visual",
@@ -1771,7 +1771,7 @@
     },
     "geo-09#5": {
       "decision": "visual",
-      "sha256": "fdde6ecb1f75ba547aca916844646206d670f2f233d4db90ffe86c091efd1a54"
+      "sha256": "bbbc6caa0909691897afe6a382c957006b8bdfcdd5e68d7e007e61ec219c0ff1"
     },
     "geo-10#1": {
       "decision": "text",
@@ -1804,7 +1804,7 @@
     },
     "geo-11#3": {
       "decision": "visual",
-      "sha256": "49c36f14b285ea3391f2ab7a2670549035165c477a174cdaa2b12e1a7f9099db"
+      "sha256": "97daabd50e062eef12c479d933ec243278f2005074762d4eeba171ef10322941"
     },
     "geo-11#4": {
       "decision": "visual",
@@ -1828,11 +1828,11 @@
     },
     "geo-12#3": {
       "decision": "visual",
-      "sha256": "82cd20477f6b8cf061ac32976e94a69364d670eaa9cc7036b0360af2799327e0"
+      "sha256": "cc5cf3e70901e81ab37c64df6a1254c807d7946e4ad256b7b5af20cbda75f250"
     },
     "geo-12#4": {
       "decision": "visual",
-      "sha256": "47030642c240cbc55f0eea2515ebed9acc08bd5f8fad04e0d1b479fcf273abf3"
+      "sha256": "22ba7749200234b199baa12b4429fe8edee306411e1a9379f7618a4546633925"
     },
     "geo-12#5": {
       "decision": "visual",
@@ -1840,15 +1840,15 @@
     },
     "geo-13#1": {
       "decision": "visual",
-      "sha256": "0bcca01cc03fd92311b5dce970e5f1178db9aec3cd952dcfdd3837c89e17e0ca"
+      "sha256": "dbcf342f65964430058b202c2836d63d1a8ad3ab0b52616913dfb14749fc779f"
     },
     "geo-13#2": {
       "decision": "visual",
-      "sha256": "5a4a4599f6509c5ca261dd9e7d34994f223e3b07800e56a3fb91518c7d4e9e47"
+      "sha256": "4ac5d95e5c6c365a9655aaae37ad3950d4b918087ccd363df6ed2bc111046fe8"
     },
     "geo-13#3": {
       "decision": "visual",
-      "sha256": "2cc7ef43a9f710e996c4b7190a2528ba49d2c2baee6d5ff06fa3fce3f025077f"
+      "sha256": "504d7f61d98d48e6813a50fa255c211dd0c5135894ac61e5ddbfecbbc60c0e5f"
     },
     "geo-13#4": {
       "decision": "visual",
@@ -1884,15 +1884,15 @@
     },
     "geo-15#2": {
       "decision": "visual",
-      "sha256": "c199de7ba648a9969a1a622bddd081ec0b535d52fffbeb7413f123d0226dadec"
+      "sha256": "79e1757131f5126d4582f461d91efb4c0fd1a6a6025db9e0a7938dd97816f4b4"
     },
     "geo-15#3": {
       "decision": "visual",
-      "sha256": "c6594b00a36265a306cf8246b518baf44dfbd48bff3c8738420942ae58a6c45a"
+      "sha256": "747568c58a830fed036fd498fa702a2640dcdcfb407e3dbce2c04ab6bed7a6fd"
     },
     "geo-15#4": {
       "decision": "visual",
-      "sha256": "12e5ed27a678711f5e51d3359cc7d8635ce9920b1c45c91e74c72110ef8ce673"
+      "sha256": "d1066292e0046df5d2437d1cd4aa87789a93db713ad30c81e42cfc1f19de120f"
     },
     "geo-15#5": {
       "decision": "visual",
@@ -1900,15 +1900,15 @@
     },
     "geo-16#1": {
       "decision": "visual",
-      "sha256": "054026b335a2867e271bfdc30d4c388eec24627ec358635e5764e481e755d993"
+      "sha256": "2f7e0dec066c87d8c471414919115b486f94a5771c99bbecbcb5c41169e07437"
     },
     "geo-16#2": {
       "decision": "visual",
-      "sha256": "222811f98a2bd774443557d98720d27a86c9d068916fc18f60e2dd32d9ccd35b"
+      "sha256": "d4b26e36ba3ecaeb51e5335223adb20b837483d32528d8fca9f1d97d9f535ff1"
     },
     "geo-16#3": {
       "decision": "visual",
-      "sha256": "b1bd3c77c0998eb266458e4abbee9b650e8ab9fbdb4992eca2e47666b14fbff8"
+      "sha256": "f0df9bb041ae952660fe09bf35b0b47e9b45eb429dc7ab8e27da5919aa5a56e4"
     },
     "geo-16#4": {
       "decision": "visual",
@@ -1920,7 +1920,7 @@
     },
     "geo-17#1": {
       "decision": "visual",
-      "sha256": "9d999520f518f296e1583d2babf608a0a1cd4a1b4b298b0b32f31983341241fc"
+      "sha256": "fdab019470a7076d9d26f9fb43703bd4b78df07b255e798367d83d75e4a44677"
     },
     "geo-17#2": {
       "decision": "visual",
@@ -1928,7 +1928,7 @@
     },
     "geo-17#3": {
       "decision": "visual",
-      "sha256": "953d45f33c8f8c01d305bba0e36208e6e6fcc0e985dfb5a06361b628ca793529"
+      "sha256": "e4f0041018c7da7e0b0e3359905369c327b1d83176ecae9b349d51739cf22548"
     },
     "geo-17#4": {
       "decision": "visual",
@@ -1948,7 +1948,7 @@
     },
     "geo-18#3": {
       "decision": "visual",
-      "sha256": "1b3e65f6bfaefc72c587b69f48dbce31f89c5f9b03b61de7a6b8de0d7c78790c"
+      "sha256": "eee1ed034efb33950192af2e3674aaabcada1891b9cc55b89030fb81d635fabd"
     },
     "geo-18#4": {
       "decision": "visual",
@@ -2062,7 +2062,7 @@
     },
     "gso-03#6": {
       "decision": "visual",
-      "sha256": "0a92bdc3bcd77511e81d794a346231d39ac59312a708872bc301dd900aab8852"
+      "sha256": "ebb7d577b99a96b5798b74a2742750ea2edd996d67fbac50d96aa1e3483c2e48"
     },
     "gso-04#1": {
       "decision": "text",
@@ -2236,11 +2236,11 @@
     },
     "gso-10#2": {
       "decision": "visual",
-      "sha256": "48ef2d5d144d12f2044b9d3a57ba900122104932a1e01500431e142c2c0b0bb9"
+      "sha256": "39e2fc8539a85cbc4e24b286d40063f258218ffd65f2ddba69e7229f4143a3b5"
     },
     "gso-10#3": {
       "decision": "visual",
-      "sha256": "a5588a6db10d8ecb68f79df2199f1654f906f095dc260c74b3d16ebd6094f401"
+      "sha256": "a5be5a72c5436174e403d017be8e3a1bf8786d0afecffc95e4313196a94074a2"
     },
     "gso-10#4": {
       "decision": "text",
@@ -2282,7 +2282,7 @@
     },
     "gso-11#6": {
       "decision": "visual",
-      "sha256": "1c31dc5d3a1734833cc15246adcdc730fa108fa3cb15b27852f71556f298385f"
+      "sha256": "4625db942f9eebc3a3a791ae4069cf3152e822ded7400f458cef0f77af281714"
     },
     "gso-12#1": {
       "decision": "text",
@@ -2291,7 +2291,7 @@
     },
     "gso-12#2": {
       "decision": "visual",
-      "sha256": "4c78eb342aa01eb73f4ed803e42fdf3e2da72400324a830319e5cf6fd40ec491"
+      "sha256": "ec298f44f6d982b53d4177dfeeae516c6bc20b4e79c5c83b32341f4cc8a82567"
     },
     "gso-12#3": {
       "decision": "visual",
@@ -2304,7 +2304,7 @@
     },
     "gso-12#5": {
       "decision": "visual",
-      "sha256": "45d2d03d83d84af6fb97e2c2da2b0cbbe9347745a404c5b2078078591ea0c8c5"
+      "sha256": "ce13a4035bacb9a07ca868b74d548bd3430dd26a916016bbd1c3d522c561582d"
     },
     "gso-12#6": {
       "decision": "text",
@@ -2313,7 +2313,7 @@
     },
     "gso-13#1": {
       "decision": "visual",
-      "sha256": "80f2f3fb1733748a34b86e059823574e122714a6045c645e2901d67283724964"
+      "sha256": "30d1f9bb2a91ee9b5ec28d3e225ab507a0ca77bd1f495ccd05ff5e499956fb51"
     },
     "gso-13#2": {
       "decision": "text",
@@ -2377,7 +2377,7 @@
     },
     "gso-15#3": {
       "decision": "visual",
-      "sha256": "96a5a92e53f0f5401bae8f8c755a7a9d82932d20a5b021c55f5c0eb40492f7cf"
+      "sha256": "468baed5c50531d796059acbd2dbf4bb4ee599487113a26921cd32631650276a"
     },
     "gso-15#4": {
       "decision": "text",
@@ -2487,7 +2487,7 @@
     },
     "gso-19#2": {
       "decision": "visual",
-      "sha256": "458e95599ce133a70bbcf2c0be682507fcc961963c95519d150bcb215805098c"
+      "sha256": "e0b6ed94e8ce01fcf4e67f5abadee8e151d817469deb0cd84278d38aec1c4b4e"
     },
     "gso-19#3": {
       "decision": "text",
@@ -2542,7 +2542,7 @@
     },
     "gtk-01#2": {
       "decision": "visual",
-      "sha256": "351c48b2d38f09b217f5943cd4c9a27fd6eb4945ad9816b306345e3af6e67fee"
+      "sha256": "4b203b3ee0d0476d20511fc995c0f8eea32d49aa3c087d3c95b7276936d934d7"
     },
     "gtk-01#3": {
       "decision": "visual",
@@ -2550,7 +2550,7 @@
     },
     "gtk-01#4": {
       "decision": "visual",
-      "sha256": "873dd2ee1a0c406a69b01505b6f43b3ddb2d68acff71a0e2ac03619bb7053dfd"
+      "sha256": "e2d48da6197fd02336a68f5b28291d244a9999c1808d483218e3091d21b9837e"
     },
     "gtk-01#5": {
       "decision": "visual",
@@ -2558,7 +2558,7 @@
     },
     "gtk-01#6": {
       "decision": "visual",
-      "sha256": "0e3927e878b801d81a6e4f442a5054207efec702d18fb9932399f82f1b0d28a4"
+      "sha256": "111ae9d1ff4bf3e6d9186c2aea9b788ebbef2948a07afd87712d56739fe4cd19"
     },
     "gtk-01#7": {
       "decision": "visual",
@@ -2570,7 +2570,7 @@
     },
     "gtk-02#2": {
       "decision": "visual",
-      "sha256": "1852f47dfc9d27ae580f489481e6120e14346d51897aa72cfc3a3b157602cef6"
+      "sha256": "01edb7456da8a57325dd971d34821ab604a7dda839154c7419d7fd9667c83e20"
     },
     "gtk-02#3": {
       "decision": "visual",
@@ -2610,7 +2610,7 @@
     },
     "gtk-04#2": {
       "decision": "visual",
-      "sha256": "bde1e2fdfb8ed3c0eeadcd848a78cf921a05538662bf1a5541fc654826965653"
+      "sha256": "cb10bb51cca01b8a6ae2741d2d0d29ffdcb29baca98d3c9e79ee63774c01f566"
     },
     "gtk-04#3": {
       "decision": "visual",
@@ -2618,11 +2618,11 @@
     },
     "gtk-04#4": {
       "decision": "visual",
-      "sha256": "ad0027e3fa9a45a61bddf703168c69929fd6c67e4580cadf5fc3daec240fb843"
+      "sha256": "dd3b64a2e160f1d722beaf4d031fbea33b0b822ec4c9808616ca091b1a8a0693"
     },
     "gtk-04#5": {
       "decision": "visual",
-      "sha256": "b8a850ffc61025a87536ba64529af134fb7af418b224d585276df3b8ad73910f"
+      "sha256": "6469a9d9763e90f276e49be031f34af38d934935d46e744a8ea05e52bdf9d992"
     },
     "gtk-05#1": {
       "decision": "text",
@@ -2631,7 +2631,7 @@
     },
     "gtk-05#2": {
       "decision": "visual",
-      "sha256": "638e67e8e5bc964eb9246740da1c5fe88dbff30b6500a5901758fcfed9752448"
+      "sha256": "a4ebd158db53e1cc46de8a31cff7e4d5762e5bffbb54486380fcce248fd280b7"
     },
     "gtk-05#3": {
       "decision": "visual",
@@ -2664,7 +2664,7 @@
     },
     "gtk-06#5": {
       "decision": "visual",
-      "sha256": "b4ec2c2bf1688c4e38d190af0f1ce79b9d7cc592f717e308f3b6a6d4b0ef1bdb"
+      "sha256": "478652a1173095a51309e31ba570fd5bde37ca53b5872f235ca4bad2fc39bc5c"
     },
     "gtk-06#6": {
       "decision": "visual",
@@ -2677,15 +2677,15 @@
     },
     "gtk-07#2": {
       "decision": "visual",
-      "sha256": "4371600018127888bd2b49bcfa0f789df410e41dcee7a33848894f3319be9468"
+      "sha256": "d0c5ed141e501a6e71794fe47ff06f45250661ad51ab446b0e9538514568adee"
     },
     "gtk-07#3": {
       "decision": "visual",
-      "sha256": "f5dca7f5930263fd3ee792cb0709437f044133d8a2b0abe3386cd3c96b3fe363"
+      "sha256": "85a9e0578401e91c941b1f20660ddbe4e7dc458facd82880f0b5111c6e0da329"
     },
     "gtk-07#4": {
       "decision": "visual",
-      "sha256": "daf803fc5f6333ac5947ece7a2ccfcca3826492798ae4061e5b0bc7d67025f1a"
+      "sha256": "d1859f3db3973bc93e7e415c7e009653c0b96a70c7eac5e8d3427123cf6abe5a"
     },
     "gtk-07#5": {
       "decision": "text",
@@ -2703,7 +2703,7 @@
     },
     "gtk-08#3": {
       "decision": "visual",
-      "sha256": "d284c42fe6dcf0a7f57b92fd231f0ab45fbb5e091072525f84a2e84d56d4baf9"
+      "sha256": "98da7e6f5e570bb535b620a256dd8ac5d7ca8782370c4ae397bd05988c403b00"
     },
     "gtk-08#4": {
       "decision": "visual",
@@ -2711,7 +2711,7 @@
     },
     "gtk-08#5": {
       "decision": "visual",
-      "sha256": "46fc1d4e3bd4d1191a3037a5372474e8bdadd3bfae3247044ecd5f59e0603018"
+      "sha256": "80594e078cfa314996a3ae89aa2c6b19b37526d2476efa5ddf5868db044262e0"
     },
     "gtk-08#6": {
       "decision": "text",
@@ -2734,7 +2734,7 @@
     },
     "gtk-09#4": {
       "decision": "visual",
-      "sha256": "130069330b7159235c0aa63874d6525bab163fd60ec85b63028e4f788962d8de"
+      "sha256": "df90b2eacc223a5ccd987764646d826dc05127cd1a7774afda0dfd742baae554"
     },
     "gtk-09#5": {
       "decision": "text",
@@ -2748,7 +2748,7 @@
     },
     "gtk-10#2": {
       "decision": "visual",
-      "sha256": "2a58b50ca6349c730fc4a8c1e042ce7bfa40aba01bd4a6d5b726440e63f00261"
+      "sha256": "355cfb7f5e17e771247132a25f6b89307f8dc085e8f8f6c53eb3e87c60d5dd26"
     },
     "gtk-10#3": {
       "decision": "visual",
@@ -2776,7 +2776,7 @@
     },
     "gtk-11#3": {
       "decision": "visual",
-      "sha256": "36627229906c0f2be4dd6cd70236bb66059384605722187e61e104270496e318"
+      "sha256": "19cc9e564ddd3bca9bcf964f9b31993f3ef72fc8eb714bb6ef3d284cbf4f07cd"
     },
     "gtk-11#4": {
       "decision": "visual",
@@ -2789,7 +2789,7 @@
     },
     "gtk-12#1": {
       "decision": "visual",
-      "sha256": "a0e7d181d71b560fec6c2ef5ba5cc32192b0579ea08273f24a721e9fb5d74239"
+      "sha256": "a0565b0c641157bb8e77fbc7318796c45767bb6f4e7611c10adffd463240c49d"
     },
     "gtk-12#2": {
       "decision": "visual",
@@ -2797,7 +2797,7 @@
     },
     "gtk-12#3": {
       "decision": "visual",
-      "sha256": "5da99e1542eeb5a0b404e68d103014ec5ed40cd08cc2540539dfaad97bd8cf47"
+      "sha256": "e2588e6c00d8b9889aeb5bf7f49497f1736c4f69211093f32d6e933fde8adbd5"
     },
     "gtk-12#4": {
       "decision": "text",
@@ -2811,11 +2811,11 @@
     },
     "gtk-13#1": {
       "decision": "visual",
-      "sha256": "c15f3e18b70457b55475b51b7060d03c4b3769709d0a4522485882d92af45f60"
+      "sha256": "c5921e6e592459f8f9eb94f11215e05a216ac19f4fc9e6a04913316a4a4ee57a"
     },
     "gtk-13#2": {
       "decision": "visual",
-      "sha256": "c6f722f2c14e14d7f9fca0b2b65ce6edbb309347bc4462a507b97de4611d7599"
+      "sha256": "a912d07a16125d6414aee326f9cee3ead5b53fb7a951845030167eb40830ea52"
     },
     "gtk-13#3": {
       "decision": "text",
@@ -2863,15 +2863,15 @@
     },
     "gtk-15#2": {
       "decision": "visual",
-      "sha256": "2cc6883536d4d52dea350ba6c58fe89bfb97552b085c54e57beeeac8a087f369"
+      "sha256": "0827a64f829969e15de2a7228f9a85095dc05eb32173e033ed75692f77accd5a"
     },
     "gtk-15#3": {
       "decision": "visual",
-      "sha256": "1da0cf9e5092abe90f4a86f8d9a7040e78bc72b711496288ef17a2dc725121fe"
+      "sha256": "04326c9c67d37ebd9bdd02cdbbb5592fa7388c085c4b5ff3d3fd46b0f594ba44"
     },
     "gtk-15#4": {
       "decision": "visual",
-      "sha256": "00d8e6abfb9a5bdcaf113cc653fe25c9e544d07515150b2e332ee3ce3fad303c"
+      "sha256": "93e3295179d8d7880b83cc33fbac89bb140562ad4296ab1a787f3962b229ae4c"
     },
     "gtk-15#5": {
       "decision": "visual",
@@ -2900,7 +2900,7 @@
     },
     "gtk-17#1": {
       "decision": "visual",
-      "sha256": "d503e0e25ec138c01da24350a53f226ccf45e792e03454c1f15fab8a209ffa44"
+      "sha256": "1fe5e2fbd79f53869201aca2f93ebfa985eaf72ab1a7d14970379df3e56054af"
     },
     "gtk-17#2": {
       "decision": "text",
@@ -2909,7 +2909,7 @@
     },
     "gtk-17#3": {
       "decision": "visual",
-      "sha256": "12653b90649e5ee4110a671ef9c2a43026f023c135a3c236ec19b429470d30b0"
+      "sha256": "cd41b1896e4e5d8565c9d649d9336cf96be5ab0523ae562e22cc0557403a7070"
     },
     "gtk-17#4": {
       "decision": "text",
@@ -2922,7 +2922,7 @@
     },
     "gtk-18#1": {
       "decision": "visual",
-      "sha256": "8d11f227ed2338cb0e2249df8e93a3c04c5033a9798f3b0e7ebbf80f6f30f480"
+      "sha256": "1c2ebe0d5f585cefce9b647d378aed950057d266fc077c22f6bc574834ce0c08"
     },
     "gtk-18#2": {
       "decision": "text",
@@ -2963,7 +2963,7 @@
     },
     "gtk-19#5": {
       "decision": "visual",
-      "sha256": "531c0171c67f8ff29b8cf8c205e1db3be75be39305aa78bd28dd6033671d45cf"
+      "sha256": "c3f8ca2a57153b10c981834cf60c0109b88b0bd377e3bdf6fee99cc94c88ff42"
     },
     "gtk-20#1": {
       "decision": "visual",
@@ -2985,7 +2985,7 @@
     },
     "gtk-20#5": {
       "decision": "visual",
-      "sha256": "8278e3e2d6fd7510d9541439730f9c4f57117ee36e5a93f866f6e42a5a6b4a32"
+      "sha256": "f0b5544653f65df8871edbdd97de5f3bba4d8d7b31acbd218b77c490ebfcccd0"
     },
     "gtk-21#1": {
       "decision": "visual",
@@ -2998,7 +2998,7 @@
     },
     "gtk-21#3": {
       "decision": "visual",
-      "sha256": "71ddb0f662a15153d8bd646ec1f6aabd1724c34f406931df15fe9483375edcff"
+      "sha256": "e0a2a6f783509e859344cc27cedc4b176c8df5fe08ed04150e6e36798f522a31"
     },
     "gtk-21#4": {
       "decision": "text",
@@ -3012,7 +3012,7 @@
     },
     "gtk-22#1": {
       "decision": "visual",
-      "sha256": "b1dbe6d2f074e5ec596451a1e77f38cfee7f6dd9d102a8d4de0639618d479022"
+      "sha256": "ffe20303bf85b4bc23993c4a69af1ef72a92e62af79c95a9aa07651ca37dd616"
     },
     "gtk-22#2": {
       "decision": "visual",
@@ -3020,7 +3020,7 @@
     },
     "gtk-22#3": {
       "decision": "visual",
-      "sha256": "3981e37a73371cf21397b16265a989984165f50b5572d8508696e761d7024c86"
+      "sha256": "8e90577623af5435ff1912a7d68b2772a40ce22e81d124d5d267f7fab82e1450"
     },
     "gtk-22#4": {
       "decision": "text",
@@ -3039,15 +3039,15 @@
     },
     "gtk-23#2": {
       "decision": "visual",
-      "sha256": "3debaa5c4bcd653108ad7dfc6228d0666d12b2b6442f4f1c4aaa5b3df9b20665"
+      "sha256": "fd3dd98ba2dda5d82145a333e6010f8cb16bacac665289496f127710ff66379c"
     },
     "gtk-23#3": {
       "decision": "visual",
-      "sha256": "13a1ad7068a3a9912f794af3c1812ee9f1c2acc70910dd3851b6022a18c4f299"
+      "sha256": "482a7859881b220f4b1672ca4e561a968e9db5327be6ede97f4b4345583e715e"
     },
     "gtk-23#4": {
       "decision": "visual",
-      "sha256": "4dfc568c47958d3308b8c103ca1bdab0a4dfe9831703ae73ddab83edb075e336"
+      "sha256": "9fe928cb6c059807ae9a2be0209090d3e1361e59b4720804e8af21dd4ad77801"
     },
     "gtk-23#5": {
       "decision": "text",
@@ -3070,7 +3070,7 @@
     },
     "gtk-24#4": {
       "decision": "visual",
-      "sha256": "ad2a3aa1cc733d65cb1904ef59255f80dd99bb8af45aa92c6694ffca5e55c005"
+      "sha256": "0a36e1b208118829ca78fe3d1486724f80a5f8c74f079946fba705eec1d995b3"
     },
     "gtk-24#5": {
       "decision": "visual",
@@ -3087,15 +3087,15 @@
     },
     "gtk-25#3": {
       "decision": "visual",
-      "sha256": "d734fde0df63aac82c161e2d9d313058d42a3527b68b2dce8676d5e89ad6f1a8"
+      "sha256": "3ad33a56f28479d45543f5fdbe487da013ad55211f6a3013783fd05cd2eeb799"
     },
     "gtk-25#4": {
       "decision": "visual",
-      "sha256": "72247a715abf877e370c25a3b89b7619206eda38f386274a360a357b312f404b"
+      "sha256": "383dd676c2d72f4e5699b28434c9c24a03d6d5b824d10221c84fffbfef728a43"
     },
     "gtk-25#5": {
       "decision": "visual",
-      "sha256": "cb39e1fccbf9e2b77509038dd3b218196cc5b83d3d9b145c267772cba41f33e0"
+      "sha256": "93f82dc74aa64cf7512eda3d210768951231194235604048b36044a26390e9eb"
     },
     "gtk-26#1": {
       "decision": "visual",
@@ -3108,11 +3108,11 @@
     },
     "gtk-26#3": {
       "decision": "visual",
-      "sha256": "27b41d150025b310f1d279ea2d81491d7be8e0d384c3bd10545a1f6bfb0fab38"
+      "sha256": "d1ac7255f9379f183ae02e030b2ba064d2accb224a2fe4b2f69cd383be87ca54"
     },
     "gtk-26#4": {
       "decision": "visual",
-      "sha256": "8054fe8a181b0156c9a5dcedfb1681a98369ff812c043918587ad5b0aaf68c1b"
+      "sha256": "b200dd58f8f3b625eaa488f3f772fdd7838aacba92c0e3383255ad349a80aab9"
     },
     "gtk-26#5": {
       "decision": "text",
@@ -3125,11 +3125,11 @@
     },
     "gtk-27#2": {
       "decision": "visual",
-      "sha256": "c3e3c6fe2d5c7f7ec0f91bcfe0fcf6b96fb38f8d642cec033fa569d420b7cd68"
+      "sha256": "f0f6178ba67ea381f5884e8fbf2e1ca841a48d5ee9ffc55bd5a060e3202173f9"
     },
     "gtk-27#3": {
       "decision": "visual",
-      "sha256": "b8c5aa49d3fa34118f390c8c6789a41b4ad0749352174e885eec76620c31f060"
+      "sha256": "fc31c7f12f032e87319b45cecb82861e6188261dc099e19fa66e1b4f6e6cbfd9"
     },
     "gtk-27#4": {
       "decision": "text",
@@ -3152,7 +3152,7 @@
     },
     "gtk-28#3": {
       "decision": "visual",
-      "sha256": "f4555ec2dd759caf2e13c7775463999ce8a4b71ebb4f3dca885fde8a589c30a5"
+      "sha256": "7c35f484c2eee979f9b189dcaf12593e0c22912fe8285caff31480e702846e23"
     },
     "gtk-28#4": {
       "decision": "text",
@@ -3161,7 +3161,7 @@
     },
     "gtk-28#5": {
       "decision": "visual",
-      "sha256": "233b16753bfdf4111f69ba3560ec40544815f3179f6e671c1c204dfa44245591"
+      "sha256": "58870489c7891fdac35409ad1b8938c2e373c480e34b38480cfd0274874237e2"
     },
     "gtk-29#1": {
       "decision": "text",
@@ -3231,7 +3231,7 @@
     },
     "his-03#1": {
       "decision": "visual",
-      "sha256": "43f43c00ea4789b792737651df9c510a67ccd9e45dfbf5da733d32a63633d782"
+      "sha256": "6944c99dd5f3bf93c5fa0deacf8e4796cf9bdae2088d3a4d85111eec6a61afb5"
     },
     "his-03#2": {
       "decision": "visual",
@@ -3303,7 +3303,7 @@
     },
     "his-06#4": {
       "decision": "visual",
-      "sha256": "9cc56c196b5a91cd0d7559a70048b6207595700c7a91d9c5b1b217ff43353333"
+      "sha256": "f335dcba5db9c6d175d7818ed4fd638e1792cdcb6f6c30cda67fc4165976b142"
     },
     "his-06#5": {
       "decision": "visual",
@@ -3311,7 +3311,7 @@
     },
     "his-07#1": {
       "decision": "visual",
-      "sha256": "71902d2fd68f271f8dce5cab49284436cfcd1c89e35bd06d9b45f4b8da57486b"
+      "sha256": "72fd3b22114e22a3f6d91ed0e98f0e104ae09de4127609e457e2cdcb38b29541"
     },
     "his-07#2": {
       "decision": "visual",
@@ -3339,7 +3339,7 @@
     },
     "his-08#2": {
       "decision": "visual",
-      "sha256": "945b3621b2b8951ee50b2feafa82897910d38d4ae72340016e763bd16e8106f8"
+      "sha256": "996eb01d29b1fb4c010c48d5e9a3fa20854fdeda254c6fe1836720c5e2aeebc0"
     },
     "his-08#3": {
       "decision": "visual",
@@ -3375,7 +3375,7 @@
     },
     "his-09#5": {
       "decision": "visual",
-      "sha256": "d5b84733ee0c4d40eed3149364cb9c7ae7b736cdf7ef0c7e2c7e856cdf919f33"
+      "sha256": "0a6f5a3125a194feea96b5a82dcbb4d68030ae3e94a7cfaa5bccaf77844ece6c"
     },
     "his-10#1": {
       "decision": "visual",
@@ -3391,7 +3391,7 @@
     },
     "his-10#4": {
       "decision": "visual",
-      "sha256": "fbd383eadac10fbde4f74b01ee8b23403e0d14c6afb0251a389c6e2e60db4af6"
+      "sha256": "020f1e4b507752fa4d408508977703ba556f6d2f29e638ac1355559bb4468b64"
     },
     "his-10#5": {
       "decision": "visual",
@@ -3407,7 +3407,7 @@
     },
     "his-11#2": {
       "decision": "visual",
-      "sha256": "b6c4d684bb3db1a02e82f1eca5dcac60feb13ca389e58a8ef7e3fb366c5d020e"
+      "sha256": "76a32f32bc7622442e331a23a342be549b0e9f1ff88e5d429d310f8886d61ed9"
     },
     "his-11#3": {
       "decision": "visual",
@@ -3419,7 +3419,7 @@
     },
     "his-11#5": {
       "decision": "visual",
-      "sha256": "fef27a39be0c0b8284e4470595a65d5a9063d559f4dca94cf93b330fe9d4a00f"
+      "sha256": "0953a1c1eacfe31045d6f3f1feef7beeedd9933e2454fe30ace687e69d0f8c78"
     },
     "his-12#1": {
       "decision": "visual",
@@ -3455,7 +3455,7 @@
     },
     "his-13#4": {
       "decision": "visual",
-      "sha256": "213f7c561d8fbe9df3fba0b3d8f274b2d160c9bca770430b94ec1a71f72d41da"
+      "sha256": "06fe37f0a0ad0130575db79d707e2ccac17f7f1224d6a7be9856878401a495a8"
     },
     "his-13#5": {
       "decision": "visual",
@@ -3495,7 +3495,7 @@
     },
     "his-15#3": {
       "decision": "visual",
-      "sha256": "f24bb9ceb9decfb9426bf1d4c069e048af57ba427bf7691e4321340909845112"
+      "sha256": "514ce651d4b91581533153be96a5ad1cdbddc5e8c98ca247697490992e73c5df"
     },
     "his-15#4": {
       "decision": "visual",
@@ -3528,7 +3528,7 @@
     },
     "his-17#1": {
       "decision": "visual",
-      "sha256": "d28510b46f9880cb2e98a63f3addf267858eeee52dafe356ab624251e96f701b"
+      "sha256": "09a01dde787650cd157a8cebc4c51e4169a5bec0471a3f7e8ec1636d79891948"
     },
     "his-17#2": {
       "decision": "visual",
@@ -3548,7 +3548,7 @@
     },
     "his-18#1": {
       "decision": "visual",
-      "sha256": "adf2d8d8e8d7da79fd39d3c250d50e6f9ab745cdbcd8b4598830708c1f49a595"
+      "sha256": "b4f409cb705e4992baf8065d1545d2b6c7285f845ea1ad47532ecf8f3e8beecf"
     },
     "his-18#2": {
       "decision": "visual",
@@ -3581,7 +3581,7 @@
     },
     "his-19#4": {
       "decision": "visual",
-      "sha256": "f2aa3921fe5532e8065ceec39177e4a795ca02c913b7407fa57af92da54530aa"
+      "sha256": "929bd65fdc41918e3e7acfd63055c1d62a12e65ec722306823573caf774bccff"
     },
     "his-19#5": {
       "decision": "visual",
@@ -3613,7 +3613,7 @@
     },
     "his-21#2": {
       "decision": "visual",
-      "sha256": "94fdc8362ae9156c94750b6f148d6aba51f535334c7ade907d17f23bc63b08fd"
+      "sha256": "a8fa1257445a6699f245daeef140f3263988bed72b628abc98c7158acafe0945"
     },
     "his-21#3": {
       "decision": "visual",
@@ -3621,7 +3621,7 @@
     },
     "his-21#4": {
       "decision": "visual",
-      "sha256": "5b4a9f3ab1194beb02ad4410f18270a4cdc83330f1893c2facf102dc27a6d8b6"
+      "sha256": "6273fe1e3e35733d925c09ea438f7c9a4a1ce2124470da94457b98eb45c4fd98"
     },
     "his-21#5": {
       "decision": "visual",
@@ -3733,7 +3733,7 @@
     },
     "hso-04#5": {
       "decision": "visual",
-      "sha256": "02866f4471919d67797fae61c35dc276764715bd56dd98ac16aca03b007af7eb"
+      "sha256": "7353e6b09db0c19d04dd1e64fe775903b9cbea670fd6863dc1578692c74cab4d"
     },
     "hso-04#6": {
       "decision": "text",
@@ -3878,7 +3878,7 @@
     },
     "hso-09#5": {
       "decision": "visual",
-      "sha256": "ef55590492c9afdecf63f48e9896fd629a80da1766b35ef5f337c8cf10db2930"
+      "sha256": "12b308eef7e97a0cc50cc231684e2d18297e03ab05dd24410b2f265af6126495"
     },
     "hso-09#6": {
       "decision": "text",
@@ -3925,7 +3925,7 @@
     },
     "hso-11#3": {
       "decision": "visual",
-      "sha256": "c25253468edb7384473b2b78e57cd6b764471030faade00bcc247ae79296c6a0"
+      "sha256": "4b56d0b0125d464faaaf042b861af5508138c8ecb66cd5286c0319b43cb9da21"
     },
     "hso-11#4": {
       "decision": "text",
@@ -3949,7 +3949,7 @@
     },
     "hso-12#2": {
       "decision": "visual",
-      "sha256": "4142421f4b8585301bd0c0ab103b3f0dd9e71f3b7270c6f6ba5522b858fb2dc1"
+      "sha256": "78cb3ad216fdc656885726be44e32eb394904220ae24db42ae5a121f69636adf"
     },
     "hso-12#3": {
       "decision": "text",
@@ -3986,7 +3986,7 @@
     },
     "hso-13#4": {
       "decision": "visual",
-      "sha256": "65853370a0ad339fa0cc52df0eabddf3b997c279ffa79b3d935fd99268479c98"
+      "sha256": "9430b86fe1837321a9e142b90e87f2be488a1b68b2bce1e2751ae3d77858b3d1"
     },
     "hso-13#5": {
       "decision": "text",
@@ -3995,7 +3995,7 @@
     },
     "hso-13#6": {
       "decision": "visual",
-      "sha256": "86a83bdfb793a127a652617d2a05c5f3133e0f8b3e296f658dcec8c94b8b4701"
+      "sha256": "d9d73e3d6890041092c53ba24ec81a09e3a482f2e8b04de47c1ad9aa3e4271df"
     },
     "hso-14#1": {
       "decision": "text",
@@ -4441,7 +4441,7 @@
     },
     "hso-29#2": {
       "decision": "visual",
-      "sha256": "1e160b4aed67566f8d36385eff6eb002a5b5bc2757abb8f57ec12bdd0c7f9be6"
+      "sha256": "1547687858634490d7118d95fb97ecba41ebf49e683f9d923f8bc20c55ff1242"
     },
     "hso-29#3": {
       "decision": "text",
@@ -4732,7 +4732,7 @@
     },
     "jtk-01#1": {
       "decision": "visual",
-      "sha256": "98c45938ca95b1070fdbc8b1c375a664532f2f698e8dbf40b1e9e69f9d6476d0"
+      "sha256": "be107d747c4111b00957050f7badeefc62af416efc10d1c557bdf88edeea9717"
     },
     "jtk-01#2": {
       "decision": "text",
@@ -4741,7 +4741,7 @@
     },
     "jtk-01#3": {
       "decision": "visual",
-      "sha256": "dc43317cb52fa6a417f3b9d93515db4f2488c4919ebd28338cb1d8473136bf1b"
+      "sha256": "9ab996908271b4b91dc84c5a176b4d9173fdb7f2b44383cd70b505c45df0c7fd"
     },
     "jtk-01#4": {
       "decision": "text",
@@ -4758,7 +4758,7 @@
     },
     "jtk-02#2": {
       "decision": "visual",
-      "sha256": "8f96cf56b350218b21b4b1f49e21e7ed2a349545aa63b370946d1e9998ffb4a2"
+      "sha256": "ff7c347717a0cbdc0961a1717155766a9f7a51c225465a195db656bbea6ac668"
     },
     "jtk-02#3": {
       "decision": "text",
@@ -4772,7 +4772,7 @@
     },
     "jtk-02#5": {
       "decision": "visual",
-      "sha256": "eb7d38fdbe493d0388f70d91fd646f6867635c6510a9ec68f9c2e886f9fa5552"
+      "sha256": "b25e241619f626aba4af6384e5aed75b1fad88c613a17bb586ff36524e1fbc81"
     },
     "jtk-03#1": {
       "decision": "visual",
@@ -4780,7 +4780,7 @@
     },
     "jtk-03#2": {
       "decision": "visual",
-      "sha256": "3658413df743a1a03d3c2284aa2f8348627320e683249924c9d2b68ec90bff77"
+      "sha256": "6824457b126c396478d9033c98af6e22ede7df27215f200a165f72431ac99a8e"
     },
     "jtk-03#3": {
       "decision": "visual",
@@ -4802,7 +4802,7 @@
     },
     "jtk-04#2": {
       "decision": "visual",
-      "sha256": "9e9fec728e926d867c6406ac79d9b641c05aacb410671cc60b3be733f0058b9c"
+      "sha256": "f44b4de9b50b9da9e5a945dd2070a6107da4ffcfbdf0d8089d16ac86d6039873"
     },
     "jtk-04#3": {
       "decision": "text",
@@ -4816,7 +4816,7 @@
     },
     "jtk-04#5": {
       "decision": "visual",
-      "sha256": "224ab4c269f1d4ca1a303fb0d1656de27ed0c64544c0d7ab1b53d9e493d08a8d"
+      "sha256": "938938d24dae29e7b6423796288bee475dcb8dae20d7c3a9863da375331c64e3"
     },
     "jtk-05#1": {
       "decision": "text",
@@ -4825,7 +4825,7 @@
     },
     "jtk-05#2": {
       "decision": "visual",
-      "sha256": "0f1a71c2de1131558ce14b9f53b3a7e3f384b5e1f84a2c0923c04fcdf4296f3d"
+      "sha256": "142d242e2030073adfb9c0a5edd1f3b69a26b0a63cf4c718f4056a97d58c48e0"
     },
     "jtk-05#3": {
       "decision": "text",
@@ -4847,7 +4847,7 @@
     },
     "jtk-06#2": {
       "decision": "visual",
-      "sha256": "ae1fa6e06279a47f19fb988aab86ff054a709a172ef61d79ccad7c138680cd12"
+      "sha256": "b55c018f24704a8fdbf892f3d2372087141312d5d8bda46b3530e0b4434676e8"
     },
     "jtk-06#3": {
       "decision": "visual",
@@ -4894,7 +4894,7 @@
     },
     "jtk-08#2": {
       "decision": "visual",
-      "sha256": "b0bbf6fe4ff04c2cbc6e8c60d5df73daa42cc06a45e86415e6d71fa073cea111"
+      "sha256": "feb476bd05dc68381ad497efb52ee1ef64bed8743a3890454de2fd58332d3a2e"
     },
     "jtk-08#3": {
       "decision": "text",
@@ -4923,7 +4923,7 @@
     },
     "jtk-09#3": {
       "decision": "visual",
-      "sha256": "66b3548ca9d06bd962c61757f96ae8364907e4ad0ea3265400f3f923ac0d7dfc"
+      "sha256": "3a9a484c0dd50b038db36480aa540aaae36d0c6e8f2841490615af182a2c4940"
     },
     "jtk-09#4": {
       "decision": "visual",
@@ -4955,7 +4955,7 @@
     },
     "jtk-10#5": {
       "decision": "visual",
-      "sha256": "d0156b5880678a098253b566959fad95211dad318ae545d0966175fe5a66d938"
+      "sha256": "0122717c70118a2808bebc5815bd176a42bdc0d565aae88f27372bbfb3d29ed6"
     },
     "jtk-11#1": {
       "decision": "visual",
@@ -4984,7 +4984,7 @@
     },
     "jtk-12#2": {
       "decision": "visual",
-      "sha256": "d5dd6b6df7cd62248ddcfc8ce3c0afcd25cceb6901b473d19dcc08996d5ce419"
+      "sha256": "384ca5b866ffabe85e526ce1a7d7fcee539bb44974ad7e9ffd38bc405d206589"
     },
     "jtk-12#3": {
       "decision": "visual",
@@ -5068,7 +5068,7 @@
     },
     "jtk-16#1": {
       "decision": "visual",
-      "sha256": "b0306631f13b4db085cbcc5880ee2553851c37b741993f3473ccc8ef73420eeb"
+      "sha256": "40cd105a1db3175c3ab9f813772b81faed4679ea1545f48a899cf34db8c33c66"
     },
     "jtk-16#2": {
       "decision": "text",
@@ -5082,7 +5082,7 @@
     },
     "jtk-16#4": {
       "decision": "visual",
-      "sha256": "f560dced54b39aba6e07844205e4071812277894150bf14120f3867113f42474"
+      "sha256": "4a93ba62c0cb62476e765e675a1925ac3d029f969a92b1da682bfce2136071ad"
     },
     "jtk-16#5": {
       "decision": "visual",
@@ -5133,7 +5133,7 @@
     },
     "jtk-18#5": {
       "decision": "visual",
-      "sha256": "26954ac116f4b4f0182fb4e00b92c667ed22bc6a1e09cc49518e196eb54c0b39"
+      "sha256": "8064b595bbf6456f8fb6ab2486990e191e1dc991cb07935ee7ef2d016c6f6ac2"
     },
     "jtk-19#1": {
       "decision": "visual",
@@ -5207,7 +5207,7 @@
     },
     "jtk-22#1": {
       "decision": "visual",
-      "sha256": "d3c58755b0853b133ec90ba5f860c78669620cea9cbce299f1f47e86c63e74bb"
+      "sha256": "d07167c34241c18f462cce3bc872a81c5aebc819721aacb6df4ac98bd0c1aef7"
     },
     "jtk-22#2": {
       "decision": "text",
@@ -5226,7 +5226,7 @@
     },
     "jtk-22#5": {
       "decision": "visual",
-      "sha256": "3787c9ce509e68e8ac08a7f726afa9e376e099875e438109ef395d1525a8da47"
+      "sha256": "03f0e1ac34ac636be79fcbe4f5c32ce143362be022940c842a007fb38006a13b"
     },
     "jtk-23#1": {
       "decision": "visual",
@@ -5267,7 +5267,7 @@
     },
     "jtk-24#4": {
       "decision": "visual",
-      "sha256": "fe9229b7d774b6b9931801c5fd4f430f1d714b5a0c7bed87b6213b7855d035df"
+      "sha256": "2441dbae41434d8aaf34675925b2159e864ceb8b8719af5968294bd249f7a6cc"
     },
     "jtk-24#5": {
       "decision": "visual",
@@ -5534,7 +5534,7 @@
     },
     "jtk-35#6": {
       "decision": "visual",
-      "sha256": "58d399884ae772c2fbb271e622ab90d9279566f927e3950a024196a24836eef6"
+      "sha256": "c83a3b22ca99c401a9f2d9c1e40efecaf690d0a6123a3733d57d42b14680b596"
     },
     "jtk-36#1": {
       "decision": "text",
@@ -5557,7 +5557,7 @@
     },
     "jtk-36#5": {
       "decision": "visual",
-      "sha256": "6d8088cfd51ece2d138f0a9d1c623ff03783421e5504fcfbde0f70c8ff2db1c7"
+      "sha256": "81f2da006fca6e06c6378cbea5b464fd9e5c61ae3e98d3367e19fcf9173933dc"
     },
     "jtk-37#1": {
       "decision": "text",
@@ -5566,7 +5566,7 @@
     },
     "jtk-37#2": {
       "decision": "visual",
-      "sha256": "bc05ad5f0f756bb136f0d1fe09a95d4087288abd093d1ba62a9e7c3248fa3c66"
+      "sha256": "479c86786b2f464e73baa61cc5610d409fa694f27d1fc3d0e5204e865e1e2b1c"
     },
     "jtk-37#3": {
       "decision": "text",
@@ -5595,7 +5595,7 @@
     },
     "jtk-38#2": {
       "decision": "visual",
-      "sha256": "2772bccb29d312a5f75c0a63753819e45b58ae75204e2bec1991ed3965d9c564"
+      "sha256": "ae53edfa749d648a14372e1c73f8f93594928ad31c1e012ba63762fa3233b1aa"
     },
     "jtk-38#3": {
       "decision": "text",
@@ -5614,7 +5614,7 @@
     },
     "jtk-39#1": {
       "decision": "visual",
-      "sha256": "02056cd0f05e15d034abf887707ec753a99b259f6bd52b09df4b9a41ec86f24d"
+      "sha256": "5ab72bde057127f4fa41c60a1aaccd25dc45084af08358533f5eb8a12edd9aba"
     },
     "jtk-39#2": {
       "decision": "text",
@@ -5648,7 +5648,7 @@
     },
     "jtk-40#3": {
       "decision": "visual",
-      "sha256": "446b79795563cf3507d7c136f8c82d9ae0e82ad8092d498d8b4da1ad866b4f35"
+      "sha256": "7211952bd8806230de1fafe76d51a945467bf19cb1592bc8ebe49a1580bad1df"
     },
     "jtk-40#4": {
       "decision": "text",
@@ -5736,7 +5736,7 @@
     },
     "jtk-44#1": {
       "decision": "visual",
-      "sha256": "6fb41279b39728fd9f8bbe9955428083770d51c8172d455e96b796223ba3d2ac"
+      "sha256": "2c6337e233b85e9c805c15147f3fe8a1e7e9839a877c6478d81d1f3fe78ed293"
     },
     "jtk-44#2": {
       "decision": "text",
@@ -5760,7 +5760,7 @@
     },
     "jtk-45#1": {
       "decision": "visual",
-      "sha256": "dffe66583ea09c7bf884c203d61f767da95e7112a795585a2a313a16db6bf972"
+      "sha256": "23c64985fec00c357e70fc22b0e0e152aba5c4ccbcbfdd93ba2a14e3e8089743"
     },
     "jtk-45#2": {
       "decision": "text",
@@ -5774,7 +5774,7 @@
     },
     "jtk-45#4": {
       "decision": "visual",
-      "sha256": "471d57100d638cd472ee25d73340351e98ba4eca39e5a3bcc970b5baa6d8f4fd"
+      "sha256": "4798b29f0b2cf14c070f9d433085d8c938cdfc34a2fb474e003e3fe33d489b56"
     },
     "jtk-45#5": {
       "decision": "text",
@@ -5964,7 +5964,7 @@
     },
     "phy-01#2": {
       "decision": "visual",
-      "sha256": "927af34f028de7aaf6629d7e45818384e7d1d934d534dbdfc5e1fb6bd162b142"
+      "sha256": "bf12d9ca0784612075747bed7c16d3ae1f63fcf56c522bbaf766ae90dcd24302"
     },
     "phy-01#3": {
       "decision": "visual",
@@ -5972,11 +5972,11 @@
     },
     "phy-01#4": {
       "decision": "visual",
-      "sha256": "d053d4ccf6cc1670b5c52c2e363042b95bdb3115e90a6f9e25cb68fb77b11f4f"
+      "sha256": "5bcdfb347b4e75a28b8f953ff13c2fd1086dea2a9f5e075ee54183e4af3d0575"
     },
     "phy-01#5": {
       "decision": "visual",
-      "sha256": "d70fbb5c383b74000be5695903f5132c0b0481232d824c128850132b3a4d5b5e"
+      "sha256": "c95d52a1590a68cb5dfb5397d94112f96088ed7dca9c301de174ce97184350ce"
     },
     "phy-01#6": {
       "decision": "visual",
@@ -5984,7 +5984,7 @@
     },
     "phy-02#1": {
       "decision": "visual",
-      "sha256": "e01725b0127c09c7b212857cac2e694319eab33eec4995204f715eb60ed65bd8"
+      "sha256": "2837ed8b3a1969fd85aa8ea6e9e9d8efcb25d1d613a727578b833f8fb89caa18"
     },
     "phy-02#2": {
       "decision": "text",
@@ -5997,7 +5997,7 @@
     },
     "phy-02#4": {
       "decision": "visual",
-      "sha256": "9f439250459c3960441a2ee2b88d1a34857bc58324f420ad89f5d101dc8c1d37"
+      "sha256": "b21c31ce9429e5b7ba8f13f3d0dc9315de3812258206152af08d74544da19a0b"
     },
     "phy-02#5": {
       "decision": "visual",
@@ -6009,7 +6009,7 @@
     },
     "phy-03#1": {
       "decision": "visual",
-      "sha256": "91c476a51410600478fc0869a222f17a3ae2e48ec60554e5eeb3380f10576a9e"
+      "sha256": "02252c39a485a2068dc13f171442cb8257942164388db6892a80684aeb324bff"
     },
     "phy-03#2": {
       "decision": "visual",
@@ -6021,11 +6021,11 @@
     },
     "phy-03#4": {
       "decision": "visual",
-      "sha256": "88b3557ad86c4e615413f63f0f074353859f487cebf895bf08d4ada5767d365e"
+      "sha256": "8daedd1cc3326832455c27ca5dcf7f98962b3697946205d3d1dfd8087feb8fff"
     },
     "phy-03#5": {
       "decision": "visual",
-      "sha256": "2dbf70a312f614db9bc9e3ab6636bfe8bb3cc71caaa1d4775743be72be55e55b"
+      "sha256": "a354713b3efa1b88ad3dc7fb62292249ea82d7a5dec9610bbfb7d1f0ec59af71"
     },
     "phy-03#6": {
       "decision": "text",
@@ -6034,7 +6034,7 @@
     },
     "phy-04#1": {
       "decision": "visual",
-      "sha256": "b28b65a4add94fff210ae80f2fba4999e42d819b6643e384e8d43fa5e874e94a"
+      "sha256": "c2ecfb543991110088f730231e4bd06050d82d5766c0090dd27de7802dd67a83"
     },
     "phy-04#2": {
       "decision": "visual",
@@ -6063,7 +6063,7 @@
     },
     "phy-05#2": {
       "decision": "visual",
-      "sha256": "1dadfc4a0e6d8ead90d96bdf5b4b06309997fe6211fab6daae59755af1bf7981"
+      "sha256": "71c604978dc7c0e02b69267b3ec54c1434af80a5ef4a0dbacb9fb0502745203e"
     },
     "phy-05#3": {
       "decision": "text",
@@ -6072,11 +6072,11 @@
     },
     "phy-05#4": {
       "decision": "visual",
-      "sha256": "2017bd9feb3ba4a736e8bb388772951b9728ab38c6d243165b6aaafa7d2204d6"
+      "sha256": "602a271d69e7a2e66755086928d20496ee6885744272eb06a8ff8450f57117d4"
     },
     "phy-05#5": {
       "decision": "visual",
-      "sha256": "029ef5ec210d5ceb1e654ea40c8562f94c07adf07b58e06fbf2d4232bec58c50"
+      "sha256": "ba4c841677775879858361bb659431326613693c6b2f5a3e2884f4c41aa23879"
     },
     "phy-05#6": {
       "decision": "text",
@@ -6085,7 +6085,7 @@
     },
     "phy-06#1": {
       "decision": "visual",
-      "sha256": "a87d1249b953c8f98405c2b1d2e03133fe68f3f4b49a6d0bfe054b69fb4c0fb8"
+      "sha256": "03e89fede83dcf91dd791add53e5afde715943a60fd486f74a8271cd35ffe2be"
     },
     "phy-06#2": {
       "decision": "visual",
@@ -6101,7 +6101,7 @@
     },
     "phy-06#5": {
       "decision": "visual",
-      "sha256": "30d39fb4d33920211428c241752481dc22bf0ac3b96d00fbb8bac85c5f63e61c"
+      "sha256": "b085723c5c5465b70c8d1b4d92e2d2254eb1a5ed2a9dd10da44b4f810b7f44ec"
     },
     "phy-06#6": {
       "decision": "visual",
@@ -6118,11 +6118,11 @@
     },
     "phy-07#3": {
       "decision": "visual",
-      "sha256": "0547d9e6c7187baa5f684fe99ba4c5779a49ff1c884fb74a79dfd06265b24764"
+      "sha256": "2a3b4621b2106ab9c73b34d2eb609842a08863e7217f41e2d6fc88c3fbd42f42"
     },
     "phy-07#4": {
       "decision": "visual",
-      "sha256": "8373382ccfe0b191575132bb69e019eba69e2a3245e0d9fdf983bcb37cd97e97"
+      "sha256": "4227d142bfb72004a1251c3fcae87c4e1d81b4b721f10110665d2716f4f868d7"
     },
     "phy-07#5": {
       "decision": "visual",
@@ -6134,11 +6134,11 @@
     },
     "phy-08#1": {
       "decision": "visual",
-      "sha256": "4eee9baec4ff91c586fa07833b9d169bea5dbfbe72e59ecd32a48f2e0157f4e9"
+      "sha256": "bf0b57c592884c1766b0ff70b3ae8cf7a209447e9edbe1cb26be41d21ad536cd"
     },
     "phy-08#2": {
       "decision": "visual",
-      "sha256": "423a0ee1567285c7f3a7f4e28d3eb0d6c385bb358a0b96cf146b2c8f624c3940"
+      "sha256": "ff7b48e936ea4073471e64dc8e13334d38ab2ff4bc2a56fcaf9f27979dbbea80"
     },
     "phy-08#3": {
       "decision": "visual",
@@ -6150,7 +6150,7 @@
     },
     "phy-08#5": {
       "decision": "visual",
-      "sha256": "f095a2f3dcc621140e275fba4101536f410b29f9f2784bf26bb48362fc76d281"
+      "sha256": "f3648d45cefe5d71a83b23313b62b3fa655b06630dcd17e4efd81b47909907fc"
     },
     "phy-08#6": {
       "decision": "text",
@@ -6168,7 +6168,7 @@
     },
     "phy-09#3": {
       "decision": "visual",
-      "sha256": "e1ecbf1608e3fd636d4e59bdfccbede30ea5a6275d5b145fc993c3a7c617ff4a"
+      "sha256": "22c627e87bc558fd95b0a8db7f570ac66f8c23469f56ca1ed7469e33b9b99f40"
     },
     "phy-09#4": {
       "decision": "visual",
@@ -6181,7 +6181,7 @@
     },
     "phy-09#6": {
       "decision": "visual",
-      "sha256": "fba3eb15256b6e3a4c8c367198b86bf5980168eed58fa4c551170419bf9f255d"
+      "sha256": "e70315445a240d6f2e18db8c4b5fadddc554b6ddc1f44d0ce11a013827739940"
     },
     "phy-10#1": {
       "decision": "visual",
@@ -6219,7 +6219,7 @@
     },
     "phy-11#3": {
       "decision": "visual",
-      "sha256": "26deb3899bb53b31c6eb8940377be78ff7bdf707dc9eb564483753dc463844ff"
+      "sha256": "1f03dae9d89d32979b43f25048062c709b5926fe32d32124ac87f0c4b44e55d9"
     },
     "phy-11#4": {
       "decision": "visual",
@@ -6255,7 +6255,7 @@
     },
     "phy-12#5": {
       "decision": "visual",
-      "sha256": "c6a42bec3b0c9e4fdeb35b43edc6bf2f59f9206a30f20ffaf6b5032ef0a82f42"
+      "sha256": "73d64add3e3275d36c2302c371a81f110eb6ee69c32c5c674a0d38ffc10c13fe"
     },
     "phy-12#6": {
       "decision": "text",
@@ -6268,11 +6268,11 @@
     },
     "phy-13#2": {
       "decision": "visual",
-      "sha256": "cdc236912ce5194363e811cccc7bf1dbf1d9dd5f6ff96dbb0b07278c621b7a5d"
+      "sha256": "af3eb2df1a562a9cfa7f098b6ce263a41c359a8012b1a74f2c99d98ec3c8e4e0"
     },
     "phy-13#3": {
       "decision": "visual",
-      "sha256": "cc07d93d2d531fafa86fb1f6d3cb65575692e4d3fc91869ba3e8edbbfe1f437b"
+      "sha256": "56dfc2356f2173f437c30fad3bde7c4f5671075b5ef1ac513db91455b4addfb0"
     },
     "phy-13#4": {
       "decision": "visual",
@@ -6293,7 +6293,7 @@
     },
     "phy-14#2": {
       "decision": "visual",
-      "sha256": "83b1486e5c9e35cc960b0b6e79d116d40d26faa1c308ca03ee126fbfd273cc0c"
+      "sha256": "7e7429c327896d575285b2de49191c7c9a12ad6c2ffcb0d76a3f6a1b63fd131d"
     },
     "phy-14#3": {
       "decision": "visual",
@@ -6305,11 +6305,11 @@
     },
     "phy-14#5": {
       "decision": "visual",
-      "sha256": "3009682a7f13aa87a170ec015d6a77fdf0330ae931f4d4d3e844233934263eae"
+      "sha256": "60d31e11dea40af957966a96916de3d2556c965ecbb57b465f6716fbb18f80ae"
     },
     "phy-14#6": {
       "decision": "visual",
-      "sha256": "1aa3acd52eb3e89361032e66ecd7d659277852e370d0a6215bea7135a5aa1f31"
+      "sha256": "109f6ebd3ee0cd4a19c268475a252580358bab306cd898d26a43f28d5623b4e7"
     },
     "phy-15#1": {
       "decision": "visual",
@@ -6339,7 +6339,7 @@
     },
     "phy-16#1": {
       "decision": "visual",
-      "sha256": "9064d34843b259a00a1244994a067717c7d62d1bb7ef56c8323e50afa2f5384b"
+      "sha256": "0fe6e8cbeb7a253bc9f7fdc0a79f0ae4a1e72b808d62b069032b8daa156acc15"
     },
     "phy-16#2": {
       "decision": "text",
@@ -6348,7 +6348,7 @@
     },
     "phy-16#3": {
       "decision": "visual",
-      "sha256": "b8700f68d742c24eff819af217c9b3dd5b393e884bd71e7d3348423543266519"
+      "sha256": "e8b05239cf179aed3d5e5ee688fc1dbd817dcfdec82c22c1aac61e42e1e61d94"
     },
     "phy-16#4": {
       "decision": "visual",
@@ -6365,7 +6365,7 @@
     },
     "phy-17#1": {
       "decision": "visual",
-      "sha256": "356112f91143bc866e14d789f609fd4c3ba151b6a5854fd75e5133ff49a3a6d6"
+      "sha256": "f661e7ac11b950d07da75ed33a058d120cba708af2b531f93c9609c64740461f"
     },
     "phy-17#2": {
       "decision": "text",
@@ -6378,23 +6378,23 @@
     },
     "phy-17#4": {
       "decision": "visual",
-      "sha256": "1dc7f1c1b29637feee39f5b3e00a45889b092a2cda2c96d06658e61b4babce7d"
+      "sha256": "1101e84e4afd41b9051ab9d9da1e5c19500d8e34309ade6f17e9a09e6b625de5"
     },
     "phy-17#5": {
       "decision": "visual",
-      "sha256": "726608acda0ce20863735ab9f065afd877e01c9e38a0d5db08670f0b22711403"
+      "sha256": "2d1b4c6cdf420da3364ae2c0b3cf162a27f2730d5275cf060f43a9652e33cdf2"
     },
     "phy-17#6": {
       "decision": "visual",
-      "sha256": "e1b8ed644f00ba2770b94e94145140954f69d3c1b0367cf498f1d2bf0cc0bebe"
+      "sha256": "a7f2ca55aac4f9f51bd8949ca9feb4be1c711ec3700548dba47d8ce017c27928"
     },
     "phy-18#1": {
       "decision": "visual",
-      "sha256": "9119c53e2181fc579af6afd372593e22bae8e5de036d8f233ba324b5e4956605"
+      "sha256": "464ed63f7ba0eadc8fbd8ddfff084d5def9bce3b12258d0a64d18a6cb0e52d22"
     },
     "phy-18#2": {
       "decision": "visual",
-      "sha256": "5990e86f68f88b418c627ed8eb591b7e73357b34f6c70b9581c54b11ad18d413"
+      "sha256": "b9332a3666a6758688af2c7ab40f4bb38d1e0fb724eb489b7d5b43c35f4ccc63"
     },
     "phy-18#3": {
       "decision": "text",
@@ -6403,7 +6403,7 @@
     },
     "phy-18#4": {
       "decision": "visual",
-      "sha256": "04a61abf8706cc79383fae0c7abbe89b5d2e65d324772841bd4be0087c7fd40a"
+      "sha256": "95a39d767cbb90e235a35d5ed3e9e24cf1b459b795e69458492f1482a129e665"
     },
     "phy-18#5": {
       "decision": "text",
@@ -6417,11 +6417,11 @@
     },
     "phy-19#1": {
       "decision": "visual",
-      "sha256": "7b675ed171c8b331d63ed7d4c57b90fdfc23dfcd95559eeb57c6bbcbda5780c7"
+      "sha256": "684d76959df7a10d58563ca1a583e404566fa7c7e5799713122b010105640c5c"
     },
     "phy-19#2": {
       "decision": "visual",
-      "sha256": "d12c5a745cc554356c0709f2197a9e32d593e59384c4fc4765710bd0057ace6a"
+      "sha256": "fb8c08c75df633f3aaf6a9191cbed13bcc745a0e1445f27b2724936bfa25eafd"
     },
     "phy-19#3": {
       "decision": "text",
@@ -6430,11 +6430,11 @@
     },
     "phy-19#4": {
       "decision": "visual",
-      "sha256": "5d702f3d809201238ed736cb48d099ff59e8b3a814367c56cc34881f8b15f98f"
+      "sha256": "d4ff6b1ca143e43dee187f73d3b4998feb07cef3c3fa00e87adbdb62d0b052df"
     },
     "phy-19#5": {
       "decision": "visual",
-      "sha256": "d4e5c42c17c135bd5e962ede46997a4938649251152aeaa1f250bc5d4d4318e9"
+      "sha256": "002a83e63a7f0e9b7f8e709524c8303a1faca42f1dd93eb34b28aef897aa48c3"
     },
     "phy-19#6": {
       "decision": "visual",
@@ -6442,7 +6442,7 @@
     },
     "phy-20#1": {
       "decision": "visual",
-      "sha256": "a94f82ff3674866bc1ac3a9238862402cb5931cb93159ca00783df1d628f9bc7"
+      "sha256": "4af1ce12907c920aae36a8fbeac7bceffd04e51eb0294dc5a3cb3af0500ce37c"
     },
     "phy-20#2": {
       "decision": "text",
@@ -6455,7 +6455,7 @@
     },
     "phy-20#4": {
       "decision": "visual",
-      "sha256": "d9d6eb6dfecc876499340eb989c19054a7a3bad995acaffe9417d8675269c82d"
+      "sha256": "43f8c7d69a7fb112030f9b1a0e57f4216c7b50d9306f469bb41dce49d95b7c76"
     },
     "phy-20#5": {
       "decision": "visual",
@@ -6468,7 +6468,7 @@
     },
     "phy-21#1": {
       "decision": "visual",
-      "sha256": "248a3f858beedbe9b5c245dd372660ee3a4d3f001b5e64507f20b7574c6260b3"
+      "sha256": "74330af676d59727d283f97ce0cf524f9cd6774b71d0c6cf52894413c2273c7f"
     },
     "phy-21#2": {
       "decision": "visual",
@@ -6480,7 +6480,7 @@
     },
     "phy-21#4": {
       "decision": "visual",
-      "sha256": "12b167c286ded51b3a3645d1befae39871bbf5b84c5000fd32729b8514ca11d6"
+      "sha256": "53685aa4f680f30e9c17c6952b9dbb6e49d04cd22897724a7ce60dec5341be9c"
     },
     "phy-21#5": {
       "decision": "text",
@@ -6494,7 +6494,7 @@
     },
     "phy-22#1": {
       "decision": "visual",
-      "sha256": "57596d4b159aee04eabcdf1ae2ab43eec997b9933a2e1bfd44f81653baf4e55d"
+      "sha256": "fc7dd2c99513e816af11c642874e5f75b1a73eb9f72cd6de9e720789e1433591"
     },
     "phy-22#2": {
       "decision": "visual",
@@ -6527,7 +6527,7 @@
     },
     "phy-23#2": {
       "decision": "visual",
-      "sha256": "dc15383d85485ad7544061aaf641736d05a0d2e14560b4e77dccac1a54b9f297"
+      "sha256": "0cb1357d200ae53c6b5037175d7f3e8b733ee6e3cc28fece31249e6691a8ea73"
     },
     "phy-23#3": {
       "decision": "visual",
@@ -6540,7 +6540,7 @@
     },
     "phy-23#5": {
       "decision": "visual",
-      "sha256": "2e67c508f6fd7dbde0193fc38701eb27ecc8b384c60b7c720359d71a8337681d"
+      "sha256": "5a8307f7b6957cc457f68150c6751151982790f60dc6075a419f3ca9660856c2"
     },
     "phy-23#6": {
       "decision": "text",
@@ -6566,11 +6566,11 @@
     },
     "phy-24#5": {
       "decision": "visual",
-      "sha256": "88096e64fee18343f313e30d95ca3c98481a76dcd023770c28b00542016021d1"
+      "sha256": "137fd46ea6226502e9c4eec4707ea6bbbfdedfb0408406f94abee8f19d33a753"
     },
     "phy-24#6": {
       "decision": "visual",
-      "sha256": "05ce628c98aed9c97357117406f8b6258023a383c6cb948dc425e03b0e294a9e"
+      "sha256": "57e5c06429919bbf957996ba540d7e790785b469ec1fbdf5010e8cf845fed56e"
     },
     "phy-25#1": {
       "decision": "visual",
@@ -6578,11 +6578,11 @@
     },
     "phy-25#2": {
       "decision": "visual",
-      "sha256": "0620aafe8e6d3647d4e5396ee5f0988c4fa5c20ba8d6076b340e5a8af9105b83"
+      "sha256": "62120bf8fc2ec83f5f0e41129df668b7b4cea2e95549a6a554d73d453d8023b2"
     },
     "phy-25#3": {
       "decision": "visual",
-      "sha256": "ccbed7a39166e64a93ab762aa5b73391da185de0f7124ca6d8b86d55aaca7e1a"
+      "sha256": "1733a4dc6fd9612e469d5345c1bb28520074b3191034e4a6d8b655c3987be57a"
     },
     "phy-25#4": {
       "decision": "visual",
@@ -6613,7 +6613,7 @@
     },
     "phy-26#4": {
       "decision": "visual",
-      "sha256": "370a967353b6f4e1f250d740b9f7aa82e54dedf701a3fd91e2d9b8ca78fe4feb"
+      "sha256": "a7766677987de00296c94cc0c4a61da6eba379a41d62d334928e12c533900711"
     },
     "phy-26#5": {
       "decision": "text",
@@ -6622,7 +6622,7 @@
     },
     "phy-26#6": {
       "decision": "visual",
-      "sha256": "aba462c6bc222f2274f19e20a52796a524f8fd8cff9ca478b9bdf4c16d00a75a"
+      "sha256": "e9a3e6f3f65d602e18b130eb9364d7edf16136f423f943886f56a6ad1dabc905"
     },
     "phy-27#1": {
       "decision": "visual",
@@ -6643,11 +6643,11 @@
     },
     "phy-27#5": {
       "decision": "visual",
-      "sha256": "4fe574fa08412f8306f88aeaf02c42941d7dc835b8a12cd04e7fbef1b4182d8b"
+      "sha256": "e6a5ee34b2cccaa34d07ca24b9eb43310eb018d68d005f0994e53860a80cde18"
     },
     "phy-27#6": {
       "decision": "visual",
-      "sha256": "dcb9ff2fae5ef29885a612cb8d928ee387428ddfad7d71c6ad740c9b7b7e0242"
+      "sha256": "6a8028aeb81107c4983e85b9764aa00fee76db18465b5f81a5ed7c507773229d"
     },
     "phy-28#1": {
       "decision": "visual",
@@ -6660,7 +6660,7 @@
     },
     "phy-28#3": {
       "decision": "visual",
-      "sha256": "f67871541388b237d7f56bd2d05782d20b62b72080d20a07975d7c609da1a492"
+      "sha256": "29917d91d44eaf8202ce889c6ac8c6e92627695e0343922d70b80ddda347d90f"
     },
     "phy-28#4": {
       "decision": "visual",
@@ -6673,7 +6673,7 @@
     },
     "phy-28#6": {
       "decision": "visual",
-      "sha256": "fbd170e174b8431b87db4737b482fdffa82cb9c16c9b61b20cc152f9e71cc470"
+      "sha256": "40313ea7f62f0c62c075f8ad8f41557c3e40a0916eb04eadfdb90b6cb2521d61"
     },
     "phy-29#1": {
       "decision": "visual",
@@ -6686,11 +6686,11 @@
     },
     "phy-29#3": {
       "decision": "visual",
-      "sha256": "885d38bded0aad355d2408b4f5b1e8635dbd8b02153491581c6511c2ae3f3dda"
+      "sha256": "8e6871129ae6c6add186b7888cacb796ef78af552d5ab61d619451ab3c5b94fe"
     },
     "phy-29#4": {
       "decision": "visual",
-      "sha256": "72112cc8ef8849aa3eb43be5c67be0965aa7133dd4e2500c21b973128912488f"
+      "sha256": "2e251b35d35904c2518ced56227bd46c729fa9aa3dfe922fa4cb6eeccaf2d308"
     },
     "phy-29#5": {
       "decision": "text",
@@ -6704,7 +6704,7 @@
     },
     "phy-30#1": {
       "decision": "visual",
-      "sha256": "3afe0236fcff740e06cd3fd37e1ad360d28d440cd464897cedff74a3b24089c7"
+      "sha256": "ee975285e91c5902e78ef9e7bfaf6aebd175c49e7a8e2905cc49674e56f75c4c"
     },
     "phy-30#2": {
       "decision": "text",
@@ -6713,7 +6713,7 @@
     },
     "phy-30#3": {
       "decision": "visual",
-      "sha256": "be8f202047ae5c0b7164db5d29d3af15c19207dd091cfeb8a36dcc18e283be12"
+      "sha256": "98cd7de712cfddc4a85817288a930e5bb8eecbc90ea8543cbb7728346d85d8c7"
     },
     "phy-30#4": {
       "decision": "text",
@@ -6744,11 +6744,11 @@
     },
     "phy-31#4": {
       "decision": "visual",
-      "sha256": "31b9ecc3fc87b15fc662b8e3de20aeb0da386e51ed8eb1329132c797df9db962"
+      "sha256": "8f473334f87bd4d359c5e536453088fb17cbe33840fcd86e32f39161d726f628"
     },
     "phy-31#5": {
       "decision": "visual",
-      "sha256": "37f240be8fead497277122db4db03ca41de8ec1596bcef295a4002d2f52f12d3"
+      "sha256": "4d461d3224982016e13ac2f85ea3a27c082ae8e41ba87a0e05659e7c3400cd59"
     },
     "phy-31#6": {
       "decision": "text",
@@ -6757,11 +6757,11 @@
     },
     "phy-32#1": {
       "decision": "visual",
-      "sha256": "6472768dd86e9e777c10364de0a27c729df4751f2e32689951148767e40ea1d7"
+      "sha256": "bde9f1898c74454fdef4cce0675fe40a11fb50b1711c57e6939f85371b98a856"
     },
     "phy-32#2": {
       "decision": "visual",
-      "sha256": "12d1ee163b89b05cba74795a25ec36fc81fa51dc66b2367b63af4dd0d037cc66"
+      "sha256": "f09f7dcd40e9bc11d04eda93fabe8c1b384c64162a0936954ef211cde431d675"
     },
     "phy-32#3": {
       "decision": "text",
@@ -6770,7 +6770,7 @@
     },
     "phy-32#4": {
       "decision": "visual",
-      "sha256": "869c78700b6a406de4be38037c72fd0e0ad7a1a9ed781a2f7c2e479b24afba6d"
+      "sha256": "ec5836fffee064ffc31f05a6c390f761b3cdaeed69f27baea572a82693af0863"
     },
     "phy-32#5": {
       "decision": "text",
@@ -7291,7 +7291,7 @@
     },
     "sc2-12#4": {
       "decision": "visual",
-      "sha256": "2fd4c0007a09b644547324d9c6b87964e87d1022e96e8bb61ee7f4e1af21d60a"
+      "sha256": "c46d2f305623f2d920b303a5050e4e2a804fa04fe53dac27e50944e2a88edcb0"
     },
     "sc2-12#5": {
       "decision": "visual",
@@ -7559,7 +7559,7 @@
     },
     "sc3-09#1": {
       "decision": "visual",
-      "sha256": "b6ea87b2a23a36f25e5bda47d8558d2edab0b561a39c9c672e18af18bd399186"
+      "sha256": "0d1f4f25b7cf203644d34e8b07fce0a5f976e4e0e61b0af89dad5ec4c32d3d3d"
     },
     "sc3-09#2": {
       "decision": "visual",
@@ -7639,7 +7639,7 @@
     },
     "sc3-12#3": {
       "decision": "visual",
-      "sha256": "ec75f91972cee216a605e752187c6e05a9d015538fa15b25173dd9a850771f30"
+      "sha256": "2742f61b7369ee1b79097110dee4e6703f732cbc59e90b6f82f962f21aad5e17"
     },
     "sc3-12#4": {
       "decision": "visual",
@@ -7687,7 +7687,7 @@
     },
     "sc3-14#4": {
       "decision": "visual",
-      "sha256": "1e78ce7536cae074d2c6e8354df3578ace0f08331735ec7725f8c6f76df06893"
+      "sha256": "a7683713d737c5924cfc8e704ff83342e5b3f6d14effa44c2b7054c81c3d3c10"
     },
     "sc3-14#5": {
       "decision": "visual",
@@ -7695,7 +7695,7 @@
     },
     "sc3-14#6": {
       "decision": "visual",
-      "sha256": "af1edfd075cbb7f2d042482241198939f635d1e165063da424c260a3c10bda9a"
+      "sha256": "9eae6f2741d53dfe5e4ed6e2f5cdf8aed27ad54aaa7d91c4f750ed826d618b82"
     },
     "sc3-15#1": {
       "decision": "visual",
@@ -7754,7 +7754,7 @@
       "sha256": "5ed4e05b1eaa804a2ed32c305c71569aa1d373bfae24b93a037516565cf21051"
     },
     "chm-01-q21": {
-      "sha256": "1747086f6a7dd628dd38894191ce3d9b436b795cf5581146b0ddef40bc693d3c"
+      "sha256": "9c693a1f25e9705e87853b5726e92e2493e7e481a0864b45fce6d1c3bdafca05"
     },
     "chm-02-q09": {
       "sha256": "3187fd2f7f764ff2e3fe7e272f3e2dbe96e530a485423ac2b9c39969c6973d9e"
@@ -7763,16 +7763,16 @@
       "sha256": "976536eea1d2f60030a72b74a91cfd12f9da2b1faa2db4d705716ec6d83aed26"
     },
     "chm-02-q20": {
-      "sha256": "b2364b6d61ac32209ec04065843af2cd2f2dab30bc71e309db3fe1ca4a2e8556"
+      "sha256": "2c12f4a9552cf64c24b5826a2cf7565d92828d87346d287c885ad5193211d2dd"
     },
     "chm-03-q12": {
-      "sha256": "f712b1c7559d5a8f4af9883e54d5f7aef6e9959f43ea2567cb3cd959246167e1"
+      "sha256": "bad308b29e35dbf7f74ca37eb0846275c0b8221c3ef4c4871a011db5c7517fdf"
     },
     "chm-03-q19": {
       "sha256": "4c0739e9a092c0d5032226f05117ed51b5fd2ec82210f6e53a4dfc6d221b207d"
     },
     "chm-03-q20": {
-      "sha256": "39141c439720971021f3e77b99a63c6513d0790653844b3a86e44b828334f474"
+      "sha256": "13edcdf0f6195c7ff7ca0422436f536cb4982f3379226fba0a2706701a22e7c3"
     },
     "chm-04-q09": {
       "sha256": "6fba0279920301f313e039058c5f9bd44db4f998e1c8fd7e2f754a43af55ddfc"
@@ -7829,7 +7829,7 @@
       "sha256": "b5f27e29c90a76616be166049ed31399bd15c7ce491065ff191e597d7ad49fc8"
     },
     "chm-10-q19": {
-      "sha256": "71841b40c0a9d170573c1f5b77d4a0dedf59b960629ecc0fa963b688bc7f7b2c"
+      "sha256": "68df3c9325887abf5ea5c1be0011866d3c01f5f5429257dae3e7170b6c19811e"
     },
     "chm-10-q20": {
       "sha256": "5696ef96c09aa6d068153b3abcb9d562f5a03b736a00b07a163a5762201334ed"
@@ -7838,10 +7838,10 @@
       "sha256": "559ed776de9e26ac668f8ac756abd90369d728c4c198f818aa9672827f3a9d0f"
     },
     "chm-11-q09": {
-      "sha256": "a7027a1789d1e2cc839c690c78de98de8b5a4e62c87c48d08bd1a36bc66da9e5"
+      "sha256": "1261c2cba1d1f693355cbf837b894cd7fde6f433fd8cce386471b9f84f14160c"
     },
     "chm-11-q19": {
-      "sha256": "b7eef815e6fa416aca94fc81084c1e8cba1d993d571bd23cbf958b84e88ab005"
+      "sha256": "cd2ac3e26f9f3dfd95672de794b9de1e1fdf49e753b085e96bd6cacadfc47ee0"
     },
     "chm-11-q20": {
       "sha256": "6a3284260c0d94d22e5326b4854cd8619353df3b9b355693c853de51f4d18b21"
@@ -7865,19 +7865,19 @@
       "sha256": "a07644d4242baa83c45fc500c269d1b84d1fa9d396da0c9f8c7b131a2fb9a743"
     },
     "chm-14-q05": {
-      "sha256": "c55586bcb5cc457d38b131c3dbc5d04fc01724379f667c8fc93d874fafe1f1c2"
+      "sha256": "6bc1e93369529928cfacd013eb34cb33d97551d1922f13fc1b59c7f981787ca1"
     },
     "chm-14-q19": {
-      "sha256": "f16d900f95c993a2e9b950dec0f1a568a5160b54310d1f04b5753ef9b5d248de"
+      "sha256": "8e2de915dc3d1d72a68c9f48a13cf1b16349e2c8a32f2fe9487d35bdbe6fe3eb"
     },
     "chm-14-q20": {
       "sha256": "40c37d2c93363646462c4f365a3da51239a04d5d2412bce6d1c39390c9a5f5b8"
     },
     "chm-15-q10": {
-      "sha256": "9961efc7185a9cc00d830f2305bec100b281a1b71756f4883e3063f2e12fc4ed"
+      "sha256": "078f3985a00d1f81ba405794242a125ee9b241cc6e2516d3e1df07dacd1fb9a5"
     },
     "chm-15-q19": {
-      "sha256": "7986a8ecdf4501eecfa980ef58c55ed35013e22b2598039f40f79f831333d102"
+      "sha256": "adb33080596e8bb791681d9d3badaf762744286c27aa619e6fb9f96749ff0af9"
     },
     "chm-15-q20": {
       "sha256": "f62eec9bc4c83264b3cfc29d1306ff2b73520dd4a35bf9747c1804d37b057393"
@@ -7895,25 +7895,25 @@
       "sha256": "a4b6e17babe4c0747f31a8617505b73ab9e209c330e01213f2e2be8a7e1e1f1a"
     },
     "chm-17-q09": {
-      "sha256": "bcc6d232464dc33a900ae3163f726f506547f05861f528bb0b5bf01210dd9709"
+      "sha256": "eeb2b5088189761998e935b7e7dbdc4b19a4554cbcddf4bc56e06247f8f5260b"
     },
     "chm-17-q19": {
-      "sha256": "d2b8da1c0b1fbcdfe82423ecca7a87dbb4e7e597db995ff71a327e8928332ac0"
+      "sha256": "a4c743814bd7f28d17270b4ea2695399a9e79ee6c0a4578f4d6aae9c77f18200"
     },
     "chm-17-q20": {
-      "sha256": "1937584771dc337b69ee7510c0d6fc6bfe2302297c610ed22612d39f2ee83b25"
+      "sha256": "2633c08877ad5622e560b2ef38bef4d6592fc1653d5662c191dc62c0388fc92f"
     },
     "chm-18-q10": {
-      "sha256": "3d6866ad5cdb37be287c22292484ece9f774b24de27aa3de7fe1e2fe5cb068e7"
+      "sha256": "2eb43104089138299ef703421e63d4733089572ad09c4f8216944ddd5f77109f"
     },
     "chm-18-q19": {
-      "sha256": "2ae472a4f1662f49a487d71f6b5e660bc9210d83c40decfa78e0baeca1fe7730"
+      "sha256": "1ab3d39639581895b60e76aaca8170d12086d950f13c8d69eb6d995523007af5"
     },
     "chm-18-q20": {
       "sha256": "fbeb9dd8ac26311eda9f7d126c885bf1209b33dce4a029d9853f9acd6de35814"
     },
     "chm-19-q11": {
-      "sha256": "105e5c92a5e6aa02b668d49b6adeb7861435086d623afd5618ebd13281afcf1a"
+      "sha256": "2a59985e1b5774d5c0c7b0a0373d5161060be5d790deb8874b46ae63c0d30d16"
     },
     "chm-19-q19": {
       "sha256": "3493210f4398649536c18e7a2759e8642c5d616d6bd56d1274f0673ae8a7404f"
@@ -7940,28 +7940,28 @@
       "sha256": "43c21d18db6274d6183297cbd8306951d8760f85db17f53d691dc71ea64bb801"
     },
     "chm-22-q11": {
-      "sha256": "d2f207267fe18f57d6617995a9f5b6733ce8f0ee51aba2e7d73da53739277329"
+      "sha256": "fe24c6e0c226ea3cc84a9d1b3899adf8bcc5a5e6aff46ef985893cb2ab270b01"
     },
     "chm-22-q19": {
-      "sha256": "4fcf6cad8aee897ab67343bd615ffa4ca3ce85a4d45ffeed418a6d38ea8ec96d"
+      "sha256": "352925241256196ded9e887fb370dd9d3701739b26303fb6ac61f69f45320d6d"
     },
     "chm-22-q20": {
-      "sha256": "4999556195ce5a2857a848095e930a92e840f16991b920d8fd7e72a6d6c11380"
+      "sha256": "0840c0d4b9d75d1033912ce190a25cc87d0f14aa73d5009730b566e73d78bba0"
     },
     "chm-23-q10": {
-      "sha256": "f38f78288d8e7e358ed605c12a4952ebffb41eb9821e521c5d45356a548d750c"
+      "sha256": "f637a312907fa8428f7493dfccaa42a9c5e20f021e7e34a7afce6e320c8cc332"
     },
     "chm-23-q19": {
-      "sha256": "8f15c5b1b2ae52b0ff975a38abd52dcb9445d0ca865464bbad2520b1ce460b04"
+      "sha256": "e0273622d68b8b0cbd9442583d864998d60c9624bf3afd9c0aa7b45f2b2fa58b"
     },
     "chm-23-q20": {
-      "sha256": "8a0f8bb404dcc9b5e9373a99cf282744a3cd33f090c203a98d154d5b1c4ef445"
+      "sha256": "59739a670482a76fa25eeff8e2c17cc33e4269e46f395f250d50819da75e1cad"
     },
     "chm-24-q19": {
-      "sha256": "7849e66cee430a22d1d6d5d1fc7a067449be8b24a411c929e232bd6d4e3331aa"
+      "sha256": "cea8deaac5816ea1a4d1714c55a84afa2a204fbddd3f821173afbbccd4599169"
     },
     "chm-24-q20": {
-      "sha256": "077d833d3a4d6c1aaf71817d19d70e10811292cc8d616c236bdf20ebdc113b92"
+      "sha256": "c8b94a34da85c1a771eb5916d43fb0c8cc20b732a14f62426e7bebab6c756d48"
     },
     "chm-24-q21": {
       "sha256": "9068c0829c84ff66876bc1e8813f14b3f3e697b9e20beaecec5bc6ef6dd58220"
@@ -8039,7 +8039,7 @@
       "sha256": "ea32741a8067bc6423b3c7056bf9b999a7a98d542308f678279fef9961927977"
     },
     "chm-32-q21": {
-      "sha256": "229eacab1177e1c0469793a207428cd78f09c1e5cc42ec36f10f0f10a4345527"
+      "sha256": "3f5e721b36ebf3eb507de64eab29bf46a0f4e01af513ff9c481dc5b8bdb56246"
     },
     "civ-01-q37": {
       "sha256": "75aaccea5ee2565cd6e5fa43e80a34d52ea3a5aaa23641c29ed805829467364a"
@@ -8804,10 +8804,10 @@
       "sha256": "b5416af9bfd6ef2ab6cdf6500daccb7a2adadddc45157dbd5798cc5f24c0305f"
     },
     "civ-08-q46": {
-      "sha256": "dd7e2263fdf1a2cb3a3648f33d801475cb5929784ab1046855fa15caa967551d"
+      "sha256": "47277091e8295c7f6dc934aff4ce264c4edd692e8020f9dbea08b5c68ae5a095"
     },
     "civ-08-q47": {
-      "sha256": "1c9c4e426de89cf1347465586efdc1dd40775b97ee27be4286d9c737366dc7fe"
+      "sha256": "84127c14828ea1b64179e168af99a4a1c502569238fcca4f3a871a0a3fa678d9"
     },
     "civ-08-q48": {
       "sha256": "4547d03a12764725ebf80e28d96bc6d135efaf801514f98af9d2dd42f8cc1e35"
@@ -8843,7 +8843,7 @@
       "sha256": "6efe13e32cc638f2b8c76f0bc4d58ebe9738d60daad8188c458236faffada9e4"
     },
     "civ-08-q59": {
-      "sha256": "77592715e4f691f6570942ab4cacadfc3e405862d501a82653729af23f0822ec"
+      "sha256": "ef13bf56fb8298829e2e060bdfe07f3af3e34c4ea635f553fc2b3e72f6fc8da4"
     },
     "civ-08-q60": {
       "sha256": "24e78b4509ae979b03790d756312cade375e3672427f694f8ed848a20abd29f9"
@@ -9848,7 +9848,7 @@
       "sha256": "e0d6e83cb2c286d1117c50c1163a8b25fe7fd117b60a8bbe355329721e16c7e4"
     },
     "geo-01-q51": {
-      "sha256": "507ce5e1bfc3efea5d4de37fc0f8546afb7d43973ffb9ee1ffd9eb5b76715a22"
+      "sha256": "c742b6463e44a23655c5c580e329ef583d4d7c78e846af76cfff32e22b5b9e94"
     },
     "geo-01-q52": {
       "sha256": "2f7dbf3b0720cf2679e97bc1bb01498d9e2409b545befb44ce2b8465d0f4d74b"
@@ -9869,7 +9869,7 @@
       "sha256": "be49b8ccc9cfcc3e9d775e62d5a1c6e2399b64df83f2da5a54bfc4e367c47e21"
     },
     "geo-01-q58": {
-      "sha256": "256ecb102da95f115a2da785836baa5c4876979b486e68a2cb56a9c5ff94ad64"
+      "sha256": "981d93efbad845994d47cee0f932b0401bb240bec4c5c2f5c0b5e1a51f3ad0d7"
     },
     "geo-01-q59": {
       "sha256": "463af206b49b6f3cc38ae0cdbd78e2153ca5b624ae6abe6552cebc15ea55051e"
@@ -10130,7 +10130,7 @@
       "sha256": "7d7632bc044c66b36d98c9677c47229aa0285a785af082d1dab62320c8b2e050"
     },
     "geo-03-q52": {
-      "sha256": "1dc336ea42ff0464918b95140515df82fed50752bc2aa10b771e59ec000f0e40"
+      "sha256": "2fb4eb61ac858d4142ceb41df93db58addd72317f4287ae9bbb645bcf08251d6"
     },
     "geo-03-q53": {
       "sha256": "2972b71632bd1eec0b38cc9fa6f0089885b71564c366d8d0f85e057b350aca77"
@@ -10196,7 +10196,7 @@
       "sha256": "a14096f6fa714eb77f05971685481682672f3dd31b68ce1691098005030a3d47"
     },
     "geo-03-q74": {
-      "sha256": "c022db20f384d094f651ba1b25c1d6b42b0a5bee24412c47efdf6f5e19725da1"
+      "sha256": "91338dd61ddafdd0e3e1ece6a24ba4b1641a98686a73f87b3444d1c4c1f786a0"
     },
     "geo-03-q75": {
       "sha256": "43029d8afe15304f8ce0545f21bc4aa04c6f4a52b402fc7a127779ce7ca5c9c6"
@@ -10586,7 +10586,7 @@
       "sha256": "b5a94034bdb9be3f83f146607230bb49e5ead0cf0b633d69388e093de4cebb0e"
     },
     "geo-06-q53": {
-      "sha256": "f741f94ecb6f7e915691cb47a360b2b3817a4d30774eff189a5e4e52e723a072"
+      "sha256": "7d60e701b070fc051f5ed7c2df5346b3945ec062175e02e70ab33c0d3470a595"
     },
     "geo-06-q54": {
       "sha256": "34ef0d83b94f1ff90c71b0b87d251045d3ae157ee04390eb9e0e5d05eb3fe97f"
@@ -10652,7 +10652,7 @@
       "sha256": "132255a352ccf5288a0ea696370b32593e2338d2f716e6f1e8b046b18fc24bfe"
     },
     "geo-06-q75": {
-      "sha256": "5ecfc51dfe27f93a4abe5bdc9dad605a6502246eb2b935d3abb0b0621c0576e6"
+      "sha256": "9b1b2cf1f53513f8ab617416c7cee3a25f16e2e0ac6f1d592e6296cc1704ec5d"
     },
     "geo-06-q76": {
       "sha256": "78394165f9548beedb757db540d5052ad622193cb4410c2795e223f3e4eead30"
@@ -10739,7 +10739,7 @@
       "sha256": "96f6065d2f35553f5df44b6bcabb1df74869cc70ec53b6e24dcf34115d49857a"
     },
     "geo-07-q54": {
-      "sha256": "7ddb78014b709760dad2dcfb2753e74fff20d8321bbbaa76d9aebc1fb02ae0ab"
+      "sha256": "1717c371e194c2e57255dabe988f14048fc8d3ef8115accb788ad2d372cdef18"
     },
     "geo-07-q55": {
       "sha256": "705ffff83adaa10821e6a3b30840a711a6aa36f97267168e33846ba4dc0c8b4c"
@@ -10796,7 +10796,7 @@
       "sha256": "ad520f1f190fd2b633345328a2a69d813b898ec2d9488d840e85ade7ad07f021"
     },
     "geo-07-q73": {
-      "sha256": "4f26da49f5ffe1e8fd75323449abc5e83ffaf8533dc100e04a366c6ff12f773e"
+      "sha256": "d44e6ee3a221e505a1fa401f1d65f8c8f4a2f64f3670e80efb1db2a9323ec8ce"
     },
     "geo-07-q74": {
       "sha256": "3b478a0c7db15cba6b7403adf33688359c70b96a796af18f046a61626564fd96"
@@ -10985,7 +10985,7 @@
       "sha256": "79dede5cbb2b2c31cd85a9baa6dd0a58ad130040b90cfb574398e01293495283"
     },
     "geo-09-q43": {
-      "sha256": "59eb5141196a58f4f1f24d03d359b5f686cf6cf33cc2e397cfe9ddbd2373d58b"
+      "sha256": "c04af39f4e1048354f4ff76aa817723714f029fa219a0a4d3cadefa0e9f35a32"
     },
     "geo-09-q44": {
       "sha256": "59049b506435de6d06435ff6caf14072f3e46b0d182c04ced86d1fb8820a4c8a"
@@ -11054,7 +11054,7 @@
       "sha256": "e6de1ce7886edb850639f7701660e14934871fabe331b4425cb6d4983665b779"
     },
     "geo-09-q66": {
-      "sha256": "02945f8096cc3a690e94e2a3087970d6c3b64a1715dc328298ebbe4438006141"
+      "sha256": "7544b061179b6d52cc27b763e625224d1654b007c445fa0222446fa90e105ea4"
     },
     "geo-09-q67": {
       "sha256": "7554309f7a1b2cddd09414580664aa1cfedc4bf7ae0301fae6ff1674cf052524"
@@ -11540,7 +11540,7 @@
       "sha256": "001a2228deb3bf26a2097c9821323c878a26b44cda32bd1fb136342afae0fbca"
     },
     "geo-13-q53": {
-      "sha256": "1f56cb3ee2700c986dbfa3bc72783c627891a371008b7ff2b3dd0cbb47313bc0"
+      "sha256": "ce6312bbf6e91231e9c97809cb91a4a035af734796d34c3bc8be63c644a96297"
     },
     "geo-13-q54": {
       "sha256": "c94e84da3eeffce587ce592e2f180d2eb27c6272fc458ffb26dd0d696ebb090b"
@@ -11603,7 +11603,7 @@
       "sha256": "843562e295ebe405c4ff9ea7b36061ad6169afe4609511bc8c86ac3264b3cb02"
     },
     "geo-13-q74": {
-      "sha256": "30e3545651eae3223f49bb7057154c689f2798a104414e3fd236c9a149a97d9e"
+      "sha256": "2f88e5fa77081a0d8802c81185daf629c0f87c563cf26e7aba5a6cc8cfd024e6"
     },
     "geo-13-q75": {
       "sha256": "03429dbadd0ef37cdc21d6fd596996db0af95d48fd350557a12cf7558fe94903"
@@ -11672,7 +11672,7 @@
       "sha256": "4e2ebd5758f5d8ee32605c9fb74c58844f29b8361e6047724cb8de2e92f9139d"
     },
     "geo-14-q51": {
-      "sha256": "a0c5b62b0a723964e0f5a8e723ddcd92f37ad49495a11bfeccec175223163da8"
+      "sha256": "d940811ad3bac77a5319757ac238b740f80e6bf01221f56265f4b3e43139f32b"
     },
     "geo-14-q52": {
       "sha256": "c11b3c456c38ac700528ae4038616eebd81ac0c71cede54a2beff31859277889"
@@ -11699,7 +11699,7 @@
       "sha256": "db67a37b5b995b53b9573d6e558710824bf6f30d8499c48bb931f6bba25958d4"
     },
     "geo-14-q60": {
-      "sha256": "93435a77122d28d2f3a851ddbe94fa1c0405040eb79a223452d28ac487c5e82b"
+      "sha256": "2967298968ba82ce3a1eb5202514f577c245f12f7af0f07b7e904e7e7de9c63e"
     },
     "geo-14-q61": {
       "sha256": "77e7c6169688597375d32a15d6e377862e043bb64b1e637731aa80d7a8ceb993"
@@ -12305,7 +12305,7 @@
       "sha256": "b9055346eb56f0124f03341e12ec4249a70f681735718b7d730add2688772a34"
     },
     "geo-19-q40": {
-      "sha256": "b40f29ed3fc5c7dabc9b8a167a4f03d034f7c77c026ae805fcf3e88a02afc191"
+      "sha256": "cfd38d943292a1ea73375b5d1eecc8c5a46bd39adf08fe55e5b4df56772ac372"
     },
     "geo-19-q41": {
       "sha256": "d40a4a74390342d0684877ffaa0d5ccff40f54fac245d86af6c09bfd6b5ccb84"
@@ -12365,7 +12365,7 @@
       "sha256": "0befb009fbbf91eacd8b7bec643d296700d73bbfbf0df68a9c4e82269321d03b"
     },
     "geo-19-q60": {
-      "sha256": "7a4f36448b79bd40807d8b8d517f8090cc7f659b2bf973f75ba5e58a699a9fb9"
+      "sha256": "fc0934eeb4fd19582482b9ce4ad4cfd93178569f1b4a2a231f5bbe9ef1408c47"
     },
     "geo-19-q61": {
       "sha256": "c20caf4637e0ebbc039898d0d339afce66c9f213da7fc7eea19ddb8ff1e1abfb"
@@ -12815,10 +12815,10 @@
       "sha256": "c3034cd797b07ee1b95b67511e24e572429f03dc6227f5aca746a8e23aba353e"
     },
     "gso-14-q19": {
-      "sha256": "a8893e65fe79731e54ad0aed48b461343dd96ec718dd9d0d1dd971d7f18b459f"
+      "sha256": "b504a9c9595fb78b2037fb9e1e1893e789f03eb5f511fae06ff1f2148ee1aa29"
     },
     "gso-14-q20": {
-      "sha256": "117e407a44f3e99826eef708028310a6891ff0f9eaaee13c47a18abc08006b63"
+      "sha256": "78a389ef0f93eda3f0c94cbf5c0446f648c5db5674ef55503a0edad6a8b93218"
     },
     "gso-15-q01": {
       "sha256": "67b9caf4f939520e251034bbcb175b7fddf295692f11e936830021ac7aecc265"
@@ -12848,10 +12848,10 @@
       "sha256": "e559007974a9af76a9ded2f70e6067a1320d2a3a0c9ce70fe36208d74b009aeb"
     },
     "gso-15-q19": {
-      "sha256": "f48e8f5c46c4e42afc4379e00d9809269b1cdc6717ede2d82982f371fed284f6"
+      "sha256": "9ad1b6d4d4e4c83e1d6949ae3811324249f04096fc67b9cc1d1df87fc61de2a7"
     },
     "gso-15-q20": {
-      "sha256": "e87c1c7048aa36b50ceccdbcf479ad4debbcb88d265da66d69347398afbd8965"
+      "sha256": "663158ee39afa51c4c5302ca66f89a19a1f884d38937eab907402cfa13e63318"
     },
     "gso-16-q08": {
       "sha256": "4d541f010050025ef1be54e85cf072a5d7abbc2989a2ba4cc4d52edeeaa0084c"
@@ -12944,7 +12944,7 @@
       "sha256": "7a091c57558caba2cc4348b0d5b4b33c2560172d487eee4e9b45c693df60262f"
     },
     "gso-18-q25": {
-      "sha256": "f8cef09a24af9d361c4111da2f6b7618235b6c8baad4e3cebe9447b0bfed46ff"
+      "sha256": "b1d1f618d6f9e72a000be805db55b0c7255c1f43261adb0f155929b8d349e32e"
     },
     "gso-18-q26": {
       "sha256": "d2df18c08fcd8edfb4e749a9120f23629c9f60eb41019bd28b2e43be35ae26c5"
@@ -13274,7 +13274,7 @@
       "sha256": "7664fbc0f541cff44f8c148d1734d1970627d928838bc4105b09775ce0e445d2"
     },
     "gtk-09-q11": {
-      "sha256": "e07651f5ee03baa26bd42da06b2a68fdb5d3ebb26a5525e427717cf470999e83"
+      "sha256": "ea49f7a18c321f81a6f216a26b0924a57e13473104ddae21b66225cd14b09e33"
     },
     "gtk-09-q13": {
       "sha256": "244db74aab80aa65793d82ab0853f63c510d709fd39468b3fd4e410ab7fa26ac"
@@ -13436,7 +13436,7 @@
       "sha256": "eef5d4b39d9e038868074f4249608d69def66956ad0e15e623d151eeb49aef52"
     },
     "gtk-13-q25": {
-      "sha256": "f095e579c0732ca94a82418a2663d675668d793c4992919c2f78e9855d203f88"
+      "sha256": "0593dd00c6b8363702883391ae1a5ff83070ebb828991b9814f0da810044656b"
     },
     "gtk-13-q26": {
       "sha256": "f1fc29fd7b698bda8e2ae9ea297dc7de95cf281839dbf854fa83c67f59a89f7e"
@@ -14318,7 +14318,7 @@
       "sha256": "7d21c8404868d314a81cdff0bd37f61e869167f9be6546ff8855c129983143ad"
     },
     "his-04-q40": {
-      "sha256": "c146b104b9a1b22afee10f5a1d63663ad39f3c1ce7114e8db0bea105a7504744"
+      "sha256": "664afa462231b84c13b361c3b84c56d8654b21b6e298eeb7157304dc53d05198"
     },
     "his-04-q41": {
       "sha256": "3732f18a7b4de0d49ae0faeb1d6954b7d001bd6648c1c115c637abb793043519"
@@ -14366,7 +14366,7 @@
       "sha256": "a71d4c72f86f683f74004d7018ab71b2dac20b8549f2488c9adc424734d2dfdb"
     },
     "his-04-q56": {
-      "sha256": "53b71dea4f7e05980d5cf296db5907c0b0877912a1f44ccba53431eb02777750"
+      "sha256": "ea86d51963d06b08fadd72310f2d49952e37133212fa4a0386075a74e9c9de9b"
     },
     "his-04-q57": {
       "sha256": "4763da804ae1480e082e513fed0180bdfcbf8c49c7cf77e964f438dcecc23e9c"
@@ -14453,7 +14453,7 @@
       "sha256": "d44ddf1477e94dbc802560f33e3f72b92a7bb9243728c9d3dbab413b08404365"
     },
     "his-05-q43": {
-      "sha256": "2f1f963a3435cd58d53d8967c2b07cb04ff78a2711d3a80cff8787810ecc1ad3"
+      "sha256": "bac616dacf7685286872def803b2132e76e551ca5e50398b67ea3be4f25feffc"
     },
     "his-05-q44": {
       "sha256": "bd95c80347bf3325f328f6f022fc1388831817e45bbcf519853a1c04d763cab5"
@@ -14495,7 +14495,7 @@
       "sha256": "12d77fae2dd3add88792ce134c3912415e0ce6707241e1c3745e649adb2b30d1"
     },
     "his-05-q57": {
-      "sha256": "a7e9804b51ff0e57214475d8df8ed3390be41eb19fccf41e5eec1a071df04693"
+      "sha256": "3a17873169072ed059108de50b36f67d8057e9d2e21e9c92dcb5d50c13556a37"
     },
     "his-05-q58": {
       "sha256": "8f11e25c3b9f5477d07d3cec91e64dd416ff8a548f0499384a8109f019f169ff"
@@ -14681,7 +14681,7 @@
       "sha256": "26080b2a10575951dc8a35ceaf2402827adaf2bb5fb60ac03e20b40d0e7eaa87"
     },
     "his-07-q50": {
-      "sha256": "3a136613741b111f7a4175f33bb14262bac2f41674a5ebd082429511c3377482"
+      "sha256": "304ea7b8a2e02df1ee101ed530f5b031dbc910804aa1aaf8eb8cc4be917832e6"
     },
     "his-07-q51": {
       "sha256": "4e23e6660633a3da3c1e94fb4d6b20601ed8aae04d5be10250dfc60e572a8b2a"
@@ -14720,7 +14720,7 @@
       "sha256": "51cc804bf2adb1b42db3efa93a379045f5841a3b534bab351849d3670a683713"
     },
     "his-07-q63": {
-      "sha256": "4d85de669d8854bcd531f4fd45cbd729032384581a090244e0e7a322d2149811"
+      "sha256": "c15d950da1d415cb6d43633e391a1da1bef5330d85123015e7e90a4d29966153"
     },
     "his-07-q64": {
       "sha256": "a4ac7fe176b1e77b61585e9054253c314555ee0fd43ceb31c78bcdf58ec4068e"
@@ -15479,7 +15479,7 @@
       "sha256": "eb10dbe09d1c0cefc6addff7ebd5c8a2c9585f0659670b4b39a35204d989417f"
     },
     "his-15-q49": {
-      "sha256": "a9dc1f8d9e737036a3f6d9763bb5fac6ece7c27818e569488d5248cf6da9498e"
+      "sha256": "18358476a58f4a469b94ac964c1efe951829803a8b0da1e707d19cf40fadf067"
     },
     "his-15-q50": {
       "sha256": "bb08c6cfe705bd6276ded7a70b1181931334375cae91e746c11616b415769ada"
@@ -15515,7 +15515,7 @@
       "sha256": "afd8be0aecbed76d7430f0f87631f08a97ab761abb9650a28e57e7193c81326c"
     },
     "his-15-q61": {
-      "sha256": "36dcc85a659e153969da8915100a6552a51882637717257df018fdb8739e2797"
+      "sha256": "056d2973205b2e10d3239e431ba0edad017b026a9fcf304454143c639245432e"
     },
     "his-15-q62": {
       "sha256": "705a1cdd587ca3c9d9b4817e38fc06aa1dd73b12426916d6e9f66ada321a2fe1"
@@ -15677,7 +15677,7 @@
       "sha256": "95d4cc6c61cc7e5fc3d769439204b7ceb0102f4a63ad3f2aefca1faf26fd478a"
     },
     "his-17-q50": {
-      "sha256": "45c5342651ee462be6c575cb059a18023a0edec90b63d8872c078d7e77f43f19"
+      "sha256": "593c0f3adf793b3a4ee3ad664cedaed4cd4e08d36568473988f6735ed5831ba5"
     },
     "his-17-q51": {
       "sha256": "0df47d45f5d8857e2499b82b916f1b4acac8cf96ff61bc98194c4cbd569163c0"
@@ -15725,7 +15725,7 @@
       "sha256": "bd1ccaced974e2e3b2276f6de8975d68c61625a506d11e443ed409d6ac5e3cbf"
     },
     "his-17-q66": {
-      "sha256": "ae7b3cc937a7cf009f52e2193713528dfba6920e3abcbaed4f58f977d029e440"
+      "sha256": "1c1e5eca1e88441fce04a172e19fa3f220320ef2baa46f69916cde4b5a2c54fe"
     },
     "his-17-q67": {
       "sha256": "7e48bcf3a0617937ee1f11e87ddc1be59c5e61909088fbd9a294a150e7642272"
@@ -15836,7 +15836,7 @@
       "sha256": "ea235db9599ef2c4cf83370c22141b20e8c522c67f4703c18b7bbe5ae183d3ac"
     },
     "his-19-q37": {
-      "sha256": "30f3ed39fd60b2db685074f4eaa9535c2500d20eef2748fdaf1ab7ace0df4528"
+      "sha256": "425ec009a9d5321bc4556c83f84e7f0009098fddb32ccb19d9016527e85a8d5b"
     },
     "his-19-q38": {
       "sha256": "128d0bd2fe1c384fb6bdc6f33dfb6d46229a1d21b02f490d76266f8686ea20e0"
@@ -15917,7 +15917,7 @@
       "sha256": "43fc6ad84e95962d30d792f17ce3ac20184957f23e83004f4ffa47163c8699b5"
     },
     "his-19-q64": {
-      "sha256": "3207bb4a48ad7c95d7215b807bd5c7c5bb9502d8369cd76251dce4b15c6abdcf"
+      "sha256": "0e1abaf58a3d88af44eb8646d2973acdb8d7031827e122cd7263a372125c0336"
     },
     "his-19-q65": {
       "sha256": "f12b8917e24516b903e1e810e5f1f571be66133e64bcd7619b7a27e500982cf4"
@@ -17468,7 +17468,7 @@
       "sha256": "4c72b7e1abaac38dbcd07902d619079f8e18dfedac87abd09c6f866cc17d75a4"
     },
     "jtk-09-q10": {
-      "sha256": "f19bc6b71ed1b261592bad3d2106b85816ecc2063369399ee36ab2bddd646960"
+      "sha256": "bad1780dbc338167a36d18c615241ee2bbce98675653b94be853cf3146a8079a"
     },
     "jtk-09-q13": {
       "sha256": "cc5bbf6eec7fac84acba03e137d9ef01b7e3103c2c8f40216a264cfee2f283f4"
@@ -18251,7 +18251,7 @@
       "sha256": "778c355d28505fa36325775937216590d032732d077c729f0c27e1d98bc39a68"
     },
     "jtk-36-q09": {
-      "sha256": "a93de4d968bfbf088f487458590ab6e3c13e9abf0c9b49765fadf4e070998dfe"
+      "sha256": "4f8cb9e264f45396f758d0d982ee6629755e1d7ac60a389072597859abd76f94"
     },
     "jtk-36-q13": {
       "sha256": "cd3ffd1381ee20b6f18cb320e068fee9ba187df1aad88bb01112e5e9392560aa"
@@ -18341,7 +18341,7 @@
       "sha256": "b10bfaf9b9871b7d06abb2fe523c229958a30713de56edac6f6f494e0de99a22"
     },
     "jtk-39-q10": {
-      "sha256": "a7dadf3b076bde59cf658d62408df06a1dfed26baf96de3b8c63f6a97e96ab82"
+      "sha256": "89f44ccde55b366f4c6ac13fb079f86b91b19db762ddb98b7953e07ed94bc991"
     },
     "jtk-39-q13": {
       "sha256": "fc27dfee7fadc3371d57aaeab3d57a2e68263c86689846ae6cf32fed6f56fcb6"
@@ -18662,7 +18662,7 @@
       "sha256": "6248e90df1019495d4ec5984f109193016c09b935c4bf8d01f20ac988e7e7bcf"
     },
     "jtk-49-q25": {
-      "sha256": "9ed15d35cdbbcfcb4735d254dc0b1e6ee1d22e2c6701c44e3d47f5b05079068a"
+      "sha256": "38409f03f909f68fa7f5e80b2c1147072d4fa979021038ccc98695f1b8e64a68"
     },
     "jtk-50-q09": {
       "sha256": "41e433e3e79cb8713295e8de288845901be080741eeccf43253fe6f6ded66edf"
@@ -18776,7 +18776,7 @@
       "sha256": "c0e6b43331684faf90faefa20f962e9fd85fef870a4cd687084c98258b3a32ec"
     },
     "phy-03-q20": {
-      "sha256": "82b8a4811522c54891a8540b83576ec6ad4d1adf9540575015ff696cfea0bbae"
+      "sha256": "6ccbe92b215912f8a8d06c5959e610ee4895ae23209990e36cde64adca74b9ee"
     },
     "phy-04-q19": {
       "sha256": "a86ec38f8dc3fc44ab082cf6bf0ddbd07ded74a4a72dfc6fd02700de2865783f"
@@ -18806,25 +18806,25 @@
       "sha256": "40dfccab65823b6d606b93aabe6db3ca2b2920a3bf874648dac38d1fa16b6e3b"
     },
     "phy-07-q10": {
-      "sha256": "7fd608c740ea24ca34c436c69a0e92211eb0fe8459ca5ffb9a30c909a33907b9"
+      "sha256": "9b4846e4bdd1f41f39a68d70028c868b505b6cd90bd92471b88192ce1e9be7d5"
     },
     "phy-07-q19": {
       "sha256": "16a7462cc5b155eb4ead1e17006d0668bc0674985a82a647ca36189dff03223d"
     },
     "phy-07-q20": {
-      "sha256": "c4466ff04a3801d8ccf064cb06173928050d695d9475676ef44ca452a9189a21"
+      "sha256": "edbd21d28daaf9b198fc9e32e50efdf9e62087afc6656bbd014e14b3abd5a9b9"
     },
     "phy-08-q05": {
-      "sha256": "771a129d8578963e7deccccb0f39bb85071c545d3bec317a220ad1b980a5de60"
+      "sha256": "698733e80bce9c9fb92db910f63c3cd20ef576e6a3d22f6bca4e06cb5792058d"
     },
     "phy-08-q09": {
-      "sha256": "2bafd7a790901957fa435cfbaaefaa2423db9efa560b9e39947b365afdba3059"
+      "sha256": "5786cf9d677383ac32912fad6fee923a2e12f4b659423481e98c23010cee915b"
     },
     "phy-08-q12": {
-      "sha256": "ad9811ca3c229412eac9266bd41332843f5f7ffd5315d799007f01f129b071b1"
+      "sha256": "82358f5af57f264705c03276e93998863125b35acf8f625b0bdb673a03d2e21a"
     },
     "phy-08-q13": {
-      "sha256": "e2544282a33a582e96dd9446e78bc3ac6ecb780f72836ce3f54e22e15db0dd9f"
+      "sha256": "769bc8d2b1049c48e501d18ae0a7889f6cecf6b75bb03ba8919ce42f8cea7147"
     },
     "phy-09-q19": {
       "sha256": "8545d6f98b34f3e1dc8568bb4b79488acda99d91de08d021922758fe80574b14"
@@ -18845,28 +18845,28 @@
       "sha256": "037f36c23d4788014b2f671607557052fca53869d30a221bbdfefd315ef04e9b"
     },
     "phy-11-q19": {
-      "sha256": "48256564140ee72d8d71a1a7c2cd4555be9abfe2df37ae302d61f48665c0c75d"
+      "sha256": "ac87a85f737a7140d791851668dd36b6ddd1afeb17a1f709ab2cd9e33cb9853f"
     },
     "phy-11-q20": {
       "sha256": "18ef8b4554afc1e34d66d88a5f6a32224b7ac7793d83acc1a4f3b8da4f096c4a"
     },
     "phy-11-q21": {
-      "sha256": "9cc8c26dd53db5aa4e851363c67603b5f4b82f0a6af74fc439621582b8ffe728"
+      "sha256": "cac42d7228f5bac68bdc6075c9e0b634ea8e7033d957d2f9a2d137b1cf4db21c"
     },
     "phy-12-q09": {
-      "sha256": "3632062e45a39f188db4994fb309422c38be20d8197dfbfcf8782627161da928"
+      "sha256": "4222bc2db877d280de6f12b2d0108dd47b43cc1b6f3d3bbc164a2af61333453a"
     },
     "phy-12-q19": {
-      "sha256": "3b2854300f7dbee7fa4394e55fcd4f35ed3835b32b773a1242f9624db0cc3e66"
+      "sha256": "b3c80651bd263d7a4ba4a396e0f3411210cba666e5bf7fcbd30d21f1a8065a7f"
     },
     "phy-12-q20": {
-      "sha256": "ec34e396d2c20e233ba525e25036eceb509ae9c91c43e61f2727a1247afeae17"
+      "sha256": "89b4912df95b8320628013640e9e07c060bc5ae63a3510e3a2517a47cd20be84"
     },
     "phy-13-q19": {
-      "sha256": "426601294085c4acc627f0ff7bbb055386f7f9cca375806bb5172eac36bdb3ed"
+      "sha256": "c6701f4e57a8e4840386d11b415378768325de1f5f43fd34d73ab25c10c2758a"
     },
     "phy-13-q20": {
-      "sha256": "0d0aa3399e79a054b73d62968fb8d3aa8c8b8ce9997cceaeb14f42fac422ddf3"
+      "sha256": "1eb33b4a33963461ff626df460894476bf66effe4436389586cf28fb0d2ebdad"
     },
     "phy-13-q21": {
       "sha256": "2e12ff4e179a06a75904c8b0b06925d0c7a5716c4beaef3a0053f8f3347783ef"
@@ -18875,10 +18875,10 @@
       "sha256": "b6879d1057a498bae4d8e5d32ccaafa11bf68904c9e1659e85bb9a7218a2e458"
     },
     "phy-14-q20": {
-      "sha256": "24e7fb0f5f547698857ded8d69f23d89cf30bf80500fe8fef908074a1899eb92"
+      "sha256": "014d5ccdbcc09986bd7a199bcc87da449745bd4f9a06dcbfc4f9d5869cf3ebae"
     },
     "phy-14-q21": {
-      "sha256": "60195ea1c83e3569f813272f6818ed8e5c7250f4cebf7a2a5f62b78b9e2e8296"
+      "sha256": "10cb12bd212f1ad2aaa7d46feccf6ac010e518943aa934c453dd78f8333d0579"
     },
     "phy-15-q11": {
       "sha256": "7be3acd4133b95f39c4722e0e312ade9b12a1a0d6a8476845aed64f724238d0f"
@@ -18890,7 +18890,7 @@
       "sha256": "e98c544a8ec4ea06cec8ceaba84755d209405de3132d3e5e359dc7ccfcfbc2fb"
     },
     "phy-16-q19": {
-      "sha256": "38cf3d920f661ac7d53590c3f3b951c96e080bf67c96a0e765877062ec0d9ac0"
+      "sha256": "40145529cf25775e3755f5924aeb97a6f33f50b303254964223fca25d40ae7c2"
     },
     "phy-16-q20": {
       "sha256": "9e80f018e3900cede2ad6384abb472727704a1c463df185f2dc74903936d5c19"
@@ -18899,70 +18899,70 @@
       "sha256": "5198141c5f170ea274d888e0dd4fa5a0b8f4f29b43bfe3023896fd70e597829c"
     },
     "phy-17-q10": {
-      "sha256": "019c40c744426a5e159763a635a8a09a0107f6dbc569c677d2b6d3f4dfc20cd9"
+      "sha256": "087ae15a23ed74a4f8dd897912c0108c21db018089528bdf74b057d3d76f19f8"
     },
     "phy-17-q19": {
-      "sha256": "2ba0b63ce833baac6bc8e303db6d8a8ba7c36859cd7a32c3635663114afffa54"
+      "sha256": "1f26cc33463755879840ceb71f901d96df9efe9ea2af01dd369b1eef32f6bd04"
     },
     "phy-17-q20": {
-      "sha256": "a492be505e27072a81c7a0c063a93afb4545136019af4a2cb00d70a3f56a32bc"
+      "sha256": "3a904c8be0a83634ee50d1b973387cb8a69636b6aab86d042c9df002c66ff5d7"
     },
     "phy-18-q19": {
-      "sha256": "141dee3e2f0388d9d5644f24d9cedcb5a8ab33c73f4a28c3bc9cea01528953f7"
+      "sha256": "737f19dba7a81d53ddca2a46c1346e6d07f2b24e8cbb2b3a42ba0c2abb3f263f"
     },
     "phy-18-q20": {
       "sha256": "48c64aa4fc750c68b0c339bd276f52436caf463f93af5cddd1cb5bbd46d331a5"
     },
     "phy-18-q21": {
-      "sha256": "1f7befeee939b96416f1a15e14637e213fefe734a4fb36e596bb6a3bfc61df59"
+      "sha256": "695812ada8882a2a040317330c9286e3ef90456b587182cdc4c923c47e95114a"
     },
     "phy-19-q13": {
-      "sha256": "fd8f2e78b79b6cb7fc4a66b2367bc534de09332e8714ba769ddfa8af11185130"
+      "sha256": "607f0590b3b281afa66916e0bf4433cefd996e3071cc1f4eae6d9dcf1a0a9354"
     },
     "phy-19-q19": {
       "sha256": "2d6b5020fa454e88035236e93cac2e850d9b8edd5dea809861387e0307ec9071"
     },
     "phy-19-q20": {
-      "sha256": "d0767f20445e226ed6ef7b45481dd6d75063c3034f014fdbf3a4e32e2a3b9786"
+      "sha256": "bfde66c1921efe21321db9ee4d89f61aa98608501ff28ec15cdf51cdcc80c813"
     },
     "phy-20-q19": {
       "sha256": "8e2eb4323848f30a1d712627e45967f27fb7cc7ab8ce14ae0fbaa0032c029bd9"
     },
     "phy-20-q20": {
-      "sha256": "8569c8b0e00feeebc273da21857a33c98ca52743a4415fc971b3de8f79b34d46"
+      "sha256": "4ae005e7c61b2f29e9d59b6dfeb98d38ac096ef22b6828f378f6b23d76d9ac22"
     },
     "phy-20-q21": {
       "sha256": "6cfd4c455796e22f77ce058ed320713215bf2c8470fb22c34a5d95bc53cfc860"
     },
     "phy-21-q19": {
-      "sha256": "49ca0a026cd8bd759298781c56991e8b316c7ac1a648a3a2a6c43d9c7ec8d152"
+      "sha256": "e40bd7e7952ffbbfc54727de22512a59ddbb0acb1033bcc077b324ba7a4dc1ff"
     },
     "phy-21-q20": {
-      "sha256": "c7b605ca6a28c291ecf45341499522af50ad39d7bfdb86574c7b27f3b232b7f4"
+      "sha256": "677fa1e542e516471f640ae5066d316d553b8bf5c03559f96f14c8b0b070e4bb"
     },
     "phy-21-q21": {
-      "sha256": "16f5d37e08d1f7543840b9816e91346ad4c39e0c10e521ecc15ca09e0c762f4d"
+      "sha256": "7b3a8cf88763e17e7f75fbe7cf189b937bed1235eea1194bd648b0114dd15666"
     },
     "phy-22-q19": {
       "sha256": "3e0cdf9dfc99b838cdd2a7938f2b3fa42957f0cd2f35bcd3ca3fbe81464acede"
     },
     "phy-22-q20": {
-      "sha256": "c5e485cc7701129d5b9cb5e9a9f2e7d533508d4042672aaedad58e31d3b1f8af"
+      "sha256": "01183d2358d5bd9d7890f072e88833e32099722e7039f228ebe4501fe8ffb0d9"
     },
     "phy-22-q21": {
-      "sha256": "bdebb0770db1951f5b3b39e0461928d65e10247c849361ed2e5e3731c8180b8a"
+      "sha256": "40be89ff944fd273f98255c9a1a3a2594b05666a4f79eed802458e1d455c6b63"
     },
     "phy-23-q19": {
-      "sha256": "3e91ff5935322f051b482a89709e78c5398aeef4911b290bbe8bc7e4d3c45d03"
+      "sha256": "c83982c5cdaa5891dee7499d19c1f9c5c73893811304bccfcb46fd1c491ee33f"
     },
     "phy-23-q20": {
       "sha256": "a4f98976a079e5e27cff16c18367d31c85fffbd285708082c1111b9e87202fab"
     },
     "phy-23-q21": {
-      "sha256": "33b92a8096b7f3c81b99e4d3593c6273a284b5503aa45aca0f9103d7eb07e7a3"
+      "sha256": "262f84e51bf98e45b5fbb0cd31f493027d33170e76e5fe785a886a15e6ab9e1c"
     },
     "phy-24-q19": {
-      "sha256": "28f6d3760ce57effe952d1093c0aceecf08df10506a94d5daaa911e4e364286c"
+      "sha256": "1c6fc9fb6e533bd2c14ab856de11315b9908acc2d96b22f7f36241b48301d9be"
     },
     "phy-24-q20": {
       "sha256": "0033e95995ee9bd9f6e1291fffe0a8a86beae1273f786e9b00371cd4769ed526"
@@ -18974,7 +18974,7 @@
       "sha256": "94ab01fc530bbafb8aed3a9947145cc26c7f11186d4d8a32bdc4dbd4eb70e129"
     },
     "phy-25-q19": {
-      "sha256": "200cfab74b5b7692c5fb897cc92ab521b500a755de64fa0e61d622a330e39292"
+      "sha256": "8291da50bef27ed5c8c0cd9835db2c6ec4cd719debe4dd88bad0112689451f78"
     },
     "phy-25-q20": {
       "sha256": "6b1c97f1cecebabdd443c5cb032ae0b7c81e55714d56923c7a2317acc72fe1c6"
@@ -18983,22 +18983,22 @@
       "sha256": "df83d0b3eec1dad39e2cfd557ef499288623d9b995241cb8417d4f5fec8fe330"
     },
     "phy-26-q20": {
-      "sha256": "613e0fe5fe038829f99e60b99e9888aef3f08650e72e90c3e16faf54014b2370"
+      "sha256": "fc1a482acae2d402c9a7f01adf4f2429578c00d897913103d2209885bf5ddbe4"
     },
     "phy-26-q21": {
-      "sha256": "e01b8d16c66c53a1312044edff418f1529f2257ff57a14dad00b0571458090ed"
+      "sha256": "3b8ca4c38a64040312ca138473db4ce1d76276957e451b11c860e04a165c55f2"
     },
     "phy-27-q19": {
       "sha256": "407eb25369c3ea6dd0aab3909e2ea9d701edf0bf75c3a06fa41744da1bebce45"
     },
     "phy-27-q20": {
-      "sha256": "d9dc6554ef535940f235989e32e14671db58a7bf80a021addb4ec449b479a99b"
+      "sha256": "e67013218cb3090e80a635fccf153546901823b269b95af41087cb30c758c1bb"
     },
     "phy-27-q21": {
-      "sha256": "c979286ca74d1153352f78c5acc6ea1782453f88d324acdf553aae40193eb0c4"
+      "sha256": "a94889db7a87d79b9c4c94ed47735b530d899dd8adb90fb7debf9dd62654373d"
     },
     "phy-28-q19": {
-      "sha256": "37f9f89cf7f8c4de14d4488898f3dd00bcdb0755e661a2d1636c30fa6b2565e0"
+      "sha256": "e48f4535eacaa6147be69ec5ac0a4ff251708abf20420bb92100f0f7c484c7aa"
     },
     "phy-28-q20": {
       "sha256": "6d4da967a8701deda21b9e2716087883e4bd3545c4085380ca92aa1aac5debcc"
@@ -19016,31 +19016,31 @@
       "sha256": "761f020547ff12f1b73f5f54b99c8ea60f6308e6ea294cb8101ffd755e38ea0d"
     },
     "phy-30-q19": {
-      "sha256": "68a721af8f09055f503a174a4fa315577a7477ccd2b5bff4a1034064434f0273"
+      "sha256": "fc87f03d8919901ae8a6383dec1c688ba693a0a7637751ef4dadc0a590c03f7b"
     },
     "phy-30-q20": {
-      "sha256": "4e6ed9b43e3295ac1200be63ba7c5fcedd98ef978dfe82e55040fa22c77c210c"
+      "sha256": "f320b85a5c7008ea85f0af7d9c709fc7208e062a895205c10430ff6b4fdca64c"
     },
     "phy-30-q21": {
-      "sha256": "8c86cd4d5491b6a8b5a0209fcb0ec055270f1a34974833e27c2530fce32fc080"
+      "sha256": "9b600fa4ed64cf6ef824df081f4d3aca9acffca71738281ded09d4c75bb91498"
     },
     "phy-31-q19": {
       "sha256": "025c32abc88ac9e54edfb3406f45d8a0905a1ed220fff1edfee71c6caa56eb37"
     },
     "phy-31-q20": {
-      "sha256": "0f8b35375bf46aa54bfc0f8c0011d3d4ee541295e18b1fc723cb0eb775b86cb8"
+      "sha256": "cc360a03e295175a2440a34dfd8467500a8fcf7e768e4cc6da79ff14cf06946b"
     },
     "phy-31-q21": {
-      "sha256": "6d10a6c5c90233763f25deb3dabb36c5d92dc79c0a9a0b4732bab435887e1924"
+      "sha256": "ecab0b0aed08e6cccbbd2683a511a5e210fe767e650f20ce6b18aeaa214fb142"
     },
     "phy-32-q11": {
-      "sha256": "e5d9d1d38f3e70e8fe51d9a33dd2a9572830880f1bd3bbaa5e96e8faadb9f702"
+      "sha256": "00e8b041033c4ce487c3b277090c02b4be7fb4ea89e5344c6a29f3cd4d27bbdb"
     },
     "phy-32-q19": {
-      "sha256": "e28b05fe8e1bc19775ea04a64065d44d913851f696ce8dba3d2e298f09fe1bfd"
+      "sha256": "39d78e8e57bd0e27dea9551a20340d57f82e03e5918c829a71e5fcd0d8792e6d"
     },
     "phy-32-q20": {
-      "sha256": "54e5441e55ba50d2c008f128e6ca714ad9a779ae928d32c58cef0708383e7674"
+      "sha256": "18bfbe2ddb62f1112dc6434833956b55f89d129959a5de15a68aefe0b6b4e243"
     },
     "sc1-01-q38": {
       "sha256": "9e2939735fcc78cce0d8f18e688d1aa44b70cd28400add34817e75f60ba86f9d"
@@ -19205,7 +19205,7 @@
       "sha256": "feb4cfd9f411fabf0478fdab3ce3ccf1c70dd24be5ceb7c5583af565f816823d"
     },
     "sc1-09-q39": {
-      "sha256": "8fec3c8a893554669f1d169ef76a79ca947819658e0b984d3ab81b7668c03e6d"
+      "sha256": "5e5a9dfead16fcd2d4a2ed76d5aa4a807e744a5349e6f8255f77f8c6031ad4a0"
     },
     "sc1-09-q40": {
       "sha256": "2926e56aad983d80459c93dd50c0ac9fc017a19d340ecf821fb0dc5d92f3cbb6"
@@ -19250,7 +19250,7 @@
       "sha256": "55f4993e0c7d868b3634d751147ed3ac2d3e6ecb5a90c130e5f48b239b5b5cca"
     },
     "sc1-11-q42": {
-      "sha256": "4363f9da06fda2b088b028eecea7459d1c5209390aed15589ee4ecb382430e2d"
+      "sha256": "b97d7098274cc51743c788f03015e4331fca2653fc22ac7bd283c35ec7198a74"
     },
     "sc1-12-q08": {
       "sha256": "7a45d1e685d8964f6ddcb97f19b905ae431f0e103b3c75f86e42a79f59418643"
@@ -19268,7 +19268,7 @@
       "sha256": "d211f64413683abe5684e2889d91e61261d55cdfca565e36dbf4dacace23969c"
     },
     "sc1-12-q42": {
-      "sha256": "195bdca74f2cd148dca372e9b1636273bbd52e43a47b77c6097af07d70e52c1b"
+      "sha256": "a2880e897603bd78f8f16f1abf499bad747694d3fed7f3f7189ecd196b21288f"
     },
     "sc1-13-q07": {
       "sha256": "08aee96ee16edf50f70a5cc09c9bb058e86773414f9cebd48c62469533a76cda"
@@ -19295,7 +19295,7 @@
       "sha256": "8c4937f4b4f2c105be4ad0633bac4b95e707df3950e4cf1ff9d2250136c2ffd6"
     },
     "sc2-01-q39": {
-      "sha256": "52559866a50b812990de1b76e281ade3e13323b2ddab4625c799edfd2c3b041d"
+      "sha256": "5d3ea8564d8acad82c06be6233d1f10e9b5642e9dac392945b42026d53bc27c2"
     },
     "sc2-01-q40": {
       "sha256": "fa8336606e25b0573641d19926b2db8412ab83999d700201371db464a7b65791"
@@ -19316,7 +19316,7 @@
       "sha256": "6ef05f234069e86103a8bafe34cc69471e43686c2b94677af1daf640ab19b509"
     },
     "sc2-02-q40": {
-      "sha256": "3d9913d52baea5dbffc0933f29c81b0bf9bf95d4aefafec2669904de2036f43a"
+      "sha256": "4881aa31f1ff27eedb87a66a4e4ffc9b62f81e2dc939be558750d7ec4c4dcd8e"
     },
     "sc2-02-q41": {
       "sha256": "2d0fe1f59ed78a96950613039ce4a0d6e791a4383328d8360e3eeaa567076877"
@@ -19457,16 +19457,16 @@
       "sha256": "6acbfc058e3018986d66eb798f5c95adef1c777fd5d90ecea2b33f0b70915316"
     },
     "sc2-10-q08": {
-      "sha256": "262b019be17822d814e77d47c54645b3380ec8e124a38d1c4ebb0fa70aa69df8"
+      "sha256": "b3db320247174e59bf85cbcd314c72b52d65d58d82ba7771836611c7cdbc3e10"
     },
     "sc2-10-q11": {
-      "sha256": "f00da5c504c3e461c5847c0fb3082d9b58623e7425f674714945db6e09530076"
+      "sha256": "33717baed2ba3f853b808f26970726ddfee6889da5bca1e53d0d407d010f8a2a"
     },
     "sc2-10-q14": {
-      "sha256": "ba2427acd9e6e5c0bf84e40d871edde3098f2a4112f29610d5eb824bd4b8973c"
+      "sha256": "0374b6fcc11ae85e86e2b96bb3df7fa94d8fdf862ceffc49b19f7b60858c1f4c"
     },
     "sc2-10-q15": {
-      "sha256": "ec1b6d37df56e689a47066f2f4460dce7cf65fd466dfd4bfd5fc95426e491180"
+      "sha256": "11cd4d1bd4f46f9cc9e5b8a4e939f52c4989d39e4533ed8e41b7fe16d7549e8f"
     },
     "sc2-10-q18": {
       "sha256": "38e2e60f9914d957985f726b225bd6f8024ae1add61af0d4b0e618769a68f845"
@@ -19493,10 +19493,10 @@
       "sha256": "71be1d710d9c07fe62a034487cff4324365124ad8296fcc31c32c9c75f92ac71"
     },
     "sc2-11-q38": {
-      "sha256": "65a773050b833becd9d37cad994abed9ab698cc478c92e6b1b1cd8d68dc12859"
+      "sha256": "adbaecc42e72361a952e462dc2f12bb283ba6b742e7dad1d52f4dc7812cd2356"
     },
     "sc2-11-q39": {
-      "sha256": "76683f57da5c5907cf250dda0522753f991f7fcd88818f6cc2262793e939ab38"
+      "sha256": "c62a5acfdfca44d5eb246c1c484c6cce5f59215267b87e4475abdea106660339"
     },
     "sc2-11-q40": {
       "sha256": "972b1cf13adc5bc5aea55a52773db45ae2b2adb7c93c7b2794a0e5e2c852e838"
@@ -19508,7 +19508,7 @@
       "sha256": "e4c61a6f06dc83eb7c846f0d7307a18c1ff97c49d3ac86c6e9a1d05c3d539fe0"
     },
     "sc2-11-q43": {
-      "sha256": "14f0409ae02c40e9392db768a7839d1e96c336b97f7a1e0b6deabe505d1f2004"
+      "sha256": "0415c2b98d37a73936c64a328355d7d9d9939c77c0d94b23698f444121e5a3f4"
     },
     "sc2-12-q39": {
       "sha256": "52686d7616863c2bfacbd4c4f7c0709d22b8e3d06abf177039ef0a1f70a76179"
@@ -19661,7 +19661,7 @@
       "sha256": "2fc30873ae93fbe4d63c52fa63259d55d9013060863ea26a4533d62f80a8b293"
     },
     "sc3-05-q43": {
-      "sha256": "a2fd6b70b21ba1f34caaa598cce2948316ff57933dd1b6493b1518f6359608c9"
+      "sha256": "0c142e87ac316d0b4934b66b733241ebd1a026938e40b2c2bf1f47c2d0bd0c5d"
     },
     "sc3-06-q08": {
       "sha256": "d2519945d52797bed9ac51831a6da45352ea93ae62868dccf1112ffabe2590f7"
@@ -19718,7 +19718,7 @@
       "sha256": "6f62c77166f42a2fd0b402edce65d314a83682233b5b13d9646e2fabe18f4ead"
     },
     "sc3-09-q41": {
-      "sha256": "01d803fc9ac81412fc242c3efdc4b347c1d45aa753897255810ca070a111f938"
+      "sha256": "5b2c4cfc1e047ec207fe04f1d309038f4d8545e43609c9897f20835227a2e513"
     },
     "sc3-09-q42": {
       "sha256": "47c3c1b9b6ecc0392c57f611021f5b22dfb3a3bb703d9d2ab1969dfe674ec086"
@@ -19990,11 +19990,6 @@
       "sha256": "6aab06b13785eb4f7f759b2885dcfef89d0a775a1eb4acc4950c0ee1674ce83b",
       "illustrative": "産業別就業者の割合の変化を説明するために作った典型的な例の数値で、実際の統計ではない。"
     },
-    "hso-11#3 図1 第1回総選挙の有権者の割合": {
-      "sha256": "18c7e52449b0eb92ade69dd3a82c2c663f80ba94de6b0c6aaacd69bff3f15ab4",
-      "source": "soumu-senkyo-ayumi",
-      "checked": "総務省の選挙の歩みの資料にある、1890年の有権者の割合（約1.1％）を、中学の歴史の同じ数値と照らし合わせた。"
-    },
     "hso-16#3 図2 主力艦の保有比率（米・英・日）": {
       "sha256": "c0ca780b14a722f8be4bcee49aedffdf00fbd408d8ddcdd8d072f200c5d7029a",
       "checked": "ワシントン海軍軍縮条約で決めた主力艦の保有比率（米5・英5・日3）を、条約の内容と照らし合わせた。",
@@ -20014,19 +20009,6 @@
       "sha256": "cb096394779ec55b7962ef186c8c0abcc035c3f4d3b459f2e6548ee7abe80bb3",
       "source": "enecho-energy-2024",
       "checked": "要点の gso-14#5 の図と同じ値（資源エネルギー庁「令和6年度エネルギー需給実績（確報）」の発電電力量から計算した割合）。読み取り方の数値（原子力25.1→9.4％、太陽光・風力など2.2→15.6％、火力は両年度とも6割超）も同じ表から確かめた"
-    },
-    "jtk-36-q09 演習の図": {
-      "sha256": "f10b82e383101f72c5bcf0fbc386ccba5d611e3b99619bdb9afe99a4cbc836e8",
-      "source": "soumu-senkyo-ayumi",
-      "checked": "要点の jtk-36#5 と歴史総合の hso-11#3 と同じ値で、総務省の選挙の歩みの資料の1890年の有権者の割合（約1.1％）と照らし合わせた"
-    },
-    "jtk-39#1 図2 ワシントン海軍軍縮条約の主力艦の比率": {
-      "sha256": "8df3f1cad795d03c7582475c02ce0d098743eb6a436635b0f6517f97b8841e2f",
-      "illustrative": "統計の資料からとった数値ではなく、1922年のワシントン海軍軍縮条約で決められた主力艦の保有量の上限の比率（米5・英5・日3・仏1.67・伊1.67）をそのまま帯にした"
-    },
-    "jtk-39-q10 演習の図": {
-      "sha256": "3aeea7ab22553b4ed0a9f7eb8a322e4c15345ce2696a04e2042f61070d6b91cc",
-      "illustrative": "要点の jtk-39#1 と同じく、条約で決められた主力艦の保有量の上限の比率（5：5：3：1.67：1.67）をそのまま帯にしたもので、統計の数値ではない"
     },
     "sc1-06-q15 水100gにとける物質の質量": {
       "sha256": "41403c11e348561e4f9456f01bc4c93affbed7fdf4a733d712024c1d173b0476",
@@ -20184,14 +20166,6 @@
       "sha256": "01b12a25fd5c6bc85dbcd6e678964c5839446cbd1f395cc82e344f3099bfa726",
       "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
     },
-    "geo-14-q51 大阪府と周りの県の昼夜間人口比率（例の数値）": {
-      "sha256": "7489eb23a3df93dd38f338d76d4535eea7a1825b352abb64f93f290bdce4b5ad",
-      "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
-    },
-    "geo-14-q60 昼夜間人口比率（例の数値）": {
-      "sha256": "e2b77bd2368a4b5830036c0763ce9369194113f7f11be85446d52afd9a94da73",
-      "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
-    },
     "geo-15-q43 工業地帯の製造品出荷額の内訳（例の数値）": {
       "sha256": "b732f25b6204622a88bf19ef63e2b13215e29d004e94d3213001da87e177891d",
       "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
@@ -20252,20 +20226,12 @@
       "sha256": "583eedcd036cfccd89347968299a180dadf244bf5ecb38b0c008775f2eeea9c3",
       "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
     },
-    "geo-19-q40 ある市の人口と65歳以上の人の割合（例の数値）": {
-      "sha256": "5c26f4499a14acb717df001e5987b3661e19cd74e647f479485b006d10aa182c",
-      "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
-    },
     "geo-19-q46 ある商店街の店の数（例の数値）": {
       "sha256": "b87fa7b5017d42a7be3550cb19bc165e8a515eea6a4e5d849149362ae8f99032",
       "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
     },
     "geo-19-q56 商店街の店の数の移り変わり（例の数値）": {
       "sha256": "b6b5d255c2aaf655818aa10a0dd6a088fb9275bac4e79cdae1b03a3aed1cc2f8",
-      "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
-    },
-    "geo-19-q60 人口と高齢者の割合の移り変わり（例の数値）": {
-      "sha256": "a34fdc7d9d6f1b1f58e0eeed6c6a0f86c38a84b249f9059fb8d77e342ca51816",
       "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
     },
     "his-09-q42 江戸時代の終わりごろの身分ごとの人口の割合（おおよその値）": {
@@ -20645,10 +20611,6 @@
       "sha256": "f47fd80f0c6ff8de698b600f1e28adcf596dfc12074cb674376b87a0230481ca",
       "illustrative": "融点と沸点の平らな部分を読ませるために作った例の数値。実験の記録ではない"
     },
-    "sc1-09-q39 音の波形（横軸の1目もりは0.001秒）": {
-      "sha256": "40d0db267bc4c140ac1e488ba223310c9a3fb2bcb568b6876a9f4bd6651a0710",
-      "illustrative": "振動数を数えさせるために作った波形の例。1回の振動を2目もりにした"
-    },
     "sc1-10-q39 おもりの重さとばねののび": {
       "sha256": "b105403c4789f46dbc931f7b69219d0f6e368f9b7db00aced7a02532e881e3cf",
       "illustrative": "フックの法則を読ませるために作った比例の例。0.2Nで2cmのびるばねとした"
@@ -20664,10 +20626,6 @@
     "sc3-02-q38 水素イオンの数の変化": {
       "sha256": "db2a0ae54c298822350456c225480c209052030558fcb064ecbb097d7945a310",
       "illustrative": "中和で水素イオンが減って0になる点を読ませるために作った例の数値"
-    },
-    "sc3-09-q41 おもりの位置とエネルギー": {
-      "sha256": "467b6fa69d22ce7e8c68c3179daa0b07e03e435982cf6396bd78649509053d47",
-      "illustrative": "位置エネルギーと運動エネルギーの和が一定になることを示す例の数値（相対値）"
     },
     "sc3-15-q39 日本の発電量の割合（おおよその値）": {
       "sha256": "b48b608243f7f23b07fc4caa044bc74c6a711a04236eeba0e1d96325e9077b46",
@@ -20715,20 +20673,12 @@
       "sha256": "aed99c34548365a0b69aa15d47eccc2901b228f14e58524768a8d9136cd3beb6",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-01#5 図 速さが増える物体のx-tグラフと、2点を結ぶ直線（例の数値）": {
-      "sha256": "8f83217cace8ed3f4814f0489a3555d5452c695b9b15f2913101840c9f1e42bc",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-01#6 図 5打点ごとに切ったテープの長さ（0.1sごと、例の数値）": {
       "sha256": "36a11dae775eaf058a12c99e7f2f7362b21008730ad2a0dd1219d0e28e203716",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-02#3 図 初速度2m/s・加速度1m/s²のv-tグラフ": {
       "sha256": "28e92a7f7214eed8a24aed21459dc30191fc290ce5a6b75a839e83d1946736ff",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-02#4 図 速さの増え方がしだいに小さくなる運動のv-tグラフ（例の数値）": {
-      "sha256": "5589aa23310a321f90394ec0275449b8d2a34d191a024309b5efdfe8d8e11ab5",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-02#5 図 斜面を上って戻る台車のv-tグラフ（上向きを正）": {
@@ -20747,10 +20697,6 @@
       "sha256": "9875f63a9d1d6be770103909289132aacdc39d2dc7ca0509c56884bcd02624a4",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-03#5 図 空気の抵抗を受けて落ちる物体のv-tグラフ（例の数値）": {
-      "sha256": "d910009fd0fe1f2462356b9f333f2b5b84004c90fcc7f777894db176ad67e1ed",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-04#2 図 ばねにおもりをつるしたときの、力の大きさと伸び（例の数値）": {
       "sha256": "591cdb50cafe9119f31f2c0087e915c7ec4d69561fc2ba88958f05fba60eb868",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
@@ -20761,10 +20707,6 @@
     },
     "phy-05#2 図1 質量1.0kgの台車：引く力と加速度": {
       "sha256": "085c3f6dcd9d2c7b6403a7d7c162b95ed639226437bf0f8c9b46c46b488e755a",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-05#2 図2 引く力1.0N：台車の質量と加速度": {
-      "sha256": "ec953cc78561b2633d8046bd15cd9f6c3306a34342c803ee22bdb0b593b7114c",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-06#2 図 質量2.0kgの物体の速さと運動エネルギー": {
@@ -20783,29 +20725,9 @@
       "sha256": "933e35998e499138aef009fba0708f248fb035859db2f4a5dfded0c7d47fc96c",
       "illustrative": "比熱の代表値（水4.2・アルミニウム0.90・鉄0.45・銅0.38 J/(g·K)）を2けたに丸めた値で、大小を比べるための図。統計ではないので出典のページは付けない"
     },
-    "phy-07#3 図 80℃の水100gと20℃の水200gを混ぜたときの温度（例の数値）": {
-      "sha256": "4474eeee4dabf3ec3c33102818fffca0ff0915a096d71e0577a558aa72432d1a",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-07#4 図 −20℃の氷を一定の割合で加熱したときの温度（1気圧・例の時間）": {
-      "sha256": "eec7305b268dfc61147ef19c8ca1c3f9bdba97c87b091074646c462f026cfcce",
-      "illustrative": "物理・化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）。氷の比熱（約2.1J/(g·K)）は水（4.2J/(g·K)）の約半分なので、一定の割合で加熱すると氷の区間のほうが水の区間より温度が速く上がるように時刻を決めた（2026-12-05 に直した）"
-    },
-    "phy-08#2 図1 y-xグラフ（ある時刻の波形）": {
-      "sha256": "7f7c3de859cd6e8c169d684ba8420ccff0ecc29b2498cd4ede208ae943ec29c6",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-08#2 図2 y-tグラフ（x ＝ 0 の点の振動）": {
-      "sha256": "950dfc2196bb3c569bd06580f9e8e2a5ba814c23b8ad8bd6b96bcf25d926a0d6",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-09#1 図 いろいろな媒質の中の音の速さ（およその値）": {
       "sha256": "0c5e49040d04d15d2baf7d578c9738900bca7d1b5580e7b2d3d5eab839631918",
       "illustrative": "音速の代表値（空気0℃で331m/s、20℃で343m/s、水約1500m/s、鉄（縦波）約5950m/s）を丸めた値で、媒質による速さのちがいを比べる図"
-    },
-    "phy-09#3 図 振動数のわずかにちがう2つの音を重ねたときの波形（例）": {
-      "sha256": "034b17490c6722d38cf31dcb9fa5a0255d4bc5df46d08afe645251eb61d3088a",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-10#2 図 2つの抵抗の電圧と電流（例の数値）": {
       "sha256": "3c92749e8ae570890f7bcbf3349869b069653ee5e932580c59a61b6fa097385a",
@@ -20819,17 +20741,9 @@
       "sha256": "e3f554b3cb226da1f97e6259f5a03c4c66e270041009e7b34c400b5698a085c5",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-11#3 図 家庭の交流の電圧（50Hz・実効値100V）": {
-      "sha256": "1d51b0f041a7f0a31a628d85c40c78095abe42a888dcc3fca32873899fb78c7b",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-12#2 図 いろいろな装置の変換効率（およその値）": {
       "sha256": "73a99f9722b3f27314cc17c7052c77ca4c643bdb84ff0ce4c8a1950eb652c7c3",
       "illustrative": "装置の変換効率のおおよその目安（発電機・モーター・火力発電所・太陽電池・白熱電球）で、効率の高低の順を示す図。機種で値は変わる"
-    },
-    "phy-12#5 図 半減期8日の放射性物質の量の変化": {
-      "sha256": "85ea59b198b6af95d4aee31ea5d8e3cdac6f778bc2e9cd13befe9895876ac046",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-15#1 図 ボールをバットで打ったときの力と時間（例の数値）": {
       "sha256": "85c1fdd004c4c57697937889d4bf411ec0ef9408b2b92f16f06f0bb80baed316",
@@ -20839,88 +20753,20 @@
       "sha256": "3131d1d39ec14b4f35c97dc42806e0168c237a8113e8c080b4f428d669cb1dc7",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-17#1 図 単振動の変位と時間（振幅 2・周期 2s）": {
-      "sha256": "dd3b386d617ea8a114e16c795a57c82a3ece7d8e929f8d8d16f18a77d10bc117",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-17#3 図 ばね定数 20N/m のばね振り子の周期（π ＝ 3.14 として計算）": {
       "sha256": "b29f63c21c46ab94382990d4bf6cb3a462c6f8dc8a133b78ccf07cd54797dfe8",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-17#5 図 ばね振り子の位置とエネルギー（振幅 A、全エネルギー E）": {
-      "sha256": "cc1bbf6d0572ce969a018f269655c5df2a56427350675c96039ebfc2937ebdb4",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-17#6 図 中心から動き始める振動と、端から動き始める振動（周期 2s）": {
-      "sha256": "d1d87079f88627b2be91a40b1aa7e09ecd84efdee4f56c5cbabcd673096c9abe",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-18#2 図 地球の中心からの距離と、物体にはたらく万有引力（地表を1とする）": {
-      "sha256": "8f2dd8b8779a9eba35c5e2cdf2c83249c9909edb562d29a80936a224c6a01f9e",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-18#4 図 万有引力による位置エネルギー（地表の値を −1 とする）": {
-      "sha256": "0226ed46de07f3a0276484fc80eca9661bb7e980c263507e4d150d6a804855b0",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-19#2 図 温度一定のときの気体の圧力と体積（ボイルの法則・例の数値）": {
-      "sha256": "e5cd0e5b892fb57cfb7b96f9a628a76208353309a1290955516961683cbf5851",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-19#5 図 気体分子の速さの分布（同じ気体・2つの温度、例）": {
-      "sha256": "ca930ef85d62414e574cd44ba5d4182b5220b46acbc0d98faed0fbb70575366c",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-19#6 図 1mol の単原子分子の理想気体の内部エネルギー（R ＝ 8.3J/(mol·K)）": {
       "sha256": "90d1e3c62112a8742cda87d0eea94ed59d919f2a2981a9968a8e769c9ef5aa02",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-20#1 図 定圧で膨張する気体の p-V グラフ（色の部分の面積が仕事）": {
-      "sha256": "2e554761ce2bdad4683f40a2ad0c34821f8b2f0e50a3042bacaa0bd40c3871d0",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-20#3 図 単原子分子の理想気体 1mol を 1K 温めるのに必要な熱量（R ＝ 8.3J/(mol·K)）": {
       "sha256": "25d3fa3c45b36964903ca61ab55e40950208555613cb32b9816747ab8ed0b95c",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-20#4 図 等温変化と断熱変化の p-V グラフ（同じ点から膨張、例）": {
-      "sha256": "012ba25cb0274f89c2c4197b56566b9965ce7253cb1d927dacbb88c1905a70f8",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-21#1 図 x 軸の正の向きに進む正弦波（実線 t ＝ 0、点線 t ＝ T/4 の波形）": {
-      "sha256": "7be7172bda1459c3b0f5685242b354e3b800689bffac318ddad4f9b0c048bdf6",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-23#5 図 可視光線の色と波長（およその中心の値）": {
-      "sha256": "68c2c7cb06724da67accc400dcb2646a87677aa41ed3765e5d7216fde14bc5b9",
-      "illustrative": "可視光線の色ごとのおよその中心の波長（赤約700nmから紫約410nm）で、色の順と波長の長短を示す図"
-    },
-    "phy-24#6 図 単スリットの回折による明るさの分布（例）": {
-      "sha256": "17eb8a40ef68133da41519186781885d183b210de5a65529ca0c0bc303e09a54",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-25#3 図 正の点電荷からの距離と電位・電場（r ＝ 1 の値を1とする）": {
-      "sha256": "c142182fba675706ba5181c460715b041dbb687483a31854bf4447d415fb7a05",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-26#4 図 コンデンサーの電気量 Q と電圧 V（面積が静電エネルギー）": {
-      "sha256": "e1d53f133055ec8bd10aa524bc51ea3342a058eb7d4dcea9a95a4664eeb4ff08",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-26#6 図 抵抗を通してコンデンサーを充電するときの電流（例）": {
-      "sha256": "08f6a428a68a7a5c16b952f4ce825e633a2b6ce4393d06bad908039dabfffce1",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-27#1 図 電池の端子電圧と電流（起電力1.5V・内部抵抗0.5Ω）": {
       "sha256": "8cc6fed8271001892041e6a67079f1e1d1f5bfd1078a74ac4649b469eac94628",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-27#5 図 電球の電流電圧特性と、回路の条件の直線（起電力6V・抵抗20Ω、例）": {
-      "sha256": "6f38b7cf8d9b2cfe8efc8f7e62c5d0c4b046158dfbc3b309113195bde18a5e85",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-27#6 図 ダイオードの電流と電圧（例）": {
-      "sha256": "751a5f278049d026865e0aa570d0694d80b7b9b877f58bd5edd2c3a50637648c",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-29#1 図1 磁束 Φ": {
@@ -20931,18 +20777,6 @@
       "sha256": "aea018067b8177fbe5822dc39ea974060f7cf2a9919cde917caa6eb439455a9b",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-29#4 図 磁場中を落下する導体棒の速さ（例）": {
-      "sha256": "37b180a2a7e0542f5e17de76db06645e3f6ec8c9e9e8c8f878dd9eeeec5142e5",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-30#1 図 回転するコイルを貫く磁束と、生じる起電力（1周期分）": {
-      "sha256": "221318a315d3c88a0a465f9bc0e4f38a12b34a36ba6e1180cb2fb0f3a2066fc8",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-30#3 図 抵抗での電力の時間変化（交流の1周期）": {
-      "sha256": "99108f172fe914cb3f0b55c7ec2281eccf5a3e2e88640656990beaae43dd33f2",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-31#1 図 油滴の電気量の測定値（例の数値、単位 10⁻¹⁹C）": {
       "sha256": "cbccb359d4be1d14144376ff521c67ce44b14b60c5f41f857e508df3d6b27312",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
@@ -20950,22 +20784,6 @@
     "phy-31#3 図 光電子の最大の運動エネルギーと光の振動数（2種類の金属、例）": {
       "sha256": "ca24abb7ab27a4529f8dc871cabfb1e8dfee35ae939e5adc5e460a026c8566b4",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-31#4 図 光電管の電圧と電流（同じ振動数・2つの強さ、例）": {
-      "sha256": "cb57d22bc5d2b57897db81c52dc0a94cc7f17b679e6d599fd5786b3598b4d0cd",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-31#5 図 X線のスペクトル（例）": {
-      "sha256": "c308fe4dcb9d002bd851846502f41660d3e1462e629ee9478ef8359e26db5e28",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-32#2 図 水素のバルマー系列の主な線の波長": {
-      "sha256": "c16b7ed231431a2a28e20dbbb77f0b514d068f7bb4142455e5d33a31eef76b96",
-      "illustrative": "水素のバルマー系列の線の波長（656・486・434・410nm）を、ボーアの式で計算した値と照らして1nmに丸めた図"
-    },
-    "phy-32#4 図 核子1個あたりの結合エネルギーと質量数（およその形）": {
-      "sha256": "aadc2df6a2bebca8a8abead1feb03be9259b66e77f4158e5d468b726deeb494e",
-      "illustrative": "核子1個あたりの結合エネルギーの代表値（²H 1.1、⁴He 7.1、¹²C 7.7、⁵⁶Fe 8.8、²³⁸U 7.6 MeV など）を結んだおよその形で、鉄の付近が最大であることを示す図"
     },
     "phy-01-q09 物体の位置と時間": {
       "sha256": "ce85ea10094cae32319fde366084311bb2469e993e914cc0db1df4943177ac0d",
@@ -20987,61 +20805,17 @@
       "sha256": "c3949b5b6e329fb8487cf4b4a4ef3cb6af192a127e67a319b70ab1056f9dde2d",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-07-q10 加熱した時間と温度（1気圧）": {
-      "sha256": "7830f0ccf86bd53ec1546a0a7906ee217d79857346d7b55a6cf0a730cd2bd482",
-      "illustrative": "物理・化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）。氷の比熱（約2.1J/(g·K)）は水（4.2J/(g·K)）の約半分なので、一定の割合で加熱すると氷の区間のほうが水の区間より温度が速く上がるように時刻を決めた（2026-12-05 に直した）"
-    },
-    "phy-08-q05 右向きに進む波の波形": {
-      "sha256": "63cfd140b9974882bad6dfeab5e3108c13a165372c1a7a7ebbc99d7a4a024187",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-08-q09 縦波を横波のように表したグラフ": {
-      "sha256": "cd69276c73036bd4ed5c808ae990ac9ac6a9c1ba1c5e9554e1a2f4ccb8d09ada",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-08-q12 波の波形": {
-      "sha256": "67928fabf54a92a49be126e688eb17329dbff0eb1bb755f57c0c1fad4232bf4b",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-08-q13 図1 t ＝ 0 の波形": {
-      "sha256": "8ffb38059a68fed93683105f153c8a278bcf2b8137dea36eaaf215446b208b11",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-08-q13 図2 ある位置の振動": {
-      "sha256": "5c8551101cf1576bf8bd5c6782452ab8df542d31c8c5c98d9dd31ea235d3305d",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-12-q09 放射性物質の残っている割合": {
-      "sha256": "bbfdbadb6b1812093d411d096526dc5d52ecd98c6b41cef179878182230b8119",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-15-q11 物体が受けた力と時間": {
       "sha256": "74035754bd161db02da153729aec9b6c59029bb29d0c4358b0144110dc3b015a",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-17-q10 単振動の変位と時間": {
-      "sha256": "363f4d96bf8d7abac44e3ce87f5f3d27d65ed95c7ef0476c7c11981f4b1a7ba4",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-19-q13 2つの温度の等温線": {
-      "sha256": "2518940063eb2a24981d70bec107c30b6c5fc2c306e0ffdd8b6bcf14dfbf9694",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-29-q10 図1 磁束と時間": {
       "sha256": "ea6627d5c1b901d14ac8ce1d968d02481a4b408674151ef7b18529fd223a4715",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-32-q11 放射性の原子核の数（はじめを100とする）": {
-      "sha256": "3fd7783d05b17053b4711616cb8bfbceacbb8ffbd10ba0ea5f13ff862b353f5b",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "chm-02#4 図 −20℃の氷を一定の割合で加熱したときの温度（1気圧・例の時間）": {
       "sha256": "cdcca95f9fde7501bf59d5af7ef032af1a62444d66728f9a28839cb32087cb84",
       "illustrative": "物理・化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）。氷の比熱（約2.1J/(g·K)）は水（4.2J/(g·K)）の約半分なので、一定の割合で加熱すると氷の区間のほうが水の区間より温度が速く上がるように時刻を決めた（2026-12-05 に直した）"
-    },
-    "chm-03#5 図 半減期 5730 年の ¹⁴C の残っている割合": {
-      "sha256": "cdae3a02ac2cb267d7361b4800223dbfb1a91b143c01bf91cc2f5f94e7c638fc",
-      "illustrative": "¹⁴C の半減期 5730 年（理科年表などの代表値）から、残る割合 (1/2)^(t/5730) を計算した値で描いた図"
     },
     "chm-03#6 図 塩素の同位体の存在比": {
       "sha256": "df08453ecf7d3b18905ca4747b44e58a7aa8cfe7607723465d91f963d8201a93",
@@ -21059,10 +20833,6 @@
       "sha256": "e1ec6fb17b6d765a5fa8749b605c6902e560edab77e7b19aa699dfab19db53bd",
       "illustrative": "ポーリングの電気陰性度の代表値（F 4.0、O 3.4、N 3.0、Cl 3.2、C 2.6、H 2.2 など）を2けたに丸めた値の図"
     },
-    "chm-07#2 図 ハロゲンの単体の沸点（℃、およその値）": {
-      "sha256": "d4681d87bcfe775747f6a452515d71868920f996c25c4630bc189f24f9da518e",
-      "illustrative": "ハロゲンの単体の沸点の代表値（F₂ −188、Cl₂ −34、Br₂ 59、I₂ 184℃）を丸めた値で、分子量とともに高くなることを示す図"
-    },
     "chm-07#3 図 14〜17族の水素化合物の沸点（℃、およその値）": {
       "sha256": "96e171d7ff6c3c111ac843df6f6a929e97f7ec103b7a15d1a1398c9908cf75eb",
       "illustrative": "14〜17族の水素化合物の沸点の代表値（H₂O 100、HF 20、NH₃ −33、CH₄ −161℃ など）を丸めた値で、水素結合をもつ第2周期の化合物が高いことを示す図"
@@ -21071,37 +20841,13 @@
       "sha256": "0e5150cef900292fb69155713c9dc43c07e76e1badcc43a5dc4b08af76adb2b0",
       "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "chm-10#5 図 身のまわりの水溶液の pH（およその値）": {
-      "sha256": "45073a77cee5c81e0ae37fa17663cda5f52dd083ff7a34e5ead7dcd824261fb8",
-      "illustrative": "身のまわりの水溶液の pH のおよその目安（胃液約2、レモン汁約2、食酢約3、純水7、海水約8、石けん水約10、アンモニア水約11）で、酸性・塩基性の位置を示す図。製品で値は変わる"
-    },
-    "chm-11#4 図 0.10mol/L の酸 10mL に 0.10mol/L の NaOH 水溶液を加えたときの滴定曲線（計算値）": {
-      "sha256": "4f2809ea0e265126e3c4a546deee97e2b20be7e924180d2162a92cca80b03867",
-      "illustrative": "0.10mol/L の酸 10mL に 0.10mol/L の NaOH を加えたときの pH を、強酸は濃度から、酢酸は Ka ＝ 2.7 × 10⁻⁵ で計算した値で描いた図"
-    },
-    "chm-14#2 図 水・エタノール・ジエチルエーテルの蒸気圧曲線（kPa、およその値）": {
-      "sha256": "247304e6528d989e9669928bc359028d66586b266704856cada22ac7d87847b6",
-      "illustrative": "水・エタノール・ジエチルエーテルの飽和蒸気圧の代表値（1気圧での沸点 100・78・34℃ を通る）を丸めた値の図"
-    },
     "chm-14#5 図 1気圧の沸点での蒸発熱（kJ/mol、およその値）": {
       "sha256": "6f00cdb008e12c211b1103a5767136eef06eb34739ccd6dd23b49847ba02c49b",
       "illustrative": "1気圧の沸点での蒸発熱の代表値（水 41、エタノール 39、ジエチルエーテル 27 kJ/mol など）を丸めた値の図"
     },
-    "chm-15#1 図 一定量の気体の、温度一定での圧力と体積（例の数値）": {
-      "sha256": "e0921826c0a83f748a29d98203855953bbe9cc9e034cec8f5abb29b12177a7c9",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "chm-15#4 図 空気の成分の物質量の割合（％、およその値）": {
       "sha256": "86dbd1e8e80fd5df2188d0d039be84ceeda9b96878bda7254a6ff0ab40633a47",
       "illustrative": "乾燥空気の成分の物質量の割合の代表値（窒素約78％、酸素約21％、アルゴン約0.9％、二酸化炭素約0.04％）を丸めた値の図"
-    },
-    "chm-15#6 図 pV ÷ (nRT) の値と圧力（0℃付近・例）": {
-      "sha256": "2aadafb671a55468c23fc3fc6c90c0907cffa7092f7f73f0a3229752cbf6e426",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-17#3 図 硝酸カリウム・塩化カリウム・塩化ナトリウムの溶解度曲線（水 100g あたり、およその値）": {
-      "sha256": "621e1942a9d65a88d6c3e08e2420aa8424c9e915ca00a553ad04671fbbf3a5cd",
-      "illustrative": "硝酸カリウム・塩化カリウム・塩化ナトリウムの溶解度の代表値（水 100g あたり、20℃で 32・34・36g、60℃で 109・46・37g など）を丸めた値の図"
     },
     "chm-17#6 図 水 1L に溶ける酸素の物質量（1.0 × 10⁵Pa、×10⁻³mol、およその値）": {
       "sha256": "01633577aefa4a982b828be2de6c582d270c2a9d9424b86d2561f943c4fb8241",
@@ -21111,53 +20857,13 @@
       "sha256": "7144925174e0e0e063502b48b94eba9f07d5aac5c07e7e9774b9033e570b8eca",
       "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "chm-18#3 図 水溶液の冷却曲線（例の数値）": {
-      "sha256": "8d2e647a9b7569753b3ccbda01d9a8510df525d8a8ba580899bab22e46e1fbd3",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "chm-19#5 図 主な結合の結合エネルギー（kJ/mol、およその値）": {
       "sha256": "274df4c216a209df41d1d813962c49b4f1d729e6bc3ce5daf1b00f2ba17fb6c9",
       "illustrative": "結合エネルギーの代表値（H−H 436、Cl−Cl 243、H−Cl 432、O＝O 498、O−H 463、N≡N 945 kJ/mol など）を丸めた値の図"
     },
-    "chm-19#6 図 水酸化ナトリウムを水に溶かしたときの温度変化（例の数値）": {
-      "sha256": "48d317cdec8b31f88d12e15276fd6654b2c9b98a0f9f89d7fa96210e77625cae",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-22#1 図 過酸化水素の分解での濃度と時間（例の数値）": {
-      "sha256": "23dc6b235627a00b46322cefec4bb5ec661659c9c8370ef57c4d25da2e4c1fcb",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-22#5 図 分子の運動エネルギーの分布（低温と高温、模式図）": {
-      "sha256": "576aedb3a860526221cada30e5d576ba3a454842ec40b0164b2dc56b6f469c13",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-23#1 図 H₂ ＋ I₂ ⇄ 2HI が平衡に達するまでの物質量（1L、例の数値）": {
-      "sha256": "65769d8fa393f9b4e45be8f353b43d1fcef53a22494fa860b861b4b999e8fb65",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-23#6 図 平衡時のアンモニアの体積の割合と圧力・温度（およその形）": {
-      "sha256": "df43ea0a2a101fd008c5e2bc31063e7fc0766ab722d9c4642204346b25ecbfe9",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-24#2 図 酢酸の濃度と電離度（Ka ＝ 2.7 × 10⁻⁵、計算値）": {
-      "sha256": "6de7ce8bbeb91a9fb9d770af14ae37ff286998060091792b4650bd5765cedb84",
-      "illustrative": "酢酸の電離度を Ka ＝ 2.7 × 10⁻⁵ として α ＝ √(Ka ÷ c) で計算した値で描いた図"
-    },
-    "chm-28#4 図 直鎖のアルカンの炭素数と沸点（およその値）": {
-      "sha256": "d4c4a983a6282eff4db5dcf804d72c6e3226022a1d4f0fb0b79ff13f32dab3a7",
-      "illustrative": "直鎖のアルカンの沸点の代表値（メタン −161、エタン −89、プロパン −42、ブタン −1、ペンタン 36、ヘキサン 69℃）を丸めた値の図"
-    },
-    "chm-32#6 図 酵素の反応速度と温度（例）": {
-      "sha256": "13b7acece8ef503be7371504ec1ae695e922efef45303ecd276ddb7fb5f19bd7",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "chm-02-q09 加熱した時間と温度（1気圧）": {
       "sha256": "65e7f64ee7e39432776e366f755c4b75e22ddb25e1726b4657b17154c8a7b86c",
       "illustrative": "物理・化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）。氷の比熱（約2.1J/(g·K)）は水（4.2J/(g·K)）の約半分なので、一定の割合で加熱すると氷の区間のほうが水の区間より温度が速く上がるように時刻を決めた（2026-12-05 に直した）"
-    },
-    "chm-03-q12 ¹⁴C の残っている割合": {
-      "sha256": "38323d8b478cc588c64aca7a4c134a987cd48da3a8e04cb8412a9bcdee3d0c22",
-      "illustrative": "¹⁴C の半減期 5730 年から残る割合を計算した値で描いた問題の図"
     },
     "chm-04-q09 イオン化エネルギーと原子番号": {
       "sha256": "6ff882e2edd96dde40e855e9cc2d82e1a6513a4f06986a9f5bf89921da6e2bcf",
@@ -21169,34 +20875,6 @@
     },
     "chm-09-q09 加えた塩酸の体積と発生した水素の体積": {
       "sha256": "28b019604db0a8f0d6107c7682d076c88f8faea4411885b093bda858a0397703",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-11-q09 滴定曲線": {
-      "sha256": "8a48c04ff3e6527d42a97d33dc201682737678bf7b56aff2469fc6dbb880ca67",
-      "illustrative": "0.10mol/L の塩酸と酢酸を 0.10mol/L の NaOH で滴定したときの pH を計算した値で描いた問題の図"
-    },
-    "chm-14-q05 蒸気圧曲線": {
-      "sha256": "aa72141f99036c5ebc86a0bd6e576bb1aad7b8dbc7f8139114a751d6bcc1280e",
-      "illustrative": "水・エタノール・ジエチルエーテルの飽和蒸気圧の代表値を丸めた値で、要点の図と同じ値を使った問題の図"
-    },
-    "chm-15-q10 pV ÷ (nRT) と圧力": {
-      "sha256": "3fbc07e40e2a17e3eeb284d684fc885b15b9757456dc8517e8f7e8c41ffb24a8",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-17-q09 溶解度曲線（g/100g 水）": {
-      "sha256": "765f0f054d9933c10f8fd08f3f3796fe1f829fc16af33a2facce004102fb4f6b",
-      "illustrative": "3つの物質の溶解度の代表値を丸めた値で、要点の図と同じ値を使った問題の図"
-    },
-    "chm-18-q10 水溶液の冷却曲線": {
-      "sha256": "8a48a40460fedc8735739a543dbb54e61923367d13c4e035fc3cb10370ff7c73",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-19-q11 溶解したときの温度変化": {
-      "sha256": "59dd4387af4c6be78c99c49c20f6780e70a39b4586f1f6fc1d9ed47b9f9e2fd9",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-23-q10 平衡時の NH₃ の割合（およその形）": {
-      "sha256": "061f939e778c1af61af8c83ea21f18221da5268413a0c8509198b16f478974e3",
       "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "gso-02-q19 領海と排他的経済水域を合わせた面積の大きい国（万km²、およその値）": {
@@ -21255,16 +20933,8 @@
       "sha256": "380c88418e240a0780599648fd331644e3704b67caa83b05c878a4e713448423",
       "illustrative": "公表された統計や年表に近いおよその値として示した数値で、出典の値と1つずつ照らし合わせてはいない。数の大小・順位・増減や年の前後を読み取る練習に使う。"
     },
-    "gso-14-q19 日本の原油と液化天然ガスの輸入先（％、およその値）": {
-      "sha256": "9ec198d67fd2b705998fb24312c74de0a25cf1ab72e905ac77a00bda2c9c1140",
-      "illustrative": "公表された統計や年表に近いおよその値として示した数値で、出典の値と1つずつ照らし合わせてはいない。数の大小・順位・増減や年の前後を読み取る練習に使う。"
-    },
     "gso-15-q15 世界の人口（億人、およその値）": {
       "sha256": "b44b32a37ff022d3e41f2ead78ef8f8c4e700c323b12fa6cc316637fb44a738d",
-      "illustrative": "公表された統計や年表に近いおよその値として示した数値で、出典の値と1つずつ照らし合わせてはいない。数の大小・順位・増減や年の前後を読み取る練習に使う。"
-    },
-    "gso-15-q19 おもな国の食料自給率（カロリーベース、％、およその値）": {
-      "sha256": "2202b80855b1b585d081aa3e34bcf150596e23e5950f5363aa52ffa97d9529cb",
       "illustrative": "公表された統計や年表に近いおよその値として示した数値で、出典の値と1つずつ照らし合わせてはいない。数の大小・順位・増減や年の前後を読み取る練習に使う。"
     },
     "gso-16-q17 世界の人口にしめる都市に住む人口の割合（％、およその値）": {
@@ -21315,10 +20985,6 @@
       "sha256": "1fb5533a357b9ca82cf93cbc49b22daa1cea16372b9ce83777e4bf1cfad4ff62",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-03-q20 雨粒の落下の速さと時間（模式図）": {
-      "sha256": "98259449298960e9bf675ba91804b4ee7b4fa3df189e1ff43f38b0d5dbd63ba8",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-04-q19 ばねを引く力と伸び": {
       "sha256": "8b1bcd19096f7650f62881f899e47966b049cc1a5a915b45b7f0ed4260ab049c",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
@@ -21355,10 +21021,6 @@
       "sha256": "d1de97c286018c58dcb43ec94f650051dd0313cb815cafaaae6340c13cb71e03",
       "illustrative": "物理・化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）。氷の比熱（約2.1J/(g·K)）は水（4.2J/(g·K)）の約半分なので、一定の割合で加熱すると氷の区間のほうが水の区間より温度が速く上がるように時刻を決めた（2026-12-05 に直した）"
     },
-    "phy-07-q20 湯と水の温度の変化（模式図）": {
-      "sha256": "7bad70d1e87e8484d0796d794da92580dfc58d68da780896ac859db459ccf71b",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-09-q19 弦の固有振動数と腹の数": {
       "sha256": "89448f2a8bf138e5d05130a71abc68b0ffd65fb317c86001a7dd98b0f7145c43",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
@@ -21380,32 +21042,8 @@
       "sha256": "87db028f53a762a3c6d8d439702b46fdd33ad3cd5c72ee113c1e6a8e1823e248",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-11-q19 交流の電圧と時間（模式図）": {
-      "sha256": "45d6ca83e560e7b670285d44a2b2c6215253bfdc779d7227e54731aa59b08a0e",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-11-q20 2次コイルの巻数と電圧": {
       "sha256": "a16c6c2c932646195dd8a8786dfde2b9f324e5146885cc1818852f29faa11f0d",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-11-q21 送電の電圧と失われる電力": {
-      "sha256": "9154d30fafc3bb2671c4fff37d9b8d0eecef3c1eb270b577e3c96a8291fc5faa",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-12-q19 放射性原子核の数と時間": {
-      "sha256": "88a2d4a61b67ba557423d4ea85919de77d2c8f2295c8a3fac6d9af15afefef64",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-12-q20 2種類の原子核の残っている数": {
-      "sha256": "4e64f291f051c830ca0887f4c885103ccfa880edb1b3b99f1a234f735bbace3d",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-13-q19 斜方投射の軌道": {
-      "sha256": "2a842eb51898074adeb06292d400619618eebd604d78e4aa54e2a21fb4a5e424",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-13-q20 投げる角度と水平到達距離": {
-      "sha256": "28a65902f7f3b22b6a410c4df7346e143e33bc38b22b0cac32b42f10ec71aa34",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-13-q21 速度の成分と時間": {
@@ -21416,24 +21054,12 @@
       "sha256": "0e444cec8cb13676e6838cf1b6d1dc67751e235ab7ccaa340ee8574005be90de",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-14-q20 つり合わせるのに必要な力と距離": {
-      "sha256": "fc1db4a47fd51d467caa8e3d3eeb9a9bba856d26834b562b0cc9ac5f6c94878f",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-14-q21 右端のおもりの質量と重心の位置": {
-      "sha256": "236d258f495d7c2adec8e3537e2982048e46ac80fa398874baa381c2406f9634",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-15-q19 ボールが受けた力と時間（模式図）": {
       "sha256": "833513fae75b68d06f68f1eb007a03b3a53160b5eab4000917a6abd1569591fe",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-15-q20 衝突前後の台車の速度": {
       "sha256": "fe3649b52a1b5e41ea5bbe91f134d33aaef1a4af41d7947d41a4ac7dd9b06cf3",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-16-q19 速さと向心力": {
-      "sha256": "8a3b5ffca1d6982a25703df390bb47e26a01cd4b853c9c25cb5c01ccf1c842fe",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-16-q20 回転軸からの距離と向心加速度": {
@@ -21444,84 +21070,28 @@
       "sha256": "58d8216b34328e403e534470f48ed2eda04c8ffe7f52c043a2dc9487a312b141",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-17-q19 ばね振り子の位置と時間": {
-      "sha256": "0e9d906d1e7a837c4cb199f8ff10de6562a386272faa719cb4205dd1316ff645",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-17-q20 単振り子の長さと周期": {
-      "sha256": "3f8ee8702b00fb144bd0f7cf643d3d4de77432f3c4761feebc93e2d1b170a23b",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-18-q19 地球の中心からの距離と万有引力": {
-      "sha256": "2f9e807773f587dd67124b633cfa04e7d64434c65784064f888707a574f443ce",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-18-q20 半長軸の3乗と公転周期の2乗": {
       "sha256": "f619818a126c22c522248ee06b226b042e7298496e403ab3206cc3a488e6d226",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-18-q21 人工衛星の軌道の半径と速さ": {
-      "sha256": "17c89258e34664c79f7aaea3df115c6f3160717218d3c3c8c23919cc68ad4af2",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-19-q19 気体の体積と温度": {
       "sha256": "d7a337a3930381990744a479210678e9641d59626434e388203575ac5094eb44",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-19-q20 温度一定のときの気体の体積と圧力": {
-      "sha256": "ec8dbee46b506871c41330cfdaa4e5ce85d8b4fad2e251d785452241bdb91d01",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-20-q19 定圧変化の圧力と体積": {
       "sha256": "61ee81524148454b90300aef0b6b2f9a61149139979902d47145a7285142fd4a",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-20-q20 等温変化の圧力と体積": {
-      "sha256": "04a355c6ddffded95c6b4752830b0333fd0ecd261a46c7a6ac45fa7061485439",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-20-q21 受け取る熱量と仕事": {
       "sha256": "2fe9cbef6d152d8842bbcdbaa0340e6028f06ee0a1489ce9a4d2a79de45ef417",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-21-q19 正弦波の波形": {
-      "sha256": "f9790a09ea3afdf26b684b7f37d1c6128fe83f239fb197e19a00ae27733593d2",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-21-q20 距離の差と合成波の振幅（模式図）": {
-      "sha256": "ce98514e251f6ad6204204ee4fa570bdfc18be72c6051dc76d07d1d216b5d0e1",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-21-q21 水深と水面波の速さ（模式図）": {
-      "sha256": "252bddcf1caca8c3069a1b3d7aa52314860ca50fb83882c565daf37ec57f40cd",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-22-q19 音源の速さと聞こえる振動数": {
       "sha256": "c763b2af3ce0158e32479d7953c8000e33b7b34048a04e191b084cbc2a5debc1",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-22-q20 通り過ぎる音源の音の振動数（模式図）": {
-      "sha256": "8ddba39bbff498a2defb94c85cc7987d5f3b5a592d6de8232ca6e271ff431730",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-22-q21 うなりの音の大きさ（模式図）": {
-      "sha256": "9897d14f710f19800cbdf70f92eb19598389320e7f9895c2daf5ce2c81ca2cd6",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-23-q19 物体までの距離と像までの距離": {
-      "sha256": "92c4e054261795a9358f1587cdab38c6a6465100417d2395d312419e4db473b6",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-23-q20 入射角と屈折角": {
       "sha256": "28a5c52122d63e5c6d32946c9c4dc29098262c22a6e502fd532d11c462c78905",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-23-q21 光の波長とガラスの屈折率（模式図）": {
-      "sha256": "3381904cc3e0c606e2d9cfcba8d5def8c10b275f52e933877246eeee5ae53785",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-24-q19 スリットの間隔と明線の間隔": {
-      "sha256": "69406dacf9d6bea2d010db8f87d92bfec3b05af51567fbc473b669010658b60d",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-24-q20 光の波長と明線の間隔": {
@@ -21532,10 +21102,6 @@
       "sha256": "e1aea5f1ca73d55df5a1d3559b5f0d73aaf39acccdecf49570b688183bb093c7",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-25-q19 点電荷からの距離と電場の強さ": {
-      "sha256": "58a9a5934c30d6d568b8a3c080d76af125f86946d9febbc678f46e422e1e7f20",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-25-q20 一様な電場の中の電位": {
       "sha256": "c330fe9181972a8a605385cdbbe90ef10189c87b7e5634c1d35283c786d864d6",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
@@ -21544,28 +21110,8 @@
       "sha256": "41a1d9378a060ef291f98913e6fa04721985d4941f78892690e20c1442a38fa1",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-26-q20 極板の間隔と電気容量": {
-      "sha256": "0e7c05c8a843d8ee8f9d84b4c6d0d870770e988d21bc9c8795968b3f9ba1f7ec",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-26-q21 充電中のコンデンサーの電圧（模式図）": {
-      "sha256": "508f00cac337247e86a517f2d6c7383cbba02bf19c7c31657fc667409f2d3709",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-27-q19 電池の端子電圧と電流": {
       "sha256": "624173170eba2b7721d140feb8f0e7ce175c23b367fdcaa8547fb304e4264465",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-27-q20 豆電球の電圧と電流": {
-      "sha256": "70c2b8ad67b8980ef685e22d56c3db016be1bd5257174b202455dac77b429fb6",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-27-q21 ダイオードの電圧と電流（模式図）": {
-      "sha256": "030e72f595bcf43eb47b4f50a014019061521be8e42ec85f9d9c39ae04756c06",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-28-q19 直線電流からの距離と磁場の強さ": {
-      "sha256": "5454a6fb50ef17116d73bfd0666ff8816365c2657b9b894cc5325b0e7bfb3bc1",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-28-q20 電流と磁場から受ける力": {
@@ -21584,37 +21130,8 @@
       "sha256": "81ec81a1e04df269560158463c5e33feab89616f594f8104f1ab8b2843cdd8b8",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "phy-30-q19 周波数とリアクタンス（模式図）": {
-      "sha256": "c15e55b3b9fc8990fe4942e0b392f14919cbe894fa96837e6c1d3ca0aaad91ac",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-30-q20 周波数と電流（模式図）": {
-      "sha256": "89ce9aad24ca298c6b53c4c56c52fe3b20f4bf3c8df5e250cb22ed95a0354d32",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-30-q21 電磁波の種類と波長の目安": {
-      "sha256": "f1c0db43372a2a19be78eef7f93376bb424e7f73670749374e733696611b16fd",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "phy-31-q19 光の振動数と電子の運動エネルギーの最大値": {
       "sha256": "197ef3b5d8aedc898a9d560101907988f7e61fadaa262fc908808ed8f7852847",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-31-q20 光電管の電圧と光電流": {
-      "sha256": "5e8547458f855d8a79bb6359ca9aaadb32136cefeac415dfd66bc77f93da8ca1",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-31-q21 X線の強さと波長（模式図）": {
-      "sha256": "d14a1f70ee6687977884d8971a992d5ceb5b58294515e042d8256ddbd3742775",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-32-q19 水素原子のエネルギー準位": {
-      "sha256": "0c5f3366019a4cfd86b69ba6c07208445930f10a05dc208d67d2a023d042a4a0",
-      "checked": "En＝−13.6/n² eV（ボーアの模型の式）で計算した値と照らし合わせた",
-      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "phy-32-q20 質量数と核子1個あたりの結合エネルギー（模式図）": {
-      "sha256": "8454246a4ed5b710129bc295db661206a45d5df3a17a55fe504352bf3709ba23",
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "chm-01-q19 溶解度と温度": {
@@ -21622,20 +21139,8 @@
       "checked": "理科年表などに載る硝酸カリウム・塩化ナトリウムの溶解度（g／水100g）の代表的な値と照らし合わせた",
       "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "chm-01-q21 エタノールと水の混合物の加熱（模式図）": {
-      "sha256": "146f92c0e9f09feb43addac38b0a19933bac93548c8ece04adc2e7cd5ceed533",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "chm-02-q19 セルシウス温度と絶対温度": {
       "sha256": "9b4c92c02270b01e8e8e28eb73ba09976d1f11703824c1991a52ee313f9783af",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-02-q20 ナフタレンの冷却（模式図）": {
-      "sha256": "070236a941d4e40e84ac7be8e9b1d2ff8ac5599cebcfdab00d163d45d893830d",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-03-q20 ¹⁴Cの量と経過した年数": {
-      "sha256": "902bfcbf5b425ea757bc644a5266cc2f370b41ff8f4b270b3e0164b5650ec2da",
       "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "chm-04-q19 原子番号とイオン化エネルギー": {
@@ -21673,42 +21178,12 @@
       "sha256": "ab259092763d4d2602cc5485c8eee892bc2487c72786128ef8254dc5da2cde91",
       "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "chm-10-q19 身のまわりの水溶液のおよそのpH": {
-      "sha256": "f3af7de1ef2d32639ebea4adb2ca349f236716aa06c346d9e61746d01ec99554",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-11-q19 酢酸と水酸化ナトリウムの滴定曲線": {
-      "sha256": "b8dd370d9524f2f9261efd2b04aed6f284a28883ae3336b15e636e3eef90129c",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "chm-12-q21 反応した銅と発生した一酸化窒素": {
       "sha256": "515131cb4fb4fad45f5c85f9c86b2cb5830d4505e59ce8337d2a2fd7aa294273",
       "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "chm-13-q20 金属の組み合わせと電池の起電力（例の値）": {
       "sha256": "2a469e364b7869e4fa38927c896d9abfcaa149dea4713504fe8a4813ca7442e9",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-14-q19 水とエタノールの蒸気圧曲線": {
-      "sha256": "d2c90b0b5789028755444b687311214cc7165d195f1e9be25d7d145699ee467e",
-      "checked": "水とエタノールの飽和蒸気圧の代表的な値と照らし合わせた",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-15-q19 pV/(RT) と圧力（模式図）": {
-      "sha256": "bde599b4981065baf177e40967334504551ae46b84302163a85dc1b857208983",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-17-q19 硝酸カリウムの溶解度曲線": {
-      "sha256": "ef0eea9a83b86773015f810d83c9552cbbcba43bd75f220a656c1bd4b8bc1575",
-      "checked": "理科年表などに載る硝酸カリウムの溶解度の代表的な値と照らし合わせた",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-17-q20 酸素の溶解度と温度": {
-      "sha256": "8aa7fdfc7993695d6bb2e5c5c7e7611cb7450e91a6c45a76f60a53b59a71d79d",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-18-q19 水とグルコース水溶液の冷却曲線（模式図）": {
-      "sha256": "dc45b92c4c09f62f43fc223fc6e49e73ef0f04660ea9fa1b7e0c20a77a5dc162",
       "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "chm-18-q20 溶質の物質量と凝固点降下度": {
@@ -21727,36 +21202,8 @@
       "sha256": "7e41265d0dd4d64bdfe32c9d71c2a2f5bf4e79160145b0752bfbc2993c0d4083",
       "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
-    "chm-22-q19 過酸化水素の濃度と時間": {
-      "sha256": "5e0c6cf53bff7377febf02724463e1feb6501ccd2ea68f151defa5881b0105df",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-22-q20 反応の進み方とエネルギー（模式図）": {
-      "sha256": "bda7944f6a78730c5c6679a0b566a923a381c119b67e57ff5d705c217ebb768e",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-23-q19 平衡時のアンモニアの割合と圧力": {
-      "sha256": "9c52fd92e7fe43ecb5d486924968d0c35706e31913dd4862b2f7760e57791189",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-23-q20 HIの物質量と時間": {
-      "sha256": "53ce0d26dbf7b8b7a07c425ace9e71815e5ccf5f8f465f7d9723cab755edce06",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-24-q19 酢酸のモル濃度と電離度": {
-      "sha256": "2962ca88e09c9229bbf81aaf1fe2646712fae182b7f743f6beb61690e5d37353",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-24-q20 塩酸を加えたときのpHの変化（模式図）": {
-      "sha256": "cc7ca58423d4fa4bb8fd55fe607d793de450f98d41d241e2a222ff793d1e1b17",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
     "chm-26-q21 アルカリ金属の単体の融点（℃）": {
       "sha256": "a5e16d5ee1cbe4eef8ab9e80d01b1184277b3f2b0cbb50f6a7c8a304f65e90e3",
-      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
-    },
-    "chm-32-q21 酵素のはたらきと温度（模式図）": {
-      "sha256": "db838a8733b233071bcdee8c8b1a1829da109331d5b6cc37ffad3d6bac1aef39",
       "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "gso-18-q26 洪水で被害を受けた人の数（1980〜2020年の合計、およその値）": {
@@ -21795,10 +21242,6 @@
       "sha256": "ba83edef516212bfca5a4412f66b6ed5f67f391934cded92f6270c6a44f21f1d",
       "illustrative": "国際連合の国際移民の統計を丸めたおよその値。受け入れる国と送り出す国のちがいを読むための図で、1つずつは照らし合わせていない。"
     },
-    "gtk-13-q25 持ち家の割合（％）と通勤・通学の時間（分）（例の数値）": {
-      "sha256": "468af7a3c8ea495d9d2a40423da9f404d1cdf447f6c5a45986953a6cd545d00f",
-      "illustrative": "大都市圏と地方圏のちがいを示す例の数値で、統計そのものではない。"
-    },
     "gtk-23-q24 オーストリアの国境を通る貨物の輸送手段（例の数値）": {
       "sha256": "92f44d184f5b32d1d02964ea347df260927381e182174535ab98976248eeb369",
       "illustrative": "上流側と下流側で船の割合がちがう傾向を示す例の数値で、統計そのものではない。"
@@ -21832,9 +21275,604 @@
       "sha256": "46f80273de4989fbe9c874e2e5494a573ecc0df53fed7ae370ca99f654340715",
       "illustrative": "金銀の流出が続き海舶互市新例で制限した流れを示す例の数値で、史料の数値ではない。"
     },
-    "jtk-49-q25 女性の雇用者の数と短時間の割合（およその値）": {
-      "sha256": "c57c32f24f4d8289a16b8b5b293571f2d949bf2c9d5096de5fc30170d26555e8",
-      "illustrative": "労働力調査の公表値を丸めたおよその値。働く女性の増加と短時間の割合の上昇を読むための図で、1つずつは照らし合わせていない。"
+    "jtk-36#5 図1 第1回総選挙の有権者の割合": {
+      "sha256": "29ba4b20471b3ee138f60af1277564d933c10c5fe3420c79c66b15b8089a8099",
+      "source": "soumu-senkyo-ayumi",
+      "checked": "総務省の選挙の歩みの資料にある、1890年の有権者の割合（約1.1％）を、中学の歴史の同じ数値と照らし合わせた。"
+    },
+    "hso-11#3 図1 第1回総選挙の有権者の割合": {
+      "sha256": "29ba4b20471b3ee138f60af1277564d933c10c5fe3420c79c66b15b8089a8099",
+      "source": "soumu-senkyo-ayumi",
+      "checked": "総務省の選挙の歩みの資料にある、1890年の有権者の割合（約1.1％）を、中学の歴史の同じ数値と照らし合わせた。"
+    },
+    "jtk-39#1 図2 ワシントン海軍軍縮条約の主力艦の比率": {
+      "sha256": "efc12ef2385247cda47ee008115961c63c201c744cda11cb3b0803f5496c67c8",
+      "illustrative": "統計の資料からとった数値ではなく、1922年のワシントン海軍軍縮条約で決められた主力艦の保有量の上限の比率（米5・英5・日3・仏1.67・伊1.67）をそのまま帯にした"
+    },
+    "phy-01#5 図 速さが増える物体のx-tグラフと、2点を結ぶ直線（例の数値）": {
+      "sha256": "028674bd60036aebfdd09aa5fe9728392b46a0b6a464fb4da079f84ecba85e37",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-02#4 図 速さの増え方がしだいに小さくなる運動のv-tグラフ（例の数値）": {
+      "sha256": "bb768f3540aa0d9b4c00e4c72d5fa1f96cb6e2e6d6dcd17a4b8f20d03b768417",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-03#5 図 空気の抵抗を受けて落ちる物体のv-tグラフ（例の数値）": {
+      "sha256": "60deb7cab34d880bed88b67cc5cc9aadf862291690fac77b9434bf63cbcd7606",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-05#2 図2 引く力1.0N：台車の質量と加速度": {
+      "sha256": "a07931b89f427c80ac4051a09e5da612f28775306aea655e147bb1069bdb4fab",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-07#3 図 80℃の水100gと20℃の水200gを混ぜたときの温度（例の数値）": {
+      "sha256": "36357639a96800f0a025afd14754bbf794dd0265732053b726bde3b47c8a214c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-07#4 図 −20℃の氷を一定の割合で加熱したときの温度（1気圧・例の時間）": {
+      "sha256": "5a927ebd1d0a99cabcb9d82b6b33bce64725205051a8fe04b98e9906d4f66e8c",
+      "illustrative": "物理・化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）。氷の比熱（約2.1J/(g·K)）は水（4.2J/(g·K)）の約半分なので、一定の割合で加熱すると氷の区間のほうが水の区間より温度が速く上がるように時刻を決めた（2026-12-05 に直した）"
+    },
+    "phy-08#2 図1 y-xグラフ（ある時刻の波形）": {
+      "sha256": "b18fc9014fc53013a0a12cd97724fa294fe3c41fa2064d2dcd4d35062d96744c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08#2 図2 y-tグラフ（x ＝ 0 の点の振動）": {
+      "sha256": "afac936566e0a289b9cb5f9cd6a3a1ada190242cef863347da145c3201d3bdf3",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-09#3 図 振動数のわずかにちがう2つの音を重ねたときの波形（例）": {
+      "sha256": "b59d6d7c7031c61398da194e7632188b1adf7a8cd17e5449672a81c50d74b0f7",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、2つの正弦波の和の式で描き直した例の形（うなりの包絡線の形と周期は前と同じ）。"
+    },
+    "phy-11#3 図 家庭の交流の電圧（50Hz・実効値100V）": {
+      "sha256": "6ad6a01a358697b3bd5e255b6b201834be9d17affe7389d55d59b5434e79766d",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-12#5 図 半減期8日の放射性物質の量の変化": {
+      "sha256": "96ff6fa3f762514436b9d598ac7c86e1dbd9bccdb3901fdad4fe4a15c0ebde4a",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-17#1 図 単振動の変位と時間（振幅 2・周期 2s）": {
+      "sha256": "af9a042c81b89917e07ad8b86ef15655971df376013db48fd548f9f19db6e582",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-17#5 図 ばね振り子の位置とエネルギー（振幅 A、全エネルギー E）": {
+      "sha256": "2c19a6dbb3a275add12734541a77ad0d96524d074778b3b05196e404f2025059",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-17#6 図 中心から動き始める振動と、端から動き始める振動（周期 2s）": {
+      "sha256": "f3b9a4931d1b4d8c137aaadadcf79f1fa826f4c9e5f359983cd8075da84e83e7",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-18#2 図 地球の中心からの距離と、物体にはたらく万有引力（地表を1とする）": {
+      "sha256": "18906cdd2f6d9eff970ffccc7f6c907972fed02727665aa3e519f513116a72fa",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-18#4 図 万有引力による位置エネルギー（地表の値を −1 とする）": {
+      "sha256": "64a80bbcc3296a4ea78f4dae73a054e1225a36d5b0d7e78a13d9247e79d47716",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-19#2 図 温度一定のときの気体の圧力と体積（ボイルの法則・例の数値）": {
+      "sha256": "14e9aaafa657773488e48ce20ebef8bb17002ff8647720a0ef3cd1ab6bfa7b3a",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-19#5 図 気体分子の速さの分布（同じ気体・2つの温度、例）": {
+      "sha256": "57446cae4de13daf21bc38a08a4eb184fd5dea51bffc3398e6cb74eec70a6a99",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、マクスウェル分布の式で描き直した例の形（高温で山が右へ移って低く広がる形は前と同じ）。"
+    },
+    "phy-20#1 図 定圧で膨張する気体の p-V グラフ（色の部分の面積が仕事）": {
+      "sha256": "0fe008bce8383370729423d2fb9448c96f2147cea549a7bf2d343bafbfe9b06c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-20#4 図 等温変化と断熱変化の p-V グラフ（同じ点から膨張、例）": {
+      "sha256": "b202c76a8583b26c15f57fbd380a4980e800949f2a3575f6c76f618f408771d6",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-21#1 図 x 軸の正の向きに進む正弦波（実線 t ＝ 0、点線 t ＝ T/4 の波形）": {
+      "sha256": "30bae3f0b392a458483129497d5570c8c25ab79e42f53a73d5b6f6be3a3a4356",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-23#5 図 可視光線の色と波長（およその中心の値）": {
+      "sha256": "6f71daba03a98b747a505879aa04c0ccb7b18004575d5001ec8247700eabab94",
+      "illustrative": "可視光線の色ごとのおよその中心の波長（赤約700nmから紫約410nm）で、色の順と波長の長短を示す図"
+    },
+    "phy-24#6 図 単スリットの回折による明るさの分布（例）": {
+      "sha256": "ad43b314ca73460ec8ab6f46bf2ca1bdba056f4feca99e3d3b371c5cf7e557e3",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-25#3 図 正の点電荷からの距離と電位・電場（r ＝ 1 の値を1とする）": {
+      "sha256": "2aea2f1a2d6edcb7971023a9cff710a81b0a42af8f1f5005475c1abf6ba41647",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-26#4 図 コンデンサーの電気量 Q と電圧 V（面積が静電エネルギー）": {
+      "sha256": "082f97783cdcc101474f7511fc59c7e275de9d7c3252535a97aa179d6fb09df6",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-26#6 図 抵抗を通してコンデンサーを充電するときの電流（例）": {
+      "sha256": "e43c2acc9e9dc67a5a089ebf538819ddd86534f2fd11df645031cde98e7bd47b",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-27#5 図 電球の電流電圧特性と、回路の条件の直線（起電力6V・抵抗20Ω、例）": {
+      "sha256": "25a21156b43b6fafccab38ed449ea58eca7098e0837c7213da0ece7340a76b07",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-27#6 図 ダイオードの電流と電圧（例）": {
+      "sha256": "8f90742ee2649598b39114b6428441a2c2a9d48c5fce04e5b67616714001e7fc",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-29#4 図 磁場中を落下する導体棒の速さ（例）": {
+      "sha256": "e8180a308ac37972e057476987f46c44cb7d7342088d202b04eca63b267d3ed9",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-30#1 図 回転するコイルを貫く磁束と、生じる起電力（1周期分）": {
+      "sha256": "f2386a93461699eb55af6c7ac14862befb2887a21f51bbb5bf404076c1424a98",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-30#3 図 抵抗での電力の時間変化（交流の1周期）": {
+      "sha256": "6c699c2247916899881deb6272d4abf518fb1a676e3c2376ce985db85d1b428f",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-31#4 図 光電管の電圧と電流（同じ振動数・2つの強さ、例）": {
+      "sha256": "91aa2530340019cb000b1251308775a5dcb3c23ce83d5bab0651952961349126",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-31#5 図 X線のスペクトル（例）": {
+      "sha256": "3cb2ed703816a01671d46b4398a0976772fd93d39a76a290de7ba20edb9af143",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-32#2 図 水素のバルマー系列の主な線の波長": {
+      "sha256": "50a78bcf16d40de2cc25705211599f113e8e93bd6e3c5124a974f854da4a4303",
+      "illustrative": "水素のバルマー系列の線の波長（656・486・434・410nm）を、ボーアの式で計算した値と照らして1nmに丸めた図"
+    },
+    "phy-32#4 図 核子1個あたりの結合エネルギーと質量数（およその形）": {
+      "sha256": "77b3f1e0a7e5c254b3cef25183899b1f45bbfd61825730a857c2cfd65f5730dc",
+      "illustrative": "核子1個あたりの結合エネルギーの代表値（²H 1.1、⁴He 7.1、¹²C 7.7、⁵⁶Fe 8.8、²³⁸U 7.6 MeV など）を結んだおよその形で、鉄の付近が最大であることを示す図"
+    },
+    "chm-03#5 図 半減期 5730 年の ¹⁴C の残っている割合": {
+      "sha256": "10229a848e173771e7e7a857b67618280d5483adafa62eec8570937195997404",
+      "illustrative": "¹⁴C の半減期 5730 年（理科年表などの代表値）から、残る割合 (1/2)^(t/5730) を計算した値で描いた図"
+    },
+    "chm-07#2 図 ハロゲンの単体の沸点（℃、およその値）": {
+      "sha256": "3cc9c29563a56e69ee914800cf6fa190026de190c48b62be801e46a7ff06fe52",
+      "illustrative": "ハロゲンの単体の沸点の代表値（F₂ −188、Cl₂ −34、Br₂ 59、I₂ 184℃）を丸めた値で、分子量とともに高くなることを示す図"
+    },
+    "chm-10#5 図 身のまわりの水溶液の pH（およその値）": {
+      "sha256": "e6b9e050ddfe649bdee1277f7c08732d747e7dcdb81db64ecf0cfd67e6baa1a6",
+      "illustrative": "身のまわりの水溶液の pH のおよその目安（胃液約2、レモン汁約2、食酢約3、純水7、海水約8、石けん水約10、アンモニア水約11）で、酸性・塩基性の位置を示す図。製品で値は変わる"
+    },
+    "chm-11#4 図 0.10mol/L の酸 10mL に 0.10mol/L の NaOH 水溶液を加えたときの滴定曲線（計算値）": {
+      "sha256": "5a21e24edae1442f7bb3f8079bf2b8d27c6ee55d89970572cf939c1cda61ecc5",
+      "illustrative": "0.10mol/L の酸 10mL に 0.10mol/L の NaOH を加えたときの pH を、強酸は濃度から、酢酸は Ka ＝ 2.7 × 10⁻⁵ で計算した値で描いた図"
+    },
+    "chm-14#2 図 水・エタノール・ジエチルエーテルの蒸気圧曲線（kPa、およその値）": {
+      "sha256": "c31e1ddb2a2499661a3fbdc58a1396f0d8b0c9705dc7d5614504447cdc9b091e",
+      "illustrative": "水・エタノール・ジエチルエーテルの飽和蒸気圧の代表値（1気圧での沸点 100・78・34℃ を通る）を丸めた値の図"
+    },
+    "chm-15#1 図 一定量の気体の、温度一定での圧力と体積（例の数値）": {
+      "sha256": "08aa9cacc8906dd15799b3cdacadfd65d0c457ca6aa6bbb69bbe2fd60d1df1b5",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "chm-15#6 図 pV ÷ (nRT) の値と圧力（0℃付近・例）": {
+      "sha256": "c494534c49c1a460bd3dacfce655bf96b8fa94ae593ea9072de5404e1324b7fa",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-17#3 図 硝酸カリウム・塩化カリウム・塩化ナトリウムの溶解度曲線（水 100g あたり、およその値）": {
+      "sha256": "93ecccf16eb7a432b75504ed04fc5ea2f1580ae484633f44f4a797ec0b420293",
+      "illustrative": "硝酸カリウム・塩化カリウム・塩化ナトリウムの溶解度の代表値（水 100g あたり、20℃で 32・34・36g、60℃で 109・46・37g など）を丸めた値の図"
+    },
+    "chm-18#3 図 水溶液の冷却曲線（例の数値）": {
+      "sha256": "fd36479af4ada1fc657c2e361dd6bbf22228d59e9c301d28f04d2d1164de8e57",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-19#6 図 水酸化ナトリウムを水に溶かしたときの温度変化（例の数値）": {
+      "sha256": "ab85fd20138db9c8843193204fb446bcd7af73999cb75c6040d03b342ddc8b3e",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-22#1 図 過酸化水素の分解での濃度と時間（例の数値）": {
+      "sha256": "55d1e0d0854c2e8787bd3a8f0fdf9fd43306cae7dcf7a3a97eee9e8ae4f68929",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-22#5 図 分子の運動エネルギーの分布（低温と高温、模式図）": {
+      "sha256": "66efbf54650275bfe84453551e2647428fc24cfb1bdabb396ea18b195f6b9c7c",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-23#1 図 H₂ ＋ I₂ ⇄ 2HI が平衡に達するまでの物質量（1L、例の数値）": {
+      "sha256": "e7f5a57fb3c5140149dbae80e8e962b7d7d10ddfa909e96a5e30c772546b41f9",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-23#6 図 平衡時のアンモニアの体積の割合と圧力・温度（およその形）": {
+      "sha256": "b6b3d0dbaa84934a4dcf3d4014a5c2153bf4379beb60fd88011062edc20e9409",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-24#2 図 酢酸の濃度と電離度（Ka ＝ 2.7 × 10⁻⁵、計算値）": {
+      "sha256": "2b275504c7aec54cec7d90e1052e3f203cfa0d8952c92df9d5210ca7f173e1b4",
+      "illustrative": "酢酸の電離度を Ka ＝ 2.7 × 10⁻⁵ として α ＝ √(Ka ÷ c) で計算した値で描いた図"
+    },
+    "chm-28#4 図 直鎖のアルカンの炭素数と沸点（およその値）": {
+      "sha256": "a0f8bded4c9781cd3e31792d0f9d8bb991266543915f1095bb8f8a628ec08d7b",
+      "illustrative": "直鎖のアルカンの沸点の代表値（メタン −161、エタン −89、プロパン −42、ブタン −1、ペンタン 36、ヘキサン 69℃）を丸めた値の図"
+    },
+    "chm-32#6 図 酵素の反応速度と温度（例）": {
+      "sha256": "0af574a92db4540927f732e930112064f89a7cdb4cc7a80a733a5b12498a4c65",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "geo-14-q51 大阪府と周りの県の昼夜間人口比率（例の数値）": {
+      "sha256": "b421f637d2089dc05d2b2129176edc00f224993c0493bce7926e7f42a0cee8d6",
+      "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
+    },
+    "geo-14-q60 昼夜間人口比率（例の数値）": {
+      "sha256": "cef4c0d6f95072f92ba92a5412fe5e639501a787e6c6fec303ae7e54a1cfcd78",
+      "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
+    },
+    "geo-19-q40 ある市の人口と65歳以上の人の割合（例の数値）": {
+      "sha256": "986643f126541b70c602592ebb311e7b2d6cbc62229d1354aa000fdc2a0b3c9b",
+      "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
+    },
+    "geo-19-q60 人口と高齢者の割合の移り変わり（例の数値）": {
+      "sha256": "e3ce52fbabb35eb964d7ac6a8e4f6ab5226e0d3d325b8c28a38e1c80bb5b05fb",
+      "illustrative": "学習用に作った例の数値（図の題に「例の数値」「例」と書いた）。実際の統計として示さず、図の読み取り方の練習に使う。"
+    },
+    "gso-14-q20 日本の原油と液化天然ガスの輸入先（％、およその値）": {
+      "sha256": "060ff07c75702d9d66e7f5bbe78cb4e94ba04eda7c67e0a060002927a56e8106",
+      "illustrative": "公表された統計や年表に近いおよその値として示した数値で、出典の値と1つずつ照らし合わせてはいない。数の大小・順位・増減や年の前後を読み取る練習に使う。"
+    },
+    "gso-14-q19 日本の原油と液化天然ガスの輸入先（％、およその値）": {
+      "sha256": "060ff07c75702d9d66e7f5bbe78cb4e94ba04eda7c67e0a060002927a56e8106",
+      "illustrative": "公表された統計や年表に近いおよその値として示した数値で、出典の値と1つずつ照らし合わせてはいない。数の大小・順位・増減や年の前後を読み取る練習に使う。"
+    },
+    "gso-15-q20 おもな国の食料自給率（カロリーベース、％、およその値）": {
+      "sha256": "fe7d62a2d42374394c1810f53cfa164d5e6e4515abcc878b473fb3171a8f215c",
+      "illustrative": "公表された統計や年表に近いおよその値として示した数値で、出典の値と1つずつ照らし合わせてはいない。数の大小・順位・増減や年の前後を読み取る練習に使う。"
+    },
+    "gso-15-q19 おもな国の食料自給率（カロリーベース、％、およその値）": {
+      "sha256": "fe7d62a2d42374394c1810f53cfa164d5e6e4515abcc878b473fb3171a8f215c",
+      "illustrative": "公表された統計や年表に近いおよその値として示した数値で、出典の値と1つずつ照らし合わせてはいない。数の大小・順位・増減や年の前後を読み取る練習に使う。"
+    },
+    "gtk-13-q25 持ち家の割合（％）": {
+      "sha256": "de4790e0c0764158f12dede0ada2d74e9e97585499fd23d667843d5101082a70",
+      "illustrative": "大都市圏と地方圏のちがいを示す例の数値で、統計そのものではない。2026-12-18、単位のちがう2つの量を1本の棒グラフから2つの棒グラフに分けた（値は同じ）。"
+    },
+    "gtk-13-q25 通勤・通学の時間（分）": {
+      "sha256": "38144249815e5f75488fc4e6f19e10c3d4a577249b7c96c703da420196e3fde6",
+      "illustrative": "大都市圏と地方圏のちがいを示す例の数値で、統計そのものではない。2026-12-18、単位のちがう2つの量を1本の棒グラフから2つの棒グラフに分けた（値は同じ）。"
+    },
+    "jtk-36-q09 undefined": {
+      "sha256": "ce4db2e23623c63449209827361fa08374f124144d7015a835a787eebde83147",
+      "source": "soumu-senkyo-ayumi",
+      "checked": "要点の jtk-36#5 と歴史総合の hso-11#3 と同じ値で、総務省の選挙の歩みの資料の1890年の有権者の割合（約1.1％）と照らし合わせた"
+    },
+    "jtk-39-q10 undefined": {
+      "sha256": "8992bf4fcae38ec98e39b2f5025e1b989cfa72a08ea7cf5e23c9332a0fb3b82c",
+      "illustrative": "要点の jtk-39#1 と同じく、条約で決められた主力艦の保有量の上限の比率（5：5：3：1.67：1.67）をそのまま帯にしたもので、統計の数値ではない"
+    },
+    "jtk-49-q25 女性の雇用者の数（百万人）": {
+      "sha256": "d7f7133a0b206021140dd673d5a9188d1dfd7f7a7c678fd9947dee9e4e256aed",
+      "illustrative": "労働力調査の公表値を丸めたおよその値。働く女性の増加と短時間の割合の上昇を読むための図で、1つずつは照らし合わせていない。2026-12-18、単位のちがう2つの量を1本の棒グラフから2つの棒グラフに分けた（値は同じ）。"
+    },
+    "jtk-49-q25 そのうち短い時間働く人の割合（％）": {
+      "sha256": "630646d8ce2b94b22b187c3efa9a461ece02585873f13e0df80ab8b3e7c97f20",
+      "illustrative": "労働力調査の公表値を丸めたおよその値。働く女性の増加と短時間の割合の上昇を読むための図で、1つずつは照らし合わせていない。2026-12-18、単位のちがう2つの量を1本の棒グラフから2つの棒グラフに分けた（値は同じ）。"
+    },
+    "sc1-09-q39 音の波形（横軸の1目もりは0.001秒）": {
+      "sha256": "238778e56fcb7d8eec7f272427ae19805ac8ac20b7450fa85ae3b77c2ce308e8",
+      "illustrative": "振動数を数えさせるために作った波形の例。1回の振動を2目もりにした2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "sc3-09-q41 おもりの位置とエネルギー": {
+      "sha256": "f2caab195d14e039324062af045d9afc6328c6a0cf890d781b4f82a4592dff53",
+      "illustrative": "位置エネルギーと運動エネルギーの和が一定になることを示す例の数値（相対値）"
+    },
+    "phy-03-q20 雨粒の落下の速さと時間（模式図）": {
+      "sha256": "630d7fc6fe0198645b57e61f621fa39e9db1d36d923d55fa8db25eda3f6a174d",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-07-q10 加熱した時間と温度（1気圧）": {
+      "sha256": "43beaf7a3e5521ec061b386fe00289285836b90cbaa493098d6b3d3276471ebf",
+      "illustrative": "物理・化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）。氷の比熱（約2.1J/(g·K)）は水（4.2J/(g·K)）の約半分なので、一定の割合で加熱すると氷の区間のほうが水の区間より温度が速く上がるように時刻を決めた（2026-12-05 に直した）"
+    },
+    "phy-07-q20 湯と水の温度の変化（模式図）": {
+      "sha256": "a23d60f09b3821d3a789c5db555e224a6b7bdd2576dc8d9b319ae4e72a488a1c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08-q05 右向きに進む波の波形": {
+      "sha256": "44d3bbe791c72d13346835473d621ad66603b887963a2c8fcb676c96936504a7",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08-q09 縦波を横波のように表したグラフ": {
+      "sha256": "cdc9e0fc0c6b05bfdfb582cc5897c33865d20455739b6171244e13995d736219",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08-q12 波の波形": {
+      "sha256": "664041761740fdb95ee21a1a7f0d1a0d9769d445a28418a2751a6e4b86c9395d",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08-q13 図1 t ＝ 0 の波形": {
+      "sha256": "232f2783b8e4677882facbfc91cfb99137d4e67106ce397f3d349ed53844371e",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-08-q13 図2 ある位置の振動": {
+      "sha256": "d84a53de48400951c32d664f3925544fef48304aea140440ece2c8f05412861f",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-11-q19 交流の電圧と時間（模式図）": {
+      "sha256": "9833c4fdeca4302c3f437ae91c3d942ad332f395de53400e291c888cc82dcfe7",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-11-q21 送電の電圧と失われる電力": {
+      "sha256": "cc498a54d7a9d9f0b02b368a11977bca46ef262060e22be8a872795e528f10f9",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-12-q09 放射性物質の残っている割合": {
+      "sha256": "0261033abad18f6c1c331b9153c54b191039b62741737e9d9ad0f2859a62dacf",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-12-q19 放射性原子核の数と時間": {
+      "sha256": "28544301657bc86b86113774a5ef19b885e57b9d75b114c614077a494cd25aa2",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-12-q20 2種類の原子核の残っている数": {
+      "sha256": "739bbb2167d09777adce0657a16c490a63ce550bc6bedca5fcc1f0bdd4b9b979",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-13-q19 斜方投射の軌道": {
+      "sha256": "558ec189afee98be30ebccc2ccf61cdb0e973a4d500b523ff05be60a8bf55939",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-13-q20 投げる角度と水平到達距離": {
+      "sha256": "9dd079ff7e397fa155e7239fdeb4d9a6a8cad5435ab113cdd4dbfed01e63d4f4",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-14-q20 つり合わせるのに必要な力と距離": {
+      "sha256": "a7ed65ff77ba598113fd581f378acae42d7974087460fc69460fbb2ef9def3db",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-14-q21 右端のおもりの質量と重心の位置": {
+      "sha256": "db99e131f2c10baa93ab808682b3e777e00886998d8c3d3f3fc2bfb05e85abd4",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-16-q19 速さと向心力": {
+      "sha256": "3b905607837a6f43b6817ad5ecf515da36a460f0dfbf58386eedce4fd38a0214",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-17-q10 単振動の変位と時間": {
+      "sha256": "f8e086f432a8a6cc55a9749ac177666975dc3bd63f9a97fd79f1ab3569331118",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-17-q19 ばね振り子の位置と時間": {
+      "sha256": "46660ffe74543b89ef902a796cae2ead42f2cd16a26093c7d54043022216ae25",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-17-q20 単振り子の長さと周期": {
+      "sha256": "ec9b1b705b2d62b03fa9827258ce2b60c764c0eeef27756465c3ecab4841029b",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-18-q19 地球の中心からの距離と万有引力": {
+      "sha256": "76c3d357afbee0e2882fbd05ff23c2d8ea6510632cff6bc51226de726932e547",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-18-q21 人工衛星の軌道の半径と速さ": {
+      "sha256": "70e8d69f838dba306cad9b06bdd9a04ac265da578a9df2328a070bae39a1a665",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-19-q13 2つの温度の等温線": {
+      "sha256": "86ea6448988347f5677b0c6023679e5f1e7979d0c08b05486e53460ac2714cbc",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-19-q20 温度一定のときの気体の体積と圧力": {
+      "sha256": "e9eeeed4789567b309d575f110ca56c105db4b853985833de25190246e520a1c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-20-q20 等温変化の圧力と体積": {
+      "sha256": "df3207ac7c636cfcbbfd30fefe38cd3cf7c3c3fae64e95ebf0b93b9df372e219",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-21-q19 正弦波の波形": {
+      "sha256": "237c880cedd100bca3c231b8ea8f8d3677db43ab83131266456ad7767d0941ed",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-21-q20 距離の差と合成波の振幅（模式図）": {
+      "sha256": "6ed7d257d51ffb18ab9c135cb5551656f87bed393c7b44e6e3001509b2ebaf68",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-21-q21 水深と水面波の速さ（模式図）": {
+      "sha256": "572b686c32b661613ec5d51878b52861ce11c2520c3f1c375eb8677e9494b8ee",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-22-q20 通り過ぎる音源の音の振動数（模式図）": {
+      "sha256": "a89babf025f879530f6e6818b5219ae38691a8de71231b3993569d9f5bd8dbf1",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-22-q21 うなりの音の大きさ（模式図）": {
+      "sha256": "32332b47db4561585608bcfa0f2c26926b6fea1c83e2695c82d3b742b5e3f5b7",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-23-q19 物体までの距離と像までの距離": {
+      "sha256": "f12c882434918c1a5f504b29e6d370d946889cf18be59a8b70531df80cf7f8b6",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-23-q21 光の波長とガラスの屈折率（模式図）": {
+      "sha256": "e3822f823bb331442f7393236a1424dc94ab3e5af2107c595f122ed4c9becc51",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-24-q19 スリットの間隔と明線の間隔": {
+      "sha256": "76a91f8d4f078b86c99b715f6d92fc8e5f66ca317791f5a70ecfac43531bfbe9",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-25-q19 点電荷からの距離と電場の強さ": {
+      "sha256": "7f1f495fbe2cbdfe8a6749c398e6edd535b208cf856b19e1b9f2730a93ef797d",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-26-q20 極板の間隔と電気容量": {
+      "sha256": "5c925d08e9bd0b7138aab1e11e3057144c09ec5a44a1bfe69abdebb0403e566b",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-26-q21 充電中のコンデンサーの電圧（模式図）": {
+      "sha256": "0d91ca6f71f86e712c968446981f141ef93cd30408d8699b5d15066b45c2363c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-27-q20 豆電球の電圧と電流": {
+      "sha256": "7ff962d45de4c715c6ed4218df960c220159d9e192c6f358efee8b016461add2",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-27-q21 ダイオードの電圧と電流（模式図）": {
+      "sha256": "a64392f7b9c8027319f3c4176a00f222c751a281cadb298a04cd3f543cc97e7c",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-28-q19 直線電流からの距離と磁場の強さ": {
+      "sha256": "83116ecfb0e161bbeec26da85bbb628397100dc4a4d54330044c7eb0b4d7fde6",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-30-q19 周波数とリアクタンス（模式図）": {
+      "sha256": "3df113785ba3394fc3597311a188b2fabb0459334338abcf2f824338521152e2",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-30-q20 周波数と電流（模式図）": {
+      "sha256": "fef51cada1c277743d574b48dadebc9abdf6f7765c2887a53cb598b78463458a",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-30-q21 電磁波の種類と波長の目安": {
+      "sha256": "955828aa766e568006d45df75e86aee16470051dbea693a2f8e727a0e07f68d7",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図2026-12-18、元の例の点をすべて通る式の曲線に点を細かくして描き直した（元の点が曲線の上にあることを計算で確かめた）。"
+    },
+    "phy-31-q20 光電管の電圧と光電流": {
+      "sha256": "d8106de578a5235d35835cca215b553656878de22e285d2de7a2c33f81ef56c9",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-31-q21 X線の強さと波長（模式図）": {
+      "sha256": "4d30a18c2e04ef70193401aed361731814bd080dc8614babb15b54a3121b0d7e",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-32-q11 放射性の原子核の数（はじめを100とする）": {
+      "sha256": "90f3edd0ba75b36dcb6c614a2114db5f7a94bb28af4c537edcb8849078f015c6",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-32-q19 水素原子のエネルギー準位": {
+      "sha256": "1fb6adf344c94cc21b47f965d7da6282087be4b7ef57b539de10cf38418dd19a",
+      "checked": "En＝−13.6/n² eV（ボーアの模型の式）で計算した値と照らし合わせた",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "phy-32-q20 質量数と核子1個あたりの結合エネルギー（模式図）": {
+      "sha256": "dd951cbed33eeefcaffbbf6dd7edbd920e8145ba0f49c173994cf38f8b8d80d5",
+      "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-01-q21 エタノールと水の混合物の加熱（模式図）": {
+      "sha256": "0e3864ce31f12a1180ac0353458d6864170dbce607173cf566d2c97589660a3d",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-02-q20 ナフタレンの冷却（模式図）": {
+      "sha256": "cdecb45a8a620969d55bc2bde49a8ffcc8e5ca7ac442471dc1841351c4c06b94",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-03-q12 ¹⁴C の残っている割合": {
+      "sha256": "80f4d73dbf6d3edc9c75e2aa37fa8d024b19871b9188ab52bc500ae8bc76b51a",
+      "illustrative": "¹⁴C の半減期 5730 年から残る割合を計算した値で描いた問題の図"
+    },
+    "chm-03-q20 ¹⁴Cの量と経過した年数": {
+      "sha256": "9bc5e66b6bf6fcafeb8d997e15670ba96a987903fe156da73019f335c6dee4ea",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-10-q19 身のまわりの水溶液のおよそのpH": {
+      "sha256": "5aa5582d52e4f505929c49e9d62441e5ca8e8019cf71a7af2ea60ed05f5f5397",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-11-q09 滴定曲線": {
+      "sha256": "2efcc823ddf76ad9f7e6aae1cfaab1ff5b2ff02c0dac37cbc6556b670b8892a8",
+      "illustrative": "0.10mol/L の塩酸と酢酸を 0.10mol/L の NaOH で滴定したときの pH を計算した値で描いた問題の図"
+    },
+    "chm-11-q19 酢酸と水酸化ナトリウムの滴定曲線": {
+      "sha256": "319c464bcc5550ecf94cf3411676fa8dca86aa15181ae22101a4305867173489",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-14-q05 蒸気圧曲線": {
+      "sha256": "29c15488c7bb7e35d87ce4ff08c0de7d48efe8233e199827fdada6b60f77c585",
+      "illustrative": "水・エタノール・ジエチルエーテルの飽和蒸気圧の代表値を丸めた値で、要点の図と同じ値を使った問題の図"
+    },
+    "chm-14-q19 水とエタノールの蒸気圧曲線": {
+      "sha256": "246434b88335575e540b9c513d644b4399ac453c0d9832681ce14e5db6d98c5d",
+      "checked": "水とエタノールの飽和蒸気圧の代表的な値と照らし合わせた",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-15-q10 pV ÷ (nRT) と圧力": {
+      "sha256": "00c1bce91ed7d07e77aeb80e7c9ebb6294e502fd386a649541e5b178114ad9e6",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-15-q19 pV/(RT) と圧力（模式図）": {
+      "sha256": "2963ba23722b253dcb351759a5ec2620874dc0aecda3bfc30e022acf966af1ae",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-17-q09 溶解度曲線（g/100g 水）": {
+      "sha256": "13ece7fdc042e539ba2a957793678a9deb425f03728e1439a08466de1bcc49dd",
+      "illustrative": "3つの物質の溶解度の代表値を丸めた値で、要点の図と同じ値を使った問題の図"
+    },
+    "chm-17-q19 硝酸カリウムの溶解度曲線": {
+      "sha256": "45dbf6b8af930cfda1b8862087195ce592d94bb40085037007c950b955aa6176",
+      "checked": "理科年表などに載る硝酸カリウムの溶解度の代表的な値と照らし合わせた",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-17-q20 酸素の溶解度と温度": {
+      "sha256": "9d54cf0976c8b1020f6c8ccafffc3dd6b5c3bf8ca9901dfa1d2c3b8e11b2c147",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-18-q10 水溶液の冷却曲線": {
+      "sha256": "ada70510d6182e6c5f76f5d89cb2b0c840c4d53830d06b687864fee66cd62afd",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-18-q19 水とグルコース水溶液の冷却曲線（模式図）": {
+      "sha256": "d24c22cd5d2b1d43b0b92ec2e401ca8d72921bc20ba6ad4733aa2dc28e64d698",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-19-q11 溶解したときの温度変化": {
+      "sha256": "512452f42177adcc2690567119621ee4df299f03119b06bc70046fce37a8c0f5",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-22-q19 過酸化水素の濃度と時間": {
+      "sha256": "0b9d5bac73d6e15bef9c1bd280c12c59a22053f83d2de208d9036db70fbe11b3",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-22-q20 反応の進み方とエネルギー（模式図）": {
+      "sha256": "15bf820235f4fb9685ac67a6549ecb7996933f6d011a1b028c3010790c9ee47e",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-23-q10 平衡時の NH₃ の割合（およその形）": {
+      "sha256": "87ebd3e699f629f03790c7c48cdb6df2a2ee49054d2ad19dc63b58bd0447738f",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-23-q19 平衡時のアンモニアの割合と圧力": {
+      "sha256": "dfbb90eb93d08acf62d84ed4558fcedc956e3ed87dcca8aa199ad832301e58ae",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-23-q20 HIの物質量と時間": {
+      "sha256": "a9a012066761daa6132c97218b53a05dd1d36afcdf6e82b157d02039590c3823",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-24-q19 酢酸のモル濃度と電離度": {
+      "sha256": "4ad09847f4d4f51de7410b05143973dbe57f8d98d26504b64bf96b4b96a72558",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-24-q20 塩酸を加えたときのpHの変化（模式図）": {
+      "sha256": "75d931d3250082c23643f3e1797122614a52c6ad5415c6f12f6f0deea4d13d91",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "chm-32-q21 酵素のはたらきと温度（模式図）": {
+      "sha256": "a9cbc9266285fd092bc75cca24ab5041072323315b678261ff321a10de889f19",
+      "illustrative": "化学の式や本文の説明に合うように作った例の数値、または代表的な値を丸めた数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
+    },
+    "geo-16#2 東京都と周りの県の昼夜間人口比率（2020年）": {
+      "sha256": "5ec060b7a35acb00e967675bd3c46ee613d711a937414bff6bc23e14e71d9dfc",
+      "source": "census-2020-commute",
+      "checked": "2026-12-18 に100の基準の線だけ足した。値は足す前の図と同じで、国勢調査（2020年）の昼夜間人口比率の公表値（東京都119.2・神奈川県89.9・千葉県88.3・埼玉県87.6）と同じ"
+    },
+    "sc3-12#3 図1 惑星の直径（地球を1としたとき）": {
+      "sha256": "67b08d88ecd2a6b79c91f13fd4849a695bedfdbf06bd6608bedca8c37d5ea03d",
+      "illustrative": "2026-12-18 に凡例だけ足した。値は足す前の図と同じ、理科年表などに載る惑星の赤道直径を地球を1として表した値（2けた）"
+    },
+    "sc3-12#3 図2 惑星の平均密度": {
+      "sha256": "64ab71de6f707542feedccd1fea441ec24344dc682b4b2399ab1bba1d65e1626",
+      "illustrative": "2026-12-18 に凡例だけ足した。値は足す前の図と同じ、理科年表などに載る惑星の平均密度（g/cm³、2けた）"
+    },
+    "sc2-10-q08 演習の図": {
+      "sha256": "d21dee51a37840d289e6b674e4dab8c4bf5d8d17d325dafd1e16ec11780560f8",
+      "illustrative": "例の数値。2026-12-18 に湿度を右の縦軸（％）へ分けただけで、気温・湿度の値は前と同じ"
     }
   }
 }

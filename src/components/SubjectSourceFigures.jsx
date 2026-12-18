@@ -2,7 +2,7 @@
 //   document … 史料（法令・宣言・手紙・日記などの文を、わかりやすく直したもの）。
 //               { title: '御成敗式目（一部をわかりやすく直したもの）', lines: [条文や文, …], label?: '資料1' }
 //   topomap  … 2万5千分の1などの地形図を、線と地図記号でかいたもの（幅300の座標）。
-//               { height?: 220, scale?: 25000, contours?: [{ h: 高さ(m), points: [[x, y], …], closed? }],
+//               { height?: 220, scale?: 25000, contours?: [{ h: 高さ(m), points: [[x, y], …], closed?, labelAt?（数字を置く点の番号） }],
 //                 rivers?: [[[x, y], …]], roads?: [[[x, y], …]], rails?: [[[x, y], …]],
 //                 symbols?: [{ x, y, s: MAP_SYMBOLS の名前 }], labels?: [{ x, y, text }], marks?: [{ x, y, text }],
 //                 spots?: [{ x, y, h }]（標高点）, north?: true }
@@ -56,7 +56,8 @@ export function TopoMapFigure({ figure }) {
       {(figure.sea ?? []).map((points, index) => <path key={`w-${index}`} d={path(points, true)} fill="#dbeafe" stroke="#93c5fd" strokeWidth="0.8" />)}
       {(figure.contours ?? []).map((contour, index) => {
         const major = contour.h % 50 === 0
-        const [lx, ly] = contour.points[Math.floor(contour.points.length / 2)]
+        // 数字は線のまん中の点に置く。川や道と重なるときは labelAt（点の番号）で置く点を変える。
+        const [lx, ly] = contour.points[contour.labelAt ?? Math.floor(contour.points.length / 2)]
         return (
           <g key={`c-${index}`}>
             <path d={path(contour.points, contour.closed)} fill="none" stroke={BROWN} strokeWidth={major ? 1.4 : 0.7} />

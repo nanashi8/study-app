@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-18T08:37:50.007Z",
+  "auditedAt": "2026-12-18T08:53:05.175Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 43742,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "52b8e87b79def8dd473ce95faa10e9d7626e08e6cce57a7c16ed7e618ba94b77"
+    "overallContentSha256": "b221081295b85d6280397e32dd58a43eb04eb3d563896f72c9ad21f58571afd1"
   },
   "completionCriteria": [
     "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "7dc4c43bfb62456d8918692c92032726b56039e8edf2f2512f61c37129a4ffd0",
+    "sha256": "d170475563929b5cc77bbde14bb59f3ebbc825fbf9ff4ac8ae6981a6b613c2bc",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -572,6 +572,7 @@
       "tests/session-size.test.mjs",
       "tests/sheet-layer.test.mjs",
       "tests/ship-from-clone-redo.test.mjs",
+      "tests/ship-from-clone-work-path.test.mjs",
       "tests/ship-slots.test.mjs",
       "tests/ship-tool-health.test.mjs",
       "tests/social-answer-leak.test.mjs",
@@ -599,6 +600,7 @@
       "tests/subject-choice-kind-audit.test.mjs",
       "tests/subject-choice-match.test.mjs",
       "tests/subject-content-audit.test.mjs",
+      "tests/subject-figure-clarity.test.mjs",
       "tests/subject-mask-dock.test.mjs",
       "tests/subject-point-blackout-screen.test.mjs",
       "tests/subject-point-coverage.test.mjs",
@@ -1361,7 +1363,7 @@
       "quizItemCount": 7577,
       "learningIdOrderSha256": "1d3076b818bc12e8ff5276723e6324a4bb8291deb469187e18416ca2e03ccd90",
       "quizIdOrderSha256": "1d3076b818bc12e8ff5276723e6324a4bb8291deb469187e18416ca2e03ccd90",
-      "contentSha256": "0d1ee794b48a441c3754c383c1606c90e57c049508f85e0c8977ad108f4c8380",
+      "contentSha256": "cbe1088b8b48677e3d7c6bb107091a648ba467f5e82277096e56b9469275b112",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1407,7 +1409,7 @@
       "quizItemCount": 3174,
       "learningIdOrderSha256": "6335d4ee590f4a7a209198b88223e7a7ec77be7cf739250ef0d58fab7df7383d",
       "quizIdOrderSha256": "6335d4ee590f4a7a209198b88223e7a7ec77be7cf739250ef0d58fab7df7383d",
-      "contentSha256": "5fd8483697e963986e3ff32173acb94af97174beb8632ae8aae397112df0940c",
+      "contentSha256": "67e06d2c9c2a48df88105a86c078fd18b69455ef28a204762f9a42d8a8f869af",
       "auditGateIds": [
         "inventory",
         "coreData",

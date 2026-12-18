@@ -909,6 +909,62 @@ function BatteryCycleDiagram() {
   )
 }
 
+// ── 原子・分子のモデル（2026-12-18、箱の中の小さな記号○●だけで、原子の数と組み合わせが読めなかった）──
+// 原子を色の丸で描く。水素＝白、酸素＝赤、鉄＝灰、硫黄＝黄。
+function Atom({ x, y, r = 11, kind }) {
+  const style = { H: ['#ffffff', '#475569', 'H'], O: ['#fca5a5', '#b91c1c', 'O'], Fe: ['#cbd5e1', '#334155', 'Fe'], S: ['#fde047', '#a16207', 'S'] }[kind]
+  return (
+    <g>
+      <circle cx={x} cy={y} r={r} fill={style[0]} stroke={style[1]} strokeWidth="1.4" />
+      <text x={x} y={y + 3.6} textAnchor="middle" fontSize={kind === 'Fe' ? 9 : 10} fontWeight="800" fill={style[1]}>{style[2]}</text>
+    </g>
+  )
+}
+const water = (x, y) => [<Atom key="o" x={x} y={y} kind="O" />, <Atom key="h1" x={x - 15} y={y + 11} r={8} kind="H" />, <Atom key="h2" x={x + 15} y={y + 11} r={8} kind="H" />]
+
+//   { name: 'waterElectrolysisModel' }
+// 水分子2個 → 水素分子2個＋酸素分子1個。原子の数（水素4・酸素2）が変わらないことを、色の丸で数えられる。
+function WaterElectrolysisModelDiagram() {
+  return (
+    <svg viewBox="0 0 300 170" className="h-auto w-full" role="img" aria-label="水の電気分解のモデル" data-subject-diagram="waterElectrolysisModel">
+      <rect x="6" y="24" width="96" height="120" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+      <T x={54} y={16} size={10} weight="800" anchor="middle">水分子 2個</T>
+      <g>{water(54, 58)}</g>
+      <g>{water(54, 108)}</g>
+      <Arrow from={[110, 84]} to={[150, 84]} color={INK} width={2} />
+      <T x={130} y={74} size={8.5} anchor="middle" color={MUTED}>電流</T>
+      <rect x="158" y="24" width="136" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+      <T x={226} y={16} size={10} weight="800" anchor="middle">水素分子 2個</T>
+      <Atom x={186} y={55} r={9} kind="H" /><Atom x={204} y={55} r={9} kind="H" />
+      <Atom x={248} y={55} r={9} kind="H" /><Atom x={266} y={55} r={9} kind="H" />
+      <rect x="158" y="104" width="136" height="52" rx="10" fill="#fef2f2" stroke="#fecaca" />
+      <T x={226} y={100} size={10} weight="800" anchor="middle">酸素分子 1個</T>
+      <Atom x={215} y={130} kind="O" /><Atom x={237} y={130} kind="O" />
+      <T x={150} y={166} size={8.5} anchor="middle" color={MUTED}>H＝水素原子　O＝酸素原子（数は変わらない：H 4個・O 2個）</T>
+    </svg>
+  )
+}
+
+//   { name: 'ironSulfurModel' }
+// 鉄原子1個と硫黄原子1個が結びついて、硫化鉄（FeS）ができる。
+function IronSulfurModelDiagram() {
+  return (
+    <svg viewBox="0 0 300 110" className="h-auto w-full" role="img" aria-label="鉄と硫黄の反応のモデル" data-subject-diagram="ironSulfurModel">
+      <T x={36} y={22} size={10} weight="800" anchor="middle">鉄原子</T>
+      <Atom x={36} y={56} r={14} kind="Fe" />
+      <T x={78} y={62} size={16} weight="800" anchor="middle">＋</T>
+      <T x={120} y={22} size={10} weight="800" anchor="middle">硫黄原子</T>
+      <Atom x={120} y={56} r={14} kind="S" />
+      <Arrow from={[146, 56]} to={[190, 56]} color={INK} width={2} />
+      <T x={168} y={46} size={8.5} anchor="middle" color={MUTED}>加熱</T>
+      <T x={248} y={22} size={10} weight="800" anchor="middle">硫化鉄</T>
+      <rect x="212" y="36" width="72" height="40" rx="10" fill="#f1f5f9" stroke="#94a3b8" />
+      <Atom x={236} y={56} r={14} kind="Fe" /><Atom x={262} y={56} r={14} kind="S" />
+      <T x={150} y={100} size={8.5} anchor="middle" color={MUTED}>鉄原子1個と硫黄原子1個が結びつく（FeS）</T>
+    </svg>
+  )
+}
+
 export const CHEMISTRY_DIAGRAMS = Object.freeze({
   objectMaterial: ObjectMaterialDiagram,
   metalProperties: MetalPropertiesDiagram,
@@ -929,4 +985,6 @@ export const CHEMISTRY_DIAGRAMS = Object.freeze({
   plasticFloat: PlasticFloatDiagram,
   oceanPlastic: OceanPlasticDiagram,
   batteryCycle: BatteryCycleDiagram,
+  waterElectrolysisModel: WaterElectrolysisModelDiagram,
+  ironSulfurModel: IronSulfurModelDiagram,
 })

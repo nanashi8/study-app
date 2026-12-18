@@ -16,6 +16,8 @@ export const TEST_SCOPES = Object.freeze({
   'tests/test-lock-queue.test.mjs': TOOLS,
   'tests/ship-tool-health.test.mjs': TOOLS,
   'tests/ship-slots.test.mjs': TOOLS,
+  // 公開の道具の作業場所を絶対の場所に直す数行を、bash で流す。結果を決めるのは道具の本体だけ（2026-12-18）。
+  'tests/ship-from-clone-work-path.test.mjs': ['scripts/ship-from-clone.sh', 'tests/ship-from-clone-work-path.test.mjs'],
   'tests/test-scope.test.mjs': TOOLS,
   'tests/project-skills.test.mjs': TOOLS,
   'tests/test-temp-cleanup.test.mjs': TOOLS,
