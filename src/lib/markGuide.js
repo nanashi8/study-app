@@ -253,5 +253,18 @@ export function markGuideForText(id, sentences = []) {
       return { paragraph: p + 1, sentence: row ? { index: row.index, en: row.en, ja: row.ja, words } : null, reason: '' }
     })
     : []
-  return { kinds, paragraphs, whole, wholeAdvice: whole ? WHOLE_TEXT_ADVICE[decision] ?? '' : '' }
+  // 文ごとの記号の種類（④文型の段落の解説が、トピックセンテンスと読める手がかりを決めるのに使う。
+  // requests/2026-12-18-reading-key-points-no-spoiler.json）
+  const sentenceMarks = rows.map((row) => ({
+    index: row.index,
+    paragraph: row.paragraph,
+    kinds: row.marks
+      ? [...new Set([
+        ...row.marks.marks.map((mark) => mark.kind),
+        ...(row.marks.key ? ['key'] : []),
+        ...(row.marks.wavy ? ['wavy'] : []),
+      ])]
+      : [],
+  }))
+  return { kinds, paragraphs, whole, wholeAdvice: whole ? WHOLE_TEXT_ADVICE[decision] ?? '' : '', sentenceMarks }
 }

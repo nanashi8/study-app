@@ -68,25 +68,20 @@ test('要点のページの読み方は、①準備の段と同じ関数から�
   assert.match(read('src/lib/readingKeyPointGuides.js'), /readingRulesForPassage\(\{[\s\S]*?\}, 4\)/)
 })
 
-test('要点のページは、主張・流れ・キーポイントのあとに、テーマの読み方・読解ルール・記号の見方を出し、最後に本文を読む', () => {
+test('要点のページは、読む前の道具を出し、最後に本文を読む（記号の見方から④文型へ進める）', () => {
   const screen = read('src/screens/ReadingKeyPoints.jsx')
   const at = (marker) => {
     const index = screen.indexOf(marker)
     assert.ok(index > 0, marker)
     return index
   }
-  const order = [
-    'data-reading-gist=',
-    'data-reading-key-point-flow=',
-    'data-reading-key-point-list=',
-    'data-reading-key-point-approach',
-    'data-reading-key-point-rules=',
-    '<SvocMarkGuide',
-    'data-reading-key-point-read',
-  ].map(at)
+  // 2026-12-18 から、読む前の道具だけを出す（requests/2026-12-18-reading-key-points-no-spoiler.json）。主張・流れ・キーポイントの文は
+  // ④文型と読後へ移した。並び：読む前に決めること → 読み方の型 → パラグラフリーディング → 読解ルール → 記号の見方 → 本文を読む。
+  const order = ['data-reading-before-lead', '<ReadingTypeGuide', '<ParagraphReading', 'data-reading-key-point-rules=', '<SvocMarkGuide', 'data-reading-key-point-read'].map(at)
   assert.deepEqual([...order].sort((a, b) => a - b), order)
-  assert.match(screen, /<ReadingRuleCard rule=\{rule\} compact \/>/)
+  assert.match(screen, /<ReadingRuleCard rule=\{rule\} compact withApplication=\{false\} \/>/)
   // 記号の見方から、その長文の④文型の段を開ける。
   assert.match(screen, /readingView: 'svoc'/)
   assert.match(screen, /<SvocMarkGuide guide=\{guides\.markGuide\} onOpenSvoc=\{openSvoc\}/)
+
 })

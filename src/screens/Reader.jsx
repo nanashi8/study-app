@@ -21,6 +21,8 @@ import { ReadingSteps, ReadingStepTool, readReadingStep } from '../components/Re
 import { ReadingPrepPanel } from './ReadingPrep.jsx'
 import { ParagraphFlow, ParagraphGuideNote } from '../components/ParagraphGuides.jsx'
 import { readingKeypointFor } from '../data/reading-keypoints.js'
+import { ExamAfterAnswer, GistAfterReading, SvocParagraphGuide, SvocSentenceNote } from '../components/SvocReadingGuide.jsx'
+import { svocReadingGuideFor } from '../lib/svocReadingGuide.js'
 import { readingLiteralUnits } from '../data/reading-literal/index.js'
 import { readingPhraseAt } from '../data/reading-phrase-taps.js'
 
@@ -55,6 +57,8 @@ export function ReaderScreen({ defaultStep = 'words' }) {
     () => passage && !passage.extended ? analyzePassageParagraphs(passage) : [],
     [passage],
   )
+  // ④文型に出す段落ごとの読み方と文ごとの講師の一言（requests/2026-12-18-reading-key-points-no-spoiler.json）
+  const svocGuide = useMemo(() => (passage ? svocReadingGuideFor(passage.id) : null), [passage])
 
   const paragraphs = useMemo(() => {
     if (passage?.extended) return []
@@ -161,11 +165,14 @@ export function ReaderScreen({ defaultStep = 'words' }) {
                 contextId={passage.id}
                 resolveWord={(key, index) => resolvePassageWord(key, passage.sentences[index]?.gloss)}
                 keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
-                afterParagraph={(paragraphIndex) => showParagraphGuide && (
+                afterParagraph={(paragraphIndex) => view !== 'svoc' && showParagraphGuide && (
                   <ParagraphGuideNote guide={paragraphGuides[paragraphIndex]} number={paragraphIndex + 1} />
                 )}
+                svocNoteFor={(index) => <SvocSentenceNote note={svocGuide?.sentenceNotes[index]} />}
+                svocAfterParagraph={(paragraphIndex) => <SvocParagraphGuide paragraph={svocGuide?.paragraphs[paragraphIndex]} />}
               />
             </div>
+            {view === 'japanese' && <GistAfterReading id={passage.id} />}
           </>
         )}
       />

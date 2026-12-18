@@ -29,6 +29,8 @@ import { LiteratureFullText } from '../components/LiteratureFullText.jsx'
 import { LayeredReadingText } from '../components/LayeredReadingText.jsx'
 import { ReadingSteps, ReadingStepTool, isReadingTextStep, readReadingStep } from '../components/ReadingSteps.jsx'
 import { ParagraphFlow, ParagraphGuideNote } from '../components/ParagraphGuides.jsx'
+import { ExamAfterAnswer, GistAfterReading, SvocParagraphGuide, SvocSentenceNote } from '../components/SvocReadingGuide.jsx'
+import { svocReadingGuideFor } from '../lib/svocReadingGuide.js'
 import { READING_PARAGRAPH_GUIDES } from '../data/reading-paragraph-guides.js'
 import { analyzeLiteratureSentence } from '../lib/literature-sentence-analysis.js'
 import { readingKeypointFor } from '../data/reading-keypoints.js'
@@ -93,6 +95,8 @@ export function LiteratureReaderScreen() {
   const work = getLiteratureWork(workId)
   const sentences = useMemo(() => (work ? literatureSentences(work) : []), [work])
   const paragraphs = useMemo(() => (work ? literatureParagraphs(work) : []), [work])
+  // ④文型に出す段落ごとの読み方と文ごとの講師の一言（英語の作品だけ。requests/2026-12-18-reading-key-points-no-spoiler.json）
+  const svocGuide = useMemo(() => (work?.kind === 'english' ? svocReadingGuideFor(work.id) : null), [work])
   // 英語の作品の①準備に出す④文型の記号の見方（2026-12-17 requests/2026-12-17-prep-mark-guide.json）
   const markGuide = useMemo(() => {
     if (work?.kind !== 'english') return null
@@ -454,7 +458,7 @@ export function LiteratureReaderScreen() {
           <p className="text-xs font-extrabold text-sky-800">この作品で先に使う読解ルール</p>
           <div className="mt-2 space-y-2">
             {passageRules.map((rule) => (
-              <ReadingRuleCard key={rule.id} rule={rule} compact />
+              <ReadingRuleCard key={rule.id} rule={rule} compact withApplication={false} />
             ))}
           </div>
         </div>
@@ -633,7 +637,9 @@ export function LiteratureReaderScreen() {
               resolveWord={(key, index) => resolveLiteratureSentenceWord(work, sentences[index], key)}
               keypointFor={(index) => readingKeypointFor(sentences[index])}
               currentIndex={playbackActive || currentSentence > 0 ? currentSentence : -1}
-              afterParagraph={(paragraphIndex) => showParagraphGuide && (
+              svocNoteFor={(index) => <SvocSentenceNote note={svocGuide?.sentenceNotes[index]} />}
+              svocAfterParagraph={(paragraphIndex) => <SvocParagraphGuide paragraph={svocGuide?.paragraphs[paragraphIndex]} />}
+              afterParagraph={(paragraphIndex) => view !== 'svoc' && showParagraphGuide && (
                 <ParagraphGuideNote guide={READING_PARAGRAPH_GUIDES[work.id]?.[paragraphIndex]} number={paragraphIndex + 1} />
               )}
               sentenceRef={(index, node) => {
@@ -641,12 +647,14 @@ export function LiteratureReaderScreen() {
                 else englishSentenceRefs.current.delete(index)
               }}
             />
+            {view === 'japanese' && <GistAfterReading id={work.id} />}
           </div>
         )}
         check={(
           <div className="space-y-4" data-reading-check-step>
             {readingCheckCard}
             {completeButton}
+            {allQuestionsAnswered && readingQuestions.length > 0 && <ExamAfterAnswer id={work.id} />}
           </div>
         )}
         tools={(

@@ -11,6 +11,8 @@ import { LayeredReadingText } from './LayeredReadingText.jsx'
 import { ReadingSteps, ReadingStepTool, isReadingTextStep, readReadingStep } from './ReadingSteps.jsx'
 import { ReadingPrepPanel } from '../screens/ReadingPrep.jsx'
 import { ParagraphFlow, ParagraphGuideNote } from './ParagraphGuides.jsx'
+import { ExamAfterAnswer, GistAfterReading, SvocParagraphGuide, SvocSentenceNote } from './SvocReadingGuide.jsx'
+import { svocReadingGuideFor } from '../lib/svocReadingGuide.js'
 import { READING_PARAGRAPH_GUIDES } from '../data/reading-paragraph-guides.js'
 import { readingKeypointFor } from '../data/reading-keypoints.js'
 import { readingLiteralUnits } from '../data/reading-literal/index.js'
@@ -72,6 +74,8 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
     () => (passage.annotated ? passage.sentences.map((item) => analyzeReadingSentence(item)) : []),
     [passage],
   )
+  // ④文型に出す段落ごとの読み方と文ごとの講師の一言（requests/2026-12-18-reading-key-points-no-spoiler.json）
+  const svocGuide = useMemo(() => svocReadingGuideFor(passage.id), [passage])
   const layeredParagraphs = useMemo(
     () => paragraphs.map((paragraph) => paragraph.map((sentence) => ({
       index: passage.sentences.indexOf(sentence),
@@ -176,9 +180,11 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
               <LayeredReadingText
                 view={view}
                 paragraphs={layeredParagraphs}
-                afterParagraph={(paragraphIndex) => showParagraphGuide && (
+                afterParagraph={(paragraphIndex) => view !== 'svoc' && showParagraphGuide && (
                   <ParagraphGuideNote guide={sectionGuides[paragraphIndex]} number={paragraphNumbers[paragraphIndex]} />
                 )}
+                svocNoteFor={(index) => <SvocSentenceNote note={svocGuide?.sentenceNotes[index]} />}
+                svocAfterParagraph={(paragraphIndex) => <SvocParagraphGuide paragraph={svocGuide?.paragraphs[paragraphNumbers[paragraphIndex] - 1]} />}
                 analysisFor={(index) => sentenceAnalyses[index]}
                 literalFor={(index) => readingLiteralUnits(passage.id, index, passage.sentences[index].en)}
                 phraseAt={(index, wordIndex) => readingPhraseAt(passage.id, index, wordIndex)}
@@ -187,6 +193,7 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
                 keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
               />
             </article>
+            {view === 'japanese' && finalSection && <GistAfterReading id={passage.id} />}
           </>
         )}
         check={(

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useContentSettings, useScreenParam, useStore } from '../store/useStore.js'
 import {
   BASIC_READING_KINDS,
@@ -22,6 +22,8 @@ import { LayeredReadingText } from '../components/LayeredReadingText.jsx'
 import { ReadingSteps, ReadingStepTool, readReadingStep } from '../components/ReadingSteps.jsx'
 import { BasicReadingPrepPanel } from './BasicReadingPrep.jsx'
 import { ParagraphFlow, ParagraphGuideNote } from '../components/ParagraphGuides.jsx'
+import { ExamAfterAnswer, GistAfterReading, SvocParagraphGuide, SvocSentenceNote } from '../components/SvocReadingGuide.jsx'
+import { svocReadingGuideFor } from '../lib/svocReadingGuide.js'
 import { READING_PARAGRAPH_GUIDES } from '../data/reading-paragraph-guides.js'
 import { readingKeypointFor } from '../data/reading-keypoints.js'
 import { readingLiteralUnits } from '../data/reading-literal/index.js'
@@ -196,6 +198,8 @@ function BasicReadingLesson({ passageId, defaultStep }) {
   useEffect(() => {
     if (allAnswered && !checked) checkRef.current?.()
   }, [allAnswered]) // eslint-disable-line react-hooks/exhaustive-deps
+  // ④文型に出す段落ごとの読み方と文ごとの講師の一言（requests/2026-12-18-reading-key-points-no-spoiler.json）
+  const svocGuide = useMemo(() => (passage ? svocReadingGuideFor(passage.id) : null), [passage])
 
   if (!passage) {
     return (
@@ -313,11 +317,14 @@ function BasicReadingLesson({ passageId, defaultStep }) {
                 resolveWord={(key) => basicReadingWordMeaning(passage, key)}
                 keypointFor={(index) => readingKeypointFor(passage.sentences[index])}
                 renderNumber={(item) => <SentenceNumber number={item.index + 1} />}
-                afterParagraph={(paragraphIndex) => showParagraphGuide && (
+                afterParagraph={(paragraphIndex) => view !== 'svoc' && showParagraphGuide && (
                   <ParagraphGuideNote guide={paragraphGuides[paragraphIndex]} number={paragraphIndex + 1} />
                 )}
+                svocNoteFor={(index) => <SvocSentenceNote note={svocGuide?.sentenceNotes[index]} />}
+                svocAfterParagraph={(paragraphIndex) => <SvocParagraphGuide paragraph={svocGuide?.paragraphs[paragraphIndex]} />}
               />
             </div>
+            {view === 'japanese' && <GistAfterReading id={passage.id} />}
           </div>
         )}
         check={(
@@ -336,6 +343,7 @@ function BasicReadingLesson({ passageId, defaultStep }) {
                 />
               ))}
             </div>
+            {answeredAll && <ExamAfterAnswer id={passage.id} />}
             {checked ? (
               <>
                 <div className="rounded-2xl bg-brand-50 p-3 text-center" data-basic-reading-score={`${correctCount}/${lessons.length}`}>

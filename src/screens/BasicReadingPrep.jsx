@@ -203,7 +203,7 @@ export function BasicReadingPrepPanel({ onRead, onOpenSvoc, scrollToTop }) {
                         </span>
                       )}
                     </div>
-                    <ReadingRuleCard rule={rule} compact />
+                    <ReadingRuleCard rule={rule} compact withApplication={false} />
                   </div>
                 ))}
               </div>
