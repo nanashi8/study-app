@@ -9,7 +9,7 @@ import { summarizeCompletionItems } from '../lib/contentProgress.js'
 import { passageWordCount } from '../data/reading-study.js'
 import { readingGenreFor } from '../data/reading-genres.js'
 import { ReadingEntryButtons, ReadingGenreWords } from '../components/ReadingEntryParts.jsx'
-import { Check, ArrowRight, Lightbulb } from '../components/Icons.jsx'
+import { Check, ArrowRight } from '../components/Icons.jsx'
 
 const levelOrder = Object.fromEntries(READING_LEVELS.map((l, i) => [l.id, i]))
 const sorted = [...ALL_PASSAGES].sort((a, b) => {
@@ -60,25 +60,6 @@ export function ReadingListScreen() {
                 </li>
               ))}
             </ol>
-          </button>
-        </Card>
-
-        <Card className="overflow-hidden" data-reading-key-points-entry data-return-row="readingKeyPoints">
-          <button
-            type="button"
-            onClick={() => navigate('readingKeyPoints', { group: 'passage' })}
-            className="flex w-full items-center gap-3 p-4 text-left active:bg-brand-50"
-          >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-700">
-              <Lightbulb size={21} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-display text-base font-extrabold text-ink">{'読解の要点'}</span>
-              <span className="mt-0.5 block text-xs font-bold leading-relaxed text-ink/50">
-                {'長文ごとに、文章の流れと主張・読み違えやすい文の読み方をまとめて見る'}
-              </span>
-            </span>
-            <ArrowRight size={19} className="shrink-0 text-brand-500" />
           </button>
         </Card>
 

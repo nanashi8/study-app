@@ -1,6 +1,7 @@
 // 読解の要点を画面で確かめる（requests/2026-12-18-reading-key-points.json）。
 // 中身（全99本の主張・結末・段落の流れ・キーポイント）は tests/reading-key-points.test.mjs がデータで全件確かめる。
-// ここは幅375pxで、長文一覧の入口 → 一覧（3つの組）→ 代表3本（長文・基礎長文・名作の英語）の要点のページ → 本文へ、
+// ここは幅375pxで、長文が並ぶ3つの一覧（長文を読む・基礎長文・名作に親しむ）の代表のカードの［要点の確認］→ 要点のページ → 本文へ、
+// 一覧の上に「読解の要点」の入口のカード（一覧の画面）が出ないこと（requests/2026-12-18-reading-key-points-merge.json）、
 // 読解の準備の欄から要点へ、記録に残った古い画面名（sceneBundles）でもホームが開くことを確かめる。
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -13,9 +14,9 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SHOT = process.env.READING_KEY_POINTS_SHOT ?? ''
 
 const PAGES = [
-  { group: 'passage', id: 'p_2_quiet_technology', readScreen: 'reader' },
-  { group: 'basic', id: 'br5_penguins', readScreen: 'basicReadingLesson' },
-  { group: 'literature', id: 'lit_en_gift_of_magi_opening', readScreen: 'literatureReader' },
+  { group: 'passage', id: 'p_2_quiet_technology', list: ['readingList', {}], readScreen: 'reader' },
+  { group: 'basic', id: 'br5_penguins', list: ['basicReading', { level: '5' }], readScreen: 'basicReadingLesson' },
+  { group: 'literature', id: 'lit_en_gift_of_magi_opening', list: ['literatureLibrary', { kind: 'english' }], readScreen: 'literatureReader' },
 ]
 
 const freePort = () => new Promise((resolve, reject) => {
@@ -27,7 +28,7 @@ const freePort = () => new Promise((resolve, reject) => {
   })
 })
 
-test('screen: 入口から読解の要点の一覧と代表3本のページを開き、上に主張・流れ、下にキーポイント、本文へ進める', { timeout: 300_000 }, async () => {
+test('screen: 3つの一覧の代表のカードから要点のページを開き、上に主張・流れ、下にキーポイント、本文へ進める', { timeout: 300_000 }, async () => {
   const { chromium } = await import('playwright')
   const port = await freePort()
   const server = await createServer({
@@ -63,24 +64,15 @@ test('screen: 入口から読解の要点の一覧と代表3本のページを�
       return useStore.getState().screen
     })
 
-    // 長文一覧の入口（元の「場面の束から読む」の場所）。
-    await go('readingList')
-    await page.locator('[data-reading-key-points-entry] button').click()
-    await page.locator('[data-reading-key-point-catalog]').waitFor({ timeout: 30_000 })
-    assert.equal(await page.locator('[data-reading-key-point-group]').count(), 3)
-    assert.ok(await page.locator('[data-reading-key-point-item]').count() >= 4)
-    if (SHOT) await page.screenshot({ path: `${SHOT}-catalog.png` })
-
     for (const item of PAGES) {
-      await go('readingKeyPoints', { group: item.group })
-      await page.locator('[data-reading-key-point-catalog]').waitFor({ timeout: 30_000 })
-      const row = page.locator(`[data-reading-key-point-item="${item.id}"]`)
-      if (await row.count() === 0) {
-        // 級のタブで分かれている組は、その本の級を選ぶ。
-        const data = readingKeyPointsFor(item.id)
-        await page.locator(`[data-reading-key-point-level="${data.item.level}"]`).click()
-      }
+      await go(...item.list)
+      const row = page.locator(`[data-return-row="${item.id}"]`)
+      await row.waitFor({ timeout: 30_000 })
+      // 一覧の上に「読解の要点」の一覧へ行く入口は出さない（長文のリストが重なるため）。
+      assert.equal(await page.locator('[data-reading-key-points-entry], [data-reading-key-point-catalog]').count(), 0, `${item.list[0]}：入口のカード`)
+      await row.scrollIntoViewIfNeeded()
       assert.equal(await row.locator('[data-reading-genre]').count(), 1, item.id)
+      if (SHOT) await page.screenshot({ path: `${SHOT}-list-${item.group}.png` })
       await row.locator('[data-reading-entry-key-points]').click()
       const view = page.locator(`[data-reading-key-point-page="${item.id}"]`)
       await view.waitFor({ timeout: 30_000 })

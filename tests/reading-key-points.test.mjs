@@ -11,9 +11,7 @@ import { READING_KEYPOINTS } from '../src/data/reading-keypoints.js'
 import { READING_PARAGRAPH_GUIDES } from '../src/data/reading-paragraph-guides.js'
 import { GIST_LABELS, READING_GISTS } from '../src/data/reading-gists.js'
 import {
-  READING_KEY_POINT_GROUPS,
   READING_KEY_POINT_ITEMS,
-  readingKeyPointLevels,
   readingKeyPointsFor,
 } from '../src/lib/readingKeyPoints.js'
 
@@ -22,7 +20,7 @@ const read = (path) => readFileSync(join(ROOT, path), 'utf8')
 const TEXTS = (await englishReadingTextsWithAnalyses()).filter((text) => text.kind !== 'writing')
 const SENTENCES = englishReadingSentences()
 
-test('英語の長文の全部（99本）が読解の要点の一覧に入り、種類ごとの数が合う', () => {
+test('英語の長文の全部（99本）に読解の要点の項目があり、種類ごとの数が合う', () => {
   assert.equal(TEXTS.length, 99)
   const byKind = Object.groupBy(TEXTS, (text) => text.kind)
   assert.deepEqual(Object.fromEntries(Object.entries(byKind).map(([kind, list]) => [kind, list.length])), { passage: 42, basic: 50, literature: 7 })
@@ -31,13 +29,6 @@ test('英語の長文の全部（99本）が読解の要点の一覧に入り、
     const item = READING_KEY_POINT_ITEMS.find((entry) => entry.id === text.id)
     assert.equal(item.group, text.kind, `${text.id}：組`)
     assert.ok(item.title && item.emoji, `${text.id}：見出し`)
-  }
-  assert.deepEqual(READING_KEY_POINT_GROUPS.map((group) => group.id), ['passage', 'basic', 'literature'])
-  // 級で分ける組は、どの級を選んでも1本以上ある。
-  for (const group of ['passage', 'basic']) {
-    for (const level of readingKeyPointLevels(group)) {
-      assert.ok(READING_KEY_POINT_ITEMS.some((item) => item.group === group && item.level === level.id), `${group} ${level.id}`)
-    }
   }
 })
 
@@ -111,10 +102,11 @@ test('「場面の束から読む」を読解の要点に置きかえ、場面�
   assert.match(app, /const Screen = SCREENS\[destination\.screen\] \?\? HomeScreen/)
   assert.match(read('src/lib/appHome.js'), /'readingPrep', 'readingKeyPoints', 'reader'/)
   assert.match(read('src/lib/contentSettings.js'), /'readingPrep', 'readingKeyPoints', 'reader'/)
-  // 入口：長文一覧の上のカード（元の場面の束のカードの場所）、読解の準備の欄（元の場面の束の欄）、基礎長文・名作のホーム。
-  assert.match(read('src/screens/ReadingList.jsx'), /navigate\('readingKeyPoints', \{ group: 'passage' \}\)/)
-  assert.match(read('src/screens/BasicReading.jsx'), /navigate\('readingKeyPoints', \{ group: 'basic' \}\)/)
-  assert.match(read('src/screens/LiteratureLibrary.jsx'), /navigate\('readingKeyPoints', \{ group: 'literature' \}\)/)
+  // 入口：各一覧のカードの［要点の確認］（長文を読む・基礎長文・名作の英語）と、読解の準備の欄。
+  // 一覧の上の「読解の要点」のカードと一覧の画面は、長文を読むのリストと重なるので 12-18 になくした（tests/reading-key-points-merge.test.mjs）。
+  assert.match(read('src/screens/ReadingList.jsx'), /navigate\('readingKeyPoints', \{ passageId: p\.id \}\)/)
+  assert.match(read('src/screens/BasicReading.jsx'), /navigate\('readingKeyPoints', \{ passageId: passage\.id \}\)/)
+  assert.match(read('src/screens/LiteratureLibrary.jsx'), /navigate\('readingKeyPoints', \{ passageId: work\.id \}\)/)
   const prep = read('src/screens/ReadingPrep.jsx')
   assert.match(prep, /data-reading-prep-key-points/)
   assert.match(prep, /navigate\('readingKeyPoints', \{ passageId: passage\.id \}\)/)
