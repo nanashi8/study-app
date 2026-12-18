@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { readingKeyPointsFor } from '../src/lib/readingKeyPoints.js'
 import { readingKeyPointGuidesFor } from '../src/lib/readingKeyPointGuides.js'
+import { READING_INSTRUCTOR_NOTES } from '../src/data/reading-instructor-notes.js'
+import { PARAGRAPH_READING_GENRES } from '../src/data/reading-instructor-guide.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SHOT = process.env.READING_KEY_POINTS_SHOT ?? ''
@@ -86,8 +88,16 @@ test('screen: 3つの一覧の代表のカードから要点のページを開�
       assert.equal(await view.locator('[data-reading-key-point-approach]').count(), guides.approach ? 1 : 0, `${item.id}：テーマの読み方`)
       assert.equal(await view.locator('[data-reading-key-point-rule]').count(), guides.ruleCount, `${item.id}：読解ルール`)
       assert.equal(await view.locator('[data-prep-mark-guide] [data-mark-guide-kind]').count(), guides.markGuide.kinds.length, `${item.id}：記号の見方`)
-      // 上から：主張・結末 → 文章の流れ → キーポイント → （テーマの読み方）→ 読解ルール → 記号の見方 → 本文を読む。
+      // 講師の解説・文の役割・パラグラフリーディング（requests/2026-12-18-reading-key-points-guides.json）。
+      const note = READING_INSTRUCTOR_NOTES[item.id]
+      assert.equal(await view.locator('[data-reading-instructor-point]').count(), note.points.length, `${item.id}：講師の解説`)
+      assert.equal(await view.locator('[data-reading-sentence-role]').count(), note.roles.length, `${item.id}：文の役割`)
+      const essay = PARAGRAPH_READING_GENRES.includes(readingKeyPointsFor(item.id).item.genre)
+      assert.equal(await view.locator('[data-reading-paragraph-reading]').count(), essay ? 1 : 0, `${item.id}：パラグラフリーディング`)
+      assert.ok(await view.locator('[data-instructor-note]').count() >= 1, `${item.id}：講師のひとこと`)
+      // 上から：主張・結末 → 文章の流れ → キーポイント → 講師の解説 → 文の役割 → （テーマの読み方）→ 読解ルール → 記号の見方 → 本文を読む。
       const order = ['[data-reading-gist]', '[data-reading-key-point-flow]', '[data-reading-key-point-list]',
+        '[data-reading-instructor-commentary]', '[data-reading-sentence-roles]',
         ...(guides.approach ? ['[data-reading-key-point-approach]'] : []), '[data-reading-key-point-rules]', '[data-prep-mark-guide]', '[data-reading-key-point-read]']
       const tops = await Promise.all(order
         .map((selector) => view.locator(selector).boundingBox().then((box) => box.y)))
@@ -96,7 +106,8 @@ test('screen: 3つの一覧の代表のカードから要点のページを開�
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${item.id}：横のはみ出し`)
       if (SHOT) await page.screenshot({ path: `${SHOT}-${item.group}.png`, fullPage: true })
       if (SHOT) {
-        for (const [name, selector] of [['rules', '[data-reading-key-point-rules]'], ['marks', '[data-prep-mark-guide]']]) {
+        for (const [name, selector] of [['instructor', '[data-reading-instructor-commentary]'], ['roles', '[data-reading-sentence-roles]'], ['paragraph', '[data-reading-paragraph-reading]'], ['rules', '[data-reading-key-point-rules]'], ['marks', '[data-prep-mark-guide]']]) {
+          if (await view.locator(selector).count() === 0) continue
           await view.locator(selector).evaluate((element) => element.scrollIntoView({ block: 'start' }))
           await page.screenshot({ path: `${SHOT}-${item.group}-${name}.png` })
         }

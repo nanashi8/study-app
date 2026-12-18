@@ -1,5 +1,5 @@
 // 英語の長文の①準備に出す「④文型の記号の見方」の解説（2026-12-17 requests/2026-12-17-prep-mark-guide.json）。
-// 依頼の原文は台帳にある。中心文（topic sentence）の呼び方は読解ルールの用語の表（READING_TERMS）に合わせる。
+// 依頼の原文は台帳にある。トピックセンテンス（topic sentence）の呼び方は読解ルールの用語の表（READING_TERMS）に合わせる。
 //
 // MARK_GUIDE_KINDS … ④文型の記号の全9種類。記号の付け方は src/lib/discourse-markers.js と docs/reading-passage-spec.md の9章。
 //   symbol  … 画面に出す記号
@@ -10,13 +10,13 @@
 //   svoc    … ④文型でどう見えるか（主節と M の節の関係など）。画面は「④文型では：」に続けて出す
 //   rules   … 使う読解ルール（src/data/reading-rules.js の id）
 // MARK_READING_STEPS … ④文型で記号とルールを当てて読む手順。rules は各段で使う読解ルール。
-// TOPIC_SENTENCE_GUIDE … 中心文（topic sentence）の見つけ方。
+// TOPIC_SENTENCE_GUIDE … トピックセンテンス（topic sentence）の見つけ方。
 
 export const MARK_GUIDE_KINDS = Object.freeze([
   Object.freeze({
     id: 'key',
     symbol: '赤',
-    name: '中心文',
+    name: 'トピックセンテンス（中心文）',
     words: '評論（説明・意見の文章）の段落に、1文まで付く。段落の最初の文とは限らない',
     means: '段落でいちばん言いたいことを書いた1文（topic sentence）。段落の要旨か筆者の主張を述べる。',
     judge: [
@@ -62,7 +62,7 @@ export const MARK_GUIDE_KINDS = Object.freeze([
     means: '前の内容を受けて、結果・結論や次の段階へ話が進むところ。',
     judge: [
       '▷の前が原因・理由、後ろが結果・結論になる。向きを確かめる。',
-      'therefore・as a result の後ろは段落のまとめになりやすい。中心文の候補として読む。',
+      'therefore・as a result の後ろは段落のまとめになりやすい。トピックセンテンスの候補として読む。',
       'then は「それから」（出来事の順）と「そうなると・その上で」（前を受けた結果）の2通り。和訳の流れで見分ける。',
     ],
     svoc: 'so（だから）は前後の節をつなぐ接続詞。therefore・as a result は文の M で、文頭だけでなく文の中に挟まることも多い（X, therefore, is …）。外して主節の S と V を読む。結果を表す , so that（その結果〜）は「M副詞節（結果）」で、目的の so that（〜するように）には付かない。',
@@ -142,7 +142,7 @@ export const MARK_GUIDE_KIND_IDS = Object.freeze(MARK_GUIDE_KINDS.map((kind) => 
 export const MARK_READING_STEPS = Object.freeze([
   Object.freeze({
     title: '赤の文で、段落の要旨をつかむ',
-    text: '段落ごとに赤の文を探し、主節の S と V を先に読む。赤のない段落は中心文が書かれていないので、支える文をまとめて、要旨を自分で一文にする。',
+    text: '段落ごとに赤の文を探し、主節の S と V を先に読む。赤のない段落はトピックセンテンスが書かれていないので、支える文をまとめて、要旨を自分で一文にする。',
     rules: Object.freeze(['paragraph-map', 'main-clause-skeleton']),
   }),
   Object.freeze({
@@ -173,8 +173,8 @@ export const MARK_READING_STEPS = Object.freeze([
 ])
 
 export const TOPIC_SENTENCE_GUIDE = Object.freeze({
-  title: '中心文（topic sentence）',
-  text: '段落でいちばん言いたいことを書いた1文。ほかの文は支える文で、理由（◁）・例（括弧）・付け足し（◯）で中心文を支える。④では中心文に赤を付ける。',
+  title: 'トピックセンテンス（中心文）',
+  text: '段落でいちばん言いたいことを書いた1文。ほかの文は支える文で、理由（◁）・例（括弧）・付け足し（◯）でトピックセンテンスを支える。④ではトピックセンテンスに赤を付ける。',
   clues: Object.freeze([
     '段落の最初の文か、最後の文',
     'but・however（▷◁）のあとの文',
@@ -182,10 +182,10 @@ export const TOPIC_SENTENCE_GUIDE = Object.freeze({
     'for example（括弧）の直前の、抽象的な文',
     '段落の中でくり返し出てくる語を使った文',
   ]),
-  note: '中心文は段落の最初の文とは限らない。書かれていない段落もある。',
+  note: 'トピックセンテンスは段落の最初の文とは限らない。書かれていない段落もある。',
 })
 
-// 長文ごと評論でないとき（中心文の台帳の理由の記号 → 代わりに追う点）
+// 長文ごと評論でないとき（トピックセンテンスの台帳の理由の記号 → 代わりに追う点）
 export const WHOLE_TEXT_ADVICE = Object.freeze({
   story: '場面や出来事の順と、人物の気持ちの変化を追って読みます。',
   notice: '日時・場所・条件など、案内の中身を整理して読みます。',

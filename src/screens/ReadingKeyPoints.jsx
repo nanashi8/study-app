@@ -5,7 +5,9 @@ import { Button, Card } from '../components/ui.jsx'
 import { BookOpen, Lightbulb } from '../components/Icons.jsx'
 import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
 import { SvocMarkGuide } from '../components/SvocMarkGuide.jsx'
-import { readingKeyPointsFor } from '../lib/readingKeyPoints.js'
+import { readingKeyPointSentences, readingKeyPointsFor } from '../lib/readingKeyPoints.js'
+import { readingInstructorNoteFor } from '../data/reading-instructor-notes.js'
+import { InstructorCommentary, ParagraphReading, SentenceRoles } from '../components/ReadingInstructorSections.jsx'
 import { readingKeyPointGuidesFor } from '../lib/readingKeyPointGuides.js'
 
 // 読解の要点（requests/2026-12-18-reading-key-points.json。「場面の束から読む」を置きかえた）。
@@ -31,6 +33,9 @@ function ReadingKeyPointPage({ id }) {
   }
   const { item, flow, gist, keypoints } = page
   const guides = readingKeyPointGuidesFor(item.id)
+  // 講師の解説・文の役割は本文の文番号で引く（requests/2026-12-18-reading-key-points-guides.json）。
+  const note = readingInstructorNoteFor(item.id)
+  const sentences = readingKeyPointSentences(item.id)
   const read = () => navigate(item.open.screen, item.open.params)
   const openSvoc = () => navigate(item.open.screen, { ...item.open.params, readingView: 'svoc' })
 
@@ -81,6 +86,10 @@ function ReadingKeyPointPage({ id }) {
             ))}
           </ol>
         </Card>
+
+        <InstructorCommentary note={note} sentences={sentences} />
+        <SentenceRoles note={note} sentences={sentences} genre={item.genre} />
+        <ParagraphReading genre={item.genre} />
 
         {guides?.approach && (
           <Card className="p-4" data-reading-key-point-approach>

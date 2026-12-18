@@ -1,12 +1,14 @@
 import { Fragment } from 'react'
 import { MARK_READING_STEPS, TOPIC_SENTENCE_GUIDE } from '../data/mark-guide.js'
+import { MARK_INSTRUCTOR_NOTES, MARK_STEP_INSTRUCTOR_NOTES } from '../data/reading-instructor-guide.js'
+import { InstructorNote } from './ReadingInstructorSections.jsx'
 import { READING_RULES_BY_ID } from '../data/reading-rules.js'
 import { Card, cx } from './ui.jsx'
 import { ArrowRight } from './Icons.jsx'
 
 // 英語の長文の①準備に出す「④文型の記号の見方」（2026-12-17 requests/2026-12-17-prep-mark-guide.json）。
 // guide … markGuideForText の返り値。onOpenSvoc … ④文型へ進む（なければボタンを出さない）。
-// 記号の付く語は、④と同じ見た目の手がかり（図形は記号の札、指示語は二重下線、主張は波線、中心文は薄い赤）で示す。
+// 記号の付く語は、④と同じ見た目の手がかり（図形は記号の札、指示語は二重下線、主張は波線、トピックセンテンスは薄い赤）で示す。
 
 const SHAPE_IDS = new Set(['contrast', 'forward', 'reason', 'summary', 'add'])
 
@@ -95,6 +97,7 @@ function KindCard({ kind }) {
           </ol>
         </div>
         <p><span className="text-brand-600">{'④文型では：'}</span>{kind.svoc}</p>
+        <InstructorNote text={MARK_INSTRUCTOR_NOTES[kind.id]} compact />
         {present && (
           <div className="rounded-lg bg-brand-50/70 px-2.5 py-2" data-mark-guide-example={kind.example.index}>
             <div className="text-[11px] font-extrabold text-ink/45">
@@ -133,7 +136,7 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
       <div className="text-xs font-extrabold text-ink/45">{'④文型で使う'}</div>
       <h2 className="mt-0.5 font-display text-lg font-extrabold text-ink">{'記号の見方と読み方'}</h2>
       <p className="mt-1 text-xs font-bold leading-relaxed text-ink/55">
-        {'④文型では、接続語に記号、指示語に二重下線、筆者の主張に波線、段落の中心文に赤を付けます。'}
+        {'④文型では、接続語に記号、指示語に二重下線、筆者の主張に波線、段落のトピックセンテンス（中心文）に赤を付けます。'}
         {'記号を手がかりに、どこを速く読み、どこで止まるかを決めます。'}
       </p>
 
@@ -150,6 +153,7 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
                   <div className="text-xs font-extrabold leading-relaxed text-ink">{step.title}</div>
                   <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/60">{step.text}</p>
                   <RuleNames ids={step.rules} />
+                  <InstructorNote text={MARK_STEP_INSTRUCTOR_NOTES[index]} compact className="mt-1.5" />
                 </div>
               </div>
             </li>
@@ -170,12 +174,12 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
 
         {guide.whole ? (
           <p className="mt-2 rounded-lg bg-slate-50 px-2.5 py-2 text-xs font-bold leading-relaxed text-ink/65" data-mark-guide-whole>
-            {`この長文は${guide.whole}ため、赤（中心文）は付きません。`}
+            {`この長文は${guide.whole}ため、赤（トピックセンテンス）は付きません。`}
             {guide.wholeAdvice}
           </p>
         ) : guide.paragraphs.length > 0 && (
           <div className="mt-2.5" data-mark-guide-paragraphs={keyCount}>
-            <div className="text-xs font-extrabold text-brand-600">{`この長文の中心文（全${guide.paragraphs.length}段落のうち${keyCount}段落）`}</div>
+            <div className="text-xs font-extrabold text-brand-600">{`この長文のトピックセンテンス（全${guide.paragraphs.length}段落のうち${keyCount}段落）`}</div>
             <ol className="mt-1.5 space-y-2">
               {guide.paragraphs.map((item) => (
                 <li key={item.paragraph} className="rounded-lg border border-slate-100 px-2.5 py-2" data-mark-guide-paragraph={item.paragraph}>

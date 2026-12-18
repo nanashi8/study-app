@@ -1,6 +1,8 @@
 import { getReadingRulePhase, READING_RULE_LEVELS } from '../data/reading-rules.js'
 import { READING_RULE_APPLICATIONS } from '../data/reading-rule-applications.js'
 import { Chip, cx } from './ui.jsx'
+import { InstructorNote } from './ReadingInstructorSections.jsx'
+import { RULE_INSTRUCTOR_NOTES } from '../data/reading-instructor-guide.js'
 
 const DIAGRAM_LABELS = Object.freeze({
   flow: '流れ',
@@ -169,6 +171,7 @@ export function ReadingRuleCard({ rule, compact = false, className }) {
           {rule.diagram && <ReadingRuleDiagram diagram={rule.diagram} className="mt-2" />}
           <ReadingRuleTerms terms={rule.terms} compact className="mt-2" />
           <ReadingRuleApplication ruleId={rule.id} compact className="mt-2" />
+          <InstructorNote text={RULE_INSTRUCTOR_NOTES[rule.id]} compact className="mt-2" />
           <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-2 text-[11px] font-bold leading-relaxed text-amber-900">
             読み違いに注意：{rule.caution}
           </p>
@@ -215,6 +218,8 @@ export function ReadingRuleCard({ rule, compact = false, className }) {
       </div>
 
       <ReadingRuleApplication ruleId={rule.id} className="mt-3" />
+
+      <InstructorNote text={RULE_INSTRUCTOR_NOTES[rule.id]} className="mt-3" />
 
       <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2.5 text-xs font-bold leading-relaxed text-amber-950">
         <span className="font-black">読み違いに注意：</span>{rule.caution}
