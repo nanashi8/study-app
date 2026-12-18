@@ -8,7 +8,8 @@ import assert from 'node:assert/strict'
 import net from 'node:net'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
-import { readingKeyPointsFor } from '../src/lib/readingKeyPoints.js'
+import { readingKeyPointSentences, readingKeyPointsFor } from '../src/lib/readingKeyPoints.js'
+import { svocReadingGuideFor } from '../src/lib/svocReadingGuide.js'
 import { readingKeyPointGuidesFor } from '../src/lib/readingKeyPointGuides.js'
 import { READING_INSTRUCTOR_NOTES } from '../src/data/reading-instructor-notes.js'
 import { PARAGRAPH_READING_GENRES } from '../src/data/reading-instructor-guide.js'
@@ -31,7 +32,7 @@ const freePort = () => new Promise((resolve, reject) => {
   })
 })
 
-test('screen: 3つの一覧の代表のカードから要点のページを開き、上に主張・流れ、下にキーポイント、本文へ進める', { timeout: 300_000 }, async () => {
+test('screen: 3つの一覧の代表のカードから要点のページを開き、読む前の道具だけが出て、④文型に段落ごとの読み方と講師の一言が出る', { timeout: 300_000 }, async () => {
   const { chromium } = await import('playwright')
   const port = await freePort()
   const server = await createServer({
@@ -79,26 +80,29 @@ test('screen: 3つの一覧の代表のカードから要点のページを開�
       await row.locator('[data-reading-entry-key-points]').click()
       const view = page.locator(`[data-reading-key-point-page="${item.id}"]`)
       await view.waitFor({ timeout: 30_000 })
+      // 読む前の道具だけを出し、話の中身（主張・結末・段落の要旨・本文の文）は出さない（requests/2026-12-18-reading-key-points-no-spoiler.json）。
       const data = readingKeyPointsFor(item.id)
-      assert.equal(await view.locator('[data-reading-gist]').innerText().then((text) => text.includes(data.gist.text)), true, item.id)
-      assert.equal(await view.locator('[data-reading-key-point-paragraph]').count(), data.flow.length, item.id)
-      assert.equal(await view.locator('[data-reading-key-point]').count(), data.keypoints.length, item.id)
-      // 読み方の中身（requests/2026-12-18-reading-key-points-guides.json）：テーマの読み方・この本文で使う読解ルール・記号（図形）の見方。
       const guides = readingKeyPointGuidesFor(item.id)
-      assert.equal(await view.locator('[data-reading-key-point-approach]').count(), guides.approach ? 1 : 0, `${item.id}：テーマの読み方`)
+      const note = READING_INSTRUCTOR_NOTES[item.id]
+      const text = await view.innerText()
+      assert.ok(!text.includes(data.gist.text.slice(0, 16)), `${item.id}：主張・結末`)
+      for (const paragraph of data.flow) assert.ok(!text.includes(paragraph.summary.slice(0, 16)), `${item.id}：段落の要旨`)
+      for (const sentence of readingKeyPointSentences(item.id)) {
+        const head = sentence.en.split(/\s+/).slice(0, 5).join(' ')
+        if (head.split(' ').length === 5) assert.ok(!text.includes(head), `${item.id}：本文の文「${head}」`)
+      }
+      assert.equal(await view.locator('[data-reading-gist], [data-reading-key-point-flow], [data-reading-key-point-list], [data-reading-instructor-point], [data-reading-sentence-role], [data-reading-key-point-approach], [data-mark-guide-example]').count(), 0, `${item.id}：中身の欄`)
+      // 道具：読む前に決めること・読み方の型・（論説・説明文は）パラグラフリーディング・読解ルール・記号の見方・講師のひとこと。
+      assert.ok(text.includes(note.lead.slice(0, 20)), `${item.id}：読む前に決めること`)
+      assert.equal(await view.locator('[data-reading-type-guide]').count(), 1, `${item.id}：読み方の型`)
+      const essay = PARAGRAPH_READING_GENRES.includes(data.item.genre)
+      assert.equal(await view.locator('[data-reading-paragraph-reading]').count(), essay ? 1 : 0, `${item.id}：パラグラフリーディング`)
       assert.equal(await view.locator('[data-reading-key-point-rule]').count(), guides.ruleCount, `${item.id}：読解ルール`)
       assert.equal(await view.locator('[data-prep-mark-guide] [data-mark-guide-kind]').count(), guides.markGuide.kinds.length, `${item.id}：記号の見方`)
-      // 講師の解説・文の役割・パラグラフリーディング（requests/2026-12-18-reading-key-points-guides.json）。
-      const note = READING_INSTRUCTOR_NOTES[item.id]
-      assert.equal(await view.locator('[data-reading-instructor-point]').count(), note.points.length, `${item.id}：講師の解説`)
-      assert.equal(await view.locator('[data-reading-sentence-role]').count(), note.roles.length, `${item.id}：文の役割`)
-      const essay = PARAGRAPH_READING_GENRES.includes(readingKeyPointsFor(item.id).item.genre)
-      assert.equal(await view.locator('[data-reading-paragraph-reading]').count(), essay ? 1 : 0, `${item.id}：パラグラフリーディング`)
       assert.ok(await view.locator('[data-instructor-note]').count() >= 1, `${item.id}：講師のひとこと`)
-      // 上から：主張・結末 → 文章の流れ → キーポイント → 講師の解説 → 文の役割 → （テーマの読み方）→ 読解ルール → 記号の見方 → 本文を読む。
-      const order = ['[data-reading-gist]', '[data-reading-key-point-flow]', '[data-reading-key-point-list]',
-        '[data-reading-instructor-commentary]', '[data-reading-sentence-roles]',
-        ...(guides.approach ? ['[data-reading-key-point-approach]'] : []), '[data-reading-key-point-rules]', '[data-prep-mark-guide]', '[data-reading-key-point-read]']
+      // 上から：読む前に決めること → 読み方の型 → （パラグラフリーディング）→ 読解ルール → 記号の見方 → 本文を読む。
+      const order = ['[data-reading-before-lead]', '[data-reading-type-guide]', ...(essay ? ['[data-reading-paragraph-reading]'] : []),
+        '[data-reading-key-point-rules]', '[data-prep-mark-guide]', '[data-reading-key-point-read]']
       const tops = await Promise.all(order
         .map((selector) => view.locator(selector).boundingBox().then((box) => box.y)))
       assert.deepEqual([...tops].sort((a, b) => a - b), tops, `${item.id}：並び`)
@@ -106,7 +110,7 @@ test('screen: 3つの一覧の代表のカードから要点のページを開�
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${item.id}：横のはみ出し`)
       if (SHOT) await page.screenshot({ path: `${SHOT}-${item.group}.png`, fullPage: true })
       if (SHOT) {
-        for (const [name, selector] of [['instructor', '[data-reading-instructor-commentary]'], ['roles', '[data-reading-sentence-roles]'], ['paragraph', '[data-reading-paragraph-reading]'], ['rules', '[data-reading-key-point-rules]'], ['marks', '[data-prep-mark-guide]']]) {
+        for (const [name, selector] of [['lead', '[data-reading-before-lead]'], ['type', '[data-reading-type-guide]'], ['paragraph', '[data-reading-paragraph-reading]'], ['marks', '[data-prep-mark-guide]']]) {
           if (await view.locator(selector).count() === 0) continue
           await view.locator(selector).evaluate((element) => element.scrollIntoView({ block: 'start' }))
           await page.screenshot({ path: `${SHOT}-${item.group}-${name}.png` })
@@ -121,6 +125,20 @@ test('screen: 3つの一覧の代表のカードから要点のページを開�
         const state = useStore.getState()
         return state.screen === screen && state.params.readingView === 'svoc'
       }, { screen: item.readScreen }, { timeout: 30_000 })
+      // ④文型には、段落ごとの読み方（トピックセンテンス・要旨・流れ）と、止まる文の講師の一言がいつも出る。
+      const svoc = svocReadingGuideFor(item.id)
+      await page.locator('[data-svoc-paragraph-guide]').first().waitFor({ timeout: 30_000 })
+      assert.equal(await page.locator('[data-svoc-sentence-point]').count(), note.points.length, `${item.id}：④の講師の一言`)
+      assert.equal(await page.locator('[data-svoc-restates]').count(), (note.restates ?? []).length, `${item.id}：④の言い換え`)
+      if (item.group !== 'passage' || !data.item.extended) {
+        assert.equal(await page.locator('[data-svoc-paragraph-guide]').count(), svoc.paragraphs.length, `${item.id}：④の段落の解説`)
+      }
+      if (SHOT) {
+        await page.locator('[data-svoc-sentence-note]').first().evaluate((element) => element.scrollIntoView({ block: 'center' }))
+        await page.screenshot({ path: `${SHOT}-${item.group}-svoc.png` })
+        await page.locator('[data-svoc-paragraph-guide]').first().evaluate((element) => element.scrollIntoView({ block: 'center' }))
+        await page.screenshot({ path: `${SHOT}-${item.group}-svoc-paragraph.png` })
+      }
       await page.evaluate(async () => {
         const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
           .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')

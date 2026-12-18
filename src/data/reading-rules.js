@@ -620,7 +620,7 @@ export const PASSAGE_READING_APPROACHES = Object.freeze({
   p_2_vertical_farming: makePassageApproach(
     '利点と制約を、地域条件ごとに比較する',
     '農業技術の論説文では、水や輸送の利点だけでなく、電力・作物・費用の条件で評価が変わる点を読む。',
-    ['利点と制約を、同じ基準で並べる', '地域・電力・作物ごとの条件を書き添える', '「すべてを置き換えるわけではない」という筆者の提案を確かめる'],
+    ['利点と制約を、同じ基準で並べる', '地域・電力・作物ごとの条件を書き添える', '筆者がどこまでの役割を提案しているかを、最後の段落で確かめる'],
     ['genre-prediction', 'parallel-shape', 'relative-clause', 'comparison-pairs', 'author-stance', 'distractor-strength'],
   ),
   p_pre1_dark_sky_policy: makePassageApproach(
@@ -668,7 +668,7 @@ export const PASSAGE_READING_APPROACHES = Object.freeze({
   p_2_space_debris: makePassageApproach(
     '連鎖する因果と共有資源の問題を分ける',
     '科学の論説文では、技術的にできることと、誰も単独では解決できない仕組みの問題を混ぜずに読む。',
-    ['衝突が次の衝突を生む流れを図にする', '提案ごとに効果と限界を書き分ける', '技術と政治のどちらの話かを見分ける'],
+    ['原因と結果が次々に連なる所を、矢印でつないで図にする', '提案ごとに効果と限界を書き分ける', '技術と政治のどちらの話かを見分ける'],
     ['reading-mode', 'parallel-shape', 'postmodifier', 'negation-scope', 'author-stance', 'evidence-backtrack'],
   ),
   p_pre1_ai_and_work: makePassageApproach(
@@ -696,9 +696,9 @@ export const PASSAGE_READING_APPROACHES = Object.freeze({
     ['paragraph-map', 'noun-boundary', 'that-diagnosis', 'cause-result', 'comparison-pairs', 'evidence-backtrack'],
   ),
   p_2_injury_free_practice: makePassageApproach(
-    '体の要因と、申告しやすさの要因を分けて読む',
-    '部活動を扱う報告文では、体に起きたことと、人が申告できるかどうかという別々の要因を混ぜずに追う。',
-    ['記録から見えた要因を順に並べる', '仕組みの説明を、体に起きることと結びつける', '制度の変更と数値の変化を結ぶ'],
+    '記録から見つかった要因を、種類ごとに分けて読む',
+    '部活動を扱う報告文では、記録から見つかった要因が一つとは限らないので、種類ごとに分けて混ぜずに追う。',
+    ['記録から見えた要因を順に並べる', '仕組みの説明を、記録から分かったことと結びつける', '制度の変更と数値の変化を結ぶ'],
     ['paragraph-map', 'main-clause-skeleton', 'relative-clause', 'cause-result', 'author-stance', 'distractor-strength'],
   ),
   p_2_factory_museum: makePassageApproach(

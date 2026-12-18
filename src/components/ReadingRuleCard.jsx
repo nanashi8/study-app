@@ -134,7 +134,9 @@ export function ReadingRuleApplication({ ruleId, compact = false, className }) {
   )
 }
 
-export function ReadingRuleCard({ rule, compact = false, className }) {
+// withApplication … 「本文で使うと」（ある長文の実際の文）を出すか。読む前の①準備と要点のページでは出さない
+// （その長文の中身をばらさない。requests/2026-12-18-reading-key-points-no-spoiler.json）。
+export function ReadingRuleCard({ rule, compact = false, className, withApplication = true }) {
   if (!rule) return null
 
   const phase = getReadingRulePhase(rule.phase)
@@ -170,7 +172,7 @@ export function ReadingRuleCard({ rule, compact = false, className }) {
           </ol>
           {rule.diagram && <ReadingRuleDiagram diagram={rule.diagram} className="mt-2" />}
           <ReadingRuleTerms terms={rule.terms} compact className="mt-2" />
-          <ReadingRuleApplication ruleId={rule.id} compact className="mt-2" />
+          {withApplication && <ReadingRuleApplication ruleId={rule.id} compact className="mt-2" />}
           <InstructorNote text={RULE_INSTRUCTOR_NOTES[rule.id]} compact className="mt-2" />
           <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-2 text-[11px] font-bold leading-relaxed text-amber-900">
             読み違いに注意：{rule.caution}
@@ -217,7 +219,7 @@ export function ReadingRuleCard({ rule, compact = false, className }) {
         <p className="mt-1 text-xs font-bold leading-relaxed text-emerald-800">{rule.example.ja}</p>
       </div>
 
-      <ReadingRuleApplication ruleId={rule.id} className="mt-3" />
+      {withApplication && <ReadingRuleApplication ruleId={rule.id} className="mt-3" />}
 
       <InstructorNote text={RULE_INSTRUCTOR_NOTES[rule.id]} className="mt-3" />
 

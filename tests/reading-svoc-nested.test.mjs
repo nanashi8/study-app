@@ -173,7 +173,10 @@ test('svoc-compact: 4画面の④文型が入れ子の表示で、1文の高さ�
       await page.waitForTimeout(500)
       const result = await page.evaluate(() => {
         const list = [...document.querySelectorAll('[data-reading-layered="svoc"] [data-reading-sentence]')]
-        const heights = list.map((item) => item.getBoundingClientRect().height)
+        // 文の下の講師の一言（2026-12-18 requests/2026-12-18-reading-key-points-no-spoiler.json）は文型の表示ではないので、高さから除く。
+        const noteHeight = (item) => [...item.querySelectorAll('[data-svoc-sentence-note]')]
+          .reduce((sum, note) => sum + note.getBoundingClientRect().height + parseFloat(getComputedStyle(note).marginTop || '0'), 0)
+        const heights = list.map((item) => item.getBoundingClientRect().height - noteHeight(item))
         let outside = 0
         for (const box of document.querySelectorAll('[data-nested-role-sentence]')) {
           const right = box.getBoundingClientRect().right

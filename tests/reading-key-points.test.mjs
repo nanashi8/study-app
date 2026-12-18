@@ -115,16 +115,16 @@ test('「場面の束から読む」を読解の要点に置きかえ、場面�
   assert.match(read('tests/reading-regressions.test.mjs'), /findWordInPassage/)
 })
 
-test('読解の要点の画面は、上に主張・結末と文章の流れ、下にキーポイントの一覧、最後に本文を読むボタンを出す', () => {
+test('読解の要点の画面は、読む前の道具だけを出し、最後に本文を読むボタンを出す', () => {
   const screen = read('src/screens/ReadingKeyPoints.jsx')
   const at = (marker) => {
     const index = screen.indexOf(marker)
     assert.ok(index > 0, marker)
     return index
   }
-  const gist = at('data-reading-gist=')
-  const flow = at('data-reading-key-point-flow=')
-  const list = at('data-reading-key-point-list=')
-  const readButton = at('data-reading-key-point-read')
-  assert.ok(gist < flow && flow < list && list < readButton, '並び：主張・結末 → 文章の流れ → キーポイント → 本文を読む')
+  // 2026-12-18 から、読む前の道具だけを出す（requests/2026-12-18-reading-key-points-no-spoiler.json）。主張・流れ・キーポイントの文は
+  // ④文型と読後へ移した。並び：読む前に決めること → 読み方の型 → パラグラフリーディング → 読解ルール → 記号の見方 → 本文を読む。
+  const order = ['data-reading-before-lead', '<ReadingTypeGuide', '<ParagraphReading', 'data-reading-key-point-rules=', '<SvocMarkGuide', 'data-reading-key-point-read'].map(at)
+  assert.deepEqual([...order].sort((a, b) => a - b), order)
+
 })

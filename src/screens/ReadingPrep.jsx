@@ -220,7 +220,7 @@ export function ReadingPrepPanel({ onRead, onOpenSvoc, scrollToTop }) {
               </h3>
               <div className="mt-1.5 space-y-2">
                 {rules.map((rule) => (
-                  <ReadingRuleCard key={rule.id} rule={rule} compact />
+                  <ReadingRuleCard key={rule.id} rule={rule} compact withApplication={false} />
                 ))}
               </div>
             </section>
@@ -261,12 +261,9 @@ export function ReadingPrepPanel({ onRead, onOpenSvoc, scrollToTop }) {
               <span className="min-w-0 flex-1">
                 <span className="flex items-center justify-between gap-2">
                   <span className="font-display text-lg font-extrabold text-ink">{'読解の要点'}</span>
-                  <span className="shrink-0 text-xs font-extrabold tabular-nums text-ink/45">
-                    {`読み方の要点${keyPoints.keypoints.length}文`}
-                  </span>
                 </span>
                 <span className="mt-0.5 block text-xs font-bold leading-relaxed text-ink/50">
-                  {'文章の流れと主張、読み違えやすい文を先に見ておく'}
+                  {'読む前に、読み方の決めごとと道具（読み方の型・記号・ルール）を確かめる'}
                 </span>
               </span>
               <ArrowRight size={18} className="mt-1 shrink-0 text-brand-500" />

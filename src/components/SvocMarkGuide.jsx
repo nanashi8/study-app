@@ -1,4 +1,3 @@
-import { Fragment } from 'react'
 import { MARK_READING_STEPS, TOPIC_SENTENCE_GUIDE } from '../data/mark-guide.js'
 import { MARK_INSTRUCTOR_NOTES, MARK_STEP_INSTRUCTOR_NOTES } from '../data/reading-instructor-guide.js'
 import { InstructorNote } from './ReadingInstructorSections.jsx'
@@ -26,44 +25,9 @@ function RuleNames({ ids }) {
   )
 }
 
-// 例文の1文。kind の記号の付く語だけを示す。
-export function MarkedExample({ kind, symbol, words }) {
-  return (
-    <p
-      className={cx(
-        'text-[13px] font-bold leading-loose text-ink',
-        kind === 'key' && 'rounded-md bg-[#fee2e2] px-1',
-      )}
-      lang="en"
-      data-mark-guide-sentence={kind}
-    >
-      {words.map((word, index) => {
-        const startsRun = word.on && !words[index - 1]?.on
-        return (
-          <Fragment key={index}>
-            {index > 0 && ' '}
-            {word.open > 0 && <span className="font-black text-ink/70">{'('.repeat(word.open)}</span>}
-            {SHAPE_IDS.has(kind) && startsRun && (
-              <span className="mr-0.5 rounded bg-ink px-1 text-[10px] font-black text-white" aria-hidden="true">{symbol}</span>
-            )}
-            <span
-              className={cx(
-                word.on && SHAPE_IDS.has(kind) && 'rounded border border-ink px-0.5 font-black',
-                word.on && kind === 'ref' && 'underline decoration-double decoration-ink underline-offset-4',
-                word.on && (kind === 'wavy' || kind === 'key') && 'underline decoration-wavy decoration-ink underline-offset-4',
-              )}
-              data-mark-guide-on={word.on ? '' : undefined}
-            >
-              {word.text}
-            </span>
-            {word.close > 0 && <span className="font-black text-ink/70">{')'.repeat(word.close)}</span>}
-          </Fragment>
-        )
-      })}
-    </p>
-  )
-}
 
+// 記号ごとの解説。本文の実例とこの長文のトピックセンテンスの一覧は出さない（読む前の①準備・要点のページでは中身をばらさない。
+// 実際の文は④文型で見る。requests/2026-12-18-reading-key-points-no-spoiler.json）。
 function KindCard({ kind }) {
   const present = kind.count > 0 && kind.example
   return (
@@ -98,27 +62,6 @@ function KindCard({ kind }) {
         </div>
         <p><span className="text-brand-600">{'④文型では：'}</span>{kind.svoc}</p>
         <InstructorNote text={MARK_INSTRUCTOR_NOTES[kind.id]} compact />
-        {present && (
-          <div className="rounded-lg bg-brand-50/70 px-2.5 py-2" data-mark-guide-example={kind.example.index}>
-            <div className="text-[11px] font-extrabold text-ink/45">
-              {`この長文の例（第${kind.example.paragraph}段落）`}
-            </div>
-            {kind.example.prev && (
-              <div className="mb-1.5 border-l-2 border-ink/15 pl-2" data-mark-guide-prev>
-                <div className="text-[10px] font-extrabold text-ink/40">{'前の文'}</div>
-                <p className="text-[12px] font-bold leading-relaxed text-ink/55" lang="en">{kind.example.prev.en}</p>
-                {kind.example.prev.ja && <p className="text-[11px] font-bold leading-relaxed text-ink/45">{kind.example.prev.ja}</p>}
-              </div>
-            )}
-            <MarkedExample kind={kind.id} symbol={kind.symbol} words={kind.example.words} />
-            {kind.example.ja && <p className="mt-0.5 text-[11px] font-bold leading-relaxed text-ink/55">{kind.example.ja}</p>}
-            {kind.example.note && (
-              <p className="mt-1.5 rounded-md bg-white px-2 py-1.5 text-[11px] font-extrabold leading-relaxed text-brand-700" data-mark-guide-note>
-                {kind.example.note}
-              </p>
-            )}
-          </div>
-        )}
         <div>
           <div className="text-brand-600">{'使う読解ルール'}</div>
           <RuleNames ids={kind.rules} />
@@ -130,7 +73,6 @@ function KindCard({ kind }) {
 
 export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
   if (!guide) return null
-  const keyCount = guide.paragraphs.filter((item) => item.sentence).length
   return (
     <Card className={cx('p-4', className)} data-prep-mark-guide={contextId ?? ''}>
       <div className="text-xs font-extrabold text-ink/45">{'④文型で使う'}</div>
@@ -177,32 +119,17 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
             {`この長文は${guide.whole}ため、赤（トピックセンテンス）は付きません。`}
             {guide.wholeAdvice}
           </p>
-        ) : guide.paragraphs.length > 0 && (
-          <div className="mt-2.5" data-mark-guide-paragraphs={keyCount}>
-            <div className="text-xs font-extrabold text-brand-600">{`この長文のトピックセンテンス（全${guide.paragraphs.length}段落のうち${keyCount}段落）`}</div>
-            <ol className="mt-1.5 space-y-2">
-              {guide.paragraphs.map((item) => (
-                <li key={item.paragraph} className="rounded-lg border border-slate-100 px-2.5 py-2" data-mark-guide-paragraph={item.paragraph}>
-                  <div className="text-[11px] font-extrabold text-ink/45">{`第${item.paragraph}段落`}</div>
-                  {item.sentence ? (
-                    <>
-                      <MarkedExample kind="key" symbol="赤" words={item.sentence.words} />
-                      {item.sentence.ja && <p className="mt-0.5 text-[11px] font-bold leading-relaxed text-ink/55">{item.sentence.ja}</p>}
-                    </>
-                  ) : (
-                    <p className="text-xs font-bold leading-relaxed text-ink/55">{`${item.reason}。`}</p>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </div>
+        ) : (
+          <p className="mt-2 rounded-lg bg-rose-50/70 px-2.5 py-2 text-xs font-bold leading-relaxed text-ink/65" data-mark-guide-svoc-topic>
+            {'この長文のトピックセンテンスがどの文か、そう読める手がかりは、④文型の段落ごとの解説で確かめます。'}
+          </p>
         )}
       </section>
 
       <section className="mt-4" data-mark-guide-kinds>
         <h3 className="text-sm font-extrabold text-ink">{'記号ごとの判断のしかた'}</h3>
         <p className="mt-1 text-xs font-bold leading-relaxed text-ink/50">
-          {'押すと、記号の意味・判断のしかた・④での見え方と、この長文の例が開きます。'}
+          {'押すと、記号の意味・判断のしかた・④での見え方が開きます。この長文の実際の文は④文型で確かめます。'}
         </p>
         <div className="mt-2 space-y-2">
           {guide.kinds.map((kind) => <KindCard key={kind.id} kind={kind} />)}

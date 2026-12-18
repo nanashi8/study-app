@@ -80,17 +80,17 @@ export const SENTENCE_ROLES = Object.freeze({
 export const SENTENCE_ROLE_SETS = Object.freeze({
   essay: Object.freeze({
     title: '文の役割（パラグラフの型）',
-    lead: '英米の学校では、論説文・説明文を「トピックセンテンス → サポーティングセンテンス → コンクルーディングセンテンス」の段落の型と、文章全体のテーシスステートメントで読みます。この長文で役割がはっきりした文を挙げます。',
+    guide: '英米の学校では、論説文・説明文を「トピックセンテンス → サポーティングセンテンス → コンクルーディングセンテンス」の段落の型と、文章全体のテーシスステートメントで読みます。このあとの本文では、④文型の段落ごとの解説で、どの文がどの役割かを確かめられます。',
     roles: Object.freeze(['thesis', 'transition', 'supporting', 'concluding']),
   }),
   story: Object.freeze({
     title: '文の役割（ストーリーマップ）',
-    lead: '英米の学校では、物語を「設定 → 問題 → 山場 → 結末」のストーリーマップにまとめて読みます。この長文で、それぞれにあたる文を挙げます。',
+    guide: '英米の学校では、物語を「設定 → 問題 → 山場 → 結末」のストーリーマップにまとめて読みます。このあとの本文では、④文型の文の下の札で、どの文が設定・問題・山場・結末にあたるかを確かめられます。',
     roles: Object.freeze(['setting', 'problem', 'climax', 'resolution']),
   }),
   notice: Object.freeze({
     title: '文の役割（目的とお願い）',
-    lead: '案内・手紙・Eメールは、「何のための文章か（目的）」と「読み手にしてほしいこと（お願い）」を先に探して読みます。この長文で、それぞれにあたる文を挙げます。',
+    guide: '案内・手紙・Eメールは、「何のための文章か（目的）」と「読み手にしてほしいこと（お願い）」を先に探して読みます。このあとの本文では、④文型の文の下の札で、どの文が目的やお願いにあたるかを確かめられます。',
     roles: Object.freeze(['purpose', 'request', 'supporting', 'transition', 'concluding']),
   }),
 })

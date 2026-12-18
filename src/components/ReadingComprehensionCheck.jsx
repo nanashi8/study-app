@@ -16,6 +16,7 @@ import { isAcceptedAnswer, wordOrderExerciseProps } from '../data/word-order-alt
 import { Button, Card, cx } from './ui.jsx'
 import { Refresh } from './Icons.jsx'
 import { playAnswerSound, playCompleteSoon } from '../lib/soundEffects.js'
+import { ExamAfterAnswer } from './SvocReadingGuide.jsx'
 
 const draftKey = (passageId) => `study-app:reading-check:v2:${passageId}`
 
@@ -261,6 +262,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
             </div>
             <div className="text-xs font-bold text-brand-600/70">読了として記録しました</div>
           </div>
+          <ExamAfterAnswer id={passageId} />
           <Button full variant="ghost" onClick={retry}>
             <Refresh size={16} /> 回答をやり直す
           </Button>

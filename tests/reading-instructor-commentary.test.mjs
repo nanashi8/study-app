@@ -107,12 +107,18 @@ test('共通の説明（読解ルール30件・記号9種類・読む手順6つ�
   assert.match(guide, /<InstructorNote text=\{MARK_STEP_INSTRUCTOR_NOTES\[index\]\}/)
 })
 
-test('要点のページは、キーポイントのあとに講師の解説・文の役割・パラグラフリーディングを出す', () => {
+test('要点のページは、読む前の道具（読む前に決めること・読み方の型・パラグラフリーディング）を出す', () => {
   const screen = read('src/screens/ReadingKeyPoints.jsx')
-  const order = ['data-reading-key-point-list=', '<InstructorCommentary', '<SentenceRoles', '<ParagraphReading', 'data-reading-key-point-approach']
-    .map((marker) => screen.indexOf(marker))
-  assert.ok(order.every((index) => index > 0), String(order))
+  const at = (marker) => {
+    const index = screen.indexOf(marker)
+    assert.ok(index > 0, marker)
+    return index
+  }
+  // 2026-12-18 から、読む前の道具だけを出す（requests/2026-12-18-reading-key-points-no-spoiler.json）。主張・流れ・キーポイントの文は
+  // ④文型と読後へ移した。並び：読む前に決めること → 読み方の型 → パラグラフリーディング → 読解ルール → 記号の見方 → 本文を読む。
+  const order = ['data-reading-before-lead', '<ReadingTypeGuide', '<ParagraphReading', 'data-reading-key-point-rules=', '<SvocMarkGuide', 'data-reading-key-point-read'].map(at)
   assert.deepEqual([...order].sort((a, b) => a - b), order)
+
 })
 
 test('講師の解説と文の役割は、本文と設問を読んで書いた記録の指紋と合う（変えたら --sheet で読み直して --stamp）', () => {
