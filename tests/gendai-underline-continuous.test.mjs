@@ -76,6 +76,8 @@ const measure = () => [...document.querySelectorAll('[data-gendai-mark]')].map((
   const walker = document.createTreeWalker(mark, NodeFilter.SHOW_TEXT)
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (node.parentElement.closest('sup')) continue
+    // 論理の印の札（語句の上に浮かせた絵。requests/2026-12-18-gendai-reading-structure.json）は傍線を引く字ではない。
+    if (node.parentElement.closest('[data-gendai-logic-badge]')) continue
     for (let i = 0; i < node.length; i += 1) {
       const range = document.createRange()
       range.setStart(node, i)

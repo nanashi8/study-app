@@ -44,7 +44,10 @@ test('6段で読む画面はどれも、全件の集め方に入っている種�
     }
   }
   walk(join(ROOT, 'src'))
-  const readers = files.filter((file) => file !== 'src/components/ReadingSteps.jsx' && /<ReadingSteps\b/.test(read(file)))
+  // 現代文の本文（src/screens/GendaiLesson.jsx）も同じ段の部品で ①準備 ②本文 ③構造 ④問題 の4段を読むが、日本語の文章で、
+  // 英語の長文の全件の集め方の外（現代文の4段は tests/gendai-steps.test.mjs が全23本で確かめる。requests/2026-12-18-gendai-reading-structure.json）。
+  const NOT_ENGLISH = new Set(['src/screens/GendaiLesson.jsx'])
+  const readers = files.filter((file) => file !== 'src/components/ReadingSteps.jsx' && !NOT_ENGLISH.has(file) && /<ReadingSteps\b/.test(read(file)))
   assert.deepEqual(readers.sort(), Object.keys(READERS).sort(), '6段の画面が増えた・減った：全件の集め方（scripts/lib/english-reading-sentences.mjs）とこの表に足す')
   const kinds = new Set(TEXTS.map((text) => text.kind))
   for (const [file, kind] of Object.entries(READERS)) {

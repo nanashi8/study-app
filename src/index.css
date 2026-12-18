@@ -5689,6 +5689,52 @@ button { -webkit-tap-highlight-color: transparent; }
 .gd-hide-key .gd-key {
   background-color: transparent;
 }
+/* 現代文の②本文の論理の印（requests/2026-12-18-gendai-reading-structure.json）。対比（A・B）・言い換え（＝）・具体と抽象（具・抽）・
+   因果（因・果）・心情の根拠（動・言・景・情）の語句に、札と同じ色の下線を、波線・傍線の下に離して引く。
+   出し入れは線と札を見えなくするだけで、場所は残す（本文の文字は動かない）。 */
+.gd-logic {
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--gd-logic, #10b981);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.gd-logic-a { --gd-logic: #0ea5e9; }
+.gd-logic-b { --gd-logic: #f97316; }
+.gd-logic-eq { --gd-logic: #10b981; }
+.gd-logic-gu { --gd-logic: #94a3b8; }
+.gd-logic-chu { --gd-logic: #8b5cf6; }
+.gd-logic-in { --gd-logic: #14b8a6; }
+.gd-logic-ka { --gd-logic: #f43f5e; }
+.gd-logic-ev { --gd-logic: #f59e0b; }
+/* 札は語句の頭の上に浮かせる（幅のない目印の上に置く）。 */
+.gd-logic-anchor {
+  position: relative;
+}
+.gd-logic-badges {
+  position: absolute;
+  left: -1px;
+  bottom: 1.15em;
+  display: flex;
+  gap: 1px;
+  white-space: nowrap;
+  line-height: 1;
+  text-indent: 0;
+  pointer-events: none;
+}
+.gd-hide-logic .gd-logic {
+  border-bottom-color: transparent;
+}
+.gd-hide-logic [data-gendai-logic-badge] {
+  visibility: hidden;
+}
+/* ②本文で押すと意味が出る語（抽象語句・四字熟語・ことわざ）。点線の下線。傍線部の中でも線が切れないよう、
+   text-decoration ではなく箱の下のふちに引く（requests/2026-12-11-gendai-underline-broken.json と同じ理由）。 */
+.gd-word {
+  cursor: pointer;
+  border-bottom: 1.5px dotted rgb(3 105 161 / 0.75);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 /* 例示の文の大きい括弧（英語の長文の .dm-big と同じ形・大きさ） */
 .gd-big {
   position: relative;

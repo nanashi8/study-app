@@ -117,6 +117,8 @@ test('screen: ④と現代文の本文で、キーセンテンスの背景が薄
     assert.equal(gendai.length, GENDAI_KEY_SENTENCES[GENDAI].length)
     assert.ok(gendai.every((item) => item.color === RED && item.wavy > 0), JSON.stringify(gendai))
     const gendaiStart = await positions('[data-gendai-sentence]')
+    // 下部の枠は「段」が前に出るので、左の切り替えで「記号」を選んでから押す（requests/2026-12-18-gendai-reading-structure.json）。
+    await page.click('[data-study-dock-tab="marks"]')
     await page.click('[data-gendai-dm-toggle="key"]')
     await page.waitForTimeout(80)
     assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('[data-gendai-key]')).backgroundColor), 'rgba(0, 0, 0, 0)')

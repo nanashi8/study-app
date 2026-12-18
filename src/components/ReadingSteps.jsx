@@ -31,8 +31,11 @@ export const readReadingStep = (value, fallback = 'words', ids = STEP_IDS) => (i
 
 // 段の一部だけを使う画面（英作文の問題文は ①語句 ②直訳 ③文型 ④和訳 ⑤問題。requests/2026-12-13-writing-exam-layers.json）は、
 // 使う段の id を並べて渡す。番号は使う段の順に①から振り直す。
-export const readingStepsOf = (ids = STEP_IDS) => ids.map((id, index) => Object.freeze({
+// 段の名前を変える画面（現代文は ①準備 ②本文 ③構造 ④問題。requests/2026-12-18-gendai-reading-structure.json）は、
+// id → 名前 を labels で渡す。
+export const readingStepsOf = (ids = STEP_IDS, labels = null) => ids.map((id, index) => Object.freeze({
   ...READING_STEPS.find((item) => item.id === id),
+  ...(labels?.[id] ? { label: labels[id] } : {}),
   number: String.fromCharCode(0x2460 + index),
 }))
 
@@ -159,8 +162,9 @@ function topSentence(scroller) {
  * scrollKey … 戻ったときの位置を残す欄の名前（data-return-scroll）
  * scrollRef … 欄の要素を画面へ渡す（読み上げ中の文へ送るときなど）
  */
-export function ReadingSteps({ step, onStepChange, prep, check, renderText, tools = null, toolsFor = null, scrollKey, scrollRef, className, stepIds = STEP_IDS }) {
-  const steps = readingStepsOf(stepIds)
+// stepLabels … 段の名前の差しかえ（readingStepsOf）。discourseTools … ④文型で英語の目印の出し入れを出すか（現代文は自分の欄を使う）。
+export function ReadingSteps({ step, onStepChange, prep, check, renderText, tools = null, toolsFor = null, scrollKey, scrollRef, className, stepIds = STEP_IDS, stepLabels = null, discourseTools = true }) {
+  const steps = readingStepsOf(stepIds, stepLabels)
   const innerScrollRef = useRef(null)
   const regionRef = useRef(null)
   const anchorRef = useRef(null)
@@ -220,7 +224,7 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
 
   const screenTools = toolsFor ? toolsFor(step) : (isReadingTextStep(step) ? tools : null)
   // ④文型では、道具の段の先頭に目印の出し入れを置く。
-  const shownTools = step === 'svoc'
+  const shownTools = step === 'svoc' && discourseTools
     ? <><DiscourseMarkTools shown={marks} onChange={changeMarks} />{screenTools}</>
     : screenTools
   const bar = <ReadingStepBar step={step} onChange={change} tools={shownTools} steps={steps} />
@@ -239,7 +243,7 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
           ref={regionRef}
           className={cx(
             'min-h-full touch-pan-y transition-transform duration-150',
-            ...DISCOURSE_MARK_TOGGLES.filter((item) => !marks[item.id]).map((item) => item.hideClass),
+            ...(discourseTools ? DISCOURSE_MARK_TOGGLES.filter((item) => !marks[item.id]).map((item) => item.hideClass) : []),
           )}
           data-reading-swipe-region
         >

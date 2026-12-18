@@ -73,7 +73,7 @@ test('値を持つ教材は、メニューの教材の行と画面の持ち主�
     'portal', 'home', 'myLearning', 'myList', 'customWords', 'vocabCamera', 'progress', 'settings',
     'wordRequests',
     // 現代文アプリは設定の値を使わない（読み上げ・暗記カードがない）。
-    'gendaiHome', 'gendaiRules', 'gendaiLesson',
+    'gendaiHome', 'gendaiRules', 'gendaiLesson', 'gendaiKeyPoints',
     // 国語アプリのホームは、現代文・古文・漢文を選ぶだけ。
     'kokugoHome',
     // 国語辞書は引いて詳しい欄を見るだけ。設定は、進んだ先の暗記・テストの画面が持ち主の教材のものを使う（2026-12-12、requests/2026-12-12-kokugo-dictionary.json）。

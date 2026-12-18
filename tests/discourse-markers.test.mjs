@@ -176,6 +176,7 @@ test('app-svoc-marks: ④の部品が目印を描き、図形の形・1色・出
 
 test('app-dock-toggles: 画面下部の「段」の欄で、④のときだけ 記号・二重下線・（ ）・全て を出す', () => {
   const steps = read('src/components/ReadingSteps.jsx')
-  assert.match(steps, /step === 'svoc'\s*\? <><DiscourseMarkTools/)
+  // 現代文の4段（requests/2026-12-18-gendai-reading-structure.json）は discourseTools={false} で英語の目印を出さない。
+  assert.match(steps, /step === 'svoc' && discourseTools\s*\? <><DiscourseMarkTools/)
   for (const label of ["label: '記号'", "label: '二重下線'", "label: '（ ）'", "label: '波線'", '全て']) assert.ok(steps.includes(label), label)
 })

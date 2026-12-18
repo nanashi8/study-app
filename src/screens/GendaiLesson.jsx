@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useStore } from '../store/useStore.js'
+import { useScreenParam, useStore } from '../store/useStore.js'
 import {
   GENDAI_CHOICE_LABELS,
   GENDAI_QUIZ_DOMAIN,
@@ -26,7 +26,11 @@ import { getGendaiDiagram } from '../data/gendai/diagrams.js'
 import { GENDAI_MARK_LEGEND, gendaiDiscourseMarks, splitWithDiscourseMarks } from '../data/gendai/discourse-marks.js'
 import { drawDiscourseMarks } from '../lib/discourseMarkDraw.js'
 import { registerGendaiMarks } from '../lib/studyDock.js'
-import { ReadingStepTool } from '../components/ReadingSteps.jsx'
+import { ReadingStepTool, ReadingSteps, readReadingStep } from '../components/ReadingSteps.jsx'
+import { GendaiPrepGuide, GendaiStructure } from '../components/GendaiReadingParts.jsx'
+import { LogicBadge } from '../components/GendaiFigureMarks.jsx'
+import { gendaiLogicMarksOf, gendaiWordRanges } from '../lib/gendaiLogic.js'
+import { getKokugoVocab } from '../data/kokugo-vocab/index.js'
 import { useStudyDock } from '../components/WordBookSlot.jsx'
 import { GENDAI_COLOR } from './GendaiHome.jsx'
 import { playAnswerSound, playCompleteSoon } from '../lib/soundEffects.js'
@@ -83,15 +87,66 @@ function SentenceNumber({ number }) {
 
 // つなぎの語の記号と波線（requests/2026-12-11-gendai-discourse-marks.json）。図形の語は data-dm-group で包み、
 // 図形は本文の箱の上に drawDiscourseMarks が重ねる（英語の長文の④文型と同じ形・1色）。波線は語の下に引く。
-function MarkedPieces({ pieces, sentence }) {
-  return pieces.map((piece, pieceIndex) => {
+// 論理の印の札の名前 → 下線の色の CSS の名前（src/index.css の .gd-logic-*）。
+const LOGIC_CLASS = Object.freeze({ A: 'a', B: 'b', '＝': 'eq', 具: 'gu', 抽: 'chu', 因: 'in', 果: 'ka', 動: 'ev', 言: 'ev', 景: 'ev', 情: 'ev' })
+
+// ②本文の論理の印（下線と、語句の頭の札）と、押すと意味が出る語（requests/2026-12-18-gendai-reading-structure.json）。
+// layers が null の所（答え合わせの根拠の文）は、記号と波線だけを描く。
+function LayeredPiece({ piece, layers, children }) {
+  let node = children
+  const word = layers && piece.word >= 0 ? layers.words[piece.word] : null
+  if (word) {
+    node = (
+      <span
+        role="button"
+        tabIndex={0}
+        className="gd-word"
+        data-gendai-word={word.id}
+        onClick={() => layers.onWord(word.id)}
+        onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); layers.onWord(word.id) } }}
+      >
+        {node}
+      </span>
+    )
+  }
+  const logic = layers && piece.logic >= 0 ? layers.logic[piece.logic] : null
+  if (logic) {
+    // 札は語句の最初の部品にだけ付ける（SentenceText が描く前に順に決めた印。描く途中で数えると、開発版の二度描きで消える）。
+    const first = piece.logicFirst
+    node = (
+      <span className={cx('gd-logic', `gd-logic-${LOGIC_CLASS[logic.labels[0].mark] ?? 'eq'}`)} data-gendai-logic={logic.labels.map((label) => label.label).join(' ')}>
+        {/* 札は語句の頭の字の上に浮かせる（幅を取らないので、行の折り返しと両端そろえが変わらず、本文の字の並びにも入らない）。 */}
+        {first && (
+          <span className="gd-logic-anchor">
+            <span className="gd-logic-badges">
+              {logic.labels.map((label) => <LogicBadge key={label.label} mark={label.mark} label={label.label} />)}
+            </span>
+          </span>
+        )}
+        {node}
+      </span>
+    )
+  }
+  return node
+}
+
+function MarkedPieces({ pieces, sentence, layers = null }) {
+  return pieces.map((piece, pieceIndex) => (
+    <LayeredPiece key={pieceIndex} piece={piece} layers={layers}>
+      <PieceText piece={piece} sentence={sentence} />
+    </LayeredPiece>
+  ))
+}
+
+function PieceText({ piece, sentence }) {
+  {
     const wavy = piece.wavy ? 'gd-wavy' : null
     if (piece.kind) {
       // 1字ずつの部品にして、語の途中でも行を折り返せるようにする（折り返さない塊にすると、両端そろえの行の字の間が広がる）。
       // 図形は同じまとまり（data-dm-group）の字を行ごとにまとめて描く。
       const chars = Array.from(piece.text)
       return (
-        <span key={pieceIndex} data-gendai-dm={piece.kind} {...(piece.wavy ? { 'data-gendai-wavy': '' } : {})}>
+        <span data-gendai-dm={piece.kind} {...(piece.wavy ? { 'data-gendai-wavy': '' } : {})}>
           {chars.map((char, charIndex) => (
             <span
               key={charIndex}
@@ -106,20 +161,33 @@ function MarkedPieces({ pieces, sentence }) {
       )
     }
     return piece.wavy
-      ? <span key={pieceIndex} className="gd-wavy" data-gendai-wavy="">{piece.text}</span>
-      : <span key={pieceIndex}>{piece.text}</span>
-  })
+      ? <span className="gd-wavy" data-gendai-wavy="">{piece.text}</span>
+      : <span>{piece.text}</span>
+  }
 }
 
 // 1文を、傍線部（下線と記号）・空欄（【X】）・つなぎの語の記号・波線の印をつけて描く。
-function SentenceText({ passage, index, checked }) {
+function SentenceText({ passage, index, checked, onWord = null }) {
   const parts = gendaiSentenceParts(passage, index)
-  const split = splitWithDiscourseMarks(parts, gendaiDiscourseMarks(passage)[index])
+  const logic = onWord ? gendaiLogicMarksOf(passage, index) : []
+  const words = onWord ? gendaiWordRanges(passage, index) : []
+  const split = splitWithDiscourseMarks(parts, gendaiDiscourseMarks(passage)[index], onWord ? { logic, word: words } : {})
+  const layers = onWord ? { logic, words, onWord } : null
+  // 論理の印の語句ごとに、最初の部品に札を付ける（語句が傍線部や記号の語で分かれても、札は1つ）。
+  const started = new Set()
+  for (const pieces of split) {
+    for (const piece of pieces) {
+      if (piece.logic >= 0 && !started.has(piece.logic)) {
+        started.add(piece.logic)
+        piece.logicFirst = true
+      }
+    }
+  }
   return parts.map((part, partIndex) => {
     if (part.mark) {
       return (
         <span key={partIndex} className="gd-sideline" data-gendai-mark={part.mark}>
-          <MarkedPieces pieces={split[partIndex]} sentence={index} />
+          <MarkedPieces pieces={split[partIndex]} sentence={index} layers={layers} />
           <sup className="ml-0.5 text-[10px] font-black text-sky-700">{part.mark}</sup>
         </span>
       )
@@ -131,7 +199,7 @@ function SentenceText({ passage, index, checked }) {
         </span>
       )
     }
-    return <MarkedPieces key={partIndex} pieces={split[partIndex]} sentence={index} />
+    return <MarkedPieces key={partIndex} pieces={split[partIndex]} sentence={index} layers={layers} />
   })
 }
 
@@ -156,8 +224,10 @@ const DM_TOGGLES = Object.freeze([
   // 評論文のキーセンテンスの赤の背景（requests/2026-12-13-key-sentence-red.json）。名前は国語の「段落の中心文」と
   // 英語の長文と同じ「中心文」（requests/2026-12-16-reading-terms-prototype.json）。
   ['key', '中心文'],
+  // 対比・言い換え・具体と抽象・因果・心情の根拠の下線と札（requests/2026-12-18-gendai-reading-structure.json）
+  ['logic', '論理の印'],
 ])
-let rememberedMarks = Object.freeze({ mark: true, paren: true, wavy: true, key: true })
+let rememberedMarks = Object.freeze({ mark: true, paren: true, wavy: true, key: true, logic: true })
 
 function DiscourseMarkDockTools({ shown, onChange }) {
   const all = DM_TOGGLES.every(([key]) => shown[key])
@@ -170,7 +240,7 @@ function DiscourseMarkDockTools({ shown, onChange }) {
     <section aria-label="本文の記号の出し入れ" className="px-2 py-1" data-gendai-marks-dock>
       {/* 1段目：案内。 */}
       <p className="mb-1 flex min-h-8 items-center truncate text-[11px] font-bold leading-snug text-ink/55" data-gendai-marks-hint>
-        {'本文の記号・括弧・波線・中心文の赤を出し入れします。'}
+        {'本文の記号・括弧・波線・中心文の赤・論理の印を出し入れします。'}
       </p>
       {/* 2段目：記号・括弧・波線・全て。 */}
       <div className="flex min-h-11 items-center gap-1.5" data-gendai-marks-tools>
@@ -420,6 +490,35 @@ function paragraphNumbers(passage, paragraphs) {
   })
 }
 
+// 本文を読む画面の4段（requests/2026-12-18-gendai-reading-structure.json。利用者の確認で「4段にまとめる」）。
+// 英語の長文の①〜⑥と同じ部品で、①準備（読む前の道具）②本文（語句と記号・論理の印を重ねた本文）③構造（段落の構造図と要旨）
+// ④問題（答え合わせと図解）。画面下部の枠の「段」と、本文を左右に払う操作で切り替える。
+export const GENDAI_STEP_IDS = Object.freeze(['prep', 'words', 'svoc', 'check'])
+export const GENDAI_STEP_LABELS = Object.freeze({ prep: '準備', words: '本文', svoc: '構造', check: '問題' })
+const readGendaiStep = (value) => readReadingStep(value, 'words', GENDAI_STEP_IDS)
+
+// 押した語の意味（国語アプリの語彙の見出し語）。本文の下に重ねて出し、×で閉じる。
+function WordCard({ id, onClose }) {
+  const item = getKokugoVocab(id)
+  if (!item) return null
+  return (
+    <div className="sticky bottom-2 z-10 mt-3 rounded-2xl bg-white p-3 shadow-card ring-1 ring-sky-200" data-gendai-word-card={id}>
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <p className="font-display text-base font-extrabold text-ink">
+            {item.title}
+            {item.yomi && <span className="ml-1.5 text-xs font-bold text-ink/45">{item.yomi}</span>}
+          </p>
+          <p className="mt-0.5 text-sm font-bold leading-relaxed text-ink/75">{item.meaning}</p>
+        </div>
+        <IconButton onClick={onClose} aria-label="意味を閉じる">
+          <Close size={18} />
+        </IconButton>
+      </div>
+    </div>
+  )
+}
+
 // 次の本文へ進むと同じ画面のまま params だけが変わるので、本文ごとに中身を作り直す。
 export function GendaiLessonScreen() {
   const passageId = useStore((state) => state.params.passageId)
@@ -440,6 +539,8 @@ function GendaiLesson({ passageId }) {
   const recorded = useRef(initial.checked)
   const questionsRef = useRef(null)
   const passageBoxRef = useRef(null)
+  const [step, setStep] = useScreenParam('readingView', readGendaiStep)
+  const [tappedWord, setTappedWord] = useState(null)
   const [shownMarks, setShownMarksState] = useState(rememberedMarks)
   const setShownMarks = (next) => {
     rememberedMarks = Object.freeze(next)
@@ -526,129 +627,106 @@ function GendaiLesson({ passageId }) {
     questionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  return (
-    <div className="flex h-full flex-col" data-gendai-lesson={passage.id}>
-      <header
-        className="flex items-center gap-1 px-2 py-2.5"
-        style={{ background: `linear-gradient(to bottom, ${GENDAI_COLOR}22, transparent)` }}
+  const passageView = (
+    <section className="space-y-2 pt-1" data-gendai-step-words>
+      {passage.lead && (
+        <p className="px-1 text-sm font-bold leading-relaxed text-ink/70" data-gendai-lead>{passage.lead}</p>
+      )}
+      <p className="px-1 text-xs font-bold text-ink/45">
+        {'文の左上の小さな数字は、解説で使う文の番号です。点線の語は、押すと意味が出ます。'}
+      </p>
+      {/* 本文は画面の幅いっぱいに近く並べ、行の右端をそろえる（右側に空きを残さない。requests/2026-12-10-gendai-passage-width.json）。
+          外の欄の左右の余白から -mx-1 で張り出し、枠の内側の余白も左右 12px にする。 */}
+      <DiscourseMarkLegend />
+      {dockedMarkTools}
+      <div
+        ref={passageBoxRef}
+        className={cx(
+          'relative -mx-1 space-y-5 rounded-2xl bg-white px-3 py-5 text-justify text-base leading-loose text-ink shadow-card',
+          !shownMarks.mark && 'dm-hide-mark',
+          !shownMarks.wavy && 'gd-hide-wavy',
+          !shownMarks.paren && 'gd-hide-paren',
+          !shownMarks.key && 'gd-hide-key',
+          !shownMarks.logic && 'gd-hide-logic',
+        )}
+        data-gendai-passage-text
       >
-        <IconButton onClick={back} aria-label="閉じる">
-          <Close size={22} />
-        </IconButton>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-base font-extrabold text-ink">{passage.title}</h1>
-          <p className="truncate text-xs font-bold text-ink/50">{passage.subkind}</p>
-        </div>
-        <span className="text-2xl" aria-hidden="true">{passage.emoji}</span>
-      </header>
-
-      {/* relative：問題の sr-only の見出しをこの欄の中に置き、スクロールで外枠ごと動かないようにする。 */}
-      <div className="relative flex-1 space-y-4 overflow-y-auto px-4 pb-6 pt-1" data-return-scroll="gendaiLesson">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => navigate('gendaiRules', { course: passage.course })}
-            className="flex items-center gap-1 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-extrabold text-sky-700"
-          >
-            <Lightbulb size={14} /> 読み方のルール
-          </button>
-        </div>
-
-        <section className="space-y-2">
-          <StepTitle step={1}>本文を読む</StepTitle>
-          {passage.lead && (
-            <p className="px-1 text-sm font-bold leading-relaxed text-ink/70" data-gendai-lead>{passage.lead}</p>
-          )}
-          <p className="px-1 text-xs font-bold text-ink/45">
-            {'文の左上の小さな数字は、解説で使う文の番号です。'}
-          </p>
-          {/* 本文は画面の幅いっぱいに近く並べ、行の右端をそろえる（右側に空きを残さない。requests/2026-12-10-gendai-passage-width.json）。
-              外の欄の左右の余白（px-4）から -mx-2 で張り出し、枠の内側の余白も左右 12px にする。 */}
-          <DiscourseMarkLegend />
-          {dockedMarkTools}
-          <div
-            ref={passageBoxRef}
-            className={cx(
-              'relative -mx-2 space-y-5 rounded-2xl bg-white px-3 py-5 text-justify text-base leading-loose text-ink shadow-card',
-              !shownMarks.mark && 'dm-hide-mark',
-              !shownMarks.wavy && 'gd-hide-wavy',
-              !shownMarks.paren && 'gd-hide-paren',
-              !shownMarks.key && 'gd-hide-key',
-            )}
-            data-gendai-passage-text
-          >
-            {paragraphs.map((paragraph, paragraphIndex) => {
-              const first = passage.sentences[paragraph[0].index]
-              return (
-                <div key={paragraphIndex} className="space-y-2">
-                  {first.section && (
-                    <p className="pt-1 text-sm font-black text-sky-800" data-gendai-section={first.section}>
-                      {`【${first.section}】`}
-                      {first.sectionNote && <span className="ml-1 text-xs font-bold text-ink/50">{first.sectionNote}</span>}
-                    </p>
-                  )}
-                  <p className="indent-[1em]" data-reading-paragraph>
-                    {passage.numbered && (
-                      <span className="mr-1 font-black text-sky-700" data-gendai-paragraph-number>{PARAGRAPH_NUMBERS[numbers[paragraphIndex] - 1]}</span>
-                    )}
-                    {paragraph.map(({ index }) => (
-                      <span
-                        key={index}
-                        className={cx('relative', discourse[index].key && 'gd-key')}
-                        data-gendai-sentence={index + 1}
-                        data-gendai-key={discourse[index].key ? '' : undefined}
-                      >
-                        <SentenceNumber number={index + 1} />
-                        {discourse[index].example && <ExampleParen side="open" />}
-                        <SentenceText passage={passage} index={index} checked={checked} />
-                        {discourse[index].example && <ExampleParen side="close" />}
-                      </span>
-                    ))}
-                  </p>
-                </div>
-              )
-            })}
-            {/* 図形を重ねる層（最後に置き、space-y の間かくを先頭の段落に入れない） */}
-            <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-dm-overlay="" />
-          </div>
-          {(passage.materials ?? []).length > 0 && (
-            <div className="space-y-3" data-gendai-materials>
-              {passage.materials.map((material) => <Material key={material.id} material={material} />)}
+        {paragraphs.map((paragraph, paragraphIndex) => {
+          const first = passage.sentences[paragraph[0].index]
+          return (
+            <div key={paragraphIndex} className="space-y-2">
+              {first.section && (
+                <p className="pt-1 text-sm font-black text-sky-800" data-gendai-section={first.section}>
+                  {`【${first.section}】`}
+                  {first.sectionNote && <span className="ml-1 text-xs font-bold text-ink/50">{first.sectionNote}</span>}
+                </p>
+              )}
+              <p className="indent-[1em]" data-reading-paragraph>
+                {passage.numbered && (
+                  <span className="mr-1 font-black text-sky-700" data-gendai-paragraph-number>{PARAGRAPH_NUMBERS[numbers[paragraphIndex] - 1]}</span>
+                )}
+                {paragraph.map(({ index }) => (
+                  <span
+                    key={index}
+                    className={cx('relative', discourse[index].key && 'gd-key')}
+                    data-gendai-sentence={index + 1}
+                    data-reading-sentence={index + 1}
+                    data-gendai-key={discourse[index].key ? '' : undefined}
+                  >
+                    <SentenceNumber number={index + 1} />
+                    {discourse[index].example && <ExampleParen side="open" />}
+                    <SentenceText passage={passage} index={index} checked={checked} onWord={setTappedWord} />
+                    {discourse[index].example && <ExampleParen side="close" />}
+                  </span>
+                ))}
+              </p>
             </div>
-          )}
-        </section>
-
-        <section className="scroll-mt-3 space-y-2" ref={questionsRef}>
-          <StepTitle step={2}>ルールを使って解く</StepTitle>
-          <p className="px-1 text-xs font-bold text-ink/45">
-            {'選ぶと（抜き出しは「答える」を押すと）、その問題をすぐ答え合わせします。'}
-          </p>
-          <div className="space-y-3">
-            {lessons.map((lesson, index) => (
-              <RuleQuestion
-                key={gendaiLessonKey(lesson)}
-                passage={passage}
-                lesson={lesson}
-                index={index}
-                answer={answers[gendaiLessonKey(lesson)]}
-                typed={typed[gendaiLessonKey(lesson)]}
-                onType={(value) => type(lesson, value)}
-                onChoose={(value) => choose(lesson, value)}
-                open={!closed[gendaiLessonKey(lesson)]}
-                onToggle={() => setClosed((current) => ({ ...current, [gendaiLessonKey(lesson)]: !current[gendaiLessonKey(lesson)] }))}
-              />
-            ))}
-          </div>
-          {checked && (
-            <div className="rounded-2xl bg-sky-50 p-3 text-center" data-gendai-score={`${correctCount}/${lessons.length}`}>
-              <p className="font-display text-lg font-extrabold text-sky-800">{correctCount}/{lessons.length}問 正解</p>
-              <p className="text-xs font-bold text-sky-700/70">読んだ本文として記録しました</p>
-            </div>
-          )}
-        </section>
+          )
+        })}
+        {/* 図形を重ねる層（最後に置き、space-y の間かくを先頭の段落に入れない） */}
+        <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-dm-overlay="" />
       </div>
+      {(passage.materials ?? []).length > 0 && (
+        <div className="space-y-3" data-gendai-materials>
+          {passage.materials.map((material) => <Material key={material.id} material={material} />)}
+        </div>
+      )}
+      <Button full variant="secondary" className="mt-2 min-h-12" onClick={() => setStep('svoc')} data-gendai-go-structure>
+        {'③構造で、段落の組み立てを確かめる'} <ArrowRight size={16} />
+      </Button>
+      {tappedWord && <WordCard id={tappedWord} onClose={() => setTappedWord(null)} />}
+    </section>
+  )
 
-      <div className="shrink-0 border-t border-brand-100 bg-white/90 p-4 backdrop-blur">
+  const questionsView = (
+    <section className="space-y-2 pt-1" ref={questionsRef} data-gendai-step-check>
+      <StepTitle step="④">ルールを使って解く</StepTitle>
+      <p className="px-1 text-xs font-bold text-ink/45">
+        {'選ぶと（抜き出しは「答える」を押すと）、その問題をすぐ答え合わせします。本文は②本文で読み返せます。'}
+      </p>
+      <div className="space-y-3">
+        {lessons.map((lesson, index) => (
+          <RuleQuestion
+            key={gendaiLessonKey(lesson)}
+            passage={passage}
+            lesson={lesson}
+            index={index}
+            answer={answers[gendaiLessonKey(lesson)]}
+            typed={typed[gendaiLessonKey(lesson)]}
+            onType={(value) => type(lesson, value)}
+            onChoose={(value) => choose(lesson, value)}
+            open={!closed[gendaiLessonKey(lesson)]}
+            onToggle={() => setClosed((current) => ({ ...current, [gendaiLessonKey(lesson)]: !current[gendaiLessonKey(lesson)] }))}
+          />
+        ))}
+      </div>
+      {checked && (
+        <div className="rounded-2xl bg-sky-50 p-3 text-center" data-gendai-score={`${correctCount}/${lessons.length}`}>
+          <p className="font-display text-lg font-extrabold text-sky-800">{correctCount}/{lessons.length}問 正解</p>
+          <p className="text-xs font-bold text-sky-700/70">読んだ本文として記録しました</p>
+        </div>
+      )}
+      <div className="pt-1">
         {checked ? (
           <div className="grid grid-cols-2 gap-2">
             <Button variant="secondary" className="min-h-12" onClick={retry}>
@@ -665,11 +743,56 @@ function GendaiLesson({ passageId }) {
           </div>
         ) : (
           <Button full size="lg" onClick={goToNextQuestion} data-gendai-progress={`${answeredCount}/${lessons.length}`}>
-            {`次の問題へ（${answeredCount}/${lessons.length}問）`}
+            {`まだ答えていない問題へ（${answeredCount}/${lessons.length}問）`}
             <ArrowRight size={18} />
           </Button>
         )}
       </div>
+    </section>
+  )
+
+  const prepView = (
+    <div className="space-y-3 pt-1" data-gendai-step-prep>
+      <GendaiPrepGuide passage={passage} onOpenRules={() => navigate('gendaiRules', { course: passage.course })} />
+      <Button full size="lg" onClick={() => setStep('words')} data-gendai-prep-read>
+        {'②本文を読む'} <ArrowRight size={18} />
+      </Button>
+    </div>
+  )
+
+  return (
+    <div className="flex h-full flex-col" data-gendai-lesson={passage.id}>
+      <header
+        className="flex items-center gap-1 px-2 py-2.5"
+        style={{ background: `linear-gradient(to bottom, ${GENDAI_COLOR}22, transparent)` }}
+      >
+        <IconButton onClick={back} aria-label="閉じる">
+          <Close size={22} />
+        </IconButton>
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate font-display text-base font-extrabold text-ink">{passage.title}</h1>
+          <p className="truncate text-xs font-bold text-ink/50">{passage.subkind}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => navigate('gendaiRules', { course: passage.course })}
+          className="flex shrink-0 items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1.5 text-[11px] font-extrabold text-sky-700"
+        >
+          <Lightbulb size={13} /> ルール
+        </button>
+      </header>
+
+      <ReadingSteps
+        step={step}
+        onStepChange={(next) => { setTappedWord(null); setStep(next) }}
+        stepIds={GENDAI_STEP_IDS}
+        stepLabels={GENDAI_STEP_LABELS}
+        discourseTools={false}
+        scrollKey="gendaiLesson"
+        prep={prepView}
+        renderText={(view) => (view === 'svoc' ? <div className="pt-1" data-gendai-step-structure><GendaiStructure passage={passage} /></div> : passageView)}
+        check={questionsView}
+      />
     </div>
   )
 }

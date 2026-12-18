@@ -1,0 +1,79 @@
+// 現代文の②本文の論理の印（対比・言い換え・具体と抽象・因果・心情の根拠）（requests/2026-12-18-gendai-reading-structure.json）。
+// 確認への答え「本文の図と段落の構造図の両方」。全23本の全文を人が読んで決めた台帳 src/data/gendai/logic-figures.js を、
+// 全254段落・全990文について確かめる：語句は本文にそのままある・重ならない・空欄の答えにかからない・印のない段落には理由がある。
+import test, { after, before } from 'node:test'
+import assert from 'node:assert/strict'
+import { GENDAI_PASSAGES, gendaiParagraphs } from '../src/data/gendai/index.js'
+import { GENDAI_BLOCK_ROLES, GENDAI_LOGIC_FIGURES, GENDAI_LOGIC_KINDS } from '../src/data/gendai/logic-figures.js'
+import { gendaiLogicFor } from '../src/lib/gendaiLogic.js'
+import { count, renderLesson, startGendaiSsr, stopGendaiSsr } from './gendai-ssr.mjs'
+
+before(startGendaiSsr)
+after(stopGendaiSsr)
+
+test('台帳は全23本にあり、全254段落・全990文が、印か理由のどちらかで読まれている', () => {
+  assert.deepEqual(Object.keys(GENDAI_LOGIC_FIGURES).sort(), GENDAI_PASSAGES.map((passage) => passage.id).sort())
+  let paragraphs = 0
+  let sentences = 0
+  let marked = 0
+  let plain = 0
+  let links = 0
+  for (const passage of GENDAI_PASSAGES) {
+    const logic = gendaiLogicFor(passage)
+    assert.deepEqual(logic.errors, [], passage.id)
+    const list = gendaiParagraphs(passage)
+    paragraphs += list.length
+    sentences += list.flat().length
+    links += logic.links.length
+    for (const [index, paragraph] of list.entries()) {
+      const has = paragraph.some(({ index: sentence }) => logic.marks[sentence].length > 0)
+      if (has) marked += 1
+      else {
+        plain += 1
+        assert.ok(logic.plain[index + 1]?.length >= 15, `${passage.id} 第${index + 1}段落: 印がないのに理由がない`)
+      }
+    }
+    // まとまりは全段落を1回ずつおおい、役割は決めた名前だけ。
+    const covered = logic.blocks.flatMap((block) => Array.from({ length: block.range[1] - block.range[0] + 1 }, (_, k) => block.range[0] + k))
+    assert.deepEqual(covered, list.map((_, index) => index + 1), `${passage.id}: まとまりが全段落を順におおう`)
+    for (const block of logic.blocks) assert.ok(GENDAI_BLOCK_ROLES[block.role], `${passage.id}: 役割 ${block.role}`)
+    for (const link of logic.links) assert.ok(GENDAI_LOGIC_KINDS[link.kind], `${passage.id}: 印 ${link.kind}`)
+  }
+  assert.equal(paragraphs, 254)
+  assert.equal(sentences, 990)
+  assert.equal(marked + plain, 254)
+  assert.ok(marked >= 230, `印のある段落 ${marked}`)
+  assert.ok(links >= 300, `印の組 ${links}`)
+})
+
+test('対比は A と B の両方、具体と抽象・因果は両端、言い換えは2つ以上の語句を結ぶ', () => {
+  for (const passage of GENDAI_PASSAGES) {
+    for (const link of gendaiLogicFor(passage).links) {
+      const marks = new Set(link.members.map((member) => member.mark))
+      const where = `${passage.id} ${link.kind}${link.number}`
+      if (link.kind === 'contrast') assert.ok(marks.has('A') && marks.has('B'), `${where}: A と B`)
+      if (link.kind === 'abstract') assert.ok(marks.has('具') && marks.has('抽'), `${where}: 具と抽`)
+      if (link.kind === 'cause') assert.ok(marks.has('因') && marks.has('果'), `${where}: 因と果`)
+      if (link.kind === 'restate') assert.ok(link.members.length >= 2, `${where}: 2つ以上`)
+      if (link.kind === 'evidence') assert.ok(passage.kind === 'novel' || passage.kind === 'essay', `${where}: 心情の根拠は小説・随筆だけ`)
+    }
+  }
+})
+
+test('②本文に、台帳の全語句の下線と、語句ごとに1つの札を描く（全23本）', () => {
+  let ranges = 0
+  for (const passage of GENDAI_PASSAGES) {
+    const logic = gendaiLogicFor(passage)
+    const html = renderLesson(passage.id, 'words')
+    const expected = logic.marks.flat()
+    const badges = expected.reduce((sum, range) => sum + range.labels.length, 0)
+    assert.equal(count(html, 'data-gendai-logic-badge='), badges, `${passage.id}: 札の数`)
+    // 札の付いた語句の文字が、どれも本文の画面にある。
+    for (const range of expected) {
+      const label = range.labels.map((item) => item.label).join(' ')
+      assert.ok(html.includes(`data-gendai-logic="${label}"`), `${passage.id}: 印「${label}」`)
+    }
+    ranges += expected.length
+  }
+  assert.ok(ranges >= 700, `印の語句 ${ranges}`)
+})

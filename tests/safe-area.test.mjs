@@ -380,13 +380,16 @@ test('下端に接する操作欄39実装・追従欄4件・読み上げ欄を�
   // スペルのテスト（screens/SpellingQuiz.jsx）の「次の問題へ」の欄で 37（2026-12-11、requests/2026-12-11-vocab-test-meaning-spelling.json）。
   // 国語の語彙のテスト（screens/KokugoVocabQuiz.jsx）の「次の問題へ」の欄で 38（2026-12-11、requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 数学の入試の計算を解く画面（screens/MathCalcSolve.jsx）の「わからない・次の問題へ」の欄で 39（2026-12-11、requests/2026-12-11-math-calc-from-exams.json）。
-  assert.equal(footerImplementations.length, 39)
+  // 現代文の本文の画面（screens/GendaiLesson.jsx）の「次の問題へ・解き直す」の欄を④問題の中へ移し、段の切り替えのコントロールに
+  // まとめて 38（2026-12-18、requests/2026-12-18-gendai-reading-structure.json）。
+  assert.equal(footerImplementations.length, 38)
   assert.ok(footerImplementations.some(({ path }) => path === 'src/components/ReadingSteps.jsx'))
   // 国語の語彙の暗記カード（screens/KokugoVocabStudy.jsx）で 10（2026-12-11、requests/2026-12-11-kokugo-vocab-quiz.json）。
   assert.equal(cardFooterUses, 10)
   // 自作カードの「写真から作る」の「選んだ◯枚を登録する」の欄で、追従欄が1つ増えた（2026-10-22。教科書から単語追加の欄と同じ形）。
   // 英語の長文の本文の4段で、押した語の意味のカード（src/components/LayeredReadingText.jsx）で1つ増えた（2026-12-07）。
-  assert.equal(stickyBottomControls.length, 4)
+  // 現代文の②本文で押した語の意味のカード（src/screens/GendaiLesson.jsx）で1つ増えた（2026-12-18、requests/2026-12-18-gendai-reading-structure.json）。
+  assert.equal(stickyBottomControls.length, 5)
   assert.ok(stickyBottomControls.some(({ path }) => path === 'src/components/LayeredReadingText.jsx'))
   // 追従欄は本文のスクロール領域の中に張り付く。ホームバーぶんは外枠の末尾が空けるので、欄の側で足さない。
   for (const { path, line } of stickyBottomControls) {

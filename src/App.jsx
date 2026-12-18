@@ -83,6 +83,7 @@ const KokugoVocabQuizScreen = lazyScreen(() => import('./screens/KokugoVocabQuiz
 const GendaiHomeScreen = lazyScreen(() => import('./screens/GendaiHome.jsx'), 'GendaiHomeScreen')
 const GendaiRulesScreen = lazyScreen(() => import('./screens/GendaiRules.jsx'), 'GendaiRulesScreen')
 const GendaiLessonScreen = lazyScreen(() => import('./screens/GendaiLesson.jsx'), 'GendaiLessonScreen')
+const GendaiKeyPointsScreen = lazyScreen(() => import('./screens/GendaiKeyPoints.jsx'), 'GendaiKeyPointsScreen')
 const ReadingPrepScreen = lazyScreen(() => import('./screens/Reader.jsx'), 'ReadingPrepScreen')
 const ReadingKeyPointsScreen = lazyScreen(() => import('./screens/ReadingKeyPoints.jsx'), 'ReadingKeyPointsScreen')
 const ReaderScreen = lazyScreen(() => import('./screens/Reader.jsx'), 'ReaderScreen')
@@ -229,6 +230,7 @@ const SCREENS = {
   gendaiHome: GendaiHomeScreen,
   gendaiRules: GendaiRulesScreen,
   gendaiLesson: GendaiLessonScreen,
+  gendaiKeyPoints: GendaiKeyPointsScreen,
   literatureLibrary: LiteratureLibraryScreen,
   literatureReader: LiteratureReaderScreen,
   phrases: PhrasesScreen,

@@ -1,5 +1,6 @@
 import { GENDAI_KINDS, getGendaiRulePhase } from '../data/gendai/index.js'
 import { Chip, cx } from './ui.jsx'
+import { GendaiRuleFigure } from './GendaiFigureMarks.jsx'
 
 // 現代文の読み方のルール1つ。compact は答え合わせの中に置く短い形（要点と手順）。
 export function GendaiRuleCard({ rule, compact = false, children, className }) {
@@ -30,6 +31,8 @@ export function GendaiRuleCard({ rule, compact = false, children, className }) {
           </li>
         ))}
       </ol>
+      {/* 図形（記号・論理の印・構造図）でどう使うか（requests/2026-12-18-gendai-reading-structure.json） */}
+      <GendaiRuleFigure ruleId={rule.id} compact={compact} />
       {!compact && (
         <>
           <div className="mt-3 rounded-xl bg-sky-50 px-3 py-2.5">

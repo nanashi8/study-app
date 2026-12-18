@@ -159,10 +159,13 @@ export function gendaiDiscourseMarks(passage) {
 // 1文の文字列を、図形の語・波線の範囲・ほかの印（傍線部・空欄）で切った部品にする。
 //   parts … gendaiSentenceParts の部品（{ text, mark?, blank? }）
 //   戻り値は部品ごとに [{ text, kind?, wavy, group }]（group は図形のまとまりの番号）
-export function splitWithDiscourseMarks(parts, sentenceMarks) {
+// layers … 記号のほかに、文の中の位置で区切る層（{ 名前: [{ start, end }] }）。②本文の論理の印（logic）と、押すと意味が出る語（word）
+// （requests/2026-12-18-gendai-reading-structure.json）。区切った部品には、層ごとにその範囲の番号（なければ -1）を入れる。
+export function splitWithDiscourseMarks(parts, sentenceMarks, layers = {}) {
   const cuts = new Set()
   for (const mark of sentenceMarks.marks) cuts.add(mark.start).add(mark.end)
   if (sentenceMarks.wavy) cuts.add(sentenceMarks.wavy.start).add(sentenceMarks.wavy.end)
+  for (const ranges of Object.values(layers)) for (const range of ranges) cuts.add(range.start).add(range.end)
   let offset = 0
   return parts.map((part) => {
     const from = offset
@@ -177,11 +180,16 @@ export function splitWithDiscourseMarks(parts, sentenceMarks) {
       if (a === b) continue
       const markIndex = sentenceMarks.marks.findIndex((mark) => mark.start <= a && b <= mark.end)
       const wavy = Boolean(sentenceMarks.wavy && sentenceMarks.wavy.start <= a && b <= sentenceMarks.wavy.end)
+      const layered = Object.fromEntries(Object.entries(layers).map(([name, ranges]) => [
+        name,
+        ranges.findIndex((range) => range.start <= a && b <= range.end),
+      ]))
       pieces.push({
         text: part.text.slice(a - from, b - from),
         kind: markIndex >= 0 ? sentenceMarks.marks[markIndex].kind : null,
         group: markIndex,
         wavy,
+        ...layered,
       })
     }
     return pieces

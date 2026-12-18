@@ -163,7 +163,8 @@ test('gendai-dm: 全990文で、記号・波線で切った部品をつなぐと
 
 test('gendai-dm: 画面は台帳から描き、図形の形・大きさは英語の長文の④文型と同じ', () => {
   const screen = readFileSync(new URL('../src/screens/GendaiLesson.jsx', import.meta.url), 'utf8')
-  assert.match(screen, /splitWithDiscourseMarks\(parts, gendaiDiscourseMarks\(passage\)\[index\]\)/)
+  // 2026-12-18 から、②本文では論理の印と押せる語の層も同じ区切りで渡す（requests/2026-12-18-gendai-reading-structure.json）。
+  assert.match(screen, /splitWithDiscourseMarks\(parts, gendaiDiscourseMarks\(passage\)\[index\], /)
   assert.match(screen, /drawDiscourseMarks\(box\)/)
   assert.match(screen, /data-dm-overlay=""/)
   const draw = readFileSync(new URL('../src/lib/discourseMarkDraw.js', import.meta.url), 'utf8')
