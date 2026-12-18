@@ -100,6 +100,10 @@ test('screen: 3つの一覧の代表のカードから要点のページを開�
       assert.equal(await view.locator('[data-reading-key-point-rule]').count(), guides.ruleCount, `${item.id}：読解ルール`)
       assert.equal(await view.locator('[data-prep-mark-guide] [data-mark-guide-kind]').count(), guides.markGuide.kinds.length, `${item.id}：記号の見方`)
       assert.ok(await view.locator('[data-instructor-note]').count() >= 1, `${item.id}：講師のひとこと`)
+      // 記号は文字ではなく、④文型と同じ図形で描く（requests/2026-12-18-key-points-mark-figures.json）。
+      assert.equal(text.match(/[▷◁⬜◯]/u), null, `${item.id}：記号の文字`)
+      assert.equal(await view.locator('[data-mark-guide-symbol] [data-mark-figure]').count(), 9, `${item.id}：記号の札の図形`)
+      assert.ok(await view.locator('[data-mark-figure] svg[data-dm-shape]').count() >= 5, `${item.id}：図形の線`)
       // 上から：読む前に決めること → 読み方の型 → （パラグラフリーディング）→ 読解ルール → 記号の見方 → 本文を読む。
       const order = ['[data-reading-before-lead]', '[data-reading-type-guide]', ...(essay ? ['[data-reading-paragraph-reading]'] : []),
         '[data-reading-key-point-rules]', '[data-prep-mark-guide]', '[data-reading-key-point-read]']
@@ -110,7 +114,7 @@ test('screen: 3つの一覧の代表のカードから要点のページを開�
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${item.id}：横のはみ出し`)
       if (SHOT) await page.screenshot({ path: `${SHOT}-${item.group}.png`, fullPage: true })
       if (SHOT) {
-        for (const [name, selector] of [['lead', '[data-reading-before-lead]'], ['type', '[data-reading-type-guide]'], ['paragraph', '[data-reading-paragraph-reading]'], ['marks', '[data-prep-mark-guide]']]) {
+        for (const [name, selector] of [['lead', '[data-reading-before-lead]'], ['type', '[data-reading-type-guide]'], ['paragraph', '[data-reading-paragraph-reading]'], ['marks', '[data-prep-mark-guide]'], ['kinds', '[data-mark-guide-kinds]']]) {
           if (await view.locator(selector).count() === 0) continue
           await view.locator(selector).evaluate((element) => element.scrollIntoView({ block: 'start' }))
           await page.screenshot({ path: `${SHOT}-${item.group}-${name}.png` })

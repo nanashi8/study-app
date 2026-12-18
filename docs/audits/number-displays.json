@@ -1841,7 +1841,7 @@
   {
    "id": "e6f8625e999f",
    "file": "src/components/ReadingInstructorSections.jsx",
-   "line": 54,
+   "line": 55,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-600 text-[10px] font-black text-white\">{index + 1}</span>"
@@ -3057,7 +3057,7 @@
   {
    "id": "c29d2c47420a",
    "file": "src/components/SvocMarkGuide.jsx",
-   "line": 45,
+   "line": 46,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{present ? `${kind.count}か所` : 'この長文になし'}"
@@ -3065,7 +3065,7 @@
   {
    "id": "21e013e37c36",
    "file": "src/components/SvocMarkGuide.jsx",
-   "line": 57,
+   "line": 58,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black text-brand-500\">{index + 1}</span>"
@@ -3073,7 +3073,7 @@
   {
    "id": "c5263aec248c",
    "file": "src/components/SvocMarkGuide.jsx",
-   "line": 92,
+   "line": 93,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -8052,7 +8052,7 @@
   {
    "id": "400fcff244fe",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 40,
+   "line": 41,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<ScreenHeader title={item.title} subtitle={`読解の要点・${item.genre}・${item.words.toLocaleString('ja-JP')}語`} />"
@@ -8060,7 +8060,7 @@
   {
    "id": "bd8ef0eea831",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 61,
+   "line": 62,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<h2 className=\"mt-0.5 font-display text-lg font-extrabold text-ink\">{`読解ルール ${guides.ruleCount}件`}</h2>"
