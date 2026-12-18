@@ -369,7 +369,7 @@ function WordCard({ word, onClose, onDetail }) {
  * currentIndex … 読み上げ中など、色を付ける文
  * renderNumber … (item) => 文の番号の表示
  * afterParagraph … (paragraphIndex) => 段落の下に足すもの（段落解説など）
- * svocNoteFor  … (index) => ④文型のその文の下に足すもの（文の役割・講師の一言・言い換え）
+ * svocNoteFor  … (index) => ④文型のその文の下に足すもの（文の役割・読み方の一言・言い換え）
  * svocAfterParagraph … (paragraphIndex) => ④文型の段落の下に足すもの（トピックセンテンス・要旨・流れ。
  *                requests/2026-12-18-reading-key-points-no-spoiler.json。④ではいつも出す）
  * phraseAt     … (index, wordIndex) => { id, phrase, meaning, indices } | null（①④で押した語を含む熟語。熟語の意味だけを出す）

@@ -198,7 +198,7 @@ function BasicReadingLesson({ passageId, defaultStep }) {
   useEffect(() => {
     if (allAnswered && !checked) checkRef.current?.()
   }, [allAnswered]) // eslint-disable-line react-hooks/exhaustive-deps
-  // ④文型に出す段落ごとの読み方と文ごとの講師の一言（requests/2026-12-18-reading-key-points-no-spoiler.json）
+  // ④文型に出す段落ごとの読み方と文ごとの読み方の一言（requests/2026-12-18-reading-key-points-no-spoiler.json）
   const svocGuide = useMemo(() => (passage ? svocReadingGuideFor(passage.id) : null), [passage])
 
   if (!passage) {

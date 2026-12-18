@@ -42,7 +42,7 @@ function ReadingKeyPointPage({ id }) {
       <div className="space-y-3 px-4 pt-3">
         {note?.lead && (
           <Card className="p-4" data-reading-before-lead>
-            <h2 className="text-xs font-extrabold text-indigo-700">{'読む前に決めること（講師）'}</h2>
+            <h2 className="text-xs font-extrabold text-indigo-700">{'読む前に決めること'}</h2>
             <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink">{note.lead}</p>
             <p className="mt-2 text-xs font-bold leading-relaxed text-ink/55">
               {'トピックセンテンスがどの文か、どう言い換えられ、流れをどう読むかは、本文の④文型の段落ごとの解説で確かめます。'}

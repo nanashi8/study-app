@@ -3,10 +3,10 @@ import { READING_INSTRUCTOR_NOTES } from '../data/reading-instructor-notes.js'
 import { READING_GISTS } from '../data/reading-gists.js'
 
 // 本文の中身に触れる読み方の解説（requests/2026-12-18-reading-key-points-no-spoiler.json）。
-// 要点のページ（読む前）には出さず、④文型（段落ごとの解説・文ごとの講師の一言）、⑤和訳の最後（主張・結末）、
+// 要点のページ（読む前）には出さず、④文型（段落ごとの解説・文ごとの読み方の一言）、⑤和訳の最後（主張・結末）、
 // ⑥問題で答えたあと（設問の解き方）に出す。
 
-/** ④文型：文の下に出す、文の役割の札・講師の一言・言い換え。 */
+/** ④文型：文の下に出す、文の役割の札・読み方の一言・言い換え。 */
 export function SvocSentenceNote({ note }) {
   if (!note || (!note.roles.length && !note.point && !note.restates.length)) return null
   return (
@@ -22,7 +22,7 @@ export function SvocSentenceNote({ note }) {
       )}
       {note.point && (
         <p className="text-[13px] font-bold leading-relaxed text-ink/80" data-svoc-sentence-point>
-          <span className="font-black text-indigo-700">{'講師：'}</span>{note.point}
+          {note.point}
         </p>
       )}
       {note.restates.map((item) => (
@@ -79,7 +79,7 @@ export function ExamAfterAnswer({ id }) {
   if (!exam) return null
   return (
     <div className="mt-3 rounded-2xl bg-amber-50 px-4 py-3" data-exam-after-answer>
-      <p className="text-xs font-black text-amber-800">{'講師の解説：設問の解き方'}</p>
+      <p className="text-xs font-black text-amber-800">{'設問の解き方'}</p>
       <p className="mt-1 text-sm font-bold leading-relaxed text-ink/80">{exam}</p>
     </div>
   )
