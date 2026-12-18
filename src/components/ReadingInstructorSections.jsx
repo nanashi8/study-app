@@ -1,4 +1,5 @@
 import { Card, cx } from './ui.jsx'
+import { MarkText } from './MarkFigure.jsx'
 import {
   PARAGRAPH_READING,
   PARAGRAPH_READING_GENRES,
@@ -21,7 +22,7 @@ export function ReadingTypeGuide({ genre }) {
   return (
     <Card className="p-4" data-reading-type-guide={setId}>
       <h2 className="text-xs font-extrabold text-teal-700">{set.title}</h2>
-      <p className="mt-1 text-xs font-bold leading-relaxed text-ink/60">{set.guide}</p>
+      <p className="mt-1 text-xs font-bold leading-relaxed text-ink/60"><MarkText>{set.guide}</MarkText></p>
       <dl className="mt-3 space-y-2">
         {set.roles.map((role) => (
           <div key={role} className="rounded-xl border border-teal-100 bg-teal-50/60 px-3 py-2.5" data-reading-type-role={role}>
@@ -30,7 +31,7 @@ export function ReadingTypeGuide({ genre }) {
               <span className="ml-1.5 text-[11px] font-bold text-ink/45" lang="en">{SENTENCE_ROLES[role].en}</span>
               <span className="ml-1.5 text-[11px] font-bold text-ink/55">{SENTENCE_ROLES[role].short}</span>
             </dt>
-            <dd className="mt-1 text-xs font-bold leading-relaxed text-ink/70">{SENTENCE_ROLES[role].text}</dd>
+            <dd className="mt-1 text-xs font-bold leading-relaxed text-ink/70"><MarkText>{SENTENCE_ROLES[role].text}</MarkText></dd>
           </div>
         ))}
       </dl>
@@ -47,18 +48,18 @@ export function ParagraphReading({ genre }) {
         {PARAGRAPH_READING.title}
         <span className="ml-1.5 text-[11px] font-bold text-ink/45" lang="en">{PARAGRAPH_READING.en}</span>
       </h2>
-      <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink/80">{PARAGRAPH_READING.text}</p>
+      <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink/80"><MarkText>{PARAGRAPH_READING.text}</MarkText></p>
       <ol className="mt-3 space-y-1.5">
         {PARAGRAPH_READING.steps.map((step, index) => (
           <li key={step} className="flex gap-2 text-xs font-bold leading-relaxed text-ink/75">
             <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-600 text-[10px] font-black text-white">{index + 1}</span>
-            <span>{step}</span>
+            <span><MarkText>{step}</MarkText></span>
           </li>
         ))}
       </ol>
       <ul className="mt-3 space-y-1.5 rounded-xl bg-amber-50 px-3 py-2.5">
         {PARAGRAPH_READING.cautions.map((caution) => (
-          <li key={caution} className="text-[11px] font-bold leading-relaxed text-amber-900">{caution}</li>
+          <li key={caution} className="text-[11px] font-bold leading-relaxed text-amber-900"><MarkText>{caution}</MarkText></li>
         ))}
       </ul>
     </Card>
@@ -73,7 +74,7 @@ export function InstructorNote({ text, className, compact = false }) {
       className={cx('rounded-lg border-l-4 border-indigo-300 bg-indigo-50/70 font-bold leading-relaxed text-ink/75', compact ? 'px-2.5 py-1.5 text-[11px]' : 'px-3 py-2 text-xs', className)}
       data-instructor-note
     >
-      {text}
+      <MarkText>{text}</MarkText>
     </p>
   )
 }

@@ -3,6 +3,7 @@ import { ScreenHeader } from '../components/AppShell.jsx'
 import { Button, Card } from '../components/ui.jsx'
 import { ReadingRuleCard } from '../components/ReadingRuleCard.jsx'
 import { SvocMarkGuide } from '../components/SvocMarkGuide.jsx'
+import { MarkText } from '../components/MarkFigure.jsx'
 import { getReadingKeyPointItem } from '../lib/readingKeyPoints.js'
 import { readingKeyPointGuidesFor } from '../lib/readingKeyPointGuides.js'
 import { readingInstructorNoteFor } from '../data/reading-instructor-notes.js'
@@ -43,7 +44,7 @@ function ReadingKeyPointPage({ id }) {
         {note?.lead && (
           <Card className="p-4" data-reading-before-lead>
             <h2 className="text-xs font-extrabold text-indigo-700">{'読む前に決めること'}</h2>
-            <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink">{note.lead}</p>
+            <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink"><MarkText>{note.lead}</MarkText></p>
             <p className="mt-2 text-xs font-bold leading-relaxed text-ink/55">
               {'トピックセンテンスがどの文か、どう言い換えられ、流れをどう読むかは、本文の④文型の段落ごとの解説で確かめます。'}
             </p>

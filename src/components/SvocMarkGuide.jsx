@@ -1,6 +1,7 @@
 import { MARK_READING_STEPS, TOPIC_SENTENCE_GUIDE } from '../data/mark-guide.js'
 import { MARK_INSTRUCTOR_NOTES, MARK_STEP_INSTRUCTOR_NOTES } from '../data/reading-instructor-guide.js'
 import { InstructorNote } from './ReadingInstructorSections.jsx'
+import { MARK_SAMPLE_WORDS, MarkFigure, MarkText } from './MarkFigure.jsx'
 import { READING_RULES_BY_ID } from '../data/reading-rules.js'
 import { Card, cx } from './ui.jsx'
 import { ArrowRight } from './Icons.jsx'
@@ -37,8 +38,8 @@ function KindCard({ kind }) {
       data-mark-guide-count={kind.count}
     >
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5">
-        <span className="flex h-7 min-w-9 shrink-0 items-center justify-center rounded-lg bg-ink/5 px-1.5 text-xs font-black text-ink">
-          {kind.symbol}
+        <span className="flex min-h-9 shrink-0 items-center justify-center rounded-lg bg-white px-1.5 py-1 text-[13px] font-bold text-ink" data-mark-guide-symbol={kind.id} aria-label={kind.symbol}>
+          <MarkFigure kind={kind.id} word={MARK_SAMPLE_WORDS[kind.id]} />
         </span>
         <span className="min-w-0 flex-1 text-sm font-extrabold text-ink">{kind.name}</span>
         <span className={cx('shrink-0 text-[11px] font-extrabold tabular-nums', present ? 'text-brand-600' : 'text-ink/35')}>
@@ -47,20 +48,20 @@ function KindCard({ kind }) {
         <span className="text-xs font-black text-brand-400 transition-transform group-open:rotate-90" aria-hidden="true">›</span>
       </summary>
       <div className="space-y-2.5 border-t border-brand-100 px-3 pb-3 pt-2.5 text-xs font-bold leading-relaxed text-ink/70">
-        <p>{kind.means}</p>
-        <p><span className="text-brand-600">{'見分ける手がかり：'}</span>{kind.words}</p>
+        <p><MarkText>{kind.means}</MarkText></p>
+        <p><span className="text-brand-600">{'見分ける手がかり：'}</span><MarkText>{kind.words}</MarkText></p>
         <div>
           <div className="text-brand-600">{'判断のしかた'}</div>
           <ol className="mt-1 space-y-1">
             {kind.judge.map((line, index) => (
               <li key={line} className="flex gap-2">
                 <span className="font-black text-brand-500">{index + 1}</span>
-                <span>{line}</span>
+                <span><MarkText>{line}</MarkText></span>
               </li>
             ))}
           </ol>
         </div>
-        <p><span className="text-brand-600">{'④文型では：'}</span>{kind.svoc}</p>
+        <p><span className="text-brand-600">{'④文型では：'}</span><MarkText>{kind.svoc}</MarkText></p>
         <InstructorNote text={MARK_INSTRUCTOR_NOTES[kind.id]} compact />
         <div>
           <div className="text-brand-600">{'使う読解ルール'}</div>
@@ -92,8 +93,8 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-extrabold leading-relaxed text-ink">{step.title}</div>
-                  <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/60">{step.text}</p>
+                  <div className="text-xs font-extrabold leading-relaxed text-ink"><MarkText>{step.title}</MarkText></div>
+                  <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/60"><MarkText>{step.text}</MarkText></p>
                   <RuleNames ids={step.rules} />
                   <InstructorNote text={MARK_STEP_INSTRUCTOR_NOTES[index]} compact className="mt-1.5" />
                 </div>
@@ -105,19 +106,19 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
 
       <section className="mt-4" data-mark-guide-topic>
         <h3 className="text-sm font-extrabold text-ink">{TOPIC_SENTENCE_GUIDE.title}</h3>
-        <p className="mt-1 text-xs font-bold leading-relaxed text-ink/60">{TOPIC_SENTENCE_GUIDE.text}</p>
+        <p className="mt-1 text-xs font-bold leading-relaxed text-ink/60"><MarkText>{TOPIC_SENTENCE_GUIDE.text}</MarkText></p>
         <div className="mt-2 text-xs font-extrabold text-brand-600">{'見つける手がかり'}</div>
         <ul className="mt-1 space-y-0.5">
           {TOPIC_SENTENCE_GUIDE.clues.map((clue) => (
-            <li key={clue} className="text-xs font-bold leading-relaxed text-ink/65">{`・${clue}`}</li>
+            <li key={clue} className="text-xs font-bold leading-relaxed text-ink/65"><MarkText>{`・${clue}`}</MarkText></li>
           ))}
         </ul>
-        <p className="mt-1.5 text-[11px] font-bold leading-relaxed text-ink/50">{TOPIC_SENTENCE_GUIDE.note}</p>
+        <p className="mt-1.5 text-[11px] font-bold leading-relaxed text-ink/50"><MarkText>{TOPIC_SENTENCE_GUIDE.note}</MarkText></p>
 
         {guide.whole ? (
           <p className="mt-2 rounded-lg bg-slate-50 px-2.5 py-2 text-xs font-bold leading-relaxed text-ink/65" data-mark-guide-whole>
             {`この長文は${guide.whole}ため、赤（トピックセンテンス）は付きません。`}
-            {guide.wholeAdvice}
+            <MarkText>{guide.wholeAdvice}</MarkText>
           </p>
         ) : (
           <p className="mt-2 rounded-lg bg-rose-50/70 px-2.5 py-2 text-xs font-bold leading-relaxed text-ink/65" data-mark-guide-svoc-topic>
