@@ -19,6 +19,7 @@ import { readingContextGloss, readingPhraseSlot } from '../data/reading-context-
 import { readingRoleAt } from '../data/reading-role-labels.js'
 import { readingTapGroup, readingGroupSpeech } from '../lib/readingTapGroup.js'
 import { INFINITIVE_USAGES } from '../data/reading-infinitive-usages.js'
+import { useReadingGlossVisibility, visibleReadingGlosses } from './ReadingSteps.jsx'
 
 // 英語の長文の本文を、4つの見え方で描く（受験長文・ロングリーディング・基礎長文・名作の英語で共通）。
 // 6段（ReadingSteps.jsx）の②〜⑤に当たる。
@@ -407,6 +408,8 @@ export function LayeredReadingText({
     return next
   })
   const currentView = readView(view)
+  // 開いた語の下線と意味の出し入れ（段の欄の「下線と意味」。requests/2026-12-18-reading-gloss-visibility.json）。
+  const glossVisibility = useReadingGlossVisibility()
   // 段を変えたら、下の意味のカードだけ閉じる（開いた下線と意味は残す）。
   const [shownView, setShownView] = useState(currentView)
   if (shownView !== currentView) {
@@ -469,14 +472,16 @@ export function LayeredReadingText({
         : { indices: shown.indices, gloss: readingContextGloss(contextId, index, shown.slot, shown.ja ?? ''), phrase: Boolean(shown.isPhrase) }
       // 指示語・代名詞は、指す中身を「（＝中身）」で足す（requests/2026-12-16-rule-application-references.json）。
       entry.gloss = withReference(entry.gloss, readingReferenceFor(contextId, index, entry.indices))
+      // 隠しているあいだに押した語は、その回の印を持ち、その語だけ出る。
+      if (!glossVisibility.shown) entry.round = glossVisibility.round
       const lo = Math.min(...entry.indices)
       const hi = Math.max(...entry.indices)
       const apart = (other) => Math.max(...other.indices) < lo || Math.min(...other.indices) > hi
       setOpenedGlosses((before) => ({ ...before, [index]: [...(before[index] ?? []).filter(apart), entry] }))
     }
   }
-  const glossFor = (index) => openedGlosses[index] ?? []
-  const hasOpenedGloss = (index) => (openedGlosses[index] ?? []).length > 0
+  const glossFor = (index) => visibleReadingGlosses(openedGlosses[index] ?? [], glossVisibility)
+  const hasOpenedGloss = (index) => glossFor(index).length > 0
   const activeKeyFor = (index) => (activeWord?.index === index ? activeWord.key : null)
   const activeIndicesFor = (index) => (activeWord?.index === index ? activeWord.indices ?? [] : [])
   // ③は色分けの下線が主役なので、重要語の地の色は付けない（どの語も押せば意味が出る）。
