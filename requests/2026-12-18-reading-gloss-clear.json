@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-18-reading-gloss-clear",
+  "title": "長文の②語句の段に、今の長文で開いた下線と意味を全部消すボタンを足す",
+  "asked": [
+    "下線はどのようにリセットすれば良い？",
+    "下線を全部消すボタンを足しなさい"
+  ],
+  "sessions": [
+    "74141a78-ac56-4f90-bb4d-5e745eb414b5"
+  ],
+  "status": "open",
+  "notes": "開いた語の組は長文ごとに覚え（LayeredReadingText の OPENED_GLOSSES）、アプリを読み込み直すまで消えなかった（requests/2026-12-18-reading-gloss-visibility.json の「下線と意味」は隠すだけ）。段の欄の「下線と意味」の隣に「下線を消す」を置き、今の長文で開いた下線と意味・下の意味のカードを全部消す。ほかの長文で開いた下線は消さない。隠していたときは、消したあと出す状態に戻す。",
+  "criteria": [
+    {
+      "id": "clear-all-screens",
+      "text": "②語句の段を持つすべての画面で、段の欄に「下線を消す」があり、押すと今の長文で開いた下線と意味が全部消え（段を払って戻っても、隠して出しても戻らない）、ほかの長文で開いた下線は残る",
+      "population": "②語句の段を描く ReadingSteps＋LayeredReadingText を使う全画面（英語の長文・基礎長文・名作の英語・語彙強化長文・英作文の問題文の5つ）",
+      "check": "node --test tests/reading-gloss-visibility.test.mjs tests/reading-layered-views-swipe.test.mjs",
+      "status": "done",
+      "progress": "②語句の段を持つ5画面（英語の長文・語彙強化長文・基礎長文・名作の英語・英作文の問題文）すべてで、段の欄の「下線と意味」の隣に「下線を消す」が出る（5/5、tests/reading-gloss-visibility.test.mjs。④・現代文には出さない）。代表の4画面のうち3画面（語彙強化長文・基礎長文・名作の英語）で押して、全部消える・隠していても出す状態に戻る・下の意味のカードも閉じる・段を移って戻っても消えたまま・押せばまた出るを確かめ、最初の受験長文で開いた下線がほかの長文で消しても残ることを確かめた（tests/reading-layered-views-swipe.test.mjs）"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えたファイル全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

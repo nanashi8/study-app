@@ -88,6 +88,29 @@ test('②語句の段を持つ全5画面が ReadingSteps で道具を出し、�
   assert.match(text, /const glossFor = \(index\) => visibleReadingGlosses\(openedGlosses\[index\] \?\? \[\], glossVisibility\)/)
   assert.match(text, /const hasOpenedGloss = \(index\) => glossFor\(index\)\.length > 0/)
   assert.match(text, /if \(!glossVisibility\.shown\) entry\.round = glossVisibility\.round/)
-  // 開いた語の組（OPENED_GLOSSES）は隠しても消さない（出し入れは見せ方だけ）。
-  assert.doesNotMatch(text, /OPENED_GLOSSES\.(?:delete|clear)/)
+  // 開いた語の組（OPENED_GLOSSES）を消すのは「下線を消す」だけ（隠すのは見せ方だけ。requests/2026-12-18-reading-gloss-clear.json）。
+  assert.equal((text.match(/OPENED_GLOSSES\.(?:delete|clear)/g) ?? []).length, 1)
+  assert.match(text, /if \(seenCleared !== glossVisibility\.cleared\) \{/)
+  // 消すのは今の長文（contextId）の組だけ。
+  assert.match(text, /if \(key === openedKey \|\| \(contextId && key\.startsWith\(`\$\{contextId\}#`\)\)\) OPENED_GLOSSES\.delete\(key\)/)
+})
+
+// 2026-12-18 利用者：下線はどのようにリセットすれば良い？／下線を全部消すボタンを足しなさい（requests/2026-12-18-reading-gloss-clear.json）。
+test('「下線を消す」は②語句の段の「下線と意味」の隣にあり、押すと消した回数が進み、隠していても出す状態に戻る', () => {
+  const h = React.createElement
+  const render = (props) => renderToStaticMarkup(h(steps.ReadingSteps, {
+    onStepChange() {}, prep: null, check: null, renderText: () => null, scrollKey: 'x', ...props,
+  }))
+  assert.match(render({ step: 'words' }), /data-reading-gloss-toggle[^>]*>下線と意味<\/button><button[^>]*data-reading-gloss-clear[^>]*>下線を消す</)
+  for (const step of ['literal', 'svoc', 'japanese']) assert.doesNotMatch(render({ step }), /data-reading-gloss-clear/, step)
+  assert.doesNotMatch(render({ step: 'words', discourseTools: false }), /data-reading-gloss-clear/)
+  let value
+  const Probe = () => { value = steps.useReadingGlossVisibility(); return null }
+  renderToStaticMarkup(React.createElement(Probe))
+  const before = value
+  steps.setReadingGlossesShown(false)
+  steps.clearReadingGlosses()
+  renderToStaticMarkup(React.createElement(Probe))
+  assert.equal(value.cleared, before.cleared + 1)
+  assert.equal(value.shown, true)
 })

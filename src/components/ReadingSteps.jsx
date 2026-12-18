@@ -148,7 +148,9 @@ export function DiscourseMarkTools({ shown, onChange }) {
 // 開いた語は押し直しても閉じない（requests/2026-12-16-reading-words-retap-speech.json）ので、1語ずつではなく、開いた語の組を
 // 覚えたまま下線と意味をまとめて隠す・出す。隠しているあいだに押した語は、その回（round）の印を持ち、その語だけ出る。
 // もう一度隠すと回が進み、それも隠れる。④の目印と同じく学習の記録ではないので保存せず、アプリを開いている間は長文を変えても同じ。
-let glossVisibility = Object.freeze({ shown: true, round: 0 })
+// cleared は「下線を消す」を押した回数。LayeredReadingText は数が変わると、今の長文で開いた語の組を消す
+// （2026-12-18 利用者：下線を全部消すボタンを足しなさい。requests/2026-12-18-reading-gloss-clear.json）。
+let glossVisibility = Object.freeze({ shown: true, round: 0, cleared: 0 })
 const glossListeners = new Set()
 const subscribeGlossVisibility = (listener) => {
   glossListeners.add(listener)
@@ -157,7 +159,12 @@ const subscribeGlossVisibility = (listener) => {
 const readGlossVisibility = () => glossVisibility
 export function setReadingGlossesShown(shown) {
   if (glossVisibility.shown === shown) return
-  glossVisibility = Object.freeze({ shown, round: shown ? glossVisibility.round : glossVisibility.round + 1 })
+  glossVisibility = Object.freeze({ ...glossVisibility, shown, round: shown ? glossVisibility.round : glossVisibility.round + 1 })
+  for (const listener of glossListeners) listener()
+}
+// 今の長文で開いた下線と意味を全部消す。隠していたときは、消したあと出す状態に戻す（押せばまた語の下に出る）。
+export function clearReadingGlosses() {
+  glossVisibility = Object.freeze({ shown: true, round: glossVisibility.round, cleared: glossVisibility.cleared + 1 })
   for (const listener of glossListeners) listener()
 }
 export function useReadingGlossVisibility() {
@@ -177,6 +184,14 @@ export function ReadingGlossTool() {
       data-reading-gloss-toggle
     >
       下線と意味
+    </ReadingStepTool>
+  )
+}
+
+export function ReadingGlossClearTool() {
+  return (
+    <ReadingStepTool pressed={false} onClick={clearReadingGlosses} data-reading-gloss-clear>
+      下線を消す
     </ReadingStepTool>
   )
 }
@@ -266,7 +281,7 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
   const shownTools = step === 'svoc' && discourseTools
     ? <><DiscourseMarkTools shown={marks} onChange={changeMarks} />{screenTools}</>
     : step === 'words' && discourseTools
-      ? <><ReadingGlossTool />{screenTools}</>
+      ? <><ReadingGlossTool /><ReadingGlossClearTool />{screenTools}</>
       : screenTools
   const bar = <ReadingStepBar step={step} onChange={change} tools={shownTools} steps={steps} />
   // ①〜⑥の切り替えは、画面下部の枠の「段」の欄へ描く（読み上げ中は左の縦の切り替えで「段」と「音声」を選ぶ）。
