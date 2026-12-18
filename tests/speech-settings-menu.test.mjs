@@ -224,6 +224,8 @@ test('共通メニューから保存される学習・音声・コンテンツ�
     'vocabMix',
     // 2026-12-15：10問ごとの文章の問題を差し込むか（requests/2026-12-15-ten-word-passages.json）。
     'wordSentenceInsert',
+    // 2026-12-19：英単語・熟語の暗記の「確認」でスペルを並べる回数（requests/2026-12-19-card-confirm-drill.json）。
+    'confirmRounds',
   ])
 
   assert.match(source, /data-settings-central-panel/)
@@ -425,6 +427,8 @@ test('永続設定の変更処理は共通メニューへ集約し、廃止し�
       'components/QuestionSessionControls.jsx',
       // 復習と未修の配分は、読み上げ欄と同じ画面下部の枠でも切り替える（メニューの設定にも置く）。
       'components/VocabMixConsole.jsx',
+      // 「確認」でスペルを並べる回数も、画面下部の枠の「確認」で切り替える（メニューの設定にも置く、2026-12-19）。
+      'components/ConfirmDrillConsole.jsx',
     ]],
     // メニューの教材の設定と全体の設定は、選んだ教材の値を変える。
     ['setContentSetting', ['components/SpeechSettings.jsx']],

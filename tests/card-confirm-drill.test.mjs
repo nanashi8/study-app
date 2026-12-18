@@ -1,0 +1,139 @@
+// 英単語・熟語の暗記の「確認」（書き取りの練習）を確かめる。依頼 requests/2026-12-19-card-confirm-drill.json の
+// design-confirmed・confirm-button-screens・drill-all-items・dock-count。
+// 画面で押して確かめることは tests/card-confirm-drill-screen.test.mjs。
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { ALL_WORDS } from '../src/data/vocab.js'
+import { PHRASES } from '../src/data/phrases.js'
+import { confirmDrillPuzzle, confirmRoundShowsModel } from '../src/lib/confirmDrill.js'
+import {
+  CONFIRM_DRILL_SCREENS,
+  CONFIRM_ROUNDS,
+  CONFIRM_ROUNDS_DEFAULT,
+  confirmDrillScreen,
+  normalizeConfirmRounds,
+} from '../src/lib/confirmRounds.js'
+import { STUDY_DOCK_PANELS, studyDockPanels } from '../src/lib/studyDock.js'
+import { CONTENT_SETTING_GROUPS, APP_MENU_SECTIONS } from '../src/lib/appMenu.js'
+import { normalizeContentOverrides } from '../src/lib/contentSettings.js'
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const LETTER = /[A-Za-zÀ-ÖØ-öø-ÿ]/
+
+test('利用者に確かめた4点（対象・記録・見本・回数）が依頼台帳にある', () => {
+  const ledger = JSON.parse(read('requests/2026-12-19-card-confirm-drill.json'))
+  const answer = ledger.asked.find((text) => text.startsWith('（確認への回答）'))
+  assert.ok(answer, '確認への回答が台帳にない')
+  for (const decided of ['英単語・熟語の暗記だけ', '「まだ」で記録して輪から抜ける', '1回目だけ見本あり', '1〜5回・既定3回']) {
+    assert.ok(answer.includes(decided), `回答に「${decided}」がない`)
+  }
+})
+
+test('確認の書き取りの問題を、英単語の全見出し語で作れる（英字の全部が枠、つなぐと見出しになる）', () => {
+  assert.ok(ALL_WORDS.length > 8000)
+  for (const word of ALL_WORDS) {
+    const puzzle = confirmDrillPuzzle(word, 'word')
+    assert.ok(puzzle, `${word.word}：問題を作れない`)
+    const rebuilt = puzzle.words.map((part) => part.cells.map((cell) => cell.char).join('')).join(' ')
+    assert.equal(rebuilt, word.word, `${word.word}：枠と見せる文字をつなぐと見出しにならない`)
+    assert.deepEqual(puzzle.answer, [...word.word].filter((char) => LETTER.test(char)), `${word.word}：英字の全部が枠でない`)
+  }
+})
+
+test('確認の書き取りの問題を、熟語・構文の全件で作れる（枠が1つ以上、つなぐと見出しになる）', () => {
+  assert.ok(PHRASES.length > 2000)
+  for (const phrase of PHRASES) {
+    const puzzle = confirmDrillPuzzle(phrase, 'phrase')
+    assert.ok(puzzle, `${phrase.id} ${phrase.phrase}：問題を作れない`)
+    const rebuilt = puzzle.words.map((part) => part.cells.map((cell) => cell.char).join('')).join(' ')
+    assert.equal(rebuilt, puzzle.text, `${phrase.id}：枠と見せる文字をつなぐと見出しにならない`)
+    assert.equal(puzzle.text, phrase.phrase)
+    for (const char of puzzle.answer) assert.match(char, LETTER, `${phrase.id}：英字でない枠がある`)
+  }
+})
+
+test('英字のない項目には「確認」を出さない（問題を作らない）', () => {
+  assert.equal(confirmDrillPuzzle({ id: 'x', word: 'りんご' }, 'word'), null)
+  assert.equal(confirmDrillPuzzle(null, 'word'), null)
+})
+
+test('見本は1回目だけ', () => {
+  assert.equal(confirmRoundShowsModel(0), true)
+  for (let round = 1; round < 5; round += 1) assert.equal(confirmRoundShowsModel(round), false)
+})
+
+test('英単語の暗記と熟語・構文の暗記で、答える前と選び直しの両方に「確認」を置き、終えると「まだ」と記録する', () => {
+  assert.deepEqual(CONFIRM_DRILL_SCREENS, { vocabStudy: 'word', phraseStudy: 'phrase' })
+  for (const [screen, engine] of Object.entries(CONFIRM_DRILL_SCREENS)) {
+    const file = screen === 'vocabStudy' ? 'src/screens/VocabStudy.jsx' : 'src/screens/PhraseStudy.jsx'
+    const source = read(file)
+    const item = screen === 'vocabStudy' ? 'word' : 'item'
+    assert.match(source, new RegExp(`const confirmable = Boolean\\(confirmDrillPuzzle\\(${item}, '${engine}'\\)\\)`), `${file}：確認を出す条件`)
+    // 答える前（まだ・確認・覚えた）と、選び直し（StudyAnswerReselect の middle）の2か所。
+    assert.equal((source.match(/<ConfirmDrillButton onClick=\{\(\) => setConfirming\(i\)\} \/>/g) ?? []).length, 2, `${file}：確認のボタンが2か所にない`)
+    assert.match(source, /middle=\{confirmable \? <ConfirmDrillButton/, `${file}：選び直しに確認がない`)
+    assert.match(source, /\{confirmable && <ConfirmDrillButton/, `${file}：答える前に確認がない`)
+    // 終えたら「まだ」と同じ answer(false)、やめたら何も記録しない。
+    assert.match(source, /onComplete=\{\(\) => \{\n\s*setConfirming\(null\)\n\s*answer\(false\)\n\s*\}\}\n\s*onCancel=\{\(\) => setConfirming\(null\)\}/, `${file}：終えたときの記録`)
+    assert.match(source, new RegExp(`<CardConfirmDrill\\n\\s*key=\\{\`\\$\\{i\\}:\\$\\{${item}\\.id\\}\`\\}\\n\\s*item=\\{${item}\\}\\n\\s*engine="${engine}"`), `${file}：書き取りの部品`)
+  }
+  const controls = read('src/components/CardStudyControls.jsx')
+  assert.match(controls, /className=\{cx\('grid gap-2', middle \? 'grid-cols-3' : 'grid-cols-2'\)\} data-card-answer-reselect/)
+  // 書き取りの部品：回数は始めたときの教材の設定、見本は1回目だけ、意味は黒塗りを押すまで「確認」を押せない。
+  const drill = read('src/components/CardConfirmDrill.jsx')
+  assert.match(drill, /useState\(\(\) => normalizeConfirmRounds\(currentContentSettings\(\)\.confirmRounds\)\)/)
+  assert.match(drill, /confirmRoundShowsModel\(round\) \?/)
+  assert.match(drill, /disabled=\{!meaningShown\}\n\s*onClick=\{onComplete\}\n\s*data-card-confirm-done/)
+  assert.match(drill, /確認✍️/)
+})
+
+test('回数は1〜5回（既定3回）で、知らない値は既定に直す', () => {
+  assert.deepEqual(CONFIRM_ROUNDS, [1, 2, 3, 4, 5])
+  assert.equal(CONFIRM_ROUNDS_DEFAULT, 3)
+  for (const value of CONFIRM_ROUNDS) assert.equal(normalizeConfirmRounds(value), value)
+  for (const value of [0, 6, -1, 2.5, null, undefined, 'x', '9']) assert.equal(normalizeConfirmRounds(value), 3)
+  assert.equal(normalizeConfirmRounds('4'), 4)
+  // 端末・進捗コード・クラウドから読んだ教材ごとの値も直す。
+  assert.deepEqual(normalizeContentOverrides({ vocabLevels: { confirmRounds: 9 }, phrases: { confirmRounds: 5 } }), {
+    vocabLevels: { confirmRounds: 3 },
+    phrases: { confirmRounds: 5 },
+  })
+  const store = read('src/store/useStore.js')
+  assert.match(store, /confirmRounds: CONFIRM_ROUNDS_DEFAULT,/)
+  assert.match(store, /normalized\.confirmRounds = normalizeConfirmRounds\(normalized\.confirmRounds\)/)
+  // useStore（入口）は教材のデータを読まない confirmRounds.js だけを読む。
+  assert.match(store, /from '\.\.\/lib\/confirmRounds\.js'/)
+  assert.doesNotMatch(read('src/lib/confirmRounds.js'), /^import /m)
+})
+
+test('画面下部の枠の「確認」は英単語・熟語の暗記でだけ出し、1〜5回を選んで教材の設定に保存する', () => {
+  assert.deepEqual(STUDY_DOCK_PANELS, ['steps', 'list', 'mask', 'marks', 'custom', 'speech', 'mix', 'confirm', 'book'])
+  assert.deepEqual(studyDockPanels({ confirmDrill: true }), ['confirm'])
+  assert.deepEqual(studyDockPanels({ speechVisible: true, mixContext: {}, confirmDrill: true, wordBookButtons: 1 }), ['speech', 'mix', 'confirm', 'book'])
+  assert.deepEqual(studyDockPanels({ confirmDrill: false }), [])
+  assert.equal(confirmDrillScreen('vocabStudy'), true)
+  assert.equal(confirmDrillScreen('phraseStudy'), true)
+  for (const screen of ['vocabQuiz', 'phraseQuiz', 'kotenStudy', 'kanbunStudy', 'customCardStudy', 'portal', null, undefined, 'constructor']) {
+    assert.equal(confirmDrillScreen(screen), false, `${screen} に「確認」を出している`)
+  }
+  const dock = read('src/components/SpeechConsole.jsx')
+  assert.match(dock, /confirm: Object\.freeze\(\{ label: '確認', name: '確認でスペルを並べる回数' \}\)/)
+  assert.match(dock, /confirmDrill: confirmDrillScreen\(screen\),/)
+  assert.match(dock, /if \(id === 'confirm'\) return <ConfirmDrillConsole titled=\{!shared\} \/>/)
+  const console = read('src/components/ConfirmDrillConsole.jsx')
+  assert.match(console, /CONFIRM_ROUNDS\.map\(\(value\) => \(/)
+  assert.match(console, /onClick=\{\(\) => setSetting\('confirmRounds', value\)\}/)
+  assert.match(console, /aria-pressed=\{rounds === value\}/)
+  // 下部の枠は入口に入るので、教材のデータを読む部品を読まない。
+  const imports = console.split('\n').filter((line) => line.startsWith('import ')).join('\n')
+  assert.doesNotMatch(imports, /CardConfirmDrill|spellingPuzzle|confirmDrill\.js|data\//)
+  // メニューの「設定」の「暗記・テスト」にも置き、英単語・熟語の教材で効く。
+  assert.ok(CONTENT_SETTING_GROUPS.find((group) => group.id === 'study').settings.includes('confirmRounds'))
+  const items = APP_MENU_SECTIONS.flatMap((section) => section.items)
+  for (const screen of ['vocabLevels', 'phrases']) {
+    assert.ok(items.find((item) => item.screen === screen).settings.includes('confirmRounds'), `${screen} の設定に回数がない`)
+  }
+  assert.ok(!items.find((item) => item.screen === 'kotenList').settings.includes('confirmRounds'))
+  assert.match(read('src/components/SpeechSettings.jsx'), /confirmRounds: ConfirmRoundsSetting,/)
+})

@@ -9,6 +9,8 @@ import { useHorizontalSwipe } from './useHorizontalSwipe.js'
 // 残り1枚になったカードで引いたときの重さ。それより先へはめくれないことを指に伝える。
 const EDGE_DRAG_RESISTANCE = 0.3
 const SETTLE_TRANSITION = 'transform 180ms ease-out'
+// 選び直しで まだ・確認・覚えた の3つを並べるときは、375px でも1行に収まるよう文字を一段小さくする。
+const THREE_ANSWERS = 'whitespace-nowrap px-1 text-base'
 
 /**
  * 暗記カードをめくる場所。回るのは「まだ」「覚えた」を押していないカードだけで、
@@ -127,20 +129,25 @@ export function StudyAnswerReselect({
   forgotLabel = 'まだ🤔',
   rememberedLabel = '覚えた👍',
   forgotVariant = 'danger',
+  // 「まだ」と「覚えた」の間に置くボタン（英単語・熟語の暗記の「確認」、2026-12-19）。
+  middle = null,
 }) {
   return (
-    <div className="grid grid-cols-2 gap-2" data-card-answer-reselect>
+    <div className={cx('grid gap-2', middle ? 'grid-cols-3' : 'grid-cols-2')} data-card-answer-reselect>
       <Button
         variant={remembered ? 'secondary' : forgotVariant}
         size="lg"
+        className={middle ? THREE_ANSWERS : ''}
         aria-pressed={!remembered}
         onClick={() => onAnswer(false)}
       >
         {forgotLabel}
       </Button>
+      {middle}
       <Button
         variant={remembered ? 'success' : 'secondary'}
         size="lg"
+        className={middle ? THREE_ANSWERS : ''}
         aria-pressed={Boolean(remembered)}
         onClick={() => onAnswer(true)}
       >

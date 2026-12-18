@@ -9,6 +9,7 @@ import {
 import { battleProgression, clampPos } from '../lib/adaptive.js'
 import { VOCAB_MIX_DEFAULT, normalizeVocabMix } from '../lib/vocabMix.js'
 import { SPEECH_RANGE_DEFAULT, normalizeSpeechRange } from '../lib/speechRange.js'
+import { CONFIRM_ROUNDS_DEFAULT, normalizeConfirmRounds } from '../lib/confirmRounds.js'
 import {
   appendCustomWords,
   customStudyWords,
@@ -246,6 +247,7 @@ const DEFAULT_SETTINGS = {
   autoAdvanceCorrect: true, // テストで正解したら、短い確認時間の後に次の問題へ進む
   vocabMix: VOCAB_MIX_DEFAULT, // 単語の通常セッションで復習と未修をどちらへ寄せるか
   wordSentenceInsert: true, // 英単語の暗記・意味・スペルに10問ごとに10語の文章の問題を差し込むか（画面下部の枠の「出題」で切り替え）
+  confirmRounds: CONFIRM_ROUNDS_DEFAULT, // 英単語・熟語の暗記の「確認」でスペルを並べる回数（画面下部の枠の「確認」で1〜5回）
 }
 
 export function normalizeSettings(settings) {
@@ -259,6 +261,7 @@ export function normalizeSettings(settings) {
   normalized.vocabMix = normalizeVocabMix(normalized.vocabMix)
   normalized.wordSentenceInsert = normalized.wordSentenceInsert !== false
   normalized.speechRange = normalizeSpeechRange(normalized.speechRange)
+  normalized.confirmRounds = normalizeConfirmRounds(normalized.confirmRounds)
   // 「答えを開いたまま」と「スペルを隠す」は同時に成り立たない。両方ONで届いたら、前からある開いたままを残す。
   normalized.hideSpelling = normalized.hideSpelling === true && normalized.revealAnswers !== true
   // 教材ごとの値。上の各キーは、教材ごとの値が無いときに使う全体の値。

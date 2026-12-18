@@ -306,7 +306,8 @@ test('画面下部の同じ枠で、読み上げ・出題バランス・単語�
   // 2026-12-09、一覧から開いた暗記の画面でも「一覧」（一覧｜暗記の切替）を出す catalogStudy を足した（requests/2026-12-09-catalog-detail-to-study.json）。
   // 2026-12-11、現代文の本文の記号の出し入れの「記号」の欄の gendaiMarks を足した（requests/2026-12-11-gendai-marks-dock.json）。
   // 2026-12-17、自作カードの作成・編集の「編集」の欄の customEdit を足した（requests/2026-12-17-custom-cards-dock.json）。
-  assert.match(dock, /studyDockPanels\(\{\n\s*speechVisible: state\.visible,\n\s*mixContext: mix,\n\s*wordBookButtons: dock\.wordBookButtons,\n\s*readingSteps: dock\.readingSteps,\n\s*catalogTools: dock\.catalogTools,\n\s*catalogStudy: Boolean\(params\?\.catalogStudy\),\n\s*subjectMask: dock\.subjectMask,\n\s*gendaiMarks: dock\.gendaiMarks,\n\s*customEdit: dock\.customEdit,\n\s*\}\)/)
+  // 2026-12-19、英単語・熟語の暗記の「確認」の欄の confirmDrill を足した（requests/2026-12-19-card-confirm-drill.json）。
+  assert.match(dock, /studyDockPanels\(\{\n\s*speechVisible: state\.visible,\n\s*mixContext: mix,\n\s*wordBookButtons: dock\.wordBookButtons,\n\s*readingSteps: dock\.readingSteps,\n\s*catalogTools: dock\.catalogTools,\n\s*catalogStudy: Boolean\(params\?\.catalogStudy\),\n\s*subjectMask: dock\.subjectMask,\n\s*gendaiMarks: dock\.gendaiMarks,\n\s*customEdit: dock\.customEdit,\n\s*confirmDrill: confirmDrillScreen\(screen\),\n\s*\}\)/)
   // 英語の長文の①〜⑥の切り替え（2026-12-07）も同じ枠の「段」に出す。
   assert.match(dock, /steps: Object\.freeze\(\{ label: '段', name: '長文の段の切り替え' \}\)/)
   // どれも使えない画面では何も出さない（単語帳の設定の窓だけは開けるように置く）。
