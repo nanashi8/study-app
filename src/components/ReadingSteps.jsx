@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { registerReadingSteps } from '../lib/studyDock.js'
 import { useStudyDock } from './WordBookSlot.jsx'
@@ -143,6 +143,44 @@ export function DiscourseMarkTools({ shown, onChange }) {
   )
 }
 
+// ②語句の段で開いた語の下線と意味の出し入れ（2026-12-18 利用者：②語句の下線の意味を表示しても、表示した語の状態を
+// 表示・非表示切り替えられるようにしなさい。requests/2026-12-18-reading-gloss-visibility.json）。
+// 開いた語は押し直しても閉じない（requests/2026-12-16-reading-words-retap-speech.json）ので、1語ずつではなく、開いた語の組を
+// 覚えたまま下線と意味をまとめて隠す・出す。隠しているあいだに押した語は、その回（round）の印を持ち、その語だけ出る。
+// もう一度隠すと回が進み、それも隠れる。④の目印と同じく学習の記録ではないので保存せず、アプリを開いている間は長文を変えても同じ。
+let glossVisibility = Object.freeze({ shown: true, round: 0 })
+const glossListeners = new Set()
+const subscribeGlossVisibility = (listener) => {
+  glossListeners.add(listener)
+  return () => glossListeners.delete(listener)
+}
+const readGlossVisibility = () => glossVisibility
+export function setReadingGlossesShown(shown) {
+  if (glossVisibility.shown === shown) return
+  glossVisibility = Object.freeze({ shown, round: shown ? glossVisibility.round : glossVisibility.round + 1 })
+  for (const listener of glossListeners) listener()
+}
+export function useReadingGlossVisibility() {
+  return useSyncExternalStore(subscribeGlossVisibility, readGlossVisibility, readGlossVisibility)
+}
+// 開いた意味の並びのうち、いま見せるもの（隠しているあいだは、その回に押した語だけ）。
+export const visibleReadingGlosses = (entries, visibility) => (
+  visibility.shown ? entries : entries.filter((entry) => entry.round === visibility.round)
+)
+
+export function ReadingGlossTool() {
+  const visibility = useReadingGlossVisibility()
+  return (
+    <ReadingStepTool
+      pressed={visibility.shown}
+      onClick={() => setReadingGlossesShown(!visibility.shown)}
+      data-reading-gloss-toggle
+    >
+      下線と意味
+    </ReadingStepTool>
+  )
+}
+
 // 見えている本文の一番上の文（②〜⑤を切り替えても同じ文から読み続けるため）。
 function topSentence(scroller) {
   if (!scroller) return null
@@ -223,10 +261,13 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
   })
 
   const screenTools = toolsFor ? toolsFor(step) : (isReadingTextStep(step) ? tools : null)
-  // ④文型では、道具の段の先頭に目印の出し入れを置く。
+  // ④文型では、道具の段の先頭に目印の出し入れを置く。②語句では、開いた語の下線と意味の出し入れを置く
+  // （英語の段だけ。現代文は ② を本文に使い、語を押して意味を開かない）。
   const shownTools = step === 'svoc' && discourseTools
     ? <><DiscourseMarkTools shown={marks} onChange={changeMarks} />{screenTools}</>
-    : screenTools
+    : step === 'words' && discourseTools
+      ? <><ReadingGlossTool />{screenTools}</>
+      : screenTools
   const bar = <ReadingStepBar step={step} onChange={change} tools={shownTools} steps={steps} />
   // ①〜⑥の切り替えは、画面下部の枠の「段」の欄へ描く（読み上げ中は左の縦の切り替えで「段」と「音声」を選ぶ）。
   // 枠のないサーバー描画（テスト）では、欄の下にそのまま描く。

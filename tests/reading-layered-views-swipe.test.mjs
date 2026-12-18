@@ -240,6 +240,25 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
       await page.waitForTimeout(600)
       await first.click()
       assert.equal(await page.locator('[data-reading-word-gloss]').count(), 2, `${name}：もう一度押しても消えない（払ったあと）`)
+      // 段の欄の「下線と意味」で、開いた語の組を覚えたまま下線と意味をまとめて隠す・出す。隠しているあいだに押した語だけ出る
+      // （2026-12-18 利用者：②語句の下線の意味を表示しても、表示した語の状態を表示・非表示切り替えられるようにしなさい。
+      // requests/2026-12-18-reading-gloss-visibility.json）。
+      const glossToggle = page.locator('[data-reading-gloss-toggle]')
+      assert.equal(await glossToggle.getAttribute('aria-pressed'), 'true', `${name}：始めは出している`)
+      await glossToggle.click()
+      assert.equal(await glossToggle.getAttribute('aria-pressed'), 'false')
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0, `${name}：隠すと下線と意味が全部隠れる`)
+      assert.equal(await first.getAttribute('aria-expanded'), 'false', `${name}：隠した語は開いていない見た目`)
+      await second.click()
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 1, `${name}：隠しているあいだに押した語だけ出る`)
+      if (await page.locator('[data-reading-word-card]').count()) await page.getByRole('button', { name: '意味を閉じる' }).click()
+      await glossToggle.click()
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 2, `${name}：出すと開いた組が戻る`)
+      assert.equal((await page.locator('[data-reading-word-gloss]').first().textContent()).trim(), keptGloss, `${name}：戻った意味は同じ`)
+      await glossToggle.click()
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 0, `${name}：もう一度隠すと、押した語も隠れる`)
+      await glossToggle.click()
+      assert.equal(await page.locator('[data-reading-word-gloss]').count(), 2, `${name}：もう一度出しても同じ組`)
     }
 
     // 熟語の中の語を押すと、熟語の意味だけを出す（受験長文の carry out）。
