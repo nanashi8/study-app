@@ -28,7 +28,8 @@ test('解説：then の2通り・目的の so that・however は文の M・becau
   const all = (id) => [kind[id].words, kind[id].means, ...kind[id].judge, kind[id].svoc].join('')
   assert.match(all('forward'), /then は「それから」.*「そうなると/)
   assert.match(all('forward'), /目的の so that（〜するように）には付かない/)
-  assert.match(all('contrast'), /however はコンマで区切る文の M/)
+  // 2026-12-18、逆接の説明の見直しで「コンマで区切る」をやめ、文と文をつなぐ接続副詞と書いた（requests/2026-12-18-reading-terms-us-uk-review.json）。
+  assert.match(all('contrast'), /however は文と文をつなぐ接続副詞で、文の M/)
   assert.match(all('contrast'), /not A but B/)
   assert.match(all('contrast'), /while・whereas/)
   assert.match(all('reason'), /文の前にも後ろにも/)

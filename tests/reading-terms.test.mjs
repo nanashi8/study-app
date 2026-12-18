@@ -26,6 +26,9 @@ const EXPECTED = [
   ['筆者の主張', 'thesis'],
   ['文章の組み立て', 'text structure'],
   ['接続語', 'signal words'],
+  // 2026-12-18、逆接の説明の見直しで足した（requests/2026-12-18-reading-terms-us-uk-review.json）。
+  ['譲歩', 'concession'],
+  ['対比', 'contrast'],
   ['前後の手がかり', 'context clues'],
   ['書かれていないことを読み取る', 'making inferences'],
   ['短くまとめる', 'summarizing'],
@@ -34,7 +37,7 @@ const EXPECTED = [
   ['先を予想する', 'predicting'],
 ]
 
-test('用語の表の15行が、それを使うルールに名前・英語の名前・一文の説明でそろう', () => {
+test('用語の表の行（15行に、12-18 の譲歩・対比を足して17行）が、それを使うルールに名前・英語の名前・一文の説明でそろう', () => {
   assert.equal(READING_TERMS.length, EXPECTED.length)
   assert.deepEqual(
     READING_TERMS.map((term) => [term.name, term.en]).sort(),

@@ -117,7 +117,7 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
 
         {guide.whole ? (
           <p className="mt-2 rounded-lg bg-slate-50 px-2.5 py-2 text-xs font-bold leading-relaxed text-ink/65" data-mark-guide-whole>
-            {`この長文は${guide.whole}ため、赤（トピックセンテンス）は付きません。`}
+            {`この長文は${guide.whole}ため、トピックセンテンスの印（薄い赤の帯）は付きません。`}
             <MarkText>{guide.wholeAdvice}</MarkText>
           </p>
         ) : (

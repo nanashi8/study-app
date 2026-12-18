@@ -48,7 +48,7 @@
  "counts": {
   "record": 134,
   "data-count": 381,
-  "session-position": 206,
+  "session-position": 207,
   "result": 153,
   "selection": 44,
   "list-count": 50,
@@ -1841,10 +1841,18 @@
   {
    "id": "e6f8625e999f",
    "file": "src/components/ReadingInstructorSections.jsx",
-   "line": 55,
+   "line": 56,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-600 text-[10px] font-black text-white\">{index + 1}</span>"
+  },
+  {
+   "id": "cafae12bcb5e",
+   "file": "src/components/ReadingInstructorSections.jsx",
+   "line": 95,
+   "kind": "session-position",
+   "verdict": "ok",
+   "text": "<span className=\"font-black text-sky-600\">{index + 1}</span>"
   },
   {
    "id": "af837583109b",
@@ -8060,7 +8068,7 @@
   {
    "id": "bd8ef0eea831",
    "file": "src/screens/ReadingKeyPoints.jsx",
-   "line": 62,
+   "line": 63,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<h2 className=\"mt-0.5 font-display text-lg font-extrabold text-ink\">{`読解ルール ${guides.ruleCount}件`}</h2>"

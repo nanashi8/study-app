@@ -20,11 +20,11 @@ export const MARK_GUIDE_KINDS = Object.freeze([
     words: '評論（説明・意見の文章）の段落に、1文まで付く。段落の最初の文とは限らない',
     means: '段落でいちばん言いたいことを書いた1文（topic sentence）。段落の要旨か筆者の主張を述べる。',
     judge: [
-      '段落を読み始めたら、まず赤の文を探して、段落の要旨をつかむ。',
-      'ほかの文は、赤の文を支える文（理由・例・数字）として読む。',
-      '内容の問題では、赤の文の言い換えが正解の選択肢になりやすい。',
+      '段落を読み始めたら、まずトピックセンテンスを探して、段落の要旨をつかむ。',
+      'ほかの文は、トピックセンテンスを支える文（理由・例・数字）として読む。',
+      '内容の問題では、トピックセンテンスの言い換えが正解の選択肢になりやすい。',
     ],
-    svoc: '英文の行の背景が薄い赤になり、波線も引かれる。赤の文は主節の S と V を先に読み、M の節や句は後から足す。',
+    svoc: '英文の行の背景に薄い赤の帯が付き、波線も引かれる。トピックセンテンスは主節の S と V を先に読み、M の節や句は後から足す。',
     rules: Object.freeze(['paragraph-map', 'main-clause-skeleton']),
   }),
   Object.freeze({
@@ -43,15 +43,16 @@ export const MARK_GUIDE_KINDS = Object.freeze([
   Object.freeze({
     id: 'contrast',
     symbol: '▷◁',
-    name: '逆接',
-    words: 'but・yet・however（コンマで区切る）・although・though・even though・nevertheless・on the other hand・in contrast など。2つを並べて比べるだけの while・whereas や、even if（たとえ〜でも）には付かない',
-    means: '話の流れや主張の向きが変わるところ。',
-    judge: [
-      '▷◁の前は一般の考え・ほかの人の意見・認める内容、後ろに筆者の言いたいことが来ることが多い（Some people say A. However, B. / It is true that A, but B. の型）。',
-      'not A but B（A ではなく B）は、B が言いたいこと。',
-      '▷◁が出たら読む速さを落とし、後ろの文の S と V を確かめる。物語では、予想と違う出来事や気持ちの変わり目になる。',
-    ],
-    svoc: 'although・though は「M副詞節（譲歩）」の頭に付く。節の中は認める内容で、主節が言いたいこと。but は前後の節をつなぐ接続詞、however はコンマで区切る文の M。どちらも後ろの主節を重く読む。',
+    name: '逆接・譲歩・対比',
+    words: 'but・yet（2つの節を対等につなぐ等位接続詞）、however・nevertheless・still（文と文をつなぐ接続副詞。前はピリオドかセミコロンで、後ろにコンマ）、although・though・even though（譲歩の節を作る従属接続詞）、on the other hand・in contrast（対比）など。2つを並べて比べるだけの while・whereas や、even if（たとえ〜でも）には付かない',
+    means: '話の流れや主張の向きが変わるところ。予想を打ち消す「逆接」、相手の考えや事実を認めてから言いたいことを述べる「譲歩」、2つを並べて違いを示す「対比」の3つの働きがある。',
+    judge: Object.freeze([
+      '逆接（but・however）：前から予想されることと反対の内容が後ろに来る。筆者の言いたいことは、ふつう but・however の後ろの節にある（Some people say A. However, B. の型）。',
+      '譲歩（although・though／It is true that A, but B／Of course A, but B）：認める内容と言いたいことを分ける。重く読むのは主節で、位置ではない。B, although A. のように譲歩の節が後ろに来ても、言いたいことは主節の B。',
+      '対比（on the other hand・in contrast）：2つを並べて違いを示すだけで、どちらが正しいとは限らない。筆者がどちらを選ぶかは、段落の結論で確かめる。not A but B（A ではなく B）は、B が言いたいこと。',
+      '▷◁が出たら読む速さを落とし、どの働きかを決めてから、主節の S と V を確かめる。物語では、予想と違う出来事や気持ちの変わり目になる。',
+    ]),
+    svoc: 'but は2つの節を対等につなぐ等位接続詞、however は文と文をつなぐ接続副詞で、文の M。although・though は「M副詞節（譲歩）」の頭に付き、節の中は認める内容。どれも、重く読むのは主節。',
     rules: Object.freeze(['contrast-concession', 'reading-mode']),
   }),
   Object.freeze({
@@ -141,13 +142,13 @@ export const MARK_GUIDE_KIND_IDS = Object.freeze(MARK_GUIDE_KINDS.map((kind) => 
 
 export const MARK_READING_STEPS = Object.freeze([
   Object.freeze({
-    title: '赤の文で、段落の要旨をつかむ',
-    text: '段落ごとに赤の文を探し、主節の S と V を先に読む。赤のない段落はトピックセンテンスが書かれていないので、支える文をまとめて、要旨を自分で一文にする。',
+    title: 'トピックセンテンスで、段落の要旨をつかむ',
+    text: '段落ごとにトピックセンテンス（④では薄い赤の帯が付く）を探し、主節の S と V を先に読む。トピックセンテンスが書かれていない段落は、支える文をまとめて、要旨を自分で一文にする。',
     rules: Object.freeze(['paragraph-map', 'main-clause-skeleton']),
   }),
   Object.freeze({
-    title: '▷◁で止まり、向きが変わる後ろを読む',
-    text: '▷◁の前は認める内容、後ろが言いたいこと。although の M副詞節（譲歩）は外して、主節を重く読む。',
+    title: '▷◁で止まり、逆接・譲歩・対比のどれかを決める',
+    text: '逆接（but・however）は後ろの節、譲歩（although・It is true that … but）は主節が言いたいこと。譲歩の節が文の後ろに来ても、重く読むのは主節。対比（on the other hand）は2つを並べるだけなので、どちらが重いかは段落の結論で決める。',
     rules: Object.freeze(['contrast-concession', 'reading-mode']),
   }),
   Object.freeze({
@@ -177,7 +178,7 @@ export const TOPIC_SENTENCE_GUIDE = Object.freeze({
   text: '段落でいちばん言いたいことを書いた1文。ほかの文は支える文で、理由（◁）・例（括弧）・付け足し（◯）でトピックセンテンスを支える。④ではトピックセンテンスに赤を付ける。',
   clues: Object.freeze([
     '段落の最初の文か、最後の文',
-    'but・however（▷◁）のあとの文',
+    'but・however（▷◁）で向きが変わった先の主節の文（対比の on the other hand は2つを並べるだけなので注意）',
     'so・therefore（▷）や in short（⬜︎）で始まる文',
     'for example（括弧）の直前の、抽象的な文',
     '段落の中でくり返し出てくる語を使った文',

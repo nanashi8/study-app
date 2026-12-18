@@ -1,7 +1,7 @@
 {
   "request": "requests/2026-12-18-reading-key-points-guides.json",
   "note": "英語の長文99本を、本文と設問を読んで講師の解説と文の役割を書いた。共通の講師のひとことは読解ルール30件・記号9種類・読む手順6つ。指紋は解説と、解説が引く文の英文から作る",
-  "common": "32dbc789227952ee",
+  "common": "c443ffd03cd4c2bf",
   "passages": {
     "p_5_lost_notebook": "443ac89565a745f5",
     "p_5_school_open_day": "3321b339e4e3bddd",
@@ -9,7 +9,7 @@
     "p_5_hot_summer_school": "5a4e65ecdac59f8f",
     "p_4_library_event": "c6cb039a35a9d841",
     "p_4_bicycle_safety": "7006ac3a4fa70879",
-    "p_4_emergency_map": "e515b912a1318cee",
+    "p_4_emergency_map": "63bafbf76ecd0e58",
     "p_4_school_solar_roof": "f3bc4f12a46f849f",
     "p_3_school_garden": "1cb0fc11f08328df",
     "p_3_lunch_food_waste": "00d601dd835c4ac2",
@@ -33,7 +33,7 @@
     "p_2_injury_free_practice": "2c2eac3c6f7efcb8",
     "p_2_factory_museum": "81ddb28e46b71999",
     "p_2_disaster_translators": "1b975299687151a1",
-    "p_ext_1000_civic_decisions": "ec961f909d09119f",
+    "p_ext_1000_civic_decisions": "45cc300e24222959",
     "p_pre1_resilient_cities": "7a6f5bf864273f25",
     "p_pre1_cashless_inclusion": "d42b7d86076fee64",
     "p_pre1_dark_sky_policy": "b288647d94c61335",
