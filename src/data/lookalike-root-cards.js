@@ -292,6 +292,9 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'fortune fortunate fortunately fortuitous', 'ラテン語 fors・fortūna「偶然・運」の仲間。fortis「強い」とは別の語。'],
     [U, 'forth', '古英語 forþ「前へ」から。英語にもとからある語で、fortis とは関係ない。'],
     [U, 'forty', 'four「4」（古英語 fēower）＋ -ty「10のまとまり」→「40」。fortis とは関係ない（つづりは fourty ではない）。'],
+    [S, 'forcibly', 'force「力」＋ -ibly。force は後期ラテン語 fortia（fortis「強い」から）で、このカードと同じ語源。'],
+    [U, 'forthcoming', 'forth「前へ」（古英語 forþ）＋ coming「来る」。fortis とは関係ない。'],
+    [U, 'fortnight', '古英語 fēowertīene niht「14の夜」が縮まった語。fortis とは関係ない。'],
   ],
   // it / iter ＝ 行く（ラテン語 īre / itum）
   it: [
@@ -488,6 +491,8 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [Q, 'flush', '中英語 flusshen「（鳥が）ぱっと飛び立つ」から（音をまねた語とされる）。水をどっと流す意味には、ラテン語 fluxus「流れ」の影響をみる説もあるが、はっきりしない。'],
     [U, 'fluster flustered', 'fluster「うろたえさせる」は北ヨーロッパの言葉から来たとされる（アイスランド語 flaustr「あわてること」）。ラテン語 fluere「流れる」とは関係ない。'],
     [U, 'flummox', '19世紀から使われている英語の方言の語で、由来ははっきりしないが、fluere から来たという記録はない。'],
+    [U, 'fluffy', 'fluff「綿毛」＋ -y。fluff の由来ははっきりせず、fluere「流れる」とは関係ない。'],
+    [Q, 'flute', '古フランス語 flaute から。ラテン語 flāre「吹く」と関係があるともいわれるが、はっきりしない。fluere「流れる」とは別の語。'],
   ],
   // crat / cracy ＝ 支配・力（ギリシャ語 kratos）
   crat: [
@@ -570,6 +575,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   dem: [
     [U, 'demand demanding demands demonstrate demonstration demoralize demoralized demilitarize demilitarized demilitarization demobilize demote demotion demure demur dementia', 'ラテン語 dē-「下へ・離れて・すっかり・取り去る」で始まる語。demand は dē- ＋ mandāre「任せる」、demonstrate は dē- ＋ mōnstrāre「示す」、demoralize は de- ＋ moral「士気」、demilitarize は de- ＋ military「軍の」、demote は de- ＋ promote の -mote、demur は dēmorārī「ぐずぐずする」、demure は古フランス語 meur「落ち着いた」、dementia は dē- ＋ mēns「心」から。どれもギリシャ語 dēmos「民衆」とは関係ない。', 'affix'],
     [U, 'condemn', 'ラテン語 condemnāre（com-「すっかり」＋ damnāre「罰する」。damnum「損害」は damage と同じ語）から。dēmos とは関係ない。'],
+    [U, 'demented demise demolish', 'de-「離れて・下へ」で始まる語（ラテン語 mēns「心」・mittere「送る」・mōlīrī「築く」）。dēmos「人々」とは関係ない。'],
   ],
   // empt / eem ＝ 買う・取る（ラテン語 emere）
   empt: [
@@ -580,6 +586,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [S, 'futile futility', 'ラテン語 fūtilis「（器から）こぼれやすい」から→入れてもこぼれる→「無駄な」。fundere「注ぐ」と同じ語根から出た語とされる。'],
     [U, 'future', 'ラテン語 futūrus「これからある」（esse「ある」の未来の分詞）から。fundere「注ぐ」とは関係ない。'],
     [U, 'obfuscate', 'ラテン語 obfuscāre「暗くする」（ob-「おおって」＋ fuscus「暗い」）から。fundere とは関係ない。'],
+    [U, 'fuss fussy', 'fuss は18世紀からの語で、騒ぐ音をまねた語とされる。fundere「注ぐ」とは関係ない。'],
   ],
   // her / hes ＝ くっつく（ラテン語 haerēre）
   her: [
@@ -590,6 +597,9 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'herd', '古英語 heord「（家畜の）群れ」から。英語にもとからある語で、haerēre とは関係ない。'],
     [U, 'her hers herself', '古英語 hire「彼女の・彼女に」から。英語にもとからある語で、haerēre とは関係ない。'],
     [U, 'here', '古英語 hēr「ここに」から。英語にもとからある語で、haerēre とは関係ない。'],
+    [U, 'hereby', 'here「ここ」（古英語 hēr）＋ by。haerēre「くっつく」とは関係ない。'],
+    [U, 'heroic heroin', 'ギリシャ語 hērōs「英雄」から。haerēre「くっつく」とは関係ない。'],
+    [U, 'herring', '古英語 hǣring から。haerēre「くっつく」とは関係ない。'],
   ],
   // ide / idea ＝ 見えるもの・姿・観念（ギリシャ語 idea）
   ide: [
@@ -878,6 +888,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [D, 'human humane humanity humanitarian humankind', 'ラテン語 hūmānus「人間の」から（humane は human の古いつづりで、意味が分かれた）。hūmānus は homō「人」の仲間とされ、もとは「大地に住むもの（天の神に対する人間）」を表した。humilis「低い」も humus「土・地面」から来た語なので、さかのぼると、どちらも「土・大地」を表す同じ古い語根につながる遠い親戚。'],
     [U, 'humid humidity humor', 'ラテン語 ūmēre「湿っている」の仲間（ūmidus「湿った」、ūmor「水分・体液」）。h は、あとで humus「土」と結びつけられて付いたもの。humor は、体液の具合で気分が決まると考えられたことから「気分・ユーモア」になった。humilis とは関係ない。'],
     [U, 'hum', 'ブーンという音をまねてできた英語。humilis とは関係ない。'],
+    [U, 'humorous', 'humor「ユーモア」＋ -ous。humor はラテン語 ūmor「体液」から来た語で、humilis「低い」・humus「土」とは関係ない。'],
   ],
   // organ ＝ 道具・器官（ギリシャ語 organon）
   organ: [
@@ -906,6 +917,9 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'herd', '古英語 heord「（家畜の）群れ」から。英語にもとからある語で、hērēs とは関係ない。'],
     [U, 'her hers herself', '古英語 hire「彼女の・彼女に」から。英語にもとからある語で、hērēs とは関係ない。'],
     [U, 'here', '古英語 hēr「ここに」から。英語にもとからある語で、hērēs とは関係ない。'],
+    [U, 'hereby', 'here「ここ」（古英語 hēr）＋ by。hērēs「相続人」とは関係ない。'],
+    [U, 'heroic heroin', 'ギリシャ語 hērōs「英雄」から。hērēs「相続人」とは関係ない。'],
+    [U, 'herring', '古英語 hǣring から。hērēs「相続人」とは関係ない。'],
   ],
   // insul / isl ＝ 島（ラテン語 īnsula）
   insul: [
@@ -938,6 +952,8 @@ export const ROOT_LOOKALIKES = Object.freeze({
   don: [
     [D, 'antidote', 'ギリシャ語 antidoton「対して与えるもの」（anti-「〜に対して」＋ didonai「与える」）→毒に対して与える薬→「解毒剤」。ラテン語 dōnāre とは、どちらも「与える」を表す古い語根から分かれた遠い親戚。'],
     [U, 'dote', '中世オランダ語 doten「ぼける」から→分別をなくすほど→「溺愛する」。dōnāre とは関係ない。'],
+    [U, 'don', 'do「する」＋ on「身に」が縮まった語。dōnāre「贈る」とは関係ない。'],
+    [U, 'dot', '古英語 dott「小さなできもの」から。dōnāre「贈る」・dōs「贈り物」とは関係ない。'],
   ],
   // rap / rept ＝ つかみ取る・さらう（ラテン語 rapere）
   rap: [
@@ -977,6 +993,28 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   camp: [
     [S, 'campus', 'ラテン語 campus「野原」から。このカードと同じ campus から。'],
+  ],
+  dict: [
+    [U, 'dice', 'die「さいころ」の複数形。die は古フランス語 dé（ラテン語 datum「与えられたもの」）から来た語で、dīcere「言う」とは関係ない。'],
+  ],
+  graph: [
+    [S, 'graph graphic graphical', 'ギリシャ語 graphein「書く」から。このカードと同じ語源。'],
+  ],
+  gen: [
+    [S, 'generic', 'ラテン語 genus「種類」から（フランス語 générique を経た語）。このカードと同じ語源。'],
+    [S, 'genocide', 'ギリシャ語 genos「民族・生まれ」＋ -cide「殺すこと」。genos はラテン語 genus と同じ「生む」の語根で、このカードの仲間（gene・genome と同じ）。'],
+  ],
+  geo: [
+    [S, 'geology', 'ギリシャ語 gē「大地」＋ -logia「学問」。このカードと同じ語源。'],
+  ],
+  fend: [
+    [S, 'fender', 'defender「守るもの」の頭が落ちた語。ラテン語 dēfendere「打ち払う」から来た、このカードと同じ語源。'],
+  ],
+  fid: [
+    [U, 'fiddle', '古英語 fithele から。由来ははっきりしないが、fīdere「信じる」とは関係ない。'],
+  ],
+  'ge-drive': [
+    [U, 'drivel', '古英語 dreflian「よだれをたらす」から。drīfan「駆る」とは関係ない。'],
   ],
 })
 

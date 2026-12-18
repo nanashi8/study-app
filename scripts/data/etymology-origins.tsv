@@ -622,12 +622,14 @@ B	en:cwysan	古英語	cwȳsan	押しつぶす
 B	en:cyning	古英語	cyning	王
 B	en:cynn		cynn	一族
 B	en:cyta	古英語	cȳta	トビ（鳥）
+B	en:da		dā	雌ジカ
 B	en:dæd	古英語	dǣd	行い
 B	en:dæg	古英語	dæg	日・昼
 B	en:dælan	古英語	dǣlan	分ける
 B	en:dag	古英語	dāg	練り粉
 B	en:dagge	中英語	dagge	短剣
 B	en:dagung	古英語	dagung	夜明け
+B	en:dal		dāl	分け前
 B	en:daschen	中英語	daschen	激しく打つ
 B	en:dead	古英語	dead
 B	en:deaf	古英語	dēaf	耳が聞こえない
@@ -640,6 +642,7 @@ B	en:dent	中英語	dent	打撃
 B	en:deop	古英語	dēop	深い
 B	en:deorc	古英語	deorc
 B	en:deore	古英語	dēore	大切な・値段が高い
+B	en:deorling		dēorling
 B	en:deye	中英語	deye	乳しぼりの女性
 B	en:dic	古英語	dīc	堀・溝
 B	en:dige	古英語	dīge	こねる人
@@ -651,11 +654,13 @@ B	en:dohtor	古英語	dohtor	娘
 B	en:dol	古英語	dol	愚かな
 B	en:dompen	中英語	dompen	どさっと落とす
 B	en:don	古英語	dōn	する・置く
+B	en:dott		dott	（できものの）頭
 B	en:doude	中英語	doude	身なりのさえない女性
 B	en:dox	古英語	dox	薄暗い
 B	en:dragan	古英語	dragan	引く
 B	en:dreahnian	古英語	dreahnian	乾かす
 B	en:dream	古英語	drēam
+B	en:dreflian		dreflian	よだれをたらす
 B	en:drencan	古英語	drencan	飲ませる
 B	en:dreorig	古英語	drēorig	血まみれの・悲しい
 B	en:dropa	古英語	dropa	しずく
@@ -664,6 +669,7 @@ B	en:drounen	中英語	drounen	おぼれる
 B	en:drugath	古英語	drugath	乾き
 B	en:drusian	古英語	drūsian	沈む・だるくなる
 B	en:dryge	古英語	dryge	乾いた
+B	en:dryppan		dryppan	したたる
 B	en:ducan	古英語	dūcan	もぐる
 B	en:duce	古英語	duce	水にもぐる鳥
 B	en:dufan	古英語	dūfan	沈む・もぐる
@@ -671,6 +677,7 @@ B	en:dumb	古英語	dumb	口がきけない
 B	en:dune	古英語	dūne	下へ
 B	en:durran	古英語	durran	思い切ってする
 B	en:duru	古英語	duru
+B	en:dust		dūst	ちり
 B	en:dwellan	古英語	dwellan	迷わせる・ぐずぐずする
 B	en:dweorg	古英語	dweorg	小人
 B	en:dwinan	古英語	dwīnan	やせ衰える
@@ -716,6 +723,7 @@ B	en:falteren	中英語	falteren	よろめく
 B	en:fam	古英語	fām	泡
 B	en:fang	古英語	fang	つかむこと・獲物
 B	en:fann	古英語	fann
+B	en:faran		faran	行く
 B	en:faru	古英語	faru	旅・行くこと
 B	en:fealdan	古英語	fealdan	折る
 B	en:fealg	古英語	fealg	耕した土地
@@ -729,6 +737,7 @@ B	en:feol	古英語	fēol	やすり
 B	en:feolaga	古英語	fēolaga	（お金を出し合う）仲間
 B	en:feorr	古英語	feorr	遠い
 B	en:feower	古英語	fēower	4
+B	en:feowertiene niht		fēowertīene niht	14夜
 B	en:fersc	古英語	fersc
 B	en:fetian	古英語	fetian	連れてくる
 B	en:fetor	古英語	fetor	足かせ
@@ -736,14 +745,18 @@ B	en:feþer	古英語	feþer	羽根
 B	en:ficol	古英語	ficol	ずるい・人を欺く
 B	en:fif	古英語	fīf	5
 B	en:fiftig	古英語	fīftig
+B	en:filmen		filmen	薄い皮
 B	en:findan	古英語	findan	見つける
 B	en:finger	古英語	finger
 B	en:finn	古英語	finn	ひれ
 B	en:fisc	古英語	fisc
+B	en:fithele		fithele	弦楽器
 B	en:fitten	中英語	fitten	ぴったり合う
 B	en:flaesc	古英語	flaesc
+B	en:flasshen		flasshen	水がはねる
 B	en:fleogan	古英語	flēogan	飛ぶ
 B	en:fleon	古英語	flēon	逃げる
+B	en:fleot		flēot	船・艦隊
 B	en:fleotan	古英語	flēotan	浮かぶ・すばやく流れる
 B	en:flett	古英語	flett	床・住まい
 B	en:flingen	中英語	flingen	勢いよく投げる
@@ -773,11 +786,14 @@ B	en:forgietan	古英語	forgietan	つかみ損ねる
 B	en:forma	古英語	forma	最初の
 B	en:formest	古英語	formest	いちばん前の・最初の
 B	en:forsacan	古英語	forsacan	拒む・見捨てる
+B	en:forþ		forþ
 B	en:fostrian	古英語	fōstrian	養う
 B	en:fot	古英語	fōt
 B	en:fox	古英語	fox	キツネ
 B	en:fram	古英語	fram	〜から離れて
 B	en:framian	古英語	framian	形作る・役立つ
+B	en:franca		Franca	フランク人
+B	en:frencisc		frencisc
 B	en:freo	古英語	frēo	自由な
 B	en:freond	古英語	frēond	愛する人
 B	en:freosan	古英語	frēosan	凍る
@@ -796,6 +812,7 @@ B	en:gad	古英語	gād	（家畜を追う）突き棒
 B	en:gaderian	古英語	gaderian
 B	en:gamen	古英語	gamen	遊び
 B	en:gan	古英語	gān	行く
+B	en:gang		gang	行くこと・道
 B	en:ganian	古英語	gānian	口を大きく開ける
 B	en:garbage	中英語	garbage
 B	en:gasen	中英語	gasen	じっと見る
@@ -811,6 +828,7 @@ B	en:gearn	古英語	gearn	糸
 B	en:geat	古英語	geat	門
 B	en:gebur	古英語	gebūr	住人
 B	en:gecynde	古英語	gecynde	生まれつき自然な
+B	en:gedæfte		gedæfte	おだやかな・ふさわしい
 B	en:geforðian	古英語	geforðian	成し遂げる
 B	en:gegn	古英語	gegn	逆らって
 B	en:gelic	古英語	gelīc	同じ形の・似た
@@ -852,6 +870,7 @@ B	en:gloumen	中英語	gloumen	曇る・顔を曇らせる
 B	en:gnagan	古英語	gnagan	かじる
 B	en:god	古英語	god	神
 B	en:godsibb	古英語	godsibb	名づけ親
+B	en:godspel		gōdspel
 B	en:gol	中英語	gol
 B	en:gold	古英語	gold
 B	en:goma	古英語	gōma	口の中・あご
@@ -880,6 +899,7 @@ B	en:grucchen	中英語	grucchen	ぶつぶつ不平を言う
 B	en:grue	中英語	grue	身震いする
 B	en:grund	古英語	grund	底
 B	en:grunnettan	古英語	grunnettan
+B	en:gunne		gunne
 B	en:guttas	古英語	guttas	内臓
 B	en:gydig	古英語	gydig	神にとりつかれた
 B	en:gylt	古英語	gylt	罪
@@ -892,10 +912,13 @@ B	en:hæc	古英語	hæc	戸口
 B	en:hæfen	古英語	hæfen	港
 B	en:hær	古英語	hǣr
 B	en:hærfest	古英語	hærfest	秋・収穫
+B	en:hæring		hǣring	ニシン
 B	en:hætt	古英語	hætt	帽子
 B	en:hætu	古英語	hǣtu	熱
 B	en:hafoc	古英語	hafoc	タカ
+B	en:hagol		hagol	ひょう
 B	en:ham	古英語	hām	住まい・村
+B	en:hamm		hamm	ひざの裏・もも
 B	en:hamor	古英語	hamor	金づち
 B	en:hamperen	中英語	hamperen	縛って動けなくする
 B	en:hand	古英語	hand
@@ -921,7 +944,9 @@ B	en:hedan	古英語	hēdan	気をつける・世話をする
 B	en:hefig	古英語	hefig	重い
 B	en:heg	古英語	hēg	刈った草
 B	en:hekelen	中英語	hekelen	（亜麻の繊維を）くしでとく
+B	en:hel		hel	死者の国
 B	en:hela	古英語	hēla	かかと
+B	en:helan		helan	おおい隠す
 B	en:helpan	古英語	helpan	助ける
 B	en:henge	中英語	henge	つるすもの
 B	en:hengest	中英語	hengest	馬
@@ -961,9 +986,12 @@ B	en:hobbyhorse	中英語	hobbyhorse	おもちゃの木馬
 B	en:hobyn	中英語	hobyn	小型の馬
 B	en:hoc	古英語	hōc	かぎ
 B	en:hod	古英語	hōd	ずきん
+B	en:hogg		hogg	ブタ
 B	en:hol	古英語	hol	うつろ
 B	en:holh	古英語	holh	穴・くぼみ
+B	en:hopa		hopa
 B	en:hopian	古英語	hopian	望む
+B	en:horn		horn	角
 B	en:hors	古英語	hors
 B	en:hosa	古英語	hosa	足を覆うもの・長靴下
 B	en:hoveren	中英語	hoveren	空中にとどまる
@@ -1002,6 +1030,7 @@ B	en:hyd	古英語	hȳd	皮
 B	en:hydan	古英語	hȳdan	隠す
 B	en:hyf	古英語	hȳf	巣箱
 B	en:hyll	古英語	hyll
+B	en:hype		hype	腰
 B	en:hyr	古英語	hȳr	賃金
 B	en:ic	古英語	ic	私
 B	en:idel	古英語	īdel	からっぽの・むなしい
@@ -1013,6 +1042,7 @@ B	en:iren	古英語	īren	鉄
 B	en:irken	中英語	irken	うんざりする
 B	en:is	古英語	īs	〜である
 B	en:is-be	古英語	is	〜である
+B	en:isc		-isc	〜の
 B	en:jagge	中英語	jagge	ぎざぎざの切れ目
 B	en:jobbe	中英語	jobbe
 B	en:joggen	中英語	joggen	軽く押す・揺する
@@ -1390,6 +1420,7 @@ B	en:spann	古英語	spann	手を広げたときの親指から小指までの�
 B	en:sparian	古英語	sparian	節約する・大事にとっておく
 B	en:spearca	古英語	spearca	火花
 B	en:sped	古英語	spēd	成功・速さ
+B	en:spel		spel	知らせ
 B	en:spere	古英語	spere	槍
 B	en:spillan	古英語	spillan	殺す・むだにする
 B	en:spinnan	古英語	spinnan	糸を紡ぐ
@@ -1868,6 +1899,7 @@ B	fr:cigare		cigare	葉巻
 B	fr:cigarette		cigarette	小さな葉巻
 B	fr:cinema	フランス語	cinéma
 B	fr:cisoires	古フランス語	cisoires
+B	fr:clamer		clamer	主張する
 B	fr:cler		cler
 B	fr:clique		clique	一味
 B	fr:clos		clos
@@ -1940,8 +1972,10 @@ B	fr:dalier	古フランス語	dalier	おしゃべりする
 B	fr:dancier	古フランス語	dancier	踊る
 B	fr:dangier	古フランス語	dangier	（領主の）支配力
 B	fr:danter	古フランス語	danter	屈服させる
+B	fr:de		de-	さいころ
 B	fr:de bon aire	古フランス語	de bon aire	よい家柄の・気立てのよい
 B	fr:debacle	フランス語	débâcle	（川の氷が）一気に割れて流れ出すこと
+B	fr:debatre		debatre
 B	fr:debris	フランス語	débris	砕けたもの
 B	fr:deceite	古フランス語	deceite	だますこと
 B	fr:decrier	フランス語	décrier	悪く言いふらす
@@ -1951,13 +1985,20 @@ B	fr:degre	古フランス語	degré
 B	fr:deinz	古フランス語	deinz	内側に
 B	fr:delaier	古フランス語	delaier	先に延ばす
 B	fr:delit	古フランス語	delit
+B	fr:demise		demise	（地位などを）譲ること
+B	fr:demolir		démolir
+B	fr:departement		département
 B	fr:departir	古フランス語	departir	分ける
 B	fr:deployer	フランス語	deployer	広げる
 B	fr:deposer	古フランス語	déposer	下に置く・退ける
+B	fr:depute		deputé	任命された人
+B	fr:deranger		déranger	列を乱す
 B	fr:desbourser	古フランス語	desbourser	財布から出す
+B	fr:desclamer		desclamer
 B	fr:desdeignier	古フランス語	desdeignier	軽蔑する
 B	fr:desgoust	フランス語	desgoust	嫌悪
 B	fr:desguiser	古フランス語	desguiser
+B	fr:desirer		desirer
 B	fr:desmaiier	古フランス語	desmaiier	力を失わせる
 B	fr:desparagier	古フランス語	desparagier	身分の低い相手と結婚させる・身分を下げる
 B	fr:despit	古フランス語	despit	軽蔑
@@ -1975,8 +2016,11 @@ B	fr:detour	フランス語	détour	回り道
 B	fr:deu	古フランス語	deu	なすべき
 B	fr:deveir	古フランス語	deveir	義務
 B	fr:deviser	古フランス語	deviser	分ける・工夫する
+B	fr:devoidier		devoidier	空にする
+B	fr:dez		dez
 B	fr:diplomate	フランス語	diplomate
 B	fr:diplomatie	フランス語	diplomatie
+B	fr:discotheque		discothèque	レコードの収集・置き場
 B	fr:disner	古フランス語	disner	食事をとる
 B	fr:disposer	古フランス語	disposer	配置する
 B	fr:dit	フランス語	dit	言われたこと
@@ -1989,6 +2033,7 @@ B	fr:drole	フランス語	drôle	おどけ者
 B	fr:dupe	フランス語	dupe	だまされる人・まぬけ
 B	fr:effacer	フランス語	effacer	消す
 B	fr:egalite	フランス語	égalité	平等
+B	fr:egle		egle
 B	fr:elite	フランス語	elite
 B	fr:embelir	古フランス語	embelir	美しくする
 B	fr:emotion	フランス語	émotion
@@ -2010,6 +2055,7 @@ B	fr:enseurer	フランス語	enseurer	安心させる
 B	fr:ensuir	古フランス語	ensuir	後に続く
 B	fr:entailler	フランス語	entailler
 B	fr:enticier	古フランス語	enticier	火をつける・けしかける
+B	fr:entier		entier
 B	fr:entraitier	古フランス語	entraitier	扱う
 B	fr:entre	フランス語	entre	間に
 B	fr:entreprendre	フランス語	entreprendre	取りかかる・引き受ける
@@ -2080,6 +2126,8 @@ B	fr:faillir	古フランス語	faillir	欠ける・届かない
 B	fr:faire	古フランス語	faire	する
 B	fr:faisable	古フランス語	faisable	なしうる
 B	fr:fait	古フランス語	fait	行われたこと
+B	fr:farce		farce	詰め物
+B	fr:fausset		fausset	（たるの）栓
 B	fr:feble	古フランス語	feble
 B	fr:fee	フランス語	fee
 B	fr:feid	古フランス語	feid
@@ -2087,29 +2135,40 @@ B	fr:feindre	古フランス語	feindre	ふりをする・怠ける
 B	fr:feuille	古フランス語	feuille	葉
 B	fr:fiers	古フランス語	fiers
 B	fr:filer	フランス語	filer	糸に通す
+B	fr:finance		finance	支払い
 B	fr:finer	フランス語	finer	支払いを終える
 B	fr:flaor	古フランス語	flaor	香り
 B	fr:flater	古フランス語	flater	なでる・へつらう
+B	fr:flaute		flaute
+B	fr:flour		flour
 B	fr:fol	古フランス語	fol	狂人
 B	fr:folie	古フランス語	folie	狂気
 B	fr:fonder	古フランス語	fonder
+B	fr:fondre		fondre	溶かす
+B	fr:fonte		fonte	鋳造
 B	fr:force	古フランス語	force
+B	fr:forein		forein
 B	fr:forfait	古フランス語	forfait	罪・違反
 B	fr:forgier	古フランス語	forgier	鍛える
 B	fr:format	フランス語	format
 B	fr:forme	フランス語	forme	形
+B	fr:forrer		forrer	毛皮で裏打ちする
 B	fr:fors	古フランス語	fors	外に
 B	fr:fouler	古フランス語	fouler	踏みつける
 B	fr:fournir	古フランス語	fournir	果たす
 B	fr:franc	古フランス語	franc	自由な
 B	fr:freier	古フランス語	freier	こする
+B	fr:frenge		frenge
+B	fr:frire		frire
 B	fr:froignier	古フランス語	froignier	顔をしかめる・鼻にしわを寄せる
 B	fr:frontiere	古フランス語	frontiere
+B	fr:fum		fum
 B	fr:furbish	古フランス語	furbish	磨く
 B	fr:furnir	古フランス語	furnir	整える・供給する
 B	fr:gaaignier	古フランス語	gaaignier	稼ぐ・手に入れる
 B	fr:gaffe	フランス語	gaffe	へま・失言
 B	fr:gage	古フランス語	gage	担保
+B	fr:gai		gai	陽気な
 B	fr:galant	古フランス語	galant	元気のよい・礼儀正しい
 B	fr:galer	古フランス語	galer	楽しむ
 B	fr:garage	フランス語	garage	しまっておく所
@@ -2121,29 +2180,35 @@ B	fr:garnement	古フランス語	garnement
 B	fr:gauche	フランス語	gauche	左の・ぎこちない
 B	fr:gauger	フランス語	gauger	（樽の容量を）測る
 B	fr:gendre	古フランス語	gendre
+B	fr:generique		générique
 B	fr:genre	フランス語	genre
 B	fr:gentil	フランス語	gentil	上品な・生まれの良い
 B	fr:getaison	古フランス語	getaison	投げ捨てること
 B	fr:glace	フランス語	glace	氷
 B	fr:glacier	古フランス語	glacier	滑る
 B	fr:glener	古フランス語	glener	落ち穂を拾う
+B	fr:gnome		gnome
 B	fr:gobe	古フランス語	gobe
 B	fr:gomme	古フランス語	gomme	樹脂
 B	fr:gorge	古フランス語	gorge	のど
 B	fr:gorgias	古フランス語	gorgias	しゃれた・きらびやかな
+B	fr:goune		goune
 B	fr:goust	フランス語	goust	味
 B	fr:goutiere	古フランス語	goutière
+B	fr:graisse		graisse
 B	fr:granter	古フランス語	granter	約束する・許可する
 B	fr:grape	古フランス語	grape	ぶどうの房
 B	fr:grave	フランス語	grave	彫る
 B	fr:grever	古フランス語	grever	重くする
 B	fr:gril	フランス語	gril	焼き網
+B	fr:gros		gros	大きい
 B	fr:grossier	古フランス語	grossier
 B	fr:groupe	フランス語	groupe
 B	fr:guarden	古フランス語	guarden	守る
 B	fr:guenchir	古フランス語	guenchir	身をかわす・よける
 B	fr:guider	古フランス語	guider	導く
 B	fr:guile	古フランス語	guile	ずるさ・たくらみ
+B	fr:hacher		hacher	細かく切る
 B	fr:haine	古フランス語	haine	憎しみ
 B	fr:haler	古フランス語	haler	引っ張る
 B	fr:hanter	古フランス語	hanter
@@ -2152,15 +2217,20 @@ B	fr:hardi	古フランス語	hardi	大胆な
 B	fr:harneis	古フランス語	harneis	よろい・馬具
 B	fr:haste	古フランス語	haste	急ぎ
 B	fr:haut	古フランス語	haut	高い
+B	fr:havot		havot	略奪
+B	fr:helicoptere		hélicoptère
 B	fr:helme	古フランス語	helme	かぶと
 B	fr:herberge	古フランス語	herberge	宿
 B	fr:herbergere	古フランス語	herbergere	宿を用意する人
+B	fr:hideus		hideus
 B	fr:hisdos	古フランス語	hisdos	恐ろしい
+B	fr:honeste		honeste
 B	fr:host	古フランス語	host	軍勢
 B	fr:hostage	古フランス語	hostage	宿泊・（約束の保証に）預けられた人
 B	fr:hoste	古フランス語	hoste
 B	fr:hurter	古フランス語	hurter	ぶつかる
 B	fr:hutte	フランス語	hutte	小屋
+B	fr:hydrogene		hydrogène
 B	fr:hygiene	フランス語	hygiène
 B	fr:ideologie	フランス語	idéologie	観念の学
 B	fr:impasse	フランス語	impasse	行き止まり
@@ -2549,6 +2619,7 @@ B	fr:vin	古フランス語	vin	ワイン
 B	fr:vin aigre	古フランス語	vin aigre	酸っぱいワイン
 B	fr:viron	古フランス語	viron	輪・回り
 B	fr:visage	フランス語	visage	顔
+B	fr:voidier		voidier	空にする
 B	fr:vois	古フランス語	vois
 B	fr:volee	フランス語	volée	飛ぶこと
 B	fr:voute	古フランス語	voute	丸天井
@@ -2648,10 +2719,14 @@ B	gr:deiknynai	ギリシャ語	deiknynai	示す
 B	gr:deka	ギリシャ語	deka	10
 B	gr:deleterios	ギリシャ語	dēlētērios	害を与える
 B	gr:delphis	ギリシャ語	delphis	イルカ
+B	gr:delta		delta
 B	gr:despotes	ギリシャ語	despotēs	主人・支配者
 B	gr:di	ギリシャ語	di	2つ
 B	gr:diabetes	ギリシャ語	diabetes	通り抜けるもの
 B	gr:diabolos	ギリシャ語	diabolos	中傷する者
+B	gr:diagnosis		diagnōsis	見分けること
+B	gr:diagonios		diagōnios	角から角への
+B	gr:diagramma		diagramma	線で描いた図
 B	gr:diaita	ギリシャ語	diaita	生活様式
 B	gr:dialektos	ギリシャ語	dialektos	話し方
 B	gr:diaspros	ギリシャ語	diaspros	真っ白な
@@ -2659,12 +2734,16 @@ B	gr:diatribe	ギリシャ語	diatribē	時間を費やすこと・講話
 B	gr:didaktikos	ギリシャ語	didaktikos	教えるのに向いた
 B	gr:didonai	ギリシャ語	didonai	与える
 B	gr:diploma	ギリシャ語	diplōma	二つ折りの公文書
+B	gr:diskos		diskos	（投げる）円盤
 B	gr:dogma	ギリシャ語	dogma	（正しいと）思われたこと・教え
+B	gr:dokein		dokein	思える
 B	gr:dosis	ギリシャ語	dosis	与えること
 B	gr:doxa	ギリシャ語	doxa	意見
+B	gr:drakon		drakōn	大蛇・竜
 B	gr:dran	ギリシャ語	drān	行う
 B	gr:dromos	ギリシャ語	dromos
 B	gr:dus	ギリシャ語	dus-
+B	gr:dynamikos		dynamikos	力のある
 B	gr:dynamis	ギリシャ語	dynamis	力
 B	gr:dynasteia	ギリシャ語	dynasteia	支配
 B	gr:echo	ギリシャ語	ēchō	響き
@@ -2692,43 +2771,59 @@ B	gr:enthousiasmos	ギリシャ語	enthousiasmos	神がのり移ること
 B	gr:epeisodion	ギリシャ語	epeisodion	（劇の合唱の間に）挿し入れた部分
 B	gr:ephemeros	ギリシャ語	ephēmeros	1日だけの
 B	gr:epi	ギリシャ語	epi-
+B	gr:epikos		epikos	詩の
 B	gr:episkopos		episkopos	見守る人
 B	gr:epitome	ギリシャ語	epitomē	切り詰めたもの・要約
 B	gr:epoche	ギリシャ語	epochē	停止・（時の）区切りの点
+B	gr:epos		epos	ことば・歌
 B	gr:ergon	ギリシャ語	ergon	仕事
 B	gr:eskhara	ギリシャ語	eskharā	やけどのかさぶた
 B	gr:esoterikos	ギリシャ語	esōterikos	内側の人々の
 B	gr:ethnos	ギリシャ語	ethnos	民族・人々
+B	gr:etymologia		etymologia
+B	gr:etymon		etymon	本当の意味
 B	gr:eu	ギリシャ語	eu	良い
+B	gr:euangelion		euangelion	よい知らせ
 B	gr:euphoros	ギリシャ語	euphoros	（苦しみに）よく耐える・元気な
 B	gr:europe	ギリシャ語	Eurōpē	ヨーロッパ
 B	gr:exo	ギリシャ語	exo	外の
 B	gr:gala	ギリシャ語	gala	乳
+B	gr:galaxias		galaxias	乳の（道）
 B	gr:genos	ギリシャ語	genos	生まれ・種族
 B	gr:geographia	ギリシャ語	geōgraphiā	土地の記述
 B	gr:gigas	ギリシャ語	gigas	巨人
+B	gr:gignoskein		gignōskein	知る
 B	gr:glotta	ギリシャ語	glōtta	舌・ことば
 B	gr:gnosis	ギリシャ語	gnōsis	知ること
+B	gr:gonia		gōnia	角
 B	gr:gorillai	ギリシャ語	Gorillai
+B	gr:graphikos		graphikos	書くことの
 B	gr:gymnos	ギリシャ語	gymnos	裸の
 B	gr:hairesis	ギリシャ語	hairesis	選ぶこと・派
 B	gr:harmonia	ギリシャ語	harmonia	つなぎ合わせ・調和
 B	gr:hegemonia	ギリシャ語	hēgemonia	指導・支配
 B	gr:hektikos	ギリシャ語	hektikos	持続する（熱）
+B	gr:helix		helix	らせん
 B	gr:hemera	ギリシャ語	hēmera	日
 B	gr:hemi	ギリシャ語	hemi	半
 B	gr:heros	ギリシャ語	hērōs	英雄
+B	gr:heteros		heteros	ほかの
+B	gr:hex		hex	6
 B	gr:hieros	ギリシャ語	hieros	神聖
+B	gr:hilaros		hilaros
 B	gr:histanai	ギリシャ語	histanai	立てる
 B	gr:historia	ギリシャ語	historia	調べて知ったこと
 B	gr:holos	ギリシャ語	holos	全体
 B	gr:homalos	ギリシャ語	homalos	均一
+B	gr:homos		homos	同じ
 B	gr:hora	ギリシャ語	hōra	時・季節
 B	gr:horizon	ギリシャ語	horizōn	境を定める（円）
 B	gr:hormon	ギリシャ語	hormōn	動かすもの
 B	gr:hybris	ギリシャ語	hybris	傲慢・思い上がり
+B	gr:hydor		hydōr	水
 B	gr:hygies	ギリシャ語	hygiēs	健康な
 B	gr:hymnos	ギリシャ語	hymnos	神をたたえる歌
+B	gr:hyphen		hyphen	ひとつにして
 B	gr:hypo	ギリシャ語	hypo	下に
 B	gr:hypokrites	ギリシャ語	hypokrites	役者
 B	gr:hystera	ギリシャ語	hystera	子宮
@@ -2838,6 +2933,7 @@ B	gr:nostos	ギリシャ語	nostos	帰郷
 B	gr:oasis	ギリシャ語	oasis	肥えた土地
 B	gr:ode	ギリシャ語	ode	歌
 B	gr:oid	ギリシャ語	-oid
+B	gr:oikonomia		oikonomia	家の切り盛り
 B	gr:oikos	ギリシャ語	oikos	家
 B	gr:okeanos	ギリシャ語	Okeanos	世界を囲む大河の神
 B	gr:onoma		onoma	名前
@@ -2895,6 +2991,7 @@ B	gr:programma	ギリシャ語	programma	書かれた公示
 B	gr:prophetes	ギリシャ語	prophētēs	（神のことばを）人々の前で語る人
 B	gr:proteios	ギリシャ語	prōteios	第一の・最も大切な
 B	gr:protos	ギリシャ語	prōtos	第一の
+B	gr:pteron		pteron	つばさ
 B	gr:pyxis	ギリシャ語	pyxis	つげの木の箱
 B	gr:rhein	ギリシャ語	rhein	流れる
 B	gr:rhetor	ギリシャ語	rhetor	演説家
@@ -2940,6 +3037,7 @@ B	gr:tekton	ギリシャ語	tektōn	大工
 B	gr:telonion	ギリシャ語	telōnion	税関
 B	gr:temnein	ギリシャ語	temnein	切る
 B	gr:theasthai	ギリシャ語	theasthai	見る
+B	gr:theke		thēkē	入れ物
 B	gr:theorein	ギリシャ語	theorein	観察する
 B	gr:theos	ギリシャ語	theos	神
 B	gr:therapeuein	ギリシャ語	therapeuein	仕える・世話をする
@@ -2965,6 +3063,7 @@ B	it:appartare	イタリア語	appartare	分ける
 B	it:arcata		arcata	アーチのつながり
 B	it:aringo	古イタリア語	aringo	演説をする広場
 B	it:artigiano	イタリア語	artigiano	職人
+B	it:astro		astro	星
 B	it:attaccare	イタリア語	attaccare	取りつく
 B	it:balletto		balletto	小さな踊り
 B	it:ballo		ballo	踊り
@@ -2997,15 +3096,21 @@ B	it:cittadella	イタリア語	cittadella	小都市
 B	it:concerto		concerto	調和・合奏
 B	it:correre	イタリア語	correre	走る
 B	it:costume	イタリア語	costume	風習・服装
+B	it:dis		dis-
+B	it:disastro		disastro	悪い星回り
 B	it:dispacciare	イタリア語	dispacciare	急いで片づける・送る
+B	it:ditto		ditto	言われた（もの）
 B	it:duomo	イタリア語	duomo	大聖堂
+B	it:fascista		fascista
 B	it:favorito	イタリア語	favorito	好まれた
 B	it:finale	イタリア語	finale	最後の
 B	it:firma	イタリア語	firma	署名
 B	it:forte	イタリア語	forte	強く
 B	it:galleria	イタリア語	galleria	回廊・長い廊下
+B	it:garbellare		garbellare	ふるいにかける
 B	it:giuncata	イタリア語	giuncata	イグサのかごに入れたチーズ
 B	it:giunco	イタリア語	giunco	イグサ
+B	it:graffiti		graffiti
 B	it:grande	イタリア語	grande	大きな
 B	it:grandioso	イタリア語	grandioso	壮大な
 B	it:grotta	イタリア語	grotta	洞窟
@@ -3120,6 +3225,7 @@ B	la:advertere	ラテン語	advertere	（注意を）向ける
 B	la:advocare	ラテン語	advocāre	呼び寄せる・助けに呼ぶ
 B	la:aedes	ラテン語	aedēs	家
 B	la:aedificare	ラテン語	aedificāre	建てる
+B	la:aemulari		aemulārī	張り合う
 B	la:aemulus	ラテン語	aemulus	張り合う
 B	la:aequalis	ラテン語	aequalis	等しい
 B	la:aequare	ラテン語	aequāre	等しくする
@@ -3189,6 +3295,7 @@ B	la:approbare	ラテン語	approbāre	良いと認める
 B	la:approximare		approximāre	近づく
 B	la:aprilis	ラテン語	Aprilis
 B	la:aptare	ラテン語	aptare	合わせる
+B	la:aquila		aquila	ワシ
 B	la:arca	ラテン語	arca	箱
 B	la:arcanus	ラテン語	arcānus	秘密の
 B	la:arcere	ラテン語	arcere	閉じ込める
@@ -3377,6 +3484,7 @@ B	la:civicus	ラテン語	civicus	市民の
 B	la:civilis	ラテン語	civilis	市民の
 B	la:civitas	ラテン語	cīvitās	市民の集まり
 B	la:clam	ラテン語	clam	ひそかに
+B	la:clamare		clāmāre	叫ぶ
 B	la:clarare	ラテン語	clarare	明らかにする
 B	la:claritas		clāritās	明るさ・はっきりしていること
 B	la:clarus	ラテン語	clarus	明るい
@@ -3587,6 +3695,7 @@ B	la:decens	ラテン語	decēns	ふさわしい
 B	la:decere	ラテン語	decēre	似合う
 B	la:decernere	ラテン語	dēcernere	決める
 B	la:decidere	ラテン語	dēcīdere	切り離す・決着をつける
+B	la:decimalis		decimālis	10の
 B	la:decimare	ラテン語	decimāre	10人に1人を処刑する
 B	la:decimus	ラテン語	decimus	10番目の
 B	la:decipere	ラテン語	dēcipere	だます
@@ -3608,14 +3717,18 @@ B	la:definire	ラテン語	definire	限定する
 B	la:definitus	ラテン語	dēfīnītus	境界を定められた
 B	la:defunctus	ラテン語	dēfunctus	（役目を）終えた・死んだ
 B	la:deicere	ラテン語	dēicere	投げ落とす
+B	la:deitas		deitās	神であること
 B	la:delectare	ラテン語	dēlectāre	楽しませる
 B	la:delegare	ラテン語	dēlēgāre
 B	la:delere	ラテン語	dēlēre	消し去る
 B	la:deletus	ラテン語	dēlētus
 B	la:delicatus	ラテン語	dēlicātus	心地よい・ぜいたくな
 B	la:deliciae	ラテン語	dēliciae	楽しみ・喜び
+B	la:delimitare		dēlīmitāre
+B	la:dementare		dēmentāre	正気を失わせる
 B	la:demonstrare	ラテン語	dēmōnstrāre	はっきり指し示す
 B	la:demorari	ラテン語	dēmorārī	ぐずぐずする
+B	la:denominare		dēnōmināre	名前をつける
 B	la:dens	ラテン語	dēns	歯
 B	la:densus	ラテン語	densus	濃い
 B	la:dependere	ラテン語	dēpendēre	ぶら下がる
@@ -3625,14 +3738,20 @@ B	la:depraedari	ラテン語	dēpraedārī	略奪する
 B	la:deprecari	ラテン語	dēprecārī
 B	la:depressio	ラテン語	dēpressiō	押し下げること
 B	la:deprimere	ラテン語	dēprimere	押し下げる
+B	la:deputare		dēputāre	割り当てる
 B	la:deridere	ラテン語	dērīdēre	あざ笑う
+B	la:derivare		dērīvāre	（川から水を）引く
+B	la:derogatorius		dērogātōrius
+B	la:desca		desca
 B	la:descendere	ラテン語	dēscendere	降りる
 B	la:describere	ラテン語	dēscrībere	書き写す・描く
+B	la:descriptio		dēscrīptiō
 B	la:descriptus	ラテン語	dēscrīptus	描かれた
 B	la:deserere	ラテン語	dēserere	見捨てる
 B	la:desiderare	ラテン語	dēsīderāre	強く望む・恋しがる
 B	la:desolare	ラテン語	dēsōlāre	ひとりきりにする・見捨てる
 B	la:despectus	ラテン語	dēspectus	見下すこと
+B	la:desperare		dēspērāre	望みを失う
 B	la:despicabilis	後期ラテン語	dēspicābilis	見下すべき
 B	la:despicere	ラテン語	dēspicere	見下す
 B	la:destinare	ラテン語	dēstināre	しっかり定める
@@ -3640,13 +3759,16 @@ B	la:destituere	ラテン語	dēstituere	置き去りにする
 B	la:destructivus	後期ラテン語	dēstrūctīvus	破壊する
 B	la:destruere	ラテン語	dēstruere	積んだものを崩す
 B	la:desultor	ラテン語	dēsultor	（馬から馬へ）飛び移る曲芸師
+B	la:detegere		dētegere	おおいを取る
 B	la:deterere	ラテン語	deterere	すり減らす
 B	la:detergere	ラテン語	dētergēre	ぬぐい取る
 B	la:deterior	ラテン語	deterior	より悪い
 B	la:determinare	ラテン語	dētermināre	境界を定める
 B	la:detestari	ラテン語	dētestārī	（神を証人にして）のろう
 B	la:detinere	ラテン語	dētinēre	引き止めておく
+B	la:detrahere		dētrahere	引き下ろす
 B	la:detrimentum	ラテン語	dētrīmentum	すり減らすこと・損失
+B	la:deus		deus	神
 B	la:devastare	ラテン語	dēvastāre	すっかり荒らす
 B	la:devovere	ラテン語	devovere	ささげる
 B	la:dexter	ラテン語	dexter	右の・器用な
@@ -3655,11 +3777,12 @@ B	la:dictare	ラテン語	dictāre	くり返し言う・言って書き取らせ
 B	la:dictio	ラテン語	dictiō	言うこと・ことば
 B	la:dictionarium	中世ラテン語	dictiōnārium	ことばを集めたもの
 B	la:dictum	ラテン語	dictum	言われたこと
+B	la:dictus		dictus	言われた
 B	la:dies mali	中世ラテン語	diēs malī	不吉な日
+B	la:differentia		differentia	違い
 B	la:differre	ラテン語	differre	別々に運ぶ・異なる
 B	la:difficilis	ラテン語	difficilis	難しい
 B	la:digerere	ラテン語	dīgerere
-B	la:digit	ラテン語	digit
 B	la:digitus	ラテン語	digitus	指
 B	la:dignari	ラテン語	dignārī	ふさわしいとみなす
 B	la:dignus	ラテン語	dignus	値する
@@ -3668,6 +3791,9 @@ B	la:dilatus	ラテン語	dīlātus	先へ延ばされた
 B	la:diligere	ラテン語	dīligere	大切に選ぶ・愛する
 B	la:diluere	ラテン語	dīluere	洗い流す
 B	la:diluvium	ラテン語	dīluvium	洪水
+B	la:dimensio		dīmēnsiō	測ること
+B	la:dimetiri		dīmētīrī	測る
+B	la:directorium		dīrēctōrium	導くもの
 B	la:directus	ラテン語	dīrēctus	まっすぐな
 B	la:dirigere	ラテン語	dirigere	まっすぐにする
 B	la:dirus	ラテン語	dīrus	恐ろしい・不吉な
@@ -3683,15 +3809,20 @@ B	la:discutere	ラテン語	discutere	打ち砕く・ばらばらにする
 B	la:disjejunare	俗ラテン語	disjējūnāre	断食を解く
 B	la:disparatus	ラテン語	disparātus	分けられた
 B	la:dispensare	ラテン語	dispēnsāre	量り分ける
+B	la:dispertire		dispertīre	分ける
 B	la:displicare	ラテン語	displicāre	折りたたみを開く
 B	la:disponere	ラテン語	dispōnere	あちこちに置く・整える
 B	la:dispositio	ラテン語	dispositiō	配置
+B	la:dissertare		dissertāre	論じる
+B	la:dissertatio		dissertātiō	論じること
 B	la:dissidere	ラテン語	dissidēre	離れて座る・意見が合わない
 B	la:dissimulare	ラテン語	dissimulāre	本当の姿を隠す
 B	la:dissipare	ラテン語	dissipāre	まき散らす
 B	la:dissolvere	ラテン語	dissolvere	ばらばらにほどく
 B	la:distare	ラテン語	distare	離れている
+B	la:distinctus		distinctus	区別された
 B	la:distinguere	ラテン語	distinguere	印をつけて分ける
+B	la:distortus		distortus	ねじ曲げられた
 B	la:distrahere	ラテン語	distrahere	別々の方へ引き離す
 B	la:districtus	中世ラテン語	districtus	支配領域
 B	la:diurnalis	ラテン語	diurnalis	日々の
@@ -3701,6 +3832,7 @@ B	la:divertere	ラテン語	dīvertere	わきへ向きを変える
 B	la:divortium	ラテン語	divortium	分離
 B	la:divus	ラテン語	dīvus	神
 B	la:docilis	ラテン語	docilis	教えやすい
+B	la:documentum		documentum	教え・証拠
 B	la:dolere	ラテン語	dolere	苦しむ
 B	la:dominari	ラテン語	dominārī	支配する
 B	la:dominium	ラテン語	dominium	所有地
@@ -3708,6 +3840,7 @@ B	la:domitare	ラテン語	domitāre	飼いならす
 B	la:domus	ラテン語	domus	家
 B	la:dormire	ラテン語	dormire	眠る
 B	la:dorsum	ラテン語	dorsum	背
+B	la:draco		dracō
 B	la:dramaticus	後期ラテン語	drāmaticus
 B	la:dubitare	ラテン語	dubitāre	迷う・ためらう
 B	la:dubius	ラテン語	dubius	二つの間で迷う
@@ -3720,8 +3853,11 @@ B	la:ebur	ラテン語	ebur	象牙
 B	la:edere	ラテン語	edere	食べる
 B	la:edicere	ラテン語	ēdīcere	布告する
 B	la:edictum	ラテン語	ēdictum	公に言い渡されたこと
+B	la:editio		ēditiō	出すこと
+B	la:editor		ēditor	出す人
 B	la:educare	ラテン語	ēducāre	育て上げる
 B	la:effari	ラテン語	effari	口に出す
+B	la:effectus		effectus	成しとげられたもの
 B	la:efficere	ラテン語	efficere	成し遂げる
 B	la:effigies	ラテン語	effigiēs	似姿
 B	la:effingere	ラテン語	effingere	かたどる
@@ -3729,17 +3865,20 @@ B	la:effrons	後期ラテン語	effrōns	額を突き出した
 B	la:effundere	ラテン語	effundere	注ぎ出す
 B	la:ego	ラテン語	ego	私
 B	la:eicere	ラテン語	ēicere	外へ投げ出す
+B	la:elector		ēlector	選ぶ人
 B	la:elegans	ラテン語	elegans	選び抜かれた
 B	la:elementum	ラテン語	elementum	基本要素
-B	la:elevator	ラテン語	elevator
+B	la:elevare		ēlevāre	持ち上げる
 B	la:eligere	ラテン語	eligere	選び出す
 B	la:eloqui	ラテン語	ēloquī	はっきり話す
 B	la:emaciare	ラテン語	ēmaciāre	やせさせる
 B	la:emancipare	ラテン語	ēmancipāre	（父の支配から）手放す
 B	la:emendare	ラテン語	emendare	誤りを正す
+B	la:eminere		ēminēre	突き出る
 B	la:emovere	ラテン語	ēmovēre	外へ動かす・かき立てる
 B	la:enumerare	ラテン語	ēnumerāre	数え上げる
 B	la:enumeratio	ラテン語	ēnumerātiō	数え上げること
+B	la:ergo		ergō	それゆえに
 B	la:eruditus	ラテン語	ērudītus	教え込まれた
 B	la:esse	ラテン語	esse	ある
 B	la:essentia	ラテン語	essentia	本質
@@ -3750,10 +3889,13 @@ B	la:evidens	ラテン語	ēvidēns	はっきり見える
 B	la:evincere	ラテン語	ēvincere	打ち負かす・証明する
 B	la:evit-able	ラテン語	evit-able
 B	la:evocare	ラテン語	ēvocāre	呼び出す
+B	la:evolutio		ēvolūtiō	巻物を広げること
+B	la:evolvere		ēvolvere	転がし出す
 B	la:exactus	ラテン語	exāctus	きちんと量られた
 B	la:examen	ラテン語	examen	てんびん・検査
 B	la:excedere	ラテン語	excēdere	越える
 B	la:excellere	ラテン語	excellere	抜きん出る
+B	la:exceptio		exceptiō	取り除くこと
 B	la:excerpere	ラテン語	excerpere	抜き取る
 B	la:excessus	ラテン語	excessus	限度を越えること
 B	la:excipere	ラテン語	excipere	取り出す・除く
@@ -3770,8 +3912,11 @@ B	la:exorare	ラテン語	exorare	嘆願に応じる
 B	la:expedire	ラテン語	expedīre	（足かせから）足を解き放つ
 B	la:expendere	ラテン語	expendere	量って払い出す
 B	la:expensa	後期ラテン語	expēnsa	支払われた（お金）
+B	la:experimentum		experīmentum	試すこと
 B	la:experiri	ラテン語	experiri	試す
 B	la:expiare	ラテン語	expiāre	罪を清める
+B	la:explanare		explānāre	平らにする
+B	la:explicare		explicāre	広げる
 B	la:explicitum	ラテン語	explicitum	広げられたもの
 B	la:explodere	ラテン語	explōdere	（役者を）手をたたいて追い出す
 B	la:exponere	ラテン語	expōnere	外に出して見せる
@@ -3781,11 +3926,14 @@ B	la:exsecrari	ラテン語	exsecrārī	のろう
 B	la:exsequi	ラテン語	exsequī	最後までやり抜く
 B	la:exserere	ラテン語	exserere	突き出す
 B	la:exspectare	ラテン語	exspectāre	待ち受ける
+B	la:exspirare		exspīrāre	息を吐き出す
 B	la:exsultare	ラテン語	exsultāre	跳び上がる
 B	la:extendere	ラテン語	extendere	外へ伸ばす
+B	la:exter		exter	外側の
 B	la:exterior	ラテン語	exterior	より外側の
 B	la:exterminare	ラテン語	extermināre	境界の外へ追い出す
 B	la:externus	ラテン語	externus	外の
+B	la:extra ordinem		extrā ōrdinem	決まりの外に
 B	la:extrahere	ラテン語	extrahere	引き出す
 B	la:extraneus	ラテン語	extraneus	外の
 B	la:extremus	ラテン語	extrēmus	いちばん外側の
@@ -3807,7 +3955,9 @@ B	la:fames	ラテン語	famēs	飢え
 B	la:familia	ラテン語	familia	家族
 B	la:fanaticus	ラテン語	fānāticus	神殿に仕える・神がかりの
 B	la:fanum	ラテン語	fānum	神殿
+B	la:farcire		farcīre	詰める
 B	la:fas	ラテン語	fās	神が許すこと
+B	la:fasces		fascēs	束ねた棒
 B	la:fascinare	ラテン語	fascināre	魔法をかける
 B	la:fastidium	ラテン語	fastīdium	嫌悪・うんざりすること
 B	la:fateri	ラテン語	fatērī	認める
@@ -3839,6 +3989,7 @@ B	la:filius	ラテン語	fīlius	息子
 B	la:filtrare	中世ラテン語	filtrāre	こす
 B	la:filtrum	中世ラテン語	filtrum	こすためのフェルト
 B	la:filum	ラテン語	fīlum	糸
+B	la:fimbria		fimbria	ふさ
 B	la:findere	ラテン語	findere	裂く
 B	la:fingere	ラテン語	fingere	形作る
 B	la:finire	ラテン語	finire	仕上げる
@@ -3861,6 +4012,7 @@ B	la:fodere	ラテン語	fodere	掘る
 B	la:foedus	ラテン語	foedus	同盟・条約
 B	la:fomentum	ラテン語	fōmentum	温湿布
 B	la:fons	ラテン語	fons	泉
+B	la:foras		forās	戸の外へ
 B	la:forestis	中世ラテン語	forestis	（囲いの）外の森
 B	la:foris	中世ラテン語	forīs	外で
 B	la:formare	ラテン語	formare	形作る
@@ -3869,6 +4021,7 @@ B	la:formula	ラテン語	formula	規定
 B	la:fornax	ラテン語	fornāx	かまど・窯
 B	la:fors	ラテン語	fors	偶然・運
 B	la:fortuna	ラテン語	fortuna	運
+B	la:forum		forum	広場・市場
 B	la:fossilis	ラテン語	fossilis	掘り出された
 B	la:fovere	ラテン語	fovēre	温める
 B	la:fractio	ラテン語	frāctiō	壊すこと
@@ -3878,6 +4031,7 @@ B	la:fraus	ラテン語	fraus	欺き
 B	la:frenum	ラテン語	frēnum	手綱
 B	la:frequens	ラテン語	frequēns	混み合った・たびたびの
 B	la:fricare	ラテン語	fricāre	こする
+B	la:frigere		frīgere	あぶる
 B	la:frigidus	ラテン語	frīgidus	冷たい
 B	la:frigus	ラテン語	frīgus	寒さ
 B	la:frivolus	ラテン語	frīvolus	価値のない・つまらない
@@ -3890,6 +4044,9 @@ B	la:fugere	ラテン語	fugere	逃げる
 B	la:fulmen	ラテン語	fulmen	雷
 B	la:fulminare	ラテン語	fulmināre	雷を落とす
 B	la:fumare	ラテン語	fumare	煙を出す
+B	la:fumus		fūmus	煙
+B	la:functio		fūnctiō	行うこと
+B	la:fundamentum		fundāmentum	土台
 B	la:fundare	ラテン語	fundāre	基礎を置く
 B	la:fundatio	ラテン語	fundātiō	土台を据えること
 B	la:fungi	ラテン語	fungi	果たす
@@ -3921,6 +4078,7 @@ B	la:glandula	ラテン語	glandula
 B	la:glans	ラテン語	glāns	どんぐり
 B	la:globus	ラテン語	globus
 B	la:gloria	ラテン語	glōria	名声・栄光
+B	la:gloriosus		glōriōsus	栄光に満ちた
 B	la:gluten	後期ラテン語	glūten	にかわ
 B	la:gluttire	ラテン語	gluttīre	飲み込む
 B	la:gnarus	ラテン語	gnarus	知っている
@@ -3932,11 +4090,13 @@ B	la:granum	ラテン語	granum	粒
 B	la:gratia	ラテン語	gratia	好意
 B	la:gratuitus	ラテン語	grātuītus	無料の・理由のない
 B	la:gratulari		grātulārī	喜びを表す
+B	la:gratus		grātus	ありがたい
 B	la:gravitas	ラテン語	gravitās	重さ
 B	la:gravitatio	近代ラテン語	gravitātiō	重さによって引かれること
 B	la:grossus	ラテン語	grossus
 B	la:gubernare	ラテン語	gubernāre	船のかじを取る
 B	la:gummi	ラテン語	gummi
+B	la:gunna		gunna	毛皮の衣
 B	la:gustus	ラテン語	gustus	味わうこと
 B	la:gutta	ラテン語	gutta	しずく
 B	la:habilis	ラテン語	habilis	扱いやすい・有能な
@@ -3947,12 +4107,17 @@ B	la:halare	ラテン語	halare	息をする
 B	la:harena		harēna	砂
 B	la:haurire	ラテン語	haurire	くみ出す
 B	la:herba	ラテン語	herba	草
+B	la:hilaris		hilaris	陽気な
 B	la:historia	ラテン語	historia	調べて知ったこと
 B	la:histrio	ラテン語	histriō	役者
 B	la:honestus	ラテン語	honestus	立派な
 B	la:honor	ラテン語	honor	名誉
+B	la:honorarius		honōrārius	名誉のための
 B	la:hora	ラテン語	hōra
+B	la:horrendus		horrendus	恐ろしい
 B	la:horrere	ラテン語	horrēre	毛が逆立つ
+B	la:horribilis		horribilis	恐ろしい
+B	la:horridus		horridus	毛が逆立った・恐ろしい
 B	la:horror	ラテン語	horror	身の毛がよだつこと
 B	la:hortari	ラテン語	hortārī	励ます
 B	la:hospitale	ラテン語	hospitale	客をもてなす所
@@ -4088,6 +4253,7 @@ B	la:judex	ラテン語	jūdex	裁く人
 B	la:judicium	ラテン語	judicium	判断
 B	la:jugum	ラテン語	jugum	くびき（牛の首にかける横木）
 B	la:junctura	ラテン語	junctūra	つなぎ目
+B	la:juniperus		jūniperus
 B	la:jurare	ラテン語	jurare
 B	la:justus	ラテン語	justus	正しい
 B	la:juvenis	ラテン語	juvenis	若い
@@ -4136,6 +4302,7 @@ B	la:licentia	ラテン語	licentia	自由・許し
 B	la:licitus	ラテン語	licitus	許された
 B	la:limen	ラテン語	limen	敷居
 B	la:limes	ラテン語	līmes	境界・あぜ道
+B	la:limitare		līmitāre	境を定める
 B	la:linea	ラテン語	līnea	亜麻糸・線
 B	la:linquere	ラテン語	linquere	残す
 B	la:linum	ラテン語	līnum	亜麻
@@ -4250,6 +4417,7 @@ B	la:modo	ラテン語	modo	たった今
 B	la:modulus	ラテン語	modulus	尺度
 B	la:molere	ラテン語	molere
 B	la:moles	ラテン語	moles	かたまり
+B	la:moliri		mōlīrī	建てる
 B	la:mollis	ラテン語	mollis	柔らかい
 B	la:momentum	ラテン語	mōmentum	動き・重み
 B	la:moneta	ラテン語	moneta	貨幣
@@ -4832,6 +5000,7 @@ B	la:servitium	ラテン語	servitium	仕えること
 B	la:servus	ラテン語	servus	奴隷
 B	la:severus	ラテン語	sevērus	厳格な・まじめな
 B	la:sex	ラテン語	sex
+B	la:sexus		sexus	性
 B	la:siccus	ラテン語	siccus	乾いた
 B	la:sidere	ラテン語	sīdere	座り込む
 B	la:sidus	ラテン語	sīdus	星
@@ -4884,6 +5053,7 @@ B	la:spectator	ラテン語	spectātor	見物する人
 B	la:spectrum	ラテン語	spectrum	像・見えるもの
 B	la:specula	ラテン語	specula	見張り台
 B	la:speculari	ラテン語	speculārī	見張る・観察する
+B	la:sperare		spērāre	望む
 B	la:spicere	ラテン語	spicere	見る
 B	la:spina	ラテン語	spīna	とげ・背骨
 B	la:spiralis	中世ラテン語	spīrālis
@@ -5183,6 +5353,7 @@ B	la:vitare	ラテン語	vītāre	避ける
 B	la:vitium	ラテン語	vitium	欠点・悪いくせ
 B	la:vitriolum	中世ラテン語	vitriolum	硫酸塩
 B	la:vitrum	中世ラテン語	vitrum	ガラス
+B	la:vitula		vītula
 B	la:vituperare	ラテン語	vituperāre	けなす
 B	la:vivax	ラテン語	vīvāx	生き生きした
 B	la:vivus	ラテン語	vivus	生きている
@@ -5219,6 +5390,7 @@ B	nl:doten	中世オランダ語	doten	ぼける
 B	nl:drillen	オランダ語	drillen	回して穴をあける
 B	nl:dune	中世オランダ語	dūne	砂丘
 B	nl:fluiten	オランダ語	fluiten	笛を吹く・からかう
+B	nl:genever		genever	セイヨウネズ
 B	nl:grof	中世オランダ語	grof	粗い
 B	nl:grommen	中世オランダ語	grommen	うなる
 B	nl:hijsen	中世オランダ語	hijsen	引き上げる
@@ -5316,6 +5488,7 @@ B	non:gervi	古ノルド語	gervi	身じたく・装備
 B	non:gestr	古ノルド語	gestr	客
 B	non:geta	古ノルド語	geta	得る
 B	non:gift	古ノルド語	gift	贈り物
+B	non:gunnhildr		Gunnhildr
 B	non:gustr	古ノルド語	gustr	突風
 B	non:happ	古ノルド語	happ	幸運・偶然
 B	non:hitta	古ノルド語	hitta	出くわす・当たる
@@ -5445,6 +5618,7 @@ B	w:assort		assort	分類する
 B	w:ast		-ast	〜する人
 B	w:ate		-ate	〜にする
 B	w:ator		-ator	〜する人
+B	w:atory		-atory
 B	w:audrey		Audrey
 B	w:augustus		Augustus
 B	w:avail		avail	役立つ
@@ -5514,38 +5688,36 @@ B	w:cumber		cumber	妨げる
 B	w:cy		-cy	〜な性質
 B	w:cyber		cyber-
 B	w:daddle		daddle	よちよち歩く
-B	w:daft		daft
 B	w:days		days	日々
 B	w:daze		daze	ぼうっとさせる
 B	w:decided		decided	決定した
+B	w:defender		defender	守るもの
+B	w:delimit		delimit	境界を決める
+B	w:derange		derange	狂わせる
+B	w:derogare	ラテン語	dērogāre	（法の効力を）減らす
 B	w:descript		descript	描写された
 B	w:destine		destine	運命づける
-B	w:dine		dine
 B	w:disburse		disburse	支出する
-B	w:disciplinary		disciplinary	学問分野の
+B	w:disclaim		disclaim	責任を否定する
 B	w:dishearten		dishearten	落胆させる
 B	w:dispensable		dispensable	なくて済む
 B	w:doer		doer	行う者
 B	w:doing		doing	行い
-B	w:dole		dole	悲しみ
-B	w:dominant		dominant	支配的な
 B	w:dorothy		Dorothy
+B	w:downward		downward
 B	w:droit		droit
-B	w:duly		duly	正当に
 B	w:dying		dying	死にゆく
 B	w:eating		eating	食べること
 B	w:eco		eco-
 B	w:ed	古英語	-ed	〜された・〜した
 B	w:edly		-edly	〜して（様子を表す）
 B	w:ee		-ee	〜される人
-B	w:electron		electron	電子
-B	w:elevator		elevator
+B	w:elector		elector	選挙人
 B	w:environ		environ	取り囲む
-B	w:environmental		environmental	環境の
 B	w:epicurus		Epicurus
-B	w:equate		equate	等しくする
 B	w:er	古英語	-er	〜する人・もの
 B	w:er-cmp		-er	より〜（比べる形）
+B	w:ern		-ern	〜の方の
 B	w:ery	中英語	-ery	〜の場所・〜の類
 B	w:escalade		escalade	はしごで城壁を登る
 B	w:ese		-ese	〜の・〜の人・〜語
@@ -5553,6 +5725,7 @@ B	w:ess		-ess	（女性の）〜
 B	w:et	古フランス語	-et	小さな〜
 B	w:expected		expected
 B	w:expend		expend	費やす
+B	w:exponent		exponent	指数
 B	w:ey		-ey
 B	w:faction		-faction	〜すること・〜したもの
 B	w:fanatic		fanatic	熱狂的な人
@@ -5564,20 +5737,24 @@ B	w:feudal		feudal	封建の
 B	w:fible-fable		fible-fable	たわごと
 B	w:filtrate		filtrate	濾過する
 B	w:finished		finished	完成した
+B	w:fizz		fizz	しゅわしゅわいう
 B	w:flate		-flate
-B	w:fleet		fleet	速く過ぎる
+B	w:fluff		fluff	綿毛・けば
 B	w:forbear		forbear	慎む
+B	w:forcible		forcible	力ずくの
 B	w:founder		founder	沈む
 B	w:franks		Franks	フランク人
 B	w:fray		fray	すり切れる
 B	w:frigg		Frigg
 B	w:fuddle		fuddle	酔わせる
+B	w:fuzz		fuzz	綿毛
 B	w:gardo		gardo	囲い
+B	w:genesis		genesis	起源
+B	w:gibber		gibber
 B	w:gloss		gloss	つや
 B	w:gnarl		gnarl	（木の）節
 B	w:gob		gob	ひと口
 B	w:going		going	性質
-B	w:goodbye		goodbye
 B	w:goryeo		Goryeo
 B	w:grand		grand-
 B	w:gravitation		gravitation	引力
@@ -5586,16 +5763,18 @@ B	w:gull		gull	だます
 B	w:gust		gust	味わい・好み
 B	w:habere		habēre	持つ
 B	w:hackney		hackney	（ロンドンの地名 Hackney にちなむ）貸し馬
+B	w:haggle		haggle	値切る
 B	w:hallo		hallo
 B	w:hamburg		Hamburg
+B	w:haze		haze	かすみ
+B	w:hearty		hearty	心からの
 B	w:heave		heave	持ち上げる
-B	w:heaven		heaven	天
 B	w:heo		hēo
-B	w:hey		hey
 B	w:hide		hide	（動物の）皮
 B	w:hind		hind	後ろ
 B	w:hither		hither	ここへ
 B	w:hood		hood	ずきん
+B	w:horda	ポーランド語	horda	遊牧民の群れ
 B	w:hurried		hurried	急いだ
 B	w:hydro		hydro-
 B	w:ian		-ian	〜の人
@@ -5694,8 +5873,10 @@ B	w:neuro		neuro-
 B	w:nineteen		nineteen
 B	w:non	フランス語	non	否定
 B	w:nut		nut	木の実
+B	w:ol		-ol
 B	w:olympia		Olympia
 B	w:ome		-ome	全体
+B	w:on		-on
 B	w:optimum		optimum	最もよい状態
 B	w:orthodox		orthodox	正統の
 B	w:pains		pains	苦労・骨折り
@@ -5732,6 +5913,7 @@ B	w:quake		quake	揺れ
 B	w:r.u.r.		R.U.R.
 B	w:raff		raff
 B	w:ravel		ravel	もつれさせる
+B	w:red		-red	〜の状態
 B	w:related		related	関連した
 B	w:relent		relent	（態度を）和らげる
 B	w:repay		repay	返済する
@@ -5773,6 +5955,7 @@ B	w:sparta		Sparta
 B	w:spectacle		spectacle	壮観
 B	w:spoke		spoke
 B	w:spoken		spoken	話された
+B	w:stairs		stairs	階段
 B	w:stander		stander	立つ人
 B	w:standing		standing	立っている
 B	w:stationer		stationer	定まった店を持つ書籍商
@@ -5796,17 +5979,20 @@ B	w:teller		teller	語り手
 B	w:th-ord		-th	〜番目の（序数）
 B	w:thai		Thai	タイ人
 B	w:tic	ギリシャ語	-tic	〜の・〜的な
+B	w:tical		-tical
 B	w:times		times	回
 B	w:tip		tip	（そっと）手渡す
 B	w:tiw		Tiw
 B	w:tornar		tornar	回る
 B	w:touched		touched	触れられた
+B	w:tussle		tussle	取っ組み合い
 B	w:ty-ten	古英語	-ty	十のまとまり
 B	w:ular		-ular	〜の・〜に関する
 B	w:undoubted		undoubted	疑いのない
 B	w:vamp		vamp	継ぎ足す
 B	w:vark		vark	豚
 B	w:veterinarian		veterinarian
+B	w:vluwe	フラマン語	vluwe	けば
 B	w:volley		volley	（ボールを）地面に落ちる前に打ち返すこと
 B	w:volta		Volta
 B	w:voltaic		voltaic	電気の
@@ -5841,6 +6027,7 @@ B	アラビア語:anbar		anbar	マッコウクジラからとれる香料
 B	アラビア語:at-tun	アラビア語	at-tūn
 B	アラビア語:awar	アラビア語	awār	損害
 B	アラビア語:az-zahr	アラビア語	az-zahr	さいころ
+B	アラビア語:gharbala		gharbala	ふるう
 B	アラビア語:jarrah	アラビア語	jarrah	土の水がめ
 B	アラビア語:laymun	アラビア語	laymun
 B	アラビア語:makhzan	アラビア語	makhzan	倉庫
@@ -5903,11 +6090,13 @@ B	ドイツ語:brink	ドイツ語	brink	縁
 B	ドイツ語:daler	ドイツ語	daler	銀貨
 B	ドイツ語:damp	ドイツ語	damp	蒸気・もや
 B	ドイツ語:fegen	ドイツ語	fegen	磨く・掃く
+B	ドイツ語:fussig		fussig	ふわふわの
 B	ドイツ語:gen	ドイツ語	Gen
 B	ドイツ語:glibberig	ドイツ語	glibberig	つるつるした
 B	ドイツ語:grabben	ドイツ語	grabben	つかむ
 B	ドイツ語:grime	ドイツ語	grime	すす・汚れ
 B	ドイツ語:halt	ドイツ語	Halt	停止
+B	ドイツ語:handbuch		Handbuch
 B	ドイツ語:harsch	ドイツ語	harsch	ざらざらした
 B	ドイツ語:hexe	ドイツ語	Hexe	魔女
 B	ドイツ語:hutte	ドイツ語	Hütte
@@ -5943,6 +6132,7 @@ B	ドイツ語:wabbeln	ドイツ語	wabbeln	ぐらぐら揺れる
 B	ドイツ語:wippen	ドイツ語	wippen	揺れ動く・振る
 B	ドイツ語:zink	ドイツ語	Zink	亜鉛
 B	ドイツ語:zinke	ドイツ語	Zinke	とがった先
+B	トルコ語:ordu		ordu	軍の陣営
 B	トルコ語:tulbend	トルコ語	tülbend	ターバン
 B	トルコ語:yogurt	トルコ語	yogurt	発酵させた乳
 B	ナワトル語:tomatl	ナワトル語	tomatl
@@ -5965,14 +6155,14 @@ B	中国語:doufu	中国語	doufu
 B	中国語:te	中国語	te
 B	広東語:taai fung	広東語	taai fung	大風
 B	広東語:typhon	ギリシャ語	Typhōn
-F	|-able	c:sf-able	b4168a56b8
+F	|-able	c:sf-able	bacafd80b9
 F	|-ably	c:sf-able	488037a3e8
 F	|-acy	w:cy	f2138a83d9
 F	|-age	w:age	65b7499db2
-F	|-al	c:sf-al	1e05f4613e
+F	|-al	c:sf-al	f92751fec3
 F	|-alism	c:sf-ism	6899535261
-F	|-ally	w:ally	59b7575805
-F	|-an	w:an	efdc817022
+F	|-ally	w:ally	1832d1489b
+F	|-an	w:an	14cc34f415
 F	|-ance	c:sf-ance	d5253e20bb
 F	|-ancy	c:sf-ance	6d339ebb26
 F	|-aneous	c:sf-ous	902f8a9691
@@ -5980,14 +6170,15 @@ F	|-ant	c:sf-ant	1145c84dff
 F	|-ar	w:ar	d42c5c2f21
 F	|-ard	w:ard	4e27ba1eba
 F	|-arian	w:arian	d8b4fa0539
-F	|-ary	c:sf-ary	bd131b04a2
+F	|-ary	c:sf-ary	4152d52946
 F	|-asm	w:asm	848a36ce9a
 F	|-ast	w:ast	d2aeea49ac
-F	|-ate	w:ate	c30935e64c
+F	|-ate	w:ate	8e381d73c2
 F	|-atic	c:sf-ic	125f45015d
-F	|-ation	c:sf-tion	d531081aee
-F	|-ative	c:sf-ive	9f88ce917e
+F	|-ation	c:sf-tion	a7e2a0886f
+F	|-ative	c:sf-ive	db6413b11b
 F	|-ator	w:ator	e7ffe6ead6
+F	|-atory	w:atory	5f0111f605
 F	|-cation	c:sf-tion	65eacfc735
 F	|-ce	c:sf-ance	b86a940172
 F	|-cide	c:cide	cc70ee1aff
@@ -5997,12 +6188,13 @@ F	|-dom	c:ge-dom	c12102baa5
 F	|-ed	w:ed	94ccf9d7fd
 F	|-edly	w:edly	d93f88f882
 F	|-ee	w:ee	a2f9e1dc66
-F	|-en	c:ge-en	253c5ead92
+F	|-en	c:ge-en	0a40ee834d
 F	|-ence	c:sf-ance	275202613b
 F	|-ency	c:sf-ance	0f0f927365
 F	|-ent	c:sf-ant	d167dff73c
 F	|-eous	c:sf-ous	cd6d194b6b
-F	|-er	w:er	1f7021b743
+F	|-er	w:er	2292cf5926
+F	|-ern	w:ern	a1abfff5fe
 F	|-ery	w:ery	3868e166d1
 F	|-ese	w:ese	93e7b8f167
 F	|-ess	w:ess	3e2b14f585
@@ -6011,15 +6203,15 @@ F	|-etic	c:sf-ic	857c1aaa17
 F	|-ey	w:ey	1962bd17c3
 F	|-faction	w:faction	78012fa7a5
 F	|-flate	w:flate	6fdfcbe8b9
-F	|-ful	c:ge-ful	7990637bbd
+F	|-ful	c:ge-ful	f6f10f9396
 F	|-hood	c:ge-hood	cbd50a0fd7
-F	|-ial	c:sf-al	caf9b8abfa
+F	|-ial	c:sf-al	c256d5b477
 F	|-ian	w:ian	5669d4e1ac
 F	|-iance	c:sf-ance	3a32b109ea
 F	|-iation	c:sf-tion	c303e20799
 F	|-ible	c:sf-able	6248a66c3c
-F	|-ic	c:sf-ic	1fe4ec82f9
-F	|-ical	c:sf-ic	55d7356eb0
+F	|-ic	c:sf-ic	4fcf4124a1
+F	|-ical	c:sf-ic	445f88b25f
 F	|-ice	w:ice	3eda8092b8
 F	|-icity	c:sf-ity	ef56463980
 F	|-ics	w:ics	0a297aff86
@@ -6029,17 +6221,17 @@ F	|-ific	w:ific	6b5ab8169e
 F	|-ification	w:ification	9a24f3008b
 F	|-ify	w:ify	2e0fd3fdbe
 F	|-ig	w:y	a369f3cb9e
-F	|-ine	w:ine	b5557195b4
-F	|-ing	w:ing	8ba229c1bf
+F	|-ine	w:ine	2397b4910e
+F	|-ing	w:ing	7fb0853894
 F	|-ingly	w:ingly	548701443b
-F	|-ion	c:sf-tion	e9e560a889
+F	|-ion	c:sf-tion	b21fb3ebb3
 F	|-ional	c:sf-al	88ceb1f8f3
 F	|-ior	w:ior	e92ad57f49
 F	|-ious	c:sf-ous	a7cbd195cc
 F	|-ise	w:ise	b0840e17db
 F	|-ish	w:ish	de1b022dd9
 F	|-ism	c:sf-ism	0f8dffac97
-F	|-ist	c:sf-ist	918b33c1c6
+F	|-ist	c:sf-ist	464027b58b
 F	|-ister	w:ister	aa6b2c47ef
 F	|-istic	w:istic	44ae982bbc
 F	|-ition	c:sf-tion	a8f7dfab29
@@ -6047,31 +6239,34 @@ F	|-itive	c:sf-ive	4bdd965c12
 F	|-itor	c:sf-or	ccaf3ab332
 F	|-itude	w:itude	daceb587d9
 F	|-iture	c:sf-ure	719b9eed1d
-F	|-ity	c:sf-ity	a9b5d74f1c
-F	|-ive	c:sf-ive	28e4397323
+F	|-ity	c:sf-ity	f605ab78b1
+F	|-ive	c:sf-ive	6d64805384
 F	|-ivity	c:sf-ity	85103d629a
 F	|-ization	w:ization	9c51c59405
 F	|-ize	c:sf-ize	c5b25922e7
 F	|-le	w:le	5fd5f7ea65
-F	|-less	c:ge-less	adbc1162b0
+F	|-less	c:ge-less	890017df15
 F	|-let	w:let	82ff1b40b8
 F	|-like	w:like	b49bdeb28e
 F	|-ling	w:ling	3859b452f2
 F	|-logy	c:log	5a5a405c73
-F	|-ly	w:ly	08941bd3a6
+F	|-ly	w:ly	0611bc3514
 F	|-ment	c:sf-ment	9f52983738
 F	|-mote	w:mote	7e851fcc99
-F	|-ness	c:ge-ness	c5b568efd2
+F	|-ness	c:ge-ness	8c635630b4
+F	|-ol	w:ol	35b5fc3638
 F	|-ology	c:log	456462e5d7
 F	|-ome	w:ome	616aa5aabc
-F	|-or	c:sf-or	68dfc208d3
+F	|-on	w:on	0dd5186b01
+F	|-or	c:sf-or	4c18b7f62d
 F	|-ory	c:sf-ary	7505900b45
-F	|-ous	c:sf-ous	6ae7689972
+F	|-ous	c:sf-ous	48d82faa0b
 F	|-plane	w:plane	c2e00f982e
 F	|-ption	c:sf-tion	55d20c4f50
+F	|-red	w:red	698e9a29b8
 F	|-rence	c:sf-ance	0180daf0f2
 F	|-ry	w:ry	3e3cf91d7f
-F	|-s	w:s	89bf31087a
+F	|-s	w:s	e891b7e990
 F	|-ship	c:ge-ship	20351cc1e3
 F	|-sion	c:sf-tion	517f372a55
 F	|-sition	c:sf-tion	4b93d5be68
@@ -6082,20 +6277,21 @@ F	|-t	-文字	14e817095d
 F	|-te	-文字	08e19ce81b
 F	|-teen	w:teen	ab83698b8a
 F	|-th	c:ge-th	e0c701f93a
-F	|-tic	w:tic	4896bc382d
+F	|-tic	w:tic	85c4dcf1a9
+F	|-tical	w:tical	304dde8be0
 F	|-tion	c:sf-tion	c6eb5be40b
 F	|-tive	c:sf-ive	c9f4add319
 F	|-ture	c:sf-ure	34b5975b58
-F	|-ty	c:sf-ity	87fab14562
-F	|-ual	c:sf-al	0371611545
+F	|-ty	c:sf-ity	6cc995b431
+F	|-ual	c:sf-al	243be8eada
 F	|-uction	c:sf-tion	57c73832a1
 F	|-ular	w:ular	08b6cd4589
 F	|-uous	c:sf-ous	7cab2b04a4
 F	|-ure	c:sf-ure	48f270120c
 F	|-ution	c:sf-tion	170c8a9cbc
 F	|-ward	c:ge-ward	0e927b659d
-F	|-wards	w:wards	266196f892
-F	|-y	w:y	10a267ea33
+F	|-wards	w:wards	56be2f0344
+F	|-y	w:y	0bda2b4a3d
 F	|-yer	w:yer	0ac2d0b554
 F	|a	w:a	d89c5918d7
 F	|a-	w:a	dde7a0ec8a
@@ -6210,7 +6406,7 @@ F	|cohere	w:cohere	b47ac08b30
 F	|cokes	w:cokes	e80a3d32f4
 F	|colk	w:colk	23b32f4627
 F	|Colosseum	gr:kolossos	eb53642009
-F	|coming	w:coming	343f7a3bf7
+F	|coming	w:coming	2170329c01
 F	|commode	la:commodus	edf9d3c619
 F	|commun	w:commun	49f550a952
 F	|commune	fr:commune	96b62da2a8
@@ -6243,35 +6439,35 @@ F	|currere	-別の語の説明	098efd81b1
 F	|cyber-	w:cyber	cd15c285fa
 F	|d	-文字	a165167b8e
 F	|daddle	w:daddle	3ccccfc2c2
-F	|daft	w:daft	5a21fe16e5
 F	|days	w:days	0ec80dd34b
 F	|daze	w:daze	05f4d8869b
 F	|de	c:pf-de	7d124dd2cf
-F	|de-	c:pf-de	2b6f80c103
+F	|de-	c:pf-de	babd92f8ac
 F	|decided	w:decided	cfb13557e6
+F	|defender	w:defender	be8381484f
+F	|delimit	w:delimit	0d6c43ff58
+F	|derange	w:derange	b3e2d6ef4b
+F	|dērogāre	w:derogare	47bf1c534a
 F	|descript	w:descript	b185a657b2
 F	|destine	w:destine	4b1d771c6b
 F	|diamond	gr:adamas	83dd0f29c2
-F	|dine	w:dine	85caa3b8d1
 F	|dint	en:dent	14f8c369f2
 F	|diploma	gr:diploma	9cab327564
 F	|dis	c:pf-dis	f30e058598
-F	|dis-	c:pf-dis	8e9c0cdeb3
+F	|dis-	c:pf-dis	71080c3e40
 F	|disburse	w:disburse	631167b1fd
-F	|disc	la:discus	528eb10166
-F	|disciplinary	w:disciplinary	76a59f9fc9
+F	|disclaim	w:disclaim	bc2ab82e52
+F	|discotheque	fr:discotheque	cd66038a3a
 F	|dishearten	w:dishearten	aa7fa3f5e0
 F	|dispensable	w:dispensable	0a0aba6c70
 F	|doer	w:doer	79213e3bb5
 F	|doing	w:doing	ec677e316a
-F	|dole	w:dole	a573348107
-F	|dominant	w:dominant	604fd33095
 F	|dormitory	la:dormire	dde48ba6b3
 F	|Dorothy	w:dorothy	06d872e49a
 F	|dower	fr:endouer	39395ded1b
+F	|downward	w:downward	806bd78e39
 F	|droit	w:droit	9e0f7f13df
 F	|dūcere	c:duct	ef85690a0b
-F	|duly	w:duly	4e9f796ed5
 F	|duo	la:duo	ba3939b573
 F	|dying	w:dying	1e0c409945
 F	|e	-文字	c5487ef721
@@ -6279,16 +6475,13 @@ F	|eating	w:eating	436607b019
 F	|eco-	w:eco	6c015599a1
 F	|edifice	c:fact	edfab34bbd
 F	|ēdūcere	c:duct	39fa3a8dda
-F	|electron	w:electron	54e52699f7
-F	|elevator	w:elevator	802d2a460b
+F	|elector	w:elector	00f77bd6c7
 F	|em	c:pf-in-into	9429492311
 F	|em-	c:pf-in-into	2a08b65332
 F	|en	c:pf-in-into	5919d48332
 F	|en-	c:pf-in-into	48221b4dd9
 F	|environ	w:environ	0af7b9f7bc
-F	|environmental	w:environmental	7f76141fb6
 F	|Epicurus	w:epicurus	f0a5aa7f07
-F	|equate	w:equate	4377d83644
 F	|escalade	w:escalade	63a70468ab
 F	|escalator	w:escalade	03d6776f28
 F	|Europe	gr:europe	7b0a02768d
@@ -6296,6 +6489,7 @@ F	|ex	c:pf-ex	ab3756a154
 F	|ex-	c:pf-ex	601a8c5437
 F	|expected	w:expected	c51ad38b20
 F	|expend	w:expend	5d1f0a1f85
+F	|exponent	w:exponent	4b143d1c36
 F	|f	-文字	0c4de023c7
 F	|fabulous	la:fabula	5ae5ae5b42
 F	|facilis	la:facilis	9cd6dcb8dd
@@ -6309,16 +6503,17 @@ F	|feudal	w:feudal	4b01a160ba
 F	|fible-fable	w:fible-fable	2df3f5ad75
 F	|filtrate	w:filtrate	bc6dde9975
 F	|finished	w:finished	1c4874ca1e
-F	|fleet	w:fleet	d63d0fa983
+F	|fizz	w:fizz	15377d3b2a
 F	|flounder	-別の語の説明	cb00e4ea19
+F	|fluff	w:fluff	80def6dcc4
 F	|flux	c:flu	938d1c33e9
 F	|fn	-文字	dba40aeca9
 F	|focus	la:focus	cf2c4fa134
 F	|folio	fr:feuille	f66b4b44e2
-F	|font	la:fons	ce923cc484
 F	|for-	c:ge-for	01e08faa10
 F	|forbear	w:forbear	8d438e7c31
-F	|fore	c:ge-fore	3ef5bbc691
+F	|forcible	w:forcible	634c410250
+F	|fore	c:ge-fore	c4d6b6afea
 F	|fore-	c:ge-fore	baaa0c2715
 F	|founder	w:founder	7dc940fc38
 F	|fourty	-別の語の説明	342b8ac9da
@@ -6330,20 +6525,20 @@ F	|fright	en:fryhto	6da5d82600
 F	|fuddle	w:fuddle	c953732c6b
 F	|fugitive	la:fugere	cb9825e028
 F	|ful	c:ge-ful	e95a6125b9
+F	|fuzz	w:fuzz	db7165773a
 F	|gardo	w:gardo	87f00e2f90
 F	|ge-	w:a-ge	259c470f42
 F	|gel	la:gelare	990698c22c
+F	|genesis	w:genesis	ba1208fe72
 F	|geo-	c:geo	fa2754e7bb
 F	|gh	-文字	40b080deb0
+F	|gibber	w:gibber	023e8355c8
 F	|gleam	en:glimsen	f4692fa3a2
 F	|gloss	w:gloss	de68e65531
 F	|gluten	la:gluten	d796043462
 F	|gnarl	w:gnarl	34e777e8ac
 F	|gob	w:gob	80ed12f705
-F	|god	en:god	c3d17f4b67
-F	|God	en:god	7c5e24dc2e
 F	|going	w:going	d90ce36684
-F	|goodbye	w:goodbye	902e546cae
 F	|Goryeo	w:goryeo	2f343c602b
 F	|gradī	c:grad	befb7fddb7
 F	|gram	c:graph	5920163647
@@ -6358,19 +6553,21 @@ F	|h	-文字	b0ee99cb4e
 F	|habēre	w:habere	ce28f342f1
 F	|hackney	w:hackney	62a420bfc9
 F	|Hackney	w:hackney	1d59155459
+F	|haggle	w:haggle	6082a0ded3
 F	|hallo	w:hallo	2ac7285f39
 F	|Hamburg	w:hamburg	6ae8e7ea13
 F	|hamper	-別の語の説明	2966a2bd0d
 F	|hap	non:happ	1afc7c9d6f
 F	|haps	non:happ	cbe2faae95
+F	|haze	w:haze	bb7d0bf48e
+F	|hearty	w:hearty	0c5b42519b
 F	|heave	w:heave	d48887a3c2
-F	|heaven	w:heaven	a37b86b589
 F	|hēo	w:heo	fcf1497420
-F	|hey	w:hey	60e6eabb52
 F	|hide	w:hide	c41652e335
 F	|hind	w:hind	5a794cf786
 F	|hither	w:hither	6ad06c085e
 F	|hood	w:hood	a19f7005b0
+F	|horda	w:horda	65fb5538d1
 F	|hurried	w:hurried	bcdefcd852
 F	|hydro-	w:hydro	1da270e408
 F	|i	-文字	ea70cbc408
@@ -6650,6 +6847,7 @@ F	|spoke	w:spoke	033135e458
 F	|spoken	w:spoken	4d6899c39c
 F	|sponsor	c:spond	cae3116815
 F	|spore	gr:sporas	36846a80f3
+F	|stairs	w:stairs	5a9def9c61
 F	|stammer	en:stumblen	1bb489bbbf
 F	|stander	w:stander	b671654d89
 F	|standing	w:standing	3094c7c233
@@ -6703,6 +6901,7 @@ F	|tread	ドイツ語:trade	3450a56753
 F	|tribute	c:trib	b2963acd26
 F	|troupe	fr:troupe	1411a7e2d5
 F	|turbo	la:turba	e34202925f
+F	|tussle	w:tussle	a5a434aa5f
 F	|twi-	c:ge-two	47b36d45f8
 F	|un	c:ge-un	e7693f1f01
 F	|un-	c:ge-un	21a01afb71
@@ -6724,6 +6923,7 @@ F	|victor	la:victor	3a7bd76a65
 F	|vigil	la:vigilare	23435c2786
 F	|vigor	la:vigere	f8f5634ad0
 F	|vis	c:vis	b0faac8086
+F	|vluwe	w:vluwe	8f7d11285b
 F	|vocāre	c:voc	e777c76f9e
 F	|volley	w:volley	8d20814bd2
 F	|Volta	w:volta	891556357d
@@ -6771,6 +6971,7 @@ F	アラビア語|anbar	アラビア語:anbar	bd62147476
 F	アラビア語|at-tūn	アラビア語:at-tun	1026032597
 F	アラビア語|awār	アラビア語:awar	33de5f1e4e
 F	アラビア語|az-zahr	アラビア語:az-zahr	f666df8a08
+F	アラビア語|gharbala	アラビア語:gharbala	677d0cf1c7
 F	アラビア語|jarrah	アラビア語:jarrah	7faa161daf
 F	アラビア語|laymun	アラビア語:laymun	ecc8621af8
 F	アラビア語|makhzan	アラビア語:makhzan	a4098680a8
@@ -6793,6 +6994,7 @@ F	イタリア語|all’erta	it:all’erta	398f974b4d
 F	イタリア語|appartare	it:appartare	f0f8c31948
 F	イタリア語|arcata	it:arcata	cd0b9668c2
 F	イタリア語|artigiano	it:artigiano	9ddd2f08f3
+F	イタリア語|astro	it:astro	e3fdc977ab
 F	イタリア語|attaccare	it:attaccare	44a9213a97
 F	イタリア語|balletto	it:balletto	dcb465f0e1
 F	イタリア語|ballo	it:ballo	3a7792d4a8
@@ -6825,15 +7027,22 @@ F	イタリア語|cittadella	it:cittadella	f880c2d10c
 F	イタリア語|concerto	it:concerto	bbc8a468a8
 F	イタリア語|correre	it:correre	9d0291069f
 F	イタリア語|costume	it:costume	be0a2b7967
+F	イタリア語|dis-	it:dis	8faae26fd9
+F	イタリア語|disastro	it:disastro	917b64f39c
 F	イタリア語|dispacciare	it:dispacciare	ae21069405
+F	イタリア語|ditto	it:ditto	ec7cf5142e
 F	イタリア語|duomo	it:duomo	edaef38131
+F	イタリア語|fascista	it:fascista	fabd6a4349
 F	イタリア語|favorito	it:favorito	aa5a287992
 F	イタリア語|finale	it:finale	9ddf305eb9
 F	イタリア語|firma	it:firma	5507634f97
 F	イタリア語|forte	it:forte	8360d6b004
 F	イタリア語|galleria	it:galleria	454d820a22
+F	イタリア語|garbellare	it:garbellare	d377f090d6
 F	イタリア語|giuncata	it:giuncata	4f2f765a09
 F	イタリア語|giunco	it:giunco	dcb74e92d0
+F	イタリア語|graffiti	it:graffiti	5370c9055e
+F	イタリア語|graffito	it:graffiti	c078cea03f
 F	イタリア語|grande	it:grande	11ef12e506
 F	イタリア語|grandioso	it:grandioso	56051b6788
 F	イタリア語|grotta	it:grotta	93879426f1
@@ -6892,6 +7101,7 @@ F	オランダ語|braeke	nl:braeke	e9a06b6fcb
 F	オランダ語|brak	nl:brak	84fddeb172
 F	オランダ語|drillen	nl:drillen	545b5c1632
 F	オランダ語|fluiten	nl:fluiten	c37c780ee0
+F	オランダ語|genever	nl:genever	8c893c3a3a
 F	オランダ語|jacht	nl:jacht	630dab0599
 F	オランダ語|jachtschip	nl:jachtschip	e7ac9a11e2
 F	オランダ語|koekje	nl:koekje	c4a80c6e28
@@ -6921,7 +7131,7 @@ F	オランダ語|wagen	nl:wagen	8578f58d73
 F	ギリシャ語|-al	c:sf-al	4a5fc6dc28
 F	ギリシャ語|-an	w:an	dd6e5a9f20
 F	ギリシャ語|-gen	gr:genos	74eaf259e0
-F	ギリシャ語|-genēs	gr:genos	50c1c1e86e
+F	ギリシャ語|-genēs	gr:genos	969abe3262
 F	ギリシャ語|-genic	gr:genos	d52a38f6a8
 F	ギリシャ語|-graphic	c:graph	251d8ca270
 F	ギリシャ語|-ic	c:sf-ic	8f3740b0e2
@@ -6930,7 +7140,7 @@ F	ギリシャ語|-ism	c:sf-ism	2bb0e01ab3
 F	ギリシャ語|-ist	c:sf-ist	cc3617da92
 F	ギリシャ語|-ity	c:sf-ity	fb4873caa8
 F	ギリシャ語|-ize	c:sf-ize	a44b9f4e51
-F	ギリシャ語|-logia	c:log	27abb421dd
+F	ギリシャ語|-logia	c:log	34fa0db8be
 F	ギリシャ語|-logy	c:log	77d82694b8
 F	ギリシャ語|-oid	gr:oid	376a167808
 F	ギリシャ語|-tic	w:tic	cc2260440c
@@ -7008,7 +7218,7 @@ F	ギリシャ語|aster	c:astro	ddb9e1dce0
 F	ギリシャ語|astēr	c:astro	7e6800bbcf
 F	ギリシャ語|asteriskos	gr:asteriskos	57f7f79eeb
 F	ギリシャ語|astro-	c:astro	3ad83bf95e
-F	ギリシャ語|astron	c:astro	05960a12fc
+F	ギリシャ語|astron	c:astro	fd30778133
 F	ギリシャ語|atheos	gr:atheos	1b7e1f416c
 F	ギリシャ語|athlētēs	gr:athlon	973184a1c1
 F	ギリシャ語|athlon	gr:athlon	0f268b9641
@@ -7055,14 +7265,18 @@ F	ギリシャ語|deiknynai	gr:deiknynai	1e758b1b80
 F	ギリシャ語|deka	gr:deka	5f9eba16a0
 F	ギリシャ語|dēlētērios	gr:deleterios	d54eda6bfd
 F	ギリシャ語|delphis	gr:delphis	701441b0a2
+F	ギリシャ語|delta	gr:delta	ba054f034e
 F	ギリシャ語|demos	c:dem	47ebce5e87
-F	ギリシャ語|dēmos	c:dem	326a690575
+F	ギリシャ語|dēmos	c:dem	f806ad69f5
 F	ギリシャ語|despotēs	gr:despotes	4817055207
 F	ギリシャ語|di	gr:di	9539b8a0d1
 F	ギリシャ語|dia	c:pf-dia	7ee5271924
-F	ギリシャ語|dia-	c:pf-dia	8d0fb5b68a
+F	ギリシャ語|dia-	c:pf-dia	c087ed037f
 F	ギリシャ語|diabetes	gr:diabetes	859a57b1b2
 F	ギリシャ語|diabolos	gr:diabolos	1e2ed2fd7b
+F	ギリシャ語|diagnōsis	gr:diagnosis	f55ee24979
+F	ギリシャ語|diagōnios	gr:diagonios	bbc82c378e
+F	ギリシャ語|diagramma	gr:diagramma	63ef4cd78b
 F	ギリシャ語|diaita	gr:diaita	e9d3cecb95
 F	ギリシャ語|dialektos	gr:dialektos	ee199792e5
 F	ギリシャ語|diaspros	gr:diaspros	031dbbcfc4
@@ -7071,16 +7285,20 @@ F	ギリシャ語|didaktikos	gr:didaktikos	1f0e68a10e
 F	ギリシャ語|didonai	gr:didonai	b8bd9a58bf
 F	ギリシャ語|diplōma	gr:diploma	0618de07b6
 F	ギリシャ語|diploun	gr:diploma	2dc83a32c5
-F	ギリシャ語|dogma	gr:dogma	f243feacbd
+F	ギリシャ語|diskos	gr:diskos	cdd794cdac
+F	ギリシャ語|dogma	gr:dogma	cebb560cde
+F	ギリシャ語|dokein	gr:dokein	81cf8231dd
 F	ギリシャ語|dosis	gr:dosis	83a964923e
 F	ギリシャ語|doxa	gr:doxa	e7b1846399
+F	ギリシャ語|drakōn	gr:drakon	754d84697c
 F	ギリシャ語|drāma	gr:dran	8acae2156a
 F	ギリシャ語|drāmatikos	gr:dran	689d0a3e65
 F	ギリシャ語|drān	gr:dran	597883a945
 F	ギリシャ語|drastikos	gr:dran	757159349b
 F	ギリシャ語|dromos	gr:dromos	e70fac3d36
 F	ギリシャ語|dus-	gr:dus	e53caa2303
-F	ギリシャ語|dynamis	gr:dynamis	9dc52cd203
+F	ギリシャ語|dynamikos	gr:dynamikos	bb2dd0175d
+F	ギリシャ語|dynamis	gr:dynamis	0188fb3a83
 F	ギリシャ語|dynasteia	gr:dynasteia	29173f2c72
 F	ギリシャ語|ēchō	gr:echo	68aaefe3d4
 F	ギリシャ語|eidolon	gr:eidolon	d33878ee4e
@@ -7098,12 +7316,12 @@ F	ギリシャ語|ekstasis	gr:ekstasis	567535032a
 F	ギリシャ語|elastos	gr:elastos	a77aeb068a
 F	ギリシャ語|elegos	gr:elegos	be006205ad
 F	ギリシャ語|elektron	gr:elektron	308fc24485
-F	ギリシャ語|ēlektron	gr:elektron	dc76f7ea6e
+F	ギリシャ語|ēlektron	gr:elektron	cc4fad7854
 F	ギリシャ語|elephas	gr:elephas	31c6bc40cc
 F	ギリシャ語|empeiria	gr:empeiria	115ad956f5
-F	ギリシャ語|emphasis	gr:emphasis	a8d83c61b7
+F	ギリシャ語|emphasis	gr:emphasis	288b85a88d
 F	ギリシャ語|en	gr:en	4896b58ce1
-F	ギリシャ語|en-	gr:en	6ebbb95d55
+F	ギリシャ語|en-	gr:en	5bdbffde85
 F	ギリシャ語|energeia	gr:energeia	3c5470fe14
 F	ギリシャ語|enkauston	gr:enkauston	5925c9f7a3
 F	ギリシャ語|enkōmion	gr:enkomion	423efc04b3
@@ -7112,9 +7330,11 @@ F	ギリシャ語|enthousiasmos	gr:enthousiasmos	0058271c33
 F	ギリシャ語|epeisodion	gr:epeisodion	a75590bb52
 F	ギリシャ語|ephēmeros	gr:ephemeros	751ba50b36
 F	ギリシャ語|epi-	gr:epi	42e8eb9a98
+F	ギリシャ語|epikos	gr:epikos	46e1173c89
 F	ギリシャ語|episkopos	gr:episkopos	1d58f4e948
 F	ギリシャ語|epitomē	gr:epitome	78cdc594b2
 F	ギリシャ語|epochē	gr:epoche	d8bf140aa3
+F	ギリシャ語|epos	gr:epos	640becbe6a
 F	ギリシャ語|ergon	gr:ergon	cccef0c8f3
 F	ギリシャ語|eskharā	gr:eskhara	afc9e2bfa4
 F	ギリシャ語|esō	gr:esoterikos	b137bc2eb3
@@ -7122,29 +7342,36 @@ F	ギリシャ語|esōterikos	gr:esoterikos	6f821e45b5
 F	ギリシャ語|ethnos	gr:ethnos	22f696eaea
 F	ギリシャ語|ethos	c:eth	92848ee53a
 F	ギリシャ語|ēthos	c:eth	7b7f83fd2d
+F	ギリシャ語|etymologia	gr:etymologia	ab65941abf
+F	ギリシャ語|etymon	gr:etymon	8bcb603adf
 F	ギリシャ語|eu	gr:eu	7420431cb8
 F	ギリシャ語|eu-	gr:eu	7e8803af6b
+F	ギリシャ語|euangelion	gr:euangelion	19c8d19a69
 F	ギリシャ語|euphoros	gr:euphoros	cb0c8dbaf1
 F	ギリシャ語|Eurōpē	gr:europe	e0bc2e0d50
 F	ギリシャ語|ex	gr:ek	eef88d9818
 F	ギリシャ語|exo	gr:exo	6c9a5b8ea7
-F	ギリシャ語|gala	gr:gala	683d1d7e30
+F	ギリシャ語|gala	gr:gala	96faf05a0a
+F	ギリシャ語|galaxias	gr:galaxias	d89b6afabe
 F	ギリシャ語|ge	c:geo	d4c56bc12c
-F	ギリシャ語|gē	c:geo	c8661afac4
-F	ギリシャ語|genesis	gr:genos	30811fe5fa
-F	ギリシャ語|genos	gr:genos	e69510fb03
+F	ギリシャ語|gē	c:geo	0127b586dc
+F	ギリシャ語|genesis	gr:genos	17a1648f8f
+F	ギリシャ語|genos	gr:genos	39fdb67c64
 F	ギリシャ語|geo-	c:geo	0df0baa92d
 F	ギリシャ語|geōgraphiā	gr:geographia	bee321c3d8
 F	ギリシャ語|gigas	gr:gigas	bb0ba0d33c
 F	ギリシャ語|gigās	gr:gigas	e1197e627f
+F	ギリシャ語|gignōskein	gr:gignoskein	263d0f5250
 F	ギリシャ語|glossa	gr:glotta	3ad94d86d0
 F	ギリシャ語|glōtta	gr:glotta	eb590e8a98
 F	ギリシャ語|gnōsis	gr:gnosis	c4deab0088
+F	ギリシャ語|gōnia	gr:gonia	eecf1aa605
 F	ギリシャ語|Gorillai	gr:gorillai	ac9544ecac
-F	ギリシャ語|gramma	c:graph	95b4a3f942
-F	ギリシャ語|grammatikē	c:graph	8a7d1172ff
-F	ギリシャ語|graphein	c:graph	bead879208
+F	ギリシャ語|gramma	c:graph	4a2084f31f
+F	ギリシャ語|grammatikē	c:graph	663e94269d
+F	ギリシャ語|graphein	c:graph	ac6aff2eda
 F	ギリシャ語|graphia	c:graph	4059a12a41
+F	ギリシャ語|graphikos	gr:graphikos	639f5b0e8b
 F	ギリシャ語|graphy	c:graph	72c30dcbcc
 F	ギリシャ語|gymnasion	gr:gymnos	f13746403f
 F	ギリシャ語|gymnos	gr:gymnos	57a17e3584
@@ -7152,26 +7379,34 @@ F	ギリシャ語|hairesis	gr:hairesis	8fefc4dd75
 F	ギリシャ語|harmonia	gr:harmonia	f5d09f961d
 F	ギリシャ語|hēgemonia	gr:hegemonia	2fad3f1744
 F	ギリシャ語|hektikos	gr:hektikos	b93157d452
+F	ギリシャ語|helix	gr:helix	b41197a378
 F	ギリシャ語|hēmera	gr:hemera	1595d7d9da
 F	ギリシャ語|hemi	gr:hemi	c9bd90bafc
-F	ギリシャ語|hērōs	gr:heros	64924cd48e
+F	ギリシャ語|hērōs	gr:heros	3c0f2a89f8
+F	ギリシャ語|heteros	gr:heteros	51d8960bc0
+F	ギリシャ語|hex	gr:hex	54a2e34efe
 F	ギリシャ語|hieros	gr:hieros	21e822cae0
+F	ギリシャ語|hilaros	gr:hilaros	e2af282557
 F	ギリシャ語|histanai	gr:histanai	6276d24825
-F	ギリシャ語|historia	gr:historia	c30a21a876
+F	ギリシャ語|historia	gr:historia	f8317f6ffb
 F	ギリシャ語|hodos	c:hod	ffd3d1d7ac
 F	ギリシャ語|holism	gr:holos	0b23a7cc02
 F	ギリシャ語|holos	gr:holos	218faf5717
 F	ギリシャ語|homalos	gr:homalos	58b29f0b9d
+F	ギリシャ語|homos	gr:homos	ee8876c550
 F	ギリシャ語|hōra	gr:hora	43ddcb3694
-F	ギリシャ語|horizōn	gr:horizon	276fb5ad8c
+F	ギリシャ語|horizōn	gr:horizon	3011cbb741
 F	ギリシャ語|hormān	gr:hormon	087252cba1
 F	ギリシャ語|hormōn	gr:hormon	3064d69a45
 F	ギリシャ語|hybris	gr:hybris	9ff29e68cf
+F	ギリシャ語|hydōr	gr:hydor	a8faa8670e
 F	ギリシャ語|hygiēs	gr:hygies	fedb28e921
 F	ギリシャ語|hymnos	gr:hymnos	37432aec7a
-F	ギリシャ語|hypo	gr:hypo	009a58160f
+F	ギリシャ語|hyphen	gr:hyphen	8f02628259
+F	ギリシャ語|hypo	gr:hypo	5202745984
 F	ギリシャ語|hypokrisis	gr:hypokrites	d4a1b5d917
 F	ギリシャ語|hypokrites	gr:hypokrites	8827c82150
+F	ギリシャ語|hypokritēs	gr:hypokrites	d0647f79d6
 F	ギリシャ語|hystera	gr:hystera	11e080d1ef
 F	ギリシャ語|iatros	gr:iatros	a78e98543d
 F	ギリシャ語|idea	c:ide	cdae5ec3a3
@@ -7197,7 +7432,7 @@ F	ギリシャ語|katholikos	gr:katholikos	a6ffc825c8
 F	ギリシャ語|kauma	gr:kauma	81b866636c
 F	ギリシャ語|kaustikos	gr:kaustikos	081742b1e9
 F	ギリシャ語|kentron	gr:kentron	72f661dc7e
-F	ギリシャ語|khaos	gr:khaos	ea88f1a5b8
+F	ギリシャ語|khaos	gr:khaos	387a24a8de
 F	ギリシャ語|kharakter	gr:kharakter	c6d04d8641
 F	ギリシャ語|khartēs	gr:khartes	d923253e2e
 F	ギリシャ語|kheir	gr:kheir	8b4e74ecd7
@@ -7237,7 +7472,7 @@ F	ギリシャ語|korallion	gr:korallion	82358c26ee
 F	ギリシャ語|kosmos	gr:kosmos	05f7bd90a6
 F	ギリシャ語|kratēr	gr:krater	aba8e8b76a
 F	ギリシャ語|kratia	c:crat	1c1de2da80
-F	ギリシャ語|kratos	c:crat	42cc9934f4
+F	ギリシャ語|kratos	c:crat	1eb3ad71aa
 F	ギリシャ語|krinein	gr:krinein	647ff4866c
 F	ギリシャ語|krisis	c:cert	748ca8f6c9
 F	ギリシャ語|kriterion	c:cert	271a7e9006
@@ -7245,6 +7480,7 @@ F	ギリシャ語|kritikos	c:cert	bc8e920e56
 F	ギリシャ語|kryptein	gr:kryptos	12f36aa9fd
 F	ギリシャ語|kryptos	gr:kryptos	7e8ad12b47
 F	ギリシャ語|krystallos	gr:krystallos	6c3a435d9e
+F	ギリシャ語|kybernan	gr:kybernan	7cf21df727
 F	ギリシャ語|kybernān	gr:kybernan	26ae5e685e
 F	ギリシャ語|kybos	gr:kybos	f3ab069af9
 F	ギリシャ語|kyklos	gr:kyklos	972c0217e0
@@ -7308,11 +7544,12 @@ F	ギリシャ語|neophytos	gr:neophytos	26f98ad393
 F	ギリシャ語|neos	gr:neos	83285c6aa5
 F	ギリシャ語|neuron	gr:neuron	d190de21ca
 F	ギリシャ語|nomas	gr:nemein	311e4eebe5
-F	ギリシャ語|nomos	gr:nomos	57f8d133c5
+F	ギリシャ語|nomos	gr:nomos	d03877d63b
 F	ギリシャ語|nostos	gr:nostos	5764afc4b6
 F	ギリシャ語|oasis	gr:oasis	4261b96b0f
 F	ギリシャ語|ode	gr:ode	3606b1ae98
-F	ギリシャ語|oikos	gr:oikos	b834f50d7f
+F	ギリシャ語|oikonomia	gr:oikonomia	c0523445ac
+F	ギリシャ語|oikos	gr:oikos	ad8f4942aa
 F	ギリシャ語|Okeanos	gr:okeanos	d5885d268f
 F	ギリシャ語|onoma	gr:onoma	3dc19a7b87
 F	ギリシャ語|onyma	c:nom	537d600c2f
@@ -7349,7 +7586,7 @@ F	ギリシャ語|pepōn	gr:pepon	c4c7180089
 F	ギリシャ語|peri	gr:peri	b0f6997d70
 F	ギリシャ語|peri-	gr:peri	a24eca9a33
 F	ギリシャ語|petalon	gr:petalon	db725a178d
-F	ギリシャ語|phainein	gr:phainein	a58fadc2de
+F	ギリシャ語|phainein	gr:phainein	02110e22d5
 F	ギリシャ語|phanai	gr:phanai	084ceec063
 F	ギリシャ語|phantasia	gr:phantasia	d959bb0c3b
 F	ギリシャ語|phantasiā	gr:phantasia	fdd8651cac
@@ -7407,6 +7644,7 @@ F	ギリシャ語|protos	gr:protos	a21c6b3f59
 F	ギリシャ語|prōtos	gr:protos	dec987c360
 F	ギリシャ語|psyche	c:psych	532c7255bd
 F	ギリシャ語|psychē	c:psych	f28f9f4669
+F	ギリシャ語|pteron	gr:pteron	d61b1dc02d
 F	ギリシャ語|pyxis	gr:pyxis	e8028f02f0
 F	ギリシャ語|rhein	gr:rhein	8335fd0312
 F	ギリシャ語|rhetor	gr:rhetor	4ded732397
@@ -7469,6 +7707,7 @@ F	ギリシャ語|tele-	c:tele	dbe21cd5f8
 F	ギリシャ語|telōnion	gr:telonion	ac864a45eb
 F	ギリシャ語|temnein	gr:temnein	575da29a1a
 F	ギリシャ語|theasthai	gr:theasthai	0470112fa5
+F	ギリシャ語|thēkē	gr:theke	962a734835
 F	ギリシャ語|thema	gr:tithenai	077acb2a66
 F	ギリシャ語|theorein	gr:theorein	082f933b0a
 F	ギリシャ語|theorema	gr:theorein	c7faf55b3e
@@ -7549,11 +7788,13 @@ F	ドイツ語|brink	ドイツ語:brink	f6b8d139b2
 F	ドイツ語|daler	ドイツ語:daler	ebc3fe2374
 F	ドイツ語|damp	ドイツ語:damp	ae86a748e1
 F	ドイツ語|fegen	ドイツ語:fegen	9df184ab41
+F	ドイツ語|fussig	ドイツ語:fussig	595e462c7d
 F	ドイツ語|Gen	ドイツ語:gen	1ceaeaeca8
 F	ドイツ語|glibberig	ドイツ語:glibberig	f38d3ed3ef
 F	ドイツ語|grabben	ドイツ語:grabben	c87f53b9a1
 F	ドイツ語|grime	ドイツ語:grime	09a8836ae2
 F	ドイツ語|Halt	ドイツ語:halt	f7ffe26d88
+F	ドイツ語|Handbuch	ドイツ語:handbuch	ff8772336f
 F	ドイツ語|harsch	ドイツ語:harsch	a4abdff14b
 F	ドイツ語|Hexe	ドイツ語:hexe	2bd265cca7
 F	ドイツ語|Hütte	ドイツ語:hutte	9e1593aab4
@@ -7590,6 +7831,7 @@ F	ドイツ語|wabbeln	ドイツ語:wabbeln	d70abebcff
 F	ドイツ語|wippen	ドイツ語:wippen	727a013bb3
 F	ドイツ語|Zink	ドイツ語:zink	4b54e35c30
 F	ドイツ語|Zinke	ドイツ語:zinke	922e25534b
+F	トルコ語|ordu	トルコ語:ordu	52397f961a
 F	トルコ語|tülbend	トルコ語:tulbend	6b8d284d34
 F	トルコ語|yogurt	トルコ語:yogurt	377fa4151f
 F	ナワトル語|tomatl	ナワトル語:tomatl	64b28d350e
@@ -7667,6 +7909,7 @@ F	フランス語|choquer	fr:choquer	367af6fdb8
 F	フランス語|cigare	fr:cigare	a2c3d11fe0
 F	フランス語|cigarette	fr:cigarette	3afdd343ce
 F	フランス語|cinéma	fr:cinema	6336f07753
+F	フランス語|clamer	fr:clamer	3576e4fbac
 F	フランス語|clique	fr:clique	47757d0316
 F	フランス語|cocon	fr:cocon	4d13f2e986
 F	フランス語|com-	c:pf-com	5441996186
@@ -7683,18 +7926,23 @@ F	フランス語|coton	fr:coton	5cb83e5ac1
 F	フランス語|craie	fr:craie	e0fa8dd8ff
 F	フランス語|crier	fr:crier	2715f1e14a
 F	フランス語|cuisine	fr:cuisine	d821335c4a
-F	フランス語|dé-	c:pf-de	8321e102c5
+F	フランス語|dé-	c:pf-de	c997ee0488
 F	フランス語|débâcle	fr:debacle	026b2458e4
 F	フランス語|débris	fr:debris	5aa619d624
 F	フランス語|décrier	fr:decrier	346c3bc4e7
+F	フランス語|démolir	fr:demolir	9af7162997
+F	フランス語|département	fr:departement	9c51c9b6ad
 F	フランス語|deployer	fr:deployer	761d3f3a06
+F	フランス語|déranger	fr:deranger	5d4886b589
 F	フランス語|des	c:pf-dis	e1c9295bc8
-F	フランス語|des-	c:pf-dis	7eafe2f392
+F	フランス語|des-	c:pf-dis	448e38e65b
+F	フランス語|desclamer	fr:desclamer	ed592b84a9
 F	フランス語|desgoust	fr:desgoust	1a70ce4ba4
 F	フランス語|détacher	fr:detacher	1953d5ab52
 F	フランス語|détour	fr:detour	a085f3ea38
 F	フランス語|diplomate	fr:diplomate	72f88581d0
 F	フランス語|diplomatie	fr:diplomatie	23253449ca
+F	フランス語|discothèque	fr:discotheque	ea9b9acb28
 F	フランス語|dit	fr:dit	cf97322f23
 F	フランス語|drap	fr:drap	a3255a0bed
 F	フランス語|drôle	fr:drole	2bc985d92f
@@ -7703,7 +7951,8 @@ F	フランス語|ef-	c:pf-ex	86b72c94ff
 F	フランス語|effacer	fr:effacer	770514524c
 F	フランス語|égalité	fr:egalite	c8d3605608
 F	フランス語|elite	fr:elite	6c26b71999
-F	フランス語|émotion	fr:emotion	05393b464d
+F	フランス語|élite	fr:elite	9d348b3bf0
+F	フランス語|émotion	fr:emotion	553176730a
 F	フランス語|employer	fr:employer	557dfd0356
 F	フランス語|en-	c:pf-in-into	10a8ca1610
 F	フランス語|ennui	fr:ennui	0b848377e2
@@ -7721,9 +7970,12 @@ F	フランス語|eswarder	fr:eswarder	0096204436
 F	フランス語|étiquette	fr:etiquette	5daa3556e4
 F	フランス語|facade	fr:facade	d930027be7
 F	フランス語|faire	fr:faire	29be6fa6c2
+F	フランス語|farce	fr:farce	35ef51aec9
 F	フランス語|fee	fr:fee	8dcd68f5ea
 F	フランス語|filer	fr:filer	811c776ee9
 F	フランス語|finer	fr:finer	28284e101c
+F	フランス語|fondre	fr:fondre	d88b904ba6
+F	フランス語|fonte	fr:fonte	aec8624944
 F	フランス語|format	fr:format	1c17d07c04
 F	フランス語|forme	fr:forme	cce35d0c3e
 F	フランス語|gaffe	fr:gaffe	e210cc16bd
@@ -7732,16 +7984,21 @@ F	フランス語|gardin	fr:gardin	56032f93d9
 F	フランス語|garer	fr:garer	cda964b0e7
 F	フランス語|gauche	fr:gauche	24c18d3304
 F	フランス語|gauger	fr:gauger	50b4445ece
+F	フランス語|générique	fr:generique	56e66832f8
 F	フランス語|genre	fr:genre	5d7ce93f15
 F	フランス語|gentil	fr:gentil	23adc8a160
 F	フランス語|glace	fr:glace	62f7f8b169
+F	フランス語|gnome	fr:gnome	a67717deab
 F	フランス語|goust	fr:goust	89602b6b6d
 F	フランス語|grave	fr:grave	7b395f9998
 F	フランス語|gril	fr:gril	b08b650b6a
 F	フランス語|groupe	fr:groupe	9597c7b0bb
 F	フランス語|guerre	fr:werre	47856517c7
+F	フランス語|hacher	fr:hacher	77e6b198c7
 F	フランス語|harasser	fr:harasser	36da661351
+F	フランス語|hélicoptère	fr:helicoptere	218916889a
 F	フランス語|hutte	fr:hutte	6a0e2cca6f
+F	フランス語|hydrogène	fr:hydrogene	b0c2ac5af6
 F	フランス語|hygiène	fr:hygiene	3e1d68567a
 F	フランス語|idéologie	fr:ideologie	03282f9501
 F	フランス語|im-	c:pf-in-not	fda4b28523
@@ -7811,6 +8068,7 @@ F	フランス語|queue	fr:queue	b7a44166cd
 F	フランス語|race	fr:race	4c92ccb843
 F	フランス語|raconter	fr:raconter	a72aa55462
 F	フランス語|rai	fr:rai	bdbab533fa
+F	フランス語|rang	fr:rang	e97925306d
 F	フランス語|rapporter	fr:rapporter	ac9a7d2126
 F	フランス語|raquette	fr:raquette	fb6a532001
 F	フランス語|ravir	fr:ravir	79d4ed5465
@@ -7895,6 +8153,7 @@ F	ラテン語|-able	c:sf-able	3952aeb689
 F	ラテン語|-al	c:sf-al	6343dfc5c8
 F	ラテン語|-ator	c:sf-or	a4b2542d33
 F	ラテン語|-cellere	la:cellere	26f6376673
+F	ラテン語|-cīdium	la:cidium	a3796bcdfa
 F	ラテン語|-er	w:er	4265fffdbd
 F	ラテン語|-fendere	c:fend	faba2dc6e5
 F	ラテン語|-fy	w:ify	96e0fc99e9
@@ -7990,10 +8249,11 @@ F	ラテン語|advertere	la:advertere	a5df869ecf
 F	ラテン語|advocāre	la:advocare	2c2d5457ed
 F	ラテン語|aedēs	la:aedes	a632c8a579
 F	ラテン語|aedificāre	la:aedificare	59ab03480a
+F	ラテン語|aemulārī	la:aemulari	5c794b4991
 F	ラテン語|aemulus	la:aemulus	c906b83c8c
 F	ラテン語|aequalis	la:aequalis	585f7c4550
-F	ラテン語|aequāre	la:aequare	7608a76bdc
-F	ラテン語|aequus	c:equ	8cca56bea5
+F	ラテン語|aequāre	la:aequare	d57565d1e8
+F	ラテン語|aequus	c:equ	0e687d5e7c
 F	ラテン語|aerius	la:aerius	6bc8487aae
 F	ラテン語|aestimare	c:estim	6bf419d929
 F	ラテン語|aetās	la:aetas	fe38042631
@@ -8072,6 +8332,7 @@ F	ラテン語|Aprilis	la:aprilis	916f0ca094
 F	ラテン語|aptare	la:aptare	dadbbfc1fb
 F	ラテン語|aptus	c:apt	9461f69966
 F	ラテン語|aqua	c:aqua	aca08fa12b
+F	ラテン語|aquila	la:aquila	9c65361f5d
 F	ラテン語|arbiter	c:arbitr	33da2b2f64
 F	ラテン語|arca	la:arca	5341b9c478
 F	ラテン語|arcānus	la:arcanus	ccaeb8585f
@@ -8135,7 +8396,7 @@ F	ラテン語|avunculus	la:avunculus	415b783a15
 F	ラテン語|axis	la:axis	848e7681e2
 F	ラテン語|balteus	la:balteus	10d3e2b017
 F	ラテン語|barca	la:barca	cd46b60ff8
-F	ラテン語|battuere	c:bat	235ee68588
+F	ラテン語|battuere	c:bat	0f360c4c0f
 F	ラテン語|bellum	la:bellum	e8f7dca2a4
 F	ラテン語|bellus	la:bellus	a5243dced1
 F	ラテン語|bene	c:bene	2146783ff8
@@ -8167,7 +8428,7 @@ F	ラテン語|bulbus	la:bulbus	d5e590cd1c
 F	ラテン語|bulla	la:bulla	a3245fa00c
 F	ラテン語|bullīre	la:bullire	cf3f00bae6
 F	ラテン語|cadere	c:cid	ef0d1d4cd4
-F	ラテン語|caedere	c:cide	f08151ab19
+F	ラテン語|caedere	c:cide	6a48b8fb9d
 F	ラテン語|caelum	la:caelum	16ae9beb1e
 F	ラテン語|caerimonia	la:caerimonia	7579bcb6a0
 F	ラテン語|calamitās	la:calamitas	c0c72b1c9c
@@ -8277,6 +8538,7 @@ F	ラテン語|cīvis	c:civ	37ac5b6fbb
 F	ラテン語|cīvitās	la:civitas	3dada082de
 F	ラテン語|clam	la:clam	94b197ae8b
 F	ラテン語|clamare	c:claim	18502ecd53
+F	ラテン語|clāmāre	la:clamare	2fb423c9c5
 F	ラテン語|clarare	la:clarare	fd2776b8ef
 F	ラテン語|clāritās	la:claritas	ed5af8344b
 F	ラテン語|clarus	la:clarus	10806eec04
@@ -8420,7 +8682,7 @@ F	ラテン語|contestārī	la:contestari	eee1fd50dc
 F	ラテン語|continēns	la:continens	afb6a1e607
 F	ラテン語|continēre	la:continere	d0ef392210
 F	ラテン語|contingere	la:contingere	9fdb3c8576
-F	ラテン語|continuāre	la:continuare	de77b5db8a
+F	ラテン語|continuāre	la:continuare	626df378b8
 F	ラテン語|continuum	la:continuum	6a3acc5edd
 F	ラテン語|continuus	la:continuus	03040160ea
 F	ラテン語|contra	c:pf-contra	1b0ac89b69
@@ -8456,7 +8718,7 @@ F	ラテン語|corrumpere	la:corrumpere	9e829b0d52
 F	ラテン語|cortex	la:cortex	70f8ba846c
 F	ラテン語|costa	la:costa	a48a8553b3
 F	ラテン語|coxa	la:coxa	4ae91d6c29
-F	ラテン語|crassus	la:crassus	56b415e69e
+F	ラテン語|crassus	la:crassus	d80c4d9753
 F	ラテン語|crātīcula	la:craticula	44fd65b8f7
 F	ラテン語|crātis	la:cratis	ea785e8ad7
 F	ラテン語|creare	la:creare	c0a557cb46
@@ -8509,23 +8771,24 @@ F	ラテン語|damnare	la:damnare	46fb40b89c
 F	ラテン語|damnum	la:damnum	a3e1c0147f
 F	ラテン語|dare	la:dare	d8acfbb49e
 F	ラテン語|data	la:datum	ee53c3d7e4
-F	ラテン語|datum	la:datum	99a038fe28
+F	ラテン語|datum	la:datum	4530ec4220
 F	ラテン語|de	c:pf-de	28813c989e
 F	ラテン語|dē	c:pf-de	26c3ec9382
 F	ラテン語|dē intus	la:de intus	f3d8b75c0c
 F	ラテン語|de-	c:pf-de	11dff13c7a
-F	ラテン語|dē-	c:pf-de	600112e0e5
-F	ラテン語|dēbēre	la:debere	812db56617
+F	ラテン語|dē-	c:pf-de	ab8ed44e29
+F	ラテン語|dēbēre	la:debere	cf212ae2f0
 F	ラテン語|dēbilis	la:debilis	b445f22a20
 F	ラテン語|debitum	la:debitum	54bab3f00e
-F	ラテン語|decem	la:decem	61fe460ad0
+F	ラテン語|decem	la:decem	4362a7d29d
 F	ラテン語|December	la:december	bb7e1ba4f2
 F	ラテン語|decēns	la:decens	8a7b83d59c
 F	ラテン語|decēre	la:decere	cfe4b01dcf
 F	ラテン語|dēcernere	la:decernere	78ff9ec0e9
 F	ラテン語|dēcīdere	la:decidere	cbcd41f865
+F	ラテン語|decimālis	la:decimalis	17a64644a9
 F	ラテン語|decimāre	la:decimare	527736887a
-F	ラテン語|decimus	la:decimus	c0fe1a2d26
+F	ラテン語|decimus	la:decimus	98de2de9f6
 F	ラテン語|dēcipere	la:decipere	ce0117f14f
 F	ラテン語|dēcīsiō	la:decisio	a1517fd3f9
 F	ラテン語|decōrum	la:decorum	0c02b83a1d
@@ -8537,7 +8800,7 @@ F	ラテン語|decus	la:decus	347d554beb
 F	ラテン語|dēdicāre	la:dedicare	94e41bf628
 F	ラテン語|dēdūcere	la:deducere	2143cedf8f
 F	ラテン語|defatigare	la:defatigare	c9a72cb374
-F	ラテン語|dēfendere	la:defendere	39ed243c20
+F	ラテン語|dēfendere	la:defendere	4162b52c1f
 F	ラテン語|dēfēnsa	la:defensa	064ec4e608
 F	ラテン語|dēferre	la:deferre	d0592e31d2
 F	ラテン語|deficere	la:deficere	3f3dbc8ce6
@@ -8547,6 +8810,7 @@ F	ラテン語|dēfīnīre	la:definire	01a879967d
 F	ラテン語|dēfīnītus	la:definitus	ec06fe821c
 F	ラテン語|dēfunctus	la:defunctus	c476fc5d16
 F	ラテン語|dēicere	la:deicere	b38231ab88
+F	ラテン語|deitās	la:deitas	019b1c2aee
 F	ラテン語|dēlectāre	la:delectare	0f95312147
 F	ラテン語|dēlēgāre	la:delegare	838e3e634e
 F	ラテン語|delere	la:delere	0845dc90da
@@ -8554,8 +8818,11 @@ F	ラテン語|dēlēre	la:delere	6e71d3a5b8
 F	ラテン語|dēlētus	la:deletus	84309575fb
 F	ラテン語|dēlicātus	la:delicatus	5476a17253
 F	ラテン語|dēliciae	la:deliciae	4c6f2d8e85
+F	ラテン語|dēlīmitāre	la:delimitare	e5cd306f0b
+F	ラテン語|dēmentāre	la:dementare	a695b28077
 F	ラテン語|dēmōnstrāre	la:demonstrare	32428b3740
 F	ラテン語|dēmorārī	la:demorari	903483331a
+F	ラテン語|dēnōmināre	la:denominare	ecbe0cc844
 F	ラテン語|dens	la:dens	8cc3c7447f
 F	ラテン語|dēns	la:dens	25b45e6df4
 F	ラテン語|densus	la:densus	e45d99ea6e
@@ -8567,44 +8834,53 @@ F	ラテン語|dēpraedārī	la:depraedari	b88e4c6627
 F	ラテン語|dēprecārī	la:deprecari	4a8bc20905
 F	ラテン語|dēpressiō	la:depressio	85cee09007
 F	ラテン語|dēprimere	la:deprimere	dcc8f25f0f
+F	ラテン語|dēputāre	la:deputare	f5f6f6692c
 F	ラテン語|dērīdēre	la:deridere	fcdb9b7064
+F	ラテン語|dērīvāre	la:derivare	36cb2814d8
+F	ラテン語|dērogātōrius	la:derogatorius	8cfb2c9f24
 F	ラテン語|dēscendere	la:descendere	4b810789ed
-F	ラテン語|dēscrībere	la:describere	8fa0bf6d3f
+F	ラテン語|dēscrībere	la:describere	94e4db7e3f
+F	ラテン語|dēscrīptiō	la:descriptio	bce903a86c
 F	ラテン語|dēscrīptus	la:descriptus	28baaaa66a
 F	ラテン語|dēserere	la:deserere	3abb36ac01
-F	ラテン語|dēsīderāre	la:desiderare	761ba6bf85
+F	ラテン語|dēsīderāre	la:desiderare	ca5ce812ef
 F	ラテン語|dēsōlāre	la:desolare	d8c0d42ca8
 F	ラテン語|dēspectus	la:despectus	4212acd20c
+F	ラテン語|dēspērāre	la:desperare	cfe0cb1a40
 F	ラテン語|dēspicere	la:despicere	fd56826eef
 F	ラテン語|destinare	la:destinare	231d37c560
 F	ラテン語|dēstināre	la:destinare	738d7b7383
 F	ラテン語|dēstituere	la:destituere	47cbd26ac8
 F	ラテン語|dēstruere	la:destruere	9b6c570639
 F	ラテン語|dēsultor	la:desultor	e736e6ff00
+F	ラテン語|dētegere	la:detegere	2fb1b28a7b
 F	ラテン語|deterere	la:deterere	4ec683d3a4
 F	ラテン語|dētergēre	la:detergere	25a35c754e
 F	ラテン語|deterior	la:deterior	d45dd642ee
 F	ラテン語|dētermināre	la:determinare	b062ab0f10
 F	ラテン語|dētestārī	la:detestari	1cc32f666b
 F	ラテン語|dētinēre	la:detinere	0b72974e64
+F	ラテン語|dētrahere	la:detrahere	596daa16fb
 F	ラテン語|dētrīmentum	la:detrimentum	1cdbdcc975
+F	ラテン語|deus	la:deus	e2691f98ae
 F	ラテン語|dēvastāre	la:devastare	846d70ed53
 F	ラテン語|devovere	la:devovere	96cfd9d2a9
 F	ラテン語|dexter	la:dexter	926083e611
 F	ラテン語|di-	c:pf-dis	5472bfc387
-F	ラテン語|dī-	c:pf-dis	ea0d7d3801
+F	ラテン語|dī-	c:pf-dis	a98be9e1c6
 F	ラテン語|dicāre	la:dicare	dabe57f57a
 F	ラテン語|dicere	c:dict	ee5e601da4
-F	ラテン語|dīcere	c:dict	f3aeebb7aa
+F	ラテン語|dīcere	c:dict	471a799770
 F	ラテン語|dictāre	la:dictare	9885fa6ad4
 F	ラテン語|dictiō	la:dictio	471c122d91
 F	ラテン語|dictum	la:dictum	5d565e6e09
+F	ラテン語|dictus	la:dictus	eb73239a79
 F	ラテン語|dies	c:dies	2d3833ad7b
-F	ラテン語|differre	la:differre	4b5a69121b
+F	ラテン語|differentia	la:differentia	d3118de1af
+F	ラテン語|differre	la:differre	70f5d3d84d
 F	ラテン語|difficilis	la:difficilis	5f98e8a9d9
 F	ラテン語|dīgerere	la:digerere	780990d7eb
-F	ラテン語|digit	la:digit	919a0a91e2
-F	ラテン語|digitus	la:digitus	041081cc2c
+F	ラテン語|digitus	la:digitus	8e7afcd0e2
 F	ラテン語|dignārī	la:dignari	7ac924219a
 F	ラテン語|dignus	la:dignus	d3bed12895
 F	ラテン語|dīlapidāre	la:dilapidare	304fc665bb
@@ -8613,32 +8889,41 @@ F	ラテン語|diligere	la:diligere	36c95375c5
 F	ラテン語|dīligere	la:diligere	33079c07cb
 F	ラテン語|dīluere	la:diluere	61bc174f9e
 F	ラテン語|dīluvium	la:diluvium	31453fc284
-F	ラテン語|dīrēctus	la:directus	ab6f148d59
+F	ラテン語|dīmēnsiō	la:dimensio	4b8ccea839
+F	ラテン語|dīmētīrī	la:dimetiri	f9ca500254
+F	ラテン語|dīrēctōrium	la:directorium	af1b546bd4
+F	ラテン語|dīrēctus	la:directus	773f4600aa
 F	ラテン語|dirigere	la:dirigere	5cce929a1b
+F	ラテン語|dīrigere	la:dirigere	8eef711bb1
 F	ラテン語|dīrus	la:dirus	92d6c080f6
 F	ラテン語|dis	c:pf-dis	fb94a00355
-F	ラテン語|dis-	c:pf-dis	e8874c3c21
+F	ラテン語|dis-	c:pf-dis	fad7665f2f
 F	ラテン語|discere	la:discere	c6b3a23826
 F	ラテン語|discernere	la:discernere	456a4026e4
-F	ラテン語|disciplīna	la:disciplina	67ef57720f
-F	ラテン語|discipulus	la:discipulus	89a9e0e095
+F	ラテン語|disciplīna	la:disciplina	0c4382dc4a
+F	ラテン語|discipulus	la:discipulus	bd3885d8f6
 F	ラテン語|discrīmen	la:discrimen	533197f832
 F	ラテン語|discriminare	la:discriminare	95aad07ce1
 F	ラテン語|discrīmināre	la:discriminare	03d02fb8de
 F	ラテン語|discurrere	la:discurrere	2177eddbfc
-F	ラテン語|discus	la:discus	1d6a48274d
+F	ラテン語|discus	la:discus	aa186b117b
 F	ラテン語|discutere	la:discutere	fe2901aa65
 F	ラテン語|disparātus	la:disparatus	688372f7bc
 F	ラテン語|dispēnsāre	la:dispensare	5a9d39bf48
+F	ラテン語|dispertīre	la:dispertire	c36be8e1a1
 F	ラテン語|displicāre	la:displicare	07a1c2b45b
 F	ラテン語|dispōnere	la:disponere	70bf4c252a
 F	ラテン語|dispositiō	la:dispositio	639f60e5ad
+F	ラテン語|dissertāre	la:dissertare	cd03ac2a2d
+F	ラテン語|dissertātiō	la:dissertatio	db97b860f7
 F	ラテン語|dissidēre	la:dissidere	f4eeba8b27
 F	ラテン語|dissimulāre	la:dissimulare	3ed0100031
 F	ラテン語|dissipāre	la:dissipare	f764167daa
 F	ラテン語|dissolvere	la:dissolvere	b8951a882d
 F	ラテン語|distare	la:distare	63aa77a6a2
-F	ラテン語|distinguere	la:distinguere	a76b46b2d1
+F	ラテン語|distinctus	la:distinctus	6281235f24
+F	ラテン語|distinguere	la:distinguere	48e9d7320f
+F	ラテン語|distortus	la:distortus	d5c97777b1
 F	ラテン語|distrahere	la:distrahere	ad87ca4840
 F	ラテン語|diurnalis	la:diurnalis	49b78c7d1f
 F	ラテン語|diurnus	la:diurnus	aa93e862d2
@@ -8649,13 +8934,14 @@ F	ラテン語|dīvidere	c:divid	dfae47a93c
 F	ラテン語|divortium	la:divortium	58d5548f85
 F	ラテン語|dīvus	la:divus	51b141bec8
 F	ラテン語|docere	c:doc	4e5f186d83
-F	ラテン語|docēre	c:doc	47286539e8
+F	ラテン語|docēre	c:doc	43bad2c639
 F	ラテン語|docilis	la:docilis	136504dd7b
+F	ラテン語|documentum	la:documentum	3eeaaadc6d
 F	ラテン語|dolere	la:dolere	565dd007f1
 F	ラテン語|dolēre	la:dolere	b6eb59e8f8
-F	ラテン語|dominārī	la:dominari	9182faefa0
+F	ラテン語|dominārī	la:dominari	625e20de94
 F	ラテン語|dominium	la:dominium	1902662d95
-F	ラテン語|dominus	c:domin	b2237f337d
+F	ラテン語|dominus	c:domin	35b098d02a
 F	ラテン語|domitare	la:domitare	c58793d4b3
 F	ラテン語|domitāre	la:domitare	32db10094a
 F	ラテン語|domus	la:domus	80d6cabf42
@@ -8663,7 +8949,8 @@ F	ラテン語|donare	c:don	3b2e13f834
 F	ラテン語|dōnāre	c:don	8b47adedb3
 F	ラテン語|dormire	la:dormire	48566d1dcb
 F	ラテン語|dorsum	la:dorsum	ec4b2223f2
-F	ラテン語|dubitāre	la:dubitare	6fb65668e7
+F	ラテン語|dracō	la:draco	65033902d4
+F	ラテン語|dubitāre	la:dubitare	f8cf7849e8
 F	ラテン語|dubius	la:dubius	c067a85697
 F	ラテン語|ducere	c:duct	64b2f22651
 F	ラテン語|dūcere	c:duct	6e7ccefe21
@@ -8675,36 +8962,43 @@ F	ラテン語|durare	c:dur	7d8be296d5
 F	ラテン語|dūrus	c:dur	74c40aa9ff
 F	ラテン語|e	c:pf-ex	1e513f7c6b
 F	ラテン語|e-	c:pf-ex	2ea816add0
-F	ラテン語|ē-	c:pf-ex	9aed25d418
+F	ラテン語|ē-	c:pf-ex	470bbab19b
 F	ラテン語|ēbullīre	la:ebullire	c3ea2d51bb
 F	ラテン語|ebur	la:ebur	fe2921e7e3
 F	ラテン語|edere	la:edere	372d6be858
-F	ラテン語|ēdere	la:edere	e57cc0bb18
+F	ラテン語|ēdere	la:edere	2fd79b2080
 F	ラテン語|ēdīcere	la:edicere	11510f1c51
 F	ラテン語|ēdictum	la:edictum	80e9d51e14
+F	ラテン語|ēditiō	la:editio	4b0d0f5a20
+F	ラテン語|ēditor	la:editor	2ea2f69569
 F	ラテン語|ēducāre	la:educare	86c36aead1
 F	ラテン語|ef-	c:pf-ex	7fca2b1bb2
 F	ラテン語|effari	la:effari	85b8f3f62e
-F	ラテン語|efficere	la:efficere	9e3077fa59
+F	ラテン語|effectus	la:effectus	7fdfc85b44
+F	ラテン語|efficere	la:efficere	e4074dc886
 F	ラテン語|effigiēs	la:effigies	b3d30f076b
 F	ラテン語|effingere	la:effingere	34bc681786
 F	ラテン語|effundere	la:effundere	b9fdf9f2dd
-F	ラテン語|ego	la:ego	e89914de78
+F	ラテン語|ego	la:ego	933711d198
 F	ラテン語|ēicere	la:eicere	d0755000d4
+F	ラテン語|ēlector	la:elector	a4fb06817d
 F	ラテン語|elegans	la:elegans	b5b6519c51
 F	ラテン語|elementum	la:elementum	43d01e5e64
-F	ラテン語|elevator	la:elevator	6ac931d927
+F	ラテン語|ēlevāre	la:elevare	5ff6020f74
 F	ラテン語|eligere	la:eligere	7c0c89e553
+F	ラテン語|ēligere	la:eligere	9cd199e60f
 F	ラテン語|ēloquī	la:eloqui	7874a4a24c
 F	ラテン語|ēmaciāre	la:emaciare	024df0c5f6
 F	ラテン語|ēmancipāre	la:emancipare	6571d66a6f
 F	ラテン語|emendare	la:emendare	b27f16b849
 F	ラテン語|emere	c:empt	54c7990372
-F	ラテン語|ēmovēre	la:emovere	0c1ab44ff7
+F	ラテン語|ēminēre	la:eminere	9987ef2ddf
+F	ラテン語|ēmovēre	la:emovere	abf5dfbb7d
 F	ラテン語|ēnumerāre	la:enumerare	bcd7966114
 F	ラテン語|ēnumerātiō	la:enumeratio	838281e98b
+F	ラテン語|ergō	la:ergo	6015b622fa
 F	ラテン語|errare	c:err	0ff0f4c010
-F	ラテン語|errāre	c:err	537d38ef74
+F	ラテン語|errāre	c:err	c5802df640
 F	ラテン語|ērudītus	la:eruditus	05d466b1f9
 F	ラテン語|esse	la:esse	d1f365d350
 F	ラテン語|essentia	la:essentia	ead6033acb
@@ -8715,15 +9009,18 @@ F	ラテン語|ēvidēns	la:evidens	568b9194fb
 F	ラテン語|ēvincere	la:evincere	19f183b52a
 F	ラテン語|evit-able	la:evit-able	f86668a7ad
 F	ラテン語|ēvocāre	la:evocare	72be8e6a10
+F	ラテン語|ēvolūtiō	la:evolutio	a42d5225ce
+F	ラテン語|ēvolvere	la:evolvere	b8244a5309
 F	ラテン語|ex	c:pf-ex	b7e896622e
-F	ラテン語|ex-	c:pf-ex	c0b93ff572
+F	ラテン語|ex-	c:pf-ex	62c4c3bbf0
 F	ラテン語|exāctus	la:exactus	fb3b1241b7
 F	ラテン語|examen	la:examen	3460f7f0ff
 F	ラテン語|excēdere	la:excedere	b0362ed785
 F	ラテン語|excellere	la:excellere	d6fae06482
+F	ラテン語|exceptiō	la:exceptio	2722f01f64
 F	ラテン語|excerpere	la:excerpere	553b70bbda
 F	ラテン語|excessus	la:excessus	692f2b89bc
-F	ラテン語|excipere	la:excipere	288606d599
+F	ラテン語|excipere	la:excipere	60b5171480
 F	ラテン語|excoriāre	la:excoriare	8cedd2d2ec
 F	ラテン語|excruciāre	la:excruciare	f10420ae77
 F	ラテン語|exemplum	la:exemplum	78495a7135
@@ -8736,42 +9033,49 @@ F	ラテン語|exīre	la:exire	4787bc578c
 F	ラテン語|exorare	la:exorare	2923796103
 F	ラテン語|expedīre	la:expedire	73145b6d11
 F	ラテン語|expendere	la:expendere	e981755a9b
+F	ラテン語|experīmentum	la:experimentum	7e06a03d10
 F	ラテン語|experiri	la:experiri	bdf6ee8294
+F	ラテン語|experīrī	la:experiri	8581747dcc
 F	ラテン語|expiāre	la:expiare	329ed3d383
+F	ラテン語|explānāre	la:explanare	c21ac9d114
+F	ラテン語|explicāre	la:explicare	0d2105e36c
 F	ラテン語|explicitum	la:explicitum	5d8ce54d7c
 F	ラテン語|explōdere	la:explodere	2487c8c485
-F	ラテン語|expōnere	la:exponere	8f7176c94d
+F	ラテン語|expōnere	la:exponere	1f760ce2a1
 F	ラテン語|exportāre	la:exportare	38c79866bd
-F	ラテン語|exprimere	la:exprimere	0687215f95
+F	ラテン語|exprimere	la:exprimere	540cf4f3c8
 F	ラテン語|exsecrārī	la:exsecrari	02502a78d9
-F	ラテン語|exsequī	la:exsequi	9f9f496990
+F	ラテン語|exsequī	la:exsequi	27fab88655
 F	ラテン語|exserere	la:exserere	e32f1285d2
 F	ラテン語|exspectāre	la:exspectare	e12bc910a1
+F	ラテン語|exspīrāre	la:exspirare	d4e90fd50b
 F	ラテン語|exsultare	la:exsultare	29cb6dda2a
 F	ラテン語|exsultāre	la:exsultare	c93b0f5191
-F	ラテン語|extendere	la:extendere	768d5c010c
+F	ラテン語|extendere	la:extendere	b742078599
+F	ラテン語|exter	la:exter	ce9f160ee2
 F	ラテン語|exterior	la:exterior	648854d9a9
 F	ラテン語|extermināre	la:exterminare	e74d934b0c
-F	ラテン語|externus	la:externus	d5d2d86b1b
+F	ラテン語|externus	la:externus	add8557363
 F	ラテン語|extra	c:pf-extra	8134175d16
 F	ラテン語|extrā	c:pf-extra	e6c62eafe5
+F	ラテン語|extrā ōrdinem	la:extra ordinem	ab55499e26
 F	ラテン語|extra-	c:pf-extra	7197bf3b1f
 F	ラテン語|extrahere	la:extrahere	cab69de917
 F	ラテン語|extraneus	la:extraneus	acf10bc05a
 F	ラテン語|extrāneus	la:extraneus	9cb22ea41d
-F	ラテン語|extrēmus	la:extremus	e6f492f221
+F	ラテン語|extrēmus	la:extremus	2daac153af
 F	ラテン語|fabrica	la:fabrica	1befa185a5
 F	ラテン語|fabricāre	la:fabricare	87cf1789ed
 F	ラテン語|fabula	la:fabula	6b465b3f90
 F	ラテン語|fābula	la:fabula	ed52fa240f
-F	ラテン語|facere	c:fact	1cba77229c
+F	ラテン語|facere	c:fact	08151ff7c3
 F	ラテン語|facētus	la:facetus	c9fc48e94d
 F	ラテン語|facies	la:facies	441593c584
 F	ラテン語|facilis	la:facilis	87aa3b0758
 F	ラテン語|facilitas	la:facilitas	fed7017510
 F	ラテン語|factiō	la:factio	d33df08952
 F	ラテン語|factor	la:factor	80d3a51cd5
-F	ラテン語|factum	la:factum	a1fb12c71f
+F	ラテン語|factum	la:factum	211c1e1a71
 F	ラテン語|factura	la:factura	e2f85059b2
 F	ラテン語|facultās	la:facultas	00114df48b
 F	ラテン語|fallere	c:fals	8aba065b53
@@ -8781,9 +9085,11 @@ F	ラテン語|famēs	la:fames	6fe4c14d24
 F	ラテン語|familia	la:familia	74b5d64a34
 F	ラテン語|fānāticus	la:fanaticus	4dad2827ec
 F	ラテン語|fānum	la:fanum	1556c70505
+F	ラテン語|farcīre	la:farcire	0e8cd120de
 F	ラテン語|fari	c:fari	ffedeba077
 F	ラテン語|fārī	c:fari	ecebbb0257
 F	ラテン語|fās	la:fas	15fd6d46ca
+F	ラテン語|fascēs	la:fasces	003f258bf2
 F	ラテン語|fascināre	la:fascinare	dc28bf936b
 F	ラテン語|fastīdium	la:fastidium	3ffe657900
 F	ラテン語|fatērī	la:fateri	a9b6e72a62
@@ -8799,6 +9105,7 @@ F	ラテン語|Februarius	la:februarius	1de3951e9d
 F	ラテン語|fēlīx	la:felix	24ada4ac73
 F	ラテン語|fēmella	la:femella	6757b2927a
 F	ラテン語|femina	la:femina	4de7f211a0
+F	ラテン語|fēmina	la:femina	67d5edd62a
 F	ラテン語|ferire	la:ferire	58093cebc5
 F	ラテン語|ferōx	la:ferox	18c7f3ebb3
 F	ラテン語|ferre	c:fer	7dbd6ef495
@@ -8821,6 +9128,7 @@ F	ラテン語|figurare	la:figurare	cde6204f38
 F	ラテン語|figūrāre	la:figurare	8421eebdb6
 F	ラテン語|fīlius	la:filius	c567f0685f
 F	ラテン語|fīlum	la:filum	4b02832310
+F	ラテン語|fimbria	la:fimbria	e8f75b994c
 F	ラテン語|findere	la:findere	27e1bc2582
 F	ラテン語|fingere	la:fingere	b1735dda32
 F	ラテン語|finire	la:finire	4b87104416
@@ -8842,7 +9150,7 @@ F	ラテン語|fligere	c:flict	89ce1e5af8
 F	ラテン語|florere	la:florere	552d813fbb
 F	ラテン語|flōridus	la:floridus	d70747c7d3
 F	ラテン語|flos	la:flos	0b052b1e6d
-F	ラテン語|flōs	la:flos	e59a535ee1
+F	ラテン語|flōs	la:flos	e69421d424
 F	ラテン語|fluctus	la:fluctus	520c2a08ae
 F	ラテン語|fluere	c:flu	3d162ad918
 F	ラテン語|focus	la:focus	f216438809
@@ -8851,6 +9159,7 @@ F	ラテン語|foedus	la:foedus	c31e190cdb
 F	ラテン語|folium	-別の語の説明	a3b8494e7a
 F	ラテン語|fōmentum	la:fomentum	9b7456e442
 F	ラテン語|fons	la:fons	3c341e71e4
+F	ラテン語|forās	la:foras	dfdd773c19
 F	ラテン語|foris	la:foris	36d371d86a
 F	ラテン語|forma	c:form	aa7a6c46f8
 F	ラテン語|fōrma	c:form	f17cfd9dde
@@ -8859,9 +9168,10 @@ F	ラテン語|formido	la:formido	a4c4d93319
 F	ラテン語|formula	la:formula	8014346157
 F	ラテン語|fornāx	la:fornax	be520a5121
 F	ラテン語|fors	la:fors	be1a2cfcc4
-F	ラテン語|fortis	c:fort	8737140dec
+F	ラテン語|fortis	c:fort	6cfddac964
 F	ラテン語|fortuna	la:fortuna	95d66862a3
 F	ラテン語|fortūna	la:fortuna	b1e08117c7
+F	ラテン語|forum	la:forum	a49343361c
 F	ラテン語|fossilis	la:fossilis	e246439a64
 F	ラテン語|fovēre	la:fovere	2552caefbb
 F	ラテン語|frāctiō	la:fractio	07537cac4e
@@ -8873,6 +9183,7 @@ F	ラテン語|frēnum	la:frenum	c122d66acb
 F	ラテン語|frequens	la:frequens	42ee072ee7
 F	ラテン語|frequēns	la:frequens	25f7f2d524
 F	ラテン語|fricāre	la:fricare	3ca0c1bcbe
+F	ラテン語|frīgere	la:frigere	d997198560
 F	ラテン語|frīgidus	la:frigidus	d82435e4b4
 F	ラテン語|frīgus	la:frigus	61043f4a52
 F	ラテン語|frīvolus	la:frivolus	4eec83466f
@@ -8886,12 +9197,15 @@ F	ラテン語|fugere	la:fugere	a9aa6b033a
 F	ラテン語|fulmen	la:fulmen	1a1c6c5412
 F	ラテン語|fulmināre	la:fulminare	ae1aef34a7
 F	ラテン語|fumare	la:fumare	2b74e91684
+F	ラテン語|fūmus	la:fumus	f233ac89b3
+F	ラテン語|fūnctiō	la:functio	4f71e7f079
+F	ラテン語|fundāmentum	la:fundamentum	c903454995
 F	ラテン語|fundāre	la:fundare	b403bb33aa
 F	ラテン語|fundātiō	la:fundatio	a4104ad9ae
 F	ラテン語|fundere	c:fus	68eb4585c9
 F	ラテン語|fundus	c:fund	2b73ba4297
 F	ラテン語|fungi	la:fungi	a26485dd3c
-F	ラテン語|fungī	la:fungi	3eceee0dd6
+F	ラテン語|fungī	la:fungi	222de26deb
 F	ラテン語|funus	la:funus	de84cbbbe7
 F	ラテン語|fūr	la:fur	72f6700cb7
 F	ラテン語|furca	la:furca	c69eaee0b1
@@ -8904,7 +9218,7 @@ F	ラテン語|gaudium	la:gaudium	b0d0c3c29d
 F	ラテン語|gelare	la:gelare	d8f5eba328
 F	ラテン語|gemma	la:gemma	7edfc2d8b3
 F	ラテン語|generālis	la:generalis	33864fc5e3
-F	ラテン語|generāre	la:generare	0bbec0d559
+F	ラテン語|generāre	la:generare	8fd2584cc3
 F	ラテン語|generātiō	la:generatio	6d6a83070b
 F	ラテン語|generōsus	la:generosus	732e1b2b46
 F	ラテン語|genialis	la:genialis	b36741623b
@@ -8912,7 +9226,7 @@ F	ラテン語|geniālis	la:genialis	9ef437f733
 F	ラテン語|genius	la:genius	3e82be4353
 F	ラテン語|gentīlis	la:gentilis	9aaaea076e
 F	ラテン語|genuinus	la:genuinus	957e408f79
-F	ラテン語|genus	c:gen	a9c1bfc5e0
+F	ラテン語|genus	c:gen	e462ecfc42
 F	ラテン語|gerere	la:gerere	c5c0cd9fc8
 F	ラテン語|Germania	la:germania	f0b7e5d538
 F	ラテン語|germānus	la:germanus	5152a649a1
@@ -8921,8 +9235,9 @@ F	ラテン語|gignere	c:gen	c26db43bf1
 F	ラテン語|glaciēs	la:glacies	11b57c4908
 F	ラテン語|glandula	la:glandula	add9c73722
 F	ラテン語|glāns	la:glans	e7958bfe0e
-F	ラテン語|globus	la:globus	2d32ceb159
-F	ラテン語|glōria	la:gloria	2c65de237e
+F	ラテン語|globus	la:globus	f8c0c487b7
+F	ラテン語|glōria	la:gloria	ddbf305ae1
+F	ラテン語|glōriōsus	la:gloriosus	6b90fb8543
 F	ラテン語|gluttīre	la:gluttire	b2ad151e4b
 F	ラテン語|gnarus	la:gnarus	3e54d5eabc
 F	ラテン語|gnōmen	la:gnomen	e7e1c34781
@@ -8935,16 +9250,17 @@ F	ラテン語|grandis	la:grandis	bf13c6f410
 F	ラテン語|granum	la:granum	1fc93b445c
 F	ラテン語|grānum	la:granum	0a0126effe
 F	ラテン語|gratia	la:gratia	8795a0677c
-F	ラテン語|grātia	la:gratia	cc6f82812e
-F	ラテン語|grātuītus	la:gratuitus	d9c6ab289f
+F	ラテン語|grātia	la:gratia	6ef5e61ba9
+F	ラテン語|grātuītus	la:gratuitus	4a9b895c58
 F	ラテン語|grātulārī	la:gratulari	0a474bd656
 F	ラテン語|gratus	c:grat	0585515ba2
+F	ラテン語|grātus	la:gratus	8b71225975
 F	ラテン語|gravis	c:grav	3dade4cba2
 F	ラテン語|gravitās	la:gravitas	c5df74cabe
 F	ラテン語|grex	c:greg	d19ce65ae2
-F	ラテン語|grossus	la:grossus	96297c5d86
+F	ラテン語|grossus	la:grossus	7e7a8201b2
 F	ラテン語|gubernare	la:gubernare	93c4077fdd
-F	ラテン語|gubernāre	la:gubernare	3602876159
+F	ラテン語|gubernāre	la:gubernare	1c7c4c6f16
 F	ラテン語|gummi	la:gummi	de30264fe2
 F	ラテン語|gustus	la:gustus	8dcc6147e4
 F	ラテン語|gutta	la:gutta	71ff8821ed
@@ -8963,22 +9279,28 @@ F	ラテン語|haurire	la:haurire	33f1ccfde3
 F	ラテン語|haurīre	la:haurire	f16049ae29
 F	ラテン語|herba	la:herba	ebdfbfac31
 F	ラテン語|heres	c:heres	bac5e92e69
-F	ラテン語|historia	la:historia	41fd711b11
+F	ラテン語|hilaris	la:hilaris	9fadf73dcc
+F	ラテン語|historia	la:historia	accad8b05d
 F	ラテン語|histriō	la:histrio	ac9caa25d1
-F	ラテン語|honestus	la:honestus	46b1e03f5a
+F	ラテン語|honestus	la:honestus	f53c91f703
 F	ラテン語|honor	la:honor	c8958f69cc
+F	ラテン語|honōrārius	la:honorarius	205df5e34e
 F	ラテン語|hōra	la:hora	fdbca3a0c0
+F	ラテン語|horrendus	la:horrendus	3f8602d1d3
 F	ラテン語|horrere	la:horrere	f38a1f7488
-F	ラテン語|horrēre	la:horrere	0761553fdd
+F	ラテン語|horrēre	la:horrere	1915a8e72d
+F	ラテン語|horribilis	la:horribilis	d5384282cd
+F	ラテン語|horridus	la:horridus	7c7e8047e7
 F	ラテン語|horror	la:horror	2427c35e40
 F	ラテン語|hortārī	la:hortari	32ce57216e
 F	ラテン語|hospes	c:hospit	c487051730
 F	ラテン語|hospitale	la:hospitale	e3c7fa98ea
 F	ラテン語|hostis	la:hostis	5aed144b0d
 F	ラテン語|hūmānus	la:humanus	6b901ce8eb
-F	ラテン語|humilis	c:humil	1e72e4c988
+F	ラテン語|humilis	c:humil	2b7ac011fa
 F	ラテン語|humor	la:humor	b74ef79ea5
-F	ラテン語|humus	la:humus	4d9c6356cf
+F	ラテン語|hūmor	la:humor	30756879b6
+F	ラテン語|humus	la:humus	846e35faa4
 F	ラテン語|hybrida	la:hybrida	0f8ee1be9b
 F	ラテン語|iacere	c:ject	44d9c4ca5c
 F	ラテン語|iactāre	la:iactare	e4e6dfa015
@@ -9076,7 +9398,7 @@ F	ラテン語|īnstruere	la:instruere	d5098f403f
 F	ラテン語|īnstrūmentum	la:instrumentum	8a4d4617e2
 F	ラテン語|insula	c:insul	a1c8b3e38e
 F	ラテン語|insultare	la:insultare	3edcf2d7ad
-F	ラテン語|integer	c:integ	79e1dc8d53
+F	ラテン語|integer	c:integ	da9e569eb6
 F	ラテン語|integrare	la:integrare	fbdcd671f9
 F	ラテン語|intellegere	la:intellegere	9d81deaf90
 F	ラテン語|intellegibilis	la:intellegibilis	90a61acaa5
@@ -9134,6 +9456,7 @@ F	ラテン語|judicium	la:judicium	0a22f8d400
 F	ラテン語|jugum	la:jugum	6570c5bef1
 F	ラテン語|junctūra	la:junctura	828f9a0db1
 F	ラテン語|jungere	c:junct	d96fda4fb6
+F	ラテン語|jūniperus	la:juniperus	a599bf77ce
 F	ラテン語|jurare	la:jurare	2f63b9e787
 F	ラテン語|jus	c:jud	b71337b1d9
 F	ラテン語|jūs	c:jud	6bda0dee87
@@ -9184,7 +9507,7 @@ F	ラテン語|lenis	la:lenis	b9b3e1761c
 F	ラテン語|lēns	la:lens	c6dda0ad86
 F	ラテン語|lentus	la:lentus	6d873261ac
 F	ラテン語|levare	c:lev	73d0162dca
-F	ラテン語|levāre	c:lev	266e3a1dd3
+F	ラテン語|levāre	c:lev	a45f690d69
 F	ラテン語|levis	c:lev	db7163d3b8
 F	ラテン語|levitās	la:levitas	cc98522938
 F	ラテン語|lex	c:lex	0de8ec53a0
@@ -9202,7 +9525,8 @@ F	ラテン語|ligare	c:lig	7b5629f0e1
 F	ラテン語|ligāre	c:lig	91e383a44e
 F	ラテン語|limen	la:limen	d83e4bc1d3
 F	ラテン語|līmen	la:limen	86605035cf
-F	ラテン語|līmes	la:limes	987d2b5698
+F	ラテン語|līmes	la:limes	c0b679fd2b
+F	ラテン語|līmitāre	la:limitare	5e64dae8ab
 F	ラテン語|linea	la:linea	cde9e0590a
 F	ラテン語|līnea	la:linea	8a81a5637a
 F	ラテン語|lingua	c:lingu	2ac517cf27
@@ -9288,7 +9612,7 @@ F	ラテン語|memorari	la:memorari	ee87ba1fc9
 F	ラテン語|memoria	la:memoria	19bde4b1e3
 F	ラテン語|mendāx	la:mendax	7ac7372c6c
 F	ラテン語|mens	la:mens	d516b7561d
-F	ラテン語|mēns	la:mens	ff71277ac5
+F	ラテン語|mēns	la:mens	fec8e9b9e7
 F	ラテン語|mensis	la:mensis	a84daf4430
 F	ラテン語|mensūra	la:mensura	e811765143
 F	ラテン語|mēnsūra	la:mensura	e5fdab2a53
@@ -9314,6 +9638,7 @@ F	ラテン語|mille	la:mille	d8a9c1b6a1
 F	ラテン語|minae	la:minae	7ec7e38936
 F	ラテン語|minārī	la:minari	0bf099ec84
 F	ラテン語|minere	la:minere	115ebb5746
+F	ラテン語|minēre	la:minere	939322694a
 F	ラテン語|minimus	la:minimus	c20025896f
 F	ラテン語|minisci	la:minisci	6d95730f13
 F	ラテン語|minister	la:minister	1d81480f7f
@@ -9340,6 +9665,7 @@ F	ラテン語|modulus	la:modulus	a510e4f7d9
 F	ラテン語|modus	c:mod	179e10f01c
 F	ラテン語|molere	la:molere	e9d2ce1bc2
 F	ラテン語|moles	la:moles	b208cba3d9
+F	ラテン語|mōlīrī	la:moliri	1715e747a8
 F	ラテン語|mollis	la:mollis	cbf1c7253d
 F	ラテン語|mōmentum	la:momentum	47895841fa
 F	ラテン語|monere	c:mon	b25c6abf0f
@@ -9413,14 +9739,14 @@ F	ラテン語|nōbilis	la:nobilis	65dd4f1ccf
 F	ラテン語|nocere	la:nocere	57fedc672b
 F	ラテン語|nocēre	la:nocere	a9718c731d
 F	ラテン語|nomen	c:nom	476daeb00b
-F	ラテン語|nōmen	c:nom	ab4f7e130d
+F	ラテン語|nōmen	c:nom	6c94782b2c
 F	ラテン語|nominare	la:nominare	21b8f98bef
 F	ラテン語|nōmināre	la:nominare	e768e9e291
 F	ラテン語|nōna hōra	la:nona hora	ba5812a8c9
 F	ラテン語|norma	la:norma	8515198ce9
 F	ラテン語|noscere	la:noscere	5c51626e1b
 F	ラテン語|nōscere	la:noscere	5fadc62f13
-F	ラテン語|nota	la:nota	fc80d4ce07
+F	ラテン語|nota	la:nota	6666479f98
 F	ラテン語|notare	la:notare	8a4236e09b
 F	ラテン語|notitia	la:notitia	72134a8c71
 F	ラテン語|nōtitia	la:notitia	494e575e46
@@ -9629,7 +9955,7 @@ F	ラテン語|planta	la:planta	b578f9551e
 F	ラテン語|planum	la:planum	56bc1fafa8
 F	ラテン語|plānum	la:planum	f44d3a228d
 F	ラテン語|planus	la:planus	1bb429f871
-F	ラテン語|plānus	la:planus	4df17f3a40
+F	ラテン語|plānus	la:planus	ec7e07b276
 F	ラテン語|platea	la:platea	f7d24360b2
 F	ラテン語|plaudere	la:plaudere	a84fc521ab
 F	ラテン語|plaudite	la:plaudite	1e0b05e2c0
@@ -9657,7 +9983,7 @@ F	ラテン語|pompa	la:pompa	cd83f6904b
 F	ラテン語|ponderare	la:ponderare	aa1a3de9a5
 F	ラテン語|pondus	la:pondus	44d805855f
 F	ラテン語|ponere	c:pos	c106b29672
-F	ラテン語|pōnere	c:pos	7f6d5e4f2e
+F	ラテン語|pōnere	c:pos	ed5b440682
 F	ラテン語|populus	c:popul	28ebf9e3f0
 F	ラテン語|por-	c:pf-pro	2c3695b6d0
 F	ラテン語|porcus	la:porcus	ded137a387
@@ -9875,7 +10201,7 @@ F	ラテン語|refrēnāre	la:refrenare	55bc265299
 F	ラテン語|refringere	la:refringere	deb677d4be
 F	ラテン語|refundere	la:refundere	e2c12f0432
 F	ラテン語|refūtāre	la:refutare	485c269afd
-F	ラテン語|regere	c:rect	f083ed3f85
+F	ラテン語|regere	c:rect	61dbd2f073
 F	ラテン語|regnum	la:regnum	7e440ceb07
 F	ラテン語|regula	la:regula	02a9a09b3d
 F	ラテン語|rēgula	la:regula	ad31ece41e
@@ -9946,7 +10272,7 @@ F	ラテン語|ritus	la:ritus	b48f9ba1ae
 F	ラテン語|rītus	la:ritus	33a971a24a
 F	ラテン語|rīvālis	la:rivalis	82b328cdcf
 F	ラテン語|rivus	la:rivus	00ceaba0e1
-F	ラテン語|rīvus	la:rivus	626973257e
+F	ラテン語|rīvus	la:rivus	5de12e5c9f
 F	ラテン語|robur	la:robur	f06b3f553b
 F	ラテン語|rōbur	la:robur	503b36417e
 F	ラテン語|rōbustus	la:robustus	10ffda26b0
@@ -10007,7 +10333,7 @@ F	ラテン語|scintilla	la:scintilla	981ac96749
 F	ラテン語|scire	c:sci	81ecfc417f
 F	ラテン語|scīre	c:sci	0ad01873f7
 F	ラテン語|scribere	c:script	c0b0e0b493
-F	ラテン語|scrībere	c:script	e28494c325
+F	ラテン語|scrībere	c:script	204cb96ff5
 F	ラテン語|scrīnium	la:scrinium	45af37929e
 F	ラテン語|scrūpulus	la:scrupulus	745f5a3595
 F	ラテン語|scrūta	la:scruta	7b5edc32cc
@@ -10049,7 +10375,7 @@ F	ラテン語|sēparāre	la:separare	e8f50d0c08
 F	ラテン語|septem	la:septem	e63ef53aaf
 F	ラテン語|September	la:september	7b2ffde60e
 F	ラテン語|sequi	c:sequ	c5857bdbf1
-F	ラテン語|sequī	c:sequ	7052fc0b78
+F	ラテン語|sequī	c:sequ	841304f45f
 F	ラテン語|serenus	la:serenus	0302698b9b
 F	ラテン語|serēnus	la:serenus	1a727e4b06
 F	ラテン語|serere	la:serere	d013e69b4d
@@ -10066,6 +10392,7 @@ F	ラテン語|servus	la:servus	6cbd3614de
 F	ラテン語|severus	la:severus	e8d2384d43
 F	ラテン語|sevērus	la:severus	835c61bb05
 F	ラテン語|sex	la:sex	fc9195c1dd
+F	ラテン語|sexus	la:sexus	bcbc0ad109
 F	ラテン語|siccus	la:siccus	b085cc2a2b
 F	ラテン語|sīdere	la:sidere	418b81c05a
 F	ラテン語|sīdus	la:sidus	d866fcc6f5
@@ -10134,10 +10461,11 @@ F	ラテン語|spectrum	la:spectrum	f9bc7c4934
 F	ラテン語|specula	la:specula	b1b023ab6e
 F	ラテン語|speculārī	la:speculari	ed4001071a
 F	ラテン語|sperare	c:sper	52da171254
+F	ラテン語|spērāre	la:sperare	5041098331
 F	ラテン語|spicere	la:spicere	d7c59606ab
 F	ラテン語|spīna	la:spina	3b27c41bfc
 F	ラテン語|spirare	c:spir	945adedd49
-F	ラテン語|spīrāre	c:spir	d354d28cf8
+F	ラテン語|spīrāre	c:spir	53eef6d4ad
 F	ラテン語|spīritus	la:spiritus	a43fb509ab
 F	ラテン語|splendēre	la:splendere	ede7d9a35c
 F	ラテン語|splendidus	la:splendidus	d55c123707
@@ -10253,7 +10581,7 @@ F	ラテン語|taedium	la:taedium	5f95da2e2b
 F	ラテン語|tālis	la:talis	87134bac81
 F	ラテン語|tangere	c:tact	5e6e0e00d6
 F	ラテン語|taxare	la:taxare	b658fe6089
-F	ラテン語|tegere	la:tegere	6731121e68
+F	ラテン語|tegere	la:tegere	cac67ae488
 F	ラテン語|tēgula	la:tegula	af85e39c65
 F	ラテン語|temere	la:temere	58b5dca1b1
 F	ラテン語|temnere	la:temnere	a60477dc02
@@ -10265,7 +10593,7 @@ F	ラテン語|temptare	la:temptare	3bfa346a30
 F	ラテン語|temptāre	la:temptare	590337a662
 F	ラテン語|tempus	c:tempor	a6957ff561
 F	ラテン語|tenāx	la:tenax	8893afe4b0
-F	ラテン語|tendere	c:tend	6aa9b1c506
+F	ラテン語|tendere	c:tend	e3a72c991d
 F	ラテン語|tener	la:tener	f1ba39cc32
 F	ラテン語|tenere	c:tain	6adefb851e
 F	ラテン語|tenēre	c:tain	5df3d97294
@@ -10306,7 +10634,7 @@ F	ラテン語|torpēre	la:torpere	624a360607
 F	ラテン語|torpidus	la:torpidus	0873da8cd6
 F	ラテン語|torpor	la:torpor	db09fbc999
 F	ラテン語|torquere	c:tort	dc210dd927
-F	ラテン語|torquēre	c:tort	3a47ad3fb5
+F	ラテン語|torquēre	c:tort	1c76fa78e9
 F	ラテン語|torrere	la:torrere	f535fad3ab
 F	ラテン語|torrēre	la:torrere	91cf8ba831
 F	ラテン語|torridus	la:torridus	796150636e
@@ -10319,7 +10647,7 @@ F	ラテン語|tractor	la:tractor	d18e3cad12
 F	ラテン語|tractus	la:tractus	f79f9e6bc6
 F	ラテン語|tradere	la:tradere	a44dccb3bb
 F	ラテン語|trādere	la:tradere	7f09922329
-F	ラテン語|trahere	c:tract	9375777381
+F	ラテン語|trahere	c:tract	375ba36997
 F	ラテン語|trāicere	la:traicere	0e86c6db6e
 F	ラテン語|tranquillus	la:tranquillus	927dbe2d13
 F	ラテン語|trans	c:pf-trans	59e673e426
@@ -10594,6 +10922,7 @@ F	中世ラテン語|connotāre	la:connotare	6c7dd799b3
 F	中世ラテン語|contra-	c:pf-contra	bd29d55fef
 F	中世ラテン語|contropāre	la:contropare	b50316a702
 F	中世ラテン語|correlātiō	la:correlatio	a920977a30
+F	中世ラテン語|desca	la:desca	44855839f8
 F	中世ラテン語|dictiōnārium	la:dictionarium	1127d66a3f
 F	中世ラテン語|diēs malī	la:dies mali	1603b33152
 F	中世ラテン語|districtus	la:districtus	7636451a4f
@@ -10662,6 +10991,7 @@ F	中世ラテン語|vidēre	c:vis	ea33d1f92e
 F	中世ラテン語|virtuālis	la:virtualis	9bcf92d78d
 F	中世ラテン語|vitriolum	la:vitriolum	d7e32bf375
 F	中世ラテン語|vitrum	la:vitrum	a8209ba65c
+F	中世ラテン語|vītula	la:vitula	02704da641
 F	中世ラテン語|vocābulārium	la:vocabularium	d8e3d00083
 F	中国語|doufu	中国語:doufu	4579eab57d
 F	中国語|te	中国語:te	a2b3962180
@@ -10728,7 +11058,7 @@ F	中英語|crustade	en:crustade	780a60b728
 F	中英語|cuffe	en:cuffe	7234a7fc72
 F	中英語|cumbren	en:cumbren	cf7a540f82
 F	中英語|cunning	en:cunning	23b0398b9c
-F	中英語|cutten	en:cutten	1e9b29835f
+F	中英語|cutten	en:cutten	e5794be9df
 F	中英語|dagge	en:dagge	4e31f781ee
 F	中英語|daschen	en:daschen	5f27b6a44f
 F	中英語|defte	en:defte	c564f5adf0
@@ -10740,6 +11070,7 @@ F	中英語|doude	en:doude	0e6652a09b
 F	中英語|drounen	en:drounen	a128e881ba
 F	中英語|falteren	en:falteren	3a8d1d73f0
 F	中英語|fitten	en:fitten	5a439a25f5
+F	中英語|flasshen	en:flasshen	08812c5006
 F	中英語|flingen	en:flingen	e41f2254d1
 F	中英語|flouten	en:flouten	cd67428e29
 F	中英語|flusshen	en:flusshen	ef81ffca24
@@ -10765,6 +11096,7 @@ F	中英語|graspen	en:graspen	88a3730280
 F	中英語|gridiron	en:gridiron	2b2b52673a
 F	中英語|grucchen	en:grucchen	42ed3c6b72
 F	中英語|grue	en:grue	21745afacb
+F	中英語|gunne	en:gunne	16f45affbe
 F	中英語|gyrle	en:gyrle	273e6bc4ba
 F	中英語|hacchen	en:hacchen	7e80867e5f
 F	中英語|hamperen	en:hamperen	744a36394a
@@ -10968,6 +11300,7 @@ F	古ノルド語|gervi	non:gervi	42bda5bc16
 F	古ノルド語|gestr	non:gestr	4d605ccbb6
 F	古ノルド語|geta	non:geta	25bc791946
 F	古ノルド語|gift	non:gift	9e9adc1982
+F	古ノルド語|Gunnhildr	non:gunnhildr	56624dbba4
 F	古ノルド語|gustr	non:gustr	92a6e5b12d
 F	古ノルド語|happ	non:happ	a8c723b2f5
 F	古ノルド語|hitta	non:hitta	3c7efef015
@@ -11266,8 +11599,11 @@ F	古フランス語|dalier	fr:dalier	96f4909b2f
 F	古フランス語|dancier	fr:dancier	184f9e80fb
 F	古フランス語|dangier	fr:dangier	210ae63134
 F	古フランス語|danter	fr:danter	39f346c9c7
+F	古フランス語|de	fr:de	5e712d9086
 F	古フランス語|de bon aire	fr:de bon aire	40fc21bcfc
+F	古フランス語|de-	fr:de	6781775492
 F	古フランス語|dé-	c:pf-de	e9039c7370
+F	古フランス語|debatre	fr:debatre	054ea7059e
 F	古フランス語|deceite	fr:deceite	bbf8a5f0ab
 F	古フランス語|defaute	fr:defaute	a46d56b829
 F	古フランス語|deferer	fr:deferer	a1085f167c
@@ -11275,12 +11611,15 @@ F	古フランス語|degré	fr:degre	832cb00dc2
 F	古フランス語|deinz	fr:deinz	1027180917
 F	古フランス語|delaier	fr:delaier	6fe9ad34cd
 F	古フランス語|delit	fr:delit	aa5b18fe96
+F	古フランス語|demise	fr:demise	5d97f5c322
 F	古フランス語|departir	fr:departir	7d40c1bded
 F	古フランス語|déposer	fr:deposer	45e0983052
+F	古フランス語|deputé	fr:depute	ca41b081ed
 F	古フランス語|des-	c:pf-dis	5e771a8e1f
 F	古フランス語|desbourser	fr:desbourser	7653712944
 F	古フランス語|desdeignier	fr:desdeignier	995d24236f
 F	古フランス語|desguiser	fr:desguiser	4fdb38fa7b
+F	古フランス語|desirer	fr:desirer	dc0618988c
 F	古フランス語|desmaiier	fr:desmaiier	429da8d49d
 F	古フランス語|desparagier	fr:desparagier	2933b821f4
 F	古フランス語|despit	fr:despit	15e19147bb
@@ -11293,16 +11632,19 @@ F	古フランス語|destruire	fr:destruire	54d659b37f
 F	古フランス語|desveloper	fr:desveloper	0485a20b98
 F	古フランス語|detailler	fr:detailler	dbd9f36cbc
 F	古フランス語|detenir	fr:detenir	54291f63cc
-F	古フランス語|deu	fr:deu	ffff621350
+F	古フランス語|deu	fr:deu	9bb6b98379
 F	古フランス語|deveir	fr:deveir	d0f27c4419
 F	古フランス語|deviser	fr:deviser	7a29c22988
+F	古フランス語|devoidier	fr:devoidier	8cc17da631
+F	古フランス語|dez	fr:dez	41ceab9b43
 F	古フランス語|dis-	c:pf-dis	51842cbba3
-F	古フランス語|disner	fr:disner	ba27b38160
+F	古フランス語|disner	fr:disner	89ff0f01ae
 F	古フランス語|disposer	fr:disposer	163ed44bc8
 F	古フランス語|doel	fr:doel	4b42fa689a
-F	古フランス語|douter	fr:douter	94fb8c85fb
+F	古フランス語|douter	fr:douter	4a2625a225
 F	古フランス語|dresser	fr:dresser	7687462e83
 F	古フランス語|drogue	fr:drogue	8638b2b192
+F	古フランス語|egle	fr:egle	b0bc4ac479
 F	古フランス語|em-	c:pf-in-into	26970b2f56
 F	古フランス語|embelir	fr:embelir	2c6bacc7c8
 F	古フランス語|empeirier	fr:empeirier	f9d766fb59
@@ -11320,10 +11662,11 @@ F	古フランス語|enhaucier	fr:enhaucier	2983fb5b14
 F	古フランス語|enjoier	fr:enjoier	788aa1af1e
 F	古フランス語|ensuir	fr:ensuir	4025de5df4
 F	古フランス語|enticier	fr:enticier	98b0656889
+F	古フランス語|entier	fr:entier	6bd1dbf3be
 F	古フランス語|entraitier	fr:entraitier	e7aaeabc33
 F	古フランス語|entretenir	fr:entretenir	6d43817213
 F	古フランス語|enveloper	fr:enveloper	e8acf57763
-F	古フランス語|environner	fr:environner	4c9f912e3d
+F	古フランス語|environner	fr:environner	141a811732
 F	古フランス語|equiper	fr:equiper	cdb9976405
 F	古フランス語|es	fr:es	8529fd9628
 F	古フランス語|escale	fr:escale	5f46e427cb
@@ -11344,7 +11687,7 @@ F	古フランス語|escurer	fr:escurer	c9adecdc93
 F	古フランス語|espace	fr:espace	a131c0b83e
 F	古フランス語|espandre	fr:espandre	96abcea94f
 F	古フランス語|espeller	fr:espeller	18afc6cb25
-F	古フランス語|esploit	fr:esploit	bc91dbc5d5
+F	古フランス語|esploit	fr:esploit	b2a809399a
 F	古フランス語|espoillier	fr:espoillier	745d51294f
 F	古フランス語|espouser	fr:espouser	45e656af7d
 F	古フランス語|espreindre	fr:espreindre	2220b26c0d
@@ -11381,30 +11724,41 @@ F	古フランス語|faillir	fr:faillir	d3c1dbdc6d
 F	古フランス語|faire	fr:faire	8c8943d0fc
 F	古フランス語|faisable	fr:faisable	5a3c92cbda
 F	古フランス語|fait	fr:fait	a811f19896
+F	古フランス語|fausset	fr:fausset	900a1a8a6b
 F	古フランス語|feble	fr:feble	1a65b1dcb5
 F	古フランス語|feid	fr:feid	4dc0c3361d
 F	古フランス語|feindre	fr:feindre	e4255b03c6
 F	古フランス語|feuille	fr:feuille	9d19c3af16
 F	古フランス語|fiers	fr:fiers	f05cf1c9db
+F	古フランス語|finance	fr:finance	d462f1292f
+F	古フランス語|finer	fr:finer	56101cebf1
 F	古フランス語|flaor	fr:flaor	76668b5ec6
 F	古フランス語|flater	fr:flater	20ba73d687
+F	古フランス語|flaute	fr:flaute	644917122d
+F	古フランス語|flour	fr:flour	d72b5a428f
 F	古フランス語|fol	fr:fol	9934bbec80
 F	古フランス語|folie	fr:folie	d2e778485d
 F	古フランス語|fonder	fr:fonder	bf251a73df
-F	古フランス語|force	fr:force	bfd64f868d
+F	古フランス語|force	fr:force	820e83243d
+F	古フランス語|forein	fr:forein	d14fa38b23
 F	古フランス語|forfait	fr:forfait	34597ea534
 F	古フランス語|forgier	fr:forgier	e66a1594ee
+F	古フランス語|forrer	fr:forrer	29459de4de
 F	古フランス語|fors	fr:fors	20f8f3a593
 F	古フランス語|fouler	fr:fouler	e54a018a89
 F	古フランス語|fournir	fr:fournir	29059fde43
 F	古フランス語|franc	fr:franc	0f9669d883
 F	古フランス語|freier	fr:freier	5fc5e62715
+F	古フランス語|frenge	fr:frenge	8533286bb0
+F	古フランス語|frire	fr:frire	1e1bdc9025
 F	古フランス語|froignier	fr:froignier	87a38c665e
 F	古フランス語|frontiere	fr:frontiere	e7795d194b
+F	古フランス語|fum	fr:fum	34391a5f09
 F	古フランス語|furbish	fr:furbish	3032eeb154
 F	古フランス語|furnir	fr:furnir	a26870b9eb
 F	古フランス語|gaaignier	fr:gaaignier	be0ac154ae
 F	古フランス語|gage	fr:gage	000ef530ae
+F	古フランス語|gai	fr:gai	15326c709e
 F	古フランス語|galant	fr:galant	e101133456
 F	古フランス語|galer	fr:galer	74077b0db0
 F	古フランス語|garantie	fr:garantie	2dccf960c3
@@ -11418,10 +11772,13 @@ F	古フランス語|gobe	fr:gobe	852fd3d177
 F	古フランス語|gomme	fr:gomme	cf6c531617
 F	古フランス語|gorge	fr:gorge	a5ef62f9bc
 F	古フランス語|gorgias	fr:gorgias	42925fc7d9
+F	古フランス語|goune	fr:goune	1e09259d6d
 F	古フランス語|goutière	fr:goutiere	23951f4277
+F	古フランス語|graisse	fr:graisse	e0c83ceaf8
 F	古フランス語|granter	fr:granter	a00aad5b51
 F	古フランス語|grape	fr:grape	eb189a6385
 F	古フランス語|grever	fr:grever	74b054b647
+F	古フランス語|gros	fr:gros	90c67d9066
 F	古フランス語|grossier	fr:grossier	118bffabef
 F	古フランス語|guarden	fr:guarden	f61b55d893
 F	古フランス語|guenchir	fr:guenchir	f1d287e9c9
@@ -11434,10 +11791,13 @@ F	古フランス語|hardi	fr:hardi	d94bcaa853
 F	古フランス語|harneis	fr:harneis	84919ed1cb
 F	古フランス語|haste	fr:haste	ce6797e8b3
 F	古フランス語|haut	fr:haut	c8d5dc2120
+F	古フランス語|havot	fr:havot	f8375bf245
 F	古フランス語|helme	fr:helme	cc6c088099
 F	古フランス語|herberge	fr:herberge	ec02be27be
 F	古フランス語|herbergere	fr:herbergere	457bad7aee
+F	古フランス語|hideus	fr:hideus	69ac2102e1
 F	古フランス語|hisdos	fr:hisdos	e631d046c8
+F	古フランス語|honeste	fr:honeste	af4d6bb900
 F	古フランス語|host	fr:host	12ce3f3d8b
 F	古フランス語|hostage	fr:hostage	1b8a4d1dca
 F	古フランス語|hoste	fr:hoste	8d2815603e
@@ -11680,7 +12040,7 @@ F	古フランス語|taillier	fr:taillier	dd6b224cec
 F	古フランス語|taper	fr:taper	29150829c0
 F	古フランス語|targe	fr:targe	41fac1c731
 F	古フランス語|tarte	fr:tarte	8ff6bab369
-F	古フランス語|taster	fr:taster	ad003607b7
+F	古フランス語|taster	fr:taster	425a902088
 F	古フランス語|teindre	fr:teindre	41e27934c5
 F	古フランス語|teint	fr:teint	2ee9bac1a7
 F	古フランス語|tenant	fr:tenant	17cb1c60b4
@@ -11732,7 +12092,8 @@ F	古フランス語|verdoyant	fr:verdoyant	33ba22bc4d
 F	古フランス語|vert	fr:vert	988393bec3
 F	古フランス語|vin	fr:vin	f0cc3990cf
 F	古フランス語|vin aigre	fr:vin aigre	b2aa4b3fe0
-F	古フランス語|viron	fr:viron	ba4f3266ff
+F	古フランス語|viron	fr:viron	14ebd56fb8
+F	古フランス語|voidier	fr:voidier	6fbd2401b6
 F	古フランス語|vois	fr:vois	1efe48fb58
 F	古フランス語|voute	fr:voute	14243c4dc3
 F	古フランス語|vuidier	fr:vuidier	6de40df21d
@@ -11745,16 +12106,17 @@ F	古英語|-er	w:er	8e288fdbc1
 F	古英語|-ful	c:ge-ful	577b1892fe
 F	古英語|-hād	c:ge-hood	9d1b38ea2f
 F	古英語|-ig	w:y	f8125ab61f
+F	古英語|-isc	en:isc	ef0804af4b
 F	古英語|-ish	w:ish	c4b7becf64
 F	古英語|-le	w:le-freq	992056ee58
 F	古英語|-līc	en:lic	03c475afea
-F	古英語|-ling	w:ling	ced8b44945
+F	古英語|-ling	w:ling	1fb9441de1
 F	古英語|-red	en:red	8d60c2261d
 F	古英語|-some	c:ge-some	ea1d60c74a
 F	古英語|-stoppian	en:stoppian	7bdaab11a2
 F	古英語|-tīene	w:teen	ef0aa05c3e
 F	古英語|-tig	w:ty-ten	89f8ca3b39
-F	古英語|-weard	c:ge-ward	45f442d44f
+F	古英語|-weard	c:ge-ward	0315669d8e
 F	古英語|-wis	en:wis	193b5c5b04
 F	古英語|-y	w:y	a5a7884374
 F	古英語|a	-発音記号	3c53d3a692
@@ -11769,7 +12131,7 @@ F	古英語|æcern	en:æcern	3a46e478c8
 F	古英語|ǣfnung	en:æfnung	f00c52993b
 F	古英語|aefre	en:æfre	f9cebcf4cc
 F	古英語|ǣfre	en:æfre	1c12bb6066
-F	古英語|ǣfre ǣlc	en:æfre ælc	1c40e63ac7
+F	古英語|ǣfre ǣlc	en:æfre ælc	c887e25b47
 F	古英語|æfter	en:æfter	0e11ddd03d
 F	古英語|aegther	en:aegther	87f6215d73
 F	古英語|ǣlc	en:ælc	b443d7fd21
@@ -11805,7 +12167,7 @@ F	古英語|āwacian	en:awacian	4bbfa02e4d
 F	古英語|āþ	en:aþ	0453f60b73
 F	古英語|ba	-発音記号	5e463d2650
 F	古英語|bacan	en:bacan	31cdaa9a65
-F	古英語|bæc	en:bæc	e38554e66c
+F	古英語|bæc	en:bæc	a5f6e2f747
 F	古英語|bæcce	en:bæcce	3a0ab19860
 F	古英語|bær	en:bær	0de79b51f9
 F	古英語|bærs	en:bærs	1d0ba8e6e1
@@ -11854,11 +12216,11 @@ F	古英語|bestealcian	en:bestealcian	3757b0ca9f
 F	古英語|betera	en:betera	390e566dbd
 F	古英語|betst	en:betst	fcfd5868bc
 F	古英語|betwēonum	en:betweonum	4827c858f7
-F	古英語|bī	en:bi	870bc50598
+F	古英語|bī	en:bi	351d94cafc
 F	古英語|biddan	en:biddan	59467fc4df
 F	古英語|bīecnan	en:biecnan	f858876b2a
 F	古英語|bindan	c:ge-bind	51825b9a69
-F	古英語|binn	en:binn	d8af744cdc
+F	古英語|binn	en:binn	da2379481e
 F	古英語|biscop	en:biscop	d96cbf4e38
 F	古英語|bisig	en:bisig	a652aa661b
 F	古英語|bita	en:bita	0f2ba4cedc
@@ -11993,7 +12355,7 @@ F	古英語|crycc	en:crycc	9ba4949ddb
 F	古英語|crypel	en:crypel	c4975834db
 F	古英語|cū	en:cu	08aba54530
 F	古英語|cuma	en:cuma	eb65019c2b
-F	古英語|cuman	en:cuman	01271d1a13
+F	古英語|cuman	en:cuman	f0c04fa6fa
 F	古英語|cunnan	en:cunnan	2df845cb34
 F	古英語|cuppe	en:cuppe	7341ebd793
 F	古英語|curs	en:curs	76c393ca8a
@@ -12008,21 +12370,25 @@ F	古英語|cyning	en:cyning	a6393fcef0
 F	古英語|cynn	en:cynn	7ffdf5bddd
 F	古英語|cȳta	en:cyta	1460f6abe2
 F	古英語|d	-文字	3ffee20865
+F	古英語|dā	en:da	87a6eb571b
 F	古英語|dæd	en:dæd	6088a40241
 F	古英語|dǣd	en:dæd	77171f113e
-F	古英語|dæg	en:dæg	f24c192c4a
-F	古英語|dǣlan	en:dælan	36815ca676
+F	古英語|dæg	en:dæg	d64c406ff7
+F	古英語|dǣlan	en:dælan	aa88b39a15
 F	古英語|dāg	en:dag	612333adb5
 F	古英語|dagung	en:dagung	b7433aadb0
+F	古英語|dāl	en:dal	109caacc98
 F	古英語|dead	en:dead	44774ef802
+F	古英語|dēad	en:dead	d37ced100f
 F	古英語|dēaf	en:deaf	59b08943d3
 F	古英語|dēag	en:deag	82566ce2ff
 F	古英語|death	en:death	2f2c650d04
 F	古英語|dēman	en:deman	b12ddfabfb
 F	古英語|denn	en:denn	70f2156149
-F	古英語|dēop	en:deop	b1a0928519
+F	古英語|dēop	en:deop	337cbc21b6
 F	古英語|deorc	en:deorc	043fe455cf
-F	古英語|dēore	en:deore	b810a0bfc9
+F	古英語|dēore	en:deore	806e2d32d7
+F	古英語|dēorling	en:deorling	6087b38afb
 F	古英語|dīc	en:dic	9f007955fc
 F	古英語|dīge	en:dige	9b8f7dcf3b
 F	古英語|dimm	en:dimm	f514068c49
@@ -12031,34 +12397,38 @@ F	古英語|docga	en:docga	e705f2f1ad
 F	古英語|dohtor	en:dohtor	7b7f94d658
 F	古英語|dol	en:dol	456bd89200
 F	古英語|dōm	c:ge-dom	d7abbce4d9
-F	古英語|dōn	en:don	0cc7fdcdde
+F	古英語|dōn	en:don	8d35dccce6
+F	古英語|dott	en:dott	fac0cd926a
 F	古英語|dox	en:dox	29029f90a1
-F	古英語|dragan	en:dragan	5ec1e4ae45
+F	古英語|dragan	en:dragan	8c38aa539f
 F	古英語|dreahnian	en:dreahnian	e5e2436715
 F	古英語|drēam	en:dream	31b1a68f59
+F	古英語|dreflian	en:dreflian	86caa78c63
 F	古英語|drencan	en:drencan	6055842420
 F	古英語|drēorig	en:dreorig	745d029508
 F	古英語|drīfan	c:ge-drive	9a39e309f4
-F	古英語|drincan	c:ge-drink	7da8622548
+F	古英語|drincan	c:ge-drink	bee6681867
 F	古英語|dropa	en:dropa	e780a46be4
 F	古英語|dros	en:dros	9752684a81
 F	古英語|drugath	en:drugath	7f2a35efde
 F	古英語|drūsian	en:drusian	80cf44ca1e
 F	古英語|dryge	en:dryge	303514011c
+F	古英語|dryppan	en:dryppan	a38ecf1317
 F	古英語|dūcan	en:ducan	063908c847
 F	古英語|duce	en:duce	3a139357cd
 F	古英語|dūfan	en:dufan	1cf73fa98c
-F	古英語|dumb	en:dumb	1be84f7516
-F	古英語|dūne	en:dune	48549e3412
+F	古英語|dumb	en:dumb	9adef0bc91
+F	古英語|dūne	en:dune	d3ba552eed
 F	古英語|durran	en:durran	9b2b81eea4
 F	古英語|duru	en:duru	c7b4567a86
+F	古英語|dūst	en:dust	c860a5d6ff
 F	古英語|dwellan	en:dwellan	b158f5d633
 F	古英語|dweorg	en:dweorg	926ef0447a
 F	古英語|dwīnan	en:dwinan	22b805b52a
 F	古英語|dyne	en:dyne	be5174d076
 F	古英語|dyppan	en:dyppan	dec021c964
 F	古英語|dysig	en:dysig	16bee5b73e
-F	古英語|ēage	en:eage	71996fae20
+F	古英語|ēage	en:eage	17b096e583
 F	古英語|eahta	en:eahta	ba2aa9cbf3
 F	古英語|eald	en:eald	d97ddec8f2
 F	古英語|eall	en:eall	1cfb7d8bc2
@@ -12066,7 +12436,7 @@ F	古英語|ēare	en:eare	6d5e564e86
 F	古英語|earg	en:earg	d5f83a2d28
 F	古英語|earm	en:earm	f6f2b30704
 F	古英語|earnian	en:earnian	4719a1f49a
-F	古英語|ēast	en:east	b88db670f6
+F	古英語|ēast	en:east	2ff0004368
 F	古英語|ebba	en:ebba	7e436d49fe
 F	古英語|ecg	en:ecg	7943263050
 F	古英語|efen	en:efen	9a69bfafb2
@@ -12082,9 +12452,9 @@ F	古英語|eornost	en:eornost	1ae48afa78
 F	古英語|eorþe	en:eorþe	79c2ae96bf
 F	古英語|ēow	en:eow	71d24e0ded
 F	古英語|ēower	en:eower	d05de3eb7d
-F	古英語|etan	en:etan	adc78b385b
+F	古英語|etan	en:etan	dc141aed6a
 F	古英語|fæder	en:fæder	a5e5ec3e48
-F	古英語|fæger	en:fæger	bebea61c5b
+F	古英語|fæger	en:fæger	6341ef08c4
 F	古英語|fǣr	en:fær	5f49c40349
 F	古英語|fæst	en:fæst	930c74497b
 F	古英語|fæsten	en:fæsten	a980fc5f65
@@ -12096,9 +12466,10 @@ F	古英語|fāh	en:fah	21e130267a
 F	古英語|fām	en:fam	a36adbe50c
 F	古英語|fang	en:fang	2309bbb076
 F	古英語|fann	en:fann	6ea7972f34
+F	古英語|faran	en:faran	12cd7dee6a
 F	古英語|faru	en:faru	6419ca787f
 F	古英語|fast	en:fæsten	8100e5b407
-F	古英語|fealdan	en:fealdan	58414148ee
+F	古英語|fealdan	en:fealdan	53d11cabc9
 F	古英語|fealg	en:fealg	14f07d8d33
 F	古英語|feallan	en:feallan	6e62ff0d7f
 F	古英語|fēawe	en:feawe	47e04364b0
@@ -12110,21 +12481,25 @@ F	古英語|fēol	en:feol	ae2b4797a0
 F	古英語|fēolaga	en:feolaga	20547ac2e5
 F	古英語|feorr	en:feorr	e8cdf4a543
 F	古英語|fēower	en:feower	df8c356735
+F	古英語|fēowertīene niht	en:feowertiene niht	02caff8d11
 F	古英語|fersc	en:fersc	d05422b34a
 F	古英語|fetian	en:fetian	c4b3a39ede
 F	古英語|fetor	en:fetor	d521f09c63
 F	古英語|feþer	en:feþer	c5376feaaa
 F	古英語|ficol	en:ficol	e5fb34e86b
-F	古英語|fīf	en:fif	14d6e246d7
+F	古英語|fīf	en:fif	aaa62ac290
 F	古英語|fīftig	en:fiftig	fcc5c3c6be
+F	古英語|filmen	en:filmen	19e82e82d6
 F	古英語|findan	en:findan	631612abff
 F	古英語|finger	en:finger	f893ae3107
 F	古英語|finn	en:finn	87d336ec6a
-F	古英語|fisc	en:fisc	3b97505e99
+F	古英語|fisc	en:fisc	6ea986080d
+F	古英語|fithele	en:fithele	31dfe881c2
 F	古英語|flaesc	en:flaesc	6b23fd6f8b
 F	古英語|flēogan	en:fleogan	1852c8608b
 F	古英語|flēon	en:fleon	6df4e70c12
-F	古英語|flēotan	en:fleotan	dc95a8f124
+F	古英語|flēot	en:fleot	92501e7c67
+F	古英語|flēotan	en:fleotan	00e2e662e9
 F	古英語|flett	en:flett	c09cd11539
 F	古英語|flocc	en:flocc	05fea552e8
 F	古英語|flōd	en:flod	f5c2143212
@@ -12141,7 +12516,7 @@ F	古英語|foran	en:foran	77f9463441
 F	古英語|forbēodan	en:forbeodan	83c91e24d9
 F	古英語|forberan	en:forberan	d67d6da89d
 F	古英語|forca	en:forca	0ab857fb56
-F	古英語|fore	c:ge-fore	92eecb5ee5
+F	古英語|fore	c:ge-fore	75efe04698
 F	古英語|foresteall	en:foresteall	779931da9e
 F	古英語|foreweard	en:foreweard	1e8f2aefc6
 F	古英語|forgān	en:forgan	32b56f50e5
@@ -12151,13 +12526,16 @@ F	古英語|forma	en:forma	7c9074148a
 F	古英語|formest	en:formest	2584dd13de
 F	古英語|forsacan	en:forsacan	2a44b77b71
 F	古英語|forth	c:ge-fore	ba3245a297
+F	古英語|forþ	en:forþ	e9ed0df97d
 F	古英語|fōstrian	en:fostrian	facf40009e
-F	古英語|fōt	en:fot	33286175f6
+F	古英語|fōt	en:fot	b63a37ca32
 F	古英語|fox	en:fox	086039517e
 F	古英語|fram	en:fram	e62a75f732
 F	古英語|framian	en:framian	6305ede25c
-F	古英語|frēo	en:freo	47a4fc8e18
-F	古英語|frēond	en:freond	61bff3f62e
+F	古英語|Franca	en:franca	634c46ca87
+F	古英語|frencisc	en:frencisc	c582250742
+F	古英語|frēo	en:freo	af51f28d24
+F	古英語|frēond	en:freond	ded23209dd
 F	古英語|frēosan	en:freosan	510c2651ac
 F	古英語|fretan	en:fretan	c64e276368
 F	古英語|frogga	en:frogga	950063043e
@@ -12170,12 +12548,13 @@ F	古英語|furðor	en:furðor	0855a500d1
 F	古英語|fyllan	c:ge-full	d0697b780a
 F	古英語|fylth	en:fylth	2ba6b006ae
 F	古英語|fȳr	en:fyr	7103e61d1e
-F	古英語|fyrst	en:fyrst	ddcb902783
+F	古英語|fyrst	en:fyrst	e7ea3fb2fb
 F	古英語|fȳst	en:fyst	70ebb32ad3
 F	古英語|gād	en:gad	8db5011e38
 F	古英語|gaderian	en:gaderian	d84033dd09
 F	古英語|gamen	en:gamen	3f7ffc3fa0
 F	古英語|gān	en:gan	0fa0c57f50
+F	古英語|gang	en:gang	6d6886ee65
 F	古英語|gānian	en:ganian	b96e79ccb3
 F	古英語|gāst	en:gast	7d48dc60c8
 F	古英語|gāt	en:gat	d97dce0cc7
@@ -12183,9 +12562,10 @@ F	古英語|gēa	en:gea	67a6e57fe2
 F	古英語|gēar	en:gear	c7f8bd6eb3
 F	古英語|geard	en:geard	afd7095bcb
 F	古英語|gearn	en:gearn	1ddb779ee4
-F	古英語|geat	en:geat	847193161e
+F	古英語|geat	en:geat	901c62bb59
 F	古英語|gebūr	en:gebur	f09414dd87
 F	古英語|gecynde	en:gecynde	68c98b172f
+F	古英語|gedæfte	en:gedæfte	6cec109d84
 F	古英語|geforðian	en:geforðian	05d0746318
 F	古英語|gegn	en:gegn	b171cfcb0f
 F	古英語|gelīc	en:gelic	36489be126
@@ -12201,7 +12581,7 @@ F	古英語|geong	en:geong	127a38643b
 F	古英語|ġeostran dæg	en:geostran dæg	d72483d2ad
 F	古英語|gerecenian	en:gerecenian	b8324c86a7
 F	古英語|gesceap	en:gesceap	73fefc41f5
-F	古英語|gesiht	en:gesiht	41924ffb0e
+F	古英語|gesiht	en:gesiht	8d6ed5a74d
 F	古英語|gesund	en:gesund	09e160a94a
 F	古英語|getæl	en:getæl	d35e3d801a
 F	古英語|gewær	en:gewær	5602d4c664
@@ -12215,16 +12595,17 @@ F	古英語|gīet	en:giet	333faaa5f9
 F	古英語|gif	en:gif	c93b1cadef
 F	古英語|gīse	en:gise	d8a787bea7
 F	古英語|gist	en:gist	fe65fef5a1
-F	古英語|glæd	en:glæd	b64419aace
+F	古英語|glæd	en:glæd	fb36081c11
 F	古英語|glæs	c:ge-glow	9a75e925f8
 F	古英語|glēo	en:gleo	dccf62b641
 F	古英語|glōf	en:glof	3df63bb92e
 F	古英語|glōwan	c:ge-glow	3dff89bf82
 F	古英語|gnagan	en:gnagan	b940edffd8
-F	古英語|god	en:god	a2ab9bfb11
-F	古英語|gōd	en:good	44597676d4
+F	古英語|god	en:god	203b1bc287
+F	古英語|gōd	en:good	8ee5ce9da9
 F	古英語|godsibb	en:godsibb	1b6403245f
-F	古英語|gold	en:gold	9f0db85d2b
+F	古英語|gōdspel	en:godspel	983bf10846
+F	古英語|gold	en:gold	737c696719
 F	古英語|gōma	en:goma	1608067ec0
 F	古英語|grǣdig	en:grædig	c65586f9a7
 F	古英語|græf	en:græf	6a84963b75
@@ -12251,52 +12632,57 @@ F	古英語|gydig	en:gydig	6cd115db3a
 F	古英語|gylt	en:gylt	d0dd56d3ba
 F	古英語|gyrdan	en:gyrdan	0de8ed1e1d
 F	古英語|habban	en:habban	b29097446b
-F	古英語|haccian	en:haccian	f451eac6e0
+F	古英語|haccian	en:haccian	a2eec07b01
 F	古英語|hæc	en:hæc	cc524545cb
 F	古英語|hæfen	en:hæfen	3ec06450f0
 F	古英語|hælan	c:ge-whole	84ed3ebab9
 F	古英語|hǣlan	c:ge-whole	9a80f66678
-F	古英語|hǣr	en:hær	008d5a7dc5
+F	古英語|hǣr	en:hær	95d5fcf107
 F	古英語|hærfest	en:hærfest	66ecd7a70a
+F	古英語|hǣring	en:hæring	98cab87930
 F	古英語|hætt	en:hætt	36f3250980
 F	古英語|hǣtu	en:hætu	3be8dd3f8f
 F	古英語|hafoc	en:hafoc	a8361fd436
+F	古英語|hagol	en:hagol	0b2204eccc
 F	古英語|hal	c:ge-whole	5f042229a6
 F	古英語|hālig	c:ge-whole	e748122c63
 F	古英語|hāligdæg	c:ge-whole	9449d27947
 F	古英語|hām	en:ham	fe71f99cbc
+F	古英語|hamm	en:hamm	3fa07ce241
 F	古英語|hamor	en:hamor	f61fb96475
-F	古英語|hand	en:hand	a2575fb0c2
-F	古英語|hangian	en:hangian	bfd71035ec
+F	古英語|hand	en:hand	20abb2a1bd
+F	古英語|hangian	en:hangian	01f29db879
 F	古英語|hār	en:har	3420c228d8
 F	古英語|hāt	en:hat	7d3fc0f472
-F	古英語|hatian	en:hatian	fdce279ebb
+F	古英語|hatian	en:hatian	7b7e8465c0
 F	古英語|hē	en:he	543e1044f8
-F	古英語|hēafod	en:heafod	5df9eb2447
-F	古英語|hēah	en:heah	8e3bd2c75f
+F	古英語|hēafod	en:heafod	db54274151
+F	古英語|hēah	en:heah	9d01da4f88
 F	古英語|hēahthu	en:heahthu	ffcf651abf
 F	古英語|healdan	en:healdan	354dcb4eb5
-F	古英語|healf	en:healf	a7804ce9c2
+F	古英語|healf	en:healf	635e4f6c3b
 F	古英語|heall	en:heall	5e67d68a45
 F	古英語|hēap	en:heap	ac4cba7398
-F	古英語|heard	en:heard	898ed6426c
+F	古英語|heard	en:heard	3f2aff05a7
 F	古英語|hearge	en:hearge	37e29d6f40
 F	古英語|hearm	en:hearm	36abed6665
 F	古英語|hēawan	en:heawan	f05e761ef0
 F	古英語|hebban	en:hebban	e7327a31f8
 F	古英語|hecg	en:hecg	e7ac0386e6
 F	古英語|hēdan	en:hedan	d789894819
-F	古英語|hefig	en:hefig	9b2712692a
+F	古英語|hefig	en:hefig	0553c808dd
 F	古英語|hēg	en:heg	375b95f0f0
+F	古英語|hel	en:hel	e5850ae886
 F	古英語|hēla	en:hela	8a32fda0f3
+F	古英語|helan	en:helan	07b39019cf
 F	古英語|helpan	en:helpan	e6e45af437
 F	古英語|henn	en:henn	39edfeabd2
 F	古英語|hent	en:hentan	65ac6a98b7
 F	古英語|hentan	en:hentan	2350bc1b38
-F	古英語|heofon	en:heofon	b7fdca573e
+F	古英語|heofon	en:heofon	a929c37d20
 F	古英語|heord	en:heord	1676252545
-F	古英語|heorte	en:heorte	1d73db8169
-F	古英語|hēr	en:her	4e87fae6b8
+F	古英語|heorte	en:heorte	7d24a08537
+F	古英語|hēr	en:her	e86915f1ba
 F	古英語|herebeorg	en:herebeorg	944ed5a02b
 F	古英語|hider	en:hider	06a8b98b8b
 F	古英語|hīeran	en:hieran	ea3b11d492
@@ -12323,10 +12709,13 @@ F	古英語|hlysnan	en:hlysnan	3854bc6d3c
 F	古英語|hnecca	en:hnecca	47dfab2cbf
 F	古英語|hōc	en:hoc	1bce60b215
 F	古英語|hōd	en:hod	dcb2904a2b
+F	古英語|hogg	en:hogg	af33c4693e
 F	古英語|hol	en:hol	8832c64cd9
 F	古英語|holh	en:holh	ab5a9e81b1
 F	古英語|hood	c:ge-hood	8563b40c13
+F	古英語|hopa	en:hopa	492038bc57
 F	古英語|hopian	en:hopian	172c68c136
+F	古英語|horn	en:horn	deb24c7b0d
 F	古英語|hors	en:hors	09de019f39
 F	古英語|hosa	en:hosa	6446a55a58
 F	古英語|hraþe	en:hraþe	41d560376e
@@ -12343,7 +12732,7 @@ F	古英語|hungor	en:hungor	cdbd398dc2
 F	古英語|hungrig	en:hungrig	9698e14429
 F	古英語|hunig	en:hunig	b1e97fafe8
 F	古英語|huntian	en:huntian	f8a399e9bb
-F	古英語|hūs	en:hus	d00f0ecdcc
+F	古英語|hūs	en:hus	184c10df36
 F	古英語|hwā	en:hwa	4abe60db74
 F	古英語|hwæðer	en:hwæðer	afbf714803
 F	古英語|hwael	en:hwael	a8f6fb5ff5
@@ -12364,7 +12753,8 @@ F	古英語|hwīt	en:hwit	0db9e5870f
 F	古英語|hȳd	en:hyd	bb4f30a8aa
 F	古英語|hȳdan	en:hydan	81ab680b51
 F	古英語|hȳf	en:hyf	c36b6861b3
-F	古英語|hyll	en:hyll	dedd24ef0e
+F	古英語|hyll	en:hyll	a3018c955e
+F	古英語|hype	en:hype	73317f9283
 F	古英語|hȳr	en:hyr	399fce98d6
 F	古英語|ic	en:ic	c01b74382f
 F	古英語|īdel	en:idel	f1da6731b1
@@ -12512,7 +12902,7 @@ F	古英語|o	-文字	7e348fbe07
 F	古英語|of	en:of	f829f76cb7
 F	古英語|of dūne	en:of dune	56f43d2ab9
 F	古英語|ofen	en:ofen	5822effe34
-F	古英語|ofer	c:ge-over	a84f76c23c
+F	古英語|ofer	c:ge-over	dcfb1ed102
 F	古英語|on	c:ge-a	3b64771000
 F	古英語|onbūtan	en:onbutan	1f71c23785
 F	古英語|oncnāwan	en:oncnawan	ed426dba26
@@ -12568,7 +12958,7 @@ F	古英語|regn	en:regn	d819311254
 F	古英語|reġn	en:regn	dd388bb295
 F	古英語|rīce	en:rice	5b4f90dbba
 F	古英語|rīdan	c:ge-ride	fbecc968a7
-F	古英語|riht	en:riht	1e4b234677
+F	古英語|riht	en:riht	ff908a4f07
 F	古英語|rima	en:rima	d14f6d44e0
 F	古英語|rinnan	en:rinnan	0b934a420d
 F	古英語|ripan	en:ripan	39ce844195
@@ -12643,7 +13033,7 @@ F	古英語|sēo	en:seo	446d13157e
 F	古英語|sēoc	en:seoc	081e83cb75
 F	古英語|seofon	en:seofon	df37e053c5
 F	古英語|seolfor	en:seolfor	a80dab289a
-F	古英語|sēon	en:seon	542de4648a
+F	古英語|sēon	en:seon	824e2745f9
 F	古英語|sēoþan	en:seoþan	eb217e7fe1
 F	古英語|setlan	en:setlan	52e386b758
 F	古英語|settan	c:ge-sit	23bd634387
@@ -12686,6 +13076,7 @@ F	古英語|spann	en:spann	4fd4d38c88
 F	古英語|sparian	en:sparian	6c928b27f3
 F	古英語|spearca	en:spearca	964e5fe0e7
 F	古英語|spēd	en:sped	effe967ffd
+F	古英語|spel	en:spel	857f959ca3
 F	古英語|spere	en:spere	38a4f0808c
 F	古英語|spillan	en:spillan	73a450b62c
 F	古英語|spinnan	en:spinnan	a4fdda7a77
@@ -12703,7 +13094,7 @@ F	古英語|spura	en:spura	eb52324773
 F	古英語|spurnan	en:spurnan	51a0df118a
 F	古英語|staca	en:staca	985dcd29b2
 F	古英語|stæf	en:stæf	8afed6b30c
-F	古英語|stǣger	en:stæger	b80f934057
+F	古英語|stǣger	en:stæger	18d043f7de
 F	古英語|stǣlwierþe	en:stælwierþe	d86a5d9c9d
 F	古英語|stalu	en:stalu	e24a936db3
 F	古英語|stān	en:stan	7d30cc8d1e
@@ -12815,7 +13206,7 @@ F	古英語|togian	en:togian	e8d84682b6
 F	古英語|tōh	en:toh	8fa947b7dc
 F	古英語|tōl	en:tol	056baaa71c
 F	古英語|toll	en:toll	26e9bb4ca5
-F	古英語|topp	en:topp	4d68fa9740
+F	古英語|topp	en:topp	5d9e13a76d
 F	古英語|tōth	en:toth	0f68c4d394
 F	古英語|tōweard	en:toweard	5cf21aae84
 F	古英語|træppe	en:træppe	d763f79ee2
@@ -12877,7 +13268,7 @@ F	古英語|wecg	en:wecg	11fc4f8f15
 F	古英語|weddian	en:weddian	a95ae965e0
 F	古英語|weder	en:weder	fdd30ac912
 F	古英語|wefan	en:wefan	c48a10f613
-F	古英語|weg	en:weg	9207b20405
+F	古英語|weg	en:weg	153e7d5cff
 F	古英語|wegan	en:wegan	b154419c2b
 F	古英語|wel	en:wel	a7acf5047a
 F	古英語|welig	en:welig	771f8a78d2
@@ -13027,6 +13418,7 @@ F	後期ラテン語|facere	c:fact	e8d518a985
 F	後期ラテン語|frōns	la:frons	27a4243254
 F	後期ラテン語|glūs	la:gluten	5310ee74dc
 F	後期ラテン語|glūten	la:gluten	9ad9271aa3
+F	後期ラテン語|gunna	la:gunna	f9157b2312
 F	後期ラテン語|levis	c:lev	4660ad625b
 F	後期ラテン語|ligāre	c:lig	6ac0ca5386
 F	後期ラテン語|mediānus	-別の語の説明	666d244952
@@ -13203,7 +13595,6 @@ O	47295d88da|in	c:pf-in-into
 O	487751b24d|t	-文字
 O	487833f665|gravis	c:grav
 O	49e342183d|in	c:pf-in-not
-O	4a124a6715|daft	en:defte
 O	4a16b71cc2|tenēre	c:tain
 O	4aa11a76b4|contra	c:pf-contra
 O	4ab01e04d4|windan	-別の語の説明
@@ -13534,7 +13925,6 @@ O	e8a26c4e74|scēadan	-別の語の説明
 O	e8d12c5472|ē	c:pf-ex
 O	e8d12c5472|vādere	c:vad
 O	e93c78196b|contrā	c:pf-contra
-O	e9486cca07|fleet	en:flotian
 O	e9d172326e|attendere	-別の語の説明
 O	e9ff0a83fc|terrere	c:terrere
 O	ea06effe84|al	c:sf-al-n

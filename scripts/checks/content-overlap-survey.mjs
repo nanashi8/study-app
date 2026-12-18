@@ -348,6 +348,15 @@ export const OTHER_PAIRS = {
   'vocab:bacteria|bacterium': form('bacterium は bacteria の単数形。bacteria（準1級）は複数形で「細菌」をまとめて言い、bacterium（1級）は細菌1つを言う。辞書で単数形を引けるように見出しにした'),
   'vocab:chord|cord': diff('spelling', 'chord（和音）と cord（ひも・電気のコード）は同じ発音でつづりの h だけが違う別の語。カタカナではどちらもコードになり、訳語が重なる'),
   'vocab:blob|block': diff('spelling', 'blob（どろっとしたかたまり）と block（四角いかたまり・区画）はつづりが近い別の語で、訳語の「かたまり」が重なるだけ'),
+  // 2026-12-19 同じ依頼の d〜h の見出し語の組
+  'vocab:diagnosis|diagnostic': diff('derived', 'diagnostic（診断の）は diagnosis（診断）の形容詞で、品詞のちがう派生語'),
+  'vocab:disc|disk': form('disc と disk は同じ語の別つづり。音楽などの円盤は disc、コンピューターの記憶装置は disk と書くことが多いので、どちらも見出しにした'),
+  'vocab:general|generic': diff('similar', 'general（一般的な・全体の）と generic（種類全体に当てはまる・ジェネリックの）は同じ語源の別の語で、訳語の「一般的な」が重なるだけ'),
+  'vocab:geographic|geographical': form('geographic と geographical は同じ意味（地理的な）の形容詞の別の形。どちらも辞書でよく使うので見出しにした'),
+  'vocab:glad|gladly': diff('derived', 'gladly（喜んで）は glad（うれしい）の副詞で、品詞のちがう派生語'),
+  'vocab:grateful|gratefully': diff('derived', 'gratefully（感謝して）は grateful（感謝している）の副詞で、品詞のちがう派生語'),
+  'vocab:herd|horde': diff('similar', 'herd（家畜の群れ）と horde（人や動物の大群）は意味の近い別の語'),
+  'vocab:horrible|terrible': diff('similar', 'horrible（ひどくいやな）と terrible（ひどい）は意味の近い別の語で、つづりの -rrible が似ている'),
   // ── 英単語：同じ語の別の形 ──
   'vocab:acknowledgement|acknowledgment': form('つづりの違い（acknowledgement と acknowledgment）だけの同じ語を2つの見出しで登録。どちらも準1級・名詞で、意味も「承認・認めること・謝辞」で同じ'),
   'vocab:claim|claims': form('複数形 claims（準1級・名詞「主張・請求」）の見出し。claim（3級）が名詞の「主張」を持ち、「請求」も単数の claim の意味で、複数形だけの意味はない'),

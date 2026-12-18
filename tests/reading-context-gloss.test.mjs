@@ -36,7 +36,8 @@ test('押せる語と熟語の全件で、下線の下の意味が決まって�
   // 人が⑤和訳と照らして決めた意味（あります など）に移した。意味が1つ −78・読んだ +78
   // （requests/2026-12-17-form-description-glosses.json）。
   // 2026-12-18、英和辞書の抜けを見出し語にして辞書の意味が変わり、意味が1つ −23・直訳で決まる +9・読んだ +14（合計は同じ）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.deepEqual(counts, { one: 15732 + 606 + 237 - 1853 - 78 - 23, auto: 13414 + 353 - 24 - 524 - 1947 + 9, read: 16861 + 427 + 24 - 515 + 3800 + 78 + 14 })
+  // 2026-12-19、同じ依頼の d〜h で、意味が1つ −64・直訳で決まる +13・読んだ +51（合計は同じ）。
+  assert.deepEqual(counts, { one: 15732 + 606 + 237 - 1853 - 78 - 23 - 64, auto: 13414 + 353 - 24 - 524 - 1947 + 9 + 13, read: 16861 + 427 + 24 - 515 + 3800 + 78 + 14 + 51 })
 })
 
 test('下線の下の意味は1つで、品詞名・別の意味の並び・説明の文を含まない', () => {
@@ -87,6 +88,8 @@ test('下線の下の意味は⑤和訳の言い方にそろう（improve は「
   // （requests/2026-12-17-compound-noun-gloss.json）。
   // 2026-12-17、下線の意味を⑤和訳と照らして人が決め直し、和訳の言い方にそろえる処理を通らなくなった27件が減って 767件
   // （requests/2026-12-17-all-gloss-translation-check.json）。
-  assert.equal(aligned.length, 819 + 6 - 31 - 27)
+  // 2026-12-19、英和辞書の抜け（d〜h）で辞書の意味が増え、和訳にそろえる処理から台帳の決定に移った5件が減って 762件
+  // （requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(aligned.length, 819 + 6 - 31 - 27 - 5)
   assert.equal(readingContextGloss('p_2_quiet_technology', 19, 6, ''), '改善する')
 })

@@ -8,7 +8,8 @@ import { confusablesFor } from '../src/lib/wordRelations.js'
 test('カタカナで似て見える組を全件決めている（載せるか、載せない理由）', () => {
   const gaps = katakanaLookalikeGaps()
   // 2026-12-18、英和辞書の抜けを見出し語にして、カタカナで似て見える組が37組増えた（全部決めた）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(gaps.pairs, 575)
+  // 2026-12-19、同じ依頼で d〜h の見出し語を足して19組増えた（全部決めた）。
+  assert.equal(gaps.pairs, 575 + 19)
   assert.equal(gaps.listed, 50)
   assert.deepEqual(gaps.undecided, [])
   assert.deepEqual(gaps.stale, [])

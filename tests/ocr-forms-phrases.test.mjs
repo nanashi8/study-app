@@ -102,8 +102,11 @@ test('forms-all-headwords：変化形が別の見出し語と同じつづりな�
     const candidate = plain.find((entry) => entry.headword === head)
     assert.ok(candidate && !candidate.alternative, head)
   }
-  // 品詞の変化形でない並び（evening を even の ing 形にしない）。
-  assert.equal(matchOcrTextToWords('evening', ALL_WORDS).candidates.some((entry) => entry.headword === 'even'), false)
+  // 品詞の変化形でない並び（evening を even の ing 形として選ばない）。2026-12-19 に even へ動詞「平らにする」を足し、
+  // evening は even の ing 形にもなったので、found の find と同じく、最初は選ばない候補にだけ出す（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  const evening = matchOcrTextToWords('evening', ALL_WORDS).candidates
+  assert.equal(evening.find((entry) => entry.headword === 'evening')?.alternative, false)
+  assert.ok(evening.every((entry) => entry.headword !== 'even' || entry.alternative), 'even は最初は選ばない')
 })
 
 // 照らす型から、空きを埋めて先頭の動詞を過去形にした文を作る。

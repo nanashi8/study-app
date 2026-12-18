@@ -1,5 +1,5 @@
 {
-  "about": "英和辞書で引けるか（scripts/checks/basic-word-coverage.mjs）の母集団のうち、見出し語にしない語と理由。kind は not-a-word（実在しない切れ端・ほかの語の一部）・name（人名・地名など固有の名前）・offensive（下品な語・差別語）・variant（別の見出し語の別つづり。of に元の見出し語）・abbreviation（略語・記号）・rare（学習でまず出会わない、まれな語）",
+  "about": "英和辞書で引けるか（scripts/checks/basic-word-coverage.mjs）の母集団のうち、見出し語にしない語と理由。kind は not-a-word（実在しない切れ端・ほかの語の一部）・name（人名・地名など固有の名前）・offensive（下品な語・差別語・性的な語）・variant（別の見出し語の別つづり。of に元の見出し語）・abbreviation（略語・記号）・rare（学習でまず出会わない、まれな語）",
   "words": {
     "ass": {
       "kind": "offensive",
@@ -81,6 +81,79 @@
     "cums": {
       "kind": "offensive",
       "reason": "性的な下品な語"
+    },
+    "derange": {
+      "kind": "rare",
+      "reason": "動詞 derange（狂わせる）はまれで、形容詞 deranged を見出し語にしてある"
+    },
+    "deranges": {
+      "kind": "rare",
+      "reason": "まれな動詞 derange の形。形容詞 deranged を見出し語にしてある"
+    },
+    "deranging": {
+      "kind": "rare",
+      "reason": "まれな動詞 derange の形。形容詞 deranged を見出し語にしてある"
+    },
+    "destine": {
+      "kind": "rare",
+      "reason": "動詞 destine（運命づける）はまれで、形容詞 destined を見出し語にしてある"
+    },
+    "destines": {
+      "kind": "rare",
+      "reason": "まれな動詞 destine の形。形容詞 destined を見出し語にしてある"
+    },
+    "destining": {
+      "kind": "rare",
+      "reason": "まれな動詞 destine の形。形容詞 destined を見出し語にしてある"
+    },
+    "duff": {
+      "kind": "rare",
+      "reason": "イギリス英語のくだけた言い方（だめな・役に立たない）で、学習でまず出会わない"
+    },
+    "em": {
+      "kind": "abbreviation",
+      "reason": "them を短くしたくだけた書き方（'em）や、印刷の長さの単位で、ふつうの語として学ぶ語ではない"
+    },
+    "excepted": {
+      "kind": "rare",
+      "reason": "動詞 except（除外する）はまれ。前置詞 except を見出し語にしてある"
+    },
+    "excepting": {
+      "kind": "rare",
+      "reason": "動詞 except（除外する）の形で、まれ。前置詞 except を見出し語にしてある"
+    },
+    "excepts": {
+      "kind": "rare",
+      "reason": "動詞 except（除外する）の形で、まれ。前置詞 except を見出し語にしてある"
+    },
+    "flawing": {
+      "kind": "rare",
+      "reason": "動詞 flaw（傷つける）はまれ。名詞 flaw と形容詞 flawed を見出し語にしてある"
+    },
+    "graffito": {
+      "kind": "variant",
+      "reason": "graffiti の単数形で、ふつうは graffiti を使う",
+      "of": "graffiti"
+    },
+    "grands": {
+      "kind": "rare",
+      "reason": "grand を名詞（グランドピアノ・1000ドル）に使った複数形で、まれ"
+    },
+    "grosses": {
+      "kind": "rare",
+      "reason": "gross を名詞（12ダース）や動詞（総収入を上げる）に使った形で、まれ"
+    },
+    "hes": {
+      "kind": "not-a-word",
+      "reason": "he's をアポストロフィなしで書いた形で、ふつうの語ではない"
+    },
+    "hided": {
+      "kind": "rare",
+      "reason": "hide の過去形はふつう hid。hided は「（動物の）皮をはぐ」のまれな動詞の形"
+    },
+    "ho": {
+      "kind": "rare",
+      "reason": "笑い声や呼び声（ho ho など）を表すまれな語"
     }
   }
 }

@@ -104,6 +104,10 @@ export const WORD_SENSES = Object.freeze({
       meaning: '罰金',
       example: Object.freeze({ en: 'He paid a fine for parking there.', ja: '彼はそこに駐車した罰金を払った。' }),
     }),
+    Object.freeze({
+      pos: '動', level: 'pre2', meaning: '罰金を科す',
+      example: Object.freeze({ en: 'He was fined for parking in the wrong place.', ja: '彼は違う場所に駐車して罰金を科された。' }),
+    }),
   ]),
   sound: Object.freeze([
     Object.freeze({
@@ -225,6 +229,10 @@ export const WORD_SENSES = Object.freeze({
       level: 'pre2',
       meaning: '偶数の・互角の',
       example: Object.freeze({ en: 'Two and four are even numbers.', ja: '2と4は偶数だ。' }),
+    }),
+    Object.freeze({
+      pos: '動', level: '1', meaning: '平らにする・（even out で）ならす',
+      example: Object.freeze({ en: 'Prices will even out over time.', ja: '物価は時間がたつと落ち着くだろう。' }),
     }),
   ]),
   air: Object.freeze([
@@ -1029,6 +1037,228 @@ export const WORD_SENSES = Object.freeze({
     Object.freeze({
       pos: '動', level: '1', meaning: '（筋肉が）けいれんする・窮屈にする',
       example: Object.freeze({ en: 'My leg cramped while I was running.', ja: '走っている間に足がつった。' }),
+    }),
+  ]),
+  debate: Object.freeze([
+    Object.freeze({
+      pos: '動', level: 'pre2', meaning: '討論する・よく考える',
+      example: Object.freeze({ en: 'We debated the issue for two hours.', ja: '私たちはその問題について2時間討論した。' }),
+    }),
+  ]),
+  design: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '3', meaning: '設計する・デザインする',
+      example: Object.freeze({ en: 'She designed her own dress.', ja: '彼女は自分のドレスをデザインした。' }),
+    }),
+  ]),
+  detail: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '1', meaning: '詳しく述べる',
+      example: Object.freeze({ en: 'The report details the causes of the accident.', ja: 'その報告書は事故の原因を詳しく述べている。' }),
+    }),
+  ]),
+  document: Object.freeze([
+    Object.freeze({
+      pos: '動', level: 'pre1', meaning: '記録する・文書にする',
+      example: Object.freeze({ en: 'The scientist documented every step of the experiment.', ja: 'その科学者は実験のすべての手順を記録した。' }),
+    }),
+  ]),
+  doom: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '1', meaning: '（悪い結果に）運命づける',
+      example: Object.freeze({ en: 'The plan was doomed from the start.', ja: 'その計画は最初から失敗する運命だった。' }),
+    }),
+  ]),
+  draft: Object.freeze([
+    Object.freeze({
+      pos: '動', level: 'pre1', meaning: '下書きする・草案を作る',
+      example: Object.freeze({ en: 'I drafted a letter to the mayor.', ja: '私は市長への手紙の下書きを書いた。' }),
+    }),
+  ]),
+  dry: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '4', meaning: '乾かす・乾く',
+      example: Object.freeze({ en: 'Hang your towel outside to dry it.', ja: 'タオルを外に干して乾かしなさい。' }),
+    }),
+  ]),
+  dynamic: Object.freeze([
+    Object.freeze({
+      pos: '名', level: '1', meaning: '（dynamics で）力学・原動力・（人々の間の）力関係',
+      example: Object.freeze({ en: 'The dynamics of the team changed after the new coach came.', ja: '新しいコーチが来てから、チームの中の力関係が変わった。' }),
+    }),
+  ]),
+  edit: Object.freeze([
+    Object.freeze({
+      pos: '動', level: 'pre2', meaning: '編集する・手を入れる',
+      example: Object.freeze({ en: 'She edited the school newspaper.', ja: '彼女は学校新聞を編集した。' }),
+    }),
+  ]),
+  electronic: Object.freeze([
+    Object.freeze({
+      pos: '名', level: '2', meaning: '（electronics で）電子工学・電子機器',
+      example: Object.freeze({ en: 'My brother studies electronics at college.', ja: '兄は大学で電子工学を学んでいる。' }),
+    }),
+  ]),
+  empty: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '3', meaning: '空にする・空になる',
+      example: Object.freeze({ en: 'Please empty the trash can.', ja: 'ごみ箱を空にしてください。' }),
+    }),
+  ]),
+  engineer: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '1', meaning: '（計画などを）巧みに仕組む・設計する',
+      example: Object.freeze({ en: 'The bridge was engineered to resist earthquakes.', ja: 'その橋は地震に耐えるように設計された。' }),
+    }),
+  ]),
+  equivalent: Object.freeze([
+    Object.freeze({
+      pos: '名', level: 'pre1', meaning: '同等のもの・相当するもの',
+      example: Object.freeze({ en: 'There is no English equivalent for this Japanese word.', ja: 'この日本語に相当する英語はない。' }),
+    }),
+  ]),
+  exchange: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '3', meaning: '交換する・両替する',
+      example: Object.freeze({ en: 'Can I exchange this shirt for a bigger one?', ja: 'このシャツをもっと大きいものと交換できますか。' }),
+    }),
+  ]),
+  exercise: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '3', meaning: '運動する・（力などを）使う',
+      example: Object.freeze({ en: 'I exercise in the park every morning.', ja: '私は毎朝公園で運動する。' }),
+    }),
+  ]),
+  experience: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '3', meaning: '経験する',
+      example: Object.freeze({ en: 'Many people experienced the earthquake.', ja: '多くの人がその地震を経験した。' }),
+    }),
+  ]),
+  extra: Object.freeze([
+    Object.freeze({
+      pos: '名', level: 'pre2', meaning: '余分なもの・追加料金・（映画の）エキストラ',
+      example: Object.freeze({ en: 'The hotel charges extra for breakfast.', ja: 'そのホテルは朝食に追加料金をとる。' }),
+    }),
+  ]),
+  extreme: Object.freeze([
+    Object.freeze({
+      pos: '名', level: 'pre1', meaning: '極端・極度',
+      example: Object.freeze({ en: 'He went from one extreme to the other.', ja: '彼は極端から極端へ走った。' }),
+    }),
+  ]),
+  fashion: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '1', meaning: '（手で）作る・形作る',
+      example: Object.freeze({ en: 'He fashioned a boat out of wood.', ja: '彼は木でボートを作った。' }),
+    }),
+  ]),
+  feature: Object.freeze([
+    Object.freeze({
+      pos: '動', level: 'pre2', meaning: '特集する・（主役として）登場させる',
+      example: Object.freeze({ en: 'The magazine featured a story about young farmers.', ja: 'その雑誌は若い農家についての記事を特集した。' }),
+    }),
+  ]),
+  fire: Object.freeze([
+    Object.freeze({
+      pos: '動', level: 'pre2', meaning: '（銃を）撃つ・解雇する',
+      example: Object.freeze({ en: 'The company fired three workers.', ja: 'その会社は3人の従業員を解雇した。' }),
+    }),
+  ]),
+  fish: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '4', meaning: '釣りをする・魚をとる',
+      example: Object.freeze({ en: 'We fished in the lake all afternoon.', ja: '私たちは午後ずっと湖で釣りをした。' }),
+    }),
+  ]),
+  fit: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '3', meaning: '（大きさが）合う・ぴったり入る',
+      example: Object.freeze({ en: 'These shoes fit me perfectly.', ja: 'この靴は私にぴったり合う。' }),
+    }),
+  ]),
+  flag: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '1', meaning: '印をつける・（力が）弱まる',
+      example: Object.freeze({ en: 'The teacher flagged the mistakes in red.', ja: '先生は間違いに赤で印をつけた。' }),
+    }),
+  ]),
+  flood: Object.freeze([
+    Object.freeze({
+      pos: '動', level: 'pre2', meaning: '水びたしにする・殺到する',
+      example: Object.freeze({ en: 'The river flooded the town.', ja: '川がその町を水びたしにした。' }),
+    }),
+  ]),
+  fool: Object.freeze([
+    Object.freeze({
+      pos: '動', level: 'pre2', meaning: 'だます',
+      example: Object.freeze({ en: 'Don\'t be fooled by his smile.', ja: '彼の笑顔にだまされてはいけない。' }),
+    }),
+  ]),
+  format: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '1', meaning: '書式を整える・（ディスクを）初期化する',
+      example: Object.freeze({ en: 'Format the report before you print it.', ja: '印刷する前に報告書の書式を整えなさい。' }),
+    }),
+  ]),
+  free: Object.freeze([
+    Object.freeze({
+      pos: '動', level: 'pre2', meaning: '自由にする・解放する',
+      example: Object.freeze({ en: 'The prisoners were freed after the war.', ja: '捕虜たちは戦争のあと解放された。' }),
+    }),
+  ]),
+  fund: Object.freeze([
+    Object.freeze({
+      pos: '動', level: 'pre1', meaning: '資金を出す',
+      example: Object.freeze({ en: 'The project is funded by the city.', ja: 'その計画は市が資金を出している。' }),
+    }),
+  ]),
+  gear: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '1', meaning: '（to と）〜に合わせる・向ける',
+      example: Object.freeze({ en: 'The course is geared to beginners.', ja: 'その講座は初心者向けに作られている。' }),
+    }),
+  ]),
+  genetic: Object.freeze([
+    Object.freeze({
+      pos: '名', level: '2', meaning: '（genetics で）遺伝学',
+      example: Object.freeze({ en: 'She wants to study genetics at university.', ja: '彼女は大学で遺伝学を学びたいと思っている。' }),
+    }),
+  ]),
+  head: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '3', meaning: '（〜へ）向かう・先頭に立つ',
+      example: Object.freeze({ en: 'We headed for the station after school.', ja: '私たちは放課後、駅へ向かった。' }),
+    }),
+  ]),
+  house: Object.freeze([
+    Object.freeze({
+      pos: '動', level: 'pre1', meaning: '住まわせる・収容する',
+      example: Object.freeze({ en: 'The museum houses many old paintings.', ja: 'その美術館には多くの古い絵が収められている。' }),
+    }),
+  ]),
+  hundred: Object.freeze([
+    Object.freeze({
+      pos: '名', level: '4', meaning: '（hundreds で）何百・多数',
+      example: Object.freeze({ en: 'Hundreds of people came to the festival.', ja: '何百人もの人がその祭りに来た。' }),
+    }),
+  ]),
+  diagnostic: Object.freeze([
+    Object.freeze({
+      pos: '名', level: '1', meaning: '（機械・病気の）診断・（diagnostics で）診断のしかた',
+      example: Object.freeze({ en: 'The mechanic ran a diagnostic on the engine.', ja: '整備士はエンジンの診断をした。' }),
+    }),
+  ]),
+  dot: Object.freeze([
+    Object.freeze({
+      pos: '動', level: '1', meaning: '点を打つ・点在する',
+      example: Object.freeze({ en: 'Small islands dot the sea.', ja: '小さな島々が海に点在している。' }),
+    }),
+  ]),
+  graphic: Object.freeze([
+    Object.freeze({
+      pos: '名', level: '1', meaning: '（graphics で）画像・グラフィックス',
+      example: Object.freeze({ en: 'The game has amazing graphics.', ja: 'そのゲームは画像がすばらしい。' }),
     }),
   ]),
 })

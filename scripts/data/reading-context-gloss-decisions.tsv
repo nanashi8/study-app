@@ -282,7 +282,7 @@ p_pre2plus_repair_cafes	19	9	replacement	交換・後任・代替品	取りか�
 p_pre2plus_repair_cafes	19	13	unavailable	利用できない・入手できない	ときに手に入りません	手に入らない
 p_pre2plus_repair_cafes	19	15	too	〜も・〜すぎる	あるいは高すぎます	〜すぎる
 p_pre2plus_repair_cafes	20	1	modern	現代の・近代の	いくつかの今の製品は	現代の
-p_pre2plus_repair_cafes	20	5	designed	設計・デザイン(する)	作られてもいます	作られた
+p_pre2plus_repair_cafes	20	5	designed	設計・デザイン(する)・設計する・デザインする	作られてもいます	作られた
 p_pre2plus_repair_cafes	20	6	so	だから・とても	それらが〜ように	〜するように
 p_pre2plus_repair_cafes	20	7	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	それらが〜ように	〜するように
 p_pre2plus_repair_cafes	20	8	they	彼ら(彼女ら・それら)は	それらが〜ように	それらが
@@ -449,7 +449,7 @@ p_pre1_resilient_cities	3	6	need	必要とする・必要・需要・困って�
 p_pre1_resilient_cities	3	7	a	1つの・ある（不定冠詞）	もっと広い枠組みを	1つの
 p_pre1_resilient_cities	3	8	broader	幅広い・広範な	もっと広い枠組みを	幅広い
 p_pre1_resilient_cities	4	0	One	1つ(の)・(漠然と)人	理由の一つは	1つの
-p_pre1_resilient_cities	4	6	designed	設計・デザイン(する)	一つの目的のために作られた	設計された
+p_pre1_resilient_cities	4	6	designed	設計・デザイン(する)・設計する・デザインする	一つの目的のために作られた	設計された
 p_pre1_resilient_cities	4	8	a	1つの・ある（不定冠詞）	一つの目的のために作られた	1つの
 p_pre1_resilient_cities	4	11	can	〜できる・〜してよい・缶・缶詰・缶詰にする	もたらしうる	〜することがある
 p_pre1_resilient_cities	4	12	have	持つ・経験する・食べる	もたらしうる	もたらす
@@ -822,7 +822,7 @@ p_1_collective_memory	34	14	capacity	容量・収容力・能力	力を	能力
 p_1_collective_memory	34	15	to	〜へ・〜に	区別する	〜する（ための）
 p_1_collective_memory	34	18	revision	改訂・修正	注意深い見直しを	見直し
 p_1_collective_memory	34	20	deliberate	意図的な・慎重な・よく話し合って考える	わざとゆがめることから	意図的な
-p_1_collective_memory	34	21	distortion	歪曲・ゆがみ	わざとゆがめることから	歪曲
+p_1_collective_memory	34	21	distortion	ゆがみ・歪曲	わざとゆがめることから	歪曲
 p_1_collective_memory	35	6	they	彼ら(彼女ら・それら)は	なぜならそれらは	それらは
 p_1_collective_memory	35	14	a	1つの・ある（不定冠詞）	集団への	1つの
 p_1_collective_memory	35	18	than	〜よりも・〜に比べて	ねばり強い調べより	〜よりも
@@ -1087,7 +1087,7 @@ p_pre2_later_school_start	11	7	to	〜へ・〜に	世話をすることを	〜�
 p_pre2_later_school_start	11	p:curr_idm_pre2_care_for:8,9	care for	〜の世話をする・〜を好む	世話をすることを	〜の世話をする
 p_pre2_later_school_start	11	10	younger	若い・幼い	下のきょうだいの	年下の
 p_pre2_later_school_start	12	1	one	1つ(の)・(漠然と)人	ある学校では	ある
-p_pre2_later_school_start	12	5	design	設計・デザイン(する)	作るのを手伝いました	作る
+p_pre2_later_school_start	12	5	design	設計・デザイン(する)・設計する・デザインする	作るのを手伝いました	作る
 p_pre2_later_school_start	12	12	a	1つの・ある（不定冠詞）	バスの時刻表を	1つの
 p_pre2_later_school_start	13	11	for	〜のために・〜の間	まる1年間	〜の間
 p_pre2_later_school_start	13	12	a	1つの・ある（不定冠詞）	まる1年間	1つの
@@ -1249,7 +1249,7 @@ p_2_online_health_claims	1	17	a	1つの・ある（不定冠詞）	1日のうち
 p_2_online_health_claims	2	2	may	〜かもしれない・〜することがある（助動詞）	聞こえるかもしれません	〜かもしれない
 p_2_online_health_claims	2	3	sound	音・物音・〜に聞こえる・〜のようだ・健全な・しっかりした・(眠りが)深い	聞こえるかもしれません	聞こえる
 p_2_online_health_claims	2	6	may	〜かもしれない・〜することがある（助動詞）	そして持ち出しさえするかもしれません	〜かもしれない
-p_2_online_health_claims	2	7	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	そして持ち出しさえするかもしれません	〜さえ
+p_2_online_health_claims	2	7	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	そして持ち出しさえするかもしれません	〜さえ
 p_2_online_health_claims	2	9	a	1つの・ある（不定冠詞）	科学の研究を	1つの
 p_2_online_health_claims	3	3	alone	一人で・それだけで	こうした細かい点だけでは	〜だけで
 p_2_online_health_claims	3	4	do	する・（疑問・否定の助動詞）	示しません	（打ち消しの文を作る）
@@ -1399,7 +1399,7 @@ p_pre1_cashless_inclusion	6	6	struggle	もがく・奮闘する	しかし苦労�
 p_pre1_cashless_inclusion	6	7	with	〜と一緒に・〜で	少しの手数料や複雑なパスワードや	〜に苦労する
 p_pre1_cashless_inclusion	6	9	fees	料金・謝礼	少しの手数料や複雑なパスワードや	手数料
 p_pre1_cashless_inclusion	6	13	interfaces	インターフェース・接点	あるいは画面に	画面
-p_pre1_cashless_inclusion	6	17	designed	設計・デザイン(する)	（その画面は）作られていない	作られた
+p_pre1_cashless_inclusion	6	17	designed	設計・デザイン(する)・設計する・デザインする	（その画面は）作られていない	作られた
 p_pre1_cashless_inclusion	7	0	For	〜のために・〜の間	こうした利用者にとって	〜にとって
 p_pre1_cashless_inclusion	7	3	refusing	断る・拒否する	現金を受けつけないことは	拒否すること
 p_pre1_cashless_inclusion	7	p:curr_idm_4_more_than:6,7	more than	〜より多い・〜を超える	取り除く以上のことをします	〜より多い
@@ -1621,7 +1621,7 @@ p_1_metric_fixation	11	2	may	〜かもしれない・〜することがある（
 p_1_metric_fixation	11	4	difficult	難しい・困難な	手のかかる患者を	難しい
 p_1_metric_fixation	12	2	can	〜できる・〜してよい・缶・缶詰・缶詰にする	よくしうる	〜することがある
 p_1_metric_fixation	12	3	improve	改善する・上達する	よくしうる	よくする
-p_1_metric_fixation	12	10	equivalent	同等の・相当する	それに見合う改善を	同等の
+p_1_metric_fixation	12	10	equivalent	同等の・相当する・同等のもの・相当するもの	それに見合う改善を	同等の
 p_1_metric_fixation	12	14	or	または・あるいは	教育や医療において	または
 p_1_metric_fixation	13	0	Less	より少ない・劣る	もっと見えにくいゆがみが	より少なく
 p_1_metric_fixation	13	1	visible	目に見える・明らかな	もっと見えにくいゆがみが	目に見える
@@ -1794,7 +1794,7 @@ p_1_metric_fixation	39	3	surveillance	監視・見張り	下への見はりを	�
 p_1_metric_fixation	39	13	may	〜かもしれない・〜することがある（助動詞）	弱めるかもしれません	〜かもしれない
 p_1_metric_fixation	39	18	legitimacy	正当性・正統性	正しさの認められ方を	正当性
 p_1_metric_fixation	40	1	who	（疑問詞）誰が・誰／（関係代名詞）〜する(人)／（関係代名詞・継続用法）そしてその人は〜	（その人々は）指標を作る	（〜する）人
-p_1_metric_fixation	40	2	design	設計・デザイン(する)	（その人々は）指標を作る	作る
+p_1_metric_fixation	40	2	design	設計・デザイン(する)・設計する・デザインする	（その人々は）指標を作る	作る
 p_1_metric_fixation	40	4	should	〜すべきだ・〜のはずだ	だから責任を負うべきです	〜すべきだ
 p_1_metric_fixation	40	5	therefore	それゆえ・したがって	だから責任を負うべきです	したがって
 p_1_metric_fixation	40	6	be	〜である・いる（原形）	だから責任を負うべきです	〜である
@@ -2034,7 +2034,7 @@ p_pre2_phone_free_focus	12	8	reported	報告する・報告(名)・レポート(
 p_pre2_phone_free_focus	12	9	fewer	少数の・ほとんどない	もっと少ない中断を	より少ない
 p_pre2_phone_free_focus	13	3	completion	完成・修了	やりとげた割合を	完了
 p_pre2_phone_free_focus	13	4	rates	率・速度・評価する(動)	やりとげた割合を	率
-p_pre2_phone_free_focus	13	11	extra	余分の・追加の・特別な	いくつか多い答えを	余分の
+p_pre2_phone_free_focus	13	11	extra	余分の・追加の・特別な・余分なもの・追加料金・（映画の）エキストラ	いくつか多い答えを	余分の
 p_pre2_phone_free_focus	13	13	as	〜のように・〜なので	証拠としては	〜として
 p_pre2_phone_free_focus	13	17	learning	学問・学識・学習	もっと深い学びの	学び
 p_pre2_phone_free_focus	14	8	liked	好む・〜のような・〜のように・〜に似て	気に入った	気に入った
@@ -2058,7 +2058,7 @@ p_pre2_phone_free_focus	18	1	second	2番目の・秒(名)	2回目のアンケー
 p_pre2_phone_free_focus	18	4	another	もう1つの・別の	もう一つの限界を	もう一つの
 p_pre2_phone_free_focus	18	8	experiment	実験・試み・実験する(動)	その実験の	実験
 p_pre2_phone_free_focus	19	4	unclear	不明瞭な・はっきりしない	わかりにくいと	分かりにくい
-p_pre2_phone_free_focus	19	8	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	スマートフォンがなくても	〜でも
+p_pre2_phone_free_focus	19	8	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	スマートフォンがなくても	〜でも
 p_pre2_phone_free_focus	19	10	a	1つの・ある（不定冠詞）	スマートフォンがなくても	1つの
 p_pre2_phone_free_focus	20	2	could	〜できた・〜できるだろう	支えることができました	〜できた
 p_pre2_phone_free_focus	20	4	attention	注意・注目	集中を	集中
@@ -2244,7 +2244,7 @@ p_2_vertical_farming	8	7	large	大きい・広い	たくさんの電気を	大�
 p_2_vertical_farming	8	8	amounts	量・額・(amount to で)総計〜になる・結局〜に等しい	たくさんの電気を	量
 p_2_vertical_farming	9	9	may	〜かもしれない・〜することがある（助動詞）	つり合わないかもしれません	〜かもしれない
 p_2_vertical_farming	9	11	balance	埋め合わせる・釣り合わせる	つり合わないかもしれません	補う
-p_2_vertical_farming	9	13	extra	余分の・追加の・特別な	よけいなエネルギーの使用と	余分の
+p_2_vertical_farming	9	13	extra	余分の・追加の・特別な・余分なもの・追加料金・（映画の）エキストラ	よけいなエネルギーの使用と	余分の
 p_2_vertical_farming	10	4	power	力・権力・電力	（その農場は）再生できる電力を買う	電力
 p_2_vertical_farming	10	12	may	〜かもしれない・〜することがある（助動詞）	生むかもしれません	〜かもしれない
 p_2_vertical_farming	10	14	a	1つの・ある（不定冠詞）	ちがう差し引きを	1つの
@@ -2603,7 +2603,7 @@ p_1_choice_architecture	12	11	more	より多い・もっと	（その人々は�
 p_1_choice_architecture	12	16	assistance	援助・手助け	あるいは専門家の助けを持つ	助け
 p_1_choice_architecture	12	17	for	〜のために・〜の間	手続きを進めるための	〜のための
 p_1_choice_architecture	12	18	navigating	航行する・操縦する・うまく進む	手続きを進めるための	進める
-p_1_choice_architecture	13	2	feature	特徴・機能	同じ仕組みが	特徴
+p_1_choice_architecture	13	2	feature	特徴・機能・特集する・（主役として）登場させる	同じ仕組みが	特徴
 p_1_choice_architecture	13	3	can	〜できる・〜してよい・缶・缶詰・缶詰にする	助けることがあります	〜することがある
 p_1_choice_architecture	13	4	assist	手伝う・援助する	助けることがあります	助ける
 p_1_choice_architecture	13	5	one	1つ(の)・(漠然と)人	ある集団を	ある
@@ -2988,7 +2988,7 @@ p_pre2plus_rural_bus_future	2	13	cities	都市・市	都市へ移る（につれ
 p_pre2plus_rural_bus_future	3	5	several	いくつかの・数個の	いくつもの路線を	いくつかの
 p_pre2plus_rural_bus_future	3	6	routes	経路・道筋	いくつもの路線を	路線
 p_pre2plus_rural_bus_future	3	9	they	彼ら(彼女ら・それら)は	それらは	それらは
-p_pre2plus_rural_bus_future	3	12	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	1台のバスさえ	〜さえ
+p_pre2plus_rural_bus_future	3	12	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	1台のバスさえ	〜さえ
 p_pre2plus_rural_bus_future	3	13	one	1つ(の)・(漠然と)人	1台のバスさえ	1つの
 p_pre2plus_rural_bus_future	4	0	A	1つの・ある（不定冠詞）	さらなる問題は	1つの
 p_pre2plus_rural_bus_future	5	0	One	1つ(の)・(漠然と)人	ある村は	ある
@@ -3112,12 +3112,12 @@ p_2_space_debris	15	2	have	持つ・経験する・食べる	提案されてき�
 p_2_space_debris	15	6	none	一つもない・誰もいない	そしてそれらのどれも	1つも〜ない
 p_2_space_debris	15	8	them	彼らを・彼らに	そしてそれらのどれも	それらの
 p_2_space_debris	16	0	Some	いくつかの・いくらかの	何人かの技術者は	一部の
-p_2_space_debris	16	1	engineers	技師・エンジニア	何人かの技術者は	技術者
+p_2_space_debris	16	1	engineers	技師・エンジニア・（計画などを）巧みに仕組む・設計する	何人かの技術者は	技術者
 p_2_space_debris	16	3	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	すべての衛星は〜と	〜ということ
 p_2_space_debris	16	6	should	〜すべきだ・〜のはずだ	積むべきだ	〜すべきだ
 p_2_space_debris	16	10	to	〜へ・〜に	軌道を去るための	〜するための
 p_2_space_debris	16	18	mission	使命・任務	その役目の終わりに	使命
-p_2_space_debris	17	2	design	設計・デザイン(する)	作ります	設計する
+p_2_space_debris	17	2	design	設計・デザイン(する)・設計する・デザインする	作ります	設計する
 p_2_space_debris	17	3	nets	網・ネット	あみや磁石を	網
 p_2_space_debris	17	4	and	〜と・そして	あみや磁石を	〜や
 p_2_space_debris	17	6	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	（それらは）とらえられるかもしれない	（〜する）もの
@@ -3201,7 +3201,7 @@ p_pre1_ai_and_work	6	7	highly	大いに・高度に	あるいは何度もくり�
 p_pre1_ai_and_work	6	8	repetitive	繰り返しの多い・単調な	あるいは何度もくり返す計算を	反復的な
 p_pre1_ai_and_work	7	3	produce	生産する・生み出す	作ります	生み出す
 p_pre1_ai_and_work	7	6	and	〜と・そして	下書きや要約やデザインを	〜と
-p_pre1_ai_and_work	7	7	designs	設計・デザイン(する)	下書きや要約やデザインを	デザイン
+p_pre1_ai_and_work	7	7	designs	設計・デザイン(する)・設計する・デザインする	下書きや要約やデザインを	設計
 p_pre1_ai_and_work	7	8	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	（それらは）似ている	（〜する）もの
 p_pre1_ai_and_work	8	0	Tasks	仕事・課題・任務	作業は	作業
 p_pre1_ai_and_work	8	2	seemed	〜のように見える・思われる	（その作業は）安全に見えた	見えていた
@@ -3944,7 +3944,7 @@ p_2_factory_museum	6	7	one	1つ(の)・(漠然と)人	1年の	1つの
 p_2_factory_museum	7	0	They	彼ら(彼女ら・それら)は	彼らは	彼らは
 p_2_factory_museum	7	6	and	〜と・そして	古い写真や注文の帳面や手紙を	〜と
 p_2_factory_museum	8	10	clear	明らかな・明快な・透明な・片づける・取り除く・(空が)晴れる	はっきりと細かく	はっきりした
-p_2_factory_museum	9	1	hundred	100・百	200人が	百
+p_2_factory_museum	9	1	hundred	100・百・（hundreds で）何百・多数	200人が	百
 p_2_factory_museum	9	5	a	1つの・ある（不定冠詞）	講演に	1つの
 p_2_factory_museum	9	8	local	地元の・各駅停車の	地域の歴史についての	地域の
 p_2_factory_museum	10	3	accepted	受け入れる・受け取る	受け入れました	認めた
@@ -4024,7 +4024,7 @@ p_pre2_school_radio	4	0	A	1つの・ある（不定冠詞）	新しい顧問が	
 p_pre2_school_radio	4	10	audience	観客・聴衆	自分たちの聞き手を	聞き手
 p_pre2_school_radio	5	1	members	一員・会員	部員たちは	一員
 p_pre2_school_radio	5	3	a	1つの・ある（不定冠詞）	短いアンケートを	1つの
-p_pre2_school_radio	5	9	hundred	100・百	200の答えを	百
+p_pre2_school_radio	5	9	hundred	100・百・（hundreds で）何百・多数	200の答えを	百
 p_pre2_school_radio	7	2	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	声が〜と	〜ということ
 p_pre2_school_radio	7	7	fast	速い・速く	速すぎる	速い
 p_pre2_school_radio	9	0	One	1つ(の)・(漠然と)人	ある意見は	ある
@@ -4725,7 +4725,7 @@ p_ext_2000_customs_across_borders	11	0	Apologies	謝罪・わび	謝ることも
 p_ext_2000_customs_across_borders	11	2	much	多くの・どのくらい	ほとんど同じ隠れた組み立てを	ほぼ
 p_ext_2000_customs_across_borders	11	6	structure	構造・建物	ほとんど同じ隠れた組み立てを	構造
 p_ext_2000_customs_across_borders	11	8	they	彼ら(彼女ら・それら)は	そしてそれらは	それらは
-p_ext_2000_customs_across_borders	11	11	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	もっとよく	〜さえ
+p_ext_2000_customs_across_borders	11	11	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	もっとよく	〜さえ
 p_ext_2000_customs_across_borders	11	14	than	〜よりも・〜に比べて	あいさつがそうされるより	〜よりも
 p_ext_2000_customs_across_borders	12	0	In	〜の中に・〜に	ある場面では	〜で
 p_ext_2000_customs_across_borders	12	1	one	1つ(の)・(漠然と)人	ある場面では	ある
@@ -4750,7 +4750,7 @@ p_ext_2000_customs_across_borders	14	5	much	多くの・どのくらい	こと�
 p_ext_2000_customs_across_borders	14	8	words	語・単語・言葉	ことばそのものと同じくらい	言葉
 p_ext_2000_customs_across_borders	14	9	themselves	彼ら自身・彼女ら自身・それら自体	ことばそのものと同じくらい	それ自体
 p_ext_2000_customs_across_borders	14	15	intact	無傷の・完全な	そのままの形で	無傷の
-p_ext_2000_customs_across_borders	15	0	Even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	待つことさえ	〜さえ
+p_ext_2000_customs_across_borders	15	0	Even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	待つことさえ	〜さえ
 p_ext_2000_customs_across_borders	15	3	a	1つの・ある（不定冠詞）	文法を	1つの
 p_ext_2000_customs_across_borders	15	5	since	〜以来・〜だから	なぜなら列は	〜なので
 p_ext_2000_customs_across_borders	15	6	a	1つの・ある（不定冠詞）	なぜなら列は	1つの
@@ -5277,7 +5277,7 @@ p_ext_2000_customs_across_borders	84	4	word	語・単語・言葉	借りてき�
 p_ext_2000_customs_across_borders	84	11	delivered	配達する・(演説を)行う・出産する	（その道は）もともとそれを届けた	届けた
 p_ext_2000_customs_across_borders	84	12	it	それは・それを	（その道は）もともとそれを届けた	それを
 p_ext_2000_customs_across_borders	85	3	quite	かなり・まったく	地理と同じくらい直接に	まったく
-p_ext_2000_customs_across_borders	85	5	directly	直接的な・率直な・指揮する(動)	地理と同じくらい直接に	直接に
+p_ext_2000_customs_across_borders	85	5	directly	直接に・まっすぐに	地理と同じくらい直接に	直接に
 p_ext_2000_customs_across_borders	85	10	it	それは・それを	そしてそれは	それは
 p_ext_2000_customs_across_borders	85	13	so	だから・とても	そうします	そう
 p_ext_2000_customs_across_borders	85	14	rather	むしろ・かなり・どちらかといえば	もっと速く	むしろ
@@ -5307,7 +5307,7 @@ p_ext_2000_customs_across_borders	88	8	somewhere	どこかに・どこかで	ど
 p_ext_2000_customs_across_borders	88	9	awkwardly	気まずい・ぎこちない	ぎこちなく	はざまに
 p_ext_2000_customs_across_borders	88	11	two	2・2つの	二つのちがう世界のあいだに	2つの
 p_ext_2000_customs_across_borders	88	12	different	違う・さまざまな	二つのちがう世界のあいだに	異なる
-p_ext_2000_customs_across_borders	89	1	description	説明・記述	その述べ方は	描写
+p_ext_2000_customs_across_borders	89	1	description	説明・描写	その述べ方は	描写
 p_ext_2000_customs_across_borders	89	2	flatters	おだてる・お世辞を言う	持ち上げています	持ち上げる
 p_ext_2000_customs_across_borders	89	4	observer	観察者・立会人	見る人を	観察者
 p_ext_2000_customs_across_borders	89	p:curr_idm_4_more_than:5,6	more than	〜より多い・〜を超える	それが話す人を述べるより	〜より多い
@@ -5349,7 +5349,7 @@ p_ext_2000_customs_across_borders	94	9	clearest	明らかな・明快な・透�
 p_ext_2000_customs_across_borders	94	10	signals	信号・合図・合図する(動)	いちばんはっきりした合図の一つです	合図
 p_ext_2000_customs_across_borders	94	11	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	述べ方が〜という	〜という
 p_ext_2000_customs_across_borders	94	12	a	1つの・ある（不定冠詞）	述べ方が〜という	1つの
-p_ext_2000_customs_across_borders	94	13	description	説明・記述	述べ方が〜という	説明
+p_ext_2000_customs_across_borders	94	13	description	説明・描写	述べ方が〜という	説明
 p_ext_2000_customs_across_borders	95	0	Most	大半・最も多く(副)	ほとんどの習わしは	ほとんどの
 p_ext_2000_customs_across_borders	95	2	vary	変わる・異なる・変える	ちがいます	異なる
 p_ext_2000_customs_across_borders	95	8	economic	経済の・経済学の	お金の面の階層によって	経済的な
@@ -5598,7 +5598,7 @@ p_ext_3000_shared_watershed	22	10	channel	チャンネル・水路・海峡	同�
 p_ext_3000_shared_watershed	23	0	A	1つの・ある（不定冠詞）	変化は	1つの
 p_ext_3000_shared_watershed	23	1	change	変える・変わる・小銭(名)	変化は	変化
 p_ext_3000_shared_watershed	23	3	seems	〜のように見える・思われる	（その変化は）小さく見える	見える
-p_ext_3000_shared_watershed	23	7	engineer	技師・エンジニア	技術者には	技師
+p_ext_3000_shared_watershed	23	7	engineer	技師・エンジニア・（計画などを）巧みに仕組む・設計する	技術者には	技師
 p_ext_3000_shared_watershed	23	8	can	〜できる・〜してよい・缶・缶詰・缶詰にする	ひどい打撃になりえます	〜することがある
 p_ext_3000_shared_watershed	23	9	be	〜である・いる（原形）	ひどい打撃になりえます	〜している
 p_ext_3000_shared_watershed	23	10	devastating	壊滅的な・非常に衝撃的な	ひどい打撃になりえます	壊滅的な
@@ -5829,7 +5829,7 @@ p_ext_3000_shared_watershed	56	1	hides	隠す・隠れる	隠します	隠す
 p_ext_3000_shared_watershed	56	6	a	1つの・ある（不定冠詞）	なぜなら国は	1つの
 p_ext_3000_shared_watershed	56	16	it	それは・それを	（その水を）それは決して見ない	それは
 p_ext_3000_shared_watershed	57	0	A	1つの・ある（不定冠詞）	かわいた地域は	1つの
-p_ext_3000_shared_watershed	57	1	dry	乾いた・乾燥した	かわいた地域は	乾いた
+p_ext_3000_shared_watershed	57	1	dry	乾いた・乾燥した・乾かす・乾く	かわいた地域は	乾いた
 p_ext_3000_shared_watershed	57	3	can	〜できる・〜してよい・缶・缶詰・缶詰にする	十分に食べられます	〜できる
 p_ext_3000_shared_watershed	57	5	well	上手に・よく・健康な・元気な・井戸	十分に食べられます	十分に
 p_ext_3000_shared_watershed	57	6	for	〜のために・〜の間	何十年も	〜の間
@@ -6024,7 +6024,7 @@ p_ext_3000_shared_watershed	84	7	projects	投影する・見積もる・計画�
 p_ext_3000_shared_watershed	84	10	public	公の・公共の・大衆(名)	（その事業を）人々が	人々
 p_ext_3000_shared_watershed	84	11	can	〜できる・〜してよい・缶・缶詰・缶詰にする	実際に見られ	〜できる
 p_ext_3000_shared_watershed	84	12	actually	実際に・実は	実際に見られ	実際に
-p_ext_3000_shared_watershed	84	15	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	そしてほめさえできる	〜さえ
+p_ext_3000_shared_watershed	84	15	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	そしてほめさえできる	〜さえ
 p_ext_3000_shared_watershed	84	16	admire	感心する・称賛する	そしてほめさえできる	感心する
 p_ext_3000_shared_watershed	85	0	A	1つの・ある（不定冠詞）	管の網は	1つの
 p_ext_3000_shared_watershed	85	5	leaks	漏れる・漏らす・漏れ(名)	小さなもれだらけの	もれ
@@ -6075,7 +6075,7 @@ p_ext_3000_shared_watershed	91	12	a	1つの・ある（不定冠詞）	都市で
 p_ext_3000_shared_watershed	91	13	city	都市・市	都市では	都市
 p_ext_3000_shared_watershed	91	14	than	〜よりも・〜に比べて	開けた野原より	〜よりも
 p_ext_3000_shared_watershed	91	15	in	〜の中に・〜に	開けた野原より	〜で
-p_ext_3000_shared_watershed	92	0	Engineers	技師・エンジニア	技術者は	技術者
+p_ext_3000_shared_watershed	92	0	Engineers	技師・エンジニア・（計画などを）巧みに仕組む・設計する	技術者は	技術者
 p_ext_3000_shared_watershed	92	1	can	〜できる・〜してよい・缶・缶詰・缶詰にする	おそくできます	〜できる
 p_ext_3000_shared_watershed	92	2	slow	遅い・ゆっくりした・遅くする・(slow down で)速度を落とす	おそくできます	緩やかにする
 p_ext_3000_shared_watershed	92	4	peak	頂・頂点・最高点	その山を	頂
@@ -6270,7 +6270,7 @@ p_ext_3000_shared_watershed	117	10	working	働く・仕事(名)	動かなくな�
 p_ext_3000_shared_watershed	117	11	out	外へ・外に	現場で	外で
 p_ext_3000_shared_watershed	117	12	in	〜の中に・〜に	現場で	〜で
 p_ext_3000_shared_watershed	117	14	field	野原・分野	現場で	現場
-p_ext_3000_shared_watershed	118	5	engineers	技師・エンジニア	技術者は	技師
+p_ext_3000_shared_watershed	118	5	engineers	技師・エンジニア・（計画などを）巧みに仕組む・設計する	技術者は	技師
 p_ext_3000_shared_watershed	118	6	who	（疑問詞）誰が・誰／（関係代名詞）〜する(人)／（関係代名詞・継続用法）そしてその人は〜	（その技術者は）それがわかる	（〜する）人
 p_ext_3000_shared_watershed	118	7	understand	理解する・分かる	（その技術者は）それがわかる	理解する
 p_ext_3000_shared_watershed	118	8	it	それは・それを	（その技術者は）それがわかる	それが
@@ -6366,7 +6366,7 @@ p_ext_3000_shared_watershed	129	p:exam_idm_look_like:13,14	look like	〜のよ�
 p_ext_3000_shared_watershed	129	15	a	1つの・ある（不定冠詞）	下がっているように見えるように	1つの
 p_ext_3000_shared_watershed	129	16	decline	減少・衰退・断る(動)	下がっているように見えるように	減少
 p_ext_3000_shared_watershed	130	1	a	1つの・ある（不定冠詞）	かわいた十年を選ぶことは	1つの
-p_ext_3000_shared_watershed	130	2	dry	乾いた・乾燥した	かわいた十年を選ぶことは	乾いた
+p_ext_3000_shared_watershed	130	2	dry	乾いた・乾燥した・乾かす・乾く	かわいた十年を選ぶことは	乾いた
 p_ext_3000_shared_watershed	130	5	makes	作る・〜させる	〜にします	〜にする
 p_ext_3000_shared_watershed	130	6	exactly	正確に・まさに	まったく同じあとの期間を	まったく
 p_ext_3000_shared_watershed	130	p:exam_idm_look_like:11,12	look like	〜のように見える・〜に似ている	うれしい回復に見えるように	〜のように見える
@@ -6468,7 +6468,7 @@ p_ext_3000_shared_watershed	143	14	asymmetry	非対称・不均衡	その一つ�
 p_ext_3000_shared_watershed	143	15	somehow	何らかの方法で・どうにかして	なんとかして	何らかの方法で
 p_ext_3000_shared_watershed	144	4	asymmetry	非対称・不均衡	（その合意は）このつり合わなさを無視する	非対称
 p_ext_3000_shared_watershed	144	5	collapse	崩壊する・倒れる	くずれます	崩れる
-p_ext_3000_shared_watershed	144	12	dry	乾いた・乾燥した	最初の本当にかわいた年が〜とすぐに	乾いた
+p_ext_3000_shared_watershed	144	12	dry	乾いた・乾燥した・乾かす・乾く	最初の本当にかわいた年が〜とすぐに	乾いた
 p_ext_3000_shared_watershed	144	15	arrives	到着する・達する	ついにやって来る（とすぐに）	到着する
 p_ext_3000_shared_watershed	145	0	A	1つの・ある（不定冠詞）	うまくいく合意は	1つの
 p_ext_3000_shared_watershed	145	1	workable	実行できる・実用的な	うまくいく合意は	実行できる
@@ -7008,7 +7008,7 @@ p_ext_4000_generational_city	51	7	a	1つの・ある（不定冠詞）	少しの
 p_ext_4000_generational_city	51	10	can	〜できる・〜してよい・缶・缶詰・缶詰にする	静かに連れもどしうる	〜することがある
 p_ext_4000_generational_city	51	p:curr_idm_3_bring_back:12,13	bring back	持ち帰る・思い出させる	静かに連れもどしうる	呼び戻す
 p_ext_4000_generational_city	51	16	they	彼ら(彼女ら・それら)は	（その失敗を）それらは防ぐために作られた	それらは
-p_ext_4000_generational_city	51	18	designed	設計・デザイン(する)	（その失敗を）それらは防ぐために作られた	作られた
+p_ext_4000_generational_city	51	18	designed	設計・デザイン(する)・設計する・デザインする	（その失敗を）それらは防ぐために作られた	作られた
 p_ext_4000_generational_city	52	0	Making	作る・〜させる	手続きをもっと簡単にすることは	〜にすること
 p_ext_4000_generational_city	52	1	a	1つの・ある（不定冠詞）	手続きをもっと簡単にすることは	1つの
 p_ext_4000_generational_city	52	5	valuable	貴重な・高価な	価値があります	価値がある
@@ -7163,12 +7163,12 @@ p_ext_4000_generational_city	70	18	any	何か・いくつか・どんな〜も	�
 p_ext_4000_generational_city	70	20	planning	計画する・計画(名)	（その時間を）どんな真剣な計画も	計画
 p_ext_4000_generational_city	71	3	assumes	仮定する・引き受ける	（その助言は）静かに前提にする	前提にする
 p_ext_4000_generational_city	71	4	a	1つの・ある（不定冠詞）	家での空いた夕方を	1つの
-p_ext_4000_generational_city	71	5	free	自由な・暇な・無料の	家での空いた夕方を	自由な
+p_ext_4000_generational_city	71	5	free	自由な・暇な・無料の・自由にする・解放する	家での空いた夕方を	自由な
 p_ext_4000_generational_city	71	10	entirely	全く・完全に	まったく役に立ちません	まったく
 p_ext_4000_generational_city	71	15	who	（疑問詞）誰が・誰／（関係代名詞）〜する(人)／（関係代名詞・継続用法）そしてその人は〜	（その人々は）その助言をいちばん必要とする	（〜する）人
 p_ext_4000_generational_city	71	16	most	大半・最も多く(副)	（その人々は）その助言をいちばん必要とする	最も
 p_ext_4000_generational_city	71	17	need	必要とする・必要・需要・困っていること	（その人々は）その助言をいちばん必要とする	必要とする
-p_ext_4000_generational_city	72	2	designed	設計・デザイン(する)	予定に合わせて作られた	設計された
+p_ext_4000_generational_city	72	2	designed	設計・デザイン(する)・設計する・デザインする	予定に合わせて作られた	設計された
 p_ext_4000_generational_city	72	3	around	〜の周りに・およそ	予定に合わせて作られた	〜に合わせて
 p_ext_4000_generational_city	72	16	all	すべての・全部	何よりも	すべて
 p_ext_4000_generational_city	73	1	multiplies	増やす・掛ける・繁殖する	何倍にもします	増幅する
@@ -7317,7 +7317,7 @@ p_ext_4000_generational_city	92	8	one	1つ(の)・(漠然と)人	ある家庭に
 p_ext_4000_generational_city	92	12	removes	取り除く・移動させる	そして着実にそれをうばいます	奪う
 p_ext_4000_generational_city	92	13	it	それは・それを	そして着実にそれをうばいます	それを
 p_ext_4000_generational_city	93	6	addresses	住所・演説・対処する(動)	（その道具は）危険に対応する	対応する
-p_ext_4000_generational_city	93	12	directly	直接的な・率直な・指揮する(動)	もっと直接に	直接に
+p_ext_4000_generational_city	93	12	directly	直接に・まっすぐに	もっと直接に	直接に
 p_ext_4000_generational_city	94	0	It	それは・それを	それは	それは
 p_ext_4000_generational_city	94	7	rare	まれな・珍しい	（その出来事は）めずらしい	まれな
 p_ext_4000_generational_city	94	8	for	〜のために・〜の間	どの一人にとっても	〜にとって
@@ -7379,7 +7379,7 @@ p_ext_4000_generational_city	100	19	with	〜と一緒に・〜で	ともに生�
 p_ext_4000_generational_city	101	3	essentially	本質的に・基本的に	もともと約束です	本質的に
 p_ext_4000_generational_city	101	4	a	1つの・ある（不定冠詞）	もともと約束です	1つの
 p_ext_4000_generational_city	101	5	promise	約束・約束する(動)	もともと約束です	約束
-p_ext_4000_generational_city	101	10	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	人々が〜あとでも	〜さえ
+p_ext_4000_generational_city	101	10	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	人々が〜あとでも	〜さえ
 p_ext_4000_generational_city	101	11	after	〜の後に・〜の後で	人々が〜あとでも	〜の後で
 p_ext_4000_generational_city	101	14	who	（疑問詞）誰が・誰／（関係代名詞）〜する(人)／（関係代名詞・継続用法）そしてその人は〜	（その人々は）最初にそれを作った	（〜する）人
 p_ext_4000_generational_city	101	17	it	それは・それを	（その人々は）最初にそれを作った	それを
@@ -7482,7 +7482,7 @@ p_ext_4000_generational_city	116	6	will	〜だろう・〜するつもり・意�
 p_ext_4000_generational_city	116	8	do	する・（疑問・否定の助動詞）	たいていもっと役立つでしょう	する
 p_ext_4000_generational_city	116	11	public	公の・公共の・大衆(名)	人々の信頼のために	人々の
 p_ext_4000_generational_city	116	13	than	〜よりも・〜に比べて	400ページより	〜よりも
-p_ext_4000_generational_city	116	15	hundred	100・百	400ページより	100
+p_ext_4000_generational_city	116	15	hundred	100・百・（hundreds で）何百・多数	400ページより	100
 p_ext_4000_generational_city	116	18	technical	技術的な・専門的な	技術の細かい話の	詳細の
 p_ext_4000_generational_city	117	1	decay	腐る・衰える・腐敗(名)	くさっていきます	衰える
 p_ext_4000_generational_city	117	6	decay	腐る・衰える・腐敗(名)	そしてそのくさり方は	衰える
@@ -7547,7 +7547,7 @@ p_ext_4000_generational_city	123	8	one	1つ(の)・(漠然と)人	ただ一つ�
 p_ext_4000_generational_city	123	13	system	系統・体系・制度	そのもっと大きな仕組みの	仕組み
 p_ext_4000_generational_city	123	16	can	〜できる・〜してよい・缶・缶詰・缶詰にする	届きうる	〜できる
 p_ext_4000_generational_city	123	17	reach	到達する・手を伸ばす	届きうる	届く
-p_ext_4000_generational_city	123	18	directly	直接的な・率直な・指揮する(動)	直接	直接
+p_ext_4000_generational_city	123	18	directly	直接に・まっすぐに	直接	直接
 p_ext_4000_generational_city	124	4	they	彼ら(彼女ら・それら)は	まるでそれらが全体であるかのように	それらが
 p_ext_4000_generational_city	124	7	whole	全体の・全部の・全体(名)	まるでそれらが全体であるかのように	全体
 p_ext_4000_generational_city	124	10	system	系統・体系・制度	その仕組みの	仕組み
@@ -7637,13 +7637,13 @@ p_ext_4000_generational_city	134	12	for	〜のために・〜の間	ある特定
 p_ext_4000_generational_city	134	14	one	1つ(の)・(漠然と)人	ある特定のことを学ぶ	ある
 p_ext_4000_generational_city	134	16	thing	物・事	ある特定のことを学ぶ	こと
 p_ext_4000_generational_city	135	0	Courses	進路・課程・経過	講座は	講座
-p_ext_4000_generational_city	135	3	designed	設計・デザイン(する)	（その講座は）作られた	作られた
+p_ext_4000_generational_city	135	3	designed	設計・デザイン(する)・設計する・デザインする	（その講座は）作られた	作られた
 p_ext_4000_generational_city	135	7	will	〜だろう・〜するつもり・意志・遺言	むだにするでしょう	〜だろう
 p_ext_4000_generational_city	135	8	waste	無駄にする・浪費(名)・廃棄物(名)	むだにするでしょう	無駄にする
 p_ext_4000_generational_city	135	10	three	3・3つの	三つすべてを	3つの
 p_ext_4000_generational_city	136	1	and	〜と・そして	短くて実際に役立つ形は	〜て
 p_ext_4000_generational_city	136	2	practical	実際的な・実用的な	短くて実際に役立つ形は	実際的な
-p_ext_4000_generational_city	136	3	formats	形式・書式	短くて実際に役立つ形は	形式
+p_ext_4000_generational_city	136	3	formats	形式・書式・書式を整える・（ディスクを）初期化する	短くて実際に役立つ形は	形式
 p_ext_4000_generational_city	136	5	can	〜できる・〜してよい・缶・缶詰・缶詰にする	（その形は）くり返せる	〜できる
 p_ext_4000_generational_city	136	6	be	〜である・いる（原形）	（その形は）くり返せる	〜される
 p_ext_4000_generational_city	136	8	reach	到達する・手を伸ばす	届きます	届く
@@ -7966,7 +7966,7 @@ p_ext_4000_generational_city	181	1	plan	計画する・計画(名)	どの計画�
 p_ext_4000_generational_city	181	4	entire	全体の・全部の	まる一世代を	全体の
 p_ext_4000_generational_city	181	11	useful	役立つ・有用な	そして本当に役に立つ計画は	役に立つ
 p_ext_4000_generational_city	181	12	plans	計画する・計画(名)	そして本当に役に立つ計画は	計画
-p_ext_4000_generational_city	181	14	designed	設計・デザイン(する)	作られています	作られた
+p_ext_4000_generational_city	181	14	designed	設計・デザイン(する)・設計する・デザインする	作られています	作られた
 p_ext_4000_generational_city	181	19	be	〜である・いる（原形）	変えられるように	〜される
 p_ext_4000_generational_city	182	2	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	（それは）ここで本当に大事な	（〜する）もの
 p_ext_4000_generational_city	182	4	matters	事柄・問題・重要である・物質	（それは）ここで本当に大事な	重要である
@@ -10412,7 +10412,7 @@ lit_en_moby_dick_water_gazers	9	23	her	彼女を・彼女の	その打ち寄せ�
 lit_en_moby_dick_water_gazers	9	24	surf	波乗りをする・ウェブを見て回る	その打ち寄せる波で	打ち寄せる波
 lit_en_moby_dick_water_gazers	10	1	and	〜と・そして	右も左も	そして
 lit_en_moby_dick_water_gazers	10	6	you	あなた(は・を)・あなたたち	あなたを連れていく	あなたを
-lit_en_moby_dick_water_gazers	11	1	extreme	極端な・極度の	そのいちばんはしの下町は	いちばん端の
+lit_en_moby_dick_water_gazers	11	1	extreme	極端な・極度の・極端・極度	そのいちばんはしの下町は	いちばん端の
 lit_en_moby_dick_water_gazers	11	2	downtown	中心街・繁華街	そのいちばんはしの下町は	町の南の部分
 lit_en_moby_dick_water_gazers	11	5	battery	電池・蓄電池	砲台で	電池
 lit_en_moby_dick_water_gazers	11	6	where	（疑問詞）どこに・どこで／（関係副詞）〜する(場所)	（そこで）そのりっぱな防波堤は	（〜する）ところ
@@ -10479,7 +10479,7 @@ lit_en_moby_dick_water_gazers	22	0	Strange	奇妙な・見知らぬ	おかしな
 lit_en_moby_dick_water_gazers	23	1	will	〜だろう・〜するつもり・意志・遺言	何も彼らを満足させない	〜だろう
 lit_en_moby_dick_water_gazers	23	3	them	彼らを・彼らに	何も彼らを満足させない	彼らを
 lit_en_moby_dick_water_gazers	23	4	but	しかし・〜だが	いちばんはしの限りのほかは	〜のほかは
-lit_en_moby_dick_water_gazers	23	6	extremest	極端な・極度の	いちばんはしの限りのほかは	極端な
+lit_en_moby_dick_water_gazers	23	6	extremest	極端な・極度の・極端・極度	いちばんはしの限りのほかは	極端な
 lit_en_moby_dick_water_gazers	23	7	limit	限界・制限・制限する(動)	いちばんはしの限りのほかは	限り
 lit_en_moby_dick_water_gazers	23	10	land	着陸する・上陸する・手に入れる・陸地・土地	陸の	陸
 lit_en_moby_dick_water_gazers	23	11	loitering	うろつく・たむろする	ぶらぶらすることは	ぶらぶらすること
@@ -10956,7 +10956,7 @@ lit_en_moby_dick_water_gazers	80	20	be	〜である・いる（原形）	根だ�
 lit_en_moby_dick_water_gazers	80	27	and	〜と・そして	そして決して〜ないと	そして
 lit_en_moby_dick_water_gazers	80	28	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	そして決して〜ないと	〜ということ
 lit_en_moby_dick_water_gazers	80	33	a	1つの・ある（不定冠詞）	金持ちが〜できる	1つの
-lit_en_moby_dick_water_gazers	80	37	heaven	天・天国	天国に入ることが	天
+lit_en_moby_dick_water_gazers	80	37	heaven	天国・（heavens で）空	天国に入ることが	天
 lit_en_moby_dick_water_gazers	81	1	how	（疑問詞）どのように・どれくらい／（関係副詞）〜する方法・〜するやり方／（感嘆文）なんて〜だろう	なんと楽しげに	なんて
 lit_en_moby_dick_water_gazers	81	2	cheerfully	明るい・陽気な	なんと楽しげに	嬉々として
 lit_en_moby_dick_water_gazers	81	4	consign	委ねる・発送する	自分をゆだねることか	送りこむ
@@ -11255,7 +11255,7 @@ lit_en_pride_prejudice_netherfield	14	5	be	〜である・いる（原形）	も
 lit_en_pride_prejudice_netherfield	15	0	A	1つの・ある（不定冠詞）	独身の男の人よ	1つの
 lit_en_pride_prejudice_netherfield	15	7	or	または・あるいは	年に4、5千ポンドの	または
 lit_en_pride_prejudice_netherfield	15	10	a	1つの・ある（不定冠詞）	年に4、5千ポンドの	1つの
-lit_en_pride_prejudice_netherfield	16	2	fine	良い・立派な・細かい・罰金	なんてすてきなことでしょう	すばらしい
+lit_en_pride_prejudice_netherfield	16	2	fine	良い・立派な・細かい・罰金・罰金を科す	なんてすてきなことでしょう	すばらしい
 lit_en_pride_prejudice_netherfield	16	3	thing	物・事	なんてすてきなことでしょう	こと
 lit_en_pride_prejudice_netherfield	16	4	for	〜のために・〜の間	うちの娘たちにとって」	〜にとって
 lit_en_pride_prejudice_netherfield	17	0	How	（疑問詞）どのように・どれくらい／（関係副詞）〜する方法・〜するやり方／（感嘆文）なんて〜だろう	「どうしてだい	どのように
@@ -11276,10 +11276,10 @@ lit_en_pride_prejudice_netherfield	19	1	must	〜しなければならない・�
 lit_en_pride_prejudice_netherfield	19	3	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	わたしが考えていることくらい	〜ということ
 lit_en_pride_prejudice_netherfield	19	p:curr_idm_3_think_of:6,7	think of	〜を思いつく・〜についてどう思う	わたしが考えていることくらい その人が娘のだれかと結婚することを」	〜のことを考える
 lit_en_pride_prejudice_netherfield	19	12	them	彼らを・彼らに	その人が娘のだれかと結婚することを」	彼女たちの
-lit_en_pride_prejudice_netherfield	20	3	design	設計・デザイン(する)	「それがその人のねらいなのか	目的
+lit_en_pride_prejudice_netherfield	20	3	design	設計・デザイン(する)・設計する・デザインする	「それがその人のねらいなのか	目的
 lit_en_pride_prejudice_netherfield	20	5	settling	解決する・定住する	ここに住みつく」	住むこと
 lit_en_pride_prejudice_netherfield	20	6	here	ここに・ここで	ここに住みつく」	ここに
-lit_en_pride_prejudice_netherfield	21	0	Design	設計・デザイン(する)	「ねらいですって	目的
+lit_en_pride_prejudice_netherfield	21	0	Design	設計・デザイン(する)・設計する・デザインする	「ねらいですって	目的
 lit_en_pride_prejudice_netherfield	22	0	Nonsense	無意味なこと・ばかげた話	ばかばかしい	ばかばかしい
 lit_en_pride_prejudice_netherfield	22	1	how	（疑問詞）どのように・どれくらい／（関係副詞）〜する方法・〜するやり方／（感嘆文）なんて〜だろう	どうしてそんなことが言えるの	どのように
 lit_en_pride_prejudice_netherfield	22	2	can	〜できる・〜してよい・缶・缶詰・缶詰にする	どうしてそんなことが言えるの	〜できる
@@ -11539,7 +11539,7 @@ lit_en_tale_two_cities_times	1	64	us	私たちを・私たちに	わたしたち
 lit_en_tale_two_cities_times	1	69	us	私たちを・私たちに	わたしたちの前には何もなかった	わたしたちの
 lit_en_tale_two_cities_times	1	72	all	すべての・全部	わたしたちはみなまっすぐ天国へ向かっていたし	すべて
 lit_en_tale_two_cities_times	1	74	direct	直接的な・率直な・指揮する(動)	わたしたちはみなまっすぐ天国へ向かっていたし	まっすぐ
-lit_en_tale_two_cities_times	1	76	Heaven	天・天国	わたしたちはみなまっすぐ天国へ向かっていたし	天
+lit_en_tale_two_cities_times	1	76	Heaven	天国・（heavens で）空	わたしたちはみなまっすぐ天国へ向かっていたし	天
 lit_en_tale_two_cities_times	1	79	all	すべての・全部	みなまっすぐその反対へ向かっていた	すべて
 lit_en_tale_two_cities_times	1	81	direct	直接的な・率直な・指揮する(動)	みなまっすぐその反対へ向かっていた	まっすぐ
 lit_en_tale_two_cities_times	1	83	other	ほかの・もう一方の	みなまっすぐその反対へ向かっていた	ほかの
@@ -11585,7 +11585,7 @@ lit_en_tale_two_cities_times	4	25	for	〜のために・〜の間	永遠に定�
 lit_en_tale_two_cities_times	5	0	It	それは・それを	それは	それは
 lit_en_tale_two_cities_times	5	7	one	1つ(の)・(漠然と)人	1775年であった	一
 lit_en_tale_two_cities_times	5	8	thousand	1000・千	1775年であった	千
-lit_en_tale_two_cities_times	5	10	hundred	100・百	1775年であった	百
+lit_en_tale_two_cities_times	5	10	hundred	100・百・（hundreds で）何百・多数	1775年であった	百
 lit_en_tale_two_cities_times	5	11	and	〜と・そして	1775年であった	そして
 lit_en_tale_two_cities_times	6	0	Spiritual	精神的な・霊的な	霊のお告げは	霊の
 lit_en_tale_two_cities_times	6	1	revelations	啓示・明らかにされたこと（複数）	霊のお告げは	お告げ
@@ -11763,7 +11763,7 @@ lit_en_tale_two_cities_times	20	28	all	すべての・全部	お供の目の前�
 lit_en_tale_two_cities_times	21	1	in	〜の中に・〜に	ロンドンの監獄の囚人たちは	〜の
 lit_en_tale_two_cities_times	21	6	with	〜と一緒に・〜で	看守と	〜と
 lit_en_tale_two_cities_times	21	14	law	法律・法則	そして法の威光は	法律
-lit_en_tale_two_cities_times	21	15	fired	火・火事	ラッパ銃をうちこんだ	撃ち込んだ
+lit_en_tale_two_cities_times	21	15	fired	火・火事・（銃を）撃つ・解雇する	ラッパ銃をうちこんだ	撃ち込んだ
 lit_en_tale_two_cities_times	21	19	them	彼らを・彼らに	彼らのあいだに	彼らの
 lit_en_tale_two_cities_times	21	20	loaded	積む・詰める・荷(名)	散弾と弾丸をこめた	込めた
 lit_en_tale_two_cities_times	21	21	with	〜と一緒に・〜で	散弾と弾丸をこめた	〜で
@@ -11771,9 +11771,9 @@ lit_en_tale_two_cities_times	22	2	off	離れて・(電源を)切って	切りと
 lit_en_tale_two_cities_times	22	4	crosses	横切る・渡る・交差する	ダイヤの十字架を	十字架
 lit_en_tale_two_cities_times	22	9	noble	高貴な・気高い	身分の高い殿方の	高貴な
 lit_en_tale_two_cities_times	22	10	lords	主君・領主・卿	身分の高い殿方の	貴族
-lit_en_tale_two_cities_times	23	13	fired	火・火事	銃兵をうち	発砲した
+lit_en_tale_two_cities_times	23	13	fired	火・火事・（銃を）撃つ・解雇する	銃兵をうち	発砲した
 lit_en_tale_two_cities_times	23	14	on	〜の上に・〜に	銃兵をうち	〜に向けて
-lit_en_tale_two_cities_times	23	20	fired	火・火事	群衆をうった	発砲した
+lit_en_tale_two_cities_times	23	20	fired	火・火事・（銃を）撃つ・解雇する	群衆をうった	発砲した
 lit_en_tale_two_cities_times	23	21	on	〜の上に・〜に	群衆をうった	〜に向けて
 lit_en_tale_two_cities_times	23	25	nobody	誰も〜ない・一人も〜ない	そしてだれも思わなかった	誰も〜ない
 lit_en_tale_two_cities_times	23	26	thought	考え・思考・thinkの過去形	そしてだれも思わなかった	思った
@@ -11818,7 +11818,7 @@ lit_en_tale_two_cities_times	25	14	upon	〜の上に・〜すると	のうちに
 lit_en_tale_two_cities_times	25	16	dear	親愛なる・いとしい	なつかしい年	親愛なる
 lit_en_tale_two_cities_times	25	19	one	1つ(の)・(漠然と)人	1775年の	一
 lit_en_tale_two_cities_times	25	20	thousand	1000・千	1775年の	千
-lit_en_tale_two_cities_times	25	22	hundred	100・百	1775年の	百
+lit_en_tale_two_cities_times	25	22	hundred	100・百・（hundreds で）何百・多数	1775年の	百
 lit_en_tale_two_cities_times	25	23	and	〜と・そして	1775年の	そして
 lit_en_tale_two_cities_times	26	1	by	〜のそばに・〜によって	それらに取りかこまれて	〜によって
 lit_en_tale_two_cities_times	26	2	them	彼らを・彼らに	それらに取りかこまれて	それらに
@@ -11834,7 +11834,7 @@ lit_en_tale_two_cities_times	26	38	a	1つの・ある（不定冠詞）	おう�
 lit_en_tale_two_cities_times	27	0	Thus	こうして・従って	このようにして	こうして
 lit_en_tale_two_cities_times	27	4	one	1つ(の)・(漠然と)人	1775年という	一
 lit_en_tale_two_cities_times	27	5	thousand	1000・千	1775年という	千
-lit_en_tale_two_cities_times	27	7	hundred	100・百	1775年という	百
+lit_en_tale_two_cities_times	27	7	hundred	100・百・（hundreds で）何百・多数	1775年という	百
 lit_en_tale_two_cities_times	27	10	conduct	行う・指揮する・ふるまい(名)	導いた	導く
 lit_en_tale_two_cities_times	27	12	Greatnesses	お偉方・高位の人々	殿下たちと	偉いお方たち
 lit_en_tale_two_cities_times	27	14	myriads	無数・無数の(形)	そして数えきれない小さな者たちを、つまり	無数
@@ -12312,7 +12312,7 @@ lit_en_alice_rabbit_hole	51	12	about	〜について・約	そして歩き回る
 lit_en_alice_rabbit_hole	51	19	and	〜と・そして	あのすずしい噴水の中を	そして
 lit_en_alice_rabbit_hole	51	21	cool	涼しい・かっこいい・冷やす・冷める	あのすずしい噴水の中を	涼しげな
 lit_en_alice_rabbit_hole	51	25	could	〜できた・〜できるだろう	しかし通すことさえできなかった	〜できた
-lit_en_alice_rabbit_hole	51	27	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	しかし通すことさえできなかった	〜さえ
+lit_en_alice_rabbit_hole	51	27	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	しかし通すことさえできなかった	〜さえ
 lit_en_alice_rabbit_hole	51	28	get	得る・〜になる	しかし通すことさえできなかった	通す
 lit_en_alice_rabbit_hole	51	29	her	彼女を・彼女の	頭を	彼女の
 lit_en_alice_rabbit_hole	51	39	would	〜だろう（willの過去）・〜したものだ	「それに頭が通ったとしても」と	〜だろう
@@ -12828,7 +12828,7 @@ lit_en_happy_prince_statue	30	4	there	そこに・あそこに	あそこに」�
 lit_en_happy_prince_statue	30	6	cried	泣く・叫ぶ	彼はさけんだ	叫んだ
 lit_en_happy_prince_statue	30	7	it	それは・それを	「よい場所だ	それ
 lit_en_happy_prince_statue	30	9	a	1つの・ある（不定冠詞）	「よい場所だ	1つの
-lit_en_happy_prince_statue	30	10	fine	良い・立派な・細かい・罰金	「よい場所だ	よい
+lit_en_happy_prince_statue	30	10	fine	良い・立派な・細かい・罰金・罰金を科す	「よい場所だ	よい
 lit_en_happy_prince_statue	30	11	position	立場・位置・配置する(動)	「よい場所だ	場所
 lit_en_happy_prince_statue	30	12	with	〜と一緒に・〜で	新しい空気がたっぷりある」	〜のある
 lit_en_happy_prince_statue	30	p:curr_idm_3_plenty_of:13,14	plenty of	十分な・たくさんの	新しい空気がたっぷりある」	たっぷりの
@@ -13678,7 +13678,7 @@ lit_en_gift_of_magi_opening	12	3	at	〜で・〜に	週8ドルの	〜で
 lit_en_gift_of_magi_opening	12	5	per	〜につき・〜ごとに	週8ドルの	〜につき
 lit_en_gift_of_magi_opening	13	0	It	それは・それを	それは	それは
 lit_en_gift_of_magi_opening	13	3	exactly	正確に・まさに	言いようがないほどではなかった	ちょうど
-lit_en_gift_of_magi_opening	13	5	description	説明・記述	言いようがないほどではなかった	言葉にできる
+lit_en_gift_of_magi_opening	13	5	description	説明・描写	言いようがないほどではなかった	言葉にできる
 lit_en_gift_of_magi_opening	13	7	it	それは・それを	しかしそれは	それは
 lit_en_gift_of_magi_opening	13	8	certainly	確かに・もちろん	たしかにそのことばを持っていた	たしかに
 lit_en_gift_of_magi_opening	13	11	word	語・単語・言葉	たしかにそのことばを持っていた	語
@@ -13756,7 +13756,7 @@ lit_en_gift_of_magi_opening	29	3	hour	1時間・時刻	多くの幸せな時間�
 lit_en_gift_of_magi_opening	29	7	planning	計画する・計画(名)	計画して	考えて
 lit_en_gift_of_magi_opening	29	8	for	〜のために・〜の間	何かすてきなものを	〜のために
 lit_en_gift_of_magi_opening	29	12	him	彼を・彼に	彼のために	彼
-lit_en_gift_of_magi_opening	30	1	fine	良い・立派な・細かい・罰金	何かりっぱでめずらしい本物の物を——	すてきな
+lit_en_gift_of_magi_opening	30	1	fine	良い・立派な・細かい・罰金・罰金を科す	何かりっぱでめずらしい本物の物を——	すてきな
 lit_en_gift_of_magi_opening	30	2	and	〜と・そして	何かりっぱでめずらしい本物の物を——	そして
 lit_en_gift_of_magi_opening	30	3	rare	まれな・珍しい	何かりっぱでめずらしい本物の物を——	めずらしい
 lit_en_gift_of_magi_opening	30	4	and	〜と・そして	何かりっぱでめずらしい本物の物を——	そして
@@ -13819,7 +13819,7 @@ lit_en_gift_of_magi_opening	41	18	hang	掛ける・つるす・ぶら下がる	�
 lit_en_gift_of_magi_opening	41	19	out	外へ・外に	髪を垂らしたことだろう	外へ
 lit_en_gift_of_magi_opening	41	22	some	いくつかの・いくらかの	いつか	いくらかの
 lit_en_gift_of_magi_opening	41	23	day	昼・日・一日	いつか	いつか
-lit_en_gift_of_magi_opening	41	25	dry	乾いた・乾燥した	かわかすために	乾いた
+lit_en_gift_of_magi_opening	41	25	dry	乾いた・乾燥した・乾かす・乾く	かわかすために	乾いた
 lit_en_gift_of_magi_opening	41	26	just	ちょうど・ただ〜だけ・公正な・正当な	ただ見下させるために	ただ
 lit_en_gift_of_magi_opening	41	28	depreciate	価値が下がる・軽んじる	ただ見下させるために	価値が下がる
 lit_en_gift_of_magi_opening	41	29	Her	彼女を・彼女の	女王陛下の宝石や贈り物を	彼女の
@@ -13921,7 +13921,7 @@ lit_en_gift_of_magi_opening	64	2	a	1つの・ある（不定冠詞）	プラチ�
 lit_en_gift_of_magi_opening	64	6	simple	簡単な・単純な	簡素で品のある	簡素な
 lit_en_gift_of_magi_opening	64	7	and	〜と・そして	簡素で品のある	そして
 lit_en_gift_of_magi_opening	64	9	in	〜の中に・〜に	デザインの	〜の点で
-lit_en_gift_of_magi_opening	64	10	design	設計・デザイン(する)	デザインの	デザイン
+lit_en_gift_of_magi_opening	64	10	design	設計・デザイン(する)・設計する・デザインする	デザインの	デザイン
 lit_en_gift_of_magi_opening	64	11	properly	適切な・正式の	きちんと示している	きちんと
 lit_en_gift_of_magi_opening	64	12	proclaiming	宣言する・公布する	きちんと示している	示して
 lit_en_gift_of_magi_opening	64	15	by	〜のそばに・〜によって	素材だけで	〜で
@@ -13934,7 +13934,7 @@ lit_en_gift_of_magi_opening	64	25	good	良い・上手な・善・利益・た�
 lit_en_gift_of_magi_opening	64	26	things	物・事	すべてのよいものが〜ように	物
 lit_en_gift_of_magi_opening	64	28	do	する・（疑問・否定の助動詞）	そうすべき（ように）	する
 lit_en_gift_of_magi_opening	65	0	It	それは・それを	それは	それは
-lit_en_gift_of_magi_opening	65	2	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	ふさわしくさえあった	〜さえ
+lit_en_gift_of_magi_opening	65	2	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	ふさわしくさえあった	〜さえ
 lit_en_gift_of_magi_opening	65	6	Watch	見る・見張る・腕時計・懐中時計	あの時計に	時計
 lit_en_gift_of_magi_opening	66	4	saw	のこぎり・のこぎりで切る(動)	それを見たとたん	見た
 lit_en_gift_of_magi_opening	66	5	it	それは・それを	それを見たとたん	それを
@@ -13944,7 +13944,7 @@ lit_en_gift_of_magi_opening	66	10	must	〜しなければならない・〜に�
 lit_en_gift_of_magi_opening	66	11	be	〜である・いる（原形）	それはジムのものでなければならないと	〜である
 lit_en_gift_of_magi_opening	67	0	It	それは・それを	それは	それは
 lit_en_gift_of_magi_opening	67	3	him	彼を・彼に	彼に似ていた	彼
-lit_en_gift_of_magi_opening	68	4	description	説明・記述	その言い方は	説明
+lit_en_gift_of_magi_opening	68	4	description	説明・描写	その言い方は	説明
 lit_en_gift_of_magi_opening	68	p:curr1900_idm_pre2_apply_to:5,6	apply to	〜に当てはまる・〜に申し込む	両方に当てはまった	〜に当てはまる
 lit_en_gift_of_magi_opening	69	2	they	彼ら(彼女ら・それら)は	店は	彼らは
 lit_en_gift_of_magi_opening	69	5	her	彼女を・彼女の	彼女から取った	彼女
@@ -14037,7 +14037,7 @@ lit_en_gift_of_magi_opening	83	2	a	1つの・ある（不定冠詞）	くせが�
 lit_en_gift_of_magi_opening	83	3	habit	習慣・癖	くせがあった	習慣
 lit_en_gift_of_magi_opening	83	6	a	1つの・ある（不定冠詞）	小さな声に出さない祈りを言う	少し
 lit_en_gift_of_magi_opening	83	8	silent	静かな・無言の	小さな声に出さない祈りを言う	静かな
-lit_en_gift_of_magi_opening	83	13	everyday	日常の・ありふれた	ごく簡単な毎日のことについて	日常の
+lit_en_gift_of_magi_opening	83	13	everyday	毎日の・日常の	ごく簡単な毎日のことについて	日常の
 lit_en_gift_of_magi_opening	83	14	things	物・事	ごく簡単な毎日のことについて	こと
 lit_en_gift_of_magi_opening	83	19	Please	どうぞ・〜してください・喜ばせる・満足させる	「神さま、どうか	どうか
 lit_en_gift_of_magi_opening	83	21	make	作る・〜させる	彼に思わせてください	させる
@@ -14118,7 +14118,7 @@ lit_en_gift_of_magi_opening	100	3	your	あなたの・あなたたちの	髪を�
 lit_en_gift_of_magi_opening	100	5	asked	尋ねる・頼む	ジムはたずねた	たずねた
 lit_en_gift_of_magi_opening	100	7	laboriously	骨の折れる・勤勉な	苦労して	やっとのことで
 lit_en_gift_of_magi_opening	100	16	patent	特許・特許の(形)	その明らかな事実に	はっきりした
-lit_en_gift_of_magi_opening	100	19	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	どんなにつらく頭を働かせたあとでも	〜さえ
+lit_en_gift_of_magi_opening	100	19	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	どんなにつらく頭を働かせたあとでも	〜さえ
 lit_en_gift_of_magi_opening	100	20	after	〜の後に・〜の後で	どんなにつらく頭を働かせたあとでも	〜の後で
 lit_en_gift_of_magi_opening	100	22	hardest	難しい・硬い・熱心な	どんなにつらく頭を働かせたあとでも	最も難しい
 lit_en_gift_of_magi_opening	100	23	mental	精神の・心の	どんなにつらく頭を働かせたあとでも	精神の
@@ -14327,7 +14327,7 @@ lit_en_gift_of_magi_opening	146	8	ones	1つ(の)・(漠然と)人	きっとか�
 lit_en_gift_of_magi_opening	146	9	possibly	できる限り・ひょっとすると	おそらくついていた	もしかすると
 lit_en_gift_of_magi_opening	146	10	bearing	クマ・耐える・(責任などを)負う・運ぶ・(子を)産む	おそらくついていた	付いて
 lit_en_gift_of_magi_opening	146	12	privilege	特権・名誉	取りかえる権利が	特権
-lit_en_gift_of_magi_opening	146	14	exchange	交換・両替(する)	取りかえる権利が	取りかえ
+lit_en_gift_of_magi_opening	146	14	exchange	交換・両替(する)・交換する・両替する	取りかえる権利が	取りかえ
 lit_en_gift_of_magi_opening	146	18	duplication	複製・重複	重なった場合に	かち合うこと
 lit_en_gift_of_magi_opening	147	1	here	ここに・ここで	そしてここに	ここに
 lit_en_gift_of_magi_opening	147	3	have	持つ・経験する・食べる	わたしはつたなく語ってきた	持つ
@@ -14893,7 +14893,7 @@ writing:wt_3_washi	4	3	getting	得る・〜になる	なってきています	�
 writing:wt_3_washi	5	2	have	持つ・経験する・食べる	多くのスポーツ選手が試してきました	〜してきた
 writing:wt_3_washi	5	3	tried	試す・努力する・試み(名)	多くのスポーツ選手が試してきました	ためした
 writing:wt_3_washi	5	4	them	彼らを・彼らに	それらを	それらを
-writing:wt_3_washi	5	8	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	〜さえはきました	〜さえ
+writing:wt_3_washi	5	8	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	〜さえはきました	〜さえ
 writing:wt_3_washi	5	9	wore	着た・身につけた	〜さえはきました	はいた
 writing:wt_3_washi	5	12	in	〜の中に・〜に	宇宙で	〜で
 writing:wt_3_washi	6	10	they	彼ら(彼女ら・それら)は	だからそれらは心地よく感じられます	それらは
@@ -14942,7 +14942,7 @@ writing:wt_3_washi	15	6	a	1つの・ある（不定冠詞）	絵や文字の上�
 writing:wt_3_washi	15	8	or	または・あるいは	絵や文字の上に	または
 writing:wt_3_washi	15	11	on	〜の上に・〜に	文書の	〜の上の
 writing:wt_3_washi	15	12	a	1つの・ある（不定冠詞）	文書の	1つの
-writing:wt_3_washi	16	0	Even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	それでも	〜でさえ
+writing:wt_3_washi	16	0	Even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	それでも	〜でさえ
 writing:wt_3_washi	16	1	then	そのとき・それから	それでも	そのとき
 writing:wt_3_washi	16	3	can	〜できる・〜してよい・缶・缶詰・缶詰にする	人々はやはり見ることができます	〜できる
 writing:wt_3_washi	16	4	still	まだ・それでも・さらに・いっそう	人々はやはり見ることができます	今も
@@ -15290,7 +15290,7 @@ writing:wt_pre2_sustainable_travel	11	13	most	大半・最も多く(副)	いち�
 writing:wt_pre2_sustainable_travel	12	0	Some	いくつかの・いくらかの	一部の航空会社はさせてもくれます	一部の
 writing:wt_pre2_sustainable_travel	12	3	let	〜させる・許す	一部の航空会社はさせてもくれます	できるようにする
 writing:wt_pre2_sustainable_travel	12	6	a	1つの・ある（不定冠詞）	少し多めに払うことを	少し
-writing:wt_pre2_sustainable_travel	12	8	extra	余分の・追加の・特別な	少し多めに払うことを	余分の
+writing:wt_pre2_sustainable_travel	12	8	extra	余分の・追加の・特別な・余分なもの・追加料金・（映画の）エキストラ	少し多めに払うことを	余分の
 writing:wt_pre2_sustainable_travel	12	12	emissions	排出物・排出量	排出を	排出物
 writing:wt_pre2_sustainable_travel	12	16	for	〜のために・〜の間	たとえば	たとえば
 writing:wt_pre2_sustainable_travel	12	17	example	例・手本	たとえば	たとえば
@@ -15398,7 +15398,7 @@ writing:wt_pre2_sustainable_travel	32	1	you	あなた(は・を)・あなたた�
 writing:wt_pre2_sustainable_travel	32	3	do	する・（疑問・否定の助動詞）	さわってはいけません	（打ち消しの文を作る）
 writing:wt_pre2_sustainable_travel	32	5	touch	触れる・感動させる・接触・手触り・連絡	さわってはいけません	さわる
 writing:wt_pre2_sustainable_travel	32	9	feed	食べさせる・養う・供給する	またはえさをやっては	えさをやる
-writing:wt_pre2_sustainable_travel	32	13	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	小さな行動でも	〜でさえ
+writing:wt_pre2_sustainable_travel	32	13	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	小さな行動でも	〜でさえ
 writing:wt_pre2_sustainable_travel	32	16	can	〜できる・〜してよい・缶・缶詰・缶詰にする	傷つけることがあるので	〜することがある
 writing:wt_pre2_sustainable_travel	32	17	harm	害・危害	傷つけることがあるので	傷つける
 writing:wt_pre2_sustainable_travel	32	18	a	1つの・ある（不定冠詞）	こわれやすい生態系を	1つの
@@ -15427,7 +15427,7 @@ writing:wt_pre2_sustainable_travel	35	2	response	反応・返答	答えを	反�
 writing:wt_pre2_sustainable_travel	35	6	question	質問・疑問・疑問視する(動)	次の問いに対する	問い
 writing:wt_pre2_sustainable_travel	36	0	Be	〜である・いる（原形）	必ず〜しなさい	〜である
 writing:wt_pre2_sustainable_travel	36	4	copy	まねる・複製する・複製(名)	写さないように	写す
-writing:wt_pre2_sustainable_travel	36	5	directly	直接的な・率直な・指揮する(動)	そのまま	そのまま
+writing:wt_pre2_sustainable_travel	36	5	directly	直接に・まっすぐに	そのまま	そのまま
 writing:wt_pre2_sustainable_travel	37	1	question	質問・疑問・疑問視する(動)	この問いは	問い
 writing:wt_pre2_sustainable_travel	37	5	skills	技能・腕前	あなたの力を	力
 writing:wt_pre2_sustainable_travel	37	6	to	〜へ・〜に	考える	〜する（ための）
@@ -15581,7 +15581,7 @@ writing:wt_pre2_alcohol_guideline	20	2	response	反応・返答	答えを	反応
 writing:wt_pre2_alcohol_guideline	20	6	question	質問・疑問・疑問視する(動)	次の問いに対する	問い
 writing:wt_pre2_alcohol_guideline	21	0	Be	〜である・いる（原形）	必ず〜しなさい	〜である
 writing:wt_pre2_alcohol_guideline	21	4	copy	まねる・複製する・複製(名)	写さないように	写す
-writing:wt_pre2_alcohol_guideline	21	5	directly	直接的な・率直な・指揮する(動)	そのまま	そのまま
+writing:wt_pre2_alcohol_guideline	21	5	directly	直接に・まっすぐに	そのまま	そのまま
 writing:wt_pre2_alcohol_guideline	22	1	question	質問・疑問・疑問視する(動)	この問いは	問い
 writing:wt_pre2_alcohol_guideline	22	5	skills	技能・腕前	あなたの力を	力
 writing:wt_pre2_alcohol_guideline	22	6	to	〜へ・〜に	考える	〜する（ための）
@@ -15637,7 +15637,7 @@ writing:wt_pre2_technology_japan	5	16	for	〜のために・〜の間	技術に�
 writing:wt_pre2_technology_japan	5	17	technology	科学技術・テクノロジー	技術についての	技術
 writing:wt_pre2_technology_japan	5	19	infrastructure	社会基盤・インフラ	その国々の基盤	基盤
 writing:wt_pre2_technology_japan	5	20	for	〜のために・〜の間	研究の	〜のための
-writing:wt_pre2_technology_japan	5	31	engineers	技師・エンジニア	科学者と技術者の	技術者
+writing:wt_pre2_technology_japan	5	31	engineers	技師・エンジニア・（計画などを）巧みに仕組む・設計する	科学者と技術者の	技術者
 writing:wt_pre2_technology_japan	6	3	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	中国の技術の地位が	〜ということ
 writing:wt_pre2_technology_japan	6	6	standing	立つ・我慢する・立場・台・売店	中国の技術の地位が	地位
 writing:wt_pre2_technology_japan	6	8	moved	動く・動かす・引っ越す・動き・行動・引っ越し	追いこしたということ	動いた
@@ -15648,7 +15648,7 @@ writing:wt_pre2_technology_japan	7	4	fast	速い・速く	速かったのです	
 writing:wt_pre2_technology_japan	8	4	it	それは・それを	それは遠くにいました	それは
 writing:wt_pre2_technology_japan	8	9	top	頂上・最上部・首位	上位から	頂上
 writing:wt_pre2_technology_japan	9	0	Then	そのとき・それから	その後その国は使いました	そのあと
-writing:wt_pre2_technology_japan	9	4	heavily	大きく・重く	たくさん	多く
+writing:wt_pre2_technology_japan	9	4	heavily	激しく・大量に・重く	たくさん	多く
 writing:wt_pre2_technology_japan	9	12	a	1つの・ある（不定冠詞）	大きな輸出国に	1つの
 writing:wt_pre2_technology_japan	9	17	goods	商品・品物	高度な技術の製品の	製品
 writing:wt_pre2_technology_japan	10	2	noted	短い注意書き・メモ	研究者たちはまた注目しました	注目した
@@ -15673,7 +15673,7 @@ writing:wt_pre2_technology_japan	13	11	find	見つける・分かる	アメリ�
 writing:wt_pre2_technology_japan	13	12	it	それは・それを	アメリカが難しいと思うだろうと	それ
 writing:wt_pre2_technology_japan	13	14	to	〜へ・〜に	育てることを	〜すること
 writing:wt_pre2_technology_japan	13	15	train	電車・列車・訓練する(動)	育てることを	育てる
-writing:wt_pre2_technology_japan	13	18	engineers	技師・エンジニア	科学者と技術者を	技術者
+writing:wt_pre2_technology_japan	13	18	engineers	技師・エンジニア・（計画などを）巧みに仕組む・設計する	科学者と技術者を	技術者
 writing:wt_pre2_technology_japan	13	19	much	多くの・どのくらい	ずっとよく	ずっと
 writing:wt_pre2_technology_japan	13	20	better	よりよい・より上手な	ずっとよく	よりよく
 writing:wt_pre2_technology_japan	13	21	than	〜よりも・〜に比べて	すでにしていたより	〜よりも
@@ -15701,7 +15701,7 @@ writing:wt_pre2_technology_japan	16	2	response	反応・返答	答えを	反応
 writing:wt_pre2_technology_japan	16	6	question	質問・疑問・疑問視する(動)	次の問いに対する	問い
 writing:wt_pre2_technology_japan	17	0	Be	〜である・いる（原形）	必ず〜しなさい	〜である
 writing:wt_pre2_technology_japan	17	4	copy	まねる・複製する・複製(名)	写さないように	写す
-writing:wt_pre2_technology_japan	17	5	directly	直接的な・率直な・指揮する(動)	そのまま	そのまま
+writing:wt_pre2_technology_japan	17	5	directly	直接に・まっすぐに	そのまま	そのまま
 writing:wt_pre2_technology_japan	18	1	question	質問・疑問・疑問視する(動)	この問いは	問い
 writing:wt_pre2_technology_japan	18	5	skills	技能・腕前	あなたの力を	力
 writing:wt_pre2_technology_japan	18	6	to	〜へ・〜に	考える	〜する（ための）
@@ -15725,14 +15725,14 @@ writing:wt_2_slurping_noodles	2	4	describes	描写する・説明する	表し�
 writing:wt_2_slurping_noodles	2	6	feeling	感情・感覚	感じ方を	感情
 writing:wt_2_slurping_noodles	2	7	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	音を立ててすすることが	〜という
 writing:wt_2_slurping_noodles	2	8	noisy	騒がしい・うるさい	音を立ててすすることが	音を立てる
-writing:wt_2_slurping_noodles	2	15	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	またはストレスにさえなる	〜さえ
+writing:wt_2_slurping_noodles	2	15	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	またはストレスにさえなる	〜さえ
 writing:wt_2_slurping_noodles	2	16	stressful	負担の大きい・気の張る	またはストレスにさえなる	ストレスになる
 writing:wt_2_slurping_noodles	2	17	for	〜のために・〜の間	近くの人にとって	〜にとって
 writing:wt_2_slurping_noodles	3	0	In	〜の中に・〜に	西洋の多くの国では	〜で
 writing:wt_2_slurping_noodles	3	9	as	〜のように・〜なので	悪い行儀として	〜として
 writing:wt_2_slurping_noodles	3	12	and	〜と・そして	そして〜にたとえる人さえいます	そして
 writing:wt_2_slurping_noodles	3	13	some	いくつかの・いくらかの	そして〜にたとえる人さえいます	いくつかの
-writing:wt_2_slurping_noodles	3	15	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	そして〜にたとえる人さえいます	〜さえ
+writing:wt_2_slurping_noodles	3	15	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	そして〜にたとえる人さえいます	〜さえ
 writing:wt_2_slurping_noodles	3	17	it	それは・それを	それを	それを
 writing:wt_2_slurping_noodles	3	19	harassment	嫌がらせ・ハラスメント	いやがらせに	いやがらせ
 writing:wt_2_slurping_noodles	4	1	expression	表現・表情	その言葉は	表現
@@ -16008,7 +16008,7 @@ writing:wt_2_inbound_tourism	19	3	a	1つの・ある（不定冠詞）	国の経
 writing:wt_2_inbound_tourism	19	6	recover	回復する・取り戻す	立ち直るのを	立ち直る
 writing:wt_2_inbound_tourism	19	7	after	〜の後に・〜の後で	流行のあとに	〜の後で
 writing:wt_2_inbound_tourism	19	9	pandemic	世界的流行・パンデミック	流行のあとに	世界的流行
-writing:wt_2_inbound_tourism	20	0	Even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	それでも	それでも
+writing:wt_2_inbound_tourism	20	0	Even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	それでも	それでも
 writing:wt_2_inbound_tourism	20	1	so	だから・とても	それでも	そう
 writing:wt_2_inbound_tourism	20	4	must	〜しなければならない・〜にちがいない	政府は見つけなければなりません	〜しなければならない
 writing:wt_2_inbound_tourism	20	6	a	1つの・ある（不定冠詞）	つりあいを	1つの
@@ -16137,7 +16137,7 @@ writing:wt_pre1_interesting_lesson	6	7	for	〜のために・〜の間	読む人
 writing:wt_pre1_interesting_lesson	6	8	your	あなたの・あなたたちの	読む人にとって	あなたの
 writing:wt_pre1_interesting_lesson	6	11	can	〜できる・〜してよい・缶・缶詰・缶詰にする	そして理解されるように	〜できる
 writing:wt_pre1_interesting_lesson	6	12	be	〜である・いる（原形）	そして理解されるように	〜される
-writing:wt_pre1_interesting_lesson	6	14	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	人にさえ	〜さえ
+writing:wt_pre1_interesting_lesson	6	14	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	人にさえ	〜さえ
 writing:wt_pre1_interesting_lesson	6	15	by	〜のそばに・〜によって	人にさえ	〜によって
 writing:wt_pre1_interesting_lesson	6	16	someone	誰か・ある人	人にさえ	人
 writing:wt_pre1_interesting_lesson	6	17	who	（疑問詞）誰が・誰／（関係代名詞）〜する(人)／（関係代名詞・継続用法）そしてその人は〜	学んだことのない	（〜する）人
@@ -16353,7 +16353,7 @@ lit_en_ryecroft_spring	2	1	have	持つ・経験する・食べる	何も書い�
 lit_en_ryecroft_spring	2	4	for	〜のために・〜の間	まる七日間	〜の間
 lit_en_ryecroft_spring	2	5	seven	7・7つの	まる七日間	七
 lit_en_ryecroft_spring	2	6	whole	全体の・全部の・全体(名)	まる七日間	丸
-lit_en_ryecroft_spring	2	9	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	手紙一通さえも（書いて）いない	〜さえ
+lit_en_ryecroft_spring	2	9	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	手紙一通さえも（書いて）いない	〜さえ
 lit_en_ryecroft_spring	2	10	a	1つの・ある（不定冠詞）	手紙一通さえも（書いて）いない	1つの
 lit_en_ryecroft_spring	3	2	one	1つ(の)・(漠然と)人	一、二回のひとしきりの間を除いて	1つの
 lit_en_ryecroft_spring	3	3	or	または・あるいは	一、二回のひとしきりの間を除いて	または
@@ -16571,7 +16571,7 @@ lit_en_ryecroft_spring	47	7	be	〜である・いる（原形）	されるべき
 lit_en_ryecroft_spring	47	9	under	〜の下に・〜の下で	屋根の下で	〜の下で
 lit_en_ryecroft_spring	48	0	Very	とても・非常に	ごくまれにしか	とても
 lit_en_ryecroft_spring	48	2	do	する・（疑問・否定の助動詞）	私は聞かない	（語順を入れかえて強める）
-lit_en_ryecroft_spring	48	5	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	かちゃりという音さえ	〜さえ
+lit_en_ryecroft_spring	48	5	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	かちゃりという音さえ	〜さえ
 lit_en_ryecroft_spring	48	6	a	1つの・ある（不定冠詞）	かちゃりという音さえ	1つの
 lit_en_ryecroft_spring	48	14	a	1つの・ある（不定冠詞）	戸や窓の	1つの
 lit_en_ryecroft_spring	48	16	or	または・あるいは	戸や窓の	または
@@ -16699,7 +16699,7 @@ lit_en_ryecroft_spring	69	5	a	1つの・ある（不定冠詞）	賃貸の契約
 lit_en_ryecroft_spring	69	6	lease	賃貸借・賃貸契約・賃借する(動)	賃貸の契約で	賃貸の契約
 lit_en_ryecroft_spring	69	8	a	1つの・ある（不定冠詞）	二十年の	1つの
 lit_en_ryecroft_spring	70	3	certainly	確かに・もちろん	私はきっと	きっと
-lit_en_ryecroft_spring	70	11	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の	それほど長くでも	〜でも
+lit_en_ryecroft_spring	70	11	even	〜でさえ・〜すら・平らな・均一な・偶数の・互角の・平らにする・（even out で）ならす	それほど長くでも	〜でも
 lit_en_ryecroft_spring	70	14	should	〜すべきだ・〜のはずだ	私は持つはずだ	〜するはずだ
 lit_en_ryecroft_spring	70	19	to	〜へ・〜に	私の家賃を払う	〜するための
 lit_en_ryecroft_spring	71	p:curr_idm_3_think_of:1,4	think of	〜を思いつく・〜についてどう思う	哀れみをもって思う 不幸な人々のことを	〜のことを思う
@@ -16854,7 +16854,7 @@ p_2_quiet_technology	18	5	small	小さい	小さな試しの取り組みを	小�
 p_2_quiet_technology	20	4	easier	簡単な	〜をもっと簡単にします	しやすい
 p_2_quiet_technology	22	5	carefully	注意深く	注意深く	慎重に
 p_pre1_resilient_cities	1	2	always	いつも	いつも対応しなければなりませんでした	常に
-p_pre1_resilient_cities	3	13	housing	家	交通、住宅、エネルギー、	住宅
+p_pre1_resilient_cities	3	13	housing	住宅・住まい	交通、住宅、エネルギー、	住宅
 p_pre1_resilient_cities	5	18	toward	〜の方へ	もっと貧しい地区のほうへ	〜へ
 p_pre1_resilient_cities	7	5	begins	始まる・始める	始めます	始まる
 p_pre1_resilient_cities	7	17	several	いくつかの・数個の	いくつかの必要に	複数の
@@ -17174,10 +17174,10 @@ p_pre2plus_clothing_second_life	13	5	labeled	ラベルで表示された	はっ�
 p_pre2plus_clothing_second_life	13	8	easier	簡単な	もっと簡単でした	しやすい
 p_pre2plus_clothing_second_life	14	4	know	知っている	知ることを	知る
 p_pre2plus_clothing_second_life	15	5	give	与える	与えるでしょう	得られる
-p_pre2plus_clothing_second_life	16	4	environmental	環境の・環境保護の	環境への利点がほとんどありません	環境への
+p_pre2plus_clothing_second_life	16	4	environmental	環境の	環境への利点がほとんどありません	環境への
 p_pre2plus_clothing_second_life	16	9	unused	使われていない	使われないままなら	使われない
 p_pre2plus_clothing_second_life	18	16	new	新しい	新しく作ることを	新たな
-p_pre2plus_clothing_second_life	20	8	free	自由な・暇な・無料の	無料や安い服を	無料の
+p_pre2plus_clothing_second_life	20	8	free	自由な・暇な・無料の・自由にする・解放する	無料や安い服を	無料の
 p_pre2plus_clothing_second_life	21	0	Students	学生	生徒も先生も近所の人も	生徒
 p_pre2plus_clothing_second_life	21	3	neighbors	隣人	生徒も先生も近所の人も	近所の人
 p_pre2plus_clothing_second_life	24	3	successful	成功した・うまくいった	うまくいった交換と	成功した
@@ -17625,7 +17625,7 @@ p_ext_1000_civic_decisions	44	16	insure	保険を掛ける	（その家庭は）
 p_ext_1000_civic_decisions	46	19	repeat	繰り返す	（その理由を）住民がくり返せる	言い直す
 p_ext_1000_civic_decisions	52	5	name	名前・名づける(動)	それらが名指しするとき	名指しする
 p_ext_1000_civic_decisions	54	2	public	公の・公共の・大衆(名)	公の場での	公的な
-p_ext_1000_civic_decisions	57	2	environmental	環境の・環境保護の	人道や環境の主張が	環境的な
+p_ext_1000_civic_decisions	57	2	environmental	環境の	人道や環境の主張が	環境的な
 p_ext_1000_civic_decisions	58	11	ordinary	普通の	あしたのふつうの基準に	当たり前の
 p_ext_1000_civic_decisions	60	13	expects	期待する・予期する	期待するから	前提にする
 p_ext_2000_customs_across_borders	2	20	first	最初の・第一の	最初に話すことを	先に
@@ -17996,7 +17996,7 @@ p_ext_4000_generational_city	83	p:curr_idm_3_sooner_or_later:17,18,19	sooner or 
 p_ext_4000_generational_city	84	0	Pairing	組み合わせること	値段の合図を組み合わせることは	組み合わせること
 p_ext_4000_generational_city	85	12	yearly	年・〜歳	1年の家計の	家計の
 p_ext_4000_generational_city	85	13	budget	予算	1年の家計の	支出
-p_ext_4000_generational_city	88	1	housing	家	もっと安い住まいは	住宅
+p_ext_4000_generational_city	88	1	housing	住宅・住まい	もっと安い住まいは	住宅
 p_ext_4000_generational_city	88	5	new	新しい	新しく買う人には	新しい
 p_ext_4000_generational_city	88	22	force	力・軍・強制する(動)	（そのきまりは）今効力がある	規則
 p_ext_4000_generational_city	90	0	Used	中古の・使われた・慣れている	教育に使われると	使えば
@@ -18007,7 +18007,7 @@ p_ext_4000_generational_city	91	p:curr_idm_2_convert_a_into_b:6,10	convert A int
 p_ext_4000_generational_city	93	p:jr_idm_than_any_other_blank:13,14,15	than any other ~	ほかのどの〜よりも	ほかのどの道具より	何よりも
 p_ext_4000_generational_city	94	13	reasonably	ほどよく・分別をもって・かなり	そしてかなり予想できる	十分
 p_ext_4000_generational_city	95	14	prices	値段	そして値段は	価格
-p_ext_4000_generational_city	96	0	Flood	洪水・殺到(する)	洪水の保険は	水害
+p_ext_4000_generational_city	96	0	Flood	洪水・殺到(する)・水びたしにする・殺到する	洪水の保険は	水害
 p_ext_4000_generational_city	97	1	allocate	割り当てる	割りふります	配分する
 p_ext_4000_generational_city	97	5	within	〜以内に	きまりの中で	〜の内側で
 p_ext_4000_generational_city	98	p:jr_idm_for_oneself:5,6	for oneself	自分で・自分のために	自分で	自ら
@@ -18068,7 +18068,7 @@ p_ext_4000_generational_city	140	4	consult	相談する・調べる	（その都
 p_ext_4000_generational_city	140	12	experiments	実験・試み・実験する(動)	試みを	実験
 p_ext_4000_generational_city	141	p:curr1900_idm_pre2_for_the_most_part:3,4,5,6	for the most part	大部分は	ほとんどは	おおむね
 p_ext_4000_generational_city	141	15	inside	内側・内部・中に	病院の中で	〜の中で
-p_ext_4000_generational_city	142	0	Housing	家	住まいや仕事や食事や	住まい
+p_ext_4000_generational_city	142	0	Housing	住宅・住まい	住まいや仕事や食事や	住まい
 p_ext_4000_generational_city	144	0	Moving	移すこと・動かすこと	その予算の一部を移すことは	前倒しすること
 p_ext_4000_generational_city	144	5	earlier	前の・より早い	もっと前に	前に
 p_ext_4000_generational_city	145	17	case	場合・事例・訴訟	一つひとつの場合では	場面
@@ -18609,7 +18609,7 @@ lit_en_moby_dick_water_gazers	42	6	tranced	夢見心地になった	このよう
 lit_en_moby_dick_water_gazers	43	1	visit	訪れる・訪問・見物	大草原を訪ねてみなさい	行く
 lit_en_moby_dick_water_gazers	43	14	wade	歩いて渡る	あなたは歩いて渡る	分け入って進む
 lit_en_moby_dick_water_gazers	45	p:curr_idm_2_invest_in:26,29	invest in	〜に投資する	それともお金をつぎこむべきか 歩いて行く旅に	〜につぎこむ
-lit_en_moby_dick_water_gazers	45	11	handfuls	ひと握り	両手いっぱいの銀貨を	ふたつかみ
+lit_en_moby_dick_water_gazers	45	11	handfuls	一握り・少数	両手いっぱいの銀貨を	ふたつかみ
 lit_en_moby_dick_water_gazers	45	9	receiving	受け取る	急に受け取ったとき	手にする
 lit_en_moby_dick_water_gazers	45	8	suddenly	突然	急に受け取ったとき	思いがけず
 lit_en_moby_dick_water_gazers	46	6	boy	男の子	ほとんどすべてのたくましい健康な少年は	少年
@@ -18618,7 +18618,7 @@ lit_en_moby_dick_water_gazers	49	13	Jove	ユピテル（ローマ神話の大神
 lit_en_moby_dick_water_gazers	52	6	see	見える・会う	わたしたち自身も見る	見る
 lit_en_moby_dick_water_gazers	54	p:exc_idm_be_in_the_habit_of_doing:7,8,9,10	be in the habit of doing	〜する習慣がある	くせがあると 海へ出る	〜する習慣がある
 lit_en_moby_dick_water_gazers	54	11	going	行く	海へ出る	出る
-lit_en_moby_dick_water_gazers	54	19	hazy	かすんだ	かすんでくることを	かすんだ
+lit_en_moby_dick_water_gazers	54	19	hazy	かすんだ・ぼんやりした	かすんでくることを	かすんだ
 lit_en_moby_dick_water_gazers	54	43	go	行く	わたしが海へ出ると	行く
 lit_en_moby_dick_water_gazers	55	8	needs	必要とする・必要・需要・困っていること	どうしても財布が必要だから	必要とする
 lit_en_moby_dick_water_gazers	56	0	Besides	〜に加えて	そのうえ	それに
@@ -18672,7 +18672,7 @@ lit_en_moby_dick_water_gazers	80	p:curr_idm_1_on_no_account:29,30,31	on no accou
 lit_en_moby_dick_water_gazers	81	7	perdition	破滅	地獄に	地獄
 lit_en_moby_dick_water_gazers	82	3	go	行く	わたしはいつも海へ出る	出る
 lit_en_moby_dick_water_gazers	83	4	world	世界	なぜならこの世では〜ように	この世
-lit_en_moby_dick_water_gazers	83	5	head	頭	向かい風は	向かい
+lit_en_moby_dick_water_gazers	83	5	head	頭・（〜へ）向かう・先頭に立つ	向かい風は	向かい
 lit_en_moby_dick_water_gazers	83	14	astern	船尾側に	追い風より	追い
 lit_en_moby_dick_water_gazers	83	p:curr1900_idm_pre2_for_the_most_part:25,26,27,28	for the most part	大部分は	そのようにたいていは	たいていの場合
 lit_en_moby_dick_water_gazers	83	34	gets	得る・〜になる	自分の空気を得る	受け取る
@@ -18681,7 +18681,7 @@ lit_en_moby_dick_water_gazers	84	5	first	最初の・第一の	自分が最初�
 lit_en_moby_dick_water_gazers	85	p:curr_idm_pre1_at_the_same_time:15,16,17,18	at the same time	同時に・その一方で	同時に	まったく同じように
 lit_en_moby_dick_water_gazers	85	23	suspect	疑う・容疑者(名)	それをほとんど疑わない	気づく
 lit_en_moby_dick_water_gazers	86	8	smelt	においをかいだ（smellの過去形）	何度もかいだあとで	かいだ
-lit_en_moby_dick_water_gazers	86	22	head	頭	頭に	頭
+lit_en_moby_dick_water_gazers	86	22	head	頭・（〜へ）向かう・先頭に立つ	頭に	頭
 lit_en_moby_dick_water_gazers	86	46	dogs	犬	そしてこっそりあとをつけ	つけ回す
 lit_en_moby_dick_water_gazers	86	49	influences	影響（を与える）	そしてわたしに影響する	動かす
 lit_en_moby_dick_water_gazers	87	3	going	行く	わたしが行くことは	出ること
@@ -18691,7 +18691,7 @@ lit_en_moby_dick_water_gazers	88	10	solo	ソロ	一種の短い幕あいのひ�
 lit_en_moby_dick_water_gazers	91	4	ISHMAEL	イシュマエル	イシュメールなる者による	イシュメール
 lit_en_moby_dick_water_gazers	92	0	BLOODY	血まみれの・血なまぐさい・（イギリス英語のくだけた言い方で）ひどい	「血みどろの戦い	血みどろの
 lit_en_moby_dick_water_gazers	93	39	easy	簡単な	そして短くて楽な役に	楽な
-lit_en_moby_dick_water_gazers	93	48	farces	茶番	どたばた喜劇の——	どたばた喜劇
+lit_en_moby_dick_water_gazers	93	48	farces	茶番・笑劇	どたばた喜劇の——	どたばた喜劇
 lit_en_moby_dick_water_gazers	93	61	recall	思い出す・回収する	今思い出してみると	思い返す
 lit_en_moby_dick_water_gazers	93	84	various	さまざまな	いろいろな変装のもとに	さまざまな
 lit_en_moby_dick_water_gazers	93	85	disguises	変装させる・隠す	いろいろな変装のもとに	姿
@@ -18866,7 +18866,7 @@ lit_en_alice_rabbit_hole	4	51	seemed	〜のように見える・思われる	ま
 lit_en_alice_rabbit_hole	4	52	quite	かなり・まったく	まったく自然に思えた）	ごく
 lit_en_alice_rabbit_hole	4	53	natural	自然の・天性の・当然の	まったく自然に思えた）	自然な
 lit_en_alice_rabbit_hole	5	24	feet	足（footの複数）	ぱっと立ち上がった	足
-lit_en_alice_rabbit_hole	5	27	flashed	閃いた	なぜなら心にひらめいたから	ふと浮かんだ
+lit_en_alice_rabbit_hole	5	27	flashed	ぱっと光ること・フラッシュ・ぱっと光る(動)	なぜなら心にひらめいたから	ふと浮かんだ
 lit_en_alice_rabbit_hole	5	28	across	〜を横切って	なぜなら心にひらめいたから	〜に
 lit_en_alice_rabbit_hole	5	30	mind	心・考え・精神・気にする・いやだと思う	なぜなら心にひらめいたから	心
 lit_en_alice_rabbit_hole	6	12	fortunately	幸いにも	そして幸いにも	運よく
@@ -18881,7 +18881,7 @@ lit_en_alice_rabbit_hole	9	8	fell	減った・落ちた	あるいは彼女がと
 lit_en_alice_rabbit_hole	9	33	next	次の・隣の	次に何が起こるのかを	次に
 lit_en_alice_rabbit_hole	10	49	hung	吊るされた	くぎにかけてあるのを	掛かっていた
 lit_en_alice_rabbit_hole	11	p:curr_idm_3_take_down:1,2	take down	取り外す・書き留める	つぼを取った	取り下ろす
-lit_en_alice_rabbit_hole	11	25	empty	空の	それは空だった	空っぽの
+lit_en_alice_rabbit_hole	11	25	empty	空の・空にする・空になる	それは空だった	空っぽの
 lit_en_alice_rabbit_hole	11	37	killing	殺す・(時間を)つぶす	だれかを殺すのがこわくて	死なせる
 lit_en_alice_rabbit_hole	11	52	fell	減った・落ちた	そのそばを落ちていくときに	落ちていった
 lit_en_alice_rabbit_hole	12	16	tumbling	転がり落ちる・急落する	階段から転げ落ちることなんて	転げ落ちること
@@ -19022,7 +19022,7 @@ lit_en_happy_prince_statue	22	17	love	愛する・大好きだ・愛・恋愛・
 lit_en_happy_prince_statue	23	p:curr_idm_5_come_with:2,4	come with	〜と一緒に来る	「行かないかい ぼくといっしょに」と	〜といっしょに来る
 lit_en_happy_prince_statue	23	8	finally	ついに・最後に	ついに	とうとう
 lit_en_happy_prince_statue	23	14	shook	揺れた	首をふった	ふった
-lit_en_happy_prince_statue	23	16	head	頭	首をふった	首
+lit_en_happy_prince_statue	23	16	head	頭・（〜へ）向かう・先頭に立つ	首をふった	首
 lit_en_happy_prince_statue	26	3	flew	飛んだ	そして彼は飛んでいった	飛んでいった
 lit_en_happy_prince_statue	27	4	flew	飛んだ	彼は飛び	飛びつづけた
 lit_en_happy_prince_statue	27	7	night-time	夜間の	そして夜に	夜
@@ -19037,7 +19037,7 @@ lit_en_happy_prince_statue	35	12	selfishness	利己心	彼女のわがままに�
 lit_en_happy_prince_statue	36	3	fell	減った・落ちた	落ちた	落ちてきた
 lit_en_happy_prince_statue	37	p:idm_look_for:18,19	look for	〜を探す	「さがさなくては よいえんとつを」と	〜を探す
 lit_en_happy_prince_statue	38	10	fell	減った・落ちた	落ち	落ちてきた
-lit_en_happy_prince_statue	39	16	golden	黄金	金のほおを	金色の
+lit_en_happy_prince_statue	39	16	golden	金色の・金の・すばらしい	金のほおを	金色の
 lit_en_happy_prince_statue	45	p:curr_idm_5_in_the_evening:12,13,14	in the evening	夕方に・夜に	そして夕方には	夜は
 lit_en_happy_prince_statue	45	16	led	導いた	わたしはおどりの先頭に立った	先頭に立った
 lit_en_happy_prince_statue	46	3	ran	走った（runの過去形）	めぐっていた	めぐらされていた
@@ -19112,7 +19112,7 @@ lit_en_happy_prince_statue	124	9	flew	飛んだ	そして飛んでいった	飛�
 lit_en_happy_prince_statue	125	2	easy	簡単な	十分簡単だった	わけもない
 lit_en_happy_prince_statue	126	3	darted	矢のように飛んだ	彼はさっと飛びこみ	さっと飛びこんだ
 lit_en_happy_prince_statue	126	p:jr_idm_come_into:5,6	come into	〜に入って来る	そして入った 部屋に	〜に入る
-lit_en_happy_prince_statue	127	5	head	頭	頭をうずめていた	顔
+lit_en_happy_prince_statue	127	5	head	頭・（〜へ）向かう・先頭に立つ	頭をうずめていた	顔
 lit_en_happy_prince_statue	127	p:curr_idm_4_look_up:24,25	look up	調べる・見上げる	そして見上げたとき	顔を上げる
 lit_en_happy_prince_statue	127	27	found	見つかった・発見された・設立する・創設する	彼は見つけた	あった
 lit_en_happy_prince_statue	127	31	lying	横たわっている	置いてあるのを	のっている
@@ -19203,7 +19203,7 @@ lit_en_happy_prince_statue	187	2	kissed	キスした	キスし	キスをした
 lit_en_happy_prince_statue	187	12	dead	死んでいる・機能していない	そして死んで落ちた	死んで
 lit_en_happy_prince_statue	188	7	inside	内側・内部・中に	像の中で	中で
 lit_en_happy_prince_statue	191	11	below	〜の下に	下の広場を	下の
-lit_en_happy_prince_statue	194	15	golden	黄金	金色では	金色の
+lit_en_happy_prince_statue	194	15	golden	金色の・金の・すばらしい	金色では	金色の
 lit_en_happy_prince_statue	196	3	actually	実際に・実は	実に死んだ鳥がいる	しかも
 lit_en_happy_prince_statue	197	2	really	本当に	本当に出さなければならない	ぜひとも
 lit_en_happy_prince_statue	199	p:curr_idm_2_pull_down:2,3	pull down	取り壊す・引き下げる	引きたおした	引きおろす
@@ -19332,7 +19332,7 @@ lit_en_gift_of_magi_opening	90	7	disapproval	不承認・不賛成	不賛成で�
 lit_en_gift_of_magi_opening	91	2	stared	じっと見つめる	見つめた	見つめた
 lit_en_gift_of_magi_opening	92	1	wriggled	くねくねした	テーブルからすべり下りて	身をよじっておりた
 lit_en_gift_of_magi_opening	92	6	went	行った（goの過去形）	そして彼のほうへ行った	かけよった
-lit_en_gift_of_magi_opening	93	1	darling	ダーリン	「ジム、あなた」と	あなた
+lit_en_gift_of_magi_opening	93	1	darling	最愛の人・（呼びかけで）あなた	「ジム、あなた」と	あなた
 lit_en_gift_of_magi_opening	94	16	giving	与える	あなたに贈り物をしないでは	贈る
 lit_en_gift_of_magi_opening	95	6	mind	心・考え・精神・気にする・いやだと思う	気にしないわよね	気にする
 lit_en_gift_of_magi_opening	96	p:curr1900_idm_3_have_to:2,3	have to	〜しなければならない	ただ〜しなければならなかったの そうする	〜しなくちゃいけない
@@ -19346,7 +19346,7 @@ lit_en_gift_of_magi_opening	107	7	gone	行ってしまった・なくなった	�
 lit_en_gift_of_magi_opening	108	3	boy	男の子	あなた	あなた
 lit_en_gift_of_magi_opening	109	6	went	行った（goの過去形）	だってそれはあなたのためになくなったんだから	なくなった
 lit_en_gift_of_magi_opening	110	0	Maybe	たぶん	たぶん髪の毛は	〜かもしれない
-lit_en_gift_of_magi_opening	110	5	head	頭	わたしの頭の	頭
+lit_en_gift_of_magi_opening	110	5	head	頭・（〜へ）向かう・先頭に立つ	わたしの頭の	頭
 lit_en_gift_of_magi_opening	110	12	sudden	突然の	急に真剣なやさしさで	急に
 lit_en_gift_of_magi_opening	110	13	serious	深刻な・真剣な	急に真剣なやさしさで	まじめな
 lit_en_gift_of_magi_opening	110	14	sweetness	甘さ	急に真剣なやさしさで	やさしさ
@@ -19383,7 +19383,7 @@ lit_en_gift_of_magi_opening	130	12	Oh	ああ・まあ（驚きなどの声）	�
 lit_en_gift_of_magi_opening	130	13	oh	ああ・まあ（驚きなどの声）	「ああ、ああ」と	そうだった
 lit_en_gift_of_magi_opening	131	6	beautiful	美しい・見事な	自分の美しい贈り物を	すてきな
 lit_en_gift_of_magi_opening	132	9	open	開ける・開いた(形)	開いた手のひらにのせて	広げた
-lit_en_gift_of_magi_opening	133	6	flash	閃光	ひらめいたように見えた	きらりと光ること
+lit_en_gift_of_magi_opening	133	6	flash	ぱっと光ること・フラッシュ・ぱっと光る(動)	ひらめいたように見えた	きらりと光ること
 lit_en_gift_of_magi_opening	134	0	Isn’t	ではない	「すてきでしょう	〜でしょう
 lit_en_gift_of_magi_opening	135	p:curr_idm_3_all_over:2,3	all over	〜じゅうに・至る所に	町じゅうを	〜じゅうを
 lit_en_gift_of_magi_opening	137	0	Give	与える	ちょうだい	貸す
@@ -19438,7 +19438,7 @@ lit_en_ryecroft_spring	19	13	deserved	値する・〜に価する	生きるに�
 lit_en_ryecroft_spring	21	3	error	誤り・間違い	若い誤りだった	思い違い
 lit_en_ryecroft_spring	22	6	injustice	不正・不公平	何の不正も	不当な仕打ち
 lit_en_ryecroft_spring	22	7	thank	感謝する・礼を言う	天に感謝する	ありがたい
-lit_en_ryecroft_spring	22	8	Heaven	天・天国	天に感謝する	天
+lit_en_ryecroft_spring	22	8	Heaven	天国・（heavens で）空	天に感謝する	天
 lit_en_ryecroft_spring	23	4	man	男性	そしてなぜどんな人が〜しなければならないのか	人間
 lit_en_ryecroft_spring	23	13	nurse	（気持ちを）胸に抱き続ける	怒りを抱く（必要があるのか）	抱く
 lit_en_ryecroft_spring	24	4	publish	出版する・公表する	出版するように	出す
@@ -19462,7 +19462,7 @@ lit_en_ryecroft_spring	37	5	protest	強く言い張る	そして言い張れ	言
 lit_en_ryecroft_spring	38	18	stall	露店・売り台	あなたの売り台に	店先
 lit_en_ryecroft_spring	40	5	utter	まったくの	まったく何もしないで	まったくの
 lit_en_ryecroft_spring	40	6	idleness	怠惰・何もしないこと	まったく何もしないで	何もしないこと
-lit_en_ryecroft_spring	40	14	golden	黄金	金色の日の光の	金色の
+lit_en_ryecroft_spring	40	14	golden	金色の・金の・すばらしい	金色の日の光の	金色の
 lit_en_ryecroft_spring	40	16	upon	〜の上に・〜すると	じゅうたんの上の	〜の上の
 lit_en_ryecroft_spring	40	24	pass	（時が）過ぎる	時がたつにつれて	たつ
 lit_en_ryecroft_spring	41	0	Within	〜以内に	家の中では	家の中では
@@ -19506,7 +19506,7 @@ lit_en_ryecroft_spring	63	p:jr_idm_part_of:3,4	part of	〜の一部	大部分を
 lit_en_ryecroft_spring	64	26	makes	作り上げる	（それは）家を作る	作る
 lit_en_ryecroft_spring	65	2	moment	一瞬・時点・重要性	どの時点でも	いつなんどき
 lit_en_ryecroft_spring	65	13	nagging	しつこく悩ませる	しつこい貧しさによって	しつこくつきまとう
-lit_en_ryecroft_spring	66	25	emphasis	強調・強め	強めの	強く響くこと
+lit_en_ryecroft_spring	66	25	emphasis	強調・重点	強めの	強く響くこと
 lit_en_ryecroft_spring	66	27	life	生命・生活・人生	人生が進むにつれて	年
 lit_en_ryecroft_spring	68	13	whilst	〜する間（whileの古い形）	私が目を持つ間は	〜のうちは
 lit_en_ryecroft_spring	71	3	compassion	思いやり・同情	哀れみをもって思う	哀れみ
@@ -19613,7 +19613,7 @@ writing:wt_3_washi	4	1	clothes	衣服	和紙の服は	服
 writing:wt_3_washi	4	5	popular	人気のある・一般の	もっと人気に	人気の
 writing:wt_3_washi	5	1	athletes	運動選手	多くのスポーツ選手が試してきました	スポーツ選手
 writing:wt_3_washi	6	0	Clothes	衣服	服は	服
-writing:wt_3_washi	6	7	dry	乾いた・乾燥した	そしてすぐに乾きます	乾く
+writing:wt_3_washi	6	7	dry	乾いた・乾燥した・乾かす・乾く	そしてすぐに乾きます	乾く
 writing:wt_3_washi	6	8	quickly	すばやく	そしてすぐに乾きます	すぐに
 writing:wt_3_washi	6	11	feel	感じる	だからそれらは心地よく感じられます	感じる
 writing:wt_3_washi	6	15	especially	特に	とくに夏に	とくに
@@ -19650,7 +19650,7 @@ writing:wt_3_packages	18	4	often	しばしば・よく	宅配ドライバーは�
 writing:wt_3_packages	18	5	visit	訪れる・訪問・見物	宅配ドライバーはよく訪ねていると	行く
 writing:wt_3_packages	21	10	I’ll	I will（私は〜するつもりだ）を縮めた形	だから私はいるつもりです	私は〜する
 writing:wt_3_packages	22	4	can’t	can not（〜できない）を縮めた形	でも私はいつもいられるわけではありません	〜できない
-writing:wt_3_packages	24	7	Free	自由な・暇な・無料の	無料で	無料で
+writing:wt_3_packages	24	7	Free	自由な・暇な・無料の・自由にする・解放する	無料で	無料で
 writing:wt_3_packages	25	2	find	見つける・分かる	あなたは見つけられます	ある
 writing:wt_3_packages	27	8	something	何か・あるもの	何かをインターネットで	何か
 writing:wt_3_packages	29	3	need	必要とする・必要・需要・困っていること	宅配ドライバーは必要なだけです	〜するだけでいい
@@ -19739,7 +19739,7 @@ writing:wt_pre2_alcohol_guideline	23	15	propose	提案する・結婚を申し�
 writing:wt_pre2_alcohol_guideline	24	0	Propose	提案する・結婚を申し込む	提案しなさい	提案する
 writing:wt_pre2_alcohol_guideline	24	7	explain	説明する	そして説明しなさい	説明する
 writing:wt_pre2_technology_japan	2	1	decades	10年間	何十年もの間	何十年
-writing:wt_pre2_technology_japan	3	11	electronics	電子の・電子機器による	車、カメラ、電子機器で	電子機器
+writing:wt_pre2_technology_japan	3	11	electronics	電子工学・電子機器	車、カメラ、電子機器で	電子機器
 writing:wt_pre2_technology_japan	3	14	began	始めた・始まった	そして研究者たちは始めました	〜するようになった
 writing:wt_pre2_technology_japan	3	27	ready	準備ができた	用意ができているように見える	なりそうな
 writing:wt_pre2_technology_japan	3	35	seller	売り手・売れる商品	次の大きな作り手と売り手に	売る国
@@ -19832,7 +19832,7 @@ writing:wt_pre1_politeness_rule	5	3	hello	こんにちはという挨拶	「こ�
 writing:wt_pre1_politeness_rule	5	10	away	離れて・去って	あなたが1.5メートル離れているとき	離れた
 writing:wt_pre1_politeness_rule	6	6	confirm	確認する	裏づけています	裏づける
 writing:wt_pre1_politeness_rule	7	0	Explain	説明する	説明しなさい	説明する
-writing:wt_pre1_politeness_rule	7	2	detail	詳細	くわしく	くわしく
+writing:wt_pre1_politeness_rule	7	2	detail	詳細・詳しく述べる	くわしく	くわしく
 writing:wt_pre1_interesting_lesson	1	3	carefully	注意深く	注意して	よく
 writing:wt_pre1_interesting_lesson	4	0	Clearly	明らかに・はっきりと	はっきり説明しなさい	はっきり
 writing:wt_pre1_interesting_lesson	4	1	explain	説明する	はっきり説明しなさい	説明する
@@ -19846,7 +19846,7 @@ writing:wt_1_challenge_person	5	5	somebody	だれか（someone と同じ意味�
 writing:wt_1_challenge_person	5	8	personally	個人の・私的な	（書き直す前の文は消した）	個人的に
 writing:wt_1_challenge_person	7	0	Next	次の・隣の	次に	次に
 writing:wt_1_challenge_person	7	1	explain	説明する	説明しなさい	説明する
-writing:wt_1_challenge_person	7	3	detail	詳細	くわしく	くわしく
+writing:wt_1_challenge_person	7	3	detail	詳細・詳しく述べる	くわしく	くわしく
 writing:wt_1_challenge_person	7	11	overcame	overcome（乗りこえる）の過去形	そしてその人がどのようにそれを乗りこえたかを	乗りこえた
 writing:wt_1_young_politics	1	3	carefully	注意深く	注意して	よく
 writing:wt_1_young_politics	3	6	decision-making	物事を決めること・意思決定	物事を決めることを	物事を決めること
@@ -19859,7 +19859,7 @@ writing:wt_1_young_politics	9	3	major	主要な・重大な・大きい方の・
 writing:wt_1_young_politics	11	2	major	主要な・重大な・大きい方の・(major in で)専攻する	大きな理由を1つ	大きな
 writing:wt_1_young_politics	11	10	tend	〜しがちである・〜する傾向がある・世話をする・手入れする	日本の若者が〜する傾向があると	〜する傾向がある
 writing:wt_1_young_politics	13	1	sure	確信して	必ず〜しなさい	必ず〜する
-writing:wt_1_young_politics	13	4	details	詳細	くわしいことや例を	くわしいこと
+writing:wt_1_young_politics	13	4	details	詳細・詳しく述べる	くわしいことや例を	くわしいこと
 writing:wt_1_young_politics	13	11	clearly	明らかに・はっきりと	はっきり	はっきり
 writing:wt_1_business_npo	1	3	carefully	注意深く	注意して	よく
 writing:wt_1_business_npo	3	0	Imagine	想像する・思い描く	想像しなさい	想像する
@@ -20692,3 +20692,54 @@ lit_en_happy_prince_statue	177	40	caps	（つばのある）帽子・ふた・�
 lit_en_gift_of_magi_opening	76	11	critically	批判的な・重大な・危機的な	長く、注意深く、そしてきびしく	きびしく
 lit_en_ryecroft_spring	27	10	boots	ブーツ・長靴・（コンピューターを）起動する(動)	上等な一足の靴を	靴
 lit_en_ryecroft_spring	40	41	beloved	最愛の・大切な	私の愛する本の	愛する
+p_3_school_garden	16	1	experience	経験・経験する	その経験は	経験
+p_pre2plus_repair_cafes	22	5	design	設計・デザイン(する)・設計する・デザインする	製品の設計を	設計
+p_2_quiet_technology	2	12	designed	設計・デザイン(する)・設計する・デザインする	設計されてきました	設計する
+p_2_quiet_technology	20	8	design	設計・デザイン(する)・設計する・デザインする	設計をよくすることや	設計
+p_pre1_resilient_cities	17	11	experience	経験・経験する	自分たちの毎日の経験が〜ということが	経験
+p_pre2plus_city_bird_count	12	10	design	設計・デザイン(する)・設計する・デザインする	そして注意深い設計によって	設計
+p_2_online_health_claims	3	2	details	詳細・詳しく述べる	こうした細かい点だけでは	詳細
+p_2_online_health_claims	7	9	designed	設計・デザイン(する)・設計する・デザインする	設計されたかを	設計する
+p_1_metric_fixation	8	5	heavily	激しく・大量に・重く	大きく左右されると	大きく
+p_1_metric_fixation	29	2	diagnostic	診断の・（名詞で）診断・（機械・病気の）診断・（diagnostics で）診断のしかた	目立たない診断用の指標は	診断の
+p_pre2plus_clothing_second_life	14	7	exchange	交換・両替(する)・交換する・両替する	その交換会が〜かどうかを	交換
+p_pre2plus_clothing_second_life	22	1	exchange	交換・両替(する)・交換する・両替する	その交換会は	交換
+p_pre2plus_clothing_second_life	24	4	exchanges	交換・両替(する)・交換する・両替する	うまくいった交換と	交換
+p_pre2plus_clothing_second_life	26	6	exchange	交換・両替(する)・交換する・両替する	交換や修理から	交換
+p_pre2plus_clothing_second_life	26	15	design	設計・デザイン(する)・設計する・デザインする	じょうぶな設計に	設計
+p_pre1_dark_sky_policy	21	1	empty	空の・空にする・空になる	人のいない公園は	人のいない
+p_pre1_dark_sky_policy	29	15	experience	経験・経験する	体験として	体験
+p_1_choice_architecture	19	7	design	設計・デザイン(する)・設計する・デザインする	中立な設計はない、と	設計
+p_1_choice_architecture	21	9	designed	設計・デザイン(する)・設計する・デザインする	それは設計されるべきです	設計する
+p_1_choice_architecture	22	16	design	設計・デザイン(する)・設計する・デザインする	だれが設計してよいかを	設計する
+p_1_choice_architecture	32	8	design	設計・デザイン(する)・設計する・デザインする	倫理的な設計の	設計
+p_1_choice_architecture	34	12	experience	経験・経験する	そしてこれまでの経験についての	経験
+p_1_choice_architecture	39	16	design	設計・デザイン(する)・設計する・デザインする	もとの設計を	設計
+p_1_choice_architecture	40	11	design	設計・デザイン(する)・設計する・デザインする	効果のない設計が	設計
+p_1_choice_architecture	43	18	design	設計・デザイン(する)・設計する・デザインする	設計を	設計
+p_1_choice_architecture	47	2	design	設計・デザイン(する)・設計する・デザインする	責任ある設計は	設計
+p_3_ai_class_rules	19	9	draft	草稿・下書き・徴兵・すきま風・下書きする・草案を作る	最初の下書きを	下書き
+p_3_ai_class_rules	20	5	draft	草稿・下書き・徴兵・すきま風・下書きする・草案を作る	下書きを	下書き
+p_2_space_debris	22	7	design	設計・デザイン(する)・設計する・デザインする	注意深い設計に	設計
+p_pre1_ai_and_work	7	4	drafts	草稿・下書き・徴兵・すきま風・下書きする・草案を作る	下書きや要約やデザインを	下書き
+p_1_synthetic_media_trust	27	13	edits	編集・修正した箇所・編集する・手を入れる	そしてあとの編集も	編集
+p_1_synthetic_media_trust	35	2	design	設計・デザイン(する)・設計する・デザインする	どんな真剣な設計も	設計
+p_ext_4000_generational_city	36	0	Design	設計・デザイン(する)・設計する・デザインする	設計は	設計
+p_ext_4000_generational_city	55	5	experiences	経験・経験する	受けとめます	経験する
+p_ext_4000_generational_city	116	19	detail	詳細・詳しく述べる	技術の細かい話の	詳細
+p_ext_4000_generational_city	134	3	experience	経験・経験する	経験と	経験
+lit_en_moby_dick_water_gazers	82	13	exercise	運動・練習・運動する・（力などを）使う	体によい運動と	運動
+lit_en_moby_dick_water_gazers	87	1	doubtless	たぶん・疑いなく	きっと	疑いなく
+lit_en_pride_prejudice_netherfield	10	72	house	家・住まわせる・収容する	屋敷に入ることになっている	屋敷
+lit_en_pride_prejudice_netherfield	53	17	experience	経験・経験する	経験も	経験
+lit_en_happy_prince_statue	177	33	furs	毛皮・（動物の）毛	毛皮を着て	毛皮
+lit_en_gift_of_magi_opening	59	2	hashed	ハッシュ（記号 #）・細切れ料理	ごたまぜのたとえを	ごちゃまぜの
+lit_en_ryecroft_spring	30	13	fume	（ふつう fumes で）（有害な）煙・ガス	あなたはいらいらして腹を立てるのか	腹を立てる
+lit_en_ryecroft_spring	75	6	heaven	天国・（heavens で）空	（それを）天の目が	天
+writing:wt_3_tour_choice	17	7	experience	経験・経験する	楽しい体験	体験
+writing:wt_3_tour_choice	38	2	experience	経験・経験する	ジャムの体験も	体験
+writing:wt_3_washi	39	6	experience	経験・経験する	よい体験に	体験
+p_1_collective_memory	19	19	description	説明・描写	選ぶこと、説明をつけること、見られるようにすることについての	記述
+p_ext_3000_shared_watershed	105	17	honestly	正直に・本当に	正直に	誠実に
+p_ext_4000_generational_city	85	0	Housing	住宅・住まい	住まいは	住居
+p_ext_4000_generational_city	152	3	honestly	正直に・本当に	正直に	誠実に

@@ -2100,6 +2100,7 @@ p_1_choice_architecture	22	7	it	それが	9c69aaeba3
 p_1_choice_architecture	22	8	goes	その範囲では	9c69aaeba3
 p_1_choice_architecture	22	9	yet	しかし	9c69aaeba3
 p_1_choice_architecture	22	14	who	だれ	9c69aaeba3
+p_1_choice_architecture	22	16	design	設計する	9c69aaeba3
 p_1_choice_architecture	22	18	whom	だれを	9c69aaeba3
 p_1_choice_architecture	22	19	or	あるいは	9c69aaeba3
 p_1_choice_architecture	22	21	what	どんな	9c69aaeba3
@@ -5018,6 +5019,7 @@ p_ext_4000_generational_city	54	12	four	4	626798a4c1
 p_ext_4000_generational_city	54	14	them	それらの	626798a4c1
 p_ext_4000_generational_city	54	15	and	〜て	626798a4c1
 p_ext_4000_generational_city	54	21	exactly	まったく	626798a4c1
+p_ext_4000_generational_city	55	5	experiences	経験する	1f0c8ce789
 p_ext_4000_generational_city	55	11	for	〜への	1f0c8ce789
 p_ext_4000_generational_city	56	p:idm_depend_on:6,8	depend on	〜にかかっている	253ddeb1e8
 p_ext_4000_generational_city	56	12	well	十分に	253ddeb1e8

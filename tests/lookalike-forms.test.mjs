@@ -127,7 +127,8 @@ test('形が似た組：全見出し語 8,929語から3つの決まりで拾う 
   assert.equal(ALL_WORDS.filter((word) => !word.custom).length, 8929 + ADDED_HEADWORDS)
   const pairs = lookalikeFormPairs()
   // 2026-12-18、英和辞書の抜けを見出し語にして、形が似た組が 5,000 → 5,316（全部決めた）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(pairs.size, 5316)
+  // 2026-12-19、同じ依頼の d〜h で 5,316 → 5,743（全部決めた。gene のまとまりは gen のカードに合わせて同源にした）。
+  assert.equal(pairs.size, 5316 + 427)
   // 3つの決まり: 頭（接頭辞の形を除いて4文字以上同じ）・接頭辞（接頭辞の形のあとに別の見出し語）・頭に入る。
   assert.deepEqual(pairs.get('contemporary|contempt'), ['頭'])
   assert.deepEqual(pairs.get('contempt|tempt'), ['接頭辞'])
@@ -136,8 +137,8 @@ test('形が似た組：全見出し語 8,929語から3つの決まりで拾う 
   assert.equal(pairs.has('tempt|temptation'), false)
 
   const gaps = lookalikeFormGaps({ pairs })
-  assert.equal(gaps.listed, 2791, 'まとまりに載せた組')
-  assert.equal(gaps.skipped, 2525, '載せない理由を書いた組')
+  assert.equal(gaps.listed, 2791 + 105, 'まとまりに載せた組')
+  assert.equal(gaps.skipped, 2525 + 322, '載せない理由を書いた組')
   assert.equal(gaps.listed + gaps.skipped, pairs.size)
   for (const key of ['undecided', 'stale', 'badCodes', 'notDisplayed', 'skipConflicts', 'forms', 'families', 'links', 'notes']) {
     assert.deepEqual(gaps[key].slice(0, 20), [], key)
@@ -147,12 +148,14 @@ test('形が似た組：全見出し語 8,929語から3つの決まりで拾う 
   const codes = {}
   for (const code of Object.values(readLookalikeFormsSurvey().reviewed)) codes[code] = (codes[code] ?? 0) + 1
   // 2026-12-18、英和辞書の抜けを見出し語にして、載せない組の理由が 同源 +172・説明済 +2・切り方 +15（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.deepEqual(codes, { 同源: 2087, 説明済: 332, 切り方: 90, 固有: 16 })
+  // 2026-12-19、同じ依頼の d〜h で 同源 +255・切り方 +67。
+  assert.deepEqual(codes, { 同源: 2087 + 255, 説明済: 332, 切り方: 90 + 67, 固有: 16 })
 
   // まとまり 388（由来 916・似て見える部分だけが同じ由来 7）、由来どうしのつながり 71。
   // 2026-12-18、英和辞書の抜けを見出し語にして、形の似た語のまとまりが 388 → 405（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(lookalikeForms.length, 405)
-  assert.equal(lookalikeForms.reduce((sum, entry) => sum + entry.groups.length, 0), 959)
+  // 2026-12-19、同じ依頼の d〜h で新しいまとまり10を足し、gene のまとまりを同源にして 405 → 414。
+  assert.equal(lookalikeForms.length, 405 + 9)
+  assert.equal(lookalikeForms.reduce((sum, entry) => sum + entry.groups.length, 0), 959 + 18)
   assert.equal(lookalikeForms.reduce((sum, entry) => sum + entry.groups.filter((group) => group.part).length, 0), 7)
   const kinds = {}
   for (const [, , kind] of LOOKALIKE_LINKS) kinds[kind] = (kinds[kind] ?? 0) + 1
@@ -187,7 +190,8 @@ test('形が似た組：全見出し語 8,929語から3つの決まりで拾う 
 test('単語の画面：まとまりに入る 1,666語の辞書ページ・暗記カードの裏・テストの答えに、形の似た語のまとまりが出る', () => {
   const words = new Set(lookalikeForms.flatMap((entry) => entry.ids))
   // 2026-12-18、英和辞書の抜けを見出し語にして、まとまりに入る語が 1,666 → 1,743（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(words.size, 1743)
+  // 2026-12-19、同じ依頼の d〜h で 1,743 → 1,790。
+  assert.equal(words.size, 1743 + 47)
   const order = { same: 0, distant: 1, unclear: 2, unrelated: 3 }
   let sectionCount = 0
   for (const id of words) {
@@ -220,7 +224,8 @@ test('単語の画面：まとまりに入る 1,666語の辞書ページ・暗�
   }
   assert.equal(sectionCount, lookalikeForms.reduce((sum, entry) => sum + entry.ids.length, 0))
   // 2026-12-18、英和辞書の抜けを見出し語にして、まとまりの欄が 1,697 → 1,778（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(sectionCount, 1778, 'まとまりの欄の数（2つ以上のまとまりに入る語がある）')
+  // 2026-12-19、同じ依頼の d〜h で 1,778 → 1,826。
+  assert.equal(sectionCount, 1778 + 48, 'まとまりの欄の数（2つ以上のまとまりに入る語がある）')
   // 語は品詞・単語・意味のカードで、押すとその語へ移れる（カードはボタン）。
   const html = renderToStaticMarkup(h(parts.LookalikeWordSection, { word: getWord('attempt'), onWord: () => {} }))
   assert.match(html, /<button type="button"[^>]*data-lookalike-word-card="tempt">[\s\S]*?>動<[\s\S]*?>tempt<[\s\S]*?>誘惑する</)
@@ -245,7 +250,8 @@ test('食いちがい：つづり注意・語根カードの似た語の台帳�
   const { checked, conflicts } = lookalikeFormConflicts()
   assert.deepEqual(conflicts, [])
   // 2026-12-18、英和辞書の抜けを見出し語にして、つながりを決めた組が 4,455 → 4,692（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(checked, 4692)
+  // 2026-12-19、同じ依頼の d〜h で 4,692 → 4,871。
+  assert.equal(checked, 4692 + 179)
   let both = 0
   const seen = new Set()
   for (const entry of lookalikeForms) {
@@ -259,7 +265,8 @@ test('食いちがい：つづり注意・語根カードの似た語の台帳�
     }
   }
   // 2026-12-18、英和辞書の抜けを見出し語にして 814 → 828（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(both, 828)
+  // 2026-12-19、同じ依頼の d〜h で 828 → 881。
+  assert.equal(both, 828 + 53)
 
   // 語の成り立ち 8,929件が名指しした語（「X と同じ語源」「遠い親戚」「X とは別の語源」）のうち、台帳で判定できるもの。
   const { claims, conflicts: storyConflicts } = storyClaimConflicts()

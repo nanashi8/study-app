@@ -19,9 +19,9 @@ import { inflectionLookup } from '../../src/lib/dictionary.js'
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(`${root}package.json`)
 
-// この依頼で足した見出し語の数（words141.js 以降と、同じつづりの別の語 bat_2・cricket_2）。語数に比例する固定値のテストが足して使う。
+// この依頼で足した見出し語の数（words141.js 以降と、同じつづりの別の語。並びは tests/basic-word-coverage.test.mjs の ADDED_HOMOGRAPHS）。語数に比例する固定値のテストが足して使う。
 // 足すたびに実数に書き直す（tests/basic-word-coverage.test.mjs が実際に足した語の数と合うかを確かめる）。
-export const ADDED_HEADWORDS = 303
+export const ADDED_HEADWORDS = 303 + 269
 
 export const BASIC_WORD_TIERS = Object.freeze(['10', '20'])
 export const LEDGER_PATH = 'docs/audits/basic-word-coverage.json'

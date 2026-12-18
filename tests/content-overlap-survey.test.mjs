@@ -89,7 +89,8 @@ test('項目の重複：候補1811組をすべて分けてあり、二重登録3
     .map((set) => [set.label, set.candidates, set.duplicate.length, set.form.length, set.same.length, set.different])
   assert.deepEqual(rows, [
     // 2026-12-18、英和辞書の抜けの見出し語で候補が5組増え、bacteria と bacterium を別の形に、4組を別の語にした（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-    ['英単語', 204, 0, 8, 0, 196],
+    // 2026-12-19、同じ依頼の d〜h で候補が8組増え、disc と disk・geographic と geographical を別の形に、6組を別の語にした。
+    ['英単語', 204 + 8, 0, 8 + 2, 0, 196 + 6],
     ['熟語・構文', 23, 1, 3, 0, 19],
     ['英文法', 5, 2, 1, 0, 2],
     ['語源', 12, 0, 0, 0, 12],
@@ -116,6 +117,8 @@ test('項目の重複：候補1811組をすべて分けてあり、二重登録3
     'vocab:claim|claims',
     'vocab:corrupt|corrupted',
     'vocab:demand|demands',
+    'vocab:disc|disk',
+    'vocab:geographic|geographical',
     'vocab:grape|grapes',
     'vocab:notice|notices',
     'vocab:sock|socks',

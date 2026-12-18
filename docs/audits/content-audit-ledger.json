@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-18T15:02:27.232Z",
+  "auditedAt": "2026-12-18T16:27:04.100Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 32,
-    "learningItemCount": 43746,
-    "quizItemCount": 44045,
+    "learningItemCount": 44015,
+    "quizItemCount": 44314,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "b0efb5b5007fc60de5f3e3df920f645f1232873542583f2b2838bc3d388167ef"
+    "overallContentSha256": "5af629bb3a824222f5edee31f888b0a2a53da96531e80c5fa4d7dc26fbc7d782"
   },
   "completionCriteria": [
     "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "c2c292b005cb827091d01da687c2afcbf2c2c252e1a50cb4af64fce6ba72a9b9",
+    "sha256": "afad55c0138d5d75762c0d0298aceb05284ae5d164488d4474928edfc559ea13",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -685,11 +685,11 @@
       "label": "英単語",
       "learningUnit": "語",
       "quizUnit": "問",
-      "learningItemCount": 9232,
-      "quizItemCount": 9232,
-      "learningIdOrderSha256": "a72a4e4c8d6fe1a59b49df7b22b899c3de40d1f3b606a1429bceffb7621c8277",
-      "quizIdOrderSha256": "a72a4e4c8d6fe1a59b49df7b22b899c3de40d1f3b606a1429bceffb7621c8277",
-      "contentSha256": "5afbf17eb2e3f49afa85db491d40d6cb84b312c2bfe42149f7a9f52555bdfed8",
+      "learningItemCount": 9501,
+      "quizItemCount": 9501,
+      "learningIdOrderSha256": "4c65b9121dcaf2123af799544506c85977524b7009de129e4336fb20f68c070d",
+      "quizIdOrderSha256": "4c65b9121dcaf2123af799544506c85977524b7009de129e4336fb20f68c070d",
+      "contentSha256": "6633722ca89b612a10adcdfa92d9a31d2d4fc5baa0fcfa5d1cfe481d72c546fc",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1228,7 +1228,7 @@
       "quizItemCount": 13,
       "learningIdOrderSha256": "5693f4ebeb0bbffb71f2b795027765f10da05a71bd8b93cb78c2806231e4335f",
       "quizIdOrderSha256": "5693f4ebeb0bbffb71f2b795027765f10da05a71bd8b93cb78c2806231e4335f",
-      "contentSha256": "98de5886bd34b50dd23ef1ad7d9f747b59fe1b5745e1c2a2f3925e47953ef9f9",
+      "contentSha256": "ed5e7bb95c3653902dffd239c40d5f8b9860d642f1fd45a07b96038b4eae0105",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1542,7 +1542,7 @@
       "choiceCount": 252,
       "generalRationaleCount": 84,
       "choiceSpecificRationaleCount": 252,
-      "questionSetSha256": "65eb725e414d3a8a0517ea41d6f1cc30408ff52ee56adc2189c4815d8855ec17",
+      "questionSetSha256": "b97b35005244e01837dbf3abf417c9cf09af3d025c995e11e5966404eb2737ad",
       "result": "pass",
       "failureCount": 0,
       "failures": []
@@ -1660,12 +1660,12 @@
     "totalWords": 9860,
     "sentenceCount": 528,
     "targetVocabularyCount": 1484,
-    "baselineCoveredVocabulary": 1942,
-    "baselineCoveragePercent": 21.04,
-    "combinedCoveredVocabulary": 3948,
-    "combinedCoveragePercent": 42.76,
-    "coverageGain": 2006,
-    "dictionarySize": 9232,
+    "baselineCoveredVocabulary": 1948,
+    "baselineCoveragePercent": 20.5,
+    "combinedCoveredVocabulary": 3956,
+    "combinedCoveragePercent": 41.64,
+    "coverageGain": 2008,
+    "dictionarySize": 9501,
     "extendedTokenCount": 18914,
     "resolvedExtendedTokenCount": 18914,
     "unresolvedExtendedTokenCount": 0,
@@ -1678,59 +1678,59 @@
     },
     "coverageByLevel": {
       "1": {
-        "total": 1124,
-        "before": 8,
-        "beforePercent": 0.71,
-        "after": 47,
-        "afterPercent": 4.18,
+        "total": 1266,
+        "before": 10,
+        "beforePercent": 0.79,
+        "after": 49,
+        "afterPercent": 3.87,
         "gain": 39
       },
       "2": {
-        "total": 1955,
+        "total": 1990,
         "before": 290,
-        "beforePercent": 14.83,
+        "beforePercent": 14.57,
         "after": 843,
-        "afterPercent": 43.12,
+        "afterPercent": 42.36,
         "gain": 553
       },
       "3": {
-        "total": 1016,
-        "before": 403,
-        "beforePercent": 39.67,
-        "after": 680,
-        "afterPercent": 66.93,
+        "total": 1042,
+        "before": 404,
+        "beforePercent": 38.77,
+        "after": 681,
+        "afterPercent": 65.36,
         "gain": 277
       },
       "4": {
-        "total": 719,
+        "total": 722,
         "before": 367,
-        "beforePercent": 51.04,
+        "beforePercent": 50.83,
         "after": 583,
-        "afterPercent": 81.08,
+        "afterPercent": 80.75,
         "gain": 216
       },
       "5": {
-        "total": 611,
+        "total": 613,
         "before": 353,
-        "beforePercent": 57.77,
+        "beforePercent": 57.59,
         "after": 486,
-        "afterPercent": 79.54,
+        "afterPercent": 79.28,
         "gain": 133
       },
       "pre2": {
-        "total": 1366,
-        "before": 368,
-        "beforePercent": 26.94,
-        "after": 743,
-        "afterPercent": 54.39,
-        "gain": 375
+        "total": 1397,
+        "before": 371,
+        "beforePercent": 26.56,
+        "after": 748,
+        "afterPercent": 53.54,
+        "gain": 377
       },
       "pre1": {
-        "total": 2441,
+        "total": 2471,
         "before": 153,
-        "beforePercent": 6.27,
+        "beforePercent": 6.19,
         "after": 566,
-        "afterPercent": 23.19,
+        "afterPercent": 22.91,
         "gain": 413
       }
     },

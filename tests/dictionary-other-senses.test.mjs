@@ -33,11 +33,12 @@ const ownMeaningTexts = (word) => [...representativeTexts(word), ...(word.otherS
 test('ほかの意味は143件（word-senses.js の113語126件と、疑問詞・関係詞の働きの17件）で、どれも辞書の語にある', () => {
   const ids = Object.keys(WORD_SENSES)
   // 2026-12-18、英和辞書の抜けを埋めた見出し語のうち、元の語に動詞・名詞などのほかの意味を足した39語（113 → 152 語、126 → 166 件）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(ids.length, 152)
-  assert.equal(ids.reduce((sum, id) => sum + WORD_SENSES[id].length, 0), 166)
+  // 2026-12-19、同じ依頼の d〜h で、ほかの意味を37語39件足した（152 → 189 語、166 → 205 件）。
+  assert.equal(ids.length, 152 + 37)
+  assert.equal(ids.reduce((sum, id) => sum + WORD_SENSES[id].length, 0), 166 + 39)
   const wordIds = new Set(ALL_WORDS.map((word) => word.id))
   assert.deepEqual(ids.filter((id) => !wordIds.has(id)), [])
-  assert.equal(SENSES.length, 183, 'ほかの意味を足したら、ここの数を直す')
+  assert.equal(SENSES.length, 183 + 39, 'ほかの意味を足したら、ここの数を直す')
   assert.equal(SENSES.filter(({ sense }) => sense.role).length, 17)
 })
 
@@ -60,7 +61,8 @@ test('ほかの意味143件の訳語の全体と「・」で区切った1つず�
   }
   // 2026-12-15、deliberate のほかの意味「熟議する・よく話し合って考える」を「よく話し合って考える」1つにして 393 → 391（requests/2026-12-15-hard-meaning-words.json）。
   // 2026-12-18、ほかの意味を40件足して訳語の検索が 391 → 498（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(queries, 498)
+  // 2026-12-19、d〜h のほかの意味39件で訳語の検索が 498 → 604。
+  assert.equal(queries, 498 + 106)
 })
 
 test('順位：ほかの意味で当たった語は、代表義で当たった語の次、例文などで当たった語より上に並ぶ', () => {
@@ -86,7 +88,8 @@ test('ほかの意味の例文（英文と和訳）は、代表義の例文と�
     }
   }
   // 2026-12-18、ほかの意味の例文を40件足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(examples, 366)
+  // 2026-12-19、d〜h のほかの意味の例文39件（英文と和訳）。
+  assert.equal(examples, 366 + 78)
 })
 
 test('同じつづりの別の語は、ほかの意味と取り違えて上位に出ない（自分の意味で当たるときだけ上位に出る）', () => {
@@ -151,6 +154,7 @@ test('単語帳の画面のノートの検索でも、辞書の語のほかの�
     }
   }
   // 2026-12-15、deliberate のほかの意味「熟議する・よく話し合って考える」を「よく話し合って考える」1つにして 393 → 391（requests/2026-12-15-hard-meaning-words.json）。
-  assert.equal(queries, 498)
+  // 2026-12-19、d〜h のほかの意味39件で訳語の検索が 498 → 604。
+  assert.equal(queries, 498 + 106)
   assert.ok(searchNotebookItems('vocab', '権利').some((item) => item.id === 'right'))
 })

@@ -134,11 +134,12 @@ test('問題別解説と選択肢別根拠を混同せず、記録済み台帳�
   // 本文に出る辞書の語が 1,942 から 1,940（21.75% から 21.73%）に、増えた語が 2,002 から 2,004 になった（合わせた数 3,944 は同じ）。台帳はそのとき作り直したが、ここが残っていた。
   // 2026-12-18、引けなかった基本語を見出し語にし（requests/2026-12-18-dictionary-basic-word-gaps.json）、本文に出る辞書の語が 1,940 から 1,942 に、
   // 合わせた数が 3,944 から 3,948 に、増えた語が 2,004 から 2,006 になった（割合は辞書の語 9,232 で割る）。
-  assert.equal(ledger.extendedReadingDetail.baselineCoveredVocabulary, 1_942)
-  assert.equal(ledger.extendedReadingDetail.baselineCoveragePercent, 21.04)
-  assert.equal(ledger.extendedReadingDetail.combinedCoveredVocabulary, 3_948)
-  assert.equal(ledger.extendedReadingDetail.combinedCoveragePercent, 42.76)
-  assert.equal(ledger.extendedReadingDetail.coverageGain, 2_006)
+  // 2026-12-19、同じ依頼の d〜h で、本文に出る辞書の語が 1,942 から 1,948 に、合わせた数が 3,948 から 3,956 に、増えた語が 2,006 から 2,008 になった（割合は辞書の語 9,501 で割る）。
+  assert.equal(ledger.extendedReadingDetail.baselineCoveredVocabulary, 1_948)
+  assert.equal(ledger.extendedReadingDetail.baselineCoveragePercent, 20.5)
+  assert.equal(ledger.extendedReadingDetail.combinedCoveredVocabulary, 3_956)
+  assert.equal(ledger.extendedReadingDetail.combinedCoveragePercent, 41.64)
+  assert.equal(ledger.extendedReadingDetail.coverageGain, 2_008)
   assert.equal(ledger.extendedReadingDetail.unresolvedExtendedTokenCount, 0)
   assert.deepEqual(ledger.extendedReadingDetail.practiceTypeCounts, {
     'word-order': 4,

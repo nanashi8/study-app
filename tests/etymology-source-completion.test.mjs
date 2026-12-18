@@ -84,7 +84,8 @@ test('既存語源パック・語源補完・補完語・同じつづりの別�
   const curriculum1900 = ETYMOLOGY_PACKS.filter((pack) => pack.id.startsWith('curriculum-1900:'))
   const homograph = ETYMOLOGY_PACKS.filter((pack) => pack.id.startsWith('homograph:'))
   // 2026-12-18、英和辞書の抜けを見出し語にして、旧パックが82増えた（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(legacy.length, 2782)
+  // 2026-12-19、同じ依頼の d〜h を足して、保存互換の旧パックが61増えた（scripts/check-etymology-learning-quality.mjs の retiredLegacyPacks と同じ）。
+  assert.equal(legacy.length, 2782 + 61)
   assert.ok(completion.length > 0)
   assert.ok(curriculum1900.length > 0)
   assert.ok(homograph.length > 0)
