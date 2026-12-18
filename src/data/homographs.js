@@ -35,6 +35,11 @@ export const HOMOGRAPH_SEPARATE_SENSES = Object.freeze({
   scour: Object.freeze(['ごしごし洗う']),
   yen: Object.freeze(['強い願望', 'あこがれ']),
   well: Object.freeze(['井戸']),
+  // 2026-12-18 英和辞書の抜けを埋めた見出し語（requests/2026-12-18-dictionary-basic-word-gaps.json）
+  bat: Object.freeze(['コウモリ']),
+  cricket: Object.freeze(['コオロギ']),
+  coke: Object.freeze(['コークス']),
+  colon: Object.freeze(['結腸']),
   lie: Object.freeze(['横たわる']),
   left: Object.freeze(['残っている']),
   may: Object.freeze(['してよい', 'かもしれない']),

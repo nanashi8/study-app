@@ -1584,6 +1584,7 @@ export const WORD_RELATION_NOTES = {
   'banal|trite': 'banal は「ありきたりで退屈な」。trite は表現が「使い古された」',
   'bandage|dressing': 'bandage は巻く「包帯」。dressing は傷口に当てる「当て布」',
   'bandage|wrap': 'bandage は「包帯」。wrap は「包むもの・巻くもの」と広く言う',
+  'band|group': 'band は音楽を演奏する「バンド・楽団」によく使う。group は人や物の「集まり・グループ」全般で、音楽のグループにも使う',
   'band|stripe': 'stripe は「しま（模様）・ストライプ」。band は色の「帯」',
   'bane|blessing': 'bane は「悩みの種」、blessing は「ありがたいもの」',
   'bane|curse': 'bane は「悩みの種」（the bane of）。curse は「呪い」や「災いのもと」',

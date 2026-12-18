@@ -464,4 +464,6 @@ export const ETYMOLOGY_HOMOGRAPH_WORD_NOTES = Object.freeze({
   bowl_2: homographSplitNote('ラテン語 bulla「泡・丸いもの」から、古フランス語 boule「球」を経た語。球を転がす→「（ボウリングで）ボールを転がす」、球を投げる→「（クリケットで）投球する」。「鉢・ボウル」の bowl（古英語 bolla「丸い容器」から）とは別の語。', '0d3a24ff8e4fd2bb'),
   bound_3: homographSplitNote('中世ラテン語 bodina「境界」から、古フランス語 bonde「境」を経た語→「境界・限界・範囲」。boundary（境界）・boundless（限りない）と同じ語源。「〜行きの」の bound（古ノルド語 búinn から）、「縛られた」の bound（bind の過去分詞）とは別の語。', '045f457a30b6eabb'),
   bow_2: homographSplitNote('古英語 boga「弓・曲がったもの」から→「弓」、弓の形に結んだもの→「ちょう結び」、弦をこする弓の形の棒→「（バイオリンなどの）弓」。「お辞儀する」の bow（古英語 būgan「曲げる」から、発音は /ˈbaʊ/）とは別の語だが、どちらも「曲げる」を表す同じゲルマン系の語にさかのぼる。', 'd53bf28364c7a28a'),
+  bat_2: homographNote('スカンジナビアの語 bakke「コウモリ」が中英語 bakke になり、のちに bat のつづりになった。「バット」の bat（古英語 batt「こん棒」）とは別の語で、つづりがたまたま同じになった。', '7d5452fdf903ddb0'),
+  cricket_2: homographNote('古フランス語 criquer「（コオロギが）鳴く」（鳴き声をまねた語）から来た語。球技の cricket とは別の語で、つづりがたまたま同じになった。', '3382816240fb79fd'),
 })

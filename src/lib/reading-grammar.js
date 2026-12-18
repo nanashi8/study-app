@@ -261,8 +261,14 @@ function recordHasPos(record, pos) {
   return (record.otherSenses ?? []).some((sense) => sense.pos === pos)
 }
 
+// 語尾を外すとまれな動詞の見出し語になるが、本文ではいつも名詞の見出し語として出る形。
+// clothes（衣服）は clothe（服を着せる、2026-12-18 に見出し語にした）の3単現と読まない
+// （requests/2026-12-18-dictionary-basic-word-gaps.json。読むと服の長文の語順訳がくずれた）。
+const NOT_VERB_FORMS = new Set(['clothes'])
+
 function hasVerbRecord(word) {
   const key = normalizeToken(word)
+  if (NOT_VERB_FORMS.has(key)) return false
   if (recordHasPos(getWord(toId(key)), '動')) return true
   return lemmaCandidates(key).some((candidate) => recordHasPos(getWord(toId(candidate)), '動'))
 }
@@ -270,6 +276,7 @@ function hasVerbRecord(word) {
 function lemmaOf(word) {
   const key = normalizeToken(word)
   if (IRREGULAR_LEMMAS[key]) return IRREGULAR_LEMMAS[key]
+  if (NOT_VERB_FORMS.has(key)) return key
   for (const candidate of lemmaCandidates(key)) {
     const record = getWord(toId(candidate))
     if (recordHasPos(record, '動')) return normalizeToken(record.word)

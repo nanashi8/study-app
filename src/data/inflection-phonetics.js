@@ -48,6 +48,7 @@ export const INFLECTION_PHONETICS = Object.freeze({
   'live|3単現': '/ˈlɪvz/',
   'close|3単現': '/ˈkloʊzɪz/',
   'conflict|複数形': '/ˈkɑnflɪkts/',
+  'conflict|3単現': '/kənˈflɪkts/',
   'content|複数形': '/ˈkɑntɛnts/',
   'content|3単現': '/kənˈtɛnts/',
   'articulate|3単現': '/ɑɹˈtɪkjəˌleɪts/',

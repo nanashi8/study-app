@@ -27,15 +27,18 @@ import { ETYMOLOGY_CARD_REVIEWS } from '../src/data/etymology-card-reviews.js'
 import { buildAllEtymologyQuizQuestions } from '../src/lib/etymologyQuiz.js'
 import { QUIZ_CHOICE_COUNT } from '../src/lib/quizChoices.js'
 import { etymologyCardReviewMaterial } from '../src/data/etymology-reviewed-cards.js'
+import { ADDED_HEADWORDS } from './checks/basic-word-coverage.mjs'
 
 export const ETYMOLOGY_QUALITY_TARGETS = Object.freeze({
-  rawWords: 8929,
+  // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  rawWords: 8929 + ADDED_HEADWORDS,
   publicCards: 340,
   publicWords: 4026,
   publicLinks: 6330,
-  quarantinedWords: 4903,
-  retiredLegacyPacks: 2991,
-  wordStories: 8929,
+  quarantinedWords: 4903 + ADDED_HEADWORDS,
+  // 2026-12-18、英和辞書の抜けを見出し語にして、保存互換の旧パックが83増えた。
+  retiredLegacyPacks: 2991 + 83,
+  wordStories: 8929 + ADDED_HEADWORDS,
 })
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')

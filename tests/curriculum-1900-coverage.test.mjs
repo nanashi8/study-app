@@ -25,6 +25,7 @@ import {
 } from '../src/data/idiom-form-families.js'
 import { buildPhraseDeck, pickPhraseDistractors } from '../src/lib/session.js'
 import { phraseMatchRank } from '../src/lib/vocabSearch.js'
+import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const key = (value) => String(value ?? '')
   .normalize('NFKC')
@@ -50,7 +51,8 @@ test('照合用ハッシュの見出し語をすべて収録する', () => {
 })
 
 test('補完した単語420件・熟語604件は級、用例、語源・成り立ちを持つ', () => {
-  assert.equal(ALL_WORDS.length, 8929)
+  // 2026-12-18、英和辞書で引けなかった簡単な英単語を見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(ALL_WORDS.length, 8929 + ADDED_HEADWORDS)
   assert.equal(PHRASES.length, 2348)
   assert.equal(CURRICULUM_1900_WORDS.length, 420)
   assert.equal(CURRICULUM_1900_IDIOMS.length, 604)

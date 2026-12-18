@@ -1,6 +1,10 @@
 {
   "about": "読解の準備に出る語（テーマ必須語彙。場面の束は 2026-12-18 に読解の要点へ置きかえてなくし、束だけの語の行を外した）が本文に出る文のうち、本文の和訳にカードの訳語（代表義・ほかの意味）が入っていない組を1組ずつ読んだ結果（requests/2026-10-09-reading-prep-alignment.json）。キーは「長文id#文の番号|見出し語id」、fp は本文の英文の指紋。verdict は same＝カードと同じ意味（和訳が言い換えている）、form＝派生・活用の形で意味はカードの語から分かる、pos＝品詞が変わるだけ、other＝カード裏のほかの意味で使う、phrase＝熟語の一部として使う。本文の意味がカードに無かった13語（perform・moderation・circulation・deliberate・population・heavy・grow・organize・judge・track・narrow・script・plant）は、src/data/word-senses.js にほかの意味を足して直した。",
   "reviewed": {
+    "p_5_lost_notebook#4|cannot": {
+      "verdict": "same",
+      "fp": "3ce400923122"
+    },
     "p_5_lost_notebook#0|high": {
       "verdict": "phrase",
       "note": "junior high school（中学校）の一部",
@@ -816,10 +820,6 @@
     "p_pre1_cashless_inclusion#5|fee": {
       "verdict": "same",
       "fp": "381cae12686c"
-    },
-    "p_pre1_cashless_inclusion#6|access": {
-      "verdict": "same",
-      "fp": "87858af55e87"
     },
     "p_pre1_cashless_inclusion#10|alternative": {
       "verdict": "same",

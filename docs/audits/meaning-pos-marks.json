@@ -279,6 +279,21 @@
   "yellow|黄色(の)": "同品詞",
   "yesterday|昨日": "同品詞",
   "zero|0": "数詞",
-  "zero|ゼロ": "数詞"
+  "zero|ゼロ": "数詞",
+  "additionally|その上": "同品詞",
+  "afterwards|その後": "同品詞",
+  "amber|こはく": "同品詞",
+  "array|ずらりと並んだもの": "同品詞",
+  "backbone|中心となるもの": "同品詞",
+  "bandwagon|（jump on the bandwagon で）勢いのある側につく": "説明",
+  "brass|真ちゅう": "同品詞",
+  "buffer|衝撃をやわらげるもの": "同品詞",
+  "cannot|〜できない（can not）": "同品詞",
+  "chap|やつ": "同品詞",
+  "clone|そっくりのもの": "同品詞",
+  "compilation|編集したもの": "同品詞",
+  "congratulations|おめでとう": "同品詞",
+  "connector|接続するもの": "同品詞",
+  "continuum|ひと続きのもの": "同品詞"
  }
 }

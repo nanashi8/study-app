@@ -104,6 +104,9 @@ function main() {
     if (isInflectionOfAnotherCard(word.word)) continue
     let found
     for (const form of inflections(word.word)) {
+      // 活用形が別の見出し語と同じつづりなら（clothe の3単現 clothes と名詞 clothes）、その語が出た証拠にしない
+      // （2026-12-18、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+      if (form !== word.word.toLowerCase() && wordByHead.has(form)) continue
       const at = easiest.get(form)
       if (at !== undefined && (found === undefined || at < found)) found = at
     }

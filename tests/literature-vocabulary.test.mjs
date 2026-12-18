@@ -70,7 +70,8 @@ test('全12作品・全247場面の本文語彙が未対応0件で全3,799枚の
   assert.equal(coveredCount, 11908 + 1441)
   // 2026-12-17、賢者の贈り物の a little singed cat の singed を sing「歌う」でなく singe「こがす」の語義にして、予習カードが1枚増えた
   // （the moon rose の rose は rise のカードへ。requests/2026-12-17-compound-noun-gloss.json）。
-  assert.equal(cardCount, 3799 + 552 + 1)
+  // 2026-12-18、英和辞書の抜けを見出し語にして、名作の予習カードが1枚増えた（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(cardCount, 3799 + 552 + 1 + 1)
 })
 
 test('英語6作品は本文11,758語・出現形3,902種を全件解決し、共通辞書2,880語へ接続する', () => {
@@ -106,7 +107,8 @@ test('英語6作品は本文11,758語・出現形3,902種を全件解決し、�
   // 2026-12-15、『ヘンリー・ライクロフトの私記』（12段落・1,441語）を足した（requests/2026-12-15-ryecroft-literature.json）。
   assert.equal(tokenCount, 11758 + 1441)
   assert.equal(uniqueFormCount, 3902 + 586)
-  assert.equal(sharedCardCount, 2880 + 457)
+  // 2026-12-18、英和辞書の抜けを見出し語にして、共通辞書につながる語が37増えた（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(sharedCardCount, 2880 + 457 + 37)
   assert.deepEqual(
     [...unresolvedKeys].sort(),
     [...new Set([

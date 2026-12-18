@@ -8,6 +8,7 @@ import assert from 'node:assert/strict'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
+import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 let vite
 let row
@@ -60,8 +61,9 @@ const draw = (Component, props) => renderToStaticMarkup(React.createElement(Comp
 
 test('英単語の全8,929語：行に語の成り立ちを出し、分野・学習日・テスト日を出さない', () => {
   const rows = rowsOf('vocab')
-  assert.equal(rows.length, 8929)
-  assert.equal(vocab.ALL_WORDS.length, 8929)
+  // 2026-12-18、英和辞書で引けなかった簡単な英単語を見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(rows.length, 8929 + ADDED_HEADWORDS)
+  assert.equal(vocab.ALL_WORDS.length, 8929 + ADDED_HEADWORDS)
   const problems = []
   for (const entry of rows) {
     const note = vocab.etymologyStoryForWord(entry.item)?.note ?? ''

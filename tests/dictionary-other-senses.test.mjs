@@ -32,11 +32,12 @@ const ownMeaningTexts = (word) => [...representativeTexts(word), ...(word.otherS
 
 test('ほかの意味は143件（word-senses.js の113語126件と、疑問詞・関係詞の働きの17件）で、どれも辞書の語にある', () => {
   const ids = Object.keys(WORD_SENSES)
-  assert.equal(ids.length, 113)
-  assert.equal(ids.reduce((sum, id) => sum + WORD_SENSES[id].length, 0), 126)
+  // 2026-12-18、英和辞書の抜けを埋めた見出し語のうち、元の語に動詞・名詞などのほかの意味を足した39語（113 → 152 語、126 → 166 件）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(ids.length, 152)
+  assert.equal(ids.reduce((sum, id) => sum + WORD_SENSES[id].length, 0), 166)
   const wordIds = new Set(ALL_WORDS.map((word) => word.id))
   assert.deepEqual(ids.filter((id) => !wordIds.has(id)), [])
-  assert.equal(SENSES.length, 143, 'ほかの意味を足したら、ここの数を直す')
+  assert.equal(SENSES.length, 183, 'ほかの意味を足したら、ここの数を直す')
   assert.equal(SENSES.filter(({ sense }) => sense.role).length, 17)
 })
 
@@ -58,7 +59,8 @@ test('ほかの意味143件の訳語の全体と「・」で区切った1つず�
     assert.ok(searchDictionary(sense.meaning, { type: 'word' }).some((entry) => entry.word.id === word.id), `${word.id}: 「${sense.meaning}」で出ない`)
   }
   // 2026-12-15、deliberate のほかの意味「熟議する・よく話し合って考える」を「よく話し合って考える」1つにして 393 → 391（requests/2026-12-15-hard-meaning-words.json）。
-  assert.equal(queries, 391)
+  // 2026-12-18、ほかの意味を40件足して訳語の検索が 391 → 498（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(queries, 498)
 })
 
 test('順位：ほかの意味で当たった語は、代表義で当たった語の次、例文などで当たった語より上に並ぶ', () => {
@@ -83,11 +85,13 @@ test('ほかの意味の例文（英文と和訳）は、代表義の例文と�
       assert.ok(rank >= 0 && rank <= 4, `${word.id}: 「${text}」で出ない`)
     }
   }
-  assert.equal(examples, 286)
+  // 2026-12-18、ほかの意味の例文を40件足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(examples, 366)
 })
 
 test('同じつづりの別の語は、ほかの意味と取り違えて上位に出ない（自分の意味で当たるときだけ上位に出る）', () => {
-  assert.equal(HOMOGRAPH_WORDS.length, 78)
+  // 2026-12-18、同じつづりの別の語 bat_2（コウモリ）・cricket_2（コオロギ）を足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(HOMOGRAPH_WORDS.length, 80)
   let checked = 0
   // ほかの意味を持つ語の、同じつづりの別の語。
   for (const { word, sense } of SENSES) {
@@ -147,6 +151,6 @@ test('単語帳の画面のノートの検索でも、辞書の語のほかの�
     }
   }
   // 2026-12-15、deliberate のほかの意味「熟議する・よく話し合って考える」を「よく話し合って考える」1つにして 393 → 391（requests/2026-12-15-hard-meaning-words.json）。
-  assert.equal(queries, 391)
+  assert.equal(queries, 498)
   assert.ok(searchNotebookItems('vocab', '権利').some((item) => item.id === 'right'))
 })

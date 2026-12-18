@@ -1,0 +1,10 @@
+N	band|group	band は音楽を演奏する「バンド・楽団」によく使う。group は人や物の「集まり・グループ」全般で、音楽のグループにも使う
+E	band>bind	品
+E	abbreviate>brief	品
+E	beware>aware	品
+E	concatenate>chain	品
+E	concerto>concert	離
+E	cult>culture	離
+U	pathogen>bacterium	離
+U	respiration>cellular	連
+U	sound_2>asleep	連

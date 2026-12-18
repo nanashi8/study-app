@@ -586,6 +586,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-13、英作文の問題文の台帳 src/data/writing-exam-reading/ の25ファイルと処理を足して +26（requests/2026-12-13-writing-exam-layers.json）。
   // 2026-12-15、効果音の部品 src/lib/soundEffects.js と src/components/CompletionSound.jsx で +2（requests/2026-12-15-sound-effects.json）。
   // 2026-12-18、ソース全体のファイルが 1332 から 1334 になった（requests/2026-12-18-reading-entry-genre.json：長文の一覧のカードのジャンル名・語数と要点の確認・本文を読むの部品 src/components/ReadingEntryParts.jsx、ジャンル名の表 src/data/reading-genres.js）。
+  // 2026-12-18、英和辞書の抜けの見出し語のデータ words141.js・words142.js・words143.js で +3（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
     // 2026-12-09、一覧から開く暗記の部品2ファイルで +2（requests/2026-12-09-catalog-detail-to-study.json）。
     + 2
@@ -695,7 +696,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 7
     // 2026-12-18、分かりにくい図の書き直しの表 src/data/subjects/figureClarityFixTable.js と当てる部品 figureClarityFixes.js で +2
     // （requests/2026-12-18-subject-figure-clarity.json）。
-    + 2)
+    + 2 + 3)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -781,6 +782,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-13、英作文の問題文の和訳・直訳と語の意味（408まとまり・約130語）で +1275（requests/2026-12-13-writing-exam-layers.json）。
   // 2026-12-18、「場面の束から読む」を読解の要点に置きかえた（場面の束の画面・部品と準備の欄の文言を外し、読解の要点の画面・入口4か所の文言を足した）ので、ソース全体の日本語が 548642 から 548676 になった（主張・結末99本とキーポイント21文の台帳を含む）（requests/2026-12-18-reading-key-points.json）。
   // 2026-12-18、ソース全体の日本語が 548676 から 548743 になった（requests/2026-12-18-reading-entry-genre.json：長文の一覧のカードのジャンル名・語数と要点の確認・本文を読むの部品 src/components/ReadingEntryParts.jsx、ジャンル名の表 src/data/reading-genres.js）。
+  // 2026-12-18、英和辞書の抜けの見出し語の意味・例文・語源・一言など、ソース全体の日本語が +3018、解説の英単語の句の意味4つと類義語の使い分け1つで +5（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
     // 2026-12-09、語源の学ぶ画面のしぼった範囲の操作を画面下部の枠へ移して +7（requests/2026-12-09-roots-dock-duplicate.json）。
     + 7
@@ -963,7 +965,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-18、長文の②語句の段の道具「下線と意味」で +1（requests/2026-12-18-reading-gloss-visibility.json）。
     + 1
     // 2026-12-18、「下線を消す」とコードの断片の分かれで +2（requests/2026-12-18-reading-gloss-clear.json）。
-    + 2)
+    + 2 + 3018 + 5)
   assert.equal(result.issues.length, 0)
 })
 

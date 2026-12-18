@@ -135,4 +135,6 @@ export const HETERONYM_CANDIDATES_REVIEWED = Object.freeze([
   'redress', 'refuse', 'reject', 'research', 'route', 'simulate', 'sixteen', 'sometimes',
   'submarine', 'transform', 'umbrella', 'underestimate', 'unfair', 'upright', 'uprising', 'upset',
   'vehement', 'versatile', 'versus', 'when', 'windy', 'yourself', 'zealot',
+  // 2026-12-18 英和辞書の抜けを埋めた語（requests/2026-12-18-dictionary-basic-word-gaps.json）。発音辞書の読みの揺れで、意味は変わらない。
+  'akin', 'automobile', 'cannot',
 ])

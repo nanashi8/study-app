@@ -28,6 +28,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 
 import { surveyContentOverlaps } from '../scripts/checks/content-overlap-survey.mjs'
+import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const result = surveyContentOverlaps()
 
@@ -42,9 +43,10 @@ test('段の作り：24教材42,049件が、どの軸でもちょうど1つの�
   // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-10、英作文のテーマ別を入試の自由英作文の21題に作り直した（旧14題から +7、requests/2026-12-10-writing-reorder-exam.json）。
+  // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
   assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 420
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
-    + 1)
+    + 1 + ADDED_HEADWORDS)
   for (const content of result.structure) {
     assert.deepEqual(content.duplicateIds, [], `${content.label}: id の重なり`)
     for (const axis of content.axes) assert.deepEqual(axis.bad, [], `${content.label}: ${axis.name}`)
@@ -86,7 +88,8 @@ test('項目の重複：候補1811組をすべて分けてあり、二重登録3
   const rows = result.overlaps.sets.filter((set) => set.candidates)
     .map((set) => [set.label, set.candidates, set.duplicate.length, set.form.length, set.same.length, set.different])
   assert.deepEqual(rows, [
-    ['英単語', 199, 0, 7, 0, 192],
+    // 2026-12-18、英和辞書の抜けの見出し語で候補が5組増え、bacteria と bacterium を別の形に、4組を別の語にした（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+    ['英単語', 204, 0, 8, 0, 196],
     ['熟語・構文', 23, 1, 3, 0, 19],
     ['英文法', 5, 2, 1, 0, 2],
     ['語源', 12, 0, 0, 0, 12],
@@ -109,6 +112,7 @@ test('項目の重複：候補1811組をすべて分けてあり、二重登録3
     'usage:curr1900_idm_3_help_a_with_b|exam_idm_help_with',
     'usage:curr1900_idm_pre2_turn_a_into_b|curr_idm_pre2_turn_into',
     'vocab:acknowledgement|acknowledgment',
+    'vocab:bacteria|bacterium',
     'vocab:claim|claims',
     'vocab:corrupt|corrupted',
     'vocab:demand|demands',

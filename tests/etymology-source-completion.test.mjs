@@ -7,6 +7,7 @@ import {
   rootIdsForWord,
 } from '../src/data/vocab.js'
 import { ETYMOLOGY_COMPLETION_WORDS } from '../src/data/words-etymology-completion.js'
+import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const completionIds = new Set(ETYMOLOGY_COMPLETION_WORDS.map((word) => word.id))
 const liveById = new Map(ALL_WORDS.map((word) => [word.id, word]))
@@ -14,7 +15,8 @@ const liveById = new Map(ALL_WORDS.map((word) => [word.id, word]))
 test('語源の補完語215語を独立見出しとして収録する', () => {
   assert.equal(ETYMOLOGY_COMPLETION_WORDS.length, 215)
   assert.equal(completionIds.size, 215)
-  assert.equal(ALL_WORDS.length, 8929)
+  // 2026-12-18、英和辞書で引けなかった簡単な英単語を見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(ALL_WORDS.length, 8929 + ADDED_HEADWORDS)
 
   for (const sourceWord of ETYMOLOGY_COMPLETION_WORDS) {
     const liveWord = liveById.get(sourceWord.id)
@@ -81,7 +83,8 @@ test('既存語源パック・語源補完・補完語・同じつづりの別�
   const completion = ETYMOLOGY_PACKS.filter((pack) => pack.id.startsWith('completion:'))
   const curriculum1900 = ETYMOLOGY_PACKS.filter((pack) => pack.id.startsWith('curriculum-1900:'))
   const homograph = ETYMOLOGY_PACKS.filter((pack) => pack.id.startsWith('homograph:'))
-  assert.equal(legacy.length, 2700)
+  // 2026-12-18、英和辞書の抜けを見出し語にして、旧パックが82増えた（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(legacy.length, 2782)
   assert.ok(completion.length > 0)
   assert.ok(curriculum1900.length > 0)
   assert.ok(homograph.length > 0)

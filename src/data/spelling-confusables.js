@@ -9,6 +9,22 @@
 // どこが違うか、発音が同じかは、表示のときに2語のつづりと発音記号から出すので、ここには書かない。
 // 機械が確かめるのは、2語とも辞書にあることだけ。
 export const SPELLING_CONFUSABLE_PAIRS = Object.freeze([
+  ['base', 'bass'],
+  ['bite', 'byte'],
+  ['casual', 'causal'],
+  ['censor', 'sensor'],
+  ['cent', 'scent'],
+  ['chord', 'cord'],
+  ['complementary', 'complimentary'],
+  ['angel', 'angle'],
+  ['ban', 'banner'],
+  ['bar', 'barren'],
+  ['be', 'beer'],
+  ['bin', 'binary'],
+  ['cap', 'capable'],
+  ['colon', 'colonize'],
+  ['complication', 'comply'],
+  ['converse', 'conversion'],
   // カタカナで似て見える組（requests/2026-12-15-katakana-lookalike-gaps.json。scripts/checks/katakana-lookalikes.mjs の母集団を読んで決めた）
   ['absolve', 'absorb'],
   ['acquire', 'acquit'],

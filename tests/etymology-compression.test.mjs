@@ -53,6 +53,7 @@ import { ETYMOLOGY_COMPLETION_WORDS } from '../src/data/words-etymology-completi
 import { CURRICULUM_1900_WORDS } from '../src/data/words-curriculum-1900.js'
 import { HOMOGRAPH_WORDS } from '../src/data/homograph-words.js'
 import { wordsForSource } from '../src/lib/session.js'
+import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const compact = (value = '') => value.toLowerCase().replace(/[^a-z0-9]+/g, '')
 const completionWordIds = new Set(ETYMOLOGY_COMPLETION_WORDS.map((word) => word.id))
@@ -264,11 +265,14 @@ test('既存語源パックを固定し、2種の補完語と同じつづりの�
   const curriculum1900Packs = ETYMOLOGY_PACKS.filter((pack) => pack.id.startsWith('curriculum-1900:'))
   const homographPacks = ETYMOLOGY_PACKS.filter((pack) => pack.id.startsWith('homograph:'))
 
-  assert.equal(legacyWords.length, 8216)
-  assert.equal(legacyPacks.length, 2700)
+  // 2026-12-18、英和辞書の抜けを見出し語にした（同じつづりの別の語2つは別の名前空間なので ADDED_HEADWORDS - 2）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(legacyWords.length, 8216 + ADDED_HEADWORDS - 2)
+  // 2026-12-18、英和辞書の抜けを見出し語にして、旧パックが82増えた（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(legacyPacks.length, 2782)
   assert.equal(completionWords.length, 215)
   assert.equal(curriculum1900Words.length, 420)
-  assert.equal(homographWords.length, 78)
+  // 2026-12-18、同じつづりの別の語 bat_2・cricket_2 を足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(homographWords.length, 80)
   assert.ok(completionPacks.length > 0)
   assert.ok(curriculum1900Packs.length > 0)
   assert.ok(homographPacks.length > 0)
@@ -627,7 +631,8 @@ test('語の成り立ちは全語を確認記録つきで出す', () => {
     [story.origin]: (totals[story.origin] ?? 0) + 1,
   }), {})
   // prize は 2026-09-26、price と同じ古フランス語 pris「値打ち・ほうび」から来たことを書き直して、書き起こした本文に移した。
-  assert.deepEqual(kinds, { 'reviewed-text': 8607, 'sealed-note': 322 })
+  // 2026-12-18、英和辞書の抜けの見出し語の本文を固定台帳に、同じつづりの別の語2つの本文を書き起こした本文に足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.deepEqual(kinds, { 'reviewed-text': 8607 + 2, 'sealed-note': 322 + ADDED_HEADWORDS - 2 })
   for (const story of ETYMOLOGY_WORD_STORIES) {
     // 同じつづりの別の語は見出し語が元の語と同じなので、つづりではなく id で引く。
     // January / Ms. のように大文字で始まる見出し語もあるため、つづりは小文字にそろえて比べる。
