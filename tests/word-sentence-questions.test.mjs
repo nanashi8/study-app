@@ -158,7 +158,28 @@ test('暗記：10枚答えると文章の確認が出て、語を押すと文中
   const beforeMarks = await records('srs')
   // 和訳は10語とも開くまで出ない。
   assert.equal(await page.locator('[data-word-sentence-ja]').count(), 0)
-  for (let index = 0; index < SENTENCE.targets.length; index += 1) await page.locator(`[data-sentence-target="${index}"]`).click()
+  // 下の一覧の語を押しても、文章の語の下と一覧の行の両方に意味が出て、もう一度押すと両方閉じる
+  // （2026-12-20 の依頼 requests/2026-12-20-word-sentence-list-tap-gloss.json）。
+  const glossShown = async (index) => {
+    const gloss = SENTENCE.targets[index].gloss
+    const inText = (await page.locator(`[data-sentence-target="${index}"]`).innerText()).includes(gloss)
+    const inList = (await page.locator(`[data-sentence-list-target="${index}"]`).innerText()).includes(gloss)
+    return { inText, inList }
+  }
+  await page.locator('[data-sentence-list-target="0"]').click()
+  assert.deepEqual(await glossShown(0), { inText: true, inList: true }, '一覧の語を押しても文章と一覧の両方に意味が出ない')
+  assert.equal(await page.locator('[data-sentence-target="0"]').getAttribute('aria-expanded'), 'true')
+  await page.locator('[data-sentence-list-target="0"]').click()
+  assert.deepEqual(await glossShown(0), { inText: false, inList: false }, '一覧の語をもう一度押しても意味が閉じない')
+  // 文章の語を押しても、一覧の行にも出る。
+  await page.locator('[data-sentence-target="1"]').click()
+  assert.deepEqual(await glossShown(1), { inText: true, inList: true }, '文章の語を押しても一覧に意味が出ない')
+  await page.locator('[data-sentence-target="1"]').click()
+  // 半分は一覧から、半分は文章から開いて、10語とも開くと和訳が出る。
+  for (let index = 0; index < SENTENCE.targets.length; index += 1) {
+    await page.locator(index % 2 === 0 ? `[data-sentence-list-target="${index}"]` : `[data-sentence-target="${index}"]`).click()
+    assert.deepEqual(await glossShown(index), { inText: true, inList: true }, `${index}番目の語の意味が両方に出ない`)
+  }
   const text = await page.locator('[data-word-sentence-text]').innerText()
   for (const target of SENTENCE.targets) assert.ok(text.includes(target.gloss), `文中の意味が出ない：${target.gloss}`)
   assert.ok((await page.locator('[data-word-sentence-ja]').innerText()).includes(SENTENCE.ja))

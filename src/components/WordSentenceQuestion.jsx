@@ -7,7 +7,7 @@ import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
 
 // 英単語の暗記・意味・スペルに10問ごとに差し込む「10語を含む文章」の問題（2026-12-14 の5語の英文を、
 // 2026-12-15 の依頼で10語・1〜3文の文章にした）。
-//   study    … 10語を押すとその語の下に文章の中での意味が出る。10語とも開くと和訳。語ごとに覚えた／まだ。
+//   study    … 10語（文章の語でも下の一覧の語でも）を押すと、文章の語の下と一覧の行に文章の中での意味が出る。10語とも開くと和訳。語ごとに覚えた／まだ。
 //   meaning  … 10語の下の空所に、10枚の意味のタイル（その文章の10語の文中の意味）を入れる。
 //   spelling … 空所10の文章と和訳を見て、10枚の英単語のタイル（文章の形のまま）を空所に入れる。
 // 同じ文中の意味・同じつづりのタイルが2枚あるときは、どちらを入れても正解にする（見た目で区別できないため）。
@@ -102,6 +102,10 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
     setShake(null)
   }
 
+  // 暗記：文章の語と下の一覧の語のどちらを押しても、同じ語の意味を文章の語の下と一覧の行の両方で開く・閉じる
+  // （2026-12-20、一覧の語は押せなかった。requests/2026-12-20-word-sentence-list-tap-gloss.json）。
+  const toggleOpened = (index) => setOpened((before) => ({ ...before, [index]: !before[index] }))
+
   const allOpened = targets.every((_, index) => opened[index])
   const allMarked = targets.every((_, index) => marks[index])
   const unmarkedCount = targets.filter((_, index) => !marks[index]).length
@@ -151,7 +155,7 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
               <button
                 key={partIndex}
                 type="button"
-                onClick={() => setOpened((before) => ({ ...before, [index]: !before[index] }))}
+                onClick={() => toggleOpened(index)}
                 className="mx-0.5 inline-flex flex-col items-center align-top leading-tight"
                 aria-expanded={Boolean(opened[index])}
                 data-sentence-target={index}
@@ -220,10 +224,16 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
         <div className="mt-3 divide-y divide-brand-50 rounded-2xl bg-white px-4 shadow-card">
           {targets.map((target, index) => (
             <div key={target.wordId} className="flex items-center gap-2 py-2.5" data-sentence-mark-row={target.wordId}>
-              <div className="min-w-0 flex-1">
+              <button
+                type="button"
+                onClick={() => toggleOpened(index)}
+                className="min-w-0 flex-1 text-left"
+                aria-expanded={Boolean(opened[index])}
+                data-sentence-list-target={index}
+              >
                 <p className="font-display text-base font-extrabold text-ink">{target.form}</p>
-                <p className="text-xs font-bold text-ink/50">{opened[index] ? target.gloss : '押すと意味'}</p>
-              </div>
+                <p className={cx('text-xs font-bold', opened[index] ? 'text-brand-700' : 'text-ink/50')}>{opened[index] ? target.gloss : '押すと意味'}</p>
+              </button>
               {['forgot', 'remembered'].map((value) => (
                 <button
                   key={value}
