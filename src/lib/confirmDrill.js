@@ -6,7 +6,6 @@
 //   並べる問題はスペルのテストと同じ spellingPuzzleFor（記号は枠にせず見せる）。
 //   回数は画面下部の枠の「確認」で1〜5回から選ぶ（既定3回・設定 confirmRounds、決まりは confirmRounds.js）。
 import { spellingPuzzleFor } from './spellingPuzzle.js'
-import { quizMeaning } from '../data/compact.js'
 
 // 並べる問題。枠が1つもない項目（英字のない自作単語など）は null（その語には「確認」を出さない）。
 export function confirmDrillPuzzle(item, engine) {
@@ -18,11 +17,10 @@ export function confirmDrillPuzzle(item, engine) {
 // 1回目だけ見本（正しいつづり）を見せる。round は 0 から数える。
 export const confirmRoundShowsModel = (round) => round === 0
 
-// 黒塗りにする意味。構文の例文は和訳、ほかは意味（スペルのテストと同じ）。
-export const confirmDrillMeaning = (item, engine) => (
-  engine === 'phrase' && item.category === 'grammar-example'
-    ? item.example?.ja ?? item.meaning
-    : quizMeaning(item)
+// 黒塗りにする意味。暗記カードの「意味」の欄と同じく、全部の意味を「・」でつなぐ（12-20 の依頼。
+// 前はテストの代表の意味＝最初の1つ・構文の例文は和訳だった）。
+export const confirmDrillMeaning = (item) => (
+  (item.meanings?.length ? item.meanings : [item.meaning]).join('・')
 )
 
 // その回を終えて次へ進めるか。スペルを並べ終え、黒塗りを押して意味を確かめたときだけ進む。

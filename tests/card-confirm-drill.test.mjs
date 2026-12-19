@@ -47,12 +47,30 @@ test('回を終えて次へ進むのは、スペルを並べ終え、黒塗り�
   assert.equal(confirmRoundComplete({ spelled: false, meaningShown: false }), false)
 })
 
-test('黒塗りにする意味を、英単語の全見出し語と熟語・構文の全件で作れる（空でない）', () => {
-  for (const word of ALL_WORDS) assert.ok(String(confirmDrillMeaning(word, 'word') ?? '').trim(), `${word.word}：意味が空`)
-  for (const phrase of PHRASES) assert.ok(String(confirmDrillMeaning(phrase, 'phrase') ?? '').trim(), `${phrase.id}：意味が空`)
-  // 構文の例文は和訳を黒塗りにする。
-  const example = PHRASES.find((phrase) => phrase.category === 'grammar-example' && phrase.example?.ja)
-  if (example) assert.equal(confirmDrillMeaning(example, 'phrase'), example.example.ja)
+test('黒塗りにする意味は、暗記カードの「意味」の欄と同じ（英単語の全見出し語と熟語・構文の全件）', () => {
+  // 依頼 requests/2026-12-20-card-confirm-drill-study-meaning.json の same-as-study-card。
+  // 暗記カードの意味の欄の作り方（英単語は word.meanings、熟語・構文は meanings がなければ meaning）を読んで、同じ式で比べる。
+  const wordCard = read('src/components/WordStudyCard.jsx')
+  assert.match(wordCard, /<div className="text-xs font-extrabold text-brand-500">意味<\/div>\n\s*<div [^>]*>\n\s*<MeaningText>\{word\.meanings\.join\('・'\)\}<\/MeaningText>/)
+  const phraseCard = read('src/components/PhraseStudyCard.jsx')
+  assert.match(phraseCard, /const meanings = item\.meanings\?\.length \? item\.meanings : \[item\.meaning\]/)
+  assert.match(phraseCard, /<MeaningText>\{meanings\.join\('・'\)\}<\/MeaningText>/)
+  let multi = 0
+  for (const word of ALL_WORDS) {
+    assert.ok(word.meanings?.length, `${word.word}：意味がない`)
+    assert.equal(confirmDrillMeaning(word), word.meanings.join('・'), `${word.word}：暗記カードの意味と違う`)
+    if (word.meanings.length > 1) multi += 1
+  }
+  for (const phrase of PHRASES) {
+    const card = (phrase.meanings?.length ? phrase.meanings : [phrase.meaning]).join('・')
+    assert.ok(card.trim(), `${phrase.id}：意味が空`)
+    assert.equal(confirmDrillMeaning(phrase), card, `${phrase.id}：暗記カードの意味と違う`)
+  }
+  // 意味が2つ以上の語では、前の代表の意味（最初の1つ）でなく全部を出す。
+  assert.ok(multi > 1000)
+  const apple = ALL_WORDS.find((word) => word.meanings.length > 1)
+  assert.ok(confirmDrillMeaning(apple).includes(apple.meanings[1]))
+  assert.match(read('src/components/CardConfirmDrill.jsx'), /const meaning = confirmDrillMeaning\(item\)/)
 })
 
 test('確認の書き取りの問題を、英単語の全見出し語で作れる（英字の全部が枠、つなぐと見出しになる）', () => {

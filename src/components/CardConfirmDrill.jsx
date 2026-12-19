@@ -119,7 +119,7 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
   if (!puzzle) return null
   const heading = headingOf(item, engine)
   const roundDone = placed >= puzzle.answer.length
-  const meaning = confirmDrillMeaning(item, engine)
+  const meaning = confirmDrillMeaning(item)
 
   // 並べ終えたかと意味を見たかの両方がそろったら、間を置いて次の回（最後なら「まだ」「覚えた」）へ。
   const finishRoundIf = (state) => {
