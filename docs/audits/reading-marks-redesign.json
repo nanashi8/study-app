@@ -1,0 +1,721 @@
+{
+  "about": "目印の作り直し（requests/2026-12-19-reading-marks-redesign.json）。受験生が鉛筆で問題文・選択肢に書き込む前提で、共通ルールの手順69個のうち書き込む手順ごとに要る印を決め、今のアプリ・前回の案と比べた台帳。試作は docs/reading-marks-proposal.html",
+  "principles": [
+    "どの印も鉛筆で1〜2画で書ける",
+    "見分ける手がかりは4つ：語を囲む形・範囲の括弧・線の種類（実線・二重線・波線の3つだけ）・大きな文字1字。点線・細い札・小さな記号は使わない",
+    "囲む形は行の高さいっぱい（字の約1.5倍）、語の字を横切らない（向きは囲みの端の形で表す）"
+  ],
+  "steps": [
+    {
+      "step": "basis-only-text#0",
+      "text": "選んだ答えを支える本文の文を見つける",
+      "marks": []
+    },
+    {
+      "step": "basis-only-text#1",
+      "text": "見つけた文に線を引き、答えと並べて比べる",
+      "marks": [
+        "evidence"
+      ]
+    },
+    {
+      "step": "basis-only-text#2",
+      "text": "支える文が見つからない答えは候補から外す",
+      "marks": []
+    },
+    {
+      "step": "questions-first#0",
+      "text": "設問の文だけを先に読み、問われている形を確かめる",
+      "marks": []
+    },
+    {
+      "step": "questions-first#1",
+      "text": "設問の中の人名・数字・目立つ語に線を引く",
+      "marks": [
+        "evidence"
+      ]
+    },
+    {
+      "step": "questions-first#2",
+      "text": "本文でその語が出た所を、ほかより丁寧に読む",
+      "marks": []
+    },
+    {
+      "step": "kind-and-title#0",
+      "text": "題名と書き出しから、文章の種類と話題の見当をつける",
+      "marks": []
+    },
+    {
+      "step": "kind-and-title#1",
+      "text": "種類に合わせて、つかむものを一つか二つ決める",
+      "marks": []
+    },
+    {
+      "step": "kind-and-title#2",
+      "text": "予想とちがう流れになったら、つかむものを決め直す",
+      "marks": []
+    },
+    {
+      "step": "reading-speed#0",
+      "text": "例や数字が続く所は、何の例かだけをつかんで先へ進む",
+      "marks": [
+        "example"
+      ]
+    },
+    {
+      "step": "reading-speed#1",
+      "text": "向きを変える語やまとめの語が出たら、速度を落とす",
+      "marks": [
+        "contrast",
+        "summary"
+      ]
+    },
+    {
+      "step": "reading-speed#2",
+      "text": "設問に関わる所に戻ったときは、一文ずつ確かめる",
+      "marks": []
+    },
+    {
+      "step": "core-of-sentence#0",
+      "text": "文の述語（英語なら主語とペアの動詞）に線を引く",
+      "marks": [
+        "sv"
+      ]
+    },
+    {
+      "step": "core-of-sentence#1",
+      "text": "その述語の主語を探す（日本語で省かれていれば前の文から補う）",
+      "marks": [
+        "sv"
+      ]
+    },
+    {
+      "step": "core-of-sentence#2",
+      "text": "外した説明の部分を、あとから中心に足して読む",
+      "marks": []
+    },
+    {
+      "step": "what-attaches-where#0",
+      "text": "説明のまとまりの始まりと終わりに括弧を付ける",
+      "marks": [
+        "arrow"
+      ]
+    },
+    {
+      "step": "what-attaches-where#1",
+      "text": "括弧から、説明される語へ矢印を引く",
+      "marks": [
+        "arrow"
+      ]
+    },
+    {
+      "step": "what-attaches-where#2",
+      "text": "矢印の先の語と組にして読み、意味が通るかを確かめる",
+      "marks": []
+    },
+    {
+      "step": "punctuation-clues#0",
+      "text": "記号を二重丸で囲む",
+      "marks": [
+        "keyword"
+      ]
+    },
+    {
+      "step": "punctuation-clues#1",
+      "text": "記号の後ろが、説明・例・引用・特別な意味の語のどれかを決める",
+      "marks": []
+    },
+    {
+      "step": "punctuation-clues#2",
+      "text": "特別な意味の語なら、筆者がそれを言い換えた所を探す",
+      "marks": []
+    },
+    {
+      "step": "negation-comparison-scope#0",
+      "text": "打ち消しの語と、「全部・いつも・必ず」などの語に線を引く",
+      "marks": [
+        "negation"
+      ]
+    },
+    {
+      "step": "negation-comparison-scope#1",
+      "text": "打ち消しがそれらの語の前か後ろか（日本語では文末の形）を確かめる",
+      "marks": []
+    },
+    {
+      "step": "negation-comparison-scope#2",
+      "text": "比べる文では、二つの物と、比べる観点をメモする",
+      "marks": [
+        "ab"
+      ]
+    },
+    {
+      "step": "connectives#0",
+      "text": "つなぎの言葉を図形で囲む",
+      "marks": [
+        "forward",
+        "reason",
+        "contrast",
+        "addition",
+        "summary",
+        "example"
+      ]
+    },
+    {
+      "step": "connectives#1",
+      "text": "関係の種類（付け足し・逆向き・理由・結果・言い換え・例）を決める",
+      "marks": []
+    },
+    {
+      "step": "connectives#2",
+      "text": "前と後ろを読み比べ、その関係で筋が通るかを確かめる",
+      "marks": []
+    },
+    {
+      "step": "reference-words#0",
+      "text": "指す言葉に二重線を引く",
+      "marks": [
+        "reference"
+      ]
+    },
+    {
+      "step": "reference-words#1",
+      "text": "直前の文から、数（一つか複数か）と意味が合う中身を探す",
+      "marks": [
+        "arrow"
+      ]
+    },
+    {
+      "step": "reference-words#2",
+      "text": "見つけた中身に置き換えて、文の意味が通るかを確かめる",
+      "marks": []
+    },
+    {
+      "step": "word-meaning-in-context#0",
+      "text": "意味の分からない語・特別な使い方の語を二重丸で囲む",
+      "marks": [
+        "keyword"
+      ]
+    },
+    {
+      "step": "word-meaning-in-context#1",
+      "text": "前後から、言い換え・例・反対の語を探す",
+      "marks": []
+    },
+    {
+      "step": "word-meaning-in-context#2",
+      "text": "見つけた手がかりで意味を決め、文に当てはめて確かめる",
+      "marks": []
+    },
+    {
+      "step": "fill-the-gap#0",
+      "text": "つながりが飛んでいると感じる二つの文に印を付ける",
+      "marks": [
+        "gap"
+      ]
+    },
+    {
+      "step": "fill-the-gap#1",
+      "text": "二つを結ぶ考えを、自分の言葉で一文にする",
+      "marks": []
+    },
+    {
+      "step": "fill-the-gap#2",
+      "text": "補った一文が、本文のほかの所と食いちがわないかを確かめる",
+      "marks": []
+    },
+    {
+      "step": "main-idea#0",
+      "text": "段落ごとに、くり返し出る語と、まとめの文を探す",
+      "marks": [
+        "keyword",
+        "claim"
+      ]
+    },
+    {
+      "step": "main-idea#1",
+      "text": "段落の中心を、自分の言葉で一文にする",
+      "marks": []
+    },
+    {
+      "step": "main-idea#2",
+      "text": "各段落の一文を並べ、全体で何を言っているかをまとめる",
+      "marks": []
+    },
+    {
+      "step": "claim-and-examples#0",
+      "text": "例・たとえ・引用の始まりの合図に印を付ける",
+      "marks": [
+        "example"
+      ]
+    },
+    {
+      "step": "claim-and-examples#1",
+      "text": "その例が前のどの主張の裏づけかを、たどって探す",
+      "marks": []
+    },
+    {
+      "step": "claim-and-examples#2",
+      "text": "例を外して、主張だけで筋が通るかを確かめる",
+      "marks": []
+    },
+    {
+      "step": "contrast-side#0",
+      "text": "比べられている二つに、それぞれ別の印を付ける",
+      "marks": [
+        "ab"
+      ]
+    },
+    {
+      "step": "contrast-side#1",
+      "text": "逆向きの言葉の前と後ろの、どちらに筆者の評価の言葉が付いているかを見る",
+      "marks": []
+    },
+    {
+      "step": "contrast-side#2",
+      "text": "筆者の側の内容を一文にまとめる",
+      "marks": []
+    },
+    {
+      "step": "author-vs-others#0",
+      "text": "「〜と言われる」「〜と考える人もいる」のような、他人の意見を示す言葉に印を付ける",
+      "marks": [
+        "others"
+      ]
+    },
+    {
+      "step": "author-vs-others#1",
+      "text": "その後で筆者が賛成しているのか、反論しているのかを見分ける",
+      "marks": []
+    },
+    {
+      "step": "author-vs-others#2",
+      "text": "筆者の考えだけを取り出し、言い切りの強さ（かもしれない・べきだ）もそのまま写す",
+      "marks": []
+    },
+    {
+      "step": "feelings-evidence#0",
+      "text": "気持ちが表れている行動・せりふ・景色に線を引く",
+      "marks": [
+        "feeling"
+      ]
+    },
+    {
+      "step": "feelings-evidence#1",
+      "text": "場面ごとに、気持ちを一語で書く",
+      "marks": []
+    },
+    {
+      "step": "feelings-evidence#2",
+      "text": "気持ちが変わった所と、そのきっかけになった出来事を結ぶ",
+      "marks": [
+        "arrow"
+      ]
+    },
+    {
+      "step": "multiple-sources#0",
+      "text": "それぞれの資料の話題と目的（だれに・何のため）を一行で書く",
+      "marks": []
+    },
+    {
+      "step": "multiple-sources#1",
+      "text": "共通する所とちがう所を表にする",
+      "marks": []
+    },
+    {
+      "step": "multiple-sources#2",
+      "text": "設問が聞く項目だけ、資料の数値や言葉を本文と照らす",
+      "marks": []
+    },
+    {
+      "step": "paraphrase-locate#0",
+      "text": "設問・選択肢の中心の語に線を引く",
+      "marks": [
+        "evidence"
+      ]
+    },
+    {
+      "step": "paraphrase-locate#1",
+      "text": "同じ中身を言っている本文の箇所（同じ語・言い換え）を探す",
+      "marks": [
+        "evidence"
+      ]
+    },
+    {
+      "step": "paraphrase-locate#2",
+      "text": "見つけた所の前後の文まで読んでから、合うか合わないかを決める",
+      "marks": []
+    },
+    {
+      "step": "reject-wrong-types#0",
+      "text": "選択肢を、主語・対象・中身・強さのまとまりに区切る",
+      "marks": [
+        "slash"
+      ]
+    },
+    {
+      "step": "reject-wrong-types#1",
+      "text": "区切った一つずつを本文と照らし、ずれた所に型の名前を書く",
+      "marks": [
+        "wrong"
+      ]
+    },
+    {
+      "step": "reject-wrong-types#2",
+      "text": "ずれが一か所でも見つかれば、候補から消す",
+      "marks": []
+    },
+    {
+      "step": "last-two#0",
+      "text": "二つの選択肢を並べ、ちがう言葉に印を付ける",
+      "marks": [
+        "keyword"
+      ]
+    },
+    {
+      "step": "last-two#1",
+      "text": "ちがう言葉の部分だけを本文と照らす",
+      "marks": []
+    },
+    {
+      "step": "last-two#2",
+      "text": "本文で言えない方を外し、言える方を選ぶ",
+      "marks": []
+    },
+    {
+      "step": "repair-reading#0",
+      "text": "食いちがいに気づいた文に印を付ける",
+      "marks": [
+        "doubt"
+      ]
+    },
+    {
+      "step": "repair-reading#1",
+      "text": "主語・打ち消し・指す言葉・つなぎの言葉の順に、直前の文から確かめ直す",
+      "marks": []
+    },
+    {
+      "step": "repair-reading#2",
+      "text": "直した読みで、食いちがいが消えるかを確かめる",
+      "marks": []
+    },
+    {
+      "step": "written-answers#0",
+      "text": "答えに使う本文の所に線を引き、大事な言葉を集める",
+      "marks": [
+        "evidence"
+      ]
+    },
+    {
+      "step": "written-answers#1",
+      "text": "例やたとえを外し、集めた言葉を筋の通る順につなぐ",
+      "marks": []
+    },
+    {
+      "step": "written-answers#2",
+      "text": "字数と設問の条件（本文の言葉か・自分の言葉か・何字の抜き出しか）に合わせて整える",
+      "marks": []
+    }
+  ],
+  "kinds": [
+    {
+      "id": "forward",
+      "name": "順接・結果",
+      "shape": "語を囲み、右の端がとがる",
+      "now": "▷（語を横切る三角）",
+      "old": "語の下の右向きの小さな矢印",
+      "strokes": "1画",
+      "usedBySteps": [
+        "connectives#0"
+      ]
+    },
+    {
+      "id": "reason",
+      "name": "理由",
+      "shape": "語を囲み、左の端がとがる",
+      "now": "◁（語を横切る三角）",
+      "old": "語の下の左向きの小さな矢印",
+      "strokes": "1画",
+      "usedBySteps": [
+        "connectives#0"
+      ]
+    },
+    {
+      "id": "contrast",
+      "name": "逆接・対比",
+      "shape": "語を囲み、両端が内へへこむ",
+      "now": "▷◁（語の中央で交わる三角）",
+      "old": "語の上の小さな折り返し矢印",
+      "strokes": "2画",
+      "usedBySteps": [
+        "reading-speed#1",
+        "connectives#0"
+      ]
+    },
+    {
+      "id": "addition",
+      "name": "付け足し・並列",
+      "shape": "語を丸で囲む",
+      "now": "○",
+      "old": "下線と小さな＋の札",
+      "strokes": "1画",
+      "usedBySteps": [
+        "connectives#0"
+      ]
+    },
+    {
+      "id": "summary",
+      "name": "言い換え・まとめ",
+      "shape": "語を四角で囲む",
+      "now": "□",
+      "old": "四角と小さな＝の札",
+      "strokes": "1画",
+      "usedBySteps": [
+        "reading-speed#1",
+        "connectives#0"
+      ]
+    },
+    {
+      "id": "negation",
+      "name": "打ち消し・全部の語",
+      "shape": "語を囲み、両端が外へとがる",
+      "now": "（なし）",
+      "old": "語の上の小さな×",
+      "strokes": "1画",
+      "usedBySteps": [
+        "negation-comparison-scope#0"
+      ]
+    },
+    {
+      "id": "keyword",
+      "name": "キーワード・筆者だけの言葉・記号・選択肢のちがう言葉",
+      "shape": "語を二重丸で囲む",
+      "now": "（なし）",
+      "old": "点線の丸",
+      "strokes": "2画",
+      "usedBySteps": [
+        "punctuation-clues#0",
+        "word-meaning-in-context#0",
+        "main-idea#0",
+        "last-two#0"
+      ]
+    },
+    {
+      "id": "example",
+      "name": "例",
+      "shape": "［ ］で始まりと終わりをはさむ",
+      "now": "例の文を大きな（ ）",
+      "old": "かぎ形の括弧と小さな「例」の札",
+      "strokes": "2画",
+      "usedBySteps": [
+        "reading-speed#0",
+        "connectives#0",
+        "claim-and-examples#0"
+      ]
+    },
+    {
+      "id": "others",
+      "name": "他人の意見・世間の見方",
+      "shape": "〔 〕で始まりと終わりをはさむ",
+      "now": "（なし）",
+      "old": "点線の吹き出し",
+      "strokes": "2画",
+      "usedBySteps": [
+        "author-vs-others#0"
+      ]
+    },
+    {
+      "id": "claim",
+      "name": "筆者の主張・中心文",
+      "shape": "波線",
+      "now": "波線（中心文は①準備の赤い帯）",
+      "old": "波線",
+      "strokes": "1画",
+      "usedBySteps": [
+        "main-idea#0"
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "答えの根拠（設問の語にも）",
+      "shape": "実線の下線",
+      "now": "（なし）",
+      "old": "点線の下線",
+      "strokes": "1画",
+      "usedBySteps": [
+        "basis-only-text#1",
+        "questions-first#1",
+        "paraphrase-locate#0",
+        "paraphrase-locate#1",
+        "written-answers#0"
+      ]
+    },
+    {
+      "id": "reference",
+      "name": "指す言葉",
+      "shape": "二重線の下線",
+      "now": "二重下線",
+      "old": "二重下線と小さな戻る矢印",
+      "strokes": "2画",
+      "usedBySteps": [
+        "reference-words#0"
+      ]
+    },
+    {
+      "id": "arrow",
+      "name": "結ぶ（指す中身・かかる語・気持ちのきっかけ）",
+      "shape": "行の間を通る矢印。かかる語句は④文型の（ ）〈 〉で囲む",
+      "now": "④文型の（ ）〈 〉と熟語・飛び飛びの V の曲線",
+      "old": "細い弧の矢印",
+      "strokes": "2画",
+      "usedBySteps": [
+        "what-attaches-where#0",
+        "what-attaches-where#1",
+        "reference-words#1",
+        "feelings-evidence#2"
+      ]
+    },
+    {
+      "id": "sv",
+      "name": "主語・述語",
+      "shape": "字と同じ大きさの S・V を下に書く",
+      "now": "④文型の S・V の札",
+      "old": "小さな「主」「述」の札",
+      "strokes": "各1〜2画",
+      "usedBySteps": [
+        "core-of-sentence#0",
+        "core-of-sentence#1"
+      ]
+    },
+    {
+      "id": "ab",
+      "name": "比べる二つ",
+      "shape": "字と同じ大きさの A・B を上に書く",
+      "now": "（なし）",
+      "old": "小さな四角の A・B の札",
+      "strokes": "各2画",
+      "usedBySteps": [
+        "negation-comparison-scope#2",
+        "contrast-side#0"
+      ]
+    },
+    {
+      "id": "gap",
+      "name": "書かれていない間",
+      "shape": "文と文の間の下に ∧（校正記号の形）",
+      "now": "（なし）",
+      "old": "（なし）",
+      "strokes": "1画",
+      "usedBySteps": [
+        "fill-the-gap#0"
+      ]
+    },
+    {
+      "id": "doubt",
+      "name": "読み直す所",
+      "shape": "行の外に大きな ？",
+      "now": "（なし）",
+      "old": "（なし）",
+      "strokes": "2画",
+      "usedBySteps": [
+        "repair-reading#0"
+      ]
+    },
+    {
+      "id": "feeling",
+      "name": "気持ちの証拠",
+      "shape": "実線の下線と、行の上に ♡",
+      "now": "（なし）",
+      "old": "しずく形の札と下線",
+      "strokes": "2画",
+      "usedBySteps": [
+        "feelings-evidence#0"
+      ]
+    },
+    {
+      "id": "slash",
+      "name": "選択肢の区切り",
+      "shape": "選択肢に ／",
+      "now": "（なし）",
+      "old": "（なし）",
+      "strokes": "1画",
+      "usedBySteps": [
+        "reject-wrong-types#0"
+      ]
+    },
+    {
+      "id": "wrong",
+      "name": "選択肢のずれた所",
+      "shape": "選択肢の語に ×",
+      "now": "（なし）",
+      "old": "（なし）",
+      "strokes": "2画",
+      "usedBySteps": [
+        "reject-wrong-types#1"
+      ]
+    }
+  ],
+  "gaps": {
+    "currentApp": [
+      "negation",
+      "keyword",
+      "others",
+      "evidence",
+      "ab",
+      "gap",
+      "doubt",
+      "feeling",
+      "slash",
+      "wrong"
+    ],
+    "previousProposal": [
+      "gap",
+      "doubt",
+      "slash",
+      "wrong"
+    ]
+  },
+  "comparison": [
+    {
+      "about": "今のアプリの ▷ ◁ ▷◁",
+      "verdict": "語を囲む大きさは見やすいが、三角の斜めの線が語の字を横切り、印を付けた語そのものが読みにくい（しかし・because・だから で見える）。鉛筆で書くとさらに字がつぶれる",
+      "fix": "囲みの中に語を残し、向きは端のとがりで表す"
+    },
+    {
+      "about": "今のアプリにない印",
+      "verdict": "共通ルールが使う 打ち消し・キーワード・他人の意見・根拠・比べる二つ・間を補う・読み直す所・気持ち・選択肢の区切りとずれ の印がない",
+      "fix": "新しい案に足した"
+    },
+    {
+      "about": "前回の案の小さな矢印・札（＝・＋・例・主・述・×・A）",
+      "verdict": "字より小さく（9〜11px）、読む流れで目に入らない。鉛筆で小さく書くとつぶれる",
+      "fix": "札をやめ、囲む形か、字と同じ大きさの文字にした"
+    },
+    {
+      "about": "前回の案の点線（根拠・特別な語・他人の意見）",
+      "verdict": "点線は薄く見え、実線と見分けにくい。手で書くのは遅い",
+      "fix": "点線は使わない"
+    },
+    {
+      "about": "前回の案の下線5種類と斜線つき下線",
+      "verdict": "線の種類が多すぎ、手書きでは区別できない",
+      "fix": "実線・二重線・波線の3つだけ"
+    },
+    {
+      "about": "前回の案のしずく・星・左の縦線",
+      "verdict": "形と意味が結びつかず覚えられない",
+      "fix": "♡（気持ち）・？（読み直し）・∧（間）のように意味と結びつく形だけ"
+    },
+    {
+      "about": "前回の案の書き込む手順の抜け",
+      "verdict": "選択肢を区切る・ずれに×・読み直す所・間を補う所の印がなかった（共通ルールの手順にあるのに）",
+      "fix": "新しい案に足した"
+    }
+  ],
+  "summary": {
+    "steps": 69,
+    "markingSteps": 29,
+    "kinds": 20,
+    "unusedKinds": []
+  }
+}

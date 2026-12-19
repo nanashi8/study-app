@@ -3,149 +3,222 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>目印の刷新案（英語の長文・現代文 共通）</title>
+<title>目印の試作（受験生が問題文に書き込む形）</title>
 <style>
-  :root { --ink: #1f2933; --muted: #5b6770; --line: #d9dee2; --paper: #fbfaf7; }
+  :root { --ink: #24292f; --muted: #5b6770; --line: #d9dee2; --paper: #fdfcf8; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.7; }
-  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { font-size: 24px; margin: 0 0 8px; }
-  .lead { color: var(--muted); margin: 0 0 28px; font-size: 14px; }
-  h2 { font-size: 17px; margin: 36px 0 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 14px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .card h3 { margin: 0; font-size: 15px; }
-  .card .id { color: var(--muted); font-size: 11px; font-family: ui-monospace, monospace; }
-  .card p { margin: 4px 0 10px; font-size: 12.5px; color: var(--muted); }
-  .alt { display: grid; grid-template-columns: 34px 1fr; align-items: center; margin: 6px 0 0; }
-  .alt .samples { display: flex; flex-direction: column; align-items: flex-start; }
-  .alt b { font-size: 11px; color: var(--muted); }
-  .sample { position: relative; display: inline-block; padding: 20px 22px 24px 22px; font-size: 18px; white-space: nowrap; }
-  .sample.en { font-family: Georgia, "Times New Roman", serif; }
-  .sample span[data-w] { margin: 0 .3em; }
-  .sample svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-  .tag { display: inline-block; font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 6px; color: var(--muted); }
-  .now { border-color: #b8c2c9; }
-  table { border-collapse: collapse; font-size: 13px; margin-top: 8px; }
-  td, th { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+  body { margin: 0; background: #f4f2ec; color: var(--ink); font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.7; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 23px; margin: 0 0 6px; }
+  h2 { font-size: 17px; margin: 34px 0 10px; }
+  .lead { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  .rules { font-size: 14px; margin: 6px 0 0 1.2em; padding: 0; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px 16px; }
+  .sheet h3 { font-size: 13px; margin: 0 0 4px; }
+  .sheet .note { font-size: 11.5px; color: var(--muted); margin: 0 0 6px; line-height: 1.5; }
+  .text { position: relative; font-size: 15.5px; line-height: 2.6; }
+  .text.en { font-family: "Times New Roman", Georgia, serif; font-size: 16px; }
+  .text.ja { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+  .text svg.layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .m { padding: 0 0.28em; }
+  .m.pt { padding: 0 0.62em; }
+  .m:not(.flat) { white-space: nowrap; }
+  .m.flat { padding: 0; }
+  .legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+  .item .name { font-weight: 700; font-size: 14px; }
+  .item .what { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 2px 0 4px; }
+  .item .strokes { font-size: 11px; color: var(--muted); }
+  .family { grid-column: 1 / -1; font-size: 14px; font-weight: 700; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
+  .family span { font-weight: 400; color: var(--muted); font-size: 12.5px; margin-left: 8px; }
+  .item .text { line-height: 2.8; text-align: left; padding-left: 1.2em; }
+  table { border-collapse: collapse; font-size: 13px; background: var(--paper); }
+  td, th { border: 1px solid var(--line); padding: 5px 9px; text-align: left; vertical-align: top; }
 </style>
 </head>
 <body>
 <main>
-  <h1>目印の刷新案 ― 英語の長文と現代文で同じ図形</h1>
-  <p class="lead">共通の読解ルール（docs/common-reading-rules.md）が使う目印の全18種類（今ある9種類＋共通ルールで新しく要る9種類）を、1種類ずつ手で描いた案です。案Aがおすすめ、案Bは別の形です。どちらも英語と日本語の例に付けました。色は今と同じ墨色1色。形の決め方：論理の向きは矢印（向きで順接・理由・逆接を分ける）、まとまりは括弧と枠、本文の中の大事さは下線の種類、文法の働きは小さな文字の札。英語と日本語に同じ形を使います。</p>
+  <h1>目印の試作 ― 受験生が鉛筆で問題文に書き込む形</h1>
+  <p class="lead">同じ英語の長文・現代文の段落に、今のアプリの目印・前回の案・新しい案を描いて並べました。新しい案は鉛筆で書いた線に近づけて描いています。形の決め方は次の3つです。</p>
+  <ol class="rules">
+    <li><b>2画まで</b>：どの印も鉛筆で1〜2画で書ける。</li>
+    <li><b>見分ける手がかりは4つだけ</b>：①語を囲む形（▷ ◁ ▷◁ ○ □ ◇ ◎）、②範囲の括弧（［ ］〔 〕と④文型の（ ）〈 〉）、③線の種類（実線・二重線・波線の3つだけ）、④大きな文字1字（S・V・A・B・∧・？・♡）。点線・細い札・小さな記号は使わない。</li>
+    <li><b>大きく</b>：囲む形は行の高さいっぱい（字の約1.5倍）、線は字の下のすき間に太めに。文字は隠さない。</li>
+  </ol>
 
-  <h2>A. つなぎの言葉（今ある目印の刷新）</h2>
-  <div class="grid" id="connect"></div>
-  <h2>B. 文と言葉のまとまり（今ある目印の刷新）</h2>
-  <div class="grid" id="span"></div>
-  <h2>C. 共通ルールで新しく要る目印</h2>
-  <div class="grid" id="new"></div>
+  <h2>1. 英語の長文で比べる</h2>
+  <div class="three" id="cmp-en"></div>
+  <h2>2. 現代文で比べる</h2>
+  <div class="three" id="cmp-ja"></div>
+  <h2>3. 物語・比べる文・選択肢（新しい案）</h2>
+  <div class="three" id="extra"></div>
 
-  <h2>形の決め方の一覧（案A）</h2>
+  <h2>4. 新しい案の全種類</h2>
+  <div class="legend" id="legend"></div>
+
+  <h2>5. 前回の案が使えなかった理由</h2>
   <table>
-    <tr><th>なかま</th><th>形</th><th>種類</th></tr>
-    <tr><td>論理の向き</td><td>語の下の矢印</td><td>順接＝右向き、理由＝左向き（原因へ戻る）、逆接＝折り返し</td></tr>
-    <tr><td>言い換え・付け足し</td><td>語を囲む枠と札</td><td>まとめ＝「＝」の札つき四角、付け足し＝「＋」の札</td></tr>
-    <tr><td>まとまり</td><td>かぎ形の括弧</td><td>例＝［例］、他人の意見＝吹き出し、記号・特別な語＝点線の丸</td></tr>
-    <tr><td>本文の大事さ</td><td>下線の種類</td><td>主張＝波線、根拠＝点線、設問の傍線＝実線＋記号、指す言葉＝二重線＋戻る矢印</td></tr>
-    <tr><td>文法の働き</td><td>小さな文字の札</td><td>主語・述語＝「主」「述」、打ち消し＝「×」と届く範囲、比べる二つ＝「A」「B」</td></tr>
-    <tr><td>段落と物語</td><td>行の外の印</td><td>中心文＝左の太い縦線、気持ちの証拠＝しずく形</td></tr>
+    <tr><th>前回の形</th><th>使えない理由</th><th>新しい案</th></tr>
+    <tr><td>語の下の小さな矢印（順接・理由）、上の折り返し矢印（逆接）</td><td>字の高さより小さく、矢じりが字の線にまぎれる。手で書くと向きがあいまいになる</td><td>語を囲む三角 ▷ ◁ ▷◁（向きが形そのもの）</td></tr>
+    <tr><td>「＝」「＋」「例」「主」「述」「×」「A」の小さな札</td><td>9〜11px で字より小さく、読む流れの中で目に入らない。鉛筆で小さく書くとつぶれる</td><td>札をやめて囲む形に。文字が要るもの（S・V・A・B）は字と同じ大きさで書く</td></tr>
+    <tr><td>点線（根拠）・点線の丸（特別な語）・点線の吹き出し（他人の意見）</td><td>点線は薄く見え、実線と区別がつきにくい。手で点線を書くのは遅い</td><td>点線は使わない。根拠＝実線、特別な語＝◎、他人の意見＝〔 〕</td></tr>
+    <tr><td>下線5種類（実線・点線・二重・波・太線）＋斜線つき下線</td><td>線の種類が多すぎ、手書きでは見分けられない</td><td>線は実線・二重線・波線の3つだけ</td></tr>
+    <tr><td>しずく形・星・縦線などの飾り</td><td>意味と形がむすびつかず、覚えられない</td><td>♡（気持ち）だけを残し、余白に大きく書く</td></tr>
   </table>
 </main>
 <script>
-// 図形は1種類ずつ手で描いたパス。r は目印を付ける語の箱（x,y,w,h。sample の中の座標）、r2 は二つ目の語の箱。
-const S = 'stroke="currentColor" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"'
-const T = (x, y, s, size = 10) => `<text x="${x}" y="${y}" font-size="${size}" fill="currentColor" font-family="Hiragino Sans, sans-serif">${s}</text>`
-const head = (x, y, dir) => dir > 0 ? `<path ${S} d="M${x - 5} ${y - 3.5} L${x} ${y} L${x - 5} ${y + 3.5}"/>` : `<path ${S} d="M${x + 5} ${y - 3.5} L${x} ${y} L${x + 5} ${y + 3.5}"/>`
-const D = {
-  // A. つなぎの言葉
-  contrastA: (r) => { const y = r.y - 3; return `<path ${S} d="M${r.x + 2} ${y} C${r.x + 2} ${y - 12} ${r.x + r.w - 2} ${y - 12} ${r.x + r.w - 2} ${y}"/>` + `<path ${S} d="M${r.x - 2} ${y - 5} L${r.x + 2} ${y} L${r.x + 6} ${y - 5}"/>` },
-  contrastB: (r) => { const m = r.y + r.h / 2; return `<path ${S} d="M${r.x - 9} ${m - 6} L${r.x - 2} ${m} L${r.x - 9} ${m + 6} Z"/><path ${S} d="M${r.x + r.w + 9} ${m - 6} L${r.x + r.w + 2} ${m} L${r.x + r.w + 9} ${m + 6} Z"/>` },
-  forwardA: (r) => { const y = r.y + r.h + 4; return `<path ${S} d="M${r.x} ${y} L${r.x + r.w + 12} ${y}"/>` + head(r.x + r.w + 12, y, 1) },
-  forwardB: (r) => { const m = r.y + r.h / 2; return `<path ${S} d="M${r.x + r.w + 3} ${m - 6} L${r.x + r.w + 11} ${m} L${r.x + r.w + 3} ${m + 6} Z"/>` },
-  reasonA: (r) => { const y = r.y + r.h + 4; return `<path ${S} d="M${r.x + r.w} ${y} L${r.x - 12} ${y}"/>` + head(r.x - 12, y, -1) },
-  reasonB: (r) => { const m = r.y + r.h / 2; return `<path ${S} d="M${r.x - 3} ${m - 6} L${r.x - 11} ${m} L${r.x - 3} ${m + 6} Z"/>` },
-  summaryA: (r) => `<rect ${S} x="${r.x - 3}" y="${r.y - 2}" width="${r.w + 6}" height="${r.h + 4}" rx="2"/>` + `<path ${S} d="M${r.x - 3} ${r.y - 9} L${r.x + 7} ${r.y - 9} M${r.x - 3} ${r.y - 5.5} L${r.x + 7} ${r.y - 5.5}"/>`,
-  summaryB: (r) => `<rect ${S} x="${r.x - 3}" y="${r.y - 2}" width="${r.w + 6}" height="${r.h + 4}"/>`,
-  additionA: (r) => { const cx = r.x + r.w + 6, cy = r.y - 4; return `<path ${S} d="M${r.x} ${r.y + r.h + 3} L${r.x + r.w} ${r.y + r.h + 3}"/><circle ${S} cx="${cx}" cy="${cy}" r="5"/><path ${S} d="M${cx - 3} ${cy} L${cx + 3} ${cy} M${cx} ${cy - 3} L${cx} ${cy + 3}"/>` },
-  additionB: (r) => `<ellipse ${S} cx="${r.x + r.w / 2}" cy="${r.y + r.h / 2}" rx="${r.w / 2 + 6}" ry="${r.h / 2 + 4}"/>`,
-  // B. まとまり
-  exampleA: (r) => `<path ${S} d="M${r.x - 2} ${r.y + 6} L${r.x - 2} ${r.y - 2} L${r.x + 6} ${r.y - 2}"/><path ${S} d="M${r.x + r.w + 2} ${r.y + r.h - 6} L${r.x + r.w + 2} ${r.y + r.h + 2} L${r.x + r.w - 6} ${r.y + r.h + 2}"/>` + T(r.x - 2, r.y - 5, '例'),
-  exampleB: (r) => `<path ${S} d="M${r.x - 1} ${r.y - 2} C${r.x - 7} ${r.y + r.h * 0.3} ${r.x - 7} ${r.y + r.h * 0.7} ${r.x - 1} ${r.y + r.h + 2}"/><path ${S} d="M${r.x + r.w + 1} ${r.y - 2} C${r.x + r.w + 7} ${r.y + r.h * 0.3} ${r.x + r.w + 7} ${r.y + r.h * 0.7} ${r.x + r.w + 1} ${r.y + r.h + 2}"/>`,
-  referenceA: (r) => { const y = r.y + r.h + 2; return `<path ${S} d="M${r.x} ${y} L${r.x + r.w} ${y} M${r.x} ${y + 3.5} L${r.x + r.w} ${y + 3.5}"/><path ${S} d="M${r.x} ${y + 3.5} C${r.x - 8} ${y + 3.5} ${r.x - 10} ${y - 4} ${r.x - 10} ${y - 10}"/>` + `<path ${S} d="M${r.x - 13.5} ${y - 6} L${r.x - 10} ${y - 10.5} L${r.x - 6.5} ${y - 6}"/>` },
-  referenceB: (r) => { const y = r.y + r.h + 2; return `<path ${S} d="M${r.x} ${y} L${r.x + r.w} ${y} M${r.x} ${y + 3.5} L${r.x + r.w} ${y + 3.5}"/>` },
-  emphasisA: (r) => { let d = `M${r.x} ${r.y + r.h + 4}`; for (let x = r.x; x < r.x + r.w; x += 6) d += ` q1.5 -3 3 0 t3 0`; return `<path ${S} d="${d}"/>` },
-  emphasisB: (r) => `<path stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M${r.x} ${r.y + r.h + 4} L${r.x + r.w} ${r.y + r.h + 4}"/>`,
-  sidelineA: (r) => `<path ${S} d="M${r.x} ${r.y + r.h + 3} L${r.x + r.w} ${r.y + r.h + 3}"/>` + T(r.x - 1, r.y + r.h + 15, 'ア'),
-  sidelineB: (r) => { const y = r.y + r.h + 3; return `<path ${S} d="M${r.x} ${y} L${r.x + r.w} ${y} M${r.x} ${y - 4} L${r.x} ${y + 4} M${r.x + r.w} ${y - 4} L${r.x + r.w} ${y + 4}"/>` },
-  // C. 新しく要る目印
-  evidenceA: (r) => `<path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 4" d="M${r.x} ${r.y + r.h + 4} L${r.x + r.w} ${r.y + r.h + 4}"/>`,
-  evidenceB: (r) => { const y = r.y + r.h + 3; return `<path ${S} d="M${r.x} ${y} L${r.x + r.w} ${y}"/><path ${S} d="M${r.x + r.w + 3} ${y - 4} L${r.x + r.w + 6} ${y} L${r.x + r.w + 12} ${y - 9}"/>` },
-  corePairA: (r, r2) => { const y = r.y + r.h + 4; return `<path ${S} d="M${r.x} ${y} L${r.x + r.w} ${y} M${r2.x} ${y} L${r2.x + r2.w} ${y}"/><path ${S} d="M${r.x + r.w / 2} ${y} C${r.x + r.w / 2} ${y + 12} ${r2.x + r2.w / 2} ${y + 12} ${r2.x + r2.w / 2} ${y}"/>` + T(r.x + r.w / 2 - 6, y + 22, '主', 12) + T(r2.x + r2.w / 2 - 6, y + 22, '述', 12) },
-  corePairB: (r, r2) => `<rect ${S} x="${r.x - 2}" y="${r.y - 2}" width="${r.w + 4}" height="${r.h + 4}" rx="7"/><rect ${S} x="${r2.x - 2}" y="${r2.y - 2}" width="${r2.w + 4}" height="${r2.h + 4}"/>`,
-  modifierA: (r, r2) => { const y = r.y - 3, sx = r.x + r.w / 2, ex = r2.x + r2.w / 2, dir = ex > sx ? 1 : -1; return `<path ${S} d="M${r.x} ${y + 1} L${r.x} ${y - 3} L${r.x + r.w} ${y - 3} L${r.x + r.w} ${y + 1}"/><path ${S} d="M${sx} ${y - 3} C${sx} ${y - 16} ${ex} ${y - 16} ${ex} ${y}"/><path ${S} d="M${ex - 3.5} ${y - 5} L${ex} ${y} L${ex + 3.5} ${y - 5}"/>` },
-  modifierB: (r, r2) => { const y = r.y + r.h + 4, sx = r.x + r.w / 2, ex = r2.x + r2.w / 2; return `<path ${S} d="M${r.x} ${y - 3} L${r.x} ${y} L${r.x + r.w} ${y} L${r.x + r.w} ${y - 3}"/><path ${S} d="M${sx} ${y} L${sx} ${y + 7} L${ex} ${y + 7} L${ex} ${y + 1}"/><path ${S} d="M${ex - 3.5} ${y + 5} L${ex} ${y + 1} L${ex + 3.5} ${y + 5}"/>` },
-  symbolA: (r) => `<ellipse stroke="currentColor" fill="none" stroke-width="1.3" stroke-dasharray="3 2.5" cx="${r.x + r.w / 2}" cy="${r.y + r.h / 2}" rx="${r.w / 2 + 6}" ry="${r.h / 2 + 4}"/>`,
-  symbolB: (r) => `<path ${S} d="M${r.x - 4} ${r.y + r.h + 4} L${r.x - 4} ${r.y - 3} L${r.x + r.w + 4} ${r.y - 3}"/>`,
-  negationA: (r, r2) => { const y = r.y - 4; return T(r.x + r.w / 2 - 6, y - 1, '×', 15) + `<path ${S} d="M${r2.x} ${y + 3} L${r2.x} ${y - 3} L${r2.x + r2.w} ${y - 3} L${r2.x + r2.w} ${y + 3}"/>` },
-  negationB: (r) => { const y = r.y + r.h + 4; let d = `M${r.x} ${y} L${r.x + r.w} ${y}`; for (let x = r.x + 3; x < r.x + r.w; x += 7) d += ` M${x} ${y + 3} L${x + 4} ${y - 3}`; return `<path ${S} d="${d}"/>` },
-  topicA: (r) => `<path stroke="currentColor" stroke-width="3.2" stroke-linecap="round" d="M${r.x - 9} ${r.y - 1} L${r.x - 9} ${r.y + r.h + 1}"/>`,
-  topicB: (r) => { const cx = r.x - 10, cy = r.y + r.h / 2; const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 2.6 : 6; p.push(`${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`) } return `<path ${S} d="M${p.join(' L')} Z"/>` },
-  compareA: (r, r2) => { const tag = (x, y, s) => `<rect ${S} x="${x}" y="${y}" width="11" height="11" rx="1.5"/>` + T(x + 2.2, y + 9.2, s, 9.5); return tag(r.x - 1, r.y - 15, 'A') + tag(r2.x - 1, r2.y - 15, 'B') + `<path ${S} d="M${r.x} ${r.y + r.h + 3} L${r.x + r.w} ${r.y + r.h + 3} M${r2.x} ${r2.y + r2.h + 3} L${r2.x + r2.w} ${r2.y + r2.h + 3}"/>` },
-  compareB: (r, r2) => `<path ${S} d="M${r.x} ${r.y + r.h + 3} L${r.x + r.w} ${r.y + r.h + 3}"/><path stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3" d="M${r2.x} ${r2.y + r2.h + 3} L${r2.x + r2.w} ${r2.y + r2.h + 3}"/>`,
-  othersA: (r) => `<path stroke="currentColor" fill="none" stroke-width="1.3" stroke-dasharray="3 2.5" stroke-linejoin="round" d="M${r.x - 4} ${r.y - 3} L${r.x + r.w + 4} ${r.y - 3} L${r.x + r.w + 4} ${r.y + r.h + 3} L${r.x + 14} ${r.y + r.h + 3} L${r.x + 6} ${r.y + r.h + 10} L${r.x + 7} ${r.y + r.h + 3} L${r.x - 4} ${r.y + r.h + 3} Z"/>`,
-  othersB: (r) => T(r.x - 16, r.y + 10, '〝', 20) + T(r.x + r.w - 2, r.y + r.h + 8, '〟', 20),
-  feelingA: (r) => { const cx = r.x + r.w / 2, y = r.y - 8; return `<path ${S} d="M${cx} ${y - 9} C${cx - 4} ${y - 3} ${cx - 4} ${y} ${cx} ${y} C${cx + 4} ${y} ${cx + 4} ${y - 3} ${cx} ${y - 9} Z"/><path ${S} d="M${r.x} ${r.y + r.h + 3} L${r.x + r.w} ${r.y + r.h + 3}"/>` },
-  feelingB: (r) => { let d = ''; for (let x = r.x; x + 6 <= r.x + r.w; x += 9) d += `M${x} ${r.y - 4} q1.5 -3 3 0 t3 0 `; return `<path ${S} d="${d}"/>` },
+// ---- 鉛筆の線（手で描いた形を、少しゆらしてなぞる）----
+let seed = 7
+const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 - 0.5 }
+const J = (v, a = 0.6) => +(v + rnd() * a).toFixed(1)
+const pencil = (d, w = 1.9) => `<path d="${d}" fill="none" stroke="#2b2f33" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>`
+const thin = (d, w = 1.6) => `<path d="${d}" fill="none" stroke="#1e1b4b" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
+const poly = (pts, close = true) => 'M' + pts.map(([x, y]) => `${J(x)} ${J(y)}`).join(' L') + (close ? ' Z' : '')
+const label = (x, y, s, size, weight = 700) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="#2b2f33" font-family="Hiragino Sans, sans-serif">${s}</text>`
+// 囲む箱：語の左右に約0.3文字、高さは字の1.5倍（今のアプリと同じ大きさ）
+const box = (r, f) => ({ l: r.x, r: r.x + r.w, t: r.y + r.h / 2 - f * 0.78, b: r.y + r.h / 2 + f * 0.78, m: r.y + r.h / 2, c: r.x + r.w / 2 })
+const wave = (x1, x2, y, amp = 2.2) => { let d = `M${x1} ${y}`; for (let x = x1; x < x2 - 1; x += 7) d += ` q1.75 ${-amp} 3.5 0 t3.5 0`; return d }
+
+// ---- 新しい案（鉛筆）----
+const NEW = {
+  // 語は四角の中に残し（字を横切らない）、端の形で向きを表す。p は端のとがりの深さ
+  forward: (r, f) => { const b = box(r, f), p = f * 0.5; return pencil(poly([[b.l + p * 0.4, b.t], [b.r - p, b.t], [b.r, b.m], [b.r - p, b.b], [b.l + p * 0.4, b.b]])) },
+  reason: (r, f) => { const b = box(r, f), p = f * 0.5; return pencil(poly([[b.r - p * 0.4, b.t], [b.l + p, b.t], [b.l, b.m], [b.l + p, b.b], [b.r - p * 0.4, b.b]])) },
+  contrast: (r, f) => { const b = box(r, f), p = f * 0.42; return pencil(poly([[b.l, b.t], [b.r, b.t], [b.r - p, b.m], [b.r, b.b], [b.l, b.b], [b.l + p, b.m]])) },
+  addition: (r, f) => { const b = box(r, f); return pencil(`M${b.c} ${b.t} C${J(b.r + 4)} ${J(b.t)} ${J(b.r + 4)} ${J(b.b)} ${b.c} ${b.b} C${J(b.l - 4)} ${J(b.b)} ${J(b.l - 4)} ${J(b.t)} ${b.c + 2} ${b.t + 1}`) },
+  summary: (r, f) => { const b = box(r, f); return pencil(poly([[b.l, b.t], [b.r, b.t], [b.r, b.b], [b.l, b.b]])) },
+  negation: (r, f) => { const b = box(r, f), p = f * 0.45; return pencil(poly([[b.l + p, b.t], [b.r - p, b.t], [b.r, b.m], [b.r - p, b.b], [b.l + p, b.b], [b.l, b.m]])) },
+  keyword: (r, f) => { const b = box(r, f); const e = (k) => `M${b.c} ${b.t + k} C${J(b.r + 4 - k)} ${J(b.t + k)} ${J(b.r + 4 - k)} ${J(b.b - k)} ${b.c} ${b.b - k} C${J(b.l - 4 + k)} ${J(b.b - k)} ${J(b.l - 4 + k)} ${J(b.t + k)} ${b.c + 2} ${b.t + k + 1}`; return pencil(e(-2)) + pencil(e(3), 1.5) },
+  example: (rs, f) => { const a = box(rs[0], f), z = box(rs[rs.length - 1], f); return pencil(`M${a.l + 5} ${a.t} L${a.l} ${a.t} L${a.l} ${a.b} L${a.l + 5} ${a.b}`) + pencil(`M${z.r - 5} ${z.t} L${z.r} ${z.t} L${z.r} ${z.b} L${z.r - 5} ${z.b}`) },
+  others: (rs, f) => { const a = box(rs[0], f), z = box(rs[rs.length - 1], f); return pencil(`M${a.l + 5} ${a.t} L${a.l + 1} ${a.t + 4} L${a.l + 1} ${a.b - 4} L${a.l + 5} ${a.b}`) + pencil(`M${z.r - 5} ${z.t} L${z.r - 1} ${z.t + 4} L${z.r - 1} ${z.b - 4} L${z.r - 5} ${z.b}`) },
+  claim: (rs, f) => rs.map((r) => pencil(wave(r.x, r.x + r.w, r.y + r.h + 1.5, 2.4), 1.7)).join(''),
+  evidence: (rs, f) => rs.map((r) => pencil(`M${J(r.x)} ${J(r.y + r.h + 1)} L${J(r.x + r.w)} ${J(r.y + r.h + 1)}`, 2)).join(''),
+  reference: (rs, f) => rs.map((r) => pencil(`M${J(r.x)} ${J(r.y + r.h)} L${J(r.x + r.w)} ${J(r.y + r.h)} M${J(r.x)} ${J(r.y + r.h + 4.5)} L${J(r.x + r.w)} ${J(r.y + r.h + 4.5)}`, 1.7)).join(''),
+  arrow: (from, to, f) => { const sx = from.x + from.w / 2, sy = from.y - 2, ex = to.x + to.w / 2, ey = to.y - 2; const top = Math.min(sy, ey) - f * 0.55; const ang = Math.atan2(ey - (top + 4), ex - ex * 1.0001); return pencil(`M${sx} ${sy} C${sx} ${top} ${ex} ${top} ${ex} ${ey}`, 1.6) + pencil(`M${ex - 5} ${ey - 7} L${ex} ${ey} L${ex + 5} ${ey - 7}`, 1.6) },
+  sv: (r, f, s) => label(r.x + r.w / 2 - f * 0.3, r.y + r.h + f * 0.95, s, f * 0.82) + pencil(`M${J(r.x)} ${J(r.y + r.h + 1)} L${J(r.x + r.w)} ${J(r.y + r.h + 1)}`, 1.6),
+  ab: (r, f, s) => label(r.x - f * 0.05, r.y - f * 0.25, s, f * 0.82) + pencil(`M${J(r.x)} ${J(r.y + r.h + 1)} L${J(r.x + r.w)} ${J(r.y + r.h + 1)}`, 1.6),
+  gap: (r, f) => { const x = r.x, y = r.y + r.h + 2; return pencil(`M${x - 6} ${y + 9} L${x} ${y} L${x + 6} ${y + 9}`, 2) },
+  doubt: (r, f) => label(r.x - f * 1.05, r.y + r.h - 2, '？', f * 1.05),
+  feeling: (rs, f) => rs.map((r) => pencil(`M${J(r.x)} ${J(r.y + r.h + 1)} L${J(r.x + r.w)} ${J(r.y + r.h + 1)}`, 2)).join('') + (() => { const r = rs[0], x = r.x + f * 0.4, y = r.y - f * 0.95; return pencil(`M${x} ${y + f * 0.75} C${x - f * 0.6} ${y + f * 0.3} ${x - f * 0.35} ${y - f * 0.1} ${x} ${y + f * 0.18} C${x + f * 0.35} ${y - f * 0.1} ${x + f * 0.6} ${y + f * 0.3} ${x} ${y + f * 0.75}`, 1.7) })(),
+  slash: (r, f) => pencil(`M${r.x + r.w + 4} ${r.y - 1} L${r.x + r.w - 2} ${r.y + r.h + 2}`, 2),
+  wrong: (r, f) => { const b = box(r, f); return pencil(`M${b.l} ${b.t + 3} L${b.r} ${b.b - 3} M${b.r} ${b.t + 3} L${b.l} ${b.b - 3}`, 1.8) },
 }
-// 種類ごとの例。[文, 目印を付ける語, 二つ目の語]（語は文の中で最初に出る所）
-const KINDS = [
-  ['connect', 'contrast', '逆接', '話の向きが変わる語（but・however／しかし・だが）。折り返す矢印で、向きが逆になることを示す', true, ['It was cheap, but slow.', 'but'], ['安い。しかし、遅い。', 'しかし']],
-  ['connect', 'forward', '順接・結果', '前を受けて先へ進む語（so・therefore／だから・そのため）。右向きの矢印', true, ['It rained, so we stayed.', 'so'], ['雨だ。だから、家にいた。', 'だから']],
-  ['connect', 'reason', '理由', '原因を示す語（because・since／なぜなら・〜から）。左向きの矢印で、前の結果の原因へ戻る', true, ['We stayed because it rained.', 'because'], ['家にいた。なぜなら、雨だった。', 'なぜなら']],
-  ['connect', 'summary', '言い換え・まとめ', '前をまとめ直す語（in short・that is／つまり・要するに）。「＝」の札つきの四角', true, ['In short, time is money.', 'In short'], ['つまり、時は金だ。', 'つまり']],
-  ['connect', 'addition', '付け足し・並列', '同じ向きで足す語（also・and／また・さらに）。「＋」の札と下線', true, ['It is cheap. Also, it is fast.', 'Also'], ['安い。また、速い。', 'また']],
-  ['span', 'example', '例', '主張を支える例のまとまり（for example 以下／たとえば以下）。かぎ形の括弧と「例」の札', true, ['Some fruits, such as apples, last long.', 'such as apples'], ['たとえば、りんごは長持ちする。', 'たとえば、りんご']],
-  ['span', 'reference', '指す言葉', '前を受ける語（it・this／それ・この）。二重下線と、前へ戻る矢印', true, ['I saw a cat. It was small.', 'It'], ['猫を見た。それは小さかった。', 'それ']],
-  ['span', 'emphasis', '主張・強調', '筆者がいちばん言いたい所。波線', true, ['What matters is effort.', 'effort'], ['大切なのは努力である。', '努力である']],
-  ['span', 'sideline', '設問の傍線', '設問が指す本文の所。実線と、設問の記号（ア・イ…）', true, ['The plan was bold.', 'was bold'], ['その計画は大胆だった。', '大胆だった']],
-  ['new', 'evidence', '答えの根拠', '答えを支える本文の所（共通ルール「答えの材料は本文の中だけに」など）。点線', false, ['Most guests came by train.', 'by train'], ['多くの客は電車で来た。', '電車で来た']],
-  ['new', 'corePair', '一文の中心（主語・述語）', '何が・どうするの組（「一文の中心を先につかむ」）。下線を弧でつなぎ「主」「述」の札', false, ['The old bridge finally fell.', 'bridge', 'fell'], ['古い橋がついに落ちた。', '橋が', '落ちた']],
-  ['new', 'modifier', 'かかり先', '説明の語句がかかる語（「説明の語句が、どの語にかかるかを決める」）。括弧から弧の矢印', false, ['the book that she bought', 'that she bought', 'book'], ['急いで駅に向かう人', '急いで', '向かう']],
-  ['new', 'symbol', '記号・特別な使い方の語', 'コロン・ダッシュ・かぎかっこの語（「記号から、そこで起きていることを読む」）。点線の丸', false, ['One goal: to win.', ':'], ['いわゆる「豊かさ」とは', '「豊かさ」']],
-  ['new', 'negation', '打ち消しの届く範囲', '打ち消しの語と、それが打ち消す範囲（「打ち消しと比べる言葉の届く範囲」）。「×」の札と範囲の括弧', false, ['Not all members agreed.', 'Not', 'all members'], ['全員が賛成したわけではない', 'ではない', '全員が賛成した']],
-  ['new', 'topic', '段落の中心文', '段落の最も伝えたいことを書いた文（「段落ごとの中心をつかむ」）。行の左の太い縦線', false, ['Sleep matters for students.', 'Sleep matters for students.'], ['道具は手の延長である。', '道具は手の延長である。']],
-  ['new', 'compare', '比べる二つ', '比べられている二つ（「比べる所では、筆者の軸足がある側をつかむ」）。「A」「B」の札', false, ['Cars are faster than buses.', 'Cars', 'buses'], ['西洋の庭と日本の庭', '西洋の庭', '日本の庭']],
-  ['new', 'others', '他人の意見・世間の見方', '筆者以外の考え（「筆者の考えと、ほかの人の意見を分ける」）。点線の吹き出し', false, ['Many believe games waste time.', 'Many believe games waste time'], ['確かに、便利になった。', '確かに、便利になった']],
-  ['new', 'feeling', '気持ちの証拠', '気持ちが表れている行動・せりふ・景色（「気持ちは行動・せりふ・景色から拾う」）。しずく形と下線', false, ['Ken stared at the floor.', 'stared at the floor'], ['彼は下を向いて黙った。', '下を向いて黙った']],
-]
-function sample(lang, sentence, words, draw) {
-  const box = document.createElement('span'); box.className = 'sample ' + lang
-  // 語は文の中の位置で並べ直して包む（二つ目の語が一つ目より前にあってもよい）
-  const spots = words.map((w, i) => ({ i, w, at: sentence.indexOf(w) })).sort((a, b) => a.at - b.at)
-  if (spots.some((s) => s.at < 0)) throw new Error('語が文にない：' + sentence)
-  const html = []; let pos = 0
-  for (const s of spots) { html.push(esc(sentence.slice(pos, s.at)), `<span data-w="${s.i}">${esc(s.w)}</span>`); pos = s.at + s.w.length }
-  html.push(esc(sentence.slice(pos))); box.innerHTML = html.join('')
+// ---- 今のアプリ（④文型・現代文の本文。ある目印だけ）----
+const NOW = {
+  forward: (r, f) => { const b = box(r, f); return thin(`M${b.l} ${b.t} L${b.r} ${b.m} L${b.l} ${b.b} Z`) },
+  reason: (r, f) => { const b = box(r, f); return thin(`M${b.r} ${b.t} L${b.l} ${b.m} L${b.r} ${b.b} Z`) },
+  contrast: (r, f) => { const b = box(r, f); return thin(`M${b.l} ${b.t} L${b.c} ${b.m} L${b.l} ${b.b} Z M${b.r} ${b.t} L${b.c} ${b.m} L${b.r} ${b.b} Z`) },
+  addition: (r, f) => { const b = box(r, f); return `<ellipse cx="${b.c}" cy="${b.m}" rx="${(b.r - b.l) / 2}" ry="${(b.b - b.t) / 2}" fill="none" stroke="#1e1b4b" stroke-width="1.6"/>` },
+  summary: (r, f) => { const b = box(r, f); return thin(`M${b.l} ${b.t} H${b.r} V${b.b} H${b.l} Z`) },
+  example: (rs, f) => { const a = rs[0], z = rs[rs.length - 1]; return thin(`M${a.x + 2} ${a.y - 4} Q${a.x - 5} ${a.y + a.h / 2} ${a.x + 2} ${a.y + a.h + 4}`, 2) + thin(`M${z.x + z.w - 2} ${z.y - 4} Q${z.x + z.w + 5} ${z.y + z.h / 2} ${z.x + z.w - 2} ${z.y + z.h + 4}`, 2) },
+  claim: (rs, f) => rs.map((r) => thin(wave(r.x, r.x + r.w, r.y + r.h + 1, 1.5), 1)).join(''),
+  reference: (rs, f) => rs.map((r) => thin(`M${r.x} ${r.y + r.h - 1} H${r.x + r.w} M${r.x} ${r.y + r.h + 2} H${r.x + r.w}`, 1)).join(''),
+}
+// ---- 前回の案A（小さな札・細い線）----
+const OLD = {
+  forward: (r) => { const y = r.y + r.h + 3; return thin(`M${r.x} ${y} L${r.x + r.w + 12} ${y} M${r.x + r.w + 7} ${y - 3.5} L${r.x + r.w + 12} ${y} L${r.x + r.w + 7} ${y + 3.5}`, 1.4) },
+  reason: (r) => { const y = r.y + r.h + 3; return thin(`M${r.x + r.w} ${y} L${r.x - 12} ${y} M${r.x - 7} ${y - 3.5} L${r.x - 12} ${y} L${r.x - 7} ${y + 3.5}`, 1.4) },
+  contrast: (r) => { const y = r.y - 1; return thin(`M${r.x + 2} ${y} C${r.x + 2} ${y - 12} ${r.x + r.w - 2} ${y - 12} ${r.x + r.w - 2} ${y} M${r.x - 2} ${y - 5} L${r.x + 2} ${y} L${r.x + 6} ${y - 5}`, 1.4) },
+  addition: (r) => { const cx = r.x + r.w + 6, cy = r.y; return thin(`M${r.x} ${r.y + r.h + 2} H${r.x + r.w}`, 1.4) + `<circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="#1e1b4b" stroke-width="1.4"/>` + thin(`M${cx - 3} ${cy} H${cx + 3} M${cx} ${cy - 3} V${cy + 3}`, 1.4) },
+  summary: (r) => thin(`M${r.x - 3} ${r.y} H${r.x + r.w + 3} V${r.y + r.h} H${r.x - 3} Z M${r.x - 3} ${r.y - 7} H${r.x + 7} M${r.x - 3} ${r.y - 3.5} H${r.x + 7}`, 1.4),
+  negation: (r) => label(r.x + r.w / 2 - 4, r.y - 2, '×', 11, 400),
+  keyword: (r) => `<ellipse cx="${r.x + r.w / 2}" cy="${r.y + r.h / 2}" rx="${r.w / 2 + 6}" ry="${r.h / 2 + 3}" fill="none" stroke="#1e1b4b" stroke-width="1.3" stroke-dasharray="3 2.5"/>`,
+  example: (rs) => { const a = rs[0], z = rs[rs.length - 1]; return thin(`M${a.x - 2} ${a.y + 6} V${a.y - 2} H${a.x + 6} M${z.x + z.w + 2} ${z.y + z.h - 6} V${z.y + z.h + 2} H${z.x + z.w - 6}`, 1.4) + label(a.x - 2, a.y - 4, '例', 10, 400) },
+  others: (rs) => rs.map((r) => `<rect x="${r.x - 3}" y="${r.y - 2}" width="${r.w + 6}" height="${r.h + 4}" fill="none" stroke="#1e1b4b" stroke-width="1.2" stroke-dasharray="3 2.5"/>`).join(''),
+  claim: (rs) => rs.map((r) => thin(wave(r.x, r.x + r.w, r.y + r.h + 2, 1.5), 1.2)).join(''),
+  evidence: (rs) => rs.map((r) => `<path d="M${r.x} ${r.y + r.h + 3} H${r.x + r.w}" stroke="#1e1b4b" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 4"/>`).join(''),
+  reference: (rs) => rs.map((r) => thin(`M${r.x} ${r.y + r.h + 1} H${r.x + r.w} M${r.x} ${r.y + r.h + 4.5} H${r.x + r.w}`, 1.2)).join(''),
+  arrow: (from, to) => { const sx = from.x + from.w / 2, ex = to.x + to.w / 2, y = Math.min(from.y, to.y) - 1; return thin(`M${sx} ${y} C${sx} ${y - 12} ${ex} ${y - 12} ${ex} ${y}`, 1.2) },
+  sv: (r, f, s) => thin(`M${r.x} ${r.y + r.h + 3} H${r.x + r.w}`, 1.2) + label(r.x + r.w / 2 - 4, r.y + r.h + 14, s === 'S' ? '主' : '述', 9, 400),
+  ab: (r, f, s) => `<rect x="${r.x - 1}" y="${r.y - 13}" width="11" height="11" rx="1.5" fill="none" stroke="#1e1b4b" stroke-width="1.2"/>` + label(r.x + 1.5, r.y - 4, s, 9.5, 400),
+  feeling: (rs) => { const r = rs[0], cx = r.x + r.w / 2, y = r.y - 4; return thin(`M${cx} ${y - 9} C${cx - 4} ${y - 3} ${cx - 4} ${y} ${cx} ${y} C${cx + 4} ${y} ${cx + 4} ${y - 3} ${cx} ${y - 9} Z`, 1.2) + rs.map((q) => thin(`M${q.x} ${q.y + q.h + 2} H${q.x + q.w}`, 1.2)).join('') },
+}
+const SPAN = new Set(['example', 'others', 'claim', 'evidence', 'reference', 'feeling'])
+
+// 本文は [kind|語] で印を付ける。kind:id で矢印の元と先（ref:1 → to:1）、sv:S のように文字を渡す。
+function render(target, text, lang, scheme, title, note) {
+  const sheet = document.createElement('div'); sheet.className = 'sheet'
+  sheet.innerHTML = `<h3>${title}</h3><p class="note">${note}</p>`
+  const el = document.createElement('div'); el.className = `text ${lang}`
+  // 内側の印から順に包む（例の括弧の中に矢印の先がある、など）
+  const wrap = (_, k, w) => { const [kind] = k.split(':'); const flat = SPAN.has(kind) || ['to', 'sv', 'ab', 'gap', 'doubt', 'slash'].includes(kind); return `<span class="m${flat ? ' flat' : ''}${['forward', 'reason', 'contrast', 'negation'].includes(kind) ? ' pt' : ''}" data-k="${k}">${w}</span>` }
+  let html = text
+  for (let prev = ''; prev !== html;) { prev = html; html = html.replace(/\[([\w:]+)\|([^\[\]]+)\]/g, wrap) }
+  el.innerHTML = html
+  sheet.append(el); target.append(sheet)
   requestAnimationFrame(() => {
-    const base = box.getBoundingClientRect()
-    const rects = words.map((_, i) => { const b = box.querySelector(`[data-w="${i}"]`).getBoundingClientRect(); return { x: b.left - base.left, y: b.top - base.top + 3, w: b.width, h: b.height - 6 } })
-    box.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 ${base.width} ${base.height}">${draw(rects[0], rects[1])}</svg>`)
+    const o = el.getBoundingClientRect(), f = parseFloat(getComputedStyle(el).fontSize)
+    const rects = (n) => [...n.getClientRects()].map((q) => ({ x: q.left - o.left, y: q.top - o.top + (lang === 'en' ? 3 : 2), w: q.width, h: q.height - (lang === 'en' ? 6 : 4) }))
+    let svg = ''
+    const ends = {}
+    for (const n of el.querySelectorAll('[data-k]')) {
+      const [kind, arg] = n.dataset.k.split(':'), rs = rects(n)
+      if (kind === 'to' || kind === 'from') { (ends[arg] ??= {})[kind] = rs[0]; continue }
+      const fn = scheme[kind]
+      if (kind === 'ref') { (ends[arg] ??= {}).from = rs[0]; if (scheme.reference) svg += scheme.reference(rs, f); continue }
+      if (kind === 'mod') { (ends[arg] ??= {}).from = rs[0]; if (scheme.arrow) svg += thin(`M${rs[0].x + 3} ${rs[0].y - 3} Q${rs[0].x - 3} ${rs[0].y + rs[0].h / 2} ${rs[0].x + 3} ${rs[0].y + rs[0].h + 3} M${rs.at(-1).x + rs.at(-1).w - 3} ${rs.at(-1).y - 3} Q${rs.at(-1).x + rs.at(-1).w + 3} ${rs.at(-1).y + rs.at(-1).h / 2} ${rs.at(-1).x + rs.at(-1).w - 3} ${rs.at(-1).y + rs.at(-1).h + 3}`, 1.8); continue }
+      if (!fn) continue
+      svg += SPAN.has(kind) ? fn(rs, f) : fn(rs[0], f, arg)
+    }
+    for (const e of Object.values(ends)) if (e.from && e.to && scheme.arrow) svg += scheme.arrow(e.from, e.to, f)
+    el.insertAdjacentHTML('beforeend', `<svg class="layer">${svg}</svg>`)
   })
-  return box
 }
-function esc(s) { return s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]) }
-for (const [group, id, name, text, now, en, ja] of KINDS) {
-  const card = document.createElement('div'); card.className = 'card'
-  card.innerHTML = `<h3>${name}<span class="tag${now ? ' now' : ''}">${now ? '今ある目印' : '新しい目印'}</span></h3><div class="id">${id}</div><p>${text}</p>`
-  const rowA = document.createElement('div'); rowA.className = 'alt'; rowA.innerHTML = '<b>案A</b>'
-  const sa = document.createElement('div'); sa.className = 'samples'; sa.append(sample('en', en[0], en.slice(1), D[id + 'A']), sample('ja', ja[0], ja.slice(1), D[id + 'A'])); rowA.append(sa)
-  const rowB = document.createElement('div'); rowB.className = 'alt'; rowB.innerHTML = '<b>案B</b>'
-  const sb = document.createElement('div'); sb.className = 'samples'; sb.append(sample('en', en[0], en.slice(1), D[id + 'B']), sample('ja', ja[0], ja.slice(1), D[id + 'B'])); rowB.append(sb)
-  card.append(rowA, rowB); document.getElementById(group).append(card)
+
+const EN = 'Some city leaders argue that [others|buses are no longer needed because almost every family has a car]. [contrast|However], [sv:S|buses] [sv:V|carry] many [to:1|older people] [mod:1|who cannot drive]. [example|For example, in our town, half of the riders are over seventy]. [ref:2|This] [summary|means] that the bus is [negation|not] just a vehicle. [addition|Also], it brings visitors to the small [keyword|shops]. [forward|So] [claim|the town should keep the bus], [reason|because] many riders have no other way to reach the hospital.'
+const JA = '確かに、[others|車があれば路線バスはいらないと考える人も多い]。[contrast|しかし]、[sv:S|バスは]、[mod:1|車を運転できない][to:1|お年寄り]の足で[sv:V|ある]。[example|たとえば、私の町では乗客の半分が七十歳を超えている]。[ref:2|その]多くは、もう免許を返した人だ。[summary|つまり]、バスは単なる乗り物では[negation|ない]。[addition|また]、町の小さな[keyword|商店]に客を運ぶ役目もある。[forward|だから]、[claim|町はバスを残すべきである]。[reason|なぜなら]、ほかに病院へ行く手段を持たない人がいるからだ。'
+const JA_FIX = JA.replace('[ref:2|その]多くは', '[ref:2|その]多くは').replace('乗客の半分', '[to:2|乗客]の半分')
+const ENF = EN.replace('half of the riders', 'half of the [to:2|riders]')
+const C = (id) => document.getElementById(id)
+render(C('cmp-en'), ENF, 'en', NOW, '今のアプリ（④文型）', 'つなぎの語は語を囲む細い図形（よく見える）。ただし今のアプリには、打ち消し・特別な語・他人の意見・主語と述語・かかり先・根拠の印がない（下の段では描かれていない）')
+render(C('cmp-en'), ENF, 'en', OLD, '前回の案A', '矢印・札・点線が字より小さく、どれが何の印かを読む流れの中で見分けられない')
+render(C('cmp-en'), ENF, 'en', NEW, '新しい案（鉛筆）', 'つなぎの語・働きの語は大きく囲む形、範囲は括弧、文は線3種、文法は大きな文字')
+render(C('cmp-ja'), JA_FIX, 'ja', NOW, '今のアプリ（現代文の本文）', '英語と同じ形。足りない印は英語と同じ')
+render(C('cmp-ja'), JA_FIX, 'ja', OLD, '前回の案A', '日本語の字の中では、小さな札と矢印がさらに見えない')
+render(C('cmp-ja'), JA_FIX, 'ja', NEW, '新しい案（鉛筆）', '英語と同じ形で書き込む。受験生が手で書くのと同じ大きさ')
+render(C('extra'), '[feeling|Ken stared at the floor and said nothing]. Then his friend smiled, and [feeling|Ken finally looked up].<br>[doubt|The] town [evidence|kept two bus routes] after the vote.', 'en', NEW, '物語・根拠・読み直し', '♡＝気持ちの証拠（線＋余白の♡）、実線＝答えの根拠、？＝話が合わず読み直す所（行の外）')
+render(C('extra'), '[ab:A|西洋の庭]は形を整えて見せる。[contrast|一方]、[ab:B|日本の庭]は自然のままを生かす。<br>雨が強くなった。[gap|当]日は家にいることにした。', 'ja', NEW, '比べる二つ・書かれていない間', 'A・B＝比べる二つ（字と同じ大きさで書く）、∧＝文と文の間に補う考えがある所')
+render(C('extra'), 'ア　町は古い路線を[slash|残しつつ]、[wrong|新しい]路線を二本つくった。<br>イ　バスは高齢者だけ[slash|でなく]、商店の役にも立つ。', 'ja', NEW, '選択肢への書き込み', '／＝選択肢を区切る、×＝本文とずれた所（選択肢の上に書く）')
+
+// ---- 全種類 ----
+const LEGEND = [
+  ['family', '語を囲む形', 'つなぎの語・働きの語（1語〜数語）。形で種類を分ける'],
+  ['forward', '▭▷ 順接・結果（右がとがる＝先へ）', 'so・therefore／だから・そのため', '1画（3辺を続けて）', 'en', 'It rained, [forward|so] we stayed.'],
+  ['reason', '◁▭ 理由（左がとがる＝前へ戻る）', 'because・since／なぜなら・〜から', '1画', 'ja', '家にいた。[reason|なぜなら]、雨だった。'],
+  ['contrast', '＞▭＜ 逆接・対比（両端がへこむ＝ぶつかる）', 'but・however・on the other hand／しかし・一方', '2画', 'ja', '安い。[contrast|しかし]、遅い。'],
+  ['addition', '○ 付け足し・並列', 'also・and・moreover／また・さらに', '1画', 'en', 'It is cheap. [addition|Also], it is fast.'],
+  ['summary', '□ 言い換え・まとめ', 'in short・that is・this means／つまり・要するに', '1画', 'ja', '[summary|つまり]、時は金だ。'],
+  ['negation', '＜▭＞ 打ち消し・全部の語（両端が外へとがる）', 'not・never・all・always／ない・必ず・すべて（届く範囲を確かめる語）', '1画', 'en', '[negation|Not] all members agreed.'],
+  ['keyword', '◎ キーワード・筆者だけの言葉', 'くり返し出る語、かぎかっこの語、意味の分からない語', '2画', 'ja', 'いわゆる[keyword|「豊かさ」]とは'],
+  ['family', '範囲の括弧', 'まとまりの始まりと終わり。④文型の（ ）節・〈 〉句はそのまま使う'],
+  ['example', '［ ］ 例', 'for example 以下／たとえば以下の具体例', '2画', 'ja', '[example|たとえば、りんご]は長持ちする。'],
+  ['others', '〔 〕 他人の意見・世間の見方', 'some people say／〜と言われる・確かに〜', '2画', 'en', 'Some say [others|games waste time].'],
+  ['family', '線の種類（3つだけ）', '文・語句の大事さ。字の下のすき間に引く'],
+  ['claim', '〰 波線 筆者の主張・中心文', '段落と文章で最も言いたい文', '1画', 'ja', '[claim|大切なのは努力である]。'],
+  ['evidence', '― 実線 答えの根拠', '設問に答える材料。設問の語にも同じ線', '1画', 'en', 'Most guests came [evidence|by train].'],
+  ['reference', '＝ 二重線 指す言葉', 'it・this／それ・この（矢印で中身へ）', '2画', 'ja', '[to:9|猫]を見た。[ref:9|それ]は小さかった。'],
+  ['family', '結ぶ線と大きな文字', '二つの所を結ぶ、文法の働き、余白の印'],
+  ['arrow', '→ 矢印', '指す言葉→中身、説明の語句→かかる語、きっかけ→気持ちの変化', '2画', 'en', 'the [to:8|book] [mod:8|that she bought]'],
+  ['sv', 'S・V 主語と述語', '文の中心。字と同じ大きさで下に書く（日本語も S・V）', '各1〜2画', 'en', 'The old [sv:S|bridge] finally [sv:V|fell].'],
+  ['ab', 'A・B 比べる二つ', '比べられている二つの上に書く', '各2画', 'en', '[ab:A|Cars] are faster than [ab:B|buses].'],
+  ['gap', '∧ 間を補う', '書かれていないつながりがある文と文の間（校正記号と同じ形）', '1画', 'ja', '雨だ。[gap|家]にいた。'],
+  ['doubt', '？ 読み直す所', '話が合わなくなった文の行の外', '2画', 'en', '[doubt|Few] people came, so it ended.'],
+  ['feeling', '♡ 気持ちの証拠', '行動・せりふ・景色の線＋余白に♡', '2画', 'ja', '彼は[feeling|下を向いて黙った]。'],
+  ['family', '選択肢への書き込み', '本文ではなく選択肢に書く'],
+  ['slash', '／ 区切り', '長い選択肢を主語・対象・中身・強さに区切る', '1画', 'ja', '古い路線を[slash|残しつつ]、作った。'],
+  ['wrong', '× ずれた所', '本文と合わない部分（型の名前を横に書いてもよい）', '2画', 'ja', '路線を[wrong|三本]作った。'],
+]
+for (const [k, name, what, strokes, lang, sample] of LEGEND) {
+  if (k === 'family') { const d = document.createElement('div'); d.className = 'family'; d.innerHTML = `${name}<span>${what}</span>`; C('legend').append(d); continue }
+  const item = document.createElement('div'); item.className = 'item'; item.dataset.kind = k
+  item.innerHTML = `<div class="name">${name}</div><div class="what">${what}</div><div class="strokes">書く手間：${strokes}</div>`
+  C('legend').append(item)
+  render(item, sample, lang, NEW, '', '')
+  item.querySelector('.sheet').style.cssText = 'border:0;padding:0;background:none'
+  item.querySelector('.sheet h3').remove(); item.querySelector('.sheet .note').remove()
 }
-window.MARK_KINDS = KINDS.map((k) => k[1])
+window.NEW_KINDS = LEGEND.filter((row) => row[0] !== 'family').map((row) => row[0])
 </script>
 </body>
 </html>
