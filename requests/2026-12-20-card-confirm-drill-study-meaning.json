@@ -7,7 +7,7 @@
   "sessions": [
     "48df792f-03c4-4b98-b555-7cda1d5eb331"
   ],
-  "status": "open",
+  "status": "done",
   "decisions": [
     "今はテストの代表の意味（最初の1つ・構文の例文は和訳）を出している。暗記カードの「意味」の欄と同じ、全部の意味を「・」でつないだもの（英単語は word.meanings、熟語・構文は item.meanings、なければ item.meaning）にする。並べる画面の黒塗りと最後の画面の両方。"
   ],
@@ -33,7 +33,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更の全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "808721e1 で全教材監査を通して main に push し、公開の処理が通った"
     }
   ]
 }
