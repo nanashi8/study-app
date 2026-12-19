@@ -145,13 +145,13 @@ export function renderDoc() {
   p(check.englishSheet.filter((row) => row.status === 'not-in-app').map((row) => `${row.row} ${row.summary}`).join('／'))
   p()
 
-  p('## 目印の刷新案')
+  p('## 目印の案')
   p()
   p(`${system.marks.about}。全${system.marks.kinds.length}種類。`)
   p()
-  p('| 目印 | 今の形 | 案A（おすすめ） | 案B |')
+  p('| 目印 | 今のアプリの形 | 新しい案 | 書く手間 |')
   p('| --- | --- | --- | --- |')
-  for (const kind of system.marks.kinds) p(`| ${kind.name} | ${kind.now || '（新しい）'} | ${kind.a} | ${kind.b} |`)
+  for (const kind of system.marks.kinds) p(`| ${kind.name} | ${kind.now || '（なし）'} | ${kind.shape} | ${kind.strokes} |`)
   p()
 
   p('## 出どころの一覧')

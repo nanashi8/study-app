@@ -104,12 +104,12 @@ test('新しく書いた文は、今のルールの文とも表の文とも10文
   assert.deepEqual(hits, [])
 })
 
-test('目印の案は18種類すべてに案A・案Bの図形がある', () => {
-  assert.equal(system.marks.kinds.length, 18)
+test('目印の案は20種類で、試作のページに全種類の図形と見本がある', () => {
+  assert.equal(system.marks.kinds.length, 20)
   for (const kind of system.marks.kinds) {
-    assert.ok(marksPage.includes(`'${kind.id}', '`), `${kind.id} の例がない`)
-    assert.ok(marksPage.includes(`  ${kind.id}A: (`) && marksPage.includes(`  ${kind.id}B: (`), `${kind.id} の図形がない`)
-    assert.ok(kind.a && kind.b, kind.id)
+    assert.ok(marksPage.includes(`  ${kind.id}: (`), `${kind.id} の図形がない`)
+    assert.ok(marksPage.includes(`['${kind.id}', '`), `${kind.id} の見本がない`)
+    assert.ok(kind.shape && kind.strokes, kind.id)
   }
 })
 
