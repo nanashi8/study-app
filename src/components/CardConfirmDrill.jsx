@@ -1,24 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { currentContentSettings } from '../store/useStore.js'
-import { quizMeaning } from '../data/compact.js'
 import { spellingTiles } from '../lib/spellingPuzzle.js'
-import { confirmDrillPuzzle, confirmRoundShowsModel } from '../lib/confirmDrill.js'
+import { confirmDrillMeaning, confirmDrillPuzzle, confirmRoundComplete, confirmRoundShowsModel } from '../lib/confirmDrill.js'
 import { normalizeConfirmRounds } from '../lib/confirmRounds.js'
 import { MeaningText } from './MeaningText.jsx'
 import { Lightbulb } from './Icons.jsx'
 import { Button, cx } from './ui.jsx'
 
-// 1回並べ終えてから次の回へ移るまでの間。並べ終えた枠を目で確かめられるようにする。
+// その回を終えて（並べ終え、意味を見て）から次の回へ移るまでの間。並べた枠と意味を目で確かめられるようにする。
 const ROUND_PAUSE_MS = 600
 
 const headingOf = (item, engine) => (engine === 'phrase' ? item.phrase : item.word)
 
-// 構文の例文は和訳、ほかは意味（スペルのテストと同じ）。
-const meaningOf = (item, engine) => (
-  engine === 'phrase' && item.category === 'grammar-example'
-    ? item.example?.ja ?? item.meaning
-    : quizMeaning(item)
-)
 
 /** 暗記カードの「まだ」「覚えた」と並べる「確認」のボタン。 */
 export function ConfirmDrillButton({ onClick, className = '', ...props }) {
@@ -78,9 +71,29 @@ function DrillSlots({ puzzle, placed }) {
   )
 }
 
+// 意味の黒塗り。押すと見える。
+function MeaningBlackout({ meaning, shown, onShow }) {
+  return (
+    <button
+      type="button"
+      onClick={onShow}
+      aria-pressed={shown}
+      aria-label={shown ? '意味' : '黒塗りの意味。押すと見える'}
+      data-card-confirm-meaning={shown ? 'shown' : 'hidden'}
+      className={cx(
+        'w-full rounded-xl px-3 py-3 text-lg font-extrabold leading-relaxed',
+        shown ? 'bg-amber-50 text-ink' : 'bg-ink text-transparent select-none',
+      )}
+    >
+      <MeaningText>{meaning}</MeaningText>
+    </button>
+  )
+}
+
 /**
- * 「確認」の練習。スペルを決めた回数だけ並べ（1回目だけ見本あり）、黒塗りの意味を押して思い出せたか確かめ、
- * 「確認」ボタンで終える。onComplete で画面が「まだ」と記録し、onCancel では何も記録せずカードへ戻る。
+ * 「確認」の練習。スペルを決めた回数だけ並べる（1回目だけ見本あり）。並べる画面には意味の黒塗りを一緒に出し、
+ * 回ごとに黒塗りへ戻す。並べ終えて黒塗りを押して意味を確かめたら次の回へ。最後の回のあとは語と意味を見せて
+ * 「まだ」「覚えた」を選ぶ。onComplete(覚えたなら true) で画面が記録し、onCancel では何も記録せずカードへ戻る。
  */
 export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
   // 練習の途中で下部の枠の回数を変えても、始めたときの回数で数える。
@@ -106,17 +119,22 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
   if (!puzzle) return null
   const heading = headingOf(item, engine)
   const roundDone = placed >= puzzle.answer.length
+  const meaning = confirmDrillMeaning(item, engine)
 
-  const finishRound = () => {
+  // 並べ終えたかと意味を見たかの両方がそろったら、間を置いて次の回（最後なら「まだ」「覚えた」）へ。
+  const finishRoundIf = (state) => {
+    if (!confirmRoundComplete(state)) return
+    clearTimeout(timer.current)
     timer.current = setTimeout(() => {
       if (round + 1 >= rounds) {
-        setStep('meaning')
+        setStep('choose')
         return
       }
       setRound(round + 1)
       setPlaced(0)
       setUsed(new Set())
       setShake(null)
+      setMeaningShown(false)
     }, ROUND_PAUSE_MS)
   }
 
@@ -124,7 +142,13 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
     const next = placed + 1
     setPlaced(next)
     setUsed((current) => new Set(current).add(tile.id))
-    if (next >= puzzle.answer.length) finishRound()
+    finishRoundIf({ spelled: next >= puzzle.answer.length, meaningShown })
+  }
+
+  const showMeaning = () => {
+    if (meaningShown) return
+    setMeaningShown(true)
+    finishRoundIf({ spelled: roundDone, meaningShown: true })
   }
 
   const press = (tile) => {
@@ -174,6 +198,12 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
             <div className="mt-4 w-full">
               <DrillSlots puzzle={puzzle} placed={placed} />
             </div>
+            <p className="mt-4 text-xs font-extrabold text-ink/55">
+              {roundDone && !meaningShown ? '意味を思い出してから、黒塗りを押して確かめよう' : '意味を思い出しながら並べよう'}
+            </p>
+            <div className="mt-1 w-full">
+              <MeaningBlackout meaning={meaning} shown={meaningShown} onShow={showMeaning} />
+            </div>
           </div>
           <div className="mx-auto mt-4 w-full max-w-xl">
             <div className="flex flex-wrap justify-center gap-2" data-card-confirm-tiles>
@@ -215,32 +245,15 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
         </>
       ) : (
         <div className="mx-auto mt-2 flex w-full max-w-xl flex-col items-center rounded-[2rem] bg-white p-5 text-center shadow-card">
-          <p lang="en" className="font-display text-2xl font-extrabold leading-snug text-ink">{heading}</p>
-          <p className="mt-3 text-sm font-extrabold text-ink/55">意味を思い出してから、黒塗りを押して確かめよう</p>
-          <button
-            type="button"
-            onClick={() => setMeaningShown(true)}
-            aria-pressed={meaningShown}
-            aria-label={meaningShown ? '意味' : '黒塗りの意味。押すと見える'}
-            data-card-confirm-meaning={meaningShown ? 'shown' : 'hidden'}
-            className={cx(
-              'mt-3 w-full rounded-xl px-3 py-3 text-lg font-extrabold leading-relaxed',
-              meaningShown ? 'bg-amber-50 text-ink' : 'bg-ink text-transparent select-none',
-            )}
-          >
-            <MeaningText>{meaningOf(item, engine)}</MeaningText>
-          </button>
-          <Button
-            full
-            size="lg"
-            variant="hint"
-            className="mt-4"
-            disabled={!meaningShown}
-            onClick={onComplete}
-            data-card-confirm-done
-          >
-            確認
-          </Button>
+          <p className="text-xs font-extrabold text-ink/55">{rounds}回の書き取りが終わりました</p>
+          <p lang="en" className="mt-2 font-display text-2xl font-extrabold leading-snug text-ink">{heading}</p>
+          <div className="mt-3 w-full rounded-xl bg-amber-50 px-3 py-3 text-lg font-extrabold leading-relaxed text-ink" data-card-confirm-final-meaning>
+            <MeaningText>{meaning}</MeaningText>
+          </div>
+          <div className="mt-4 grid w-full grid-cols-2 gap-2" data-card-confirm-choice>
+            <Button variant="danger" size="lg" onClick={() => onComplete(false)} data-card-confirm-answer="forgot">まだ🤔</Button>
+            <Button variant="success" size="lg" onClick={() => onComplete(true)} data-card-confirm-answer="remembered">覚えた👍</Button>
+          </div>
         </div>
       )}
     </div>

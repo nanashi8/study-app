@@ -1,12 +1,13 @@
 // 英単語・熟語の暗記の「確認」（書き取りの練習）を確かめる。依頼 requests/2026-12-19-card-confirm-drill.json の
-// design-confirmed・confirm-button-screens・drill-all-items・dock-count。
+// design-confirmed・confirm-button-screens・drill-all-items・dock-count と、
+// requests/2026-12-19-card-confirm-drill-meaning-each-round.json の design-confirmed・drill-all-items。
 // 画面で押して確かめることは tests/card-confirm-drill-screen.test.mjs。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { ALL_WORDS } from '../src/data/vocab.js'
 import { PHRASES } from '../src/data/phrases.js'
-import { confirmDrillPuzzle, confirmRoundShowsModel } from '../src/lib/confirmDrill.js'
+import { confirmDrillMeaning, confirmDrillPuzzle, confirmRoundComplete, confirmRoundShowsModel } from '../src/lib/confirmDrill.js'
 import {
   CONFIRM_DRILL_SCREENS,
   CONFIRM_ROUNDS,
@@ -28,6 +29,30 @@ test('利用者に確かめた4点（対象・記録・見本・回数）が依�
   for (const decided of ['英単語・熟語の暗記だけ', '「まだ」で記録して輪から抜ける', '1回目だけ見本あり', '1〜5回・既定3回']) {
     assert.ok(answer.includes(decided), `回答に「${decided}」がない`)
   }
+})
+
+test('2つ目の依頼で利用者に確かめた2点（黒塗りは回ごと・最後は語と意味を見せて選ぶ）が依頼台帳にある', () => {
+  const ledger = JSON.parse(read('requests/2026-12-19-card-confirm-drill-meaning-each-round.json'))
+  const answer = ledger.asked.find((text) => text.startsWith('（確認への回答）'))
+  assert.ok(answer, '確認への回答が台帳にない')
+  for (const decided of ['回ごとに黒塗りに戻す', '語と意味（開いた状態）を見せて選ぶ', '「覚えた」はカードの「覚えた」と同じに記録する']) {
+    assert.ok(answer.includes(decided), `回答に「${decided}」がない`)
+  }
+})
+
+test('回を終えて次へ進むのは、スペルを並べ終え、黒塗りを押して意味を見たときだけ', () => {
+  assert.equal(confirmRoundComplete({ spelled: true, meaningShown: true }), true)
+  assert.equal(confirmRoundComplete({ spelled: true, meaningShown: false }), false)
+  assert.equal(confirmRoundComplete({ spelled: false, meaningShown: true }), false)
+  assert.equal(confirmRoundComplete({ spelled: false, meaningShown: false }), false)
+})
+
+test('黒塗りにする意味を、英単語の全見出し語と熟語・構文の全件で作れる（空でない）', () => {
+  for (const word of ALL_WORDS) assert.ok(String(confirmDrillMeaning(word, 'word') ?? '').trim(), `${word.word}：意味が空`)
+  for (const phrase of PHRASES) assert.ok(String(confirmDrillMeaning(phrase, 'phrase') ?? '').trim(), `${phrase.id}：意味が空`)
+  // 構文の例文は和訳を黒塗りにする。
+  const example = PHRASES.find((phrase) => phrase.category === 'grammar-example' && phrase.example?.ja)
+  if (example) assert.equal(confirmDrillMeaning(example, 'phrase'), example.example.ja)
 })
 
 test('確認の書き取りの問題を、英単語の全見出し語で作れる（英字の全部が枠、つなぐと見出しになる）', () => {
@@ -63,7 +88,7 @@ test('見本は1回目だけ', () => {
   for (let round = 1; round < 5; round += 1) assert.equal(confirmRoundShowsModel(round), false)
 })
 
-test('英単語の暗記と熟語・構文の暗記で、答える前と選び直しの両方に「確認」を置き、終えると「まだ」と記録する', () => {
+test('英単語の暗記と熟語・構文の暗記で、答える前と選び直しの両方に「確認」を置き、終えると選んだ「まだ」「覚えた」を記録する', () => {
   assert.deepEqual(CONFIRM_DRILL_SCREENS, { vocabStudy: 'word', phraseStudy: 'phrase' })
   for (const [screen, engine] of Object.entries(CONFIRM_DRILL_SCREENS)) {
     const file = screen === 'vocabStudy' ? 'src/screens/VocabStudy.jsx' : 'src/screens/PhraseStudy.jsx'
@@ -74,17 +99,22 @@ test('英単語の暗記と熟語・構文の暗記で、答える前と選び�
     assert.equal((source.match(/<ConfirmDrillButton onClick=\{\(\) => setConfirming\(i\)\} \/>/g) ?? []).length, 2, `${file}：確認のボタンが2か所にない`)
     assert.match(source, /middle=\{confirmable \? <ConfirmDrillButton/, `${file}：選び直しに確認がない`)
     assert.match(source, /\{confirmable && <ConfirmDrillButton/, `${file}：答える前に確認がない`)
-    // 終えたら「まだ」と同じ answer(false)、やめたら何も記録しない。
-    assert.match(source, /onComplete=\{\(\) => \{\n\s*setConfirming\(null\)\n\s*answer\(false\)\n\s*\}\}\n\s*onCancel=\{\(\) => setConfirming\(null\)\}/, `${file}：終えたときの記録`)
+    // 終えたら選んだ「まだ」「覚えた」をカードと同じ answer で記録し、やめたら何も記録しない。
+    assert.match(source, /onComplete=\{\(remembered\) => \{\n\s*setConfirming\(null\)\n\s*answer\(remembered\)\n\s*\}\}\n\s*onCancel=\{\(\) => setConfirming\(null\)\}/, `${file}：終えたときの記録`)
     assert.match(source, new RegExp(`<CardConfirmDrill\\n\\s*key=\\{\`\\$\\{i\\}:\\$\\{${item}\\.id\\}\`\\}\\n\\s*item=\\{${item}\\}\\n\\s*engine="${engine}"`), `${file}：書き取りの部品`)
   }
   const controls = read('src/components/CardStudyControls.jsx')
   assert.match(controls, /className=\{cx\('grid gap-2', middle \? 'grid-cols-3' : 'grid-cols-2'\)\} data-card-answer-reselect/)
-  // 書き取りの部品：回数は始めたときの教材の設定、見本は1回目だけ、意味は黒塗りを押すまで「確認」を押せない。
+  // 書き取りの部品：回数は始めたときの教材の設定、見本は1回目だけ、並べる画面に意味の黒塗り（回ごとに黒塗りへ戻す）、
+  // 最後は「まだ」「覚えた」。
   const drill = read('src/components/CardConfirmDrill.jsx')
   assert.match(drill, /useState\(\(\) => normalizeConfirmRounds\(currentContentSettings\(\)\.confirmRounds\)\)/)
   assert.match(drill, /confirmRoundShowsModel\(round\) \?/)
-  assert.match(drill, /disabled=\{!meaningShown\}\n\s*onClick=\{onComplete\}\n\s*data-card-confirm-done/)
+  assert.match(drill, /<MeaningBlackout meaning=\{meaning\} shown=\{meaningShown\} onShow=\{showMeaning\} \/>/)
+  assert.match(drill, /setMeaningShown\(false\)/)
+  assert.match(drill, /onClick=\{\(\) => onComplete\(false\)\} data-card-confirm-answer="forgot">まだ🤔/)
+  assert.match(drill, /onClick=\{\(\) => onComplete\(true\)\} data-card-confirm-answer="remembered">覚えた👍/)
+  assert.doesNotMatch(drill, /data-card-confirm-done/)
   assert.match(drill, /確認✍️/)
 })
 
