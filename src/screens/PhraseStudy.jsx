@@ -225,15 +225,15 @@ export function PhraseStudyScreen() {
   const turnRing = (direction) => moveToCard(ringIndexAfter(i, deck.length, recordedAnswers, direction))
 
   if (confirming === i && confirmable) {
-    // 「確認」の書き取り。スペルを決めた回数だけ並べ、黒塗りの意味を確かめて「確認」で終えると「まだ」と記録する。
+    // 「確認」の書き取り。スペルを決めた回数だけ並べ、回ごとに黒塗りの意味を確かめ、最後に選んだ「まだ」「覚えた」を記録する。
     return (
       <CardConfirmDrill
         key={`${i}:${item.id}`}
         item={item}
         engine="phrase"
-        onComplete={() => {
+        onComplete={(remembered) => {
           setConfirming(null)
-          answer(false)
+          answer(remembered)
         }}
         onCancel={() => setConfirming(null)}
       />

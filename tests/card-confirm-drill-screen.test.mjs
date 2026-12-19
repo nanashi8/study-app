@@ -1,7 +1,9 @@
-// 英単語・熟語の暗記の「確認」（書き取りの練習）を画面で押して確かめる（依頼 requests/2026-12-19-card-confirm-drill.json の drill-flow-screen）。
+// 英単語・熟語の暗記の「確認」（書き取りの練習）を画面で押して確かめる（依頼 requests/2026-12-19-card-confirm-drill.json の drill-flow-screen と、
+// requests/2026-12-19-card-confirm-drill-meaning-each-round.json の meaning-on-spell-screen・final-choice-screen）。
 // 問題を全件で作れること・ボタンの置き場所・回数の決まりは tests/card-confirm-drill.test.mjs が確かめる。
-// ここでは画面でしか分からないこと（決めた回数だけ並べる・1回目だけ見本・違う文字は置けない・黒塗りを押すまで確認できない・
-// 「まだ」と記録して輪から抜ける・選び直しにも確認がある・下部の枠で回数を変える・375px で横にはみ出さない）を、
+// ここでは画面でしか分からないこと（決めた回数だけ並べる・1回目だけ見本・違う文字は置けない・並べる画面に意味の黒塗りがあり回ごとに
+// 黒塗りへ戻る・並べ終えて黒塗りを押すまで次の回へ進まない・最後に語と意味を見せて「まだ」「覚えた」を選び、その記録になる・
+// 選び直しにも確認がある・下部の枠で回数を変える・375px で横にはみ出さない）を、
 // 崩れやすい代表（いちばん長い英単語・当てはめの記号つきの熟語）で開く。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
@@ -90,11 +92,20 @@ async function chooseRounds(rounds) {
   assert.equal(await page.locator(`[data-confirm-rounds="${rounds}"]`).getAttribute('aria-pressed'), 'true')
 }
 
-// 1回分を並べる。最初の1文字は違う文字を押して、置けないことを確かめる。
+// 1回分。黒塗りの意味が並べる画面にあり、黒塗りで始まることを見る。最初の1文字は違う文字を押して置けないことを確かめる。
+// 半分の回は先に黒塗りを押してから並べ、残りの回は並べ終えてから黒塗りを押す（どちらの順でも、両方そろうまで進まない）。
 async function spellRound(answer, round, rounds, { model }) {
   await page.waitForSelector(`[data-card-confirm-round="${round}"]`)
   assert.match(await page.locator('[data-card-confirm-round]').innerText(), new RegExp(`${round}回目／${rounds}回`))
   assert.equal(await page.locator('[data-card-confirm-model]').count(), model ? 1 : 0, `${round}回目の見本`)
+  assert.equal(await page.locator('[data-card-confirm-meaning]').getAttribute('data-card-confirm-meaning'), 'hidden', `${round}回目が黒塗りで始まらない`)
+  const meaningFirst = round % 2 === 0
+  if (meaningFirst) {
+    await page.locator('[data-card-confirm-meaning]').click()
+    assert.equal(await page.locator('[data-card-confirm-meaning]').getAttribute('data-card-confirm-meaning'), 'shown')
+    await page.waitForTimeout(800)
+    assert.equal(await page.locator(`[data-card-confirm-round="${round}"]`).count(), 1, `${round}回目：並べる前に次へ進んだ`)
+  }
   const wrong = await page.locator('[data-confirm-tile]').evaluateAll((tiles, first) => tiles.findIndex((tile) => tile.dataset.confirmTile !== first), answer[0])
   if (wrong >= 0) {
     await page.locator('[data-confirm-tile]').nth(wrong).click()
@@ -104,25 +115,31 @@ async function spellRound(answer, round, rounds, { model }) {
     await page.locator(`[data-confirm-tile="${char}"]:not([data-confirm-tile-used]):not([disabled])`).first().click()
   }
   assert.equal(await page.locator('[data-confirm-slot="filled"]').count(), answer.length)
+  if (!meaningFirst) {
+    await page.waitForTimeout(800)
+    assert.equal(await page.locator(`[data-card-confirm-round="${round}"]`).count(), 1, `${round}回目：黒塗りを押す前に次へ進んだ`)
+    assert.equal(await page.locator('[data-card-confirm-step="spell"]').count(), 1)
+    await page.locator('[data-card-confirm-meaning]').click()
+  }
 }
 
-async function runDrill(answer, rounds, label) {
+// 書き取りを最後まで進め、最後の画面で語と意味を見て choice（'forgot'＝まだ／'remembered'＝覚えた）を押す。
+async function runDrill(answer, rounds, label, choice) {
   await page.locator('[data-card-confirm-open]').click()
   await page.waitForSelector('[data-card-confirm-drill]')
   await assertNoOverflow('[data-card-confirm-drill]', `${label}の書き取り`)
   for (let round = 1; round <= rounds; round += 1) {
     await spellRound(answer, round, rounds, { model: round === 1 })
   }
-  await page.waitForSelector('[data-card-confirm-step="meaning"]')
-  assert.equal(await page.locator('[data-card-confirm-meaning]').getAttribute('data-card-confirm-meaning'), 'hidden')
-  assert.equal(await page.locator('[data-card-confirm-done]').isDisabled(), true, '黒塗りを押す前に確認できる')
-  await page.locator('[data-card-confirm-meaning]').click()
-  assert.equal(await page.locator('[data-card-confirm-meaning]').getAttribute('data-card-confirm-meaning'), 'shown')
-  await page.locator('[data-card-confirm-done]').click()
+  await page.waitForSelector('[data-card-confirm-step="choose"]')
+  await assertNoOverflow('[data-card-confirm-drill]', `${label}の最後の画面`)
+  assert.deepEqual(await page.locator('[data-card-confirm-choice] button').allInnerTexts(), ['まだ🤔', '覚えた👍'])
+  assert.equal(await page.locator('[data-card-confirm-final-meaning]').innerText().then((text) => text.trim().length > 0), true, '最後の画面に意味がない')
+  await page.locator(`[data-card-confirm-answer="${choice}"]`).click()
   await page.waitForSelector('[data-card-swipe-region]')
 }
 
-test('英単語の暗記：下部で選んだ回数だけ並べ、黒塗りの意味を見て確認すると「まだ」と記録してカードが抜ける', async () => {
+test('英単語の暗記：下部で選んだ回数だけ、黒塗りの意味と一緒に並べ、最後に「まだ」を選ぶと「まだ」と記録してカードが抜ける', async () => {
   await openStudy('vocabStudy', { source: { type: 'deck', ids: [LONG_WORD.id, SHORT_WORD.id], preserveOrder: true }, title: '確認の代表' })
   assert.equal(await page.locator('[data-card-swipe-region]').getAttribute('data-card-swipe-item'), LONG_WORD.id)
   // 答える前のボタンは まだ・確認・覚えた の3つ。
@@ -135,7 +152,7 @@ test('英単語の暗記：下部で選んだ回数だけ並べ、黒塗りの�
   await page.waitForSelector('[data-card-swipe-region]')
   assert.equal(await store((id) => Boolean(window.__confirmTest.store.getState().srs[id]), LONG_WORD.id), false)
 
-  await runDrill(spellingPuzzleForWord(LONG_WORD).answer, 2, LONG_WORD.word)
+  await runDrill(spellingPuzzleForWord(LONG_WORD).answer, 2, LONG_WORD.word, 'forgot')
   // 「まだ」と記録し、次のカードへ進んで、残りは1枚。
   assert.equal(await page.locator('[data-card-swipe-region]').getAttribute('data-card-swipe-item'), SHORT_WORD.id)
   assert.equal(await page.locator('[data-card-swipe-region]').getAttribute('data-card-swipe-remaining'), '1')
@@ -147,9 +164,13 @@ test('英単語の暗記：下部で選んだ回数だけ並べ、黒塗りの�
   await page.locator('[data-last-answered-return]').click()
   await page.waitForSelector('[data-card-answer-reselect]')
   assert.deepEqual(await page.locator('[data-card-answer-reselect] button').allInnerTexts(), ['まだ🤔', '確認✍️', '覚えた👍'])
+  // 選び直しの確認で「覚えた」を選ぶと、「まだ」の記録を「覚えた」に置き換える。
+  await runDrill(spellingPuzzleForWord(LONG_WORD).answer, 2, LONG_WORD.word, 'remembered')
+  const revised = await store((id) => window.__confirmTest.store.getState().srs[id], LONG_WORD.id)
+  assert.equal(revised.memory?.lastJudgment, 'remembered', '選び直しの「覚えた」が記録にない')
 })
 
-test('熟語の暗記：記号は枠にせず見せ、既定の3回で並べて「まだ」と記録する。回数は教材の設定に残る', async () => {
+test('熟語の暗記：記号は枠にせず見せ、既定の3回で並べて、最後に「覚えた」を選ぶとカードの「覚えた」と同じに記録する。回数は教材の設定に残る', async () => {
   await openStudy('phraseStudy', { source: { type: 'phraseList', ids: [TEMPLATE.id, OTHER_PHRASE.id], preserveOrder: true }, title: '確認の代表' })
   assert.equal(await page.locator('[data-card-swipe-region]').getAttribute('data-card-swipe-item'), TEMPLATE.id)
   await page.locator('[data-study-dock-tab="confirm"]').click()
@@ -163,10 +184,10 @@ test('熟語の暗記：記号は枠にせず見せ、既定の3回で並べて�
   assert.match(shown, /B/)
   await page.locator('[data-card-confirm-cancel]').click()
   await page.waitForSelector('[data-card-swipe-region]')
-  await runDrill(spellingPuzzleForPhrase(TEMPLATE).answer, 3, TEMPLATE.phrase)
+  await runDrill(spellingPuzzleForPhrase(TEMPLATE).answer, 3, TEMPLATE.phrase, 'remembered')
   assert.equal(await page.locator('[data-card-swipe-region]').getAttribute('data-card-swipe-item'), OTHER_PHRASE.id)
   const entry = await store((id) => window.__confirmTest.store.getState().srs[id], TEMPLATE.id)
-  assert.equal(entry?.memory?.lastJudgment, 'forgot', '「まだ」と同じ記録になっていない')
+  assert.equal(entry?.memory?.lastJudgment, 'remembered', '「覚えた」と同じ記録になっていない')
   // 英単語の教材で選んだ2回は、英単語の教材の設定に残る。
   const saved = await store(() => window.__confirmTest.store.getState().settings.byContent?.vocabLevels?.confirmRounds)
   assert.equal(saved, 2)
