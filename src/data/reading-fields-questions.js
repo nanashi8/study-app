@@ -14,8 +14,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'Because the fish had no natural enemy in the area.',
       explain: 'Why の設問ですが、because がないので ▷{so} を使います。第10文 The fish had no natural enemy here, ▷{so} 〓{its} numbers had grown rapidly. の ▷ の後ろが結果（数が急に増えた）、前が原因（ここには天敵がいなかった）です。Why の答えは ▷ の前。〓{its} は The fish を指します。第6文は「池そのものはひどく汚れていなかった」と言っているので、汚れを理由にする選択肢は外れます。',
       paraphrase: [[[10,"its numbers had grown rapidly"],["設","the number of the foreign fish grown so quickly"]],[[10,"The fish had no natural enemy here"],["選","the fish had no natural enemy in the area"]]],
-      paraphrase: [[[10,"its numbers had grown rapidly"],["設","the number of the foreign fish grown so quickly"]],[[10,"The fish had no natural enemy here"],["選","the fish had no natural enemy in the area"]]],
-      paraphrase: [[[10,"its numbers had grown rapidly"],["設","the number of the foreign fish grown so quickly"]],[[10,"The fish had no natural enemy here"],["選","the fish had no natural enemy in the area"]]],
     },
     {
       q: 'What did the data from six months show?',
@@ -27,8 +25,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'The number of the foreign fish went down steadily.',
       explain: '第14文の “revealed a steady decline in the foreign population” が根拠です。着実な減少という数値の変化を問う設問です。',
-      paraphrase: [[[14,"revealed a steady decline in the foreign population"],["選","The number of the foreign fish went down steadily"]],[[7,"a foreign fish"],[14,"the foreign population"]]],
-      paraphrase: [[[14,"revealed a steady decline in the foreign population"],["選","The number of the foreign fish went down steadily"]],[[7,"a foreign fish"],[14,"the foreign population"]]],
       paraphrase: [[[14,"revealed a steady decline in the foreign population"],["選","The number of the foreign fish went down steadily"]],[[7,"a foreign fish"],[14,"the foreign population"]]],
     },
     {
@@ -42,8 +38,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'Because a damaged habitat needs several seasons to become stable.',
       explain: '第19文の ▷{therefore} は結果の印で、▷ の後ろが決めたこと（最初の部員が卒業したあとも調査を続ける）です。理由は ▷ の前の文にあります。第17文の ▷◁{but} の後ろ（虫の数は少ないまま）と、第18文の先生の説明 a damaged habitat needs several seasons to become stable（傷んだ生息地は、落ち着くまでにいくつもの季節がかかる）。Why の答えは、▷ のすぐ前の第18文です。',
       paraphrase: [[[18,"a damaged habitat needs several seasons to become stable"],["選","a damaged habitat needs several seasons to become stable"]],[[19,"decided to continue the survey"],["設","decide to continue the survey"]]],
-      paraphrase: [[[18,"a damaged habitat needs several seasons to become stable"],["選","a damaged habitat needs several seasons to become stable"]],[[19,"decided to continue the survey"],["設","decide to continue the survey"]]],
-      paraphrase: [[[18,"a damaged habitat needs several seasons to become stable"],["選","a damaged habitat needs several seasons to become stable"]],[[19,"decided to continue the survey"],["設","decide to continue the survey"]]],
     },
     {
       q: 'What do the students think after the project?',
@@ -55,8 +49,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'Protecting a habitat is much harder than damaging it.',
       explain: '生徒の考えは、最後の The students say that … の文にあります。第24文 it is much harder to protect a habitat than to damage 〓{one.}（生息地を守ることは、傷つけることよりずっとむずかしい）。二重下線の 〓{one} は a habitat を指します。than の前後で、protect（守る）と damage（傷つける）を比べています。第25文の ◯{also} は、もう一つの考えの付け足しです。',
-      paraphrase: [[[24,"a habitat"],[24,"one"],["選","it"]],[[24,"it is much harder to protect a habitat than to damage one"],["選","Protecting a habitat is much harder than damaging it"]]],
-      paraphrase: [[[24,"a habitat"],[24,"one"],["選","it"]],[[24,"it is much harder to protect a habitat than to damage one"],["選","Protecting a habitat is much harder than damaging it"]]],
       paraphrase: [[[24,"a habitat"],[24,"one"],["選","it"]],[[24,"it is much harder to protect a habitat than to damage one"],["選","Protecting a habitat is much harder than damaging it"]]],
     },
   ],
@@ -72,8 +64,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'The soil, the water and the harvest.',
       explain: '第8文の ▷{therefore} は結果の印です。▷ の前の第7文（生産者が農場の名前をカードに書く）が理由、▷ の文が結果（客はたずねることができる）。たずねられる中身は、◯{and} で並ぶ三つ the soil, the water ◯ the harvest（土・水・収穫）です。続く第9文の 〓{This} direct contact（この直接のやりとり）が、このことの言いかえです。',
       paraphrase: [[[8,"ask about the soil, the water and the harvest"],["選","The soil, the water and the harvest"]],[[8,"Customers can therefore ask"],[9,"This direct contact"]]],
-      paraphrase: [[[8,"ask about the soil, the water and the harvest"],["選","The soil, the water and the harvest"]],[[8,"Customers can therefore ask"],[9,"This direct contact"]]],
-      paraphrase: [[[8,"ask about the soil, the water and the harvest"],["選","The soil, the water and the harvest"]],[[8,"Customers can therefore ask"],[9,"This direct contact"]]],
     },
     {
       q: 'Why do the volunteers check the temperature and the moisture?',
@@ -85,8 +75,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'Because local rules regulate the handling of fresh food.',
       explain: 'Why の設問ですが、理由の印がないので、前の文をさかのぼります。第15文（ボランティアが温度と湿り気を確かめる）のすぐ前、第14文に Local rules regulate the handling of fresh food, ◯{and} the market follows 〓{them} closely（地元の決まりが生の食品のあつかいを定め、市場はそれにきちんと従う）とあります。〓{them} は Local rules を指します。決まりに従うための点検です。',
-      paraphrase: [[[14,"Local rules"],[14,"them"]],[[14,"Local rules regulate the handling of fresh food"],["選","local rules regulate the handling of fresh food"]]],
-      paraphrase: [[[14,"Local rules"],[14,"them"]],[[14,"Local rules regulate the handling of fresh food"],["選","local rules regulate the handling of fresh food"]]],
       paraphrase: [[[14,"Local rules"],[14,"them"]],[[14,"Local rules regulate the handling of fresh food"],["選","local rules regulate the handling of fresh food"]]],
     },
     {
@@ -100,8 +88,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'They carry the loss themselves.',
       explain: '第20文に「雨の多い気候では訪れる世帯が少なく、売り手が自分でその損失を負う」とあります。費用の負担がだれに残るかを問う設問です。',
       paraphrase: [[["設","in wet weather"],[20,"In a wet climate"]],[[20,"the sellers carry the loss themselves"],["選","They carry the loss themselves"]]],
-      paraphrase: [[["設","in wet weather"],[20,"In a wet climate"]],[[20,"the sellers carry the loss themselves"],["選","They carry the loss themselves"]]],
-      paraphrase: [[["設","in wet weather"],[20,"In a wet climate"]],[[20,"the sellers carry the loss themselves"],["選","They carry the loss themselves"]]],
     },
     {
       q: 'What do the producers value most?',
@@ -113,8 +99,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'Steady growth and a place for people.',
       explain: '生産者が大切にしているものは、最後の The producers say that … の2文にあります。第28文 steady growth is better than a large profit（着実な成長は、大きなもうけよりよい）。第29文の 〓{They} は The producers を指し、a market brings people together, ◯{and} goods come 〓{second.}（市場は人々を集め、品物は二番目）。than と second が、何を上に置いているかを示します。',
-      paraphrase: [[[28,"steady growth is better than a large profit"],["選","Steady growth"]],[[29,"a market brings people together"],["選","a place for people"]]],
-      paraphrase: [[[28,"steady growth is better than a large profit"],["選","Steady growth"]],[[29,"a market brings people together"],["選","a place for people"]]],
       paraphrase: [[[28,"steady growth is better than a large profit"],["選","Steady growth"]],[[29,"a market brings people together"],["選","a place for people"]]],
     },
   ],
@@ -130,8 +114,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'After a sudden rise in weekly distance.',
       explain: '第7文の “Most damage appeared after a sudden rise in weekly distance.” が根拠です。記録から見えた第一の要因を問う設問です。',
       paraphrase: [[[7,"Most damage appeared after a sudden rise in weekly distance"],["選","After a sudden rise in weekly distance"]]],
-      paraphrase: [[[7,"Most damage appeared after a sudden rise in weekly distance"],["選","After a sudden rise in weekly distance"]]],
-      paraphrase: [[[7,"Most damage appeared after a sudden rise in weekly distance"],["選","After a sudden rise in weekly distance"]]],
     },
     {
       q: 'Why did the mentor separate the report of pain from the choice of members?',
@@ -143,8 +125,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'Because students had hidden pains out of anxiety.',
       explain: '第21文の ▷{therefore} は結果の印で、▷ の後ろが「痛みの報告と、メンバー選びを切りはなした」です。理由は ▷ の前の2文。第19文（多くの生徒が小さな痛みを先生にかくしていた）、第20文の 〓{They} はその生徒たちを指し、felt anxiety about losing a place in the team（チームでの場所を失う不安を感じていた）。Why の答えは ▷ の前です。',
-      paraphrase: [[[19,"Many students had hidden small pains from the teacher"],["選","students had hidden pains"]],[[20,"felt anxiety about losing a place in the team"],["選","out of anxiety"]]],
-      paraphrase: [[[19,"Many students had hidden small pains from the teacher"],["選","students had hidden pains"]],[[20,"felt anxiety about losing a place in the team"],["選","out of anxiety"]]],
       paraphrase: [[[19,"Many students had hidden small pains from the teacher"],["選","students had hidden pains"]],[[20,"felt anxiety about losing a place in the team"],["選","out of anxiety"]]],
     },
     {
@@ -158,8 +138,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'It shows the temperature and the humidity.',
       explain: '第16文の “A cheap device shows the temperature and the humidity at the field.” が根拠です。練習を止める判断は第17文でリーダーが行います。',
       paraphrase: [[[16,"A cheap device shows the temperature and the humidity at the field"],["選","It shows the temperature and the humidity"]]],
-      paraphrase: [[[16,"A cheap device shows the temperature and the humidity at the field"],["選","It shows the temperature and the humidity"]]],
-      paraphrase: [[[16,"A cheap device shows the temperature and the humidity at the field"],["選","It shows the temperature and the humidity"]]],
     },
     {
       q: 'What happened in the second year?',
@@ -172,8 +150,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'The number of hurt members fell from nine to one.',
       explain: '2年目の結果は、二重下線の順番の語でたどります。第26文 In the 〓{second} year, the club counted 〓{one} hurt member（2年目、けがをした部員は1人）。第27文 The number had been nine in the 〓{first} year（1年目は9人だった）。第28文の ▷◁{although} は、成績は良くなった、だれも練習の時間を増やしていないのに、と意外な点を足しています。',
       paraphrase: [[[27,"The number had been nine in the first year"],[26,"the club counted one hurt member"],["選","The number of hurt members fell from nine to one"]]],
-      paraphrase: [[[27,"The number had been nine in the first year"],[26,"the club counted one hurt member"],["選","The number of hurt members fell from nine to one"]]],
-      paraphrase: [[[27,"The number had been nine in the first year"],[26,"the club counted one hurt member"],["選","The number of hurt members fell from nine to one"]]],
     },
     {
       q: 'What limit does the mentor point out?',
@@ -185,8 +161,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'Records cannot predict every accident.',
       explain: '第32文で限界があると注意し、第33文で「記録ですべての事故を予測できるわけではない」「一部の損傷は古い傷から生じる」と述べています。',
-      paraphrase: [[[32,"the method has limits"],["設","What limit does the mentor point out"]],[[33,"Records cannot predict every accident"],["選","Records cannot predict every accident"]]],
-      paraphrase: [[[32,"the method has limits"],["設","What limit does the mentor point out"]],[[33,"Records cannot predict every accident"],["選","Records cannot predict every accident"]]],
       paraphrase: [[[32,"the method has limits"],["設","What limit does the mentor point out"]],[[33,"Records cannot predict every accident"],["選","Records cannot predict every accident"]]],
     },
   ],
@@ -202,8 +176,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'To pull the building down.',
       explain: '設問の at first と同じ意味の語が、第5文の二重下線 〓{first} です。The town council 〓{first} planned to pull the building down（町の議会は、まず建物をこわす計画を立てた）。first があるときは、あとで変わることが多いので、続きも見ます。第10文の ▷{then} の後ろ（費用の調べを受け入れた）、第21文の 〓{second} plan（二つ目の案を受け入れた）と変わっていきます。',
       paraphrase: [[["設","at first"],[5,"first"]],[[5,"planned to pull the building down"],["選","To pull the building down"]]],
-      paraphrase: [[["設","at first"],[5,"first"]],[[5,"planned to pull the building down"],["選","To pull the building down"]]],
-      paraphrase: [[["設","at first"],[5,"first"]],[[5,"planned to pull the building down"],["選","To pull the building down"]]],
     },
     {
       q: 'Why did the study of the costs discourage the town?',
@@ -215,8 +187,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'Because repair and old waste demanded a large sum.',
       explain: '第11文 The numbers were not encouraging at first（数字は、はじめは明るいものではなかった）がまとめの文で、理由が2つの文で続きます。第12文（屋根と金属のかべの修理には大きな予算が要る）、第13文の ◯{and}（古い塗料と化学のごみが、費用をさらに上げた）。further（さらに）が、二つ目の理由の足し算を示します。',
-      paraphrase: [[[12,"Repair of the roof and the metal walls demanded a large budget"],["選","repair"]],[[13,"Old paint and chemical waste raised the expense further"],["選","old waste demanded a large sum"]],[[11,"The numbers were not encouraging"],["設","discourage the town"]]],
-      paraphrase: [[[12,"Repair of the roof and the metal walls demanded a large budget"],["選","repair"]],[[13,"Old paint and chemical waste raised the expense further"],["選","old waste demanded a large sum"]],[[11,"The numbers were not encouraging"],["設","discourage the town"]]],
       paraphrase: [[[12,"Repair of the roof and the metal walls demanded a large budget"],["選","repair"]],[[13,"Old paint and chemical waste raised the expense further"],["選","old waste demanded a large sum"]],[[11,"The numbers were not encouraging"],["設","discourage the town"]]],
     },
     {
@@ -230,8 +200,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'By rent from small workshops in the building.',
       explain: '第16文の a different plan（ちがう案）の中身が、4つの文で続きます。第17文（建物の半分は博物館）、第18文の The 〓{other} half（残りの半分）は若い作り手の小さな工房、第19文の 〓{those} workshops はその工房を指し、Rent from those workshops would produce a steady revenue（工房の家賃が安定した収入を生む）。お金の出どころを聞く設問の答えは第19文です。',
       paraphrase: [[[18,"small workshops for young makers"],[19,"those workshops"]],[[19,"Rent from those workshops would produce a steady revenue"],["選","By rent from small workshops in the building"]],[[19,"a steady revenue"],["設","produce money"]]],
-      paraphrase: [[[18,"small workshops for young makers"],[19,"those workshops"]],[[19,"Rent from those workshops would produce a steady revenue"],["選","By rent from small workshops in the building"]],[[19,"a steady revenue"],["設","produce money"]]],
-      paraphrase: [[[18,"small workshops for young makers"],[19,"those workshops"]],[[19,"Rent from those workshops would produce a steady revenue"],["選","By rent from small workshops in the building"]],[[19,"a steady revenue"],["設","produce money"]]],
     },
     {
       q: 'What do former workers do at the museum?',
@@ -244,8 +212,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'They lead the tours and explain each machine.',
       explain: '第27文が根拠です。第23文の掃除はボランティア、第25文の運営は地元の組織が担っています。',
       paraphrase: [[[27,"Former workers lead the tours and explain each machine"],["選","They lead the tours and explain each machine"]]],
-      paraphrase: [[[27,"Former workers lead the tours and explain each machine"],["選","They lead the tours and explain each machine"]]],
-      paraphrase: [[[27,"Former workers lead the tours and explain each machine"],["選","They lead the tours and explain each machine"]]],
     },
     {
       q: 'What does the writer say about the result?',
@@ -257,8 +223,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'It is not a complete success.',
       explain: '第32文で「完全な成功ではない」と述べ、第33文と第34文で閉じたままの棟、雨漏り、公的な資金への依存を挙げています。',
-      paraphrase: [[[32,"The result is not a complete success"],["選","It is not a complete success"]]],
-      paraphrase: [[[32,"The result is not a complete success"],["選","It is not a complete success"]]],
       paraphrase: [[[32,"The result is not a complete success"],["選","It is not a complete success"]]],
     },
   ],
@@ -274,8 +238,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'The voices were too fast and the topics felt far away.',
       explain: 'アンケートの結果は第7・8文です。第6文の ◯{and} で「意見は率直で、ときにつらいものだった」と言ったあと、中身が二つ続きます。第7文 the voices were too fast（声が速すぎる）、第8文 The topics felt far from daily life（話題が毎日の生活から遠い）。つなぎの語はありませんが、同じ形の文が並んでいるので、二つとも結果として数えます。',
       paraphrase: [[[7,"the voices were too fast"],["選","The voices were too fast"]],[[8,"The topics felt far from daily life"],["選","the topics felt far away"]]],
-      paraphrase: [[[7,"the voices were too fast"],["選","The voices were too fast"]],[[8,"The topics felt far from daily life"],["選","the topics felt far away"]]],
-      paraphrase: [[[7,"the voices were too fast"],["選","The voices were too fast"]],[[8,"The topics felt far from daily life"],["選","the topics felt far away"]]],
     },
     {
       q: 'What does an older student check?',
@@ -287,8 +249,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'The speed and the volume of the reading.',
       explain: '第12文が根拠です。第11文で各部員が原稿を書いて読む手順が示され、その次の確認を上級生が行います。',
-      paraphrase: [[[12,"An older student checks the speed and the volume"],["選","The speed and the volume of the reading"]],[[11,"reads it slowly before lunch"],["選","the reading"]]],
-      paraphrase: [[[12,"An older student checks the speed and the volume"],["選","The speed and the volume of the reading"]],[[11,"reads it slowly before lunch"],["選","the reading"]]],
       paraphrase: [[[12,"An older student checks the speed and the volume"],["選","The speed and the volume of the reading"]],[[11,"reads it slowly before lunch"],["選","the reading"]]],
     },
     {
@@ -302,8 +262,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'It gave the same three minutes to each student.',
       explain: '第20文の “the club gave the same three minutes to each student” が根拠です。公平な扱いを問う設問です。',
       paraphrase: [[["設","in the election"],[20,"During the election"]],[[20,"the club gave the same three minutes to each student"],["選","It gave the same three minutes to each student"]]],
-      paraphrase: [[["設","in the election"],[20,"During the election"]],[[20,"the club gave the same three minutes to each student"],["選","It gave the same three minutes to each student"]]],
-      paraphrase: [[["設","in the election"],[20,"During the election"]],[[20,"the club gave the same three minutes to each student"],["選","It gave the same three minutes to each student"]]],
     },
     {
       q: 'What is the club ready to do in an emergency?',
@@ -315,8 +273,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'To carry the announcement from the radio room.',
       explain: '設問の in an emergency と同じ語が第27文にあります（The club now has a clear role in an emergency：非常のときのはっきりした役目がある）。役目の中身は次の第28文です。If a disaster stops the school bell, the radio room carries the announcement（災害で学校のチャイムが止まったら、放送室が知らせを伝える）。まとめの文のすぐ後ろに、くわしい中身が来ます。',
-      paraphrase: [[[27,"a clear role in an emergency"],[28,"the radio room carries the announcement"],["選","To carry the announcement from the radio room"]]],
-      paraphrase: [[[27,"a clear role in an emergency"],[28,"the radio room carries the announcement"],["選","To carry the announcement from the radio room"]]],
       paraphrase: [[[27,"a clear role in an emergency"],[28,"the radio room carries the announcement"],["選","To carry the announcement from the radio room"]]],
     },
   ],
@@ -332,8 +288,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'Because the wording and the translation hid the urgency.',
       explain: '第4文の ▷◁{but} は逆向きの印で、前（外国から来た住民は警報を読んだ）と後ろ（動かなかった）が合いません。理由は第5文からの説明にあります。第6文（古い役所の言葉とむずかしい文法の形）、第7文（機械の翻訳が、急ぎの一文をていねいな「お誘い」に変えた）、第8文（二つ目の文は三つの言語であいまいになった）。届かなかったのではなく、急ぎだと伝わらなかったのです。',
       paraphrase: [[[6,"old official words and a difficult grammar form"],["選","the wording"]],[[7,"Machine translation turned one urgent sentence into a polite invitation"],["選","the translation hid the urgency"]],[[4,"did not move"],["設","stay at home"]]],
-      paraphrase: [[[6,"old official words and a difficult grammar form"],["選","the wording"]],[[7,"Machine translation turned one urgent sentence into a polite invitation"],["選","the translation hid the urgency"]],[[4,"did not move"],["設","stay at home"]]],
-      paraphrase: [[[6,"old official words and a difficult grammar form"],["選","the wording"]],[[7,"Machine translation turned one urgent sentence into a polite invitation"],["選","the translation hid the urgency"]],[[4,"did not move"],["設","stay at home"]]],
     },
     {
       q: 'What does each rewritten notice keep to?',
@@ -345,8 +299,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'One idea, one action and a short sentence.',
       explain: '第13文の “Each notice keeps to one idea, one action and a short sentence.” が根拠です。書き直しの基準を問う設問です。',
-      paraphrase: [[[13,"Each notice keeps to one idea, one action and a short sentence"],["選","One idea, one action and a short sentence"]],[[12,"wrote thirty common notices again in easy Japanese"],["設","each rewritten notice"]]],
-      paraphrase: [[[13,"Each notice keeps to one idea, one action and a short sentence"],["選","One idea, one action and a short sentence"]],[[12,"wrote thirty common notices again in easy Japanese"],["設","each rewritten notice"]]],
       paraphrase: [[[13,"Each notice keeps to one idea, one action and a short sentence"],["選","One idea, one action and a short sentence"]],[[12,"wrote thirty common notices again in easy Japanese"],["設","each rewritten notice"]]],
     },
     {
@@ -360,8 +312,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'Because people were needed who could interpret in the shelter.',
       explain: '第17文の「翻訳だけでは解決しなかった」に続き、第18文で避難所そのもので通訳できる人が必要だったと述べられています。',
       paraphrase: [[[17,"Translation alone did not solve the problem"],["設","need more than translation"]],[[18,"people who could interpret in the shelter itself"],["選","people were needed who could interpret in the shelter"]]],
-      paraphrase: [[[17,"Translation alone did not solve the problem"],["設","need more than translation"]],[[18,"people who could interpret in the shelter itself"],["選","people were needed who could interpret in the shelter"]]],
-      paraphrase: [[[17,"Translation alone did not solve the problem"],["設","need more than translation"]],[[18,"people who could interpret in the shelter itself"],["選","people were needed who could interpret in the shelter"]]],
     },
     {
       q: 'What happened when the second typhoon came?',
@@ -374,8 +324,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       answer: 'Most foreign residents left their homes on time.',
       explain: '設問の the second typhoon と同じ語が第27文にあります（2年後、二つ目の台風が新しい仕組みをためした）。結果は次の第28文 Most of the foreign residents left 〓{their} homes on time（外国から来た住民のほとんどが、時間どおりに家を出た）。第29文の ◯{also} は付け足しで、お年寄りの日本人の近所の人も、やさしい知らせを使いました。',
       paraphrase: [[[28,"Most of the foreign residents left their homes on time"],["選","Most foreign residents left their homes on time"]]],
-      paraphrase: [[[28,"Most of the foreign residents left their homes on time"],["選","Most foreign residents left their homes on time"]]],
-      paraphrase: [[[28,"Most of the foreign residents left their homes on time"],["選","Most foreign residents left their homes on time"]]],
     },
     {
       q: 'What does the group say about real safety?',
@@ -387,8 +335,6 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       ],
       answer: 'It grows from contact between people in ordinary times.',
       explain: '第33文からの限界（第34〜36文）を受けて、第37文の ▷{therefore} の後ろが結論への橋です（だから、最後は近所の人のつながりにたよる）。最後の第38文の 〓{They} は The group を指し、real safety grows from contact between people in ordinary times（本当の安全は、ふだんの時の人と人とのふれあいから育つ）と主張をまとめています。',
-      paraphrase: [[[37,"relies on the network of neighbors"],[38,"contact between people in ordinary times"]],[[38,"real safety grows from contact between people in ordinary times"],["選","It grows from contact between people in ordinary times"]]],
-      paraphrase: [[[37,"relies on the network of neighbors"],[38,"contact between people in ordinary times"]],[[38,"real safety grows from contact between people in ordinary times"],["選","It grows from contact between people in ordinary times"]]],
       paraphrase: [[[37,"relies on the network of neighbors"],[38,"contact between people in ordinary times"]],[[38,"real safety grows from contact between people in ordinary times"],["選","It grows from contact between people in ordinary times"]]],
     },
   ],

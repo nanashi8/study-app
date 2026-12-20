@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-20T05:31:53.890Z",
+  "auditedAt": "2026-12-20T10:25:12.560Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 44314,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "5a695bda270fa0e7ba3b339d81d6df4d8edce5e2aca380f75fe987d9d1ab8033"
+    "overallContentSha256": "88906dcd00cc7068afebc703f9cee6dfa78aae45a99e9acb4472f07b00c31629"
   },
   "completionCriteria": [
     "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "c6406bfcd237900e01dcb4c431129a6ec7b0a94b2a4b8c8ccace40e341b4b1dd",
+    "sha256": "fedf8d70eabf83001fbf69998adad1a9936a94b232e7015a66f953e700efefc7",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -319,6 +319,7 @@
       "tests/gendai-content.test.mjs",
       "tests/gendai-copyright.test.mjs",
       "tests/gendai-courses.test.mjs",
+      "tests/gendai-culture-rule.test.mjs",
       "tests/gendai-diagrams.test.mjs",
       "tests/gendai-discourse-marks-screen.test.mjs",
       "tests/gendai-discourse-marks.test.mjs",
@@ -1209,7 +1210,7 @@
       "quizItemCount": 103,
       "learningIdOrderSha256": "637480c77ac0c893a75017074c3e9963d9a96a12811e2ea282755239eb4c8874",
       "quizIdOrderSha256": "43ad16d1b94a9a0efb1fd95bac91b98e4704ffd7a5c0a52d52418b52f82eb1a9",
-      "contentSha256": "4939fb1ec3aa1a68f63990b844b97a55fef2764fdf8221a12948fb4dc0e730c6",
+      "contentSha256": "5f1aa727089a0ac5d55053e5f6469667a9331cc463ff9849f30254ba6f27b7b2",
       "auditGateIds": [
         "inventory",
         "coreData",

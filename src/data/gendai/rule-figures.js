@@ -73,8 +73,8 @@ export const GENDAI_RULE_FIGURES = Object.freeze({
   ),
   'culture-civilization': figure(
     ['contrast', 'key'],
-    '日本と西洋、昔と今を A と B に分けて表にし、表のどちらの列の特徴を中心文が述べているかを確かめる。',
-    ['A（日本・昔）と B（西洋・今）', '表で特徴を並べる', '中心文が述べる側の特徴'],
+    '日本と日本以外、今と昔を A と B に分けて表にし、表のどちらの列の特徴を中心文が述べているかを確かめる。',
+    ['A（日本・今）と B（日本以外・昔）', '表で特徴を並べる', '中心文が述べる側の特徴'],
   ),
   'long-text-skeleton': figure(
     ['rei', 'abstract', 'key'],
@@ -173,8 +173,8 @@ export const GENDAI_RULE_FIGURES = Object.freeze({
   ),
   'content-match': figure(
     ['restate', 'cause'],
-    '選択肢の中心の言葉を、本文の＝の印の語句から探してその段落と照らし、述語と 因 → 果 のつながりが同じかを見る。',
-    ['選択肢の中心の言葉', '本文の＝の語句と段落', '述語・因果が同じか'],
+    '選択肢の中心の言葉を、本文の＝の印の語句から探して、見つけた所と照らし、述語と 因 → 果 のつながりが同じかを見る。',
+    ['選択肢の中心の言葉', '本文の＝の語句と、その所', '述語・因果が同じか'],
   ),
   'explain-line': figure(
     ['restate', 'setsumei', 'cause'],

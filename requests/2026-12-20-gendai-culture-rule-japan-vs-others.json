@@ -1,0 +1,69 @@
+{
+  "id": "2026-12-20-gendai-culture-rule-japan-vs-others",
+  "title": "現代文の文化論のルールを、文化だけでなく日本と日本以外の構図で読むルールに改める",
+  "asked": [
+    "現代文の文化論の比較についてのルールは、文化だけでなく、日本と日本以外という構図で展開されるということになるので、内容を適切に改定しなさい。",
+    "内容合致の問題は、選択肢ごとに本文の対応する段落を探して照らす\nこの言い回しだが、段落とは限らないのではないか？言い過ぎがないか最後に内容を監査しなさい。"
+  ],
+  "sessions": [
+    "1ee0d1d1-30b1-48b3-b523-19133ff9f1a9"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "rule-text",
+      "text": "現代文のルール「文化論・文明論」（culture-civilization）の題・要点・手順3つ・例文と読み方・注意を、日本と日本以外（西洋に限らない）を比べて日本の特徴を際立たせる構図、比べるのは文化に限らない、として書き直す",
+      "population": "ルール culture-civilization の欄 7つ（題・要点・手順3・例文・読み方・注意）",
+      "check": "node --test tests/gendai-culture-rule.test.mjs",
+      "status": "done",
+      "progress": "7欄中7欄を書き直した（題・要点・手順3・例文と読み方・注意）。例文は昔と今から、日本語と英語を比べる文に替えた"
+    },
+    {
+      "id": "rule-figure",
+      "text": "そのルールの図（使い方の文と流れ3つ）を同じ構図に合わせる",
+      "population": "GENDAI_RULE_FIGURES の culture-civilization 1件（使い方1・流れ3）",
+      "check": "node --test tests/gendai-culture-rule.test.mjs",
+      "status": "done",
+      "progress": "1件（使い方1・流れ3）を日本と日本以外・今と昔に"
+    },
+    {
+      "id": "lessons",
+      "text": "このルールを使う問題の解説を、何と何を比べる構図か（日本と日本以外・今と昔）が分かるように合わせる",
+      "population": "rule が culture-civilization の問題 全2問（gd_waiting・gd_ct_mitate）",
+      "check": "node --test tests/gendai-culture-rule.test.mjs",
+      "status": "done",
+      "progress": "2問中2問の解説に構図を書き足した（gd_waiting は文明論の今と昔、gd_ct_mitate は日本とヨーロッパ）"
+    },
+    {
+      "id": "kokugo-theme",
+      "text": "国語の語彙の評論テーマ「文化・芸術・日本と西洋」の見出し・対比の軸を、日本と日本以外の構図に合わせる",
+      "population": "評論テーマ12のうち culture 1件の見出しと対比の軸",
+      "check": "node --test tests/gendai-culture-rule.test.mjs",
+      "status": "done",
+      "progress": "見出し1・対比の軸1・要点1（自然観の文）を合わせた"
+    },
+    {
+      "id": "content-match-wording",
+      "text": "現代文のルール「内容合致」の、照らす先を段落に限る言い回しを、一文・段落の一部・いくつかの段落・図表など、選択肢に対応する箇所と書き直し、同じ言い回しの問題の解説も合わせる",
+      "population": "ルール content-match の全欄と図1件、「対応する段落」と書いた問題の解説 全2問（gd_pr_jikan・gd_ib_kanna）",
+      "check": "node --test tests/gendai-culture-rule.test.mjs",
+      "status": "done",
+      "progress": "ルールの題・要点・手順2つ・注意と図（使い方1・流れ1）、解説2問中2問を「対応する所」に。要点に、一文・段落の一部・いくつかの段落・図表のこともあると書き、注意に文章全体の主旨と照らす選択肢・本文にない選択肢を足した"
+    },
+    {
+      "id": "overstatement-audit",
+      "text": "読解のルールの全文を読み、言い過ぎ（いつも・必ず・だけ、と言い切れないのに言い切る書き方）を探して直す",
+      "population": "現代文のルール35件（題・要点・手順・例文・読み方・注意）と図35件、英語の長文のルール30件",
+      "check": "node --test tests/gendai-culture-rule.test.mjs",
+      "status": "done",
+      "progress": "現代文35件・図35件・英語30件の計100件を全文読んだ。直したのは、現代文のルールの本文28か所（うち内容合致5か所）・図2か所（内容合致）・英語のルール2か所。「多い」「ふつう」「〜こともある」「設問に断りがなければ」の形に直した。英語の30件はもともと多くが言い切りを避けた書き方だった"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更 全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
