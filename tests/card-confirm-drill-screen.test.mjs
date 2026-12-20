@@ -229,6 +229,38 @@ async function chooseAdvance(id) {
   await page.locator(`[data-confirm-advance="${id}"]`).click()
   assert.equal(await page.locator(`[data-confirm-advance="${id}"]`).getAttribute('aria-pressed'), 'true')
   assert.deepEqual(await page.locator('[data-confirm-advance]').allInnerTexts(), ['すぐ', '1.5秒', '3秒', '次へを押す'])
+  await assertCompactConsole()
+}
+
+// 「確認」の欄は、札（回数・移り方）を左に置いた2行（requests/2026-12-20-study-dock-compact.json）。
+// 全9ボタンが2つの行に並び、どれも字が1行に収まり、押せる高さ（40px）を保つ。欄の高さは前の4行（約170px）より低い。
+async function assertCompactConsole() {
+  const layout = await page.locator('[data-confirm-drill-console]').evaluate((root) => {
+    const box = root.getBoundingClientRect()
+    const buttons = [...root.querySelectorAll('button')].map((button) => {
+      const rect = button.getBoundingClientRect()
+      const range = document.createRange()
+      range.selectNodeContents(button)
+      const lines = new Set([...range.getClientRects()].map((line) => Math.round(line.top))).size
+      return { text: button.textContent, top: Math.round(rect.top), height: rect.height, lines, overflow: button.scrollWidth > button.clientWidth + 1 }
+    })
+    const labels = [...root.querySelectorAll('[data-confirm-drill-row]')].map((row) => {
+      const label = row.firstElementChild.getBoundingClientRect()
+      const group = row.lastElementChild.getBoundingClientRect()
+      return { text: row.firstElementChild.textContent, leftOfButtons: label.right <= group.left + 1, sameRow: label.top < group.bottom && label.bottom > group.top }
+    })
+    return { height: box.height, buttons, labels }
+  })
+  assert.equal(layout.buttons.length, 9)
+  assert.equal(new Set(layout.buttons.map((button) => button.top)).size, 2, '確認の欄のボタンが2行に並ばない')
+  for (const button of layout.buttons) {
+    assert.equal(button.lines, 1, `${button.text} が2行に折れる`)
+    assert.equal(button.overflow, false, `${button.text} がボタンからはみ出す`)
+    assert.ok(button.height >= 40, `${button.text} の高さが ${button.height}px で低すぎる`)
+  }
+  assert.deepEqual(layout.labels.map((label) => label.text), ['回数', '移り方'])
+  for (const label of layout.labels) assert.ok(label.leftOfButtons && label.sameRow, `札「${label.text}」がボタンの左の同じ行にない`)
+  assert.ok(layout.height <= 110, `確認の欄の高さが ${layout.height}px で縮んでいない`)
 }
 
 test('下部の枠で「次へを押す」を選ぶと、回を終えても「次へ」を押すまで移らず、最後の回のあとも押してから「まだ／覚えた」へ移る', async () => {
@@ -260,6 +292,7 @@ test('下部の枠で「3秒」を選ぶと、回を終えて3秒たつまで移
   await page.locator('[data-study-dock-tab="confirm"]').click()
   // 熟語の教材ではまだ変えていないので、既定の「すぐ」。
   assert.equal(await page.locator('[data-confirm-advance="quick"]').getAttribute('aria-pressed'), 'true')
+  await assertCompactConsole()
   await chooseRounds(1)
   await chooseAdvance('slow')
   const answer = spellingPuzzleForPhrase(OTHER_PHRASE).answer

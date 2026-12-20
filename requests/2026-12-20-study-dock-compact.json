@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-20-study-dock-compact",
+  "title": "画面下部の枠（下部コントロール）をもっとコンパクトにする",
+  "asked": [
+    "下部コントロールをもっとコンパクトにしなさい。"
+  ],
+  "sessions": [
+    "48df792f-03c4-4b98-b555-7cda1d5eb331"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "decide-scope",
+      "text": "縮める範囲と縮め方を利用者に確かめる",
+      "population": "画面下部の枠の欄の全部",
+      "check": "node --test tests/card-confirm-drill.test.mjs",
+      "status": "done",
+      "progress": "「確認」の欄だけを、札を左に置いた2行にすると決まった"
+    },
+    {
+      "id": "confirm-two-rows",
+      "text": "下部の枠の「確認」の欄が、札を左に置いた2行（回数の1〜5回・移り方の4つ）になり、前より低い。どのボタンも1行に収まり、押せる高さを保つ。選ぶと教材の設定に残る",
+      "population": "「確認」の欄の全9ボタン（英単語の暗記・熟語の暗記の2画面、375pxの幅）",
+      "check": "node --test tests/card-confirm-drill-screen.test.mjs",
+      "status": "done",
+      "progress": "英単語の暗記・熟語の暗記の2画面（375px）で、「確認」の欄の全9ボタンが札（回数・移り方）を左に置いた2行に並び、9ボタンとも字が1行に収まりはみ出さず、高さ40pxを保った。欄の高さは約170px→110px以下（下部の枠の高さは161px→93px）。選んだ値は教材の設定に残った"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更の全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ],
+  "decisions": [
+    "利用者の回答（2026-12-20）：範囲は「確認」の欄だけ（ほかの欄はそのまま）。縮め方は見出しの行をなくし、短い札（回数・移り方）をボタンの左に置いて1行ずつにする。ボタンの高さも少し低くし、4行を2行にする。"
+  ]
+}
