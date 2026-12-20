@@ -40,3 +40,13 @@ test('実例の印は今の印だけで、現代文と英語に同じ種類が�
     assert.ok(/class="ref"/.test(p), '指す言葉の二重線がある');
   }
 });
+
+// 2026-12-20 の指示「読む前に設問の内容を確認して探すなどというのは通常の人間には無理です」。
+test('読む前に設問を読んで探す手を持たない', () => {
+  const hand1 = html.match(/<div class="num">1<\/div>([\s\S]*?)<div class="num">2<\/div>/)[1];
+  assert.match(hand1, /設問は先に読まない/);
+  assert.doesNotMatch(hand1, /設問の問い方[^。]*先に見/);
+  const hand5 = html.match(/<div class="num">5<\/div>([\s\S]*?)<h2>/)[1];
+  assert.match(hand5, /設問はここで読む/);
+  assert.equal(data.ja.find((r) => r[0] === 'check-questions-first')[2], '5', '現3は手1に入れない');
+});

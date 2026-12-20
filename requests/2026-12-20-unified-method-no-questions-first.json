@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-20-unified-method-no-questions-first",
+  "title": "読み方の試作から、読む前に設問を確かめて探す手をなくす",
+  "asked": [
+    "読む前に設問の内容を確認して探すなどというのは通常の人間には無理です。"
+  ],
+  "sessions": [
+    "1ee0d1d1-30b1-48b3-b523-19133ff9f1a9"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "prototype-hand1",
+      "text": "試作（docs/unified-reading-method-prototype.html）の手1・実例・対応表から、読む前に設問を読んで覚えておく読み方をなくし、設問は傍線部・空欄に出会ったときか読み終えてから読み、印を頼りに本文へ戻る読み方にする",
+      "population": "試作の中で設問を先に見ると書いた所 全部（手1の説明・実例の表の手1の行・手5・対応表の注）",
+      "check": "node --test tests/unified-reading-method-prototype.test.mjs",
+      "status": "done",
+      "progress": "設問を先に見ると書いた4か所（手1の説明・実例の表の手1の行の2欄・対応表の現3）を全部直し、手5と実例の手5に「設問はここで読む」を足した"
+    },
+    {
+      "id": "app-rule-gendai-3",
+      "text": "アプリの現代文のルール現3「設問に先に目を通し、何を問われているかを確かめる」を同じ考えで書き直すかどうか",
+      "population": "現代文のルール現3（check-questions-first）1件と、それを使う問題の解説",
+      "check": "node --test tests/unified-reading-method-prototype.test.mjs",
+      "status": "needs-user",
+      "question": "アプリの現代文のルール現3も「設問を先に見る」と教えています。試作と同じく、設問は傍線部・空欄に出会ったときか読み終えてから読む、という内容に書き直しますか。"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "試作の1ページとテスト",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "公開の道具（ship-from-clone.sh）の全教材監査と push"
+    }
+  ]
+}
