@@ -14,7 +14,7 @@
   "sessions": [
     "1ee0d1d1-30b1-48b3-b523-19133ff9f1a9"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "survey-and-questions",
@@ -101,7 +101,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えた全ファイル",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "1回目は現代文の画面テストの確かめ（解説を開き直したときの文字の比べ方）が図形つきの解説に合わず落ちた。直して2回目に全教材監査を通し、669ace7e を push して公開まで通った"
     }
   ],
   "notes": [
