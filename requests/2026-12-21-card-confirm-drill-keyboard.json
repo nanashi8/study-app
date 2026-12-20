@@ -8,7 +8,7 @@
   "sessions": [
     "48df792f-03c4-4b98-b555-7cda1d5eb331"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "decide-keys",
@@ -47,7 +47,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる（追加の指示の変更も含む）",
       "population": "この依頼の変更の全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "2bc6b456（26字のキーボード）と 01fa6a66（語に使う文字のキーだけ押せる・使い切ったら薄灰色）で全教材監査を通して main に push し、公開の処理が通った"
     }
   ],
   "decisions": [
