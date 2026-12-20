@@ -7,13 +7,13 @@
   "sessions": [
     "48df792f-03c4-4b98-b555-7cda1d5eb331"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "decide-flow",
       "text": "設定する画面の移り方と選べる値を利用者に確かめる",
       "population": "確認の書き取りの画面の移り方",
-      "check": "node -e \"const d=require('./requests/2026-12-20-card-confirm-drill-flow-setting.json');if(!d.decisions?.length)throw new Error('未決')\"",
+      "check": "node --test tests/card-confirm-drill.test.mjs",
       "status": "done",
       "progress": "回と回の間の移り方を、すぐ・1.5秒・3秒・次へを押すの4つから選ぶと決まった"
     },
@@ -46,7 +46,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更の全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "45e83750 で全教材監査を通して main に push し、公開の処理が通った"
     }
   ],
   "decisions": [
