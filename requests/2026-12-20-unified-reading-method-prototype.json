@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-20-unified-reading-method-prototype",
+  "title": "現代文と英語長文のどちらにも使える1つの読解方法を試作する",
+  "asked": [
+    "現代文と英語長文の読解方法をどちらにも使える方法として昇華したものを、試作してみなさい。"
+  ],
+  "sessions": [
+    "1ee0d1d1-30b1-48b3-b523-19133ff9f1a9"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "prototype",
+      "text": "現代文35ルールと英語30ルールを、どちらの言語にも同じ手順・同じ図形で使える1つの読解方法にまとめ、現代文と英語の同じ型の文章に当てはめた実例つきで、利用者が見られる試作にする",
+      "population": "現代文のルール35件・英語のルール30件（どのルールが方法のどの手に入るか、入らないものは理由つきで全部示す）",
+      "check": "node --test tests/unified-reading-method-prototype.test.mjs",
+      "status": "done",
+      "progress": "現代文35件中35件・英語30件中30件を、5つの手と4つの道具のどれか1つに割り当てた。同じ内容の文章を日本語と英語で書き下ろし（各8文・設問1つ）、同じ印・同じ手で読む実例をつけた。小説と資料つきの文章の実例は作っていない"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "試作の1ページとテスト",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "公開の道具（ship-from-clone.sh）の全教材監査と push"
+    }
+  ]
+}
