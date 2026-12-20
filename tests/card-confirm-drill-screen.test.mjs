@@ -114,13 +114,29 @@ async function spellRound(answer, round, rounds, { model }) {
     await page.locator('[data-confirm-key-row]').evaluateAll((rows) => rows.slice(0, 3).map((row) => [...row.querySelectorAll('[data-confirm-key]')].map((key) => key.textContent).join(''))),
     ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'],
   )
-  const wrongKey = 'qwertyuiopasdfghjklzxcvbnm'.split('').find((key) => key !== answer[0].toLowerCase())
-  await page.locator(`[data-confirm-key="${wrongKey}"]`).click()
-  assert.equal(await page.locator('[data-confirm-slot="filled"]').count(), 0, '違う文字が置けた')
-  for (const char of answer) {
-    await page.locator(`[data-confirm-key="${char.toLowerCase()}"]`).click()
+  // 押せるのは語に使う文字のキーだけ。語に使わないキーは押せない（追加の指示）。
+  const keyStates = () => page.locator('[data-confirm-key]').evaluateAll((keys) => Object.fromEntries(keys.map((key) => [key.dataset.confirmKey, [key.dataset.confirmKeyState, key.disabled]])))
+  const wordKeys = new Set(answer.map((char) => char.toLowerCase()))
+  for (const [key, [state, disabled]] of Object.entries(await keyStates())) {
+    assert.equal(state, wordKeys.has(key) ? 'open' : 'unused', `${round}回目の始め：${key} の状態`)
+    assert.equal(disabled, !wordKeys.has(key), `${round}回目の始め：${key} の押せる・押せない`)
   }
-  // キーは押したあとも消えず、26字が残る。
+  // 語に使う文字でも、順が違うキーは揺れて置けない。
+  const wrongKey = [...wordKeys].find((key) => key !== answer[0].toLowerCase())
+  if (wrongKey) {
+    await page.locator(`[data-confirm-key="${wrongKey}"]`).click()
+    assert.equal(await page.locator('[data-confirm-slot="filled"]').count(), 0, '違う文字が置けた')
+  }
+  for (const [index, char] of answer.entries()) {
+    const key = char.toLowerCase()
+    await page.locator(`[data-confirm-key="${key}"]`).click()
+    // その文字を使い切ったキーは薄灰色（used）で押せない。まだ残るキーは押せる。
+    const rest = answer.slice(index + 1).some((other) => other.toLowerCase() === key)
+    const [state, disabled] = (await keyStates())[key]
+    assert.equal(state, rest ? 'open' : 'used', `${round}回目：${key} を押したあとの状態`)
+    assert.equal(disabled, !rest)
+  }
+  // 押したあともキーは消えず、26字が残る。
   assert.equal(await page.locator('[data-confirm-key-row="0"] [data-confirm-key], [data-confirm-key-row="1"] [data-confirm-key], [data-confirm-key-row="2"] [data-confirm-key]').count(), 26)
   assert.equal(await page.locator('[data-confirm-slot="filled"]').count(), answer.length)
   if (expectedMeaning) {

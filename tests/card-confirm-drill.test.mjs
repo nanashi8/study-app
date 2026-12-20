@@ -14,6 +14,8 @@ import {
   confirmDrillPuzzle,
   confirmExtraKeys,
   confirmKeyFor,
+  confirmKeyRemaining,
+  confirmKeyState,
   confirmRoundComplete,
   confirmRoundShowsModel,
 } from '../src/lib/confirmDrill.js'
@@ -277,4 +279,35 @@ test('文字は QWERTY の3段（a〜z の26字）のキーボードで、確認
   const drill = read('src/components/CardConfirmDrill.jsx')
   assert.doesNotMatch(drill, /spellingTiles|data-confirm-tile/)
   assert.match(drill, /if \(key !== confirmKeyFor\(puzzle\.answer\[placed\]\)\) \{/)
+})
+
+test('押せるのは語に使う文字のキーだけで、使い切ったキーは薄灰色（全項目の全文字の位置で数える。2026-12-21 の追加の指示）', () => {
+  const letters = CONFIRM_KEYBOARD_ROWS.flat()
+  let positions = 0
+  for (const [list, engine] of [[ALL_WORDS, 'word'], [PHRASES, 'phrase']]) {
+    for (const item of list) {
+      const puzzle = confirmDrillPuzzle(item, engine)
+      if (!puzzle) continue
+      const wordKeys = new Set(puzzle.answer.map(confirmKeyFor))
+      for (let placed = 0; placed <= puzzle.answer.length; placed += 1) {
+        positions += 1
+        const remaining = confirmKeyRemaining(puzzle, placed)
+        // 次の枠の文字のキーは必ず押せる。
+        if (placed < puzzle.answer.length) assert.equal(confirmKeyState(puzzle, placed, confirmKeyFor(puzzle.answer[placed])), 'open', `${item.id} の ${placed} 文字目のキーが押せない`)
+        for (const key of [...letters, ...confirmExtraKeys(puzzle)]) {
+          const expected = (remaining.get(key) ?? 0) > 0 ? 'open' : wordKeys.has(key) ? 'used' : 'unused'
+          assert.equal(confirmKeyState(puzzle, placed, key), expected)
+        }
+      }
+    }
+  }
+  assert.ok(positions > 90000, `${positions} 位置しか確かめていない`)
+  const apple = confirmDrillPuzzle({ word: 'apple' }, 'word')
+  assert.equal(confirmKeyState(apple, 1, 'p'), 'open')
+  assert.equal(confirmKeyState(apple, 2, 'p'), 'open')
+  assert.equal(confirmKeyState(apple, 3, 'p'), 'used')
+  assert.equal(confirmKeyState(apple, 0, 'q'), 'unused')
+  const drill = read('src/components/CardConfirmDrill.jsx')
+  assert.match(drill, /disabled=\{state !== 'open'\}/)
+  assert.match(drill, /state === 'used' && 'border-slate-200 bg-slate-200 text-ink\/35'/)
 })

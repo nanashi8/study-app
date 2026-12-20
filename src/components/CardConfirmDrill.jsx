@@ -6,6 +6,7 @@ import {
   confirmDrillPuzzle,
   confirmExtraKeys,
   confirmKeyFor,
+  confirmKeyState,
   confirmRoundComplete,
   confirmRoundShowsModel,
 } from '../lib/confirmDrill.js'
@@ -227,17 +228,23 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
                 <div key={rowIndex} className="flex justify-center gap-1" data-confirm-key-row={rowIndex}>
                   {row.map((key) => {
                     const shaking = shake?.key === key
+                    const state = confirmKeyState(puzzle, placed, key)
                     return (
                       <button
                         key={`${key}-${shaking ? shake.at : 0}`}
                         type="button"
-                        disabled={roundDone}
+                        disabled={state !== 'open'}
                         onClick={() => press(key)}
                         onAnimationEnd={() => setShake((current) => (current?.key === key ? null : current))}
                         data-confirm-key={key}
+                        data-confirm-key-state={state}
                         className={cx(
-                          'grid h-11 w-[calc((100%-2.25rem)/10)] max-w-11 place-items-center rounded-lg border-2 font-display text-xl font-extrabold transition-all disabled:opacity-40',
-                          'border-brand-100 bg-white text-ink shadow-sm active:scale-95 active:bg-brand-50',
+                          'grid h-11 w-[calc((100%-2.25rem)/10)] max-w-11 place-items-center rounded-lg border-2 font-display text-xl font-extrabold transition-all',
+                          state === 'open' && 'border-brand-100 bg-white text-ink shadow-sm active:scale-95 active:bg-brand-50',
+                          // 押して使い切ったキーは薄灰色。
+                          state === 'used' && 'border-slate-200 bg-slate-200 text-ink/35',
+                          // 語に使わないキーは押せず、薄く見せる。
+                          state === 'unused' && 'border-transparent bg-transparent text-ink/20',
                           shaking && 'animate-shake border-rose-400 bg-wrong-soft text-rose-700',
                         )}
                       >

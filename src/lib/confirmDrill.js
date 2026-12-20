@@ -40,3 +40,20 @@ export const confirmKeyFor = (char) => String(char).toLowerCase()
 export function confirmExtraKeys(puzzle) {
   return [...new Set((puzzle?.answer ?? []).map(confirmKeyFor).filter((key) => !KEYBOARD_LETTERS.has(key)))]
 }
+
+// 押せるのは、その語の答えに使う文字のキーだけ（2026-12-21 の追加の指示）。まだ入れていない枠に残る数を
+// キーごとに数え、0 のキーは押せない（使い切ったキーは薄灰色、語に使わないキーは薄く見せる）。
+export function confirmKeyRemaining(puzzle, placed = 0) {
+  const remaining = new Map()
+  for (const char of (puzzle?.answer ?? []).slice(placed)) {
+    const key = confirmKeyFor(char)
+    remaining.set(key, (remaining.get(key) ?? 0) + 1)
+  }
+  return remaining
+}
+
+/** キーの見え方：'open'（押せる）・'used'（語に使うが使い切った＝薄灰色）・'unused'（語に使わない）。 */
+export function confirmKeyState(puzzle, placed, key) {
+  if ((confirmKeyRemaining(puzzle, placed).get(key) ?? 0) > 0) return 'open'
+  return (puzzle?.answer ?? []).some((char) => confirmKeyFor(char) === key) ? 'used' : 'unused'
+}
