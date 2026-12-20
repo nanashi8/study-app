@@ -7,7 +7,7 @@
   "sessions": [
     "48df792f-03c4-4b98-b555-7cda1d5eb331"
   ],
-  "status": "open",
+  "status": "done",
   "decisions": [
     "対象は英単語の暗記に差し込む10語の文章（WordSentenceQuestion の study）。今は文章の語を押すと文章の下と一覧の両方に意味が出るが、一覧の語（「押すと意味」の行）は押せない。一覧の語の部分を押すボタンにし、文章の語を押したときと同じ opened を切り替える（もう一度押すと閉じる）。覚えた／まだのボタンはそのまま。意味・スペルのテストは答えを見せることになるので変えない。"
   ],
@@ -25,7 +25,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更の全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "00c1c924 で全教材監査を通して main に push し、公開の処理が通った"
     }
   ]
 }
