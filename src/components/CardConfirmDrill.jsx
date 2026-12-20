@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { currentContentSettings } from '../store/useStore.js'
+import { currentContentSettings, useContentSettings } from '../store/useStore.js'
 import { spellingTiles } from '../lib/spellingPuzzle.js'
 import { confirmDrillMeaning, confirmDrillPuzzle, confirmRoundComplete, confirmRoundShowsModel } from '../lib/confirmDrill.js'
-import { normalizeConfirmRounds } from '../lib/confirmRounds.js'
+import { confirmAdvanceDelay, normalizeConfirmRounds } from '../lib/confirmRounds.js'
 import { MeaningText } from './MeaningText.jsx'
 import { Lightbulb } from './Icons.jsx'
 import { Button, cx } from './ui.jsx'
 
-// その回を終えて（並べ終え、意味を見て）から次の回へ移るまでの間。並べた枠と意味を目で確かめられるようにする。
-const ROUND_PAUSE_MS = 600
+// その回を終えて（並べ終え、意味を見て）から次の回へ移る移り方は、画面下部の枠の「確認」で選ぶ（設定 confirmAdvance：
+// すぐ＝0.6秒・1.5秒・3秒・次へを押す、2026-12-20）。並べた枠と意味を目で確かめられるように、すぐでも少し置く。
 
 const headingOf = (item, engine) => (engine === 'phrase' ? item.phrase : item.word)
 
@@ -105,6 +105,10 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
   const [shake, setShake] = useState(null)
   const [meaningShown, setMeaningShown] = useState(false)
   const [step, setStep] = useState('spell')
+  // 「次へを押す」のとき、その回を終えて「次へ」を待っている。
+  const [waitingNext, setWaitingNext] = useState(false)
+  // 移り方は練習の途中で下部の枠から変えても、次に回を終えたときから効く。
+  const advanceDelay = confirmAdvanceDelay(useContentSettings().confirmAdvance)
   const tilesByRound = useRef({})
   const timer = useRef(null)
 
@@ -121,21 +125,29 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
   const roundDone = placed >= puzzle.answer.length
   const meaning = confirmDrillMeaning(item)
 
-  // 並べ終えたかと意味を見たかの両方がそろったら、間を置いて次の回（最後なら「まだ」「覚えた」）へ。
+  const advance = () => {
+    clearTimeout(timer.current)
+    setWaitingNext(false)
+    if (round + 1 >= rounds) {
+      setStep('choose')
+      return
+    }
+    setRound(round + 1)
+    setPlaced(0)
+    setUsed(new Set())
+    setShake(null)
+    setMeaningShown(false)
+  }
+
+  // 並べ終えたかと意味を見たかの両方がそろったら、選んだ移り方で次の回（最後なら「まだ」「覚えた」）へ。
   const finishRoundIf = (state) => {
     if (!confirmRoundComplete(state)) return
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => {
-      if (round + 1 >= rounds) {
-        setStep('choose')
-        return
-      }
-      setRound(round + 1)
-      setPlaced(0)
-      setUsed(new Set())
-      setShake(null)
-      setMeaningShown(false)
-    }, ROUND_PAUSE_MS)
+    if (advanceDelay === null) {
+      setWaitingNext(true)
+      return
+    }
+    timer.current = setTimeout(advance, advanceDelay)
   }
 
   const place = (tile) => {
@@ -204,6 +216,11 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
             <div className="mt-1 w-full">
               <MeaningBlackout meaning={meaning} shown={meaningShown} onShow={showMeaning} />
             </div>
+            {waitingNext && (
+              <Button full size="lg" className="mt-4" onClick={advance} data-card-confirm-next>
+                {round + 1 >= rounds ? '次へ（まだ・覚えたを選ぶ）' : `次へ（${round + 2}回目）`}
+              </Button>
+            )}
           </div>
           <div className="mx-auto mt-4 w-full max-w-xl">
             <div className="flex flex-wrap justify-center gap-2" data-card-confirm-tiles>

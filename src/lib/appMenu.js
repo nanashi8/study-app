@@ -32,6 +32,7 @@ export const CONTENT_SETTING_GROUPS = Object.freeze([
       'vocabMix',
       'wordSentenceInsert',
       'confirmRounds',
+      'confirmAdvance',
       'dailyGoal',
     ]),
   }),
@@ -58,10 +59,10 @@ const STUDY_MIX = ['vocabMix']
 // 英単語・熟語・構文の暗記カードは、読み上げる範囲に合わせて意味と例文の意味を日本語の声で読む。
 const CARD_SPEECH = ['autoSpeak', 'speechRange', 'ttsJapaneseVoiceURI', ...ENGLISH_SPEECH]
 // 英単語の暗記・意味・スペルは、10問ごとに10語の文章の問題を差し込むかを選ぶ（画面下部の「出題」にも置く）。
-// 英単語・熟語・構文の暗記は、「確認」でスペルを並べる回数を選ぶ（画面下部の「確認」にも置く、2026-12-19）。
-const WORD_STUDY = ['revealAnswers', 'hideSpelling', 'sessionSize', 'dailyGoal', 'showPhonetic', 'wordSentenceInsert', 'confirmRounds', ...CARD_SPEECH]
+// 英単語・熟語・構文の暗記は、「確認」でスペルを並べる回数（2026-12-19）と回と回の間の移り方（2026-12-20）を選ぶ（画面下部の「確認」にも置く）。
+const WORD_STUDY = ['revealAnswers', 'hideSpelling', 'sessionSize', 'dailyGoal', 'showPhonetic', 'wordSentenceInsert', 'confirmRounds', 'confirmAdvance', ...CARD_SPEECH]
 const WORD_TEST = ['sessionSize', 'autoAdvanceCorrect', 'wordSentenceInsert', ...ENGLISH_SPEECH]
-const PHRASE_STUDY = ['revealAnswers', 'hideSpelling', 'sessionSize', 'dailyGoal', 'confirmRounds', ...CARD_SPEECH]
+const PHRASE_STUDY = ['revealAnswers', 'hideSpelling', 'sessionSize', 'dailyGoal', 'confirmRounds', 'confirmAdvance', ...CARD_SPEECH]
 const PHRASE_TEST = ['sessionSize', 'autoAdvanceCorrect', ...ENGLISH_SPEECH]
 // 語源・古典・漢文のカードの暗記と、正誤をすぐ示すテスト。
 const CARD_STUDY = ['revealAnswers', 'sessionSize', 'dailyGoal']

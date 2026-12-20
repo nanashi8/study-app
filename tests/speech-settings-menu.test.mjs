@@ -226,6 +226,8 @@ test('共通メニューから保存される学習・音声・コンテンツ�
     'wordSentenceInsert',
     // 2026-12-19：英単語・熟語の暗記の「確認」でスペルを並べる回数（requests/2026-12-19-card-confirm-drill.json）。
     'confirmRounds',
+    // 2026-12-20：「確認」の書き取りの回と回の間の移り方（requests/2026-12-20-card-confirm-drill-flow-setting.json）。
+    'confirmAdvance',
   ])
 
   assert.match(source, /data-settings-central-panel/)

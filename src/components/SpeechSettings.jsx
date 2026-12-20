@@ -24,7 +24,7 @@ import {
   vocabMixStep,
 } from '../lib/vocabMix.js'
 import { SPEECH_RANGES, normalizeSpeechRange } from '../lib/speechRange.js'
-import { CONFIRM_ROUNDS, normalizeConfirmRounds } from '../lib/confirmRounds.js'
+import { CONFIRM_ADVANCE, CONFIRM_ROUNDS, normalizeConfirmAdvance, normalizeConfirmRounds } from '../lib/confirmRounds.js'
 import {
   ENGLISH_SETTING_SCOPES,
   SETTING_SCOPES,
@@ -222,6 +222,7 @@ function comparableSettingValue(key, value) {
   if (key === 'vocabMix') return normalizeVocabMix(value)
   if (key === 'speechRange') return normalizeSpeechRange(value)
   if (key === 'confirmRounds') return normalizeConfirmRounds(value)
+  if (key === 'confirmAdvance') return normalizeConfirmAdvance(value)
   if (key === 'ttsVoiceURI' || key === 'ttsJapaneseVoiceURI') return value || null
   return value
 }
@@ -532,6 +533,40 @@ function ConfirmRoundsSetting() {
   )
 }
 
+function ConfirmAdvanceSetting() {
+  const confirmAdvance = useSettingField('confirmAdvance')
+  const advance = normalizeConfirmAdvance(confirmAdvance.value)
+  const current = CONFIRM_ADVANCE.find((option) => option.id === advance)
+
+  return (
+    <SettingRow
+      title="「確認」の回と回の間の移り方"
+      desc={`${confirmAdvance.mixed ? '' : `現在 ${current.label}・`}スペルを並べ終えて黒塗りの意味を確かめたあと、次の回（最後の回なら「まだ」「覚えた」）へ移る移り方です。学習中は画面下部の「確認」でも変えられます`}
+      mixed={confirmAdvance.mixed}
+      stacked
+    >
+      <div className="grid grid-cols-4 gap-2">
+        {CONFIRM_ADVANCE.map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            onClick={() => confirmAdvance.set(option.id)}
+            aria-pressed={!confirmAdvance.mixed && advance === option.id}
+            className={cx(
+              'min-h-11 rounded-xl px-1 text-sm font-extrabold transition-colors',
+              !confirmAdvance.mixed && advance === option.id
+                ? 'bg-brand-500 text-white'
+                : 'bg-brand-50 text-brand-700',
+            )}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </SettingRow>
+  )
+}
+
 function VocabMixSetting() {
   const vocabMix = useSettingField('vocabMix')
 
@@ -608,6 +643,7 @@ const SETTING_CONTROLS = {
   vocabMix: VocabMixSetting,
   wordSentenceInsert: WordSentenceInsertSetting,
   confirmRounds: ConfirmRoundsSetting,
+  confirmAdvance: ConfirmAdvanceSetting,
   dailyGoal: DailyGoalSetting,
   ttsRate: SpeechRateSetting,
   ttsVoiceURI: EnglishVoiceSetting,

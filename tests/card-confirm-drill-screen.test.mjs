@@ -220,3 +220,57 @@ test('熟語の暗記：記号は枠にせず見せ、既定の3回で並べて�
   await page.waitForTimeout(500)
   assert.equal(await page.locator('[data-study-dock-tab="confirm"]').count(), 0)
 })
+
+// 回と回の間の移り方（requests/2026-12-20-card-confirm-drill-flow-setting.json の dock-control・drill-follows-setting）。
+// 自動の代表に3秒、もう1つは「次へを押す」を開く。値ごとの待ち時間は tests/card-confirm-drill.test.mjs で全件。
+async function chooseAdvance(id) {
+  expectedMeaning = null
+  await page.locator('[data-study-dock-tab="confirm"]').click()
+  await page.locator(`[data-confirm-advance="${id}"]`).click()
+  assert.equal(await page.locator(`[data-confirm-advance="${id}"]`).getAttribute('aria-pressed'), 'true')
+  assert.deepEqual(await page.locator('[data-confirm-advance]').allInnerTexts(), ['すぐ', '1.5秒', '3秒', '次へを押す'])
+}
+
+test('下部の枠で「次へを押す」を選ぶと、回を終えても「次へ」を押すまで移らず、最後の回のあとも押してから「まだ／覚えた」へ移る', async () => {
+  await openStudy('vocabStudy', { source: { type: 'deck', ids: [SHORT_WORD.id, LONG_WORD.id], preserveOrder: true }, title: '移り方の代表' })
+  await chooseRounds(2)
+  await chooseAdvance('tap')
+  await assertNoOverflow('[data-study-dock]', '下部の枠の確認')
+  const answer = spellingPuzzleForWord(SHORT_WORD).answer
+  await page.locator('[data-card-confirm-open]').click()
+  await page.waitForSelector('[data-card-confirm-drill]')
+  for (let round = 1; round <= 2; round += 1) {
+    await spellRound(answer, round, 2, { model: round === 1 })
+    await page.waitForTimeout(1200)
+    assert.equal(await page.locator(`[data-card-confirm-round="${round}"]`).count(), 1, `${round}回目：次へを押す前に移った`)
+    const next = page.locator('[data-card-confirm-next]')
+    assert.equal(await next.innerText(), round === 1 ? '次へ（2回目）' : '次へ（まだ・覚えたを選ぶ）')
+    await assertNoOverflow('[data-card-confirm-drill]', `${round}回目の次へ`)
+    await next.click()
+  }
+  await page.waitForSelector('[data-card-confirm-step="choose"]')
+  await page.locator('[data-card-confirm-answer="remembered"]').click()
+  await page.waitForSelector('[data-card-swipe-region]')
+  // 選んだ移り方は英単語の教材の設定に残る。
+  assert.equal(await store(() => window.__confirmTest.store.getState().settings.byContent?.vocabLevels?.confirmAdvance), 'tap')
+})
+
+test('下部の枠で「3秒」を選ぶと、回を終えて3秒たつまで移らず、たつと「次へ」を押さずに移る（熟語の暗記）', async () => {
+  await openStudy('phraseStudy', { source: { type: 'phraseList', ids: [OTHER_PHRASE.id, TEMPLATE.id], preserveOrder: true }, title: '移り方の代表' })
+  await page.locator('[data-study-dock-tab="confirm"]').click()
+  // 熟語の教材ではまだ変えていないので、既定の「すぐ」。
+  assert.equal(await page.locator('[data-confirm-advance="quick"]').getAttribute('aria-pressed'), 'true')
+  await chooseRounds(1)
+  await chooseAdvance('slow')
+  const answer = spellingPuzzleForPhrase(OTHER_PHRASE).answer
+  await page.locator('[data-card-confirm-open]').click()
+  await page.waitForSelector('[data-card-confirm-drill]')
+  await spellRound(answer, 1, 1, { model: true })
+  const finishedAt = Date.now()
+  await page.waitForTimeout(2000)
+  assert.equal(await page.locator('[data-card-confirm-step="spell"]').count(), 1, '3秒たつ前に移った')
+  assert.equal(await page.locator('[data-card-confirm-next]').count(), 0, '自動なのに次へのボタンが出た')
+  await page.waitForSelector('[data-card-confirm-step="choose"]', { timeout: 5000 })
+  assert.ok(Date.now() - finishedAt >= 2900, '3秒より早く移った')
+  assert.equal(await store(() => window.__confirmTest.store.getState().settings.byContent?.phrases?.confirmAdvance), 'slow')
+})

@@ -1,6 +1,7 @@
 // 英単語・熟語の暗記の「確認」（書き取りの練習）を確かめる。依頼 requests/2026-12-19-card-confirm-drill.json の
 // design-confirmed・confirm-button-screens・drill-all-items・dock-count と、
-// requests/2026-12-19-card-confirm-drill-meaning-each-round.json の design-confirmed・drill-all-items。
+// requests/2026-12-19-card-confirm-drill-meaning-each-round.json の design-confirmed・drill-all-items、
+// requests/2026-12-20-card-confirm-drill-flow-setting.json の setting-values（回と回の間の移り方）。
 // 画面で押して確かめることは tests/card-confirm-drill-screen.test.mjs。
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -9,8 +10,12 @@ import { ALL_WORDS } from '../src/data/vocab.js'
 import { PHRASES } from '../src/data/phrases.js'
 import { confirmDrillMeaning, confirmDrillPuzzle, confirmRoundComplete, confirmRoundShowsModel } from '../src/lib/confirmDrill.js'
 import {
+  CONFIRM_ADVANCE,
+  CONFIRM_ADVANCE_DEFAULT,
   CONFIRM_DRILL_SCREENS,
   CONFIRM_ROUNDS,
+  confirmAdvanceDelay,
+  normalizeConfirmAdvance,
   CONFIRM_ROUNDS_DEFAULT,
   confirmDrillScreen,
   normalizeConfirmRounds,
@@ -166,7 +171,7 @@ test('画面下部の枠の「確認」は英単語・熟語の暗記でだけ�
     assert.equal(confirmDrillScreen(screen), false, `${screen} に「確認」を出している`)
   }
   const dock = read('src/components/SpeechConsole.jsx')
-  assert.match(dock, /confirm: Object\.freeze\(\{ label: '確認', name: '確認でスペルを並べる回数' \}\)/)
+  assert.match(dock, /confirm: Object\.freeze\(\{ label: '確認', name: '確認の書き取りの回数と移り方' \}\)/)
   assert.match(dock, /confirmDrill: confirmDrillScreen\(screen\),/)
   assert.match(dock, /if \(id === 'confirm'\) return <ConfirmDrillConsole titled=\{!shared\} \/>/)
   const console = read('src/components/ConfirmDrillConsole.jsx')
@@ -184,4 +189,52 @@ test('画面下部の枠の「確認」は英単語・熟語の暗記でだけ�
   }
   assert.ok(!items.find((item) => item.screen === 'kotenList').settings.includes('confirmRounds'))
   assert.match(read('src/components/SpeechSettings.jsx'), /confirmRounds: ConfirmRoundsSetting,/)
+})
+
+test('3つ目の依頼で利用者に確かめた移り方（回と回の間・すぐ・1.5秒・3秒・次へを押す・既定はすぐ）が依頼台帳にある', () => {
+  const ledger = JSON.parse(read('requests/2026-12-20-card-confirm-drill-flow-setting.json'))
+  const decided = ledger.decisions.join('\n')
+  for (const words of ['回と回の間の移り方', '「すぐ（0.6秒）」「1.5秒」「3秒」「次へを押す」', '既定は今と同じ「すぐ」', '画面下部の枠の「確認」']) {
+    assert.ok(decided.includes(words), `決めたことに「${words}」がない`)
+  }
+})
+
+test('回と回の間の移り方は すぐ（0.6秒）・1.5秒・3秒・次へを押す の4つ（既定はすぐ）で、知らない値は既定に直す', () => {
+  assert.deepEqual(CONFIRM_ADVANCE.map((option) => [option.id, option.label, option.ms]), [
+    ['quick', 'すぐ', 600],
+    ['medium', '1.5秒', 1500],
+    ['slow', '3秒', 3000],
+    ['tap', '次へを押す', null],
+  ])
+  assert.equal(CONFIRM_ADVANCE_DEFAULT, 'quick')
+  for (const option of CONFIRM_ADVANCE) {
+    assert.equal(normalizeConfirmAdvance(option.id), option.id)
+    assert.equal(confirmAdvanceDelay(option.id), option.ms)
+  }
+  for (const value of [undefined, null, '', 'fast', 600, 'constructor', 'toString', true]) {
+    assert.equal(normalizeConfirmAdvance(value), 'quick', `${String(value)} を既定に直さない`)
+    assert.equal(confirmAdvanceDelay(value), 600)
+  }
+  assert.deepEqual(normalizeContentOverrides({ vocabLevels: { confirmAdvance: 'x' }, phrases: { confirmAdvance: 'tap' } }), {
+    vocabLevels: { confirmAdvance: 'quick' },
+    phrases: { confirmAdvance: 'tap' },
+  })
+  const store = read('src/store/useStore.js')
+  assert.match(store, /confirmAdvance: CONFIRM_ADVANCE_DEFAULT,/)
+  assert.match(store, /normalized\.confirmAdvance = normalizeConfirmAdvance\(normalized\.confirmAdvance\)/)
+  // 書き取りは移り方を今の教材の設定から読み、「次へを押す」は「次へ」を押すまで移らない。
+  const drill = read('src/components/CardConfirmDrill.jsx')
+  assert.match(drill, /const advanceDelay = confirmAdvanceDelay\(useContentSettings\(\)\.confirmAdvance\)/)
+  assert.match(drill, /if \(advanceDelay === null\) \{\n\s+setWaitingNext\(true\)\n\s+return\n\s+\}\n\s+timer\.current = setTimeout\(advance, advanceDelay\)/)
+  assert.doesNotMatch(drill, /ROUND_PAUSE_MS/)
+  // 下部の枠とメニューの設定の両方で選べ、英単語・熟語の教材で効く。
+  const console = read('src/components/ConfirmDrillConsole.jsx')
+  assert.match(console, /onClick=\{\(\) => setSetting\('confirmAdvance', option\.id\)\}/)
+  assert.match(console, /aria-pressed=\{advance === option\.id\}/)
+  assert.ok(CONTENT_SETTING_GROUPS.find((group) => group.id === 'study').settings.includes('confirmAdvance'))
+  const items = APP_MENU_SECTIONS.flatMap((section) => section.items)
+  for (const screen of ['vocabLevels', 'phrases']) {
+    assert.ok(items.find((item) => item.screen === screen).settings.includes('confirmAdvance'), `${screen} の設定に移り方がない`)
+  }
+  assert.match(read('src/components/SpeechSettings.jsx'), /confirmAdvance: ConfirmAdvanceSetting,/)
 })

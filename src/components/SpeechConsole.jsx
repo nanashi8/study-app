@@ -187,7 +187,7 @@ const DOCK_PANELS = Object.freeze({
   custom: Object.freeze({ label: '編集', name: '自作カードの作成・編集' }),
   speech: Object.freeze({ label: '音声', name: '読み上げ' }),
   mix: Object.freeze({ label: '出題', name: '出題バランス' }),
-  confirm: Object.freeze({ label: '確認', name: '確認でスペルを並べる回数' }),
+  confirm: Object.freeze({ label: '確認', name: '確認の書き取りの回数と移り方' }),
   book: Object.freeze({ label: '単語帳', name: '単語帳の登録先' }),
 })
 // 押した結果を見せるために「単語帳」を前に出しておく時間（ミリ秒）。そのあとは元の切り替えに戻す。
