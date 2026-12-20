@@ -368,7 +368,7 @@
   "questions": [
     {
       "id": "gd_ib_kanna#q1",
-      "hash": "8ec3a64247cecb65",
+      "hash": "501b94fe6e399b13",
       "verdict": "ok"
     },
     {
@@ -378,12 +378,12 @@
     },
     {
       "id": "gd_ib_kanna#q3",
-      "hash": "17698e16977cf5be",
+      "hash": "c3bde9a9c94fe73b",
       "verdict": "ok"
     },
     {
       "id": "gd_ib_kanna#q4",
-      "hash": "de5aa5d7b63c0049",
+      "hash": "3548df78e5cf7a19",
       "verdict": "ok"
     },
     {
@@ -416,7 +416,7 @@
     },
     {
       "id": "gd_ib_bansou#q4",
-      "hash": "b4d50759f6eae9f1",
+      "hash": "3d6340148633f259",
       "verdict": "ok"
     },
     {
@@ -426,7 +426,7 @@
     },
     {
       "id": "gd_ib_bansou#q6",
-      "hash": "8d679aa1ca804992",
+      "hash": "b9e32fc235a9c62c",
       "verdict": "ok"
     },
     {
@@ -454,7 +454,7 @@
     },
     {
       "id": "gd_ib_naosu#q5",
-      "hash": "ab8101aa1e26672c",
+      "hash": "60a4859f3c39a448",
       "verdict": "ok"
     },
     {
@@ -464,7 +464,7 @@
     },
     {
       "id": "gd_ib_hougen#q1",
-      "hash": "dd39887ef044417e",
+      "hash": "491939876cd1251c",
       "verdict": "ok"
     },
     {
@@ -484,7 +484,7 @@
     },
     {
       "id": "gd_ib_hougen#q5",
-      "hash": "c8e33100c212bf11",
+      "hash": "653be917ae56b40e",
       "verdict": "ok"
     },
     {
@@ -494,32 +494,32 @@
     },
     {
       "id": "gd_waiting#culture-civilization",
-      "hash": "09b9bbd8c63dd31b",
+      "hash": "0a7c46a1d72bbbcb",
       "verdict": "ok"
     },
     {
       "id": "gd_waiting#repeated-claim",
-      "hash": "81eb73b85a24dff9",
+      "hash": "db5ed83807307f4e",
       "verdict": "ok"
     },
     {
       "id": "gd_waiting#too-strong",
-      "hash": "048d645b949a6187",
+      "hash": "3fcadccc05bb43e9",
       "verdict": "ok"
     },
     {
       "id": "gd_yohaku#title-theme",
-      "hash": "d63f9cc923058482",
+      "hash": "27dd63ae831cab04",
       "verdict": "ok"
     },
     {
       "id": "gd_yohaku#contrast-one-side",
-      "hash": "fc9d1a5ecc6c4ce2",
+      "hash": "dd437d3c37587c3b",
       "verdict": "ok"
     },
     {
       "id": "gd_yohaku#outside-text",
-      "hash": "243667c7fc2f04c4",
+      "hash": "b2e1ea170dae6588",
       "verdict": "ok"
     },
     {
@@ -539,12 +539,12 @@
     },
     {
       "id": "gd_failure#connectives",
-      "hash": "3771ed4b4ef676e6",
+      "hash": "15f77d6f8ddd1991",
       "verdict": "ok"
     },
     {
       "id": "gd_failure#claim-example-figure",
-      "hash": "d486682f81a9193e",
+      "hash": "70e7680ed9efb9b2",
       "verdict": "fixed",
       "fixes": [
         "正解アの説明が「すぐ後の第13・14文の主張」としていたが、第13文「種が芽を出すには、それを育てる土がいる」はたとえの続きで主張ではない。第13文でたとえを続け、第14文の主張につながる、に直した。"
@@ -552,12 +552,12 @@
     },
     {
       "id": "gd_failure#stacked-conclusions",
-      "hash": "5a36d151ae33727e",
+      "hash": "97563bd5ef9ea6a2",
       "verdict": "ok"
     },
     {
       "id": "gd_utsuroi#quoted-classics",
-      "hash": "daa9e4780835a1e3",
+      "hash": "c6bf8c99f4e1e3eb",
       "verdict": "ok"
     },
     {
@@ -567,22 +567,22 @@
     },
     {
       "id": "gd_utsuroi#last-two",
-      "hash": "741ba36b1e1f1ace",
+      "hash": "94f27d8e70f332eb",
       "verdict": "ok"
     },
     {
       "id": "gd_mayou#long-text-skeleton",
-      "hash": "fc92b066c4746c10",
+      "hash": "e360a5da0cff79ab",
       "verdict": "ok"
     },
     {
       "id": "gd_mayou#split-choice",
-      "hash": "e5f95758e651bdc9",
+      "hash": "613471a081b76791",
       "verdict": "ok"
     },
     {
       "id": "gd_mayou#summary-steps",
-      "hash": "981d9d540d634c82",
+      "hash": "64c7ea8c5dd516fa",
       "verdict": "ok"
     },
     {
@@ -592,7 +592,7 @@
     },
     {
       "id": "gd_kiroku#explain-line",
-      "hash": "c42427e1a520be65",
+      "hash": "4514c184c3562756",
       "verdict": "ok"
     },
     {
@@ -617,27 +617,27 @@
     },
     {
       "id": "gd_radio#around-blank",
-      "hash": "ff884a899a1b2ea7",
+      "hash": "b3233cb6720d1b86",
       "verdict": "ok"
     },
     {
       "id": "gd_radio#genre-target",
-      "hash": "cfa533ef3c23945f",
+      "hash": "a3dd76e43a0e6401",
       "verdict": "ok"
     },
     {
       "id": "gd_radio#keywords-to-answer",
-      "hash": "c56507f86a63dad5",
+      "hash": "d10236fc071e0c15",
       "verdict": "ok"
     },
     {
       "id": "gd_toi#between-sentences",
-      "hash": "903aefaa7982a75b",
+      "hash": "4c18ee645d6880e6",
       "verdict": "ok"
     },
     {
       "id": "gd_toi#connectives",
-      "hash": "83066af8fbc79339",
+      "hash": "01ed974548d43ada",
       "verdict": "ok"
     },
     {
@@ -650,12 +650,12 @@
     },
     {
       "id": "gd_ct_mitate#q1",
-      "hash": "309cc7f4b1654287",
+      "hash": "bc1deb8d883e35e6",
       "verdict": "ok"
     },
     {
       "id": "gd_ct_mitate#q2",
-      "hash": "4f33faaff842931f",
+      "hash": "6cfbd78f4f4d3fb7",
       "verdict": "ok"
     },
     {
@@ -665,7 +665,7 @@
     },
     {
       "id": "gd_ct_mitate#q4",
-      "hash": "80f2fed84da33788",
+      "hash": "c51403a6af7f59c4",
       "verdict": "ok"
     },
     {
@@ -675,12 +675,12 @@
     },
     {
       "id": "gd_ct_kaku#q1",
-      "hash": "0af8be19b60e38c1",
+      "hash": "85a2a60358abc87c",
       "verdict": "ok"
     },
     {
       "id": "gd_ct_kaku#q2",
-      "hash": "1f770e6d270437f9",
+      "hash": "23144db737a55f1e",
       "verdict": "ok"
     },
     {
@@ -690,7 +690,7 @@
     },
     {
       "id": "gd_ct_kaku#q4",
-      "hash": "aa8181990b53e369",
+      "hash": "867563ebb023a0f4",
       "verdict": "ok"
     },
     {
@@ -743,7 +743,7 @@
     },
     {
       "id": "gd_ct_ame#q3",
-      "hash": "0487a698a26ca8cf",
+      "hash": "5b1ccb179b1cbc4c",
       "verdict": "ok"
     },
     {
@@ -753,7 +753,7 @@
     },
     {
       "id": "gd_ct_ame#q5",
-      "hash": "51fda475febe6a7c",
+      "hash": "9ba1f579572b6bba",
       "verdict": "ok"
     },
     {
@@ -763,7 +763,7 @@
     },
     {
       "id": "gd_ct_toshokan#q2",
-      "hash": "df8efc7a2d6117bf",
+      "hash": "28ebed26810cbc38",
       "verdict": "ok"
     },
     {
@@ -804,7 +804,7 @@
     },
     {
       "id": "gd_ct_gomi#q4",
-      "hash": "e7d5223c831fdc33",
+      "hash": "befdc47be17a7408",
       "verdict": "ok"
     },
     {
@@ -819,12 +819,12 @@
     },
     {
       "id": "gd_pv_jikan#q2",
-      "hash": "bf17746e283180fb",
+      "hash": "f71f7be9ffd50181",
       "verdict": "ok"
     },
     {
       "id": "gd_pv_jikan#q3",
-      "hash": "b73e4ee09de185da",
+      "hash": "9cf7553a6d1b9183",
       "verdict": "ok"
     },
     {
@@ -834,7 +834,7 @@
     },
     {
       "id": "gd_pv_jikan#q5",
-      "hash": "fde13a0e49b76729",
+      "hash": "f8959873b91b1828",
       "verdict": "ok"
     },
     {
@@ -844,22 +844,22 @@
     },
     {
       "id": "gd_pv_monogatari#q1",
-      "hash": "c27c02acb330fc18",
+      "hash": "2d1c4a1a0f9982fa",
       "verdict": "ok"
     },
     {
       "id": "gd_pv_monogatari#q2",
-      "hash": "e698a3a8f5a1e5be",
+      "hash": "149861e14f6d96b4",
       "verdict": "ok"
     },
     {
       "id": "gd_pv_monogatari#q3",
-      "hash": "5adbdfc0924abbf5",
+      "hash": "553bae9b934966b1",
       "verdict": "ok"
     },
     {
       "id": "gd_pv_monogatari#q4",
-      "hash": "5c09d96558c07c75",
+      "hash": "95f794a59ca400b0",
       "verdict": "ok"
     },
     {
@@ -874,7 +874,7 @@
     },
     {
       "id": "gd_pv_wakaru#q1",
-      "hash": "00d71827b86a8996",
+      "hash": "d64750312635d584",
       "verdict": "fixed",
       "fixes": [
         "誤りの選択肢エの説明が「第4段落の「この二つ」は前半の「わかりやすい説明」を受けて」としていたが、「この二つ」は第4段落の中の「わかった」と感じることと理解することを指していて、前半を受けてはいない。第4段落の「わかりやすい説明を聞いて「わかった」と感じること」が前半を受けている、に直した。"
@@ -882,12 +882,12 @@
     },
     {
       "id": "gd_pv_wakaru#q2",
-      "hash": "c50843c8b274438b",
+      "hash": "6d5a71a71f286718",
       "verdict": "ok"
     },
     {
       "id": "gd_pv_wakaru#q3",
-      "hash": "5e1fced47d7ebf24",
+      "hash": "54bb7ae0d5fd2fb7",
       "verdict": "ok"
     },
     {
@@ -897,7 +897,7 @@
     },
     {
       "id": "gd_pv_wakaru#q5",
-      "hash": "5246c15be5a743b8",
+      "hash": "cba31e661d40dcb8",
       "verdict": "ok"
     },
     {

@@ -1895,14 +1895,6 @@
    "text": "{isCorrect ? <Check size={12} /> : selected ? <Close size={11} /> : index + 1}"
   },
   {
-   "id": "ba47a6c55f58",
-   "file": "src/components/ReadingRuleCard.jsx",
-   "line": 125,
-   "kind": "session-position",
-   "verdict": "ok",
-   "text": "<span className=\"font-black text-violet-600\">{index + 1}</span>"
-  },
-  {
    "id": "5c383ce9dbc4",
    "file": "src/components/ReadingRuleCard.jsx",
    "line": 168,
@@ -5093,14 +5085,6 @@
    "kind": "data-count",
    "verdict": "ok",
    "text": "{item.label} {item.count}"
-  },
-  {
-   "id": "ea28a57f548c",
-   "file": "src/screens/GendaiRules.jsx",
-   "line": 89,
-   "kind": "session-position",
-   "verdict": "ok",
-   "text": "<span className=\"min-w-0 flex-1\">{`${passage.title}（問${index + 1}）`}</span>"
   },
   {
    "id": "83b3daae6d22",

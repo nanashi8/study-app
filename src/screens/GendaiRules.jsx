@@ -1,18 +1,16 @@
-import { useScreenParam, useStore } from '../store/useStore.js'
-import { GENDAI_COURSES_BY_ID, GENDAI_RULE_PHASES, gendaiLessonsForRule, gendaiRulesByPhase, gendaiRulesForCourse } from '../data/gendai/index.js'
+import { useScreenParam } from '../store/useStore.js'
+import { GENDAI_COURSES_BY_ID, GENDAI_RULE_PHASES, gendaiRulesByPhase, gendaiRulesForCourse } from '../data/gendai/index.js'
 import { readChoice } from '../lib/screenParams.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { GendaiCourseSwitch, readGendaiCourse } from '../components/GendaiCourseSwitch.jsx'
 import { GendaiRuleCard } from '../components/GendaiRuleCard.jsx'
 import { cx } from '../components/ui.jsx'
-import { ArrowRight } from '../components/Icons.jsx'
 import { GENDAI_COLOR } from './GendaiHome.jsx'
 
 const FILTER_ALL = 'all'
 const readPhase = readChoice([FILTER_ALL, ...GENDAI_RULE_PHASES.map((phase) => phase.id)], FILTER_ALL)
 
 export function GendaiRulesScreen() {
-  const navigate = useStore((state) => state.navigate)
   // 段階の絞り込みは params に置き、問題から戻ったときも同じ段階を見られるようにする。
   const [phaseId, setPhaseId] = useScreenParam('phase', readPhase)
   // コースもparamsに置く。ルールと、ルールを使う問題は、そのコースのものだけを見せる。
@@ -74,24 +72,7 @@ export function GendaiRulesScreen() {
 
         <div className="space-y-3">
           {visible.map((rule) => (
-            <GendaiRuleCard key={rule.id} rule={rule}>
-              <div className="mt-3 space-y-1.5 border-t border-slate-100 pt-3">
-                <p className="text-[10px] font-extrabold text-ink/45">このルールを使う問題</p>
-                {gendaiLessonsForRule(rule.id, courseId).map(({ passage, index }) => (
-                  <button
-                    key={`${passage.id}-${index}`}
-                    type="button"
-                    onClick={() => navigate('gendaiLesson', { passageId: passage.id })}
-                    className="flex w-full items-center gap-2 rounded-xl bg-sky-50 px-3 py-2 text-left text-sm font-extrabold text-sky-800"
-                    data-gendai-rule-practice={`${passage.id}#${rule.id}`}
-                  >
-                    <span aria-hidden="true">{passage.emoji}</span>
-                    <span className="min-w-0 flex-1">{`${passage.title}（問${index + 1}）`}</span>
-                    <ArrowRight size={16} />
-                  </button>
-                ))}
-              </div>
-            </GendaiRuleCard>
+            <GendaiRuleCard key={rule.id} rule={rule} />
           ))}
         </div>
       </div>

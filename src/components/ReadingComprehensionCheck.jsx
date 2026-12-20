@@ -10,6 +10,8 @@ import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { ReadingChoiceExplanations } from './ReadingChoiceExplanations.jsx'
 import { ReadingPracticeExplanation } from './ReadingPracticeExplanation.jsx'
 import { ReadingRuleCard } from './ReadingRuleCard.jsx'
+import { MarkText } from './MarkFigure.jsx'
+import { ParaphraseTrail } from './ParaphraseTrail.jsx'
 import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
 import { WordOrderExercise } from './WordOrderExercise.jsx'
 import { isAcceptedAnswer, wordOrderExerciseProps } from '../data/word-order-alternatives.js'
@@ -233,8 +235,9 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
                     {/* その設問の根拠の文を示す解説と、出題した選択肢1件ずつの説明（決まり文句の4段解説は置かない）。 */}
                     <div className="mt-3 rounded-xl bg-white px-3 py-2.5 ring-1 ring-sky-100" data-reading-explanation>
                       <p className="text-[10px] font-extrabold text-sky-700">解説</p>
-                      <p className="mt-0.5 text-sm font-bold leading-relaxed text-ink/75">{question.explain}</p>
+                      <p className="mt-0.5 text-sm font-bold leading-loose text-ink/75"><MarkText>{question.explain}</MarkText></p>
                     </div>
+                    <ParaphraseTrail chains={question.paraphrase} lang="en" className="mt-2" />
                     <ReadingChoiceExplanations
                       passageId={passageId}
                       questionIndex={questionIndex}

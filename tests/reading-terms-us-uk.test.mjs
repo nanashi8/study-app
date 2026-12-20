@@ -29,7 +29,7 @@ test('「赤の文」のように色で文を呼ばない（色は④文型で�
   const READING_FILES = [
     'src/data/mark-guide.js', 'src/data/reading-instructor-guide.js', 'src/data/reading-instructor-notes.js', 'src/data/reading-rules.js',
     'src/data/reading-strategy-tools.js', 'src/data/reading-paragraph-guides.js', 'src/data/reading-keypoints.js', 'src/data/reading-gists.js',
-    'src/data/reading-rule-applications.js', 'src/data/reading-paragraph-applications.js', 'src/data/key-sentences.js',
+    'src/data/reading-rule-figures.js', 'src/data/reading-paragraph-applications.js', 'src/data/key-sentences.js',
     'src/lib/svocReadingGuide.js', 'src/lib/markGuide.js', 'src/lib/reading-grammar.js',
     ...files('src/components').filter((path) => /SvocMarkGuide|SvocReadingGuide|ReadingInstructorSections|ReadingRuleCard|ReadingSteps|MarkFigure/.test(path)),
     'src/screens/ReadingKeyPoints.jsx', 'src/screens/ReadingPrep.jsx', 'src/screens/BasicReadingPrep.jsx',

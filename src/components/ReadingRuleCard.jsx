@@ -1,5 +1,6 @@
 import { getReadingRulePhase, READING_RULE_LEVELS } from '../data/reading-rules.js'
-import { READING_RULE_APPLICATIONS } from '../data/reading-rule-applications.js'
+import { READING_FIGURE_MARKS, READING_RULE_EXAMPLE_MARKS, READING_RULE_FIGURES } from '../data/reading-rule-figures.js'
+import { MarkFigure, MarkText } from './MarkFigure.jsx'
 import { Chip, cx } from './ui.jsx'
 import { InstructorNote } from './ReadingInstructorSections.jsx'
 import { RULE_INSTRUCTOR_NOTES } from '../data/reading-instructor-guide.js'
@@ -107,35 +108,35 @@ export function ReadingRuleTerms({ terms, compact = false, className }) {
   )
 }
 
-// 実際の長文の箇所でルールの手順を当てはめると、何が読み取れるか（requests/2026-12-16-rule-application-references.json）。
-export function ReadingRuleApplication({ ruleId, compact = false, className }) {
-  const use = READING_RULE_APPLICATIONS[ruleId]
-  if (!use) return null
+// ルールを図形でどう使うか（使う目印・図形での読み方・手順）。現代文のルールのカードの「図で確認」と同じ作り
+// （requests/2026-12-20-reading-method-with-marks.json）。特定の長文に当てはめた説明の欄は、その長文の問題の解説へ移した。
+export function ReadingRuleFigure({ ruleId, compact = false, className }) {
+  const figure = READING_RULE_FIGURES[ruleId]
+  if (!figure) return null
   return (
-    <section
-      className={cx('rounded-xl border border-violet-100 bg-violet-50/60', compact ? 'px-2.5 py-2' : 'px-3 py-2.5', className)}
-      data-reading-rule-application={ruleId}
-    >
-      <p className={cx('font-extrabold text-violet-800', compact ? 'text-[11px]' : 'text-xs')}>{'本文で使うと'}</p>
-      <p className={cx('mt-0.5 font-bold text-ink/55', compact ? 'text-[11px]' : 'text-xs')}>{`「${use.title}」の${use.at}`}</p>
-      <p lang="en" className={cx('mt-1.5 font-extrabold leading-relaxed text-ink', compact ? 'text-xs' : 'text-sm')}>{use.en}</p>
-      <ol className="mt-1.5 space-y-1">
-        {use.steps.map((step, index) => (
-          <li key={step} className={cx('flex gap-2 font-bold leading-relaxed text-ink/70', compact ? 'text-[11px]' : 'text-xs')}>
-            <span className="font-black text-violet-600">{index + 1}</span>
-            <span>{step}</span>
-          </li>
+    <figure className={cx('rounded-xl border border-violet-100 bg-violet-50/60', compact ? 'px-2.5 py-2' : 'px-3 py-2.5', className)} data-reading-rule-figure={ruleId}>
+      <figcaption className="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold text-violet-800">
+        {'図で確認'}
+        {figure.marks.map((id) => (
+          <span key={id} className="inline-flex items-center gap-1 rounded-full bg-white px-1.5 py-0.5 ring-1 ring-violet-100" data-reading-rule-figure-mark={id}>
+            <MarkFigure kind={id} word={READING_FIGURE_MARKS[id].word} />
+            <span className="text-[10px] font-bold text-ink/55">{READING_FIGURE_MARKS[id].label}</span>
+          </span>
         ))}
-      </ol>
-      <p className={cx('mt-1.5 rounded-lg bg-white/80 px-2 py-1.5 font-bold leading-relaxed text-violet-900', compact ? 'text-[11px]' : 'text-xs')}>
-        <span className="font-black">{'読み取れたこと：'}</span>{use.found}
-      </p>
-    </section>
+      </figcaption>
+      <p className={cx('mt-1.5 font-bold leading-relaxed text-ink/75', compact ? 'text-xs' : 'text-sm')}><MarkText>{figure.how}</MarkText></p>
+      <div className="mt-2 flex flex-wrap items-center gap-y-1.5">
+        {figure.flow.map((node, index) => (
+          <span key={node} className="inline-flex max-w-full items-center">
+            {index > 0 && <span aria-hidden="true" className="px-1 text-sm font-black text-violet-300">→</span>}
+            <span className="rounded-lg border border-violet-200 bg-white px-2 py-1 text-[11px] font-extrabold leading-snug text-ink/75"><MarkText>{node}</MarkText></span>
+          </span>
+        ))}
+      </div>
+    </figure>
   )
 }
 
-// withApplication … 「本文で使うと」（ある長文の実際の文）を出すか。読む前の①準備と要点のページでは出さない
-// （その長文の中身をばらさない。requests/2026-12-18-reading-key-points-no-spoiler.json）。
 export function ReadingRuleCard({ rule, compact = false, className, withApplication = true }) {
   if (!rule) return null
 
@@ -172,7 +173,7 @@ export function ReadingRuleCard({ rule, compact = false, className, withApplicat
           </ol>
           {rule.diagram && <ReadingRuleDiagram diagram={rule.diagram} className="mt-2" />}
           <ReadingRuleTerms terms={rule.terms} compact className="mt-2" />
-          {withApplication && <ReadingRuleApplication ruleId={rule.id} compact className="mt-2" />}
+          {withApplication && <ReadingRuleFigure ruleId={rule.id} compact className="mt-2" />}
           <InstructorNote text={RULE_INSTRUCTOR_NOTES[rule.id]} compact className="mt-2" />
           <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-2 text-[11px] font-bold leading-relaxed text-amber-900">
             読み違いに注意：{rule.caution}
@@ -215,11 +216,11 @@ export function ReadingRuleCard({ rule, compact = false, className, withApplicat
       <ReadingRuleTerms terms={rule.terms} className="mt-3" />
 
       <div className="mt-3 rounded-xl border-l-4 border-emerald-300 bg-emerald-50 px-3 py-2.5">
-        <p lang="en" className="text-sm font-extrabold leading-relaxed text-ink">{rule.example.en}</p>
+        <p lang="en" className="text-sm font-extrabold leading-loose text-ink"><MarkText>{READING_RULE_FIGURES[rule.id]?.example || READING_RULE_EXAMPLE_MARKS[rule.id] || rule.example.en}</MarkText></p>
         <p className="mt-1 text-xs font-bold leading-relaxed text-emerald-800">{rule.example.ja}</p>
       </div>
 
-      {withApplication && <ReadingRuleApplication ruleId={rule.id} className="mt-3" />}
+      {withApplication && <ReadingRuleFigure ruleId={rule.id} className="mt-3" />}
 
       <InstructorNote text={RULE_INSTRUCTOR_NOTES[rule.id]} className="mt-3" />
 

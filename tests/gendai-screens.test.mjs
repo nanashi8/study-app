@@ -11,6 +11,7 @@
 //   幅     … 開いたどの画面も、375px の幅で横にはみ出さない。
 // GENDAI_SHOTS に書き出し先のフォルダを入れると、画面の写真を残す（人が見て確かめる用）。
 import test, { after, before } from 'node:test'
+import { markTextParts } from '../src/lib/markTextParts.js'
 import assert from 'node:assert/strict'
 import net from 'node:net'
 import { fileURLToPath } from 'node:url'
@@ -177,7 +178,7 @@ test('ポータルの「国語アプリ」から「現代文」を押すとホ�
   assert.equal((await current()).params.course, 'univ')
 })
 
-test('ルールの一覧は7つの段階で、コースを切り替えるとそのコースのルールだけになり、段階で絞り込め、ルールからそのコースの問題の本文へ移れる', async () => {
+test('ルールの一覧は7つの段階で、コースを切り替えるとそのコースのルールだけになり、段階で絞り込める（ルールから特定の問題へ行く入口は置かない）', async () => {
   for (const course of GENDAI_COURSES) {
     await open('gendaiRules', { course: course.id })
     const rules = gendaiRulesForCourse(course.id)
@@ -195,17 +196,9 @@ test('ルールの一覧は7つの段階で、コースを切り替えるとそ�
     }
     await page.getByRole('button', { name: /すべて/ }).first().click()
     await settle()
-    for (const rule of rules) {
-      const targets = await page.locator(`[data-gendai-rule="${rule.id}"] [data-gendai-rule-practice]`).evaluateAll((elements) => elements.map((element) => element.getAttribute('data-gendai-rule-practice').split('#')[0]))
-      assert.ok(targets.length >= 1, `${course.id} ${rule.id}: 使う問題への入口`)
-      for (const id of targets) assert.equal(GENDAI_PASSAGES.find((passage) => passage.id === id).course, course.id, `${course.id} ${rule.id}: ほかのコースの問題`)
-    }
+    // ルールの画面から特定の問題へ行く入口はなくした（2026-12-20、requests/2026-12-20-reading-method-with-marks.json。解き方は各問題の解説に書く）。
+    assert.equal(await page.locator('[data-gendai-rule-practice]').count(), 0)
   }
-  const first = page.locator('[data-gendai-rule-practice]').first()
-  const target = (await first.getAttribute('data-gendai-rule-practice')).split('#')[0]
-  await first.click()
-  await waitScreen('gendaiLesson')
-  assert.equal((await current()).params.passageId, target)
 })
 
 // 答えた直後のその問題の解説を確かめる。
@@ -213,7 +206,10 @@ async function checkExplanation(passage, lesson) {
   const questionId = gendaiQuestionId(passage, lesson)
   const explanation = page.locator(`[data-gendai-explanation="${questionId}"]`)
   await explanation.waitFor({ timeout: 5_000 })
-  assert.ok((await explanation.innerText()).includes(lesson.how), `${questionId}: 当てはめ方`)
+  // 解説の中の 記号{語} は図形として描かれる（字は語だけが出る）。空白は図形の余白で変わるので、詰めて比べる。
+  const howText = markTextParts(lesson.how).map((part) => part.text ?? part.word ?? '').join('').replace(/\s/gu, '')
+  assert.ok((await explanation.innerText()).replace(/\s/gu, '').includes(howText), `${questionId}: 当てはめ方`)
+  if (lesson.paraphrase) assert.equal(await explanation.locator('[data-paraphrase-trail]').count(), 1, `${questionId}: 言い換えを追う図解`)
   if (lesson.type === 'extract') {
     assert.ok((await page.locator(`[data-gendai-question="${questionId}"] [data-gendai-extract-answer]`).innerText()).includes(lesson.answerText), `${questionId}: 抜き出しの答え`)
   } else {
@@ -279,7 +275,8 @@ async function checkCollapse(passage, lesson, index) {
   await closeWith('top')
   await toggle('top').click()
   await explanation.waitFor({ timeout: 5_000 })
-  assert.ok((await explanation.innerText()).includes(lesson.how), `${questionId}: 開き直しても解説が出ない`)
+  const howText = markTextParts(lesson.how).map((part) => part.text ?? part.word ?? '').join('').replace(/\s/gu, '')
+  assert.ok((await explanation.innerText()).replace(/\s/gu, '').includes(howText), `${questionId}: 開き直しても解説が出ない`)
   await closeWith('bottom')
   await toggle('top').click()
   await explanation.waitFor({ timeout: 5_000 })

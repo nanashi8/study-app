@@ -25,6 +25,8 @@ import { ArrowRight, ChevronDown, ChevronUp, Close, Lightbulb, Refresh } from '.
 import { getGendaiDiagram } from '../data/gendai/diagrams.js'
 import { GENDAI_MARK_LEGEND, gendaiDiscourseMarks, splitWithDiscourseMarks } from '../data/gendai/discourse-marks.js'
 import { drawDiscourseMarks } from '../lib/discourseMarkDraw.js'
+import { MarkText } from '../components/MarkFigure.jsx'
+import { ParaphraseTrail } from '../components/ParaphraseTrail.jsx'
 import { registerGendaiMarks } from '../lib/studyDock.js'
 import { ReadingStepTool, ReadingSteps, readReadingStep } from '../components/ReadingSteps.jsx'
 import { GendaiPrepGuide, GendaiStructure } from '../components/GendaiReadingParts.jsx'
@@ -414,8 +416,9 @@ function RuleQuestion({ passage, lesson, index, answer, typed, onType, onChoose,
           {unknown && <p className="text-xs font-bold text-rose-600">正解を確かめよう</p>}
           <div className="rounded-xl bg-sky-50 px-3 py-2.5">
             <p className="text-[10px] font-extrabold text-sky-700">この本文での使い方</p>
-            <p className="mt-0.5 text-sm font-bold leading-relaxed text-ink/75">{lesson.how}</p>
+            <p className="mt-0.5 text-sm font-bold leading-loose text-ink/75"><MarkText>{lesson.how}</MarkText></p>
           </div>
+          <ParaphraseTrail chains={lesson.paraphrase} />
           <GendaiDiagram diagram={getGendaiDiagram(questionId)} questionId={questionId} />
           <ul className="space-y-1" aria-label="根拠になる文">
             {lesson.sentences.map((sentenceIndex) => (

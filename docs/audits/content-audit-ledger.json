@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-20T03:27:36.886Z",
+  "auditedAt": "2026-12-20T05:31:53.890Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 44314,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "5af629bb3a824222f5edee31f888b0a2a53da96531e80c5fa4d7dc26fbc7d782"
+    "overallContentSha256": "5a695bda270fa0e7ba3b339d81d6df4d8edce5e2aca380f75fe987d9d1ab8033"
   },
   "completionCriteria": [
     "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "7243951f85122c2947e4de62d4f5250a080dd452f53ebea49b27bce0e32a16c4",
+    "sha256": "c6406bfcd237900e01dcb4c431129a6ec7b0a94b2a4b8c8ccace40e341b4b1dd",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -527,6 +527,7 @@
       "tests/reading-layered-views.test.mjs",
       "tests/reading-layout-contract.test.mjs",
       "tests/reading-literal-fine.test.mjs",
+      "tests/reading-mark-explanations.test.mjs",
       "tests/reading-marks-redesign.test.mjs",
       "tests/reading-no-spoiler.test.mjs",
       "tests/reading-paragraph-guides-all.test.mjs",
@@ -570,7 +571,6 @@
       "tests/review-completion-icon.test.mjs",
       "tests/roots-dock.test.mjs",
       "tests/rpg.test.mjs",
-      "tests/rule-application.test.mjs",
       "tests/safe-area.test.mjs",
       "tests/school-life-visuals.test.mjs",
       "tests/science-question-answer-match.test.mjs",
@@ -1209,7 +1209,7 @@
       "quizItemCount": 103,
       "learningIdOrderSha256": "637480c77ac0c893a75017074c3e9963d9a96a12811e2ea282755239eb4c8874",
       "quizIdOrderSha256": "43ad16d1b94a9a0efb1fd95bac91b98e4704ffd7a5c0a52d52418b52f82eb1a9",
-      "contentSha256": "211bedcd137286cafb81a53c9bee0c83e48b90551f3a190f25b8ee633fb6c8e9",
+      "contentSha256": "4939fb1ec3aa1a68f63990b844b97a55fef2764fdf8221a12948fb4dc0e730c6",
       "auditGateIds": [
         "inventory",
         "coreData",

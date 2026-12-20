@@ -1,6 +1,8 @@
 import { GENDAI_KINDS, getGendaiRulePhase } from '../data/gendai/index.js'
 import { Chip, cx } from './ui.jsx'
 import { GendaiRuleFigure } from './GendaiFigureMarks.jsx'
+import { MarkText } from './MarkFigure.jsx'
+import { GENDAI_RULE_EXAMPLE_MARKS } from '../data/gendai/rule-figures.js'
 
 // 現代文の読み方のルール1つ。compact は答え合わせの中に置く短い形（要点と手順）。
 export function GendaiRuleCard({ rule, compact = false, children, className }) {
@@ -37,8 +39,8 @@ export function GendaiRuleCard({ rule, compact = false, children, className }) {
         <>
           <div className="mt-3 rounded-xl bg-sky-50 px-3 py-2.5">
             <p className="text-[10px] font-extrabold text-sky-700">例</p>
-            <p className="mt-0.5 text-sm font-bold leading-relaxed text-ink">{rule.example.text}</p>
-            <p className="mt-1 text-xs font-bold leading-relaxed text-ink/60">{rule.example.reading}</p>
+            <p className="mt-0.5 text-sm font-bold leading-loose text-ink"><MarkText>{GENDAI_RULE_EXAMPLE_MARKS[rule.id] ?? rule.example.text}</MarkText></p>
+            <p className="mt-1 text-xs font-bold leading-relaxed text-ink/60"><MarkText>{rule.example.reading}</MarkText></p>
           </div>
           <p className="mt-2 text-xs font-bold leading-relaxed text-rose-700/80">
             <span className="font-black">気をつけること </span>

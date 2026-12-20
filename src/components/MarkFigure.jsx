@@ -7,12 +7,17 @@ import { markTextParts } from '../lib/markTextParts.js'
 // 形（MARK_SHAPES）と線（.dm-shape・.dm-ref-line・.dm-wavy-line・.dm-key-band・.dm-paren）は④文型と同じものを使う。
 // ④と同じく、図形は横が語＋左右 .3em、縦は1.5文字の高さで語の上に重ねる。語がないときは1文字ぶんの空きを囲む。
 
+// 図形を付ける語。英語の語だけ lang="en" にする（日本語の語は、まわりの日本語の字体のまま出す）。
+function Word({ word }) {
+  return /^[\x20-\x7e]+$/.test(word) ? <span lang="en">{word}</span> : <span>{word}</span>
+}
+
 /** つなぎの語の図形（▷◁・▷・◁・⬜︎・◯）を語に重ねた1まとまり。 */
 function ShapeFigure({ kind, word }) {
   // 図形の高さ（1.5文字）を自分の箱で取り、前後の行に重ならないようにする（行の高さが図形のぶんだけ広がる）。
   return (
     <span className="relative mx-1 my-0.5 inline-flex h-[1.5em] items-center px-[0.3em] align-middle" data-mark-figure={kind}>
-      {word ? <span lang="en">{word}</span> : <span className="inline-block w-[1em]" aria-hidden="true">{'\u00a0'}</span>}
+      {word ? <Word word={word} /> : <span className="inline-block w-[1em]" aria-hidden="true">{'\u00a0'}</span>}
       <svg
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
@@ -36,9 +41,9 @@ export function MarkFigure({ kind, word = '', className }) {
   if (SHAPE_KINDS.has(kind)) return <ShapeFigure kind={kind} word={word} />
   if (kind === 'example') {
     return (
-      <span className={cx('inline-block', className)} data-mark-figure="example">
+      <span className={cx(word ? 'inline' : 'inline-block', className)} data-mark-figure="example">
         <span className="dm-paren" aria-hidden="true" data-dm-paren="open">{'（'}</span>
-        {word ? <span lang="en">{word}</span> : <span className="inline-block w-[0.9em]" aria-hidden="true">{' '}</span>}
+        {word ? <Word word={word} /> : <span className="inline-block w-[0.9em]" aria-hidden="true">{' '}</span>}
         <span className="dm-paren" aria-hidden="true" data-dm-paren="close">{'）'}</span>
       </span>
     )
@@ -46,7 +51,7 @@ export function MarkFigure({ kind, word = '', className }) {
   if (kind === 'ref') {
     return (
       <span className={cx('dm-ref mx-0.5', className)} data-mark-figure="ref">
-        <span lang="en">{word || 'this'}</span>
+        <Word word={word || 'this'} />
         <span className="dm-ref-line" aria-hidden="true" />
       </span>
     )
@@ -54,7 +59,7 @@ export function MarkFigure({ kind, word = '', className }) {
   if (kind === 'wavy') {
     return (
       <span className={cx('relative mx-0.5 inline-block pb-[5px]', className)} data-mark-figure="wavy">
-        <span lang="en">{word || 'must'}</span>
+        <Word word={word || 'must'} />
         <span className="dm-wavy-line" aria-hidden="true" style={{ left: 0, width: '100%', bottom: 0 }} />
       </span>
     )
@@ -63,7 +68,7 @@ export function MarkFigure({ kind, word = '', className }) {
     return (
       <span className={cx('relative isolate mx-0.5 inline-block px-[3px]', className)} data-mark-figure="key">
         <span className="dm-key-band -z-10" aria-hidden="true" style={{ inset: '-1px 0' }} />
-        <span lang="en">{word || 'Topic'}</span>
+        <Word word={word || 'Topic'} />
       </span>
     )
   }
@@ -75,7 +80,7 @@ export function MarkText({ children }) {
   if (typeof children !== 'string') return children ?? null
   const parts = markTextParts(children)
   if (parts.every((part) => part.text != null)) return children
-  return parts.map((part, index) => (part.kind ? <MarkFigure key={index} kind={part.kind} /> : part.text))
+  return parts.map((part, index) => (part.kind ? <MarkFigure key={index} kind={part.kind} word={part.word ?? ''} /> : part.text))
 }
 
 // 記号の見方の札に出す、記号ごとの見本の語（④文型で図形が付く語の例）。
