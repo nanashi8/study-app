@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { currentContentSettings, useContentSettings } from '../store/useStore.js'
-import { spellingTiles } from '../lib/spellingPuzzle.js'
-import { confirmDrillMeaning, confirmDrillPuzzle, confirmRoundComplete, confirmRoundShowsModel } from '../lib/confirmDrill.js'
+import {
+  CONFIRM_KEYBOARD_ROWS,
+  confirmDrillMeaning,
+  confirmDrillPuzzle,
+  confirmExtraKeys,
+  confirmKeyFor,
+  confirmRoundComplete,
+  confirmRoundShowsModel,
+} from '../lib/confirmDrill.js'
 import { confirmAdvanceDelay, normalizeConfirmRounds } from '../lib/confirmRounds.js'
 import { MeaningText } from './MeaningText.jsx'
 import { Lightbulb } from './Icons.jsx'
@@ -91,7 +98,7 @@ function MeaningBlackout({ meaning, shown, onShow }) {
 }
 
 /**
- * 「確認」の練習。スペルを決めた回数だけ並べる（1回目だけ見本あり）。並べる画面には意味の黒塗りを一緒に出し、
+ * 「確認」の練習。スペルを決めた回数だけ、キーボードの配列（a〜z の26字）のキーで1文字ずつ入れる（1回目だけ見本あり）。並べる画面には意味の黒塗りを一緒に出し、
  * 回ごとに黒塗りへ戻す。並べ終えて黒塗りを押して意味を確かめたら次の回へ。最後の回のあとは語と意味を見せて
  * 「まだ」「覚えた」を選ぶ。onComplete(覚えたなら true) で画面が記録し、onCancel では何も記録せずカードへ戻る。
  */
@@ -101,7 +108,6 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
   const puzzle = useMemo(() => confirmDrillPuzzle(item, engine), [item, engine])
   const [round, setRound] = useState(0)
   const [placed, setPlaced] = useState(0)
-  const [used, setUsed] = useState(() => new Set())
   const [shake, setShake] = useState(null)
   const [meaningShown, setMeaningShown] = useState(false)
   const [step, setStep] = useState('spell')
@@ -109,16 +115,11 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
   const [waitingNext, setWaitingNext] = useState(false)
   // 移り方は練習の途中で下部の枠から変えても、次に回を終えたときから効く。
   const advanceDelay = confirmAdvanceDelay(useContentSettings().confirmAdvance)
-  const tilesByRound = useRef({})
   const timer = useRef(null)
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  const tiles = useMemo(() => {
-    if (!puzzle) return []
-    if (!tilesByRound.current[round]) tilesByRound.current[round] = spellingTiles(puzzle)
-    return tilesByRound.current[round]
-  }, [puzzle, round])
+  const extraKeys = useMemo(() => confirmExtraKeys(puzzle), [puzzle])
 
   if (!puzzle) return null
   const heading = headingOf(item, engine)
@@ -134,7 +135,6 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
     }
     setRound(round + 1)
     setPlaced(0)
-    setUsed(new Set())
     setShake(null)
     setMeaningShown(false)
   }
@@ -150,10 +150,9 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
     timer.current = setTimeout(advance, advanceDelay)
   }
 
-  const place = (tile) => {
+  const place = () => {
     const next = placed + 1
     setPlaced(next)
-    setUsed((current) => new Set(current).add(tile.id))
     finishRoundIf({ spelled: next >= puzzle.answer.length, meaningShown })
   }
 
@@ -163,20 +162,20 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
     finishRoundIf({ spelled: roundDone, meaningShown: true })
   }
 
-  const press = (tile) => {
-    if (roundDone || used.has(tile.id)) return
-    if (tile.char !== puzzle.answer[placed]) {
-      setShake({ id: tile.id, at: Date.now() })
+  // キーを押す。次の枠の文字のキーなら入れ、違うキーは揺れて置けない。キーは何度でも押せる。
+  const press = (key) => {
+    if (roundDone) return
+    if (key !== confirmKeyFor(puzzle.answer[placed])) {
+      setShake({ key, at: Date.now() })
       return
     }
-    place(tile)
+    place()
   }
 
   // ヒントは次の枠へ正しい1文字を入れる。練習なので記録には関わらない。
   const hint = () => {
     if (roundDone) return
-    const tile = tiles.find((candidate) => candidate.char === puzzle.answer[placed] && !used.has(candidate.id))
-    if (tile) place(tile)
+    place()
   }
 
   return (
@@ -223,31 +222,31 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
             )}
           </div>
           <div className="mx-auto mt-4 w-full max-w-xl">
-            <div className="flex flex-wrap justify-center gap-2" data-card-confirm-tiles>
-              {tiles.map((tile) => {
-                const isUsed = used.has(tile.id)
-                const shaking = shake?.id === tile.id
-                return (
-                  <button
-                    key={`${round}-${tile.id}-${shaking ? shake.at : 0}`}
-                    type="button"
-                    disabled={isUsed || roundDone}
-                    onClick={() => press(tile)}
-                    onAnimationEnd={() => setShake((current) => (current?.id === tile.id ? null : current))}
-                    data-confirm-tile={tile.char}
-                    data-confirm-tile-used={isUsed ? 'true' : undefined}
-                    className={cx(
-                      'grid h-14 w-12 place-items-center rounded-xl border-2 font-display text-2xl font-extrabold transition-all',
-                      isUsed
-                        ? 'border-transparent bg-paper text-transparent'
-                        : 'border-brand-100 bg-white text-ink shadow-sm active:scale-95 active:bg-brand-50',
-                      shaking && 'animate-shake border-rose-400 bg-wrong-soft text-rose-700',
-                    )}
-                  >
-                    {tile.char}
-                  </button>
-                )
-              })}
+            <div className="flex flex-col gap-1.5" data-card-confirm-keyboard>
+              {[...CONFIRM_KEYBOARD_ROWS, ...(extraKeys.length ? [extraKeys] : [])].map((row, rowIndex) => (
+                <div key={rowIndex} className="flex justify-center gap-1" data-confirm-key-row={rowIndex}>
+                  {row.map((key) => {
+                    const shaking = shake?.key === key
+                    return (
+                      <button
+                        key={`${key}-${shaking ? shake.at : 0}`}
+                        type="button"
+                        disabled={roundDone}
+                        onClick={() => press(key)}
+                        onAnimationEnd={() => setShake((current) => (current?.key === key ? null : current))}
+                        data-confirm-key={key}
+                        className={cx(
+                          'grid h-11 w-[calc((100%-2.25rem)/10)] max-w-11 place-items-center rounded-lg border-2 font-display text-xl font-extrabold transition-all disabled:opacity-40',
+                          'border-brand-100 bg-white text-ink shadow-sm active:scale-95 active:bg-brand-50',
+                          shaking && 'animate-shake border-rose-400 bg-wrong-soft text-rose-700',
+                        )}
+                      >
+                        {key}
+                      </button>
+                    )
+                  })}
+                </div>
+              ))}
             </div>
             <button
               type="button"

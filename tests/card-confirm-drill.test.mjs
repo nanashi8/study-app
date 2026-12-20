@@ -8,7 +8,15 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { ALL_WORDS } from '../src/data/vocab.js'
 import { PHRASES } from '../src/data/phrases.js'
-import { confirmDrillMeaning, confirmDrillPuzzle, confirmRoundComplete, confirmRoundShowsModel } from '../src/lib/confirmDrill.js'
+import {
+  CONFIRM_KEYBOARD_ROWS,
+  confirmDrillMeaning,
+  confirmDrillPuzzle,
+  confirmExtraKeys,
+  confirmKeyFor,
+  confirmRoundComplete,
+  confirmRoundShowsModel,
+} from '../src/lib/confirmDrill.js'
 import {
   CONFIRM_ADVANCE,
   CONFIRM_ADVANCE_DEFAULT,
@@ -237,4 +245,36 @@ test('回と回の間の移り方は すぐ（0.6秒）・1.5秒・3秒・次へ
     assert.ok(items.find((item) => item.screen === screen).settings.includes('confirmAdvance'), `${screen} の設定に移り方がない`)
   }
   assert.match(read('src/components/SpeechSettings.jsx'), /confirmAdvance: ConfirmAdvanceSetting,/)
+})
+
+test('文字は QWERTY の3段（a〜z の26字）のキーボードで、確認の書き取りを出す全項目の答えの全文字をキーで入れられる（requests/2026-12-21-card-confirm-drill-keyboard.json）', () => {
+  assert.deepEqual(CONFIRM_KEYBOARD_ROWS.map((row) => row.join('')), ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'])
+  const letters = new Set(CONFIRM_KEYBOARD_ROWS.flat())
+  assert.equal(letters.size, 26)
+  let items = 0
+  let chars = 0
+  const extra = new Map()
+  for (const [list, engine] of [[ALL_WORDS, 'word'], [PHRASES, 'phrase']]) {
+    for (const item of list) {
+      const puzzle = confirmDrillPuzzle(item, engine)
+      if (!puzzle) continue
+      items += 1
+      const keys = new Set([...letters, ...confirmExtraKeys(puzzle)])
+      for (const char of puzzle.answer) {
+        chars += 1
+        assert.ok(keys.has(confirmKeyFor(char)), `${item.id} の「${char}」を入れるキーがない`)
+      }
+      for (const key of confirmExtraKeys(puzzle)) extra.set(key, (extra.get(key) ?? 0) + 1)
+    }
+  }
+  assert.ok(items > 9000, `確認を出す項目が ${items} 件しかない`)
+  assert.ok(chars > 80000)
+  // 大文字は小文字のキーで入れる。足す段に出るのは、26字にない文字（今は à の1語）だけ。
+  assert.equal(confirmKeyFor('M'), 'm')
+  for (const key of extra.keys()) assert.ok(!letters.has(key) && key === key.toLowerCase(), `${key} を足す段に出している`)
+  assert.deepEqual([...extra.keys()], ['à'])
+  // 書き取りはまぜたタイルを使わず、キーボードのキーで入れる。
+  const drill = read('src/components/CardConfirmDrill.jsx')
+  assert.doesNotMatch(drill, /spellingTiles|data-confirm-tile/)
+  assert.match(drill, /if \(key !== confirmKeyFor\(puzzle\.answer\[placed\]\)\) \{/)
 })

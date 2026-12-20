@@ -25,3 +25,18 @@ export const confirmDrillMeaning = (item) => (
 
 // その回を終えて次へ進めるか。スペルを並べ終え、黒塗りを押して意味を確かめたときだけ進む。
 export const confirmRoundComplete = ({ spelled, meaningShown }) => Boolean(spelled && meaningShown)
+
+// 文字はキーボードの配列（QWERTY の3段）で、a〜z の26字すべてを出す（2026-12-21 の依頼
+// requests/2026-12-21-card-confirm-drill-keyboard.json）。キーは何度でも押せる。キーは小文字で、大文字の語
+// （Monday・I）も同じキーで入れ、枠には語のとおりの形で入る。à などキーボードにない文字は、その語に使う
+// 文字だけをキーの下の段に足す。
+export const CONFIRM_KEYBOARD_ROWS = Object.freeze(['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((row) => Object.freeze([...row])))
+const KEYBOARD_LETTERS = new Set(CONFIRM_KEYBOARD_ROWS.flat())
+
+/** 答えの1文字を入れるキー。 */
+export const confirmKeyFor = (char) => String(char).toLowerCase()
+
+/** その語のために、キーボードの下に足すキー（26字にない文字）。 */
+export function confirmExtraKeys(puzzle) {
+  return [...new Set((puzzle?.answer ?? []).map(confirmKeyFor).filter((key) => !KEYBOARD_LETTERS.has(key)))]
+}

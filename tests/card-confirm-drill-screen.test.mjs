@@ -109,14 +109,19 @@ async function spellRound(answer, round, rounds, { model }) {
     await page.waitForTimeout(800)
     assert.equal(await page.locator(`[data-card-confirm-round="${round}"]`).count(), 1, `${round}回目：並べる前に次へ進んだ`)
   }
-  const wrong = await page.locator('[data-confirm-tile]').evaluateAll((tiles, first) => tiles.findIndex((tile) => tile.dataset.confirmTile !== first), answer[0])
-  if (wrong >= 0) {
-    await page.locator('[data-confirm-tile]').nth(wrong).click()
-    assert.equal(await page.locator('[data-confirm-slot="filled"]').count(), 0, '違う文字が置けた')
-  }
+  // 文字は QWERTY の3段のキーボード（a〜z の26字）。違うキーは揺れて置けない（requests/2026-12-21-card-confirm-drill-keyboard.json）。
+  assert.deepEqual(
+    await page.locator('[data-confirm-key-row]').evaluateAll((rows) => rows.slice(0, 3).map((row) => [...row.querySelectorAll('[data-confirm-key]')].map((key) => key.textContent).join(''))),
+    ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'],
+  )
+  const wrongKey = 'qwertyuiopasdfghjklzxcvbnm'.split('').find((key) => key !== answer[0].toLowerCase())
+  await page.locator(`[data-confirm-key="${wrongKey}"]`).click()
+  assert.equal(await page.locator('[data-confirm-slot="filled"]').count(), 0, '違う文字が置けた')
   for (const char of answer) {
-    await page.locator(`[data-confirm-tile="${char}"]:not([data-confirm-tile-used]):not([disabled])`).first().click()
+    await page.locator(`[data-confirm-key="${char.toLowerCase()}"]`).click()
   }
+  // キーは押したあとも消えず、26字が残る。
+  assert.equal(await page.locator('[data-confirm-key-row="0"] [data-confirm-key], [data-confirm-key-row="1"] [data-confirm-key], [data-confirm-key-row="2"] [data-confirm-key]').count(), 26)
   assert.equal(await page.locator('[data-confirm-slot="filled"]').count(), answer.length)
   if (expectedMeaning) {
     if ((await page.locator('[data-card-confirm-meaning]').getAttribute('data-card-confirm-meaning')) === 'hidden') {
@@ -147,6 +152,7 @@ async function runDrill(answer, rounds, label, choice, cardMeaning) {
   await page.locator('[data-card-confirm-open]').click()
   await page.waitForSelector('[data-card-confirm-drill]')
   await assertNoOverflow('[data-card-confirm-drill]', `${label}の書き取り`)
+  await assertNoOverflow('[data-card-confirm-keyboard]', `${label}のキーボード`)
   for (let round = 1; round <= rounds; round += 1) {
     await spellRound(answer, round, rounds, { model: round === 1 })
   }

@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-21-card-confirm-drill-keyboard",
+  "title": "暗記の「確認」の書き取りで、並べるアルファベットをキーボードの配列で表示する",
+  "asked": [
+    "確認機能のアルファベットは、キーボード配列で表示しなさい。"
+  ],
+  "sessions": [
+    "48df792f-03c4-4b98-b555-7cda1d5eb331"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "decide-keys",
+      "text": "キーボードに出す文字の範囲を利用者に確かめる",
+      "population": "確認の書き取りの文字のタイル",
+      "check": "node --test tests/card-confirm-drill.test.mjs",
+      "status": "done",
+      "progress": "26字すべてを QWERTY の3段で出すと決まった"
+    },
+    {
+      "id": "all-items-typeable",
+      "text": "確認の書き取りに出る全項目で、答えの全文字がキーボードのキー（26字か、その語に足す段）で入れられ、キーの並びは QWERTY の3段（10・9・7字）",
+      "population": "英単語の全見出し語（ALL_WORDS）と熟語・構文の全件（PHRASES）のうち、確認の書き取りを出す全項目の答えの全文字",
+      "check": "node --test tests/card-confirm-drill.test.mjs",
+      "status": "done",
+      "progress": "英単語の全見出し語と熟語・構文の全件のうち確認を出す全項目（9,000件超・答えの文字80,000字超）で、全文字を QWERTY の26字のキーか、その語に足す段のキーで入れられた。足す段に出るのは à の1語だけ"
+    },
+    {
+      "id": "screen-keyboard",
+      "text": "画面で、書き取りの文字が QWERTY の3段のキーボードで出て、押したキーの文字が枠に入り、違うキーは揺れて置けない。キーは押したあとも消えない。375pxの幅ではみ出さない",
+      "population": "英単語の暗記と熟語・構文の暗記の2画面（代表の語で全回を入れる）",
+      "check": "node --test tests/card-confirm-drill-screen.test.mjs",
+      "status": "done",
+      "progress": "英単語の暗記（indistinguishable・2回、選び直しで2回、移り方の代表 apple・2回）と熟語の暗記（not only A but also B・3回、移り方の代表・1回）の全回で、QWERTY の3段（10・9・7字）が出て、押したキーの文字が枠に入り、違うキーは置けず、押したあとも26キーが残った。375pxでキーボードがはみ出さない"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更の全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ],
+  "decisions": [
+    "利用者の回答（2026-12-21）：キーボードには a〜z の26字すべてを QWERTY の3段で出す。キーは何度でも押せ、違うキーは今と同じく揺れて置けない。",
+    "こちらで決めたこと：キーは小文字で表示し、大文字の語（Monday・I など）も同じキーで入れる（枠には語のとおりの形で入る）。é などキーボードにない文字は、その語に使う文字だけをキーの下の段に足す。ヒントはそのまま（次の枠へ正しい1文字）。スペルのテストの並び替えは変えない。"
+  ]
+}
