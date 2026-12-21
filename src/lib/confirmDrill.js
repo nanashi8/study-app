@@ -57,3 +57,9 @@ export function confirmKeyState(puzzle, placed, key) {
   if ((confirmKeyRemaining(puzzle, placed).get(key) ?? 0) > 0) return 'open'
   return (puzzle?.answer ?? []).some((char) => confirmKeyFor(char) === key) ? 'used' : 'unused'
 }
+
+// 押せるキーの濃さ。残りの回数で3段（1＝白・2＝薄い紫・3以上＝濃い紫）。何回か使うキーを濃く見せる
+// （2026-12-21 の依頼 requests/2026-12-21-confirm-keyboard-repeat-shade.json）。押せないキーは 0。
+export function confirmKeyShade(puzzle, placed, key) {
+  return Math.min(confirmKeyRemaining(puzzle, placed).get(key) ?? 0, 3)
+}

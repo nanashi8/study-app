@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-21-confirm-keyboard-repeat-shade",
+  "title": "暗記の「確認」のキーボードで、何回か使うキーの色を濃くする",
+  "asked": [
+    "何回か使うキーは色を濃くしてはどうか。"
+  ],
+  "sessions": [
+    "48df792f-03c4-4b98-b555-7cda1d5eb331"
+  ],
+  "status": "open",
+  "decisions": [
+    "こちらで決めたこと：濃さは、その回でまだ入れていない枠に残る回数で決める。残り1回は今の白、残り2回は薄い紫、3回以上はもう一段濃い紫。押して残りが減ると淡くなり、0 で薄灰色（前の依頼のまま）。字の色は濃い地でも読める濃さ。"
+  ],
+  "criteria": [
+    {
+      "id": "shade-by-remaining",
+      "text": "押せるキーの濃さが残りの回数（1・2・3以上）で3段に分かれ、押して減ると淡くなる",
+      "population": "確認を出す全項目の答えの全位置の全キー（データ）と、画面は英単語・熟語の2画面の代表の語の全回",
+      "check": "node --test tests/card-confirm-drill.test.mjs tests/card-confirm-drill-screen.test.mjs",
+      "status": "done",
+      "progress": "確認を出す全項目の答えの全位置の全キー（200万通り超）で、濃さが残りの回数（1・2・3以上）と一致し、濃さがあるのは押せるキーだけだった。画面は英単語（indistinguishable の i は4回・s は2回など）・熟語の代表の語の全回で、押すたびに濃さが残りの回数に合わせて淡くなった"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更の全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

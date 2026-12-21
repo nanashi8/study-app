@@ -6,6 +6,7 @@ import {
   confirmDrillPuzzle,
   confirmExtraKeys,
   confirmKeyFor,
+  confirmKeyShade,
   confirmKeyState,
   confirmRoundComplete,
   confirmRoundShowsModel,
@@ -229,6 +230,7 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
                   {row.map((key) => {
                     const shaking = shake?.key === key
                     const state = confirmKeyState(puzzle, placed, key)
+                    const shade = confirmKeyShade(puzzle, placed, key)
                     return (
                       <button
                         key={`${key}-${shaking ? shake.at : 0}`}
@@ -238,9 +240,14 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
                         onAnimationEnd={() => setShake((current) => (current?.key === key ? null : current))}
                         data-confirm-key={key}
                         data-confirm-key-state={state}
+                        data-confirm-key-shade={shade}
                         className={cx(
                           'grid h-11 w-[calc((100%-2.25rem)/10)] max-w-11 place-items-center rounded-lg border-2 font-display text-xl font-extrabold transition-all',
-                          state === 'open' && 'border-brand-100 bg-white text-ink shadow-sm active:scale-95 active:bg-brand-50',
+                          state === 'open' && 'text-ink shadow-sm active:scale-95',
+                          // 何回か使うキーは濃く（残り1＝白・2＝薄い紫・3以上＝濃い紫）。
+                          shade === 1 && 'border-brand-100 bg-white active:bg-brand-50',
+                          shade === 2 && 'border-brand-300 bg-brand-100 active:bg-brand-200',
+                          shade === 3 && 'border-brand-500 bg-brand-300 active:bg-brand-400',
                           // 押して使い切ったキーは薄灰色。
                           state === 'used' && 'border-slate-200 bg-slate-200 text-ink/35',
                           // 語に使わないキーは押せず、薄く見せる。

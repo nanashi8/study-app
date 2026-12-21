@@ -134,6 +134,9 @@ async function spellRound(answer, round, rounds, { model }) {
     const rest = answer.slice(index + 1).some((other) => other.toLowerCase() === key)
     const [state, disabled] = (await keyStates())[key]
     assert.equal(state, rest ? 'open' : 'used', `${round}回目：${key} を押したあとの状態`)
+    // 濃さは残りの回数（3以上は3）。押すたびに淡くなる。
+    const left = answer.slice(index + 1).filter((other) => other.toLowerCase() === key).length
+    assert.equal(await page.locator(`[data-confirm-key="${key}"]`).getAttribute('data-confirm-key-shade'), String(Math.min(left, 3)), `${round}回目：${key} の濃さ`)
     assert.equal(disabled, !rest)
   }
   // 押したあともキーは消えず、26字が残る。

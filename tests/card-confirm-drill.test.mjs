@@ -15,6 +15,7 @@ import {
   confirmExtraKeys,
   confirmKeyFor,
   confirmKeyRemaining,
+  confirmKeyShade,
   confirmKeyState,
   confirmRoundComplete,
   confirmRoundShowsModel,
@@ -310,4 +311,30 @@ test('押せるのは語に使う文字のキーだけで、使い切ったキ�
   const drill = read('src/components/CardConfirmDrill.jsx')
   assert.match(drill, /disabled=\{state !== 'open'\}/)
   assert.match(drill, /state === 'used' && 'border-slate-200 bg-slate-200 text-ink\/35'/)
+})
+
+test('何回か使うキーは濃い：押せるキーの濃さは残りの回数で1・2・3以上の3段、押せないキーは0（全項目の全位置。requests/2026-12-21-confirm-keyboard-repeat-shade.json）', () => {
+  const letters = CONFIRM_KEYBOARD_ROWS.flat()
+  let checked = 0
+  for (const [list, engine] of [[ALL_WORDS, 'word'], [PHRASES, 'phrase']]) {
+    for (const item of list) {
+      const puzzle = confirmDrillPuzzle(item, engine)
+      if (!puzzle) continue
+      for (let placed = 0; placed <= puzzle.answer.length; placed += 1) {
+        const remaining = confirmKeyRemaining(puzzle, placed)
+        for (const key of [...letters, ...confirmExtraKeys(puzzle)]) {
+          checked += 1
+          const shade = confirmKeyShade(puzzle, placed, key)
+          assert.equal(shade, Math.min(remaining.get(key) ?? 0, 3))
+          assert.equal(shade > 0, confirmKeyState(puzzle, placed, key) === 'open')
+        }
+      }
+    }
+  }
+  assert.ok(checked > 2000000, `${checked} しか確かめていない`)
+  const banana = confirmDrillPuzzle({ word: 'banana' }, 'word')
+  assert.deepEqual(['b', 'a', 'n'].map((key) => confirmKeyShade(banana, 0, key)), [1, 3, 2])
+  assert.deepEqual(['b', 'a', 'n'].map((key) => confirmKeyShade(banana, 2, key)), [0, 2, 2])
+  const drill = read('src/components/CardConfirmDrill.jsx')
+  for (const shade of [1, 2, 3]) assert.match(drill, new RegExp(`shade === ${shade} && '`))
 })
