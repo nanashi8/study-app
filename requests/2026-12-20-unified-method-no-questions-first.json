@@ -30,8 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "試作の1ページとテスト",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "公開の道具（ship-from-clone.sh）の全教材監査と push"
+      "status": "done",
+      "progress": "798425f8 で全教材監査を通して push し、公開の処理まで確かめた"
     }
   ]
 }

@@ -3,203 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>印で読む　現代文と英語の長文に同じ手で使う読み方（試作）</title>
+<title>長文の読み方は、現代文も英語も同じ（試作）</title>
 <style>
-  :root { --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --band:#fde8e8; --accent:#b42318; --soft:#f5f7fa; --hand:#0b5cad; }
+  :root { --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --band:#fde8e8; --accent:#b42318; --soft:#f5f7fa; --blue:#0b5cad; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; color:var(--ink); line-height:1.9; background:#fff; }
-  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
-  h1 { font-size: 1.5rem; line-height:1.4; margin: 8px 0 4px; }
-  h2 { font-size: 1.2rem; margin: 40px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
-  h3 { font-size: 1.02rem; margin: 22px 0 6px; }
-  p { margin: 6px 0; }
-  .lead { color: var(--sub); }
-  .card { border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0; background:#fff; }
+  body { margin:0; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; color:var(--ink); line-height:1.95; background:#fff; font-size:16px; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 1.55rem; line-height:1.45; margin: 8px 0 12px; }
+  h2 { font-size: 1.2rem; margin: 44px 0 10px; padding: 6px 12px; background: var(--ink); color:#fff; border-radius: 8px; }
+  h3 { font-size: 1.05rem; margin: 20px 0 4px; }
+  p { margin: 8px 0; }
+  .big { font-size:1.15rem; font-weight:700; line-height:1.7; border-left:6px solid var(--accent); padding:8px 14px; background:var(--band); border-radius:0 8px 8px 0; margin:14px 0; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:12px 0; }
   .soft { background: var(--soft); }
-  .cols { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
-  .tag { display:inline-block; font-size:.75rem; font-weight:700; padding:1px 8px; border-radius:999px; background:var(--ink); color:#fff; margin-right:6px; }
-  .tag.en { background:#3e4c59; }
-  .hand { display:flex; gap:12px; align-items:flex-start; }
-  .num { flex:none; width:2.4rem; height:2.4rem; border-radius:50%; background:var(--hand); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
-  .hand h3 { margin:2px 0 2px; }
-  table { border-collapse: collapse; width:100%; font-size:.92rem; }
-  th, td { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
-  th { background: var(--soft); white-space:nowrap; }
-  .passage { font-size:1.02rem; line-height:2.7; }
-  .passage .s { display:block; padding:0 6px; border-radius:6px; }
-  .passage .n { color:var(--sub); font-size:.8rem; margin-right:4px; }
-  .core { background: var(--band); }
-  ruby.m { ruby-position: over; font-weight:600; }
+  .four { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  @media (max-width: 640px) { .four { grid-template-columns: 1fr; } }
+  .four .card { margin:0; }
+  .kind { font-weight:700; font-size:1.05rem; }
+  .kind small { font-weight:500; color:var(--sub); }
+  .mk { display:inline-block; min-width:2.4em; text-align:center; color:var(--accent); font-weight:700; border:1px solid var(--accent); border-radius:6px; padding:0 6px; margin-right:8px; line-height:1.5; background:#fff; }
+  .eg { color:var(--sub); font-size:.92rem; margin:2px 0; }
+  table { border-collapse: collapse; width:100%; }
+  th, td { border:1px solid var(--line); padding:8px 10px; vertical-align:top; text-align:left; }
+  th { background: var(--soft); white-space:nowrap; font-size:.9rem; }
+  .read td:first-child { width:2.2em; text-align:center; color:var(--sub); }
+  .read td:nth-child(2) { line-height:2.5; }
+  .read td:nth-child(3) { width:34%; font-size:.92rem; color:var(--blue); font-weight:600; }
+  tr.core td { background: var(--band); }
+  ruby.m { ruby-position: over; font-weight:700; }
   ruby.m rt { font-size:.8rem; color:var(--accent); font-weight:700; letter-spacing:-.05em; }
   .ref { text-decoration: underline double var(--accent); text-underline-offset: 4px; }
   .wavy { text-decoration: underline wavy var(--accent); text-underline-offset: 5px; }
-  .ex { color: var(--accent); font-weight:700; font-size:1.2em; }
-  .chain { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0; }
-  .chain span { border:1px solid var(--line); border-radius:8px; padding:2px 8px; background:#fff; }
-  .chain i { font-style:normal; color:var(--accent); font-weight:700; }
+  .ex { color: var(--accent); font-weight:700; font-size:1.15em; }
+  .tag { display:inline-block; font-size:.78rem; font-weight:700; padding:1px 10px; border-radius:999px; background:var(--blue); color:#fff; margin-right:6px; }
   .ok { color:#067647; font-weight:700; } .ng { color:var(--accent); font-weight:700; }
-  .legend td:first-child { font-size:1.1rem; color:var(--accent); font-weight:700; white-space:nowrap; text-align:center; }
-  small, .small { font-size:.85rem; color:var(--sub); }
-  ol, ul { margin:6px 0; padding-left: 1.4em; }
+  .small { font-size:.88rem; color:var(--sub); }
+  details { border:1px dashed var(--line); border-radius:10px; padding:8px 14px; margin-top:40px; }
+  summary { cursor:pointer; font-weight:700; color:var(--sub); }
+  ul { margin:6px 0; padding-left:1.3em; }
 </style>
 </head>
 <body>
 <main>
 
-<p class="small">試作　2026-12-20</p>
-<h1>印で読む<br><span style="font-size:1rem;font-weight:500">現代文と英語の長文に、同じ5つの手で使う読み方</span></h1>
+<p class="small">試作　2026-12-22</p>
+<h1>長文の読み方は、現代文も英語も同じです</h1>
 
-<div class="card soft">
-  <p><b>考え方は1つ。</b>読解は、言語がちがっても「書き手の言いたいことを、本文の言葉を証拠にしてつかむ」こと。</p>
-  <p><b>ちがうのは2つだけ。</b>①いちばん言いたい文の置き場所（英語は先、日本語は後ろになりやすい）。②どこまで書いてくれるか（英語は説明をはぶかず、日本語は文と文の間を読み手にまかせやすい）。</p>
-  <p><b>だから、付ける印も手の順も同じにして、「探す場所」だけを言語で変える。</b>今の65のルール（現代文35・英語30）は、この5つの手と4つの道具のどこかに入る。</p>
-</div>
+<p>現代文と英語の長文は、別々の科目に見えます。でも、文章を書く人がしていることは、日本語でも英語でも同じです。そこが分かれば、読み方は1つで足ります。</p>
 
-<h2>使う印（今のアプリのまま）</h2>
-<table class="legend">
-  <tr><th>印</th><th>付ける所</th><th>現代文</th><th>英語</th><th>読み取ること</th></tr>
-  <tr><td>▷◁</td><td>逆接・対比</td><td>しかし・だが・これに対し</td><td>however・but・although</td><td>前と後ろで向きが変わる。重いのは多くは後ろ</td></tr>
-  <tr><td>▷</td><td>順接（結果）</td><td>だから・そのため</td><td>so・therefore</td><td>前が原因、後ろが結果</td></tr>
-  <tr><td>◁</td><td>理由</td><td>なぜなら・〜から</td><td>because・since</td><td>後ろが原因、前が結果</td></tr>
-  <tr><td>⬜︎</td><td>説明・要約</td><td>つまり・このように</td><td>in other words・in short</td><td>前と後ろは同じ中身。後ろがまとめ</td></tr>
-  <tr><td>◯</td><td>並列・追加</td><td>また・さらに</td><td>also・moreover</td><td>同じ向きの話をもう1つ足す</td></tr>
-  <tr><td><span class="ref">二重線</span></td><td>指す言葉</td><td>これ・その・こうした</td><td>this・it・they・such</td><td>指す中身に入れかえて読む</td></tr>
-  <tr><td><span class="wavy">波線</span></td><td>強調・主張</td><td>〜のだ・〜ではないか・こそ</td><td>should・must・the point is</td><td>書き手が力をこめた所</td></tr>
-  <tr><td>（　）</td><td>例の範囲</td><td>たとえば〜</td><td>for example・such as</td><td>くくって、何の例かだけつかむ</td></tr>
-  <tr><td><span class="core">うすい赤</span></td><td>中心文</td><td colspan="2">その段落でいちばん言いたい文（トピックセンテンス）</td><td>拾ってつなぐと骨組みになる</td></tr>
-</table>
+<h2>1　文章は「言いたいこと1つ」と「説明」でできている</h2>
 
-<h2>5つの手</h2>
+<div class="big">筆者が言いたいことは、1つです。<br>残りの文は全部、それを分かってもらうための説明です。</div>
 
-<div class="card"><div class="hand"><div class="num">1</div><div>
-  <h3>構える　<small>題名と文章の種類だけを見る</small></h3>
-  <p>読む前に見るのは、題名・出典と、文章の種類（評論・小説・案内文など）だけ。数秒で済ませる。<b>設問は先に読まない。</b>設問を覚えたまま本文を読むのは、頭の負担が大きすぎる。読みながら付ける印が道しるべになるので、設問は後から読んでも本文の対応する所へすぐ戻れる。</p>
-  <p class="small"><span class="tag">現代文</span>題名は話題だけを示すことが多い。筆者の立場は読みながら確かめる。　<span class="tag en">英語</span>題名や最初の段落に立場が出やすい。早めに確かめられる。</p>
-</div></div></div>
+<p>長い文章を前にすると、全部の文が同じ大きさで目に入ってきます。だから読みにくいのです。</p>
+<p>けれども、筆者の言いたいことが10個も20個もある文章はありません。1つのことを、相手に分かってもらうために、手を変えて説明しているだけです。</p>
+<p>読解の仕事は、<b>「言いたいこと」と「説明」を見分けること</b>。これに尽きます。</p>
 
-<div class="card"><div class="hand"><div class="num">2</div><div>
-  <h3>印を付ける　<small>つなぐ言葉・指す言葉・例・強い言い方</small></h3>
-  <p>読みながら、つなぐ言葉に図形（▷◁ ▷ ◁ ⬜︎ ◯）、指す言葉に二重線、例に（　）、強い言い方に波線を付ける。印は「文と文の関係」をその場で決めた記録になる。</p>
-  <p class="small"><span class="tag">現代文</span>つなぐ言葉が書かれていない所が多い。自分で言葉を補って、関係を確かめる。　<span class="tag en">英語</span>つなぐ言葉はほぼ書かれている。文の途中（, however,）にも出るので見落とさない。</p>
-</div></div></div>
+<h2>2　筆者の説明のしかたは、4つしかない</h2>
 
-<div class="card"><div class="hand"><div class="num">3</div><div>
-  <h3>重い文を拾う　<small>印から中心文を決め、つないで骨組みにする</small></h3>
-  <p>▷◁ の後ろ、⬜︎ の後ろ、波線の文が、中心文の候補。（　）でくくった例は、何を支えているかだけ確かめて軽く読む。段落ごとの中心文をつなぐと、文章全体の骨組みになる。比べる文章では、書き手が立っている側を決める。</p>
-  <p class="small"><span class="tag">現代文</span>中心文は段落の後ろ・文章の終わりに来やすい。例 → まとめの順。　<span class="tag en">英語</span>中心文は段落の頭に来やすい。主張 → 例の順。終わりでもう一度言い換えることが多い。</p>
-</div></div></div>
+<p>では、筆者はどうやって説明するのか。やり方は4つだけです。日本語でも英語でも変わりません。</p>
 
-<div class="card"><div class="hand"><div class="num">4</div><div>
-  <h3>言い換えを結ぶ　<small>同じ中身の言葉を、線で結ぶ</small></h3>
-  <p>書き手は大事なことを、言葉を変えて何度も言う。中心文の言葉・⬜︎ の前後・指す言葉と指す中身・設問や選択肢の言葉を、「同じ中身」として結ぶ。知らない語や書き手だけの使い方の語も、この結び目から意味を決める。</p>
-  <p class="small"><span class="tag">現代文</span>かぎかっこの言葉や「〜とは」の説明に注意。　<span class="tag en">英語</span>同じ語のくり返しをさけて言い換える書き方なので、別の語でも同じものを指すことが多い。</p>
-</div></div></div>
-
-<div class="card"><div class="hand"><div class="num">5</div><div>
-  <h3>本文で決める　<small>選ぶときも、書くときも、根拠は本文</small></h3>
-  <p><b>設問はここで読む。</b>傍線部や空欄に出会ったとき、または読み終えたときに、その設問だけを読み、問われていること（理由・言い換え・内容に合うもの・気持ち）を確かめて、印を頼りに本文へ戻る。選択肢は区切って、区切りごとに本文の対応する所と照らす。外す型は4つ：<b>本文にない</b>・<b>言いすぎ</b>・<b>原因と結果が逆</b>・<b>比べる相手のすりかえ</b>。2つに絞れたら、ちがう所だけを本文で決める。書く問題は、手4で結んだ本文の言葉を集め、設問の条件（字数・文末・本文の語句を使うか）に合わせて組み立てる。</p>
-  <p class="small"><span class="tag">現代文</span>書く問題・抜き出しが多い。　<span class="tag en">英語</span>選ぶ問題が中心。some と all、may と must の強さのちがいを見る。</p>
-</div></div></div>
-
-<h2>実例　同じ内容の文章を、同じ手で読む</h2>
-<p class="lead">内容が同じ文章を、日本語と英語で書き下ろした。印は同じ。中心文の場所だけがちがう。</p>
-
-<div class="cols">
+<div class="four">
   <div class="card">
-    <p><span class="tag">現代文</span></p>
-    <div class="passage">
-      <span class="s"><span class="n">①</span>スマートフォンの地図は、目的地までの道を一瞬で示してくれる。</span>
-      <span class="s"><span class="n">②</span>たしかに、<span class="ref">これ</span>は便利である。</span>
-      <span class="s"><span class="n">③</span><ruby class="m">しかし<rt>▷◁</rt></ruby>、画面の矢印だけを追って歩く人は、多くのものを見落としている。</span>
-      <span class="s"><span class="n">④</span><span class="ex">（</span>たとえば、角のパン屋に気づかない。</span>
-      <span class="s"><span class="n">⑤</span><ruby class="m">また<rt>◯</rt></ruby>、川にかかる古い橋にも目を向けない。<span class="ex">）</span></span>
-      <span class="s"><span class="n">⑥</span><ruby class="m">なぜなら<rt>◁</rt></ruby>、迷う心配がなければ、まわりを手がかりにする必要がないからである。</span>
-      <span class="s core"><span class="n">⑦</span><ruby class="m">つまり<rt>⬜︎</rt></ruby>、道に迷うことは、町をよく見るきっかけでもあった<span class="wavy">のだ</span>。</span>
-      <span class="s"><span class="n">⑧</span><ruby class="m">だから<rt>▷</rt></ruby>私は、ときどき地図を閉じて歩くことにしている。</span>
-    </div>
+    <div class="kind">① 言い換える　<small>同じことを別の言葉で</small></div>
+    <p class="eg">つまり・このように・すなわち</p>
+    <p class="eg" lang="en">in other words / that is / in short</p>
+    <p>後ろの文は、前と<b>同じ中身</b>です。まとめた後ろの文が、言いたいことになりやすい。</p>
   </div>
   <div class="card">
-    <p><span class="tag en">英語</span></p>
-    <div class="passage" lang="en">
-      <span class="s core"><span class="n">①</span>Map apps have made us stop looking at our towns.</span>
-      <span class="s"><span class="n">②</span>Of course, <span class="ref">they</span> are convenient.</span>
-      <span class="s"><span class="n">③</span><ruby class="m">However<rt>▷◁</rt></ruby>, people who follow the arrow on the screen miss many things.</span>
-      <span class="s"><span class="n">④</span><span class="ex">(</span>For example, they do not notice the bakery on the corner.</span>
-      <span class="s"><span class="n">⑤</span>They <ruby class="m">also<rt>◯</rt></ruby> walk past the old bridge without looking at it.<span class="ex">)</span></span>
-      <span class="s"><span class="n">⑥</span><span class="ref">This</span> happens <ruby class="m">because<rt>◁</rt></ruby> they no longer need to use their surroundings as clues.</span>
-      <span class="s core"><span class="n">⑦</span><ruby class="m">In other words<rt>⬜︎</rt></ruby>, getting lost was a chance to look carefully at the town.</span>
-      <span class="s"><span class="n">⑧</span><ruby class="m">So<rt>▷</rt></ruby> I sometimes close the map and walk.</span>
-    </div>
+    <div class="kind">② 例を出す　<small>身近な話で見せる</small></div>
+    <p class="eg">たとえば・〜など</p>
+    <p class="eg" lang="en">for example / such as</p>
+    <p>例は、言いたいことを<b>分かりやすくする飾り</b>です。「何の例か」だけつかめば、細かく読まなくていい。</p>
+  </div>
+  <div class="card">
+    <div class="kind">③ 理由を言う　<small>なぜそう言えるか</small></div>
+    <p class="eg">なぜなら・〜から・だから</p>
+    <p class="eg" lang="en">because / since / so / therefore</p>
+    <p><b>どちらが原因で、どちらが結果か</b>を取りちがえないこと。入試はここを逆にした選択肢を作ります。</p>
+  </div>
+  <div class="card">
+    <div class="kind">④ 比べる　<small>反対のものを並べる</small></div>
+    <p class="eg">しかし・だが・これに対して</p>
+    <p class="eg" lang="en">however / but / although</p>
+    <p>2つを並べるのは、<b>片方を目立たせるため</b>です。筆者が立っているのは、ふつう「しかし」の後ろ。</p>
   </div>
 </div>
+
+<p style="margin-top:16px">読みながら考えることは、いつも同じです。</p>
+<div class="big">「いま読んでいる文は、4つのうちのどれをしているのか」</div>
+<p>これが言えれば、その文が「言いたいこと」なのか「説明」なのかが決まります。</p>
+
+<h2>3　ちがうのは、言いたいことの置き場所だけ</h2>
+
+<table>
+  <tr><th></th><th>言いたいことの場所</th><th>並べ方</th></tr>
+  <tr><td><b>現代文</b></td><td>段落の<b>後ろ</b>、文章の終わりに来やすい</td><td>例や理由を先に並べて、最後にまとめる</td></tr>
+  <tr><td><b>英語</b></td><td>段落の<b>先頭</b>に来やすい</td><td>先に言い切ってから、例や理由を足す。終わりでもう一度言い換えることが多い</td></tr>
+</table>
+<p>同じ読み方で読めるのに、英語が読みにくく感じるのは、探す場所がちがうからです。英語は段落の1文目を、現代文は段落の終わりを、まず疑ってください。</p>
+
+<h2>4　実際に読んでみる</h2>
+
+<p>同じ内容の文章を、日本語と英語で用意しました。1文ずつ、「この文は何をしているか」を見ていきます。文字の上の小さな図形は、あとで説明する<b>マーク</b>です。いまは気にしなくてかまいません。</p>
+
+<h3><span class="tag">現代文</span></h3>
+<table class="read" data-passage="ja">
+  <tr><th></th><th>本文</th><th>この文は何をしているか</th></tr>
+  <tr data-s><td>①</td><td>スマートフォンの地図は、目的地までの道を一瞬で示してくれる。</td><td>話題を出す</td></tr>
+  <tr data-s><td>②</td><td>たしかに、<span class="ref">これ</span>は便利である。</td><td>いったん相手の言い分を認める</td></tr>
+  <tr data-s><td>③</td><td><ruby class="m">しかし<rt>▷◁</rt></ruby>、画面の矢印だけを追って歩く人は、多くのものを見落としている。</td><td><b>④比べる</b>　ここで向きが変わる。筆者はこちら側</td></tr>
+  <tr data-s><td>④</td><td><span class="ex">（</span>たとえば、角のパン屋に気づかない。</td><td><b>②例</b>　「見落としている」の例</td></tr>
+  <tr data-s><td>⑤</td><td><ruby class="m">また<rt>◯</rt></ruby>、川にかかる古い橋にも目を向けない。<span class="ex">）</span></td><td><b>②例</b>　もう1つ足す</td></tr>
+  <tr data-s><td>⑥</td><td><ruby class="m">なぜなら<rt>◁</rt></ruby>、迷う心配がなければ、まわりを手がかりにする必要がないからである。</td><td><b>③理由</b>　なぜ見落とすのか</td></tr>
+  <tr data-s class="core"><td>⑦</td><td><ruby class="m">つまり<rt>⬜︎</rt></ruby>、道に迷うことは、町をよく見るきっかけでもあった<span class="wavy">のだ</span>。</td><td><b>①言い換える</b>　ここまでをまとめる。<b>これが言いたいこと</b></td></tr>
+  <tr data-s><td>⑧</td><td><ruby class="m">だから<rt>▷</rt></ruby>私は、ときどき地図を閉じて歩くことにしている。</td><td><b>③理由</b>の結果　だからこうする</td></tr>
+</table>
+
+<h3><span class="tag">英語</span></h3>
+<table class="read" data-passage="en">
+  <tr><th></th><th>本文</th><th>この文は何をしているか</th></tr>
+  <tr data-s class="core"><td>①</td><td lang="en">Map apps have made us stop looking at our towns.</td><td><b>言いたいこと</b>を先に言い切る</td></tr>
+  <tr data-s><td>②</td><td lang="en">Of course, <span class="ref">they</span> are convenient.</td><td>いったん相手の言い分を認める</td></tr>
+  <tr data-s><td>③</td><td lang="en"><ruby class="m">However<rt>▷◁</rt></ruby>, people who follow the arrow on the screen miss many things.</td><td><b>④比べる</b>　①の側へ戻る</td></tr>
+  <tr data-s><td>④</td><td lang="en"><span class="ex">(</span>For example, they do not notice the bakery on the corner.</td><td><b>②例</b>　miss many things の例</td></tr>
+  <tr data-s><td>⑤</td><td lang="en">They <ruby class="m">also<rt>◯</rt></ruby> walk past the old bridge without looking at it.<span class="ex">)</span></td><td><b>②例</b>　もう1つ足す</td></tr>
+  <tr data-s><td>⑥</td><td lang="en"><span class="ref">This</span> happens <ruby class="m">because<rt>◁</rt></ruby> they no longer need to use their surroundings as clues.</td><td><b>③理由</b>　なぜ見落とすのか</td></tr>
+  <tr data-s class="core"><td>⑦</td><td lang="en"><ruby class="m">In other words<rt>⬜︎</rt></ruby>, getting lost was a chance to look carefully at the town.</td><td><b>①言い換える</b>　①をもう一度、別の言葉で</td></tr>
+  <tr data-s><td>⑧</td><td lang="en"><ruby class="m">So<rt>▷</rt></ruby> I sometimes close the map and walk.</td><td><b>③理由</b>の結果　だからこうする</td></tr>
+</table>
 
 <div class="card soft">
-  <p><b>設問（どちらも同じ）</b>　筆者の考えに最も近いものを選びなさい。</p>
-  <div class="cols">
-    <ul style="list-style:none;padding-left:0">
-      <li>ア　道に迷うことには、町をよく見るようになるという値打ちがあった。</li>
-      <li>イ　地図は不便なので、使うのをやめるべきだ。</li>
-      <li>ウ　町をよく見なくなったので、人は道に迷わなくなった。</li>
-      <li>エ　地図を使う人は、必ず町のものをすべて見落とす。</li>
-    </ul>
-    <ul style="list-style:none;padding-left:0" lang="en">
-      <li>A　Getting lost had value because it made people look at their towns.</li>
-      <li>B　Map apps are inconvenient, so we should stop using them.</li>
-      <li>C　People stopped getting lost because they stopped looking at their towns.</li>
-      <li>D　People who use map apps always miss everything in their towns.</li>
-    </ul>
-  </div>
+  <p><b>見比べてください。</b>文がしていることは、②から⑧まで、日本語と英語でまったく同じです。ちがうのは①だけ。英語は最初に言いたいことを言い切り、日本語は⑦まで取っておきます。</p>
+  <p>例の④⑤を外して、言いたいことと理由だけを残すと、こうなります。</p>
+  <p><b>地図は便利だ。しかし、迷わなくなって町を見なくなった。道に迷うことは、町をよく見るきっかけだった。</b></p>
+  <p>8文の文章が、3文になりました。これが、この文章の骨組みです。</p>
 </div>
 
+<h2>5　設問は、読み終えてから本文に戻って答える</h2>
+
+<p>設問を先に読んで、覚えたまま本文を読む必要はありません。読み終えてから設問を読み、本文の当てはまる所へ戻ります。骨組みがつかめていれば、戻る場所はすぐ分かります。</p>
+
+<div class="card">
+  <p><b>問い</b>　筆者の考えに最も近いものを選びなさい。</p>
+  <p>問われているのは「筆者の考え」です。だから、戻る場所は言いたいことの文、⑦です。</p>
+  <table>
+    <tr><th>選択肢</th><th></th><th>本文と照らす</th></tr>
+    <tr><td>ア　道に迷うことには、町をよく見るようになるという値打ちがあった。<br><span lang="en" class="small">A  Getting lost had value because it made people look at their towns.</span></td><td class="ok">◯</td><td>⑦の<b>言い換え</b>。「きっかけ」を「値打ち」と言い換えただけで、中身は同じ。</td></tr>
+    <tr><td>イ　地図は不便なので、使うのをやめるべきだ。<br><span lang="en" class="small">B  Map apps are inconvenient, so we should stop using them.</span></td><td class="ng">×</td><td><b>本文にない。</b>②で便利だと認めている。⑧も「ときどき」閉じるだけ。</td></tr>
+    <tr><td>ウ　町をよく見なくなったので、人は道に迷わなくなった。<br><span lang="en" class="small">C  People stopped getting lost because they stopped looking at their towns.</span></td><td class="ng">×</td><td><b>原因と結果が逆。</b>本文は、迷わなくなったから見なくなった。</td></tr>
+    <tr><td>エ　地図を使う人は、必ず町のものをすべて見落とす。<br><span lang="en" class="small">D  People who use map apps always miss everything in their towns.</span></td><td class="ng">×</td><td><b>言いすぎ。</b>③は「多くのもの」。「必ず」「すべて」とは言っていない。</td></tr>
+  </table>
+  <p>正解は、言いたいことの文を<b>別の言葉で言い換えたもの</b>です。まちがいの選択肢は、たいてい次の4つのどれかで作られています。</p>
+  <ul>
+    <li><b>本文にない</b>ことがまじっている</li>
+    <li><b>言いすぎ</b>ている（必ず・すべて・always・every）</li>
+    <li><b>原因と結果が逆</b>になっている</li>
+    <li><b>比べる相手</b>がすりかわっている</li>
+  </ul>
+  <p>2で見た「理由」と「比べる」を読みながら押さえておけば、ウのような選択肢はすぐ外せます。</p>
+</div>
+
+<h2>6　道具としてのマーク</h2>
+
+<p>読みながら「この文は4つのどれか」を頭の中だけで覚えておくのは大変です。そこで、つなぐ言葉に小さな図形を書きこみます。これを<b>マーク</b>と呼びます。</p>
+<p>マークは、読むための道具です。付けること自体が目的ではありません。あとで設問から本文に戻るとき、どこで話の向きが変わり、どこがまとめかが、ひと目で分かるようにしておくためのものです。</p>
+
 <table>
-  <tr><th>手</th><th>現代文でやること</th><th>英語でやること</th></tr>
-  <tr><td><b>1 構える</b></td>
-    <td>題名はなく、書き出しから随筆・評論の型と見当をつける。つかむのは筆者の考え。設問はまだ読まない。</td>
-    <td>同じ。書き出しから意見文と見当をつける。設問はまだ読まない。</td></tr>
-  <tr><td><b>2 印を付ける</b></td>
-    <td>③しかし ▷◁、④⑤たとえば〜を（　）、⑤また ◯、⑥なぜなら ◁、⑦つまり ⬜︎、⑧だから ▷。②「これ」に二重線、⑦「のだ」に波線。</td>
-    <td>③ However ▷◁、④⑤ For example 〜 を（　）、⑤ also ◯、⑥ because ◁、⑦ In other words ⬜︎、⑧ So ▷。② they と ⑥ This に二重線。</td></tr>
-  <tr><td><b>3 重い文を拾う</b></td>
-    <td>②「たしかに」でいったん認め、③ ▷◁ の後ろで向きが変わる。④⑤は例なので軽く読む。⬜︎ と波線が重なる<b>⑦が中心文</b>。中心文は<b>後ろ</b>にある。</td>
-    <td>段落の頭の<b>①が中心文</b>。② Of course でいったん認め、③ ▷◁ で①の側へ戻る。⬜︎ の<b>⑦が①の言い換え</b>。中心文は<b>先</b>にあり、終わりでもう一度言う。</td></tr>
-  <tr><td><b>4 言い換えを結ぶ</b></td>
-    <td><div class="chain"><span>③ 多くのものを見落としている</span><i>⇔</i><span>⑦ 町をよく見るきっかけ</span><i>＝</i><span>ア 町をよく見るようになるという値打ち</span></div>
-        ②「これ」＝①の「道を一瞬で示してくれること」。</td>
-    <td><div class="chain" lang="en"><span>① stop looking at our towns</span><i>⇔</i><span>⑦ a chance to look carefully at the town</span><i>＝</i><span>A made people look at their towns</span></div>
-        ⑥ This ＝ ③〜⑤の「まわりのものを見落とすこと」。</td></tr>
-  <tr><td><b>5 本文で決める</b></td>
-    <td>読み終えてから設問を読む。問われているのは筆者の考えなので、手3で拾った中心文⑦へ戻る。<br><span class="ok">ア</span>　⑦の言い換え。<br><span class="ng">イ</span>　本文にない（②で便利と認め、⑧は「ときどき」閉じるだけ）。<br><span class="ng">ウ</span>　原因と結果が逆（⑥⑦）。<br><span class="ng">エ</span>　言いすぎ（③は「多くのもの」）。</td>
-    <td>同じ。the writer's opinion なので、中心文①と⑦へ戻る。<br><span class="ok">A</span>　⑦の言い換え。<br><span class="ng">B</span>　本文にない（② convenient、⑧ sometimes）。<br><span class="ng">C</span>　原因と結果が逆（⑥⑦）。<br><span class="ng">D</span>　言いすぎ（③ many things と always・everything）。</td></tr>
+  <tr><th>マーク</th><th>説明のしかた</th><th>現代文</th><th>英語</th></tr>
+  <tr><td><span class="mk">⬜︎</span></td><td>① 言い換える・まとめる</td><td>つまり・このように</td><td lang="en">in other words / in short</td></tr>
+  <tr><td><span class="mk">（ ）</span></td><td>② 例を出す（例の始めから終わりまでをくくる）</td><td>たとえば</td><td lang="en">for example / such as</td></tr>
+  <tr><td><span class="mk">◁</span></td><td>③ 理由（後ろが原因）</td><td>なぜなら・〜から</td><td lang="en">because / since</td></tr>
+  <tr><td><span class="mk">▷</span></td><td>③ 結果（後ろが結果）</td><td>だから・そのため</td><td lang="en">so / therefore</td></tr>
+  <tr><td><span class="mk">▷◁</span></td><td>④ 比べる・向きを変える</td><td>しかし・これに対して</td><td lang="en">however / but</td></tr>
+  <tr><td><span class="mk">◯</span></td><td>同じ向きの話をもう1つ足す</td><td>また・さらに</td><td lang="en">also / moreover</td></tr>
+  <tr><td><span class="ref">二重線</span></td><td>前に出たものを指す言葉。指す中身に入れかえて読む</td><td>これ・その</td><td lang="en">this / they / it</td></tr>
+  <tr><td><span class="wavy">波線</span></td><td>筆者が力をこめた言い方</td><td>〜のだ・〜ではないか</td><td lang="en">should / must</td></tr>
 </table>
+<p class="small">図形は、今のアプリの長文で使っているものと同じです。</p>
 
-<h2>つまずいたときの4つの道具</h2>
-<p class="lead">5つの手はいつも使う。道具は、要るときだけ取り出す。</p>
-<table>
-  <tr><th>道具</th><th>使うとき</th><th>現代文</th><th>英語</th></tr>
-  <tr><td><b>A 一文をほどく</b></td><td>一文が長くて意味が取れない</td><td>主語と述語を先に結び、長い説明がどの言葉にかかるかを決める。（今のアプリにルールはない）</td><td>S と V を先につかみ、節を（　）、句を〈　〉でくくる。④文型の段の読み方。</td></tr>
-  <tr><td><b>B 気持ちを追う</b></td><td>小説・物語</td><td>動作・せりふ・景色から気持ちを拾い、前 → きっかけ → 後でつなぐ。</td><td>同じ。物語文で使う。（今のアプリにルールはない）</td></tr>
-  <tr><td><b>C 資料と結ぶ</b></td><td>文章が2つ・図表・ノート・案内文</td><td>共通する話題を＝、ちがう所を⇔で結ぶ。図表は取り上げられた項目だけ読む。</td><td>同じ。案内文は条件を先に押さえる。（今のアプリにルールはない）</td></tr>
-  <tr><td><b>D 戻って読み直す</b></td><td>話が合わなくなった</td><td>否定・指す言葉・つなぐ言葉の順に見直す。（今のアプリにルールはない）</td><td>主語・否定・指す言葉・つなぐ言葉の順に見直す。</td></tr>
-</table>
+<h2>まとめ</h2>
+<div class="card soft">
+  <ul>
+    <li>文章は、<b>言いたいこと1つ</b>と、その<b>説明</b>でできている。</li>
+    <li>説明のしかたは4つ。<b>言い換える・例を出す・理由を言う・比べる。</b></li>
+    <li>読みながら「この文は4つのどれか」を考える。忘れないようにマークを書く。</li>
+    <li>言いたいことは、<b>英語は段落の先頭、現代文は段落の終わり</b>をまず探す。</li>
+    <li>設問は読み終えてから読み、本文に戻って答える。正解は<b>言いたいことの言い換え</b>。</li>
+  </ul>
+</div>
 
-<h2>今の65のルールは、どこに入るか</h2>
-<p class="lead">現代文35件・英語30件を、1件残らず5つの手と4つの道具に割り当てた。</p>
-<div id="map"></div>
-
-<h2>この試作で決めていないこと</h2>
-<ul>
-  <li>アプリの画面とデータは変えていない。これは読み方の形を見るための1ページ。</li>
-  <li>今のアプリの現3は「設問に先に目を通す」と教えている。この読み方では採らず、問い方を確かめる部分だけを手5に入れた。アプリのルールは書き直していない。</li>
-  <li>実例は評論の型の1組だけ。小説（道具B）と資料つきの文章（道具C）の実例は作っていない。</li>
-  <li>印は図形を語の上に小さく出した。アプリのように語に重ねて描いてはいない。</li>
-</ul>
+<details>
+  <summary>作る側の資料：今の65のルールは、この読み方のどこに入るか</summary>
+  <p class="small">生徒に見せる所ではありません。現代文35件・英語30件を、1件残らず割り当てています。アプリの画面とデータは変えていません。実例は評論の型の1組だけで、小説と資料つきの文章の実例は作っていません。今のアプリの現3は「設問に先に目を通す」と教えていますが、この読み方では採らず、問い方を確かめる部分だけを「設問に答える」に入れました。</p>
+  <div id="map"></div>
+</details>
 
 <script type="application/json" id="map-data">
 {
   "hands": {
-    "1": "手1 構える", "2": "手2 印を付ける", "3": "手3 重い文を拾う", "4": "手4 言い換えを結ぶ", "5": "手5 本文で決める",
-    "A": "道具A 一文をほどく", "B": "道具B 気持ちを追う", "C": "道具C 資料と結ぶ", "D": "道具D 戻って読み直す"
+    "1": "読む前：文章の種類と題名を見る", "2": "説明のしかたを見分ける（マークを書く）", "3": "言いたいことを決める・骨組みにする", "4": "言い換えを追う", "5": "設問に答える",
+    "A": "道具：一文が長いとき", "B": "道具：小説の気持ち", "C": "道具：資料つきの文章", "D": "道具：話が合わなくなったとき"
   },
   "ja": [
     ["basis-in-text", "根拠は本文", "5"], ["set-aside-impressions", "思い込みを脇に置く", "5"], ["check-questions-first", "設問の問い方を確かめる", "5"],
@@ -235,7 +239,7 @@
     const pick = (list, mark) => list.map((r, i) => [r, i]).filter(([r]) => r[2] === key).map(([r, i]) => `${mark}${i + 1} ${r[1]}`).join('、') || '（なし）';
     return `<tr><td><b>${name}</b></td><td>${pick(data.ja, '現')}</td><td>${pick(data.en, '英')}</td></tr>`;
   }).join('');
-  document.getElementById('map').innerHTML = `<table><tr><th>手・道具</th><th>現代文のルール</th><th>英語のルール</th></tr>${rows}</table>`;
+  document.getElementById('map').innerHTML = `<table style="font-size:.88rem"><tr><th>読み方のどこ</th><th>現代文のルール</th><th>英語のルール</th></tr>${rows}</table>`;
 </script>
 </main>
 </body>

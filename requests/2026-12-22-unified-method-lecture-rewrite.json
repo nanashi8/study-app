@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-22-unified-method-lecture-rewrite",
+  "title": "読み方の試作を、中高生に講師が説明する形に作り直し、印をマークと呼んで道具の位置に下げる",
+  "asked": [
+    "分かりづらい。中高生向けの一流予備校・塾の講師の説明にならない。\n印ではなくマーク（パイロットマーク）が適切として、マークていいのではないか。あくまでマークは読解のための独自の道具にすぎない。"
+  ],
+  "sessions": [
+    "1ee0d1d1-30b1-48b3-b523-19133ff9f1a9"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "lecture-rewrite",
+      "text": "試作（docs/unified-reading-method-prototype.html）を、中高生に講師が話す順番（文章は何でできているか→筆者の説明のしかた→実例を1文ずつ→設問）で書き直す。「印」の語を使わず「マーク」と呼び、マークは読むための道具として説明の中心から外す",
+      "population": "試作の1ページの全文（題・説明・実例の2本の文章16文・設問・マークの一覧・ルールの割り当て65件）",
+      "check": "node --test tests/unified-reading-method-prototype.test.mjs",
+      "status": "done",
+      "progress": "1ページの全文を書き直した。「印」の語は0か所（本文の「矢印」を除く）。順番は ①文章は言いたいこと1つと説明 ②説明のしかた4つ ③置き場所のちがい ④実例16文を1文ずつ ⑤設問 ⑥道具としてのマーク。ルール65件中65件の割り当ては作る側の資料として折りたたんだ"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "試作の1ページとテスト",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "公開の道具（ship-from-clone.sh）の全教材監査と push"
+    }
+  ]
+}
