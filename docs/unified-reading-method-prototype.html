@@ -3,32 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>長文の読み方は、現代文も英語も同じ（試作）</title>
+<title>読解の7つの段階　現代文も英語の長文も同じ（試作）</title>
 <style>
   :root { --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --band:#fde8e8; --accent:#b42318; --soft:#f5f7fa; --blue:#0b5cad; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; color:var(--ink); line-height:1.95; background:#fff; font-size:16px; }
   main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
-  h1 { font-size: 1.55rem; line-height:1.45; margin: 8px 0 12px; }
-  h2 { font-size: 1.2rem; margin: 44px 0 10px; padding: 6px 12px; background: var(--ink); color:#fff; border-radius: 8px; }
-  h3 { font-size: 1.05rem; margin: 20px 0 4px; }
+  h1 { font-size: 1.5rem; line-height:1.45; margin: 8px 0 12px; }
+  h2 { font-size: 1.18rem; margin: 48px 0 0; padding: 8px 14px; background: var(--ink); color:#fff; border-radius: 8px 8px 0 0; }
+  h2 small { font-weight:500; opacity:.8; margin-right:10px; }
+  .desc { margin:0 0 14px; padding:10px 14px; background:var(--soft); border:1px solid var(--line); border-top:0; border-radius:0 0 8px 8px; font-weight:600; }
+  h3 { font-size: 1rem; margin: 22px 0 4px; color:var(--blue); }
   p { margin: 8px 0; }
-  .big { font-size:1.15rem; font-weight:700; line-height:1.7; border-left:6px solid var(--accent); padding:8px 14px; background:var(--band); border-radius:0 8px 8px 0; margin:14px 0; }
+  .big { font-size:1.1rem; font-weight:700; line-height:1.7; border-left:6px solid var(--accent); padding:8px 14px; background:var(--band); border-radius:0 8px 8px 0; margin:14px 0; }
   .card { border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:12px 0; }
   .soft { background: var(--soft); }
-  .four { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
-  @media (max-width: 640px) { .four { grid-template-columns: 1fr; } }
-  .four .card { margin:0; }
-  .kind { font-weight:700; font-size:1.05rem; }
-  .kind small { font-weight:500; color:var(--sub); }
-  .mk { display:inline-block; min-width:2.4em; text-align:center; color:var(--accent); font-weight:700; border:1px solid var(--accent); border-radius:6px; padding:0 6px; margin-right:8px; line-height:1.5; background:#fff; }
-  .eg { color:var(--sub); font-size:.92rem; margin:2px 0; }
+  .cols { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+  .cols .card { margin:0; }
+  .mk { display:inline-block; min-width:2.4em; text-align:center; color:var(--accent); font-weight:700; border:1px solid var(--accent); border-radius:6px; padding:0 6px; line-height:1.5; background:#fff; }
   table { border-collapse: collapse; width:100%; }
   th, td { border:1px solid var(--line); padding:8px 10px; vertical-align:top; text-align:left; }
   th { background: var(--soft); white-space:nowrap; font-size:.9rem; }
   .read td:first-child { width:2.2em; text-align:center; color:var(--sub); }
   .read td:nth-child(2) { line-height:2.5; }
-  .read td:nth-child(3) { width:34%; font-size:.92rem; color:var(--blue); font-weight:600; }
+  .read td:nth-child(3) { width:30%; font-size:.92rem; color:var(--blue); font-weight:700; }
   tr.core td { background: var(--band); }
   ruby.m { ruby-position: over; font-weight:700; }
   ruby.m rt { font-size:.8rem; color:var(--accent); font-weight:700; letter-spacing:-.05em; }
@@ -47,199 +46,550 @@
 <main>
 
 <p class="small">試作　2026-12-22</p>
-<h1>長文の読み方は、現代文も英語も同じです</h1>
+<h1>読解の7つの段階<br><span style="font-size:1rem;font-weight:500">現代文も英語の長文も、同じ段階で読む</span></h1>
 
-<p>現代文と英語の長文は、別々の科目に見えます。でも、文章を書く人がしていることは、日本語でも英語でも同じです。そこが分かれば、読み方は1つで足ります。</p>
+<div class="big">読解問題は、言語と、言語による論理展開が異なるだけです。<br>文章による情報処理能力を問われていることは、現代文も英語も同じです。</div>
 
-<h2>1　文章は「言いたいこと1つ」と「説明」でできている</h2>
+<p>だから、読む段階もルールも1つで足ります。現代文のルール35件と英語の長文のルール30件を、7つの段階と25件の共通のルールにまとめました。この説明では、現代文と英語で同じ言葉を使います。<b>主張・具体例・たとえ・対比・言い換え・接続語・指示語</b>。英語の長文でも、この言葉のまま考えてください。</p>
 
-<div class="big">筆者が言いたいことは、1つです。<br>残りの文は全部、それを分かってもらうための説明です。</div>
+<p>実例には、同じ内容を日本語と英語で書いた次の文章を使います。</p>
 
-<p>長い文章を前にすると、全部の文が同じ大きさで目に入ってきます。だから読みにくいのです。</p>
-<p>けれども、筆者の言いたいことが10個も20個もある文章はありません。1つのことを、相手に分かってもらうために、手を変えて説明しているだけです。</p>
-<p>読解の仕事は、<b>「言いたいこと」と「説明」を見分けること</b>。これに尽きます。</p>
-
-<h2>2　筆者の説明のしかたは、4つしかない</h2>
-
-<p>では、筆者はどうやって説明するのか。やり方は4つだけです。日本語でも英語でも変わりません。</p>
-
-<div class="four">
+<div class="cols">
   <div class="card">
-    <div class="kind">① 言い換える　<small>同じことを別の言葉で</small></div>
-    <p class="eg">つまり・このように・すなわち</p>
-    <p class="eg" lang="en">in other words / that is / in short</p>
-    <p>後ろの文は、前と<b>同じ中身</b>です。まとめた後ろの文が、言いたいことになりやすい。</p>
+    <p><span class="tag">現代文</span><b>地図を閉じて歩く</b></p>
+    <table class="read" data-passage="ja">
+      <tr data-s><td>①</td><td>スマートフォンの地図は、目的地までの道を一瞬で示してくれる。</td></tr>
+      <tr data-s><td>②</td><td>たしかに、<span class="ref">これ</span>は便利である。</td></tr>
+      <tr data-s><td>③</td><td><ruby class="m">しかし<rt>▷◁</rt></ruby>、画面の矢印だけを追って歩く人は、多くのものを見落としている。</td></tr>
+      <tr data-s><td>④</td><td><span class="ex">（</span>たとえば、角のパン屋に気づかない。</td></tr>
+      <tr data-s><td>⑤</td><td><ruby class="m">また<rt>◯</rt></ruby>、川にかかる古い橋にも目を向けない。<span class="ex">）</span></td></tr>
+      <tr data-s><td>⑥</td><td><ruby class="m">なぜなら<rt>◁</rt></ruby>、迷う心配がなければ、まわりを手がかりにする必要がないからである。</td></tr>
+      <tr data-s class="core"><td>⑦</td><td><ruby class="m">つまり<rt>⬜︎</rt></ruby>、道に迷うことは、町をよく見るきっかけでもあった<span class="wavy">のだ</span>。</td></tr>
+      <tr data-s><td>⑧</td><td><ruby class="m">だから<rt>▷</rt></ruby>私は、ときどき地図を閉じて歩くことにしている。</td></tr>
+    </table>
   </div>
   <div class="card">
-    <div class="kind">② 例を出す　<small>身近な話で見せる</small></div>
-    <p class="eg">たとえば・〜など</p>
-    <p class="eg" lang="en">for example / such as</p>
-    <p>例は、言いたいことを<b>分かりやすくする飾り</b>です。「何の例か」だけつかめば、細かく読まなくていい。</p>
-  </div>
-  <div class="card">
-    <div class="kind">③ 理由を言う　<small>なぜそう言えるか</small></div>
-    <p class="eg">なぜなら・〜から・だから</p>
-    <p class="eg" lang="en">because / since / so / therefore</p>
-    <p><b>どちらが原因で、どちらが結果か</b>を取りちがえないこと。入試はここを逆にした選択肢を作ります。</p>
-  </div>
-  <div class="card">
-    <div class="kind">④ 比べる　<small>反対のものを並べる</small></div>
-    <p class="eg">しかし・だが・これに対して</p>
-    <p class="eg" lang="en">however / but / although</p>
-    <p>2つを並べるのは、<b>片方を目立たせるため</b>です。筆者が立っているのは、ふつう「しかし」の後ろ。</p>
+    <p><span class="tag">英語</span><b lang="en">Walking Without a Map</b></p>
+    <table class="read" data-passage="en">
+      <tr data-s class="core"><td>①</td><td lang="en">Map apps have made us stop looking at our towns.</td></tr>
+      <tr data-s><td>②</td><td lang="en">Of course, <span class="ref">they</span> are convenient.</td></tr>
+      <tr data-s><td>③</td><td lang="en"><ruby class="m">However<rt>▷◁</rt></ruby>, people who follow the arrow on the screen miss many things.</td></tr>
+      <tr data-s><td>④</td><td lang="en"><span class="ex">(</span>For example, they do not notice the bakery on the corner.</td></tr>
+      <tr data-s><td>⑤</td><td lang="en">They <ruby class="m">also<rt>◯</rt></ruby> walk past the old bridge without looking at it.<span class="ex">)</span></td></tr>
+      <tr data-s><td>⑥</td><td lang="en"><span class="ref">This</span> happens <ruby class="m">because<rt>◁</rt></ruby> they no longer need to use their surroundings as clues.</td></tr>
+      <tr data-s class="core"><td>⑦</td><td lang="en"><ruby class="m">In other words<rt>⬜︎</rt></ruby>, getting lost was a chance to look carefully at the town.</td></tr>
+      <tr data-s><td>⑧</td><td lang="en"><ruby class="m">So<rt>▷</rt></ruby> I sometimes close the map and walk.</td></tr>
+    </table>
   </div>
 </div>
+<p class="small">文字の上の図形と線はマークです。段階3で説明します。</p>
 
-<p style="margin-top:16px">読みながら考えることは、いつも同じです。</p>
-<div class="big">「いま読んでいる文は、4つのうちのどれをしているのか」</div>
-<p>これが言えれば、その文が「言いたいこと」なのか「説明」なのかが決まります。</p>
+<!-- ───────── 段階1 ───────── -->
+<h2 data-stage="1"><small>段階1</small>タイトル・導入文・注釈・設問を確認</h2>
+<p class="desc">読解問題は言語と言語による論理展開が異なるだけで、文章による情報処理能力を問われていることは同じである。</p>
+<div class="rules" data-for="1"></div>
 
-<h2>3　ちがうのは、言いたいことの置き場所だけ</h2>
+<p>本文を読む前に、本文のまわりにあるものを確認します。かける時間は数十秒です。</p>
+<table>
+  <tr><th>確認するもの</th><th>分かること</th></tr>
+  <tr><td><b>タイトル</b></td><td>本文の話題。「地図を閉じて歩く」なら、話題は地図。</td></tr>
+  <tr><td><b>導入文</b></td><td>本文の前に置かれた説明。小説なら、場面と登場人物。</td></tr>
+  <tr><td><b>注釈</b></td><td>難しい言葉の意味。英語なら、知らない単語の意味。</td></tr>
+  <tr><td><b>設問</b></td><td>設問の数と形（選択肢で答えるのか、書いて答えるのか）。</td></tr>
+</table>
+<p>設問は、<b>数と形を確認するだけ</b>です。設問の中身を覚えて、本文で探しながら読むことはしません。それは負担が大きすぎます。設問の中身は、段階6と段階7で読みます。</p>
+
+<!-- ───────── 段階2 ───────── -->
+<h2 data-stage="2"><small>段階2</small>主張を捉える</h2>
+<p class="desc">評論ならば主張・具体例・たとえ・対比を見分け、言い換えて繰り返された主張の重ね合わされた部分を捉える。</p>
+<div class="rules" data-for="2"></div>
+
+<p>筆者の主張は、1つです。残りの文は、主張を分かってもらうために置かれています。だから、1文ごとに「この文は何か」を見分けます。</p>
 
 <table>
-  <tr><th></th><th>言いたいことの場所</th><th>並べ方</th></tr>
-  <tr><td><b>現代文</b></td><td>段落の<b>後ろ</b>、文章の終わりに来やすい</td><td>例や理由を先に並べて、最後にまとめる</td></tr>
-  <tr><td><b>英語</b></td><td>段落の<b>先頭</b>に来やすい</td><td>先に言い切ってから、例や理由を足す。終わりでもう一度言い換えることが多い</td></tr>
-</table>
-<p>同じ読み方で読めるのに、英語が読みにくく感じるのは、探す場所がちがうからです。英語は段落の1文目を、現代文は段落の終わりを、まず疑ってください。</p>
-
-<h2>4　実際に読んでみる</h2>
-
-<p>同じ内容の文章を、日本語と英語で用意しました。1文ずつ、「この文は何をしているか」を見ていきます。文字の上の小さな図形は、あとで説明する<b>マーク</b>です。いまは気にしなくてかまいません。</p>
-
-<h3><span class="tag">現代文</span></h3>
-<table class="read" data-passage="ja">
-  <tr><th></th><th>本文</th><th>この文は何をしているか</th></tr>
-  <tr data-s><td>①</td><td>スマートフォンの地図は、目的地までの道を一瞬で示してくれる。</td><td>話題を出す</td></tr>
-  <tr data-s><td>②</td><td>たしかに、<span class="ref">これ</span>は便利である。</td><td>いったん相手の言い分を認める</td></tr>
-  <tr data-s><td>③</td><td><ruby class="m">しかし<rt>▷◁</rt></ruby>、画面の矢印だけを追って歩く人は、多くのものを見落としている。</td><td><b>④比べる</b>　ここで向きが変わる。筆者はこちら側</td></tr>
-  <tr data-s><td>④</td><td><span class="ex">（</span>たとえば、角のパン屋に気づかない。</td><td><b>②例</b>　「見落としている」の例</td></tr>
-  <tr data-s><td>⑤</td><td><ruby class="m">また<rt>◯</rt></ruby>、川にかかる古い橋にも目を向けない。<span class="ex">）</span></td><td><b>②例</b>　もう1つ足す</td></tr>
-  <tr data-s><td>⑥</td><td><ruby class="m">なぜなら<rt>◁</rt></ruby>、迷う心配がなければ、まわりを手がかりにする必要がないからである。</td><td><b>③理由</b>　なぜ見落とすのか</td></tr>
-  <tr data-s class="core"><td>⑦</td><td><ruby class="m">つまり<rt>⬜︎</rt></ruby>、道に迷うことは、町をよく見るきっかけでもあった<span class="wavy">のだ</span>。</td><td><b>①言い換える</b>　ここまでをまとめる。<b>これが言いたいこと</b></td></tr>
-  <tr data-s><td>⑧</td><td><ruby class="m">だから<rt>▷</rt></ruby>私は、ときどき地図を閉じて歩くことにしている。</td><td><b>③理由</b>の結果　だからこうする</td></tr>
+  <tr><th>見分けるもの</th><th>働き</th><th>読み方</th></tr>
+  <tr><td><b>主張</b></td><td>筆者がいちばん伝えたいこと</td><td>ここを捉えるのが目的</td></tr>
+  <tr><td><b>具体例</b></td><td>主張を、身近な事実で見せる</td><td>何の具体例かを確かめたら、先へ進む</td></tr>
+  <tr><td><b>たとえ</b></td><td>主張を、別のものに置きかえて見せる</td><td>何をたとえているかを確かめる</td></tr>
+  <tr><td><b>対比</b></td><td>反対のものを並べて、片方を目立たせる</td><td>筆者が立つ側を確かめる</td></tr>
 </table>
 
-<h3><span class="tag">英語</span></h3>
-<table class="read" data-passage="en">
-  <tr><th></th><th>本文</th><th>この文は何をしているか</th></tr>
-  <tr data-s class="core"><td>①</td><td lang="en">Map apps have made us stop looking at our towns.</td><td><b>言いたいこと</b>を先に言い切る</td></tr>
-  <tr data-s><td>②</td><td lang="en">Of course, <span class="ref">they</span> are convenient.</td><td>いったん相手の言い分を認める</td></tr>
-  <tr data-s><td>③</td><td lang="en"><ruby class="m">However<rt>▷◁</rt></ruby>, people who follow the arrow on the screen miss many things.</td><td><b>④比べる</b>　①の側へ戻る</td></tr>
-  <tr data-s><td>④</td><td lang="en"><span class="ex">(</span>For example, they do not notice the bakery on the corner.</td><td><b>②例</b>　miss many things の例</td></tr>
-  <tr data-s><td>⑤</td><td lang="en">They <ruby class="m">also<rt>◯</rt></ruby> walk past the old bridge without looking at it.<span class="ex">)</span></td><td><b>②例</b>　もう1つ足す</td></tr>
-  <tr data-s><td>⑥</td><td lang="en"><span class="ref">This</span> happens <ruby class="m">because<rt>◁</rt></ruby> they no longer need to use their surroundings as clues.</td><td><b>③理由</b>　なぜ見落とすのか</td></tr>
-  <tr data-s class="core"><td>⑦</td><td lang="en"><ruby class="m">In other words<rt>⬜︎</rt></ruby>, getting lost was a chance to look carefully at the town.</td><td><b>①言い換える</b>　①をもう一度、別の言葉で</td></tr>
-  <tr data-s><td>⑧</td><td lang="en"><ruby class="m">So<rt>▷</rt></ruby> I sometimes close the map and walk.</td><td><b>③理由</b>の結果　だからこうする</td></tr>
+<h3>実例で見分ける</h3>
+<table>
+  <tr><th>文</th><th>現代文</th><th>英語</th></tr>
+  <tr><td>①</td><td>話題</td><td class="ok">主張</td></tr>
+  <tr><td>②③</td><td colspan="2">対比（②でいったん認め、③で筆者の側へ移る）</td></tr>
+  <tr><td>④⑤</td><td colspan="2">具体例（③の「見落としている」の具体例）</td></tr>
+  <tr><td>⑥</td><td colspan="2">理由</td></tr>
+  <tr><td>⑦</td><td class="ok">主張（言い換えてまとめる）</td><td class="ok">主張（①の言い換え）</td></tr>
+  <tr><td>⑧</td><td colspan="2">主張から出てくる行動</td></tr>
 </table>
 
 <div class="card soft">
-  <p><b>見比べてください。</b>文がしていることは、②から⑧まで、日本語と英語でまったく同じです。ちがうのは①だけ。英語は最初に言いたいことを言い切り、日本語は⑦まで取っておきます。</p>
-  <p>例の④⑤を外して、言いたいことと理由だけを残すと、こうなります。</p>
-  <p><b>地図は便利だ。しかし、迷わなくなって町を見なくなった。道に迷うことは、町をよく見るきっかけだった。</b></p>
-  <p>8文の文章が、3文になりました。これが、この文章の骨組みです。</p>
+  <p><b>主張の場所だけが、現代文と英語でちがいます。</b></p>
+  <p>現代文は、具体例と理由を先に並べ、主張を後ろに置くことが多い。英語は、主張を段落の先頭に置き、終わりで言い換えて繰り返すことが多い。まず探す場所は、現代文なら段落の終わり、英語なら段落の先頭です。</p>
 </div>
 
-<h2>5　設問は、読み終えてから本文に戻って答える</h2>
+<h3>言い換えて繰り返された主張を重ねる</h3>
+<p>筆者は、主張を言い換えて繰り返します。言い換えた文を重ねて、重なった部分を捉えます。</p>
+<table>
+  <tr><th></th><th>言い換え</th><th>重なった部分</th></tr>
+  <tr><td><b>現代文</b></td><td>③ 多くのものを見落としている<br>⑦ 道に迷うことは、町をよく見るきっかけでもあった</td><td rowspan="2">地図に頼ると町を見なくなる。道に迷うことには、町を見させる働きがあった。</td></tr>
+  <tr><td><b>英語</b></td><td lang="en">① stop looking at our towns<br>⑦ a chance to look carefully at the town</td></tr>
+</table>
 
-<p>設問を先に読んで、覚えたまま本文を読む必要はありません。読み終えてから設問を読み、本文の当てはまる所へ戻ります。骨組みがつかめていれば、戻る場所はすぐ分かります。</p>
+<!-- ───────── 段階3 ───────── -->
+<h2 data-stage="3"><small>段階3</small>つながりを追う</h2>
+<p class="desc">接続語・指示語・筆者独自の言葉から、文と文のつながりを確かめる。</p>
+<div class="rules" data-for="3"></div>
+
+<p>段階2の見分けは、文と文のつながりが分かれば確かになります。つながりを示すのが、接続語・指示語・筆者独自の言葉です。</p>
+
+<h3>接続語とマーク</h3>
+<p>接続語を見つけたら、小さな図形を書きこみます。これを<b>マーク</b>と呼びます。マークは、読解のための道具です。あとで設問から本文に戻るとき、つながりがひと目で分かるようにしておくために書きます。</p>
+<table>
+  <tr><th>マーク</th><th>つながり</th><th>現代文の接続語</th><th>英語の接続語</th><th>実例</th></tr>
+  <tr><td><span class="mk">▷◁</span></td><td>逆接・対比</td><td>しかし・これに対して</td><td lang="en">however / but</td><td>③</td></tr>
+  <tr><td><span class="mk">◁</span></td><td>理由（後ろが原因）</td><td>なぜなら・〜から</td><td lang="en">because / since</td><td>⑥</td></tr>
+  <tr><td><span class="mk">▷</span></td><td>順接（後ろが結果）</td><td>だから・そのため</td><td lang="en">so / therefore</td><td>⑧</td></tr>
+  <tr><td><span class="mk">⬜︎</span></td><td>言い換え・まとめ</td><td>つまり・このように</td><td lang="en">in other words / in short</td><td>⑦</td></tr>
+  <tr><td><span class="mk">◯</span></td><td>並列・追加</td><td>また・さらに</td><td lang="en">also / moreover</td><td>⑤</td></tr>
+  <tr><td><span class="mk">（ ）</span></td><td>具体例（始めから終わりまでをくくる）</td><td>たとえば</td><td lang="en">for example / such as</td><td>④⑤</td></tr>
+</table>
+
+<h3>指示語</h3>
+<p>指示語には二重線を引き、指している内容に置きかえて読みます。</p>
+<table>
+  <tr><th></th><th>指示語</th><th>指している内容</th></tr>
+  <tr><td><b>現代文</b></td><td>② <span class="ref">これ</span></td><td>①の「目的地までの道を一瞬で示してくれること」</td></tr>
+  <tr><td><b>英語</b></td><td lang="en">② <span class="ref">they</span><br>⑥ <span class="ref">This</span></td><td>① Map apps<br>③〜⑤の「まわりのものを見落とすこと」</td></tr>
+</table>
+
+<h3>筆者独自の言葉</h3>
+<p>筆者が自分なりの意味で使う言葉は、辞書の意味ではなく、本文の中の説明で意味を決めます。英語の長文で知らない単語に出会ったときも、同じです。前後の言い換えと具体例から意味を決めます。</p>
+
+<h3>主張に引く波線</h3>
+<p>現代文の「〜のだ」「〜ではないか」、英語の <span lang="en">should / must</span> のように、筆者が力をこめた言い方には波線を引きます。実例では、現代文の⑦「<span class="wavy">のだ</span>」です。</p>
+
+<!-- ───────── 段階4 ───────── -->
+<h2 data-stage="4"><small>段階4</small>気持ちを追う</h2>
+<p class="desc">小説・随筆では、動作・せりふ・景色から、小説ならば登場人物の気持ちとその変化を捉える。随筆ならば筆者の気持ちとその変化を捉える。</p>
+<div class="rules" data-for="4"></div>
+
+<p>小説は、気持ちを「くやしい」と直接は書きません。動作・せりふ・景色で書きます。だから、この3つを根拠にして気持ちを捉えます。自分ならどう感じるかは、根拠になりません。</p>
+
+<div class="cols">
+  <div class="card"><p><span class="tag">現代文</span></p>
+    <p>試合に負けた帰り道、健太は何も言わずに空きかんをけった。「別に、くやしくなんかない」と健太は言った。夕日が、長い影をグラウンドに落としていた。</p></div>
+  <div class="card"><p><span class="tag">英語</span></p>
+    <p lang="en">On the way home after losing the game, Kenta kicked an empty can without a word. "I don't care," he said. The evening sun cast long shadows across the field.</p></div>
+</div>
+<table>
+  <tr><th>根拠</th><th>本文</th><th>捉えられる気持ち</th></tr>
+  <tr><td><b>動作</b></td><td>何も言わずに空きかんをけった</td><td rowspan="3">くやしさ。せりふは「くやしくなんかない」だが、動作と景色がその反対を示している。</td></tr>
+  <tr><td><b>せりふ</b></td><td>「別に、くやしくなんかない」</td></tr>
+  <tr><td><b>景色</b></td><td>夕日が、長い影を落としていた</td></tr>
+</table>
+<p>気持ちの変化は、<b>変わる前の気持ち → きっかけ → 変わった後の気持ち</b>の3つをつなげて捉えます。</p>
+
+<!-- ───────── 段階5 ───────── -->
+<h2 data-stage="5"><small>段階5</small>資料と結びつける</h2>
+<p class="desc">複数の文章・ノート・話し合い・図表・実用的な文章を、本文の対応する所と結びつけて読む。</p>
+<div class="rules" data-for="5"></div>
+
+<p>資料は、資料だけで読みません。資料の言葉や数値を、本文の対応する所と結びつけます。</p>
 
 <div class="card">
-  <p><b>問い</b>　筆者の考えに最も近いものを選びなさい。</p>
-  <p>問われているのは「筆者の考え」です。だから、戻る場所は言いたいことの文、⑦です。</p>
+  <table>
+    <tr><th>朝食を毎日食べる生徒</th><th>中学1年</th><th>中学3年</th></tr>
+    <tr><td></td><td>85%</td><td>70%</td></tr>
+  </table>
+  <table style="margin-top:10px">
+    <tr><th>文</th><th></th><th>図表と結びつける</th></tr>
+    <tr><td>学年が上がると、朝食を毎日食べる生徒は減る。<br><span lang="en" class="small">Fewer students eat breakfast every day in the higher grade.</span></td><td class="ok">◯</td><td>85%から70%へ減っている。図表と合う。</td></tr>
+    <tr><td>朝食を食べない生徒は、成績が下がる。<br><span lang="en" class="small">Students who skip breakfast get lower grades.</span></td><td class="ng">×</td><td>成績は図表にない。図表から言えるのは、数値の大小と変化まで。</td></tr>
+  </table>
+</div>
+<p>複数の文章なら、共通する話題と、主張のちがう所を並べます。ノートや話し合いの空欄は、前後の言葉を本文の対応する所と結びつけて埋めます。</p>
+
+<!-- ───────── 段階6 ───────── -->
+<h2 data-stage="6"><small>段階6</small>根拠で選ぶ</h2>
+<p class="desc">選択肢を本文と照らし、合わない部分のある選択肢を外して選ぶ。</p>
+<div class="rules" data-for="6"></div>
+
+<p>ここで設問の中身を読みます。設問が何をたずねているかを確かめ、本文の対応する所へ戻ります。段階3のマークが、戻る所の目当てになります。</p>
+
+<div class="card">
+  <p><b>設問</b>　筆者の考えに最も近いものを選びなさい。</p>
+  <p>たずねているのは筆者の考え、つまり主張です。戻る所は⑦です。</p>
   <table>
     <tr><th>選択肢</th><th></th><th>本文と照らす</th></tr>
-    <tr><td>ア　道に迷うことには、町をよく見るようになるという値打ちがあった。<br><span lang="en" class="small">A  Getting lost had value because it made people look at their towns.</span></td><td class="ok">◯</td><td>⑦の<b>言い換え</b>。「きっかけ」を「値打ち」と言い換えただけで、中身は同じ。</td></tr>
+    <tr><td>ア　道に迷うことには、町をよく見るようになるという値打ちがあった。<br><span lang="en" class="small">A  Getting lost had value because it made people look at their towns.</span></td><td class="ok">◯</td><td>⑦の言い換え。合わない部分がない。</td></tr>
     <tr><td>イ　地図は不便なので、使うのをやめるべきだ。<br><span lang="en" class="small">B  Map apps are inconvenient, so we should stop using them.</span></td><td class="ng">×</td><td><b>本文にない。</b>②で便利だと認めている。⑧も「ときどき」閉じるだけ。</td></tr>
-    <tr><td>ウ　町をよく見なくなったので、人は道に迷わなくなった。<br><span lang="en" class="small">C  People stopped getting lost because they stopped looking at their towns.</span></td><td class="ng">×</td><td><b>原因と結果が逆。</b>本文は、迷わなくなったから見なくなった。</td></tr>
+    <tr><td>ウ　町をよく見なくなったので、人は道に迷わなくなった。<br><span lang="en" class="small">C  People stopped getting lost because they stopped looking at their towns.</span></td><td class="ng">×</td><td><b>原因と結果が逆。</b>本文は、道に迷わなくなったから見なくなった。</td></tr>
     <tr><td>エ　地図を使う人は、必ず町のものをすべて見落とす。<br><span lang="en" class="small">D  People who use map apps always miss everything in their towns.</span></td><td class="ng">×</td><td><b>言いすぎ。</b>③は「多くのもの」。「必ず」「すべて」とは言っていない。</td></tr>
   </table>
-  <p>正解は、言いたいことの文を<b>別の言葉で言い換えたもの</b>です。まちがいの選択肢は、たいてい次の4つのどれかで作られています。</p>
-  <ul>
-    <li><b>本文にない</b>ことがまじっている</li>
-    <li><b>言いすぎ</b>ている（必ず・すべて・always・every）</li>
-    <li><b>原因と結果が逆</b>になっている</li>
-    <li><b>比べる相手</b>がすりかわっている</li>
-  </ul>
-  <p>2で見た「理由」と「比べる」を読みながら押さえておけば、ウのような選択肢はすぐ外せます。</p>
+</div>
+<p>合わない部分は、次の4つのどれかです。現代文でも英語でも変わりません。</p>
+<ul>
+  <li><b>本文にない</b>内容がまじっている</li>
+  <li><b>言いすぎ</b>ている（必ず・すべて・<span lang="en">always / every</span>）</li>
+  <li><b>原因と結果が逆</b>になっている</li>
+  <li><b>対比の相手</b>がすりかわっている</li>
+</ul>
+
+<!-- ───────── 段階7 ───────── -->
+<h2 data-stage="7"><small>段階7</small>設問の条件に従って答える</h2>
+<p class="desc">説明・記述・要約の問題で、本文の要素を集めて条件どおりにまとめる。</p>
+<div class="rules" data-for="7"></div>
+
+<p>書いて答える設問は、自分の考えを書くのではありません。本文の要素を集め、設問の条件に合わせてまとめます。条件とは、字数・文末の形・本文の言葉を使うかどうか、です。</p>
+
+<div class="cols">
+  <div class="card"><p><span class="tag">現代文</span></p>
+    <p><b>設問</b>　筆者が「ときどき地図を閉じて歩く」のはなぜか。本文の言葉を使って、30字以内で答えなさい。</p>
+    <p><b>条件</b>　理由をたずねている → 文末は「〜から。」／本文の言葉を使う／30字以内</p>
+    <p><b>本文の要素</b>　⑦ 道に迷うことは、町をよく見るきっかけ</p>
+    <p><b>答え</b>　道に迷うことが、町をよく見るきっかけになるから。（24字）</p></div>
+  <div class="card"><p><span class="tag">英語</span></p>
+    <p lang="en"><b>設問</b>　Why does the writer sometimes close the map? Answer in English within 15 words.</p>
+    <p><b>条件</b>　理由をたずねている → <span lang="en">Because</span> で始める／英語で／15語以内</p>
+    <p><b>本文の要素</b>　<span lang="en">⑦ getting lost was a chance to look carefully at the town</span></p>
+    <p lang="en"><b>答え</b>　Because getting lost is a chance to look carefully at the town.（12語）</p></div>
 </div>
 
-<h2>6　道具としてのマーク</h2>
-
-<p>読みながら「この文は4つのどれか」を頭の中だけで覚えておくのは大変です。そこで、つなぐ言葉に小さな図形を書きこみます。これを<b>マーク</b>と呼びます。</p>
-<p>マークは、読むための道具です。付けること自体が目的ではありません。あとで設問から本文に戻るとき、どこで話の向きが変わり、どこがまとめかが、ひと目で分かるようにしておくためのものです。</p>
-
-<table>
-  <tr><th>マーク</th><th>説明のしかた</th><th>現代文</th><th>英語</th></tr>
-  <tr><td><span class="mk">⬜︎</span></td><td>① 言い換える・まとめる</td><td>つまり・このように</td><td lang="en">in other words / in short</td></tr>
-  <tr><td><span class="mk">（ ）</span></td><td>② 例を出す（例の始めから終わりまでをくくる）</td><td>たとえば</td><td lang="en">for example / such as</td></tr>
-  <tr><td><span class="mk">◁</span></td><td>③ 理由（後ろが原因）</td><td>なぜなら・〜から</td><td lang="en">because / since</td></tr>
-  <tr><td><span class="mk">▷</span></td><td>③ 結果（後ろが結果）</td><td>だから・そのため</td><td lang="en">so / therefore</td></tr>
-  <tr><td><span class="mk">▷◁</span></td><td>④ 比べる・向きを変える</td><td>しかし・これに対して</td><td lang="en">however / but</td></tr>
-  <tr><td><span class="mk">◯</span></td><td>同じ向きの話をもう1つ足す</td><td>また・さらに</td><td lang="en">also / moreover</td></tr>
-  <tr><td><span class="ref">二重線</span></td><td>前に出たものを指す言葉。指す中身に入れかえて読む</td><td>これ・その</td><td lang="en">this / they / it</td></tr>
-  <tr><td><span class="wavy">波線</span></td><td>筆者が力をこめた言い方</td><td>〜のだ・〜ではないか</td><td lang="en">should / must</td></tr>
-</table>
-<p class="small">図形は、今のアプリの長文で使っているものと同じです。</p>
+<h2 data-stage="A"><small>段階の外</small>一文の構造を読む</h2>
+<p class="desc">一文が長くて意味が取れないときに使う。</p>
+<div class="rules" data-for="A"></div>
+<p>7つの段階は、文と文、段落と段落を読む段階です。その手前で一文が読めないときは、文の中心を先に捉えます。今のアプリでは英語にだけルールがあります。現代文でも、長い一文は主語と述語を先に結ぶと読めます。</p>
 
 <h2>まとめ</h2>
-<div class="card soft">
-  <ul>
-    <li>文章は、<b>言いたいこと1つ</b>と、その<b>説明</b>でできている。</li>
-    <li>説明のしかたは4つ。<b>言い換える・例を出す・理由を言う・比べる。</b></li>
-    <li>読みながら「この文は4つのどれか」を考える。忘れないようにマークを書く。</li>
-    <li>言いたいことは、<b>英語は段落の先頭、現代文は段落の終わり</b>をまず探す。</li>
-    <li>設問は読み終えてから読み、本文に戻って答える。正解は<b>言いたいことの言い換え</b>。</li>
-  </ul>
-</div>
+<table>
+  <tr><th>段階</th><th>すること</th></tr>
+  <tr><td>段階1</td><td>タイトル・導入文・注釈・設問を確認する。設問は数と形だけ。</td></tr>
+  <tr><td>段階2</td><td>主張・具体例・たとえ・対比を見分け、言い換えて繰り返された主張を重ねる。</td></tr>
+  <tr><td>段階3</td><td>接続語・指示語・筆者独自の言葉から、つながりを確かめる。マークを書く。</td></tr>
+  <tr><td>段階4</td><td>小説・随筆は、動作・せりふ・景色から、気持ちとその変化を捉える。</td></tr>
+  <tr><td>段階5</td><td>資料は、本文の対応する所と結びつける。</td></tr>
+  <tr><td>段階6</td><td>選択肢を本文と照らし、合わない部分のある選択肢を外す。</td></tr>
+  <tr><td>段階7</td><td>本文の要素を集め、設問の条件どおりにまとめる。</td></tr>
+</table>
 
 <details>
-  <summary>作る側の資料：今の65のルールは、この読み方のどこに入るか</summary>
-  <p class="small">生徒に見せる所ではありません。現代文35件・英語30件を、1件残らず割り当てています。アプリの画面とデータは変えていません。実例は評論の型の1組だけで、小説と資料つきの文章の実例は作っていません。今のアプリの現3は「設問に先に目を通す」と教えていますが、この読み方では採らず、問い方を確かめる部分だけを「設問に答える」に入れました。</p>
+  <summary>作る側の資料：言葉の決まりと、今の65のルールのまとめ方</summary>
+  <p class="small">生徒に見せる所ではありません。アプリの画面とデータは変えていません。</p>
+  <p class="small"><b>言葉の決まり</b>（同じものを別の言い方で呼ばない）：主張／具体例／たとえ／対比／言い換え／接続語／指示語／筆者独自の言葉／タイトル／導入文／注釈／設問／選択肢／本文／根拠／気持ち／登場人物／筆者／捉える／確かめる／マーク。</p>
+  <p class="small"><b>共通のルール</b>：現代文35件と英語30件の計65件を、25件の共通のルールにまとめました。片方の言語にしか今のルールがない共通のルールは15件です（表の「（なし）」）。今のアプリの現3は「設問に先に目を通す」と教えていますが、ここでは段階1で設問の数と形だけを確認します。</p>
   <div id="map"></div>
 </details>
 
 <script type="application/json" id="map-data">
 {
-  "hands": {
-    "1": "読む前：文章の種類と題名を見る", "2": "説明のしかたを見分ける（マークを書く）", "3": "言いたいことを決める・骨組みにする", "4": "言い換えを追う", "5": "設問に答える",
-    "A": "道具：一文が長いとき", "B": "道具：小説の気持ち", "C": "道具：資料つきの文章", "D": "道具：話が合わなくなったとき"
+ "stages": {
+  "1": "段階1 タイトル・導入文・注釈・設問を確認",
+  "2": "段階2 主張を捉える",
+  "3": "段階3 つながりを追う",
+  "4": "段階4 気持ちを追う",
+  "5": "段階5 資料と結びつける",
+  "6": "段階6 根拠で選ぶ",
+  "7": "段階7 設問の条件に従って答える",
+  "A": "段階の外：一文の構造を読む"
+ },
+ "rules": [
+  {
+   "stage": "1",
+   "title": "答えの根拠は、本文に求める",
+   "short": "常識や自分の考えに合っていても、本文で確かめられなければ答えにしない。",
+   "ja": [
+    "basis-in-text",
+    "set-aside-impressions"
+   ],
+   "en": []
   },
-  "ja": [
-    ["basis-in-text", "根拠は本文", "5"], ["set-aside-impressions", "思い込みを脇に置く", "5"], ["check-questions-first", "設問の問い方を確かめる", "5"],
-    ["title-theme", "題名から話題", "1"], ["genre-target", "種類でつかむもの", "1"], ["repeated-claim", "くり返される主張", "4"],
-    ["stacked-conclusions", "段落ごとの結論", "3"], ["claim-example-figure", "主張・例・たとえ", "3"], ["contrast-one-side", "対比の片側", "3"],
-    ["culture-civilization", "文化論・文明論", "3"], ["long-text-skeleton", "長い文章の骨組み", "3"], ["quoted-classics", "引用の古文・漢文", "3"],
-    ["long-essay-blocks", "意味のまとまり", "3"], ["author-terms", "筆者独自の言葉", "4"], ["connectives", "接続語", "2"],
-    ["demonstratives", "指示語", "2"], ["between-sentences", "文と文の間を補う", "2"], ["feeling-evidence", "気持ちの証拠", "B"],
-    ["feeling-change", "気持ちの変化", "B"], ["multiple-texts", "複数の文章", "C"], ["notes-discussion", "ノート・話し合い", "C"],
-    ["charts-and-text", "図表", "C"], ["practical-purpose", "実用的な文章", "C"], ["around-blank", "空欄・傍線部の前後", "5"],
-    ["answer-before-choices", "先に自分で答える", "5"], ["outside-text", "本文にない選択肢", "5"], ["too-strong", "言い切りすぎ", "5"],
-    ["split-choice", "選択肢を区切る", "5"], ["last-two", "二つに絞れたら", "5"], ["content-match", "内容合致", "5"],
-    ["explain-line", "説明問題", "5"], ["answer-conditions", "設問の条件", "5"], ["keywords-to-answer", "キーワードで記述", "5"],
-    ["summary-steps", "要約", "5"], ["extract-exact", "抜き出し", "5"]
-  ],
-  "en": [
-    ["purpose-first", "種類で注目点", "1"], ["reading-mode", "速く読む所・じっくり読む所", "3"], ["paragraph-map", "トピックセンテンス", "3"],
-    ["genre-prediction", "次の内容を予測", "1"], ["finite-verb-check", "動詞と節の数", "A"], ["main-clause-skeleton", "主節のSとV", "A"],
-    ["svoc-core", "S・V・O・C", "A"], ["noun-boundary", "名詞のかたまり", "A"], ["parallel-shape", "and・orが結ぶもの", "A"],
-    ["insertion", "挿入", "A"], ["punctuation-map", "コロン・セミコロン・ダッシュ", "A"], ["that-diagnosis", "thatの働き", "A"],
-    ["wh-clause", "what・howの節", "A"], ["relative-clause", "関係詞節", "A"], ["postmodifier", "後ろからの説明", "A"],
-    ["infinitive-role", "to不定詞", "A"], ["ing-ed-role", "-ing・-ed", "A"], ["passive-active", "受け身", "A"],
-    ["comparison-pairs", "比較", "A"], ["negation-scope", "否定の範囲", "A"], ["logic-connectors", "接続語", "2"],
-    ["contrast-concession", "逆接・譲歩", "3"], ["cause-result", "原因と結果", "2"], ["example-restatement", "具体例から主張へ", "3"],
-    ["reference-chain", "指示語", "2"], ["unknown-word-context", "知らない単語", "4"], ["author-stance", "筆者とほかの人の意見", "3"],
-    ["evidence-backtrack", "設問の言い換えを探す", "4"], ["distractor-strength", "選択肢の言いすぎ", "5"], ["repair-monitor", "戻って読み直す", "D"]
-  ]
+  {
+   "stage": "1",
+   "title": "タイトル・導入文・注釈から、話題と文章の種類を確認する",
+   "short": "評論なら主張、小説なら登場人物の気持ち、実用的な文章なら条件、と捉えるものを決める。",
+   "ja": [
+    "title-theme",
+    "genre-target"
+   ],
+   "en": [
+    "purpose-first",
+    "genre-prediction"
+   ]
+  },
+  {
+   "stage": "1",
+   "title": "設問は、数と形を確認する",
+   "short": "選択肢で答えるのか、書いて答えるのかを見る。設問の中身は段階6・段階7で読む。",
+   "ja": [
+    "check-questions-first"
+   ],
+   "en": []
+  },
+  {
+   "stage": "2",
+   "title": "主張・具体例・たとえを見分ける",
+   "short": "具体例・たとえ・引用は、主張を支えるために置かれている。何を支えているかを確かめ、主張を捉える。",
+   "ja": [
+    "claim-example-figure",
+    "quoted-classics"
+   ],
+   "en": [
+    "example-restatement"
+   ]
+  },
+  {
+   "stage": "2",
+   "title": "対比では、筆者が立つ側を捉える",
+   "short": "反対のものを並べるのは、片方を目立たせるため。逆接の接続語の後ろが、筆者の側になりやすい。",
+   "ja": [
+    "contrast-one-side",
+    "culture-civilization"
+   ],
+   "en": [
+    "contrast-concession"
+   ]
+  },
+  {
+   "stage": "2",
+   "title": "言い換えて繰り返された主張を重ねる",
+   "short": "言い方のちがう文を重ね、重なった部分を主張として捉える。",
+   "ja": [
+    "repeated-claim"
+   ],
+   "en": []
+  },
+  {
+   "stage": "2",
+   "title": "段落ごとの主張を捉え、つないで全体の主張にする",
+   "short": "現代文は段落の終わり、英語は段落の先頭をまず探す。具体例の続く所は速く読む。",
+   "ja": [
+    "stacked-conclusions",
+    "long-text-skeleton",
+    "long-essay-blocks"
+   ],
+   "en": [
+    "paragraph-map",
+    "reading-mode"
+   ]
+  },
+  {
+   "stage": "2",
+   "title": "筆者の主張と、ほかの人の意見を分ける",
+   "short": "だれの意見かを確かめる。筆者が退けるために引いた意見を、主張と取りちがえない。",
+   "ja": [],
+   "en": [
+    "author-stance"
+   ]
+  },
+  {
+   "stage": "3",
+   "title": "接続語から、前後のつながりを確かめる",
+   "short": "逆接・理由・順接・言い換え・並列のどれかを決め、マークを書く。",
+   "ja": [
+    "connectives"
+   ],
+   "en": [
+    "logic-connectors",
+    "cause-result"
+   ]
+  },
+  {
+   "stage": "3",
+   "title": "指示語は、指している内容に置きかえて読む",
+   "short": "二重線を引き、前の文から指している内容を探して当てはめる。",
+   "ja": [
+    "demonstratives"
+   ],
+   "en": [
+    "reference-chain"
+   ]
+  },
+  {
+   "stage": "3",
+   "title": "筆者独自の言葉と知らない単語は、本文の中の説明から意味を決める",
+   "short": "辞書の意味や自分の感覚ではなく、前後の言い換えと具体例から決める。",
+   "ja": [
+    "author-terms"
+   ],
+   "en": [
+    "unknown-word-context"
+   ]
+  },
+  {
+   "stage": "3",
+   "title": "書かれていないつながりを補い、合わなくなったら戻って確かめる",
+   "short": "接続語のない所は、自分で接続語を補う。話が合わなくなったら、否定・指示語・接続語を確かめ直す。",
+   "ja": [
+    "between-sentences"
+   ],
+   "en": [
+    "repair-monitor"
+   ]
+  },
+  {
+   "stage": "4",
+   "title": "動作・せりふ・景色を根拠に、気持ちを捉える",
+   "short": "自分ならどう感じるかではなく、本文に書かれた根拠だけで決める。",
+   "ja": [
+    "feeling-evidence"
+   ],
+   "en": []
+  },
+  {
+   "stage": "4",
+   "title": "変わる前・きっかけ・変わった後をつなぎ、気持ちの変化を捉える",
+   "short": "変わった後の気持ちだけでなく、きっかけになった出来事やせりふも押さえる。",
+   "ja": [
+    "feeling-change"
+   ],
+   "en": []
+  },
+  {
+   "stage": "5",
+   "title": "複数の文章は、共通する話題と主張のちがいを並べる",
+   "short": "片方にしかない内容を、両方の主張としてまとめない。",
+   "ja": [
+    "multiple-texts"
+   ],
+   "en": []
+  },
+  {
+   "stage": "5",
+   "title": "ノート・話し合い・図表は、本文の対応する所と結びつける",
+   "short": "図表から言えるのは、数値の大小と変化まで。空欄は前後の言葉を本文と結びつけて埋める。",
+   "ja": [
+    "notes-discussion",
+    "charts-and-text"
+   ],
+   "en": []
+  },
+  {
+   "stage": "5",
+   "title": "実用的な文章は、目的・対象・条件を確認する",
+   "short": "「ただし」の後ろの例外の条件を読み落とさない。",
+   "ja": [
+    "practical-purpose"
+   ],
+   "en": []
+  },
+  {
+   "stage": "6",
+   "title": "設問と選択肢の言葉を、本文の言い換えの所と結びつける",
+   "short": "対応する所は、一文のことも、いくつかの段落のことも、図表のこともある。指示語や空欄の設問は、選択肢を見る前に本文で答えを出す。",
+   "ja": [
+    "around-blank",
+    "answer-before-choices",
+    "content-match"
+   ],
+   "en": [
+    "evidence-backtrack"
+   ]
+  },
+  {
+   "stage": "6",
+   "title": "選択肢を区切り、合わない部分のある選択肢を外す",
+   "short": "合わない部分は、本文にない・言いすぎ・原因と結果が逆・対比の相手のすりかえ、の4つ。",
+   "ja": [
+    "outside-text",
+    "too-strong",
+    "split-choice"
+   ],
+   "en": [
+    "distractor-strength"
+   ]
+  },
+  {
+   "stage": "6",
+   "title": "二つに絞れたら、ちがう部分だけを本文で確かめる",
+   "short": "共通する部分ではなく、ちがう部分の根拠を本文で探す。",
+   "ja": [
+    "last-two"
+   ],
+   "en": []
+  },
+  {
+   "stage": "7",
+   "title": "設問の条件を確認する",
+   "short": "字数・文末の形・本文の言葉を使うかどうか。抜き出しは本文のとおりに写す。",
+   "ja": [
+    "answer-conditions",
+    "extract-exact"
+   ],
+   "en": []
+  },
+  {
+   "stage": "7",
+   "title": "本文の要素を集めて、条件どおりにまとめる",
+   "short": "説明は言い換え、記述は本文の要素をつなぎ、要約は具体例をけずって主張を残す。",
+   "ja": [
+    "explain-line",
+    "keywords-to-answer",
+    "summary-steps"
+   ],
+   "en": []
+  },
+  {
+   "stage": "A",
+   "title": "一文の主語と述語を先に捉える",
+   "short": "英語はSとV。挿入や長い説明をいったん外し、文の中心を先に読む。",
+   "ja": [],
+   "en": [
+    "finite-verb-check",
+    "main-clause-skeleton",
+    "svoc-core",
+    "noun-boundary",
+    "parallel-shape",
+    "insertion",
+    "punctuation-map"
+   ]
+  },
+  {
+   "stage": "A",
+   "title": "説明の語句が、どの語にかかるかを確かめる",
+   "short": "関係詞節・that節・不定詞・分詞などの説明が、どの語を説明しているかを決める。",
+   "ja": [],
+   "en": [
+    "that-diagnosis",
+    "wh-clause",
+    "relative-clause",
+    "postmodifier",
+    "infinitive-role",
+    "ing-ed-role",
+    "passive-active"
+   ]
+  },
+  {
+   "stage": "A",
+   "title": "否定と比較の範囲を確かめる",
+   "short": "何を打ち消しているか、何と何をどの点で比べているかを確かめる。",
+   "ja": [],
+   "en": [
+    "comparison-pairs",
+    "negation-scope"
+   ]
+  }
+ ]
 }
+</script>
+<script type="application/json" id="rule-order">
+{"ja":["basis-in-text","set-aside-impressions","check-questions-first","title-theme","genre-target","repeated-claim","stacked-conclusions","claim-example-figure","contrast-one-side","culture-civilization","long-text-skeleton","quoted-classics","long-essay-blocks","author-terms","connectives","demonstratives","between-sentences","feeling-evidence","feeling-change","multiple-texts","notes-discussion","charts-and-text","practical-purpose","around-blank","answer-before-choices","outside-text","too-strong","split-choice","last-two","content-match","explain-line","answer-conditions","keywords-to-answer","summary-steps","extract-exact"],"en":["purpose-first","reading-mode","paragraph-map","genre-prediction","finite-verb-check","main-clause-skeleton","svoc-core","noun-boundary","parallel-shape","insertion","punctuation-map","that-diagnosis","wh-clause","relative-clause","postmodifier","infinitive-role","ing-ed-role","passive-active","comparison-pairs","negation-scope","logic-connectors","contrast-concession","cause-result","example-restatement","reference-chain","unknown-word-context","author-stance","evidence-backtrack","distractor-strength","repair-monitor"]}
 </script>
 <script>
   const data = JSON.parse(document.getElementById('map-data').textContent);
-  const rows = Object.entries(data.hands).map(([key, name]) => {
-    const pick = (list, mark) => list.map((r, i) => [r, i]).filter(([r]) => r[2] === key).map(([r, i]) => `${mark}${i + 1} ${r[1]}`).join('、') || '（なし）';
-    return `<tr><td><b>${name}</b></td><td>${pick(data.ja, '現')}</td><td>${pick(data.en, '英')}</td></tr>`;
-  }).join('');
-  document.getElementById('map').innerHTML = `<table style="font-size:.88rem"><tr><th>読み方のどこ</th><th>現代文のルール</th><th>英語のルール</th></tr>${rows}</table>`;
+  const order = JSON.parse(document.getElementById('rule-order').textContent);
+  const src = (ids, list, mark) => ids.map((id) => mark + (list.indexOf(id) + 1)).join('・');
+  const from = (r) => [src(r.ja, order.ja, '現'), src(r.en, order.en, '英')].filter(Boolean).join('／');
+  data.rules.forEach((r, i) => { r.no = i + 1; });
+  for (const box of document.querySelectorAll('.rules')) {
+    const list = data.rules.filter((r) => r.stage === box.dataset.for);
+    box.innerHTML = '<h3>この段階のルール</h3><table>' + list.map((r) =>
+      '<tr><td style="white-space:nowrap;color:var(--sub)">共' + r.no + '</td><td><b>' + r.title + '</b><br><span class="small">' + r.short + '</span></td><td class="small" style="white-space:nowrap">' + from(r) + '</td></tr>').join('') + '</table>';
+  }
+  document.getElementById('map').innerHTML = '<table style="font-size:.88rem"><tr><th>段階</th><th>共通のルール</th><th>今の現代文</th><th>今の英語</th></tr>' + data.rules.map((r) =>
+    '<tr><td>' + data.stages[r.stage] + '</td><td>共' + r.no + ' ' + r.title + '</td><td>' + (src(r.ja, order.ja, '現') || '（なし）') + '</td><td>' + (src(r.en, order.en, '英') || '（なし）') + '</td></tr>').join('') + '</table>';
 </script>
 </main>
 </body>
