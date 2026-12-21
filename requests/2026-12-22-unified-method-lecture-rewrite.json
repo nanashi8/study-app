@@ -7,7 +7,7 @@
   "sessions": [
     "1ee0d1d1-30b1-48b3-b523-19133ff9f1a9"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "lecture-rewrite",
@@ -22,8 +22,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "試作の1ページとテスト",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "公開の道具（ship-from-clone.sh）の全教材監査と push"
+      "status": "done",
+      "progress": "aec7f8a4 で全教材監査を通して push し、公開の処理まで確かめた"
     }
   ]
 }
