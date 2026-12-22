@@ -104,3 +104,18 @@ test('読解のルールに、言い切りすぎの書き方を戻さない', as
   ];
   for (const [id, text] of all) for (const re of banned) assert.doesNotMatch(text, re, `${id} に言い切りすぎの書き方`);
 });
+
+// 2026-12-20「読む前に設問の内容を確認して探すなどというのは通常の人間には無理です」、12-22「整合性を取りなさい」。
+// 現3は、読む前に設問の数と形だけを確かめ、中身は答えるときに読む、と教える。
+test('現3は、設問の中身を先に読んで探しながら読むことを教えない', () => {
+  const r = GENDAI_RULES.find((x) => x.id === 'check-questions-first');
+  assert.match(r.title, /数と形だけ/);
+  assert.match(r.short, /探しながら本文を読むことはしない/);
+  assert.match(r.steps[0], /数と、.*形だけを確かめる/);
+  assert.doesNotMatch([r.title, r.short, ...r.steps].join('\n'), /設問に先に目を通し|設問の問い方[^。]*を確かめる'?$/m);
+  const f = GENDAI_RULE_FIGURES['check-questions-first'];
+  assert.doesNotMatch([f.how, ...f.flow].join('\n'), /先に決める|印のある所から読む/);
+  const how = GENDAI_PASSAGES.flatMap((p) => p.lessons ?? []).filter((l) => l.rule === 'check-questions-first').map((l) => l.how);
+  assert.equal(how.length, 2, 'このルールを使う問題の数が変わったら、解説を確かめる');
+  for (const h of how) assert.doesNotMatch(h, /まず設問に目を通し|先に設問を読み/);
+});

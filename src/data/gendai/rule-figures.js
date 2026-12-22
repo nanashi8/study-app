@@ -38,8 +38,8 @@ export const GENDAI_RULE_FIGURES = Object.freeze({
   ),
   'check-questions-first': figure(
     ['key', 'cause', 'contrast'],
-    '設問の問い方で、本文で見る印を先に決める。理由なら 因 → 果、違いなら A ⇔ B、主張なら中心文と〰。',
-    ['設問の問い方', '見る印を決める', '印のある所から読む'],
+    '設問の中身を読んだら、問い方で、本文の戻る所の印を決める。理由なら 因 → 果、違いなら A ⇔ B、主張なら中心文と〰。',
+    ['設問の問い方', '戻る所の印を決める', '印のある所へ戻る'],
   ),
   'title-theme': figure(
     ['restate', 'key'],

@@ -1,5 +1,5 @@
 // 現代文と英語の長文に同じ読み方を使う試作（docs/unified-reading-method-prototype.html）。
-// 2026-12-22 に、利用者の7つの段階を骨組みにし、現代文35件・英語30件を共通のルールにまとめて段階ごとに載せた。
+// 2026-12-22 に、利用者の7つの段階に一文の構造の段階を足した8つの段階を骨組みにし、現代文35件・英語30件を共通のルールにまとめて段階ごとに載せた。
 // 全ルールを1件残らずまとめていること、段階の名前と説明が利用者の言葉のままであること、教える言葉がそろっていることを確かめる。
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,6 +17,8 @@ const taught = body + data.rules.map((r) => `${r.title}\n${r.short}`).join('\n')
 // 利用者が書いた段階の名前と説明（2026-12-22 の依頼の原文）。
 const STAGES = [
   ['タイトル・導入文・注釈・設問を確認', '読解問題は言語と言語による論理展開が異なるだけで、文章による情報処理能力を問われていることは同じである。'],
+  // 段階2は、利用者の指示「英語の一文の構造を読むルールは、段階として足しなさい」で足した段階（名前と説明はこちらで書いた）。
+  ['一文の構造を捉える', '長い一文では、主語と述語を先に捉え、説明の語句がどの語にかかるかを確かめる。'],
   ['主張を捉える', '評論ならば主張・具体例・たとえ・対比を見分け、言い換えて繰り返された主張の重ね合わされた部分を捉える。'],
   ['つながりを追う', '接続語・指示語・筆者独自の言葉から、文と文のつながりを確かめる。'],
   ['気持ちを追う', '小説・随筆では、動作・せりふ・景色から、小説ならば登場人物の気持ちとその変化を捉える。随筆ならば筆者の気持ちとその変化を捉える。'],
@@ -25,7 +27,7 @@ const STAGES = [
   ['設問の条件に従って答える', '説明・記述・要約の問題で、本文の要素を集めて条件どおりにまとめる。'],
 ];
 
-test('7つの段階の名前と説明は、利用者の言葉のまま', () => {
+test('8つの段階の名前と説明は、利用者の言葉のまま（段階2は足した段階）', () => {
   STAGES.forEach(([name, desc], i) => {
     const n = i + 1;
     const m = html.match(new RegExp(`<h2 data-stage="${n}"><small>段階${n}</small>([^<]*)</h2>\\s*<p class="desc">([^<]*)</p>\\s*<div class="rules" data-for="${n}"></div>`));
@@ -46,9 +48,11 @@ test('現代文35件・英語30件の全ルールが、共通のルールのど�
     assert.ok(Object.hasOwn(data.stages, r.stage), `段階 ${r.stage} がある`);
     assert.ok(r.ja.length + r.en.length > 0, `${r.title} に元のルールがある`);
   }
-  for (const n of ['1', '2', '3', '4', '5', '6', '7']) assert.ok(data.rules.some((r) => r.stage === n), `段階${n} に共通のルールがある`);
+  for (const n of ['1', '2', '3', '4', '5', '6', '7', '8']) assert.ok(data.rules.some((r) => r.stage === n), `段階${n} に共通のルールがある`);
   // 現代文のルールは、今のアプリの段階のままの段階に入る（元の構造を残す）。
-  const phaseStep = { stance: '1', structure: '2', links: '3', feelings: '4', materials: '5', choose: '6', write: '7' };
+  const phaseStep = { stance: '1', structure: '3', links: '4', feelings: '5', materials: '6', choose: '7', write: '8' };
+  assert.equal(data.rules.filter((r) => r.stage === '2').flatMap((r) => r.en).length, 16, '一文の構造を読む英語のルール16件は段階2');
+  assert.deepEqual(Object.keys(data.stages), ['1', '2', '3', '4', '5', '6', '7', '8'], '段階の外を作らない');
   for (const rule of GENDAI_RULES) {
     assert.equal(data.rules.find((r) => r.ja.includes(rule.id)).stage, phaseStep[rule.phase], `${rule.id} の段階`);
   }
