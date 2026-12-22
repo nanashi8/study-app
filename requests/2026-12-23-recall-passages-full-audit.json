@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-23-recall-passages-full-audit",
+  "title": "10語を含む文章962本を、英文・和訳・下線の10語の意味・下線のない語の意味まで1本ずつ通しで読んで監査し、誤りを直す",
+  "asked": [
+    "10語文を全て監査してみなさい。"
+  ],
+  "sessions": [
+    "e971240f-c8b8-44e9-9cf8-5f396e33d6dd"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "all-passages-read",
+      "text": "全文章を1本ずつ通しで読み、英文の誤り・和訳の誤り・10語の意味が前後から推測できるか・下線の10語の意味・下線のない語の意味を確かめ、誤りを直す。読んだ記録を文章ごとの指紋で残し、中身が変わったら読み直すまで止まる",
+      "population": "全級の文章962本（5級64・4級74・3級106・準2級〜1級718）と、その下線のない語111,688語・下線の語9,501語",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone での全教材監査・push・公開の処理"
+    }
+  ]
+}

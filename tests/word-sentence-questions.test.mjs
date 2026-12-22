@@ -47,13 +47,15 @@ test('全文章が10語の位置で区切れ、区切りの間の文字をつな
   }
 })
 
-// 2026-12-22 依頼「下線以外の単語の意味も長文のように表示さられるようにしなさい」。
-test('全文章の下線のない語が、どれも文の中での意味を1つ持ち、確かめた記録と合う', () => {
-  const { sentences, words, glossed, problems, unreviewed } = auditWordSentenceGlosses()
+// 2026-12-22 依頼「下線以外の単語の意味も長文のように表示さられるようにしなさい」、
+// 2026-12-23 依頼「10語文を全て監査してみなさい。」（英文・和訳・10語の意味も入れた、通しで読んだ記録だけを認める）。
+test('全文章の下線のない語が、どれも文の中での意味を1つ持ち、全文章が通しで読んだ記録と合う', () => {
+  const { sentences, words, glossed, read, problems, unreviewed } = auditWordSentenceGlosses()
   assert.equal(sentences, WORD_SENTENCES.length)
   assert.deepEqual(problems, [])
   assert.equal(glossed, words)
   assert.deepEqual(unreviewed, [])
+  assert.equal(read, sentences)
 })
 
 test('答えた数が区切り（10問）に来たときだけ差し込み（切り替えがオフなら差し込まない）、直前の10語を多く含む文章を、同じ回で2度出さずに選ぶ', () => {
