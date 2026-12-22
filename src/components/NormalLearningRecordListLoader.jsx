@@ -2,18 +2,24 @@ import { lazy, Suspense } from 'react'
 import { importWithRetry } from '../lib/appRecovery.js'
 import { loadDeferredData } from '../lib/deferredData.js'
 
-// 一覧を確認の一覧（NormalLearningRecordList.jsx）は全教材の登録表（learningContentProgress.js）を使い、
-// 全教材のデータを読む。画面が静的に読むと、古文単語・社会・理科のホームを開くだけで全部を読んでいたので、
+// 一覧を確認の一覧（NormalLearningRecordList.jsx）は教材の登録表（learningContentCore.js）を使い、
+// 多くの教材のデータを読む。画面が静的に読むと、古文単語・社会・理科のホームを開くだけで全部を読んでいたので、
 // 一覧を出すときに読む（2026-12-17、起動を軽くするため）。一覧は記録の保存が後から読む処理
 // （reviewLearningContent。lib/deferredData.js）を呼ぶので、それも読み終えてから出す。
+// 社会・理科のデータ（圧縮後約3.6MB）は、社会・理科の一覧だけが読む（2026-12-22）。
 const NormalLearningRecordListBody = lazy(() =>
   Promise.all([importWithRetry(() => import('./NormalLearningRecordList.jsx')), loadDeferredData()])
     .then(([module]) => ({ default: module.NormalLearningRecordList })))
 
+const SubjectRecordListBody = lazy(() =>
+  Promise.all([importWithRetry(() => import('./NormalLearningRecordList.jsx')), importWithRetry(() => import('../lib/learningContentSubjects.js')), loadDeferredData()])
+    .then(([module]) => ({ default: module.NormalLearningRecordList })))
+
 export function NormalLearningRecordList(props) {
+  const Body = /^(social|science)-/.test(props.contentId) ? SubjectRecordListBody : NormalLearningRecordListBody
   return (
     <Suspense fallback={<RecordListLoading />}>
-      <NormalLearningRecordListBody {...props} />
+      <Body {...props} />
     </Suspense>
   )
 }

@@ -44,6 +44,7 @@ import {
 } from './VocabularyHistoryRow.jsx'
 import { LoadMoreButton } from './LoadMoreButton.jsx'
 import { playMarkSound } from '../lib/soundEffects.js'
+import { useMarkSoundReady } from '../lib/useMarkSoundReady.js'
 
 const CATALOG_PAGE_SIZE = 80
 
@@ -485,6 +486,7 @@ export function LearningContentCatalog({ initialContentId, initialCatalogView, r
 
   // 行に渡す操作は、行ごとに変わらない関数にする（行の memo が効くように、lib/useRowCallback.js）。
   // 呼ばれるのは描き終えたあとなので、下で作る関数を使える。
+  useMarkSoundReady()
   const swipeFor = useRowCallback((row, swipeDirection) => handleRowSwipe(row, swipeDirection))
   // 単語帳に入る教材は、下部の「一覧」から選んだ項目を登録先の単語帳へまとめて入れる（2026-12-15）。
   // 記録できる教材は「選ぶ」で選択モードに入り、もとから押すと選ぶ教材（英文法など）はその選択をそのまま使う。

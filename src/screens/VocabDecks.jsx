@@ -49,6 +49,7 @@ import {
 } from '../components/VocabularyHistoryRow.jsx'
 import { LoadMoreButton } from '../components/LoadMoreButton.jsx'
 import { playMarkSound } from '../lib/soundEffects.js'
+import { useMarkSoundReady } from '../lib/useMarkSoundReady.js'
 
 const CATALOG_PAGE_SIZE = 80
 
@@ -263,6 +264,7 @@ function VocabularyCatalog({
   })
 
   // 行に渡す操作は、行ごとに変わらない関数にする（行の memo が効くように、lib/useRowCallback.js）。
+  useMarkSoundReady()
   const swipeFor = useRowCallback((row, swipeDirection) => handleSwipe(row, swipeDirection))
   // 下部の「選ぶ」で語を選び、登録先の単語帳へまとめて入れる（2026-12-15）。全選択は、いま一覧に出る語（隠した語を除く）の全部。
   const selection = useCatalogWordBookSelection({ contentId: 'vocab', ids: remainingRows.map((row) => row.word.id) })

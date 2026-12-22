@@ -9,6 +9,7 @@ import { StoreReady } from './components/StoreReady.jsx'
 import { isChunkLoadError, reloadFresh } from './lib/appRecovery.js'
 import { startUpdateWatch } from './lib/appUpdate.js'
 import { loadDeferredData } from './lib/deferredData.js'
+import { warmCatalog } from './lib/catalogWarmup.js'
 import { useStore } from './store/useStore.js'
 
 // 上下のふち（時刻表示・ホームバー）に隠れないよう、実測して余白を合わせる。
@@ -44,7 +45,8 @@ try {
   // 入口から外した重い処理（文法・社会理科・一覧の確認）を、トップページを出したあと裏で読み始める。
   // ポータル以外の画面はこれを待って開く（App.jsx の lazyScreen）。
   setTimeout(() => {
-    loadDeferredData().catch(() => {})
+    // 続けて「一覧を確認」の部品とデータも、手のあいたときに小分けで読む（最初の一覧を待たせない）。
+    loadDeferredData().catch(() => {}).then(() => warmCatalog())
   }, 0)
 } catch (error) {
   console.error('アプリを起動できませんでした', error)

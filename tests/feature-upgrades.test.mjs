@@ -50,7 +50,8 @@ test('語源の全公開入口は語根の暗記・テスト・一覧と通常�
   const notebook = read('../src/screens/MyList.jsx')
   const appMenu = read('../src/lib/appMenu.js')
   const analytics = read('../src/lib/learningAnalyticsReport.js')
-  const learningContent = read('../src/lib/learningContentProgress.js')
+  // 教材の登録表は、社会・理科とそれ以外に分けてある（2026-12-22）。
+  const learningContent = ['Progress', 'Core', 'Subjects'].map((part) => read(`../src/lib/learningContent${part}.js`)).join('\n')
   const app = read('../src/App.jsx')
   const wordBits = read('../src/components/WordBits.jsx')
 
@@ -166,7 +167,8 @@ test('上部メニューとマイ学習は全教材種類・既存の出題ソ�
   const app = read('../src/App.jsx')
   const header = read('../src/components/AppShell.jsx')
   const learning = read('../src/screens/MyLearning.jsx')
-  const learningCatalog = read('../src/lib/learningContentProgress.js')
+  // 教材の登録表は、社会・理科とそれ以外に分けてある（2026-12-22）。
+  const learningCatalog = ['Progress', 'Core', 'Subjects'].map((part) => read(`../src/lib/learningContent${part}.js`)).join('\n')
 
   assert.match(app, /myLearning: MyLearningScreen/)
   assert.match(app, /<AppShell>/)

@@ -182,6 +182,43 @@ export function sameStoredValue(previous, next) {
   return keys.length === Object.keys(a).length && keys.every((key) => a[key] === b[key])
 }
 
+// 項目（1語の記録など）ごとの、前に作った文字。記録は変えるたびに新しい物へ置きかわるので、同じ物なら文字も同じ。
+const entryTexts = new WeakMap()
+const textOf = (value) => {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value)
+  let text = entryTexts.get(value)
+  if (text === undefined) {
+    text = JSON.stringify(value)
+    entryTexts.set(value, text)
+  }
+  return text
+}
+const isPlain = (value) => {
+  if (value === null || typeof value !== 'object') return false
+  const prototype = Object.getPrototypeOf(value)
+  return (prototype === Object.prototype || prototype === null) && typeof value.toJSON !== 'function'
+}
+// 中身を1段ずつ文字にしてつなぐ。値のない項目（undefined・関数）は JSON.stringify と同じく飛ばす。
+const joinObject = (value, write) => {
+  const parts = []
+  for (const key of Object.keys(value)) {
+    const text = write(value[key])
+    if (text !== undefined) parts.push(`${JSON.stringify(key)}:${text}`)
+  }
+  return `{${parts.join(',')}}`
+}
+
+/**
+ * JSON.stringify(value) と同じ文字を、変わっていない項目の文字を使い回して作る（2026-12-22）。
+ * 1件記録するたびに全教材の全記録を文字にし直し、記録がたまるほど一覧で続けて払うときに画面が固まっていた。
+ */
+export function stringifyStored(value) {
+  if (!isPlain(value) || !isPlain(value.state)) return JSON.stringify(value)
+  return joinObject(value, (part) => (part === value.state
+    ? joinObject(part, (field) => (isPlain(field) ? joinObject(field, textOf) : textOf(field)))
+    : JSON.stringify(part)))
+}
+
 /**
  * ストアの persist に渡す保存先（zustand の PersistStorage：getItem・setItem・removeItem）。
  * env はテストで差し替える（既定はブラウザの window。window の無い Node では保存しない）。
@@ -207,7 +244,7 @@ export function createAppStorage(
       return
     }
     try {
-      local.setItem(name, JSON.stringify(value))
+      local.setItem(name, stringifyStored(value))
       setStatus({ ok: true, backend: 'localStorage', reason: null })
     } catch (error) {
       setStatus({ ok: false, backend: 'localStorage', reason: saveFailureReason(error) })
@@ -291,7 +328,7 @@ export function createAppStorage(
         pending = null
         let text
         try {
-          text = JSON.stringify(value)
+          text = stringifyStored(value)
         } catch {
           setStatus({ ok: false, backend: 'indexedDB', reason: 'write' })
           continue

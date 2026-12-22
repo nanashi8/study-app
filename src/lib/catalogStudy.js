@@ -3,7 +3,7 @@
 // 押した行（または画面に見えている先頭の行）から回す形で、その教材の暗記の画面を開く。
 // 一覧へ戻ったとき（切替・戻る・暗記の完了のどれでも）は、暗記で答えた項目を一覧から隠し、見ていたカードの行を画面に出す。
 // 答えたかどうかは、開いたときと戻ったときの学習の記録（一覧の行の memoryAt・memoryStatus）の差で決める。
-import { LEARNING_CONTENTS } from './learningContentProgress.js'
+import { findLearningContent } from './learningContentCore.js'
 import { KOKUGO_VOCAB_DOMAINS } from '../data/kokugo-vocab/index.js'
 import { learningContentCatalogLaunch, learningContentCatalogRows } from './learningContentCatalog.js'
 
@@ -31,7 +31,7 @@ export function catalogStudyKnows(contentId, id) {
 const sessions = new Map()
 let sequence = 0
 
-const contentOf = (contentId) => LEARNING_CONTENTS.find((content) => content.id === contentId) ?? null
+const contentOf = findLearningContent
 
 // 行の学習の記録の指紋。答えると memoryAt（最後に学んだ時刻）か memoryStatus（覚えた・まだ）が変わる。
 function memorySignatures(content, ids, progressState) {

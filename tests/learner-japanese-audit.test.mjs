@@ -249,7 +249,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // src/lib/confirmDrill.js・confirmRounds.js）が増え、画面の文言が21表記（重複なし13）増えた（requests/2026-12-19-card-confirm-drill.json）。
   // 2026-12-20、言い換えを追う図解の部品（src/components/ParaphraseTrail.jsx）と英語のルールの図（src/data/reading-rule-figures.js）で +2、
   // 「本文で使うと」のデータ（src/data/reading-rule-applications.js）を消して -1（requests/2026-12-20-reading-method-with-marks.json）。
-  assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1)
+  // 2026-12-22、最初の一覧を待たせないよう教材の登録表を分けた3ファイル（src/lib/learningContentCore.js・learningContentSubjects.js・
+  // learningContentBuilders.js）、裏の先読み（catalogWarmup.js）、音の準備（useMarkSoundReady.js）で +5（requests/2026-12-22-catalog-response-regression.json）。
+  assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1 + 5)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -619,6 +621,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-15、効果音の部品 src/lib/soundEffects.js と src/components/CompletionSound.jsx で +2（requests/2026-12-15-sound-effects.json）。
   // 2026-12-18、ソース全体のファイルが 1332 から 1334 になった（requests/2026-12-18-reading-entry-genre.json：長文の一覧のカードのジャンル名・語数と要点の確認・本文を読むの部品 src/components/ReadingEntryParts.jsx、ジャンル名の表 src/data/reading-genres.js）。
   // 2026-12-18、英和辞書の抜けの見出し語のデータ words141.js・words142.js・words143.js で +3（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  // 2026-12-22、上と同じ5ファイルで +5（requests/2026-12-22-catalog-response-regression.json）。
   assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
     // 2026-12-09、一覧から開く暗記の部品2ファイルで +2（requests/2026-12-09-catalog-detail-to-study.json）。
     + 2
@@ -732,7 +735,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-19、同じ依頼（英和辞書の抜け）の d〜h のデータ words144.js・words145.js・words146.js で +3。
     + 3 + 4
     // 2026-12-20、読解方法に図形を織り交ぜる改訂（英語のルールの「図で確認」と解説の「言い換えを追う」を足し、「本文で使うと」の欄とデータ・現代文の「このルールを使う問題」を消した差し引き）で 1 増えた（requests/2026-12-20-reading-method-with-marks.json）。
-    + 1)
+    + 1 + 5)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。

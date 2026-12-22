@@ -113,7 +113,8 @@ test('deferredScreen は後から読む処理を待ち、lazyScreen は待たな
 test('画面の中で後から読む部品（import()）は、後から読む処理を呼ぶなら、それを読み終えてから出す', () => {
   const lazyParts = []
   for (const file of reach(ENTRY, ...appScreens.map((screen) => screen.file))) {
-    if (file === at('src/App.jsx') || file === at('src/lib/deferredData.js')) continue
+    // catalogWarmup.js は、一覧の部品を裏で読んでおくだけで、出さない（最初の1つとして後から読む処理も読む。2026-12-22）。
+    if ([at('src/App.jsx'), at('src/lib/deferredData.js'), at('src/lib/catalogWarmup.js')].includes(file)) continue
     const source = read(file)
     for (const match of source.matchAll(/import\(\s*'(\.[^']+)'\s*\)/g)) {
       // 同じ文の中で loadDeferredData() も待っているか（Promise.all でいっしょに待つ）。

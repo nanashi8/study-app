@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { useShallow } from 'zustand/react/shallow'
 import { useScreenParam, useStore } from '../store/useStore.js'
 import { selectProgressState } from '../lib/progressCode.js'
-import { LEARNING_CONTENTS } from '../lib/learningContentProgress.js'
+import { findLearningContent } from '../lib/learningContentCore.js'
 import { learningContentCatalogRows } from '../lib/learningContentCatalog.js'
 import {
   VOCAB_CATALOG_ACTIVITY_OPTIONS,
@@ -26,6 +26,7 @@ import { useRowCallback } from '../lib/useRowCallback.js'
 import { useProgressiveCount } from '../lib/useProgressiveCount.js'
 import { CatalogWordBookSelect, useCatalogWordBookSelection } from './CatalogWordBookSelect.jsx'
 import { playMarkSound } from '../lib/soundEffects.js'
+import { useMarkSoundReady } from '../lib/useMarkSoundReady.js'
 
 const DEFAULT_PAGE_SIZE = 80
 const NO_ROWS = new Set()
@@ -113,7 +114,7 @@ export function NormalLearningRecordList({
   const docked = Boolean(dock.catalogTools && dock.catalogStatusSlot && dock.catalogTabsSlot)
   // 一覧を作った時刻。「再表示」で今の時刻に取り直す。
   const [now, setNow] = useState(() => Date.now())
-  const content = LEARNING_CONTENTS.find((candidate) => candidate.id === contentId)
+  const content = findLearningContent(contentId)
   const normalizedItems = Array.isArray(items) ? items : []
   const itemKey = normalizedItems.map((item) => item?.id ?? item).join('\u001f')
   const itemUnit = unit ?? content?.unit ?? '項目'
@@ -195,6 +196,7 @@ export function NormalLearningRecordList({
 
   // 行に渡す操作は、行ごとに変わらない関数にする（行の memo が効くように、lib/useRowCallback.js）。
   // 呼ばれるのは描き終えたあとなので、下で作る swipeRow を使える。
+  useMarkSoundReady()
   const swipeFor = useRowCallback((row, direction) => swipeRow(row, direction))
   const openFor = useRowCallback((row) => {
     if (selecting) {

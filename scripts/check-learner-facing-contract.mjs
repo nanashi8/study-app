@@ -220,7 +220,8 @@ const [
   readProjectFile('src/screens/RootDetail.jsx'),
   readProjectFile('src/screens/MyList.jsx'),
   readProjectFile('src/lib/learningAnalyticsReport.js'),
-  readProjectFile('src/lib/learningContentProgress.js'),
+  // 教材の登録表のうち、社会・理科を除く教材（2026-12-22 に learningContentProgress.js から分けた）。
+  readProjectFile('src/lib/learningContentCore.js'),
   readProjectFile('src/components/WordBits.jsx'),
   readProjectFile('src/screens/VocabStudy.jsx'),
   readProjectFile('src/screens/VocabQuiz.jsx'),

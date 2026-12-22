@@ -66,6 +66,11 @@ function audioContext() {
   return context
 }
 
+/** 音の部品を先に作っておく。最初の1回を払ったとき、部品を作る時間で行の動きを止めない（2026-12-22）。鳴らし始めるのは今までどおり押したとき。 */
+export function prepareSound(kind) {
+  if (!isSoundOff(kind)) audioContext()
+}
+
 /** 音を鳴らす。種類がオフ・端末に音の部品がないときは鳴らさず false を返す。 */
 export function playSound(name) {
   const effect = SOUND_EFFECTS[name]
