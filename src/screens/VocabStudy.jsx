@@ -39,8 +39,7 @@ import {
 } from '../lib/studyRing.js'
 import { useWordBookSlot, wordBookSlotLabel } from '../components/WordBookSlot.jsx'
 import { WordSentenceQuestion } from '../components/WordSentenceQuestion.jsx'
-import { RecallPassage } from '../components/RecallPassage.jsx'
-import { isRecallPassage, pickWordSentence, recentForSentence, sentenceDue, wordSentenceInsertOn } from '../lib/wordSentences.js'
+import { pickWordSentence, recentForSentence, sentenceDue, wordSentenceInsertOn } from '../lib/wordSentences.js'
 import { wordBookRef } from '../lib/wordBooks.js'
 import {
   nextUnansweredSessionIndex,
@@ -372,10 +371,9 @@ export function VocabStudyScreen() {
   }
 
   if (sentenceQuestion) {
-    const SentenceCheck = isRecallPassage(sentenceQuestion.sentence) ? RecallPassage : WordSentenceQuestion
     return (
       <div className="flex h-full flex-col overflow-y-auto px-4 py-4" data-vocab-study-sentence>
-        <SentenceCheck
+        <WordSentenceQuestion
           key={sentenceQuestion.sentence.id}
           sentence={sentenceQuestion.sentence}
           mode="study"

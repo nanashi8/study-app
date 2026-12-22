@@ -46,7 +46,7 @@
   }
  ],
  "counts": {
-  "record": 135,
+  "record": 134,
   "data-count": 384,
   "session-position": 206,
   "result": 153,
@@ -1917,14 +1917,6 @@
    "kind": "not-shown",
    "verdict": "ok",
    "text": "<div className=\"grid gap-0.5\" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} role=\"tablist\" aria-label=\"長文の段を選ぶ\">"
-  },
-  {
-   "id": "1029e23d34ce",
-   "file": "src/components/RecallPassage.jsx",
-   "line": 68,
-   "kind": "record",
-   "verdict": "ok",
-   "text": "{!done && <p className=\"text-xs font-bold text-ink/50\">{`残り ${targets.length - Object.keys(marks).length} 語`}</p>}"
   },
   {
    "id": "8ce6a64180ae",
@@ -9359,7 +9351,7 @@
   {
    "id": "6322a1ac83c4",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 60,
+   "line": 59,
    "kind": "record",
    "verdict": "ok",
    "text": "`vocab-study|${JSON.stringify(params.source ?? { type: 'due' })}|${params.title ?? ''}|${params.size ?? ''}`"
@@ -9367,7 +9359,7 @@
   {
    "id": "375bbc416e7e",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 396,
+   "line": 394,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -9375,7 +9367,7 @@
   {
    "id": "cfcc9abce020",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 401,
+   "line": 399,
    "kind": "session-position",
    "verdict": "ok",
    "text": "progress={ringProgress(deck.length, recordedAnswers)}"
@@ -9383,7 +9375,7 @@
   {
    "id": "a97e0af1b4c5",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 402,
+   "line": 400,
    "kind": "session-position",
    "verdict": "ok",
    "text": "statusLabel={`残り${ringRemaining(deck.length, recordedAnswers)}枚の${ringPosition(i, deck.length, recordedAnswers)}枚目`}"
@@ -9391,7 +9383,7 @@
   {
    "id": "375bbc416e7e-1",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 408,
+   "line": 406,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -9399,7 +9391,7 @@
   {
    "id": "97b0a5d0dcf5",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 410,
+   "line": 408,
    "kind": "session-position",
    "verdict": "ok",
    "text": "position={ringPosition(i, deck.length, recordedAnswers)}"
@@ -9407,7 +9399,7 @@
   {
    "id": "375bbc416e7e-2",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 461,
+   "line": 459,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"

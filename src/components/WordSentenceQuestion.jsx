@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { isRecallPassage, sentenceParts } from '../lib/wordSentences.js'
+import { isLongPassage, sentenceParts } from '../lib/wordSentences.js'
 import { getWord } from '../data/vocab.js'
 import { Button, cx } from './ui.jsx'
 import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
@@ -52,7 +52,7 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
 
   // 準2級〜1級の文章は100〜140語あるので、答えている間は文章と和訳を高さを決めた枠に入れ、答える先の語が見える位置へ動かす
   // （タイルと文章がいっしょに見えるように。2026-12-22）。
-  const long = isRecallPassage(sentence) && mode !== 'study' && !done
+  const long = isLongPassage(sentence) && mode !== 'study' && !done
   const box = useRef(null)
   useEffect(() => {
     const frame = box.current

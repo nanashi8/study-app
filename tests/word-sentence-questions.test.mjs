@@ -1,6 +1,6 @@
 // 英単語の暗記・意味・スペルに10問ごとに差し込む「10語を含む文章」（依頼 requests/2026-12-14-five-word-sentences.json を
 // requests/2026-12-15-ten-word-passages.json で10語・1〜3文・45語以内・入試の題材の文章に、
-// 準2級〜1級は requests/2026-12-22-recall-passages-all.json で100〜140語の思い出す文章に置き換えた）。
+// 準2級〜1級は requests/2026-12-22-recall-passages-all.json で100〜140語の、前後から意味を推測できる文章に置き換えた）。
 // 文章のデータ（全見出し語が10語に入る・形・級・題材・長さ・読んだ記録）は scripts/check-word-sentences.mjs が全件で確かめる。
 // ここでは、仕組み（区切り・差し込む文章の選び方・オン・オフ）と、3つの画面で差し込まれて押して答えられ、
 // 10語の結果が今の記録（暗記・意味は srs、スペルは spellingSrs）に語ごとに入ること、画面下部の枠の切り替えで差し込まないことを確かめる。
@@ -19,7 +19,7 @@ import {
   pickWordSentence,
   sentenceDue,
   sentenceParts,
-  isRecallPassage,
+  isLongPassage,
 } from '../src/lib/wordSentences.js'
 
 import { ALL_WORDS } from '../src/data/vocab.js'
@@ -107,7 +107,7 @@ after(async () => {
 const store = (fn, arg) => page.evaluate(fn, arg)
 
 // 代表：文章に先頭の語・文中の語がそろう最初の文章。その10語＋もう1語で11問の回にする（10問答えると差し込まれる）。
-// 準2級〜1級は前後から思い出す文章で、暗記は tests/recall-passages.test.mjs が確かめる。ここは5級の文章で確かめ、長い文章はテストの最後で開く。
+// ここは5級の文章で確かめ、準2級〜1級の長い文章はテストの最後で開く。
 const SENTENCE = WORD_SENTENCES.find((sentence) => sentence.level === '5')
 const TARGET_IDS = SENTENCE.targets.map((target) => target.wordId)
 const EXTRA_ID = WORD_SENTENCES.find((sentence) => sentence.level === SENTENCE.level && sentence.targets.every((target) => !TARGET_IDS.includes(target.wordId))).targets[0].wordId
@@ -382,7 +382,7 @@ test('意味：文中の意味が同じタイルが2枚ある文章では、ど�
 // 準2級〜1級の文章は100〜140語ある（requests/2026-12-22-recall-passages-all.json）。意味・スペルのテストでは、答えている間だけ
 // 文章を高さを決めた枠に入れる。代表（英文がいちばん長い1本）で、答える先の語がいつも枠の中に見え、タイルが画面に入り、最後まで答えられること。
 test('意味・スペル：長い文章でも、答える先の語が枠の中に見え、横にはみ出さず、最後まで答えられる', async () => {
-  const long = WORD_SENTENCES.filter(isRecallPassage).reduce((a, b) => (b.en.length > a.en.length ? b : a))
+  const long = WORD_SENTENCES.filter(isLongPassage).reduce((a, b) => (b.en.length > a.en.length ? b : a))
   const ids = long.targets.map((target) => target.wordId)
   const extra = WORD_SENTENCES.find((sentence) => sentence.level === long.level && sentence.targets.every((target) => !ids.includes(target.wordId))).targets[0].wordId
   const source = { type: 'deck', ids: [...ids, extra], preserveOrder: true }
@@ -415,4 +415,32 @@ test('意味・スペル：長い文章でも、答える先の語が枠の中�
     assert.ok((await page.locator('[data-sentence-result]').innerText()).includes(`${WORD_SENTENCE_WORDS} / ${WORD_SENTENCE_WORDS} 語 正解`))
     await page.locator('[data-sentence-continue]').click()
   }
+})
+
+// 暗記は長い文章でも5〜3級と同じ画面（語を押すと意味、語ごとに「まだ」「覚えた」。requests/2026-12-22-recall-buttons.json）。
+test('暗記：準2級〜1級の長い文章も同じ画面で出て、押すと意味、付けた「まだ」「覚えた」がそのまま記録に入る', async () => {
+  const long = WORD_SENTENCES.filter(isLongPassage).reduce((a, b) => (b.en.length > a.en.length ? b : a))
+  const ids = long.targets.map((target) => target.wordId)
+  const extra = WORD_SENTENCES.find((sentence) => sentence.level === long.level && sentence.targets.every((target) => !ids.includes(target.wordId))).targets[0].wordId
+  const source = { type: 'deck', ids: [...ids, extra], preserveOrder: true }
+  await store(() => window.__sentenceTest.store.setState({ srs: {}, spellingSrs: {} }))
+  await open('vocabStudy', { source, title: '確認', size: source.ids.length }, '[data-vocab-study-actions]')
+  for (let count = 0; count < WORD_SENTENCE_INTERVAL; count += 1) {
+    await page.getByRole('button', { name: /覚えた👍/ }).click()
+    await page.waitForTimeout(80)
+  }
+  await page.waitForSelector(`[data-word-sentence="study"][data-word-sentence-id="${long.id}"]`)
+  const forgot = () => store((list) => list.map((id) => window.__sentenceTest.store.getState().srs[id].memory.forgot), ids)
+  assert.deepEqual(await forgot(), ids.map(() => 0))
+  for (let index = 0; index < ids.length; index += 1) {
+    await page.locator(`[data-sentence-target="${index}"]`).click()
+    assert.ok((await page.locator(`[data-sentence-target="${index}"]`).innerText()).includes(long.targets[index].gloss))
+  }
+  assert.ok((await page.locator('[data-word-sentence-ja]').innerText()).includes(long.ja))
+  await assertNoOverflow('暗記の長い文章')
+  if (process.env.SENTENCE_SHOT) await page.screenshot({ path: process.env.SENTENCE_SHOT })
+  for (const [index, id] of ids.entries()) await page.locator(`[data-sentence-mark-row="${id}"] [data-sentence-mark="${index % 3 === 2 ? 'forgot' : 'remembered'}"]`).click()
+  await page.locator('[data-sentence-continue]').click()
+  await page.waitForSelector('[data-vocab-study-actions]')
+  assert.deepEqual(await forgot(), ids.map((_, index) => (index % 3 === 2 ? 1 : 0)))
 })

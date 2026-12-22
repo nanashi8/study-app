@@ -1,7 +1,7 @@
 // 英単語の暗記・意味・スペルに何問かに1問差し込む「10語を含む文章」（2026-12-14 の5語の英文を、
 // 2026-12-15 の依頼 requests/2026-12-15-ten-word-passages.json で10語の文章に置き換えた）。
-// 2026-12-22 の依頼 requests/2026-12-22-recall-passages-all.json で、準2級〜1級は前後を手がかりに思い出す文章
-// （100〜140語）に置き換えた。5〜3級は1〜3文・45語以内のまま。
+// 2026-12-22 の依頼 requests/2026-12-22-recall-passages-all.json で、準2級〜1級は10語の意味を前後から推測できる
+// 100〜140語の文章に置き換えた。5〜3級は1〜3文・45語以内のまま。
 // 文章は src/data/word-sentences/ に級ごとに手で書いた。1つの文章に同じ級の見出し語が10入り、
 // 10語にはその文章の中での意味（文中の意味）を添える。題材は入試の長文に出そうなもの（5〜3級は高校入試、
 // 準2級〜1級は大学入試）。全見出し語がどれかの文章の10語に入る（scripts/check-word-sentences.mjs が確かめる）。
@@ -25,8 +25,7 @@ export function toWordSentence(row, level, index) {
     topic,
     en,
     ja,
-    // clue（本文の中の手がかり）と why（手がかりの説明）は、前後から思い出す文章だけが持つ。
-    targets: targets.map(([form, wordId, gloss, clue, why]) => (clue ? { form, wordId, gloss, clue, why } : { form, wordId, gloss })),
+    targets: targets.map(([form, wordId, gloss]) => ({ form, wordId, gloss })),
   }
 }
 
@@ -61,25 +60,9 @@ export function sentenceParts(sentence) {
   return parts
 }
 
-// 前後を手がかりに思い出す文章か（10語とも手がかりを持つ）。暗記の画面はこの文章だけ RecallPassage で出す。
-export const isRecallPassage = (sentence) => sentence.targets.every((target) => target.clue)
-
-// 思い出す画面の区切り。index の語の手がかりに当たる所へ clue: true を付ける（index が null なら付けない）。
-// 手がかりの中にほかの学ぶ語が入ることもあるので、語の区切りと手がかりの区切りの両方で切る。
-export function recallParts(sentence, index = null) {
-  const parts = sentenceParts(sentence).map((part) => (part.target === undefined ? part : { ...part, text: sentence.targets[part.target].form }))
-  if (index === null) return parts
-  const { clue } = sentence.targets[index]
-  const from = sentence.en.indexOf(clue)
-  const to = from + clue.length
-  let at = 0
-  return parts.flatMap((part) => {
-    const start = at
-    at += part.text.length
-    const cuts = [0, from - start, to - start, part.text.length].map((cut) => Math.min(Math.max(cut, 0), part.text.length))
-    return cuts.slice(1).flatMap((end, n) => (end > cuts[n] ? [{ ...part, text: part.text.slice(cuts[n], end), ...(n === 1 ? { clue: true } : {}) }] : []))
-  })
-}
+// 100〜140語の文章を置く級（5〜3級は45語以内）。意味・スペルのテストは、この級の文章だけ高さを決めた枠に入れる。
+export const LONG_PASSAGE_LEVELS = Object.freeze(['pre2', '2', 'pre1', '1'])
+export const isLongPassage = (sentence) => LONG_PASSAGE_LEVELS.includes(sentence.level)
 
 // 語の切れ目で一致する位置（ice cream のような空白入りの語も）。
 function findWord(text, form) {
