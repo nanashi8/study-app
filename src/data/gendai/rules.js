@@ -53,17 +53,17 @@ export const GENDAI_KINDS = Object.freeze({
 })
 
 export const GENDAI_RULE_PHASES = freeze([
-  Object.freeze({ id: 'stance', step: 1, label: '読む前に構える', icon: '🧭', color: '#0f766e', description: '本文だけを手がかりにする構えを作り、題名・文章の種類・設問から読む目当てを決める。' }),
-  Object.freeze({ id: 'structure', step: 2, label: '骨組みをつかむ', icon: '🦴', color: '#2563eb', description: '評論の主張・具体例・たとえ・対比を見分け、くり返される主張を重ねて読む。' }),
+  Object.freeze({ id: 'stance', step: 1, label: 'タイトル・導入文・注釈・設問を確認', icon: '🧭', color: '#0f766e', description: '読解問題は言語と言語による論理展開が異なるだけで、文章による情報処理能力を問われていることは同じである。' }),
+  Object.freeze({ id: 'structure', step: 2, label: '主張を捉える', icon: '🦴', color: '#2563eb', description: '評論ならば主張・具体例・たとえ・対比を見分け、言い換えて繰り返された主張の重ね合わされた部分を捉える。' }),
   Object.freeze({ id: 'links', step: 3, label: 'つながりを追う', icon: '🔗', color: '#7c3aed', description: '接続語・指示語・筆者独自の言葉から、文と文のつながりを確かめる。' }),
-  Object.freeze({ id: 'feelings', step: 4, label: '気持ちを追う', icon: '💭', color: '#c2410c', description: '小説・随筆で、動作・せりふ・景色から気持ちとその変化を拾う。' }),
+  Object.freeze({ id: 'feelings', step: 4, label: '気持ちを追う', icon: '💭', color: '#c2410c', description: '小説・随筆では、動作・せりふ・景色から、小説ならば登場人物の気持ちとその変化を捉える。随筆ならば筆者の気持ちとその変化を捉える。' }),
   Object.freeze({ id: 'materials', step: 5, label: '資料と結びつける', icon: '🗂️', color: '#0e7490', description: '複数の文章・ノート・話し合い・図表・実用的な文章を、本文の対応する所と結びつけて読む。' }),
   Object.freeze({ id: 'choose', step: 6, label: '根拠で選ぶ', icon: '🎯', color: '#be123c', description: '選択肢を本文と照らし、合わない部分のある選択肢を外して選ぶ。' }),
-  Object.freeze({ id: 'write', step: 7, label: '書いて答える', icon: '✍️', color: '#4d7c0f', description: '説明・記述・要約の問題で、本文の要素を集めて条件どおりにまとめる。' }),
+  Object.freeze({ id: 'write', step: 7, label: '設問の条件に従って答える', icon: '✍️', color: '#4d7c0f', description: '説明・記述・要約の問題で、本文の要素を集めて条件どおりにまとめる。' }),
 ])
 
 export const GENDAI_RULES = freeze([
-  // ── 1. 読む前に構える ──
+  // ── 1. タイトル・導入文・注釈・設問を確認 ──
   rule(
     'basis-in-text',
     'stance',
@@ -115,7 +115,7 @@ export const GENDAI_RULES = freeze([
     '随筆は評論に近い書き方をすることもある。筆者が感じたことと考えたことの両方に気をつける。',
   ),
 
-  // ── 2. 骨組みをつかむ ──
+  // ── 2. 主張を捉える ──
   rule(
     'repeated-claim',
     'structure',
@@ -374,7 +374,7 @@ export const GENDAI_RULES = freeze([
     { text: '本文「都市が広がったので、川の水が汚れた」。選択肢「川の水が汚れたので、都市が広がった」。', reading: '言葉は本文と同じでも、原因と結果が逆になっているので、本文と合わない。' },
     '言葉が本文と同じでも、原因と結果が入れかわった選択肢や、比べる相手がすりかわった選択肢がある。文章全体の主旨と照らして決める選択肢や、対応する所が本文のどこにもない選択肢もある。',
   ),
-  // ── 7. 書いて答える ──
+  // ── 7. 設問の条件に従って答える ──
   rule(
     'explain-line',
     'write',

@@ -16,12 +16,12 @@
   "phases": [
     {
       "id": "stance",
-      "hash": "57c1680d4ffe2529",
+      "hash": "ddf1f3cd4e9677d3",
       "verdict": "ok"
     },
     {
       "id": "structure",
-      "hash": "590a35da2d4ddd03",
+      "hash": "c483712453beb5b4",
       "verdict": "ok"
     },
     {
@@ -31,7 +31,7 @@
     },
     {
       "id": "feelings",
-      "hash": "197e6c609457ef96",
+      "hash": "9a40257975827a78",
       "verdict": "ok"
     },
     {
@@ -46,7 +46,7 @@
     },
     {
       "id": "write",
-      "hash": "ed7dc1c021038daa",
+      "hash": "da883461147d9d9b",
       "verdict": "ok"
     }
   ],
