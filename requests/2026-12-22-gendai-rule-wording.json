@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-22-gendai-rule-wording",
+  "title": "現代文のルール35件と図の文を、教える言葉の決まり（タイトル・捉える・繰り返す・マーク など）にそろえる",
+  "asked": [
+    "揃えなさい"
+  ],
+  "context": "直前の問い「現代文のルール35件の文も、試作の言葉の決まり（タイトル・捉える・繰り返す・マーク など）にそろえますか。」への答え。言葉の決まりは docs/unified-reading-method-prototype.html の作る側の資料と tests/unified-reading-method-prototype.test.mjs にある。",
+  "sessions": [
+    "1ee0d1d1-30b1-48b3-b523-19133ff9f1a9"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "rule-wording",
+      "text": "現代文のルール35件（題・要点・手順・例文・読み方・注意）と図35件（使い方・流れ）の文から、言葉の決まりとちがう言い方をなくす",
+      "population": "現代文のルール35件の全欄と、ルールの図35件の全欄",
+      "check": "node --test tests/gendai-culture-rule.test.mjs",
+      "status": "done",
+      "progress": "ルール35件・図35件の計70件で、言葉の決まりとちがう言い方14種類が0か所（例文の引用を除く）。書きかえたのはルール28行・図34行"
+    },
+    {
+      "id": "gendai-wide-wording",
+      "text": "ルールの図が指している本文の画面の欄の名前（記号・論理の印）と、問題の解説・読解の要点・図解の説明の文も、同じ言葉の決まりにそろえる（ルールだけ変えると画面と食いちがうため範囲を広げた）。本文・設問・選択肢の文と、本文からの引用は変えない",
+      "population": "現代文の学習者に見える説明の文 全部（画面2つ・部品3つ・問題103問の解説と選択肢の説明・読解の要点・構造図・図解・要旨）",
+      "check": "node --test tests/gendai-culture-rule.test.mjs",
+      "status": "done",
+      "progress": "現代文の12ファイル・約200か所をそろえた（印→マーク73、題名→タイトル22、言いかえ→言い換え17、記号→マーク15、くり返→繰り返11、言いたいこと→主張11、つかむ・とらえ→捉える15 など）。本文の画面の欄の名前は「マーク」「論理のマーク」に。本文・設問・選択肢の文と「 」の引用は変えていない。目印・矢印・印刷は別の語なのでそのまま"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更 全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "公開の道具（ship-from-clone.sh）の全教材監査と push"
+    }
+  ]
+}

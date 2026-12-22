@@ -169,7 +169,7 @@ export const GENDAI_DIAGRAMS = Object.freeze({
     boxes: [
       { label: '名づける', texts: ['私はこれを「ことばの居場所」と呼びたい'] },
       { label: '筆者の考え（傍線部A）', texts: ['ことばの居場所とは、その言葉がいちばん生き生きと働く、人と人との間柄のことである'], claim: true },
-      { label: 'たとえで言いかえる', texts: ['玄関を上がった家の中の言葉'] },
+      { label: 'たとえで言い換える', texts: ['玄関を上がった家の中の言葉'] },
     ],
     point: '土地や建物のことではなく、話す人どうしの間柄を指す。',
   },
@@ -195,11 +195,11 @@ export const GENDAI_DIAGRAMS = Object.freeze({
   },
   'gd_ib_hougen#q5': {
     layout: 'flow',
-    title: '言い方を変えてくり返す考え',
+    title: '言い方を変えて繰り返す考え',
     boxes: [
       { label: '第1段落', texts: ['方言は共通語がくずれてできたものではない'] },
-      { label: '第5段落', texts: ['方言には方言の、共通語には共通語の居場所がある'], link: '言いかえ' },
-      { label: '第6段落', texts: ['方言の値打ちは、その言葉が使われる間柄とともにある'], link: '言いかえ', claim: true },
+      { label: '第5段落', texts: ['方言には方言の、共通語には共通語の居場所がある'], link: '言い換え' },
+      { label: '第6段落', texts: ['方言の値打ちは、その言葉が使われる間柄とともにある'], link: '言い換え', claim: true },
     ],
   },
   'gd_ib_hougen#q6': { skip: '【文章Ⅱ】の共通語の役割を述べた一文から字数どおりに抜き出す問題で、答えの場所が一つに決まるため。' },
@@ -217,11 +217,11 @@ export const GENDAI_DIAGRAMS = Object.freeze({
   },
   'gd_waiting#repeated-claim': {
     layout: 'flow',
-    title: '言い方を変えてくり返す考え',
+    title: '言い方を変えて繰り返す考え',
     boxes: [
       { label: '第3文', texts: ['待つことは、相手を想像する時間でもあった'] },
-      { label: '第11文', texts: ['想像するゆとりを失った'], link: '言いかえ' },
-      { label: '第13文', texts: ['まだ見えないものに心を向ける時間'], link: '言いかえ', claim: true },
+      { label: '第11文', texts: ['想像するゆとりを失った'], link: '言い換え' },
+      { label: '第13文', texts: ['まだ見えないものに心を向ける時間'], link: '言い換え', claim: true },
     ],
     point: '三つとも、待つ時間は思いをめぐらせる時間でもある、という同じ考え。',
   },
@@ -236,9 +236,9 @@ export const GENDAI_DIAGRAMS = Object.freeze({
   },
   'gd_yohaku#title-theme': {
     layout: 'flow',
-    title: '題名から、余白の働きへ',
+    title: 'タイトルから、余白の働きへ',
     boxes: [
-      { label: '題名', texts: ['余白の力'] },
+      { label: 'タイトル', texts: ['余白の力'] },
       { label: '余白の働き', texts: ['見る人の想像を呼びこむ所', '絵は見る人の心の中で広がっていく'], claim: true },
     ],
   },
@@ -293,7 +293,7 @@ export const GENDAI_DIAGRAMS = Object.freeze({
     title: '第1段落の流れ',
     boxes: [
       { label: '世間の受け止め方を認める', texts: ['失敗はつらい'] },
-      { label: '筆者の言いたいこと', texts: ['失敗からしか得られない情報がある'], link: 'しかし' },
+      { label: '筆者の主張', texts: ['失敗からしか得られない情報がある'], link: 'しかし' },
       { label: 'まとめ直し', texts: ['失敗は次に進むための手がかりなのである'], link: 'つまり', claim: true },
     ],
   },
@@ -318,7 +318,7 @@ export const GENDAI_DIAGRAMS = Object.freeze({
   },
   'gd_utsuroi#quoted-classics': {
     layout: 'flow',
-    title: '引用の前後で主張をつかむ',
+    title: '引用の前後で主張を捉える',
     boxes: [
       { label: '私たちの見方', texts: ['「いちばんよい時」の姿'] },
       { label: '徒然草の引用', texts: ['花はさかりに、月はくまなきをのみ見るものかは。'], link: 'しかし' },
@@ -492,8 +492,8 @@ export const GENDAI_DIAGRAMS = Object.freeze({
     title: '比喩を本文の言葉に置きかえる',
     boxes: [
       { label: '傍線部A', texts: ['庭は、見る人の目の中で完成する'], claim: true },
-      { label: '直後の言いかえ', texts: ['造り手が置くのは景色そのものではなく、景色を生み出すきっかけ'], link: '言いかえると' },
-      { label: '第5段落の言いかえ', texts: ['見る人が自分の目で景色を立ち上げる'] },
+      { label: '直後の言い換え', texts: ['造り手が置くのは景色そのものではなく、景色を生み出すきっかけ'], link: '言い換えると' },
+      { label: '第5段落の言い換え', texts: ['見る人が自分の目で景色を立ち上げる'] },
     ],
   },
   'gd_ct_mitate#q4': {
@@ -525,11 +525,11 @@ export const GENDAI_DIAGRAMS = Object.freeze({
   },
   'gd_ct_kaku#q2': {
     layout: 'flow',
-    title: '言い方を変えてくり返す考え',
+    title: '言い方を変えて繰り返す考え',
     boxes: [
       { label: '傍線部A', texts: ['目の前にいない相手に向けて、言葉だけで意味を組み立てる'] },
-      { label: '第5段落', texts: ['目の前にいない相手との、声に出さない対話'], link: '言いかえ' },
-      { label: '第7段落', texts: ['目の前にいない相手を思い描き、その人に言葉だけで伝わるように考えを整える'], link: '言いかえ', claim: true },
+      { label: '第5段落', texts: ['目の前にいない相手との、声に出さない対話'], link: '言い換え' },
+      { label: '第7段落', texts: ['目の前にいない相手を思い描き、その人に言葉だけで伝わるように考えを整える'], link: '言い換え', claim: true },
     ],
   },
   'gd_ct_kaku#q3': {
@@ -548,7 +548,7 @@ export const GENDAI_DIAGRAMS = Object.freeze({
     boxes: [
       { label: '前の段落', texts: ['読み手が問い返せない', '言葉を補わなければならない'] },
       { label: '傍線部B', texts: ['書くことが話すことより難しいと感じられるのは、このためである'], link: 'このため' },
-      { label: '直後の言いかえ', texts: ['書き手が一人で引き受けなければならない'], claim: true },
+      { label: '直後の言い換え', texts: ['書き手が一人で引き受けなければならない'], claim: true },
     ],
     point: '中身を決めてから、本文の言葉を使う・から。で終える の二つの条件を確かめる。',
   },
@@ -648,9 +648,9 @@ export const GENDAI_DIAGRAMS = Object.freeze({
   },
   'gd_ct_ame#q4': {
     layout: 'flow',
-    title: '題名の話題についての二つの考え',
+    title: 'タイトルの話題についての二つの考え',
     boxes: [
-      { label: '題名', texts: ['雨の名前'] },
+      { label: 'タイトル', texts: ['雨の名前'] },
       { label: '第3段落', texts: ['名前は、私に雨を見分ける目を与えてくれた'], claim: true },
       { label: '第9段落', texts: ['昔の人と同じ空を見上げることができる'], link: 'そして', claim: true },
     ],
@@ -740,7 +740,7 @@ export const GENDAI_DIAGRAMS = Object.freeze({
       { label: '第1段落：問い', texts: ['時間はほんとうに、そのように一様に流れるものなのだろうか'] },
       { label: '第2〜4段落：歴史の話', texts: ['明け六つ', '出来事の時間', '機械仕掛けの時計'], cut: true },
       { label: '第5段落：新しい問い', texts: ['時計が暮らしの隅々にまで広まると、人々と時間との関係はどのように変わったのだろうか'], link: 'では', claim: true },
-      { label: '第6段落から：とらえ方の話', texts: ['時間というもののとらえ方そのものが、大きく変わった'] },
+      { label: '第6段落から：捉え方の話', texts: ['時間というもののとらえ方そのものが、大きく変わった'] },
     ],
   },
   'gd_pv_jikan#q2': {
@@ -750,7 +750,7 @@ export const GENDAI_DIAGRAMS = Object.freeze({
       { label: '時計の時間', texts: ['時間は、何が起こるかとは関係なく、目盛りによって数えられる均質な量になった'] },
       { label: '扱い方', texts: ['時間は「使う」ものになり、「むだにする」ものになり、「節約する」ものになった'], link: 'そうなると' },
       { label: '傍線部A', texts: ['時間は、使えば減る財産のようなものになった'], claim: true },
-      { label: '言いかえ', texts: ['限られた量として数えている'] },
+      { label: '言い換え', texts: ['限られた量として数えている'] },
     ],
   },
   'gd_pv_jikan#q3': {

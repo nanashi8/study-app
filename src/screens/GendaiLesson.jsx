@@ -220,14 +220,14 @@ function ExampleParen({ side }) {
 // 「記号」の欄から押す（requests/2026-12-11-gendai-marks-dock.json）。本文をどこまでスクロールしても、下部から切り替えられる。
 // アプリを開いている間は、ほかの本文を開いても同じ見え方にする（英語の長文と同じ）。
 const DM_TOGGLES = Object.freeze([
-  ['mark', '記号'],
+  ['mark', 'マーク'],
   ['paren', '括弧'],
   ['wavy', '波線'],
   // 評論文のキーセンテンスの赤の背景（requests/2026-12-13-key-sentence-red.json）。名前は国語の「段落の中心文」と
   // 英語の長文と同じ「中心文」（requests/2026-12-16-reading-terms-prototype.json）。
   ['key', '中心文'],
   // 対比・言い換え・具体と抽象・因果・心情の根拠の下線と札（requests/2026-12-18-gendai-reading-structure.json）
-  ['logic', '論理の印'],
+  ['logic', '論理のマーク'],
 ])
 let rememberedMarks = Object.freeze({ mark: true, paren: true, wavy: true, key: true, logic: true })
 
@@ -239,10 +239,10 @@ function DiscourseMarkDockTools({ shown, onChange }) {
     </ReadingStepTool>
   )
   return (
-    <section aria-label="本文の記号の出し入れ" className="px-2 py-1" data-gendai-marks-dock>
+    <section aria-label="本文のマークの出し入れ" className="px-2 py-1" data-gendai-marks-dock>
       {/* 1段目：案内。 */}
       <p className="mb-1 flex min-h-8 items-center truncate text-[11px] font-bold leading-snug text-ink/55" data-gendai-marks-hint>
-        {'本文の記号・括弧・波線・中心文の赤・論理の印を出し入れします。'}
+        {'本文のマーク・括弧・波線・中心文の赤・論理のマークを出し入れします。'}
       </p>
       {/* 2段目：記号・括弧・波線・全て。 */}
       <div className="flex min-h-11 items-center gap-1.5" data-gendai-marks-tools>

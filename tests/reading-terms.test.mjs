@@ -86,7 +86,8 @@ test('赤の背景の出し入れのボタンは、英語の長文の④は「�
   const gendai = read('src/screens/GendaiLesson.jsx')
   assert.match(gendai, /\['key', '中心文'\]/)
   // 2026-12-18、論理の印の出し入れも同じ欄に（requests/2026-12-18-gendai-reading-structure.json）。
-  assert.match(gendai, /\{'本文の記号・括弧・波線・中心文の赤・論理の印を出し入れします。'\}/)
+  // 2026-12-22、記号・印の呼び名をマークにそろえた（requests/2026-12-22-gendai-rule-wording.json）。
+  assert.match(gendai, /\{'本文のマーク・括弧・波線・中心文の赤・論理のマークを出し入れします。'\}/)
   assert.doesNotMatch(gendai, /波線・赤を/)
 })
 

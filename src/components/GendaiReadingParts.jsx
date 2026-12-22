@@ -11,12 +11,12 @@ import { GendaiRuleCard } from './GendaiRuleCard.jsx'
 // 利用者「現代文についても、読解のルールと図形を駆使した読解方法を、英語長文のコンテンツのような構成で作りなさい」。
 
 /** 記号と論理の印の見方（全13種類）。ids を渡すとその印だけ。 */
-export function GendaiMarkGuide({ ids = Object.keys(GENDAI_FIGURE_MARKS), title = '記号と印の見方' }) {
+export function GendaiMarkGuide({ ids = Object.keys(GENDAI_FIGURE_MARKS), title = 'マークの見方' }) {
   return (
     <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-mark-guide={ids.length}>
       <h2 className="font-display text-base font-extrabold text-ink">{title}</h2>
       <p className="mt-1 text-xs font-bold leading-relaxed text-ink/55">
-        {'つなぎの語の記号は②本文に、論理の印は②本文の語句の下線と③構造の図に出ます。どの文にも同じ印が付くので、印だけを追っても文章の骨組みがたどれます。'}
+        {'接続語のマークは②本文に、論理のマークは②本文の語句の下線と③構造の図に出ます。どの文にも同じマークが付くので、マークだけを追っても文章の骨組みがたどれます。'}
       </p>
       <dl className="mt-3 space-y-2.5">
         {ids.map((id) => {
@@ -165,7 +165,7 @@ function maskedSentence(passage, number) {
 }
 
 const LINK_KIND_ORDER = Object.freeze(['contrast', 'restate', 'abstract', 'cause', 'evidence'])
-const LINK_KIND_TITLES = Object.freeze({ contrast: '対比', restate: '言い換え', abstract: '具体 → 抽象', cause: '原因 → 結果', evidence: '心情の根拠（本文の表現）' })
+const LINK_KIND_TITLES = Object.freeze({ contrast: '対比', restate: '言い換え', abstract: '具体 → 抽象', cause: '原因 → 結果', evidence: '気持ちの根拠（本文の表現）' })
 
 /** ③構造：段落のまとまりごとの構造図と、最後に要旨。 */
 export function GendaiStructure({ passage }) {

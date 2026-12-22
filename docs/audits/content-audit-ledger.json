@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-22T08:35:47.432Z",
+  "auditedAt": "2026-12-22T09:51:04.146Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 44314,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "44833884af75f66e638232b29668f2e7a85c190b347d555f4514e84bba7300b1"
+    "overallContentSha256": "2203972467730f7e21ed7b8a2788eb580fe66c06703b59d1527852c04f111bcc"
   },
   "completionCriteria": [
     "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "705fb46802b0e4947810e89c90c16a311ca7728abea80030c20a2c89ef45cfe4",
+    "sha256": "7c7f2e11da3046a126f1a9c410243b3fe3fd2ed5188e3d6a9c077d8f228e3a31",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -1212,7 +1212,7 @@
       "quizItemCount": 103,
       "learningIdOrderSha256": "637480c77ac0c893a75017074c3e9963d9a96a12811e2ea282755239eb4c8874",
       "quizIdOrderSha256": "43ad16d1b94a9a0efb1fd95bac91b98e4704ffd7a5c0a52d52418b52f82eb1a9",
-      "contentSha256": "8ca5fed2ef037085844b998eb286429d9684a2bd657cbecb154be1e6bb2b7ceb",
+      "contentSha256": "aa58e88928e638b88e2379c46a3a17af9c7dc3e8fa58817a447531bbae00bc9d",
       "auditGateIds": [
         "inventory",
         "coreData",

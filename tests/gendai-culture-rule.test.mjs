@@ -136,3 +136,28 @@ test('現代文の7つの段階の名前と説明は、利用者の書いた文�
   const src = fs.readFileSync(new URL('../src/data/gendai/rules.js', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /読む前に構える|骨組みをつかむ|書いて答える/, '段階の古い名前を残さない');
 });
+
+// 2026-12-22「教える時の表現の揺れ（表記の揺れ）に注意しなさい」「印ではなくマーク」「揃えなさい」。
+// 現代文のルール35件と図35件の文、本文の画面の欄の名前を、言葉の決まりにそろえた（requests/2026-12-22-gendai-rule-wording.json）。
+test('現代文のルール・図・画面の欄の名前は、言葉の決まりにそろっている', () => {
+  const texts = [
+    ...GENDAI_RULES.map((r) => [r.id, [r.title, r.short, ...r.steps, r.example.text, r.example.reading, r.caution].join('\n')]),
+    ...Object.entries(GENDAI_RULE_FIGURES).map(([id, f]) => [`図 ${id}`, [f.how, ...f.flow].join('\n')]),
+  ];
+  assert.equal(texts.length, 70, 'ルール35件と図35件');
+  const banned = [
+    [/(?<![目矢])印(?![刷象])/, 'マーク'], [/記号/, 'マーク'], [/題名/, 'タイトル'], [/言いたいこと/, '主張'],
+    [/つか[まみむめもん]|とらえ/, '捉える'], [/くり返/, '繰り返す'], [/言いかえ|言い替え/, '言い換え'], [/置き換え/, '置きかえ'],
+    [/(?<!登場)人物の気持ち/, '登場人物の気持ち'], [/心情/, '気持ち'], [/つなぐ言葉|つなぎの語/, '接続語'], [/指す言葉/, '指示語'],
+    [/書き手|作者/, '筆者'], [/問い方/, 'たずね方'],
+  ];
+  for (const [id, text] of texts) {
+    const outside = text.replace(/「[^」]*」|『[^』]*』/g, ''); // 例文の引用は別
+    for (const [re, use] of banned) assert.doesNotMatch(outside, re, `${id}：「${use}」にそろえる`);
+  }
+  const lesson = fs.readFileSync(new URL('../src/screens/GendaiLesson.jsx', import.meta.url), 'utf8');
+  assert.match(lesson, /\['mark', 'マーク'\]/);
+  assert.match(lesson, /\['logic', '論理のマーク'\]/);
+  const home = fs.readFileSync(new URL('../src/screens/GendaiHome.jsx', import.meta.url), 'utf8');
+  assert.match(home, /接続語のマークと論理のマークを追いながら/);
+});

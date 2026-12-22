@@ -128,8 +128,8 @@ export function GendaiHomeScreen() {
           <h2 className="font-display text-base font-extrabold text-ink">進め方</h2>
           <ol className="mt-2 grid gap-1.5">
             {[
-              '［要点の確認］で、読む前に決めることと、使う記号・印・読解ルールを確かめる。',
-              '［本文を読む］で、①準備 ②本文 ③構造 ④問題の順に、記号と論理の印を追いながら読む。',
+              '［要点の確認］で、読む前に決めることと、使うマーク・読解ルールを確かめる。',
+              '［本文を読む］で、①準備 ②本文 ③構造 ④問題の順に、接続語のマークと論理のマークを追いながら読む。',
               '③構造の図で段落の組み立てを確かめてから、④問題で答え合わせし、本文のどの文が根拠かを確かめる。',
             ].map((text, index) => (
               <li key={text} className="flex gap-2 text-sm font-bold leading-relaxed text-ink/70">

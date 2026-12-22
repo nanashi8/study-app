@@ -63,22 +63,22 @@
     },
     {
       "id": "check-questions-first",
-      "hash": "39ea0adc28225d33",
+      "hash": "549adcf7613d3de0",
       "verdict": "ok"
     },
     {
       "id": "title-theme",
-      "hash": "69db342bcd6c003a",
+      "hash": "50275e1a73141c88",
       "verdict": "ok"
     },
     {
       "id": "genre-target",
-      "hash": "560460e73c87db41",
+      "hash": "5340fac3bb421253",
       "verdict": "ok"
     },
     {
       "id": "repeated-claim",
-      "hash": "6c245438040fb138",
+      "hash": "29c43ca223348b90",
       "verdict": "ok"
     },
     {
@@ -93,47 +93,47 @@
     },
     {
       "id": "contrast-one-side",
-      "hash": "f3e2a9a1209b92e9",
+      "hash": "46975b3912554b19",
       "verdict": "ok"
     },
     {
       "id": "culture-civilization",
-      "hash": "4969c95256927cca",
+      "hash": "2795abe34f12b5d1",
       "verdict": "ok"
     },
     {
       "id": "long-text-skeleton",
-      "hash": "fc929ea8fb8f907d",
+      "hash": "8fe21a3a71f1414b",
       "verdict": "ok"
     },
     {
       "id": "quoted-classics",
-      "hash": "896ac58e5eb0132b",
+      "hash": "4a57eeffa940cb39",
       "verdict": "ok"
     },
     {
       "id": "long-essay-blocks",
-      "hash": "49edd5fc19f22aa0",
+      "hash": "ac9852b010e80802",
       "verdict": "ok"
     },
     {
       "id": "author-terms",
-      "hash": "22336dfe8e91bdff",
+      "hash": "bc7ecfd8066a2654",
       "verdict": "ok"
     },
     {
       "id": "connectives",
-      "hash": "898495ac0d72b4d8",
+      "hash": "ef26a3ce183e8e59",
       "verdict": "ok"
     },
     {
       "id": "demonstratives",
-      "hash": "fde5b581bb6aa308",
+      "hash": "c35c63b70fe89cd5",
       "verdict": "ok"
     },
     {
       "id": "between-sentences",
-      "hash": "38ddb3dd99dd7f19",
+      "hash": "f884cecbb2bbc01c",
       "verdict": "ok"
     },
     {
@@ -143,7 +143,7 @@
     },
     {
       "id": "feeling-change",
-      "hash": "2a1f281217ea9ea6",
+      "hash": "4f8d5833122e7760",
       "verdict": "ok"
     },
     {
@@ -163,7 +163,7 @@
     },
     {
       "id": "practical-purpose",
-      "hash": "bd5bf80fc8a2371b",
+      "hash": "17c6e556ea537190",
       "verdict": "ok"
     },
     {
@@ -218,12 +218,12 @@
     },
     {
       "id": "summary-steps",
-      "hash": "c9cd2b65a695b1af",
+      "hash": "3992ca60eb737e28",
       "verdict": "ok"
     },
     {
       "id": "extract-exact",
-      "hash": "b9c3b208acca9d2c",
+      "hash": "77a0948788aba6ed",
       "verdict": "ok"
     }
   ],
@@ -368,7 +368,7 @@
   "questions": [
     {
       "id": "gd_ib_kanna#q1",
-      "hash": "501b94fe6e399b13",
+      "hash": "5c169fd369b92bb5",
       "verdict": "ok"
     },
     {
@@ -378,17 +378,17 @@
     },
     {
       "id": "gd_ib_kanna#q3",
-      "hash": "c3bde9a9c94fe73b",
+      "hash": "d35c230a9c0cde92",
       "verdict": "ok"
     },
     {
       "id": "gd_ib_kanna#q4",
-      "hash": "3548df78e5cf7a19",
+      "hash": "5e2a272169ed09af",
       "verdict": "ok"
     },
     {
       "id": "gd_ib_kanna#q5",
-      "hash": "be8ce71e4ceec01f",
+      "hash": "efdb9eedd389a898",
       "verdict": "fixed",
       "fixes": [
         "誤りの選択肢ウの説明が「小さいころの思い出は出てきません」としていたが、第2段落に小学生のころ作業場に通った思い出があり、授業の場面へのもどりもある（説明が本文と合わない）。思い出は一文だけで中心は作業場の場面だ、に直した。"
@@ -416,7 +416,7 @@
     },
     {
       "id": "gd_ib_bansou#q4",
-      "hash": "3d6340148633f259",
+      "hash": "ddd2b3a3f6e05779",
       "verdict": "ok"
     },
     {
@@ -441,7 +441,7 @@
     },
     {
       "id": "gd_ib_naosu#q3",
-      "hash": "5d9502da382a793a",
+      "hash": "11aac4f33786e95a",
       "verdict": "fixed",
       "fixes": [
         "本文の第1段落の文の順を直したので（本文の項目を参照）、解説の「世間の見方をいったん認め、問いを出しています」を「問い、続けて「たしかに」と…いったん認めています」に直した。"
@@ -484,7 +484,7 @@
     },
     {
       "id": "gd_ib_hougen#q5",
-      "hash": "653be917ae56b40e",
+      "hash": "d7ace2792e4b1343",
       "verdict": "ok"
     },
     {
@@ -499,7 +499,7 @@
     },
     {
       "id": "gd_waiting#repeated-claim",
-      "hash": "db5ed83807307f4e",
+      "hash": "a97d4506851efa49",
       "verdict": "ok"
     },
     {
@@ -509,7 +509,7 @@
     },
     {
       "id": "gd_yohaku#title-theme",
-      "hash": "27dd63ae831cab04",
+      "hash": "aa7f253896c37bd0",
       "verdict": "ok"
     },
     {
@@ -539,12 +539,12 @@
     },
     {
       "id": "gd_failure#connectives",
-      "hash": "15f77d6f8ddd1991",
+      "hash": "d1e3159173a585d3",
       "verdict": "ok"
     },
     {
       "id": "gd_failure#claim-example-figure",
-      "hash": "70e7680ed9efb9b2",
+      "hash": "9d70027fa0761473",
       "verdict": "fixed",
       "fixes": [
         "正解アの説明が「すぐ後の第13・14文の主張」としていたが、第13文「種が芽を出すには、それを育てる土がいる」はたとえの続きで主張ではない。第13文でたとえを続け、第14文の主張につながる、に直した。"
@@ -552,7 +552,7 @@
     },
     {
       "id": "gd_failure#stacked-conclusions",
-      "hash": "97563bd5ef9ea6a2",
+      "hash": "28e7f68c170aaf01",
       "verdict": "ok"
     },
     {
@@ -617,27 +617,27 @@
     },
     {
       "id": "gd_radio#around-blank",
-      "hash": "b3233cb6720d1b86",
+      "hash": "a9aebf8b0a4098cc",
       "verdict": "ok"
     },
     {
       "id": "gd_radio#genre-target",
-      "hash": "a3dd76e43a0e6401",
+      "hash": "30b35d08722cbaf9",
       "verdict": "ok"
     },
     {
       "id": "gd_radio#keywords-to-answer",
-      "hash": "d10236fc071e0c15",
+      "hash": "e833ebefedda823e",
       "verdict": "ok"
     },
     {
       "id": "gd_toi#between-sentences",
-      "hash": "4c18ee645d6880e6",
+      "hash": "db34154c03d5053a",
       "verdict": "ok"
     },
     {
       "id": "gd_toi#connectives",
-      "hash": "01ed974548d43ada",
+      "hash": "04623aeb2036056f",
       "verdict": "ok"
     },
     {
@@ -660,7 +660,7 @@
     },
     {
       "id": "gd_ct_mitate#q3",
-      "hash": "690da106a8fa424e",
+      "hash": "582ca5b22c3331ce",
       "verdict": "ok"
     },
     {
@@ -675,12 +675,12 @@
     },
     {
       "id": "gd_ct_kaku#q1",
-      "hash": "85a2a60358abc87c",
+      "hash": "5ba81127cd9bde6d",
       "verdict": "ok"
     },
     {
       "id": "gd_ct_kaku#q2",
-      "hash": "23144db737a55f1e",
+      "hash": "feaaec2b42714ea0",
       "verdict": "ok"
     },
     {
@@ -690,7 +690,7 @@
     },
     {
       "id": "gd_ct_kaku#q4",
-      "hash": "867563ebb023a0f4",
+      "hash": "31d689c566a5a316",
       "verdict": "ok"
     },
     {
@@ -735,7 +735,7 @@
     },
     {
       "id": "gd_ct_ame#q2",
-      "hash": "13587d1957f17a5a",
+      "hash": "5143c6fc385a27fb",
       "verdict": "fixed",
       "fixes": [
         "誤りの選択肢オの説明が「祖母が亡くなったことも…本文に書かれていません」としていたが、第10段落の「祖母がいたら」から祖母がもういないことはうかがえる。祖母がもういないことはうかがえるが、悲しくて外に出られなくなったとは書かれていない、に直した。"
@@ -743,12 +743,12 @@
     },
     {
       "id": "gd_ct_ame#q3",
-      "hash": "5b1ccb179b1cbc4c",
+      "hash": "55f0a78be4abdb61",
       "verdict": "ok"
     },
     {
       "id": "gd_ct_ame#q4",
-      "hash": "2dd9e8b017e442db",
+      "hash": "2ba93c514db664b9",
       "verdict": "ok"
     },
     {
@@ -763,7 +763,7 @@
     },
     {
       "id": "gd_ct_toshokan#q2",
-      "hash": "28ebed26810cbc38",
+      "hash": "d82d99b6c85d617d",
       "verdict": "ok"
     },
     {
@@ -804,7 +804,7 @@
     },
     {
       "id": "gd_ct_gomi#q4",
-      "hash": "befdc47be17a7408",
+      "hash": "e76432e61f8f6bd9",
       "verdict": "ok"
     },
     {
@@ -824,7 +824,7 @@
     },
     {
       "id": "gd_pv_jikan#q3",
-      "hash": "9cf7553a6d1b9183",
+      "hash": "ce912a54f8882d32",
       "verdict": "ok"
     },
     {
@@ -844,7 +844,7 @@
     },
     {
       "id": "gd_pv_monogatari#q1",
-      "hash": "2d1c4a1a0f9982fa",
+      "hash": "158a753d83707a62",
       "verdict": "ok"
     },
     {
