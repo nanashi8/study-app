@@ -283,7 +283,11 @@ test('利用者の場面：localStorage がいっぱいの端末で、準1級・
     // 文章の10語には100枚の外の語も入るので、記録の数は100より増えうる。
     const answerSentence = async () => {
       if (!(await page.locator('[data-word-sentence]').count())) return false
-      for (const mark of await page.locator('[data-sentence-mark="remembered"]').all()) await mark.click()
+      // 準1級の文章は前後から思い出す形（2026-12-22）：10語とも、意味を見て「思い出せた」を押す。
+      for (let word = 0; word < 10; word += 1) {
+        await page.locator('[data-recall-show]').click()
+        await page.locator('[data-recall-judge="remembered"]').click()
+      }
       await page.locator('[data-sentence-continue]').click()
       await page.waitForFunction(() => !document.querySelector('[data-word-sentence]'))
       return true

@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { sentenceParts } from '../lib/wordSentences.js'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { isRecallPassage, sentenceParts } from '../lib/wordSentences.js'
 import { getWord } from '../data/vocab.js'
 import { Button, cx } from './ui.jsx'
 import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
@@ -49,6 +49,18 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
   const current = selected !== null && open(selected)
     ? selected
     : targets.findIndex((_, index) => open(index))
+
+  // 準2級〜1級の文章は100〜140語あるので、答えている間は文章と和訳を高さを決めた枠に入れ、答える先の語が見える位置へ動かす
+  // （タイルと文章がいっしょに見えるように。2026-12-22）。
+  const long = isRecallPassage(sentence) && mode !== 'study' && !done
+  const box = useRef(null)
+  useEffect(() => {
+    const frame = box.current
+    const spot = long ? frame?.querySelector('[aria-current="true"]') : null
+    if (!spot) return
+    const top = spot.getBoundingClientRect().top - frame.getBoundingClientRect().top + frame.scrollTop
+    frame.scrollTop = top - (frame.clientHeight - spot.offsetHeight) / 2
+  }, [long, current])
 
   const complete = (finalResults) => {
     setDone(true)
@@ -144,7 +156,7 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
       <p className="text-xs font-extrabold text-brand-700">{'文章で確かめる'}</p>
       <p className="mt-1 text-sm font-bold text-ink/60">{lead}</p>
 
-      <div className="mt-3 rounded-2xl bg-white px-4 py-3 text-lg font-bold leading-[2.6] text-ink shadow-card" data-word-sentence-text>
+      <div ref={box} tabIndex={long ? 0 : undefined} className={cx('mt-3 rounded-2xl bg-white px-4 py-3 text-lg font-bold leading-[2.6] text-ink shadow-card', long && 'relative max-h-[30vh] overflow-y-auto')} data-word-sentence-text>
         {parts.map((part, partIndex) => {
           if (part.target === undefined) return <span key={partIndex}>{part.text}</span>
           const index = part.target
@@ -211,7 +223,7 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
       </div>
 
       {(mode === 'spelling' || (mode === 'study' && allOpened) || done) && (
-        <div className="mt-3 rounded-2xl bg-white px-4 py-3 shadow-card" data-word-sentence-ja>
+        <div tabIndex={long ? 0 : undefined} className={cx('mt-3 rounded-2xl bg-white px-4 py-3 shadow-card', long && 'max-h-[16vh] overflow-y-auto')} data-word-sentence-ja>
           <p className="text-xs font-bold text-ink/45">{'和訳'}</p>
           <p className="mt-0.5 font-bold text-ink">{sentence.ja}</p>
         </div>

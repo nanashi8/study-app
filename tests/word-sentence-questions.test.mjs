@@ -1,5 +1,6 @@
 // 英単語の暗記・意味・スペルに10問ごとに差し込む「10語を含む文章」（依頼 requests/2026-12-14-five-word-sentences.json を
-// requests/2026-12-15-ten-word-passages.json で10語・1〜3文・45語以内・入試の題材の文章に置き換えた）。
+// requests/2026-12-15-ten-word-passages.json で10語・1〜3文・45語以内・入試の題材の文章に、
+// 準2級〜1級は requests/2026-12-22-recall-passages-all.json で100〜140語の思い出す文章に置き換えた）。
 // 文章のデータ（全見出し語が10語に入る・形・級・題材・長さ・読んだ記録）は scripts/check-word-sentences.mjs が全件で確かめる。
 // ここでは、仕組み（区切り・差し込む文章の選び方・オン・オフ）と、3つの画面で差し込まれて押して答えられ、
 // 10語の結果が今の記録（暗記・意味は srs、スペルは spellingSrs）に語ごとに入ること、画面下部の枠の切り替えで差し込まないことを確かめる。
@@ -18,6 +19,7 @@ import {
   pickWordSentence,
   sentenceDue,
   sentenceParts,
+  isRecallPassage,
 } from '../src/lib/wordSentences.js'
 
 import { ALL_WORDS } from '../src/data/vocab.js'
@@ -25,7 +27,7 @@ import { auditWordSentences } from '../scripts/check-word-sentences.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
-test('全見出し語（全級8,929語）が、同じ級の10語を含む文章のどれかに入り、全文章の形・級・題材・長さがそろい、読んだ記録と合う', () => {
+test('全見出し語（全級）が、同じ級の10語を含む文章のどれかに入り、全文章の形・級・題材・長さがそろい、読んだ記録と合う', () => {
   const { sentences, population, problems, missing, unreviewed } = auditWordSentences()
   assert.equal(population.length, ALL_WORDS.length)
   assert.deepEqual(problems, [])
@@ -105,7 +107,8 @@ after(async () => {
 const store = (fn, arg) => page.evaluate(fn, arg)
 
 // 代表：文章に先頭の語・文中の語がそろう最初の文章。その10語＋もう1語で11問の回にする（10問答えると差し込まれる）。
-const SENTENCE = WORD_SENTENCES[0]
+// 準2級〜1級は前後から思い出す文章で、暗記は tests/recall-passages.test.mjs が確かめる。ここは5級の文章で確かめ、長い文章はテストの最後で開く。
+const SENTENCE = WORD_SENTENCES.find((sentence) => sentence.level === '5')
 const TARGET_IDS = SENTENCE.targets.map((target) => target.wordId)
 const EXTRA_ID = WORD_SENTENCES.find((sentence) => sentence.level === SENTENCE.level && sentence.targets.every((target) => !TARGET_IDS.includes(target.wordId))).targets[0].wordId
 const SOURCE = { type: 'deck', ids: [...TARGET_IDS, EXTRA_ID], preserveOrder: true }
@@ -374,4 +377,42 @@ test('意味：文中の意味が同じタイルが2枚ある文章では、ど�
   await page.waitForSelector('[data-sentence-result]')
   assert.ok((await page.locator('[data-sentence-result]').innerText()).includes(`${WORD_SENTENCE_WORDS} / ${WORD_SENTENCE_WORDS} 語 正解`))
   await page.locator('[data-sentence-continue]').click()
+})
+
+// 準2級〜1級の文章は100〜140語ある（requests/2026-12-22-recall-passages-all.json）。意味・スペルのテストでは、答えている間だけ
+// 文章を高さを決めた枠に入れる。代表（英文がいちばん長い1本）で、答える先の語がいつも枠の中に見え、タイルが画面に入り、最後まで答えられること。
+test('意味・スペル：長い文章でも、答える先の語が枠の中に見え、横にはみ出さず、最後まで答えられる', async () => {
+  const long = WORD_SENTENCES.filter(isRecallPassage).reduce((a, b) => (b.en.length > a.en.length ? b : a))
+  const ids = long.targets.map((target) => target.wordId)
+  const extra = WORD_SENTENCES.find((sentence) => sentence.level === long.level && sentence.targets.every((target) => !ids.includes(target.wordId))).targets[0].wordId
+  const source = { type: 'deck', ids: [...ids, extra], preserveOrder: true }
+  for (const mode of ['meaning', 'spelling']) {
+    const spelling = mode === 'spelling'
+    const ready = spelling ? '[data-spelling-tile]' : 'text=この単語の意味は？'
+    await store(() => window.__sentenceTest.store.setState({ srs: {}, spellingSrs: {} }))
+    await open('vocabQuiz', { source, title: '確認', size: source.ids.length, ...(spelling ? { quizType: 'spelling' } : {}) }, ready)
+    for (let count = 0; count < WORD_SENTENCE_INTERVAL; count += 1) {
+      await page.waitForSelector(ready)
+      await page.getByRole('button', { name: /わからない/ }).first().click()
+      await page.locator('[data-question-next]').first().click()
+      await page.waitForTimeout(120)
+    }
+    await page.waitForSelector(`[data-word-sentence="${mode}"][data-word-sentence-id="${long.id}"]`)
+    for (let index = 0; index < ids.length; index += 1) {
+      const seen = await page.evaluate(() => {
+        const frame = document.querySelector('[data-word-sentence-text]')
+        const box = frame.getBoundingClientRect()
+        const spot = frame.querySelector('[aria-current="true"]').getBoundingClientRect()
+        return { index: frame.querySelector('[aria-current="true"]').dataset.sentenceTarget, inside: spot.top >= box.top - 1 && spot.bottom <= box.bottom + 1, share: box.height / window.innerHeight }
+      })
+      assert.equal(seen.index, String(index), `${mode}：${index + 1}語目が答える先にならない`)
+      assert.ok(seen.inside, `${mode}：答える先の${index + 1}語目が枠の外にある`)
+      assert.ok(seen.share <= 0.32, `${mode}：文章の枠が高すぎる（画面の${Math.round(seen.share * 100)}%）`)
+      if (index === 0) await assertNoOverflow(`${mode}の長い文章`)
+      await page.locator(`[data-sentence-tile="${index}"]`).click()
+    }
+    await page.waitForSelector('[data-sentence-result]')
+    assert.ok((await page.locator('[data-sentence-result]').innerText()).includes(`${WORD_SENTENCE_WORDS} / ${WORD_SENTENCE_WORDS} 語 正解`))
+    await page.locator('[data-sentence-continue]').click()
+  }
 })

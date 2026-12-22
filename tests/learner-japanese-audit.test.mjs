@@ -251,7 +251,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 「本文で使うと」のデータ（src/data/reading-rule-applications.js）を消して -1（requests/2026-12-20-reading-method-with-marks.json）。
   // 2026-12-22、最初の一覧を待たせないよう教材の登録表を分けた3ファイル（src/lib/learningContentCore.js・learningContentSubjects.js・
   // learningContentBuilders.js）、裏の先読み（catalogWarmup.js）、音の準備（useMarkSoundReady.js）で +5（requests/2026-12-22-catalog-response-regression.json）。
-  assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1 + 5)
+  assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1 + 5
+    // 2026-12-22、準2級〜1級の10語の文章を、前後を手がかりに思い出す文章718本に置き換え（手がかりの説明7,180件）、
+    // 思い出す画面（src/components/RecallPassage.jsx）を足した分（requests/2026-12-22-recall-passages-all.json）。
+    + 1)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -451,7 +454,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-20、英語のルールのカードの「本文で使うと」の欄（見出し・読み取れたこと）と現代文のルールの画面の「このルールを使う問題」を消し、
     // 英語のルールの「図で確認」と解説の「言い換えを追う」（札の 設問・正解・第N文）を足して、差し引き 2 減った
     // （requests/2026-12-20-reading-method-with-marks.json）。
-    - 2)
+    - 2
+    // 2026-12-22、準2級〜1級の10語の文章を、前後を手がかりに思い出す文章718本に置き換え（手がかりの説明7,180件）、
+    // 思い出す画面（src/components/RecallPassage.jsx）を足した分（requests/2026-12-22-recall-passages-all.json）。
+    + 13)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -563,7 +569,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 見出し・説明・「次へ（N回目）」などで 12 増えた（requests/2026-12-20-card-confirm-drill-flow-setting.json）。
     + 12
     // 2026-12-20、読解方法に図形を織り交ぜる改訂（英語のルールの「図で確認」と解説の「言い換えを追う」を足し、「本文で使うと」の欄とデータ・現代文の「このルールを使う問題」を消した差し引き）で 4 減った（requests/2026-12-20-reading-method-with-marks.json）。
-    - 4)
+    - 4
+    // 2026-12-22、準2級〜1級の10語の文章を、前後を手がかりに思い出す文章718本に置き換え（手がかりの説明7,180件）、
+    // 思い出す画面（src/components/RecallPassage.jsx）を足した分（requests/2026-12-22-recall-passages-all.json）。
+    + 11)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -735,7 +744,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-19、同じ依頼（英和辞書の抜け）の d〜h のデータ words144.js・words145.js・words146.js で +3。
     + 3 + 4
     // 2026-12-20、読解方法に図形を織り交ぜる改訂（英語のルールの「図で確認」と解説の「言い換えを追う」を足し、「本文で使うと」の欄とデータ・現代文の「このルールを使う問題」を消した差し引き）で 1 増えた（requests/2026-12-20-reading-method-with-marks.json）。
-    + 1 + 5)
+    + 1 + 5
+    // 2026-12-22、準2級〜1級の10語の文章を、前後を手がかりに思い出す文章718本に置き換え（手がかりの説明7,180件）、
+    // 思い出す画面（src/components/RecallPassage.jsx）を足した分（requests/2026-12-22-recall-passages-all.json）。
+    + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -1024,7 +1036,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-20、漢字語の切れ端を作らない言い方に直した分（両方を言う・いくつもの画面 など）で 805 増えた（requests/2026-12-20-reading-method-with-marks.json）。
     + 805
     // 2026-12-20、現代文の文化論のルールを日本と日本以外の構図に書き直し、言い換えの図解の重なった行（595行）を消したので 2097 減った（requests/2026-12-20-gendai-culture-rule-japan-vs-others.json）。
-    - 2097)
+    - 2097
+    // 2026-12-22、準2級〜1級の10語の文章を、前後を手がかりに思い出す文章718本に置き換え（手がかりの説明7,180件）、
+    // 思い出す画面（src/components/RecallPassage.jsx）を足した分（requests/2026-12-22-recall-passages-all.json）。
+    + 7193)
   assert.equal(result.issues.length, 0)
 })
 

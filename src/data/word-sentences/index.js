@@ -1,4 +1,4 @@
-// 5語を含む短い英文の級ごとの束（src/lib/wordSentences.js が読む）。
+// 10語を含む文章の級ごとの束（src/lib/wordSentences.js が読む）。
 import level5 from './level-5.js'
 import level4 from './level-4.js'
 import level3 from './level-3.js'

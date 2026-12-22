@@ -13,6 +13,8 @@ const STEPS = [
   () => import('../data/phrases.js'),
   () => import('../screens/VocabDecks.jsx'),
   () => import('../components/NormalLearningRecordList.jsx'),
+  // 英単語の暗記・テストに差し込む文章（gzip で約0.8MB。2026-12-22 に準2級〜1級を長い文章にした）。
+  () => import('./wordSentences.js'),
   () => import('./learningContentSubjects.js'),
 ]
 

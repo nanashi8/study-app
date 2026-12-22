@@ -46,9 +46,9 @@
   }
  ],
  "counts": {
-  "record": 134,
+  "record": 135,
   "data-count": 384,
-  "session-position": 208,
+  "session-position": 206,
   "result": 153,
   "selection": 44,
   "list-count": 52,
@@ -59,7 +59,7 @@
   {
    "id": "8c948aa6a86a",
    "file": "src/components/CardStudyControls.jsx",
-   "line": 70,
+   "line": 72,
    "kind": "session-position",
    "verdict": "ok",
    "text": "aria-label={`学習カード。残り${remaining}枚の${place}枚目。右にスワイプで前、左にスワイプで次へ移動`}"
@@ -67,7 +67,7 @@
   {
    "id": "d511769db0ac",
    "file": "src/components/CardStudyControls.jsx",
-   "line": 188,
+   "line": 195,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<section aria-label={`「${label}」と答えた${items.length}${unit}`} data-study-answer-group={id}>"
@@ -75,7 +75,7 @@
   {
    "id": "53f7c530b7bb",
    "file": "src/components/CardStudyControls.jsx",
-   "line": 192,
+   "line": 199,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{items.length}{unit}"
@@ -83,7 +83,7 @@
   {
    "id": "c9c4609c6189",
    "file": "src/components/CardStudyControls.jsx",
-   "line": 252,
+   "line": 259,
    "kind": "data-count",
    "verdict": "ok",
    "text": "今回の{total}{unit}を、最後に選んだ答えで分けています。"
@@ -507,7 +507,7 @@
   {
    "id": "c5efb3c893b9",
    "file": "src/components/GendaiRuleCard.jsx",
-   "line": 28,
+   "line": 30,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -1069,7 +1069,7 @@
   {
    "id": "d785149dda72",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 482,
+   "line": 483,
    "kind": "record",
    "verdict": "ok",
    "text": "if (answered.length) setSwipeMessage(`暗記で答えた${answered.length.toLocaleString('ja-JP')}${content.unit}を学習の一覧から隠しました。`)"
@@ -1077,7 +1077,7 @@
   {
    "id": "ea8a6d16111a",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 542,
+   "line": 544,
    "kind": "data-count",
    "verdict": "ok",
    "text": "const countLabel = `${content.items.length.toLocaleString('ja-JP')}${content.unit}`"
@@ -1085,7 +1085,7 @@
   {
    "id": "1f0d22855d2d",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 554,
+   "line": 556,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={`${content.label}・全${countLabel}`}"
@@ -1093,7 +1093,7 @@
   {
    "id": "d9f962bca886",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 615,
+   "line": 617,
    "kind": "list-count",
    "verdict": "ok",
    "text": "aria-label={`${option.label}。済み${count.toLocaleString('ja-JP')}${content.unit}、全${filteredRows.length.toLocaleString('ja-JP')}${content.unit}`}"
@@ -1101,7 +1101,7 @@
   {
    "id": "15de48db4542",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 640,
+   "line": 642,
    "kind": "record",
    "verdict": "ok",
    "text": "{viewMeta.label}<span className=\"ml-0.5 tabular-nums\">{viewCounts[viewId].toLocaleString('ja-JP')}</span>"
@@ -1109,7 +1109,7 @@
   {
    "id": "f1165ff8430b",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 648,
+   "line": 650,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`教材を選ぶ（${LEARNING_CONTENTS.length}教材・全${total.toLocaleString('ja-JP')}項目）`}"
@@ -1117,7 +1117,7 @@
   {
    "id": "a1b728c24ff2",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 659,
+   "line": 661,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{item.label}（{item.items.length.toLocaleString('ja-JP')}{item.unit}）"
@@ -1125,7 +1125,7 @@
   {
    "id": "5a0e8557f475",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 712,
+   "line": 714,
    "kind": "data-count",
    "verdict": "ok",
    "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数",
@@ -1134,7 +1134,7 @@
   {
    "id": "c6810324abf6",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 733,
+   "line": 735,
    "kind": "data-count",
    "verdict": "ok",
    "text": "復習どき {dueRows.length.toLocaleString('ja-JP')}{content.unit}を選ぶ"
@@ -1142,7 +1142,7 @@
   {
    "id": "e887cc42cce6",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 741,
+   "line": 743,
    "kind": "list-count",
    "verdict": "ok",
    "text": "表示中の{visibleRows.length.toLocaleString('ja-JP')}{content.unit}を選ぶ"
@@ -1150,7 +1150,7 @@
   {
    "id": "e7672b6741b9",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 764,
+   "line": 766,
    "kind": "list-count",
    "verdict": "ok",
    "text": "? `${swipeMeta.label}${viewRows.length.toLocaleString('ja-JP')}${content.unit}から${filteredRows.length.toLocaleString('ja-JP')}${content.unit}が一致・${visibleRows.length.toLocaleString('ja-JP')}${content.unit}を表示`"
@@ -1158,7 +1158,7 @@
   {
    "id": "23fa5cd53145",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 765,
+   "line": 767,
    "kind": "list-count",
    "verdict": "ok",
    "text": ": `全${countLabel}・${swipeMeta.label}${viewRows.length.toLocaleString('ja-JP')}${content.unit}のうち${visibleRows.length.toLocaleString('ja-JP')}${content.unit}を表示`}"
@@ -1166,7 +1166,7 @@
   {
    "id": "8eb0247955fe",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 849,
+   "line": 851,
    "kind": "list-count",
    "verdict": "ok",
    "text": "さらに{Math.min(CATALOG_PAGE_SIZE, remainingRows.length - visible).toLocaleString('ja-JP')}{content.unit}を表示"
@@ -1174,7 +1174,7 @@
   {
    "id": "6c1ff26463df",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 858,
+   "line": 860,
    "kind": "selection",
    "verdict": "ok",
    "text": "選択中 {selectedRows.length.toLocaleString('ja-JP')}{content.unit}"
@@ -1182,7 +1182,7 @@
   {
    "id": "0bc7539e6f44",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 869,
+   "line": 871,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `選んだ${selectedRows.length.toLocaleString('ja-JP')}${content.unit}を${action.verb}`"
@@ -1190,7 +1190,7 @@
   {
    "id": "6b7b729723a5",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 877,
+   "line": 879,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `選択中の${selectedRows.length.toLocaleString('ja-JP')}${content.unit}をすべて解除`"
@@ -1198,7 +1198,7 @@
   {
    "id": "376def446f03",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 882,
+   "line": 884,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `${selectedRows.length.toLocaleString('ja-JP')}${content.unit} 解除`"
@@ -1760,7 +1760,7 @@
   {
    "id": "15c1d4d0fdd4",
    "file": "src/components/NormalLearningRecordList.jsx",
-   "line": 48,
+   "line": 49,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "return `${activity}:${pageSize}:${itemKey.length}:${hash}`"
@@ -1768,7 +1768,7 @@
   {
    "id": "7d1f7e36cedb",
    "file": "src/components/NormalLearningRecordList.jsx",
-   "line": 177,
+   "line": 178,
    "kind": "record",
    "verdict": "ok",
    "text": "if (answered.length) setMessage(`暗記で答えた${answered.length.toLocaleString('ja-JP')}${itemUnit}を学習の一覧から隠しました。`)"
@@ -1776,7 +1776,7 @@
   {
    "id": "93db4b779a0b",
    "file": "src/components/NormalLearningRecordList.jsx",
-   "line": 260,
+   "line": 262,
    "kind": "data-count",
    "verdict": "ok",
    "text": "aria-label={`${option.label}。済み${count.toLocaleString('ja-JP')}${itemUnit}、全${rows.length.toLocaleString('ja-JP')}${itemUnit}`}"
@@ -1784,7 +1784,7 @@
   {
    "id": "0367c4ec8e57",
    "file": "src/components/NormalLearningRecordList.jsx",
-   "line": 375,
+   "line": 377,
    "kind": "result",
    "verdict": "ok",
    "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数",
@@ -1793,7 +1793,7 @@
   {
    "id": "1b2bfc5f86c8",
    "file": "src/components/NormalLearningRecordList.jsx",
-   "line": 397,
+   "line": 399,
    "kind": "list-count",
    "verdict": "ok",
    "text": "さらに{Math.min(pageSize, remainingRows.length - visible).toLocaleString('ja-JP')}{itemUnit}を表示"
@@ -1833,7 +1833,7 @@
   {
    "id": "4c435b95abf4",
    "file": "src/components/ReadingComprehensionCheck.jsx",
-   "line": 120,
+   "line": 122,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{meta.label} {practiceQuestions.filter((question) => question.questionType === type).length}問"
@@ -1841,7 +1841,7 @@
   {
    "id": "23d850d42aa2",
    "file": "src/components/ReadingComprehensionCheck.jsx",
-   "line": 261,
+   "line": 264,
    "kind": "result",
    "verdict": "ok",
    "text": "{correct}/{questions.length}問 正解"
@@ -1849,7 +1849,7 @@
   {
    "id": "0741446b2f6b",
    "file": "src/components/ReadingComprehensionCheck.jsx",
-   "line": 272,
+   "line": 275,
    "kind": "result",
    "verdict": "ok",
    "text": "{`選ぶと、その問題をすぐ答え合わせします（${Object.keys(answers).length}/${questions.length}問）`}"
@@ -1897,7 +1897,7 @@
   {
    "id": "5c383ce9dbc4",
    "file": "src/components/ReadingRuleCard.jsx",
-   "line": 168,
+   "line": 169,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black text-brand-500\">{index + 1}</span>"
@@ -1905,7 +1905,7 @@
   {
    "id": "c75ed625428c",
    "file": "src/components/ReadingRuleCard.jsx",
-   "line": 206,
+   "line": 207,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -1917,6 +1917,14 @@
    "kind": "not-shown",
    "verdict": "ok",
    "text": "<div className=\"grid gap-0.5\" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} role=\"tablist\" aria-label=\"長文の段を選ぶ\">"
+  },
+  {
+   "id": "1029e23d34ce",
+   "file": "src/components/RecallPassage.jsx",
+   "line": 68,
+   "kind": "record",
+   "verdict": "ok",
+   "text": "{!done && <p className=\"text-xs font-bold text-ink/50\">{`残り ${targets.length - Object.keys(marks).length} 語`}</p>}"
   },
   {
    "id": "8ce6a64180ae",
@@ -1937,7 +1945,7 @@
   {
    "id": "72dddfd84b97",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 138,
+   "line": 140,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{state.count ? `${state.index + 1}/${state.count}` : '—'}"
@@ -1945,7 +1953,7 @@
   {
    "id": "f5b406439162",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 146,
+   "line": 148,
    "kind": "result",
    "verdict": "ok",
    "text": "value={state.rate}"
@@ -1953,7 +1961,7 @@
   {
    "id": "52603b874d8c",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 152,
+   "line": 154,
    "kind": "result",
    "verdict": "ok",
    "text": "<option key={rate} value={rate}>{rate.toFixed(1)}倍</option>"
@@ -1961,7 +1969,7 @@
   {
    "id": "db2f2f825fe1",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 248,
+   "line": 251,
    "kind": "result",
    "verdict": "ok",
    "text": "desc={rate.mixed ? '次の再生から反映します。' : `現在 ${rate.value.toFixed(1)}倍。次の再生から反映します。`}"
@@ -1969,7 +1977,7 @@
   {
    "id": "fce91a1ed3c7",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 257,
+   "line": 260,
    "kind": "result",
    "verdict": "ok",
    "text": "value={rate.value}"
@@ -1977,7 +1985,7 @@
   {
    "id": "de5edf8f9013",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 433,
+   "line": 436,
    "kind": "data-count",
    "verdict": "ok",
    "text": "const current = sessionSize.value === SESSION_SIZE_ALL ? '全部' : `${sessionSize.value ?? 10}問`"
@@ -1985,7 +1993,7 @@
   {
    "id": "69160bccf674",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 438,
+   "line": 441,
    "kind": "data-count",
    "verdict": "ok",
    "text": "desc={`${sessionSize.mixed ? '' : `現在 ${current}・`}学習中は「1/10」の表示をタップしても変更できます`}"
@@ -1993,7 +2001,7 @@
   {
    "id": "da671cd4bb12",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 1006,
+   "line": 1078,
    "kind": "selection",
    "verdict": "ok",
    "text": "{selected.size}/{PROGRESS_RESET_GROUPS.length}"
@@ -2001,7 +2009,7 @@
   {
    "id": "b43f74831294",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 1054,
+   "line": 1126,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `選択した${selected.size}項目をリセット`"
@@ -3337,7 +3345,7 @@
   {
    "id": "e3eb62b0598a",
    "file": "src/components/WordSentenceQuestion.jsx",
-   "line": 188,
+   "line": 204,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{placed ? target.gloss : index + 1}"
@@ -3345,7 +3353,7 @@
   {
    "id": "37d91711a6c3",
    "file": "src/components/WordSentenceQuestion.jsx",
-   "line": 203,
+   "line": 219,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{placed ? target.form : index + 1}"
@@ -3353,7 +3361,7 @@
   {
    "id": "412a31095be2",
    "file": "src/components/WordSentenceQuestion.jsx",
-   "line": 286,
+   "line": 308,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`${targets.filter((_, index) => results[index] === 'correct').length} / ${targets.length} 語 正解`}"
@@ -3361,7 +3369,7 @@
   {
    "id": "0c7154e20163",
    "file": "src/components/WordSentenceQuestion.jsx",
-   "line": 309,
+   "line": 331,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`あと${unmarkedCount}語に覚えた／まだを付けると、次へ進めます。`}"
@@ -3369,7 +3377,7 @@
   {
    "id": "736c482bc8d5",
    "file": "src/components/WordSentenceQuestion.jsx",
-   "line": 312,
+   "line": 334,
    "kind": "list-count",
    "verdict": "ok",
    "text": "{unmarkedCount === targets.length ? `${targets.length}語にまとめて付ける` : `残りの${unmarkedCount}語にまとめて付ける`}"
@@ -4977,7 +4985,7 @@
   {
    "id": "5d6f48806299",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 274,
+   "line": 276,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"text-[11px] font-extrabold text-ink/50\">{`本文から抜き出して書く（${lesson.length}字）`}</span>"
@@ -4985,7 +4993,7 @@
   {
    "id": "731bb9b9f613",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 285,
+   "line": 287,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"mt-1 block text-right text-[11px] font-bold text-ink/40\" data-gendai-extract-count>{`${[...typed.replace(/[\\s\\u3000]/gu, '')].length}字`}</span>"
@@ -4993,7 +5001,7 @@
   {
    "id": "ac866f29162c",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 346,
+   "line": 348,
    "kind": "data-count",
    "verdict": "ok",
    "text": "heading: `${GENDAI_CHOICE_LABELS[position]}　${text}`,"
@@ -5001,7 +5009,7 @@
   {
    "id": "09037731af83",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 356,
+   "line": 358,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<legend className=\"sr-only\">{`問${index + 1}`}</legend>"
@@ -5009,7 +5017,7 @@
   {
    "id": "c21d86da4d4e",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 358,
+   "line": 360,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"text-xs font-black text-ink/45\">問{index + 1}</span>"
@@ -5017,7 +5025,7 @@
   {
    "id": "8c711a939c20",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 389,
+   "line": 391,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"shrink-0 font-black\">{GENDAI_CHOICE_LABELS[position]}</span>"
@@ -5025,7 +5033,7 @@
   {
    "id": "005197014cfa",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 428,
+   "line": 431,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{!extract && <ChoiceExplanations title={`選択肢の説明（${rows.length}つすべて）`} name=\"gendai\" rows={rows} />}"
@@ -5033,7 +5041,7 @@
   {
    "id": "4cb3bcfaf729",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 724,
+   "line": 727,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"rounded-2xl bg-sky-50 p-3 text-center\" data-gendai-score={`${correctCount}/${lessons.length}`}>"
@@ -5041,7 +5049,7 @@
   {
    "id": "40840d8397f8",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 725,
+   "line": 728,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"font-display text-lg font-extrabold text-sky-800\">{correctCount}/{lessons.length}問 正解</p>"
@@ -5049,7 +5057,7 @@
   {
    "id": "b91c99a9d21b",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 745,
+   "line": 748,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<Button full size=\"lg\" onClick={goToNextQuestion} data-gendai-progress={`${answeredCount}/${lessons.length}`}>"
@@ -5057,7 +5065,7 @@
   {
    "id": "e2ae906e320a",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 746,
+   "line": 749,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{`まだ答えていない問題へ（${answeredCount}/${lessons.length}問）`}"
@@ -5065,7 +5073,7 @@
   {
    "id": "db4c25cc8851",
    "file": "src/screens/GendaiRules.jsx",
-   "line": 26,
+   "line": 24,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<ScreenHeader title=\"現代文の読み方のルール\" subtitle={`${course.label}・${GENDAI_RULE_PHASES.length}つの段階・${courseRules.length}のルール`} color={GENDAI_COLOR} />"
@@ -5073,7 +5081,7 @@
   {
    "id": "2029a1af7091",
    "file": "src/screens/GendaiRules.jsx",
-   "line": 31,
+   "line": 29,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<ol className=\"overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-slate-200\" aria-label={`読み方の${GENDAI_RULE_PHASES.length}つの段階`}>"
@@ -5081,7 +5089,7 @@
   {
    "id": "9f0334cf92c1",
    "file": "src/screens/GendaiRules.jsx",
-   "line": 69,
+   "line": 67,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{item.label} {item.count}"
@@ -7892,7 +7900,7 @@
   {
    "id": "ef92c6c45e04",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 224,
+   "line": 249,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -7900,7 +7908,7 @@
   {
    "id": "4f264d654dbd",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 229,
+   "line": 254,
    "kind": "session-position",
    "verdict": "ok",
    "text": "progress={ringProgress(deck.length, recordedAnswers)}"
@@ -7908,7 +7916,7 @@
   {
    "id": "299ba95b8942",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 230,
+   "line": 255,
    "kind": "session-position",
    "verdict": "ok",
    "text": "statusLabel={`残り${ringRemaining(deck.length, recordedAnswers)}枚の${ringPosition(i, deck.length, recordedAnswers)}枚目`}"
@@ -7916,7 +7924,7 @@
   {
    "id": "ef92c6c45e04-1",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 236,
+   "line": 261,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -7924,7 +7932,7 @@
   {
    "id": "73360e208aae",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 238,
+   "line": 263,
    "kind": "session-position",
    "verdict": "ok",
    "text": "position={ringPosition(i, deck.length, recordedAnswers)}"
@@ -7932,7 +7940,7 @@
   {
    "id": "ef92c6c45e04-2",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 276,
+   "line": 301,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -9062,7 +9070,7 @@
   {
    "id": "a785dc726562",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 261,
+   "line": 262,
    "kind": "record",
    "verdict": "ok",
    "text": "if (answered.length) setSwipeMessage(`暗記で答えた${answered.length.toLocaleString('ja-JP')}語を学習の一覧から隠しました。`)"
@@ -9070,7 +9078,7 @@
   {
    "id": "ef89b2f61902",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 367,
+   "line": 369,
    "kind": "list-count",
    "verdict": "ok",
    "text": "aria-label={`${option.label}。済み${count.toLocaleString('ja-JP')}語、全${filteredRows.length.toLocaleString('ja-JP')}語`}"
@@ -9078,7 +9086,7 @@
   {
    "id": "2766445d1bb8",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 398,
+   "line": 400,
    "kind": "data-count",
    "verdict": "ok",
    "text": "? `すべての分野（${option.count.toLocaleString('ja-JP')}語）`"
@@ -9086,7 +9094,7 @@
   {
    "id": "49af832d7ba5",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 399,
+   "line": 401,
    "kind": "data-count",
    "verdict": "ok",
    "text": ": `${option.emoji} ${option.label}（${option.count.toLocaleString('ja-JP')}語）`}"
@@ -9094,7 +9102,7 @@
   {
    "id": "6d646e7bbe0f",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 462,
+   "line": 464,
    "kind": "result",
    "verdict": "ok",
    "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数",
@@ -9103,7 +9111,7 @@
   {
    "id": "9ac75252e537",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 529,
+   "line": 531,
    "kind": "list-count",
    "verdict": "ok",
    "text": "さらに{Math.min(CATALOG_PAGE_SIZE, remainingRows.length - visible).toLocaleString('ja-JP')}語を表示"
@@ -9111,7 +9119,7 @@
   {
    "id": "c55f6379bf23",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 543,
+   "line": 545,
    "kind": "record",
    "verdict": "ok",
    "text": "? `復習が必要 ${progress.due}語`"
@@ -9119,7 +9127,7 @@
   {
    "id": "d595844523a9",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 545,
+   "line": 547,
    "kind": "record",
    "verdict": "ok",
    "text": "? `次に学ぶ ${progress.ready}語・1回10語`"
@@ -9127,7 +9135,7 @@
   {
    "id": "bf19fb1df529",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 553,
+   "line": 555,
    "kind": "data-count",
    "verdict": "ok",
    "text": "chip={<Chip color={level.color}>{field.size.toLocaleString('ja-JP')}語</Chip>}"
@@ -9135,7 +9143,7 @@
   {
    "id": "31da4e5a30ba",
    "file": "src/screens/VocabDecks.jsx",
-   "line": 696,
+   "line": 698,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={toc ? `全${toc.size.toLocaleString('ja-JP')}語を10分野から学習` : undefined}"
@@ -9351,7 +9359,7 @@
   {
    "id": "6322a1ac83c4",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 54,
+   "line": 60,
    "kind": "record",
    "verdict": "ok",
    "text": "`vocab-study|${JSON.stringify(params.source ?? { type: 'due' })}|${params.title ?? ''}|${params.size ?? ''}`"
@@ -9359,7 +9367,7 @@
   {
    "id": "375bbc416e7e",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 369,
+   "line": 396,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -9367,7 +9375,7 @@
   {
    "id": "cfcc9abce020",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 374,
+   "line": 401,
    "kind": "session-position",
    "verdict": "ok",
    "text": "progress={ringProgress(deck.length, recordedAnswers)}"
@@ -9375,7 +9383,7 @@
   {
    "id": "a97e0af1b4c5",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 375,
+   "line": 402,
    "kind": "session-position",
    "verdict": "ok",
    "text": "statusLabel={`残り${ringRemaining(deck.length, recordedAnswers)}枚の${ringPosition(i, deck.length, recordedAnswers)}枚目`}"
@@ -9383,7 +9391,7 @@
   {
    "id": "375bbc416e7e-1",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 381,
+   "line": 408,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -9391,7 +9399,7 @@
   {
    "id": "97b0a5d0dcf5",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 383,
+   "line": 410,
    "kind": "session-position",
    "verdict": "ok",
    "text": "position={ringPosition(i, deck.length, recordedAnswers)}"
@@ -9399,7 +9407,7 @@
   {
    "id": "375bbc416e7e-2",
    "file": "src/screens/VocabStudy.jsx",
-   "line": 434,
+   "line": 461,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
