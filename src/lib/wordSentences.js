@@ -1,7 +1,8 @@
 // 英単語の暗記・意味・スペルに何問かに1問差し込む「10語を含む文章」（2026-12-14 の5語の英文を、
 // 2026-12-15 の依頼 requests/2026-12-15-ten-word-passages.json で10語の文章に置き換えた）。
-// 2026-12-22 の依頼 requests/2026-12-22-recall-passages-all.json で、準2級〜1級は10語の意味を前後から推測できる
-// 100〜140語の文章に置き換えた。5〜3級は1〜3文・45語以内のまま。
+// 2026-12-22 の依頼で、全級の文章を10語の意味を前後から推測できる文章に置き換えた（準2級〜1級は100〜140語
+// requests/2026-12-22-recall-passages-all.json、5〜3級は50〜130語 requests/2026-12-22-passage-word-tap.json）。
+// 下線のない語の文の中での意味は src/lib/wordSentenceGlosses.js。
 // 文章は src/data/word-sentences/ に級ごとに手で書いた。1つの文章に同じ級の見出し語が10入り、
 // 10語にはその文章の中での意味（文中の意味）を添える。題材は入試の長文に出そうなもの（5〜3級は高校入試、
 // 準2級〜1級は大学入試）。全見出し語がどれかの文章の10語に入る（scripts/check-word-sentences.mjs が確かめる）。
@@ -59,10 +60,6 @@ export function sentenceParts(sentence) {
   if (rest) parts.push({ text: rest })
   return parts
 }
-
-// 100〜140語の文章を置く級（5〜3級は45語以内）。意味・スペルのテストは、この級の文章だけ高さを決めた枠に入れる。
-export const LONG_PASSAGE_LEVELS = Object.freeze(['pre2', '2', 'pre1', '1'])
-export const isLongPassage = (sentence) => LONG_PASSAGE_LEVELS.includes(sentence.level)
 
 // 語の切れ目で一致する位置（ice cream のような空白入りの語も）。
 function findWord(text, form) {

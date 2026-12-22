@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { isLongPassage, sentenceParts } from '../lib/wordSentences.js'
+import { sentenceParts } from '../lib/wordSentences.js'
 import { getWord } from '../data/vocab.js'
 import { Button, cx } from './ui.jsx'
 import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
+import { TapWords } from './TapWords.jsx'
+import { tokenize } from '../lib/text.js'
 import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
 
 // 英単語の暗記・意味・スペルに10問ごとに差し込む「10語を含む文章」の問題（2026-12-14 の5語の英文を、
-// 2026-12-15 の依頼で10語・1〜3文の文章にした）。
+// 2026-12-15 の依頼で10語の文章に、2026-12-22 の依頼で全級を前後から意味を推測できる文章にした）。
 //   study    … 10語（文章の語でも下の一覧の語でも）を押すと、文章の語の下と一覧の行に文章の中での意味が出る。10語とも開くと和訳。語ごとに覚えた／まだ。
+//                下線のない語も、長文の②語句の段と同じ部品で、押すと語の下に文の中での意味が出る（もう一度押すと閉じる）。
+//                一覧と記録は下線の10語だけ（requests/2026-12-22-passage-word-tap.json）。
 //   meaning  … 10語の下の空所に、10枚の意味のタイル（その文章の10語の文中の意味）を入れる。
 //   spelling … 空所10の文章と和訳を見て、10枚の英単語のタイル（文章の形のまま）を空所に入れる。
 // 同じ文中の意味・同じつづりのタイルが2枚あるときは、どちらを入れても正解にする（見た目で区別できないため）。
@@ -43,6 +47,40 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
   const [shake, setShake] = useState(null)
   const [done, setDone] = useState(false)
 
+  // 下線のない語の意味の表は大きいので、暗記の画面が開いてから読む。押した語は表が届いたときに意味が出る。
+  const [glosses, setGlosses] = useState(null)
+  const [openedWords, setOpenedWords] = useState([])
+  useEffect(() => {
+    if (mode !== 'study') return undefined
+    let alive = true
+    import('../lib/wordSentenceGlosses.js').then((module) => { if (alive) setGlosses(() => module.wordSentenceGloss) }, () => {})
+    return () => { alive = false }
+  }, [mode])
+  // 部分ごとの、下線のない語の始まりの番号（意味の表の語番号と同じ数え方）。
+  const wordStarts = useMemo(() => {
+    let count = 0
+    return parts.map((part) => {
+      const start = count
+      if (part.text !== undefined) count += tokenize(part.text).filter((token) => token.word).length
+      return start
+    })
+  }, [parts])
+  const openedGlosses = useMemo(() => {
+    if (!glosses) return []
+    const entries = new Map()
+    for (const index of openedWords) {
+      const entry = glosses(sentence, index)
+      if (entry) entries.set(entry.indices[0], entry)
+    }
+    return [...entries.values()]
+  }, [glosses, openedWords, sentence])
+  const toggleWord = (index) => setOpenedWords((before) => {
+    const group = glosses?.(sentence, index)?.indices ?? [index]
+    return before.some((item) => group.includes(item))
+      ? before.filter((item) => !group.includes(item))
+      : [...before, index]
+  })
+
   const targets = sentence.targets
   const open = (index) => filled[index] === undefined
   // 答える先：押した語（まだ空いていれば）、なければ左から最初の空き。
@@ -50,9 +88,9 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
     ? selected
     : targets.findIndex((_, index) => open(index))
 
-  // 準2級〜1級の文章は100〜140語あるので、答えている間は文章と和訳を高さを決めた枠に入れ、答える先の語が見える位置へ動かす
+  // 文章は50〜140語あるので、答えている間は文章と和訳を高さを決めた枠に入れ、答える先の語が見える位置へ動かす
   // （タイルと文章がいっしょに見えるように。2026-12-22）。
-  const long = isLongPassage(sentence) && mode !== 'study' && !done
+  const long = mode !== 'study' && !done
   const box = useRef(null)
   useEffect(() => {
     const frame = box.current
@@ -146,7 +184,7 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
   }
 
   const lead = mode === 'study'
-    ? '色の付いた10語を押すと、この文章の中での意味が出ます。'
+    ? '語を押すと、この文章の中での意味が出ます。覚えたかを付けるのは、下の一覧の10語です。'
     : mode === 'meaning'
       ? '10語の下の空所に、この文章の中での意味を入れます。先に語を押すと、その語から答えられます。'
       : '和訳を見て、空所に入る英単語を選びます。先に空所を押すと、その空所から答えられます。'
@@ -158,7 +196,18 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
 
       <div ref={box} tabIndex={long ? 0 : undefined} className={cx('mt-3 rounded-2xl bg-white px-4 py-3 text-lg font-bold leading-[2.6] text-ink shadow-card', long && 'relative max-h-[30vh] overflow-y-auto')} data-word-sentence-text>
         {parts.map((part, partIndex) => {
-          if (part.target === undefined) return <span key={partIndex}>{part.text}</span>
+          if (part.target === undefined) {
+            if (mode !== 'study') return <span key={partIndex}>{part.text}</span>
+            return (
+              <TapWords
+                key={partIndex}
+                text={part.text}
+                wordStart={wordStarts[partIndex]}
+                onWord={(_, index) => toggleWord(index)}
+                glossFor={openedGlosses}
+              />
+            )
+          }
           const index = part.target
           const target = targets[index]
           const result = results[index]
@@ -168,7 +217,7 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
                 key={partIndex}
                 type="button"
                 onClick={() => toggleOpened(index)}
-                className="mx-0.5 inline-flex flex-col items-center align-top leading-tight"
+                className="mx-0.5 inline-flex flex-col items-center align-baseline leading-tight"
                 aria-expanded={Boolean(opened[index])}
                 data-sentence-target={index}
               >

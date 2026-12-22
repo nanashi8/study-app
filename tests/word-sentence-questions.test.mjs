@@ -1,6 +1,6 @@
 // 英単語の暗記・意味・スペルに10問ごとに差し込む「10語を含む文章」（依頼 requests/2026-12-14-five-word-sentences.json を
-// requests/2026-12-15-ten-word-passages.json で10語・1〜3文・45語以内・入試の題材の文章に、
-// 準2級〜1級は requests/2026-12-22-recall-passages-all.json で100〜140語の、前後から意味を推測できる文章に置き換えた）。
+// requests/2026-12-15-ten-word-passages.json で10語・入試の題材の文章に、2026-12-22 の依頼で全級を前後から意味を推測できる文章に置き換えた
+// （準2級〜1級は requests/2026-12-22-recall-passages-all.json、5〜3級は requests/2026-12-22-passage-word-tap.json）。
 // 文章のデータ（全見出し語が10語に入る・形・級・題材・長さ・読んだ記録）は scripts/check-word-sentences.mjs が全件で確かめる。
 // ここでは、仕組み（区切り・差し込む文章の選び方・オン・オフ）と、3つの画面で差し込まれて押して答えられ、
 // 10語の結果が今の記録（暗記・意味は srs、スペルは spellingSrs）に語ごとに入ること、画面下部の枠の切り替えで差し込まないことを確かめる。
@@ -19,11 +19,12 @@ import {
   pickWordSentence,
   sentenceDue,
   sentenceParts,
-  isLongPassage,
 } from '../src/lib/wordSentences.js'
 
 import { ALL_WORDS } from '../src/data/vocab.js'
 import { auditWordSentences } from '../scripts/check-word-sentences.mjs'
+import { auditWordSentenceGlosses } from '../scripts/word-sentence-glosses.mjs'
+import { isNumberWord, plainWords, wordSentenceGlossTable } from '../src/lib/wordSentenceGlosses.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
@@ -44,6 +45,15 @@ test('全文章が10語の位置で区切れ、区切りの間の文字をつな
     const joined = parts.map((part) => (part.target === undefined ? part.text : sentence.targets[part.target].form)).join('')
     assert.equal(joined, sentence.en)
   }
+})
+
+// 2026-12-22 依頼「下線以外の単語の意味も長文のように表示さられるようにしなさい」。
+test('全文章の下線のない語が、どれも文の中での意味を1つ持ち、確かめた記録と合う', () => {
+  const { sentences, words, glossed, problems, unreviewed } = auditWordSentenceGlosses()
+  assert.equal(sentences, WORD_SENTENCES.length)
+  assert.deepEqual(problems, [])
+  assert.equal(glossed, words)
+  assert.deepEqual(unreviewed, [])
 })
 
 test('答えた数が区切り（10問）に来たときだけ差し込み（切り替えがオフなら差し込まない）、直前の10語を多く含む文章を、同じ回で2度出さずに選ぶ', () => {
@@ -107,7 +117,7 @@ after(async () => {
 const store = (fn, arg) => page.evaluate(fn, arg)
 
 // 代表：文章に先頭の語・文中の語がそろう最初の文章。その10語＋もう1語で11問の回にする（10問答えると差し込まれる）。
-// ここは5級の文章で確かめ、準2級〜1級の長い文章はテストの最後で開く。
+// ここは5級の文章で確かめ、いちばん長い文章はテストの最後で開く。
 const SENTENCE = WORD_SENTENCES.find((sentence) => sentence.level === '5')
 const TARGET_IDS = SENTENCE.targets.map((target) => target.wordId)
 const EXTRA_ID = WORD_SENTENCES.find((sentence) => sentence.level === SENTENCE.level && sentence.targets.every((target) => !TARGET_IDS.includes(target.wordId))).targets[0].wordId
@@ -342,47 +352,20 @@ test('画面下部の枠の「出題」の切り替えで文章の問題の差�
   assert.equal(await store(savedInsertValue), true)
 })
 
-// 10語の文章では、文中の意味が同じ語（職人・craftsman と workman など）が1本に2つ入ることがある。
-// 見た目で区別できないタイルは、どちらを入れても正解にする（入れかえたタイルは、もう一方の語の答えに使える）。
-test('意味：文中の意味が同じタイルが2枚ある文章では、どちらのタイルを入れても正解になる', async () => {
-  const duplicated = WORD_SENTENCES.find((sentence) => {
-    const glosses = sentence.targets.map((target) => target.gloss)
-    return new Set(glosses).size < glosses.length
-  })
-  assert.ok(duplicated, '文中の意味が同じ語を2つ含む文章がない')
-  const ids = duplicated.targets.map((target) => target.wordId)
-  const extra = WORD_SENTENCES.find((sentence) => sentence.level === duplicated.level && sentence.targets.every((target) => !ids.includes(target.wordId))).targets[0].wordId
-  const source = { type: 'deck', ids: [...ids, extra], preserveOrder: true }
-  await store(() => window.__sentenceTest.store.setState({ srs: {}, spellingSrs: {} }))
-  await open('vocabQuiz', { source, title: '確認', size: source.ids.length }, 'text=この単語の意味は？')
-  for (let count = 0; count < WORD_SENTENCE_INTERVAL; count += 1) {
-    await page.waitForSelector('text=この単語の意味は？')
-    await page.getByRole('button', { name: /わからない/ }).first().click()
-    await page.locator('[data-question-next]').first().click()
-    await page.waitForTimeout(120)
+// 見た目で区別できないタイル（同じ意味・同じつづり）が1本の文章に2枚あると、どちらを入れるか選べない。
+// 2026-12-22 に全級を書き直して1本もなくなったので、全文章で、なくなったままであることを守る。
+test('全文章で、10語の文中の意味もつづりも、同じものが2つない', () => {
+  for (const sentence of WORD_SENTENCES) {
+    for (const face of [(target) => target.gloss, (target) => target.form.toLowerCase()]) {
+      assert.equal(new Set(sentence.targets.map(face)).size, sentence.targets.length, sentence.id)
+    }
   }
-  await page.waitForSelector(`[data-word-sentence="meaning"][data-word-sentence-id="${duplicated.id}"]`)
-  const glosses = duplicated.targets.map((target) => target.gloss)
-  const first = glosses.findIndex((gloss, index) => glosses.indexOf(gloss) !== index)
-  const twin = glosses.indexOf(glosses[first])
-  // 後ろの語を先に押し、前の語のタイル（同じ意味）を入れる → 揺れずに入る。
-  await page.locator(`[data-sentence-target="${first}"]`).click()
-  await page.locator(`[data-sentence-tile="${twin}"]`).click()
-  assert.equal(await page.locator('.animate-shake').count(), 0, '同じ意味のタイルで揺れた')
-  // 残りは前から順に、使っていないタイルで答える。
-  for (let index = 0; index < glosses.length; index += 1) {
-    if (index === first) continue
-    await page.locator(`[data-sentence-tile="${index === twin ? first : index}"]`).click()
-  }
-  await page.waitForSelector('[data-sentence-result]')
-  assert.ok((await page.locator('[data-sentence-result]').innerText()).includes(`${WORD_SENTENCE_WORDS} / ${WORD_SENTENCE_WORDS} 語 正解`))
-  await page.locator('[data-sentence-continue]').click()
 })
 
-// 準2級〜1級の文章は100〜140語ある（requests/2026-12-22-recall-passages-all.json）。意味・スペルのテストでは、答えている間だけ
+// 文章は50〜140語ある。意味・スペルのテストでは、答えている間だけ
 // 文章を高さを決めた枠に入れる。代表（英文がいちばん長い1本）で、答える先の語がいつも枠の中に見え、タイルが画面に入り、最後まで答えられること。
 test('意味・スペル：長い文章でも、答える先の語が枠の中に見え、横にはみ出さず、最後まで答えられる', async () => {
-  const long = WORD_SENTENCES.filter(isLongPassage).reduce((a, b) => (b.en.length > a.en.length ? b : a))
+  const long = WORD_SENTENCES.reduce((a, b) => (b.en.length > a.en.length ? b : a))
   const ids = long.targets.map((target) => target.wordId)
   const extra = WORD_SENTENCES.find((sentence) => sentence.level === long.level && sentence.targets.every((target) => !ids.includes(target.wordId))).targets[0].wordId
   const source = { type: 'deck', ids: [...ids, extra], preserveOrder: true }
@@ -417,9 +400,9 @@ test('意味・スペル：長い文章でも、答える先の語が枠の中�
   }
 })
 
-// 暗記は長い文章でも5〜3級と同じ画面（語を押すと意味、語ごとに「まだ」「覚えた」。requests/2026-12-22-recall-buttons.json）。
-test('暗記：準2級〜1級の長い文章も同じ画面で出て、押すと意味、付けた「まだ」「覚えた」がそのまま記録に入る', async () => {
-  const long = WORD_SENTENCES.filter(isLongPassage).reduce((a, b) => (b.en.length > a.en.length ? b : a))
+// 暗記はいちばん長い文章でも同じ画面（語を押すと意味、語ごとに「まだ」「覚えた」。requests/2026-12-22-recall-buttons.json）。
+test('暗記：いちばん長い文章も同じ画面で出て、押すと意味、付けた「まだ」「覚えた」がそのまま記録に入る', async () => {
+  const long = WORD_SENTENCES.reduce((a, b) => (b.en.length > a.en.length ? b : a))
   const ids = long.targets.map((target) => target.wordId)
   const extra = WORD_SENTENCES.find((sentence) => sentence.level === long.level && sentence.targets.every((target) => !ids.includes(target.wordId))).targets[0].wordId
   const source = { type: 'deck', ids: [...ids, extra], preserveOrder: true }
@@ -443,4 +426,54 @@ test('暗記：準2級〜1級の長い文章も同じ画面で出て、押すと
   await page.locator('[data-sentence-continue]').click()
   await page.waitForSelector('[data-vocab-study-actions]')
   assert.deepEqual(await forgot(), ids.map((_, index) => (index % 3 === 2 ? 1 : 0)))
+})
+
+// 下線のない語も、長文の②語句の段と同じ部品で、押すと語の真下に文の中での意味が出る（もう一度押すと閉じる）。
+// 一覧と記録は下線の10語だけ。代表は、画面の横幅の中で熟語・1語の両方を持つ、下線のない語がいちばん多い文章。全部の語を押す。
+test('暗記：下線のない語を全部押すと語の下に意味が出て、もう一度押すと閉じ、一覧と記録には入らない', async () => {
+  const sentence = WORD_SENTENCES
+    .filter((item) => wordSentenceGlossTable(item).some((entry) => entry.phrase))
+    .reduce((a, b) => (plainWords(b).length > plainWords(a).length ? b : a))
+  const table = wordSentenceGlossTable(sentence)
+  const plain = plainWords(sentence)
+  const ids = sentence.targets.map((target) => target.wordId)
+  const extra = WORD_SENTENCES.find((item) => item.level === sentence.level && item.targets.every((target) => !ids.includes(target.wordId))).targets[0].wordId
+  await store(() => window.__sentenceTest.store.setState({ srs: {}, spellingSrs: {} }))
+  await open('vocabStudy', { source: { type: 'deck', ids: [...ids, extra], preserveOrder: true }, title: '確認', size: 11 }, '[data-vocab-study-actions]')
+  for (let count = 0; count < WORD_SENTENCE_INTERVAL; count += 1) {
+    await page.getByRole('button', { name: /覚えた👍/ }).click()
+    await page.waitForTimeout(80)
+  }
+  await page.waitForSelector(`[data-word-sentence="study"][data-word-sentence-id="${sentence.id}"]`)
+  const srsBefore = await store(() => JSON.stringify(window.__sentenceTest.store.getState().srs))
+  const words = page.locator('[data-word-sentence-text] [data-reading-word]')
+  // 's などの語の一部は押す所を持たないので、押せる語の数は表の語数以下。どの語も表の語と順番どおり。
+  assert.equal(await words.count(), plain.length)
+  const groups = [...new Set(table)]
+  for (const entry of groups) await words.nth(entry.indices[0]).click()
+  await page.waitForSelector('[data-word-sentence-text] [data-reading-word-gloss]')
+  // 熟語の語が下線の10語をはさんで分かれると、意味は語のある部分ごとに出ることがあるので、出ている意味の種類で比べる。
+  const shown = await page.locator('[data-word-sentence-text] [data-reading-word-gloss]').allInnerTexts()
+  assert.deepEqual([...new Set(shown.map((text) => text.trim()))].sort(), [...new Set(groups.map((entry) => entry.gloss))].sort())
+  assert.equal(shown.length, groups.length)
+  assert.ok(groups.some((entry) => entry.phrase) && plain.every((word, index) => isNumberWord(word) || table[index].gloss))
+  await assertNoOverflow('下線のない語の意味を全部開いた文章')
+  // 下線の10語と、ほかの語の文字の高さがそろう（同じ行の隣の語と、語の枠の下端の差が2px以内）。
+  const uneven = await page.evaluate(() => {
+    const boxes = [...document.querySelectorAll('[data-word-sentence-text] [data-reading-word-underline]')].map((node) => node.getBoundingClientRect())
+    return [...document.querySelectorAll('[data-word-sentence-text] [data-sentence-target] > span:first-child')].filter((node) => {
+      const box = node.getBoundingClientRect()
+      const near = boxes.filter((other) => Math.abs(other.bottom - box.bottom) < 20)
+      return near.length > 0 && !near.some((other) => Math.abs(other.bottom - box.bottom) <= 2)
+    }).map((node) => node.textContent)
+  })
+  assert.deepEqual(uneven, [], '下線の10語の高さがほかの語とずれている')
+  if (process.env.SENTENCE_SHOT) await page.screenshot({ path: process.env.SENTENCE_SHOT.replace('.png', '-words.png') })
+  // 一覧は10語だけ、記録は変わらず、和訳も10語を開くまで出ない。
+  assert.equal(await page.locator('[data-sentence-mark-row]').count(), WORD_SENTENCE_WORDS)
+  assert.equal(await store(() => JSON.stringify(window.__sentenceTest.store.getState().srs)), srsBefore)
+  assert.equal(await page.locator('[data-word-sentence-ja]').count(), 0)
+  // もう一度押すと閉じる。熟語は、押したのとちがう語（最後の語）を押しても閉じる。
+  for (const entry of groups) await words.nth(entry.indices.at(-1)).click()
+  assert.equal(await page.locator('[data-word-sentence-text] [data-reading-word-gloss]').count(), 0)
 })

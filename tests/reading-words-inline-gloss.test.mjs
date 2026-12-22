@@ -43,9 +43,11 @@ test('②の段の語の並びは2通りとも、開いた語の意味を受け�
   assert.match(source, /<TapWords key=\{key\} [^>]*glossFor=\{glossFor\}/)
   // 語の真下に意味（5語を含む英文の単語確認と同じ縦の並び）。開いた語は aria-expanded。
   // 熟語の語も1語と同じ縦の枠にし、下線から意味までの距離を1語とそろえる（requests/2026-12-17-reading-gloss-gap.json）。
-  assert.match(source, /entry && 'inline-flex [^']*flex-col/)
-  assert.match(source, /data-reading-word-gloss/)
-  assert.match(source, /aria-expanded=\{glossFor \? Boolean\(entry\) : undefined\}/)
+  // 語を押す部品は、暗記の「10語を含む文章」と共通の TapWords.jsx（2026-12-22）。
+  const parts = read('src/components/TapWords.jsx')
+  assert.match(parts, /entry && 'inline-flex [^']*flex-col/)
+  assert.match(parts, /data-reading-word-gloss/)
+  assert.match(parts, /aria-expanded=\{glossFor \? Boolean\(entry\) : undefined\}/)
   // 開いた語をもう一度押しても閉じない（2026-12-16 利用者：非表示する必要はない。requests/2026-12-16-reading-words-retap-speech.json）。
   // 段を移っても閉じず、長文ごとに覚えて②へ戻ったときにそのまま出す
   // （2026-12-15 利用者：画面をスワイプして戻ると下線の表示状態がリセットされてしまう。requests/2026-12-15-article-not-gloss-swipe.json）。

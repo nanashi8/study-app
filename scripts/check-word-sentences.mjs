@@ -1,6 +1,7 @@
 // 10語を含む文章（src/data/word-sentences/）を全件確かめる（2026-12-14 の5語の英文を、
 // 2026-12-15 依頼 2026-12-15-ten-word-passages で10語・1〜3文・45語以内・入試の題材の文章に、
-// 準2級〜1級は 2026-12-22 依頼 2026-12-22-recall-passages-all で前後を手がかりに思い出す100〜140語の文章に置き換えた）。
+// 準2級〜1級は 2026-12-22 依頼 2026-12-22-recall-passages-all で前後から意味を推測できる100〜140語の文章に、
+// 5〜3級は 2026-12-22 依頼 2026-12-22-passage-word-tap で同じ作りの50〜130語の文章に置き換えた）。
 //   node scripts/check-word-sentences.mjs              … 形と網羅（全見出し語がどれかの10語に入るか）
 //   node scripts/check-word-sentences.mjs --level 5    … その級だけ（書いている途中の確認。網羅はその級の語で見る）
 //   node scripts/check-word-sentences.mjs --reviewed   … 加えて、全文章を読んだ記録が今の文章と合うか
@@ -11,22 +12,19 @@ import { pathToFileURL } from 'node:url'
 import { ALL_WORDS } from '../src/data/vocab.js'
 import { WORD_FORM_GROUPS } from '../src/data/word-forms.js'
 import { allInflectedForms } from '../src/lib/wordInflections.js'
-import { WORD_SENTENCES, isLongPassage, sentenceParts } from '../src/lib/wordSentences.js'
+import { WORD_SENTENCES, sentenceParts } from '../src/lib/wordSentences.js'
 
 const REVIEW_PATH = new URL('../docs/audits/word-sentences-reviewed.json', import.meta.url)
-// 準2級〜1級の文章の、10語それぞれの手がかり [語の形, 本文の中の手がかり, 手がかりの説明]。画面には出さず、
+// 文章の10語それぞれの手がかり [語の形, 本文の中の手がかり, 手がかりの説明（準2級〜1級だけ）]。画面には出さず、
 // 「どの語も前後から意味を推測できる」ことを確かめるためだけに使う（2026-12-22 依頼 recall-buttons）。
 const CLUES = JSON.parse(readFileSync(new URL('../docs/audits/word-sentence-clues.json', import.meta.url), 'utf8'))
 const cluesOf = (sentence) => (CLUES[sentence.id] ?? []).map(([form, clue, why]) => ({ form, clue, why }))
 
 const WORDS_BY_ID = new Map(ALL_WORDS.map((word) => [word.id, word]))
 
-// 1つの文章の決まり（2026-12-15 利用者の確認：1〜3文・合計45語以内。5〜3級）。
+// 1つの文章の決まり（2026-12-22）：学ぶ語は10、長さは準2級〜1級が100〜140語・5〜3級が50〜130語、10語それぞれに別の手がかり。
 export const PASSAGE_WORDS = 10
-export const MAX_PASSAGE_WORDS = 45
-export const MAX_PASSAGE_SENTENCES = 3
-// 前後を手がかりに思い出す文章（2026-12-22 依頼 recall-passages-all、準2級〜1級）：100〜140語、10語それぞれに別の手がかり。
-export const RECALL_WORDS = Object.freeze([100, 140])
+export const RECALL_WORDS = Object.freeze({ 5: [50, 130], 4: [50, 130], 3: [50, 130], pre2: [100, 140], 2: [100, 140], pre1: [100, 140], 1: [100, 140] })
 // 同じ文章に入れない結びつき：類義語の欄・共通の類義語・同じ日本語の意味・同じ語の派生形（1つの手がかりで2語が決まらないように）。
 const lowerSynonyms = new Map(ALL_WORDS.map((word) => [word.id, new Set((word.synonyms ?? []).map((synonym) => synonym.w.toLowerCase()))]))
 const meaningParts = new Map(ALL_WORDS.map((word) => [word.id, new Set(word.meaning.replace(/[（(].*?[)）]/g, '').split(/[・、]/).map((part) => part.trim()).filter(Boolean))]))
@@ -40,8 +38,12 @@ export function similarity(a, b) {
   if (overlaps(lowerSynonyms.get(a), lowerSynonyms.get(b))) return '共通の類義語'
   return null
 }
-// まわりの語に、その級以上の見出し語を置かない（同じつづりの語がいくつもあるときは、いちばん易しい級で見る）。
+// まわりの語に、難しい見出し語を置かない（同じつづりの語がいくつもあるときは、いちばん易しい級で見る）。
+// 準2級〜1級はその級より下の語だけ。5〜3級は、下の級の語だけでは筋の通った話にならないので、5級は3級まで、4級は準2級まで、3級は準2級まで。
 const LEVEL_RANK = Object.freeze({ 5: 0, 4: 1, 3: 2, pre2: 3, 2: 4, pre1: 5, 1: 6 })
+const HARDEST_SURROUNDING = Object.freeze({ 5: 2, 4: 3, 3: 3, pre2: 2, 2: 3, pre1: 4, 1: 5 })
+// 見出し語と同じつづりの人名・星の名前と、音をまねた語は、意味を知らなくても読めるので難しい語に数えない。
+const NAMES_AND_SOUNDS = new Set(['Bob', 'Mars', 'boom', 'Bang', 'Roar'])
 const easiestRank = new Map()
 for (const word of ALL_WORDS) {
   for (const form of [word.word, ...allInflectedForms(word.id, word.word)]) {
@@ -51,8 +53,8 @@ for (const word of ALL_WORDS) {
 }
 export function hardSurroundingWords(sentence) {
   const targets = new Set(sentence.targets.flatMap((target) => target.form.toLowerCase().split(/[ -]/)))
-  const words = new Set((sentence.en.replace(/n['’]t\b/g, '').match(/[A-Za-z]+/g) ?? []).map((word) => word.toLowerCase()))
-  return [...words].filter((word) => !targets.has(word) && easiestRank.get(word) >= LEVEL_RANK[sentence.level])
+  const words = new Set((sentence.en.replace(/n['’]t\b/g, '').match(/[A-Za-z]+/g) ?? []).filter((word) => !NAMES_AND_SOUNDS.has(word)).map((word) => word.toLowerCase()))
+  return [...words].filter((word) => !targets.has(word) && easiestRank.get(word) > HARDEST_SURROUNDING[sentence.level])
 }
 // 題材：5〜3級は高校入試、準2級〜1級は大学入試の長文の題材（利用者の確認）。表にない題材は止める。
 export const HIGH_SCHOOL_EXAM_LEVELS = Object.freeze(['5', '4', '3'])
@@ -60,8 +62,6 @@ export const HIGH_SCHOOL_EXAM_TOPICS = Object.freeze(['学校生活', '家族', 
 export const UNIVERSITY_EXAM_TOPICS = Object.freeze(['環境', '科学', '医療・健康', '心理', '教育', '社会・経済', '政治・法', '技術・情報', '文化・言語', '歴史', '生物・生態系', '宇宙・地球', '芸術', '労働・仕事', '都市・暮らし', '食と農業', '倫理', '国際関係', 'メディア', 'スポーツ'])
 export const examTopicsFor = (level) => (HIGH_SCHOOL_EXAM_LEVELS.includes(String(level)) ? HIGH_SCHOOL_EXAM_TOPICS : UNIVERSITY_EXAM_TOPICS)
 export const countEnglishWords = (en) => (en.match(/[A-Za-z0-9][A-Za-z0-9'’.-]*/g) ?? []).length
-// 文の数（. ? ! のあとに大文字で始まる語が来るか、文章の終わり）。Mr. などの略語の点は数えない。
-export const countSentences = (en) => (en.replace(/\b(Mr|Mrs|Ms|Dr|St|Mt)\./g, '$1').match(/[.?!]["”’]?(?=\s+["“‘(]?[A-Z0-9]|$)/g) ?? []).length
 
 // 英文の中の形が、見出し語そのものか、その変化形（word-inflections.js）か。大文字小文字は問わない。
 function formMatches(word, form) {
@@ -91,7 +91,7 @@ export function auditWordSentences({ level = null } = {}) {
 const problems = []
 const sentences = WORD_SENTENCES.filter((sentence) => !level || sentence.level === level)
 if (!level) {
-  const ids = new Set(sentences.filter(isLongPassage).map((sentence) => sentence.id))
+  const ids = new Set(sentences.map((sentence) => sentence.id))
   for (const id of Object.keys(CLUES)) if (!ids.has(id)) problems.push(`手がかりの表の ${id} に当たる文章がない`)
 }
 const seenEn = new Map()
@@ -99,19 +99,19 @@ for (const sentence of sentences) {
   const where = `${sentence.id}「${sentence.en}」`
   if (sentence.targets.length !== PASSAGE_WORDS) problems.push(`${where}：学ぶ語が10でない（${sentence.targets.length}）`)
   if (!examTopicsFor(sentence.level).includes(sentence.topic)) problems.push(`${where}：題材「${sentence.topic}」が${HIGH_SCHOOL_EXAM_LEVELS.includes(sentence.level) ? '高校' : '大学'}入試の題材の表にない`)
-  if (!/[.?!]["”’]?$/.test(sentence.en)) problems.push(`${where}：英文が . ? ! で終わらない`)
+  if (!/[.?!]['’]?["”’]?$/.test(sentence.en)) problems.push(`${where}：英文が . ? ! で終わらない`)
   if (!/[。？！」]$/.test(sentence.ja)) problems.push(`${where}：和訳が 。？！ で終わらない`)
   const words = countEnglishWords(sentence.en)
-  const recall = isLongPassage(sentence)
+  const [least, most] = RECALL_WORDS[sentence.level]
   const clues = cluesOf(sentence)
-  if (recall) {
+  {
     if (clues.map(({ form }) => form).join('|') !== sentence.targets.map(({ form }) => form).join('|')) problems.push(`${where}：手がかりの表（docs/audits/word-sentence-clues.json）が10語とそろわない`)
-    if (words < RECALL_WORDS[0] || words > RECALL_WORDS[1]) problems.push(`${where}：${words}語（${RECALL_WORDS.join('〜')}語）`)
+    if (words < least || words > most) problems.push(`${where}：${words}語（${least}〜${most}語）`)
     if (new Set(clues.map(({ clue }) => clue)).size !== sentence.targets.length) problems.push(`${where}：手がかりが重なる`)
     for (const target of clues) {
       if (!sentence.en.includes(target.clue)) problems.push(`${where}：${target.form} の手がかりが本文にない`)
       if (new RegExp(`\\b${target.form}\\b`, 'i').test(target.clue)) problems.push(`${where}：${target.form} の手がかりに答えの語がある`)
-      if (!target.why) problems.push(`${where}：${target.form} の手がかりの説明がない`)
+      if (!target.why && !HIGH_SCHOOL_EXAM_LEVELS.includes(sentence.level)) problems.push(`${where}：${target.form} の手がかりの説明がない`)
     }
     const known = sentence.targets.map((target) => target.wordId).filter((id) => WORDS_BY_ID.has(id))
     known.forEach((a, index) => known.slice(index + 1).forEach((b) => {
@@ -119,11 +119,8 @@ for (const sentence of sentences) {
       if (reason) problems.push(`${where}：似た語が同じ文章にある（${a}・${b}：${reason}）`)
     }))
     const hard = hardSurroundingWords(sentence)
-    if (hard.length) problems.push(`${where}：まわりにその級以上の語（${hard.join('・')}）`)
-  } else if (clues.length) problems.push(`${where}：手がかりを使わない級の文章に手がかりがある`)
-  if (!recall && words > MAX_PASSAGE_WORDS) problems.push(`${where}：${words}語（上限 ${MAX_PASSAGE_WORDS}語）`)
-  const sentenceCount = countSentences(sentence.en)
-  if (sentenceCount < 1 || (!recall && sentenceCount > MAX_PASSAGE_SENTENCES)) problems.push(`${where}：${sentenceCount}文（1〜${MAX_PASSAGE_SENTENCES}文）`)
+    if (hard.length) problems.push(`${where}：まわりに難しい語（${hard.join('・')}）`)
+  }
   if (seenEn.has(sentence.en)) problems.push(`${where}：同じ英文が ${seenEn.get(sentence.en)} にもある`)
   seenEn.set(sentence.en, sentence.id)
   const ids = new Set()

@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-22-passage-word-tap",
+  "title": "10語の文章で、下線のない語も長文と同じように押すと文の中での意味を出し、文章を全部の級で前後から意味を推測できるものにする",
+  "asked": [
+    "下線以外の単語の意味も長文のように表示さられるようにしなさい。文章の質は、前後から推測できる文章にしなさい。"
+  ],
+  "sessions": [
+    "e971240f-c8b8-44e9-9cf8-5f396e33d6dd"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "low-level-passages",
+      "text": "まだ1〜3文の短い文のままの5〜3級も、10語それぞれの意味が前後から推測できる文章に書き直す（準2級〜1級の718本は済み）",
+      "population": "5級64本・4級74本・3級106本、計244本とその全見出し語",
+      "check": "node scripts/check-word-sentences.mjs --reviewed",
+      "status": "done"
+    },
+    {
+      "id": "word-glosses",
+      "text": "下線のない語の全部に、その文の中での意味を1つ決める（熟語は熟語の意味）",
+      "population": "全級の文章の、下線の10語以外の全部の語",
+      "check": "node scripts/word-sentence-glosses.mjs --check",
+      "status": "done"
+    },
+    {
+      "id": "tap-screen",
+      "text": "暗記の画面で、下線のない語も押すと長文と同じ形で語の下に意味が出る。「まだ」「覚えた」の一覧と記録は下線の10語だけ",
+      "population": "文章の暗記の画面（全級が使う1画面）",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone での全教材監査と push、公開の処理"
+    }
+  ]
+}
