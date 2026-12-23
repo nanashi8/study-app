@@ -52,10 +52,10 @@ export default scenes({
           ['officer', 'Good morning. May I see your passport, please?', 'おはようございます。パスポートを見せていただけますか。'],
         ], 'パスポートを手渡しながら答える',
         ['Sure. Here you are.', 'はい。どうぞ。', 'Thank you. Everything looks fine.', 'ありがとうございます。問題ありませんね。', '物を手渡すときの決まり文句が Here you are. Sure. は May I ~? への気持ちのよい返事になる。'],
-        ['Yes, you may look at it.', 'はい、見てもよろしい。', 'Well... thank you. Could you hand it to me, please?', 'ええと…ありがとうございます。こちらに渡していただけますか。', '文は正しいが、上の立場から許可を出すように聞こえる。手渡す場面では Here you are. と言う。'],
+        ['Yes, you may look at it.', 'はい、見てもよろしい。', 'Well... could you hand it to me, please? ... Thank you.', 'ええと…こちらに渡していただけますか。…ありがとうございます。', '文は正しいが、上の立場から許可を出すように聞こえる。手渡す場面では Here you are. と言う。'],
         ['Here we are.', 'さあ、着きました。', 'Yes, you have arrived! But I need your passport. You mean, "Here you are," right?', 'ええ、着きましたね。でもパスポートが必要です。「どうぞ」と言いたかったのですね。', 'Here we are. は目的地に着いたときの言葉。物を渡すときは we ではなく you を使う。'],
         {
-          s: '授業中、となりの席の人が小声で話しかけてきた。',
+          s: '授業中、となりの席のLeoが小声で話しかけてきた。',
           q: ['leo', 'May I use your eraser?', '消しゴムを使ってもいい？'],
           g: '消しゴムを渡す',
           b: ['Sure. Here you are.', 'いいよ。はい、どうぞ。', '快く応じて渡すときの、いちばん自然な組み合わせ。'],
@@ -69,7 +69,7 @@ export default scenes({
         ['Long. Very long.', '長いです。とても長いです。', 'I need to know the number. Six months? One year? ... One year. OK.', '数字で知りたいのです。6か月？ 1年？…1年ですね。分かりました。', '聞かれているのは具体的な期間。「長い」だけでは答えになりきらず、もう一度聞かれてしまう。'],
         ['It’s about ten kilometers from here.', 'ここから10キロくらいです。', 'Oh, that’s a distance. I’m asking about time. Six months? One year?', 'それは距離ですね。期間を聞いているのですよ。6か月ですか、1年ですか。', '10キロは距離で、How far ~? への答え。How long ~? は時間の長さをたずねている。'],
         {
-          s: '公園で会った近所の人と、週末の旅行の話になった。',
+          s: '公園で会ったヒルさんと、週末の旅行の話になった。',
           q: ['hill', 'I see. So you’re going to the lake! How long are you going to stay there?', 'なるほど、湖へ行くのかい。どのくらいいる予定なの？'],
           g: '2日間いることを伝える',
           b: ['For two days.', '2日間です。', '期間は for ＋時間の長さで答える。'],
@@ -77,23 +77,24 @@ export default scenes({
           m: ['At two o’clock.', '2時です。', '2時は時刻で、What time ~? への答え。期間の答えになっていない。'],
         }),
         t('j1-03', ['nice-to-meet'], [
+          ['scene', '', 'ゲートを出ると、女の人が「SORA」と書いた紙を持って立っていた。'],
           ['helen', 'You must be Sora! I’m Helen Carter, your host mother. Nice to meet you!', 'Soraね！ホストマザーのヘレン・カーターよ。はじめまして！'],
         ], '初対面のあいさつを返す',
         ['Nice to meet you, too, Mrs. Carter.', 'こちらこそ、はじめまして、カーターさん。', 'Oh, what a polite student! I’m so happy you’re here.', 'まあ、なんて礼儀正しいの！来てくれて本当にうれしいわ。', 'Nice to meet you. には too を付けて返す。大人には Mrs. ~ のように敬称を付ける。'],
         ['Hey, Helen. What’s up?', 'やあ、ヘレン。調子どう？', 'Haha, you’re very friendly! With adults, though, "Nice to meet you, too" is a safer start.', 'あはは、とても気さくね！でも大人には「こちらこそ、はじめまして」と始めるほうが安心よ。', '友だちどうしのくだけた言い方。初対面の大人にいきなり使うと、なれなれしく聞こえる。'],
         ['Nice to see you again.', 'またお会いできてうれしいです。', 'Again? Have we met before? Oh, you mean, "Nice to meet you, too"!', '「また」？前に会ったかしら？ああ、「こちらこそ、はじめまして」と言いたかったのね！', 'again（また）は2回目からのあいさつ。初対面では meet を使う。'],
         {
-          s: '図書室のカウンターに、新しい先生が立っていた。',
-          q: ['wong', 'Hello. I’m Ms. Wong, the school librarian. Nice to meet you.', 'こんにちは。図書室のウォンです。はじめまして。'],
+          s: '美術部を見に行くと、部員の生徒が迎えてくれた。',
+          q: ['student', 'Hello. I’m Alex, from the art club. Nice to meet you.', 'こんにちは。美術部のアレックスです。はじめまして。'],
           b: ['I’m Sora. Nice to meet you, too.', 'Soraです。こちらこそ、はじめまして。', '名前を言って too を付けて返すと、あいさつが完成する。'],
           o: ['Hi. I know. Emma told me about you.', 'どうも。知っています。Emmaから聞きました。', '意味は通じるが、そっけない。初対面では Nice to meet you, too. まで言う。'],
-          m: ['Nice to see you again, Ms. Wong.', 'またお会いできてうれしいです、ウォン先生。', '初めて会う人に again は使えない。'],
+          m: ['Nice to see you again, Alex.', 'また会えてうれしいです、アレックス。', '初めて会う人に again は使えない。'],
         }),
         t('j1-04', ['how-was'], [
           ['helen', 'Our car is over there. So, how was your flight?', '車はあそこよ。それで、飛行機の旅はどうだった？'],
         ], '長かったけれど楽しかったと感想を言う',
         ['It was long, but I enjoyed the movies.', '長かったけれど、映画を楽しみました。', 'That’s good! You can sleep in the car if you’re tired.', 'それはよかった！疲れていたら車で寝ていいわよ。', 'How was ~? は感想をたずねている。感想に一言足すと、会話がはずむ。'],
-        ['It was twelve hours and thirty minutes long.', '12時間30分でした。', 'Wow, more than twelve hours! That’s long. And did you enjoy it?', 'わあ、12時間以上！長いわね。それで、楽しめた？', '時間の長さは How long ~? への答え。感想を聞かれているので、少しずれている。'],
+        ['It was twelve hours and thirty minutes long.', '12時間30分でした。', 'Wow, that’s long! I hope you enjoyed it. You can sleep in the car if you’re tired.', 'わあ、長いわね。楽しめたならいいけれど。疲れていたら、車で寝ていいわよ。', '時間の長さは How long ~? への答え。感想を聞かれているので、少しずれている。'],
         ['By plane.', '飛行機で来ました。', 'Haha, I know you came by plane! I mean, was it good or bad?', 'あはは、飛行機なのは知っているわ！よかったか、悪かったかを聞いたのよ。', 'By plane. は How did you come?（どうやって来たか）への答え。How was ~? は「どうだった？」。'],
         {
           s: '月曜の朝、教室でEmmaと顔を合わせた。',
@@ -105,9 +106,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['helen', 'Your English is wonderful, Sora. Let’s go home!', '英語がすばらしいわ、Sora。さあ、帰りましょう！'],
-        okay: ['helen', 'Don’t worry. You’ll learn little by little. Let’s go home!', '心配しないで。少しずつ身につくわ。さあ、帰りましょう！'],
-        miss: ['helen', 'Everyone makes mistakes. That’s how we learn. Let’s go home!', 'だれでもまちがえるわ。そうやって学ぶのよ。さあ、帰りましょう！'],
+        best: ['helen', 'And your English is wonderful, Sora! We can talk about anything.', 'それに、英語がとても上手ね、Sora！何でも話せるわ。'],
+        okay: ['helen', 'And don’t worry about your English, Sora. I understand you well.', 'それから、英語のことは心配しないでね、Sora。ちゃんと伝わっているわ。'],
+        miss: ['helen', 'And don’t worry about your English, Sora. We’ll help you every day.', 'それから、英語のことは心配しないでね、Sora。毎日、私たちが手伝うわ。'],
       },
     }),
     ep({
@@ -125,22 +126,22 @@ export default scenes({
         ['OK. Where’s my room? I want to sleep.', '分かりました。部屋はどこですか。寝たいです。', 'Oh, it’s upstairs. You must be tired. This is my son, Noah.', 'ああ、2階だよ。疲れているんだね。息子のNoahだ。', '用件としては通じるが、歓迎の言葉に何も返していない。まずお礼を言うと感じがよい。'],
         ['You’re welcome.', 'どういたしまして。', 'Haha, I should say that! When we say "welcome," you can just say, "Thank you."', 'あはは、それは私の言葉だよ！「ようこそ」には「ありがとう」でいいんだよ。', 'You are welcome. はお礼を言われたときの返事。同じ welcome でも使う場面がちがう。'],
         {
-          s: '新しくできたカフェの前を通ると、店主が声をかけてきた。',
-          q: ['olsen', 'Welcome to my cafe! We opened last month.', '私のカフェへようこそ！先月開いたんですよ。'],
+          s: 'カフェに新しくできた庭の席へ、店主が案内してくれた。',
+          q: ['olsen', 'Welcome to our new garden! We opened it last week.', '新しい庭の席へようこそ！先週、開いたんですよ。'],
           g: '歓迎の言葉に答える',
-          b: ['Thank you. It’s a lovely place.', 'ありがとうございます。すてきな所ですね。', 'お礼に、店をほめる一言を足すと会話が始まる。'],
+          b: ['Thank you. It’s a lovely place.', 'ありがとうございます。すてきな所ですね。', 'お礼に、場所をほめる一言を足すと会話が始まる。'],
           o: ['OK, but I don’t drink coffee very often.', 'はい、でもコーヒーはあまり飲みません。', '歓迎の言葉に、いきなり断りを返している。まず Thank you. と言う。'],
           m: ['You’re welcome, too.', 'あなたもどういたしまして。', '「ようこそ」への返事にはならない。welcome を繰り返さず、お礼を言う。'],
         }),
         t('j1-06', ['call-me'], [
           ['noah', 'Hi! I’m Noah. I’m nine. What should I call you?', 'こんにちは！Noahだよ。9歳。何て呼べばいい？'],
         ], '呼び名を伝える',
-        ['Please call me Sora.', 'Soraって呼んでね。', 'OK, Sora! Do you like video games?', '分かった、Sora！テレビゲームは好き？', '呼び名を伝える決まった形が call me ~。自己紹介でそのまま使える。'],
-        ['My full name is on my passport.', '私の正式な名前はパスポートに書いてあります。', 'Umm... that’s too long for me! I’ll call you Sora, OK?', 'うーん…ぼくには長すぎるよ！Soraって呼ぶね。いい？', '名前のことだとは伝わるが、呼び名を聞かれているのに答えになっていない。'],
+        ['Please call me Sora.', 'Soraって呼んでね。', 'OK, Sora! I love video games. Let’s play together!', '分かった、Sora！ぼく、テレビゲームが大好きなんだ。いっしょにやろう！', '呼び名を伝える決まった形が call me ~。自己紹介でそのまま使える。'],
+        ['My full name is on my passport.', '私の正式な名前はパスポートに書いてあります。', 'Umm... that’s too long for me! I’ll call you Sora. Let’s play video games together!', 'うーん…ぼくには長すぎるよ！Soraって呼ぶね。いっしょにテレビゲームをやろう！', '名前のことだとは伝わるが、呼び名を聞かれているのに答えになっていない。'],
         ['Please call me at seven.', '7時に電話してね。', 'On the phone? But you live here! You mean, "Please call me Sora"?', '電話で？ここに住むのに！「Soraって呼んで」ってこと？', 'call me at seven は「7時に電話して」。call me の後ろに呼び名を置く。'],
         {
-          s: 'サッカー部の練習に来たあなたに、部員が話しかけてきた。',
-          q: ['leo', 'My name is Leonardo, but it’s long. What’s your name?', 'ぼくの名前はレオナルドだけど、長いよね。きみの名前は？'],
+          s: 'サッカー部の練習を見ていると、となりのクラスの生徒が話しかけてきた。',
+          q: ['student', 'I’m Christopher, but everyone calls me Chris. What’s your name?', 'クリストファーだけど、みんなクリスって呼ぶよ。きみの名前は？'],
           g: '名前と呼び名を伝える',
           b: ['I’m Sora Aoki. Just call me Sora.', 'アオキ・ソラだよ。Soraって呼んで。', 'just を付けると「気軽に〜と呼んで」という感じになる。'],
           o: ['Sora Aoki.', 'アオキ・ソラ。', '名前は伝わるが、どう呼べばよいかが分からない。call me ~ を足す。'],
@@ -160,6 +161,7 @@ export default scenes({
           m: ['I want to go home.', '家に帰りたいです。', 'at home（くつろいで）を「家に帰る」と取りちがえている。相手はがっかりしてしまう。'],
         }),
         t('j1-08', ['this-is-for-you', 'youre-welcome'], [
+          ['scene', '', 'ジュースを飲んで一息つき、おみやげを取り出した。'],
           ['you', 'This is for you. It’s a Japanese fan.', 'これをどうぞ。日本のうちわです。'],
           ['tom', 'For us? How beautiful! Thank you so much, Sora.', '私たちに？なんてきれいなんだ！本当にありがとう、Sora。'],
         ], 'お礼を言われて答える',
@@ -175,9 +177,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['tom', 'You’re already part of our family, Sora!', 'きみはもう家族の一員だよ、Sora！'],
-        okay: ['tom', 'Relax, Sora. We have a whole year to talk!', '気楽にね、Sora。話す時間は丸1年あるよ！'],
-        miss: ['noah', 'Your English is funny, Sora. I’ll teach you!', 'Soraの英語っておもしろい。ぼくが教えてあげる！'],
+        best: ['tom', 'You’re already part of our family, Sora!', 'もう、うちの家族の一員だよ、Sora！'],
+        okay: ['tom', 'We’ll look at it every day, Sora. It’ll be a wonderful year!', '毎日ながめるよ、Sora。すてきな1年になるね！'],
+        miss: ['tom', 'What a fun evening, Sora! We’re so happy you came.', 'なんて楽しい夜だろう、Sora！来てくれて、本当にうれしいよ。'],
       },
     }),
     ep({
@@ -219,6 +221,7 @@ export default scenes({
           m: ['How do you spell "yaki-imo"?', '「焼きいも」はどうつづりますか。', 'spell は「つづる」。つづりではなく、英語での言い方を知りたい場面。'],
         }),
         t('j1-11', ['have-a-question'], [
+          ['scene', '', '授業の終わりに、先生が宿題を出した。'],
           ['reed', 'For homework, write about your family by Friday.', '宿題です。金曜日までに家族について書いてきてください。'],
         ], '質問したいことを先生に切り出す',
         ['Excuse me, Ms. Reed. I have a question.', 'すみません、リード先生。質問があります。', 'Yes, Sora. What is it?', 'はい、Sora。何ですか。', '先生には Excuse me と名前で呼びかけてから切り出すとていねい。'],
@@ -234,9 +237,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['reed', 'You did very well on your first day, Sora.', '初日なのに、とてもよくできましたね、Sora。'],
-        okay: ['reed', 'A good start, Sora. Ask me anytime.', 'よいスタートですね、Sora。いつでも聞いてください。'],
-        miss: ['emma', 'Don’t worry, Sora. I’ll sit next to you and help you.', '大丈夫だよ、Sora。となりに座って手伝うね。'],
+        lead: '先生は、宿題の質問にていねいに答えてくれた。',
+        best: ['reed', 'You did very well on your first day, Sora.', '最初の日、とてもよくできましたね、Sora。'],
+        okay: ['reed', 'That was a good start, Sora. Ask me anytime.', 'よいスタートでしたよ、Sora。いつでも聞いてくださいね。'],
+        miss: ['reed', 'First days are hard, Sora. Emma and I will help you.', '最初の日は大変ですね、Sora。Emmaと私が助けますよ。'],
       },
     }),
     ep({
@@ -305,9 +309,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['leo', 'You’re fun to talk with, Sora!', 'Soraと話すのは楽しいな！'],
-        okay: ['leo', 'Lunch is a good time to practice English!', '昼休みは英語の練習にちょうどいいね！'],
-        miss: ['leo', 'No worries, Sora. I made mistakes in Spanish class today, too!', '気にしないで、Sora。ぼくも今日、スペイン語の授業でまちがえたよ！'],
+        lead: '話しながら、Leoが残りのピザを食べ終えた。',
+        best: ['leo', 'You’re fun to talk with, Sora!', 'Soraと話すの、楽しいよ！'],
+        okay: ['leo', 'Lunch is more fun with you, Sora!', 'Soraがいると、昼ごはんがもっと楽しいな！'],
+        miss: ['leo', 'I make a lot of mistakes in Spanish class, too, Sora. We’re the same!', 'ぼくもスペイン語の授業でたくさんまちがえるよ、Sora。同じだね！'],
       },
     }),
     ep({
@@ -376,9 +381,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['olsen', 'You’re a pleasant customer. I also have a cafe on Main Street. Please visit!', '感じのいいお客さんだ。メイン通りでカフェもやっているんですよ。ぜひ来てください！'],
-        okay: ['olsen', 'Your English is good enough for shopping. Visit my cafe on Main Street, too!', '買い物には十分な英語ですよ。メイン通りの私のカフェにも来てください！'],
-        miss: ['olsen', 'You’ll be a shopping expert soon. Visit my cafe on Main Street, too!', 'すぐに買い物の達人になりますよ。メイン通りの私のカフェにも来てください！'],
+        best: ['olsen', 'You’re a pleasant customer. I also have a cafe on Main Street.', '感じのいいお客さんですね。メイン通りでカフェもやっているんですよ。'],
+        okay: ['olsen', 'I also have a cafe on Main Street. You can practice your English there!', 'メイン通りでカフェもやっているんですよ。そこで英語の練習ができますよ！'],
+        miss: ['olsen', 'You’re fun to talk with! I also have a cafe on Main Street.', '話していて楽しいですね！メイン通りでカフェもやっているんですよ。'],
       },
     }),
     ep({
@@ -433,9 +438,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['leo', 'That was awesome! Come and play with us anytime.', '最高だったよ！いつでも遊びに来て。'],
-        okay: ['leo', 'You were good today. Come again!', '今日はよかったよ。また来てね！'],
-        miss: ['leo', 'Soccer and English are the same. Practice, practice, practice!', 'サッカーも英語も同じ。練習、練習、また練習！'],
+        lead: 'やがて、練習の終わりを知らせる笛が鳴った。',
+        best: ['leo', 'That was awesome! Come and play with us anytime.', '最高だったよ！いつでもいっしょにやろう。'],
+        okay: ['leo', 'You were good today. Come again!', '今日はよかったよ。また来て！'],
+        miss: ['leo', 'Soccer and English are the same. Practice, practice, practice!', 'サッカーも英語も同じだよ。練習、練習、また練習！'],
       },
     }),
     ep({
@@ -465,7 +471,7 @@ export default scenes({
           ['hill', 'Japan! I’m Mr. Hill. How’s the weather there in October?', '日本か！私はヒルだよ。向こうの10月の天気はどんな感じだい？'],
         ], '日本の10月の天気を伝える',
         ['It’s cool and sunny. I like it very much.', '涼しくて、晴れの日が多いです。とても好きです。', 'That sounds lovely. I want to go there in October!', 'それはいいねえ。10月に行ってみたいよ！', '天気は it を主語にして答える。How’s the weather? は様子をたずねている。'],
-        ['October is autumn in Japan.', '日本では10月は秋です。', 'Autumn, I see. And is it warm or cold?', '秋なんだね。それで、暖かいの、寒いの？', '季節は分かるが、天気の様子を聞かれている。もう一歩具体的に答える。'],
+        ['October is autumn in Japan.', '日本では10月は秋です。', 'Autumn, I see. And is it warm or cold? ... Cool and sunny? Lovely!', '秋なんだね。それで、暖かいの、寒いの？…すずしくて晴れているのか。すてきだね！', '季節は分かるが、天気の様子を聞かれている。もう一歩具体的に答える。'],
         ['I’m fine, thank you.', '元気です、ありがとう。', 'Good to hear! But I asked about the weather. Is it cool in October?', 'それはよかった！でも聞いたのは天気だよ。10月は涼しいのかな。', 'How are you? への答え。How’s the weather? は天気をたずねている。'],
         {
           s: '日本にいる友だちとの電話を切ると、ホストマザーが聞いた。',
@@ -491,9 +497,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['hill', 'What a nice young person! I hope we meet again.', 'なんて感じのいい若者だ！また会いたいね。'],
-        okay: ['hill', 'Small talk is easy. Just add one more sentence!', '世間話は簡単さ。もう一文足すだけでいいんだよ！'],
-        miss: ['hill', 'My dog and I are always here. Come and practice with us!', '犬と私はいつもここにいるよ。練習しにおいで！'],
+        best: ['hill', 'You’re very nice to talk with, Sora. I hope we meet again.', '話していて気持ちがいいよ、Sora。また会えるといいね。'],
+        okay: ['hill', 'Come and talk with me anytime, Sora.', 'いつでも話しにおいで、Sora。'],
+        miss: ['hill', 'Come and practice English with us, Sora! My dog loves to listen.', '英語の練習にもおいで、Sora！うちの犬は、話を聞くのが大好きなんだ。'],
       },
     }),
     ep({
@@ -549,9 +555,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['helen', 'You made wonderful friends, Sora. Good night!', 'すてきな友だちができたわね、Sora。おやすみなさい！'],
-        okay: ['helen', 'Your first week is over. You did well. Good night!', '最初の1週間が終わったわね。よくがんばりました。おやすみなさい！'],
-        miss: ['helen', 'You tried many new words this week. I’m proud of you. Good night!', '今週は新しい言葉にたくさん挑戦したわね。えらいわ。おやすみなさい！'],
+        lead: '二人を見送ると、家の中が急に静かになった。',
+        best: ['helen', 'You made wonderful friends, Sora.', 'すてきな友だちができたわね、Sora。'],
+        okay: ['helen', 'Your first week is over, Sora. You did well.', '最初の1週間が終わったわね、Sora。よくがんばったわ。'],
+        miss: ['helen', 'You tried many new words this week. I’m proud of you.', '今週は新しい言葉をたくさん使ってみたわね。えらいわ。'],
       },
     }),
   ],

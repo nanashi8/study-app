@@ -2,7 +2,8 @@
 //
 //   滞在日数 = 1 + 終えた場面の days の合計
 //   場面は、after の場面を全部終え、滞在日数が from 日以上になると開く。
-//   ぴったりの言い方で終えた場面の相手がさそってくれると（invites）、日数を待たずに次の行き先が開く。
+//   場面をぴったりの言い方で終えるか、さそう人との仲が深まっていると、相手がさそってくれて（invites）、
+//   日数を待たずに次の行き先が開く。
 //   trip の旅は、出発の場面を終えると、帰りの場面を終えるまで旅先の場面だけになる。
 //   last の場面は、ほかの場面を全部終えたあとに開く。
 //
@@ -14,7 +15,10 @@ const at = (id, after, from, days, extra = {}) => Object.freeze({ id, after: Obj
 
 const period = (from, title, text) => Object.freeze({ from, title, text })
 
-const invite = (from, to, who, en, ja) => Object.freeze({ from, to, line: Object.freeze({ who, en, ja }) })
+// さそいは、会話の終わりのほうで相手が言う一言。at は出す所：
+//   'end'  … 別れのせりふのすぐあと（気持ちの選択で話す相手とは別の人が言うとき）
+//   'last' … 気持ちの選択への返事のあと。lead があれば、その前に場面の説明を出す
+const invite = (from, to, at, who, en, ja, lead = null) => Object.freeze({ from, to, at, lead, line: Object.freeze({ who, en, ja }) })
 
 export const CONVERSATION_STAYS = Object.freeze({
   first: Object.freeze({
@@ -65,14 +69,14 @@ export const CONVERSATION_STAYS = Object.freeze({
       at('j4-farewell', [], 1, 0, { last: true }),
     ]),
     invites: Object.freeze([
-      invite('j1-store', 'j2-cafe', 'olsen', 'My cafe opens at ten. I’ll save you a seat!', 'カフェは10時に開くよ。席を取っておくからね！'),
-      invite('j1-club', 'j2-movie', 'leo', 'Let’s do something this weekend, too. I’ll message you!', '今度の週末も何かしようよ。メッセージするね！'),
-      invite('j2-morning', 'j3-restaurant', 'helen', 'Let’s all eat out soon. I want to show you a nice restaurant.', '近いうちに、みんなで外食しましょう。すてきなレストランを教えたいの。'),
-      invite('j2-science', 'j3-museum', 'bell', 'You ask good questions. You’ll love the sea museum. Let’s go there soon.', 'よい質問をするね。海の博物館も気に入るはずだ。近いうちに行こう。'),
-      invite('j2-late', 'j4-mail', 'reed', 'You choose your words well. Would you like to write to a professor?', '言葉の選び方が上手ですね。大学の先生にメールを書いてみませんか。'),
-      invite('j2-phone', 'j3-clothes', 'ward', 'Emma wants to go shopping with you. Please go with her soon!', 'Emmaが、いっしょに買い物に行きたいそうよ。近いうちに行ってあげてね！'),
-      invite('j3-tourist', 'j3-station', 'tourist', 'Take the train to Lake City someday. The lake is beautiful!', 'いつか電車でレイクシティへ行ってみて。湖がきれいですよ！'),
-      invite('j3-museum', 'j4-meeting', 'bell', 'The school festival is coming. Your class will need your ideas.', 'もうすぐ文化祭だ。きみの考えが、クラスの力になるよ。'),
+      invite('j1-store', 'j2-cafe', 'last', 'olsen', 'My cafe opens at ten. I’ll save you a seat!', 'カフェは10時に開くよ。席を取っておくからね！'),
+      invite('j1-club', 'j2-movie', 'last', 'leo', 'Let’s do something this weekend, too. I’ll message you!', '今度の週末も何かしようよ。メッセージするね！'),
+      invite('j2-morning', 'j3-restaurant', 'last', 'helen', 'Let’s all eat out soon. I want to show you a nice restaurant.', '近いうちに、みんなで外食しましょう。すてきなレストランを教えたいの。', '出かける前に、ホストマザーがもう一言、言いたした。'),
+      invite('j2-science', 'j3-museum', 'end', 'bell', 'If you like science, you’ll love the sea museum. Let’s go there soon.', '理科が好きなら、海の博物館も気に入るはずだ。近いうちに行こう。'),
+      invite('j2-late', 'j4-mail', 'end', 'reed', 'And your polite English is getting better. Someday, try writing to a professor. I’ll help you.', 'それに、ていねいな英語が上手になってきましたね。いつか、大学の先生にメールを書いてみましょう。手伝いますよ。'),
+      invite('j2-phone', 'j3-clothes', 'last', 'ward', 'Emma wants to go shopping with you. Please go with her soon!', 'Emmaが、いっしょに買い物に行きたいそうよ。近いうちに行ってあげてね！'),
+      invite('j3-tourist', 'j3-station', 'end', 'tourist', 'Take the train to Lake City someday. The lake is beautiful!', 'いつか電車でレイクシティへ行ってみて。湖がきれいですよ！'),
+      invite('j3-museum', 'j4-meeting', 'last', 'bell', 'By the way, the school festival is coming. Your class will need your ideas!', 'ところで、もうすぐ文化祭だ。きみの考えが、クラスの力になるよ！'),
     ]),
   }),
   second: Object.freeze({
@@ -126,15 +130,15 @@ export const CONVERSATION_STAYS = Object.freeze({
       at('s5-farewell', [], 1, 0, { last: true }),
     ]),
     invites: Object.freeze([
-      invite('s1-friends', 's2-airport', 'emma', 'Let’s take a trip to the sea soon, just the three of us!', '近いうちに海へ旅行しようよ、三人で！'),
-      invite('s1-professor', 's5-lecture', 'moore', 'I also give open lectures. You’re welcome anytime.', '公開講座も開いています。いつでも歓迎しますよ。'),
-      invite('s1-physics', 's3-firstday', 'bell', 'A small company is looking for students like you. Shall I introduce you?', '小さな会社が、きみのような生徒を探しているんだ。しょうかいしようか。'),
-      invite('s4-debate', 's5-practice', 'reed', 'You explain your ideas so clearly. Shall we start interview practice early?', '考えの伝え方がとても明快ですね。面接の練習を、早めに始めましょうか。'),
-      invite('s4-news', 's4-dayout', 'leo', 'You’re the best listener. Let’s hang out one Saturday!', 'Soraは最高の聞き上手だね。いつか土曜に遊ぼうよ！'),
-      invite('s4-dayout', 's4-campfire', 'leo', 'Pack your warmest socks. The campfire is waiting!', 'いちばん暖かいくつ下を入れておいて。たき火が待ってるよ！'),
-      invite('s2-luggage', 's4-persuade', 'tom', 'You can take care of yourself now. Tell me when you want to go out.', 'もう自分のことは自分でできるね。出かけたいときは言っておくれ。'),
-      invite('s3-phone', 's3-schedule', 'novak', 'I hope you’ll be on the phone next time, too.', '次のお電話も、あなたが出てくださるとうれしいです。'),
-      invite('s5-interview', 's5-campus', 'moore', 'Before you go home, please look around our campus.', '帰る前に、ぜひ構内を見ていってください。'),
+      invite('s1-friends', 's2-airport', 'last', 'emma', 'Let’s take a trip to the sea soon, just the three of us!', '近いうちに海へ旅行しようよ、三人で！'),
+      invite('s1-professor', 's5-lecture', 'last', 'moore', 'I also give open lectures. You’re welcome anytime.', '公開講座も開いています。いつでも歓迎しますよ。'),
+      invite('s1-physics', 's3-firstday', 'last', 'bell', 'By the way, a small company is looking for students like you. I’ll introduce you.', 'ところで、小さな会社が、きみのような生徒を探しているんだ。しょうかいするよ。'),
+      invite('s4-debate', 's5-practice', 'end', 'reed', 'By the way, your interview is coming soon. Let’s start practicing early!', 'ところで、面接がもうすぐですね。練習を、早めに始めましょう！'),
+      invite('s4-news', 's4-dayout', 'last', 'leo', 'You’re the best listener. Let’s hang out one Saturday!', 'Soraは最高の聞き上手だね。いつか土曜に遊ぼうよ！'),
+      invite('s4-dayout', 's4-campfire', 'last', 'leo', 'Pack your warmest socks. The campfire is waiting!', 'いちばん暖かいくつ下を入れておいて。たき火が待ってるよ！'),
+      invite('s2-luggage', 's4-persuade', 'end', 'tom', 'When you want to go out at night, just ask me. I trust you.', '夜に出かけたいときは、言ってごらん。Soraのことは信じているよ。'),
+      invite('s3-phone', 's3-schedule', 'end', 'novak', 'I hope you’ll be on the phone next time, too.', '次のお電話も、あなたが出てくださるとうれしいです。'),
+      invite('s5-interview', 's5-campus', 'end', 'moore', 'Before you go home, please look around our campus.', '帰る前に、ぜひ構内を見ていってください。'),
     ]),
   }),
 })

@@ -92,6 +92,7 @@ export default scenes({
           m: ['I’m a good question.', '私はよい質問です。', '主語が自分になっている。'],
         }),
         t('s5-04', ['whats-the-rush', 'take-your-time'], [
+          ['scene', '', '考えがまとまると、言葉が次々に口から出てきた。'],
           ['reed', 'You’re speaking so fast! What’s the rush? Take your time.', 'ずいぶん早口ですね！何を急いでいるのですか。ゆっくりでいいのですよ。'],
         ], '指摘を受け入れて、ゆっくり話すと答える',
         ['You’re right. I’ll slow down.', 'そうですね。ゆっくり話します。', 'Good. Now, let’s start again from the beginning.', 'よろしい。では、最初からもう一度。', 'What’s the rush? は「落ち着いて」という気づかい。すなおに受け止める。'],
@@ -107,9 +108,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['reed', 'You’re ready, Sora. I believe in you.', '準備はできていますよ、Sora。信じています。'],
-        okay: ['reed', 'Let’s practice once more tomorrow.', '明日もう一度練習しましょう。'],
-        miss: ['reed', 'If you smile like that at the interview, you’ll be fine!', '面接でもその笑顔なら大丈夫ですよ！'],
+        lead: '練習は、外が暗くなるまで続いた。',
+        best: ['reed', 'You’re ready, Sora. I believe in you.', '準備はできていますよ、Sora。あなたを信じています。'],
+        okay: ['reed', 'Much better, Sora. Let’s practice once more tomorrow.', 'ずっとよくなりましたよ、Sora。明日、もう一度練習しましょう。'],
+        miss: ['reed', 'If you smile like that at the interview, Sora, you’ll be fine!', '面接でもそんなふうに笑えたら、Sora、きっと大丈夫ですよ！'],
       },
     }),
     ep({
@@ -127,8 +129,8 @@ export default scenes({
         ['A little bit. This building is like a huge maze.', '少し。この建物は巨大な迷路みたいですね。', 'Haha, many people say that. Please sit down.', 'あはは、よく言われます。どうぞおかけください。', '正直でじょうだんにもなるが、面接の始まりとしては、不満に聞こえるおそれがある。'],
         ['No, I had a lot of trouble.', 'いいえ、とても困りました。', 'So... yes, you DID have trouble? I’m sorry to hear that!', 'つまり…「はい、困った」のですね？それは申し訳ないことを！', '困ったのなら Yes、困らなかったのなら No, not at all. と、内容に合わせて答える。'],
         {
-          s: 'ホームステイの最初の夜。騒がしくなかったかを気にしてくれた。',
-          q: ['tom', 'Did our dog’s barking bother you last night?', '昨日の夜、犬の声がうるさくなかったかい。'],
+          s: '夜おそくまで、家の前で道路工事があった。次の朝、ホストファーザーが気にしてくれた。',
+          q: ['tom', 'Did the noise from the street bother you last night?', '昨日の夜、外の音がうるさくなかったかい。'],
           g: 'まったく気にならなかったと答える',
           b: ['Not in the least. I slept very well.', 'まったく。ぐっすり眠れました。', '気づかいに、強く「大丈夫」と答えている。'],
           o: ['I heard it only four or five times last night.', '昨日の夜、4、5回聞こえただけです。', '数を言うと、気にしていたように聞こえる。'],
@@ -179,9 +181,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['moore', 'It was a joy to talk with you. We’ll be in touch.', 'お話しできて楽しかったです。追ってご連絡します。'],
-        okay: ['moore', 'Thank you, Sora. Have a safe trip home.', 'ありがとう、Sora。気をつけて帰ってください。'],
-        miss: ['moore', 'You’re honest, and you never stop trying. I like that.', '正直で、最後まであきらめない。すばらしいことですよ。'],
+        best: ['moore', 'It was a joy to talk with you, Sora. We’ll be in touch.', 'お話しできてうれしかったですよ、Sora。追って連絡します。'],
+        okay: ['moore', 'That’s all for today, Sora. Have a safe trip home.', '今日はこれで終わりです、Sora。気をつけて帰ってください。'],
+        miss: ['moore', 'You’re honest, Sora, and you never stop trying. I like that.', '正直で、決してあきらめませんね、Sora。そこが好きですよ。'],
       },
     }),
     ep({
@@ -235,6 +237,7 @@ export default scenes({
           m: ['It’s necessary to be rich.', 'お金持ちになる必要があるよ。', 'not necessarily とは反対に近い意味。'],
         }),
         t('s5-12', ['that-makes-sense'], [
+          ['scene', '', '教授は、黒板に二つの意見を並べて書いた。'],
           ['moore', 'We read both sides of a case, so that we can see what each side misses.', '事件の両方の側を読むのは、それぞれが見落としていることに気づくためです。'],
         ], '筋が通っていると納得する',
         ['That makes sense.', 'なるほど、筋が通っていますね。', 'I’m glad you see it. That’s all for today, everyone.', '分かってもらえてうれしいです。みなさん、今日はここまで。', '説明に納得したときの、短くて知的な相づち。'],
@@ -250,9 +253,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['moore', 'You asked better questions than my college students!', '大学生よりもよい質問をしていましたよ！'],
-        okay: ['moore', 'I hope to see you in this room next year.', '来年、この教室で会えるといいですね。'],
-        miss: ['moore', 'A lecture with laughter is a lecture people remember.', '笑いのある講義は、みんなが覚えている講義ですよ。'],
+        lead: 'みんなが席を立つ中、教授が近づいてきた。',
+        best: ['moore', 'You asked better questions than my college students, Sora!', 'うちの大学生よりも、よい質問をしましたね、Sora！'],
+        okay: ['moore', 'I hope to see you in this room next year, Sora.', '来年、この教室で会えるといいですね、Sora。'],
+        miss: ['moore', 'People remember a lecture with laughter. Thank you, Sora.', '笑いのある講座は、みんなの記憶に残ります。ありがとう、Sora。'],
       },
     }),
     ep({
@@ -320,7 +324,7 @@ export default scenes({
           m: ['Generally speaking, you cried.', '一般的に言って、あなたは泣きました。', 'Generally speaking は「一般的に言うと」。一人の話には合わない。'],
         }),
         t('s5-17', ['i-doubt-it'], [
-          ['scene', '', '窓の外は、雲ひとつない青空。'],
+          ['scene', '', 'しばらく音楽の話でもり上がった。窓の外は、雲ひとつない青空。'],
           ['mia', 'We’re playing outside tonight. Do you think it’ll rain?', '今夜は外で演奏するの。雨、降ると思う？'],
         ], '降らないと思うと答える',
         ['I doubt it. There isn’t a cloud in the sky.', '降らないと思います。雲ひとつありませんから。', 'Great! Then stick around and see our show!', 'よかった！じゃあ、残って演奏を見ていって！', '「そうなるとは思わない」。理由を続けると説得力が出る。'],
@@ -336,9 +340,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['mia', 'You’d fit in here so well! I hope you get in!', 'この大学にぴったりだよ！受かるといいね！'],
-        okay: ['mia', 'See you at the concert, maybe?', 'コンサートで会えるかな？'],
-        miss: ['mia', 'We really hit it off, didn’t we? Come back soon!', '私たち、すごく気が合うね！また来てね！'],
+        lead: 'この大学の面接を受けたことも、Miaに話した。',
+        best: ['mia', 'You’d fit in here so well, Sora! I hope you get in!', 'Soraは、ここにぴったりだよ！受かるといいね！'],
+        okay: ['mia', 'I hope you get in, Sora! Then we can eat here every day.', '受かるといいね、Sora！そうしたら、毎日ここで食べられるよ。'],
+        miss: ['mia', 'You’re so much fun, Sora! I hope you get in!', 'Soraって、すごくおもしろい！受かるといいね！'],
       },
     }),
     ep({
@@ -393,6 +398,7 @@ export default scenes({
           m: ['It’s far from terrible to delicious.', 'ひどいからおいしいまでは遠いです。', '意味が通らない。'],
         }),
         t('s5-21', ['suit-yourself'], [
+          ['scene', '', '信号で止まると、Leoがにやりと笑った。'],
           ['leo', 'I’m going to stay up all night and finish my game.', '今夜は徹夜でゲームを終わらせるんだ。'],
           ['you', 'You have a test tomorrow!', '明日テストでしょう！'],
           ['leo', 'It’s only math. I’ll be fine.', 'ただの数学だよ。大丈夫だって。'],
@@ -410,9 +416,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['leo', 'Here we are! Get some dry clothes on, OK?', '着いたよ！ぬれた服を着がえてね。'],
-        okay: ['leo', 'Here we are. See you at school!', '着いたよ。また学校で！'],
-        miss: ['leo', 'Rainy days are fun with you, Sora! See you!', 'Soraといると雨の日も楽しいね！またね！'],
+        lead: '雨の中を10分ほど走ると、カーター家の明かりが見えてきた。',
+        best: ['leo', 'Here we are! Get some dry clothes on, OK?', '着いたよ！かわいた服に着がえてね。'],
+        okay: ['leo', 'Here we are! I’m getting better at driving!', '着いたよ！ぼくの運転、上手になってきたな！'],
+        miss: ['leo', 'Here we are! Rainy days are fun with you, Sora!', '着いたよ！Soraといると、雨の日も楽しいな！'],
       },
     }),
     ep({
@@ -452,11 +459,11 @@ export default scenes({
           m: ['Get up, Mr. Carter!', '起きてください、カーターさん！', 'もう起きて走っている人に言う言葉ではない。'],
         }),
         t('s5-24', ['keep-an-eye-on', 'leave-it-to-me'], [
-          ['helen', 'Sora, could you keep an eye on the soup? I have to make a call.', 'Sora、スープを見ていてくれる？電話をしないといけないの。'],
+          ['helen', 'Sora, could you keep an eye on the stew? I have to make a call.', 'Sora、シチューを見ていてくれる？電話をしないといけないの。'],
         ], '自信をもって引き受ける',
         ['Sure. Leave it to me.', 'はい。任せてください。', 'Thank you. I’ll be back in five minutes.', 'ありがとう。5分で戻るわ。', 'こげないように見ていてほしい、という頼みを引き受けている。'],
         ['OK, but I’m not very good at cooking.', 'はい、でも料理はあまり得意ではありません。', 'You only have to watch it! I’ll be back in five minutes.', '見ているだけでいいのよ！5分で戻るわ。', '正直だが、頼んだ人を不安にさせる。'],
-        ['My eye? In the soup?', '私の目？スープの中に？', 'No, no! Keep your eyes in your head! Just WATCH the soup!', 'ちがうわ！目は顔に付けておいて！スープを「見ていて」ってことよ！', 'keep an eye on ~ は「〜から目を離さないで見ている」。'],
+        ['My eye? In the stew?', '私の目？シチューの中に？', 'No, no! Keep your eyes in your head! Just WATCH the stew!', 'ちがうわ！目は顔に付けておいて！シチューを「見ていて」ってことよ！', 'keep an eye on ~ は「〜から目を離さないで見ている」。'],
         {
           s: '駅のベンチで、となりの人がかばんを置いて立ち上がった。',
           q: ['stranger', 'Could you keep an eye on my bag for a minute?', '少しの間、かばんを見ていていただけますか。'],
@@ -481,9 +488,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['helen', 'This kitchen will be so quiet without you.', 'あなたがいなくなったら、この台所も静かになるわね。'],
-        okay: ['tom', 'Who made this stew? It’s the best ever!', 'このシチュー、だれが作ったんだい。最高だよ！'],
-        miss: ['noah', 'Dinner is always fun with you, Sora!', 'Soraがいると、夕食がいつも楽しいね！'],
+        lead: 'シチューを食べながら、話は帰国の日のことになった。',
+        best: ['helen', 'This kitchen will be so quiet without you, Sora.', 'あなたがいなくなったら、この台所はとても静かになるわ、Sora。'],
+        okay: ['helen', 'My stew always tastes better when you’re here, Sora.', 'あなたがいると、いつもシチューがおいしくなるわ、Sora。'],
+        miss: ['helen', 'Dinner is always fun with you, Sora!', 'あなたとの夕食は、いつも楽しいわ、Sora！'],
       },
     }),
     ep({
@@ -501,14 +509,15 @@ export default scenes({
         ['It says that I am accepted as a student.', '学生として受け入れると書いてあります。', 'Accepted? You got in! Why are you so calm? We’re so proud of you!', '受け入れる？合格じゃない！どうしてそんなに冷静なの？ほこらしいわ！', '内容は正しいが、喜びが伝わらず、報告書のように聞こえる。'],
         ['I got it!', '分かりました！', 'I know you GOT it! It’s in your hands! But did you get IN?', '「受け取った」のは分かるわ！手に持ってるもの！「合格」したの？', 'I got it. は「分かった・手に入れた」。合格は I got in.'],
         {
-          s: 'Graceから電話。声がふるえている。',
-          q: ['grace', 'So? Did you hear from the music school?', 'それで？音楽学校から連絡はあった？'],
+          s: '海外の夏の講座に申しこんでいた。結果が出る日に、Graceから電話がかかってきた。',
+          q: ['grace', 'So? Did you hear about the summer program?', 'それで？夏の講座の結果は来た？'],
           g: '合格したと伝え、信じられない気持ちを表す',
           b: ['Yes! I got in! I can hardly believe it!', 'うん！受かったの！とても信じられない！', 'hardly があるので、can’t にしない。'],
           o: ['Yes. They sent me a very long email this morning.', 'うん。今朝、とても長いメールが来たよ。', 'じらされて、相手が落ち着かない。'],
           m: ['Yes! I can’t hardly get it in.', 'うん！それをほとんど入れられない。', 'hardly と not を重ねていて、get in の意味もずれている。'],
         }),
         t('s5-27', ['without-you'], [
+          ['scene', '', '荷物を持って外に出ると、となりのヒルさんが待っていた。'],
           ['hill', 'I heard the news, Sora! I always knew you could do it.', '聞いたよ、Sora！きみならできると、ずっと思っていた。'],
         ], 'あなたがいなければできなかったと、感謝する',
         ['I couldn’t have done it without you, Mr. Hill.', 'ヒルさんがいなければ、できませんでした。', 'Oh, I only talked about the weather!', 'おや、私は天気の話をしただけだよ！', '仮定法で「あなたのおかげ」という深い感謝を伝えている。'],
@@ -523,6 +532,7 @@ export default scenes({
           m: ['We could have done it with nobody.', 'だれもいなくてもできたよ。', '感謝とは反対の意味になっている。'],
         }),
         t('s5-28', ['give-my-regards'], [
+          ['scene', '', '空港に着くと、リード先生とEmmaが見送りに来ていた。'],
           ['reed', 'Congratulations, Sora. Please give my regards to your family.', 'おめでとう、Sora。ご家族によろしくお伝えください。'],
         ], '必ず伝えると答える',
         ['I will. They’ll be so happy to hear that.', 'はい、伝えます。家族もきっと喜びます。', 'Your parents must be proud.', 'ご両親もほこらしいでしょうね。', '伝言を引き受け、喜ぶ様子を足している。'],
@@ -566,9 +576,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['noah', 'Bye, Sora! No, not "bye." See you soon!', 'バイバイ、Sora！ううん、「バイバイ」じゃないね。またすぐにね！'],
-        okay: ['noah', 'Sora! You forgot your umbrella! Now you have to come back!', 'Sora！傘を忘れてるよ！これでまた来なきゃいけないね！'],
-        miss: ['noah', 'I wrote down all your funny lines, Sora! It’s my best book!', 'Soraのおもしろい言葉、全部書いておいたよ！ぼくのいちばんの本なんだ！'],
+        best: ['tom', 'We’ll leave your room just as it is, Sora.', 'きみの部屋は、このままにしておくよ、Sora。'],
+        okay: ['tom', 'The house will be too quiet without you, Sora.', 'きみがいないと、家が静かになりすぎるよ、Sora。'],
+        miss: ['tom', 'We’ll miss your funny English, Sora!', 'きみのおもしろい英語が聞けなくなるのは、さびしいよ、Sora！'],
       },
     }),
   ],

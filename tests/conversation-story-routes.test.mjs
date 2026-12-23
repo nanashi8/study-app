@@ -13,40 +13,24 @@ import {
 } from '../src/data/conversation/index.js'
 import { CONVERSATION_STAY_IDS } from '../src/data/conversation/stays.js'
 import {
-  advanceSession,
-  answerSession,
   closingLine,
   finishSession,
   learnedExpressionIds,
   openScenes,
   reviewOf,
   sessionBlocks,
-  sessionComplete,
   startScene,
   stayDay,
   stayFinished,
 } from '../src/lib/conversationStory.js'
 import { emptyConversationStay, normalizeConversationStory } from '../src/lib/conversationStoryState.js'
+import { play, playRandomly, random } from './conversation-story-play.mjs'
 import { exploreStay } from './conversation-story-states.mjs'
 
 const ANSWERS = ['best', 'okay', 'miss', 'unknown']
 
-const random = (seed) => {
-  let value = seed
-  return () => {
-    value = (value * 1103515245 + 12345) % 2147483648
-    return value / 2147483648
-  }
-}
-
-function play(stay, stayId, episodeId, answerOf) {
-  let session = startScene(stayId, stay, episodeId, { seed: 3 })
-  for (;;) {
-    session = answerSession(session, answerOf(session.items[session.cursor], session.cursor))
-    if (sessionComplete(session)) return session
-    session = advanceSession(session)
-  }
-}
+/** 仲がいちばん深い記録：全部の場面の、全部の気持ちを選んである。 */
+const deepest = (stayId) => Object.fromEntries(conversationStay(stayId).scenes.map((scene) => [scene.id, [0, 1, 2]]))
 
 test('たどり着ける状態の全件で行き止まりがなく、終わりはすべての場面を終えた1つだけになる', () => {
   for (const stayId of CONVERSATION_STAY_IDS) {
@@ -71,11 +55,16 @@ test('たどり着ける状態の全件で行き止まりがなく、終わり�
     assert.ok(samples.length > 80)
     for (const view of samples) {
       const ids = view.ids()
+      const done = (grade) => ({ ...emptyConversationStay(), order: ids, done: Object.fromEntries(ids.map((id) => [id, grade])) })
       for (const [grade, expected] of [['okay', view.min], ['best', view.max]]) {
-        const stay = { ...emptyConversationStay(), order: ids, done: Object.fromEntries(ids.map((id) => [id, grade])) }
+        const stay = done(grade)
         assert.equal(stayDay(stayId, stay), view.day)
         assert.deepEqual(openScenes(stayId, stay).map((scene) => scene.id), expected.map((at) => plan.scenes[at].id), `${stayId} ${grade}: ${ids.join(' ')}`)
       }
+      // 仲が深まって開くさそいも、行き先を足すだけで、いちばん狭い状態といちばん広い状態の間に入る
+      const close = new Set(openScenes(stayId, { ...done('okay'), hearts: deepest(stayId) }).map((scene) => scene.id))
+      assert.ok(view.min.every((at) => close.has(plan.scenes[at].id)), `${stayId}: ${ids.join(' ')}`)
+      assert.ok([...close].every((id) => view.max.some((at) => plan.scenes[at].id === id)), `${stayId}: ${ids.join(' ')}`)
     }
   }
 })
@@ -100,7 +89,7 @@ test('全部の場面で、どの答え方でも全問を通り、相手の返�
       const endings = new Set()
       const chats = new Set()
       for (const answer of ANSWERS) {
-        const session = play(emptyConversationStay(), stayId, scene.id, () => answer)
+        const session = play(startScene(stayId, emptyConversationStay(), scene.id, { seed: 3 }), answer)
         assert.deepEqual(session.items.map((item) => item.id), episode.turns.map((turn) => turn.id), scene.id)
         const blocks = sessionBlocks(session)
         assert.equal(blocks.filter((block) => block.type === 'answered').length, episode.turns.length)
@@ -121,7 +110,7 @@ test('全部の場面で、どの答え方でも全問を通り、相手の返�
   }
 })
 
-test('行く順番と答え方をでたらめに変えて100回過ごしても、毎回その滞在の表現を全部学んで365日目で終わる', () => {
+test('行く順番・答え方・選ぶ気持ちをでたらめに変えて100回過ごしても、毎回その滞在の表現を全部学んで365日目で終わる', () => {
   for (const stayId of CONVERSATION_STAY_IDS) {
     const { stage, scenes } = conversationStay(stayId)
     const all = conversationExpressionsForStage(stage).length
@@ -133,7 +122,7 @@ test('行く順番と答え方をでたらめに変えて100回過ごしても�
         const open = openScenes(stayId, stay)
         assert.ok(open.length, `${stayId} ${seed}回め: 行き先がない`)
         const scene = open[Math.floor(next() * open.length)]
-        const session = play(stay, stayId, scene.id, () => ANSWERS[Math.floor(next() * ANSWERS.length)])
+        const session = playRandomly(startScene(stayId, stay, scene.id, { seed: 3 }), next)
         stay = finishSession(stay, session).stay
       }
       // 端末の保存から読み戻しても、記録は変わらない

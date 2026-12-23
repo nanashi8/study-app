@@ -57,7 +57,7 @@ export default scenes({
         t('s3-01', ['take-a-seat', 'could-use'], [
           ['grant', 'Welcome, Sora. Please take a seat. Would you like some coffee?', 'ようこそ、Sora。おかけください。コーヒーはいかがですか。'],
         ], '席に着き、控えめにコーヒーをお願いする',
-        ['Thank you. I could use a cup.', 'ありがとうございます。いただけるとうれしいです。', 'Good. It’s a cold morning, isn’t it?', 'よかった。寒い朝ですね。', 'I could use ~. は「〜があるとありがたい」という控えめな希望。'],
+        ['Thank you. I could use a cup.', 'ありがとうございます。いただけるとうれしいです。', 'Good. It’s such a cold morning. Here you are.', 'よかった。とても寒い朝ですからね。はい、どうぞ。', 'I could use ~. は「〜があるとありがたい」という控えめな希望。'],
         ['Yes. Bring me one with milk and two sugars.', 'はい。ミルクと砂糖2つで持ってきて。', 'Haha, all right. You know what you like! Here you are.', 'あはは、分かりました。好みがはっきりしていますね！どうぞ。', '初日に社長へ命令している形。頼むなら please や Could I have ~? を使う。'],
         ['Where should I take it?', 'どこへ持っていけばいいですか。', 'The seat? No, leave it there! "Take a seat" means "sit down."', 'いすを？そのままで！take a seat は「すわる」という意味ですよ。', 'take a seat は「席に着く」。いすを運ぶのではない。'],
         {
@@ -112,9 +112,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['ben', 'You’re a natural! We’re lucky to have you.', '向いているね！来てくれて助かるよ。'],
-        okay: ['ben', 'Good start! See you after lunch.', '順調なスタートだね！お昼のあとに。'],
-        miss: ['ben', 'My first day was much worse, believe me! You’re doing fine.', 'ぼくの初日はもっとひどかったよ、本当に！大丈夫、大丈夫。'],
+        best: ['ben', 'You learn fast, Sora! We’re lucky to have you.', '覚えるのが早いね、Sora！来てくれて、うちは運がいいよ。'],
+        okay: ['ben', 'Good start, Sora! Call me if the paper runs out.', 'いいスタートだよ、Sora！紙がなくなったら、呼んでね。'],
+        miss: ['ben', 'My first day was much worse, Sora, believe me!', 'ぼくの初日は、もっとひどかったよ、Sora。本当だよ！'],
       },
     }),
     ep({
@@ -184,9 +184,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['grant', 'I heard you on the phone. You sounded like a professional!', '電話を聞いていましたよ。まるでプロでしたね！'],
-        okay: ['ben', 'You answered the phone all by yourself? Good job!', '一人で電話に出たの？よくやったね！'],
-        miss: ['ben', 'Phones scare everyone at first. Let’s practice together!', '電話は最初みんなこわいんだ。いっしょに練習しよう！'],
+        best: ['novak', 'Wait, is that you, Sora? You sound like a professional!', '待って、もしかしてSora？プロのような話し方ですね！'],
+        okay: ['novak', 'Wait, is that you, Sora? What a nice surprise!', '待って、もしかしてSora？うれしいおどろきです！'],
+        miss: ['novak', 'Haha! I know that voice. It’s you, Sora!', 'ふふっ！その声は知っています。Soraですね！'],
       },
     }),
     ep({
@@ -227,6 +227,7 @@ export default scenes({
           m: ['Something went down. Let’s go up.', '何かが下がった。上へ行こう。', 'come up の反対のつもりが、意味が通らない。'],
         }),
         t('s3-11', ['at-short-notice', 'at-your-convenience'], [
+          ['you', 'Thursday at two works for us.', '木曜日の2時で大丈夫です。'],
           ['novak', 'Thank you. I’m sorry to ask at such short notice.', 'ありがとうございます。急なお願いで申し訳ありません。'],
         ], '問題ないと伝えて、相手の都合に合わせると言う',
         ['Not a problem. We’re happy to meet at your convenience.', '問題ありません。ご都合に合わせてお会いします。', 'That’s very kind of you.', 'ご親切にありがとうございます。', '相手の気まずさをやわらげる、改まった返し方。'],
@@ -241,7 +242,7 @@ export default scenes({
           m: ['I didn’t notice you.', 'あなたに気づきませんでした。', 'notice を「気づく」という動詞に取っている。'],
         }),
         t('s3-12', ['in-person'], [
-          ['novak', 'Shall I send the photos by email?', '写真はメールでお送りしましょうか。'],
+          ['novak', 'About the photos for the book, shall I send them by email?', '本にのせる写真のことですが、メールでお送りしましょうか。'],
         ], 'できれば直接持ってきてほしいと頼む',
         ['If possible, could you bring them in person?', 'できれば、直接お持ちいただけますか。', 'Of course. I’ll bring them on Thursday.', 'もちろんです。木曜にお持ちします。', '「直接・本人が」は in person。if possible と could でていねいに頼む。'],
         ['Email is not good. We want to see real photos.', 'メールはよくないです。本物の写真が見たいんです。', 'I see. Then I’ll bring them on Thursday.', '分かりました。では木曜にお持ちします。', '希望は分かるが、相手の案を打ち消していて、頼む形になっていない。'],
@@ -256,9 +257,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['grant', 'Bluebird Books called me. They think you’re wonderful!', 'ブルーバード出版から電話がありましたよ。きみをほめていました！'],
-        okay: ['grant', 'Thursday at two. Good. I’ll be ready.', '木曜の2時ですね。よし。準備しておきます。'],
-        miss: ['novak', 'I enjoy our phone calls, Sora! See you on Thursday.', 'お電話がいつも楽しみです、Sora！では木曜に。'],
+        best: ['novak', 'You’re so easy to work with, Sora. See you on Thursday!', 'あなたとの仕事は、とても進めやすいです、Sora。木曜日に会いましょう！'],
+        okay: ['novak', 'Thursday at two, then. See you soon, Sora!', 'では、木曜日の2時に。もうすぐ会えますね、Sora！'],
+        miss: ['novak', 'I enjoy our phone calls, Sora! See you on Thursday.', 'あなたとの電話は楽しいです、Sora！木曜日に会いましょう。'],
       },
     }),
     ep({
@@ -291,7 +292,7 @@ export default scenes({
         ['No. He’s in a long meeting, so I don’t know when he’ll finish.', 'いいえ。長い会議中で、いつ終わるか分かりません。', 'Oh... I see. I’ll wait a little.', 'あら…そうですか。少し待ってみます。', '正直だが、お客さまを不安にさせる。分かる範囲で見通しを伝える。'],
         ['Someone tied him up with a rope.', 'だれかが彼をロープでしばりました。', 'With a ROPE? Should I call the police? Oh, he’s just BUSY!', 'ロープで？警察を呼びましょうか。ああ、「お忙しい」のですね！', 'be tied up は「手がはなせない」というたとえ。本当にしばられているのではない。'],
         {
-          s: 'カフェでアルバイト中。客が店主を呼んでほしいと言う。',
+          s: 'カフェでアルバイト中。Emmaのお母さんが、店主に用があって来た。',
           q: ['ward', 'Is Mr. Olsen here? I’d like to order a birthday cake.', 'オルセンさんはいる？誕生日ケーキを頼みたいの。'],
           g: '今は手がはなせないが、すぐ来ると伝える',
           b: ['He’s a little tied up now, but he’ll be here in a minute.', '今ちょっと手がはなせませんが、すぐに来ます。', '知り合いの客には、in a minute くらいの気軽さが合う。'],
@@ -330,9 +331,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['grant', 'Ms. Novak couldn’t stop talking about you. Excellent work!', 'ノバクさんがきみの話ばかりしていましたよ。すばらしい！'],
-        okay: ['grant', 'Everything went smoothly. Thank you, Sora.', '何もかもうまくいきました。ありがとう、Sora。'],
-        miss: ['grant', 'A meeting with laughter is a good meeting. Well done, Sora!', '笑いのある打ち合わせはよい打ち合わせです。よくやった、Sora！'],
+        lead: 'ノバクさんを見送ってもどると、グラントさんが待っていた。',
+        best: ['grant', 'Excellent work, Sora! Ms. Novak looked so happy.', 'すばらしい仕事でしたよ、Sora！ノバクさんは、とてもうれしそうでした。'],
+        okay: ['grant', 'Everything went smoothly. Thank you, Sora.', 'すべて順調に進みました。ありがとう、Sora。'],
+        miss: ['grant', 'A meeting with laughter is a good meeting. Well done, Sora!', '笑いのある打ち合わせは、よい打ち合わせです。よくやりましたね、Sora！'],
       },
     }),
     ep({
@@ -359,6 +361,7 @@ export default scenes({
           m: ['The water is sorry.', '水が残念に思っています。', '水を主語にして、責任をのがれているように聞こえる。'],
         }),
         t('s3-18', ['wont-happen-again'], [
+          ['scene', '', 'Benと二人で、グラントさんの部屋へ報告に行った。'],
           ['grant', 'Everyone makes mistakes, Sora. What matters is what you do next.', 'だれでも失敗はしますよ、Sora。大切なのは、次にどうするかです。'],
         ], 'すぐ対応して、二度としないと約束する',
         ['I’ll call them right away. It won’t happen again.', 'すぐに電話します。二度とないようにします。', 'That’s exactly what I wanted to hear.', 'その言葉が聞きたかったのです。', '今すること→これからの約束。信頼を取りもどす言い方。'],
@@ -388,6 +391,7 @@ export default scenes({
           m: ['Do you need a finger?', '指が必要ですか。', '「手伝い」の意味になるのは hand だけ。'],
         }),
         t('s3-20', ['call-it-a-day'], [
+          ['scene', '', '二人で手を動かしているうちに、窓の外はすっかり暗くなった。'],
           ['ben', 'Done! It’s almost seven. Let’s call it a day.', '終わった！もうすぐ7時だ。今日はここまでにしよう。'],
         ], '賛成して、手伝ってくれたお礼を言う',
         ['Good idea. Thank you so much for your help, Ben.', 'そうしましょう。手伝ってくれて本当にありがとうございました、Ben。', 'Anytime. See you tomorrow!', 'いつでもどうぞ。また明日！', '仕事を終える提案に賛成し、お礼で締めくくっている。'],
@@ -403,9 +407,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['grant', 'You turned a mistake into trust. That’s not easy to do.', '失敗を信頼に変えましたね。簡単にできることではありません。'],
-        okay: ['ben', 'Tomorrow will be easier. Get some rest!', '明日はもっと楽になるよ。ゆっくり休んで！'],
-        miss: ['ben', 'We fixed it together. That’s what a team is for!', 'いっしょに解決したね。チームはそのためにあるんだ！'],
+        lead: '帰りじたくをしていると、グラントさんが顔を出した。',
+        best: ['grant', 'You turned a mistake into trust, Sora. That’s not easy to do.', '失敗を信頼に変えましたね、Sora。なかなかできないことですよ。'],
+        okay: ['grant', 'Tomorrow will be easier, Sora. Get some rest!', '明日は、もっと楽になりますよ、Sora。ゆっくり休んでください！'],
+        miss: ['grant', 'You two fixed it together. That’s what a team is for!', '二人で解決しましたね。チームは、そのためにあるんです！'],
       },
     }),
     ep({
@@ -445,6 +450,7 @@ export default scenes({
           m: ['Please check my barbecue.', '私のバーベキューを調べてください。', '何を確かめるのかがちがっている。'],
         }),
         t('s3-23', ['out-of-order'], [
+          ['scene', '', '席にもどると、Benが印刷機の前で頭をかかえていた。'],
           ['ben', 'Oh no. The printer is out of order again.', 'うわ。プリンターがまた故障中だ。'],
         ], '修理を頼もうかと申し出る',
         ['Shall I call the repair service?', '修理の人に電話しましょうか。', 'Yes, please. The number is on the wall.', 'お願い。番号は壁にあるよ。', '故障だと受け取り、自分にできることを申し出ている。'],
@@ -459,6 +465,7 @@ export default scenes({
           m: ['You didn’t order it.', '注文しなかったからです。', 'order を「注文する」と取っている。'],
         }),
         t('s3-24', ['fill-out-hand-in'], [
+          ['scene', '', '修理の人が来ることになった。ほっとしたBenが、一枚の用紙を持ってきた。'],
           ['ben', 'Could you fill out this form and hand it in by five?', 'この用紙に記入して、5時までに提出してくれる？'],
         ], '引き受けて、だれに出せばよいかを確かめる',
         ['Sure. Who should I give it to?', 'はい。だれに渡せばいいですか。', 'To Mr. Grant. Thanks.', 'グラントさんに。ありがとう。', '引き受けてから、必要なことだけを確かめている。'],
@@ -474,9 +481,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['grant', 'You’re easy to talk to, Sora. That’s a gift.', 'きみは話しやすいですね、Sora。それは才能ですよ。'],
-        okay: ['grant', 'Well, back to work! Enjoy your tea.', 'さて、仕事に戻りましょう！お茶をごゆっくり。'],
-        miss: ['ben', 'This kitchen is my favorite classroom, thanks to you!', 'おかげで、この給湯室がいちばん好きな教室だよ！'],
+        lead: '用紙を書き終えて、グラントさんの机へ持っていった。',
+        best: ['grant', 'Perfect, and it’s only three o’clock! You’re a great help, Sora.', '完ぺきです。しかも、まだ3時ですよ！とても助かります、Sora。'],
+        okay: ['grant', 'Thank you, Sora. Now go and finish your tea.', 'ありがとう、Sora。さあ、お茶の残りを飲んできてください。'],
+        miss: ['grant', 'You write very clearly, Sora. Thank you!', 'とても読みやすい字ですね、Sora。ありがとう！'],
       },
     }),
     ep({
@@ -519,8 +527,8 @@ export default scenes({
           ['ben', 'We’re all going out for pizza tonight. Want to join us?', '今夜みんなでピザを食べに行くんだ。いっしょに来ない？'],
           ['scene', '', '今夜は、ホストマザーの誕生日の夕食がある。'],
         ], '理由を言って、またの機会にしてもらう',
-        ['I have a family dinner. Can I take a rain check?', '家族の夕食があって。またの機会にしてもいいですか。', 'Of course! How about next Friday?', 'もちろん！来週の金曜はどう？', '断るだけでなく「次はぜひ」という気持ちが伝わる。'],
-        ['No. I have something better to do tonight.', 'いいえ。今夜はもっといい予定があるので。', 'Oh, OK... Have fun, then. Maybe next Friday?', 'あ、そっか…楽しんで。来週の金曜はどうかな。', '正直でも、さそってくれた人をがっかりさせる。'],
+        ['I have a family dinner. Can I take a rain check?', '家族の夕食があって。またの機会にしてもいいですか。', 'Of course! Let’s go next Friday.', 'もちろん！来週の金曜に行こう。', '断るだけでなく「次はぜひ」という気持ちが伝わる。'],
+        ['No. I have something better to do tonight.', 'いいえ。今夜はもっといい予定があるので。', 'Oh, OK... Have fun, then. Let’s go next Friday.', 'あ、そっか…楽しんで。来週の金曜に行こうね。', '正直でも、さそってくれた人をがっかりさせる。'],
         ['It’s raining. Let me check outside.', '雨ですね。外を確かめてきます。', 'It isn’t raining! "Rain check" means "maybe next time"!', '降ってないよ！rain check は「また今度」って意味だよ！', 'もとは雨で中止になった試合の振替券。今は「次の機会に」の意味で使う。'],
         {
           s: 'Leoが、試験の前の晩に映画へさそってきた。',
@@ -547,9 +555,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['grant', 'There will always be a desk for you here, Sora.', 'ここにはいつでもきみの席がありますよ、Sora。'],
-        okay: ['ben', 'Don’t be a stranger! Come and see us, OK?', '遠慮しないで！また顔を見せてね。'],
-        miss: ['ben', 'I’ll miss your funny lines, Sora. Come back soon!', 'きみのおもしろい一言が聞けなくなるのはさびしいよ。また来てね！'],
+        best: ['grant', 'There will always be a desk for you here, Sora.', 'ここには、いつでもきみの席がありますよ、Sora。'],
+        okay: ['grant', 'Come and see us anytime, Sora.', 'いつでも会いに来てください、Sora。'],
+        miss: ['grant', 'We’ll miss your funny lines, Sora. Come back soon!', 'きみのおもしろい言葉が聞けなくなるのは、さびしいです、Sora。また来てくださいね！'],
       },
     }),
   ],

@@ -87,6 +87,7 @@ export default scenes({
         t('j4-03', ['i-agree-with', 'i-think-so-too'], [
           ['grace', 'We can bake cookies at my house. Then we don’t need a kitchen here.', '私の家でクッキーを焼けるよ。そうすれば、ここにキッチンはいらないわ。'],
           ['leo', 'That’s smart! I think so, too.', '頭いい！ぼくもそう思う。'],
+          ['reed', 'Good thinking! How about you, Sora?', 'よい考えですね！Soraはどうですか。'],
         ], 'Graceに賛成する',
         ['I agree with Grace.', 'Graceに賛成です。', 'Then it’s decided. Our class will open a cafe!', 'では決まりですね。このクラスはカフェを開きます！', '人の意見に賛成するときは agree with ~。'],
         ['Grace’s house has a very big and nice kitchen.', 'Graceの家には大きくてすてきなキッチンがあります。', 'So you like the plan? Good. Our class will open a cafe!', 'つまり賛成ですね？よろしい。このクラスはカフェを開きます！', '賛成らしいことは分かるが、賛成だとは言っていない。'],
@@ -114,8 +115,8 @@ export default scenes({
           m: ['Sure! It’s a train.', 'もちろん！電車です。', '質問の答えになっていない。'],
         }),
         t('j4-34', ['what-if'], [
-          ['grace', 'We can put the tables in the school garden.', '学校の庭にテーブルを並べられるね。'],
-          ['emma', 'That sounds lovely. But what if it rains?', 'すてき。でも、もし雨が降ったらどうする？'],
+          ['grace', 'And we need places to sit. We can put the tables in the school garden.', 'それに、座る所もいるね。校庭にテーブルを置けるよ。'],
+          ['emma', 'That sounds lovely. But what if it rains?', 'すてきだね。でも、雨が降ったらどうする？'],
         ], '雨なら学校のホールを使えばよいと答える',
         ['If it rains, we can use the school hall.', '雨なら、学校のホールを使えばいいよ。', 'Perfect! Now I’m not worried at all.', '完ぺき！これで何も心配ないね。', 'What if ~? には「そのときどうするか」を答える。if の中は、未来のことでも現在形。'],
         ['It won’t rain. The weather is always good here.', '降らないよ。ここはいつも天気がいいもの。', 'I hope you’re right! But let’s ask for the school hall, too.', 'そうだといいけど！でも、学校のホールもお願いしておこうよ。', '前向きだが、「もし降ったら」という心配に答えていない。'],
@@ -130,9 +131,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['reed', 'That was a real discussion. I’m proud of you all.', '本物の話し合いができましたね。みなさんをほこりに思います。'],
-        okay: ['reed', 'We have a plan. Good work, everyone.', '計画ができました。みなさん、お疲れさま。'],
-        miss: ['grace', 'Sora, your ideas helped us a lot. Come and bake with me!', 'Sora、あなたの考えのおかげよ。いっしょに焼きに来てね！'],
+        best: ['reed', 'That was a real discussion. I’m proud of you all.', '本物の話し合いでしたね。みんな、りっぱでしたよ。'],
+        okay: ['reed', 'We have a plan now. Good work, everyone.', 'これで計画ができました。みんな、よくやりました。'],
+        miss: ['reed', 'You shared your ideas in English, Sora. That helps everyone.', '英語で考えを伝えてくれましたね、Sora。みんなの助けになりますよ。'],
       },
     }),
     ep({
@@ -201,9 +202,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['bell', 'You asked very politely. Teachers love that!', 'とてもていねいな頼み方だったね。先生はうれしいよ！'],
-        okay: ['bell', 'Good luck with your cafe!', 'カフェ、がんばって！'],
-        miss: ['bell', 'You were brave to come here. Knock on my door anytime!', 'よく来てくれたね。いつでもノックしてね！'],
+        best: ['bell', 'You asked very politely, Sora. Teachers love that!', 'とてもていねいなたのみ方だったよ、Sora。先生はうれしいものだ！'],
+        okay: ['bell', 'The cafe is a good idea, Sora. I’ll come and visit.', 'カフェはいい考えだね、Sora。わたしも行くよ。'],
+        miss: ['bell', 'You were brave to come here, Sora. Knock on my door anytime!', '勇気を出して来たね、Sora。いつでもノックしなさい！'],
       },
     }),
     ep({
@@ -286,9 +287,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['leo', 'You always know what to say, Sora. Thanks!', 'Soraはいつも、いい言葉をかけてくれるね。ありがとう！'],
-        okay: ['leo', 'Come to our next game, OK?', '次の試合、見に来てね！'],
-        miss: ['emma', 'We laughed so much today! Thank you, Sora.', '今日はたくさん笑ったね！ありがとう、Sora。'],
+        best: ['leo', 'I came here so sad, but now I’m smiling. Thanks, Sora!', 'ここへ来たときは悲しかったのに、今は笑ってるよ。ありがとう、Sora！'],
+        okay: ['leo', 'I feel better now. Come to our next game, OK?', '元気が出てきた。次の試合、見に来てよ。'],
+        miss: ['leo', 'I was sad this morning, but you made me laugh, Sora!', '朝は悲しかったのに、Soraのおかげで笑えたよ！'],
       },
     }),
     ep({
@@ -343,9 +344,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['noah', 'We’re friends again! Thank you, Sora!', '仲直りできたよ！ありがとう、Sora！'],
-        okay: ['noah', 'I gave him my letter. He smiled!', '手紙をわたしたら、笑ってくれたよ！'],
-        miss: ['noah', 'He forgave me! See? Mistakes are OK, Sora!', '許してくれたよ！ほら、まちがえても大丈夫だね、Sora！'],
+        lead: '「sorry」のつづりを教えると、Noahは真けんな顔で、手紙を書きはじめた。',
+        best: ['noah', 'I’m finished! I think he’ll smile when he reads it.', 'できた！読んだら、きっと笑ってくれると思う。'],
+        okay: ['noah', 'I’m finished! I’ll give it to him tomorrow.', 'できた！明日わたすよ。'],
+        miss: ['noah', 'I’m finished! You help me, and I help you with English. We’re a good team!', 'できた！Soraはぼくを助けて、ぼくは英語を教える。いいチームだね！'],
       },
     }),
     ep({
@@ -400,9 +402,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['reed', 'You can write to anyone in the world now.', 'これで世界中のだれにでも書けますね。'],
-        okay: ['reed', 'Click "send"! Now we wait.', '送信を押して！あとは待つだけです。'],
-        miss: ['reed', 'Checking before sending is always a good idea. Well, send it!', '送る前に確かめるのは、いつでもよいことです。さあ、送りましょう！'],
+        best: ['reed', 'You can write to anyone in the world now.', 'これで、世界中のだれにでも手紙が書けますね。'],
+        okay: ['reed', 'Click “send”! Now we wait.', '「送信」をおして！あとは待つだけです。'],
+        miss: ['reed', 'Checking before sending is always a good idea. Now, send it!', '送る前に確かめるのは、いつでもよいことです。さあ、送りましょう！'],
       },
     }),
     ep({
@@ -428,6 +430,7 @@ export default scenes({
           m: ['It’s going to the gym.', 'それは体育館へ行くところです。', 'it が何か分からず、行き先の話になっている。'],
         }),
         t('j4-21', ['why-dont-you'], [
+          ['scene', '', '昼をすぎても、お客さんの列は続いた。'],
           ['emma', 'You look tired, Sora. Why don’t you take a break?', '疲れてるみたいだね、Sora。休んだらどう？'],
         ], 'すすめを受けて、このあと休むと答える',
         ['Thanks. I’ll rest after this table.', 'ありがとう。このテーブルが終わったら休むね。', 'Good. I saved some juice for you.', 'よかった。ジュースを取っておいたよ。', 'すすめてくれた気持ちにお礼を言い、どうするかを答える。'],
@@ -442,7 +445,7 @@ export default scenes({
           m: ['Because I don’t like stories.', '物語が好きではないからです。', '理由を答えてしまっている。'],
         }),
         t('j4-22', ['never-mind'], [
-          ['leo', 'Oh no! I dropped all the cookies! I’m so sorry!', 'うわっ！クッキーを全部落としちゃった！本当にごめん！'],
+          ['leo', 'Oh no! I dropped a whole box of cookies! I’m so sorry!', 'ああ、しまった！クッキーを1箱、全部落としちゃった！本当にごめん！'],
         ], '気にしないように言って、いっしょに片付けようとする',
         ['Never mind. Let’s clean it up.', '気にしないで。片付けよう。', 'Thank you, Sora. I’ll get the broom.', 'ありがとう、Sora。ほうきを取ってくるよ。', '失敗した人を安心させる言葉と、次にすることを続けている。'],
         ['Oh, Leo! You need to be more careful next time!', 'もう、Leo！次はもっと気をつけてよ！', 'I know, I know... I’ll get the broom.', '分かってる…ほうきを取ってくるよ。', '言いたくなる気持ちは分かるが、落ちこんでいる人を追いつめる。'],
@@ -456,6 +459,7 @@ export default scenes({
           m: ['I have no mind.', '私には心がありません。', 'mind は「気にする」という動詞。'],
         }),
         t('j4-23', ['not-at-all'], [
+          ['scene', '', '片づけ終わると、旅行中の家族が声をかけてきた。'],
           ['tourist', 'Thank you for the wonderful cookies. My children loved them.', 'すてきなクッキーをありがとう。子どもたちも大喜びでした。'],
         ], '初めて会ったお客さんのお礼に、ていねいに返す',
         ['Not at all. Please come again next year.', 'どういたしまして。来年もぜひいらしてください。', 'We will! What a lovely class.', 'そうします！すてきなクラスですね。', '少し改まったお礼への返事。You’re welcome. と言ってもよい。'],
@@ -471,9 +475,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['emma', 'We sold everything! This was the best day ever!', '全部売り切れたよ！最高の一日だったね！'],
-        okay: ['emma', 'We did it! Let’s clean the room together.', 'やったね！みんなで部屋を片付けよう。'],
-        miss: ['emma', 'Everyone was smiling, Sora. That’s what matters!', 'みんな笑顔だったよ、Sora。それがいちばん大事！'],
+        best: ['emma', 'Did you hear that, Sora? They loved our cookies!', '聞いた、Sora？わたしたちのクッキー、気に入ってくれたよ！'],
+        okay: ['emma', 'They liked our cookies, Sora! We don’t have many left.', 'クッキー、好評だね、Sora！もう少ししか残ってないよ。'],
+        miss: ['emma', 'Look, Sora! Their children are smiling at you.', '見て、Sora！あの人の子どもたち、Soraに笑いかけてるよ。'],
       },
     }),
     ep({
@@ -556,9 +560,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['reed', 'You should be proud of yourself, Sora.', '自分をほこりに思っていいのですよ、Sora。'],
-        okay: ['reed', 'Thank you, Sora. Let’s give a big hand!', 'ありがとう、Sora。大きな拍手を！'],
-        miss: ['grace', 'You answered every question! That takes courage.', '全部の質問に答えたね！勇気がいることだよ。'],
+        best: ['reed', 'You should be proud of yourself, Sora.', '自分をほめてあげてくださいね、Sora。'],
+        okay: ['reed', 'Everyone, let’s give Sora a big hand!', 'みなさん、Soraに大きな拍手を！'],
+        miss: ['reed', 'You answered every question, Sora. That takes courage.', '全部の質問に答えましたね、Sora。勇気のいることですよ。'],
       },
     }),
     ep({
@@ -590,7 +594,7 @@ export default scenes({
         ['Don’t worry. You’ll make new friends soon.', '心配しないで。すぐに新しい友だちができるよ。', 'But you’re special! Come back soon, OK?', 'でもSoraは特別なの！すぐ戻ってきてね。', '励ましのつもりでも、自分はさびしくないように聞こえる。'],
         ['I won’t miss my plane.', '飛行機に乗りおくれないよ。', 'I hope not! But I’m talking about YOU, not the plane!', 'そう願うけど！飛行機じゃなくて、Soraの話をしてるの！', 'miss には「乗りおくれる」の意味もあるが、人に使うと「会えなくてさびしい」。'],
         {
-          s: '電車でとなりに座った人と、家族の話になった。留学に出て1か月。',
+          s: '電車でとなりに座った人と、日本にいる家族の話になった。',
           q: ['stranger', 'Your family is far away. How do you feel?', 'ご家族は遠くにいるのですね。どんな気持ちですか。'],
           g: '家族に会えなくてさびしいと伝える',
           b: ['I miss my family very much.', '家族に会えなくて、とてもさびしいです。', '今の気持ちなら現在形で I miss ~.'],
@@ -655,9 +659,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['noah', 'Bye, Sora! You’re the best! Come back soon!', 'バイバイ、Sora！最高だよ！早く戻ってきてね！'],
-        okay: ['noah', 'Bye, Sora! I’ll write to you every week!', 'バイバイ、Sora！毎週手紙を書くね！'],
-        miss: ['noah', 'Bye, Sora! I’ll never forget your funny English!', 'バイバイ、Sora！Soraのおもしろい英語、ずっと忘れないよ！'],
+        best: ['helen', 'We’re so proud of you, Sora.', 'あなたは、うちの自まんの子よ、Sora。'],
+        okay: ['helen', 'You’ll be fine, Sora. I know it.', 'あなたなら大丈夫よ、Sora。分かっているわ。'],
+        miss: ['helen', 'I’ll miss your funny English, Sora!', 'あなたのおもしろい英語が聞けなくなるのは、さびしいわ、Sora！'],
       },
     }),
   ],

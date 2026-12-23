@@ -4,10 +4,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { conversationReviewProblems, conversationReviewUnits, readConversationReview } from '../scripts/checks/conversation-story.mjs'
 import { CONVERSATION_EPISODES, CONVERSATION_EXPRESSIONS, CONVERSATION_TURNS } from '../src/data/conversation/index.js'
+import { CONVERSATION_SIDES } from '../src/data/conversation/sides.js'
 
 test('全問・全場面・全表現・滞在の言葉を読んだ記録が、今の中身と合っている', () => {
   const units = conversationReviewUnits()
-  assert.equal(units.size, CONVERSATION_TURNS.length + CONVERSATION_EPISODES.length + CONVERSATION_EXPRESSIONS.length + 6)
+  assert.equal(units.size, CONVERSATION_TURNS.length + CONVERSATION_EPISODES.length + CONVERSATION_EXPRESSIONS.length + CONVERSATION_SIDES.length + 6)
   assert.deepEqual(conversationReviewProblems(), [])
   assert.ok(readConversationReview().fixes.length > 0)
 })

@@ -596,7 +596,8 @@ function settledCustomLibrary(state) {
  */
 export function mergePersistedState(persistedState, currentState) {
   const merged = { ...currentState, ...(isPlainRecord(persistedState) ? persistedState : {}) }
-  return { ...merged, ...settledCustomLibrary(merged) }
+  // 保存の版が同じ記録は migrate を通らない。会話表現の記録は、あとから足した欄がない形でも読めるように、読み戻すたびにそろえる。
+  return { ...merged, conversationStory: normalizeConversationStory(merged.conversationStory), ...settledCustomLibrary(merged) }
 }
 
 export function migratePersistedState(persistedState) {

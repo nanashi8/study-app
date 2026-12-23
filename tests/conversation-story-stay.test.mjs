@@ -7,34 +7,29 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { CONVERSATION_EPISODES, conversationEpisode, conversationStay } from '../src/data/conversation/index.js'
 import { CONVERSATION_PEOPLE, CONVERSATION_PLACES } from '../src/data/conversation/people.js'
+import { CONVERSATION_SIDES } from '../src/data/conversation/sides.js'
 import { CONVERSATION_SKILLS, CONVERSATION_STAY_IDS } from '../src/data/conversation/stays.js'
 import {
-  answerSession,
-  advanceSession,
   comingScenes,
   conversationSkills,
   finishSession,
   openScenes,
   peopleMet,
   placesInReach,
-  sessionComplete,
   startScene,
   stayDay,
   stayPeriod,
   visitablePeople,
 } from '../src/lib/conversationStory.js'
 import { emptyConversationStay } from '../src/lib/conversationStoryState.js'
+import { play, random } from './conversation-story-play.mjs'
 import { exploreStay } from './conversation-story-states.mjs'
 
 const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.length
 
 /** 行き先を seed で選びながら滞在を最後まで過ごし、場面を選ぶ前ごとの広がりを返す。 */
 function live(stayId, seed, answerOf = () => 'best') {
-  let value = seed
-  const next = () => {
-    value = (value * 1103515245 + 12345) % 2147483648
-    return value / 2147483648
-  }
+  const next = random(seed)
   let stay = emptyConversationStay()
   const steps = []
   for (;;) {
@@ -50,13 +45,8 @@ function live(stayId, seed, answerOf = () => 'best') {
       skills: conversationSkills(stayId, stay).length,
     })
     if (!open.length) return { steps, stay }
-    let session = startScene(stayId, stay, open[Math.floor(next() * open.length)].id)
-    for (;;) {
-      session = answerSession(session, answerOf(next))
-      if (sessionComplete(session)) break
-      session = advanceSession(session)
-    }
-    stay = finishSession(stay, session).stay
+    const session = startScene(stayId, stay, open[Math.floor(next() * open.length)].id)
+    stay = finishSession(stay, play(session, () => answerOf(next), () => Math.floor(next() * 3))).stay
   }
 }
 
@@ -104,7 +94,7 @@ test('全部の場所・全部の登場人物に会い、日数で開く所は�
   assert.deepEqual(Object.keys(CONVERSATION_PLACES).filter((place) => !usedPlaces.has(place)), [])
   const speakers = new Set(CONVERSATION_EPISODES.flatMap((episode) => [
     episode.who,
-    ...Object.values(episode.end).map((line) => line.who),
+    ...['best', 'okay', 'miss'].map((grade) => episode.end[grade].who),
     ...episode.turns.flatMap((turn) => [...turn.cue, ...turn.again.cue].map((line) => line.who)),
   ]))
   assert.deepEqual(Object.keys(CONVERSATION_PEOPLE).filter((person) => !speakers.has(person)), [])
@@ -124,6 +114,7 @@ test('教材の画面・滞在の進み・場面の題と始まりの文言に�
     ...screens.map((name) => [name, readFileSync(new URL(`../src/screens/${name}`, import.meta.url), 'utf8').replace(/\/\/.*$/gm, '')]),
     ...CONVERSATION_STAY_IDS.map((stayId) => [stayId, JSON.stringify(conversationStay(stayId))]),
     ...CONVERSATION_EPISODES.map((episode) => [episode.id, `${episode.title} ${episode.call}`]),
+    ...CONVERSATION_SIDES.map((side) => [side.id, `${side.title} ${side.call} ${side.end}`]),
   ]
   assert.deepEqual(texts.filter(([, text]) => /章|チャプター|chapter/i.test(text)).map(([where]) => where), [])
 })

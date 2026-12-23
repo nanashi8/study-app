@@ -8,12 +8,36 @@ import senior2 from './senior-2.js'
 import senior3 from './senior-3.js'
 import senior4 from './senior-4.js'
 import senior5 from './senior-5.js'
+import heartsJ1 from './hearts-j1.js'
+import heartsJ2 from './hearts-j2.js'
+import heartsJ3 from './hearts-j3.js'
+import heartsJ4 from './hearts-j4.js'
+import heartsS1 from './hearts-s1.js'
+import heartsS2 from './hearts-s2.js'
+import heartsS3 from './hearts-s3.js'
+import heartsS4 from './hearts-s4.js'
+import heartsS5 from './hearts-s5.js'
 import { CONVERSATION_STAYS } from './stays.js'
 
 const FILES = [junior1, junior2, junior3, junior4, senior1, senior2, senior3, senior4, senior5]
+const HEARTS = [heartsJ1, heartsJ2, heartsJ3, heartsJ4, heartsS1, heartsS2, heartsS3, heartsS4, heartsS5]
+const minds = Object.assign({}, ...HEARTS.map((file) => file.minds))
+const moments = Object.assign({}, ...HEARTS.map((file) => file.moments))
+
+// 選択肢ごとに、そう言われた相手の気持ち（thought）を付け、場面の終わりに気持ちを選ぶひとこと（moment）を付ける。
+const feel = (choices, thoughts) => choices.map((choice) => ({ ...choice, thought: thoughts[choice.grade] }))
+const withHearts = (episode) => ({
+  ...episode,
+  moment: moments[episode.id],
+  turns: episode.turns.map((turn) => ({
+    ...turn,
+    choices: feel(turn.choices, minds[turn.id].turn),
+    again: { ...turn.again, choices: feel(turn.again.choices, minds[turn.id].again) },
+  })),
+})
 
 export const CONVERSATION_EXPRESSIONS = Object.freeze(FILES.flatMap((file) => file.expressions))
-export const CONVERSATION_EPISODES = Object.freeze(FILES.flatMap((file) => file.episodes))
+export const CONVERSATION_EPISODES = Object.freeze(FILES.flatMap((file) => file.episodes.map(withHearts)))
 export const CONVERSATION_TURNS = Object.freeze(CONVERSATION_EPISODES.flatMap((episode) => episode.turns))
 
 const byId = (items) => new Map(items.map((item) => [item.id, item]))

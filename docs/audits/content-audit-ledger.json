@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-23T13:38:20.817Z",
+  "auditedAt": "2026-12-23T15:55:31.729Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 44583,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "01119b99496c0812b0beffd6b4dfb206f02334c6906bc24e70413299731449f0"
+    "overallContentSha256": "c3e9c35cdfd68c70c1a5724ed0fb8de58a2cf2e15679ad8b65c6758326555c4e"
   },
   "completionCriteria": [
     "全33教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -119,8 +119,8 @@
       "coverage": "数学の入試の計算の21単元×20問：全問の出どころの入試（試験・小問・公開のURL）、全段の正しい一手・考え方・式・説明つきの誤りの一手、全段を計算し直す検算、KaTeX の表示、全問を読んだ記録の指紋、画面（入口・一手を選ぶ・段が積み上がって送られる・結果）"
     },
     "conversation": {
-      "command": "node scripts/checks/conversation-story.mjs && node --test tests/conversation-story-range.test.mjs tests/conversation-story-routes.test.mjs tests/conversation-story-stay.test.mjs tests/conversation-story-choices.test.mjs tests/conversation-story-review.test.mjs tests/conversation-story-revisit.test.mjs tests/conversation-story-screen.test.mjs",
-      "coverage": "会話表現の全表現・全場面・全問題と別の会話の復習：学習指導要領の使用場面と働きの網羅、熟語教材の会話表現との対応、3段階の選択肢と理由・相手の返事、どの選び方でも全部の表現を通ること、滞在の日数で行ける場所・人・行き先が広がること、惜しい・まちがいの復習、全問を読んだ記録の指紋、画面（町・会話・一覧・記録）"
+      "command": "node scripts/checks/conversation-story.mjs && node scripts/checks/conversation-joints.mjs && node --test tests/conversation-story-joints.test.mjs tests/conversation-story-relations.test.mjs tests/conversation-story-thoughts.test.mjs tests/conversation-story-range.test.mjs tests/conversation-story-routes.test.mjs tests/conversation-story-stay.test.mjs tests/conversation-story-choices.test.mjs tests/conversation-story-review.test.mjs tests/conversation-story-revisit.test.mjs tests/conversation-story-screen.test.mjs",
+      "coverage": "会話表現の全表現・全場面・全問題と別の会話の復習：学習指導要領の使用場面と働きの網羅、熟語教材の会話表現との対応、3段階の選択肢と理由・相手の返事、どの選び方でも全部の表現を通ること、滞在の日数で行ける場所・人・行き先が広がること、惜しい・まちがいの復習、全問を読んだ記録の指紋、どの選び方でも隣り合うせりふがつながること（つなぎ目を読んだ記録）、そう言われた相手の気持ち、気持ちを選ぶ選択で変わる仲と、仲で開く会話・さそい・場面、画面（町・会話・一覧・記録・前の版の記録の続き）"
     },
     "basicReading": {
       "command": "npm run audit:basic-reading && node --test tests/basic-reading-content.test.mjs tests/basic-reading-vocab.test.mjs tests/basic-reading-structures.test.mjs tests/basic-reading-screens.test.mjs",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "3cea8f9864661b499ee9092d4f4a47e069523bd1c355b0aa6bffcc21481c47b2",
+    "sha256": "f834ec0636933384319c86ea1da3caaadb59ef6c28fc8911d966cccf01728e0f",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -261,12 +261,15 @@
       "tests/content-top-layout.test.mjs",
       "tests/content-truth-inspection.test.mjs",
       "tests/conversation-story-choices.test.mjs",
+      "tests/conversation-story-joints.test.mjs",
       "tests/conversation-story-range.test.mjs",
+      "tests/conversation-story-relations.test.mjs",
       "tests/conversation-story-review.test.mjs",
       "tests/conversation-story-revisit.test.mjs",
       "tests/conversation-story-routes.test.mjs",
       "tests/conversation-story-screen.test.mjs",
       "tests/conversation-story-stay.test.mjs",
+      "tests/conversation-story-thoughts.test.mjs",
       "tests/curriculum-1900-coverage.test.mjs",
       "tests/custom-card-unset-attrs-browser.test.mjs",
       "tests/custom-card-unset-attrs.test.mjs",
@@ -902,7 +905,7 @@
       "quizItemCount": 269,
       "learningIdOrderSha256": "295ce687e77e675fe9235867b6f3caf6142fbff64b2496aea030d3e245820870",
       "quizIdOrderSha256": "1e62ffe9f667c82aa37c5cffc1c46dfb83e9c19896b8a32663bba32a4b9a3d7d",
-      "contentSha256": "b3e3a5ff228ffdb16ac21cb26c8f82aa7360017fd86b9ae978d7de58293b663b",
+      "contentSha256": "d0070392740da25b1f21e1d592cbd6e583037031fd902d10159dbb3497a21d49",
       "auditGateIds": [
         "inventory",
         "coreData",

@@ -11,18 +11,28 @@
 //     last    … { 人: 前に会ったときの出来 }
 //     reviewed … { 問題: 復習した回数 }
 //     since   … 寄り道の復習をはさまずに終えた場面の数
+//     hearts  … { 気持ちの選択: [選んだ言い方の番号] }  重なりなしで、最後が今の選び方。いちばん新しい選択が最後に並ぶ
+//                鍵は場面の id（j1-airport）か、仲が深まると開く場面の id と段（j-hill-0〜2）
+//     visits  … { 人: 会いに行った回数 }
+//     仲の深さは保存せず、hearts と visits から計算する（conversationStory.js の bondsOf）
 //
 //   途中の会話（session）
-//     kind … 'scene'（場面）| 'visit'（会いに行く）| 'walk'（町を歩く）| 'practice'（一覧から選んだ表現）
-//     items … [{ type: 'turn'|'again', id }]、answers … 選んだ答え（best・okay・miss・unknown）、cursor … いま見ている問題
+//     kind … 'scene'（場面）| 'side'（仲が深まると開く場面）| 'visit'（会いに行く）| 'walk'（町を歩く）| 'practice'（一覧から選んだ表現）
+//     items … [{ type: 'turn'|'again', id }]、answers … 選んだ答え（best・okay・miss・unknown）
+//     picks … 気持ちの選択で選んだ言い方の番号（場面は最後の問題のあとに1回、side は3回）
+//     cursor … いま見ている所。問題の番号で、問題のあとは気持ちの選択が続く
 export const CONVERSATION_QUIZ_DOMAIN = 'conversation'
 export const CONVERSATION_GRADES = Object.freeze(['best', 'okay', 'miss'])
 
 const GRADES = new Set(CONVERSATION_GRADES)
 const ANSWERS = new Set([...CONVERSATION_GRADES, 'unknown'])
-const KINDS = new Set(['scene', 'visit', 'walk', 'practice'])
+const KINDS = new Set(['scene', 'side', 'visit', 'walk', 'practice'])
+/** 気持ちの選択の回数。 */
+export const CONVERSATION_PICKS = Object.freeze({ scene: 1, side: 3, visit: 0, walk: 0, practice: 0 })
 const STAYS = ['first', 'second']
 const EPISODE = /^[js]\d-[a-z]+$/
+const SIDE = /^[js]-[a-z]+$/
+const HEART = /^[js](?:\d-[a-z]+|-[a-z]+-[0-2])$/
 const TURN = /^[js]\d-\d{2}$/
 const PERSON = /^[a-z]+$/
 const MAX_ITEMS = 60
@@ -30,9 +40,10 @@ const MAX_ITEMS = 60
 const record = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : {})
 const list = (value) => (Array.isArray(value) ? value : [])
 const count = (value) => (Number.isSafeInteger(value) && value > 0 ? Math.min(value, 9999) : 0)
+const isPick = (value) => value === 0 || value === 1 || value === 2
 const entries = (value, key, keep) => Object.fromEntries(Object.entries(record(value)).filter(([id, item]) => key.test(id) && keep(item)))
 
-export const emptyConversationStay = () => ({ done: {}, order: [], queue: [], met: {}, last: {}, reviewed: {}, since: 0 })
+export const emptyConversationStay = () => ({ done: {}, order: [], queue: [], met: {}, last: {}, reviewed: {}, since: 0, hearts: {}, visits: {} })
 
 export const emptyConversationStory = () => ({
   stay: 'first',
@@ -53,6 +64,10 @@ function normalizeStay(value) {
     last: entries(stay.last, PERSON, (grade) => GRADES.has(grade)),
     reviewed: entries(stay.reviewed, TURN, (times) => count(times) > 0),
     since: count(stay.since),
+    hearts: Object.fromEntries(Object.entries(record(stay.hearts))
+      .map(([key, picks]) => [key, [...new Set(list(picks).filter(isPick))]])
+      .filter(([key, picks]) => HEART.test(key) && picks.length)),
+    visits: entries(stay.visits, PERSON, (times) => count(times) > 0),
   }
 }
 
@@ -62,7 +77,8 @@ function normalizeSession(value) {
   const items = list(session.items)
     .filter((item) => (item?.type === 'turn' || item?.type === 'again') && typeof item.id === 'string' && TURN.test(item.id))
     .map(({ type, id }) => ({ type, id }))
-  if (!items.length || items.length !== list(session.items).length || items.length > MAX_ITEMS) return null
+  if (Boolean(items.length) === (session.kind === 'side') || items.length !== list(session.items).length || items.length > MAX_ITEMS) return null
+  if (session.kind === 'side' && !SIDE.test(session.side ?? '')) return null
   if (session.kind === 'scene' && !EPISODE.test(session.episode ?? '')) return null
   if (session.kind === 'visit' && !PERSON.test(session.person ?? '')) return null
   const answers = []
@@ -70,17 +86,25 @@ function normalizeSession(value) {
     if (!ANSWERS.has(answer)) break
     answers.push(answer)
   }
+  // 気持ちの選択は、全部の問題に答えたあとに続く。
+  const picks = []
+  for (const pick of answers.length === items.length ? list(session.picks).slice(0, CONVERSATION_PICKS[session.kind]) : []) {
+    if (!isPick(pick)) break
+    picks.push(pick)
+  }
   return {
     kind: session.kind,
     stay: session.stay,
     episode: session.kind === 'scene' ? session.episode : null,
+    side: session.kind === 'side' ? session.side : null,
     person: session.kind === 'visit' ? session.person : null,
     times: count(session.times),
     before: GRADES.has(session.before) ? session.before : null,
     seed: count(session.seed),
     items,
     answers,
-    cursor: Math.min(count(session.cursor), answers.length, items.length - 1),
+    picks,
+    cursor: Math.min(count(session.cursor), answers.length + picks.length, items.length + CONVERSATION_PICKS[session.kind] - 1),
   }
 }
 

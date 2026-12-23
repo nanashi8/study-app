@@ -9,8 +9,10 @@ import { LEARNING_CONTENTS } from '../src/lib/learningContentProgress.js'
 import { selectProgressState } from '../src/lib/progressCode.js'
 import { SUBJECTS } from '../src/data/subjects/meta.js'
 import { useStore } from '../src/store/useStore.js'
-import { advanceSession, answerSession, finishSession, openScenes, sessionComplete, startScene } from '../src/lib/conversationStory.js'
+import { CONVERSATION_SIDES } from '../src/data/conversation/sides.js'
+import { finishSession, openScenes, startScene, startSide, startVisit, visitablePeople } from '../src/lib/conversationStory.js'
 import { emptyConversationStay } from '../src/lib/conversationStoryState.js'
+import { play } from './conversation-story-play.mjs'
 
 const MEMORY_RESULTS = ['remembered', 'forgot', 'remembered', 'remembered', 'forgot']
 const TEST_RESULTS = ['correct', 'wrong', 'correct', 'wrong', 'correct']
@@ -27,20 +29,21 @@ function fullSrsEntry(store) {
   return entry
 }
 
-/** 会話表現の滞在を最後まで終えた記録。全部の問題をまちがえて、言い直しを待つ問題をいちばん多くする。 */
+/**
+ * 会話表現の滞在を最後まで終えた、いちばん大きい記録。全部の問題をまちがえて言い直しを待つ問題をいちばん多くし、
+ * 気持ちの選択は3つの言い方を全部選び、仲が深まると開く場面も全部終え、会える人の全員に会いに行く。
+ */
 function finishedConversationStay(stayId) {
   let stay = emptyConversationStay()
-  for (;;) {
-    const [next] = openScenes(stayId, stay)
-    if (!next) return stay
-    let session = startScene(stayId, stay, next.id)
-    for (;;) {
-      session = answerSession(session, 'miss')
-      if (sessionComplete(session)) break
-      session = advanceSession(session)
-    }
-    stay = finishSession(stay, session).stay
+  const finish = (session, pick) => { stay = finishSession(stay, play(session, 'miss', pick)).stay }
+  for (let [next] = openScenes(stayId, stay); next; [next] = openScenes(stayId, stay)) {
+    for (const pick of [0, 1, 2]) finish(startScene(stayId, stay, next.id), pick)
   }
+  for (const side of CONVERSATION_SIDES.filter((row) => row.stay === stayId)) {
+    for (const pick of [0, 1, 2]) finish(startSide(stayId, side.id), pick)
+  }
+  for (const { person } of visitablePeople(stayId, stay)) finish(startVisit(stayId, stay, person))
+  return stay
 }
 
 /**

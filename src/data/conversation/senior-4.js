@@ -90,7 +90,7 @@ export default scenes({
           ['leo', 'We can look up any word in seconds. That’s a huge plus!', 'どんな単語も数秒で調べられる。これは大きな利点だよ！'],
         ], '大賛成だと伝える',
         ['I couldn’t agree more.', '大賛成。', 'Thank you! Finally, someone gets it!', 'ありがとう！やっと分かってくれる人がいた！', '「これ以上賛成できないほど賛成」という、いちばん強い賛成。'],
-        ['Yes, that’s one way to think about it.', 'うん、そういう考え方もあるね。', 'So... are you with me or not?', 'ええと…味方なの、ちがうの？', '賛成とも反対ともつかない。討論では立場をはっきりさせる。'],
+        ['Yes, that’s one way to think about it.', 'うん、そういう考え方もあるね。', 'So... are you with me? I’ll take that as a yes!', 'ええと…味方ってこと？賛成だと思っておくよ！', '賛成とも反対ともつかない。討論では立場をはっきりさせる。'],
         ['I couldn’t agree with you.', 'きみに賛成できなかった。', 'You couldn’t? But you said phones are useful! Which side are you on?', '賛成できない？役に立つって言ってたのに！どっちの味方？', 'more がないと「賛成できない」という反対の意味になる。'],
         {
           s: '夏の暑い日、教室でエアコンをもっと使うべきかを話している。',
@@ -130,9 +130,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['reed', 'You disagreed with respect. That’s what adults should do, too.', '敬意をもって反対できましたね。大人も見習うべきです。'],
-        okay: ['reed', 'Next week, we’ll debate school uniforms. Be ready!', '来週は制服について討論します。準備してきてね！'],
-        miss: ['grace', 'That was the funniest debate ever! Let’s be a team next time.', '史上いちばん楽しい討論会だったわ！次は同じチームになろう。'],
+        best: ['reed', 'You disagreed with respect, Sora. That’s what adults should do, too.', '相手を大切にしながら反対できましたね、Sora。大人もそうあるべきです。'],
+        okay: ['reed', 'Next week, we’ll debate school uniforms. Be ready!', '来週は、制服について討論しますよ。準備しておいてくださいね！'],
+        miss: ['reed', 'Everyone enjoyed your ideas, Sora. Let’s do this again.', 'みんな、あなたの考えを楽しんでいましたよ、Sora。またやりましょう。'],
       },
     }),
     ep({
@@ -172,10 +172,12 @@ export default scenes({
           m: ['I’ll cross your fingers.', 'あなたの指を重ねるね。', '重ねるのは自分の指。相手の指ではない。'],
         }),
         t('s4-08', ['how-come'], [
+          ['you', 'Of course I am.', 'もちろん行くよ。'],
+          ['scene', '', 'そう答えたとたん、大きなあくびが出てしまった。'],
           ['leo', 'Hey, Sora. How come you’re so quiet today?', 'ねえ、Sora。どうして今日はそんなに静かなの？'],
         ], '理由を答える',
         ['I was up until two, working on my report.', '2時まで起きて、レポートをやっていたんだ。', 'Two in the morning? You poor thing!', '夜中の2時？かわいそうに！', 'How come ~? は理由をたずねる。起きたことで答えている。'],
-        ['Am I? I don’t think I’m quiet.', 'そう？静かじゃないと思うけど。', 'You haven’t touched your cake! Are you tired?', 'ケーキにも手をつけてないよ！疲れてるの？', '会話は続くが、心配して聞いてくれた理由に答えていない。'],
+        ['Am I? I don’t think I’m quiet.', 'そう？静かじゃないと思うけど。', 'You haven’t touched your cake! You look so tired.', 'ケーキにも手をつけてないよ！すごく疲れて見えるよ。', '会話は続くが、心配して聞いてくれた理由に答えていない。'],
         ['I came by bus.', 'バスで来たよ。', 'By bus? I didn’t ask HOW you came! I asked WHY you’re quiet!', 'バス？「どうやって来たか」じゃなくて「なぜ静かなのか」だよ！', 'How come は2語で「なぜ」。come の「来る」の意味は残っていない。'],
         {
           s: '日曜日、いつも寝坊するあなたが朝6時に台所にいる。',
@@ -214,7 +216,7 @@ export default scenes({
           m: ['I have two ears.', '耳は2つあります。', '言葉どおりの意味で答えている。'],
         }),
         t('s4-11', ['none-of-our-business'], [
-          ['leo', 'Ms. Reed’s getting married, right? How much money does the guy make?', 'リード先生、結婚するんだよね？相手の人って、いくらかせいでるのかな。'],
+          ['leo', 'Speaking of teachers, Ms. Reed’s getting married, right? How much money does the guy make?', '先生といえば、リード先生が結婚するんだよね。相手の人、いくらかせいでるのかな。'],
         ], '自分たちには関係のないことだと、やんわりたしなめる',
         ['Come on, Leo. That’s none of our business.', 'もう、Leo。それは私たちには関係ないことだよ。', 'You’re right. My bad.', 'そうだね。ごめん。', '友だちどうしで、立ち入りすぎを止める言い方。our にすると、相手だけを責めない。'],
         ['That’s a rude question. What’s wrong with you?', '失礼な質問だね。どうかしてるんじゃない？', 'Whoa, sorry! I was only curious.', 'わあ、ごめん！気になっただけだよ。', '内容は正しいが、友だちにはきつすぎる。'],
@@ -229,9 +231,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['emma', 'I love talking with you guys! See you at the play!', 'みんなと話すの大好き！劇で会おうね！'],
-        okay: ['emma', 'I have to go and learn my lines. Bye!', 'せりふを覚えに行かなきゃ。バイバイ！'],
-        miss: ['emma', 'Sora, you should write comedy! See you at the play!', 'Sora、コメディーを書いたほうがいいよ！劇で会おうね！'],
+        best: ['emma', 'I love talking with you two! Oh, it’s time for my practice.', '二人と話すの、大好き！あ、もう練習の時間だ。'],
+        okay: ['emma', 'I have to go and learn my lines. Bye!', 'せりふを覚えに行かなくちゃ。またね！'],
+        miss: ['emma', 'Sora, you should write comedy! Oh, it’s time for my practice.', 'Sora、コメディーを書いたらいいのに！あ、もう練習の時間だ。'],
       },
     }),
     ep({
@@ -300,9 +302,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['grace', 'You’re such a good listener, Sora. Thank you.', '本当に聞き上手ね、Sora。ありがとう。'],
-        okay: ['grace', 'I’ll talk to her tonight. Wish me luck.', '今夜、姉と話すわ。うまくいくように祈ってて。'],
-        miss: ['grace', 'I came here angry, and I’m going home laughing. Thank you.', '怒ってここに来たのに、笑って帰れるわ。ありがとう。'],
+        best: ['grace', 'You’re such a good listener, Sora. Thank you.', 'Soraは本当に聞き上手だね。ありがとう。'],
+        okay: ['grace', 'I’ll talk to her tonight. Wish me luck.', '今夜、姉さんと話してみる。うまくいくように祈ってて。'],
+        miss: ['grace', 'I came here angry, and now I’m laughing. Thank you, Sora.', 'おこってここへ来たのに、今は笑ってる。ありがとう、Sora。'],
       },
     }),
     ep({
@@ -331,7 +333,7 @@ export default scenes({
           ['tom', 'But what about your homework? You have a test on Monday.', 'でも宿題はどうするんだい。月曜にテストがあるだろう。'],
         ], '先に全部終わらせると、固く約束する',
         ['I’ll finish it before Friday. You have my word.', '金曜までに終わらせます。必ず守ります。', 'Your word is good enough for me.', 'きみの約束なら信じられるよ。', '期限を示し、「言葉」を差し出して固く約束している。'],
-        ['One test isn’t that important, is it?', 'テスト1回くらい、そんなに大事じゃないですよね？', 'It is to your teachers! You’ll finish your homework first, all right?', '先生方には大事だよ！宿題を先に終わらせるんだよ、いいね？', '心配を軽く見ているので、説得が遠のく。'],
+        ['One test isn’t that important, is it?', 'テスト1回くらい、そんなに大事じゃないですよね？', 'It is to your teachers! You must finish your homework first.', '先生方には大事だよ！まず宿題を終わらせるんだよ。', '心配を軽く見ているので、説得が遠のく。'],
         ['I’ll give you some words: cat, dog, bird.', '単語をいくつか言います。猫、犬、鳥。', 'Haha! Those are nice words, but I need a PROMISE!', 'あはは！よい単語だけど、必要なのは「約束」だよ！', 'You have my word. の word は「約束」。単語ではない。'],
         {
           s: 'お店の人に、壊れやすいカメラを1日借りることになった。',
@@ -372,9 +374,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['helen', 'You were so mature, Sora. Even I was persuaded!', '大人だったわね、Sora。私まで説得されちゃった！'],
-        okay: ['helen', 'Take a warm coat with you. It’s cold at night.', '暖かいコートを持っていってね。夜は冷えるから。'],
-        miss: ['helen', 'Tom laughed about your words all night! Have fun, Sora.', 'Tomはあなたの言葉で一晩中笑っていたわ！楽しんでね、Sora。'],
+        best: ['tom', 'You were so mature, Sora. I was really persuaded!', 'とても大人な話し方だったよ、Sora。すっかり説得されたな！'],
+        okay: ['tom', 'Take a warm coat with you, Sora. It’s cold at night.', '暖かいコートを持って行くんだよ、Sora。夜は冷えるからね。'],
+        miss: ['tom', 'I laughed about your words all night, Sora!', 'きみの言葉を思い出して、一晩中笑ったよ、Sora！'],
       },
     }),
     ep({
@@ -400,6 +402,7 @@ export default scenes({
           m: ['I’m up on the roof.', '屋根の上にいます。', 'up を場所の「上」と取っている。'],
         }),
         t('s4-21', ['id-rather-not'], [
+          ['scene', '', '麺を食べて店を出ると、Leoが急に立ち止まった。'],
           ['leo', 'Hey, a haunted house! It’s only five dollars. Let’s go in!', 'あっ、おばけ屋敷だ！たった5ドル。入ろうよ！'],
         ], 'こわいものが苦手なので、やわらかく断る',
         ['I’d rather not. Scary things aren’t for me.', 'できればやめておく。こわいのは苦手なんだ。', 'No problem. Let’s get ice cream instead.', '了解。代わりにアイスを買おう。', 'No. より角が立たない断り方。理由を短く足している。'],
@@ -414,7 +417,7 @@ export default scenes({
           m: ['I’d rather, thank you.', 'どちらかというと、ありがとう。', 'not が抜けて、断る意味にならない。'],
         }),
         t('s4-22', ['might-as-well'], [
-          ['scene', '', 'バス停に着くと、ちょうどバスが出たところだった。'],
+          ['scene', '', 'アイスクリームを食べてバス停に着くと、ちょうどバスが出たところだった。'],
           ['leo', 'Oh no! The next one is in an hour, and it’s only two kilometers.', 'うわ！次は1時間後だ。でも、たった2キロなんだよな。'],
         ], 'どうせなら歩いたほうがよさそうだと提案する',
         ['We might as well walk.', 'どうせなら歩こうか。', 'True. We’ll be there in twenty minutes.', 'そうだね。20分で着くし。', '待つよりましだという、消極的な提案。'],
@@ -429,6 +432,7 @@ export default scenes({
           m: ['We might clean well the noon.', '私たちは正午をよくそうじするかもしれない。', '語順がくずれて、意味が通らない。'],
         }),
         t('s4-23', ['what-do-you-say-to', 'count-me-in'], [
+          ['scene', '', '歩きながら、Leoが急に言い出した。'],
           ['leo', 'What do you say to going camping with everyone next weekend?', '来週末、みんなでキャンプに行くのはどう？'],
         ], '喜んで参加すると伝える',
         ['Count me in!', '私も入れて！', 'Yes! Emma and Grace are coming, too!', 'やった！EmmaとGraceも来るよ！', 'さそいに勢いよく乗る返事。Why not? と言ってもよい。'],
@@ -444,9 +448,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['leo', 'Days with no plans are the best days!', '予定のない日って最高だね！'],
-        okay: ['leo', 'My feet hurt, but that was fun!', '足が痛いけど、楽しかった！'],
-        miss: ['leo', 'You make every walk an adventure, Sora!', 'Soraと歩くと、何でも冒険になるね！'],
+        best: ['leo', 'Days with no plans are the best days!', '予定のない日が、いちばんいい日だね！'],
+        okay: ['leo', 'My feet hurt, but walking with you is fun, Sora!', '足は痛いけど、Soraと歩くのは楽しいな！'],
+        miss: ['leo', 'You make every walk an adventure, Sora!', 'Soraと歩くと、どんな道も冒険になるね！'],
       },
     }),
     ep({
@@ -516,9 +520,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['grace', 'Win or lose, we have each other. Let’s celebrate!', '勝っても負けても、みんながいる。お祝いしよう！'],
-        okay: ['leo', 'Come on, ice cream! Grace is paying!', 'さあ、アイスだ！Graceのおごりで！'],
-        miss: ['leo', 'I was so sad an hour ago. Thanks for the laughs!', '1時間前はすごく悲しかったのに。笑わせてくれてありがとう！'],
+        best: ['grace', 'Win or lose, we have each other. Let’s celebrate!', '勝っても負けても、みんながいるよ。お祝いしよう！'],
+        okay: ['grace', 'Come on, let’s get ice cream! I’m paying!', 'さあ、アイスを食べに行こう！わたしがおごるよ！'],
+        miss: ['leo', 'I was so sad an hour ago. Thanks for the laughs, Sora!', '1時間前は、あんなに悲しかったのに。笑わせてくれてありがとう、Sora！'],
       },
     }),
     ep({
@@ -533,7 +537,7 @@ export default scenes({
           ['emma', 'To be honest, I’m scared about the future.', '正直に言うとね、将来がこわいの。'],
         ], '自分も同じ気持ちだと伝える',
         ['So am I. You’re not alone.', '私もだよ。一人じゃないよ。', 'Really? You always look so confident.', '本当？いつも自信があるように見えるのに。', 'I’m の文を受けるので So am I. 寄りそう一言を足している。'],
-        ['You think too much. Go to sleep.', '考えすぎだよ。もう寝なよ。', 'Maybe... But don’t you ever feel scared?', 'そうかも…でも、Soraはこわくならない？', 'なぐさめのつもりでも、本音を話そうとする相手の口を閉ざしてしまう。'],
+        ['You think too much. Go to sleep.', '考えすぎだよ。もう寝なよ。', 'Maybe... But I can’t stop thinking about it.', 'そうかも…でも、考えるのをやめられないんだ。', 'なぐさめのつもりでも、本音を話そうとする相手の口を閉ざしてしまう。'],
         ['So do I.', '私もする。', 'You... "do" scared? Haha! You mean "So AM I," right?', '「する」？あはは！So am I. のことだよね？', '前の文が I’m scared と be 動詞なので、do ではなく am を使う。'],
         {
           s: '同じ大学を受けるGraceが、小さな声で言った。',
@@ -561,7 +565,7 @@ export default scenes({
           ['emma', 'OK, let’s dream. What would you do if you had a year off?', 'よし、夢の話をしよう。もし1年間休みがあったら、何をする？'],
         ], '世界を旅してみたいと、想像して答える',
         ['I’d travel around the world.', '世界中を旅するかな。', 'And send me a postcard from every country!', 'じゃあ、全部の国から絵はがきを送ってね！', 'would を使って「（もしそうなら）〜するだろう」と想像を語っている。'],
-        ['I don’t have a year off, so I can’t answer that.', '1年も休みはないから、答えられないよ。', 'Come on, it’s only a dream! You love traveling, don’t you?', 'もう、夢の話だよ！旅が好きでしょう？', '現実の話としては正しいが、想像を楽しむ会話が止まってしまう。'],
+        ['I don’t have a year off, so I can’t answer that.', '1年も休みはないから、答えられないよ。', 'Come on, it’s only a dream! I think you’d travel around the world.', 'もう、夢の話だよ！Soraなら、世界を旅すると思うな。', '現実の話としては正しいが、想像を楽しむ会話が止まってしまう。'],
         ['I was off last Sunday, and I did nothing.', '先週の日曜は休みで、何もしなかった。', 'Not last SUNDAY! Imagine a whole YEAR! What would you do?', '先週の「日曜」じゃなくて！丸1「年」を想像してみて！何をする？', 'had は過去の話ではなく、現実とちがう想像を表す過去形。'],
         {
           s: '町の広報誌に載せる記事のために、ヒルさんが質問してきた。',
@@ -601,9 +605,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['emma', 'I’ll never forget tonight. Thank you for being you.', '今夜のこと、ずっと忘れない。Soraでいてくれてありがとう。'],
-        okay: ['emma', 'Look, a shooting star! Make a wish!', '見て、流れ星！お願いごとして！'],
-        miss: ['emma', 'I’m not scared anymore. You made me laugh too much!', 'もうこわくなくなっちゃった。笑わせすぎだよ！'],
+        lead: '空港に着いた日のことを、ゆっくり話した。',
+        best: ['emma', 'I’m so glad we came here, Sora.', 'ここへ来て、本当によかったね、Sora。'],
+        okay: ['emma', 'Look, a shooting star! Make a wish, Sora!', '見て、流れ星！願いごとをして、Sora！'],
+        miss: ['emma', 'I’m not scared anymore, Sora. You made me laugh too much!', 'もうこわくないよ、Sora。笑いすぎちゃった！'],
       },
     }),
   ],

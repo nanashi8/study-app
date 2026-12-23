@@ -1,30 +1,31 @@
 // 2回目からの出会いの言葉。何回目に会ったか（count）と、相手の役どころ（people.js の kind）で決まる。
-// 回数を言うせりふ（2回目・3回目）は、その回数のときだけ使う。4回目からは回数を言わず、順に入れかえる。
+// 回数を言うせりふ（店・係の人・近所の人・医者の3回目）は、その回数のときだけ使う。
+// 毎日会う友だち・家族・先生・会社の人は、回数を言わない。4回目からは、順に入れかえる。
 const lines = (...rows) => Object.freeze(rows.map(([en, ja]) => Object.freeze({ en, ja })))
 
 export const CONVERSATION_GREETINGS = Object.freeze({
   friend: {
-    second: lines(['Hey, we meet again!', 'やあ、また会ったね！']),
-    third: lines(['You again? That’s three times now. I’m glad!', 'またきみ？これで3回目だね。うれしいな！']),
+    second: lines(['Hey, Sora! You came!', 'Sora！来てくれたんだね！']),
+    third: lines(['Hi, Sora! I knew you’d come!', 'Sora！来ると思っていたよ！']),
     more: lines(
       ['There you are, Sora!', 'いたいた、Sora！'],
-      ['Hey, Sora! Good timing!', 'やあ、Sora！いいところに来たね！'],
-      ['Sora! I was just thinking about you.', 'Sora！ちょうどきみのことを考えていたんだ。'],
+      ['Hey, Sora! Good timing!', 'Sora！いいところに来たね！'],
+      ['Sora! I was just thinking about you.', 'Sora！ちょうど今、Soraのことを考えていたところだよ。'],
       ['Look who’s here!', 'だれかと思えば！'],
     ),
   },
   family: {
-    second: lines(['Oh, Sora. Come and join me!', 'あら、Sora。こっちへおいで！']),
+    second: lines(['Oh, Sora. Come and join me!', 'ああ、Sora。こっちへおいで！']),
     third: lines(['Welcome back, Sora! I heard your footsteps.', 'おかえり、Sora！足音で分かったよ。']),
     more: lines(
       ['There you are, Sora! We can talk now.', 'ここにいたんだね、Sora！さあ、話せるよ。'],
       ['Home again! It’s always nice to see your face.', 'おかえり！顔を見るといつもうれしいよ。'],
-      ['Hi, Sora! The house is quiet without you.', 'やあ、Sora！きみがいないと家が静かなんだ。'],
+      ['Hi, Sora! The house is quiet without you.', 'Sora！いないと、家の中がとても静かだよ。'],
     ),
   },
   teacher: {
     second: lines(['Nice to see you again, Sora.', 'また会えてうれしいですよ、Sora。']),
-    third: lines(['Hello again, Sora. This is our third talk, isn’t it?', 'また会いましたね、Sora。話すのは3回目ですね。']),
+    third: lines(['Hello again, Sora. You always have good questions for me.', 'また来ましたね、Sora。いつもよい質問をしてくれますね。']),
     more: lines(
       ['Ah, Sora. It’s always good to see you.', 'ああ、Sora。いつ会ってもうれしいですね。'],
       ['Hello, Sora. You’re a familiar face now.', 'こんにちは、Sora。すっかりおなじみの顔ですね。'],
@@ -32,16 +33,16 @@ export const CONVERSATION_GREETINGS = Object.freeze({
     ),
   },
   shop: {
-    second: lines(['Oh, you came back! I remember you, Sora.', 'おや、また来たね！覚えているよ、Sora。']),
-    third: lines(['Hello again! This is your third time, right?', 'また来てくれたね！これで3回目だよね。']),
+    second: lines(['Oh, it’s you, Sora! Of course I remember you!', 'あっ、Sora！もちろん覚えていますよ！']),
+    third: lines(['Hello again! This is our third talk, Sora!', 'また会えましたね！お話しするのは、これで3回目ですよ、Sora！']),
     more: lines(
-      ['Here comes my favorite customer!', 'お気に入りのお客さんのお出ましだ！'],
-      ['Welcome back, Sora! You’re a regular now.', 'おかえり、Sora！もうすっかり常連さんだね。'],
-      ['Good to see you again, Sora!', 'また会えてうれしいよ、Sora！'],
+      ['Here comes my favorite customer!', 'お気に入りのお客さんが来てくれました！'],
+      ['Welcome back, Sora! You’re a regular now.', 'おかえりなさい、Sora！もうすっかり常連さんですね。'],
+      ['Good to see you again, Sora!', 'また会えてうれしいですよ、Sora！'],
     ),
   },
   staff: {
-    second: lines(['Hello again. We’ve met before, haven’t we?', 'またお会いしましたね。前にもお話ししましたよね。']),
+    second: lines(['Hello again. I remember you from last time.', 'またお会いしましたね。前のことを覚えていますよ。']),
     third: lines(['Welcome back. I’ve seen you three times now.', 'お帰りなさい。お会いするのは3回目ですね。']),
     more: lines(
       ['Hello, Sora. I know your name by now!', 'こんにちは、Sora。もうお名前を覚えましたよ！'],
@@ -52,9 +53,9 @@ export const CONVERSATION_GREETINGS = Object.freeze({
     second: lines(['Oh, it’s you again, Sora! How nice!', 'おや、またSoraだね！うれしいね！']),
     third: lines(['Well, well, we meet for the third time!', 'おやおや、会うのはこれで3回目だね！']),
     more: lines(
-      ['Hello, my young friend!', 'こんにちは、わが若き友よ！'],
-      ['Sora! I was hoping to see you today.', 'Sora！今日は会えるといいなと思っていたんだ。'],
-      ['Hello again, Sora! You look well.', 'また会ったね、Sora！元気そうだ。'],
+      ['Hello, my young friend!', 'こんにちは、わたしの若い友だち！'],
+      ['Sora! I was hoping to see you today.', 'Sora！今日は会えるといいなと思っていたところだよ。'],
+      ['Hello again, Sora! This town is small!', 'また会ったね、Sora！せまい町だね！'],
     ),
   },
   doctor: {
@@ -67,7 +68,7 @@ export const CONVERSATION_GREETINGS = Object.freeze({
   },
   work: {
     second: lines(['Good to see you again, Sora.', 'また会えてうれしいです、Sora。']),
-    third: lines(['Hello, Sora. This is the third time we’ve talked.', 'こんにちは、Sora。お話しするのは3回目ですね。']),
+    third: lines(['Hello, Sora. I was about to call you!', 'こんにちは、Sora。ちょうど声をかけようとしていたんです！']),
     more: lines(
       ['Ah, Sora! Just the person I wanted to see.', 'ああ、Sora！ちょうど会いたかったんです。'],
       ['Hello, Sora. You seem quite busy these days.', 'こんにちは、Sora。最近は忙しそうですね。'],
@@ -94,9 +95,9 @@ export const CONVERSATION_REMARKS = Object.freeze({
     miss: ['You learned from your mistake last time. That’s real study.', 'この前は、まちがいから学びましたね。それが本当の勉強です。'],
   },
   shop: {
-    best: ['It’s a joy to talk with you.', 'きみと話すのは楽しいよ。'],
-    okay: ['Your English sounds better today already.', '今日の英語は、もう前よりよく聞こえるね。'],
-    miss: ['Take your time today, too. There’s no hurry here.', '今日もゆっくりでいいよ。急ぐことはないからね。'],
+    best: ['It’s a joy to talk with you.', 'お話しすると、いつも楽しいですよ。'],
+    okay: ['Your English sounds better today already.', '今日の英語は、もう前よりよく聞こえますね。'],
+    miss: ['Take your time today, too. There’s no hurry here.', '今日もゆっくりでいいですよ。急がなくて大丈夫です。'],
   },
   staff: {
     best: ['You explained everything so clearly last time.', '前回は、とても分かりやすく話してくださいましたね。'],
@@ -105,7 +106,7 @@ export const CONVERSATION_REMARKS = Object.freeze({
   },
   neighbor: {
     best: ['I told my friends about our nice talk.', 'この前の楽しい話を、友だちに聞かせたんだよ。'],
-    okay: ['Your English grows like the trees in this park.', 'きみの英語は、この公園の木のようにのびているね。'],
+    okay: ['Your English grows like the trees in this town.', 'Soraの英語は、この町の木のように、ぐんぐんのびているね。'],
     miss: ['I liked our funny talk last time. Let’s have another!', 'この前のおかしな会話は楽しかったよ。また話そう！'],
   },
   doctor: {
@@ -123,9 +124,9 @@ export const CONVERSATION_REMARKS = Object.freeze({
 // 会いに行って、話し終えたときの別れの一言。
 export const CONVERSATION_PARTINGS = Object.freeze({
   friend: lines(['Let’s talk again soon!', 'また近いうちに話そうね！'], ['See you around, Sora!', 'またね、Sora！']),
-  family: lines(['It was fun talking with you. I’ll make some tea.', '話せて楽しかった。お茶をいれるね。'], ['Thanks for the chat, Sora.', '話してくれてありがとう、Sora。']),
-  teacher: lines(['That was good practice. See you in class.', 'よい練習になりましたね。では授業で。'], ['Come and talk to me anytime.', 'いつでも話しに来てください。']),
-  shop: lines(['Come back anytime!', 'いつでもまた来てね！'], ['Thanks for stopping by, Sora!', '寄ってくれてありがとう、Sora！']),
+  family: lines(['It was fun talking with you. Let’s do it again!', '話せて楽しかった。また話そうね！'], ['Thanks for the chat, Sora.', '話してくれてありがとう、Sora。']),
+  teacher: lines(['That was good practice. See you soon.', 'よい練習になりましたね。では、また。'], ['Come and talk to me anytime.', 'いつでも話しに来てください。']),
+  shop: lines(['Come back anytime!', 'いつでもまた来てくださいね！'], ['Thanks for stopping by, Sora!', '寄ってくれてありがとう、Sora！']),
   staff: lines(['It was nice talking to you. Take care.', 'お話しできてよかったです。お気をつけて。'], ['Have a safe trip!', '気をつけて行ってらっしゃい！']),
   neighbor: lines(['What a lovely chat! See you, Sora.', '楽しいおしゃべりだったね！またね、Sora。'], ['Say hello to your host family for me!', 'ホストファミリーによろしくね！']),
   doctor: lines(['Stay healthy, Sora!', '元気でね、Sora！'], ['Get plenty of sleep tonight.', '今夜はたっぷり眠ってくださいね。']),
@@ -151,4 +152,23 @@ export function conversationRemark(kind, grade) {
 export function conversationParting(kind, count) {
   const rows = CONVERSATION_PARTINGS[kind]
   return rows ? rows[Math.max(0, count - 1) % rows.length] : null
+}
+
+// 「わからない」と言われて、言い方を教えた相手の気持ち。相手の役どころごとに3つずつあり、順に入れかえる。
+export const CONVERSATION_UNKNOWN_THOUGHTS = Object.freeze({
+  friend: ['困ってるみたい。いっしょに言えば大丈夫。', '分からないって言ってくれてよかった。何度でも教えるよ。', 'あせらなくていいのに。待つのは平気だよ。'],
+  family: ['ゆっくりでいいの。言えるまで、ここにいるからね。', '分からないと言えるのは、安心している証拠だ。', '一つずつ覚えていけばいい。家族なんだから。'],
+  teacher: ['分からないと言えるのは、学ぶ力がある証拠です。', 'ここでつまずいたのですね。次は言えるようになりますよ。', '助けを求められるのは、よいことです。'],
+  neighbor: ['言葉を探しているんだね。のんびり待つとしよう。', '教えるのも楽しいものだ。', '困った顔をしなくていい。時間はたっぷりある。'],
+  shop: ['だいじょうぶ、よくあること。', '言い方を知らなかっただけだった。教えてあげられてよかった。', '次に来るときは、きっと言えるよ。'],
+  staff: ['お困りのようだ。ゆっくりご案内しよう。', '伝え方が分かれば、すぐに手続きできる。', '急がせてしまったかな。落ち着いて話してもらおう。'],
+  stranger: ['言葉が出てこないみたい。手伝ってあげよう。', '英語を勉強しているのかな。がんばって。', '分かるよ、とっさに言うのは難しいよね。'],
+  work: ['初めてなら、分からなくて当然だ。', '聞いてくれたほうが助かる。まちがいを防げるからね。', '一度覚えれば、次からは一人でできるだろう。'],
+  doctor: ['うまく言えなくて不安だろう。ゆっくり聞こう。', '言い方が分かれば、体のことも伝えやすくなる。', 'あせらせないようにしよう。'],
+})
+
+/** 「わからない」と言われた相手の気持ち。 */
+export const conversationUnknownThought = (kind, at) => {
+  const rows = CONVERSATION_UNKNOWN_THOUGHTS[kind]
+  return rows[at % rows.length]
 }

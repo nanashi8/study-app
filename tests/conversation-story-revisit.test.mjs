@@ -8,30 +8,20 @@ import { CONVERSATION_GREETINGS, CONVERSATION_PARTINGS, CONVERSATION_REMARKS, co
 import { CONVERSATION_PEOPLE } from '../src/data/conversation/people.js'
 import { CONVERSATION_NOT_VISITED, CONVERSATION_STAY_IDS } from '../src/data/conversation/stays.js'
 import {
+  KNOWN_TIMES,
   WALK_LIMIT,
-  advanceSession,
-  answerSession,
   closingLine,
   finishSession,
   openScenes,
   peopleMet,
   sessionBlocks,
-  sessionComplete,
   startScene,
   startVisit,
   startWalk,
   visitablePeople,
 } from '../src/lib/conversationStory.js'
 import { emptyConversationStay } from '../src/lib/conversationStoryState.js'
-
-const run = (start, answer) => {
-  let session = start
-  for (;;) {
-    session = answerSession(session, typeof answer === 'function' ? answer(session) : answer)
-    if (sessionComplete(session)) return session
-    session = advanceSession(session)
-  }
-}
+import { play as run } from './conversation-story-play.mjs'
 
 const liveThrough = (stayId, answer) => {
   let stay = emptyConversationStay()
@@ -42,8 +32,15 @@ const liveThrough = (stayId, answer) => {
   }
 }
 
+// 1つ目の滞在で会った人。2つ目の滞在では、最初から知り合いとして話す。
+const known = new Set(peopleMet(liveThrough('first', 'best')))
+
 test('会いに行くと、2回目・3回目は回数に合う言葉で始まり、4回目からは言葉が入れかわる', () => {
-  assert.match(CONVERSATION_GREETINGS.friend.third[0].en, /three times/)
+  assert.match(CONVERSATION_GREETINGS.shop.third[0].en, /third talk/)
+  // 毎日会う友だち・家族・先生・会社の人は「会うのは3回目」のように数えない
+  for (const kind of ['friend', 'family', 'teacher', 'work']) {
+    for (const line of Object.values(CONVERSATION_GREETINGS[kind]).flat()) assert.doesNotMatch(line.en, /\b(second|twice|third|three)\b/i, line.en)
+  }
   const visited = new Set()
   for (const stayId of CONVERSATION_STAY_IDS) {
     const base = liveThrough(stayId, 'best')
@@ -51,7 +48,9 @@ test('会いに行くと、2回目・3回目は回数に合う言葉で始まり
       visited.add(person)
       const { kind } = CONVERSATION_PEOPLE[person]
       const heard = []
-      for (const times of [1, 2, 3, 4]) {
+      // 1つ目の滞在からの知り合いは、2つ目の滞在で「3回目」と言わない（4回目からのあいさつで始まる）
+      const again = stayId === 'second' && known.has(person)
+      for (const times of again ? [KNOWN_TIMES, KNOWN_TIMES + 1] : [1, 2, 3, 4]) {
         for (const grade of ['best', 'okay', 'miss']) {
           const stay = { ...base, met: { ...base.met, [person]: times }, last: { ...base.last, [person]: grade } }
           const session = run(startVisit(stayId, stay, person), 'best')
@@ -65,6 +64,7 @@ test('会いに行くと、2回目・3回目は回数に合う言葉で始まり
         }
       }
       assert.equal(new Set(heard).size, heard.length, `${person}: 同じあいさつが続く`)
+      if (again) assert.equal(startVisit(stayId, { ...base, met: { ...base.met, [person]: 1 } }, person).times, KNOWN_TIMES + 1)
     }
     // 会いに行けないのは、その滞在でもう会う場のない人だけ
     const missing = peopleMet(base).filter((person) => !visited.has(person) && !CONVERSATION_NOT_VISITED[stayId].includes(person))
@@ -80,9 +80,13 @@ test('同じ相手と別の場面で会うと、場面の始まりにもまた�
   for (const stayId of CONVERSATION_STAY_IDS) {
     for (const scene of conversationStay(stayId).scenes.filter((item) => item.greet)) {
       const met = { ...emptyConversationStay(), met: { [scene.greet]: 1 } }
-      const hello = sessionBlocks(startScene(stayId, met, scene.id)).find((block) => block.key === 'hello')
-      assert.equal(hello?.en, conversationGreeting(CONVERSATION_PEOPLE[scene.greet].kind, 2).en, scene.id)
-      assert.equal(sessionBlocks(startScene(stayId, emptyConversationStay(), scene.id)).some((block) => block.key === 'hello'), false, `${scene.id}: 初対面なのにまた会ったと言う`)
+      const blocks = sessionBlocks(run(startScene(stayId, met, scene.id)), met)
+      const at = blocks.findIndex((block) => block.key === 'hello')
+      assert.equal(blocks[at]?.en, conversationGreeting(CONVERSATION_PEOPLE[scene.greet].kind, 2).en, scene.id)
+      // あいさつは、その人が初めて話すせりふのすぐ前に言う（ほかの人と話しているうちには言わない）
+      assert.equal(blocks.findIndex((block) => block.type === 'line' && block.who === scene.greet), at, scene.id)
+      assert.equal(blocks[at + 1].who, scene.greet, scene.id)
+      assert.equal(sessionBlocks(run(startScene(stayId, emptyConversationStay(), scene.id))).some((block) => block.key === 'hello'), false, `${scene.id}: 初対面なのにまた会ったと言う`)
       greeted += 1
     }
   }

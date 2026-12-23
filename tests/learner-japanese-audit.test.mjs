@@ -461,7 +461,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-22、暗記の文章で下線のない語も押せるように、語を押す部品を LayeredReadingText.jsx から TapWords.jsx へ分けた。見える文は減らず、コードとコメントの切れ端の数え方が変わって 9 減った（requests/2026-12-22-passage-word-tap.json）。
     - 9
     // 2026-12-23、会話表現の3画面の見出し・説明・ボタンの文と、場面の進み方の部品の文・メニューの行で 107 増えた（requests/2026-12-23-conversation-story.json）。
-    + 107)
+    + 107
+    // 2026-12-24、会話表現に、相手の気持ち・気持ちの選択・仲が深まって開く場面・さそいの見出しと文、復習の会話の前置き5つ（src/lib/conversationStory.js）を足して 17 増えた
+    // （requests/2026-12-23-conversation-flow-relations.json）。
+    + 17)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -579,7 +582,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-22、暗記の文章で下線のない語も押せるように、語を押す部品を LayeredReadingText.jsx から TapWords.jsx へ分けた。見える文は減らず、コードとコメントの切れ端の数え方が変わって 11 減った（requests/2026-12-22-passage-word-tap.json）。
     - 11
     // 2026-12-23、会話表現の3画面の見出し・説明・ボタンの文などで 86 増えた（requests/2026-12-23-conversation-story.json）。
-    + 86)
+    + 86
+    // 2026-12-24、同じ会話表現の文と、コードの切れ端の数え方の変わりで 16 増えた
+    // （requests/2026-12-23-conversation-flow-relations.json）。
+    + 16)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -755,7 +761,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-22、暗記の文章の下線のない語の意味で、TapWords.jsx・wordSentenceGlosses.js・意味の表 glosses.js の3つ増えた（requests/2026-12-22-passage-word-tap.json）。
     + 3
     // 2026-12-23、会話表現の画面3つ・lib 2つと、教材のデータ15ファイル（src/data/conversation/）で 20 増えた（requests/2026-12-23-conversation-story.json）。
-    + 20)
+    + 20
+    // 2026-12-24、会話表現の相手の気持ちと気持ちの選択のデータ（src/data/conversation/ の build-hearts.js・hearts-j1〜j4.js・hearts-s1〜s5.js・sides.js の11ファイル）で 11 増えた
+    // （requests/2026-12-23-conversation-flow-relations.json）。
+    + 11)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -1048,7 +1057,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-22、同じ変更の切れ端の減りと、意味の表の2つの文字列を合わせて 2 増えた（requests/2026-12-22-passage-word-tap.json）。
     + 2
     // 2026-12-23、会話表現のデータ（349表現・67場面・269問と別の会話の復習269問・人・場所・あいさつ）と画面の文、検査とテストの文で 6814 増えた（requests/2026-12-23-conversation-story.json）。
-    + 6814)
+    + 6814
+    // 2026-12-24、会話表現の相手の気持ち（269問と復習269問の3つの言い方）・気持ちの選択（67場面と12場面の3段）・復習の前置きなどの文で 2943 増えた
+    // （requests/2026-12-23-conversation-flow-relations.json）。
+    + 2943)
   assert.equal(result.issues.length, 0)
 })
 

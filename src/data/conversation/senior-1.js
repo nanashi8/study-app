@@ -58,7 +58,7 @@ export default scenes({
         ['Nothing special has happened in the last two years.', 'この2年間、特に何もありませんでした。', 'Nothing? In two years? You must tell me more. Come in!', '何も？2年間で？もっと聞かせてもらわなくちゃ。入って！', '文は正しいが、久しぶりの再会にしてはそっけなく、話が広がらない。'],
         ['I’ve been to Japan.', '日本へ行ったことがあります。', 'Been to Japan? But you’re FROM Japan! I’m asking, "Were you well?"', '日本へ行ったことがある？日本から来たんでしょう！「元気だった？」と聞いたのよ。', 'have been to ~ は「〜へ行ったことがある」。様子を答えるなら I’ve been ＋形容詞。'],
         {
-          s: '駅前で、前に通っていた学校の先生に会った。',
+          s: '長い休みが明けて、久しぶりに学校でリード先生に会った。',
           q: ['reed', 'Sora? Long time no see! How have you been?', 'Sora？久しぶりですね！元気でしたか。'],
           g: '元気だったと、ていねいに答える',
           b: ['Very well, thank you, Ms. Reed. It’s good to see you again.', 'とても元気でした、リード先生。またお会いできてうれしいです。', '生徒から先生へは、Long time no see! と返すより It’s good to see you again. が合う。'],
@@ -94,6 +94,7 @@ export default scenes({
           m: ['Not real, but scary.', '本物ではないけれど、こわい。', 'really と real を取りちがえ、質問の答えになっていない。'],
         }),
         t('s1-04', ['do-you-mind-if'], [
+          ['scene', '', '居間に入ると、Noahがテーブルの上のおみやげに気づいた。'],
           ['noah', 'Is this present for me? Do you mind if I open it now?', 'このプレゼント、ぼくに？今開けてもかまわない？'],
         ], '開けてよいと答える',
         ['Not at all. Go ahead!', 'もちろん。どうぞ！', 'Yay! A Japanese puzzle box! Thanks, Sora!', 'やった！日本のからくり箱だ！ありがとう、Sora！', 'mind は「いやだと思う」。「いやではない」と否定で答えて許可する。'],
@@ -109,9 +110,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['tom', 'It feels like you never left. Welcome home!', 'ずっとここにいたみたいだ。おかえり！'],
-        okay: ['tom', 'Your old room is ready. Welcome back!', '前の部屋を用意してあるよ。おかえり！'],
-        miss: ['tom', 'The same funny Sora! We missed you so much.', '前と同じ、楽しいSoraだ！会いたかったよ。'],
+        best: ['tom', 'It feels like you never left. Welcome home, Sora!', 'ずっとここにいたみたいだ。おかえり、Sora！'],
+        okay: ['tom', 'Your old room is ready, Sora. Welcome back!', '前の部屋を用意してあるよ、Sora。おかえり！'],
+        miss: ['tom', 'The same funny Sora! We missed you so much.', 'おもしろいSoraのままだ！ずっと会いたかったよ。'],
       },
     }),
     ep({
@@ -181,9 +182,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['leo', 'You talk like one of us now! Catch you later!', 'もうすっかり仲間の話し方だね！またね！'],
-        okay: ['leo', 'You sound like a professor, but we love it! Later!', '教授みたいな話し方だけど、そこが好きだよ！またね！'],
-        miss: ['emma', 'Slang is weird, isn’t it? We’ll teach you all of it!', '若者言葉って変だよね？全部教えてあげる！'],
+        lead: '笑いながら、残りのバーガーを食べた。',
+        best: ['leo', 'You talk like one of us now, Sora!', 'もう、ぼくらと同じ話し方だね、Sora！'],
+        okay: ['leo', 'You sound like a professor, Sora, but we love it!', '教授みたいな話し方だけど、そこが好きだよ、Sora！'],
+        miss: ['leo', 'Slang is weird, Sora. We’ll teach you all of it!', 'くだけた言葉って変だよね、Sora。ぼくらが全部教えるよ！'],
       },
     }),
     ep({
@@ -197,11 +199,11 @@ export default scenes({
         t('s1-09', ['i-was-wondering-if'], [
           ['moore', 'Come in, please. What can I do for you?', 'どうぞ、お入りなさい。どんなご用ですか。'],
         ], '志望理由書を見てほしいと、とてもていねいに頼む',
-        ['I was wondering if you could look at my essay.', '志望理由書を見ていただけないでしょうか。', 'I’d be happy to. How long is it?', '喜んで。長さはどのくらいですか。', '遠回しな形にすると、相手が断りやすくなり、その分ていねいになる。'],
+        ['I was wondering if you could look at my essay.', '志望理由書を見ていただけないでしょうか。', 'I’d be happy to. Just leave it on my desk, please.', '喜んで。机の上に置いておいてください。', '遠回しな形にすると、相手が断りやすくなり、その分ていねいになる。'],
         ['Look at my essay and tell me what is wrong with it.', '志望理由書を見て、悪い所を教えてください。', 'I can do that. A softer request would be even better, though.', 'いいですよ。もう少しやわらかく頼むと、もっとよいですね。', '用件は明らかだが、命令文なので、教授には失礼に聞こえる。'],
         ['I wonder why you look at my essay.', 'なぜ私の志望理由書を見るのか不思議です。', 'Do I? I haven’t seen it yet! Would you like me to read it?', '私が？まだ見ていませんよ！読んでほしいのですか。', 'I wonder why ~ は「なぜ〜かしら」という疑問。頼むときは wondering if you could。'],
         {
-          s: '推薦図書を探して、図書室のカウンターへ行った。',
+          s: '調べ学習で昔の新聞が読みたくて、図書室のカウンターへ行った。',
           q: ['wong', 'Hello, Sora. Can I help you?', 'こんにちは、Sora。何かお手伝いしましょうか。'],
           g: '古い新聞の探し方を教えてほしいと、ていねいに頼む',
           b: ['I was wondering if you could help me find some old newspapers.', '古い新聞を探すのを手伝っていただけないでしょうか。', 'could の後ろは動詞の原形。'],
@@ -223,6 +225,7 @@ export default scenes({
           m: ['Of course.', 'もちろんいやです。', 'not がないと「もちろん、いやだ」と取られることがある。'],
         }),
         t('s1-11', ['would-it-be-all-right', 'by-all-means'], [
+          ['scene', '', '教授は最初のページに目を通して、顔を上げた。'],
           ['moore', 'Your topic is fascinating. Would it be all right if I showed it to my class?', '興味深いテーマですね。授業で学生に見せてもよろしいでしょうか。'],
         ], 'ぜひどうぞと、喜んで許可する',
         ['By all means. I’d be honored.', 'ぜひどうぞ。光栄です。', 'Wonderful. They’ll have a lot to discuss.', 'よかった。学生たちの議論が盛り上がるでしょう。', '目上の人へのていねいな許可。気持ちを一言足している。'],
@@ -266,9 +269,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['moore', 'You know how to choose your words, Sora. That’s a real skill.', '言葉の選び方をよく知っていますね、Sora。それは大切な力ですよ。'],
-        okay: ['moore', 'Your ideas are strong. Let’s polish the way you say them.', '考えはしっかりしています。伝え方をみがいていきましょう。'],
-        miss: ['moore', 'Don’t be shy. Mistakes in my office are always welcome.', 'はずかしがらないで。この部屋では、まちがいは大歓迎ですよ。'],
+        best: ['moore', 'You know how to choose your words, Sora. That’s a real skill.', '言葉の選び方を知っていますね、Sora。それは本物の力ですよ。'],
+        okay: ['moore', 'Your ideas are strong, Sora. Let’s polish the way you say them.', '考えはしっかりしていますよ、Sora。言い方をみがきましょう。'],
+        miss: ['moore', 'Don’t be shy, Sora. Mistakes in my office are always welcome.', 'えんりょはいりませんよ、Sora。この部屋では、まちがいも大歓迎です。'],
       },
     }),
     ep({
@@ -315,7 +318,7 @@ export default scenes({
         ['Really? You look too young for that.', '本当ですか。お若く見えるのに。', 'Haha, you’re a charmer! Look, here are some photos.', 'あはは、口がうまいね！ほら、写真があるよ。', '楽しい返しだが、まず孫の誕生を祝う言葉があるとよい。'],
         ['I’m sorry. I hope you get better soon.', 'お気の毒に。早くよくなりますように。', 'Get better? But I’m on top of the world! "Couldn’t be better" means "It’s perfect"!', 'よくなる？最高の気分なのに！Couldn’t be better. は「完ぺきだ」という意味だよ！', 'couldn’t と better で悪い意味に聞こえるが、「これ以上よくなれない＝最高」。'],
         {
-          s: '開店1周年の日、カフェに立ち寄った。',
+          s: '学校の帰りに、オルセンさんのカフェに立ち寄った。',
           q: ['olsen', 'Hi, Sora! How’s school going?', 'やあ、Sora！学校はどう？'],
           g: '最高だと答える',
           b: ['It couldn’t be better!', '最高です！', 'It を付けると、何のことかがはっきりする。'],
@@ -323,6 +326,7 @@ export default scenes({
           m: ['It could be better.', 'もっとよくなりそうなものです。', 'not がないと「いまいちだ」という反対の意味になる。'],
         }),
         t('s1-17', ['i-must-be-going', 'nice-talking-to-you'], [
+          ['scene', '', 'ヒルさんは、孫の写真を何枚も見せてくれた。'],
           ['hill', 'Oh, look at the time. I must be going. It was nice talking to you.', 'おや、もうこんな時間だ。そろそろ失礼するよ。話せてよかった。'],
         ], '別れのあいさつを返す',
         ['It was nice talking to you, too. Take care!', 'こちらこそ、お話しできてよかったです。お元気で！', 'You, too, Sora. Come on, Daisy!', 'きみもね、Sora。行くよ、デイジー！', '相手の言葉に too を付けて返し、気づかいを足している。'],
@@ -338,9 +342,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['hill', 'You’re good company, Sora. Same bench next week?', 'きみと話すと楽しいよ、Sora。来週もこのベンチでどうだい。'],
-        okay: ['hill', 'See you around, Sora!', 'またどこかで、Sora！'],
-        miss: ['hill', 'You always make me laugh. See you soon!', 'きみにはいつも笑わされるよ。また近いうちに！'],
+        best: ['hill', 'You’re good company, Sora. Let’s meet here again next week!', 'きみといると楽しいよ、Sora。来週もここで会おう！'],
+        okay: ['hill', 'I’m here every morning, Sora. Come anytime!', '毎朝ここにいるよ、Sora。いつでもおいで！'],
+        miss: ['hill', 'You always make me laugh, Sora.', 'きみには、いつも笑わせてもらうよ、Sora。'],
       },
     }),
     ep({
@@ -380,6 +384,7 @@ export default scenes({
           m: ['Chocolate cake, please.', 'チョコレートケーキをお願い。', 'ケーキの注文になっている。'],
         }),
         t('s1-20', ['didnt-catch-that'], [
+          ['scene', '', '授業の終わりが近づいてきた。'],
           ['bell', 'The test will be on...', 'テストの日は…'],
           ['scene', '', '飛行機が校舎の上を飛んでいき、先生の声が聞こえない。'],
           ['bell', '...so don’t be late.', '…だから遅れないように。'],
@@ -397,9 +402,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['bell', 'Asking at the right moment is half of science!', 'ちょうどよい時に質問する。それが科学の半分だよ！'],
-        okay: ['bell', 'Keep that picture. It’ll be on the test!', 'その図を取っておくといい。テストに出るよ！'],
-        miss: ['bell', 'You made the whole class smile. Now, back to physics!', 'クラスみんなが笑顔になったよ。さあ、物理に戻ろう！'],
+        best: ['bell', 'Asking at the right moment is half of science, Sora!', 'ちょうどよいときに質問するのは、科学の半分だよ、Sora！'],
+        okay: ['bell', 'Keep that picture, Sora. It’ll be on the test!', 'その図は取っておくといい、Sora。テストに出るよ！'],
+        miss: ['bell', 'You made the whole class smile, Sora. Now, back to physics!', 'クラス全員を笑顔にしたね、Sora。さあ、物理にもどろう！'],
       },
     }),
     ep({
@@ -432,14 +437,15 @@ export default scenes({
         ['What a common sense!', 'なんという常識！', 'Common sense? Hmm, I think you mean "coincidence"!', '常識？うーん、「偶然」のことかしら！', 'coincidence（偶然の一致）と common sense（常識）は別の語。'],
         {
           s: '新しいクラスメートと誕生日の話になった。',
-          q: ['grace', 'My birthday is March 3.', '私の誕生日は3月3日なの。'],
+          q: ['student', 'My birthday is March 3.', '私の誕生日は3月3日なの。'],
           g: '自分も同じ日なので、偶然に驚く',
           b: ['Mine, too! What a coincidence!', '私も！なんて偶然！', '共通点を言ってから驚くと、よく伝わる。'],
           o: ['March 3 is a special day in Japan.', '3月3日は日本では特別な日だよ。', '話は広がるが、同じ日だという驚きが伝わらない。'],
           m: ['What a pity! Mine, too.', 'なんて残念！私も。', 'What a pity! は残念なときの言葉。'],
         }),
         t('s1-23', ['small-world'], [
-          ['novak', 'I lived with Mr. and Mrs. Tanaka, near the river.', '川の近くの、田中さんご夫妻の家に住んでいました。'],
+          ['you', 'Yes, it is! We still use it every day.', 'はい！今も毎日使っています。'],
+          ['novak', 'I’m so happy to hear that! I lived with Mr. and Mrs. Tanaka, near the river.', 'それはうれしいです！川の近くの、田中さんご夫妻の家に住んでいました。'],
           ['you', 'The Tanakas? They’re my grandparents!', '田中さん？私の祖父母です！'],
           ['novak', 'What a small world!', '世間はせまいですね！'],
         ], '本当にそうだと合わせて、祖父母に伝えると言う',
@@ -447,7 +453,7 @@ export default scenes({
         ['Well, there are about eight billion people in it.', 'まあ、世界には80億人くらいいますけどね。', 'Haha, that’s true! Please say hello to them from Maria Novak.', 'あはは、確かに！マリア・ノバクからよろしくとお伝えください。', 'じょうだんにはなるが、驚きを打ち消してしまう。'],
         ['No, I think the world is big.', 'いいえ、世界は広いと思います。', 'The planet is big, yes! But isn’t it surprising that we met here?', '地球は広いですね！でも、ここで会うなんて驚きでしょう？', 'What a small world! は広さの話ではなく、思いがけない出会いへの驚き。'],
         {
-          s: '海外旅行中のホテルで、中学のときの担任にばったり会った。',
+          s: '旅先のホテルで、担任のリード先生にばったり会った。',
           q: ['reed', 'Sora? What are you doing here?', 'Sora？ここで何をしているの？'],
           g: '思いがけない出会いに驚く',
           b: ['Ms. Reed! What a small world!', 'リード先生！世間はせまいですね！', '遠い場所での再会にぴったりの一言。'],
@@ -456,9 +462,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['novak', 'Here’s my card, Sora. I hope we meet again!', '名刺をどうぞ、Sora。またお会いできますように！'],
-        okay: ['novak', 'Here comes my train. Take care, Sora!', '電車が来ました。お元気で、Sora！'],
-        miss: ['novak', 'Talking to you was the best part of my day. Goodbye!', 'あなたと話せて、今日いちばん楽しかったです。さようなら！'],
+        lead: 'あなたも、自分の名前を伝えた。',
+        best: ['novak', 'Here’s my card, Sora. I hope we meet again!', 'わたしの名刺です、Sora。また会えるといいですね！'],
+        okay: ['novak', 'I’m glad I spoke to you, Sora.', '声をかけてよかったです、Sora。'],
+        miss: ['novak', 'Talking to you was the best part of my day, Sora.', 'あなたと話せたのが、今日いちばんのできごとです、Sora。'],
       },
     }),
     ep({
@@ -484,6 +491,7 @@ export default scenes({
           m: ['Yes, you’re kind.', 'うん、親切だね。', 'kinda を kind（親切な）と取りちがえている。'],
         }),
         t('s1-25', ['for-real'], [
+          ['scene', '', 'ロボットがかわいかった、と書いていると、Graceが割りこんできた。'],
           ['grace', 'Guess what? Ms. Reed is getting married!', 'ねえ聞いて。リード先生が結婚するんだって！'],
         ], '友だちらしく驚く',
         ['For real? That’s amazing!', 'まじで？すごい！', 'I know, right? Let’s make her a card!', 'でしょ？みんなでカードを作ろうよ！', '友だちどうしの驚き方。喜びの一言を足している。'],
@@ -526,9 +534,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['grace', 'You’re so fun to chat with, Sora! Sweet dreams!', 'Soraとのチャットは楽しいね！いい夢を！'],
-        okay: ['grace', 'Good night, Professor Sora! LOL', 'おやすみ、Sora教授！笑'],
-        miss: ['leo', 'Don’t worry, Sora. We’ll make a slang dictionary for you!', '大丈夫だよ、Sora。若者言葉の辞書を作ってあげる！'],
+        best: ['grace', 'You’re so fun to chat with, Sora! Sweet dreams!', 'Soraとのチャットは楽しいな！よい夢を！'],
+        okay: ['grace', 'Good night, Professor Sora! LOL', 'おやすみ、Sora教授！（笑）'],
+        miss: ['grace', 'Don’t worry, Sora. We’ll make a slang dictionary for you!', '気にしないで、Sora。くだけた言葉の辞書を作ってあげるね！'],
       },
     }),
   ],

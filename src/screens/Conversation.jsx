@@ -7,18 +7,24 @@ import {
   conversationTurnsForStage,
 } from '../data/conversation/index.js'
 import { CONVERSATION_PEOPLE, CONVERSATION_PLACES } from '../data/conversation/people.js'
+import { CONVERSATION_SIDES, conversationSide } from '../data/conversation/sides.js'
 import { CONVERSATION_SKILLS, CONVERSATION_STAY_IDS } from '../data/conversation/stays.js'
 import {
   comingScenes,
   conversationSkills,
   detourFor,
   expressionProgress,
-  invitedScenes,
+  latestThought,
+  openInvites,
   openScenes,
+  openSides,
   peopleMet,
+  peopleWithMore,
   placesInReach,
   reviewTurns,
+  sideDone,
   startScene,
+  startSide,
   startVisit,
   startWalk,
   stayDay,
@@ -34,7 +40,8 @@ import { ChooserTile, ChooserTiles, TodayCard, TodayRow } from '../components/Co
 import { Card, cx } from '../components/ui.jsx'
 import { ArrowRight, Book, Check, Lock, Play, Refresh, Scroll } from '../components/Icons.jsx'
 
-// 会話表現の教材の入口。滞在の日数を重ねるほど、行ける場所・会える人・一度に選べる行き先が広がる（lib/conversationStory.js）。
+// 会話表現の教材の入口。滞在の日数を重ね、人との仲が深まるほど、行ける場所・会える人・選べる行き先が広がる（lib/conversationStory.js）。
+// 仲の深さは数値やゲージで出さず、相手の気持ちと、待っている人で伝える。
 // 絵は使わず、場所・人・日数を文字で出す。
 
 export const CONVERSATION_GRADE_LABELS = Object.freeze({
@@ -47,6 +54,19 @@ const UNITS = { learning: '表現', quiz: '問' }
 const newSeed = () => 1 + Math.floor(Math.random() * 9000)
 
 const nameOf = (person) => CONVERSATION_PEOPLE[person].name
+
+/** 日本語の文の中での人の呼び方。名前のない人は、役どころで呼ぶ。 */
+export const conversationPersonLabel = (person) => (
+  /^(Officer|Guide|Taxi driver)$/.test(nameOf(person)) || CONVERSATION_PEOPLE[person].kind === 'stranger' ? CONVERSATION_PEOPLE[person].role : nameOf(person)
+)
+
+/** 会話の題。 */
+export function conversationSessionTitle(session) {
+  if (session.kind === 'scene') return conversationEpisode(session.episode).title
+  if (session.kind === 'side') return conversationSide(session.side).title
+  if (session.kind === 'visit') return `${nameOf(session.person)} との話`
+  return session.kind === 'walk' ? '町を歩く' : '選んだ表現の練習'
+}
 
 function StayTabs({ stayId, onChange }) {
   return (
@@ -102,6 +122,44 @@ function SceneRow({ scene, detour, invitedBy, onOpen }) {
   )
 }
 
+/** 仲が深まって開いた場面。 */
+function SideRow({ side, onOpen }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="flex w-full items-center gap-3 rounded-2xl border border-brand-200 bg-brand-50 px-3.5 py-3 text-left shadow-sm transition-transform active:scale-[0.98]"
+      data-conversation-side={side.id}
+      data-return-row={side.id}
+    >
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-extrabold text-brand-600">{CONVERSATION_PLACES[side.place]}</span>
+        <span className="block text-[15px] font-extrabold leading-snug text-ink">{side.title}</span>
+        <span className="block text-[11px] font-bold text-ink/60">{`${nameOf(side.who)}が待っている`}</span>
+      </span>
+      <ArrowRight size={18} className="shrink-0 text-ink/30" />
+    </button>
+  )
+}
+
+function RecordRow({ id, title, place, grade, onOpen }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="flex w-full items-center gap-2.5 rounded-xl bg-white px-3 py-2.5 text-left shadow-sm active:bg-brand-50"
+      data-conversation-record-row={id}
+      data-return-row={`record-${id}`}
+    >
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-sm font-extrabold text-ink">{title}</span>
+        <span className="block text-[11px] font-bold text-ink/50">{CONVERSATION_PLACES[place]}</span>
+      </span>
+      {grade && <span className="shrink-0 text-[11px] font-extrabold" style={{ color: grade.color }}>{`${grade.mark} ${grade.label}`}</span>}
+    </button>
+  )
+}
+
 export function ConversationScreen() {
   const navigate = useStore((state) => state.navigate)
   const story = useStore((state) => state.conversationStory)
@@ -116,13 +174,17 @@ export function ConversationScreen() {
   const session = story.session?.stay === stayId ? story.session : null
 
   const view = useMemo(() => {
-    const invites = new Set(invitedScenes(stayId, stay))
+    const people = visitablePeople(stayId, stay)
     return {
       open: openScenes(stayId, stay),
+      sides: openSides(stayId, stay),
+      sidesDone: CONVERSATION_SIDES.filter((side) => side.stay === stayId && sideDone(stay, side.id)),
+      withMore: new Set(peopleWithMore(stayId, stay)),
       detour: detourFor(stayId, stay).length,
-      invitedBy: Object.fromEntries(plan.invites.filter((invite) => invites.has(invite.to)).map((invite) => [invite.to, invite.line.who])),
+      invitedBy: Object.fromEntries(openInvites(stayId, stay).map((invite) => [invite.to, invite.line.who])),
       coming: comingScenes(stayId, stay),
-      people: visitablePeople(stayId, stay),
+      people,
+      thoughts: Object.fromEntries(people.map(({ person }) => [person, latestThought(stay, person)])),
       review: reviewTurns(stayId, stay).length,
       skills: new Set(conversationSkills(stayId, stay)),
       progress: expressionProgress([stay]),
@@ -162,7 +224,7 @@ export function ConversationScreen() {
             {[
               ['行ける場所', view.places],
               ['会った人', view.met],
-              ['選べる行き先', view.open.length],
+              ['選べる行き先', view.open.length + view.sides.length],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl bg-paper px-1 py-2">
                 <dt className="text-[10px] font-extrabold text-ink/50">{label}</dt>
@@ -181,8 +243,8 @@ export function ConversationScreen() {
                 iconClassName="bg-brand-100 text-brand-600"
                 title="続きから"
                 detail={session.kind === 'scene'
-                  ? `${CONVERSATION_PLACES[conversationEpisode(session.episode).place]}・${conversationEpisode(session.episode).title}`
-                  : session.kind === 'visit' ? `${nameOf(session.person)} との話` : '町を歩いている途中'}
+                  ? `${CONVERSATION_PLACES[conversationEpisode(session.episode).place]}・${conversationSessionTitle(session)}`
+                  : conversationSessionTitle(session)}
                 onClick={() => navigate('conversationPlay')}
                 data-conversation-continue
               />
@@ -201,9 +263,12 @@ export function ConversationScreen() {
           </TodayCard>
         )}
 
-        {view.open.length > 0 && (
+        {view.open.length + view.sides.length > 0 && (
           <section className="space-y-2" data-conversation-destinations={view.open.length}>
             <h2 className="px-1 text-sm font-extrabold text-ink/70">行き先を選ぶ</h2>
+            {view.sides.map((side) => (
+              <SideRow key={side.id} side={side} onOpen={() => begin(startSide(stayId, side.id, { seed: newSeed() }))} />
+            ))}
             {view.open.map((scene) => (
               <SceneRow
                 key={scene.id}
@@ -234,18 +299,25 @@ export function ConversationScreen() {
         {view.people.length > 0 && (
           <section className="space-y-2" data-conversation-people={view.people.length}>
             <h2 className="px-1 text-sm font-extrabold text-ink/70">また会いに行く</h2>
+            {view.withMore.size > 0 && (
+              <p className="px-1 text-[11px] font-bold leading-relaxed text-ink/55" data-conversation-closer>
+                {'会いに行ったり、前の場面で別の言い方をしたりすると、もっと仲よくなれる。'}
+              </p>
+            )}
             <div className="grid grid-cols-2 gap-2">
               {view.people.map(({ person, waiting: count }) => (
                 <button
                   key={person}
                   type="button"
                   onClick={() => begin(startVisit(stayId, stay, person, { seed: newSeed() }))}
-                  className="min-w-0 rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 text-left shadow-sm transition-transform active:scale-[0.98]"
+                  className="flex min-w-0 flex-col justify-start rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 text-left shadow-sm transition-transform active:scale-[0.98]"
                   data-conversation-person={person}
                 >
                   <span className="block truncate text-sm font-extrabold text-ink">{nameOf(person)}</span>
                   <span className="block text-[11px] font-bold leading-snug text-ink/50">{CONVERSATION_PEOPLE[person].role}</span>
                   {count > 0 && <span className="block text-[11px] font-extrabold text-amber-700">{`言い直したい表現 ${count}`}</span>}
+                  {view.thoughts[person] && <span className="mt-1 block text-[11px] font-bold leading-snug text-ink/70" data-conversation-latest-thought>{`（${view.thoughts[person]}）`}</span>}
+                  {view.withMore.has(person) && <span className="mt-1 block text-[11px] font-extrabold leading-snug text-brand-600" data-conversation-more>まだ聞いていない話がありそう</span>}
                 </button>
               ))}
             </div>
@@ -291,33 +363,32 @@ export function ConversationScreen() {
             onClick={() => setRecordOpen(!recordOpen)}
             data-conversation-record-toggle
           >
-            {`${stay.order.length}場面`}
+            {`${stay.order.length + view.sidesDone.length}場面`}
           </ChooserTile>
         </ChooserTiles>
 
         {recordOpen && (
           <section className="space-y-1.5" data-conversation-record>
             {stay.order.length === 0 && <p className="px-1 text-xs font-bold text-ink/55">場面を終えると、ここから何度でも開ける。</p>}
-            {stay.order.map((id) => {
-              const episode = conversationEpisode(id)
-              const grade = CONVERSATION_GRADE_LABELS[stay.done[id]]
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => begin(startScene(stayId, stay, id, { seed: newSeed() }))}
-                  className="flex w-full items-center gap-2.5 rounded-xl bg-white px-3 py-2.5 text-left shadow-sm active:bg-brand-50"
-                  data-conversation-record-row={id}
-                  data-return-row={`record-${id}`}
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-extrabold text-ink">{episode.title}</span>
-                    <span className="block text-[11px] font-bold text-ink/50">{CONVERSATION_PLACES[episode.place]}</span>
-                  </span>
-                  <span className="shrink-0 text-[11px] font-extrabold" style={{ color: grade.color }}>{`${grade.mark} ${grade.label}`}</span>
-                </button>
-              )
-            })}
+            {stay.order.map((id) => (
+              <RecordRow
+                key={id}
+                id={id}
+                title={conversationEpisode(id).title}
+                place={conversationEpisode(id).place}
+                grade={CONVERSATION_GRADE_LABELS[stay.done[id]]}
+                onOpen={() => begin(startScene(stayId, stay, id, { seed: newSeed() }))}
+              />
+            ))}
+            {view.sidesDone.map((side) => (
+              <RecordRow
+                key={side.id}
+                id={side.id}
+                title={side.title}
+                place={side.place}
+                onOpen={() => begin(startSide(stayId, side.id, { seed: newSeed() }))}
+              />
+            ))}
           </section>
         )}
       </div>

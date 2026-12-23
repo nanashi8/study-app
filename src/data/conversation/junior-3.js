@@ -99,9 +99,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['tourist', 'People here are so friendly. Bye!', 'ここの人たちは本当に親切ですね。さようなら！'],
-        okay: ['tourist', 'I’ll try to find it. Bye!', '探してみます。さようなら！'],
-        miss: ['tourist', 'Thank you for trying to help me. Bye!', '助けようとしてくれてありがとう。さようなら！'],
+        best: ['tourist', 'People here are so friendly!', 'この町の人は、とても親切ですね！'],
+        okay: ['tourist', 'I think I can find it now.', 'もう見つけられそうです。'],
+        miss: ['tourist', 'Thank you for helping me!', '助けてくれてありがとう！'],
       },
     }),
     ep({
@@ -170,9 +170,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['hill', 'You have good manners, Sora. Enjoy your visit!', '礼儀正しいね、Sora。楽しんでおいで！'],
-        okay: ['hill', 'Grace’s house is the one with the garden. See you!', 'Graceの家は、庭のある家だよ。じゃあね！'],
-        miss: ['hill', 'Now you know the way. Next time, you can help someone else!', 'もう道が分かったね。次はきみがだれかを助けられるよ！'],
+        best: ['hill', 'Good manners, and good company! Let’s walk together, Sora.', '礼儀正しくて、いっしょにいて楽しい！途中まで歩こう、Sora。'],
+        okay: ['hill', 'You’re going to Grace’s house, right? Let’s walk together, Sora.', 'Graceの家へ行くんだろう？いっしょに歩こう、Sora。'],
+        miss: ['hill', 'Now you know the way. Next time, you can help someone else!', 'これで道が分かったね。次は、きみがだれかを助ける番だ！'],
       },
     }),
     ep({
@@ -242,9 +242,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['doyle', 'You can pick up your bag tomorrow. Travel safely!', '明日、かばんを受け取れますよ。気をつけてお帰りください！'],
-        okay: ['doyle', 'Please come back for your bag tomorrow.', '明日、かばんを取りに来てくださいね。'],
-        miss: ['doyle', 'We did it together! Come back for your bag tomorrow.', '二人で解決できましたね！明日、かばんを取りに来てください。'],
+        best: ['doyle', 'You can pick up your bag tomorrow.', 'かばんは明日受け取れますよ。'],
+        okay: ['doyle', 'Your bag will be here tomorrow.', 'かばんは明日ここに届きます。'],
+        miss: ['doyle', 'We did it together! Your bag will be here tomorrow.', '二人で見つけましたね！かばんは明日ここに届きます。'],
       },
     }),
     ep({
@@ -270,6 +270,7 @@ export default scenes({
           m: ['I’m just a card.', '私はただのカードです。', '自分がカードになっている。'],
         }),
         t('j3-13', ['try-on'], [
+          ['scene', '', 'ジャケットを手に取ると、店員さんがまた声をかけてくれた。'],
           ['kate', 'That jacket is new. It’s very warm.', 'そのジャケットは新しい品です。とても暖かいですよ。'],
         ], '試着してもよいかをたずねる',
         ['Can I try it on?', '試着してもいいですか。', 'Of course. The mirror is over here.', 'もちろん。鏡はこちらです。', '着てみるのは try on。it のような短い語は、try と on の間に入れる。'],
@@ -328,9 +329,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['kate', 'You two have great style! Please come again.', 'お二人ともセンスがいいですね！またどうぞ。'],
-        okay: ['kate', 'Thank you. Stay warm!', 'ありがとうございます。暖かくしてね！'],
-        miss: ['emma', 'Shopping with you is always fun, Sora!', 'Soraとの買い物はいつも楽しいね！'],
+        best: ['kate', 'You two have great style!', 'お二人とも、とてもおしゃれですね！'],
+        okay: ['kate', 'Thank you for shopping with us. Stay warm!', 'お買い上げありがとうございます。暖かくしてくださいね！'],
+        miss: ['kate', 'You’re learning shop English very fast!', '買い物の英語が、どんどん身についていますね！'],
       },
     }),
     ep({
@@ -356,6 +357,7 @@ export default scenes({
           m: ['Yes. One phone, please.', 'はい。電話を1つください。', '電話に出たいのに、電話を注文してしまっている。'],
         }),
         t('j3-18', ['recommend'], [
+          ['scene', '', 'しばらくして、店員さんがもどってきた。'],
           ['marco', 'Are you ready to order now?', 'ご注文はお決まりですか。'],
         ], '迷っているので、おすすめをたずねる',
         ['What do you recommend?', 'おすすめは何ですか。', 'The pasta with mushrooms is our best dish.', 'きのこのパスタが当店の一番の料理です。', '迷ったときに役立つ質問。答えを聞いてから I’ll have that. と言えばよい。'],
@@ -370,6 +372,7 @@ export default scenes({
           m: ['Do you read a book well?', '本を上手に読みますか。', '先生の力を疑うような質問になっている。'],
         }),
         t('j3-19', ['something-to-drink'], [
+          ['you', 'I’ll have the pasta with mushrooms, please.', 'きのこのパスタをお願いします。'],
           ['marco', 'Good. Would you like something to drink?', 'かしこまりました。何かお飲み物はいかがですか。'],
         ], 'オレンジジュースを頼む',
         ['Yes. An orange juice, please.', 'はい。オレンジジュースをお願いします。', 'One orange juice. I’ll be right back.', 'オレンジジュースですね。すぐにお持ちします。', 'Yes と答えてから、欲しい物＋please で伝える。'],
@@ -398,6 +401,7 @@ export default scenes({
           m: ['Thank you. I ordered you.', 'ありがとう。あなたを注文しました。', 'order の後ろに人を置くと「命令する」になる。'],
         }),
         t('j3-21', ['pass-me'], [
+          ['scene', '', 'パスタも届いて、みんなで食べはじめた。'],
           ['helen', 'Sora, could you pass me the salt, please?', 'Sora、お塩を取ってもらえる？'],
         ], '塩を手渡す',
         ['Sure. Here you are.', 'はい。どうぞ。', 'Thank you. Everything is so good tonight!', 'ありがとう。今夜は何もかもおいしいわね！', '手渡すときの決まり文句 Here you are. を合わせて使う。'],
@@ -413,9 +417,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['tom', 'You spoke so well tonight, Sora. I’m proud of you.', '今夜は本当に上手に話せたね、Sora。ほこらしいよ。'],
-        okay: ['tom', 'Let’s come here again next month!', '来月もまたここに来よう！'],
-        miss: ['tom', 'Don’t worry about mistakes. The dinner was great, and so were you!', 'まちがいは気にしないで。夕食もきみも、すばらしかったよ！'],
+        lead: 'みんなが食べ終えるころ、ホストファーザーがほほえんだ。',
+        best: ['tom', 'You spoke so well tonight, Sora. I’m proud of you.', '今夜はとても上手に話せたね、Sora。うれしいよ。'],
+        okay: ['tom', 'You did well tonight, Sora. Let’s come here again!', '今夜はよくできたね、Sora。また来よう！'],
+        miss: ['tom', 'Don’t worry about mistakes, Sora. You ordered in English!', 'まちがいは気にしないで、Sora。英語で注文できたじゃないか！'],
       },
     }),
     ep({
@@ -469,6 +474,7 @@ export default scenes({
           m: ['Me, too. I’m full.', '私もです。おなかがいっぱいです。', 'full には「満席」と「満腹」の意味がある。'],
         }),
         t('j3-25', ['what-kind'], [
+          ['scene', '', '次の部屋には、海の絵がたくさんかざられていた。'],
           ['emma', 'I love these old sea paintings. What kind of art do you like?', 'この古い海の絵、大好き。Soraはどんな種類の美術が好き？'],
         ], '好きな種類を答える',
         ['I like Japanese ink paintings.', '日本の墨絵が好きだよ。', 'Cool! Please show me some next time.', 'すてき！今度見せてね。', '種類を聞かれたので、具体的な種類で答える。話も広がる。'],
@@ -484,9 +490,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['guide', 'You were a wonderful group. Please visit us again!', 'すばらしい班でしたね。またいらしてください！'],
-        okay: ['guide', 'Thank you for coming. Watch your step!', 'ご来館ありがとうございました。足もとにお気をつけて！'],
-        miss: ['bell', 'We learned about ships AND words today. Great!', '今日は船も言葉も学べたね。すばらしい！'],
+        lead: '見学の時間が終わり、案内の人があいさつをした。',
+        best: ['guide', 'You were a wonderful group. Please visit us again!', 'すばらしいグループでした。また来てくださいね！'],
+        okay: ['guide', 'Thank you for coming. Watch your step!', '来てくださってありがとう。足もとに気をつけて！'],
+        miss: ['guide', 'You learned about ships and English today. Come again!', '今日は船と英語の両方を学べましたね。また来てください！'],
       },
     }),
     ep({
@@ -498,7 +505,7 @@ export default scenes({
       call: '昨日、雑貨店で買った目覚まし時計が動かない。レシートを持って、もう一度店へ行った。',
       turns: [
         t('j3-26', ['doesnt-work'], [
-          ['olsen', 'Hello, Sora. Is there a problem?', 'こんにちは、Sora。何か困ったことかい。'],
+          ['olsen', 'Is there a problem, Sora?', '何か困ったことかい、Sora。'],
         ], '昨日買った時計が動かないと伝える',
         ['I bought this clock yesterday, but it doesn’t work.', '昨日この時計を買ったのですが、動きません。', 'I’m sorry about that. Can I look at it?', 'それは申し訳ない。見てもいいかな。', 'いつ買ったか→何が問題か、の順に落ち着いて伝える。'],
         ['This is a really bad clock. I was late because of it.', '本当にひどい時計です。これのせいで遅刻しました。', 'Oh, I’m sorry. Is it broken? Can I look at it?', 'ああ、ごめんよ。こわれているのかな。見てもいいかい。', '怒っていることは伝わるが、どう悪いのかが分からない。it doesn’t work と言う。'],
@@ -541,9 +548,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['olsen', 'A customer like you makes my day!', 'きみのようなお客さんが来ると、いい一日になるよ！'],
-        okay: ['olsen', 'Now you won’t be late for school!', 'これで学校に遅れないね！'],
-        miss: ['olsen', 'We fixed the clock and some English, too!', '時計も英語も直ったね！'],
+        best: ['olsen', 'A customer like you makes my day!', 'きみのようなお客さんが来ると、うれしくなるよ！'],
+        okay: ['olsen', 'Now you won’t be late for school!', 'これで、学校におくれないね！'],
+        miss: ['olsen', 'We fixed the clock and some English, too!', '時計も英語も、いっしょに直せたね！'],
       },
     }),
     ep({
@@ -571,7 +578,7 @@ export default scenes({
         t('j3-30', ['have-you-ever'], [
           ['noah', 'Sora, have you ever been to Lake City?', 'Sora、レイクシティに行ったことある？'],
         ], '行ったことがあると答える',
-        ['Yes, I have. I went there by train.', 'うん、あるよ。電車で行ったんだ。', 'Nice! Was the lake big?', 'いいなあ！湖は大きかった？', '経験をたずねられたので Yes, I have. と答え、くわしいことは過去形で足す。'],
+        ['Yes, I have. I went there by train.', 'うん、あるよ。電車で行ったんだ。', 'Nice! I want to see the lake, too!', 'いいなあ！ぼくも湖を見たい！', '経験をたずねられたので Yes, I have. と答え、くわしいことは過去形で足す。'],
         ['Lake City is famous for its beautiful lake.', 'レイクシティは美しい湖で有名だよ。', 'I know! But did you see it? ... You did? Nice!', '知ってるよ！でも見たの？…見たんだ？いいなあ！', '町の説明になっていて、行ったことがあるかどうかの答えがない。'],
         ['Yes. I have gone to Lake City.', 'うん。レイクシティへ行ってしまって、ここにいないよ。', 'You’ve GONE there? But you’re here! Are you a ghost?', '行ってしまった？でもここにいるよ！おばけなの？', 'have gone to ~ は「行ってしまって今ここにいない」。経験は have been to ~。'],
         {
@@ -612,9 +619,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['noah', 'Good night, Sora! Tell me more stories tomorrow!', 'おやすみ、Sora！明日もっとお話を聞かせてね！'],
-        okay: ['noah', 'Good night! Don’t eat all the cookies!', 'おやすみ！クッキーを全部食べないでね！'],
-        miss: ['noah', 'Good night! You’re not a ghost, Sora. You’re my friend!', 'おやすみ！Soraはおばけじゃなくて、ぼくの友だちだよ！'],
+        lead: '階段を上がろうとすると、上からNoahの声がした。',
+        best: ['noah', 'Sora! Tell me more stories tomorrow!', 'Sora！明日も、もっと話を聞かせてね！'],
+        okay: ['noah', 'Sora! Don’t eat all the cookies, OK?', 'Sora！クッキーを全部食べないでね。'],
+        miss: ['noah', 'Sora! You’re so funny when you talk!', 'Sora！Soraの話し方、すごくおもしろい！'],
       },
     }),
   ],

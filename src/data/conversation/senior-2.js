@@ -109,9 +109,10 @@ export default scenes({
         }),
       ],
       end: {
+        lead: 'ゲートの向こうで、EmmaとLeoが待っていた。',
         best: ['emma', 'We made it! I can smell the sea already!', '着いたね！もう海のにおいがする！'],
-        okay: ['leo', 'Finally! Let’s find our hotel.', 'やっと着いた！ホテルを探そう。'],
-        miss: ['emma', 'The officer was smiling at you, Sora! Come on, the sea is waiting!', '係の人、Soraを見てほほえんでたよ！さあ、海が待ってる！'],
+        okay: ['leo', 'Finally! Let’s find our hotel.', 'やっと着いた！ホテルをさがそう。'],
+        miss: ['emma', 'The officer was smiling at you, Sora! Come on, the sea is waiting!', '係の人、Soraを見て笑ってたよ！さあ、海が待ってる！'],
       },
     }),
     ep({
@@ -169,7 +170,7 @@ export default scenes({
           ['lane', 'Good morning. Your new room will be ready at three.', 'おはようございます。新しいお部屋は、3時にご用意できます。'],
         ], 'お礼を言って、3時まで荷物を預かってもらう',
         ['Thank you. Could you keep our bags until three?', 'ありがとうございます。3時まで荷物を預かっていただけますか。', 'Of course. Just leave them here.', 'もちろんです。こちらに置いてください。', 'お礼を言ってから頼む。「3時までずっと」なので until。'],
-        ['All right. We’ll leave our bags here and go out.', '分かりました。荷物はここに置いて出かけます。', 'Oh, would you like us to keep them? Of course. Until when?', 'あら、お預かりしましょうか。もちろんです。いつまででしょう。', '頼まずに決めてしまっている。いつまでかも伝わらない。'],
+        ['All right. We’ll leave our bags here and go out.', '分かりました。荷物はここに置いて出かけます。', 'Oh, would you like us to keep them until three? ... Of course.', 'あら、3時までお預かりしましょうか。…かしこまりました。', '頼まずに決めてしまっている。いつまでかも伝わらない。'],
         ['Thank you. Could you keep in touch with our bags?', 'ありがとうございます。荷物と連絡を取り続けていただけますか。', 'Haha, I’ll write to them every hour! Do you want us to KEEP them for you?', 'あはは、1時間ごとに手紙を書きますね！「お預かり」すればよろしいですか。', 'keep in touch with ~ は「〜と連絡を取り合う」。預かるのは keep だけでよい。'],
         {
           s: '雑貨店で大きなポスターを買ったが、これから博物館へ行く。',
@@ -181,9 +182,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['lane', 'It’s a pleasure to have you here. Enjoy our city!', 'お泊まりいただけてうれしいです。街を楽しんできてください！'],
+        best: ['lane', 'It’s a pleasure to have you here. Enjoy our city!', 'お泊まりいただき、うれしく思います。街をお楽しみください！'],
         okay: ['lane', 'Your bags are safe with us. Enjoy the city!', 'お荷物は大切にお預かりします。街をお楽しみください！'],
-        miss: ['lane', 'You’ve made everyone at the desk smile. Have a lovely day!', '受付のみんなが笑顔になりました。すてきな一日を！'],
+        miss: ['lane', 'You’ve made everyone at the desk smile. Have a lovely day!', '受付の者がみな笑顔になりました。すてきな一日を！'],
       },
     }),
     ep({
@@ -209,12 +210,13 @@ export default scenes({
           m: ['It’s someone’s birthday.', 'だれかの誕生日です。', 'party を誕生日会と取っている。'],
         }),
         t('s2-10', ['how-would-you-like'], [
+          ['scene', '', '窓ぎわの席に座って、メニューを開いた。'],
           ['leo', 'I’ll have the steak!', 'ぼくはステーキ！'],
           ['you', 'The same for me, please.', '私にも同じ物をお願いします。'],
           ['marco', 'Excellent. How would you like your steak?', 'かしこまりました。ステーキの焼き加減はいかがなさいますか。'],
         ], '中くらいの焼き加減で頼む',
         ['Medium, please.', 'ミディアムでお願いします。', 'Medium. Very good.', 'ミディアムですね。かしこまりました。', '焼き加減は rare / medium / well done の一語で答える。'],
-        ['I’d like it hot, juicy, and delicious.', '熱々で、肉汁たっぷりで、おいしいのがいいです。', 'It always is! Shall I make it medium?', 'いつもそうですよ！ミディアムでよろしいですか。', '気持ちは伝わるが、焼き加減の答えになっていない。'],
+        ['I’d like it hot, juicy, and delicious.', '熱々で、肉汁たっぷりで、おいしいのがいいです。', 'It always is! Shall I make it medium? ... Very good.', 'いつもそうですよ！ミディアムでよろしいですか。…かしこまりました。', '気持ちは伝わるが、焼き加減の答えになっていない。'],
         ['I like it very much.', 'とても好きです。', 'I’m glad, but you haven’t eaten it yet! Rare, medium, or well done?', 'うれしいですが、まだ召し上がっていませんよ！レア、ミディアム、ウェルダン、どれにしますか。', 'How would you like ~? は「どのようにしてほしいか」。How do you like ~?（気に入りましたか）と区別する。'],
         {
           s: 'ホテルの朝食で、料理人が卵を手に取った。',
@@ -225,8 +227,10 @@ export default scenes({
           m: ['Yes, I like chickens.', 'はい、ニワトリが好きです。', '作り方の質問に、好きな動物で答えている。'],
         }),
         t('s2-11', ['have-the-check', 'split-the-bill'], [
+          ['scene', '', '食事を終えると、Marcoが皿を下げに来た。'],
           ['marco', 'Would you care for some dessert?', 'デザートはいかがですか。'],
           ['emma', 'I’m so full! Let’s split the bill, guys.', 'もうおなかいっぱい！割り勘にしよう。'],
+          ['marco', 'Can I get you anything else?', 'ほかに何かお持ちしましょうか。'],
         ], 'デザートを断って、会計を頼む',
         ['No, thank you. Could we have the check, please?', 'いいえ、けっこうです。お会計をお願いできますか。', 'Certainly. I’ll be right back.', 'かしこまりました。すぐにお持ちします。', '断ってから Could we ~? で頼む。check は「勘定書き」。'],
         ['No. We’re done, so tell us how much it is.', 'いいえ。もう終わったので、いくらか教えて。', 'Sure. I’ll bring the check.', 'はい。お会計をお持ちします。', '用件は伝わるが、店の人にはぶっきらぼうに聞こえる。'],
@@ -255,9 +259,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['marco', 'It was a pleasure to serve you again. Good night!', 'またお会いできて光栄でした。おやすみなさい！'],
-        okay: ['marco', 'Thank you for coming. Watch the steps outside!', 'ありがとうございました。外の階段にお気をつけて！'],
-        miss: ['marco', 'You three are always fun! Come and see me again!', 'みなさんはいつも楽しいですね！また会いに来てください！'],
+        lead: '会計をすませて、三人で出口へ向かった。',
+        best: ['marco', 'It was a pleasure to serve you again. Good night!', 'またお世話できて光栄でした。おやすみなさい！'],
+        okay: ['marco', 'Thank you for coming. Watch the steps outside!', 'ご来店ありがとうございました。外の階段にお気をつけください！'],
+        miss: ['marco', 'You three are always fun! Come and see me again!', 'いつも楽しい三人組ですね！また会いに来てください！'],
       },
     }),
     ep({
@@ -297,6 +302,7 @@ export default scenes({
           m: ['I’ll refuse, please.', 'お断りします。', 'refuse（断る）と refund（返金）を取りちがえている。'],
         }),
         t('s2-15', ['im-afraid-not', 'out-of-stock', 'what-a-shame'], [
+          ['scene', '', 'しばらくして、Kateがもどってきた。'],
           ['you', 'Do you have the same one?', '同じ物はありましたか。'],
           ['kate', 'I’m afraid not. We’re out of stock.', '残念ながら、ありません。在庫切れなんです。'],
         ], '残念だと伝えて、似た物があるかをたずねる',
@@ -312,6 +318,7 @@ export default scenes({
           m: ['I’m ashamed of the concert.', 'コンサートをはずかしく思う。', 'be ashamed of ~ は「〜をはじている」。'],
         }),
         t('s2-16', ['cash-or-charge'], [
+          ['scene', '', '着てみると、ぴったりだった。'],
           ['kate', 'It’s five dollars more. Will that be cash or charge?', 'あと5ドルになります。現金ですか、カードですか。'],
         ], 'カードで払うと答える',
         ['Charge, please.', 'カードでお願いします。', 'Thank you. Please sign here.', 'ありがとうございます。ここにサインをお願いします。', 'charge は「カード払い」。By card, please. と言ってもよい。'],
@@ -327,9 +334,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['kate', 'Thank you for being so patient, Sora. It looks great on you!', '落ち着いて話してくれてありがとう、Sora。よく似合ってる！'],
-        okay: ['kate', 'I’m sorry for the trouble. Enjoy your trip!', 'ご迷惑をおかけしました。旅を楽しんでね！'],
-        miss: ['kate', 'You always make my day, Sora! Stay warm!', 'Soraが来ると楽しいな！暖かくしてね！'],
+        best: ['kate', 'Thank you for being so patient, Sora. It looks great on you!', '待ってくれてありがとう、Sora。とてもよく似合っているわ！'],
+        okay: ['kate', 'I’m sorry for the trouble, Sora. This one is really warm.', 'ごめんなさいね、Sora。これは、とても暖かいわよ。'],
+        miss: ['kate', 'You always make my day, Sora!', 'Soraが来ると、いつも楽しい一日になるわ！'],
       },
     }),
     ep({
@@ -399,9 +406,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['patel', 'You explained everything clearly. Rest well, Sora!', '全部はっきり説明できましたね。ゆっくり休んで、Sora！'],
-        okay: ['emma', 'We saved the best beach for our next trip!', 'いちばんいい海は、次の旅に取っておこうね！'],
-        miss: ['emma', 'You’re funny even when you’re sick. Get well, OK?', '病気のときまでおもしろいんだから。早くよくなってね。'],
+        lead: '一口飲むと、体が温まってきた。',
+        best: ['emma', 'You look better already, Sora. Dr. Patel said you explained everything well!', 'もう顔色がよくなったね、Sora。パテル先生が、説明が上手だったって言ってたよ！'],
+        okay: ['emma', 'You look better already, Sora. And the beach will wait for us!', 'もう顔色がよくなったね、Sora。海は待っててくれるよ！'],
+        miss: ['emma', 'You’re funny even when you’re sick, Sora!', 'Soraは、かぜをひいててもおもしろいね！'],
       },
     }),
     ep({
@@ -472,9 +480,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['leo', 'The show was amazing, and so was your English!', 'ミュージカルも、Soraの英語も最高だったよ！'],
-        okay: ['emma', 'We made it just in time! What a night!', 'ぎりぎり間に合ったね！すてきな夜！'],
-        miss: ['leo', 'Three funny mistakes, one great night. I loved it!', 'おもしろいまちがいと、すばらしい夜。楽しかったね！'],
+        best: ['novak', 'It’s me, Maria Novak! What a wonderful surprise, Sora!', 'わたしです、マリア・ノバクです！なんてうれしいおどろきでしょう、Sora！'],
+        okay: ['novak', 'It’s me, Maria Novak! Enjoy the show, Sora!', 'わたしです、マリア・ノバクです！ミュージカルを楽しんでくださいね、Sora！'],
+        miss: ['novak', 'Haha! I know your funny English, Sora! It’s me, Maria Novak!', 'ふふっ！そのおもしろい英語は、Soraですね！わたしです、マリア・ノバクです！'],
       },
     }),
     ep({
@@ -544,9 +552,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['tom', 'What a story! You could handle any trip now.', 'すごい話だ！もうどんな旅でも大丈夫だね。'],
-        okay: ['tom', 'Get some rest. You can tell us more tomorrow.', 'ゆっくり休んで。続きは明日聞かせてね。'],
-        miss: ['noah', 'Next time, take me with you! I’ll be your guide!', '次はぼくも連れてって！ガイドになるよ！'],
+        best: ['tom', 'You’re home at last! You can handle any trip now, Sora.', 'やっと帰ってきたね！もう、どんな旅でも大丈夫だ、Sora。'],
+        okay: ['tom', 'Sit down and rest first, Sora. You must be hungry.', 'まずは座って休みなさい、Sora。おなかがすいただろう。'],
+        miss: ['noah', 'Next time, take me with you, Sora! I’ll be your guide!', '次は、ぼくも連れて行ってよ、Sora！案内してあげる！'],
       },
     }),
   ],

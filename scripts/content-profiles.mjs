@@ -59,7 +59,7 @@ export const PROFILES = {
   conversation: {
     data: /^data\/conversation\//,
     screens: /^conversation/i,
-    notes: ['表現・場面・問題を変えたら全文を読み直して conversation-story を --stamp', '場面を足したら stays.js に行き先（after・from・days）を書き、日数の合計を365日目に合わせる'],
+    notes: ['表現・場面・問題を変えたら全文を読み直して conversation-story を --stamp', 'せりふ・返事・説明・気持ちの選択を変えたら、変わったつなぎ目を node scripts/checks/conversation-joints.mjs --show で全部読んでから --stamp（読む前に押さない）', '返事は、その問題で最後に話した人が言う', '場面を足したら stays.js に行き先（after・from・days）を書き、日数の合計を365日目に合わせる'],
   },
   writing: { data: /^data\/writing/, screens: /^writing/, notes: [] },
   'koten-vocab': {

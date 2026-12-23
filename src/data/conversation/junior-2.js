@@ -71,6 +71,7 @@ export default scenes({
           m: ['I came yesterday.', '昨日来たよ。', '過去の話になっている。今向かうなら I’m coming.'],
         }),
         t('j2-02', ['what-day'], [
+          ['scene', '', '階段を下りて、ゆっくりと席に着いた。'],
           ['helen', 'You look relaxed. What day is it today?', 'のんびりしているわね。今日は何曜日？'],
         ], '曜日を答える',
         ['It’s Wednesday. Oh, I have a math test!', '水曜日です。あっ、数学のテストがある！', 'That’s right! Eat quickly, but don’t forget your calculator.', 'そうよ！急いで食べて。でも電卓を忘れないでね。', 'What day ~? は曜日をたずねる。気づいたことを足すと自然な会話になる。'],
@@ -100,9 +101,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['helen', 'You’re ready for anything today. Have a good day!', '今日は何でもうまくいきそうね。いってらっしゃい！'],
-        okay: ['helen', 'Take your lunch. Have a good day!', 'お弁当を持ってね。いってらっしゃい！'],
-        miss: ['noah', 'Run, Sora, run! The bus is here!', '走って、Sora、走って！バスが来たよ！'],
+        best: ['helen', 'You’re ready for anything today, Sora!', '今日は何があっても大丈夫ね、Sora！'],
+        okay: ['helen', 'Slow down, Sora. You still have one minute.', '落ち着いて、Sora。まだ1分あるわ。'],
+        miss: ['helen', 'You’re a little sleepy this morning, Sora.', '今朝は少しねむそうね、Sora。'],
       },
     }),
     ep({
@@ -156,13 +157,14 @@ export default scenes({
           m: ['I forgot the store.', '店を忘れました。', '店の存在を忘れたように聞こえる。何をし忘れたかを to buy で言う。'],
         }),
         t('j2-07', ['thats-all-right'], [
+          ['scene', '', 'となりの席で、カランと音がした。'],
           ['emma', 'Oh no, I dropped your pen. I’m so sorry, Sora!', 'あっ、ペンを落としちゃった。本当にごめん、Sora！'],
         ], '気にしていないと伝える',
         ['That’s all right.', '大丈夫だよ。', 'Thank you. You’re so kind.', 'ありがとう。やさしいね。', '謝った人を安心させる言葉。'],
         ['It’s an expensive pen.', '高いペンなんだ。', 'Oh... I’m really sorry. Is it broken? ... No? Good.', 'ああ…本当にごめん。壊れた？…大丈夫？よかった。', '事実でも、責めているように聞こえる。許す気持ちを先に言う。'],
         ['That’s right.', 'そのとおりです。', 'Right? You mean I should be sorry? Haha, you mean, "That’s ALL right"!', 'そのとおり？私は謝って当然ってこと？あはは、「大丈夫」って言いたかったんだね！', 'all があるかないかで意味が変わる。That’s right. は「正しい」。'],
         {
-          s: '廊下で人とぶつかった。相手はけがもなく、すぐに謝ってきた。',
+          s: '廊下でLeoとぶつかった。けがはなく、Leoがすぐに謝ってきた。',
           q: ['leo', 'Sorry, Sora! I was looking at my phone.', 'ごめん、Sora！電話を見ていたんだ。'],
           b: ['That’s all right. Are you OK?', '大丈夫。きみは平気？', '許したうえで相手を気づかうと、さらに感じがよい。'],
           o: ['You shouldn’t look at your phone here.', 'ここで電話を見ちゃだめだよ。', '注意としては正しいが、謝った人にはきつく聞こえる。'],
@@ -170,9 +172,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['reed', 'You were honest today, Sora. That’s important.', '今日は正直に話せましたね、Sora。大切なことです。'],
-        okay: ['reed', 'Tomorrow is a new day, Sora.', '明日はまた新しい日ですよ、Sora。'],
-        miss: ['emma', 'Come with me, Sora. I’ll teach you some useful words for teachers.', 'いっしょに行こう、Sora。先生に使う言葉を教えるね。'],
+        lead: '授業の終わりに、先生がそっと言った。',
+        best: ['reed', 'You were honest today, Sora. That’s important.', '今日は正直に話してくれましたね、Sora。それが大事です。'],
+        okay: ['reed', 'Everyone has a bad morning sometimes, Sora.', 'だれにでも、うまくいかない朝がありますよ、Sora。'],
+        miss: ['reed', 'You’ll soon learn the right words to use with teachers.', '先生に使う言葉も、すぐに身につきますよ。'],
       },
     }),
     ep({
@@ -228,9 +231,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['wong', 'You ask good questions. Please come back anytime.', 'いい質問ができますね。いつでも来てください。'],
-        okay: ['wong', 'Asking is never bad manners. Please come back anytime.', 'たずねるのは失礼ではありませんよ。いつでも来てください。'],
-        miss: ['wong', 'When you don’t understand, just ask. I’m always here.', '分からないときは聞けばいいんですよ。私はいつもここにいます。'],
+        best: ['wong', 'You ask good questions, Sora.', 'よい質問をしますね、Sora。'],
+        okay: ['wong', 'Thank you for asking, Sora. Many students don’t.', '聞いてくれてありがとう、Sora。聞かない生徒も多いんですよ。'],
+        miss: ['wong', 'When you don’t understand, just ask. I’m always here.', '分からないときは、聞いてくださいね。いつでもここにいますから。'],
       },
     }),
     ep({
@@ -245,7 +248,7 @@ export default scenes({
           ['emma', 'This box is really heavy. Can you help me with it?', 'この箱、すごく重いの。手伝ってくれる？'],
         ], '快く引き受けて、何をすればよいか聞く',
         ['Sure. What can I do?', 'もちろん。何をすればいい？', 'Can you hold this side? Thanks!', 'こっち側を持ってくれる？ありがとう！', '引き受けてから、することを自分から聞くと頼もしい。'],
-        ['OK, if you really want me to.', 'どうしてもと言うなら、いいけど。', 'Well... yes, I do want your help. Can you hold this side?', 'ええと…うん、手伝ってほしいの。こっち側を持ってくれる？', '引き受けてはいるが、いやいやに聞こえる。Sure. と言うと気持ちよい。'],
+        ['OK, if you really want me to.', 'どうしてもと言うなら、いいけど。', 'Well... yes, I do want your help. Can you hold this side? ... Thanks.', 'ええと…うん、手伝ってほしいの。こっち側を持ってくれる？…ありがとう。', '引き受けてはいるが、いやいやに聞こえる。Sure. と言うと気持ちよい。'],
         ['Yes, you can.', 'うん、きみならできるよ。', 'I can? No, I can’t! That’s why I’m asking you!', '私ができるって？できないよ！だから頼んでいるの！', '主語をまちがえると、励まして終わりになる。引き受けるなら Sure. や Yes, I can.'],
         {
           s: '夕方、台所からホストファーザーの声がした。',
@@ -255,6 +258,7 @@ export default scenes({
           m: ['Yes, please.', 'はい、お願いします。', '手伝ってもらう側の返事になっている。'],
         }),
         t('j2-12', ['will-you', 'all-right'], [
+          ['scene', '', '実験が始まってしばらくすると、部屋が白くかすんできた。'],
           ['bell', 'It’s getting smoky in here. Sora, will you open the window?', '煙が出てきたね。Sora、窓を開けてくれるかい。'],
         ], '分かりましたと引き受ける',
         ['All right, Mr. Bell.', '分かりました、ベル先生。', 'Thank you. Now we can see again!', 'ありがとう。やっと見えるようになった！', '頼みや指示を引き受ける返事。先生にも使える。'],
@@ -270,6 +274,7 @@ export default scenes({
         t('j2-13', ['thats-right', 'i-see'], [
           ['bell', 'Look. The blue water turned red. So, is it an acid?', 'ごらん。青い水が赤くなった。すると、これは酸性かな？'],
           ['emma', 'Yes. An acid turns it red.', 'はい。酸性だと赤くなります。'],
+          ['bell', 'Do you agree, Sora?', 'Soraも賛成かな？'],
         ], 'Emmaの言うとおりだと、理由を付けて賛成する',
         ['That’s right. Lemon juice did the same thing.', 'そのとおりです。レモン汁でも同じになりました。', 'Excellent! You two are a great team.', 'すばらしい！きみたちはいい班だね。', '正しいと認めるときは That’s right. 根拠を足すと、授業の発言として強くなる。'],
         ['I see.', 'なるほど。', 'Good. Emma is right, so say, "That’s right," when you agree. You two are a great team.', 'よろしい。Emmaが正しいから、賛成するときは That’s right. と言おう。きみたちはいい班だね。', '説明を聞いて納得したことは伝わるが、賛成しているかどうかは分からない。'],
@@ -284,9 +289,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['bell', 'Great work today. You’ll make a fine scientist.', '今日はすばらしかった。いい科学者になれるよ。'],
-        okay: ['bell', 'Good work. Please wash your hands before you leave.', 'よくできました。帰る前に手を洗ってね。'],
-        miss: ['emma', 'We did it, Sora! Working together is fun.', 'できたね、Sora！いっしょにやると楽しいね。'],
+        best: ['bell', 'Great work today. You’ll make a fine scientist.', '今日はよくやった。りっぱな科学者になれるよ。'],
+        okay: ['bell', 'Good work, you two. Your table is very clean.', '二人とも、よくやった。机もきれいだね。'],
+        miss: ['bell', 'You learned some science and some English today. Good!', '今日は理科と英語の両方を学んだね。よろしい！'],
       },
     }),
     ep({
@@ -355,9 +360,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['olsen', 'You order like a local! See you again.', '地元の人みたいな注文だね！また来てね。'],
-        okay: ['olsen', 'Enjoy your drink with your friends!', '友だちとゆっくり楽しんで！'],
-        miss: ['grace', 'Mr. Olsen is so kind. Let’s come here every week and practice!', 'オルセンさん、やさしいね。毎週ここに来て練習しよう！'],
+        best: ['olsen', 'You order like a local, Sora!', '町の人みたいな注文のしかただね、Sora！'],
+        okay: ['olsen', 'Enjoy your drink with your friends!', '友だちとゆっくり飲んでいってね！'],
+        miss: ['olsen', 'Come and practice anytime, Sora. I’m always here!', 'いつでも練習においで、Sora。いつもここにいるよ！'],
       },
     }),
     ep({
@@ -384,6 +389,7 @@ export default scenes({
           m: ['For here or to go?', '店内ですか、お持ち帰りですか。', '店員のせりふ。相手は本当に注文したつもりになってしまう。'],
         }),
         t('j2-19', ['this-is-speaking', 'may-i-speak-to'], [
+          ['scene', '', '番号を確かめて、もう一度かけた。今度は、別の人の声がした。'],
           ['ward', 'Hello. This is the Ward family.', 'もしもし。ウォードです。'],
         ], '名乗って、Emmaを呼んでもらう',
         ['Hello. This is Sora speaking. May I speak to Emma, please?', 'もしもし、Soraと申します。Emmaさんをお願いします。', 'Oh, Sora! Emma talks about you every day.', 'まあ、Sora！Emmaが毎日あなたの話をしているのよ。', '電話では This is ~. と名乗り、May I speak to ~? で呼んでもらう。'],
@@ -427,9 +433,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['ward', 'You have lovely phone manners, Sora. Goodbye!', '電話の話し方がすてきね、Sora。さようなら！'],
-        okay: ['ward', 'Thank you for calling, Sora. Goodbye!', 'お電話ありがとう、Sora。さようなら！'],
-        miss: ['ward', 'Phones are hard at first. Please call again anytime!', '電話は初めは難しいものよ。またいつでもかけてね！'],
+        best: ['ward', 'You have lovely phone manners, Sora.', '電話の話し方がとてもていねいね、Sora。'],
+        okay: ['ward', 'Thank you for calling, Sora.', '電話をくれてありがとう、Sora。'],
+        miss: ['ward', 'Phones are hard at first, Sora. You’re doing fine.', '電話は、最初はむずかしいものよ、Sora。よくできているわ。'],
       },
     }),
     ep({
@@ -475,7 +481,7 @@ export default scenes({
         ['Every day?', '毎日ですか。', 'Yes, every day, three times a day, after meals.', 'はい、毎日、1日3回、食後にです。', '通じるが、知りたいのは回数。毎日かどうかを聞くだけでは答えが出ないことがある。'],
         ['What time is it now, Doctor?', '先生、今は何時ですか。', 'It’s ten thirty. But don’t worry about the time! You want to know, "How many times?"', '10時半です。でも時刻は気にしないで！「何回」が知りたいのですね。', 'time には「時刻」と「回」の意味がある。What time は時刻、How many times は回数。'],
         {
-          s: '部活の先輩が、体力づくりのメニューを教えてくれた。',
+          s: 'Leoが、体力づくりのメニューを教えてくれた。',
           q: ['leo', 'I run around the park to get strong.', '体力をつけるために、公園の周りを走っているんだ。'],
           g: '1週間に何回走るのかをたずねる',
           b: ['How many times a week?', '1週間に何回？', '「1週間に」は a week。'],
@@ -498,9 +504,10 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['patel', 'You explained it very well. That helps a doctor a lot.', 'とても上手に説明できましたね。医者は本当に助かります。'],
-        okay: ['patel', 'Go home and sleep well, Sora.', '家に帰ってよく眠ってくださいね、Sora。'],
-        miss: ['helen', 'You did fine, Sora. I’ll make some soup for you.', 'よくがんばったわ、Sora。スープを作ってあげるわね。'],
+        lead: '診察室を出ると、ホストマザーがほっとした顔をした。',
+        best: ['helen', 'You explained it all in English! I’m so proud of you.', '全部、英語で説明できたわね！とてもえらいわ。'],
+        okay: ['helen', 'You did fine, Sora. Let’s go home and rest.', 'よくできたわ、Sora。家に帰って休みましょう。'],
+        miss: ['helen', 'The words were hard, but Dr. Patel understood you.', '言葉はむずかしかったけれど、パテル先生には伝わったわ。'],
       },
     }),
     ep({
@@ -569,9 +576,9 @@ export default scenes({
         }),
       ],
       end: {
-        best: ['leo', 'You’re great at making plans, Sora! Good night!', '約束を決めるのがうまいね、Sora！おやすみ！'],
-        okay: ['leo', 'It’s all set! Good night!', 'これで決まりだね！おやすみ！'],
-        miss: ['leo', 'We finally have a plan! Good night, Sora!', 'やっと予定が決まった！おやすみ、Sora！'],
+        best: ['leo', 'This is going to be so much fun, Sora!', 'すごく楽しくなりそうだね、Sora！'],
+        okay: ['leo', 'It’s all set! I can’t wait.', 'これで決まり！待ちきれないよ。'],
+        miss: ['leo', 'We finally have a plan!', 'やっと予定が決まったね！'],
       },
     }),
   ],

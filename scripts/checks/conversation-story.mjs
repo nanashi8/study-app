@@ -4,7 +4,9 @@
 //
 //   読むこと：せりふが前後とつながっているか、ぴったりの答えが1つに決まるか（惜しい・ちがう答えも正解にならないか）、
 //   英語が自然か、和訳がずれていないか、理由がその選択肢のことを言っているか、相手の返事が選んだ言い方を受けているか、
-//   話す人の役どころと言葉遣いが合っているか、復習の別の会話が初めて読んでも分かるか。
+//   話す人の役どころと言葉遣いが合っているか、復習の別の会話が初めて読んでも分かるか、
+//   相手の気持ちが、選んだ言い方を聞いた人の気持ちとして合っているか。
+//   選び方ごとに会話をつなげて読む記録は、conversation-joints.mjs が別に持つ。
 //
 //   node scripts/checks/conversation-story.mjs                … 記録と今の中身の食いちがいを並べる
 //   node scripts/checks/conversation-story.mjs --show j2-08 … … 問題の全文を読みやすく並べる（場面の id でもよい）
@@ -13,25 +15,27 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { CONVERSATION_EPISODES, CONVERSATION_EXPRESSIONS, CONVERSATION_TURNS } from '../../src/data/conversation/index.js'
-import { CONVERSATION_GREETINGS, CONVERSATION_PARTINGS, CONVERSATION_REMARKS } from '../../src/data/conversation/greetings.js'
+import { CONVERSATION_GREETINGS, CONVERSATION_PARTINGS, CONVERSATION_REMARKS, CONVERSATION_UNKNOWN_THOUGHTS } from '../../src/data/conversation/greetings.js'
 import { CONVERSATION_PEOPLE, CONVERSATION_PLACES } from '../../src/data/conversation/people.js'
 import { CONVERSATION_FUNCTION_GROUPS, CONVERSATION_SCENES } from '../../src/data/conversation/functions.js'
+import { CONVERSATION_SIDES } from '../../src/data/conversation/sides.js'
 import { CONVERSATION_SKILLS, CONVERSATION_STAYS } from '../../src/data/conversation/stays.js'
 
 const REVIEW_PATH = new URL('../../docs/audits/conversation-story-review.json', import.meta.url)
 const fingerprint = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16)
 
-/** 読む単位の全件：問題（別の会話の復習も含む）・場面の始まりと終わり・表現の解説・滞在と人とあいさつの言葉。 */
+/** 読む単位の全件：問題（別の会話の復習・相手の気持ちも含む）・場面の始まりと終わりと気持ちの選択・仲が深まると開く場面・表現の解説・滞在と人とあいさつの言葉。 */
 export function conversationReviewUnits() {
   return new Map([
     ...CONVERSATION_TURNS.map((turn) => [turn.id, turn]),
     ...CONVERSATION_EPISODES.map(({ turns, ...episode }) => [episode.id, { ...episode, turns: turns.map((turn) => turn.id) }]),
+    ...CONVERSATION_SIDES.map((side) => [side.id, side]),
     ...CONVERSATION_EXPRESSIONS.map((item) => [`x:${item.id}`, item]),
     ...Object.values(CONVERSATION_STAYS).map((stay) => [`stay:${stay.id}`, stay]),
     ['skills', CONVERSATION_SKILLS],
     ['people', { CONVERSATION_PEOPLE, CONVERSATION_PLACES }],
     ['functions', { CONVERSATION_FUNCTION_GROUPS, CONVERSATION_SCENES }],
-    ['greetings', { CONVERSATION_GREETINGS, CONVERSATION_REMARKS, CONVERSATION_PARTINGS }],
+    ['greetings', { CONVERSATION_GREETINGS, CONVERSATION_REMARKS, CONVERSATION_PARTINGS, CONVERSATION_UNKNOWN_THOUGHTS }],
   ])
 }
 
@@ -61,11 +65,11 @@ function show(turn) {
     `■ ${turn.id}（${turn.episode}） ${turn.expressions.join('・')}`,
     ...turn.cue.map(line),
     `  ＞ ${turn.goal}`,
-    ...turn.choices.map((choice) => `  [${choice.grade}] ${choice.en} ／ ${choice.ja}\n      返事: ${choice.reply.en} ／ ${choice.reply.ja}\n      理由: ${choice.why}`),
+    ...turn.choices.map((choice) => `  [${choice.grade}] ${choice.en} ／ ${choice.ja}\n      返事: ${choice.reply.en} ／ ${choice.reply.ja}\n      理由: ${choice.why}\n      気持ち: ${choice.thought}`),
     `  復習：${turn.again.setup}`,
     ...turn.again.cue.map(line),
     `  ＞ ${turn.again.goal}`,
-    ...turn.again.choices.map((choice) => `  [${choice.grade}] ${choice.en} ／ ${choice.ja} … ${choice.why}`),
+    ...turn.again.choices.map((choice) => `  [${choice.grade}] ${choice.en} ／ ${choice.ja} … ${choice.why}\n      気持ち: ${choice.thought}`),
   ].join('\n')
 }
 
@@ -93,7 +97,7 @@ if (runDirectly) {
       console.error(`❌ 会話表現の読んだ記録と中身が合わない ${problems.length}件\n${problems.slice(0, 40).join('\n')}`)
       process.exitCode = 1
     } else {
-      console.log(`✅ 会話表現：表現${CONVERSATION_EXPRESSIONS.length}・場面${CONVERSATION_EPISODES.length}・問題${CONVERSATION_TURNS.length}（別の会話の復習も同じ数）を読んだ記録が、今の中身と合っています`)
+      console.log(`✅ 会話表現：表現${CONVERSATION_EXPRESSIONS.length}・場面${CONVERSATION_EPISODES.length}・問題${CONVERSATION_TURNS.length}（別の会話の復習も同じ数）・仲が深まると開く場面${CONVERSATION_SIDES.length}を読んだ記録が、今の中身と合っています`)
     }
   }
 }

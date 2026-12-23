@@ -46,14 +46,14 @@
   }
  ],
  "counts": {
-  "record": 136,
-  "data-count": 387,
-  "session-position": 208,
+  "record": 137,
+  "data-count": 389,
+  "session-position": 206,
   "result": 155,
   "selection": 44,
   "list-count": 52,
   "figure": 167,
-  "not-shown": 59
+  "not-shown": 58
  },
  "sites": [
   {
@@ -4089,7 +4089,7 @@
   {
    "id": "f3f27f417e44",
    "file": "src/screens/Conversation.jsx",
-   "line": 93,
+   "line": 113,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4099,7 +4099,7 @@
   {
    "id": "d333fd75d9aa",
    "file": "src/screens/Conversation.jsx",
-   "line": 248,
+   "line": 318,
    "kind": "record",
    "kindOverride": "record",
    "verdict": "ok",
@@ -4109,7 +4109,7 @@
   {
    "id": "3b7e48db98c1",
    "file": "src/screens/Conversation.jsx",
-   "line": 265,
+   "line": 337,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4119,7 +4119,7 @@
   {
    "id": "bab20359dc1d",
    "file": "src/screens/Conversation.jsx",
-   "line": 268,
+   "line": 340,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4129,7 +4129,7 @@
   {
    "id": "78bbecf9fa2e",
    "file": "src/screens/Conversation.jsx",
-   "line": 284,
+   "line": 356,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4137,19 +4137,19 @@
    "text": "{`${expressions.length}表現`}"
   },
   {
-   "id": "6dfb73f85285",
+   "id": "142ba5bc91c4",
    "file": "src/screens/Conversation.jsx",
-   "line": 294,
+   "line": 366,
    "kind": "record",
-   "kindOverride": "record",
    "verdict": "ok",
-   "note": "その滞在で終えた場面の数。開いた記録の行の数と同じ",
-   "text": "{`${stay.order.length}場面`}"
+   "text": "{`${stay.order.length + view.sidesDone.length}場面`}",
+   "kindOverride": "record",
+   "note": "その滞在で終えた場面と、仲が深まって開いた場面のうち終えたものの数。開いた記録の行の数と同じ（tests/conversation-story-screen.test.mjs）"
   },
   {
    "id": "049a880796e1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 139,
+   "line": 190,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4159,7 +4159,7 @@
   {
    "id": "8e9b5baae400",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 171,
+   "line": 244,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4169,7 +4169,7 @@
   {
    "id": "1b010d113a63",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 231,
+   "line": 334,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4177,34 +4177,34 @@
    "text": "{missed.length ? `言い直す（${missed.length}問）` : '言い直しなし'}"
   },
   {
-   "id": "af35f83d22e5",
-   "file": "src/screens/ConversationPlay.jsx",
-   "line": 256,
-   "kind": "not-shown",
-   "kindOverride": "not-shown",
-   "verdict": "ok",
-   "note": "送る位置を決める鍵",
-   "text": "const position = session ? `${session.cursor}:${session.answers.length}` : ''"
-  },
-  {
-   "id": "5295f563d2d3",
+   "id": "88c63b92c9a5",
    "file": "src/screens/ConversationPlay.jsx",
    "line": 360,
-   "kind": "session-position",
-   "kindOverride": "session-position",
+   "kind": "not-shown",
    "verdict": "ok",
-   "note": "会話の中の位置と問題の数",
-   "text": "{session.kind === 'practice' ? conversationStay(session.stay).range : `${conversationStay(session.stay).title}・${session.cursor + 1}/${session.items.length}`}"
+   "text": "const position = session ? `${session.cursor}:${session.answers.length}:${session.picks.length}` : ''",
+   "kindOverride": "not-shown",
+   "note": "送る位置と、気持ちの選択を出した所を決める鍵"
   },
   {
-   "id": "abbc05b362be",
+   "id": "92944e9da31c",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 373,
+   "line": 417,
    "kind": "session-position",
-   "kindOverride": "session-position",
    "verdict": "ok",
-   "note": "答えた問題の割合",
-   "text": "<ProgressBar value={session.answers.length / session.items.length} className=\"mt-1.5\" />"
+   "text": "const counter = picking < 0 ? `${session.cursor + 1}/${session.items.length}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session)}` : '最後のひとこと'",
+   "kindOverride": "session-position",
+   "note": "会話の中の問題の位置と問題の数。仲で開く場面は、気持ちの選択の位置と数"
+  },
+  {
+   "id": "2e968749e269",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 479,
+   "kind": "session-position",
+   "verdict": "ok",
+   "text": "<ProgressBar value={(session.answers.length + session.picks.length) / sessionLength(session)} className=\"mt-1.5\" />",
+   "kindOverride": "session-position",
+   "note": "答えた問題と選んだ気持ちの割合"
   },
   {
    "id": "dee177717559",
