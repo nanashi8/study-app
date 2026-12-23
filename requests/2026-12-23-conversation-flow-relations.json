@@ -9,7 +9,7 @@
   "sessions": [
     "6be7d303-2ec4-4e23-95b1-674caec85140"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "joints-read",
@@ -56,7 +56,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "全教材監査を通して main に push（7425ba65）、公開の処理の完了を確かめた。公開版を375pxで開き、前の版の形の記録から続けて、指摘の空港の場面の別れのせりふ・気持ちの選択・相手の気持ち・結果まで進み、例外は0件。監査の1回目は写真の読み取りのメモリのテスト（tests/ocr-pipeline.test.mjs）が1本落ちた。同時に動いた別の WebKit のページを数える測り方のためで、会話表現の変更とは関係がない（単独では3回とも412〜420MB で合格、別のページを重ねると2回とも908〜947MB で再現）。上限は変えていない"
     }
   ]
 }
