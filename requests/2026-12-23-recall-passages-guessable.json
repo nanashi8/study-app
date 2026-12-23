@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-23-recall-passages-guessable",
+  "title": "10語を含む文章962本を、下線の10語の意味が前後からできる限り推測できる文章に直す",
+  "asked": [
+    "10語文は下線部の単語をできる限り推測できる文章にしなさい。"
+  ],
+  "sessions": [
+    "e971240f-c8b8-44e9-9cf8-5f396e33d6dd"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "all-targets-guessable",
+      "text": "下線の語を伏せて読み、前後だけで意味が1つに決まるかを1か所ずつ判定し、決まらない所は手がかりを足すか書き直す。判定の記録を文章ごとに残し、中身が変わったら判定し直すまで止まる。どうしても推測できない語は理由を台帳に書く",
+      "population": "全級の文章962本の下線の語9,620か所",
+      "check": "node scripts/check-word-sentences.mjs --guessable",
+      "status": "done"
+    },
+    {
+      "id": "meanings-kept",
+      "text": "直した文章の和訳・下線の語の意味・下線のない語の意味・手がかりをそろえ、通しで読み直した記録を押す",
+      "population": "全級の文章962本と下線のない語の全部",
+      "check": "node --test tests/word-sentence-questions.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone での全教材監査と、main への push・公開の処理"
+    }
+  ]
+}

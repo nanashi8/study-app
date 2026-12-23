@@ -22,7 +22,7 @@ import {
 } from '../src/lib/wordSentences.js'
 
 import { ALL_WORDS } from '../src/data/vocab.js'
-import { auditWordSentences } from '../scripts/check-word-sentences.mjs'
+import { auditGuessable, auditWordSentences } from '../scripts/check-word-sentences.mjs'
 import { auditWordSentenceGlosses } from '../scripts/word-sentence-glosses.mjs'
 import { isNumberWord, plainWords, wordSentenceGlossTable } from '../src/lib/wordSentenceGlosses.js'
 
@@ -56,6 +56,13 @@ test('全文章の下線のない語が、どれも文の中での意味を1つ�
   assert.equal(glossed, words)
   assert.deepEqual(unreviewed, [])
   assert.equal(read, sentences)
+})
+
+// 2026-12-23 依頼「10語文は下線部の単語をできる限り推測できる文章にしなさい。」
+test('全文章の下線の10語を伏せて読み、前後だけで意味が決まると判定した記録が今の文章と合い、推測しきれない語には理由がある', () => {
+  const { targets, problems } = auditGuessable()
+  assert.equal(targets, WORD_SENTENCES.length * WORD_SENTENCE_WORDS)
+  assert.deepEqual(problems, [])
 })
 
 test('答えた数が区切り（10問）に来たときだけ差し込み（切り替えがオフなら差し込まない）、直前の10語を多く含む文章を、同じ回で2度出さずに選ぶ', () => {

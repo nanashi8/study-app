@@ -6,6 +6,8 @@
 //   node scripts/check-word-sentences.mjs --level 5    … その級だけ（書いている途中の確認。網羅はその級の語で見る）
 //   node scripts/check-word-sentences.mjs --reviewed   … 加えて、全文章を読んだ記録が今の文章と合うか
 //   node scripts/check-word-sentences.mjs --stamp 5    … その級の文章を読んだ記録を押す（読んだあとにだけ使う）
+//   node scripts/check-word-sentences.mjs --guessable  … 加えて、下線の10語を伏せて読み、前後だけで意味が決まると判定した記録が今の文章と合うか
+//   node scripts/check-word-sentences.mjs --stamp-guessable 5 … その級（か文章 id）の判定の記録を押す（下線の語を伏せて読んだあとにだけ使う）
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -83,6 +85,29 @@ export const READ_PASS = 'ten-word-passage-audit-2026-12-17'
 export const fingerprint = (sentence) => createHash('sha256')
   .update(JSON.stringify([READ_PASS, sentence.topic, sentence.en, sentence.ja, sentence.targets.map((t, index) => { const { clue, why } = cluesOf(sentence)[index] ?? {}; return clue ? [t.form, t.wordId, t.gloss, clue, why] : [t.form, t.wordId, t.gloss] })]))
   .digest('hex').slice(0, 16)
+// 判定の記録（2026-12-23 依頼 recall-passages-guessable）：下線の10語を伏せて読み、前後だけで意味が1つに決まるかを
+// 1か所ずつ判定した文章の指紋（英文・10語の形と意味・手がかり）。どうしても推測しきれない語は、理由を unguessable に書く。
+const GUESSABLE_PATH = new URL('../docs/audits/word-sentence-guessable.json', import.meta.url)
+const readGuessable = () => (existsSync(GUESSABLE_PATH) ? JSON.parse(readFileSync(GUESSABLE_PATH, 'utf8')) : { unguessable: {}, judged: {} })
+export const guessableFingerprint = (sentence) => createHash('sha256')
+  .update(JSON.stringify([sentence.en, sentence.targets.map((target, index) => [target.form, target.gloss, cluesOf(sentence)[index]?.clue ?? ''])]))
+  .digest('hex').slice(0, 16)
+export function auditGuessable() {
+  const { unguessable, judged } = readGuessable()
+  const byId = new Map(WORD_SENTENCES.map((sentence) => [sentence.id, sentence]))
+  const problems = []
+  for (const sentence of WORD_SENTENCES) if (judged[sentence.id] !== guessableFingerprint(sentence)) problems.push(`${sentence.id}：下線の語を伏せて読んだ判定の記録と合わない`)
+  for (const id of Object.keys(judged)) if (!byId.has(id)) problems.push(`${id}：判定の記録に当たる文章がない`)
+  let exceptions = 0
+  for (const [id, forms] of Object.entries(unguessable)) {
+    for (const [form, reason] of Object.entries(forms)) {
+      exceptions += 1
+      if (!byId.get(id)?.targets.some((target) => target.form === form)) problems.push(`${id}：推測しきれない語 ${form} が下線の語にない`)
+      if (!String(reason).trim()) problems.push(`${id}：${form} を推測しきれない理由がない`)
+    }
+  }
+  return { targets: WORD_SENTENCES.reduce((sum, sentence) => sum + sentence.targets.length, 0), exceptions, problems }
+}
 const readReviewed = () => (existsSync(REVIEW_PATH) ? JSON.parse(readFileSync(REVIEW_PATH, 'utf8')) : {})
 
 // 全件の確かめ。level を渡すとその級の英文と語だけ。problems（形・級・長さなど）・missing（どの英文にも入らない語）・
@@ -151,6 +176,16 @@ const args = process.argv.slice(2)
 const levelArg = args.includes('--level') ? args[args.indexOf('--level') + 1] : null
 const stampLevel = args.includes('--stamp') ? args[args.indexOf('--stamp') + 1] : null
 const wantReviewed = args.includes('--reviewed')
+if (args.includes('--stamp-guessable')) {
+  const chosen = args.slice(args.indexOf('--stamp-guessable') + 1)
+  const picked = WORD_SENTENCES.filter((sentence) => chosen.includes(sentence.level) || chosen.includes(sentence.id))
+  const { unguessable, judged } = readGuessable()
+  for (const sentence of picked) judged[sentence.id] = guessableFingerprint(sentence)
+  // 今ない文章の記録は残さず、文章の並びの順に書く。
+  const kept = Object.fromEntries(WORD_SENTENCES.filter((sentence) => judged[sentence.id]).map((sentence) => [sentence.id, judged[sentence.id]]))
+  writeFileSync(GUESSABLE_PATH, `${JSON.stringify({ unguessable, judged: kept }, null, 1)}\n`)
+  console.log(`${picked.length} 本の判定の記録を押した`)
+}
 if (stampLevel) {
   const next = { ...readReviewed() }
   for (const sentence of WORD_SENTENCES.filter((s) => s.level === stampLevel)) next[sentence.en] = fingerprint(sentence)
@@ -165,12 +200,17 @@ if (stampLevel) {
 const audit = auditWordSentences({ level: levelArg })
 const { sentences, population, problems, missing } = audit
 const unreviewed = wantReviewed ? audit.unreviewed : []
+const guessable = args.includes('--guessable') ? auditGuessable() : null
 
 console.log(`文章 ${sentences.length} 本・見出し語 ${population.length} 語中 ${population.length - missing.length} 語を10語に入れた`)
 if (missing.length) {
   console.log(`入っていない語 ${missing.length}：${missing.map((word) => word.id).join(' ')}`)
 }
 if (wantReviewed) console.log(`読んだ記録と合わない文章 ${unreviewed.length}`)
+if (guessable) {
+  console.log(`下線の語 ${guessable.targets} か所・前後から推測しきれないと書いた語 ${guessable.exceptions}・記録と合わない所 ${guessable.problems.length}`)
+  problems.push(...guessable.problems)
+}
 for (const problem of problems.slice(0, 200)) console.log(`✗ ${problem}`)
 if (problems.length || missing.length || unreviewed.length) {
   console.log(`❌ 問題 ${problems.length}・入っていない語 ${missing.length}${wantReviewed ? `・読んでいない文章 ${unreviewed.length}` : ''}`)
