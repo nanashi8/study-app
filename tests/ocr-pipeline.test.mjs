@@ -7,7 +7,6 @@
 // 急がないので、端末のメモリ不足の知らせを送り続ける）。読める量は tests/vocab-ocr-photos.test.mjs・tests/photo-ocr-dense-page.test.mjs。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import net from 'node:net'
 import { tmpdir } from 'node:os'
@@ -23,6 +22,7 @@ import {
 import { OCR_SERVED_BYTES, OCR_SERVED_FILES } from '../src/lib/ocrModels.js'
 import { ocrServedFiles } from '../scripts/ocr-models.mjs'
 import { denseLinesFound, DENSE_PAGE_LINES, renderDensePage } from './ocr-dense-page.mjs'
+import { hasFootprint, launchMeasured, warnLowMemory } from './page-memory.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
@@ -225,47 +225,9 @@ after(async () => {
   if (workDir) rmSync(workDir, { recursive: true, force: true })
 })
 
-const run = (command, args) => {
-  try {
-    return execFileSync(command, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
-  } catch {
-    return ''
-  }
-}
-const processes = () => run('ps', ['-axo', 'pid=,ppid=,rss=,command='])
-  .split('\n').map((line) => line.trim().match(/^(\d+)\s+(\d+)\s+(\d+)\s+(.*)$/)).filter(Boolean)
-  .map(([, pid, ppid, rss, command]) => ({ pid: Number(pid), ppid: Number(ppid), rssMB: Number(rss) / 1024, command }))
-
-// WebKit：ページを動かすプロセス（WebContent）の本当の使用量。macOS の footprint で測る。
-function webkitFootprintMB(before) {
-  const content = processes().filter((item) => /ms-playwright\/webkit.*WebContent/.test(item.command) && !before.has(item.pid))
-  let peak = 0
-  for (const { pid } of content) {
-    const match = run('footprint', [String(pid)]).match(/phys_footprint:\s+([\d.]+)\s*(KB|MB|GB)/)
-    if (match) peak = Math.max(peak, Number(match[1]) * { KB: 1 / 1024, MB: 1, GB: 1024 }[match[2]])
-  }
-  return peak
-}
-// Chromium：このテストが開いたブラウザの、ページを動かすプロセス（renderer）の使用量（RSS）。
-// renderer は親をたどると、このテストの node に着く（ブラウザの本体 → このテスト）。全監査の重い段では、本番のビルドで
-// 写真を読むテスト（vocab-ocr-build。どちらも毎回流れる）が同時に流れ、そのページ（約940MB）も「測り始めのあとに起きた
-// renderer」になる。このテストのページは約500MB なのに 921MB と出て落ちたので、このテストのものだけを測る（2026-11-05）。
-// WebKit のページ（WebContent）は XPC で起き、親が launchd（1）なので、この方法ではたどれない。
-function chromiumRendererMB(before) {
-  const items = processes()
-  const parents = new Map(items.map((item) => [item.pid, item.ppid]))
-  const mine = (pid) => {
-    for (let up = parents.get(pid), depth = 0; up > 1 && depth < 8; up = parents.get(up), depth += 1) {
-      if (up === process.pid) return true
-    }
-    return false
-  }
-  return Math.max(0, ...items.filter((item) => /ms-playwright\/chromium.*--type=renderer/.test(item.command) && !before.has(item.pid) && mine(item.pid)).map((item) => item.rssMB))
-}
-
-async function measure(engine, sample) {
-  const before = new Set(processes().map((item) => item.pid))
-  const browser = await engine.launch()
+// 使用量は、このテストが開いたブラウザのページだけを測る（tests/page-memory.mjs）。
+async function measure(engine) {
+  const { browser, pageMB, close } = await launchMeasured(engine)
   const context = await browser.newContext()
   await context.route((url) => !url.href.startsWith(base) && !url.href.startsWith('blob:') && !url.href.startsWith('data:'), (route) => route.abort())
   const page = await context.newPage()
@@ -275,24 +237,23 @@ async function measure(engine, sample) {
   let reading = true
   const watcher = (async () => {
     while (reading) {
-      if (engine === webkit) run('notifyutil', ['-p', 'org.WebKit.lowMemory'])
-      peak = Math.max(peak, sample(before))
+      if (engine === webkit) warnLowMemory()
+      peak = Math.max(peak, pageMB())
       await new Promise((resolve) => setTimeout(resolve, 300))
     }
   })()
   const text = await page.evaluate((url) => window.readPhoto(url), `/@fs${pagePath}`)
   reading = false
   await watcher
-  await browser.close()
+  await close()
   return { text, peak: Math.round(peak) }
 }
 
-const hasFootprint = Boolean(run('which', ['footprint']).trim())
 // 組み直す前（SDK と OpenCV）は、同じ大きさの教科書のページで WebKit の山が 1,514MB（公開版・メモリ不足の知らせあり）。
 // 組み直した後、このページ（試料の40行）で 約380〜420MB。機械で差が出るので、上限は 480MB にする。
 const WEBKIT_PEAK_LIMIT_MB = 480
 test('iPhone と同じ WebKit で文字の多いページ（40行）を全行読み、使用量の山は 480MB 未満', { skip: !hasFootprint && 'footprint がない' }, async (t) => {
-  const { text, peak } = await measure(webkit, webkitFootprintMB)
+  const { text, peak } = await measure(webkit)
   t.diagnostic(`WebKit の山 ${peak}MB`)
   assert.deepEqual(DENSE_PAGE_LINES.filter((line) => !denseLinesFound(text).includes(line)), [])
   assert.ok(peak > 50, `測れていない ${peak}MB`)
@@ -302,7 +263,7 @@ test('iPhone と同じ WebKit で文字の多いページ（40行）を全行読
 // Chromium（Android の Chrome と同じエンジン）は RSS で測る（GPU なしの wasm の版で読むので、端末の GPU の差は出ない）。
 const CHROMIUM_PEAK_LIMIT_MB = 600
 test('Android と同じ Chromium で文字の多いページ（40行）を全行読み、ページのプロセスの山は 600MB 未満', async (t) => {
-  const { text, peak } = await measure(chromium, chromiumRendererMB)
+  const { text, peak } = await measure(chromium)
   t.diagnostic(`Chromium の山 ${peak}MB`)
   assert.deepEqual(DENSE_PAGE_LINES.filter((line) => !denseLinesFound(text).includes(line)), [])
   assert.ok(peak > 50, `測れていない ${peak}MB`)

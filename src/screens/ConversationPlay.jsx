@@ -27,7 +27,6 @@ import {
   startSide,
 } from '../lib/conversationStory.js'
 import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
-import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
 import { CompletionSound } from '../components/CompletionSound.jsx'
 import { SpeakButton } from '../components/SpeakButton.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
@@ -84,25 +83,6 @@ function Bubble({ block, showName, showJa, slow }) {
   )
 }
 
-function ExpressionNotes({ expressions }) {
-  return (
-    <ul className="space-y-2" data-conversation-notes>
-      {expressions.map((item) => (
-        <li key={item.id} className="rounded-2xl bg-white p-3 ring-1 ring-brand-200" data-conversation-note={item.id} data-speech-group>
-          <div className="flex items-start gap-2">
-            <div className="min-w-0 flex-1">
-              <p className="font-display text-base font-extrabold leading-snug text-ink" lang="en">{item.en}</p>
-              <p className="text-sm font-extrabold text-brand-700">{item.ja}</p>
-            </div>
-            <span className="shrink-0 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-extrabold text-brand-700">{CONVERSATION_FUNCTIONS[item.fn].label}</span>
-          </div>
-          <p className="mt-1.5 text-xs font-bold leading-relaxed text-ink/70">{item.note}</p>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 /** そう言われた相手の気持ち。 */
 function Thought({ person, text }) {
   return (
@@ -144,40 +124,14 @@ function PickReview({ session, index, open, onToggle }) {
   )
 }
 
-function AnswerReview({ session, index, open, onToggle }) {
+/** 答えたあと：言い方の出来と、そう言われた相手の気持ちだけを出す（解説は重なって見づらいので出さない。2026-12-24）。 */
+function AnswerReview({ session, index }) {
   const review = reviewOf(session, index)
   const label = ANSWER_LABELS[review.answer]
   return (
-    <section className="rounded-2xl bg-slate-100 p-2.5" data-conversation-review={review.id} data-conversation-answer={review.answer}>
-      <button type="button" onClick={onToggle} aria-expanded={open} className="flex min-h-9 w-full items-center gap-2 px-1 text-left">
-        <span className="min-w-0 flex-1 text-sm font-extrabold" style={{ color: label.color }}>{label.text}</span>
-        <span className="text-[11px] font-extrabold text-ink/50">解説</span>
-        <ChevronDown size={16} className={cx('shrink-0 text-ink/40 transition-transform', open && 'rotate-180')} />
-      </button>
+    <section className="space-y-1.5 rounded-2xl bg-slate-100 p-2.5" data-conversation-review={review.id} data-conversation-answer={review.answer}>
+      <p className="px-1 text-sm font-extrabold" style={{ color: label.color }}>{label.text}</p>
       <Thought person={review.partner} text={review.thought} />
-      {open && (
-        <div className="mt-2 space-y-2.5">
-          <ExpressionNotes expressions={review.expressions} />
-          <ChoiceExplanations
-            title="3つの言い方のちがい"
-            name="conversation"
-            rows={review.choices.map((choice) => ({
-              id: choice.grade,
-              heading: <span lang="en">{choice.en}</span>,
-              body: (
-                <>
-                  <span className="block text-ink/80">{choice.ja}</span>
-                  <span className="mt-0.5 block">{choice.why}</span>
-                  <span className="mt-0.5 block text-ink/70" data-conversation-choice-thought>{`${conversationPersonLabel(review.partner)}の気持ち（${choice.thought}）`}</span>
-                </>
-              ),
-              correct: choice.grade === 'best',
-              chosen: choice.grade === review.answer,
-              speech: choice.en,
-            }))}
-          />
-        </div>
-      )}
     </section>
   )
 }
@@ -422,7 +376,6 @@ export function ConversationPlayScreen() {
     else playAnswerSound(value === 'best')
     recordAnswer(item.id, value)
     update(answerSession(session, value))
-    setOpenReviews((state) => ({ ...state, [session.cursor]: true }))
     setThinking(null)
     setMeaning(null)
   }
@@ -498,8 +451,6 @@ export function ConversationPlayScreen() {
                 key={block.key}
                 session={session}
                 index={block.index}
-                open={openReviews[block.index] === true}
-                onToggle={() => setOpenReviews((state) => ({ ...state, [block.index]: state[block.index] !== true }))}
               />
             )
           }

@@ -65,5 +65,5 @@ export function treeStates(root, spawnSync = defaultSpawnSync) {
 
 // 中身だけで結果が決まるもの（ビルド・処理の一覧やメモリの測り方）。これ以外のコマンド（git・sh・tar・node など）を使うテストは、
 // HEAD と index も同じときだけ使い回す。
-const CONTENT_ONLY = /^(vite build|glob |command (which|ps|notifyutil|footprint)$)/
+const CONTENT_ONLY = /^(vite build|glob |command (which|ps|notifyutil|footprint|launchctl)$)/
 export const needsGitState = (reasons) => reasons.some((reason) => !CONTENT_ONLY.test(reason))

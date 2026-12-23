@@ -113,7 +113,7 @@ test('機械の様子を見るだけのコマンドは、読んだものが分�
   const commands = pattern[1].split('|')
   // リポジトリの中身を読むコマンドを足さない。
   for (const command of ['git', 'bash', 'sh', 'tar', 'find', 'node', 'cat', 'grep']) assert.ok(!commands.includes(command), `${command} はリポジトリを読む`)
-  assert.deepEqual(commands.sort(), ['footprint', 'notifyutil', 'ps', 'sleep', 'which'])
+  assert.deepEqual(commands.sort(), ['footprint', 'launchctl', 'notifyutil', 'ps', 'sleep', 'which'])
 })
 
 test('コマンドやビルドを使うテストは、範囲を申告するか、申告しない理由を書く', () => {

@@ -180,7 +180,7 @@ function installTrace() {
   const isBrowser = (command) => /ms-playwright|chrome|chromium|webkit|firefox/i.test(command)
   const isNode = (command) => command === process.execPath || /^node(\s|$)/.test(command)
   // 機械の様子を見るだけのコマンドは、リポジトリを読まない（処理の一覧・メモリの測り方・コマンドの場所・待つだけ）。
-  const readsNoFiles = (command) => /^(which|ps|notifyutil|footprint|sleep)$/.test(command.split(/\s+/)[0])
+  const readsNoFiles = (command) => /^(which|ps|notifyutil|footprint|launchctl|sleep)$/.test(command.split(/\s+/)[0])
   const noteSpawn = (command, options) => {
     const text = String(command ?? '')
     if (isBrowser(text) || readsNoFiles(text)) return

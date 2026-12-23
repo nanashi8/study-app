@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-24-conversation-remove-explanations",
+  "title": "会話表現の答え合わせで、相手の気持ちより後ろの解説表示を廃止する",
+  "asked": [
+    "ぴったりの言い方\n解説\nNoahの気持ち（Soraだね。よびやすい！）\n\nこの後からの解説表示は重複してて、しかも見づらいから廃止しなさい。"
+  ],
+  "sessions": [
+    "6be7d303-2ec4-4e23-95b1-674caec85140"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "explanations-removed",
+      "text": "答えたあとに出すのは、出来（ぴったりの言い方など）と相手の気持ちだけにする。表現の解説・3つの言い方のちがい・「解説」の開閉ボタンを出さない",
+      "population": "会話の答え合わせの全種類（場面・会いに行く・町を歩く・一覧からの練習）と、答えの4種類（ぴったり・惜しい・ちがう・わからない）",
+      "check": "node --test tests/conversation-story-screen.test.mjs",
+      "status": "done",
+      "progress": "答え合わせの部品は1つ（ConversationPlay.jsx の AnswerReview）で、4種類の会話が全部使う。画面テストは次へ進むたびに、出来と相手の気持ちの2行だけでボタンがないことを確かめる"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開版で確かめる",
+      "population": "公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

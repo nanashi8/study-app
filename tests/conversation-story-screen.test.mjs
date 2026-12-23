@@ -118,7 +118,20 @@ async function answer(grade) {
   await settle()
 }
 
+/** 答えたあとの欄が、出来の1行と相手の気持ちだけでできている。 */
+async function checkReview(thought) {
+  const review = page.locator('[data-conversation-review]').last()
+  const lines = (await review.innerText()).split('\n').filter((line) => line.trim())
+  assert.equal(lines.length, 2, `出来と相手の気持ちのほかに出ている：${lines.join(' / ')}`)
+  assert.match(lines[0], /^(ぴったりの言い方|通じるけれど、この場面では惜しい|伝わる意味がちがう|言い方を教えてもらった)$/u)
+  assert.match(lines[1], /の気持ち（.+）$/u)
+  if (thought) assert.ok(lines[1].includes(thought), '相手の気持ちが出ない')
+  assert.equal(await review.locator('button').count(), 0, '解説を開くボタンが残っている')
+}
+
+/** 答え合わせを確かめてから、次へ進む。 */
 const proceed = async () => {
+  if (await page.locator('[data-conversation-review]').count()) await checkReview()
   await page.locator('[data-conversation-panel] [data-conversation-next]').click()
   await settle()
 }
@@ -207,16 +220,8 @@ test('英語アプリのホームから入り、着いた日は行き先が1つ�
   const talk = await chat()
   for (const text of [miss.en, miss.reply.en, best.en, best.reply.en]) assert.ok(talk.includes(text), `「${text}」が会話に出ない`)
   assert.equal(await page.locator('[data-conversation-review]').getAttribute('data-conversation-answer'), 'miss')
-  const explained = await page.locator('[data-conversation-review]').innerText()
-  for (const choice of turns[0].choices) assert.ok(explained.includes(choice.why), `「${choice.en}」の理由が出ない`)
-  assert.ok(await page.locator('[data-conversation-note]').count() > 0, '表現の解説が出ない')
-  // そう言われた相手の気持ち：選んだ言い方のものがすぐ見え、解説の中に3つとも並ぶ
-  assert.ok((await page.locator('[data-conversation-review] > [data-conversation-thought]').innerText()).includes(miss.thought), '相手の気持ちが出ない')
-  assert.deepEqual(
-    (await page.locator('[data-conversation-choice-thought]').allInnerTexts()).map((text) => turns[0].choices.findIndex((choice) => text.includes(choice.thought))).sort(),
-    [0, 1, 2],
-    '3つの言い方の気持ちが並ばない',
-  )
+  // 答え合わせは、出来と相手の気持ちだけ。表現の解説・3つの言い方のちがい・開閉のボタンは出さない
+  await checkReview(miss.thought)
   await checkLayout('まちがえたあと')
   await proceed()
 

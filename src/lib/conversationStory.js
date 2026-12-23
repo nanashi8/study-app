@@ -428,7 +428,7 @@ const REVIEW_LEAD = {
 /**
  * これまでの会話を、画面に出す並びにする。stay は、この会話を始める前の滞在の記録（仲で変わる続きに使う）。
  *   scene … 場面の説明、line … 相手のせりふ、mine … 自分のせりふ、
- *   answered … 答え終えた問題（解説と相手の気持ちを開く所）、picked … 気持ちを選び終えた所（相手の気持ちを見る所）
+ *   answered … 答え終えた問題（出来と相手の気持ちを見る所）、picked … 気持ちを選び終えた所（相手の気持ちを見る所）
  */
 export function sessionBlocks(current, stay = emptyConversationStay()) {
   if (current.kind === 'side') return sideBlocks(current)
@@ -479,7 +479,7 @@ export function sessionBlocks(current, stay = emptyConversationStay()) {
   return blocks
 }
 
-/** 答え合わせに出す中身：選択肢ごとの理由と、使った表現の解説。 */
+/** 答え合わせの中身。画面に出すのは出来と相手の気持ちだけ（選択肢と表現は、考える時間の手がかりとデータの検査に使う）。 */
 export function reviewOf(current, index) {
   const item = current.items[index]
   const content = contentOf(item)
