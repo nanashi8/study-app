@@ -7,7 +7,7 @@
   "sessions": [
     "6be7d303-2ec4-4e23-95b1-674caec85140"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "own-pages-only",
@@ -30,7 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "main",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "801b5454 で公開。全教材監査は合格（全部のテストを流し直した回）、公開の処理も完了"
     }
   ]
 }
