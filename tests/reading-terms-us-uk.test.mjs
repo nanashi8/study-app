@@ -38,7 +38,7 @@ test('「赤の文」のように色で文を呼ばない（色は④文型で�
     if (COLOR_NAMES.test(withoutComments(read(path)))) found.push(path)
   }
   assert.deepEqual(found, [])
-  assert.equal(MARK_READING_STEPS[0].title, 'トピックセンテンスで、段落の要旨をつかむ')
+  assert.equal(MARK_READING_STEPS[0].title, 'トピックセンテンスで、段落の要旨を捉える')
   assert.match(MARK_INSTRUCTOR_NOTES.key, /^トピックセンテンスをつなぐと/)
 })
 

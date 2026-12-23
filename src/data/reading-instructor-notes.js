@@ -10,23 +10,23 @@
 // 書きかえたら node scripts/reading-instructor-review.mjs --stamp で読んだ記録を押し直す。
 export const READING_INSTRUCTOR_NOTES = Object.freeze({
   p_5_lost_notebook: Object.freeze({
-    lead: '3段落・9文の短い物語文です。物語は「いつ・だれが・何に困り・どうなったか」の順に追います。On Monday・After lunch・Then のような時を表す語に印をつけ、場面が変わる所で一度止まって、主人公の気持ちを確かめながら読みましょう。',
+    lead: '3段落・9文の短い物語文です。物語は「いつ・だれが・何に困り・どうなったか」の順に追います。On Monday・After lunch・Then のような時を表す語にマークを付け、場面が変わる所で一度止まって、主人公の気持ちを確かめながら読みましょう。',
     points: Object.freeze([
       Object.freeze([5, 'After lunch で場面が変わり、「ノートが見つからない」という事件が起きます。物語はここから動くので、ここで一度止まって「何が困ったことか」を確かめましょう。']),
       Object.freeze([7, 'Then のあとで問題が解決します。どこで見つかったか（near the classroom door）は、設問でそのまま聞かれる場所です。前置詞のまとまりごと覚えておきましょう。']),
       Object.freeze([9, 'because（◁）のうしろが、うれしい理由です。理由を聞く設問は、because の後ろをそのまま答えにすればよい、というのが基本の型です。']),
     ]),
-    exam: '設問は3つとも、本文の1文をそのまま言いかえた答えです。Why と聞かれたら because の文を、Where と聞かれたら場所を表すまとまりを探して戻る、と決めておけば迷いません。',
+    exam: '設問は3つとも、本文の1文をそのまま言い換えた答えです。Why と聞かれたら because の文を、Where と聞かれたら場所を表すまとまりを探して戻る、と決めておけば迷いません。',
     roles: Object.freeze([[1, 'setting'], [5, 'problem'], [7, 'climax'], [9, 'resolution']]),
   }),
   p_5_school_open_day: Object.freeze({
-    lead: '3段落の案内文です。案内文は上から全部を覚える文章ではありません。読む前に「何の案内か・いつ・どこで・何を持っていくか」の4つを探すと決め、時刻の語と Please で始まる文に印をつけながら読みます。',
+    lead: '3段落の案内文です。案内文は上から全部を覚える文章ではありません。読む前に「何の案内か・いつ・どこで・何を持っていくか」の4つを探すと決め、時刻の語と Please で始まる文にマークを付けながら読みます。',
     points: Object.freeze([
       Object.freeze([3, 'First は、予定の1つ目の目印です。案内文は First → At ten → After that → At one と時間の順に並ぶので、時刻と行うことを組にして読みましょう。']),
       Object.freeze([6, 'Please で始まる文は、読み手へのお願いです。案内文では「持ってくる物・してほしいこと」がここに入り、設問でほぼ必ず聞かれます。']),
       Object.freeze([9, 'if you have any questions は、「質問があれば」という条件です。どこでだれに聞くか（a teacher near the front door）まで、ひとまとまりで答えます。']),
     ]),
-    exam: '案内文の設問は「時刻・場所・持ち物」の3つがほとんどです。本文の Please の文と時刻の語に先に印をつけておくと、聞かれたときにすぐ戻れます。',
+    exam: '案内文の設問は「時刻・場所・持ち物」の3つがほとんどです。本文の Please の文と時刻の語に先にマークを付けておくと、聞かれたときにすぐ戻れます。',
     roles: Object.freeze([[1, 'purpose'], [3, 'supporting'], [6, 'request'], [9, 'request']]),
   }),
   p_5_weather_field_trip: Object.freeze({
@@ -74,11 +74,11 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
   p_4_emergency_map: Object.freeze({
     lead: '4段落の説明文で、パラグラフリーディングが使えます。各段落のトピックセンテンス（④文型で薄い赤の帯が付く文）を探して段落の話題を一言にし、so や Because の文で「何が理由で、どうしたか」を矢印でつなぎながら読みます。',
     points: Object.freeze([
-      Object.freeze([2, '第1段落の1文目は背景（大雨で道に水があふれる）で、言いたいことは2文目の「安全な地図を作ることにした」です。背景の文を読み流し、トピックセンテンスで段落の話題をつかみます。']),
+      Object.freeze([2, '第1段落の1文目は背景（大雨で道に水があふれる）で、伝えたいことは2文目の「安全な地図を作ることにした」です。背景の文を読み流し、トピックセンテンスで段落の話題を捉えます。']),
       Object.freeze([5, 'so（▷）の前が理由（水がすぐ上がる）、後ろが対策（別の道に印を付けた）です。理由と対策の組は、Why を聞く設問の定番です。']),
       Object.freeze([14, 'Because で始まる文は、理由が前に来る形です。毎年春に確かめ直す理由は「道や建物は変わるから」です。文の最後まで読んでから、理由の部分に戻りましょう。']),
     ]),
-    exam: '設問はほぼ段落の順に1問ずつです。各段落のトピックセンテンスで「その段落に何が書いてあるか」をつかんでおくと、設問ごとに戻る段落がすぐ決まります。',
+    exam: '設問はほぼ段落の順に1問ずつです。各段落のトピックセンテンスで「その段落に何が書いてあるか」を捉えておくと、設問ごとに戻る段落がすぐ決まります。',
     roles: Object.freeze([[2, 'thesis'], [5, 'supporting'], [8, 'transition'], [14, 'concluding']]),
     restates: Object.freeze([
     ]),
@@ -90,19 +90,19 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
       Object.freeze([11, 'because（◁）の後ろ「体育館の明かりはまだついていた」が、家族が来た理由です。そのまま設問の答えになります。']),
       Object.freeze([12, 'The panels do not solve every problem. は、ここから「限界」の段落に入るという宣言です。前の段落までのよい話から、向きが変わる場所なので止まりましょう。']),
     ]),
-    exam: '「パネルの限界」を聞く設問では、前の段落の非常時の話を選ぶひっかけがあります。12文目のトピックセンテンスで段落の向きが変わったことをつかんでいれば、13文目に戻れます。',
+    exam: '「パネルの限界」を聞く設問では、前の段落の非常時の話を選ぶひっかけがあります。12文目のトピックセンテンスで段落の向きが変わったことを捉えていれば、13文目に戻れます。',
     roles: Object.freeze([[2, 'thesis'], [7, 'supporting'], [12, 'transition'], [15, 'concluding']]),
     restates: Object.freeze([
     ]),
   }),
   p_3_school_garden: Object.freeze({
-    lead: '5段落の説明文で、活動の記録を時間の順に追う文章です。At first・After that・In June のような時の目印で区切り、段落ごとのトピックセンテンスをつなぐと全体の流れになります。but が出たら、前と後ろのどちらが本当に言いたいことかを決めます。',
+    lead: '5段落の説明文で、活動の記録を時間の順に追う文章です。At first・After that・In June のような時の目印で区切り、段落ごとのトピックセンテンスをつなぐと全体の流れになります。but が出たら、前と後ろのどちらが本当に伝えたいことかを決めます。',
     points: Object.freeze([
-      Object.freeze([2, 'At first ... but soon の形は、「最初の思いこみ」と「実際」の対比です。but（▷◁）の後ろの「植物には注意深い世話がいる」が、この段落で言いたいことです。']),
+      Object.freeze([2, 'At first ... but soon の形は、「最初の思いこみ」と「実際」の対比です。but（▷◁）の後ろの「植物には注意深い世話がいる」が、この段落で伝えたいことです。']),
       Object.freeze([9, 'but の前は生徒の案（強い薬をまく）、後ろが先生の提案（まず安全な方法を調べる）です。どちらが採用されたかは、次の10・11文目で確かめます。']),
       Object.freeze([16, '最後の段落のトピックセンテンスが、文章全体の主張にあたります。「環境を守ることは毎日の小さな行動から始められる」は、学んだことを聞く設問の根拠です。']),
     ]),
-    exam: '最後の設問（学んだこと）は、16文目の言いかえを選びます。本文にない大きな話（地球全体の問題 など）を含む選択肢は、言いすぎのひっかけです。',
+    exam: '最後の設問（学んだこと）は、16文目の言い換えを選びます。本文にない大きな話（地球全体の問題 など）を含む選択肢は、言いすぎのひっかけです。',
     roles: Object.freeze([[6, 'transition'], [10, 'supporting'], [16, 'thesis'], [18, 'concluding']]),
     restates: Object.freeze([
     ]),
@@ -138,7 +138,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     points: Object.freeze([
       Object.freeze([6, 'Instead は、前の文の「禁止したくない」を受けて、代わりに何をしたかを示します。設問で What did the school do instead of ...? と聞かれたら、この文がそのまま答えです。']),
       Object.freeze([13, 'but（▷◁）の前「速く終わった」はよい点、後ろ「文が大まかすぎた」は問題点です。実験の結果を聞く設問では、両方を含む選択肢が正解になります。片方だけの選択肢は不十分です。']),
-      Object.freeze([25, '最後の文は先生の言葉で、文章全体のしめくくりです。「情報を見分けることを学ぶのが本当の力だ」が主張で、AIの使い方そのものより大きな話になっている点をつかみましょう。']),
+      Object.freeze([25, '最後の文は先生の言葉で、文章全体のしめくくりです。「情報を見分けることを学ぶのが本当の力だ」が主張で、AIの使い方そのものより大きな話になっている点を捉えましょう。']),
     ]),
     exam: '23・24文目は、生徒の反対意見と賛成意見を並べただけで、筆者の結論ではありません。意見を並べた文を主張と取りちがえるのが定番のひっかけです。主張は最後の先生の言葉です。',
     roles: Object.freeze([[6, 'transition'], [13, 'supporting'], [16, 'transition'], [25, 'thesis']]),
@@ -152,7 +152,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
       Object.freeze([9, 'However（▷◁）の前は「仕事は楽ではない」、後ろが「責任感が身につく」です。苦労を認めたうえで、本当に言いたいよい点を後ろに置く形で、筆者の評価はいつも However の後ろにあります。']),
       Object.freeze([13, 'For the museum で、利点の話が生徒から博物館へ移ります。as well は「〜もまた」なので、ここから2つ目の利点が始まると分かります。段落の切れ目を読む大事な目印です。']),
     ]),
-    exam: '「博物館は生徒の見方をどう使っているか」は、16〜18文目のラベルの書き方と質問の記録が根拠です。13文目のトピックセンテンスで段落の話題をつかみ、具体的な文に戻って答えを決めます。',
+    exam: '「博物館は生徒の見方をどう使っているか」は、16〜18文目のラベルの書き方と質問の記録が根拠です。13文目のトピックセンテンスで段落の話題を捉え、具体的な文に戻って答えを決めます。',
     roles: Object.freeze([[9, 'transition'], [13, 'transition'], [14, 'supporting'], [19, 'thesis']]),
     restates: Object.freeze([
       Object.freeze([19, 10, '第10文の「博物館は学校・店・公園など地域の多くの所とつながっている」を、第19文で「人と人との関係を強くする」と、より大きな言い方に言い換えています。']),
@@ -172,7 +172,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   p_pre2_phone_free_focus: Object.freeze({
-    lead: '6段落・24文の論説文で、実験の手順と結果を説明する部分が長い文章です。手順の細かい所は速く読み、結果と、その結果をどう評価しているかで止まります。not A but B の形の文は、B の側が筆者の言いたいことです。',
+    lead: '6段落・24文の論説文で、実験の手順と結果を説明する部分が長い文章です。手順の細かい所は速く読み、結果と、その結果をどう評価しているかで止まります。not A but B の形の文は、B の側が筆者の伝えたいことです。',
     points: Object.freeze([
       Object.freeze([11, 'This は前の10文目（比べるグループを最後に明かした）を指します。指示語が出たら必ず前に戻り、何を指すかを確かめます。「期待だけで答えが変わる」のを防ぐ、が理由です。']),
       Object.freeze([13, 'but の後ろ「少し多く答えただけを、深い学びの証拠とはしなかった」は、筆者が結果を言いすぎないようにしている部分です。「大きな効果があった」と言い切る選択肢は、言いすぎのひっかけです。']),
@@ -185,7 +185,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   p_pre2_crowded_town_tourism: Object.freeze({
-    lead: '5段落の説明文で、課題解決の型（問題 → 調べる → 手を打つ → 結果）で進みます。However で向きが変わる所と、first・then のような手順の目印に印をつけ、最後の段落でだれの言葉でしめくくられるかに注目します。',
+    lead: '5段落の説明文で、課題解決の型（問題 → 調べる → 手を打つ → 結果）で進みます。However で向きが変わる所と、first・then のような手順の目印にマークを付け、最後の段落でだれの言葉でしめくくられるかに注目します。',
     points: Object.freeze([
       Object.freeze([4, 'because（◁）の後ろが、店が観光客を歓迎した理由です。「若い家族が町を出ていった」という、町の事情を示す理由に注意しましょう。']),
       Object.freeze([11, 'first は手順の1つ目です。町はまず人数を数え、そのあとでバスを増やしました（13文目の then）。順番を聞く設問は、first と then の目印で答えます。']),
@@ -223,7 +223,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   p_pre2_school_radio: Object.freeze({
-    lead: '6段落・31文の説明文です。段落の頭にトピックセンテンスが置かれた段落が多いので、まず各段落の頭で話題をつかみます。ただし、どの段落もそうだと決めつけず、数を予告する文が出たら、いくつ出てくるかを数えながら読みます。',
+    lead: '6段落・31文の説明文です。段落の頭にトピックセンテンスが置かれた段落が多いので、まず各段落の頭で話題を捉えます。ただし、どの段落もそうだと決めつけず、数を予告する文が出たら、いくつ出てくるかを数えながら読みます。',
     points: Object.freeze([
       Object.freeze([10, 'in three ways と予告があるので、このあと変えたことが3つ（またはそれ以上）続くと分かります。数を予告する文が出たら、1つずつ数えながら読みましょう。']),
       Object.freeze([22, 'but（▷◁）の前は「聞く人が増えた」、後ろが「仕事は重くなった」です。よいことのあとに苦労を置く形で、この段落はその苦労と、先生の励ましが中心です。']),
@@ -251,7 +251,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     lead: '5段落の論説文です。利点 → 問題点 → 対策 → 主張と進む型なので、However の段落と、First のように対策を並べる段落を区別して読みます。最後の not because A, but because B の形の文は必ず精読しましょう。',
     points: Object.freeze([
       Object.freeze([8, 'However で、利点から問題点へ向きが変わります。cannot automatically ensure は「数が多いだけでは、確かなデータになるとは限らない」という部分の否定です。全部の否定と取りちがえないようにしましょう。']),
-      Object.freeze([11, 'This は前の10文目（行きやすい場所ばかり訪れる）を指します。そのため報告が多い所と少ない所ができる、これが bias（かたより）です。設問の言いかえ（行きやすい場所が多く報告される）に気づけるかが勝負です。']),
+      Object.freeze([11, 'This は前の10文目（行きやすい場所ばかり訪れる）を指します。そのため報告が多い所と少ない所ができる、これが bias（かたより）です。設問の言い換え（行きやすい場所が多く報告される）に気づけるかが勝負です。']),
       Object.freeze([18, 'not because A, but because B の形です。A（ボランティアが専門家の代わりになる）は否定され、B（2つのグループがちがう強みを出し合う）が主張です。']),
     ]),
     exam: '「ボランティアは専門家の代わりになる」は、18文目が打ち消した考えなので、どの設問でも正解になりません。「鳥がいなかった訪問も報告する理由」は、17文目の「データが足りない所を見積もる」が根拠です。',
@@ -277,7 +277,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     lead: '7段落の説明文で、問題と2つの対策を比べる文章です。対策ごとに「よい点」と「困った点」を表にするつもりで読み、However・Neither のような目印で、まとめの評価がどちら向きかを確かめます。',
     points: Object.freeze([
       Object.freeze([2, 'Yet は but と同じ逆接で、「バスは病院に行く唯一の手段」なのに「乗客は減り続けている」という問題を示します。4文目の A further problem（もう1つの問題）と合わせて、問題は2つです。']),
-      Object.freeze([15, 'Because the vehicle is smaller は理由で、費用が1回あたり約3分の1下がった、が結果です。数字（about a third）は設問で言いかえられるので、「何がどれだけ」を正確に取ります。']),
+      Object.freeze([15, 'Because the vehicle is smaller は理由で、費用が1回あたり約3分の1下がった、が結果です。数字（about a third）は設問で言い換えられるので、「何がどれだけ」を正確に取ります。']),
       Object.freeze([23, 'Neither approach は「どちらの方法も〜ない」です。予約制のバスもタクシーも、運転する人がいなければうまくいかない、と2つの対策をまとめて限界を示しています。']),
     ]),
     exam: '「計画した人が予想しなかった問題」は17文目のトピックセンテンスから18・19文目に戻ります。最後の設問は23文目の Neither の文がそのまま答えです。片方の方法だけを選ぶ選択肢はひっかけです。',
@@ -291,9 +291,9 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     points: Object.freeze([
       Object.freeze([2, 'however は文の途中でも逆接です。1文目の「大きな機械や画面」という一般の思いこみを打ち消し、「最も役立つ技術はほとんど見えないように作られてきた」が、この文章のテーマになります。']),
       Object.freeze([10, 'These cases は前の2つの例（駅と図書館）を指し、suggest that 以下がその例から言えることです。具体例の直後に置かれた、まとめのトピックセンテンスです。']),
-      Object.freeze([21, 'not by A, but by B（Aではなく、Bによって判断されるべき）の形で主張を示します。A「どれほど新しく見えるか」、B「使う人の本当の問題を解決するか」。設問の正解はBの言いかえです。']),
+      Object.freeze([21, 'not by A, but by B（Aではなく、Bによって判断されるべき）の形で主張を示します。A「どれほど新しく見えるか」、B「使う人の本当の問題を解決するか」。設問の正解はBの言い換えです。']),
     ]),
-    exam: '「図書館の空調の例を挙げた理由」は、10文目のまとめ（注目を集める技術がよい技術とは限らない）が根拠です。最後の設問は21文目の B の部分を言いかえた選択肢を選び、A に当たる「最新の技術を選ぶ」はひっかけです。',
+    exam: '「図書館の空調の例を挙げた理由」は、10文目のまとめ（注目を集める技術がよい技術とは限らない）が根拠です。最後の設問は21文目の B の部分を言い換えた選択肢を選び、A に当たる「最新の技術を選ぶ」はひっかけです。',
     roles: Object.freeze([[2, 'thesis'], [3, 'supporting'], [11, 'transition'], [21, 'concluding']]),
     restates: Object.freeze([
       Object.freeze([10, 2, '第2文の designed to be almost invisible（ほとんど見えないように作られた）を、第10文で not ... the technology that attracts the most attention（いちばん注目を集める技術ではない）と言い換えています。']),
@@ -333,7 +333,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
       Object.freeze([20, 'political rather than technical は「技術の問題というより政治の問題」です。22文目で、慎重な会社がほかの会社に無視されると得をしない、と理由が示されます。']),
       Object.freeze([29, 'not that it is solved で、「問題は理解されているが、解決されたのではない」と今の対策を評価しています。筆者の見方を聞く設問は、この文がそのまま正解の根拠です。']),
     ]),
-    exam: '「今の対策についての筆者の見方」で、「問題はほぼ解決した」を選ぶのがひっかけです。29文目が解決とは言っていません。最後の文の shared resource（みんなで分け合う資源）も、言いかえで出ます。',
+    exam: '「今の対策についての筆者の見方」で、「問題はほぼ解決した」を選ぶのがひっかけです。29文目が解決とは言っていません。最後の文の shared resource（みんなで分け合う資源）も、言い換えで出ます。',
     roles: Object.freeze([[4, 'thesis'], [10, 'supporting'], [20, 'transition'], [30, 'concluding']]),
     restates: Object.freeze([
       Object.freeze([30, 21, '第21文の「地球の近くの宇宙はどの国のものでもない」を、第30文で shared resource（みんなで分け合う資源）と言い換え、各国が勝手に動くとうまくいかない、と結んでいます。']),
@@ -346,14 +346,14 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
       Object.freeze([21, 'therefore（▷）は、前の19・20文目（チームの場所を失うのが不安で痛みを隠していた）を受けた結果です。痛みの報告と選手選びを切り離した理由は、前の文にあります。']),
       Object.freeze([36, '最後の文が主張で、「自分たちの練習を測れば、チームは早めに手を打てる」です。32〜34文目の限界を認めたうえでの結論なので、言いすぎない選択肢を選びます。']),
     ]),
-    exam: '「2年目に何が起きたか」は26・27文目の数字（9人 → 1人）の比べ方が根拠です。28文目の「練習時間を増やさずに記録が伸びた」も言いかえで聞かれやすい文です。',
+    exam: '「2年目に何が起きたか」は26・27文目の数字（9人 → 1人）の比べ方が根拠です。28文目の「練習時間を増やさずに記録が伸びた」も言い換えで聞かれやすい文です。',
     roles: Object.freeze([[4, 'thesis'], [7, 'supporting'], [18, 'transition'], [36, 'concluding']]),
     restates: Object.freeze([
       Object.freeze([36, 4, '第4文の「練習のあとに簡単な記録をつける」を、第36文で measures its own practice（自分たちの練習を測る）と言い換え、それで早めに手を打てると結んでいます。']),
     ]),
   }),
   p_2_factory_museum: Object.freeze({
-    lead: '7段落・37文の説明文で、出来事が時間の順に進む文章です。トピックセンテンスがほぼ段落の頭にあるので、まず各段落の最初の文をつないで流れをつかみ、at first のような「あとで変わる」予告の語に注意します。',
+    lead: '7段落・37文の説明文で、出来事が時間の順に進む文章です。トピックセンテンスがほぼ段落の頭にあるので、まず各段落の最初の文をつないで流れを捉え、at first のような「あとで変わる」予告の語に注意します。',
     points: Object.freeze([
       Object.freeze([11, 'The numbers were not encouraging at first. の at first は「最初は」で、あとで状況が変わることの予告です。この段落は「お金の壁」の話だと、トピックセンテンスで先に決めて読みます。']),
       Object.freeze([19, '2つ目の案がどうやってお金を生むかは、Rent from those workshops（工房の家賃）です。those は前の18文目の「若い作り手のための小さな工房」を指します。指示語は前に戻って確かめましょう。']),
@@ -407,7 +407,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   p_pre1_cashless_inclusion: Object.freeze({
-    lead: '準1級の論説文です。利点を認めてから問題を1つずつ検討する、譲歩から主張に入る型の文章です。but の前は「認める部分」、後ろが筆者の言いたいこと、と分けて読み、最後の not A but B の形で結論を確かめます。',
+    lead: '準1級の論説文です。利点を認めてから問題を1つずつ検討する、譲歩から主張に入る型の文章です。but の前は「認める部分」、後ろが筆者の伝えたいこと、と分けて読み、最後の not A but B の形で結論を確かめます。',
     points: Object.freeze([
       Object.freeze([4, 'These benefits are real, but they are not shared equally. は、譲歩から主張に入る典型の形です。前半で利点を認め、後半で「等しく分け合われていない」と問題を示します。but の後ろが段落の話題です。']),
       Object.freeze([18, 'This does not make cash universally superior で、「現金が何にでも勝るわけではない」と言いすぎを防ぎ、but の後ろで「どの手段がよいかは人の事情による」と述べます。封筒の例を聞く設問の根拠です。']),
@@ -474,9 +474,9 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
   p_1_collective_memory: Object.freeze({
     lead: '1級の論説文です。冒頭で思いこみを Yet で打ち消し、論点を重ねていく文章です。Nor（〜もまた…ない）のように否定が続く所では、前の否定と同じ向きだと読みます。最後の段落の not A but B が、文章全体の答えになります。',
     points: Object.freeze([
-      Object.freeze([8, 'In practice, however で「実際には、情報が多いことが別の失い方を生む」と、7文目の思いこみをひっくり返します。設問1の「デジタルの豊かさの逆説」は、この however の後ろと10文目です。']),
+      Object.freeze([8, 'In practice, however で「実際には、情報が多いことが別の失い方を生む」と、7文目の思いこみをひっ繰り返します。設問1の「デジタルの豊かさの逆説」は、この however の後ろと10文目です。']),
       Object.freeze([20, 'Calls for complete neutrality do not resolve the problem と、21文目の Nor does greater participation ... は、2つの解決案をどちらも退ける形です。Nor（〜もまた…ない）が出たら、前の否定と同じ向きの否定が続くと読みます。']),
-      Object.freeze([45, 'not a passive act of storage but an active practice（受け身の保存ではなく、自分から続ける営み）が結論です。not A but B の B に、題名の「集合的記憶」についての筆者の答えがあります。']),
+      Object.freeze([45, 'not a passive act of storage but an active practice（受け身の保存ではなく、自分から続ける営み）が結論です。not A but B の B に、タイトルの「集合的記憶」についての筆者の答えがあります。']),
     ]),
     exam: '「筆者の考えに合うネットの方針」は39文目（取り締まりをやめるのではなく、証拠・独立した見直し・見える理由づけと組み合わせる）です。「誤った主張をすぐ消す」だけの選択肢は、38文目で注意された考えです。',
     roles: Object.freeze([[2, 'thesis'], [8, 'transition'], [12, 'supporting'], [41, 'transition'], [45, 'concluding']]),
@@ -487,7 +487,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
   p_1_metric_fixation: Object.freeze({
     lead: '1級の論説文で、二択を退けてから、よりよい方法を First・Second・Third で並べる型です。順番の目印で段落を区切り、neither A nor B のような「どちらでもない」形の文で、筆者が何を退けているかを確かめます。',
     points: Object.freeze([
-      Object.freeze([8, 'optimize the proxy rather than pursue the underlying mission（本来の目的を追わずに、代わりの数字をよくする）が、この文章の問題の中心です。proxy（代わりの指標）という語は、6・7文目の説明で意味をつかみます。']),
+      Object.freeze([8, 'optimize the proxy rather than pursue the underlying mission（本来の目的を追わずに、代わりの数字をよくする）が、この文章の問題の中心です。proxy（代わりの指標）という語は、6・7文目の説明で意味を捉えます。']),
       Object.freeze([19, 'neither A nor B, because neither exists で、「完全な数字」も「純粋な知恵」もない、と二択そのものを退けます。15〜18文目の批判への答えで、設問2（判断に置きかえるのを退けた理由）は17文目です。']),
       Object.freeze([45, 'create questions rather than close them（問いを閉じるのではなく、問いを生む）が主張です。最後の47・48文目で、目的の代わりになったときと、証拠の1つにとどまるときを対比してまとめます。']),
     ]),
@@ -498,7 +498,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   p_1_choice_architecture: Object.freeze({
-    lead: '1級の論説文で、用語の定義から始まり、利点・倫理の問題・安全策の検討と進みます。コロンの後ろの定義を先につかみ、yet の前で「ある程度は認める」形の文で止まります。最後の only when の条件の文は必ず精読しましょう。',
+    lead: '1級の論説文で、用語の定義から始まり、利点・倫理の問題・安全策の検討と進みます。コロンの後ろの定義を先に捉え、yet の前で「ある程度は認める」形の文で止まります。最後の only when の条件の文は必ず精読しましょう。',
     points: Object.freeze([
       Object.freeze([3, 'コロン（:）の後ろが用語の定義です。「人が決める環境」。4文目の because 以下で、なぜ「たとえではない」のか（どの画面も選択肢を何かの順に並べるしかない）を述べ、設問1の根拠になります。']),
       Object.freeze([22, 'This response is persuasive as far as it goes, yet ... は「その答えはそこまでは説得力があるが」と認めてから、yet の後ろで限界を示す形です。「避けられない」ことは、だれが・だれのために・何をめざして作るかを決めない、が筆者の反論です。']),
@@ -524,7 +524,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   p_ext_4000_generational_city: Object.freeze({
-    lead: '約4,000語・50段落の論説文です。冒頭の定義と、「このあとの節で調べる」と予告する文が文章の地図になっています。地図を手がかりに、節ごとのトピックセンテンスで話題をつかみ、設問で聞かれた段落だけを精読します。',
+    lead: '約4,000語・50段落の論説文です。冒頭の定義と、「このあとの節で調べる」と予告する文が文章の地図になっています。地図を手がかりに、節ごとのトピックセンテンスで話題を捉え、設問で聞かれた段落だけを精読します。',
     points: Object.freeze([
       Object.freeze([7, 'The choice of that single number therefore settles the answer long before any piece of evidence ... は、割引率を1つ決めた時点で、証拠を見る前に答えが決まってしまう、という指摘です。6文目の「高い率では遠い未来はほとんど価値がない」が、設問1の理由です。']),
       Object.freeze([36, 'Design therefore matters far more than persuasion は、35文目（望ましい行動をいちばん楽にした仕組みは、熱意が冷めても残る）からの結論です。therefore の前の文に理由があるので、設問2は35文目に戻ります。']),
@@ -537,7 +537,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   br5_family: Object.freeze({
-    lead: '自己紹介の文章です。物語のように時間で動く話ではなく、人を1人ずつ紹介する順に段落が分かれています。段落ごとに「だれの話か」をつかみ、S・V・O を先に見つけてから残りを足して読みます。',
+    lead: '自己紹介の文章です。物語のように時間で動く話ではなく、人を1人ずつ紹介する順に段落が分かれています。段落ごとに「だれの話か」を捉え、S・V・O を先に見つけてから残りを足して読みます。',
     points: Object.freeze([
       Object.freeze([4, 'He（S）teaches（V）English（O）が文の骨組みで、at a high school は「どこで」を足すおまけです。S・V・O を先に見つけ、残りはあとから足す、が英文を読む基本の手順です。']),
       Object.freeze([8, 'many toy trains は「たくさんのおもちゃの電車」で、中心の名詞は trains です。前に付いた many や toy は、名詞を説明する部品だと考えましょう。']),
@@ -557,9 +557,9 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     roles: Object.freeze([[2, 'setting'], [6, 'problem'], [8, 'climax'], [10, 'resolution']]),
   }),
   br5_big_game: Object.freeze({
-    lead: '3段落の物語文です。物語は「設定 → 困ったこと → きっかけ → 結末」と、主人公の気持ちが変わっていくのを追います。but や so で気持ちが動く所に印をつけながら読みましょう。',
+    lead: '3段落の物語文です。物語は「設定 → 困ったこと → きっかけ → 結末」と、主人公の気持ちが変わっていくのを追います。but や so で気持ちが動く所にマークを付けながら読みましょう。',
     points: Object.freeze([
-      Object.freeze([2, 'not tall, but runs very fast で、but（▷◁）の後ろ「とても速く走る」が書き手の言いたいことです。この長所が、あとの試合の話につながります。']),
+      Object.freeze([2, 'not tall, but runs very fast で、but（▷◁）の後ろ「とても速く走る」が筆者の伝えたいことです。この長所が、あとの試合の話につながります。']),
       Object.freeze([6, '先生の言葉 "Run fast and have fun!" が、物語の転機です。物語では、だれかの言葉や出来事で主人公の気持ちが変わるところが山場になります。']),
       Object.freeze([9, 'but の前は「東チームのほうが点が多い（負けた）」、後ろは「悲しくなかった」です。なぜ悲しくないのかは、8文目の「チームと楽しめた」に戻って確かめます。']),
     ]),
@@ -571,7 +571,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     points: Object.freeze([
       Object.freeze([1, 'コンマにはさまれた our English teacher は、Mr. Sato の説明を足す部分です。いったん外すと Mr. Sato likes many things. という短い文が残ります。']),
       Object.freeze([2, 'plays・sings・paints が and で並び、どれも主語 He と組になる動詞です。そしてこの3つは、1文目の many things の具体例になっています。']),
-      Object.freeze([8, '最後の文がまとめのしめくくりの文です。最初の文で人物を紹介し、最後に書き手の気持ちで結ぶ、というのは紹介文の基本の型です。']),
+      Object.freeze([8, '最後の文がまとめのしめくくりの文です。最初の文で人物を紹介し、最後に筆者の気持ちで結ぶ、というのは紹介文の基本の型です。']),
     ]),
     exam: '「具体例はどの言葉を説明しているか」という問題は、具体例の前の文に戻って、まとめの言葉（many things）を探します。',
     roles: Object.freeze([[1, 'thesis'], [2, 'supporting'], [4, 'transition'], [8, 'concluding']]),
@@ -583,13 +583,13 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     points: Object.freeze([
       Object.freeze([4, 'to buy は「買うために」と目的を表します。「店に行った」理由が to 以下にある、と読めると、文がすっきり2つに分かれます。']),
       Object.freeze([6, 'on the table が後ろから The curry を説明し、「テーブルの上のカレー」です。英語は説明を名詞の後ろに付けることが多いので、名詞のあとで一度止まって読みましょう。']),
-      Object.freeze([7, 'was made by her sister は受け身で、「お姉さんが作った」と言いかえられます。だれがしたかは by の後ろにあります。カレーを作ったエミとまぜないようにしましょう。']),
+      Object.freeze([7, 'was made by her sister は受け身で、「お姉さんが作った」と言い換えられます。だれがしたかは by の後ろにあります。カレーを作ったエミとまぜないようにしましょう。']),
     ]),
-    exam: '受け身の文を「だれが何をしたか」に言いかえる問題は、by の後ろを主語にします。エミがケーキを作ったと読むのがひっかけです。',
+    exam: '受け身の文を「だれが何をしたか」に言い換える問題は、by の後ろを主語にします。エミがケーキを作ったと読むのがひっかけです。',
     roles: Object.freeze([[3, 'setting'], [4, 'problem'], [8, 'climax'], [9, 'resolution']]),
   }),
   br5_picnic_day: Object.freeze({
-    lead: 'お知らせ（案内文）です。読む前に「何のお知らせか・いつ・どこで・何を持っていくか・雨ならどうなるか」を探すと決め、見出しの語と Please の文、If の文に印をつけます。',
+    lead: 'お知らせ（案内文）です。読む前に「何のお知らせか・いつ・どこで・何を持っていくか・雨ならどうなるか」を探すと決め、見出しの語と Please の文、If の文にマークを付けます。',
     points: Object.freeze([
       Object.freeze([3, 'Day・Time・Where の見出しの形で、日時と場所がまとめて書かれています。案内文は、見出しの語を拾えば必要な情報にすぐたどり着けます。']),
       Object.freeze([7, 'Please で始まるお願いの文に、持ち物が書かれています。案内文では、お願いの文が設問でいちばんよく聞かれます。']),
@@ -599,11 +599,11 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     roles: Object.freeze([[2, 'purpose'], [3, 'supporting'], [7, 'request'], [9, 'transition']]),
   }),
   br5_penguins: Object.freeze({
-    lead: '3段落の説明文で、段落ごとにトピックセンテンスがあります。まず各段落の最初の文で話題をつかみ、比べる形（as ... as）は「何と何を、どの点で」比べているかを組にして読みます。',
+    lead: '3段落の説明文で、段落ごとにトピックセンテンスがあります。まず各段落の最初の文で話題を捉え、比べる形（as ... as）は「何と何を、どの点で」比べているかを組にして読みます。',
     points: Object.freeze([
       Object.freeze([1, 'but（▷◁）で、「鳥なのに空を飛べない」という意外な点を示します。説明文は、読み手が意外に思う点から始めることがよくあります。']),
       Object.freeze([5, 'as tall as a young child は比べる形で、「小さな子どもと同じくらいの背の高さ」です。何と何を、どの点で比べているかを、組にして読みましょう。']),
-      Object.freeze([7, 'shrimp のすぐ後ろに small sea animals with many legs と説明があります。知らない語は、すぐ後ろの言いかえで意味をつかみます。']),
+      Object.freeze([7, 'shrimp のすぐ後ろに small sea animals with many legs と説明があります。知らない語は、すぐ後ろの言い換えで意味を捉えます。']),
     ]),
     exam: '段落の役割を聞く問題は、その段落のトピックセンテンス（3文目の many kinds）で答えます。速さの話を選ぶのは、第3段落とまぜたひっかけです。',
     roles: Object.freeze([[1, 'thesis'], [3, 'transition'], [5, 'supporting'], [8, 'concluding']]),
@@ -611,11 +611,11 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   br5_winter: Object.freeze({
-    lead: '意見を述べる短い文章（論説文）です。意見文は「ほかの人の意見 → But わたしの意見 → 理由 → まとめ」の型が基本です。But の文と I think の文に印をつけ、だれの意見かを区別しながら読みます。',
+    lead: '意見を述べる短い文章（論説文）です。意見文は「ほかの人の意見 → But わたしの意見 → 理由 → まとめ」の型が基本です。But の文と I think の文にマークを付け、だれの意見かを区別しながら読みます。',
     points: Object.freeze([
-      Object.freeze([4, 'But で始まる文で、ほかの人の意見から書き手の意見に切りかわります。意見文では、But のあとに書き手の本当の意見が来ると予想して読みましょう。']),
-      Object.freeze([9, 'That is true, but ... は「それは本当だが」と反対意見を認めてから、but の後ろで答える形です。認める部分は書き手の主張ではありません。']),
-      Object.freeze([10, 'So で始まる最後の文が、意見のまとめです。5文目の I think と同じ考えをくり返して、文章を結んでいます。']),
+      Object.freeze([4, 'But で始まる文で、ほかの人の意見から筆者の意見に切りかわります。意見文では、But のあとに筆者の本当の意見が来ると予想して読みましょう。']),
+      Object.freeze([9, 'That is true, but ... は「それは本当だが」と反対意見を認めてから、but の後ろで答える形です。認める部分は筆者の主張ではありません。']),
+      Object.freeze([10, 'So で始まる最後の文が、意見のまとめです。5文目の I think と同じ考えを繰り返して、文章を結んでいます。']),
     ]),
     exam: '内容に合うものを選ぶ問題では、「書き手は夏が好き」が、ほかの人の意見とまぜたひっかけです。だれの意見かを確かめてから選びます。',
     roles: Object.freeze([[2, 'supporting'], [4, 'transition'], [5, 'thesis'], [10, 'concluding']]),
@@ -634,13 +634,13 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     roles: Object.freeze([[1, 'purpose'], [3, 'supporting'], [7, 'supporting'], [9, 'request']]),
   }),
   br5_card_for_lisa: Object.freeze({
-    lead: '手紙です。手紙は「お礼 → 用件 → お願い → 結び」の順に書かれることが多いので、まず用件（何のために書いたか）を探します。Please の文と so の文に印をつけましょう。',
+    lead: '手紙です。手紙は「お礼 → 用件 → お願い → 結び」の順に書かれることが多いので、まず用件（何のために書いたか）を探します。Please の文と so の文にマークを付けましょう。',
     points: Object.freeze([
       Object.freeze([3, 'that は「〜ということ」というまとまりを作り、know の中身を表します。I know（わたしは知っている）＋ you are busy（あなたが忙しいこと）と2つに分けて読みます。']),
       Object.freeze([5, 'Please で始まるお願いの文です。who plays the violin が the friend を説明し、「バイオリンをひく友達といっしょに来て」というお願いになります。']),
       Object.freeze([7, 'what you like は「あなたが好きなもの」というひとかたまりの名詞で、know の目的語です。so の後ろが、そのためのお願い（教えてほしい）です。']),
     ]),
-    exam: '手紙の問題は「何をお願いしているか」がよく聞かれます。Please の文（5・7文目）に先に印をつけておくと、すぐ答えられます。',
+    exam: '手紙の問題は「何をお願いしているか」がよく聞かれます。Please の文（5・7文目）に先にマークを付けておくと、すぐ答えられます。',
     roles: Object.freeze([[2, 'purpose'], [4, 'purpose'], [5, 'request'], [7, 'request']]),
   }),
   br4_autumn_event: Object.freeze({
@@ -658,7 +658,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     points: Object.freeze([
       Object.freeze([4, 'At first ... but で、「はじめはがんばったが、ほかの部員は聞かなかった」と、うまくいかない場面を示します。At first は「あとで変わる」という予告です。']),
       Object.freeze([6, 'hitting balls が a first-year student を説明し、「ボールを打っている1年生」です。この出会いが物語の転機になります。']),
-      Object.freeze([9, 'still not the strongest player, but now everyone ... trusts him で、but（▷◁）の後ろ「今はみんなが信頼している」が、書き手の重く見ている結末です。']),
+      Object.freeze([9, 'still not the strongest player, but now everyone ... trusts him で、but（▷◁）の後ろ「今はみんなが信頼している」が、筆者の重く見ている結末です。']),
     ]),
     exam: '4文目と9文目が食いちがって見えたら、その間の6〜8文目（下級生を手伝った → みんなが質問に来た）に戻ります。変化の理由は、間に書かれた出来事にあります。',
     roles: Object.freeze([[2, 'setting'], [4, 'problem'], [7, 'climax'], [9, 'resolution']]),
@@ -674,7 +674,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     roles: Object.freeze([[1, 'setting'], [3, 'problem'], [5, 'climax'], [9, 'resolution']]),
   }),
   br4_email_emma: Object.freeze({
-    lead: 'Eメールです。メールでは「相手に何を聞いているか・頼んでいるか（用件）」がいちばん大事です。that・what のまとまりを1つの名詞として読み、Could you の文に印をつけます。',
+    lead: 'Eメールです。メールでは「相手に何を聞いているか・頼んでいるか（用件）」がいちばん大事です。that・what のまとまりを1つの名詞として読み、Could you の文にマークを付けます。',
     points: Object.freeze([
       Object.freeze([3, 'I was surprised that ... は、that の後ろに驚いた中身が来ます。「日本の生徒が自分の教室をそうじすること」に驚いた、と読みます。']),
       Object.freeze([6, 'what I should see there は「そこで何を見るとよいか」というひとかたまりで、know の目的語です。これが1つ目の質問です。']),
@@ -684,10 +684,10 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     roles: Object.freeze([[2, 'purpose'], [5, 'supporting'], [6, 'request'], [7, 'request']]),
   }),
   br4_birthday_cake: Object.freeze({
-    lead: '3段落の物語文で、計画から結末まで時間の順に進みます。has never のような経験の形、受け身の形、When で始まる節の区切りに注意して、「だれが何をしたか」をつかみます。',
+    lead: '3段落の物語文で、計画から結末まで時間の順に進みます。has never のような経験の形、受け身の形、When で始まる節の区切りに注意して、「だれが何をしたか」を捉えます。',
     points: Object.freeze([
       Object.freeze([2, 'has never made は「一度も作ったことがない」という経験の否定です。初めての挑戦だと分かると、最後の父の言葉の重みが伝わります。']),
-      Object.freeze([6, 'were chosen by Mei は受け身で、「メイがいちごを選んだ」と言いかえられます。by の後ろが、それをした人です。']),
+      Object.freeze([6, 'were chosen by Mei は受け身で、「メイがいちごを選んだ」と言い換えられます。by の後ろが、それをした人です。']),
       Object.freeze([7, 'When で始まる部分（父が帰ってケーキを見たとき）と、he smiled and thanked them の主節の2つの節からできています。節の数は、主語と動詞の組の数で数えます。']),
     ]),
     exam: '節の数を聞く問題は、came と saw、smiled と thanked のように動詞が4つあっても、主語と組になるまとまりは2つ、と数えるのがポイントです。',
@@ -700,25 +700,25 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
       Object.freeze([8, 'Not every book は「すべての本が借りられるわけではない」という部分の否定です。9文目の「新しい雑誌は館内だけ」が、借りられない本の例です。']),
       Object.freeze([11, 'To join the club は「クラブに入るには」と目的を表し、そのあとが手順（親といっしょに受付に来る）です。']),
     ]),
-    exam: '内容に合うものを選ぶ問題では、「図書館のすべての本が借りられる」が8文目に反するひっかけです。正解は7文目の言いかえです。',
+    exam: '内容に合うものを選ぶ問題では、「図書館のすべての本が借りられる」が8文目に反するひっかけです。正解は7文目の言い換えです。',
     roles: Object.freeze([[3, 'purpose'], [7, 'supporting'], [8, 'transition'], [11, 'request']]),
   }),
   br4_piano: Object.freeze({
-    lead: '3段落の物語文で、何年もの時間をまたいで主人公の成長を追います。Also（足す）と But（向きを変える）を区別し、that 以下で名詞を説明する部分を外して、文の骨組みをつかみます。',
+    lead: '3段落の物語文で、何年もの時間をまたいで主人公の成長を追います。Also（足す）と But（向きを変える）を区別し、that 以下で名詞を説明する部分を外して、文の骨組みを捉えます。',
     points: Object.freeze([
       Object.freeze([4, 'that she gave him が The music を説明しているので、文の骨組みは The music … was difficult です。説明の部分を外してから、主語と動詞を決めましょう。']),
       Object.freeze([6, 'But で始まる先生の言葉が、物語の転機です。直前の4・5文目の「難しい・サッカーもしたい」という気持ちに対して、続けるきっかけを与えています。']),
-      Object.freeze([9, 'He is glad that ... は、that の後ろに「うれしい中身」が来ます。「レッスンをやめなかったこと」がうれしい、と読み、結末の気持ちをつかみます。']),
+      Object.freeze([9, 'He is glad that ... は、that の後ろに「うれしい中身」が来ます。「レッスンをやめなかったこと」がうれしい、と読み、結末の気持ちを捉えます。']),
     ]),
     exam: 'Also（5文目）は前の内容に同じ向きの内容を足す目印です。But（6文目）と取りちがえて、向きが変わると読まないようにしましょう。',
     roles: Object.freeze([[1, 'setting'], [4, 'problem'], [6, 'climax'], [9, 'resolution']]),
   }),
   br4_helping_home: Object.freeze({
-    lead: '意見を述べる説明文です。具体例から主張へ進む文章なので、For example の前の文が何を言っているかを確かめ、最後の So・should の文で書き手の主張を読み取ります。',
+    lead: '意見を述べる説明文です。具体例から主張へ進む文章なので、For example の前の文が何を言っているかを確かめ、最後の So・should の文で筆者の主張を読み取ります。',
     points: Object.freeze([
-      Object.freeze([2, 'For example（括弧）の後ろは、1文目の help their families at home の具体例です。例はトピックセンテンスを支える文なので、例の前の文が言いたいことです。']),
+      Object.freeze([2, 'For example（括弧）の後ろは、1文目の help their families at home の具体例です。例はトピックセンテンスを支える文なので、例の前の文が伝えたいことです。']),
       Object.freeze([6, 'But（▷◁）の前「疲れる」、後ろ「誇りに思っている」で、because（◁）の後ろがその理由（両親がとても忙しい）です。目印が2つある文は、1つずつ区切って読みます。']),
-      Object.freeze([10, 'So で始まる最後の文が、書き手の主張です。should（〜するべきだ）は意見を表す語なので、主張の文を見つける目印になります。']),
+      Object.freeze([10, 'So で始まる最後の文が、筆者の主張です。should（〜するべきだ）は意見を表す語なので、主張の文を見つける目印になります。']),
     ]),
     exam: 'C（補語）を聞く問題は、makes her tired の形で「彼女を疲れた状態にする」と読み、tired を答えます。her を選ぶのがひっかけで、それは O（目的語）です。',
     roles: Object.freeze([[1, 'thesis'], [2, 'supporting'], [7, 'supporting'], [10, 'concluding']]),
@@ -730,19 +730,19 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     points: Object.freeze([
       Object.freeze([2, 'コンマにはさまれた a pilot at a big airport は、My uncle の説明です。外すと My uncle says that is all right. となり、that is all right の that は1文目の「答えられないこと」を指します。']),
       Object.freeze([4, 'But he was not good at sports, so he gave up that wish. は、but（▷◁）と so（▷）が1文に入っています。「野球選手になりたかった → でも得意でなかった → だからあきらめた」と順に追いましょう。']),
-      Object.freeze([6, 'I think で始まるのが、書き手の意見です。do not have to は「〜しなくてよい」で、「〜してはいけない」ではありません。打ち消しの意味を取りちがえると、主張が逆になります。']),
+      Object.freeze([6, 'I think で始まるのが、筆者の意見です。do not have to は「〜しなくてよい」で、「〜してはいけない」ではありません。打ち消しの意味を取りちがえると、主張が逆になります。']),
     ]),
     exam: '筆者の考えを聞く問題では、おじの意見（2文目）ではなく、6・7文目の I think と We should の文を根拠にします。',
     roles: Object.freeze([[1, 'thesis'], [3, 'supporting'], [6, 'transition'], [7, 'concluding']]),
     restates: Object.freeze([
-      Object.freeze([6, 2, '第2文のおじの言葉「それでかまわない」を、第6文で「今、仕事を選ばなくてよい」と、書き手自身の考えとして言い換えています。']),
+      Object.freeze([6, 2, '第2文のおじの言葉「それでかまわない」を、第6文で「今、仕事を選ばなくてよい」と、筆者自身の考えとして言い換えています。']),
     ]),
   }),
   br4_elephants: Object.freeze({
-    lead: '3段落の説明文で、段落ごとにトピックセンテンスがあります。数字や比べる形が多いので、何についての数字かを確かめながら読み、知らない語はすぐ近くの言いかえで意味を決めます。',
+    lead: '3段落の説明文で、段落ごとにトピックセンテンスがあります。数字や比べる形が多いので、何についての数字かを確かめながら読み、知らない語はすぐ近くの言い換えで意味を決めます。',
     points: Object.freeze([
       Object.freeze([1, 'living on land が後ろから the largest animals を説明し、「陸に住む、いちばん大きな動物」です。名詞のあとの -ing のまとまりは、その名詞の説明です。']),
-      Object.freeze([3, 'called trunks（trunks と呼ばれる）が、すぐ前の their long noses を説明しています。知らない語の意味は、すぐ近くの言いかえで分かります。']),
+      Object.freeze([3, 'called trunks（trunks と呼ばれる）が、すぐ前の their long noses を説明しています。知らない語の意味は、すぐ近くの言い換えで分かります。']),
       Object.freeze([7, 'but（▷◁）と so（▷）が1文に入っています。「動物園にゾウは多い → でも広い場所がいる → だから飼うのは簡単ではない」と、つながりを順に読みましょう。']),
     ]),
     exam: '比べる問題（2文目）は、heavier than four cars の形から「ゾウと車4台を重さで比べている」と答えます。大きさや速さを選ぶのがひっかけです。',
@@ -767,14 +767,14 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
       Object.freeze([9, 'so ... that ... は「とても〜なので…」です。湖がとても美しかったので、100枚以上の写真をとった、と原因と結果を読みます。']),
       Object.freeze([10, 'them は前の文の more than a hundred pictures を指します。代名詞は、すぐ前の文の名詞から、意味が合うものを選びます。']),
     ]),
-    exam: '「来週すること」は13文目（日本の文化についての短いスピーチ）です。14文目の I am a little nervous, but ... は気持ちで、but の後ろの「よい機会だ」が書き手の考えです。',
+    exam: '「来週すること」は13文目（日本の文化についての短いスピーチ）です。14文目の I am a little nervous, but ... は気持ちで、but の後ろの「よい機会だ」が筆者の考えです。',
     roles: Object.freeze([[2, 'purpose'], [7, 'supporting'], [13, 'transition'], [15, 'concluding']]),
   }),
   br3_helen_keller: Object.freeze({
     lead: '人物の一生を伝える説明文（伝記）です。伝記は年号と出来事を時間の順に追い、「苦労 → 転機 → その後の人生」の流れで読みます。最後の文が伝えたいことのまとめになっているかを確かめましょう。',
     points: Object.freeze([
       Object.freeze([4, 'so（▷）の前「何がほしいか伝えられない」が原因、後ろ「よく怒っていた」が結果です。言葉を学ぶ前の苦しさが、この文で分かります。']),
-      Object.freeze([6, 'Helen was taught many words by Anne. は受け身で、「アンがヘレンにたくさんの言葉を教えた」と言いかえられます。教えた人は by の後ろです。']),
+      Object.freeze([6, 'Helen was taught many words by Anne. は受け身で、「アンがヘレンにたくさんの言葉を教えた」と言い換えられます。教えた人は by の後ろです。']),
       Object.freeze([8, 'At that moment は、7文目の出来事（水に手を入れて water とつづった）の瞬間を指します。「すべての物に名前がある」と分かったことが、ヘレンの人生の転機です。']),
     ]),
     exam: '第3段落の内容を予想する問題は、「言葉を学んだあと、どんな人生を送ったか」を選びます。伝記は「苦労 → 転機 → その後の人生」の順に進むと覚えておきましょう。',
@@ -783,9 +783,9 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   br3_christmas_australia: Object.freeze({
-    lead: '2つの場所を比べる説明文です。比べる文章では、何と何を、どの点で比べているかを組にして読みます。However の後ろが書き手の重く見る側です。',
+    lead: '2つの場所を比べる説明文です。比べる文章では、何と何を、どの点で比べているかを組にして読みます。However の後ろが筆者の重く見る側です。',
     points: Object.freeze([
-      Object.freeze([2, 'However（▷◁）の前は日本（冬）、後ろはオーストラリア（夏）です。書き手が重く見ているのは However の後ろで、この文章全体がこのちがいの説明になります。']),
+      Object.freeze([2, 'However（▷◁）の前は日本（冬）、後ろはオーストラリア（夏）です。筆者が重く見ているのは However の後ろで、この文章全体がこのちがいの説明になります。']),
       Object.freeze([3, 'much warmer than in Tokyo は比べる形で、「シドニーのクリスマスの日は東京よりずっと暖かい」です。何と何を（シドニーと東京）・何で（暖かさ）比べているかを組にします。']),
       Object.freeze([9, 'コンマにはさまれた like people in many other countries を外すと、Australians still enjoy old songs about snow. が残ります。挟まれた部分は、あとから足す説明です。']),
     ]),
@@ -796,11 +796,11 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   br3_koalas: Object.freeze({
-    lead: '4段落の説明文で、よくある思いこみを打ち消す流れがあります。In other words（⬜︎）のあとは言いかえなので、難しい語の意味を教えてくれます。so と because で原因と結果の向きを確かめましょう。',
+    lead: '4段落の説明文で、よくある思いこみを打ち消す流れがあります。In other words（⬜︎）のあとは言い換えなので、難しい語の意味を教えてくれます。so と because で原因と結果の向きを確かめましょう。',
     points: Object.freeze([
       Object.freeze([3, 'because（◁）の後ろ「1日に約20時間眠る」が、なまけ者だと思われる理由です。この思いこみを、第2段落で打ち消していきます。']),
-      Object.freeze([6, 'In other words（⬜︎）は「言いかえると」で、5文目の digest（消化する）をやさしく言いかえています。難しい語のすぐあとの In other words は、意味を教えてくれる文です。']),
-      Object.freeze([8, 'So koalas are not lazy. は、第2段落の理由から導いた結論です。短い文ですが、文章の前半でいちばん言いたいことです。']),
+      Object.freeze([6, 'In other words（⬜︎）は「言いかえると」で、5文目の digest（消化する）をやさしく言い換えています。難しい語のすぐあとの In other words は、意味を教えてくれる文です。']),
+      Object.freeze([8, 'So koalas are not lazy. は、第2段落の理由から導いた結論です。短い文ですが、文章の前半でいちばん伝えたいことです。']),
     ]),
     exam: '原因を聞く問題（7文目）は、so の前「葉からとても少ないエネルギーしか得られない」を答えます。so の後ろ「たくさん眠る必要がある」は結果なので、原因ではありません。',
     roles: Object.freeze([[3, 'thesis'], [7, 'supporting'], [10, 'transition'], [8, 'concluding']]),
@@ -821,7 +821,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
   br3_recycling: Object.freeze({
     lead: '意見文（論説文）で、「反対意見 → わたしの意見 → 理由と例 → 限界を認める → それでも意見」という型です。Of course から But への流れは、論説文の大事な型なので必ず止まりましょう。',
     points: Object.freeze([
-      Object.freeze([3, 'I believe で始まる文が、書き手の意見（トピックセンテンス）です。1・2文目の反対意見のあとに置かれ、ここから理由が続きます。']),
+      Object.freeze([3, 'I believe で始まる文が、筆者の意見（トピックセンテンス）です。1・2文目の反対意見のあとに置かれ、ここから理由が続きます。']),
       Object.freeze([8, 'so（▷）の後ろ「リサイクルは人の仕事も生む」が、理由の2つ目です。6文目の also と合わせて、理由がいくつあるかを数えながら読みます。']),
       Object.freeze([10, '9文目の Of course で「すべての問題は解決できない」と限界を認め、But で「みんなが少しずつやれば大きなちがいになる」と意見に戻ります。But の後ろが主張です。']),
     ]),
@@ -832,7 +832,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   br3_basketball: Object.freeze({
-    lead: '物の始まりを伝える説明文で、時間の順に進みます。that 以下で名詞を説明する部分を外して骨組みをつかみ、主語と組になる動詞を数えながら読みます。',
+    lead: '物の始まりを伝える説明文で、時間の順に進みます。that 以下で名詞を説明する部分を外して骨組みを捉え、主語と組になる動詞を数えながら読みます。',
     points: Object.freeze([
       Object.freeze([4, 'too cold to play sports outside は「寒すぎて外で運動できない」です。これが、体育館でできるゲームが必要になった理由です。']),
       Object.freeze([5, 'that students could play inside が a game を説明し、「生徒が中でできるゲーム」です。このネイスミスの願いが、バスケットボールが生まれたきっかけです。']),
@@ -848,8 +848,8 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     lead: '3段落の説明文です。Why で始まる問いの文は「このあと理由が来る」という予告です。Some say ..., and others say ... のように意見を並べる形に注意しながら読みましょう。',
     points: Object.freeze([
       Object.freeze([4, 'our brains need food to start working（脳が働き始めるのに食べ物がいる）が、朝食が大切な理由のトピックセンテンスです。3文目の「寝ている間もエネルギーを使う」と組で読みます。']),
-      Object.freeze([7, 'Some say ..., and others say ... は「〜と言う人もいれば、…と言う人もいる」です。若者が朝食を食べない理由が2つ並んでいるので、2つともつかみます。']),
-      Object.freeze([8, 'eaten on the way to school が a banana を後ろから説明し、「学校に行く途中で食べるバナナ」です。better than nothing（何もないよりよい）が、この文の言いたいことです。']),
+      Object.freeze([7, 'Some say ..., and others say ... は「〜と言う人もいれば、…と言う人もいる」です。若者が朝食を食べない理由が2つ並んでいるので、2つとも捉えます。']),
+      Object.freeze([8, 'eaten on the way to school が a banana を後ろから説明し、「学校に行く途中で食べるバナナ」です。better than nothing（何もないよりよい）が、この文の伝えたいことです。']),
     ]),
     exam: '「若者が朝食を食べない理由」は7文目です。11文目の医者の話（朝食を食べる子は健康なことが多い）を選ぶのは、理由を聞く設問への答えとしてずれたひっかけです。',
     roles: Object.freeze([[1, 'thesis'], [4, 'supporting'], [6, 'transition'], [9, 'concluding']]),
@@ -857,20 +857,20 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   br3_smartphones: Object.freeze({
-    lead: '意見文（論説文）で、「現状 → よい点と問題点 → わたしの考え → 例」と進みます。コロンの後ろに並ぶ中身を数え、I think の文で書き手の意見を読み取ります。',
+    lead: '意見文（論説文）で、「現状 → よい点と問題点 → わたしの考え → 例」と進みます。コロンの後ろに並ぶ中身を数え、I think の文で筆者の意見を読み取ります。',
     points: Object.freeze([
       Object.freeze([3, 'but（▷◁）の後ろ「問題もある」が段落の話題で、コロン（:）の後ろに問題の中身が3つ並びます。sleep less・study less・spend less time と、同じ形の並びを数えましょう。']),
       Object.freeze([4, '主語は The number of hours that we spend on our phones each day と長く、中心の名詞は number です。that 以下は hours の説明なので、外すと The number ... is something to think about. が骨組みです。']),
-      Object.freeze([5, 'I think で始まるのが書き手の意見で、to make は「作ること」と is の後ろで主語の中身を表します。「いちばん大事なのは、自分たちの決まりを作ること」が主張です。']),
+      Object.freeze([5, 'I think で始まるのが筆者の意見で、to make は「作ること」と is の後ろで主語の中身を表します。「いちばん大事なのは、自分たちの決まりを作ること」が主張です。']),
     ]),
-    exam: '主張を聞く問題で「スマートフォンを使わないほうがよい」を選ぶのがひっかけです。書き手は8文目で「道具なので使い方を自分で決めるべきだ」と言っています。',
+    exam: '主張を聞く問題で「スマートフォンを使わないほうがよい」を選ぶのがひっかけです。筆者は8文目で「道具なので使い方を自分で決めるべきだ」と言っています。',
     roles: Object.freeze([[2, 'supporting'], [3, 'thesis'], [6, 'supporting'], [8, 'concluding']]),
     restates: Object.freeze([
       Object.freeze([8, 5, '第5文の「自分たちの決まりを作ること」を、第8文で「使い方を自分たちで決めるべき」と言い換えています。']),
     ]),
   }),
   brp2_work_experience: Object.freeze({
-    lead: '先生から生徒へのお知らせのメールです。期間・選び方・申し込みの期限・注意を探して読みます。Please の文と To apply の文、by のあとの日付に印をつけましょう。',
+    lead: '先生から生徒へのお知らせのメールです。期間・選び方・申し込みの期限・注意を探して読みます。Please の文と To apply の文、by のあとの日付にマークを付けましょう。',
     points: Object.freeze([
       Object.freeze([6, 'Please で始まるお願いの文で、「リストを見て、行きたい所を3つ選ぶ」です。choose three places that you are interested in の that 以下が places を説明しています。']),
       Object.freeze([7, 'To apply（申し込むには）は目的を表し、そのあとが手順です。だれに（担任）・いつまでに（10月10日）を組にして読みましょう。']),
@@ -880,11 +880,11 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     roles: Object.freeze([[3, 'purpose'], [6, 'request'], [7, 'request'], [12, 'request']]),
   }),
   brp2_plastic: Object.freeze({
-    lead: '4段落の説明文で、段落ごとのトピックセンテンスが話題を示します。However で向きが変わる所、because と As a result で原因と結果をつなぐ所に印をつけて読みます。',
+    lead: '4段落の説明文で、段落ごとのトピックセンテンスが話題を示します。However で向きが変わる所、because と As a result で原因と結果をつなぐ所にマークを付けて読みます。',
     points: Object.freeze([
       Object.freeze([5, 'because（◁）の後ろ「えさのように見えるから」が、魚や鳥がかけらを食べる理由です。6文目の As a result（その結果）が、その先に起きること（病気や死）を示します。']),
-      Object.freeze([8, 'For example（括弧）の後ろは、7文目「多くの国がごみを減らそうとしている」の具体例です。例の前の文が言いたいこと、例はそれを支える文です。']),
-      Object.freeze([16, 'but の前「リサイクルは欠かせない」、後ろ「一人ひとりの協力がいる」です。but の後ろが書き手の結論で、文章全体のしめくくりの文です。']),
+      Object.freeze([8, 'For example（括弧）の後ろは、7文目「多くの国がごみを減らそうとしている」の具体例です。例の前の文が伝えたいこと、例はそれを支える文です。']),
+      Object.freeze([16, 'but の前「リサイクルは欠かせない」、後ろ「一人ひとりの協力がいる」です。but の後ろが筆者の結論で、文章全体のしめくくりの文です。']),
     ]),
     exam: '第2段落の役割は、3文目のトピックセンテンス（プラスチックは簡単には消えない）から「海で動物に害を与えるしくみ」と答えます。取り組みの話は第3段落です。',
     roles: Object.freeze([[2, 'thesis'], [5, 'supporting'], [10, 'transition'], [16, 'concluding']]),
@@ -893,9 +893,9 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   brp2_robots: Object.freeze({
-    lead: '4段落の説明文です。受け身の文は「だれが何をするか」に言いかえ、but の前後でどちらが重く見られているかを確かめます。rather than の文では、どちらが筆者の考えかを区別します。',
+    lead: '4段落の説明文です。受け身の文は「だれが何をするか」に言い換え、but の前後でどちらが重く見られているかを確かめます。rather than の文では、どちらが筆者の考えかを区別します。',
     points: Object.freeze([
-      Object.freeze([3, 'food is carried to the tables by robots は受け身で、「ロボットが料理をテーブルに運ぶ」と言いかえられます。だれがするかは by の後ろです。']),
+      Object.freeze([3, 'food is carried to the tables by robots は受け身で、「ロボットが料理をテーブルに運ぶ」と言い換えられます。だれがするかは by の後ろです。']),
       Object.freeze([8, 'but（▷◁）の前「同じ作業のくり返しは得意」、後ろ「人の気持ちを理解するのは苦手」。後ろの内容が、人がロボットといっしょに働く意味（9文目）につながります。']),
       Object.freeze([14, 'Rather than fearing robots（ロボットをおそれるより）は退ける考え、we should expect to learn ... が主張です。rather than の前後で、どちらが筆者の考えかを区別します。']),
     ]),
@@ -948,7 +948,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     points: Object.freeze([
       Object.freeze([2, 'However（▷◁）は、1文目「日本でとても人気」と反対の向きの内容を示します。「もともと日本の料理ではない」が、この文章で説明していく話題です。']),
       Object.freeze([4, 'living in India が British people を後ろから説明し、「インドに住んでいたイギリスの人々」です。had brought は、日本に伝わるより前にイギリスに持ち帰っていた、という時の順を表します。']),
-      Object.freeze([14, 'It is interesting that ... で、書き手の感想としてまとめます。「インドの料理が、イギリスを通って日本の文化の一部になった」が、文章全体の要点です。']),
+      Object.freeze([14, 'It is interesting that ... で、筆者の感想としてまとめます。「インドの料理が、イギリスを通って日本の文化の一部になった」が、文章全体の要点です。']),
     ]),
     exam: 'カレーが日本に来た経路は、3文目の「インドから、イギリスによって日本に」です。「インドから直接日本に来た」を選ぶのがひっかけです。',
     roles: Object.freeze([[2, 'thesis'], [5, 'supporting'], [9, 'transition'], [14, 'concluding']]),
@@ -961,7 +961,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     points: Object.freeze([
       Object.freeze([3, 'On the other hand（一方で）が、よい面から悪い面へ向きを変えます。コロン（:）の後ろ「混みすぎている」が、a serious problem の中身です。']),
       Object.freeze([6, 'tourists can help towns, but only if their visits are managed well で、but の後ろの「うまく管理されたときだけ」が条件つきの主張です。only if を落とすと意味が変わります。']),
-      Object.freeze([14, 'With careful planning（注意深い計画があれば）が、6文目の「うまく管理されたとき」の言いかえです。最初の意見と最後の文が同じことを言う、意見文の基本の型です。']),
+      Object.freeze([14, 'With careful planning（注意深い計画があれば）が、6文目の「うまく管理されたとき」の言い換えです。最初の意見と最後の文が同じことを言う、意見文の基本の型です。']),
     ]),
     exam: '筆者の考えは6文目と14文目です。「観光客を減らすべきだ」は、筆者が観光は町の助けになると認めているので言いすぎのひっかけです。',
     roles: Object.freeze([[2, 'supporting'], [3, 'transition'], [6, 'thesis'], [14, 'concluding']]),
@@ -970,7 +970,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   brp2_online_classes: Object.freeze({
-    lead: '5段落の意見文（論説文）で、However が2回出てきます。それぞれが何から何へ向きを変えるのかを確かめながら読み、The best way の文で筆者の結論をつかみます。',
+    lead: '5段落の意見文（論説文）で、However が2回出てきます。それぞれが何から何へ向きを変えるのかを確かめながら読み、The best way の文で筆者の結論を捉えます。',
     points: Object.freeze([
       Object.freeze([4, 'Students can watch ... と they can study ... が and で並び、どちらも「主語＋can＋動詞」の同じ形です。よい点が2つあると数えながら読みます。']),
       Object.freeze([8, 'that we make in the classroom が The friends を説明しているので、文の骨組みは The friends … teach です。how to work with other people が、友達が教えてくれる中身です。']),
@@ -1005,13 +1005,13 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   br2_antibiotics: Object.freeze({
-    lead: '4段落の説明文で、時間の順に進んでから、使い方の注意で結ぶ文章です。難しい語はすぐ後ろの説明で意味をつかみ、not all のような部分の否定と、For this reason の文で止まります。',
+    lead: '4段落の説明文で、時間の順に進んでから、使い方の注意で結ぶ文章です。難しい語はすぐ後ろの説明で意味を捉え、not all のような部分の否定と、For this reason の文で止まります。',
     points: Object.freeze([
-      Object.freeze([2, 'bacteria のすぐ後ろにコンマで tiny living things that cause many kinds of illness と説明があります。難しい語は、すぐ後ろの言いかえで意味をつかみます。']),
+      Object.freeze([2, 'bacteria のすぐ後ろにコンマで tiny living things that cause many kinds of illness と説明があります。難しい語は、すぐ後ろの言い換えで意味を捉えます。']),
       Object.freeze([6, 'not all illnesses can be treated は「すべての病気が治せるわけではない」という部分の否定です。7文目の For example（かぜはウイルスが原因）が、その具体例です。']),
       Object.freeze([11, 'For this reason は、9・10文目（使いすぎると細菌が効かなくなる・将来、治しにくくなる）を受けた結論です。only when a doctor tells them to（医師に言われたときだけ）が大事な条件です。']),
     ]),
-    exam: '受け身の文（3文目）を「だれが何をしたか」に言いかえる問題は、by の後ろのフレミングを主語にします。部分の否定（6文目）は、「どの病気も治せない」と取るのがひっかけです。',
+    exam: '受け身の文（3文目）を「だれが何をしたか」に言い換える問題は、by の後ろのフレミングを主語にします。部分の否定（6文目）は、「どの病気も治せない」と取るのがひっかけです。',
     roles: Object.freeze([[1, 'thesis'], [5, 'supporting'], [6, 'transition'], [11, 'concluding']]),
     restates: Object.freeze([
     ]),
@@ -1033,7 +1033,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     lead: '4段落の意見文（論説文）です。Although の節は「認める部分」で、筆者の主張は主節にあります。However と Although の文で止まり、最後の After all の文で全体のまとめを確かめます。',
     points: Object.freeze([
       Object.freeze([4, 'Too much homework can make students tired and stressed は make＋O＋C の形で、students が O、tired and stressed が C です。「生徒を疲れさせる」と読みます。']),
-      Object.freeze([6, 'Although（〜だけれども）の後ろは認める部分、I do not think schools should stop giving it が筆者の主張です。Although の節ではなく、主節に筆者の言いたいことがあります。']),
+      Object.freeze([6, 'Although（〜だけれども）の後ろは認める部分、I do not think schools should stop giving it が筆者の主張です。Although の節ではなく、主節に筆者の伝えたいことがあります。']),
       Object.freeze([15, 'After all（結局のところ）で始まる最後の文が、文章全体のまとめです。「宿題のいちばんの目的は、学ぶことを好きにさせることだ」。']),
     ]),
     exam: '筆者が重く見ている内容を聞く問題は、6文目の主節「学校は宿題を出すのをやめるべきではない」です。Although の節（宿題には問題がある）を選ぶのがひっかけです。',
@@ -1047,7 +1047,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     points: Object.freeze([
       Object.freeze([2, '主語は Nearly 30 percent of the people living in Japan で、中心になる語は percent です。living in Japan は people の説明なので、主語のかたまりの外側から順に読みます。']),
       Object.freeze([4, 'This situation は、前の段落の内容（高齢者の割合が高く、生まれる子どもも少ない）をまとめて指します。This＋名詞の形は、前の段落全体を受けることがあります。']),
-      Object.freeze([14, 'not only a problem; it can also be a chance（問題だけではなく、チャンスにもなる）が主張です。セミコロンの後ろが、筆者の言いたいことです。']),
+      Object.freeze([14, 'not only a problem; it can also be a chance（問題だけではなく、チャンスにもなる）が主張です。セミコロンの後ろが、筆者の伝えたいことです。']),
     ]),
     exam: '「日本が高齢化にどう対応しているか」は、7文目のトピックセンテンスで始まる第3段落をじっくり読みます。第2段落（問題）と、対応（第3段落）を取りちがえないようにしましょう。',
     roles: Object.freeze([[1, 'thesis'], [5, 'supporting'], [7, 'transition'], [14, 'concluding']]),
@@ -1115,9 +1115,9 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     roles: Object.freeze([[2, 'purpose'], [6, 'request'], [7, 'transition'], [9, 'request']]),
   }),
   lit_en_moby_dick_water_gazers: Object.freeze({
-    lead: '小説の書き出しで、語り手が自分の考えを語る部分が長い文章です。パラグラフリーディングは当てはまりません。セミコロンやダッシュで区切られた長い文は、くり返しの部分をひとまとめにして、主節を探しに行きます。',
+    lead: '小説の書き出しで、語り手が自分の考えを語る部分が長い文章です。パラグラフリーディングは当てはまりません。セミコロンやダッシュで区切られた長い文は、繰り返しの部分をひとまとめにして、主節を探しに行きます。',
     points: Object.freeze([
-      Object.freeze([4, 'whenever ...; whenever ...; と条件が何度もくり返され、文の最後にようやく主節（海へ出る時だ）が来ます。長い文は、くり返しの部分をひとまとめにして、主節を探しに行くのがコツです。']),
+      Object.freeze([4, 'whenever ...; whenever ...; と条件が何度も繰り返され、文の最後にようやく主節（海へ出る時だ）が来ます。長い文は、繰り返しの部分をひとまとめにして、主節を探しに行くのがコツです。']),
       Object.freeze([17, 'But these are all landsmen は、前の段落で描いた「水辺に集まる人々」が、実は陸の人だと述べます。それでも海を見つめずにいられない、という対比が設問の根拠になります。']),
       Object.freeze([36, 'meditation and water are wedded for ever（思いにふけることと水は永久に結ばれている）が、この章の考えの中心です。29文目の「羅針盤の針の力」のたとえも、この考えを支えます。']),
     ]),
@@ -1129,7 +1129,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     points: Object.freeze([
       Object.freeze([1, 'It is a truth universally acknowledged, that ... は、「〜は世間で認められた真実だ」という書き出しです。本当は、まわりの家族がそう思いこんでいるだけ、という皮肉が設問1の根拠です。']),
       Object.freeze([5, 'for Mrs. Long has just been here の for は「というのは」で、理由を表します。ベネット夫人がうわさを知った理由（ロング夫人が来て話した）が、設問2の答えです。']),
-      Object.freeze([16, 'What a fine thing for our girls! は感嘆文で、夫人の本音です。ビングリー氏の到着を、娘たちの結婚の好機ととらえていることが分かります。']),
+      Object.freeze([16, 'What a fine thing for our girls! は感嘆文で、夫人の本音です。ビングリー氏の到着を、娘たちの結婚の好機と捉えていることが分かります。']),
     ]),
     exam: 'この場面の会話は、夫人の熱心さと、夫の皮肉なからかいの対比です。夫の言葉を本気の意見として選ぶと、人物の読み取りをまちがえます。',
     roles: Object.freeze([[1, 'setting'], [3, 'problem'], [16, 'climax'], [37, 'resolution']]),
@@ -1141,7 +1141,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
       Object.freeze([4, 'that things in general were settled for ever は、両国の支配者が「すべては永久に落ち着いている」と信じていたことです。このあとの段落で、その思いこみが危ういことが示されます。']),
       Object.freeze([14, 'that Woodman and that Farmer は、12・13文目の「やがて処刑台になる木」「荷車」をたとえで人の形にしたものです。音もなく進んでいる変化（革命）の予告として読みます。']),
     ]),
-    exam: '最初の段落の書き方を聞く設問は「同じ時代を反対の言葉で組にして表した」です。2文目の「時代を極端な言葉だけで語る」という点も、言いかえで出ます。',
+    exam: '最初の段落の書き方を聞く設問は「同じ時代を反対の言葉で組にして表した」です。2文目の「時代を極端な言葉だけで語る」という点も、言い換えで出ます。',
     roles: Object.freeze([[1, 'setting'], [4, 'problem'], [14, 'climax'], [27, 'resolution']]),
   }),
   lit_en_alice_rabbit_hole: Object.freeze({
@@ -1155,19 +1155,19 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     roles: Object.freeze([[1, 'setting'], [5, 'problem'], [56, 'climax'], [76, 'resolution']]),
   }),
   lit_en_happy_prince_statue: Object.freeze({
-    lead: '長い童話で、同じお願いの場面が何度もくり返されます。くり返しのたびに、どこが前と同じで、どこが変わったかに注目しましょう。登場人物の気持ちの変化と、町の人々の見方の対比を追います。',
+    lead: '長い童話で、同じお願いの場面が何度も繰り返されます。繰り返しのたびに、どこが前と同じで、どこが変わったかに注目しましょう。登場人物の気持ちの変化と、町の人々の見方の対比を追います。',
     points: Object.freeze([
       Object.freeze([47, 'happy indeed I was, if pleasure be happiness は「楽しみが幸せならば、本当に幸せだった」です。生きている間は町の苦しみを知らなかった、という王子の気づきが、物語の出発点です。']),
-      Object.freeze([115, 'who really had a good heart（本当はやさしい心を持っていた）で、エジプトへ行きたがっていたツバメの本当の性質が示されます。くり返しのお願いに、ツバメが少しずつ応えていく転機です。']),
+      Object.freeze([115, 'who really had a good heart（本当はやさしい心を持っていた）で、エジプトへ行きたがっていたツバメの本当の性質が示されます。繰り返しのお願いに、ツバメが少しずつ応えていく転機です。']),
       Object.freeze([209, 'Bring me the two most precious things in the city で、神が選んだのは割れた鉛の心臓と死んだ鳥でした。町の人が見た目で価値を決めたこと（194文目）との対比が、物語の主題です。']),
     ]),
     exam: '最後の設問（町の人々の見方）は、市長たちが見た目だけで像をみすぼらしいと判断した場面（192・194文目）が根拠です。神の選んだ「いちばん大切な物」と、組にして答えます。',
     roles: Object.freeze([[1, 'setting'], [39, 'problem'], [188, 'climax'], [210, 'resolution']]),
   }),
   lit_en_gift_of_magi_opening: Object.freeze({
-    lead: '短編小説で、物語のあとに作者が直接読み手に語る部分があります。主語も動詞もない短い文のくり返しは、強調の書き方です。登場人物の行動と、作者の評価の言葉を分けて読みましょう。',
+    lead: '短編小説で、物語のあとに作者が直接読み手に語る部分があります。主語も動詞もない短い文の繰り返しは、強調の書き方です。登場人物の行動と、作者の評価の言葉を分けて読みましょう。',
     points: Object.freeze([
-      Object.freeze([1, 'One dollar and eighty-seven cents. は主語も動詞もない書き出しで、6文目でもくり返されます。お金の少なさを強く印象づける書き方で、デラの苦しい状況を示します。']),
+      Object.freeze([1, 'One dollar and eighty-seven cents. は主語も動詞もない書き出しで、6文目でも繰り返されます。お金の少なさを強く印象づける書き方で、デラの苦しい状況を示します。']),
       Object.freeze([94, 'I had my hair cut off and sold because ... で、髪を売った理由（プレゼントなしではクリスマスを過ごせない）をデラ自身が語ります。have＋物＋過去分詞は「〜してもらう」です。']),
       Object.freeze([148, 'of all who give gifts these two were the wisest で、作者は「二人こそいちばん賢い」と結びます。贈り物は使えなくなったのに、なぜ賢いのか。たがいのためにいちばんの宝を手放したから、が主題です。']),
     ]),

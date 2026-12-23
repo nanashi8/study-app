@@ -67,7 +67,7 @@ export function ReadingRulesScreen() {
           <h2 className="font-display text-base font-extrabold text-ink">ルールの使い方</h2>
           <ol className="mt-3 grid gap-2">
             {[
-              ['読む前', '題名・文章の種類・テーマを見て、注目して読む点を二つか三つ決める。'],
+              ['読む前', 'タイトル・文章の種類・テーマを見て、注目して読む点を二つか三つ決める。'],
               ['読みながら', '接続語や長い文に出会ったら立ち止まり、その目印に合うルールで読み解く。'],
               ['解いたあと', '答えの根拠が本文のどこにあるかを確かめ、間違えた問題は、どこで読み違えたかを見直す。'],
             ].map(([label, text], index) => (

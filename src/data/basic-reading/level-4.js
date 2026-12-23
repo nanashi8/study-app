@@ -30,13 +30,13 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
       {
         rule: 'purpose-first',
         sentences: [0, 2, 3, 4],
-        how: '題名と「Date:」「Time:」「Place:」という形から、学校行事の案内文だと見当がつきます。案内文では、日時・場所と、券が要るか・してはいけないことは何かといった条件に注目して読みます。',
+        how: 'タイトルと「Date:」「Time:」「Place:」という形から、学校行事の案内文だと見当がつきます。案内文では、日時・場所と、券が要るか・してはいけないことは何かといった条件に注目して読みます。',
         question: 'この文章を読むとき、まず注目するとよい点の組み合わせはどれですか。',
         choices: [
           ['登場人物の気持ちがどう変わるか', '物語を読むときの注目点です。この文章には登場人物がいません。'],
           ['筆者がどんな意見を持ち、どんな理由を挙げているか', '論説文を読むときの注目点です。この文章は意見を述べていません。'],
           ['ものごとがどんな仕組みで動くか', '説明文を読むときの注目点です。'],
-          ['日時・場所と、券などの条件', '題名と「Date:」などの形から案内文と分かり、日時・場所・条件に注目します。'],
+          ['日時・場所と、券などの条件', 'タイトルと「Date:」などの形から案内文と分かり、日時・場所・条件に注目します。'],
         ],
         answer: 3,
       },
@@ -246,10 +246,10 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
       {
         rule: 'evidence-backtrack',
         sentences: [6],
-        how: '設問 What does Emma ask Sora to tell her? の中心は tell（教える）です。本文で同じ語を探すと、第7文 Could you tell me how I can get to your town from Osaka? が見つかります。正解の選択肢 The way from Osaka to Sora\'s town は how I can get to your town from Osaka の言いかえです。',
+        how: '設問 What does Emma ask Sora to tell her? の中心は tell（教える）です。本文で同じ語を探すと、第7文 Could you tell me how I can get to your town from Osaka? が見つかります。正解の選択肢 The way from Osaka to Sora\'s town は how I can get to your town from Osaka の言い換えです。',
         question: '設問 What does Emma ask Sora to tell her? の答えとして正しいものはどれですか。',
         choices: [
-          ['The way from Osaka to Sora\'s town.', '「大阪からソラの町への行き方」。第7文の how I can get to your town from Osaka の言いかえです。'],
+          ['The way from Osaka to Sora\'s town.', '「大阪からソラの町への行き方」。第7文の how I can get to your town from Osaka の言い換えです。'],
           ['The names of the workers at Sora\'s school.', '「ソラの学校の職員の名前」。職員の話はエマの学校のことで、名前はたずねていません。'],
           ['The day Emma will come to Japan.', '「エマが日本に来る日」。来日はエマ自身が知らせていることで、ソラにたずねてはいません。'],
           ['Photos of Sora\'s classroom.', '「ソラの教室の写真」。写真はもう受け取っていて、お礼を言っています。'],
@@ -296,12 +296,12 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
       {
         rule: 'passive-active',
         sentences: [5],
-        how: '第6文の were chosen は be＋過去分詞の受け身です。主語の The strawberries on the cake は選ばれた側、by Mei が選んだ人です。by 以下を主語にすると「メイがケーキの上のいちごを選んだ」と言いかえられます。',
+        how: '第6文の were chosen は be＋過去分詞の受け身です。主語の The strawberries on the cake は選ばれた側、by Mei が選んだ人です。by 以下を主語にすると「メイがケーキの上のいちごを選んだ」と言い換えられます。',
         question: '第6文を「誰が何をしたか」の文に言いかえると、どれになりますか。',
         choices: [
           ['いちごがメイを選んだ。', '受け身の主語は選ばれる側です。向きが逆になっています。'],
           ['ハルトがメイのためにいちごを選んだ。', 'by の後ろが選んだ人です。ハルトは出てきません。'],
-          ['メイがケーキの上のいちごを選んだ。', 'by Mei を主語にして言いかえると、この意味になります。'],
+          ['メイがケーキの上のいちごを選んだ。', 'by Mei を主語にして言い換えると、この意味になります。'],
           ['お父さんがメイにいちごをあげた。', '本文にない内容で、by 以下の人も違います。'],
         ],
         answer: 2,
@@ -444,7 +444,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
           ['前の内容に、同じ向きの内容をもう一つ足す（追加）', '「曲がむずかしい」に「サッカーもしたい」という、ピアノが大変な理由をもう一つ足しています。'],
           ['前の内容と反対のことを言う（対比）', '対比は第6文の But の働きです。'],
           ['前の内容の結果を言う（因果）', '結果を言うのは第7文の So です。'],
-          ['前の内容を別の言葉で言いかえる（言い換え）', 'サッカーをしたいことは、曲がむずかしいことの言いかえではありません。'],
+          ['前の内容を別の言葉で言いかえる（言い換え）', 'サッカーをしたいことは、曲がむずかしいことの言い換えではありません。'],
         ],
         answer: 0,
       },
@@ -550,7 +550,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
       {
         rule: 'insertion',
         sentences: [1],
-        how: '第2文の二つのコンマに挟まれた a pilot at a big airport は、My uncle を言いかえる補足です。いったん外すと My uncle says that is all right. という骨組みが残ります。',
+        how: '第2文の二つのコンマに挟まれた a pilot at a big airport は、My uncle を言い換える補足です。いったん外すと My uncle says that is all right. という骨組みが残ります。',
         question: '第2文の二つのコンマに挟まれた部分を外すと、どんな文が残りますか。',
         choices: [
           ['A pilot says that is all right.', '補足の一部を主語にしてしまい、もとの主語 My uncle がなくなっています。'],
@@ -602,7 +602,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
       {
         rule: 'postmodifier',
         sentences: [0],
-        how: '第1文は、中心の名詞 the largest animals を先につかみ、後ろの living on land を「陸にすむ」という説明として名詞につなげます。「陸にすむいちばん大きな動物」というかたまりになります。',
+        how: '第1文は、中心の名詞 the largest animals を先に捉え、後ろの living on land を「陸にすむ」という説明として名詞につなげます。「陸にすむいちばん大きな動物」というかたまりになります。',
         question: '第1文で、the largest animals を後ろから説明している語句はどれですか。',
         choices: [
           ['Elephants are', '文の主語と動詞で、名詞の説明ではありません。'],
@@ -628,11 +628,11 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
       {
         rule: 'unknown-word-context',
         sentences: [2, 3],
-        how: 'trunks は called の後ろにあり、前の their long noses を「〜と呼ばれる」と言いかえる名詞です。次の第4文で、それを使って食べ物をつまみ、水を飲むと書かれているので、ゾウの長い鼻のことだと推測できます。',
+        how: 'trunks は called の後ろにあり、前の their long noses を「〜と呼ばれる」と言い換える名詞です。次の第4文で、それを使って食べ物をつまみ、水を飲むと書かれているので、ゾウの長い鼻のことだと推測できます。',
         question: '第3文の trunks の意味として、もっとも近いものはどれですか。',
         choices: [
-          ['ゾウの長い鼻', 'called trunks が their long noses の言いかえで、第4文の使い方とも合います。'],
-          ['ゾウの大きな耳', '耳ではなく、noses（鼻）を言いかえています。'],
+          ['ゾウの長い鼻', 'called trunks が their long noses の言い換えで、第4文の使い方とも合います。'],
+          ['ゾウの大きな耳', '耳ではなく、noses（鼻）を言い換えています。'],
           ['ゾウが食べる草', '草は第5文に出てくる食べ物で、trunks は食べ物をつまむ道具です。'],
           ['ゾウがすむ森', 'trunks は use の目的語で、使うものです。すむ場所ではありません。'],
         ],

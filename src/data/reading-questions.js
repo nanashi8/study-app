@@ -29,7 +29,7 @@ const RAW_READING_QUESTIONS = {
         'Next to the teacher’s desk.',
       ],
       answer: 'Near the classroom door.',
-      explain: '第7文の頭の ▷{Then} は「それから」の印で、▷ の後ろに次の出来事が来ます。第5文でノートが見つからず、第6文でケンがいっしょに探し、▷ の後ろで Ken sees the notebook near the classroom door（ケンは教室のドアの近くでノートを見つける）。設問の find（見つける）は、本文では sees（見る）と言いかえられています。',
+      explain: '第7文の頭の ▷{Then} は「それから」の印で、▷ の後ろに次の出来事が来ます。第5文でノートが見つからず、第6文でケンがいっしょに探し、▷ の後ろで Ken sees the notebook near the classroom door（ケンは教室のドアの近くでノートを見つける）。設問の find（見つける）は、本文では sees（見る）と言い換えられています。',
       paraphrase: [[["設","find"],[7,"sees"]],[[7,"near the classroom door"],["選","Near the classroom door"]]],
     },
     {
@@ -41,7 +41,7 @@ const RAW_READING_QUESTIONS = {
         'Her teacher gives her a new notebook.',
       ],
       answer: 'She can use her story in English class.',
-      explain: 'Why（なぜ）の設問は、理由の印 ◁ を探します。最後の第9文に ◁{because} があり、◁ の後ろが理由です。She is happy ◁ she can use the story in English class（物語を英語の授業で使えるので、うれしい）。◁ の後ろをそのまま答えにします。本文の the story（その物語）は、選択肢では her story（彼女の物語）になっています。',
+      explain: 'Why（なぜ）の設問は、理由のマーク ◁ を探します。最後の第9文に ◁{because} があり、◁ の後ろが理由です。She is happy ◁ she can use the story in English class（物語を英語の授業で使えるので、うれしい）。◁ の後ろをそのまま答えにします。本文の the story（その物語）は、選択肢では her story（彼女の物語）になっています。',
       paraphrase: [[["設","Why is Rina happy"],[9,"She is happy because"]],[[9,"she can use the story in English class"],["選","She can use her story in English class"]]],
     },
   ],
@@ -70,7 +70,7 @@ const RAW_READING_QUESTIONS = {
       q: 'What should people bring to the event?',
       choices: ['A pencil.', 'Some glue.', 'Old photographs.', 'Money for a ticket.'],
       answer: 'A pencil.',
-      explain: '持ち物は二つの文で確かめます。第7文の ▷{so} の後ろは結果で、図書館が紙とのりを用意するので、家族は工作の材料を持ってこなくてよい。第10文の ▷◁{but} は逆向きの印で、▷◁ の前（お金は払わなくてよい）と後ろ（鉛筆は持ってくる）が逆になります。▷◁ の後ろの 〓{they} should bring a pencil が答えです。〓{they} は前の People を指します。',
+      explain: '持ち物は二つの文で確かめます。第7文の ▷{so} の後ろは結果で、図書館が紙とのりを用意するので、家族は工作の材料を持ってこなくてよい。第10文の ▷◁{but} は逆向きのマークで、▷◁ の前（お金は払わなくてよい）と後ろ（鉛筆は持ってくる）が逆になります。▷◁ の後ろの 〓{they} should bring a pencil が答えです。〓{they} は前の People を指します。',
       paraphrase: [[[10,"People"],[10,"they"]],[[10,"should bring a pencil"],["選","A pencil"]]],
     },
     {
@@ -82,7 +82,7 @@ const RAW_READING_QUESTIONS = {
         'Ms. Brown leaves at ten.',
       ],
       answer: 'The room is not very large.',
-      explain: 'Why（なぜ）の設問は、理由の印 ◁ を探します。第11文 Many families come early ◁{because} the room is not very large. の ◁ の後ろが理由です（部屋があまり広くないので）。続く第12文の 〓{it} は the room を指し、いっぱいになったら図書館が知らせる、と続きます。',
+      explain: 'Why（なぜ）の設問は、理由のマーク ◁ を探します。第11文 Many families come early ◁{because} the room is not very large. の ◁ の後ろが理由です（部屋があまり広くないので）。続く第12文の 〓{it} は the room を指し、いっぱいになったら図書館が知らせる、と続きます。',
       paraphrase: [[["設","Why do many families come early"],[11,"Many families come early because"]],[[11,"the room is not very large"],["選","The room is not very large"]]],
     },
     {
@@ -121,7 +121,7 @@ const RAW_READING_QUESTIONS = {
         'Use a chemical spray every morning.',
       ],
       answer: 'Make a schedule and record the weather.',
-      explain: '設問の science teacher と each group を本文で探すと、第5文にあります。asked each group to make a schedule ◯{and} write short notes about the weather. の ◯ は付け足しの印で、頼まれたことは二つ（予定表を作る・天気の短い記録を書く）です。選択肢では write short notes about the weather が record the weather（天気を記録する）と言いかえられています。',
+      explain: '設問の science teacher と each group を本文で探すと、第5文にあります。asked each group to make a schedule ◯{and} write short notes about the weather. の ◯ は付け足しのマークで、頼まれたことは二つ（予定表を作る・天気の短い記録を書く）です。選択肢では write short notes about the weather が record the weather（天気を記録する）と言い換えられています。',
       paraphrase: [[[5,"make a schedule"],["選","Make a schedule"]],[[5,"write short notes about the weather"],["選","record the weather"]]],
     },
     {
@@ -157,7 +157,7 @@ const RAW_READING_QUESTIONS = {
         'A school project should always end after one term.',
       ],
       answer: 'Small daily actions and cooperation can help the environment.',
-      explain: '学んだこと（lesson）は、最後の段落の The experience taught 〓{them} that …（その経験は彼らに…を教えた）の文にあります。第16文は「環境を守ることは、毎日の小さな行動から始められる」。第17文の ◯{also} は付け足しの印で、もう一つの学び（年上の人たちと話す機会）が続きます。◯ があるので、答えは二つを合わせた選択肢です。',
+      explain: '学んだこと（lesson）は、最後の段落の The experience taught 〓{them} that …（その経験は彼らに…を教えた）の文にあります。第16文は「環境を守ることは、毎日の小さな行動から始められる」。第17文の ◯{also} は付け足しのマークで、もう一つの学び（年上の人たちと話す機会）が続きます。◯ があるので、答えは二つを合わせた選択肢です。',
       paraphrase: [[[16,"protecting the environment can begin with small daily actions"],["選","Small daily actions"]],[[17,"a chance to talk with older people"],["選","cooperation"]],[[16,"protecting the environment"],["選","help the environment"]]],
     },
   ],
@@ -172,7 +172,7 @@ const RAW_READING_QUESTIONS = {
         'They write college reports for the staff.',
       ],
       answer: 'They learn about the exhibition and practice explaining it.',
-      explain: '設問の before the museum opens と同じ語が第3文の頭にあります。第3文の ◯{and} は付け足しの印で、職員に会う・その日の展示について学ぶ、の二つ。続く第4文の 〓{They} は the students を指し、◯{and} で三つ（地図を確かめる・ワークシートを用意する・展示をやさしい言葉で説明する練習をする）が並びます。選択肢は、このうち「展示を学ぶ」と「説明を練習する」を取り出したものです。',
+      explain: '設問の before the museum opens と同じ語が第3文の頭にあります。第3文の ◯{and} は付け足しのマークで、職員に会う・その日の展示について学ぶ、の二つ。続く第4文の 〓{They} は the students を指し、◯{and} で三つ（地図を確かめる・ワークシートを用意する・展示をやさしい言葉で説明する練習をする）が並びます。選択肢は、このうち「展示を学ぶ」と「説明を練習する」を取り出したものです。',
       paraphrase: [[[3,"learn about the day's exhibition"],["選","They learn about the exhibition"]],[[4,"practice explaining the displays in easy words"],["選","practice explaining it"]],[[3,"the day's exhibition"],[4,"the displays"]]],
     },
     {
@@ -184,7 +184,7 @@ const RAW_READING_QUESTIONS = {
         'Remove the object from the display.',
       ],
       answer: 'Admit it and ask a staff member for help.',
-      explain: '第7文の ▷{so} は結果の印です。▷ の前が事情（〓{They} may not know the answer to every question：すべての質問の答えを知っているとは限らない）、後ろが教えられていること（admit uncertainty ◯{and} ask a staff member for help）。◯ で並ぶ二つが答えです。続く第8文の 〓{This} approach は、この「分からないと認めて助けを求めるやり方」を指します。',
+      explain: '第7文の ▷{so} は結果のマークです。▷ の前が事情（〓{They} may not know the answer to every question：すべての質問の答えを知っているとは限らない）、後ろが教えられていること（admit uncertainty ◯{and} ask a staff member for help）。◯ で並ぶ二つが答えです。続く第8文の 〓{This} approach は、この「分からないと認めて助けを求めるやり方」を指します。',
       paraphrase: [[[7,"admit uncertainty"],["選","Admit it"]],[[7,"ask a staff member for help"],["選","ask a staff member for help"]],[[7,"admit uncertainty and ask a staff member for help"],[8,"This approach"]]],
     },
     {
@@ -223,7 +223,7 @@ const RAW_READING_QUESTIONS = {
         'Repair cafes ask visitors to throw away anything they cannot open.',
       ],
       answer: 'Buying a new item is often easier than finding someone to repair the old one.',
-      explain: 'Why の設問は、理由の印 ◁ を探します。第3文は ◁{Because} で始まり、コンマまでが理由です（新しい品を買う方が、古い 〓{one,} を直してくれる人を探すよりかんたんなことが多い）。コンマの後ろが結果（usable products become waste：まだ使える品がごみになる）。二重下線の 〓{one,} は item を指します。選択肢では fix が repair と言いかえられています。',
+      explain: 'Why の設問は、理由のマーク ◁ を探します。第3文は ◁{Because} で始まり、コンマまでが理由です（新しい品を買う方が、古い 〓{one,} を直してくれる人を探すよりかんたんなことが多い）。コンマの後ろが結果（usable products become waste：まだ使える品がごみになる）。二重下線の 〓{one,} は item を指します。選択肢では fix が repair と言い換えられています。',
       paraphrase: [[[3,"usable products become waste"],["設","some usable products become waste"]],[[3,"buying a new item is often easier than finding someone to fix the old one"],["選","Buying a new item is often easier than finding someone to repair the old one"]],[[3,"fix"],["選","repair"]]],
     },
     {
@@ -235,7 +235,7 @@ const RAW_READING_QUESTIONS = {
         'Visitors must buy a replacement before asking for help.',
       ],
       answer: 'Visitors are expected to take part in the repair work.',
-      explain: '設問の different from a normal repair shop と同じ語が第6文にあります。ちがいの中身は次の第7文です。Visitors are expected to sit with volunteers ◯{and} take part in the work instead of simply leaving an item at a counter. の ◯ は付け足しの印で、「ボランティアといっしょにすわる」「作業に加わる」の二つ。instead of の後ろ（品物をあずけるだけ）が、ふつうの修理の店の側です。',
+      explain: '設問の different from a normal repair shop と同じ語が第6文にあります。ちがいの中身は次の第7文です。Visitors are expected to sit with volunteers ◯{and} take part in the work instead of simply leaving an item at a counter. の ◯ は付け足しのマークで、「ボランティアといっしょにすわる」「作業に加わる」の二つ。instead of の後ろ（品物をあずけるだけ）が、ふつうの修理の店の側です。',
       paraphrase: [[[7,"take part in the work"],["選","take part in the repair work"]],[[7,"Visitors are expected to"],["選","Visitors are expected to"]]],
     },
     {
@@ -271,7 +271,7 @@ const RAW_READING_QUESTIONS = {
         'They make professional repair shops unnecessary in every community.',
       ],
       answer: 'They turn broken objects into public lessons about consumption and responsibility.',
-      explain: '第22文の ▷◁{but} の前（リペアカフェだけでは製品の作りを変えられない）をいったん認め、後ろと最後の第23文で値打ちを言います。第23文の 〓{Their}・〓{they} は repair cafes を指します。a private problem, a broken object, は、コンマではさんだ言いかえ（個人の問題＝こわれた物）。それを a public lesson about waste, skills, ◯{and} responsibility（ごみ・技能・責任についての、みんなの学び）に変える、が答えです。',
+      explain: '第22文の ▷◁{but} の前（リペアカフェだけでは製品の作りを変えられない）をいったん認め、後ろと最後の第23文で値打ちを言います。第23文の 〓{Their}・〓{they} は repair cafes を指します。a private problem, a broken object, は、コンマではさんだ言い換え（個人の問題＝こわれた物）。それを a public lesson about waste, skills, ◯{and} responsibility（ごみ・技能・責任についての、みんなの学び）に変える、が答えです。',
       paraphrase: [[[23,"a private problem"],[23,"a broken object"],["選","broken objects"]],[[23,"a public lesson about waste, skills, and responsibility"],["選","public lessons about consumption and responsibility"]]],
     },
   ],
@@ -286,7 +286,7 @@ const RAW_READING_QUESTIONS = {
         'They prevent parents from traveling with children.',
       ],
       answer: 'They show where the platform is less crowded.',
-      explain: '第3文は for example の例で、大きな括弧でくくられています（駅のセンサーがホームのこみ具合をはかる）。どう役立つかは次の第4文です。▷{so} は結果の印で、▷ の前（情報が表示やアプリに送られる）が仕組み、後ろ（passengers can choose a less crowded area：すいている場所を選べる）が乗客への助けです。How の設問は、▷ の後ろで答えます。',
+      explain: '第3文は for example の例で、大きな括弧でくくられています（駅のセンサーがホームのこみ具合をはかる）。どう役立つかは次の第4文です。▷{so} は結果のマークで、▷ の前（情報が表示やアプリに送られる）が仕組み、後ろ（passengers can choose a less crowded area：すいている場所を選べる）が乗客への助けです。How の設問は、▷ の後ろで答えます。',
       paraphrase: [[[3,"sensors that measure how crowded each platform is"],["設","station sensors"]],[[4,"passengers can choose a less crowded area"],["選","They show where the platform is less crowded"]]],
     },
     {
@@ -322,7 +322,7 @@ const RAW_READING_QUESTIONS = {
         'To avoid maintaining any technology for more than one year.',
       ],
       answer: 'To compare evidence before deciding whether wider introduction is useful.',
-      explain: '第18文の ▷{therefore} は結果の印で、▷ の後ろが「小さな試しを始めた」です。理由は ▷ の前（第16・17文：どこで効果が大きいか、だれが取り残されるかを問う必要がある。かんたんな修理の方が役立つこともある）。試しの中身と目的は後ろの第19・20文で、〓{They} は Several cities、〓{This} evidence は比べた結果を指します。',
+      explain: '第18文の ▷{therefore} は結果のマークで、▷ の後ろが「小さな試しを始めた」です。理由は ▷ の前（第16・17文：どこで効果が大きいか、だれが取り残されるかを問う必要がある。かんたんな修理の方が役立つこともある）。試しの中身と目的は後ろの第19・20文で、〓{They} は Several cities、〓{This} evidence は比べた結果を指します。',
       paraphrase: [[[19,"compare energy use, waiting times, and complaints in different neighborhoods"],[20,"This evidence"],["選","compare evidence"]],[[18,"before introducing a system everywhere"],["選","before deciding whether wider introduction is useful"]]],
     },
     {
@@ -400,7 +400,7 @@ const RAW_READING_QUESTIONS = {
         'Algorithmic recommendations make every historical perspective equally visible.',
       ],
       answer: 'More stored information can coexist with less public attention to demanding material.',
-      explain: '逆説（一見おかしく見える本当のこと）は、▷ と ▷◁ のぶつかる所にあります。第7文の ▷{therefore} の後ろが世間の考え（たくさん保存できるので、忘れることは起きにくくなった）。第8文の ▷◁{however,} の後ろが筆者の指摘（豊かさは、別の種類の失い方を生む）。中身は第9文（じっくり読む資料は、ほとんど見えなくなる）と、▷{then} の付いた第10文（公共の記憶は、何があるかよりも、何がくり返し示されるかで形づくられる）です。',
+      explain: '逆説（一見おかしく見える本当のこと）は、▷ と ▷◁ のぶつかる所にあります。第7文の ▷{therefore} の後ろが世間の考え（たくさん保存できるので、忘れることは起きにくくなった）。第8文の ▷◁{however,} の後ろが筆者の指摘（豊かさは、別の種類の失い方を生む）。中身は第9文（じっくり読む資料は、ほとんど見えなくなる）と、▷{then} の付いた第10文（公共の記憶は、何があるかよりも、何が繰り返し示されるかで形づくられる）です。',
       paraphrase: [[[7,"store enormous amounts of information"],["選","More stored information"]],[[9,"materials that require slow reading or moral reflection may become almost invisible"],["選","less public attention to demanding material"]],[[8,"abundance can produce a different kind of loss"],["設","paradox of digital abundance"]]],
     },
     {
@@ -412,7 +412,7 @@ const RAW_READING_QUESTIONS = {
         'Public consultation always prevents organized groups from influencing decisions.',
       ],
       answer: 'Selection is unavoidable, and participation can reproduce unequal power.',
-      explain: '二つの案を、筆者は別々の理由で退けます。中立については第20文で、◁{since} の後ろが理由（どの記録の保管所も、何を集め、どう説明し、どれに資源を回すかを決めなければならない＝選ぶことはさけられない）。参加については第21文の ◯{Nor}（〜もまた…ない）で打ち消しを足し、第22文が理由（組織された集団の声が大きければ、今ある不平等をくり返す）。第23文の ▷{consequently} が、それを受けた筆者の案です。',
+      explain: '二つの案を、筆者は別々の理由で退けます。中立については第20文で、◁{since} の後ろが理由（どの記録の保管所も、何を集め、どう説明し、どれに資源を回すかを決めなければならない＝選ぶことはさけられない）。参加については第21文の ◯{Nor}（〜もまた…ない）で打ち消しを足し、第22文が理由（組織された集団の声が大きければ、今ある不平等を繰り返す）。第23文の ▷{consequently} が、それを受けた筆者の案です。',
       paraphrase: [[[20,"every archive must decide what to collect"],["選","Selection is unavoidable"]],[[22,"may reproduce existing inequalities"],["選","participation can reproduce unequal power"]]],
     },
     {

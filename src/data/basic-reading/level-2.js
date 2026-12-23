@@ -103,10 +103,10 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
       {
         rule: 'unknown-word-context',
         sentences: [1],
-        how: 'bacteria は by の後ろにあり、傷を感染させるものなので名詞です。直後のコンマのあとの tiny living things that cause many kinds of illness が同格の言いかえになっていて、「病気を引き起こす、とても小さな生き物」、つまり細菌だと推測できます。',
+        how: 'bacteria は by の後ろにあり、傷を感染させるものなので名詞です。直後のコンマのあとの tiny living things that cause many kinds of illness が同格の言い換えになっていて、「病気を引き起こす、とても小さな生き物」、つまり細菌だと推測できます。',
         question: '第2文の bacteria の意味として、もっとも近いものはどれですか。',
         choices: [
-          ['病気を引き起こす、とても小さな生き物', 'コンマのあとの同格の言いかえ tiny living things that cause many kinds of illness から推測できます。'],
+          ['病気を引き起こす、とても小さな生き物', 'コンマのあとの同格の言い換え tiny living things that cause many kinds of illness から推測できます。'],
           ['病気を治す薬', '薬は第4文の antibiotics で、bacteria はその薬が殺すものです。'],
           ['けがをした人', 'by の後ろで傷を感染させるものなので、けがをした人ではありません。'],
           ['小さな切り傷', '切り傷は第1文の a small cut で、bacteria は傷に感染するものです。'],
@@ -116,12 +116,12 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
       {
         rule: 'passive-active',
         sentences: [2],
-        how: '第3文の was discovered は be＋過去分詞の受け身です。主語 the first antibiotic, penicillin は発見された側で、by a British scientist named Alexander Fleming が発見した人です。by 以下を主語にすると「フレミングという科学者が最初の抗生物質ペニシリンを発見した」と言いかえられます。',
+        how: '第3文の was discovered は be＋過去分詞の受け身です。主語 the first antibiotic, penicillin は発見された側で、by a British scientist named Alexander Fleming が発見した人です。by 以下を主語にすると「フレミングという科学者が最初の抗生物質ペニシリンを発見した」と言い換えられます。',
         question: '第3文を「誰が何をしたか」の文に言いかえると、どれになりますか。',
         choices: [
           ['ペニシリンがフレミングを発見した。', '受け身の主語は発見された側です。向きが逆です。'],
           ['イギリスの科学者たちが、フレミングにペニシリンを発見させた。', 'by の後ろはフレミング一人で、ほかの科学者は出てきません。'],
-          ['フレミングが、最初の抗生物質であるペニシリンを発見した。', 'by 以下を主語にして言いかえると、この意味になります。'],
+          ['フレミングが、最初の抗生物質であるペニシリンを発見した。', 'by 以下を主語にして言い換えると、この意味になります。'],
           ['フレミングが、ペニシリンで病気を治した。', '本文が言っているのは発見したことで、治療したことではありません。'],
         ],
         answer: 2,
@@ -199,11 +199,11 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
       {
         rule: 'evidence-backtrack',
         sentences: [7],
-        how: '設問 What does the writer think schools should do? の中心は schools should です。本文で同じ語を探すと、第8文 Schools should teach students how to check where information comes from … が見つかります。正解の選択肢は、この文の言いかえです。',
+        how: '設問 What does the writer think schools should do? の中心は schools should です。本文で同じ語を探すと、第8文 Schools should teach students how to check where information comes from … が見つかります。正解の選択肢は、この文の言い換えです。',
         question: '設問 What does the writer think schools should do? の答えとして正しいものはどれですか。',
         choices: [
           ['Stop students from using social media.', '「生徒にソーシャルメディアを使わせない」。本文に、使用を禁止すべきだとは書かれていません。'],
-          ['Teach students how to check information and its evidence.', '「情報とその証拠を確かめる方法を生徒に教える」。第8文の Schools should teach students how to check … の言いかえです。'],
+          ['Teach students how to check information and its evidence.', '「情報とその証拠を確かめる方法を生徒に教える」。第8文の Schools should teach students how to check … の言い換えです。'],
           ['Remove false posts from the Internet.', '「ネットからうその投稿を消す」。取り除くべきだというのはほかの人の意見で、学校の役目ではありません。'],
           ['Make their own social media for students.', '「生徒のために学校独自のソーシャルメディアを作る」。本文にない内容です。'],
         ],
@@ -398,7 +398,7 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
           ['前の文の結果を言う（因果）', '「すべての仕事に合うとは限らない」は、休むと効率が上がることの結果ではありません。'],
           ['前の文に、同じ向きの内容を足す（追加）', '追加なら also や in addition を使います。ここは向きが逆です。'],
           ['前の文と反対の向きの内容を示す（対比）', '支持する人の考えに対して、うまくいかない場合があると示しています。'],
-          ['前の文を別の言葉で言いかえる（言い換え）', '言いかえなら in other words を使います。内容も違います。'],
+          ['前の文を別の言葉で言いかえる（言い換え）', '言い換えなら in other words を使います。内容も違います。'],
         ],
         answer: 2,
       },
@@ -444,7 +444,7 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
       {
         rule: 'insertion',
         sentences: [2],
-        how: '第3文のコンマのあとの a large factory that used machines from France は、the Tomioka Silk Mill in Gunma を言いかえる補足（同格）です。いったん外すと In 1872, the government built the Tomioka Silk Mill in Gunma. という骨組みが残ります。そのあとで補足を戻して、どんな工場かを確かめます。',
+        how: '第3文のコンマのあとの a large factory that used machines from France は、the Tomioka Silk Mill in Gunma を言い換える補足（同格）です。いったん外すと In 1872, the government built the Tomioka Silk Mill in Gunma. という骨組みが残ります。そのあとで補足を戻して、どんな工場かを確かめます。',
         question: '第3文で、the Tomioka Silk Mill in Gunma を言いかえる補足の部分を外すと、どんな文が残りますか。',
         choices: [
           ['In 1872, the government built the Tomioka Silk Mill in Gunma.', '補足の a large factory … from France を外すと、主語と動詞がそろった骨組みが残ります。'],
@@ -518,7 +518,7 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
         choices: [
           ['several surprising abilities', '「いくつかのおどろくべき能力」の中身を、段落ごとに具体的に挙げています。'],
           ['Scientists', '例は科学者についてではなく、イルカの能力についてです。'],
-          ['the most intelligent animals on Earth', '「もっとも知能の高い動物」はイルカがどんな動物かを言う言葉で、例が直接言いかえているのは「能力」です。'],
+          ['the most intelligent animals on Earth', '「もっとも知能の高い動物」はイルカがどんな動物かを言う言葉で、例が直接言い換えているのは「能力」です。'],
           ['Dolphins', 'イルカの種類の例ではなく、イルカの能力の例です。'],
         ],
         answer: 0,
@@ -526,7 +526,7 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
       {
         rule: 'postmodifier',
         sentences: [1],
-        how: '第2文は、中心の名詞 Scientists を先につかみ、後ろの studying them を「イルカを研究している」という説明として名詞につなげます。文の動詞は have found で、「イルカを研究している科学者たちは、いくつかの能力を発見した」となります。',
+        how: '第2文は、中心の名詞 Scientists を先に捉え、後ろの studying them を「イルカを研究している」という説明として名詞につなげます。文の動詞は have found で、「イルカを研究している科学者たちは、いくつかの能力を発見した」となります。',
         question: '第2文で、Scientists を後ろから説明している語句はどれですか。',
         choices: [
           ['have found', '文の動詞の部分で、名詞の説明ではありません。'],

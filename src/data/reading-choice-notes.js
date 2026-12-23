@@ -373,7 +373,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
     "Use it instead of advice from a professional.": "第23文で、オンラインで読むことは専門家の助言を置き換えるのではなく補うべきだと書かれている。",
   },
   "p_2_online_health_claims#5": {
-    "Strong conclusions require strong and repeated support.": "第24文で、責任ある読み手は証拠の質に確信の強さを合わせる人だと述べている。研究をくり返すと効果を確かめやすくなる（第17文）ので、強い結論には強くくり返された裏付けが要る。",
+    "Strong conclusions require strong and repeated support.": "第24文で、責任ある読み手は証拠の質に確信の強さを合わせる人だと述べている。研究を繰り返すと効果を確かめやすくなる（第17文）ので、強い結論には強く繰り返された裏付けが要る。",
     "Readers should doubt every health statement equally.": "第24文で、責任ある読み手はすべてを疑う人ではないと書かれている。",
     "A popular claim is more reliable than a careful review.": "何千人に共有されても信頼できるとは限らず（第1・3文）、多くの研究を検討したレビューと区別すべきだとしている（第16文）。",
     "Uncertainty means that research has no value.": "1つの実験も可能性を示せ（第17文）、こうした問いは結論の強さを判断する助けになる（第22文）。研究に価値がないとは言っていない。",
@@ -687,7 +687,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
   "p_3_ai_class_rules#1": {
     "Several reports used the same unusual phrase.": "第4文 One teacher noticed that several reports used the same unusual phrase. と一致する。",
     "Several reports were much shorter than before.": "長さの話は出てこない。先生が気づいたのは同じ珍しい表現（第4文）。",
-    "Several reports had no title at all.": "題名の話は出てこない。先生が気づいたのは同じ珍しい表現（第4文）。",
+    "Several reports had no title at all.": "タイトルの話は出てこない。先生が気づいたのは同じ珍しい表現（第4文）。",
     "Several reports were written by hand.": "手書きの話は出てこない。先生が気づいたのは同じ珍しい表現（第4文）。",
   },
   "p_3_ai_class_rules#2": {

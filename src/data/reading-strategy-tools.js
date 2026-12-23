@@ -13,9 +13,9 @@ export const READING_STRATEGY_TOOLS = Object.freeze([
     name: '下見（プレビュー）',
     en: 'previewing',
     genres: ALL,
-    text: '本文を読み始める前に、30秒ほどで全体を見わたす読み方です。英米の学校では、題名・見出し・最初と最後の段落・太字の語を先に見て、頭の中に地図を作ってから読むと教えます。',
+    text: '本文を読み始める前に、30秒ほどで全体を見わたす読み方です。英米の学校では、タイトル・見出し・最初と最後の段落・太字の語を先に見て、頭の中に地図を作ってから読むと教えます。',
     steps: Object.freeze([
-      '題名と、文章の種類（ジャンル名）・長さを確かめる',
+      'タイトルと、文章の種類（ジャンル名）・長さを確かめる',
       '段落がいくつあるかを数え、各段落の最初の文にさっと目を通す',
       '設問がある試験では、設問の文を先に読み、何を探しながら読むかを決める',
       '「この文章は何について、どんな種類の文章か」を一言で予想してから、本文を読み始める',
@@ -54,7 +54,7 @@ export const READING_STRATEGY_TOOLS = Object.freeze([
     genres: Object.freeze(['論説文', '随筆']),
     text: '論説文を、筆者の主張（claim）・それを支える根拠（evidence）・根拠が主張を支える理由（reasoning）の3つに分けて読みます。英米の学校では、根拠が主張に関係しているか、十分かも確かめるよう教えます。',
     steps: Object.freeze([
-      '主張：筆者がいちばん言いたいこと。should・must・I believe や、not A but B の B に出やすい',
+      '主張：筆者がいちばん伝えたいこと。should・must・I believe や、not A but B の B に出やすい',
       '根拠：主張を支える事実・数字・例・調査の結果',
       '理由づけ：その根拠が、なぜ主張を支えるのかのつながり',
       '譲歩と反論：It is true that A, but B ／ Some people say A. However, B. の型では、A は認める内容、B が筆者の主張',

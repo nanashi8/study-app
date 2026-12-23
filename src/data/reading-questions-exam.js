@@ -40,7 +40,7 @@ export const EXAM_READING_QUESTIONS = {
         'The bicycles move too slowly.',
       ],
       answer: 'Drivers may not notice them.',
-      explain: 'Why（なぜ）の設問は、理由の印 ◁ を探します。第6文 〓{They} must use bicycle lights ◁{because} drivers may not notice 〓{them} after dark. の ◁ の後ろが理由です。二重下線の 〓{They} と 〓{them} は、どちらも前の文の Children（子どもたち）を指します。運転手が暗い所で子どもたちに気づかないかもしれないから、です。',
+      explain: 'Why（なぜ）の設問は、理由のマーク ◁ を探します。第6文 〓{They} must use bicycle lights ◁{because} drivers may not notice 〓{them} after dark. の ◁ の後ろが理由です。二重下線の 〓{They} と 〓{them} は、どちらも前の文の Children（子どもたち）を指します。運転手が暗い所で子どもたちに気づかないかもしれないから、です。',
       paraphrase: [[[5,"Children"],[6,"They"],[6,"them"]],[[6,"drivers may not notice them after dark"],["選","Drivers may not notice them"]]],
     },
     {
@@ -64,7 +64,7 @@ export const EXAM_READING_QUESTIONS = {
         'Look at bicycle lights.',
       ],
       answer: 'Replace expensive parts.',
-      explain: 'NOT（できないこと）を聞く設問です。第9文の ▷◁{but} は逆向きの印で、▷◁ の前ができること（small problems を直す）、後ろができないこと（〓{they} cannot replace expensive parts）です。NOT の設問は ▷◁ の後ろを答えにします。〓{They} は前の文の Local shop workers を指します。',
+      explain: 'NOT（できないこと）を聞く設問です。第9文の ▷◁{but} は逆向きのマークで、▷◁ の前ができること（small problems を直す）、後ろができないこと（〓{they} cannot replace expensive parts）です。NOT の設問は ▷◁ の後ろを答えにします。〓{They} は前の文の Local shop workers を指します。',
       paraphrase: [[[8,"Local shop workers"],[9,"They"]],[[9,"cannot replace expensive parts"],["選","Replace expensive parts"]]],
     },
     {
@@ -139,7 +139,7 @@ export const EXAM_READING_QUESTIONS = {
         'The school closed its cooking room.',
       ],
       answer: 'Leftover food fell by almost half.',
-      explain: '設問の after one month と同じ語が、第11文の頭にあります。After 〓{one} month, food waste was almost half of the earlier amount（1か月後、食べ残しは前の量のほぼ半分になった）。続く第12文の ▷◁{but} は逆向きの印で、「食べ終える生徒が増えた。しかし、おなかをすかせたままの人はいなかった」と、よい結果に悪い面がなかったことを足しています。',
+      explain: '設問の after one month と同じ語が、第11文の頭にあります。After 〓{one} month, food waste was almost half of the earlier amount（1か月後、食べ残しは前の量のほぼ半分になった）。続く第12文の ▷◁{but} は逆向きのマークで、「食べ終える生徒が増えた。しかし、おなかをすかせたままの人はいなかった」と、よい結果に悪い面がなかったことを足しています。',
       paraphrase: [[[11,"food waste"],["選","Leftover food"]],[[11,"was almost half of the earlier amount"],["選","fell by almost half"]]],
     },
     {
@@ -151,7 +151,7 @@ export const EXAM_READING_QUESTIONS = {
         'Measuring a problem makes action unnecessary.',
       ],
       answer: 'Clear information and useful choices can reduce waste.',
-      explain: '学んだこと（lesson）は、The project taught 〓{them} that … の文から読みます。第14文は「食べ残しを減らすのに、全員に同じ一つの完全なルールは要らない」。続く第15文の 〓{It} は reducing food waste を指し、「人々にはっきりした情報と、役に立つ選択を与えることから始められる」と言いかえています。◯{and} で並ぶ二つ（clear information・a useful choice）が答えです。',
+      explain: '学んだこと（lesson）は、The project taught 〓{them} that … の文から読みます。第14文は「食べ残しを減らすのに、全員に同じ一つの完全なルールは要らない」。続く第15文の 〓{It} は reducing food waste を指し、「人々にはっきりした情報と、役に立つ選択を与えることから始められる」と言い換えています。◯{and} で並ぶ二つ（clear information・a useful choice）が答えです。',
       paraphrase: [[[14,"reducing food waste"],[15,"It"],["選","reduce waste"]],[[15,"giving people clear information and a useful choice"],["選","Clear information and useful choices"]]],
     },
   ],
@@ -166,7 +166,7 @@ export const EXAM_READING_QUESTIONS = {
         'Their buses arrive after morning classes begin.',
       ],
       answer: 'Their body clock often changes during the teenage years.',
-      explain: '理由は第2・3文にあります。第2文は「体内時計は10代の間に変わることが多い」。第3文の ▷◁{but} は逆向きの印で、前（夜おそくに眠くなる）と後ろ（朝は早く起きなければならない）がぶつかります。第4文の ▷{For this reason,} が、その結果（始業をおそくした学校がある）です。設問は「早く眠りにくい理由」なので、▷◁ の前と第2文が答えです。',
+      explain: '理由は第2・3文にあります。第2文は「体内時計は10代の間に変わることが多い」。第3文の ▷◁{but} は逆向きのマークで、前（夜おそくに眠くなる）と後ろ（朝は早く起きなければならない）がぶつかります。第4文の ▷{For this reason,} が、その結果（始業をおそくした学校がある）です。設問は「早く眠りにくい理由」なので、▷◁ の前と第2文が答えです。',
       paraphrase: [[[2,"the body clock often changes during the teenage years"],["選","Their body clock often changes during the teenage years"]],[[3,"The brain begins to feel sleepy later at night"],["設","find it difficult to sleep early"]]],
     },
     {
@@ -178,7 +178,7 @@ export const EXAM_READING_QUESTIONS = {
         'Afternoon activities ended earlier than before.',
       ],
       answer: 'Attendance and mood improved, but test scores did not rise right away.',
-      explain: '設問の in one experiment と同じ語が第7文の頭にあります。▷◁{although} は逆向きの印で、▷◁ の前がよくなったこと（attendance ◯{and} mood improved：出席と気分がよくなった）、後ろがそうならなかったこと（test scores did not rise immediately：点数はすぐには上がらなかった）。結果を聞く設問は、▷◁ の前と後ろの両方を言う選択肢を選びます。',
+      explain: '設問の in one experiment と同じ語が第7文の頭にあります。▷◁{although} は逆向きのマークで、▷◁ の前がよくなったこと（attendance ◯{and} mood improved：出席と気分がよくなった）、後ろがそうならなかったこと（test scores did not rise immediately：点数はすぐには上がらなかった）。結果を聞く設問は、▷◁ の前と後ろの両方を言う選択肢を選びます。',
       paraphrase: [[[7,"attendance and mood improved"],["選","Attendance and mood improved"]],[[7,"test scores did not rise immediately"],["選","test scores did not rise right away"]]],
     },
     {
@@ -229,7 +229,7 @@ export const EXAM_READING_QUESTIONS = {
         'They make every beginner identify birds correctly.',
       ],
       answer: 'They receive more reports than distant locations.',
-      explain: '第8文の ▷◁{However,} で、報告が多くても確かとは限らない、と向きが変わります。第10文の ◯{also} の後ろ（人は行きやすい場所を、遠い所や危ない所より多くおとずれる）が設問の話題です。第11文の 〓{This} はそのことを指し、理由の印 ◁{because} の後ろで「多くの報告を受ける生息地と、少ししか受けない所ができる」と、かたよりの理由を言っています。',
+      explain: '第8文の ▷◁{However,} で、報告が多くても確かとは限らない、と向きが変わります。第10文の ◯{also} の後ろ（人は行きやすい場所を、遠い所や危ない所より多くおとずれる）が設問の話題です。第11文の 〓{This} はそのことを指し、理由のマーク ◁{because} の後ろで「多くの報告を受ける生息地と、少ししか受けない所ができる」と、かたよりの理由を言っています。',
       paraphrase: [[[10,"visit places that are easy to reach more often than distant or unsafe locations"],[11,"This"]],[[11,"some habitats receive many reports and others receive few"],["選","They receive more reports than distant locations"]]],
     },
     {
@@ -328,7 +328,7 @@ export const EXAM_READING_QUESTIONS = {
         'Uncertainty means that research has no value.',
       ],
       answer: 'Strong conclusions require strong and repeated support.',
-      explain: '最後の第24文はセミコロン（;）で二つの文を結んでいます。前（すべてを疑う人ではない）を打ち消し、後ろ（〓{they} are people who match 〓{their} confidence to the quality of the evidence：証拠の質に、自分の自信を合わせる人）が筆者の言いたいこと。〓{they} は Responsible readers を指します。手がかりは第17文（1回の実験は可能性を示すだけ。くり返した研究が効果を確かめる）と第22文です。',
+      explain: '最後の第24文はセミコロン（;）で二つの文を結んでいます。前（すべてを疑う人ではない）を打ち消し、後ろ（〓{they} are people who match 〓{their} confidence to the quality of the evidence：証拠の質に、自分の自信を合わせる人）が筆者の伝えたいこと。〓{they} は Responsible readers を指します。手がかりは第17文（1回の実験は可能性を示すだけ。繰り返した研究が効果を確かめる）と第22文です。',
       paraphrase: [[[24,"match their confidence to the quality of the evidence"],["設","matching confidence to evidence"]],[[17,"repeated studies help show whether an effect appears under different conditions"],["選","repeated support"]],[[22,"how strong a conclusion can reasonably be"],["選","Strong conclusions"]]],
     },
   ],
@@ -355,7 +355,7 @@ export const EXAM_READING_QUESTIONS = {
         'Both are used only by small shops with narrow margins.',
       ],
       answer: 'Both may seem inefficient until a system failure makes them valuable.',
-      explain: 'たとえ（比べること）の役目を聞く設問です。第25文は just as（ちょうど〜のように）で、現金と予備の電源を並べています（ふだんの日にはむだに見える）。続く第26文の ▷◁{However,} の後ろが言いたいことで、〓{this} apparent duplication（この、二重に見えること）が、ネットワークの故障のときに大切な回復の力になる。▷◁ の前（むだに見える）と後ろ（故障のとき役立つ）を両方を言う選択肢を選びます。',
+      explain: 'たとえ（比べること）の役目を聞く設問です。第25文は just as（ちょうど〜のように）で、現金と予備の電源を並べています（ふだんの日にはむだに見える）。続く第26文の ▷◁{However,} の後ろが伝えたいことで、〓{this} apparent duplication（この、二重に見えること）が、ネットワークの故障のときに大切な回復の力になる。▷◁ の前（むだに見える）と後ろ（故障のとき役立つ）を両方を言う選択肢を選びます。',
       paraphrase: [[[25,"appear inefficient"],[25,"appear wasteful on an ordinary day"],["選","Both may seem inefficient"]],[[26,"provides valuable resilience during a network failure"],["選","until a system failure makes them valuable"]]],
     },
     {
@@ -367,7 +367,7 @@ export const EXAM_READING_QUESTIONS = {
         'Financial training has no value for households.',
       ],
       answer: 'The most useful payment tool can depend on a person’s circumstances.',
-      explain: '封筒の例は第17文です（封筒に入れた決まった金額は見えたままだが、デジタルの残高はいくつものアプリに分かれる）。例が何を示すかは、次の第18文で 〓{This} が受けています。▷◁{but} の前（現金がいつもすぐれているわけではない）をいったん認め、後ろ（のぞましい道具は、技術の知識だけでなく、その人の事情による）が筆者の言いたいことです。',
+      explain: '封筒の例は第17文です（封筒に入れた決まった金額は見えたままだが、デジタルの残高はいくつものアプリに分かれる）。例が何を示すかは、次の第18文で 〓{This} が受けています。▷◁{but} の前（現金がいつもすぐれているわけではない）をいったん認め、後ろ（のぞましい道具は、技術の知識だけでなく、その人の事情による）が筆者の伝えたいことです。',
       paraphrase: [[[17,"A fixed amount in an envelope stays visible"],[18,"This"],["設","the envelope example"]],[[18,"a preferred tool can depend on a person’s circumstances"],["選","The most useful payment tool can depend on a person’s circumstances"]]],
     },
     {
@@ -406,7 +406,7 @@ export const EXAM_READING_QUESTIONS = {
         'Outsiders should have no role in institutional accountability.',
       ],
       answer: 'Judgment can also be biased, inconsistent, and difficult to challenge.',
-      explain: '第15文が批判者の考え（数にすること自体が問題で、専門家の判断を信じればよい）。第16文の 〓{That} position（その立場）を、筆者は「見落としている」と退けます。理由は第17文で、▷◁{but} の前（判断は、よく知ったうえで思いやりのあるものでいられる）をいったん認め、後ろが言いたいこと（〓{it} can ◯{also} become inconsistent, biased, ◯{and} difficult for outsiders to challenge）。〓{it} は Judgment を指します。',
+      explain: '第15文が批判者の考え（数にすること自体が問題で、専門家の判断を信じればよい）。第16文の 〓{That} position（その立場）を、筆者は「見落としている」と退けます。理由は第17文で、▷◁{but} の前（判断は、よく知ったうえで思いやりのあるものでいられる）をいったん認め、後ろが伝えたいこと（〓{it} can ◯{also} become inconsistent, biased, ◯{and} difficult for outsiders to challenge）。〓{it} は Judgment を指します。',
       paraphrase: [[[17,"become inconsistent, biased, and difficult for outsiders to challenge"],["選","Judgment can also be biased, inconsistent, and difficult to challenge"]],[[15,"experienced professionals should simply be trusted to exercise judgment"],["設","simply replacing metrics with professional judgment"]]],
     },
     {
@@ -418,7 +418,7 @@ export const EXAM_READING_QUESTIONS = {
         'Stable definitions always reveal groups missing from the data.',
       ],
       answer: 'People change their behavior when rewards or penalties depend on a measure.',
-      explain: 'Why の設問は、理由の印 ◁ を探します。第31文 Evaluation systems must be adaptive ◁{because} the behavior 〓{they} observe changes in response to observation. の ◁ の後ろが理由です（見られているふるまいは、見られることに応じて変わる）。〓{they} は Evaluation systems を指します。具体的には第29文（昇進・資金・罰がその指標によるようになると、指標は当てにならなくなる）です。',
+      explain: 'Why の設問は、理由のマーク ◁ を探します。第31文 Evaluation systems must be adaptive ◁{because} the behavior 〓{they} observe changes in response to observation. の ◁ の後ろが理由です（見られているふるまいは、見られることに応じて変わる）。〓{they} は Evaluation systems を指します。具体的には第29文（昇進・資金・罰がその指標によるようになると、指標は当てにならなくなる）です。',
       paraphrase: [[[31,"the behavior they observe changes in response to observation"],["選","People change their behavior"]],[[29,"after promotion, funding, or punishment depends on it"],["選","when rewards or penalties depend on a measure"]]],
     },
     {

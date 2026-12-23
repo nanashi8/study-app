@@ -36,7 +36,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'Because the foreign fish had completely disappeared.',
       ],
       answer: 'Because a damaged habitat needs several seasons to become stable.',
-      explain: '第19文の ▷{therefore} は結果の印で、▷ の後ろが決めたこと（最初の部員が卒業したあとも調査を続ける）です。理由は ▷ の前の文にあります。第17文の ▷◁{but} の後ろ（虫の数は少ないまま）と、第18文の先生の説明 a damaged habitat needs several seasons to become stable（傷んだ生息地は、落ち着くまでにいくつもの季節がかかる）。Why の答えは、▷ のすぐ前の第18文です。',
+      explain: '第19文の ▷{therefore} は結果のマークで、▷ の後ろが決めたこと（最初の部員が卒業したあとも調査を続ける）です。理由は ▷ の前の文にあります。第17文の ▷◁{but} の後ろ（虫の数は少ないまま）と、第18文の先生の説明 a damaged habitat needs several seasons to become stable（傷んだ生息地は、落ち着くまでにいくつもの季節がかかる）。Why の答えは、▷ のすぐ前の第18文です。',
       paraphrase: [[[18,"a damaged habitat needs several seasons to become stable"],["選","a damaged habitat needs several seasons to become stable"]],[[19,"decided to continue the survey"],["設","decide to continue the survey"]]],
     },
     {
@@ -62,7 +62,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'The price of the trucks.',
       ],
       answer: 'The soil, the water and the harvest.',
-      explain: '第8文の ▷{therefore} は結果の印です。▷ の前の第7文（生産者が農場の名前をカードに書く）が理由、▷ の文が結果（客はたずねることができる）。たずねられる中身は、◯{and} で並ぶ三つ the soil, the water ◯ the harvest（土・水・収穫）です。続く第9文の 〓{This} direct contact（この直接のやりとり）が、このことの言いかえです。',
+      explain: '第8文の ▷{therefore} は結果のマークです。▷ の前の第7文（生産者が農場の名前をカードに書く）が理由、▷ の文が結果（客はたずねることができる）。たずねられる中身は、◯{and} で並ぶ三つ the soil, the water ◯ the harvest（土・水・収穫）です。続く第9文の 〓{This} direct contact（この直接のやりとり）が、このことの言い換えです。',
       paraphrase: [[[8,"ask about the soil, the water and the harvest"],["選","The soil, the water and the harvest"]],[[8,"Customers can therefore ask"],[9,"This direct contact"]]],
     },
     {
@@ -74,7 +74,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'Because the club uses the numbers in a cooking workshop.',
       ],
       answer: 'Because local rules regulate the handling of fresh food.',
-      explain: 'Why の設問ですが、理由の印がないので、前の文をさかのぼります。第15文（ボランティアが温度と湿り気を確かめる）のすぐ前、第14文に Local rules regulate the handling of fresh food, ◯{and} the market follows 〓{them} closely（地元の決まりが生の食品のあつかいを定め、市場はそれにきちんと従う）とあります。〓{them} は Local rules を指します。決まりに従うための点検です。',
+      explain: 'Why の設問ですが、理由のマークがないので、前の文をさかのぼります。第15文（ボランティアが温度と湿り気を確かめる）のすぐ前、第14文に Local rules regulate the handling of fresh food, ◯{and} the market follows 〓{them} closely（地元の決まりが生の食品のあつかいを定め、市場はそれにきちんと従う）とあります。〓{them} は Local rules を指します。決まりに従うための点検です。',
       paraphrase: [[[14,"Local rules"],[14,"them"]],[[14,"Local rules regulate the handling of fresh food"],["選","local rules regulate the handling of fresh food"]]],
     },
     {
@@ -124,7 +124,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'Because the budget did not cover a second device.',
       ],
       answer: 'Because students had hidden pains out of anxiety.',
-      explain: '第21文の ▷{therefore} は結果の印で、▷ の後ろが「痛みの報告と、メンバー選びを切りはなした」です。理由は ▷ の前の2文。第19文（多くの生徒が小さな痛みを先生にかくしていた）、第20文の 〓{They} はその生徒たちを指し、felt anxiety about losing a place in the team（チームでの場所を失う不安を感じていた）。Why の答えは ▷ の前です。',
+      explain: '第21文の ▷{therefore} は結果のマークで、▷ の後ろが「痛みの報告と、メンバー選びを切りはなした」です。理由は ▷ の前の2文。第19文（多くの生徒が小さな痛みを先生にかくしていた）、第20文の 〓{They} はその生徒たちを指し、felt anxiety about losing a place in the team（チームでの場所を失う不安を感じていた）。Why の答えは ▷ の前です。',
       paraphrase: [[[19,"Many students had hidden small pains from the teacher"],["選","students had hidden pains"]],[[20,"felt anxiety about losing a place in the team"],["選","out of anxiety"]]],
     },
     {
@@ -236,7 +236,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'The members had to read more books.',
       ],
       answer: 'The voices were too fast and the topics felt far away.',
-      explain: 'アンケートの結果は第7・8文です。第6文の ◯{and} で「意見は率直で、ときにつらいものだった」と言ったあと、中身が二つ続きます。第7文 the voices were too fast（声が速すぎる）、第8文 The topics felt far from daily life（話題が毎日の生活から遠い）。つなぎの語はありませんが、同じ形の文が並んでいるので、二つとも結果として数えます。',
+      explain: 'アンケートの結果は第7・8文です。第6文の ◯{and} で「意見は率直で、ときにつらいものだった」と言ったあと、中身が二つ続きます。第7文 the voices were too fast（声が速すぎる）、第8文 The topics felt far from daily life（話題が毎日の生活から遠い）。接続語はありませんが、同じ形の文が並んでいるので、二つとも結果として数えます。',
       paraphrase: [[[7,"the voices were too fast"],["選","The voices were too fast"]],[[8,"The topics felt far from daily life"],["選","the topics felt far away"]]],
     },
     {
@@ -286,7 +286,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'Because the shelter in their area was already full.',
       ],
       answer: 'Because the wording and the translation hid the urgency.',
-      explain: '第4文の ▷◁{but} は逆向きの印で、前（外国から来た住民は警報を読んだ）と後ろ（動かなかった）が合いません。理由は第5文からの説明にあります。第6文（古い役所の言葉とむずかしい文法の形）、第7文（機械の翻訳が、急ぎの一文をていねいな「お誘い」に変えた）、第8文（二つ目の文は三つの言語であいまいになった）。届かなかったのではなく、急ぎだと伝わらなかったのです。',
+      explain: '第4文の ▷◁{but} は逆向きのマークで、前（外国から来た住民は警報を読んだ）と後ろ（動かなかった）が合いません。理由は第5文からの説明にあります。第6文（古い役所の言葉とむずかしい文法の形）、第7文（機械の翻訳が、急ぎの一文をていねいな「お誘い」に変えた）、第8文（二つ目の文は三つの言語であいまいになった）。届かなかったのではなく、急ぎだと伝わらなかったのです。',
       paraphrase: [[[6,"old official words and a difficult grammar form"],["選","the wording"]],[[7,"Machine translation turned one urgent sentence into a polite invitation"],["選","the translation hid the urgency"]],[[4,"did not move"],["設","stay at home"]]],
     },
     {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-22T23:58:49.375Z",
+  "auditedAt": "2026-12-23T01:13:33.965Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 44314,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "2203972467730f7e21ed7b8a2788eb580fe66c06703b59d1527852c04f111bcc"
+    "overallContentSha256": "b641d253604dcafb1d656a8b6dc930514f0188c62596103b692d8f00e911ceaa"
   },
   "completionCriteria": [
     "全32教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -132,7 +132,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "a9573626bec8baf1b55ba637d87fc76f4996c62eebb67c8fce0ede1a8044ce43",
+    "sha256": "6ffb4435c3a00978ce06efe329948248aa7f2d38e2a824ffca926ec7ee1e60b6",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -299,6 +299,7 @@
       "tests/english-font.test.mjs",
       "tests/english-home-order.test.mjs",
       "tests/english-question-formats.test.mjs",
+      "tests/english-reading-wording.test.mjs",
       "tests/etymology-companions.test.mjs",
       "tests/etymology-compression.test.mjs",
       "tests/etymology-heading-once.test.mjs",
@@ -867,7 +868,7 @@
       "quizItemCount": 150,
       "learningIdOrderSha256": "a23b635e58417276ffc536d0098b73135e34dd5bef19042e5496eedc8a75d58a",
       "quizIdOrderSha256": "c9f34a4224b78c40809acf8548dd9bfa3e6f05970f0d01f19bc5dea3d10633be",
-      "contentSha256": "40a15387a54d73c95dabe1c2df02f65d225c4a69e80fd880e6cc24fc6ff3af2c",
+      "contentSha256": "efee4ea3ceee21e2204cdde2a9307ecbe1289a49945ee05754ee27aa9984a0d4",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1747,7 +1748,7 @@
       "環境・科学・医療・政策",
       "社会総合・経済・心理・科学技術"
     ],
-    "contentSha256": "be252785f4a72bc5eee5e4e3a57688af50c06386fb3d3b7a92816466b66518a4"
+    "contentSha256": "b7f7227fb5386f681343b75c664cf02f58c4c431210a1ad5c9cb6d78c9eead36"
   },
   "grammarDetail": {
     "sourceQuestionCount": 3450,

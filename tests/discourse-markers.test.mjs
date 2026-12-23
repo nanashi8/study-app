@@ -178,5 +178,5 @@ test('app-dock-toggles: 画面下部の「段」の欄で、④のときだけ �
   const steps = read('src/components/ReadingSteps.jsx')
   // 現代文の4段（requests/2026-12-18-gendai-reading-structure.json）は discourseTools={false} で英語の目印を出さない。
   assert.match(steps, /step === 'svoc' && discourseTools\s*\? <><DiscourseMarkTools/)
-  for (const label of ["label: '記号'", "label: '二重下線'", "label: '（ ）'", "label: '波線'", '全て']) assert.ok(steps.includes(label), label)
+  for (const label of ["label: 'マーク'", "label: '二重下線'", "label: '（ ）'", "label: '波線'", '全て']) assert.ok(steps.includes(label), label)
 })

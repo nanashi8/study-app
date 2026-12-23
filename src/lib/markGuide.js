@@ -60,7 +60,7 @@ function shapeCandidate(kind, mark, row, tree, story = false) {
       const main = fragment([...words.slice(0, clause.first), ...words.slice(clause.last + 1)])
       if (!quotable(inside) || !quotable(main)) return { score: 1, note: '' }
       if (story) return { score: 4, note: `「${inside}」は M副詞節（譲歩）。主節「${main}」と食い違う出来事・気持ちを並べている。` }
-      return { score: 4 + (row.marks.key ? 1 : 0), note: `「${inside}」は認める内容（M副詞節（譲歩））。主節「${main}」が言いたいこと。` }
+      return { score: 4 + (row.marks.key ? 1 : 0), note: `「${inside}」は認める内容（M副詞節（譲歩））。主節「${main}」が伝えたいこと。` }
     }
     // however などの副詞が文の途中に挟まるときは、文全体が向きの変わった先（後ろだけを切り出すと主語が抜ける）
     if (CONTRAST_ADVERB.has(phrase) && !startsSentence) {

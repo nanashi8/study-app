@@ -36,7 +36,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'They plant new trees near the station.',
       ],
       answer: 'They study in the library and drink a lot of water.',
-      explain: '設問の on hot days を本文で探すと、第8文に On hot days, we study in the library ◯{and} drink a lot of water. とあります。◯ は付け足しの印で、and の前後の二つ（study in the library・drink a lot of water）が両方とも答えです。本文の we（私たち）は、選択肢では They（彼ら）になっています。',
+      explain: '設問の on hot days を本文で探すと、第8文に On hot days, we study in the library ◯{and} drink a lot of water. とあります。◯ は付け足しのマークで、and の前後の二つ（study in the library・drink a lot of water）が両方とも答えです。本文の we（私たち）は、選択肢では They（彼ら）になっています。',
       paraphrase: [[["設","on hot days"],[8,"On hot days, we study in the library and drink a lot of water"],["選","They study in the library and drink a lot of water"]]],
     },
   ],
@@ -63,7 +63,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'Because the school used less power.',
       ],
       answer: 'Because clouds and rain continued for two weeks.',
-      explain: '第6文に In June, clouds ◯{and} rain lowered the number for two weeks（6月は雲と雨が2週間、数字を下げた）とあります。続く第7文の ▷◁{but} は逆向きの印で、▷◁ の前は生徒の思いこみ（パネルがこわれた）、後ろが本当の理由（the weather was the real reason）です。▷◁ の後ろで、第6文の clouds and rain が the weather と言いかえられています。',
+      explain: '第6文に In June, clouds ◯{and} rain lowered the number for two weeks（6月は雲と雨が2週間、数字を下げた）とあります。続く第7文の ▷◁{but} は逆向きのマークで、▷◁ の前は生徒の思いこみ（パネルがこわれた）、後ろが本当の理由（the weather was the real reason）です。▷◁ の後ろで、第6文の clouds and rain が the weather と言い換えられています。',
       paraphrase: [[[6,"clouds and rain"],[7,"the weather"]],[[6,"clouds and rain lowered the number for two weeks"],["選","clouds and rain continued for two weeks"]]],
     },
     {
@@ -75,7 +75,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'Because the science teacher asked them.',
       ],
       answer: 'Because the lights there were still on.',
-      explain: 'Why（なぜ）の設問は、理由の印 ◁ を探します。第11文 Families came to the gym ◁{because} the lights there were still on. の ◁ の後ろが理由です（そこの明かりがまだついていたので）。there（そこ）は the gym（体育館）を指します。第9文の、体育館の電池が電気をためられる、という説明とつながります。',
+      explain: 'Why（なぜ）の設問は、理由のマーク ◁ を探します。第11文 Families came to the gym ◁{because} the lights there were still on. の ◁ の後ろが理由です（そこの明かりがまだついていたので）。there（そこ）は the gym（体育館）を指します。第9文の、体育館の電池が電気をためられる、という説明とつながります。',
       paraphrase: [[["設","Why did families come to the gym"],[11,"Families came to the gym because"]],[[11,"the lights there were still on"],["選","the lights there were still on"]]],
     },
     {
@@ -138,7 +138,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'The group without AI could not finish the task.',
       ],
       answer: 'The AI group finished faster but wrote general sentences.',
-      explain: '実験の結果は第13文です。▷◁{but} は逆向きの印で、▷◁ の前がよい点（The AI group finished faster：AI の組は速く終えた）、後ろが悪い点（〓{their} sentences were often too general：文がおおざっぱすぎた）。結果を聞く設問は、▷◁ の前と後ろの両方を言っている選択肢を選びます。片方だけの選択肢は足りません。',
+      explain: '実験の結果は第13文です。▷◁{but} は逆向きのマークで、▷◁ の前がよい点（The AI group finished faster：AI の組は速く終えた）、後ろが悪い点（〓{their} sentences were often too general：文がおおざっぱすぎた）。結果を聞く設問は、▷◁ の前と後ろの両方を言っている選択肢を選びます。片方だけの選択肢は足りません。',
       paraphrase: [[[13,"The AI group finished faster"],["選","The AI group finished faster"]],[[13,"their sentences were often too general"],["選","wrote general sentences"]]],
     },
     {
@@ -150,7 +150,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'Ask a teacher before starting any homework.',
       ],
       answer: 'List the source of every piece of information.',
-      explain: '第16文の ▷{therefore} は結果の印で、実験の結果（第13・14文）を受けて、ルールに 〓{one} important step（一つの大切な手順）が入った、と言っています。その中身は次の第17文です。Each report must list the source of every piece of information（どの報告も、すべての情報の出どころを書かなければならない）。▷ の後ろの文と、その次の文を続けて読みます。',
+      explain: '第16文の ▷{therefore} は結果のマークで、実験の結果（第13・14文）を受けて、ルールに 〓{one} important step（一つの大切な手順）が入った、と言っています。その中身は次の第17文です。Each report must list the source of every piece of information（どの報告も、すべての情報の出どころを書かなければならない）。▷ の後ろの文と、その次の文を続けて読みます。',
       paraphrase: [[[16,"one important step"],[17,"list the source of every piece of information"],["選","List the source of every piece of information"]]],
     },
     {
@@ -177,7 +177,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'The buses had become cheaper for residents.',
       ],
       answer: 'Many young families had left the town.',
-      explain: 'Why の設問は、理由の印 ◁ を探します。第4文 Shops ◯{and} restaurants welcomed the change ◁{because} many young families had left the town. の ◁ の後ろが理由です（多くの若い家族が町を出ていったので）。設問の the visitors は、本文では the change（その変化＝客が増えたこと）と言われています。',
+      explain: 'Why の設問は、理由のマーク ◁ を探します。第4文 Shops ◯{and} restaurants welcomed the change ◁{because} many young families had left the town. の ◁ の後ろが理由です（多くの若い家族が町を出ていったので）。設問の the visitors は、本文では the change（その変化＝客が増えたこと）と言われています。',
       paraphrase: [[[3,"The number of visitors on spring weekends doubled"],[4,"the change"],["設","the visitors"]],[[4,"many young families had left the town"],["選","Many young families had left the town"]]],
     },
     {
@@ -201,7 +201,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'They believed the streets were already quiet enough.',
       ],
       answer: 'They feared that fewer buses would mean fewer customers.',
-      explain: 'Why の設問は、理由の印 ◁ を探します。第18文 Some shop owners disagreed ◁{because} 〓{they} feared that fewer buses would mean fewer customers. の ◁ の後ろが理由です。〓{they} は Some shop owners を指します。反対の相手は、第15文の a small fee for large tour buses（大型の観光バスへの少しの料金）です。',
+      explain: 'Why の設問は、理由のマーク ◁ を探します。第18文 Some shop owners disagreed ◁{because} 〓{they} feared that fewer buses would mean fewer customers. の ◁ の後ろが理由です。〓{they} は Some shop owners を指します。反対の相手は、第15文の a small fee for large tour buses（大型の観光バスへの少しの料金）です。',
       paraphrase: [[[15,"a small fee for large tour buses"],["設","the fee"]],[[18,"they feared that fewer buses would mean fewer customers"],["選","They feared that fewer buses would mean fewer customers"]]],
     },
     {
@@ -228,7 +228,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'New railway lines and cheaper private cars.',
       ],
       answer: 'Falling passenger numbers and drivers close to retirement.',
-      explain: '第1段落には印が三つあります。第2文の ▷◁{Yet}（しかし）の後ろが一つ目の問題（乗客がずっと減っている）。第3文の ▷◁{but} の後ろがその結果（今はバス1台もうめられない）。第4文の ◯{further}（さらに）が二つ目の問題（運転手の多くが定年に近い）を足します。◯ は「もう一つある」の印なので、▷◁ の後ろと ◯ の後ろの二つを合わせて答えます。',
+      explain: '第1段落にはマークが三つあります。第2文の ▷◁{Yet}（しかし）の後ろが一つ目の問題（乗客がずっと減っている）。第3文の ▷◁{but} の後ろがその結果（今はバス1台もうめられない）。第4文の ◯{further}（さらに）が二つ目の問題（運転手の多くが定年に近い）を足します。◯ は「もう一つある」の印なので、▷◁ の後ろと ◯ の後ろの二つを合わせて答えます。',
       paraphrase: [[[2,"the number of passengers has decreased steadily"],["選","Falling passenger numbers"]],[[4,"many drivers are close to retirement age"],["選","drivers close to retirement"]]],
     },
     {
@@ -303,7 +303,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'Storms on the Earth push fragments into higher orbits.',
       ],
       answer: 'One collision creates fragments, which strike other objects and create more.',
-      explain: 'くさりのように続く出来事は、二重下線の語と ▷ でたどれます。第10文 a single collision can create thousands of new fragments（1回の衝突が何千もの新しい破片を作る）。第11文の 〓{Those} fragments はその破片を指し、▷{then}（それから）ほかの物にぶつかって、さらに破片を作る。第12文の 〓{this} process が、このくり返し全体を指します。',
+      explain: 'くさりのように続く出来事は、二重下線の語と ▷ でたどれます。第10文 a single collision can create thousands of new fragments（1回の衝突が何千もの新しい破片を作る）。第11文の 〓{Those} fragments はその破片を指し、▷{then}（それから）ほかの物にぶつかって、さらに破片を作る。第12文の 〓{this} process が、この繰り返し全体を指します。',
       paraphrase: [[[10,"a single collision can create thousands of new fragments"],["選","One collision creates fragments"]],[[10,"thousands of new fragments"],[11,"Those fragments"]],[[11,"strike other objects and produce still more debris"],["選","strike other objects and create more"]]],
     },
     {
@@ -354,7 +354,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'As proof that earlier forecasts were correct.',
       ],
       answer: 'At the level of tasks rather than whole occupations.',
-      explain: '第10文に、職業全体ではなく作業の単位で変化をとらえるとあり、本文全体の枠組みになっています。',
+      explain: '第10文に、職業全体ではなく作業の単位で変化を捉えるとあり、本文全体の枠組みになっています。',
       paraphrase: [[[10,"describe change at the level of tasks rather than whole occupations"],["選","At the level of tasks rather than whole occupations"]],[[11,"Most jobs consist of many tasks, and only some of them can be automated well"],[10,"tasks rather than whole occupations"]]],
     },
     {
@@ -429,7 +429,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'Compressed files can never be examined by any tool.',
       ],
       answer: 'One success is enough for an attacker, but a verifier needs consistent reliability.',
-      explain: 'Why の設問は、理由の印 ◁ を探します。第24文 The contest is asymmetric, ◁{since} 〓{one} success is enough for an attacker while a verifier needs consistent reliability. の ◁ の後ろが理由です（攻める側は1回の成功で足りるが、確かめる側はいつも当たらなければならない）。続く第25文の ▷{therefore} と ▷◁{but} が結論で、「見つける技術には投資を続ける値打ちがあるが、それだけで公共の信頼を背負うことはできない」。',
+      explain: 'Why の設問は、理由のマーク ◁ を探します。第24文 The contest is asymmetric, ◁{since} 〓{one} success is enough for an attacker while a verifier needs consistent reliability. の ◁ の後ろが理由です（攻める側は1回の成功で足りるが、確かめる側はいつも当たらなければならない）。続く第25文の ▷{therefore} と ▷◁{but} が結論で、「見つける技術には投資を続ける値打ちがあるが、それだけで公共の信頼を背負うことはできない」。',
       paraphrase: [[[24,"one success is enough for an attacker while a verifier needs consistent reliability"],["選","One success is enough for an attacker, but a verifier needs consistent reliability"]]],
     },
     {

@@ -16,11 +16,11 @@ export function topicSentenceClue(marks, keyIndex) {
   const key = marks[position]
   const after = marks.slice(position + 1)
   const has = (row, kind) => row?.kinds.includes(kind)
-  if (marks.length === 1) return '1文だけの段落です。前の段落の例や説明を受けて、ここで言いたいことをまとめています。'
-  if (has(key, 'contrast')) return 'but・however（▷◁）で向きが変わった先を述べる主節の文です。逆接・譲歩のあとの主節には、筆者の言いたいことが来やすい所です。'
-  if (has(key, 'forward') || has(key, 'summary')) return 'so・therefore（▷）や言いかえ（⬜︎）の目印で、前の内容をまとめた結論を述べています。'
+  if (marks.length === 1) return '1文だけの段落です。前の段落の例や説明を受けて、ここで伝えたいことをまとめています。'
+  if (has(key, 'contrast')) return 'but・however（▷◁）で向きが変わった先を述べる主節の文です。逆接・譲歩のあとの主節には、筆者の伝えたいことが来やすい所です。'
+  if (has(key, 'forward') || has(key, 'summary')) return 'so・therefore（▷）や言い換え（⬜︎）のマークで、前の内容をまとめた結論を述べています。'
   if (after.some((row) => has(row, 'example'))) return 'あとに for example（括弧）などの具体例が続き、この文を支えています。具体例の前の、いちばん大きな言い方の文です。'
-  if (position === 0) return '段落の最初の文で、話題と言いたいことを先に述べ、あとの文が理由・例・説明で支えています。'
+  if (position === 0) return '段落の最初の文で、話題と伝えたいことを先に述べ、あとの文が理由・例・説明で支えています。'
   if (position === marks.length - 1) return '段落の最後の文で、それまでの文の内容をまとめています。'
   return '段落の途中の文ですが、前後の文はこの文の背景や具体的な説明になっていて、この文がいちばん大きな言い方です。'
 }

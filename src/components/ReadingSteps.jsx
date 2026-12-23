@@ -105,7 +105,7 @@ export function ReadingStepTool({ pressed, className, children, ...rest }) {
 // 残すので、切り替えても本文の文字は動かない（CSS は src/index.css の .dm-hide-*）。学習の記録ではないので保存せず、
 // アプリを開いている間は長文を変えても同じにする。
 export const DISCOURSE_MARK_TOGGLES = Object.freeze([
-  Object.freeze({ id: 'mark', label: '記号', hideClass: 'dm-hide-mark' }),
+  Object.freeze({ id: 'mark', label: 'マーク', hideClass: 'dm-hide-mark' }),
   Object.freeze({ id: 'ref', label: '二重下線', hideClass: 'dm-hide-ref' }),
   Object.freeze({ id: 'paren', label: '（ ）', hideClass: 'dm-hide-paren' }),
   // 強調表現・筆者の主張の波線（2026-12-13「英語の強調表現にも、国語のように波線を付しなさい。」requests/2026-12-13-english-emphasis-wavy.json）

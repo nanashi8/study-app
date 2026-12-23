@@ -77,14 +77,14 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
   return (
     <Card className={cx('p-4', className)} data-prep-mark-guide={contextId ?? ''}>
       <div className="text-xs font-extrabold text-ink/45">{'④文型で使う'}</div>
-      <h2 className="mt-0.5 font-display text-lg font-extrabold text-ink">{'記号の見方と読み方'}</h2>
+      <h2 className="mt-0.5 font-display text-lg font-extrabold text-ink">{'マークの見方と読み方'}</h2>
       <p className="mt-1 text-xs font-bold leading-relaxed text-ink/55">
-        {'④文型では、接続語に記号、指示語に二重下線、筆者の主張に波線、段落のトピックセンテンス（中心文）に赤を付けます。'}
-        {'記号を手がかりに、どこを速く読み、どこで止まるかを決めます。'}
+        {'④文型では、接続語にマーク、指示語に二重下線、筆者の主張に波線、段落のトピックセンテンス（中心文）に赤を付けます。'}
+        {'マークを手がかりに、どこを速く読み、どこで止まるかを決めます。'}
       </p>
 
       <section className="mt-4" data-mark-guide-steps>
-        <h3 className="text-sm font-extrabold text-ink">{'記号とルールで読む手順'}</h3>
+        <h3 className="text-sm font-extrabold text-ink">{'マークとルールで読む手順'}</h3>
         <ol className="mt-2 space-y-2">
           {MARK_READING_STEPS.map((step, index) => (
             <li key={step.title} className="rounded-xl bg-brand-50 px-3 py-2.5" data-mark-guide-step={index + 1}>
@@ -117,7 +117,7 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
 
         {guide.whole ? (
           <p className="mt-2 rounded-lg bg-slate-50 px-2.5 py-2 text-xs font-bold leading-relaxed text-ink/65" data-mark-guide-whole>
-            {`この長文は${guide.whole}ため、トピックセンテンスの印（薄い赤の帯）は付きません。`}
+            {`この長文は${guide.whole}ため、トピックセンテンスのマーク（薄い赤の帯）は付きません。`}
             <MarkText>{guide.wholeAdvice}</MarkText>
           </p>
         ) : (
@@ -128,9 +128,9 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
       </section>
 
       <section className="mt-4" data-mark-guide-kinds>
-        <h3 className="text-sm font-extrabold text-ink">{'記号ごとの判断のしかた'}</h3>
+        <h3 className="text-sm font-extrabold text-ink">{'マークごとの判断のしかた'}</h3>
         <p className="mt-1 text-xs font-bold leading-relaxed text-ink/50">
-          {'押すと、記号の意味・判断のしかた・④での見え方が開きます。この長文の実際の文は④文型で確かめます。'}
+          {'押すと、マークの意味・判断のしかた・④での見え方が開きます。この長文の実際の文は④文型で確かめます。'}
         </p>
         <div className="mt-2 space-y-2">
           {guide.kinds.map((kind) => <KindCard key={kind.id} kind={kind} />)}
@@ -144,7 +144,7 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
           className="mt-4 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand-100 px-3 py-2 text-sm font-extrabold text-brand-700"
           data-mark-guide-open-svoc
         >
-          {'④文型で記号を見る'} <ArrowRight size={16} />
+          {'④文型でマークを見る'} <ArrowRight size={16} />
         </button>
       )}
     </Card>

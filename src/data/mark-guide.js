@@ -18,9 +18,9 @@ export const MARK_GUIDE_KINDS = Object.freeze([
     symbol: '赤',
     name: 'トピックセンテンス（中心文）',
     words: '評論（説明・意見の文章）の段落に、1文まで付く。段落の最初の文とは限らない',
-    means: '段落でいちばん言いたいことを書いた1文（topic sentence）。段落の要旨か筆者の主張を述べる。',
+    means: '段落でいちばん伝えたいことを書いた1文（topic sentence）。段落の要旨か筆者の主張を述べる。',
     judge: [
-      '段落を読み始めたら、まずトピックセンテンスを探して、段落の要旨をつかむ。',
+      '段落を読み始めたら、まずトピックセンテンスを探して、段落の要旨を捉える。',
       'ほかの文は、トピックセンテンスを支える文（理由・例・数字）として読む。',
       '内容の問題では、トピックセンテンスの言い換えが正解の選択肢になりやすい。',
     ],
@@ -34,10 +34,10 @@ export const MARK_GUIDE_KINDS = Object.freeze([
     words: 'must・should・need to・It is important・What … is・in fact・indeed・not A but B・I believe など',
     means: '筆者が言い切る考えや、強めて言う部分。',
     judge: [
-      '波線の部分は筆者の考えなので、設問の根拠の候補として印をつける。',
+      '波線の部分は筆者の考えなので、設問の根拠の候補としてマークを付ける。',
       'ほかの人の考えの紹介（Some people say など）には引かれない。筆者の考えと分けて読む。',
     ],
-    svoc: '語の下に波線が引かれる。should・must は V の一部なので、主節の S と V と合わせて「だれが何をすべきか」をつかむ。',
+    svoc: '語の下に波線が引かれる。should・must は V の一部なので、主節の S と V と合わせて「だれが何をすべきか」を捉える。',
     rules: Object.freeze(['author-stance', 'evidence-backtrack']),
   }),
   Object.freeze({
@@ -45,11 +45,11 @@ export const MARK_GUIDE_KINDS = Object.freeze([
     symbol: '▷◁',
     name: '逆接・譲歩・対比',
     words: 'but・yet（2つの節を対等につなぐ等位接続詞）、however・nevertheless・still（文と文をつなぐ接続副詞。前はピリオドかセミコロンで、後ろにコンマ）、although・though・even though（譲歩の節を作る従属接続詞）、on the other hand・in contrast（対比）など。2つを並べて比べるだけの while・whereas や、even if（たとえ〜でも）には付かない',
-    means: '話の流れや主張の向きが変わるところ。予想を打ち消す「逆接」、相手の考えや事実を認めてから言いたいことを述べる「譲歩」、2つを並べて違いを示す「対比」の3つの働きがある。',
+    means: '話の流れや主張の向きが変わるところ。予想を打ち消す「逆接」、相手の考えや事実を認めてから伝えたいことを述べる「譲歩」、2つを並べて違いを示す「対比」の3つの働きがある。',
     judge: Object.freeze([
-      '逆接（but・however）：前から予想されることと反対の内容が後ろに来る。筆者の言いたいことは、ふつう but・however の後ろの節にある（Some people say A. However, B. の型）。',
-      '譲歩（although・though／It is true that A, but B／Of course A, but B）：認める内容と言いたいことを分ける。重く読むのは主節で、位置ではない。B, although A. のように譲歩の節が後ろに来ても、言いたいことは主節の B。',
-      '対比（on the other hand・in contrast）：2つを並べて違いを示すだけで、どちらが正しいとは限らない。筆者がどちらを選ぶかは、段落の結論で確かめる。not A but B（A ではなく B）は、B が言いたいこと。',
+      '逆接（but・however）：前から予想されることと反対の内容が後ろに来る。筆者の伝えたいことは、ふつう but・however の後ろの節にある（Some people say A. However, B. の型）。',
+      '譲歩（although・though／It is true that A, but B／Of course A, but B）：認める内容と伝えたいことを分ける。重く読むのは主節で、位置ではない。B, although A. のように譲歩の節が後ろに来ても、伝えたいことは主節の B。',
+      '対比（on the other hand・in contrast）：2つを並べて違いを示すだけで、どちらが正しいとは限らない。筆者がどちらを選ぶかは、段落の結論で確かめる。not A but B（A ではなく B）は、B が伝えたいこと。',
       '▷◁が出たら読む速さを落とし、どの働きかを決めてから、主節の S と V を確かめる。物語では、予想と違う出来事や気持ちの変わり目になる。',
     ]),
     svoc: 'but は2つの節を対等につなぐ等位接続詞、however は文と文をつなぐ接続副詞で、文の M。although・though は「M副詞節（譲歩）」の頭に付き、節の中は認める内容。どれも、重く読むのは主節。',
@@ -92,7 +92,7 @@ export const MARK_GUIDE_KINDS = Object.freeze([
       '⬜︎の後ろは、前の内容のまとめ。ここで段落の要旨を確かめる。',
       '前の文が難しくても、⬜︎の後ろの言い換えで意味をつかめる。',
     ],
-    svoc: 'in short などは文の M。外して主節の S・V・O をつかむと、まとめの中身が分かる。',
+    svoc: 'in short などは文の M。外して主節の S・V・O を捉えると、まとめの中身が分かる。',
     rules: Object.freeze(['paragraph-map', 'example-restatement']),
   }),
   Object.freeze({
@@ -142,13 +142,13 @@ export const MARK_GUIDE_KIND_IDS = Object.freeze(MARK_GUIDE_KINDS.map((kind) => 
 
 export const MARK_READING_STEPS = Object.freeze([
   Object.freeze({
-    title: 'トピックセンテンスで、段落の要旨をつかむ',
+    title: 'トピックセンテンスで、段落の要旨を捉える',
     text: '段落ごとにトピックセンテンス（④では薄い赤の帯が付く）を探し、主節の S と V を先に読む。トピックセンテンスが書かれていない段落は、支える文をまとめて、要旨を自分で一文にする。',
     rules: Object.freeze(['paragraph-map', 'main-clause-skeleton']),
   }),
   Object.freeze({
     title: '▷◁で止まり、逆接・譲歩・対比のどれかを決める',
-    text: '逆接（but・however）は後ろの節、譲歩（although・It is true that … but）は主節が言いたいこと。譲歩の節が文の後ろに来ても、重く読むのは主節。対比（on the other hand）は2つを並べるだけなので、どちらが重いかは段落の結論で決める。',
+    text: '逆接（but・however）は後ろの節、譲歩（although・It is true that … but）は主節が伝えたいこと。譲歩の節が文の後ろに来ても、重く読むのは主節。対比（on the other hand）は2つを並べるだけなので、どちらが重いかは段落の結論で決める。',
     rules: Object.freeze(['contrast-concession', 'reading-mode']),
   }),
   Object.freeze({
@@ -175,13 +175,13 @@ export const MARK_READING_STEPS = Object.freeze([
 
 export const TOPIC_SENTENCE_GUIDE = Object.freeze({
   title: 'トピックセンテンス（中心文）',
-  text: '段落でいちばん言いたいことを書いた1文。ほかの文は支える文で、理由（◁）・例（括弧）・付け足し（◯）でトピックセンテンスを支える。④ではトピックセンテンスに赤を付ける。',
+  text: '段落でいちばん伝えたいことを書いた1文。ほかの文は支える文で、理由（◁）・例（括弧）・付け足し（◯）でトピックセンテンスを支える。④ではトピックセンテンスに赤を付ける。',
   clues: Object.freeze([
     '段落の最初の文か、最後の文',
     'but・however（▷◁）で向きが変わった先の主節の文（対比の on the other hand は2つを並べるだけなので注意）',
     'so・therefore（▷）や in short（⬜︎）で始まる文',
     'for example（括弧）の直前の、抽象的な文',
-    '段落の中でくり返し出てくる語を使った文',
+    '段落の中で繰り返し出てくる語を使った文',
   ]),
   note: 'トピックセンテンスは段落の最初の文とは限らない。書かれていない段落もある。',
 })
@@ -190,7 +190,7 @@ export const TOPIC_SENTENCE_GUIDE = Object.freeze({
 export const WHOLE_TEXT_ADVICE = Object.freeze({
   story: '場面や出来事の順と、人物の気持ちの変化を追って読みます。',
   notice: '日時・場所・条件など、案内の中身を整理して読みます。',
-  letter: 'だれがだれに何を伝えたいか（お礼・お願い・誘いなど）をつかんで読みます。',
+  letter: 'だれがだれに何を伝えたいか（お礼・お願い・誘いなど）を捉えて読みます。',
   life: '紹介されている様子や出来事を、順に整理して読みます。',
   question: '問いが何を求めているかを確かめて読みます。',
   chat: 'だれが何を言っているかを、発言ごとに整理して読みます。',

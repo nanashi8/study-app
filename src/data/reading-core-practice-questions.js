@@ -99,7 +99,7 @@ export const CORE_READING_PRACTICE_QUESTIONS = Object.freeze({
       id: 'crp_library_order',
       sourceSentence: 'The event starts at ten in the morning and ends before lunch.',
       sourceJa: 'イベントは午前10時に始まり、昼食前に終わります。',
-      explain: '主語 The event に対して starts と ends の二つの動詞が and で並びます。それぞれに時を示す語句が付く形をとらえます。',
+      explain: '主語 The event に対して starts と ends の二つの動詞が and で並びます。それぞれに時を示す語句が付く形を捉えます。',
       readingRuleId: 'parallel-shape',
       vocabIds: ['event'],
     }),

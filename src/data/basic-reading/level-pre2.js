@@ -62,12 +62,12 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
       {
         rule: 'evidence-backtrack',
         sentences: [6],
-        how: '設問 What should students do by October 10? の中心は by October 10（10月10日までに）です。本文で同じ日付を探すと、第7文 fill out the form and give it to your class teacher by October 10 が見つかります。正解の選択肢は、この文の言いかえです。',
+        how: '設問 What should students do by October 10? の中心は by October 10（10月10日までに）です。本文で同じ日付を探すと、第7文 fill out the form and give it to your class teacher by October 10 が見つかります。正解の選択肢は、この文の言い換えです。',
         question: '設問 What should students do by October 10? の答えとして正しいものはどれですか。',
         choices: [
           ['Write a report about the program.', '「職場体験の報告書を書く」。報告書は職場体験のあと（第9文）で、10月10日までではありません。'],
           ['Visit the places they want to work at.', '「働きたい場所を訪ねる」。本文には、事前に訪ねるようにとは書かれていません。'],
-          ['Hand in the form to their class teacher.', '「担任の先生に用紙を提出する」。第7文 give it to your class teacher by October 10 の言いかえです。'],
+          ['Hand in the form to their class teacher.', '「担任の先生に用紙を提出する」。第7文 give it to your class teacher by October 10 の言い換えです。'],
           ['Ask Mr. Yamada questions in the teachers\' room.', '「職員室で山田先生に質問する」。質問は「あれば」来るように言っているだけで、期限はありません。'],
         ],
         answer: 2,
@@ -176,13 +176,13 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
       {
         rule: 'passive-active',
         sentences: [2],
-        how: '第3文の is carried は be＋過去分詞の受け身です。主語の food は運ばれる側で、by robots が運ぶもの（動作をする側）です。by 以下を主語にすると「ロボットが料理をテーブルまで運ぶ」と言いかえられます。',
+        how: '第3文の is carried は be＋過去分詞の受け身です。主語の food は運ばれる側で、by robots が運ぶもの（動作をする側）です。by 以下を主語にすると「ロボットが料理をテーブルまで運ぶ」と言い換えられます。',
         question: '第3文を「何が何をするか」の文に言いかえると、どれになりますか。',
         choices: [
           ['料理がロボットをテーブルまで運ぶ。', '受け身の主語 food は運ばれる側です。向きが逆です。'],
           ['店員がロボットをテーブルまで運ぶ。', 'by の後ろは robots で、店員は出てきません。'],
           ['客がロボットに料理を運ぶ。', '本文にない内容で、運ぶのは客ではありません。'],
-          ['ロボットが料理をテーブルまで運ぶ。', 'by robots を主語にして言いかえると、この意味になります。'],
+          ['ロボットが料理をテーブルまで運ぶ。', 'by robots を主語にして言い換えると、この意味になります。'],
         ],
         answer: 3,
       },
@@ -249,7 +249,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
         question: '「睡眠不足の原因」を答えるとき、ペースを落としてじっくり読むべき文はどれですか。',
         choices: [
           ['Sleep is important for both the body and the brain.', '睡眠の大切さを言う段落の始まりで、原因は書かれていません。'],
-          ['While we sleep, the brain sorts the information that we got during the day.', '睡眠中の脳のしくみの説明で、大まかにつかめば十分なところです。'],
+          ['While we sleep, the brain sorts the information that we got during the day.', '睡眠中の脳のしくみの説明で、大まかに捉えれば十分なところです。'],
           ['One reason for the lack of sleep is the use of smartphones at night.', '「睡眠不足の原因の一つ」と、設問と同じ内容を言っている文です。'],
           ['Doctors say that teenagers need eight to ten hours of sleep every night.', '必要な睡眠時間の話で、睡眠不足の原因ではありません。'],
         ],
@@ -314,7 +314,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
       {
         rule: 'insertion',
         sentences: [0],
-        how: '第1文の二つのコンマに挟まれた a kind of paper made by hand in Japan は、Washi を言いかえる補足（同格）です。いったん外すと Washi has a history of more than 1,300 years. という骨組みが残り、そのあとで補足を戻して「和紙とは何か」を確かめます。',
+        how: '第1文の二つのコンマに挟まれた a kind of paper made by hand in Japan は、Washi を言い換える補足（同格）です。いったん外すと Washi has a history of more than 1,300 years. という骨組みが残り、そのあとで補足を戻して「和紙とは何か」を確かめます。',
         question: '第1文の二つのコンマに挟まれた部分を外すと、どんな文が残りますか。',
         choices: [
           ['Washi has a history of more than 1,300 years.', '補足を外すと、主語 Washi と動詞 has がそろった骨組みが残ります。'],
@@ -465,7 +465,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
       {
         rule: 'postmodifier',
         sentences: [3],
-        how: '第4文は、中心の名詞 British people を先につかみ、後ろの living in India を「インドに住んでいた」という説明として名詞につなげます。文の動詞は had brought で、「インドに住んでいたイギリスの人々が、カレーを持ち帰っていた」となります。',
+        how: '第4文は、中心の名詞 British people を先に捉え、後ろの living in India を「インドに住んでいた」という説明として名詞につなげます。文の動詞は had brought で、「インドに住んでいたイギリスの人々が、カレーを持ち帰っていた」となります。',
         question: '第4文で、British people を後ろから説明している語句はどれですか。',
         choices: [
           ['At that time', '文頭の「その当時」という時を表す語句で、名詞の説明ではありません。'],
@@ -684,7 +684,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
       {
         rule: 'repair-monitor',
         sentences: [3, 4, 7, 8],
-        how: '第4文で「知らない人と話すのが好きではなかった」ダイキが、第8文では「土曜日を一度も休まなかった」とあり、話がひっくり返ったように感じます。立ち止まって間の第6・7文を読み直すと、おじいさんを手伝って喜ばれた出来事があり、第9文で「人を助けると自分も幸せになれると学んだ」と分かります。今も緊張はするので、性格がすっかり変わったのではありません。',
+        how: '第4文で「知らない人と話すのが好きではなかった」ダイキが、第8文では「土曜日を一度も休まなかった」とあり、話がひっ繰り返ったように感じます。立ち止まって間の第6・7文を読み直すと、おじいさんを手伝って喜ばれた出来事があり、第9文で「人を助けると自分も幸せになれると学んだ」と分かります。今も緊張はするので、性格がすっかり変わったのではありません。',
         question: '「知らない人と話すのが好きではなかった」ダイキが「土曜日を一度も休まなかった」のは、話が合わないように見えます。読み直すと分かる理由はどれですか。',
         choices: [
           ['ダイキが、知らない人と話すのが好きになったから', '第9文に、今でも初めての人に会うと緊張するとあり、すっかり好きになったとは書かれていません。'],

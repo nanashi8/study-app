@@ -127,7 +127,7 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
           ['前の内容と反対のことを言う（対比）', '反対の内容をつなぐのは but です。眠いことと早く寝ることは反対ではありません。'],
           ['前の内容に同じ種類のことを足す（追加）', '追加なら also や and を使います。ここでは眠いことが早く寝る理由です。'],
           ['前の内容の結果を言う（因果）', '「とても眠い」から「早く寝る」という結果が続いています。'],
-          ['前の内容を別の言葉で言いかえる（言い換え）', '早く寝ることは、眠いことの言いかえではありません。'],
+          ['前の内容を別の言葉で言いかえる（言い換え）', '早く寝ることは、眠いことの言い換えではありません。'],
         ],
         answer: 2,
       },
@@ -246,7 +246,7 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
       {
         rule: 'insertion',
         sentences: [0],
-        how: '第1文の二つのコンマに挟まれた our English teacher は、Mr. Sato を言いかえる補足です。いったん外すと Mr. Sato likes many things. という骨組みが残ります。',
+        how: '第1文の二つのコンマに挟まれた our English teacher は、Mr. Sato を言い換える補足です。いったん外すと Mr. Sato likes many things. という骨組みが残ります。',
         question: '第1文の二つのコンマに挟まれた部分をいったん外すと、どんな文が残りますか。',
         choices: [
           ['Mr. Sato likes many things.', '補足の our English teacher を外すと、主語と動詞がそろった骨組みが残ります。'],
@@ -296,7 +296,7 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
       {
         rule: 'postmodifier',
         sentences: [5],
-        how: '第6文は、中心の名詞 The curry を先につかみ、後ろの on the table を「テーブルの上の」という説明として名詞につなげます。そのあと looked very good が動詞の部分です。',
+        how: '第6文は、中心の名詞 The curry を先に捉え、後ろの on the table を「テーブルの上の」という説明として名詞につなげます。そのあと looked very good が動詞の部分です。',
         question: '第6文で、The curry を後ろから説明している語句はどれですか。',
         choices: [
           ['looked very good', '「とてもおいしそうに見えた」という動詞の部分で、名詞の説明ではありません。'],
@@ -309,10 +309,10 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
       {
         rule: 'passive-active',
         sentences: [6],
-        how: '第7文の was made は be＋過去分詞の受け身です。主語の The cake は作られる側で、by her sister が作った人です。by 以下を主語にすると「お姉さんがケーキを作った」と言いかえられます。',
+        how: '第7文の was made は be＋過去分詞の受け身です。主語の The cake は作られる側で、by her sister が作った人です。by 以下を主語にすると「お姉さんがケーキを作った」と言い換えられます。',
         question: '第7文 The cake for the family was made by her sister. を「誰が何をしたか」の文に言いかえると、どれになりますか。',
         choices: [
-          ['エミのお姉さんがケーキを作った。', 'by her sister を主語にして言いかえると、この意味になります。'],
+          ['エミのお姉さんがケーキを作った。', 'by her sister を主語にして言い換えると、この意味になります。'],
           ['ケーキがエミのお姉さんを作った。', '受け身の主語 The cake は作られる側です。向きが逆になっています。'],
           ['エミがお姉さんのためにケーキを作った。', 'by の後ろは作った人です。for ではないので、エミが作ったのではありません。'],
           ['家族がお姉さんにケーキを作った。', 'for the family は「家族のための」で、作った人ではありません。'],
@@ -346,11 +346,11 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
       {
         rule: 'purpose-first',
         sentences: [0, 2, 3, 4],
-        how: '題名と「Day:」「Time:」「Where:」という形から、これはお知らせ（案内文）だと見当がつきます。案内文では、日時・場所と、持ち物や雨の日などの条件に注目して読みます。',
+        how: 'タイトルと「Day:」「Time:」「Where:」という形から、これはお知らせ（案内文）だと見当がつきます。案内文では、日時・場所と、持ち物や雨の日などの条件に注目して読みます。',
         question: 'この文章の種類と、読むときに注目するとよい点の組み合わせはどれですか。',
         choices: [
           ['物語で、人物の気持ちの変化', '登場人物も話の流れもないので、物語ではありません。'],
-          ['案内文で、日時・場所・持ち物などの条件', '題名と「Day:」「Time:」「Where:」の形から案内文と分かり、条件に注目します。'],
+          ['案内文で、日時・場所・持ち物などの条件', 'タイトルと「Day:」「Time:」「Where:」の形から案内文と分かり、条件に注目します。'],
           ['説明文で、ものの仕組み', '公園や食べ物の仕組みを説明している文章ではありません。'],
           ['論説文で、筆者の主張と根拠', '筆者が意見を述べている文章ではありません。'],
         ],
@@ -363,7 +363,7 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
         question: '「雨が降ったらどうなるか」を確かめたいとき、ペースを落としてじっくり読むべき文はどれですか。',
         choices: [
           ['Come to Green Park and have fun with your family!', '来てほしいと呼びかける文で、雨の日のことは書かれていません。'],
-          ['You can play games, sing songs, and eat many kinds of food.', 'できることの紹介で、大まかにつかめば十分なところです。'],
+          ['You can play games, sing songs, and eat many kinds of food.', 'できることの紹介で、大まかに捉えれば十分なところです。'],
           ['Water and tea are free.', '飲み物の値段の話で、雨の日とは関係がありません。'],
           ['If it rains, we will have Picnic Day on Sunday, May 19.', '「雨が降ったら」という条件の文で、雨の日にどうなるかの根拠です。'],
         ],
@@ -372,12 +372,12 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
       {
         rule: 'evidence-backtrack',
         sentences: [6],
-        how: '設問 What do people need to take to the park? の中心は take（持っていく）です。本文で同じ語を探すと、第7文 Please take your own cup and dish to the park. が見つかります。選択肢の their own cups and dishes は、この文の言いかえです。',
+        how: '設問 What do people need to take to the park? の中心は take（持っていく）です。本文で同じ語を探すと、第7文 Please take your own cup and dish to the park. が見つかります。選択肢の their own cups and dishes は、この文の言い換えです。',
         question: '設問 What do people need to take to the park? の答えとして正しいものはどれですか。',
         choices: [
           ['Water and tea.', '「水とお茶」。第8文で無料と書かれている飲み物で、持ってくる物ではありません。'],
           ['Many kinds of food.', '「いろいろな食べ物」。会場で食べられる物の紹介で、持ち物ではありません。'],
-          ['Their own cups and dishes.', '「自分のコップとお皿」。第7文の Please take your own cup and dish to the park. の言いかえです。'],
+          ['Their own cups and dishes.', '「自分のコップとお皿」。第7文の Please take your own cup and dish to the park. の言い換えです。'],
           ['Some games.', '「ゲーム」。ゲームは会場でできることで、持ってくる物とは書かれていません。'],
         ],
         answer: 2,
@@ -435,13 +435,13 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
       {
         rule: 'unknown-word-context',
         sentences: [6],
-        how: 'shrimp は eat の目的語なので、食べ物になる名詞です。直後のコンマのあとの small sea animals with many legs が言いかえになっているので、「足がたくさんある小さな海の生き物」、つまりエビのような生き物だと推測できます。',
+        how: 'shrimp は eat の目的語なので、食べ物になる名詞です。直後のコンマのあとの small sea animals with many legs が言い換えになっているので、「足がたくさんある小さな海の生き物」、つまりエビのような生き物だと推測できます。',
         question: '第7文の shrimp の意味として、もっとも近いものはどれですか。',
         choices: [
-          ['海にすむ、足がたくさんある小さな生き物', 'コンマのあとの small sea animals with many legs という言いかえから推測できます。'],
+          ['海にすむ、足がたくさんある小さな生き物', 'コンマのあとの small sea animals with many legs という言い換えから推測できます。'],
           ['海の中の大きな岩', 'eat の目的語なので食べ物です。岩は食べられません。'],
           ['ペンギンの泳ぎ方', 'shrimp は「何を食べるか」にあたる名詞で、泳ぎ方ではありません。'],
-          ['空を飛ぶ鳥', '言いかえに sea animals（海の生き物）とあり、空を飛ぶ鳥ではありません。'],
+          ['空を飛ぶ鳥', '言い換えに sea animals（海の生き物）とあり、空を飛ぶ鳥ではありません。'],
         ],
         answer: 0,
       },

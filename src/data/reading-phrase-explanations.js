@@ -105,7 +105,7 @@ const guides = [
   guide(
     'meaning-discourse-time',
     'Then Ken sees the notebook near the classroom door.',
-    '談話のつなぎ、主語、V＋Oの述部、場所の順で読みます。',
+    '接続語、主語、V＋Oの述部、場所の順で読みます。',
     [
       phrase('Then', 'M', 'それから'),
       phrase('Ken', 'S', 'ケンは'),

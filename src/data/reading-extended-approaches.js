@@ -7,7 +7,7 @@ const approach = (title, summary, steps, ruleIds) => Object.freeze({
 export const EXTENDED_PASSAGE_READING_APPROACHES = Object.freeze({
   p_ext_1000_civic_decisions: approach(
     '公共の決定を「主張・条件・見直し」で整理する',
-    '公共の決定を扱う論説文では、節ごとの問いを先につかみ、代表・権利・情報・予算の具体例を、その問いへの答えとして読む。',
+    '公共の決定を扱う論説文では、節ごとの問いを先に捉え、代表・権利・情報・予算の具体例を、その問いへの答えとして読む。',
     ['節の見出しから、その節が答える問いを一つ作る', '具体例を、権利・責任・資源・見直しのどの話かに分ける', '節の終わりで、言い切っている主張と、残る条件を分ける'],
     ['paragraph-map', 'parallel-shape', 'contrast-concession', 'author-stance', 'evidence-backtrack', 'distractor-strength'],
   ),

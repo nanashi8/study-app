@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-23-english-reading-wording",
+  "title": "英語の長文のルール30件と画面の言葉を、現代文と同じ教える言葉の決まりにそろえる",
+  "asked": [
+    "揃えなさい"
+  ],
+  "context": "直前の問い「英語の長文のルール30件と画面の言葉（「目印」「記号」「つなぎの語」など）も、同じ決まりにそろえますか。」への答え。言葉の決まりは tests/gendai-culture-rule.test.mjs と docs/unified-reading-method-prototype.html にある。",
+  "sessions": [
+    "1ee0d1d1-30b1-48b3-b523-19133ff9f1a9"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "survey",
+      "text": "英語の長文で、言葉の決まりとちがう言い方がどのファイルに何か所あるかを全部洗い出す",
+      "population": "英語の長文に関わる src の全ファイル（ルール・図・問題の解説・読解の要点・準備の段・画面と部品）",
+      "check": "node --test tests/english-reading-wording.test.mjs",
+      "status": "done",
+      "progress": "英語の長文の説明に関わる36ファイルを数えた。決まりとちがう言い方は、つかむ・とらえる258、言いかえ128、くり返86、言いたいこと50、書き手49、題名39、問い方3、図形を指す記号・印・つなぎの語 約70。「接続語」「指示語」はもとからそろっていた"
+    },
+    {
+      "id": "rule-wording",
+      "text": "英語の長文のルール30件（題・要点・目印・手順・注意）と図30件の文を、言葉の決まりにそろえる",
+      "population": "英語の長文のルール30件と図30件の全欄",
+      "check": "node --test tests/english-reading-wording.test.mjs",
+      "status": "done",
+      "progress": "ルール30件・図30件の計60件で、決まりとちがう言い方9種類が0か所（「 」の引用を除く）。書きかえたのはルール34行・図9行"
+    },
+    {
+      "id": "screen-wording",
+      "text": "英語の長文の画面の欄の名前・説明、問題の解説、読解の要点、準備の段の説明の文も、同じ言葉の決まりにそろえる。本文・設問・選択肢・和訳と、本文からの引用は変えない",
+      "population": "英語の長文の学習者に見える説明の文 全部",
+      "check": "node --test tests/english-reading-wording.test.mjs",
+      "status": "done",
+      "progress": "30ファイル・573行をそろえた（つかむ→捉える236、言いかえ→言い換え117、くり返す→繰り返す68、言いたいこと→伝えたいこと49、印・記号→マーク65、書き手→筆者39、題名→タイトル38 など）。④文型の欄の名前は「記号」→「マーク」、「記号の見方」→「マークの見方」。和訳・本文・設問・選択肢・内容の要約・「 」の引用は変えていない。句読点の意味の「記号」、本文の手がかりの語の意味の「目印」、本文の中身の「印」、物語の「作者」はそのまま"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更 全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "公開の道具（ship-from-clone.sh）の全教材監査と push"
+    }
+  ]
+}

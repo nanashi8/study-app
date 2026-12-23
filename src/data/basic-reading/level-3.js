@@ -35,7 +35,7 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
       {
         rule: 'purpose-first',
         sentences: [0, 2, 3, 9, 10],
-        how: '題名の Volunteers Needed（ボランティア募集）と「When:」「Where:」の形から、募集の案内文だと分かります。案内文では、日時・場所に加えて、だれが参加できるか・何を持っていくか・いつまでに申しこむかという条件に注目します。',
+        how: 'タイトルの Volunteers Needed（ボランティア募集）と「When:」「Where:」の形から、募集の案内文だと分かります。案内文では、日時・場所に加えて、だれが参加できるか・何を持っていくか・いつまでに申しこむかという条件に注目します。',
         question: 'この文章で注目して読むとよい点として、もっとも合うものはどれですか。',
         choices: [
           ['川がよごれた原因と、その結果', '原因と結果を説明する説明文の読み方です。この文章は募集の案内です。'],
@@ -61,13 +61,13 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
       {
         rule: 'evidence-backtrack',
         sentences: [5, 11],
-        how: '設問 What will the city give to volunteers before the work? の中心は give（くれる）です。本文で同じ語を探すと、第6文 we will give you gloves and bags が見つかります。選択肢 Gloves and bags to use for the work. はこの文の言いかえです。昼食も出ますが、それは作業のあと（After the event）です。',
+        how: '設問 What will the city give to volunteers before the work? の中心は give（くれる）です。本文で同じ語を探すと、第6文 we will give you gloves and bags が見つかります。選択肢 Gloves and bags to use for the work. はこの文の言い換えです。昼食も出ますが、それは作業のあと（After the event）です。',
         question: '設問 What will the city give to volunteers before the work? の答えとして正しいものはどれですか。',
         choices: [
           ['Special tools for checking the water.', '「水を調べる特別な道具」。第6文では、特別な道具は要らないと言っています。'],
           ['A hat and something to drink.', '「ぼうしと飲み物」。第7文で、自分で持ってくるように言われている物です。'],
           ['Clothes that can get dirty.', '「よごれてもよい服」。自分で着てくる物で、市がくれる物ではありません。'],
-          ['Gloves and bags to use for the work.', '「作業に使う手ぶくろとふくろ」。第6文 we will give you gloves and bags の言いかえです。'],
+          ['Gloves and bags to use for the work.', '「作業に使う手ぶくろとふくろ」。第6文 we will give you gloves and bags の言い換えです。'],
         ],
         answer: 3,
       },
@@ -109,7 +109,7 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
         how: '第5文の so に丸を付けます。前の「生徒がいろいろな国から来ている」を短くまとめると「共通の言葉が要る」で、後ろの「いつも英語で話す」はその結果です。so は因果（結果）を表します。',
         question: '第5文の so の後ろ（we always speak English in class）は、前の内容とどんな関係ですか。',
         choices: [
-          ['前の内容を言いかえている（言い換え）', '英語で話すことは、生徒の出身国の言いかえではありません。'],
+          ['前の内容を言いかえている（言い換え）', '英語で話すことは、生徒の出身国の言い換えではありません。'],
           ['前の内容と反対のことを言っている（対比）', '反対の内容をつなぐのは but や however です。'],
           ['前の内容の結果を言っている（因果）', '生徒がいろいろな国から来ているので、その結果いつも英語で話す、とつながります。'],
           ['前の内容の例を挙げている（具体例）', '例を挙げるなら for example などを使います。'],
@@ -202,11 +202,11 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
       {
         rule: 'passive-active',
         sentences: [5],
-        how: '第6文の was taught は be＋過去分詞の受け身です。主語の Helen は教わる側で、by Anne が教えた人です。by 以下を主語にすると「アンがヘレンにたくさんの言葉を教えた」と言いかえられます。',
+        how: '第6文の was taught は be＋過去分詞の受け身です。主語の Helen は教わる側で、by Anne が教えた人です。by 以下を主語にすると「アンがヘレンにたくさんの言葉を教えた」と言い換えられます。',
         question: '第6文 Helen was taught many words by Anne. を「誰が何をしたか」の文に言いかえると、どれになりますか。',
         choices: [
           ['ヘレンがアンにたくさんの言葉を教えた。', '受け身の主語 Helen は教わる側です。向きが逆になっています。'],
-          ['アンがヘレンにたくさんの言葉を教えた。', 'by Anne を主語にして言いかえると、この意味になります。'],
+          ['アンがヘレンにたくさんの言葉を教えた。', 'by Anne を主語にして言い換えると、この意味になります。'],
           ['アンがヘレンからたくさんの言葉を教わった。', '教わったのはヘレンです。by の後ろは教えた人です。'],
           ['ヘレンが自分でたくさんの言葉を覚えた。', 'by Anne とあるので、教えた人がいます。'],
         ],
@@ -326,11 +326,11 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
       {
         rule: 'unknown-word-context',
         sentences: [4, 5],
-        how: 'digest は hard to digest の形で、葉について言う動詞です。次の第6文が In other words（つまり）で言いかえ、「コアラの胃が葉を分解するのに長い時間がかかる」と説明しているので、「食べた物を胃で分解する」、つまり消化するという意味だと推測できます。',
+        how: 'digest は hard to digest の形で、葉について言う動詞です。次の第6文が In other words（つまり）で言い換え、「コアラの胃が葉を分解するのに長い時間がかかる」と説明しているので、「食べた物を胃で分解する」、つまり消化するという意味だと推測できます。',
         question: '第5文の digest の意味として、もっとも近いものはどれですか。',
         choices: [
-          ['（食べた物を）胃で分解する', '第6文の In other words のあとの言いかえ「胃が分解するのに時間がかかる」から推測できます。'],
-          ['（木の葉を）集める', '集めるのが大変だとは書かれていません。言いかえは胃の話です。'],
+          ['（食べた物を）胃で分解する', '第6文の In other words のあとの言い換え「胃が分解するのに時間がかかる」から推測できます。'],
+          ['（木の葉を）集める', '集めるのが大変だとは書かれていません。言い換えは胃の話です。'],
           ['（木に）登る', '木に登る話ではなく、葉を食べたあとの胃の話が続いています。'],
           ['（葉を）見つける', '見つけにくいという話ではなく、胃で分解しにくいという話です。'],
         ],
@@ -583,7 +583,7 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
         how: '設問「若い人が朝食を食べないのはなぜか」に答えるときは、体と脳の説明（第2段落）は大まかに読み、However で話が変わる第3段落でペースを落とします。理由を言っているのは第7文の Some say …, and others say … です。',
         question: '「若い人が朝食を食べない理由」を答えるとき、ペースを落としてじっくり読むべき文はどれですか。',
         choices: [
-          ['While we are sleeping, our bodies still use energy.', '体がエネルギーを使うという背景の説明で、大まかにつかめば十分なところです。'],
+          ['While we are sleeping, our bodies still use energy.', '体がエネルギーを使うという背景の説明で、大まかに捉えれば十分なところです。'],
           ['Some say they do not have time, and others say they are not hungry in the morning.', '朝食を食べない人が挙げる理由（時間がない・おなかがすいていない）が書かれた文です。'],
           ['A breakfast of rice, fish, and soup gives us energy and helps us stay healthy.', '朝食のよさの説明で、食べない理由ではありません。'],
           ['Why do they think so?', '朝食が大切だと考える理由をたずねる文で、食べない理由ではありません。'],
@@ -606,7 +606,7 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
       {
         rule: 'postmodifier',
         sentences: [7],
-        how: '第8文は、中心の名詞 a banana を先につかみ、後ろの eaten on the way to school を「学校へ行く途中で食べられる」という説明として名詞につなげます。文の動詞は is で、「途中で食べるバナナでも、何もないよりはよい」となります。',
+        how: '第8文は、中心の名詞 a banana を先に捉え、後ろの eaten on the way to school を「学校へ行く途中で食べられる」という説明として名詞につなげます。文の動詞は is で、「途中で食べるバナナでも、何もないよりはよい」となります。',
         question: '第8文で、a banana を後ろから説明している語句はどれですか。',
         choices: [
           ['eaten on the way to school', '過去分詞 eaten から始まり、「学校へ行く途中で食べられる」とどんなバナナかを説明しています。'],
