@@ -46,14 +46,14 @@
   }
  ],
  "counts": {
-  "record": 134,
-  "data-count": 384,
-  "session-position": 206,
-  "result": 153,
+  "record": 136,
+  "data-count": 387,
+  "session-position": 208,
+  "result": 155,
   "selection": 44,
   "list-count": 52,
   "figure": 167,
-  "not-shown": 56
+  "not-shown": 59
  },
  "sites": [
   {
@@ -3337,7 +3337,7 @@
   {
    "id": "e3eb62b0598a",
    "file": "src/components/WordSentenceQuestion.jsx",
-   "line": 204,
+   "line": 253,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{placed ? target.gloss : index + 1}"
@@ -3345,7 +3345,7 @@
   {
    "id": "37d91711a6c3",
    "file": "src/components/WordSentenceQuestion.jsx",
-   "line": 219,
+   "line": 268,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{placed ? target.form : index + 1}"
@@ -3353,7 +3353,7 @@
   {
    "id": "412a31095be2",
    "file": "src/components/WordSentenceQuestion.jsx",
-   "line": 308,
+   "line": 357,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`${targets.filter((_, index) => results[index] === 'correct').length} / ${targets.length} 語 正解`}"
@@ -3361,7 +3361,7 @@
   {
    "id": "0c7154e20163",
    "file": "src/components/WordSentenceQuestion.jsx",
-   "line": 331,
+   "line": 380,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`あと${unmarkedCount}語に覚えた／まだを付けると、次へ進めます。`}"
@@ -3369,7 +3369,7 @@
   {
    "id": "736c482bc8d5",
    "file": "src/components/WordSentenceQuestion.jsx",
-   "line": 334,
+   "line": 383,
    "kind": "list-count",
    "verdict": "ok",
    "text": "{unmarkedCount === targets.length ? `${targets.length}語にまとめて付ける` : `残りの${unmarkedCount}語にまとめて付ける`}"
@@ -4085,6 +4085,126 @@
    "kind": "data-count",
    "verdict": "ok",
    "text": "{dailyVisuals.findIndex((visual) => visual.id === activeDailyVisual.id) + 1}/{dailyVisuals.length}"
+  },
+  {
+   "id": "f3f27f417e44",
+   "file": "src/screens/Conversation.jsx",
+   "line": 93,
+   "kind": "data-count",
+   "kindOverride": "data-count",
+   "verdict": "ok",
+   "note": "場面の問題の数と、行く途中の復習の数。開いた会話の問題の数と同じ（tests/conversation-story-screen.test.mjs）",
+   "text": "<span className=\"block text-[11px] font-bold text-ink/55\">{`${person.name}（${person.role}）・${episode.turns.length}問${detour ? `＋復習${detour}問` : ''}`}</span>"
+  },
+  {
+   "id": "d333fd75d9aa",
+   "file": "src/screens/Conversation.jsx",
+   "line": 248,
+   "kind": "record",
+   "kindOverride": "record",
+   "verdict": "ok",
+   "note": "その人と話せる復習のうち、言い直しを待つ問題の数",
+   "text": "{count > 0 && <span className=\"block text-[11px] font-extrabold text-amber-700\">{`言い直したい表現 ${count}`}</span>}"
+  },
+  {
+   "id": "3b7e48db98c1",
+   "file": "src/screens/Conversation.jsx",
+   "line": 265,
+   "kind": "not-shown",
+   "kindOverride": "not-shown",
+   "verdict": "ok",
+   "note": "アイコンの大きさ",
+   "text": "{ready ? <Check size={16} className=\"mt-0.5 shrink-0 text-emerald-600\" /> : <Lock size={15} className=\"mt-0.5 shrink-0 text-ink/30\" />}"
+  },
+  {
+   "id": "bab20359dc1d",
+   "file": "src/screens/Conversation.jsx",
+   "line": 268,
+   "kind": "not-shown",
+   "kindOverride": "not-shown",
+   "verdict": "ok",
+   "note": "文だけで、数は出ない",
+   "text": "{ready && <span className=\"block text-[11px] font-bold leading-relaxed text-ink/55\">{skill.text}</span>}"
+  },
+  {
+   "id": "78bbecf9fa2e",
+   "file": "src/screens/Conversation.jsx",
+   "line": 284,
+   "kind": "data-count",
+   "kindOverride": "data-count",
+   "verdict": "ok",
+   "note": "その学年の表現の数。一覧の画面が並べる数と同じ",
+   "text": "{`${expressions.length}表現`}"
+  },
+  {
+   "id": "6dfb73f85285",
+   "file": "src/screens/Conversation.jsx",
+   "line": 294,
+   "kind": "record",
+   "kindOverride": "record",
+   "verdict": "ok",
+   "note": "その滞在で終えた場面の数。開いた記録の行の数と同じ",
+   "text": "{`${stay.order.length}場面`}"
+  },
+  {
+   "id": "049a880796e1",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 139,
+   "kind": "data-count",
+   "kindOverride": "data-count",
+   "verdict": "ok",
+   "note": "手がかりに出す言い方の語数",
+   "text": "return `${CONVERSATION_FUNCTIONS[item.fn].label}言い方・${words[0]?.[0].toUpperCase() ?? ''} で始まる${words.length}語`"
+  },
+  {
+   "id": "8e9b5baae400",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 171,
+   "kind": "result",
+   "kindOverride": "result",
+   "verdict": "ok",
+   "note": "その会話で選んだ答えの内訳。合計は会話の問題の数",
+   "text": "<p className=\"mt-1 text-xs font-bold text-ink/60\">{`ぴったり ${counts.best}・惜しい ${counts.okay}・言い直し ${counts.miss + counts.unknown}`}</p>"
+  },
+  {
+   "id": "1b010d113a63",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 231,
+   "kind": "result",
+   "kindOverride": "result",
+   "verdict": "ok",
+   "note": "ぴったり以外を選んだ問題の数。惜しい・言い直しの合計と同じ",
+   "text": "{missed.length ? `言い直す（${missed.length}問）` : '言い直しなし'}"
+  },
+  {
+   "id": "af35f83d22e5",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 256,
+   "kind": "not-shown",
+   "kindOverride": "not-shown",
+   "verdict": "ok",
+   "note": "送る位置を決める鍵",
+   "text": "const position = session ? `${session.cursor}:${session.answers.length}` : ''"
+  },
+  {
+   "id": "5295f563d2d3",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 360,
+   "kind": "session-position",
+   "kindOverride": "session-position",
+   "verdict": "ok",
+   "note": "会話の中の位置と問題の数",
+   "text": "{session.kind === 'practice' ? conversationStay(session.stay).range : `${conversationStay(session.stay).title}・${session.cursor + 1}/${session.items.length}`}"
+  },
+  {
+   "id": "abbc05b362be",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 373,
+   "kind": "session-position",
+   "kindOverride": "session-position",
+   "verdict": "ok",
+   "note": "答えた問題の割合",
+   "text": "<ProgressBar value={session.answers.length / session.items.length} className=\"mt-1.5\" />"
   },
   {
    "id": "dee177717559",

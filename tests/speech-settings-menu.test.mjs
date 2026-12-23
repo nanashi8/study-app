@@ -145,7 +145,8 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
     'portal', 'home', 'kokugoHome', 'gendaiHome', 'kotenList', 'kanbunHome', 'kokugoVocabHome',
     // 2026-12-12、国語辞書（requests/2026-12-12-kokugo-dictionary.json）。
     'kokugoDictionary', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
-    'vocabLevels', 'roots', 'phrases', 'grammar', 'writing', 'basicReading', 'readingList', 'listening', 'dictation', 'vocabSearch',
+    // 2026-12-23、会話表現（requests/2026-12-23-conversation-story.json）。
+    'vocabLevels', 'roots', 'phrases', 'grammar', 'conversation', 'writing', 'basicReading', 'readingList', 'listening', 'dictation', 'vocabSearch',
     'diagnostic', 'vocabCamera', 'wordRequests',
     // 自作カードは、区切り「カード自作」に置く（2026-09-30 利用者「カード自作のセクションを作るか？」）。
     'customWords',
@@ -163,9 +164,10 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
     APP_MENU_SECTIONS.map((section) => section.items.length),
     // 2026-12-11、国語の語彙の行（国語・語彙）を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
     // 2026-12-12、国語辞書の行を足した（requests/2026-12-12-kokugo-dictionary.json）。
-    [12, 10, 5, 1, 4, 2],
+    // 2026-12-23、会話表現の行を足した（requests/2026-12-23-conversation-story.json）。
+    [12, 11, 5, 1, 4, 2],
   )
-  assert.equal(APP_MENU_ITEMS.length, 34)
+  assert.equal(APP_MENU_ITEMS.length, 35)
   assert.deepEqual(APP_MENU_SCREEN_DESTINATIONS, expectedScreens)
   assert.deepEqual(APP_MENU_ACTIONS, ['advisor', 'analytics', 'settings', 'reset'])
   assert.equal(new Set(APP_MENU_SCREEN_DESTINATIONS).size, expectedScreens.length)
@@ -275,7 +277,7 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
   // 学ぶ内容の行だけが設定を開く。ホーム・道具・保存・記録・設定の行は押すとそのまま開く。
   assert.deepEqual(APP_MENU_CONTENT_ITEMS.map((item) => item.screen), [
     'home', 'kotenList', 'kanbunHome', 'kokugoVocabHome', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
-    'vocabLevels', 'roots', 'phrases', 'grammar', 'writing', 'basicReading', 'readingList', 'listening', 'dictation', 'vocabSearch',
+    'vocabLevels', 'roots', 'phrases', 'grammar', 'conversation', 'writing', 'basicReading', 'readingList', 'listening', 'dictation', 'vocabSearch',
     'diagnostic',
   ])
   assert.equal(APP_MENU_ITEMS.find((item) => item.screen === 'portal').settings, undefined)
@@ -356,6 +358,8 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
     literatureLibrary: ['screens/LiteratureLibrary', 'screens/LiteratureReader', 'components/LiteratureVocabularySheet'],
     vocabLevels: ['screens/VocabLevels', 'screens/VocabGroups', 'screens/VocabDecks', 'screens/VocabStudy', 'screens/VocabQuiz'],
     vocabSearch: ['screens/VocabSearch', 'screens/WordDetail'],
+    // 会話表現（2026-12-23、requests/2026-12-23-conversation-story.json）。
+    conversation: ['screens/Conversation', 'screens/ConversationPlay', 'screens/ConversationExpressions'],
     writing: ['screens/Writing', 'screens/WritingPlay', 'screens/WritingExam', 'screens/WritingGrammarReview'],
     roots: ['screens/Roots', 'screens/RootDetail', 'screens/EtymologyPack', 'screens/EtymologyStudy', 'screens/EtymologyQuiz'],
     readingList: [
@@ -524,7 +528,7 @@ test('全画面共通の読み上げ再生パネルに6操作を一つずつ備�
   assert.match(speakButton, /visibleSpeechButtons/)
 })
 
-test('読み上げを持つ全33 UIモジュールが共通プレイヤー経由になる', () => {
+test('読み上げを持つ全35 UIモジュールが共通プレイヤー経由になる', () => {
   const files = ['components', 'screens'].flatMap((directory) =>
     readdirSync(new URL(`../src/${directory}/`, import.meta.url))
       .filter((filename) => filename.endsWith('.jsx'))
@@ -554,8 +558,9 @@ test('読み上げを持つ全33 UIモジュールが共通プレイヤー経由
   // 2026-12-11、テストの答え合わせの選択肢の一覧（components/ChoiceExplanations.jsx）の行ごとの発音ボタンで 34、画面は 17 のまま
   // （requests/2026-12-11-quiz-choice-speech.json）。
   // 2026-12-18、場面の束（components/SceneBundles.jsx の語の発音ボタン）を読解の要点に置きかえてなくし、33（requests/2026-12-18-reading-key-points.json）。
-  assert.equal(speechUi.length, 33)
-  assert.equal(screenCount, 17)
+  // 2026-12-23、会話表現の会話の画面（screens/ConversationPlay.jsx）と表現の一覧（screens/ConversationExpressions.jsx）で 35、画面は 19（requests/2026-12-23-conversation-story.json）。
+  assert.equal(speechUi.length, 35)
+  assert.equal(screenCount, 19)
   assert.ok(speechUi.some(({ path }) => path === 'components/WordStudyCard.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'components/PhraseStudyCard.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'components/CustomCardItems.jsx'))

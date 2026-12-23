@@ -10,6 +10,9 @@ import {
   BASIC_READING_QUIZ_DOMAIN,
 } from '../data/basic-reading/index.js'
 import { GENDAI_PASSAGES, GENDAI_QUESTIONS, GENDAI_QUIZ_DOMAIN } from '../data/gendai/index.js'
+import { CONVERSATION_EXPRESSIONS, CONVERSATION_TURNS, conversationTurnsForExpression } from '../data/conversation/index.js'
+import { expressionProgress } from './conversationStory.js'
+import { CONVERSATION_QUIZ_DOMAIN, normalizeConversationStory } from './conversationStoryState.js'
 import { WRITING_EXERCISES } from '../data/writing.js'
 import { KOTEN_WORDS } from '../data/koten.js'
 import { KOTEN_GRAMMAR } from '../data/koten-grammar.js'
@@ -30,6 +33,10 @@ import { MATH_CALC_PROBLEMS } from '../data/math-calc.js'
 import { MATH_CALC_QUIZ_DOMAIN } from './mathCalc.js'
 import { completionContent, srsContent } from './learningContentBuilders.js'
 import { KOKUGO_VOCAB_DOMAINS, KOKUGO_VOCAB_QUESTIONS, KOKUGO_VOCAB_QUIZ_DOMAIN, kokugoVocabItems } from '../data/kokugo-vocab/index.js'
+
+// 会話表現の表現ごとの進み（2つの滞在を合わせる）。
+const conversationProgress = (state) => expressionProgress(Object.values(normalizeConversationStory(state.conversationStory).stays))
+
 const MATH_ITEMS = Object.freeze(Object.values(MATH_PROBLEMS).flat())
 
 // 社会・理科を除く教材の登録表。社会・理科のデータは重い（圧縮しても約3.6MB）ので learningContentSubjects.js に分け、
@@ -65,6 +72,23 @@ export const CORE_LEARNING_CONTENTS = Object.freeze([
     (state) => state.readingsDone,
     BASIC_READING_QUIZ_DOMAIN,
     { quizItems: BASIC_READING_QUESTIONS, quizUnit: '問' },
+  ),
+  // 会話表現：学習は滞在の中で使った表現、テストは会話の中の三択（1問ごとに直近の結果）で数える。
+  completionContent(
+    'conversation',
+    'english',
+    '会話表現',
+    '表現',
+    'conversation',
+    CONVERSATION_EXPRESSIONS,
+    (state) => conversationProgress(state).completedIds,
+    CONVERSATION_QUIZ_DOMAIN,
+    {
+      quizItems: CONVERSATION_TURNS,
+      quizUnit: '問',
+      reviewingIds: (state) => conversationProgress(state).reviewingIds,
+      quizIdsFor: (item) => conversationTurnsForExpression(item.id).map((turn) => turn.id),
+    },
   ),
   completionContent(
     'writing',

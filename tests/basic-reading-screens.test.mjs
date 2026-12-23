@@ -142,7 +142,7 @@ test('英語アプリの「コンテンツを選ぶ」で、「基礎長文」�
   await open('home')
   const modes = await page.locator('[data-home-mode-group="primary"] > *').evaluateAll((elements) => elements.map((element) => element.getAttribute('data-home-mode') ?? (element.hasAttribute('data-custom-cards-entry') ? 'custom-cards' : element.textContent)))
   // 2026-12-10 利用者指定の並び。
-  assert.deepEqual(modes, ['vocab', 'etymology', 'phrases', 'grammar', 'writing', 'basic-reading', 'reading', 'listening', 'dictation', 'dictionary', 'custom-cards'])
+  assert.deepEqual(modes, ['vocab', 'etymology', 'phrases', 'grammar', 'conversation', 'writing', 'basic-reading', 'reading', 'listening', 'dictation', 'dictionary', 'custom-cards'])
   await page.click('[data-home-mode="basic-reading"]')
   await waitScreen('basicReading')
   const levels = await page.locator('[data-basic-reading-level]').evaluateAll((elements) => elements.map((element) => element.getAttribute('data-basic-reading-level')))

@@ -61,8 +61,9 @@ test('値を持つ教材は、メニューの教材の行と画面の持ち主�
     APP_MENU_CONTENT_ITEMS.filter((item) => item.screen !== 'home' && item.settings.length).map((item) => item.screen).sort(),
   )
   assert.deepEqual(Object.keys(SCOPE_SCREENS).sort(), [...SETTING_SCOPES].sort())
+  // 2026-12-23、会話表現（読み上げの速さ・声だけを使う）を足した（requests/2026-12-23-conversation-story.json）。
   assert.deepEqual(ENGLISH_SETTING_SCOPES, [
-    'vocabLevels', 'vocabSearch', 'writing', 'roots', 'readingList', 'basicReading', 'phrases', 'grammar', 'listening', 'diagnostic', 'dictation',
+    'vocabLevels', 'vocabSearch', 'conversation', 'writing', 'roots', 'readingList', 'basicReading', 'phrases', 'grammar', 'listening', 'diagnostic', 'dictation',
   ])
   // 1つの画面の持ち主は1教材だけ。共通の画面は持ち主を持たない。
   const owned = Object.values(SCOPE_SCREENS).flat()

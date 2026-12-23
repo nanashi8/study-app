@@ -138,6 +138,11 @@ const GATE_CATALOG = Object.freeze({
     command: 'node scripts/checks/math-calc-review.mjs && node --test tests/math-calc-drill.test.mjs tests/math-calc-drill-verify.test.mjs tests/math-calc-drill-screen.test.mjs',
     coverage: '数学の入試の計算の21単元×20問：全問の出どころの入試（試験・小問・公開のURL）、全段の正しい一手・考え方・式・説明つきの誤りの一手、全段を計算し直す検算、KaTeX の表示、全問を読んだ記録の指紋、画面（入口・一手を選ぶ・段が積み上がって送られる・結果）',
   },
+  // 2026-12-23、会話表現（requests/2026-12-23-conversation-story.json）。
+  conversation: {
+    command: 'node scripts/checks/conversation-story.mjs && node --test tests/conversation-story-range.test.mjs tests/conversation-story-routes.test.mjs tests/conversation-story-stay.test.mjs tests/conversation-story-choices.test.mjs tests/conversation-story-review.test.mjs tests/conversation-story-revisit.test.mjs tests/conversation-story-screen.test.mjs',
+    coverage: '会話表現の全表現・全場面・全問題と別の会話の復習：学習指導要領の使用場面と働きの網羅、熟語教材の会話表現との対応、3段階の選択肢と理由・相手の返事、どの選び方でも全部の表現を通ること、滞在の日数で行ける場所・人・行き先が広がること、惜しい・まちがいの復習、全問を読んだ記録の指紋、画面（町・会話・一覧・記録）',
+  },
   basicReading: {
     command: 'npm run audit:basic-reading && node --test tests/basic-reading-content.test.mjs tests/basic-reading-vocab.test.mjs tests/basic-reading-structures.test.mjs tests/basic-reading-screens.test.mjs',
     coverage: '基礎長文の5級×10本、30ルール×5級＝150のルールの学習（使う文・当てはめ方・4択と全選択肢の説明）、本文の全語の級と熟語、頻出テーマと級の語の分野、長さ、全611文の手書きの構造台帳（文の要素・節と句・語順訳・記号の働き）、画面（入口・級・長文・答え合わせ・記録・全文の一文の構文解説）',
@@ -162,6 +167,7 @@ const CATEGORY_SPECIFIC_GATES = Object.freeze({
   etymology: ['etymology'],
   reading: ['english', 'readingTranslations', 'extendedReading', 'questionFormats'],
   'basic-reading': ['basicReading'],
+  conversation: ['conversation'],
   writing: ['english'],
   'koten-vocab': ['classicsKanbun'],
   'koten-grammar': ['classicsKanbun'],

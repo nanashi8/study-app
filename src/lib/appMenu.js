@@ -77,6 +77,8 @@ const ENGLISH_CONTENT_SETTINGS = Object.freeze({
   vocabLevels: settingsOf(WORD_STUDY, WORD_TEST, STUDY_MIX),
   // 辞書から開く熟語・構文の暗記は選んだ1件だけなので、問題数も出題バランスも効かない。
   vocabSearch: settingsOf(['revealAnswers', 'hideSpelling'], CARD_SPEECH),
+  // 会話表現：問題の数と順は場面が決めるので、使うのは英文の読み上げだけ。
+  conversation: settingsOf(ENGLISH_SPEECH),
   writing: settingsOf(['sessionSize'], ENGLISH_SPEECH, STUDY_MIX),
   roots: settingsOf(CARD_STUDY, QUESTION_TEST, WORD_STUDY, WORD_TEST, STUDY_MIX),
   readingList: settingsOf(READ_ALOUD, WORD_STUDY, WORD_TEST, PHRASE_STUDY, PHRASE_TEST, STUDY_MIX),
@@ -127,11 +129,12 @@ export const APP_MENU_SECTIONS = Object.freeze([
     contentItem('literatureLibrary', '名作に親しむ', '英語・古典・漢文の朗読', settingsOf(READ_ALOUD, WORD_STUDY, CARD_STUDY, STUDY_MIX)),
   ]),
   section('english', '英語の学習', [
-    // 並びは英語アプリのホームと同じ 単語・語源・熟語・構文・文法・英作文・基礎長文・長文・リスニング・ディクテーション・英和辞書（2026-12-10 利用者指定）。
+    // 並びは英語アプリのホームと同じ 単語・語源・熟語・構文・文法・会話表現・英作文・基礎長文・長文・リスニング・ディクテーション・英和辞書（2026-12-10 利用者指定。会話表現は 2026-12-23）。
     englishItem('vocabLevels', '英単語', '級別・分野別・品詞別に学習'),
     englishItem('roots', '語源学習', '語源から関連英単語を一緒に暗記'),
     englishItem('phrases', '熟語・構文', '全2,104項目を検索・復習'),
     englishItem('grammar', '英文法', '級・単元ごとの参考書とテスト'),
+    englishItem('conversation', '会話表現', '英語の町で暮らし、場面に合う言い方を選ぶ'),
     englishItem('writing', '英作文', '書いて使える知識にする'),
     englishItem('basicReading', '基礎長文', '級の語彙で読み、30ルールを学ぶ'),
     englishItem('readingList', '長文読解', '前から読む訳・文法・設問'),

@@ -5,7 +5,7 @@
 //   ・全選択で一覧に出る全部（隠した行を除く）を選び、全解除で外す
 //   ・2つ選んで入れると登録先に入り、選択モードを抜ける
 // もとから押すと選ぶ7教材（英文法・リスニング・ディクテーション・短文解釈・返り点・社会と理科の演習）は、行を押して選ぶと下部に同じ操作が出て、「選んだn問を〜」も残ること、
-// 単語帳に入らない9教材の一覧には操作が出ないこと、空きを超えるときは入れずに知らせることを確かめる。
+// 単語帳に入らない10教材の一覧には操作が出ないこと、空きを超えるときは入れずに知らせることを確かめる。
 // 選択の部品は共通（CatalogWordBookSelect.jsx）なので、画面は一覧の画面の全部を開き、行は先頭の2行で確かめる。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
@@ -204,7 +204,7 @@ test('一覧を確認の各教材の画面で、「選ぶ」→行を選ぶ→�
   assert.equal(checked, LEVELS.length + VOCAB_FIELD_GROUPS.length + 2 + 1 + 3 + 3 + 2 + KOKUGO_VOCAB_DOMAINS.length)
 })
 
-test('教材の一覧（全教材）で、単語帳に入る教材は選んで入れられ、入らない9教材には操作が出ない', async () => {
+test('教材の一覧（全教材）で、単語帳に入る教材は選んで入れられ、入らない10教材には操作が出ない', async () => {
   const problems = []
   const counted = { mode: 0, always: 0, none: 0 }
   for (const content of LEARNING_CONTENTS) {
@@ -225,7 +225,8 @@ test('教材の一覧（全教材）で、単語帳に入る教材は選んで�
     }
   }
   assert.deepEqual(problems.slice(0, 30), [])
-  assert.deepEqual(counted, { mode: 16, always: 7, none: 9 })
+  // 2026-12-23、会話表現（単語帳に入らない）で none が 10（requests/2026-12-23-conversation-story.json）。
+  assert.deepEqual(counted, { mode: 16, always: 7, none: 10 })
 })
 
 test('単語帳の一覧から選んでも、登録先の冊へ入る', async () => {

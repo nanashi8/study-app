@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { conversationTurnsForExpression } from '../src/data/conversation/index.js'
 import { readFileSync } from 'node:fs'
 
 import { createInitialLearningState, todayIndex, useStore } from '../src/store/useStore.js'
@@ -43,6 +44,8 @@ const EXPECTED_COUNTS = Object.freeze({
   etymology: 340,
   reading: 42,
   'basic-reading': 50,
+  // 2026-12-23、会話表現を足した（requests/2026-12-23-conversation-story.json）。
+  conversation: 349,
   writing: 21,
   'koten-vocab': 612,
   'koten-grammar': 130,
@@ -132,9 +135,10 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全32教材・43,442項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全33教材・44,364項目を一覧行へ重複も欠落もなく変換する', () => {
   // 2026-12-11、数学の入試の計算の教材を足して32教材（requests/2026-12-11-math-calc-from-exams.json）。
-  assert.equal(LEARNING_CONTENTS.length, 32)
+  // 2026-12-23、会話表現の教材（349表現）を足して33教材（requests/2026-12-23-conversation-story.json）。
+  assert.equal(LEARNING_CONTENTS.length, 33)
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、資料ごとに設問を2つ以上にするため、選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
@@ -147,7 +151,7 @@ test('全32教材・43,442項目を一覧行へ重複も欠落もなく変換す
   // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
   assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 420
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
-    + 1 + ADDED_HEADWORDS)
+    + 1 + ADDED_HEADWORDS + 349)
   // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
@@ -258,7 +262,7 @@ test('日付を持たない読了記録と、日付を持つ作文・独立テ�
   assert.equal(writingRow.memoryAt, 20_000 * DAY_MS)
 })
 
-test('32教材すべてに既存の学習画面への開始契約と一覧への帰り先がある', () => {
+test('33教材すべてに既存の学習画面への開始契約と一覧への帰り先がある', () => {
   const expectedScreens = {
     vocab: 'vocabStudy',
     usage: 'phraseStudy',
@@ -268,6 +272,7 @@ test('32教材すべてに既存の学習画面への開始契約と一覧への
     etymology: 'etymologyStudy',
     reading: 'readingPrep',
     'basic-reading': 'basicReadingLesson',
+    conversation: 'conversationPlay',
     writing: 'writingPlay',
     'koten-vocab': 'kotenStudy',
     'koten-grammar': 'kotenGrammarStudy',
@@ -312,7 +317,10 @@ test('32教材すべてに既存の学習画面への開始契約と一覧への
       ?? [launch.params.passageId ?? launch.params.exerciseId ?? launch.params.workId ?? launch.params.chapterId]
     const selectedRows = rows
       .slice(0, action.selection === 'one' ? 1 : rows.length)
-    const expectedIds = selectedRows.map((row) => row.id)
+    // 会話表現の一覧の1行は表現で、開く会話にはその表現を選ぶ問題が並ぶ。
+    const expectedIds = content.id === 'conversation'
+      ? [...new Set(selectedRows.flatMap((row) => conversationTurnsForExpression(row.id).map((turn) => turn.id)))]
+      : selectedRows.map((row) => row.id)
     assert.deepEqual(launchedIds, expectedIds, `${content.id}: 選択順`)
   }
 })

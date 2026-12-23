@@ -31,6 +31,8 @@ const DEDICATED_RESULT_SURFACES = [
   ['../src/screens/KanbunStudy.jsx', /if \(done\)/],
   ['../src/screens/KanbunQuiz.jsx', /if \(done\)/],
   ['../src/screens/KanbunKundokuQuiz.jsx', /if \(done\)/],
+  // 2026-12-23、会話表現の会話を終えたときの結果（requests/2026-12-23-conversation-story.json）。
+  ['../src/screens/ConversationPlay.jsx', /if \(finished\)/],
 ]
 
 const RESULT_COPY_FORBIDDEN = /最新が[「『]|今回の間隔アップ|長期定着(?:へ|への)到達|復習の段階|復習段階|定着段階|記憶段階|よく覚えた段階|覚えている見込み|忘れやすさの予測|復習しない場合の予測|覚え具合|復習期限|期限前の語|今日が期限|次の期限|語が期限|優先度/u
@@ -253,7 +255,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // learningContentBuilders.js）、裏の先読み（catalogWarmup.js）、音の準備（useMarkSoundReady.js）で +5（requests/2026-12-22-catalog-response-regression.json）。
   // 2026-12-22、暗記の「10語を含む文章」の下線のない語も押すと意味が出るように、語を押す部品を長文と共通のファイルに分け
   // （src/components/TapWords.jsx）、意味を引く src/lib/wordSentenceGlosses.js を足して +2（requests/2026-12-22-passage-word-tap.json）。
-  assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1 + 5 + 2)
+  assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1 + 5 + 2
+    // 2026-12-23、会話表現の画面3つ（src/screens/Conversation.jsx・ConversationPlay.jsx・ConversationExpressions.jsx）と、進み方・記録の形（src/lib/conversationStory.js・conversationStoryState.js）で 5 増えた（requests/2026-12-23-conversation-story.json）。
+    + 5)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -455,7 +459,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // （requests/2026-12-20-reading-method-with-marks.json）。
     - 2
     // 2026-12-22、暗記の文章で下線のない語も押せるように、語を押す部品を LayeredReadingText.jsx から TapWords.jsx へ分けた。見える文は減らず、コードとコメントの切れ端の数え方が変わって 9 減った（requests/2026-12-22-passage-word-tap.json）。
-    - 9)
+    - 9
+    // 2026-12-23、会話表現の3画面の見出し・説明・ボタンの文と、場面の進み方の部品の文・メニューの行で 107 増えた（requests/2026-12-23-conversation-story.json）。
+    + 107)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -571,7 +577,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-22、現代文のルール・図・解説・画面の欄の名前を言葉の決まり（マーク・タイトル・捉える・繰り返す など）にそろえたので 2 増えた（requests/2026-12-22-gendai-rule-wording.json）。
     + 2
     // 2026-12-22、暗記の文章で下線のない語も押せるように、語を押す部品を LayeredReadingText.jsx から TapWords.jsx へ分けた。見える文は減らず、コードとコメントの切れ端の数え方が変わって 11 減った（requests/2026-12-22-passage-word-tap.json）。
-    - 11)
+    - 11
+    // 2026-12-23、会話表現の3画面の見出し・説明・ボタンの文などで 86 増えた（requests/2026-12-23-conversation-story.json）。
+    + 86)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -745,7 +753,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-20、読解方法に図形を織り交ぜる改訂（英語のルールの「図で確認」と解説の「言い換えを追う」を足し、「本文で使うと」の欄とデータ・現代文の「このルールを使う問題」を消した差し引き）で 1 増えた（requests/2026-12-20-reading-method-with-marks.json）。
     + 1 + 5
     // 2026-12-22、暗記の文章の下線のない語の意味で、TapWords.jsx・wordSentenceGlosses.js・意味の表 glosses.js の3つ増えた（requests/2026-12-22-passage-word-tap.json）。
-    + 3)
+    + 3
+    // 2026-12-23、会話表現の画面3つ・lib 2つと、教材のデータ15ファイル（src/data/conversation/）で 20 増えた（requests/2026-12-23-conversation-story.json）。
+    + 20)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -1036,7 +1046,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-20、現代文の文化論のルールを日本と日本以外の構図に書き直し、言い換えの図解の重なった行（595行）を消したので 2097 減った（requests/2026-12-20-gendai-culture-rule-japan-vs-others.json）。
     - 2097
     // 2026-12-22、同じ変更の切れ端の減りと、意味の表の2つの文字列を合わせて 2 増えた（requests/2026-12-22-passage-word-tap.json）。
-    + 2)
+    + 2
+    // 2026-12-23、会話表現のデータ（349表現・67場面・269問と別の会話の復習269問・人・場所・あいさつ）と画面の文、検査とテストの文で 6814 増えた（requests/2026-12-23-conversation-story.json）。
+    + 6814)
   assert.equal(result.issues.length, 0)
 })
 
@@ -1077,10 +1089,10 @@ test('JSXの地の文を改行でつなぐ所は、つなぎ目の前後が日�
   ])
 })
 
-test('結果画面へ至る全21経路は、回答と次の行動を直接示す日本語だけを使う', () => {
+test('結果画面へ至る全22経路は、回答と次の行動を直接示す日本語だけを使う', () => {
   assert.equal(SHARED_RESULT_ENTRIES.length, 7)
-  assert.equal(DEDICATED_RESULT_SURFACES.length, 14)
-  assert.equal(SHARED_RESULT_ENTRIES.length + DEDICATED_RESULT_SURFACES.length, 21)
+  assert.equal(DEDICATED_RESULT_SURFACES.length, 15)
+  assert.equal(SHARED_RESULT_ENTRIES.length + DEDICATED_RESULT_SURFACES.length, 22)
 
   const sharedSources = SHARED_RESULT_ENTRIES.map((relative) => {
     const source = read(relative)

@@ -9,7 +9,7 @@ import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const readJson = async (relative) => JSON.parse(await readFile(new URL(relative, import.meta.url), 'utf8'))
 
-test('全教材監査台帳は32カテゴリの母数・ゲート・ハッシュ・合否を保持する', async () => {
+test('全教材監査台帳は33カテゴリの母数・ゲート・ハッシュ・合否を保持する', async () => {
   const ledger = await readJson('../docs/audits/content-audit-ledger.json')
   assert.equal(ledger.schemaVersion, 1)
   assert.equal(ledger.result, 'pass')
@@ -19,8 +19,9 @@ test('全教材監査台帳は32カテゴリの母数・ゲート・ハッシュ
   // 2026-12-04、現代文の読解（本文10本・問題30問）で26カテゴリになった（requests/2026-12-04-gendai-reading.json）。
   // 2026-12-11、国語の語彙の漢字の書き（1,006語・1,006問）で27カテゴリ、漢字の読み（997語・997問）で28カテゴリ、四字熟語（962語・962問）で29カテゴリ、ことわざ・慣用句（985語・985問）と抽象語句（987語・987問）で31カテゴリになった（requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 同じ日、数学の入試の計算（420問）で32カテゴリになった（requests/2026-12-11-math-calc-from-exams.json）。
-  assert.equal(ledger.scope.categoryCount, 32)
-  assert.equal(ledger.categories.length, 32)
+  // 2026-12-23、会話表現（349表現・269問）で33カテゴリになった（requests/2026-12-23-conversation-story.json）。
+  assert.equal(ledger.scope.categoryCount, 33)
+  assert.equal(ledger.categories.length, 33)
   // 2026-11-04、地理総合・歴史総合の語句と問題を足し、地理探究・日本史探究を加えて 21,632 から 24,195 項目になった。
   // 2026-11-13、文法の前置詞の3単元に選択問題54問を足して 24,249 項目・24,468 問になった（requests/2026-11-13-grammar-small-units.json）。
   // 2026-11-28、中学の入試の段に実際の公立高校入試をもとにした問題1998問を足した（requests/2026-11-28-junior-exam-questions.json）。
@@ -41,7 +42,9 @@ test('全教材監査台帳は32カテゴリの母数・ゲート・ハッシュ
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
     + 1
     // 2026-12-18、英和辞書で引けなかった基本語を見出し語にした（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-    + ADDED_HEADWORDS)
+    + ADDED_HEADWORDS
+    // 2026-12-23、会話表現の349表現（requests/2026-12-23-conversation-story.json）。
+    + 349)
   // 2026-10-25、数学の歴史のテスト252問を削除した。2026-10-28、基礎長文のルールの問題150問を足した。
   // 2026-11-04、社会の語句（1,417）と演習（1,146）を足して 21,851 から 24,414 問になった。
   // 2026-12-01、中学の社会の文で書く問題580問と語句テスト2,255問を足した。
@@ -56,7 +59,9 @@ test('全教材監査台帳は32カテゴリの母数・ゲート・ハッシュ
     // 2026-12-15、名作にライクロフトの私記を足した（読解チェックの作品として1つ。requests/2026-12-15-ryecroft-literature.json）。
     + 1
     // 2026-12-18、英和辞書で引けなかった基本語を見出し語にした（1語を1問。requests/2026-12-18-dictionary-basic-word-gaps.json）。
-    + ADDED_HEADWORDS)
+    + ADDED_HEADWORDS
+    // 2026-12-23、会話表現の三択269問（requests/2026-12-23-conversation-story.json）。
+    + 269)
   assert.ok(ledger.scope.overallContentSha256)
   assert.ok(ledger.auditImplementation.sha256)
   for (const category of ledger.categories) {

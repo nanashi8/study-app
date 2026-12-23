@@ -15,7 +15,8 @@ import { ALL_WORDS } from '../src/data/vocab.js'
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 
 // 単語帳に入る種類がない教材（読む・書く・解く1件ずつの教材）。
-const NO_DOMAIN = ['reading', 'basic-reading', 'writing', 'gendai', 'literature', 'math', 'math-history', 'math-exam', 'math-calc']
+// 2026-12-23、会話表現は場面の中で学び直す教材（言い直しは町の復習が受け持つ）なので、単語帳には入れない（requests/2026-12-23-conversation-story.json）。
+const NO_DOMAIN = ['reading', 'basic-reading', 'conversation', 'writing', 'gendai', 'literature', 'math', 'math-history', 'math-exam', 'math-calc']
 
 test('単語帳は1冊1,000項目まで入る', () => {
   assert.equal(NOTEBOOK_LIMITS.itemsPerSet, 1000)
@@ -23,7 +24,7 @@ test('単語帳は1冊1,000項目まで入る', () => {
   assert.equal(status.room, 1000)
 })
 
-test('一覧の全教材の全項目が、そのままの ID で単語帳の項目になる（単語帳に入らない9教材を除く）', () => {
+test('一覧の全教材の全項目が、そのままの ID で単語帳の項目になる（単語帳に入らない10教材を除く）', () => {
   let checked = 0
   const missing = []
   for (const content of LEARNING_CONTENTS) {

@@ -237,7 +237,8 @@ test('暗記カード：「覚えた」「まだ」は暗記カードの音、�
 test('完了：学習を終える表示のすべてに完了の音がある', () => {
   // 画面ごとの終わりの表示（if (done) / if (finished) で返す画面）。
   const doneScreens = SCREEN_FILES.filter((file) => /^\s*if \((done|finished)( && completedResult)?\) \{\s*$/m.test(read(file)))
-  assert.equal(doneScreens.length, 25)
+  // 2026-12-23、会話表現の会話の画面（ConversationPlay.jsx）で 26（requests/2026-12-23-conversation-story.json）。
+  assert.equal(doneScreens.length, 26)
   for (const file of doneScreens) {
     const text = read(file)
     const block = text.slice(text.search(/^\s*if \((done|finished)( && completedResult)?\) \{\s*$/m))

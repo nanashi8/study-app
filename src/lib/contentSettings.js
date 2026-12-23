@@ -38,6 +38,7 @@ export function settingScopesUsing(key, scopes = SETTING_SCOPES) {
 export const SCOPE_SCREENS = Object.freeze({
   vocabLevels: ['vocabLevels', 'vocabGroups', 'vocabDecks'],
   vocabSearch: ['vocabSearch'],
+  conversation: ['conversation', 'conversationPlay', 'conversationExpressions'],
   writing: ['writing', 'writingPlay', 'writingExam', 'writingGrammarReview', 'myGrammar'],
   roots: ['roots', 'rootDetail', 'etymologyPack', 'etymologyStudy', 'etymologyQuiz'],
   readingList: ['readingList', 'readingRules', 'readingPrep', 'readingKeyPoints', 'reader', 'readingSummary'],

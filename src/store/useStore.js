@@ -163,6 +163,7 @@ import { appendGrammarReferenceLog, normalizeGrammarReferenceLog } from '../lib/
 import { emptyGrammarDiagnostic } from '../lib/grammarDiagnosticEmpty.js'
 import { appendMathStoryLog, normalizeMathStoryLog } from '../lib/mathStoryLog.js'
 import { appendMathExamLog, normalizeMathExamLog } from '../lib/mathExamLog.js'
+import { CONVERSATION_QUIZ_DOMAIN, emptyConversationStory, normalizeConversationStory } from '../lib/conversationStoryState.js'
 import { appendSubjectPracticeLog, normalizeSubjectPracticeLog } from '../lib/subjectPractice.js'
 import { MATH_EXAM_QUIZ_DOMAIN } from '../lib/mathExam.js'
 import { MATH_CALC_QUIZ_DOMAIN } from '../lib/mathCalc.js'
@@ -353,6 +354,8 @@ export const createInitialLearningState = () => ({
   mathStoryLog: {},
   // 数学の入試演習の問題ごとの記録。{ 問題ID: [{ day, result, seconds }, …] }（古い順・10回まで）
   mathExamLog: {},
+  // 会話表現の滞在の記録（終えた場面・会った人・復習を待つ問題・途中の会話）。形は lib/conversationStoryState.js
+  conversationStory: emptyConversationStory(),
   contentQuizResults: {}, // SRS外教材の教材ID別・直近テスト結果
   // 社会・理科の演習の問題ごとの記録。{ 問題ID: [{ day, result, seconds }, …] }（古い順・10回まで）
   socialPracticeLog: {},
@@ -615,6 +618,7 @@ export function migratePersistedState(persistedState) {
   state.learningAnalytics = normalizeLearningAnalytics(state.learningAnalytics)
   state.contentQuizResults = normalizeContentQuizResults(state.contentQuizResults)
   state.mathExamLog = normalizeMathExamLog(state.mathExamLog)
+  state.conversationStory = normalizeConversationStory(state.conversationStory)
   state.socialPracticeLog = normalizeSubjectPracticeLog(state.socialPracticeLog)
   state.sciencePracticeLog = normalizeSubjectPracticeLog(state.sciencePracticeLog)
   state.stats = { ...freshStats(), ...normalizeLegacyStats(state.stats) }
@@ -699,6 +703,7 @@ export function progressStateFromPayload(payload = {}) {
     contentQuizResults: normalizeContentQuizResults(payload.contentQuizResults),
     socialPracticeLog: normalizeSubjectPracticeLog(payload.socialPracticeLog),
     sciencePracticeLog: normalizeSubjectPracticeLog(payload.sciencePracticeLog),
+    conversationStory: normalizeConversationStory(payload.conversationStory),
     skillStats: payload.skillStats ?? {},
     learningAnalytics: normalizeLearningAnalytics(payload.learningAnalytics),
     diagnosticHistory: payload.diagnosticHistory ?? [],
@@ -1632,6 +1637,19 @@ export const useStore = create(
       recordMathStory: (pageId, result) =>
         set((st) => ({
           mathStoryLog: appendMathStoryLog(st.mathStoryLog, pageId, result, today()),
+        })),
+
+      // 会話表現の滞在の記録を進める（決まりは lib/conversationStory.js）。
+      setConversationStory: (update) =>
+        set((st) => ({ conversationStory: { ...st.conversationStory, ...update(st.conversationStory) } })),
+
+      // 会話表現の1問の結果。ぴったりの言い方を選べたときだけ「正解」として問題ごとの結果に残す。
+      recordConversationAnswer: (turnId, answer) =>
+        set((st) => ({
+          contentQuizResults: recordContentQuizResultState(
+            st.contentQuizResults,
+            { domain: CONVERSATION_QUIZ_DOMAIN, itemId: turnId, correct: answer === 'best' ? 1 : 0, total: 1 },
+          ),
         })),
 
       // 入試演習の1問の結果。自力で正解のときだけ「正解」として問題ごとの結果に残し、

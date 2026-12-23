@@ -16,6 +16,7 @@ export const IN_PROGRESS_SCREENS = Object.freeze(new Set([
   'mathExamSolve',
   'mathCalcSolve',
   'grammarQuiz',
+  'conversationPlay',
   'writingPlay',
   'writingExam',
   'writingGrammarReview',

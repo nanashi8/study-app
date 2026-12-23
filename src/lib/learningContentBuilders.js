@@ -17,6 +17,7 @@ export const srsContent = (id, group, label, unit, screen, items, store, quiz = 
 })
 
 // 1項目に複数の問題がある教材は、quizItems に問題の一覧と単位を渡す。テストのない教材は hasQuiz: false。
+// quizIdsFor は、一覧の1項目に当たる問題の id（渡さなければ項目と同じ id）。
 // reviewingIds は「まだまだ」のように、学んだが理解しきれていない項目（復習中として数える）。
 export const completionContent = (
   id,
@@ -27,7 +28,7 @@ export const completionContent = (
   items,
   completedIds,
   quizDomain = id,
-  { quizItems = null, quizUnit = unit, reviewingIds = null, hasQuiz = true } = {},
+  { quizItems = null, quizUnit = unit, reviewingIds = null, hasQuiz = true, quizIdsFor = null } = {},
 ) => Object.freeze({
   id,
   group,
@@ -42,4 +43,5 @@ export const completionContent = (
   quizItems,
   quizDomain,
   hasQuiz,
+  quizIdsFor,
 })

@@ -382,7 +382,8 @@ test('下端に接する操作欄39実装・追従欄4件・読み上げ欄を�
   // 数学の入試の計算を解く画面（screens/MathCalcSolve.jsx）の「わからない・次の問題へ」の欄で 39（2026-12-11、requests/2026-12-11-math-calc-from-exams.json）。
   // 現代文の本文の画面（screens/GendaiLesson.jsx）の「次の問題へ・解き直す」の欄を④問題の中へ移し、段の切り替えのコントロールに
   // まとめて 38（2026-12-18、requests/2026-12-18-gendai-reading-structure.json）。
-  assert.equal(footerImplementations.length, 38)
+  // 会話表現の会話の画面（screens/ConversationPlay.jsx）の、言い方を選ぶ欄で 39（2026-12-23、requests/2026-12-23-conversation-story.json）。
+  assert.equal(footerImplementations.length, 39)
   assert.ok(footerImplementations.some(({ path }) => path === 'src/components/ReadingSteps.jsx'))
   // 国語の語彙の暗記カード（screens/KokugoVocabStudy.jsx）で 10（2026-12-11、requests/2026-12-11-kokugo-vocab-quiz.json）。
   assert.equal(cardFooterUses, 10)

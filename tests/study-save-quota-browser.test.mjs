@@ -126,9 +126,9 @@ const FILL_LOCAL_STORAGE = () => {
   return used
 }
 
-test('全教材43,442項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
+test('全教材44,364項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
   const { state, itemCount, counts } = buildFullLearningState()
-  assert.equal(LEARNING_CONTENTS.length, 32)
+  assert.equal(LEARNING_CONTENTS.length, 33)
   // 2026-11-04、地理総合・歴史総合の語句と問題を足し、地理探究・日本史探究を加えて 21,632 から 24,195 項目になった。
   // 2026-11-28、中学の入試の段の問題1998問を足して 24,249 から 26,247 項目になった（requests/2026-11-28-junior-exam-questions.json）。
   // 2026-12-01、中学の社会の文で書く問題580問と語句2,255を足して 29,082 項目になった（requests/2026-12-01-junior-social-80.json）。
@@ -151,7 +151,9 @@ test('全教材43,442項目を暗記とテストで学んだ最大の記録（lo
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
     + 1
     // 2026-12-18、英和辞書で引けなかった基本語を見出し語にした（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-    + ADDED_HEADWORDS)
+    + ADDED_HEADWORDS
+    // 2026-12-23、会話表現の349表現を足した（requests/2026-12-23-conversation-story.json）。滞在の記録も2つとも最後まで終えた形で入れる。
+    + 349)
   const text = JSON.stringify({ state, version: 11 })
 
   const { context, page, errors } = await openPhone()
@@ -250,7 +252,8 @@ test('前の版が localStorage に残した記録を、前の版の読み戻し
     }
     // スペルのテストの記録（spellingSrs）で 54（2026-12-11、requests/2026-12-11-vocab-test-meaning-spelling.json）。
     // 2026-12-11、国語の語彙の記録（kokugoVocabSrs）で 55（requests/2026-12-11-kokugo-vocab-quiz.json）。
-    assert.equal(PERSISTED_PROGRESS_FIELDS.length, 55)
+    // 2026-12-23、会話表現の滞在の記録（conversationStory）で 56（requests/2026-12-23-conversation-story.json）。
+    assert.equal(PERSISTED_PROGRESS_FIELDS.length, 56)
     assert.equal(await page.evaluate(() => window.__readIdb()), legacy, '引き継いだ記録をそのまま IndexedDB へ写していない')
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), KEY), null, 'localStorage の古い記録が残った')
     // 読み直しても、IndexedDB から同じ記録が戻る。

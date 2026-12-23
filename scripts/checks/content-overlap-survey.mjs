@@ -18,6 +18,7 @@ import { LEARNING_CONTENTS } from '../../src/lib/learningContentProgress.js'
 import { LEVELS, READING_LEVELS } from '../../src/data/levels.js'
 import { MATH_UNITS, MATH_PROBLEMS } from '../../src/data/math.js'
 import { MATH_EXAM_LEVELS } from '../../src/data/math-exam.js'
+import { CONVERSATION_FUNCTIONS } from '../../src/data/conversation/functions.js'
 import { MATH_CALC_UNIT_IDS } from '../../src/lib/mathCalc.js'
 import { PRACTICE_LEVELS } from '../../src/data/subjects/meta.js'
 import { ALL_SUBJECT_UNITS } from '../../src/data/subjects/index.js'
@@ -68,6 +69,8 @@ const AXES = {
   etymology: [{ name: '語根', of: (item) => item.rootId }],
   reading: [{ name: '級', of: (item) => item.level, values: readingLevelIds }],
   'basic-reading': [{ name: '級', of: (item) => item.level, values: readingLevelIds }, { name: 'テーマ', of: (item) => `${item.level}:${item.theme}` }],
+  // 会話表現（2026-12-23、requests/2026-12-23-conversation-story.json）。高校受験・大学受験の2つの段と、言語の働き。
+  conversation: [{ name: '段', of: (item) => item.stage, values: ['junior', 'senior'] }, { name: '働き', of: (item) => item.fn, values: Object.keys(CONVERSATION_FUNCTIONS) }],
   writing: [{ name: '級', of: (item) => item.level, values: levelIds }],
   // 2026-12-05、実用的な文章（共通テスト型）と、高校入試・大学入試のコースを足した（requests/2026-12-05-gendai-exam-courses.json）。
   gendai: [{ name: '文章の種類', of: (item) => item.kind, values: ['criticism', 'novel', 'essay', 'practical'] }, { name: 'コース', of: (item) => item.course, values: ['high', 'univ'] }],
@@ -252,6 +255,7 @@ export const OVERLAP_SETS = [
       同じ最初の文: () => sameKey([...byId['basic-reading'].items, ...byId.reading.items], (item) => norm(text(item.sentences?.[0]?.en ?? item.sentences?.[0]))),
     },
   },
+  { id: 'conversation', label: '会話表現', title: (item) => item.en, measures: { 同じ表現: () => sameKey(byId.conversation.items, (item) => norm(item.en)), 同じ意味: () => sameKey(byId.conversation.items, (item) => norm(item.ja)) } },
   { id: 'writing', label: '英作文', title: (item) => item.title, measures: { 同じ題名・課題: () => sameKey(byId.writing.items, (item) => [norm(item.title), norm(text(item.task))]) } },
   { id: 'gendai', label: '現代文の読解', title: (item) => item.title, measures: { 同じ題名: () => sameKey(byId.gendai.items, (item) => norm(item.title)), 同じ最初の文: () => sameKey(byId.gendai.items, (item) => norm(item.sentences?.[0]?.text ?? '')) } },
   { id: 'literature', label: '名作に親しむ', title: (item) => item.title, measures: { 同じ題名: () => sameKey(byId.literature.items, (item) => norm(item.title)) } },
@@ -344,6 +348,14 @@ const same = (note) => D('same', 'same', note)
 
 // 拾った組の分け方（2026-10-02 に1組ずつ読んで決めた）。キーは「物差しの組の id:id|id」（id は文字の順）。
 export const OTHER_PAIRS = {
+  // 2026-12-23 会話表現の、和訳が同じになる言い方の組（requests/2026-12-23-conversation-story.json）。使う相手・場面がちがうので、どれも別の表現として学ぶ
+  "conversation:my-pleasure|youre-welcome": diff('similar', 'お礼への返事。My pleasure. は「お役に立ててうれしい」とていねい、You’re welcome. はふつうの返事'),
+  'conversation:not-at-all|youre-welcome': diff('similar', 'お礼への返事。Not at all. は「とんでもない」と打ち消す言い方で、You’re welcome. はふつうの返事'),
+  'conversation:my-pleasure|not-at-all': diff('similar', 'お礼への返事。My pleasure. は喜んでしたと伝え、Not at all. は礼にはおよばないと打ち消す'),
+  'conversation:shall-i|would-you-like-me-to': diff('similar', '手伝いの申し出。Shall I ~? は気軽、Would you like me to ~? は相手の希望を聞くていねいな言い方'),
+  'conversation:do-you-mind-if|is-it-all-right-if': diff('similar', '許可を求める言い方。Do you mind if ~? は「気にしますか」と聞くので、よいときの返事が No になる'),
+  'conversation:never-mind|no-worries': diff('similar', 'Never mind. は「気にしないで・もういいよ」と話を打ち切るときにも使い、No worries. はお礼・おわびへの気軽な返事'),
+  'conversation:what-if|what-would-you-do-if': diff('similar', 'What if ~? は「もし〜だったらどうなる」と場合を持ち出し、What would you do if ~? は相手ならどうするかを聞く'),
   // 2026-12-18 英和辞書の抜けを埋めた見出し語の組（requests/2026-12-18-dictionary-basic-word-gaps.json）
   'vocab:bacteria|bacterium': form('bacterium は bacteria の単数形。bacteria（準1級）は複数形で「細菌」をまとめて言い、bacterium（1級）は細菌1つを言う。辞書で単数形を引けるように見出しにした'),
   'vocab:chord|cord': diff('spelling', 'chord（和音）と cord（ひも・電気のコード）は同じ発音でつづりの h だけが違う別の語。カタカナではどちらもコードになり、訳語が重なる'),

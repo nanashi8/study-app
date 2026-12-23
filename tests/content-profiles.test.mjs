@@ -7,11 +7,12 @@ import { spawnSync } from 'node:child_process'
 import { LEARNING_CONTENTS } from '../src/lib/learningContentProgress.js'
 import { PROFILES, contentProfile, profilesForFiles, screenFiles } from '../scripts/content-profiles.mjs'
 
-test('全32教材が表にあり、表にあるのは今の教材だけ', () => {
+test('全33教材が表にあり、表にあるのは今の教材だけ', () => {
   const ids = LEARNING_CONTENTS.map((content) => content.id).sort()
   // 2026-12-11、国語の語彙の漢字の書き・漢字の読み・四字熟語・ことわざ・慣用句・抽象語句を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 2026-12-11、数学の入試の計算を足した（requests/2026-12-11-math-calc-from-exams.json）。
-  assert.equal(ids.length, 32)
+  // 2026-12-23、会話表現を足した（requests/2026-12-23-conversation-story.json）。
+  assert.equal(ids.length, 33)
   assert.deepEqual(Object.keys(PROFILES).sort(), ids)
 })
 

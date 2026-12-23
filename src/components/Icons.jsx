@@ -22,6 +22,7 @@ const base = (path, props, opts = {}) => {
 
 export const Home = (p) => base(<><path d="M3 11.5 12 4l9 7.5" /><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9" /></>, p)
 export const Book = (p) => base(<><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" /><path d="M4 5.5V20" /></>, p)
+export const Chat = (p) => base(<><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" /><path d="M8 9.5h8" /><path d="M8 13h5" /></>, p)
 export const Cards = (p) => base(<><rect x="3" y="7" width="14" height="13" rx="2.5" /><path d="M7 4h11a2 2 0 0 1 2 2v10" /></>, p)
 export const Bookmark = (p) => base(<path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1z" />, p)
 export const BookmarkFilled = (p) => base(<path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1z" />, { ...p, fill: 'currentColor' })

@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+// 会話表現の教材（src/data/conversation）の検査と、全文を通しで読んだ記録（docs/audits/conversation-story-review.json）の道具。
+// 依頼台帳 requests/2026-12-23-conversation-story.json の all-read。テストは tests/conversation-story-review.test.mjs。
+//
+//   読むこと：せりふが前後とつながっているか、ぴったりの答えが1つに決まるか（惜しい・ちがう答えも正解にならないか）、
+//   英語が自然か、和訳がずれていないか、理由がその選択肢のことを言っているか、相手の返事が選んだ言い方を受けているか、
+//   話す人の役どころと言葉遣いが合っているか、復習の別の会話が初めて読んでも分かるか。
+//
+//   node scripts/checks/conversation-story.mjs                … 記録と今の中身の食いちがいを並べる
+//   node scripts/checks/conversation-story.mjs --show j2-08 … … 問題の全文を読みやすく並べる（場面の id でもよい）
+//   node scripts/checks/conversation-story.mjs --stamp j2-08 … … 読み直したものの指紋を押す（--stamp all で全部）
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+import { CONVERSATION_EPISODES, CONVERSATION_EXPRESSIONS, CONVERSATION_TURNS } from '../../src/data/conversation/index.js'
+import { CONVERSATION_GREETINGS, CONVERSATION_PARTINGS, CONVERSATION_REMARKS } from '../../src/data/conversation/greetings.js'
+import { CONVERSATION_PEOPLE, CONVERSATION_PLACES } from '../../src/data/conversation/people.js'
+import { CONVERSATION_FUNCTION_GROUPS, CONVERSATION_SCENES } from '../../src/data/conversation/functions.js'
+import { CONVERSATION_SKILLS, CONVERSATION_STAYS } from '../../src/data/conversation/stays.js'
+
+const REVIEW_PATH = new URL('../../docs/audits/conversation-story-review.json', import.meta.url)
+const fingerprint = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16)
+
+/** 読む単位の全件：問題（別の会話の復習も含む）・場面の始まりと終わり・表現の解説・滞在と人とあいさつの言葉。 */
+export function conversationReviewUnits() {
+  return new Map([
+    ...CONVERSATION_TURNS.map((turn) => [turn.id, turn]),
+    ...CONVERSATION_EPISODES.map(({ turns, ...episode }) => [episode.id, { ...episode, turns: turns.map((turn) => turn.id) }]),
+    ...CONVERSATION_EXPRESSIONS.map((item) => [`x:${item.id}`, item]),
+    ...Object.values(CONVERSATION_STAYS).map((stay) => [`stay:${stay.id}`, stay]),
+    ['skills', CONVERSATION_SKILLS],
+    ['people', { CONVERSATION_PEOPLE, CONVERSATION_PLACES }],
+    ['functions', { CONVERSATION_FUNCTION_GROUPS, CONVERSATION_SCENES }],
+    ['greetings', { CONVERSATION_GREETINGS, CONVERSATION_REMARKS, CONVERSATION_PARTINGS }],
+  ])
+}
+
+export const readConversationReview = () => (existsSync(REVIEW_PATH) ? JSON.parse(readFileSync(REVIEW_PATH, 'utf8')) : { read: {}, fixes: [] })
+
+export function conversationReviewProblems(ledger = readConversationReview()) {
+  const units = conversationReviewUnits()
+  const problems = []
+  for (const [id, value] of units) {
+    const recorded = ledger.read?.[id]
+    if (!recorded) problems.push(`${id}: 読んだ記録がない`)
+    else if (recorded !== fingerprint(value)) problems.push(`${id}: 読んだあとに変わった（読み直して --stamp ${id}）`)
+  }
+  for (const id of Object.keys(ledger.read ?? {})) if (!units.has(id)) problems.push(`${id}: 記録にあるが、教材にない`)
+  for (const [index, fix] of (ledger.fixes ?? []).entries()) {
+    if (!fix.where?.length || !fix.what?.trim() || !fix.fix?.trim()) problems.push(`fixes[${index}]: where・what（見つけたこと）・fix（直し方）がそろっていない`)
+    for (const id of fix.where ?? []) if (!units.has(id)) problems.push(`fixes[${index}]: ${id} は教材にない`)
+  }
+  return problems
+}
+
+const nameOf = (who) => CONVERSATION_PEOPLE[who].name || '（場面）'
+
+function show(turn) {
+  const line = ({ who, en, ja }) => `  ${nameOf(who)}: ${en ?? ''} ／ ${ja}`
+  return [
+    `■ ${turn.id}（${turn.episode}） ${turn.expressions.join('・')}`,
+    ...turn.cue.map(line),
+    `  ＞ ${turn.goal}`,
+    ...turn.choices.map((choice) => `  [${choice.grade}] ${choice.en} ／ ${choice.ja}\n      返事: ${choice.reply.en} ／ ${choice.reply.ja}\n      理由: ${choice.why}`),
+    `  復習：${turn.again.setup}`,
+    ...turn.again.cue.map(line),
+    `  ＞ ${turn.again.goal}`,
+    ...turn.again.choices.map((choice) => `  [${choice.grade}] ${choice.en} ／ ${choice.ja} … ${choice.why}`),
+  ].join('\n')
+}
+
+const runDirectly = Boolean(process.argv[1]) && import.meta.url === pathToFileURL(process.argv[1]).href
+if (runDirectly) {
+  const [mode, ...ids] = process.argv.slice(2)
+  const ledger = readConversationReview()
+  if (mode === '--show') {
+    console.log(CONVERSATION_TURNS.filter((turn) => ids.includes(turn.id) || ids.includes(turn.episode)).map(show).join('\n\n'))
+  } else if (mode === '--stamp') {
+    const units = conversationReviewUnits()
+    const targets = ids.includes('all') ? [...units.keys()] : ids
+    for (const id of targets) if (!units.has(id)) throw new Error(`教材にない: ${id}`)
+    const read = { ...ledger.read, ...Object.fromEntries(targets.map((id) => [id, fingerprint(units.get(id))])) }
+    const next = {
+      readMe: '会話表現の教材の全文を通しで読んだ記録。read は 問題（別の会話の復習も含む）・場面・表現・滞在・人・あいさつ ごとの中身の指紋、fixes は読んで直したこと。中身を変えたら読み直して node scripts/checks/conversation-story.mjs --stamp <id>。',
+      read: Object.fromEntries([...units.keys()].filter((id) => read[id]).map((id) => [id, read[id]])),
+      fixes: ledger.fixes ?? [],
+    }
+    writeFileSync(REVIEW_PATH, `${JSON.stringify(next, null, 2)}\n`)
+    console.log(`押した記録 ${Object.keys(next.read).length}件`)
+  } else {
+    const problems = conversationReviewProblems(ledger)
+    if (problems.length) {
+      console.error(`❌ 会話表現の読んだ記録と中身が合わない ${problems.length}件\n${problems.slice(0, 40).join('\n')}`)
+      process.exitCode = 1
+    } else {
+      console.log(`✅ 会話表現：表現${CONVERSATION_EXPRESSIONS.length}・場面${CONVERSATION_EPISODES.length}・問題${CONVERSATION_TURNS.length}（別の会話の復習も同じ数）を読んだ記録が、今の中身と合っています`)
+    }
+  }
+}

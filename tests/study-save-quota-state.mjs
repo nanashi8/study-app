@@ -9,6 +9,8 @@ import { LEARNING_CONTENTS } from '../src/lib/learningContentProgress.js'
 import { selectProgressState } from '../src/lib/progressCode.js'
 import { SUBJECTS } from '../src/data/subjects/meta.js'
 import { useStore } from '../src/store/useStore.js'
+import { advanceSession, answerSession, finishSession, openScenes, sessionComplete, startScene } from '../src/lib/conversationStory.js'
+import { emptyConversationStay } from '../src/lib/conversationStoryState.js'
 
 const MEMORY_RESULTS = ['remembered', 'forgot', 'remembered', 'remembered', 'forgot']
 const TEST_RESULTS = ['correct', 'wrong', 'correct', 'wrong', 'correct']
@@ -23,6 +25,22 @@ function fullSrsEntry(store) {
   const { [probe]: _removed, ...rest } = store.getState().srs
   store.setState({ srs: rest })
   return entry
+}
+
+/** 会話表現の滞在を最後まで終えた記録。全部の問題をまちがえて、言い直しを待つ問題をいちばん多くする。 */
+function finishedConversationStay(stayId) {
+  let stay = emptyConversationStay()
+  for (;;) {
+    const [next] = openScenes(stayId, stay)
+    if (!next) return stay
+    let session = startScene(stayId, stay, next.id)
+    for (;;) {
+      session = answerSession(session, 'miss')
+      if (sessionComplete(session)) break
+      session = advanceSession(session)
+    }
+    stay = finishSession(stay, session).stay
+  }
 }
 
 /**
@@ -80,5 +98,6 @@ export function buildFullLearningState() {
       for (const question of content.quizItems) state().recordContentQuizResult(content.quizDomain, question.id, 1, 1)
     }
   }
+  state().setConversationStory(() => ({ stays: { first: finishedConversationStay('first'), second: finishedConversationStay('second') } }))
   return { state: selectProgressState(state()), itemCount, counts }
 }

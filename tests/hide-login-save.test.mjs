@@ -44,6 +44,8 @@ const EXPECTED_ROWS = [
   ['english', 'roots', '語源学習'],
   ['english', 'phrases', '熟語・構文'],
   ['english', 'grammar', '英文法'],
+  // 2026-12-23、会話表現の行（requests/2026-12-23-conversation-story.json）。
+  ['english', 'conversation', '会話表現'],
   ['english', 'writing', '英作文'],
   ['english', 'basicReading', '基礎長文'],
   ['english', 'readingList', '長文読解'],
@@ -231,7 +233,7 @@ test('アカウントの表示とログイン画面は、どこからも開け�
   assert.ok(!existsSync(join(ROOT, 'src/screens/Login.jsx')))
   const screenMap = app.slice(app.indexOf('const SCREENS = {'), app.indexOf('// 全公開画面'))
   const routes = [...screenMap.matchAll(/^ {2}([A-Za-z][A-Za-z0-9]*):/gm)].map((match) => match[1])
-  assert.equal(routes.length, 105) // 現代文の読解の要点で 105（2026-12-18、requests/2026-12-18-gendai-reading-structure.json）、語の成り立ちの元の語から開く同じ語源の単語の一覧で 104（2026-12-17、requests/2026-12-17-etymology-origin-word-lists.json）、国語辞書の画面で 103（2026-12-12）、数学の入試の計算の2画面で 102（2026-12-11）、国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）、現代文アプリの3画面で 95（2026-12-04）、 出典の画面を外して 91 から 90（2026-11-04）、文法の実力診断の画面で 91（2026-11-13）、語形変化の学習ページで 92（2026-11-26）
+  assert.equal(routes.length, 108) // 会話表現の3画面で 108（2026-12-23、requests/2026-12-23-conversation-story.json）、現代文の読解の要点で 105（2026-12-18、requests/2026-12-18-gendai-reading-structure.json）、語の成り立ちの元の語から開く同じ語源の単語の一覧で 104（2026-12-17、requests/2026-12-17-etymology-origin-word-lists.json）、国語辞書の画面で 103（2026-12-12）、数学の入試の計算の2画面で 102（2026-12-11）、国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）、現代文アプリの3画面で 95（2026-12-04）、 出典の画面を外して 91 から 90（2026-11-04）、文法の実力診断の画面で 91（2026-11-13）、語形変化の学習ページで 92（2026-11-26）
   assert.ok(!routes.includes('login'))
   assert.doesNotMatch(app, /LoginScreen|screens\/Login/)
 

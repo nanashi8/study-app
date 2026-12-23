@@ -125,6 +125,9 @@ const GrammarStrandReferenceScreen = lazyScreen(
   () => import('./screens/GrammarStrandReference.jsx'),
   'GrammarStrandReferenceScreen',
 )
+const ConversationScreen = lazyScreen(() => import('./screens/Conversation.jsx'), 'ConversationScreen')
+const ConversationPlayScreen = lazyScreen(() => import('./screens/ConversationPlay.jsx'), 'ConversationPlayScreen')
+const ConversationExpressionsScreen = lazyScreen(() => import('./screens/ConversationExpressions.jsx'), 'ConversationExpressionsScreen')
 const WritingScreen = lazyScreen(() => import('./screens/Writing.jsx'), 'WritingScreen')
 const WritingPlayScreen = lazyScreen(() => import('./screens/WritingPlay.jsx'), 'WritingPlayScreen')
 const WritingExamScreen = lazyScreen(() => import('./screens/WritingExam.jsx'), 'WritingExamScreen')
@@ -259,6 +262,9 @@ const SCREENS = {
   grammarReference: GrammarReferenceScreen,
   inflectionStudy: InflectionStudyScreen,
   grammarStrandReference: GrammarStrandReferenceScreen,
+  conversation: ConversationScreen,
+  conversationPlay: ConversationPlayScreen,
+  conversationExpressions: ConversationExpressionsScreen,
   writing: WritingScreen,
   writingPlay: WritingPlayScreen,
   writingExam: WritingExamScreen,

@@ -1,0 +1,879 @@
+{
+  "readMe": "会話表現の教材の学習範囲の台帳（requests/2026-12-23-conversation-story.json の range-covered）。curriculum は学習指導要領（中学校・高等学校の外国語）の言語の使用場面と言語の働きの全項目と、教材の場面の印（tags）・働き（fn）との対応。request は依頼の文にある場面。phrases は熟語・構文の教材のうち会話の言い方の全件で、expressions＝覚える表現として出す、text＝会話の本文にこの形で出る、reason＝ここでは出さない理由。variants は、覚える表現が形を変えて会話に出る問題と、出ている形（main＝場面の会話、again＝別の会話の復習）。 contrast は、そこでは「惜しい」の選択肢として出し（友だちには合うが教授には合わない、など）、もう片方（場面の会話か、別の会話の復習）でぴったりの答えになる表現と、その問題。",
+  "curriculum": {
+    "junior": {
+      "scenes": [
+        [
+          "家庭での生活",
+          [
+            "home"
+          ]
+        ],
+        [
+          "学校での学習や活動",
+          [
+            "school"
+          ]
+        ],
+        [
+          "地域の行事",
+          [
+            "community"
+          ]
+        ],
+        [
+          "自己紹介",
+          [
+            "intro"
+          ]
+        ],
+        [
+          "買物",
+          [
+            "shopping"
+          ]
+        ],
+        [
+          "食事",
+          [
+            "meal"
+          ]
+        ],
+        [
+          "道案内",
+          [
+            "directions"
+          ]
+        ],
+        [
+          "旅行",
+          [
+            "travel"
+          ]
+        ],
+        [
+          "電話での対応",
+          [
+            "phone"
+          ]
+        ],
+        [
+          "手紙や電子メールのやり取り",
+          [
+            "mail"
+          ]
+        ]
+      ],
+      "functions": [
+        [
+          "話し掛ける",
+          "call"
+        ],
+        [
+          "相づちを打つ",
+          "aizuchi"
+        ],
+        [
+          "聞き直す",
+          "askback"
+        ],
+        [
+          "繰り返す",
+          "repeat"
+        ],
+        [
+          "礼を言う",
+          "thank"
+        ],
+        [
+          "苦情を言う",
+          "complain"
+        ],
+        [
+          "褒める",
+          "praise"
+        ],
+        [
+          "謝る",
+          "apologize"
+        ],
+        [
+          "歓迎する",
+          "welcome"
+        ],
+        [
+          "説明する",
+          "explain"
+        ],
+        [
+          "報告する",
+          "report"
+        ],
+        [
+          "発表する",
+          "present"
+        ],
+        [
+          "描写する",
+          "describe"
+        ],
+        [
+          "申し出る",
+          "offer"
+        ],
+        [
+          "約束する",
+          "promise"
+        ],
+        [
+          "意見を言う",
+          "opinion"
+        ],
+        [
+          "賛成する",
+          "agree"
+        ],
+        [
+          "反対する",
+          "disagree"
+        ],
+        [
+          "承諾する",
+          "accept"
+        ],
+        [
+          "断る",
+          "decline"
+        ],
+        [
+          "仮定する",
+          "suppose"
+        ],
+        [
+          "質問する",
+          "ask"
+        ],
+        [
+          "依頼する",
+          "request"
+        ],
+        [
+          "招待する",
+          "invite"
+        ],
+        [
+          "命令する",
+          "order"
+        ]
+      ]
+    },
+    "senior": {
+      "scenes": [
+        [
+          "家庭での生活",
+          [
+            "home"
+          ]
+        ],
+        [
+          "学校での学習や活動",
+          [
+            "school"
+          ]
+        ],
+        [
+          "地域での活動",
+          [
+            "community"
+          ]
+        ],
+        [
+          "職場での活動",
+          [
+            "workplace"
+          ]
+        ],
+        [
+          "買物",
+          [
+            "shopping"
+          ]
+        ],
+        [
+          "食事",
+          [
+            "meal"
+          ]
+        ],
+        [
+          "旅行",
+          [
+            "travel"
+          ]
+        ],
+        [
+          "電話での応対",
+          [
+            "phone"
+          ]
+        ],
+        [
+          "手紙や電子メールのやり取り",
+          [
+            "mail"
+          ]
+        ]
+      ],
+      "functions": [
+        [
+          "相づちを打つ",
+          "aizuchi"
+        ],
+        [
+          "聞き直す",
+          "askback"
+        ],
+        [
+          "繰り返す",
+          "repeat"
+        ],
+        [
+          "言い換える",
+          "rephrase"
+        ],
+        [
+          "話題を発展させる",
+          "develop"
+        ],
+        [
+          "話題を変える",
+          "shift"
+        ],
+        [
+          "共感する",
+          "empathize"
+        ],
+        [
+          "褒める",
+          "praise"
+        ],
+        [
+          "謝る",
+          "apologize"
+        ],
+        [
+          "感謝する",
+          "thank"
+        ],
+        [
+          "望む",
+          "hope"
+        ],
+        [
+          "驚く",
+          "surprise"
+        ],
+        [
+          "心配する",
+          "worry"
+        ],
+        [
+          "説明する",
+          "explain"
+        ],
+        [
+          "報告する",
+          "report"
+        ],
+        [
+          "描写する",
+          "describe"
+        ],
+        [
+          "理由を述べる",
+          "reason"
+        ],
+        [
+          "要約する",
+          "summarize"
+        ],
+        [
+          "訂正する",
+          "correct"
+        ],
+        [
+          "提案する",
+          "propose"
+        ],
+        [
+          "申し出る",
+          "offer"
+        ],
+        [
+          "賛成する",
+          "agree"
+        ],
+        [
+          "反対する",
+          "disagree"
+        ],
+        [
+          "承諾する",
+          "accept"
+        ],
+        [
+          "断る",
+          "decline"
+        ],
+        [
+          "主張する",
+          "assert"
+        ],
+        [
+          "推論する",
+          "infer"
+        ],
+        [
+          "仮定する",
+          "suppose"
+        ],
+        [
+          "質問する",
+          "ask"
+        ],
+        [
+          "依頼する",
+          "request"
+        ],
+        [
+          "誘う",
+          "invite"
+        ],
+        [
+          "許可する",
+          "permit"
+        ],
+        [
+          "助言する",
+          "advise"
+        ],
+        [
+          "命令する",
+          "order"
+        ],
+        [
+          "注意をひく",
+          "attention"
+        ],
+        [
+          "説得する",
+          "persuade"
+        ]
+      ]
+    }
+  },
+  "request": [
+    [
+      "世間話",
+      "smalltalk"
+    ],
+    [
+      "日常会話",
+      "daily"
+    ],
+    [
+      "若者の表現",
+      "casual"
+    ],
+    [
+      "買い物",
+      "shopping"
+    ],
+    [
+      "ビジネス",
+      "business"
+    ],
+    [
+      "学校",
+      "school"
+    ],
+    [
+      "先生との会話",
+      "teacher"
+    ],
+    [
+      "言葉遣いの誤りや場面に応じた返し",
+      "manners"
+    ]
+  ],
+  "phrases": {
+    "apologize for": {
+      "expressions": [
+        "i-apologize-for"
+      ]
+    },
+    "speak to": {
+      "expressions": [
+        "may-i-speak-to"
+      ]
+    },
+    "call back": {
+      "expressions": [
+        "call-back"
+      ]
+    },
+    "you're welcome": {
+      "expressions": [
+        "youre-welcome"
+      ]
+    },
+    "hold on": {
+      "expressions": [
+        "hold-on"
+      ]
+    },
+    "thank A for B": {
+      "expressions": [
+        "thank-you-for"
+      ]
+    },
+    "take a seat": {
+      "expressions": [
+        "take-a-seat"
+      ]
+    },
+    "get back to": {
+      "expressions": [
+        "get-back-to"
+      ]
+    },
+    "count on": {
+      "expressions": [
+        "count-on-me"
+      ]
+    },
+    "put through": {
+      "expressions": [
+        "put-through"
+      ]
+    },
+    "by all means": {
+      "expressions": [
+        "by-all-means"
+      ]
+    },
+    "All right.": {
+      "expressions": [
+        "all-right"
+      ]
+    },
+    "ask ~ a favor": {
+      "expressions": [
+        "do-me-a-favor"
+      ]
+    },
+    "at ~'s convenience": {
+      "expressions": [
+        "at-your-convenience"
+      ]
+    },
+    "at short notice": {
+      "expressions": [
+        "at-short-notice"
+      ]
+    },
+    "be all ears": {
+      "expressions": [
+        "all-ears"
+      ]
+    },
+    "be fed up with": {
+      "expressions": [
+        "fed-up-with"
+      ]
+    },
+    "by any chance": {
+      "expressions": [
+        "by-any-chance"
+      ]
+    },
+    "call it a day": {
+      "expressions": [
+        "call-it-a-day"
+      ]
+    },
+    "Call me ~ .": {
+      "expressions": [
+        "call-me"
+      ]
+    },
+    "Can I ~ ?": {
+      "expressions": [
+        "leave-message",
+        "take-pictures"
+      ]
+    },
+    "Can you ~ ?": {
+      "expressions": [
+        "can-you-help"
+      ]
+    },
+    "come to think of it": {
+      "expressions": [
+        "come-to-think-of-it"
+      ]
+    },
+    "could use": {
+      "expressions": [
+        "could-use"
+      ]
+    },
+    "Could you ~ ?": {
+      "expressions": [
+        "say-that-again",
+        "do-me-a-favor"
+      ]
+    },
+    "Excuse me.": {
+      "expressions": [
+        "excuse-me"
+      ]
+    },
+    "feel sorry for": {
+      "expressions": [
+        "feel-sorry-for"
+      ]
+    },
+    "How come ~ ?": {
+      "expressions": [
+        "how-come"
+      ]
+    },
+    "I'm afraid not.": {
+      "expressions": [
+        "im-afraid-not"
+      ]
+    },
+    "in person": {
+      "expressions": [
+        "in-person"
+      ]
+    },
+    "It couldn't be better.": {
+      "expressions": [
+        "couldnt-be-better"
+      ]
+    },
+    "It is no wonder that": {
+      "expressions": [
+        "no-wonder"
+      ]
+    },
+    "Just a moment.": {
+      "expressions": [
+        "just-a-moment"
+      ]
+    },
+    "Me, too.": {
+      "expressions": [
+        "me-too"
+      ]
+    },
+    "My pleasure.": {
+      "expressions": [
+        "my-pleasure"
+      ]
+    },
+    "Nice to meet you.": {
+      "expressions": [
+        "nice-to-meet"
+      ]
+    },
+    "No problem.": {
+      "expressions": [
+        "no-problem"
+      ]
+    },
+    "No, thank you.": {
+      "expressions": [
+        "im-full"
+      ]
+    },
+    "not ... in the least": {
+      "expressions": [
+        "not-in-the-least"
+      ]
+    },
+    "Pardon me?": {
+      "expressions": [
+        "pardon"
+      ]
+    },
+    "sort of / kind of": {
+      "expressions": [
+        "lame-kinda"
+      ]
+    },
+    "turn in": {
+      "expressions": [
+        "fill-out-hand-in"
+      ]
+    },
+    "What's up?": {
+      "expressions": [
+        "whats-up"
+      ]
+    },
+    "would like A to do": {
+      "expressions": [
+        "id-like-you-to",
+        "would-you-like-me-to"
+      ]
+    },
+    "would like to": {
+      "expressions": [
+        "talk-about",
+        "check-in"
+      ]
+    },
+    "You're kidding me.": {
+      "expressions": [
+        "youre-kidding-me"
+      ]
+    },
+    "Thank you.": {
+      "expressions": [
+        "thank-you-for"
+      ]
+    },
+    "Thanks for ~ .": {
+      "expressions": [
+        "thank-you-for"
+      ]
+    },
+    "May I ~ ?": {
+      "expressions": [
+        "may-i"
+      ]
+    },
+    "Will you ~ ?": {
+      "expressions": [
+        "will-you"
+      ]
+    },
+    "Would you ~ ?": {
+      "expressions": [
+        "would-you-like"
+      ]
+    },
+    "Would you like to ~ ?": {
+      "expressions": [
+        "would-you-like-to"
+      ]
+    },
+    "How are you?": {
+      "expressions": [
+        "how-have-you-been",
+        "hows-it-going"
+      ]
+    },
+    "of course": {
+      "text": "of course"
+    },
+    "ask for": {
+      "text": "ask for"
+    },
+    "thanks to": {
+      "text": "thanks to you"
+    },
+    "hang up": {
+      "text": "hang up"
+    },
+    "write back": {
+      "text": "write back"
+    },
+    "for sure": {
+      "text": "for sure"
+    },
+    "on the phone": {
+      "text": "on the phone"
+    },
+    "stick around": {
+      "text": "stick around"
+    },
+    "throw up": {
+      "text": "threw up"
+    },
+    "talk to": {
+      "text": "talk to"
+    },
+    "go with": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "apologize to": {
+      "reason": "おわびの言い方は I apologize for ~. で学ぶ。相手を示す to は、その解説に書いた"
+    },
+    "be responsible for": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "answer the phone": {
+      "reason": "電話に出る動作の名前。電話に出たときの言い方は This is ~ speaking. などで学ぶ"
+    },
+    "call up": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "talk with": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "call on": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "cut off": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "be grateful to A for B": {
+      "reason": "お礼の決まった言い方は Thank you for ~. と I really appreciate it. で学ぶ。書き言葉に多い"
+    },
+    "be thankful for": {
+      "reason": "お礼の決まった言い方は Thank you for ~. と I really appreciate it. で学ぶ"
+    },
+    "reply to": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "respond to": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "break in": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "break off": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "call in": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "cut in": {
+      "reason": "会話に入るときの言い方は I'm sorry to interrupt, but ~. で学ぶ"
+    },
+    "get through": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "get at": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "get through to": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "in response to": {
+      "reason": "会話の決まり文句ではなく、文をつなぐ・くわしくする熟語。熟語の教材で学ぶ"
+    },
+    "all of a sudden": {
+      "reason": "会話の決まり文句ではなく、文をつなぐ・くわしくする熟語。熟語の教材で学ぶ"
+    },
+    "be all the rage": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "bother to do": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "cannot ~ too": {
+      "reason": "会話の決まり文句ではなく、文をつなぐ・くわしくする熟語。熟語の教材で学ぶ"
+    },
+    "come by": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "down the road": {
+      "reason": "会話の決まり文句ではなく、文をつなぐ・くわしくする熟語。熟語の教材で学ぶ"
+    },
+    "get even with": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "hit it off with": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "not all that": {
+      "reason": "会話の決まり文句ではなく、文をつなぐ・くわしくする熟語。熟語の教材で学ぶ"
+    },
+    "now that": {
+      "reason": "会話の決まり文句ではなく、文をつなぐ・くわしくする熟語。熟語の教材で学ぶ"
+    },
+    "right as rain": {
+      "reason": "今の会話ではあまり使わない古めの言い方。具合がよくなったことは I feel much better. で学ぶ"
+    },
+    "tell on": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "The chances are that": {
+      "reason": "会話の決まり文句ではなく、文をつなぐ・くわしくする熟語。熟語の教材で学ぶ"
+    },
+    "ask A to do": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    },
+    "like to do": {
+      "reason": "会話の決まり文句ではなく、文の中で使う動詞の熟語。熟語の教材で学ぶ"
+    }
+  },
+  "variants": {
+    "main": {
+      "j2-11": "What can I do?",
+      "s3-08": "I’ll have him get back to you"
+    },
+    "again": {
+      "j1-06": "Just call me Sora.",
+      "j1-17": "How much are they?",
+      "j2-23": "For three days.",
+      "j2-28": "We’ll meet at the entrance.",
+      "j3-08": "Two tickets for Space Dogs, please.",
+      "j3-10": "I left my key at school.",
+      "j3-12": "I’m just looking.",
+      "j3-20": "I ordered hot chocolate.",
+      "j3-23": "May I take a picture of the stage?",
+      "j3-26": "doesn’t work",
+      "j3-29": "Help yourself to anything on the table!",
+      "j3-32": "Good night, Grace.",
+      "j4-14": "If I were you, I’d visit both clubs.",
+      "j4-28": "Thank you! I’m happy you like it.",
+      "j4-30": "I miss my family very much.",
+      "s1-02": "Neither can I.",
+      "s1-05": "I’m in!",
+      "s1-24": "It’s kinda weird",
+      "s2-01": "Would you prefer to sit inside or outside?",
+      "s2-02": "Would you like to check it?",
+      "s2-03": "I’m afraid I was sitting here.",
+      "s2-05": "we have a reservation under Carter",
+      "s2-07": "I’d like a wake-up call at five thirty, please.",
+      "s2-08": "Could you keep it until five?",
+      "s2-11": "Just the check, please.",
+      "s2-15": "what a shame!",
+      "s2-16": "Cash or charge?",
+      "s2-20": "It feels much better",
+      "s2-21": "I’m new here, too.",
+      "s2-24": "Is anyone sitting here?",
+      "s2-26": "Describe her to me!",
+      "s3-10": "something came up",
+      "s3-11": "Sorry for the short notice",
+      "s3-14": "He’s a little tied up now",
+      "s3-17": "I’m very sorry.",
+      "s4-18": "Could I sleep on it?",
+      "s4-28": "So do I!",
+      "s5-27": "We couldn’t have done it without the whole team.",
+      "j1-28": "See you on Monday.",
+      "j2-21": "leave a message",
+      "s1-18": "you lost me",
+      "s3-08": "have him get back to me",
+      "s4-06": "You’re kidding!",
+      "s4-26": "All that work paid off",
+      "s5-03": "Let me think.",
+      "j2-11": "What can I do?"
+    }
+  },
+  "contrast": {
+    "main": {
+      "gotcha": "s1-13",
+      "call-back": "j2-21"
+    },
+    "again": {
+      "certainly": "s1-13"
+    }
+  }
+}

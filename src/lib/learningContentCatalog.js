@@ -1,4 +1,6 @@
 import { basicReadingThemeLabel } from '../data/basic-reading/index.js'
+import { conversationTurnsForExpression } from '../data/conversation/index.js'
+import { CONVERSATION_FUNCTIONS } from '../data/conversation/functions.js'
 import { vocabFieldFor } from '../data/vocab.js'
 import { ETYMOLOGY_MODE_META } from '../data/etymology-compression.js'
 import { KOTEN_CATEGORIES } from '../data/koten.js'
@@ -162,6 +164,14 @@ function presentationFor(contentId, item) {
       subtitle: item.subkind,
       field: '現代文の読解',
       level: '',
+    }
+  }
+  if (contentId === 'conversation') {
+    return {
+      title: item.en,
+      subtitle: item.ja,
+      field: CONVERSATION_FUNCTIONS[item.fn].label,
+      level: item.stage === 'senior' ? '大学受験' : '高校受験',
     }
   }
   if (contentId === 'writing') {
@@ -335,7 +345,7 @@ function srsReviewState(entry, options) {
   }
 }
 
-const quizIdsForItem = (content, item) => (content.hasQuiz === false ? [] : [item.id])
+const quizIdsForItem = (content, item) => (content.hasQuiz === false ? [] : content.quizIdsFor?.(item) ?? [item.id])
 
 function completionReviewState(content, item, state, normalizedQuiz) {
   const completedIds = new Set(content.completedIds(state) ?? [])
@@ -480,6 +490,7 @@ export const LEARNING_CONTENT_CATALOG_ACTIONS = Object.freeze({
   etymology: { selection: 'many', verb: '暗記' },
   reading: { selection: 'one', verb: '読む' },
   'basic-reading': { selection: 'one', verb: '読む' },
+  conversation: { selection: 'many', verb: '練習' },
   writing: { selection: 'one', verb: '書く' },
   'koten-vocab': { selection: 'many', verb: '暗記' },
   'koten-grammar': { selection: 'many', verb: '暗記' },
@@ -573,6 +584,11 @@ export function learningContentCatalogLaunch(
   }
   if (content.id === 'gendai') {
     return { screen: 'gendaiLesson', params: { passageId: ids[0], returnTo } }
+  }
+  if (content.id === 'conversation') {
+    // 一覧の1行は表現。会話では、その表現を選ぶ問題を並べる。
+    const turnIds = [...new Set(ids.flatMap((id) => conversationTurnsForExpression(id).map((turn) => turn.id)))]
+    return { screen: 'conversationPlay', params: { ...common, size: turnIds.length, ids: turnIds, preserveOrder: true } }
   }
   if (content.id === 'writing') {
     return { screen: 'writingPlay', params: { exerciseId: ids[0], mode: 'guide', returnTo } }
