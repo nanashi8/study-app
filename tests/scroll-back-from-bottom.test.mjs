@@ -594,7 +594,10 @@ test('直す前の作りでは、欄の下端から先の指でページがず�
     for (let index = 0; index < 4; index += 1) await phone.swipe(main.point, 400)
     const afterMain = await phone.pageState()
     // 上部バーの上で指を上へ送る（main の外の指もページへ渡る）。
+    // 先頭へ戻すのが画面に届くのを待ってからなでる。待たないと、なでている途中で 0 に上書きされ、
+    // ページがずれていないように見える（2026-12-24、負荷をかけた240回に4回。待つと240回に0回）。
     await phone.evaluate(() => window.scrollTo(0, 0))
+    await phone.settle()
     await phone.swipe({ x: 195, y: 30 }, -200)
     const afterBar = await phone.pageState()
     await phone.evaluate(() => window.scrollTo(0, 0))
