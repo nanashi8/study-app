@@ -7,7 +7,7 @@
   "sessions": [
     "9b190d07-38da-4a1c-b0cc-5e7992593223"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "no-next-button",
@@ -38,8 +38,8 @@
       "text": "全教材監査を通して main に push し、公開版で確かめる",
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "裏で流している全教材監査と公開（scripts/ship-from-clone.sh）"
+      "status": "done",
+      "progress": "c13e540a を main に push し、公開の処理が成功。公開版（375px）で会話を始め、答えを選ぶだけで次の会話まで進み、進むボタンは0、画面の誤りも0を確かめた"
     }
   ]
 }
