@@ -147,7 +147,7 @@ export default scenes({
         ['It’s not my fault.', '私のせいではありません。', 'I’m not angry, Sora. I just want to know the reason. ... Ah, the bus.', '怒っているのではないですよ、Sora。理由を知りたいだけです。…ああ、バスですか。', '本当でも、責任を逃れるように聞こえる。起きたことをそのまま説明する。'],
         [
           ['I’ll take the next bus.', '次のバスに乗ります。', 'The next bus? But you’re already here! What happened this morning?', '次のバス？もう着いているでしょう！今朝は何があったのですか。', 'これからすることの答え。What happened? は、起きたことをたずねている。'],
-          ['Yes, it happened this morning.', 'はい、今朝起きました。', 'WHAT happened? Please tell me the reason. Was it the bus?', '「何が」起きたのですか。理由を教えてください。バスですか。', 'What ~? には Yes / No では答えない。何があったのかを言う。', '起きたのは分かりました。何が、でしょう。'],
+          ['Yes, it happened this morning. I was very surprised when I saw it.', 'はい、今朝起きました。それを見たときは、とてもおどろきました。', 'WHAT happened? Please tell me the reason. Was it the bus?', '「何が」起きたのですか。理由を教えてください。バスですか。', 'What ~? には Yes / No では答えない。何があったのかを言う。', '起きたのは分かりました。何が、でしょう。'],
         ],
         {
           s: '家に帰ると、ズボンのひざがやぶれているのをホストマザーが見つけた。',
@@ -164,7 +164,7 @@ export default scenes({
         ['I don’t have it.', '持っていません。', 'You don’t have it? Did you do it? ... I see. Please bring it tomorrow.', '持っていない？やってはあるのですか。…そうですか。明日持ってきてください。', 'やっていないのか、忘れたのかが分からない。先生がもう一度聞くことになる。'],
         [
           ['I forgot bringing my homework.', '宿題を持ってきたことを忘れていました。', 'You brought it, but you forgot that? Then where is it? Oh, you "forgot TO bring" it!', '持ってきたのを忘れていたの？ではどこに？ああ、「持ってくるのを忘れた」のですね！', 'forget ~ing は「〜したことを忘れる」。し忘れたときは forget to do。'],
-          ['Ms. Reed, please bring my homework tomorrow.', 'リード先生、明日、私の宿題を持ってきてください。', 'Me? It’s YOUR homework, Sora! Did you forget to bring it?', '私がですか。「あなたの」宿題ですよ、Sora！持ってくるのを忘れたのですか。', '持ってくるのは自分なので、May I bring ~? とたのむ。', 'どうして私が持ってくるのかしら。'],
+          ['Ms. Reed, please bring my homework tomorrow. I’d like to check my answers.', 'リード先生、明日、私の宿題を持ってきてください。答えを確かめたいんです。', 'Me? It’s YOUR homework, Sora! Did you forget to bring it?', '私がですか。「あなたの」宿題ですよ、Sora！持ってくるのを忘れたのですか。', '持ってくるのは自分なので、May I bring ~? とたのむ。', 'どうして私が持ってくるのかしら。'],
         ],
         {
           s: '夜、ホストファーザーが冷蔵庫の前で立ち止まった。',
@@ -449,7 +449,7 @@ export default scenes({
         ['Hello. This is Sora speaking. May I speak to Emma, please?', 'もしもし、Soraと申します。Emmaさんをお願いします。', 'Oh, Sora! Emma talks about you every day.', 'まあ、Sora！Emmaが毎日あなたの話をしているのよ。', '電話では This is ~. と名乗り、May I speak to ~? で呼んでもらう。'],
         ['Is Emma there? I need her.', 'Emmaはいますか。用があるんです。', 'She is... but who is calling, please? ... Oh, Sora!', 'いますけど…どちらさまですか。…ああ、Sora！', '用件は伝わるが、名乗っていない。家の人は、だれからの電話か分からない。'],
         [
-          ['I’m Sora. Are you Emma?', '私はSoraです。あなたはEmmaですか。', 'No, I’m her mother! On the phone, we say, "This is Sora."', 'いいえ、母ですよ！電話では This is Sora. と名乗るのよ。', '電話では I am ~. と言わず This is ~. と言う。相手も This is ~. と名乗っている。'],
+          ['I’m Sora. Are you Emma? You sound a little different today.', '私はSoraです。あなたはEmmaですか。今日は、声が少しちがいますね。', 'No, I’m her mother! On the phone, we say, "This is Sora."', 'いいえ、母ですよ！電話では This is Sora. と名乗るのよ。', '電話では I am ~. と言わず This is ~. と言う。相手も This is ~. と名乗っている。'],
           ['Hello. Yes, speaking.', 'もしもし。はい、私です。', 'Haha, you called ME! Who’s calling, please?', 'ふふ、かけてきたのは「あなた」よ！どちらさま？', 'Speaking. は、呼び出された本人が「私です」と答える言い方。', 'まだ、だれも呼び出していないのだけれど。'],
         ],
         {
@@ -458,7 +458,7 @@ export default scenes({
           g: '名乗って、Leoを呼んでもらう',
           b: ['Hello, this is Sora speaking. Can I speak to Leo, please?', 'もしもし、Soraです。Leoくんをお願いします。', '友だちの家族には Can I ~, please? でもよい。'],
           o: ['Leo, please.', 'Leoをお願い。', '通じるが、名乗っていないので相手が不安になる。'],
-          m: ['Hello, that’s Sora.', 'もしもし、あちらがSoraです。', '電話で自分のことは this で表す。that は離れた相手を指す。'],
+          m: ['Hello, that’s Sora. She’s standing over there by the window.', 'もしもし、あちらがSoraです。向こうの窓のそばに立っています。', '電話で自分のことは this で表す。that は離れた相手を指す。'],
         }),
         t('j2-20', ['hold-on'], [
           ['ward', 'Hold on, please. I’ll see if she’s in her room.', '切らずに待っていてね。部屋にいるか見てくるわ。'],
@@ -483,7 +483,7 @@ export default scenes({
         ['Can I leave a message? Please tell her I called.', '伝言をお願いできますか。私から電話があったと伝えてください。', 'Of course. I’ll tell her to call you.', 'もちろん。あなたに電話するように伝えるわね。', '相手がいないときの定番。伝えてほしい内容を短く続ける。'],
         ['OK. I’ll call back later.', '分かりました。あとでかけ直します。', 'All right. I’ll tell her you called.', '分かったわ。電話があったと伝えておくわね。', '自分でかけ直すなら、これも正しい言い方。ただ、伝言を頼みたいこの場面では leave a message を使う。'],
         [
-          ['Can I take a message?', '伝言をうかがいましょうか。', 'Haha, you’re the caller, Sora! I take the message. You leave it.', 'あはは、かけてきたのはあなたよ、Sora！伝言を受けるのは私。あなたは残すほうよ。', 'take a message は受ける側、leave a message は頼む側の言い方。'],
+          ['Can I take a message? I’ll write it down for you.', '伝言をうかがいましょうか。私が書いておきます。', 'Haha, you’re the caller, Sora! I take the message. You leave it.', 'あはは、かけてきたのはあなたよ、Sora！伝言を受けるのは私。あなたは残すほうよ。', 'take a message は受ける側、leave a message は頼む側の言い方。'],
           ['Yes, she left a message.', 'はい、彼女が伝言を残しました。', 'Emma did? For me? Oh, do YOU want to leave a message for her?', 'Emmaが？私に？ああ、「あなたが」Emmaに伝言を残したいのかしら？', 'だれがだれに伝言するのかが逆になっている。', 'Emmaからは、何も聞いていないけれど。'],
         ],
         {
@@ -575,7 +575,7 @@ export default scenes({
           g: '早くよくなるようにと伝える',
           b: ['Take care of yourself. I hope you get well soon.', 'お大事にね。早くよくなりますように。', '体を気づかう言葉と、願いを組み合わせる。'],
           o: ['Come back to school.', '学校に戻ってきて。', '気持ちは分かるが、病気の人をせかしてしまう。'],
-          m: ['Good for you.', 'よかったね。', 'よい知らせにかける言葉。病気の人に言うと傷つける。'],
+          m: ['Good for you. You worked really hard for it this week.', 'よかったね。今週は、そのために本当にがんばったものね。', 'よい知らせにかける言葉。病気の人に言うと傷つける。'],
         }),
       ],
       end: {
@@ -651,7 +651,7 @@ export default scenes({
         ['No, I can’t.', 'だめ、行けない。', 'Oh... OK. Are you busy? ... Ah, I see. Another day, then!', 'あ…そっか。忙しいの？…ああ、なるほど。じゃあ別の日に！', '断ることは伝わるが、理由がないので、いやなのかと思われてしまう。'],
         [
           ['I’m sorry for you.', 'きみがかわいそうだね。', 'For me? Why? I’m fine! You mean, "I’m sorry, I can’t"?', 'ぼくが？どうして？元気だよ！「ごめん、行けない」ってこと？', 'I’m sorry for you. は相手を気の毒に思う言葉。断るときは I’m sorry, I can’t.'],
-          ['I’m sorry I’m late.', '遅れてごめん。', 'Late? The movie is tomorrow! Can you play soccer after it?', '遅れた？映画は明日だよ！そのあと、サッカーできる？', '遅刻を謝る文。さそいを断るときは I’m sorry, I can’t.', 'まだ何にも遅れてないよ。'],
+          ['I’m sorry I’m late. The bus didn’t come for twenty minutes.', '遅れてごめん。バスが20分も来なかったんだ。', 'Late? The movie is tomorrow! Can you play soccer after it?', '遅れた？映画は明日だよ！そのあと、サッカーできる？', '遅刻を謝る文。さそいを断るときは I’m sorry, I can’t.', 'まだ何にも遅れてないよ。'],
         ],
         {
           s: 'Emmaが、日曜日のハイキングにさそってくれた。',
@@ -659,7 +659,7 @@ export default scenes({
           g: 'テスト勉強があるので断る',
           b: ['I’m sorry, I can’t. I have to study for a test.', 'ごめん、行けないの。テスト勉強をしないといけなくて。', '理由を have to で言うと、しかたのないことだと伝わる。'],
           o: ['I don’t like hiking.', 'ハイキングは好きじゃない。', '正直でも、さそってくれた人をがっかりさせる。'],
-          m: ['Yes, I can’t.', 'うん、行けない。', 'Yes と can’t は並べられない。断るなら No か Sorry。'],
+          m: ['Yes, I can’t. I went hiking there last weekend with Leo.', 'うん、行けない。先週末、Leoとそこへハイキングに行ったよ。', 'Yes と can’t は並べられない。断るなら No か Sorry。'],
         }),
       ],
       end: {

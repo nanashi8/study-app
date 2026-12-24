@@ -4149,7 +4149,7 @@
   {
    "id": "4b7ee264971c",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 161,
+   "line": 184,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4159,7 +4159,7 @@
   {
    "id": "11f98689b79d",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 179,
+   "line": 202,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4169,7 +4169,7 @@
   {
    "id": "049a880796e1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 183,
+   "line": 206,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4179,7 +4179,7 @@
   {
    "id": "c2daf60b806e",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 222,
+   "line": 245,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4189,7 +4189,7 @@
   {
    "id": "63d1375255b1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 227,
+   "line": 250,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4199,7 +4199,7 @@
   {
    "id": "5d338d1a4852",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 272,
+   "line": 295,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4207,19 +4207,9 @@
    "text": "{retry.length ? `言い直す（${retry.length}問）` : '言い直しなし'}"
   },
   {
-   "id": "26b4b4b3af0c",
-   "file": "src/screens/ConversationPlay.jsx",
-   "line": 299,
-   "kind": "not-shown",
-   "kindOverride": "not-shown",
-   "verdict": "ok",
-   "note": "会話が進んだかを見分ける鍵で、画面に出ない",
-   "text": "const position = session ? `${session.cursor}:${session.answers.length}:${session.picks.length}:${session.link}` : ''"
-  },
-  {
    "id": "b146eb6f7e46",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 349,
+   "line": 387,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
@@ -4229,12 +4219,22 @@
   {
    "id": "cd2de559cac7",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 430,
+   "line": 471,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
    "note": "会話の進みの棒。答えた問い・気持ちの選択・つなぎの数を、会話の長さで割る",
    "text": "<ProgressBar value={(session.answers.length + session.picks.length + (session.link === null ? 0 : 1)) / sessionLength(session)} className=\"mt-1.5\" />"
+  },
+  {
+   "id": "736603c16df8",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 480,
+   "kind": "not-shown",
+   "kindOverride": "not-shown",
+   "verdict": "ok",
+   "note": "会話の欄を押したとき、まだ出していないせりふを全部出すための番号で、画面に出ない",
+   "text": "onClick={() => { if (!ready) setShown(lines.length) }}"
   },
   {
    "id": "dee177717559",

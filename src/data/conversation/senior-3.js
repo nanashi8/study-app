@@ -161,7 +161,7 @@ export default scenes({
         ['OK, wait. I’ll go and see where he is.', 'はい、待って。どこにいるか見てきます。', 'All right. I’ll wait.', '分かりました。お待ちします。', '意味は通じるが、会社の電話としてはくだけすぎている。'],
         [
           ['Certainly. I’ll put it on his desk.', 'かしこまりました。机の上に置いておきます。', 'Put what? I haven’t sent anything! Could you CONNECT me to him?', '何をでしょう。何もお送りしていませんよ！グラントさんに「つないで」いただけますか。', 'put ~ on ... は「~を…に置く」、put ~ through は「~の電話をつなぐ」。'],
-          ['Certainly. He’ll go through it later.', 'かしこまりました。あとで目を通します。', 'Go through what? No, I’d like to TALK to him. Can you connect me?', '何に目を通すのですか。いいえ、「お話し」したいのです。つないでいただけますか。', 'go through ~ は「~に目を通す」、put ~ through は「~の電話をつなぐ」。', '書類の話だと思われたようです。'],
+          ['Certainly. He’ll go through it later and send you an answer.', 'かしこまりました。あとで目を通して、お返事をお送りします。', 'Go through what? No, I’d like to TALK to him. Can you connect me?', '何に目を通すのですか。いいえ、「お話し」したいのです。つないでいただけますか。', 'go through ~ は「~に目を通す」、put ~ through は「~の電話をつなぐ」。', '書類の話だと思われたようです。'],
         ],
         {
           s: 'ホテルの受付で電話番をしている。302号室への電話だ。',
@@ -178,7 +178,7 @@ export default scenes({
         ['I’m afraid he’s on another line. Would you like to hold?', 'あいにく別の電話に出ております。お待ちになりますか。', 'No, that’s all right. I’ll be out this afternoon.', 'いえ、けっこうです。午後は外出しますので。', '出られない理由と、相手が選べる案をいっしょに伝えている。'],
         ['No, he’s busy now.', 'いいえ、今忙しいです。', 'I see. I’ll be out this afternoon, though...', 'そうですか。午後は外出してしまうのですが…。', '事実は伝わるが、そっけなく、次にどうすればよいかが分からない。'],
         [
-          ['Yes, the book is available online.', 'はい、その本はネットで買えます。', 'The book? No, is MR. GRANT free to talk? Is he in the office?', '本？いいえ、「グラントさん」はお話しできますか。会社にいらっしゃいますか。', 'available には「手に入る」と「（人が）手が空いている」の意味がある。'],
+          ['Yes, the book is available online. You can buy it from our website.', 'はい、その本はネットで買えます。私たちのウェブサイトで売っています。', 'The book? No, is MR. GRANT free to talk? Is he in the office?', '本？いいえ、「グラントさん」はお話しできますか。会社にいらっしゃいますか。', 'available には「手に入る」と「（人が）手が空いている」の意味がある。'],
           ['No, he’s very easy to talk to.', 'いいえ、とても話しやすい人です。', 'I’m sure he is! But can he talk to me NOW, or is he busy?', 'そうでしょうね！でも、「今」お話しできますか。それともお忙しいでしょうか。', '人柄の答え。Is ~ available? は、今電話に出られるかをたずねている。', 'お人柄は、よく存じております。'],
         ],
         {
@@ -187,7 +187,7 @@ export default scenes({
           g: '別の電話に出ていると、ていねいに伝える',
           b: ['I’m sorry, but she’s on another line right now.', '申し訳ありませんが、今、別の電話に出ております。', 'I’m sorry, but や I’m afraid を前に置いてやわらげる。'],
           o: ['She’s talking, so call again.', '話しているので、またかけて。', '伝わるが、病気かもしれない人には冷たい。'],
-          m: ['She’s standing in line.', '列に並んでいます。', 'stand in line は「列に並ぶ」。別の電話に出ているときは on another line。'],
+          m: ['She’s standing in line at the bank, right behind me.', '先生は銀行で、私のすぐ後ろに並んでいます。', 'stand in line は「列に並ぶ」。別の電話に出ているときは on another line。'],
         }),
         t('s3-08', ['have-him-call', 'get-back-to'], [
           ['novak', 'Could you have him call me back tomorrow morning?', '明日の朝、折り返しお電話をいただけるようお伝えいただけますか。'],
@@ -321,7 +321,7 @@ export default scenes({
           g: 'お待ちしていたと伝えて、席をすすめる',
           b: ['Good morning, Mr. Hill. We’ve been expecting you. Please take a seat.', 'おはようございます、ヒルさん。お待ちしておりました。おかけください。', '病院や美容院の受付でも同じ流れで使える。'],
           o: ['You’re ten minutes early, Mr. Hill.', '10分早いですよ、ヒルさん。', '事実でも、来たことを責めているように聞こえる。'],
-          m: ['I’m sorry, but we close at ten.', 'すみませんが、10時に閉まります。', '閉まる時刻の答え。相手は10時に予約している。'],
+          m: ['I’m sorry, but we close at ten. Could you come back tomorrow morning, please?', '申し訳ありませんが、10時に閉まります。明日の朝、もう一度来ていただけますか。', '閉まる時刻の答え。相手は10時に予約している。'],
         }),
         t('s3-14', ['tied-up', 'be-with-you-shortly'], [
           ['scene', '', 'グラントさんの会議が長引いて、あと10分ほどかかるらしい。'],
@@ -531,7 +531,7 @@ export default scenes({
           g: '故障中だと教える',
           b: ['I’m afraid it’s out of order. There’s another one over there.', '残念ですが故障中です。あちらにもう1台ありますよ。', '故障だと伝え、代わりの方法も教えている。'],
           o: ['Stairs are better for your health.', '階段のほうが健康にいいですよ。', 'ベビーカーの人には助けにならない。'],
-          m: ['It’s in alphabetical order.', 'アルファベット順です。', 'order を「順番」と取っている。out of order は「故障中」。'],
+          m: ['It’s in alphabetical order. Please look for it under the letter "E."', 'アルファベット順です。「E」の所をさがしてください。', 'order を「順番」と取っている。out of order は「故障中」。'],
         }),
         t('s3-24', ['fill-out-hand-in'], [
           ['scene', '', '修理の人が来ることになった。ほっとしたBenが、一枚の用紙を持ってきた。'],

@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-24-conversation-chat-flow",
+  "title": "会話表現を、進むボタンを押さなくてもチャットのようにすらすら進むようにし、正解だけが長い選択肢を直す",
+  "asked": [
+    "次の会話に進むを押さなくても、チャット画面のようにすらすら進むように、長さを直しつつ整備しなさい。"
+  ],
+  "sessions": [
+    "9b190d07-38da-4a1c-b0cc-5e7992593223"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "no-next-button",
+      "text": "答えを選ぶと、進むボタンを押さなくても、相手の返事が出て次の問い・気持ちの選択・つなぎ・次の会話へ続く",
+      "population": "会話の全部の種類（場面・気持ちだけの場面・話題・会いに行く・町を歩く・表現の練習）の全部の段",
+      "check": "node --test tests/conversation-story-screen.test.mjs",
+      "status": "done",
+      "progress": "場面・気持ちだけの場面・話題・会いに行く・町を歩くの全部で、答えると返事と次の問い、次の会話まで自動で続く。会話の途中に進むボタンはない。表現の練習だけは次の会話がないので、最後に「結果を見る」を残した。画面テスト13件合格"
+    },
+    {
+      "id": "review-still-open",
+      "text": "先へ進んだあとも、まずい答えの吹き出しを押すと解説が開き、開いて読んでいる間に画面が勝手に動かない。相手の返事と次の問いが見える所に出る",
+      "population": "惜しい・意味がちがう答えの吹き出しの全部",
+      "check": "node --test tests/conversation-story-screen.test.mjs",
+      "status": "done",
+      "progress": "先へ進んだあとも、まずい答えの吹き出しを押すと解説が開く。読んでいる間は画面を送らない。前の会話は上に3つまで残る"
+    },
+    {
+      "id": "choice-length",
+      "text": "正解がいちばん長い（長さだけで当てられる）問いの割合を、偶然の割合の近くまで下げる。直した英文は、入試の誤答の型を保ち、全部読む",
+      "population": "会話表現の全部の問い1,584問（会話を長くする問い654・表現の問い365・その復習365・話題の問い200）",
+      "check": "node --test tests/conversation-story-choice-length.test.mjs tests/conversation-story-review.test.mjs tests/conversation-story-joints.test.mjs",
+      "status": "done",
+      "progress": "1,584問を測り、511問のまちがいの選択肢を1つずつ長く書き直して全部読んだ。正解がいちばん長い割合：会話を長くする問い87%→26%（偶然25%）、表現の問い45%→29%（25%）、復習48%→33%（33%）、話題は30%（25%）のまま直していない。分かれ道91問は、正解だけがどれも長い問いが61→8"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開版で確かめる",
+      "population": "公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "裏で流している全教材監査と公開（scripts/ship-from-clone.sh）"
+    }
+  ]
+}

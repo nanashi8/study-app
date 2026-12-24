@@ -116,7 +116,7 @@ export default scenes({
         ['Stop talking about your stupid cat, Leo.', 'ばかな猫の話はやめて、Leo。', 'Hey! She’s not stupid! OK, OK... Rules. No games, for a start.', 'ひどい！ばかじゃないよ！分かった…ルールね。まずゲーム禁止。', '話は戻るが、相手の大切なものを悪く言っている。'],
         [
           ['Lovely! I’ll give her ten points.', 'かわいい！10点あげる。', 'Only ten? Haha! It’s not a contest! ... Wait, what were we talking about?', 'たった10点？はは！コンテストじゃないよ！…あれ、何の話をしてたんだっけ？', 'point には「点数」と「要点、本題」の意味がある。本題にもどしていない。'],
-          ['Yes, I took the photos myself.', 'うん、わたしが自分でとったんだ。', 'You did? No, I took them! Are you listening to me?', 'きみが？ちがうよ、とったのはぼくだよ！聞いてる？', '写真をとった人が入れかわっている。', 'ぼくの猫なのに。'],
+          ['Yes, I took the photos myself. I got up early to get good light.', 'うん、自分でとったんだ。いい光でとりたくて、早く起きたんだよ。', 'You did? No, I took them! Are you listening to me?', 'きみが？ちがうよ、とったのはぼくだよ！聞いてる？', '写真をとった人が入れかわっている。', 'ぼくの猫なのに。'],
         ],
         {
           s: '遅刻の話をしているのに、Noahが新しいくつをじまんし始めた。',
@@ -318,7 +318,7 @@ export default scenes({
         ['Yes, you shouldn’t have yelled at her.', 'うん、どなるべきじゃなかったね。', 'I know... What should I say to her?', '分かってる…何て言えばいいかな。', '正しいが、もう反省している人を追いつめる。'],
         [
           ['You should work harder on yourself.', '自分のことをもっとがんばるべきだよ。', 'Work HARDER? I already feel bad! I need some kind words!', 'もっと？もう十分つらいのよ！やさしい言葉が欲しいの！', 'hard on yourself は「自分に厳しい」。work hard（熱心に取り組む）とは別。'],
-          ['You’re sorry for being late, aren’t you?', 'おくれてごめん、ってことだよね？', 'Late? No! I feel sorry for my SISTER. Am I a bad person?', 'おくれた？ちがうわ！「姉」がかわいそうなの。わたしって、いやな人？', 'sorry for ~ing は「~してごめん」、feel sorry for ~ は「~をかわいそうに思う」。', '時間の話は、していないのに。'],
+          ['You’re sorry for being late, aren’t you? Don’t worry, we’ve just started.', '遅れて悪かったってことだよね？心配しないで、始めたばかりだから。', 'Late? No! I feel sorry for my SISTER. Am I a bad person?', 'おくれた？ちがうわ！「姉」がかわいそうなの。わたしって、いやな人？', 'sorry for ~ing は「~してごめん」、feel sorry for ~ は「~をかわいそうに思う」。', '時間の話は、していないのに。'],
         ],
         {
           s: '試合でミスをしたLeoが、ロッカーの前で動かない。',
@@ -326,7 +326,7 @@ export default scenes({
           g: '自分を責めすぎないように言う',
           b: ['Don’t be so hard on yourself. We win and lose together.', '自分を責めすぎないで。勝つのも負けるのもみんないっしょだよ。', 'なぐさめのあとに、一人ではないことを伝える。'],
           o: ['Yes, that was a big mistake.', 'うん、あれは大きなミスだったね。', '傷ついている人には言わなくてよい。'],
-          m: ['I’m sorry, but I’m busy now.', '悪いけど、今はいそがしいんだ。', 'ことわるときの言葉。feel sorry for ~ は「~に申しわけなく思う」。'],
+          m: ['I’m sorry, but I’m busy now. Can we talk about it next week?', 'ごめん、今いそがしいんだ。来週話してもいい？', 'ことわるときの言葉。feel sorry for ~ は「~に申しわけなく思う」。'],
         }),
         t('s4-15', ['didnt-mean-to'], [
           ['grace', 'I want to tell her I’m sorry, but it’s hard to start.', '謝りたいんだけど、最初の一言が難しいの。'],
@@ -367,14 +367,14 @@ export default scenes({
         ['But everybody else in my class is going!', 'でも、クラスのほかのみんなは行くんです！', 'I’m not everybody else’s father. Who’s taking you there? ... Mrs. Ward? Hmm.', '私はほかの子の父親じゃないよ。だれが連れていくの？…ウォードさん？ふむ。', 'よくある言い方だが、心配への答えになっていない。'],
         [
           ['I’m not concerned about you.', '私はあなたのことを心配していません。', 'You don’t care about me? That hurts! I’m worried about YOU, Sora!', '私のことはどうでもいいの？傷つくなあ！心配なのは「きみ」だよ、Sora！', '主語が逆。相手の心配を受け止めるなら I understand your concern.'],
-          ['I’ve never liked concerts, either.', 'わたしも、コンサートは好きじゃないんです。', 'But you want to go to one! I’m talking about the TIME. Isn’t it too late?', 'でも、行きたいんだろう！「時間」の話だよ。おそすぎないかい？', '好きかどうかの答え。I don’t like the idea. は「その案には賛成できない」。', 'あれ、行きたいんじゃなかったのかな。'],
+          ['I’ve never liked concerts, either. They’re too loud and too crowded.', '私もコンサートは好きじゃないんです。うるさいし、こみすぎです。', 'But you want to go to one! I’m talking about the TIME. Isn’t it too late?', 'でも、行きたいんだろう！「時間」の話だよ。おそすぎないかい？', '好きかどうかの答え。I don’t like the idea. は「その案には賛成できない」。', 'あれ、行きたいんじゃなかったのかな。'],
         ],
         {
           s: '生徒だけで海の清掃活動をしたい。先生は安全を気にしている。',
           q: ['reed', 'The sea can be dangerous. I’m worried about safety.', '海は危険なこともあります。安全が心配です。'],
           g: '心配を受け止めて、安心できる事実を伝える',
           b: ['I understand your concern, but two adults will be with us.', 'ご心配は分かりますが、大人が2人いっしょです。', '数を使った事実があると、説得力が増す。'],
-          o: ['Nothing bad will happen, I’m sure.', '悪いことは起こりませんよ、きっと。', '根拠がないので、安心できない。'],
+          o: ['Nothing bad will happen, I’m sure. You worry about everything too much.', '悪いことなんて起きませんよ、きっと。何でも心配しすぎです。', '根拠がないので、安心できない。'],
           m: ['I’m worried about the test, too.', 'わたしも試験が心配です。', '心配していることがちがう。先生は海での安全を心配している。'],
         }),
         t('s4-17', ['have-my-word'], [
@@ -697,7 +697,7 @@ export default scenes({
           g: '言われてみればそうだと答える',
           b: ['Now that you mention it, I’ve never seen anyone there.', '言われてみれば、人を見たことがありません。', '気づいたことを、具体的に続けている。'],
           o: ['Maybe they want to save money.', '節約したいのかもしれません。', '推測は悪くないが、「気づいた」という相づちがない。'],
-          m: ['Please turn off the lights there.', 'あそこの明かりを消してください。', '明かりはもう消えている。言われて気づいたときは Now that you mention it, ~.'],
+          m: ['Please turn off the lights there when you leave the room at night.', '夜、部屋を出るときは、そこの明かりを消してください。', '明かりはもう消えている。言われて気づいたときは Now that you mention it, ~.'],
         }),
       ],
       end: {

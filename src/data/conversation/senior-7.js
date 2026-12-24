@@ -61,7 +61,7 @@ export default scenes({
         ['There are pros and cons. It’s good for business, but hard on people like Mom.', 'よい点も悪い点もあるね。商売にはいいけど、お母さんみたいな人には大変だよ。', 'A fair answer! You sound like a newspaper.', '公平な答えだね！新聞を読んでいるみたいだ。', '始めに「両方ある」と言い、そのあとに1つずつあげると、分かりやすい。'],
         ['I don’t know. It’s difficult.', '分からない。難しいね。', 'It is! ... There are good points and bad points? That’s a fair answer!', '難しいね！…よい点も悪い点もある？公平な答えだ！', '正直だが、考えの中身が伝わらない。分かっていることだけでも言うとよい。'],
         [
-          ['There are two pros on the team.', 'そのチームには、プロの選手が2人いるよ。', 'Which team? I’m talking about tourists! Are they good or bad for the town?', 'どのチームだい。観光客の話だよ！町にとって、よいことかい、悪いことかい。', 'この pro は「プロの選手」。pros and cons の pros は「よい点」。'],
+          ['There are two pros on the team. They practice every day, even in winter, so they win.', 'チームにプロの選手が2人いるよ。冬でも毎日練習しているから、勝つんだ。', 'Which team? I’m talking about tourists! Are they good or bad for the town?', 'どのチームだい。観光客の話だよ！町にとって、よいことかい、悪いことかい。', 'この pro は「プロの選手」。pros and cons の pros は「よい点」。'],
           ['Tell her to get off at the next stop.', '次の停留所で降りるように言って。', 'She can’t even get ON! What do you think about all these tourists?', '「乗る」こともできないんだよ！こんなに観光客が多いことを、どう思う？', 'バスに乗ってからの話になっている。観光客についての意見をたずねられている。', 'お母さんは、まだ停留所で待っているんだがなあ。'],
         ],
         {
@@ -70,7 +70,7 @@ export default scenes({
           g: 'よい点と悪い点の両方をあげて答える',
           b: ['There are pros and cons. It saves time, but it’s harder to talk.', 'よい点も悪い点もあります。時間は節約できますが、話しにくくなります。', 'どちらかに決めつけず、理由を1つずつあげている。'],
           o: ['I like my house.', '私は、自分の家が好きです。', '好みは伝わるが、仕事のしかたへの意見になっていない。'],
-          m: ['There are six people in my house.', 'うちは6人家族です。', '家族の人数の話。家で仕事をすることへの意見ではない。'],
+          m: ['There are six people in my house, and three of them work in an office.', 'うちは6人家族です。そのうち3人が会社で働いています。', '家族の人数の話。家で仕事をすることへの意見ではない。'],
         }),
         t('s7-03', ['dont-get-me-wrong'], [
           ['dad', 'So, do you think tourists should just stay home?', 'それじゃあ、観光客は家にいるべきだと思うのかい。'],
@@ -79,7 +79,7 @@ export default scenes({
         ['No, you’re wrong!', 'ちがう、お父さんがまちがってる！', 'Oh... am I? ... They’re welcome, but they should follow the rules? I see. The problem is manners.', 'おや…そうかい。…歓迎だけど、決まりは守ってほしい？なるほど。問題はマナーなんだね。', '相手を責める言い方。誤解をとくときは、自分の言葉が足りなかったという形にすると角が立たない。'],
         [
           ['I’m sorry, you have the wrong number.', 'すみません、番号をおまちがえですよ。', 'Sora, it’s your FATHER! Do you like tourists or not?', 'Sora、お父さんだよ！観光客は好きなのかい、そうでないのかい。', '電話の決まり文句。wrong が同じでも、「まちがい電話」の意味。'],
-          ['Yes, I’ll stay home all day.', 'うん、一日中家にいるよ。', 'Not YOU, the TOURISTS! Should they come or not?', 'きみじゃなくて「観光客」だよ！来てもいいのかい、いけないのかい。', '自分の予定の答え。観光客について意見を言う場面。', '日曜日の予定は聞いていないんだがなあ。'],
+          ['Yes, I’ll stay home all day. It’s raining hard, and I have a lot of homework.', 'うん、一日中家にいるよ。雨がひどいし、宿題もたくさんあるんだ。', 'Not YOU, the TOURISTS! Should they come or not?', 'きみじゃなくて「観光客」だよ！来てもいいのかい、いけないのかい。', '自分の予定の答え。観光客について意見を言う場面。', '日曜日の予定は聞いていないんだがなあ。'],
         ],
         {
           s: 'Emmaが絵を見せてくれた。「空がすごく暗いね」と言うと、Emmaの顔がくもった。',
@@ -87,7 +87,7 @@ export default scenes({
           g: '誤解をといて、とても好きだと伝える',
           b: ['Don’t get me wrong, I love it! The dark sky looks so real.', '誤解しないで、大好きだよ！暗い空が、本物みたい。', '言葉が悪く取られたので、すぐに誤解をといている。'],
           o: ['I only said it’s dark.', '暗いって言っただけだよ。', '言いわけに聞こえ、好きかどうかが伝わらない。'],
-          m: ['Your answer is wrong.', 'その答えはまちがっているよ。', '問題の答え合わせの言い方。誤解をとく言葉ではない。'],
+          m: ['Your answer is wrong. You should read the question again carefully.', 'きみの答えはまちがっているよ。問題をもう一度、よく読んだほうがいいよ。', '問題の答え合わせの言い方。誤解をとく言葉ではない。'],
         }),
         t('s7-04', ['cant-wait-to'], [
           ['dad', 'When you come home, let’s go to the castle at six in the morning. Just you and me.', '帰ってきたら、朝の6時に城へ行こう。二人だけでね。'],
@@ -137,7 +137,7 @@ export default scenes({
           g: '何がそんなにおかしいのかをたずねる',
           b: ['What’s so funny? Is there something on my face?', '何がそんなにおかしいの？顔に何かついてる？', '理由をたずねて、思い当たることも足している。'],
           o: ['Stop laughing.', '笑うのをやめて。', 'おこっているように聞こえ、理由も分からないまま。'],
-          m: ['You have a funny face.', '変な顔をしているね。', '相手の顔のことを言っている。笑っている理由をたずねる場面。'],
+          m: ['You have a funny face. Are you going to be on TV?', 'おもしろい顔をしているね。テレビに出るの？', '相手の顔のことを言っている。笑っている理由をたずねる場面。'],
         }),
         t('s7-06', ['into-something'], [
           ['grace', 'I listen to five shows now. Do you have something like that, Sora?', '今は5つも聞いているの。Soraには、そういうものってある？'],
@@ -154,7 +154,7 @@ export default scenes({
           g: '推理小説に夢中なのだと言う',
           b: ['I’m fine. I’m into mystery novels, and I can’t stop reading!', 'だいじょうぶです。推理小説に夢中で、読むのをやめられないんです！', '心配いらないと言ってから、本当の理由を伝えている。'],
           o: ['I read books.', '本を読みます。', '事実だけで、ねむい理由だと伝わりにくい。'],
-          m: ['I got into bed at nine.', '9時に、ふとんに入りました。', 'get into bed は「ふとんに入る」。夢中なことの話にならない。'],
+          m: ['I got into bed at nine. My room is next to hers, so it’s quiet.', '9時にベッドに入りました。私の部屋はEmmaの部屋のとなりなので、静かです。', 'get into bed は「ふとんに入る」。夢中なことの話にならない。'],
         }),
         t('s7-07', ['good-way-to'], [
           ['grace', 'This ride takes forty minutes. I always slept, but now I listen and learn new words.', 'この電車、40分かかるの。前はいつもねてたけど、今は聞きながら、新しい言葉を覚えてるわ。'],
@@ -180,7 +180,7 @@ export default scenes({
         ['Wow! You’re lucky!', 'すごい！運がいいね！', 'Lucky? I practiced every day! ... Tips? Don’t stop at every word. Just follow the story.', '運？毎日練習したのよ！…こつ？1語ごとに止まらないこと。話の流れだけ追うのよ。', '努力した人に「運がいい」と言うと、がんばりを認めていないように聞こえる。'],
         [
           ['Wow! How much should I tip?', 'すごい！チップはいくら払えばいい？', 'Tip WHO? We’re on a train! Do you want my advice?', 'だれに払うの？電車の中よ！助言がほしいってこと？', 'この tip は「（店の人に）チップを払う」。「こつ」の tips とは意味がちがう。'],
-          ['Wow! Ten words are enough for me!', 'すごい！わたしは、10語あれば十分だよ！', 'Ten words? You know thousands! Don’t you want to know how I got better?', '10語？Soraは何千語も知ってるじゃない！どうやって上達したか、知りたくない？', '「10語に1語」の数だけを聞き取っている。上達の方法をたずねる場面。', '10語では、朝のあいさつで終わってしまうわ。'],
+          ['Wow! Ten words are enough for me! I don’t like long sentences.', 'わあ！わたしは10語わかれば十分だよ！長い文は好きじゃないんだ。', 'Ten words? You know thousands! Don’t you want to know how I got better?', '10語？Soraは何千語も知ってるじゃない！どうやって上達したか、知りたくない？', '「10語に1語」の数だけを聞き取っている。上達の方法をたずねる場面。', '10語では、朝のあいさつで終わってしまうわ。'],
         ],
         {
           s: 'ピアノの発表会から帰ったトムさんが、上着をいすにかけた。',
@@ -188,7 +188,7 @@ export default scenes({
           g: '落ち着いているためのこつをたずねる',
           b: ['Amazing! Do you have any tips for staying calm?', 'すごいです！落ち着いているためのこつはありますか。', '成功した人から、方法を聞き出している。'],
           o: ['You didn’t shake?', 'ふるえなかったんですか。', '相手の言葉をくり返しただけで、知りたいことが伝わらない。'],
-          m: ['Did they give you a good tip?', 'チップは、たくさんもらえましたか。', 'この tip はお金のこと。こつをたずねる場面。'],
+          m: ['Did they give you a good tip? You worked hard for them.', 'チップをたくさんもらえましたか。みんなのためにがんばりましたね。', 'この tip はお金のこと。こつをたずねる場面。'],
         }),
       ],
       end: {
@@ -238,7 +238,7 @@ export default scenes({
           g: '捨てるのはもったいないと言って、友だちに分けることをすすめる',
           b: ['It would be a waste to throw them away. Let’s share them with everyone!', '捨てるのはもったいないです。みんなで分けましょう！', '「もったいない」のあとに、どうするかも言っている。'],
           o: ['They don’t look good.', 'おいしそうに見えません。', '作った人が落ちこんでいるときに言うと、傷つける。'],
-          m: ['Please don’t waste my time.', '私の時間をむだにしないでください。', 'おこっているときの言い方。ケーキの話ではない。'],
+          m: ['Please don’t waste my time. I’ve got to go home and cook dinner for everyone.', '私の時間をむだにしないでください。家に帰って、みんなの夕食を作らないといけないんです。', 'おこっているときの言い方。ケーキの話ではない。'],
         }),
         t('s7-11', ['turn-into'], [
           ['scene', '', 'ヘレンさんが、穴のあいたセーターを持って、部屋をのぞいた。'],
@@ -340,7 +340,7 @@ export default scenes({
           g: '泳ぐ前に知っておくべきことがないかをたずねる',
           b: ['Thank you. Is there anything I should know before I swim?', 'ありがとうございます。泳ぐ前に、知っておいたほうがいいことはありますか。', '始める前に、決まりや注意をまとめてたずねている。'],
           o: ['Thank you. Is that all?', 'ありがとうございます。それだけですか。', '説明が足りないと、不満を言っているように聞こえる。'],
-          m: ['Thank you. Do you know anyone here?', 'ありがとうございます。ここに、お知り合いはいますか。', '知り合いがいるかの質問。注意することではない。'],
+          m: ['Thank you. Do you know anyone here? I don’t have any friends yet.', 'ありがとうございます。ここに知り合いはいますか。私はまだ友だちがいないんです。', '知り合いがいるかの質問。注意することではない。'],
         }),
         t('s7-16', ['in-good-hands'], [
           ['leo', 'This is the first time I’ve left him with someone. Be good, Pickles...', 'だれかにあずけるのは、初めてなんだ。いい子にするんだよ、ピクルス…。'],
@@ -357,7 +357,7 @@ export default scenes({
           g: 'Noahのことは任せて、と言って送り出す',
           b: ['Noah is in good hands. Enjoy your night out!', 'Noahのことは任せてください。楽しんできてくださいね！', '安心させてから、気持ちよく送り出している。'],
           o: ['He’s eleven.', 'もう11歳ですよ。', '心配しすぎだと言っているように聞こえる。'],
-          m: ['Noah has cold hands.', 'Noahは、手が冷たいです。', '手の温度の話。安心させる言葉ではない。'],
+          m: ['Noah has cold hands. He should wear his gloves.', 'Noahは手が冷たいです。手ぶくろをしたほうがいいですね。', '手の温度の話。安心させる言葉ではない。'],
         }),
       ],
       end: {
@@ -390,7 +390,7 @@ export default scenes({
           g: '手続きを、もう一度順を追って説明してもらう',
           b: ['Could you walk me through the steps again, please?', '手順を、もう一度順を追って説明していただけますか。', '分からないままにせず、ていねいにたのんでいる。'],
           o: ['You speak too fast.', '話すのが速すぎます。', '相手を責めるように聞こえ、何をしてほしいかが伝わらない。'],
-          m: ['Can I walk to the interview?', '面接へは、歩いて行けますか。', '会場までの行き方の質問。手続きの説明をたのむ場面。'],
+          m: ['Can I walk to the interview? I don’t want to pay for a bus.', '面接の会場まで歩いて行けますか。バス代をはらいたくないんです。', '会場までの行き方の質問。手続きの説明をたのむ場面。'],
         }),
         t('s7-18', ['main-point'], [
           ['ben', '...and number thirty shows our sales in 2009, and number thirty-one...', '…それで、30枚目は2009年の売り上げで、31枚目は…。'],
@@ -424,7 +424,7 @@ export default scenes({
           g: '上着を持っていったほうがいいかもしれない、と助言する',
           b: ['You might want to take one. It gets cold at night.', '持っていったほうがいいかもしれませんよ。夜は冷えますから。', '年上の人に、理由をそえて、ひかえめに助言している。'],
           o: ['Take one.', '持っていきなさい。', '命令に聞こえ、年上の人には強すぎる。'],
-          m: ['You might have a cold.', 'かぜをひいているのかもしれませんね。', '今の体の具合を推測している。上着をすすめる言葉ではない。'],
+          m: ['You might have a cold. Please go home and get some sleep.', 'かぜをひいているのかもしれませんね。家に帰って、休んでください。', '今の体の具合を推測している。上着をすすめる言葉ではない。'],
         }),
         t('s7-20', ['almost-there'], [
           ['ben', 'Nine minutes and forty seconds! ... But I forgot the last line again.', '9分40秒！…でも、また最後の1行を忘れた。'],
@@ -465,7 +465,7 @@ export default scenes({
         ['I’m fine! Where I come from, we eat noodles with a sound.', 'だいじょうぶです！わたしの国では、麺は音を立てて食べるんです。', 'Really? My mother would send me to my room for that!', '本当かい。うちの母なら、「部屋へ行きなさい」とおこるところだよ！', '「わたしの育った所では」と始めると、どちらの習慣も悪く言わずに説明できる。'],
         ['I’m fine! Everybody does it!', 'だいじょうぶです！だれでもすることです！', 'Not at this table! ... Oh, in your country? My mother would send me to my room for that!', 'この食卓ではしないよ！…ああ、Soraの国では？うちの母なら、「部屋へ行きなさい」とおこるところだよ！', '相手の家ではしないので、「だれでも」では話が合わない。'],
         [
-          ['I’m fine! I just came from the kitchen.', 'だいじょうぶです！今、台所から来ました。', 'Yes, I saw you. But what was that sound?', 'うん、見ていたよ。でも、あの音は何だったんだい。', '今いた場所を言っている。育った国の習慣を説明する場面。'],
+          ['I’m fine! I just came from the kitchen. Your dinner smells so good.', 'だいじょうぶです！今、台所から来ました。夕食のいいにおいがしますね。', 'Yes, I saw you. But what was that sound?', 'うん、見ていたよ。でも、あの音は何だったんだい。', '今いた場所を言っている。育った国の習慣を説明する場面。'],
           ['I’m fine! Where do you come from?', 'だいじょうぶです！ご出身はどちらですか。', 'Here! You know that! Is that how you eat noodles?', 'ここだよ！知っているだろう！それが、麺の食べ方なのかい。', '相手の出身をたずねている。自分の国の話を始める Where I come from, とは形がちがう。', '2年も前から知っているはずなんだがなあ。'],
         ],
         {
@@ -474,7 +474,7 @@ export default scenes({
           g: '自分の国では、家の中でくつをはかないと説明する',
           b: ['Where I come from, nobody wears shoes in the house.', 'わたしの国では、だれも家の中でくつをはかないんだ。', '自分の習慣の理由を、育った所の話として伝えている。'],
           o: ['Shoes are dirty.', 'くつは、きたないよ。', '相手の家の習慣を、悪く言っているように聞こえる。'],
-          m: ['I came here on foot.', 'ここまで歩いて来たよ。', '来た方法を言っている。習慣の説明にならない。'],
+          m: ['I came here on foot, so my shoes are a little dirty.', '歩いて来たよ。だから、くつが少しよごれているんだ。', '来た方法を言っている。習慣の説明にならない。'],
         }),
         t('s7-22', ['considered-rude'], [
           ['helen', 'I see! So, can we do anything we like at a Japanese table?', 'なるほど！じゃあ、日本の食卓では、何をしてもいいの？'],
@@ -482,7 +482,7 @@ export default scenes({
         ['No, it’s considered rude to point at people with chopsticks.', 'いいえ、はしで人を指すのは失礼だとされています。', 'I didn’t know that. Noah, stop pointing at Dad!', '知らなかったわ。Noah、お父さんを指すのはやめなさい！', '「失礼だとされている」と言うと、個人の好みではなく、広く守られていることだと伝わる。'],
         ['No, I hate bad manners.', 'いいえ、わたしは行儀の悪いことが大きらいです。', 'Oh! What did we do? ... Don’t point with chopsticks? Noah, stop pointing at Dad!', 'まあ！何かしたかしら。…はしで人を指さない？Noah、お父さんを指すのはやめなさい！', '自分の好みとして強く言うと、目の前の人を責めているように聞こえる。'],
         [
-          ['No, I’m considering another dish.', 'いいえ、別の料理を考えているところです。', 'More food? We have plenty! But is there anything we shouldn’t do?', 'まだ作るの？たっぷりあるわ！それより、してはいけないことはある？', 'consider は「よく考える」。be considered ~ で「〜だとされる」になる。'],
+          ['No, I’m considering another dish. The soup looks good, doesn’t it?', 'いいえ、もう一品どうしようか考えているところです。スープがおいしそうですよね。', 'More food? We have plenty! But is there anything we shouldn’t do?', 'まだ作るの？たっぷりあるわ！それより、してはいけないことはある？', 'consider は「よく考える」。be considered ~ で「〜だとされる」になる。'],
           ['No, the food is on the table.', 'いいえ、食べ物は食卓の上にあります。', 'I can see that! I mean table manners. Is anything rude in Japan?', '見えているわ！食事の行儀のことよ。日本で失礼になることはある？', '物の場所を言っている。at the table は「食事のときに」という意味。', '食べ物をさがしているように見えたかしら。'],
         ],
         {
@@ -491,7 +491,7 @@ export default scenes({
           g: '電車の中で電話で話すのは失礼だとされている、と教える',
           b: ['Well, it’s considered rude to talk on the phone there.', 'ええと、そこでは、電話で話すのは失礼だとされています。', '広く守られている習慣として、やわらかく伝えている。'],
           o: ['No. Never do that.', 'だめです。絶対にしないでください。', '理由がなく、先生に命令しているように聞こえる。'],
-          m: ['I’m considering a new phone.', '新しい電話を買おうか、考えています。', '買い物の話。習慣の説明ではない。'],
+          m: ['I’m considering a new phone. Which one do you think is best?', '新しい電話を買おうかと考えています。どれがいちばんいいと思いますか。', '買い物の話。習慣の説明ではない。'],
         }),
         t('s7-23', ['when-in-rome'], [
           ['tom', 'Hmm. Should I eat quietly, or should I make a sound, too?', 'うーん。静かに食べるべきか、わたしも音を立てるべきか。'],
@@ -508,7 +508,7 @@ export default scenes({
           g: 'ことわざを使って、喜んで加わる',
           b: ['Sure! When in Rome, do as the Romans do!', 'もちろんです！郷に入っては郷に従え、ですね！', 'その場のやり方を楽しむ気持ちが伝わる。'],
           o: ['If I have to.', 'しなければいけないなら。', 'いやいや参加するように聞こえる。'],
-          m: ['No, I’m going to Rome.', 'いいえ、ローマへ行くんです。', '旅の予定になっていて、さそいを断っている。'],
+          m: ['No, I’m going to Rome. I’ll be back next Monday.', 'いいえ、ローマへ行くんです。来週の月曜日にもどります。', '旅の予定になっていて、さそいを断っている。'],
         }),
         t('s7-24', ['getting-used-to'], [
           ['tom', 'My hand hurts, and my bowl is still full!', '手が痛いのに、まだこんなに残っているよ！'],

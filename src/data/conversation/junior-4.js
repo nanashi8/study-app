@@ -191,7 +191,7 @@ export default scenes({
           g: 'お願いがあると前置きして、花に水をやってほしいと頼む',
           b: ['Could you do me a favor? Please water our flowers this weekend.', 'お願いがあるのですが。週末、うちの花に水をやっていただけますか。', '前置き→内容の順に言う。'],
           o: ['Our flowers will die if you don’t water them.', 'あなたが水をやらないと、うちの花は枯れます。', 'おどしているように聞こえてしまう。'],
-          m: ['My favorite flowers are roses.', '好きな花はバラです。', 'favor（お願い）を favorite（大好きな）と取りちがえている。'],
+          m: ['My favorite flowers are roses. I grow them in my garden every summer.', 'いちばん好きな花はバラです。毎年夏に、庭で育てています。', 'favor（お願い）を favorite（大好きな）と取りちがえている。'],
         }),
         t('j4-07', ['i-promise'], [
           ['bell', 'But I need them back by Monday morning.', 'でも、月曜の朝までに返してほしいんだ。'],

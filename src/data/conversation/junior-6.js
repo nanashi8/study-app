@@ -40,7 +40,7 @@ export default scenes({
         ['Yes. The one near my home is famous for its melons.', 'はい。家の近くの道の駅は、メロンで有名です。', 'Melons! I’d love to try one someday.', 'メロンか！いつか食べてみたいね。', 'be famous for ~ で「〜で有名」。同じ種類の物は the one と言いかえる。'],
         ['Yes, there are many.', 'はい、たくさんあります。', 'Really? What do they sell? ... Yours is famous for melons? I’d love to try one!', '本当かい？何を売っているんだい？…メロンで有名？食べてみたいね！', '正しい答えだが、自分の町のじまんを1つ足すと、話が広がる。', 'どんな所か、もう少し聞いてみたいな。'],
         [
-          ['Yes, she’s a famous singer.', 'はい、有名な歌手です。', 'Who is? I’m asking about PLACES like this. Are there any near your home?', 'だれがだい？こういう「場所」のことだよ。家の近くにあるかな。', 'famous だけを使った、人の紹介になっている。場所のことをたずねられている。'],
+          ['Yes, she’s a famous singer. My sister has all of her songs.', 'はい、有名な歌手です。姉は彼女の歌を全部持っています。', 'Who is? I’m asking about PLACES like this. Are there any near your home?', 'だれがだい？こういう「場所」のことだよ。家の近くにあるかな。', 'famous だけを使った、人の紹介になっている。場所のことをたずねられている。'],
           ['No, I’m not tired yet.', 'いいえ、まだつかれていません。', 'That’s good, but my question is about JAPAN. Do you have places like this there?', 'それはよかった。でも、「日本」のことを聞いたんだ。こういう所はあるかい？', 'rest（休む）だけを聞いて答えている。Do you have ~? は、あるかどうかの質問。', '休みたいかを聞いたわけじゃないんだが。'],
         ],
         {
@@ -92,7 +92,7 @@ export default scenes({
         ['It’s not bad.', '悪くないです。', 'Not bad? ... Oh, you mean it’s the best? Haha! I’ll tell my cows!', '悪くない？…ああ、いちばんおいしいってことですか。はは！牛たちに伝えますね！', 'ほめているつもりでも、作った人には「まあまあ」と聞こえることがある。', '「悪くない」ですか…。自信があったんですけど。'],
         [
           ['I’ve never had any cheese.', 'チーズを食べたことがありません。', 'You’re eating some now! How does it taste?', '今、食べていますよ！お味はどうですか。', '食べた経験がないという答え。今食べている物の感想をたずねられている。'],
-          ['I’m fine, thank you.', '元気です、ありがとう。', 'I’m glad! But how is the CHEESE?', 'それはよかった！でも、「チーズ」はどうですか。', 'How are you? への返事。How is it? は食べ物の感想をたずねている。', '元気そうなのは、見れば分かりますよ。'],
+          ['I’m fine, thank you. I slept very well last night.', '元気です、ありがとう。昨日の夜は、よくねむれました。', 'I’m glad! But how is the CHEESE?', 'それはよかった！でも、「チーズ」はどうですか。', 'How are you? への返事。How is it? は食べ物の感想をたずねている。', '元気そうなのは、見れば分かりますよ。'],
         ],
         {
           s: 'Emmaのお母さんが焼いた、りんごのケーキをごちそうになった。',
@@ -100,7 +100,7 @@ export default scenes({
           g: '今まで食べた中で、いちばんおいしいケーキだとほめる',
           b: ['Not at all. This is the best cake I’ve ever had!', 'ちっとも。今まで食べた中で、いちばんおいしいケーキです！', '心配を打ち消してから、最高のほめ言葉を伝えている。'],
           o: ['No, it’s OK.', 'いえ、だいじょうぶです。', 'あますぎないことは分かるが、おいしいとは伝わりにくい。'],
-          m: ['Yes, I’ve been there twice.', 'はい、そこには2回行ったことがあります。', '行った経験の答え。ケーキの味をたずねられている。'],
+          m: ['Yes, I’ve been there twice. I’d like to go there again.', 'はい、そこへは2回行ったことがあります。また行きたいです。', '行った経験の答え。ケーキの味をたずねられている。'],
         }),
       ],
       end: {
@@ -158,7 +158,7 @@ export default scenes({
         ['Don’t worry. It stops when it sees a person.', '心配いりませんよ。人を見つけると、止まるんです。', 'Really? Oh, look! It’s stopping for a cat!', '本当？あら、見て！ねこのために止まるわ！', 'Don’t worry. のあとに理由を足すと、相手は安心できる。'],
         ['It’s OK.', 'だいじょうぶです。', 'Is it? How do you know? ... It stops when it sees a person? Oh, it’s stopping for a cat!', 'そう？どうして分かるの？…人を見つけると止まる？あら、ねこのために止まるわ！', 'なぜだいじょうぶなのかが分からないと、不安は消えない。', '何がだいじょうぶなのか、分からないわ。'],
         [
-          ['Yes, I’m very worried, too.', 'はい、わたしもとても心配です。', 'You, too? Oh no! Should we get off? What do you think?', 'あなたも？まあ、どうしましょう！降りたほうがいいかしら。どう思う？', '心配をふやしている。相手を安心させる場面。'],
+          ['Yes, I’m very worried, too. I have a test tomorrow.', 'はい、私もとても心配です。明日、テストがあるんです。', 'You, too? Oh no! Should we get off? What do you think?', 'あなたも？まあ、どうしましょう！降りたほうがいいかしら。どう思う？', '心配をふやしている。相手を安心させる場面。'],
           ['You can drive it, then.', 'それなら、あなたが運転してください。', 'Me? I can’t! There’s no wheel! Is this bus really all right?', 'わたしが？できないわ！ハンドルもないのよ！このバス、本当にだいじょうぶなの？', '運転をまかせている。不安な人への言葉になっていない。', 'もう何年も、運転していないのよ！'],
         ],
         {
@@ -176,7 +176,7 @@ export default scenes({
         ['Thanks to this bus, you can go out easily now.', 'このバスのおかげで、これからは楽に出かけられますね。', 'Yes! I’ll go to the cafe every day!', 'ええ！毎日カフェに行くわ！', 'Thanks to ~ で「〜のおかげで」。よい結果に使う。'],
         ['It’s better now.', '今のほうがいいですね。', 'It is! ... Yes, thanks to this bus! I’ll go to the cafe every day!', 'そうなの！…ええ、このバスのおかげね！毎日カフェに行くわ！', 'よくなったことは伝わるが、何のおかげかを言うと、もっとはっきりする。', '何のことをほめてくれたのかしら。'],
         [
-          ['Thank you for walking with me.', 'いっしょに歩いてくれて、ありがとうございます。', 'With you? We came by BUS, dear! Isn’t this bus wonderful?', 'あなたと？「バス」で来たのよ！このバス、すばらしいと思わない？', 'Thank you for ~ing は相手へのお礼。「〜のおかげで」は Thanks to ~.'],
+          ['Thank you for walking with me. It was a lot of fun.', 'いっしょに歩いてくれて、ありがとうございます。とても楽しかったです。', 'With you? We came by BUS, dear! Isn’t this bus wonderful?', 'あなたと？「バス」で来たのよ！このバス、すばらしいと思わない？', 'Thank you for ~ing は相手へのお礼。「〜のおかげで」は Thanks to ~.'],
           ['You should walk more.', 'もっと歩いたほうがいいですよ。', 'More than thirty minutes? At my age? Isn’t this bus a good thing?', '30分より長く？この年で？このバスは、いいものだと思わない？', '大変だったという話に、もっと歩けと言っている。', '足が痛いって、言わなかったかしら。'],
         ],
         {
@@ -185,7 +185,7 @@ export default scenes({
           g: '毎日の朝ごはんのおかげで泳げたと言う',
           b: ['Thanks to your breakfast, I had a lot of energy!', 'カーターさんの朝ごはんのおかげで、元気いっぱいでした！', 'よい結果の理由を、感謝をこめて伝えている。'],
           o: ['I had a big breakfast.', '朝ごはんをたくさん食べました。', '事実は伝わるが、感謝の気持ちまでは伝わらない。'],
-          m: ['No, thanks. I’m full.', 'いいえ、けっこうです。おなかがいっぱいです。', '食べ物を断る言葉。泳ぎをほめられている。'],
+          m: ['No, thanks. I’m full. The chicken was very good, though.', 'いいえ、けっこうです。おなかがいっぱいです。でも、とり肉はとてもおいしかったです。', '食べ物を断る言葉。泳ぎをほめられている。'],
         }),
       ],
       end: {
@@ -208,7 +208,7 @@ export default scenes({
         ['Hello. I’d like to make a reservation for next Saturday.', 'こんにちは。来週の土曜日の予約をしたいのですが。', 'Certainly. Next Saturday, then.', 'かしこまりました。来週の土曜日ですね。', '最初に用件を I’d like to make a reservation. と伝え、日にちを足す。'],
         ['Next Saturday, please.', '来週の土曜日をお願いします。', 'Next Saturday... for a reservation? Certainly.', '来週の土曜日…ご予約ですか。かしこまりました。', '日にちは伝わるが、何をしたいのかを先に言わないと、確かめられてしまう。', 'ご予約でしょうか。それとも、お問い合わせでしょうか。'],
         [
-          ['I made a cake last Saturday.', '先週の土曜日にケーキを作りました。', 'How nice! And how can I help you TODAY? Would you like a table?', 'それはいいですね！それで、「今日」のご用件は何でしょう。お席のご予約ですか。', 'したことの話になっている。How can I help you? は用件をたずねている。'],
+          ['I made a cake last Saturday. It was for my host brother’s birthday.', '先週の土曜日にケーキを作りました。ホストブラザーの誕生日だったんです。', 'How nice! And how can I help you TODAY? Would you like a table?', 'それはいいですね！それで、「今日」のご用件は何でしょう。お席のご予約ですか。', 'したことの話になっている。How can I help you? は用件をたずねている。'],
           ['Can I help you?', '何かお手伝いしましょうか。', 'Haha, that’s my line! What can I do for YOU?', 'はは、それはわたしのせりふですよ！「お客様の」ご用件は何でしょう。', '店の人の言葉を返している。電話をかけた側が用件を言う。', 'どちらが店の者か、分からなくなりますね。'],
         ],
         {
@@ -217,7 +217,7 @@ export default scenes({
           g: '金曜日の夜の部屋を予約したいと伝える',
           b: ['I’d like to make a reservation for Friday night.', '金曜日の夜の予約をしたいのですが。', 'ホテルでも、同じ言い方で用件を伝えられる。'],
           o: ['Do you have a room?', '部屋はありますか。', 'いつの部屋かが分からないので、もう一度たずねられる。'],
-          m: ['I stayed there last Friday.', '先週の金曜日に、そこに泊まりました。', '泊まったことがあるという話。これからの予約をする場面。'],
+          m: ['I stayed there last Friday. The view of the lake was great.', '先週の金曜日に泊まりました。湖のながめが、すばらしかったです。', '泊まったことがあるという話。これからの予約をする場面。'],
         }),
         t('j6-10', ['for-how-many'], [
           ['marco', 'Now, may I ask one more thing?', 'では、もう1つうかがってもよろしいですか。'],
@@ -312,7 +312,7 @@ export default scenes({
         ['I want something special for a ten-year-old boy.', '10歳の男の子に、何か特別な物がほしいんです。', 'Ah, for Noah! I have a few ideas.', 'ああ、Noahくんにですね！いくつか考えがありますよ。', 'something + 形容詞の順。だれのためかは for ~ で足す。'],
         ['A present, please.', 'プレゼントをください。', 'For whom? ... For Noah? Something special? I have a few ideas.', 'どなたにですか。…Noahくんに、何か特別な物を？いくつか考えがありますよ。', 'だれに、どんな物をあげたいのかが分からないと、すすめられない。', 'この店の物は、どれもプレゼントになりますが…。'],
         [
-          ['Someone took my umbrella.', 'だれかが、わたしのかさを持っていきました。', 'Oh no! Shall we look for it? ... Or are you shopping for something?', 'それは大変！さがしましょうか。…それとも、何かお買い物ですか。', '物をなくした話になっている。look for ~ は、ここでは「（買う物を）さがす」。'],
+          ['Someone took my umbrella. It was by the door this morning.', 'だれかが私のかさを持っていきました。今朝は、ドアのそばにあったんです。', 'Oh no! Shall we look for it? ... Or are you shopping for something?', 'それは大変！さがしましょうか。…それとも、何かお買い物ですか。', '物をなくした話になっている。look for ~ は、ここでは「（買う物を）さがす」。'],
           ['I’m looking at you.', 'オルセンさんを見ています。', 'Haha, yes! But what are you looking FOR?', 'はは、そうですね！でも、何を「おさがし」ですか。', 'look at ~ は「〜を見る」、look for ~ は「〜をさがす」。', '顔に何か付いているのでしょうか。'],
         ],
         {
@@ -321,7 +321,7 @@ export default scenes({
           g: '小さな男の子に、何かあまい物がほしいと伝える',
           b: ['I want something sweet for this little boy.', 'この小さな男の子に、何かあまい物がほしいんです。', 'something のあとに形容詞を置き、だれのためかを足している。'],
           o: ['We want some food.', '食べ物がほしいです。', 'パン屋なので食べ物なのは当然で、どんな物かが伝わらない。'],
-          m: ['He’s a sweet little boy.', 'この子は、かわいい小さな男の子です。', 'sweet を「かわいい、やさしい」の意味で使っている。注文をたずねられている。'],
+          m: ['He’s a sweet little boy. He always says hello to me.', 'やさしい小さな男の子です。いつも私にあいさつしてくれます。', 'sweet を「かわいい、やさしい」の意味で使っている。注文をたずねられている。'],
         }),
         t('j6-15', ['perfect-for'], [
           ['olsen', 'How about this lamp? It shows the stars on the wall at night.', 'このランプはどうでしょう。夜、かべに星が映るんですよ。'],
@@ -330,7 +330,7 @@ export default scenes({
         ['It’s pretty.', 'きれいですね。', 'It is. Does he like stars? ... Then it’s perfect for him, isn’t it? He can see them every night.', 'ええ。星はお好きですか。…では、ぴったりですね。毎晩見られますよ。', 'ランプの感想だけで、Noahに合うかどうかが伝わらない。', 'お気に召したのか、まだ分かりませんね。'],
         [
           ['He got a perfect score.', 'Noahは満点を取りました。', 'Wonderful! But what do you think of this LAMP for him?', 'すばらしい！でも、Noahくんにこの「ランプ」はいかがですか。', 'perfect score は「満点」。贈り物に合うかを答える場面。'],
-          ['The stars are too far away.', '星は遠すぎます。', 'Real stars, yes! But these are on the WALL! Would he like it?', '本物の星は、そうですね！でも、これは「かべに」映るんですよ！気に入るでしょうか。', '本物の星の話になっている。ランプがよいかをたずねられている。', '夜空まで買いに行くわけではありませんよ。'],
+          ['The stars are too far away. It takes many years to get there.', '星は遠すぎます。行くのに何年もかかります。', 'Real stars, yes! But these are on the WALL! Would he like it?', '本物の星は、そうですね！でも、これは「かべに」映るんですよ！気に入るでしょうか。', '本物の星の話になっている。ランプがよいかをたずねられている。', '夜空まで買いに行くわけではありませんよ。'],
         ],
         {
           s: '服の店。Graceが、軽い青い上着を手に取った。',
@@ -355,7 +355,7 @@ export default scenes({
           g: 'ちがうと答えて、贈り物用に包んでもらえるか頼む',
           b: ['No, it’s for my teacher. Could you gift-wrap it?', 'いいえ、先生にです。贈り物用に包んでいただけますか。', '贈る相手を伝えてから、ていねいに頼んでいる。'],
           o: ['No. Wrap it.', 'いいえ。包んで。', '頼みたいことは伝わるが、命令に聞こえる。'],
-          m: ['Yes, I read it last year.', 'はい、去年読みました。', '読んだことがあるという答え。だれのための本かをたずねられている。'],
+          m: ['Yes, I read it last year. I liked the last chapter best.', 'はい、去年読みました。最後の章がいちばん好きでした。', '読んだことがあるという答え。だれのための本かをたずねられている。'],
         }),
       ],
       end: {
@@ -396,7 +396,7 @@ export default scenes({
         ['It’s too loud.', 'うるさすぎるよ。', 'Oh... Sorry. ... I should turn off the sound? You’re right. It’s a library!', 'あ…ごめん。…音を消したほうがいい？そうだね。ここは図書室だもんね！', '悪い所だけを言うと、がっかりさせてしまう。', 'せっかく作ったのになあ。'],
         [
           ['I like dancing, too.', 'わたしもダンスが好きだよ。', 'Let’s dance, then! But what about my SLIDE? Is it OK?', 'じゃあ、おどろう！でも、ぼくの「スライド」はどう？これでいい？', '自分の趣味の答え。スライドの感想をたずねられている。'],
-          ['Your cat should eat less.', 'きみのねこは、食べる量を減らしたほうがいいよ。', 'I don’t HAVE a cat! It’s only a picture! Is my slide OK?', 'ねこは「飼って」ないよ！ただの絵だよ！スライドはこれでいい？', '本物のねこへの助言になっている。', 'たしかに、丸いねこだけど…。'],
+          ['Your cat should eat less. It’s much bigger than Mr. Hill’s dog.', 'きみのねこは、食べる量をへらしたほうがいいよ。ヒルさんの犬よりずっと大きいよ。', 'I don’t HAVE a cat! It’s only a picture! Is my slide OK?', 'ねこは「飼って」ないよ！ただの絵だよ！スライドはこれでいい？', '本物のねこへの助言になっている。', 'たしかに、丸いねこだけど…。'],
         ],
         {
           s: '夜おそく、Noahがまだゲームをしている。',
@@ -414,7 +414,7 @@ export default scenes({
         ['I think it’s OK.', 'いいと思う。', 'Why? ... It’s easy to understand? I thought so, too. Let’s keep it.', 'どうして？…分かりやすい？わたしもそう思ったの。このままにしましょう。', 'どこがよいのかが分からず、本当によいのか相手は迷う。', '気をつかっているだけじゃないかしら。'],
         [
           ['It’s easy to draw a cat.', 'ねこをかくのは簡単だよ。', 'Please, no more cats! Is the GRAPH clear?', 'もう、ねこはいいわ！「グラフ」は分かりやすい？', '絵のかき方の話。グラフの分かりやすさをたずねられている。'],
-          ['I’m all right, thanks.', 'わたしはだいじょうぶ、ありがとう。', 'YOU are, but is the GRAPH all right? Can people read it?', '「Soraは」ね。でも、「グラフ」はどう？みんな読めるかしら。', '自分の体の具合の答え。it はグラフのこと。', 'つかれてるように見えたわけじゃないのよ。'],
+          ['I’m all right, thanks. I had a cold last week, but I feel better now.', 'わたしはだいじょうぶ、ありがとう。先週はかぜをひいていたけれど、もうよくなったよ。', 'YOU are, but is the GRAPH all right? Can people read it?', '「Soraは」ね。でも、「グラフ」はどう？みんな読めるかしら。', '自分の体の具合の答え。it はグラフのこと。', 'つかれてるように見えたわけじゃないのよ。'],
         ],
         {
           s: 'ドイルさんが、駅の新しい地図を見せてくれた。',
@@ -422,7 +422,7 @@ export default scenes({
           g: '字が大きいので、読みやすいと答える',
           b: ['It’s easy to read. The letters are big.', '読みやすいです。字が大きいので。', 'よい点と、その理由を伝えている。'],
           o: ['It’s big.', '大きいですね。', '大きさは分かるが、よいと思っているのかが伝わらない。'],
-          m: ['It’s easy to get lost.', '道にまよいやすいです。', '反対の意味になっている。読みやすさをほめる場面。'],
+          m: ['It’s easy to get lost. The streets all look the same.', '道に迷いやすいです。どの通りも同じに見えます。', '反対の意味になっている。読みやすさをほめる場面。'],
         }),
         t('j6-20', ['dont-forget-to'], [
           ['leo', 'We finished! Can we turn off the computer and go home?', '終わった！パソコンを消して帰っていい？'],
@@ -431,7 +431,7 @@ export default scenes({
         ['Wait. The slides!', '待って。スライドが！', 'What about them? ... Oh, save them first! That was close! Saved!', 'スライドが、どうしたの？…あ、先に保存だ！危なかった！保存したよ！', 'あわてているのは伝わるが、何をすればよいかが分からない。', 'え、何？こわれたの？'],
         [
           ['I forgot his name.', 'その人の名前を忘れちゃった。', 'Whose name? Are the slides ready? Can I turn this off now?', 'だれの？スライドはもういい？これ、消してもいい？', '自分が忘れたことの話。忘れずにすることを伝える場面。'],
-          ['Turn left at the door.', 'ドアの所で左に曲がって。', 'I know the way home! Is there anything to do before we go?', '帰り道は知ってるよ！帰る前に、やることある？', 'turn を「曲がる」の意味で使っている。turn off は「消す」。', '毎日通ってる学校だよ？'],
+          ['Turn left at the door. The station is just across the street.', 'ドアの所で左に曲がって。駅は、道のすぐ向かいだよ。', 'I know the way home! Is there anything to do before we go?', '帰り道は知ってるよ！帰る前に、やることある？', 'turn を「曲がる」の意味で使っている。turn off は「消す」。', '毎日通ってる学校だよ？'],
         ],
         {
           s: '雨の朝。Noahが急いで学校へ出ようとしている。',

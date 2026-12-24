@@ -222,7 +222,7 @@ export default scenes({
         ['Japan.', '日本。', 'Oh, Japan! That’s so cool. Tell me more later!', 'へえ、日本！すごくいいね。あとでもっと聞かせてね！', '通じるが、初対面では文で答えるほうが感じがよい。'],
         [
           ['I’m from the airport.', '空港から来ました。', 'From the airport? Today? I mean, what country do you come from?', '空港から？今日？そうじゃなくて、どこの国の出身なの？', 'Where are you from? は出身をたずねる決まった文。さっきまでいた場所は答えない。'],
-          ['I live near the park.', '公園の近くに住んでいるよ。', 'That’s your new house, right? But where did you live before?', 'それは新しい家だよね？その前は、どこに住んでいたの？', '今の住まいの答え。Where do you live? と聞かれたときに使う。', '今の家じゃなくて、どこから来たのか知りたいな。'],
+          ['I live near the park. It’s a very quiet place.', '公園の近くに住んでいるよ。とても静かな所なんだ。', 'That’s your new house, right? But where did you live before?', 'それは新しい家だよね？その前は、どこに住んでいたの？', '今の住まいの答え。Where do you live? と聞かれたときに使う。', '今の家じゃなくて、どこから来たのか知りたいな。'],
         ],
         {
           s: '駅のベンチで、となりに座った旅行中の人が話しかけてきた。',
@@ -248,7 +248,7 @@ export default scenes({
           g: '「焼きいも」の英語での言い方をたずねる',
           b: ['I like yaki-imo. How do you say it in English?', '焼きいもが好き。英語では何て言うの？', '先に日本語で言ってから it で受けると、自然につながる。'],
           o: ['Yaki-imo. English, please.', '焼きいも。英語をお願いします。', '言いたいことは伝わるが、文になっていないので、ぶっきらぼうに聞こえる。'],
-          m: ['How do you spell "yaki-imo"?', '「焼きいも」はどうつづりますか。', 'spell は「つづる」。つづりではなく、英語での言い方を知りたい場面。'],
+          m: ['How do you spell "yaki-imo"? Please write it here for me.', '「焼きいも」はどうつづりますか。ここに書いてください。', 'spell は「つづる」。つづりではなく、英語での言い方を知りたい場面。'],
         }),
         t('j1-11', ['have-a-question'], [
           ['scene', '', '授業の終わりに、先生が宿題を出した。'],
@@ -266,7 +266,7 @@ export default scenes({
           g: '質問したいと切り出す',
           b: ['Excuse me, Mr. Bell. May I ask a question?', 'すみません、ベル先生。質問してもよろしいですか。', 'I have a question. と同じ場面で使える、ていねいな切り出し方。'],
           o: ['Question!', '質問！', '気持ちは伝わるが、先生には文で言うほうがよい。'],
-          m: ['Do you have a question?', '質問はありますか。', '主語が you だと、先生に「質問はありますか」と聞くことになる。'],
+          m: ['Do you have a question? Please raise your hand.', '質問はありますか。手をあげてください。', '主語が you だと、先生に「質問はありますか」と聞くことになる。'],
         }),
       ],
       end: {
@@ -297,7 +297,7 @@ export default scenes({
           g: '答えてから、もう一つ相手にたずねる',
           b: ['I like comics. How about you? Do you read comics?', '漫画が好き。あなたは？漫画は読む？', '自分の答え→How about you? の順にすると、話が広がる。'],
           o: ['Comics.', '漫画。', '答えにはなるが、話がここで切れてしまう。'],
-          m: ['How is it?', 'それはどう？', '何の感想を聞いているのか分からない。相手のことを聞くなら How about you?'],
+          m: ['How is it? Is it more interesting than the last one?', 'それはどう？前のよりおもしろい？', '何の感想を聞いているのか分からない。相手のことを聞くなら How about you?'],
         }),
         t('j1-13', ['me-too'], [['leo', 'And I love this pizza. It’s the best thing here!', 'それと、このピザも大好き。ここで一番おいしいよ！']], '自分も好きだと合わせる',
         ['Me, too. It’s really good.', '私も。本当においしいね。', 'Right? We’re going to be good friends!', 'だよね？ぼくたち、いい友だちになれそうだ！', '「好きだ」という文に「私も」と合わせるときは Me, too.'],
@@ -574,7 +574,7 @@ export default scenes({
         ['Yes, I had a good time. Thank you, Mrs. Carter.', 'はい、楽しかったです。ありがとうございました、カーターさん。', 'I’m so glad! Let’s do it again.', 'よかったわ！またやりましょうね。', '招いてくれた人への感想の決まり文句。お礼と組み合わせる。'],
         ['The pizza was good.', 'ピザがおいしかったです。', 'Haha, I’m glad you liked the pizza. And the party, too, I hope!', 'あはは、ピザを気に入ってくれてよかった。パーティーもそうだといいけれど！', 'ほめてはいるが、ピザのことだけ。パーティー全体の感想を言うと、もっと喜ばれる。'],
         [
-          ['What time is it now?', '今、何時ですか。', 'It’s almost nine. Are you bored? Did you enjoy the party?', 'もうすぐ9時よ。退屈だった？パーティーは楽しめた？', '時刻を聞くと、早く終わってほしいように聞こえる。I had a good time. と感想を言う。'],
+          ['What time is it now? I can’t see the clock from here.', '今、何時ですか。ここからは時計が見えないんです。', 'It’s almost nine. Are you bored? Did you enjoy the party?', 'もうすぐ9時よ。退屈だった？パーティーは楽しめた？', '時刻を聞くと、早く終わってほしいように聞こえる。I had a good time. と感想を言う。'],
           ['Yes, I’ll enjoy it.', 'はい、楽しみます。', 'You will? But the party is almost over! DID you enjoy it?', 'これから？でも、パーティーはもう終わるわ！「楽しかった」かしら？', 'will はこれからのこと。Did you ~? には、終わったことを過去の形で答える。', 'もうお開きの時間なのに。'],
         ],
         {
@@ -583,7 +583,7 @@ export default scenes({
           g: '楽しかったと伝える',
           b: ['I had a good time. Thanks for inviting me.', '楽しかった。招いてくれてありがとう。', 'Thanks for inviting me. を続けると、招いてくれたことへのお礼になる。'],
           o: ['It was OK.', 'まあまあだったよ。', 'It was OK. は「悪くはなかった」くらいの意味で、あまり楽しくなかったように聞こえる。'],
-          m: ['Have a good time.', '楽しんでね。', 'これから楽しむ人にかける言葉。自分の感想は I had ~ と過去の形で言う。'],
+          m: ['Have a good time. Don’t forget to take pictures.', '楽しんでね。写真をとるのを忘れないで。', 'これから楽しむ人にかける言葉。自分の感想は I had ~ と過去の形で言う。'],
         }),
         t('j1-27', ['say-hello'], [
           ['emma', 'My mother couldn’t come tonight. She has a cold.', '母は今夜、来られなかったの。風邪をひいていて。'],

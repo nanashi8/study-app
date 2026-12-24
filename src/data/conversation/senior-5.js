@@ -56,7 +56,7 @@ export default scenes({
         ['Hi there! I’m Sora. This is a nice room, isn’t it?', 'やあ！Soraです。いい部屋ですね。', 'Friendly, but an interview needs a more formal start.', '親しみやすいけれど、面接にはもっと改まった始まりが必要ですね。', '友だちの家なら楽しいあいさつ。面接の相手には、くだけすぎている。'],
         [
           ['Please introduce me to yourself.', '私をあなた自身に紹介してください。', 'Introduce YOU to ME? That’s your job, Sora! Start with a thank-you.', '「あなたを私に」？それはあなたの役目ですよ、Sora！まずお礼から。', 'introduce A to B の A と B が合っていない。自己紹介は introduce myself。'],
-          ['Yes, I know a lot about you.', 'はい、先生のことはよく知っています。', 'About ME? This is YOUR interview! Could you tell us who you are?', '「わたしの」ことですか。これは「あなたの」面接ですよ！どなたなのか、話していただけますか。', 'だれのことかがちがう。about yourself は「あなた自身について」。', 'わたしの紹介をお願いしたのではありませんよ。'],
+          ['Yes, I know a lot about you. I read about your work on the university website.', 'はい、あなたのことはよく知っています。大学のウェブサイトで、お仕事について読みました。', 'About ME? This is YOUR interview! Could you tell us who you are?', '「わたしの」ことですか。これは「あなたの」面接ですよ！どなたなのか、話していただけますか。', 'だれのことかがちがう。about yourself は「あなた自身について」。', 'わたしの紹介をお願いしたのではありませんよ。'],
         ],
         {
           s: '町の英語スピーチ大会。司会者があなたを舞台へ呼んだ。',
@@ -64,7 +64,7 @@ export default scenes({
           g: '機会をもらったお礼を言って始める',
           b: ['Thank you for giving me this opportunity to speak.', 'お話しする機会をいただき、ありがとうございます。', 'opportunity の後ろに to do を続けられる。'],
           o: ['OK, I’ll try to finish quickly.', 'はい、早く終わらせるようにします。', '聞く人への感謝が伝わらず、いやいや話すように聞こえる。'],
-          m: ['Thank you for coming to my party.', 'わたしのパーティーに来てくれて、ありがとうございます。', '招いた人の言葉。スピーチの機会をもらった側のお礼を言う。'],
+          m: ['Thank you for coming to my party. Please enjoy the food.', '私のパーティーに来てくれて、ありがとうございます。お料理を楽しんでください。', '招いた人の言葉。スピーチの機会をもらった側のお礼を言う。'],
         }),
         t('s5-02', ['id-say'], [
           ['reed', 'What is your greatest strength?', 'あなたのいちばんの長所は何ですか。'],
@@ -176,14 +176,14 @@ export default scenes({
         ['No. You weren’t listening carefully.', 'いいえ。ちゃんと聞いていませんでしたね。', 'Perhaps I wasn’t. Please explain it once more.', 'そうかもしれません。もう一度説明してください。', '誤解は相手のせいとは限らない。面接で相手を責めるのは避ける。'],
         [
           ['Yes. Laws should change every day.', 'はい。法律は毎日変わるべきです。', 'Every DAY? But you just said "slow to change"! Which is it?', '「毎日」？でも、簡単には変わらないものだと言ったばかりですよ！どちらですか。', 'さっきの意見と合わない。誤解を正すときは That’s not quite what I meant. を使う。'],
-          ['That’s right. They should never change.', 'そのとおりです。決して変えるべきではありません。', 'Never? But you said SLOW to change, didn’t you? What do you really think?', '決して？でも、「ゆっくり」変えるべきだと言いましたね。本当はどう思いますか。', '自分がさっき言ったことと食いちがう。誤解されたら That’s not what I meant. と正す。', '話が変わってしまいましたね。'],
+          ['That’s right. They should never change. People need rules that stay the same.', 'そのとおりです。決して変わるべきではありません。人には、変わらない決まりが必要です。', 'Never? But you said SLOW to change, didn’t you? What do you really think?', '決して？でも、「ゆっくり」変えるべきだと言いましたね。本当はどう思いますか。', '自分がさっき言ったことと食いちがう。誤解されたら That’s not what I meant. と正す。', '話が変わってしまいましたね。'],
         ],
         {
           s: 'Emmaに「その服、いつもとちがうね」と言ったら、むっとされた。',
           q: ['emma', 'So you think it looks bad?', '変だって言いたいの？'],
           g: '誤解を、おだやかに正す',
           b: ['That’s not what I meant! It looks great on you.', 'そういう意味じゃないよ！すごく似合ってる。', '友だちには quite を省いて、すぐに本当の気持ちを言う。'],
-          o: ['Don’t get angry so easily.', 'そんなにすぐ怒らないで。', '誤解がとけず、けんかになりやすい。'],
+          o: ['Don’t get angry so easily. I only told you what I thought.', 'そんなにすぐ怒らないで。思ったことを言っただけだよ。', '誤解がとけず、けんかになりやすい。'],
           m: ['Yes, you look tired today.', 'うん、今日はつかれてるみたいだね。', 'Yes と言うと「変に見える」と認めたことになり、誤解がとけない。'],
         }),
         t('s5-08', ['tell-me-more'], [
@@ -193,7 +193,7 @@ export default scenes({
         ['No, thank you. I just want to go home.', 'いいえ、けっこうです。もう帰りたいです。', 'You must be tired. Well, thank you for coming today.', 'お疲れでしょう。では、今日は来てくれてありがとう。', '質問がないと、大学に興味がないように見える。'],
         [
           ['Yes, please. I’d like some tea.', 'はい、お茶をいただきたいです。', 'Tea? Certainly, later! But do you have any QUESTIONS about our school?', 'お茶ですか。あとで、ぜひ！でも、この大学について「質問」はありますか。', '飲み物をすすめられたときの答え。anything you’d like to ask は「聞きたいこと」。'],
-          ['Yes, I asked my teacher yesterday.', 'はい、昨日、先生に聞きました。', 'Good! But what would you like to ask US?', 'それはよかった！でも、「わたしたちに」聞きたいことは？', 'もう聞いた相手の答え。今ここで聞きたいことをたずねられている。', '先生が答えてしまったのですね。'],
+          ['Yes, I asked my teacher yesterday. She told me to speak slowly.', 'はい、昨日、先生に聞きました。ゆっくり話すように言われました。', 'Good! But what would you like to ask US?', 'それはよかった！でも、「わたしたちに」聞きたいことは？', 'もう聞いた相手の答え。今ここで聞きたいことをたずねられている。', '先生が答えてしまったのですね。'],
         ],
         {
           s: 'ヒルさんが、若いころに船で世界を回ったと話してくれた。',
@@ -225,7 +225,7 @@ export default scenes({
         ['Wait, wait! That was a difficult word!', '待って、待って！難しい言葉でした！', 'Which word? "Precedent"? It’s an earlier decision about a similar case.', 'どの言葉？precedent ですか。似た事件での、前の判断のことですよ。', '困っているのは伝わるが、教授の話を止める言い方としては乱暴。'],
         [
           ['Please don’t interrupt me, Professor.', '話をさえぎらないでください、教授。', 'Did I interrupt YOU? I thought I was the one giving the lecture!', '私が「あなた」を？講義をしているのは私だと思ったのですが！', 'さえぎるのは自分の側。わびるなら I’m sorry to interrupt.'],
-          ['Yes, let’s move to the next room.', 'はい、となりの部屋へ移りましょう。', 'The next ROOM? I meant the next TOPIC! Did you have a question?', 'となりの「部屋」？次の「話題」のことですよ！質問がありましたか。', 'move on to ~ は「（次の話題）へ進む」。場所を移ることではない。', '講座は、まだ終わっていませんよ。'],
+          ['Yes, let’s move to the next room. This one is getting too hot.', 'はい、となりの部屋に移りましょう。ここは暑くなってきました。', 'The next ROOM? I meant the next TOPIC! Did you have a question?', 'となりの「部屋」？次の「話題」のことですよ！質問がありましたか。', 'move on to ~ は「（次の話題）へ進む」。場所を移ることではない。', '講座は、まだ終わっていませんよ。'],
         ],
         {
           s: '先生たちが廊下で話している。すぐに伝えたいことがある。',
@@ -233,7 +233,7 @@ export default scenes({
           g: '話をさえぎることをわびて、校長先生が呼んでいると伝える',
           b: ['I’m sorry to interrupt, but the principal is looking for you.', 'お話し中すみませんが、校長先生がお探しです。', '急ぎの用件を伝えるときにも使う。'],
           o: ['The principal wants you. Go now.', '校長が呼んでる。今行って。', '用件は伝わるが、先生への言い方ではない。'],
-          m: ['Don’t worry. The game is already over.', 'だいじょうぶです。試合はもう終わりました。', '3時から始まる試合の話と合わない。用件も伝わらない。'],
+          m: ['Don’t worry. The game is already over, and everyone has gone home.', '心配しないでください。試合はもう終わりました。みんな帰りましたよ。', '3時から始まる試合の話と合わない。用件も伝わらない。'],
         }),
         t('s5-10', ['correct-me-if'], [
           ['moore', 'Judges study those earlier decisions before they decide a new case.', '裁判官は、新しい事件を判断する前に、前の判断を調べるのです。'],
@@ -242,7 +242,7 @@ export default scenes({
         ['That’s a lot of work for judges.', '裁判官は大変な仕事ですね。', 'It certainly is! And that’s how old cases guide new ones.', '確かに！そうやって、前の事件が新しい事件の手本になるのです。', '感想にはなるが、理解できているかを確かめられない。'],
         [
           ['Correct me if I’m right.', '私が正しければ直してください。', 'If you’re RIGHT? Then there’s nothing to correct! What did you want to check?', '「正しければ」？それなら直すことがありません！何を確かめたいのですか。', 'wrong と right が逆。直してもらうのは、まちがっているとき。'],
-          ['I’ve already decided to study law.', '法律を勉強することに、もう決めました。', 'Wonderful! But is it clear how JUDGES decide?', 'すばらしい！でも、「裁判官が」どう決めるのかは、分かりましたか。', '自分が決めたことの答え。decide a case は「裁判の結論を出す」。', '進路の話も、あとで聞かせてください。'],
+          ['I’ve already decided to study law. I made up my mind last summer.', '私はもう、法律を学ぼうと決めました。去年の夏に決心したんです。', 'Wonderful! But is it clear how JUDGES decide?', 'すばらしい！でも、「裁判官が」どう決めるのかは、分かりましたか。', '自分が決めたことの答え。decide a case は「裁判の結論を出す」。', '進路の話も、あとで聞かせてください。'],
         ],
         {
           s: 'バスの時刻表を、カーターさんと見ている。',
@@ -250,7 +250,7 @@ export default scenes({
           g: '最終バスは8時だという理解を、確かめる',
           b: ['Correct me if I’m wrong, but the last bus is at eight?', 'まちがっていたら教えてください、最終は8時ですか。', '自信があるときも、確かめておくと安心。'],
           o: ['I hope there’s a bus after eight.', '8時よりあとのバスがあるといいのですが。', '願いを言っているだけで、確かめていない。'],
-          m: ['Correct. I’ll take a taxi on Monday.', 'そのとおりです。月曜はタクシーに乗ります。', '曜日も乗り物もちがう。Correct me if I’m wrong は「まちがっていたら直してください」。'],
+          m: ['Correct. I’ll take a taxi on Monday because the bus is always late.', 'そのとおりです。バスはいつも遅れるので、月曜日はタクシーに乗ります。', '曜日も乗り物もちがう。Correct me if I’m wrong は「まちがっていたら直してください」。'],
         }),
         t('s5-11', ['not-necessarily'], [
           ['moore', 'So, must a judge always agree with an old decision?', 'では、裁判官はいつも前の判断に賛成しなければならないのでしょうか。'],
@@ -327,7 +327,7 @@ export default scenes({
         ['Yes, definitely. You don’t need to check.', 'はい、絶対に。確かめなくて大丈夫です。', 'OK... but I’ll check anyway. I don’t want to walk home!', 'そう…でも一応確かめるね。歩いて帰るのはいやだもの！', '自信がないのに言い切ると、相手が困るかもしれない。'],
         [
           ['As far as the bus stop.', 'バス停までです。', 'As far as the bus STOP? How far? No, I mean how LATE do they run?', 'バス「停」まで？距離じゃなくて、「何時まで」走ってるかなの！', 'as far as には「〜まで（距離）」と「〜の範囲では」の2つの意味がある。'],
-          ['Yes, the bus was late this morning.', 'うん、今朝のバスはおくれたよ。', 'Oh no! But how late do they RUN at night?', 'あらら！でも、夜は何時まで「走ってる」？', 'late には「おくれて」と「おそくまで」の意味がある。', '今朝の話じゃなくて、帰りのバスだよ。'],
+          ['Yes, the bus was late this morning. I had to wait for half an hour.', 'うん、今朝、バスはおくれたよ。30分も待たないといけなかったんだ。', 'Oh no! But how late do they RUN at night?', 'あらら！でも、夜は何時まで「走ってる」？', 'late には「おくれて」と「おそくまで」の意味がある。', '今朝の話じゃなくて、帰りのバスだよ。'],
         ],
         {
           s: '図書室の本を何冊まで借りられるか、新入生に聞かれた。',
@@ -360,7 +360,7 @@ export default scenes({
         ['Speaking of music, I went to an amazing concert last month.', '音楽といえば、先月すごいコンサートに行ったんです。', 'No way! Who did you see?', 'うそ！だれのコンサート？', '相手の話の言葉を受けて、自然に自分の話へつなげている。'],
         ['I had a dentist appointment last month.', '先月、歯医者の予約がありました。', 'Oh... um, was it OK? Anyway, do you like music?', 'へえ…ええと、大丈夫だった？それで、音楽は好き？', '話題が急に飛んで、相手がとまどう。つなぐ言葉がいる。'],
         [
-          ['Strictly speaking, a band isn’t music.', '厳密に言えば、バンドは音楽ではありません。', 'What? A band isn’t MUSIC? What do you think we play?', '何？バンドは音楽じゃない？何を演奏してると思ってるの？', 'Strictly speaking は「厳密に言うと」。話をつなげるのは Speaking of ~。'],
+          ['Strictly speaking, a band isn’t music. It’s something you wear on your arm.', '厳密に言うと、バンドは音楽ではありません。うでに付けるものです。', 'What? A band isn’t MUSIC? What do you think we play?', '何？バンドは音楽じゃない？何を演奏してると思ってるの？', 'Strictly speaking は「厳密に言うと」。話をつなげるのは Speaking of ~。'],
           ['I can speak two languages.', 'わたしは2つの言葉を話せるよ。', 'Cool! But I was talking about MUSIC. Do you like it?', 'すごい！でも、「音楽」の話をしてたんだよ。好き？', '話せる言葉の答え。speaking of ~ は「~といえば」と話をつなぐ言い方。', '急に話がとんじゃった。'],
         ],
         {
@@ -369,7 +369,7 @@ export default scenes({
           g: 'からい食べ物の話から、夕食の予定へつなげる',
           b: ['Speaking of spicy food, let’s try the new Thai place tonight.', 'からい食べ物といえば、今夜、新しいタイ料理の店に行こうよ。', 'Speaking of の後ろに、つなぎの言葉を置く。'],
           o: ['Let’s go to the new Thai place tonight.', '今夜、新しいタイ料理の店に行こうよ。', '提案はよいが、カレーの話を聞いていなかったように感じさせる。'],
-          m: ['Why didn’t you eat it?', 'どうして食べなかったの？', '食べて泣いたと言っているので、話が合わない。'],
+          m: ['Why didn’t you eat it? You should try spicy food at least once.', 'どうして食べなかったの？一度は、からい物を食べてみたほうがいいよ。', '食べて泣いたと言っているので、話が合わない。'],
         }),
         t('s5-17', ['i-doubt-it'], [
           ['scene', '', 'しばらく音楽の話でもり上がった。窓の外は、雲ひとつない青空。'],
@@ -500,7 +500,7 @@ export default scenes({
         ['Well, swimming isn’t that important.', 'まあ、水泳はそんなに大事じゃないよ。', 'It’s important to ME! But... I did swim farther than last time.', '「ぼくには」大事だよ！でも…前より遠くまで泳げたんだよね。', 'なぐさめのつもりでも、相手の気持ちを軽く見ている。'],
         [
           ['It was bright and sunny today.', '今日は明るく晴れてたね。', 'But I was INSIDE, and I failed! Don’t you feel sorry for me?', 'でも、ぼくは「中」にいたし、落ちたんだよ！かわいそうだと思わない？', 'bright は「明るい」。the bright side は「（ものごとの）よい面」。'],
-          ['Congratulations! You passed the test!', 'おめでとう！合格したんだね！', 'No, I FAILED! Were you listening to me?', 'ちがうよ、「落ちた」の！ちゃんと聞いてた？', '合格した人への言葉。failed は「落ちた」。', '話を聞いてくれてないんだ…。'],
+          ['Congratulations! You passed the test! Let’s have a party tonight!', 'おめでとう！テストに合格したんだね！今夜はパーティーをしよう！', 'No, I FAILED! Were you listening to me?', 'ちがうよ、「落ちた」の！ちゃんと聞いてた？', '合格した人への言葉。failed は「落ちた」。', '話を聞いてくれてないんだ…。'],
         ],
         {
           s: '雨で遠足が中止になった。Emmaが窓の外を見てため息をついた。',

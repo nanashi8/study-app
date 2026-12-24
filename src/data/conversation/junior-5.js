@@ -96,7 +96,7 @@ export default scenes({
         ['First, we’ll ride a boat. Then, we’ll go to the glass museum.', 'まず、ボートに乗ります。それから、ガラスの美術館に行きます。', 'Very clear. I can see your day in my head!', 'とても分かりやすいですね。その日の様子が目にうかびますよ！', 'First, ~. Then, ~. で順番が伝わる。聞く人が予定を思いうかべやすい。'],
         ['A boat, a museum, and ice cream.', 'ボートと、美術館と、アイスクリームです。', 'Sounds fun! And in what order? ... First the boat, then the museum. I see.', '楽しそうですね！どんな順番ですか。…まずボートで、それから美術館。なるほど。', 'する事は伝わるが、順番が分からない。', '楽しいのは伝わりますが、順番が知りたいですね。'],
         [
-          ['It was my first time on a boat.', 'ボートに乗るのは初めてでした。', 'WAS? The trip is next week! What are you GOING to do?', '「でした」？校外学習は来週ですよ！何を「する予定」ですか。', 'first time は「初めて」。これからの予定を順番に話す場面。'],
+          ['It was my first time on a boat. I was so excited that I couldn’t sleep.', '船に乗ったのは初めてでした。わくわくして、ねむれませんでした。', 'WAS? The trip is next week! What are you GOING to do?', '「でした」？校外学習は来週ですよ！何を「する予定」ですか。', 'first time は「初めて」。これからの予定を順番に話す場面。'],
           ['We’re from the first group.', 'わたしたちは1班です。', 'Yes, I know. And what will your group DO that day?', 'ええ、知っていますよ。それで、その日は何を「する」のですか。', '班の番号の答え。計画の中身をたずねられている。', '班の番号は、もう名簿に書いてありますよ。'],
         ],
         {
@@ -105,7 +105,7 @@ export default scenes({
           g: 'まず牛乳を温め、それからココアを入れると、順番に説明する',
           b: ['First, warm the milk. Then, put the chocolate in.', 'まず、牛乳を温めて。それから、ココアを入れて。', '2つの手順を First, ~. Then, ~. で並べている。'],
           o: ['You need milk and chocolate.', '牛乳とココアがいるよ。', '材料は分かるが、どうすればいいかの順番を答えていない。'],
-          m: ['The first cup was mine.', '最初の1杯は、わたしのだよ。', 'カップがだれのものかの答え。作り方をたずねられている。'],
+          m: ['The first cup was mine. The second one was for Noah.', '最初の1杯はわたしのだよ。2杯目はNoahのだったんだ。', 'カップがだれのものかの答え。作り方をたずねられている。'],
         }),
       ],
       end: {
@@ -129,7 +129,7 @@ export default scenes({
         ['Answer these questions.', 'この質問に答えて。', 'Oh... now? What is it? ... About books? OK, five minutes.', 'え…今ですか。何のことですか。…本について？じゃあ、5分なら。', '命令の形なので、知らない人にいきなり言うと失礼に聞こえる。', '急に言われても、びっくりしちゃう。'],
         [
           ['Yes, I have some questions.', 'はい、質問がいくつかあります。', 'For the teacher? She’s over there. Or do you want to ask ME?', '先生にですか。先生はあちらですよ。それとも、「わたしに」聞きたいんですか。', '質問があることは伝わるが、相手に答えてもらいたいことが伝わらない。May I ask you ~? で頼む。'],
-          ['Can I help you find a book?', '本をさがすのを手伝いましょうか。', 'No, thanks. I know where it is. Is that why you came to me?', 'いいえ、けっこうです。場所は分かります。それで声をかけたんですか。', '手伝いを申し出る言葉。アンケートに答えてもらう場面。', '図書室の係の人なのかな。'],
+          ['Can I help you find a book? The new ones are over there.', '本をさがすのを手伝いましょうか。新しい本は、あちらです。', 'No, thanks. I know where it is. Is that why you came to me?', 'いいえ、けっこうです。場所は分かります。それで声をかけたんですか。', '手伝いを申し出る言葉。アンケートに答えてもらう場面。', '図書室の係の人なのかな。'],
         ],
         {
           s: '町の歴史を調べる宿題。公園でヒルさんに会った。',
@@ -165,7 +165,7 @@ export default scenes({
         ['Winter is cold.', '冬は寒いです。', 'It is. So... they stay home and read? I see! Let’s buy new books before winter.', 'そうですね。だから…家で本を読む？なるほど！冬の前に新しい本を買いましょう。', '寒いことと、本を読むことのつながりを、聞く人が考えなければならない。', '寒いと、どうして本なのでしょう。もう少し聞きたいです。'],
         [
           ['That’s why it’s cold outside.', 'だから、外は寒いのです。', 'Haha! Reading makes it COLD? You mean the opposite, right?', 'ふふ！本を読むと「寒く」なるのですか。逆のことが言いたいのですよね。', 'That’s why ~. の後ろには結果が来る。理由を言うときは That’s because ~.'],
-          ['They read them in the library.', '図書室で読んでいます。', 'Yes, that’s WHERE. But WHY do they read more in winter?', 'ええ、それは「場所」ですね。でも、「どうして」冬に多く読むのでしょう。', '場所の答え。Why ~? は理由をたずねている。', '場所は、ここから見えていますよ。'],
+          ['They read them in the library. It’s open until five every day.', '図書館で読んでいます。毎日5時まで開いています。', 'Yes, that’s WHERE. But WHY do they read more in winter?', 'ええ、それは「場所」ですね。でも、「どうして」冬に多く読むのでしょう。', '場所の答え。Why ~? は理由をたずねている。', '場所は、ここから見えていますよ。'],
         ],
         {
           s: 'いつも元気なNoahが、朝ごはんの前にもう着がえて待っている。',
@@ -182,7 +182,7 @@ export default scenes({
         ['Oh, really.', 'へえ、そうですか。', 'You don’t look very interested! ... You are? Then read this book. It’s paper!', 'あまり興味がなさそうですね！…ある？では、この本をどうぞ。紙ですよ！', '低い調子で言うと、興味がないように聞こえてしまう。', '話が長かったでしょうか。'],
         [
           ['That’s funny! You’re joking, right?', 'おかしいですね！冗談ですよね。', 'No, no, it’s TRUE! Does it sound strange?', 'いえいえ、「本当」ですよ！変に聞こえますか。', 'funny は「笑える」。まじめな話に関心を示すときは interesting を使う。'],
-          ['I can’t remember her name.', 'その人の名前が思い出せません。', 'Whose name? I’m talking about STORIES on paper! Did you know that?', 'だれの名前ですか。紙で読んだ「話」のことですよ！知っていましたか。', 'remember だけを聞いて、名前の話をしている。', '急に、だれの話になったのでしょう。'],
+          ['I can’t remember her name. We met only once last year.', '彼女の名前が思い出せません。去年、一度会っただけなんです。', 'Whose name? I’m talking about STORIES on paper! Did you know that?', 'だれの名前ですか。紙で読んだ「話」のことですよ！知っていましたか。', 'remember だけを聞いて、名前の話をしている。', '急に、だれの話になったのでしょう。'],
         ],
         {
           s: 'オルセンさんが、カフェの古い写真を見せてくれた。',
@@ -230,7 +230,7 @@ export default scenes({
         ['More than half of them. Fifty-five people.', '半分より多いね。55人だよ。', 'So many! I thought everyone went out.', 'そんなに！みんな出かけると思ってたわ。', 'more than half of ~ で「〜の半分より多く」。割合で言うと、多いか少ないかがすぐ分かる。'],
         ['A lot of people.', 'たくさんの人だよ。', 'How many? ... Fifty-five? More than half! I thought everyone went out.', '何人？…55人？半分より多いのね！みんな出かけると思ってたわ。', 'グラフを読む場面では、数や割合を言わないと伝わらない。', '「たくさん」って、どのくらいかしら。'],
         [
-          ['For half an hour.', '30分間だよ。', 'That’s TIME! How many PEOPLE stay home?', 'それは「時間」よ！家にいる「人」は何人？', 'half an hour は「30分」。人数をたずねられている。'],
+          ['For half an hour. I went home at five thirty.', '30分間だよ。5時半に家へ帰ったんだ。', 'That’s TIME! How many PEOPLE stay home?', 'それは「時間」よ！家にいる「人」は何人？', 'half an hour は「30分」。人数をたずねられている。'],
           ['Less than half of them.', '半分より少ないよ。', 'Really? Look again. Is fifty-five less than fifty?', '本当？もう一度見て。55は50より少ない？', '100人のうち55人なので、半分より多い。less は「より少ない」。', '数え方がちがうのかしら。'],
         ],
         {
@@ -239,7 +239,7 @@ export default scenes({
           g: '60枚に「おいしい」とあるので、半分より多いと答える',
           b: ['Yes! More than half of them say “delicious.”', 'うん！半分より多くのカードに「おいしい」って書いてあるよ。', '割合で伝えると、よい結果だとすぐ分かる。'],
           o: ['Some people liked them.', '気に入った人もいたよ。', 'some は「何人か」なので、少なかったように聞こえてしまう。'],
-          m: ['I ate half of the cookies.', 'わたしがクッキーを半分食べたよ。', '自分が食べた量の答え。感想カードのことをたずねられている。'],
+          m: ['I ate half of the cookies. They were still warm and soft.', 'クッキーを半分食べたよ。まだ温かくて、やわらかかったよ。', '自分が食べた量の答え。感想カードのことをたずねられている。'],
         }),
         t('j5-11', ['i-guess'], [
           ['grace', 'And look at the second graph. Only a few people go to the park in July. I wonder why.', 'それから、2つ目のグラフを見て。7月に公園へ行く人は、少ししかいないの。どうしてかしら。'],
@@ -266,7 +266,7 @@ export default scenes({
         ['Look at this.', 'これを見て。', 'We’re looking. What does it tell us? ... People stay home? Good. Please go on.', '見ていますよ。何が分かりますか。…みんな家にいる？いいですね。続けてください。', '見てほしいことは伝わるが、何が分かるのかを続けて言わないと、発表にならない。', 'どこを見ればよいのでしょう。'],
         [
           ['I’ll see you on Sunday.', '日曜日に会いましょう。', 'On Sunday? There’s no school! What does your graph show?', '日曜日に？学校はありませんよ！グラフは何を表していますか。', 'see は「会う」と「見て分かる」の両方の意味で使う。'],
-          ['Can you see me from there?', 'そこから、わたしが見えますか。', 'Yes, very well. And what can we see in the GRAPH?', 'ええ、よく見えますよ。それで、「グラフ」からは何が分かりますか。', '自分が見えるかをたずねている。グラフの説明を始める場面。', '緊張しているのでしょうか。'],
+          ['Can you see me from there? I’ll move a little to the left.', 'そこから私が見えますか。少し左へ動きますね。', 'Yes, very well. And what can we see in the GRAPH?', 'ええ、よく見えますよ。それで、「グラフ」からは何が分かりますか。', '自分が見えるかをたずねている。グラフの説明を始める場面。', '緊張しているのでしょうか。'],
         ],
         {
           s: '理科の発表。植物の写真を2枚、画面に出した。',
@@ -315,7 +315,7 @@ export default scenes({
         ['Maybe we can make one.', '作れるかもね。', 'How? ... Out of boxes? My mom has lots of them!', 'どうやって？…箱で？うちのお母さんが、いっぱい持ってるよ！', 'どうやって作るのかが分からず、案としては弱い。', 'もっとくわしく聞きたいな。'],
         [
           ['I have no idea.', 'さっぱり分からないよ。', 'Me, neither! Think, Sora! What can we use?', 'ぼくもだよ！考えて、Sora！何が使えるかな。', 'I have no idea. は「まったく分からない」。案があるときは I have an idea.'],
-          ['I have a box for you.', 'きみに渡す箱があるんだ。', 'A present? Thanks! But what about the ROBOT?', 'プレゼント？ありがとう！でも、「ロボット」はどうする？', '箱をあげる話に聞こえる。箱で何をするのかを言う。', '開けてもいいの？'],
+          ['I have a box for you. It came from Japan this morning.', 'きみに箱があるんだ。今朝、日本からとどいたんだよ。', 'A present? Thanks! But what about the ROBOT?', 'プレゼント？ありがとう！でも、「ロボット」はどうする？', '箱をあげる話に聞こえる。箱で何をするのかを言う。', '開けてもいいの？'],
         ],
         {
           s: '夕食の相談。冷蔵庫には、卵とごはんしかない。',
@@ -323,7 +323,7 @@ export default scenes({
           g: '考えがあると切り出して、日本の卵料理を作ると言う',
           b: ['I have an idea. I’ll make a Japanese egg dish!', '考えがあります。日本の卵料理を作ります！', '困っている相手に、案があると先に伝えている。'],
           o: ['There are eggs, Mrs. Carter.', '卵がありますよ、カーターさん。', 'ある物を言っただけで、どうするかの案になっていない。'],
-          m: ['I have no idea about eggs.', '卵のことは、さっぱり分かりません。', '分からないと答えている。案があるときは I have an idea.'],
+          m: ['I have no idea about eggs. Please ask someone else.', '卵のことはまったく分かりません。ほかの人に聞いてください。', '分からないと答えている。案があるときは I have an idea.'],
         }),
         t('j5-15', ['thats-true-but'], [
           ['leo', 'AI can write the lines for us. It’s so fast!', 'せりふは、AIに書いてもらえるよ。すごく速いんだ！'],
@@ -332,7 +332,7 @@ export default scenes({
         ['No. That’s a bad idea.', 'だめ。それはよくない考えだよ。', 'Hey! Why? ... Our own words? Hmm, OK. AI doesn’t know our jokes!', 'ええっ！どうして？…自分たちの言葉？うーん、そっか。AIは冗談を知らないしね！', '相手の考えを全部打ち消しているので、きつく聞こえる。', 'そんなにはっきり言わなくても…。'],
         [
           ['That’s true. Let’s ask AI.', 'そうだね。AIにたのもう。', 'OK, but Emma looks sad. Do you really think so, Sora?', 'いいけど、Emmaが悲しそうだよ。本当にそう思う、Sora？', '全部賛成したことになる。ちがう考えを言うときは、but で続ける。'],
-          ['Who is Al?', 'アルって、だれ？', 'Not “Al”! A-I! It’s a computer. Do you want to use it?', '「アル」じゃないよ！エー・アイ！コンピューターだよ。使いたい？', 'AI を人の名前と取っている。', '新しい転校生だと思ったの？'],
+          ['Who is Al? Is he the new student in our science class?', 'アルって、だれ？理科のクラスの新しい生徒？', 'Not “Al”! A-I! It’s a computer. Do you want to use it?', '「アル」じゃないよ！エー・アイ！コンピューターだよ。使いたい？', 'AI を人の名前と取っている。', '新しい転校生だと思ったの？'],
         ],
         {
           s: 'テストの前の日。Leoが机でねむそうにしている。',
@@ -499,7 +499,7 @@ export default scenes({
         ['I’ll think about it.', '考えてみるね。', 'Please do! ... You’ll bring your own? Yay! Let’s choose one together!', 'お願い！…自分のを持ってくる？やった！いっしょに選ぼう！', 'どうするかがはっきりせず、断ったようにも聞こえる。', 'あんまり乗り気じゃないのかな。'],
         [
           ['I’ll buy two bottles tomorrow.', '明日は2本買うよ。', 'TWO? That’s more plastic! Don’t you want to use this machine?', '「2本」？プラスチックが増えちゃうよ！この機械を使わない？', '買う数を増やしている。買うのをやめて、ボトルを持ってくるという話。'],
-          ['You should drink more water.', 'もっと水を飲んだほうがいいよ。', 'Me? I drink a lot! I’m asking about YOUR bottle. Do you have one?', 'わたし？いっぱい飲んでるよ！「Soraの」ボトルのこと。持ってる？', '相手への助言になっている。自分がどうするかをたずねられている。', 'わたしのことは、だいじょうぶだよ。'],
+          ['You should drink more water. You look so tired this week.', 'きみは、もっと水を飲んだほうがいいよ。今週はとてもつかれて見えるよ。', 'Me? I drink a lot! I’m asking about YOUR bottle. Do you have one?', 'わたし？いっぱい飲んでるよ！「Soraの」ボトルのこと。持ってる？', '相手への助言になっている。自分がどうするかをたずねられている。', 'わたしのことは、だいじょうぶだよ。'],
         ],
         {
           s: 'いい天気の朝。カーターさんが車のかぎを手に取った。',
@@ -507,7 +507,7 @@ export default scenes({
           g: '車の代わりに、歩いて行くと言う',
           b: ['Thank you, but I’ll walk instead of going by car.', 'ありがとうございます。でも、車で行く代わりに歩きます。', 'お礼を言ってから、instead of ~ing で代わりにすることを伝えている。'],
           o: ['No, I’ll walk.', 'いえ、歩きます。', '伝わるが、親切な申し出へのお礼がなく、そっけない。'],
-          m: ['Yes, I walked there yesterday.', 'はい、昨日はそこまで歩きました。', '昨日のことの答え。今日どうするかをたずねられている。'],
+          m: ['Yes, I walked there yesterday. It took me half an hour.', 'はい、昨日そこまで歩きました。30分かかりました。', '昨日のことの答え。今日どうするかをたずねられている。'],
         }),
         t('j5-24', ['good-for'], [
           ['scene', '', 'そこへLeoが、あまいジュースの缶を持ってやって来た。'],
@@ -517,7 +517,7 @@ export default scenes({
         ['You drink too much juice.', 'ジュースの飲みすぎだよ。', 'I know, I know! ... Water is good for me, and for the earth? OK, one cup.', '分かってるよ！…水は体にも地球にもいい？じゃあ、1杯だけ。', '注意されたように聞こえて、水を飲む理由は伝わらない。', 'お母さんみたいなことを言うなあ。'],
         [
           ['It’s good at swimming.', '泳ぐのが得意なんだよ。', 'WATER is? Haha! You mean “good FOR” something, right?', '「水」が？はは！何かに「いい（good for）」って言いたいんだよね？', 'be good at ~ は「〜が得意」。「〜によい」は be good for ~。'],
-          ['Because it was very cold.', 'とても冷たかったからだよ。', 'Your water? Nice! But why should I drink it?', 'Soraの水が？いいね！でも、「ぼくが」飲む理由は？', '自分が飲んだ水の感想。Leoが飲むとよい理由をたずねられている。', 'それはSoraの感想でしょ？'],
+          ['Because it was very cold. I put it in the fridge last night.', 'とても冷たかったからだよ。昨日の夜、冷蔵庫に入れたんだ。', 'Your water? Nice! But why should I drink it?', 'Soraの水が？いいね！でも、「ぼくが」飲む理由は？', '自分が飲んだ水の感想。Leoが飲むとよい理由をたずねられている。', 'それはSoraの感想でしょ？'],
         ],
         {
           s: 'ヒルさんは、雨の日も犬のDaisyと散歩に出る。',

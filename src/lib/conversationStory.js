@@ -578,6 +578,20 @@ export function startNext(story, answer, { seed = 1 } = {}) {
   return startTalk(story, answer.next, { seed, by: answer.by })
 }
 
+/**
+ * 答え終えた会話を、続きの所まで進める。問いの間なら次の問いへ、つなぎを選んだら次の会話へ、別れたら（会いに行った・町を歩いた）別の会話へ。
+ * 会話が終わったときは、終えた会話（ended）を返し、記録（story）に入れる。
+ */
+export function flowSession(story, current, { seed = 1 } = {}) {
+  if (!sessionAnswered(current)) return { story: { ...story, session: current }, ended: null }
+  if (!sessionComplete(current)) return { story: { ...story, session: advanceSession(current) }, ended: null }
+  const after = finishSession(story, current)
+  const session = sessionLinking(current)
+    ? startNext(after, linkOf(current, story).answers[current.link], { seed })
+    : startAnywhere(after, { seed })
+  return { story: { ...after, session }, ended: current }
+}
+
 function linkBlocks(current, story) {
   if (!sessionLinking(current)) return []
   const { asker, scene, question, answers } = linkOf(current, story)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-24T07:41:14.726Z",
+  "auditedAt": "2026-12-24T14:12:42.691Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 44679,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "e3a665630f5829d2b82957c101eda70364e23ab16e683a188859cbaf59d07ce5"
+    "overallContentSha256": "5955ac196f7fe1b8e6699d4af46db9cede71bf39ce5286b8d00f65601e4dce9e"
   },
   "completionCriteria": [
     "全33教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "53c2953933acd6340a3b259755a67ab4db2011a868aecb7403510f2251edad53",
+    "sha256": "97c3b4a28ede8d36039dd9c0a225a08cac47e1158e975511d4f703528fc48286",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -260,6 +260,7 @@
       "tests/content-settings.test.mjs",
       "tests/content-top-layout.test.mjs",
       "tests/content-truth-inspection.test.mjs",
+      "tests/conversation-story-choice-length.test.mjs",
       "tests/conversation-story-choices.test.mjs",
       "tests/conversation-story-exam-scenes.test.mjs",
       "tests/conversation-story-joints.test.mjs",
@@ -911,7 +912,7 @@
       "quizItemCount": 365,
       "learningIdOrderSha256": "0144682db10bf2d05410ff74bcbdfc58ad34cdc6bcb693e7955372a6a7d70a42",
       "quizIdOrderSha256": "011be690e15c1b79a760f9a41dec631715ee01d9b338b5aa9bb1df2196e442bd",
-      "contentSha256": "b1dcef5d702a61b5689f0df9c75430ad16323da68a97d62f7d4e4cc3e593dfb6",
+      "contentSha256": "e297fa3ee2dfb5ebd842fc13ec3ca6b4c722e2f3aad429998ca9bb368e9a6d2c",
       "auditGateIds": [
         "inventory",
         "coreData",

@@ -48,7 +48,7 @@ export default scenes({
         ['Hello! Are you traveling on business or for pleasure?', 'こんにちは！お仕事のご旅行ですか、それとも遊びですか。', 'On business, but I always make time for good food.', '仕事です。でも、おいしい物を食べる時間は必ず作りますよ。', '乗り物でとなりになった人との、定番の話題。答えから話を広げやすい。'],
         ['Hello. Why are you going there?', 'こんにちは。なぜ、そこへ行くんですか。', 'Why? Well, for work. It sounds like an interview! But I make time for good food, too.', 'なぜ？ええと、仕事です。面接みたいですね！でも、おいしい物を食べる時間も作りますよ。', '初対面の人に Why ~? とたずねると、問いつめているように聞こえる。', '審査の人に聞かれているみたいですね。'],
         [
-          ['It was a pleasure to meet you.', 'お会いできて、うれしかったです。', 'Are you leaving already? We haven’t even taken off! Shall we talk a little?', 'もうお別れですか。まだ離陸もしていませんよ！少しお話ししませんか。', '別れるときのあいさつ。pleasure（喜び）は同じでも、会話を始める言葉にならない。'],
+          ['It was a pleasure to meet you. I hope we can talk again soon.', 'お会いできて、うれしかったです。また近いうちに、お話しできるといいですね。', 'Are you leaving already? We haven’t even taken off! Shall we talk a little?', 'もうお別れですか。まだ離陸もしていませんよ！少しお話ししませんか。', '別れるときのあいさつ。pleasure（喜び）は同じでも、会話を始める言葉にならない。'],
           ['It’s none of your business.', 'あなたには関係のないことです。', 'Oh! I’m sorry. I just wanted to say hello. Would you like some quiet?', 'まあ！ごめんなさい。ごあいさつしたかっただけなんです。静かなほうがいいですか。', 'この business は「関わりのあること」。相手をつき放す、とても強い言い方。', '何か悪いことを言ったでしょうか…。'],
         ],
         {
@@ -57,7 +57,7 @@ export default scenes({
           g: '仕事の旅か、遊びの旅かをたずねる',
           b: ['Are you traveling on business or for pleasure?', 'お仕事ですか、それとも遊びのご旅行ですか。', '3回目という話を受けて、旅の目的へ話を広げている。'],
           o: ['You must be rich.', 'お金持ちなんですね。', 'お金の話は、初対面の人には失礼に聞こえることがある。'],
-          m: ['How is your business going?', 'お仕事の調子はどうですか。', '仕事をしている人だと決めつけている。旅の目的をたずねる場面。'],
+          m: ['How is your business going? I hear that you are very busy.', 'お仕事の調子はどうですか。とてもおいそがしいそうですね。', '仕事をしている人だと決めつけている。旅の目的をたずねる場面。'],
         }),
         t('s6-02', ['what-do-you-do'], [
           ['stranger', 'I visit about twenty cities a year. My bag knows more airports than my friends!', '1年に20くらいの街を回るんです。わたしのかばんは、友だちよりも多くの空港を知っていますよ！'],
@@ -65,7 +65,7 @@ export default scenes({
         ['Twenty? That’s amazing! What do you do?', '20も？すごいですね！お仕事は何をされているんですか。', 'I tune pianos in concert halls. They need me before every big show.', 'コンサートホールのピアノの調律です。大きな公演の前には、必ず呼ばれるんですよ。', 'What do you do? で職業をたずねる。前の話におどろいてから聞くと、自然に聞こえる。'],
         ['What’s your job?', '仕事は何ですか。', 'My job? I tune pianos in concert halls. They need me before every big show.', '仕事？コンサートホールのピアノの調律です。大きな公演の前には、必ず呼ばれるんですよ。', '意味は通じるが、職業を直接聞く言い方で、書類の質問のように聞こえる。', '急に、調べられている気分になりました。'],
         [
-          ['What are you doing?', '何をしているんですか。', 'Right now? I’m just sitting here, like you! Do you mean my job?', '今ですか。あなたと同じで、すわっているだけですよ！仕事のことですか。', '現在進行形は、今この瞬間にしていることをたずねる。職業は What do you do?'],
+          ['What are you doing? Are you looking for something?', '何をしているんですか。何かさがしているんですか。', 'Right now? I’m just sitting here, like you! Do you mean my job?', '今ですか。あなたと同じで、すわっているだけですよ！仕事のことですか。', '現在進行形は、今この瞬間にしていることをたずねる。職業は What do you do?'],
           ['How do you do?', 'はじめまして。', 'How do you do? But we’ve already said hello! Is there something you’d like to know?', 'はじめまして。でも、ごあいさつはもうしましたね！何か聞きたいことがありますか。', '改まった初対面のあいさつ。形は似ているが、職業の質問ではない。', 'あいさつが、もう一度始まりました。'],
         ],
         {
@@ -135,7 +135,7 @@ export default scenes({
         ['We don’t have time to sit!', 'すわっている時間なんてありません！', 'Is something wrong? ... Oh, your connecting flight! Come to the front, and show me your ticket.', 'どうかなさいましたか。…ああ、乗り継ぎの便ですね！前へどうぞ。航空券を拝見します。', '急いでいることは伝わるが、理由がなく、おこっているように聞こえる。', '何におくれるのか、教えていただければ動けるのですが。'],
         [
           ['I’m going to miss you all.', 'みなさんがいなくて、さびしくなります。', 'That’s sweet, but we’ve just met! Are you in a hurry?', 'うれしいお言葉ですが、お会いしたばかりですよ！お急ぎですか。', 'miss には「いなくてさびしい」と「乗りそこなう」の意味がある。'],
-          ['My flight was wonderful, thank you.', '空の旅はすばらしかったです、ありがとうございました。', 'I’m glad to hear that! Is there anything else, or are you just waiting?', 'それは何よりです！ほかにご用件はありますか。それとも、お待ちになっているだけですか。', '終わった便の感想。次の便に間に合わないことを伝える場面。', 'お礼を言うために、走ってこられたのでしょうか。'],
+          ['My flight was wonderful, thank you. The movies were great, too.', '空の旅はすばらしかったです、ありがとうございました。映画もとてもよかったです。', 'I’m glad to hear that! Is there anything else, or are you just waiting?', 'それは何よりです！ほかにご用件はありますか。それとも、お待ちになっているだけですか。', '終わった便の感想。次の便に間に合わないことを伝える場面。', 'お礼を言うために、走ってこられたのでしょうか。'],
         ],
         {
           s: '別の旅の日。乗った電車が、とちゅうで止まってしまった。空港での乗り継ぎまで、時間がない。',
@@ -160,7 +160,7 @@ export default scenes({
           g: '今夜、部屋に入る方法が何かないかをたずねる',
           b: ['Is there any way to get into my room tonight?', '今夜、部屋に入る方法は、何かありませんか。', '相手を責めずに、解決する方法をいっしょにさがしている。'],
           o: ['But I need my room!', 'でも、部屋が必要なんです！', '困っているのは伝わるが、相手に何をしてほしいのかが分からない。'],
-          m: ['Which way is my room?', 'わたしの部屋は、どちらですか。', '部屋の場所をたずねている。way は「方向」ではなく「方法」の話。'],
+          m: ['Which way is my room? I can’t find it on this map.', '私の部屋はどちらですか。この地図では見つかりません。', '部屋の場所をたずねている。way は「方向」ではなく「方法」の話。'],
         }),
         t('s6-07', ['no-need-to'], [
           ['leo', 'Wait! What about our bags? Do we have to pick them up here?', '待って！荷物は？ここで受け取らなきゃいけないの？'],
@@ -169,7 +169,7 @@ export default scenes({
         ['Forget the bags.', '荷物は忘れて。', 'Forget them? My shoes are in there! ... Oh, no need to pick them up? Phew! Let’s go!', '忘れる？くつが入ってるんだよ！…ああ、受け取らなくていいんだ？ふう！行こう！', '「あきらめよう」という意味に聞こえて、相手をおどろかせる。', 'お土産も全部、置いていくの？'],
         [
           ['You must not touch my bag.', 'わたしのかばんに、さわってはいけないよ。', 'I didn’t touch it! I’m asking about picking them UP! Do we have to?', 'さわってないよ！荷物を「受け取る」話だよ！しなきゃいけない？', 'must not は「してはいけない」。「する必要はない」は There’s no need to ~.'],
-          ['I need a bigger bag.', 'もっと大きなかばんが必要だよ。', 'Now? We have eighteen minutes! Do we pick up our bags HERE or not?', '今？あと18分しかないよ！荷物は「ここで」受け取るの？どっち？', '自分がほしい物の話。荷物を受け取る必要があるかをたずねられている。', '買い物してる場合じゃないよ！'],
+          ['I need a bigger bag. This one is too small for all the presents.', 'もっと大きいかばんが必要だよ。おみやげを全部入れるには、これは小さすぎるんだ。', 'Now? We have eighteen minutes! Do we pick up our bags HERE or not?', '今？あと18分しかないよ！荷物は「ここで」受け取るの？どっち？', '自分がほしい物の話。荷物を受け取る必要があるかをたずねられている。', '買い物してる場合じゃないよ！'],
         ],
         {
           s: 'カーター家の夕食のあと。ホストマザーが、あなたの帰りを心配している。',
@@ -246,7 +246,7 @@ export default scenes({
           g: 'おいしくて、祖母の料理を思い出すと言う',
           b: ['It’s delicious. It reminds me of my grandmother’s cooking.', 'おいしいです。祖母の料理を思い出します。', '味をほめてから、心に残る思い出を分け合っている。'],
           o: ['My grandmother makes soup, too.', '祖母もスープを作ります。', '事実は分かるが、このスープがどうなのかが伝わらない。'],
-          m: ['Please remind my grandmother.', '祖母に思い出させてください。', 'だれに何を思い出させるのかが、逆になっている。'],
+          m: ['Please remind my grandmother. She often forgets to turn off the stove.', '祖母に思い出させてください。よくコンロの火を消し忘れるんです。', 'だれに何を思い出させるのかが、逆になっている。'],
         }),
         t('s6-11', ['not-my-cup-of-tea'], [
           ['grace', 'And the music! Three hours of strange electric sounds. Wasn’t it wonderful, Sora?', 'それに、あの音楽！不思議な電子の音が3時間。すばらしかったわよね、Sora？'],
@@ -281,7 +281,7 @@ export default scenes({
           g: '景色がすばらしいので、上る価値があると言う',
           b: ['It’s worth climbing. The view is amazing!', '上る価値があるよ。景色がすごいんだから！', '大変さに見合うよさがあると、理由を足してすすめている。'],
           o: ['We don’t have to.', '上らなくてもいいよ。', 'やさしいが、上ってほしい気持ちは伝わらない。'],
-          m: ['How much is it worth?', 'それはいくらの値打ちがあるの？', '値段の質問になっている。上るとよい理由を伝える場面。'],
+          m: ['How much is it worth? I don’t have much money.', 'どのくらいの値打ちがあるの？お金はあまりないんだ。', '値段の質問になっている。上るとよい理由を伝える場面。'],
         }),
       ],
       end: {
@@ -339,7 +339,7 @@ export default scenes({
         ['Watch your step! The rocks are wet here.', '足もとに気をつけて！ここの石、ぬれてるよ。', 'Oh! Thanks. I almost slipped!', 'あっ！ありがとう。すべるところだった！', 'Watch your step. で足もとに注意させ、危ない理由を足している。'],
         ['It’s a beautiful bird.', 'きれいな鳥だね。', 'Isn’t it? ... Whoa! These rocks are wet! I almost slipped!', 'でしょう？…うわっ！この石、ぬれてる！すべるところだった！', '感想は合っているが、目の前の危険を先に知らせたほうがよい。', '知ってたなら、教えてほしかったな。'],
         [
-          ['Watch this video!', 'この動画を見て！', 'Now? On a mountain? Is there something I should look at?', '今？山の中で？何か見たほうがいいものがあるの？', 'watch を「（動画を）見る」の意味で使っている。注意するときは Watch your step.'],
+          ['Watch this video! A bird is singing in it.', 'この動画を見て！鳥が歌っているんだよ。', 'Now? On a mountain? Is there something I should look at?', '今？山の中で？何か見たほうがいいものがあるの？', 'watch を「（動画を）見る」の意味で使っている。注意するときは Watch your step.'],
           ['Take the next step.', '次の一歩をふみ出そう。', 'In my life? That’s deep, Sora! Or do you mean my feet?', '人生の？深いことを言うね、Sora！それとも、足のこと？', '「次の段階へ進もう」という励ましに聞こえる。', '急に、先生みたいなことを言うね。'],
         ],
         {
@@ -366,7 +366,7 @@ export default scenes({
           g: '電池が切れたときのために、念のため紙ももらっていくと言う',
           b: ['Yes, but I’ll take the paper, too, just in case.', 'うん。でも、紙ももらっていくよ、念のために。', '相手の言うことをみとめて、備えの理由を短く足している。'],
           o: ['I don’t trust my phone.', '自分の電話は信用してないんだ。', '紙がほしいことは、はっきり伝わらない。'],
-          m: ['My phone case is new.', '電話のケースは新しいんだ。', 'case を「入れ物」の意味で使っている。備えの話ではない。'],
+          m: ['My phone case is new. I bought it at the station yesterday.', 'スマホのケースは新しいんだ。昨日、駅で買ったんだよ。', 'case を「入れ物」の意味で使っている。備えの話ではない。'],
         }),
       ],
       end: {
@@ -391,7 +391,7 @@ export default scenes({
         ['The book is wrong.', '教科書がまちがっています。', 'That’s a strong claim! What did you get? ... Nine? Hmm. Show me your notebook.', 'ずいぶん強気だね！きみの答えは？…9？うーん。ノートを見せてくれるかい。', '本当にそうでも、確かめる前に言い切ると、強すぎて聞こえる。', '自信があるのはいいが、まず根拠を見たいね。'],
         [
           ['I took it by mistake.', 'まちがえて持ってきてしまいました。', 'Took what? The book? It’s yours, isn’t it? What about question five?', '何をだい？教科書を？きみのだろう？5番の問題はどうしたんだい？', 'by mistake は「まちがえて」。物を取りちがえた話になっている。'],
-          ['You must do your homework.', '宿題をしなければいけませんよ。', 'I must? I’m the teacher! Did you have a question about number five?', 'わたしが？先生はわたしだよ！5番のことで、質問があったんじゃないのかい？', 'must を「〜しなければならない」の意味で使い、先生に命令している。', '宿題を出したのは、わたしなんだがね。'],
+          ['You must do your homework. It’s important to study every day.', '宿題をしなければいけませんよ。毎日勉強することが大切です。', 'I must? I’m the teacher! Did you have a question about number five?', 'わたしが？先生はわたしだよ！5番のことで、質問があったんじゃないのかい？', 'must を「〜しなければならない」の意味で使い、先生に命令している。', '宿題を出したのは、わたしなんだがね。'],
         ],
         {
           s: 'レストランで、会計の紙を見ると、頼んでいないケーキが3つも入っている。',
@@ -399,7 +399,7 @@ export default scenes({
           g: 'ケーキは頼んでいないので、何かのまちがいではないかと言う',
           b: ['There must be some mistake. We didn’t order any cake.', '何かのまちがいではないでしょうか。ケーキは頼んでいません。', '相手を責めずに、おかしい所をはっきり伝えている。'],
           o: ['Eighty dollars is too much.', '80ドルは高すぎます。', '値段への苦情に聞こえ、頼んでいない物が入っていることは伝わらない。'],
-          m: ['We must have some cake.', 'ケーキを食べなくちゃ。', 'must と some が同じでも、ケーキを食べたいという話になっている。'],
+          m: ['We must have some cake. It’s my friend’s birthday today.', 'ケーキを食べなくちゃ。今日は友だちの誕生日なんだ。', 'must と some が同じでも、ケーキを食べたいという話になっている。'],
         }),
         t('s6-18', ['double-check'], [
           ['bell', 'Your steps look good. But did you use the right number for the speed?', 'とき方はよさそうだ。でも、速さの数字は合っているかい？'],
@@ -408,7 +408,7 @@ export default scenes({
         ['Yes, I’m sure.', 'はい、確かです。', 'Let’s look again anyway. ... 3 meters, 3 seconds. So it’s 9. You’re right!', 'とにかく、もう一度見てみよう。…3メートル、3秒。だから9だ。きみが正しい！', '自信は伝わるが、確かめるようにうながされている場面。', '見直してから言ってくれると、もっと安心なんだがね。'],
         [
           ['I’d like a double room.', '2人部屋をお願いします。', 'This is a classroom, not a hotel! Did you check the NUMBER?', 'ここは教室で、ホテルじゃないよ！「数字」は確かめたかい？', 'double を「2人用の」の意味で使った、ホテルでの言葉。'],
-          ['Could I have the check, please?', 'お会計をお願いします。', 'The check? Are you still at the cafe? Look at the SPEED, Sora!', 'お会計？まだカフェにいる気分かい？「速さ」を見てごらん、Sora！', 'check を「会計の紙」の意味で使っている。確認するのは double-check。', '授業料なら、もういただいているよ。'],
+          ['Could I have the check, please? I have to leave in five minutes.', 'お会計をお願いします。5分後には出ないといけないんです。', 'The check? Are you still at the cafe? Look at the SPEED, Sora!', 'お会計？まだカフェにいる気分かい？「速さ」を見てごらん、Sora！', 'check を「会計の紙」の意味で使っている。確認するのは double-check。', '授業料なら、もういただいているよ。'],
         ],
         {
           s: 'カーター家の玄関。旅行に出る直前。',
@@ -444,7 +444,7 @@ export default scenes({
         ['Your computer is broken.', '先生のパソコン、こわれていますね。', 'Oh no! It’s new! ... The cable? Ah, it’s only loose! There, it’s fixed!', 'まさか！新品だよ！…コード？ああ、ゆるんでいるだけか！よし、直ったぞ！', 'こわれたと決めつけると、相手をあわてさせる。', '買ったばかりなのに、そんなことを言わないでくれ。'],
         [
           ['I have the wrong number.', '番号をまちがえました。', 'Are you making a phone call? I’m asking about this SCREEN! Any ideas?', '電話をかけているのかい？この「画面」のことだよ！何か分かるかな。', '電話のかけまちがいの言葉。機械の調子が悪いことを伝える場面。'],
-          ['Green looks good on you.', '緑がよくお似合いです。', 'On ME? I’m not wearing it! What’s the matter with this SCREEN?', '「わたしに」？着ているわけじゃないよ！この「画面」は、どうしたんだろう。', '服の色をほめる言葉。画面の色がおかしい話。', 'ほめてもらっても、画面は直らないんだがね。'],
+          ['Green looks good on you. You should wear it more often.', '緑色がお似合いです。もっとよく着たほうがいいですよ。', 'On ME? I’m not wearing it! What’s the matter with this SCREEN?', '「わたしに」？着ているわけじゃないよ！この「画面」は、どうしたんだろう。', '服の色をほめる言葉。画面の色がおかしい話。', 'ほめてもらっても、画面は直らないんだがね。'],
         ],
         {
           s: 'カフェでお茶を飲んでいると、天井の明かりが、ついたり消えたりし始めた。',
@@ -452,7 +452,7 @@ export default scenes({
           g: '明かりがどこかおかしいと伝える',
           b: ['I think there’s something wrong with this light.', 'この明かり、どこかおかしいようです。', '苦情ではなく、気づいたことを知らせる言い方になっている。'],
           o: ['It’s too dark here.', 'ここは暗すぎます。', '暗いことへの苦情に聞こえ、明かりの調子が悪いことは伝わらない。'],
-          m: ['You’re wrong about that.', 'それはまちがっていますよ。', '相手の考えを否定する言葉。明かりの調子を伝える場面。'],
+          m: ['You’re wrong about that. This table is right for us.', 'それはまちがっていますよ。このテーブルは、私たちにぴったりです。', '相手の考えを否定する言葉。明かりの調子を伝える場面。'],
         }),
       ],
       end: {
@@ -477,7 +477,7 @@ export default scenes({
         ['Hi. I’m a student, and I need exercise.', 'こんにちは。学生で、運動が必要なんです。', 'We all do! Would you like to sign up? ... The student course? Great! You can start today.', 'みんなそうですよ！お申し込みですか。…学生コースですね。いいですね！今日から始められますよ。', '事情は伝わるが、申し込みに来たのか、相談に来たのかが分からない。', '見学の方でしょうか、お申し込みでしょうか。'],
         [
           ['Hi. I can’t read that sign.', 'こんにちは。あの看板が読めません。', 'It says “Pool.” Do you want to swim, or do you want to join us?', '「プール」と書いてあります。泳ぎたいんですか。それとも、入会ですか。', 'sign を「看板」の意味で使っている。sign up は「申し込む」。'],
-          ['Hi. Did you sign my shirt?', 'こんにちは。わたしのシャツに、サインしてくれましたか。', 'Haha, I’m not famous! Are you here to join the gym?', 'ははは、わたしは有名人じゃありませんよ！入会にいらしたんですか。', 'sign を「サインする」の意味で使っている。申し込みを伝える場面。', 'だれかと、まちがえているのでしょうか。'],
+          ['Hi. Did you sign my shirt? I can’t read the name on the back.', 'こんにちは。私のシャツにサインしてくれましたか。背中の名前が読めないんです。', 'Haha, I’m not famous! Are you here to join the gym?', 'ははは、わたしは有名人じゃありませんよ！入会にいらしたんですか。', 'sign を「サインする」の意味で使っている。申し込みを伝える場面。', 'だれかと、まちがえているのでしょうか。'],
         ],
         {
           s: '大学の案内所。夏の英語講座のポスターが、はってある。',
@@ -494,7 +494,7 @@ export default scenes({
         ['I’m good at swimming.', '水泳が得意です。', 'Then you’re ready for the hard course? ... Out of shape now? OK, we’ll start slowly.', 'では、きついコースでもだいじょうぶですか。…今は体がなまっている？では、ゆっくり始めましょう。', '今の体の状態を言わないと、きつすぎる運動をすすめられてしまう。', 'それなら、最初から思いきり泳いでもらいましょうか。'],
         [
           ['I like round shapes.', '丸い形が好きです。', 'Round? Like a ball? Do you play any ball games, or other sports?', '丸い？ボールみたいな？球技か、ほかのスポーツをしますか。', 'shape を「形」の意味で使っている。体の状態を伝える場面。'],
-          ['I’m out of money.', 'お金がなくなりました。', 'Oh! Well, the first day is free. But what SPORTS have you done?', 'あら！まあ、初日は無料ですよ。でも、どんな「スポーツ」をしていましたか。', 'out of money は「お金がない」。スポーツの経験をたずねられている。', 'お支払いの相談は、あとで聞きますね。'],
+          ['I’m out of money. I bought too many books last week.', 'お金がなくなりました。先週、本を買いすぎたんです。', 'Oh! Well, the first day is free. But what SPORTS have you done?', 'あら！まあ、初日は無料ですよ。でも、どんな「スポーツ」をしていましたか。', 'out of money は「お金がない」。スポーツの経験をたずねられている。', 'お支払いの相談は、あとで聞きますね。'],
         ],
         {
           s: 'Leoの足が速くて、走ってもまったく追いつけない。',
@@ -512,7 +512,7 @@ export default scenes({
         ['Wow, you’re strong!', 'わあ、力持ちだね！', 'Thanks! Ninety, then! ... Ouch! My back! Oh, no, I have a game tomorrow!', 'ありがとう！じゃあ、90！…いたっ！腰が！まずい、明日は試合なのに！', 'ほめると、もっと無理をさせてしまう。', 'よーし、もっといいところを見せるぞ！'],
         [
           ['Do it over again.', 'もう一度やり直して。', 'Again? From sixty? But isn’t eighty enough for you?', 'もう一度？60から？80じゃ足りない？', 'do ~ over は「やり直す」。overdo（やりすぎる）とは、語の順番がちがう。'],
-          ['The game is over.', '試合は終わったよ。', 'Which game? It’s tomorrow! Are you watching me or not?', 'どの試合？明日だよ！ちゃんと見てる？', 'over を「終わって」の意味で使っている。', '明日の試合、まさか中止なの？'],
+          ['The game is over. We should go home before it gets dark.', '試合は終わったよ。暗くなる前に帰ったほうがいいよ。', 'Which game? It’s tomorrow! Are you watching me or not?', 'どの試合？明日だよ！ちゃんと見てる？', 'over を「終わって」の意味で使っている。', '明日の試合、まさか中止なの？'],
         ],
         {
           s: 'ヒルさんが、重い植木ばちをいくつも運んで、息を切らしている。',
@@ -520,7 +520,7 @@ export default scenes({
           g: 'やりすぎないように言って、手伝いを申し出る',
           b: ['Don’t overdo it, Mr. Hill. Let me help you.', '無理をしないでください、ヒルさん。お手伝いします。', '心配する言葉に、手伝いの申し出を足している。'],
           o: ['Ten is a lot.', '10個は多いですね。', '多いとは言っているが、休むようにも、手伝うとも言っていない。'],
-          m: ['Please do it over there.', 'あちらでやってください。', '場所を移すように頼んでいる。無理をしないように言う場面。'],
+          m: ['Please do it over there. There’s more space by the door.', '向こうでやってください。ドアのそばのほうが、広いですよ。', '場所を移すように頼んでいる。無理をしないように言う場面。'],
         }),
         t('s6-24', ['make-sure'], [
           ['trainer', 'You did well today, both of you!', '今日はよくがんばりましたね、二人とも！'],
@@ -529,7 +529,7 @@ export default scenes({
         ['Make sure you drink some water first, Leo.', '必ず、先に水を飲むんだよ、Leo。', 'Yes, Coach Sora! Two cups of water, coming up!', 'はい、Soraコーチ！水を2杯、いただきます！', 'Make sure you ~. で「必ず〜して」。Don’t forget to ~. より、確実にするように念を押す。'],
         ['You look thirsty.', 'のどがかわいてそうだね。', 'Do I? ... Oh, I should drink some water first! Yes, Coach Sora!', 'そう？…ああ、先に水を飲んだほうがいいね！はい、Soraコーチ！', '見た様子を言っただけで、必ずしてほしいことが伝わりにくい。', '別に、のどはかわいてないけどな。'],
         [
-          ['I’m sure he’s sleeping.', 'その人は、きっと寝てるよ。', 'Who is? I’M the one who wants to sleep! Is there anything I should do first?', 'だれが？寝たいのは「ぼく」だよ！その前にすることある？', 'I’m sure ~. は「きっと〜だ」という推測。相手にさせることを言う Make sure ~. とはちがう。'],
+          ['I’m sure he’s sleeping. He went to bed an hour ago.', '彼はきっと寝てるよ。1時間前にベッドに入ったから。', 'Who is? I’M the one who wants to sleep! Is there anything I should do first?', 'だれが？寝たいのは「ぼく」だよ！その前にすることある？', 'I’m sure ~. は「きっと〜だ」という推測。相手にさせることを言う Make sure ~. とはちがう。'],
           ['What makes you so happy?', 'どうしてそんなにうれしいの？', 'Exercise, of course! But can I go home now, or did I forget something?', '運動したからに決まってる！でも、もう帰っていい？何か忘れてる？', '理由の質問になっている。水を飲むように念を押す場面。', '見れば分かるでしょ？いい汗をかいたんだよ！'],
         ],
         {
@@ -562,7 +562,7 @@ export default scenes({
         ['You look strange.', '変に見えるよ。', 'Thanks a lot! ... Oh, the tree! I’ll move a little to the left, then!', 'ひどいなあ！…あ、木ね！じゃあ、少し左へ寄るね！', 'どこをどう直せばよいかが伝わらず、相手の見た目を悪く言っているようにも聞こえる。', '今日のために、髪も切ったのに…。'],
         [
           ['I moved here last month.', '先月、ここに引っこしてきたよ。', 'Did you? I thought you were with the Carters! But how do I LOOK?', 'そうなの？カーターさんの家にいると思ってた！でも、わたしは「どう見える」？', 'move を「引っこす」の意味で使っている。立つ位置を直してもらう場面。'],
-          ['You left your bag at home.', 'かばんを家に忘れてきたね。', 'No, it’s right here! But the PICTURE! Is this a good place to stand?', 'ううん、ここにあるよ！でも、「写真」だよ！立つ場所は、ここでいい？', 'left を leave の過去形で使っている。左へ寄ってもらう場面。', 'かばん？ちゃんと持ってるけど。'],
+          ['You left your bag at home. You should go back and get it before the bus comes.', 'かばんを家に忘れてきたね。バスが来る前に、取りに帰ったほうがいいよ。', 'No, it’s right here! But the PICTURE! Is this a good place to stand?', 'ううん、ここにあるよ！でも、「写真」だよ！立つ場所は、ここでいい？', 'left を leave の過去形で使っている。左へ寄ってもらう場面。', 'かばん？ちゃんと持ってるけど。'],
         ],
         {
           s: 'カーター家の家族写真をとる。カーターさんの顔が、花びんにかくれてしまっている。',
@@ -580,7 +580,7 @@ export default scenes({
         ['You should smile more.', 'もっと笑ったほうがいいよ。', 'I’m smiling! ... Take one from below? Like a rock star? Cool! Lie on the grass!', '笑ってるよ！…下から？ロックスターみたいに？いいね！芝生に寝ころんで！', '相手の顔のせいにしている。とり方の工夫を提案したほうがよい。', '笑顔が足りないって言われちゃった。'],
         [
           ['Why didn’t you try harder?', 'どうして、もっとがんばらなかったの？', 'Hey! I’m doing my best! Do you have a better IDEA?', 'ちょっと！がんばってるよ！もっといい「考え」はある？', '終わったことを責めている。Why not try ~ing? は、これからの提案。'],
-          ['I tried it on yesterday.', '昨日、試着したよ。', 'Tried what on? We’re talking about PHOTOS! Any ideas?', '何を着たの？「写真」の話だよ！何かいい考えある？', 'try on は「試着する」。写真のとり方を提案する場面。', '服の話、してたっけ？'],
+          ['I tried it on yesterday. It was a little too big for me, so I didn’t buy it.', '昨日、試着したよ。わたしには少し大きすぎたから、買わなかったんだ。', 'Tried what on? We’re talking about PHOTOS! Any ideas?', '何を着たの？「写真」の話だよ！何かいい考えある？', 'try on は「試着する」。写真のとり方を提案する場面。', '服の話、してたっけ？'],
         ],
         {
           s: '図書館で、Graceが作文の書き出しに一時間もなやんでいる。',
@@ -606,7 +606,7 @@ export default scenes({
           g: 'さっきよりずっとよくなったとほめる',
           b: ['That’s more like it! I can hear you clearly.', 'そう、それだよ！はっきり聞こえる。', 'よくなったことに、何がよいのかを足している。'],
           o: ['It was OK.', 'まあまあだったよ。', 'よくなったことが伝わらず、がんばったかいがない。'],
-          m: ['What’s it like there?', 'そこはどんな所？', '場所の様子をたずねている。言い直した声をほめる場面。'],
+          m: ['What’s it like there? Is it colder than here now?', 'そこはどんな所？今、ここより寒い？', '場所の様子をたずねている。言い直した声をほめる場面。'],
         }),
         t('s6-28', ['say-cheese'], [
           ['scene', '', 'バンドのほかの二人もやって来た。最後に、全員の写真をとる。'],

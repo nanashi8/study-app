@@ -66,7 +66,7 @@ export default scenes({
           g: '元気だったと、ていねいに答える',
           b: ['Very well, thank you, Ms. Reed. It’s good to see you again.', 'とても元気でした、リード先生。またお会いできてうれしいです。', '生徒から先生へは、Long time no see! と返すより It’s good to see you again. が合う。'],
           o: ['Hey, Reed! I’m cool. What’s new with you?', 'やあ、リード！いい感じだよ。そっちはどう？', '友だちになら自然だが、先生にはくだけすぎている。'],
-          m: ['I’ve been to London twice.', 'ロンドンへ2回行ったことがあります。', '行った回数の答え。How have you been? は、会わなかった間の様子をたずねている。'],
+          m: ['I’ve been to London twice. I went there with my family last spring.', 'ロンドンには2回行ったことがあります。この前の春は、家族と行きました。', '行った回数の答え。How have you been? は、会わなかった間の様子をたずねている。'],
         }),
         t('s1-02', ['neither'], [
           ['tom', 'Look at you! You’re taller, but you haven’t changed a bit.', 'これはこれは！背はのびたけれど、少しも変わっていないね。'],
@@ -235,7 +235,7 @@ export default scenes({
           g: '古い新聞の探し方を教えてほしいと、ていねいに頼む',
           b: ['I was wondering if you could help me find some old newspapers.', '古い新聞を探すのを手伝っていただけないでしょうか。', 'could の後ろは動詞の原形。'],
           o: ['I need old newspapers, and I need them today.', '古い新聞が必要です。それも今日です。', '急いでいるのは分かるが、頼む形になっていない。'],
-          m: ['I wonder how old this library is.', 'この図書室は、いつできたのでしょう。', '独り言のような疑問。頼みごとは I was wondering if you could ~。'],
+          m: ['I wonder how old this library is. It looks more than a hundred years old.', 'この図書館は、どのくらい古いのでしょう。100年以上たっているように見えます。', '独り言のような疑問。頼みごとは I was wondering if you could ~。'],
         }),
         t('s1-10', ['would-you-mind'], [
           ['moore', 'I’m rather busy this week. Would you mind waiting until Friday?', '今週は少し忙しくて。金曜日まで待っていただいてもかまいませんか。'],

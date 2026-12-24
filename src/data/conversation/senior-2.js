@@ -444,7 +444,7 @@ export default scenes({
           g: '電源を切っておいたほうがいいと、強めに助言する',
           b: ['You’d better turn it off, or we’ll be in trouble.', '切っておいたほうがいいよ、さもないと困るよ。', '友だちへの強い助言に合う。or ~ で困る結果を示す。'],
           o: ['Ten percent is not very much.', '10パーセントはあまり多くないね。', '心配は感じられるが、どうすべきかを言っていない。'],
-          m: ['It gets better at the end.', '最後のほうがおもしろくなるよ。', '動画の感想になっている。had better は「~したほうがいい」。'],
+          m: ['It gets better at the end, so let’s keep watching it.', '終わりのほうが、もっとおもしろくなるよ。だから、このまま見よう。', '動画の感想になっている。had better は「~したほうがいい」。'],
         }),
         t('s2-20', ['feel-much-better'], [
           ['scene', '', '次の日の夕方。ホテルの部屋で寝ていると、Emmaがスープを持って入ってきた。'],
