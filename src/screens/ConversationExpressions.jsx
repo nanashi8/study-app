@@ -80,7 +80,7 @@ export function ConversationExpressionsScreen() {
                         className="flex min-w-0 flex-1 items-start gap-2 text-left"
                       >
                         <span className="min-w-0 flex-1">
-                          <span className="block text-sm font-extrabold leading-snug text-ink" lang="en">{item.en}</span>
+                          <span className="block text-english font-extrabold leading-snug text-ink" lang="en">{item.en}</span>
                           <span className="block text-xs font-extrabold text-brand-700">{item.ja}</span>
                           <span className="mt-0.5 block text-[11px] font-bold leading-relaxed text-ink/60">{item.note}</span>
                         </span>

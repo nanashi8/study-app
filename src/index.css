@@ -43,6 +43,11 @@
   --font-serif: "Source Serif 4 English", ui-serif, Georgia, Cambria,
     "Times New Roman", Times, serif;
 
+  /* 英文の文字の大きさ（text-english）。長文の本文（.study-app-surface .text-lg）も同じ値を使い、片方だけ変わらない
+     （requests/2026-12-24-english-text-size.json）。 */
+  --text-english: 1.1875rem;
+  --text-english--line-height: 1.5;
+
   --color-brand-50: #eef2ff;
   --color-brand-100: #e0e7ff;
   --color-brand-200: #c7d2fe;
@@ -5416,7 +5421,7 @@ button { -webkit-tap-highlight-color: transparent; }
   line-height: 1.55rem;
 }
 .study-app-surface .text-lg {
-  font-size: 1.1875rem;
+  font-size: var(--text-english);
   line-height: 1.65rem;
 }
 .study-app-surface .text-xl {

@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-24-english-text-size",
+  "title": "英文を、どの画面でも長文の本文の文字の大きさ（19px）以上で出す",
+  "asked": [
+    "アプリの文字のサイズを変更できるようにできるのだろうか？",
+    "英文の長文のフォントサイズ以上のフォントサイズを英文で使うようにしなさい。"
+  ],
+  "sessions": [
+    "5c42638a-a868-4c9a-a2d0-0cd07e95406f"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "source-all-english-places",
+      "text": "英文を出す部品の場所が、全部、長文の本文と同じ大きさの指定（text-english）かそれより大きい指定になっている。長文の本文も同じ指定を使い、片方だけ変わらない",
+      "population": "src/screens・src/components の、英文（文になっているもの）を出す全部の場所。単語・熟語の見出し、日本語の説明の文の中に混じる英語は英文に数えず、理由つきで表に残す",
+      "check": "node --test tests/english-text-size.test.mjs",
+      "status": "done",
+      "progress": "英文の場所 111か所を拾い、全部が text-english かそれ以上。英文でない17種（見出し語・用語の英語名・要素の札・日本語の解説など）は理由つきの表に残した"
+    },
+    {
+      "id": "screens-measured",
+      "text": "実際の画面で測って、英文が19px以上で出て、横にはみ出さない",
+      "population": "App.jsx の全画面（開いたとき・カードを開いた後・答えた後）と、長文の6段・会話・辞書など英文の出る状態",
+      "check": "node --test tests/english-text-size-screen.test.mjs",
+      "status": "done",
+      "progress": "App.jsx の全108画面（開いたとき・カードを開いた後・答えた後）で英文150件と、長文・基礎長文・名作の②〜⑥を測り、全部19px以上・横のはみ出し0。幅320pxでも同じ（12-24 に1回）"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えた全ファイル",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

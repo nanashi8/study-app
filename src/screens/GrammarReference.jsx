@@ -169,11 +169,11 @@ export function GrammarReferenceScreen() {
             <div className="space-y-2">
               {page.rewrites.map((rewrite, index) => (
                 <div key={index} className="rounded-2xl bg-sky-50 p-3 ring-1 ring-sky-100">
-                  <p lang="en" className="text-[15px] font-bold leading-relaxed text-ink">
+                  <p lang="en" className="text-english font-bold leading-relaxed text-ink">
                     <RefParts parts={rewrite.fromParts} onPick={pick} active={peek} tone="example" />
                   </p>
                   <p className="my-0.5 text-xs font-black text-sky-600">＝</p>
-                  <p lang="en" className="text-[15px] font-bold leading-relaxed text-ink">
+                  <p lang="en" className="text-english font-bold leading-relaxed text-ink">
                     <RefParts parts={rewrite.toParts} onPick={pick} active={peek} tone="example" />
                   </p>
                   <p className="mt-1.5 text-[13px] font-bold leading-relaxed text-sky-900/70">
@@ -192,13 +192,13 @@ export function GrammarReferenceScreen() {
             <div className="space-y-2">
               {page.mistakes.map((mistake, index) => (
                 <div key={index} className="rounded-2xl bg-rose-50/70 p-3 ring-1 ring-rose-100">
-                  <p className="text-[15px] font-bold leading-relaxed text-rose-700">
+                  <p className="text-english font-bold leading-relaxed text-rose-700">
                     <span className="mr-1.5 font-black">×</span>
                     <span lang="en" className="line-through decoration-rose-300">
                       <RefParts parts={mistake.wrongParts} onPick={pick} active={peek} tone="example" />
                     </span>
                   </p>
-                  <p className="mt-1 text-[15px] font-bold leading-relaxed text-emerald-700">
+                  <p className="mt-1 text-english font-bold leading-relaxed text-emerald-700">
                     <span className="mr-1.5 font-black">○</span>
                     <span lang="en"><RefParts parts={mistake.rightParts} onPick={pick} active={peek} tone="example" /></span>
                   </p>

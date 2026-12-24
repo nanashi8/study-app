@@ -34,7 +34,7 @@ export function ReadingPracticeExplanation({ question, selectedAnswer }) {
           )}>
             {correct ? '正解' : '正しい答え'}
           </p>
-          <p lang="en" className="mt-1 text-sm font-extrabold leading-relaxed text-ink">
+          <p lang="en" className="mt-1 text-english font-extrabold leading-relaxed text-ink">
             {question.sourceSentence}
           </p>
           <p className="mt-1 text-xs font-bold leading-relaxed text-ink/60">
@@ -75,7 +75,7 @@ export function ReadingPracticeExplanation({ question, selectedAnswer }) {
                       {isCorrect ? <Check size={12} /> : selected ? <Close size={11} /> : index + 1}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p lang="en" className="text-sm font-extrabold text-ink">{choice}</p>
+                      <p lang="en" className="text-english font-extrabold text-ink">{choice}</p>
                       <p className="mt-0.5 text-xs font-bold text-ink/55">
                         {question.choiceTranslations?.[choice]}
                       </p>

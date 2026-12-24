@@ -1,3 +1,4 @@
+import { englishSize } from '../lib/englishText.js'
 import { useScreenParam, useStore } from '../store/useStore.js'
 import {
   LITERATURE_KIND_META,
@@ -145,7 +146,7 @@ export function LiteratureLibraryScreen() {
                           </span>
                         )}
                       </div>
-                      <h3 className="mt-2 font-display text-base font-extrabold leading-tight text-ink">
+                      <h3 className={cx('mt-2 font-display font-extrabold leading-tight text-ink', englishSize(work.title, 'text-base'))}>
                         {work.title}
                       </h3>
                       <p className="mt-0.5 text-sm font-bold text-ink/55">{work.titleJa}</p>

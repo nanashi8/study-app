@@ -11,7 +11,7 @@ export function ReadingChoiceExplanations({ passageId, questionIndex, question, 
         name="reading"
         rows={question.choices.map((choice) => ({
           id: choice,
-          heading: <span lang="en">{choice}</span>,
+          heading: <span lang="en" className="text-english">{choice}</span>,
           body: (
             <>
               <p className="text-ink/80" data-reading-choice-translation>和訳：{question.choiceTranslations?.[choice]}</p>

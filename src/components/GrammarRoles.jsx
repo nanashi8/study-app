@@ -86,7 +86,7 @@ export function GrammarRoles({ word, onGrammarRef, className = '' }) {
               <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink/75"><ExplainedText>{item.explain}</ExplainedText></p>
               {item.example && (
                 <div className="mt-2 rounded-lg bg-white/80 p-2.5">
-                  <p className="text-sm font-bold text-ink" data-explain-exempt="例文">{item.example.en}</p>
+                  <p className="text-english font-bold text-ink" data-explain-exempt="例文">{item.example.en}</p>
                   <p className="mt-0.5 text-xs font-bold text-ink/55" data-explain-exempt="例文"><MeaningText>{item.example.ja}</MeaningText></p>
                 </div>
               )}

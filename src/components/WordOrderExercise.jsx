@@ -147,7 +147,7 @@ export function WordOrderExercise({
         aria-label="並べた語句"
       >
         {frame?.before && (
-          <span lang="en" className="mr-1 inline-block py-2 font-display text-sm font-extrabold text-ink/70" data-word-order-before>
+          <span lang="en" className="mr-1 inline-block py-2 font-display text-english font-extrabold text-ink/70" data-word-order-before>
             {frame.before}
           </span>
         )}
@@ -164,7 +164,7 @@ export function WordOrderExercise({
                 disabled={checked || disabled}
                 onClick={() => returnWord(token)}
                 className={cx(
-                  'inline-flex min-h-11 items-center gap-1.5 rounded-xl border-2 px-3 py-2 font-display text-sm font-extrabold shadow-sm transition-transform active:scale-95',
+                  'inline-flex min-h-11 items-center gap-1.5 rounded-xl border-2 px-3 py-2 font-display text-english font-extrabold shadow-sm transition-transform active:scale-95',
                   !showResults && 'border-brand-300 bg-white text-brand-800',
                   showResults && positionResults[index]
                     && 'border-emerald-400 bg-emerald-50 text-emerald-800',
@@ -190,7 +190,7 @@ export function WordOrderExercise({
           </div>
         )}
         {frame?.after && (
-          <span lang="en" className="ml-1 inline-block py-2 font-display text-sm font-extrabold text-ink/70" data-word-order-after>
+          <span lang="en" className="ml-1 inline-block py-2 font-display text-english font-extrabold text-ink/70" data-word-order-after>
             {frame.after}
           </span>
         )}
@@ -229,7 +229,7 @@ export function WordOrderExercise({
             type="button"
             disabled={checked || disabled}
             onClick={() => placeWord(token)}
-            className="min-h-11 rounded-xl border border-brand-200 bg-white px-3 py-2 font-display text-sm font-extrabold text-ink shadow-sm transition-transform active:scale-95 disabled:opacity-45"
+            className="min-h-11 rounded-xl border border-brand-200 bg-white px-3 py-2 font-display text-english font-extrabold text-ink shadow-sm transition-transform active:scale-95 disabled:opacity-45"
             aria-label={`${token.word} を次に置く`}
           >
             {token.word}
@@ -244,14 +244,14 @@ export function WordOrderExercise({
       {checked && (
         <div className="mt-2 rounded-xl bg-emerald-50 px-3 py-2.5" data-word-order-correct-answer>
           <p className="text-[10px] font-extrabold text-emerald-700">正しい語順</p>
-          <p lang="en" className="mt-0.5 text-sm font-extrabold leading-relaxed text-emerald-950">
+          <p lang="en" className="mt-0.5 text-english font-extrabold leading-relaxed text-emerald-950">
             {withFrame(shownTarget, frame)}
           </p>
           {otherTargets.length > 0 && (
             <div className="mt-1.5" data-word-order-other-answers>
               <p className="text-[10px] font-extrabold text-emerald-700">この語順でも正解</p>
               {otherTargets.map((text) => (
-                <p key={text} lang="en" className="mt-0.5 text-xs font-bold leading-relaxed text-emerald-900">
+                <p key={text} lang="en" className="mt-0.5 text-english font-bold leading-relaxed text-emerald-900">
                   {withFrame(text, frame)}
                 </p>
               ))}

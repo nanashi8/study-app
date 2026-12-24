@@ -257,7 +257,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （src/components/TapWords.jsx）、意味を引く src/lib/wordSentenceGlosses.js を足して +2（requests/2026-12-22-passage-word-tap.json）。
   assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1 + 5 + 2
     // 2026-12-23、会話表現の画面3つ（src/screens/Conversation.jsx・ConversationPlay.jsx・ConversationExpressions.jsx）と、進み方・記録の形（src/lib/conversationStory.js・conversationStoryState.js）で 5 増えた（requests/2026-12-23-conversation-story.json）。
-    + 5)
+    // 2026-12-24、英文を見分けて長文の本文と同じ大きさの指定を返す src/lib/englishText.js で +1（requests/2026-12-24-english-text-size.json）。
+    + 5 + 1)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -768,7 +769,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 20
     // 2026-12-24、会話表現の相手の気持ちと気持ちの選択のデータ（src/data/conversation/ の build-hearts.js・hearts-j1〜j4.js・hearts-s1〜s5.js・sides.js の11ファイル）で 11 増えた
     // （requests/2026-12-23-conversation-flow-relations.json）。
-    + 11)
+    + 11
+    // 2026-12-24、英文を見分けて文字の大きさを決める src/lib/englishText.js で +1（requests/2026-12-24-english-text-size.json）。
+    + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。

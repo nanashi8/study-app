@@ -75,14 +75,14 @@ function Bubble({ block, showName, showJa, slow, fault, open, onToggle }) {
             data-conversation-fault={fault.answer}
           >
             <span className="min-w-0">
-              <span className="block text-[15px] font-bold leading-relaxed" lang="en">{block.en}</span>
+              <span className="block text-english font-bold leading-relaxed" lang="en">{block.en}</span>
               {showJa && <span className="mt-1 block text-xs font-bold leading-relaxed" data-conversation-ja>{block.ja}</span>}
             </span>
             <ChevronDown size={16} className={cx('shrink-0 transition-transform', open && 'rotate-180')} />
           </button>
         ) : (
           <div className={cx('min-w-0 rounded-2xl px-3.5 py-2.5', mine ? 'rounded-tr-md bg-brand-600 text-white' : 'rounded-tl-md bg-white text-ink shadow-sm')}>
-            <p className="text-[15px] font-bold leading-relaxed" lang="en">{block.en}</p>
+            <p className="text-english font-bold leading-relaxed" lang="en">{block.en}</p>
             {showJa && <p className={cx('mt-1 text-xs font-bold leading-relaxed', mine ? 'text-white/85' : 'text-ink/60')} data-conversation-ja>{block.ja}</p>}
           </div>
         )}
@@ -123,7 +123,7 @@ function PickReview({ session, index, open, onToggle }) {
         <>
           {others.map((row) => (
             <div key={row.en} className="space-y-1.5 rounded-xl bg-white/60 p-2" data-conversation-other>
-              <p className="px-1 text-sm font-bold leading-snug text-ink" lang="en">{row.en}</p>
+              <p className="px-1 text-english font-bold leading-snug text-ink" lang="en">{row.en}</p>
               <p className="px-1 text-xs font-bold leading-relaxed text-ink/60">{row.ja}</p>
               <Thought person={partner} text={row.thought} />
             </div>
@@ -131,7 +131,7 @@ function PickReview({ session, index, open, onToggle }) {
           <p className="px-1 text-xs font-bold leading-relaxed text-ink/60" data-conversation-used>
             {'使った表現：'}
             {expressions.map((item, at) => (
-              <span key={item.id}>{at > 0 && '／'}<span lang="en">{item.en}</span>{`（${item.ja}）`}</span>
+              <span key={item.id}>{at > 0 && '／'}<span lang="en" className="text-english">{item.en}</span>{`（${item.ja}）`}</span>
             ))}
           </p>
         </>
@@ -153,7 +153,7 @@ function FaultReview({ review }) {
       <Thought person={review.partner} text={review.thought} />
       <div className="px-1" data-conversation-best>
         <p className="text-xs font-extrabold text-emerald-700">ぴったりの言い方</p>
-        <p className="mt-0.5 text-sm font-bold leading-snug text-ink" lang="en">{best.en}</p>
+        <p className="mt-0.5 text-english font-bold leading-snug text-ink" lang="en">{best.en}</p>
         <p className="text-xs font-bold leading-relaxed text-ink/60">{best.ja}</p>
         <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/80">{best.why}</p>
       </div>
@@ -237,7 +237,7 @@ function Report({ report, session, stay, onScene, onSide, onTown, onRetry }) {
           <h2 className="px-1 text-sm font-extrabold text-ink/70">相手の気持ち</h2>
           {picked.map((item) => (
             <div key={item.said.en} className="rounded-2xl bg-white py-1.5 shadow-sm">
-              <p className="px-3 pt-1.5 text-sm font-bold leading-snug text-ink" lang="en">{item.said.en}</p>
+              <p className="px-3 pt-1.5 text-english font-bold leading-snug text-ink" lang="en">{item.said.en}</p>
               <Thought person={item.partner} text={item.said.thought} />
             </div>
           ))}
@@ -250,7 +250,7 @@ function Report({ report, session, stay, onScene, onSide, onTown, onRetry }) {
           {report.calls.map(({ to, line }) => (
             <div key={to} className="text-xs font-bold leading-relaxed text-ink/70">
               <p className="font-extrabold text-brand-700">{`${conversationPersonLabel(line.who)}から「${conversationEpisode(to).title}」へ`}</p>
-              <p className="text-sm text-ink" lang="en">{line.en}</p>
+              <p className="text-english text-ink" lang="en">{line.en}</p>
               <p>{line.ja}</p>
             </div>
           ))}
@@ -300,7 +300,7 @@ function Report({ report, session, stay, onScene, onSide, onTown, onRetry }) {
           {expressions.map((item) => (
             <li key={item.id} className="flex items-center gap-2 py-2.5">
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-extrabold text-ink" lang="en">{item.en}</span>
+                <span className="block text-english font-extrabold text-ink" lang="en">{item.en}</span>
                 <span className="block text-xs font-bold text-ink/60">{item.ja}</span>
               </span>
             </li>
@@ -489,7 +489,7 @@ export function ConversationPlayScreen() {
         })}
       </div>
 
-      <div className="max-h-[62%] shrink-0 space-y-2 overflow-y-auto border-t border-slate-200 bg-white px-3 py-2.5" data-conversation-panel>
+      <div className={cx('shrink-0 space-y-2 overflow-y-auto border-t border-slate-200 bg-white px-3 py-2.5', choosing ? 'max-h-[72%]' : 'max-h-[62%]')} data-conversation-panel>
         {answered ? (
           <Button full size="lg" onClick={proceed} data-conversation-next>
             {complete ? (session.kind === 'practice' ? '結果を見る' : 'この場をはなれる') : '会話を続ける'} <ArrowRight size={18} />
@@ -501,16 +501,16 @@ export function ConversationPlayScreen() {
         ) : picking >= 0 ? (
           <>
             <p className="text-sm font-extrabold leading-snug text-ink" data-conversation-feel>{'どれも正しい言い方。伝えたい気持ちで選ぼう。'}</p>
-            <div className="grid gap-2">
+            <div className="grid gap-1.5">
               {sessionStep(session, picking).says.map((row, index) => (
                 <button
                   key={row.en}
                   type="button"
                   onClick={() => pick(index)}
-                  className="min-h-11 w-full rounded-2xl border-2 border-slate-200 bg-white px-3.5 py-2 text-left active:border-brand-400 active:bg-brand-50"
+                  className="min-h-11 w-full rounded-2xl border-2 border-slate-200 bg-white px-3 py-1.5 text-left active:border-brand-400 active:bg-brand-50"
                   data-conversation-pick={index}
                 >
-                  <span className="block text-sm font-bold leading-snug text-ink" lang="en">{row.en}</span>
+                  <span className="block text-english font-bold leading-snug text-ink" lang="en">{row.en}</span>
                   {(showJa || meaning === session.cursor) && <span className="mt-0.5 block text-xs font-bold leading-snug text-ink/60">{row.ja}</span>}
                 </button>
               ))}
@@ -531,7 +531,7 @@ export function ConversationPlayScreen() {
                   key={choice.grade}
                   type="button"
                   onClick={() => answer(choice.grade)}
-                  className="min-h-11 w-full rounded-2xl border-2 border-slate-200 bg-white px-3.5 py-2 text-left text-sm font-bold leading-snug text-ink active:border-brand-400 active:bg-brand-50"
+                  className="min-h-11 w-full rounded-2xl border-2 border-slate-200 bg-white px-3.5 py-2 text-left text-english font-bold leading-snug text-ink active:border-brand-400 active:bg-brand-50"
                   lang="en"
                   data-conversation-choice
                 >

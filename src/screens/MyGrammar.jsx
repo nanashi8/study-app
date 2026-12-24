@@ -101,7 +101,7 @@ export function MyGrammarScreen() {
                           <h3 className="mt-2 font-display text-lg font-extrabold text-ink">
                             {item.title}
                           </h3>
-                          <p className="mt-1 rounded-xl bg-brand-50 px-3 py-2 font-mono text-xs font-extrabold text-brand-700">
+                          <p className="mt-1 rounded-xl bg-brand-50 px-3 py-2 font-mono text-english font-extrabold text-brand-700">
                             {item.pattern}
                           </p>
                         </div>
@@ -119,7 +119,7 @@ export function MyGrammarScreen() {
                       <div className="mt-3 flex items-start gap-2 rounded-2xl bg-slate-50 p-3">
                         <SpeakButton text={item.example.en} size="sm" />
                         <div>
-                          <p className="text-sm font-extrabold leading-relaxed text-ink">
+                          <p className="text-english font-extrabold leading-relaxed text-ink">
                             {item.example.en}
                           </p>
                           <p className="mt-0.5 text-xs font-bold text-ink/45">

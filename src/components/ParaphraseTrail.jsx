@@ -26,7 +26,7 @@ export function ParaphraseTrail({ chains, lang = 'ja', className }) {
                   >
                     {typeof at === 'number' ? `第${at}文` : PLACE[at]}
                   </span>
-                  <span lang={lang} className="min-w-0 text-sm font-extrabold leading-relaxed text-ink">{phrase}</span>
+                  <span lang={lang} className={cx('min-w-0 font-extrabold leading-relaxed text-ink', lang === 'en' ? 'text-english' : 'text-sm')}>{phrase}</span>
                 </li>
               </Fragment>
             ))}

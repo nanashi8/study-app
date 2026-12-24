@@ -39,7 +39,7 @@ function SenseList({ senses, baseRank }) {
             <p className="mt-1.5 font-bold text-ink"><ExplainedText>{sense.meaning}</ExplainedText></p>
             {sense.example && (
               <>
-                <p className="mt-1 text-sm font-bold text-ink/70" data-explain-exempt="例文">{sense.example.en}</p>
+                <p className="mt-1 text-english font-bold text-ink/70" data-explain-exempt="例文">{sense.example.en}</p>
                 <p className="text-xs font-bold text-ink/45" data-explain-exempt="例文"><MeaningText>{sense.example.ja}</MeaningText></p>
               </>
             )}

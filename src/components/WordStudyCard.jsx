@@ -160,7 +160,7 @@ export function WordStudyCard({
                   />
                 )}
                 <div className="flex-1">
-                  <p className="font-bold text-ink" data-explain-exempt="例文">{word.example.en}</p>
+                  <p className="text-english font-bold text-ink" data-explain-exempt="例文">{word.example.en}</p>
                   <p className="mt-0.5 text-sm font-bold text-ink/55" data-explain-exempt="例文"><MeaningText>{word.example.ja}</MeaningText></p>
                 </div>
               </div>

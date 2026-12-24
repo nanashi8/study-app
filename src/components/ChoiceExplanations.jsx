@@ -1,3 +1,4 @@
+import { sentenceSize } from '../lib/englishText.js'
 import { cx } from './ui.jsx'
 import { SpeakButton } from './SpeakButton.jsx'
 
@@ -39,7 +40,7 @@ export function ChoiceExplanations({
           >
             <div className="flex flex-wrap items-center gap-1.5">
               {row.speech && <SpeakButton text={row.speech} size="sm" title="選択肢の発音" />}
-              <span className="font-display text-sm font-extrabold leading-relaxed text-ink">
+              <span className={cx('font-display font-extrabold leading-relaxed text-ink', sentenceSize(row.heading, 'text-sm'))}>
                 {typeof row.heading === 'string' ? renderText(row.heading) : row.heading}
               </span>
               {row.correct && (

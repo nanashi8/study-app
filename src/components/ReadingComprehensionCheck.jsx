@@ -150,7 +150,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
                   {practiceMeta.label}
                 </span>
               )}
-              {orderQuestion ? question.questionJa : <span lang="en">{question.q}</span>}
+              {orderQuestion ? question.questionJa : <span lang="en" className="text-english">{question.q}</span>}
             </legend>
             {/* 英文の質問には、答える前から真下に和訳を出す（2026-12-17）。練習問題の和訳は下の欄にある。 */}
             {!practiceMeta && !orderQuestion && (
@@ -207,7 +207,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
                     disabled={graded(questionIndex)}
                     onClick={() => choose(questionIndex, choice)}
                     className={cx(
-                      'w-full rounded-xl border-2 px-3 py-2.5 text-left text-sm font-bold transition-colors',
+                      'w-full rounded-xl border-2 px-3 py-2.5 text-left text-english font-bold transition-colors',
                       tone,
                     )}
                   >

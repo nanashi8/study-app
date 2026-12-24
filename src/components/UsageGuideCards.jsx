@@ -88,7 +88,7 @@ function UsageGuideCard({ guide, footer = null }) {
             <div className="mt-2 flex items-start gap-2 rounded-xl bg-ink/[0.025] p-2.5">
               <SpeakButton text={choice.example} size="sm" />
               <div className="min-w-0">
-                <p className="font-bold text-ink" data-explain-exempt="例文">{choice.example}</p>
+                <p className="text-english font-bold text-ink" data-explain-exempt="例文">{choice.example}</p>
                 <p className="mt-0.5 text-xs font-bold text-ink/50" data-explain-exempt="例文">{choice.ja}</p>
               </div>
             </div>

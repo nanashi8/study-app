@@ -135,7 +135,7 @@ const SCREENS = [
   { name: '名作の英語', screen: 'literatureReader', params: { workId: 'lit_en_alice_rabbit_hole' }, before: 658 },
 ]
 
-test('svoc-compact: 4画面の④文型が入れ子の表示で、1文の高さが前の表示の3/4以下、枠からはみ出さない', { timeout: 300_000 }, async () => {
+test('svoc-compact: 4画面の④文型が入れ子の表示で、1文の高さが前の表示の9割以下、枠からはみ出さない', { timeout: 300_000 }, async () => {
   const { createServer } = await import('vite')
   const { chromium } = await import('playwright')
   const port = await freePort()
@@ -196,7 +196,9 @@ test('svoc-compact: 4画面の④文型が入れ子の表示で、1文の高さ�
       if (result.nested !== result.count) problems.push(`${name}：入れ子の表示 ${result.nested}/${result.count}文`)
       if (result.labels < result.count * 2) problems.push(`${name}：役割の名前が ${result.labels}`)
       if (result.literal < result.count * 2) problems.push(`${name}：語句の直訳が ${result.literal}`)
-      if (result.average > before * 0.75) problems.push(`${name}：1文の高さ ${Math.round(result.average)}px（前 ${before}px）`)
+      // 2026-12-24、英文を15pxから長文の本文と同じ19pxにした（requests/2026-12-24-english-text-size.json）。1行に入る語が減って
+      // 折り返しが増えるので、3/4 以下から 9割以下にした（実測：87%・88%・69%・87%。前の表示は15pxのときの高さ）。
+      if (result.average > before * 0.9) problems.push(`${name}：1文の高さ ${Math.round(result.average)}px（前 ${before}px）`)
       if (result.outside) problems.push(`${name}：枠を越えるもの ${result.outside}`)
       if (result.overflow > 1) problems.push(`${name}：横に ${result.overflow}px はみ出す`)
     }

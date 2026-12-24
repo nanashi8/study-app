@@ -95,7 +95,7 @@ export function ReadingListScreen() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <h3 className="truncate font-display text-base font-extrabold text-ink">{p.title}</h3>
+                    <h3 className="min-w-0 break-words font-display text-english font-extrabold leading-snug text-ink">{p.title}</h3>
                     <Chip className="shrink-0 whitespace-nowrap" color={level.color}>
                       {level.label}
                     </Chip>

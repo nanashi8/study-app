@@ -323,7 +323,7 @@ function DraftBox({ text, words, range }) {
         </div>
       </div>
       {text ? (
-        <p className="mt-1.5 max-h-28 overflow-y-auto font-serif text-[15px] font-semibold leading-relaxed text-ink" data-writing-draft data-return-scroll>
+        <p className="mt-1.5 max-h-28 overflow-y-auto font-serif text-english font-semibold leading-relaxed text-ink" data-writing-draft data-return-scroll>
           {text}
         </p>
       ) : (
@@ -434,7 +434,7 @@ function WritingPlayBody() {
               </p>
               <SpeakButton text={completion.text} size="sm" />
             </div>
-            <p className="mt-2.5 font-serif text-[16px] font-semibold leading-[1.85] text-ink" data-writing-essay>
+            <p className="mt-2.5 font-serif text-english font-semibold leading-[1.85] text-ink" data-writing-essay>
               {completion.text}
             </p>
             <p className="mt-2.5 text-[11px] font-extrabold text-ink/45">
@@ -450,7 +450,7 @@ function WritingPlayBody() {
               {(plan?.models ?? []).map((model) => (
                 <div key={model} className="rounded-xl bg-paper p-3" data-writing-model>
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-serif text-[14px] leading-relaxed text-ink">{model}</p>
+                    <p className="font-serif text-english leading-relaxed text-ink">{model}</p>
                     <SpeakButton text={model} size="sm" />
                   </div>
                   <p className="mt-1 text-[10px] font-extrabold text-ink/40">{writingWordCountOf(model)}語</p>
@@ -475,7 +475,7 @@ function WritingPlayBody() {
                 <li key={grammar.id} className="flex items-center gap-3 py-2">
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-extrabold text-ink">{grammar.title}</p>
-                    <p className="truncate font-mono text-[11px] font-bold text-brand-600">{grammar.pattern}</p>
+                    <p className="break-words font-mono text-english font-bold text-brand-600">{grammar.pattern}</p>
                   </div>
                   <SaveGrammarButton grammarId={grammar.id} />
                 </li>
@@ -644,7 +644,7 @@ function WritingPlayBody() {
                   data-writing-start={`${item.key}:${choice.id}`}
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block font-display text-base font-extrabold text-ink">{candidateStart(item, choice)} …</span>
+                    <span className="block font-display text-english font-extrabold text-ink">{candidateStart(item, choice)} …</span>
                     <span className="mt-1 block text-xs font-bold leading-relaxed text-ink/60" data-writing-translation>
                       {getWritingStepTranslation(exercise.id, choice.id, item.key)}
                     </span>
@@ -690,7 +690,7 @@ function WritingPlayBody() {
                       data-writing-locked={card.locked ? '' : undefined}
                       aria-label={`${index + 1}枚目 ${card.word}。${card.locked ? '選んだ書き出し' : correct ? '正しい位置' : 'この位置ではありません'}`}
                       className={cx(
-                        'inline-flex items-center gap-1 rounded-xl border-2 px-3 py-2 font-display text-sm font-extrabold shadow-sm transition-all',
+                        'inline-flex items-center gap-1 rounded-xl border-2 px-3 py-2 font-display text-english font-extrabold shadow-sm transition-all',
                         card.locked
                           ? 'border-brand-300 bg-brand-100 text-brand-800'
                           : correct
@@ -722,7 +722,7 @@ function WritingPlayBody() {
                       onClick={() => placeCard(card)}
                       aria-label={`${card.word}を次に置く`}
                       className={cx(
-                        'rounded-xl border px-3 py-2 font-display text-sm font-extrabold shadow-[0_3px_8px_-4px_rgba(30,27,75,0.45)] transition-transform active:scale-95',
+                        'rounded-xl border px-3 py-2 font-display text-english font-extrabold shadow-[0_3px_8px_-4px_rgba(30,27,75,0.45)] transition-transform active:scale-95',
                         card.key ? 'border-amber-300 bg-amber-100 text-amber-900' : 'border-white bg-white text-ink',
                       )}
                     >

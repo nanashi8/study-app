@@ -260,7 +260,7 @@ export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue })
               key={partIndex}
               type="button"
               onClick={() => choose(index)}
-              className={cx(blankClass, 'mx-0.5 h-9 min-w-16 text-base')}
+              className={cx(blankClass, 'mx-0.5 h-9 min-w-16 text-english')}
               data-sentence-target={index}
               data-sentence-blank={index}
               aria-current={isCurrent ? 'true' : undefined}

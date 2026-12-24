@@ -1,3 +1,4 @@
+import { sentenceSize } from '../lib/englishText.js'
 import { useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
@@ -265,7 +266,7 @@ export function CustomCardQuizScreen() {
             <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-extrabold text-slate-500">{categoryTitle(categories, question.category)}</span>
           </div>
           <p className="mt-4 text-[11px] font-extrabold text-cyan-700">{question.ask}</p>
-          <p className="mt-1 whitespace-pre-line break-words text-base font-extrabold leading-relaxed text-ink">{question.text}</p>
+          <p className={cx('mt-1 whitespace-pre-line break-words font-extrabold leading-relaxed text-ink', sentenceSize(question.text, 'text-base'))}>{question.text}</p>
         </section>
 
         <div className="mt-4 space-y-2.5">
@@ -300,7 +301,7 @@ export function CustomCardQuizScreen() {
                 )}>
                   {String.fromCharCode(65 + choiceIndex)}
                 </span>
-                <span className="min-w-0 flex-1 whitespace-pre-line break-words text-base font-extrabold leading-relaxed">{choice}</span>
+                <span className={cx('min-w-0 flex-1 whitespace-pre-line break-words font-extrabold leading-relaxed', sentenceSize(choice, 'text-base'))}>{choice}</span>
                 {tone === 'correct' && <Check size={19} className="mt-0.5 shrink-0 text-emerald-600" />}
                 {tone === 'wrong' && <Close size={17} className="mt-0.5 shrink-0 text-rose-500" />}
               </button>
@@ -320,7 +321,7 @@ export function CustomCardQuizScreen() {
             </p>
             <div className="mt-3 rounded-xl bg-emerald-50 px-3 py-2.5">
               <p className="text-[10px] font-extrabold text-emerald-600">{`正解の${answerLabel}`}</p>
-              <p className="mt-0.5 whitespace-pre-line text-sm font-extrabold leading-relaxed text-emerald-900">{question.answer}</p>
+              <p className={cx('mt-0.5 whitespace-pre-line font-extrabold leading-relaxed text-emerald-900', sentenceSize(question.answer, 'text-sm'))}>{question.answer}</p>
             </div>
             {/* 出した選択肢それぞれが、どのカードの答えか（そのカードの問いの欄）を並べる。 */}
             <ChoiceExplanations

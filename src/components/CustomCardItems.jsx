@@ -1,3 +1,4 @@
+import { sentenceSize } from '../lib/englishText.js'
 import { withSpellingStatus } from '../lib/spellingQuiz.js'
 import { useState } from 'react'
 import { useStore } from '../store/useStore.js'
@@ -50,7 +51,7 @@ function FieldRow({ label, value, className = '' }) {
   return (
     <div className={cx('rounded-lg bg-slate-50 px-2.5 py-1.5', className)}>
       <p className="text-[10px] font-extrabold text-ink/45">{label}</p>
-      <p className="whitespace-pre-line break-words text-xs font-bold leading-relaxed text-ink/75">{value}</p>
+      <p className={cx('whitespace-pre-line break-words font-bold leading-relaxed text-ink/75', sentenceSize(value, 'text-xs'))}>{value}</p>
     </div>
   )
 }
@@ -85,7 +86,7 @@ function EntryContent({ kind, entry, speak = true }) {
           {english ? entry.meanings.join('・') : entry.back}
         </p>
         {english && entry.example?.en && (
-          <p className="mt-1 break-words text-xs font-bold text-ink/55">{entry.example.en}</p>
+          <p className="mt-1 break-words text-english font-bold text-ink/55">{entry.example.en}</p>
         )}
         {english && entry.example?.ja && (
           <p className="break-words text-xs font-bold text-ink/40">{entry.example.ja}</p>

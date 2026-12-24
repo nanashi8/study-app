@@ -1,3 +1,5 @@
+import { sentenceSize } from '../lib/englishText.js'
+import { cx } from './ui.jsx'
 import { useStore } from '../store/useStore.js'
 import { wordBookItemRows } from '../lib/wordBookItems.js'
 import { announceWordBook } from '../lib/studyDock.js'
@@ -24,7 +26,7 @@ export function WordBookItemList({ bookId }) {
     <ul className="max-h-72 divide-y divide-slate-200 overflow-y-auto border-t border-slate-200" data-word-book-items={book.id}>
       {rows.map((row) => (
         <li key={row.ref} className="flex items-center gap-1.5 py-1 pl-2.5 pr-1" data-word-book-item={row.ref}>
-          <span className="min-w-0 flex-1 truncate text-xs font-bold text-ink">
+          <span className={cx('min-w-0 flex-1 truncate font-bold text-ink', sentenceSize(row.title, 'text-xs'))}>
             <SubjectSourceText source={row.domain}>{row.title}</SubjectSourceText>
           </span>
           <span className="shrink-0 text-[9px] font-extrabold text-ink/40">{row.label}</span>

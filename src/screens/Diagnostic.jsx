@@ -1,3 +1,4 @@
+import { englishSize } from '../lib/englishText.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import {
@@ -593,7 +594,7 @@ function TestQuestion({ questions, index, answers, onSelect, onNext, onCancel })
         {item.passage && (
           <div className="mb-4 rounded-3xl bg-white p-4 shadow-card">
             <p className="mb-2 text-[10px] font-extrabold text-brand-500">長文読解</p>
-            <p className="text-sm font-bold leading-7 text-ink/75">{item.passage}</p>
+            <p className="text-english font-bold leading-relaxed text-ink/75">{item.passage}</p>
           </div>
         )}
 
@@ -631,7 +632,7 @@ function TestQuestion({ questions, index, answers, onSelect, onNext, onCancel })
                 )}>
                   {String.fromCharCode(65 + choiceIndex)}
                 </span>
-                <span className="pt-0.5 text-sm font-bold leading-relaxed">{choice}</span>
+                <span className={cx('font-bold leading-relaxed', englishSize(choice, 'pt-0.5 text-sm'))}>{choice}</span>
               </button>
             )
           })}
@@ -721,7 +722,7 @@ function AnswerReview({ questions, answers }) {
                   <summary className="cursor-pointer text-xs font-extrabold text-brand-700">
                     読解本文を確認
                   </summary>
-                  <p className="mt-2 text-xs font-bold leading-6 text-ink/65">
+                  <p className="mt-2 text-english font-bold leading-relaxed text-ink/65">
                     {question.passage}
                   </p>
                   {question.passageJa && (
@@ -732,7 +733,7 @@ function AnswerReview({ questions, answers }) {
                 </details>
               )}
 
-              <p className="mt-3 text-sm font-extrabold leading-relaxed text-ink">
+              <p className={cx('mt-3 font-extrabold leading-relaxed text-ink', englishSize(question.prompt, 'text-sm'))}>
                 {question.prompt}
               </p>
 
@@ -742,13 +743,13 @@ function AnswerReview({ questions, answers }) {
                   review.isCorrect ? 'text-emerald-700/75' : 'text-rose-700/75',
                 )}
               >
-                あなたの回答：<span className="font-extrabold">{selectedLabel}</span>
+                あなたの回答：<span className={cx('font-extrabold', englishSize(selectedLabel))}>{selectedLabel}</span>
               </p>
 
               <div className="mt-2 rounded-xl bg-emerald-100/80 px-3 py-2.5">
                 <p className="text-[10px] font-extrabold text-emerald-700">正しい答え</p>
                 <p
-                  className="mt-0.5 text-sm font-extrabold leading-relaxed text-emerald-900"
+                  className={cx('mt-0.5 font-extrabold leading-relaxed text-emerald-900', englishSize(question.answer, 'text-sm'))}
                   data-diagnostic-correct-answer
                 >
                   {question.answer}
@@ -760,7 +761,7 @@ function AnswerReview({ questions, answers }) {
                 <div className="mt-2 flex items-start gap-2 rounded-xl bg-sky-50 px-3 py-2.5">
                   <SpeakButton text={question.review.en} size="sm" />
                   <div className="min-w-0">
-                    <p className="text-xs font-extrabold leading-relaxed text-sky-950">
+                    <p className="text-english font-extrabold leading-relaxed text-sky-950">
                       {question.review.en}
                     </p>
                     <p className="mt-0.5 text-[11px] font-bold leading-relaxed text-sky-800/70">

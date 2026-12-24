@@ -429,7 +429,7 @@ export function ListeningQuizScreen() {
                     <span className="mt-0.5 min-w-[6.5rem] shrink-0 rounded-lg bg-white px-2 py-1 text-center text-[10px] font-extrabold text-slate-600">
                       {listeningSpeakerLabel(item, segment.speaker, SPEAKER_LABELS)}
                     </span>
-                    <p className="text-sm font-bold leading-relaxed text-ink/75">
+                    <p className="text-english font-bold leading-relaxed text-ink/75">
                       {segment.text}
                     </p>
                   </div>
@@ -479,7 +479,7 @@ export function ListeningQuizScreen() {
                     >
                       {displayIndex + 1}
                     </span>
-                    <span className="flex-1 leading-relaxed">{choice.text}</span>
+                    <span className="flex-1 text-english leading-relaxed">{choice.text}</span>
                   </>
                 )}
                 {tone === 'correct' && <Check size={20} className="text-emerald-600" />}
@@ -505,11 +505,11 @@ export function ListeningQuizScreen() {
               {isCorrectPick ? '正解！🎉' : selected === UNKNOWN_CHOICE_ID ? '答えはこちら' : 'ざんねん…'}
             </p>
             <p className="mt-1 font-bold leading-relaxed text-ink">
-              正解：{correctChoice?.text}
+              正解：<span className="text-english">{correctChoice?.text}</span>
             </p>
 
             <div className="mt-3 rounded-2xl bg-sky-50 p-3">
-              <p className="text-sm font-extrabold leading-relaxed text-sky-900">
+              <p className="text-english font-extrabold leading-relaxed text-sky-900">
                 {item.question}
               </p>
               <p className="mt-1 text-xs font-bold leading-relaxed text-sky-800/70">

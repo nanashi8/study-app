@@ -235,7 +235,7 @@ export function WritingGrammarReviewScreen() {
             <h1 className="font-display text-2xl font-extrabold text-ink">
               {item.title}
             </h1>
-            <p className="mt-3 rounded-2xl bg-brand-50 px-4 py-3 font-mono text-base font-extrabold text-brand-700">
+            <p className="mt-3 rounded-2xl bg-brand-50 px-4 py-3 font-mono text-english font-extrabold text-brand-700">
               {item.pattern}
             </p>
           </div>
@@ -262,7 +262,7 @@ export function WritingGrammarReviewScreen() {
               <div className="mt-3 flex items-start gap-3 rounded-2xl bg-slate-50 p-4">
                 <SpeakButton text={item.example.en} size="sm" />
                 <div>
-                  <p className="font-display text-base font-extrabold leading-relaxed text-ink">
+                  <p className="font-display text-english font-extrabold leading-relaxed text-ink">
                     {item.example.en}
                   </p>
                   <p className="mt-1 text-xs font-bold text-ink/45">

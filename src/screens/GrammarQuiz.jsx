@@ -338,7 +338,7 @@ export function GrammarQuizScreen() {
                   tone === 'dim' && 'border-transparent bg-paper text-ink/35',
                 )}
               >
-                <span className="flex-1">{o}</span>
+                <span className="flex-1 text-english">{o}</span>
                 {tone === 'correct' && <Check size={20} className="text-emerald-600" />}
                 {tone === 'wrong' && <Close size={18} className="text-rose-500" />}
               </button>
@@ -360,7 +360,7 @@ export function GrammarQuizScreen() {
               <div className="mt-2 flex items-start gap-2">
                 {item.speech !== false && <SpeakButton text={item.sentence.en} size="sm" />}
                 <div>
-                  <p className="font-bold text-ink">{item.sentence.en}</p>
+                  <p className="text-english font-bold text-ink">{item.sentence.en}</p>
                   <p className="mt-0.5 text-sm font-bold text-ink/55">
                     {longSentenceTranslation && <span className="mr-1 text-[11px] text-ink/35">自然な和訳</span>}
                     {item.sentence.ja}
@@ -395,7 +395,7 @@ export function GrammarQuizScreen() {
                       {index + 1}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold leading-relaxed text-ink">{example.en}</p>
+                      <p className="text-english font-bold leading-relaxed text-ink">{example.en}</p>
                       <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/50">{example.ja}</p>
                     </div>
                     {example.speech !== false && <SpeakButton text={example.en} size="sm" />}

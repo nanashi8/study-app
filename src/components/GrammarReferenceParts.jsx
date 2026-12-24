@@ -1,3 +1,4 @@
+import { sentenceSize } from '../lib/englishText.js'
 import { useStore } from '../store/useStore.js'
 import { grammarReferenceTerm } from '../data/grammar-reference/terms.js'
 import { SpeakButton } from './SpeakButton.jsx'
@@ -58,7 +59,7 @@ export function RefExample({ example, onPick, active, className = '' }) {
     <div className={cx('flex items-start gap-2 rounded-xl bg-white p-2.5 ring-1 ring-brand-100', className)}>
       <SpeakButton text={example.en} size="sm" />
       <div className="min-w-0 flex-1">
-        <p lang="en" className="text-[15px] font-bold leading-relaxed text-ink">
+        <p lang="en" className="text-english font-bold leading-relaxed text-ink">
           <RefParts parts={example.parts} onPick={onPick} active={active} tone="example" />
         </p>
         <p className="mt-0.5 text-[13px] font-bold leading-relaxed text-brand-600">{example.ja}</p>
@@ -86,7 +87,7 @@ export function RefTable({ table, onPick, active }) {
           {table.rows.map((row, rowIndex) => (
             <tr key={rowIndex} className="border-t border-slate-100 bg-white">
               {row.map((cell, index) => (
-                <td key={index} className={cx('px-2.5 py-2 align-top font-bold text-ink/80', index === 0 && 'min-w-[4.5rem]')}>
+                <td key={index} className={cx('px-2.5 py-2 align-top font-bold text-ink/80', sentenceSize(cell.map((part) => part.text).join('')), index === 0 && 'min-w-[4.5rem]')}>
                   <RefParts parts={cell} onPick={onPick} active={active} />
                 </td>
               ))}
@@ -168,7 +169,7 @@ function TermPeek({ item, onClose }) {
         {term.example && (
           <p className="mt-1 text-xs font-bold leading-relaxed text-ink/55">
             {'例 '}
-            <span lang="en" className="text-ink/75">{term.example}</span>
+            <span lang="en" className="text-english text-ink/75">{term.example}</span>
             {term.note ? `（${term.note}）` : ''}
           </p>
         )}

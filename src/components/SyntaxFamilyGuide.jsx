@@ -1,3 +1,4 @@
+import { sentenceSize } from '../lib/englishText.js'
 import { syntaxFamilyFor } from '../data/syntax-families.js'
 import { Check, Lightbulb } from './Icons.jsx'
 import { cx } from './ui.jsx'
@@ -50,7 +51,7 @@ export function SyntaxFamilyGuide({ item, showExamples = true, className = '' })
               </p>
               {showExamples && pattern.example && (
                 <div className="mt-1.5 border-l-2 border-violet-200 pl-2.5">
-                  <p className="text-xs font-bold leading-relaxed text-ink">{pattern.example}</p>
+                  <p className="text-english font-bold leading-relaxed text-ink">{pattern.example}</p>
                   <p className="text-[11px] font-bold leading-relaxed text-ink/50">{pattern.ja}</p>
                 </div>
               )}
@@ -73,7 +74,7 @@ export function SyntaxFamilyGuide({ item, showExamples = true, className = '' })
           {guide.pitfalls.map((pitfall) => (
             <li key={pitfall} className="flex gap-2 text-xs font-bold leading-relaxed text-rose-800">
               <Check size={14} className="mt-0.5 shrink-0 text-rose-400" />
-              <span>{pitfall}</span>
+              <span className={sentenceSize(pitfall)}>{pitfall}</span>
             </li>
           ))}
         </ul>

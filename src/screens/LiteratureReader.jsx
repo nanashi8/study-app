@@ -503,7 +503,7 @@ export function LiteratureReaderScreen() {
                 const evidence = sentences[item.evidenceSentence]
                 return (
                   <section key={item.id} data-literature-question={item.id}>
-                    <p lang="en" className="text-sm font-extrabold leading-relaxed text-ink">
+                    <p lang="en" className="text-english font-extrabold leading-relaxed text-ink">
                       {questionIndex + 1}. {item.prompt}
                     </p>
                     <p className="mt-1 text-xs font-bold leading-relaxed text-ink/60" data-reading-question-ja>
@@ -517,7 +517,7 @@ export function LiteratureReaderScreen() {
                           disabled={answered}
                           onClick={() => answerQuestion(item.id, choiceIndex)}
                           className={cx(
-                            'flex w-full items-start gap-2 rounded-xl border-2 px-3 py-2.5 text-left text-xs font-bold leading-relaxed transition-colors',
+                            'flex w-full items-start gap-2 rounded-xl border-2 px-3 py-2.5 text-left text-english font-bold leading-relaxed transition-colors',
                             !answered && 'border-slate-200 bg-white text-ink active:border-emerald-300',
                             answered && choiceIndex === item.answer && 'border-emerald-400 bg-emerald-50 text-emerald-900',
                             answered && choiceIndex === selected && !correct && 'border-rose-400 bg-rose-50 text-rose-900',
@@ -554,7 +554,7 @@ export function LiteratureReaderScreen() {
                             data-literature-evidence-sentence={evidence.number}
                           >
                             <span className="mr-1 font-extrabold text-sky-700">根拠（{evidence.number}番目の文）</span>
-                            <span lang="en">{evidence.text}</span>
+                            <span lang="en" className="text-english">{evidence.text}</span>
                           </button>
                         )}
                       </div>
@@ -566,7 +566,7 @@ export function LiteratureReaderScreen() {
                         className="mt-2"
                         rows={shownChoices.map(({ choice, choiceIndex }) => ({
                           id: `${item.id}:${choiceIndex}`,
-                          heading: choice,
+                          heading: <span lang="en" className="text-english">{choice}</span>,
                           body: literatureReadingChoiceNoteFor(item, choiceIndex),
                           correct: choiceIndex === item.answer,
                           chosen: choiceIndex === selected,

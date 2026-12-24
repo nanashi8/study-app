@@ -1,3 +1,4 @@
+import { sentenceSize } from '../lib/englishText.js'
 import { useState } from 'react'
 import { getLevel } from '../data/levels.js'
 import { getWord } from '../data/vocab.js'
@@ -221,7 +222,7 @@ export function CustomPhraseSection({ word }) {
           <li key={phrase.phrase} className="flex items-start gap-2">
             <RowSpeakButton text={phraseSpeechText({ phrase: phrase.phrase })} title="熟語" />
             <div className="min-w-0 flex-1">
-              <p className="font-display text-sm font-extrabold leading-snug text-ink" data-explain-exempt="熟語の見出し">{phrase.phrase}</p>
+              <p className={cx('font-display font-extrabold leading-snug text-ink', sentenceSize(phrase.phrase, 'text-sm'))} data-explain-exempt="熟語の見出し">{phrase.phrase}</p>
               {phrase.meaning && <p className="text-xs font-bold leading-relaxed text-ink/55"><ExplainedText>{phrase.meaning}</ExplainedText></p>}
             </div>
           </li>
@@ -286,7 +287,7 @@ export function PhraseCardList({ phrases, navigateTo = null, returnTo = null, cl
                       {kindLabel}
                     </span>
                   </span>
-                  <span className="mt-1 block font-display text-sm font-extrabold leading-snug text-ink" data-explain-exempt="熟語の見出し">
+                  <span className={cx('mt-1 block font-display font-extrabold leading-snug text-ink', sentenceSize(phrase.phrase, 'text-sm'))} data-explain-exempt="熟語の見出し">
                     {phrase.phrase}
                   </span>
                 </button>

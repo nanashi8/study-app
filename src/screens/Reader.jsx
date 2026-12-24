@@ -110,7 +110,7 @@ export function ReaderScreen({ defaultStep = 'words' }) {
           <Close size={22} />
         </IconButton>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-base font-extrabold text-ink">{passage.title}</h1>
+          <h1 className="truncate font-display text-english font-extrabold text-ink">{passage.title}</h1>
           <p className="truncate text-xs font-bold text-ink/50">{passage.titleJa}</p>
         </div>
         <SpeechSettingsButton compact />

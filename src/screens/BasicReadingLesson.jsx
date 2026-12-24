@@ -144,7 +144,7 @@ function RuleQuestion({ passage, lesson, index, answer, checked, onChoose }) {
             {lesson.sentences.map((sentenceIndex) => (
               <li key={sentenceIndex} className="rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold leading-relaxed text-ink/70">
                 <span className="font-black text-amber-700">第{sentenceIndex + 1}文 </span>
-                <span className="font-display text-sm text-ink">{passage.sentences[sentenceIndex].en}</span>
+                <span className="font-display text-english text-ink">{passage.sentences[sentenceIndex].en}</span>
                 <span className="mt-0.5 block text-ink/55">{passage.sentences[sentenceIndex].ja}</span>
               </li>
             ))}
@@ -269,7 +269,7 @@ function BasicReadingLesson({ passageId, defaultStep }) {
           <Close size={22} />
         </IconButton>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-base font-extrabold text-ink">{passage.title}</h1>
+          <h1 className="truncate font-display text-english font-extrabold text-ink">{passage.title}</h1>
           <p className="truncate text-xs font-bold text-ink/50">{passage.titleJa}</p>
         </div>
         <SpeechSettingsButton compact />

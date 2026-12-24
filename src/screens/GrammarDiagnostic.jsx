@@ -390,7 +390,7 @@ function UnitSheet({ unit, verdict, answers, onRead, onTest }) {
         if (!item) return null
         return (
           <div key={id} className="rounded-xl bg-slate-50 px-3 py-2 text-sm" data-grammar-diagnostic-answer={id}>
-            <p className="font-bold text-ink">{item.q}</p>
+            <p className="text-english font-bold text-ink">{item.q}</p>
             <p className="mt-0.5 text-xs font-extrabold">
               <span className={ok ? 'text-emerald-600' : 'text-rose-500'}>{ok ? '○ 正解' : '× まちがい'}</span>
               <span className="ml-2 text-ink/60">{`答え ${item.answer}`}</span>

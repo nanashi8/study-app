@@ -1,3 +1,4 @@
+import { sentenceSize } from '../lib/englishText.js'
 import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import {
@@ -131,9 +132,9 @@ export function SpeechConsole({ state, onRateChange, onRangeChange = null, range
               {state.title}
             </span>
           )}
-          {state.itemLabel || 'フレーズを選択'}
+          <span className={sentenceSize(state.itemLabel)}>{state.itemLabel || 'フレーズを選択'}</span>
           {state.segmentLabel && (
-            <span className="ml-1 font-bold text-ink/45">· {state.segmentLabel}</span>
+            <span className={cx('ml-1 font-bold text-ink/45', sentenceSize(state.segmentLabel))}>· {state.segmentLabel}</span>
           )}
         </p>
         <span className="shrink-0 text-[10px] font-extrabold tabular-nums text-ink/40">

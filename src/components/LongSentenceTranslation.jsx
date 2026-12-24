@@ -103,7 +103,7 @@ export function LongSentenceTranslation({ guide, className = '' }) {
                     {item.roleQuestion}
                   </span>
                 </div>
-                <p className="break-words text-sm font-extrabold leading-relaxed text-ink">
+                <p className="break-words text-english font-extrabold leading-relaxed text-ink">
                   {item.displayEn}
                 </p>
                 {item.structureEn && (

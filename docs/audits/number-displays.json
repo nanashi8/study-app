@@ -46,14 +46,14 @@
   }
  ],
  "counts": {
-  "record": 137,
-  "data-count": 389,
-  "session-position": 206,
+  "record": 136,
+  "data-count": 388,
+  "session-position": 208,
   "result": 155,
   "selection": 44,
   "list-count": 52,
   "figure": 167,
-  "not-shown": 58
+  "not-shown": 59
  },
  "sites": [
   {
@@ -291,7 +291,7 @@
   {
    "id": "e7ddae4d80ba",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 208,
+   "line": 209,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"text-xs font-extrabold tabular-nums text-ink/45\">{`${count}${unit}`}</span>"
@@ -299,7 +299,7 @@
   {
    "id": "4ee4b145a788",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 256,
+   "line": 257,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"shrink-0 text-xs font-extrabold tabular-nums text-ink/45\">{`${total}枚`}</span>"
@@ -307,7 +307,7 @@
   {
    "id": "f007677b759f",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 269,
+   "line": 270,
    "kind": "list-count",
    "verdict": "ok",
    "text": "count={words.length}"
@@ -315,7 +315,7 @@
   {
    "id": "cc84e6e3bbf6",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 282,
+   "line": 283,
    "kind": "list-count",
    "verdict": "ok",
    "text": "count={cards.length}"
@@ -323,7 +323,7 @@
   {
    "id": "299e000fcc7e",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 303,
+   "line": 304,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{total === 0 ? 'カードを作る・設定を開く' : 'カードを見る・作る・編集'}"
@@ -331,7 +331,7 @@
   {
    "id": "4bb89a03a2ef",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 441,
+   "line": 442,
    "kind": "selection",
    "verdict": "ok",
    "text": "{`中のカード${cardCount}枚を「${mergeTargetTitle}」へ移して、このカテゴリーを消します。`}"
@@ -339,7 +339,7 @@
   {
    "id": "1ee30ffef963",
    "file": "src/components/CustomCardItems.jsx",
-   "line": 470,
+   "line": 471,
    "kind": "selection",
    "verdict": "ok",
    "text": "? cardCount ? `中のカード${cardCount}枚も消えます。本当に消す` : '本当に消す'"
@@ -1069,7 +1069,7 @@
   {
    "id": "d785149dda72",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 483,
+   "line": 484,
    "kind": "record",
    "verdict": "ok",
    "text": "if (answered.length) setSwipeMessage(`暗記で答えた${answered.length.toLocaleString('ja-JP')}${content.unit}を学習の一覧から隠しました。`)"
@@ -1077,7 +1077,7 @@
   {
    "id": "ea8a6d16111a",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 544,
+   "line": 545,
    "kind": "data-count",
    "verdict": "ok",
    "text": "const countLabel = `${content.items.length.toLocaleString('ja-JP')}${content.unit}`"
@@ -1085,7 +1085,7 @@
   {
    "id": "1f0d22855d2d",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 556,
+   "line": 557,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={`${content.label}・全${countLabel}`}"
@@ -1093,7 +1093,7 @@
   {
    "id": "d9f962bca886",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 617,
+   "line": 618,
    "kind": "list-count",
    "verdict": "ok",
    "text": "aria-label={`${option.label}。済み${count.toLocaleString('ja-JP')}${content.unit}、全${filteredRows.length.toLocaleString('ja-JP')}${content.unit}`}"
@@ -1101,7 +1101,7 @@
   {
    "id": "15de48db4542",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 642,
+   "line": 643,
    "kind": "record",
    "verdict": "ok",
    "text": "{viewMeta.label}<span className=\"ml-0.5 tabular-nums\">{viewCounts[viewId].toLocaleString('ja-JP')}</span>"
@@ -1109,7 +1109,7 @@
   {
    "id": "f1165ff8430b",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 650,
+   "line": 651,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`教材を選ぶ（${LEARNING_CONTENTS.length}教材・全${total.toLocaleString('ja-JP')}項目）`}"
@@ -1117,7 +1117,7 @@
   {
    "id": "a1b728c24ff2",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 661,
+   "line": 662,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{item.label}（{item.items.length.toLocaleString('ja-JP')}{item.unit}）"
@@ -1125,7 +1125,7 @@
   {
    "id": "5a0e8557f475",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 714,
+   "line": 715,
    "kind": "data-count",
    "verdict": "ok",
    "note": "隠した行を戻すボタン（再表示とは別。2026-12-17 依頼 catalog-refresh-latest）。隠した数＝dismissed の数",
@@ -1134,7 +1134,7 @@
   {
    "id": "c6810324abf6",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 735,
+   "line": 736,
    "kind": "data-count",
    "verdict": "ok",
    "text": "復習どき {dueRows.length.toLocaleString('ja-JP')}{content.unit}を選ぶ"
@@ -1142,7 +1142,7 @@
   {
    "id": "e887cc42cce6",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 743,
+   "line": 744,
    "kind": "list-count",
    "verdict": "ok",
    "text": "表示中の{visibleRows.length.toLocaleString('ja-JP')}{content.unit}を選ぶ"
@@ -1150,7 +1150,7 @@
   {
    "id": "e7672b6741b9",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 766,
+   "line": 767,
    "kind": "list-count",
    "verdict": "ok",
    "text": "? `${swipeMeta.label}${viewRows.length.toLocaleString('ja-JP')}${content.unit}から${filteredRows.length.toLocaleString('ja-JP')}${content.unit}が一致・${visibleRows.length.toLocaleString('ja-JP')}${content.unit}を表示`"
@@ -1158,7 +1158,7 @@
   {
    "id": "23fa5cd53145",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 767,
+   "line": 768,
    "kind": "list-count",
    "verdict": "ok",
    "text": ": `全${countLabel}・${swipeMeta.label}${viewRows.length.toLocaleString('ja-JP')}${content.unit}のうち${visibleRows.length.toLocaleString('ja-JP')}${content.unit}を表示`}"
@@ -1166,7 +1166,7 @@
   {
    "id": "8eb0247955fe",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 851,
+   "line": 852,
    "kind": "list-count",
    "verdict": "ok",
    "text": "さらに{Math.min(CATALOG_PAGE_SIZE, remainingRows.length - visible).toLocaleString('ja-JP')}{content.unit}を表示"
@@ -1174,7 +1174,7 @@
   {
    "id": "6c1ff26463df",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 860,
+   "line": 861,
    "kind": "selection",
    "verdict": "ok",
    "text": "選択中 {selectedRows.length.toLocaleString('ja-JP')}{content.unit}"
@@ -1182,7 +1182,7 @@
   {
    "id": "0bc7539e6f44",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 871,
+   "line": 872,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `選んだ${selectedRows.length.toLocaleString('ja-JP')}${content.unit}を${action.verb}`"
@@ -1190,7 +1190,7 @@
   {
    "id": "6b7b729723a5",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 879,
+   "line": 880,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `選択中の${selectedRows.length.toLocaleString('ja-JP')}${content.unit}をすべて解除`"
@@ -1198,7 +1198,7 @@
   {
    "id": "376def446f03",
    "file": "src/components/LearningContentCatalog.jsx",
-   "line": 884,
+   "line": 885,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `${selectedRows.length.toLocaleString('ja-JP')}${content.unit} 解除`"
@@ -1670,17 +1670,17 @@
    "text": "line.style.width = `${Math.max(0, row.right - row.left)}px`"
   },
   {
-   "id": "bbc1e0804da0",
+   "id": "80eaef14cbfd",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 144,
+   "line": 146,
    "kind": "not-shown",
    "verdict": "ok",
-   "text": "band.style.width = `${Math.max(0, row.right - row.left + 6)}px`"
+   "text": "band.style.width = `${Math.max(0, Math.min(row.right - row.left + 6, origin.width - left))}px`"
   },
   {
    "id": "9e86651c0c42",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 146,
+   "line": 148,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "band.style.height = `${Math.max(0, row.bottom - row.top + 2)}px`"
@@ -1688,7 +1688,7 @@
   {
    "id": "fe9abbb1690f",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 185,
+   "line": 187,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "top: `${row.middle - origin.top - row.size * 0.75}px`,"
@@ -1696,7 +1696,7 @@
   {
    "id": "0cf012c1c114",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 187,
+   "line": 189,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "height: `${row.size * 1.5}px`,"
@@ -1704,7 +1704,7 @@
   {
    "id": "9203c787fc54",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 339,
+   "line": 341,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "if (over > 0) label.style.transform = `translateX(-${Math.ceil(over)}px)`"
@@ -1712,7 +1712,7 @@
   {
    "id": "b3dcc727ccc7",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 500,
+   "line": 502,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{mark?.parenClose ? column.post.slice(closingBrackets(column.post).length) : null}"
@@ -1720,7 +1720,7 @@
   {
    "id": "0581caab46a4",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 590,
+   "line": 592,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "for (const cell of phraseCells(run)) children.push(renderCell(cell, `${path}.${children.length}`))"
@@ -1728,7 +1728,7 @@
   {
    "id": "89e09ca56413",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 596,
+   "line": 598,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "const key = `${path}.${children.length}`"
@@ -1736,7 +1736,7 @@
   {
    "id": "89e09ca56413-1",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 606,
+   "line": 608,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "const key = `${path}.${children.length}`"
@@ -1744,7 +1744,7 @@
   {
    "id": "baa5417f7539",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 624,
+   "line": 626,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "children.push(<span key={`${path}.${children.length}`} className=\"basis-full\" aria-hidden=\"true\" />)"
@@ -1752,7 +1752,7 @@
   {
    "id": "62c92bf183c6",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 652,
+   "line": 654,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{renderRow(row, 'n')}"
@@ -1897,7 +1897,7 @@
   {
    "id": "5c383ce9dbc4",
    "file": "src/components/ReadingRuleCard.jsx",
-   "line": 169,
+   "line": 172,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"font-black text-brand-500\">{index + 1}</span>"
@@ -1905,7 +1905,7 @@
   {
    "id": "c75ed625428c",
    "file": "src/components/ReadingRuleCard.jsx",
-   "line": 207,
+   "line": 210,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -1937,7 +1937,7 @@
   {
    "id": "72dddfd84b97",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 140,
+   "line": 141,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{state.count ? `${state.index + 1}/${state.count}` : '—'}"
@@ -1945,7 +1945,7 @@
   {
    "id": "f5b406439162",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 148,
+   "line": 149,
    "kind": "result",
    "verdict": "ok",
    "text": "value={state.rate}"
@@ -1953,7 +1953,7 @@
   {
    "id": "52603b874d8c",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 154,
+   "line": 155,
    "kind": "result",
    "verdict": "ok",
    "text": "<option key={rate} value={rate}>{rate.toFixed(1)}倍</option>"
@@ -3297,7 +3297,7 @@
   {
    "id": "c97c84368564",
    "file": "src/components/WordRelations.jsx",
-   "line": 218,
+   "line": 219,
    "kind": "list-count",
    "verdict": "ok",
    "text": "<PhraseListHeading label=\"カードに書いた熟語・構文\" count={phrases.length} />"
@@ -3305,7 +3305,7 @@
   {
    "id": "d87d2a1d8bab",
    "file": "src/components/WordRelations.jsx",
-   "line": 316,
+   "line": 317,
    "kind": "data-count",
    "verdict": "ok",
    "text": "全{count}項目"
@@ -3313,7 +3313,7 @@
   {
    "id": "e42f671aba36",
    "file": "src/components/WordRelations.jsx",
-   "line": 340,
+   "line": 341,
    "kind": "data-count",
    "verdict": "ok",
    "text": "全{phrases.length}項目"
@@ -3321,7 +3321,7 @@
   {
    "id": "e4344109462f",
    "file": "src/components/WordRelations.jsx",
-   "line": 344,
+   "line": 345,
    "kind": "list-count",
    "verdict": "ok",
    "text": "<PhraseListHeading label={label} count={phrases.length} />"
@@ -3329,7 +3329,7 @@
   {
    "id": "635269a26142",
    "file": "src/components/WordRelations.jsx",
-   "line": 361,
+   "line": 362,
    "kind": "list-count",
    "verdict": "ok",
    "text": "<PhraseListHeading label={`${word.word} を含む熟語・構文`} count={groups.all.length} />"
@@ -4141,15 +4141,15 @@
    "file": "src/screens/Conversation.jsx",
    "line": 366,
    "kind": "record",
-   "verdict": "ok",
-   "text": "{`${stay.order.length + view.sidesDone.length}場面`}",
    "kindOverride": "record",
-   "note": "その滞在で終えた場面と、仲が深まって開いた場面のうち終えたものの数。開いた記録の行の数と同じ（tests/conversation-story-screen.test.mjs）"
+   "verdict": "ok",
+   "note": "その滞在で終えた場面と、仲が深まって開いた場面のうち終えたものの数。開いた記録の行の数と同じ（tests/conversation-story-screen.test.mjs）",
+   "text": "{`${stay.order.length + view.sidesDone.length}場面`}"
   },
   {
    "id": "049a880796e1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 190,
+   "line": 169,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4159,7 +4159,7 @@
   {
    "id": "8e9b5baae400",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 244,
+   "line": 223,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4169,7 +4169,7 @@
   {
    "id": "1b010d113a63",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 334,
+   "line": 313,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4179,37 +4179,37 @@
   {
    "id": "88c63b92c9a5",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 360,
+   "line": 339,
    "kind": "not-shown",
-   "verdict": "ok",
-   "text": "const position = session ? `${session.cursor}:${session.answers.length}:${session.picks.length}` : ''",
    "kindOverride": "not-shown",
-   "note": "送る位置と、気持ちの選択を出した所を決める鍵"
+   "verdict": "ok",
+   "note": "送る位置と、気持ちの選択を出した所を決める鍵",
+   "text": "const position = session ? `${session.cursor}:${session.answers.length}:${session.picks.length}` : ''"
   },
   {
    "id": "92944e9da31c",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 417,
+   "line": 396,
    "kind": "session-position",
-   "verdict": "ok",
-   "text": "const counter = picking < 0 ? `${session.cursor + 1}/${session.items.length}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session)}` : '最後のひとこと'",
    "kindOverride": "session-position",
-   "note": "会話の中の問題の位置と問題の数。仲で開く場面は、気持ちの選択の位置と数"
+   "verdict": "ok",
+   "note": "会話の中の問題の位置と問題の数。仲で開く場面は、気持ちの選択の位置と数",
+   "text": "const counter = picking < 0 ? `${session.cursor + 1}/${session.items.length}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session)}` : '最後のひとこと'"
   },
   {
    "id": "2e968749e269",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 479,
+   "line": 457,
    "kind": "session-position",
-   "verdict": "ok",
-   "text": "<ProgressBar value={(session.answers.length + session.picks.length) / sessionLength(session)} className=\"mt-1.5\" />",
    "kindOverride": "session-position",
-   "note": "答えた問題と選んだ気持ちの割合"
+   "verdict": "ok",
+   "note": "答えた問題と選んだ気持ちの割合",
+   "text": "<ProgressBar value={(session.answers.length + session.picks.length) / sessionLength(session)} className=\"mt-1.5\" />"
   },
   {
    "id": "dee177717559",
    "file": "src/screens/CustomCardQuiz.jsx",
-   "line": 163,
+   "line": 164,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"text-6xl\">{percentage >= 80 ? '🏆' : percentage >= 50 ? '✨' : '📚'}</div>"
@@ -4217,7 +4217,7 @@
   {
    "id": "3f8861af693a",
    "file": "src/screens/CustomCardQuiz.jsx",
-   "line": 166,
+   "line": 167,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"mt-1 font-display text-2xl font-extrabold text-ink\">{`${correctCount} / ${total} 正解`}</p>"
@@ -4225,7 +4225,7 @@
   {
    "id": "5f1b26746589",
    "file": "src/screens/CustomCardQuiz.jsx",
-   "line": 168,
+   "line": 169,
    "kind": "result",
    "verdict": "ok",
    "text": "正答率 {percentage}%{unknownCount > 0 && `・わからない ${unknownCount}問`}"
@@ -4233,7 +4233,7 @@
   {
    "id": "9000ac8747dc",
    "file": "src/screens/CustomCardQuiz.jsx",
-   "line": 189,
+   "line": 190,
    "kind": "result",
    "verdict": "ok",
    "text": "<span className=\"block text-[11px] font-bold text-rose-700/65\">{`${weakIds.length}枚`}</span>"
@@ -4241,7 +4241,7 @@
   {
    "id": "9093b02d4ae7",
    "file": "src/screens/CustomCardQuiz.jsx",
-   "line": 217,
+   "line": 218,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -4249,7 +4249,7 @@
   {
    "id": "9093b02d4ae7-1",
    "file": "src/screens/CustomCardQuiz.jsx",
-   "line": 227,
+   "line": 228,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -4257,7 +4257,7 @@
   {
    "id": "cd985a091601",
    "file": "src/screens/CustomCardQuiz.jsx",
-   "line": 327,
+   "line": 328,
    "kind": "data-count",
    "verdict": "ok",
    "text": "title={`選択肢解説（${choices.length}択すべて）`}"
@@ -4265,7 +4265,7 @@
   {
    "id": "9dc08f47d8a5",
    "file": "src/screens/CustomCardQuiz.jsx",
-   "line": 350,
+   "line": 351,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />"
@@ -4273,7 +4273,7 @@
   {
    "id": "3c8eedefd0f1",
    "file": "src/screens/CustomCardStudy.jsx",
-   "line": 216,
+   "line": 217,
    "kind": "session-position",
    "verdict": "ok",
    "text": "continueLabel={studyContinueLabel(Math.min(deck.length, remainingForNext().length), '枚')}"
@@ -4281,7 +4281,7 @@
   {
    "id": "a0050fc0e821",
    "file": "src/screens/CustomCardStudy.jsx",
-   "line": 235,
+   "line": 236,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -4289,7 +4289,7 @@
   {
    "id": "742384a6c328",
    "file": "src/screens/CustomCardStudy.jsx",
-   "line": 240,
+   "line": 241,
    "kind": "session-position",
    "verdict": "ok",
    "text": "progress={ringProgress(deck.length, recordedAnswers)}"
@@ -4297,7 +4297,7 @@
   {
    "id": "48c239d0535e",
    "file": "src/screens/CustomCardStudy.jsx",
-   "line": 241,
+   "line": 242,
    "kind": "session-position",
    "verdict": "ok",
    "text": "statusLabel={`残り${ringRemaining(deck.length, recordedAnswers)}枚の${ringPosition(index, deck.length, recordedAnswers)}枚目`}"
@@ -4305,7 +4305,7 @@
   {
    "id": "a0050fc0e821-1",
    "file": "src/screens/CustomCardStudy.jsx",
-   "line": 247,
+   "line": 248,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -4313,7 +4313,7 @@
   {
    "id": "625fcf0ffdc4",
    "file": "src/screens/CustomCardStudy.jsx",
-   "line": 249,
+   "line": 250,
    "kind": "session-position",
    "verdict": "ok",
    "text": "position={ringPosition(index, deck.length, recordedAnswers)}"
@@ -4321,7 +4321,7 @@
   {
    "id": "a0050fc0e821-2",
    "file": "src/screens/CustomCardStudy.jsx",
-   "line": 278,
+   "line": 279,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -4513,7 +4513,7 @@
   {
    "id": "65fa68eb28cb",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 121,
+   "line": 122,
    "kind": "result",
    "verdict": "ok",
    "text": "? `${strength.correct}/${strength.total}問`"
@@ -4521,7 +4521,7 @@
   {
    "id": "09de2f5c7cb8",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 140,
+   "line": 141,
    "kind": "result",
    "verdict": "ok",
    "text": "{strengthScore}"
@@ -4529,7 +4529,7 @@
   {
    "id": "88e931018d67",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 154,
+   "line": 155,
    "kind": "result",
    "verdict": "ok",
    "text": "? `${weakest.correct}/${weakest.total}問`"
@@ -4537,7 +4537,7 @@
   {
    "id": "699a4479acba",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 170,
+   "line": 171,
    "kind": "result",
    "verdict": "ok",
    "text": "全{result.total}問"
@@ -4545,7 +4545,7 @@
   {
    "id": "1a9ad5984625",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 201,
+   "line": 202,
    "kind": "result",
    "verdict": "ok",
    "text": "<span className=\"text-[9px] font-bold text-ink/40\">{row.correct}/{row.total}問</span>"
@@ -4553,7 +4553,7 @@
   {
    "id": "9085a38491d8",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 252,
+   "line": 253,
    "kind": "result",
    "verdict": "ok",
    "text": "{skill.correct}/{skill.total}問"
@@ -4561,7 +4561,7 @@
   {
    "id": "e12c83f41a8f",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 267,
+   "line": 268,
    "kind": "data-count",
    "verdict": "ok",
    "text": "不正解のうち「わからない」{skill.unknown}問"
@@ -4569,7 +4569,7 @@
   {
    "id": "05b5322d8029",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 396,
+   "line": 397,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -4577,7 +4577,7 @@
   {
    "id": "0095a45d0851",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 463,
+   "line": 464,
    "kind": "result",
    "verdict": "ok",
    "text": "{formatCompletedAt(result.completedAt)}・{result.score}/{result.total}問正解"
@@ -4585,7 +4585,7 @@
   {
    "id": "4d3011e37d30",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 473,
+   "line": 474,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"font-display text-sm font-extrabold text-ink\">{Math.round(skill.accuracy * 100)}%</div>"
@@ -4593,7 +4593,7 @@
   {
    "id": "4f8c6fbdb48c",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 578,
+   "line": 579,
    "kind": "session-position",
    "verdict": "ok",
    "text": "value={(index + 1) / questions.length}"
@@ -4601,7 +4601,7 @@
   {
    "id": "7518a7551ed9",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 583,
+   "line": 584,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}/{questions.length}"
@@ -4609,7 +4609,7 @@
   {
    "id": "f6391db8a1ae",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 674,
+   "line": 675,
    "kind": "result",
    "verdict": "ok",
    "text": "? `全${reviewItems.length}問を表示しています。正解${correctCount}問、要確認${needsReview.length}問です。`"
@@ -4617,7 +4617,7 @@
   {
    "id": "55e8d23e75a4",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 842,
+   "line": 843,
    "kind": "result",
    "verdict": "ok",
    "text": "{result.score}/{result.total}問正解"
@@ -4625,7 +4625,7 @@
   {
    "id": "a295cb466570",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 845,
+   "line": 846,
    "kind": "result",
    "verdict": "ok",
    "text": "正答率 {Math.round(result.accuracy * 100)}%"
@@ -6946,7 +6946,7 @@
   {
    "id": "3d6e8a52d4b5",
    "file": "src/screens/LiteratureLibrary.jsx",
-   "line": 78,
+   "line": 79,
    "kind": "record",
    "verdict": "ok",
    "text": "<span>{literatureCompletionCount(readingsDone)}/{PUBLIC_DOMAIN_LITERATURE.length}作品</span>"
@@ -6954,7 +6954,7 @@
   {
    "id": "86b4ae1b6854",
    "file": "src/screens/LiteratureLibrary.jsx",
-   "line": 116,
+   "line": 117,
    "kind": "record",
    "verdict": "ok",
    "text": "{total}作品・読了 {done}"
@@ -6962,7 +6962,7 @@
   {
    "id": "527b5784adc8",
    "file": "src/screens/LiteratureLibrary.jsx",
-   "line": 152,
+   "line": 153,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{work.kind === 'english' && <ReadingGenreWords genre={readingGenreFor(work.id)} words={literatureWordCount(work)} />}"
@@ -6970,7 +6970,7 @@
   {
    "id": "2d029dc6d2fd",
    "file": "src/screens/LiteratureLibrary.jsx",
-   "line": 162,
+   "line": 163,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span>{literatureParagraphs(work).length}段落・{literatureSentences(work).length}文</span>"
@@ -7770,15 +7770,24 @@
   {
    "id": "7e04df51c460",
    "file": "src/screens/MyList.jsx",
-   "line": 116,
+   "line": 117,
    "kind": "record",
    "verdict": "ok",
    "text": "学習 {progress.attempts}回"
   },
   {
+   "id": "01f986de444b",
+   "file": "src/screens/MyList.jsx",
+   "line": 173,
+   "kind": "data-count",
+   "verdict": "ok",
+   "note": "項目の説明の文と、英文のときの文字の大きさ。数は出さない",
+   "text": "{item.detail && <p className={cx('mt-1 line-clamp-2 font-bold leading-relaxed text-slate-500', sentenceSize(item.detail, 'text-[10px]'))}><SubjectSourceText source={item.domain}>{item.detail}</SubjectSourceText></p>}"
+  },
+  {
    "id": "31fdbf52c55a",
    "file": "src/screens/MyList.jsx",
-   "line": 189,
+   "line": 190,
    "kind": "result",
    "verdict": "ok",
    "text": "正答 {Math.round(progress.accuracy * 100)}%"
@@ -7786,7 +7795,7 @@
   {
    "id": "68ca7a5089ab",
    "file": "src/screens/MyList.jsx",
-   "line": 237,
+   "line": 238,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"text-[10px] font-extrabold text-slate-600\">自分のメモ（最大{NOTEBOOK_LIMITS.noteLength.toLocaleString()}字）</span>"
@@ -7794,7 +7803,7 @@
   {
    "id": "1bd0fa0cc81a",
    "file": "src/screens/MyList.jsx",
-   "line": 312,
+   "line": 313,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{set.description || '説明なし'}・{set.refs.length}項目"
@@ -7802,7 +7811,7 @@
   {
    "id": "23b495dbba17",
    "file": "src/screens/MyList.jsx",
-   "line": 338,
+   "line": 339,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{domain.label} {items.length}{domain.unit}"
@@ -7810,7 +7819,7 @@
   {
    "id": "bd0f3a1c4e16",
    "file": "src/screens/MyList.jsx",
-   "line": 434,
+   "line": 435,
    "kind": "session-position",
    "verdict": "ok",
    "text": "並び順（{count}冊中{position + 1}番目）"
@@ -7818,7 +7827,7 @@
   {
    "id": "725d1d7d335f",
    "file": "src/screens/MyList.jsx",
-   "line": 459,
+   "line": 460,
    "kind": "data-count",
    "verdict": "ok",
    "text": "項目の順番・削除を編集（{set.refs.length}項目）"
@@ -7826,7 +7835,7 @@
   {
    "id": "f4efee9e4f2c",
    "file": "src/screens/MyList.jsx",
-   "line": 467,
+   "line": 468,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"w-6 shrink-0 text-center text-[9px] font-extrabold text-slate-400\">{index + 1}</span>"
@@ -7834,7 +7843,7 @@
   {
    "id": "389d636dbf5a",
    "file": "src/screens/MyList.jsx",
-   "line": 549,
+   "line": 550,
    "kind": "record",
    "verdict": "fixed",
    "note": "単語帳の画面の英単語の「今日の復習」が単語画面と違った（例 596 と 1,721）。項目数も痕跡のない入れ物を数えていた。単語画面と同じ判定に",
@@ -7843,7 +7852,7 @@
   {
    "id": "8d786495c3aa",
    "file": "src/screens/MyList.jsx",
-   "line": 550,
+   "line": 551,
    "kind": "record",
    "verdict": "fixed",
    "note": "単語帳の画面の英単語の「今日の復習」が単語画面と違った（例 596 と 1,721）。項目数も痕跡のない入れ物を数えていた。単語画面と同じ判定に",
@@ -7852,7 +7861,7 @@
   {
    "id": "a5a9a40233b3",
    "file": "src/screens/MyList.jsx",
-   "line": 571,
+   "line": 572,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"text-[9px] font-bold text-slate-500\">{domain.label}・{session.mode === 'study' ? '暗記' : 'テスト'}・{session.count}項目</p>"
@@ -7860,7 +7869,7 @@
   {
    "id": "c39123abf3e4",
    "file": "src/screens/MyList.jsx",
-   "line": 597,
+   "line": 598,
    "kind": "result",
    "verdict": "ok",
    "text": "{progress.correct}/{progress.attempts}"
@@ -7868,7 +7877,7 @@
   {
    "id": "6eec7003ec9e",
    "file": "src/screens/MyList.jsx",
-   "line": 599,
+   "line": 600,
    "kind": "record",
    "verdict": "ok",
    "text": "<p className={`text-[9px] font-extrabold ${progress.due ? 'text-rose-700' : 'text-slate-400'}`}>"
@@ -7876,7 +7885,7 @@
   {
    "id": "2d7c7330f35f",
    "file": "src/screens/MyList.jsx",
-   "line": 600,
+   "line": 601,
    "kind": "record",
    "verdict": "ok",
    "text": "{progress.due ? '復習どき' : dateText(progress.lastAt)}"
@@ -7884,7 +7893,7 @@
   {
    "id": "ea849e577f80",
    "file": "src/screens/MyList.jsx",
-   "line": 748,
+   "line": 749,
    "kind": "data-count",
    "verdict": "ok",
    "text": "if (target) navigate(target.screen, { ...target.params, size: ids.length })"
@@ -7892,7 +7901,7 @@
   {
    "id": "d4dc94839480",
    "file": "src/screens/MyList.jsx",
-   "line": 764,
+   "line": 765,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={`全${NOTEBOOK_TOTAL_ITEMS.toLocaleString()}項目のコンテンツを自分用に整理`}"
@@ -7900,7 +7909,7 @@
   {
    "id": "cee479765281",
    "file": "src/screens/MyList.jsx",
-   "line": 783,
+   "line": 784,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{value.toLocaleString()}<span className=\"ml-0.5 text-[10px] text-slate-500\">{unit}</span>"
@@ -7908,7 +7917,7 @@
   {
    "id": "5154c042bab3",
    "file": "src/screens/MyList.jsx",
-   "line": 820,
+   "line": 821,
    "kind": "record",
    "verdict": "ok",
    "text": "<span className=\"block text-[9px] font-bold opacity-70\">保存 {savedRefs.length} / 全 {NOTEBOOK_TOTAL_ITEMS.toLocaleString()}</span>"
@@ -7916,7 +7925,7 @@
   {
    "id": "479cc7cda43f",
    "file": "src/screens/MyList.jsx",
-   "line": 830,
+   "line": 831,
    "kind": "record",
    "verdict": "ok",
    "text": "<span className=\"block text-[9px] font-bold opacity-70\">保存 {savedCounts[item.id]} / 全 {NOTEBOOK_CATALOG_COUNTS[item.id].toLocaleString()}</span>"
@@ -7924,7 +7933,7 @@
   {
    "id": "63a61cdbc9d2",
    "file": "src/screens/MyList.jsx",
-   "line": 886,
+   "line": 887,
    "kind": "list-count",
    "verdict": "ok",
    "text": "<p className=\"text-xs font-extrabold text-slate-700\">該当 {filteredItems.length.toLocaleString()}項目</p>"
@@ -7932,7 +7941,7 @@
   {
    "id": "aa3e163725ac",
    "file": "src/screens/MyList.jsx",
-   "line": 907,
+   "line": 908,
    "kind": "list-count",
    "verdict": "ok",
    "text": "さらに {Math.min(PAGE_SIZE, filteredItems.length - visible)}項目を表示"
@@ -7940,7 +7949,7 @@
   {
    "id": "2486b80ee8f7",
    "file": "src/screens/MyList.jsx",
-   "line": 972,
+   "line": 973,
    "kind": "data-count",
    "verdict": "ok",
    "text": "position={position}"
@@ -7948,7 +7957,7 @@
   {
    "id": "74bacea3e4b7",
    "file": "src/screens/MyList.jsx",
-   "line": 973,
+   "line": 974,
    "kind": "list-count",
    "verdict": "ok",
    "text": "count={sets.length}"
@@ -9455,7 +9464,7 @@
   {
    "id": "ae1f4278b6e5",
    "file": "src/screens/VocabSearch.jsx",
-   "line": 427,
+   "line": 428,
    "kind": "list-count",
    "verdict": "ok",
    "text": "? `「${q.trim()}」に一致する${listed.length + shownCustom.length}件を、単語・熟語・構文まとめて表示`"
@@ -9463,7 +9472,7 @@
   {
    "id": "b9d774f75b30",
    "file": "src/screens/VocabSearch.jsx",
-   "line": 515,
+   "line": 516,
    "kind": "list-count",
    "verdict": "ok",
    "text": "続きを表示（残り{listed.length - shown}件）"

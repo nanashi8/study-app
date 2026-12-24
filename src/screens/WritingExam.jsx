@@ -117,7 +117,7 @@ function ExplanationCard({ question, correct, fixed = false, extra = null, rules
               <p
                 key={item}
                 lang="en"
-                className="mt-0.5 text-[11px] font-extrabold leading-relaxed text-ink/70"
+                className="mt-0.5 text-english font-extrabold leading-relaxed text-ink/70"
               >
                 {item}
               </p>
@@ -300,7 +300,7 @@ export function WritingExamScreen() {
                     </p>
                     <SpeakButton text={item.answer} size="sm" />
                   </div>
-                  <p lang="en" className="mt-2 rounded-xl bg-paper px-3 py-2 font-display text-sm font-extrabold leading-relaxed text-ink">
+                  <p lang="en" className="mt-2 rounded-xl bg-paper px-3 py-2 font-display text-english font-extrabold leading-relaxed text-ink">
                     {item.answer}
                   </p>
                   <p className="mt-1.5 text-[11px] font-bold leading-relaxed text-ink/55">
@@ -387,7 +387,7 @@ export function WritingExamScreen() {
             <p className="text-[10px] font-extrabold tracking-wide text-cyan-700">
               語数と頭文字だけのヒント
             </p>
-            <p lang="en" className="mt-1 break-words font-mono text-sm font-extrabold text-indigo-900">
+            <p lang="en" className="mt-1 break-words font-mono text-english font-extrabold text-indigo-900">
               {maskWritingSentence(question.answer)}
             </p>
             <p className="mt-1 text-[10px] font-bold leading-relaxed text-cyan-900/70">

@@ -140,8 +140,10 @@ function drawKeyBands(box) {
     const band = document.createElement('span')
     band.className = 'dm-key-band'
     band.setAttribute('data-dm-key-band', '')
-    band.style.left = `${row.left - origin.left - 3}px`
-    band.style.width = `${Math.max(0, row.right - row.left + 6)}px`
+    // 行の右の端まで語があるときも、帯は文の箱から出さない。
+    const left = row.left - origin.left - 3
+    band.style.left = `${left}px`
+    band.style.width = `${Math.max(0, Math.min(row.right - row.left + 6, origin.width - left))}px`
     band.style.top = `${row.top - origin.top - 1}px`
     band.style.height = `${Math.max(0, row.bottom - row.top + 2)}px`
     overlay.append(band)
@@ -467,7 +469,7 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
         )}
         <span
           lang="en"
-          className={cx('dm-text whitespace-nowrap text-[15px] leading-snug text-ink', gap && WORD_GAP)}
+          className={cx('dm-text whitespace-nowrap text-english leading-tight text-ink', gap && WORD_GAP)}
           data-dm-wavy={mark?.wavy ? (mark.wavyFirst ? 'first' : mark.wavyLast ? 'last' : '') : undefined}
         >
           {mark?.sentenceOpen && <BigParen side="open" />}

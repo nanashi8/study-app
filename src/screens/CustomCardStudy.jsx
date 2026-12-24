@@ -1,7 +1,8 @@
+import { sentenceSize } from '../lib/englishText.js'
 import { useRef, useState } from 'react'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
-import { Button } from '../components/ui.jsx'
+import { Button, cx } from '../components/ui.jsx'
 import { RevealAnswersToggle } from '../components/RevealAnswers.jsx'
 import { ArrowRight } from '../components/Icons.jsx'
 import { SessionCounter, useSessionSize } from '../components/SessionSize.jsx'
@@ -311,12 +312,12 @@ export function CustomCardStudyScreen() {
             <div className="mt-6 space-y-3 animate-slide-up" data-custom-card-answer>
               <div className="rounded-2xl bg-cyan-50 p-4">
                 <p className="text-[10px] font-extrabold tracking-wide text-cyan-700">{fieldLabel(card, 'back')}</p>
-                <p className="mt-1 whitespace-pre-line break-words text-base font-extrabold leading-relaxed text-ink">{card.back}</p>
+                <p className={cx('mt-1 whitespace-pre-line break-words font-extrabold leading-relaxed text-ink', sentenceSize(card.back, 'text-base'))}>{card.back}</p>
               </div>
               {backExtras.map((key) => (
                 <div key={key} className="rounded-2xl bg-slate-50 p-4" data-custom-card-field={key}>
                   <p className="text-[10px] font-extrabold tracking-wide text-slate-500">{fieldLabel(card, key)}</p>
-                  <p className="mt-1 whitespace-pre-line break-words text-sm font-bold leading-relaxed text-ink/70">{card[key]}</p>
+                  <p className={cx('mt-1 whitespace-pre-line break-words font-bold leading-relaxed text-ink/70', sentenceSize(card[key], 'text-sm'))}>{card[key]}</p>
                 </div>
               ))}
             </div>

@@ -406,7 +406,7 @@ export function DictationPlayScreen() {
                           : 'この位置ではありません'
                       }${sentenceComplete || result ? '' : '。タップして戻す'}`}
                       className={cx(
-                        'inline-flex max-w-full animate-pop-in items-center gap-1.5 break-words rounded-xl border-2 px-2.5 py-2 font-display text-sm font-extrabold shadow-sm transition-all',
+                        'inline-flex max-w-full animate-pop-in items-center gap-1.5 break-words rounded-xl border-2 px-2.5 py-2 font-display text-english font-extrabold shadow-sm transition-all',
                         correctPosition
                           ? 'border-emerald-400 bg-emerald-100 text-emerald-900'
                           : 'border-rose-300 bg-rose-50 text-rose-700',
@@ -477,7 +477,7 @@ export function DictationPlayScreen() {
                     key={token.id}
                     onClick={() => placeWord(token)}
                     aria-label={`${token.word}を次に置く`}
-                    className="max-w-full break-words rounded-xl border border-teal-100 bg-white px-2.5 py-2 font-display text-sm font-extrabold text-ink shadow-[0_3px_8px_-4px_rgba(15,118,110,0.45)] transition-transform active:scale-95"
+                    className="max-w-full break-words rounded-xl border border-teal-100 bg-white px-2.5 py-2 font-display text-english font-extrabold text-ink shadow-[0_3px_8px_-4px_rgba(15,118,110,0.45)] transition-transform active:scale-95"
                   >
                     {token.word}
                   </button>
@@ -528,7 +528,7 @@ export function DictationPlayScreen() {
             <div className="mt-3 flex items-start gap-2 rounded-2xl bg-brand-50/70 p-3">
               <span className="mt-0.5 shrink-0 text-emerald-500"><Check size={16} /></span>
               <div>
-                <p className="font-bold leading-relaxed text-ink">{item.text}</p>
+                <p className="text-english font-bold leading-relaxed text-ink">{item.text}</p>
                 <p className="mt-1 text-sm font-bold leading-relaxed text-ink/55">{item.ja}</p>
               </div>
             </div>

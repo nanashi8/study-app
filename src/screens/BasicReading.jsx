@@ -176,7 +176,7 @@ function PassageList({ levelId, navigate, readingsDone, quizResults }) {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] font-black text-ink/40">{index + 1}本目</p>
-                <h3 className="font-display text-base font-extrabold leading-snug text-ink">{passage.title}</h3>
+                <h3 className="font-display text-english font-extrabold leading-snug text-ink">{passage.title}</h3>
                 <p className="text-sm font-bold text-ink/55">{passage.titleJa}</p>
                 <ReadingGenreWords genre={readingGenreFor(passage.id, passage)} words={basicReadingWordCount(passage)} />
                 <p className="mt-0.5 text-[11px] font-extrabold text-brand-600">{basicReadingThemeLabel(passage)}</p>

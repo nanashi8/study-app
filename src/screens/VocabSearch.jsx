@@ -1,3 +1,4 @@
+import { sentenceSize } from '../lib/englishText.js'
 import { useEffect, useMemo, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { getWord } from '../data/vocab.js'
@@ -21,7 +22,7 @@ import { PhraseDetailSheet } from '../components/PhraseDetailSheet.jsx'
 import { phraseSpeechText } from '../lib/phrase-speech.js'
 import { PosBadge } from '../components/WordBits.jsx'
 import { useWordBookSlot, wordBookSlotLabel } from '../components/WordBookSlot.jsx'
-import { Button, Chip, IconButton } from '../components/ui.jsx'
+import { Button, Chip, IconButton, cx } from '../components/ui.jsx'
 import { MeaningText } from '../components/MeaningText.jsx'
 import { Search, Close, ArrowRight, Bookmark, BookmarkFilled, Plus } from '../components/Icons.jsx'
 import { LoadMoreButton } from '../components/LoadMoreButton.jsx'
@@ -222,7 +223,7 @@ function PhraseRow({ phrase, onOpen }) {
         <KindBadge type={phrase.kind} />
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="truncate font-display font-extrabold text-ink">{phrase.phrase}</span>
+            <span className={cx('truncate font-display font-extrabold text-ink', sentenceSize(phrase.phrase))}>{phrase.phrase}</span>
             <Chip color={level.color}>{level.label}</Chip>
           </div>
           <div className="truncate text-xs font-bold text-ink/55"><MeaningText>{phrase.meaning}</MeaningText></div>

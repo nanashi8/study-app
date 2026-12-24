@@ -351,7 +351,7 @@ export function LiteratureVocabularySheet({
                   </div>
                   {card.firstSentenceOriginal && (
                     <div className="rounded-2xl bg-paper p-3 text-left">
-                      <p lang="en" className="text-xs font-bold leading-relaxed text-ink">
+                      <p lang="en" className="text-english font-bold leading-relaxed text-ink">
                         {card.firstSentenceOriginal}
                       </p>
                       <p className="mt-1 text-xs font-bold leading-relaxed text-ink/55">

@@ -1,3 +1,4 @@
+import { englishSize } from '../lib/englishText.js'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { useStore } from '../store/useStore.js'
@@ -181,7 +182,7 @@ function CatalogItemRow({
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <strong className="break-words font-display text-base font-extrabold leading-snug text-ink">
+            <strong className={cx('break-words font-display font-extrabold leading-snug text-ink', englishSize(row.title, 'text-base'))}>
               <SubjectSourceText source={content.id}>{row.title}</SubjectSourceText>
             </strong>
             {row.level && (

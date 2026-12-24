@@ -106,7 +106,7 @@ function LiteralPhrases({ phrases, onWord, activeKey, compact = false }) {
         >
           <span
             lang="en"
-            className={cx(compact ? 'text-xs font-bold leading-snug text-ink/55' : 'text-[1.05rem] leading-snug text-ink')}
+            className={cx('text-english leading-snug', compact ? 'font-bold text-ink/55' : 'text-ink')}
           >
             <TapWords text={phrase.en} onWord={onWord} activeKey={activeKey} />
           </span>
@@ -387,7 +387,7 @@ export function LayeredReadingText({
             <div data-reading-svoc>{nested}</div>
           ) : (
             <>
-              <div className="text-[1.05rem] leading-loose" data-reading-svoc>
+              <div className="text-english leading-loose" data-reading-svoc>
                 {structure ? (
                   <ReadingRoleSentence
                     sentence={structure.markedSentence}

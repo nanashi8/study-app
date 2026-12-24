@@ -1,3 +1,4 @@
+import { isEnglishSentence } from '../lib/englishText.js'
 import { getReadingRulePhase, READING_RULE_LEVELS } from '../data/reading-rules.js'
 import { READING_FIGURE_MARKS, READING_RULE_EXAMPLE_MARKS, READING_RULE_FIGURES } from '../data/reading-rule-figures.js'
 import { MarkFigure, MarkText } from './MarkFigure.jsx'
@@ -49,6 +50,8 @@ export function ReadingRuleDiagram({ diagram, className }) {
   const branching = VERTICAL_DIAGRAM_TYPES.has(diagram.type)
   const looping = diagram.type === 'loop'
   const joiner = DIAGRAM_JOINERS[diagram.type] ?? '→'
+  // 英文が入る図は、図の中の字をそろって長文の本文と同じ大きさにする。
+  const nodeSize = diagram.nodes.some(isEnglishSentence) ? 'text-english' : 'text-xs'
 
   return (
     <figure
@@ -69,7 +72,7 @@ export function ReadingRuleDiagram({ diagram, className }) {
           // 区切り記号は次の項目と一緒に折り返し、行末に「→」「←」だけが残らないようにする。
           <span key={node + '-' + index} className={cx(!branching && 'inline-flex max-w-full items-center')}>
             {!branching && joiner && index > 0 && <DiagramJoiner symbol={joiner} />}
-            <span className="min-w-0 rounded-lg border border-brand-200 bg-white px-2.5 py-1.5 text-center text-xs font-extrabold leading-relaxed text-ink/75">
+            <span className={cx('min-w-0 rounded-lg border border-brand-200 bg-white px-2.5 py-1.5 text-center font-extrabold leading-relaxed text-ink/75', nodeSize)}>
               {node}
             </span>
             {looping && index === diagram.nodes.length - 1 && (
@@ -216,7 +219,7 @@ export function ReadingRuleCard({ rule, compact = false, className, withApplicat
       <ReadingRuleTerms terms={rule.terms} className="mt-3" />
 
       <div className="mt-3 rounded-xl border-l-4 border-emerald-300 bg-emerald-50 px-3 py-2.5">
-        <p lang="en" className="text-sm font-extrabold leading-loose text-ink"><MarkText>{READING_RULE_FIGURES[rule.id]?.example || READING_RULE_EXAMPLE_MARKS[rule.id] || rule.example.en}</MarkText></p>
+        <p lang="en" className="text-english font-extrabold leading-loose text-ink"><MarkText>{READING_RULE_FIGURES[rule.id]?.example || READING_RULE_EXAMPLE_MARKS[rule.id] || rule.example.en}</MarkText></p>
         <p className="mt-1 text-xs font-bold leading-relaxed text-emerald-800">{rule.example.ja}</p>
       </div>
 

@@ -123,7 +123,7 @@ export function PhraseStudyCard({
                   size="sm"
                 />
                 <div>
-                  <p className="font-bold text-ink">{item.example.en}</p>
+                  <p className="text-english font-bold text-ink">{item.example.en}</p>
                   <p className="mt-0.5 text-sm font-bold text-ink/55">
                     {longSentenceTranslation && <span className="mr-1 text-[11px] text-ink/35">自然な和訳</span>}
                     <MeaningText>{item.example.ja}</MeaningText>
