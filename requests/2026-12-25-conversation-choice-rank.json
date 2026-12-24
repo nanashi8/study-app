@@ -7,7 +7,7 @@
   "sessions": [
     "9b190d07-38da-4a1c-b0cc-5e7992593223"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "rank-balanced",
@@ -30,8 +30,8 @@
       "text": "全教材監査を通して main に push し、公開版で確かめる",
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "検証用の clone での全教材監査と公開"
+      "status": "done",
+      "progress": "全教材監査を通して 60343d45 で公開。公開版の会話のデータに書き直した文があることを確かめた"
     }
   ]
 }
