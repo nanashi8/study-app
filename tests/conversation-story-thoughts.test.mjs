@@ -24,7 +24,7 @@ function checkThought(thought, where) {
 }
 
 test('全問と全部の復習で、どの言い方にも「わからない」にも、相手の気持ちが出る', () => {
-  assert.equal(CONVERSATION_TURNS.length, 341)
+  assert.equal(CONVERSATION_TURNS.length, 365)
   let count = 0
   for (const turn of CONVERSATION_TURNS) {
     for (const type of ['turn', 'again']) {
@@ -44,7 +44,7 @@ test('全問と全部の復習で、どの言い方にも「わからない」�
       assert.equal(reviewOf(start, 0).thought, null, '答える前に気持ちが見える')
     }
   }
-  assert.equal(count, 341 * 2 * 4)
+  assert.equal(count, 365 * 2 * 4)
 })
 
 test('まずい答え（惜しい・意味がちがう）の自分の吹き出しだけに解説が付き、理由・相手の気持ち・ぴったりの言い方がそろう', () => {
@@ -74,7 +74,7 @@ test('まずい答え（惜しい・意味がちがう）の自分の吹き出�
       }
     }
   }
-  assert.equal(count, 341 * 2 * 4)
+  assert.equal(count, 365 * 2 * 4)
 })
 
 test('「わからない」と言われた気持ちが、会話の相手になる役どころの全部にある', () => {

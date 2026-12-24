@@ -11,6 +11,7 @@ import senior3 from './senior-3.js'
 import senior4 from './senior-4.js'
 import senior5 from './senior-5.js'
 import senior6 from './senior-6.js'
+import senior7 from './senior-7.js'
 import heartsJ1 from './hearts-j1.js'
 import heartsJ2 from './hearts-j2.js'
 import heartsJ3 from './hearts-j3.js'
@@ -23,11 +24,12 @@ import heartsS3 from './hearts-s3.js'
 import heartsS4 from './hearts-s4.js'
 import heartsS5 from './hearts-s5.js'
 import heartsS6 from './hearts-s6.js'
+import heartsS7 from './hearts-s7.js'
 import { CONVERSATION_STAYS } from './stays.js'
 import { CONVERSATION_PLANS } from './talks.js'
 
-const FILES = [junior1, junior2, junior3, junior4, junior5, junior6, senior1, senior2, senior3, senior4, senior5, senior6]
-const HEARTS = [heartsJ1, heartsJ2, heartsJ3, heartsJ4, heartsJ5, heartsJ6, heartsS1, heartsS2, heartsS3, heartsS4, heartsS5, heartsS6]
+const FILES = [junior1, junior2, junior3, junior4, junior5, junior6, senior1, senior2, senior3, senior4, senior5, senior6, senior7]
+const HEARTS = [heartsJ1, heartsJ2, heartsJ3, heartsJ4, heartsJ5, heartsJ6, heartsS1, heartsS2, heartsS3, heartsS4, heartsS5, heartsS6, heartsS7]
 const minds = Object.assign({}, ...HEARTS.map((file) => file.minds))
 const moments = Object.assign({}, ...HEARTS.map((file) => file.moments))
 

@@ -15,7 +15,7 @@ const JAPANESE = /[ぁ-んァ-ヶ一-龠、。！]/
 const plain = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
 test('全部の問題と復習が、3段階の三択か四択で、文・和訳・理由がそろっている', () => {
-  assert.equal(CONVERSATION_TURNS.length, 341)
+  assert.equal(CONVERSATION_TURNS.length, 365)
   for (const turn of CONVERSATION_TURNS) {
     for (const [name, content] of [['問題', turn], ['復習', turn.again]]) {
       const where = `${turn.id} ${name}`

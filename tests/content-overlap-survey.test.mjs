@@ -32,7 +32,7 @@ import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const result = surveyContentOverlaps()
 
-test('段の作り：25教材43,043件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
+test('段の作り：25教材43,067件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
   assert.deepEqual(result.problems, [])
   // 2026-12-04、高校の地理総合・歴史総合を共通テストの範囲を網羅するように広げ、語句240語・問題263問を足した（requests/2026-12-04-high-school-common-test-expand.json）。
   // 2026-12-11、国語の語彙の漢字の書き（1,006語）・漢字の読み（997語）・四字熟語（962語）・ことわざ・慣用句（985語）・抽象語句（987語）を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
@@ -48,8 +48,8 @@ test('段の作り：25教材43,043件が、どの軸でもちょうど1つの�
   assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 420
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
     + 1 + ADDED_HEADWORDS + 349
-    // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学28、requests/2026-12-24-conversation-real-turns.json）。
-    + 44 + 28)
+    // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学52、requests/2026-12-24-conversation-real-turns.json）。
+    + 44 + 52)
   for (const content of result.structure) {
     assert.deepEqual(content.duplicateIds, [], `${content.label}: id の重なり`)
     for (const axis of content.axes) assert.deepEqual(axis.bad, [], `${content.label}: ${axis.name}`)
@@ -99,7 +99,7 @@ test('項目の重複：候補1815組をすべて分けてあり、二重登録3
     ['英文法', 5, 2, 1, 0, 2],
     ['語源', 12, 0, 0, 0, 12],
     // 2026-12-23、会話表現で和訳が同じになる言い方の7組（お礼への返事の3つ など）。使う相手・場面がちがうので別の表現（requests/2026-12-23-conversation-story.json）。
-    // 2026-12-24、足した72表現で4組（人数のたずね方の2つ、感想のたずね方の2つ など）増えた。どれも別の表現（requests/2026-12-24-conversation-real-turns.json）。
+    // 2026-12-24、足した96表現で4組（人数のたずね方の2つ、感想のたずね方の2つ など）増えた。どれも別の表現（requests/2026-12-24-conversation-real-turns.json）。
     ['会話表現', 7 + 3 + 1, 0, 0, 0, 7 + 3 + 1],
     // 2026-12-05、共通テストの評価で見つけた抜けを埋めた語句57語で、中学と高校の社会で同じ語句を学ぶ組が1667組から1674組に、物理・化学と中学の理科で学ぶ組が157組から158組になった（exam-90）。
     // 2026-12-06、追試験の社会で見つけた抜けを埋めた語句44語で、中学と高校の社会で同じ語句を学ぶ組が1685組になった（fresh-social-90）。

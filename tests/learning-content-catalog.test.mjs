@@ -45,7 +45,7 @@ const EXPECTED_COUNTS = Object.freeze({
   reading: 42,
   'basic-reading': 50,
   // 2026-12-23、会話表現を足した（requests/2026-12-23-conversation-story.json）。
-  conversation: 421,
+  conversation: 445,
   writing: 21,
   'koten-vocab': 612,
   'koten-grammar': 130,
@@ -135,7 +135,7 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全33教材・44,436項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全33教材・44,460項目を一覧行へ重複も欠落もなく変換する', () => {
   // 2026-12-11、数学の入試の計算の教材を足して32教材（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-23、会話表現の教材（349表現）を足して33教材（requests/2026-12-23-conversation-story.json）。
   assert.equal(LEARNING_CONTENTS.length, 33)
@@ -152,8 +152,8 @@ test('全33教材・44,436項目を一覧行へ重複も欠落もなく変換す
   assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 420
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
     + 1 + ADDED_HEADWORDS + 349
-    // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学28、requests/2026-12-24-conversation-real-turns.json）。
-    + 44 + 28)
+    // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学52、requests/2026-12-24-conversation-real-turns.json）。
+    + 44 + 52)
   // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),

@@ -47,24 +47,24 @@ export function exploreStay(stayId, visit = () => {}) {
     return { day, done, min, max }
   }
 
-  const levels = [[0]]
-  const seen = new Set([0])
   // ways … その状態へ行き着く順番の数（いちばん広い状態で数える）
-  const ways = new Map([[0, 1]])
+  // 1回に終えるのは1場面なので、状態は段（終えた場面の数）ごとに分かれ、前の段はもう出てこない。覚えておくのは次の段だけでよい。
+  let ways = new Map([[0, 1]])
+  let states = 0
   let last = null
-  for (let level = levels[0]; level.length;) {
-    const next = []
-    for (const state of level) {
+  while (ways.size) {
+    const next = new Map()
+    states += ways.size
+    for (const [state, routes] of ways) {
       const view = look(state)
       visit({ state, ...view, ids: () => scenes.filter((_, at) => has(state, at)).map((scene) => scene.id) })
-      if (view.done === count) last = { day: view.day, ways: ways.get(state) }
+      if (view.done === count) last = { day: view.day, ways: routes }
       for (const at of view.max) {
         const reached = state + bit[at]
-        ways.set(reached, (ways.get(reached) ?? 0) + ways.get(state))
-        if (!seen.has(reached)) { seen.add(reached); next.push(reached) }
+        next.set(reached, (next.get(reached) ?? 0) + routes)
       }
     }
-    level = next
+    ways = next
   }
-  return { states: seen.size, last, sceneIds: scenes.map((scene) => scene.id) }
+  return { states, last, sceneIds: scenes.map((scene) => scene.id) }
 }

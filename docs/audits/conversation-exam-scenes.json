@@ -1,0 +1,512 @@
+{
+ "readMe": "会話表現の場面を、調べた入試の会話文の場面と照らした一覧（requests/2026-12-24-conversation-real-turns.json の exam-scenes-covered）。cover は same＝同じ場面がある、near＝場所や話題の近い場面だけがある、none＝当たる場面がない。none は隠さず残す。added は、この依頼で足した24場面。入試の文は写さない。学習者の画面には出さない。",
+ "added": [
+  "j5-trip",
+  "j5-survey",
+  "j5-film",
+  "j5-graph",
+  "j5-volunteer",
+  "j5-water",
+  "j6-market",
+  "j6-bus",
+  "j6-booking",
+  "j6-gift",
+  "j6-slides",
+  "s6-movie",
+  "s6-hike",
+  "s6-typo",
+  "s6-gym",
+  "s6-plane",
+  "s6-camera",
+  "s6-connection",
+  "s7-dad",
+  "s7-podcast",
+  "s7-upcycle",
+  "s7-cat",
+  "s7-slides",
+  "s7-noodles"
+ ],
+ "scenes": [
+  {
+   "exam": "同志社大 2026（公式の講評）",
+   "topic": "古いSF映画を見たあとの感想",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s6-movie"
+   ]
+  },
+  {
+   "exam": "同志社大 2026（公式の講評）",
+   "topic": "ハイキング中に道をたずねる",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s6-hike"
+   ]
+  },
+  {
+   "exam": "同志社大 2026（公式の講評）",
+   "topic": "教科書の誤植をきっかけに話す",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s6-typo"
+   ]
+  },
+  {
+   "exam": "同志社大 2026（公式の講評）",
+   "topic": "ジムで初心者がトレーニングの助言をもらう",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s6-gym"
+   ]
+  },
+  {
+   "exam": "同志社大 2026（公式の講評）",
+   "topic": "飛行機でとなりの席の人と話す",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s6-plane"
+   ]
+  },
+  {
+   "exam": "同志社大 2026（公式の講評）",
+   "topic": "カメラの使い方と写真の構図",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s6-camera"
+   ]
+  },
+  {
+   "exam": "同志社大 2026（公式の講評）",
+   "topic": "旅から帰って父と電話で、観光客の多さを話す",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s7-dad"
+   ]
+  },
+  {
+   "exam": "同志社大 2025（公式の講評）",
+   "topic": "ソーシャルメディアへの考えのちがい",
+   "level": "senior",
+   "cover": "near",
+   "scenes": [
+    "s4-debate"
+   ]
+  },
+  {
+   "exam": "同志社大 2025（公式の講評）",
+   "topic": "缶詰の歴史の講義について意見を交わす",
+   "level": "senior",
+   "cover": "near",
+   "scenes": [
+    "s5-lecture"
+   ]
+  },
+  {
+   "exam": "同志社大 2025（公式の講評）",
+   "topic": "夜型の人と昼型の人",
+   "level": "senior",
+   "cover": "none",
+   "scenes": []
+  },
+  {
+   "exam": "同志社大 2025（公式の講評）",
+   "topic": "性格テストを信じるか",
+   "level": "senior",
+   "cover": "none",
+   "scenes": []
+  },
+  {
+   "exam": "同志社大 2025（公式の講評）",
+   "topic": "旅行前の荷造りのしかた",
+   "level": "senior",
+   "cover": "none",
+   "scenes": []
+  },
+  {
+   "exam": "同志社大 2025（公式の講評）",
+   "topic": "友だちの旅の感想を聞く",
+   "level": "senior",
+   "cover": "near",
+   "scenes": [
+    "s7-dad"
+   ]
+  },
+  {
+   "exam": "同志社大 2025（公式の講評）",
+   "topic": "早めに始める人と、締め切り直前に始める人",
+   "level": "senior",
+   "cover": "none",
+   "scenes": []
+  },
+  {
+   "exam": "同志社大 2023（公式の講評）",
+   "topic": "伯母の家をたずねて思い出の飲み物の話をする",
+   "level": "senior",
+   "cover": "near",
+   "scenes": [
+    "s1-return"
+   ]
+  },
+  {
+   "exam": "同志社大 2023（公式の講評）",
+   "topic": "連休の過ごし方から園芸の話になる",
+   "level": "senior",
+   "cover": "none",
+   "scenes": []
+  },
+  {
+   "exam": "同志社大 2023（公式の講評）",
+   "topic": "臨時に閉まった図書館の前で、設備や使い方を話す",
+   "level": "senior",
+   "cover": "near",
+   "scenes": [
+    "j2-library"
+   ]
+  },
+  {
+   "exam": "同志社大 2023（公式の講評）",
+   "topic": "公園で高校時代の先生に再会する",
+   "level": "senior",
+   "cover": "near",
+   "scenes": [
+    "s1-bench"
+   ]
+  },
+  {
+   "exam": "同志社大 2023（公式の講評）",
+   "topic": "カフェでアップサイクルの話をする",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s7-upcycle"
+   ]
+  },
+  {
+   "exam": "同志社大 2023（公式の講評）",
+   "topic": "電車通学でポッドキャストの話をする",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s7-podcast"
+   ]
+  },
+  {
+   "exam": "同志社大 2023（公式の講評）",
+   "topic": "母の誕生日会の料理を友だちに手伝ってもらう",
+   "level": "senior",
+   "cover": "none",
+   "scenes": []
+  },
+  {
+   "exam": "立命館大 2026（受験情報サイトの講評）",
+   "topic": "空港での乗り継ぎ",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s6-connection"
+   ]
+  },
+  {
+   "exam": "立命館大 2026（受験情報サイトの講評）",
+   "topic": "レストランで久しぶりに再会する",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s2-restaurant",
+    "s1-friends"
+   ]
+  },
+  {
+   "exam": "近畿大 2026（受験情報サイトの講評）",
+   "topic": "友人にねこの世話をたのむ",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s7-cat"
+   ]
+  },
+  {
+   "exam": "近畿大 2026（受験情報サイトの講評）",
+   "topic": "ホテルのチェックイン",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s2-hotel"
+   ]
+  },
+  {
+   "exam": "関西大 2026（予備校の速報）",
+   "topic": "発表の相談",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s7-slides"
+   ]
+  },
+  {
+   "exam": "北海道大 2026（予備校の分析）",
+   "topic": "麺を食べるときのマナー",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s7-noodles"
+   ]
+  },
+  {
+   "exam": "早稲田大 商（予備校系の解説。別の見立てもある）",
+   "topic": "会議の日程を調整する",
+   "level": "senior",
+   "cover": "same",
+   "scenes": [
+    "s3-schedule"
+   ]
+  },
+  {
+   "exam": "早稲田大 商（予備校系の解説。別の見立てもある）",
+   "topic": "仕事の評価の面談",
+   "level": "senior",
+   "cover": "none",
+   "scenes": []
+  },
+  {
+   "exam": "早稲田大 商（予備校系の解説。別の見立てもある）",
+   "topic": "採用の相談",
+   "level": "senior",
+   "cover": "near",
+   "scenes": [
+    "s5-interview"
+   ]
+  },
+  {
+   "exam": "神奈川県 2026（塾の分析）",
+   "topic": "活動の予定表を見て行き先を決める",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j5-trip"
+   ]
+  },
+  {
+   "exam": "神奈川県 2026（塾の分析）",
+   "topic": "電子書籍のアンケートを読み取る",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j5-survey"
+   ]
+  },
+  {
+   "exam": "神奈川県 2026（塾の分析）",
+   "topic": "文化祭の映画作りと生成AI",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j5-film"
+   ]
+  },
+  {
+   "exam": "東京都（塾の講評）",
+   "topic": "図表を見ながら話す",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j5-graph"
+   ]
+  },
+  {
+   "exam": "東京都（塾の講評）",
+   "topic": "清掃やボランティアについて話す",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j5-volunteer"
+   ]
+  },
+  {
+   "exam": "大阪府 2026（塾の分析）",
+   "topic": "給水器とごみの問題",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j5-water"
+   ]
+  },
+  {
+   "exam": "埼玉県 2026（塾の分析）",
+   "topic": "道の駅",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j6-market"
+   ]
+  },
+  {
+   "exam": "埼玉県 2025（塾の分析）",
+   "topic": "路面電車や自動運転バスなどの新しい乗り物",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j6-bus"
+   ]
+  },
+  {
+   "exam": "愛知県 2026（塾の分析）",
+   "topic": "レストランの予約とおすすめ",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j6-booking",
+    "j3-restaurant"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "贈り物",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j6-gift"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "旅行",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j3-station",
+    "s2-airport"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "買い物",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j1-store",
+    "j3-clothes"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "体調をたずねる",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j2-clinic",
+    "s2-doctor"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "食事",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j3-restaurant",
+    "j1-lunch"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "天気",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j1-park"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "宿題",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j2-phone"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "パーティー",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j1-party"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "ニュースを伝える",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "s4-news"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "電話",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j2-phone",
+    "s3-phone"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "勉強・発表",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j6-slides",
+    "j4-speech"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "体験",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "s3-firstday"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "説明する",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j6-slides",
+    "s5-lecture"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "さそう",
+   "level": "junior",
+   "cover": "same",
+   "scenes": [
+    "j2-movie"
+   ]
+  },
+  {
+   "exam": "高校入試の会話文の15分類（対策の記事）",
+   "topic": "思い出",
+   "level": "junior",
+   "cover": "near",
+   "scenes": [
+    "s4-campfire"
+   ]
+  }
+ ]
+}

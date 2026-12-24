@@ -72,7 +72,7 @@ test('会いに行くと、2回目・3回目は回数に合う言葉で始まり
   }
   // 名前のある人のうち、会いに行けない人は、その場かぎりの係の人だけ
   const people = Object.keys(CONVERSATION_PEOPLE).filter((person) => !['scene', 'you', 'stranger'].includes(CONVERSATION_PEOPLE[person].kind))
-  assert.deepEqual(people.filter((person) => !visited.has(person)), ['officer', 'lane', 'guide', 'agent', 'driver', 'novak'])
+  assert.deepEqual(people.filter((person) => !visited.has(person)), ['officer', 'dad', 'lane', 'guide', 'agent', 'driver', 'novak'])
 })
 
 test('同じ相手と別の場面で会うと、場面の始まりにもまた会ったあいさつが出る', () => {
