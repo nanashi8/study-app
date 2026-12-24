@@ -36,13 +36,11 @@ import { CONVERSATION_GRADE_LABELS, conversationPersonLabel, conversationSession
 
 // 会話表現の会話の画面。せりふが上から積み上がり、下で3つの言い方から選ぶ。
 // 選んだ言い方で相手の返事が変わり、惜しい・ちがう言い方でも、相手が会話を続けてくれる（lib/conversationStory.js）。
-// 答えるたびに、そう言われた相手がどう思ったかを見せる。場面の終わりには、どれも正しい3つの言い方から気持ちで選ぶ。
+// まずい答え（惜しい・意味がちがう）は自分の吹き出しの色を変え、押すと解説を開く。解説を常には出さない。場面の終わりには、どれも正しい3つの言い方から気持ちで選ぶ。
 
-const ANSWER_LABELS = Object.freeze({
-  best: { text: 'ぴったりの言い方', color: '#047857' },
+const FAULT_LABELS = Object.freeze({
   okay: { text: '通じるけれど、この場面では惜しい', color: '#b45309' },
   miss: { text: '伝わる意味がちがう', color: '#be123c' },
-  unknown: { text: '言い方を教えてもらった', color: '#5f5b78' },
 })
 const SLOW_RATE = 0.6
 const newSeed = () => 1 + Math.floor(Math.random() * 9000)
@@ -53,7 +51,7 @@ const sceneTitle = (episode) => {
   return episode.title.includes(place) ? episode.title : `${place}・${episode.title}`
 }
 
-function Bubble({ block, showName, showJa, slow }) {
+function Bubble({ block, showName, showJa, slow, fault, open, onToggle }) {
   if (block.type === 'scene') {
     return <p className="mx-auto max-w-[92%] py-1 text-center text-xs font-bold leading-relaxed text-ink/60" data-conversation-narration>{block.ja}</p>
   }
@@ -67,10 +65,27 @@ function Bubble({ block, showName, showJa, slow }) {
         </p>
       )}
       <div className={cx('flex max-w-[92%] items-end gap-1.5', mine && 'flex-row-reverse')} data-speech-group>
-        <div className={cx('min-w-0 rounded-2xl px-3.5 py-2.5', mine ? 'rounded-tr-md bg-brand-600 text-white' : 'rounded-tl-md bg-white text-ink shadow-sm')}>
-          <p className="text-[15px] font-bold leading-relaxed" lang="en">{block.en}</p>
-          {showJa && <p className={cx('mt-1 text-xs font-bold leading-relaxed', mine ? 'text-white/85' : 'text-ink/60')} data-conversation-ja>{block.ja}</p>}
-        </div>
+        {fault ? (
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={open}
+            className="flex min-h-11 min-w-0 items-center gap-2 rounded-2xl rounded-tr-md px-3.5 py-2.5 text-left text-white active:opacity-85"
+            style={{ backgroundColor: FAULT_LABELS[fault.answer].color }}
+            data-conversation-fault={fault.answer}
+          >
+            <span className="min-w-0">
+              <span className="block text-[15px] font-bold leading-relaxed" lang="en">{block.en}</span>
+              {showJa && <span className="mt-1 block text-xs font-bold leading-relaxed" data-conversation-ja>{block.ja}</span>}
+            </span>
+            <ChevronDown size={16} className={cx('shrink-0 transition-transform', open && 'rotate-180')} />
+          </button>
+        ) : (
+          <div className={cx('min-w-0 rounded-2xl px-3.5 py-2.5', mine ? 'rounded-tr-md bg-brand-600 text-white' : 'rounded-tl-md bg-white text-ink shadow-sm')}>
+            <p className="text-[15px] font-bold leading-relaxed" lang="en">{block.en}</p>
+            {showJa && <p className={cx('mt-1 text-xs font-bold leading-relaxed', mine ? 'text-white/85' : 'text-ink/60')} data-conversation-ja>{block.ja}</p>}
+          </div>
+        )}
         <SpeakButton text={block.en} size="sm" title="会話の読み上げ" />
       </div>
       {slow && !mine && (
@@ -79,6 +94,7 @@ function Bubble({ block, showName, showJa, slow }) {
           ゆっくり
         </span>
       )}
+      {fault && open && <FaultReview review={fault} />}
     </div>
   )
 }
@@ -124,14 +140,23 @@ function PickReview({ session, index, open, onToggle }) {
   )
 }
 
-/** 答えたあと：言い方の出来と、そう言われた相手の気持ちだけを出す（解説は重なって見づらいので出さない。2026-12-24）。 */
-function AnswerReview({ session, index }) {
-  const review = reviewOf(session, index)
-  const label = ANSWER_LABELS[review.answer]
+/** まずい答えの吹き出しを押すと開く解説：まずい理由・相手の気持ち・ぴったりの言い方。 */
+function FaultReview({ review }) {
+  const label = FAULT_LABELS[review.answer]
+  const [said, best] = [review.answer, 'best'].map((grade) => review.choices.find((choice) => choice.grade === grade))
   return (
-    <section className="space-y-1.5 rounded-2xl bg-slate-100 p-2.5" data-conversation-review={review.id} data-conversation-answer={review.answer}>
-      <p className="px-1 text-sm font-extrabold" style={{ color: label.color }}>{label.text}</p>
+    <section className="mt-1.5 w-full space-y-2 rounded-2xl bg-slate-100 p-2.5" data-conversation-review={review.id}>
+      <div className="px-1">
+        <p className="text-sm font-extrabold" style={{ color: label.color }}>{label.text}</p>
+        <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/80">{said.why}</p>
+      </div>
       <Thought person={review.partner} text={review.thought} />
+      <div className="px-1" data-conversation-best>
+        <p className="text-xs font-extrabold text-emerald-700">ぴったりの言い方</p>
+        <p className="mt-0.5 text-sm font-bold leading-snug text-ink" lang="en">{best.en}</p>
+        <p className="text-xs font-bold leading-relaxed text-ink/60">{best.ja}</p>
+        <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/80">{best.why}</p>
+      </div>
     </section>
   )
 }
@@ -445,16 +470,8 @@ export function ConversationPlayScreen() {
               />
             )
           }
-          if (block.type === 'answered') {
-            return (
-              <AnswerReview
-                key={block.key}
-                session={session}
-                index={block.index}
-              />
-            )
-          }
-          const previous = blocks[index - 1]
+          if (block.type === 'answered') return null // 問題の区切り。解説は、まずい答えの吹き出しから開く
+          const previous = blocks[index - 1]?.type === 'answered' ? blocks[index - 2] : blocks[index - 1]
           const current = !answered && index >= questionStart
           return (
             <div key={block.key} ref={index === focusIndex ? focus : null} className="scroll-mt-2">
@@ -462,6 +479,9 @@ export function ConversationPlayScreen() {
                 block={block}
                 showName={previous?.who !== block.who || previous?.type !== block.type}
                 showJa={showJa || (meaning === session.cursor && current)}
+                fault={block.fault === undefined ? null : reviewOf(session, block.fault)}
+                open={openReviews[block.key] === true}
+                onToggle={() => setOpenReviews((state) => ({ ...state, [block.key]: state[block.key] !== true }))}
                 slow={current && skills.has('slow') && settings.ttsRate > SLOW_RATE}
               />
             </div>

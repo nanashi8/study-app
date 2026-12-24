@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-24-conversation-tap-explanation",
+  "title": "会話表現の解説を常に見せず、まずい答えの吹き出しの色を変え、押すと解説を開く形にする",
+  "asked": [
+    "会話表現で解説を常に見せるのではなく、まずい回答をした場合に色を変えた吹き出しがタップすると解説を開く形にしなさい。不明点は私に確認しなさい。",
+    "（確認への答え）色を変えるのは「惜しい＋意味がちがう」。開く解説は「理由＋気持ち＋正しい言い方」。ぴったりのときは「何も出さない」。場面の終わりの気持ちの選択は「今のまま残す」。"
+  ],
+  "sessions": [
+    "9b190d07-38da-4a1c-b0cc-5e7992593223"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "fault-bubbles-data",
+      "text": "惜しい・意味がちがう答えの、あなたの吹き出しだけに解説が付き、ぴったり・わからない・言い直しの吹き出しには付かない。解説には、まずい理由・相手の気持ち・ぴったりの言い方とその理由がそろう",
+      "population": "全269問と別の会話の復習269問の、答え4種類（538問×4＝2,152通り）",
+      "check": "node --test tests/conversation-story-thoughts.test.mjs",
+      "status": "done",
+      "progress": "538問×答え4種類＝2,152通り中2,152通りを確認。解説が付くのは、惜しい・意味がちがうの1,076通りだけ"
+    },
+    {
+      "id": "fault-bubbles-screen",
+      "text": "答えたあとに解説の欄を常には出さない。まずい答えの吹き出しは色が変わり、押すと解説が開き、もう一度押すと閉じる。気持ちの選択のあとの欄は今のまま残す",
+      "population": "会話の画面（場面・会いに行く・町を歩く・一覧からの練習が全部同じ部品を使う）と、答えの4種類",
+      "check": "node --test tests/conversation-story-screen.test.mjs",
+      "status": "done",
+      "progress": "答えの4種類を375pxの画面で確認。4種類の会話は同じ部品（ConversationPlay.jsx の Bubble・FaultReview）を使う"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開版で確かめる",
+      "population": "公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

@@ -118,20 +118,25 @@ async function answer(grade) {
   await settle()
 }
 
-/** 答えたあとの欄が、出来の1行と相手の気持ちだけでできている。 */
-async function checkReview(thought) {
-  const review = page.locator('[data-conversation-review]').last()
-  const lines = (await review.innerText()).split('\n').filter((line) => line.trim())
-  assert.equal(lines.length, 2, `出来と相手の気持ちのほかに出ている：${lines.join(' / ')}`)
-  assert.match(lines[0], /^(ぴったりの言い方|通じるけれど、この場面では惜しい|伝わる意味がちがう|言い方を教えてもらった)$/u)
-  assert.match(lines[1], /の気持ち（.+）$/u)
-  if (thought) assert.ok(lines[1].includes(thought), '相手の気持ちが出ない')
-  assert.equal(await review.locator('button').count(), 0, '解説を開くボタンが残っている')
+/** 解説は常には出ていない。まずい答えの吹き出しだけ色が変わり、押すと解説が開き、もう一度押すと閉じる。 */
+async function checkFault(grade, choices) {
+  assert.equal(await page.locator('[data-conversation-review]').count(), 0, '押す前に解説が出ている')
+  const bubble = page.locator('[data-conversation-fault]').last()
+  assert.equal(await bubble.getAttribute('data-conversation-fault'), grade)
+  assert.equal(await bubble.evaluate((element) => getComputedStyle(element).backgroundColor), { okay: 'rgb(180, 83, 9)', miss: 'rgb(190, 18, 60)' }[grade])
+  const [said, best] = [grade, 'best'].map((name) => choices.find((choice) => choice.grade === name))
+  assert.ok((await bubble.innerText()).includes(said.en))
+  await bubble.click()
+  const text = await page.locator('[data-conversation-review]').innerText()
+  for (const part of [said.why, said.thought, best.en, best.ja, best.why]) assert.ok(text.includes(part), `解説に「${part}」がない`)
+  await checkLayout(`${grade} の解説`)
+  await bubble.click()
+  assert.equal(await page.locator('[data-conversation-review]').count(), 0, 'もう一度押しても解説が閉じない')
 }
 
-/** 答え合わせを確かめてから、次へ進む。 */
+/** 解説が常には出ていないことを確かめてから、次へ進む。 */
 const proceed = async () => {
-  if (await page.locator('[data-conversation-review]').count()) await checkReview()
+  assert.equal(await page.locator('[data-conversation-review]').count(), 0, '押していないのに解説が出ている')
   await page.locator('[data-conversation-panel] [data-conversation-next]').click()
   await settle()
 }
@@ -219,15 +224,15 @@ test('英語アプリのホームから入り、着いた日は行き先が1つ�
   const [miss, best] = ['miss', 'best'].map((grade) => turns[0].choices.find((choice) => choice.grade === grade))
   const talk = await chat()
   for (const text of [miss.en, miss.reply.en, best.en, best.reply.en]) assert.ok(talk.includes(text), `「${text}」が会話に出ない`)
-  assert.equal(await page.locator('[data-conversation-review]').getAttribute('data-conversation-answer'), 'miss')
-  // 答え合わせは、出来と相手の気持ちだけ。表現の解説・3つの言い方のちがい・開閉のボタンは出さない
-  await checkReview(miss.thought)
+  assert.equal(await page.locator('[data-conversation-fault]').count(), 1, '言い直しの吹き出しまで色が変わっている')
+  await checkFault('miss', turns[0].choices)
   await checkLayout('まちがえたあと')
   await proceed()
 
   // 惜しい言い方：ぴったりとはちがう返事が返る
   await answer('okay')
   assert.ok((await chat()).includes(turns[1].choices.find((choice) => choice.grade === 'okay').reply.en))
+  await checkFault('okay', turns[1].choices)
 
   // 途中でやめても、町の画面の「続きから」で同じ所から始まる
   await go('conversation')
@@ -237,9 +242,9 @@ test('英語アプリのホームから入り、着いた日は行き先が1つ�
   await proceed()
   for (let index = 2; index < turns.length; index += 1) {
     await answer(index === 2 ? 'unknown' : 'best')
+    assert.equal(await page.locator('[data-conversation-fault]').count(), 2, 'ぴったり・わからないで吹き出しの色が変わっている')
     if (index === 2) {
       assert.ok((await chat()).includes('You can say'), '「わからない」で相手が言い方を教えない')
-      assert.ok(await page.locator('[data-conversation-answer="unknown"] > [data-conversation-thought]').count() > 0, '「わからない」と言われた相手の気持ちが出ない')
     }
     await proceed()
   }

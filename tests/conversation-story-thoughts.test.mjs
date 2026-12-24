@@ -2,13 +2,14 @@
 // （requests/2026-12-23-conversation-flow-relations.json の partner-thoughts）。
 //   ・全269問と、別の会話の復習269問の、3つの言い方と「わからない」の全部に、相手の気持ちがある
 //   ・気持ちの選択（場面の終わり67・仲が深まると開く場面36）の3つの言い方の全部に、相手の気持ちがある
+//   ・まずい答えの吹き出しだけに解説が付く（requests/2026-12-24-conversation-tap-explanation.json の fault-bubbles-data）
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { CONVERSATION_EPISODES, CONVERSATION_TURNS } from '../src/data/conversation/index.js'
 import { CONVERSATION_UNKNOWN_THOUGHTS } from '../src/data/conversation/greetings.js'
 import { CONVERSATION_PEOPLE } from '../src/data/conversation/people.js'
 import { CONVERSATION_SIDES } from '../src/data/conversation/sides.js'
-import { answerSession, finishSession, latestThought, pickReviewOf, reviewOf, startPractice, startScene, startSide } from '../src/lib/conversationStory.js'
+import { answerSession, finishSession, latestThought, pickReviewOf, reviewOf, sessionBlocks, startPractice, startScene, startSide } from '../src/lib/conversationStory.js'
 import { emptyConversationStay } from '../src/lib/conversationStoryState.js'
 import { play } from './conversation-story-play.mjs'
 
@@ -41,6 +42,36 @@ test('全問と全部の復習で、どの言い方にも「わからない」�
       })
       assert.equal(new Set(thoughts).size, 4, `${turn.id} ${type}: 同じ気持ちがある`)
       assert.equal(reviewOf(start, 0).thought, null, '答える前に気持ちが見える')
+    }
+  }
+  assert.equal(count, 269 * 2 * 4)
+})
+
+test('まずい答え（惜しい・意味がちがう）の自分の吹き出しだけに解説が付き、理由・相手の気持ち・ぴったりの言い方がそろう', () => {
+  let count = 0
+  for (const turn of CONVERSATION_TURNS) {
+    for (const type of ['turn', 'again']) {
+      const start = { ...startPractice([turn.id]), kind: type === 'turn' ? 'practice' : 'walk', items: [{ type, id: turn.id }] }
+      const { choices } = type === 'turn' ? turn : turn.again
+      for (const answer of ['best', 'okay', 'miss', 'unknown']) {
+        const where = `${turn.id} ${type} ${answer}`
+        const session = answerSession(start, answer)
+        const faults = sessionBlocks(session).filter((block) => block.fault !== undefined)
+        count += 1
+        if (answer === 'best' || answer === 'unknown') {
+          assert.equal(faults.length, 0, where)
+          continue
+        }
+        const said = choices.find((choice) => choice.grade === answer)
+        assert.deepEqual(faults.map((block) => [block.type, block.en, block.fault]), [['mine', said.en, 0]], where)
+        const review = reviewOf(session, 0)
+        assert.equal(review.answer, answer, where)
+        assert.equal(review.thought, said.thought, where)
+        for (const grade of [answer, 'best']) {
+          const row = review.choices.find((choice) => choice.grade === grade)
+          for (const field of ['en', 'ja', 'why']) assert.ok(row[field]?.trim(), `${where}: ${grade} の ${field} がない`)
+        }
+      }
     }
   }
   assert.equal(count, 269 * 2 * 4)

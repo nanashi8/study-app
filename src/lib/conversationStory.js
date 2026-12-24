@@ -427,8 +427,8 @@ const REVIEW_LEAD = {
 
 /**
  * これまでの会話を、画面に出す並びにする。stay は、この会話を始める前の滞在の記録（仲で変わる続きに使う）。
- *   scene … 場面の説明、line … 相手のせりふ、mine … 自分のせりふ、
- *   answered … 答え終えた問題（出来と相手の気持ちを見る所）、picked … 気持ちを選び終えた所（相手の気持ちを見る所）
+ *   scene … 場面の説明、line … 相手のせりふ、mine … 自分のせりふ（fault があれば、まずい答え。押すと解説を開く）、
+ *   answered … 答え終えた問題の区切り（画面には出さない）、picked … 気持ちを選び終えた所（相手の気持ちを見る所）
  */
 export function sessionBlocks(current, stay = emptyConversationStay()) {
   if (current.kind === 'side') return sideBlocks(current)
@@ -467,7 +467,10 @@ export function sessionBlocks(current, stay = emptyConversationStay()) {
     }
     const answer = current.answers[index]
     if (answer) {
-      blocks.push(...answerBlocks(`q${index}`, item, content, answer))
+      // まずい答え（惜しい・意味がちがう）は、自分の吹き出しに問題の番号を付ける。画面は色を変え、押すと解説を開く。
+      const faulty = answer === 'okay' || answer === 'miss'
+      blocks.push(...answerBlocks(`q${index}`, item, content, answer)
+        .map((block) => (faulty && block.key === `q${index}-me` ? { ...block, fault: index } : block)))
       blocks.push({ key: `a${index}`, type: 'answered', index })
     }
   })
@@ -479,7 +482,7 @@ export function sessionBlocks(current, stay = emptyConversationStay()) {
   return blocks
 }
 
-/** 答え合わせの中身。画面に出すのは出来と相手の気持ちだけ（選択肢と表現は、考える時間の手がかりとデータの検査に使う）。 */
+/** 答え合わせの中身。画面では、まずい答えの吹き出しを押したときに、理由・相手の気持ち・ぴったりの言い方を出す（表現は、考える時間の手がかりと結果に使う）。 */
 export function reviewOf(current, index) {
   const item = current.items[index]
   const content = contentOf(item)
