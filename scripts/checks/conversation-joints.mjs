@@ -114,6 +114,12 @@ const stayOf = (episode) => CONVERSATION_STAY_IDS.find((id) => CONVERSATION_STAY
 
 const invitesFrom = (episode) => CONVERSATION_STAY_IDS.flatMap(stayInvites).filter((invite) => invite.from === episode.id)
 
+/** さそいの行き先のうち、もう終えている場面の、全部の組み合わせ。2人がさそう場面では、1人だけがさそうこともある。 */
+function doneTargets(episode) {
+  const targets = [...new Set(invitesFrom(episode).map((invite) => invite.to))]
+  return Array.from({ length: 2 ** targets.length }, (_, bits) => Object.fromEntries(targets.filter((_id, index) => bits & (1 << index)).map((id) => [id, 'best'])))
+}
+
 function sceneJoints(episode) {
   const stayId = stayOf(episode)
   const scene = CONVERSATION_STAYS[stayId].scenes.find((item) => item.id === episode.id)
@@ -127,8 +133,8 @@ function sceneJoints(episode) {
       : scenePlays(stayId, stay, episode)
     for (const session of plays) {
       const close = friendly(stay, episode)
-      // 仲が浅いとき・仲が深くてさそわれるとき・仲が深いが、さそいの行き先はもう終えているとき
-      for (const before of [stay, close, { ...close, done: Object.fromEntries(invitesFrom(episode).map((invite) => [invite.to, 'best'])) }]) collect(joints, sessionBlocks(session, before))
+      // 仲が浅いとき・仲が深くてさそわれるとき・さそいの行き先のどれか（全部の組み合わせ）を、もう終えているとき
+      for (const before of [stay, ...doneTargets(episode).map((done) => ({ ...close, done }))]) collect(joints, sessionBlocks(session, before))
     }
   }
   return [...joints]

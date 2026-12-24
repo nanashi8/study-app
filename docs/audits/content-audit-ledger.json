@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-24T02:49:27.746Z",
+  "auditedAt": "2026-12-24T03:35:43.083Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 33,
-    "learningItemCount": 44364,
-    "quizItemCount": 44583,
+    "learningItemCount": 44436,
+    "quizItemCount": 44655,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "1c0b13688e8801715c878c619dc5ff825b1438cb15123ff6eeb9af845bf78fd4"
+    "overallContentSha256": "e0058fc9fab3394fa8d3aee1e58a447f941abf69e1d621a578185985c8cea9e1"
   },
   "completionCriteria": [
     "全33教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "cc10ff57f53644a3cbe7dc8a75c7193ed9ee4fb76508d2bf89f8c316b4b1eb9f",
+    "sha256": "f55b77913130b030870d4d59724e373c916830ea59fdd82c3e9760485e6635ae",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -904,11 +904,11 @@
       "label": "会話表現",
       "learningUnit": "表現",
       "quizUnit": "問",
-      "learningItemCount": 349,
-      "quizItemCount": 269,
-      "learningIdOrderSha256": "295ce687e77e675fe9235867b6f3caf6142fbff64b2496aea030d3e245820870",
-      "quizIdOrderSha256": "1e62ffe9f667c82aa37c5cffc1c46dfb83e9c19896b8a32663bba32a4b9a3d7d",
-      "contentSha256": "e36d7dac1228cd95a7af545f99e058c560f53cba5fb0b6370b671ec8a8080d5e",
+      "learningItemCount": 421,
+      "quizItemCount": 341,
+      "learningIdOrderSha256": "b1efb120ef38c43d10ce28eed40b3146634132fda9e539ccaf1e55906cbffe7b",
+      "quizIdOrderSha256": "ee65ca99c6914e3e48f93c7c289fbbc6e4156851a74d15d5a6e5647858f89250",
+      "contentSha256": "880c4b41b5d48b69e8011de70e3fae154b352d370d51004f027badbdf0eff908",
       "auditGateIds": [
         "inventory",
         "coreData",

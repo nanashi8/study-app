@@ -32,7 +32,7 @@ import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const result = surveyContentOverlaps()
 
-test('段の作り：25教材42,971件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
+test('段の作り：25教材43,043件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
   assert.deepEqual(result.problems, [])
   // 2026-12-04、高校の地理総合・歴史総合を共通テストの範囲を網羅するように広げ、語句240語・問題263問を足した（requests/2026-12-04-high-school-common-test-expand.json）。
   // 2026-12-11、国語の語彙の漢字の書き（1,006語）・漢字の読み（997語）・四字熟語（962語）・ことわざ・慣用句（985語）・抽象語句（987語）を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
@@ -47,7 +47,9 @@ test('段の作り：25教材42,971件が、どの軸でもちょうど1つの�
   // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
   assert.equal(result.structure.reduce((sum, content) => sum + content.total, 0), 22_856 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 420
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
-    + 1 + ADDED_HEADWORDS + 349)
+    + 1 + ADDED_HEADWORDS + 349
+    // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学28、requests/2026-12-24-conversation-real-turns.json）。
+    + 44 + 28)
   for (const content of result.structure) {
     assert.deepEqual(content.duplicateIds, [], `${content.label}: id の重なり`)
     for (const axis of content.axes) assert.deepEqual(axis.bad, [], `${content.label}: ${axis.name}`)
@@ -86,7 +88,7 @@ test('段の作り：25教材42,971件が、どの軸でもちょうど1つの�
 
 // 2026-12-04、地理探究・日本史探究に語句250語を足し、中学と高校の社会で同じ語句を学ぶ組が1523組から1667組に、社会と理科の両方で学ぶ組が68組から73組になった。
 // 2026-12-04、地理総合・歴史総合に語句240語を足し、中学と高校の社会で同じ語句を学ぶ組が1350組から1523組に、社会と理科の両方で学ぶ組が61組から68組になった（requests/2026-12-04-high-school-common-test-expand.json）。
-test('項目の重複：候補1811組をすべて分けてあり、二重登録3組・別の形11組・社会と理科の両方で学ぶ語句68組・中学と高校の社会の冊、高校の社会の冊どうしで学ぶ語句1523組・中学の理科と高校の物理・化学の冊、高校の物理と化学の冊で学ぶ語句157組・物理と化学で練習する同じ計算1問', () => {
+test('項目の重複：候補1815組をすべて分けてあり、二重登録3組・別の形11組・社会と理科の両方で学ぶ語句68組・中学と高校の社会の冊、高校の社会の冊どうしで学ぶ語句1523組・中学の理科と高校の物理・化学の冊、高校の物理と化学の冊で学ぶ語句157組・物理と化学で練習する同じ計算1問', () => {
   const rows = result.overlaps.sets.filter((set) => set.candidates)
     .map((set) => [set.label, set.candidates, set.duplicate.length, set.form.length, set.same.length, set.different])
   assert.deepEqual(rows, [
@@ -97,7 +99,8 @@ test('項目の重複：候補1811組をすべて分けてあり、二重登録3
     ['英文法', 5, 2, 1, 0, 2],
     ['語源', 12, 0, 0, 0, 12],
     // 2026-12-23、会話表現で和訳が同じになる言い方の7組（お礼への返事の3つ など）。使う相手・場面がちがうので別の表現（requests/2026-12-23-conversation-story.json）。
-    ['会話表現', 7, 0, 0, 0, 7],
+    // 2026-12-24、足した72表現で4組（人数のたずね方の2つ、感想のたずね方の2つ など）増えた。どれも別の表現（requests/2026-12-24-conversation-real-turns.json）。
+    ['会話表現', 7 + 3 + 1, 0, 0, 0, 7 + 3 + 1],
     // 2026-12-05、共通テストの評価で見つけた抜けを埋めた語句57語で、中学と高校の社会で同じ語句を学ぶ組が1667組から1674組に、物理・化学と中学の理科で学ぶ組が157組から158組になった（exam-90）。
     // 2026-12-06、追試験の社会で見つけた抜けを埋めた語句44語で、中学と高校の社会で同じ語句を学ぶ組が1685組になった（fresh-social-90）。
     ['社会の重要語句', 1685, 0, 0, 1685, 0],

@@ -356,6 +356,10 @@ export const OTHER_PAIRS = {
   'conversation:do-you-mind-if|is-it-all-right-if': diff('similar', '許可を求める言い方。Do you mind if ~? は「気にしますか」と聞くので、よいときの返事が No になる'),
   'conversation:never-mind|no-worries': diff('similar', 'Never mind. は「気にしないで・もういいよ」と話を打ち切るときにも使い、No worries. はお礼・おわびへの気軽な返事'),
   'conversation:what-if|what-would-you-do-if': diff('similar', 'What if ~? は「もし〜だったらどうなる」と場合を持ち出し、What would you do if ~? は相手ならどうするかを聞く'),
+  'conversation:what-can-i-do|what-should-i': diff('similar', 'What can I do for you? は相手を助ける申し出、What should I ~? は自分がするべきことをたずねる言い方'),
+  'conversation:way-to-go|we-did-it': diff('similar', 'Way to go! は成功した相手をほめ、We did it! は力を合わせた仲間どうしで喜ぶ'),
+  'conversation:how-did-you-like|how-was': diff('similar', 'How was ~? は出来事の様子を広くたずね、How did you like ~? は相手がどのくらい気に入ったかをたずねる'),
+  'conversation:for-how-many|how-many-in-party': diff('similar', '人数のたずね方。For how many people? は予約の電話などで広く使い、How many in your party? は店の人が来た客に聞く'),
   // 2026-12-18 英和辞書の抜けを埋めた見出し語の組（requests/2026-12-18-dictionary-basic-word-gaps.json）
   'vocab:bacteria|bacterium': form('bacterium は bacteria の単数形。bacteria（準1級）は複数形で「細菌」をまとめて言い、bacterium（1級）は細菌1つを言う。辞書で単数形を引けるように見出しにした'),
   'vocab:chord|cord': diff('spelling', 'chord（和音）と cord（ひも・電気のコード）は同じ発音でつづりの h だけが違う別の語。カタカナではどちらもコードになり、訳語が重なる'),

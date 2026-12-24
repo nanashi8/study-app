@@ -816,7 +816,8 @@
   "variants": {
     "main": {
       "j2-11": "What can I do?",
-      "s3-08": "I’ll have him get back to you"
+      "s3-08": "I’ll have him get back to you",
+      "s6-12": "it’s worth watching."
     },
     "again": {
       "j1-06": "Just call me Sora.",
@@ -864,7 +865,8 @@
       "s4-06": "You’re kidding!",
       "s4-26": "All that work paid off",
       "s5-03": "Let me think.",
-      "j2-11": "What can I do?"
+      "j2-11": "What can I do?",
+      "s6-12": "It’s worth climbing."
     }
   },
   "contrast": {

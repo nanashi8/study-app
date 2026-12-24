@@ -83,7 +83,7 @@ test('利用者が見つけた、車で帰る話のあとの別れのせりふ�
 test('話し手が2人以上いる問題で、返事をするのは、その返事の中身を言う人になっている', () => {
   // 返事は、問題のせりふで最後に話した人が言う。ベル先生の返事を Emma が、店員の返事を Emma が言っていた（2026-12-24）。
   // 話し手が2人以上いる問題を足したら、返事と気持ちを読んで、言う人をここに書く。
-  const partner = { 'j1-09': 'emma', 'j1-26': 'helen', 'j2-13': 'bell', 'j4-01': 'reed', 'j4-03': 'reed', 'j4-34': 'emma', 's2-10': 'marco', 's2-11': 'marco', 's4-01': 'reed' }
+  const partner = { 'j1-09': 'emma', 'j1-26': 'helen', 'j2-13': 'bell', 'j4-01': 'reed', 'j4-03': 'reed', 'j4-34': 'emma', 'j6-10': 'noah', 'j6-12': 'noah', 's2-10': 'marco', 's2-11': 'marco', 's4-01': 'reed', 's6-24': 'leo' }
   const speakers = (cue) => cue.map((line) => line.who).filter((who) => who !== 'you' && who !== 'scene')
   const found = CONVERSATION_TURNS.flatMap((turn) => [[turn.id, turn.cue], [`${turn.id} again`, turn.again.cue]])
     .filter(([, cue]) => new Set(speakers(cue)).size > 1).map(([id, cue]) => [id, speakers(cue).at(-1)])

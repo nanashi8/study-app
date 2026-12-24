@@ -1,5 +1,5 @@
 // 会話表現の教材の、登場人物とのやり取りで変わる仲（requests/2026-12-23-conversation-flow-relations.json の relations・widening）。
-//   ・気持ちを選ぶ選択が、全67場面の終わりと、仲が深まると開く12場面にあり、3つの言い方はその時までに学んだ表現だけで作る
+//   ・気持ちを選ぶ選択が、全部の場面の終わりと、仲が深まると開く12場面にあり、3つの言い方はその時までに学んだ表現だけで作る
 //   ・主人公と各人・人どうしの仲は、選んだ気持ちと会いに行った回数だけで深まる。減らず、英語をまちがえても変わらない
 //   ・仲が深まると、会話の続き・さそい・場面の全部が実際に開き、選び方によって開かないこともある
 //   ・仲の数値は画面に出さず、広がりがなくても全部の表現を学べる
@@ -72,13 +72,14 @@ function shown(expression, text) {
 }
 // 主語・時制・数で形が変わる表現の、変わらない部分
 const CORE = {
+  'worth-ing': /it’s worth \w+ing/,
   'good-at': /good at/, 'say-hello': /says? hello to/, 'see-you': /see you/, 'what-can-i-do': /what can i do/, 'good-time': /ha(d|ve) a good time/,
   'how-much': /how much (is|are)/, 'take-pictures': /take (a )?pictures?/, 'what-kind': /what kind of/, 'have-you-ever': /have you ever/,
   neither: /^neither (have|did|do|could|can)/, 'let-me-think': /let me think/, 'could-use': /could use/, 'by-any-chance': /by any chance/,
   'cant-help-ing': /can’t help \w+ing/, 'paid-off': /paid off/, 'if-i-were-you': /if i were you, i’d/,
 }
 
-test('気持ちの選択は全67場面の終わりと12場面の3段にあり、3つともその時までに学んだ表現を使った、ちがう言い方になっている', () => {
+test('気持ちの選択は全部の場面の終わりと12場面の3段にあり、3つともその時までに学んだ表現を使った、ちがう言い方になっている', () => {
   assert.equal(CONVERSATION_SIDES.length, 12)
   assert.equal(STEPS.length, CONVERSATION_EPISODES.length + 36)
   const wrong = []

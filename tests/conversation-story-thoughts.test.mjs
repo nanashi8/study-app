@@ -1,6 +1,6 @@
 // 会話表現の教材で、答えを聞いた相手がどう思ったかを確かめられること
 // （requests/2026-12-23-conversation-flow-relations.json の partner-thoughts）。
-//   ・全269問と、別の会話の復習269問の、3つの言い方と「わからない」の全部に、相手の気持ちがある
+//   ・全問と、別の会話の復習の全問の、3つの言い方と「わからない」の全部に、相手の気持ちがある
 //   ・気持ちの選択（場面の終わり67・仲が深まると開く場面36）の3つの言い方の全部に、相手の気持ちがある
 //   ・まずい答えの吹き出しだけに解説が付く（requests/2026-12-24-conversation-tap-explanation.json の fault-bubbles-data）
 import test from 'node:test'
@@ -24,7 +24,7 @@ function checkThought(thought, where) {
 }
 
 test('全問と全部の復習で、どの言い方にも「わからない」にも、相手の気持ちが出る', () => {
-  assert.equal(CONVERSATION_TURNS.length, 269)
+  assert.equal(CONVERSATION_TURNS.length, 341)
   let count = 0
   for (const turn of CONVERSATION_TURNS) {
     for (const type of ['turn', 'again']) {
@@ -44,7 +44,7 @@ test('全問と全部の復習で、どの言い方にも「わからない」�
       assert.equal(reviewOf(start, 0).thought, null, '答える前に気持ちが見える')
     }
   }
-  assert.equal(count, 269 * 2 * 4)
+  assert.equal(count, 341 * 2 * 4)
 })
 
 test('まずい答え（惜しい・意味がちがう）の自分の吹き出しだけに解説が付き、理由・相手の気持ち・ぴったりの言い方がそろう', () => {
@@ -74,7 +74,7 @@ test('まずい答え（惜しい・意味がちがう）の自分の吹き出�
       }
     }
   }
-  assert.equal(count, 269 * 2 * 4)
+  assert.equal(count, 341 * 2 * 4)
 })
 
 test('「わからない」と言われた気持ちが、会話の相手になる役どころの全部にある', () => {

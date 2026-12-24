@@ -1,5 +1,5 @@
 // 会話表現の教材の画面（requests/2026-12-23-conversation-story.json と 2026-12-23-conversation-flow-relations.json の screens）。
-// 中身（全269問・全場面・ルート・復習・気持ちの選択・相手の気持ち・仲）は tests/conversation-story-*.test.mjs がデータで全件を確かめる。
+// 中身（全問・全場面・ルート・復習・気持ちの選択・相手の気持ち・仲）は tests/conversation-story-*.test.mjs がデータで全件を確かめる。
 // 画面は 375px の Chromium で、英語アプリのホームから入り、答え・返事・相手の気持ち・解説・気持ちの選択・続きから・広がり・町を歩く・
 // 会いに行く・仲が深まって開いた場面・さそい・会話の中でできること・表現の一覧・記録・読み上げを順に使う。前の版で保存した記録も続きから使う。
 // 長い文は代表（いちばん長い問題と気持ちの選択）だけを開き、横にはみ出さないことを見る。
@@ -557,7 +557,7 @@ test('滞在が進んだ町は、行き先・会った人・記録が並び、�
   assert.notEqual(await page.locator('[data-conversation-day]').getAttribute('data-conversation-day'), '1')
 })
 
-test('表現の一覧は、働きごとに全349表現が並び、押した表現の会話を練習して一覧へ戻る', async () => {
+test('表現の一覧は、働きごとに全部の表現が並び、押した表現の会話を練習して一覧へ戻る', async () => {
   await openTown()
   await page.locator('[data-conversation-expressions]').click()
   await waitScreen('conversationExpressions')
