@@ -9,17 +9,19 @@ import { CONVERSATION_TURNS, conversationEpisode } from '../src/data/conversatio
 import { reviewOf, shownChoices, startPractice } from '../src/lib/conversationStory.js'
 
 const GRADES = ['best', 'okay', 'miss']
+/** 三択か、ちがう選択肢が2つの四択。 */
+const KEYS = (choices) => (choices.length === 4 ? [...GRADES, 'miss2'] : GRADES)
 const JAPANESE = /[ぁ-んァ-ヶ一-龠、。！]/
 const plain = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
-test('全部の問題と復習が、3段階の三択で、文・和訳・理由がそろっている', () => {
+test('全部の問題と復習が、3段階の三択か四択で、文・和訳・理由がそろっている', () => {
   assert.equal(CONVERSATION_TURNS.length, 269)
   for (const turn of CONVERSATION_TURNS) {
     for (const [name, content] of [['問題', turn], ['復習', turn.again]]) {
       const where = `${turn.id} ${name}`
-      assert.deepEqual(content.choices.map((choice) => choice.grade), GRADES, where)
-      assert.equal(new Set(content.choices.map((choice) => plain(choice.en))).size, 3, `${where}: 同じ文の選択肢がある`)
-      assert.equal(new Set(content.choices.map((choice) => choice.why)).size, 3, `${where}: 同じ理由がある`)
+      assert.deepEqual(content.choices.map((choice) => choice.key), KEYS(content.choices), where)
+      assert.equal(new Set(content.choices.map((choice) => plain(choice.en))).size, content.choices.length, `${where}: 同じ文の選択肢がある`)
+      assert.equal(new Set(content.choices.map((choice) => choice.why)).size, content.choices.length, `${where}: 同じ理由がある`)
       assert.match(content.goal, JAPANESE, where)
       for (const choice of content.choices) {
         assert.match(choice.en, /^[A-Z“].*[.?!…”,]$/, `${where} ${choice.grade}: ${choice.en}`)
@@ -36,10 +38,10 @@ test('全部の問題と復習が、3段階の三択で、文・和訳・理由�
   }
 })
 
-test('相手の返事は3つとも違い、最後に話した人が返す', () => {
+test('相手の返事は全部違い、最後に話した人が返す', () => {
   for (const turn of CONVERSATION_TURNS) {
     const replies = turn.choices.map((choice) => choice.reply)
-    assert.equal(new Set(replies.map((reply) => plain(reply.en))).size, 3, `${turn.id}: 返事が同じ`)
+    assert.equal(new Set(replies.map((reply) => plain(reply.en))).size, replies.length, `${turn.id}: 返事が同じ`)
     for (const reply of replies) {
       assert.match(reply.ja, JAPANESE, turn.id)
       assert.doesNotMatch(reply.en, JAPANESE, turn.id)
@@ -50,27 +52,31 @@ test('相手の返事は3つとも違い、最後に話した人が返す', () =
 })
 
 test('選択肢の並びは会話ごとに混ざり、正解がいちばん長い問題は半分をこえない', () => {
-  const places = [0, 0, 0]
+  const places = { 3: [0, 0, 0], 4: [0, 0, 0, 0] }
   for (const turn of CONVERSATION_TURNS) {
     for (let seed = 1; seed <= 12; seed += 1) {
       const session = startPractice([turn.id], { seed })
       const shown = shownChoices(session, 0)
-      assert.deepEqual(shown.map((choice) => choice.grade).sort(), [...GRADES].sort())
-      places[shown.findIndex((choice) => choice.grade === 'best')] += 1
+      assert.deepEqual(shown.map((choice) => choice.key).sort(), KEYS(turn.choices).toSorted())
+      places[shown.length][shown.findIndex((choice) => choice.grade === 'best')] += 1
       // 答え合わせも同じ並び
-      assert.deepEqual(reviewOf(session, 0).choices.map((choice) => choice.grade), shown.map((choice) => choice.grade))
+      assert.deepEqual(reviewOf(session, 0).choices.map((choice) => choice.key), shown.map((choice) => choice.key))
     }
   }
-  const total = places.reduce((sum, count) => sum + count, 0)
-  for (const count of places) assert.ok(count / total > 0.3 && count / total < 0.37, places.join(' '))
+  for (const row of Object.values(places)) {
+    const total = row.reduce((sum, count) => sum + count, 0)
+    // 問題の少ないうちは、かたよりの幅を広めに見る
+    const slack = total > 600 ? 0.04 : 0.12
+    for (const count of row) assert.ok(Math.abs(count / total - 1 / row.length) < slack, row.join(' '))
+  }
 
   for (const pick of [(turn) => turn.choices, (turn) => turn.again.choices]) {
     const share = (compare) => CONVERSATION_TURNS.filter((turn) => {
-      const [best, okay, miss] = pick(turn).map((choice) => choice.en.length)
-      return compare(best, okay, miss)
+      const [best, ...others] = pick(turn).map((choice) => choice.en.length)
+      return compare(best, others)
     }).length / CONVERSATION_TURNS.length
-    const longest = share((best, okay, miss) => best > okay && best > miss)
-    const shortest = share((best, okay, miss) => best < okay && best < miss)
+    const longest = share((best, others) => others.every((length) => best > length))
+    const shortest = share((best, others) => others.every((length) => best < length))
     assert.ok(longest <= 0.5, `正解がいちばん長い ${(longest * 100).toFixed(1)}%`)
     assert.ok(shortest <= 0.5, `正解がいちばん短い ${(shortest * 100).toFixed(1)}%`)
   }

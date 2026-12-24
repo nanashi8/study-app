@@ -20,15 +20,20 @@ import { CONVERSATION_PEOPLE, CONVERSATION_PLACES } from '../../src/data/convers
 import { CONVERSATION_FUNCTION_GROUPS, CONVERSATION_SCENES } from '../../src/data/conversation/functions.js'
 import { CONVERSATION_SIDES } from '../../src/data/conversation/sides.js'
 import { CONVERSATION_SKILLS, CONVERSATION_STAYS } from '../../src/data/conversation/stays.js'
+import { CONVERSATION_PLANS } from '../../src/data/conversation/talks.js'
 
 const REVIEW_PATH = new URL('../../docs/audits/conversation-story-review.json', import.meta.url)
 const fingerprint = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16)
 
-/** 読む単位の全件：問題（別の会話の復習・相手の気持ちも含む）・場面の始まりと終わりと気持ちの選択・仲が深まると開く場面・表現の解説・滞在と人とあいさつの言葉。 */
+// 選択肢の key は程度と並びから決まるので、指紋に入れない。
+const plainTurn = (turn) => ({ ...turn, choices: turn.choices.map(({ key, ...choice }) => choice), again: { ...turn.again, choices: turn.again.choices.map(({ key, ...choice }) => choice) } })
+
+/** 読む単位の全件：問題（別の会話の復習・相手の気持ちも含む）・場面の始まりと終わりと気持ちの選択・場面ごとの進み（talk:。足した問いと分かれ道）・仲が深まると開く場面・表現の解説・滞在と人とあいさつの言葉。 */
 export function conversationReviewUnits() {
   return new Map([
-    ...CONVERSATION_TURNS.map((turn) => [turn.id, turn]),
-    ...CONVERSATION_EPISODES.map(({ turns, ...episode }) => [episode.id, { ...episode, turns: turns.map((turn) => turn.id) }]),
+    ...CONVERSATION_TURNS.map((turn) => [turn.id, plainTurn(turn)]),
+    ...CONVERSATION_EPISODES.map(({ turns, items, kind, ...episode }) => [episode.id, { ...episode, turns: turns.map((turn) => turn.id) }]),
+    ...Object.values(CONVERSATION_PLANS).map((plan) => [`talk:${plan.episode}`, plan]),
     ...CONVERSATION_SIDES.map((side) => [side.id, side]),
     ...CONVERSATION_EXPRESSIONS.map((item) => [`x:${item.id}`, item]),
     ...Object.values(CONVERSATION_STAYS).map((stay) => [`stay:${stay.id}`, stay]),
@@ -73,12 +78,32 @@ function show(turn) {
   ].join('\n')
 }
 
+/** 場面の進み：足した問いと分かれ道を、出る順に並べる。 */
+function showPlan(plan) {
+  const line = ({ who, en, ja }) => `  ${nameOf(who)}: ${en ?? ''} ／ ${ja}`
+  const talks = new Map(plan.talks.map((talk) => [talk.id, talk]))
+  const showTalk = (id) => {
+    const talk = talks.get(id)
+    return [
+      `・${id}`,
+      ...talk.cue.map(line),
+      `  ＞ ${talk.goal}`,
+      ...talk.choices.map((choice) => `  [${choice.key}] ${choice.en} ／ ${choice.ja}\n      返事: ${choice.reply.en} ／ ${choice.reply.ja}${choice.why ? `\n      理由: ${choice.why}` : ''}${choice.thought ? `\n      気持ち: ${choice.thought}` : ''}${choice.invite ? `\n      さそい（${choice.invite.to}）: ${choice.invite.line.en} ／ ${choice.invite.line.ja}` : ''}`),
+      ...Object.entries(talk.routes ?? {}).flatMap(([route, items]) => [`  ── 道 ${route}`, ...items.map((item) => showTalk(item.id))]),
+    ].join('\n')
+  }
+  return [`■ talk:${plan.episode}（${plan.kind}）`, ...plan.items.map((item) => (item.type === 'turn' ? `・${item.id}（場面の問題）` : showTalk(item.id)))].join('\n')
+}
+
 const runDirectly = Boolean(process.argv[1]) && import.meta.url === pathToFileURL(process.argv[1]).href
 if (runDirectly) {
   const [mode, ...ids] = process.argv.slice(2)
   const ledger = readConversationReview()
   if (mode === '--show') {
-    console.log(CONVERSATION_TURNS.filter((turn) => ids.includes(turn.id) || ids.includes(turn.episode)).map(show).join('\n\n'))
+    console.log([
+      ...CONVERSATION_TURNS.filter((turn) => ids.includes(turn.id) || ids.includes(turn.episode)).map(show),
+      ...Object.values(CONVERSATION_PLANS).filter((plan) => ids.includes(plan.episode) || ids.includes(`talk:${plan.episode}`)).map(showPlan),
+    ].join('\n\n'))
   } else if (mode === '--stamp') {
     const units = conversationReviewUnits()
     const targets = ids.includes('all') ? [...units.keys()] : ids

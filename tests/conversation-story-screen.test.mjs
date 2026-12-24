@@ -13,12 +13,14 @@ import { CONVERSATION_EPISODES, CONVERSATION_EXPRESSIONS, CONVERSATION_TURNS, co
 import { CONVERSATION_FUNCTION_GROUPS } from '../src/data/conversation/functions.js'
 import { CONVERSATION_SIDES, conversationSide } from '../src/data/conversation/sides.js'
 import {
+  episodeQuestions,
   finishSession,
   latestThought,
   openInvites,
   openScenes,
   openSides,
   peopleWithMore,
+  reviewOf,
   sessionBlocks,
   startScene,
   startSide,
@@ -26,7 +28,7 @@ import {
   visitablePeople,
 } from '../src/lib/conversationStory.js'
 import { emptyConversationStay, emptyConversationStory } from '../src/lib/conversationStoryState.js'
-import { play } from './conversation-story-play.mjs'
+import { answerFor, play } from './conversation-story-play.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTH = 375
@@ -106,13 +108,13 @@ async function pick(index) {
 }
 
 /** いまの問題に、指定した出来の言い方で答える。 */
-async function answer(grade) {
+async function answer(grade, route = 0) {
   if (grade === 'unknown') await page.getByRole('button', { name: /わからない/u }).click()
   else {
-    const { item } = await answerRow()
-    const turn = conversationTurn(item.id)
-    const source = item.type === 'again' ? turn.again : turn
-    const { en } = source.choices.find((choice) => choice.grade === grade)
+    // 分かれ道の「ぴったり」は、どの道を選んでもよい（ここでは route 番目の道）
+    const { session } = await story()
+    const key = answerFor(session, grade, route)
+    const { en } = reviewOf(session, session.cursor).choices.find((choice) => choice.key === key)
     await page.locator('[data-conversation-choice]').filter({ hasText: en }).first().click()
   }
   await settle()
@@ -217,7 +219,7 @@ test('英語アプリのホームから入り、着いた日は行き先が1つ�
   await page.locator('[data-conversation-scene="j1-airport"]').click()
   await waitScreen('conversationPlay')
   const { turns, end, moment } = conversationEpisode('j1-airport')
-  assert.equal(await page.locator('[data-conversation-choice]').count(), 3)
+  assert.equal(await page.locator('[data-conversation-choice]').count(), turns[0].choices.length)
 
   // ちがう言い方：相手がとまどいながら助け、言い直して、会話が続く
   await answer('miss')
@@ -229,25 +231,41 @@ test('英語アプリのホームから入り、着いた日は行き先が1つ�
   await checkLayout('まちがえたあと')
   await proceed()
 
-  // 惜しい言い方：ぴったりとはちがう返事が返る
-  await answer('okay')
-  assert.ok((await chat()).includes(turns[1].choices.find((choice) => choice.grade === 'okay').reply.en))
-  await checkFault('okay', turns[1].choices)
-
-  // 途中でやめても、町の画面の「続きから」で同じ所から始まる
-  await go('conversation')
-  await page.locator('[data-conversation-continue]').click()
-  await waitScreen('conversationPlay')
-  assert.equal((await answerRow()).cursor, 1)
-  await proceed()
-  for (let index = 2; index < turns.length; index += 1) {
-    await answer(index === 2 ? 'unknown' : 'best')
-    assert.equal(await page.locator('[data-conversation-fault]').count(), 2, 'ぴったり・わからないで吹き出しの色が変わっている')
-    if (index === 2) {
-      assert.ok((await chat()).includes('You can say'), '「わからない」で相手が言い方を教えない')
+  // 場面の問題のほかに、会話を続ける問いと分かれ道もはさまる。2つ目の問題は惜しい言い方、3つ目は「わからない」で答える
+  const grades = { [turns[1].id]: 'okay', [turns[2].id]: 'unknown' }
+  let faults = 1
+  let forks = 0
+  let asked = 1
+  for (let left = (await answerRow()).total - 1; left > 0; left -= 1) {
+    const { item, cursor } = await answerRow()
+    const grade = grades[item.id] ?? 'best'
+    const { route } = reviewOf((await story()).session, cursor).choices.find((choice) => choice.route) ?? {}
+    await answer(grade)
+    asked += 1
+    if (route) {
+      // 分かれ道を選ぶと、その道の問いが足される
+      forks += 1
+      left = (await answerRow()).total - cursor
+      await checkLayout('分かれ道の答え合わせ')
     }
+    if (grade === 'okay') {
+      // 惜しい言い方：ぴったりとはちがう返事が返る
+      faults += 1
+      assert.ok((await chat()).includes(turns[1].choices.find((choice) => choice.grade === 'okay').reply.en))
+      await checkFault('okay', turns[1].choices)
+      // 途中でやめても、町の画面の「続きから」で同じ所から始まる
+      await go('conversation')
+      await page.locator('[data-conversation-continue]').click()
+      await waitScreen('conversationPlay')
+      assert.equal((await answerRow()).cursor, cursor)
+    } else {
+      assert.equal(await page.locator('[data-conversation-fault]').count(), faults, 'ぴったり・わからないで吹き出しの色が変わっている')
+    }
+    if (grade === 'unknown') assert.ok((await chat()).includes('You can say'), '「わからない」で相手が言い方を教えない')
     await proceed()
   }
+  assert.equal(forks, 1, '分かれ道が1つ出ない')
+  assert.equal(asked, episodeQuestions(conversationEpisode('j1-airport')), '1回の会話であなたが話す回数')
   const farewell = await chat()
   assert.ok(['best', 'okay', 'miss'].some((grade) => farewell.includes(end[grade].en)), '別れのせりふが出ない')
 
@@ -279,7 +297,7 @@ test('英語アプリのホームから入り、着いた日は行き先が1つ�
   assert.ok(await page.locator('[data-conversation-wider]').count() > 0, '広がったことが出ない')
   assert.equal(await page.locator('[data-conversation-next-scene]').count(), 1)
   assert.deepEqual(stays.first.order, ['j1-airport'])
-  assert.deepEqual(stays.first.hearts, { 'j1-airport': [1] })
+  assert.deepEqual(stays.first.hearts, { 'j1-airport': [1], 'j1-airport:f': [0] })
   assert.equal(stays.first.queue.length, 3, '惜しい・ちがう・わからないの3問が、言い直しを待つ')
   await checkLayout('場面の結果')
   await page.locator('[data-conversation-to-town]').click()
@@ -438,6 +456,7 @@ test('前の版で保存した記録（気持ちも会いに行った回数も�
   const { hearts: _none, visits: _zero, ...oldEmpty } = emptyConversationStay()
   const { picks: _picks, ...oldSession } = startScene('first', lived, openScenes('first', lived)[0].id, { seed: 7 })
   // 前の版は、最後の問題に答えた所で途中の会話が終わった
+  oldSession.items = oldSession.items.filter((item) => item.type === 'turn' || item.type === 'again')
   const oldStory = { stay: 'first', showJa: true, stays: { first: oldStay, second: oldEmpty }, session: { ...oldSession, answers: oldSession.items.map(() => 'best'), cursor: oldSession.items.length - 1 } }
   await go('home')
   await page.evaluate((value) => window.__story.setState({ conversationStory: value }), oldStory)
@@ -517,7 +536,9 @@ test('滞在が進んだ町は、行き先・会った人・記録が並び、�
   const row = page.locator('[data-conversation-scene]').first()
   const [, own, review = '0'] = (await row.innerText()).match(/・(\d+)問(?:＋復習(\d+)問)?/u)
   const planned = startScene('first', stays.first, await row.getAttribute('data-conversation-scene')).items
-  assert.equal(Number(own) + Number(review), planned.length)
+  const place = conversationEpisode(await row.getAttribute('data-conversation-scene'))
+  assert.equal(Number(own), episodeQuestions(place))
+  assert.equal(planned.filter((entry) => entry.type !== 'again').length, place.items.length)
   assert.equal(Number(review), planned.filter((entry) => entry.type === 'again').length)
   await checkLayout('進んだ町')
   await page.locator('[data-conversation-record-toggle]').click()
@@ -527,7 +548,7 @@ test('滞在が進んだ町は、行き先・会った人・記録が並び、�
   await waitScreen('conversationPlay')
   const { item, total } = await answerRow()
   assert.equal(item.type, 'turn')
-  assert.equal(total, conversationEpisode('j1-store').turns.length, 'もう一度開いた場面に、寄り道の復習がまざる')
+  assert.equal(total, conversationEpisode('j1-store').items.length, 'もう一度開いた場面に、寄り道の復習がまざる')
   // もう一方の滞在に切り替えても、進み具合は別々に残る
   await openTown({ stays })
   await page.locator('[data-conversation-stay="second"]').click()
@@ -568,7 +589,7 @@ test('表現の一覧は、働きごとに全349表現が並び、押した表�
   assert.equal(await page.locator('[data-conversation-stage="senior"]').getAttribute('aria-selected'), 'true')
 })
 
-test('長い問題でも375pxからはみ出さず、3つの言い方が全部見える所にある', async () => {
+test('長い問題でも375pxからはみ出さず、選ぶ言い方が全部見える所にある', async () => {
   const size = (turn) => turn.choices.reduce((sum, choice) => sum + choice.en.length, 0)
   const cue = (turn) => turn.cue.reduce((sum, line) => sum + (line.en?.length ?? 0) + line.ja.length, 0)
   const longest = (measure) => [...CONVERSATION_TURNS].sort((a, b) => measure(b) - measure(a))[0]
@@ -578,7 +599,7 @@ test('長い問題でも375pxからはみ出さず、3つの言い方が全部�
     await go('conversationPlay', { ids: [turn.id] })
     await checkLayout(`${turn.id} の問題`)
     const boxes = await page.locator('[data-conversation-choice]').evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().bottom))
-    assert.equal(boxes.length, 3)
+    assert.equal(boxes.length, turn.choices.length)
     const goal = await page.locator('[data-conversation-goal]').evaluate((element) => element.getBoundingClientRect().top)
     assert.ok(goal > 0 && Math.max(...boxes) <= 740, `${turn.id}: 選ぶ言い方が画面の外にある`)
     await page.locator('[data-conversation-choice]').first().click()

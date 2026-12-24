@@ -53,7 +53,10 @@ export default scenes({
         ], 'パスポートを手渡しながら答える',
         ['Sure. Here you are.', 'はい。どうぞ。', 'Thank you. Everything looks fine.', 'ありがとうございます。問題ありませんね。', '物を手渡すときの決まり文句が Here you are. Sure. は May I ~? への気持ちのよい返事になる。'],
         ['Yes, you may look at it.', 'はい、見てもよろしい。', 'Well... could you hand it to me, please? ... Thank you.', 'ええと…こちらに渡していただけますか。…ありがとうございます。', '文は正しいが、上の立場から許可を出すように聞こえる。手渡す場面では Here you are. と言う。'],
-        ['Here we are.', 'さあ、着きました。', 'Yes, you have arrived! But I need your passport. You mean, "Here you are," right?', 'ええ、着きましたね。でもパスポートが必要です。「どうぞ」と言いたかったのですね。', 'Here we are. は目的地に着いたときの言葉。物を渡すときは we ではなく you を使う。'],
+        [
+          ['Here we are.', 'さあ、着きました。', 'Yes, you have arrived! But I need your passport. You mean, "Here you are," right?', 'ええ、着きましたね。でもパスポートが必要です。「どうぞ」と言いたかったのですね。', 'Here we are. は目的地に着いたときの言葉。物を渡すときは we ではなく you を使う。'],
+          ['Sure. I can see it from here.', 'はい。ここから見えます。', 'Can you? But I need to see it. Could you hand it to me?', '見えますか。でも、見る必要があるのは私です。手わたしていただけますか。', 'see には「見える」「見る」の意味がある。May I see ~? は「見せてください」という頼みなので、物を手わたす。', '見えているのは分かった。私に見せてほしいんだが。'],
+        ],
         {
           s: '授業中、となりの席のLeoが小声で話しかけてきた。',
           q: ['leo', 'May I use your eraser?', '消しゴムを使ってもいい？'],
@@ -67,7 +70,10 @@ export default scenes({
         ], '1年間いることを伝える',
         ['For one year. I’m a student.', '1年間です。学生です。', 'I see. Enjoy your school life here.', 'なるほど。ここでの学校生活を楽しんでください。', 'How long ~?（どのくらいの間）には期間で答える。for one year で「1年間」。'],
         ['Long. Very long.', '長いです。とても長いです。', 'I need to know the number. Six months? One year? ... One year. OK.', '数字で知りたいのです。6か月？ 1年？…1年ですね。分かりました。', '聞かれているのは具体的な期間。「長い」だけでは答えになりきらず、もう一度聞かれてしまう。'],
-        ['It’s about ten kilometers from here.', 'ここから10キロくらいです。', 'Oh, that’s a distance. I’m asking about time. Six months? One year?', 'それは距離ですね。期間を聞いているのですよ。6か月ですか、1年ですか。', '10キロは距離で、How far ~? への答え。How long ~? は時間の長さをたずねている。'],
+        [
+          ['It’s about ten kilometers from here.', 'ここから10キロくらいです。', 'Oh, that’s a distance. I’m asking about time. Six months? One year?', 'それは距離ですね。期間を聞いているのですよ。6か月ですか、1年ですか。', '10キロは距離で、How far ~? への答え。How long ~? は時間の長さをたずねている。'],
+          ['I’m staying with a family.', '家族の家にいます。', 'That’s the place. I need the time. How many months or years?', 'それは場所ですね。知りたいのは期間です。何か月、または何年ですか。', '泊まる場所の答え。How long ~? には期間を答える。', '場所はもう聞いた。知りたいのは長さなんだ。'],
+        ],
         {
           s: '公園で会ったヒルさんと、週末の旅行の話になった。',
           q: ['hill', 'I see. So you’re going to the lake! How long are you going to stay there?', 'なるほど、湖へ行くのかい。どのくらいいる予定なの？'],
@@ -82,7 +88,10 @@ export default scenes({
         ], '初対面のあいさつを返す',
         ['Nice to meet you, too, Mrs. Carter.', 'こちらこそ、はじめまして、カーターさん。', 'Oh, what a polite student! I’m so happy you’re here.', 'まあ、なんて礼儀正しいの！来てくれて本当にうれしいわ。', 'Nice to meet you. には too を付けて返す。大人には Mrs. ~ のように敬称を付ける。'],
         ['Hey, Helen. What’s up?', 'やあ、ヘレン。調子どう？', 'Haha, you’re very friendly! With adults, though, "Nice to meet you, too" is a safer start.', 'あはは、とても気さくね！でも大人には「こちらこそ、はじめまして」と始めるほうが安心よ。', '友だちどうしのくだけた言い方。初対面の大人にいきなり使うと、なれなれしく聞こえる。'],
-        ['Nice to see you again.', 'またお会いできてうれしいです。', 'Again? Have we met before? Oh, you mean, "Nice to meet you, too"!', '「また」？前に会ったかしら？ああ、「こちらこそ、はじめまして」と言いたかったのね！', 'again（また）は2回目からのあいさつ。初対面では meet を使う。'],
+        [
+          ['Nice to see you again.', 'またお会いできてうれしいです。', 'Again? Have we met before? Oh, you mean, "Nice to meet you, too"!', '「また」？前に会ったかしら？ああ、「こちらこそ、はじめまして」と言いたかったのね！', 'again（また）は2回目からのあいさつ。初対面では meet を使う。'],
+          ['Nice talking to you.', 'お話しできてよかったです。', 'Are you leaving already? We’ve just met! You mean, "Nice to MEET you, too," right?', 'もう行ってしまうの？会ったばかりよ！「はじめまして」のことよね？', '話し終えて別れるときのあいさつ。初めて会ったときは Nice to meet you, too.', 'あら、もうお別れなのかしら。'],
+        ],
         {
           s: '美術部を見に行くと、部員の生徒が迎えてくれた。',
           q: ['student', 'Hello. I’m Alex, from the art club. Nice to meet you.', 'こんにちは。美術部のアレックスです。はじめまして。'],
@@ -95,7 +104,10 @@ export default scenes({
         ], '長かったけれど楽しかったと感想を言う',
         ['It was long, but I enjoyed the movies.', '長かったけれど、映画を楽しみました。', 'That’s good! You can sleep in the car if you’re tired.', 'それはよかった！疲れていたら車で寝ていいわよ。', 'How was ~? は感想をたずねている。感想に一言足すと、会話がはずむ。'],
         ['It was twelve hours and thirty minutes long.', '12時間30分でした。', 'Wow, that’s long! I hope you enjoyed it. You can sleep in the car if you’re tired.', 'わあ、長いわね。楽しめたならいいけれど。疲れていたら、車で寝ていいわよ。', '時間の長さは How long ~? への答え。感想を聞かれているので、少しずれている。'],
-        ['By plane.', '飛行機で来ました。', 'Haha, I know you came by plane! I mean, was it good or bad?', 'あはは、飛行機なのは知っているわ！よかったか、悪かったかを聞いたのよ。', 'By plane. は How did you come?（どうやって来たか）への答え。How was ~? は「どうだった？」。'],
+        [
+          ['I came here by plane.', '飛行機で来ました。', 'Haha, I know you came by plane! I mean, was it good or bad?', 'あはは、飛行機なのは知っているわ！よかったか、大変だったかを聞いたのよ。', '来た方法の答え。How was ~? は感想をたずねている。'],
+          ['It leaves at nine.', '9時に出発します。', 'Another flight? You’ve just arrived! I mean, did you enjoy it?', '別の便？着いたばかりよ！空の旅は楽しかった？', '出発する時刻の答え。時刻を聞くなら What time ~? になる。', 'もう帰る飛行機の話？来たばかりなのに。'],
+        ],
         {
           s: '月曜の朝、教室でEmmaと顔を合わせた。',
           q: ['emma', 'Good morning, Sora! How was your weekend?', 'おはよう、Sora！週末はどうだった？'],
@@ -124,7 +136,10 @@ export default scenes({
         ], '迎えてくれたことにお礼を言う',
         ['Thank you. I’m glad to be here.', 'ありがとうございます。ここに来られてうれしいです。', 'That’s nice to hear. This is my son, Noah.', 'そう言ってくれてうれしいよ。息子のNoahだ。', 'Welcome to ~. には Thank you. と返し、うれしい気持ちを添えると自然。'],
         ['OK. Where’s my room? I want to sleep.', '分かりました。部屋はどこですか。寝たいです。', 'Oh, it’s upstairs. You must be tired. This is my son, Noah.', 'ああ、2階だよ。疲れているんだね。息子のNoahだ。', '用件としては通じるが、歓迎の言葉に何も返していない。まずお礼を言うと感じがよい。'],
-        ['You’re welcome.', 'どういたしまして。', 'Haha, I should say that! When we say "welcome," you can just say, "Thank you."', 'あはは、それは私の言葉だよ！「ようこそ」には「ありがとう」でいいんだよ。', 'You are welcome. はお礼を言われたときの返事。同じ welcome でも使う場面がちがう。'],
+        [
+          ['You’re welcome.', 'どういたしまして。', 'Haha, I should say that! When we say "welcome," you can just say, "Thank you."', 'あはは、それは私の言葉だよ！「ようこそ」には「ありがとう」でいいんだよ。', 'You are welcome. はお礼を言われたときの返事。同じ welcome でも使う場面がちがう。'],
+          ['Welcome! Please come in.', 'ようこそ！どうぞお入りください。', 'Haha, this is our home! We say "welcome" to YOU. So, are you glad to be here?', 'あはは、ここは私たちの家だよ！「ようこそ」と言うのは、私たちのほうだ。来てうれしいかい？', '迎える側が言う文。迎えられたあなたが言うと、立場が入れかわる。', 'おや、私がお客さんになったみたいだ。'],
+        ],
         {
           s: 'カフェに新しくできた庭の席へ、店主が案内してくれた。',
           q: ['olsen', 'Welcome to our new garden! We opened it last week.', '新しい庭の席へようこそ！先週、開いたんですよ。'],
@@ -138,7 +153,10 @@ export default scenes({
         ], '呼び名を伝える',
         ['Please call me Sora.', 'Soraって呼んでね。', 'OK, Sora! I love video games. Let’s play together!', '分かった、Sora！ぼく、テレビゲームが大好きなんだ。いっしょにやろう！', '呼び名を伝える決まった形が call me ~。自己紹介でそのまま使える。'],
         ['My full name is on my passport.', '私の正式な名前はパスポートに書いてあります。', 'Umm... that’s too long for me! I’ll call you Sora. Let’s play video games together!', 'うーん…ぼくには長すぎるよ！Soraって呼ぶね。いっしょにテレビゲームをやろう！', '名前のことだとは伝わるが、呼び名を聞かれているのに答えになっていない。'],
-        ['Please call me at seven.', '7時に電話してね。', 'On the phone? But you live here! You mean, "Please call me Sora"?', '電話で？ここに住むのに！「Soraって呼んで」ってこと？', 'call me at seven は「7時に電話して」。call me の後ろに呼び名を置く。'],
+        [
+          ['Please call me at seven.', '7時に電話してね。', 'On the phone? But you live here! You mean, "Please call me Sora"?', '電話で？ここに住むのに！「Soraって呼んで」ってこと？', 'call me at seven は「7時に電話して」。call me の後ろに呼び名を置く。'],
+          ['I’ll call you Noah.', 'あなたをNoahと呼ぶね。', 'Yes, that’s my name! But what’s YOUR name?', 'うん、それがぼくの名前！でも、「きみの」名前は？', '相手の呼び方の答え。What should I call you? は、あなたの呼び方をたずねている。', 'ぼくの名前は、もう言ったよ。'],
+        ],
         {
           s: 'サッカー部の練習を見ていると、となりのクラスの生徒が話しかけてきた。',
           q: ['student', 'I’m Christopher, but everyone calls me Chris. What’s your name?', 'クリストファーだけど、みんなクリスって呼ぶよ。きみの名前は？'],
@@ -152,7 +170,10 @@ export default scenes({
         ], 'くつろぐようにすすめられて答える',
         ['Thank you, Mr. Carter. What a nice room!', 'ありがとうございます、カーターさん。すてきなお部屋ですね。', 'I’m happy you like it. Would you like some juice?', '気に入ってくれてうれしいよ。ジュースはどう？', 'make yourself at home は「自分の家のように楽にして」。お礼と、部屋をほめる一言で返すと打ちとける。'],
         ['Yes, I will.', 'はい、そうします。', 'Good! Don’t be shy. Would you like some juice?', 'いいね！遠慮はいらないよ。ジュースはどう？', 'まちがいではないが、指示に従うように聞こえる。好意にはお礼で返す。'],
-        ['I’m sorry, but I can’t make a house for you.', 'すみませんが、家は作れません。', 'Haha! You don’t need to build a house. I mean, please relax.', 'あはは！家を建てなくていいんだよ。「くつろいで」という意味さ。', 'make は「作る」ではなく「〜の状態にする」。at home は「くつろいで」という意味。'],
+        [
+          ['Thank you. I made it at home.', 'ありがとうございます。家で作りました。', 'You made something? What is it? I mean, please sit down and relax.', '何か作ったのかい？何だろう。いや、すわってくつろいでね、という意味だよ。', 'make yourself at home は「くつろぐ」というひとまとまりの言い方。「家で作る」ではない。'],
+          ['Thank you. I’m going home now.', 'ありがとうございます。もう家に帰ります。', 'Already? But you’ve just arrived! Please sit down and relax.', 'もう？着いたばかりじゃないか！すわって、くつろいでね。', 'home だけを聞いて「家に帰る」と取りちがえている。', '帰ってしまうのかい？今日からここが家なのに。'],
+        ],
         {
           s: 'Graceの家に遊びに行くと、玄関で迎えてくれた。',
           q: ['grace', 'Come in! Please make yourself at home.', '入って！くつろいでね。'],
@@ -167,7 +188,10 @@ export default scenes({
         ], 'お礼を言われて答える',
         ['You’re welcome. I hope you like it.', 'どういたしまして。気に入ってもらえるとうれしいです。', 'We love it! Let’s put it on the wall.', 'とても気に入ったよ！壁に飾ろう。', 'お礼への返事は You’re welcome. I hope you like it. はプレゼントを渡すときによく添える。'],
         ['It was cheap. I got it at a small shop.', '安かったんです。小さな店で買いました。', 'Oh... but it’s beautiful, and we love it! Let’s put it on the wall.', 'おや…でもきれいだし、とても気に入ったよ！壁に飾ろう。', '日本語の「つまらない物ですが」の気持ちでも、英語では「安物だ」と聞こえてしまう。You’re welcome. と素直に受ける。'],
-        ['Yes, please.', 'はい、お願いします。', '"Yes, please"? You gave it to us! Then you say, "You’re welcome."', '「お願いします」？くれたのはきみだよ！そういうときは「どういたしまして」と言うんだ。', 'Yes, please. は何かをすすめられて受けるときの返事。お礼への返事にはならない。'],
+        [
+          ['Yes, please.', 'はい、お願いします。', '"Yes, please"? You gave it to us! Then you say, "You’re welcome."', '「お願いします」？くれたのはきみだよ！そういうときは「どういたしまして」と言うんだ。', 'Yes, please. は何かをすすめられて受けるときの返事。お礼への返事にはならない。'],
+          ['Thank you. I like it very much.', 'ありがとうございます。とても気に入りました。', 'You gave it to us, Sora! WE are the happy ones. Then you can say, "You’re welcome."', 'くれたのはきみだよ、Sora！喜んでいるのは「私たち」だ。そういうときは「どういたしまして」だよ。', 'もらった人が言う文。わたしたあなたが、お礼を言われている。', 'もらったのは、私たちのほうなんだが。'],
+        ],
         {
           s: 'Noahの宿題を手伝ったら、お礼に絵をかいてくれた。',
           q: ['noah', 'Thank you for your help! This is for you.', '手伝ってくれてありがとう！これ、どうぞ。'],
@@ -196,14 +220,17 @@ export default scenes({
         ], '日本から来たことを伝える',
         ['I’m from Japan. I live with the Carters now.', '日本から来たよ。今はカーターさんの家に住んでいるんだ。', 'Japan! That’s so cool. I want to go there someday.', '日本！すごくいいね。いつか行ってみたいな。', 'Where are you from? には I’m from ~. で答える。今の住まいを足すと、話が広がる。'],
         ['Japan.', '日本。', 'Oh, Japan! That’s so cool. Tell me more later!', 'へえ、日本！すごくいいね。あとでもっと聞かせてね！', '通じるが、初対面では文で答えるほうが感じがよい。'],
-        ['I’m here, in front of the blackboard with Ms. Reed.', 'ここにいるよ。黒板の前、リード先生のとなり。', 'Haha, yes, you’re here! I mean, what country do you come from?', 'あはは、そうだね、ここにいるね！どこの国から来たのか、ってこと。', 'from（〜から）が付くと出身を聞く文になる。Where are you?（どこにいるの？）とは別の質問。'],
+        [
+          ['I’m from the airport.', '空港から来ました。', 'From the airport? Today? I mean, what country do you come from?', '空港から？今日？そうじゃなくて、どこの国の出身なの？', 'Where are you from? は出身をたずねる決まった文。さっきまでいた場所は答えない。'],
+          ['I live near the park.', '公園の近くに住んでいるよ。', 'That’s your new house, right? But where did you live before?', 'それは新しい家だよね？その前は、どこに住んでいたの？', '今の住まいの答え。Where do you live? と聞かれたときに使う。', '今の家じゃなくて、どこから来たのか知りたいな。'],
+        ],
         {
           s: '駅のベンチで、となりに座った旅行中の人が話しかけてきた。',
           q: ['tourist', 'You speak English well. Where are you from?', '英語が上手ですね。ご出身はどちらですか。'],
           g: '出身を伝える',
           b: ['Thank you. I’m from Japan. And you?', 'ありがとうございます。日本の出身です。あなたは？', 'ほめられたお礼と、聞き返しまでできると会話が続く。'],
           o: ['From Japan.', '日本からです。', '意味は伝わるが、短すぎて話を終わらせたいように聞こえる。'],
-          m: ['I’m from the bus stop in front of the park.', '公園の前のバス停から来ました。', '直前にいた場所ではなく、出身の国や町を聞かれている。'],
+          m: ['Thank you. I’m going to Lake City.', 'ありがとうございます。レイクシティへ行くところです。', 'これから行く所の答え。Where are you going? と聞かれたときに使う。'],
         }),
         t('j1-10', ['how-do-you-say'], [
           ['reed', 'Sora, please tell us about your hobby.', 'Sora、趣味について話してください。'],
@@ -211,7 +238,10 @@ export default scenes({
         ], '「駒」の英語での言い方をたずねる',
         ['How do you say "koma" in English?', '「駒」は英語で何と言いますか。', 'Good question! We say "piece." So, you move the pieces.', 'いい質問ですね！piece と言います。その駒を動かすのですね。', '知りたい言葉を say の後ろに入れてたずねる。授業でいちばん役に立つ質問の形。'],
         ['What is "koma"?', '「駒」とは何ですか。', 'I don’t know Japanese, Sora! Do you want the English word? It’s "piece."', '私は日本語を知らないのよ、Sora！英語の言葉が知りたいの？ piece よ。', '「駒とは何か」と意味をたずねる文。英語での言い方を知りたいときは How do you say ~ in English? を使う。'],
-        ['Excuse me, do you speak any English?', 'すみませんが、英語は話せますか。', 'Of course I do! Oh, are you looking for an English word?', 'もちろん話しますよ！ああ、英語の単語を探しているの？', '先生に「英語を話しますか」と聞くのは失礼に聞こえる。知りたいのは単語の言い方。'],
+        [
+          ['Can you say "koma"?', '「駒」と言えますか。', '"Ko-ma!" Did I say it well? But do you want the English word?', '「コ・マ！」うまく言えましたか。でも、知りたいのは英語の言い方ですか。', 'say に「言えるか」とたずねる文。英語での言い方は How do you say ~ in English?'],
+          ['How do you play shogi?', '将棋はどうやって指すのですか。', 'I don’t know. You’re the shogi player! Are you looking for an English word?', '私は知りません。将棋をするのはあなたですよ！英語の言葉を探しているのですか。', '遊び方をたずねる文。知りたいのは、言葉の言い方。', 'それは、こちらが聞きたいことなのに。'],
+        ],
         {
           s: '食堂で、好きな食べ物の話になった。',
           q: ['emma', 'What Japanese food do you like?', '日本の食べ物では何が好き？'],
@@ -226,7 +256,10 @@ export default scenes({
         ], '質問したいことを先生に切り出す',
         ['Excuse me, Ms. Reed. I have a question.', 'すみません、リード先生。質問があります。', 'Yes, Sora. What is it?', 'はい、Sora。何ですか。', '先生には Excuse me と名前で呼びかけてから切り出すとていねい。'],
         ['Hey, wait.', 'ねえ、待って。', 'Yes? In class, please say, "Excuse me. I have a question." So, what is it?', 'はい？授業では「すみません、質問があります」と言いましょうね。それで、何ですか。', '友だちどうしなら通じるが、先生への呼びかけとしては乱暴に聞こえる。'],
-        ['I have no question.', '質問はありません。', 'All right... Oh, but your hand is up! You mean, "I have a question."', '分かりました…あら、でも手が挙がっていますね！「質問があります」ですね。', 'no が入ると「質問はない」と反対の意味になる。'],
+        [
+          ['I have no question.', '質問はありません。', 'All right... Oh, but your hand is up! You mean, "I have a question."', '分かりました…あら、でも手が挙がっていますね！「質問があります」ですね。', 'no が入ると「質問はない」と反対の意味になる。'],
+          ['Excuse me, Ms. Reed. I have an answer.', 'すみません、リード先生。答えがあります。', 'An answer? But I didn’t ask anything! Do you want to ask ME something?', '答え？でも、私は何も聞いていませんよ！「私に」聞きたいことがあるのですか。', 'answer は「答え」、question は「質問」。聞きたいときは question を使う。', '何の答えかしら。まだ何も聞いていないのに。'],
+        ],
         {
           s: '理科の授業で、先生の説明の途中で分からないことが出てきた。',
           q: ['bell', 'So the water turns into steam at this point.', 'つまり、この温度で水は水蒸気に変わります。'],
@@ -251,13 +284,13 @@ export default scenes({
       tags: ['school', 'meal', 'daily'],
       call: '昼休み。トレーを持って席を探していると、男の子が手をふってくれた。',
       turns: [
-        t('j1-12', ['how-about-you'], [
-          ['leo', 'Sit here! I’m Leo. I play soccer every day. I love it.', 'ここに座りなよ！ぼくはLeo。サッカーを毎日しているんだ。大好きでね。'],
-          ['leo', 'Do you like sports, Sora?', 'Sora、スポーツは好き？'],
-        ], '自分の答えを言ってから、相手にも聞き返す',
-        ['Yes. I like swimming. How about you?', 'うん、水泳が好き。きみはどう？', 'Me? I can’t swim at all! Teach me sometime.', 'ぼく？ぜんぜん泳げないんだ！今度教えてよ。', '答えたあとに How about you? と聞き返すと、会話が一方通行にならない。'],
-        ['Yes, I do. I like a lot of different sports.', 'うん、好きだよ。いろいろなスポーツが好き。', 'Nice! ... And you can ask me, too, you know! Haha.', 'いいね！…ぼくにも聞いてくれていいんだよ！あはは。', '正しい答えだが、ここで止まると、話が一方通行になる。'],
-        ['How are you?', '元気？', 'I’m good! But we were talking about sports. You mean, "How about you?"', '元気だよ！でもスポーツの話だったよね。「きみはどう？」ってことかな。', 'How are you? は体調や調子のあいさつ。聞き返すときは about が必要。'],
+        t('j1-12', ['how-about-you'], [['leo', 'Sit here! I’m Leo.', 'ここに座りなよ！ぼくはLeo。'], ['leo', 'Do you like sports, Sora?', 'Sora、スポーツは好き？']], '自分の答えを言ってから、相手にも聞き返す',
+        ['Yes. I like swimming. How about you?', 'うん、水泳が好き。きみはどう？', 'Me? I love soccer! I play every day.', 'ぼく？サッカーが大好き！毎日しているよ。', '答えたあとに How about you? と聞き返すと、会話が一方通行にならない。'],
+        ['Yes, I do. I like swimming.', 'うん、好きだよ。水泳が好き。', 'Nice! And you can ask me, too! I love soccer.', 'いいね！ぼくにも聞いてくれていいんだよ！ぼくはサッカーが大好き。', '正しい答えだが、ここで止まると、話が一方通行になる。'],
+        [
+          ['Yes. I like swimming. How are you?', 'うん、水泳が好き。元気？', 'I’m good! But we were talking about sports. Don’t you want to ask me?', '元気だよ！でもスポーツの話だったよね。ぼくには聞いてくれないの？', 'How are you? は調子をたずねるあいさつ。聞き返すときは How about you?'],
+          ['Yes. How do you like this school?', 'うん。この学校はどう？', 'I like it! But let’s talk about sports first. You can ask me about sports, too!', '気に入っているよ！でも、まずスポーツの話をしよう。ぼくにも、スポーツのことを聞いてよ！', 'How do you like ~? は感想をたずねる文。スポーツの話からそれてしまう。', 'あれ、もう学校の話？'],
+        ],
         {
           s: '図書室で、Graceが好きな本の話をしている。',
           q: ['grace', 'I like mystery stories. What do you like?', '推理小説が好きなの。あなたは？'],
@@ -266,12 +299,13 @@ export default scenes({
           o: ['Comics.', '漫画。', '答えにはなるが、話がここで切れてしまう。'],
           m: ['How is it?', 'それはどう？', '何の感想を聞いているのか分からない。相手のことを聞くなら How about you?'],
         }),
-        t('j1-13', ['me-too'], [
-          ['leo', 'I love this pizza. It’s the best thing here.', 'このピザ、大好きなんだ。ここで一番おいしいよ。'],
-        ], '自分も好きだと合わせる',
+        t('j1-13', ['me-too'], [['leo', 'And I love this pizza. It’s the best thing here!', 'それと、このピザも大好き。ここで一番おいしいよ！']], '自分も好きだと合わせる',
         ['Me, too. It’s really good.', '私も。本当においしいね。', 'Right? We’re going to be good friends!', 'だよね？ぼくたち、いい友だちになれそうだ！', '「好きだ」という文に「私も」と合わせるときは Me, too.'],
-        ['I understand.', '分かりました。', 'Haha, this isn’t a science class! You like it, too, right? Look at your plate!', 'あはは、理科の授業じゃないよ！きみも好きなんだね？お皿を見れば分かるよ！', '内容が分かったとは伝わるが、「私も好き」という気持ちは伝わらない。'],
-        ['Me, neither.', '私も好きじゃない。', 'You don’t like it? But you’re eating so fast! You mean, "Me, too."', '好きじゃないの？でもすごい速さで食べているよ！「私も」は Me, too. だよ。', 'Me, neither. は「〜ない」という文に合わせる言い方。ここでは反対の意味になる。'],
+        ['I see. You like pizza.', 'そうなんだ。ピザが好きなんだね。', 'Yes! And you? ... You like it, too? Great!', 'うん！きみは？…きみも好き？やった！', '聞いたことは伝わるが、「私も好き」という気持ちは伝わらない。'],
+        [
+          ['Me, neither.', '私も好きじゃない。', 'You don’t like it? But you’re eating so fast! You mean, "Me, too."', '好きじゃないの？でもすごい速さで食べているよ！「私も」は Me, too. だよ。', 'Me, neither. は「〜ない」という文に合わせる言い方。ここでは反対の意味になる。'],
+          ['You, too.', 'あなたもね。', 'Me? Haha, "You, too" is for "Have a nice day." You like it, right?', 'ぼくも？あはは、You, too. は「よい一日を」への返事だよ。きみも好きなんだよね？', 'You, too. は Have a nice day. などに返す文。自分のことなら Me, too.', 'ぼくが、なんだって？'],
+        ],
         {
           s: '帰り道、Emmaが空を見上げた。',
           q: ['emma', 'I like autumn best.', '私は秋がいちばん好き。'],
@@ -279,12 +313,13 @@ export default scenes({
           o: ['OK, I see. I learned something about you.', 'そうなんだ。あなたのことを1つ知ったよ。', '聞いたことは伝わるが、同じ気持ちだとは伝わらない。'],
           m: ['You, too.', 'あなたもね。', 'You, too. は Have a nice day. などへの返事。「私も」は Me, too.'],
         }),
-        t('j1-14', ['would-you-like'], [
-          ['leo', 'Would you like some of my fries?', 'ぼくのフライドポテト、少しどう？'],
-        ], 'もらいたいと答える',
+        t('j1-14', ['would-you-like'], [['leo', 'Oh, your plate is empty! Would you like some of my fries?', 'あ、お皿が空だね！ぼくのフライドポテト、少しどう？']], 'もらいたいと答える',
         ['Yes, please. They look good.', 'うん、お願い。おいしそうだね。', 'Go ahead! Take as many as you like.', 'どうぞ！好きなだけ取って。', 'Would you like ~? を受けるときは Yes, please.'],
         ['Yes, I would like some of your fries.', 'はい、あなたのフライドポテトを少しいただきたいです。', 'Wow, so formal! Just say, "Yes, please." Here you go!', 'わあ、かたいなあ！「うん、お願い」でいいんだよ。はい、どうぞ！', '正しいが、友だちどうしには長くてかたい。Yes, please. と短く言うのが自然。'],
-        ['Yes, I like fries.', 'うん、フライドポテトは好きだよ。', 'Everybody does! But I mean, "Do you want some of mine?"', 'みんな好きだよね！「ぼくのを少し食べる？」ってことだよ。', 'Do you like ~?（好きですか）への答え。Would you like ~? は「〜が欲しいですか」とすすめている。'],
+        [
+          ['Yes, I do. I like fries.', 'うん、好きだよ。フライドポテトは好き。', 'Everybody does! But do you want some now?', 'みんな好きだよね！でも、今、食べたい？', 'Do you like ~? への答え。Would you like ~? は「〜はいかが」とすすめている。'],
+          ['You’re welcome. Go ahead.', 'どういたしまして。どうぞ。', 'Haha, they’re MY fries! I’m asking you. Do you want some?', 'あはは、ぼくのポテトだよ！ぼくが聞いているんだ。少しいる？', 'すすめる側が言う文。ここでは、あなたがもらう側。', 'ぼくのポテトなんだけどな。'],
+        ],
         {
           s: '夕食のあと、ホストマザーがケーキを運んできた。',
           q: ['helen', 'Would you like some chocolate cake?', 'チョコレートケーキはいかが？'],
@@ -293,19 +328,20 @@ export default scenes({
           o: ['Yes. Give me a big piece of that cake.', 'はい。そのケーキを大きく切ってちょうだい。', '意味は通じるが、命令に聞こえる。please を使う。'],
           m: ['Yes, I do.', 'はい、そうです。', 'Would you ~? に do で答えると形が合わない。すすめられたら Yes, please.'],
         }),
-        t('j1-15', ['im-full'], [
-          ['leo', 'Do you want more? I can get another pizza for you.', 'もっと欲しい？ピザをもう1枚持ってこようか。'],
-        ], 'おなかがいっぱいなので感じよく断る',
-        ['No, thank you. I’m full.', 'いや、いいよ。ありがとう。おなかいっぱい。', 'OK! Then let’s go outside and play!', 'オーケー！じゃあ、外に出て遊ぼう！', 'No, thank you. に理由を足すと、相手の好意を大切にした断り方になる。'],
-        ['No.', 'いらない。', 'Oh... OK. Didn’t you like it? ... Ah, you’re full! I see.', 'あ…うん。おいしくなかった？…ああ、おなかいっぱいなんだ！そっか。', '断る意味は伝わるが、No. だけだと冷たく聞こえる。thank you を付ける。'],
-        ['Yes, I’m fine.', 'うん、もらうよ。大丈夫。', 'Yes or no? I’m confused! "I’m full" means you can’t eat any more.', 'どっち？分からなくなった！おなかいっぱいなら I’m full. だよ。', 'Yes と「大丈夫（いらない）」が混ざっていて、欲しいのかどうか分からない。断るなら No から始める。'],
+        t('j1-15', ['im-full'], [['leo', 'Do you want more food? I can get another pizza for you.', 'もっと食べる？ピザをもう1枚持ってこようか。']], 'おなかがいっぱいなので、感じよく断る',
+        ['No, thank you. I’m full.', 'ううん、ありがとう。おなかいっぱい。', 'OK! Then let’s go outside!', 'オーケー！じゃあ、外に出よう！', 'No, thank you. に理由を足すと、相手の好意を大切にした断り方になる。'],
+        ['No. I don’t want it.', 'いらない。欲しくない。', 'Oh... OK. You’re full, right? Then let’s go outside!', 'あ…うん。おなかいっぱいなんだよね？じゃあ、外に出よう！', '断る意味は伝わるが、冷たく聞こえる。thank you を付ける。'],
+        [
+          ['No, thank you. I’m hungry.', 'ううん、ありがとう。おなかがすいているんだ。', 'Hungry? Then why don’t you want more? Oh, you mean you’re FULL?', 'すいているの？じゃあ、どうしていらないの？ああ、「いっぱい」ってこと？', 'hungry は「おなかがすいた」。断る理由が反対になっている。'],
+          ['Yes, please. I’m full.', 'うん、お願い。おなかいっぱい。', 'Yes? But you’re full! So, do you want it or not?', 'いるの？でも、おなかいっぱいなんだよね！それで、いるの？いらないの？', 'Yes, please. は受けるときの返事。断るなら No, thank you.', '持ってきていいのかな、だめなのかな。'],
+        ],
         {
           s: 'レストランで、店員がパンのかごを持ってきた。',
           q: ['clerk', 'Would you like some more bread?', 'パンをもう少しいかがですか。'],
           g: 'もう食べられないので断る',
           b: ['No, thank you. I’m full.', 'いいえ、けっこうです。おなかがいっぱいです。', '店でも家でも使える、ていねいな断り方。'],
           o: ['I don’t want it.', '欲しくありません。', '意味は通じるが、気持ちをそのまま言うと強く聞こえる。'],
-          m: ['No, I don’t like bread more.', 'いいえ、パンがもっと好きではありません。', '「もういらない」のつもりでも、意味の通らない文になっている。'],
+          m: ['Yes, please. One more.', 'はい、お願いします。もう1つ。', '断るつもりが、もう1つたのんでいる。いらないときは No, thank you.'],
         }),
       ],
       end: {
@@ -323,12 +359,13 @@ export default scenes({
       tags: ['shopping', 'community'],
       call: '授業で使うノートがない。町の雑貨店に入ると、店番をしていた人がこちらを見てほほえんだ。',
       turns: [
-        t('j1-16', ['may-i-help-you', 'looking-for'], [
-          ['olsen', 'Hello. May I help you?', 'いらっしゃいませ。何かお探しですか。'],
-        ], 'ノートを探していると伝える',
-        ['Yes, please. I’m looking for a notebook.', 'はい、お願いします。ノートを探しています。', 'Notebooks are over here. We have three colors.', 'ノートはこちらです。3色ありますよ。', '店員の May I help you? に、I’m looking for ~. で欲しい物を伝える。買い物でいちばん使う組み合わせ。'],
-        ['Notebook.', 'ノート。', 'A notebook? Sure, over here. We have three colors.', 'ノートですか。はい、こちらです。3色ありますよ。', '単語だけでも買い物はできるが、ぶっきらぼうに聞こえる。I’m looking for を付ける。'],
-        ['No, I can help you.', 'いいえ、私があなたを手伝えます。', 'You want to help me? Haha, thank you! But what are you looking for?', '手伝ってくれるの？あはは、ありがとう！でも、何を探しているのかな。', 'May I help you? は店員が客を手伝う言葉。客が手伝う側に回ってしまっている。'],
+        t('j1-16', ['may-i-help-you', 'looking-for'], [['olsen', 'Hello. May I help you?', 'いらっしゃいませ。何かお探しですか。']], 'ノートを探していると伝える',
+        ['Yes, please. I’m looking for a notebook.', 'はい、お願いします。ノートを探しています。', 'Notebooks are over here.', 'ノートはこちらです。', '店員の May I help you? に、I’m looking for ~. で欲しい物を伝える。'],
+        ['Yes, please. I need your help.', 'はい、お願いします。あなたの助けが必要です。', 'Sure! What are you looking for? ... A notebook? They’re over here.', 'いいですよ！何をお探しですか。…ノートですか。こちらです。', '手伝ってほしいことは伝わるが、何が欲しいのかが抜けている。'],
+        [
+          ['I’m sorry, we don’t have any notebooks.', 'すみません、ノートは置いていません。', 'Haha, that’s my line! We have a lot of notebooks. Are you looking for one?', 'あはは、それは私のせりふですよ！ノートはたくさんあります。お探しですか。', '店員が客に言う文。客のあなたが言うと、立場が入れかわる。'],
+          ['Yes, I have a notebook in my bag.', 'はい、かばんの中にノートがあります。', 'Oh, you have one? Then what are you looking for today?', 'おや、持っているんですね。では、今日は何をお探しですか。', 'have は「持っている」。ノートは出てくるが、探していることにはならない。', '持っているのなら、何を買いに来たんだろう。'],
+        ],
         {
           s: '服の店に入ると、店員が近づいてきた。',
           q: ['clerk', 'Hi! Can I help you?', 'いらっしゃいませ。何かお探しですか。'],
@@ -337,26 +374,28 @@ export default scenes({
           o: ['Where are the jackets? I’m in a hurry.', '上着はどこ？急いでいるんです。', '通じるが、急に質問で返すとつっけんどんに聞こえる。I’m looking for ~. が自然。'],
           m: ['Yes, I’m looking at a winter jacket.', 'はい、冬の上着を見ています。', 'look at は「見る」。探しているときは look for。'],
         }),
-        t('j1-17', ['how-much'], [
-          ['olsen', 'This blue one is very popular.', 'この青いのがとても人気ですよ。'],
-        ], '値段をたずねる',
-        ['It’s nice. How much is it?', 'いいですね。いくらですか。', 'It’s three dollars.', '3ドルです。', '値段は How much is it? 気に入ったと伝えてから聞くと、感じがよい。'],
-        ['Is it more expensive than the red one?', '赤いのより高いですか。', 'No, they’re the same price. Three dollars.', 'いいえ、同じ値段ですよ。3ドルです。', '値段を気にしていることは伝わるが、いくらなのかをはっきり聞くなら How much is it?'],
-        ['How many is it?', 'いくつですか。', 'How many? You have one in your hand! Oh, do you want to know the price?', 'いくつ？手に1冊持っていますよ！ああ、値段を知りたいのですか。', 'How many ~? は数をたずねる。値段には How much を使う。'],
+        t('j1-17', ['how-much'], [['olsen', 'It came in last week. It’s our newest notebook.', '先週入ったばかりです。うちでいちばん新しいノートですよ。']], '気に入ったと言って、値段をたずねる',
+        ['It’s nice. How much is it?', 'いいですね。いくらですか。', 'It’s three dollars.', '3ドルです。', '値段は How much ~? 気に入ったと伝えてから聞くと、感じがよい。'],
+        ['Is it expensive?', '高いですか。', 'No, it isn’t. It’s only three dollars.', 'いいえ。たったの3ドルです。', '値段を気にしていることは伝わる。いくらかを聞くなら How much is it?'],
+        [
+          ['It’s nice. How many do you have?', 'いいですね。何冊ありますか。', 'We have about twenty. Oh, do you want to know the price?', '20冊くらいです。ああ、値段を知りたいのですか。', 'How many ~? は数をたずねる。値段には How much を使う。'],
+          ['It’s nice. How long is it?', 'いいですね。長さはどのくらいですか。', 'How long? About twenty centimeters. Or do you mean the price?', '長さ？20センチくらいです。それとも、値段のことですか。', 'How long ~? は長さや期間をたずねる。', '長さを気にするお客さんは、初めてだ。'],
+        ],
         {
           s: 'カフェのケースに、おいしそうなクッキーが並んでいる。',
           q: ['olsen', 'I made these cookies this morning.', 'このクッキーは今朝焼いたんですよ。'],
           g: 'クッキーの値段をたずねる',
           b: ['They look good. How much are they?', 'おいしそうですね。いくらですか。', '複数の物なので is it ではなく are they を使う。'],
           o: ['Money?', 'お金？', '身ぶりを添えれば通じるかもしれないが、質問の文になっていない。'],
-          m: ['How old are they? Are they from last year?', '何年前の物ですか。去年のですか。', '年齢や古さをたずねる文。「古いのでは」と疑っているように聞こえる。'],
+          m: ['They look good. How many are there?', 'おいしそうですね。何枚ありますか。', '数をたずねる文。値段には How much を使う。'],
         }),
-        t('j1-18', ['ill-take-it'], [
-          ['olsen', 'What do you think?', 'いかがですか。'],
-        ], '買うと決めて伝える',
-        ['I’ll take it.', 'これを買います。', 'Thank you. Three dollars, please.', 'ありがとうございます。3ドルです。', '店で「これにします」と決めたときの決まり文句。'],
-        ['I want to have it.', '私はそれを持ちたいです。', 'You want to buy it? Great. Three dollars, please.', 'お買い上げですね。ありがとうございます。3ドルです。', '欲しい気持ちは伝わるが、買うと決めたことがはっきりしない。'],
-        ['I’ll take you.', 'あなたをいただきます。', 'Me? I’m not for sale! You mean, "I’ll take IT," right?', '私を？私は売り物ではありませんよ！「これを買います」ですね。', 'take you では「あなたを連れて行く」になる。品物は it。'],
+        t('j1-18', ['ill-take-it'], [['olsen', 'So, what do you think?', 'さて、いかがですか。']], '買うと決めて伝える',
+        ['I like it. I’ll take it.', '気に入りました。これを買います。', 'Thank you. Three dollars, please.', 'ありがとうございます。3ドルです。', '店で「これにします」と決めたときの決まり文句。'],
+        ['I think it’s a good notebook.', 'いいノートだと思います。', 'Thank you! And do you want to buy it? ... Great. Three dollars, please.', 'ありがとうございます！それで、お買い上げですか。…では、3ドルです。', '感想は伝わるが、買うのかどうかがはっきりしない。'],
+        [
+          ['I’m just looking, thank you.', '見ているだけです。ありがとう。', 'Oh, OK. Take your time. Or do you want to buy it?', 'そうですか。ごゆっくり。それとも、お買い上げですか。', '買わずに見ていたいときの文。買うと決めたことの反対になる。'],
+          ['I think so, too.', '私もそう思います。', 'Too? I didn’t say my idea! Do you want to buy it?', '「も」？私はまだ何も言っていませんよ！お買い上げですか。', '相手の意見に賛成する文。ここでは、あなたの考えを聞かれている。', 'まだ何も言っていないのになあ。'],
+        ],
         {
           s: '服の店で、ぴったりの上着が見つかった。',
           q: ['clerk', 'It looks great on you! So, what do you think?', 'とてもお似合いです！いかがですか。'],
@@ -364,13 +403,13 @@ export default scenes({
           o: ['OK, money. Here you go. Goodbye.', 'では、お金です。はい。さようなら。', '買うつもりなのは伝わるが、乱暴に聞こえる。'],
           m: ['I’ll take it off.', 'これを脱ぎます。', 'take off は「脱ぐ」。off を付けると、買わない人のように聞こえる。'],
         }),
-        t('j1-19', ['heres-your-change'], [
-          ['you', 'Here is five dollars.', '5ドルです。'],
-          ['olsen', 'Thank you. Here’s your change.', 'ありがとうございます。おつりです。'],
-        ], 'おつりを受け取って、気持ちよく店を出る',
+        t('j1-19', ['heres-your-change'], [['you', 'Here is five dollars.', '5ドルです。'], ['olsen', 'Thank you. Here’s your change.', 'ありがとうございます。おつりです。']], 'おつりを受け取って、気持ちよく店を出る',
         ['Thank you. Have a nice day.', 'ありがとうございます。よい一日を。', 'You, too! Come again.', 'あなたもね！また来てください。', 'change は「おつり」。お礼と別れのあいさつで締めくくる。'],
         ['OK. Two dollars.', 'はい。2ドルですね。', 'That’s right, two dollars. Come again!', 'そう、2ドルです。また来てください！', '金額の確かめにはなるが、お礼を言うほうが感じがよい。'],
-        ['No, I don’t want to change it.', 'いいえ、それを取りかえたくありません。', 'You don’t have to! "Change" is the money I give back to you. Here, two dollars.', '取りかえなくていいんですよ！change は、お返しするお金のことです。はい、2ドル。', 'change を「取りかえる」と取りちがえている。ここでは「おつり」という名詞。'],
+        [
+          ['No, thank you. I don’t want to change it.', 'いいえ、けっこうです。取りかえたくありません。', 'You don’t have to! "Change" is the money I give back to you. Here, two dollars.', '取りかえなくていいんですよ！change は、お返しするお金のことです。はい、2ドル。', 'change には「取りかえる」のほかに「おつり」の意味がある。'],
+          ['You’re welcome. Here you are.', 'どういたしまして。はい、どうぞ。', 'Haha, the money is for you! Here, two dollars.', 'あはは、このお金はあなたの分ですよ！はい、2ドル。', '物をわたすときの文。ここでは、あなたが受け取る側。', 'お金は、もうもらったんだけどな。'],
+        ],
         {
           s: 'カフェのレジで、10ドル札を出した。',
           q: ['olsen', 'That’s six dollars. Here’s your change.', '6ドルです。おつりをどうぞ。'],
@@ -399,7 +438,10 @@ export default scenes({
         ], '水泳が得意だと伝える',
         ['I’m good at swimming.', '水泳が得意だよ。', 'Swimming! That’s why you’re so strong.', '水泳か！だからそんなに体力があるんだね。', 'be good at の後ろは名詞か ing 形。'],
         ['Swimming is my favorite.', '水泳がいちばん好き。', 'You like it! And are you good at it, too? I bet you are.', '好きなんだね！それで、得意でもあるの？きっとそうだね。', '「好き」と「得意」はちがう。得意なことを聞かれたら good at を使う。'],
-        ['Swimming is good for me.', '水泳は私の体によい。', 'Good for your health? Sure! But are you good AT swimming?', '健康にいいの？確かに！でも、水泳が「得意」なの？', 'good for は「〜によい」。得意なことは good at。前置詞で意味が変わる。'],
+        [
+          ['Swimming is good for me.', '水泳は私の体によい。', 'Good for your health? Sure! But are you good AT swimming?', '健康にいいの？確かに！でも、水泳が「得意」なの？', 'good for は「〜によい」。得意なことは good at。前置詞で意味が変わる。'],
+          ['I’m good. How are you?', '元気だよ。きみは？', 'I’m fine, thanks! But I’m asking about sports. What are you good AT?', '元気だよ、ありがとう！でも、スポーツの話だよ。何が「得意」？', 'I’m good. は「元気だ」。得意なことは good at ~ で答える。', '元気なのは、走りを見れば分かるよ。'],
+        ],
         {
           s: '文化祭の係を決めるために、Emmaが聞いてきた。',
           q: ['emma', 'We need someone for the poster. Are you good at drawing?', 'ポスターを作る人が必要なの。絵は得意？'],
@@ -413,7 +455,10 @@ export default scenes({
         ], '自信はないが、やってみると答える',
         ['OK, I’ll try!', 'よし、やってみる！', 'That’s the spirit! Go, Sora!', 'その意気だ！行け、Sora！', '励ましに前向きに答える言い方。自信がなくても使える。'],
         ['Maybe I can’t.', 'たぶんできないよ。', 'Don’t say that! Just try. Go, Sora!', 'そんなこと言わないで！とにかくやってみて。行け、Sora！', '気持ちは分かるが、励ましてくれた相手は少しがっかりする。'],
-        ['Yes, I did.', 'うん、もうやったよ。', 'You did? When? The ball is still here! Come on, try it now!', 'やった？いつ？ボールはまだここにあるよ！さあ、今やってみて！', 'did は「もうした」という過去の答え。これからすることには I’ll を使う。'],
+        [
+          ['Yes, I did.', 'うん、もうやったよ。', 'You did? When? The ball is still here! Come on, try it now!', 'やった？いつ？ボールはまだここにあるよ！さあ、今やってみて！', 'did は「もうした」という過去の答え。これからすることには I’ll を使う。'],
+          ['OK! You can do it!', '分かった！きみならできるよ！', 'Me? No, YOU kick the ball! Come on, Sora!', 'ぼく？ちがうよ、けるのは「きみ」だよ！さあ、Sora！', '応援する側が言う文。ここでは、あなたが応援されている。', 'ぼくが応援されちゃった。'],
+        ],
         {
           s: 'スピーチの順番が回ってきた。先生があなたを見てうなずいた。',
           q: ['reed', 'You’re next, Sora. Do your best.', '次はあなたの番ですよ、Sora。がんばって。'],
@@ -427,14 +472,17 @@ export default scenes({
         ], '失敗したEmmaの挑戦をほめる',
         ['Nice try, Emma!', 'おしい、Emma！よくやったよ。', 'Thanks! I’ll get it next time.', 'ありがとう！次は決めるね。', '結果ではなく、挑戦したことをほめる言葉。失敗した人への温かい一言になる。'],
         ['You missed the goal.', 'ゴールを外したね。', 'Yes, I know... I’ll get it next time.', 'うん、分かってる…。次は決めるよ。', '事実は正しいが、本人がいちばん分かっている。励ます言葉を選ぶ。'],
-        ['Congratulations!', 'おめでとう！', 'For missing the goal? Haha! You mean, "Nice try," right?', '外したのに？あはは！「おしい」って言いたかったんだね。', 'Congratulations! は成功や喜びごとを祝う言葉。失敗した人に言うと、皮肉に聞こえる。'],
+        [
+          ['Congratulations!', 'おめでとう！', 'For missing the goal? Haha! You mean, "Nice try," right?', '外したのに？あはは！「おしい」って言いたかったんだね。', 'Congratulations! は成功や喜びごとを祝う言葉。失敗した人に言うと、皮肉に聞こえる。'],
+          ['I’ll miss you, too.', '私もさみしくなるよ。', 'I’m not going anywhere! I missed the GOAL. Please say something nice to me!', 'どこにも行かないよ！「ゴール」を外したの。何かやさしい言葉をかけてよ！', 'miss には「さみしく思う」と「外す」の意味がある。ここでは、ゴールを外したという話。', 'わたし、どこかへ行くことになってる？'],
+        ],
         {
           s: 'Noahがけん玉に挑戦して、あと少しで玉を落とした。',
           q: ['noah', 'Oh! I almost did it!', 'ああ！もう少しだったのに！'],
           g: '挑戦をほめる',
           b: ['Nice try! Do it again.', 'おしい！もう一回やってみて。', '次の挑戦をうながす一言を足すと、励ましになる。'],
           o: ['It’s difficult for you.', 'きみには難しいよ。', '事実でも、やる気をなくさせてしまう。'],
-          m: ['Good night!', 'おやすみ！', '寝る前のあいさつ。Good job! などとまちがえないこと。'],
+          m: ['Good job! You did it!', 'よくやった！できたね！', '成功した人をほめる言葉。あと少しで失敗した人には Nice try!'],
         }),
       ],
       end: {
@@ -457,7 +505,10 @@ export default scenes({
         ], '天気の話に合わせて、会話を続ける',
         ['Yes, it is. It’s a perfect day for a walk.', 'ええ、そうですね。散歩にぴったりの日です。', 'It sure is! My dog is very happy today.', '本当だね！うちの犬も今日はごきげんだよ。', 'isn’t it? は「〜ですね」と同意を求める言い方。Yes, it is. で合わせ、一言足すと世間話が続く。'],
         ['Yes.', 'はい。', 'Yes... Well, my dog likes this weather, too.', 'うん…まあ、うちの犬もこの天気が好きでね。', '同意は伝わるが、会話を続けたくないように見える。'],
-        ['No, it isn’t. I’m Sora.', 'いいえ、ちがいます。私はSoraです。', 'Haha, I’m talking about the weather, not your name! It’s sunny, right?', 'あはは、名前じゃなくて天気の話だよ！晴れているだろう？', 'it は天気を指している。晴れているのに No と答えると、話がかみ合わない。'],
+        [
+          ['Thank you. That’s very nice of you.', 'ありがとうございます。ご親切に。', 'Me? Haha, I’m talking about the weather! Isn’t it a lovely day?', '私が？あはは、天気の話だよ！気持ちのいい日じゃないかい？', 'nice of you は「親切ですね」。ここの nice は天気のこと。'],
+          ['Yes, I am. I’m fine.', 'はい、そうです。元気です。', 'Good to hear! But I said IT’S nice. Look at the sky!', 'それはよかった！でも、「天気が」いいねと言ったんだよ。空を見てごらん！', 'it’s nice の it は天気。I am では、自分のことを答えている。', '元気なのはいいことだ。でも、空の話なんだよ。'],
+        ],
         {
           s: 'バス停で待っていると、駅の係の人が話しかけてきた。',
           q: ['doyle', 'It’s very cold today, isn’t it?', '今日はとても寒いですね。'],
@@ -472,21 +523,27 @@ export default scenes({
         ], '日本の10月の天気を伝える',
         ['It’s cool and sunny. I like it very much.', '涼しくて、晴れの日が多いです。とても好きです。', 'That sounds lovely. I want to go there in October!', 'それはいいねえ。10月に行ってみたいよ！', '天気は it を主語にして答える。How’s the weather? は様子をたずねている。'],
         ['October is autumn in Japan.', '日本では10月は秋です。', 'Autumn, I see. And is it warm or cold? ... Cool and sunny? Lovely!', '秋なんだね。それで、暖かいの、寒いの？…すずしくて晴れているのか。すてきだね！', '季節は分かるが、天気の様子を聞かれている。もう一歩具体的に答える。'],
-        ['I’m fine, thank you.', '元気です、ありがとう。', 'Good to hear! But I asked about the weather. Is it cool in October?', 'それはよかった！でも聞いたのは天気だよ。10月は涼しいのかな。', 'How are you? への答え。How’s the weather? は天気をたずねている。'],
+        [
+          ['I’m fine, thank you.', '元気です、ありがとう。', 'Good to hear! But I asked about the weather. Is it cool in October?', 'それはよかった！でも聞いたのは天気だよ。10月は涼しいのかな。', 'How are you? への答え。How’s the weather? は天気をたずねている。'],
+          ['I usually play tennis in October.', '10月には、たいていテニスをします。', 'Tennis, good! But is it warm or cold there in October?', 'テニスか、いいね！それで、10月は暖かいのかい、寒いのかい？', '10月にすることの答え。How’s the weather ~? には It’s ~. で天気を答える。', '運動が好きなんだね。天気のほうはどうかな。'],
+        ],
         {
           s: '日本にいる友だちとの電話を切ると、ホストマザーが聞いた。',
           q: ['helen', 'How’s the weather in Tokyo today?', '今日の東京の天気はどう？'],
           g: '雨だと伝える',
           b: ['It’s raining hard there.', '向こうは大雨だそうです。', '天気の文の主語は it。'],
           o: ['Bad.', '悪いです。', '意味は伝わるが、雨なのか風なのか分からない。'],
-          m: ['She’s rainy.', '彼女は雨です。', '天気の主語に she は使えない。it を使う。'],
+          m: ['I’m going to Tokyo in spring.', '春に東京へ行きます。', '予定の答え。天気を聞かれたら It’s ~. で答える。'],
         }),
         t('j1-25', ['have-a-nice-day', 'you-too'], [
           ['hill', 'Well, I have to go now. Have a nice day!', 'さて、もう行かないと。よい一日を！'],
         ], '相手にも「よい一日を」と返す',
         ['You, too, Mr. Hill. See you!', 'ヒルさんも、よい一日を。また！', 'See you, Sora! I come here every morning.', 'またね、Sora！私は毎朝ここに来るよ。', 'You, too. は「あなたも（よい一日を）」。相手のためのあいさつを返す。'],
         ['Goodbye, Mr. Hill. I have to go home now.', 'さようなら、ヒルさん。もう帰らないと。', 'Goodbye, Sora! I come here every morning.', 'さようなら、Sora！私は毎朝ここに来るよ。', 'まちがいではないが、相手の「よい一日を」に応えていない。'],
-        ['Me, too.', '私もよい一日を過ごします。', 'Haha, I hope so! But "You, too" is a nicer answer.', 'あはは、そうだといいね！でも「あなたも」と返すほうがすてきだよ。', 'Me, too. だと「私も（よい一日を）」と、自分のことを言ってしまう。'],
+        [
+          ['Me, too.', '私もよい一日を過ごします。', 'Haha, I hope so! But "You, too" is a nicer answer.', 'あはは、そうだといいね！でも「あなたも」と返すほうがすてきだよ。', 'Me, too. だと「私も（よい一日を）」と、自分のことを言ってしまう。'],
+          ['Yes, I had a nice day.', 'はい、よい一日でした。', 'Good, but the day isn’t over yet! When I say that, you can say, "You, too."', 'それはよかった。でも、今日はまだ終わっていないよ！そう言われたら「あなたも」と返せばいいんだ。', '終わったことを言う文。Have a nice day! は、これからの一日へのあいさつ。', 'まだ昼なんだがね。'],
+        ],
         {
           s: '金曜日の放課後、Graceがかばんを持って立ち上がった。',
           q: ['grace', 'See you on Monday, Sora. Have a nice weekend!', 'また月曜日にね、Sora。よい週末を！'],
@@ -516,7 +573,10 @@ export default scenes({
         ], 'パーティーを開いてくれたお礼と感想を伝える',
         ['Yes, I had a good time. Thank you, Mrs. Carter.', 'はい、楽しかったです。ありがとうございました、カーターさん。', 'I’m so glad! Let’s do it again.', 'よかったわ！またやりましょうね。', '招いてくれた人への感想の決まり文句。お礼と組み合わせる。'],
         ['The pizza was good.', 'ピザがおいしかったです。', 'Haha, I’m glad you liked the pizza. And the party, too, I hope!', 'あはは、ピザを気に入ってくれてよかった。パーティーもそうだといいけれど！', 'ほめてはいるが、ピザのことだけ。パーティー全体の感想を言うと、もっと喜ばれる。'],
-        ['What time is it now?', '今、何時ですか。', 'It’s almost nine. Are you bored? Did you enjoy the party?', 'もうすぐ9時よ。退屈だった？パーティーは楽しめた？', '時刻を聞くと、早く終わってほしいように聞こえる。I had a good time. と感想を言う。'],
+        [
+          ['What time is it now?', '今、何時ですか。', 'It’s almost nine. Are you bored? Did you enjoy the party?', 'もうすぐ9時よ。退屈だった？パーティーは楽しめた？', '時刻を聞くと、早く終わってほしいように聞こえる。I had a good time. と感想を言う。'],
+          ['Yes, I’ll enjoy it.', 'はい、楽しみます。', 'You will? But the party is almost over! DID you enjoy it?', 'これから？でも、パーティーはもう終わるわ！「楽しかった」かしら？', 'will はこれからのこと。Did you ~? には、終わったことを過去の形で答える。', 'もうお開きの時間なのに。'],
+        ],
         {
           s: 'Graceの誕生日会が終わり、帰るしたくをしている。',
           q: ['grace', 'Thank you for coming today!', '今日は来てくれてありがとう！'],
@@ -530,7 +590,10 @@ export default scenes({
         ], 'Emmaのお母さんによろしくと伝える',
         ['That’s too bad. Please say hello to her.', 'それは大変だね。お母さんによろしく伝えて。', 'I will. She’ll be happy to hear that.', '伝えるね。きっと喜ぶわ。', 'その場にいない人へのあいさつを頼む言い方。体を気づかう一言を添えるとよい。'],
         ['Tell your mother.', 'お母さんに伝えて。', 'Tell her what? ... Oh, you want to say hello. Sure!', '何を伝えるの？…ああ、「よろしく」ってことね。もちろん！', '何を伝えるのかが抜けている。say hello to ~ で「よろしく」になる。'],
-        ['Hello, Emma’s mother! How are you today?', 'こんにちは、Emmaのお母さん！お元気ですか。', 'Haha, she’s not here! You mean, "Say hello to my mother."', 'あはは、母はここにいないよ！「お母さんによろしく」ってことね。', 'いない人に直接あいさつしている。say hello to ~ で伝言を頼む。'],
+        [
+          ['That’s too bad. Did she say hello to you?', 'それはお気の毒に。お母さんは、あなたにあいさつした？', 'Yes, this morning... Oh, do you want ME to say hello to HER?', 'うん、今朝ね…。ああ、「わたし」から「お母さん」に、よろしくと伝えてほしいの？', 'だれがだれに伝えるのかが逆になっている。「よろしく伝えて」は Please say hello to her.'],
+          ['That’s great! Please tell her.', 'それはよかった！お母さんに伝えてね。', 'Great? She’s sick in bed! Do you want me to tell her something?', 'よかった？病気でねているんだよ！何か伝えてほしいことがあるの？', '病気の知らせに That’s great! は合わない。残念な話には That’s too bad.', 'かぜをひいたのに「よかった」なの？'],
+        ],
         {
           s: '日本に出張へ行くというホストファーザーが、荷物をまとめている。',
           q: ['tom', 'I’ll meet your parents in Tokyo next week.', '来週、東京できみのご両親に会うよ。'],
@@ -544,14 +607,17 @@ export default scenes({
         ], '明日も学校で会うLeoに、別れのあいさつをする',
         ['OK. See you tomorrow, Leo.', 'うん。また明日、Leo。', 'See you! Don’t forget your homework!', 'またね！宿題を忘れないで！', '次に会うときが決まっているなら、See you の後ろに置く。'],
         ['Farewell, my dear friend. I’ll miss you.', 'さらばだ、親愛なる友よ。さびしくなるよ。', 'Farewell? I’m not leaving the country! We’ll meet tomorrow!', 'お別れ？国を出るわけじゃないよ！明日会うのに！', 'farewell は長い別れに使う、かたい言葉。毎日会う友だちには大げさ。'],
-        ['Long time no see.', '久しぶり。', 'Long time? I’ve been here for three hours! You mean, "See you tomorrow."', '久しぶり？3時間もここにいるのに！「また明日」だよね。', 'Long time no see. は久しぶりに会ったときのあいさつ。別れるときには使わない。'],
+        [
+          ['Long time no see.', '久しぶり。', 'Long time? I’ve been here for three hours! You mean, "See you tomorrow."', '久しぶり？3時間もここにいるのに！「また明日」だよね。', 'Long time no see. は久しぶりに会ったときのあいさつ。別れるときには使わない。'],
+          ['OK. Make yourself at home.', '分かった。くつろいでね。', 'Haha, but I’m going home now! We have school tomorrow.', 'あはは、もう帰るんだよ！明日は学校だね。', '家に来た人を迎えるときの言葉。帰る人には See you ~. と言う。', '帰るって言ったのに、まだいていいの？'],
+        ],
         {
           s: '授業が終わり、先生が荷物をまとめている。次の授業は月曜日。',
           q: ['bell', 'It’s time to finish. Good work today, everyone.', '終わりの時間です。みなさん、今日はよくがんばりました。'],
           g: '月曜日にまた会う先生に、あいさつする',
           b: ['Thank you, Mr. Bell. See you on Monday.', 'ありがとうございました、ベル先生。また月曜日に。', '曜日の前には on を付ける。先生には名前を添えるとていねい。'],
           o: ['Bye-bye, Mr. Bell.', 'バイバイ、ベル先生。', '通じるが、小さな子どものように聞こえる。'],
-          m: ['See you last Monday.', '先週の月曜日に会いましょう。', 'last は過ぎた日。これから会う日には使えない。'],
+          m: ['Nice to meet you, Mr. Bell.', 'はじめまして、ベル先生。', '初めて会う人へのあいさつ。別れるときは See you ~.'],
         }),
       ],
       end: {

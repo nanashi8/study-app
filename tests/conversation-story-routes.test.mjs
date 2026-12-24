@@ -7,18 +7,21 @@ import assert from 'node:assert/strict'
 import {
   CONVERSATION_EPISODES,
   conversationEpisode,
+  conversationFork,
   conversationExpressionsForStage,
   conversationStay,
   conversationTurnsForStage,
 } from '../src/data/conversation/index.js'
 import { CONVERSATION_STAY_IDS } from '../src/data/conversation/stays.js'
 import {
+  answerSession,
   closingLine,
   finishSession,
   learnedExpressionIds,
   openScenes,
   reviewOf,
   sessionBlocks,
+  startPractice,
   startScene,
   stayDay,
   stayFinished,
@@ -28,6 +31,9 @@ import { play, playRandomly, random } from './conversation-story-play.mjs'
 import { exploreStay } from './conversation-story-states.mjs'
 
 const ANSWERS = ['best', 'okay', 'miss', 'unknown']
+
+/** 分かれ道の、全部の道を選んだことのある記録。 */
+const everyRoute = (ids) => Object.fromEntries(ids.filter(conversationFork).map((id) => [`${id}:f`, conversationFork(id).choices.filter((choice) => choice.route).map((_, at) => at)]))
 
 /** 仲がいちばん深い記録：全部の場面の、全部の気持ちを選んである。 */
 const deepest = (stayId) => Object.fromEntries(conversationStay(stayId).scenes.map((scene) => [scene.id, [0, 1, 2]]))
@@ -57,7 +63,7 @@ test('たどり着ける状態の全件で行き止まりがなく、終わり�
       const ids = view.ids()
       const done = (grade) => ({ ...emptyConversationStay(), order: ids, done: Object.fromEntries(ids.map((id) => [id, grade])) })
       for (const [grade, expected] of [['okay', view.min], ['best', view.max]]) {
-        const stay = done(grade)
+        const stay = { ...done(grade), hearts: grade === 'best' ? everyRoute(ids) : {} }
         assert.equal(stayDay(stayId, stay), view.day)
         assert.deepEqual(openScenes(stayId, stay).map((scene) => scene.id), expected.map((at) => plan.scenes[at].id), `${stayId} ${grade}: ${ids.join(' ')}`)
       }
@@ -90,14 +96,16 @@ test('全部の場面で、どの答え方でも全問を通り、相手の返�
       const chats = new Set()
       for (const answer of ANSWERS) {
         const session = play(startScene(stayId, emptyConversationStay(), scene.id, { seed: 3 }), answer)
-        assert.deepEqual(session.items.map((item) => item.id), episode.turns.map((turn) => turn.id), scene.id)
+        // 場面の問題は、どの道でも全部、同じ順に出る
+        assert.deepEqual(session.items.filter((item) => item.type === 'turn').map((item) => item.id), episode.turns.map((turn) => turn.id), scene.id)
         const blocks = sessionBlocks(session)
-        assert.equal(blocks.filter((block) => block.type === 'answered').length, episode.turns.length)
+        assert.equal(blocks.filter((block) => block.type === 'answered').length, session.items.length)
         const shown = session.items.flatMap((_, index) => reviewOf(session, index).expressions.map((item) => item.id))
         assert.deepEqual([...new Set(shown)].sort(), [...new Set(episode.turns.flatMap((turn) => turn.expressions))].sort())
         // 助けてもらった問題では、自分でぴったりの言い方を言い直してから先へ進む
         if (answer === 'miss' || answer === 'unknown') {
-          for (const [index, turn] of episode.turns.entries()) {
+          for (const turn of episode.turns) {
+            const index = session.items.findIndex((item) => item.id === turn.id)
             assert.equal(blocks.find((block) => block.key === `q${index}-me2`)?.en, turn.choices.find((choice) => choice.grade === 'best').en, turn.id)
           }
         }
@@ -134,5 +142,18 @@ test('行く順番・答え方・選ぶ気持ちをでたらめに変えて100�
       orders.add(stay.order.join(' '))
     }
     assert.equal(orders.size, 100, `${stayId}: 同じ順番のルートがある`)
+  }
+})
+
+test('場面の問題で、2つ目のちがう言い方を選んでも、その言い方と返事が出てから、ぴったりの言い方で言い直す', () => {
+  const four = CONVERSATION_EPISODES.flatMap((episode) => episode.turns).filter((turn) => turn.choices.length === 4)
+  assert.ok(four.length > 0)
+  for (const turn of four) {
+    const second = turn.choices.find((choice) => choice.key === 'miss2')
+    const session = answerSession(startPractice([turn.id]), 'miss2')
+    const said = sessionBlocks(session).map((block) => block.en)
+    const at = said.indexOf(second.en)
+    const best = turn.choices.find((choice) => choice.grade === 'best')
+    assert.deepEqual(said.slice(at, at + 4), [second.en, second.reply.en, best.en, best.reply.en], turn.id)
   }
 })

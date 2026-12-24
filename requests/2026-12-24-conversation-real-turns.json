@@ -1,0 +1,75 @@
+{
+  "id": "2026-12-24-conversation-real-turns",
+  "title": "会話表現の会話を、現実のやり取りを想定したターン数にする",
+  "asked": [
+    "会話のターンは、現実でのやり取りを想定したターン数をこなせるようにしなさい。",
+    "（確認への答え）ターン数は「場面ごとに変える」（用事の場面は、あなたが6〜8回、友だちとの会話・相談・面接・討論は10〜15回話す）。増やしたターンは「全部を三択にする」。使う表現は「349表現の使い直し」。",
+    "回答はルートを変えるものも含めなさい。",
+    "（確認への答え）ルートを変える答えは「話の流れと行き先の両方」を変える。ルートを変える選択肢は「3つとも正しい英語」。",
+    "最大5択まで増えるようにしてはどうか。おかしな選択肢は実際の受験問題を参考にしなさい。",
+    "場面数をもっと増やせないか？受験英語の会話表現の頻出場面を網羅できているか？",
+    "表現も足して、全91場面を作りなさい。"
+  ],
+  "sessions": [
+    "9b190d07-38da-4a1c-b0cc-5e7992593223"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "exam-scenes-covered",
+      "text": "高校入試・大学入試の会話文に出る場面を過去問から調べて一覧にし、今の67場面にない場面を足す",
+      "population": "調べた過去問の会話文の場面の全部と、全91場面（今の67＋足す24）",
+      "check": "node --test tests/conversation-story-exam-scenes.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "real-turns",
+      "text": "どの場面でも、あなたが現実のやり取りに合う回数だけ話す。用事の場面は6〜8回、友だちとの会話・相談・面接・討論などは10〜15回。場面ごとの種類と回数を決めた表を持つ",
+      "population": "全91場面（今の67＋足す24）",
+      "check": "node --test tests/conversation-story-turns.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "choices-complete",
+      "text": "選択肢は3〜5択。ルートの分かれる正しい答えと、入試型の誤答がまじる。理由・返事・相手の気持ち・まずい答えの解説がそろう。足した24場面に要る表現は一覧に足し、今の67場面に足すターンは学んだ表現を使い直す",
+      "population": "全91場面の全部の問いの、全部の選択肢",
+      "check": "node --test tests/conversation-story-choices.test.mjs tests/conversation-story-thoughts.test.mjs tests/conversation-story-range.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "route-choices",
+      "text": "どの場面にも、選んだ答えでそのあとのルートが変わる選択を入れる。どのルートを通っても、その場面の269問側の問題は全部通る",
+      "population": "全91場面（今の67＋足す24）の、ルートを変える選択の全部の選び方",
+      "check": "node --test tests/conversation-story-turns.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "exam-style-distractors",
+      "text": "まちがいの選択肢を、実際の入試の会話文の問題にある誤答の型で作る。今の問題と復習にある、だれも選ばない冗談のような選択肢も書き直す",
+      "population": "今の269問と復習269問の「惜しい」「ちがう」の選択肢1,076と、足したターンの誤答の全部",
+      "check": "node --test tests/conversation-story-choices.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "joints-read",
+      "text": "どの答え方でも会話がつながる。隣り合う文の組を全部読む",
+      "population": "全91場面（今の67＋足す24）の、答え方ごとに隣り合う文の組の全部",
+      "check": "node --test tests/conversation-story-joints.test.mjs tests/conversation-story-review.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "play-screen",
+      "text": "長くなった場面を画面で最後まで進められ、途中でやめても続きから始まり、前の記録も使える",
+      "population": "会話の画面（場面・会いに行く・町を歩く・練習）と町・結果・一覧の画面",
+      "check": "node --test tests/conversation-story-screen.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開版で確かめる",
+      "population": "公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

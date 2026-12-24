@@ -7,6 +7,7 @@ import { conversationSide } from '../data/conversation/sides.js'
 import { CONVERSATION_SKILLS } from '../data/conversation/stays.js'
 import {
   advanceSession,
+  answerGrade,
   answerSession,
   conversationSkills,
   finishSession,
@@ -20,6 +21,8 @@ import {
   sessionBlocks,
   sessionComplete,
   sessionLength,
+  sessionPlayable,
+  sessionQuestions,
   sessionStep,
   shownChoices,
   startPractice,
@@ -34,7 +37,7 @@ import { Button, ProgressBar, cx } from '../components/ui.jsx'
 import { ArrowRight, ChevronDown, Eye, EyeOff } from '../components/Icons.jsx'
 import { CONVERSATION_GRADE_LABELS, conversationPersonLabel, conversationSessionTitle } from './Conversation.jsx'
 
-// 会話表現の会話の画面。せりふが上から積み上がり、下で3つの言い方から選ぶ。
+// 会話表現の会話の画面。せりふが上から積み上がり、下で3〜5つの言い方から選ぶ。
 // 選んだ言い方で相手の返事が変わり、惜しい・ちがう言い方でも、相手が会話を続けてくれる（lib/conversationStory.js）。
 // まずい答え（惜しい・意味がちがう）は自分の吹き出しの色を変え、押すと解説を開く。解説を常には出さない。場面の終わりには、どれも正しい3つの言い方から気持ちで選ぶ。
 
@@ -71,8 +74,8 @@ function Bubble({ block, showName, showJa, slow, fault, open, onToggle }) {
             onClick={onToggle}
             aria-expanded={open}
             className="flex min-h-11 min-w-0 items-center gap-2 rounded-2xl rounded-tr-md px-3.5 py-2.5 text-left text-white active:opacity-85"
-            style={{ backgroundColor: FAULT_LABELS[fault.answer].color }}
-            data-conversation-fault={fault.answer}
+            style={{ backgroundColor: FAULT_LABELS[fault.grade].color }}
+            data-conversation-fault={fault.grade}
           >
             <span className="min-w-0">
               <span className="block text-english font-bold leading-relaxed" lang="en">{block.en}</span>
@@ -142,8 +145,8 @@ function PickReview({ session, index, open, onToggle }) {
 
 /** まずい答えの吹き出しを押すと開く解説：まずい理由・相手の気持ち・ぴったりの言い方。 */
 function FaultReview({ review }) {
-  const label = FAULT_LABELS[review.answer]
-  const [said, best] = [review.answer, 'best'].map((grade) => review.choices.find((choice) => choice.grade === grade))
+  const label = FAULT_LABELS[review.grade]
+  const [said, best] = [review.choices.find((choice) => choice.key === review.answer), review.choices.filter((choice) => choice.grade === 'best')]
   return (
     <section className="mt-1.5 w-full space-y-2 rounded-2xl bg-slate-100 p-2.5" data-conversation-review={review.id}>
       <div className="px-1">
@@ -152,10 +155,14 @@ function FaultReview({ review }) {
       </div>
       <Thought person={review.partner} text={review.thought} />
       <div className="px-1" data-conversation-best>
-        <p className="text-xs font-extrabold text-emerald-700">ぴったりの言い方</p>
-        <p className="mt-0.5 text-english font-bold leading-snug text-ink" lang="en">{best.en}</p>
-        <p className="text-xs font-bold leading-relaxed text-ink/60">{best.ja}</p>
-        <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/80">{best.why}</p>
+        <p className="text-xs font-extrabold text-emerald-700">{best.length > 1 ? 'どれもぴったりの言い方' : 'ぴったりの言い方'}</p>
+        {best.map((row) => (
+          <div key={row.key} className="mt-0.5">
+            <p className="text-english font-bold leading-snug text-ink" lang="en">{row.en}</p>
+            <p className="text-xs font-bold leading-relaxed text-ink/60">{row.ja}</p>
+            {row.why && <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/80">{row.why}</p>}
+          </div>
+        ))}
       </div>
     </section>
   )
@@ -163,7 +170,11 @@ function FaultReview({ review }) {
 
 /** 「考える時間をもらう」の手がかり：使う言い方の働きと、頭文字・語数。 */
 function thinkingHint(session) {
-  const { expressions } = reviewOf(session, session.cursor)
+  const { expressions, choices } = reviewOf(session, session.cursor)
+  const lettersOf = (text) => text.match(/[A-Za-z][A-Za-z'’]*/g) ?? []
+  if (!expressions.length) {
+    return choices.filter((choice) => choice.grade === 'best').map(({ en }) => `${lettersOf(en)[0][0].toUpperCase()} で始まる${lettersOf(en).length}語`).join('／')
+  }
   return expressions.map((item) => {
     const words = item.en.replaceAll('~', '').match(/[A-Za-z][A-Za-z'’]*/g) ?? []
     return `${CONVERSATION_FUNCTIONS[item.fn].label}言い方・${words[0]?.[0].toUpperCase() ?? ''} で始まる${words.length}語`
@@ -207,8 +218,9 @@ function Report({ report, session, stay, onScene, onSide, onTown, onRetry }) {
   const used = [...session.items.flatMap((_, index) => reviewOf(session, index).expressions), ...(session.kind === 'side' ? picked.flatMap((item) => item.expressions) : [])]
   const expressions = [...new Map(used.map((item) => [item.id, item])).values()]
   const counts = { best: 0, okay: 0, miss: 0, unknown: 0 }
-  session.answers.forEach((answer) => { counts[answer] += 1 })
-  const missed = session.items.filter((_, index) => session.answers[index] !== 'best').map((item) => item.id)
+  // 分かれ道の選び直しは数えない。分かれ道そのものは、1問だけの言い直しでは話が続かないので出さない。
+  session.answers.forEach((answer, index) => { if (session.items[index].type !== 'retry') counts[answerGrade(answer)] += 1 })
+  const missed = session.items.filter((item, index) => answerGrade(session.answers[index]) !== 'best' && !item.id.endsWith(':f')).map((item) => item.id)
   const sides = session.kind === 'practice' ? [] : openSides(session.stay, stay)
   const next = session.kind === 'practice' ? [] : openScenes(session.stay, stay).slice(0, 6)
   const fresh = new Set(report.opened)
@@ -333,7 +345,8 @@ export function ConversationPlayScreen() {
   const [thinking, setThinking] = useState(null)
   const [replying, setReplying] = useState(null) // 相手のせりふを読み終えて、気持ちの選択を出した所
   const focus = useRef(null)
-  const session = practice ?? story.session
+  const saved = story.session && sessionPlayable(story.session) ? story.session : null
+  const session = practice ?? saved
   const showJa = story.showJa
   const stay = session ? story.stays[session.stay] : null
   const position = session ? `${session.cursor}:${session.answers.length}:${session.picks.length}` : ''
@@ -393,13 +406,13 @@ export function ConversationPlayScreen() {
   const place = session.kind === 'scene' ? sceneTitle(conversationEpisode(session.episode))
     : session.kind === 'side' ? sceneTitle(conversationSide(session.side))
       : conversationSessionTitle(session)
-  const counter = picking < 0 ? `${session.cursor + 1}/${session.items.length}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session)}` : '最後のひとこと'
+  const counter = picking < 0 ? `${session.cursor + 1}/${sessionQuestions(session)}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session)}` : '最後のひとこと'
 
   const answer = (value) => {
     if (answered) return
     if (value === 'unknown') playResultSound('unknown')
-    else playAnswerSound(value === 'best')
-    recordAnswer(item.id, value)
+    else playAnswerSound(answerGrade(value) === 'best')
+    if (item.type === 'turn' || item.type === 'again') recordAnswer(item.id, value)
     update(answerSession(session, value))
     setThinking(null)
     setMeaning(null)
@@ -528,9 +541,9 @@ export function ConversationPlayScreen() {
             <div className="grid gap-2">
               {shownChoices(session, session.cursor).map((choice) => (
                 <button
-                  key={choice.grade}
+                  key={choice.key}
                   type="button"
-                  onClick={() => answer(choice.grade)}
+                  onClick={() => answer(choice.key)}
                   className="min-h-11 w-full rounded-2xl border-2 border-slate-200 bg-white px-3.5 py-2 text-left text-english font-bold leading-snug text-ink active:border-brand-400 active:bg-brand-50"
                   lang="en"
                   data-conversation-choice
@@ -540,7 +553,7 @@ export function ConversationPlayScreen() {
               ))}
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <UnknownChoiceButton onClick={() => answer('unknown')} className="!w-auto !py-2" />
+              {item.type !== 'retry' && <UnknownChoiceButton onClick={() => answer('unknown')} className="!w-auto !py-2" />}
               {skills.has('think') && thinking !== session.cursor && (
                 <SkillButton onClick={() => setThinking(session.cursor)} data-conversation-think>考える時間をもらう</SkillButton>
               )}

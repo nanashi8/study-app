@@ -13,11 +13,13 @@
 //
 //   node scripts/checks/conversation-joints.mjs                  … 記録と今の中身の食いちがいを並べる
 //   node scripts/checks/conversation-joints.mjs --show j1-airport … つなぎ目を、選び方ごとに並べる（すべては all）
+//   node scripts/checks/conversation-joints.mjs --seams j1-airport … つなぎ目を、あとの文ごとにまとめ、前に来る文を全部並べる（問いと選択肢、
+//                                                                 選択肢とその返事の組は conversation-story.mjs --show で読む）
 //   node scripts/checks/conversation-joints.mjs --stamp j1-airport … 読んだ単位の指紋を押す（すべては all）
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { CONVERSATION_EPISODES, CONVERSATION_TURNS } from '../../src/data/conversation/index.js'
+import { CONVERSATION_EPISODES, CONVERSATION_TURNS, conversationFork } from '../../src/data/conversation/index.js'
 import { CONVERSATION_GREETINGS } from '../../src/data/conversation/greetings.js'
 import { CONVERSATION_PEOPLE } from '../../src/data/conversation/people.js'
 import { CONVERSATION_SIDES } from '../../src/data/conversation/sides.js'
@@ -27,12 +29,14 @@ import {
   answerSession,
   pickIndex,
   pickSession,
+  reviewOf,
   sessionBlocks,
   sessionComplete,
   startScene,
   startSide,
   startVisit,
   startWalk,
+  stayInvites,
 } from '../../src/lib/conversationStory.js'
 import { emptyConversationStay } from '../../src/lib/conversationStoryState.js'
 
@@ -57,16 +61,44 @@ export function playThrough(start, choose) {
   }
 }
 
-/** 場面の選び方：問題の答え方の全部の並び（問題が多い場面でも、隣り合う組と出来は全部出る）× 気持ちの選択3つ。 */
-function scenePlays(episode) {
-  const count = episode.turns.length
+/** その会話で、いま見ている問いの選択肢の key（わからないも入れる）。 */
+const keysOf = (session) => [...reviewOf(session, session.cursor).choices.map((choice) => choice.key), ...(session.items[session.cursor].type === 'retry' ? [] : ['unknown'])]
+
+/** ふだんの答え方。wanted の程度の選択肢がなければ、ぴったり。分かれ道では route を選ぶ。 */
+function usual(session, wanted, route) {
+  const keys = keysOf(session)
+  const grade = wanted === 'mixed' ? ['best', 'okay'][session.cursor % 2] : wanted
+  if (keys.includes(route)) return route
+  return keys.includes(grade) ? grade : keys.find((key) => /^[acd]$/.test(key)) ?? 'best'
+}
+
+/**
+ * 場面の選び方。隣り合う2つの文は、1つの問いの答え方と、そのあとの問い（道で決まる）だけで決まるので、
+ * 道ごとに、1か所ずつ全部の答え方を試し、終わりは最後の答え方 × 場面の出来 × 気持ちの選択3つを試せば、全部の組が出る。
+ */
+function scenePlays(stayId, stay, episode) {
   const plays = []
-  const add = (answers) => { for (const pick of PICKS) plays.push([...answers, pick]) }
-  const build = (answers) => {
-    if (answers.length === count) add(answers)
-    else for (const answer of ANSWERS) build([...answers, answer])
+  const forkId = conversationFork(episode.id)?.id
+  for (const route of forkId ? Object.keys(conversationFork(episode.id).routes) : ['none']) {
+    const seen = new Map() // 問い → 選べる答え
+    const start = () => startScene(stayId, stay, episode.id)
+    const run = (answerOf, pick) => playThrough(start(), (session) => {
+      if (pickIndex(session) >= 0) return pick
+      const item = session.items[session.cursor]
+      if (item.type !== 'retry') seen.set(item.id, keysOf(session))
+      return answerOf(session, item)
+    })
+    plays.push(run((session) => usual(session, 'best', route), 0))
+    // 別れの前の最後の問い（分かれ道で終わる場面では、道の最後の問い）
+    const last = [...seen.keys()].at(-1)
+    for (const [id, keys] of [...seen]) for (const key of keys) {
+      if (/^[acd]$/.test(key)) continue
+      plays.push(run((session, item) => (item.id === id && item.type !== 'retry' ? key : usual(session, 'best', route)), 0))
+    }
+    for (const key of seen.get(last)) for (const wanted of ['best', 'mixed', 'okay', 'miss']) for (const pick of PICKS) {
+      plays.push(run((session, item) => (item.id === last && item.type !== 'retry' && keysOf(session).includes(key) ? key : usual(session, wanted, route)), pick))
+    }
   }
-  build([])
   return plays
 }
 
@@ -80,7 +112,7 @@ const collect = (joints, blocks) => { for (const { text } of jointsOf(blocks)) j
 
 const stayOf = (episode) => CONVERSATION_STAY_IDS.find((id) => CONVERSATION_STAYS[id].scenes.some((scene) => scene.id === episode.id))
 
-const invitesFrom = (episode) => Object.values(CONVERSATION_STAYS).flatMap((plan) => plan.invites).filter((invite) => invite.from === episode.id)
+const invitesFrom = (episode) => CONVERSATION_STAY_IDS.flatMap(stayInvites).filter((invite) => invite.from === episode.id)
 
 function sceneJoints(episode) {
   const stayId = stayOf(episode)
@@ -90,10 +122,10 @@ function sceneJoints(episode) {
   const times = scene.greet ? [0, 1, 2, 3, 4, 5, 6] : [0]
   for (const met of times) {
     const stay = { ...emptyConversationStay(), met: met ? { [scene.greet]: met } : {} }
-    const plays = met ? ANSWERS.map((answer) => [...episode.turns.map(() => answer), 0]) : scenePlays(episode)
-    for (const play of plays) {
-      let at = 0
-      const session = playThrough(startScene(stayId, stay, episode.id), () => play[at++])
+    const plays = met
+      ? ANSWERS.map((answer) => playThrough(startScene(stayId, stay, episode.id), (session) => (pickIndex(session) >= 0 ? 0 : keysOf(session).includes(answer) ? answer : usual(session, 'best'))))
+      : scenePlays(stayId, stay, episode)
+    for (const session of plays) {
       const close = friendly(stay, episode)
       // 仲が浅いとき・仲が深くてさそわれるとき・仲が深いが、さそいの行き先はもう終えているとき
       for (const before of [stay, close, { ...close, done: Object.fromEntries(invitesFrom(episode).map((invite) => [invite.to, 'best'])) }]) collect(joints, sessionBlocks(session, before))
@@ -208,6 +240,17 @@ export function conversationJointProblems(ledger = readJointReview()) {
   return problems
 }
 
+/** あとの文ごとに、前に来る文を全部まとめる。あなたの言い方と、その返事の組は除く。 */
+function seams(joints) {
+  const groups = new Map()
+  for (const joint of joints) {
+    const [before, after] = joint.split('\n    → ')
+    if (/^Sora: /.test(before) || /^Sora: /.test(after)) continue
+    groups.set(after, [...(groups.get(after) ?? []), before])
+  }
+  return [...groups].map(([after, befores]) => `  ▼ ${after}\n${befores.map((before) => `      ${before.split(' ／ ')[0]}`).join('\n')}`).join('\n')
+}
+
 const runDirectly = Boolean(process.argv[1]) && import.meta.url === pathToFileURL(process.argv[1]).href
 if (runDirectly) {
   const [mode, ...ids] = process.argv.slice(2)
@@ -217,6 +260,8 @@ if (runDirectly) {
   const total = [...units.values()].reduce((sum, joints) => sum + joints.length, 0)
   if (mode === '--show') {
     console.log(targets.map((id) => `■ ${id}\n${units.get(id).map((joint) => `  ${joint}`).join('\n')}`).join('\n\n'))
+  } else if (mode === '--seams') {
+    console.log(targets.map((id) => `■ ${id}\n${seams(units.get(id))}`).join('\n\n'))
   } else if (mode === '--stamp') {
     const ledger = readJointReview()
     const read = { ...ledger.read, ...Object.fromEntries(targets.map((id) => [id, fingerprint([...units.get(id)].sort())])) }

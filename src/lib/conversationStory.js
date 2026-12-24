@@ -7,13 +7,18 @@
 // 場面の終わりには、気持ちを選ぶひとこと（moment）がある。3つともこの場面で正しい英語で、選んだ気持ちで仲（bonds）が深まる。
 // 仲が深まると、会話の続き（close）・日数を待たないさそい・仲で開く場面（side）が広がる。英語をまちがえても仲は変わらない。
 // 仲の深さは画面に出さず、そう言われた相手がどう思ったか（thought）を見せる。
+// 場面の途中には、選んだ答えで話が分かれる問い（fork。talks.js）がある。正しい答えが2〜3つあり、どれを選ぶかで、
+// 続く会話・仲・さそわれる行き先が変わる。まちがえると相手がたずね直し、正しい答えから選び直す。
+//
 // 惜しい・ちがう・わからないだった問題は、次の場面へ行く途中や、人に会いに行ったときに、別の会話でもう一度出る。
 import {
   CONVERSATION_EPISODES,
   CONVERSATION_TURNS,
   conversationEpisode,
   conversationExpression,
+  conversationFork,
   conversationStay,
+  conversationTalk,
   conversationTurn,
 } from '../data/conversation/index.js'
 import { CONVERSATION_PEOPLE } from '../data/conversation/people.js'
@@ -31,6 +36,11 @@ export const INVITE_BOND = 4 // さそう人との仲がここまで深まると
 
 const GRADE_POINT = { best: 2, okay: 1, miss: 0, unknown: 0 }
 const GRADE_RANK = { best: 2, okay: 1, miss: 0 }
+
+/** 選んだ答えの程度。同じ程度の2つ目の選択肢（miss2）も同じ程度、分かれ道の正しい答え（a・c・d）はぴったり。 */
+export const answerGrade = (answer) => (/^[acd]$/.test(answer) ? 'best' : answer.replace(/\d$/, ''))
+
+const routesOf = (fork) => fork.choices.filter((choice) => choice.route)
 
 const sceneOf = (stayId, id) => conversationStay(stayId).scenes.find((scene) => scene.id === id) ?? null
 const isStranger = (person) => CONVERSATION_PEOPLE[person]?.kind === 'stranger'
@@ -57,6 +67,10 @@ export const stayFinished = (stayId, stay) => conversationStay(stayId).scenes.ev
 
 /** 気持ちの選択1つ（場面の終わりのひとことか、仲で開く場面の1段）。 */
 function heartStep(key) {
+  if (key.endsWith(':f')) {
+    const fork = conversationTalk(key)
+    return fork && { partner: partnerOf(fork.cue), says: routesOf(fork) }
+  }
   const [stage, name, at] = key.split('-')
   return at === undefined ? conversationEpisode(key)?.moment ?? null : conversationSide(`${stage}-${name}`)?.steps[at] ?? null
 }
@@ -67,7 +81,7 @@ export function bondsOf(stay) {
   for (const [key, picks] of Object.entries(stay.hearts)) {
     const step = heartStep(key)
     for (const pick of step ? picks : []) {
-      for (const [bond, depth] of Object.entries(step.says[pick].bonds)) bonds[bond] = (bonds[bond] ?? 0) + depth
+      for (const [bond, depth] of Object.entries(step.says[pick]?.bonds ?? {})) bonds[bond] = (bonds[bond] ?? 0) + depth
     }
   }
   return bonds
@@ -77,17 +91,29 @@ export function bondsOf(stay) {
 export function latestThought(stay, person) {
   for (const [key, picks] of Object.entries(stay.hearts).reverse()) {
     const step = heartStep(key)
-    if (step?.partner === person) return step.says[picks.at(-1)].thought
+    if (step?.partner === person && step.says[picks.at(-1)]) return step.says[picks.at(-1)].thought
   }
   return null
+}
+
+/** 滞在の全部のさそい。route があるものは、分かれ道でその答えを選ぶと、別れのときにさそわれる。 */
+export const stayInvites = (stayId) => {
+  const { invites, scenes } = conversationStay(stayId)
+  return [
+    ...invites,
+    ...scenes.flatMap(({ id }) => {
+      const fork = conversationFork(id)
+      return fork ? routesOf(fork).flatMap(({ invite }, route) => (invite ? [{ from: id, to: invite.to, at: 'end', lead: null, line: invite.line, route }] : [])) : []
+    }),
+  ]
 }
 
 /** 相手がさそってくれた行き先（まだ終えていないもの）。ぴったりの言い方で終えたか、さそう人との仲が深いとさそわれる。 */
 export function openInvites(stayId, stay) {
   const bonds = bondsOf(stay)
-  return conversationStay(stayId).invites.filter((invite) => (
-    !stay.done[invite.to] && (stay.done[invite.from] === 'best' || (stay.done[invite.from] && (bonds[invite.line.who] ?? 0) >= INVITE_BOND))
-  ))
+  return stayInvites(stayId).filter((invite) => !stay.done[invite.to] && (invite.route === undefined
+    ? stay.done[invite.from] === 'best' || (stay.done[invite.from] && (bonds[invite.line.who] ?? 0) >= INVITE_BOND)
+    : stay.hearts[`${invite.from}:f`]?.includes(invite.route)))
 }
 
 /** 相手がさそってくれて、日数を待たずに開いた行き先。 */
@@ -222,7 +248,7 @@ export function startScene(stayId, stay, episodeId, { seed = 1 } = {}) {
   const episode = conversationEpisode(episodeId)
   const scene = sceneOf(stayId, episodeId)
   const detour = stay.done[episodeId] ? [] : detourFor(stayId, stay)
-  return session('scene', stayId, [...detour, ...episode.turns.map((turn) => ({ type: 'turn', id: turn.id }))], {
+  return session('scene', stayId, [...detour, ...episode.items], {
     episode: episodeId,
     times: scene?.greet ? timesMet(stayId, stay, scene.greet) + 1 : 0,
     seed,
@@ -247,13 +273,18 @@ export function startWalk(stayId, stay, { seed = 1 } = {}) {
 
 /** 一覧で選んだ問題だけを練習する。 */
 export function startPractice(turnIds, { seed = 1 } = {}) {
-  const items = [...new Set(turnIds)].filter(conversationTurn).map((id) => ({ type: 'turn', id }))
-  return items.length ? session('practice', conversationTurn(items[0].id).stage === 'senior' ? 'second' : 'first', items, { seed }) : null
+  const items = [...new Set(turnIds)].flatMap((id) => (conversationTurn(id) ? [{ type: 'turn', id }] : conversationTalk(id) ? [{ type: 'talk', id }] : []))
+  return items.length ? session('practice', items[0].id.startsWith('s') ? 'second' : 'first', items, { seed }) : null
 }
 
 // ── 答える ────────────────────────────────
 
+/** 分かれ道でまちがえたあとの選び直しは、せりふをくり返さず、正しい答えだけを並べる。 */
 const contentOf = (item) => {
+  if (item.type === 'talk' || item.type === 'retry') {
+    const turn = conversationTalk(item.id)
+    return { turn, setup: null, cue: turn.cue, goal: turn.goal, choices: item.type === 'retry' ? routesOf(turn) : turn.choices }
+  }
   const turn = conversationTurn(item.id)
   return item.type === 'again' ? { turn, ...turn.again } : { turn, setup: null, cue: turn.cue, goal: turn.goal, choices: turn.choices }
 }
@@ -282,8 +313,28 @@ export function shownChoices(current, index) {
   return choices
 }
 
+/** 保存していた会話の問いと、選んだ答えが、今の教材に全部あるか（教材が変わって消えたものがあれば、続きからは始められない）。 */
+export const sessionPlayable = (current) => current.items.every(({ type, id }, index) => (
+  (type === 'talk' || type === 'retry' ? conversationTalk(id) : conversationTurn(id))
+    && (index >= current.answers.length || current.answers[index] === 'unknown' || contentOf(current.items[index]).choices.some((choice) => choice.key === current.answers[index]))
+))
+  && (current.kind !== 'scene' || Boolean(conversationEpisode(current.episode)))
+
+/** 場面で答える問いの数（どの道を選んでも同じ）。 */
+export function episodeQuestions(episode) {
+  const fork = conversationFork(episode.id)
+  return episode.items.length + (fork ? Object.values(fork.routes)[0].length : 0)
+}
+
+/** 問いの数。分かれ道を選ぶ前は、これから続く道の数も入れる。 */
+export function sessionQuestions(current) {
+  const last = current.items.findLastIndex((item) => (item.type === 'talk' || item.type === 'retry') && conversationTalk(item.id).routes)
+  const chosen = last < 0 || current.kind === 'practice' || routesOf(conversationTalk(current.items[last].id)).some((choice) => choice.key === current.answers[last])
+  return current.items.length + (chosen ? 0 : Object.values(conversationTalk(current.items[last].id).routes)[0].length)
+}
+
 /** 会話の段の数：問題のあとに、気持ちの選択が続く。 */
-export const sessionLength = (current) => current.items.length + CONVERSATION_PICKS[current.kind]
+export const sessionLength = (current) => sessionQuestions(current) + CONVERSATION_PICKS[current.kind]
 
 /** いま気持ちの選択を見ているときは、その何番目か。問題を見ているときは -1。 */
 export const pickIndex = (current) => (current.cursor < current.items.length ? -1 : current.cursor - current.items.length)
@@ -293,10 +344,18 @@ export const sessionStep = (current, index) => (
   current.kind === 'side' ? conversationSide(current.side).steps[index] : conversationEpisode(current.episode).moment
 )
 
-/** いまの問題に答える（best・okay・miss・unknown）。答えたあとは変えない。 */
+/**
+ * いまの問題に答える（選択肢の key か unknown）。答えたあとは変えない。
+ * 分かれ道では、選んだ道の問いをすぐあとに入れる。まちがい・わからないなら、選び直しを入れる。
+ */
 export function answerSession(current, answer) {
-  if (pickIndex(current) >= 0 || current.answers.length > current.cursor || !(answer in GRADE_POINT)) return current
-  return { ...current, answers: [...current.answers, answer] }
+  if (pickIndex(current) >= 0 || current.answers.length > current.cursor) return current
+  const item = current.items[current.cursor]
+  const { turn, choices } = contentOf(item)
+  if (answer === 'unknown' ? item.type === 'retry' : !choices.some((choice) => choice.key === answer)) return current
+  const next = { ...current, answers: [...current.answers, answer] }
+  if (!turn.routes || current.kind === 'practice') return next
+  return { ...next, items: current.items.toSpliced(current.cursor + 1, 0, ...(turn.routes[answer] ?? [{ type: 'retry', id: item.id }])) }
 }
 
 /** いまの気持ちの選択で、言い方を選ぶ（0〜2）。選んだあとは変えない。 */
@@ -323,13 +382,13 @@ export const sessionComplete = (current) => sessionAnswered(current) && current.
 /** 場面や会話の出来。答えの点の割合で、ぴったり・惜しい・ちがう の3段に分ける。 */
 export function gradeOf(answers) {
   if (!answers.length) return 'okay'
-  const share = answers.reduce((sum, answer) => sum + GRADE_POINT[answer], 0) / (answers.length * 2)
+  const share = answers.reduce((sum, answer) => sum + GRADE_POINT[answerGrade(answer)], 0) / (answers.length * 2)
   return share >= 0.85 ? 'best' : share >= 0.5 ? 'okay' : 'miss'
 }
 
-const answersOf = (current, type) => current.answers.filter((_, index) => current.items[index].type === type)
+const answersOf = (current, types) => current.answers.filter((_, index) => types.includes(current.items[index].type))
 
-export const sessionGrade = (current) => gradeOf(answersOf(current, current.kind === 'scene' || current.kind === 'practice' ? 'turn' : 'again'))
+export const sessionGrade = (current) => gradeOf(answersOf(current, current.kind === 'scene' || current.kind === 'practice' ? ['turn', 'talk'] : ['again']))
 
 // ── 会話の並び ───────────────────────────────
 
@@ -351,8 +410,14 @@ const helpLine = (best, partner) => {
 const partnerOf = (cue) => cue.findLast((line) => line.who !== 'you' && line.who !== 'scene').who
 
 function answerBlocks(key, item, content, answer) {
-  const choice = Object.fromEntries(content.choices.map((row) => [row.grade, row]))
+  const choice = Object.fromEntries(content.choices.map((row) => [row.key, row]))
   const partner = partnerOf(content.cue)
+  if (item.type === 'talk' || item.type === 'retry') {
+    if (answer !== 'unknown') return [speech(`${key}-me`, 'you', choice[answer]), speech(`${key}-re`, partner, choice[answer].reply)]
+    const best = content.choices.find((row) => row.grade === 'best')
+    const help = speech(`${key}-help`, partner, helpLine(best, partner))
+    return best.route ? [help] : [help, speech(`${key}-me2`, 'you', best), speech(`${key}-re2`, partner, best.reply)]
+  }
   if (item.type === 'again') {
     if (answer !== 'unknown') return [speech(`${key}-me`, 'you', choice[answer])]
     return [speech(`${key}-help`, partner, helpLine(choice.best, partner)), speech(`${key}-me2`, 'you', choice.best)]
@@ -361,8 +426,8 @@ function answerBlocks(key, item, content, answer) {
     return [speech(`${key}-me`, 'you', choice[answer]), speech(`${key}-re`, partner, choice[answer].reply)]
   }
   return [
-    ...(answer === 'miss'
-      ? [speech(`${key}-me`, 'you', choice.miss), speech(`${key}-re`, partner, choice.miss.reply)]
+    ...(answer !== 'unknown'
+      ? [speech(`${key}-me`, 'you', choice[answer]), speech(`${key}-re`, partner, choice[answer].reply)]
       : [speech(`${key}-help`, partner, helpLine(choice.best, partner))]),
     speech(`${key}-me2`, 'you', choice.best),
     speech(`${key}-re2`, partner, choice.best.reply),
@@ -447,19 +512,19 @@ export function sessionBlocks(current, stay = emptyConversationStay()) {
   }
   current.items.slice(0, current.cursor + 1).forEach((item, index) => {
     const content = contentOf(item)
-    if (item.type === 'turn' && episode && !opened) {
+    if (item.type !== 'again' && episode && !opened) {
       opened = true
       blocks.push(narration('call', reviews ? `そして、この日のこと。${episode.call}` : episode.call))
     }
-    if (item.type === 'turn' && current.kind === 'practice') blocks.push(narration(`p${index}`, conversationEpisode(content.turn.episode).title))
+    if (current.kind === 'practice') blocks.push(narration(`p${index}`, conversationEpisode(content.turn.episode).title))
     if (content.setup) {
       if (!reviews) blocks.push(narration('reviews', REVIEW_LEAD[current.kind](current.person)))
       blocks.push(narration(`s${index}`, reviews ? `別の日。${content.setup}` : content.setup))
       reviews += 1
     }
-    for (const block of cueBlocks(`q${index}`, content.cue)) {
+    for (const block of item.type === 'retry' ? [] : cueBlocks(`q${index}`, content.cue)) {
       // また会ったあいさつは、その人が初めて話すせりふのすぐ前に言う。
-      if (greeting && item.type === 'turn' && block.who === greeter) {
+      if (greeting && item.type !== 'again' && block.who === greeter) {
         blocks.push(speech('hello', greeter, greeting))
         greeting = null
       }
@@ -468,7 +533,7 @@ export function sessionBlocks(current, stay = emptyConversationStay()) {
     const answer = current.answers[index]
     if (answer) {
       // まずい答え（惜しい・意味がちがう）は、自分の吹き出しに問題の番号を付ける。画面は色を変え、押すと解説を開く。
-      const faulty = answer === 'okay' || answer === 'miss'
+      const faulty = ['okay', 'miss'].includes(answerGrade(answer))
       blocks.push(...answerBlocks(`q${index}`, item, content, answer)
         .map((block) => (faulty && block.key === `q${index}-me` ? { ...block, fault: index } : block)))
       blocks.push({ key: `a${index}`, type: 'answered', index })
@@ -492,11 +557,12 @@ export function reviewOf(current, index) {
     id: item.id,
     type: item.type,
     answer,
+    grade: answer && answerGrade(answer),
     goal: content.goal,
     partner,
     thought: answer === 'unknown'
       ? conversationUnknownThought(CONVERSATION_PEOPLE[partner].kind, index)
-      : content.choices.find((choice) => choice.grade === answer)?.thought ?? null,
+      : content.choices.find((choice) => choice.key === answer)?.thought ?? null,
     choices: shownChoices(current, index),
     expressions: content.turn.expressions.map(conversationExpression),
   }
@@ -546,9 +612,16 @@ function recordScene(base, current) {
     ...base,
     order: base.done[id] ? base.order : [...base.order, id],
     done: { ...base.done, [id]: better(base.done[id], sessionGrade(current)) },
-    hearts: withPicks(base.hearts, current.picks.map((pick) => [id, pick])),
+    hearts: withPicks(base.hearts, [...chosenRoutes(current), ...current.picks.map((pick) => [id, pick])]),
   }
 }
+
+/** 分かれ道で選んだ道。 */
+const chosenRoutes = (current) => current.items.flatMap((item, index) => {
+  const fork = item.type === 'talk' || item.type === 'retry' ? conversationTalk(item.id) : null
+  const route = fork?.routes ? routesOf(fork).findIndex((choice) => choice.key === current.answers[index]) : -1
+  return route < 0 ? [] : [[item.id, route]]
+})
 
 const speakersOfSide = (side) => [...new Set(side.steps.flatMap((step) => step.cue.map((line) => line.who)))].filter(isPerson)
 
@@ -560,7 +633,9 @@ export function finishSession(before, current) {
 
   let queue = [...base.queue]
   const reviewed = { ...base.reviewed }
+  // 会話を長くする問いは、表現を教えないので、復習の並びには入れない。
   current.items.forEach((item, index) => {
+    if (item.type === 'talk' || item.type === 'retry') return
     const answer = current.answers[index]
     queue = queue.filter((id) => id !== item.id)
     if (answer !== 'best') queue.push(item.id)

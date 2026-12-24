@@ -6,7 +6,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
-import { CONVERSATION_EPISODES, conversationEpisode, conversationExpression, conversationExpressionsForStage, conversationStay } from '../src/data/conversation/index.js'
+import { CONVERSATION_EPISODES, conversationEpisode, conversationFork, conversationExpression, conversationExpressionsForStage, conversationStay } from '../src/data/conversation/index.js'
 import { CONVERSATION_PEOPLE, CONVERSATION_PLACES } from '../src/data/conversation/people.js'
 import { CONVERSATION_SIDES, conversationSide } from '../src/data/conversation/sides.js'
 import { CONVERSATION_NOT_VISITED, CONVERSATION_STAY_IDS } from '../src/data/conversation/stays.js'
@@ -20,6 +20,7 @@ import {
   openScenes,
   openSides,
   sessionBlocks,
+  sessionPlayable,
   sideDone,
   startScene,
   startSide,
@@ -35,6 +36,8 @@ import { play, playRandomly, random } from './conversation-story-play.mjs'
 
 const JAPANESE = /[ぁ-んァ-ヶ一-龠]/
 const PICKS = [0, 1, 2]
+/** 分かれ道の、正しい答えの並び。 */
+const roadsOf = (id) => (conversationFork(id)?.choices ?? []).filter((choice) => choice.route).sort((a, b) => a.key.localeCompare(b.key))
 const sceneRows = new Map(CONVERSATION_STAY_IDS.flatMap((stayId) => conversationStay(stayId).scenes.map((scene) => [scene.id, { ...scene, stayId }])))
 
 /** その場面を終えるまでに必ず終えている場面（自分も含む）。 */
@@ -141,7 +144,10 @@ test('英語のまちがいでは仲が変わらず、仲は過ごすほど深�
       const bonds = ['best', 'okay', 'miss', 'unknown'].map((answer) => (
         bondsOf(finishSession(emptyConversationStay(), play(startScene(stayId, emptyConversationStay(), episode.id), answer, pick)).stay)
       ))
-      assert.deepEqual(bonds[0], episode.moment.says[pick].bonds, episode.id)
+      // 分かれ道があれば、選んだ道の仲も深まる（ここではどの答え方でも1つ目の道）
+      const expected = { ...episode.moment.says[pick].bonds }
+      for (const [bond, depth] of Object.entries(roadsOf(episode.id)[0]?.bonds ?? {})) expected[bond] = (expected[bond] ?? 0) + depth
+      assert.deepEqual(bonds[0], expected, episode.id)
       for (const other of bonds.slice(1)) assert.deepEqual(other, bonds[0], episode.id)
     }
   }
@@ -192,7 +198,7 @@ function live(stayId, { towards = [], min = false, visit = null, seed = 1, watch
   let stay = emptyConversationStay()
   const run = (session) => {
     const step = (current) => (current.kind === 'side' ? conversationSide(current.side).steps[current.picks.length] : conversationEpisode(current.episode).moment)
-    const ended = play(session, 'okay', (current) => pickOf(step(current)))
+    const ended = play(session, 'okay', (current) => pickOf(step(current)), (current) => pickOf({ says: roadsOf(current.episode) }))
     const keys = new Set(sessionBlocks(ended, stay).map((block) => block.key))
     stay = finishSession(stay, ended).stay
     watch(stay, ended, keys)
@@ -300,7 +306,8 @@ test('仲で開く場面をはさんでも、はさまなくても、365日目�
 })
 
 test('前の版で保存した記録（気持ちも会いに行った回数もない）は、そのまま続きから使える', () => {
-  const session = startScene('first', emptyConversationStay(), 'j1-home')
+  // 前の版の会話は、場面の問題だけが続いていた
+  const session = { ...startScene('first', emptyConversationStay(), 'j1-home'), items: conversationEpisode('j1-home').turns.map(({ id }) => ({ type: 'turn', id })) }
   const { side, picks, ...oldSession } = { ...session, answers: ['best'], cursor: 1 }
   const old = {
     stay: 'first',
@@ -313,6 +320,9 @@ test('前の版で保存した記録（気持ちも会いに行った回数も�
   assert.deepEqual(now, normalizeConversationStory(JSON.parse(JSON.stringify(old))))
   assert.deepEqual(now.stays.first, { ...old.stays.first, hearts: {}, visits: {} })
   assert.deepEqual([now.session.items, now.session.answers, now.session.cursor, now.session.picks], [session.items, ['best'], 1, []])
+  assert.equal(sessionPlayable(now.session), true)
+  assert.equal(sessionPlayable({ ...now.session, answers: ['miss4'] }), false, '教材から消えた選択肢を選んでいる')
+  assert.equal(sessionPlayable({ ...now.session, items: [{ type: 'talk', id: 'j1-home:99' }], answers: [] }), false, '教材から消えた問い')
   // 全部の問題に答え終えていた会話も、気持ちの選択から続けられる
   const answered = normalizeConversationStory({ ...old, session: { ...oldSession, answers: session.items.map(() => 'best'), cursor: session.items.length - 1 } }).session
   assert.equal(answered.cursor, session.items.length - 1)

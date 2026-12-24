@@ -2,14 +2,16 @@
 // tests/conversation-story-routes.test.mjs と conversation-story-stay.test.mjs が使う。
 //
 // 状態は「終えた場面の集まり」。場面の出来と仲の深さは、相手のさそい（invites）が開くかどうかだけで行き先を変えるので、
-// さそいが1つもない最も狭い状態（min）と、終えた場面を全部ぴったりで終えた最も広い状態（max）の両方を見る。
+// さそいが1つもない最も狭い状態（min）と、終えた場面を全部ぴったりで終え、分かれ道の全部の道を選んだことのある最も広い状態（max）の両方を見る。
 // 間の出来・仲の組み合わせは、必ずこの2つの間に入る（さそいは行き先を足すだけで、減らさない）。
 // 80万をこえる状態を数秒で調べるため、集合は数のビットで持つ。仕組み（src/lib/conversationStory.js）と同じ答えに
 // なることは、crossCheck でたくさんの状態を抜き出して確かめる。
 import { CONVERSATION_STAYS } from '../src/data/conversation/stays.js'
+import { stayInvites } from '../src/lib/conversationStory.js'
 
 export function exploreStay(stayId, visit = () => {}) {
-  const { scenes, invites } = CONVERSATION_STAYS[stayId]
+  const { scenes } = CONVERSATION_STAYS[stayId]
+  const invites = stayInvites(stayId)
   const count = scenes.length
   const index = new Map(scenes.map((scene, at) => [scene.id, at]))
   const bit = scenes.map((_, at) => 2 ** at)

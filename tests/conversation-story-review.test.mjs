@@ -6,9 +6,12 @@ import { conversationReviewProblems, conversationReviewUnits, readConversationRe
 import { CONVERSATION_EPISODES, CONVERSATION_EXPRESSIONS, CONVERSATION_TURNS } from '../src/data/conversation/index.js'
 import { CONVERSATION_SIDES } from '../src/data/conversation/sides.js'
 
+// 会話を続ける問いと分かれ道は、場面ごとにまとめて読む
+const CONVERSATION_TALK_SCENES = CONVERSATION_EPISODES.filter((episode) => episode.items.some((item) => item.type === 'talk')).length
+
 test('全問・全場面・全表現・滞在の言葉を読んだ記録が、今の中身と合っている', () => {
   const units = conversationReviewUnits()
-  assert.equal(units.size, CONVERSATION_TURNS.length + CONVERSATION_EPISODES.length + CONVERSATION_EXPRESSIONS.length + CONVERSATION_SIDES.length + 6)
+  assert.equal(units.size, CONVERSATION_TURNS.length + CONVERSATION_EPISODES.length + CONVERSATION_EXPRESSIONS.length + CONVERSATION_SIDES.length + CONVERSATION_TALK_SCENES + 6)
   assert.deepEqual(conversationReviewProblems(), [])
   assert.ok(readConversationReview().fixes.length > 0)
 })

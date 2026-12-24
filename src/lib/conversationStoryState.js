@@ -12,28 +12,33 @@
 //     reviewed … { 問題: 復習した回数 }
 //     since   … 寄り道の復習をはさまずに終えた場面の数
 //     hearts  … { 気持ちの選択: [選んだ言い方の番号] }  重なりなしで、最後が今の選び方。いちばん新しい選択が最後に並ぶ
-//                鍵は場面の id（j1-airport）か、仲が深まると開く場面の id と段（j-hill-0〜2）
+//                鍵は場面の id（j1-airport）か、場面の分かれ道（j1-airport:f。番号は正しい答えの並び）か、
+//                仲が深まると開く場面の id と段（j-hill-0〜2）
 //     visits  … { 人: 会いに行った回数 }
 //     仲の深さは保存せず、hearts と visits から計算する（conversationStory.js の bondsOf）
 //
 //   途中の会話（session）
 //     kind … 'scene'（場面）| 'side'（仲が深まると開く場面）| 'visit'（会いに行く）| 'walk'（町を歩く）| 'practice'（一覧から選んだ表現）
-//     items … [{ type: 'turn'|'again', id }]、answers … 選んだ答え（best・okay・miss・unknown）
+//     items … [{ type, id }]。type は 'turn'（場面の問題）| 'again'（別の会話の復習）| 'talk'（会話を長くする問い・分かれ道）
+//             | 'retry'（分かれ道でまちがえたあとの選び直し）
+//     answers … 選んだ答え（best・okay・miss・unknown。同じ程度の2つ目は miss2 など、分かれ道の正しい答えは a・c・d）
 //     picks … 気持ちの選択で選んだ言い方の番号（場面は最後の問題のあとに1回、side は3回）
 //     cursor … いま見ている所。問題の番号で、問題のあとは気持ちの選択が続く
 export const CONVERSATION_QUIZ_DOMAIN = 'conversation'
 export const CONVERSATION_GRADES = Object.freeze(['best', 'okay', 'miss'])
 
 const GRADES = new Set(CONVERSATION_GRADES)
-const ANSWERS = new Set([...CONVERSATION_GRADES, 'unknown'])
+const ANSWER = /^(?:best|(?:okay|miss)[2-4]?|unknown|[acd])$/
 const KINDS = new Set(['scene', 'side', 'visit', 'walk', 'practice'])
 /** 気持ちの選択の回数。 */
 export const CONVERSATION_PICKS = Object.freeze({ scene: 1, side: 3, visit: 0, walk: 0, practice: 0 })
 const STAYS = ['first', 'second']
 const EPISODE = /^[js]\d-[a-z]+$/
 const SIDE = /^[js]-[a-z]+$/
-const HEART = /^[js](?:\d-[a-z]+|-[a-z]+-[0-2])$/
+const HEART = /^[js](?:\d-[a-z]+(?::f)?|-[a-z]+-[0-2])$/
 const TURN = /^[js]\d-\d{2}$/
+const TALK = /^[js]\d-[a-z]+:(?:f|[acd]?\d{1,2})$/
+const ITEM_ID = { turn: TURN, again: TURN, talk: TALK, retry: TALK }
 const PERSON = /^[a-z]+$/
 const MAX_ITEMS = 60
 
@@ -75,7 +80,7 @@ function normalizeSession(value) {
   const session = record(value)
   if (!KINDS.has(session.kind) || !STAYS.includes(session.stay)) return null
   const items = list(session.items)
-    .filter((item) => (item?.type === 'turn' || item?.type === 'again') && typeof item.id === 'string' && TURN.test(item.id))
+    .filter((item) => Object.hasOwn(ITEM_ID, item?.type ?? '') && typeof item.id === 'string' && ITEM_ID[item.type].test(item.id))
     .map(({ type, id }) => ({ type, id }))
   if (Boolean(items.length) === (session.kind === 'side') || items.length !== list(session.items).length || items.length > MAX_ITEMS) return null
   if (session.kind === 'side' && !SIDE.test(session.side ?? '')) return null
@@ -83,7 +88,7 @@ function normalizeSession(value) {
   if (session.kind === 'visit' && !PERSON.test(session.person ?? '')) return null
   const answers = []
   for (const answer of list(session.answers).slice(0, items.length)) {
-    if (!ANSWERS.has(answer)) break
+    if (typeof answer !== 'string' || !ANSWER.test(answer)) break
     answers.push(answer)
   }
   // 気持ちの選択は、全部の問題に答えたあとに続く。

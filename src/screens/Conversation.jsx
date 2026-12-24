@@ -16,12 +16,14 @@ import {
   expressionProgress,
   latestThought,
   openInvites,
+  episodeQuestions,
   openScenes,
   openSides,
   peopleMet,
   peopleWithMore,
   placesInReach,
   reviewTurns,
+  sessionPlayable,
   sideDone,
   startScene,
   startSide,
@@ -110,7 +112,7 @@ function SceneRow({ scene, detour, invitedBy, onOpen }) {
       <span className="min-w-0 flex-1">
         <span className="block text-[11px] font-extrabold text-brand-600">{CONVERSATION_PLACES[episode.place]}</span>
         <span className="block text-[15px] font-extrabold leading-snug text-ink">{episode.title}</span>
-        <span className="block text-[11px] font-bold text-ink/55">{`${person.name}（${person.role}）・${episode.turns.length}問${detour ? `＋復習${detour}問` : ''}`}</span>
+        <span className="block text-[11px] font-bold text-ink/55">{`${person.name}（${person.role}）・${episodeQuestions(episode)}問${detour ? `＋復習${detour}問` : ''}`}</span>
         {invitedBy && (
           <span className="mt-1 inline-block rounded-full bg-hint-soft px-2 py-0.5 text-[10px] font-extrabold text-amber-800" data-conversation-invited>
             {`${nameOf(invitedBy)} にさそわれている`}
@@ -171,7 +173,7 @@ export function ConversationScreen() {
   const stay = story.stays[stayId]
   const day = stayDay(stayId, stay)
   const period = stayPeriod(stayId, day)
-  const session = story.session?.stay === stayId ? story.session : null
+  const session = story.session?.stay === stayId && sessionPlayable(story.session) ? story.session : null
 
   const view = useMemo(() => {
     const people = visitablePeople(stayId, stay)

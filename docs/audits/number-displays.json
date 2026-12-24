@@ -53,7 +53,7 @@
   "selection": 44,
   "list-count": 52,
   "figure": 167,
-  "not-shown": 59
+  "not-shown": 60
  },
  "sites": [
   {
@@ -4087,19 +4087,9 @@
    "text": "{dailyVisuals.findIndex((visual) => visual.id === activeDailyVisual.id) + 1}/{dailyVisuals.length}"
   },
   {
-   "id": "f3f27f417e44",
-   "file": "src/screens/Conversation.jsx",
-   "line": 113,
-   "kind": "data-count",
-   "kindOverride": "data-count",
-   "verdict": "ok",
-   "note": "場面の問題の数と、行く途中の復習の数。開いた会話の問題の数と同じ（tests/conversation-story-screen.test.mjs）",
-   "text": "<span className=\"block text-[11px] font-bold text-ink/55\">{`${person.name}（${person.role}）・${episode.turns.length}問${detour ? `＋復習${detour}問` : ''}`}</span>"
-  },
-  {
    "id": "d333fd75d9aa",
    "file": "src/screens/Conversation.jsx",
-   "line": 318,
+   "line": 320,
    "kind": "record",
    "kindOverride": "record",
    "verdict": "ok",
@@ -4109,7 +4099,7 @@
   {
    "id": "3b7e48db98c1",
    "file": "src/screens/Conversation.jsx",
-   "line": 337,
+   "line": 339,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4119,7 +4109,7 @@
   {
    "id": "bab20359dc1d",
    "file": "src/screens/Conversation.jsx",
-   "line": 340,
+   "line": 342,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4129,7 +4119,7 @@
   {
    "id": "78bbecf9fa2e",
    "file": "src/screens/Conversation.jsx",
-   "line": 356,
+   "line": 358,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4139,7 +4129,7 @@
   {
    "id": "142ba5bc91c4",
    "file": "src/screens/Conversation.jsx",
-   "line": 366,
+   "line": 368,
    "kind": "record",
    "kindOverride": "record",
    "verdict": "ok",
@@ -4147,9 +4137,29 @@
    "text": "{`${stay.order.length + view.sidesDone.length}場面`}"
   },
   {
+   "id": "4b7ee264971c",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 158,
+   "kind": "not-shown",
+   "kindOverride": "not-shown",
+   "verdict": "ok",
+   "note": "ぴったりの答えが2つ以上あるかで見出しの文を選ぶだけで、数は画面に出ない",
+   "text": "<p className=\"text-xs font-extrabold text-emerald-700\">{best.length > 1 ? 'どれもぴったりの言い方' : 'ぴったりの言い方'}</p>"
+  },
+  {
+   "id": "11f98689b79d",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 176,
+   "kind": "data-count",
+   "kindOverride": "data-count",
+   "verdict": "ok",
+   "note": "ヒントに出す語数。ぴったりの答えの英文を語に分けて数え、同じ英文から作る（tests/conversation-story-screen.test.mjs がヒントの形を確かめる）",
+   "text": "return choices.filter((choice) => choice.grade === 'best').map(({ en }) => `${lettersOf(en)[0][0].toUpperCase()} で始まる${lettersOf(en).length}語`).join('／')"
+  },
+  {
    "id": "049a880796e1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 169,
+   "line": 180,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4159,7 +4169,7 @@
   {
    "id": "8e9b5baae400",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 223,
+   "line": 235,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4169,7 +4179,7 @@
   {
    "id": "1b010d113a63",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 313,
+   "line": 325,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4179,7 +4189,7 @@
   {
    "id": "88c63b92c9a5",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 339,
+   "line": 352,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4187,19 +4197,19 @@
    "text": "const position = session ? `${session.cursor}:${session.answers.length}:${session.picks.length}` : ''"
   },
   {
-   "id": "92944e9da31c",
+   "id": "69fb25b8a376",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 396,
+   "line": 409,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
-   "note": "会話の中の問題の位置と問題の数。仲で開く場面は、気持ちの選択の位置と数",
-   "text": "const counter = picking < 0 ? `${session.cursor + 1}/${session.items.length}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session)}` : '最後のひとこと'"
+   "note": "会話の何問めか。分母は sessionQuestions（分かれ道を選ぶ前は、これから続く問いも入れる）で、どの道でも、町の画面に出す場面の問いの数 episodeQuestions と同じになる",
+   "text": "const counter = picking < 0 ? `${session.cursor + 1}/${sessionQuestions(session)}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session)}` : '最後のひとこと'"
   },
   {
    "id": "2e968749e269",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 457,
+   "line": 470,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
