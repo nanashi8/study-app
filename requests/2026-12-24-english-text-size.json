@@ -8,7 +8,7 @@
   "sessions": [
     "5c42638a-a868-4c9a-a2d0-0cd07e95406f"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "source-all-english-places",
@@ -16,7 +16,7 @@
       "population": "src/screens・src/components の、英文（文になっているもの）を出す全部の場所。単語・熟語の見出し、日本語の説明の文の中に混じる英語は英文に数えず、理由つきで表に残す",
       "check": "node --test tests/english-text-size.test.mjs",
       "status": "done",
-      "progress": "英文の場所 111か所を拾い、全部が text-english かそれ以上。英文でない17種（見出し語・用語の英語名・要素の札・日本語の解説など）は理由つきの表に残した"
+      "progress": "拾った109か所のうち、英文の81か所は全部 text-english かそれ以上。残りの28か所は英文でないか大きさを外側で決めるもの（見出し語・用語の英語名・要素の札・日本語の解説など17種）で、理由つきの表に残した"
     },
     {
       "id": "screens-measured",
@@ -31,7 +31,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えた全ファイル",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "2bb0891d で全教材監査を通して main に push し、公開の処理が終わったことを確かめた"
     }
   ]
 }
