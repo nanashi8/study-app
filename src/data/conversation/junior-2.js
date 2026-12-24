@@ -70,7 +70,7 @@ export default scenes({
           q: ['emma', 'Sora, are you there? It’s Emma!', 'Sora、いる？Emmaだよ！'],
           g: '「今、出るよ」と返事をする',
           b: ['Yes! I’m coming!', 'うん！今行くよ！', '玄関にいる相手の方へ向かうので come。'],
-          o: ['Yes, I’m here.', 'うん、いるよ。', 'いることは伝わるが、出てくるのかどうか分からない。'],
+          o: ['Yes, I’m in here.', 'うん、中にいるよ。', 'いることは伝わるが、出てくるのかどうか分からない。'],
           m: ['I came yesterday.', '昨日来たよ。', '過去の話になっている。今向かうなら I’m coming.'],
         }),
         t('j2-02', ['what-day'], [
@@ -89,7 +89,7 @@ export default scenes({
           g: '金曜日だと答える',
           b: ['It’s Friday, Ms. Wong.', '金曜日です、ウォン先生。', '曜日も it を主語にして答える。'],
           o: ['I think tomorrow is Saturday.', '明日は土曜日だと思います。', '考えれば分かるが、聞かれたことにそのまま答えるほうがよい。'],
-          m: ['It’s sunny today.', '今日は晴れです。', '天気を答えている。day は曜日。'],
+          m: ['It’s sunny and warm today.', '今日は晴れて暖かいです。', '天気を答えている。day は曜日。'],
         }),
         t('j2-03', ['hurry-up', 'ready'], [
           ['noah', 'Hurry up, Sora! The bus is coming! Are you ready?', '急いで、Sora！バスが来るよ！準備はできた？'],
@@ -98,14 +98,14 @@ export default scenes({
         ['No, I’m not. Don’t ask me again!', 'まだ。何度も聞かないで！', 'But when? The bus won’t wait!', 'でも、いつ？バスは待ってくれないよ！', 'いつ終わるのか分からず、教えてくれた相手を責めている。Almost! One minute. なら親切。'],
         [
           ['Yes, I read it.', 'うん、それを読んだよ。', 'Read what? I said "ready," not "read"! Come on!', '何を読んだの？「ready（準備ができた）」だよ、「read」じゃない！早く！', 'ready（準備ができた）と read（読む）は別の語。音をよく聞き分ける。'],
-          ['Yes, the bus is ready.', 'うん、バスは準備できているよ。', 'I know the bus is ready! Are YOU ready?', 'バスのことは分かってるよ！「Soraは」準備できたの？', 'バスのことを答えている。Are you ready? は、あなたの準備をたずねている。', 'バスじゃなくて、Soraを待っているんだよ！'],
+          ['Yes, the bus is ready to go.', 'うん、バスは出る準備ができているよ。', 'I know the bus is ready! Are YOU ready?', 'バスのことは分かってるよ！「Soraは」準備できたの？', 'バスのことを答えている。Are you ready? は、あなたの準備をたずねている。', 'バスじゃなくて、Soraを待っているんだよ！'],
         ],
         {
           s: 'スピーチ大会のそでで、先生がマイクを持って立っている。',
           q: ['reed', 'Hurry up, Sora! You’re the next speaker. Are you ready?', '急いで、Sora！次はあなたの番ですよ。準備はいいですか。'],
           g: '準備ができていると答える',
           b: ['Yes, I’m ready.', 'はい、できています。', 'Are you ready? にはそのまま I’m ready. で答える。'],
-          o: ['I think maybe.', 'たぶん、そう思います。', '自信のなさが伝わり、先生を心配させる。'],
+          o: ['I think so, maybe.', 'たぶん、そう思います。', '自信のなさが伝わり、先生を心配させる。'],
           m: ['Yes, you’re the next speaker.', 'はい、次に話すのは先生です。', '次に話すのは自分。準備ができているかは Yes, I’m ready. と答える。'],
         }),
       ],
@@ -130,7 +130,7 @@ export default scenes({
         ['Sorry!', 'ごめん！', 'With teachers, "I’m sorry I’m late" is better. Please take your seat.', '先生には「遅れてすみません」のほうがいいですよ。席に着いてください。', '友だちになら十分だが、先生には軽く聞こえる。何を謝っているのかも言う。'],
         [
           ['I’m sorry to hear that, Ms. Reed.', 'それはお気の毒です、リード先生。', 'Hmm? Did something sad happen to me? Sora, YOU are late! Say, "I’m sorry I’m late."', 'あら、私に悲しいことがあったかしら。遅刻したのはあなたですよ！「遅れてすみません」ですね。', 'I’m sorry to hear that. は悪い知らせを聞いたときの言葉。自分のおわびには使わない。'],
-          ['You’re late, Ms. Reed.', '遅刻ですよ、リード先生。', 'Me? I’ve been here since nine! Who is late today, Sora?', '私が？9時からここにいますよ！今日遅刻したのはだれですか、Sora。', '遅れたのは自分なので、主語は I にする。', '遅刻したのは、私ではありませんよ。'],
+          ['You’re late, Ms. Reed. It’s nine fifteen.', '遅刻ですよ、リード先生。9時15分です。', 'Me? I’ve been here since nine! Who is late today, Sora?', '私が？9時からここにいますよ！今日遅刻したのはだれですか、Sora。', '遅れたのは自分なので、主語は I にする。', '遅刻したのは、私ではありませんよ。'],
         ],
         {
           s: '映画館の前で、友だちが20分も待ってくれていた。',
@@ -181,8 +181,8 @@ export default scenes({
         ['That’s all right.', '大丈夫だよ。', 'Thank you. You’re so kind.', 'ありがとう。やさしいね。', '謝った人を安心させる言葉。'],
         ['It’s an expensive pen.', '高いペンなんだ。', 'Oh... I’m really sorry. Is it broken? ... No? Good.', 'ああ…本当にごめん。壊れた？…大丈夫？よかった。', '事実でも、責めているように聞こえる。許す気持ちを先に言う。'],
         [
-          ['That’s right.', 'そのとおりです。', 'Right? You mean I should be sorry? Haha, you mean, "That’s ALL right"!', 'そのとおり？私は謝って当然ってこと？あはは、「大丈夫」って言いたかったんだね！', 'all があるかないかで意味が変わる。That’s right. は「正しい」。'],
-          ['You’re welcome.', 'どういたしまして。', 'But I didn’t say thank you. I said I’m SORRY. Are you angry?', 'でも、お礼は言ってないよ。「ごめんね」って言ったの。おこってる？', 'お礼への返事。謝られたときは That’s all right. と言う。', '謝ったのに、「どういたしまして」？'],
+          ['Yes, that’s right.', 'はい、そのとおりです。', 'Right? You mean I should be sorry? Haha, you mean, "That’s ALL right"!', 'そのとおり？私は謝って当然ってこと？あはは、「大丈夫」って言いたかったんだね！', 'all があるかないかで意味が変わる。That’s right. は「正しい」。'],
+          ['You’re very welcome.', 'ほんとうに、どういたしまして。', 'But I didn’t say thank you. I said I’m SORRY. Are you angry?', 'でも、お礼は言ってないよ。「ごめんね」って言ったの。おこってる？', 'お礼への返事。謝られたときは That’s all right. と言う。', '謝ったのに、「どういたしまして」？'],
         ],
         {
           s: '廊下でLeoとぶつかった。けがはなく、Leoがすぐに謝ってきた。',
@@ -232,7 +232,7 @@ export default scenes({
         ['Could you say that again?', 'もう一度言っていただけますか。', 'Sure. Name here, title there, date at the bottom. Was it too fast? I’ll slow down.', 'はい。名前はここ、題名はそこ、日付は下です。速すぎましたか？ゆっくり言いますね。', 'ていねいだが、同じ速さで繰り返されるかもしれない。速さのことを伝えるほうが確実。'],
         [
           ['Could you speak a little louder, please?', 'もう少し大きな声で話していただけますか。', 'Louder? In the library? Oh, you mean "more slowly"!', '大きな声で？図書室で？ああ、「もっとゆっくり」ですね！', 'louder は声の大きさ。速さを変えてほしいときは more slowly。'],
-          ['Could you write it for me, please?', '代わりに書いてもらえますか。', 'Haha, it’s YOUR name! You have to write it. Did I speak too fast?', 'ふふ、「あなたの」名前ですよ！自分で書かないとね。話すのが速すぎましたか。', '書いてもらう頼み。速くて分からないときは speak more slowly をたのむ。', '書き方が分からなかったのかしら。'],
+          ['Could you write it down for me, please?', '代わりに書いてもらえますか。', 'Haha, it’s YOUR name! You have to write it. Did I speak too fast?', 'ふふ、「あなたの」名前ですよ！自分で書かないとね。話すのが速すぎましたか。', '書いてもらう頼み。速くて分からないときは speak more slowly をたのむ。', '書き方が分からなかったのかしら。'],
         ],
         {
           s: '理科室で、先生が実験の手順を早口で説明している。',
@@ -249,7 +249,7 @@ export default scenes({
         ['Due date? I don’t know it. It’s too difficult.', 'due date？知りません。難しすぎます。', 'It means the last day to return the book. Next time, ask, "What does it mean?"', '本を返す最後の日という意味です。次からは What does it mean? と聞いてくださいね。', '困っていることは伝わるが、質問の形にすると、相手が答えやすい。'],
         [
           ['What do you mean?', 'どういうつもりですか。', 'What do I mean? Oh, you want to know the words "due date"! Then ask, "What does it mean?"', '私がどういうつもりか？ああ、due date という言葉が分からないのですね！それなら What does it mean? と聞いてください。', 'What do you mean? は相手の真意を聞く文で、強く言うと怒っているように聞こえる。単語の意味なら What does ~ mean?'],
-          ['Excuse me, what’s the date today?', 'すみません、今日は何日ですか。', 'It’s October 14. But I said "DUE date." Do you know what that means?', '10月14日ですよ。でも、私が言ったのは「due date」です。意味は分かりますか。', '今日の日付をたずねる文。言葉の意味は What does ~ mean? で聞く。', '日付を聞かれたわ。言葉が分からなかったのかもしれない。'],
+          ['Excuse me, what is the date today, please?', 'すみません、今日は何日ですか。', 'It’s October 14. But I said "DUE date." Do you know what that means?', '10月14日ですよ。でも、私が言ったのは「due date」です。意味は分かりますか。', '今日の日付をたずねる文。言葉の意味は What does ~ mean? で聞く。', '日付を聞かれたわ。言葉が分からなかったのかもしれない。'],
         ],
         {
           s: 'Graceが読んでいる本の表紙を見せてくれた。',
@@ -257,7 +257,7 @@ export default scenes({
           g: '知らない単語の意味をたずねる',
           b: ['What does "whodunit" mean?', 'whodunit ってどういう意味？', '答えは「犯人探しの推理小説」。教えてもらったら I see. と返す。'],
           o: ['I think it’s a very old book.', 'とても古い本だと思う。', '本の見た目の話になっている。知りたいのは言葉の意味。'],
-          m: ['What is "whodunit" mean?', 'whodunit は何意味ですか。', 'is と mean は並べて使えない。does を使う。'],
+          m: ['What is "whodunit" mean in English?', 'whodunit は英語で何意味ですか。', 'is と mean は並べて使えない。does を使う。'],
         }),
       ],
       end: {
@@ -406,7 +406,7 @@ export default scenes({
           q: ['olsen', 'Is that for here or to go?', '店内で？それともお持ち帰り？'],
           g: '持ち帰ると伝える',
           b: ['To go, please.', '持ち帰りでお願いします。', '持ち帰りは To go, please.'],
-          o: ['I’m busy.', '忙しいんです。', '持ち帰りたいのだろうと想像はできるが、答えになっていない。'],
+          o: ['I’m very busy now.', '今、とても忙しいんです。', '持ち帰りたいのだろうと想像はできるが、答えになっていない。'],
           m: ['Yes, let’s go.', 'はい、行きましょう。', 'to go は「持ち帰り」。いっしょに出かけるさそいではない。'],
         }),
       ],
@@ -491,7 +491,7 @@ export default scenes({
           q: ['caller', 'I’m sorry. Mr. Carter is in a meeting now. Would you like to leave a message?', '申し訳ありません。カーターはただ今、会議中です。伝言を残されますか。'],
           g: '自分からあとでかけ直すと伝える',
           b: ['No, thank you. I’ll call back later.', 'いいえ、結構です。あとでかけ直します。', '自分がかけ直すときの決まり文句。'],
-          o: ['Please stop the meeting right now.', '今すぐ会議を止めてください。', '言いたいことは分かるが、無理な頼みで失礼になる。'],
+          o: ['Please stop the meeting for me right now.', '私のために、今すぐ会議を止めてください。', '言いたいことは分かるが、無理な頼みで失礼になる。'],
           m: ['No, thank you. He’ll call back later.', 'いいえ、けっこうです。彼があとでかけ直します。', 'かけ直すのは自分なので I’ll と言う。He だと、カーターさんがかけることになる。'],
         }),
       ],
@@ -516,7 +516,7 @@ export default scenes({
         ['My head is bad.', '頭が悪いです。', 'Your head hurts? You "have a headache." Let me check your temperature.', '頭が痛いのですね？「頭痛がある」と言いますよ。熱をはかりましょう。', '痛みのことだと想像はできるが、「頭が悪い」と聞こえる。have a headache を使う。'],
         [
           ['Nothing is wrong with me. I feel great.', 'どこも悪くありません。とても元気です。', 'Nothing? But your face is so red! Please tell me the truth. Where does it hurt?', 'どこも？でも顔が真っ赤ですよ！本当のことを教えてください。どこが痛いのですか。', 'nothing is wrong は「何も問題がない」。具合が悪いときは、痛い所をはっきり言う。'],
-          ['No, I think you’re right.', 'いいえ、先生が正しいと思います。', 'Right about what? I want to know how you feel. Does anything hurt?', '何が正しいのですか。具合を知りたいのですよ。どこか痛みますか。', 'wrong を「まちがっている」と取りちがえている。What’s wrong? は「どうしましたか」。', 'まだ、何の説明もしていないのに。'],
+          ['No, I think you’re always right.', 'いいえ、先生はいつも正しいと思います。', 'Right about what? I want to know how you feel. Does anything hurt?', '何が正しいのですか。具合を知りたいのですよ。どこか痛みますか。', 'wrong を「まちがっている」と取りちがえている。What’s wrong? は「どうしましたか」。', 'まだ、何の説明もしていないのに。'],
         ],
         {
           s: '体育の授業中に座りこんでいると、友だちがかけ寄ってきた。',
@@ -632,7 +632,7 @@ export default scenes({
         ['Let’s meet in front of the station.', '駅の前で会おう。', 'OK! I’ll tell Emma.', '分かった！Emmaに伝えるね。', '場所の約束をまとめる言い方。in front of ~ で「〜の前で」。'],
         ['Let’s meet somewhere near the station.', '駅の近くのどこかで会おう。', 'The station is big, Sora! Let’s say in front of it. I’ll tell Emma.', '駅は広いよ、Sora！じゃあ前にしよう。Emmaに伝えるね。', '方向は合っているが、あいまいで会えないかもしれない。場所をはっきり言う。'],
         [
-          ['Let’s meet before the station.', '駅より前の時間に会おう。', '"Before" the station? You mean "in front of" it, right?', '駅の「前」？場所のことなら in front of だよね？', 'before は時間の「前」。場所の「前」は in front of。'],
+          ['Let’s meet before the station at ten.', '駅より前の時間、10時に会おう。', '"Before" the station? You mean "in front of" it, right?', '駅の「前」？場所のことなら in front of だよね？', 'before は時間の「前」。場所の「前」は in front of。'],
           ['Let’s meet at ten o’clock.', '10時に会おう。', 'Yes, ten! That’s the time. But WHERE?', 'うん、10時だね！それは時刻。「どこで」会う？', '時刻の答え。where は場所をたずねている。', 'それは、さっき決めたよ。'],
         ],
         {

@@ -21,9 +21,9 @@ export default plans([
       a: [
         talk([['ben', 'Have you ever drawn a map before?', '地図を描いたことはある？']], '学校の文化祭で一度だけ描いたと答える',
           ['b', 'Only once, for our school festival.', '一度だけ、学校の文化祭で描きました。', 'Then you know the basics. That helps!', 'じゃあ、基本は知ってるね。助かるよ！', 'Have you ever ~? に、回数と、いつのことかを足して答える。'],
-          ['o', 'I’m not good at drawing.', '絵は得意ではありません。', 'That’s OK! Have you tried it? ... For your school festival? That helps!', 'だいじょうぶ！描いたことはある？…学校の文化祭で？助かるよ！', 'けんそんになっているが、経験があるかどうかを答えていない。', '心配しなくても、教えるのに。'],
+          ['o', 'I’m not good at drawing. I never was.', '絵は得意ではありません。昔からです。', 'That’s OK! Have you tried it? ... For your school festival? That helps!', 'だいじょうぶ！描いたことはある？…学校の文化祭で？助かるよ！', 'けんそんになっているが、経験があるかどうかを答えていない。', '心配しなくても、教えるのに。'],
           ['m', 'I use one when I travel. It’s always in my bag.', '旅行のときに使います。いつもかばんに入れています。', 'Me, too! But have you DRAWN one? ... For your school festival? That helps!', 'ぼくもだよ！でも、「描いた」ことは？…学校の文化祭で？助かるよ！', '使うときの答え。drawn は draw（描く）の過去分詞。', '使う話じゃなくて、描く話だよ。'],
-          ['m', 'It drew a lot of people.', '大勢の人を集めました。', 'What did? The festival? ... Oh, you drew a map for it? That helps!', '何が？文化祭が？…ああ、そのために地図を描いたの？助かるよ！', 'draw には「（人を）引きつける」の意味もある。ここでは「描く」。', '何の話か、一瞬分からなかったよ。'],
+          ['m', 'It drew a lot of people. It was so noisy.', '大勢の人を集めました。とてもにぎやかでした。', 'What did? The festival? ... Oh, you drew a map for it? That helps!', '何が？文化祭が？…ああ、そのために地図を描いたの？助かるよ！', 'draw には「（人を）引きつける」の意味もある。ここでは「描く」。', '何の話か、一瞬分からなかったよ。'],
         ),
         talk([['ben', 'What do you think makes a good map?', 'いい地図って、どんなものだと思う？']], '初めて来た人にも分かりやすいことだと答える',
           ['b', 'It should be easy to read, even for new visitors.', '初めて来た人にも、読みやすいことだと思います。', 'Exactly! I’ll write that on the wall.', 'そのとおり！かべに書いておこう。', 'It should be ~. で「~であるべき」と意見を言う。even for ~ は「~にとっても」。'],
@@ -42,7 +42,7 @@ export default plans([
         talk([['ben', 'You’re so careful! How do you do it?', 'すごく注意深いね！どうやってるの？']], '一語ずつ、声に出して読むのだと答える',
           ['b', 'I read each word aloud, very slowly.', '一語ずつ、とてもゆっくり、声に出して読みます。', 'Aloud? Good tip! I’ll try it.', '声に出して？いいこつだね！やってみるよ。', 'How ~? にやり方を答える。aloud は「声に出して」。'],
           ['o', 'It’s easy for me.', 'わたしにはかんたんです。', 'Lucky you! But what’s the trick? ... Read aloud? Good tip! I’ll try it.', 'うらやましい！で、こつは？…声に出して読む？いいこつだね！やってみるよ。', '自まんに聞こえて、やり方も伝わらない。', 'こつを教えてほしかったのにな。'],
-          ['m', 'Very well, thank you.', 'とても元気です、ありがとうございます。', 'Haha, not “How are you?” What’s your TRICK? ... Read aloud? Good tip!', 'はは、「お元気？」じゃないよ！「こつ」は？…声に出して読む？いいこつだね！', 'How are you?（元気？）への答え。How do you do it? はやり方をたずねている。', '元気なのは見れば分かるよ。'],
+          ['m', 'Very well, thank you. How are you today?', 'とても元気です、ありがとうございます。Benさんは、今日はお元気ですか。', 'Haha, not “How are you?” What’s your TRICK? ... Read aloud? Good tip!', 'はは、「お元気？」じゃないよ！「こつ」は？…声に出して読む？いいこつだね！', 'How are you?（元気？）への答え。How do you do it? はやり方をたずねている。', '元気なのは見れば分かるよ。'],
           ['m', 'Be careful! It’s hot. Don’t touch it yet.', '気をつけて！熱いですよ。まださわらないでください。', 'What is? My coffee? ... Oh, you read aloud? Good tip! I’ll try it.', '何が？コーヒー？…ああ、声に出して読むの？いいこつだね！やってみるよ。', '注意する言葉になっている。careful（注意深い）はほめ言葉。', '思わず手を引っこめたよ。'],
         ),
       ],
@@ -54,8 +54,8 @@ export default plans([
     talk([['novak', 'I’m sorry, but it’s hard to hear you. Could you speak up a little?', 'すみませんが、お声が聞こえにくいです。もう少し大きな声でお願いできますか。']], 'わびて、今度は聞こえるかを確かめる',
       ['b', 'I’m sorry. Can you hear me better now?', '失礼しました。今度は聞こえますか。', 'Yes, much better. Thank you.', 'ええ、ずっとよく聞こえます。ありがとうございます。', 'speak up は「大きな声で話す」。わびてから、聞こえるかを確かめる。'],
       ['o', 'There’s nothing I can do. It’s noisy here.', 'どうしようもありません。ここはうるさいんです。', 'Oh... Could you move a little? ... Ah, that’s much better. Thank you.', 'そうですか…。少し場所を変えられますか。…ああ、ずっとよくなりました。ありがとうございます。', '理由だけで終わらず、聞こえるようにする。', '少し冷たい言い方ですね。'],
-      ['m', 'I can speak a little Japanese.', '日本語を少し話せます。', 'That’s nice, but could you speak LOUDER? ... Ah, much better. Thank you.', 'すてきですが、もっと「大きな声で」お願いできますか。…ああ、ずっとよくなりました。ありがとうございます。', '話せる言葉の答え。speak up は「大きな声で話す」。', '声が小さくて、よく分かりませんでした。'],
-      ['m', 'I’m standing up now.', '今、立ち上がりました。', 'Oh, you don’t have to! Just a louder VOICE... Ah, much better. Thank you.', 'いえ、立たなくてもよいのです！「お声」を大きく…。ああ、ずっとよくなりました。ありがとうございます。', 'stand up（立ち上がる）と speak up（大きな声で話す）を取りちがえている。', '立たせてしまいましたか。'],
+      ['m', 'I can speak a little Japanese. I learned it at school.', '日本語を少し話せます。学校で習いました。', 'That’s nice, but could you speak LOUDER? ... Ah, much better. Thank you.', 'すてきですが、もっと「大きな声で」お願いできますか。…ああ、ずっとよくなりました。ありがとうございます。', '話せる言葉の答え。speak up は「大きな声で話す」。', '声が小さくて、よく分かりませんでした。'],
+      ['m', 'I’m standing up now. I was sitting before.', '今、立ち上がりました。さっきは座っていました。', 'Oh, you don’t have to! Just a louder VOICE... Ah, much better. Thank you.', 'いえ、立たなくてもよいのです！「お声」を大きく…。ああ、ずっとよくなりました。ありがとうございます。', 'stand up（立ち上がる）と speak up（大きな声で話す）を取りちがえている。', '立たせてしまいましたか。'],
     ),
     's3-06',
     's3-07',
@@ -70,7 +70,7 @@ export default plans([
           ['b', 'Just a moment, please. ... Yes, go ahead.', '少々お待ちください。…はい、どうぞ。', 'Thank you. It’s a short message.', 'ありがとうございます。短い伝言です。', '待ってもらい、用意ができたら Go ahead.（どうぞ）と話をうながす。'],
           ['o', 'I have a good memory.', '記憶力はいいんです。', 'I’m sure, but please write it down. ... Ready? Thank you. It’s a short message.', 'そうでしょうけれど、書きとめてください。…よろしいですか。ありがとうございます。短い伝言です。', '仕事の伝言は、必ず書きとめる。', '忘れられたら困ります。'],
           ['m', 'Yes, I wrote it yesterday. It took almost an hour.', 'はい、昨日書きました。1時間近くかかりました。', 'Wrote what? I haven’t told you yet! ... You have a pen? Good. It’s a short message.', '何をですか。まだお伝えしていませんよ！…ペンがある？よかった。短い伝言です。', 'もう書いたという答え。something to write with は「書く道具」。', '伝言の前に、もう書いてあるのですか。'],
-          ['m', 'No, I have nothing to eat.', 'いいえ、食べるものは何もありません。', 'Oh, are you hungry? I mean a PEN. ... Yes? Good. It’s a short message.', 'おなかがすいていますか。「ペン」のことです。…ありますね。よかった。短い伝言です。', 'something to eat（食べる物）と something to write with（書く物）を取りちがえている。', 'お昼がまだなのでしょうか。'],
+          ['m', 'No, I have nothing to eat with me right now.', 'いいえ、今、食べるものは何も持っていません。', 'Oh, are you hungry? I mean a PEN. ... Yes? Good. It’s a short message.', 'おなかがすいていますか。「ペン」のことです。…ありますね。よかった。短い伝言です。', 'something to eat（食べる物）と something to write with（書く物）を取りちがえている。', 'お昼がまだなのでしょうか。'],
         ),
         talk([['novak', 'Please tell him the photos will be ready next week.', '写真は来週できあがると、お伝えください。']], '伝言をくり返して、正しいか確かめる',
           ['b', 'The photos will be ready next week. Is that right?', '写真は来週できあがる。それでよろしいですか。', 'Perfect. You’re very careful.', 'そのとおりです。とてもていねいですね。', '伝言はくり返して確かめると、聞きまちがいを防げる。'],
@@ -109,7 +109,7 @@ export default plans([
     fork([['novak', 'What would you like to talk about first at the meeting?', '打ち合わせでは、まず何についてお話ししましょうか。']], '最初に話し合いたいことを答える', [
       ['a', 'We’d like to start with the cover.', '表紙のことから始めたいです。', 'Good. The cover is the face of a book.', 'いいですね。表紙は本の顔ですから。', '本を見る人の気持ちを考えていますね。', { emma: 1 }],
       ['c', 'Could we talk about the price first?', '先に値段のお話をしてもいいですか。', 'Of course. That’s an important point.', 'もちろんです。大事なところですね。', '仕事の進め方をよく分かっていますね。', { grant: 1 }, { to: 's3-kitchen', line: ['novak', 'Talk about the price with Mr. Grant over coffee, Sora. He’ll be glad!', '値段のことは、コーヒーを飲みながらグラントさんと話してみてください、Sora。きっと喜びますよ！'] }],
-      ['m', 'I talked with Ben this morning.', '今朝はBenと話しました。', 'I see. But what shall WE talk about on Thursday?', 'そうですか。では、木曜日に「私たちは」何を話しましょうか。', 'もう話した相手の答え。打ち合わせの最初の話題をたずねられている。', 'Benさんとの話ではなくて、私との話です。'],
+      ['m', 'I talked with Ben this morning. He was well.', '今朝はBenと話しました。元気でした。', 'I see. But what shall WE talk about on Thursday?', 'そうですか。では、木曜日に「私たちは」何を話しましょうか。', 'もう話した相手の答え。打ち合わせの最初の話題をたずねられている。', 'Benさんとの話ではなくて、私との話です。'],
       ['m', 'First of all, open the window. It’s so hot in here.', 'まず、窓を開けてください。ここは、とても暑いです。', 'My window? Haha! I mean the TOPIC. What comes first?', '私の窓ですか。ふふ！「話題」のことです。何から始めましょうか。', '順番を示す言葉は合っているが、打ち合わせの話題になっていない。', '電話の向こうから、窓を開けるのですか。'],
     ], {
       a: [
@@ -136,7 +136,7 @@ export default plans([
         talk([['novak', 'And how many copies would you like to print?', 'それから、何部印刷したいですか。']], '自分では決められないので、グラントさんに確かめて伝えると答える',
           ['b', 'I’ll ask Mr. Grant and let you know on Thursday.', 'グラントさんに確かめて、木曜日にお知らせします。', 'Thank you. That’s the right way.', 'ありがとうございます。それが正しい進め方ですね。', '自分で決められないことは、だれに確かめて、いつ伝えるかを言う。'],
           ['o', 'I have no idea.', 'まったく分かりません。', 'Could you ask someone? ... Mr. Grant? And tell me on Thursday? Thank you.', 'どなたかに聞いていただけますか。…グラントさんに？木曜日に教えてくださる？ありがとうございます。', '分からないまま終わると、仕事が進まない。', 'だれにうかがえばよいのでしょう。'],
-          ['m', 'I made ten copies this morning.', '今朝、10部コピーしました。', 'Of the map? I mean the BOOK! ... You’ll ask Mr. Grant? Thank you.', '地図のですか。「本」のことですよ！…グラントさんに聞いてくださる？ありがとうございます。', 'もうしたコピーの数の答え。copies は、ここでは本の部数。', 'コピー機の話になってしまいました。'],
+          ['m', 'I made ten copies this morning. The machine is very slow.', '今朝、10部コピーしました。機械がとてもおそいんです。', 'Of the map? I mean the BOOK! ... You’ll ask Mr. Grant? Thank you.', '地図のですか。「本」のことですよ！…グラントさんに聞いてくださる？ありがとうございます。', 'もうしたコピーの数の答え。copies は、ここでは本の部数。', 'コピー機の話になってしまいました。'],
           ['m', 'The printer is on the second floor. It’s next to the big window.', 'プリンターは2階にあります。大きな窓のとなりです。', 'I don’t need the printer! How MANY books? ... You’ll ask Mr. Grant? Thank you.', 'プリンターは要りませんよ！本を「何冊」ですか。…グラントさんに聞いてくださる？ありがとうございます。', '機械の場所の答え。How many ~? は数をたずねている。', '私が印刷しに行くのでしょうか。'],
         ),
       ],
@@ -156,7 +156,7 @@ export default plans([
       ['a', 'I like making maps for the books.', '本にのせる地図を作るのが好きです。', 'Maps! That sounds like fun.', '地図ですか！楽しそうですね。', '目がかがやいていますね。', { grant: 1 }, { to: 's3-kitchen', line: ['grant', 'Let’s have tea in the kitchen tomorrow, Sora. I want to hear more about your maps!', '明日は給湯室でお茶を飲みましょう、Sora。地図の話を、もっと聞かせてください！'] }],
       ['c', 'I like talking with people like you.', 'ノバクさんのような方と話すのが好きです。', 'Oh, thank you! I enjoy talking with you, too.', 'まあ、ありがとう！私も、あなたと話すのは楽しいです。', 'うれしいことを言ってくれますね。', { novak: 1 }],
       ['m', 'I worked until six yesterday. I was very tired.', '昨日は6時まで働きました。とてもつかれました。', 'That’s a long day! But what do you LIKE about the job?', 'それは大変でしたね！でも、仕事のどこが「好き」ですか。', '働いた時間の答え。What do you like best ~? は、いちばん好きなところをたずねている。', 'おつかれなのでしょうか。'],
-      ['m', 'I’d like a cup of tea.', 'お茶を1杯いただきたいです。', 'Me, too! But I asked about your JOB. What’s the best part?', '私もです！でも、「お仕事」のことをうかがったのですよ。いちばんよいところは？', 'would like は「~がほしい」。What do you like ~? は好きなことをたずねている。', 'お茶をいただくのは、私のほうだと思っていました。'],
+      ['m', 'I’d like a cup of tea. With milk, please.', 'お茶を1杯いただきたいです。ミルクを入れてください。', 'Me, too! But I asked about your JOB. What’s the best part?', '私もです！でも、「お仕事」のことをうかがったのですよ。いちばんよいところは？', 'would like は「~がほしい」。What do you like ~? は好きなことをたずねている。', 'お茶をいただくのは、私のほうだと思っていました。'],
     ], {
       a: [
         talk([['novak', 'Is it difficult?', '難しいですか。']], '少し難しいが、毎日新しいことを学べると答える',
@@ -202,7 +202,7 @@ export default plans([
     fork([['grant', 'And let’s think together. How can we stop this next time?', 'それから、いっしょに考えましょう。次は、どうすれば防げるでしょう。']], '同じまちがいを防ぐ方法を提案する', [
       ['a', 'I could ask someone to check before I send a file.', 'ファイルを送る前に、だれかに見てもらうのはどうでしょう。', 'Four eyes are better than two. Good.', '二つの目より四つの目ですね。いいでしょう。', '人にたよれるのも、力のうちだ。', { grant: 1 }],
       ['c', 'We could add the city to each name on the list.', '一覧の名前に、それぞれ街の名前を足すのはどうでしょう。', 'Then no two names will look the same. Smart!', 'それなら、同じに見える名前がなくなりますね。かしこい！', 'まちがいから、よい仕組みが生まれたな。', { novak: 1 }, { to: 's3-kitchen', line: ['grant', 'Take a real break tomorrow, Sora. I’ll make the coffee in the kitchen!', '明日はちゃんと休けいを取ってください、Sora。給湯室でコーヒーをいれますよ！'] }],
-      ['m', 'The next bus stop is far away.', '次のバス停は遠いです。', 'We’re not going anywhere! How can we stop this MISTAKE?', 'どこへも行きませんよ！この「まちがい」は、どうすれば防げますか。', 'stop を「バス停」と取っている。ここの stop は「止める、防ぐ」。', '急いで帰りたいのだろうか。'],
+      ['m', 'The next bus stop is far away. We should take a taxi.', '次のバス停は遠いです。タクシーに乗ったほうがいいです。', 'We’re not going anywhere! How can we stop this MISTAKE?', 'どこへも行きませんよ！この「まちがい」は、どうすれば防げますか。', 'stop を「バス停」と取っている。ここの stop は「止める、防ぐ」。', '急いで帰りたいのだろうか。'],
       ['m', 'I’ve never made a mistake. I’m always careful with my work.', 'わたしは一度もまちがえたことがありません。仕事では、いつも気をつけていますから。', 'Never? But you made one today! So what can we do next time?', '一度も？でも、今日しましたよ！それで、次はどうしましょうか。', '経験の答えで、事実ともちがう。防ぐ方法を答える。', 'たった今、報告を聞いたばかりなのだが。'],
     ], {
       a: [
@@ -307,14 +307,14 @@ export default plans([
     talk([['ben', 'And what will you remember the most?', 'じゃあ、いちばん心に残りそうなことは？']], 'まちがえたとき、夜まで手伝ってくれたことだと答える',
       ['b', 'The night you helped me after my big mistake.', '大きなまちがいのあと、手伝ってくれた夜のことです。', 'Oh, that night! We were a good team.', 'ああ、あの夜か！いいチームだったね。', 'The night (when) you helped me ~. で「~してくれた夜」。相手とのことを挙げると喜ばれる。'],
       ['o', 'Everything.', '全部です。', 'Haha, that’s a lot! Just one thing? ... The night after your mistake? We were a good team.', 'はは、多いなあ！1つだけなら？…まちがえた日の夜？いいチームだったね。', 'うれしい言葉だが、1つ選ぶと思い出が伝わる。', 'ぼくとの思い出もあるかなあ。'],
-      ['m', 'I’ll remember to lock the door.', '忘れずにドアのかぎをかけます。', 'Thanks, but I mean your MEMORIES! ... The night after your mistake? We were a good team.', 'ありがとう。でも、「思い出」のことだよ！…まちがえた日の夜？いいチームだったね。', 'remember to ~ は「忘れずに~する」。ここでは「心に残る」。', 'かぎは、ぼくがかけるからだいじょうぶ。'],
+      ['m', 'I’ll remember to lock the door. The key is in my bag.', '忘れずにドアのかぎをかけます。かぎは、かばんの中です。', 'Thanks, but I mean your MEMORIES! ... The night after your mistake? We were a good team.', 'ありがとう。でも、「思い出」のことだよ！…まちがえた日の夜？いいチームだったね。', 'remember to ~ は「忘れずに~する」。ここでは「心に残る」。', 'かぎは、ぼくがかけるからだいじょうぶ。'],
       ['m', 'I can’t remember my password. I should write it down somewhere.', 'パスワードが思い出せません。どこかに書いておかないといけませんね。', 'On your last day? Haha! I mean our TIME together. ... That night? We were a good team.', '最後の日に？はは！いっしょの「時間」のことだよ。…あの夜？いいチームだったね。', '忘れたことの答え。これからも覚えていそうなことを聞かれている。', '最後の日に、困ったなあ。'],
     ),
     fork([['grant', 'Would you like to work in an office like this someday?', 'いつか、こんな会社で働いてみたいですか。']], '将来の希望を答える', [
       ['a', 'Yes. I’d love to make books in the future.', 'はい。将来、本を作ってみたいです。', 'Then come back to us after college!', 'それなら、大学を出たら、もどってきてください！', '本の好きな人が、また一人ふえたぞ。', { novak: 1 }],
       ['c', 'Maybe, but I want to study law first.', 'もしかしたら。でも、まず法律を勉強したいです。', 'Law? You ask good questions, so I’m not surprised.', '法律？よい質問をするきみなら、おどろきませんよ。', '進む道を、しっかり考えているんだな。', { moore: 1 }, { to: 's5-lecture', line: ['grant', 'Professor Moore gives open lectures on law. You should go to one, Sora!', 'ムーア教授が、法律の公開講座を開いていますよ。行ってみるといい、Sora！'] }],
       ['m', 'Yes, I like this chair. It’s very soft and warm.', 'はい、このいすが好きです。とてもやわらかくて、暖かいです。', 'It’s a good chair! But would you like to have this kind of JOB?', 'よいいすですよ！でも、こういう「仕事」をしたいですか。', '物の好みの答え。Would you like to ~? は「~したいですか」。', 'いすなら、あげてもいいのだが。'],
-      ['m', 'The post office is over there.', '郵便局は、あそこです。', 'Haha, I’m not asking the way! What do you want to do in the FUTURE?', 'ははは、道をたずねたのではありませんよ！「将来」は何をしたいですか。', 'office だけを聞いて、郵便局の場所を答えている。', '手紙を出したいわけではないのだが。'],
+      ['m', 'The post office is over there. It’s big.', '郵便局は、あそこです。大きいです。', 'Haha, I’m not asking the way! What do you want to do in the FUTURE?', 'ははは、道をたずねたのではありませんよ！「将来」は何をしたいですか。', 'office だけを聞いて、郵便局の場所を答えている。', '手紙を出したいわけではないのだが。'],
     ], {
       a: [
         talk([['ben', 'What kind of book would you make?', 'どんな本を作りたい？']], 'あまり知られていない小さな町の本だと答える',
@@ -325,9 +325,9 @@ export default plans([
         ),
         talk([['grant', 'And what would its title be?', 'その題名は、何にしますか。']], '「小さな町、大きな笑顔」と答える',
           ['b', 'How about “Small Towns, Big Smiles”?', '「小さな町、大きな笑顔」はどうでしょう。', 'That’s wonderful! I want to print it right now.', 'すてきですね！今すぐ印刷したいくらいです。', 'How about ~? で案を出す。small と big のように反対の語を並べると、覚えやすい。'],
-          ['o', 'I’ll think about it later.', 'あとで考えます。', 'Try one now! ... “Small Towns, Big Smiles”? That’s wonderful!', '今、1つ言ってみてください！…「小さな町、大きな笑顔」？すてきですね！', '話がもり上がっているので、思いつきでも1つ言う。', '今聞きたかったのだが。'],
+          ['o', 'I’ll think about it later. I need more time.', 'あとで考えます。もっと時間が要ります。', 'Try one now! ... “Small Towns, Big Smiles”? That’s wonderful!', '今、1つ言ってみてください！…「小さな町、大きな笑顔」？すてきですね！', '話がもり上がっているので、思いつきでも1つ言う。', '今聞きたかったのだが。'],
           ['m', 'We won the title last year. Everyone was so happy.', '去年、優勝しました。みんな大喜びでした。', 'In what? I mean the book’s TITLE. ... “Small Towns, Big Smiles”? Wonderful!', '何でですか。本の「題名」ですよ。…「小さな町、大きな笑顔」？すてきですね！', 'win the title は「優勝する」。its title は「その本の題名」。', '何の大会だったのだろう。'],
-          ['m', 'It’s twelve dollars.', '12ドルです。', 'That’s the PRICE! And the name? ... “Small Towns, Big Smiles”? Wonderful!', 'それは「値段」ですね！名前は？…「小さな町、大きな笑顔」？すてきですね！', '値段の答え。What would its title be? は題名をたずねている。', '値段まで決めているとは、気が早いな。'],
+          ['m', 'It’s twelve dollars. That’s not so expensive.', '12ドルです。そんなに高くありません。', 'That’s the PRICE! And the name? ... “Small Towns, Big Smiles”? Wonderful!', 'それは「値段」ですね！名前は？…「小さな町、大きな笑顔」？すてきですね！', '値段の答え。What would its title be? は題名をたずねている。', '値段まで決めているとは、気が早いな。'],
         ),
       ],
       c: [
@@ -339,7 +339,7 @@ export default plans([
         ),
         talk([['ben', 'You won’t forget us when you’re famous, will you?', '有名になっても、ぼくらを忘れないよね？']], '決して忘れず、地図が要るときは電話すると答える',
           ['b', 'Never! I’ll call you when I need a map.', '忘れません！地図が要るときは電話します。', 'And I’ll draw you the best one!', 'そのときは、最高の地図を描くよ！', '~ won’t you / will you? は念おし。忘れないなら No / Never で答える。'],
-          ['o', 'I don’t think I’ll be famous.', '有名にはならないと思います。', 'You never know! Will you remember us? ... You’ll call me? I’ll draw you the best map!', '分からないよ！ぼくらを覚えていてくれる？…電話してくれる？最高の地図を描くよ！', 'けんそんだが、忘れないかどうかを答えていない。', '忘れないって言ってほしかったな。'],
+          ['o', 'I don’t think I’ll be famous. I’m too quiet.', '有名にはならないと思います。おとなしすぎますから。', 'You never know! Will you remember us? ... You’ll call me? I’ll draw you the best map!', '分からないよ！ぼくらを覚えていてくれる？…電話してくれる？最高の地図を描くよ！', 'けんそんだが、忘れないかどうかを答えていない。', '忘れないって言ってほしかったな。'],
           ['m', 'Yes, I will.', 'はい、忘れます。', 'You WILL forget us? Oh no! ... You won’t? You’ll call me? I’ll draw you the best map!', '「忘れる」の？そんな！…忘れない？電話してくれる？最高の地図を描くよ！', 'Yes, I will. は「忘れます」の意味になる。忘れないなら No, I won’t.', 'えっ、忘れちゃうの？'],
           ['m', 'I forgot my umbrella. I think it’s on the train.', 'かさを忘れました。電車の中だと思います。', 'Is it raining? No... I mean US! ... You won’t? I’ll draw you the best map!', '雨が降ってる？ううん…。「ぼくらを」だよ！…忘れない？最高の地図を描くよ！', '忘れ物の答え。forget us は「ぼくらのことを忘れる」。', 'かさなら、玄関にあったよ。'],
         ),
@@ -349,7 +349,7 @@ export default plans([
     's3-27',
     talk([['ben', 'What do you like on your pizza?', 'ピザは何がのってるのが好き？']], 'チーズがたっぷりのものがいちばんだと答える',
       ['b', 'Lots of cheese! That’s all I need.', 'たっぷりのチーズです！それだけで十分です。', 'Then I know the perfect place!', 'それなら、ぴったりの店を知ってるよ！', 'on your pizza は「ピザにのせる物」。That’s all I need. は「それだけあればいい」。'],
-      ['o', 'I like all pizza.', 'ピザなら何でも好きです。', 'Even with fruit? Haha! ... Lots of cheese? Then I know the perfect place!', '果物がのっていても？はは！…チーズたっぷり？それなら、ぴったりの店を知ってるよ！', '1つ挙げると、相手が店を選びやすい。', '何でもと言われると、選べないな。'],
+      ['o', 'I like all pizza. Pizza is always good.', 'ピザなら何でも好きです。ピザは、いつでもおいしいです。', 'Even with fruit? Haha! ... Lots of cheese? Then I know the perfect place!', '果物がのっていても？はは！…チーズたっぷり？それなら、ぴったりの店を知ってるよ！', '1つ挙げると、相手が店を選びやすい。', '何でもと言われると、選べないな。'],
       ['m', 'I like it on Fridays. It’s a good day for pizza.', '金曜日が好きです。ピザにぴったりの日です。', 'We’ll go on Friday! But what do you like ON it? ... Lots of cheese? I know the perfect place!', '行くのは金曜日だよ！でも、何が「のってる」のが好き？…チーズたっぷり？ぴったりの店を知ってるよ！', '曜日の答え。What ~ on your pizza? は、のせる物をたずねている。', '日にちは、もう決まったよ。'],
       ['m', 'It’s in the oven.', 'オーブンの中にあります。', 'What is? Are you cooking? Haha! ... Lots of cheese? I know the perfect place!', '何が？料理してるの？はは！…チーズたっぷり？ぴったりの店を知ってるよ！', '場所の答え。聞かれているのは、好きなピザの具。', 'え、もう焼いてるの？'],
     ),

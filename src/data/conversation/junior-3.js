@@ -104,7 +104,7 @@ export default scenes({
           q: ['clerk', 'Thank you for carrying my bags, Sora.', '荷物を運んでくれてありがとう、Sora。'],
           b: ['It was my pleasure.', 'どういたしまして。', 'It was を付けると、すんだことへの返事だとはっきりする。'],
           o: ['They were really heavy bags.', '本当に重い荷物でした。', '事実でも、いやだったように聞こえてしまう。'],
-          m: ['Yes, please do.', 'はい、ぜひそうしてください。', '相手に何かをすすめる返事になっている。'],
+          m: ['Yes, please do it now.', 'はい、ぜひ今そうしてください。', '相手に何かをすすめる返事になっている。'],
         }),
       ],
       end: {
@@ -145,14 +145,14 @@ export default scenes({
         ['Is it far if I walk there from here?', 'ここから歩くと遠いですか。', 'Well, it’s about thirty minutes on foot. It’s only five by bus.', 'うーん、歩くと30分くらいかな。バスならたった5分だよ。', '答えが「はい」だけだと、時間が分からない。知りたいことを直接聞く。'],
         [
           ['How long is Park Street?', 'パーク通りの長さはどのくらいですか。', 'The street? About one kilometer, I think. But you want to know the time, don’t you?', '通りの長さ？1キロくらいかな。でも、知りたいのは時間だろう？', 'How long is ~? は物の長さ。かかる時間には動詞の take を使う。'],
-          ['How often do you walk there?', '歩いてどのくらいよく行くんですか。', 'Me? Twice a week, with Daisy! But you want to know the time, right?', 'わしかい？Daisyと週に2回だよ！でも、知りたいのは時間だろう？', 'How often は回数をたずねる。かかる時間は How long does it take?', 'わしの散歩の回数を聞いて、どうするのかな。'],
+          ['How often do you walk there every week?', '毎週、どのくらいよく歩いて行くんですか。', 'Me? Twice a week, with Daisy! But you want to know the time, right?', 'わしかい？Daisyと週に2回だよ！でも、知りたいのは時間だろう？', 'How often は回数をたずねる。かかる時間は How long does it take?', 'わしの散歩の回数を聞いて、どうするのかな。'],
         ],
         {
           s: '飛行機に乗る日の朝。空港までの時間が気になる。',
           q: ['tom', 'I’ll drive you to the airport today.', '今日は空港まで車で送るよ。'],
           g: 'かかる時間をたずねる',
           b: ['Thank you. How long does it take by car?', 'ありがとうございます。車でどのくらいかかりますか。', 'by car / by train のように乗り物を続ける。'],
-          o: ['How far is the airport from this house?', '空港はこの家からどのくらい遠いですか。', '距離をたずねている。知りたいのは時間。'],
+          o: ['How far away is the airport from this house?', '空港はこの家からどのくらいはなれていますか。', '距離をたずねている。知りたいのは時間。'],
           m: ['Thank you. How long will you stay there?', 'ありがとうございます。そこにどのくらいいるんですか。', 'いる長さをたずねている。かかる時間は How long does it take?'],
         }),
         t('j3-06', ['which-bus'], [
@@ -162,7 +162,7 @@ export default scenes({
         ['Does this bus stop have many buses every day?', 'このバス停には毎日たくさんバスが来ますか。', 'Yes, four kinds. You need Number 7. I’m taking it, too.', 'うん、4種類だ。きみが乗るのは7番だね。私も乗るよ。', '話は続くが、どれに乗ればいいのかを自分から聞けていない。'],
         [
           ['Which bus do you like?', 'どのバスが好きですか。', 'I like the red one! But red buses don’t go to Park Street, Sora.', '赤いのが好きだよ！でも赤いバスはパーク通りへは行かないよ、Sora。', '好みを聞いている。行き先を聞くには goes to を使う。'],
-          ['When does the bus stop?', 'バスはいつ止まりますか。', 'It stops many times! But do you know which bus to take?', '何回も止まるよ！でも、どのバスに乗るか分かっているかな？', 'bus stop は「バス停」。stop を「止まる」と取りちがえている。どれかをたずねるのは Which bus ~?', '止まる時間より、どのバスかが大事だよ。'],
+          ['When does the next bus stop here?', '次のバスは、いつここに止まりますか。', 'It stops many times! But do you know which bus to take?', '何回も止まるよ！でも、どのバスに乗るか分かっているかな？', 'bus stop は「バス停」。stop を「止まる」と取りちがえている。どれかをたずねるのは Which bus ~?', '止まる時間より、どのバスかが大事だよ。'],
         ],
         {
           s: '駅のホームに電車が2本止まっている。',
@@ -227,8 +227,8 @@ export default scenes({
         ['OK. How often do the trains come?', '分かりました。電車はどのくらいの間隔で来ますか。', 'Every fifteen minutes. The next one is on Platform 2.', '15分ごとです。次の電車は2番線ですよ。', 'How often は間隔や回数をたずねる。答えは Every ~ minutes. の形が多い。'],
         ['OK. When does the first train come in the morning?', '分かりました。朝の始発は何時に来ますか。', 'At five thirty. But now they come every fifteen minutes. Platform 2, please.', '5時半です。でも今は15分ごとに来ますよ。2番線へどうぞ。', '電車の時刻の話ではあるが、今知りたい間隔の質問にはなっていない。'],
         [
-          ['OK. How many trains do you have?', '分かりました。電車を何本持っていますか。', 'Me? I don’t have a train! Do you want to know how often they come?', '私が？電車は持っていませんよ！どのくらいの間隔で来るか、ですか。', 'How many は数。くり返す間隔は How often でたずねる。'],
-          ['OK. How long is the Green Line?', '分かりました。グリーン線の長さはどのくらいですか。', 'The line? About forty kilometers. But do you want to know how often the trains come?', '路線ですか。40キロくらいです。でも、知りたいのは電車が何分おきに来るかですか。', '長さをたずねている。どのくらいの間隔で来るかは How often ~?', '線路の長さを知りたい人は、めずらしいですね。'],
+          ['OK. How many trains do you have now?', '分かりました。今、電車を何本持っていますか。', 'Me? I don’t have a train! Do you want to know how often they come?', '私が？電車は持っていませんよ！どのくらいの間隔で来るか、ですか。', 'How many は数。くり返す間隔は How often でたずねる。'],
+          ['OK. How long is the whole Green Line?', '分かりました。グリーン線の長さは全部でどのくらいですか。', 'The line? About forty kilometers. But do you want to know how often the trains come?', '路線ですか。40キロくらいです。でも、知りたいのは電車が何分おきに来るかですか。', '長さをたずねている。どのくらいの間隔で来るかは How often ~?', '線路の長さを知りたい人は、めずらしいですね。'],
         ],
         {
           s: 'Leoが、となり町のサッカー教室に通い始めた。',
@@ -236,7 +236,7 @@ export default scenes({
           g: '教室へどのくらいの頻度で行くのかをたずねる',
           b: ['How often do you go there?', 'どのくらいの頻度で行くの？', '答えは Twice a week.（週に2回）など。'],
           o: ['Do you go there on Sundays?', '日曜日に行くの？', '日曜日のことしか分からない。'],
-          m: ['How long does it take?', 'どのくらい時間がかかるの？', 'かかる時間をたずねている。どのくらいの頻度かは How often ~?'],
+          m: ['How long does it take from here?', 'ここから、どのくらい時間がかかるの？', 'かかる時間をたずねている。どのくらいの頻度かは How often ~?'],
         }),
         t('j3-10', ['left-on'], [
           ['scene', '', '帰り道。改札を出て、かばんがないことに気づいた。'],
@@ -348,7 +348,7 @@ export default scenes({
         ['They are both nice, so I can’t decide at all.', 'どちらもすてきで、まったく決められません。', 'Then I’d say blue. It’s popular this year.', 'それなら青をおすすめします。今年の人気ですよ。', '会話は続くが、どちらが好きかの答えになっていない。迷ったら What do you think? と聞くとよい。'],
         [
           ['Yes, I do.', 'はい、そうです。', 'Yes? Which one? Blue or red?', 'はい？どちらですか。青ですか、赤ですか。', 'Which ~? には Yes / No で答えられない。選んだほうを言う。'],
-          ['I like this store better.', 'このお店のほうが好きです。', 'Thank you! That’s nice to hear. But which COLOR do you like, blue or red?', 'ありがとうございます！うれしいです。でも、「色」は青と赤のどちらがいいですか。', '店をくらべた答え。聞かれているのは、青と赤のどちらが好きか。', 'うれしいけれど、色を選んでもらわないと。'],
+          ['I like this store much better.', 'このお店のほうが、ずっと好きです。', 'Thank you! That’s nice to hear. But which COLOR do you like, blue or red?', 'ありがとうございます！うれしいです。でも、「色」は青と赤のどちらがいいですか。', '店をくらべた答え。聞かれているのは、青と赤のどちらが好きか。', 'うれしいけれど、色を選んでもらわないと。'],
         ],
         {
           s: 'アイスクリームの店の前で、Emmaがチョコのほうを指さした。',
@@ -373,7 +373,7 @@ export default scenes({
           g: '似合っているとほめる',
           b: ['It looks great on you, Mr. Carter.', 'とてもお似合いです、カーターさん。', 'good を great に変えると、気持ちが強まる。'],
           o: ['Happy birthday. How old are you now?', 'お誕生日おめでとう。今、何歳ですか。', 'ネクタイの感想を聞かれている。年をたずねるのもさける。'],
-          m: ['It looks like your birthday.', 'お誕生日みたいですね。', 'look like は「〜のようだ」。似合うとほめるときは look good on ~。'],
+          m: ['It looks like your birthday today, Mr. Carter.', 'カーターさん、今日はお誕生日みたいですね。', 'look like は「〜のようだ」。似合うとほめるときは look good on ~。'],
         }),
       ],
       end: {
@@ -414,8 +414,8 @@ export default scenes({
         ['What do you recommend?', 'おすすめは何ですか。', 'The pasta with mushrooms is our best dish.', 'きのこのパスタが当店の一番の料理です。', '迷ったときに役立つ質問。答えを聞いてから I’ll have that. と言えばよい。'],
         ['What do you usually eat for dinner at home?', '家ではいつも夕食に何を食べますか。', 'Me? At home, I eat rice and beans! Here, I recommend the mushroom pasta.', '私ですか。家では豆ごはんですよ！当店なら、きのこのパスタがおすすめです。', '相手の家の食事を聞いている。店のおすすめは recommend でたずねる。'],
         [
-          ['What will you order?', 'あなたは何を注文しますか。', 'Me? I work here, so I can’t order anything! Do you want to know our best dish?', '私が？ここで働いているので注文はできません！一番の料理を知りたいのですか。', 'order するのは客。店の人にたずねるなら recommend。'],
-          ['Are you ready, too?', 'あなたも準備ができましたか。', 'Me? I’m always ready! But is it hard for you to choose?', '私ですか。いつでも準備はできていますよ！でも、お決めになるのがむずかしいですか。', '同じ質問を返している。おすすめは What do you recommend? とたずねる。', '注文するのは、私ではないのですが。'],
+          ['What will you order today?', 'あなたは、今日は何を注文しますか。', 'Me? I work here, so I can’t order anything! Do you want to know our best dish?', '私が？ここで働いているので注文はできません！一番の料理を知りたいのですか。', 'order するのは客。店の人にたずねるなら recommend。'],
+          ['Are you ready to order, too?', 'あなたも、注文の準備ができましたか。', 'Me? I’m always ready! But is it hard for you to choose?', '私ですか。いつでも準備はできていますよ！でも、お決めになるのがむずかしいですか。', '同じ質問を返している。おすすめは What do you recommend? とたずねる。', '注文するのは、私ではないのですが。'],
         ],
         {
           s: '図書室で、週末に読む本を探している。',
@@ -423,7 +423,7 @@ export default scenes({
           g: 'おすすめの本をたずねる',
           b: ['Which one do you recommend?', 'どれがおすすめですか。', '選ぶ物が目の前にあるときは Which one でもよい。'],
           o: ['How many new books do you have?', '新しい本は何冊ありますか。', '数が分かっても、どれを読むかは決まらない。'],
-          m: ['Can I return these books?', 'この本を返してもいいですか。', '本を返す文。おすすめは What do you recommend? とたずねる。'],
+          m: ['Can I return these books today?', '今日、この本を返してもいいですか。', '本を返す文。おすすめは What do you recommend? とたずねる。'],
         }),
         t('j3-19', ['something-to-drink'], [
           ['you', 'I’ll have the pasta with mushrooms, please.', 'きのこのパスタをお願いします。'],
@@ -441,7 +441,7 @@ export default scenes({
           g: '水を頼む',
           b: ['Yes, please. Can I have some water?', 'はい、お願いします。お水をいただけますか。', '友だちの家では Can I have ~? が自然。'],
           o: ['What drinks do you have in your house?', 'おたくには、どんな飲み物がありますか。', '家にある物を全部言わせてしまう。先にお礼を言うとよい。'],
-          m: ['Yes, I’d like something to eat.', 'はい、何か食べる物がほしいです。', 'eat と drink が入れかわっている。すすめられたのは飲み物。'],
+          m: ['Yes, I’d like something warm to eat.', 'はい、何か温かい食べ物がほしいです。', 'eat と drink が入れかわっている。すすめられたのは飲み物。'],
         }),
         t('j3-20', ['didnt-order'], [
           ['marco', 'Thank you for waiting. Here is your grilled fish.', 'お待たせしました。焼き魚でございます。'],
@@ -611,7 +611,7 @@ export default scenes({
           g: '開けてもらうように頼む',
           b: ['Yes, please, Ms. Reed.', 'はい、お願いします、リード先生。', '申し出を受けるときの短い返事。'],
           o: ['The window is behind you, Ms. Reed.', '窓は後ろにありますよ、リード先生。', '場所を教えているだけで、開けてほしいかが分からない。'],
-          m: ['Yes, let’s go out.', 'はい、外へ出ましょう。', '外へ出るさそいになっている。Shall I ~? は「私が〜しましょうか」。'],
+          m: ['Yes, let’s go outside now.', 'はい、今から外へ出ましょう。', '外へ出るさそいになっている。Shall I ~? は「私が〜しましょうか」。'],
         }),
         t('j3-28', ['no-problem', 'thank-you-for'], [
           ['olsen', 'There! It’s working now. I’m sorry for the trouble.', 'ほら！動いたよ。めんどうをかけてごめんね。'],
@@ -668,7 +668,7 @@ export default scenes({
         ['Yes, I have. I went there by train.', 'うん、あるよ。電車で行ったんだ。', 'Nice! I want to see the lake, too!', 'いいなあ！ぼくも湖を見たい！', '経験をたずねられたので Yes, I have. と答え、くわしいことは過去形で足す。'],
         ['Lake City is famous for its beautiful lake.', 'レイクシティは美しい湖で有名だよ。', 'I know! But did you see it? ... You did? Nice!', '知ってるよ！でも見たの？…見たんだ？いいなあ！', '町の説明になっていて、行ったことがあるかどうかの答えがない。'],
         [
-          ['Yes. I have gone to Lake City.', 'うん。レイクシティへ行ってしまって、ここにいないよ。', 'You’ve GONE there? But you’re here! Are you a ghost?', '行ってしまった？でもここにいるよ！おばけなの？', 'have gone to ~ は「行ってしまって今ここにいない」。経験は have been to ~。'],
+          ['Yes. I have gone to Lake City by train.', 'うん。電車でレイクシティへ行ってしまって、ここにいないよ。', 'You’ve GONE there? But you’re here! Are you a ghost?', '行ってしまった？でもここにいるよ！おばけなの？', 'have gone to ~ は「行ってしまって今ここにいない」。経験は have been to ~。'],
           ['Yes, I’ll go there next year.', 'うん、来年行くよ。', 'Next year? No, I mean before today! Did you go there or not?', '来年？ちがうよ、今日より前のこと！行ったの、行ってないの？', 'これからの予定の答え。Have you ever been ~? は、今までの経験をたずねている。', 'まだ行ってないのかなあ。'],
         ],
         {

@@ -58,7 +58,7 @@ export default scenes({
         ['Nothing special has happened in the last two years.', 'この2年間、特に何もありませんでした。', 'Nothing? In two years? You must tell me more. Come in!', '何も？2年間で？もっと聞かせてもらわなくちゃ。入って！', '文は正しいが、久しぶりの再会にしてはそっけなく、話が広がらない。'],
         [
           ['I’ve been to Japan.', '日本へ行ったことがあります。', 'Been to Japan? But you’re FROM Japan! I’m asking, "Were you well?"', '日本へ行ったことがある？日本から来たんでしょう！「元気だった？」と聞いたのよ。', 'have been to ~ は「〜へ行ったことがある」。様子を答えるなら I’ve been ＋形容詞。'],
-          ['I’m going to have a party tomorrow.', '明日、パーティーをする予定です。', 'A party? On your first day back? But how have you BEEN these two years?', 'パーティー？もどって最初の日に？でも、この2年間、「元気にしていた」の？', 'これからの予定の答え。How have you been? は、会わなかった間の様子をたずねている。', '明日の話より、この2年の話が聞きたいわ。'],
+          ['I’m going to have a big party here tomorrow.', '明日、ここで大きなパーティーをする予定です。', 'A party? On your first day back? But how have you BEEN these two years?', 'パーティー？もどって最初の日に？でも、この2年間、「元気にしていた」の？', 'これからの予定の答え。How have you been? は、会わなかった間の様子をたずねている。', '明日の話より、この2年の話が聞きたいわ。'],
         ],
         {
           s: '長い休みが明けて、久しぶりに学校でリード先生に会った。',
@@ -100,7 +100,7 @@ export default scenes({
           g: 'それほど好きではないと、やわらかく答える',
           b: ['Not really. I prefer comedies.', 'あんまり。コメディーのほうが好き。', '否定のあとに自分の好みを足すと、話が続く。'],
           o: ['No. I hate them, and I hate that movie.', 'ううん。大きらい、その映画も大きらい。', '相手が好きな物を強く否定すると、気まずくなる。'],
-          m: ['Yes, I’m very scared of dogs.', 'うん、犬がすごくこわい。', 'こわいものの答え。Do you like ~? は、好きかどうかをたずねている。'],
+          m: ['Yes, I’m very scared of big dogs.', 'うん、大きい犬がすごくこわい。', 'こわいものの答え。Do you like ~? は、好きかどうかをたずねている。'],
         }),
         t('s1-04', ['do-you-mind-if'], [
           ['scene', '', '居間に入ると、Noahがテーブルの上のおみやげに気づいた。'],
@@ -167,7 +167,7 @@ export default scenes({
           g: '軽く何か食べようとさそう',
           b: ['Me, too. Let’s grab a bite on the way home.', '私も。帰りに軽く何か食べよう。', 'on the way home（帰り道に）と相性がよい。'],
           o: ['Me, too. Shall we dine together this evening?', '私も。今晩、会食をいたしましょうか。', '意味は通じるが、dine は改まった食事に使う語。'],
-          m: ['Me, too. I grabbed a bite before I came.', 'わたしも。来る前に軽く食べてきたよ。', 'もう食べたことになる。これからさそうときは Let’s ~. と言う。'],
+          m: ['Me, too. I grabbed a quick bite before I came.', 'わたしも。来る前に急いで軽く食べてきたよ。', 'もう食べたことになる。これからさそうときは Let’s ~. と言う。'],
         }),
         t('s1-07', ['my-bad', 'no-worries'], [
           ['scene', '', 'ハンバーガーが来た。Leoのひじが当たって、あなたのジュースがこぼれた。'],
@@ -202,7 +202,7 @@ export default scenes({
           g: '自分も同じだと合わせる',
           b: ['Same here. Let’s make sandwiches at home.', '私も。家でサンドイッチを作ろう。', '気持ちにも状況にも使える相づち。'],
           o: ['There are five restaurants on this street.', 'この通りにはレストランが5軒あるよ。', '情報だけで、困っていることに答えていない。'],
-          m: ['Is it broken? I can fix it for you.', 'こわれてるの？直してあげるよ。', 'broken は「こわれている」。broke は「お金がない」。'],
+          m: ['Is it broken? I can fix it for you tonight.', 'こわれてるの？今夜、直してあげるよ。', 'broken は「こわれている」。broke は「お金がない」。'],
         }),
       ],
       end: {
@@ -243,7 +243,7 @@ export default scenes({
         ['Not at all. Friday is fine with me.', 'もちろんです。金曜日で大丈夫です。', 'Thank you. I’ll read it carefully.', 'ありがとう。ていねいに読みますね。', '「いやではない」と否定で答えると、引き受けたことになる。'],
         ['Friday is a bit late, but I suppose I can wait.', '金曜日は少し遅いですが、まあ待てると思います。', 'I’m sorry. I’ll try to finish it sooner.', 'ごめんなさい。もっと早く終わるようにしてみます。', '引き受けてはいるが、不満が伝わってしまう。頼んでいるのは自分の側。'],
         [
-          ['Yes, I would. Thank you very much.', 'はい、いやです。ありがとうございます。', 'Oh, you WOULD mind? Then... why are you thanking me?', 'あら、おいやですか。では…なぜお礼を？', 'Would you mind ~? に Yes と答えると「いやだ」と断ったことになる。'],
+          ['Yes, I would. Thank you very much, Professor.', 'はい、いやです。ありがとうございます、教授。', 'Oh, you WOULD mind? Then... why are you thanking me?', 'あら、おいやですか。では…なぜお礼を？', 'Would you mind ~? に Yes と答えると「いやだ」と断ったことになる。'],
           ['I waited for a week last time.', '前は1週間待ちました。', 'Last time? But this is your first visit! Can you wait until this Friday or not?', '前は？でも、いらしたのは初めてですよ！今度の金曜日まで待てますか、待てませんか。', '過去のことの答え。Would you mind ~ing? は「~していただけますか」という頼み。', 'お待たせしたことは、ないはずですが。'],
         ],
         {
@@ -270,7 +270,7 @@ export default scenes({
           g: 'ぜひどうぞと答える',
           b: ['By all means, Mr. Hill. Take two!', 'ぜひどうぞ、ヒルさん。2本お持ちください！', '喜んで許可する気持ちが伝わる。'],
           o: ['Well, I guess one won’t make a big difference.', 'まあ、1本なら大したちがいはないと思います。', 'しぶしぶ許しているように聞こえる。'],
-          m: ['No, I didn’t take any roses.', 'いいえ、バラは1本も取っていません。', 'うたがわれたときの答え。Would it be all right if ~? は許しを求めている。'],
+          m: ['No, I didn’t take any of the roses.', 'いいえ、そのバラは1本も取っていません。', 'うたがわれたときの答え。Would it be all right if ~? は許しを求めている。'],
         }),
         t('s1-12', ['id-appreciate-it-if'], [
           ['moore', 'Is there anything else I can help you with?', 'ほかに何かお手伝いできることはありますか。'],
@@ -286,7 +286,7 @@ export default scenes({
           q: ['grace', 'How should we ask them for a quick answer?', '早く返事が欲しいって、どう書けばいいかな。'],
           g: 'ていねいに頼む文を選ぶ',
           b: ['"I’d appreciate it if you could reply by Monday."', '「月曜日までにお返事をいただけると幸いです」', '期限を伝えながら、ていねいさを保っている。'],
-          o: ['"We are in a hurry, so answer us by Monday."', '「急いでいるので、月曜日までに答えてください」', '期限は伝わるが、命令に聞こえる。'],
+          o: ['"We are in a great hurry, so answer us by Monday."', '「とても急いでいるので、月曜日までに答えてください」', '期限は伝わるが、命令に聞こえる。'],
           m: ['"I’d appreciate you if you could reply by Monday."', '「月曜日までにお返事をいただけると、あなたに感謝します」', 'appreciate の後ろには、人ではなく it を置く。'],
         }),
         t('s1-13', ['certainly', 'gotcha'], [
@@ -353,7 +353,7 @@ export default scenes({
           g: '来た目的を答える',
           b: ['I’m thinking of studying law here.', 'ここで法律を学ぼうかと考えています。', '目的や興味を答えると、話が広がる。'],
           o: ['I heard about it from my teacher last week.', '先週、先生から聞きました。', 'きっかけは分かるが、目的の答えとしては少しずれている。'],
-          m: ['I brought some water and a pen.', '水とペンを持ってきました。', '持ち物の答え。What brings you ~? は、来た目的をたずねている。'],
+          m: ['I brought a bottle of water and a pen.', '水を1本とペンを持ってきました。', '持ち物の答え。What brings you ~? は、来た目的をたずねている。'],
         }),
         t('s1-16', ['couldnt-be-better'], [
           ['you', 'And how are you these days, Mr. Hill?', 'ヒルさんは、最近お元気ですか。'],
@@ -389,7 +389,7 @@ export default scenes({
           g: '別れのあいさつを返す',
           b: ['Same here. Have a safe trip home!', '私もです。気をつけてお帰りください！', 'Same here. でも「こちらこそ」が伝わる。'],
           o: ['Already? Which train are you going to take?', 'もうですか。どの電車に乗るのですか。', '急いでいる人を引き止めてしまう。'],
-          m: ['It was nice of you to come.', '来てくれてありがとうございます。', '招いた側が言うお礼。別れるときは Nice talking to you.'],
+          m: ['It was so nice of you to come today.', '今日は来てくれて、本当にありがとうございます。', '招いた側が言うお礼。別れるときは Nice talking to you.'],
         }),
       ],
       end: {
@@ -458,7 +458,7 @@ export default scenes({
           g: '聞き取れなかったと、ていねいに伝える',
           b: ['I’m sorry, I didn’t catch the date.', 'すみません、日にちが聞き取れませんでした。', 'catch の後ろに、聞きのがしたことを置ける。'],
           o: ['Your computer is broken, Professor.', '教授、パソコンがこわれていますよ。', '原因を決めつけていて、知りたいことを聞けていない。'],
-          m: ['I’m sorry, I missed the deadline.', 'すみません、締め切りに間に合いませんでした。', '締め切りを過ぎたという意味。聞き取れなかったときは I didn’t catch ~。'],
+          m: ['I’m very sorry, I missed the deadline.', '本当にすみません、締め切りに間に合いませんでした。', '締め切りを過ぎたという意味。聞き取れなかったときは I didn’t catch ~。'],
         }),
       ],
       end: {
@@ -498,7 +498,7 @@ export default scenes({
         ['What a coincidence! That’s my school!', 'なんて偶然！私の学校です！', 'I can’t believe it! Is the old piano still there?', '信じられない！古いピアノはまだありますか。', '思いがけず重なったときの驚きにぴったりの言葉。'],
         ['Yes, it says so on my bag. It’s my school.', 'はい、かばんに書いてありますね。私の学校です。', 'It’s your school? How amazing! Is the old piano still there?', 'あなたの学校？すごい！古いピアノはまだありますか。', '事実は合っているが、驚きが伝わらず、相手の気持ちとの差が大きい。'],
         [
-          ['What a relief! That’s my school!', 'ほっとしました！わたしの学校です！', 'A relief? Were you worried about something? Aren’t you SURPRISED?', 'ほっとした？何か心配だったのですか。「おどろき」ませんか。', 'relief は「安心」。思いがけない偶然には What a coincidence! と言う。'],
+          ['What a big relief! That’s my high school!', 'とてもほっとしました！わたしの高校です！', 'A relief? Were you worried about something? Aren’t you SURPRISED?', 'ほっとした？何か心配だったのですか。「おどろき」ませんか。', 'relief は「安心」。思いがけない偶然には What a coincidence! と言う。'],
           ['No, I don’t work on Saturdays.', 'いいえ、土曜日は働きません。', 'Saturdays? No, "SAKURA"! It’s the name on your bag! Don’t you know it?', '土曜日？いいえ、「サクラ」です！かばんに書いてある名前ですよ！ご存じありませんか。', '働く曜日の答え。相手は、昔働いていた学校の名前を言っている。', '曜日の話はしていないのですが。'],
         ],
         {

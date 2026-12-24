@@ -72,7 +72,7 @@ export default scenes({
         ['Long. Very long.', '長いです。とても長いです。', 'I need to know the number. Six months? One year? ... One year. OK.', '数字で知りたいのです。6か月？ 1年？…1年ですね。分かりました。', '聞かれているのは具体的な期間。「長い」だけでは答えになりきらず、もう一度聞かれてしまう。'],
         [
           ['It’s about ten kilometers from here.', 'ここから10キロくらいです。', 'Oh, that’s a distance. I’m asking about time. Six months? One year?', 'それは距離ですね。期間を聞いているのですよ。6か月ですか、1年ですか。', '10キロは距離で、How far ~? への答え。How long ~? は時間の長さをたずねている。'],
-          ['I’m staying with a family.', '家族の家にいます。', 'That’s the place. I need the time. How many months or years?', 'それは場所ですね。知りたいのは期間です。何か月、または何年ですか。', '泊まる場所の答え。How long ~? には期間を答える。', '場所はもう聞いた。知りたいのは長さなんだ。'],
+          ['I’m staying with a host family.', 'ホストファミリーの家にいます。', 'That’s the place. I need the time. How many months or years?', 'それは場所ですね。知りたいのは期間です。何か月、または何年ですか。', '泊まる場所の答え。How long ~? には期間を答える。', '場所はもう聞いた。知りたいのは長さなんだ。'],
         ],
         {
           s: '公園で会ったヒルさんと、週末の旅行の話になった。',
@@ -97,7 +97,7 @@ export default scenes({
           q: ['student', 'Hello. I’m Alex, from the art club. Nice to meet you.', 'こんにちは。美術部のアレックスです。はじめまして。'],
           b: ['I’m Sora. Nice to meet you, too.', 'Soraです。こちらこそ、はじめまして。', '名前を言って too を付けて返すと、あいさつが完成する。'],
           o: ['Hi. I know. Emma told me about you.', 'どうも。知っています。Emmaから聞きました。', '意味は通じるが、そっけない。初対面では Nice to meet you, too. まで言う。'],
-          m: ['Nice to see you again, Alex.', 'また会えてうれしいです、アレックス。', '初めて会う人に again は使えない。'],
+          m: ['It’s so nice to see you again, Alex.', 'また会えて、とてもうれしいです、アレックス。', '初めて会う人に again は使えない。'],
         }),
         t('j1-04', ['how-was'], [
           ['helen', 'Our car is over there. So, how was your flight?', '車はあそこよ。それで、飛行機の旅はどうだった？'],
@@ -138,7 +138,7 @@ export default scenes({
         ['OK. Where’s my room? I want to sleep.', '分かりました。部屋はどこですか。寝たいです。', 'Oh, it’s upstairs. You must be tired. This is my son, Noah.', 'ああ、2階だよ。疲れているんだね。息子のNoahだ。', '用件としては通じるが、歓迎の言葉に何も返していない。まずお礼を言うと感じがよい。'],
         [
           ['You’re welcome.', 'どういたしまして。', 'Haha, I should say that! When we say "welcome," you can just say, "Thank you."', 'あはは、それは私の言葉だよ！「ようこそ」には「ありがとう」でいいんだよ。', 'You are welcome. はお礼を言われたときの返事。同じ welcome でも使う場面がちがう。'],
-          ['Welcome! Please come in.', 'ようこそ！どうぞお入りください。', 'Haha, this is our home! We say "welcome" to YOU. So, are you glad to be here?', 'あはは、ここは私たちの家だよ！「ようこそ」と言うのは、私たちのほうだ。来てうれしいかい？', '迎える側が言う文。迎えられたあなたが言うと、立場が入れかわる。', 'おや、私がお客さんになったみたいだ。'],
+          ['Welcome! Please come in and sit down.', 'ようこそ！どうぞ中へ入って、おかけください。', 'Haha, this is our home! We say "welcome" to YOU. So, are you glad to be here?', 'あはは、ここは私たちの家だよ！「ようこそ」と言うのは、私たちのほうだ。来てうれしいかい？', '迎える側が言う文。迎えられたあなたが言うと、立場が入れかわる。', 'おや、私がお客さんになったみたいだ。'],
         ],
         {
           s: 'カフェに新しくできた庭の席へ、店主が案内してくれた。',
@@ -190,7 +190,7 @@ export default scenes({
         ['It was cheap. I got it at a small shop.', '安かったんです。小さな店で買いました。', 'Oh... but it’s beautiful, and we love it! Let’s put it on the wall.', 'おや…でもきれいだし、とても気に入ったよ！壁に飾ろう。', '日本語の「つまらない物ですが」の気持ちでも、英語では「安物だ」と聞こえてしまう。You’re welcome. と素直に受ける。'],
         [
           ['Yes, please.', 'はい、お願いします。', '"Yes, please"? You gave it to us! Then you say, "You’re welcome."', '「お願いします」？くれたのはきみだよ！そういうときは「どういたしまして」と言うんだ。', 'Yes, please. は何かをすすめられて受けるときの返事。お礼への返事にはならない。'],
-          ['Thank you. I like it very much.', 'ありがとうございます。とても気に入りました。', 'You gave it to us, Sora! WE are the happy ones. Then you can say, "You’re welcome."', 'くれたのはきみだよ、Sora！喜んでいるのは「私たち」だ。そういうときは「どういたしまして」だよ。', 'もらった人が言う文。わたしたあなたが、お礼を言われている。', 'もらったのは、私たちのほうなんだが。'],
+          ['Thank you. I like it very, very much.', 'ありがとうございます。とてもとても気に入りました。', 'You gave it to us, Sora! WE are the happy ones. Then you can say, "You’re welcome."', 'くれたのはきみだよ、Sora！喜んでいるのは「私たち」だ。そういうときは「どういたしまして」だよ。', 'もらった人が言う文。わたしたあなたが、お礼を言われている。', 'もらったのは、私たちのほうなんだが。'],
         ],
         {
           s: 'Noahの宿題を手伝ったら、お礼に絵をかいてくれた。',
@@ -318,7 +318,7 @@ export default scenes({
         ['Yes, I would like some of your fries.', 'はい、あなたのフライドポテトを少しいただきたいです。', 'Wow, so formal! Just say, "Yes, please." Here you go!', 'わあ、かたいなあ！「うん、お願い」でいいんだよ。はい、どうぞ！', '正しいが、友だちどうしには長くてかたい。Yes, please. と短く言うのが自然。'],
         [
           ['Yes, I do. I like fries.', 'うん、好きだよ。フライドポテトは好き。', 'Everybody does! But do you want some now?', 'みんな好きだよね！でも、今、食べたい？', 'Do you like ~? への答え。Would you like ~? は「〜はいかが」とすすめている。'],
-          ['You’re welcome. Go ahead.', 'どういたしまして。どうぞ。', 'Haha, they’re MY fries! I’m asking you. Do you want some?', 'あはは、ぼくのポテトだよ！ぼくが聞いているんだ。少しいる？', 'すすめる側が言う文。ここでは、あなたがもらう側。', 'ぼくのポテトなんだけどな。'],
+          ['You’re welcome. Please go ahead.', 'どういたしまして。どうぞどうぞ。', 'Haha, they’re MY fries! I’m asking you. Do you want some?', 'あはは、ぼくのポテトだよ！ぼくが聞いているんだ。少しいる？', 'すすめる側が言う文。ここでは、あなたがもらう側。', 'ぼくのポテトなんだけどな。'],
         ],
         {
           s: '夕食のあと、ホストマザーがケーキを運んできた。',
@@ -330,10 +330,10 @@ export default scenes({
         }),
         t('j1-15', ['im-full'], [['leo', 'Do you want more food? I can get another pizza for you.', 'もっと食べる？ピザをもう1枚持ってこようか。']], 'おなかがいっぱいなので、感じよく断る',
         ['No, thank you. I’m full.', 'ううん、ありがとう。おなかいっぱい。', 'OK! Then let’s go outside!', 'オーケー！じゃあ、外に出よう！', 'No, thank you. に理由を足すと、相手の好意を大切にした断り方になる。'],
-        ['No. I don’t want it.', 'いらない。欲しくない。', 'Oh... OK. You’re full, right? Then let’s go outside!', 'あ…うん。おなかいっぱいなんだよね？じゃあ、外に出よう！', '断る意味は伝わるが、冷たく聞こえる。thank you を付ける。'],
+        ['No. I don’t want any more.', 'いらない。もう欲しくない。', 'Oh... OK. You’re full, right? Then let’s go outside!', 'あ…うん。おなかいっぱいなんだよね？じゃあ、外に出よう！', '断る意味は伝わるが、冷たく聞こえる。thank you を付ける。'],
         [
           ['No, thank you. I’m hungry.', 'ううん、ありがとう。おなかがすいているんだ。', 'Hungry? Then why don’t you want more? Oh, you mean you’re FULL?', 'すいているの？じゃあ、どうしていらないの？ああ、「いっぱい」ってこと？', 'hungry は「おなかがすいた」。断る理由が反対になっている。'],
-          ['Yes, please. I’m full.', 'うん、お願い。おなかいっぱい。', 'Yes? But you’re full! So, do you want it or not?', 'いるの？でも、おなかいっぱいなんだよね！それで、いるの？いらないの？', 'Yes, please. は受けるときの返事。断るなら No, thank you.', '持ってきていいのかな、だめなのかな。'],
+          ['Yes, please. I’m very full.', 'うん、お願い。もうおなかいっぱい。', 'Yes? But you’re full! So, do you want it or not?', 'いるの？でも、おなかいっぱいなんだよね！それで、いるの？いらないの？', 'Yes, please. は受けるときの返事。断るなら No, thank you.', '持ってきていいのかな、だめなのかな。'],
         ],
         {
           s: 'レストランで、店員がパンのかごを持ってきた。',
@@ -372,7 +372,7 @@ export default scenes({
           g: '冬の上着を探していると伝える',
           b: ['Yes, I’m looking for a winter jacket.', 'はい、冬の上着を探しています。', 'Can I help you? でも答え方は同じ。'],
           o: ['Where are the jackets? I’m in a hurry.', '上着はどこ？急いでいるんです。', '通じるが、急に質問で返すとつっけんどんに聞こえる。I’m looking for ~. が自然。'],
-          m: ['Yes, I’m looking at a winter jacket.', 'はい、冬の上着を見ています。', 'look at は「見る」。探しているときは look for。'],
+          m: ['Yes, I’m looking at a nice winter jacket.', 'はい、すてきな冬の上着を見ています。', 'look at は「見る」。探しているときは look for。'],
         }),
         t('j1-17', ['how-much'], [['olsen', 'It came in last week. It’s our newest notebook.', '先週入ったばかりです。うちでいちばん新しいノートですよ。']], '気に入ったと言って、値段をたずねる',
         ['It’s nice. How much is it?', 'いいですね。いくらですか。', 'It’s three dollars.', '3ドルです。', '値段は How much ~? 気に入ったと伝えてから聞くと、感じがよい。'],
@@ -482,7 +482,7 @@ export default scenes({
           g: '挑戦をほめる',
           b: ['Nice try! Do it again.', 'おしい！もう一回やってみて。', '次の挑戦をうながす一言を足すと、励ましになる。'],
           o: ['It’s difficult for you.', 'きみには難しいよ。', '事実でも、やる気をなくさせてしまう。'],
-          m: ['Good job! You did it!', 'よくやった！できたね！', '成功した人をほめる言葉。あと少しで失敗した人には Nice try!'],
+          m: ['Good job! You really did it!', 'よくやった！本当にできたね！', '成功した人をほめる言葉。あと少しで失敗した人には Nice try!'],
         }),
       ],
       end: {
@@ -542,7 +542,7 @@ export default scenes({
         ['Goodbye, Mr. Hill. I have to go home now.', 'さようなら、ヒルさん。もう帰らないと。', 'Goodbye, Sora! I come here every morning.', 'さようなら、Sora！私は毎朝ここに来るよ。', 'まちがいではないが、相手の「よい一日を」に応えていない。'],
         [
           ['Me, too.', '私もよい一日を過ごします。', 'Haha, I hope so! But "You, too" is a nicer answer.', 'あはは、そうだといいね！でも「あなたも」と返すほうがすてきだよ。', 'Me, too. だと「私も（よい一日を）」と、自分のことを言ってしまう。'],
-          ['Yes, I had a nice day.', 'はい、よい一日でした。', 'Good, but the day isn’t over yet! When I say that, you can say, "You, too."', 'それはよかった。でも、今日はまだ終わっていないよ！そう言われたら「あなたも」と返せばいいんだ。', '終わったことを言う文。Have a nice day! は、これからの一日へのあいさつ。', 'まだ昼なんだがね。'],
+          ['Yes, I had a very nice day today.', 'はい、今日はとてもよい一日でした。', 'Good, but the day isn’t over yet! When I say that, you can say, "You, too."', 'それはよかった。でも、今日はまだ終わっていないよ！そう言われたら「あなたも」と返せばいいんだ。', '終わったことを言う文。Have a nice day! は、これからの一日へのあいさつ。', 'まだ昼なんだがね。'],
         ],
         {
           s: '金曜日の放課後、Graceがかばんを持って立ち上がった。',
@@ -550,7 +550,7 @@ export default scenes({
           g: '相手にも「よい週末を」と返す',
           b: ['Thanks! You, too.', 'ありがとう！Graceもね。', 'お礼を添えると、さらに感じがよい。'],
           o: ['OK, bye. I have to catch my bus.', 'うん、じゃあね。バスに乗らないと。', '別れのあいさつにはなるが、そっけない。'],
-          m: ['Yes, I have.', 'はい、しました。', 'Have a nice ~! は質問ではないので、Yes では答えない。'],
+          m: ['Yes, I have it here.', 'はい、ここに持っています。', 'Have a nice ~! は質問ではないので、Yes では答えない。'],
         }),
       ],
       end: {

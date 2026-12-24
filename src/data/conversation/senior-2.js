@@ -70,7 +70,7 @@ export default scenes({
           ['agent', 'Do you have any bags to check?', 'お預けになるお荷物はありますか。'],
         ], '1つ預けて、もう1つは機内に持ちこむと伝える',
         ['I have one bag to check. The other is a carry-on.', '預ける荷物は1つです。もう1つは機内に持ちこみます。', 'Thank you. Here’s your boarding pass. Gate 12.', 'ありがとうございます。搭乗券です。12番ゲートへどうぞ。', '預ける物と持ちこむ物を分けて伝えると、手続きが早い。'],
-        ['I have two bags, a big one and a small one.', '荷物は2つです。大きいのと小さいのです。', 'I’ll take the big one. Here’s your boarding pass. Gate 12.', '大きいほうをお預かりします。搭乗券です。12番ゲートへどうぞ。', '数は分かるが、どちらを預けるのかを係の人が決めることになる。'],
+        ['I have two bags with me, a big one and a small one.', '荷物を2つ持っています。大きいのと小さいのです。', 'I’ll take the big one. Here’s your boarding pass. Gate 12.', '大きいほうをお預かりします。搭乗券です。12番ゲートへどうぞ。', '数は分かるが、どちらを預けるのかを係の人が決めることになる。'],
         [
           ['You don’t need to check it. There’s nothing bad inside.', '調べなくて大丈夫です。悪い物は入っていません。', 'I believe you! But "check a bag" means "give it to us for the flight."', '信じますよ！でも check a bag は「荷物を預ける」という意味です。', '空港の check には「預ける」の意味がある。「調べる」ではない。'],
           ['Yes, I checked the time this morning.', 'はい、今朝、時間を確かめました。', 'That’s good, but I mean your BAGS. Would you like to give us any?', 'それは何よりですが、「お荷物」のことです。お預けになりますか。', 'check には「確かめる」と「（荷物を）預ける」の意味がある。空港では「預ける」。', '時間ではなくて、お荷物のことです。'],
@@ -108,7 +108,7 @@ export default scenes({
         ['Sightseeing. I’m staying for four days.', '観光です。4日間滞在します。', 'All right. Enjoy your stay.', '分かりました。よいご滞在を。', '目的を一語で答え、期間を足す。審査では短くはっきり話す。'],
         ['My friends and I love the sea, so we planned this for months.', '私と友だちは海が大好きで、何か月も前から計画していたんです。', 'So, sightseeing. A short answer is fine here. Enjoy your stay.', '観光ですね。ここでは短い答えで大丈夫です。よいご滞在を。', '話は伝わるが、審査では目的を一言で答えるほうがよい。'],
         [
-          ['I’ve visited this country twice.', 'この国には2回来たことがあります。', 'I see that in your passport. But WHY did you come this time?', 'それはパスポートで分かります。今回は「なぜ」来たのですか。', '来た回数の答え。purpose は「目的」なので、何をしに来たかを答える。'],
+          ['I’ve visited this country twice before today.', 'この国には、これまでに2回来たことがあります。', 'I see that in your passport. But WHY did you come this time?', 'それはパスポートで分かります。今回は「なぜ」来たのですか。', '来た回数の答え。purpose は「目的」なので、何をしに来たかを答える。'],
           ['It was a very long flight.', 'とても長い飛行時間でした。', 'You must be tired. But I need to know WHY you’re here. Is it for study?', 'おつかれでしょう。でも、「なぜ」来たのかを知る必要があります。勉強のためですか。', '飛行機の感想。What’s the purpose of your visit? は、来た目的をたずねている。', 'つかれているのは分かるが、これは決まりの質問だ。'],
         ],
         {
@@ -291,7 +291,7 @@ export default scenes({
           g: '自分がおごると伝える',
           b: ['It’s on me. My treat!', '私が払うよ。おごらせて！', 'どちらも「自分が払う」という言い方。重ねると、気持ちよくおごる感じが出る。'],
           o: ['You helped me, so you don’t have to pay me.', '手伝ってくれたから、私に払わなくていいよ。', '意味は通じるが、取り引きのように聞こえる。'],
-          m: ['It’s two o’clock.', '2時だよ。', '時刻の答え。How much ~? は値段をたずねている。'],
+          m: ['It’s almost two o’clock.', 'もうすぐ2時だよ。', '時刻の答え。How much ~? は値段をたずねている。'],
         }),
       ],
       end: {
@@ -378,7 +378,7 @@ export default scenes({
           g: '現金で払うと答える',
           b: ['Cash. Here’s five dollars.', '現金で。5ドルです。', '答えてからお金を出すと、流れが自然。'],
           o: ['I have a lot of coins today.', '今日は小銭がたくさんあります。', '現金だろうと思えるが、答えとしては遠回り。'],
-          m: ['Yes, it’s free of charge.', 'はい、無料です。', 'free of charge は「無料で」。Cash or charge? は払い方をたずねている。'],
+          m: ['Yes, it’s all free of charge.', 'はい、全部無料です。', 'free of charge は「無料で」。Cash or charge? は払い方をたずねている。'],
         }),
       ],
       end: {
@@ -402,7 +402,7 @@ export default scenes({
         ['I feel terrible, and I want to go home.', 'ひどい気分で、家に帰りたいです。', 'Poor thing. Does your throat hurt? Open your mouth, please.', 'かわいそうに。のどは痛みますか。口を開けてください。', 'つらさは伝わるが、どこがどう悪いのかを言わないと診察が進まない。'],
         [
           ['There’s no problem. Thank you.', '問題ありません。ありがとうございます。', 'No problem? But you’re shaking, Sora. Does anything hurt?', '問題ない？でも、ふるえていますよ、Sora。どこか痛みませんか。', 'What seems to be the problem? は、医者が症状をたずねる言葉。具合の悪い所を答える。'],
-          ['I’ll give you my throat medicine.', 'わたしののどの薬をあげます。', 'For ME? Haha, I’m the doctor! Is YOUR throat sore, Sora?', '「私に」ですか。はは、医者は私ですよ！「あなたの」のどが痛いのですか、Sora。', '医者と患者が入れかわっている。自分の症状を I have ~. で伝える。', '薬を出すのは、私のほうなのですが。'],
+          ['I’ll give you some of my throat medicine.', 'わたしののどの薬を少しあげます。', 'For ME? Haha, I’m the doctor! Is YOUR throat sore, Sora?', '「私に」ですか。はは、医者は私ですよ！「あなたの」のどが痛いのですか、Sora。', '医者と患者が入れかわっている。自分の症状を I have ~. で伝える。', '薬を出すのは、私のほうなのですが。'],
         ],
         {
           s: '授業のあと、リード先生が、ぐったりしているあなたに気づいた。',
@@ -513,7 +513,7 @@ export default scenes({
           g: '図書館まで頼む',
           b: ['To the library, please.', '図書館までお願いします。', '家族どうしでも、行き先＋please で気持ちよく頼める。'],
           o: ['I have a lot of books to return.', '返す本がたくさんあるんです。', '図書館だろうと思えるが、行き先は言っていない。'],
-          m: ['From the library.', '図書館からです。', '来た場所の答え。Where to? は行き先をたずねている。'],
+          m: ['From the library, I think.', '図書館からだと思います。', '来た場所の答え。Where to? は行き先をたずねている。'],
         }),
         t('s2-23', ['keep-the-change'], [
           ['driver', 'Here we are, with five minutes to spare! That’s eighteen dollars.', '着いたよ、5分も余裕だ！18ドルだよ。'],
@@ -540,7 +540,7 @@ export default scenes({
         ['Somebody was sitting there a few minutes ago.', '数分前にはだれかがすわっていました。', 'Hmm, but nobody is here now. I’ll sit until they come back.', 'でも今はいませんね。戻られるまですわらせてもらいます。', '本当のことだが、すわってよいのかどうかが分からない。'],
         [
           ['Yes, please take it.', 'はい、ふさがっています。どうぞ持っていってください。', 'Hmm? It IS taken, but I can take it? Is it free or not?', 'え？ふさがっているのに、すわっていいの？空いているのですか、いないのですか。', 'Yes だと「ふさがっている」。日本語の「はい、どうぞ」につられない。'],
-          ['No, I didn’t take anything.', 'いいえ、わたしは何も取っていません。', 'Of course you didn’t! I only want to SIT here. May I?', 'もちろんですとも！ここに「座り」たいだけなのです。いいですか。', 'taken を「ぬすまれた」と取っている。Is this seat taken? は「だれか座っていますか」。', 'うたがったわけではないのですが。'],
+          ['No, I didn’t take anything from here.', 'いいえ、わたしはここから何も取っていません。', 'Of course you didn’t! I only want to SIT here. May I?', 'もちろんですとも！ここに「座り」たいだけなのです。いいですか。', 'taken を「ぬすまれた」と取っている。Is this seat taken? は「だれか座っていますか」。', 'うたがったわけではないのですが。'],
         ],
         {
           s: '食堂で、荷物を持った人が、あなたの向かいの席を見ている。',

@@ -96,7 +96,7 @@ export default scenes({
         ['OK, I’ll go.', 'いいよ、行くよ。', 'You don’t have to... ... You can’t wait? Good! I’ll make rice balls for us.', '無理しなくても…。…待ちきれない？よし！おにぎりを作っていくよ。', '行くことは伝わるが、しかたなく付き合うように聞こえる。'],
         [
           ['I can’t wait for you any longer.', 'もうこれ以上、お父さんを待てないよ。', 'Wait! Don’t hang up! Don’t you want to see the castle?', '待った！切らないでくれ！城を見たくないのかい。', '待つのをやめるという意味になる。楽しみなときは I can’t wait to ~.'],
-          ['I waited there for an hour.', 'そこで1時間待ったよ。', 'When? You’re on the other side of the world! Shall we go or not?', 'いつの話だい。地球の反対側にいるのに！行くのかい、行かないのかい。', '過ぎたことの話。これからの楽しみを伝える場面。', 'だれが1時間も待たせたんだろう。'],
+          ['I waited there for more than an hour.', 'そこで1時間より長く待ったよ。', 'When? You’re on the other side of the world! Shall we go or not?', 'いつの話だい。地球の反対側にいるのに！行くのかい、行かないのかい。', '過ぎたことの話。これからの楽しみを伝える場面。', 'だれが1時間も待たせたんだろう。'],
         ],
         {
           s: '朝の食卓。Noahが、泳ぐときの眼鏡をかけて現れた。',
@@ -128,7 +128,7 @@ export default scenes({
         ['What’s so funny, Grace?', '何がそんなにおかしいの、Grace？', 'This podcast! Two friends are talking about their worst cooking.', 'このポッドキャストよ！友だち二人が、いちばんひどかった料理の話をしてるの。', '楽しそうな声で聞けば、「わたしにも教えて」という気持ちが伝わる。'],
         ['Why are you laughing at me?', 'なんで、わたしを笑ってるの？', 'At YOU? Oh, no! It’s this podcast! Two friends are talking about their worst cooking.', '「Soraを」？ちがうわ！このポッドキャストよ！友だち二人が、いちばんひどかった料理の話をしてるの。', 'laugh at ~ は「〜を笑う」。自分がばかにされたと思っているように聞こえる。'],
         [
-          ['Does it taste funny?', '変な味がするの？', 'Taste? I’m not eating anything! Do you want to know why I’m laughing?', '味？何も食べてないわよ！どうして笑ってるか、知りたい？', 'この funny は「（味が）変な」。おかしくて笑っている理由をたずねる場面。'],
+          ['Does your lunch taste funny?', 'お昼ごはん、変な味がするの？', 'Taste? I’m not eating anything! Do you want to know why I’m laughing?', '味？何も食べてないわよ！どうして笑ってるか、知りたい？', 'この funny は「（味が）変な」。おかしくて笑っている理由をたずねる場面。'],
           ['It’s so sunny today.', '今日は、とてもいい天気だね。', 'SUNNY? Well, yes. But don’t you want to know why I’m laughing?', '「晴れ」？ええ、そうね。でも、どうして笑ってるか、知りたくない？', 'funny と sunny の音を取りちがえた形。笑っている理由をたずねていない。', '天気がいいと、笑いたくはなるけれど…。'],
         ],
         {
@@ -245,7 +245,7 @@ export default scenes({
           ['helen', 'Can you use this, too? It has a big hole. Nobody can wear it.', 'これも使える？大きな穴があいているの。だれも着られないわ。'],
         ], 'そのセーターをクッションに変えられると提案する',
         ['You can turn it into a cushion!', 'クッションに変えられますよ！', 'A cushion! It was Tom’s favorite sweater. He’ll love that.', 'クッション！トムのお気に入りのセーターだったの。きっと喜ぶわ。', 'turn A into B で、別の物に生まれ変わることを言える。'],
-        ['You can use it as a sweater.', 'セーターとして使えますよ。', 'With this hole in it? ... Oh, turn it into a cushion! Tom will love that.', 'この穴があるのに？…ああ、クッションに変えるのね！トムが喜ぶわ。', '着られないから困っている。別の物にする考えを出すとよい。'],
+        ['You can still use it as a sweater.', 'まだセーターとして使えますよ。', 'With this hole in it? ... Oh, turn it into a cushion! Tom will love that.', 'この穴があるのに？…ああ、クッションに変えるのね！トムが喜ぶわ。', '着られないから困っている。別の物にする考えを出すとよい。'],
         [
           ['You can return it to the store.', 'お店に返せますよ。', 'After ten years? They’d laugh at me! Can we make something with it?', '10年もたつのに？笑われてしまうわ！これで、何か作れないかしら？', 'return は「返す」。turn into（〜に変える）とは別の語。'],
           ['It’s your turn.', '次は、あなたの番ですよ。', 'My turn? Are you two playing a game? What can we do with this sweater?', 'わたしの番？ゲームをしているの？このセーターは、どうしたらいいかしら？', 'この turn は「順番」。何かに変えるという意味にならない。', 'セーターを持って、何をする番なのかしら。'],
@@ -295,7 +295,7 @@ export default scenes({
           ['leo', 'We’re all going to my uncle’s place. Can you look after Pickles for me?', '家族みんなで、おじさんの家へ行くんだ。ピクルスの世話をしてもらえる？'],
         ], '引き受けて、どのくらい留守にするのかをたずねる',
         ['Sure! How long will you be away?', 'いいよ！どのくらい留守にするの？', 'Just two nights. I’ll be back on Sunday evening.', '2晩だけ。日曜日の夕方には帰るよ。', '世話をするのに必要な期間を、始めに確かめている。'],
-        ['Sure! When are you leaving?', 'いいよ！いつ出かけるの？', 'Right now! ... Oh, how long? Just two nights. I’ll be back on Sunday evening.', '今すぐ！…ああ、どのくらいか？2晩だけだよ。日曜日の夕方には帰る。', '出かける時は分かるが、いつまであずかるのかが分からない。'],
+        ['Sure! When are you leaving the house?', 'いいよ！いつ家を出るの？', 'Right now! ... Oh, how long? Just two nights. I’ll be back on Sunday evening.', '今すぐ！…ああ、どのくらいか？2晩だけだよ。日曜日の夕方には帰る。', '出かける時は分かるが、いつまであずかるのかが分からない。'],
         [
           ['Sure! How far away is it?', 'いいよ！そこは、どのくらい遠いの？', 'Three hours by car. But don’t you want to know when I’ll be back?', '車で3時間。でも、ぼくがいつ帰るか、知りたくない？', 'How far は距離の質問。あずかる期間をたずねるなら How long ~?'],
           ['Sure! How long have you lived there?', 'いいよ！そこには、どのくらい住んでいるの？', 'I don’t live there! My UNCLE does! Do you mean the trip?', '住んでないよ！「おじさんの」家だよ！旅行のこと？', '今まで住んできた長さの質問。これからの留守の長さをたずねる場面。', 'ぼくの家、ここから5分なんだけど。'],
@@ -314,7 +314,7 @@ export default scenes({
         ['So, you want me to feed him twice a day, right?', 'つまり、1日に2回、えさをあげればいいんだね。', 'Right! He’ll say he’s hungry all day. Don’t believe him!', 'そのとおり！一日中、おなかがすいたって言うけど、信じちゃだめだよ！', '聞いたことを自分の言葉でまとめると、まちがいがその場で分かる。'],
         ['OK, OK. I got it.', 'はいはい、分かったよ。', 'Did you? ... Twice a day, that’s right! And he’ll say he’s hungry all day. Don’t believe him!', '本当に？…1日に2回、そのとおり！一日中、おなかがすいたって言うけど、信じちゃだめだよ！', '軽く聞き流したように聞こえ、相手は不安になる。'],
         [
-          ['So, you want to feed him twice a day, right?', 'つまり、Leoが、1日に2回えさをあげたいんだね。', 'Me? I’ll be at my uncle’s! Who’s going to feed him?', 'ぼくが？おじさんの家にいるんだよ！だれがえさをあげるの？', 'me がないので、えさをやる人が相手になっている。'],
+          ['So, you want to feed him twice a day, right, Leo?', 'つまり、Leoが、1日に2回えさをあげたいんだね。', 'Me? I’ll be at my uncle’s! Who’s going to feed him?', 'ぼくが？おじさんの家にいるんだよ！だれがえさをあげるの？', 'me がないので、えさをやる人が相手になっている。'],
           ['So, you want me to give him a snack at six, right?', 'つまり、6時におやつをあげればいいんだね。', 'No, NO snacks! Dinner! How many times a day will you feed him?', 'ちがう、おやつは「なし」！夜ごはん！1日に何回、えさをあげるんだっけ？', '時刻は合っているが、「おやつはなし」を聞き落としている。', 'おやつをもらったら、もっとほしがるよ…。'],
         ],
         {
@@ -382,7 +382,7 @@ export default scenes({
         ['Give them to me.', 'わたしにください。', 'All forty? ... Oh, from the beginning! Sure. Number one is our history, and number two is our building...', '40枚とも？…ああ、始めからだね！いいよ。1枚目は会社の歴史で、2枚目は建物で…。', '命令のようで、代わりに直してしまうようにも聞こえる。'],
         [
           ['Could you walk me to the station?', '駅まで、歩いて送ってもらえますか。', 'After work, sure. But can you look at my slides first?', '仕事のあとならいいよ。でも、先にスライドを見てもらえる？', 'walk 人 to ~ は「〜まで歩いて送る」。説明をたのむのは walk me through ~。'],
-          ['Did you walk to work today?', '今日は、歩いて会社に来たんですか。', 'No, I took the train. Is that about my slides?', 'いや、電車だよ。それって、スライドの話？', '通勤の話。スライドの説明をたのむ場面。', '運動不足に見えるのかなあ。'],
+          ['Did you walk to the office today?', '今日は、歩いて会社に来たんですか。', 'No, I took the train. Is that about my slides?', 'いや、電車だよ。それって、スライドの話？', '通勤の話。スライドの説明をたのむ場面。', '運動不足に見えるのかなあ。'],
         ],
         {
           s: '大学の事務室。ムーア教授が、申し込みの手続きを早口で説明してくれた。',

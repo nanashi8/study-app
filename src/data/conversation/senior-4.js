@@ -165,7 +165,7 @@ export default scenes({
         ['I know. Leo already told me about it.', '知ってる。Leoからもう聞いたよ。', 'Leo! I wanted to tell you myself! Anyway, isn’t it amazing?', 'Leoったら！自分で言いたかったのに！とにかく、すごいでしょう？', '本当でも、話す楽しみをうばってしまう。'],
         [
           ['I guess it’s about four o’clock.', '4時くらいだと思う。', 'I’m not asking the TIME! I got the lead role! Isn’t that great?', '「時間」を聞いてるんじゃないの！主役をもらったの！すごくない？', 'Guess what! は「ねえ、聞いて」と話を始める言い方で、当てる必要はない。'],
-          ['Sure. I’ll lead you to the school.', 'いいよ。学校まで案内するね。', 'I know the way to school! I got the LEAD ROLE! Can you believe it?', '学校への道は知ってるよ！「主役」をもらったの！信じられる？', 'lead には「案内する」と「主な」の意味がある。the lead role は「主役」。', '毎日通ってるのに、案内してくれるの？'],
+          ['Sure. I’ll lead you to the school now.', 'いいよ。今、学校まで案内するね。', 'I know the way to school! I got the LEAD ROLE! Can you believe it?', '学校への道は知ってるよ！「主役」をもらったの！信じられる？', 'lead には「案内する」と「主な」の意味がある。the lead role は「主役」。', '毎日通ってるのに、案内してくれるの？'],
         ],
         {
           s: 'Noahが学校から帰るなり、部屋に飛びこんできた。',
@@ -217,7 +217,7 @@ export default scenes({
         ['Tell me about it! I’ve rewritten it three times.', '本当にそうだよね！私なんて3回も書き直したよ。', 'Three times? You win!', '3回？きみの勝ち！', '「言われなくても分かる」という共感。自分の体験を足すと、気持ちが伝わる。'],
         ['It’s only ten pages. That’s normal in high school.', 'たった10ページだよ。高校ならふつうでしょう。', 'Normal? You’re a machine, Sora!', 'ふつう？Soraは機械だね！', '事実でも、つらい気持ちに寄りそっていない。'],
         [
-          ['OK, I’ll tell you about it. Page one is...', '分かった、説明するね。1ページ目は…', 'No, please, no more! I KNOW about it! I just wanted some sympathy!', 'やめて、もういいよ！内容は「知ってる」よ！共感してほしかっただけ！', '「話して」と頼まれたのではない。つらさを分かってほしい場面。'],
+          ['OK, I’ll tell you all about it now. Page one is...', '分かった、今から全部説明するね。1ページ目は…', 'No, please, no more! I KNOW about it! I just wanted some sympathy!', 'やめて、もういいよ！内容は「知ってる」よ！共感してほしかっただけ！', '「話して」と頼まれたのではない。つらさを分かってほしい場面。'],
           ['Did you report it to the police?', '警察に知らせた？', 'The police? Haha! I mean our HOMEWORK! Don’t you think it’s too long?', '警察？はは！「宿題」のことだよ！長すぎると思わない？', 'report には「知らせる」と「レポート」の意味がある。', '宿題で警察は呼べないなあ。'],
         ],
         {
@@ -251,7 +251,7 @@ export default scenes({
         ['Come on, Leo. That’s none of our business.', 'もう、Leo。それは私たちには関係ないことだよ。', 'You’re right. My bad.', 'そうだね。ごめん。', '友だちどうしで、立ち入りすぎを止める言い方。our にすると、相手だけを責めない。'],
         ['That’s a rude question. What’s wrong with you?', '失礼な質問だね。どうかしてるんじゃない？', 'Whoa, sorry! I was only curious.', 'わあ、ごめん！気になっただけだよ。', '内容は正しいが、友だちにはきつすぎる。'],
         [
-          ['It’s not a business. It’s a wedding.', '商売じゃないよ。結婚式だよ。', 'I know it’s a wedding! You mean it’s none of our BUSINESS?', '結婚式なのは知ってるよ！「関係ない」って言いたいの？', 'none of our business の business は「関わるべきこと」。会社や商売ではない。'],
+          ['It’s not a business, Leo. It’s their wedding.', 'Leo、商売じゃないよ。二人の結婚式だよ。', 'I know it’s a wedding! You mean it’s none of our BUSINESS?', '結婚式なのは知ってるよ！「関係ない」って言いたいの？', 'none of our business の business は「関わるべきこと」。会社や商売ではない。'],
           ['He makes very good cakes.', 'その人は、とてもおいしいケーキを作るよ。', 'Does he? But I asked how much MONEY he makes! Is it a bad question?', 'そうなの？でも、いくら「かせぐ」のかって聞いたんだよ！聞いちゃだめ？', 'make には「作る」と「（お金を）かせぐ」の意味がある。', 'ケーキは気になるけど、お金の話だよ。'],
         ],
         {
@@ -301,7 +301,7 @@ export default scenes({
         ['You’re getting angry about such a small thing.', 'そんな小さなことで怒るなんて。', 'It’s not small to me! ... But I did yell at her this morning.', '私には小さくないわ！…でも今朝、どなっちゃった。', '「小さなこと」と言われると、余計に腹が立つ。'],
         [
           ['If you can’t stand, please sit down.', '立っていられないなら、すわって。', 'My legs are fine! I mean I can’t ACCEPT it anymore!', '足は大丈夫よ！もう「がまん」できないって意味！', 'can’t stand ~ は「〜をがまんできない」。立つ話ではない。'],
-          ['Thank you, but I don’t need any clothes.', 'ありがとう。でも、服はいらないよ。', 'I’m not giving them to YOU! I’m really angry! What should I do?', '「あなたに」あげるんじゃないの！本当におこってるの！どうしたらいい？', '服をすすめられたときの答え。throw away は「捨てる」。', '服をあげる話なんて、していないわ。'],
+          ['Thank you, but I don’t need any more clothes.', 'ありがとう。でも、服はもういらないよ。', 'I’m not giving them to YOU! I’m really angry! What should I do?', '「あなたに」あげるんじゃないの！本当におこってるの！どうしたらいい？', '服をすすめられたときの答え。throw away は「捨てる」。', '服をあげる話なんて、していないわ。'],
         ],
         {
           s: '乗るはずだった飛行機が3時間遅れると分かった。Leoが受付に走ろうとしている。',
@@ -332,7 +332,7 @@ export default scenes({
           ['grace', 'I want to tell her I’m sorry, but it’s hard to start.', '謝りたいんだけど、最初の一言が難しいの。'],
         ], '「傷つけるつもりはなかった」と言うようにすすめる',
         ['How about "I didn’t mean to hurt you"?', '「傷つけるつもりはなかったの」はどう？', 'That’s perfect. And it’s true.', 'ぴったり。それに本当のことだわ。', '悪気がなかったことを伝える、仲直りの一言。'],
-        ['Just say "sorry" and walk away.', '「ごめん」とだけ言って立ち去れば。', 'That’s a little cold. Maybe... "I didn’t mean to hurt you"?', '少し冷たいかな。そうね…「傷つけるつもりはなかった」とか？', '謝ってはいるが、気持ちが伝わらない。'],
+        ['Just say "sorry" and walk away quickly.', '「ごめん」とだけ言って、すぐに立ち去れば。', 'That’s a little cold. Maybe... "I didn’t mean to hurt you"?', '少し冷たいかな。そうね…「傷つけるつもりはなかった」とか？', '謝ってはいるが、気持ちが伝わらない。'],
         [
           ['How about "I was mean to you on purpose"?', '「わざといじわるしたの」はどう？', 'On PURPOSE? That will start another fight!', '「わざと」？またけんかになるわ！', 'mean の「いじわるな」と mean to do（〜するつもりだ）を取りちがえている。'],
           ['I’m sorry to hear that.', 'それはお気の毒に。', 'Thanks, but I need words for my SISTER. How should I start?', 'ありがとう。でも、「姉に」言う言葉がほしいの。どう始めればいい？', '悪い知らせを聞いたときの言葉。ここでは、あやまる言葉をいっしょに考える。', '気持ちはうれしいけど、相談してるのよ。'],
@@ -459,7 +459,7 @@ export default scenes({
           g: '相手に任せると、感じよく伝える',
           b: ['I like both, so it’s up to you.', 'どちらも好きなので、お任せします。', '理由があると、気持ちよく任せられる。'],
           o: ['I’ve seen most of them already.', 'ほとんどもう見ました。', '選びにくくなってしまう。'],
-          m: ['Yes, I watched it last night.', 'はい、昨日の夜見ました。', 'Which ~? に Yes では答えられない。どちらがよいかを答える。'],
+          m: ['Yes, I watched it alone last night.', 'はい、昨日の夜、一人で見ました。', 'Which ~? に Yes では答えられない。どちらがよいかを答える。'],
         }),
         t('s4-21', ['id-rather-not'], [
           ['scene', '', '麺を食べて店を出ると、Leoが急に立ち止まった。'],
@@ -495,7 +495,7 @@ export default scenes({
           g: 'どうせなら部屋をそうじしようと提案する',
           b: ['Then we might as well clean the room.', 'じゃあ、どうせなら部屋をそうじしようか。', 'ほかにすることがないときにぴったり。'],
           o: ['We can’t finish the report today, then.', 'じゃあ今日はレポートが終わらないね。', '困ったことを言うだけで、提案になっていない。'],
-          m: ['Then the room must be clean by now.', 'じゃあ、部屋はもうきれいになってるはずだね。', 'must be ~ は「~にちがいない」。まだそうじをしていないので合わない。'],
+          m: ['Then the room must be very clean by now.', 'じゃあ、部屋はもうすっかりきれいになってるはずだね。', 'must be ~ は「~にちがいない」。まだそうじをしていないので合わない。'],
         }),
         t('s4-23', ['what-do-you-say-to', 'count-me-in'], [
           ['scene', '', '歩きながら、Leoが急に言い出した。'],
@@ -571,7 +571,7 @@ export default scenes({
         ['Way to go! Your hard work paid off.', 'やったね！努力が報われたね。', 'I’m so happy! I want to tell everyone!', 'すごくうれしい！みんなに言いたい！', 'お祝いと、努力を認める言葉を合わせている。'],
         ['Good. It wasn’t such a hard exam, though.', 'よかった。でも、そんなに難しい試験じゃなかったよね。', 'It was hard for me! But I’m so happy!', '私には難しかったのよ！でもすごくうれしい！', '祝ってはいるが、努力を小さく見ている。'],
         [
-          ['Which way do you want to go?', 'どっちへ行きたいの？', 'Go? I’m not going anywhere! I PASSED!', '行く？どこへも行かないわ！「受かった」の！', 'Way to go! は「やったね！」。行き先を聞く文ではない。'],
+          ['Which way do you want to go from here?', 'ここから、どっちへ行きたいの？', 'Go? I’m not going anywhere! I PASSED!', '行く？どこへも行かないわ！「受かった」の！', 'Way to go! は「やったね！」。行き先を聞く文ではない。'],
           ['When will you take the exam?', '試験はいつ受けるの？', 'I’ve already taken it! And I PASSED! Isn’t it great?', 'もう受けたわ！それで、「受かった」のよ！すごくない？', 'これから受ける人への質問。I passed. は「受かった」。', '今、受かったって言ったのに。'],
         ],
         {
@@ -635,7 +635,7 @@ export default scenes({
           ['emma', 'Do you know what you want to do after college?', '大学を出たら何をしたいか、決まってる？'],
         ], '正直に、まだまったく分からないと答える',
         ['I have no idea yet, and that’s OK.', 'まだ見当もつかない。でも、それでいいと思う。', 'I like that. We have time, don’t we?', 'いいね、それ。時間はあるもんね。', '本音を言いながら、前向きな気持ちも伝えている。'],
-        ['That’s a very personal question.', 'それはとても個人的な質問だね。', 'Oh, sorry! I just thought... we were being honest.', 'あ、ごめん！ただ…正直に話してると思って。', '答えたくないときには使えるが、打ち明け合う場面では距離を感じさせる。'],
+        ['That’s a very personal question, Emma.', 'それはとても個人的な質問だね、Emma。', 'Oh, sorry! I just thought... we were being honest.', 'あ、ごめん！ただ…正直に話してると思って。', '答えたくないときには使えるが、打ち明け合う場面では距離を感じさせる。'],
         [
           ['I know what you want to do.', 'あなたが何をしたいか知ってるよ。', 'You do? Even I don’t know that! What about YOU?', '知ってるの？私だって知らないのに！「Soraは」どうなの？', '主語がずれて、相手のことを答えている。'],
           ['I usually go to the library after class.', '授業のあとは、たいてい図書館に行くよ。', 'Not after CLASS! After COLLEGE! Do you have any dreams?', '「授業」のあとじゃないよ！「大学」のあと！夢はある？', 'ふだんの放課後の答え。after college は「大学を出たあと」。', '図書館の話じゃなくて、将来の話なの。'],
@@ -686,7 +686,7 @@ export default scenes({
           ['emma', 'Come to think of it, you’ve never told me about your first day here.', '考えてみたら、ここに来た最初の日のこと、聞いたことないな。'],
         ], '言われてみればそうだと気づく',
         ['Now that you mention it, I haven’t.', '言われてみれば、話してないね。', 'Then tell me! We have all night.', 'じゃあ聞かせて！夜は長いよ。', '相手の言葉で気づいたときの相づち。haven’t の後ろは told you が省かれている。'],
-        ['Well, you’ve never asked me.', 'だって、聞かれたことないもん。', 'I’m asking now! We have all night.', '今、聞いてるの！夜は長いよ。', '本当でも、相手のせいのように聞こえる。'],
+        ['Well, you’ve never asked me about it.', 'だって、そのこと、聞かれたことないもん。', 'I’m asking now! We have all night.', '今、聞いてるの！夜は長いよ。', '本当でも、相手のせいのように聞こえる。'],
         [
           ['Don’t mention it.', 'どういたしまして。', 'I didn’t say "thank you"! And I WANT you to mention it!', 'お礼は言ってないよ！それに「話して」ほしいの！', 'Don’t mention it. はお礼への返事。「言われてみれば」は Now that you mention it。'],
           ['I’ll come with you on the first day.', '最初の日は、いっしょに行くね。', 'Come where? I mean YOUR first day in this town! What was it like?', 'どこへ？「Soraの」この町での最初の日のことだよ！どんなだった？', 'これからの約束になっている。come to think of it は「考えてみれば」。', '昔の話を聞きたかったんだけどな。'],

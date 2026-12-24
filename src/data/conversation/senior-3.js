@@ -103,7 +103,7 @@ export default scenes({
           g: '分かったと答え、考えを伝えると言う',
           b: ['Great. I have a few ideas for her.', 'よかった。いくつか案があります。', '「担当」と「遠慮なく」を正しく受け取っている。'],
           o: ['Why is she doing all of the posters?', 'どうして彼女が全部のポスターをするんですか。', '担当に不満があるように聞こえる。'],
-          m: ['Thank you. I’d like a red one.', 'ありがとうございます。赤いのがほしいです。', 'ポスターを選んでいるような答え。担当の人に考えを伝えるように言われている。'],
+          m: ['Thank you. I’d like a large red one.', 'ありがとうございます。大きくて赤いのがほしいです。', 'ポスターを選んでいるような答え。担当の人に考えを伝えるように言われている。'],
         }),
         t('s3-04', ['id-like-you-to', 'right-on-it'], [
           ['ben', 'First, I’d like you to make ten copies of this map by noon.', 'まず、この地図を正午までに10部コピーしてほしいんだ。'],
@@ -143,7 +143,7 @@ export default scenes({
         ['May I ask who’s calling, please?', 'どちら様でしょうか。', 'This is Maria Novak from Bluebird Books.', 'ブルーバード出版のマリア・ノバクと申します。', '電話で相手の名前を聞く、いちばんていねいな決まり文句。'],
         ['Who are you, and what do you want?', 'あなたはだれで、何の用ですか。', 'Oh... my name is Maria Novak. I’m calling from Bluebird Books.', 'あの…マリア・ノバクと申します。ブルーバード出版の者です。', '聞きたいことは同じでも、とがめているように聞こえる。'],
         [
-          ['Mr. Grant isn’t calling now.', 'グラントさんは今、電話をかけていません。', 'I know. I’M calling HIM! Would you like my name?', '存じております。「私が」グラントさんにお電話しているのです！名前を申し上げましょうか。', '電話をかけている人が入れかわっている。かけてきた人の名前は May I ask who’s calling?'],
+          ['Mr. Grant isn’t calling anyone now.', 'グラントさんは今、だれにも電話をかけていません。', 'I know. I’M calling HIM! Would you like my name?', '存じております。「私が」グラントさんにお電話しているのです！名前を申し上げましょうか。', '電話をかけている人が入れかわっている。かけてきた人の名前は May I ask who’s calling?'],
           ['Yes, you may speak now.', 'はい、もう話してもよろしいです。', 'Thank you, but to YOU? I’d like to speak to Mr. Grant. Do you need my name?', 'ありがとうございます。「あなたに」でしょうか。グラントさんとお話ししたいのです。名前が必要ですか。', 'May I speak to ~? は「~さんをお願いします」という電話の決まった言い方。', '許しをいただいたわけではないのですが。'],
         ],
         {
@@ -204,7 +204,7 @@ export default scenes({
           g: '伝えて、かけ直してもらうと答える',
           b: ['Sure. I’ll have him call you back.', 'はい。折り返し電話してもらいますね。', 'have him の後ろは to のない原形。'],
           o: ['Sure. He’s always late for everything, though.', 'はい。でも、いつも何にでも遅れるんですよ。', '余計な一言で、店主の印象を悪くしてしまう。'],
-          m: ['Sure. I’ll get it back from him.', 'はい。その人から取り返します。', 'get ~ back は「~を取り返す」。get back to ~ は「~に折り返し連絡する」。'],
+          m: ['Sure. I’ll get it back from him today.', 'はい。今日、その人から取り返します。', 'get ~ back は「~を取り返す」。get back to ~ は「~に折り返し連絡する」。'],
         }),
       ],
       end: {
@@ -245,8 +245,8 @@ export default scenes({
         ['Of course. What day would suit you?', 'もちろんです。何曜日がよろしいですか。', 'How about Thursday at the same time?', '木曜の同じ時間はいかがですか。', '理由を聞き出さずに受け入れ、すぐ次の話に進めている。'],
         ['What came up? Is it more important than us?', '何があったんですか。うちより大事なことですか。', 'It’s a family matter... I’m really sorry. Would Thursday be all right?', '家の事情で…本当にすみません。木曜ではいかがでしょう。', 'something と言うときは、くわしく話したくないことが多い。聞き出さないのが礼儀。'],
         [
-          ['Yes, I came up with a good idea.', 'はい、いい案を思いつきました。', 'Did you? I’d love to hear it! But can we meet on another DAY?', 'そうですか。ぜひうかがいたいです！でも、別の「日」にお会いできますか。', 'come up with ~ は「~を思いつく」。something has come up は「急用ができた」。'],
-          ['Yes, our schedule is on the wall.', 'はい、予定表は壁にはってあります。', 'I can’t see your wall from here! Is there another day that’s good for you?', 'ここからは見えませんよ！ほかにご都合のよい日はありますか。', '予定表のある場所の答え。reschedule は「日程を変える」。', '電話ですから、壁は見えないのですが。'],
+          ['Yes, I came up with a very good idea.', 'はい、とてもいい案を思いつきました。', 'Did you? I’d love to hear it! But can we meet on another DAY?', 'そうですか。ぜひうかがいたいです！でも、別の「日」にお会いできますか。', 'come up with ~ は「~を思いつく」。something has come up は「急用ができた」。'],
+          ['Yes, our schedule is on the office wall.', 'はい、予定表は会社の壁にはってあります。', 'I can’t see your wall from here! Is there another day that’s good for you?', 'ここからは見えませんよ！ほかにご都合のよい日はありますか。', '予定表のある場所の答え。reschedule は「日程を変える」。', '電話ですから、壁は見えないのですが。'],
         ],
         {
           s: 'Emmaと買い物の約束の朝、急にNoahの世話を頼まれた。',
@@ -272,7 +272,7 @@ export default scenes({
           g: '問題ないと答えて、何時に行けばよいかをたずねる',
           b: ['No problem. What time should I come in?', '大丈夫です。何時に行けばいいですか。', '急な頼みを快く受けて、必要なことを聞いている。'],
           o: ['You really should have asked me yesterday.', '昨日のうちに聞いてくれればよかったのに。', 'もっともでも、困っている相手を責めてしまう。'],
-          m: ['Yes, I read the notice on the door.', 'はい、ドアのはり紙を読みました。', 'notice を「はり紙」と取っている。short notice は「急な知らせ」。'],
+          m: ['Yes, I read the notice on the front door.', 'はい、入口のドアのはり紙を読みました。', 'notice を「はり紙」と取っている。short notice は「急な知らせ」。'],
         }),
         t('s3-12', ['in-person'], [
           ['novak', 'About the photos for the book, shall I send them by email?', '本にのせる写真のことですが、メールでお送りしましょうか。'],
@@ -289,7 +289,7 @@ export default scenes({
           g: '直接会って頼みたいと伝える',
           b: ['I’d like to ask her in person.', '直接お会いしてお願いしたいです。', '大切な頼みごとは直接、という気持ちが伝わる。'],
           o: ['I don’t like writing letters very much.', '手紙を書くのはあまり好きではありません。', '自分の都合だけで、どうしたいのかが分からない。'],
-          m: ['I’ve never met her in person.', '直接会ったことは一度もありません。', '経験の答えで、事実ともちがう。どうやって頼むかを答える。'],
+          m: ['I’ve never met her in person before.', 'これまで、直接会ったことは一度もありません。', '経験の答えで、事実ともちがう。どうやって頼むかを答える。'],
         }),
       ],
       end: {
@@ -367,7 +367,7 @@ export default scenes({
         ['That’s OK. We weren’t very busy anyway.', 'いいですよ。どうせあまり忙しくなかったので。', 'Haha, I see. Well, goodbye, Sora.', 'あら、そうですか。では、さようなら、Sora。', '気をつかわせない気持ちでも、会社がひまだと言ってしまっている。'],
         [
           ['It’s half past three.', '3時半です。', 'Oh, I didn’t ask the time! I was THANKING you for it!', 'あら、時刻をうかがったのではありませんよ！お礼を言ったのです！', 'your time は「割いてくれた時間」。時刻の質問は What time is it?'],
-          ['I hope you’ll get well soon.', '早くよくなりますように。', 'Oh, but I feel fine! Do I look sick to you?', 'あら、私は元気ですよ！具合が悪そうに見えますか。', '病気の人への言葉。来てくれた人には Thank you for coming ~.', 'つかれた顔をしていたのでしょうか。'],
+          ['I hope you’ll get well soon, Ms. Novak.', 'ノバクさん、早くよくなりますように。', 'Oh, but I feel fine! Do I look sick to you?', 'あら、私は元気ですよ！具合が悪そうに見えますか。', '病気の人への言葉。来てくれた人には Thank you for coming ~.', 'つかれた顔をしていたのでしょうか。'],
         ],
         {
           s: '将来の仕事について、グラントさんに20分ほど相談に乗ってもらった。',
@@ -436,7 +436,7 @@ export default scenes({
         ['Yes, please. That would be a great help.', 'お願いします。とても助かります。', 'I’ll take the top half.', '上の半分をやるよ。', '申し出を気持ちよく受け、助かる気持ちを伝えている。'],
         ['I can finish it alone if I stay until midnight.', '夜中まで残れば一人で終わります。', 'Midnight? No way! I’ll take the top half.', '夜中？だめだよ！上の半分はぼくがやる。', '遠慮のつもりでも、かえって相手を心配させる。'],
         [
-          ['Yes, please hand in your homework.', 'はい、宿題を提出してください。', 'My homework? I finished school years ago! Do you want some HELP?', 'ぼくの宿題？学校はとっくに終わったよ！「手伝い」はいるかい？', 'hand in は「提出する」。need a hand は「手伝いが必要」。'],
+          ['Yes, please hand in your homework by Friday.', 'はい、金曜日までに宿題を提出してください。', 'My homework? I finished school years ago! Do you want some HELP?', 'ぼくの宿題？学校はとっくに終わったよ！「手伝い」はいるかい？', 'hand in は「提出する」。need a hand は「手伝いが必要」。'],
           ['No, it’s not on that pile.', 'ううん、その山の上にはないです。', 'What isn’t? Did you lose something? Or can I HELP you with these?', '何がないの？何かなくした？それとも、これ、「手伝おう」か？', '物の場所の答え。Do you need a hand? は「手伝おうか」という申し出。', 'さがし物をしているのかな。'],
         ],
         {
@@ -626,7 +626,7 @@ export default scenes({
         ['"I look forward to hearing from you."', '「ご連絡をお待ちしております。」', 'Perfect. Send it!', '完ぺきです。送りましょう！', '仕事のメールの定番の結び。to の後ろは hearing と ing 形。'],
         ['"Drop me a line when you’re not too busy!"', '「ひまなときに一言ちょうだいね！」', 'Friendly! But for a client, let’s make it a little more formal.', '親しみがありますね！でも取引先には、もう少し改まった形にしましょう。', 'drop me a line は「連絡してね」。友だちにはよいが、取引先にはくだけすぎている。'],
         [
-          ['"I look forward to it to the end."', '「わたしはそれを最後まで楽しみにしています。」', 'To what? She won’t understand. What do you want from Ms. Novak? A reply?', '何をですか。これでは伝わりませんよ。ノバクさんに、どうしてほしいのですか。返事ですか。', '何を楽しみにしているのかが分からない。返事を待つときは look forward to hearing from you。'],
+          ['"I look forward to it to the very end."', '「わたしはそれを最後の最後まで楽しみにしています。」', 'To what? She won’t understand. What do you want from Ms. Novak? A reply?', '何をですか。これでは伝わりませんよ。ノバクさんに、どうしてほしいのですか。返事ですか。', '何を楽しみにしているのかが分からない。返事を待つときは look forward to hearing from you。'],
           ['"I’ve never heard of you."', '「あなたのことは聞いたことがありません。」', 'Never? But you’ve known her for months! Do you want her to WRITE to you?', '聞いたことがない？何か月も前からの知り合いでしょう！「返事を書いて」ほしいのですか。', 'hear of ~ は「~のことを聞く」、hear from ~ は「~から連絡をもらう」。', '知り合いにこれを送ったら、おどろくだろうな。'],
         ],
         {

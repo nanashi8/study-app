@@ -273,7 +273,7 @@ export default scenes({
         ['It’s not so long.', 'そんなに長くないですよ。', 'Three hours is long for my back! ... But worth watching? Then I’ll go tomorrow!', '3時間は、わたしの腰には長いですよ！…でも、見る価値がある？では、明日行きましょう！', '長いかどうかの話で終わり、見るとよい理由が伝わらない。', '若い人には、短いのでしょうけれどね。'],
         [
           ['It’s worth three hundred dollars.', '300ドルの価値があります。', 'A ticket? That’s too expensive! Or do you mean I should SEE it?', '切符がですか。高すぎますよ！それとも、「見た」ほうがいいということですか。', 'worth + 金額は、値打ちを言う形。すすめるときは worth ~ing にする。'],
-          ['I’ve been watching you.', 'ずっとオルセンさんを見ていました。', 'Me? Is there something on my face? What about the FILM?', 'わたしを？顔に何か付いていますか。「映画」のほうはどうですか。', '相手を見張っていたように聞こえる。映画をすすめる場面。', '何かまずいことをしたでしょうか。'],
+          ['I’ve been watching you all day.', '一日中、ずっとオルセンさんを見ていました。', 'Me? Is there something on my face? What about the FILM?', 'わたしを？顔に何か付いていますか。「映画」のほうはどうですか。', '相手を見張っていたように聞こえる。映画をすすめる場面。', '何かまずいことをしたでしょうか。'],
         ],
         {
           s: '湖の近くの、古い塔の前。長い階段を見上げて、Emmaが迷っている。',

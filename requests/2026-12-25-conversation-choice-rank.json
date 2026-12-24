@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-25-conversation-choice-rank",
+  "title": "会話表現の選択肢で、正解が「2番目に長い」に集まるかたよりをなくす",
+  "asked": [
+    "（「これもなくすには、もう1つのまちがいも長くするか、正解を短くする書き直しが数百問必要です。この書き直しも続けて進めてよいですか？」への答え）進めなさい。"
+  ],
+  "sessions": [
+    "9b190d07-38da-4a1c-b0cc-5e7992593223"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "rank-balanced",
+      "text": "長さの順（いちばん長い・2番目・3番目・4番目…）のどれを選んでも、正解に当たる割合が偶然の割合の近くになる",
+      "population": "会話表現の正解が1つの問い全部（会話を長くする問い563・表現の問い365・その復習365・話題の問い200の計1,493問）と、分かれ道91問",
+      "check": "node --test tests/conversation-story-choice-length.test.mjs",
+      "status": "done",
+      "progress": "1,493問中1,493問を測り、422問の538選択肢と、分かれ道42問の42選択肢（計580）を長くした。正解の長さの順（1番目から）は、会話を長くする問い 146・167・164・86（前は 146・389・22・6）、表現の問い 105・108・110・42（前は 105・174・54・32）、復習 120・139・106（前は 120・193・52）、話題 60・59・55・26（前は 60・139・1・0）。分かれ道のうち4択の89問で正解のある数は 36・47・47・48（前は 36・65・71・6）。5択の分かれ道2問は数が少ないので、長さの順の検査に入れていない"
+    },
+    {
+      "id": "rewrites-read",
+      "text": "書き直した選択肢は、入試の誤答の型を保ち、和訳・返事・理由・気持ちと合うかを全部読む",
+      "population": "書き直した選択肢の全部と、それを含むつなぎ目",
+      "check": "node --test tests/conversation-story-review.test.mjs tests/conversation-story-joints.test.mjs tests/conversation-story-choices.test.mjs",
+      "status": "done",
+      "progress": "書き直した580選択肢を全部、相手のせりふ・返事・理由・気持ちと合わせて読み、合わない文を直した。つなぎ目27,711組・全文1,154件の記録を押し直した"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開版で確かめる",
+      "population": "公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone での全教材監査と公開"
+    }
+  ]
+}

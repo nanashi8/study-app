@@ -87,7 +87,7 @@ export default scenes({
           g: '「もちろん、いいね」と賛成する',
           b: ['Why not? Let’s play!', 'もちろん！やろう！', '喜んでさそいに乗る返事。Let’s ~. を足すと、すぐ始められる。'],
           o: ['Just one game, then.', 'じゃあ、1回だけね。', '応じているが、いやいや付き合うように聞こえる。'],
-          m: ['Why is it raining?', 'どうして雨が降ってるの？', '雨の理由をたずねている。さそいへの返事になっていない。'],
+          m: ['Why is it raining now?', 'どうして今、雨が降ってるの？', '雨の理由をたずねている。さそいへの返事になっていない。'],
         }),
         t('j5-04', ['first-then'], [
           ['scene', '', '話がまとまったところへ、リード先生が様子を見に来た。'],
@@ -297,7 +297,7 @@ export default scenes({
         ['Great! What’s it about?', 'すごい！どんな話？', 'It’s about a robot. It wants to make a friend.', 'ロボットの話。友だちを作りたいの。', '本や映画の内容は What’s it about? でたずねる。答えは It’s about ~.'],
         ['Is it good?', 'おもしろい？', 'I hope so! ... Oh, the story? It’s about a robot. It wants a friend.', 'だといいけど！…あ、中身？ロボットの話。友だちがほしいの。', '書いた本人には答えにくい。どんな話かをたずねると、話が広がる。', '自分で「おもしろい」って言うのは、はずかしいよ。'],
         [
-          ['How long did it take?', 'どのくらいかかった？', 'About five hours! But don’t you want to know the STORY?', '5時間くらい！でも、「お話」を知りたくない？', '書くのにかかった時間の質問。話の内容をたずねる場面。'],
+          ['How long did it take to write?', '書くのに、どのくらいかかった？', 'About five hours! But don’t you want to know the STORY?', '5時間くらい！でも、「お話」を知りたくない？', '書くのにかかった時間の質問。話の内容をたずねる場面。'],
           ['It’s about six o’clock.', '6時ごろだよ。', 'I didn’t ask the time! Do you want to hear about my story?', '時間は聞いてないよ！わたしのお話、聞きたい？', 'about には「〜ごろ」と「〜について」の意味がある。', 'もう帰りたいのかな。'],
         ],
         {
@@ -305,7 +305,7 @@ export default scenes({
           q: ['grace', 'I can’t stop reading this book!', 'この本、読むのが止まらないの！'],
           g: 'どんな話なのかをたずねる',
           b: ['What’s it about?', 'どんな話なの？', '夢中になっている本の内容を、短くたずねている。'],
-          o: ['Is it long?', '長い本？', '本の長さは分かるが、おもしろさを話したい気持ちにはこたえていない。'],
+          o: ['Is it a long book?', '長い本なの？', '本の長さは分かるが、おもしろさを話したい気持ちにはこたえていない。'],
           m: ['It’s time to stop. The library is closing.', 'もうやめる時間だよ。図書室が閉まるよ。', '本のおもしろさを伝える言葉を、「やめられなくて困っている」と受け取っている。'],
         }),
         t('j5-14', ['i-have-an-idea'], [
@@ -346,10 +346,10 @@ export default scenes({
           ['grace', 'We need a robot, a girl, and a camera person.', 'ロボットの役と、女の子の役と、カメラの人がいるわね。'],
         ], 'ロボットの役をやりたい人がいるかをたずねる',
         ['Who wants to be the robot?', 'ロボットをやりたい人は？', 'Leo! Leo! Look, he’s already walking like one!', 'Leoよ、Leo！見て、もうロボットみたいに歩いてるわ！', 'Who wants to ~? で、やりたい人に手をあげてもらう。'],
-        ['Leo, you’re the robot.', 'Leo、ロボットの役ね。', 'Did you ask him? ... He wants to do it? Haha, he’s already walking like one!', '本人に聞いた？…やりたいって？ふふ、もうロボットみたいに歩いてるわ！', '相手の気持ちを聞かずに決めている。', '本人に聞かなくていいのかしら。'],
+        ['Leo, you have to be the robot.', 'Leo、ロボットの役をやらなきゃだめだよ。', 'Did you ask him? ... He wants to do it? Haha, he’s already walking like one!', '本人に聞いた？…やりたいって？ふふ、もうロボットみたいに歩いてるわ！', '相手の気持ちを聞かずに決めている。', '本人に聞かなくていいのかしら。'],
         [
           ['Who is the girl over there?', 'あそこの女の子はだれ？', 'Where? I mean a PART in our movie! Who will be the robot?', 'どこ？映画の「役」のことよ！ロボットはだれがやる？', '近くにいる人の名前をたずねている。役を決める場面。'],
-          ['What does the robot want?', 'ロボットは何がほしいの？', 'A friend! It’s in the story. But who will PLAY the robot?', '友だちよ！お話に書いてあるわ。でも、だれがロボットを「やる」の？', '話の中のロボットの気持ちの質問。だれがやるかを決める場面。', 'Emmaのお話、聞いてなかったのかしら。'],
+          ['What does the robot want to eat?', 'ロボットは何が食べたいの？', 'A friend! It’s in the story. But who will PLAY the robot?', '友だちよ！お話に書いてあるわ。でも、だれがロボットを「やる」の？', '話の中のロボットの気持ちの質問。だれがやるかを決める場面。', 'Emmaのお話、聞いてなかったのかしら。'],
         ],
         {
           s: '夕食のあと、ケーキが1切れだけ残っている。',
@@ -381,7 +381,7 @@ export default scenes({
         ['That’s nice.', 'いいことですね。', 'Thank you. Would you like to try? ... Yes? Come on! We need young hands.', 'ありがとう。やってみるかい？…やる？おいで！若い人の手が必要なんだ。', 'ほめているだけで、自分もやりたいことは伝わらない。', '見ているだけかな。手伝ってくれたらうれしいんだが。'],
         [
           ['Did you join the soccer club?', 'サッカー部に入ったんですか。', 'Me? At seventy-five? Haha! Do you want to clean with us?', 'わたしが？75歳で？ははは！いっしょに掃除をするかい？', 'join は「（クラブに）入る」にも使うが、ここでは掃除の仲間に入る場面。'],
-          ['You can join us anytime.', 'いつでも仲間に入ってくださいね。', 'Us? It’s OUR group, Sora! Do YOU want to join?', '「わたしたち」？「こちらの」集まりだよ、Sora！「きみが」入りたいのかい？', 'さそう側の言葉になっていて、立場が逆。', 'さそわれてしまった。声をかけたのはこちらなんだが。'],
+          ['You can join us anytime you like.', 'いつでも好きなときに、仲間に入ってくださいね。', 'Us? It’s OUR group, Sora! Do YOU want to join?', '「わたしたち」？「こちらの」集まりだよ、Sora！「きみが」入りたいのかい？', 'さそう側の言葉になっていて、立場が逆。', 'さそわれてしまった。声をかけたのはこちらなんだが。'],
         ],
         {
           s: '昼休み。校庭で、あまり話したことのない生徒たちがバレーボールをしている。',
@@ -389,15 +389,15 @@ export default scenes({
           g: '仲間に入ってよいかをたずねる',
           b: ['Can I join you?', '仲間に入ってもいい？', '一人足りないという言葉を受けて、加わりたいと伝えている。'],
           o: ['That’s too bad.', 'それは残念だね。', '同情しているだけで、自分が入るとは伝わらない。'],
-          m: ['I’m not short.', 'わたしは背が低くないよ。', 'short には「背が低い」と「足りない」の意味がある。'],
+          m: ['I’m not so short.', 'わたしは、そんなに背が低くないよ。', 'short には「背が低い」と「足りない」の意味がある。'],
         }),
         t('j5-18', ['what-should-i'], [
           ['hill', 'We have lots of jobs. The bags are over there.', '仕事はたくさんあるよ。ふくろは、あそこだ。'],
         ], '最初に何をすればよいかをたずねる',
         ['What should I do first?', '最初に、何をすればいいですか。', 'The cans near the pond, please.', '池の近くの缶をたのむよ。', 'What should I ~? で、するべきことをたずねる。first を足すと、仕事の順番が分かる。'],
-        ['I can do anything.', '何でもできます。', 'Haha, great! ... What to do first? The cans near the pond, please.', 'ははは、いいね！…最初は何か？池の近くの缶をたのむよ。', 'やる気は伝わるが、何から始めるかは決まらない。', '元気でいいね。さて、何をたのもうかな。'],
+        ['I can do anything for you.', '何でもお手伝いできます。', 'Haha, great! ... What to do first? The cans near the pond, please.', 'ははは、いいね！…最初は何か？池の近くの缶をたのむよ。', 'やる気は伝わるが、何から始めるかは決まらない。', '元気でいいね。さて、何をたのもうかな。'],
         [
-          ['How much are the bags?', 'ふくろはいくらですか。', 'They’re free! You don’t have to buy one. Shall I give you a job?', 'ただだよ！買わなくていいんだ。仕事をたのもうか。', '値段をたずねている。売り物ではなく、掃除に使うふくろ。'],
+          ['How much are the bags over there?', 'あそこのふくろは、いくらですか。', 'They’re free! You don’t have to buy one. Shall I give you a job?', 'ただだよ！買わなくていいんだ。仕事をたのもうか。', '値段をたずねている。売り物ではなく、掃除に使うふくろ。'],
           ['What did you do last month?', '先月は何をしたんですか。', 'We cut the grass. But what about TODAY? Are you ready to start?', '草をかったよ。でも、「今日」はどうする？始められるかい？', '先月のことの質問。今、自分がすることをたずねる場面。', '昔話は、休けいのときにしよう。'],
         ],
         {
@@ -405,7 +405,7 @@ export default scenes({
           q: ['grace', 'My mother will make lunch for us.', 'お昼は、お母さんが作ってくれるの。'],
           g: '何を持っていけばよいかをたずねる',
           b: ['Great! What should I bring?', 'うれしい！何を持っていけばいい？', 'What should I bring? で、必要な物をたずねている。'],
-          o: ['I’ll bring something.', '何か持っていくね。', '気持ちは伝わるが、何がいるのかは分からないまま。'],
+          o: ['I’ll bring something with me.', '何か持っていくね。', '気持ちは伝わるが、何がいるのかは分からないまま。'],
           m: ['What did she cook yesterday?', '昨日は何を作ったの？', '昨日の料理の質問。あしたの持ち物をたずねる場面。'],
         }),
         t('j5-19', ['like-this'], [
@@ -422,7 +422,7 @@ export default scenes({
           q: ['reed', 'Hold the brush softly, near the top.', '筆の上のほうを、軽く持ってください。'],
           g: 'やって見せながら、これでよいかを確かめる',
           b: ['Like this?', 'こうですか。', '実際に持って見せて、先生に確かめてもらっている。'],
-          o: ['I see.', '分かりました。', '返事はできているが、正しく持てているかは確かめられない。'],
+          o: ['OK, I see now.', 'はい、分かりました。', '返事はできているが、正しく持てているかは確かめられない。'],
           m: ['I’d like a new brush, please.', '新しい筆がほしいです。', 'would like は「〜がほしい」。持ち方を確かめる場面。'],
         }),
         t('j5-20', ['we-did-it'], [
@@ -440,7 +440,7 @@ export default scenes({
           q: ['noah', 'This is the last piece... There!', 'これが最後の1つ…はまった！'],
           g: '力を合わせてやりとげた喜びを伝える',
           b: ['We did it, Noah!', 'やったね、Noah！', '二人の力で仕上げたことを、いっしょに喜んでいる。'],
-          o: ['It’s finished.', '終わったね。', '終わったことは伝わるが、喜びは伝わりにくい。'],
+          o: ['It’s finished now.', 'これで終わったね。', '終わったことは伝わるが、喜びは伝わりにくい。'],
           m: ['Can I have a piece?', '1切れもらえる？', 'piece には「（ケーキなどの）1切れ」と「（パズルの）1つ」の意味がある。'],
         }),
       ],
@@ -464,7 +464,7 @@ export default scenes({
         ['Cool! How does it work?', 'すごい！どうやって使うの？', 'Just put your bottle here. The water comes out by itself!', 'ボトルをここに置くだけ。水が自動で出てくるの！', '機械の使い方や仕組みは How does it work? でたずねる。work は「動く」。'],
         ['Is it easy?', 'かんたん？', 'Very easy! Just put your bottle here, like this.', 'とってもかんたん！ボトルを、こうやってここに置くだけ。', 'かんたんかどうかは分かるが、使い方そのものは聞けていない。', 'やってみせたほうが早いかな。'],
         [
-          ['Where does it work?', 'その人は、どこで働いているの？', 'IT works right here! It’s a MACHINE! Do you want to try it?', 'ここで「動いて」るよ！「機械」だもん！やってみる？', 'work には「働く」と「動く」の意味がある。機械の使い方をたずねる場面。'],
+          ['Where does it work every day?', 'その人は毎日、どこで働いているの？', 'IT works right here! It’s a MACHINE! Do you want to try it?', 'ここで「動いて」るよ！「機械」だもん！やってみる？', 'work には「働く」と「動く」の意味がある。機械の使い方をたずねる場面。'],
           ['When is the next train?', '次の電車はいつ？', 'Train? This isn’t THAT kind of station! Do you want some water?', '電車？その「駅」じゃないよ！水、飲む？', 'station には「駅」のほかに「〜をする場所」の意味がある。', '学校の中に、電車は来ないよ！'],
         ],
         {
@@ -489,7 +489,7 @@ export default scenes({
           q: ['doyle', 'A long time ago, horses pulled the trains here.', '昔は、ここでは馬が列車を引いていたんですよ。'],
           g: '知らなかったと、おどろいて伝える',
           b: ['Wow, I didn’t know that!', 'わあ、知りませんでした！', '初めて聞いた話に、おどろきを伝えている。'],
-          o: ['It’s an old photo.', '古い写真ですね。', '見たままの感想で、話を聞いたおどろきが伝わらない。'],
+          o: ['It’s a very old photo, sir.', 'とても古い写真ですね。', '見たままの感想で、話を聞いたおどろきが伝わらない。'],
           m: ['I don’t know how to ride a horse.', '馬の乗り方が分かりません。', '乗り方の話になっている。昔の列車の話。'],
         }),
         t('j5-23', ['instead-of'], [

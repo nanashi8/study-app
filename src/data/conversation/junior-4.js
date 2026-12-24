@@ -62,7 +62,7 @@ export default scenes({
         ['In my opinion, it’s a great idea.', '私の意見では、とてもよい考えです。', 'Thank you, Sora. Does anyone have a different opinion?', 'ありがとう、Sora。ちがう意見の人はいますか。', '話し合いでは、自分の意見だと示してから、はっきり言う。'],
         ['It’s OK, I guess, but I don’t really care.', 'まあいいと思いますが、別にどうでもいいです。', 'We need your real opinion, Sora! Well, does anyone have a different idea?', '本当の意見を聞きたいのですよ、Sora！では、ちがう考えの人はいますか。', '興味がないように聞こえ、話し合いが進まない。'],
         [
-          ['I think of Leo as my brother.', 'Leoのことを兄弟のように思っています。', 'That’s sweet! But I asked about his IDEA. Do you like the cafe plan?', 'すてきですね！でも聞いたのはLeoの「考え」です。カフェの案はどうですか。', 'think of A as B は「AをBと思う」。聞かれているのは案についての意見。'],
+          ['I think of Leo as my little brother.', 'Leoのことを弟のように思っています。', 'That’s sweet! But I asked about his IDEA. Do you like the cafe plan?', 'すてきですね！でも聞いたのはLeoの「考え」です。カフェの案はどうですか。', 'think of A as B は「AをBと思う」。聞かれているのは案についての意見。'],
           ['I’m thinking about lunch now.', '今、お昼のことを考えています。', 'Are you hungry? Haha! But what about Leo’s idea? Is a cafe good or not?', 'おなかがすいているのですか。ふふ！でも、Leoの案はどうですか。カフェはよいですか、よくないですか。', '今考えていることの答え。What do you think of ~? は意見をたずねている。', 'お昼まで、あと1時間ありますよ。'],
         ],
         {
@@ -80,7 +80,7 @@ export default scenes({
         ['You’re wrong, Emma. You always say no to everything.', 'まちがっているよ、Emma。いつも何にでも反対するね。', 'That’s not true! But OK, maybe we can sell cold drinks.', 'そんなことないよ！でも、そうね、冷たい飲み物なら売れるかも。', '意見ではなく人を責めている。考えに反対するときは I don’t think so.'],
         [
           ['I don’t think.', '私は考えることをしません。', 'You don’t think? Never? Haha! I know you have an idea, Sora!', '考えない？まったく？あはは！Soraには考えがあるはずだよ！', 'so が抜けると「私は考えない人間だ」になる。'],
-          ['I think so, too. Let’s buy a kitchen.', 'わたしもそう思う。台所を買おう。', 'Buy a kitchen? With what money? So you agree that it’s impossible?', '台所を買う？どこにそんなお金があるの？じゃあ、無理だって賛成するの？', '賛成と言いながら、できる前提の話をしている。反対するときは I don’t think so.', '賛成なのか反対なのか、分からないよ。'],
+          ['I think so, too. Let’s buy a very big kitchen.', 'わたしもそう思う。とても大きい台所を買おう。', 'Buy a kitchen? With what money? So you agree that it’s impossible?', '台所を買う？どこにそんなお金があるの？じゃあ、無理だって賛成するの？', '賛成と言いながら、できる前提の話をしている。反対するときは I don’t think so.', '賛成なのか反対なのか、分からないよ。'],
         ],
         {
           s: '理科の時間、Leoが結果を予想した。',
@@ -88,7 +88,7 @@ export default scenes({
           g: '同時に落ちると思うので、おだやかに反対する',
           b: ['I don’t think so. They’ll fall together.', 'そうは思わないな。いっしょに落ちるよ。', '反対と自分の考えを短く続ける。'],
           o: ['Are you serious? Everyone knows the answer.', '本気なの？みんな答えを知っているよ。', '相手をばかにしているように聞こえる。'],
-          m: ['I think so. They’ll fall together.', 'そう思うよ。いっしょに落ちるよ。', '賛成の言葉なのに、反対の内容を続けている。'],
+          m: ['Yes, I think so, too. They’ll fall together.', 'うん、わたしもそう思うよ。いっしょに落ちるよ。', '賛成の言葉なのに、反対の内容を続けている。'],
         }),
         t('j4-03', ['i-agree-with', 'i-think-so-too'], [
           ['grace', 'We can bake cookies at my house. Then we don’t need a kitchen here.', '私の家でクッキーを焼けるよ。そうすれば、ここにキッチンはいらないわ。'],
@@ -124,7 +124,7 @@ export default scenes({
           g: 'はっきりしないが、止まると思うと伝える',
           b: ['I’m not sure, but I think it does.', 'はっきりとは分かりませんが、止まると思います。', '自信の程度を正直に伝えるので、相手も確かめられる。'],
           o: ['Please ask someone who knows more than me.', '私よりくわしい人に聞いてください。', 'まちがいではないが、分かる範囲で答えるほうが親切。'],
-          m: ['Yes, I went to the zoo yesterday.', 'はい、昨日動物園に行きました。', '自分がしたことの答え。聞かれているのは、電車が止まるかどうか。'],
+          m: ['Yes, I went to the zoo last Saturday.', 'はい、この前の土曜日に動物園に行きました。', '自分がしたことの答え。聞かれているのは、電車が止まるかどうか。'],
         }),
         t('j4-34', ['what-if'], [
           ['grace', 'And we need places to sit. We can put the tables in the school garden.', 'それに、座る所もいるね。校庭にテーブルを置けるよ。'],
@@ -134,7 +134,7 @@ export default scenes({
         ['It won’t rain. The weather is always good here.', '降らないよ。ここはいつも天気がいいもの。', 'I hope you’re right! But let’s ask for the school hall, too.', 'そうだといいけど！でも、学校のホールもお願いしておこうよ。', '前向きだが、「もし降ったら」という心配に答えていない。'],
         [
           ['It rained a lot last night.', '昨日の夜はたくさん降ったね。', 'Last night? I mean the day of the FESTIVAL! What will we do then?', '昨日の夜？「文化祭の日」のことだよ！そのときはどうする？', 'What if ~? は、これから起こるかもしれないことの質問。過去の話ではない。'],
-          ['It doesn’t rain in the school hall.', '学校のホールでは雨は降らないよ。', 'Of course not! But the tables are in the GARDEN. So what will we do?', '当たり前だよ！でも、テーブルは「庭」だよ。じゃあ、どうするの？', 'ホールの名前は出たが、そこを使うとは言っていない。雨のときにどうするかを答える。', 'ホールを使うってこと？はっきり言ってほしいな。'],
+          ['It never rains inside the school hall, Emma.', '学校のホールの中では、雨は降らないよ、Emma。', 'Of course not! But the tables are in the GARDEN. So what will we do?', '当たり前だよ！でも、テーブルは「庭」だよ。じゃあ、どうするの？', 'ホールの名前は出たが、そこを使うとは言っていない。雨のときにどうするかを答える。', 'ホールを使うってこと？はっきり言ってほしいな。'],
         ],
         {
           s: 'キャンプの計画を、カーターさんが心配そうに聞いている。',
@@ -174,7 +174,7 @@ export default scenes({
           g: '名乗って、入ってもよいかをたずねる',
           b: ['It’s Sora. May I come in?', 'Soraです。入ってもいいですか。', '家族にも、仕事中なら許可を求めるとていねい。'],
           o: ['Are you still working at this time?', 'こんな時間にまだ仕事ですか。', '気づかいは伝わるが、だれなのかと用件が分からない。'],
-          m: ['Yes, please come in.', 'はい、どうぞ入ってください。', '入ってもよいかをたずねるのは、外にいる自分のほう。'],
+          m: ['Yes, please come in and sit.', 'はい、どうぞ入ってすわってください。', '入ってもよいかをたずねるのは、外にいる自分のほう。'],
         }),
         t('j4-06', ['do-me-a-favor'], [
           ['bell', 'What can I do for you?', 'どんな用かな。'],
@@ -216,8 +216,8 @@ export default scenes({
         ['That would be great. Thank you!', 'とても助かります。ありがとうございます！', 'OK, you take that end, and I’ll take this one.', 'よし、きみはそっち、私はこっちを持つよ。', '申し出を喜んで受ける言い方。「そうしていただけたらうれしい」という気持ちが入る。'],
         ['You can help me if you want to.', '手伝いたければ、手伝ってもいいですよ。', 'Haha, all right, boss! You take that end.', 'あはは、分かりました、ボス！きみはそっちを持ってね。', '許可をあたえる言い方で、先生にはえらそうに聞こえる。'],
         [
-          ['Yes, I’d like you very much.', 'はい、あなたがとても好きです。', 'Thank you, I like you, too! But do you want my HELP?', 'ありがとう、私も好きだよ！でも「手伝い」はいるのかな。', 'Would you like me to ~? は「私に〜してほしいですか」。好きかどうかの話ではない。'],
-          ['No, you’re not heavy at all.', 'いいえ、先生はぜんぜん重くありません。', 'Haha, not ME, the TABLES! Do you want me to carry them with you?', 'ははは、「私」ではなくて「机」だよ！いっしょに運ぼうか？', 'They は机のこと。先生の重さの話ではない。', '最近、少し太ったんだが…。いや、机の話だよ。'],
+          ['Yes, I’d like you very much, Mr. Bell.', 'はい、ベル先生がとても好きです。', 'Thank you, I like you, too! But do you want my HELP?', 'ありがとう、私も好きだよ！でも「手伝い」はいるのかな。', 'Would you like me to ~? は「私に〜してほしいですか」。好きかどうかの話ではない。'],
+          ['No, you’re not heavy at all, Mr. Bell.', 'いいえ、ベル先生はぜんぜん重くありません。', 'Haha, not ME, the TABLES! Do you want me to carry them with you?', 'ははは、「私」ではなくて「机」だよ！いっしょに運ぼうか？', 'They は机のこと。先生の重さの話ではない。', '最近、少し太ったんだが…。いや、机の話だよ。'],
         ],
         {
           s: '病院の帰り、熱でふらふらする。ホストマザーが心配している。',
@@ -266,7 +266,7 @@ export default scenes({
         ['Yes, maybe soccer isn’t the best sport for you.', 'うん、サッカーは向いていないのかもね。', 'Ouch! No, I love soccer. I’ll practice harder!', 'ひどいな！いや、サッカーが大好きなんだ。もっと練習する！', '相手の言葉に合わせただけで、傷つけてしまう。'],
         [
           ['Give it up!', 'あきらめて！', 'Give it up? You want me to quit? Oh, you mean "DON’T give up"!', 'あきらめろって？やめてほしいの？ああ、「あきらめないで」だね！', 'Don’t が抜けると、反対の意味になる。'],
-          ['Yes, you’re quiet today.', 'うん、今日は静かだね。', 'QUIET? No, I said "QUIT"! Do you think I should stop playing?', '「静か」？ちがうよ、「quit（やめる）」だよ！ぼくはやめたほうがいいと思う？', 'quit（やめる）を quiet（静かな）と聞きちがえている。', '静かにしていたいわけじゃないんだ。'],
+          ['Yes, you’re very quiet today, Leo.', 'うん、今日はとても静かだね、Leo。', 'QUIET? No, I said "QUIT"! Do you think I should stop playing?', '「静か」？ちがうよ、「quit（やめる）」だよ！ぼくはやめたほうがいいと思う？', 'quit（やめる）を quiet（静かな）と聞きちがえている。', '静かにしていたいわけじゃないんだ。'],
         ],
         {
           s: 'Graceが、数学のテストを見つめてため息をついた。',
@@ -290,7 +290,7 @@ export default scenes({
           q: ['emma', 'I can’t get up early in winter.', '冬は早起きできないの。'],
           g: '自分もできないと合わせる',
           b: ['Me, neither. My bed is too warm!', '私も。ベッドが暖かすぎるの！', 'can’t の文にも neither を使う。'],
-          o: ['I got up at six this morning.', '私は今朝6時に起きたよ。', 'じまんのように聞こえてしまう。'],
+          o: ['I got up at six again this morning.', '私は今朝も6時に起きたよ。', 'じまんのように聞こえてしまう。'],
           m: ['Me, too! I love winter mornings.', 'わたしも！冬の朝は大好き。', 'can’t の文に合わせるときは Me, neither.'],
         }),
         t('j4-12', ['congratulations', 'glad-to-hear'], [
@@ -424,7 +424,7 @@ export default scenes({
           g: 'ていねいな書き出しを選ぶ',
           b: ['"Dear Ms. Wong,"', '「ウォン先生」', '英語では「先生」を teacher と呼ばず、Ms. / Mr. を使う。'],
           o: ['"Hey there, Library Teacher!"', '「やあ、図書室の先生！」', '親しみはあるが、手紙には軽すぎる。'],
-          m: ['"Dear Sora,"', '「Soraへ」', '自分あての手紙になっている。'],
+          m: ['"My dear friend Sora,"', '「親愛なる友、Soraへ」', '自分あての手紙になっている。'],
         }),
         t('j4-18', ['looking-forward-to'], [
           ['reed', 'Your questions are clear. Now, tell her that you’re waiting for her answer.', '質問は分かりやすいですね。では、返事を待っていることを伝えましょう。'],
@@ -432,7 +432,7 @@ export default scenes({
         ['"I’m looking forward to your reply."', '「お返事を楽しみにしております」', 'Lovely. She will be happy to answer.', 'すてきですね。喜んで答えてくださるでしょう。', '待っている気持ちを、せかさずに伝えられる。'],
         ['"Write back to me as soon as you can."', '「できるだけ早く返事を書いて」', 'It’s clear, but it sounds like an order. Let’s make it softer.', '分かりやすいけれど、命令に聞こえます。もう少しやわらかくしましょう。', '目上の人を急がせる文になっている。'],
         [
-          ['"I’m looking for your reply."', '「あなたの返事を探しています」', 'Looking FOR it? Did you lose it? She hasn’t written it yet!', '「探して」いる？なくしたのですか。まだ書いてもいないのに！', 'look for は「探す」、look forward to は「楽しみに待つ」。'],
+          ['"I’m looking for your reply everywhere."', '「あなたの返事を、あちこち探しています」', 'Looking FOR it? Did you lose it? She hasn’t written it yet!', '「探して」いる？なくしたのですか。まだ書いてもいないのに！', 'look for は「探す」、look forward to は「楽しみに待つ」。'],
           ['"Thank you for your answer."', '「お答えをありがとうございました。」', 'Her answer? But she hasn’t answered yet! How do you say that you’re waiting?', 'お答えですか。まだ、もらっていませんよ！待っていることは、どう言いますか。', 'もう返事をもらったあとのお礼。まだ来ていない返事は look forward to で待つ。', 'まだ送ってもいないのですけれど。'],
         ],
         {
@@ -508,7 +508,7 @@ export default scenes({
           g: 'すすめを受けて、やってみると答える',
           b: ['That’s a good idea. I’ll try it.', 'よい考えですね。やってみます。', '助言に前向きに答えている。'],
           o: ['I already read it once last week.', '先週もう1回読みました。', 'すすめを断っているように聞こえる。'],
-          m: ['Because I don’t like stories.', '物語が好きではないからです。', '理由を答えてしまっている。'],
+          m: ['Because I don’t like long stories.', '長い物語が好きではないからです。', '理由を答えてしまっている。'],
         }),
         t('j4-22', ['never-mind'], [
           ['leo', 'Oh no! I dropped a whole box of cookies! I’m so sorry!', 'ああ、しまった！クッキーを1箱、全部落としちゃった！本当にごめん！'],
@@ -517,7 +517,7 @@ export default scenes({
         ['Oh, Leo! You need to be more careful next time!', 'もう、Leo！次はもっと気をつけてよ！', 'I know, I know... I’ll get the broom.', '分かってる…ほうきを取ってくるよ。', '言いたくなる気持ちは分かるが、落ちこんでいる人を追いつめる。'],
         [
           ['You’re welcome, Leo.', 'どういたしまして、Leo。', 'Huh? I didn’t say "thank you." I said I’m SORRY!', 'え？「ありがとう」じゃなくて「ごめん」って言ったんだよ！', 'You’re welcome. はお礼への返事。おわびには Never mind.'],
-          ['Yes, please. I’ll have one.', 'うん、お願い。1枚もらうね。', 'From the FLOOR? No, don’t eat them! Are you angry with me?', '「床の」を？だめだよ、食べちゃ！おこってる？', 'すすめられたときの返事。落として謝っている人には Never mind. と言う。', '床に落ちたのを食べる気なの？'],
+          ['Yes, please. I’ll have one or two.', 'うん、お願い。1、2枚もらうね。', 'From the FLOOR? No, don’t eat them! Are you angry with me?', '「床の」を？だめだよ、食べちゃ！おこってる？', 'すすめられたときの返事。落として謝っている人には Never mind. と言う。', '床に落ちたのを食べる気なの？'],
         ],
         {
           s: 'Noahに頼みごとをしようとしたが、自分でできると気づいた。',
@@ -625,7 +625,7 @@ export default scenes({
           q: ['olsen', 'This cake is on the house.', 'このケーキは on the house だよ。'],
           g: '無料という意味かと確かめる',
           b: ['You mean it’s free?', '無料ということですか。', 'on the house は「店のおごりで」。推し量って確かめている。'],
-          o: ['Which house is it?', 'どの家ですか。', '言葉どおりに受け取っている。質問はできている。'],
+          o: ['Which house is it on?', 'どの家の上にありますか。', '言葉どおりに受け取っている。質問はできている。'],
           m: ['You mean it’s on the roof?', '屋根の上にあるという意味ですか。', 'on the house は「店のおごりで」。家の上という意味ではない。'],
         }),
         t('j4-28', ['well-done'], [
@@ -692,7 +692,7 @@ export default scenes({
           g: '家族に会えなくてさびしいと伝える',
           b: ['I miss my family very much.', '家族に会えなくて、とてもさびしいです。', '今の気持ちなら現在形で I miss ~.'],
           o: ['There are four people in my family.', '4人家族です。', '人数の説明で、気持ちを答えていない。'],
-          m: ['I missed the last train.', '最終電車に乗りおくれました。', 'miss には「乗りおくれる」と「恋しく思う」の意味がある。'],
+          m: ['I missed the last train home.', '家へ帰る最終電車に乗りおくれました。', 'miss には「乗りおくれる」と「恋しく思う」の意味がある。'],
         }),
         t('j4-35', ['i-wish'], [
           ['noah', 'Do you really have to go, Sora?', '本当に行かなきゃいけないの、Sora？'],
@@ -700,8 +700,8 @@ export default scenes({
         ['Yes, but I wish I could stay longer.', 'うん。でも、もっといられたらいいのにな。', 'Me, too! I wish you could stay forever!', 'ぼくも！ずっといてくれたらいいのに！', 'I wish I could ~. で、できないことを残念に思う気持ちを表す。'],
         ['Yes. My plane leaves at eleven thirty.', 'うん。飛行機は11時半に出るんだ。', 'I know that... I wish you could stay forever!', '知ってるよ…ずっといてくれたらいいのに！', '正しい答えだが、さびしがっている子に時刻だけを答えている。'],
         [
-          ['Yes, I hope to see you yesterday.', 'うん、昨日会えるといいな。', 'Yesterday? But yesterday is over! Do you want to stay or not?', '昨日？昨日はもう終わったよ！ここにいたいの、いたくないの？', '終わった日の話に hope は使えない。かなわない願いは I wish I could ~. と言う。'],
-          ['No, I don’t have to go to school.', 'ううん、学校に行かなくてもいいんだ。', 'School? No, to JAPAN! Do you really have to go home?', '学校？ちがうよ、「日本に」だよ！本当に帰らなきゃいけないの？', '学校の話になっている。go は日本へ帰ること。', '学校のことじゃないよ。帰っちゃうの？'],
+          ['Yes, I hope to see you again yesterday.', 'うん、昨日また会えるといいな。', 'Yesterday? But yesterday is over! Do you want to stay or not?', '昨日？昨日はもう終わったよ！ここにいたいの、いたくないの？', '終わった日の話に hope は使えない。かなわない願いは I wish I could ~. と言う。'],
+          ['No, I don’t have to go to school today.', 'ううん、今日は学校に行かなくてもいいんだ。', 'School? No, to JAPAN! Do you really have to go home?', '学校？ちがうよ、「日本に」だよ！本当に帰らなきゃいけないの？', '学校の話になっている。go は日本へ帰ること。', '学校のことじゃないよ。帰っちゃうの？'],
         ],
         {
           s: 'Leoが、チームに入らないかとさそってくれた。でも足をけがしている。',
@@ -735,7 +735,7 @@ export default scenes({
         ['I’ll write to you if I’m not too busy.', 'あまり忙しくなければ手紙を書きます。', 'I hope you’ll find some time! Send us lots of pictures.', '時間があるといいな！写真をたくさん送ってね。', '正直でも、お世話になった家族には冷たく聞こえる。'],
         [
           ['Yes, I will. Goodbye!', 'はい、そうします。さようなら！', 'You WILL forget us? Oh no! You don’t mean that, do you?', '「忘れる」のかい？そんな！本気じゃないよね？', 'Don’t forget us! に Yes, I will. と答えると「忘れます」になる。'],
-          ['No, I didn’t forget my bag.', 'いいえ、かばんは忘れていません。', 'Your bag? Good! But I mean US! Will you write to us sometimes?', 'かばん？それはよかった！でも、「ぼくたち」のことだよ！ときどき手紙をくれるかい？', '忘れ物の話になっている。us は「私たちのこと」。', '荷物の心配じゃなくて、ぼくたちの話だよ。'],
+          ['No, I didn’t forget any of my bags.', 'いいえ、かばんは1つも忘れていません。', 'Your bag? Good! But I mean US! Will you write to us sometimes?', 'かばん？それはよかった！でも、「ぼくたち」のことだよ！ときどき手紙をくれるかい？', '忘れ物の話になっている。us は「私たちのこと」。', '荷物の心配じゃなくて、ぼくたちの話だよ。'],
         ],
         {
           s: '旅先で仲よくなった人と、駅で別れる。',
@@ -760,7 +760,7 @@ export default scenes({
           g: '試合を応援する',
           b: ['Good luck with your game, Leo!', '試合がうまくいきますように、Leo！', 'with の後ろに、応援する物事を置く。'],
           o: ['Last year, you lost the last game.', '去年は最後の試合に負けたね。', '事実でも、これからの人をがっかりさせる。'],
-          m: ['Good job! You won the game!', 'よくやったね！試合に勝ったね！', '終わったあとの言葉。これからの試合には Good luck! と言う。'],
+          m: ['Good job, Leo! You won the game!', 'よくやったね、Leo！試合に勝ったね！', '終わったあとの言葉。これからの試合には Good luck! と言う。'],
         }),
       ],
       end: {

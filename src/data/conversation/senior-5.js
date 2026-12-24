@@ -72,8 +72,8 @@ export default scenes({
         ['I’d say I’m a good listener.', '人の話をよく聞けることだと思います。', 'Good. Now add an example, and it will be even stronger.', 'いいですね。例を足せば、もっと強くなります。', 'I’d say でやわらげると、自信を持ちながらも、じまんに聞こえない。'],
         ['I’m afraid I don’t really have any.', '残念ながら、特にありません。', 'Of course you do! You’re a great listener, for example.', 'もちろんありますよ！例えば、とても聞き上手です。', 'けんそんのつもりでも、面接では自分を伝える機会を失う。'],
         [
-          ['I can lift thirty kilos.', '30キロを持ち上げられます。', 'That’s impressive! But this "strength" means a good point about you.', 'すごいですね！でもこの strength は「長所」のことですよ。', 'strength には「力の強さ」と「長所」の意味がある。面接では「長所」。'],
-          ['My hardest subject is math.', 'いちばん苦手な科目は数学です。', 'That’s a weak point, not a strong one! What are you GOOD at?', 'それは長所ではなく、苦手なことですよ！「得意な」ことは何ですか。', 'strength は「長所、強み」。苦手なことを答えている。', '正直ですが、聞いたのは反対のことです。'],
+          ['I can lift about thirty kilos.', '30キロくらいを持ち上げられます。', 'That’s impressive! But this "strength" means a good point about you.', 'すごいですね！でもこの strength は「長所」のことですよ。', 'strength には「力の強さ」と「長所」の意味がある。面接では「長所」。'],
+          ['My hardest subject is always math.', 'いちばん苦手な科目は、いつも数学です。', 'That’s a weak point, not a strong one! What are you GOOD at?', 'それは長所ではなく、苦手なことですよ！「得意な」ことは何ですか。', 'strength は「長所、強み」。苦手なことを答えている。', '正直ですが、聞いたのは反対のことです。'],
         ],
         {
           s: '新しい部活で、部長がたずねた。',
@@ -108,7 +108,7 @@ export default scenes({
         ['But the interview is only ten minutes long!', 'でも、面接はたった10分なんです！', 'Ten minutes is enough if you speak clearly. From the beginning, please.', 'はっきり話せば10分で十分ですよ。では、最初から。', '気持ちは分かるが、助言に言い返しているように聞こえる。'],
         [
           ['The rush hour is at six.', '混雑する時間は6時です。', 'Rush HOUR? We’re not on a train! I mean, don’t hurry!', '「混雑の時間」？電車の中じゃありませんよ！急がないで、という意味です。', 'rush hour は「混雑する時間帯」。What’s the rush? は「なぜ急ぐの」。'],
-          ['Yes, I’ll take the bus home.', 'はい、バスで帰ります。', 'Not yet! We’re still practicing. Could you speak more slowly?', 'まだですよ！練習の途中です。もう少しゆっくり話せますか。', '乗り物に乗る take。take your time は「ゆっくりどうぞ」。', '急いで帰りたいから、早口なのでしょうか。'],
+          ['Yes, I’ll take the next bus home.', 'はい、次のバスで帰ります。', 'Not yet! We’re still practicing. Could you speak more slowly?', 'まだですよ！練習の途中です。もう少しゆっくり話せますか。', '乗り物に乗る take。take your time は「ゆっくりどうぞ」。', '急いで帰りたいから、早口なのでしょうか。'],
         ],
         {
           s: '試着室で、次の人が待っているのではないかと気になっている。',
@@ -116,7 +116,7 @@ export default scenes({
           g: 'お礼を言って、もう1着ためすと伝える',
           b: ['Thanks! I’ll try on one more, then.', 'ありがとう！じゃあ、もう1着ためしますね。', '「急がなくてよい」という気づかいを、受け取っている。'],
           o: ['I’m not slow. I’m just careful, you know.', '遅いんじゃありません。慎重なだけです。', '気づかいを、遅いという文句だと受け取っている。'],
-          m: ['It takes ten minutes by train.', '電車で10分かかります。', 'かかる時間の答え。take your time は「ゆっくりどうぞ」。'],
+          m: ['It takes about ten minutes by train.', '電車で10分くらいかかります。', 'かかる時間の答え。take your time は「ゆっくりどうぞ」。'],
         }),
       ],
       end: {
@@ -259,7 +259,7 @@ export default scenes({
         ['I really don’t know. You’re the professor, not me.', '分かりません。教授はあなたで、私ではありませんよね。', 'Haha, but I want YOUR idea! Think about it: society changes, so...', 'あはは、「あなたの」考えが聞きたいのです！社会は変わる、だから…', '考えるのをやめてしまっている。学ぶ場では、まちがってもよいので考えを言う。'],
         [
           ['It’s not necessary. Judges are old.', '必要ありません。裁判官は年を取っています。', 'Not necessary? Judges ARE necessary! Did you mean "not always"?', '必要ない？裁判官は「必要」ですよ！「いつもではない」と言いたいのですか。', 'not necessary は「不必要」、not necessarily は「必ずしも〜ない」。'],
-          ['Yes, I must agree with you, Professor.', 'はい、教授のおっしゃるとおりです。', 'Thank you, but I asked about JUDGES! Must they always agree with old decisions?', 'ありがとう。でも、「裁判官」のことですよ！いつも昔の判断に従わなければなりませんか。', '賛成する相手がちがう。昔の判断に従うべきかをたずねられている。', 'わたしに賛成するかどうかは、聞いていませんよ。'],
+          ['Yes, I must always agree with you, Professor.', 'はい、いつも教授のおっしゃるとおりです。', 'Thank you, but I asked about JUDGES! Must they always agree with old decisions?', 'ありがとう。でも、「裁判官」のことですよ！いつも昔の判断に従わなければなりませんか。', '賛成する相手がちがう。昔の判断に従うべきかをたずねられている。', 'わたしに賛成するかどうかは、聞いていませんよ。'],
         ],
         {
           s: '友だちと、お金と幸せの話になった。',
@@ -378,7 +378,7 @@ export default scenes({
         ['I doubt it. There isn’t a cloud in the sky.', '降らないと思います。雲ひとつありませんから。', 'Great! Then stick around and see our show!', 'よかった！じゃあ、残って演奏を見ていって！', '「そうなるとは思わない」。理由を続けると説得力が出る。'],
         ['Who knows? Nobody can really see the future.', 'さあ。未来はだれにも分かりません。', 'That’s deep! But look at that sky! Come and see us if you’re free!', '深いね！でもあの空を見て！ひまだったら見に来て！', '本当だが、相手は見こみを知りたい。空の様子から推し量れる。'],
         [
-          ['No doubt. There isn’t a cloud in the sky.', 'まちがいなく降ります。雲ひとつありませんから。', 'No doubt? You mean it WILL rain? With no clouds?', 'まちがいない？「降る」ってこと？雲がないのに？', 'No doubt. は「まちがいない」という賛成。降らないと思うなら I doubt it.'],
+          ['No doubt. There isn’t a single cloud in the sky.', 'まちがいなく降ります。空に雲ひとつありませんから。', 'No doubt? You mean it WILL rain? With no clouds?', 'まちがいない？「降る」ってこと？雲がないのに？', 'No doubt. は「まちがいない」という賛成。降らないと思うなら I doubt it.'],
           ['I don’t think I can play.', 'わたしは演奏できないと思う。', 'You don’t have to PLAY! I’m worried about the RAIN. Do you think it’ll come?', '「演奏」しなくていいよ！「雨」が心配なの。降ると思う？', '自分が演奏するかの答え。it’ll rain は「雨が降る」。', '出てほしいって頼んだわけじゃないよ。'],
         ],
         {
@@ -430,7 +430,7 @@ export default scenes({
         ['Great! Then drive me home tomorrow, too.', 'やった！じゃあ明日も送ってね。', 'Haha, I’m not a taxi! But OK, if it rains.', 'あはは、タクシーじゃないよ！でも、雨ならいいよ。', 'じょうだんなら通じるが、甘えすぎに聞こえる。'],
         [
           ['I’m waiting for my friends.', '友だちを待ってるんだ。', 'In my car? Haha! I mean friends HELP each other! Don’t you think so?', 'ぼくの車で？はは！友だちは「助け合う」ってことだよ！そう思わない？', 'wait for ~ は「~を待つ」。That’s what friends are for. は「友だちなら当然だよ」。'],
-          ['How many friends do you have?', '友だちは何人いるの？', 'Me? A few! But do you get what I mean?', 'ぼく？何人かはね！でも、言いたいこと、分かる？', '人数の質問になっている。お礼に対して「気にしないで」と言われている。', '数の話じゃないんだけどな。'],
+          ['How many good friends do you have now?', '今、仲のいい友だちは何人いるの？', 'Me? A few! But do you get what I mean?', 'ぼく？何人かはね！でも、言いたいこと、分かる？', '人数の質問になっている。お礼に対して「気にしないで」と言われている。', '数の話じゃないんだけどな。'],
         ],
         {
           s: 'Emmaの引っ越しの荷物を、一日中いっしょに運んだ。',
@@ -525,7 +525,7 @@ export default scenes({
           g: 'ほめて、続けるように励ます',
           b: ['That’s great, Mr. Carter! Keep it up!', 'すごいですね、カーターさん！その調子です！', '大人への励ましにも使える。'],
           o: ['You look the same to me, to be honest.', '正直、私には同じに見えます。', 'じょうだんでも、やる気をそいでしまう。'],
-          m: ['You should keep it in the fridge.', '冷蔵庫に入れておくといいですよ。', 'keep ~ in ... は「~を…に入れておく」。Keep it up! は「その調子で続けて」。'],
+          m: ['You should always keep it in the fridge.', 'いつも冷蔵庫に入れておくといいですよ。', 'keep ~ in ... は「~を…に入れておく」。Keep it up! は「その調子で続けて」。'],
         }),
         t('s5-24', ['keep-an-eye-on', 'leave-it-to-me'], [
           ['helen', 'Sora, could you keep an eye on the stew? I have to make a call.', 'Sora、シチューを見ていてくれる？電話をしないといけないの。'],
@@ -541,7 +541,7 @@ export default scenes({
           q: ['stranger', 'Could you keep an eye on my bag for a minute?', '少しの間、かばんを見ていていただけますか。'],
           g: '引き受ける',
           b: ['Of course. Leave it to me.', 'もちろんです。任せてください。', '短い頼みごとを、気持ちよく引き受けている。'],
-          o: ['How long is a minute?', '「少し」ってどのくらいですか。', '困っている人に、いやそうに聞こえる。'],
+          o: ['How long is a minute to you?', 'あなたの「少し」って、どのくらいですか。', '困っている人に、いやそうに聞こえる。'],
           m: ['Thank you. It’s a nice bag.', 'ありがとうございます。いいかばんですね。', 'かばんの感想。頼まれたことを引き受けるかどうかを答える。'],
         }),
         t('s5-25', ['on-second-thought'], [
@@ -620,7 +620,7 @@ export default scenes({
         ['But you’ve never met them.', 'でも、会ったことがありませんよね。', 'No, but I feel like I know them! Please say hello for me.', 'ええ、でも知っている気がするのです！よろしく伝えてね。', '事実だが、「よろしく」は会ったことがなくても使う、思いやりの言葉。'],
         [
           ['I have no regrets about my family or my friends.', '家族のことも友だちのことも、後悔はありません。', 'No REGRETS? I’m glad! But I said my REGARDS!', '「後悔」はない？それはよかった！でも言ったのは「よろしく」ですよ！', 'regards（よろしくの気持ち）と regrets（後悔）は別の語。'],
-          ['Thank you. I’ll open it on the plane.', 'ありがとうございます。飛行機の中で開けます。', 'Open what? It’s not a present! Could you say hello to your family for me?', '何を開けるのですか。贈り物ではありませんよ！ご家族に、よろしく伝えていただけますか。', '物をもらったときの言葉。give my regards to ~ は「~によろしく伝える」。', '何か渡したように聞こえたでしょうか。'],
+          ['Thank you so much. I’ll open it on the plane.', '本当にありがとうございます。飛行機の中で開けます。', 'Open what? It’s not a present! Could you say hello to your family for me?', '何を開けるのですか。贈り物ではありませんよ！ご家族に、よろしく伝えていただけますか。', '物をもらったときの言葉。give my regards to ~ は「~によろしく伝える」。', '何か渡したように聞こえたでしょうか。'],
         ],
         {
           s: 'ノバクさんが、駅であなたを見送ってくれている。',
@@ -662,7 +662,7 @@ export default scenes({
           g: '招いてくれたお礼を言う',
           b: ['Thank you for having me, Mrs. Ward.', 'お招きいただきありがとうございました、ウォードさん。', '一晩の食事に招かれたときにも使う。'],
           o: ['The food was good, but I ate too much.', '料理はおいしかったけど、食べすぎました。', '正直な感想だが、まず招いてくれたお礼を言いたい。'],
-          m: ['I’m having dinner now, Mrs. Ward.', '今、夕食を食べているところです。', 'have dinner は「夕食を食べる」。食事はもう終わり、帰るところ。'],
+          m: ['I’m having my dinner now, Mrs. Ward.', '今、自分の夕食を食べているところです。', 'have dinner は「夕食を食べる」。食事はもう終わり、帰るところ。'],
         }),
       ],
       end: {
