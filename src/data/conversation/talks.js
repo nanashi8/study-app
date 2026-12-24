@@ -6,5 +6,7 @@ import talksJ4 from './talks-j4.js'
 import talksS1 from './talks-s1.js'
 import talksS2 from './talks-s2.js'
 import talksS3 from './talks-s3.js'
+import talksS4 from './talks-s4.js'
+import talksS5 from './talks-s5.js'
 
-export const CONVERSATION_PLANS = Object.freeze({ ...talksJ1, ...talksJ2, ...talksJ3, ...talksJ4, ...talksS1, ...talksS2, ...talksS3 })
+export const CONVERSATION_PLANS = Object.freeze({ ...talksJ1, ...talksJ2, ...talksJ3, ...talksJ4, ...talksS1, ...talksS2, ...talksS3, ...talksS4, ...talksS5 })

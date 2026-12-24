@@ -52,7 +52,9 @@ test('相手の返事は全部違い、最後に話した人が返す', () => {
 })
 
 test('選択肢の並びは会話ごとに混ざり、正解がいちばん長い問題は半分をこえない', () => {
-  const places = { 3: [0, 0, 0], 4: [0, 0, 0, 0] }
+  // 幹の問題は、全部4択（ぴったり1・惜しい1・ちがう2）
+  assert.deepEqual(CONVERSATION_TURNS.filter((turn) => turn.choices.length !== 4).map((turn) => turn.id), [])
+  const places = { 4: [0, 0, 0, 0] }
   for (const turn of CONVERSATION_TURNS) {
     for (let seed = 1; seed <= 12; seed += 1) {
       const session = startPractice([turn.id], { seed })
@@ -65,9 +67,7 @@ test('選択肢の並びは会話ごとに混ざり、正解がいちばん長�
   }
   for (const row of Object.values(places)) {
     const total = row.reduce((sum, count) => sum + count, 0)
-    // 問題の少ないうちは、かたよりの幅を広めに見る
-    const slack = total > 600 ? 0.04 : 0.12
-    for (const count of row) assert.ok(Math.abs(count / total - 1 / row.length) < slack, row.join(' '))
+    for (const count of row) assert.ok(Math.abs(count / total - 1 / row.length) < 0.04, row.join(' '))
   }
 
   for (const pick of [(turn) => turn.choices, (turn) => turn.again.choices]) {
