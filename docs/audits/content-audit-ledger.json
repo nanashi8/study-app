@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-24T04:17:38.261Z",
+  "auditedAt": "2026-12-24T07:41:14.726Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "a0290d8d85e3c7dea8d6b9adbd7781da71a7b125fcdac0272fa189a41091a448",
+    "sha256": "53c2953933acd6340a3b259755a67ab4db2011a868aecb7403510f2251edad53",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -263,14 +263,15 @@
       "tests/conversation-story-choices.test.mjs",
       "tests/conversation-story-exam-scenes.test.mjs",
       "tests/conversation-story-joints.test.mjs",
+      "tests/conversation-story-links.test.mjs",
       "tests/conversation-story-range.test.mjs",
       "tests/conversation-story-relations.test.mjs",
       "tests/conversation-story-review.test.mjs",
       "tests/conversation-story-revisit.test.mjs",
       "tests/conversation-story-routes.test.mjs",
       "tests/conversation-story-screen.test.mjs",
-      "tests/conversation-story-stay.test.mjs",
       "tests/conversation-story-thoughts.test.mjs",
+      "tests/conversation-story-topics.test.mjs",
       "tests/conversation-story-turns.test.mjs",
       "tests/curriculum-1900-coverage.test.mjs",
       "tests/custom-card-unset-attrs-browser.test.mjs",

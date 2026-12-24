@@ -5,16 +5,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { CONVERSATION_EPISODES, conversationEpisode, conversationFork, conversationStay, conversationTalk } from '../src/data/conversation/index.js'
-import { CONVERSATION_STAY_IDS } from '../src/data/conversation/stays.js'
+import { CONVERSATION_EPISODES, conversationEpisode, conversationFork, conversationTalk } from '../src/data/conversation/index.js'
 import { sessionQuestions, startScene } from '../src/lib/conversationStory.js'
-import { emptyConversationStay } from '../src/lib/conversationStoryState.js'
+import { emptyConversationStory } from '../src/lib/conversationStoryState.js'
 import { play } from './conversation-story-play.mjs'
 
 const TABLE = JSON.parse(readFileSync(new URL('../docs/audits/conversation-story-turns.json', import.meta.url), 'utf8'))
 const RANGE = { errand: [6, 8], chat: [10, 15] }
 const routesOf = (id) => conversationFork(id).choices.filter((choice) => choice.route)
-const scenes = CONVERSATION_STAY_IDS.flatMap((stayId) => conversationStay(stayId).scenes.map(({ id }) => ({ stayId, id })))
+const scenes = CONVERSATION_EPISODES
 
 test('表に91場面が全部あり、種類と回数が決めた範囲に入る', () => {
   assert.equal(CONVERSATION_EPISODES.length, 91)
@@ -27,10 +26,10 @@ test('表に91場面が全部あり、種類と回数が決めた範囲に入る
 
 test('全91場面の全部の道で、あなたが表の回数だけ話し、場面の問題を全部通る', () => {
   assert.equal(scenes.length, 91)
-  for (const { stayId, id } of scenes) {
+  for (const { id } of scenes) {
     const turns = conversationEpisode(id).turns.map((turn) => turn.id)
     for (let route = 0; route < routesOf(id).length; route += 1) {
-      const session = play(startScene(stayId, emptyConversationStay(), id), 'best', 0, route)
+      const session = play(startScene(emptyConversationStory(), id), 'best', 0, route)
       assert.equal(sessionQuestions(session), TABLE[id][1], `${id} 道${route}`)
       assert.deepEqual(session.items.filter((item) => item.type === 'turn').map((item) => item.id), turns, `${id} 道${route}`)
     }

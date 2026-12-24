@@ -1,37 +1,56 @@
 // 会話表現の教材の進み方の決まり（データは src/data/conversation/、記録の形は conversationStoryState.js）。
 //
-// 場面を終えるたびに日がたち、行ける場所・会える人・会話の中でできることが広がる（stays.js）。
-// 選んだ言い方の程度（ぴったり・惜しい・ちがう）で、相手の返事・場面の終わり方・次に開く場面・復習の順が変わる。
+// 筋も滞在日もなく、選んだ範囲（高校受験・大学受験・両方）のどの場面へも、最初から行ける。
+// 会話が終わると、そこにいる人が「このあと、どうするの？」とたずねる。英語のせりふ3つから選んだ答えで、次の会話へつながる
+//（場所を移る・同じ人と話題を変える・別れて別の人に会う。つなぎの言葉は links.js、話題の会話は topics-*.js）。
+// 次に出すのは、近ごろしていない、した回数の少ない会話なので、「ここで終わる」を押すまで、いくらでも続く。
+//
+// 選んだ言い方の程度（ぴったり・惜しい・ちがう）で、相手の返事・場面の終わり方・さそい・復習の順が変わる。
 // どの選び方でも、相手が正しい言い方へ話をつないでくれるので、場面の表現を全部通る。
 //
 // 場面の終わりには、気持ちを選ぶひとこと（moment）がある。3つともこの場面で正しい英語で、選んだ気持ちで仲（bonds）が深まる。
-// 仲が深まると、会話の続き（close）・日数を待たないさそい・仲で開く場面（side）が広がる。英語をまちがえても仲は変わらない。
+// 仲が深まると、会話の続き（close）とさそいが増える。仲の深さで、行ける場面を閉じることはない。
 // 仲の深さは画面に出さず、そう言われた相手がどう思ったか（thought）を見せる。
 // 場面の途中には、選んだ答えで話が分かれる問い（fork。talks.js）がある。正しい答えが2〜3つあり、どれを選ぶかで、
 // 続く会話・仲・さそわれる行き先が変わる。まちがえると相手がたずね直し、正しい答えから選び直す。
+// 同じ場面をくり返すときは、前に選んだ道を外して、別の道へ進む。
 //
-// 惜しい・ちがう・わからないだった問題は、次の場面へ行く途中や、人に会いに行ったときに、別の会話でもう一度出る。
+// 惜しい・ちがう・わからないだった問題は、別の人に会いに行く途中や、人に会いに行ったときに、別の会話でもう一度出る。
 import {
   CONVERSATION_EPISODES,
+  CONVERSATION_TOPICS,
   CONVERSATION_TURNS,
   conversationEpisode,
   conversationExpression,
   conversationFork,
   conversationStay,
   conversationTalk,
+  conversationTopic,
   conversationTurn,
 } from '../data/conversation/index.js'
 import { CONVERSATION_PEOPLE } from '../data/conversation/people.js'
 import { CONVERSATION_SIDES, conversationSide } from '../data/conversation/sides.js'
-import { CONVERSATION_NOT_VISITED, CONVERSATION_SKILLS } from '../data/conversation/stays.js'
+import { CONVERSATION_NOT_VISITED } from '../data/conversation/stays.js'
+import { inTone, speaksCasually, talkedToCasually } from '../data/conversation/build-topic.js'
+import {
+  CONVERSATION_ASKS,
+  CONVERSATION_ENTERS,
+  CONVERSATION_INVITED_ENTERS,
+  CONVERSATION_PARTINGS,
+  CONVERSATION_QUESTIONS,
+  CONVERSATION_SEND_OFFS,
+  CONVERSATION_TOPIC_ASKS,
+  CONVERSATION_TOPIC_LEADS,
+  CONVERSATION_TRIP_ASKS,
+} from '../data/conversation/links.js'
 import { conversationGreeting, conversationParting, conversationRemark, conversationUnknownThought } from '../data/conversation/greetings.js'
-import { CONVERSATION_PICKS, emptyConversationStay } from './conversationStoryState.js'
+import { CONVERSATION_LINKED, CONVERSATION_PICKS, CONVERSATION_RECENT, CONVERSATION_TRAIL, emptyConversationStay, emptyConversationStory } from './conversationStoryState.js'
 
 export const DETOUR_LIMIT = 2 // 次の場面へ行く途中にはさむ復習の数
 export const VISIT_LIMIT = 4 // 1回会いに行ったときに話す数
 export const WALK_LIMIT = 5 // 町を歩いて出会う数
 export const VISIT_BOND_LIMIT = 3 // 会いに行って深まる仲は、1人につきここまで
-export const KNOWN_TIMES = 3 // 2つ目の滞在で、1つ目の滞在からの知り合いを、もう何回会ったことにして話すか（回数を言うあいさつは出ない）
+export const KNOWN_TIMES = 3 // 大学受験の場面で、高校受験の場面からの知り合いを、もう何回会ったことにして話すか（回数を言うあいさつは出ない）
 export const INVITE_BOND = 4 // さそう人との仲がここまで深まると、ぴったりで終えていなくてもさそってくれる
 
 const GRADE_POINT = { best: 2, okay: 1, miss: 0, unknown: 0 }
@@ -42,7 +61,6 @@ export const answerGrade = (answer) => (/^[acd]$/.test(answer) ? 'best' : answer
 
 const routesOf = (fork) => fork.choices.filter((choice) => choice.route)
 
-const sceneOf = (stayId, id) => conversationStay(stayId).scenes.find((scene) => scene.id === id) ?? null
 const isStranger = (person) => CONVERSATION_PEOPLE[person]?.kind === 'stranger'
 const isPerson = (person) => person !== 'you' && person !== 'scene' && !isStranger(person)
 const speakersOf = (episode) => [...new Set([
@@ -51,21 +69,47 @@ const speakersOf = (episode) => [...new Set([
 ])].filter(isPerson)
 const againSpeaker = (turn) => turn.again.cue.at(-1).who
 
-// 1つ目の滞在で知り合う人。2つ目の滞在では、最初から知り合いとして話す。
+// 高校受験の場面で知り合う人。大学受験の場面では、最初から知り合いとして話す。
 const FIRST_STAY_PEOPLE = new Set(CONVERSATION_EPISODES.filter((episode) => episode.stage === 'junior').flatMap(speakersOf))
 
-// ── 滞在の日数と段 ──────────────────────────────
+// ── 範囲（高校受験・大学受験・両方） ─────────────────────
 
-export const stayDay = (stayId, stay) => conversationStay(stayId).scenes
-  .reduce((day, scene) => day + (stay.done[scene.id] ? scene.days : 0), 1)
+const LEVEL_STAYS = { junior: ['first'], senior: ['second'], both: ['first', 'second'] }
+export const levelOf = (story) => story.level ?? 'both'
+export const levelStays = (level) => LEVEL_STAYS[level]
+const stayOf = (id) => (id.startsWith('s') ? 'second' : 'first')
+const inLevel = (level, id) => LEVEL_STAYS[level].includes(stayOf(id))
 
-export const stayPeriod = (stayId, day) => conversationStay(stayId).periods.filter((period) => period.from <= day).at(-1)
+/** つなぐ会話の全部。場面と、気持ちだけを選ぶ場面。 */
+export const levelScenes = (level) => [
+  ...CONVERSATION_EPISODES.map((episode) => ({ kind: 'scene', id: episode.id })),
+  ...CONVERSATION_SIDES.map((side) => ({ kind: 'side', id: side.id })),
+].filter(({ id }) => inLevel(level, id))
+export const levelTopics = (level) => CONVERSATION_TOPICS.filter((topic) => inLevel(level, topic.id))
 
-export const stayFinished = (stayId, stay) => conversationStay(stayId).scenes.every((scene) => stay.done[scene.id])
+const larger = (a, b) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((key) => [key, Math.max(a[key] ?? 0, b[key] ?? 0)]))
+
+/** 選んだ範囲の記録を、1つにまとめて見る。 */
+export function levelRecord(story, level = levelOf(story)) {
+  const [one, two] = LEVEL_STAYS[level].map((id) => story.stays[id])
+  if (!two) return one
+  return {
+    done: { ...one.done, ...two.done },
+    order: [...one.order, ...two.order],
+    seen: { ...one.seen, ...two.seen },
+    queue: [...one.queue, ...two.queue],
+    met: larger(one.met, two.met),
+    last: { ...one.last, ...two.last },
+    reviewed: { ...one.reviewed, ...two.reviewed },
+    since: Math.min(one.since, two.since),
+    hearts: { ...one.hearts, ...two.hearts },
+    visits: larger(one.visits, two.visits),
+  }
+}
 
 // ── 仲と、相手の気持ち ───────────────────────────
 
-/** 気持ちの選択1つ（場面の終わりのひとことか、仲で開く場面の1段）。 */
+/** 気持ちの選択1つ（場面の終わりのひとことか、気持ちだけを選ぶ場面の1段）。 */
 function heartStep(key) {
   if (key.endsWith(':f')) {
     const fork = conversationTalk(key)
@@ -96,78 +140,35 @@ export function latestThought(stay, person) {
   return null
 }
 
-/** 滞在の全部のさそい。route があるものは、分かれ道でその答えを選ぶと、別れのときにさそわれる。 */
+/** 全部のさそい。route があるものは、分かれ道でその答えを選ぶと、別れのときにさそわれる。 */
 export const stayInvites = (stayId) => {
-  const { invites, scenes } = conversationStay(stayId)
+  const { invites, stage } = conversationStay(stayId)
   return [
-    ...invites,
-    ...scenes.flatMap(({ id }) => {
+    ...CONVERSATION_EPISODES.filter((episode) => episode.stage === stage).flatMap(({ id }) => {
       const fork = conversationFork(id)
       return fork ? routesOf(fork).flatMap(({ invite }, route) => (invite ? [{ from: id, to: invite.to, at: 'end', lead: null, line: invite.line, route }] : [])) : []
     }),
+    ...invites,
   ]
 }
 
-/** 相手がさそってくれた行き先（まだ終えていないもの）。ぴったりの言い方で終えたか、さそう人との仲が深いとさそわれる。 */
-export function openInvites(stayId, stay) {
-  const bonds = bondsOf(stay)
-  return stayInvites(stayId).filter((invite) => !stay.done[invite.to] && (invite.route === undefined
-    ? stay.done[invite.from] === 'best' || (stay.done[invite.from] && (bonds[invite.line.who] ?? 0) >= INVITE_BOND)
-    : stay.hearts[`${invite.from}:f`]?.includes(invite.route)))
+/**
+ * 場面の終わりに相手が言うさそい（1つまで）。選んだ道のさそいを先に、なければ、
+ * ぴったりの言い方で終えたか、さそう人との仲が深いときのさそい。近ごろ行った所へはさそわない。
+ */
+export function spokenInvite(current, story) {
+  if (current.kind !== 'scene' || current.answers.length < current.items.length) return null
+  const invites = stayInvites(stayOf(current.episode)).filter((invite) => invite.from === current.episode && !story.recent.includes(invite.to))
+  const routes = new Map(chosenRoutes(current))
+  const pleased = (invite, picks) => sessionGrade(current) === 'best'
+    || (bondsOf(recordScene(levelRecord(story, 'both'), { ...current, picks }))[invite.line.who] ?? 0) >= INVITE_BOND
+  return invites.find((invite) => invite.route !== undefined && routes.get(`${current.episode}:f`) === invite.route)
+    ?? invites.find((invite) => invite.route === undefined && invite.at === 'end' && pleased(invite, []))
+    ?? (current.picks.length ? invites.find((invite) => invite.route === undefined && invite.at === 'last' && pleased(invite, current.picks)) : null)
+    ?? null
 }
 
-/** 相手がさそってくれて、日数を待たずに開いた行き先。 */
-export const invitedScenes = (stayId, stay) => openInvites(stayId, stay).map((invite) => invite.to)
-
-/** 旅の途中（旅先の場面が残っている）か。 */
-const onTrip = (stayId, stay) => {
-  const trip = conversationStay(stayId).scenes.filter((scene) => scene.trip)
-  return trip.some((scene) => stay.done[scene.id]) && trip.some((scene) => !stay.done[scene.id])
-}
-
-/** いま行ける場面（終えたものを除く）。 */
-export function openScenes(stayId, stay) {
-  const { scenes } = conversationStay(stayId)
-  const day = stayDay(stayId, stay)
-  const invited = new Set(invitedScenes(stayId, stay))
-  const away = onTrip(stayId, stay)
-  return scenes.filter((scene) => {
-    if (stay.done[scene.id]) return false
-    if (scene.last) return scenes.every((other) => other.last || stay.done[other.id])
-    if (away && !scene.trip) return false
-    return scene.after.every((id) => stay.done[id]) && (day >= scene.from || invited.has(scene.id))
-  })
-}
-
-/** 会う人・出来事がそろえば、日がたつと行ける場面（近い順）。 */
-export function comingScenes(stayId, stay, limit = 3) {
-  const open = new Set(openScenes(stayId, stay).map((scene) => scene.id))
-  const day = stayDay(stayId, stay)
-  return conversationStay(stayId).scenes
-    .filter((scene) => !stay.done[scene.id] && !open.has(scene.id) && !scene.last && scene.from > day)
-    .sort((a, b) => a.from - b.from)
-    .slice(0, limit)
-}
-
-export const sideDone = (stay, id) => Boolean(stay.hearts[`${id}-${CONVERSATION_PICKS.side - 1}`])
-
-const metSides = (stayId, stay) => CONVERSATION_SIDES.filter((side) => side.stay === stayId && !sideDone(stay, side.id) && side.after.every((id) => stay.done[id]))
-const deepEnough = (bonds, needs) => Object.entries(needs).every(([bond, depth]) => (bonds[bond] ?? 0) >= depth)
-
-/** 仲が深まって開いた場面（まだ終えていないもの）。日数は進まず、滞在を終える条件にも入らない。 */
-export function openSides(stayId, stay) {
-  if (onTrip(stayId, stay)) return []
-  const bonds = bondsOf(stay)
-  return metSides(stayId, stay).filter((side) => deepEnough(bonds, side.needs))
-}
-
-/** もう少し仲が深まると、開く場面がある人。 */
-export function peopleWithMore(stayId, stay) {
-  const bonds = bondsOf(stay)
-  return [...new Set(metSides(stayId, stay).filter((side) => !deepEnough(bonds, side.needs)).map((side) => side.who))]
-}
-
-// ── 広がるもの：場所・人・会話の中でできること・表現 ─────────
+// ── 会った人・表現 ───────────────────────────
 
 export const learnedTurns = (stay) => CONVERSATION_TURNS.filter((turn) => stay.done[turn.episode])
 
@@ -180,44 +181,38 @@ export function expressionProgress(stays) {
   return { completedIds: [...learned].filter((id) => !waiting.has(id)), reviewingIds: [...learned].filter((id) => waiting.has(id)) }
 }
 
-/** 行ったことのある場所と、いま行ける場所。 */
-export const placesInReach = (stayId, stay) => [...new Set(
-  [...stay.order, ...openScenes(stayId, stay).map((scene) => scene.id)].map((id) => conversationEpisode(id)?.place).filter(Boolean),
-)]
-
 export const peopleMet = (stay) => Object.keys(stay.met).filter(isPerson)
 
-const knows = (stayId, stay, person) => Boolean(stay.met[person]) || (stayId === 'second' && FIRST_STAY_PEOPLE.has(person))
-
-/** 会話の中でできること。表現を学ぶと使える。2つ目の滞在では最初から全部使える。 */
-export function conversationSkills(stayId, stay) {
-  if (stayId === 'second') return CONVERSATION_SKILLS.map((skill) => skill.id)
-  const learned = learnedExpressionIds(stay)
-  return CONVERSATION_SKILLS.filter((skill) => skill.expressions.some((id) => learned.has(id))).map((skill) => skill.id)
-}
+const knows = (level, record, person) => Boolean(record.met[person]) || (level !== 'junior' && FIRST_STAY_PEOPLE.has(person))
 
 // ── 復習 ─────────────────────────────────
 
 /** その人・その場面で、いま復習に出せる問題（相手を知っているものだけ）。必要な順に並べる。 */
-export function reviewTurns(stayId, stay, { person = null } = {}) {
+export function reviewTurns(story, { person = null } = {}) {
+  const level = levelOf(story)
+  const stay = levelRecord(story)
   const waiting = new Map(stay.queue.map((id, index) => [id, index]))
-  const rank = (turn) => (waiting.has(turn.id) ? waiting.get(turn.id) : 1000 + (stay.reviewed[turn.id] ?? 0) * 1000 + stay.order.indexOf(turn.episode))
+  const order = new Map(stay.order.map((id, index) => [id, index]))
+  const rank = (turn) => (waiting.has(turn.id) ? waiting.get(turn.id) : 1000 + (stay.reviewed[turn.id] ?? 0) * 1000 + order.get(turn.episode))
   return learnedTurns(stay)
     .filter((turn) => {
       const speaker = againSpeaker(turn)
-      return person ? speaker === person : isStranger(speaker) || knows(stayId, stay, speaker)
+      return person ? speaker === person : isStranger(speaker) || knows(level, stay, speaker)
     })
     .sort((a, b) => rank(a) - rank(b))
 }
 
 /** 会いに行ける人。もう一度話したい問題を持つ人を先に出す。 */
-export function visitablePeople(stayId, stay) {
-  const excluded = new Set(CONVERSATION_NOT_VISITED[stayId])
+export function visitablePeople(story) {
+  const level = levelOf(story)
+  const stay = levelRecord(story)
+  const excluded = new Set(LEVEL_STAYS[level].flatMap((id) => CONVERSATION_NOT_VISITED[id]))
   const waiting = new Set(stay.queue)
+  const ready = reviewTurns(story)
   return Object.keys(CONVERSATION_PEOPLE)
-    .filter((person) => isPerson(person) && !excluded.has(person) && knows(stayId, stay, person))
+    .filter((person) => isPerson(person) && !excluded.has(person) && knows(level, stay, person))
     .map((person) => {
-      const turns = reviewTurns(stayId, stay, { person })
+      const turns = ready.filter((turn) => againSpeaker(turn) === person)
       return { person, count: turns.length, waiting: turns.filter((turn) => waiting.has(turn.id)).length }
     })
     .filter((item) => item.count > 0)
@@ -226,10 +221,11 @@ export function visitablePeople(stayId, stay) {
 
 const again = (turn) => ({ type: 'again', id: turn.id })
 
-/** 次の場面へ行く途中の復習。まちがいがあれば先に、なければ2場面ごとに1つ。 */
-export function detourFor(stayId, stay) {
+/** 別の人に会いに行く途中の復習。まちがいがあれば先に、なければ2場面ごとに1つ。 */
+export function detourFor(story) {
+  const stay = levelRecord(story)
   const waiting = new Set(stay.queue)
-  const ready = reviewTurns(stayId, stay)
+  const ready = reviewTurns(story)
   const missed = ready.filter((turn) => waiting.has(turn.id)).slice(0, DETOUR_LIMIT)
   if (missed.length) return missed.map(again)
   return stay.since >= 2 ? ready.slice(0, 1).map(again) : []
@@ -238,52 +234,114 @@ export function detourFor(stayId, stay) {
 // ── 会話を始める ─────────────────────────────
 
 const session = (kind, stayId, items, extra = {}) => ({
-  kind, stay: stayId, episode: null, side: null, person: null, times: 0, before: null, seed: 1, items, answers: [], picks: [], cursor: 0, ...extra,
+  kind, stay: stayId, episode: null, side: null, topic: null, person: null, times: 0, before: null, by: null, taken: [], seed: 1, items, answers: [], picks: [], link: null, cursor: 0, ...extra,
 })
 
-const timesMet = (stayId, stay, person) => Math.max(stay.met[person] ?? 0, stayId === 'second' && FIRST_STAY_PEOPLE.has(person) ? KNOWN_TIMES : 0)
+const timesMet = (level, record, person) => Math.max(record.met[person] ?? 0, level !== 'junior' && FIRST_STAY_PEOPLE.has(person) ? KNOWN_TIMES : 0)
 
-/** 場面を始める。前に終えた場面をもう一度開くときは、寄り道の復習をはさまない。 */
-export function startScene(stayId, stay, episodeId, { seed = 1 } = {}) {
-  const episode = conversationEpisode(episodeId)
-  const scene = sceneOf(stayId, episodeId)
-  const detour = stay.done[episodeId] ? [] : detourFor(stayId, stay)
-  return session('scene', stayId, [...detour, ...episode.items], {
-    episode: episodeId,
-    times: scene?.greet ? timesMet(stayId, stay, scene.greet) + 1 : 0,
+/**
+ * 場面を始める。by は、どのつなぎから来たか。場所を移ってすぐの場面には、途中の復習をはさまない。
+ * 前に終えた場面をもう一度するときも復習をはさまず、分かれ道は、前に選んだ道を外す。
+ */
+export function startScene(story, id, { seed = 1, by = null } = {}) {
+  const stayId = stayOf(id)
+  const stay = story.stays[stayId]
+  const greeter = conversationStay(stayId).greets[id]
+  const fork = conversationFork(id)
+  const taken = fork ? (stay.hearts[fork.id] ?? []).map((route) => routesOf(fork)[route]?.key).filter(Boolean) : []
+  return session('scene', stayId, [...(stay.done[id] || by === 'move' ? [] : detourFor(story)), ...conversationEpisode(id).items], {
+    episode: id,
+    times: greeter ? timesMet(stayId === 'second' ? 'senior' : 'junior', levelRecord(story, 'both'), greeter) + 1 : 0,
+    // 全部の道を通ったら、また全部から選ぶ。
+    taken: fork && taken.length < routesOf(fork).length ? taken : [],
+    by,
     seed,
   })
 }
 
-/** 仲が深まって開いた場面を始める。気持ちの選択だけが続く。 */
-export const startSide = (stayId, id, { seed = 1 } = {}) => session('side', stayId, [], { side: id, seed })
+/** 人と親しくなる場面を始める。気持ちの選択だけが続く。 */
+export const startSide = (id, { seed = 1, by = null } = {}) => session('side', stayOf(id), [], { side: id, by, seed })
+
+/** その話題を話せる人。名前のある人のうち、話題の中身と合わない人を除く。 */
+export const topicPeople = (topic) => TOPIC_PEOPLE.filter((person) => !topic.not.includes(person))
+const TOPIC_PEOPLE = ['leo', 'emma', 'grace', 'olsen', 'hill', 'reed']
+
+/** 同じ場所で、話題を変える。 */
+export function startTopic(id, person, { seed = 1, by = null } = {}) {
+  const topic = conversationTopic(id)
+  return session('topic', stayOf(id), topic.talks.map((talk) => ({ type: 'talk', id: talk.id })), { topic: id, person, by, seed })
+}
 
 /** 人に会いに行く。回数に合うあいさつと、前に会ったときの出来に合う一言から始まる。 */
-export function startVisit(stayId, stay, person, { seed = 1 } = {}) {
-  const items = reviewTurns(stayId, stay, { person }).slice(0, VISIT_LIMIT).map(again)
+export function startVisit(story, person, { seed = 1 } = {}) {
+  const items = reviewTurns(story, { person }).slice(0, VISIT_LIMIT).map(again)
   if (!items.length) return null
-  return session('visit', stayId, items, { person, times: timesMet(stayId, stay, person) + 1, before: stay.last[person] ?? null, seed })
+  const record = levelRecord(story)
+  return session('visit', stayOf(items[0].id), items, { person, times: timesMet(levelOf(story), record, person) + 1, before: record.last[person] ?? null, seed })
 }
 
 /** 町を歩く。だれと会うかは、復習が必要な順で決まる。 */
-export function startWalk(stayId, stay, { seed = 1 } = {}) {
-  const items = reviewTurns(stayId, stay).slice(0, WALK_LIMIT).map(again)
-  return items.length ? session('walk', stayId, items, { seed }) : null
+export function startWalk(story, { seed = 1 } = {}) {
+  const items = reviewTurns(story).slice(0, WALK_LIMIT).map(again)
+  return items.length ? session('walk', stayOf(items[0].id), items, { seed }) : null
+}
+
+/** 会話を1つ始める（場面・気持ちだけを選ぶ場面・話題）。 */
+export function startTalk(story, { kind, id, person = null }, options = {}) {
+  if (kind === 'side') return startSide(id, options)
+  if (kind === 'topic') return startTopic(id, person ?? topicPeople(conversationTopic(id))[(options.seed ?? 1) % topicPeople(conversationTopic(id)).length], options)
+  return startScene(story, id, options)
+}
+
+const seenOf = (record, id) => record.seen[id] ?? 0
+
+/** 次に出す順。近ごろしたものを除き、した回数の少ないもの、言い直しを待つ場面、の順。同じなら seed で混ぜる。 */
+function nextFirst(story, items, seed) {
+  const record = levelRecord(story, 'both')
+  const waiting = new Set(record.queue.map((id) => conversationTurn(id)?.episode))
+  const random = seeded(`next:${seed}`)
+  const fresh = items.filter(({ id }) => !story.recent.includes(id))
+  return (fresh.length ? fresh : items)
+    .map((item) => ({ item, rank: seenOf(record, item.id) * 2 - (waiting.has(item.id) ? 1 : 0) + random() * 0.9 }))
+    .sort((a, b) => a.rank - b.rank)
+    .map(({ item }) => item)
+}
+
+/** 最初の会話。まだしていない、すぐに出かけられる場面から始める。 */
+export function startAnywhere(story, { seed = 1 } = {}) {
+  const [first] = nextFirst(story, levelScenes(levelOf(story)).filter(({ id }) => CONVERSATION_ENTERS[id][0] === 'go'), seed)
+  return startTalk(story, first, { seed })
 }
 
 /** 一覧で選んだ問題だけを練習する。 */
 export function startPractice(turnIds, { seed = 1 } = {}) {
   const items = [...new Set(turnIds)].flatMap((id) => (conversationTurn(id) ? [{ type: 'turn', id }] : conversationTalk(id) ? [{ type: 'talk', id }] : []))
-  return items.length ? session('practice', items[0].id.startsWith('s') ? 'second' : 'first', items, { seed }) : null
+  return items.length ? session('practice', stayOf(items[0].id), items, { seed }) : null
 }
 
 // ── 答える ────────────────────────────────
 
+/** 話題の会話の問いを、話す相手に合わせる（だれのせりふか、和訳の口調）。 */
+function topicTurn(talk, person) {
+  const topic = conversationTopic(talk.topic)
+  const partner = person && !topic.not.includes(person) ? person : topicPeople(topic)[0]
+  const [theirs, mine] = [speaksCasually(partner), talkedToCasually(partner)]
+  return {
+    ...talk,
+    cue: talk.cue.map((line) => ({ ...line, who: line.who === 'p' ? partner : line.who, ja: inTone(line.ja, line.who === 'you' ? mine : theirs) })),
+    choices: talk.choices.map((choice) => ({ ...choice, ja: inTone(choice.ja, mine), reply: { ...choice.reply, ja: inTone(choice.reply.ja, theirs) } })),
+  }
+}
+
 /** 分かれ道でまちがえたあとの選び直しは、せりふをくり返さず、正しい答えだけを並べる。 */
-const contentOf = (item) => {
+const contentOf = (item, current) => {
   if (item.type === 'talk' || item.type === 'retry') {
-    const turn = conversationTalk(item.id)
-    return { turn, setup: null, cue: turn.cue, goal: turn.goal, choices: item.type === 'retry' ? routesOf(turn) : turn.choices }
+    const talk = conversationTalk(item.id)
+    const turn = talk.topic ? topicTurn(talk, current.person) : talk
+    // くり返すときは、前に選んだ道を外す。選択肢が3つ（選び直しは2つ）に足りなくなるなら、外さない。
+    const all = item.type === 'retry' ? routesOf(turn) : turn.choices
+    const left = turn.routes && current.kind === 'scene' ? all.filter((choice) => !current.taken.includes(choice.key)) : all
+    return { turn, setup: null, cue: turn.cue, goal: turn.goal, choices: left.length >= (item.type === 'retry' ? 2 : 3) && left.some((choice) => choice.grade === 'best') ? left : all }
   }
   const turn = conversationTurn(item.id)
   return item.type === 'again' ? { turn, ...turn.again } : { turn, setup: null, cue: turn.cue, goal: turn.goal, choices: turn.choices }
@@ -304,7 +362,7 @@ function seeded(text) {
 /** 選択肢の並び。会話ごとに混ぜ、同じ会話の中では変わらない。 */
 export function shownChoices(current, index) {
   const item = current.items[index]
-  const choices = [...contentOf(item).choices]
+  const choices = [...contentOf(item, current).choices]
   const random = seeded(`${current.seed}:${item.type}:${item.id}`)
   for (let i = choices.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1))
@@ -316,9 +374,11 @@ export function shownChoices(current, index) {
 /** 保存していた会話の問いと、選んだ答えが、今の教材に全部あるか（教材が変わって消えたものがあれば、続きからは始められない）。 */
 export const sessionPlayable = (current) => current.items.every(({ type, id }, index) => (
   (type === 'talk' || type === 'retry' ? conversationTalk(id) : conversationTurn(id))
-    && (index >= current.answers.length || current.answers[index] === 'unknown' || contentOf(current.items[index]).choices.some((choice) => choice.key === current.answers[index]))
+    && (index >= current.answers.length || current.answers[index] === 'unknown' || contentOf(current.items[index], current).choices.some((choice) => choice.key === current.answers[index]))
 ))
   && (current.kind !== 'scene' || Boolean(conversationEpisode(current.episode)))
+  && (current.kind !== 'side' || Boolean(conversationSide(current.side)))
+  && (current.kind !== 'topic' || (Boolean(conversationTopic(current.topic)) && Boolean(CONVERSATION_PEOPLE[current.person])))
 
 /** 場面で答える問いの数（どの道を選んでも同じ）。 */
 export function episodeQuestions(episode) {
@@ -333,11 +393,14 @@ export function sessionQuestions(current) {
   return current.items.length + (chosen ? 0 : Object.values(conversationTalk(current.items[last].id).routes)[0].length)
 }
 
-/** 会話の段の数：問題のあとに、気持ちの選択が続く。 */
-export const sessionLength = (current) => sessionQuestions(current) + CONVERSATION_PICKS[current.kind]
+/** 会話の段の数：問題のあとに、気持ちの選択、次の会話へのつなぎが続く。 */
+export const sessionLength = (current) => sessionQuestions(current) + CONVERSATION_PICKS[current.kind] + (CONVERSATION_LINKED.has(current.kind) ? 1 : 0)
+
+/** いま、次の会話へのつなぎを見ているか。 */
+export const sessionLinking = (current) => CONVERSATION_LINKED.has(current.kind) && current.cursor === current.items.length + CONVERSATION_PICKS[current.kind]
 
 /** いま気持ちの選択を見ているときは、その何番目か。問題を見ているときは -1。 */
-export const pickIndex = (current) => (current.cursor < current.items.length ? -1 : current.cursor - current.items.length)
+export const pickIndex = (current) => (current.cursor < current.items.length || sessionLinking(current) ? -1 : current.cursor - current.items.length)
 
 /** 会話の中の気持ちの選択（index 番目）。 */
 export const sessionStep = (current, index) => (
@@ -349,9 +412,9 @@ export const sessionStep = (current, index) => (
  * 分かれ道では、選んだ道の問いをすぐあとに入れる。まちがい・わからないなら、選び直しを入れる。
  */
 export function answerSession(current, answer) {
-  if (pickIndex(current) >= 0 || current.answers.length > current.cursor) return current
+  if (current.cursor >= current.items.length || current.answers.length > current.cursor) return current
   const item = current.items[current.cursor]
-  const { turn, choices } = contentOf(item)
+  const { turn, choices } = contentOf(item, current)
   if (answer === 'unknown' ? item.type === 'retry' : !choices.some((choice) => choice.key === answer)) return current
   const next = { ...current, answers: [...current.answers, answer] }
   if (!turn.routes || current.kind === 'practice') return next
@@ -365,7 +428,11 @@ export function pickSession(current, pick) {
   return { ...current, picks: [...current.picks, pick] }
 }
 
+/** 次の会話へのつなぎを選ぶ（0〜2）。選んだあとは変えない。 */
+export const linkSession = (current, link) => (sessionLinking(current) && current.link === null && [0, 1, 2].includes(link) ? { ...current, link } : current)
+
 export const sessionAnswered = (current) => {
+  if (sessionLinking(current)) return current.link !== null
   const index = pickIndex(current)
   return index < 0 ? current.answers.length > current.cursor : current.picks.length > index
 }
@@ -388,7 +455,7 @@ export function gradeOf(answers) {
 
 const answersOf = (current, types) => current.answers.filter((_, index) => types.includes(current.items[index].type))
 
-export const sessionGrade = (current) => gradeOf(answersOf(current, current.kind === 'scene' || current.kind === 'practice' ? ['turn', 'talk'] : ['again']))
+export const sessionGrade = (current) => gradeOf(answersOf(current, current.kind === 'visit' || current.kind === 'walk' ? ['again'] : ['turn', 'talk']))
 
 // ── 会話の並び ───────────────────────────────
 
@@ -402,9 +469,10 @@ const cueBlocks = (key, cue) => cue.map((line, index) => (
 /** 助け舟：「わからない」を選んだとき、相手が言い方を教えてくれる。 */
 const helpLine = (best, partner) => {
   const en = `Take your time. You can say, “${best.en.replaceAll('“', '‘').replaceAll('”', '’')}”`
+  const ja = best.ja.replaceAll('「', '『').replaceAll('」', '』')
   return CONVERSATION_PEOPLE[partner].plain
-    ? { en, ja: `ゆっくりでいいよ。「${best.ja}」って言えばいいよ。` }
-    : { en, ja: `ゆっくりで大丈夫ですよ。「${best.ja}」と言えば伝わります。` }
+    ? { en, ja: `ゆっくりでいいよ。「${ja}」って言えばいいよ。` }
+    : { en, ja: `ゆっくりで大丈夫ですよ。「${ja}」と言えば伝わります。` }
 }
 
 const partnerOf = (cue) => cue.findLast((line) => line.who !== 'you' && line.who !== 'scene').who
@@ -434,17 +502,10 @@ function answerBlocks(key, item, content, answer) {
   ]
 }
 
-/** 場面を終えたときに、新しくさそってくれた行き先。picks は、気持ちの選択を入れて数えるか。 */
-function freshInvites(current, stay, picks) {
-  const before = new Set(invitedScenes(current.stay, stay))
-  const after = recordScene(stay, { ...current, picks })
-  return openInvites(current.stay, after).filter((invite) => invite.from === current.episode && !before.has(invite.to))
-}
-
-const inviteBlocks = (invites, at) => invites.filter((invite) => invite.at === at).flatMap((invite) => [
+const inviteBlocks = (invite, at) => (invite?.at === at ? [
   ...(invite.lead ? [narration(`lead-${invite.to}`, invite.lead)] : []),
   speech(`invite-${invite.to}`, invite.line.who, invite.line),
-])
+] : [])
 
 const stepBlocks = (current, index) => {
   const step = sessionStep(current, index)
@@ -457,29 +518,112 @@ const stepBlocks = (current, index) => {
   ]
 }
 
+// ── 次の会話へのつなぎ ─────────────────────────
+
+const castOf = ({ kind, id }) => (kind === 'side' ? speakersOfSide(conversationSide(id)) : speakersOf(conversationEpisode(id)))
+const spoken = ([en, polite, casual], mine) => ({ en, ja: mine ? casual : polite })
+
+/**
+ * 会話の終わりに、だれが何とたずね、どの3つから答えるか。会話を始める前の記録（story）と、この会話の答えから決まるので、
+ * 読み直しても変わらない。
+ *   0 … 場所を移る（さそわれた所があれば、そこへ）、1 … 同じ人と話題を変える、2 … 別れて、別の人に会う
+ */
+export function linkOf(current, story) {
+  const level = levelOf(story)
+  const here = current.episode ?? current.side ?? current.topic
+  const seed = `${current.seed}:${here}:${current.answers.join()}:${current.picks.join()}`
+  const random = seeded(seed)
+  random()
+  const one = (rows) => rows[Math.floor(random() * rows.length)]
+  const invite = spokenInvite(current, story)
+  const trips = conversationStay(current.stay).trips
+  const onTrip = invite && trips.includes(here) && trips.includes(invite.to)
+  const [asker, question, scene] = current.kind === 'topic'
+    ? [current.person, CONVERSATION_TOPIC_ASKS[current.seed % CONVERSATION_TOPIC_ASKS.length], '話が一段落した。']
+    : (onTrip ? CONVERSATION_TRIP_ASKS[here] : null) ?? CONVERSATION_ASKS[here]
+  const [theirs, mine] = [speaksCasually(asker), talkedToCasually(asker)]
+  const replyOf = (row) => ({ en: row.en, ja: theirs ? row.casual : row.polite })
+
+  // いまの相手が出る場面へは、「行ってくる」と言って移れないので、さそわれたときだけ行く。
+  const away = levelScenes(level).filter((item) => item.id !== here && !castOf(item).includes(asker))
+  const places = nextFirst(story, away, seed)
+  const move = invite ? { kind: 'scene', id: invite.to } : places[0]
+  const [how, ...enter] = CONVERSATION_ENTERS[move.id]
+  const going = invite || how === 'go'
+  const together = invite && castOf(move).includes(asker)
+  const topics = levelTopics(level).filter((topic) => topic.id !== here && !topic.not.includes(asker)).map((topic) => ({ kind: 'topic', id: topic.id }))
+  const topic = nextFirst(story, topics, seed)[0]
+  const part = places.find((item) => item.id !== move.id && CONVERSATION_ENTERS[item.id][0] === 'go')
+  const lead = spoken(CONVERSATION_TOPIC_LEADS[question], mine)
+  const opening = conversationTopic(topic.id).open
+  const bye = one(CONVERSATION_PARTINGS[mine ? 'friend' : 'adult'])
+  return {
+    asker,
+    scene,
+    question: { en: CONVERSATION_QUESTIONS[question][0], ja: CONVERSATION_QUESTIONS[question][theirs ? 2 : 1] },
+    answers: [
+      {
+        by: 'move', next: move, how: going ? 'go' : 'tell',
+        ...spoken((invite && CONVERSATION_INVITED_ENTERS[move.id]) || enter, mine),
+        reply: replyOf(one(CONVERSATION_SEND_OFFS[together ? 'with' : going ? 'go' : 'tell'])),
+      },
+      { by: 'topic', next: { ...topic, person: asker }, how: 'topic', en: `${lead.en} ${opening.en}`, ja: `${lead.ja}${inTone(opening.ja, mine)}`, reply: null },
+      { by: 'part', next: part, how: 'part', en: bye.en, ja: bye.ja, reply: replyOf(bye.reply) },
+    ],
+  }
+}
+
+/** 選んだつなぎの先の会話を始める。story は、いまの会話を記録に入れたあとのもの。 */
+export function startNext(story, answer, { seed = 1 } = {}) {
+  return startTalk(story, answer.next, { seed, by: answer.by })
+}
+
+function linkBlocks(current, story) {
+  if (!sessionLinking(current)) return []
+  const { asker, scene, question, answers } = linkOf(current, story)
+  const said = answers[current.link]
+  return [
+    narration('l-scene', scene),
+    speech('l-ask', asker, question),
+    ...(said ? [speech('l-me', 'you', said), ...(said.reply ? [speech('l-re', asker, said.reply)] : [])] : []),
+  ]
+}
+
 /** 場面の終わり：出来ごとの別れのせりふ → 気持ちを選ぶひとこと → さそい → 仲が深いときだけの続き。 */
-function endingBlocks(current, stay) {
+function endingBlocks(current, story) {
   const { end, moment } = conversationEpisode(current.episode)
   const farewell = end[sessionGrade(current)]
   const picked = current.picks.length > 0
-  const close = picked && moment.close && (bondsOf(recordScene(stay, current))[moment.close.bond] ?? 0) >= moment.close.need ? moment.close : null
+  const invite = spokenInvite(current, story)
+  const close = picked && moment.close && (bondsOf(recordScene(levelRecord(story, 'both'), current))[moment.close.bond] ?? 0) >= moment.close.need ? moment.close : null
   return [
     ...(end.lead ? [narration('lead', end.lead)] : []),
     speech('end', farewell.who, farewell),
-    ...inviteBlocks(freshInvites(current, stay, []), 'end'),
+    ...inviteBlocks(invite, 'end'),
     narration('after', moment.after),
     ...stepBlocks(current, 0),
-    ...(picked ? inviteBlocks(freshInvites(current, stay, current.picks), 'last') : []),
+    ...(picked ? inviteBlocks(invite, 'last') : []),
     ...(close ? [narration('close', close.after), speech('close-line', close.line.who, close.line)] : []),
   ]
 }
 
+const callOf = (current, call) => (current.by === 'part' ? `別の日。${call}` : call)
+
 function sideBlocks(current) {
   const side = conversationSide(current.side)
   return [
-    narration('call', side.call),
+    narration('call', callOf(current, side.call)),
     ...side.steps.slice(0, current.cursor + 1).flatMap((_, index) => stepBlocks(current, index)),
-    ...(sessionComplete(current) ? [narration('end', side.end)] : []),
+    ...(current.picks.length === side.steps.length ? [narration('end', side.end)] : []),
+  ]
+}
+
+/** 話題の会話の始まり。入口の画面から選んだときは、だれと話しているかを先に言う。 */
+function topicOpening(current) {
+  const { open } = conversationTopic(current.topic)
+  return [
+    ...(current.by ? [] : [narration('call', `${CONVERSATION_PEOPLE[current.person].name} と、おしゃべりをしている。`)]),
+    speech('open', 'you', { en: open.en, ja: inTone(open.ja, talkedToCasually(current.person)) }),
   ]
 }
 
@@ -491,15 +635,15 @@ const REVIEW_LEAD = {
 }
 
 /**
- * これまでの会話を、画面に出す並びにする。stay は、この会話を始める前の滞在の記録（仲で変わる続きに使う）。
+ * これまでの会話を、画面に出す並びにする。story は、この会話を始める前の記録（仲で変わる続きと、次の会話へのつなぎに使う）。
  *   scene … 場面の説明、line … 相手のせりふ、mine … 自分のせりふ（fault があれば、まずい答え。押すと解説を開く）、
  *   answered … 答え終えた問題の区切り（画面には出さない）、picked … 気持ちを選び終えた所（相手の気持ちを見る所）
  */
-export function sessionBlocks(current, stay = emptyConversationStay()) {
-  if (current.kind === 'side') return sideBlocks(current)
+export function sessionBlocks(current, story = emptyConversationStory()) {
+  if (current.kind === 'side') return [...sideBlocks(current), ...linkBlocks(current, story)]
   const blocks = []
   const episode = current.kind === 'scene' ? conversationEpisode(current.episode) : null
-  const greeter = episode ? sceneOf(current.stay, episode.id)?.greet : null
+  const greeter = episode ? conversationStay(current.stay).greets[episode.id] : null
   let greeting = greeter ? conversationGreeting(CONVERSATION_PEOPLE[greeter].kind, current.times) : null
   let opened = false
   let reviews = 0
@@ -510,13 +654,14 @@ export function sessionBlocks(current, stay = emptyConversationStay()) {
     const remark = current.before ? conversationRemark(kind, current.before) : null
     if (remark) blocks.push(speech('remark', current.person, remark))
   }
+  if (current.kind === 'topic') blocks.push(...topicOpening(current))
   current.items.slice(0, current.cursor + 1).forEach((item, index) => {
-    const content = contentOf(item)
+    const content = contentOf(item, current)
     if (item.type !== 'again' && episode && !opened) {
       opened = true
-      blocks.push(narration('call', reviews ? `そして、この日のこと。${episode.call}` : episode.call))
+      blocks.push(narration('call', reviews ? `そして、この日のこと。${episode.call}` : callOf(current, episode.call)))
     }
-    if (current.kind === 'practice') blocks.push(narration(`p${index}`, conversationEpisode(content.turn.episode).title))
+    if (current.kind === 'practice') blocks.push(narration(`p${index}`, (conversationEpisode(content.turn.episode) ?? conversationTopic(content.turn.topic)).title))
     if (content.setup) {
       if (!reviews) blocks.push(narration('reviews', REVIEW_LEAD[current.kind](current.person)))
       blocks.push(narration(`s${index}`, reviews ? `別の日。${content.setup}` : content.setup))
@@ -539,7 +684,8 @@ export function sessionBlocks(current, stay = emptyConversationStay()) {
       blocks.push({ key: `a${index}`, type: 'answered', index })
     }
   })
-  if (pickIndex(current) >= 0) blocks.push(...endingBlocks(current, stay))
+  if (current.kind === 'scene' && current.cursor >= current.items.length) blocks.push(...endingBlocks(current, story))
+  blocks.push(...linkBlocks(current, story))
   if (current.kind === 'visit' && sessionComplete(current)) {
     const parting = closingLine(current)
     if (parting) blocks.push(speech('end', parting.who, parting))
@@ -550,7 +696,7 @@ export function sessionBlocks(current, stay = emptyConversationStay()) {
 /** 答え合わせの中身。画面では、まずい答えの吹き出しを押したときに、理由・相手の気持ち・ぴったりの言い方を出す（表現は、考える時間の手がかりと結果に使う）。 */
 export function reviewOf(current, index) {
   const item = current.items[index]
-  const content = contentOf(item)
+  const content = contentOf(item, current)
   const answer = current.answers[index] ?? null
   const partner = partnerOf(content.cue)
   return {
@@ -605,7 +751,7 @@ function withPicks(hearts, picks) {
   return next
 }
 
-/** 場面の出来と気持ちの選択だけを、滞在の記録に入れる。 */
+/** 場面の出来と気持ちの選択だけを、記録に入れる。 */
 function recordScene(base, current) {
   const id = current.episode
   return {
@@ -625,66 +771,94 @@ const chosenRoutes = (current) => current.items.flatMap((item, index) => {
 
 const speakersOfSide = (side) => [...new Set(side.steps.flatMap((step) => step.cue.map((line) => line.who)))].filter(isPerson)
 
-/** 終えた会話を滞在の記録に入れ、広がったものをまとめる。 */
-export function finishSession(before, current) {
-  const base = before ?? emptyConversationStay()
-  const grade = current.kind === 'side' ? null : sessionGrade(current)
-  if (current.kind === 'practice') return { stay: base, report: { grade, opened: [], calls: [], sides: [], people: [], places: [], skills: [] } }
+/** 会話1つ分の出来：答えた問題・程度ごとの数・言い直しを待つ問い・気持ちの選択。 */
+export function sessionEntry(current) {
+  const entry = {
+    kind: current.kind, id: current.episode ?? current.side ?? current.topic ?? current.person ?? '', person: current.person,
+    used: [], best: 0, okay: 0, miss: 0, again: [], picks: [],
+  }
+  current.answers.forEach((answer, index) => {
+    const item = current.items[index]
+    // 分かれ道の選び直しは数えない。分かれ道そのものは、1問だけの言い直しでは話が続かないので、言い直しに出さない。
+    if (item.type === 'retry') return
+    const grade = answer === 'unknown' ? 'miss' : answerGrade(answer)
+    entry[grade] += 1
+    if (grade !== 'best' && !item.id.endsWith(':f')) entry.again.push(item.id)
+    if (item.type !== 'talk') entry.used.push(item.id)
+  })
+  if (current.kind === 'side') entry.picks = current.picks.map((pick, index) => [`${current.side}-${index}`, pick])
+  if (current.kind === 'scene') entry.picks = [...chosenRoutes(current), ...current.picks.map((pick) => [current.episode, pick])]
+  return entry
+}
 
-  let queue = [...base.queue]
-  const reviewed = { ...base.reviewed }
-  // 会話を長くする問いは、表現を教えないので、復習の並びには入れない。
-  current.items.forEach((item, index) => {
+/**
+ * 会話を記録に入れる。stopped は、途中で「終わる」を押したとき（答えた分だけを記録し、場面は終えたことにしない）。
+ * 一覧で選んだ表現の練習と言い直しは、記録に入れない。
+ */
+export function finishSession(story, current, { stopped = false } = {}) {
+  if (current.kind === 'practice') return story
+  const stays = { ...story.stays }
+  const put = (stayId, change) => { stays[stayId] = { ...stays[stayId], ...change(stays[stayId]) } }
+  const entry = sessionEntry(current)
+  const { id } = entry
+
+  current.answers.forEach((answer, index) => {
+    const item = current.items[index]
+    // 会話を長くする問いは、表現を教えないので、復習の並びには入れない。
     if (item.type === 'talk' || item.type === 'retry') return
-    const answer = current.answers[index]
-    queue = queue.filter((id) => id !== item.id)
-    if (answer !== 'best') queue.push(item.id)
-    if (item.type === 'again') reviewed[item.id] = (reviewed[item.id] ?? 0) + 1
+    put(stayOf(item.id), ({ queue, reviewed }) => ({
+      queue: [...queue.filter((waiting) => waiting !== item.id), ...(answer === 'best' ? [] : [item.id])],
+      reviewed: item.type === 'again' ? { ...reviewed, [item.id]: (reviewed[item.id] ?? 0) + 1 } : reviewed,
+    }))
   })
 
-  const met = { ...base.met }
-  const last = { ...base.last }
-  const meet = (person) => {
-    met[person] = timesMet(current.stay, { met }, person) + 1
-    if (grade) last[person] = grade
+  if (!stopped) {
+    const grade = current.kind === 'side' ? null : sessionGrade(current)
+    if (current.kind === 'scene') put(current.stay, (stay) => ({ ...recordScene(stay, current), since: current.items.some((item) => item.type === 'again') ? 0 : stay.since + 1 }))
+    if (current.kind === 'side') put(current.stay, ({ hearts }) => ({ hearts: withPicks(hearts, entry.picks) }))
+    if (current.kind === 'visit') put(current.stay, ({ visits }) => ({ visits: { ...visits, [id]: (visits[id] ?? 0) + 1 } }))
+    if (CONVERSATION_LINKED.has(current.kind)) put(current.stay, ({ seen }) => ({ seen: { ...seen, [id]: (seen[id] ?? 0) + 1 } }))
+    // 話題の会話は、前からの相手との続きなので、会った回数には数えない。
+    const cast = current.kind === 'visit' ? [current.person] : current.kind === 'scene' || current.kind === 'side' ? castOf({ kind: current.kind, id }) : []
+    put(current.stay, (stay) => ({
+      met: { ...stay.met, ...Object.fromEntries(cast.map((person) => [person, timesMet(current.stay === 'second' ? 'senior' : 'junior', stay, person) + 1])) },
+      last: grade ? { ...stay.last, ...Object.fromEntries(cast.map((person) => [person, grade])) } : stay.last,
+    }))
   }
-  const next = { ...(current.kind === 'scene' ? recordScene(base, current) : base), queue, reviewed, met, last }
-  if (current.kind === 'scene') {
-    speakersOf(conversationEpisode(current.episode)).forEach(meet)
-    next.since = current.items.some((item) => item.type === 'again') ? 0 : base.since + 1
-  }
-  if (current.kind === 'visit') {
-    meet(current.person)
-    next.visits = { ...base.visits, [current.person]: (base.visits[current.person] ?? 0) + 1 }
-  }
-  if (current.kind === 'side') {
-    speakersOfSide(conversationSide(current.side)).forEach(meet)
-    next.hearts = withPicks(base.hearts, current.picks.map((pick, index) => [`${current.side}-${index}`, pick]))
-  }
-
-  const was = (values) => new Set(values)
-  const stayId = current.stay
-  const openBefore = was(openScenes(stayId, base).map((scene) => scene.id))
-  const invitedBefore = was(invitedScenes(stayId, base))
-  const sidesBefore = was(openSides(stayId, base).map((side) => side.id))
-  const placesBefore = was(placesInReach(stayId, base))
-  const peopleBefore = was(Object.keys(CONVERSATION_PEOPLE).filter((person) => knows(stayId, base, person)))
-  const skillsBefore = was(conversationSkills(stayId, base))
-  // 会話の中でまだ聞いていないさそい（仲が深まって、前に終えた場面のさそいが開いたもの）は、結果で伝える。
-  const heard = was(current.kind === 'scene' ? sessionBlocks(current, base).map((block) => block.key) : [])
+  const answered = current.answers.length + current.picks.length > 0
   return {
-    stay: next,
-    report: {
-      grade,
-      dayBefore: stayDay(stayId, base),
-      day: stayDay(stayId, next),
-      opened: openScenes(stayId, next).map((scene) => scene.id).filter((id) => !openBefore.has(id) && id !== current.episode),
-      calls: openInvites(stayId, next).filter((invite) => !invitedBefore.has(invite.to) && !heard.has(`invite-${invite.to}`)),
-      sides: openSides(stayId, next).map((side) => side.id).filter((id) => !sidesBefore.has(id)),
-      people: peopleMet(next).filter((person) => !peopleBefore.has(person)),
-      places: placesInReach(stayId, next).filter((place) => !placesBefore.has(place)),
-      skills: conversationSkills(stayId, next).filter((id) => !skillsBefore.has(id)),
-      finished: stayFinished(stayId, next) && !stayFinished(stayId, base),
-    },
+    ...story,
+    stays,
+    session: null,
+    recent: !stopped && CONVERSATION_LINKED.has(current.kind) ? [id, ...story.recent.filter((other) => other !== id)].slice(0, CONVERSATION_RECENT) : story.recent,
+    trail: answered ? [...story.trail, entry].slice(-CONVERSATION_TRAIL) : story.trail,
+  }
+}
+
+/** 「ここで終わる」までに続けた会話の全部を、結果にまとめる。 */
+export function trailReport(trail) {
+  const sum = (key) => trail.reduce((total, entry) => total + entry[key], 0)
+  const unique = (rows) => [...new Set(rows)]
+  const scenes = trail.filter((entry) => entry.kind === 'scene' || entry.kind === 'side')
+  const placeOf = (entry) => (entry.kind === 'side' ? conversationSide(entry.id) : conversationEpisode(entry.id))?.place
+  const steps = trail.flatMap((entry) => entry.picks).map(([key, pick]) => ({ key, step: heartStep(key), pick })).filter(({ step, pick }) => step?.says[pick])
+  const turns = trail.flatMap((entry) => entry.used).map(conversationTurn).filter(Boolean)
+  const said = steps.map(({ key, step, pick }) => ({ key, partner: step.partner, said: step.says[pick] }))
+  const last = new Map()
+  // 同じ問いは、最後に答えた結果だけを言い直しに出す。
+  trail.forEach((entry) => {
+    entry.used.forEach((id) => last.delete(id))
+    entry.again.forEach((id) => { last.delete(id); last.set(id, true) })
+  })
+  return {
+    talks: trail.length,
+    topics: trail.filter((entry) => entry.kind === 'topic').length,
+    places: unique(scenes.map(placeOf).filter(Boolean)),
+    best: sum('best'),
+    okay: sum('okay'),
+    miss: sum('miss'),
+    feelings: said,
+    expressions: unique([...turns.flatMap((turn) => turn.expressions), ...said.flatMap(({ said: { uses = [] } }) => uses)]).map(conversationExpression).filter(Boolean),
+    missed: [...last.keys()].filter((id) => conversationTurn(id) || conversationTalk(id)),
   }
 }

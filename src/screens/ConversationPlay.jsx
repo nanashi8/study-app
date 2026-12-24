@@ -1,18 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useContentSettings, useStore } from '../store/useStore.js'
-import { conversationEpisode, conversationStay } from '../data/conversation/index.js'
+import { conversationEpisode, conversationStay, conversationTopic } from '../data/conversation/index.js'
 import { CONVERSATION_PEOPLE, CONVERSATION_PLACES } from '../data/conversation/people.js'
 import { CONVERSATION_FUNCTIONS } from '../data/conversation/functions.js'
 import { conversationSide } from '../data/conversation/sides.js'
-import { CONVERSATION_SKILLS } from '../data/conversation/stays.js'
 import {
   advanceSession,
   answerGrade,
   answerSession,
-  conversationSkills,
   finishSession,
-  openScenes,
-  openSides,
+  linkOf,
+  linkSession,
   pickIndex,
   pickReviewOf,
   pickSession,
@@ -20,26 +18,31 @@ import {
   sessionAnswered,
   sessionBlocks,
   sessionComplete,
+  sessionEntry,
   sessionLength,
+  sessionLinking,
   sessionPlayable,
   sessionQuestions,
   sessionStep,
   shownChoices,
+  startNext,
   startPractice,
-  startScene,
-  startSide,
+  trailReport,
 } from '../lib/conversationStory.js'
 import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
+import { LoadMoreButton } from '../components/LoadMoreButton.jsx'
 import { CompletionSound } from '../components/CompletionSound.jsx'
 import { SpeakButton } from '../components/SpeakButton.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, ProgressBar, cx } from '../components/ui.jsx'
 import { ArrowRight, ChevronDown, Eye, EyeOff } from '../components/Icons.jsx'
-import { CONVERSATION_GRADE_LABELS, conversationPersonLabel, conversationSessionTitle } from './Conversation.jsx'
+import { conversationPersonLabel, conversationSessionTitle } from './Conversation.jsx'
 
 // 会話表現の会話の画面。せりふが上から積み上がり、下で3〜5つの言い方から選ぶ。
 // 選んだ言い方で相手の返事が変わり、惜しい・ちがう言い方でも、相手が会話を続けてくれる（lib/conversationStory.js）。
 // まずい答え（惜しい・意味がちがう）は自分の吹き出しの色を変え、押すと解説を開く。解説を常には出さない。場面の終わりには、どれも正しい3つの言い方から気持ちで選ぶ。
+// 会話が終わると、相手が「このあと、どうするの？」とたずねる。選んだ答えのとおりに次の会話が始まり、「終わる」を押すまで続く。
+// 結果は、終わったときに、それまでの会話の全部をまとめて見せる。
 
 const FAULT_LABELS = Object.freeze({
   okay: { text: '通じるけれど、この場面では惜しい', color: '#b45309' },
@@ -194,137 +197,81 @@ function SkillButton({ children, onClick, ...props }) {
   )
 }
 
-function NextRow({ place, title, badge, onClick, ...props }) {
+const RETRY_LIMIT = 20 // 一度に言い直す問いの数
+const PAGE = 20
+const OPEN_ROWS = 10 // これより長い一覧は、閉じておく
+
+/** つなぎの答えを選ぶと、どう変わるか。 */
+function linkLabel({ how, next }) {
+  if (how === 'part') return '別れて、別の人に会う'
+  if (how === 'topic') return `話題を変える（${conversationTopic(next.id).title}）`
+  const { place } = next.kind === 'side' ? conversationSide(next.id) : conversationEpisode(next.id)
+  if (how === 'tell') return `その日のことを話す（${CONVERSATION_PLACES[place]}）`
+  return place === 'phone' || place === 'message' ? `${CONVERSATION_PLACES[place]}をする` : `場所を変える（${CONVERSATION_PLACES[place]}）`
+}
+
+/** 結果の中の一覧。長いときは閉じておき、押すと開く。 */
+function ReportList({ id, title, rows, children }) {
+  const [open, setOpen] = useState(rows.length <= OPEN_ROWS)
+  const [shown, setShown] = useState(PAGE)
+  if (!rows.length) return null
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex w-full items-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-left shadow-sm active:bg-brand-50"
-      {...props}
-    >
-      <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-extrabold text-brand-600">{CONVERSATION_PLACES[place]}</span>
-        <span className="block text-sm font-extrabold text-ink">{title}</span>
-      </span>
-      {badge && <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800">{badge}</span>}
-      <ArrowRight size={16} className="shrink-0 text-ink/30" />
-    </button>
+    <section className="space-y-2" data-conversation-list={id} data-count={rows.length}>
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-11 w-full items-center gap-2 px-1 text-left">
+        <span className="min-w-0 flex-1 text-sm font-extrabold text-ink/70">{title}</span>
+        <span className="text-[11px] font-bold text-ink/50">{rows.length}</span>
+        <ChevronDown size={16} className={cx('shrink-0 text-ink/40 transition-transform', open && 'rotate-180')} />
+      </button>
+      {open && rows.slice(0, shown).map(children)}
+      {open && rows.length > shown && (
+        <LoadMoreButton count={shown} onMore={() => setShown((value) => value + PAGE)}>{`残り${rows.length - shown}件を表示`}</LoadMoreButton>
+      )}
+    </section>
   )
 }
 
-function Report({ report, session, stay, onScene, onSide, onTown, onRetry }) {
-  const grade = CONVERSATION_GRADE_LABELS[report.grade]
-  const picked = session.picks.map((_, index) => pickReviewOf(session, index))
-  const used = [...session.items.flatMap((_, index) => reviewOf(session, index).expressions), ...(session.kind === 'side' ? picked.flatMap((item) => item.expressions) : [])]
-  const expressions = [...new Map(used.map((item) => [item.id, item])).values()]
-  const counts = { best: 0, okay: 0, miss: 0, unknown: 0 }
-  // 分かれ道の選び直しは数えない。分かれ道そのものは、1問だけの言い直しでは話が続かないので出さない。
-  session.answers.forEach((answer, index) => { if (session.items[index].type !== 'retry') counts[answerGrade(answer)] += 1 })
-  const missed = session.items.filter((item, index) => answerGrade(session.answers[index]) !== 'best' && !item.id.endsWith(':f')).map((item) => item.id)
-  const sides = session.kind === 'practice' ? [] : openSides(session.stay, stay)
-  const next = session.kind === 'practice' ? [] : openScenes(session.stay, stay).slice(0, 6)
-  const fresh = new Set(report.opened)
-  const skills = CONVERSATION_SKILLS.filter((skill) => report.skills.includes(skill.id))
+/** 終わったときの結果：続けた会話の全部のまとめ。 */
+function Report({ report, practice, onLeave, onRetry }) {
+  const retry = report.missed.slice(-RETRY_LIMIT)
   return (
-    <div className="space-y-4 px-4 pb-6 pt-4" data-conversation-report={report.grade ?? session.kind}>
+    <div className="space-y-4 px-4 pb-6 pt-4" data-conversation-report={practice ? 'practice' : 'trail'}>
       <section className="rounded-3xl bg-white p-5 text-center shadow-card">
-        {grade ? (
-          <>
-            <p className="text-xs font-extrabold text-ink/55">{conversationSessionTitle(session)}</p>
-            <p className="mt-1 font-display text-2xl font-extrabold" style={{ color: grade.color }}>{`${grade.mark} ${grade.label}`}</p>
-            <p className="mt-1 text-xs font-bold text-ink/60">{`ぴったり ${counts.best}・惜しい ${counts.okay}・言い直し ${counts.miss + counts.unknown}`}</p>
-          </>
-        ) : (
-          <p className="font-display text-xl font-extrabold text-ink">{conversationSessionTitle(session)}</p>
+        <p className="font-display text-2xl font-extrabold text-ink" data-conversation-talks={report.talks}>
+          {practice ? '選んだ表現の練習' : `${report.talks}つの会話をした`}
+        </p>
+        {report.best + report.okay + report.miss > 0 && (
+          <p className="mt-1 text-xs font-bold text-ink/60" data-conversation-counts>{`ぴったり ${report.best}・惜しい ${report.okay}・言い直し ${report.miss}`}</p>
         )}
-        {report.day > report.dayBefore && (
-          <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2 text-sm font-extrabold text-brand-700" data-conversation-days>
-            {`滞在 ${report.dayBefore}日目 → ${report.day}日目`}
+        {report.places.length > 0 && (
+          <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2 text-xs font-extrabold leading-relaxed text-brand-700" data-conversation-visited>
+            {`行った場所：${report.places.map((place) => CONVERSATION_PLACES[place]).join('・')}`}
           </p>
         )}
       </section>
 
-      {picked.length > 0 && (
-        <section className="space-y-2" data-conversation-feelings>
-          <h2 className="px-1 text-sm font-extrabold text-ink/70">相手の気持ち</h2>
-          {picked.map((item) => (
-            <div key={item.said.en} className="rounded-2xl bg-white py-1.5 shadow-sm">
-              <p className="px-3 pt-1.5 text-english font-bold leading-snug text-ink" lang="en">{item.said.en}</p>
-              <Thought person={item.partner} text={item.said.thought} />
-            </div>
-          ))}
-        </section>
-      )}
+      <ReportList id="feelings" title="相手の気持ち" rows={report.feelings}>
+        {(item, index) => (
+          <div key={`${item.key}-${index}`} className="rounded-2xl bg-white py-1.5 shadow-sm">
+            <p className="px-3 pt-1.5 text-english font-bold leading-snug text-ink" lang="en">{item.said.en}</p>
+            <Thought person={item.partner} text={item.said.thought} />
+          </div>
+        )}
+      </ReportList>
 
-      {report.calls.length > 0 && (
-        <section className="space-y-2 rounded-2xl bg-white p-4 shadow-sm" data-conversation-calls>
-          <h2 className="text-sm font-extrabold text-ink/70">さそわれた</h2>
-          {report.calls.map(({ to, line }) => (
-            <div key={to} className="text-xs font-bold leading-relaxed text-ink/70">
-              <p className="font-extrabold text-brand-700">{`${conversationPersonLabel(line.who)}から「${conversationEpisode(to).title}」へ`}</p>
-              <p className="text-english text-ink" lang="en">{line.en}</p>
-              <p>{line.ja}</p>
-            </div>
-          ))}
-        </section>
-      )}
-
-      {(report.places.length > 0 || report.people.length > 0 || skills.length > 0) && (
-        <section className="rounded-2xl bg-white p-4 shadow-sm" data-conversation-wider>
-          <h2 className="text-sm font-extrabold text-ink/70">できることが広がった</h2>
-          <ul className="mt-2 space-y-1.5 text-xs font-bold leading-relaxed text-ink/70">
-            {report.places.length > 0 && <li>{`行ける場所：${report.places.map((place) => CONVERSATION_PLACES[place]).join('・')}`}</li>}
-            {report.people.length > 0 && <li>{`新しく会った人：${report.people.map((person) => CONVERSATION_PEOPLE[person].name).join('・')}`}</li>}
-            {skills.map((skill) => <li key={skill.id}>{`会話の中で：${skill.title}（${skill.text}）`}</li>)}
-          </ul>
-        </section>
-      )}
-
-      {(next.length > 0 || sides.length > 0) && (
-        <section className="space-y-2" data-conversation-next>
-          <h2 className="px-1 text-sm font-extrabold text-ink/70">次はどこへ行く？</h2>
-          {sides.map((side) => (
-            <NextRow
-              key={side.id}
-              place={side.place}
-              title={side.title}
-              badge={`${conversationPersonLabel(side.who)}が待っている`}
-              onClick={() => onSide(side.id)}
-              data-conversation-next-side={side.id}
-            />
-          ))}
-          {next.map((scene) => (
-            <NextRow
-              key={scene.id}
-              place={conversationEpisode(scene.id).place}
-              title={conversationEpisode(scene.id).title}
-              badge={fresh.has(scene.id) ? '新しい' : null}
-              onClick={() => onScene(scene.id)}
-              data-conversation-next-scene={scene.id}
-            />
-          ))}
-        </section>
-      )}
-
-      <section className="space-y-2" data-conversation-learned>
-        <h2 className="px-1 text-sm font-extrabold text-ink/70">使った表現</h2>
-        <ul className="divide-y divide-slate-100 rounded-2xl bg-white px-3.5 shadow-sm">
-          {expressions.map((item) => (
-            <li key={item.id} className="flex items-center gap-2 py-2.5">
-              <span className="min-w-0 flex-1">
-                <span className="block text-english font-extrabold text-ink" lang="en">{item.en}</span>
-                <span className="block text-xs font-bold text-ink/60">{item.ja}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ReportList id="expressions" title="使った表現" rows={report.expressions}>
+        {(item) => (
+          <div key={item.id} className="rounded-2xl bg-white px-3.5 py-2.5 shadow-sm">
+            <span className="block text-english font-extrabold text-ink" lang="en">{item.en}</span>
+            <span className="block text-xs font-bold text-ink/60">{item.ja}</span>
+          </div>
+        )}
+      </ReportList>
 
       <div className="grid grid-cols-2 gap-2.5">
-        <Button variant="secondary" disabled={!missed.length} onClick={() => onRetry(missed)}>
-          {missed.length ? `言い直す（${missed.length}問）` : '言い直しなし'}
+        <Button variant="secondary" disabled={!retry.length} onClick={() => onRetry(retry)} data-conversation-retry>
+          {retry.length ? `言い直す（${retry.length}問）` : '言い直しなし'}
         </Button>
-        <Button onClick={onTown} data-conversation-to-town>{session.kind === 'practice' ? '戻る' : '町へ戻る'}</Button>
+        <Button onClick={onLeave} data-conversation-leave>戻る</Button>
       </div>
     </div>
   )
@@ -337,38 +284,34 @@ export function ConversationPlayScreen() {
   const setStory = useStore((state) => state.setConversationStory)
   const recordAnswer = useStore((state) => state.recordConversationAnswer)
   const settings = useContentSettings()
-  // 一覧で選んだ表現の練習は、滞在の途中の会話を消さないように、この画面だけで持つ。
+  // 一覧で選んだ表現の練習は、途中の会話を消さないように、この画面だけで持つ。
   const [practice, setPractice] = useState(() => (Array.isArray(params.ids) && params.ids.length ? startPractice(params.ids, { seed: newSeed() }) : null))
-  const [finished, setFinished] = useState(null) // { report, session, stay }
+  const [finished, setFinished] = useState(null) // { report, practice }
   const [openReviews, setOpenReviews] = useState({})
   const [meaning, setMeaning] = useState(null)
   const [thinking, setThinking] = useState(null)
   const [replying, setReplying] = useState(null) // 相手のせりふを読み終えて、気持ちの選択を出した所
   const focus = useRef(null)
+  const asked = useRef(null)
   const saved = story.session && sessionPlayable(story.session) ? story.session : null
   const session = practice ?? saved
   const showJa = story.showJa
-  const stay = session ? story.stays[session.stay] : null
-  const position = session ? `${session.cursor}:${session.answers.length}:${session.picks.length}` : ''
+  const position = session ? `${session.cursor}:${session.answers.length}:${session.picks.length}:${session.link}` : ''
 
   const update = (next) => (practice ? setPractice(next) : setStory(() => ({ session: next })))
   const leave = () => returnTo(params.returnTo?.screen ?? 'conversation', params.returnTo?.params ?? {})
 
   // 答えたら自分のせりふから、次へ進んだら新しい問題の始まりから、気持ちの選択を出したら返事をするせりふが見えるように送る。
   useEffect(() => {
-    if (!finished) focus.current?.scrollIntoView({ block: 'start' })
+    if (finished) return
+    focus.current?.scrollIntoView({ block: 'start' })
+    // 返事の欄が高くて説明と質問の両方は入らないとき、相手の質問のほうを見せる。
+    asked.current?.scrollIntoView({ block: 'nearest' })
   }, [position, finished, replying])
 
-  const blocks = useMemo(() => (session ? sessionBlocks(session, stay) : []), [session, stay])
-
-  // 結果の画面から、次の会話を続けて始める。
-  const begin = (start) => {
-    setStory((state) => ({ session: start(finished.session.stay, state.stays[finished.session.stay]) }))
-    setPractice(null)
-    setOpenReviews({})
-    setReplying(null)
-    setFinished(null)
-  }
+  const blocks = useMemo(() => (session ? sessionBlocks(session, story) : []), [session, story])
+  const linking = Boolean(session) && sessionLinking(session)
+  const link = useMemo(() => (linking ? linkOf(session, story) : null), [linking, session, story])
 
   if (finished) {
     return (
@@ -376,9 +319,7 @@ export function ConversationPlayScreen() {
         <CompletionSound />
         <Report
           {...finished}
-          onTown={leave}
-          onScene={(id) => begin((stayId, record) => startScene(stayId, record, id, { seed: newSeed() }))}
-          onSide={(id) => begin((stayId) => startSide(stayId, id, { seed: newSeed() }))}
+          onLeave={leave}
           onRetry={(ids) => {
             setPractice(startPractice(ids, { seed: newSeed() }))
             setOpenReviews({})
@@ -392,7 +333,7 @@ export function ConversationPlayScreen() {
   if (!session) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-        <p className="font-display text-lg font-extrabold text-ink">行き先を選んでから始めよう</p>
+        <p className="font-display text-lg font-extrabold text-ink">会話を選んでから始めよう</p>
         <Button onClick={leave}>戻る</Button>
       </div>
     )
@@ -402,11 +343,10 @@ export function ConversationPlayScreen() {
   const complete = sessionComplete(session)
   const picking = pickIndex(session) // 気持ちの選択の番号。問題のときは -1
   const item = session.items[session.cursor]
-  const skills = new Set(conversationSkills(session.stay, stay))
   const place = session.kind === 'scene' ? sceneTitle(conversationEpisode(session.episode))
     : session.kind === 'side' ? sceneTitle(conversationSide(session.side))
       : conversationSessionTitle(session)
-  const counter = picking < 0 ? `${session.cursor + 1}/${sessionQuestions(session)}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session)}` : '最後のひとこと'
+  const counter = linking ? 'このあとのこと' : picking < 0 ? `${session.cursor + 1}/${sessionQuestions(session)}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session) - 1}` : '最後のひとこと'
 
   const answer = (value) => {
     if (answered) return
@@ -423,29 +363,41 @@ export function ConversationPlayScreen() {
     update(pickSession(session, value))
   }
 
-  const proceed = () => {
-    if (!complete) {
-      setOpenReviews({})
-      update(advanceSession(session))
+  // 「終わる」：いまの会話までを記録に入れ、それまでに続けた会話の全部をまとめて見せる。
+  const stop = () => {
+    if (practice) {
+      setFinished({ report: trailReport([sessionEntry(session)]), practice: true })
       return
     }
-    const result = finishSession(stay, session)
-    if (practice) setFinished({ report: { ...result.report, day: 0, dayBefore: 0 }, session, stay })
+    const after = finishSession(story, session, { stopped: !complete && !linking })
+    setStory(() => ({ ...after, trail: [] }))
+    if (after.trail.length) setFinished({ report: trailReport(after.trail), practice: false })
+    else leave()
+  }
+
+  const proceed = () => {
+    setOpenReviews({})
+    if (!complete) update(advanceSession(session))
+    else if (!linking) stop()
     else {
-      setStory((state) => ({ stays: { ...state.stays, [session.stay]: result.stay }, session: null }))
-      setFinished({ report: result.report, session, stay: result.stay })
+      setReplying(null)
+      setStory((state) => {
+        const after = finishSession(state, session)
+        return { ...after, session: startNext(after, link.answers[session.link], { seed: newSeed() }) }
+      })
     }
   }
 
   // いま見ている所の始まり。答えたあとは、自分のせりふから見せる。初めは、場面の説明とあいさつから見せる。
-  const now = picking < 0 ? `q${session.cursor}` : `m${picking}`
+  const now = linking ? 'l' : picking < 0 ? `q${session.cursor}` : `m${picking}`
   const from = (match) => blocks.findIndex((block) => match(block.key))
   const questionStart = from((key) => key.startsWith(`${now}-`) || key === `s${session.cursor}`)
-  const previousEnd = from((key) => key === (picking > 0 ? `p${picking - 1}` : `a${session.cursor - 1}`))
+  const previousEnd = linking ? from((key) => key === 'l-scene') - 1 : from((key) => key === (picking > 0 ? `p${picking - 1}` : `a${session.cursor - 1}`))
   const choosing = picking >= 0 && replying === position
   const focusIndex = answered ? from((key) => key === `${now}-me` || key === `${now}-help`)
     : choosing ? blocks.length - 1
-      : session.cursor === 0 ? 0 : previousEnd + 1
+      // 話題の会話は、自分のせりふから始まる。相手の質問が隠れないように、質問から見せる。
+      : session.cursor === 0 ? (session.kind === 'topic' && !linking ? questionStart : 0) : previousEnd + 1
 
   return (
     <div className="flex h-full flex-col bg-slate-50" data-conversation-play={session.kind}>
@@ -454,7 +406,7 @@ export function ConversationPlayScreen() {
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-sm font-extrabold text-ink">{place}</h1>
             <p className="text-[11px] font-bold text-ink/50">
-              {session.kind === 'practice' ? conversationStay(session.stay).range : `${conversationStay(session.stay).title}・${counter}`}
+              {session.kind === 'practice' ? conversationStay(session.stay).range : `${session.person ? `${conversationPersonLabel(session.person)}と・` : ''}${counter}`}
             </p>
           </div>
           <button
@@ -466,8 +418,16 @@ export function ConversationPlayScreen() {
           >
             {showJa ? <Eye size={15} /> : <EyeOff size={15} />} 和訳
           </button>
+          <button
+            type="button"
+            onClick={stop}
+            className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-slate-100 px-3 text-xs font-extrabold text-ink/70 active:bg-slate-200"
+            data-conversation-stop
+          >
+            終わる
+          </button>
         </div>
-        <ProgressBar value={(session.answers.length + session.picks.length) / sessionLength(session)} className="mt-1.5" />
+        <ProgressBar value={(session.answers.length + session.picks.length + (session.link === null ? 0 : 1)) / sessionLength(session)} className="mt-1.5" />
       </header>
 
       <div className="flex-1 space-y-3 overflow-y-auto px-3 py-3" data-return-scroll="conversation-play" data-conversation-chat>
@@ -487,7 +447,7 @@ export function ConversationPlayScreen() {
           const previous = blocks[index - 1]?.type === 'answered' ? blocks[index - 2] : blocks[index - 1]
           const current = !answered && index >= questionStart
           return (
-            <div key={block.key} ref={index === focusIndex ? focus : null} className="scroll-mt-2">
+            <div key={block.key} ref={index === focusIndex ? focus : linking && !answered && block.key === 'l-ask' ? asked : null} className="scroll-mt-2">
               <Bubble
                 block={block}
                 showName={previous?.who !== block.who || previous?.type !== block.type}
@@ -495,18 +455,37 @@ export function ConversationPlayScreen() {
                 fault={block.fault === undefined ? null : reviewOf(session, block.fault)}
                 open={openReviews[block.key] === true}
                 onToggle={() => setOpenReviews((state) => ({ ...state, [block.key]: state[block.key] !== true }))}
-                slow={current && skills.has('slow') && settings.ttsRate > SLOW_RATE}
+                slow={current && settings.ttsRate > SLOW_RATE}
               />
             </div>
           )
         })}
       </div>
 
-      <div className={cx('shrink-0 space-y-2 overflow-y-auto border-t border-slate-200 bg-white px-3 py-2.5', choosing ? 'max-h-[72%]' : 'max-h-[62%]')} data-conversation-panel>
+      <div className={cx('shrink-0 space-y-2 overflow-y-auto border-t border-slate-200 bg-white px-3 py-2.5', choosing || linking ? 'max-h-[72%]' : 'max-h-[62%]')} data-conversation-panel>
         {answered ? (
           <Button full size="lg" onClick={proceed} data-conversation-next>
-            {complete ? (session.kind === 'practice' ? '結果を見る' : 'この場をはなれる') : '会話を続ける'} <ArrowRight size={18} />
+            {complete && !linking ? '結果を見る' : '会話を続ける'} <ArrowRight size={18} />
           </Button>
+        ) : linking ? (
+          <>
+            <p className="text-sm font-extrabold leading-snug text-ink" data-conversation-link>{'どう答える？ 答えたとおりに、次の会話へ進む。'}</p>
+            <div className="grid gap-1.5">
+              {link.answers.map((row, index) => (
+                <button
+                  key={row.by}
+                  type="button"
+                  onClick={() => update(linkSession(session, index))}
+                  className="min-h-11 w-full rounded-2xl border-2 border-slate-200 bg-white px-3 py-1 text-left active:border-brand-400 active:bg-brand-50"
+                  data-conversation-link-answer={row.by}
+                >
+                  <span className="block text-english font-bold leading-snug text-ink" lang="en">{row.en}</span>
+                  {showJa && <span className="mt-0.5 block text-xs font-bold leading-snug text-ink/60">{row.ja}</span>}
+                  <span className="mt-0.5 block text-xs font-extrabold leading-snug text-brand-700">{`→ ${linkLabel(row)}`}</span>
+                </button>
+              ))}
+            </div>
+          </>
         ) : picking >= 0 && !choosing ? (
           <Button full size="lg" onClick={() => setReplying(position)} data-conversation-reply>
             {'ひとこと返す'} <ArrowRight size={18} />
@@ -528,7 +507,7 @@ export function ConversationPlayScreen() {
                 </button>
               ))}
             </div>
-            {skills.has('meaning') && !showJa && meaning !== session.cursor && (
+            {!showJa && meaning !== session.cursor && (
               <SkillButton onClick={() => setMeaning(session.cursor)} data-conversation-meaning>意味を聞く</SkillButton>
             )}
           </>
@@ -554,10 +533,10 @@ export function ConversationPlayScreen() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {item.type !== 'retry' && <UnknownChoiceButton onClick={() => answer('unknown')} className="!w-auto !py-2" />}
-              {skills.has('think') && thinking !== session.cursor && (
+              {thinking !== session.cursor && (
                 <SkillButton onClick={() => setThinking(session.cursor)} data-conversation-think>考える時間をもらう</SkillButton>
               )}
-              {skills.has('meaning') && !showJa && meaning !== session.cursor && (
+              {!showJa && meaning !== session.cursor && (
                 <SkillButton onClick={() => setMeaning(session.cursor)} data-conversation-meaning>意味を聞く</SkillButton>
               )}
             </div>

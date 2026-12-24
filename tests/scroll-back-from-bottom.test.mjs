@@ -366,6 +366,8 @@ class Phone {
   seedFor(screen) {
     return this.evaluate(async (name) => {
       const state = window.__scrollTest.store.getState()
+      // 会話表現は、範囲を選ぶと会話の一覧が出る（2026-12-24、requests/2026-12-24-conversation-endless-routes.json）。
+      state.setConversationStory(() => ({ level: 'both' }))
       if (name === 'customWords' && state.customWords.length < 20) {
         for (let index = 0; index < 20; index += 1) state.saveCustomWord({ word: `sample${index}`, meaning: `見本の語${index}` })
         // 自作カードの画面は分類（教科・カテゴリー）ごとに並ぶので、カテゴリーも作って一覧を縦に送れる長さにする。

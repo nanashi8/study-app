@@ -132,7 +132,7 @@ export default scenes({
       who: 'moore',
       title: '大学の面接',
       tags: ['teacher', 'manners', 'school'],
-      call: '面接の日。ドアの向こうには、ムーア教授と二人の先生がすわっていた。いつもの笑顔だが、今日は少し真剣だ。',
+      call: '面接の日。ドアの向こうには、ムーア教授と二人の先生がすわっていた。三人とも、少し真剣な顔だ。',
       turns: [
         t('s5-05', ['not-in-the-least'], [
           ['moore', 'Welcome, Sora. Did you have any trouble finding this room?', 'ようこそ、Sora。この部屋を見つけるのに困りませんでしたか。'],
@@ -403,7 +403,7 @@ export default scenes({
       who: 'leo',
       title: '雨の帰り道',
       tags: ['casual', 'daily'],
-      call: '急などしゃぶり。傘もなく走っていると、免許を取ったばかりのLeoの車が、となりに止まった。',
+      call: '急などしゃぶり。傘もなく走っていると、免許を取ったばかりのLeoの車が、となりに止まった。大学の面接から帰る途中のことだ。',
       turns: [
         t('s5-18', ['need-a-ride', 'i-owe-you-one'], [
           ['leo', 'Sora, you’re soaked! Do you need a ride?', 'Sora、ずぶぬれじゃないか！送ろうか。'],

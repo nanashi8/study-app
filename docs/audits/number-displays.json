@@ -46,14 +46,14 @@
   }
  ],
  "counts": {
-  "record": 136,
+  "record": 135,
   "data-count": 388,
   "session-position": 208,
-  "result": 155,
+  "result": 154,
   "selection": 44,
-  "list-count": 52,
+  "list-count": 57,
   "figure": 167,
-  "not-shown": 60
+  "not-shown": 59
  },
  "sites": [
   {
@@ -4087,59 +4087,69 @@
    "text": "{dailyVisuals.findIndex((visual) => visual.id === activeDailyVisual.id) + 1}/{dailyVisuals.length}"
   },
   {
-   "id": "d333fd75d9aa",
+   "id": "58d57d099ed8",
    "file": "src/screens/Conversation.jsx",
-   "line": 320,
+   "line": 127,
+   "kind": "list-count",
+   "kindOverride": "list-count",
+   "verdict": "ok",
+   "note": "見出しの右の件数。中身は下の2行（話題・場所ごと）が渡す文字で、開いた一覧の行の数と同じ",
+   "text": "<span className=\"shrink-0 text-[11px] font-bold text-ink/50\">{count}</span>"
+  },
+  {
+   "id": "d5ae9849704d",
+   "file": "src/screens/Conversation.jsx",
+   "line": 148,
+   "kind": "not-shown",
+   "kindOverride": "not-shown",
+   "verdict": "ok",
+   "note": "会話の行に付ける出来の印を選ぶだけで、数は画面に出ない",
+   "text": "return { kind, id, title: data.title, place: data.place, who: data.who, grade: CONVERSATION_GRADE_LABELS[record.done[id]], seen: Boolean(record.seen[id]) }"
+  },
+  {
+   "id": "e6e5feadb1ae",
+   "file": "src/screens/Conversation.jsx",
+   "line": 240,
    "kind": "record",
    "kindOverride": "record",
    "verdict": "ok",
-   "note": "その人と話せる復習のうち、言い直しを待つ問題の数",
-   "text": "{count > 0 && <span className=\"block text-[11px] font-extrabold text-amber-700\">{`言い直したい表現 ${count}`}</span>}"
-  },
-  {
-   "id": "3b7e48db98c1",
-   "file": "src/screens/Conversation.jsx",
-   "line": 339,
-   "kind": "not-shown",
-   "kindOverride": "not-shown",
-   "verdict": "ok",
-   "note": "アイコンの大きさ",
-   "text": "{ready ? <Check size={16} className=\"mt-0.5 shrink-0 text-emerald-600\" /> : <Lock size={15} className=\"mt-0.5 shrink-0 text-ink/30\" />}"
-  },
-  {
-   "id": "bab20359dc1d",
-   "file": "src/screens/Conversation.jsx",
-   "line": 342,
-   "kind": "not-shown",
-   "kindOverride": "not-shown",
-   "verdict": "ok",
-   "note": "文だけで、数は出ない",
-   "text": "{ready && <span className=\"block text-[11px] font-bold leading-relaxed text-ink/55\">{skill.text}</span>}"
+   "note": "選んだ範囲の会話（場面・気持ちだけの場面・話題）のうち、最後まで話したものの数と全部の数。下の一覧の行と同じ並びから数える（tests/conversation-story-screen.test.mjs が 143・69・74 と、終えた数を確かめる）",
+   "text": "['した会話', `${view.seen}/${view.total}`],"
   },
   {
    "id": "78bbecf9fa2e",
    "file": "src/screens/Conversation.jsx",
-   "line": 358,
+   "line": 283,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
-   "note": "その学年の表現の数。一覧の画面が並べる数と同じ",
+   "note": "選んだ範囲の表現の数。一覧の画面が並べる数と同じ",
    "text": "{`${expressions.length}表現`}"
   },
   {
-   "id": "142ba5bc91c4",
+   "id": "ab221a910d06",
    "file": "src/screens/Conversation.jsx",
-   "line": 368,
-   "kind": "record",
-   "kindOverride": "record",
+   "line": 289,
+   "kind": "list-count",
+   "kindOverride": "list-count",
    "verdict": "ok",
-   "note": "その滞在で終えた場面と、仲が深まって開いた場面のうち終えたものの数。開いた記録の行の数と同じ（tests/conversation-story-screen.test.mjs）",
-   "text": "{`${stay.order.length + view.sidesDone.length}場面`}"
+   "note": "選んだ範囲の話題の数。開いた一覧の行と同じ配列から数える",
+   "text": "<Group id=\"topics\" title=\"いろいろな話題\" count={`${view.topics.length}話題`} open={openGroup === 'topics'} onToggle={() => toggle('topics')}>"
+  },
+  {
+   "id": "64274153319d",
+   "file": "src/screens/Conversation.jsx",
+   "line": 293,
+   "kind": "list-count",
+   "kindOverride": "list-count",
+   "verdict": "ok",
+   "note": "その場所の場面の数。開いた一覧の行と同じ配列から数える",
+   "text": "<Group key={group.id} id={group.id} title={group.title} count={`${group.rows.length}場面`} open={openGroup === group.id} onToggle={() => toggle(group.id)}>"
   },
   {
    "id": "4b7ee264971c",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 158,
+   "line": 161,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4149,7 +4159,7 @@
   {
    "id": "11f98689b79d",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 176,
+   "line": 179,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4159,7 +4169,7 @@
   {
    "id": "049a880796e1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 180,
+   "line": 183,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4167,54 +4177,64 @@
    "text": "return `${CONVERSATION_FUNCTIONS[item.fn].label}言い方・${words[0]?.[0].toUpperCase() ?? ''} で始まる${words.length}語`"
   },
   {
-   "id": "8e9b5baae400",
+   "id": "c2daf60b806e",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 235,
+   "line": 222,
+   "kind": "list-count",
+   "kindOverride": "list-count",
+   "verdict": "ok",
+   "note": "結果の一覧（相手の気持ち・使った表現）の件数。並べている配列から数える",
+   "text": "<span className=\"text-[11px] font-bold text-ink/50\">{rows.length}</span>"
+  },
+  {
+   "id": "63d1375255b1",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 227,
+   "kind": "list-count",
+   "kindOverride": "list-count",
+   "verdict": "ok",
+   "note": "結果の一覧で、まだ出していない残りの件数。並べている配列から数える",
+   "text": "<LoadMoreButton count={shown} onMore={() => setShown((value) => value + PAGE)}>{`残り${rows.length - shown}件を表示`}</LoadMoreButton>"
+  },
+  {
+   "id": "5d338d1a4852",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 272,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
-   "note": "その会話で選んだ答えの内訳。合計は会話の問題の数",
-   "text": "<p className=\"mt-1 text-xs font-bold text-ink/60\">{`ぴったり ${counts.best}・惜しい ${counts.okay}・言い直し ${counts.miss + counts.unknown}`}</p>"
+   "note": "言い直す問いの数。同じ問いは最後の答えだけを数え、一度に20問まで。押すとこの数だけ出る",
+   "text": "{retry.length ? `言い直す（${retry.length}問）` : '言い直しなし'}"
   },
   {
-   "id": "1b010d113a63",
+   "id": "26b4b4b3af0c",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 325,
-   "kind": "result",
-   "kindOverride": "result",
-   "verdict": "ok",
-   "note": "ぴったり以外を選んだ問題の数。惜しい・言い直しの合計と同じ",
-   "text": "{missed.length ? `言い直す（${missed.length}問）` : '言い直しなし'}"
-  },
-  {
-   "id": "88c63b92c9a5",
-   "file": "src/screens/ConversationPlay.jsx",
-   "line": 352,
+   "line": 299,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
-   "note": "送る位置と、気持ちの選択を出した所を決める鍵",
-   "text": "const position = session ? `${session.cursor}:${session.answers.length}:${session.picks.length}` : ''"
+   "note": "会話が進んだかを見分ける鍵で、画面に出ない",
+   "text": "const position = session ? `${session.cursor}:${session.answers.length}:${session.picks.length}:${session.link}` : ''"
   },
   {
-   "id": "69fb25b8a376",
+   "id": "b146eb6f7e46",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 409,
+   "line": 349,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
-   "note": "会話の何問めか。分母は sessionQuestions（分かれ道を選ぶ前は、これから続く問いも入れる）で、どの道でも、町の画面に出す場面の問いの数 episodeQuestions と同じになる",
-   "text": "const counter = picking < 0 ? `${session.cursor + 1}/${sessionQuestions(session)}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session)}` : '最後のひとこと'"
+   "note": "いまの問いの番号と、この会話の問いの数。気持ちだけを選ぶ場面は、つなぎを除いた選択の数",
+   "text": "const counter = linking ? 'このあとのこと' : picking < 0 ? `${session.cursor + 1}/${sessionQuestions(session)}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session) - 1}` : '最後のひとこと'"
   },
   {
-   "id": "2e968749e269",
+   "id": "cd2de559cac7",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 470,
+   "line": 430,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
-   "note": "答えた問題と選んだ気持ちの割合",
-   "text": "<ProgressBar value={(session.answers.length + session.picks.length) / sessionLength(session)} className=\"mt-1.5\" />"
+   "note": "会話の進みの棒。答えた問い・気持ちの選択・つなぎの数を、会話の長さで割る",
+   "text": "<ProgressBar value={(session.answers.length + session.picks.length + (session.link === null ? 0 : 1)) / sessionLength(session)} className=\"mt-1.5\" />"
   },
   {
    "id": "dee177717559",

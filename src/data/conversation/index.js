@@ -27,6 +27,9 @@ import heartsS6 from './hearts-s6.js'
 import heartsS7 from './hearts-s7.js'
 import { CONVERSATION_STAYS } from './stays.js'
 import { CONVERSATION_PLANS } from './talks.js'
+import { conversationTopicTalk } from './topics.js'
+
+export { CONVERSATION_TOPICS, CONVERSATION_TOPIC_TALKS, conversationTopic } from './topics.js'
 
 const FILES = [junior1, junior2, junior3, junior4, junior5, junior6, senior1, senior2, senior3, senior4, senior5, senior6, senior7]
 const HEARTS = [heartsJ1, heartsJ2, heartsJ3, heartsJ4, heartsJ5, heartsJ6, heartsS1, heartsS2, heartsS3, heartsS4, heartsS5, heartsS6, heartsS7]
@@ -63,7 +66,8 @@ const talks = byId(CONVERSATION_TALKS)
 export const conversationExpression = (id) => expressions.get(id) ?? null
 export const conversationEpisode = (id) => episodes.get(id) ?? null
 export const conversationTurn = (id) => turns.get(id) ?? null
-export const conversationTalk = (id) => talks.get(id) ?? null
+/** 会話を長くする問い・分かれ道・話題の会話の問い。 */
+export const conversationTalk = (id) => talks.get(id) ?? conversationTopicTalk(id)
 /** その場面の、話が分かれる問い。 */
 export const conversationFork = (episode) => conversationTalk(`${episode}:f`)
 export const conversationTurnsForStage = (stage) => CONVERSATION_TURNS.filter((turn) => turn.stage === stage)

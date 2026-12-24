@@ -9,9 +9,9 @@ import { LEARNING_CONTENTS } from '../src/lib/learningContentProgress.js'
 import { selectProgressState } from '../src/lib/progressCode.js'
 import { SUBJECTS } from '../src/data/subjects/meta.js'
 import { useStore } from '../src/store/useStore.js'
-import { CONVERSATION_SIDES } from '../src/data/conversation/sides.js'
-import { finishSession, openScenes, startScene, startSide, startVisit, visitablePeople } from '../src/lib/conversationStory.js'
-import { emptyConversationStay } from '../src/lib/conversationStoryState.js'
+import { CONVERSATION_TOPICS } from '../src/data/conversation/index.js'
+import { finishSession, levelScenes, startTalk, startVisit, topicPeople, visitablePeople } from '../src/lib/conversationStory.js'
+import { emptyConversationStory } from '../src/lib/conversationStoryState.js'
 import { play } from './conversation-story-play.mjs'
 
 const MEMORY_RESULTS = ['remembered', 'forgot', 'remembered', 'remembered', 'forgot']
@@ -30,20 +30,17 @@ function fullSrsEntry(store) {
 }
 
 /**
- * 会話表現の滞在を最後まで終えた、いちばん大きい記録。全部の問題をまちがえて言い直しを待つ問題をいちばん多くし、
- * 気持ちの選択は3つの言い方を全部選び、仲が深まると開く場面も全部終え、会える人の全員に会いに行く。
+ * 会話表現の全部の会話（場面・気持ちだけを選ぶ場面・話題）を終えた、いちばん大きい記録。全部の問題をまちがえて言い直しを待つ問題を
+ * いちばん多くし、気持ちの選択は3つの言い方を全部選び、会える人の全員に会いに行く。結果に使う続けた会話も、上限までたまる。
  */
-function finishedConversationStay(stayId) {
-  let stay = emptyConversationStay()
-  const finish = (session, pick) => { stay = finishSession(stay, play(session, 'miss', pick)).stay }
-  for (let [next] = openScenes(stayId, stay); next; [next] = openScenes(stayId, stay)) {
-    for (const pick of [0, 1, 2]) finish(startScene(stayId, stay, next.id), pick)
+function finishedConversationStory() {
+  let story = { ...emptyConversationStory(), level: 'both' }
+  const topics = CONVERSATION_TOPICS.map((topic) => ({ kind: 'topic', id: topic.id, person: topicPeople(topic)[0] }))
+  for (const talk of [...levelScenes('both'), ...topics]) {
+    for (const pick of [0, 1, 2]) story = finishSession(story, play(startTalk(story, talk), 'miss', pick))
   }
-  for (const side of CONVERSATION_SIDES.filter((row) => row.stay === stayId)) {
-    for (const pick of [0, 1, 2]) finish(startSide(stayId, side.id), pick)
-  }
-  for (const { person } of visitablePeople(stayId, stay)) finish(startVisit(stayId, stay, person))
-  return stay
+  for (const { person } of visitablePeople(story)) story = finishSession(story, play(startVisit(story, person), 'miss'))
+  return story
 }
 
 /**
@@ -101,6 +98,6 @@ export function buildFullLearningState() {
       for (const question of content.quizItems) state().recordContentQuizResult(content.quizDomain, question.id, 1, 1)
     }
   }
-  state().setConversationStory(() => ({ stays: { first: finishedConversationStay('first'), second: finishedConversationStay('second') } }))
+  state().setConversationStory(() => finishedConversationStory())
   return { state: selectProgressState(state()), itemCount, counts }
 }

@@ -32,14 +32,14 @@ test('学習指導要領の使用場面と働きの全項目に、中学・高�
   assert.deepEqual(Object.keys(CONVERSATION_FUNCTIONS).filter((fn) => !used.has(fn)), [], '一覧に中身のない働きがある')
 })
 
-test('依頼の8つの場面が、2つの滞在のどちらにもある', () => {
+test('依頼の8つの場面が、高校受験・大学受験のどちらにもある', () => {
   assert.equal(range.request.length, 8)
   for (const [name, tag] of range.request) {
     assert.ok(CONVERSATION_SCENES[tag], name)
     const all = CONVERSATION_EPISODES.filter((episode) => episode.tags.includes(tag)).length
     assert.ok(all >= 4, `${name}: ${all}場面`)
     for (const stage of Object.keys(STAGES)) {
-      if (tag === 'business' && stage === 'junior') continue // 仕事の場面は、職場体験をする2つ目の滞在だけ
+      if (tag === 'business' && stage === 'junior') continue // 仕事の場面は、職場体験をする大学受験の範囲だけ
       const count = CONVERSATION_EPISODES.filter((episode) => episode.stage === stage && episode.tags.includes(tag)).length
       assert.ok(count >= 1, `${name} ${stage}: ${count}場面`)
     }

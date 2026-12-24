@@ -14,12 +14,23 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { CONVERSATION_EPISODES, CONVERSATION_EXPRESSIONS, CONVERSATION_TURNS } from '../../src/data/conversation/index.js'
+import { CONVERSATION_EPISODES, CONVERSATION_EXPRESSIONS, CONVERSATION_TOPICS, CONVERSATION_TURNS } from '../../src/data/conversation/index.js'
 import { CONVERSATION_GREETINGS, CONVERSATION_PARTINGS, CONVERSATION_REMARKS, CONVERSATION_UNKNOWN_THOUGHTS } from '../../src/data/conversation/greetings.js'
 import { CONVERSATION_PEOPLE, CONVERSATION_PLACES } from '../../src/data/conversation/people.js'
 import { CONVERSATION_FUNCTION_GROUPS, CONVERSATION_SCENES } from '../../src/data/conversation/functions.js'
 import { CONVERSATION_SIDES } from '../../src/data/conversation/sides.js'
-import { CONVERSATION_SKILLS, CONVERSATION_STAYS } from '../../src/data/conversation/stays.js'
+import {
+  CONVERSATION_ASKS,
+  CONVERSATION_ENTERS,
+  CONVERSATION_INVITED_ENTERS,
+  CONVERSATION_PARTINGS as CONVERSATION_LINK_PARTINGS,
+  CONVERSATION_QUESTIONS,
+  CONVERSATION_SEND_OFFS,
+  CONVERSATION_TOPIC_ASKS,
+  CONVERSATION_TOPIC_LEADS,
+  CONVERSATION_TRIP_ASKS,
+} from '../../src/data/conversation/links.js'
+import { CONVERSATION_NOT_VISITED, CONVERSATION_STAYS } from '../../src/data/conversation/stays.js'
 import { CONVERSATION_PLANS } from '../../src/data/conversation/talks.js'
 
 const REVIEW_PATH = new URL('../../docs/audits/conversation-story-review.json', import.meta.url)
@@ -28,7 +39,7 @@ const fingerprint = (value) => createHash('sha256').update(JSON.stringify(value)
 // 選択肢の key は程度と並びから決まるので、指紋に入れない。
 const plainTurn = (turn) => ({ ...turn, choices: turn.choices.map(({ key, ...choice }) => choice), again: { ...turn.again, choices: turn.again.choices.map(({ key, ...choice }) => choice) } })
 
-/** 読む単位の全件：問題（別の会話の復習・相手の気持ちも含む）・場面の始まりと終わりと気持ちの選択・場面ごとの進み（talk:。足した問いと分かれ道）・仲が深まると開く場面・表現の解説・滞在と人とあいさつの言葉。 */
+/** 読む単位の全件：問題（別の会話の復習・相手の気持ちも含む）・場面の始まりと終わりと気持ちの選択・場面ごとの進み（talk:。足した問いと分かれ道）・気持ちだけを選ぶ場面・話題の会話（topic:）・会話から会話へのつなぎ（link:）・表現の解説・範囲と人とあいさつの言葉。 */
 export function conversationReviewUnits() {
   return new Map([
     ...CONVERSATION_TURNS.map((turn) => [turn.id, plainTurn(turn)]),
@@ -37,7 +48,10 @@ export function conversationReviewUnits() {
     ...CONVERSATION_SIDES.map((side) => [side.id, side]),
     ...CONVERSATION_EXPRESSIONS.map((item) => [`x:${item.id}`, item]),
     ...Object.values(CONVERSATION_STAYS).map((stay) => [`stay:${stay.id}`, stay]),
-    ['skills', CONVERSATION_SKILLS],
+    ...CONVERSATION_TOPICS.map((topic) => [`topic:${topic.id}`, topic]),
+    ...Object.keys(CONVERSATION_ENTERS).map((id) => [`link:${id}`, [CONVERSATION_ENTERS[id], CONVERSATION_INVITED_ENTERS[id] ?? null, CONVERSATION_ASKS[id], CONVERSATION_TRIP_ASKS[id] ?? null]]),
+    ['links', { CONVERSATION_QUESTIONS, CONVERSATION_TOPIC_ASKS, CONVERSATION_TOPIC_LEADS, CONVERSATION_SEND_OFFS, CONVERSATION_LINK_PARTINGS }],
+    ['not-visited', CONVERSATION_NOT_VISITED],
     ['people', { CONVERSATION_PEOPLE, CONVERSATION_PLACES }],
     ['functions', { CONVERSATION_FUNCTION_GROUPS, CONVERSATION_SCENES }],
     ['greetings', { CONVERSATION_GREETINGS, CONVERSATION_REMARKS, CONVERSATION_PARTINGS, CONVERSATION_UNKNOWN_THOUGHTS }],
@@ -110,7 +124,7 @@ if (runDirectly) {
     for (const id of targets) if (!units.has(id)) throw new Error(`教材にない: ${id}`)
     const read = { ...ledger.read, ...Object.fromEntries(targets.map((id) => [id, fingerprint(units.get(id))])) }
     const next = {
-      readMe: '会話表現の教材の全文を通しで読んだ記録。read は 問題（別の会話の復習も含む）・場面・表現・滞在・人・あいさつ ごとの中身の指紋、fixes は読んで直したこと。中身を変えたら読み直して node scripts/checks/conversation-story.mjs --stamp <id>。',
+      readMe: '会話表現の教材の全文を通しで読んだ記録。read は 問題（別の会話の復習も含む）・場面・話題・つなぎ・表現・範囲・人・あいさつ ごとの中身の指紋、fixes は読んで直したこと。中身を変えたら読み直して node scripts/checks/conversation-story.mjs --stamp <id>。',
       read: Object.fromEntries([...units.keys()].filter((id) => read[id]).map((id) => [id, read[id]])),
       fixes: ledger.fixes ?? [],
     }
@@ -122,7 +136,7 @@ if (runDirectly) {
       console.error(`❌ 会話表現の読んだ記録と中身が合わない ${problems.length}件\n${problems.slice(0, 40).join('\n')}`)
       process.exitCode = 1
     } else {
-      console.log(`✅ 会話表現：表現${CONVERSATION_EXPRESSIONS.length}・場面${CONVERSATION_EPISODES.length}・問題${CONVERSATION_TURNS.length}（別の会話の復習も同じ数）・仲が深まると開く場面${CONVERSATION_SIDES.length}を読んだ記録が、今の中身と合っています`)
+      console.log(`✅ 会話表現：表現${CONVERSATION_EXPRESSIONS.length}・場面${CONVERSATION_EPISODES.length}・問題${CONVERSATION_TURNS.length}（別の会話の復習も同じ数）・気持ちだけを選ぶ場面${CONVERSATION_SIDES.length}・話題${CONVERSATION_TOPICS.length}・つなぎ${Object.keys(CONVERSATION_ENTERS).length}を読んだ記録が、今の中身と合っています`)
     }
   }
 }

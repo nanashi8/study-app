@@ -135,7 +135,7 @@ export default scenes({
       who: 'novak',
       title: '会社の電話を取る',
       tags: ['phone', 'business', 'manners'],
-      call: 'Benが席を外している間に、会社の電話が鳴った。思い切って受話器を取る。',
+      call: '旅の本を作る会社で、職場体験をしている。先輩のBenが席を外している間に、電話が鳴った。思い切って受話器を取る。',
       turns: [
         t('s3-05', ['whos-calling'], [
           ['novak', 'Good morning. May I speak to Mr. Grant, please?', 'おはようございます。グラントさんをお願いします。'],
@@ -219,7 +219,7 @@ export default scenes({
       who: 'novak',
       title: '日程の相談',
       tags: ['business', 'phone', 'manners'],
-      call: '新しい旅の本の打ち合わせを、ブルーバード出版のノバクさんと決めることになった。グラントさんは「きみに任せるよ」と笑っている。',
+      call: '新しい旅の本の打ち合わせを、ブルーバード出版のノバクさんと決めることになった。職場体験の会社の社長、グラントさんは「きみに任せるよ」と笑っている。',
       turns: [
         t('s3-09', ['when-convenient', 'works-for-me'], [
           ['novak', 'I’d love to meet next week. When would be convenient for you?', '来週ぜひお会いしたいです。ご都合のよいのはいつですか。'],
@@ -304,7 +304,7 @@ export default scenes({
       who: 'novak',
       title: '受付でお出迎え',
       tags: ['business', 'manners', 'workplace'],
-      call: '今日は大切なお客さまが来る日。受付に立つと、ドアが開いて、ノバクさんが入ってきた。',
+      call: '職場体験の会社に、大切なお客さまが来る日。受付に立つと、ドアが開いて、出版社のノバクさんが入ってきた。',
       turns: [
         t('s3-13', ['have-an-appointment', 'expecting-you'], [
           ['novak', 'Good afternoon. I have an appointment with Mr. Grant at two.', 'こんにちは。2時にグラントさんとお約束しております。'],
@@ -391,7 +391,7 @@ export default scenes({
       who: 'ben',
       title: '送りまちがえたメール',
       tags: ['workplace', 'business'],
-      call: '仕事にも慣れてきたころ、画面を見て青ざめた。大事な地図のファイルを、別の会社に送ってしまったのだ。',
+      call: '職場体験の仕事にも慣れてきたころ、画面を見て青ざめた。大事な地図のファイルを、別の会社に送ってしまったのだ。',
       turns: [
         t('s3-17', ['i-apologize-for', 'have-a-minute'], [
           ['you', 'Ben, do you have a minute?', 'Ben、少しお時間ありますか。'],
@@ -479,7 +479,7 @@ export default scenes({
       who: 'grant',
       title: '給湯室での立ち話',
       tags: ['workplace', 'smalltalk', 'manners'],
-      call: '休憩の時間。給湯室でお湯をわかしていると、グラントさんがカップを持って入ってきた。',
+      call: '職場体験の会社の、休憩の時間。給湯室でお湯をわかしていると、社長のグラントさんがカップを持って入ってきた。',
       turns: [
         t('s3-21', ['settling-in'], [
           ['grant', 'Hello, Sora. How are you settling in?', 'やあ、Sora。もう慣れましたか。'],
@@ -565,7 +565,7 @@ export default scenes({
       who: 'grant',
       title: '職場体験の最終日',
       tags: ['workplace', 'business', 'mail'],
-      call: '職場体験は、あっという間だった。最後の日の夕方、グラントさんとBenが、できあがったばかりの旅の本を渡してくれた。',
+      call: '職場体験は、あっという間だった。最後の日の夕方、社長のグラントさんと先輩のBenが、できあがったばかりの旅の本を渡してくれた。',
       turns: [
         t('s3-25', ['cant-thank-enough'], [
           ['grant', 'Look at page 12, Sora. That’s your map!', '12ページを見てごらん、Sora。きみの地図ですよ！'],

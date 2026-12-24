@@ -52,7 +52,7 @@ export const ep = ({ id, place, who, title, tags, call, turns, end }) => ({
   end: { lead: end.lead ?? null, best: line(end.best), okay: line(end.okay), miss: line(end.miss) },
 })
 
-/** 1つのファイルにまとめた表現と場面。どの場面にいつ行けるかは stays.js（滞在の進み方）が決める。 */
+/** 1つのファイルにまとめた表現と場面。会話どうしのつなぎは links.js が決める。 */
 export const scenes = ({ stage, expressions, episodes }) => ({
   stage,
   expressions: expressions.map((item) => ({ ...item, stage })),

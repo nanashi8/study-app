@@ -36,7 +36,7 @@ export default scenes({
       who: 'dad',
       title: '英語だけの電話',
       tags: ['phone', 'home', 'travel'],
-      call: '旅から帰った週の日曜日。日本の父に電話をかけた。仕事で英語を使い始めた父は、「この電話は英語だけ」と決めている。',
+      call: '海への旅から帰った週の日曜日。日本の父に電話をかけた。仕事で英語を使い始めた父は、「この電話は英語だけ」と決めている。',
       turns: [
         t('s7-01', ['used-to-be'], [
           ['dad', 'Hello, Sora! English only, remember? Listen, our little station is full of tourists now!', 'もしもし、Sora！英語だけだぞ、いいね。聞いてくれ、うちの小さな駅が、今は観光客でいっぱいなんだ！'],
@@ -373,7 +373,7 @@ export default scenes({
       who: 'ben',
       title: 'スライドが40枚',
       tags: ['workplace', 'business'],
-      call: '会社の昼休み。明日、大事なお客さんの前で発表するBenが、スライドを見てほしいとたのんできた。',
+      call: '職場体験の会社の昼休み。明日、大事なお客さんの前で発表する先輩のBenが、スライドを見てほしいとたのんできた。',
       turns: [
         t('s7-17', ['walk-me-through'], [
           ['ben', 'I have forty slides. Something is wrong with them, but I don’t know what.', 'スライドが40枚あるんだ。どこかがおかしいんだけど、それが分からなくて。'],

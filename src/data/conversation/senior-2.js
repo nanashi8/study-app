@@ -133,7 +133,7 @@ export default scenes({
       who: 'lane',
       title: 'ホテルの受付',
       tags: ['travel', 'manners'],
-      call: '港のそばの小さなホテル。受付のレーンさんが、にこやかに顔を上げた。',
+      call: '海への旅の、最初の夜。港のそばの小さなホテルに入ると、受付のレーンさんが、にこやかに顔を上げた。',
       turns: [
         t('s2-05', ['check-in', 'have-a-reservation'], [
           ['lane', 'Good evening. How may I help you?', 'こんばんは。ご用件をうかがいます。'],
@@ -217,7 +217,7 @@ export default scenes({
       who: 'marco',
       title: '港のレストラン',
       tags: ['meal', 'travel', 'manners'],
-      call: '港を見おろすレストラン。出てきた店員は、2年前に町のレストランで会ったMarcoだった。この街の店に移ったらしい。',
+      call: '旅先の、港を見おろすレストラン。出てきた店員は、カーター家の町のレストランで働いていたMarcoだった。この街の店に移ったらしい。',
       turns: [
         t('s2-09', ['how-many-in-party'], [
           ['marco', 'Good evening, and welcome! How many in your party?', 'こんばんは、いらっしゃいませ！何名様ですか。'],
@@ -307,7 +307,7 @@ export default scenes({
       who: 'kate',
       title: '穴のあいたセーター',
       tags: ['shopping', 'manners'],
-      call: 'この街に着いてすぐ買ったセーターに、小さな穴が見つかった。店へ戻ると、いたのは、前に町の店で会ったKate。今はここの店長だという。',
+      call: '旅先の海辺の街で買ったセーターに、小さな穴が見つかった。店へ戻ると、いたのは、カーター家の町の服の店にいたKate。今はここの店長だという。',
       turns: [
         t('s2-13', ['like-to-return'], [
           ['kate', 'Sora! What a surprise! How can I help you today?', 'Sora！びっくりした！今日はどうしたの？'],
@@ -393,7 +393,7 @@ export default scenes({
       who: 'patel',
       title: '旅先で風邪',
       tags: ['health', 'travel'],
-      call: '海で遊びすぎたのか、寒気がする。旅先の病院へ行くと、なんとパテル先生がいた。週に一度、この街でも診察しているそうだ。',
+      call: '海への旅の途中、遊びすぎたのか、寒気がする。旅先の病院へ行くと、なんと、いつもの町の医者のパテル先生がいた。週に一度、この街でも診察しているそうだ。',
       turns: [
         t('s2-17', ['seems-to-be-the-problem', 'sore-throat'], [
           ['patel', 'Sora! I didn’t expect to see you here. What seems to be the problem?', 'Sora！ここで会うとは思いませんでした。どうしましたか。'],
@@ -478,7 +478,7 @@ export default scenes({
       who: 'driver',
       title: '劇場への夕暮れ',
       tags: ['directions', 'travel', 'smalltalk'],
-      call: '今夜はミュージカルを見る予定。知らない街の大通りを歩いていると、声をかけられた。',
+      call: '旅先の夕方。今夜はミュージカルを見る予定だ。知らない街の大通りを歩いていると、声をかけられた。',
       turns: [
         t('s2-21', ['stranger-here'], [
           ['tourist', 'Excuse me. Is there a post office around here?', 'すみません。この辺りに郵便局はありますか。'],
@@ -563,7 +563,7 @@ export default scenes({
       who: 'agent',
       title: '出てこない荷物',
       tags: ['travel', 'home'],
-      call: '楽しい旅も終わり、町の空港に帰ってきた。ところが、いくら待っても、あなたのスーツケースだけが出てこない。',
+      call: '海への旅が終わり、カーター家の町の空港に帰ってきた。ところが、いくら待っても、あなたのスーツケースだけが出てこない。',
       turns: [
         t('s2-25', ['luggage-missing'], [
           ['agent', 'Hello. May I help you?', 'こんにちは。お手伝いしましょうか。'],

@@ -1,16 +1,16 @@
 // 会話表現の教材で、答えを聞いた相手がどう思ったかを確かめられること
 // （requests/2026-12-23-conversation-flow-relations.json の partner-thoughts）。
 //   ・全問と、別の会話の復習の全問の、3つの言い方と「わからない」の全部に、相手の気持ちがある
-//   ・気持ちの選択（場面の終わり67・仲が深まると開く場面36）の3つの言い方の全部に、相手の気持ちがある
+//   ・気持ちの選択（場面の終わりと、気持ちだけを選ぶ場面の3段）の3つの言い方の全部に、相手の気持ちがある
 //   ・まずい答えの吹き出しだけに解説が付く（requests/2026-12-24-conversation-tap-explanation.json の fault-bubbles-data）
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { CONVERSATION_EPISODES, CONVERSATION_TURNS } from '../src/data/conversation/index.js'
+import { CONVERSATION_EPISODES, CONVERSATION_TOPIC_TALKS, CONVERSATION_TURNS } from '../src/data/conversation/index.js'
 import { CONVERSATION_UNKNOWN_THOUGHTS } from '../src/data/conversation/greetings.js'
 import { CONVERSATION_PEOPLE } from '../src/data/conversation/people.js'
 import { CONVERSATION_SIDES } from '../src/data/conversation/sides.js'
 import { answerSession, finishSession, latestThought, pickReviewOf, reviewOf, sessionBlocks, startPractice, startScene, startSide } from '../src/lib/conversationStory.js'
-import { emptyConversationStay } from '../src/lib/conversationStoryState.js'
+import { emptyConversationStory } from '../src/lib/conversationStoryState.js'
 import { play } from './conversation-story-play.mjs'
 
 const JAPANESE = /[ぁ-んァ-ヶ一-龠]/
@@ -45,6 +45,16 @@ test('全問と全部の復習で、どの言い方にも「わからない」�
     }
   }
   assert.equal(count, 365 * 2 * 4)
+})
+
+test('話題の会話の全問で、どの言い方にも「わからない」にも、相手の気持ちが出る', () => {
+  for (const talk of CONVERSATION_TOPIC_TALKS) {
+    for (const answer of [...talk.choices.map((choice) => choice.key), 'unknown']) {
+      const { thought, partner } = reviewOf(answerSession(startPractice([talk.id]), answer), 0)
+      assert.ok(CONVERSATION_PEOPLE[partner].name, talk.id)
+      if (answer !== 'best') checkThought(thought, `${talk.id} ${answer}`)
+    }
+  }
 })
 
 test('まずい答え（惜しい・意味がちがう）の自分の吹き出しだけに解説が付き、理由・相手の気持ち・ぴったりの言い方がそろう', () => {
@@ -88,8 +98,8 @@ test('「わからない」と言われた気持ちが、会話の相手にな�
 
 test('気持ちの選択の全部で、選んだ言い方と、ほかの2つの言い方だったときの相手の気持ちが出る', () => {
   const starts = [
-    ...CONVERSATION_EPISODES.map((episode) => [episode.id, 1, startScene(episode.stage === 'junior' ? 'first' : 'second', emptyConversationStay(), episode.id)]),
-    ...CONVERSATION_SIDES.map((side) => [side.id, 3, startSide(side.stay, side.id)]),
+    ...CONVERSATION_EPISODES.map((episode) => [episode.id, 1, startScene(emptyConversationStory(), episode.id)]),
+    ...CONVERSATION_SIDES.map((side) => [side.id, 3, startSide(side.id)]),
   ]
   let count = 0
   for (const [id, steps, start] of starts) {
@@ -106,9 +116,9 @@ test('気持ちの選択の全部で、選んだ言い方と、ほかの2つの�
         count += 1
       }
       // 会話を終えたあとも、その人のいちばん新しい気持ちとして残る
-      const { stay } = finishSession(emptyConversationStay(), session)
+      const { stays } = finishSession(emptyConversationStory(), session)
       const last = pickReviewOf(session, steps - 1)
-      assert.equal(latestThought(stay, last.partner), last.said.thought, id)
+      assert.equal(latestThought(stays[session.stay], last.partner), last.said.thought, id)
     }
   }
   assert.equal(count, (CONVERSATION_EPISODES.length + CONVERSATION_SIDES.length * 3) * 3)

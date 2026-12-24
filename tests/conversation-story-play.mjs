@@ -1,6 +1,9 @@
 // 会話表現の会話を最後まで進める部品。tests/conversation-story-*.test.mjs が使う。
-import { playThrough } from '../scripts/checks/conversation-joints.mjs'
-import { pickIndex, reviewOf } from '../src/lib/conversationStory.js'
+import { playThrough, storyWith } from '../scripts/checks/conversation-joints.mjs'
+import { finishSession, linkOf, linkSession, pickIndex, reviewOf, startAnywhere, startNext } from '../src/lib/conversationStory.js'
+import { emptyConversationStory } from '../src/lib/conversationStoryState.js'
+
+export { storyWith }
 
 const valueOf = (choice, session) => (typeof choice === 'function' ? choice(session) : choice)
 
@@ -36,3 +39,19 @@ export function random(seed) {
 export const playRandomly = (start, next, answers = ['best', 'okay', 'miss', 'unknown']) => (
   play(start, () => answers[Math.floor(next() * answers.length)], () => Math.floor(next() * 3), () => Math.floor(next() * 6))
 )
+
+/** 会話を次々に続ける。答え・気持ち・つなぎは next（random の数）で決まる。visit は、会話が終わるごとに記録とつなぎを受け取る。 */
+export function keepTalking(level, steps, next, visit = () => {}, answers = ['best', 'okay', 'miss', 'unknown']) {
+  let story = { ...emptyConversationStory(), level }
+  let session = startAnywhere(story, { seed: 1 + Math.floor(next() * 9000) })
+  for (let step = 0; step < steps; step += 1) {
+    const ended = playRandomly(session, next, answers)
+    const link = linkOf(ended, story)
+    const chosen = linkSession(ended, Math.floor(next() * 3))
+    const before = story
+    story = finishSession(before, chosen)
+    visit({ step, session, ended: chosen, link, before, story })
+    session = startNext(story, link.answers[chosen.link], { seed: 1 + Math.floor(next() * 9000) })
+  }
+  return story
+}

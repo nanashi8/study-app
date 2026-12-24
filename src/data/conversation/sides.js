@@ -1,12 +1,10 @@
-// 仲が深まると開く場面（書き方の型は build-hearts.js の side）。どちらの滞在にも6つずつ。
-// 学んだ表現の使い直しだけで作る。滞在の日数は進まず、滞在を終える条件にも入れないので、
-// 開かなくても全部の表現を学べる（tests/conversation-story-relations.test.mjs）。
+// 気持ちだけを選ぶ場面（書き方の型は build-hearts.js の side）。高校受験・大学受験に6つずつ。いつでも自由に開ける。
+// 学んだ表現の使い直しだけで作る（tests/conversation-story-relations.test.mjs）。
 import { say, side } from './build-hearts.js'
 
 export const CONVERSATION_SIDES = Object.freeze([
   side({
     id: 'j-hill', stay: 'first', title: 'Emmaのひみつの丘', place: 'park', who: 'emma',
-    after: ['j1-store', 'j2-late', 'j2-movie', 'j3-museum', 'j3-clothes'], needs: { emma: 6 },
     call: '放課後、Emmaにさそわれて、公園のおくにある小さな丘に登った。町が全部見わたせる。',
     steps: [
       [
@@ -35,7 +33,6 @@ export const CONVERSATION_SIDES = Object.freeze([
   }),
   side({
     id: 'j-birthday', stay: 'first', title: 'Leoのないしょの計画', place: 'classroom', who: 'leo',
-    after: ['j2-late', 'j2-science', 'j2-movie', 'j3-museum', 'j3-clock', 'j3-evening'], needs: { 'emma-leo': 4 },
     call: '休み時間、Leoが教室のすみから、そっと手まねきした。',
     steps: [
       [
@@ -61,7 +58,6 @@ export const CONVERSATION_SIDES = Object.freeze([
   }),
   side({
     id: 'j-chess', stay: 'first', title: '日曜日のチェス', place: 'cafe', who: 'hill',
-    after: ['j2-library', 'j2-science', 'j2-movie', 'j3-lost', 'j3-clock', 'j3-museum', 'j3-restaurant', 'j3-evening'], needs: { 'hill-olsen': 2 },
     call: '日曜日の午後、オルセンさんのカフェでは、いつものチェスが始まっていた。',
     steps: [
       [
@@ -96,7 +92,6 @@ export const CONVERSATION_SIDES = Object.freeze([
   }),
   side({
     id: 'j-camp', stay: 'first', title: '星の下のキャンプ', place: 'park', who: 'noah',
-    after: ['j3-evening', 'j3-museum', 'j3-clock'], needs: { noah: 6 },
     call: '約束のキャンプの日。湖のそばにテントをはり終えると、空に星が出てきた。',
     steps: [
       [
@@ -126,7 +121,6 @@ export const CONVERSATION_SIDES = Object.freeze([
   }),
   side({
     id: 'j-album', stay: 'first', title: 'ホストマザーのアルバム', place: 'home', who: 'helen',
-    after: ['j1-store', 'j1-party', 'j2-late', 'j2-movie', 'j3-clothes'], needs: { helen: 5 },
     call: '雨の日曜日。居間で、ホストマザーが古いアルバムを開いていた。',
     steps: [
       [
@@ -152,7 +146,6 @@ export const CONVERSATION_SIDES = Object.freeze([
   }),
   side({
     id: 'j-tea', stay: 'first', title: '先生たちの日本語教室', place: 'staffroom', who: 'bell',
-    after: ['j3-clock', 'j4-meeting', 'j4-staffroom', 'j4-mail'], needs: { 'reed-bell': 2 },
     call: '職員室へプリントを届けに行くと、リード先生とベル先生が、日本語の本を広げていた。',
     steps: [
       [
@@ -184,7 +177,6 @@ export const CONVERSATION_SIDES = Object.freeze([
   }),
   side({
     id: 's-stage', stay: 'second', title: '本番の夜', place: 'hall', who: 'emma',
-    after: ['s1-return', 's1-bench', 's1-chat', 's4-news', 's4-grace'], needs: { 'emma-leo': 4 },
     call: '学校の劇の本番の夜。始まる10分前、舞台のそでで、衣装を着たEmmaがふるえていた。',
     steps: [
       [
@@ -216,7 +208,6 @@ export const CONVERSATION_SIDES = Object.freeze([
   }),
   side({
     id: 's-notebook', stay: 'second', title: '20年前のノート', place: 'university', who: 'moore',
-    after: ['s1-professor', 's1-physics', 's5-lecture'], needs: { 'moore-bell': 3 },
     call: 'ムーア教授の部屋で、ベル先生といっしょにお茶をいただいた。教授が、本だなから古いノートを出した。',
     steps: [
       [
@@ -242,7 +233,6 @@ export const CONVERSATION_SIDES = Object.freeze([
   }),
   side({
     id: 's-pizza', stay: 'second', title: '約束のピザの夜', place: 'restaurant', who: 'ben',
-    after: ['s3-lastday', 's4-debate'], needs: { 'ben-grant': 3 },
     call: '約束の金曜日。ピザの店に入ると、グラントさんとBenが、メニューを見ながら言い合っていた。',
     steps: [
       [
@@ -268,7 +258,6 @@ export const CONVERSATION_SIDES = Object.freeze([
   }),
   side({
     id: 's-plan', stay: 'second', title: 'Noahのひみつの計画', place: 'home', who: 'noah',
-    after: ['s1-physics', 's2-luggage', 's4-news', 's4-persuade', 's4-dayout'], needs: { noah: 3 },
     call: '夜、部屋のドアが小さくノックされた。開けると、Noahが貯金箱をかかえて立っていた。',
     steps: [
       [
@@ -294,7 +283,6 @@ export const CONVERSATION_SIDES = Object.freeze([
   }),
   side({
     id: 's-run', stay: 'second', title: '朝のグラウンド', place: 'field', who: 'leo',
-    after: ['s1-friends', 's4-news', 's4-grace', 's4-dayout', 's4-field'], needs: { leo: 7 },
     call: '朝早いグラウンド。もう一度の選手選考が近づいて、Leoが一人で走っていた。',
     steps: [
       [
@@ -323,7 +311,6 @@ export const CONVERSATION_SIDES = Object.freeze([
   }),
   side({
     id: 's-grandson', stay: 'second', title: 'ベンチの新しい友だち', place: 'park', who: 'hill',
-    after: ['s1-return', 's1-friends', 's1-bench', 's1-stranger', 's4-grace', 's4-dayout'], needs: { hill: 3 },
     call: 'あたたかい日の公園。ヒルさんのベンチの前に、小さなベビーカーがとまっていた。',
     steps: [
       [

@@ -113,21 +113,30 @@
    "topic": "夜型の人と昼型の人",
    "level": "senior",
    "cover": "none",
-   "scenes": []
+   "scenes": [],
+   "topics": [
+    "st-owl"
+   ]
   },
   {
    "exam": "同志社大 2025（公式の講評）",
    "topic": "性格テストを信じるか",
    "level": "senior",
    "cover": "none",
-   "scenes": []
+   "scenes": [],
+   "topics": [
+    "st-personality"
+   ]
   },
   {
    "exam": "同志社大 2025（公式の講評）",
    "topic": "旅行前の荷造りのしかた",
    "level": "senior",
    "cover": "none",
-   "scenes": []
+   "scenes": [],
+   "topics": [
+    "st-packing"
+   ]
   },
   {
    "exam": "同志社大 2025（公式の講評）",
@@ -143,7 +152,10 @@
    "topic": "早めに始める人と、締め切り直前に始める人",
    "level": "senior",
    "cover": "none",
-   "scenes": []
+   "scenes": [],
+   "topics": [
+    "st-deadline"
+   ]
   },
   {
    "exam": "同志社大 2023（公式の講評）",
@@ -159,7 +171,10 @@
    "topic": "連休の過ごし方から園芸の話になる",
    "level": "senior",
    "cover": "none",
-   "scenes": []
+   "scenes": [],
+   "topics": [
+    "st-garden"
+   ]
   },
   {
    "exam": "同志社大 2023（公式の講評）",
@@ -202,7 +217,10 @@
    "topic": "母の誕生日会の料理を友だちに手伝ってもらう",
    "level": "senior",
    "cover": "none",
-   "scenes": []
+   "scenes": [],
+   "topics": [
+    "st-party-food"
+   ]
   },
   {
    "exam": "立命館大 2026（受験情報サイトの講評）",
@@ -273,7 +291,10 @@
    "topic": "仕事の評価の面談",
    "level": "senior",
    "cover": "none",
-   "scenes": []
+   "scenes": [],
+   "topics": [
+    "st-review"
+   ]
   },
   {
    "exam": "早稲田大 商（予備校系の解説。別の見立てもある）",

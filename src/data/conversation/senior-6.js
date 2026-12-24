@@ -40,7 +40,7 @@ export default scenes({
       who: 'stranger',
       title: '雲の上のとなりの席',
       tags: ['travel', 'smalltalk', 'manners'],
-      call: '旅の最後の日。帰りの飛行機で、EmmaとLeoとは席がはなれてしまった。となりには、大きなかばんを持った女の人がすわっている。',
+      call: '海への旅の最後の日。帰りの飛行機で、EmmaとLeoとは席がはなれてしまった。となりには、大きなかばんを持った女の人がすわっている。',
       turns: [
         t('s6-01', ['business-or-pleasure'], [
           ['stranger', 'Hello. It looks like we’ll be neighbors for two hours!', 'こんにちは。2時間、おとなり同士のようですね！'],
@@ -126,7 +126,7 @@ export default scenes({
       who: 'clerk',
       title: 'あと20分の乗り継ぎ',
       tags: ['travel', 'manners'],
-      call: '乗り継ぎの空港に着いた。最初の便がおくれたせいで、次の便が出るまで、あと20分しかない。3人で受付へ走った。',
+      call: '海への旅の帰り、乗り継ぎの空港に着いた。最初の便がおくれたせいで、次の便が出るまで、あと20分しかない。Emma、Leoと3人で受付へ走った。',
       turns: [
         t('s6-05', ['miss-connection'], [
           ['clerk', 'Good evening. Please take a number and have a seat.', 'こんばんは。番号札を取って、おかけになってお待ちください。'],
@@ -553,7 +553,7 @@ export default scenes({
       who: 'mia',
       title: 'バンドの一枚',
       tags: ['casual', 'community', 'smalltalk'],
-      call: 'Miaのバンドが、初めての大きなライブのポスターを作る。「Sora、写真うまいんでしょ？」とたのまれて、公園でカメラを構えた。',
+      call: '大学生のMiaのバンドが、初めての大きなライブのポスターを作る。「Sora、写真うまいんでしょ？」とたのまれて、公園でカメラを構えた。',
       turns: [
         t('s6-25', ['move-a-little'], [
           ['mia', 'OK, I’m standing in front of the big tree. How do I look?', 'さあ、大きな木の前に立ったよ。どう見える？'],

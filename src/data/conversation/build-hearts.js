@@ -6,8 +6,7 @@
 //   says  … 言い方3つ。uses（使う表現）・英文・和訳・相手の返事・相手の気持ち（thought）・深まる仲（bonds）
 //   close … その人との仲が need まで深まっているときだけ続く会話
 // 気持ち（mind）… 問題と復習の選択肢ごとの、相手の気持ち。並びは、問題のぴったり・惜しい・ちがう、復習の同じ3つ。
-// 仲で開く場面（side）… 仲が深まると開く、気持ちの選択だけが3回続く場面。問題（まちがいのある選択肢）は出ない。
-//   needs … 開くのに必要な仲と深さ、after … 先に終えておく場面（使う表現を学び終えているように決める）
+// 気持ちだけを選ぶ場面（side）… 気持ちの選択だけが3回続く場面。問題（まちがいのある選択肢）は出ない。
 //   steps … 相手のせりふ（cue）と言い方3つ。どの言い方への返事からも、次のせりふへつながるように書く
 //   end   … 3回目の返事のあとの、場面の説明
 // 仲（bonds）  … 主人公との仲は人の id、人どうしの仲は 'emma-leo' のように id を - でつなぐ。減ることはない。
@@ -32,7 +31,7 @@ export const moment = ({ after, cue, says, close = null }) => ({
   close: close ? { bond: close[0], need: close[1], after: close[2], line: line(close[3]) } : null,
 })
 
-/** 仲で開く場面1つ。 */
+/** 気持ちだけを選ぶ場面1つ。 */
 export const side = ({ steps, ...rest }) => Object.freeze({ ...rest, steps: steps.map(([cue, ...says]) => step(cue, says)) })
 
 /** 問題1つと復習1つの、選択肢ごとの相手の気持ち。 */

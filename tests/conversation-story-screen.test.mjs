@@ -1,34 +1,34 @@
-// 会話表現の教材の画面（requests/2026-12-23-conversation-story.json と 2026-12-23-conversation-flow-relations.json の screens）。
-// 中身（全問・全場面・ルート・復習・気持ちの選択・相手の気持ち・仲）は tests/conversation-story-*.test.mjs がデータで全件を確かめる。
-// 画面は 375px の Chromium で、英語アプリのホームから入り、答え・返事・相手の気持ち・解説・気持ちの選択・続きから・広がり・町を歩く・
-// 会いに行く・仲が深まって開いた場面・さそい・会話の中でできること・表現の一覧・記録・読み上げを順に使う。前の版で保存した記録も続きから使う。
-// 長い文は代表（いちばん長い問題と気持ちの選択）だけを開き、横にはみ出さないことを見る。
+// 会話表現の教材の画面（requests/2026-12-24-conversation-endless-routes.json の screens-and-records ほか）。
+// 中身（全問・全場面・全話題・つなぎ・復習・相手の気持ち・仲）は tests/conversation-story-*.test.mjs がデータで全件を確かめる。
+// 画面は 375px の Chromium で、英語アプリのホームから入り、範囲選び・答え・解説・気持ちの選択・つなぎ3つ・続きから・終わる・結果・
+// 町を歩く・会いに行く・話題・表現の一覧・読み上げを順に使う。前の版で保存した記録も続きから使う。
+// 長い文は代表（いちばん長い問題・気持ちの選択・つなぎ）だけを開き、横にはみ出さず、選ぶ言い方が全部見えることを見る。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import net from 'node:net'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { chromium } from 'playwright'
-import { CONVERSATION_EPISODES, CONVERSATION_EXPRESSIONS, CONVERSATION_TURNS, conversationEpisode, conversationTurn, conversationTurnsForExpression } from '../src/data/conversation/index.js'
+import { CONVERSATION_EPISODES, CONVERSATION_EXPRESSIONS, CONVERSATION_TOPICS, CONVERSATION_TURNS, conversationEpisode, conversationTopic, conversationTurn, conversationTurnsForExpression } from '../src/data/conversation/index.js'
 import { CONVERSATION_FUNCTION_GROUPS } from '../src/data/conversation/functions.js'
 import { CONVERSATION_SIDES, conversationSide } from '../src/data/conversation/sides.js'
+import { CONVERSATION_ASKS, CONVERSATION_ENTERS } from '../src/data/conversation/links.js'
 import {
   episodeQuestions,
   finishSession,
   latestThought,
-  openInvites,
-  openScenes,
-  openSides,
-  peopleWithMore,
+  levelScenes,
+  linkOf,
   reviewOf,
-  sessionBlocks,
   startScene,
   startSide,
-  startVisit,
+  startTalk,
+  startTopic,
+  topicPeople,
   visitablePeople,
 } from '../src/lib/conversationStory.js'
-import { emptyConversationStay, emptyConversationStory } from '../src/lib/conversationStoryState.js'
-import { answerFor, play } from './conversation-story-play.mjs'
+import { emptyConversationStory } from '../src/lib/conversationStoryState.js'
+import { answerFor, keepTalking, play, random } from './conversation-story-play.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTH = 375
@@ -62,10 +62,10 @@ const go = async (screen, params = {}) => {
   await waitScreen(screen)
 }
 
-/** 記録を入れかえて、町の画面を開く。 */
+/** 記録を入れかえて、入口の画面を開く。 */
 async function openTown(next = {}) {
   await go('home')
-  await page.evaluate((value) => window.__story.getState().setConversationStory(() => value), { ...emptyConversationStory(), ...next })
+  await page.evaluate((value) => window.__story.getState().setConversationStory(() => value), { ...emptyConversationStory(), level: 'both', ...next })
   await go('conversation')
 }
 
@@ -145,22 +145,37 @@ const proceed = async () => {
 
 const chat = () => page.locator('[data-conversation-chat]').innerText()
 
-/** 場面を n 個終えた滞在の記録を作る（出来は grades を順にくり返し、気持ちの選択は feel が決める）。 */
-function livedStay(stayId, scenes, grades = ['best'], feel = () => 0) {
-  let stay = emptyConversationStay()
+/** どの場面の、どの言い方を選んだ記録か。 */
+const lived = (level, scenes, grades = ['best'], feel = 0) => {
   let turn = 0
-  for (let index = 0; index < scenes; index += 1) {
-    const session = play(startScene(stayId, stay, openScenes(stayId, stay)[0].id, { seed: index + 1 }), () => grades[turn++ % grades.length], feel)
-    stay = finishSession(stay, session).stay
-  }
-  return stay
+  return levelScenes(level).filter(({ kind }) => kind === 'scene').slice(0, scenes)
+    .reduce((now, { id }, index) => finishSession(now, play(startScene(now, id, { seed: index + 1 }), () => grades[turn++ % grades.length], feel)), { ...emptyConversationStory(), level })
 }
 
-/** その仲がいちばん深まる言い方を選ぶ。 */
-const closest = (bond) => (session) => {
-  const says = session.kind === 'side' ? conversationSide(session.side).steps[session.picks.length].says : conversationEpisode(session.episode).moment.says
-  const depth = says.map((row) => row.bonds[bond] ?? 0)
-  return depth.indexOf(Math.max(...depth))
+/** いまの会話を、つなぎの3つの返事が出る所まで進める。 */
+async function untilLink(grade = 'best') {
+  for (let step = 0; step < 80; step += 1) {
+    if (await page.locator('[data-conversation-link-answer]').count()) return
+    if (await page.locator('[data-conversation-reply], [data-conversation-pick]').count()) await pick(1)
+    else if (await page.locator('[data-conversation-choice]').count()) await answer(grade)
+    else await proceed()
+  }
+  assert.fail('つなぎの返事が出ない')
+}
+
+/** つなぎの返事を選んで、次の会話へ進む。 */
+async function follow(by) {
+  await page.locator(`[data-conversation-link-answer="${by}"]`).click()
+  await settle()
+  await checkLayout(`つなぎ ${by} の答え`)
+  await page.locator('[data-conversation-panel] [data-conversation-next]').click()
+  await settle()
+}
+
+const sessionId = async () => { const { session } = await story(); return session.episode ?? session.side ?? session.topic }
+const visibleInChat = async (selector) => {
+  const [line, box] = await Promise.all([page.locator(selector).last().boundingBox(), page.locator('[data-conversation-chat]').boundingBox()])
+  return line.y >= box.y - 1 && line.y + line.height <= box.y + box.height + 1
 }
 
 /** 開発用の画面を開き、記録の本体（store）を window.__story に置く。読み直したあとにも使う。 */
@@ -206,17 +221,23 @@ after(async () => {
   await vite?.close()
 })
 
-test('英語アプリのホームから入り、着いた日は行き先が1つで、場面を終えると滞在の日数と行き先が増える', async () => {
+test('英語アプリのホームから入り、範囲を選んで場面を始め、会話の終わりの返事で次の会話へ続き、終わると結果が出る', async () => {
   await go('home')
   await page.locator('[data-home-mode="conversation"]').click()
   await waitScreen('conversation')
-  assert.equal(await page.locator('[data-conversation-day]').getAttribute('data-conversation-day'), '1')
-  assert.equal(await page.locator('[data-conversation-scene]').count(), 1)
-  assert.ok(await page.locator('[data-conversation-coming] li').count() > 0, '日がたつと行ける所が見えない')
-  assert.equal(await page.locator('[data-conversation-walk]').count(), 0)
-  await checkLayout('着いた日の町')
+  // 初めは、範囲を選ぶ3つだけが出る
+  assert.equal(await page.locator('[data-conversation-start]').count(), 0)
+  assert.equal(await page.locator('[data-conversation-level]').count(), 3)
+  await checkLayout('範囲選び')
+  await page.locator('[data-conversation-level="junior"]').click()
+  assert.equal((await story()).level, 'junior')
+  for (const name of ['continue', 'walk', 'people']) assert.equal(await page.locator(`[data-conversation-${name}]`).count(), 0, name)
+  assert.doesNotMatch(await page.locator('.study-app-content').innerText(), /日目|滞在/u)
+  await checkLayout('初めての入口')
 
-  await page.locator('[data-conversation-scene="j1-airport"]').click()
+  // 場所の一覧から、どの場面でも選んで始められる
+  await page.locator('[data-conversation-group="airport"] button').first().click()
+  await page.locator('[data-conversation-talk="j1-airport"]').click()
   await waitScreen('conversationPlay')
   const { turns, end, moment } = conversationEpisode('j1-airport')
   assert.equal(await page.locator('[data-conversation-choice]').count(), turns[0].choices.length)
@@ -289,25 +310,62 @@ test('英語アプリのホームから入り、着いた日は行き先が1つ�
   for (const row of [moment.says[0], moment.says[2]]) assert.ok(others.includes(row.en) && others.includes(row.thought), `ほかの言い方「${row.en}」への気持ちが出ない`)
   assert.ok(await page.locator('[data-conversation-used]').count() > 0, '使った表現が出ない')
   await checkLayout('気持ちを選んだあと')
-  await page.locator('[data-conversation-panel] [data-conversation-next]').click()
-  await page.waitForSelector('[data-conversation-report]')
-  assert.ok((await page.locator('[data-conversation-feelings]').innerText()).includes(said.thought), '結果に相手の気持ちが出ない')
-  const { stays } = await story()
-  assert.ok((await page.locator('[data-conversation-days]').innerText()).includes('1日目 → 2日目'))
-  assert.ok(await page.locator('[data-conversation-wider]').count() > 0, '広がったことが出ない')
-  assert.equal(await page.locator('[data-conversation-next-scene]').count(), 1)
-  assert.deepEqual(stays.first.order, ['j1-airport'])
-  assert.deepEqual(stays.first.hearts, { 'j1-airport': [1], 'j1-airport:f': [0] })
-  assert.equal(stays.first.queue.length, 3, '惜しい・ちがう・わからないの3問が、言い直しを待つ')
-  await checkLayout('場面の結果')
-  await page.locator('[data-conversation-to-town]').click()
-  await waitScreen('conversation')
-  assert.equal(await page.locator('[data-conversation-day]').getAttribute('data-conversation-day'), '2')
+  await proceed()
+
+  // つなぎ：英語の返事3つと行き先。読み直しても同じ3つが出る
+  const link = linkOf((await story()).session, await story())
+  assert.deepEqual(await page.locator('[data-conversation-link-answer] [lang="en"]').allInnerTexts(), link.answers.map((row) => row.en))
+  assert.ok((await chat()).includes(link.question.en))
+  assert.ok(await visibleInChat('[data-conversation-line] [lang="en"]'), 'たずねる言葉が見えていない')
+  await checkLayout('つなぎ')
+  await go('conversation')
+  await page.locator('[data-conversation-continue]').click()
+  await waitScreen('conversationPlay')
+  assert.deepEqual(await page.locator('[data-conversation-link-answer] [lang="en"]').allInnerTexts(), link.answers.map((row) => row.en), '読み直すと、つなぎが変わる')
+
+  const { queue } = finishSession(await story(), (await story()).session).stays.first
+  assert.deepEqual([...queue].sort(), [turns[0].id, turns[1].id, turns[2].id].sort(), '惜しい・ちがう・わからないの3問が、言い直しを待つ')
+
+  // 話題を変える：同じ人が、その質問に答える
+  await follow('topic')
+  assert.equal(await sessionId(), link.answers[1].next.id)
+  assert.equal((await story()).session.person, link.asker)
+  assert.ok(await visibleInChat('[data-conversation-line] [lang="en"]'), '話題の最初の質問が隠れている')
+  await untilLink()
+  // 場所を変える・別れて別の人に会う
+  for (const [at, by] of [[0, 'move'], [2, 'part']]) {
+    const now = linkOf((await story()).session, await story())
+    await follow(by)
+    assert.equal(await sessionId(), now.answers[at].next.id, by)
+    if (by === 'move') await untilLink()
+  }
+
+  // 会話の途中で終わると、続けた会話がまとまって出る
+  await answer('best').catch(() => {})
+  await page.locator('[data-conversation-stop]').click()
+  await page.waitForSelector('[data-conversation-report="trail"]')
+  assert.match(await page.locator('[data-conversation-talks]').innerText(), /[34]/u)
+  const report = await page.locator('[data-conversation-report]').innerText()
+  assert.ok(report.includes(said.thought), '結果に相手の気持ちが出ない')
+  assert.ok(report.includes('空港'), '結果に行った場所が出ない')
+  await checkLayout('結果')
+  const { stays, session, trail } = await story()
+  assert.deepEqual([session, trail], [null, []])
+  assert.equal(stays.first.order[0], 'j1-airport')
+  assert.deepEqual([stays.first.hearts['j1-airport'], stays.first.hearts['j1-airport:f']], [[1], [0]])
+  // 言い直し：まちがえた問いだけを、もう一度する
+  await page.locator('[data-conversation-retry]').click()
+  await settle()
+  assert.equal(await page.locator('[data-conversation-play]').getAttribute('data-conversation-play'), 'practice')
+  await go('conversation')
+  assert.equal(await page.locator('[data-conversation-continue]').count(), 0, '終わったのに、続きが残っている')
+  assert.match(await page.locator('[data-conversation-reach]').innerText(), /[34]\/69/u)
 })
 
 test('町を歩くと、まちがえた問題が別の会話で出て、ぴったりで答えると言い直しがなくなる', async () => {
-  const stay = livedStay('first', 6, ['best', 'miss', 'best', 'best'])
-  await openTown({ stays: { first: stay, second: emptyConversationStay() } })
+  const start = lived('junior', 6, ['best', 'miss', 'best', 'best'])
+  const stay = start.stays.first
+  await openTown(start)
   await page.locator('[data-conversation-walk]').click()
   await waitScreen('conversationPlay')
   const waiting = new Set(stay.queue)
@@ -322,16 +380,21 @@ test('町を歩くと、まちがえた問題が別の会話で出て、ぴっ�
     await answer('best')
     await proceed()
   }
-  await page.waitForSelector('[data-conversation-report="best"]')
+  await page.waitForSelector('[data-conversation-report="trail"]')
   const after = (await story()).stays.first
   assert.ok(after.queue.length < stay.queue.length)
   assert.equal(after.order.length, stay.order.length, '復習では場面が増えない')
 })
 
 test('会った人にまた会いに行くと、2回目のあいさつと前の出来の一言から始まり、別れの一言で終わる', async () => {
-  const stay = livedStay('first', 4)
-  assert.equal(stay.met.helen, 1, '1回だけ会った人で確かめる')
-  await openTown({ stays: { first: stay, second: emptyConversationStay() } })
+  // 1回だけ会った人で確かめる
+  const start = lived('junior', 4)
+  start.stays.first.met.helen = 1
+  await openTown(start)
+  for (const { person } of visitablePeople(start)) {
+    const thought = latestThought(start.stays.first, person)
+    if (thought) assert.ok((await page.locator(`[data-conversation-person="${person}"]`).innerText()).includes(thought), `${person} の気持ちが出ない`)
+  }
   const target = page.locator('[data-conversation-person="helen"]')
   assert.equal(await target.count(), 1)
   await target.click()
@@ -343,49 +406,20 @@ test('会った人にまた会いに行くと、2回目のあいさつと前の�
     if (index === total - 1) assert.match(await chat(), /It was fun talking with you|Thanks for the chat/u)
     await proceed()
   }
-  await page.waitForSelector('[data-conversation-report="best"]')
-  const lived = (await story()).stays.first
-  assert.equal(lived.met.helen, 2)
-  assert.deepEqual(lived.visits, { helen: 1 })
+  await page.waitForSelector('[data-conversation-report="trail"]')
+  const after = (await story()).stays.first
+  assert.equal(after.met.helen, 2)
+  assert.deepEqual(after.visits, { helen: 1 })
 })
 
-test('仲が深まると、待っている人の場面が開き、選んだ言い方ごとの相手の気持ちを見ながら進み、終えると記録からもう一度開ける', async () => {
-  // 会うはずの場面を全部終えても仲が浅い滞在と、同じ場面で仲が深まる言い方を選んだ滞在をくらべる
+test('気持ちだけを選ぶ場面と話題も、一覧から自由に始められ、選んだ言い方ごとの相手の気持ちを見ながら進む', async () => {
   const side = CONVERSATION_SIDES.find((row) => row.id === 'j-hill')
-  const [bond, depth] = Object.entries(side.needs)[0]
-  const farthest = (session) => {
-    const { says } = conversationEpisode(session.episode).moment
-    const far = says.map((row) => row.bonds[bond] ?? 0)
-    return far.indexOf(Math.min(...far))
-  }
-  const until = (feel) => {
-    for (let scenes = 1; scenes <= 32; scenes += 1) {
-      const stay = livedStay('first', scenes, ['best'], feel)
-      if (side.after.every((id) => stay.done[id])) return stay
-    }
-    return null
-  }
-  const apart = until(farthest)
-  const close = until(closest(bond))
-  assert.ok(!openSides('first', apart).some((row) => row.id === side.id) && peopleWithMore('first', apart).includes(side.who), '仲が浅い滞在を作れていない')
-  assert.ok(openSides('first', close).some((row) => row.id === side.id), `仲が ${depth} まで深まった滞在を作れていない`)
-
-  await openTown({ stays: { first: apart, second: emptyConversationStay() } })
-  assert.equal(await page.locator(`[data-conversation-side="${side.id}"]`).count(), 0)
-  assert.equal(await page.locator(`[data-conversation-person="${side.who}"] [data-conversation-more]`).count(), 1, 'まだ話がありそうな人が分からない')
-  assert.equal(await page.locator('[data-conversation-closer]').count(), 1)
-  for (const { person } of visitablePeople('first', apart)) {
-    const thought = latestThought(apart, person)
-    if (thought) assert.ok((await page.locator(`[data-conversation-person="${person}"]`).innerText()).includes(thought), `${person} の気持ちが出ない`)
-  }
-  await checkLayout('仲が浅い町')
-
-  await openTown({ stays: { first: close, second: emptyConversationStay() } })
-  const row = page.locator(`[data-conversation-side="${side.id}"]`)
-  assert.ok((await row.innerText()).includes('Emmaが待っている'))
-  await row.click()
+  await openTown({ level: 'junior' })
+  await page.locator(`[data-conversation-group="${side.place}"] button`).first().click()
+  await checkLayout('場所の一覧を開いた所')
+  await page.locator(`[data-conversation-talk="${side.id}"]`).click()
   await waitScreen('conversationPlay')
-  assert.equal(await page.locator('[data-conversation-choice]').count(), 0, '仲で開く場面に、英語の正しさを問う問題がまざる')
+  assert.equal(await page.locator('[data-conversation-choice]').count(), 0, '気持ちだけを選ぶ場面に、英語の正しさを問う問題がまざる')
   assert.ok((await chat()).includes(side.call))
   for (const [index, step] of side.steps.entries()) {
     await pick(index)
@@ -395,66 +429,22 @@ test('仲が深まると、待っている人の場面が開き、選んだ言�
     if (index === side.steps.length - 1) assert.ok(talk.includes(side.end), '終わりの一文が出ない')
     await proceed()
   }
-  await page.waitForSelector('[data-conversation-report="side"]')
-  assert.equal(await page.locator('[data-conversation-feelings] [data-conversation-thought]').count(), 3)
-  assert.equal(await page.locator('[data-conversation-days]').count(), 0, '仲で開く場面で日数が進んでいる')
-  await checkLayout('仲で開いた場面の結果')
-  await page.locator('[data-conversation-to-town]').click()
-  await waitScreen('conversation')
-  assert.equal(await page.locator(`[data-conversation-side="${side.id}"]`).count(), 0, '終えた場面がまた開いている')
-  await page.locator('[data-conversation-record-toggle]').click()
-  await page.locator(`[data-conversation-record-row="${side.id}"]`).click()
+  assert.equal(await page.locator('[data-conversation-link-answer]').count(), 3)
+
+  await openTown({ level: 'both' })
+  await page.locator('[data-conversation-group="topics"] button').first().click()
+  assert.equal(await page.locator('[data-conversation-group="topics"] [data-conversation-talk]').count(), CONVERSATION_TOPICS.length)
+  await page.locator('[data-conversation-talk="st-owl"]').click()
   await waitScreen('conversationPlay')
-  await reply()
-  assert.equal(await page.locator('[data-conversation-pick]').count(), 3)
+  assert.ok((await chat()).includes(conversationTopic('st-owl').open.en))
+  assert.equal((await answerRow()).total, conversationTopic('st-owl').talks.length)
 })
 
-test('会いに行って仲が深まり、前に終えた場面のさそいが開くと、だれから何と言われたかが結果に出る', async () => {
-  // さそう人が会いに行ける人で、ぴったりで終えていない場面のさそいを、会いに行って開く
-  const found = (() => {
-    for (const stayId of ['first', 'second']) {
-      for (let scenes = 3; scenes < 30; scenes += 1) {
-        const stay = livedStay(stayId, scenes, ['okay'], () => 0)
-        for (const { person } of visitablePeople(stayId, stay)) {
-          let now = stay
-          for (let times = 0; times < 3; times += 1) {
-            const { stay: next, report } = finishSession(now, play(startVisit(stayId, now, person), 'best'))
-            if (report.calls.length) return { stayId, stay: now, person, call: report.calls[0] }
-            now = next
-          }
-        }
-      }
-    }
-    return null
-  })()
-  assert.ok(found, 'さそいが開く滞在を作れない')
-  await openTown({ stay: found.stayId, stays: { first: emptyConversationStay(), second: emptyConversationStay(), [found.stayId]: found.stay } })
-  await page.locator(`[data-conversation-person="${found.person}"]`).click()
-  await waitScreen('conversationPlay')
-  const { total } = await answerRow()
-  for (let index = 0; index < total; index += 1) {
-    await answer('best')
-    await proceed()
-  }
-  await page.waitForSelector('[data-conversation-report]')
-  const calls = await page.locator('[data-conversation-calls]').innerText()
-  assert.ok(calls.includes(found.call.line.en) && calls.includes(conversationEpisode(found.call.to).title), 'さそいのせりふと行き先が出ない')
-  await checkLayout('さそわれた結果')
-  // 町では、日数を待たずに開いた行き先に、だれのさそいかが付く
-  await page.locator('[data-conversation-to-town]').click()
-  await waitScreen('conversation')
-  const lived = (await story()).stays[found.stayId]
-  const opened = new Set(openScenes(found.stayId, lived).map((scene) => scene.id))
-  for (const invite of openInvites(found.stayId, lived).filter((item) => opened.has(item.to))) {
-    assert.equal(await page.locator(`[data-conversation-scene="${invite.to}"]`).count(), 1)
-  }
-})
-
-test('前の版で保存した記録（気持ちも会いに行った回数もない）を読み戻しても、滞在と途中の会話の続きから使える', async () => {
-  const lived = livedStay('first', 6, ['best', 'miss', 'best'])
-  const { hearts: _hearts, visits: _visits, ...oldStay } = lived
-  const { hearts: _none, visits: _zero, ...oldEmpty } = emptyConversationStay()
-  const { picks: _picks, ...oldSession } = startScene('first', lived, openScenes('first', lived)[0].id, { seed: 7 })
+test('前の版で保存した記録（気持ちも会いに行った回数もない）を読み戻しても、滞在と途中の会話の続きから使え、つなぎで次へ進む', async () => {
+  const start = lived('junior', 6, ['best', 'miss', 'best'])
+  const { hearts: _hearts, visits: _visits, seen: _seen, ...oldStay } = start.stays.first
+  const { hearts: _none, visits: _zero, seen: _once, ...oldEmpty } = start.stays.second
+  const { picks: _picks, link: _link, by: _by, taken: _taken, topic: _topic, ...oldSession } = startScene(start, levelScenes('junior')[6].id, { seed: 7 })
   // 前の版は、最後の問題に答えた所で途中の会話が終わった
   oldSession.items = oldSession.items.filter((item) => item.type === 'turn' || item.type === 'again')
   const oldStory = { stay: 'first', showJa: true, stays: { first: oldStay, second: oldEmpty }, session: { ...oldSession, answers: oldSession.items.map(() => 'best'), cursor: oldSession.items.length - 1 } }
@@ -479,28 +469,20 @@ test('前の版で保存した記録（気持ちも会いに行った回数も�
   await page.reload()
   await boot()
   await go('conversation')
-  assert.deepEqual((await story()).stays.first, { ...lived, hearts: {}, visits: {} }, '前の版の滞在の記録が変わっている')
+  assert.deepEqual((await story()).stays.first, { ...start.stays.first, hearts: {}, visits: {} }, '前の版の滞在の記録が変わっている')
   await page.locator('[data-conversation-continue]').click()
   await waitScreen('conversationPlay')
   await proceed()
   await pick(0)
   await proceed()
-  await page.waitForSelector('[data-conversation-report="best"]')
+  await follow('move')
+  assert.equal((await story()).level, 'junior')
   assert.equal((await story()).stays.first.order.length, 7)
 })
 
-test('聞き返す・意味を聞く・考える時間をもらう は、その言い方を学ぶまで出ず、学ぶと使える', async () => {
-  await openTown()
-  assert.deepEqual(await page.locator('[data-conversation-skill]').evaluateAll((rows) => rows.map((row) => row.dataset.ready)), ['false', 'false', 'false'])
-  await page.locator('[data-conversation-scene]').first().click()
-  await waitScreen('conversationPlay')
-  for (const name of ['slow', 'think', 'meaning']) assert.equal(await page.locator(`[data-conversation-${name}]`).count(), 0, name)
-
-  // 2つ目の滞在では、最初から全部使える
-  await openTown({ stay: 'second', showJa: false })
-  assert.deepEqual(await page.locator('[data-conversation-skill]').evaluateAll((rows) => rows.map((row) => row.dataset.ready)), ['true', 'true', 'true'])
-  await page.locator('[data-conversation-scene="s1-return"]').click()
-  await waitScreen('conversationPlay')
+test('聞き返す・意味を聞く・考える時間をもらう は、最初から全部使える', async () => {
+  await openTown({ showJa: false, session: startScene(emptyConversationStory(), 's1-return') })
+  await go('conversationPlay')
   assert.equal(await page.locator('[data-conversation-ja]').count(), 0, '和訳を消しているのに出ている')
   await page.locator('[data-conversation-meaning]').click()
   assert.ok(await page.locator('[data-conversation-ja]').count() > 0, '意味を聞いても和訳が出ない')
@@ -527,34 +509,27 @@ test('聞き返す・意味を聞く・考える時間をもらう は、その�
   assert.equal((await story()).showJa, true)
 })
 
-test('滞在が進んだ町は、行き先・会った人・記録が並び、記録から場面をもう一度開ける', async () => {
-  const stays = { first: livedStay('first', 22, ['best', 'okay', 'best', 'miss', 'best']), second: emptyConversationStay() }
-  await openTown({ stays })
-  assert.ok(await page.locator('[data-conversation-scene]').count() >= 3)
+test('会話を重ねた入口は、した会話・行った場所・会った人が並び、範囲を変えると選べる会話が入れかわる', async () => {
+  const start = keepTalking('both', 60, random(9), () => {}, ['best', 'best', 'okay', 'miss'])
+  await openTown(start)
+  const talks = async () => Number((await page.locator('[data-conversation-reach]').innerText()).match(/(\d+)\/143/u)[1])
+  assert.equal(await talks(), 60)
   assert.ok(await page.locator('[data-conversation-person]').count() >= 8)
-  // 行き先に出す問題の数（場面の問題＋途中の復習）は、開いた会話の問題の数と同じ
-  const row = page.locator('[data-conversation-scene]').first()
-  const [, own, review = '0'] = (await row.innerText()).match(/・(\d+)問(?:＋復習(\d+)問)?/u)
-  const planned = startScene('first', stays.first, await row.getAttribute('data-conversation-scene')).items
-  const place = conversationEpisode(await row.getAttribute('data-conversation-scene'))
-  assert.equal(Number(own), episodeQuestions(place))
-  assert.equal(planned.filter((entry) => entry.type !== 'again').length, place.items.length)
-  assert.equal(Number(review), planned.filter((entry) => entry.type === 'again').length)
-  await checkLayout('進んだ町')
-  await page.locator('[data-conversation-record-toggle]').click()
-  assert.equal(await page.locator('[data-conversation-record-row]').count(), 22)
-  await checkLayout('滞在の記録')
-  await page.locator('[data-conversation-record-row="j1-store"]').click()
-  await waitScreen('conversationPlay')
-  const { item, total } = await answerRow()
-  assert.equal(item.type, 'turn')
-  assert.equal(total, conversationEpisode('j1-store').items.length, 'もう一度開いた場面に、寄り道の復習がまざる')
-  // もう一方の滞在に切り替えても、進み具合は別々に残る
-  await openTown({ stays })
-  await page.locator('[data-conversation-stay="second"]').click()
-  assert.equal(await page.locator('[data-conversation-day]').getAttribute('data-conversation-day'), '1')
-  await page.locator('[data-conversation-stay="first"]').click()
-  assert.notEqual(await page.locator('[data-conversation-day]').getAttribute('data-conversation-day'), '1')
+  await checkLayout('会話を重ねた入口')
+  await page.locator('[data-conversation-level="junior"]').click()
+  assert.ok((await page.locator('[data-conversation-reach]').innerText()).includes('/69'))
+  assert.equal(await page.locator('[data-conversation-group="hotel"]').count(), 0, '高校受験の範囲に、大学受験の場所が出る')
+  await page.locator('[data-conversation-level="senior"]').click()
+  assert.ok((await page.locator('[data-conversation-reach]').innerText()).includes('/74'))
+  // 長く続けたあとの結果も、一覧を少しずつ出してはみ出さない
+  await openTown({ ...start, session: startTopic('jt-pets', 'leo') })
+  await go('conversationPlay')
+  await page.locator('[data-conversation-stop]').click()
+  await page.waitForSelector('[data-conversation-report="trail"]')
+  assert.match(await page.locator('[data-conversation-talks]').innerText(), /60/u)
+  await page.locator('[data-conversation-list="feelings"] button').first().click()
+  await settle()
+  await checkLayout('長い結果')
 })
 
 test('表現の一覧は、働きごとに全部の表現が並び、押した表現の会話を練習して一覧へ戻る', async () => {
@@ -582,9 +557,9 @@ test('表現の一覧は、働きごとに全部の表現が並び、押した�
   await page.locator('[data-conversation-choice]').filter({ hasText: turn.choices.find((choice) => choice.grade === 'best').en }).click()
   await settle()
   await page.locator('[data-conversation-panel] [data-conversation-next]').click()
-  await page.waitForSelector('[data-conversation-report="best"]')
-  assert.equal((await story()).session, null, '一覧からの練習が、滞在の途中の会話に入っている')
-  await page.locator('[data-conversation-to-town]').click()
+  await page.waitForSelector('[data-conversation-report="practice"]')
+  assert.equal((await story()).session, null, '一覧からの練習が、途中の会話に入っている')
+  await page.locator('[data-conversation-leave]').click()
   await waitScreen('conversationExpressions')
   assert.equal(await page.locator('[data-conversation-stage="senior"]').getAttribute('aria-selected'), 'true')
 })
@@ -614,14 +589,13 @@ test('気持ちの選択は、いちばん長いものでも、3つの言い方�
   const episode = longest(CONVERSATION_EPISODES.map((row) => [row, size(row.moment)]))
   const side = longest(CONVERSATION_SIDES.map((row) => [row, Math.max(...row.steps.map(size))]))
   const at = side.steps.map(size).indexOf(Math.max(...side.steps.map(size)))
-  const stayOf = (id) => (id.startsWith('j') ? 'first' : 'second')
-  const scene = play(startScene(stayOf(episode.id), emptyConversationStay(), episode.id, { seed: 3 }), 'best', 0)
+  const scene = play(startScene(emptyConversationStory(), episode.id, { seed: 3 }), 'best', 0)
   const sessions = [
-    [episode.id, { ...scene, picks: [] }],
-    [side.id, { ...startSide(side.stay, side.id), picks: Array(at).fill(0), cursor: at }],
+    [episode.id, { ...scene, picks: [], cursor: scene.items.length }],
+    [side.id, { ...startSide(side.id), picks: Array(at).fill(0), cursor: at }],
   ]
   for (const [name, session] of sessions) {
-    await openTown({ stay: session.stay, session })
+    await openTown({ session })
     await go('conversationPlay')
     await checkLayout(`${name} の相手のせりふ`)
     await reply()
@@ -629,10 +603,32 @@ test('気持ちの選択は、いちばん長いものでも、3つの言い方�
     const boxes = await page.locator('[data-conversation-pick]').evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect()).map(({ top, bottom }) => ({ top, bottom })))
     assert.equal(boxes.length, 3)
     assert.ok(boxes[0].top > 0 && Math.max(...boxes.map((box) => box.bottom)) <= 740, `${name}: 選ぶ言い方が画面の外にある`)
-    assert.ok(sessionBlocks(session, emptyConversationStay()).length > 0)
     await page.locator('[data-conversation-pick="2"]').click()
     await settle()
     await page.locator('[data-conversation-other-thoughts]').last().click()
     await checkLayout(`${name} の相手の気持ち`)
+  }
+})
+
+test('つなぎは、いちばん長いものでも、3つの返事が和訳つきで全部見える所にあり、相手の質問も見えている', async () => {
+  const empty = { ...emptyConversationStory(), level: 'both' }
+  const talks = [
+    ...levelScenes('both').filter(({ id }) => CONVERSATION_ASKS[id] && CONVERSATION_ENTERS[id]),
+    ...CONVERSATION_TOPICS.flatMap((topic) => topicPeople(topic).map((person) => ({ kind: 'topic', id: topic.id, person }))),
+  ]
+  const rows = talks.flatMap((talk) => [1, 2, 3, 4].map((seed) => {
+    const session = play(startTalk(empty, talk, { seed }), 'best', seed % 3)
+    const { question, answers } = linkOf(session, empty)
+    const lines = (text, width) => Math.ceil(text.length / width)
+    return { talk, session, size: answers.reduce((sum, row) => sum + lines(row.en, 34) * 26 + lines(row.ja, 26) * 19, 0) + lines(question.en, 26) * 31 }
+  })).sort((a, b) => b.size - a.size)
+  for (const { talk, session } of rows.slice(0, 8)) {
+    await openTown({ session })
+    await go('conversationPlay')
+    await checkLayout(`${talk.id} のつなぎ`)
+    const boxes = await page.locator('[data-conversation-link-answer]').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().bottom))
+    assert.equal(boxes.length, 3)
+    assert.ok(Math.max(...boxes) <= 740, `${talk.id}: 返事が画面の外にある ${boxes}`)
+    assert.ok(await visibleInChat('[data-conversation-line] [lang="en"]'), `${talk.id}: 質問が見えていない`)
   }
 })
