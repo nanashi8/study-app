@@ -329,3 +329,88 @@ test('記録の保存：端末の保存・進捗コード・同期・記録の�
   assert.deepEqual(nextGrammarDiagnosticRound(restored), nextGrammarDiagnosticRound(record))
   assert.equal(summarizeGrammarDiagnostic(restored).answered, 10)
 })
+
+// 記録を消すと回の番号・履歴・学習の記録が最初に戻る。それでも同じ問題の組にならないこと（requests/2026-12-25-grammar-diagnostic-reset-seed.json）。
+const askAll = (record) => {
+  const firsts = []
+  const seconds = []
+  for (let guard = 0; guard < 40; guard += 1) {
+    const ids = nextGrammarDiagnosticRound(record)
+    if (!ids.length) break
+    for (const id of ids) {
+      const isSecond = Boolean(record.current.units[keyOf(getGrammar(id))]?.first)
+      ;(isSecond ? seconds : firsts).push(id)
+      record = recordGrammarDiagnosticAnswer(record, id, false)
+    }
+  }
+  return { firsts, seconds }
+}
+
+for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
+  test(`${scope.label}：記録を消して始め直すと、全${EXPECTED_UNITS[scope.id]}単元の1問目も2問目も、種ごとに問題が変わる`, () => {
+    const seeds = Array.from({ length: 30 }, (_, index) => (index + 1) * 104729)
+    const runs = seeds.map((seed) => askAll(startGrammarDiagnostic(null, scope.id, 0, seed)))
+    for (const slot of ['firsts', 'seconds']) {
+      const byUnit = new Map()
+      for (const run of runs) {
+        assert.equal(run[slot].length, EXPECTED_UNITS[scope.id])
+        for (const id of run[slot]) {
+          const key = keyOf(getGrammar(id))
+          byUnit.set(key, (byUnit.get(key) ?? new Set()).add(id))
+        }
+      }
+      assert.equal(byUnit.size, EXPECTED_UNITS[scope.id])
+      for (const [key, ids] of byUnit) assert.ok(ids.size >= 8, `${key} の${slot}が30回で${ids.size}通りしかない`)
+      // 続けて2回始め直したときに同じ問題になる単元は、平均で1割まで（単元に選択問題が18問ある）。
+      let same = 0
+      for (let index = 1; index < runs.length; index += 1) {
+        const before = new Set(runs[index - 1][slot])
+        same += runs[index][slot].filter((id) => before.has(id)).length
+      }
+      const rate = same / ((runs.length - 1) * EXPECTED_UNITS[scope.id])
+      assert.ok(rate <= 0.1, `${scope.id} の${slot}で同じ問題が${(rate * 100).toFixed(1)}%`)
+    }
+  })
+}
+
+test('アプリの記録の消去のあとに始め直すと、問題の組が変わる。途中の回の続きは変わらない', async () => {
+  const { useStore } = await import('../src/store/useStore.js')
+  for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
+    const sets = []
+    for (let time = 0; time < 5; time += 1) {
+      useStore.getState().resetProgress()
+      assert.deepEqual(useStore.getState().grammarDiagnostic, { current: null, history: [] })
+      useStore.getState().startGrammarDiagnostic(scope.id)
+      const { grammarDiagnostic: record, srs } = useStore.getState()
+      const ids = nextGrammarDiagnosticRound(record, { srs })
+      assert.deepEqual(nextGrammarDiagnosticRound(JSON.parse(JSON.stringify(record)), { srs }), ids)
+      sets.push(ids.join())
+    }
+    assert.equal(new Set(sets).size, sets.length, `${scope.id} で消去のあとに同じ問題の組が出た`)
+  }
+  useStore.getState().resetProgress()
+})
+
+// 直す前の版（bfae00fa）が、高校入試の第1回の最初の区切りに出した10問。
+const OLD_FIRST_ROUND = [
+  'gr_auto_5_be_plural_006',
+  'gr_auto_5_third_present_018',
+  'gr_auto_5_pronoun_029',
+  'gr_exam_eiken_5_demonstrative_1_008',
+  'gr_auto_5_do_question_031',
+  'gr_auto_5_wh_030',
+  'gr_5_prep_x1',
+  'gr_5_lets_1',
+  'gr_more_5_prog_01',
+  'gr_5_pl_x1',
+]
+
+test('種を持たない前の版の途中の回は、直す前と同じ問題で続く。壊れた種は使わない', () => {
+  const current = { scope: 'high', attempt: 0, startedDay: 0, units: {} }
+  const old = nextGrammarDiagnosticRound({ current, history: [] })
+  assert.deepEqual(old, OLD_FIRST_ROUND)
+  for (const seed of [-1, 1.5, 'x', 0x100000000]) {
+    assert.equal(normalizeGrammarDiagnostic({ current: { ...current, seed }, history: [] }).current.seed, null)
+  }
+  assert.equal(normalizeGrammarDiagnostic({ current: { ...current, seed: 7 }, history: [] }).current.seed, 7)
+})

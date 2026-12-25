@@ -72,7 +72,7 @@ export function grammarDiagnosticUsage(record) {
   return { counts, patterns }
 }
 
-// 回ごとに並びを変えるための小さな混ぜ方（同じ回・同じ問題なら同じ値）。
+// 回ごとに並びを変えるための小さな混ぜ方（同じ回・同じ種・同じ問題なら同じ値）。
 function mix(text) {
   let hash = 2166136261
   for (let index = 0; index < text.length; index += 1) {
@@ -82,9 +82,17 @@ function mix(text) {
   return hash >>> 0
 }
 
+// mix だけだと、種を変えても小さい値になる問題が片寄る（had better は18問あるのに30回で7通り）ので、もう一度散らす。
+function scatter(value) {
+  let hash = value
+  hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b)
+  hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35)
+  return (hash ^ (hash >>> 16)) >>> 0
+}
+
 // 単元の問題から1問を選ぶ。前の回までに出していない問題（出した回数の少ない問題）を先に、
 // その中で前の回に出していない型、早く解ける選択問題、まだ答えたことのない問題の順に選ぶ。
-export function pickGrammarDiagnosticQuestion(unit, { attempt = 0, slot = 0, srs = {}, exclude = [], usage = null } = {}) {
+export function pickGrammarDiagnosticQuestion(unit, { attempt = 0, seed = null, slot = 0, srs = {}, exclude = [], usage = null } = {}) {
   const all = grammarPracticeByTopic(unit.level, unit.topic).filter((item) => !exclude.includes(item.id))
   if (!all.length) return null
   const counts = usage?.counts ?? new Map()
@@ -94,7 +102,7 @@ export function pickGrammarDiagnosticQuestion(unit, { attempt = 0, slot = 0, srs
     patterns.has(grammarVariationKey(item)) ? 1 : 0,
     grammarQuestionType(item) === 'choice' ? 0 : 1,
     srs[item.id] ? 1 : 0,
-    mix(`${attempt}:${slot}:${item.id}`),
+    seed == null ? mix(`${attempt}:${slot}:${item.id}`) : scatter(mix(`${seed}:${attempt}:${slot}:${item.id}`)),
   ]
   const better = (a, b) => {
     for (let index = 0; index < a.length; index += 1) if (a[index] !== b[index]) return a[index] < b[index]
@@ -112,6 +120,10 @@ export function pickGrammarDiagnosticQuestion(unit, { attempt = 0, slot = 0, srs
 export { emptyGrammarDiagnostic }
 
 const HISTORY_LIMIT = 50
+
+// 問題の選び方の種（符号なし32bit整数）。
+const isSeed = (value) => Number.isInteger(value) && value >= 0 && value <= 0xffffffff
+const newSeed = () => Math.floor(Math.random() * 0x100000000)
 
 function normalizeUnits(units) {
   if (!units || typeof units !== 'object') return {}
@@ -146,6 +158,8 @@ export function normalizeGrammarDiagnostic(value) {
         scope: value.current.scope,
         attempt: Number.isSafeInteger(value.current.attempt) ? value.current.attempt : 0,
         startedDay: Number.isFinite(value.current.startedDay) ? value.current.startedDay : 0,
+        // 種を持たない前の版の途中の回は null のまま続ける。
+        seed: isSeed(value.current.seed) ? value.current.seed : null,
         units: normalizeUnits(value.current.units),
       }
     : null
@@ -153,13 +167,15 @@ export function normalizeGrammarDiagnostic(value) {
 }
 
 // 新しい回を始める。回の番号は、これまでのどの回よりも大きくする（途中の回も履歴に残っている）。
-export function startGrammarDiagnostic(record, scopeId, day = 0) {
+// 種は回ごとに乱数で決める。記録を消すと回の番号も履歴も最初に戻るので、種がないと毎回同じ問題になる。
+// 種は受けている回の記録に残し、途中で閉じても同じ問題の続きから解けるようにする。
+export function startGrammarDiagnostic(record, scopeId, day = 0, seed = newSeed()) {
   const base = normalizeGrammarDiagnostic(record)
   if (!grammarDiagnosticScope(scopeId)) return base
   const used = [...base.history.map((entry) => entry.attempt), base.current?.attempt ?? -1]
   return {
     ...base,
-    current: { scope: scopeId, attempt: Math.max(-1, ...used) + 1, startedDay: day, units: {} },
+    current: { scope: scopeId, attempt: Math.max(-1, ...used) + 1, startedDay: day, seed, units: {} },
   }
 }
 
@@ -189,6 +205,7 @@ export function nextGrammarDiagnosticRound(record, { srs = {} } = {}) {
     .filter((unit) => grammarDiagnosticVerdict(current.units[unit.key]) === 'pending')
     .map((unit) => pickGrammarDiagnosticQuestion(unit, {
       attempt: current.attempt,
+      seed: current.seed,
       slot: 1,
       srs,
       exclude: [current.units[unit.key].first.id],
@@ -197,7 +214,7 @@ export function nextGrammarDiagnosticRound(record, { srs = {} } = {}) {
   const firsts = units
     .filter((unit) => !current.units[unit.key]?.first)
     .slice(0, GRAMMAR_DIAGNOSTIC_ROUND)
-    .map((unit) => pickGrammarDiagnosticQuestion(unit, { attempt: current.attempt, slot: 0, srs, usage }))
+    .map((unit) => pickGrammarDiagnosticQuestion(unit, { attempt: current.attempt, seed: current.seed, slot: 0, srs, usage }))
   return [...seconds, ...firsts].filter(Boolean).map((item) => item.id)
 }
 
