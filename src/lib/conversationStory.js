@@ -513,7 +513,7 @@ const stepBlocks = (current, index) => {
   return [
     ...cueBlocks(`m${index}`, step.cue),
     ...(said
-      ? [speech(`m${index}-me`, 'you', said), speech(`m${index}-re`, step.partner, said.reply), { key: `p${index}`, type: 'picked', index }]
+      ? [{ ...speech(`m${index}-me`, 'you', said), tone: 'best', pick: index }, speech(`m${index}-re`, step.partner, said.reply), { key: `p${index}`, type: 'picked', index }]
       : []),
   ]
 }
@@ -599,7 +599,7 @@ function linkBlocks(current, story) {
   return [
     narration('l-scene', scene),
     speech('l-ask', asker, question),
-    ...(said ? [speech('l-me', 'you', said), ...(said.reply ? [speech('l-re', asker, said.reply)] : [])] : []),
+    ...(said ? [{ ...speech('l-me', 'you', said), tone: 'best', link: { said, others: answers.filter((row) => row !== said) } }, ...(said.reply ? [speech('l-re', asker, said.reply)] : [])] : []),
   ]
 }
 
@@ -650,7 +650,7 @@ const REVIEW_LEAD = {
 
 /**
  * これまでの会話を、画面に出す並びにする。story は、この会話を始める前の記録（仲で変わる続きと、次の会話へのつなぎに使う）。
- *   scene … 場面の説明、line … 相手のせりふ、mine … 自分のせりふ（fault があれば、まずい答え。押すと解説を開く）、
+ *   scene … 場面の説明、line … 相手のせりふ、mine … 自分のせりふ（tone があれば、選んだ応答。出来で色を変え、押すと解説を開く）、
  *   answered … 答え終えた問題の区切り（画面には出さない）、picked … 気持ちを選び終えた所（相手の気持ちを見る所）
  */
 export function sessionBlocks(current, story = emptyConversationStory()) {
@@ -691,10 +691,12 @@ export function sessionBlocks(current, story = emptyConversationStory()) {
     }
     const answer = current.answers[index]
     if (answer) {
-      // まずい答え（惜しい・意味がちがう）は、自分の吹き出しに問題の番号を付ける。画面は色を変え、押すと解説を開く。
-      const faulty = ['okay', 'miss'].includes(answerGrade(answer))
-      blocks.push(...answerBlocks(`q${index}`, item, content, answer)
-        .map((block) => (faulty && block.key === `q${index}-me` ? { ...block, fault: index } : block)))
+      // 自分の応答には、出来（tone）・問題の番号・言った言い方を付ける。画面は出来で色を変え、押すと解説を開く。言い直した文は、ぴったりの言い方。
+      blocks.push(...answerBlocks(`q${index}`, item, content, answer).map((block) => {
+        if (block.type !== 'mine') return block
+        const said = block.key === `q${index}-me` ? answer : 'best'
+        return { ...block, tone: answerGrade(said), review: index, said }
+      }))
       blocks.push({ key: `a${index}`, type: 'answered', index })
     }
   })

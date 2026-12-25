@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-25-conversation-answer-colors",
+  "title": "会話表現の自分の応答を、誤り＝赤・正しい＝緑・どちらとも言えない＝黄にし、押すと解説を出す",
+  "asked": [
+    "誤った応答は赤\n正しい応答は緑\nどちらとも言えないものは黄色にして\nタップしたら解説がでるようにしなさい。"
+  ],
+  "sessions": [
+    "9b190d07-38da-4a1c-b0cc-5e7992593223"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "tones-data",
+      "text": "選んだ応答の全部が、出来（正しい・どちらとも言えない・誤り）と解説を持つ",
+      "population": "場面の365問・別の会話の復習365問・会話を続ける問いと話題の問い654問の、全部の言い方と「わからない」",
+      "check": "node --test tests/conversation-story-thoughts.test.mjs",
+      "status": "done",
+      "progress": "1,384問（365＋365＋654）の全部の言い方と「わからない」で出る応答の吹き出し7,196個（正しい3,500・どちらとも言えない1,293・誤り2,403）の全部に、出来と解説がある"
+    },
+    {
+      "id": "tones-screen",
+      "text": "正しい応答は緑・どちらとも言えない（惜しい）応答は黄・誤った応答は赤になり、押すと解説が開く。気持ちの選択と次の会話を選ぶ返事（どれも正しい）も緑で、解説が開く",
+      "population": "会話の画面の自分の応答の全種類（問題・言い直し・気持ちの選択・つなぎ）",
+      "check": "node --test tests/conversation-story-screen.test.mjs",
+      "status": "done",
+      "progress": "375pxの画面で、問題の3つの出来・気持ちの選択・つなぎの返事の全種類を押し、色と解説を確かめた。部品は1つ（Bubble）"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開版で確かめる",
+      "population": "公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone での全教材監査と公開"
+    }
+  ]
+}

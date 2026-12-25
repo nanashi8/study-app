@@ -2,10 +2,10 @@
 // （requests/2026-12-23-conversation-flow-relations.json の partner-thoughts）。
 //   ・全問と、別の会話の復習の全問の、3つの言い方と「わからない」の全部に、相手の気持ちがある
 //   ・気持ちの選択（場面の終わりと、気持ちだけを選ぶ場面の3段）の3つの言い方の全部に、相手の気持ちがある
-//   ・まずい答えの吹き出しだけに解説が付く（requests/2026-12-24-conversation-tap-explanation.json の fault-bubbles-data）
+//   ・自分の応答の吹き出しは全部、出来の色と解説を持つ（requests/2026-12-25-conversation-answer-colors.json の tones-data）
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { CONVERSATION_EPISODES, CONVERSATION_TOPIC_TALKS, CONVERSATION_TURNS } from '../src/data/conversation/index.js'
+import { CONVERSATION_EPISODES, CONVERSATION_TALKS, CONVERSATION_TOPIC_TALKS, CONVERSATION_TURNS } from '../src/data/conversation/index.js'
 import { CONVERSATION_UNKNOWN_THOUGHTS } from '../src/data/conversation/greetings.js'
 import { CONVERSATION_PEOPLE } from '../src/data/conversation/people.js'
 import { CONVERSATION_SIDES } from '../src/data/conversation/sides.js'
@@ -57,34 +57,31 @@ test('話題の会話の全問で、どの言い方にも「わからない」�
   }
 })
 
-test('まずい答え（惜しい・意味がちがう）の自分の吹き出しだけに解説が付き、理由・相手の気持ち・ぴったりの言い方がそろう', () => {
-  let count = 0
-  for (const turn of CONVERSATION_TURNS) {
-    for (const type of ['turn', 'again']) {
-      const start = { ...startPractice([turn.id]), kind: type === 'turn' ? 'practice' : 'walk', items: [{ type, id: turn.id }] }
-      const { choices } = type === 'turn' ? turn : turn.again
-      for (const answer of ['best', 'okay', 'miss', 'unknown']) {
-        const where = `${turn.id} ${type} ${answer}`
-        const session = answerSession(start, answer)
-        const faults = sessionBlocks(session).filter((block) => block.fault !== undefined)
-        count += 1
-        if (answer === 'best' || answer === 'unknown') {
-          assert.equal(faults.length, 0, where)
-          continue
-        }
-        const said = choices.find((choice) => choice.grade === answer)
-        assert.deepEqual(faults.map((block) => [block.type, block.en, block.fault]), [['mine', said.en, 0]], where)
-        const review = reviewOf(session, 0)
-        assert.equal(review.answer, answer, where)
-        assert.equal(review.thought, said.thought, where)
-        for (const grade of [answer, 'best']) {
-          const row = review.choices.find((choice) => choice.grade === grade)
-          for (const field of ['en', 'ja', 'why']) assert.ok(row[field]?.trim(), `${where}: ${grade} の ${field} がない`)
-        }
+test('自分の応答の吹き出しは全部、出来（正しい・どちらとも言えない・誤り）と解説を持つ：全問の、どの言い方にも「わからない」にも', () => {
+  const contents = [
+    ...CONVERSATION_TURNS.flatMap((turn) => [['turn', turn, turn.choices], ['again', turn, turn.again.choices]]),
+    ...CONVERSATION_TALKS.map((talk) => ['talk', talk, talk.choices]),
+  ]
+  const count = { best: 0, okay: 0, miss: 0 }
+  for (const [type, { id }, choices] of contents) {
+    const start = { ...startPractice([id]), kind: type === 'again' ? 'walk' : 'practice', items: [{ type, id }] }
+    for (const answer of [...choices.map(({ key }) => key), 'unknown']) {
+      const where = `${id} ${type} ${answer}`
+      const session = answerSession(start, answer)
+      const cues = new Set(sessionBlocks(start).map(({ key }) => key))
+      const mine = sessionBlocks(session).filter((block) => block.type === 'mine' && block.key.startsWith('q0-') && !cues.has(block.key))
+      if (answer !== 'unknown') assert.equal(mine[0]?.said, answer, where)
+      for (const block of mine) {
+        const said = reviewOf(session, block.review).choices.find((choice) => choice.key === block.said)
+        assert.deepEqual([block.en, block.tone], [said.en, said.grade], where)
+        assert.ok(said.ja.trim() && (said.why ?? said.thought)?.trim(), `${where}: 解説がない`)
+        if (block.tone !== 'best') assert.ok(said.why.trim() && said.thought.trim(), where)
+        count[block.tone] += 1
       }
     }
   }
-  assert.equal(count, 365 * 2 * 4)
+  console.log(`応答の吹き出し：正しい ${count.best}・どちらとも言えない ${count.okay}・誤り ${count.miss}`)
+  assert.ok(count.okay >= 365 * 2 + 563 && count.best > count.okay && count.miss > count.okay)
 })
 
 test('「わからない」と言われた気持ちが、会話の相手になる役どころの全部にある', () => {

@@ -33,6 +33,8 @@ import { answerFor, keepTalking, play, random } from './conversation-story-play.
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTH = 375
+const FAULT = '[data-conversation-tone="okay"], [data-conversation-tone="miss"]'
+const COLORS = { best: 'rgb(4, 120, 87)', okay: 'rgb(250, 204, 21)', miss: 'rgb(220, 38, 38)' }
 let vite
 let browser
 let page
@@ -152,12 +154,12 @@ async function answer(grade, route = 0) {
   await flow()
 }
 
-/** 解説は常には出ていない。まずい答えの吹き出しだけ色が変わり、押すと解説が開き、もう一度押すと閉じる。 */
+/** 解説は常には出ていない。応答の吹き出しは出来で色が変わり、押すと解説が開き、もう一度押すと閉じる。 */
 async function checkFault(grade, choices) {
   assert.equal(await page.locator('[data-conversation-review]').count(), 0, '押す前に解説が出ている')
-  const bubble = page.locator('[data-conversation-fault]').last()
-  assert.equal(await bubble.getAttribute('data-conversation-fault'), grade)
-  assert.equal(await bubble.evaluate((element) => getComputedStyle(element).backgroundColor), { okay: 'rgb(180, 83, 9)', miss: 'rgb(190, 18, 60)' }[grade])
+  const bubble = page.locator(FAULT).last()
+  assert.equal(await bubble.getAttribute('data-conversation-tone'), grade)
+  assert.equal(await bubble.evaluate((element) => getComputedStyle(element).backgroundColor), COLORS[grade])
   const [said, best] = [grade, 'best'].map((name) => choices.find((choice) => choice.grade === name))
   assert.ok((await bubble.innerText()).includes(said.en))
   await bubble.click()
@@ -272,7 +274,7 @@ test('英語アプリのホームから入り、範囲を選んで場面を始�
   const [miss, best] = ['miss', 'best'].map((grade) => turns[0].choices.find((choice) => choice.grade === grade))
   const talk = await chat()
   for (const text of [miss.en, miss.reply.en, best.en, best.reply.en]) assert.ok(talk.includes(text), `「${text}」が会話に出ない`)
-  assert.equal(await page.locator('[data-conversation-fault]').count(), 1, '言い直しの吹き出しまで色が変わっている')
+  assert.equal(await page.locator(FAULT).count(), 1, '言い直しの吹き出しまで色が変わっている')
   await checkFault('miss', turns[0].choices)
   await checkLayout('まちがえたあと')
 
@@ -304,7 +306,7 @@ test('英語アプリのホームから入り、範囲を選んで場面を始�
       await waitScreen('conversationPlay')
       assert.equal((await answerRow()).cursor, cursor + 1)
     } else {
-      assert.equal(await page.locator('[data-conversation-fault]').count(), faults, 'ぴったり・わからないで吹き出しの色が変わっている')
+      assert.equal(await page.locator(FAULT).count(), faults, 'ぴったり・わからないで吹き出しの色が変わっている')
     }
     if (grade === 'unknown') assert.ok((await chat()).includes('You can say'), '「わからない」で相手が言い方を教えない')
   }
@@ -556,6 +558,52 @@ test('せりふの和訳は、押したせりふにだけ出て、もう一度�
   assert.equal(await page.locator('[data-conversation-show-ja]').count(), 0)
 })
 
+test('正しい応答は緑・惜しい応答は黄・誤った応答は赤になり、気持ちの選択と次の会話を選ぶ返事も含めて、押すとどれも解説が開く', async () => {
+  const session = startScene(emptyConversationStory(), 'j1-airport')
+  await openTown({ level: 'junior', session })
+  await go('conversationPlay')
+  const seen = new Set()
+  const grades = ['miss', 'okay', 'best']
+  const each = async (label) => {
+    for (const [tone, color] of Object.entries(COLORS)) {
+      const rows = page.locator(`[data-conversation-tone="${tone}"]`)
+      for (let index = 0; index < await rows.count(); index += 1) {
+        const bubble = rows.nth(index)
+        assert.equal(await bubble.evaluate((element) => getComputedStyle(element).backgroundColor), color, `${label} ${tone}`)
+        assert.equal(await page.locator('[data-conversation-review]').count(), 0, `${label}: 押す前に解説が出ている`)
+        await bubble.click()
+        const text = await page.locator('[data-conversation-review]').innerText()
+        assert.ok(text.trim().split('\n').length >= 2, `${label} ${tone}: 解説の中身がない（${text}）`)
+        await checkLayout(`${label} ${tone} の解説`)
+        await bubble.click()
+        seen.add(tone)
+      }
+    }
+  }
+  for (const grade of grades) await answer(grade)
+  await each('問題')
+  assert.deepEqual([...seen].sort(), ['best', 'miss', 'okay'])
+  await untilLink()
+  await page.locator('[data-conversation-link-answer="topic"]').click()
+  await settle()
+  await flow()
+  const tones = await page.locator('[data-conversation-tone]').count()
+  assert.ok(tones >= 4)
+  await each('気持ちの選択と、次の会話を選ぶ返事')
+  const text = async (part) => {
+    const bubble = page.locator('[data-conversation-tone="best"]')
+    let found = 0
+    for (let index = 0; index < await bubble.count(); index += 1) {
+      await bubble.nth(index).click()
+      if ((await page.locator('[data-conversation-review]').innerText()).includes(part)) found += 1
+      await bubble.nth(index).click()
+    }
+    return found
+  }
+  assert.ok(await text('使った表現') >= 1, '気持ちの選択に解説がない')
+  assert.equal(await text('ほかの返事'), 1, '次の会話を選ぶ返事に解説がない')
+})
+
 test('会話を重ねた入口は、した会話・行った場所・会った人が並び、範囲を変えると選べる会話が入れかわる', async () => {
   const start = keepTalking('both', 60, random(9), () => {}, ['best', 'best', 'okay', 'miss'])
   await openTown(start)
@@ -711,12 +759,12 @@ test('解説を開いて読んでいる間は、会話が勝手に動かない',
   await go('conversationPlay')
   await answer('miss')
   await answer('best')
-  await page.locator('[data-conversation-fault]').first().click()
+  await page.locator(FAULT).first().click()
   await settle()
   await settle()
   const top = () => page.locator('[data-conversation-chat]').evaluate((element) => element.scrollTop)
   const at = await top()
-  const [review, box] = await Promise.all([page.locator('[data-conversation-fault]').first().boundingBox(), page.locator('[data-conversation-chat]').boundingBox()])
+  const [review, box] = await Promise.all([page.locator(FAULT).first().boundingBox(), page.locator('[data-conversation-chat]').boundingBox()])
   assert.ok(review.y >= box.y - 1 && review.y < box.y + box.height, '開いた吹き出しが見えていない')
   await page.waitForTimeout(1500)
   assert.equal(await top(), at)

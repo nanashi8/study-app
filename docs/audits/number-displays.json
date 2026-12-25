@@ -4147,19 +4147,19 @@
    "text": "<Group key={group.id} id={group.id} title={group.title} count={`${group.rows.length}場面`} open={openGroup === group.id} onToggle={() => toggle(group.id)}>"
   },
   {
-   "id": "4b7ee264971c",
+   "id": "6412b5f2d7f9",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 182,
+   "line": 210,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
-   "note": "ぴったりの答えが2つ以上あるかで見出しの文を選ぶだけで、数は画面に出ない",
-   "text": "<p className=\"text-xs font-extrabold text-emerald-700\">{best.length > 1 ? 'どれもぴったりの言い方' : 'ぴったりの言い方'}</p>"
+   "note": "ぴったりの言い方が1つか複数かで題を変える判定で、数は画面に出ない",
+   "text": "{best.length > 0 && <Wordings title={block.tone === 'best' ? 'ほかのぴったりの言い方' : best.length > 1 ? 'どれもぴったりの言い方' : 'ぴったりの言い方'} rows={best} data-conversation-best />}"
   },
   {
    "id": "11f98689b79d",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 200,
+   "line": 239,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4169,7 +4169,7 @@
   {
    "id": "049a880796e1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 204,
+   "line": 243,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4179,7 +4179,7 @@
   {
    "id": "c2daf60b806e",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 278,
+   "line": 317,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4189,7 +4189,7 @@
   {
    "id": "63d1375255b1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 283,
+   "line": 322,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4199,7 +4199,7 @@
   {
    "id": "5d338d1a4852",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 328,
+   "line": 367,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4209,7 +4209,7 @@
   {
    "id": "b146eb6f7e46",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 419,
+   "line": 458,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
@@ -4219,7 +4219,7 @@
   {
    "id": "cd2de559cac7",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 496,
+   "line": 535,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
@@ -4229,7 +4229,7 @@
   {
    "id": "736603c16df8",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 505,
+   "line": 544,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4239,7 +4239,7 @@
   {
    "id": "c8b0c7a2468d",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 545,
+   "line": 586,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
