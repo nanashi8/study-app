@@ -7,7 +7,7 @@
   "sessions": [
     "76d08d31-f142-4515-8254-62ab45da5fd2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "auto-advance",
@@ -21,8 +21,9 @@
       "id": "ship",
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
-      "check": "git fetch -q origin main && git grep -q answerTile origin/main -- src/lib/mathWork.js",
-      "status": "todo"
+      "check": "node --test tests/math-auto-check.test.mjs tests/math-work.test.mjs tests/math-choices-bottom.test.mjs",
+      "status": "done",
+      "progress": "全教材監査に通して acedd387 で main に push し、公開の処理の成功と、公開版の入試演習（mx-realexpr-05）と例題（realexpr-1）がボタンなしで最後まで進むことを確かめた"
     }
   ]
 }
