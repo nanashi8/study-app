@@ -8,14 +8,15 @@
   "sessions": [
     "ec98a14a-e61b-45da-8106-a8c9974a7ff9"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "high-usage-decided",
       "text": "準2級と2級の全見出し語を1語ずつ見て、語法のある語にはその語だけの決まりを書き、ない語は意味だけの語として記録する",
       "population": "アプリの準2級・2級の全見出し語（別の意味だけがこの級の語も含む。中学の語として済んでいるものは中学の記録を使う）",
       "check": "node --test tests/word-usage-high.test.mjs",
-      "status": "done"
+      "status": "done",
+      "note": "中学の記録で済んでいる語を除く3,385項目のうち、語法を書いた語1,659・意味だけの語1,726。決まりの正しさは作業者の判断で、辞書とは突き合わせていない。"
     },
     {
       "id": "usage-shown",
@@ -29,7 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "note": "2026-12-25、5405ea4e で公開。公開版のファイルに、語法を書いた1,659語の決まりと例が全部あることを確かめた。"
     }
   ]
 }
