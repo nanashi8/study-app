@@ -488,7 +488,7 @@ export function VocabStudyScreen() {
             </button>
           )}
         />
-        {/* 最後の答えが「まだ」「不正解」の語は、開いた裏に下の級の土台の語を添える（2026-12-15）。 */}
+        {/* 最後の答えが「まだ」「不正解」の語は、開いた裏に戻って確かめる基本の語を添える（2026-12-15、12-25）。 */}
         {flipped && reviewTrendForEntry(entry).latest === 0 && (
           <LowerLevelFamilyNote word={word} className="mt-3" />
         )}

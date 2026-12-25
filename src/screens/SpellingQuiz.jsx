@@ -529,7 +529,7 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
                 <MeaningText>{item.meanings.join('・')}</MeaningText>
               </p>
               {!isPhrase && <PronunciationNote word={item} className="mt-3" />}
-              {/* 不正解・わからないのときは、下の級の土台の語を添える（2026-12-15）。 */}
+              {/* 不正解・わからないのときは、戻って確かめる基本の語を添える（2026-12-15、12-25）。 */}
               {!isPhrase && !isCorrect && <LowerLevelFamilyNote word={item} className="mt-3" />}
               {!isPhrase && (etymologyCardsForWord(item).length > 0 || etymologyStoryForWord(item)) && (
                 <div className="mt-3 rounded-2xl bg-slate-50 p-3 text-left ring-1 ring-slate-200">

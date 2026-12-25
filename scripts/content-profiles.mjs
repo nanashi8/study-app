@@ -27,7 +27,7 @@ export const PROFILES = {
   vocab: {
     data: /^data\/(words\d*\.js|words-|vocab\.js|levels(-override)?\.js|word-|homograph|meaning-|loanword|spelling-|lookalike|phonetic|heteronyms|inflection|exam-lexicon|duplicate-forms)/,
     screens: /^(vocab|wordDetail|dictionary|myList)/,
-    notes: ['見出し語を足す・級を動かすと語源パック・一覧・ノートの固定値が動く', '意味を変えたら meaning-speech-kana・learner-japanese-review の台帳を読んで --stamp／--write'],
+    notes: ['見出し語を足す・級を動かすと語源パック・一覧・ノートの固定値が動く', '見出し語・形のまとまりを足す、級・成り立ちを変えたら、戻る基本の語を node scripts/base-words.mjs sheet で読んで scripts/data/base-words.tsv に決め、build を流す', '意味を変えたら meaning-speech-kana・learner-japanese-review の台帳を読んで --stamp／--write'],
   },
   usage: {
     data: /^data\/(phrase|phrases|syntax-families|usage-guide|idiom-form|word-idiom)/,

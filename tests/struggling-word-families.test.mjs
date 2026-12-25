@@ -1,5 +1,6 @@
 // 英単語の苦手の語のすぐあとに、同じ級・ほかの級の派生語（word-forms.js のまとまり）を全部続ける（2026-12-12 の依頼）。
 // 2026-12-15 から、下の級の語は苦手の語のすぐ前に出す（tests/lower-level-family-first.test.mjs）。
+// 2026-12-25 から、まとまりに下の級の語がない語は、台帳で決めた土台の語（同じ級の語も）を前に出す（tests/base-word-for-every-word.test.mjs）。
 // word-forms.js の全まとまりの全語を1語ずつ苦手にして、級の回（暗記・テスト）を組んで確かめる。
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -15,8 +16,8 @@ import {
 } from '../src/lib/session.js'
 import { STUDY_ORDER_STAGE, studyOrderKey } from '../src/lib/studyOrder.js'
 import {
+  baseFormIds,
   countRangeCards,
-  lowerLevelFamilyIds,
   wordFamilyMarkLabel,
   wordFamilyMemberIds,
 } from '../src/lib/wordFamilyFollow.js'
@@ -58,13 +59,13 @@ function checkFamilies(deck, headId, source, size) {
   assert.equal(new Set(ids).size, ids.length, `${headId}: 同じ語を重ねて出した`)
   const at = ids.indexOf(headId)
   assert.ok(at >= 0, `${headId}: 苦手の語が回にない`)
-  const lower = lowerLevelFamilyIds(headId)
+  const lower = baseFormIds(headId)
   const members = wordFamilyMemberIds(headId).filter((id) => !lower.includes(id))
   const leading = deck.slice(at - lower.length, at)
   assert.deepEqual(
     leading.map((item) => item.id).sort(),
     [...lower].sort(),
-    `${headId}: 下の級の語がすぐ前にない`,
+    `${headId}: 土台の語がすぐ前にない`,
   )
   const following = deck.slice(at + 1, at + 1 + members.length)
   assert.deepEqual(

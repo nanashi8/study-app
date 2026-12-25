@@ -1,8 +1,13 @@
 import { WORD_FORM_GROUPS } from '../data/word-forms.js'
+import { BASE_FORMS, BASE_ORIGINS, BASE_SYNONYMS } from '../data/base-words.js'
 import { WORDS_BY_ID } from '../data/vocab.js'
 import { LEVELS } from '../data/levels.js'
 
 // 2026-12-15：最後の答えが「まだ」「不正解」の語は、下の級の語（feasibility なら feasible）を全部すぐ前に出す。
+// 2026-12-25：下の級の語がまとまりにない語も、基本の語へ戻れるようにした（台帳 base-words.js。全見出し語を1語ずつ決めた）。
+// - 形・部品でつながる語（happiness なら同じ級の happy、someone なら some と one）は、下の級の語と同じにすぐ前にも出す。
+// - 同じ語源の語（acclaim なら claim）・意味の近い語（obtain なら get）は、答え合わせに添えるだけでカードは足さない。
+// - その語自身が基本の語（future・sand）には何も足さない。
 // 英単語の暗記・テストで、苦手の語（何度も「まだ」「不正解」をくり返している語）が回に出るときは、
 // 同じ語から来た形（word-forms.js のまとまり：decide・decision・decisive など）を、同じ級の語も
 // ほかの級の語も、定着していても全部、その語のすぐあとに続けて出す（2026-12-12 の依頼）。
@@ -64,24 +69,47 @@ export function lowerLevelFamilyIds(id) {
   })
 }
 
-/** 下の級の関連語の見出し・級・意味（答え合わせに添える。下の級の語がなければ空の配列）。 */
-export function lowerLevelFamilyWords(id) {
-  return lowerLevelFamilyIds(id).map((memberId) => {
-    const word = WORDS_BY_ID[memberId]
-    return {
-      id: memberId,
-      word: word.word,
-      levelId: word.level,
-      levelLabel: LEVEL_LABELS.get(word.level) ?? '',
-      meaning: word.meaning,
-    }
-  })
+const idList = (text) => (text ? text.split(' ') : [])
+
+/**
+ * 形・部品でつながる土台の語の id。まちがえた語のすぐ前に出し、答え合わせにも添える。
+ * 同じまとまりに下の級の語があればその全部、なければ台帳で決めた語（同じ級の語も入る）。
+ */
+export function baseFormIds(id) {
+  const lower = lowerLevelFamilyIds(id)
+  return lower.length ? lower : idList(BASE_FORMS[id])
+}
+
+function baseWordRow(id) {
+  const word = WORDS_BY_ID[id]
+  return {
+    id,
+    word: word.word,
+    levelId: word.level,
+    levelLabel: LEVEL_LABELS.get(word.level) ?? '',
+    meaning: word.meaning,
+  }
+}
+
+/**
+ * 答え合わせに添える、基本の語。{ kind, origin, words }。その語自身が基本なら null。
+ * kind は form（形・部品）・origin（同じ語源。origin に共通の元の語）・synonym（意味が近い）。
+ */
+export function baseWordsOf(id) {
+  const forms = baseFormIds(id)
+  if (forms.length) return { kind: 'form', origin: '', words: forms.map(baseWordRow) }
+  if (BASE_ORIGINS[id]) {
+    const [ids, origin] = BASE_ORIGINS[id]
+    return { kind: 'origin', origin, words: idList(ids).map(baseWordRow) }
+  }
+  if (BASE_SYNONYMS[id]) return { kind: 'synonym', origin: '', words: idList(BASE_SYNONYMS[id]).map(baseWordRow) }
+  return null
 }
 
 /**
  * deck（範囲から選んだ語の出題順）に、同じまとまりの語（word-forms.js）を付ける。
- * - isMissed(word)：最後の答えが「まだ」「不正解」の語。下の級の語を全部、その語のすぐ前に出す（2026-12-15）。
- * - isStruggling(word)：苦手の語。前に出す下の級の語のほか、同じ級・上の級の語を全部すぐあとに続ける（2026-12-12）。
+ * - isMissed(word)：最後の答えが「まだ」「不正解」の語。土台の語（baseFormIds）を全部、その語のすぐ前に出す（2026-12-15、12-25）。
+ * - isStruggling(word)：苦手の語。前に出す土台の語のほか、まとまりの残りの語を全部すぐあとに続ける（2026-12-12）。
  * rangeIds は選んだ範囲の語の id。範囲の中で回に入っていた語は移し、ほかは辞書から足す。
  * 返す配列は新しい配列（deck は変えない）。
  */
@@ -101,7 +129,7 @@ export function attachStrugglingFamilies(
     const own = inDeck.get(word.id) === word || familyOf?.moved
     const head = own ? inDeck.get(word.id) : null
     if (head && missed(head)) {
-      for (const memberId of lowerLevelFamilyIds(head.id)) {
+      for (const memberId of baseFormIds(head.id)) {
         if (placed.has(memberId)) continue
         attach(head, memberId, true)
       }
@@ -123,7 +151,7 @@ export function attachStrugglingFamilies(
       levelId: rangeIds.has(memberId) ? null : (base.level ?? null),
       // 回に入っていた語を移したときは true。もともと選んだ語なので枚数に数える。
       moved: inDeck.has(memberId),
-      // 下の級の土台の語として前に出したときは true（印は「〇〇 の土台の語」）。
+      // 土台の語として前に出したときは true（印は「〇〇 の土台の語」）。
       before,
     })
   }

@@ -535,6 +535,7 @@ export function buildDeck(
   // 何度もまちがえている語は、未修の語と混ぜる前に、いちばん先へまとめて出す（composeStudyMix）。
   // 苦手の語のすぐあとに、同じ級・ほかの級の派生語（word-forms.js のまとまり）を定着していても全部続ける（2026-12-12）。
   // 最後の答えが「まだ」「不正解」の語は、下の級の語（feasibility なら feasible）を全部すぐ前に出す（2026-12-15）。
+  // 下の級の語がまとまりにない語は、台帳（base-words.js）の形・部品でつながる語を同じ場所に出す（2026-12-25）。
   // 一覧で並びを選んだ回（上で返している）・自作単語・数えるとき（size が 0）は付けない。付けた語は枚数に足す。
   const withFamilies = (deck) => (
     followFamilies && size && source.type !== 'custom'

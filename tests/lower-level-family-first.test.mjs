@@ -20,9 +20,9 @@ import {
 import { STUDY_ORDER_STAGE, studyOrderKey } from '../src/lib/studyOrder.js'
 import { reviewTrendForEntry } from '../src/lib/reviewHistory.js'
 import {
+  baseWordsOf,
   countRangeCards,
   lowerLevelFamilyIds,
-  lowerLevelFamilyWords,
   takeRangeCards,
   wordFamilyMarkLabel,
   wordFamilyMemberIds,
@@ -184,7 +184,8 @@ test('枚数を切る・増やす・数え直すときも、前に付けた語�
 test('答え合わせに添える下の級の語の中身（2,180語・延べ3,117組）と3画面の置き場所', () => {
   let pairs = 0
   for (const id of HEADS) {
-    const words = lowerLevelFamilyWords(id)
+    const { kind, words } = baseWordsOf(id)
+    assert.equal(kind, 'form')
     assert.deepEqual(words.map((w) => w.id), lowerLevelFamilyIds(id))
     for (const w of words) {
       assert.equal(w.word, WORDS_BY_ID[w.id].word)
@@ -195,7 +196,7 @@ test('答え合わせに添える下の級の語の中身（2,180語・延べ3,1
   }
   // 2026-12-19、d〜h で 3,319 → 3,524。
   assert.equal(pairs, 3319 + 205)
-  assert.deepEqual(lowerLevelFamilyWords('feasibility').map((w) => [w.word, w.levelLabel, w.meaning]), [['feasible', '2級', '実行可能な']])
+  assert.deepEqual(baseWordsOf('feasibility').words.map((w) => [w.word, w.levelLabel, w.meaning]), [['feasible', '2級', '実行可能な']])
   for (const [file, pattern] of [
     ['src/screens/VocabStudy.jsx', /flipped && reviewTrendForEntry\(entry\)\.latest === 0 && \(\s*<LowerLevelFamilyNote word=\{word\}/],
     ['src/screens/VocabQuiz.jsx', /!isCorrectPick && <LowerLevelFamilyNote word=\{word\}/],

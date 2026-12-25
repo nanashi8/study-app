@@ -445,7 +445,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-18-reading-gloss-visibility.json）。
   // 2026-12-25、会話表現の自分の応答を色分けして解説を全部に付けた文言と、回答欄の固定で +6（requests/2026-12-25-conversation-answer-colors.json）。
   // 2026-12-25、会話表現の題・進み具合・終わるを画面下部の枠の「会話」の欄へ移し、欄の名前と読み上げ名で +3（requests/2026-12-25-conversation-dock.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 + 3 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2 + 75 + 84 + 1
+  // 2026-12-25、まちがえた語に添える基本の語の欄を全見出し語へ広げ、見出しを「土台の語」「同じ語源のやさしい語」「意味の近いやさしい語」に
+  // 分け、共通の元の語の行（「どちらも…から来た語」）を足して +3（requests/2026-12-25-base-word-for-every-word.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 + 3 + 3 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2 + 75 + 84 + 1
     // 2026-12-25、和英辞書の画面・ホーム・メニューの文言で +34（requests/2026-12-25-waei-dictionary.json）。
     + 34
     // 2026-12-18、②語句の段の道具「下線を消す」で 1、LayeredReadingText.jsx の消す処理の if の区切りでコードの断片が1つ多く分かれて 1、
@@ -592,7 +594,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-18、長文の②語句の段の道具「下線と意味」で 1 増えた（requests/2026-12-18-reading-gloss-visibility.json）。
   // 2026-12-25、会話表現の自分の応答を色分けして解説を全部に付けた文言と、回答欄の固定で +4（requests/2026-12-25-conversation-answer-colors.json）。
   // 2026-12-25、会話表現の題・進み具合・終わるを画面下部の枠の「会話」の欄へ移し、欄の名前と読み上げ名で +1（requests/2026-12-25-conversation-dock.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 1 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54 + 69 + 1
+  // 2026-12-25、まちがえた語が戻る基本の語の台帳（src/data/base-words.js）と、答え合わせの欄の文言で +3（requests/2026-12-25-base-word-for-every-word.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 3 + 1 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54 + 69 + 1
     // 2026-12-25、上の文言のうち重複しないもので +23（requests/2026-12-25-waei-dictionary.json）。
     + 23
     // 2026-12-18、「下線を消す」とコードの断片の分かれで 2 増えた（requests/2026-12-18-reading-gloss-clear.json）。
@@ -691,7 +694,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-18、ソース全体のファイルが 1332 から 1334 になった（requests/2026-12-18-reading-entry-genre.json：長文の一覧のカードのジャンル名・語数と要点の確認・本文を読むの部品 src/components/ReadingEntryParts.jsx、ジャンル名の表 src/data/reading-genres.js）。
   // 2026-12-18、英和辞書の抜けの見出し語のデータ words141.js・words142.js・words143.js で +3（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-22、上と同じ5ファイルで +5（requests/2026-12-22-catalog-response-regression.json）。
-  assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
+  // 2026-12-25、まちがえた語が戻る基本の語の台帳（src/data/base-words.js）と、答え合わせの欄の文言で +1（requests/2026-12-25-base-word-for-every-word.json）。
+  assert.equal(result.sourceFiles, 1051 + 1 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
     // 2026-12-25、上の3ファイルと、見出し・読みの台帳（src/data/waei-heads.js・waei-readings.js）と、使い分けの台帳（waei-choice-notes.js）で +6（requests/2026-12-25-waei-dictionary.json）。
     + 6
     // 2026-12-09、一覧から開く暗記の部品2ファイルで +2（requests/2026-12-09-catalog-detail-to-study.json）。
@@ -933,7 +937,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-18、英和辞書の抜けの見出し語の意味・例文・語源・一言など、ソース全体の日本語が +3018、解説の英単語の句の意味4つと類義語の使い分け1つで +5（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-25、会話表現の自分の応答を色分けして解説を全部に付けた文言と、回答欄の固定で +6（requests/2026-12-25-conversation-answer-colors.json）。
   // 2026-12-25、会話表現の題・進み具合・終わるを画面下部の枠の「会話」の欄へ移し、欄の名前と読み上げ名で +3（requests/2026-12-25-conversation-dock.json）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
+  // 2026-12-25、まちがえた語が戻る基本の語の台帳（src/data/base-words.js）と、答え合わせの欄の文言で +386（requests/2026-12-25-base-word-for-every-word.json）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
     // 2026-12-25、和英辞書の見出しと読みの台帳（src/data/waei-heads.js・waei-readings.js）、使い分けの台帳（waei-choice-notes.js）と画面の文言で +41879（requests/2026-12-25-waei-dictionary.json）。
     + 41879
     // 2026-12-25、「種」「額」を語ごとに読み分ける行を6つ足して（鍵と読みで +12）前の2行を外し（−4）、使い分けの説明の「種」を2つに分けて「額」を外した（−2）ので +6（requests/2026-12-25-meaning-speech-kana-review.json）。

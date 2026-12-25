@@ -9,10 +9,14 @@ import {
   wordProgress,
   wordsForSource,
 } from '../src/lib/session.js'
+import { countRangeCards, isFamilyFollower } from '../src/lib/wordFamilyFollow.js'
 import { vocabularySessionContinuation } from '../src/lib/vocabSessionProgress.js'
 import { todayIndex, useStore } from '../src/store/useStore.js'
 
 const idsOf = (items) => items.map((item) => item.id)
+
+// 2026-12-25 から、「まだ」と答えた5級の語にも同じ級の土台の語がすぐ前に付く。付けたカードは1回の枚数に数えない
+// （requests/2026-12-25-base-word-for-every-word.json）。
 
 // 1回10枚で数回まわすと、同じ日のうちに今日の候補を学び終える小さめの級別分野。
 function smallChapter() {
@@ -52,8 +56,8 @@ test('今日の候補を学び終えても、暗記は「次回待ち」で止�
         break
       }
       const deck = buildDeck(source, { srs, size: 10, purpose: 'study', now, day })
-      assert.equal(deck.length, 10, `${label}・${round}回目も10枚そろう`)
-      assert.equal(new Set(idsOf(deck)).size, 10, `${label}・${round}回目に同じ語を重ねない`)
+      assert.equal(countRangeCards(deck), 10, `${label}・${round}回目も10枚そろう`)
+      assert.equal(new Set(idsOf(deck)).size, deck.length, `${label}・${round}回目に同じ語を重ねない`)
       deck.forEach((word, index) => {
         const first = !srs[word.id]
         useStore.getState().review(word.id, first && index % 2 ? 'forgot' : 'remembered', 'vocab')
@@ -64,7 +68,7 @@ test('今日の候補を学び終えても、暗記は「次回待ち」で止�
     // 今日の候補を学び終えたあとも、10枚ずつそろう。
     for (let round = 1; round <= 2; round++) {
       const deck = buildDeck(source, { srs: useStore.getState().srs, size: 10, purpose: 'study', now, day })
-      assert.equal(deck.length, 10, `${label}・今日の候補のあと${round}回目も10枚そろう`)
+      assert.equal(countRangeCards(deck), 10, `${label}・今日の候補のあと${round}回目も10枚そろう`)
     }
 
     const srs = useStore.getState().srs
@@ -79,7 +83,7 @@ test('今日の候補を学び終えても、暗記は「次回待ち」で止�
     assert.ok(forgotToday.size > 0)
     const next = buildDeck(source, { srs, size: 10, purpose: 'study', now, day })
     assert.equal(
-      next.slice(0, Math.min(10, forgotToday.size)).every((word) => forgotToday.has(word.id)),
+      next.filter((word) => !isFamilyFollower(word)).slice(0, Math.min(10, forgotToday.size)).every((word) => forgotToday.has(word.id)),
       true,
       '「まだ」と答えた語から続けて出す',
     )
@@ -114,10 +118,12 @@ test('今日の候補がない日も、結果画面の「次へ進む」は同�
 
   let cycleIds = []
   let covered = 0
+  const seen = new Set()
+  const inSource = new Set(idsOf(words))
   for (let set = 1; covered < count; set++) {
     assert.ok(set <= count, `${label}が一巡で終わらない`)
     const deck = buildDeck(source, { srs, size: 5, purpose: 'study', cycleIds, now, day })
-    assert.equal(deck.length, Math.min(5, count - covered), `${label}・${set}組目が空にならない`)
+    assert.equal(countRangeCards(deck), Math.min(5, count - covered), `${label}・${set}組目が空にならない`)
     const continuation = vocabularySessionContinuation({
       source,
       title: label,
@@ -126,9 +132,14 @@ test('今日の候補がない日も、結果画面の「次へ進む」は同�
       returnTo: { screen: 'vocabDecks' },
       vocabSession: { cycleIds, wordIds: idsOf(deck) },
     }, { srs, storedSize: 5, now })
-    covered += deck.length
+    // 付けた土台の語が教材の中の語なら、それも一巡に入る。
+    for (const word of deck) if (inSource.has(word.id)) seen.add(word.id)
+    covered = seen.size
     if (covered < count) {
-      const nextCount = Math.min(5, count - covered)
+      // 「次のN語へ」は、次の回に実際に出る枚数（すぐ前に付ける土台の語も入る）。範囲の語は5枚。
+      const nextDeck = buildDeck(source, { srs, size: 5, purpose: 'study', cycleIds: continuation.cycleIds, now, day })
+      assert.equal(countRangeCards(nextDeck), Math.min(5, count - covered))
+      const nextCount = nextDeck.length
       assert.equal(continuation.exhausted, false, `${label}・残り${count - covered}語へ続く`)
       assert.equal(continuation.nextCount, nextCount)
       assert.equal(continuation.label, `次の${nextCount}語へ`)
@@ -137,7 +148,7 @@ test('今日の候補がない日も、結果画面の「次へ進む」は同�
     }
     cycleIds = continuation.cycleIds
   }
-  assert.equal(new Set(cycleIds).size, count, '一巡のあいだ同じ語を重ねない')
+  assert.equal(new Set(cycleIds.filter((id) => inSource.has(id))).size, count, '一巡のあいだ同じ語を重ねない')
 })
 
 test('級・10分野・級別分野のカードは、今日の候補がなくても「暗記」を押せる', () => {
