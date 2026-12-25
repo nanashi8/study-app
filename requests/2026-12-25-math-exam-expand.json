@@ -8,7 +8,7 @@
   "sessions": [
     "76d08d31-f142-4515-8254-62ab45da5fd2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "every-pattern-from-exam",
@@ -29,7 +29,7 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/math-exam-basis.test.mjs",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }
