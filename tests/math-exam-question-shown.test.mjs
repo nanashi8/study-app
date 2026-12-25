@@ -16,7 +16,7 @@ let Parts
 let Text
 
 before(async () => {
-  vite = await createServer({ logLevel: 'silent', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' })
+  vite = await createServer({ logLevel: 'silent', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' })
   Parts = (await vite.ssrLoadModule('/src/components/MathWork.jsx')).MathExamQuestionParts
   Text = (await vite.ssrLoadModule('/src/components/MathText.jsx')).MathText
 })

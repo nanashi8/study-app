@@ -20,7 +20,7 @@ let m
 let sentencesOf
 
 before(async () => {
-  vite = await createServer({ root: ROOT, configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
+  vite = await createServer({ root: ROOT, configFile: false, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } })
   const load = (path) => vite.ssrLoadModule(path)
   m = {
     ...(await load('/src/components/LayeredReadingText.jsx')),

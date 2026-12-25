@@ -27,7 +27,7 @@ let vite
 let steps
 
 before(async () => {
-  vite = await createServer({ root: ROOT, configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
+  vite = await createServer({ root: ROOT, configFile: false, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } })
   steps = await vite.ssrLoadModule('/src/components/ReadingSteps.jsx')
 })
 

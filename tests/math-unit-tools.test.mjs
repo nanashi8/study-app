@@ -21,7 +21,7 @@ let vite
 let MathUnitToolVisual
 let MATH_UNIT_TOOL_SCENES
 before(async () => {
-  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
+  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } })
   ;({ MathUnitToolVisual, MATH_UNIT_TOOL_SCENES } = await vite.ssrLoadModule('/src/components/MathUnitTools.jsx'))
 })
 after(async () => {

@@ -22,7 +22,7 @@ const read = (path) => readFileSync(new URL(path, ROOT), 'utf8')
 let vite
 let WritingExamLayered
 before(async () => {
-  vite = await createServer({ root: fileURLToPath(ROOT), configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
+  vite = await createServer({ root: fileURLToPath(ROOT), configFile: false, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } })
   ;({ WritingExamLayered } = await vite.ssrLoadModule('/src/components/WritingExamLayered.jsx'))
 })
 after(async () => { await vite?.close() })

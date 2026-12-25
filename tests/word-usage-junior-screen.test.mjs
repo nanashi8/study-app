@@ -11,7 +11,7 @@ import { WORD_USAGE_TOP } from '../src/data/word-usage-top.js'
 const escape = (value) => value.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 test('語法のある全語で、使う形・例・まちがえやすい例が欄に出て、語法のない語には出ない', async () => {
-  const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
+  const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
   try {
     const { WordUsageRule } = await vite.ssrLoadModule('/src/components/WordUsageRule.jsx')
     const { splitUsageWrong } = await vite.ssrLoadModule('/src/lib/wordUsageRule.js')

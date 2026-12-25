@@ -22,6 +22,7 @@ before(async () => {
     configFile: false,
     appType: 'custom',
     logLevel: 'silent',
+    optimizeDeps: { noDiscovery: true, include: [] },
     server: { middlewareMode: true },
   })
   relations = await vite.ssrLoadModule('/src/components/WordRelations.jsx')

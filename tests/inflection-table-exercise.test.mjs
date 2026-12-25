@@ -13,7 +13,7 @@ let InflectionTableExercise
 let InflectionTableExplanations
 let splitFills
 before(async () => {
-  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
+  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } })
   ;({ InflectionTableExercise, InflectionTableExplanations, splitFills } = await vite.ssrLoadModule('/src/components/InflectionTableExercise.jsx'))
 })
 after(async () => {

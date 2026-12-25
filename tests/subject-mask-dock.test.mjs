@@ -15,7 +15,7 @@ let vite
 let modules
 
 before(async () => {
-  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
+  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } })
   modules = {
     console: await vite.ssrLoadModule('/src/components/SpeechConsole.jsx'),
     dock: await vite.ssrLoadModule('/src/lib/studyDock.js'),

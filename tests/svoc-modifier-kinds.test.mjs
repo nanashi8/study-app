@@ -26,7 +26,7 @@ let mods
 let sentences
 
 before(async () => {
-  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
+  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } })
   const load = (path) => vite.ssrLoadModule(path)
   mods = {
     passages: await load('/src/data/passages.js'),

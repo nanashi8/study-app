@@ -36,7 +36,7 @@ const find = (id, role, pos) => roleOf(id).filter((item) => item.role === role &
 let vite
 let components
 before(async () => {
-  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
+  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } })
   components = {
     roles: await vite.ssrLoadModule('/src/components/GrammarRoles.jsx'),
     explained: await vite.ssrLoadModule('/src/components/ExplainedText.jsx'),

@@ -54,6 +54,7 @@ before(async () => {
     configFile: false,
     appType: 'custom',
     logLevel: 'silent',
+    optimizeDeps: { noDiscovery: true, include: [] },
     server: { middlewareMode: true },
   })
   const visualModule = await vite.ssrLoadModule('/src/components/MathHistoryVisual.jsx')

@@ -23,7 +23,7 @@ let vite
 let mods
 
 before(async () => {
-  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
+  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } })
   mods = {
     layered: await vite.ssrLoadModule('/src/components/LayeredReadingText.jsx'),
     basic: await vite.ssrLoadModule('/src/data/basic-reading/index.js'),

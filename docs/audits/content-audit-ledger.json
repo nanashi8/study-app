@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-25T08:51:17.246Z",
+  "auditedAt": "2026-12-25T09:10:05.369Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "19dfbe74822584fd3bc6a2a16cc1d4330991dbadfc5316d2440bf9e11df9f507",
+    "sha256": "2039cb093e935853f9a20772c5b959c02828ac1e6ac66e7fc9911626d94ea204",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -662,6 +662,7 @@
       "tests/usage-guide-cards.test.mjs",
       "tests/usage-guide-links.test.mjs",
       "tests/usage-guide-survey.test.mjs",
+      "tests/vite-ssr-no-prebundle.test.mjs",
       "tests/vocab-camera-dev-ocr.test.mjs",
       "tests/vocab-catalog-recommended-order.test.mjs",
       "tests/vocab-catalog.test.mjs",

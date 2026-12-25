@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-25-vite-ssr-no-prebundle",
+  "title": "部品を読むだけのテストが、使わない依存の事前まとめ（rolldown）を裏で始めて Node ごと落ちるのを防ぐ",
+  "asked": [
+    "残りの30本も同じように直しなさい。"
+  ],
+  "sessions": [
+    "76d08d31-f142-4515-8254-62ab45da5fd2"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "no-prebundle",
+      "text": "middlewareMode で部品を読むだけの Vite は、依存の事前まとめを始めない。これから足すものも検査で止める",
+      "population": "tests/・scripts/ で middlewareMode の Vite を立てる全部の所（伝えた30本に、数え漏れていたテスト4本と道具1つを足した35か所と、直し済みの math-exam）",
+      "check": "node --test tests/vite-ssr-no-prebundle.test.mjs",
+      "status": "done",
+      "progress": "36か所中36か所（今回35・直し済み1）。同じテストを8本ずつ並べて80回流すと、直す前は55回失敗（うち3回は CPU を使い続けて終わらず、sample で見てから止めた。rolldown からの呼び出しのあと、Promise の処理の中で回り続けていた）、直した後は0回。Node が落ちた記録は 2 から 25 に増えた（どれも直す前の実行の間）"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/vite-ssr-no-prebundle.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

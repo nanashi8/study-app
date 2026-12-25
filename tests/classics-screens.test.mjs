@@ -34,6 +34,7 @@ before(async () => {
     configFile: false,
     appType: 'custom',
     logLevel: 'silent',
+    optimizeDeps: { noDiscovery: true, include: [] },
     server: { middlewareMode: true },
   })
   koten = await vite.ssrLoadModule('/src/components/KotenWordExtras.jsx')
