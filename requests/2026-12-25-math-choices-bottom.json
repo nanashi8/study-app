@@ -8,7 +8,7 @@
   "sessions": [
     "76d08d31-f142-4515-8254-62ab45da5fd2"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "choices-at-bottom",
@@ -31,9 +31,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "裏で動いている公開の道具の全教材監査・push・公開の処理の終わり",
-      "progress": "1回目の監査は tests/math-exam.test.mjs の中の9件が全部通ったあと、Node が SIGBUS で落ちて失敗になった。落ちた記録（node-2026-12-25-151920.ips）では、vite の中の rolldown の作業スレッド（rolldown-worker）が napi_delete_reference を呼んだ所で落ちていて、変更の中身とは関係がない"
+      "status": "done",
+      "progress": "全教材監査に通して 6feab49a で main に push し、公開の処理の成功と、公開版の同じ問題（数と式の標準1）で小問の式が出て選択肢が下の欄にあり、本文を送っても動かないことを確かめた。途中で1回、Node の中の rolldown の作業スレッドが napi_delete_reference で落ちて（SIGBUS、node-2026-12-25-151920.ips）監査が失敗になり、流し直した。落ちる根本の理由は Node か rolldown の中にあり、直していない"
     }
   ]
 }
