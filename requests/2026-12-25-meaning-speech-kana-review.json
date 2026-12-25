@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-25-meaning-speech-kana-review",
+  "title": "英単語の意味の読み上げの読みを全件見直し、読みまちがいを直す",
+  "asked": [
+    "（こちらから聞いたこと）次に、英単語の意味の読み上げの読みを全件見直し、誤りを直して公開するところまで進めてよいですか？",
+    "進めなさい。"
+  ],
+  "sessions": [
+    "ef909583-2a72-4c59-9061-03459ba1581d"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "all-readings-reviewed",
+      "text": "英単語の意味を声で読む台帳の、漢字のかたまりの読みを、意味の文と照らして全件読み、誤りを直す。直した組は、直す前の読みに戻ると止まるように残す",
+      "population": "src/data/meaning-speech-kana.js の全部の語・全部のかたまり",
+      "check": "node --test tests/meaning-speech-kana.test.mjs",
+      "status": "done",
+      "progress": "8,845語・17,454か所の読みを、11,639組にまとめて全部読んだ。44語の読みを直した（直した組34を記録に残し、戻ると止まる）。両方の台帳が同じ誤りだった見出しと、語で読みがちがう「種」「額」は和英辞書も直した"
+    },
+    {
+      "id": "agrees-with-waei",
+      "text": "人が読んだ和英辞書の見出しの読みと、読み上げの読みを機械で照らし、食い違いが残るものは理由が決まっている",
+      "population": "和英辞書の見出しと同じ文になる、英単語の意味の訳語すべて",
+      "check": "node --test tests/meaning-speech-kana.test.mjs",
+      "status": "done",
+      "progress": "照らせた14,976訳語で食い違い25件。22件は声の誤りで直した。残る3件（2つから成る・4分の1・3分の1の）は数字を数字のまま渡しているだけで読みは同じ。辞書の見出しと形がちがう625件は機械で照らせないので、読んで確かめた"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

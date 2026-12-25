@@ -1,18 +1,18 @@
 {
   "note": "和英辞書の全見出しの形と読みを人が読んだ記録。押し直しは node scripts/checks/waei-dictionary.mjs --stamp",
-  "heads": 15308,
+  "heads": 15310,
   "kana": {
     "あ": {
       "heads": 463,
-      "hash": "7337d4285a693457"
+      "hash": "5008b1f3cbdbcd49"
     },
     "い": {
-      "heads": 517,
-      "hash": "5704966d9063d211"
+      "heads": 516,
+      "hash": "87317f765f49899f"
     },
     "う": {
       "heads": 274,
-      "hash": "4fe73456d2c84c90"
+      "hash": "87699608755e9d93"
     },
     "え": {
       "heads": 132,
@@ -20,7 +20,7 @@
     },
     "お": {
       "heads": 448,
-      "hash": "b82cb1e507d3d798"
+      "hash": "6dad80ddb1760711"
     },
     "か": {
       "heads": 1005,
@@ -40,15 +40,15 @@
     },
     "こ": {
       "heads": 748,
-      "hash": "cec9af4b2e58a1fa"
+      "hash": "d6359bbf6826488c"
     },
     "さ": {
       "heads": 406,
       "hash": "9f265c0a1eba70c7"
     },
     "し": {
-      "heads": 1577,
-      "hash": "7d7156c76cb329fc"
+      "heads": 1578,
+      "hash": "88ae9c762c932e11"
     },
     "す": {
       "heads": 354,
@@ -64,7 +64,7 @@
     },
     "た": {
       "heads": 588,
-      "hash": "2623a4f7cccf87da"
+      "hash": "4c38dee5399b864c"
     },
     "ち": {
       "heads": 367,
@@ -88,7 +88,7 @@
     },
     "に": {
       "heads": 185,
-      "hash": "638ca3904090e337"
+      "hash": "d5b0a99f64924dda"
     },
     "ぬ": {
       "heads": 22,
@@ -96,7 +96,7 @@
     },
     "ね": {
       "heads": 101,
-      "hash": "24f7b8d0ab94029b"
+      "hash": "423c20691c82aec1"
     },
     "の": {
       "heads": 153,
@@ -107,8 +107,8 @@
       "hash": "cee45cb717d65e08"
     },
     "ひ": {
-      "heads": 478,
-      "hash": "3c002d607f870fad"
+      "heads": 480,
+      "hash": "4ee0b6814eb539ce"
     },
     "ふ": {
       "heads": 560,

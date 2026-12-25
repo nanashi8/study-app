@@ -3,7 +3,10 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { ALL_WORDS, getWord } from '../src/data/vocab.js'
 import { MEANING_SPEECH_KANA } from '../src/data/meaning-speech-kana.js'
-import { applyMeaningSpeechKana, cardJapaneseSpeechTexts, cardSpeechItems } from '../src/lib/cardSpeech.js'
+import {
+  applyMeaningSpeechKana, cardJapaneseSpeechTexts, cardSpeechItems, meaningSpeechTextBeforeKana,
+} from '../src/lib/cardSpeech.js'
+import { WAEI_ENTRIES } from '../src/lib/waeiDictionary.js'
 import { meaningSpeechKanaProblems, reviewProblems } from '../scripts/checks/meaning-speech-kana.mjs'
 import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
@@ -35,7 +38,55 @@ test('英単語の全見出し語で、意味の漢字はすべて台帳のか�
 test('台帳は人が全件読んだ版のままで、読んで直した読みが入っている', () => {
   assert.deepEqual(reviewProblems(review), [])
   assert.equal(review.population.reviewedGroups, 9702)
-  assert.equal(review.corrections.length, 154)
+  // 2026-12-25、全部の組を読み直して44語・34組を直した（requests/2026-12-25-meaning-speech-kana-review.json）。
+  assert.equal(review.corrections.length, 154 + 34)
+  const rechecked = review.corrections.filter((correction) => correction.before)
+  assert.equal(rechecked.length, 34)
+  assert.equal(rechecked.flatMap((correction) => correction.ids).length, 44)
+})
+
+// 和英辞書の読みと同じ文にならなくてよい訳語。声の文は数字をそのまま渡し、辞書の見出しはかなで書くだけで、読みは同じ。
+const SAME_READING_WITH_DIGITS = [
+  'binary|2つから成る|2つからなる|ふたつからなる',
+  'quarter|4分の1|よんぶんの1|よんぶんのいち',
+  'third|3分の1の|さんぶんの1の|さんぶんのいちの',
+]
+
+test('和英辞書の見出しと同じ訳語は、声の読みが辞書の読みと全件で合う', () => {
+  const hiragana = (text) => text
+    .replace(/[ァ-ヶ]/gu, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60))
+    .replace(/[〜…\s]/gu, '')
+  // 語によって読みがちがう見出し（種・額・角）があるので、見出しと英語の組で引く。
+  const readings = new Map()
+  for (const entry of WAEI_ENTRIES) {
+    for (const item of entry.items) if (item.kind === 'word') readings.set(`${item.id}|${entry.head}`, entry.reading || entry.head)
+  }
+  let compared = 0
+  const different = []
+  for (const word of ALL_WORDS) {
+    const before = meaningSpeechTextBeforeKana({ id: word.id, meanings: word.meanings }).split('、')
+    const spoken = spokenMeaning(word.id).split('、')
+    assert.equal(spoken.length, before.length, word.id)
+    before.forEach((piece, i) => {
+      const reading = readings.get(`${word.id}|${piece}`)
+      if (!reading || !/\p{Script=Han}/u.test(piece)) return
+      compared += 1
+      if (hiragana(reading) !== hiragana(spoken[i])) different.push([word.id, piece, spoken[i], reading].join('|'))
+    })
+  }
+  assert.deepEqual(different, SAME_READING_WITH_DIGITS)
+  assert.ok(compared > 14000, `照らした訳語が少なすぎる: ${compared}`)
+})
+
+test('読み直して直した語は、意味に合う読みで読む', () => {
+  assert.equal(spokenMeaning('hot'), 'あつい、あつい、からい')
+  assert.equal(spokenMeaning('forehead'), 'ひたい、ひたい')
+  assert.equal(spokenMeaning('species'), 'せいぶつのしゅ')
+  assert.equal(spokenMeaning('vintage'), 'ねんだいものの、ゆいしょある、ねんしき')
+  assert.equal(spokenMeaning('coward'), 'おくびょうもの')
+  assert.equal(spokenMeaning('tenant'), 'しゃくやにん、テナント')
+  assert.equal(spokenMeaning('tractor'), 'トラクター、けんいんしゃ')
+  assert.equal(spokenMeaning('minute').split('、')[0], 'ふん')
 })
 
 test('辞書も端末の声も読み違える語を、文の中の読みで読む（画面の文字は変えない）', () => {

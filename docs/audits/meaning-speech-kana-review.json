@@ -8,6 +8,20 @@
     "runs": 16322,
     "reviewedGroups": 9702
   },
+  "recheck": {
+    "date": "2026-12-25",
+    "request": "requests/2026-12-25-meaning-speech-kana-review.json",
+    "method": "かたまりと読みの組（1字のかたまりは前後の字も）を全部読み、和英辞書の見出しと同じ文になる訳語は辞書の読みと機械で照らした。疑わしい組は意味の文で読んで決めた。直した組は corrections の before があるもので、before は直す前の読み。",
+    "population": {
+      "words": 8845,
+      "runs": 17454,
+      "groups": 11639,
+      "comparedWithWaei": 14976,
+      "notInWaei": 625
+    },
+    "correctedWords": 44,
+    "found": "食い違い25件のうち22件が声の誤り、3件は数字を数字のまま声に渡しているだけで読みは同じ。残りは組を読んで見つけた。両方の台帳が同じ誤りだった11見出しと、読みを分けた「種」「額」は和英辞書も直した。"
+  },
   "corrections": [
     {
       "run": "100万",
@@ -1334,7 +1348,289 @@
       "ids": [
         "deposit"
       ]
+    },
+    {
+      "run": "辛",
+      "before": "つら",
+      "reading": "から",
+      "ids": [
+        "hot"
+      ]
+    },
+    {
+      "run": "正",
+      "before": "まさ",
+      "reading": "ただ",
+      "ids": [
+        "appreciate"
+      ]
+    },
+    {
+      "run": "空",
+      "before": "そら",
+      "reading": "から",
+      "ids": [
+        "empty"
+      ]
+    },
+    {
+      "run": "農場主",
+      "before": "のうじょうぬし",
+      "reading": "のうじょうしゅ",
+      "ids": [
+        "farmer"
+      ]
+    },
+    {
+      "run": "分",
+      "before": "ぶん",
+      "reading": "ふん",
+      "ids": [
+        "minute"
+      ]
+    },
+    {
+      "run": "歳",
+      "before": "とし",
+      "reading": "さい",
+      "ids": [
+        "aged"
+      ]
+    },
+    {
+      "run": "世話好",
+      "before": "せわす",
+      "reading": "せわず",
+      "ids": [
+        "caring"
+      ]
+    },
+    {
+      "run": "勉強好",
+      "before": "べんきょうす",
+      "reading": "べんきょうず",
+      "ids": [
+        "studious"
+      ]
+    },
+    {
+      "run": "話好",
+      "before": "はなしす",
+      "reading": "はなしず",
+      "ids": [
+        "loquacious"
+      ]
+    },
+    {
+      "run": "冗談好",
+      "before": "じょうだんす",
+      "reading": "じょうだんず",
+      "ids": [
+        "jocular"
+      ]
+    },
+    {
+      "run": "好",
+      "before": "す",
+      "reading": "ず",
+      "ids": [
+        "pugnacious",
+        "inquisitive",
+        "prying",
+        "nosy"
+      ]
+    },
+    {
+      "run": "一回分",
+      "before": "いちかいぶん",
+      "reading": "いっかいぶん",
+      "ids": [
+        "installment"
+      ]
+    },
+    {
+      "run": "訳",
+      "before": "わけ",
+      "reading": "やく",
+      "ids": [
+        "rendering"
+      ]
+    },
+    {
+      "run": "版",
+      "before": "ばん",
+      "reading": "はん",
+      "ids": [
+        "version"
+      ]
+    },
+    {
+      "run": "札",
+      "before": "さつ",
+      "reading": "ふだ",
+      "ids": [
+        "label",
+        "tag"
+      ]
+    },
+    {
+      "run": "今日",
+      "before": "きょう",
+      "reading": "こんにち",
+      "ids": [
+        "nowadays"
+      ]
+    },
+    {
+      "run": "風車",
+      "before": "かざぐるま",
+      "reading": "ふうしゃ",
+      "ids": [
+        "windmill"
+      ]
+    },
+    {
+      "run": "描",
+      "before": "えが",
+      "reading": "か",
+      "ids": [
+        "paint"
+      ]
+    },
+    {
+      "run": "人間嫌",
+      "before": "にんげんきら",
+      "reading": "にんげんぎら",
+      "ids": [
+        "misanthrope"
+      ]
+    },
+    {
+      "run": "雄",
+      "before": "おす",
+      "reading": "お",
+      "ids": [
+        "buck"
+      ]
+    },
+    {
+      "run": "雌",
+      "before": "めす",
+      "reading": "め",
+      "ids": [
+        "doe"
+      ]
+    },
+    {
+      "run": "種",
+      "before": "たね",
+      "reading": "しゅ",
+      "ids": [
+        "species"
+      ]
+    },
+    {
+      "run": "額",
+      "before": "がく",
+      "reading": "ひたい",
+      "ids": [
+        "forehead"
+      ]
+    },
+    {
+      "run": "年代物",
+      "before": "ねんだいぶつ",
+      "reading": "ねんだいもの",
+      "ids": [
+        "vintage"
+      ]
+    },
+    {
+      "run": "忍耐強",
+      "before": "にんたいつよ",
+      "reading": "にんたいづよ",
+      "ids": [
+        "patient"
+      ]
+    },
+    {
+      "run": "根気強",
+      "before": "こんきつよ",
+      "reading": "こんきづよ",
+      "ids": [
+        "persistent",
+        "indefatigable"
+      ]
+    },
+    {
+      "run": "強",
+      "before": "つよ",
+      "reading": "づよ",
+      "ids": [
+        "tough",
+        "toughness"
+      ]
+    },
+    {
+      "run": "一区画",
+      "before": "いちくかく",
+      "reading": "いっくかく",
+      "ids": [
+        "parcel",
+        "pane"
+      ]
+    },
+    {
+      "run": "悪名高",
+      "before": "あくめいたか",
+      "reading": "あくめいだか",
+      "ids": [
+        "notorious",
+        "infamous"
+      ]
+    },
+    {
+      "run": "人",
+      "before": "ひと",
+      "reading": "にん",
+      "ids": [
+        "tenant"
+      ]
+    },
+    {
+      "run": "者",
+      "before": "しゃ",
+      "reading": "もの",
+      "ids": [
+        "coward",
+        "turncoat"
+      ]
+    },
+    {
+      "run": "車",
+      "before": "くるま",
+      "reading": "しゃ",
+      "ids": [
+        "tractor"
+      ]
+    },
+    {
+      "run": "一",
+      "before": "いち",
+      "reading": "ひと",
+      "ids": [
+        "suite"
+      ]
+    },
+    {
+      "run": "抱",
+      "before": "いだ",
+      "reading": "だ",
+      "ids": [
+        "incubate",
+        "brood"
+      ]
     }
   ],
-  "ledgerSha256": "b22627129d2ce3c1a64e847e66f5a04e4642ff9112343c9a6fedb2054b8da558"
+  "ledgerSha256": "abdd5ed6905f85f804c4ce8126612e3f737b64853c4e8b31b57db7ea6c88dff0"
 }
