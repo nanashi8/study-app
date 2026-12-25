@@ -18,6 +18,8 @@
 //   gendaiMarks     … 現代文の本文（つなぎの語の記号・括弧・波線のある画面）が開いている数。1つ以上あれば、下部に「記号」を出す（2026-12-11）
 //   gendaiMarksSlot … 下部の「記号」の欄の要素。現代文の画面が 記号・括弧・波線・全て の出し入れをここへ描く
 //   customEdit      … 自作カードの一覧（分類の一覧・分類1つのカード）が開いている数。1つ以上あれば、下部に「編集」を出す（2026-12-17）
+//   conversation    … 会話表現の会話の画面が開いている数。1つ以上あれば、下部に「会話」を出す（2026-12-25）
+//   conversationSlot … 下部の「会話」の欄の要素。会話の画面が 題・進み具合・終わる をここへ描く
 //   customEditSlot  … 下部の「編集」の欄の要素。自作カードの画面が 作る・写真・カテゴリー・ファイル・選んで編集・書き換える・移す・統合・削除 をここへ描く
 const EMPTY = Object.freeze({
   wordBookButtons: 0,
@@ -40,6 +42,8 @@ const EMPTY = Object.freeze({
   gendaiMarksSlot: null,
   customEdit: 0,
   customEditSlot: null,
+  conversation: 0,
+  conversationSlot: null,
 })
 
 let state = EMPTY
@@ -142,6 +146,17 @@ export function registerCustomEdit() {
   }
 }
 
+/** 会話表現の会話の画面が開いたことを知らせる。返す関数で、閉じたことを知らせる。 */
+export function registerConversation() {
+  update({ conversation: state.conversation + 1 })
+  let registered = true
+  return () => {
+    if (!registered) return
+    registered = false
+    update({ conversation: Math.max(0, state.conversation - 1) })
+  }
+}
+
 // 下部の「一覧」の欄とその上に開く欄、「一覧」の中の2つの欄の要素を知らせる（なくなったら null）。
 const slotSetter = (key) => (node) => {
   if (state[key] !== node) update({ [key]: node })
@@ -156,6 +171,7 @@ export const setCatalogSelectBarSlot = slotSetter('catalogSelectBarSlot')
 export const setSubjectMaskSlot = slotSetter('subjectMaskSlot')
 export const setGendaiMarksSlot = slotSetter('gendaiMarksSlot')
 export const setCustomEditSlot = slotSetter('customEditSlot')
+export const setConversationSlot = slotSetter('conversationSlot')
 
 /** 単語帳ボタンの結果を下部の「単語帳」に出す。tone は ok（入れた・外した）か warn（入らない）。 */
 export function announceWordBook(text, tone = 'ok') {
@@ -180,17 +196,17 @@ export function closeWordBookSettings() {
 // 下部の枠に並べる順（左の縦の切り替えの上から）。steps は英語の長文の①〜⑥の切り替え（2026-12-07）、
 // list は一覧を確認の記録の切替・件数・しぼり込み（2026-12-08）、mask は社会・理科の単元の要点の黒塗り（2026-12-09）、
 // marks は現代文の本文の記号・括弧・波線の出し入れ（2026-12-11、英語の長文では「段」の④の道具の段にある）、
-// custom は自作カードの作成・編集・削除（2026-12-17）。
+// custom は自作カードの作成・編集・削除（2026-12-17）、talk は会話表現の会話の題・進み具合・終わる（2026-12-25）。
 // confirm は英単語・熟語の暗記の「確認」でスペルを並べる回数（2026-12-19）。前に出すのは音声・出題のあとにして、暗記の画面の最初の欄は今のまま。
-export const STUDY_DOCK_PANELS = Object.freeze(['steps', 'list', 'mask', 'marks', 'custom', 'speech', 'mix', 'confirm', 'book'])
+export const STUDY_DOCK_PANELS = Object.freeze(['steps', 'list', 'mask', 'marks', 'custom', 'talk', 'speech', 'mix', 'confirm', 'book'])
 
 /**
  * いまの画面で下部の枠に出すもの。
- * 長文の段（steps）は英語の長文の6段の画面、一覧（list）は一覧を確認の画面、黒塗り（mask）は社会・理科の単元のページ、記号（marks）は現代文の本文の画面、編集（custom）は自作カードの一覧、確認（confirm）は英単語・熟語の暗記、読み上げ（speech）は読み上げ列があるとき、出題（mix）は暗記・テストの全29画面、単語帳（book）は単語帳ボタンがあるとき。
+ * 長文の段（steps）は英語の長文の6段の画面、一覧（list）は一覧を確認の画面、黒塗り（mask）は社会・理科の単元のページ、記号（marks）は現代文の本文の画面、編集（custom）は自作カードの一覧、会話（talk）は会話表現の会話の画面、確認（confirm）は英単語・熟語の暗記、読み上げ（speech）は読み上げ列があるとき、出題（mix）は暗記・テストの全29画面、単語帳（book）は単語帳ボタンがあるとき。
  */
 // 一覧から開いた暗記の画面（catalogStudy）でも「一覧」を出し、「一覧｜暗記」の切替で一覧へ戻れるようにする（2026-12-09）。
-export function studyDockPanels({ speechVisible = false, mixContext = null, wordBookButtons = 0, readingSteps = 0, catalogTools = 0, catalogStudy = false, subjectMask = 0, gendaiMarks = 0, customEdit = 0, confirmDrill = false } = {}) {
-  const available = { steps: readingSteps > 0, list: catalogTools > 0 || Boolean(catalogStudy), mask: subjectMask > 0, marks: gendaiMarks > 0, custom: customEdit > 0, speech: Boolean(speechVisible), mix: Boolean(mixContext), confirm: Boolean(confirmDrill), book: wordBookButtons > 0 }
+export function studyDockPanels({ speechVisible = false, mixContext = null, wordBookButtons = 0, readingSteps = 0, catalogTools = 0, catalogStudy = false, subjectMask = 0, gendaiMarks = 0, customEdit = 0, conversation = 0, confirmDrill = false } = {}) {
+  const available = { steps: readingSteps > 0, list: catalogTools > 0 || Boolean(catalogStudy), mask: subjectMask > 0, marks: gendaiMarks > 0, custom: customEdit > 0, talk: conversation > 0, speech: Boolean(speechVisible), mix: Boolean(mixContext), confirm: Boolean(confirmDrill), book: wordBookButtons > 0 }
   return STUDY_DOCK_PANELS.filter((panel) => available[panel])
 }
 

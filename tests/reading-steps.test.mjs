@@ -124,7 +124,7 @@ test('①〜⑥の切り替えは画面下部の枠の「段」に描き、読�
   assert.match(dock, /readingSteps: dock\.readingSteps/)
   // 長文の段が先頭（一覧は 2026-12-08 に2番目へ、黒塗りは 2026-12-09 に3番目へ、現代文の記号は 2026-12-11 に4番目へ、自作カードの編集は 2026-12-17 に5番目へ足した）。
   // 2026-12-19 に英単語・熟語の暗記の「確認」（confirm）を出題と単語帳の間に足した（requests/2026-12-19-card-confirm-drill.json）。
-  assert.match(dockState, /STUDY_DOCK_PANELS = Object\.freeze\(\['steps', 'list', 'mask', 'marks', 'custom', 'speech', 'mix', 'confirm', 'book'\]\)/)
+  assert.match(dockState, /STUDY_DOCK_PANELS = Object\.freeze\(\['steps', 'list', 'mask', 'marks', 'custom', 'talk', 'speech', 'mix', 'confirm', 'book'\]\)/)
   // 2つを上下に重ねない：枠の外に切り替えを描くのは、枠のないサーバー描画のときだけ。
   assert.match(steps, /: \(typeof window === 'undefined' \? <div className="shrink-0 border-t border-brand-100">\{bar\}<\/div> : null\)/)
 })

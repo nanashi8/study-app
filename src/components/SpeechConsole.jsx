@@ -40,6 +40,7 @@ import {
   setSubjectMaskSlot,
   setGendaiMarksSlot,
   setCustomEditSlot,
+  setConversationSlot,
   studyDockPanels,
   studyDockShowing,
 } from '../lib/studyDock.js'
@@ -186,6 +187,7 @@ const DOCK_PANELS = Object.freeze({
   mask: Object.freeze({ label: '黒塗り', name: '要点の黒塗り' }),
   marks: Object.freeze({ label: '記号', name: '本文の記号の出し入れ' }),
   custom: Object.freeze({ label: '編集', name: '自作カードの作成・編集' }),
+  talk: Object.freeze({ label: '会話', name: '会話の進み具合' }),
   speech: Object.freeze({ label: '音声', name: '読み上げ' }),
   mix: Object.freeze({ label: '出題', name: '出題バランス' }),
   confirm: Object.freeze({ label: '確認', name: '確認の書き取りの回数と移り方' }),
@@ -202,6 +204,7 @@ const BOOK_NOTICE_MS = 4000
  *   黒塗り   … 社会・理科の単元のページ。要点の黒塗りの切り替え・全部見る・全部隠す
  *   記号     … 現代文の本文の画面。つなぎの語の記号・例示の括弧・波線の出し入れ
  *   編集     … 自作カードの一覧。カードを作る・写真から作る・カテゴリー・ファイル、選んで書き換える・移す・統合・削除
+ *   会話     … 会話表現の会話の画面。会話の題・進み具合・終わる
  *   確認     … 英単語・熟語の暗記。「確認」でスペルを並べる回数（1〜5回）
  *   読み上げ … 読み上げ列があるとき（英単語・熟語・構文の暗記カードは、カードを出しているあいだずっと）
  *   出題     … 暗記・テストの全29画面（studyMixContext）
@@ -239,7 +242,8 @@ export function GlobalSpeechConsole() {
 
   // 読み上げを始めた瞬間は、押した本人が見たい再生操作へ戻す。
   // ただし英語の長文で語・熟語を1つ押したときの読み上げ（項目が1つ）は、①〜⑥の切り替え（段）を前に出したままにする。
-  const keepSteps = dock.readingSteps > 0 && state.count <= 1
+  // 会話表現の吹き出しの読み上げ（いつも1つ）でも、進み具合と「終わる」（会話）を前に出したままにする。
+  const keepSteps = (dock.readingSteps > 0 || dock.conversation > 0) && state.count <= 1
   useEffect(() => {
     if (state.visible && !keepSteps) setChosen('speech')
   }, [state.visible, keepSteps])
@@ -266,6 +270,7 @@ export function GlobalSpeechConsole() {
     subjectMask: dock.subjectMask,
     gendaiMarks: dock.gendaiMarks,
     customEdit: dock.customEdit,
+    conversation: dock.conversation,
     confirmDrill: confirmDrillScreen(screen),
   })
   const sheet = <WordBookSlotSheet />
@@ -309,6 +314,8 @@ export function GlobalSpeechConsole() {
     if (id === 'marks') return <div ref={setGendaiMarksSlot} data-gendai-marks-slot />
     // 自作カードの作成・編集・削除。自作カードの画面がこの欄へ描く（CustomWords.jsx・CustomCardEdit.jsx）。
     if (id === 'custom') return <div ref={setCustomEditSlot} data-custom-edit-slot />
+    // 会話表現の会話の題・進み具合・終わる。会話の画面がこの欄へ描く（ConversationPlay.jsx）。
+    if (id === 'talk') return <div ref={setConversationSlot} data-conversation-slot />
     if (id === 'list') {
       // 一覧から開いた暗記の画面では、「一覧｜暗記」の切替だけを出す（一覧へ戻る）。
       if (!dock.catalogTools && params?.catalogStudy) {

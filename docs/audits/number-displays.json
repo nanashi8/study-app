@@ -1937,7 +1937,7 @@
   {
    "id": "72dddfd84b97",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 141,
+   "line": 142,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{state.count ? `${state.index + 1}/${state.count}` : '—'}"
@@ -1945,7 +1945,7 @@
   {
    "id": "f5b406439162",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 149,
+   "line": 150,
    "kind": "result",
    "verdict": "ok",
    "text": "value={state.rate}"
@@ -1953,7 +1953,7 @@
   {
    "id": "52603b874d8c",
    "file": "src/components/SpeechConsole.jsx",
-   "line": 155,
+   "line": 156,
    "kind": "result",
    "verdict": "ok",
    "text": "<option key={rate} value={rate}>{rate.toFixed(1)}倍</option>"
@@ -4149,7 +4149,7 @@
   {
    "id": "6412b5f2d7f9",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 210,
+   "line": 214,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4159,7 +4159,7 @@
   {
    "id": "11f98689b79d",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 239,
+   "line": 243,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4169,7 +4169,7 @@
   {
    "id": "049a880796e1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 243,
+   "line": 247,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4179,7 +4179,7 @@
   {
    "id": "c2daf60b806e",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 317,
+   "line": 351,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4189,7 +4189,7 @@
   {
    "id": "63d1375255b1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 322,
+   "line": 356,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4199,7 +4199,7 @@
   {
    "id": "5d338d1a4852",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 367,
+   "line": 401,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4209,7 +4209,7 @@
   {
    "id": "b146eb6f7e46",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 458,
+   "line": 492,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
@@ -4217,19 +4217,9 @@
    "text": "const counter = linking ? 'このあとのこと' : picking < 0 ? `${session.cursor + 1}/${sessionQuestions(session)}` : session.kind === 'side' ? `${picking + 1}/${sessionLength(session) - 1}` : '最後のひとこと'"
   },
   {
-   "id": "cd2de559cac7",
-   "file": "src/screens/ConversationPlay.jsx",
-   "line": 535,
-   "kind": "session-position",
-   "kindOverride": "session-position",
-   "verdict": "ok",
-   "note": "会話の進みの棒。答えた問い・気持ちの選択・つなぎの数を、会話の長さで割る",
-   "text": "<ProgressBar value={(session.answers.length + session.picks.length + (session.link === null ? 0 : 1)) / sessionLength(session)} className=\"mt-1.5\" />"
-  },
-  {
    "id": "736603c16df8",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 544,
+   "line": 558,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4239,12 +4229,22 @@
   {
    "id": "c8b0c7a2468d",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 586,
+   "line": 600,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
    "note": "選ぶ欄の中身が変わったことを見分ける目印で、画面には出ない",
    "text": "<AnswerPanel content={[talkNumber, now, thinking === session.cursor].join(':')} ready={ready}>"
+  },
+  {
+   "id": "2cfec7a43626",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 684,
+   "kind": "session-position",
+   "kindOverride": "session-position",
+   "verdict": "ok",
+   "note": "会話の進みの棒。答えた問い・気持ちの選択・つなぎの数を、会話の長さで割る",
+   "text": "value={(session.answers.length + session.picks.length + (session.link === null ? 0 : 1)) / sessionLength(session)}"
   },
   {
    "id": "dee177717559",

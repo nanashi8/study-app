@@ -22,7 +22,7 @@ const OLD_BODY_CONTROLS = [...new Set([...HOME_CONTROLS, ...CATEGORY_CONTROLS, .
 
 test('下部の枠の並びに「編集」（custom）があり、自作カードの一覧が開いているときだけ出る', () => {
   // 2026-12-19 に「確認」（confirm）を出題と単語帳の間に足した（requests/2026-12-19-card-confirm-drill.json）。
-  assert.deepEqual(STUDY_DOCK_PANELS, ['steps', 'list', 'mask', 'marks', 'custom', 'speech', 'mix', 'confirm', 'book'])
+  assert.deepEqual(STUDY_DOCK_PANELS, ['steps', 'list', 'mask', 'marks', 'custom', 'talk', 'speech', 'mix', 'confirm', 'book'])
   assert.deepEqual(studyDockPanels({ customEdit: 1 }), ['custom'])
   assert.deepEqual(studyDockPanels({ customEdit: 1, wordBookButtons: 2 }), ['custom', 'book'])
   assert.deepEqual(studyDockPanels({ customEdit: 0 }), [])

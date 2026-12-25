@@ -439,7 +439,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-18、長文の②語句の段の道具「下線と意味」（開いた語の下線と意味をまとめて隠す・出す）で 1 増えた
   // （requests/2026-12-18-reading-gloss-visibility.json）。
   // 2026-12-25、会話表現の自分の応答を色分けして解説を全部に付けた文言と、回答欄の固定で +6（requests/2026-12-25-conversation-answer-colors.json）。
-  assert.equal(result.learnerJapaneseEntries, 19650 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2 + 75 + 84 + 1
+  // 2026-12-25、会話表現の題・進み具合・終わるを画面下部の枠の「会話」の欄へ移し、欄の名前と読み上げ名で +3（requests/2026-12-25-conversation-dock.json）。
+  assert.equal(result.learnerJapaneseEntries, 19650 + 3 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2 + 75 + 84 + 1
     // 2026-12-18、②語句の段の道具「下線を消す」で 1、LayeredReadingText.jsx の消す処理の if の区切りでコードの断片が1つ多く分かれて 1、
     // 合わせて 2 増えた（学習者に見える文は「下線を消す」だけ。requests/2026-12-18-reading-gloss-clear.json）。
     + 2
@@ -575,7 +576,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // （requests/2026-12-18-subject-figure-clarity.json）。
   // 2026-12-18、長文の②語句の段の道具「下線と意味」で 1 増えた（requests/2026-12-18-reading-gloss-visibility.json）。
   // 2026-12-25、会話表現の自分の応答を色分けして解説を全部に付けた文言と、回答欄の固定で +4（requests/2026-12-25-conversation-answer-colors.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54 + 69 + 1
+  // 2026-12-25、会話表現の題・進み具合・終わるを画面下部の枠の「会話」の欄へ移し、欄の名前と読み上げ名で +1（requests/2026-12-25-conversation-dock.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 1 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54 + 69 + 1
     // 2026-12-18、「下線を消す」とコードの断片の分かれで 2 増えた（requests/2026-12-18-reading-gloss-clear.json）。
     + 2
     // 2026-12-19、暗記の文章の確認の押せないボタンの文を消し、残りの語数の文・まとめて付ける文2つ・ボタンの文で 4 増えた
@@ -897,7 +899,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-18、ソース全体の日本語が 548676 から 548743 になった（requests/2026-12-18-reading-entry-genre.json：長文の一覧のカードのジャンル名・語数と要点の確認・本文を読むの部品 src/components/ReadingEntryParts.jsx、ジャンル名の表 src/data/reading-genres.js）。
   // 2026-12-18、英和辞書の抜けの見出し語の意味・例文・語源・一言など、ソース全体の日本語が +3018、解説の英単語の句の意味4つと類義語の使い分け1つで +5（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-25、会話表現の自分の応答を色分けして解説を全部に付けた文言と、回答欄の固定で +6（requests/2026-12-25-conversation-answer-colors.json）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
+  // 2026-12-25、会話表現の題・進み具合・終わるを画面下部の枠の「会話」の欄へ移し、欄の名前と読み上げ名で +3（requests/2026-12-25-conversation-dock.json）。
+  assert.equal(result.sourceJapaneseEntries, 449562 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
     // 2026-12-09、語源の学ぶ画面のしぼった範囲の操作を画面下部の枠へ移して +7（requests/2026-12-09-roots-dock-duplicate.json）。
     + 7
     // 2026-12-09、社会・理科の選択肢の種類の直し（入れかえた選択肢と説明・細かい種類の名前・同じもの・くくりの表）で +2061

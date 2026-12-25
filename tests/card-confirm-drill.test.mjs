@@ -172,7 +172,7 @@ test('回数は1〜5回（既定3回）で、知らない値は既定に直す',
 })
 
 test('画面下部の枠の「確認」は英単語・熟語の暗記でだけ出し、1〜5回を選んで教材の設定に保存する', () => {
-  assert.deepEqual(STUDY_DOCK_PANELS, ['steps', 'list', 'mask', 'marks', 'custom', 'speech', 'mix', 'confirm', 'book'])
+  assert.deepEqual(STUDY_DOCK_PANELS, ['steps', 'list', 'mask', 'marks', 'custom', 'talk', 'speech', 'mix', 'confirm', 'book'])
   assert.deepEqual(studyDockPanels({ confirmDrill: true }), ['confirm'])
   assert.deepEqual(studyDockPanels({ speechVisible: true, mixContext: {}, confirmDrill: true, wordBookButtons: 1 }), ['speech', 'mix', 'confirm', 'book'])
   assert.deepEqual(studyDockPanels({ confirmDrill: false }), [])

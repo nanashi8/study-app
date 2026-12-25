@@ -770,3 +770,71 @@ test('解説を開いて読んでいる間は、会話が勝手に動かない',
   assert.equal(await top(), at)
   assert.equal(await page.locator('[data-conversation-review]').count(), 1)
 })
+
+test('会話の題・進み具合・終わるは、どの種類の会話でも画面下部の「会話」の欄だけにあり、読み上げても前に出たままで、選ぶ欄は動かない', async () => {
+  const empty = { ...emptyConversationStory(), level: 'both' }
+  const scene = startScene(empty, 'j1-airport', { seed: 3 })
+  const sessions = [
+    ['場面', scene],
+    ['気持ちの選択', { ...play(scene, 'best', 0), picks: [], cursor: play(scene, 'best', 0).items.length }],
+    ['つなぎ', play(scene, 'best', 0)],
+    ['別の会話', startSide(CONVERSATION_SIDES[0].id)],
+    ['話題', startTopic('jt-pets', 'leo')],
+    ['表現の練習', null],
+  ]
+  const front = () => page.evaluate(() => {
+    const dock = document.querySelector('[data-study-dock]')
+    const own = dock?.querySelector('[data-conversation-dock]')
+    const stop = own?.querySelector('[data-conversation-stop]')
+    const box = stop?.getBoundingClientRect()
+    return {
+      dock: document.querySelectorAll('[data-conversation-dock]').length,
+      hidden: own ? Boolean(own.closest('.invisible')) : null,
+      stops: document.querySelectorAll('[data-conversation-stop]').length,
+      title: own?.querySelector('h1').innerText.trim(),
+      place: own?.querySelector('[data-conversation-place]').innerText.trim(),
+      above: document.querySelectorAll('[data-conversation-play] header, [data-conversation-play] h1').length,
+      first: document.querySelector('[data-conversation-play]').firstElementChild.hasAttribute('data-conversation-chat'),
+      tall: box?.height,
+      reachable: box ? stop.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)) : false,
+      wide: own ? [...own.querySelectorAll('*')].every((row) => row.getBoundingClientRect().right <= window.innerWidth + 1) : false,
+      height: Math.round(dock?.getBoundingClientRect().height ?? 0),
+    }
+  })
+  const check = async (label) => {
+    const now = await front()
+    assert.deepEqual([now.dock, now.hidden, now.stops, now.above, now.first, now.reachable, now.wide], [1, false, 1, 0, true, true, true], `${label}: ${JSON.stringify(now)}`)
+    assert.ok(now.title && now.place && now.tall >= 44, `${label}: ${JSON.stringify(now)}`)
+    await checkPanel(label)
+    return now
+  }
+  for (const [label, session] of sessions) {
+    if (session) {
+      await openTown({ level: 'both', session })
+      await go('conversationPlay')
+    } else {
+      await go('home')
+      await go('conversationPlay', { ids: [CONVERSATION_TURNS[0].id] })
+    }
+    const before = await check(label)
+    await page.locator('[data-conversation-chat] button[data-speech-text]').last().click()
+    await page.waitForSelector('[data-study-dock-tab="speech"]')
+    const after = await check(`${label}（読み上げのあと）`)
+    assert.equal(after.height, before.height, `${label}: 読み上げで枠の高さが変わる`)
+    // 読み上げの欄へも切り替えられ、戻せる
+    await page.locator('[data-study-dock-tab="speech"]').click()
+    assert.equal((await front()).hidden, true, label)
+    await checkPanel(`${label}（音声の欄）`)
+    await page.locator('[data-study-dock-tab="talk"]').click()
+    await check(`${label}（会話の欄へ戻る）`)
+  }
+  // 答えると進み、終わると欄が消えて結果が出る
+  await openTown({ level: 'both', session: scene })
+  await go('conversationPlay')
+  const { place } = await front()
+  await answer('best')
+  assert.notEqual((await front()).place, place, '答えても進み具合が変わらない')
+  await page.locator('[data-conversation-stop]').click()
+  await page.waitForSelector('[data-conversation-report="trail"]')
+  assert.equal(await page.locator('[data-conversation-dock], [data-study-dock-tab="talk"]').count(), 0, '結果に会話の欄が残る')
+})

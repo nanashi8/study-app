@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useContentSettings, useStore } from '../store/useStore.js'
 import { conversationEpisode, conversationStay, conversationTopic } from '../data/conversation/index.js'
 import { CONVERSATION_PEOPLE, CONVERSATION_PLACES } from '../data/conversation/people.js'
@@ -29,9 +30,11 @@ import {
   startPractice,
   trailReport,
 } from '../lib/conversationStory.js'
+import { registerConversation } from '../lib/studyDock.js'
 import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
 import { LoadMoreButton } from '../components/LoadMoreButton.jsx'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { useStudyDock } from '../components/WordBookSlot.jsx'
 import { SpeakButton } from '../components/SpeakButton.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, ProgressBar, cx } from '../components/ui.jsx'
@@ -45,6 +48,7 @@ import { conversationPersonLabel, conversationSessionTitle } from './Conversatio
 // 選ぶ欄は、いつも画面の下の同じ高さの所にある。相手が話している間は、次の選択肢を薄く見せて、話し終わると押せる。入りきらない選択肢は、欄の中を送って見る。
 // 和訳は、せりふの吹き出しを押したときだけ、そのせりふに出る。
 // 会話が終わると、相手が「このあと、どうするの？」とたずねる。選んだ答えのとおりに次の会話が始まり、「終わる」を押すまで続く。
+// 会話の題・進み具合・「終わる」は、画面下部の枠の「会話」の欄に出す。
 // 結果は、終わったときに、それまでの会話の全部をまとめて見せる。
 
 // 自分の応答の色：正しい＝緑、どちらとも言えない＝黄、誤り＝赤。label は、うすい地の上に書く出来の名前の色。
@@ -292,6 +296,36 @@ function AnswerPanel({ content, ready, children }) {
   )
 }
 
+/**
+ * 会話の題・進み具合・「終わる」。画面下部の枠の「会話」の欄へ描き、会話の画面の上には何も置かない。
+ * 高さは枠のほかの欄（見出し1行＋操作1行）と同じにし、読み上げの欄が増えても、選ぶ欄の場所が動かないようにする。
+ */
+function TalkDock({ title, place, value, onStop }) {
+  const { conversationSlot } = useStudyDock()
+  useLayoutEffect(() => registerConversation(), [])
+  if (!conversationSlot) return null
+  return createPortal(
+    <section className="px-3 py-1" aria-label="会話の進み具合" data-conversation-dock>
+      <div className="mb-1 flex h-8 min-w-0 items-center gap-2">
+        <h1 className="min-w-0 flex-1 truncate text-sm font-extrabold text-ink">{title}</h1>
+        <p className="max-w-[55%] shrink-0 truncate text-xs font-bold text-ink/60" data-conversation-place>{place}</p>
+      </div>
+      <div className="flex min-h-11 items-center gap-3">
+        <ProgressBar value={value} className="min-w-0 flex-1" />
+        <button
+          type="button"
+          onClick={onStop}
+          className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-slate-100 px-5 text-sm font-extrabold text-ink/70 active:bg-slate-200"
+          data-conversation-stop
+        >
+          終わる
+        </button>
+      </div>
+    </section>,
+    conversationSlot,
+  )
+}
+
 const RETRY_LIMIT = 20 // 一度に言い直す問いの数
 const PAGE = 20
 const OPEN_ROWS = 10 // これより長い一覧は、閉じておく
@@ -515,26 +549,6 @@ export function ConversationPlayScreen() {
 
   return (
     <div className="flex h-full flex-col bg-slate-50" data-conversation-play={session.kind}>
-      <header className="shrink-0 border-b border-slate-200/80 bg-white px-3 py-2">
-        <div className="flex items-center gap-2">
-          <div className="min-w-0 flex-1">
-            <h1 className="truncate text-sm font-extrabold text-ink">{talkTitle(session)}</h1>
-            <p className="text-[11px] font-bold text-ink/50">
-              {session.kind === 'practice' ? conversationStay(session.stay).range : `${session.person ? `${conversationPersonLabel(session.person)}と・` : ''}${counter}`}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={stop}
-            className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-slate-100 px-3 text-xs font-extrabold text-ink/70 active:bg-slate-200"
-            data-conversation-stop
-          >
-            終わる
-          </button>
-        </div>
-        <ProgressBar value={(session.answers.length + session.picks.length + (session.link === null ? 0 : 1)) / sessionLength(session)} className="mt-1.5" />
-      </header>
-
       <div
         ref={chat}
         role="log"
@@ -663,6 +677,13 @@ export function ConversationPlayScreen() {
           </>
         )}
       </AnswerPanel>
+
+      <TalkDock
+        title={talkTitle(session)}
+        place={session.kind === 'practice' ? conversationStay(session.stay).range : `${session.person ? `${conversationPersonLabel(session.person)}と・` : ''}${counter}`}
+        value={(session.answers.length + session.picks.length + (session.link === null ? 0 : 1)) / sessionLength(session)}
+        onStop={stop}
+      />
     </div>
   )
 }
