@@ -8,7 +8,7 @@
   "sessions": [
     "9b190d07-38da-4a1c-b0cc-5e7992593223"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "yellow-live",
@@ -31,7 +31,8 @@
       "text": "全教材監査を通して main に push し、公開版で確かめる",
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "ff63b09f で公開。公開版（375px）で、上のバー0・下の「会話」の欄に題・1/8・終わる、答えると2/8、話している間も読み上げのあとも選ぶ欄の場所と高さが同じ、惜しい応答は黄で押すと解説、終わるで結果が出ることを確認"
     }
   ]
 }
