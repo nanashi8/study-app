@@ -109,11 +109,21 @@ test('英単語：いちばん長い語でもはみ出さず、違う文字は�
   // 答える前は、つづり・発音を見せない。
   const before = await page.locator('[data-spelling-quiz]').innerText()
   assert.ok(!before.includes(LONG_WORD.word), '答える前につづりが見えている')
-  // 違う文字を押すと揺れて置けない。
+  // 違う文字を押すと揺れて置けない。揺れは0.4秒で終わり、印も消える。押したあとに印を数えると、機械が混んで
+  // 確かめが遅れたときに落ちる（2026-12-25 全教材監査で 0 !== 1）ので、押す前から揺れの始まりと終わりを記録する。
+  await page.evaluate(() => {
+    window.__shakes = { start: [], end: [] }
+    for (const kind of ['start', 'end']) {
+      document.addEventListener(`animation${kind}`, (event) => {
+        if (event.animationName === 'shake') window.__shakes[kind].push(event.target.dataset.spellingTile ?? null)
+      }, true)
+    }
+  })
   const wrong = [...new Set(answer)].find((char) => char !== answer[0])
   await page.locator(`[data-spelling-tile="${wrong}"]`).first().click()
   assert.equal(await page.locator('[data-spelling-slot="filled"]').count(), 0)
-  assert.equal(await page.locator('.animate-shake').count(), 1)
+  await page.waitForFunction(() => window.__shakes.end.length > 0 && !document.querySelector('.animate-shake'), null, { timeout: 30_000 })
+  assert.deepEqual(await page.evaluate(() => window.__shakes), { start: [wrong], end: [wrong] }, '押した違う文字だけが1回揺れて、もとに戻る')
   // 2026-12-11 利用者の依頼で、答える途中に「不正解として記録します」の文を出さない。
   assert.equal(await page.locator('[data-spelling-mistakes]').count(), 0)
   assert.ok(!(await page.locator('[data-spelling-quiz]').innerText()).includes('不正解として記録'), '途中に記録の文が出ている')

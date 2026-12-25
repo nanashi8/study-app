@@ -3,9 +3,11 @@
 // 前は WebKit のページを「測り始めたあとに機械で起きた WebContent の全部」で数えていた。写真を読む別のテストが同時に動くと、
 // そのページ（約900MB）を拾い、自分のページは約415MB なのに 881MB と出て落ちた（2026-12-24）。
 // ブラウザの本体のプロセスから、そのブラウザのページだけをたどる。
-//   Chromium … ページ（renderer）は本体の子孫。使用量は RSS
-//   WebKit   … ページ（WebContent）は launchd が起こすので親子ではたどれない。launchd が本体ごとに持つ一覧（launchctl print pid/本体）で引く。
-//              使用量は macOS の footprint の phys_footprint
+//   Chromium … ページ（renderer）は本体の子孫
+//   WebKit   … ページ（WebContent）は launchd が起こすので親子ではたどれない。launchd が本体ごとに持つ一覧（launchctl print pid/本体）で引く
+// 使用量はどちらも macOS の footprint の phys_footprint。RSS は実メモリに載っている分だけなので、機械のメモリが混んで
+// 圧縮・退避されると小さく出る（2026-12-25、でたらめな値で400MB 埋めたページが 284MB と出て全教材監査が落ちた）。
+// footprint がない機械（macOS 以外）の Chromium だけ RSS で測る。
 import { execFileSync } from 'node:child_process'
 
 const run = (command, args) => {
@@ -49,7 +51,7 @@ export async function launchMeasured(engine) {
   const browser = await engine.connect(server.wsEndpoint())
   const pageMB = engine.name() === 'webkit'
     ? () => Math.max(0, ...webkitPages(root).map(footprintMB))
-    : () => Math.max(0, ...family(root).filter((item) => /--type=renderer/.test(item.command)).map((item) => item.rssMB))
+    : () => Math.max(0, ...family(root).filter((item) => /--type=renderer/.test(item.command)).map((item) => (hasFootprint ? footprintMB(item.pid) : item.rssMB)))
   const close = async () => { await browser.close(); await server.close() }
   return { browser, pageMB, close }
 }

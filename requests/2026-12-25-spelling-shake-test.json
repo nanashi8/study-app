@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-25-spelling-shake-test",
+  "title": "全教材監査でときどき落ちるスペルのテスト（違う文字を押したときの揺れの確かめ）の原因を調べて直す",
+  "asked": [
+    "落ちたスペルのテストの原因を調べて直しなさい。"
+  ],
+  "sessions": [
+    "9b190d07-38da-4a1c-b0cc-5e7992593223"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "shake-check-not-timing",
+      "text": "落ちた原因を再現して確かめ、機械が混んで確かめが遅れても落ちないようにする。揺れることは今までどおり確かめる",
+      "population": "揺れのクラス（animate-shake）を画面で確かめるテストの全3か所（spelling-quiz-screen 1・word-sentence-questions 2）と、動きが終わると表示を消す部品",
+      "check": "node --test tests/spelling-quiz-screen.test.mjs",
+      "status": "done",
+      "progress": "原因：違う文字のタイルの揺れは0.4秒で終わり、SpellingQuiz.jsx の onAnimationEnd が揺れのクラスを外す。テストは押したあとに別のやり取りでクラスを数えていたので、混んで0.4秒を過ぎると 0 になる。確かめを0.5秒遅らせると監査と同じ 0 !== 1 で落ちた。押す前から揺れの始まりと終わりを記録する形に直し、1.5秒遅らせても合格・揺れを外すと不合格を確かめた。揺れを確かめる3か所のうち word-sentence-questions の2か所は、動きが終わってもクラスを外さない部品なので同じ落ち方をしない（変更なし）。アプリの画面は変えていない"
+    },
+    {
+      "id": "page-memory-under-pressure",
+      "text": "公開の途中で見つかった同じ種類の落ち方（機械が混むと落ちるメモリの測り方）も直す",
+      "population": "ブラウザのページの使用メモリを測るテスト全2ファイル（page-memory・ocr-pipeline）",
+      "check": "node --test tests/page-memory.test.mjs",
+      "status": "done",
+      "progress": "2ファイル中2ファイル。Chromium だけ RSS（実メモリに載っている分）で測っていたので、機械のメモリが混むと、でたらめな値で400MB 埋めたページが 284MB と出て落ちた。WebKit と同じ footprint にそろえ、416MB と出ることを確かめた。混んだ状態そのものは、ほかのセッションの監査を巻き込むので作っていない。ocr-pipeline は、読み取りが失敗すると見張りのループが終わらず「終わらないテスト」になるのも直した"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "変えたファイル全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

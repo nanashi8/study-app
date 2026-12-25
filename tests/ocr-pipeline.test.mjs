@@ -242,11 +242,17 @@ async function measure(engine) {
       await new Promise((resolve) => setTimeout(resolve, 300))
     }
   })()
-  const text = await page.evaluate((url) => window.readPhoto(url), `/@fs${pagePath}`)
-  reading = false
-  await watcher
-  await close()
-  return { text, peak: Math.round(peak) }
+  // 読み取りが失敗しても見張りとブラウザを終わらせる（終わらせないと、失敗が「テストが終わらない」になる。2026-12-25）。
+  try {
+    const text = await page.evaluate((url) => window.readPhoto(url), `/@fs${pagePath}`)
+    reading = false
+    await watcher
+    return { text, peak: Math.round(peak) }
+  } finally {
+    reading = false
+    await watcher
+    await close()
+  }
 }
 
 // 組み直す前（SDK と OpenCV）は、同じ大きさの教科書のページで WebKit の山が 1,514MB（公開版・メモリ不足の知らせあり）。
