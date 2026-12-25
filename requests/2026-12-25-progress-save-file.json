@@ -10,7 +10,7 @@
   "sessions": [
     "80c30829-3663-43f3-a369-5dbb42468908"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "save-open-buttons",
@@ -41,7 +41,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "変えたファイル全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "17ファイル中17ファイル。1回目の監査は件数の固定値と数の台帳の更新漏れ2件で止まり、直した。3e03a2d2 で全教材監査に合格 → push → 公開の処理まで成功。公開版を開き、保存したファイルで記録を開けることも確かめた"
     }
   ]
 }
