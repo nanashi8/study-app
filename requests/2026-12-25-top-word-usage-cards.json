@@ -7,7 +7,7 @@
   "sessions": [
     "ec98a14a-e61b-45da-8106-a8c9974a7ff9"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "top-usage-decided",
@@ -28,8 +28,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "検証用の clone での全教材監査と push、公開の処理"
+      "status": "done",
+      "note": "11f94a36 で公開。公開版の全 JS に、語法のある1,371語の決まりと例が全部あることを確かめた。"
     }
   ]
 }
