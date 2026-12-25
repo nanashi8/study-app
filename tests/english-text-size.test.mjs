@@ -16,7 +16,7 @@ const css = readFileSync('src/index.css', 'utf8')
 const NOT_ENGLISH = /^(?:Koten|Kanbun|Gendai|Kokugo|Subject|Math|Battle|Mob)/
 
 // 英文そのものを出す欄。
-const ENGLISH_FIELD = /(?:\.en|\.example|xampleEn|\.sourceSentence|\.displayEn|\.firstSentenceOriginal|evidence\.text|completion\.text|segment\.text|orrectChoice\?\.text|\.q|\bmodel|question\.prompt|item\.prompt)$/
+const ENGLISH_FIELD = /(?:\.en|\.example|xampleEn|\.sourceSentence|\.displayEn|\.firstSentenceOriginal|evidence\.text|completion\.text|segment\.text|orrectChoice\?\.text|\.q|\.phrase|\bmodel|question\.prompt|item\.prompt)$/
 
 const OK_SIZE = /\btext-(?:english|lg|xl|[2-9]xl)\b/
 const ANY_SIZE = /\btext-(?:english|xs|sm|base|lg|xl|[2-9]xl|\[[0-9.]+(?:px|rem|em)\])/g

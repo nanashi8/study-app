@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { SpellingQuizScreen } from './SpellingQuiz.jsx'
 import { quizForwardIndex } from '../lib/quizSkip.js'
 import { useQuizSwipe } from '../components/useQuizSwipe.js'
+import { sentenceSize } from '../lib/englishText.js'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import {
@@ -355,7 +356,7 @@ function PhraseQuizMeaningScreen() {
             <p className={cx('font-display text-lg font-extrabold', isCorrectPick ? 'text-emerald-600' : 'text-rose-500')}>
               {isDragonVein ? feedback : isCorrectPick ? '正解！🎉' : selected === UNKNOWN_CHOICE_ID ? '答えはこちら' : 'ざんねん…'}
             </p>
-            <p className="mt-1 font-bold text-ink"><span className="font-display">{item.phrase}</span> ＝ {item.meanings.join('・')}</p>
+            <p className="mt-1 font-bold text-ink"><span className={cx('font-display', sentenceSize(item.phrase))}>{item.phrase}</span> ＝ {item.meanings.join('・')}</p>
             {/* 答え合わせは、選択肢の中身と成り立ちだけを出す。例文は暗記カードと辞書で見る。 */}
             <ChoiceExplanations
               title="選択肢の表現と意味"

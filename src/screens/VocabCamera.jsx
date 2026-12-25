@@ -7,12 +7,13 @@ import { matchOcrTextToWords, normalizeOcrToken, ocrTokenConfidences } from '../
 import { createContextReading } from '../lib/ocrContext.js'
 import { matchOcrTextToPhrases } from '../lib/ocrPhrases.js'
 import { requestWords, WORD_REQUEST_TOTAL_LIMIT } from '../lib/wordRequests.js'
+import { sentenceSize } from '../lib/englishText.js'
 import { wordBookRef } from '../lib/wordBooks.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { PhotoOcrPicker, usePhotoOcr } from '../components/PhotoOcrPicker.jsx'
 import { useWordBookSlot, wordBookSlotButtonText } from '../components/WordBookSlot.jsx'
 import { activeNotebookSetId } from '../lib/learningNotebook.js'
-import { Button, Card, Chip } from '../components/ui.jsx'
+import { Button, Card, Chip, cx } from '../components/ui.jsx'
 import { Check, Close, Refresh } from '../components/Icons.jsx'
 
 const NO_REFS = Object.freeze([])
@@ -440,7 +441,7 @@ export function VocabCameraScreen() {
                             />
                             <span className="min-w-0 flex-1">
                               <span className="flex flex-wrap items-center gap-2">
-                                <span className="font-display text-base font-extrabold text-ink">{item.phrase}</span>
+                                <span className={cx('font-display font-extrabold text-ink', sentenceSize(item.phrase, 'text-base'))}>{item.phrase}</span>
                                 <Chip color={level.color}>{level.label}</Chip>
                                 {item.occurrences > 1 && (
                                   <span className="text-[11px] font-extrabold text-ink/35">{item.occurrences}回</span>

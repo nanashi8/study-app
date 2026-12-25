@@ -1,4 +1,5 @@
 import { spellingQuizParams } from '../lib/spellingQuiz.js'
+import { sentenceSize } from '../lib/englishText.js'
 import { useStore } from '../store/useStore.js'
 import {
   idiomBelongsToFormFamily,
@@ -54,7 +55,7 @@ export function IdiomFormGuide({ item, familyId = null, returnTo = null, navigat
       <div className="mt-3 space-y-2" role="list" aria-label={`${family.title}の別の熟語`}>
         {related.map((candidate) => (
           <div key={candidate.id} className="rounded-xl bg-white p-3 ring-1 ring-sky-100" role="listitem">
-            <p className="font-display text-xs font-extrabold text-sky-800">{candidate.phrase}</p>
+            <p className={cx('font-display font-extrabold text-sky-800', sentenceSize(candidate.phrase, 'text-xs'))}>{candidate.phrase}</p>
             <p className="mt-0.5 text-xs font-bold text-ink/65">{candidate.meanings?.[0] ?? candidate.meaning}</p>
           </div>
         ))}
