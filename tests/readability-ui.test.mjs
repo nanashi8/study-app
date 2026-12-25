@@ -12,7 +12,7 @@ async function jsxFiles(directory) {
   return nested.flat()
 }
 
-test('公開中の全108ルートは共通の可読性レイヤー・上部戻る・上部メニューを通る', async () => {
+test('公開中の全109ルートは共通の可読性レイヤー・上部戻る・上部メニューを通る', async () => {
   const [app, shell] = await Promise.all([
     readFile(new URL('../src/App.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/AppShell.jsx', import.meta.url), 'utf8'),
@@ -27,7 +27,8 @@ test('公開中の全108ルートは共通の可読性レイヤー・上部戻�
   // 2026-12-17、語の成り立ちの元の語から開く同じ語源の単語の一覧（originWords）で 104（requests/2026-12-17-etymology-origin-word-lists.json）。
   // 2026-12-18、現代文の読解の要点（gendaiKeyPoints）で 105（requests/2026-12-18-gendai-reading-structure.json）。
   // 2026-12-23、会話表現の3画面で 108（requests/2026-12-23-conversation-story.json）。
-  assert.equal(routeCount, 108)
+  // 2026-12-25、和英辞書の画面（waeiDictionary）で 109（requests/2026-12-25-waei-dictionary.json）。
+  assert.equal(routeCount, 109)
   assert.match(app, /<AppShell>/)
   assert.doesNotMatch(app, /BottomNav|nav=\{/)
   assert.match(shell, /study-app-surface/)
@@ -90,7 +91,7 @@ test('英語ホームは学習選択を直接表示し、終了したゲーム�
 
   assert.deepEqual(
     [...primaryModes.matchAll(/id: '([^']+)'/g)].map((match) => match[1]),
-    ['vocab', 'etymology', 'phrases', 'grammar', 'conversation', 'writing', 'basic-reading', 'reading', 'listening', 'dictation', 'dictionary'],
+    ['vocab', 'etymology', 'phrases', 'grammar', 'conversation', 'writing', 'basic-reading', 'reading', 'listening', 'dictation', 'dictionary', 'waei-dictionary'],
   )
   assert.match(home, /data-home-learning-menu/)
   assert.match(home, /PRIMARY_LEARNING_MODES\.map/)
@@ -101,7 +102,7 @@ test('英語ホームは学習選択を直接表示し、終了したゲーム�
   assert.match(home, /grid grid-cols-1 gap-2\.5"/)
   assert.doesNotMatch(home, /sm:grid-cols/)
   assert.doesNotMatch(home, /flex-1 truncate font-display/)
-  const orderedLabels = ['単語', '語源', '熟語・構文', '文法', '会話表現', '英作文', '基礎長文', '長文', 'リスニング', 'ディクテーション', '英和辞書']
+  const orderedLabels = ['単語', '語源', '熟語・構文', '文法', '会話表現', '英作文', '基礎長文', '長文', 'リスニング', 'ディクテーション', '英和辞書', '和英辞書']
   let lastIndex = -1
   for (const label of orderedLabels) {
     const index = home.indexOf(`label: '${label}'`)

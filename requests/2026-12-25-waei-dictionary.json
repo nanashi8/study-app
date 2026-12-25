@@ -1,0 +1,78 @@
+{
+  "id": "2026-12-25-waei-dictionary",
+  "title": "日本語から英語を引く和英辞書を、英和辞書の隣に独立した画面として作る",
+  "asked": [
+    "和訳辞書もじっそうできるか？",
+    "はい、その形で公開まで進めて",
+    "妨げるでも、選択する前に使い分けを表示して正しく調べられるようにしなさい。"
+  ],
+  "sessions": [
+    "ef909583-2a72-4c59-9061-03459ba1581d"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "all-meanings-have-headword",
+      "text": "英単語（ほかの意味をふくむ）・熟語・構文の意味の訳語が、1つ残らず日本語の見出しに入り、見出しからその英語へ行ける。見出しにしない訳語は理由つきで台帳に書く",
+      "population": "英単語の全見出し語・ほかの意味の全件・熟語と構文の全件の、意味の訳語すべて",
+      "check": "node --test tests/waei-dictionary.test.mjs",
+      "status": "done",
+      "progress": "訳語 22,158件中22,158件を確認。22,151件が見出しに入り、見出しにしない訳語は変化形・働きの説明の7種類だけ（理由は src/data/waei-heads.js の WAEI_NOT_HEADS）"
+    },
+    {
+      "id": "headwords-read",
+      "text": "日本語の見出しの形と読みを全件人が読んで直し、読んだ版の指紋を記録する",
+      "population": "和英辞書の全見出し",
+      "check": "node --test tests/waei-dictionary.test.mjs",
+      "status": "done",
+      "progress": "15,308見出し中15,308見出しの形と読みを読んだ。同じ字・同じ読みの語に「する・な」などが付いただけのものは、もとの語でまとめて読んだ。記録は docs/audits/waei-dictionary-review.json"
+    },
+    {
+      "id": "kana-and-kanji-lookup",
+      "text": "どの見出しも、漢字の形でもかなの読みでも引けて、ぴったり合う見出しが先頭の組に来る。同じ見出しの中は、その意味が主な語を先、同じなら級のやさしい語を先に並べる（みる→look・watch、ゆるす→allow が先頭で forgive も並ぶ。see の意味は「見える」なので「見える」の見出しに入り、「見る」からは使い分けカードで開く）",
+      "population": "和英辞書の全見出し",
+      "check": "node --test tests/waei-dictionary.test.mjs",
+      "status": "done",
+      "progress": "15,308見出し中15,308見出しが、漢字の形でもかなの読みでもぴったりの一致になる"
+    },
+    {
+      "id": "usage-guides-linked",
+      "text": "同じ見出しの英語のうち2つ以上が同じ使い分けカードに入っているとき、または見出しの英語が1つでも入っていてカードの文がその見出しの言葉を説明しているとき、見出しからそのカードを開ける。どの見出しにも当たらないカード（bring / take のように日本語の意味が重ならないもの）は数を報告する",
+      "population": "使い分けカードの全枚と和英辞書の全見出し",
+      "check": "node --test tests/waei-dictionary.test.mjs",
+      "status": "done",
+      "progress": "使い分けカード195枚中183枚が383見出しからつながる。残る12枚（bring / take・arrive / reach・each / every など）は、中のどの語とも見出しの言葉が合わない"
+    },
+    {
+      "id": "screen",
+      "text": "英語アプリのホームとメニューで英和辞書の隣から開き、五十音順の一覧・漢字とかなの検索・英単語と熟語のカード・戻ったときの続きが画面で動く",
+      "population": "和英辞書の画面（入口2か所・五十音・検索・単語と熟語と使い分けの行き先・戻り）",
+      "check": "node --test tests/waei-dictionary-browser.test.mjs",
+      "status": "done",
+      "progress": "入口2か所（ホーム・メニュー）・五十音・検索・残りの英語・単語・熟語・使い分けカード・戻りを375pxで確認。縦の動きは全109画面のテストに入れた"
+    },
+    {
+      "id": "choice-notes-all-rows",
+      "text": "英語が2つ以上並ぶ見出しでは、英語を押す前に、行ごとに使い分け（何に使うか・語感・形のちがい）が見える。説明は見出しの意味に合わせて1行ずつ人が決め、同じ見出しの中で同じ説明をくり返さない",
+      "population": "英語が2つ以上並ぶ全見出し（3,933見出し・10,912行）",
+      "check": "node --test tests/waei-choice-notes.test.mjs",
+      "status": "done",
+      "progress": "英語が2つ以上並ぶ 3,933見出し中3,933見出し、10,912行中10,912行に使い分けを書いた。同じ見出しの中のくり返し0件。台帳は src/data/waei-choice-notes.js"
+    },
+    {
+      "id": "choice-notes-screen",
+      "text": "妨げるを引くと、17語すべての使い分けが、カードを開く前に一覧で読める",
+      "population": "検索でぴったり合った見出しと五十音の一覧の見出し（代表で確かめる）",
+      "check": "node --test tests/waei-dictionary-browser.test.mjs",
+      "status": "done",
+      "progress": "妨げるを引くと17語中17語の使い分けが、押す前に全部出る（375px）。検索でぴったり合った見出しは全部の英語を、一部だけ合う見出しと五十音の一覧は5件まで出し、「ほかN件を見る」で残りも開く。代表で確認"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

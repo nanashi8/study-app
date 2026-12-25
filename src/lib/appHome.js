@@ -84,7 +84,7 @@ export const APP_HOMES = [
       'etymologyStudy', 'etymologyQuiz', 'myList',
       'vocabCamera', 'readingList', 'readingRules', 'basicReading', 'basicReadingPrep', 'basicReadingLesson',
       'readingPrep', 'readingKeyPoints', 'reader', 'readingSummary', 'phrases', 'phraseStudy', 'phraseQuiz',
-      'listening', 'listeningQuiz', 'dictation', 'dictationPlay', 'vocabSearch',
+      'listening', 'listeningQuiz', 'dictation', 'dictationPlay', 'vocabSearch', 'waeiDictionary',
       'wordRequests', 'grammar', 'grammarQuiz', 'grammarDiagnostic', 'grammarReference', 'grammarStrandReference', 'inflectionStudy',
       'conversation', 'conversationPlay', 'conversationExpressions', 'writing', 'writingPlay', 'writingExam',
       'myGrammar', 'writingGrammarReview', 'diagnostic',

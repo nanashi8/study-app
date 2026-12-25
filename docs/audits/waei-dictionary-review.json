@@ -1,0 +1,186 @@
+{
+  "note": "和英辞書の全見出しの形と読みを人が読んだ記録。押し直しは node scripts/checks/waei-dictionary.mjs --stamp",
+  "heads": 15308,
+  "kana": {
+    "あ": {
+      "heads": 463,
+      "hash": "7337d4285a693457"
+    },
+    "い": {
+      "heads": 517,
+      "hash": "5704966d9063d211"
+    },
+    "う": {
+      "heads": 274,
+      "hash": "4fe73456d2c84c90"
+    },
+    "え": {
+      "heads": 132,
+      "hash": "e3d5a7d3090d5475"
+    },
+    "お": {
+      "heads": 448,
+      "hash": "b82cb1e507d3d798"
+    },
+    "か": {
+      "heads": 1005,
+      "hash": "153e2038fbcf652e"
+    },
+    "き": {
+      "heads": 786,
+      "hash": "0ea64664a17276b1"
+    },
+    "く": {
+      "heads": 279,
+      "hash": "8e7d7a2d7cea2292"
+    },
+    "け": {
+      "heads": 451,
+      "hash": "266bb2ae43b43535"
+    },
+    "こ": {
+      "heads": 748,
+      "hash": "cec9af4b2e58a1fa"
+    },
+    "さ": {
+      "heads": 406,
+      "hash": "9f265c0a1eba70c7"
+    },
+    "し": {
+      "heads": 1577,
+      "hash": "7d7156c76cb329fc"
+    },
+    "す": {
+      "heads": 354,
+      "hash": "1b72fc1a25443adc"
+    },
+    "せ": {
+      "heads": 531,
+      "hash": "6a4212344f5d74b9"
+    },
+    "そ": {
+      "heads": 322,
+      "hash": "1631049daa0b8f39"
+    },
+    "た": {
+      "heads": 588,
+      "hash": "2623a4f7cccf87da"
+    },
+    "ち": {
+      "heads": 367,
+      "hash": "8004109b5816aa33"
+    },
+    "つ": {
+      "heads": 235,
+      "hash": "fbc26bc55ae50fdd"
+    },
+    "て": {
+      "heads": 359,
+      "hash": "502e5f4fdaba4656"
+    },
+    "と": {
+      "heads": 571,
+      "hash": "a9b483d654f5255d"
+    },
+    "な": {
+      "heads": 231,
+      "hash": "fcceec532a43ed1a"
+    },
+    "に": {
+      "heads": 185,
+      "hash": "638ca3904090e337"
+    },
+    "ぬ": {
+      "heads": 22,
+      "hash": "2f60a79554145ad2"
+    },
+    "ね": {
+      "heads": 101,
+      "hash": "24f7b8d0ab94029b"
+    },
+    "の": {
+      "heads": 153,
+      "hash": "a7eb12f1da4eb1b7"
+    },
+    "は": {
+      "heads": 601,
+      "hash": "cee45cb717d65e08"
+    },
+    "ひ": {
+      "heads": 478,
+      "hash": "3c002d607f870fad"
+    },
+    "ふ": {
+      "heads": 560,
+      "hash": "0484dde10155cc36"
+    },
+    "へ": {
+      "heads": 162,
+      "hash": "712f707954dc72ff"
+    },
+    "ほ": {
+      "heads": 366,
+      "hash": "5bb918d3f35633bc"
+    },
+    "ま": {
+      "heads": 229,
+      "hash": "378bd04e60433154"
+    },
+    "み": {
+      "heads": 229,
+      "hash": "65092c46b11e8ab6"
+    },
+    "む": {
+      "heads": 181,
+      "hash": "39726c687ef0c915"
+    },
+    "め": {
+      "heads": 133,
+      "hash": "8d2036a1c08686e5"
+    },
+    "も": {
+      "heads": 201,
+      "hash": "ffc05402b36d95c0"
+    },
+    "や": {
+      "heads": 121,
+      "hash": "5350a492342bd3a5"
+    },
+    "ゆ": {
+      "heads": 174,
+      "hash": "dba0b1f30a54926c"
+    },
+    "よ": {
+      "heads": 271,
+      "hash": "53c7a46c63418cc8"
+    },
+    "ら": {
+      "heads": 45,
+      "hash": "9b12907fea234c44"
+    },
+    "り": {
+      "heads": 167,
+      "hash": "fba742fb6c79fb85"
+    },
+    "る": {
+      "heads": 13,
+      "hash": "709e823bceac5d29"
+    },
+    "れ": {
+      "heads": 88,
+      "hash": "d0a03fdf598d30cd"
+    },
+    "ろ": {
+      "heads": 54,
+      "hash": "922e8260e8c55be1"
+    },
+    "わ": {
+      "heads": 117,
+      "hash": "29cd265ed2658757"
+    },
+    "を": {
+      "heads": 13,
+      "hash": "65ceb5458c9977e4"
+    }
+  }
+}

@@ -129,7 +129,7 @@ export const APP_MENU_SECTIONS = Object.freeze([
     contentItem('literatureLibrary', '名作に親しむ', '英語・古典・漢文の朗読', settingsOf(READ_ALOUD, WORD_STUDY, CARD_STUDY, STUDY_MIX)),
   ]),
   section('english', '英語の学習', [
-    // 並びは英語アプリのホームと同じ 単語・語源・熟語・構文・文法・会話表現・英作文・基礎長文・長文・リスニング・ディクテーション・英和辞書（2026-12-10 利用者指定。会話表現は 2026-12-23）。
+    // 並びは英語アプリのホームと同じ 単語・語源・熟語・構文・文法・会話表現・英作文・基礎長文・長文・リスニング・ディクテーション・英和辞書・和英辞書（2026-12-10 利用者指定。会話表現は 2026-12-23、和英辞書は 2026-12-25）。
     englishItem('vocabLevels', '英単語', '級別・分野別・品詞別に学習'),
     englishItem('roots', '語源学習', '語源から関連英単語を一緒に暗記'),
     englishItem('phrases', '熟語・構文', '全2,104項目を検索・復習'),
@@ -141,6 +141,8 @@ export const APP_MENU_SECTIONS = Object.freeze([
     englishItem('listening', 'リスニング', '級別形式・本文確認・復習'),
     englishItem('dictation', 'ディクテーション', '聞き取りとつづりを結びつける'),
     englishItem('vocabSearch', '英和辞書', '単語・熟語・構文を検索'),
+    // 和英辞書：カードの設定は英和辞書と同じ値を使うので、押すと画面がそのまま開く（2026-12-25）。
+    screenItem('waeiDictionary', '和英辞書', '日本語から単語・熟語・構文を検索'),
   ]),
   section('support', '学習サポート', [
     actionItem('advisor', '学習アドバイザー', '今日のおすすめと優先して伸ばす分野'),

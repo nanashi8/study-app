@@ -629,8 +629,8 @@ test('直す前の作りでは、欄の下端から先の指でページがず�
   for (const [where, state] of Object.entries(fixed)) assertPageStill(state, `直した作り・${where}`)
 })
 
-test('全108画面で、見えている範囲のどの状態でもページそのものが動かない', async () => {
-  assert.equal(SCREEN_NAMES.length, 108) // 会話表現の3画面で 108（2026-12-23）、現代文の読解の要点で 105（2026-12-18）、同じ語源の単語の一覧で 104（2026-12-17）、 国語辞書の画面で 103（2026-12-12）、数学の入試の計算の2画面で 102（2026-12-11）、国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）
+test('全109画面で、見えている範囲のどの状態でもページそのものが動かない', async () => {
+  assert.equal(SCREEN_NAMES.length, 109) // 和英辞書の画面で 109（2026-12-25）、会話表現の3画面で 108（2026-12-23）、現代文の読解の要点で 105（2026-12-18）、同じ語源の単語の一覧で 104（2026-12-17）、 国語辞書の画面で 103（2026-12-12）、数学の入試の計算の2画面で 102（2026-12-11）、国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）
   const checked = new Set()
   await eachScreen(async (phone, screen) => {
     const opened = await phone.openScreen(screen, paramsByScreen[screen])
@@ -672,10 +672,10 @@ test('全108画面で、見えている範囲のどの状態でもページそ�
   }
   await phone.closeMenu()
   await phone.applyFrameState('normal')
-  assert.equal(checked.size, 108 * FRAME_STATES.length + FRAME_STATES.length)
+  assert.equal(checked.size, 109 * FRAME_STATES.length + FRAME_STATES.length)
 })
 
-test('全108画面の縦に動く欄で、一番下から上へ戻れる', async (t) => {
+test('全109画面の縦に動く欄で、一番下から上へ戻れる', async (t) => {
   const counts = new Map()
   const revealedScreens = []
   const smallScreens = []
@@ -734,7 +734,7 @@ test('全108画面の縦に動く欄で、一番下から上へ戻れる', async
   t.diagnostic(`縦に動く欄のある画面 ${SCREEN_NAMES.length - without.length}/${SCREEN_NAMES.length}（欄 ${[...counts.values()].reduce((sum, count) => sum + count, 0)}、状態2つとメニューで ${total} 回）`)
   t.diagnostic(`中身を開いてからも確かめた画面 ${revealedScreens.length}：${revealedScreens.join('・')}`)
   t.diagnostic(`小さい画面（${SMALL_VIEWPORT.width}×${SMALL_VIEWPORT.height}）で確かめた画面 ${smallScreens.length}：${smallScreens.join('・')}`)
-  assert.equal(counts.size, 108) // 会話表現の3画面で 108（2026-12-23）、現代文の読解の要点で 105（2026-12-18）、同じ語源の単語の一覧で 104（2026-12-17）、国語辞書の画面で 103（2026-12-12）
+  assert.equal(counts.size, 109) // 和英辞書の画面で 109（2026-12-25）、会話表現の3画面で 108（2026-12-23）、現代文の読解の要点で 105（2026-12-18）、同じ語源の単語の一覧で 104（2026-12-17）、国語辞書の画面で 103（2026-12-12）
   // 標準の大きさで縦に動く欄がない画面は、決めた画面だけ（ほかの画面で欄がなくなったら理由を確かめる）。
   assert.deepEqual([...new Set(smallScreens)].filter((screen) => !FITS_SCREENS.includes(screen)).sort(), [...SMALL_ONLY_SCREENS].sort(), '標準の大きさで縦に動く欄がない画面')
   // どの画面にも、一番下まで送る縦の欄がある（中身が空の画面には中身を入れてから開く）。収まる画面は決めた画面だけ。
@@ -743,12 +743,13 @@ test('全108画面の縦に動く欄で、一番下から上へ戻れる', async
 
 test('外枠の決まりを保つ：キーボードの間は外枠を縮めない（キーボードのすぐ上に置く欄のある画面は下端だけ合わせる）・シートは見えている範囲に収める・上下の余白の位置', async () => {
   const [phone] = phones
-  // 打つ欄のある画面：英和辞書の検索・自作カードの登録。英作文の文法別は 2026-12-10 に並べ替えだけにして打つ欄をなくした
+  // 打つ欄のある画面：英和辞書と和英辞書の検索・自作カードの登録。英作文の文法別は 2026-12-10 に並べ替えだけにして打つ欄をなくした
   // （requests/2026-12-10-writing-reorder-exam.json）。
   // 自作カードの登録は「やめる・登録する」をキーボードのすぐ上に置く（data-keyboard-actions）。外枠の上端は動かさず、
   // 下端だけを見えている範囲の下端（キーボードの上端）に合わせる（requests/2026-09-30-custom-card-form-followup.json の keyboard-no-gap）。
   for (const [screen, selector, keyboardActions] of [
     ['vocabSearch', 'input', false],
+    ['waeiDictionary', 'input', false],
     ['customWords', 'input', true],
   ]) {
     await phone.openScreen(screen, paramsByScreen[screen])

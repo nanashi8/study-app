@@ -448,14 +448,15 @@ const menuSectionCounts = APP_MENU_SECTIONS.map((section) => section.items.lengt
 // 2026-12-11、国語の語彙の行（国語・語彙）で「スタディアプリ」の節が 11 行、全 33 行になった（requests/2026-12-11-kokugo-vocab-quiz.json）。
 // 2026-12-12、国語辞書の行で「スタディアプリ」の節が 12 行、全 34 行になった（requests/2026-12-12-kokugo-dictionary.json）。
 // 2026-12-23、会話表現の行で「英語の学習」の節が 11 行、全 35 行になった（requests/2026-12-23-conversation-story.json）。
-if (menuSectionCounts.join(',') !== '12,11,5,1,4,2') { // 2026-12-10、ディクテーションを学習サポートから英語の学習へ移した
+// 2026-12-25、和英辞書の行で「英語の学習」の節が 12 行、全 36 行になった（requests/2026-12-25-waei-dictionary.json）。
+if (menuSectionCounts.join(',') !== '12,12,5,1,4,2') { // 2026-12-10、ディクテーションを学習サポートから英語の学習へ移した
   errors.push(`メニューの項目数が不一致: ${menuSectionCounts.join(',')}`)
 }
 const appHomeEntry = APP_MENU_ITEMS.find((item) => item.kind === 'screen' && item.screen === 'portal')
 if (appHomeEntry?.label !== 'スタディアプリ ホーム') {
   errors.push('メニューからスタディアプリ ホームを直接開けない')
 }
-if (APP_MENU_ITEMS.length !== 35) errors.push(`メニューが全35項目ではない: ${APP_MENU_ITEMS.length}`)
+if (APP_MENU_ITEMS.length !== 36) errors.push(`メニューが全36項目ではない: ${APP_MENU_ITEMS.length}`)
 if (new Set(APP_MENU_SCREEN_DESTINATIONS).size !== APP_MENU_SCREEN_DESTINATIONS.length) {
   errors.push('メニューに重複した画面入口がある')
 }

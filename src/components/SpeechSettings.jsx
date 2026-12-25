@@ -887,6 +887,7 @@ const MENU_ITEM_ICONS = {
   portal: Home,
   mathMap: MathRoot,
   vocabSearch: Search,
+  waeiDictionary: Search,
   kotenList: Book,
   kanbunHome: BookOpen,
   literatureLibrary: BookOpen,

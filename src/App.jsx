@@ -104,6 +104,7 @@ const ListeningQuizScreen = lazyScreen(() => import('./screens/ListeningQuiz.jsx
 const DictationScreen = lazyScreen(() => import('./screens/Dictation.jsx'), 'DictationScreen')
 const DictationPlayScreen = lazyScreen(() => import('./screens/DictationPlay.jsx'), 'DictationPlayScreen')
 const VocabSearchScreen = lazyScreen(() => import('./screens/VocabSearch.jsx'), 'VocabSearchScreen')
+const WaeiDictionaryScreen = lazyScreen(() => import('./screens/WaeiDictionary.jsx'), 'WaeiDictionaryScreen')
 const WordRequestsScreen = lazyScreen(() => import('./screens/WordRequests.jsx'), 'WordRequestsScreen')
 const MathMapScreen = lazyScreen(() => import('./screens/MathMap.jsx'), 'MathMapScreen')
 const MathUnitsScreen = lazyScreen(() => import('./screens/MathUnits.jsx'), 'MathUnitsScreen')
@@ -244,6 +245,7 @@ const SCREENS = {
   dictation: DictationScreen,
   dictationPlay: DictationPlayScreen,
   vocabSearch: VocabSearchScreen,
+  waeiDictionary: WaeiDictionaryScreen,
   wordRequests: WordRequestsScreen,
   mathMap: MathMapScreen,
   mathUnits: MathUnitsScreen,

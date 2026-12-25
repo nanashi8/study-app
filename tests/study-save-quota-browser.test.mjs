@@ -222,7 +222,8 @@ test('前の版が localStorage に残した記録を、前の版の読み戻し
   const expected = JSON.parse(await persistedFields(old.page))
   await old.context.close()
 
-  // 新しい版：最初の読み込みだけ、前の版の記録を localStorage に置き、IndexedDB を開くのを1.5秒遅らせる。
+  // 新しい版：最初の読み込みだけ、前の版の記録を localStorage に置き、IndexedDB を開くのを、合図（__releaseIdb）を出すまで待たせる。
+  // 2026-12-25 までは1.5秒の遅れで、機械が混むと、見る前に1.5秒が過ぎて「1 !== 0」と落ちた（requests/2026-12-25-waei-dictionary.json）。
   // そのあいだは画面を出さず、localStorage の記録も書き換えないことを確かめる。
   const context = await browser.newContext({ viewport: { width: 375, height: 812 } })
   await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
@@ -237,7 +238,10 @@ test('前の版が localStorage に残した記録を、前の版の読み戻し
       Object.defineProperty(wrapper, 'result', { get: () => request.result })
       Object.defineProperty(wrapper, 'error', { get: () => request.error })
       request.onupgradeneeded = (event) => wrapper.onupgradeneeded?.(event)
-      request.onsuccess = (event) => setTimeout(() => wrapper.onsuccess?.(event), 1500)
+      request.onsuccess = (event) => {
+        const deliver = () => (window.__releaseIdb ? wrapper.onsuccess?.(event) : setTimeout(deliver, 50))
+        deliver()
+      }
       request.onerror = (event) => wrapper.onerror?.(event)
       request.onblocked = (event) => wrapper.onblocked?.(event)
       return wrapper
@@ -249,6 +253,7 @@ test('前の版が localStorage に残した記録を、前の版の読み戻し
     await page.waitForTimeout(700)
     assert.equal(await page.locator('.study-app-content').count(), 0, '読み戻す前に画面を出した')
     assert.equal(await page.evaluate((key) => localStorage.getItem(key)?.length ?? 0, KEY), legacy.length, '読み戻す前に localStorage の記録を書き換えた')
+    await page.evaluate(() => { window.__releaseIdb = true })
     await load(page)
     const migrated = JSON.parse(await persistedFields(page))
     for (const field of PERSISTED_PROGRESS_FIELDS) {
@@ -302,7 +307,7 @@ test('利用者の場面：localStorage がいっぱいの端末で、準1級・
       await page.waitForSelector('[data-vocab-study-actions]')
       const before = await card()
       assert.equal(before.screen, 'vocabStudy', `${count + 1}枚目の前に暗記を抜けた`)
-      seen.push(before.head)
+      await page.evaluate(() => { window.__srsBefore = window.__store.getState().srs })
       const label = count % 3 === 0 ? 'まだ🤔' : '覚えた👍'
       await page.getByRole('button', { name: label, exact: true }).click()
       await page.waitForFunction((head) => (
@@ -311,10 +316,18 @@ test('利用者の場面：localStorage がいっぱいの端末で、準1級・
         || document.querySelector('.study-app-content h2')?.textContent !== head
       ), before.head, { timeout: 5_000 }).catch(() => {})
       const afterCard = await card()
+      // 答えたカードは、見出しのつづりではなく、記録が変わった語の id で数える。準1級には pawn と pawn_2 のように
+      // 同じつづりの別の語が3組あり、両方が出た回は、100枚進んでも見出しでは99になる
+      // （requests/2026-12-25-waei-dictionary.json の全教材監査で「99 !== 100」と落ちた）。
+      seen.push(...await page.evaluate(() => {
+        const now = window.__store.getState().srs
+        return Object.keys(now).filter((id) => now[id] !== window.__srsBefore[id])
+      }))
       if (count < 99) assert.notEqual(afterCard.head, before.head, `${count + 1}枚目（${before.head}）で次のカードへ進まなかった`)
     }
     if (await answerSentence()) sentences += 1
     await page.waitForFunction(() => window.__store.getState().screen === 'sessionResult')
+    assert.equal(seen.length, 100)
     assert.equal(new Set(seen).size, 100)
     assert.ok(sentences >= 9, `10語の文章の確認が ${sentences} 回しか出なかった`)
     assert.equal(await page.locator('[data-save-failure-notice]').count(), 0, '保存できたのに知らせが出た')

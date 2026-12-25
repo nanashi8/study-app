@@ -256,6 +256,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-22、暗記の「10語を含む文章」の下線のない語も押すと意味が出るように、語を押す部品を長文と共通のファイルに分け
   // （src/components/TapWords.jsx）、意味を引く src/lib/wordSentenceGlosses.js を足して +2（requests/2026-12-22-passage-word-tap.json）。
   assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1 + 5 + 2
+    // 2026-12-25、和英辞書の画面（src/screens/WaeiDictionary.jsx）と、見出しの切り出し・索引（src/lib/waeiHeads.js・waeiDictionary.js）で +3（requests/2026-12-25-waei-dictionary.json）。
+    + 3
     // 2026-12-23、会話表現の画面3つ（src/screens/Conversation.jsx・ConversationPlay.jsx・ConversationExpressions.jsx）と、進み方・記録の形（src/lib/conversationStory.js・conversationStoryState.js）で 5 増えた（requests/2026-12-23-conversation-story.json）。
     // 2026-12-24、英文を見分けて長文の本文と同じ大きさの指定を返す src/lib/englishText.js で +1（requests/2026-12-24-english-text-size.json）。
     + 5 + 1
@@ -444,6 +446,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-25、会話表現の自分の応答を色分けして解説を全部に付けた文言と、回答欄の固定で +6（requests/2026-12-25-conversation-answer-colors.json）。
   // 2026-12-25、会話表現の題・進み具合・終わるを画面下部の枠の「会話」の欄へ移し、欄の名前と読み上げ名で +3（requests/2026-12-25-conversation-dock.json）。
   assert.equal(result.learnerJapaneseEntries, 19650 + 3 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2 + 75 + 84 + 1
+    // 2026-12-25、和英辞書の画面・ホーム・メニューの文言で +34（requests/2026-12-25-waei-dictionary.json）。
+    + 34
     // 2026-12-18、②語句の段の道具「下線を消す」で 1、LayeredReadingText.jsx の消す処理の if の区切りでコードの断片が1つ多く分かれて 1、
     // 合わせて 2 増えた（学習者に見える文は「下線を消す」だけ。requests/2026-12-18-reading-gloss-clear.json）。
     + 2
@@ -587,6 +591,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-25、会話表現の自分の応答を色分けして解説を全部に付けた文言と、回答欄の固定で +4（requests/2026-12-25-conversation-answer-colors.json）。
   // 2026-12-25、会話表現の題・進み具合・終わるを画面下部の枠の「会話」の欄へ移し、欄の名前と読み上げ名で +1（requests/2026-12-25-conversation-dock.json）。
   assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 1 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54 + 69 + 1
+    // 2026-12-25、上の文言のうち重複しないもので +23（requests/2026-12-25-waei-dictionary.json）。
+    + 23
     // 2026-12-18、「下線を消す」とコードの断片の分かれで 2 増えた（requests/2026-12-18-reading-gloss-clear.json）。
     + 2
     // 2026-12-19、暗記の文章の確認の押せないボタンの文を消し、残りの語数の文・まとめて付ける文2つ・ボタンの文で 4 増えた
@@ -682,6 +688,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-18、英和辞書の抜けの見出し語のデータ words141.js・words142.js・words143.js で +3（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-22、上と同じ5ファイルで +5（requests/2026-12-22-catalog-response-regression.json）。
   assert.equal(result.sourceFiles, 1051 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
+    // 2026-12-25、上の3ファイルと、見出し・読みの台帳（src/data/waei-heads.js・waei-readings.js）と、使い分けの台帳（waei-choice-notes.js）で +6（requests/2026-12-25-waei-dictionary.json）。
+    + 6
     // 2026-12-09、一覧から開く暗記の部品2ファイルで +2（requests/2026-12-09-catalog-detail-to-study.json）。
     + 2
     // 2026-12-09、一覧の行の操作の部品（src/lib/useRowCallback.js）で +1（requests/2026-12-09-catalog-performance.json）。
@@ -920,6 +928,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-25、会話表現の自分の応答を色分けして解説を全部に付けた文言と、回答欄の固定で +6（requests/2026-12-25-conversation-answer-colors.json）。
   // 2026-12-25、会話表現の題・進み具合・終わるを画面下部の枠の「会話」の欄へ移し、欄の名前と読み上げ名で +3（requests/2026-12-25-conversation-dock.json）。
   assert.equal(result.sourceJapaneseEntries, 449562 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
+    // 2026-12-25、和英辞書の見出しと読みの台帳（src/data/waei-heads.js・waei-readings.js）、使い分けの台帳（waei-choice-notes.js）と画面の文言で +41879（requests/2026-12-25-waei-dictionary.json）。
+    + 41879
     // 2026-12-09、語源の学ぶ画面のしぼった範囲の操作を画面下部の枠へ移して +7（requests/2026-12-09-roots-dock-duplicate.json）。
     + 7
     // 2026-12-09、社会・理科の選択肢の種類の直し（入れかえた選択肢と説明・細かい種類の名前・同じもの・くくりの表）で +2061

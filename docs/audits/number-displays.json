@@ -47,11 +47,11 @@
  ],
  "counts": {
   "record": 135,
-  "data-count": 388,
+  "data-count": 390,
   "session-position": 208,
   "result": 154,
   "selection": 44,
-  "list-count": 57,
+  "list-count": 59,
   "figure": 169,
   "not-shown": 60
  },
@@ -2009,7 +2009,7 @@
   {
    "id": "da671cd4bb12",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 1078,
+   "line": 1079,
    "kind": "selection",
    "verdict": "ok",
    "text": "{selected.size}/{PROGRESS_RESET_GROUPS.length}"
@@ -2017,7 +2017,7 @@
   {
    "id": "b43f74831294",
    "file": "src/components/SpeechSettings.jsx",
-   "line": 1126,
+   "line": 1127,
    "kind": "selection",
    "verdict": "ok",
    "text": "? `選択した${selected.size}項目をリセット`"
@@ -9588,6 +9588,38 @@
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
+  },
+  {
+   "id": "5c31ea2c3f45",
+   "file": "src/screens/WaeiDictionary.jsx",
+   "line": 95,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "{entry.guides.length === 1 ? `使い分けカード：${entry.guides[0].title}` : `使い分けカード（${entry.guides.length}枚）`}"
+  },
+  {
+   "id": "7e24b24aa56e",
+   "file": "src/screens/WaeiDictionary.jsx",
+   "line": 154,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "subtitle={`日本語の見出し${WAEI_ENTRIES.length.toLocaleString()}から、英単語・熟語・構文を引く`}"
+  },
+  {
+   "id": "e76bb05e64f2",
+   "file": "src/screens/WaeiDictionary.jsx",
+   "line": 178,
+   "kind": "list-count",
+   "verdict": "ok",
+   "text": "{`「${q.trim()}」に当たる見出し ${listed.length.toLocaleString()}件`}"
+  },
+  {
+   "id": "38c756a926d8",
+   "file": "src/screens/WaeiDictionary.jsx",
+   "line": 236,
+   "kind": "list-count",
+   "verdict": "ok",
+   "text": "{`続きを表示（残り${(listed.length - shown).toLocaleString()}件）`}"
   },
   {
    "id": "95c928336e8f",

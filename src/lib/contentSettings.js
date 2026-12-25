@@ -37,7 +37,8 @@ export function settingScopesUsing(key, scopes = SETTING_SCOPES) {
 // その教材だけが開く画面。
 export const SCOPE_SCREENS = Object.freeze({
   vocabLevels: ['vocabLevels', 'vocabGroups', 'vocabDecks'],
-  vocabSearch: ['vocabSearch'],
+  // 和英辞書から開くカードも、英和辞書と同じ設定で出す。
+  vocabSearch: ['vocabSearch', 'waeiDictionary'],
   conversation: ['conversation', 'conversationPlay', 'conversationExpressions'],
   writing: ['writing', 'writingPlay', 'writingExam', 'writingGrammarReview', 'myGrammar'],
   roots: ['roots', 'rootDetail', 'etymologyPack', 'etymologyStudy', 'etymologyQuiz'],

@@ -141,8 +141,8 @@ after(async () => {
 test('英語アプリの「コンテンツを選ぶ」で、「基礎長文」のすぐ後に「長文」、最後に「自作カード」が並び、基礎長文を押すと級の一覧が開く', async () => {
   await open('home')
   const modes = await page.locator('[data-home-mode-group="primary"] > *').evaluateAll((elements) => elements.map((element) => element.getAttribute('data-home-mode') ?? (element.hasAttribute('data-custom-cards-entry') ? 'custom-cards' : element.textContent)))
-  // 2026-12-10 利用者指定の並び。
-  assert.deepEqual(modes, ['vocab', 'etymology', 'phrases', 'grammar', 'conversation', 'writing', 'basic-reading', 'reading', 'listening', 'dictation', 'dictionary', 'custom-cards'])
+  // 2026-12-10 利用者指定の並び。2026-12-25 英和辞書の次に和英辞書を足した（requests/2026-12-25-waei-dictionary.json）。
+  assert.deepEqual(modes, ['vocab', 'etymology', 'phrases', 'grammar', 'conversation', 'writing', 'basic-reading', 'reading', 'listening', 'dictation', 'dictionary', 'waei-dictionary', 'custom-cards'])
   await page.click('[data-home-mode="basic-reading"]')
   await waitScreen('basicReading')
   const levels = await page.locator('[data-basic-reading-level]').evaluateAll((elements) => elements.map((element) => element.getAttribute('data-basic-reading-level')))

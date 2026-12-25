@@ -27,6 +27,8 @@ const EXPECTED = [
   'screens/Roots.jsx',
   'screens/VocabDecks.jsx',
   'screens/VocabSearch.jsx',
+  // 2026-12-25、和英辞書の見出しの続き（requests/2026-12-25-waei-dictionary.json）。
+  'screens/WaeiDictionary.jsx',
 ]
 
 test('続き表示のボタンはすべて LoadMoreButton を通る', () => {

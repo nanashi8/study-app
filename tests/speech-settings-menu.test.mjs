@@ -147,6 +147,8 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
     'kokugoDictionary', 'mathMap', 'scienceHome', 'socialHome', 'literatureLibrary',
     // 2026-12-23、会話表現（requests/2026-12-23-conversation-story.json）。
     'vocabLevels', 'roots', 'phrases', 'grammar', 'conversation', 'writing', 'basicReading', 'readingList', 'listening', 'dictation', 'vocabSearch',
+    // 2026-12-25、和英辞書（requests/2026-12-25-waei-dictionary.json）。
+    'waeiDictionary',
     'diagnostic', 'vocabCamera', 'wordRequests',
     // 自作カードは、区切り「カード自作」に置く（2026-09-30 利用者「カード自作のセクションを作るか？」）。
     'customWords',
@@ -165,9 +167,10 @@ test('全教材・学習アドバイザー・定着分析・管理機能を一�
     // 2026-12-11、国語の語彙の行（国語・語彙）を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
     // 2026-12-12、国語辞書の行を足した（requests/2026-12-12-kokugo-dictionary.json）。
     // 2026-12-23、会話表現の行を足した（requests/2026-12-23-conversation-story.json）。
-    [12, 11, 5, 1, 4, 2],
+    // 2026-12-25、和英辞書の行を足した（requests/2026-12-25-waei-dictionary.json）。
+    [12, 12, 5, 1, 4, 2],
   )
-  assert.equal(APP_MENU_ITEMS.length, 35)
+  assert.equal(APP_MENU_ITEMS.length, 36)
   assert.deepEqual(APP_MENU_SCREEN_DESTINATIONS, expectedScreens)
   assert.deepEqual(APP_MENU_ACTIONS, ['advisor', 'analytics', 'settings', 'reset'])
   assert.equal(new Set(APP_MENU_SCREEN_DESTINATIONS).size, expectedScreens.length)
@@ -286,7 +289,8 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
   for (const key of settingKeys) assert.ok(screensUsing(key).length > 0, `${key} を使う教材がない`)
   assert.deepEqual(settingsOf('home'), groupedKeys)
   for (const item of APP_MENU_SECTIONS.find((menuSection) => menuSection.id === 'english').items) {
-    for (const key of item.settings) assert.ok(settingsOf('home').includes(key), `英語アプリに ${item.label} の ${key} が無い`)
+    // 和英辞書は設定を持たず、押すと画面が開く（カードの設定は英和辞書と同じ値を使う）。
+    for (const key of item.settings ?? []) assert.ok(settingsOf('home').includes(key), `英語アプリに ${item.label} の ${key} が無い`)
   }
   assert.deepEqual(settingsOf('mathMap'), ['sessionSize', 'autoAdvanceCorrect', 'vocabMix'])
   assert.deepEqual(settingsOf('kotenList'), ['revealAnswers', 'sessionSize', 'autoAdvanceCorrect', 'vocabMix', 'dailyGoal'])
@@ -528,7 +532,7 @@ test('全画面共通の読み上げ再生パネルに6操作を一つずつ備�
   assert.match(speakButton, /visibleSpeechButtons/)
 })
 
-test('読み上げを持つ全35 UIモジュールが共通プレイヤー経由になる', () => {
+test('読み上げを持つ全36 UIモジュールが共通プレイヤー経由になる', () => {
   const files = ['components', 'screens'].flatMap((directory) =>
     readdirSync(new URL(`../src/${directory}/`, import.meta.url))
       .filter((filename) => filename.endsWith('.jsx'))
@@ -559,8 +563,9 @@ test('読み上げを持つ全35 UIモジュールが共通プレイヤー経由
   // （requests/2026-12-11-quiz-choice-speech.json）。
   // 2026-12-18、場面の束（components/SceneBundles.jsx の語の発音ボタン）を読解の要点に置きかえてなくし、33（requests/2026-12-18-reading-key-points.json）。
   // 2026-12-23、会話表現の会話の画面（screens/ConversationPlay.jsx）と表現の一覧（screens/ConversationExpressions.jsx）で 35、画面は 19（requests/2026-12-23-conversation-story.json）。
-  assert.equal(speechUi.length, 35)
-  assert.equal(screenCount, 19)
+  // 2026-12-25、和英辞書の英語の行（screens/WaeiDictionary.jsx の発音ボタン）で 36、画面は 20（requests/2026-12-25-waei-dictionary.json）。
+  assert.equal(speechUi.length, 36)
+  assert.equal(screenCount, 20)
   assert.ok(speechUi.some(({ path }) => path === 'components/WordStudyCard.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'components/PhraseStudyCard.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'components/CustomCardItems.jsx'))
