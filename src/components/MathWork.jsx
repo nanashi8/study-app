@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { fillLineIndexes, fillTex, judgeLine, solvedTex, tileOrder, workLinesDone } from '../lib/mathWork.js'
+import { fillLineIndexes, fillTex, judgeLine, lineMarks, lockedTiles, solvedTex, tileOrder, workLinesDone } from '../lib/mathWork.js'
 import { examQuestionParts } from '../lib/mathExam.js'
 import { ChoiceExplanations } from './ChoiceExplanations.jsx'
 import { MathBlock, MathInline, MathText } from './MathText.jsx'
-import { Check, Lightbulb, Refresh } from './Icons.jsx'
+import { Lightbulb, Refresh } from './Icons.jsx'
 import { cx } from './ui.jsx'
 
 // 入試演習の問題の欄に出す小問の問いと選択肢。これがないと、問題文の「次の式」「⓪〜②から選びなさい」が何を指すか分からない。
@@ -38,8 +38,8 @@ export function MathExamQuestionParts({ problem }) {
 
 // 計算の経過の穴埋め（lib/mathWork.js）。誘導問題と入試演習で同じ部品を使う。
 //   解いた行は消えずに上へ積み上がり、式の経過を続けて読める。本文（MathWorkSteps）には式・考え方・まちがいの説明だけを出し、
-//   いまの行の空所①②…・タイル・ヒント・答え合わせは、画面下部の動かない欄（MathWorkControls）に出す（2026-12-25）。
-//   考え方は行ごとのヒントボタンを押したときだけ開く。答え合わせで空所ごとに○×、まちがえたタイルは
+//   いまの行の空所①②…・タイル・ヒントは、画面下部の動かない欄（MathWorkControls）に出す（2026-12-25）。
+//   考え方は行ごとのヒントボタンを押したときだけ開く。空所が全部埋まるとその場で答え合わせをし、合っていれば次の行へ進む。まちがえたタイルは
 //   どんな計算・勘ちがいでその値になるかを出して入れ直させる。答え合わせのあと（reviewed）は全行の考え方と全タイルの説明。
 //
 // state[行] = { placed: [タイルの教材の番号], tries: [[○×…], …], solved, hint }（親が持つ）。
@@ -92,19 +92,11 @@ export function MathWorkSteps({ problemId, lines, state = {}, reviewed = false }
   )
 }
 
-// いまの行の答え合わせの○×。入れたタイルが前の答え合わせと同じ間だけ残す（入れ直したら消す）。
-function lineMarks(lineState) {
-  const placed = lineState.placed ?? []
-  const lastTry = lineState.tries?.at(-1) ?? null
-  const lastPlaced = lineState.placedHistory?.at(-1) ?? null
-  const unchanged = lastPlaced && lastPlaced.length === placed.length && lastPlaced.every((tileIndex, slot) => tileIndex === placed[slot])
-  return lastTry && unchanged ? lastTry : []
-}
-
 // 本文に出す、いまの行：式（入れたタイルが空所に入る）・開いた考え方・まちがえたタイルの説明。
 function CurrentLine({ line, lineIndex, lineState, first }) {
   const ref = useRef(null)
   const placed = lineState.placed ?? []
+  const placedKey = placed.join(',')
   const marks = lineMarks(lineState)
   const wrongTiles = marks.length ? placed.filter((tileIndex, slot) => marks[slot] === false) : []
   const tries = lineState.tries?.length ?? 0
@@ -115,7 +107,7 @@ function CurrentLine({ line, lineIndex, lineState, first }) {
   const touched = !first || placed.length > 0 || tries > 0 || hint
   useEffect(() => {
     if (touched) ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
-  }, [touched, placed.length, tries, hint])
+  }, [touched, placedKey, tries, hint])
 
   return (
     <div ref={ref} className="scroll-my-3 rounded-2xl border-2 border-violet-200 bg-violet-50/40 p-3" data-math-work-current={lineIndex}>
@@ -143,24 +135,33 @@ function CurrentLine({ line, lineIndex, lineState, first }) {
               <MathText>{line.tiles[tileIndex].note}</MathText>
             </p>
           ))}
-          <p className="px-1 text-[11px] font-bold text-rose-700/80">{'×の空所を押して外し、入れ直そう。'}</p>
+          <p className="px-1 text-[11px] font-bold text-rose-700/80">{'画面の下から、別のタイルを選び直そう。'}</p>
         </div>
       )}
     </div>
   )
 }
 
-// 画面下部の動かない欄に出す、いまの行の選択肢：空所①②…・ヒント・タイル・答え合わせ。unknown は画面の「わからない」ボタン。
-export function MathWorkControls({ problemId, lines, state = {}, onPlace, onRemove, onClear, onCheck, onHint, unknown = null }) {
+// 画面下部の動かない欄に出す、いまの行の選択肢：空所①②…・ヒント・タイル。unknown は画面の「わからない」ボタン。
+// 最後の空所にタイルを入れると行が進み、同じ場所に次の行のタイルが出る。二度押しの2回目で次の行を答えないよう、進んだ直後のひと押しは受けない。
+const ADVANCE_GUARD_MS = 300
+export function MathWorkControls({ problemId, lines, state = {}, onPlace, onRemove, onClear, onHint, unknown = null }) {
   const lineIndex = fillLineIndexes(lines)[workLinesDone(lines, state)]
   const line = lines[lineIndex]
+  const shownLine = useRef(lineIndex)
+  const advancedAt = useRef(-Infinity)
+  useEffect(() => {
+    if (shownLine.current === lineIndex) return
+    shownLine.current = lineIndex
+    advancedAt.current = performance.now()
+  }, [lineIndex])
   if (!line) return unknown
   const lineState = state[lineIndex] ?? {}
   const placed = lineState.placed ?? []
   const marks = lineMarks(lineState)
   const order = tileOrder(problemId, lineIndex, line.tiles.length)
-  const used = new Set(placed)
-  const full = placed.length === line.blanks.length
+  const locked = lockedTiles(lineState)
+  const left = line.blanks.filter((_, slot) => placed[slot] == null).length
 
   return (
     <div className="space-y-2" role="group" aria-label="いまの行の選択肢" data-math-work-controls={lineIndex}>
@@ -169,7 +170,7 @@ export function MathWorkControls({ problemId, lines, state = {}, onPlace, onRemo
         <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
           {line.blanks.map((_, slot) => {
             const tileIndex = placed[slot]
-            const has = tileIndex !== undefined
+            const has = tileIndex != null
             const mark = marks[slot]
             return (
               <button
@@ -192,7 +193,7 @@ export function MathWorkControls({ problemId, lines, state = {}, onPlace, onRemo
             )
           })}
         </div>
-        {placed.length > 0 && (
+        {line.blanks.length > 1 && placed.length > 0 && (
           <button
             type="button"
             onClick={() => onClear?.(lineIndex)}
@@ -219,13 +220,14 @@ export function MathWorkControls({ problemId, lines, state = {}, onPlace, onRemo
           <button
             key={tileIndex}
             type="button"
-            disabled={used.has(tileIndex) || full}
-            onClick={() => onPlace?.(lineIndex, tileIndex)}
+            disabled={locked.has(tileIndex)}
+            onClick={() => {
+              if (performance.now() - advancedAt.current >= ADVANCE_GUARD_MS) onPlace?.(lineIndex, tileIndex)
+            }}
             data-math-work-tile={tileIndex}
             className={cx(
               'min-h-11 max-w-full overflow-x-auto rounded-xl bg-white px-3.5 py-1.5 font-bold text-ink shadow-card ring-1 ring-violet-200 transition-transform active:scale-95 active:bg-violet-50',
-              used.has(tileIndex) && 'opacity-30',
-              !used.has(tileIndex) && full && 'opacity-60',
+              locked.has(tileIndex) && 'opacity-30',
             )}
           >
             <MathInline tex={line.tiles[tileIndex].label} />
@@ -235,15 +237,9 @@ export function MathWorkControls({ problemId, lines, state = {}, onPlace, onRemo
 
       <div className="flex items-center gap-2">
         {unknown}
-        <button
-          type="button"
-          disabled={!full || marks.length > 0}
-          onClick={() => onCheck?.(lineIndex)}
-          data-math-work-check
-          className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-2xl bg-violet-600 px-3 text-sm font-extrabold text-white transition-transform active:scale-[0.99] disabled:bg-violet-200 disabled:text-violet-900/70"
-        >
-          <Check size={16} /> {full ? 'この行を答え合わせ' : `答え合わせ（あと${line.blanks.length - placed.length}つ）`}
-        </button>
+        <p className="min-w-0 flex-1 text-center text-[11px] font-bold text-ink/60" data-math-work-left>
+          {marks.length ? '×の所に入れるタイルを選び直そう' : `あと${left}つ入れると次へ進む`}
+        </p>
       </div>
     </div>
   )

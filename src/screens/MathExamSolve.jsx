@@ -12,7 +12,7 @@ import {
 import { unitById } from '../data/math.js'
 import { MATH_EXAM_RESULTS, formatSeconds } from '../lib/mathExam.js'
 import { latestMathExamAttempt } from '../lib/mathExamLog.js'
-import { checkLine, clearTiles, fillLineIndexes, openWorkHint, placeTile, removeTile, workLinesDone, workResult } from '../lib/mathWork.js'
+import { answerTile, clearTiles, fillLineIndexes, openWorkHint, removeTile, workLinesDone, workResult } from '../lib/mathWork.js'
 import { mathExamWork } from '../data/math-exam-work.js'
 import { pickInStudyOrder, rankQuestionsForStudy } from '../lib/studyOrder.js'
 import { mixRankedForStudy, questionMixStockOf } from '../lib/studyMix.js'
@@ -344,18 +344,17 @@ export function MathExamSolveScreen() {
             problemId={problem.id}
             lines={lines}
             state={work}
-            onPlace={(lineIndex, tileIndex) => changeWork((current) => placeTile(current, lines[lineIndex], lineIndex, tileIndex))}
-            onRemove={(lineIndex, slot) => changeWork((current) => removeTile(current, lineIndex, slot))}
-            onClear={(lineIndex) => changeWork((current) => clearTiles(current, lineIndex))}
-            onHint={(lineIndex) => changeWork((current) => openWorkHint(current, lineIndex))}
-            onCheck={(lineIndex) => {
-              const next = checkLine(work, lines[lineIndex], lineIndex)
-              // 行の答え合わせごとに、正しく埋めたか（○）・まちがえた空所があるか（×）の音を鳴らす。
-              if (next !== work) playAnswerSound(next[lineIndex]?.solved === true)
+            onPlace={(lineIndex, tileIndex) => {
+              const next = answerTile(work, lines[lineIndex], lineIndex, tileIndex)
+              // 空所が全部埋まって答え合わせをしたときに、正しく埋めたか（○）・まちがえた空所があるか（×）の音を鳴らす。
+              if (next[lineIndex]?.tries !== work[lineIndex]?.tries) playAnswerSound(next[lineIndex]?.solved === true)
               changeWork(() => next)
               // 最後の行まで正しく埋めたら、そのまま解き終わりにする。
               if (workLinesDone(lines, next) === fillLineIndexes(lines).length) finish(false, next)
             }}
+            onRemove={(lineIndex, slot) => changeWork((current) => removeTile(current, lineIndex, slot))}
+            onClear={(lineIndex) => changeWork((current) => clearTiles(current, lineIndex))}
+            onHint={(lineIndex) => changeWork((current) => openWorkHint(current, lineIndex))}
             unknown={(
               <Button variant="secondary" onClick={() => finish(true)} data-math-exam-unknown>
                 わからない

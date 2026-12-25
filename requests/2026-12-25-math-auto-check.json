@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-25-math-auto-check",
+  "title": "数学の解く画面で、「答え合わせ」のボタンを押さなくても、タイルを入れるだけで次々進むようにする",
+  "asked": [
+    "答え合わせというボタンをタップしなくても次々進むようにしなさい。"
+  ],
+  "sessions": [
+    "76d08d31-f142-4515-8254-62ab45da5fd2"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "auto-advance",
+      "text": "空所が全部埋まったらその場で答え合わせをし、合っていれば次の行へ（最後の行なら解き終わりへ）進む。「答え合わせ」のボタンはなくす。まちがえたら説明を出し、外さなくても別のタイルを押せば×の空所に入り、合っていた空所は残る",
+      "population": "「答え合わせ」のボタンがあった数学の画面2つ（入試演習360問・例題274問）の空所のある全部の行。入試の計算420問はもともとボタンなしで進む",
+      "check": "node --test tests/math-auto-check.test.mjs tests/math-work.test.mjs tests/math-choices-bottom.test.mjs",
+      "status": "done",
+      "progress": "634問中634問（入試演習360・例題274）の空所のある全行で、最後のタイルを入れると答え合わせをして進む。全行のどの空所をまちがえても、外さずに正しいタイルを押すだけで進む。代表2問は実画面で最後まで解き、二度押しで次の行に答えが入らないことも確かめた"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "git fetch -q origin main && git grep -q answerTile origin/main -- src/lib/mathWork.js",
+      "status": "todo"
+    }
+  ]
+}

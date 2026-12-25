@@ -87,7 +87,7 @@ test('全1,054問の全段で、選択肢は下部の欄に全部あり、本文
       if (!controls.includes(`data-math-work-controls="${index}"`)) failures.push(`${id} 行${index + 1}: 下部の欄がいまの行でない`)
       if (count(controls, /data-math-work-tile="/g) !== line.tiles.length) failures.push(`${id} 行${index + 1}: タイルがそろっていない`)
       if (count(controls, /data-math-work-slot="/g) !== line.blanks.length) failures.push(`${id} 行${index + 1}: 空所がそろっていない`)
-      if (!/data-math-work-check/.test(controls) || !/data-math-work-hint-button/.test(controls)) failures.push(`${id} 行${index + 1}: 答え合わせかヒントがない`)
+      if (!/data-math-work-hint-button/.test(controls)) failures.push(`${id} 行${index + 1}: ヒントがない`)
       if (!body.includes(`data-math-work-current="${index}"`) || /<button/.test(body)) failures.push(`${id} 行${index + 1}: 本文にいまの行がない、または選択肢が残っている`)
       state[index] = { placed: line.blanks.map((_, slot) => line.tiles.findIndex((tile) => tile.blank === slot)), solved: true }
     }
@@ -110,6 +110,8 @@ test('全1,054問の全段で、選択肢は下部の欄に全部あり、本文
 })
 
 const settle = () => page.waitForTimeout(120)
+// 行が進んだ直後のひと押しは、二度押しとして受けない（MathWork.jsx の ADVANCE_GUARD_MS）。
+const advance = () => page.waitForTimeout(400)
 
 async function open(screen, params, selector) {
   await page.evaluate(() => window.__choicesTest.store.getState().navigate('mathMap', {}))
@@ -167,26 +169,51 @@ test('本文を上下に送っても選択肢は動かず、入れる・まち�
     for (const [at, index] of fills.entries()) {
       const line = problem.lines[index]
       if (at === 0) {
-        // 1行目：まちがいのタイルを入れて答え合わせ → 説明が本文の見える所に出る
+        // 1行目：まちがいのタイルを入れる → ボタンを押さなくても説明が本文の見える所に出る
         const wrong = line.tiles.findIndex((tile) => tile.blank === null)
         const rest = line.blanks.slice(1).map((_, slot) => line.tiles.findIndex((tile) => tile.blank === slot + 1))
         for (const tile of [wrong, ...rest]) await page.locator(`[data-math-work-tile="${tile}"]`).click()
-        await page.locator('[data-math-work-check]').click()
         await page.waitForTimeout(500)
         assert.ok(await inBody('[data-math-work-wrong]'), `${id}: まちがいの説明が見えない`)
-        await page.locator('[data-math-work-slot="0"]').click()
+        // 外さなくても、正しいタイルを押せば×の空所に入って次の行へ進む
         await page.locator(`[data-math-work-tile="${line.tiles.findIndex((tile) => tile.blank === 0)}"]`).click()
       } else {
         await page.waitForTimeout(500)
         assert.ok(await inBody('[data-math-work-current]'), `${id}: ${at + 1}行目が見えない`)
         for (const slot of line.blanks.keys()) await page.locator(`[data-math-work-tile="${line.tiles.findIndex((tile) => tile.blank === slot)}"]`).click()
       }
-      await page.locator('[data-math-work-check]').click()
-      await settle()
+      await advance()
     }
     assert.equal(await page.locator(panel).count(), 0, `${id}: 解き終わりに選択肢が残っている`)
     assert.equal(await page.locator('[data-math-work-reviews]').count(), 1)
   }
+})
+
+// ── auto-advance（requests/2026-12-25-math-auto-check.json）──
+test('タイルを二度押ししても、進んだ先の行には答えが入らない', async () => {
+  const problem = EXAM.find((item) => item.id === 'mx-realexpr-05')
+  await openWork('exam', problem)
+  const [first, second] = fillLineIndexes(problem.lines)
+  const line = problem.lines[first]
+  assert.equal(line.blanks.length, 1)
+  // 同じ場所を続けて押す（2回目は、次の行のタイルが出たあとに届く）。
+  const pressed = await page.evaluate(async ([tile, next]) => {
+    const element = document.querySelector(`[data-math-work-tile="${tile}"]`)
+    element.click()
+    while (!document.querySelector(`[data-math-work-controls="${next}"]`)) await new Promise((resolve) => { setTimeout(resolve, 5) })
+    const after = document.querySelector('[data-math-work-tile]')
+    after.click()
+    return Boolean(after)
+  }, [line.tiles.findIndex((tile) => tile.blank === 0), second])
+  assert.equal(pressed, true)
+  await advance()
+  assert.equal(await page.locator(`[data-math-work-controls="${second}"]`).count(), 1, '二度押しで次の行まで進んだ')
+  assert.equal(await page.locator('[data-math-work-wrong]').count(), 0, '二度押しで次の行をまちがえた')
+  // 少したてば、次の行のタイルを押せる。
+  const right = problem.lines[second].tiles.findIndex((tile) => tile.blank === 0)
+  await page.locator(`[data-math-work-tile="${right}"]`).click()
+  await settle()
+  assert.equal(await page.locator(`[data-math-work-controls="${second}"] [data-math-work-tile="${right}"]:not([disabled])`).count(), 0)
 })
 
 // ── choices-fit ──
@@ -206,8 +233,7 @@ test('選択肢がいちばん場所をとる問題でも、横にはみ出さ�
       for (const index of fillLineIndexes(worst.problem.lines).filter((item) => item < worst.index)) {
         const line = worst.problem.lines[index]
         for (const slot of line.blanks.keys()) await page.locator(`[data-math-work-tile="${line.tiles.findIndex((tile) => tile.blank === slot)}"]`).click()
-        await page.locator('[data-math-work-check]').click()
-        await settle()
+        await advance()
       }
       const seen = await layout('[data-math-work-controls]', '[data-math-work-tile]')
       assert.deepEqual(seen.unreachable, [], `${worst.problem.id} 行${worst.index + 1}`)

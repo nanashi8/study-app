@@ -3,7 +3,7 @@ import { useStore } from '../store/useStore.js'
 import { problemsForUnit, unitById } from '../data/math.js'
 import { mathGuidedWork } from '../data/math-guided-work.js'
 import { mathUnitTermsForProblem } from '../data/math-unit-guide.js'
-import { checkLine, clearTiles, fillLineIndexes, openWorkHint, placeTile, removeTile, workLineScore, workLinesDone } from '../lib/mathWork.js'
+import { answerTile, clearTiles, fillLineIndexes, openWorkHint, removeTile, workLineScore, workLinesDone } from '../lib/mathWork.js'
 import { MathBlock, MathText } from '../components/MathText.jsx'
 import { MathWorkControls, MathWorkSteps } from '../components/MathWork.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettingsButton.jsx'
@@ -167,18 +167,17 @@ export function MathSolveScreen() {
             problemId={p.id}
             lines={lines}
             state={work}
-            onPlace={(lineIndex, tileIndex) => setWork((current) => placeTile(current, lines[lineIndex], lineIndex, tileIndex))}
-            onRemove={(lineIndex, slot) => setWork((current) => removeTile(current, lineIndex, slot))}
-            onClear={(lineIndex) => setWork((current) => clearTiles(current, lineIndex))}
-            onHint={(lineIndex) => setWork((current) => openWorkHint(current, lineIndex))}
-            onCheck={(lineIndex) => {
-              const next = checkLine(work, lines[lineIndex], lineIndex)
-              // 行の答え合わせごとに、正しく埋めたか（○）・まちがえた空所があるか（×）の音を鳴らす。
-              if (next !== work) playAnswerSound(next[lineIndex]?.solved === true)
+            onPlace={(lineIndex, tileIndex) => {
+              const next = answerTile(work, lines[lineIndex], lineIndex, tileIndex)
+              // 空所が全部埋まって答え合わせをしたときに、正しく埋めたか（○）・まちがえた空所があるか（×）の音を鳴らす。
+              if (next[lineIndex]?.tries !== work[lineIndex]?.tries) playAnswerSound(next[lineIndex]?.solved === true)
               setWork(next)
               // 最後の行まで正しく埋めたら、そのまま解き終わりにする。
               if (workLinesDone(lines, next) === fillLineIndexes(lines).length) finishProblem(false, next)
             }}
+            onRemove={(lineIndex, slot) => setWork((current) => removeTile(current, lineIndex, slot))}
+            onClear={(lineIndex) => setWork((current) => clearTiles(current, lineIndex))}
+            onHint={(lineIndex) => setWork((current) => openWorkHint(current, lineIndex))}
             // 全教材共通の「わからない」。押すと、正しい経過と全行の考え方を見る。
             unknown={(
               <div className="shrink-0" data-math-guided-unknown>

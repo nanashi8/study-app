@@ -229,18 +229,48 @@ export function examAnswerIssues(problem, rows) {
   return issues
 }
 
-// 行ごとの記録 state を1つ動かす（画面2つで同じ動き）。
+// 行ごとの記録 state を1つ動かす（画面2つで同じ動き）。placed は空所の並びで、まだ入れていない空所は null。
+const trimPlaced = (placed) => {
+  const end = placed.findLastIndex((tileIndex) => tileIndex != null)
+  return placed.slice(0, end + 1)
+}
+/** 空所が全部埋まっているか。 */
+export const lineFull = (line, placed = []) => line.blanks.every((_, slot) => placed[slot] != null)
+/** いまの行の○×。入れたタイルが最後の答え合わせと同じ間だけ出す（入れ直したら消える）。 */
+export function lineMarks(lineState = {}) {
+  const placed = lineState.placed ?? []
+  const lastPlaced = lineState.placedHistory?.at(-1)
+  const same = lastPlaced && lastPlaced.length === placed.length && lastPlaced.every((tileIndex, slot) => tileIndex === placed[slot])
+  return same ? lineState.tries?.at(-1) ?? [] : []
+}
+/** いま押せないタイル：空所に入っているもの。まちがえたあとは、合っていたものと、×が1つだけならその×のタイル。 */
+export function lockedTiles(lineState = {}) {
+  const placed = lineState.placed ?? []
+  const marks = lineMarks(lineState)
+  const oneWrong = marks.filter((mark) => !mark).length === 1
+  return new Set(placed.filter((tileIndex, slot) => tileIndex != null && (!marks.length || marks[slot] || oneWrong)))
+}
+/** タイルをいちばん左の空いている空所に入れる。まちがえたあとは、×の空所を空けてから入れる（合っていた空所は残る）。 */
 export function placeTile(state, line, lineIndex, tileIndex) {
   const lineState = state[lineIndex] ?? {}
-  const placed = lineState.placed ?? []
-  if (lineState.solved || placed.includes(tileIndex) || placed.length >= line.blanks.length) return state
-  return { ...state, [lineIndex]: { ...lineState, placed: [...placed, tileIndex] } }
+  if (lineState.solved || lockedTiles(lineState).has(tileIndex)) return state
+  const marks = lineMarks(lineState)
+  const placed = line.blanks.map((_, slot) => (marks.length && !marks[slot] ? null : lineState.placed?.[slot] ?? null))
+  const slot = placed.indexOf(null)
+  if (slot < 0) return state
+  placed[slot] = tileIndex
+  return { ...state, [lineIndex]: { ...lineState, placed: trimPlaced(placed) } }
+}
+/** タイルを入れ、空所が全部埋まったらその場で答え合わせをする（答え合わせのボタンはない。2026-12-25）。 */
+export function answerTile(state, line, lineIndex, tileIndex) {
+  const next = placeTile(state, line, lineIndex, tileIndex)
+  return next === state ? state : checkLine(next, line, lineIndex)
 }
 export function removeTile(state, lineIndex, slot) {
   const lineState = state[lineIndex] ?? {}
   if (lineState.solved) return state
-  // 外した空所より後ろは詰める（空所は左から順に埋まる）。答え合わせの○×の色は消える。
-  return { ...state, [lineIndex]: { ...lineState, placed: (lineState.placed ?? []).filter((_, index) => index !== slot) } }
+  // 外した空所だけが空く。答え合わせの○×の色は消える。
+  return { ...state, [lineIndex]: { ...lineState, placed: trimPlaced((lineState.placed ?? []).map((tileIndex, index) => (index === slot ? null : tileIndex))) } }
 }
 export function clearTiles(state, lineIndex) {
   const lineState = state[lineIndex] ?? {}
@@ -250,7 +280,7 @@ export function clearTiles(state, lineIndex) {
 export function checkLine(state, line, lineIndex) {
   const lineState = state[lineIndex] ?? {}
   const placed = lineState.placed ?? []
-  if (lineState.solved || placed.length !== line.blanks.length) return state
+  if (lineState.solved || !lineFull(line, placed)) return state
   const marks = judgeLine(line, placed)
   return {
     ...state,

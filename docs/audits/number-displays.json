@@ -1654,17 +1654,17 @@
    "text": "{reviewed ? '計算の経過' : `計算の経過（空所のある行 ${Math.min(done + 1, fills.length)}/${fills.length}）`}"
   },
   {
-   "id": "4e25cacad8cd",
+   "id": "a34d7978988b",
    "file": "src/components/MathWork.jsx",
-   "line": 245,
+   "line": 241,
    "kind": "figure",
    "verdict": "ok",
-   "text": "<Check size={16} /> {full ? 'この行を答え合わせ' : `答え合わせ（あと${line.blanks.length - placed.length}つ）`}"
+   "text": "{marks.length ? '×の所に入れるタイルを選び直そう' : `あと${left}つ入れると次へ進む`}"
   },
   {
    "id": "67770cc79113",
    "file": "src/components/MathWork.jsx",
-   "line": 263,
+   "line": 259,
    "kind": "figure",
    "verdict": "ok",
    "text": "title={`タイルの説明（${line.tiles.length}枚すべて）`}"
@@ -9592,7 +9592,7 @@
   {
    "id": "5c31ea2c3f45",
    "file": "src/screens/WaeiDictionary.jsx",
-   "line": 95,
+   "line": 100,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{entry.guides.length === 1 ? `使い分けカード：${entry.guides[0].title}` : `使い分けカード（${entry.guides.length}枚）`}"
@@ -9600,7 +9600,7 @@
   {
    "id": "7e24b24aa56e",
    "file": "src/screens/WaeiDictionary.jsx",
-   "line": 154,
+   "line": 159,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={`日本語の見出し${WAEI_ENTRIES.length.toLocaleString()}から、英単語・熟語・構文を引く`}"
@@ -9608,7 +9608,7 @@
   {
    "id": "e76bb05e64f2",
    "file": "src/screens/WaeiDictionary.jsx",
-   "line": 178,
+   "line": 183,
    "kind": "list-count",
    "verdict": "ok",
    "text": "{`「${q.trim()}」に当たる見出し ${listed.length.toLocaleString()}件`}"
@@ -9616,7 +9616,7 @@
   {
    "id": "38c756a926d8",
    "file": "src/screens/WaeiDictionary.jsx",
-   "line": 236,
+   "line": 241,
    "kind": "list-count",
    "verdict": "ok",
    "text": "{`続きを表示（残り${(listed.length - shown).toLocaleString()}件）`}"
