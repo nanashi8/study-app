@@ -1,17 +1,45 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { QRCodeCanvas } from 'qrcode.react'
 import { useStore } from '../store/useStore.js'
 import { encodeProgress, selectProgressState } from '../lib/progressCode.js'
+import {
+  canShareProgressFile,
+  downloadProgressFile,
+  formatSavedAt,
+  loadLastSavedAt,
+  rememberSavedAt,
+  saveProgressFile,
+} from '../lib/progressFile.js'
 import { Button } from './ui.jsx'
-import { Check, Download, Share } from './Icons.jsx'
+import { Check, Download } from './Icons.jsx'
 
-// QRコードに収まる上限の目安（バイト／英数字混在で安全側）。
-// 超えた場合もコード文字列では必ず保存できる。
+// QRコードに収まる上限の目安（バイト／英数字混在で安全側）。記録が増えるとすぐ超えるので、QR は補助にする。
 export const PROGRESS_QR_MAX = 2800
 
-const CAN_SHARE_IMAGE =
-  typeof navigator !== 'undefined' && !!navigator.canShare
+function ProgressQr({ progressState }) {
+  const shareUrl = useMemo(
+    () => `${location.origin}${location.pathname}#code=${encodeProgress(progressState)}`,
+    [progressState],
+  )
+  if (shareUrl.length > PROGRESS_QR_MAX) {
+    return (
+      <p className="mt-2 text-xs font-bold leading-relaxed text-ink/60" data-progress-qr-too-large>
+        {'記録が増えたため、QRコードには入りません。「記録を保存」を使ってください。'}
+      </p>
+    )
+  }
+  return (
+    <div className="mt-2 flex flex-col items-center gap-2">
+      <div className="rounded-xl bg-white p-2">
+        <QRCodeCanvas value={shareUrl} size={180} level="L" includeMargin marginSize={2} />
+      </div>
+      <p className="text-center text-xs font-bold leading-relaxed text-ink/60">
+        {'別の端末のカメラで読み取ると、この記録を開けます。'}
+      </p>
+    </div>
+  )
+}
 
 export function ProgressBackupPanel({
   progressState,
@@ -20,126 +48,80 @@ export function ProgressBackupPanel({
 }) {
   const storedProgress = useStore(useShallow(selectProgressState))
   const full = progressState ?? storedProgress
-  const code = useMemo(() => encodeProgress(full), [full])
-  const shareUrl = useMemo(
-    () => `${location.origin}${location.pathname}#code=${code}`,
-    [code],
-  )
-  const qrFits = shareUrl.length <= PROGRESS_QR_MAX
-  const qrWrap = useRef(null)
-  const [copied, setCopied] = useState(false)
-  const [saved, setSaved] = useState(false)
-  const [fileSaved, setFileSaved] = useState(false)
-  const [error, setError] = useState('')
+  const [canShare] = useState(() => canShareProgressFile())
+  const [result, setResult] = useState('')
+  const [savedAt, setSavedAt] = useState(null)
+  const [qrOpen, setQrOpen] = useState(false)
+  const saving = useRef(false)
 
-  const saveQr = async () => {
-    setError('')
-    const canvas = qrWrap.current?.querySelector('canvas')
-    if (!canvas) return
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
-    if (!blob) return
-    const file = new File([blob], 'study-app-progress-qr.png', { type: 'image/png' })
-
-    if (navigator.canShare?.({ files: [file] })) {
-      try {
-        await navigator.share({
-          files: [file],
-          title: 'スタディアプリの学習記録',
-          text: 'このQRコードを読み取ると、保存時点の学習記録を復元できます。',
-        })
-        setSaved(true)
-        setTimeout(() => setSaved(false), 1800)
-      } catch {
-        // 共有シートを本人が閉じた場合は、意図しないダウンロードを始めない。
-      }
-      return
+  useEffect(() => {
+    let active = true
+    loadLastSavedAt().then((at) => {
+      if (active && at) setSavedAt((current) => current ?? at)
+    })
+    return () => {
+      active = false
     }
+  }, [])
 
-    const url = URL.createObjectURL(blob)
-    const anchor = document.createElement('a')
-    anchor.href = url
-    anchor.download = 'study-app-progress-qr.png'
-    anchor.click()
-    URL.revokeObjectURL(url)
-    setSaved(true)
-    setTimeout(() => setSaved(false), 1800)
-  }
-
-  const copyCode = async () => {
-    setError('')
+  const save = async (write) => {
+    if (saving.current) return
+    saving.current = true
+    setResult('')
     try {
-      await navigator.clipboard.writeText(code)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
+      const outcome = await write(encodeProgress(full))
+      if (outcome === 'cancelled') return
+      const now = Date.now()
+      setSavedAt(now)
+      setResult(outcome)
+      rememberSavedAt(now)
     } catch {
-      setError('コピーに失敗しました。コード欄を長押ししてコピーしてください。')
+      setResult('failed')
+    } finally {
+      saving.current = false
     }
   }
 
-  // 進捗コードをテキストファイルに保存する（端末のダウンロード先・共有先に残せる。学習の記録ぜんぶ）。
-  const saveCodeFile = () => {
-    setError('')
-    const blob = new Blob([`${code}\n`], { type: 'text/plain;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const anchor = document.createElement('a')
-    const date = new Date()
-    const pad = (value) => String(value).padStart(2, '0')
-    anchor.href = url
-    anchor.download = `study-app-progress-${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}.txt`
-    anchor.click()
-    URL.revokeObjectURL(url)
-    setFileSaved(true)
-    setTimeout(() => setFileSaved(false), 1800)
-  }
-
+  const done = result && result !== 'failed'
   return (
     <section data-progress-backup-output>
-      <div className="mb-1 flex items-center gap-2 text-brand-600">
-        <Download size={18} />
-        <h2 className="font-display text-base font-extrabold">進捗を保存</h2>
-      </div>
-      <p className="mb-3 text-xs font-bold leading-relaxed text-ink/50">
-        ここまでに確定した学習結果をQR画像またはコードで保存できます。どちらも同じ進捗を復元します。
+      <h2 className="font-display text-base font-extrabold text-ink">記録の保存</h2>
+      <p className="mb-3 mt-1 text-xs font-bold leading-relaxed text-ink/60">
+        {'この端末では自動で保存されています。機種変更や別の端末で使うときだけ保存してください。'}
       </p>
-
-      {qrFits ? (
-        <div className="flex flex-col items-center gap-2 rounded-2xl bg-white p-4 ring-1 ring-brand-100">
-          <div ref={qrWrap} className="rounded-xl bg-white p-2">
-            <QRCodeCanvas value={shareUrl} size={180} level="L" includeMargin marginSize={2} />
-          </div>
-          <Button className="mt-1" variant={saved ? 'success' : 'secondary'} onClick={saveQr}>
-            {saved ? (
-              <><Check size={18} /> 保存しました</>
-            ) : CAN_SHARE_IMAGE ? (
-              <><Share size={18} /> QR画像を保存</>
-            ) : (
-              <><Download size={18} /> QR画像を保存</>
-            )}
-          </Button>
-          <p className="text-center text-[11px] font-bold leading-relaxed text-ink/40">
-            写真またはファイルに残すと、別端末から読み取って再開できます。
-          </p>
-        </div>
-      ) : (
-        <p className="rounded-2xl bg-amber-50 p-3 text-center text-xs font-bold text-amber-700 ring-1 ring-amber-100">
-          進捗が大きいためQR画像にはできません。下のコードを保存してください。
+      <Button
+        full
+        variant={done ? 'success' : 'primary'}
+        onClick={() => save(saveProgressFile)}
+        data-progress-code-file-save
+      >
+        {done ? <><Check size={18} /> 保存しました</> : <><Download size={18} /> 記録を保存</>}
+      </Button>
+      {result === 'downloaded' && (
+        <p className="mt-2 text-xs font-bold leading-relaxed text-ink/60" role="status">
+          {'「ダウンロード」の中に入っています。'}
+        </p>
+      )}
+      {result === 'failed' && (
+        <p className="mt-2 text-xs font-bold text-rose-500" role="alert">
+          {'保存できませんでした。もう一度押してください。'}
+        </p>
+      )}
+      {savedAt && (
+        <p className="mt-2 text-center text-xs font-bold text-ink/60" data-progress-last-saved>
+          {`最後に保存した日：${formatSavedAt(savedAt)}`}
         </p>
       )}
 
-      <textarea
-        readOnly
-        value={code}
-        onFocus={(event) => event.target.select()}
-        aria-label="現在の進捗コード"
-        className="mt-3 h-24 w-full resize-none rounded-2xl bg-paper p-3 font-mono text-xs text-ink/70 ring-1 ring-brand-100"
-      />
-      <Button full className="mt-2" variant={copied ? 'success' : 'primary'} onClick={copyCode}>
-        {copied ? <><Check size={18} /> コピーしました</> : 'コードをコピー'}
-      </Button>
-      <Button full className="mt-2" variant={fileSaved ? 'success' : 'secondary'} onClick={saveCodeFile} data-progress-code-file-save>
-        {fileSaved ? <><Check size={18} /> 保存しました</> : <><Download size={18} /> {'ファイルに保存（学習の記録ぜんぶ）'}</>}
-      </Button>
-      {error && <p className="mt-2 text-xs font-bold text-rose-500">{error}</p>}
+      <details className="mt-3" onToggle={(event) => setQrOpen(event.currentTarget.open)} data-progress-save-others>
+        <summary className="cursor-pointer py-2 text-xs font-extrabold text-ink/60">ほかの保存方法</summary>
+        {canShare && (
+          <Button full variant="secondary" onClick={() => save(downloadProgressFile)}>
+            <Download size={18} /> この端末にダウンロード
+          </Button>
+        )}
+        {qrOpen && <ProgressQr progressState={full} />}
+      </details>
 
       {onContinue && (
         <Button full className="mt-4" variant="secondary" onClick={onContinue}>

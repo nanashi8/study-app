@@ -299,9 +299,10 @@ if (!vocabStudySource.includes('const wordIds = [...carried.ids, ...answeredWord
   || vocabStudySource.includes('wordIds: deck.map')) {
   errors.push('英単語の暗記が答えていない語まで今回の結果に数えている')
 }
-if (!progressBackupSource.includes('selectProgressState')) errors.push('QR／コードが共通永続スライスを使っていない')
+if (!progressBackupSource.includes('selectProgressState')) errors.push('記録の保存が共通永続スライスを使っていない')
 if (!progressBackupSource.includes('QRCodeCanvas')) errors.push('QR出力がない')
-if (!progressBackupSource.includes('コードをコピー')) errors.push('進捗コード出力がない')
+if (!progressBackupSource.includes('記録を保存')) errors.push('記録をファイルに保存するボタンがない')
+if (/<textarea|コードをコピー/u.test(progressBackupSource)) errors.push('長い進捗コードを画面に出している')
 
 const expectedEtymologyModes = ['部品で分ける', '同じ語根', '形と由来', 'ことばの歴史']
 const actualEtymologyModes = Object.values(ETYMOLOGY_MODE_META).map((item) => item.label)

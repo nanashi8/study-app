@@ -19,6 +19,7 @@ import {
   selectProgressState,
   summarizePayload,
 } from '../lib/progressCode.js'
+import { codeFromText } from '../lib/progressFile.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { LearningAnalyticsPanel } from '../components/LearningAnalytics.jsx'
 import { ProgressBackupPanel } from '../components/ProgressBackup.jsx'
@@ -128,7 +129,8 @@ export function ProgressScreen() {
   const contentProgress = useMemo(() => buildLearningContentProgress(full), [full])
   const [input, setInput] = useState('')
   const [error, setError] = useState('')
-  const [preview, setPreview] = useState(null) // {summary} 確認シート
+  const [preview, setPreview] = useState(null) // {code, summary} 確認シート
+  const [opened, setOpened] = useState(false)
   const fileInput = useRef(null)
   const codeFileInput = useRef(null)
   const summarize = (payload) => summarizePayload(payload, (id) => !!getWord(id))
@@ -138,6 +140,7 @@ export function ProgressScreen() {
   // プレビュー確認フローに乗せる（勝手に上書きはしない）。
   const onPickQrImage = async (e) => {
     setError('')
+    setOpened(false)
     const file = e.target.files?.[0]
     e.target.value = '' // 同じ画像を続けて選べるようにクリア
     if (!file) return
@@ -157,43 +160,44 @@ export function ProgressScreen() {
       // QRの中身はURL（#code=EQ1-...）か、生のEQ1-コード。どちらからも取り出す。
       const m = result.data.match(/(EQ1-[^&\s]+)/)
       if (!m) {
-        setError('このQRコードはえいごクエストの進捗コードではないようです。')
+        setError('このQRコードには学習の記録がありません。')
         return
       }
-      const incoming = decodeURIComponent(m[1])
-      const payload = decodeProgress(incoming)
-      setInput(incoming)
-      setPreview({ summary: summarize(payload) })
+      askToOpen(decodeURIComponent(m[1]))
     } catch {
       setError('画像の読み込みに失敗しました。')
     }
   }
 
-  // 保存したコードのテキストファイルを選んで読み込む。中の EQ1- から始まる文字を取り出し、貼り付けたときと同じ確認に乗せる。
+  // コードの中身を確かめ、上書きの確認を出す。勝手に上書きしない。
+  const askToOpen = (code) => {
+    setPreview({ code, summary: summarize(decodeProgress(code)) })
+  }
+
+  // 「記録を保存」で作ったファイル（以前のコードのファイルも同じ形）を開く。
   const onPickCodeFile = async (e) => {
     setError('')
+    setOpened(false)
     const file = e.target.files?.[0]
     e.target.value = ''
     if (!file) return
     try {
-      const match = (await file.text()).match(/EQ1-[^\s&"']+/u)
-      if (!match) {
-        setError('このファイルにはえいごクエストの進捗コードが見つかりませんでした。')
+      const code = codeFromText(await file.text())
+      if (!code) {
+        setError('このファイルには学習の記録がありません。「記録を保存」で作ったファイルを選んでください。')
         return
       }
-      const payload = decodeProgress(match[0])
-      setInput(match[0])
-      setPreview({ summary: summarize(payload) })
-    } catch (err) {
-      setError(err.message || 'ファイルを読み込めませんでした。')
+      askToOpen(code)
+    } catch {
+      setError('ファイルを開けませんでした。「記録を保存」で作ったファイルを選んでください。')
     }
   }
 
   const tryLoad = () => {
     setError('')
+    setOpened(false)
     try {
-      const payload = decodeProgress(input)
-      setPreview({ summary: summarize(payload) })
+      askToOpen(input)
     } catch (e) {
       setError(e.message || 'コードを読み込めませんでした。')
     }
@@ -201,14 +205,14 @@ export function ProgressScreen() {
 
   const confirmLoad = () => {
     try {
-      importCode(input)
-      setPreview(null)
+      importCode(preview.code)
       setInput('')
       setError('')
+      setOpened(true)
     } catch (e) {
       setError(e.message || '復元に失敗しました。')
-      setPreview(null)
     }
+    setPreview(null)
   }
 
   const openContent = (content) => {
@@ -228,9 +232,7 @@ export function ProgressScreen() {
     // 再読み込みで再発火しないよう、ハッシュは消す。
     history.replaceState(null, '', location.pathname + location.search)
     try {
-      const payload = decodeProgress(incoming)
-      setInput(incoming)
-      setPreview({ summary: summarize(payload) })
+      askToOpen(incoming)
     } catch {
       /* 壊れたコードは無視（通常の画面のまま） */
     }
@@ -240,7 +242,58 @@ export function ProgressScreen() {
     <div className="pb-6">
       <ScreenHeader title="学習の記録" />
 
-      <div className="space-y-5 px-4">
+      <div className="space-y-5 px-4 pt-4">
+        <Card className="p-4">
+          <ProgressBackupPanel progressState={full} />
+          <div className="mt-3 border-t border-slate-200 pt-4" data-progress-open>
+            <input
+              ref={codeFileInput}
+              type="file"
+              accept=".txt,text/plain"
+              className="hidden"
+              onChange={onPickCodeFile}
+              data-progress-code-file-input
+            />
+            <Button full variant="secondary" onClick={() => codeFileInput.current?.click()} data-progress-code-file-open>
+              <Upload size={18} /> 記録を開く
+            </Button>
+            <p className="mt-2 text-xs font-bold leading-relaxed text-ink/60">
+              {'保存したファイルを選ぶと、続きから学習できます。'}
+            </p>
+            {error && <p className="mt-2 text-xs font-bold text-rose-500" role="alert">{error}</p>}
+            {opened && (
+              <p className="mt-2 text-xs font-extrabold text-emerald-700" role="status" data-progress-opened>
+                {'記録を開きました。続きから学習できます。'}
+              </p>
+            )}
+
+            <details className="mt-3" data-progress-old-code>
+              <summary className="cursor-pointer py-2 text-xs font-extrabold text-ink/60">以前のコード・QR画像を使う</summary>
+              <input
+                ref={fileInput}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={onPickQrImage}
+                data-progress-qr-input
+              />
+              <Button full variant="secondary" onClick={() => fileInput.current?.click()}>
+                <Upload size={18} /> QR画像を選ぶ
+              </Button>
+              <textarea
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="EQ1-..."
+                aria-label="以前のコード"
+                className="mt-3 h-24 w-full resize-none rounded-2xl bg-paper p-3 font-mono text-xs text-ink ring-1 ring-brand-100 placeholder:text-ink/30"
+              />
+              <Button full className="mt-2" variant="secondary" disabled={!input.trim()} onClick={tryLoad}>
+                コードで開く
+              </Button>
+            </details>
+          </div>
+        </Card>
+
         <RecordSummary
           stats={stats}
           progress={contentProgress.find((content) => content.id === 'vocab')?.progress}
@@ -291,62 +344,6 @@ export function ProgressScreen() {
             })}
           </div>
         </Card>
-
-        {/* 進捗コード：発行 */}
-        <Card className="p-4">
-          <ProgressBackupPanel progressState={full} />
-        </Card>
-
-        {/* 進捗コード：読込 */}
-        <Card className="p-4">
-          <div className="mb-1 flex items-center gap-2 text-brand-600">
-            <Upload size={18} />
-            <h2 className="font-display text-base font-extrabold">進捗コードを読み込む</h2>
-          </div>
-          <p className="mb-3 text-xs font-bold text-ink/50">
-            保存したQR画像を選ぶか、発行したコードを貼り付けて読み込むと、その時点から再開できます（今の進捗は上書きされます）。
-          </p>
-
-          {/* 保存したQR画像（アルバム/ファイル）を選んで読み込む */}
-          <input
-            ref={fileInput}
-            type="file"
-            accept="image/*"
-            className="hidden"
-            onChange={onPickQrImage}
-          />
-          <Button full variant="secondary" onClick={() => fileInput.current?.click()}>
-            <Upload size={18} /> QR画像から読み込む
-          </Button>
-
-          {/* 保存したコードのファイル（学習の記録ぜんぶ）を選んで読み込む */}
-          <input
-            ref={codeFileInput}
-            type="file"
-            accept=".txt,text/plain"
-            className="hidden"
-            onChange={onPickCodeFile}
-            data-progress-code-file-input
-          />
-          <Button full className="mt-2" variant="secondary" onClick={() => codeFileInput.current?.click()} data-progress-code-file-open>
-            <Upload size={18} /> コードのファイルから読み込む
-          </Button>
-
-          <div className="my-3 flex items-center gap-2 text-[11px] font-bold text-ink/30">
-            <span className="h-px flex-1 bg-ink/10" />または<span className="h-px flex-1 bg-ink/10" />
-          </div>
-
-          <textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="EQ1-...（コードを貼り付け）"
-            className="h-24 w-full resize-none rounded-2xl bg-paper p-3 font-mono text-xs text-ink ring-1 ring-brand-100 placeholder:text-ink/30"
-          />
-          {error && <p className="mt-2 text-xs font-bold text-rose-500">{error}</p>}
-          <Button full className="mt-2" variant="secondary" disabled={!input.trim()} onClick={tryLoad}>
-            コードを読み込む
-          </Button>
-        </Card>
       </div>
 
       {/* 上書き確認 */}
@@ -388,7 +385,7 @@ export function ProgressScreen() {
               </div>
             </div>
             <p className="text-xs font-bold text-rose-500">
-              ※ 現在のこの端末の進捗は上書きされます。心配な場合は先に「発行」で今のコードを保存してください。
+              {'※ この端末の今の記録は、開いた記録に置きかわります。残したいときは、先に「記録を保存」を押してください。'}
             </p>
             <Button full onClick={confirmLoad}>この内容で再開する</Button>
             <Button full variant="ghost" onClick={() => setPreview(null)}>キャンセル</Button>

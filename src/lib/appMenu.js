@@ -159,9 +159,9 @@ export const APP_MENU_SECTIONS = Object.freeze([
     screenItem('myList', 'マイ学習ノート', 'コンテンツのメモ・単語帳・履歴'),
     screenItem('myLearning', '暗記・テストの記録', '全26教材の一覧を確認し、「覚えた／まだ」と正解・不正解を見直す'),
     screenItem('myGrammar', 'マイ文法', '保存した文法を復習'),
-    screenItem('progress', '学習記録・バックアップ', '教材別の記録、学習の傾向、QR・コード'),
+    screenItem('progress', '学習記録・バックアップ', '教材別の記録、学習の傾向、記録の保存'),
   ]),
-  // ログイン・クラウド保存の行は紛らわしいので出さない（記録は端末へ自動保存され、QR・コードで持ち運べる）。
+  // ログイン・クラウド保存の行は紛らわしいので出さない（記録は端末へ自動保存され、ファイルで持ち運べる）。
   section('settings', '設定', [
     actionItem('settings', '設定', 'すべての教材の設定をまとめて変える・ホームの表示'),
     actionItem('reset', '学習履歴を選んでリセット', 'すべて、または項目を選択', 'danger'),

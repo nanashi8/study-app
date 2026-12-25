@@ -80,10 +80,11 @@ test('学習の途中で戻る・メニューから移るときも、保存確�
   for (const screen of ['vocabStudy', 'vocabQuiz', 'reader', 'grammarQuiz', 'mathSolve', 'diagnostic']) {
     assert.match(policy, new RegExp(`'${screen}'`))
   }
-  // QR・コードは「学習記録・バックアップ」と、リセット前のバックアップから持ち出す。
+  // 記録のファイルは「学習記録・バックアップ」と、リセット前のバックアップから持ち出す。
   assert.match(settings, /<ProgressBackupPanel/)
   assert.match(backup, /QRCodeCanvas/)
-  assert.match(backup, /コードをコピー/)
+  assert.match(backup, /記録を保存/)
+  assert.doesNotMatch(backup, /<textarea|コードをコピー/)
   assert.match(backup, /useStore\(useShallow\(selectProgressState\)\)/)
   assert.match(progress, /export const PERSISTED_PROGRESS_FIELDS/)
 })

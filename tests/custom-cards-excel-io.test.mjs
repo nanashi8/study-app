@@ -220,11 +220,10 @@ test('テンプレートを英単語とほかの間で変えて ID を残した�
 test('学習の記録ぜんぶを進捗コードのファイルで保存・読み込みできる', () => {
   const backup = read('../src/components/ProgressBackup.jsx')
   assert.match(backup, /data-progress-code-file-save/)
-  assert.match(backup, /new Blob\(\[`\$\{code\}\\n`\], \{ type: 'text\/plain;charset=utf-8' \}\)/)
   const screen = read('../src/screens/Progress.jsx')
   assert.match(screen, /data-progress-code-file-input/)
   assert.match(screen, /accept="\.txt,text\/plain"/)
-  assert.match(screen, /file\.text\(\)\)\.match\(\/EQ1-/)
+  assert.match(screen, /codeFromText\(await file\.text\(\)\)/)
   // ファイルに保存した文字（コード＋改行）から取り出したコードが、そのまま復元に使える。
   const original = useStore.getState()
   try {

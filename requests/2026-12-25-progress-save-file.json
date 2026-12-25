@@ -1,0 +1,47 @@
+{
+  "id": "2026-12-25-progress-save-file",
+  "title": "長い進捗コード（復活の呪文）を画面から外し、「記録を保存」「記録を開く」のファイル方式を中心に作り直す",
+  "asked": [
+    "QRコードや長い復活の呪文でない進捗の保存方法はないか？",
+    "github.ioなので、サーバーに記録の保存はできない。",
+    "復活の呪文が長すぎると苦情があるが？",
+    "その形で作り直しなさい"
+  ],
+  "sessions": [
+    "80c30829-3663-43f3-a369-5dbb42468908"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "save-open-buttons",
+      "text": "長いコードの欄と「コードをコピー」を画面から外し、「記録を保存」「記録を開く」の2つのボタンを中心にする。以前のコードと QR 画像は折りたたみの中で使える",
+      "population": "進捗を持ち出す・読み込む画面の全2か所（学習記録・バックアップ、リセット前のバックアップ）と、QR・コードを案内する文言の全部",
+      "check": "node --test tests/progress-save-file.test.mjs",
+      "status": "done",
+      "progress": "持ち出す・読み込む画面2か所中2か所（同じ部品 ProgressBackup.jsx を使う。375px の画面で2か所とも開いて、ファイルに保存できることを確かめた）。コードの欄とコピーのボタンを外し、案内の文言4か所（メニュー・リセット前のボタン・自作カードの2文）を直した。QR は収まるときだけ「ほかの保存方法」の中、以前のコード・QR画像は「以前のコード・QR画像を使う」の中"
+    },
+    {
+      "id": "all-fields-roundtrip",
+      "text": "保存したファイルを開くと、学習の記録が全部戻る。以前に控えたコードも今までどおり戻る",
+      "population": "端末に保存する項目（PERSISTED_PROGRESS_FIELDS）の全項目",
+      "check": "node --test tests/progress-save-file.test.mjs",
+      "status": "done",
+      "progress": "56項目中56項目に見本の値を入れ、保存して開いた前後で同じ値になることを確かめた。ファイルの形式は今までの EQ1- のままなので、以前のコード・ファイルも開ける"
+    },
+    {
+      "id": "keep-records",
+      "text": "端末の記録を自動で消さないようブラウザに頼み、最後にファイルへ保存した日を画面に出す",
+      "population": "起動時の1か所と、保存のしかた3とおり（共有・保存先を選ぶ・ダウンロード）と取り消し",
+      "check": "node --test tests/progress-save-file.test.mjs",
+      "status": "done",
+      "progress": "起動時に navigator.storage.persist を1回頼む（許可の窓が出る Firefox では頼まない）。保存3とおりと取り消し2とおり・失敗3とおりを確かめ、最後に保存した日は端末だけに残す"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "変えたファイル全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

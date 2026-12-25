@@ -53,7 +53,7 @@
   "selection": 44,
   "list-count": 59,
   "figure": 169,
-  "not-shown": 60
+  "not-shown": 61
  },
  "sites": [
   {
@@ -579,7 +579,7 @@
   {
    "id": "8457e54dd251",
    "file": "src/components/IdiomFormGuide.jsx",
-   "line": 22,
+   "line": 23,
    "kind": "data-count",
    "verdict": "ok",
    "text": "const title = `${family.title}（${family.count}件）`"
@@ -1829,6 +1829,15 @@
    "kind": "data-count",
    "verdict": "ok",
    "text": "{Math.round(ocr.progress * 100)}%"
+  },
+  {
+   "id": "d6217a0b5466",
+   "file": "src/components/ProgressBackup.jsx",
+   "line": 98,
+   "kind": "not-shown",
+   "kindOverride": "not-shown",
+   "verdict": "ok",
+   "text": "{done ? <><Check size={18} /> 保存しました</> : <><Download size={18} /> 記録を保存</>}"
   },
   {
    "id": "490443911dc8",
@@ -8037,7 +8046,7 @@
   {
    "id": "c399b1bb9e91",
    "file": "src/screens/PhraseQuiz.jsx",
-   "line": 66,
+   "line": 67,
    "kind": "result",
    "verdict": "ok",
    "text": "return { streak, wrongStreak, lastAnswer: log.at(-1) ?? null }"
@@ -8045,7 +8054,7 @@
   {
    "id": "8b5f25ee62ed",
    "file": "src/screens/PhraseQuiz.jsx",
-   "line": 235,
+   "line": 236,
    "kind": "result",
    "verdict": "ok",
    "text": "? `連続${streakState.streak}正解！ 消えた言い回しが鮮明に戻った`"
@@ -8053,7 +8062,7 @@
   {
    "id": "b42c010a97bb",
    "file": "src/screens/PhraseQuiz.jsx",
-   "line": 245,
+   "line": 246,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -8061,7 +8070,7 @@
   {
    "id": "b42c010a97bb-1",
    "file": "src/screens/PhraseQuiz.jsx",
-   "line": 255,
+   "line": 256,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -8069,7 +8078,7 @@
   {
    "id": "b42c010a97bb-2",
    "file": "src/screens/PhraseQuiz.jsx",
-   "line": 290,
+   "line": 291,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -8269,7 +8278,7 @@
   {
    "id": "cc9b995e37c1",
    "file": "src/screens/Progress.jsx",
-   "line": 35,
+   "line": 36,
    "kind": "record",
    "verdict": "ok",
    "text": "? `${Math.round((stats.correct / stats.answered) * 100)}%`"
@@ -8277,7 +8286,7 @@
   {
    "id": "4776bb876ff5",
    "file": "src/screens/Progress.jsx",
-   "line": 52,
+   "line": 53,
    "kind": "record",
    "verdict": "ok",
    "text": "['英単語 学習済', `${learning.learned ?? 0}/${total}`, '英単語 復習中', `${learning.reviewing ?? 0}/${total}`],"
@@ -8285,7 +8294,7 @@
   {
    "id": "37f652f1e635",
    "file": "src/screens/Progress.jsx",
-   "line": 53,
+   "line": 54,
    "kind": "record",
    "verdict": "ok",
    "text": "['英単語 未学習', `${learning.unlearned ?? 0}/${total}`, 'テスト 正解', `${quiz.correct ?? 0}/${total}`],"
@@ -8293,7 +8302,7 @@
   {
    "id": "cccd5919fa58",
    "file": "src/screens/Progress.jsx",
-   "line": 54,
+   "line": 55,
    "kind": "record",
    "verdict": "ok",
    "text": "['テスト 不正解', `${quiz.incorrect ?? 0}/${total}`, 'テスト 未回答', `${quiz.unanswered ?? 0}/${total}`],"
@@ -8301,7 +8310,7 @@
   {
    "id": "565bcf869d33",
    "file": "src/screens/Progress.jsx",
-   "line": 56,
+   "line": 57,
    "kind": "result",
    "verdict": "ok",
    "text": "['答えた記録', `${analytics?.inputs ?? 0}件`, '連続学習', `${stats.streak}日`],"
@@ -8309,7 +8318,7 @@
   {
    "id": "267b98ca1868",
    "file": "src/screens/Progress.jsx",
-   "line": 89,
+   "line": 90,
    "kind": "record",
    "verdict": "ok",
    "text": "全{content.progress.total.toLocaleString('ja-JP')}{content.unit}"
@@ -8317,7 +8326,7 @@
   {
    "id": "97d7337682e8",
    "file": "src/screens/Progress.jsx",
-   "line": 91,
+   "line": 92,
    "kind": "record",
    "verdict": "ok",
    "text": "&& `・${content.progress.quizTotal.toLocaleString('ja-JP')}${content.quizUnit}`}"
@@ -8325,7 +8334,7 @@
   {
    "id": "5561ca20df06",
    "file": "src/screens/Progress.jsx",
-   "line": 362,
+   "line": 359,
    "kind": "record",
    "verdict": "ok",
    "text": "<div className=\"font-display text-2xl font-extrabold text-brand-700\">{preview.summary.mastered}</div>"
@@ -8333,7 +8342,7 @@
   {
    "id": "4a208e38834c",
    "file": "src/screens/Progress.jsx",
-   "line": 374,
+   "line": 371,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"font-display text-2xl font-extrabold text-amber-700\">{preview.summary.streak}</div>"
@@ -9159,7 +9168,7 @@
   {
    "id": "75ea91c715c2",
    "file": "src/screens/VocabCamera.jsx",
-   "line": 62,
+   "line": 63,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label: `読み取った${pickedText(pendingIds.length, pendingPhraseIds.length)}`,"
@@ -9167,7 +9176,7 @@
   {
    "id": "56cbc34ae1c6",
    "file": "src/screens/VocabCamera.jsx",
-   "line": 260,
+   "line": 261,
    "kind": "selection",
    "verdict": "ok",
    "text": "{summary.candidates.length}語が辞書と一致"
@@ -9175,7 +9184,7 @@
   {
    "id": "5494141d9b45",
    "file": "src/screens/VocabCamera.jsx",
-   "line": 261,
+   "line": 262,
    "kind": "record",
    "verdict": "ok",
    "text": "{summary.phrases.length > 0 && `・熟語${summary.phrases.length}`}"
@@ -9183,7 +9192,7 @@
   {
    "id": "6dd6a350c287",
    "file": "src/screens/VocabCamera.jsx",
-   "line": 264,
+   "line": 265,
    "kind": "record",
    "verdict": "ok",
    "text": "{`読み取った英語 ${summary.tokenCount} 語のうち、辞書にある単語を候補にしました。`}"
@@ -9191,7 +9200,7 @@
   {
    "id": "50917b6a98c7",
    "file": "src/screens/VocabCamera.jsx",
-   "line": 305,
+   "line": 306,
    "kind": "selection",
    "verdict": "ok",
    "text": "新規 {pickedText(newCandidateCount, newPhraseCount)}・選択中 {pickedText(selected.size, selectedPhrases.size)}"
@@ -9199,7 +9208,7 @@
   {
    "id": "ac7ed0d1414b",
    "file": "src/screens/VocabCamera.jsx",
-   "line": 338,
+   "line": 339,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`単語帳「${wordBook.bookTitle ?? ''}」にもうある${pickedText(inBookWordCount, inBookPhraseCount)}を${showInBook ? '表示中' : '隠しています'}`}"
@@ -9207,7 +9216,7 @@
   {
    "id": "d38275655f98",
    "file": "src/screens/VocabCamera.jsx",
-   "line": 476,
+   "line": 477,
    "kind": "data-count",
    "verdict": "ok",
    "text": "what: `選んだ${pickedText(pendingIds.length, pendingPhraseIds.length)}を`,"
@@ -9215,7 +9224,7 @@
   {
    "id": "d9524dcd6b21",
    "file": "src/screens/VocabCamera.jsx",
-   "line": 512,
+   "line": 513,
    "kind": "selection",
    "verdict": "ok",
    "text": "未送信 {pendingRequestCount}語・選択中 {selectedRequests.size}語"
@@ -9223,7 +9232,7 @@
   {
    "id": "d2e63eef25ba",
    "file": "src/screens/VocabCamera.jsx",
-   "line": 577,
+   "line": 578,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{requestedCount}語を送信しました。"
@@ -9231,7 +9240,7 @@
   {
    "id": "fdb56e0c2526",
    "file": "src/screens/VocabCamera.jsx",
-   "line": 594,
+   "line": 595,
    "kind": "selection",
    "verdict": "ok",
    "text": ": `選んだ ${selectedRequests.size}語を送る`}"
@@ -9239,7 +9248,7 @@
   {
    "id": "6462d07aaf7b",
    "file": "src/screens/VocabCamera.jsx",
-   "line": 637,
+   "line": 638,
    "kind": "selection",
    "verdict": "ok",
    "text": "{pickedText(addedCount, addedPhraseCount)}を単語帳に入れました"

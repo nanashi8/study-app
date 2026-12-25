@@ -1118,7 +1118,7 @@ function ResetProgressPanel({
         音声・カード設定と、スタディアプリ ホームの表示設定は選択にかかわらず残ります。
       </p>
       <Button full variant="secondary" onClick={onBackup}>
-        リセット前にQR・コードを保存
+        リセット前に記録を保存
       </Button>
       <Button full variant="danger" onClick={onReset} disabled={busy || !someSelected}>
         <Refresh size={18} /> {busy
