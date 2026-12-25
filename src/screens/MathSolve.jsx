@@ -5,7 +5,7 @@ import { mathGuidedWork } from '../data/math-guided-work.js'
 import { mathUnitTermsForProblem } from '../data/math-unit-guide.js'
 import { checkLine, clearTiles, fillLineIndexes, openWorkHint, placeTile, removeTile, workLineScore, workLinesDone } from '../lib/mathWork.js'
 import { MathBlock, MathText } from '../components/MathText.jsx'
-import { MathWorkSteps } from '../components/MathWork.jsx'
+import { MathWorkControls, MathWorkSteps } from '../components/MathWork.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettingsButton.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, ProgressBar, IconButton, cx } from '../components/ui.jsx'
@@ -89,8 +89,6 @@ export function MathSolveScreen() {
     )
   }
 
-  const left = fillLineIndexes(lines).length - workLinesDone(lines, work)
-
   // 解き終わり（全行を埋めた、または「わからない」）。わからないで終えた問題は、全行を自力で埋められなかった行として数える。
   const finishProblem = (unknown, state = work) => {
     if (solved) return
@@ -133,7 +131,7 @@ export function MathSolveScreen() {
             <MathBlock tex={p.prompt} className={cx('text-ink [&_.katex]:text-[1.6rem]', p.text && 'mt-2')} />
           )}
           {!solved && (
-            <p className="mt-3 text-[11px] font-bold text-ink/50">{'紙に計算はしなくてよい。用語と考え方を確かめてから、下の経過の空所にタイルを入れて1行ずつ進もう。'}</p>
+            <p className="mt-3 text-[11px] font-bold text-ink/50">{'紙に計算はしなくてよい。用語と考え方を確かめてから、画面の下のタイルを経過の空所に入れて1行ずつ進もう。'}</p>
           )}
         </div>
 
@@ -141,30 +139,12 @@ export function MathSolveScreen() {
         <TermsCard terms={mathUnitTermsForProblem(p.id.replace(/-\d+$/, ''), p, lines)} />
         <RecallCard recall={p.recall} />
 
-        <MathWorkSteps
-          problemId={p.id}
-          lines={lines}
-          state={work}
-          onPlace={(lineIndex, tileIndex) => setWork((current) => placeTile(current, lines[lineIndex], lineIndex, tileIndex))}
-          onRemove={(lineIndex, slot) => setWork((current) => removeTile(current, lineIndex, slot))}
-          onClear={(lineIndex) => setWork((current) => clearTiles(current, lineIndex))}
-          onHint={(lineIndex) => setWork((current) => openWorkHint(current, lineIndex))}
-          onCheck={(lineIndex) => {
-            const next = checkLine(work, lines[lineIndex], lineIndex)
-            // 行の答え合わせごとに、正しく埋めたか（○）・まちがえた空所があるか（×）の音を鳴らす。
-            if (next !== work) playAnswerSound(next[lineIndex]?.solved === true)
-            setWork(next)
-            // 最後の行まで正しく埋めたら、そのまま解き終わりにする。
-            if (workLinesDone(lines, next) === fillLineIndexes(lines).length) finishProblem(false, next)
-          }}
-          reviewed={solved}
-        />
+        <MathWorkSteps problemId={p.id} lines={lines} state={work} reviewed={solved} />
 
-        {/* 全教材共通の「わからない」。押すと、正しい経過と全行の考え方を見る。 */}
         {!solved && (
-          <div className="mt-4" data-math-guided-unknown>
-            <UnknownChoiceButton onClick={() => finishProblem(true)} />
-          </div>
+          <p className="mt-2 px-1 text-center text-[11px] font-bold text-ink/60" data-math-guided-note>
+            {'ヒントを開いた行は、自力で埋めた行に数えません。'}
+          </p>
         )}
 
         {solved && (
@@ -183,9 +163,29 @@ export function MathSolveScreen() {
             {pIndex + 1 >= problems.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />
           </Button>
         ) : (
-          <p className="py-2 text-center text-xs font-bold text-ink/50" data-math-guided-left>
-            {`空所のある行 あと${left}行。ヒントを開いた行は、自力で埋めた行に数えません。`}
-          </p>
+          <MathWorkControls
+            problemId={p.id}
+            lines={lines}
+            state={work}
+            onPlace={(lineIndex, tileIndex) => setWork((current) => placeTile(current, lines[lineIndex], lineIndex, tileIndex))}
+            onRemove={(lineIndex, slot) => setWork((current) => removeTile(current, lineIndex, slot))}
+            onClear={(lineIndex) => setWork((current) => clearTiles(current, lineIndex))}
+            onHint={(lineIndex) => setWork((current) => openWorkHint(current, lineIndex))}
+            onCheck={(lineIndex) => {
+              const next = checkLine(work, lines[lineIndex], lineIndex)
+              // 行の答え合わせごとに、正しく埋めたか（○）・まちがえた空所があるか（×）の音を鳴らす。
+              if (next !== work) playAnswerSound(next[lineIndex]?.solved === true)
+              setWork(next)
+              // 最後の行まで正しく埋めたら、そのまま解き終わりにする。
+              if (workLinesDone(lines, next) === fillLineIndexes(lines).length) finishProblem(false, next)
+            }}
+            // 全教材共通の「わからない」。押すと、正しい経過と全行の考え方を見る。
+            unknown={(
+              <div className="shrink-0" data-math-guided-unknown>
+                <UnknownChoiceButton label="わからない" onClick={() => finishProblem(true)} />
+              </div>
+            )}
+          />
         )}
       </div>
     </div>

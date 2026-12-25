@@ -20,7 +20,7 @@ import { answeredQuizIndexes, growDeck, restartSessionCount } from '../lib/sessi
 import { readableMathAccent } from '../lib/mathVisualColors.js'
 import { MathExamFigure } from '../components/MathExamFigure.jsx'
 import { mathPracticeStage } from '../lib/mathUnitSteps.js'
-import { MathExamQuestionParts, MathWorkSteps } from '../components/MathWork.jsx'
+import { MathExamQuestionParts, MathWorkControls, MathWorkSteps } from '../components/MathWork.jsx'
 import { MathBlock, MathText } from '../components/MathText.jsx'
 import { Button, Chip } from '../components/ui.jsx'
 import { ArrowRight, BookOpen, Refresh } from '../components/Icons.jsx'
@@ -236,7 +236,6 @@ export function MathExamSolveScreen() {
   const previous = latestMathExamAttempt(mathExamLog, problem.id)
   const shownPrevious = record ? null : previous
   const work = record?.work ?? draft?.work ?? {}
-  const left = fillLineIndexes(lines).length - workLinesDone(lines, work)
   const changeWork = (change) => updateDraft((base) => ({ work: change(base.work ?? {}) }))
   const resultMeta = record ? MATH_EXAM_RESULTS[record.result] : null
 
@@ -303,28 +302,11 @@ export function MathExamSolveScreen() {
           )}
           <MathExamQuestionParts problem={problem} />
           {!record && (
-            <p className="mt-3 text-[11px] font-bold text-ink/50">{'紙に計算はしなくてよい。下の経過の空所に、タイルを入れて1行ずつ進もう。'}</p>
+            <p className="mt-3 text-[11px] font-bold text-ink/50">{'紙に計算はしなくてよい。画面の下のタイルを、経過の空所に入れて1行ずつ進もう。'}</p>
           )}
         </section>
 
-        <MathWorkSteps
-          problemId={problem.id}
-          lines={lines}
-          state={work}
-          onPlace={(lineIndex, tileIndex) => changeWork((current) => placeTile(current, lines[lineIndex], lineIndex, tileIndex))}
-          onRemove={(lineIndex, slot) => changeWork((current) => removeTile(current, lineIndex, slot))}
-          onClear={(lineIndex) => changeWork((current) => clearTiles(current, lineIndex))}
-          onHint={(lineIndex) => changeWork((current) => openWorkHint(current, lineIndex))}
-          onCheck={(lineIndex) => {
-            const next = checkLine(work, lines[lineIndex], lineIndex)
-            // 行の答え合わせごとに、正しく埋めたか（○）・まちがえた空所があるか（×）の音を鳴らす。
-            if (next !== work) playAnswerSound(next[lineIndex]?.solved === true)
-            changeWork(() => next)
-            // 最後の行まで正しく埋めたら、そのまま解き終わりにする。
-            if (workLinesDone(lines, next) === fillLineIndexes(lines).length) finish(false, next)
-          }}
-          reviewed={Boolean(record)}
-        />
+        <MathWorkSteps problemId={problem.id} lines={lines} state={work} reviewed={Boolean(record)} />
         {!record && (
           <p className="mt-2 px-1 text-center text-[11px] font-bold text-ink/45">{'ヒントを開くと、正しく埋めても「ヒントで正解」と記録します。'}</p>
         )}
@@ -358,12 +340,28 @@ export function MathExamSolveScreen() {
             {index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />
           </Button>
         ) : (
-          <div className="grid grid-cols-[auto_1fr] items-center gap-2">
-            <Button variant="secondary" onClick={() => finish(true)} data-math-exam-unknown>
-              わからない
-            </Button>
-            <p className="text-center text-xs font-bold text-ink/50" data-math-exam-left>{`空所のある行 あと${left}行`}</p>
-          </div>
+          <MathWorkControls
+            problemId={problem.id}
+            lines={lines}
+            state={work}
+            onPlace={(lineIndex, tileIndex) => changeWork((current) => placeTile(current, lines[lineIndex], lineIndex, tileIndex))}
+            onRemove={(lineIndex, slot) => changeWork((current) => removeTile(current, lineIndex, slot))}
+            onClear={(lineIndex) => changeWork((current) => clearTiles(current, lineIndex))}
+            onHint={(lineIndex) => changeWork((current) => openWorkHint(current, lineIndex))}
+            onCheck={(lineIndex) => {
+              const next = checkLine(work, lines[lineIndex], lineIndex)
+              // 行の答え合わせごとに、正しく埋めたか（○）・まちがえた空所があるか（×）の音を鳴らす。
+              if (next !== work) playAnswerSound(next[lineIndex]?.solved === true)
+              changeWork(() => next)
+              // 最後の行まで正しく埋めたら、そのまま解き終わりにする。
+              if (workLinesDone(lines, next) === fillLineIndexes(lines).length) finish(false, next)
+            }}
+            unknown={(
+              <Button variant="secondary" onClick={() => finish(true)} data-math-exam-unknown>
+                わからない
+              </Button>
+            )}
+          />
         )}
       </div>
     </div>

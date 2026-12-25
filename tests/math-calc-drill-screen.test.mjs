@@ -49,8 +49,8 @@ const go = async (screen, params = {}) => {
 
 /** いまの段で、正しい一手（ok）か、n 番めの誤りの一手を押す。 */
 async function pick(choice) {
-  const current = page.locator('[data-math-calc-current]')
-  await current.locator(`[data-math-calc-choice="${choice}"]`).click()
+  const choices = page.locator('[data-math-calc-choices]')
+  await choices.locator(`[data-math-calc-choice="${choice}"]`).click()
   await settle()
 }
 

@@ -14,7 +14,7 @@ import { pickInStudyOrder, rankQuestionsForStudy } from '../lib/studyOrder.js'
 import { mixRankedForStudy, questionMixStockOf } from '../lib/studyMix.js'
 import { answeredQuizIndexes, growDeck, restartSessionCount } from '../lib/session.js'
 import { readableMathAccent } from '../lib/mathVisualColors.js'
-import { MathCalcMoves } from '../components/MathCalcMoves.jsx'
+import { MathCalcChoices, MathCalcMoves } from '../components/MathCalcMoves.jsx'
 import { MathBlock, MathText } from '../components/MathText.jsx'
 import { Button, Chip } from '../components/ui.jsx'
 import { ArrowRight, BookOpen, Refresh } from '../components/Icons.jsx'
@@ -259,19 +259,13 @@ export function MathCalcSolveScreen() {
             <MathBlock tex={problem.q} className="mt-3 overflow-x-auto text-ink [&_.katex]:text-[1.25rem]" />
           )}
           {!record && (
-            <p className="mt-3 text-[11px] font-bold text-ink/50">{'紙に計算はしなくてよい。次の一手を選ぶと、計算した式が下に出る。'}</p>
+            <p className="mt-3 text-[11px] font-bold text-ink/50">{'紙に計算はしなくてよい。画面の下から次の一手を選ぶと、計算した式が続きに出る。'}</p>
           )}
         </section>
 
         <MathCalcMoves
           problem={problem}
           state={calc}
-          onPick={(choice) => {
-            const next = pickMove(calc, problem, choice)
-            // 一手ごとに、正しい一手（○）・まちがえた一手（×）の音を鳴らす。
-            if (next !== calc) playAnswerSound(choice === 'ok')
-            change(next)
-          }}
           reviewed={Boolean(record)}
         />
 
@@ -293,15 +287,27 @@ export function MathCalcSolveScreen() {
             {index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />
           </Button>
         ) : (
-          <div className="grid grid-cols-[auto_1fr] items-center gap-2">
-            <Button variant="secondary" onClick={() => {
-              playResultSound('unknown')
-              change(giveUp(calc, problem))
-            }} data-math-calc-unknown>
-              わからない
-            </Button>
-            <p className="text-center text-xs font-bold text-ink/50" data-math-calc-left>{`残りの一手 あと${left}手`}</p>
-          </div>
+          <>
+            <MathCalcChoices
+              problem={problem}
+              state={calc}
+              onPick={(choice) => {
+                const next = pickMove(calc, problem, choice)
+                // 一手ごとに、正しい一手（○）・まちがえた一手（×）の音を鳴らす。
+                if (next !== calc) playAnswerSound(choice === 'ok')
+                change(next)
+              }}
+            />
+            <div className="grid grid-cols-[auto_1fr] items-center gap-2">
+              <Button variant="secondary" onClick={() => {
+                playResultSound('unknown')
+                change(giveUp(calc, problem))
+              }} data-math-calc-unknown>
+                わからない
+              </Button>
+              <p className="text-center text-xs font-bold text-ink/50" data-math-calc-left>{`残りの一手 あと${left}手`}</p>
+            </div>
+          </>
         )}
       </div>
     </div>

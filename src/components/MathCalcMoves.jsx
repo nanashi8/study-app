@@ -5,20 +5,21 @@ import { Check } from './Icons.jsx'
 import { cx } from './ui.jsx'
 
 // 数学の入試の計算：一手ずつ選んで進める（lib/mathCalc.js）。
-//   いまの段では「次の一手は？」の候補を並べる。正しい一手を選ぶと、その一手・考え方・当てた式が下に積み上がり、
+//   いまの段の「次の一手は？」の候補は、画面下部の動かない欄（MathCalcChoices）に並べる（2026-12-25）。正しい一手を選ぶと、その一手・考え方・当てた式が下に積み上がり、
 //   画面が新しい段まで下へ送られる。誤りの一手は、なぜ違うかを出して選べなくする（正しい一手を選び直すまで進まない）。
 //   最後まで進むと、一手の流れ（1→2→…）を上から通して読める。reviewed のときは誤りの一手の説明もすべて出す。
-export function MathCalcMoves({ problem, state, onPick, reviewed = false }) {
+export function MathCalcMoves({ problem, state, reviewed = false }) {
   const step = state?.step ?? 0
   const finished = calcFinished(state, problem)
   const shown = problem.steps.slice(0, Math.min(step, problem.steps.length))
   const bottomRef = useRef(null)
 
-  // 段が進んだら、新しい段（または一手の流れ）が見えるところまで下へ送る。
+  const missed = state?.misses?.[step]?.length ?? 0
+  // 段が進んだら新しい段（または一手の流れ）が、誤りの一手を選んだらその説明が、見えるところまで下へ送る。
   useEffect(() => {
-    if (step === 0) return
+    if (step === 0 && missed === 0) return
     bottomRef.current?.scrollIntoView?.({ block: 'end', behavior: 'smooth' })
-  }, [step])
+  }, [step, missed])
 
   return (
     <section className="mt-3 space-y-2" aria-label="一手ずつの計算" data-math-calc-moves={problem.id}>
@@ -27,7 +28,7 @@ export function MathCalcMoves({ problem, state, onPick, reviewed = false }) {
       ))}
 
       {!finished && (
-        <CurrentStep problem={problem} index={step} misses={state?.misses?.[step] ?? []} onPick={onPick} />
+        <CurrentStep problem={problem} index={step} misses={state?.misses?.[step] ?? []} />
       )}
 
       {finished && (
@@ -74,40 +75,49 @@ function DoneStep({ problem, item, index, misses, reviewed }) {
   )
 }
 
-function CurrentStep({ problem, index, misses, onPick }) {
+// 本文に出す、いまの段：何手めかと、選んだ誤りの一手がなぜ違うか。
+function CurrentStep({ problem, index, misses }) {
   const item = problem.steps[index]
-  const order = moveOrder(problem.id, index, item.wrong.length)
   return (
     <div className="rounded-2xl border-2 border-violet-200 bg-violet-50/60 p-3.5" data-math-calc-current={index}>
       <p className="text-[12px] font-extrabold text-violet-700">{`${index + 1}手め：次の一手は？`}</p>
-      <div className="mt-2 space-y-2">
-        {order.map((choice) => {
-          const missed = choice !== 'ok' && misses.includes(choice)
-          const label = choice === 'ok' ? item.move : item.wrong[choice].label
-          return (
-            <div key={String(choice)}>
-              <button
-                type="button"
-                disabled={missed}
-                onClick={() => onPick(choice)}
-                data-math-calc-choice={choice === 'ok' ? 'ok' : `wrong-${choice}`}
-                className={cx(
-                  'flex min-h-12 w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-[14px] font-bold leading-snug transition-transform',
-                  missed ? 'bg-rose-50 text-rose-800/70 line-through decoration-rose-300' : 'bg-white text-ink shadow-card active:scale-[0.98]',
-                )}
-              >
-                <span className="min-w-0 flex-1"><MathText>{label}</MathText></span>
-                {!missed && <Check size={16} className="shrink-0 text-violet-300" />}
-              </button>
-              {missed && (
-                <p className="mt-1 rounded-xl bg-rose-50 px-3 py-2 text-[12px] font-bold leading-relaxed text-rose-900/85" data-math-calc-miss-note={`${index}-${choice}`}>
-                  <MathText>{item.wrong[choice].note}</MathText>
-                </p>
-              )}
-            </div>
-          )
-        })}
-      </div>
+      {misses.map((choice) => (
+        <p key={choice} className="mt-2 rounded-xl bg-rose-50 px-3 py-2 text-[12px] font-bold leading-relaxed text-rose-900/85" data-math-calc-miss-note={`${index}-${choice}`}>
+          <span className="block font-extrabold text-rose-700"><MathText>{`× ${item.wrong[choice].label}`}</MathText></span>
+          <MathText>{item.wrong[choice].note}</MathText>
+        </p>
+      ))}
+    </div>
+  )
+}
+
+// 画面下部の動かない欄に出す、次の一手の候補。長いときは、この欄の中だけを送る。
+export function MathCalcChoices({ problem, state, onPick }) {
+  const index = state?.step ?? 0
+  const item = problem.steps[index]
+  if (!item) return null
+  const misses = state?.misses?.[index] ?? []
+  return (
+    <div className="mb-2 max-h-[38dvh] space-y-2 overflow-y-auto p-0.5" role="group" aria-label="次の一手の選択肢" data-math-calc-choices={index}>
+      {moveOrder(problem.id, index, item.wrong.length).map((choice) => {
+        const missed = choice !== 'ok' && misses.includes(choice)
+        return (
+          <button
+            key={String(choice)}
+            type="button"
+            disabled={missed}
+            onClick={() => onPick(choice)}
+            data-math-calc-choice={choice === 'ok' ? 'ok' : `wrong-${choice}`}
+            className={cx(
+              'flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-[14px] font-bold leading-snug transition-transform',
+              missed ? 'bg-rose-50 text-rose-800/70 line-through decoration-rose-300' : 'bg-white text-ink shadow-card ring-1 ring-violet-200 active:scale-[0.98]',
+            )}
+          >
+            <span className="min-w-0 flex-1"><MathText>{choice === 'ok' ? item.move : item.wrong[choice].label}</MathText></span>
+            {!missed && <Check size={16} className="shrink-0 text-violet-300" />}
+          </button>
+        )
+      })}
     </div>
   )
 }

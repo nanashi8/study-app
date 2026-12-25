@@ -482,7 +482,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 6
     // 2026-12-25、中学の語の語法（src/data/word-usage-junior.js・src/lib/wordUsageRule.js・src/components/WordUsageRule.jsx）と
     // own の参考書の項目・問題3問（requests/2026-12-25-junior-word-usage-cards.json）。
-    + 9)
+    + 9
+    // 2026-12-25、数学の解く画面の選択肢を画面下部の欄に移し、欄の読み上げ名（いまの行の選択肢・次の一手の選択肢）・ヒントのボタンの読み上げ名・
+    // 例題のヒントの注意を足し、「空所のある行 あとN行」を消して、差し引き 3 増えた（requests/2026-12-25-math-choices-bottom.json）。
+    + 3)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -617,7 +620,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 4
     // 2026-12-25、中学の語の語法（src/data/word-usage-junior.js・src/lib/wordUsageRule.js・src/components/WordUsageRule.jsx）と
     // own の参考書の項目・問題3問（requests/2026-12-25-junior-word-usage-cards.json）。
-    + 4)
+    + 4
+    // 2026-12-25、数学の解く画面の選択肢を画面下部の欄に移した文言（requests/2026-12-25-math-choices-bottom.json）。
+    + 1)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -1155,7 +1160,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // own の参考書の項目・問題3問（requests/2026-12-25-junior-word-usage-cards.json）。
     + 3650
     // 2026-12-25、準2級・2級の語の語法（src/data/word-usage-high.js）（requests/2026-12-25-high-word-usage-cards.json）。
-    + 3759)
+    + 3759
+    // 2026-12-25、数学の解く画面の選択肢を画面下部の欄に移した文言（requests/2026-12-25-math-choices-bottom.json）。
+    + 3)
   assert.equal(result.issues.length, 0)
 })
 
