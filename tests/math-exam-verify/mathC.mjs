@@ -1,6 +1,6 @@
 // 数Cの入試演習の検算。問題文の条件だけから欄の値を計算する（教材の答えは見ない）。
 import {
-  assert, assertNear, int, near, range, simplifySqrt, toFraction,
+  assert, assertNear, byLabel, dist, int, integrate, near, product, range, realRoots, simplifySqrt, toFraction,
 } from './helpers.mjs'
 
 const dot = (u, v) => u.reduce((s, x, i) => s + x * v[i], 0)
@@ -185,6 +185,18 @@ export const answers = {
     const [e, o, sq, k] = found.sort((x, y) => x[3] - y[3])[0]
     return { ア: re.p, イ: re.s, ウ: re.d, エ: e, オ: o, カ: sq, キ: k }
   },
+
+  // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+  'mx-vector-09': () => byLabel((() => { const h = product(range(-9, 9), range(-9, 9)).filter(([x, y]) => y > 0 && 5 * x === 15 && x * x + y * y === 25); assert(h.length === 1, 'c'); return [...h[0], int(len([5 + h[0][0], h[0][1]]) / Math.sqrt(5))] })()),
+  'mx-vector-10': () => byLabel((() => { const [A, B, P] = [[1, 0, 2], [2, 2, 3], [3, 1, 1]]; const u = B.map((v, i) => v - A[i]); const v = P.map((x, i) => x - A[i]); const c = dot(u, v) / len(u) / len(v); return [int((Math.acos(c) * 180) / Math.PI), int((Math.sqrt(dot(u, u) * dot(v, v) - dot(u, v) ** 2) * 1) / Math.sqrt(3))] })()),
+  'mx-vector-11': () => byLabel((() => { const [A, B, P0] = [[1, 7], [-2, 0], [9, 1]]; const P = [0, 1].map((i) => A[i] / 6 + B[i] / 3 + P0[i] / 2); const sol = (u, v, w) => { const k = u[0] * v[1] - u[1] * v[0]; return [(w[0] * v[1] - w[1] * v[0]) / k, (u[0] * w[1] - u[1] * w[0]) / k] }; const sub = (X, Y) => X.map((x, i) => x - Y[i]); const [s, t] = sol(sub(B, A), sub(P0, A), sub(P, A)); const r = toFraction(t / s); const m = toFraction((s + t) / (1 - s - t)); return [int(1 / s), int(1 / t), r.n, r.d, m.n / m.d] })()),
+  'mx-vector-12': () => byLabel((() => { const h = product(range(-15, 15), range(-15, 15)).filter(([s, t]) => s + 2 * t === 4 - 1 && 2 * s - t === -3 - 1); assert(h.length === 1, 's,t'); return [...h[0], h[0][0] * (1 - 0) + h[0][1] * (2 - 0)] })()),
+  'mx-vector-13': () => byLabel((() => { const at = (t) => [4 + t, 1 + t, -1 - t]; const ts = range(-1000, 1000).map((k) => k / 100); const t = ts.reduce((a, b) => (len(at(b)) < len(at(a)) ? b : a)); return [...at(t).map((x) => int(x)), int(dot(at(t), at(t)))] })()),
+  'mx-curveC-09': () => byLabel((() => { const X = (y) => (y * y - 4 * y + 20) / 8; const ys = range(-50, 50).map((k) => k / 10); const y0 = ys.reduce((a, b) => (X(b) < X(a) ? b : a)); const v = [X(y0), y0]; const h = range(1, 10).filter((p) => ys.every((y) => near(Math.hypot(X(y) - v[0] - p, y - y0), X(y) - v[0] + p))); assert(h.length === 1, '焦点'); return [int(v[0]), int(v[1]), int(v[0] + h[0]), int(v[1]), int(v[0] - h[0])] })()),
+  'mx-curveC-10': () => byLabel((() => { const g = (x, y) => Math.hypot(x - 2, y) + Math.hypot(x + 2, y) - 6; const a = realRoots((x) => g(x, 0), 2.01, 9)[0]; const b = realRoots((y) => g(0, y), 0.01, 9)[0]; assertNear(g(a * Math.cos(1), b * Math.sin(1)), 0, '楕円'); return [int(a * a), int(b * b), int(b * b)] })()),
+  'mx-curveC-11': () => byLabel((() => { const r = (t) => 6 * Math.abs(Math.sin(t)); const ts = range(1, 19).map((k) => (k * Math.PI) / 20); const h = range(-9, 9).filter((k) => ts.every((t) => near(Math.hypot(r(t) * Math.cos(t), r(t) * Math.sin(t) - k), Math.abs(k)))).filter((k) => k !== 0); assert(h.length === 1, '円'); return [int(r((7 * Math.PI) / 6)), h[0], Math.abs(h[0]), int((2 * integrate((t) => r(t) ** 2 / 2, 0, Math.PI)) / Math.PI)] })()),
+  'mx-curveC-12': () => byLabel((() => { const a = C(1, Math.sqrt(3)); const b = C(Math.SQRT2, Math.SQRT2); const d = Math.atan2(a.im, a.re) - Math.atan2(b.im, b.re); return [int(Math.hypot(a.re, a.im)), int(Math.hypot(b.re, b.im)), int(Math.PI / d), range(1, 99).find((n) => { const [u, v] = [cpow(a, n), cpow(b, n)]; return Math.hypot(u.re - v.re, u.im - v.im) < 1e-6 * 2 ** n })] })()),
+  'mx-curveC-13': () => byLabel((() => { const [a, b, c] = [[1, 1], [4, 2], [-1, 7]]; const u = [b[0] - a[0], b[1] - a[1]]; const v = [c[0] - a[0], c[1] - a[1]]; const w = [dot(u, v) / dot(u, u), (u[0] * v[1] - u[1] * v[0]) / dot(u, u)]; assertNear(w[0], 0, '純虚数'); return [int(w[1]), int((Math.acos(dot(u, v) / len(u) / len(v)) * 180) / Math.PI), int(Math.abs(u[0] * v[1] - u[1] * v[0]) / 2)] })()),
 }
 
 // 図の点・長さ・角が問題の条件と合うか。
@@ -196,5 +208,10 @@ export const figures = {
     assertNear(D[1], (O[1] + B[1]) / 2, 'D が OB の中点でない')
     const onLine = (U, V, W) => Math.abs((V[0] - U[0]) * (W[1] - U[1]) - (V[1] - U[1]) * (W[0] - U[0])) < 1e-9
     assert(onLine(A, D, P) && onLine(B, Cp, P), 'P が交点でない')
+  },
+  'mx-vector-11': (f) => {
+    const w = [f.points.A, f.points.B, f.points.C]
+    for (const i of [0, 1]) assertNear(f.points.P[i], w[0][i] / 6 + w[1][i] / 3 + w[2][i] / 2, 'P')
+    assertNear(2 * dist(f.points.B, f.points.D), 3 * dist(f.points.D, f.points.C), 'BD:DC')
   },
 }

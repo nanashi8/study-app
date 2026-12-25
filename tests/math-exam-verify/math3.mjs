@@ -1,6 +1,6 @@
 // 数IIIの入試演習の検算。問題文の条件だけから欄の値を計算する（教材の答えは見ない）。
 import {
-  assert, assertNear, derivative, extremes, int, integrate, near, range, realRoots, toFraction,
+  assert, assertNear, byLabel, derivative, extremes, int, integrate, near, product, range, realRoots, toFraction,
 } from './helpers.mjs'
 
 const limitAtInfinity = (f) => f(1e7)
@@ -148,6 +148,26 @@ export const answers = {
     const v = toFraction(integrate((x) => x * x - x ** 4, 0, 1), 50)
     return { ア: v.n, イ: v.d }
   },
+
+  // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+  'mx-limit-09': () => byLabel((() => { const f = (n) => ((3 / 5) ** n - 5) / (1 + (2 / 5) ** n); const g = (n) => (6 * n) / (Math.sqrt(n * n + 6) + n); assertNear(f(6), (3 ** 6 - 5 ** 7) / (5 ** 6 + 2 ** 6), '式'); assertNear(g(9), 9 * (Math.sqrt(87) - 9), '式'); return [int(f(400)), Math.round(g(1e6))] })()),
+  'mx-limit-10': () => byLabel((() => { const s = range(1, 200).reduce((t, n) => t + (2 / 3) ** n - (-1 / 3) ** n, 0); const term = 1 - (-0.5) ** 60; return [int(s * 4), Math.abs(term) < 1e-6 ? 0 : 1] })()),
+  'mx-limit-11': () => byLabel((() => { const at = (f) => Math.round(f(1e-3) * 1e4) / 1e4; return [int(at((x) => (1 - Math.cos(4 * x)) / (x * x)), 1e-3), int(at((x) => (x * Math.sin(2 * x)) / (1 - Math.cos(x))), 1e-3)] })()),
+  'mx-limit-12': () => byLabel((() => { const h = product(range(1, 9), range(-30, 30)).filter(([a, b]) => { const f = (x) => ((a - 4) * x + b) / (Math.sqrt(a + b / x) + 2); return Math.abs(f(1e7) - 3) < 1e-3 }); assert(h.length === 1, 'a,b'); return h[0] })()),
+  'mx-diff3-09': () => byLabel((() => { const f = (x) => Math.sqrt(x * x + 5); return [int(derivative(f, 2) * 3, 1e-5), int(derivative((x) => x * f(x), 2) * 3, 1e-5)] })()),
+  'mx-diff3-10': () => byLabel((() => { const d = (x) => Math.exp(-x) * (2 * Math.cos(2 * x) - Math.sin(2 * x)); const f = (x) => Math.exp(-x) * Math.sin(2 * x); for (const x of [0.3, 1, 2]) assertNear(derivative(f, x), d(x), "f'", 1e-5); const dd = (x) => derivative(d, x); const k = [0.4, 1.1].map((x) => -(dd(x) + 2 * d(x)) / f(x)); assertNear(k[0], k[1], '一定', 1e-4); return [int(derivative(f, 0), 1e-5), int(dd(0), 1e-5), int(k[0], 1e-4)] })()),
+  'mx-diff3-11': () => byLabel((() => { const ts = range(-900, 900).map((k) => k / 100).filter((t) => Math.abs((t + 1) * (-4 - t) + t) < 1e-9); assert(ts.length === 1, '1本'); const m = derivative((x) => x * Math.exp(x), ts[0]); return [ts[0], int(-Math.log(-m), 1e-5), 4] })()),
+  'mx-diff3-12': () => byLabel((() => { const m = (f, a, b) => { const x = realRoots((u) => derivative(f, u), a, b)[0]; return [x, f(x)] }; const [x1, y1] = m((x) => Math.exp(x) / (x * x), 1.03, 4); const h = product(range(1, 6), range(1, 40)).filter(([p, r]) => Math.abs(Math.exp(p) / r - y1) < 1e-7); assert(h.length === 1, '形'); const [, y2] = m((x) => x ** 3 * Math.log(x), 0.31, 0.97); return [...h[0], int(x1, 1e-4), int(-1 / (y2 * Math.E), 1e-4)] })()),
+  'mx-diff3-13': () => byLabel((() => { const S = (x) => 2 * x * Math.sqrt(Math.max(0, (5 * Math.SQRT2) ** 2 - x * x)); const xs = range(1, 707).map((k) => k / 100); const b = xs.reduce((p, r) => (S(r) > S(p) ? r : p)); return [int((5 * Math.SQRT2) ** 2), int(b), int(S(b))] })()),
+  'mx-integ3-09': () => byLabel((() => { const v = 2 * integrate((t) => t / (1 + t), 0, 3); const h = product(range(0, 20), range(0, 20)).filter(([a, b]) => Math.abs(a - b * Math.log(2) - v) < 1e-6); assert(h.length === 1, '形'); return h[0] })()),
+  'mx-integ3-10': () => byLabel([int(4 * integrate((x) => x * Math.log(x), 1, Math.E) - Math.E ** 2, 1e-5), int((1 - integrate((x) => Math.log(x) / (x * x), 1, Math.E)) * Math.E, 1e-5)]),
+  'mx-integ3-11': () => byLabel([int(1 / integrate((x) => Math.cos(3 * x) * Math.cos(x), 0, Math.PI / 4), 1e-5), int((Math.sqrt(3) * Math.PI) / integrate((x) => 1 / (x * x - 2 * x + 4), 1, 4), 1e-4)]),
+  'mx-integ3-12': () => byLabel((() => { const g = (x) => 5 - x - 4 / x; const r = realRoots(g, 0.13, 9.07); const v = integrate(g, r[0], r[1]); const h = product(range(1, 60), range(0, 30)).filter(([a, b]) => Math.abs(a / 2 - b * Math.log(2) - v) < 1e-6); assert(h.length === 1, '形'); return [int(r[0]), int(r[1]), ...h[0]] })()),
+  'mx-integ3-13': () => byLabel([int(Math.log(2) / integrate(Math.tan, 0, Math.PI / 4), 1e-5), int(Math.PI ** 2 / (Math.PI - Math.PI * integrate((x) => Math.tan(x) ** 2, 0, Math.PI / 4)), 1e-4)]),
 }
 
-export const figures = {}
+export const figures = {
+  'mx-diff3-13': (f) => {
+    assertNear(Math.hypot(...f.points.P), 5 * Math.SQRT2, '円上')
+  },
+}

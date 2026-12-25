@@ -1,6 +1,8 @@
 // 入試演習（高校入試）：中2の単元。問題の形は src/lib/mathExam.js の冒頭を参照。
 // 角の図は、問題の角の大きさから座標を計算して描く（図の角・長さは問題の条件どおり）。
-import { boxplot, polar, rayMeet } from './figure-helpers.js'
+import {
+  boxplot, polar, rayMeet,
+} from './figure-helpers.js'
 
 const rad = (deg) => (deg * Math.PI) / 180
 const SQRT3 = Math.sqrt(3)
@@ -45,6 +47,26 @@ const BOX30_FIGURE = {
 }
 const BOX7 = [boxplot(2.2, [40, 55, 65, 70, 90], 0.3), boxplot(1, [45, 50, 60, 80, 85], 0.3)]
 const ticks = (values, y, size = 10) => values.map((value) => ({ at: [value, y], text: String(value), size }))
+
+// 平行線と2つの折れ目：ℓ は y=5、m は y=0。∠P=70°、∠Q=65°、上の角30°、下の角25°。
+const BEND_P = polar(0.5, 5, 4, -30)
+const BEND_Q = polar(...BEND_P, 3, 220)
+const BEND_B = [BEND_Q[0] + BEND_Q[1] / Math.tan(rad(25)), 0]
+// 長方形を対角線BDで折る：∠DBC=28°。
+const DIAG_H = 6 * Math.tan(rad(28))
+const DIAG_E = polar(0, 0, 6, 56)
+const DIAG_F = [DIAG_H / Math.tan(rad(56)), DIAG_H]
+// 正三角形ABCと、辺BC上の点Dからつくる正三角形ADE。
+const TWIN_A = [3, 3 * SQRT3]
+const TWIN_D = [2, 0]
+const TWIN_E = (() => {
+  const [vx, vy] = [TWIN_D[0] - TWIN_A[0], TWIN_D[1] - TWIN_A[1]]
+  return [TWIN_A[0] + vx / 2 - (vy * SQRT3) / 2, TWIN_A[1] + (vx * SQRT3) / 2 + vy / 2]
+})()
+// 正方形ABCDの頂点Aを通る直線に、B・Dからひいた垂線BF・DG（BF=3、DG=5）。
+const DROP = { A: [0, 0], B: [5, 3], D: [-3, 5], C: [2, 8], F: [5, 0], G: [-3, 0] }
+const BOX_TIME = boxplot(1, [10, 20, 32, 45, 60])
+const BOX_THREE = [boxplot(3, [8, 14, 18, 23, 30]), boxplot(2, [10, 16, 21, 25, 28]), boxplot(1, [12, 15, 19, 26, 32])]
 
 export const MATH_EXAM_JUNIOR2 = {
   patterns: {
@@ -1158,6 +1180,620 @@ export const MATH_EXAM_JUNIOR2 = {
       ],
       point: '偶数個のデータでは、中央値・四分位数が「2つの値の平均」になることが多い。',
       pitfall: '中央値を4番目の $a$ そのものとしない。8個のときは4番目と5番目の平均。',
+    },
+
+    // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+    {
+      id: 'mx-calc2-09', unit: 'calc2', level: 'standard', pattern: 'poly',
+      text: '次の計算をしなさい。',
+      math: '\\dfrac{3}{4}x^2y\\div\\left(-\\dfrac{1}{8}xy^2\\right)\\times2y^2',
+      parts: [
+        { answer: '[ア]xy' },
+      ],
+      boxes: { ア: -12 },
+      solution: [
+        { text: 'わる式を逆数にして、かけ算に直す。', math: '\\dfrac{3x^2y}{4}\\times\\left(-\\dfrac{8}{xy^2}\\right)\\times2y^2' },
+        { text: '符号、数、文字の順に計算する。', math: '-\\dfrac{3\\times8\\times2}{4}\\times\\dfrac{x^2y\\times y^2}{xy^2}=-12xy' },
+      ],
+      point: '分数でわるときは、文字もふくめて全体の逆数をかける。$-\\dfrac{1}{8}xy^2=-\\dfrac{xy^2}{8}$ の逆数は $-\\dfrac{8}{xy^2}$。',
+      pitfall: '逆数にするのはわる式だけ。あとの $2y^2$ はそのままかける。',
+    },
+    {
+      id: 'mx-calc2-10', unit: 'calc2', level: 'basic', pattern: 'value',
+      text: '$a=-2,\\ b=5$ のとき、$(8a^2b-12ab^2)\\div4ab$ の値を求めなさい。',
+      parts: [
+        { answer: '[ア]' },
+      ],
+      boxes: { ア: -19 },
+      solution: [
+        { text: '先に式を簡単にする。', math: '\\dfrac{8a^2b}{4ab}-\\dfrac{12ab^2}{4ab}=2a-3b' },
+        { text: '$a=-2,\\ b=5$ を代入する。', math: '2\\times(-2)-3\\times5=-19' },
+      ],
+      point: '代入する前に式を簡単にすると、計算が少なくてすむ。',
+      pitfall: 'わり算は、かっこの中の2つの項の両方にする。',
+    },
+    {
+      id: 'mx-calc2-11', unit: 'calc2', level: 'basic', pattern: 'transform',
+      text: '等式 $m=\\dfrac{2a+b}{5}$ を、$a$ について解きなさい。',
+      parts: [
+        { answer: 'a=\\dfrac{[ア]m-b}{[イ]}' },
+      ],
+      boxes: { ア: 5, イ: 2 },
+      solution: [
+        { text: '両辺に $5$ をかけて分母をはらう。', math: '5m=2a+b' },
+        { text: '$b$ を移項して、$2$ でわる。', math: '2a=5m-b,\\quad a=\\dfrac{5m-b}{2}' },
+      ],
+      point: '「$a$ について解く」とは、$a=\\cdots$ の形にすること。ほかの文字は数と同じように扱う。',
+      pitfall: '最後に $2$ でわるとき、右辺全体をわる。$5m$ だけをわらない。',
+    },
+    {
+      id: 'mx-calc2-12', unit: 'calc2', level: 'standard', pattern: 'proof',
+      text: '$1122$ や $5500$ のように、千の位と百の位の数が同じで、十の位と一の位の数も同じである4けたの自然数を考える。千の位と百の位の数を $a$、十の位と一の位の数を $b$ とする。',
+      parts: [
+        { q: 'この4けたの自然数を $a,\\ b$ を使って表し、$11$ の倍数であることがわかる形に変形しなさい。', answer: '[ア]a+[イ]b=11([ウ]a+b)' },
+        { q: 'この形の自然数のうち、$9$ の倍数は何個あるか。', answer: '[エ]\\ \\text{個}' },
+      ],
+      boxes: { ア: 1100, イ: 11, ウ: 100, エ: 10 },
+      solution: [
+        { text: '各位の数から式をつくる。', math: '1000a+100a+10b+b=1100a+11b=11(100a+b)' },
+        { text: '$100a+b$ は整数なので、$11$ の倍数である。' },
+        { text: '$9$ の倍数になるのは、各位の数の和 $2(a+b)$ が $9$ の倍数、つまり $a+b=9$ または $18$ のとき。', math: '9+1=10\\ \\text{（個）}' },
+      ],
+      point: '$11$ の倍数であることを示すには、$11\\times$（整数）の形に変形する。',
+      pitfall: '$a$ は千の位の数なので $0$ にならない。$b$ は $0$ でもよい。',
+    },
+    {
+      id: 'mx-simul-09', unit: 'simul', level: 'standard', pattern: 'solve',
+      text: '次の方程式を解きなさい。',
+      math: '2x+3y+6=3x+2y-1=5',
+      parts: [
+        { answer: 'x=[ア],\\quad y=[イ]' },
+      ],
+      boxes: { ア: 4, イ: -3 },
+      solution: [
+        { text: '$A=B=C$ の形は、2つの式に分けて連立方程式にする。', math: '\\begin{cases}2x+3y+6=5\\\\3x+2y-1=5\\end{cases}' },
+        { text: '整理する。', math: '\\begin{cases}2x+3y=-1\\\\3x+2y=6\\end{cases}' },
+        { text: '係数をそろえて、$x$ を消す。', math: '(6x+9y)-(6x+4y)=-3-12,\\quad5y=-15,\\quad y=-3' },
+        { text: '$y=-3$ を代入して $x$ を求める。', math: '2x-9=-1,\\quad x=4' },
+      ],
+      point: '$A=B=C$ の形の方程式は、$A=C$ と $B=C$ のように、簡単な $C$ を2回使って分ける。',
+      pitfall: '$A=B$ と $A=B$ のように、同じ式を2回使わない。',
+    },
+    {
+      id: 'mx-simul-10', unit: 'simul', level: 'standard', pattern: 'param',
+      text: 'ノートに、次の連立方程式と、その解が書いてある。ところが、インクがついて、［ア］と［イ］の数が見えなくなった。もとの数を求めなさい。',
+      math: '\\begin{cases}3x-y=11\\\\x+2y=\\text{［ア］}\\end{cases}\\qquad\\text{解は}\\ x=4,\\ y=\\text{［イ］}',
+      parts: [
+        { q: '［ア］', answer: '[ア]' },
+        { q: '［イ］', answer: '[イ]' },
+      ],
+      boxes: { ア: 6, イ: 1 },
+      solution: [
+        { text: '数がすべてわかっている上の式に $x=4$ を代入する。', math: '12-y=11,\\quad y=1' },
+        { text: '$x=4,\\ y=1$ を下の式に代入する。', math: '4+2\\times1=6' },
+      ],
+      point: '連立方程式の解は、どちらの式にもあてはまる。数がそろっている式から先に使う。',
+      pitfall: '下の式から始めると、わからない数が2つ残って求められない。',
+    },
+    {
+      id: 'mx-simul-11', unit: 'simul', level: 'standard', pattern: 'word',
+      text: 'ある選手が、バスケットボールの試合で2点シュートと3点シュートを合わせて $30$ 本打った。2点シュートは打った本数の $60$ ％、3点シュートは打った本数の $30$ ％が成功し、得点は合わせて $33$ 点だった。2点シュートと3点シュートを、それぞれ何本打ったか。',
+      parts: [
+        { answer: '\\text{2点}\\ [ア]\\ \\text{本},\\quad\\text{3点}\\ [イ]\\ \\text{本}' },
+      ],
+      boxes: { ア: 20, イ: 10 },
+      solution: [
+        { text: '打った本数を、2点 $x$ 本、3点 $y$ 本とする。', math: 'x+y=30' },
+        { text: '得点は（1本の点）×（成功した本数）。', math: '2\\times0.6x+3\\times0.3y=33' },
+        { text: '整理して解く。', math: '\\begin{cases}x+y=30\\\\4x+3y=110\\end{cases}\\quad x=20,\\ y=10' },
+      ],
+      point: '「打った本数」と「成功した本数」を区別する。成功した本数は、打った本数×成功した割合。',
+      pitfall: '得点の式に、打った本数をそのまま使って $2x+3y=33$ としない。',
+    },
+    {
+      id: 'mx-lin-09', unit: 'lin', level: 'standard', pattern: 'formula',
+      text: '3点 $(-2,\\ 7)$、$(4,\\ -5)$、$(a,\\ 1)$ が一直線上にある。',
+      parts: [
+        { q: 'この直線の式を求めなさい。', answer: 'y=[ア]x+[イ]' },
+        { q: '$a$ の値を求めなさい。', answer: 'a=[ウ]' },
+      ],
+      boxes: { ア: -2, イ: 3, ウ: 1 },
+      solution: [
+        { text: '2点から傾きを求める。', math: '\\dfrac{-5-7}{4-(-2)}=-2' },
+        { text: '$y=-2x+b$ に $(-2,\\ 7)$ を代入する。', math: '7=4+b,\\quad b=3' },
+        { text: '$y=1$ を代入する。', math: '1=-2a+3,\\quad a=1' },
+      ],
+      point: '3点が一直線上にあるとは、2点を通る直線の上に、残りの1点もあるということ。',
+      pitfall: '傾きは（$y$ の増加量）÷（$x$ の増加量）。上下を逆にしない。',
+    },
+    {
+      id: 'mx-lin-10', unit: 'lin', level: 'standard', pattern: 'rate',
+      text: '一次関数 $y=ax+b$ について、$x$ の変域が $-2\\leqq x\\leqq4$ のとき、$y$ の変域は $-5\\leqq y\\leqq13$ である。ただし、$a<0$ とする。$a,\\ b$ の値を求めなさい。',
+      parts: [
+        { answer: 'a=[ア],\\quad b=[イ]' },
+      ],
+      boxes: { ア: -3, イ: 7 },
+      solution: [
+        { text: '$a<0$ なので、$x$ がふえると $y$ は減る。$x=-2$ のとき $y=13$、$x=4$ のとき $y=-5$。' },
+        { text: '2点 $(-2,\\ 13)$、$(4,\\ -5)$ を通る直線の式を求める。', math: 'a=\\dfrac{-5-13}{4-(-2)}=-3,\\quad b=13-6=7' },
+      ],
+      point: '傾きが負のときは、$x$ の小さい方のはしで $y$ が最大、大きい方のはしで $y$ が最小になる。',
+      pitfall: '$a<0$ を見落として、$x=-2$ と $y=-5$ を組み合わせない。',
+    },
+    {
+      id: 'mx-lin-11', unit: 'lin', level: 'standard', pattern: 'intersect',
+      text: '2点A$(2,\\ 7)$、B$(4,\\ 3)$ がある。直線 $y=ax+1$ が線分AB（両はしをふくむ）と交わるとき、$a$ のとる値の範囲を求めなさい。',
+      figure: {
+        label: '点A(2,7)と点B(4,3)を結ぶ線分と、点(0,1)を通りA、Bをそれぞれ通る2本の直線',
+        size: [240, 280],
+        view: [-1.2, 6, -1, 8],
+        axes: true,
+        points: { A: [2, 7], B: [4, 3], P: [0, 1] },
+        hide: ['P'],
+        labels: { A: 'e', B: 'se' },
+        segments: [['A', 'B'], ['P', 'A', { dash: true }], ['P', 'B', { dash: true }]],
+        texts: [{ at: [-0.4, 1.1], text: '1' }],
+      },
+      parts: [
+        { answer: '\\dfrac{1}{[ア]}\\leqq a\\leqq[イ]' },
+      ],
+      boxes: { ア: 2, イ: 3 },
+      solution: [
+        { text: '直線 $y=ax+1$ は、$a$ の値に関係なく点 $(0,\\ 1)$ を通る。' },
+        { text: 'Aを通るときとBを通るときの傾きを求める。', math: '7=2a+1\\Rightarrow a=3,\\quad3=4a+1\\Rightarrow a=\\dfrac{1}{2}' },
+        { text: 'その間の傾きなら線分ABと交わる。', math: '\\dfrac{1}{2}\\leqq a\\leqq3' },
+      ],
+      point: '切片が決まっている直線は、1点を中心に回る。線分の両はしを通るときが境目になる。',
+      pitfall: 'A、Bの一方だけを調べて終わらない。傾きの小さい方と大きい方の両方が必要。',
+    },
+    {
+      id: 'mx-lin-12', unit: 'lin', level: 'standard', pattern: 'area',
+      text: '図のように、直線 $\\ell:\\ y=-\\dfrac{1}{2}x+6$ が、$x$ 軸と点A、$y$ 軸と点Bで交わっている。線分AB上に点Pをとると、$\\triangle$OAP の面積が $\\triangle$OBP の面積の2倍になった。原点をOとする。',
+      figure: {
+        label: '直線y=-1/2x+6がx軸と点A、y軸と点Bで交わり、線分AB上に点Pがある。OとPを結ぶ',
+        size: [320, 200],
+        view: [-1.2, 13.4, -1.2, 7.6],
+        axes: true,
+        points: { O: [0, 0], A: [12, 0], B: [0, 6], P: [4, 4] },
+        labels: { O: 'sw', A: 's', B: 'w', P: 'ne' },
+        lines: [{ through: ['A', 'B'] }],
+        segments: [['O', 'P']],
+        texts: [{ at: [9.6, 2.2], text: 'ℓ' }],
+      },
+      parts: [
+        { q: '点Aの $x$ 座標と点Bの $y$ 座標を求めなさい。', answer: '\\text{A}([ア],\\ 0),\\quad\\text{B}(0,\\ [イ])' },
+        { q: '点Pの座標を求めなさい。', answer: '([ウ],\\ [エ])' },
+      ],
+      boxes: { ア: 12, イ: 6, ウ: 4, エ: 4 },
+      solution: [
+        { text: '$y=0$、$x=0$ を代入してA、Bの座標を求める。', math: '\\text{A}(12,\\ 0),\\ \\text{B}(0,\\ 6)' },
+        { text: '点Pの $x$ 座標を $t$ とすると、P$\\left(t,\\ -\\dfrac{1}{2}t+6\\right)$。' },
+        { text: '面積の関係を式にする。', math: '\\dfrac{1}{2}\\times12\\times\\left(-\\dfrac{1}{2}t+6\\right)=2\\times\\dfrac{1}{2}\\times6\\times t' },
+        { text: '方程式を解く。', math: '-3t+36=6t,\\quad t=4' },
+      ],
+      point: '座標軸の上にある辺を底辺にすると、高さは点Pの $x$ 座標や $y$ 座標になる。',
+      pitfall: '$\\triangle$OBP の底辺はOB（$y$ 軸の上）なので、高さはPの $x$ 座標。$y$ 座標ではない。',
+    },
+    {
+      id: 'mx-lin-13', unit: 'lin', level: 'standard', pattern: 'apply',
+      text: '2つの電気ポットA、Bで、どちらも $20$ ℃ の水を同時に温め始めた。温め始めてから $x$ 分後の水の温度を $y$ ℃ とすると、$y$ は $x$ の一次関数とみなせる。Aの水は4分後に $52$ ℃ になった。Bの水は、はじめ $20$ ℃ で、1分間に $5$ ℃ ずつ上がる。',
+      parts: [
+        { q: 'Aについて、$y$ を $x$ の式で表しなさい。', answer: 'y=[ア]x+20' },
+        { q: 'Aの水が $100$ ℃ になるのは何分後か。', answer: '[イ]\\ \\text{分後}' },
+        { q: 'Aの水が $100$ ℃ になったとき、Bの水は何℃か。', answer: '[ウ]\\ \\text{℃}' },
+      ],
+      boxes: { ア: 8, イ: 10, ウ: 70 },
+      solution: [
+        { text: 'Aは4分間で $32$ ℃ 上がる。', math: '\\dfrac{52-20}{4}=8,\\quad y=8x+20' },
+        { text: '$y=100$ を代入する。', math: '100=8x+20,\\quad x=10' },
+        { text: 'Bの式に $x=10$ を代入する。', math: 'y=5\\times10+20=70' },
+      ],
+      point: '一定の割合で変わる量は一次関数で表せる。傾きは1分あたりの変化、切片ははじめの量。',
+      pitfall: '$52\\div4=13$ としない。はじめから $20$ ℃ あるので、上がった分だけをわる。',
+    },
+    {
+      id: 'mx-angle-09', unit: 'angle', level: 'standard', pattern: 'parallel',
+      text: '図で、$\\ell\\parallel m$ のとき、$\\angle x$ の大きさを求めなさい。',
+      figure: {
+        label: '平行な直線ℓとmの間に、A、P、Q、Bとつながる折れ線がある。Aの角が30度、Pの角が70度、Qの角が65度',
+        size: [290, 270],
+        view: [-0.6, 5.6, -0.8, 5.8],
+        points: { A: [0.5, 5], P: BEND_P, Q: BEND_Q, B: BEND_B },
+        labels: { A: 'n', P: 'e', Q: 'w', B: 's' },
+        segments: [[[-0.3, 5], [5.2, 5]], [[-0.3, 0], [5.2, 0]], ['A', 'P'], ['P', 'Q'], ['Q', 'B']],
+        angles: [{ at: 'A', from: 'P', to: [5, 5], label: '30°' }, { at: 'P', from: 'A', to: 'Q', label: '70°' }, { at: 'Q', from: 'B', to: 'P', label: '65°' }, { at: 'B', from: 'Q', to: [0, 0], label: 'x' }],
+        texts: [{ at: [5.4, 5], text: 'ℓ' }, { at: [5.4, 0], text: 'm' }],
+      },
+      parts: [
+        { answer: '\\angle x=[ア]^\\circ' },
+      ],
+      boxes: { ア: 25 },
+      solution: [
+        { text: '点P、Qを通って $\\ell$ に平行な直線をひく。Pの角は上が $30^\\circ$（錯角）、下が $40^\\circ$ に分かれる。', math: '70^\\circ-30^\\circ=40^\\circ' },
+        { text: 'Qの角は、上が $40^\\circ$（錯角）、下が $\\angle x$（錯角）に分かれる。', math: '\\angle x=65^\\circ-40^\\circ=25^\\circ' },
+      ],
+      point: '折れ目の点を通る平行線をひいて、錯角を順に送っていく。',
+      pitfall: '$30+70+65$ のように、全部をたすだけでは求められない。角を分けて考える。',
+    },
+    {
+      id: 'mx-angle-10', unit: 'angle', level: 'standard', pattern: 'fold',
+      text: '図のように、長方形ABCDの紙を、対角線BDを折り目として折り返したところ、頂点Cが点Eに移った。辺ADとBEの交点をFとする。$\\angle$DBC$=28^\\circ$ のとき、次の角の大きさを求めなさい。',
+      figure: {
+        label: '長方形ABCDを対角線BDで折り返し、頂点Cが点Eに移った図。ADとBEの交点がF。角DBCが28度',
+        size: [290, 260],
+        view: [-0.8, 6.8, -0.8, 5.6],
+        points: { B: [0, 0], C: [6, 0], D: [6, DIAG_H], A: [0, DIAG_H], E: DIAG_E, F: DIAG_F },
+        labels: { A: 'nw', B: 'sw', C: 'se', D: 'e', E: 'n', F: 'nw' },
+        polygons: [{ pts: ['A', 'B', 'C', 'D'] }, { pts: ['B', 'E', 'D'], fill: true }],
+        angles: [{ at: 'B', from: 'C', to: 'D', label: '28°' }],
+      },
+      parts: [
+        { q: '$\\angle$ABE', answer: '[ア]^\\circ' },
+        { q: '$\\angle$BFD', answer: '[イ]^\\circ' },
+      ],
+      boxes: { ア: 34, イ: 124 },
+      solution: [
+        { text: '折り返した角は等しいので、$\\angle$DBE$=28^\\circ$。', math: '\\angle\\text{ABE}=90^\\circ-28^\\circ\\times2=34^\\circ' },
+        { text: 'AD$\\parallel$BC の錯角から $\\angle$FDB$=\\angle$DBC$=28^\\circ$。', math: '\\angle\\text{BFD}=180^\\circ-28^\\circ\\times2=124^\\circ' },
+      ],
+      point: '折り返しでは、折り目の両側の角が等しい。長方形なので、平行線の錯角も使える。',
+      pitfall: '$28^\\circ$ を1回だけひいて $62^\\circ$ としない。折り返した分の $28^\\circ$ もある。',
+    },
+    {
+      id: 'mx-angle-11', unit: 'angle', level: 'basic', pattern: 'polygon',
+      text: '内角の和が、外角の和の $6$ 倍である多角形について答えなさい。',
+      parts: [
+        { q: '何角形か。', answer: '[ア]\\ \\text{角形}' },
+        { q: '1つの頂点からは、対角線が何本ひけるか。', answer: '[イ]\\ \\text{本}' },
+      ],
+      boxes: { ア: 14, イ: 11 },
+      solution: [
+        { text: '多角形の外角の和は、いつも $360^\\circ$ である。', math: '180(n-2)=360\\times6' },
+        { text: '方程式を解く。', math: 'n-2=12,\\quad n=14' },
+        { text: '1つの頂点からは、自分と両どなりをのぞいた頂点へ対角線がひける。', math: '14-3=11' },
+      ],
+      point: '外角の和は辺の数に関係なく $360^\\circ$。内角の和は $180^\\circ\\times(n-2)$。',
+      pitfall: '$n-2$ を $n$ と取りちがえて、十二角形と答えない。',
+    },
+    {
+      id: 'mx-angle-12', unit: 'angle', level: 'standard', pattern: 'triangle',
+      text: '図のように、正方形ABCDの内部に、正三角形EBCをつくる。',
+      figure: {
+        label: '正方形ABCDの内部に、辺BCを1辺とする正三角形EBCがあり、AとE、DとEを結んだ図',
+        size: [240, 240],
+        view: [-0.7, 4.7, -0.7, 4.7],
+        points: { A: [0, 4], B: [0, 0], C: [4, 0], D: [4, 4], E: [2, 2 * SQRT3] },
+        labels: { A: 'nw', B: 'sw', C: 'se', D: 'ne', E: 's' },
+        polygons: [{ pts: ['A', 'B', 'C', 'D'] }, { pts: ['E', 'B', 'C'], fill: true }],
+        segments: [['A', 'E'], ['D', 'E']],
+      },
+      parts: [
+        { q: '$\\angle$BAE の大きさを求めなさい。', answer: '[ア]^\\circ' },
+        { q: '$\\angle$AED の大きさを求めなさい。', answer: '[イ]^\\circ' },
+      ],
+      boxes: { ア: 75, イ: 150 },
+      solution: [
+        { text: '$\\angle$ABE$=90^\\circ-60^\\circ=30^\\circ$ で、BA＝BE の二等辺三角形である。', math: '\\dfrac{180^\\circ-30^\\circ}{2}=75^\\circ' },
+        { text: '点Eのまわりの角の和は $360^\\circ$ である。', math: '360^\\circ-60^\\circ-75^\\circ\\times2=150^\\circ' },
+      ],
+      point: '正方形と正三角形の辺の長さが等しいことから、二等辺三角形を見つける。',
+      pitfall: '$\\angle$BAE を $45^\\circ$ や $60^\\circ$ と見た目で決めない。',
+    },
+    {
+      id: 'mx-congr-09', unit: 'congr', level: 'standard', pattern: 'condition',
+      text: '図のように、正方形ABCDの頂点Aを通る直線 $\\ell$ に、頂点B、Dからそれぞれ垂線BF、DGをひいた。BF$=3$ cm、DG$=5$ cm である。',
+      figure: {
+        label: '正方形ABCDの頂点Aを通る直線ℓに、BとDから垂線BFとDGをひいた図。BFが3cm、DGが5cm',
+        size: [300, 290],
+        view: [-4.4, 6.4, -1.2, 8.8],
+        points: DROP,
+        labels: { A: 's', B: 'e', C: 'n', D: 'w', F: 's', G: 's' },
+        polygons: [{ pts: ['A', 'B', 'C', 'D'], fill: true }],
+        segments: [[[-4.2, 0], [6, 0]], ['B', 'F'], ['D', 'G']],
+        rights: [{ at: 'F', from: 'B', to: 'A' }, { at: 'G', from: 'D', to: 'A' }],
+        texts: [{ at: [6.2, 0.4], text: 'ℓ' }, { at: [5.4, 1.4], text: '3' }, { at: [-3.4, 2.4], text: '5' }],
+      },
+      parts: [
+        { q: '$\\triangle$ABF$\\equiv\\triangle$DAG を示すのに使う合同条件を、⓪〜②から1つ選びなさい。', answer: '[ア]' },
+        { q: '線分FGの長さを求めなさい。', answer: '[イ]\\ \\text{cm}' },
+      ],
+      boxes: { ア: 0, イ: 8 },
+      choices: {
+        ア: {
+          options: ['直角三角形の斜辺と1つの鋭角', '直角三角形の斜辺と他の1辺', '3組の辺'],
+          notes: [
+            '斜辺AB＝DA（正方形の辺）で、$\\angle$ABF と $\\angle$DAG はどちらも $90^\\circ-\\angle$BAF なので等しい。',
+            '斜辺のほかに等しいとわかっている辺はない。BFとDGは対応する辺ではない。',
+            '等しいとわかっている辺は、斜辺の1組だけである。',
+          ],
+        },
+      },
+      solution: [
+        { text: '直角三角形で、斜辺AB＝DA。$\\angle$BAF$+\\angle$DAG$=90^\\circ$、$\\angle$BAF$+\\angle$ABF$=90^\\circ$ より $\\angle$ABF$=\\angle$DAG。' },
+        { text: '対応する辺は等しいので、AG＝BF$=3$、AF＝DG$=5$。', math: '\\text{FG}=5+3=8' },
+      ],
+      point: '直角三角形の合同は、まず斜辺が等しいかを見る。残りは鋭角か、もう1辺。',
+      pitfall: 'BFに対応するのはAG。BFとDGの長さがちがうので、対応を取りちがえない。',
+    },
+    {
+      id: 'mx-congr-10', unit: 'congr', level: 'standard', pattern: 'proofstep',
+      text: '図で、$\\triangle$ABC と $\\triangle$ADE はどちらも正三角形で、点Dは辺BC上にある。$\\triangle$ABD$\\equiv\\triangle$ACE を次のように証明した。［ア］、［イ］にあてはまるものを選び、最後の問いに答えなさい。',
+      math: '\\begin{array}{l}\\triangle\\text{ABD と }\\triangle\\text{ACE で}\\\\\\text{正三角形の辺だから AB＝AC}\\ \\cdots\\text{①},\\quad\\text{AD＝AE}\\ \\cdots\\text{②}\\\\\\angle\\text{BAD}=60^\\circ-\\text{［ア］},\\quad\\angle\\text{CAE}=60^\\circ-\\text{［ア］}\\\\\\text{よって }\\angle\\text{BAD}=\\angle\\text{CAE}\\ \\cdots\\text{③}\\\\\\text{①、②、③より、［イ］がそれぞれ等しい}\\end{array}',
+      figure: {
+        label: '正三角形ABCの辺BC上に点Dがあり、ADを1辺とする正三角形ADEがある。CとEを結ぶ',
+        size: [320, 230],
+        view: [-0.7, 8.4, -0.8, 5.9],
+        points: { A: TWIN_A, B: [0, 0], C: [6, 0], D: TWIN_D, E: TWIN_E },
+        labels: { A: 'n', B: 'sw', C: 's', D: 's', E: 'e' },
+        polygons: [{ pts: ['A', 'B', 'C'] }, { pts: ['A', 'D', 'E'] }],
+        segments: [['C', 'E']],
+      },
+      parts: [
+        { q: '［ア］', answer: '[ア]' },
+        { q: '［イ］', answer: '[イ]' },
+        { q: '$\\angle$ACE の大きさを求めなさい。', answer: '[ウ]^\\circ' },
+      ],
+      boxes: { ア: 1, イ: 0, ウ: 60 },
+      choices: {
+        ア: {
+          options: ['$\\angle$ABD', '$\\angle$DAC', '$\\angle$CAE'],
+          notes: [
+            '$\\angle$ABD は $\\triangle$ABC の別の頂点の角で、Aの角ではない。',
+            '$\\angle$BAC から $\\angle$DAC をひくと $\\angle$BAD、$\\angle$DAE から $\\angle$DAC をひくと $\\angle$CAE になる。',
+            '$60^\\circ$ から $\\angle$CAE をひくと $\\angle$DAC になり、$\\angle$CAE にはならない。',
+          ],
+        },
+        イ: {
+          options: ['2組の辺とその間の角', '1組の辺とその両端の角', '3組の辺'],
+          notes: [
+            'AB＝AC、AD＝AE と、その間の $\\angle$BAD＝$\\angle$CAE が等しい。',
+            '等しいとわかった角は1組だけなので、両端の角はそろっていない。',
+            'BD＝CE は、合同がわかったあとで言えること。まだ使えない。',
+          ],
+        },
+      },
+      solution: [
+        { text: '$\\angle$BAC も $\\angle$DAE も $60^\\circ$ で、$\\angle$DAC を共通にふくむ。' },
+        { text: '2組の辺とその間の角がそれぞれ等しいので、$\\triangle$ABD$\\equiv\\triangle$ACE。' },
+        { text: '対応する角は等しい。', math: '\\angle\\text{ACE}=\\angle\\text{ABD}=60^\\circ' },
+      ],
+      point: '同じ大きさの角から共通の角をひくと、残りも等しい。正三角形が2つある図でよく使う。',
+      pitfall: '$\\angle$BAD と $\\angle$CAE が等しいことを、「見た目」や「正三角形だから」だけですませない。',
+    },
+    {
+      id: 'mx-congr-11', unit: 'congr', level: 'standard', pattern: 'isosceles',
+      text: '図の $\\triangle$ABC は、AB＝AC、$\\angle$A$=48^\\circ$ の二等辺三角形である。辺AC上に、BC＝BD となる点Dをとる。$\\angle$ABD の大きさを求めなさい。',
+      figure: {
+        label: 'AB=AC、角Aが48度の二等辺三角形ABC。辺AC上にBC=BDとなる点Dがある',
+        size: [230, 270],
+        view: [-0.8, 4.8, -0.7, 5.2],
+        points: { A: [2, 2 * Math.tan(rad(66))], B: [0, 0], C: [4, 0], D: rayMeet([0, 0], 48, [4, 0], 114) },
+        labels: { A: 'n', B: 'sw', C: 'se', D: 'e' },
+        polygons: [{ pts: ['A', 'B', 'C'] }],
+        segments: [['B', 'D']],
+        ticks: [{ seg: ['B', 'C'], n: 1 }, { seg: ['B', 'D'], n: 1 }],
+        angles: [{ at: 'A', from: 'B', to: 'C', label: '48°' }],
+      },
+      parts: [
+        { answer: '\\angle\\text{ABD}=[ア]^\\circ' },
+      ],
+      boxes: { ア: 18 },
+      solution: [
+        { text: 'AB＝AC より、底角を求める。', math: '\\angle\\text{ABC}=\\angle\\text{C}=(180^\\circ-48^\\circ)\\div2=66^\\circ' },
+        { text: 'BC＝BD より $\\angle$BDC$=\\angle$C$=66^\\circ$。', math: '\\angle\\text{DBC}=180^\\circ-66^\\circ\\times2=48^\\circ' },
+        { text: '求める角は、$\\angle$ABC から $\\angle$DBC をひいたもの。', math: '66^\\circ-48^\\circ=18^\\circ' },
+      ],
+      point: '二等辺三角形が2つ重なった図。どの2辺が等しいかを見て、等しい角の組を順に書きこむ。',
+      pitfall: '$\\triangle$BCD の等しい角は、CとDの角。等しい2辺BC、BDにはさまれた角ではない。',
+    },
+    {
+      id: 'mx-congr-12', unit: 'congr', level: 'standard', pattern: 'parallelogram',
+      text: '図のように、平行四辺形ABCDの対角線BD上に、BE＝DF となる2点E、Fをとる。',
+      figure: {
+        label: '平行四辺形ABCDの対角線BD上に、BE=DFとなる点E、Fがある。AとE、CとE、AとF、CとFを結ぶ',
+        size: [320, 190],
+        view: [-0.8, 9.8, -0.8, 5],
+        points: { A: [2, 4], B: [0, 0], C: [7, 0], D: [9, 4], E: [2.25, 1], F: [6.75, 3], O: [4.5, 2] },
+        hide: ['O'],
+        labels: { A: 'n', B: 'sw', C: 's', D: 'ne', E: 's', F: 'n' },
+        polygons: [{ pts: ['A', 'B', 'C', 'D'] }, { pts: ['A', 'E', 'C', 'F'], fill: true }],
+        segments: [['B', 'D']],
+        ticks: [{ seg: ['B', 'E'], n: 1 }, { seg: ['D', 'F'], n: 1 }],
+      },
+      parts: [
+        { q: '四角形AECFが平行四辺形であることを示す条件として使えるものを、⓪〜②から1つ選びなさい。ただし、対角線ACとBDの交点をOとする。', answer: '[ア]' },
+        { q: 'BE：EF$=1:2$ で、平行四辺形ABCDの面積が $56$ cm$^2$ のとき、四角形AECFの面積を求めなさい。', answer: '[イ]\\ \\text{cm}^2' },
+      ],
+      boxes: { ア: 2, イ: 28 },
+      choices: {
+        ア: {
+          options: ['4つの辺がすべて等しい', '4つの角がすべて等しい', '対角線がそれぞれの中点で交わる'],
+          notes: [
+            'AEとECの長さは、ふつう等しくない。ひし形になるとは限らない。',
+            '角が等しいことは示されていない。長方形になるとは限らない。',
+            'OA＝OC で、OE＝OB－BE、OF＝OD－DF より OE＝OF が成り立つ。',
+          ],
+        },
+      },
+      solution: [
+        { text: '平行四辺形の対角線は中点で交わるので、OA＝OC、OB＝OD。BE＝DF より OE＝OF。' },
+        { text: 'BE：EF：FD$=1:2:1$ なので、EFはBDの $\\dfrac{2}{4}=\\dfrac{1}{2}$。' },
+        { text: '高さが同じ三角形の面積は底辺の長さに比例するので、四角形AECFはABCDの半分。', math: '56\\times\\dfrac{1}{2}=28' },
+      ],
+      point: '対角線の上に点をとる問題では、「対角線がそれぞれの中点で交わる」が使いやすい。',
+      pitfall: 'BE：EF$=1:2$ から、EFを全体の $\\dfrac{2}{3}$ としない。FDの分もある。',
+    },
+    {
+      id: 'mx-prob-09', unit: 'prob', level: 'basic', pattern: 'dice',
+      text: '大小2つのさいころを同時に投げるとき、出た目の数の積が $6$ の倍数になる確率を求めなさい。',
+      parts: [
+        { answer: '\\dfrac{[ア]}{[イ]}' },
+      ],
+      boxes: { ア: 5, イ: 12 },
+      solution: [
+        { text: '目の出方は全部で $6\\times6=36$ 通り。' },
+        { text: '大きいさいころの目ごとに、積が6の倍数になる小さいさいころの目を数える。', math: '1+2+3+2+1+6=15' },
+        { text: '確率を求める。', math: '\\dfrac{15}{36}=\\dfrac{5}{12}' },
+      ],
+      point: '大きいさいころの目を1つずつ固定して、条件に合う目を数えると、もれや重なりがない。',
+      pitfall: '「どちらかが6の目」だけを数えない。2と3のように、6がなくても積は6の倍数になる。',
+    },
+    {
+      id: 'mx-prob-10', unit: 'prob', level: 'standard', pattern: 'coin',
+      text: '100円硬貨1枚と50円硬貨3枚を同時に投げる。表が出た硬貨の金額の合計が $100$ 円以上になる確率を求めなさい。',
+      parts: [
+        { answer: '\\dfrac{[ア]}{[イ]}' },
+      ],
+      boxes: { ア: 3, イ: 4 },
+      solution: [
+        { text: '表裏の出方は全部で $2^4=16$ 通り。' },
+        { text: '100円硬貨が表なら、残りはどう出てもよい。', math: '2\\times2\\times2=8' },
+        { text: '100円硬貨が裏なら、50円硬貨が2枚以上表になる。', math: '3+1=4' },
+        { text: '確率を求める。', math: '\\dfrac{8+4}{16}=\\dfrac{3}{4}' },
+      ],
+      point: '同じ50円硬貨でも、1枚ずつ区別して数える。金額の大きい硬貨の表・裏で場合を分ける。',
+      pitfall: '50円硬貨の表の枚数だけを見て「0枚、1枚、2枚、3枚の4通り」としない。',
+    },
+    {
+      id: 'mx-prob-11', unit: 'prob', level: 'standard', pattern: 'draw',
+      text: '赤玉3個、白玉2個、青玉1個が入った袋から、同時に2個の玉を取り出すとき、2個の玉の色が異なる確率を求めなさい。',
+      parts: [
+        { answer: '\\dfrac{[ア]}{[イ]}' },
+      ],
+      boxes: { ア: 11, イ: 15 },
+      solution: [
+        { text: '6個から2個を選ぶ選び方を数える。', math: '5+4+3+2+1=15' },
+        { text: '色が同じになるのは、赤2個が3通り、白2個が1通り。', math: '3+1=4' },
+        { text: '色が異なるのは残りの場合。', math: '\\dfrac{15-4}{15}=\\dfrac{11}{15}' },
+      ],
+      point: '「異なる」場合が多いときは、「同じ」場合を数えて全体からひくと早い。',
+      pitfall: '同じ色の玉も1個ずつ区別して数える。「赤赤」を1通りと数えない。',
+    },
+    {
+      id: 'mx-prob-12', unit: 'prob', level: 'standard', pattern: 'arrange',
+      text: '男子3人、女子3人の中から、くじ引きで班長と副班長を1人ずつ選ぶ。',
+      parts: [
+        { q: '選び方は全部で何通りあるか。', answer: '[ア]\\ \\text{通り}' },
+        { q: '少なくとも1人は男子が選ばれる確率を求めなさい。', answer: '\\dfrac{[イ]}{[ウ]}' },
+      ],
+      boxes: { ア: 30, イ: 4, ウ: 5 },
+      solution: [
+        { text: '班長6通りのそれぞれに、副班長が残りの5通り。', math: '6\\times5=30' },
+        { text: '2人とも女子になるのは $3\\times2=6$ 通り。', math: '1-\\dfrac{6}{30}=\\dfrac{4}{5}' },
+      ],
+      point: '「少なくとも1人は男子」は、「2人とも女子」でない場合。全体の1からひく。',
+      pitfall: '班長と副班長は役がちがうので、AさんとBさんが入れかわれば別の選び方になる。',
+    },
+    {
+      id: 'mx-prob-13', unit: 'prob', level: 'standard', pattern: 'apply',
+      text: '数直線の $0$ の位置に点Pがある。1つのさいころを投げて、偶数の目が出たらその目の数だけ正の方向に、奇数の目が出たらその目の数だけ負の方向に、点Pを動かす。さいころを2回投げて、続けて点Pを動かすとき、次の確率を求めなさい。',
+      parts: [
+        { q: '点Pが $1$ の位置で止まる確率', answer: '\\dfrac{[ア]}{[イ]}' },
+        { q: '点Pが $0$ より右側で止まる確率', answer: '\\dfrac{[ウ]}{[エ]}' },
+      ],
+      boxes: { ア: 1, イ: 6, ウ: 7, エ: 12 },
+      solution: [
+        { text: '目の数を動きの数に直すと、$-1,\\ +2,\\ -3,\\ +4,\\ -5,\\ +6$ である。' },
+        { text: '和が $1$ になるのは、$(+2,-1)$、$(+4,-3)$、$(+6,-5)$ と、それぞれ順番を逆にしたもの。', math: '\\dfrac{6}{36}=\\dfrac{1}{6}' },
+        { text: '和が正になるのは、2回とも偶数の $9$ 通りと、偶数の方が大きい奇数・偶数の組 $12$ 通り。', math: '\\dfrac{9+12}{36}=\\dfrac{7}{12}' },
+      ],
+      point: 'さいころの目を、正・負の動きに直して、2回の和で止まる位置を考える。',
+      pitfall: '1回目と2回目の順番のちがいを数え忘れない。',
+    },
+    {
+      id: 'mx-data2-09', unit: 'data2', level: 'standard', pattern: 'quartile',
+      text: '次の10個のデータは小さい順に並んでいて、$a,\\ b$ は整数である。このデータの第1四分位数は $6$、四分位範囲は $10$ である。$a,\\ b$ の値と、第2四分位数（中央値）を求めなさい。',
+      math: '3,\\ 5,\\ a,\\ 8,\\ 10,\\ 13,\\ 14,\\ b,\\ 18,\\ 20',
+      parts: [
+        { answer: 'a=[ア],\\quad b=[イ]' },
+        { q: '第2四分位数', answer: '[ウ].5' },
+      ],
+      boxes: { ア: 6, イ: 16, ウ: 11 },
+      solution: [
+        { text: '10個を前半5個と後半5個に分ける。第1四分位数は前半の真ん中の $a$、第3四分位数は後半の真ん中の $b$。' },
+        { text: '$a=6$。四分位範囲から $b$ を求める。', math: 'b-6=10,\\quad b=16' },
+        { text: '中央値は5番目と6番目の平均。', math: '\\dfrac{10+13}{2}=11.5' },
+      ],
+      point: '四分位数は、データを半分に分け、前半と後半それぞれの中央値を求める。',
+      pitfall: '四分位範囲の $10$ を、そのまま第3四分位数としない。（第3）−（第1）が四分位範囲。',
+    },
+    {
+      id: 'mx-data2-10', unit: 'data2', level: 'standard', pattern: 'iqr',
+      text: '9人の生徒の50点満点の小テストの得点を、小さい順に並べると次のようになった。ところが、最後の人の得点は $40$ 点ではなく、正しくは $46$ 点だった。',
+      math: '24,\\ 26,\\ 28,\\ 30,\\ 31,\\ 33,\\ 35,\\ 37,\\ 40\\ \\text{（点）}',
+      parts: [
+        { q: '直す前のデータの四分位範囲を求めなさい。', answer: '[ア]\\ \\text{点}' },
+        { q: '直したあとのデータの範囲を求めなさい。', answer: '[イ]\\ \\text{点}' },
+        { q: '直したあとのデータの四分位範囲を求めなさい。', answer: '[ウ]\\ \\text{点}' },
+      ],
+      boxes: { ア: 9, イ: 22, ウ: 9 },
+      solution: [
+        { text: '前半4個の真ん中は $(26+28)\\div2=27$、後半4個の真ん中は $(35+37)\\div2=36$。', math: '36-27=9' },
+        { text: '範囲は（最大値）−（最小値）。', math: '46-24=22' },
+        { text: '最大値が変わっても、四分位数を決める値は変わらない。', math: '36-27=9' },
+      ],
+      point: '範囲は最大値・最小値が変わると大きく変わるが、四分位範囲はその影響を受けにくい。',
+      pitfall: 'データが9個のとき、真ん中の5番目は前半にも後半にも入れない。',
+    },
+    {
+      id: 'mx-data2-11', unit: 'data2', level: 'standard', pattern: 'boxplot',
+      text: '図は、35人の生徒の1日の読書時間を箱ひげ図に表したもので、最小値10分、第1四分位数20分、中央値32分、第3四分位数45分、最大値60分である。',
+      figure: {
+        label: '35人の読書時間の箱ひげ図。最小値10、第1四分位数20、中央値32、第3四分位数45、最大値60',
+        size: [320, 120],
+        stretch: true,
+        view: [4, 66, -0.4, 1.7],
+        points: {},
+        polygons: BOX_TIME.polygons,
+        segments: [...BOX_TIME.segments, [[6, 0], [64, 0]], ...[10, 20, 30, 40, 50, 60].map((x) => [[x, -0.05], [x, 0.05]])],
+        texts: ticks([10, 20, 30, 40, 50, 60], -0.25),
+      },
+      parts: [
+        { q: '第3四分位数は、時間の短い方から数えて何番目の生徒の時間か。', answer: '[ア]\\ \\text{番目}' },
+        { q: '読書時間が $20$ 分以上 $45$ 分以下の生徒は、少なくとも何人いるか。', answer: '[イ]\\ \\text{人}' },
+      ],
+      boxes: { ア: 27, イ: 19 },
+      solution: [
+        { text: '35人の真ん中は18番目。前半17人の真ん中は9番目、後半17人の真ん中は $18+9=27$ 番目。' },
+        { text: '9番目から27番目までの生徒は、必ず20分以上45分以下である。', math: '27-9+1=19' },
+      ],
+      point: '箱ひげ図の5つの値が、小さい方から何番目のデータかを、人数から求める。',
+      pitfall: '$27-9=18$ 人としない。9番目の生徒も数えるので1をたす。',
+    },
+    {
+      id: 'mx-data2-12', unit: 'data2', level: 'standard', pattern: 'compare',
+      text: '図は、A組、B組、C組のそれぞれ $30$ 人のハンドボール投げの記録を、箱ひげ図に表したものである。',
+      figure: {
+        label: 'A組・B組・C組の箱ひげ図。A組は8,14,18,23,30、B組は10,16,21,25,28、C組は12,15,19,26,32',
+        size: [320, 200],
+        stretch: true,
+        view: [2, 36, -0.5, 3.8],
+        points: {},
+        polygons: BOX_THREE.flatMap((box) => box.polygons),
+        segments: [...BOX_THREE.flatMap((box) => box.segments), [[6, 0], [35, 0]], ...[10, 15, 20, 25, 30].map((x) => [[x, -0.05], [x, 0.05]])],
+        texts: [...ticks([10, 15, 20, 25, 30], -0.3), { at: [4.2, 3], text: 'A組' }, { at: [4.2, 2], text: 'B組' }, { at: [4.2, 1], text: 'C組' }],
+      },
+      parts: [
+        { q: '記録が $20$ m 以上の生徒が、必ず15人以上いるといえる組を、⓪〜②から1つ選びなさい。', answer: '[ア]' },
+        { q: 'C組の第1四分位数は $15$ m、第3四分位数は $26$ m である。C組の四分位範囲を求めなさい。', answer: '[イ]\\ \\text{m}' },
+      ],
+      boxes: { ア: 1, イ: 11 },
+      choices: {
+        ア: {
+          options: ['A組', 'B組', 'C組'],
+          notes: [
+            'A組の中央値は18m。20m以上の生徒が必ず15人以上いるとはいえない。',
+            'B組の中央値は21m。大きい方の15人はみな21m以上なので、20m以上になる。',
+            'C組の中央値は19m。20m以上の生徒が必ず15人以上いるとはいえない。',
+          ],
+        },
+      },
+      solution: [
+        { text: '30人の半分は15人。中央値が $20$ m より大きければ、大きい方の15人は20m以上といえる。', math: '\\text{A}:18,\\quad\\text{B}:21,\\quad\\text{C}:19' },
+        { text: 'B組だけが条件に合う。C組の四分位範囲は', math: '26-15=11' },
+      ],
+      point: '中央値は、人数を半分に分ける値。「半分以上の人が◯以上か」は中央値でわかる。',
+      pitfall: '最大値の大きいC組を、記録のよい生徒が多い組と考えない。最大値は1人の記録である。',
     },
   ],
 }

@@ -1,5 +1,5 @@
 // 数学の誘導問題と入試演習を、手計算のいらない計算の経過の穴埋めで解く（requests/2026-10-25-math-work-fill.json）。
-// 全634問の経過・入試演習の答えへの行き着き・ヒントボタン・画面・読んだ記録を確かめる。
+// 全840問の経過・入試演習の答えへの行き着き・ヒントボタン・画面・読んだ記録を確かめる。
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
@@ -59,8 +59,9 @@ test('誘導問題の全274問に計算の経過があり、どの行にも考�
 })
 
 // ── exam-work-all ──
-test('入試演習の全360問に計算の経過があり、空所のある行が解答欄のすべての正解に行き着く', () => {
-  assert.equal(MATH_EXAM_PROBLEMS.length, 360)
+test('入試演習の全566問に計算の経過があり、空所のある行が解答欄のすべての正解に行き着く', () => {
+  // 2026-12-26、全206の型に実際の入試をもとにした問題を1問ずつ足して 360→566問・740→1,259欄（requests/2026-12-25-math-exam-expand.json）。
+  assert.equal(MATH_EXAM_PROBLEMS.length, 360 + 206)
   const failures = []
   let boxes = 0
   for (const problem of MATH_EXAM_PROBLEMS) {
@@ -77,11 +78,11 @@ test('入試演習の全360問に計算の経過があり、空所のある行�
   const ids = new Set(MATH_EXAM_PROBLEMS.map((problem) => problem.id))
   for (const id of Object.keys(MATH_EXAM_WORK_ROWS)) if (!ids.has(id)) failures.push(`${id}: 問題がないのに経過がある`)
   assert.deepEqual(failures, [])
-  assert.equal(boxes, 740)
+  assert.equal(boxes, 740 + 519)
 })
 
 // ── work-read ──
-test('全634問の経過を読んだ記録が、今の問題と経過の指紋と一致する', () => {
+test('全840問の経過を読んだ記録が、今の問題と経過の指紋と一致する', () => {
   assert.deepEqual(workReviewProblems(), [])
 })
 

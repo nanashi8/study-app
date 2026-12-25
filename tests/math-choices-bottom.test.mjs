@@ -1,6 +1,6 @@
 // 数学で選んで解く画面3つ（入試演習・例題・入試の計算）の選択肢は、画面下部の動かない欄に出す
 // （requests/2026-12-25-math-choices-bottom.json）。
-// 中身は全1,054問の全段をデータで確かめ、画面は375pxの Chromium で、選択肢がいちばん場所をとる代表だけを開く。
+// 中身は全1,260問の全段をデータで確かめ、画面は375pxの Chromium で、選択肢がいちばん場所をとる代表だけを開く。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -75,8 +75,8 @@ const markup = (component, props) => renderToStaticMarkup(React.createElement(co
 const count = (html, pattern) => (html.match(pattern) ?? []).length
 
 // ── choices-at-bottom ──
-test('全1,054問の全段で、選択肢は下部の欄に全部あり、本文には1つもない', () => {
-  assert.equal(GUIDED.length + EXAM.length + MATH_CALC_PROBLEMS.length, 1054)
+test('全1,260問の全段で、選択肢は下部の欄に全部あり、本文には1つもない', () => {
+  assert.equal(GUIDED.length + EXAM.length + MATH_CALC_PROBLEMS.length, 1054 + 206) // 2026-12-26、入試演習に206問（requests/2026-12-25-math-exam-expand.json）
   const failures = []
   for (const { id, lines } of [...GUIDED, ...EXAM]) {
     const state = {}
@@ -217,7 +217,7 @@ test('タイルを二度押ししても、進んだ先の行には答えが入�
 })
 
 // ── unknown-with-choices（requests/2026-12-25-math-unknown-inline.json）──
-test('全1,054問の全段で、「わからない」は選択肢と同じ並びにあり、だけの段を作るのはタイルで行がいっぱいのときだけ', async () => {
+test('全1,260問の全段で、「わからない」は選択肢と同じ並びにあり、だけの段を作るのはタイルで行がいっぱいのときだけ', async () => {
   // 3つの画面とも、選択肢の部品に「わからない」を渡す（下に別の段を作らない）。
   for (const file of ['MathExamSolve', 'MathSolve', 'MathCalcSolve']) assert.match(read(`src/screens/${file}.jsx`), /unknown=\{\(?\s*<MathUnknownButton/, file)
   const unknown = React.createElement(Work.MathUnknownButton, { 'data-unknown': true })

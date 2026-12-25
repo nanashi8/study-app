@@ -7,10 +7,12 @@
 //              ①は読み物（見出し・リード文・年表・つながる歴史の話すべての年代・人物・見出し・困っていたこと・発見の筋道の全段落・
 //              いまの使われ方・まとめの考え方・理解したかの記録）のあとに道具箱（3つ以上。どの道具も操作すると図と関係が変わり、
 //              はじめの値にもどせる）。2026-12-10 に読み物と道具箱にした（requests/2026-12-10-math-learn-article.json）。
-//              ②は単元の用語集と例題すべて（例題ごとの用語）、③は基礎4問→標準4問の順。下のボタンで次の段・例題・演習へ進む。
+//              ②は単元の用語集と例題すべて（例題ごとの用語）、③は基礎→標準の順（どちらも4問以上）。下のボタンで次の段・例題・演習へ進む。
 //   例題     … 全274問で、解く前に「この例題の用語」（例題に出てくる用語すべて）と「考え方」（着眼点・公式）が、
 //              計算の経過より上に出る。やめると単元ページの②へ戻る。
-//   演習     … ③の「基礎から順に解く」は基礎1→…→標準4の順に出題し、全360問で「基礎 n/4」「標準 n/4」の段と計算の経過が出る。
+//   演習     … ③の「基礎から順に解く」は基礎1→…→最後の標準の順に出題し、全566問に「基礎 n/全数」「標準 n/全数」の段と
+//              計算の経過・行の考え方がある（データで全問、画面は単元ごとの代表）。2026-12-26 に入試をもとにした206問を足した
+//              （requests/2026-12-25-math-exam-expand.json）。
 //   幅       … 開いたどの画面も、375px の幅で横にはみ出さない。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
@@ -23,10 +25,12 @@ import { chaptersForUnit } from '../src/data/math-history.js'
 import { introForUnit } from '../src/data/math-intros.js'
 import { mathGuidedWork } from '../src/data/math-guided-work.js'
 import { MATH_EXAM_PROBLEMS } from '../src/data/math-exam.js'
+import { mathExamWork } from '../src/data/math-exam-work.js'
 import { mathUnitGuide, mathUnitTermsForProblem } from '../src/data/math-unit-guide.js'
 import { mathUnitArticle } from '../src/data/math-unit-articles.js'
 import { toolboxForUnit } from '../src/data/math-unit-tools.js'
 import { mathPracticeProblems, mathPracticeStage } from '../src/lib/mathUnitSteps.js'
+import { longestText, longestUnbreakable, representatives } from './representatives.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTH = 375
@@ -167,7 +171,7 @@ test('ポータルの「数学アプリ」から学習マップが開き、全45
   assert.deepEqual([...map.ids].sort(), MATH_UNITS.map((unit) => unit.id).sort())
   for (const [index, unitId] of map.ids.entries()) {
     const examples = MATH_PROBLEMS[unitId].length
-    assert.equal(map.steps[index], `①学ぶこと0/${chaptersForUnit(unitId).length}②例題0/${examples}③問題演習0/8`, unitId)
+    assert.equal(map.steps[index], `①学ぶこと0/${chaptersForUnit(unitId).length}②例題0/${examples}③問題演習0/${mathPracticeProblems(unitId).length}`, unitId)
   }
   assert.ok(map.moreAfterUnits, '「通して学ぶ」が単元の一覧のあとにない')
   assert.ok(map.history && map.exam && map.status, '歴史のコース・入試演習・内訳の入口が「通して学ぶ」にない')
@@ -329,8 +333,8 @@ test('全45単元のページは3段で、①読み物→道具箱、②用語�
       { level: 'standard', ids: ordered.filter((problem) => problem.level !== 'basic').map((problem) => problem.id) },
     ]
     if (JSON.stringify(practice.levels) !== JSON.stringify(expectedLevels)) problems.push(`${unit.id}: ③の並びが ${JSON.stringify(practice.levels)}`)
-    if (expectedLevels[0].ids.length !== 4 || expectedLevels[1].ids.length !== 4) problems.push(`${unit.id}: 基礎・標準が4問ずつでない`)
-    if (!practice.next.includes('基礎から順に解く（8問）')) problems.push(`${unit.id}: ③の下のボタンが「${practice.next}」`)
+    if (expectedLevels[0].ids.length < 4 || expectedLevels[1].ids.length < 4) problems.push(`${unit.id}: 基礎・標準が4問ずつない`)
+    if (!practice.next.includes(`基礎から順に解く（${mathPracticeProblems(unit.id).length}問）`)) problems.push(`${unit.id}: ③の下のボタンが「${practice.next}」`)
     await checkWidth(`${unit.id} ③問題演習`)
   }
   assert.deepEqual(problems, [])
@@ -373,25 +377,49 @@ test('例題全274問で、解く前に例題の用語と考え方が計算の�
   assert.deepEqual(problems, [])
 })
 
-test('③の「基礎から順に解く」は基礎→標準の順に出し、全360問で「基礎 n/4」「標準 n/4」の段と計算の経過が出る', async () => {
+test('③の「基礎から順に解く」は基礎→標準の順に出し、全566問に段と計算の経過がある', async () => {
   await open('mathIntro', { unitId: 'eq1', step: 'practice' })
   await page.locator('[data-math-unit-next]').click()
   await waitScreen('mathExamSolve')
   const { params } = await current()
   assert.deepEqual(params.ids, mathPracticeProblems('eq1').map((problem) => problem.id))
   assert.equal(params.preserveOrder, true)
+  const eq1Basic = mathPracticeProblems('eq1').filter((problem) => problem.level === 'basic').length
   const first = await page.evaluate(() => ({
     id: document.querySelector('[data-math-exam-question]')?.dataset.mathExamQuestion,
     stage: document.querySelector('[data-math-exam-stage]')?.textContent,
   }))
-  assert.deepEqual(first, { id: 'mx-eq1-01', stage: '基礎 1/4' })
+  assert.deepEqual(first, { id: 'mx-eq1-01', stage: `基礎 1/${eq1Basic}` })
 
   const problems = []
-  assert.equal(MATH_EXAM_PROBLEMS.length, 360)
-  for (const [index, problem] of MATH_EXAM_PROBLEMS.entries()) {
-    const stage = mathPracticeStage(problem)
-    const label = `${problem.level === 'basic' ? '基礎' : '標準'} ${stage.index}/${stage.total}`
-    if (stage.total !== 4) problems.push(`${problem.id}: 段の問題が${stage.total}問`)
+  assert.equal(MATH_EXAM_PROBLEMS.length, 360 + 206)
+  const stageLabel = (problem) => {
+    const { index, total } = mathPracticeStage(problem)
+    return `${problem.level === 'basic' ? '基礎' : '標準'} ${index}/${total}`
+  }
+  // 中身はデータで全問：基礎→標準の順に1から抜けなく並び、どの問題にも計算の経過と行の考え方がある。
+  for (const unit of MATH_UNITS) {
+    const practice = mathPracticeProblems(unit.id)
+    const levels = [['基礎', practice.filter((problem) => problem.level === 'basic')], ['標準', practice.filter((problem) => problem.level !== 'basic')]]
+    for (const [name, list] of levels) if (list.length < 4) problems.push(`${unit.id}: ${name}が${list.length}問`)
+    assert.deepEqual(practice.map(stageLabel), levels.flatMap(([name, list]) => list.map((_, index) => `${name} ${index + 1}/${list.length}`)), unit.id)
+  }
+  for (const problem of MATH_EXAM_PROBLEMS) {
+    const fills = mathExamWork(problem.id).filter((line) => !line.given)
+    if (!fills.length) problems.push(`${problem.id}: 計算の経過がない`)
+    if (fills.some((line) => !line.why?.trim())) problems.push(`${problem.id}: 行の考え方がない`)
+  }
+  // 画面は単元ごとの代表：最初の問題と、文・折り返せない式がいちばん長い問題・経過の行がいちばん多い問題。
+  const opened = representatives(MATH_EXAM_PROBLEMS, {
+    group: (problem) => problem.unit,
+    measures: {
+      文の長さ: (problem) => longestText(problem.text, problem.parts.map((part) => part.q)),
+      式の長さ: (problem) => longestUnbreakable(problem.math, problem.parts.map((part) => part.answer)),
+      経過の行数: (problem) => mathExamWork(problem.id).length,
+    },
+  })
+  for (const problem of opened) {
+    const label = stageLabel(problem)
     // 同じ画面のまま次の問題へ移ると前の出題が残るので、単元ページを挟んで開き直す（利用者も単元ページから1問ずつ開く）。
     await open('mathIntro', { unitId: problem.unit, step: 'practice' })
     await open('mathExamSolve', { unitId: problem.unit, ids: [problem.id], preserveOrder: true, title: 'テスト' })
@@ -405,7 +433,7 @@ test('③の「基礎から順に解く」は基礎→標準の順に出し、�
     if (shown.stage !== label) problems.push(`${problem.id}: 段が「${shown.stage}」（${label}）`)
     if (!shown.work) problems.push(`${problem.id}: 計算の経過がない`)
     if (!shown.hint) problems.push(`${problem.id}: 行の考え方のヒントがない`)
-    if (index % 40 === 0) await checkWidth(`${problem.id} 問題演習`)
+    await checkWidth(`${problem.id} 問題演習`)
   }
   assert.deepEqual(problems, [])
 })

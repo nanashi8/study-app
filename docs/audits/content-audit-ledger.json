@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-25T14:30:25.172Z",
+  "auditedAt": "2026-12-25T15:56:49.258Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 33,
-    "learningItemCount": 44463,
-    "quizItemCount": 44682,
-    "storedAndGeneratedQuestionPathCount": 27327,
-    "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "bfca36d4a8a2324aa877325dca864fd34b0de9d813ed7b568c8b5c463117ba63"
+    "learningItemCount": 44669,
+    "quizItemCount": 44888,
+    "storedAndGeneratedQuestionPathCount": 28063,
+    "storedAndGeneratedChoicePathCount": 110273,
+    "overallContentSha256": "41778dbfd9f7e65454f2b0c27a7ad92f728b4e3931e371146891c0226a7acd6c"
   },
   "completionCriteria": [
     "全33教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "6fa097782ed175870bcf86034e0195e67751c1063015dda6214d00a76397a5cf",
+    "sha256": "45eb5b8ecc0b6893e05af2eea18dacf608f9543c0b879ee6ba128638b7b8bb53",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -483,6 +483,7 @@
       "tests/math-calc-drill.test.mjs",
       "tests/math-choices-bottom.test.mjs",
       "tests/math-exam-answers.test.mjs",
+      "tests/math-exam-basis.test.mjs",
       "tests/math-exam-question-shown.test.mjs",
       "tests/math-exam.test.mjs",
       "tests/math-history-no-quiz.test.mjs",
@@ -1359,11 +1360,11 @@
       "label": "数学の入試演習",
       "learningUnit": "問",
       "quizUnit": "問",
-      "learningItemCount": 360,
-      "quizItemCount": 360,
-      "learningIdOrderSha256": "7130d37685372cefc61a5953eb70bd09d6f418f82829d75b2971bcc58c9b0c9f",
-      "quizIdOrderSha256": "7130d37685372cefc61a5953eb70bd09d6f418f82829d75b2971bcc58c9b0c9f",
-      "contentSha256": "d94fa831285130049b9deb91f22c61330f54a98996a5926c7e6dfcc0593319e9",
+      "learningItemCount": 566,
+      "quizItemCount": 566,
+      "learningIdOrderSha256": "f269914aba0cc564b1e5831ce138d0d8711651b94546fe4a6b8fecaed6557997",
+      "quizIdOrderSha256": "f269914aba0cc564b1e5831ce138d0d8711651b94546fe4a6b8fecaed6557997",
+      "contentSha256": "f77f31863e8ba12027edec920fbb417ab349f3be2c1b0bed5ea603f0641638ff",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1628,11 +1629,11 @@
     {
       "id": "math-exam-work",
       "label": "数学の入試演習（計算の経過の穴埋め）",
-      "questionCount": 865,
-      "choiceCount": 2746,
-      "generalRationaleCount": 865,
-      "choiceSpecificRationaleCount": 2746,
-      "questionSetSha256": "e802617a4ccdd1b3efef95842bb75f58d747e28caef1a7c1d85388bd401fe88b",
+      "questionCount": 1601,
+      "choiceCount": 5030,
+      "generalRationaleCount": 1601,
+      "choiceSpecificRationaleCount": 5030,
+      "questionSetSha256": "c22dc49656c370ec10e94a9b38ab391f53cf53a0d2f99d32e7f4cf026b236844",
       "result": "pass",
       "failureCount": 0,
       "failures": []

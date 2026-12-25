@@ -1,6 +1,6 @@
 // 数Aの入試演習の検算。問題文の条件だけから欄の値を計算する（教材の答えは見ない）。
 import {
-  angleDeg, assert, assertNear, combinations, dist, gcd, int, permutations, product, q, range,
+  angleDeg, assert, assertNear, byLabel, combinations, dist, gcd, int, near, permutations, polygonArea, product, q, range, realRoots, simplifySqrt, toFraction,
 } from './helpers.mjs'
 
 const DICE = range(1, 6)
@@ -197,6 +197,23 @@ export const answers = {
     const count = (n) => range(1, n).filter((d) => n % d === 0).length
     return { ア: range(1, 1000).find((n) => count(n) === 6), イ: range(1, 1000).find((n) => count(n) === 10) }
   },
+
+  // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+  'mx-count-09': () => byLabel((() => { const seq = (n) => Array.from({ length: 3 ** n }, (_, k) => Array.from({ length: n }, (_, i) => Math.floor(k / 3 ** i) % 3)); const kinds = (s) => [...new Set(s)].sort().join(''); return [seq(5).filter((s) => kinds(s) === '01').length, seq(4).filter((s) => kinds(s) === '012').length] })()),
+  'mx-count-10': () => byLabel((() => { const all = combinations(range(1, 7), 3); return [all.length, all.filter((c) => c.filter((x) => x <= 3).length === 1).length] })()),
+  'mx-count-11': () => byLabel((() => { let two = 0; let lot = 0; for (const [ab, ac, bc] of product([0, 1], [0, 1], [0, 1])) { const p = (ab ? 3 / 4 : 1 / 4) * (ac ? 3 / 4 : 1 / 4) / 2; const w = [ab + ac, 1 - ab + bc, 2 - ac - bc]; if (w[0] === 2) two += p; if (w.every((x) => x === 1)) lot += p / 3 } return [int(two * 16), int(1 / lot), int(5 / (two + lot))] })()),
+  'mx-count-12': () => byLabel((() => { const heads = (n) => range(0, 2 ** n - 1).map((k) => k.toString(2).split('1').length - 1); const [A, B] = [heads(2), heads(3)]; return [B.filter((b) => b === 2).length, int((product(A, B).filter(([a, b]) => a > b).length / 32) * 16)] })()),
+  'mx-count-13': () => byLabel((() => { const r = [3 / 5, 1 / 4]; const p1 = (r[0] + r[1]) / 2; const both = r[0] * r[1]; return [int(p1 * 40), int((both / p1) * 17)] })()),
+  'mx-geomA-09': () => byLabel((() => { const ad = Math.sqrt(169 - 25); const s = (13 + 13 + 10) / 2; const r = (ad * 5) / s; const k = toFraction((ad - r) / r); return [int(ad), k.n, k.d, int((ad - r) * 3)] })()),
+  'mx-geomA-10': () => byLabel((() => { const [A, B, C] = [[-3 * Math.SQRT2, -3 * Math.SQRT2], [3 * Math.SQRT2, -3 * Math.SQRT2], [0, 6]]; const G = [0, 1].map((i) => (A[i] + B[i] + C[i]) / 3); const od = Math.abs((A[1] + B[1]) / 2); const cg = 6 - G[1]; const h = product(range(1, 9), range(1, 9)).filter(([a, b]) => near(a + b * Math.SQRT2, cg)); assert(h.length === 1, 'CG'); return [int(od / Math.SQRT2), ...h[0]] })()),
+  'mx-geomA-11': () => byLabel((() => { const [A, B, C] = [[2, 7], [0, 0], [12, 0]]; const D = [9, 0]; const E = [0, 1].map((i) => A[i] + ((C[i] - A[i]) * 2) / 3); const H = lineMeetAt(A, D, B, E); const k = toFraction(dist(A, H) / dist(H, D)); return [k.n, k.d, int((polygonArea([H, B, C]) / polygonArea([A, B, C])) * 11)] })()),
+  'mx-geomA-12': () => byLabel((() => { const t2 = (3 * 8) / 3; return [simplifySqrt(t2)[0], int(Math.sqrt(3 * 8) / Math.sqrt(6))] })()),
+  'mx-geomA-13': () => byLabel((() => { const gap = (a, b) => Math.sqrt((a + b) ** 2 - (a - b) ** 2); const ab = gap(9, 4); const r = realRoots((x) => gap(9, x) + gap(4, x) - ab, 0.01, 4)[0]; return [int(ab), int(r * 25)] })()),
+  'mx-intA-09': () => byLabel(product(range(1, 12), range(1, 12)).filter(([a, b]) => a > b).map(([a, b]) => 2 ** a * 5 ** b).filter((n) => { let c = 0; for (let d = 1; d * d <= n; d += 1) if (n % d === 0) c += d * d === n ? 1 : 2; return c === 18 }).sort((x, y) => x - y)),
+  'mx-intA-10': () => byLabel((() => { const g = Math.max(...range(1, 391).filter((d) => 391 % d === 0 && 667 % d === 0)); return [g, 391 / g, 667 / g] })()),
+  'mx-intA-11': () => byLabel((() => { const h = range(1, 1000).filter((n) => n % 9 === 5 && n % 16 === 6); return [h[0], h.length] })()),
+  'mx-intA-12': () => byLabel((() => { const g = Math.max(...range(1, 300).filter((d) => 420 % d === 0 && 300 % d === 0)); const h = product(range(5, 60), range(5, 60)).filter(([x, y]) => 420 * x + 300 * y === 12060); const best = h.reduce((a, b) => (b[0] + b[1] < a[0] + a[1] ? b : a)); return [420 / g, 300 / g, h.length, ...best] })()),
+  'mx-intA-13': () => byLabel((() => { let t = 1; while (t % 64 !== 0 || t % 125 !== 0) t += 1; return [Number((86).toString(5)), 4 * 4 * 4, t] })()),
 }
 
 // 図の点・長さ・角が問題の条件と合うか。
@@ -242,5 +259,28 @@ export const figures = {
     assertNear(angleDeg(T, [0, 0], P), 90, 'PT が接線でない')
     assertNear(dist(P, A), 4, 'PA')
     assertNear(dist(A, B), 5, 'AB')
+  },
+  'mx-geomA-09': (f) => {
+    assertNear(dist(f.points.A, f.points.B), 13, 'AB')
+    assertNear(angleDeg(f.points.B, f.points.A, f.points.I), angleDeg(f.points.B, f.points.I, f.points.C), 'BIは二等分線')
+  },
+  'mx-geomA-10': (f) => {
+    assertNear(angleDeg(f.points.O, f.points.A, f.points.B), 90, 'AOB')
+    assertNear(dist(f.points.C, f.points.G), 2 * dist(f.points.G, f.points.D), '重心')
+  },
+  'mx-geomA-11': (f) => {
+    assertNear(dist(f.points.B, f.points.D), 3 * dist(f.points.D, f.points.C), 'BD:DC')
+    assertNear(dist(f.points.A, f.points.E), 2 * dist(f.points.E, f.points.C), 'AE:EC')
+    assertNear(3 * dist(f.points.A, f.points.H), 8 * dist(f.points.H, f.points.D), 'AH:HD')
+  },
+  'mx-geomA-12': (f) => {
+    for (const name of ['P', 'Q', 'T', 'S']) assertNear(dist(f.points[name], f.circles[0].c), f.circles[0].r, name)
+    assertNear(dist(f.points.T, f.points.S), 2 * dist(f.points.A, f.points.T), 'AT:TS')
+  },
+  'mx-geomA-13': (f) => {
+    const [p, s, t] = f.circles
+    assertNear(dist(p.c, s.c), 13, '外接')
+    assertNear(dist(p.c, t.c), p.r + t.r, '円Oと小円')
+    assertNear(dist(s.c, t.c), s.r + t.r, '円O′と小円')
   },
 }

@@ -24,8 +24,8 @@ after(() => vite?.close())
 
 const markup = (component, props, children) => renderToStaticMarkup(React.createElement(component, props, children))
 
-test('全360問で、小問の問いと選択肢が問題の欄に全部出る', () => {
-  assert.equal(MATH_EXAM_PROBLEMS.length, 360)
+test('全566問で、小問の問いと選択肢が問題の欄に全部出る', () => {
+  assert.equal(MATH_EXAM_PROBLEMS.length, 360 + 206) // 2026-12-26、入試をもとにした206問（requests/2026-12-25-math-exam-expand.json）
   const missing = []
   let questions = 0
   let withOptions = 0
@@ -52,7 +52,7 @@ test('全360問で、小問の問いと選択肢が問題の欄に全部出る',
     if (/⓪[〜・]/.test(JSON.stringify([problem.text, problem.parts])) && !problem.choices) missing.push(`${problem.id}: 選択肢がない`)
   }
   assert.deepEqual(missing, [])
-  assert.equal(questions, 191)
+  assert.equal(questions, 191 + 329) // 2026-12-26、足した206問の小問の問い329個（requests/2026-12-25-math-exam-expand.json）
   assert.ok(withOptions >= 20, `選択肢を出した欄 ${withOptions}`)
   assert.match(read('src/screens/MathExamSolve.jsx'), /<MathExamQuestionParts problem=\{problem\} \/>/)
 })

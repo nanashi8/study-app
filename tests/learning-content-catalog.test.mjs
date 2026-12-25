@@ -65,7 +65,8 @@ const EXPECTED_COUNTS = Object.freeze({
   literature: 13, // 2026-12-15、ライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）
   math: 274,
   'math-history': 71,
-  'math-exam': 360,
+  // 2026-12-26、全206の型に実際の入試をもとにした問題を1問ずつ足した（requests/2026-12-25-math-exam-expand.json）。
+  'math-exam': 360 + 206,
   // 2026-12-11、数学の入試の計算（21単元×20問）を足した（requests/2026-12-11-math-calc-from-exams.json）。
   'math-calc': 420,
   // 社会は 2026-11-04 に地理総合・歴史総合を充実させ、地理探究・日本史探究を加えて、語句 1,216→2,633・演習 1,044→2,190。
@@ -135,7 +136,7 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全33教材・44,463項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全33教材・44,669項目を一覧行へ重複も欠落もなく変換する', () => {
   // 2026-12-11、数学の入試の計算の教材を足して32教材（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-23、会話表現の教材（349表現）を足して33教材（requests/2026-12-23-conversation-story.json）。
   assert.equal(LEARNING_CONTENTS.length, 33)
@@ -155,7 +156,9 @@ test('全33教材・44,463項目を一覧行へ重複も欠落もなく変換す
     // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学52、requests/2026-12-24-conversation-real-turns.json）。
     + 44 + 52
     // 2026-12-25、own の問題を4級の代名詞に3問（並び替え1・語法2）足した（requests/2026-12-25-junior-word-usage-cards.json）。
-    + 3)
+    + 3
+    // 2026-12-26、数学の入試演習に、実際の入試をもとにした206問を足した（requests/2026-12-25-math-exam-expand.json）。
+    + 206)
   // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),

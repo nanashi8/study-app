@@ -1,6 +1,6 @@
 // 中3の入試演習の検算。問題文の条件だけから欄の値を計算する（教材の答えは見ない）。
 import {
-  angleDeg, assert, assertNear, dist, int, near, q, range, realRoots, simplifySqrt,
+  angleDeg, assert, assertNear, byLabel, dist, gcd, int, near, onlyTrue, polygonArea, product, PtoLine, q, range, realRoots, simplifySqrt,
 } from './helpers.mjs'
 
 function onlyOption(checks, message) {
@@ -335,6 +335,51 @@ export const answers = {
   'mx-sample-06': () => ({ ア: q(400 * (30 - 12), 30).toInt() }),
   'mx-sample-07': () => ({ ア: 1 }),
   'mx-sample-08': () => ({ ア: q(300 * 170, 6).toInt() - 300 }),
+
+  // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+  'mx-expand-09': () => byLabel(coefficients((x) => 4 * (x / 2 - 4) ** 2, 2).reverse().map((c, i) => (i === 0 ? 4 / c : Math.abs(c) / 4))),
+  'mx-expand-10': () => byLabel(coefficients((a) => (a + 6) * (a - 2) - (a + 3) * (a - 3), 1).reverse().map(Math.abs)),
+  'mx-expand-11': () => byLabel((() => { const f = (x, y) => (3 * x - y + 2) * (3 * x - y - 2); const c0 = f(0, 0); const xx = (f(1, 0) + f(-1, 0)) / 2 - c0; const yy = (f(0, 1) + f(0, -1)) / 2 - c0; assert(yy === 1, 'y²'); return [xx, -(f(1, 1) - xx - yy - c0), -c0] })()),
+  'mx-expand-12': () => byLabel([int((1.5 - 3) ** 2 - 3 * (0.75 - 5))]),
+  'mx-factor-09': () => byLabel((() => { const h = [1, 0].map((_, i) => Math.sqrt([16, 49][i])); const f = (a, b) => (h[0] * a + h[1] * b) * (h[0] * a - h[1] * b); assert(f(3, 2) === 16 * 9 - 49 * 4, '展開'); return h })()),
+  'mx-factor-10': () => byLabel((() => { const g = [8, 12, 4].reduce((x, y) => gcd(x, y)); const r = [g, 8 / g, 12 / g]; assert(g * 6 * (r[1] * 2 - r[2] * 3 + 1) === 8 * 12 - 12 * 18 + 24, '展開'); return r })()),
+  'mx-factor-11': () => byLabel((() => { const f = (x, y) => x * x * (y - 3) - 4 * y + 12; const y0 = range(-20, 20).find((y) => range(0, 5).every((x) => f(x, y) === 0)); const xs = range(-20, 20).filter((x) => f(x, 7) === 0); return [y0, -xs[0], xs[1]] })()),
+  'mx-factor-12': () => byLabel((() => { const [m, n] = roots2(1, -4 - 3, 4 + 6 - 28).map((x) => int(x)); return [-m, n] })()),
+  'mx-factor-13': () => byLabel((() => { const prime = (m) => m > 1 && range(2, m - 1).every((d) => m % d); return range(1, 500).filter((n) => prime(n * n - 16 * n + 55)) })()),
+  'mx-sqrt-09': () => byLabel((() => { const r = Math.sqrt(6); const v = (5 + r) * (5 - r) - 3 * (2 - r); const h = product(range(-40, 40), range(-9, 9)).filter(([a, b]) => near(a + b * r, v)); assert(h.length === 1, '形'); return h[0] })()),
+  'mx-sqrt-10': () => byLabel([int((12 / Math.sqrt(6) + Math.sqrt(54)) / Math.sqrt(6))]),
+  'mx-sqrt-11': () => byLabel((() => { const x = Math.sqrt(13) + 3; return [int(x * x - 6 * x + 5)] })()),
+  'mx-sqrt-12': () => byLabel((() => { const ns = range(1, 200).filter((n) => Math.sqrt(n) > 5 && Math.sqrt(n) < 6); const h = ns.filter((n) => Number.isInteger(Math.sqrt(3 * n))); assert(h.length === 1, '1つ'); return [ns.length, h[0]] })()),
+  'mx-eq2-09': () => byLabel(roots2(1, -9, 14).filter((x) => near((x - 6) * (x - 1), 2 * x - 8, 1e-6)).map((x) => int(x))),
+  'mx-eq2-10': () => byLabel((() => { const r = roots2(5, 4, -2); const h = product(range(0, 30), range(1, 99)).filter(([a, b]) => near((-a + Math.sqrt(b)) / 5, r[1], 1e-7) && near((-a - Math.sqrt(b)) / 5, r[0], 1e-7)); assert(h.length === 1, '形'); return h[0] })()),
+  'mx-eq2-11': () => byLabel((() => { const r = roots2(3, -12, 12 - 54); return [int((r[0] + r[1]) / 2), int((r[1] - r[0]) / 2 / Math.SQRT2)] })()),
+  'mx-eq2-12': () => byLabel((() => { const a = 2 - 5; const b = -2 * 5; return [a, b, ...roots2(1, b, -a + 13).map((x) => int(x))] })()),
+  'mx-eq2-13': () => byLabel([int(roots2(4, 40, 96 - 192).filter((x) => x > 0)[0])]),
+  'mx-qfn0-09': () => byLabel((() => { const a = 8 / 16; return [1 / a, a * 36] })()),
+  'mx-qfn0-10': () => byLabel((() => { const f = (a, lo, hi) => { const ys = range(lo * 10, hi * 10).map((k) => a * (k / 10) ** 2); return [Math.min(...ys), Math.max(...ys)] }; const [m, M] = f(-0.5, -4, 2); return [m, M, range(-9, 9).filter((a) => { const v = f(a, -2, 3); return near(v[0], -18) && near(v[1], 0) })[0]] })()),
+  'mx-qfn0-11': () => byLabel((() => { const a = -4 / ((36 - 4) / 4); const den = 1 / Math.abs(a); return [1, int(den)] })()),
+  'mx-qfn0-12': () => byLabel((() => { const A = [-4, 4]; const B = [8, 16]; const m = (B[1] - A[1]) / (B[0] - A[0]); assert(m === 1, '傾き'); const s = polygonArea([[0, 0], A, B]); const k = realRoots((t) => { const x = 8 / (t - 1); return polygonArea([[0, 0], A, [x, t * x]]) - s / 2 }, 2.5, 20)[0]; return [4 + 4, s, int(k)] })()),
+  'mx-qfn0-13': () => byLabel((() => { const area = (x) => polygonArea([[0, 0], [x, 0], x <= 4 ? [0, 2 * x] : [2 * x - 8, 8]]); return [int(Math.log2(area(4) / area(2))), int(area(7) - area(6)), int(realRoots((x) => area(x) - 24, 0.5, 8)[0])] })()),
+  'mx-simil-09': () => byLabel((() => { const s = Math.sqrt(3); const A = [4.5, 4.5 * s]; const t = realRoots((u) => angleDeg([3, 0], A, [9 - u / 2, (u * s) / 2]) - 60, 0.1, 8.9)[0]; return [int(t)] })()),
+  'mx-simil-10': () => byLabel((() => { const x = realRoots((t) => 6 - (6 * t) / 9 - (12 * t) / 9, 0, 9)[0]; return [int(x), int((12 * x) / 9)] })()),
+  'mx-simil-11': () => byLabel((() => { const [A, B, C] = [[1.5, 6], [0, 0], [8, 0]]; const at = (P, Q, t) => P.map((v, i) => v + (Q[i] - v) * t); const D = at(A, B, 1 / 3); const E = at(A, B, 2 / 3); const F = at(A, C, 1 / 2); const k = 6 / dist(D, F); const t = realRoots((u) => { const G = at(E, C, u); return G[0] * F[1] - G[1] * F[0] }, 0, 1)[0]; return [int(k * dist(E, C)), int(k * dist(E, C) * (1 - t))] })()),
+  'mx-simil-12': () => byLabel((() => { const v = (h) => h ** 3; return [v(2) - v(1), v(3) - v(2), int((162 * (v(2) - v(1))) / v(3))] })()),
+  'mx-circ-09': () => byLabel((() => { const p = [90, 90 + 180 - 2 * 25, 90 - (180 - 2 * 40)].map(circlePoint); return [int(angleDeg([0, 0], p[1], p[2]))] })()),
+  'mx-circ-10': () => byLabel((() => { const p = [84, 180, -64].map(circlePoint); assertNear(angleDeg(p[2], p[0], p[1]), 48, '条件'); return [int(180 - 90 - 48 + 32)] })()),
+  'mx-circ-11': () => byLabel((() => { const c = (360 * 2) / 12; const [A, B, C, D] = [180, 0, 50, 50 + c].map(circlePoint); const t = realRoots((u) => { const X = A.map((v, i) => v + (C[i] - v) * u); return (D[0] - B[0]) * (X[1] - B[1]) - (D[1] - B[1]) * (X[0] - B[0]) }, 0, 1)[0]; const E = A.map((v, i) => v + (C[i] - v) * t); return [c, int(angleDeg(A, C, D)), int(angleDeg(E, A, B))] })()),
+  'mx-circ-12': () => byLabel((() => { const p = [90, 90 + 130, 90 - 130, 90 - 130 + 50].map(circlePoint); assertNear(angleDeg(p[1], p[2], p[3]), 25, 'CBD'); return [int(angleDeg(p[2], p[0], p[3]))] })()),
+  'mx-circ-13': () => byLabel((() => { const o = 180 - 90 - 36; const A = circlePoint(o); return [o, int(angleDeg([-3, 0], A, [3, 0]))] })()),
+  'mx-tri-09': () => byLabel((() => { const x = realRoots((t) => 169 - t * t - 225 + (14 - t) ** 2, -20, 30)[0]; return [int(x), int((14 * Math.sqrt(169 - x * x)) / 2)] })()),
+  'mx-tri-10': () => byLabel((() => { const x = Math.max(...roots2(2, -34, 289 - 169)); return [int(x), int(Math.hypot(x, x) / Math.SQRT2)] })()),
+  'mx-tri-11': () => byLabel((() => { const ab = 3 / Math.sin(Math.PI / 3); return [...simplifySqrt(int(ab * ab)), ...simplifySqrt(int((ab * 3) ** 2))] })()),
+  'mx-tri-12': () => byLabel((() => { const v = 6 ** 3 / 6; const a = Math.hypot(6, 6); const s = (Math.sqrt(3) / 4) * a * a; return [int(v), int(s / Math.sqrt(3)), int((3 * v) / s / Math.sqrt(3))] })()),
+  'mx-tri-13': () => byLabel((() => { const len = (p) => Math.hypot(4, p) + Math.hypot(8, 9 - p); const ps = range(0, 900).map((k) => k / 100); const best = ps.reduce((a, b) => (len(b) < len(a) ? b : a)); return [int(len(best)), int(best)] })()),
+  'mx-sample-09': () => byLabel((() => { // 学年・図書室の利用・関心の高さに関係なく、全員が同じ確からしさで選ばれる方法は1つ
+      const people = range(0, 449).map((i) => ({ grade: 1 + Math.floor(i / 150), library: i % 3 === 0, keen: i % 4 === 0 }))
+      const chance = [(p) => (p.grade === 3 ? 1 : 0), (p) => (p.library ? 1 / 3 : 0), () => 50 / 450, (p) => (p.keen ? 0.4 : 0.02)]
+      return [onlyTrue(chance.map((c) => people.every((p) => c(p) === c(people[0]))))] })()),
+  'mx-sample-10': () => byLabel((() => { const r = 42 / 150; return [int(r * 100), int(3000 * r)] })()),
+  'mx-sample-11': () => byLabel((() => { const total = 60 / (5 / 40); return [total - 60] })()),
 }
 
 // 図の点・長さ・角が問題の条件と合うか。
@@ -449,5 +494,86 @@ export const figures = {
     const { O, Rt } = f.points
     assertNear(dist(O, Rt), 8, '母線')
     assertNear(f.ellipses[0].rx, 2, '底面の半径')
+  },
+  'mx-eq2-13': (f) => {
+    const [outer, inner] = f.polygons.map((p) => polygonArea(p.pts))
+    assertNear(inner, 96, '花だんの面積')
+    assertNear(outer, 192, '全体の面積')
+  },
+  'mx-qfn0-12': (f) => {
+    for (const name of ['A', 'B']) assertNear(f.points[name][1], f.points[name][0] ** 2 / 4, name)
+    assertNear(polygonArea([f.points.O, f.points.A, f.points.B]), 48, '面積')
+  },
+  'mx-qfn0-13': (f) => {
+    assertNear(f.points.Q[1], 2 * f.points.P[0], 'QはPの2倍進む')
+    assertNear(dist(f.points.A, f.points.B), 8, '1辺')
+  },
+  'mx-simil-09': (f) => {
+    assertNear(angleDeg(f.points.D, f.points.A, f.points.E), 60, 'ADE')
+    assertNear(dist(f.points.B, f.points.D), 3, 'BD')
+    assertNear(dist(f.points.C, f.points.E), 2, 'CE')
+  },
+  'mx-simil-10': (f) => {
+    assertNear(PtoLine(f.points.P, f.points.A, f.points.D), 0, 'AD上')
+    assertNear(PtoLine(f.points.P, f.points.B, f.points.C), 0, 'BC上')
+    assertNear(f.points.P[1], 4, 'PQ')
+  },
+  'mx-simil-11': (f) => {
+    assertNear(PtoLine(f.points.G, f.points.B, f.points.F), 0, 'BF上')
+    assertNear(dist(f.points.E, f.points.C), 2 * dist(f.points.D, f.points.F), 'EC=2DF')
+    assertNear(dist(f.points.E, f.points.G), dist(f.points.D, f.points.F) / 2, 'EG')
+  },
+  'mx-simil-12': (f) => {
+    assertNear(f.ellipses[0].rx, 3 * f.ellipses[2].rx, '相似比1:3')
+    assertNear(f.ellipses[1].rx, 2 * f.ellipses[2].rx, '相似比1:2')
+  },
+  'mx-circ-09': (f) => {
+    assertNear(angleDeg(f.points.B, f.points.A, f.points.O), 25, 'ABO')
+    assertNear(angleDeg(f.points.C, f.points.A, f.points.O), 40, 'ACO')
+    assertNear(angleDeg(f.points.O, f.points.B, f.points.C), 130, 'BOC')
+  },
+  'mx-circ-10': (f) => {
+    assertNear(angleDeg(f.points.C, f.points.A, f.points.B), 48, 'ACB')
+    assertNear(angleDeg(f.points.B, f.points.C, f.points.D), 32, 'CBD')
+    assertNear(angleDeg(f.points.B, f.points.A, f.points.C), 74, 'ABC')
+  },
+  'mx-circ-11': (f) => {
+    assertNear(angleDeg(f.points.O, f.points.C, f.points.D), 60, 'COD')
+    assertNear(angleDeg(f.points.A, f.points.C, f.points.D), 30, 'CAD')
+    assertNear(angleDeg(f.points.E, f.points.A, f.points.B), 120, 'AEB')
+  },
+  'mx-circ-12': (f) => {
+    assertNear(dist(f.points.A, f.points.B), dist(f.points.A, f.points.C), 'AB=AC')
+    assertNear(angleDeg(f.points.A, f.points.B, f.points.C), 50, 'BAC')
+    assertNear(angleDeg(f.points.D, f.points.B, f.points.C), 50, 'BDC')
+    assertNear(angleDeg(f.points.B, f.points.C, f.points.D), 25, 'CBD')
+    assertNear(angleDeg(f.points.C, f.points.A, f.points.D), 40, 'ACD')
+  },
+  'mx-circ-13': (f) => {
+    assertNear(angleDeg(f.points.A, f.points.O, f.points.P), 90, '接線')
+    assertNear(angleDeg(f.points.P, f.points.A, f.points.O), 36, 'APO')
+    assertNear(angleDeg(f.points.C, f.points.A, f.points.O), 27, 'ACP')
+  },
+  'mx-tri-09': (f) => {
+    assertNear(dist(f.points.A, f.points.B), 13, 'AB')
+    assertNear(dist(f.points.A, f.points.C), 15, 'AC')
+  },
+  'mx-tri-10': (f) => {
+    assertNear(dist(f.points.A, f.points.B), 13, 'AB')
+    assertNear(angleDeg(f.points.C, f.points.A, f.points.B), 45, 'C')
+  },
+  'mx-tri-11': (f) => {
+    assertNear(angleDeg(f.points.B, f.points.A, f.points.C), 60, '60°')
+    assertNear(dist(f.points.A, f.points.B), dist(f.points.B, f.points.C), 'ひし形')
+    assertNear(f.points.A[1], 3, '幅')
+  },
+  'mx-tri-12': (f) => {
+    assertNear(dist(f.points.A, f.points.B), 6, 'AB')
+    assertNear(dist(f.points.A, f.points.E), 6, 'AE')
+  },
+  'mx-tri-13': (f) => {
+    assertNear(dist(f.points.A, f.points.B), 4, 'AB')
+    assertNear(dist(f.points.B, f.points.F), 9, 'BF')
+    assertNear(dist(f.points.P, f.points.F), 3, 'FP')
   },
 }

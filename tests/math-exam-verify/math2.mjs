@@ -1,6 +1,6 @@
 // 数IIの入試演習の検算。問題文の条件だけから欄の値を計算する（教材の答えは見ない）。
 import {
-  assert, assertNear, derivative, extremes, int, integrate, near, range, realRoots, simplifySqrt, toFraction,
+  assert, assertNear, byLabel, derivative, extremes, int, integrate, near, onlyTrue, polygonArea, product, range, realRoots, simplifySqrt, toFraction,
 } from './helpers.mjs'
 
 // 多項式（係数の配列、低い次数から）どうしの積。
@@ -393,6 +393,42 @@ export const answers = {
     const v = toFraction(integrate((x) => x * x - tangent(x), 0, 1), 50)
     return { ア: v.n, イ: v.d }
   },
+
+  // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+  'mx-proof-09': () => byLabel((() => { const f = (x) => x ** 10; const a = derivative(f, 1); return [Math.round(a), Math.round(a) - 1, Number(11n ** 10n % 100n)] })()),
+  'mx-proof-10': () => byLabel((() => { const P = (x, a) => 4 * x * x - 4 * a * x - 9 * a; const r = (a) => P(-a / 2, a); const s = (r(1) + r(-1)) / 2; const t = (r(1) - r(-1)) / 2; const c = -(P(0, 1) - r(1)) / 1; assertNear((P(5, 1) - r(1)) / 11, 10 - c, '商'); return [c, s, -t, range(1, 20).find((a) => r(a) === 0)] })()),
+  'mx-proof-11': () => byLabel((() => { const f = (x) => (3 / (x * x - 2) - 1 / (x * x + 4)) * (x * x - 2) * (x * x + 4); const b = int(f(0)); const a = int(f(1) - b); assertNear(f(3), 9 * a + b, '恒等式'); return [a, b, b / a] })()),
+  'mx-proof-12': () => byLabel((() => { const r = extremes((x) => 3 ** x + 4 * 3 ** -x, -3, 4); const t = realRoots((u) => u - 4 / u - 3, 0.1, 50)[0]; const x0 = realRoots((x) => 3 ** x * Math.log(3) - 4 * 3 ** -x * Math.log(3), -3, 4)[0]; assertNear(3 ** x0 + 4 * 3 ** -x0, 4, '最小', 1e-6); return [Math.round(3 ** x0 + 4 * 3 ** -x0), int(3 ** x0), int(t)] })()),
+  'mx-complex-09': () => byLabel((() => { const a = cdiv(C(1, 8), C(2, 3)); const h = product(range(-20, 20), range(-20, 20)).filter(([p, w]) => near((p + w) * a.re, 2) && near((p - w) * a.im, 5)); assert(h.length === 1, 'p,q'); return [int(a.re), int(a.im), ...h[0]] })()),
+  'mx-complex-10': () => byLabel((() => { const D = (a) => (a + 1) ** 2 - (2 * a + 10); const [l, r] = realRoots(D, -20, 20).map((x) => int(x)); assert(D(0) < 0, '向き'); return [l, r, r + 1] })()),
+  'mx-complex-11': () => byLabel((() => { const [a, b] = quadRoots(-2, 5 / 2); const s = cadd(cdiv(C(1), a), cdiv(C(1), b)); const d = cadd(a, C(-b.re, -b.im)); const e = cmul(d, d); assertNear(e.im, 0, '実数'); return [int(s.re * 5), int(e.re)] })()),
+  'mx-complex-12': () => byLabel((() => { const h = product(range(-15, 15), range(-15, 15)).flatMap(([a, b]) => range(-15, 15).map((c) => [a, b, c])).filter(([a, b, c]) => a - b + c === -3 && near(2 * a + b * Math.SQRT2 + c, 1 + 3 * Math.SQRT2)); assert(h.length === 1, '余り'); return [h[0][0], h[0][1], -h[0][2]] })()),
+  'mx-complex-13': () => byLabel((() => { const z = C(1, 2); const w = cadd(cpow(z, 3), cmul(z, z)); const p = -w.im / z.im; const q0 = -(w.re + p * z.re); return [int(realRoots((x) => x ** 3 + x * x + p * x + q0, -20, 20)[0]), p, q0] })()),
+  'mx-coordII-09': () => byLabel((() => { const meet = ([a, b, c], [d, e, f]) => { const k = a * e - b * d; return [(b * f - c * e) / k, (c * d - a * f) / k] }; const L = [[4, -1, 0], [2, -5, 0], [1, 2, -9]]; const v = [meet(L[0], L[1]), meet(L[0], L[2]), meet(L[1], L[2])]; return [int((v[0][0] + v[1][0] + v[2][0]) / 3), int((v[0][1] + v[1][1] + v[2][1]) / 3), int(((9 / Math.sqrt(5)) * 5) / Math.sqrt(5)), int(polygonArea(v))] })()),
+  'mx-coordII-10': () => byLabel((() => { const d = Math.hypot(6, 3); const r = d - Math.sqrt(5); return [int(d / Math.sqrt(5)), int(r * r), int((6 * Math.sqrt(5)) / d), int((3 * Math.sqrt(5)) / d)] })()),
+  'mx-coordII-11': () => byLabel((() => { const k = realRoots((t) => Math.abs(8 - 3 * t) / 5 - t, 0.01, 50); assert(k.length === 1, 'k'); const f = (x, y) => x * x + y * y - 4 * x - 2 * y * 3 + 4; const xs = range(-9, 9).filter((x) => f(x, 0) === 0); assert(xs.length === 1, '接点'); return [xs[0], int(k[0])] })()),
+  'mx-coordII-12': () => byLabel((() => { const xs = realRoots((x) => (x - 6) ** 2 - 4 * x * x, -50, 50); const [c, r] = [(xs[0] + xs[1]) / 2, (xs[1] - xs[0]) / 2]; for (const t of [0.3, 1.2, 2.5]) { const p = [c + r * Math.cos(t), r * Math.sin(t)]; assertNear(Math.hypot(p[0] - 6, p[1]), 2 * Math.hypot(...p), '軌跡') } return [int(c), int(r)] })()),
+  'mx-coordII-13': () => byLabel((() => { const xs = realRoots((x) => x * x + (x - 2) ** 2 - 10, -5, 5).map((x) => int(x)); let hi = -99; let lo = 99; const g = range(0, 36000).map((k) => { const t = (k * Math.PI) / 18000; return [Math.sqrt(10) * Math.cos(t), Math.sqrt(10) * Math.sin(t)] }).filter(([x, y]) => y >= x - 2 - 1e-9); g.push([3, 1], [-1, -3]); for (const [x, y] of g) { hi = Math.max(hi, y - 3 * x); lo = Math.min(lo, y - 3 * x) } assert(near(hi, 10, 1e-5), '最大'); return [xs[0] - 2, xs[1] - 2, Math.round(hi), int(lo)] })()),
+  'mx-trigfn-09': () => byLabel((() => { const t = (5 * Math.PI) / 2 / 6; return [int((t * 12) / Math.PI), int(((36 * t) / 2 / Math.PI) * 2)] })()),
+  'mx-trigfn-10': () => byLabel((() => { const r = realRoots((x) => Math.sin(2 * x) - Math.cos(x), 0.0001, 2 * Math.PI - 0.0001).map((x) => x / Math.PI); assert(r.length === 4, '4つ'); return [int(1 / r[0]), int(1 / r[1]), int(r[2] * 6), int(r[3] * 2)] })()),
+  'mx-trigfn-11': () => byLabel((() => { const t = Math.atan(2); return [int(Math.cos(2 * t) * 5), int(Math.sin(2 * t) * 5), int(Math.tan(2 * t) * 3)] })()),
+  'mx-trigfn-12': () => byLabel((() => { const f = (x) => Math.sqrt(3) * Math.sin(x) + Math.cos(x); const r = Math.hypot(Math.sqrt(3), 1); const al = Math.atan2(1, Math.sqrt(3)); const xs = realRoots((x) => f(x) - 1, -0.1, 2 * Math.PI - 0.1); assert(xs.length === 2, '2つ'); return [int(r), int(Math.PI / al), Math.round(xs[0]), int((xs[1] * 3) / Math.PI)] })()),
+  'mx-trigfn-13': () => byLabel((() => { const y = (t) => Math.sin(t) ** 2 + Math.cos(t) + 1; const v = range(0, 3600).map((k) => y((k * Math.PI) / 1800)); return [y(Math.PI / 2), int(Math.max(...v) * 4), int(Math.min(...v))] })()),
+  'mx-explog-09': () => byLabel((() => { const u = realRoots((t) => t + 1 / t - 4, 1.01, 9)[0]; return [int(u ** 2 + u ** -2), int(u ** 3 + u ** -3)] })()),
+  'mx-explog-10': () => byLabel([int(Math.log2(32) + Math.log10(0.01)), int(3 ** ((2 * Math.log(5)) / Math.log(3)) - 2 ** (3 * Math.log2(3)))]),
+  'mx-explog-11': () => byLabel((() => { const r = realRoots((x) => Math.log(x - 3) / Math.log(3) - Math.log(x + 7) / Math.log(9) - 1, 3.0001, 200); assert(r.length === 1, '1つ'); return [int(r[0])] })()),
+  'mx-explog-12': () => byLabel((() => { const [a, b, c] = [Math.log(8) / Math.log(4), Math.log2(3), Math.log(25) / Math.log(8)]; return [int(a * 2), onlyTrue([a < b && b < c, a < c && c < b, c < a && a < b])] })()),
+  'mx-explog-13': () => byLabel((() => { const l = 2 * 0.301 + 0.4771 - 1; let n = 1; while (1.2 ** n <= 10) n += 1; assert(n === Math.ceil(1 / l), '表の値と一致'); return [int(l * 10000), n] })()),
+  'mx-explog-14': () => byLabel((() => { const y = (x) => 4 ** x + 4 ** -x - 6 * (2 ** x + 2 ** -x) + 10; const g = range(-3000, 3000).map((k) => k / 1000); const t = Math.min(...g.map((x) => 2 ** x + 2 ** -x)); const x0 = Math.log2((3 + Math.sqrt(5)) / 2); assert(Math.min(...g.map(y)) >= y(x0) - 1e-9, '最小'); return [int(t), int(y(0) + 6 * 2 - 4), int(y(x0))] })()),
+  'mx-diff-09': () => byLabel((() => { const d = (x) => derivative((u) => 2 * (u + 1) * (u - 3), x); return [int(d(1) - d(0)), -int(d(0)), int(realRoots(d, -9, 9.3)[0]), int(d(3))] })()),
+  'mx-diff-10': () => byLabel((() => { const ts = realRoots((t) => 2 * t * (1 - t) + t * t + 3, -20, 20.3).map((t) => int(t)); const line = (t) => [2 * t, t * t + 3 - 2 * t * t]; const [a, b] = ts.map(line); return [...a, b[0], -b[1]] })()),
+  'mx-diff-11': () => byLabel((() => { const h = product(range(-20, 20), range(-40, 40)).filter(([a, b]) => 3 - 2 * a + b === 0 && 27 + 6 * a + b === 0); assert(h.length === 1, 'a,b'); const [a, b] = h[0]; const f = (x) => x ** 3 + a * x * x + b * x + 4; assert(f(-1) > f(3), '極大'); return [a, b, f(-1), f(3)] })()),
+  'mx-diff-12': () => byLabel((() => { const f = (x) => 2 * x ** 3 - 9 * x * x + 12 * x + 1; const v = range(0, 3000).map((k) => f(k / 1000)); const m = (a) => Math.max(...range(0, 2000).map((k) => f((a * k) / 2000)), a >= 1 ? f(1) : -99); const ok = range(1, 40).filter((k) => near(m(k / 10), 6)); return [int(Math.max(...v)), int(Math.min(...v)), ok[0] / 10, (ok[ok.length - 1] / 10) * 2] })()),
+  'mx-diff-13': () => byLabel((() => { const g = (t) => (3 * t * t - 3) * (2 - t) + t ** 3 - 3 * t; const c = -6; const a = (g(1) + g(-1)) / 2 - g(0); const b = (g(1) - g(-1)) / 2; assertNear(g(0), c, '定数'); assertNear(g(3), 27 * b + 9 * a + c, '式'); const n = (d) => realRoots((t) => g(t) - d, -9.03, 9.01).length; const ds = range(-200, 200).map((k) => k / 20).filter((d) => n(d) === 3); return [int(b), int(a), Math.round(ds[0]), Math.round(ds[ds.length - 1])] })()),
+  'mx-integ-09': () => byLabel((() => { const f = (x) => -3 * x * x + 12 * x; const F = (x) => integrate(f, 0, x) - 5; const k = int((F(1) + F(-1)) / 2 + 5); return [k, 5, int(F(4))] })()),
+  'mx-integ-10': () => byLabel((() => { const f = (t) => Math.abs(t * (t - 3)); const a = integrate(f, 0, 3); return [int(a * 2), int((a + integrate(f, 3, 4)) * 3)] })()),
+  'mx-integ-11': () => byLabel((() => { const line = (t) => (x) => 2 * t * (x - t) + t * t; const [p, q0] = [line(-1), line(3)]; const x = realRoots((u) => p(u) - q0(u), -9, 9.1)[0]; return [int(x), int(p(x)), int(3 * (integrate((u) => u * u - p(u), -1, x) + integrate((u) => u * u - q0(u), x, 3)))] })()),
+  'mx-integ-12': () => byLabel((() => { const h = product(range(-20, 20), range(-40, 40)).filter(([a, b]) => 12 + 12 * a + 2 * b === 0 && 48 + 24 * a + 2 * b === 0); assert(h.length === 1, 'a,b'); const [a, b] = h[0]; const f = (x) => x ** 3 + 3 * a * x * x + 2 * b * x; assert(f(2) > f(4), '極大'); return [a, b, 0, f(2)] })()),
 }
 
 // 図の点・長さ・角が問題の条件と合うか。
@@ -405,5 +441,8 @@ export const figures = {
     assert(JSON.stringify(region) === JSON.stringify([[0, 0], [3, 0], [2, 3], [0, 4]]), '頂点の並び')
     assertNear(f.curves[0].fn(2), 3, 'x+2y=8 のグラフ')
     assertNear(f.curves[1].fn(2), 3, '3x+y=9 のグラフ')
+  },
+  'mx-coordII-13': (f) => {
+    for (const name of ['P', 'Q']) { assertNear(f.points[name][0] ** 2 + f.points[name][1] ** 2, 10, name); assertNear(f.points[name][1], f.points[name][0] - 2, name) }
   },
 }

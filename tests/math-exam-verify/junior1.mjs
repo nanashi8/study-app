@@ -1,6 +1,6 @@
 // 中1の入試演習の検算。問題文の条件だけから欄の値を計算する（教材の答えは見ない）。
 import {
-  Q, angleDeg, assert, assertNear, dist, gcd, int, mean, median, mode, polygonArea, q, range, seeded,
+  angleDeg, assert, assertNear, byLabel, dist, gcd, int, integrate, mean, median, mode, near, polygonArea, product, q, Q, range, realRoots, seeded, sum,
 } from './helpers.mjs'
 
 // 選択式：条件を満たす選択肢がちょうど1つであることを確かめて、その番号を返す。
@@ -284,6 +284,84 @@ export const answers = {
     const [s1, s2] = [share(first), share(second)]
     return { ア: int(s1 * 100), イ: int(s2 * 100), ウ: s1 > s2 ? 0 : s1 < s2 ? 1 : 2 }
   },
+
+  // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+  'mx-pn-09': () => byLabel([-(2 ** 2) * (5 - (-3) ** 2)]),
+  'mx-pn-10': () => byLabel([(-2) ** 3 + 6 ** 2 * 5 / 12]),
+  'mx-pn-11': () => byLabel((() => { const n = range(1, 504).find((k) => 504 % k === 0 && Number.isInteger(Math.sqrt(504 / k)))
+      let [m, two, three] = [504, 0, 0]
+      while (m % 2 === 0) { m /= 2; two += 1 }
+      while (m % 3 === 0) { m /= 3; three += 1 }
+      assert(m === 7, '残りの素因数')
+      return [two, three, n, Math.sqrt(504 / n)] })()),
+  'mx-pn-12': () => byLabel((() => { const known = [-3, 4, -2, 5]
+      const wed = 21 * 5 - known.reduce((a, d) => a + 20 + d, 0) - 20
+      const all = [...known, wed]
+      return [wed, Math.max(...all) - Math.min(...all)] })()),
+  'mx-pn-13': () => byLabel((() => { const grid = range(-6, 6).filter((x) => x)
+      const cases = product(grid, grid).filter(([a, b]) => a + b < 0 && a * b > 0)
+      const tests = [([a, b]) => a > 0 && b < 0, ([a, b]) => a < 0 && b < 0, ([a, b]) => a > 0 && b > 0, ([a, b]) => a - b < 0]
+      const hits = tests.flatMap((t, i) => (cases.every(t) ? [i] : []))
+      assert(hits.length === 1, '正しい選択肢が1つでない')
+      return hits })()),
+  'mx-expr1-09': () => byLabel((() => { const f = (a) => (3 * a - 1) / 2 - (5 * a - 7) / 6
+      return [int((f(1) - f(0)) * 3), int(f(0) * 3)] })()),
+  'mx-expr1-10': () => byLabel((() => { const [x, y] = [3, -2]; return [2 * x * x * y + 3 * y * y] })()),
+  'mx-expr1-11': () => byLabel((() => { const cost = (a, b) => a * (1 - 0.2) + 3 * b * (1 - 0.3)
+      return [int(cost(1, 0) * 5), int(cost(0, 1) * 10)] })()),
+  'mx-expr1-12': () => byLabel((() => { const need = (a, b) => range(1, 6).reduce((t) => t + a, 0) + range(1, 15).reduce((t) => t + b, 0)
+      const tests = [(a, b) => 6 * a + 15 * b < 200, (a, b) => 21 * (a + b) > 200, (a, b) => 6 * a + 15 * b > 200, (a, b) => 6 * a + 15 * b <= 200]
+      const all = product(range(0, 40), range(0, 20))
+      const hits = tests.flatMap((t, i) => (all.every(([a, b]) => t(a, b) === need(a, b) > 200) ? [i] : []))
+      assert(hits.length === 1, '選択肢が1つでない')
+      return hits })()),
+  'mx-expr1-13': () => byLabel((() => { const count = (n) => product(range(0, n), range(0, n)).filter(([x, y]) => x === 0 || y === 0 || x === n || y === n).length
+      assert(count(2) - count(1) === count(7) - count(6), '同じ数ずつふえない')
+      return [count(2) - count(1), range(1, 60).find((n) => count(n) === 100)] })()),
+  'mx-eq1-09': () => byLabel([int(realRoots((x) => (7 * x - 3) / 2 - (3 * x + 2), -50, 50)[0])]),
+  'mx-eq1-10': () => byLabel([int(realRoots((x) => 2 * (150 + x) - 5 * (30 + x), -10, 500)[0])]),
+  'mx-eq1-11': () => byLabel([int(realRoots((a) => 5 * 8 - 3 * a - (2 * (8 + a) - 1), -50, 50)[0])]),
+  'mx-eq1-12': () => byLabel((() => { const x = int(realRoots((t) => 9 * t - 80 - (7 * t + 160), 1, 1000)[0]); return [x, 9 * x - 80] })()),
+  'mx-prop-09': () => byLabel((() => { const a = -6 * 3; return [a, a / 9] })()),
+  'mx-prop-10': () => byLabel((() => { const ys = range(0, 300).map((i) => (2 * 6) / (3 + i / 100)); return [int(Math.min(...ys)), int(Math.max(...ys))] })()),
+  'mx-prop-11': () => byLabel((() => { const a = 6 * ((2 / 3) * 6); return [int(a), range(1, 100).filter((x) => Number.isInteger(int(a) / x)).length] })()),
+  'mx-prop-12': () => byLabel((() => { const per = 180 / 40; return [int(per * 2), int(2700 / per)] })()),
+  'mx-plane1-09': () => byLabel((() => { const ratio = 8 / (2 * 9); return [int(360 * ratio), int(81 * ratio)] })()),
+  'mx-plane1-10': () => byLabel((() => { const rot = ([x, y], d) => { const t = (-d * Math.PI) / 180; return [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)] }
+      return [int(angleDeg([0, 0], [-1, 0], rot([0, 1], 35)))] })()),
+  'mx-plane1-11': () => byLabel((() => { const P = [0.7, 3]; const seen = [0, 1, 2, 3].map(() => true)
+      for (const [r, s] of product([3.4, 4, 5.3], [2.9, 4.1, 6])) {
+        const h = Math.sqrt(r * r - 9); const A = [0.7 - h, 0]; const B = [0.7 + h, 0]
+        if (s <= h) continue
+        const y = -Math.sqrt(s * s - h * h); const Q1 = [0.7, y]
+        assertNear(dist(Q1, A), dist(Q1, B), 'Q')
+        const checks = [near(dist(P, Q1), dist(A, B), 1e-6), near(dist(A, [0.7, (3 + y) / 2]), 0, 1e-6), near(angleDeg(A, P, Q1), 90, 1e-6), near((P[0] - Q1[0]) * (B[0] - A[0]), 0, 1e-6)]
+        checks.forEach((ok, i) => { seen[i] = seen[i] && ok })
+      }
+      assert(seen.filter(Boolean).length === 1, '正しい選択肢が1つでない')
+      return [seen.indexOf(true)] })()),
+  'mx-plane1-12': () => byLabel((() => { const area = integrate((x) => Math.sqrt(64 - x * x), 0, 8, 200000) - integrate((x) => Math.sqrt(16 - x * x), 0, 4, 200000)
+      return [Math.round(area / Math.PI), int((2 * 8 + 2 * 4) / 4), (8 - 4) * 2] })()),
+  'mx-space1-09': () => byLabel([int((9 * 4) + (9 * 4) / 3), int(9 + 4 * 6 + (Math.hypot(3, 4) * 3))]),
+  'mx-space1-10': () => byLabel((() => { const vol = (integrate((x) => 36 - x * x, 0, 6)); return [int(vol), (4 * 36) / 2 + 36, int(vol / 36)] })()),
+  'mx-space1-11': () => byLabel((() => { const v = { A: [3, 0, 5], B: [0, 0, 5], C: [0, 4, 5], D: [3, 0, 0], E: [0, 0, 0], F: [0, 4, 0] }
+      const edges = ['BC', 'CA', 'AD', 'BE', 'CF', 'DE', 'EF', 'FD']
+      const sub = (p, r) => p.map((x, i) => x - r[i]); const ab = sub(v.B, v.A)
+      const cross = (p, r) => [p[1] * r[2] - p[2] * r[1], p[2] * r[0] - p[0] * r[2], p[0] * r[1] - p[1] * r[0]]
+      const dot = (p, r) => p.reduce((t, x, i) => t + x * r[i], 0)
+      const skew = edges.filter((e) => Math.abs(dot(cross(ab, sub(v[e[1]], v[e[0]])), sub(v[e[0]], v.A))) > 0)
+      const perp = edges.filter((e) => /[AB]/.test(e) && dot(ab, sub(v[e[1]], v[e[0]])) === 0)
+      return [skew.length, perp.length] })()),
+  'mx-space1-12': () => byLabel((() => { const r = (12 * 150) / 360; return [int(r), int((144 * 150) / 360)] })()),
+  'mx-space1-13': () => byLabel([int(integrate((x) => (3 - (3 * Math.abs(x)) / 4) ** 2, -4, 4, 4000))]),
+  'mx-data1-09': () => byLabel((() => { const hits = range(20, 25).filter((a) => { const d = [14, 17, 20, a, 25, 30]; return near(d.reduce((x, y) => x + y) / 6, (d[2] + d[3]) / 2) })
+      assert(hits.length === 1, 'aが1つでない'); return hits })()),
+  'mx-data1-10': () => byLabel((() => { const x = 20 - 3 - 5 - 5; assertNear(x / 20, 0.35, '相対度数'); return [x, int(((3 + 5 + x) / 20) * 100)] })()),
+  'mx-data1-11': () => byLabel((() => { const p = 480 / 2000; return [int(p * 100), int(750 * p)] })()),
+  'mx-data1-12': () => byLabel((() => { const A = [4, 6, 8, 5, 2]; const B = [3, 4, 6, 5, 2]
+      const sum = (d) => d.reduce((x, y) => x + y); const top = (d) => (d[3] + d[4]) / sum(d); const mode1 = (d) => 140 + 20 * d.indexOf(Math.max(...d))
+      const tests = [near(top(A), top(B)), top(B) > top(A), mode1(A) > mode1(B)]
+      assert(tests.filter(Boolean).length === 1, '選択肢'); return [int(top(A) * 100), int(top(B) * 100), tests.indexOf(true)] })()),
 }
 
 // 図の点・長さ・角が問題の条件と合うか。
@@ -377,5 +455,28 @@ export const figures = {
   'mx-data1-06': (f) => {
     const heights = f.polygons.map((polygon) => polygon.pts[1][1])
     assert(JSON.stringify(heights) === JSON.stringify([2, 6, 9, 5, 3]), `柱の高さ ${heights}`)
+  },
+  'mx-expr1-13': (f) => {
+    assert(f.dots.length === 4 + 8 + 12, '碁石の数')
+  },
+  'mx-plane1-10': (f) => {
+    assertNear(angleDeg(f.points.C, f.points.B, f.points.F), 35, '回転の角')
+    assertNear(angleDeg(f.points.C, f.points.B, f.points.G), 125, '求める角')
+    assertNear(angleDeg(f.points.C, f.points.F, f.points.G), 90, '正方形の角')
+  },
+  'mx-plane1-12': (f) => {
+    assertNear(dist(f.points.O, f.points.A), 8, '大きい半径')
+    assertNear(dist(f.points.O, f.points.C), 4, '小さい半径')
+  },
+  'mx-space1-09': (f) => {
+    assertNear(dist(f.segments[3][0], f.segments[3][1]), 5, '母線')
+    assertNear(f.segments[1][1][1], 4, '円柱の高さ')
+  },
+  'mx-space1-11': (f) => {
+    for (const [a, b] of [['A', 'D'], ['B', 'E'], ['C', 'F']]) assertNear(f.points[a][1] - f.points[b][1], 3.6, '側面の辺')
+  },
+  'mx-space1-13': (f) => {
+    assertNear(dist(f.points.A, f.points.B), 5, 'AB')
+    assertNear(dist(f.points.B, f.points.C), 8, 'BC')
   },
 }

@@ -1,6 +1,8 @@
 // 入試演習（大学入試）：数学Aの単元。問題の形は src/lib/mathExam.js の冒頭を参照。
 // 図形の図は、問題の比・長さから座標を計算して描く（図の点・長さは問題の条件どおり）。
-import { circumcenter, lerp, lineMeet, polar } from './figure-helpers.js'
+import {
+  circumcenter, lerp, lineMeet, polar,
+} from './figure-helpers.js'
 
 // 角の二等分線：AB=6、AC=4、BC=5。
 const BIS_A = [4.5, Math.sqrt(36 - 4.5 * 4.5)]
@@ -35,6 +37,24 @@ const GRID = [
   ...[0, 1, 2, 3].map((y) => [[0, y], [5, y]]),
   ...[0, 1, 2, 3, 4, 5].map((x) => [[x, 0], [x, 3]]),
 ]
+
+// 二等辺三角形13,13,10の内心。
+const ISO_I = [0, 10 / 3]
+// 半径6の円に内接する二等辺三角形（中心角90°）。
+const CEN90_C = [0, 6]
+const CEN90_D = [0, -3 * Math.SQRT2]
+const CEN90_G = lerp(CEN90_C, CEN90_D, 2 / 3)
+// メネラウスと面積：BD:DC=3:1、AE:EC=2:1。
+const MEN2 = { A: [2.4, 6], B: [0, 0], C: [8, 0] }
+const MEN2_D = lerp(MEN2.B, MEN2.C, 3 / 4)
+const MEN2_E = lerp(MEN2.A, MEN2.C, 2 / 3)
+const MEN2_H = lineMeet(MEN2.A, MEN2_D, MEN2.B, MEN2_E)
+// 方べき（2本の割線）：AP=3、PQ=5、AT=2√2、TS=4√2。
+const SEC_P = [3, 0]
+const SEC_Q = [8, 0]
+const SEC_T = polar(0, 0, 2 * Math.SQRT2, 38)
+const SEC_S = polar(0, 0, 6 * Math.SQRT2, 38)
+const SEC_O = circumcenter(SEC_P, SEC_Q, SEC_T)
 
 export const MATH_EXAM_MATHA = {
   patterns: {
@@ -445,6 +465,297 @@ export const MATH_EXAM_MATHA = {
       ],
       point: '約数の個数の分解（積の分け方）ごとに、最小の数を比べる。',
       pitfall: '$2\\times3^2=18$ のように、大きい指数を大きい素数に使わない。$2^2\\times3=12$ の方が小さい。',
+    },
+
+    // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+    {
+      id: 'mx-count-09', unit: 'count', level: 'standard', pattern: 'perm',
+      text: 'A、B、Cの文字が1つずつ書かれた3枚のカードが入った袋から、1枚を取り出して文字を記録し、袋にもどす。これをくり返す。',
+      parts: [
+        { q: '$5$ 回くり返すとき、AとBだけがどちらも1回以上出る取り出し方は何通りあるか。', answer: '[ア]\\ \\text{通り}' },
+        { q: '$4$ 回くり返すとき、A、B、Cがどれも1回以上出る取り出し方は何通りあるか。', answer: '[イ]\\ \\text{通り}' },
+      ],
+      boxes: { ア: 30, イ: 36 },
+      solution: [
+        { text: '5回ともAかBになるのは $2^5$ 通り。Aだけ、Bだけの2通りをのぞく。', math: '2^5-2=30' },
+        { text: '4回でA、B、Cがすべて出るのは、1つの文字が2回、残りが1回ずつのとき。' },
+        { text: '2回出る文字の選び方は3通り、その並べ方は $\\dfrac{4!}{2!}$ 通り。', math: '3\\times\\dfrac{4!}{2!}=36' },
+      ],
+      point: 'もとにもどしてくり返すときは、毎回の選び方が同じ数だけある重複順列になる。',
+      pitfall: 'AとBが「どちらも」出るので、同じ文字だけの場合をのぞく。',
+    },
+    {
+      id: 'mx-count-10', unit: 'count', level: 'standard', pattern: 'comb',
+      text: '$1$ から $7$ までの自然数が1つずつ書かれた $7$ 枚のカードがある。花子さんが同時に $3$ 枚を取り出し、記録してもとにもどす。次に太郎さんが同時に $3$ 枚を取り出す。',
+      parts: [
+        { q: '花子さんの取り出し方は何通りあるか。', answer: '[ア]\\ \\text{通り}' },
+        { q: '花子さんの取り出した3枚が決まっているとき、太郎さんの3枚のうち、ちょうど1枚だけが花子さんと同じ数になる取り出し方は何通りあるか。', answer: '[イ]\\ \\text{通り}' },
+      ],
+      boxes: { ア: 35, イ: 18 },
+      solution: [
+        { text: '7枚から3枚を選ぶ組合せ。', math: '{}_7\\mathrm{C}_3=\\dfrac{7\\cdot6\\cdot5}{3\\cdot2\\cdot1}=35' },
+        { text: '花子さんと同じ数3枚から1枚、ちがう数4枚から2枚を選ぶ。', math: '{}_3\\mathrm{C}_1\\times{}_4\\mathrm{C}_2=3\\times6=18' },
+      ],
+      point: '「ちょうど1枚が同じ」は、同じ数の組とちがう数の組に分けて、それぞれから選ぶ。',
+      pitfall: 'ちがう数2枚の選び方をかけ忘れない。',
+    },
+    {
+      id: 'mx-count-11', unit: 'count', level: 'standard', pattern: 'prob',
+      text: 'A、B、Cの3人が、他のすべての人と1回ずつ対戦する。引き分けはなく、AがB、Cに勝つ確率はどちらも $\\dfrac{3}{4}$、BがCに勝つ確率は $\\dfrac{1}{2}$ である。勝ち数がもっとも多い人が1人ならその人を優勝者とし、3人とも1勝1敗なら、くじで3人から1人を同じ確率で選んで優勝者とする。',
+      parts: [
+        { q: 'Aが2勝する確率を求めなさい。', answer: '\\dfrac{[ア]}{16}' },
+        { q: '3人とも1勝1敗となり、Aがくじで優勝者に選ばれる確率を求めなさい。', answer: '\\dfrac{1}{[イ]}' },
+        { q: 'Aが優勝する確率を求めなさい。', answer: '\\dfrac{5}{[ウ]}' },
+      ],
+      boxes: { ア: 9, イ: 16, ウ: 8 },
+      solution: [
+        { text: 'Aが2勝する確率は', math: '\\dfrac{3}{4}\\times\\dfrac{3}{4}=\\dfrac{9}{16}' },
+        { text: '3人とも1勝1敗になるのは「AがBに勝ち、BがCに勝ち、CがAに勝つ」場合と、その逆回りの場合。', math: '\\dfrac{3}{4}\\times\\dfrac{1}{4}\\times\\dfrac{1}{2}\\times2=\\dfrac{3}{16}' },
+        { text: 'くじで選ばれる確率をかけると $\\dfrac{1}{16}$。2つの場合は同時に起こらないのでたす。', math: '\\dfrac{9}{16}+\\dfrac{1}{16}=\\dfrac{5}{8}' },
+      ],
+      point: '優勝のしかたを、同時に起こらない場合に分けて、それぞれの確率をたす。',
+      pitfall: '1勝1敗になる場合は、AがBに勝つときとCに勝つときの2通りある。',
+    },
+    {
+      id: 'mx-count-12', unit: 'count', level: 'standard', pattern: 'repeat',
+      text: 'Aは硬貨を $2$ 枚、Bは硬貨を $3$ 枚、それぞれ同時に投げ、表が出た枚数の多い方を勝ちとする。枚数が同じときは引き分けとする。',
+      parts: [
+        { q: 'Bの硬貨の表がちょうど $2$ 枚になる確率を求めなさい。', answer: '\\dfrac{[ア]}{8}' },
+        { q: 'Aが勝つ確率を求めなさい。', answer: '\\dfrac{[イ]}{16}' },
+      ],
+      boxes: { ア: 3, イ: 3 },
+      solution: [
+        { text: '3枚のうち、どの2枚が表になるかを選ぶ。', math: '{}_3\\mathrm{C}_2\\left(\\dfrac{1}{2}\\right)^3=\\dfrac{3}{8}' },
+        { text: 'Aが勝つのは、（A1枚、B0枚）、（A2枚、B0枚か1枚）のとき。', math: '\\dfrac{2}{4}\\times\\dfrac{1}{8}+\\dfrac{1}{4}\\times\\dfrac{1+3}{8}=\\dfrac{2+4}{32}=\\dfrac{3}{16}' },
+      ],
+      point: '表の枚数ごとの確率を先に求めておき、条件に合う組をたす。',
+      pitfall: 'Aの表が1枚になるのは2通りあるので、確率は $\\dfrac{2}{4}$。',
+    },
+    {
+      id: 'mx-count-13', unit: 'count', level: 'standard', pattern: 'cond',
+      text: '箱Aには赤玉 $3$ 個と白玉 $2$ 個、箱Bには赤玉 $1$ 個と白玉 $3$ 個が入っている。2つの箱から1つを無作為に選んで玉を1個取り出し、続いて、もう一方の箱から玉を1個取り出す。',
+      parts: [
+        { q: '1個目が赤玉である確率を求めなさい。', answer: '\\dfrac{[ア]}{40}' },
+        { q: '1個目が赤玉であったとき、2個目も赤玉である条件付き確率を求めなさい。', answer: '\\dfrac{[イ]}{17}' },
+      ],
+      boxes: { ア: 17, イ: 6 },
+      solution: [
+        { text: '1個目の箱がAのときとBのときに分ける。', math: '\\dfrac{1}{2}\\times\\dfrac{3}{5}+\\dfrac{1}{2}\\times\\dfrac{1}{4}=\\dfrac{17}{40}' },
+        { text: '2個とも赤玉の確率は、どちらの箱から始めても同じ積になる。', math: '\\dfrac{1}{2}\\times\\dfrac{3}{5}\\times\\dfrac{1}{4}\\times2=\\dfrac{3}{20}' },
+        { text: '条件付き確率は', math: '\\dfrac{3}{20}\\div\\dfrac{17}{40}=\\dfrac{6}{17}' },
+      ],
+      point: '$P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$。分母は「1個目が赤玉」の確率。',
+      pitfall: '分母を $1$ のままにした $\\dfrac{3}{20}$ を答えない。',
+    },
+    {
+      id: 'mx-geomA-09', unit: 'geomA', level: 'standard', pattern: 'bisector',
+      text: '図の $\\triangle$ABC は、AB＝AC$=13$、BC$=10$ の二等辺三角形で、点Iは内心、直線AIと辺BCの交点をDとする。',
+      figure: {
+        label: 'AB=AC=13、BC=10の二等辺三角形ABCと内心I、直線AIと辺BCの交点D',
+        size: [230, 270],
+        view: [-6.2, 6.2, -1.6, 13.2],
+        points: { A: [0, 12], B: [-5, 0], C: [5, 0], D: [0, 0], I: ISO_I },
+        labels: { A: 'n', B: 'sw', C: 'se', D: 's', I: 'e' },
+        polygons: [{ pts: ['A', 'B', 'C'] }],
+        segments: [['A', 'D'], ['B', 'I']],
+        texts: [{ at: [-3.4, 6.4], text: '13' }, { at: [3.4, 6.4], text: '13' }],
+      },
+      parts: [
+        { q: 'ADの長さを求めなさい。', answer: '\\text{AD}=[ア]' },
+        { q: 'AI：ID を最も簡単な整数の比で求めなさい。', answer: '[イ]:[ウ]' },
+        { q: 'AIの長さを求めなさい。', answer: '\\text{AI}=\\dfrac{[エ]}{3}' },
+      ],
+      boxes: { ア: 12, イ: 13, ウ: 5, エ: 26 },
+      solution: [
+        { text: '二等辺三角形の頂角の二等分線は底辺を垂直に2等分するので BD$=5$。', math: '\\text{AD}=\\sqrt{13^2-5^2}=12' },
+        { text: 'BIは $\\angle$B の二等分線なので、$\\triangle$ABD で', math: '\\text{AI}:\\text{ID}=\\text{BA}:\\text{BD}=13:5' },
+        { text: 'ADを $13:5$ に分ける。', math: '\\text{AI}=12\\times\\dfrac{13}{18}=\\dfrac{26}{3}' },
+      ],
+      point: '内心は角の二等分線の交点。$\\triangle$ABD の中の二等分線BIに、線分の比の性質を使う。',
+      pitfall: '重心と取りちがえて AI：ID$=2:1$ としない。',
+    },
+    {
+      id: 'mx-geomA-10', unit: 'geomA', level: 'standard', pattern: 'center',
+      text: '図のように、点Oを中心とする半径 $6$ の円の周上に、$\\angle$AOB$=90^\\circ$ となる2点A、Bをとる。線分ABの垂直二等分線と円の交点のうち、直線ABについてOと同じ側にある点をCとする。線分ABの中点をD、$\\triangle$ABC の重心をGとする。',
+      figure: {
+        label: '中心O、半径6の円に内接する二等辺三角形ABC。角AOBが90度、ABの中点D、重心G',
+        size: [240, 240],
+        view: [-7.4, 7.4, -7.4, 7.4],
+        points: { O: [0, 0], A: polar(0, 0, 6, 225), B: polar(0, 0, 6, 315), C: CEN90_C, D: CEN90_D, G: CEN90_G },
+        labels: { O: 'e', A: 'sw', B: 'se', C: 'n', D: 's', G: 'w' },
+        circles: [{ c: [0, 0], r: 6 }],
+        polygons: [{ pts: ['A', 'B', 'C'] }],
+        segments: [['O', 'A'], ['O', 'B'], ['C', 'D']],
+      },
+      parts: [
+        { q: 'ODの長さを求めなさい。', answer: '\\text{OD}=[ア]\\sqrt{2}' },
+        { q: 'CGの長さを求めなさい。', answer: '\\text{CG}=[イ]+[ウ]\\sqrt{2}' },
+      ],
+      boxes: { ア: 3, イ: 4, ウ: 2 },
+      solution: [
+        { text: '$\\triangle$OAD は $45^\\circ$ の直角三角形。', math: '\\text{OD}=6\\times\\dfrac{1}{\\sqrt{2}}=3\\sqrt{2}' },
+        { text: 'CDは中線で、CD$=6+3\\sqrt{2}$。重心は中線を $2:1$ に分ける。', math: '\\text{CG}=\\dfrac{2}{3}(6+3\\sqrt{2})=4+2\\sqrt{2}' },
+      ],
+      point: '重心は中線を頂点から $2:1$ に分ける点。外心は円の中心。2つは別の点である。',
+      pitfall: 'CGを半径の $6$ と考えない。中心Oは重心ではない。',
+    },
+    {
+      id: 'mx-geomA-11', unit: 'geomA', level: 'standard', pattern: 'ceva',
+      text: '図の $\\triangle$ABC で、辺BCを $3:1$ に内分する点をD、辺ACを $2:1$ に内分する点をEとし、ADとBEの交点をHとする。',
+      figure: {
+        label: '三角形ABCで、BD:DC=3:1の点D、AE:EC=2:1の点E。ADとBEの交点がH',
+        size: [280, 230],
+        view: [-1, 9.2, -1, 7],
+        points: { A: MEN2.A, B: MEN2.B, C: MEN2.C, D: MEN2_D, E: MEN2_E, H: MEN2_H },
+        labels: { A: 'n', B: 'sw', C: 'se', D: 's', E: 'ne', H: 'nw' },
+        polygons: [{ pts: ['A', 'B', 'C'] }],
+        segments: [['A', 'D'], ['B', 'E'], ['H', 'C', { dash: true }]],
+      },
+      parts: [
+        { q: 'AH：HD を最も簡単な整数の比で求めなさい。', answer: '[ア]:[イ]' },
+        { q: '$\\triangle$HBC の面積は、$\\triangle$ABC の面積の何倍か。', answer: '\\dfrac{[ウ]}{11}\\ \\text{倍}' },
+      ],
+      boxes: { ア: 8, イ: 3, ウ: 3 },
+      solution: [
+        { text: '$\\triangle$ADC と直線BEに、メネラウスの定理を使う。', math: '\\dfrac{\\text{AH}}{\\text{HD}}\\times\\dfrac{\\text{DB}}{\\text{BC}}\\times\\dfrac{\\text{CE}}{\\text{EA}}=1' },
+        { text: 'DB：BC$=3:4$、CE：EA$=1:2$ を入れる。', math: '\\dfrac{\\text{AH}}{\\text{HD}}=\\dfrac{4}{3}\\times2=\\dfrac{8}{3}' },
+        { text: '底辺BCが共通なので、面積の比は高さの比、つまり HD：AD。', math: '\\dfrac{3}{8+3}=\\dfrac{3}{11}' },
+      ],
+      point: 'メネラウスの定理は、三角形を1本の直線が切る形。三角形のどの辺にも、直線との交点が1つずつある。',
+      pitfall: 'DB：BC の $\\text{BC}$ は辺全体で $3+1=4$。DCの $1$ と取りちがえない。',
+    },
+    {
+      id: 'mx-geomA-12', unit: 'geomA', level: 'standard', pattern: 'power',
+      text: '図のように、円の外の点Aから円に2本の直線をひき、1本は円と点P、Qで、もう1本は円と点T、Sで交わっている。AP$=3$、PQ$=5$、AT：TS$=1:2$ である。',
+      figure: {
+        label: '円の外の点Aから2本の直線をひき、円とP、QとT、Sで交わっている図',
+        size: [280, 250],
+        view: [-0.9, 9.4, -2.4, 7],
+        points: { A: [0, 0], P: SEC_P, Q: SEC_Q, T: SEC_T, S: SEC_S },
+        labels: { A: 'w', P: 'sw', Q: 'se', T: 'nw', S: 'ne' },
+        circles: [{ c: SEC_O, r: Math.hypot(SEC_O[0] - 3, SEC_O[1]) }],
+        segments: [['A', 'Q'], ['A', 'S']],
+        texts: [{ at: [1.5, -0.6], text: '3' }, { at: [5.5, 0.6], text: '5' }],
+      },
+      parts: [
+        { q: 'ATの長さを求めなさい。', answer: '\\text{AT}=[ア]\\sqrt{2}' },
+        { q: '点Aからこの円にひいた接線の、接点までの長さを求めなさい。', answer: '[イ]\\sqrt{6}' },
+      ],
+      boxes: { ア: 2, イ: 2 },
+      solution: [
+        { text: '方べきの定理から', math: '\\text{AP}\\cdot\\text{AQ}=3\\times8=24' },
+        { text: 'AT$=t$ とすると AS$=3t$。', math: 't\\times3t=24,\\quad t^2=8,\\quad t=2\\sqrt{2}' },
+        { text: '接線の長さを $\\ell$ とすると', math: '\\ell^2=24,\\quad\\ell=2\\sqrt{6}' },
+      ],
+      point: '点Aを通るどの直線でも、円との2つの交点までの距離の積は同じ。接線なら長さの2乗になる。',
+      pitfall: 'AP$\\times$PQ としない。どちらも点Aからの距離を使う。',
+    },
+    {
+      id: 'mx-geomA-13', unit: 'geomA', level: 'standard', pattern: 'circles',
+      text: '図のように、半径 $9$ の円Oと半径 $4$ の円O′が外接し、直線 $\\ell$ にそれぞれ点A、Bで接している。さらに、円O、円O′、直線 $\\ell$ のすべてに接する小さい円O″がある。',
+      figure: {
+        label: '直線に接する半径9の円Oと半径4の円O′が外接し、そのすき間に3つに接する小さい円がある図',
+        size: [320, 250],
+        view: [-10, 17.4, -2, 19],
+        points: { O: [0, 9], 'O′': [12, 4], A: [0, 0], B: [12, 0] },
+        labels: { O: 'n', 'O′': 'n', A: 's', B: 's' },
+        circles: [{ c: [0, 9], r: 9 }, { c: [12, 4], r: 4 }, { c: [7.2, 1.44], r: 1.44 }],
+        segments: [[[-9.6, 0], [17, 0]], ['O', 'O′'], ['O', 'A', { dash: true }], ['O′', 'B', { dash: true }]],
+      },
+      parts: [
+        { q: '線分ABの長さを求めなさい。', answer: '\\text{AB}=[ア]' },
+        { q: '円O″の半径を求めなさい。', answer: '\\dfrac{[イ]}{25}' },
+      ],
+      boxes: { ア: 12, イ: 36 },
+      solution: [
+        { text: 'OO′$=9+4=13$、高さの差は $9-4=5$。', math: '\\text{AB}=\\sqrt{13^2-5^2}=12' },
+        { text: '半径 $r$ の円の接点をCとすると、同じようにして', math: '\\text{AC}=\\sqrt{(9+r)^2-(9-r)^2}=6\\sqrt{r},\\quad\\text{CB}=4\\sqrt{r}' },
+        { text: 'AC＋CB＝AB から', math: '10\\sqrt{r}=12,\\quad r=\\dfrac{36}{25}' },
+      ],
+      point: '外接する2円と共通な接線では、中心を結ぶ線分を斜辺とする直角三角形をつくる。',
+      pitfall: '直角三角形の高さは半径の差、斜辺は半径の和。',
+    },
+    {
+      id: 'mx-intA-09', unit: 'intA', level: 'standard', pattern: 'divisor',
+      text: '自然数 $a,\\ b$（$a>b$）を使って $N=2^a\\cdot5^b$ と表される自然数 $N$ がある。$N$ の正の約数の個数が $18$ であるとき、$N$ の値をすべて求めなさい。',
+      parts: [
+        { answer: 'N=[ア],\\ [イ]\\quad\\text{（小さい順）}' },
+      ],
+      boxes: { ア: 800, イ: 1280 },
+      solution: [
+        { text: '約数の個数は $(a+1)(b+1)$ 個。', math: '(a+1)(b+1)=18' },
+        { text: '$a+1>b+1\\geqq2$ なので、$18=9\\times2=6\\times3$ の2通り。', math: '(a,\\ b)=(8,\\ 1),\\ (5,\\ 2)' },
+        { text: 'それぞれの値を求める。', math: '2^8\\cdot5=1280,\\quad2^5\\cdot5^2=800' },
+      ],
+      point: '$p^a q^b$ の正の約数の個数は $(a+1)(b+1)$。指数に $1$ をたしてからかける。',
+      pitfall: '$b$ は自然数なので $b\\geqq1$。$18\\times1$ の組は使えない。',
+    },
+    {
+      id: 'mx-intA-10', unit: 'intA', level: 'basic', pattern: 'gcd',
+      text: '$667$ と $391$ について答えなさい。',
+      parts: [
+        { q: 'ユークリッドの互除法を用いて、最大公約数を求めなさい。', answer: '[ア]' },
+        { q: '分数 $\\dfrac{391}{667}$ を既約分数で表しなさい。', answer: '\\dfrac{[イ]}{[ウ]}' },
+      ],
+      boxes: { ア: 23, イ: 17, ウ: 29 },
+      solution: [
+        { text: '大きい数を小さい数でわり、余りでわることをくり返す。', math: '667=391\\times1+276,\\quad391=276\\times1+115' },
+        { text: '続ける。', math: '276=115\\times2+46,\\quad115=46\\times2+23,\\quad46=23\\times2' },
+        { text: '最大公約数 $23$ で分母と分子をわる。', math: '\\dfrac{391\\div23}{667\\div23}=\\dfrac{17}{29}' },
+      ],
+      point: '余りが $0$ になったときの、わる数が最大公約数。素因数がすぐに見つからない数でも求められる。',
+      pitfall: '最後の商ではなく、最後にわった数を答える。',
+    },
+    {
+      id: 'mx-intA-11', unit: 'intA', level: 'standard', pattern: 'mod',
+      text: '$9$ でわると $5$ 余り、$16$ でわると $6$ 余る自然数について答えなさい。',
+      parts: [
+        { q: 'このような自然数のうち、最小のものを求めなさい。', answer: '[ア]' },
+        { q: 'このような自然数のうち、$1000$ 以下のものは何個あるか。', answer: '[イ]\\ \\text{個}' },
+      ],
+      boxes: { ア: 86, イ: 7 },
+      solution: [
+        { text: '$n=9x+5=16y+6$ とおく。', math: '9x=16y+1' },
+        { text: '$y=0,\\ 1,\\ 2,\\ \\ldots$ と入れて、$16y+1$ が9の倍数になる最小のものをさがす。', math: 'y=5\\ \\text{のとき}\\ 16\\times5+1=81,\\quad n=86' },
+        { text: '$9$ と $16$ は互いに素なので、次に条件を満たす数は $144$ ごとに現れる。', math: '86+144k\\leqq1000,\\quad k=0,\\ 1,\\ \\ldots,\\ 6' },
+      ],
+      point: '2つの余りの条件を満たす数は、1つ見つかれば、あとは最小公倍数ごとに並ぶ。',
+      pitfall: '個数を数えるとき、$k=0$ の分を忘れない。',
+    },
+    {
+      id: 'mx-intA-12', unit: 'intA', level: 'standard', pattern: 'diophantine',
+      text: '1周 $420$ m のコースAを $x$ 周、1周 $300$ m のコースBを $y$ 周走って、ちょうど $12060$ m 走る。どちらのコースも $5$ 周以上走るものとする。',
+      parts: [
+        { q: '$x,\\ y$ の関係を、係数が最も小さい整数の式で表しなさい。', answer: '[ア]x+[イ]y=201' },
+        { q: '走り方（$x,\\ y$ の組）は何通りあるか。', answer: '[ウ]\\ \\text{通り}' },
+        { q: '周回数の合計 $x+y$ が最も少ないとき、$x,\\ y$ の値を求めなさい。', answer: 'x=[エ],\\quad y=[オ]' },
+      ],
+      boxes: { ア: 7, イ: 5, ウ: 4, エ: 23, オ: 8 },
+      solution: [
+        { text: '$420x+300y=12060$ の両辺を $60$ でわる。', math: '7x+5y=201' },
+        { text: '$x=3,\\ y=36$ が1つの解。$7$ と $5$ は互いに素なので', math: 'x=5k+3,\\quad y=-7k+36' },
+        { text: '$x\\geqq5,\\ y\\geqq5$ となるのは $k=1,\\ 2,\\ 3,\\ 4$。', math: '(8,29),\\ (13,22),\\ (18,15),\\ (23,8)' },
+        { text: '1周が長いコースAを多く走る方が、周回数の合計は少ない。' },
+      ],
+      point: '1次不定方程式は、解を1つ見つけ、係数を入れかえて増減させる。',
+      pitfall: '$x$ が $5$ ふえると、$y$ は $7$ へる。係数の組み合わせを逆にしない。',
+    },
+    {
+      id: 'mx-intA-13', unit: 'intA', level: 'standard', pattern: 'base',
+      text: '$n$ 進数を3桁で表示するタイマーを $\\mathrm{T}n$ とする。タイマーは $000$ から始まり、1秒ごとに1ずつふえる。3桁で表せる最大の数が表示された1秒後に $000$ にもどり、これをくり返す。',
+      parts: [
+        { q: 'T5は、スタートしてから $86$ 秒後（10進数）に何と表示されるか。', answer: '[ア]_{(5)}' },
+        { q: 'T4が初めて $000$ にもどるのは、スタートしてから10進数で何秒後か。', answer: '[イ]\\ \\text{秒後}' },
+        { q: 'T4とT5を同時にスタートさせたとき、初めて両方が同時に $000$ にもどるのは、10進数で何秒後か。', answer: '[ウ]\\ \\text{秒後}' },
+      ],
+      boxes: { ア: 321, イ: 64, ウ: 8000 },
+      solution: [
+        { text: '$86$ を $5$ で次々にわり、余りを下から読む。', math: '86=3\\cdot5^2+2\\cdot5+1' },
+        { text: 'T4は $4^3$ 秒ごと、T5は $5^3$ 秒ごとに $000$ にもどる。', math: '4^3=64,\\quad5^3=125' },
+        { text: '$64$ と $125$ は互いに素なので、最小公倍数は積になる。', math: '64\\times125=8000' },
+      ],
+      point: '$n$ 進数の3桁で表せる数は $0$ から $n^3-1$ まで。くり返しの長さは $n^3$。',
+      pitfall: '最大の数 $333_{(4)}=63$ が表示された「1秒後」に $000$ にもどるので、$64$ 秒後。',
     },
   ],
 }

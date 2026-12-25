@@ -1,5 +1,7 @@
 // 入試演習（大学入試）：数学Cの単元。問題の形は src/lib/mathExam.js の冒頭を参照。
-import { lineMeet } from './figure-helpers.js'
+import {
+  lineMeet,
+} from './figure-helpers.js'
 
 // 位置ベクトル：OC:CA=2:1、D は OB の中点、P は AD と BC の交点。
 const VEC = { O: [0, 0], A: [6, 0], B: [2, 5] }
@@ -238,6 +240,182 @@ export const MATH_EXAM_MATHC = {
       ],
       point: '複素数平面での回転は、絶対値1の複素数をかけること。正三角形は $\\pm60^\\circ$ の回転でつくれる。',
       pitfall: '回転の向きを1つだけにしない。2つの候補から、条件（虚部が正）に合う方を選ぶ。',
+    },
+
+    // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+    {
+      id: 'mx-vector-09', unit: 'vector', level: 'basic', pattern: 'component',
+      text: '$\\vec{a}=(5,\\ 0)$、$\\vec{c}=(x,\\ y)$ とする。$|\\vec{c}|=5$、$\\vec{a}\\cdot\\vec{c}=15$ で、$y>0$ である。',
+      parts: [
+        { q: '$x,\\ y$ の値を求めなさい。', answer: 'x=[ア],\\quad y=[イ]' },
+        { q: '$|\\vec{a}+\\vec{c}|$ を求めなさい。', answer: '[ウ]\\sqrt{5}' },
+      ],
+      boxes: { ア: 3, イ: 4, ウ: 4 },
+      solution: [
+        { text: '内積を成分で表す。', math: '5x+0\\cdot y=15,\\quad x=3' },
+        { text: '大きさの条件から', math: 'x^2+y^2=25,\\quad y^2=16,\\quad y=4\\ (y>0)' },
+        { text: '成分をたして大きさを求める。', math: '\\vec{a}+\\vec{c}=(8,\\ 4),\\quad\\sqrt{64+16}=4\\sqrt{5}' },
+      ],
+      point: '大きさと内積の条件は、成分で表すと連立方程式になる。',
+      pitfall: '$|\\vec{a}+\\vec{c}|$ を $|\\vec{a}|+|\\vec{c}|=10$ としない。',
+    },
+    {
+      id: 'mx-vector-10', unit: 'vector', level: 'basic', pattern: 'inner',
+      text: '空間の3点 A$(1,\\ 0,\\ 2)$、B$(2,\\ 2,\\ 3)$、C$(3,\\ 1,\\ 1)$ について答えなさい。',
+      parts: [
+        { q: '$\\angle$BAC の大きさを求めなさい。', answer: '[ア]^\\circ' },
+        { q: '$\\triangle$ABC の面積を求めなさい。', answer: '\\dfrac{[イ]\\sqrt{3}}{2}' },
+      ],
+      boxes: { ア: 60, イ: 3 },
+      solution: [
+        { text: '成分を求める。', math: '\\overrightarrow{\\text{AB}}=(1,\\ 2,\\ 1),\\quad\\overrightarrow{\\text{AC}}=(2,\\ 1,\\ -1)' },
+        { text: '内積と大きさから', math: '\\cos\\angle\\text{BAC}=\\dfrac{2+2-1}{\\sqrt{6}\\sqrt{6}}=\\dfrac{3}{6}=\\dfrac{1}{2}' },
+        { text: '面積は', math: '\\dfrac{1}{2}\\times\\sqrt{6}\\times\\sqrt{6}\\times\\dfrac{\\sqrt{3}}{2}=\\dfrac{3\\sqrt{3}}{2}' },
+      ],
+      point: '空間でも、なす角は $\\cos\\theta=\\dfrac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|}$ で求める。',
+      pitfall: '点Aから出るベクトルを使う。位置ベクトルどうしの内積をとらない。',
+    },
+    {
+      id: 'mx-vector-11', unit: 'vector', level: 'standard', pattern: 'position',
+      text: '$\\triangle$ABC と点Mがあり、点Pを $\\overrightarrow{\\text{MP}}=\\dfrac{1}{6}\\overrightarrow{\\text{MA}}+\\dfrac{1}{3}\\overrightarrow{\\text{MB}}+\\dfrac{1}{2}\\overrightarrow{\\text{MC}}$ で定めると、PはMの位置によらず決まる。直線APと辺BCの交点をDとする。',
+      figure: {
+        label: '三角形ABCの内部の点Pと、直線APと辺BCの交点D',
+        size: [270, 220],
+        view: [-1, 9, -1, 7],
+        points: { A: [2, 6], B: [0, 0], C: [8, 0], D: [4.8, 0], P: [2 + (5 / 6) * 2.8, 1] },
+        labels: { A: 'n', B: 'sw', C: 'se', D: 's', P: 'e' },
+        polygons: [{ pts: ['A', 'B', 'C'] }],
+        segments: [['A', 'D']],
+      },
+      parts: [
+        { q: '$\\overrightarrow{\\text{AP}}$ を $\\overrightarrow{\\text{AB}},\\ \\overrightarrow{\\text{AC}}$ で表しなさい。', answer: '\\dfrac{1}{[ア]}\\overrightarrow{\\text{AB}}+\\dfrac{1}{[イ]}\\overrightarrow{\\text{AC}}' },
+        { q: 'BD：DC を求めなさい。', answer: '[ウ]:[エ]' },
+        { q: 'AP：PD を求めなさい。', answer: '[オ]:1' },
+      ],
+      boxes: { ア: 3, イ: 2, ウ: 3, エ: 2, オ: 5 },
+      solution: [
+        { text: 'MがAと一致するときを考えると、$\\overrightarrow{\\text{MA}}=\\vec{0}$。', math: '\\overrightarrow{\\text{AP}}=\\dfrac{1}{3}\\overrightarrow{\\text{AB}}+\\dfrac{1}{2}\\overrightarrow{\\text{AC}}' },
+        { text: '係数の和 $\\dfrac{5}{6}$ でくくる。', math: '\\overrightarrow{\\text{AP}}=\\dfrac{5}{6}\\cdot\\dfrac{2\\overrightarrow{\\text{AB}}+3\\overrightarrow{\\text{AC}}}{5}' },
+        { text: '分数の部分が $\\overrightarrow{\\text{AD}}$ なので、BD：DC$=3:2$、AP：PD$=5:1$。' },
+      ],
+      point: '係数の和でくくると、辺を内分する点の式があらわれる。',
+      pitfall: '$\\dfrac{2\\overrightarrow{\\text{AB}}+3\\overrightarrow{\\text{AC}}}{5}$ は、BCを $3:2$ に内分する点。係数の順と逆になる。',
+    },
+    {
+      id: 'mx-vector-12', unit: 'vector', level: 'standard', pattern: 'space',
+      text: '空間の4点 A$(1,\\ 1,\\ 0)$、B$(2,\\ 3,\\ 1)$、C$(3,\\ 0,\\ 2)$、D$(4,\\ -3,\\ a)$ が同じ平面上にある。',
+      parts: [
+        { q: '$\\overrightarrow{\\text{AD}}=s\\overrightarrow{\\text{AB}}+t\\overrightarrow{\\text{AC}}$ となる実数 $s,\\ t$ の値を求めなさい。', answer: 's=[ア],\\quad t=[イ]' },
+        { q: '$a$ の値を求めなさい。', answer: 'a=[ウ]' },
+      ],
+      boxes: { ア: -1, イ: 2, ウ: 3 },
+      solution: [
+        { text: '成分を求める。', math: '\\overrightarrow{\\text{AB}}=(1,\\ 2,\\ 1),\\quad\\overrightarrow{\\text{AC}}=(2,\\ -1,\\ 2),\\quad\\overrightarrow{\\text{AD}}=(3,\\ -4,\\ a)' },
+        { text: '$x$ 成分と $y$ 成分をくらべる。', math: 's+2t=3,\\quad2s-t=-4' },
+        { text: '解いて $s=-1,\\ t=2$。$z$ 成分から', math: 'a=s+2t=3' },
+      ],
+      point: '4点が同じ平面上にあるとき、1点から出る3つのベクトルのうち1つは、残り2つで表せる。',
+      pitfall: '$\\overrightarrow{\\text{AD}}$ の $y$ 成分は $-3-1=-4$。点Aの座標をひくのを忘れない。',
+    },
+    {
+      id: 'mx-vector-13', unit: 'vector', level: 'standard', pattern: 'minimum',
+      text: '空間で、点A$(4,\\ 1,\\ -1)$ を通り、$\\vec{d}=(1,\\ 1,\\ -1)$ に平行な直線を $\\ell$ とする。点Pが $\\ell$ 上を動くとき、原点Oとの距離OPについて答えなさい。',
+      parts: [
+        { q: 'OPが最小になるときの点Pの座標を求めなさい。', answer: '([ア],\\ [イ],\\ [ウ])' },
+        { q: 'OPの最小値を求めなさい。', answer: '\\sqrt{[エ]}' },
+      ],
+      boxes: { ア: 2, イ: -1, ウ: 1, エ: 6 },
+      solution: [
+        { text: '実数 $t$ を使って $\\overrightarrow{\\text{OP}}=(4+t,\\ 1+t,\\ -1-t)$ と表す。' },
+        { text: 'OPが最小になるのは $\\overrightarrow{\\text{OP}}\\perp\\vec{d}$ のとき。', math: '(4+t)+(1+t)-(-1-t)=3t+6=0,\\quad t=-2' },
+        { text: 'P$(2,\\ -1,\\ 1)$ なので', math: '\\sqrt{4+1+1}=\\sqrt{6}' },
+      ],
+      point: '点と直線の距離が最小になるのは、直線に垂直なとき。内積 $0$ の条件で $t$ が決まる。',
+      pitfall: '$\\vec{d}$ の $z$ 成分は $-1$。内積をとるときの符号に注意する。',
+    },
+    {
+      id: 'mx-curveC-09', unit: 'curveC', level: 'standard', pattern: 'parabola',
+      text: '放物線 $y^2-4y-8x+20=0$ について答えなさい。',
+      parts: [
+        { q: '頂点の座標を求めなさい。', answer: '([ア],\\ [イ])' },
+        { q: '焦点の座標を求めなさい。', answer: '([ウ],\\ [エ])' },
+        { q: '準線の方程式を求めなさい。', answer: 'x=[オ]' },
+      ],
+      boxes: { ア: 2, イ: 2, ウ: 4, エ: 2, オ: 0 },
+      solution: [
+        { text: '$y$ について平方完成する。', math: '(y-2)^2=8x-16=8(x-2)' },
+        { text: '放物線 $y^2=8x$ を $x$ 軸方向に $2$、$y$ 軸方向に $2$ だけ平行移動したもの。' },
+        { text: '$y^2=4px$ で $p=2$。焦点 $(2,\\ 0)$ と準線 $x=-2$ を同じだけ動かす。', math: '\\text{焦点}\\ (4,\\ 2),\\quad\\text{準線}\\ x=0' },
+      ],
+      point: '平行移動した曲線は、もとの曲線の焦点・準線・頂点もすべて同じだけ動かして考える。',
+      pitfall: '平行移動する前の焦点 $(2,\\ 0)$ をそのまま答えない。',
+    },
+    {
+      id: 'mx-curveC-10', unit: 'curveC', level: 'standard', pattern: 'ellipse',
+      text: '複素数平面上で $|z-2|+|z+2|=6$ を満たす点 $z=x+yi$ の全体がつくる図形を考える。',
+      parts: [
+        { q: 'この図形の方程式を求めなさい。', answer: '\\dfrac{x^2}{[ア]}+\\dfrac{y^2}{[イ]}=1' },
+        { q: 'この図形と虚軸の交点のうち、虚部が正のものを求めなさい。', answer: '\\sqrt{[ウ]}\\,i' },
+      ],
+      boxes: { ア: 9, イ: 5, ウ: 5 },
+      solution: [
+        { text: '点 $z$ と、2点 $2,\\ -2$ の距離の和が $6$ で一定なので、2点を焦点とする楕円。' },
+        { text: '長軸の長さが $6$ なので $a=3$、焦点から $c=2$。', math: 'b^2=a^2-c^2=9-4=5' },
+        { text: '方程式は $\\dfrac{x^2}{9}+\\dfrac{y^2}{5}=1$。$x=0$ のとき $y=\\pm\\sqrt{5}$。' },
+      ],
+      point: '$|z-\\alpha|$ は点 $z$ と点 $\\alpha$ の距離。2点からの距離の和が一定な点の集まりは楕円になる。',
+      pitfall: '$6$ は $a$ ではなく $2a$。',
+    },
+    {
+      id: 'mx-curveC-11', unit: 'curveC', level: 'standard', pattern: 'polar',
+      text: '極方程式 $r=6|\\sin\\theta|\\ (0\\leqq\\theta<2\\pi)$ の表す図形Cについて答えなさい。',
+      parts: [
+        { q: '$\\theta=\\dfrac{7}{6}\\pi$ のときの $r$ の値を求めなさい。', answer: 'r=[ア]' },
+        { q: 'Cのうち $0\\leqq\\theta\\leqq\\pi$ の部分は円である。中心の直交座標と半径を求めなさい。', answer: '\\text{中心}\\ (0,\\ [イ]),\\quad\\text{半径}\\ [ウ]' },
+        { q: 'Cで囲まれた部分の面積の和を求めなさい。', answer: '[エ]\\pi' },
+      ],
+      boxes: { ア: 3, イ: 3, ウ: 3, エ: 18 },
+      solution: [
+        { text: '$\\sin\\dfrac{7}{6}\\pi=-\\dfrac{1}{2}$ なので', math: 'r=6\\times\\left|-\\dfrac{1}{2}\\right|=3' },
+        { text: '$0\\leqq\\theta\\leqq\\pi$ では $r=6\\sin\\theta$。両辺に $r$ をかける。', math: 'x^2+y^2=6y,\\quad x^2+(y-3)^2=9' },
+        { text: '$\\pi\\leqq\\theta<2\\pi$ では $r=-6\\sin\\theta$ で、$x^2+(y+3)^2=9$。同じ大きさの円が2つ。', math: '9\\pi\\times2=18\\pi' },
+      ],
+      point: '極方程式は、両辺に $r$ をかけて $r^2=x^2+y^2,\\ r\\sin\\theta=y$ を使うと、直交座標の方程式になる。',
+      pitfall: '絶対値があるので、$x$ 軸の下側にも円ができる。',
+    },
+    {
+      id: 'mx-curveC-12', unit: 'curveC', level: 'standard', pattern: 'complex',
+      text: '$\\alpha=1+\\sqrt{3}i,\\ \\beta=\\sqrt{2}(1+i)$ とする。',
+      parts: [
+        { q: '$|\\alpha|$ と $|\\beta|$ を求めなさい。', answer: '|\\alpha|=[ア],\\quad|\\beta|=[イ]' },
+        { q: '$\\dfrac{\\alpha}{\\beta}$ の偏角（$0$ 以上 $2\\pi$ 未満）を求めなさい。', answer: '\\dfrac{\\pi}{[ウ]}' },
+        { q: '$\\alpha^n=\\beta^n$ を満たす最小の自然数 $n$ を求めなさい。', answer: 'n=[エ]' },
+      ],
+      boxes: { ア: 2, イ: 2, ウ: 12, エ: 24 },
+      solution: [
+        { text: '極形式で表す。', math: '\\alpha=2\\left(\\cos\\dfrac{\\pi}{3}+i\\sin\\dfrac{\\pi}{3}\\right),\\quad\\beta=2\\left(\\cos\\dfrac{\\pi}{4}+i\\sin\\dfrac{\\pi}{4}\\right)' },
+        { text: '商の偏角は、偏角の差。', math: '\\dfrac{\\pi}{3}-\\dfrac{\\pi}{4}=\\dfrac{\\pi}{12}' },
+        { text: '$\\left(\\dfrac{\\alpha}{\\beta}\\right)^n=1$ となるのは $\\dfrac{n\\pi}{12}$ が $2\\pi$ の整数倍のとき。', math: 'n=24' },
+      ],
+      point: '$\\alpha^n=\\beta^n$ は $\\left(\\dfrac{\\alpha}{\\beta}\\right)^n=1$ と同じ。絶対値が1なら、偏角だけを考えればよい。',
+      pitfall: '$\\dfrac{n\\pi}{12}=\\pi$ では $-1$ になる。$2\\pi$ の倍数が必要。',
+    },
+    {
+      id: 'mx-curveC-13', unit: 'curveC', level: 'standard', pattern: 'geometry',
+      text: '複素数平面上に、3点A$(1+i)$、B$(4+2i)$、C$(-1+7i)$ がある。',
+      parts: [
+        { q: '$\\alpha=1+i,\\ \\beta=4+2i,\\ \\gamma=-1+7i$ とするとき、$\\dfrac{\\gamma-\\alpha}{\\beta-\\alpha}$ の値を求めなさい。', answer: '[ア]i' },
+        { q: '$\\angle$BAC の大きさを求めなさい。', answer: '[イ]^\\circ' },
+        { q: '$\\triangle$ABC の面積を求めなさい。', answer: '[ウ]' },
+      ],
+      boxes: { ア: 2, イ: 90, ウ: 10 },
+      solution: [
+        { text: '差を求める。', math: '\\gamma-\\alpha=-2+6i,\\quad\\beta-\\alpha=3+i' },
+        { text: 'わり算をする。', math: '\\dfrac{-2+6i}{3+i}=\\dfrac{(-2+6i)(3-i)}{10}=\\dfrac{20i}{10}=2i' },
+        { text: '偏角が $\\dfrac{\\pi}{2}$ なので $\\angle$BAC$=90^\\circ$。AC＝2AB で、AB$=\\sqrt{10}$。', math: '\\dfrac{1}{2}\\times\\sqrt{10}\\times2\\sqrt{10}=10' },
+      ],
+      point: '$\\dfrac{\\gamma-\\alpha}{\\beta-\\alpha}$ の偏角が $\\angle$BAC、絶対値が $\\dfrac{\\text{AC}}{\\text{AB}}$ を表す。',
+      pitfall: '純虚数なら垂直、実数なら3点は一直線上にある。',
     },
   ],
 }

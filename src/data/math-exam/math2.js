@@ -1,5 +1,11 @@
 // 入試演習（大学入試）：数学IIの単元。問題の形は src/lib/mathExam.js の冒頭を参照。
 
+// 領域 x²+y²≦10、y≧x−2：円と直線の交点は (3,1) と (−1,−3)。
+import { arcPts } from './figure-helpers.js'
+
+const DISK10_FROM = (Math.atan2(1, 3) * 180) / Math.PI
+const DISK10_TO = 360 + (Math.atan2(-3, -1) * 180) / Math.PI
+
 export const MATH_EXAM_MATH2 = {
   patterns: {
     proof: [
@@ -796,6 +802,581 @@ export const MATH_EXAM_MATH2 = {
       ],
       point: '放物線と接線の差は $(x-\\text{接点})^2$ の形になる。これを積分すると速い。',
       pitfall: '$y$ 軸と囲まれる区間を $-1\\leqq x\\leqq1$ としない。$y$ 軸は $x=0$。',
+    },
+
+    // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+    {
+      id: 'mx-proof-09', unit: 'proof', level: 'standard', pattern: 'binomial',
+      text: '二項定理を使って、次の問いに答えなさい。',
+      parts: [
+        { q: '$x^{10}$ を $(x-1)^2$ で割ったときの余りを求めなさい。', answer: '[ア]x-[イ]' },
+        { q: '$11^{10}$ を $100$ で割ったときの余りを求めなさい。', answer: '[ウ]' },
+      ],
+      boxes: { ア: 10, イ: 9, ウ: 1 },
+      solution: [
+        { text: '$x=(x-1)+1$ とみて、$x-1=X$ とおく。', math: 'x^{10}=(X+1)^{10}=X^2\\cdot A(X)+10X+1' },
+        { text: '$X^2=(x-1)^2$ で割り切れない部分が余り。', math: '10(x-1)+1=10x-9' },
+        { text: '$11^{10}=(10+1)^{10}$ を展開すると、$10^2$ をふくまないのは最後の2項。', math: '{}_{10}\\mathrm{C}_1\\cdot10+1=101' },
+        { text: '$101$ を $100$ で割った余りは $1$。' },
+      ],
+      point: '割る式や数に合わせて $(X+1)^n$ の形をつくると、余りに関係するのは次数の低い項だけになる。',
+      pitfall: '$10X+1$ で止めない。$X=x-1$ をもどして整理する。',
+    },
+    {
+      id: 'mx-proof-10', unit: 'proof', level: 'basic', pattern: 'division',
+      text: '$a$ は $0$ でない定数とする。整式 $4x^2-4ax-9a$ を $2x+a$ で割る。',
+      parts: [
+        { q: '商と余りを求めなさい。', answer: '\\text{商}\\ 2x-[ア]a,\\quad\\text{余り}\\ [イ]a^2-[ウ]a' },
+        { q: '余りが $0$ となるような $a$ の値を求めなさい。', answer: 'a=[エ]' },
+      ],
+      boxes: { ア: 3, イ: 3, ウ: 9, エ: 3 },
+      solution: [
+        { text: '$4x^2\\div2x=2x$ を立てる。', math: '4x^2-4ax-2x(2x+a)=-6ax' },
+        { text: '$-6ax\\div2x=-3a$ を立てる。', math: '-6ax-9a-(-3a)(2x+a)=3a^2-9a' },
+        { text: '余りを $0$ とおく。', math: '3a(a-3)=0,\\quad a\\neq0\\ \\text{より}\\ a=3' },
+      ],
+      point: '文字の係数があっても、いちばん次数の高い項どうしを割って商を立てていく。',
+      pitfall: '$a\\neq0$ の条件があるので、$a=0$ は答えに入れない。',
+    },
+    {
+      id: 'mx-proof-11', unit: 'proof', level: 'standard', pattern: 'identity',
+      text: '次の等式が $x$ についての恒等式となるように、定数 $a,\\ b$ の値を定めなさい。',
+      math: '\\dfrac{3}{x^2-2}-\\dfrac{1}{x^2+4}=\\dfrac{ax^2+b}{(x^2-2)(x^2+4)}',
+      parts: [
+        { answer: 'a=[ア],\\quad b=[イ]' },
+        { q: '上の結果を使って、方程式 $\\dfrac{3}{x^2-2}-\\dfrac{1}{x^2+4}=0$ を複素数の範囲で解きなさい。', answer: 'x=\\pm\\sqrt{[ウ]}\\,i' },
+      ],
+      boxes: { ア: 2, イ: 14, ウ: 7 },
+      solution: [
+        { text: '左辺を通分する。', math: '\\dfrac{3(x^2+4)-(x^2-2)}{(x^2-2)(x^2+4)}=\\dfrac{2x^2+14}{(x^2-2)(x^2+4)}' },
+        { text: '分子どうしをくらべて $a=2,\\ b=14$。' },
+        { text: '分数式が $0$ になるのは分子が $0$ のとき。', math: '2x^2+14=0,\\quad x^2=-7,\\quad x=\\pm\\sqrt{7}\\,i' },
+      ],
+      point: '分数式の恒等式は、分母をそろえて分子の係数をくらべる。',
+      pitfall: '$-(x^2-2)$ を $-x^2-2$ としない。',
+    },
+    {
+      id: 'mx-proof-12', unit: 'proof', level: 'standard', pattern: 'ineq',
+      text: '関数 $f(x)=3^x+4\\cdot3^{-x}$、$g(x)=3^x-4\\cdot3^{-x}$ について答えなさい。',
+      parts: [
+        { q: '$f(x)$ の最小値と、そのときの $3^x$ の値を求めなさい。', answer: '\\text{最小値}\\ [ア]\\quad(3^x=[イ])' },
+        { q: '$g(x)=3$ となるときの $3^x$ の値を求めなさい。', answer: '3^x=[ウ]' },
+      ],
+      boxes: { ア: 4, イ: 2, ウ: 4 },
+      solution: [
+        { text: '$3^x>0,\\ 4\\cdot3^{-x}>0$ なので、相加平均と相乗平均の関係から', math: '3^x+4\\cdot3^{-x}\\geqq2\\sqrt{3^x\\cdot4\\cdot3^{-x}}=4' },
+        { text: '等号は $3^x=4\\cdot3^{-x}$、つまり $(3^x)^2=4$ のとき。', math: '3^x=2' },
+        { text: '$3^x=t$ とおくと', math: 't-\\dfrac{4}{t}=3,\\quad t^2-3t-4=0,\\quad t=4\\ (t>0)' },
+      ],
+      point: '積が一定の2つの正の数の和は、相加平均と相乗平均の関係で最小値が求められる。等号の条件も必ず確かめる。',
+      pitfall: '$t=-1$ は $3^x>0$ に合わない。',
+    },
+    {
+      id: 'mx-complex-09', unit: 'complex', level: 'basic', pattern: 'calc',
+      text: '$\\alpha=\\dfrac{1+8i}{2+3i}$ とする。',
+      parts: [
+        { q: '$\\alpha$ を $a+bi$ の形で表しなさい。', answer: '\\alpha=[ア]+[イ]i' },
+        { q: '実数 $p,\\ q$ が $p\\alpha+q\\overline{\\alpha}=2+5i$ を満たすとき、$p,\\ q$ の値を求めなさい。', answer: 'p=[ウ],\\quad q=[エ]' },
+      ],
+      boxes: { ア: 2, イ: 1, ウ: 3, エ: -2 },
+      solution: [
+        { text: '分母と分子に $2-3i$ をかける。', math: '\\dfrac{(1+8i)(2-3i)}{4+9}=\\dfrac{26+13i}{13}=2+i' },
+        { text: '$\\overline{\\alpha}=2-i$ を代入する。', math: '2(p+q)+(p-q)i=2+5i' },
+        { text: '実部と虚部をくらべる。', math: 'p+q=1,\\quad p-q=5' },
+      ],
+      point: '複素数の等式は、実部どうし・虚部どうしが等しい。',
+      pitfall: '$i^2=-1$ なので、$8i\\times(-3i)=+24$ になる。',
+    },
+    {
+      id: 'mx-complex-10', unit: 'complex', level: 'standard', pattern: 'discriminant',
+      text: '$a$ を定数とする。2次方程式 $x^2-2(a+1)x+2a+10=0$ について答えなさい。',
+      parts: [
+        { q: '異なる2つの虚数解をもつような $a$ の値の範囲を求めなさい。', answer: '[ア]<a<[イ]' },
+        { q: '$a>0$ で重解をもつとき、その重解を求めなさい。', answer: 'x=[ウ]' },
+      ],
+      boxes: { ア: -3, イ: 3, ウ: 4 },
+      solution: [
+        { text: '判別式を計算する。', math: '\\dfrac{D}{4}=(a+1)^2-(2a+10)=a^2-9' },
+        { text: '虚数解をもつのは $D<0$ のとき。', math: 'a^2-9<0,\\quad-3<a<3' },
+        { text: '重解は $D=0$ のとき。$a>0$ より $a=3$ で、重解は $x=a+1=4$。' },
+      ],
+      point: '$x$ の係数が $2b\'$ の形なら $\\dfrac{D}{4}=b\'^2-ac$ を使うと計算が軽くなる。',
+      pitfall: '$D<0$ は $a<3$ ではない。$a^2<9$ なので $-3<a<3$。',
+    },
+    {
+      id: 'mx-complex-11', unit: 'complex', level: 'basic', pattern: 'vieta',
+      text: '2次方程式 $2x^2-4x+5=0$ の2つの解を $\\alpha,\\ \\beta$ とするとき、次の値を求めなさい。',
+      parts: [
+        { q: '$\\dfrac{1}{\\alpha}+\\dfrac{1}{\\beta}$', answer: '\\dfrac{[ア]}{5}' },
+        { q: '$(\\alpha-\\beta)^2$', answer: '[イ]' },
+      ],
+      boxes: { ア: 4, イ: -6 },
+      solution: [
+        { text: '解と係数の関係から', math: '\\alpha+\\beta=2,\\quad\\alpha\\beta=\\dfrac{5}{2}' },
+        { text: '通分する。', math: '\\dfrac{1}{\\alpha}+\\dfrac{1}{\\beta}=\\dfrac{\\alpha+\\beta}{\\alpha\\beta}=2\\div\\dfrac{5}{2}=\\dfrac{4}{5}' },
+        { text: '差の2乗を、和と積で表す。', math: '(\\alpha-\\beta)^2=(\\alpha+\\beta)^2-4\\alpha\\beta=4-10=-6' },
+      ],
+      point: '$\\alpha,\\ \\beta$ を入れかえても変わらない式は、和と積だけで表せる。',
+      pitfall: '解が虚数なので、差の2乗が負になってもまちがいではない。',
+    },
+    {
+      id: 'mx-complex-12', unit: 'complex', level: 'standard', pattern: 'remainder',
+      text: '整数を係数とする整式 $P(x)$ が、$P(-1)=-3$、$P(\\sqrt{2})=1+3\\sqrt{2}$ を満たす。$P(x)$ を $(x+1)(x^2-2)$ で割ったときの余りを求めなさい。',
+      parts: [
+        { answer: '[ア]x^2+[イ]x-[ウ]' },
+      ],
+      boxes: { ア: 1, イ: 3, ウ: 1 },
+      solution: [
+        { text: '余りを $ax^2+bx+c$（$a,\\ b,\\ c$ は整数）とおく。', math: 'P(x)=(x+1)(x^2-2)Q(x)+ax^2+bx+c' },
+        { text: '$x=\\sqrt{2}$ を代入する。', math: '(2a+c)+b\\sqrt{2}=1+3\\sqrt{2},\\quad b=3,\\ 2a+c=1' },
+        { text: '$x=-1$ を代入する。', math: 'a-3+c=-3,\\quad a+c=0' },
+        { text: '解いて $a=1,\\ c=-1$。' },
+      ],
+      point: '3次式で割った余りは2次以下の式。割る式が $0$ になる $x$ を代入すると、商の部分が消える。',
+      pitfall: '$a,\\ b,\\ c$ が整数なので、$\\sqrt{2}$ の係数と、$\\sqrt{2}$ のない部分を別々にくらべられる。',
+    },
+    {
+      id: 'mx-complex-13', unit: 'complex', level: 'standard', pattern: 'highorder',
+      text: '3次方程式 $x^3+x^2+px+q=0$（$p,\\ q$ は実数）の1つの解が $1+2i$ である。',
+      parts: [
+        { q: 'この方程式の実数解を求めなさい。', answer: 'x=[ア]' },
+        { q: '$p,\\ q$ の値を求めなさい。', answer: 'p=[イ],\\quad q=[ウ]' },
+      ],
+      boxes: { ア: -3, イ: -1, ウ: 15 },
+      solution: [
+        { text: '係数が実数なので、$1-2i$ も解である。2つの和は $2$、積は $5$。', math: 'x^2-2x+5=0' },
+        { text: '左辺は $x^2-2x+5$ で割り切れる。もう1つの解を $c$ とすると、3つの解の和は $-1$。', math: '2+c=-1,\\quad c=-3' },
+        { text: '展開して係数をくらべる。', math: '(x^2-2x+5)(x+3)=x^3+x^2-x+15' },
+      ],
+      point: '実数係数の方程式では、虚数解は共役な複素数と組になって現れる。',
+      pitfall: '3つの解の和は $-\\dfrac{b}{a}$ で、$-1$ になる。符号に注意する。',
+    },
+    {
+      id: 'mx-coordII-09', unit: 'coordII', level: 'standard', pattern: 'line',
+      text: '3つの直線 $4x-y=0$、$2x-5y=0$、$x+2y-9=0$ で囲まれた三角形について答えなさい。',
+      parts: [
+        { q: 'この三角形の重心の座標を求めなさい。', answer: '([ア],\\ [イ])' },
+        { q: '原点Oと直線 $x+2y-9=0$ の距離を求めなさい。', answer: '\\dfrac{[ウ]\\sqrt{5}}{5}' },
+        { q: 'この三角形の面積を求めなさい。', answer: '[エ]' },
+      ],
+      boxes: { ア: 2, イ: 2, ウ: 9, エ: 9 },
+      solution: [
+        { text: '2直線ずつの交点を求めると、頂点は $(0,\\ 0)$、$(1,\\ 4)$、$(5,\\ 2)$。', math: '\\left(\\dfrac{0+1+5}{3},\\ \\dfrac{0+4+2}{3}\\right)=(2,\\ 2)' },
+        { text: '点と直線の距離の公式から', math: '\\dfrac{|-9|}{\\sqrt{1^2+2^2}}=\\dfrac{9}{\\sqrt{5}}=\\dfrac{9\\sqrt{5}}{5}' },
+        { text: '2点 $(1,\\ 4)$、$(5,\\ 2)$ の距離は $2\\sqrt{5}$。', math: '\\dfrac{1}{2}\\times2\\sqrt{5}\\times\\dfrac{9}{\\sqrt{5}}=9' },
+      ],
+      point: '三角形の面積は、1つの辺を底辺とし、残りの頂点からその辺までの距離を高さとして求められる。',
+      pitfall: '距離の公式の分子は絶対値。負のまま答えない。',
+    },
+    {
+      id: 'mx-coordII-10', unit: 'coordII', level: 'standard', pattern: 'circle',
+      text: '点 $(6,\\ 3)$ を中心とする円Cが、円 $x^2+y^2=5$ に外接している。',
+      parts: [
+        { q: '2つの円の中心間の距離を求めなさい。', answer: '[ア]\\sqrt{5}' },
+        { q: '円Cの方程式を求めなさい。', answer: '(x-6)^2+(y-3)^2=[イ]' },
+        { q: '2つの円の接点の座標を求めなさい。', answer: '([ウ],\\ [エ])' },
+      ],
+      boxes: { ア: 3, イ: 20, ウ: 2, エ: 1 },
+      solution: [
+        { text: '原点と $(6,\\ 3)$ の距離は', math: '\\sqrt{36+9}=3\\sqrt{5}' },
+        { text: '外接なので、（中心間の距離）＝（半径の和）。円Cの半径は $3\\sqrt{5}-\\sqrt{5}=2\\sqrt{5}$。', math: '(2\\sqrt{5})^2=20' },
+        { text: '接点は中心を結ぶ線分を $1:2$ に内分する点。', math: '\\left(\\dfrac{6}{3},\\ \\dfrac{3}{3}\\right)=(2,\\ 1)' },
+      ],
+      point: '2円が外接するときは半径の和、内接するときは半径の差が、中心間の距離に等しい。',
+      pitfall: '円の方程式の右辺は半径の2乗。$2\\sqrt{5}$ のまま書かない。',
+    },
+    {
+      id: 'mx-coordII-11', unit: 'coordII', level: 'standard', pattern: 'tangent',
+      text: '$k>0$ とする。方程式 $x^2+y^2-4x-2ky+4=0$ の表す図形をCとする。',
+      parts: [
+        { q: 'Cは、$k$ の値によらず $x$ 軸に接する円である。接点の座標を求めなさい。', answer: '([ア],\\ 0)' },
+        { q: 'Cが直線 $4x-3y=0$ にも接するとき、$k$ の値を求めなさい。', answer: 'k=[イ]' },
+      ],
+      boxes: { ア: 2, イ: 1 },
+      solution: [
+        { text: '平方完成する。', math: '(x-2)^2+(y-k)^2=k^2' },
+        { text: '中心 $(2,\\ k)$、半径 $k$ なので、$x$ 軸との距離が半径に等しく、点 $(2,\\ 0)$ で接する。' },
+        { text: '中心と直線 $4x-3y=0$ の距離が $k$ に等しい。', math: '\\dfrac{|8-3k|}{5}=k' },
+        { text: '$8-3k=5k$ から $k=1$。$8-3k=-5k$ からは $k=-4$ で、$k>0$ に合わない。' },
+      ],
+      point: '円と直線が接する条件は、（中心と直線の距離）＝（半径）。',
+      pitfall: '絶対値を外すときは2通りを考え、$k>0$ に合うものを選ぶ。',
+    },
+    {
+      id: 'mx-coordII-12', unit: 'coordII', level: 'standard', pattern: 'locus',
+      text: '原点Oからの距離と、点A$(6,\\ 0)$ からの距離の比が $1:2$ である点Pの軌跡を求めなさい。',
+      parts: [
+        { answer: '\\text{中心}\\ ([ア],\\ 0),\\ \\text{半径}\\ [イ]\\ \\text{の円}' },
+      ],
+      boxes: { ア: -2, イ: 4 },
+      solution: [
+        { text: 'P$(x,\\ y)$ とする。OP：AP$=1:2$ から AP$=2$OP。', math: '(x-6)^2+y^2=4(x^2+y^2)' },
+        { text: '整理する。', math: '3x^2+3y^2+12x-36=0,\\quad x^2+y^2+4x-12=0' },
+        { text: '平方完成する。', math: '(x+2)^2+y^2=16' },
+      ],
+      point: '距離の比の条件は、2乗して座標の式になおす。比が $1:1$ でなければ軌跡は円になる。',
+      pitfall: '$2$ を2乗し忘れて $(x-6)^2+y^2=2(x^2+y^2)$ としない。',
+    },
+    {
+      id: 'mx-coordII-13', unit: 'coordII', level: 'standard', pattern: 'region',
+      text: '連立不等式 $x^2+y^2\\leqq10,\\ y\\geqq x-2$ の表す領域を $D$ とする（図の色のついた部分。境界をふくむ）。',
+      figure: {
+        label: '円x²+y²=10の内部で、直線y=x-2の上側にある領域',
+        size: [250, 250],
+        view: [-4.4, 4.4, -4.4, 4.4],
+        axes: true,
+        points: { P: [3, 1], Q: [-1, -3] },
+        labels: { P: 'e', Q: 's' },
+        circles: [{ c: [0, 0], r: Math.sqrt(10) }],
+        polygons: [{ pts: arcPts(0, 0, Math.sqrt(10), DISK10_FROM, DISK10_TO, 60), fill: true }],
+        segments: [[[-2.2, -4.2], [4.2, 2.2]]],
+      },
+      parts: [
+        { q: '円 $x^2+y^2=10$ と直線 $y=x-2$ の交点の座標を求めなさい。', answer: '(-1,\\ [ア]),\\ (3,\\ [イ])' },
+        { q: '点 $(x,\\ y)$ が $D$ を動くとき、$y-3x$ の最大値と最小値を求めなさい。', answer: '\\text{最大値}\\ [ウ],\\quad\\text{最小値}\\ [エ]' },
+      ],
+      boxes: { ア: -3, イ: 1, ウ: 10, エ: -8 },
+      solution: [
+        { text: '$y=x-2$ を代入する。', math: '2x^2-4x-6=0,\\quad x=-1,\\ 3' },
+        { text: '$y-3x=k$ とおくと、傾き $3$ の直線 $y=3x+k$。円に接するのは', math: '\\dfrac{|k|}{\\sqrt{10}}=\\sqrt{10},\\quad k=\\pm10' },
+        { text: '$k=10$ の接点 $(-3,\\ 1)$ は $D$ に入る。$k=-10$ の接点 $(3,\\ -1)$ は $D$ に入らない。' },
+        { text: '直線を下へ動かすと、最後に $D$ を通るのは点 $(3,\\ 1)$ のとき。', math: 'k=1-9=-8' },
+      ],
+      point: '$y-3x=k$ とおき、傾きが同じ直線を動かして、領域と共有点をもつ限界をさがす。',
+      pitfall: '接するときが最大・最小とは限らない。接点が領域に入っているかを確かめる。',
+    },
+    {
+      id: 'mx-trigfn-09', unit: 'trigfn', level: 'basic', pattern: 'radian',
+      text: '半径 $6$ のおうぎ形の弧の長さが $\\dfrac{5}{2}\\pi$ である。',
+      parts: [
+        { q: '中心角 $\\theta$ を弧度法で求めなさい。', answer: '\\theta=\\dfrac{[ア]}{12}\\pi' },
+        { q: '面積 $S$ を求めなさい。', answer: 'S=\\dfrac{[イ]}{2}\\pi' },
+      ],
+      boxes: { ア: 5, イ: 15 },
+      solution: [
+        { text: '$\\ell=r\\theta$ から', math: '\\theta=\\dfrac{5}{2}\\pi\\div6=\\dfrac{5}{12}\\pi' },
+        { text: '$S=\\dfrac{1}{2}r\\ell$ から', math: 'S=\\dfrac{1}{2}\\times6\\times\\dfrac{5}{2}\\pi=\\dfrac{15}{2}\\pi' },
+      ],
+      point: '弧度法では $\\ell=r\\theta$、$S=\\dfrac{1}{2}r^2\\theta=\\dfrac{1}{2}r\\ell$。',
+      pitfall: '度数法の公式の $\\dfrac{\\theta}{360}$ をかけない。',
+    },
+    {
+      id: 'mx-trigfn-10', unit: 'trigfn', level: 'standard', pattern: 'equation',
+      text: '$0\\leqq x<2\\pi$ のとき、方程式 $\\sin2x-\\cos x=0$ を解きなさい。解は小さい順に答えなさい。',
+      parts: [
+        { answer: 'x=\\dfrac{\\pi}{[ア]},\\ \\dfrac{\\pi}{[イ]},\\ \\dfrac{[ウ]}{6}\\pi,\\ \\dfrac{[エ]}{2}\\pi' },
+      ],
+      boxes: { ア: 6, イ: 2, ウ: 5, エ: 3 },
+      solution: [
+        { text: '2倍角の公式で角をそろえる。', math: '2\\sin x\\cos x-\\cos x=0,\\quad\\cos x(2\\sin x-1)=0' },
+        { text: '$\\cos x=0$ から $x=\\dfrac{\\pi}{2},\\ \\dfrac{3}{2}\\pi$。' },
+        { text: '$\\sin x=\\dfrac{1}{2}$ から $x=\\dfrac{\\pi}{6},\\ \\dfrac{5}{6}\\pi$。' },
+      ],
+      point: '角が $2x$ と $x$ で混ざっているときは、2倍角の公式で $x$ にそろえ、積の形をつくる。',
+      pitfall: '両辺を $\\cos x$ でわらない。$\\cos x=0$ の解を失ってしまう。',
+    },
+    {
+      id: 'mx-trigfn-11', unit: 'trigfn', level: 'basic', pattern: 'addition',
+      text: '$\\tan\\theta=2$ のとき、次の値を求めなさい。',
+      parts: [
+        { q: '$\\cos2\\theta$', answer: '\\dfrac{[ア]}{5}' },
+        { q: '$\\sin2\\theta$', answer: '\\dfrac{[イ]}{5}' },
+        { q: '$\\tan2\\theta$', answer: '\\dfrac{[ウ]}{3}' },
+      ],
+      boxes: { ア: -3, イ: 4, ウ: -4 },
+      solution: [
+        { text: '$1+\\tan^2\\theta=\\dfrac{1}{\\cos^2\\theta}$ から', math: '\\cos^2\\theta=\\dfrac{1}{5}' },
+        { text: '2倍角の公式から', math: '\\cos2\\theta=2\\cos^2\\theta-1=-\\dfrac{3}{5}' },
+        { text: '$\\sin2\\theta=2\\sin\\theta\\cos\\theta=2\\tan\\theta\\cos^2\\theta$ から', math: '\\sin2\\theta=2\\times2\\times\\dfrac{1}{5}=\\dfrac{4}{5}' },
+        { text: '$\\tan2\\theta=\\dfrac{\\sin2\\theta}{\\cos2\\theta}=-\\dfrac{4}{3}$。' },
+      ],
+      point: '$\\tan\\theta$ がわかれば $\\cos^2\\theta$ が決まり、$2\\theta$ の三角関数はすべて求められる。',
+      pitfall: '$\\theta$ の象限がわからなくても、$2\\theta$ の値は1通りに決まる。',
+    },
+    {
+      id: 'mx-trigfn-12', unit: 'trigfn', level: 'standard', pattern: 'synthesis',
+      text: '$0\\leqq x<2\\pi$ のとき、方程式 $\\sqrt{3}\\sin x+\\cos x=1$ を解きなさい。',
+      parts: [
+        { q: '左辺を $r\\sin(x+\\alpha)$ の形に表しなさい（$r>0,\\ 0<\\alpha<\\dfrac{\\pi}{2}$）。', answer: '[ア]\\sin\\left(x+\\dfrac{\\pi}{[イ]}\\right)' },
+        { q: '方程式を解きなさい。解は小さい順に答えなさい。', answer: 'x=[ウ],\\ \\dfrac{[エ]}{3}\\pi' },
+      ],
+      boxes: { ア: 2, イ: 6, ウ: 0, エ: 2 },
+      solution: [
+        { text: '合成する。', math: '\\sqrt{3}\\sin x+\\cos x=2\\sin\\left(x+\\dfrac{\\pi}{6}\\right)' },
+        { text: '$\\sin\\left(x+\\dfrac{\\pi}{6}\\right)=\\dfrac{1}{2}$ で、$\\dfrac{\\pi}{6}\\leqq x+\\dfrac{\\pi}{6}<\\dfrac{13}{6}\\pi$。', math: 'x+\\dfrac{\\pi}{6}=\\dfrac{\\pi}{6},\\ \\dfrac{5}{6}\\pi' },
+        { text: '$x=0,\\ \\dfrac{2}{3}\\pi$。' },
+      ],
+      point: '$a\\sin x+b\\cos x$ は、点 $(a,\\ b)$ の原点からの距離 $r$ と偏角 $\\alpha$ で合成する。',
+      pitfall: '$x+\\dfrac{\\pi}{6}$ の範囲を調べ、最後に $\\dfrac{\\pi}{6}$ をひく。',
+    },
+    {
+      id: 'mx-trigfn-13', unit: 'trigfn', level: 'standard', pattern: 'substitution',
+      text: '$0\\leqq\\theta<2\\pi$ のとき、関数 $y=\\sin^2\\theta+\\cos\\theta+1$ について答えなさい。',
+      parts: [
+        { q: '$\\cos\\theta=t$ とおくとき、$y$ を $t$ の式で表しなさい。', answer: 'y=-t^2+t+[ア]' },
+        { q: '$y$ の最大値を求めなさい。', answer: '\\dfrac{[イ]}{4}' },
+        { q: '$y$ の最小値を求めなさい。', answer: '[ウ]' },
+      ],
+      boxes: { ア: 2, イ: 9, ウ: 0 },
+      solution: [
+        { text: '$\\sin^2\\theta=1-\\cos^2\\theta$ を使う。', math: 'y=1-t^2+t+1=-t^2+t+2\\quad(-1\\leqq t\\leqq1)' },
+        { text: '平方完成する。', math: 'y=-\\left(t-\\dfrac{1}{2}\\right)^2+\\dfrac{9}{4}' },
+        { text: '$t=\\dfrac{1}{2}$ で最大値 $\\dfrac{9}{4}$、軸から遠い $t=-1$ で最小値 $0$。' },
+      ],
+      point: '三角関数の2次式は、1種類の関数にそろえて $t$ とおき、$t$ の範囲で2次関数の最大・最小を求める。',
+      pitfall: '$t=\\cos\\theta$ の範囲 $-1\\leqq t\\leqq1$ を忘れない。',
+    },
+    {
+      id: 'mx-explog-09', unit: 'explog', level: 'standard', pattern: 'exponent',
+      text: '$3^x+3^{-x}=4$ のとき、次の値を求めなさい。',
+      parts: [
+        { q: '$9^x+9^{-x}$', answer: '[ア]' },
+        { q: '$27^x+27^{-x}$', answer: '[イ]' },
+      ],
+      boxes: { ア: 14, イ: 52 },
+      solution: [
+        { text: '両辺を2乗する。$3^x\\cdot3^{-x}=1$ を使う。', math: '9^x+2+9^{-x}=16,\\quad9^x+9^{-x}=14' },
+        { text: '$a^3+b^3=(a+b)^3-3ab(a+b)$ を使う。', math: '27^x+27^{-x}=4^3-3\\times4=52' },
+      ],
+      point: '$3^x$ と $3^{-x}$ は積が $1$。和がわかれば、対称式の計算と同じように求められる。',
+      pitfall: '2乗したときの真ん中の項 $2$ を忘れない。',
+    },
+    {
+      id: 'mx-explog-10', unit: 'explog', level: 'basic', pattern: 'log',
+      text: '次の値を求めなさい。',
+      parts: [
+        { q: '$\\log_232+\\log_{10}0.01$', answer: '[ア]' },
+        { q: '$a=2\\log_35,\\ b=3\\log_23$ のとき、$3^a-2^b$', answer: '[イ]' },
+      ],
+      boxes: { ア: 3, イ: -2 },
+      solution: [
+        { text: '$32=2^5$、$0.01=10^{-2}$ なので', math: '5+(-2)=3' },
+        { text: '係数を真数の指数に移す。', math: 'a=\\log_325,\\quad b=\\log_227' },
+        { text: '$a^{\\log_aM}=M$ を使う。', math: '3^a-2^b=25-27=-2' },
+      ],
+      point: '$a^{\\log_aM}=M$。$\\log$ の前の係数は、先に真数の指数へ移しておく。',
+      pitfall: '$3^{2\\log_35}$ を $2\\times5$ としない。$5^2$ になる。',
+    },
+    {
+      id: 'mx-explog-11', unit: 'explog', level: 'standard', pattern: 'equation',
+      text: '方程式 $\\log_3(x-3)-\\log_9(x+7)=1$ を解きなさい。',
+      parts: [
+        { answer: 'x=[ア]' },
+      ],
+      boxes: { ア: 18 },
+      solution: [
+        { text: '真数は正なので $x>3$。底を $3$ にそろえる。', math: '\\log_9(x+7)=\\dfrac{1}{2}\\log_3(x+7)' },
+        { text: '両辺を2倍して整理する。', math: '\\log_3(x-3)^2=\\log_39(x+7)' },
+        { text: '真数をくらべる。', math: 'x^2-15x-54=0,\\quad(x-18)(x+3)=0' },
+        { text: '$x>3$ なので $x=18$。' },
+      ],
+      point: '底がちがう対数の方程式は、底をそろえ、真数の条件と合わせて解く。',
+      pitfall: '$x=-3$ は $x-3<0$ となり、真数の条件に合わない。',
+    },
+    {
+      id: 'mx-explog-12', unit: 'explog', level: 'standard', pattern: 'compare',
+      text: '$a=\\log_48,\\ b=\\log_23,\\ c=\\log_825$ とする。',
+      parts: [
+        { q: '$a$ の値を求めなさい。', answer: 'a=\\dfrac{[ア]}{2}' },
+        { q: '$a,\\ b,\\ c$ の大小を正しく表したものを、⓪〜②から1つ選びなさい。', answer: '[イ]' },
+      ],
+      boxes: { ア: 3, イ: 1 },
+      choices: {
+        イ: {
+          options: ['$a<b<c$', '$a<c<b$', '$c<a<b$'],
+          notes: [
+            '$27>25$ なので、$b$ と $c$ の順が逆。',
+            '底を8にそろえると、真数は $16\\sqrt{2},\\ 25,\\ 27$ の順になる。',
+            '$16\\sqrt{2}=22.6\\ldots$ で、$25$ より小さい。',
+          ],
+        },
+      },
+      solution: [
+        { text: '底を $2$ に直す。', math: 'a=\\dfrac{\\log_28}{\\log_24}=\\dfrac{3}{2}' },
+        { text: '$3$ 倍してくらべる。', math: '3a=\\dfrac{9}{2}=\\log_216\\sqrt{2},\\quad3b=\\log_227,\\quad3c=\\log_225' },
+        { text: '$16\\sqrt{2}=22.6\\ldots$ なので $16\\sqrt{2}<25<27$。底 $2$ は1より大きいので $a<c<b$。' },
+      ],
+      point: '対数の大小は、底をそろえて真数をくらべる。底が1より大きければ、真数の順と同じになる。',
+      pitfall: '底がちがうまま、真数の $8,\\ 3,\\ 25$ だけをくらべない。',
+    },
+    {
+      id: 'mx-explog-13', unit: 'explog', level: 'standard', pattern: 'digits',
+      text: 'ある池の水草は、1日ごとに面積が $1.2$ 倍になる。$\\log_{10}2=0.3010,\\ \\log_{10}3=0.4771$ とする。',
+      parts: [
+        { q: '$\\log_{10}1.2$ の値を求めなさい。', answer: '0.0[ア]' },
+        { q: '水草の面積が、はじめて最初の $10$ 倍をこえるのは何日後か。', answer: '[イ]\\ \\text{日後}' },
+      ],
+      boxes: { ア: 791, イ: 13 },
+      solution: [
+        { text: '$1.2=\\dfrac{2^2\\times3}{10}$ と表す。', math: '\\log_{10}1.2=2\\times0.3010+0.4771-1=0.0791' },
+        { text: '$n$ 日後に $1.2^n$ 倍になる。', math: '1.2^n>10,\\quad n\\log_{10}1.2>1' },
+        { text: '$n>\\dfrac{1}{0.0791}=12.6\\ldots$ なので、最小の自然数は $13$。' },
+      ],
+      point: 'くり返し同じ倍率をかける問題は、両辺の常用対数をとって、指数を前に出す。',
+      pitfall: '$12.6$ を四捨五入ではなく、「はじめてこえる」のは次の整数と考える。',
+    },
+    {
+      id: 'mx-explog-14', unit: 'explog', level: 'standard', pattern: 'maxmin',
+      text: '関数 $y=4^x+4^{-x}-6(2^x+2^{-x})+10$ について、$t=2^x+2^{-x}$ とおく。',
+      parts: [
+        { q: '$t$ のとりうる値の範囲を求めなさい。', answer: 't\\geqq[ア]' },
+        { q: '$y$ を $t$ の式で表しなさい。', answer: 'y=t^2-6t+[イ]' },
+        { q: '$y$ の最小値を求めなさい。', answer: '[ウ]' },
+      ],
+      boxes: { ア: 2, イ: 8, ウ: -1 },
+      solution: [
+        { text: '相加平均と相乗平均の関係から', math: 't=2^x+2^{-x}\\geqq2\\sqrt{2^x\\cdot2^{-x}}=2' },
+        { text: '$t^2=4^x+2+4^{-x}$ なので', math: 'y=(t^2-2)-6t+10=t^2-6t+8' },
+        { text: '$y=(t-3)^2-1$ で、$t=3$ は $t\\geqq2$ に入る。', math: '\\text{最小値}\\ -1' },
+      ],
+      point: '$2^x+2^{-x}$ を $t$ とおくと、$4^x+4^{-x}=t^2-2$。$t$ の範囲は相加平均と相乗平均の関係で決める。',
+      pitfall: '$t$ の範囲を $t>0$ としない。$t$ は $2$ 以上。',
+    },
+    {
+      id: 'mx-diff-09', unit: 'diff', level: 'basic', pattern: 'derivative',
+      text: '関数 $f(x)=2(x+1)(x-3)$ について答えなさい。',
+      parts: [
+        { q: '$f\'(x)$ を求めなさい。', answer: 'f\'(x)=[ア]x-[イ]' },
+        { q: '$f\'(x)=0$ となる $x$ の値を求めなさい。', answer: 'x=[ウ]' },
+        { q: '$f\'(3)$ の値を求めなさい。', answer: 'f\'(3)=[エ]' },
+      ],
+      boxes: { ア: 4, イ: 4, ウ: 1, エ: 8 },
+      solution: [
+        { text: '展開してから微分する。', math: 'f(x)=2x^2-4x-6,\\quad f\'(x)=4x-4' },
+        { text: '$4x-4=0$ から $x=1$。', math: 'f\'(3)=12-4=8' },
+      ],
+      point: '積の形の整式は、まず展開してから項ごとに微分する。',
+      pitfall: '$(x+1)$ と $(x-3)$ を別々に微分してかけない。',
+    },
+    {
+      id: 'mx-diff-10', unit: 'diff', level: 'standard', pattern: 'tangent',
+      text: '点 $(1,\\ 0)$ から放物線 $y=x^2+3$ に引いた2本の接線の方程式を求めなさい。',
+      parts: [
+        { q: '接点の $x$ 座標が負のもの', answer: 'y=[ア]x+[イ]' },
+        { q: '接点の $x$ 座標が正のもの', answer: 'y=[ウ]x-[エ]' },
+      ],
+      boxes: { ア: -2, イ: 2, ウ: 6, エ: 6 },
+      solution: [
+        { text: '接点を $(t,\\ t^2+3)$ とすると、接線は', math: 'y=2t(x-t)+t^2+3=2tx-t^2+3' },
+        { text: '点 $(1,\\ 0)$ を通るので', math: '0=2t-t^2+3,\\quad t^2-2t-3=0,\\quad t=-1,\\ 3' },
+        { text: '$t=-1$ のとき $y=-2x+2$、$t=3$ のとき $y=6x-6$。' },
+      ],
+      point: '曲線上にない点から引く接線は、接点の $x$ 座標を $t$ とおき、通る点の条件から $t$ を決める。',
+      pitfall: '点 $(1,\\ 0)$ は放物線上の点ではない。$x=1$ での接線を求めない。',
+    },
+    {
+      id: 'mx-diff-11', unit: 'diff', level: 'standard', pattern: 'extremum',
+      text: '関数 $f(x)=x^3+ax^2+bx+4$ が $x=-1$ と $x=3$ で極値をとる。',
+      parts: [
+        { q: '定数 $a,\\ b$ の値を求めなさい。', answer: 'a=[ア],\\quad b=[イ]' },
+        { q: '極大値と極小値を求めなさい。', answer: '\\text{極大値}\\ [ウ],\\quad\\text{極小値}\\ [エ]' },
+      ],
+      boxes: { ア: -3, イ: -9, ウ: 9, エ: -23 },
+      solution: [
+        { text: '$f\'(x)=3x^2+2ax+b$ は、$x=-1,\\ 3$ で $0$ になる。', math: 'f\'(x)=3(x+1)(x-3)=3x^2-6x-9' },
+        { text: '係数をくらべて $a=-3,\\ b=-9$。' },
+        { text: '$f\'(x)$ の符号は $x=-1$ の前後で正から負、$x=3$ の前後で負から正。', math: 'f(-1)=9,\\quad f(3)=-23' },
+      ],
+      point: '極値をとる $x$ の値は $f\'(x)=0$ の解。2つともわかっていれば $f\'(x)$ が因数分解の形で書ける。',
+      pitfall: '$f\'(x)$ の $x^2$ の係数は $3$。$(x+1)(x-3)$ とくらべるとき、$3$ をかけ忘れない。',
+    },
+    {
+      id: 'mx-diff-12', unit: 'diff', level: 'standard', pattern: 'maxmin',
+      text: '関数 $f(x)=2x^3-9x^2+12x+1$ について答えなさい。',
+      parts: [
+        { q: '$0\\leqq x\\leqq3$ における最大値と最小値を求めなさい。', answer: '\\text{最大値}\\ [ア],\\quad\\text{最小値}\\ [イ]' },
+        { q: '$a>0$ とする。$0\\leqq x\\leqq a$ における最大値が $6$ となるような $a$ の値の範囲を求めなさい。', answer: '[ウ]\\leqq a\\leqq\\dfrac{[エ]}{2}' },
+      ],
+      boxes: { ア: 10, イ: 1, ウ: 1, エ: 5 },
+      solution: [
+        { text: '$f\'(x)=6(x-1)(x-2)$。極大値 $f(1)=6$、極小値 $f(2)=5$。' },
+        { text: '端の値 $f(0)=1,\\ f(3)=10$ とくらべる。' },
+        { text: '$f(x)=6$ となる $x$ は', math: '2x^3-9x^2+12x-5=(x-1)^2(2x-5)=0,\\quad x=1,\\ \\dfrac{5}{2}' },
+        { text: '$a<1$ では最大値が $6$ より小さく、$a>\\dfrac{5}{2}$ では $6$ より大きくなる。' },
+      ],
+      point: '区間に文字があるときは、極大値と同じ高さになる点をさがし、そこまでなら極大値が最大値になる。',
+      pitfall: '$x=1$ で接しているので、$f(x)=6$ は $(x-1)^2$ を因数にもつ。',
+    },
+    {
+      id: 'mx-diff-13', unit: 'diff', level: 'standard', pattern: 'equation',
+      text: '曲線 $y=x^3-3x$ に、点 $(2,\\ d)$ から3本の接線が引けるような定数 $d$ の値の範囲を求めなさい。',
+      parts: [
+        { q: '接点の $x$ 座標を $t$ とするとき、$d$ を $t$ の式で表しなさい。', answer: 'd=[ア]t^3+[イ]t^2-6' },
+        { q: '$d$ の値の範囲を求めなさい。', answer: '[ウ]<d<[エ]' },
+      ],
+      boxes: { ア: -2, イ: 6, ウ: -6, エ: 2 },
+      solution: [
+        { text: '接線の方程式は', math: 'y=(3t^2-3)(x-t)+t^3-3t=(3t^2-3)x-2t^3' },
+        { text: '点 $(2,\\ d)$ を通るので', math: 'd=-2t^3+6t^2-6' },
+        { text: '接線が3本引けるのは、この $t$ の方程式が異なる3つの実数解をもつとき。$g(t)=-2t^3+6t^2-6$ の極値は $g(0)=-6,\\ g(2)=2$。', math: '-6<d<2' },
+      ],
+      point: '3次関数のグラフでは、接点がちがえば接線もちがう。接線の本数は、$t$ の方程式の実数解の個数に等しい。',
+      pitfall: '直線 $y=d$ が極値の高さを通るときは、接線は2本になる。等号はつかない。',
+    },
+    {
+      id: 'mx-integ-09', unit: 'integ', level: 'standard', pattern: 'indefinite',
+      text: '関数 $F(x)$ の導関数は $f(x)=-3x^2+12x$ で、$F(x)$ の極小値は $-5$ である。',
+      parts: [
+        { q: '$F(x)$ を求めなさい。', answer: 'F(x)=-x^3+[ア]x^2-[イ]' },
+        { q: '$F(x)$ の極大値を求めなさい。', answer: '[ウ]' },
+      ],
+      boxes: { ア: 6, イ: 5, ウ: 27 },
+      solution: [
+        { text: '不定積分を求める。', math: 'F(x)=-x^3+6x^2+C' },
+        { text: '$f(x)=-3x(x-4)$ なので、$x=0$ で極小、$x=4$ で極大。', math: 'F(0)=C=-5' },
+        { text: '$x=4$ を代入する。', math: 'F(4)=-64+96-5=27' },
+      ],
+      point: '不定積分には積分定数 $C$ がつく。極値などの条件から $C$ を決める。',
+      pitfall: '$x^3$ の係数が負なので、小さい方の $x=0$ で極小、大きい方の $x=4$ で極大になる。',
+    },
+    {
+      id: 'mx-integ-10', unit: 'integ', level: 'standard', pattern: 'definite',
+      text: '$x\\geqq0$ で、$G(x)=\\displaystyle\\int_0^x|t(t-3)|\\,dt$ とする。',
+      parts: [
+        { q: '$G(3)$ の値を求めなさい。', answer: '\\dfrac{[ア]}{2}' },
+        { q: '$G(4)$ の値を求めなさい。', answer: '\\dfrac{[イ]}{3}' },
+      ],
+      boxes: { ア: 9, イ: 19 },
+      solution: [
+        { text: '$0\\leqq t\\leqq3$ では $t(t-3)\\leqq0$ なので、$|t(t-3)|=-t^2+3t$。', math: 'G(3)=\\left[-\\dfrac{t^3}{3}+\\dfrac{3}{2}t^2\\right]_0^3=-9+\\dfrac{27}{2}=\\dfrac{9}{2}' },
+        { text: '$t\\geqq3$ では $|t(t-3)|=t^2-3t$。', math: '\\displaystyle\\int_3^4(t^2-3t)\\,dt=\\dfrac{37}{3}-\\dfrac{21}{2}=\\dfrac{11}{6}' },
+        { text: 'たす。', math: 'G(4)=\\dfrac{9}{2}+\\dfrac{11}{6}=\\dfrac{38}{6}=\\dfrac{19}{3}' },
+      ],
+      point: '絶対値をふくむ定積分は、中の符号が変わるところで積分区間を分ける。',
+      pitfall: '$\\displaystyle\\int_0^4(t^2-3t)\\,dt$ の絶対値をとるだけでは求められない。',
+    },
+    {
+      id: 'mx-integ-11', unit: 'integ', level: 'standard', pattern: 'area',
+      text: '放物線 $y=x^2$ 上の2点 $(-1,\\ 1)$、$(3,\\ 9)$ における接線を、それぞれ $\\ell_1,\\ \\ell_2$ とする。',
+      parts: [
+        { q: '$\\ell_1$ と $\\ell_2$ の交点の座標を求めなさい。', answer: '([ア],\\ [イ])' },
+        { q: '放物線と $\\ell_1,\\ \\ell_2$ で囲まれた部分の面積を求めなさい。', answer: '\\dfrac{[ウ]}{3}' },
+      ],
+      boxes: { ア: 1, イ: -3, ウ: 16 },
+      solution: [
+        { text: '接線の方程式は', math: '\\ell_1:\\ y=-2x-1,\\quad\\ell_2:\\ y=6x-9' },
+        { text: '連立して $x=1,\\ y=-3$。' },
+        { text: '放物線と接線の差は $(x+1)^2$ と $(x-3)^2$ になる。', math: '\\displaystyle\\int_{-1}^1(x+1)^2\\,dx+\\int_1^3(x-3)^2\\,dx=\\dfrac{8}{3}+\\dfrac{8}{3}=\\dfrac{16}{3}' },
+      ],
+      point: '放物線と接線の差は、$(x-\\text{接点})^2$ の形になる。展開せずに積分できる。',
+      pitfall: '下側の直線は交点 $x=1$ で入れかわる。1つの式で積分しない。',
+    },
+    {
+      id: 'mx-integ-12', unit: 'integ', level: 'standard', pattern: 'function',
+      text: '関数 $f(x)$ が $\\displaystyle\\int_0^xf(t)\\,dt=\\dfrac{1}{4}x^4+ax^3+bx^2+c$ を満たし、$x=2$ で極大値、$x=4$ で極小値をとる。',
+      parts: [
+        { q: '定数 $a,\\ b,\\ c$ の値を求めなさい。', answer: 'a=[ア],\\quad b=[イ],\\quad c=[ウ]' },
+        { q: '$f(x)$ の極大値を求めなさい。', answer: '[エ]' },
+      ],
+      boxes: { ア: -3, イ: 12, ウ: 0, エ: 20 },
+      solution: [
+        { text: '$x=0$ を代入すると左辺は $0$ なので $c=0$。' },
+        { text: '両辺を $x$ で微分する。', math: 'f(x)=x^3+3ax^2+2bx,\\quad f\'(x)=3x^2+6ax+2b' },
+        { text: '$f\'(x)=0$ の解が $2,\\ 4$ なので', math: 'f\'(x)=3(x-2)(x-4)=3x^2-18x+24' },
+        { text: '係数をくらべて $a=-3,\\ b=12$。', math: 'f(2)=8-36+48=20' },
+      ],
+      point: '$\\dfrac{d}{dx}\\displaystyle\\int_0^xf(t)\\,dt=f(x)$。上の端と下の端が等しくなる値を代入すると、定数がわかる。',
+      pitfall: '$f(x)$ は1回、$f\'(x)$ は2回微分した式。どちらの係数をくらべているかを確かめる。',
     },
   ],
 }

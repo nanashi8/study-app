@@ -199,3 +199,16 @@ export function seeded(seed = 1) {
     return s / 2 ** 32
   }
 }
+
+/** 値の並びを、解答欄の名前（ア・イ・ウ…）の順の組にする。 */
+export const byLabel = (values) => Object.fromEntries(values.map((value, index) => ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ', 'サ', 'シ'][index]).map((label, index) => [label, values[index]]))
+
+/** 正しい選択肢の番号。正しいものがちょうど1つでなければ止める。 */
+export function onlyTrue(list) {
+  const hits = list.flatMap((ok, index) => (ok ? [index] : []))
+  if (hits.length !== 1) throw new Error(`正しい選択肢が ${hits.length} つ`)
+  return hits[0]
+}
+
+/** 点 p から直線 ab までの距離（図の点が線の上にあるかを確かめる）。 */
+export const PtoLine = (p, a, b) => Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) / dist(a, b)

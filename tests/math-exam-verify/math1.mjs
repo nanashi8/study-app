@@ -1,6 +1,6 @@
 // 数Iの入試演習の検算。問題文の条件だけから欄の値を計算する（教材の答えは見ない）。
 import {
-  angleDeg, assert, assertNear, combinations, dist, extremes, int, mean, near, q, range, realRoots, simplifySqrt,
+  angleDeg, assert, assertNear, byLabel, combinations, dist, extremes, int, mean, near, onlyTrue, product, q, quartiles, range, realRoots, simplifySqrt,
 } from './helpers.mjs'
 
 function onlyOption(checks, message) {
@@ -302,6 +302,33 @@ export const answers = {
     const p = q(count, 2 ** 10)
     return { ア: p.n, イ: p.d, ウ: p.value < 0.05 ? 0 : 1 }
   },
+
+  // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+  'mx-realexpr-09': () => byLabel((() => { const f = (x, y) => 3 * x * x + 6 * x * y + 3 * y * y - x - y - 2; const [r1, r2] = realRoots((t) => f(t, 0), -5, 5); const [a, b, c, d] = [3, 3, int(-3 * r1), int(r2)]; for (const [x, y] of product(range(-3, 3), range(-3, 3))) assertNear((a * x + b * y + c) * (x + y - d), f(x, y), '積'); return [a, b, c, d] })()),
+  'mx-realexpr-10': () => byLabel((() => { const v = 1 / (Math.sqrt(10) - 3); const a = Math.floor(v); const b = v - a; return [a, int(b * b + 6 * b)] })()),
+  'mx-realexpr-11': () => byLabel((() => { const P = (x) => Math.abs(x + 1) + Math.abs(x - 4); const line = (a, b) => { const m = (P(b) - P(a)) / (b - a); return [m, P(a) - m * a] }; const [l, c, r] = [line(-9, -5), line(0, 3), line(6, 9)]; assert(c[0] === 0, '真ん中'); return [...l, c[1], r[0], -r[1]] })()),
+  'mx-realexpr-12': () => byLabel((() => { const lo = (a) => (a + 4) / 2; const hi = (a) => (2 * a - 1) / 3; const a0 = realRoots((a) => hi(a) - lo(a), -100, 100)[0]; assert(hi(20) > lo(20) && hi(0) < lo(0), '向き'); return [int(a0), int(lo(a0))] })()),
+  'mx-setlogic-09': () => byLabel((() => { const U = range(1, 60); return [U.filter((x) => x % 3 === 0 && x % 4 !== 0).length, U.filter((x) => x % 3 === 0 || x % 4 === 0 || x % 5 === 0).length] })()),
+  'mx-setlogic-10': () => byLabel((() => { const g = range(-20, 40).map((k) => k / 4); const pairs = product(g, g); const kind = (p, r) => { const s = pairs.every((z) => !p(z) || r(z)); const n = pairs.every((z) => !r(z) || p(z)); return s && n ? 2 : s ? 1 : n ? 0 : 3 }; return [kind(([x, y]) => x > 0 && y > 0, ([x, y]) => x + y > 0 && x * y > 0), kind(([x, y]) => x > 1 && y > 1, ([x, y]) => x + y > 2 && x * y > 1)] })()),
+  'mx-setlogic-11': () => byLabel((() => { const g = range(-12, 24).map((k) => k / 2); const ps = product(g, g); const all = (p, r) => ps.every((z) => !p(z) || r(z)); const P = ([x, y]) => x + y > 4; const Q0 = ([x, y]) => x > 2 || y > 2; const cand = [[Q0, P], [([x, y]) => x <= 2 && y <= 2, ([x, y]) => x + y <= 4], [([x, y]) => x <= 2 || y <= 2, ([x, y]) => x + y <= 4]]; return [onlyTrue(cand.map(([a, b]) => ps.every((z) => a(z) === !Q0(z) && b(z) === !P(z)))), all(P, Q0) ? 0 : 1, all(Q0, P) ? 0 : 1] })()),
+  'mx-setlogic-12': () => byLabel((() => { const r = Math.sqrt(3); const h = product(range(-20, 20), range(-20, 20)).filter(([p, w]) => near((2 + r) * p + (1 - r) * w, 8 + r)); assert(h.length === 1, 'p,q'); return [0, ...h[0]] })()),
+  'mx-qfn-09': () => byLabel((() => { const f = (x) => 3 * (x + 2) ** 2 - 5; return [-2, -5, (f(1) - f(-1)) / 2, f(0)] })()),
+  'mx-qfn-10': () => byLabel((() => { const f = (x) => (x - 80) * (-4 * x + 800); const xs = range(80, 200); const best = xs.reduce((a, b) => (f(b) > f(a) ? b : a)); return [best, f(best), Math.max(...range(80, 130).map(f))] })()),
+  'mx-qfn-11': () => byLabel((() => { const h = product(range(-9, 9).filter((a) => a), range(-60, 60)).filter(([a, s]) => 9 * a + s === -4 && 4 * a + s === 1); assert(h.length === 1 && h[0][0] < 0, '決定'); const [a, s] = h[0]; return [a, -6 * a, 9 * a + s, s] })()),
+  'mx-qfn-12': () => byLabel((() => { const sol = (a) => realRoots((x) => x * x + a * x - 6 * a * a, -50, 50); const [p, m] = [sol(1), sol(-1)]; return [int(p[0]), int(p[1]), int(-m[0]), int(-m[1])] })()),
+  'mx-qfn-13': () => byLabel((() => { const min = (a) => a + 8 - 9 / a; const a0 = realRoots(min, 0.05, 50)[0]; assert(range(-3000, -1).every((k) => { const a = k / 100; return a * 1e6 - 6000 + a + 8 < 0 }), '負のa'); return [int(a0), int(realRoots((a) => min(a) - 8, 0.05, 50)[0])] })()),
+  'mx-trig-09': () => byLabel((() => { const t = Math.PI - Math.asin(2 / 3); return [int((3 * Math.cos(t)) ** 2), int((Math.tan(Math.PI - t) * 5) / Math.sqrt(5))] })()),
+  'mx-trig-10': () => byLabel((() => { const d = (3 * Math.SQRT2) / Math.sin((120 * Math.PI) / 180); return [int((d / 2) ** 2), int((d * Math.sin(Math.PI / 4)) / Math.sqrt(3))] })()),
+  'mx-trig-11': () => byLabel((() => { const ok = range(1, 30).filter((n) => n < 13 && n > 3); const cos = (n) => (64 + 25 - n * n) / 80; return [int((Math.acos(cos(7)) * 180) / Math.PI), ok.filter((n) => cos(n) < 0).length] })()),
+  'mx-trig-12': () => byLabel((() => { const c = (d) => Math.cos((d * Math.PI) / 180); const ac = Math.sqrt(34 - 30 * c(120)); const x = realRoots((t) => t * t + 25 - 10 * t * c(60) - ac * ac, 0.01, 50)[0]; const s = Math.sin(Math.PI / 3) / 2; return [int(ac), int(x), int(((15 + 5 * x) * s * 4) / Math.sqrt(3))] })()),
+  'mx-trig-13': () => byLabel((() => { const t = (d) => Math.tan((d * Math.PI) / 180); const h = 2400 / (1 / t(30) - 1 / t(60)); return [200 * 12, int(h / Math.sqrt(3))] })()),
+  'mx-dataI-09': () => byLabel((() => { const h = product(range(-30, 30), range(-30, 30)).filter(([a, b]) => a < b && near(mean([1, 3, a, b]), 4) && near(variance([1, 3, a, b]), 5)); assert(h.length === 1, 'a,b'); return h[0] })()),
+  'mx-dataI-10': () => byLabel((() => { // 標準偏差3・4、相関係数0.5 になるデータを作って確かめる
+      const u = [1, 1, -1, -1]; const v = [1, -1, 1, -1]; const xs = u.map((k) => 3 * k); const ys = u.map((k, i) => 4 * (0.5 * k + Math.sqrt(0.75) * v[i]))
+      return [int(mean(xs.map((x, i) => x * ys[i]))), int(variance(xs.map((x, i) => x + ys[i]))), int(variance(xs.map((x, i) => x - ys[i])))] })()),
+  'mx-dataI-11': () => byLabel((() => { const u = [1, 1, -1, -1]; const v = [1, -1, 1, -1]; const r = 5.4 / 7.2; const xs = u.map((k) => 1.8 * k); const ys = u.map((k, i) => 4 * (r * k + Math.sqrt(1 - r * r) * v[i])); const cor = (a, b) => (mean(a.map((x, i) => x * b[i])) - mean(a) * mean(b)) / Math.sqrt(variance(a) * variance(b)); return [int(cor(xs, ys) * 100), int(cor(xs, ys.map((y) => y / 60)) * 100)] })()),
+  'mx-dataI-12': () => byLabel((() => { const d = [21, 24, 25, 27, 28, 30, 31, 33, 34, 36, 38, 52]; const [a, , c] = quartiles(d); const w = 1.5 * (c - a); return [a, c, d.filter((x) => x <= a - w || x >= c + w).length] })()),
+  'mx-dataI-13': () => byLabel((() => { const t = { 13: 74, 14: 37, 15: 15, 16: 5, 17: 1, 18: 0 }; const tail = (k) => Object.entries(t).reduce((s, [n, c]) => s + (Number(n) >= k ? c : 0), 0) / 1000; const p = tail(15); return [Math.floor(p * 100), Math.round(p * 1000) % 10, p < 0.05 ? 0 : 1, [13, 14, 15, 16, 17].find((k) => tail(k) < 0.05)] })()),
 }
 
 // 図の点・長さ・角が問題の条件と合うか。
@@ -315,5 +342,9 @@ export const figures = {
   },
   'mx-dataI-03': (f) => {
     assert(f.dots.length === 10, '点の数')
+  },
+  'mx-trig-13': (f) => {
+    assertNear(angleDeg(f.points.O, f.points.K, f.points.P), 60, '60°')
+    assertNear(angleDeg(f.points.O, f.points.K, f.points.Q), 30, '30°')
   },
 }

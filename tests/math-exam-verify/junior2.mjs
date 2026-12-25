@@ -1,6 +1,6 @@
 // 中2の入試演習の検算。問題文の条件だけから欄の値を計算する（教材の答えは見ない）。
 import {
-  angleDeg, assert, assertNear, combinations, dist, gcd, int, median, permutations, product, q, quartiles, range,
+  angleDeg, assert, assertNear, byLabel, combinations, dist, gcd, int, median, near, onlyTrue, permutations, polygonArea, product, q, quartiles, range, realRoots,
 } from './helpers.mjs'
 
 const DICE = range(1, 6)
@@ -276,6 +276,47 @@ export const answers = {
     const [, , q3] = quartiles([3, 5, 7, a, 10, 12, 14, 16])
     return { ア: a, イ: int(q3) }
   },
+
+  // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+  'mx-calc2-09': () => byLabel((() => { const f = (x, y) => ((3 / 4) * x * x * y) / ((-1 / 8) * x * y * y) * 2 * y * y; assertNear(f(2, 3) / 6, f(5, 7) / 35, '形'); return [int(f(2, 3) / 6)] })()),
+  'mx-calc2-10': () => byLabel((() => { const [a, b] = [-2, 5]; return [int((8 * a * a * b - 12 * a * b * b) / (4 * a * b))] })()),
+  'mx-calc2-11': () => byLabel((() => { const f = (a, b) => (2 * a + b) / 5; const [p, r] = [5, 2]; for (const [a, b] of product([1, 4, -3], [2, 7])) assertNear((p * f(a, b) - b) / r, a, '解いた式'); return [p, r] })()),
+  'mx-calc2-12': () => byLabel((() => { const ns = range(1000, 9999).filter((n) => { const d = String(n); return d[0] === d[1] && d[2] === d[3] })
+      assert(ns.every((n) => n % 11 === 0), '11の倍数')
+      return [1100, 1133 - 1122, 1100 / 11, ns.filter((n) => n % 9 === 0).length] })()),
+  'mx-simul-09': () => byLabel((() => { const hits = product(range(-20, 20), range(-20, 20)).filter(([x, y]) => 2 * x + 3 * y + 6 === 5 && 3 * x + 2 * y - 1 === 5); assert(hits.length === 1, '解'); return hits[0] })()),
+  'mx-simul-10': () => byLabel((() => { const hits = range(-20, 20).filter((y) => 3 * 4 - y === 11); return [4 + 2 * hits[0], hits[0]] })()),
+  'mx-simul-11': () => byLabel((() => { const hits = range(0, 30).filter((x) => near(2 * 0.6 * x + 3 * 0.3 * (30 - x), 33)); assert(hits.length === 1, '解'); return [hits[0], 30 - hits[0]] })()),
+  'mx-lin-09': () => byLabel((() => { const m = (-5 - 7) / (4 + 2); const b = 7 + 2 * m; return [m, b, (1 - b) / m] })()),
+  'mx-lin-10': () => byLabel((() => { const a = (-5 - 13) / (4 + 2); const b = 13 + 2 * a; const ys = range(-2, 4).map((x) => a * x + b); assert(a < 0 && Math.min(...ys) === -5 && Math.max(...ys) === 13, '変域'); return [a, b] })()),
+  'mx-lin-11': () => byLabel((() => { const hit = range(-1000, 1000).map((k) => k / 100).filter((a) => (7 - (2 * a + 1)) * (3 - (4 * a + 1)) <= 1e-9); return [int(1 / Math.min(...hit)), int(Math.max(...hit))] })()),
+  'mx-lin-12': () => byLabel((() => { const t = realRoots((x) => polygonArea([[0, 0], [12, 0], [x, 6 - x / 2]]) - 2 * polygonArea([[0, 0], [0, 6], [x, 6 - x / 2]]), 0.1, 11.9)[0]; return [6 / 0.5, 6, int(t), int(6 - t / 2)] })()),
+  'mx-lin-13': () => byLabel((() => { const m = (52 - 20) / 4; const t = (100 - 20) / m; return [m, t, 20 + 5 * t] })()),
+  'mx-angle-09': () => byLabel([65 - (70 - 30)]),
+  'mx-angle-10': () => byLabel((() => { const t = Math.tan((28 * Math.PI) / 180); const F = [t / Math.tan((56 * Math.PI) / 180), t]; return [int(angleDeg([0, 0], [0, 1], F)), int(angleDeg(F, [0, 0], [1, t]))] })()),
+  'mx-angle-11': () => byLabel((() => { const n = range(3, 60).find((k) => 180 * (k - 2) === 360 * 6); return [n, range(1, n - 1).filter((i) => i !== 1 && i !== n - 1).length] })()),
+  'mx-angle-12': () => byLabel((() => { const E = [2, 2 * Math.sqrt(3)]; return [int(angleDeg([0, 4], [0, 0], E)), int(angleDeg(E, [0, 4], [4, 4]))] })()),
+  'mx-congr-09': () => byLabel((() => { const [B, D] = [[5, 3], [-3, 5]]; assertNear(B[0] * D[0] + B[1] * D[1], 0, '直角'); return [0, B[0] - D[0]] })()),
+  'mx-congr-10': () => byLabel((() => { const A = [3, 3 * Math.sqrt(3)]; const D = [2, 0]; const t = Math.PI / 3; const v = [D[0] - A[0], D[1] - A[1]]
+      const E = [A[0] + v[0] * Math.cos(t) - v[1] * Math.sin(t), A[1] + v[0] * Math.sin(t) + v[1] * Math.cos(t)]
+      const s = angleDeg(A, [6, 0], D)
+      const first = onlyTrue([angleDeg([0, 0], A, D), s, angleDeg(A, [6, 0], E)].map((x) => near(60 - x, angleDeg(A, [0, 0], D)) && near(60 - x, angleDeg(A, [6, 0], E))))
+      return [first, 0, int(angleDeg([6, 0], A, E))] })()),
+  'mx-congr-11': () => byLabel((() => { const b = (180 - 48) / 2; return [b - (180 - 2 * b)] })()),
+  'mx-congr-12': () => byLabel((() => { const [A, B, C, D] = [[2, 4], [0, 0], [7, 0], [9, 4]]; const E = [2.25, 1]; const F = [6.75, 3]
+      const midpoint = near((E[0] + F[0]) / 2, 4.5) && near((A[0] + C[0]) / 2, 4.5) && near((E[1] + F[1]) / 2, 2)
+      return [onlyTrue([near(dist(A, E), dist(E, C)), near(angleDeg(A, E, F), 90), midpoint]), int((56 * polygonArea([A, E, C, F])) / polygonArea([A, B, C, D]))] })()),
+  'mx-prob-09': () => byLabel((() => { const c = product(range(1, 6), range(1, 6)).filter(([a, b]) => (a * b) % 6 === 0).length; const g = gcd(c, 36); return [c / g, 36 / g] })()),
+  'mx-prob-10': () => byLabel((() => { const all = product([0, 1], [0, 1], [0, 1], [0, 1]); const c = all.filter(([a, b, d, e]) => 100 * a + 50 * (b + d + e) >= 100).length; const g = gcd(c, all.length); return [c / g, all.length / g] })()),
+  'mx-prob-11': () => byLabel((() => { const balls = ['r', 'r', 'r', 'w', 'w', 'b']; const pairs = combinations(range(0, 5), 2); const c = pairs.filter(([i, j]) => balls[i] !== balls[j]).length; const g = gcd(c, pairs.length); return [c / g, pairs.length / g] })()),
+  'mx-prob-12': () => byLabel((() => { const all = permutations(['b1', 'b2', 'b3', 'g1', 'g2', 'g3'], 2); const c = all.filter((p) => p.some((x) => x[0] === 'b')).length; const g = gcd(c, all.length); return [all.length, c / g, all.length / g] })()),
+  'mx-prob-13': () => byLabel((() => { const move = (d) => (d % 2 ? -d : d); const all = product(range(1, 6), range(1, 6)).map(([a, b]) => move(a) + move(b))
+      const p = (t) => { const c = all.filter(t).length; const g = gcd(c, 36); return [c / g, 36 / g] }
+      return [...p((x) => x === 1), ...p((x) => x > 0)] })()),
+  'mx-data2-09': () => byLabel((() => { const hits = product(range(5, 8), range(14, 18)).filter(([a, b]) => { const s = quartiles([3, 5, a, 8, 10, 13, 14, b, 18, 20]); const v = Array.isArray(s) ? s : [s.q1, s.q2, s.q3]; return v[0] === 6 && v[2] - v[0] === 10 }); assert(hits.length === 1, 'a,b'); return [...hits[0], Math.floor((10 + 13) / 2)] })()),
+  'mx-data2-10': () => byLabel((() => { const iqr = (d) => { const s = quartiles(d); const v = Array.isArray(s) ? s : [s.q1, s.q2, s.q3]; return v[2] - v[0] }; const d = [24, 26, 28, 30, 31, 33, 35, 37, 40]; const e = [...d.slice(0, 8), 46]; return [iqr(d), Math.max(...e) - Math.min(...e), iqr(e)] })()),
+  'mx-data2-11': () => byLabel((() => { const n = 35; const m = (n + 1) / 2; const h = (m - 1 + 1) / 2; return [m + h, m + h - h + 1] })()),
+  'mx-data2-12': () => byLabel((() => { const med = [18, 21, 19]; return [onlyTrue(med.map((x) => x >= 20)), 26 - 15] })()),
 }
 
 // 図の点・長さ・角が問題の条件と合うか。
@@ -403,5 +444,59 @@ export const figures = {
   'mx-data2-07': (f) => {
     const boxes = f.polygons.map((polygon) => [polygon.pts[0][0], polygon.pts[1][0]])
     assert(JSON.stringify(boxes) === JSON.stringify([[55, 70], [50, 80]]), `箱の位置 ${JSON.stringify(boxes)}`)
+  },
+  'mx-lin-11': (f) => {
+    assertNear((f.points.A[1] - f.points.P[1]) / f.points.A[0], 3, 'Aを通る傾き')
+    assertNear((f.points.B[1] - f.points.P[1]) / f.points.B[0], 0.5, 'Bを通る傾き')
+  },
+  'mx-lin-12': (f) => {
+    assertNear(f.points.P[1], -f.points.P[0] / 2 + 6, 'Pがℓ上')
+    assertNear(polygonArea([f.points.O, f.points.A, f.points.P]), 2 * polygonArea([f.points.O, f.points.B, f.points.P]), '面積の比')
+  },
+  'mx-angle-09': (f) => {
+    assertNear(angleDeg(f.points.A, f.points.P, [5, 5]), 30, 'Aの角')
+    assertNear(angleDeg(f.points.P, f.points.A, f.points.Q), 70, 'Pの角')
+    assertNear(angleDeg(f.points.Q, f.points.P, f.points.B), 65, 'Qの角')
+    assertNear(angleDeg(f.points.B, f.points.Q, [0, 0]), 25, 'xの角')
+  },
+  'mx-angle-10': (f) => {
+    assertNear(angleDeg(f.points.B, f.points.C, f.points.D), 28, 'DBC')
+    assertNear(angleDeg(f.points.B, f.points.D, f.points.E), 28, 'DBE')
+    assertNear(dist(f.points.D, f.points.E), dist(f.points.D, f.points.C), '折り返した辺')
+    assertNear(angleDeg(f.points.B, f.points.A, f.points.E), 34, 'ABE')
+    assertNear(angleDeg(f.points.F, f.points.B, f.points.D), 124, 'BFD')
+  },
+  'mx-angle-12': (f) => {
+    assertNear(dist(f.points.E, f.points.B), 4, '正三角形')
+    assertNear(angleDeg(f.points.A, f.points.B, f.points.E), 75, 'BAE')
+    assertNear(angleDeg(f.points.E, f.points.A, f.points.D), 150, 'AED')
+  },
+  'mx-congr-09': (f) => {
+    assertNear(dist(f.points.A, f.points.B), dist(f.points.A, f.points.D), '正方形の辺')
+    assertNear(angleDeg(f.points.A, f.points.B, f.points.D), 90, '正方形の角')
+    assertNear(dist(f.points.B, f.points.F), 3, 'BF')
+    assertNear(dist(f.points.D, f.points.G), 5, 'DG')
+  },
+  'mx-congr-10': (f) => {
+    assertNear(dist(f.points.A, f.points.D), dist(f.points.A, f.points.E), 'AD=AE')
+    assertNear(angleDeg(f.points.A, f.points.D, f.points.E), 60, '正三角形')
+    assertNear(dist(f.points.B, f.points.D), dist(f.points.C, f.points.E), 'BD=CE')
+  },
+  'mx-congr-11': (f) => {
+    assertNear(dist(f.points.B, f.points.D), 4, 'BD=BC')
+    assertNear(angleDeg(f.points.A, f.points.B, f.points.C), 48, 'A')
+    assertNear(angleDeg(f.points.B, f.points.A, f.points.D), 18, 'ABD')
+  },
+  'mx-congr-12': (f) => {
+    assertNear(dist(f.points.B, f.points.E), dist(f.points.D, f.points.F), 'BE=DF')
+    assertNear(polygonArea([f.points.A, f.points.E, f.points.C, f.points.F]), polygonArea([f.points.A, f.points.B, f.points.C, f.points.D]) / 2, '面積')
+  },
+  'mx-data2-11': (f) => {
+    assertNear(f.polygons[0].pts[0][0], 20, '第1四分位数')
+    assertNear(f.polygons[0].pts[1][0], 45, '第3四分位数')
+  },
+  'mx-data2-12': (f) => {
+    const boxes = f.polygons.map((p) => [p.pts[0][0], p.pts[1][0]])
+    assert(JSON.stringify(boxes) === JSON.stringify([[14, 23], [16, 25], [15, 26]]), '箱の位置')
   },
 }

@@ -347,5 +347,249 @@ export const MATH_EXAM_MATH3 = {
       point: '2曲線の間を回転させると、穴のあいた立体になる。断面は円から円を除いた形。',
       pitfall: '$\\pi\\displaystyle\\int_0^1(x-x^2)^2\\,dx$ としない。引いてから2乗するのではなく、それぞれを2乗してから引く。',
     },
+
+    // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+    {
+      id: 'mx-limit-09', unit: 'limit', level: 'basic', pattern: 'sequence',
+      text: '次の極限を求めなさい。',
+      parts: [
+        { q: '$\\displaystyle\\lim_{n\\to\\infty}\\dfrac{3^n-5^{n+1}}{5^n+2^n}$', answer: '[ア]' },
+        { q: '$\\displaystyle\\lim_{n\\to\\infty}n(\\sqrt{n^2+6}-n)$', answer: '[イ]' },
+      ],
+      boxes: { ア: -5, イ: 3 },
+      solution: [
+        { text: '分母と分子を $5^n$ でわる。', math: '\\dfrac{\\left(\\frac{3}{5}\\right)^n-5}{1+\\left(\\frac{2}{5}\\right)^n}\\to\\dfrac{0-5}{1+0}=-5' },
+        { text: '分母と分子に $\\sqrt{n^2+6}+n$ をかける。', math: '\\dfrac{6n}{\\sqrt{n^2+6}+n}=\\dfrac{6}{\\sqrt{1+\\frac{6}{n^2}}+1}\\to\\dfrac{6}{2}=3' },
+      ],
+      point: '指数の数列は、底がいちばん大きい項でわる。$|r|<1$ なら $r^n\\to0$。',
+      pitfall: '$\\infty-\\infty$ の形や $\\infty\\times0$ の形は、そのままでは求められない。',
+    },
+    {
+      id: 'mx-limit-10', unit: 'limit', level: 'standard', pattern: 'series',
+      text: '$a_n=2^n-(-1)^n$ とする。',
+      parts: [
+        { q: '無限級数 $\\displaystyle\\sum_{n=1}^{\\infty}\\dfrac{a_n}{3^n}$ の和を求めなさい。', answer: '\\dfrac{[ア]}{4}' },
+        { q: '無限級数 $\\displaystyle\\sum_{n=1}^{\\infty}\\dfrac{a_n}{2^n}$ について正しいものを、⓪・①から選びなさい。', answer: '[イ]' },
+      ],
+      boxes: { ア: 9, イ: 1 },
+      choices: {
+        イ: {
+          options: ['収束する', '発散する'],
+          notes: [
+            '一般項が $0$ に近づかないので、収束しない。',
+            '一般項は $1-\\left(-\\dfrac{1}{2}\\right)^n$ で、$1$ に近づく。$0$ に近づかない。',
+          ],
+        },
+      },
+      solution: [
+        { text: '2つの無限等比級数に分ける。', math: '\\displaystyle\\sum_{n=1}^{\\infty}\\left(\\dfrac{2}{3}\\right)^n-\\sum_{n=1}^{\\infty}\\left(-\\dfrac{1}{3}\\right)^n' },
+        { text: 'それぞれの和を求める。', math: '\\dfrac{\\frac{2}{3}}{1-\\frac{2}{3}}=2,\\quad\\dfrac{-\\frac{1}{3}}{1+\\frac{1}{3}}=-\\dfrac{1}{4}' },
+        { text: 'ひき算をする。', math: '2-\\left(-\\dfrac{1}{4}\\right)=\\dfrac{9}{4}' },
+        { text: '$\\dfrac{a_n}{2^n}=1-\\left(-\\dfrac{1}{2}\\right)^n\\to1$ なので、2つ目の級数は発散する。' },
+      ],
+      point: '一般項が $0$ に近づかない無限級数は、必ず発散する。',
+      pitfall: '$n=1$ から始まるので、等比級数の初項は $\\dfrac{2}{3}$ や $-\\dfrac{1}{3}$。$1$ ではない。',
+    },
+    {
+      id: 'mx-limit-11', unit: 'limit', level: 'basic', pattern: 'function',
+      text: '次の極限を求めなさい。',
+      parts: [
+        { q: '$\\displaystyle\\lim_{x\\to0}\\dfrac{1-\\cos4x}{x^2}$', answer: '[ア]' },
+        { q: '$\\displaystyle\\lim_{x\\to0}\\dfrac{x\\sin2x}{1-\\cos x}$', answer: '[イ]' },
+      ],
+      boxes: { ア: 8, イ: 4 },
+      solution: [
+        { text: '$1-\\cos4x=2\\sin^22x$ を使う。', math: '\\dfrac{2\\sin^22x}{x^2}=2\\left(\\dfrac{\\sin2x}{2x}\\right)^2\\times4\\to8' },
+        { text: '分母と分子に $1+\\cos x$ をかける。', math: '\\dfrac{x\\sin2x(1+\\cos x)}{\\sin^2x}=\\dfrac{\\sin2x}{x}\\cdot\\left(\\dfrac{x}{\\sin x}\\right)^2(1+\\cos x)' },
+        { text: '$\\dfrac{\\sin2x}{x}\\to2$、残りは $1\\times2$。', math: '2\\times1\\times2=4' },
+      ],
+      point: '三角関数の極限は $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin x}{x}=1$ が使える形に直す。',
+      pitfall: '$\\dfrac{\\sin2x}{x}$ の極限は $1$ ではなく $2$。',
+    },
+    {
+      id: 'mx-limit-12', unit: 'limit', level: 'standard', pattern: 'continuity',
+      text: '等式 $\\displaystyle\\lim_{x\\to\\infty}(\\sqrt{ax^2+bx}-2x)=3$ が成り立つように、定数 $a,\\ b$ の値を定めなさい。',
+      parts: [
+        { answer: 'a=[ア],\\quad b=[イ]' },
+      ],
+      boxes: { ア: 4, イ: 12 },
+      solution: [
+        { text: '分母と分子に $\\sqrt{ax^2+bx}+2x$ をかける。', math: '\\dfrac{(a-4)x^2+bx}{\\sqrt{ax^2+bx}+2x}=\\dfrac{(a-4)x+b}{\\sqrt{a+\\frac{b}{x}}+2}' },
+        { text: '有限の値に収束するには、$x$ の項がなくなることが必要。', math: 'a-4=0,\\quad a=4' },
+        { text: 'このとき極限は', math: '\\dfrac{b}{\\sqrt{4}+2}=\\dfrac{b}{4}=3,\\quad b=12' },
+      ],
+      point: '$\\infty-\\infty$ の形は有理化して、$x$ でわる。収束する条件から、まず $a$ が決まる。',
+      pitfall: '$a$ を決めずに $\\sqrt{a}x-2x$ だけを見て、$b$ を $0$ としない。',
+    },
+    {
+      id: 'mx-diff3-09', unit: 'diff3', level: 'basic', pattern: 'rules',
+      text: '関数 $f(x)=\\sqrt{x^2+5}$、$g(x)=xf(x)$ について、次の値を求めなさい。',
+      parts: [
+        { q: '$f\'(2)$', answer: '\\dfrac{[ア]}{3}' },
+        { q: '$g\'(2)$', answer: '\\dfrac{[イ]}{3}' },
+      ],
+      boxes: { ア: 2, イ: 13 },
+      solution: [
+        { text: '合成関数の微分法から', math: 'f\'(x)=\\dfrac{2x}{2\\sqrt{x^2+5}}=\\dfrac{x}{\\sqrt{x^2+5}},\\quad f\'(2)=\\dfrac{2}{3}' },
+        { text: '積の微分法から', math: 'g\'(x)=f(x)+xf\'(x)' },
+        { text: '$x=2$ を代入する。', math: 'g\'(2)=3+2\\times\\dfrac{2}{3}=\\dfrac{13}{3}' },
+      ],
+      point: '$\\sqrt{u}$ の微分は $\\dfrac{u\'}{2\\sqrt{u}}$。中の式の微分 $u\'$ をかける。',
+      pitfall: '積の微分で、$x$ の微分と $f(x)$ の微分をかけるだけにしない。',
+    },
+    {
+      id: 'mx-diff3-10', unit: 'diff3', level: 'standard', pattern: 'special',
+      text: '関数 $f(x)=e^{-x}\\sin2x$ について答えなさい。',
+      parts: [
+        { q: '導関数を求めなさい。', answer: 'f\'(x)=e^{-x}([ア]\\cos2x-\\sin2x)' },
+        { q: '$f\'\'(0)$ の値を求めなさい。', answer: '[イ]' },
+        { q: '$f\'\'(x)+2f\'(x)+kf(x)=0$ がすべての $x$ で成り立つような定数 $k$ の値を求めなさい。', answer: 'k=[ウ]' },
+      ],
+      boxes: { ア: 2, イ: -4, ウ: 5 },
+      solution: [
+        { text: '積の微分法と合成関数の微分法から', math: 'f\'(x)=-e^{-x}\\sin2x+2e^{-x}\\cos2x' },
+        { text: 'もう一度微分する。', math: 'f\'\'(x)=e^{-x}(-4\\cos2x-3\\sin2x),\\quad f\'\'(0)=-4' },
+        { text: '代入して整理する。', math: 'e^{-x}\\{(-4+4)\\cos2x+(-3-2+k)\\sin2x\\}=0,\\quad k=5' },
+      ],
+      point: '$e^{ax}$ や $\\sin bx$ の微分では、$a$ や $b$ が前に出る。',
+      pitfall: '$e^{-x}$ の微分は $-e^{-x}$。符号を落とさない。',
+    },
+    {
+      id: 'mx-diff3-11', unit: 'diff3', level: 'standard', pattern: 'tangent',
+      text: '曲線 $C:\\ y=xe^x$ の接線で、点 $(-4,\\ 0)$ を通るものがただ1本ある。',
+      parts: [
+        { q: '接点の $x$ 座標を求めなさい。', answer: '[ア]' },
+        { q: 'この接線の方程式を求めなさい。', answer: 'y=-\\dfrac{1}{e^{[イ]}}(x+[ウ])' },
+      ],
+      boxes: { ア: -2, イ: 2, ウ: 4 },
+      solution: [
+        { text: '$y\'=(x+1)e^x$ なので、$x=t$ の点での接線は', math: 'y=(t+1)e^t(x-t)+te^t' },
+        { text: '点 $(-4,\\ 0)$ を通るので、$e^t\\neq0$ でわって', math: '(t+1)(-4-t)+t=0,\\quad t^2+4t+4=0,\\quad t=-2' },
+        { text: '傾きは $(-2+1)e^{-2}=-\\dfrac{1}{e^2}$ で、点 $(-4,\\ 0)$ を通る。', math: 'y=-\\dfrac{1}{e^2}(x+4)' },
+      ],
+      point: '接点の座標がわからない接線は、接点を $t$ とおいて式を立て、通る点の条件で $t$ を求める。',
+      pitfall: '$xe^x$ の微分は $e^x$ だけではない。積の微分法を使う。',
+    },
+    {
+      id: 'mx-diff3-12', unit: 'diff3', level: 'standard', pattern: 'graph',
+      text: '$x>0$ とする。次の関数の極小値を求めなさい。',
+      parts: [
+        { q: '$y=\\dfrac{e^x}{x^2}$', answer: '\\dfrac{e^{[ア]}}{[イ]}\\quad(x=[ウ])' },
+        { q: '$y=x^3\\log x$', answer: '-\\dfrac{1}{[エ]e}' },
+      ],
+      boxes: { ア: 2, イ: 4, ウ: 2, エ: 3 },
+      solution: [
+        { text: '商の微分法から', math: 'y\'=\\dfrac{e^xx^2-e^x\\cdot2x}{x^4}=\\dfrac{e^x(x-2)}{x^3}' },
+        { text: '$x=2$ の前後で $y\'$ は負から正に変わる。極小値は $\\dfrac{e^2}{4}$。' },
+        { text: '積の微分法から', math: 'y\'=3x^2\\log x+x^2=x^2(3\\log x+1)' },
+        { text: '$\\log x=-\\dfrac{1}{3}$、つまり $x=e^{-\\frac{1}{3}}$ で極小。', math: 'x^3=e^{-1},\\quad y=\\dfrac{1}{e}\\times\\left(-\\dfrac{1}{3}\\right)=-\\dfrac{1}{3e}' },
+      ],
+      point: '$y\'$ を積や商の形にまとめ、正になる部分をのぞいて符号を調べる。',
+      pitfall: '$\\log x$ が負になる範囲（$0<x<1$）にも極値があることを見落とさない。',
+    },
+    {
+      id: 'mx-diff3-13', unit: 'diff3', level: 'standard', pattern: 'apply',
+      text: '半径 $5\\sqrt{2}$ の半円に、図のように長方形を内接させる。中心から長方形の頂点までの水平の長さを $x$ とする。',
+      figure: {
+        label: '半径5√2の半円に、底辺が直径の上にある長方形が内接している図',
+        size: [300, 180],
+        view: [-8, 8, -1.6, 8],
+        points: { O: [0, 0], P: [5, 5] },
+        labels: { O: 's', P: 'ne' },
+        arcs: [{ c: [0, 0], r: 5 * Math.SQRT2, from: 0, to: 180 }],
+        polygons: [{ pts: [[-5, 0], [5, 0], [5, 5], [-5, 5]], fill: true }],
+        segments: [[[-5 * Math.SQRT2, 0], [5 * Math.SQRT2, 0]], ['O', 'P', { dash: true }]],
+        texts: [{ at: [2.6, -0.8], text: 'x' }],
+      },
+      parts: [
+        { q: '長方形の面積を $S=2x\\sqrt{k-x^2}$ と表すとき、$k$ の値を求めなさい。', answer: 'k=[ア]' },
+        { q: '$S$ が最大となる $x$ の値と、最大値を求めなさい。', answer: 'x=[イ],\\quad\\text{最大値}\\ [ウ]' },
+      ],
+      boxes: { ア: 50, イ: 5, ウ: 50 },
+      solution: [
+        { text: '頂点の高さは、三平方の定理から $\\sqrt{(5\\sqrt{2})^2-x^2}$。', math: 'S=2x\\sqrt{50-x^2}\\quad(0<x<5\\sqrt{2})' },
+        { text: '微分する。', math: 'S\'=2\\sqrt{50-x^2}-\\dfrac{2x^2}{\\sqrt{50-x^2}}=\\dfrac{4(25-x^2)}{\\sqrt{50-x^2}}' },
+        { text: '$x=5$ の前後で $S\'$ は正から負に変わる。', math: 'S=2\\times5\\times\\sqrt{25}=50' },
+      ],
+      point: '最大・最小の応用では、変数の範囲を決め、$S\'$ の符号の変化で最大を確かめる。',
+      pitfall: '$x$ は横の長さの半分。面積では $2x$ を使う。',
+    },
+    {
+      id: 'mx-integ3-09', unit: 'integ3', level: 'standard', pattern: 'substitution',
+      text: '定積分 $\\displaystyle\\int_0^9\\dfrac{dx}{1+\\sqrt{x}}$ を求めなさい。',
+      parts: [
+        { answer: '[ア]-[イ]\\log2' },
+      ],
+      boxes: { ア: 6, イ: 4 },
+      solution: [
+        { text: '$\\sqrt{x}=t$ とおくと $x=t^2,\\ dx=2t\\,dt$。$x$ が $0$ から $9$ まで動くとき、$t$ は $0$ から $3$ まで動く。', math: '\\displaystyle\\int_0^3\\dfrac{2t}{1+t}\\,dt' },
+        { text: '分子の次数を下げる。', math: '\\displaystyle\\int_0^3\\left(2-\\dfrac{2}{1+t}\\right)dt=\\Bigl[2t-2\\log(1+t)\\Bigr]_0^3' },
+        { text: '計算する。', math: '6-2\\log4=6-4\\log2' },
+      ],
+      point: '根号をふくむ積分は、根号全体を $t$ とおくと分数式の積分になる。',
+      pitfall: '積分区間も $t$ の値に直す。$0$ から $9$ のままにしない。',
+    },
+    {
+      id: 'mx-integ3-10', unit: 'integ3', level: 'standard', pattern: 'parts',
+      text: '次の定積分を求めなさい。',
+      parts: [
+        { q: '$\\displaystyle\\int_1^ex\\log x\\,dx$', answer: '\\dfrac{e^2+[ア]}{4}' },
+        { q: '$\\displaystyle\\int_1^e\\dfrac{\\log x}{x^2}\\,dx$', answer: '1-\\dfrac{[イ]}{e}' },
+      ],
+      boxes: { ア: 1, イ: 2 },
+      solution: [
+        { text: '$x=\\left(\\dfrac{x^2}{2}\\right)\'$ とみて部分積分する。', math: '\\left[\\dfrac{x^2}{2}\\log x\\right]_1^e-\\displaystyle\\int_1^e\\dfrac{x}{2}\\,dx=\\dfrac{e^2}{2}-\\dfrac{e^2-1}{4}=\\dfrac{e^2+1}{4}' },
+        { text: '$\\dfrac{1}{x^2}=\\left(-\\dfrac{1}{x}\\right)\'$ とみて部分積分する。', math: '\\left[-\\dfrac{\\log x}{x}\\right]_1^e+\\displaystyle\\int_1^e\\dfrac{1}{x^2}\\,dx=-\\dfrac{1}{e}+1-\\dfrac{1}{e}=1-\\dfrac{2}{e}' },
+      ],
+      point: '$\\log x$ をふくむ積分では、$\\log x$ を微分する側、もう一方を積分する側にする。',
+      pitfall: '$\\log1=0$、$\\log e=1$ を正しく使う。',
+    },
+    {
+      id: 'mx-integ3-11', unit: 'integ3', level: 'standard', pattern: 'special',
+      text: '次の定積分を求めなさい。',
+      parts: [
+        { q: '$\\displaystyle\\int_0^{\\frac{\\pi}{4}}\\cos3x\\cos x\\,dx$', answer: '\\dfrac{1}{[ア]}' },
+        { q: '$\\displaystyle\\int_1^4\\dfrac{dx}{x^2-2x+4}$', answer: '\\dfrac{\\sqrt{3}}{[イ]}\\pi' },
+      ],
+      boxes: { ア: 4, イ: 9 },
+      solution: [
+        { text: '積を和に直す。', math: '\\cos3x\\cos x=\\dfrac{1}{2}(\\cos4x+\\cos2x)' },
+        { text: '積分する。', math: '\\dfrac{1}{2}\\left[\\dfrac{\\sin4x}{4}+\\dfrac{\\sin2x}{2}\\right]_0^{\\frac{\\pi}{4}}=\\dfrac{1}{2}\\times\\dfrac{1}{2}=\\dfrac{1}{4}' },
+        { text: '$x^2-2x+4=(x-1)^2+3$ なので、$x-1=\\sqrt{3}\\tan\\theta$ とおく。', math: '\\displaystyle\\int_0^{\\frac{\\pi}{3}}\\dfrac{1}{3(1+\\tan^2\\theta)}\\cdot\\dfrac{\\sqrt{3}}{\\cos^2\\theta}\\,d\\theta=\\dfrac{\\sqrt{3}}{3}\\times\\dfrac{\\pi}{3}' },
+      ],
+      point: '三角関数の積は和に直す。分母が $u^2+a^2$ の積分は $u=a\\tan\\theta$ とおく。',
+      pitfall: '$\\tan\\theta$ とおくときは、$dx=\\dfrac{\\sqrt{3}}{\\cos^2\\theta}\\,d\\theta$ と積分区間も変える。',
+    },
+    {
+      id: 'mx-integ3-12', unit: 'integ3', level: 'standard', pattern: 'area',
+      text: '曲線 $y=x+\\dfrac{4}{x}\\ (x>0)$ と直線 $y=5$ について答えなさい。',
+      parts: [
+        { q: '曲線と直線の交点の $x$ 座標を求めなさい。解は小さい順に答えなさい。', answer: 'x=[ア],\\ [イ]' },
+        { q: '曲線と直線で囲まれた部分の面積を求めなさい。', answer: '\\dfrac{[ウ]}{2}-[エ]\\log2' },
+      ],
+      boxes: { ア: 1, イ: 4, ウ: 15, エ: 8 },
+      solution: [
+        { text: '両辺に $x$ をかける。', math: 'x^2-5x+4=0,\\quad x=1,\\ 4' },
+        { text: '$1\\leqq x\\leqq4$ では直線が上にある。', math: '\\displaystyle\\int_1^4\\left(5-x-\\dfrac{4}{x}\\right)dx=\\left[5x-\\dfrac{x^2}{2}-4\\log x\\right]_1^4' },
+        { text: '計算する。', math: '15-\\dfrac{15}{2}-4\\log4=\\dfrac{15}{2}-8\\log2' },
+      ],
+      point: '囲まれた面積は、交点を求め、（上の式）−（下の式）を積分する。',
+      pitfall: '$4\\log4=8\\log2$。$\\log4$ を $2\\log2$ に直す。',
+    },
+    {
+      id: 'mx-integ3-13', unit: 'integ3', level: 'standard', pattern: 'volume',
+      text: '曲線 $y=\\tan x\\ \\left(0\\leqq x\\leqq\\dfrac{\\pi}{4}\\right)$ と $x$ 軸、および直線 $x=\\dfrac{\\pi}{4}$ で囲まれた図形を $D$ とする。',
+      parts: [
+        { q: '$D$ の面積を求めなさい。', answer: '\\dfrac{1}{[ア]}\\log2' },
+        { q: '$D$ を $x$ 軸のまわりに1回転させてできる立体の体積を求めなさい。', answer: '\\pi-\\dfrac{\\pi^2}{[イ]}' },
+      ],
+      boxes: { ア: 2, イ: 4 },
+      solution: [
+        { text: '$\\tan x=\\dfrac{\\sin x}{\\cos x}=-\\dfrac{(\\cos x)\'}{\\cos x}$ なので', math: '\\Bigl[-\\log(\\cos x)\\Bigr]_0^{\\frac{\\pi}{4}}=-\\log\\dfrac{1}{\\sqrt{2}}=\\dfrac{1}{2}\\log2' },
+        { text: '体積は $\\pi\\displaystyle\\int y^2\\,dx$。$\\tan^2x=\\dfrac{1}{\\cos^2x}-1$ を使う。', math: '\\pi\\Bigl[\\tan x-x\\Bigr]_0^{\\frac{\\pi}{4}}=\\pi\\left(1-\\dfrac{\\pi}{4}\\right)=\\pi-\\dfrac{\\pi^2}{4}' },
+      ],
+      point: '$x$ 軸のまわりの回転体の体積は $\\pi\\displaystyle\\int_a^by^2\\,dx$。$\\tan^2x$ は $\\dfrac{1}{\\cos^2x}-1$ に直して積分する。',
+      pitfall: '体積の式で、$y$ を2乗し忘れない。',
+    },
   ],
 }

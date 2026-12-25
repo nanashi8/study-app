@@ -48,7 +48,9 @@ test('全教材監査台帳は33カテゴリの母数・ゲート・ハッシュ
     // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学52、requests/2026-12-24-conversation-real-turns.json）。
     + 44 + 52
     // 2026-12-25、own の問題を4級の代名詞に3問足した（requests/2026-12-25-junior-word-usage-cards.json）。
-    + 3)
+    + 3
+    // 2026-12-26、数学の入試演習に、実際の入試をもとにした206問を足した（requests/2026-12-25-math-exam-expand.json）。
+    + 206)
   // 2026-10-25、数学の歴史のテスト252問を削除した。2026-10-28、基礎長文のルールの問題150問を足した。
   // 2026-11-04、社会の語句（1,417）と演習（1,146）を足して 21,851 から 24,414 問になった。
   // 2026-12-01、中学の社会の文で書く問題580問と語句テスト2,255問を足した。
@@ -69,7 +71,9 @@ test('全教材監査台帳は33カテゴリの母数・ゲート・ハッシュ
     // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学52、requests/2026-12-24-conversation-real-turns.json）。
     + 44 + 52
     // 2026-12-25、own の問題を4級の代名詞に3問足した（requests/2026-12-25-junior-word-usage-cards.json）。
-    + 3)
+    + 3
+    // 2026-12-26、数学の入試演習に、実際の入試をもとにした206問を足した（requests/2026-12-25-math-exam-expand.json）。
+    + 206)
   assert.ok(ledger.scope.overallContentSha256)
   assert.ok(ledger.auditImplementation.sha256)
   for (const category of ledger.categories) {
@@ -89,8 +93,8 @@ test('問題別解説と選択肢別根拠を混同せず、記録済み台帳�
   // 数学の歴史のテストは 2026-10-25 に削除した（requests/2026-10-25-math-history-remove-quiz.json）。
   assert.equal(ledger.questionBanks.find((bank) => bank.id === 'math-history'), undefined)
   // 数学は手計算のいらない計算の経過の穴埋めで解く（requests/2026-10-25-math-work-fill.json）。誘導問題274問の空所のある547行・
-  // タイル1,699枚と、入試演習360問の865行・2,746枚は、行ごとの考え方と、全タイルの説明がある。
-  for (const [id, lines, tiles] of [['math-guided-work', 547, 1_699], ['math-exam-work', 865, 2_746]]) {
+  // タイル1,699枚と、入試演習566問の1,601行・5,030枚（2026-12-26 に206問を足して +736行・+2,284枚、requests/2026-12-25-math-exam-expand.json）は、行ごとの考え方と、全タイルの説明がある。
+  for (const [id, lines, tiles] of [['math-guided-work', 547, 1_699], ['math-exam-work', 865 + 736, 2_746 + 2_284]]) {
     const bank = ledger.questionBanks.find((item) => item.id === id)
     assert.equal(bank.questionCount, lines, id)
     assert.equal(bank.choiceCount, tiles, id)

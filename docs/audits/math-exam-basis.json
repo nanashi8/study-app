@@ -1,0 +1,1235 @@
+{
+  "readMe": "数学の入試演習（src/data/math-exam）に 2026-12-25 から足した問題の出どころ。problems は問題ごとの、もとにした試験（exams のキー）と小問。also は合わせて参考にした小問、near はぴったりの小問が見つからず近い題材から作りかえたもの。入試の文は写さず、型と考え方を参考に、数・設定・言い方を変えて作った。学習者の画面には出さない。もとからある360問は自作で、ここには書かない。",
+  "exams": {
+    "akita-r5": {
+      "name": "秋田県公立高等学校入学者選抜 一般選抜 学力検査 数学（令和5年度）",
+      "url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000071134_00/学力検査問題　数学.pdf"
+    },
+    "akita-r6": {
+      "name": "秋田県公立高等学校入学者選抜 一般選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000079874_00/R6_学力検査問題　数学.pdf"
+    },
+    "akita-r7": {
+      "name": "秋田県公立高等学校入学者選抜 一般選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000087348_00/（R7）学力検査問題　数学.pdf"
+    },
+    "aomori-r6": {
+      "name": "青森県立高等学校入学者選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R6suugaku-mondai.pdf"
+    },
+    "aomori-r7": {
+      "name": "青森県立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R7suugaku-mondai.pdf"
+    },
+    "aomori-r8": {
+      "name": "青森県立高等学校入学者選抜 学力検査 数学（令和8年度）",
+      "url": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R8suugaku-mondai.pdf"
+    },
+    "center-2017t-1A": {
+      "name": "大学入試センター試験 追試験 数学I・A（2017年度）",
+      "url": "https://math.nakaken88.com/problem/center-1a-2017-re-1-2/"
+    },
+    "chibau-r2": {
+      "name": "千葉大学 先進科学プログラム 数学（令和2年度）",
+      "url": "https://www.cfs.chiba-u.jp/admission/results/200116/R2_I_Math.pdf"
+    },
+    "chibau-r7": {
+      "name": "千葉大学 先進科学プログラム 数学（令和7年度）",
+      "url": "https://www.cfs.chiba-u.jp/admission/files/pdf/R7_I_Math.pdf"
+    },
+    "chibau-r8": {
+      "name": "千葉大学 先進科学プログラム 数学（令和8年度）",
+      "url": "https://www.cfs.chiba-u.jp/admission/files/pdf/R8_I_Math.pdf"
+    },
+    "cit-25-01-1": {
+      "name": "日本大学生産工学部 一般選抜 第1期 数学（2025年度・問題1）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2025/09/2025_01_math_question_01.pdf"
+    },
+    "cit-25-01-2": {
+      "name": "日本大学生産工学部 一般選抜 第1期 数学（2025年度・問題2）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2025/09/2025_01_math_question_02.pdf"
+    },
+    "cit-25-02-1": {
+      "name": "日本大学生産工学部 一般選抜 第2期 数学（2025年度・問題1）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2025/09/2025_02_math_question_01.pdf"
+    },
+    "cit-25-02-2": {
+      "name": "日本大学生産工学部 一般選抜 第2期 数学（2025年度・問題2）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2025/09/2025_02_math_question_02.pdf"
+    },
+    "cit-26-01-1": {
+      "name": "日本大学生産工学部 一般選抜 第1期 数学（2026年度・問題1）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2026/06/2026_01_math_question_01.pdf"
+    },
+    "cit-26-01-2": {
+      "name": "日本大学生産工学部 一般選抜 第1期 数学（2026年度・問題2）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2026/06/2026_01_math_question_02.pdf"
+    },
+    "cit-26-02-2": {
+      "name": "日本大学生産工学部 一般選抜 第2期 数学（2026年度・問題2）",
+      "url": "https://www.cit.nihon-u.ac.jp/wp/wp-content/uploads/2026/06/2026_02_math_question_02.pdf"
+    },
+    "fukuoka-r7": {
+      "name": "福岡県公立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/249211.pdf"
+    },
+    "hirosaki-r7-zen-2": {
+      "name": "弘前大学 一般選抜 前期日程 数学②（令和7年度）",
+      "url": "https://nyushi.hirosaki-u.ac.jp/wp-content/uploads/2025/06/04-R7-ze-su2_kaitou.pdf"
+    },
+    "kanagawa-r6": {
+      "name": "神奈川県公立高等学校入学者選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.pref.kanagawa.jp/documents/107635/r6suugaku_zen_mon.pdf"
+    },
+    "kanagawa-r6t": {
+      "name": "神奈川県公立高等学校入学者選抜 学力検査 数学（令和6年度 追検査）",
+      "url": "https://www.pref.kanagawa.jp/documents/107635/r6suugaku_zen_mon_tui.pdf"
+    },
+    "kanagawa-r7": {
+      "name": "神奈川県公立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.kanagawa.jp/documents/118043/3_r7suugaku_zen_mon.pdf"
+    },
+    "kanagawa-r8": {
+      "name": "神奈川県公立高等学校入学者選抜 学力検査 数学（令和8年度）",
+      "url": "https://www.pref.kanagawa.jp/documents/131902/3_r8suugaku_zen_mon.pdf"
+    },
+    "kyoto-r3-zen": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和3年度 前期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2023/01/02-令和３年度　前期　数学.pdf"
+    },
+    "kyoto-r4-zen": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和4年度 前期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2022/12/R4選抜前期数学.pdf"
+    },
+    "kyoto-r5-chu": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和5年度 中期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2023/06/令和5年度-中期-数学.pdf"
+    },
+    "kyoto-r5-zen": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和5年度 前期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2023/06/令和5年度-前期-数学.pdf"
+    },
+    "kyoto-r6-chu": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和6年度 中期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2024/04/令和6年度-中期-数学.pdf"
+    },
+    "kyoto-r6-zen": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和6年度 前期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2024/04/令和6年度-前期-数学.pdf"
+    },
+    "kyoto-r8-chu": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和8年度 中期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2022/12/中期-数学.pdf"
+    },
+    "kyoto-r8-zen": {
+      "name": "京都府公立高等学校入学者選抜 数学（令和8年度 前期）",
+      "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2022/12/前期-数学.pdf"
+    },
+    "kyotsu-2021-2B": {
+      "name": "大学入学共通テスト 本試験 数学II・B（2021年度）",
+      "url": "https://math.nakaken88.com/problem/kyotsu-2b-2021-1-2/"
+    },
+    "kyotsu-2021t-1A": {
+      "name": "大学入学共通テスト 追試験 数学I・A（2021年度）",
+      "url": "https://math.nakaken88.com/problem/kyotsu-1a-2021-re-5/"
+    },
+    "kyotsu-2023-2B": {
+      "name": "大学入学共通テスト 本試験 数学II・B（2023年度）",
+      "url": "https://math.nakaken88.com/problem/kyotsu-2b-2023-1-2/"
+    },
+    "kyotsu-r6-hon-1A": {
+      "name": "大学入学共通テスト 令和6年度 本試験 数学Ⅰ・数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004685.pdf"
+    },
+    "kyotsu-r6-hon-2B": {
+      "name": "大学入学共通テスト 令和6年度 本試験 数学Ⅱ・数学B",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=666&f=abm00004690.pdf"
+    },
+    "kyotsu-r6-tui-1A": {
+      "name": "大学入学共通テスト 令和6年度 追・再試験 数学Ⅰ・数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004730.pdf"
+    },
+    "kyotsu-r6-tui-2B": {
+      "name": "大学入学共通テスト 令和6年度 追・再試験 数学Ⅱ・数学B",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004732.pdf"
+    },
+    "kyotsu-r7-hon-1A": {
+      "name": "大学入学共通テスト 令和7年度 本試験 数学Ⅰ，数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005956.pdf"
+    },
+    "kyotsu-r7-hon-2BC": {
+      "name": "大学入学共通テスト 令和7年度 本試験 数学Ⅱ，数学B，数学C",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005945.pdf"
+    },
+    "kyotsu-r7-tui-1A-old": {
+      "name": "大学入学共通テスト 令和7年度 追・再試験 旧数学Ⅰ・旧数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005998.pdf"
+    },
+    "kyotsu-r7-tui-2BC": {
+      "name": "大学入学共通テスト 令和7年度 追・再試験 数学Ⅱ，数学B，数学C",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=772&f=abm00005985.pdf"
+    },
+    "kyotsu-r8-hon-1A": {
+      "name": "大学入学共通テスト 令和8年度 本試験 数学Ⅰ，数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017544.pdf"
+    },
+    "kyotsu-r8-hon-2BC": {
+      "name": "大学入学共通テスト 令和8年度 本試験 数学Ⅱ，数学B，数学C",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017550.pdf"
+    },
+    "kyotsu-r8-tui-1A": {
+      "name": "大学入学共通テスト 令和8年度 追・再試験 数学Ⅰ，数学A",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017583.pdf"
+    },
+    "kyotsu-r8-tui-2BC": {
+      "name": "大学入学共通テスト 令和8年度 追・再試験 数学Ⅱ，数学B，数学C",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=2146&f=abm00017584.pdf"
+    },
+    "mie-r7-ko": {
+      "name": "三重県県立高等学校入学者選抜 学力検査 数学（令和7年度 後期）",
+      "url": "https://www.pref.mie.lg.jp/common/content/001184811.pdf"
+    },
+    "mie-r7-zen": {
+      "name": "三重県県立高等学校入学者選抜 学力検査 数学（令和7年度 前期）",
+      "url": "https://www.pref.mie.lg.jp/common/content/001177886.pdf"
+    },
+    "nagano-r5": {
+      "name": "長野県公立高等学校入学者選抜 学力検査 数学（令和5年度）",
+      "url": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2023suugaku.pdf"
+    },
+    "nagano-r6": {
+      "name": "長野県公立高等学校入学者選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/2024suugaku.pdf"
+    },
+    "nagano-r7": {
+      "name": "長野県公立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/suugaku.pdf"
+    },
+    "nagano-r8": {
+      "name": "長野県公立高等学校入学者選抜 学力検査 数学（令和8年度）",
+      "url": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/r8suugaku.pdf"
+    },
+    "nu-a1-25": {
+      "name": "日本大学 一般選抜 A個別方式 第1期 数学（2025年度）",
+      "url": "https://www.mascat.nihon-u.ac.jp/data/pdf/entrance_exam/2025/a1_suugaku_q.pdf"
+    },
+    "nu-a1-26": {
+      "name": "日本大学 一般選抜 A個別方式 第1期 数学（2026年度）",
+      "url": "https://www.mascat.nihon-u.ac.jp/data/pdf/entrance_exam/2026/a1_suugaku_q.pdf"
+    },
+    "nu-a2-25": {
+      "name": "日本大学 一般選抜 A個別方式 第2期 数学（2025年度）",
+      "url": "https://www.mascat.nihon-u.ac.jp/data/pdf/entrance_exam/2025/a2_suugaku_q.pdf"
+    },
+    "nu-a2-26": {
+      "name": "日本大学 一般選抜 A個別方式 第2期 数学（2026年度）",
+      "url": "https://www.mascat.nihon-u.ac.jp/data/pdf/entrance_exam/2026/a2_suugaku_q.pdf"
+    },
+    "saga-2025": {
+      "name": "佐賀大学 一般選抜 理系数学（2025年度）",
+      "url": "https://www.sao.saga-u.ac.jp/PDF/exam/2025KRISU.pdf"
+    },
+    "shizuoka-r6": {
+      "name": "静岡県公立高等学校入学者選抜 学力検査 数学（令和6年度）",
+      "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/054/127/r6suugaku.pdf"
+    },
+    "tokyo-r3": {
+      "name": "東京都立高等学校入学者選抜 学力検査 数学（令和3年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/3s_kensa"
+    },
+    "tokyo-r5": {
+      "name": "東京都立高等学校入学者選抜 学力検査 数学（令和5年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/math_mondai"
+    },
+    "tokyo-r7": {
+      "name": "東京都立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/yu20250221_su002"
+    },
+    "tokyo2-r5": {
+      "name": "東京都立高等学校入学者選抜 第二次募集・分割後期募集 数学（令和5年度）",
+      "url": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/02_math"
+    },
+    "uec-2024-kou": {
+      "name": "電気通信大学 一般選抜 後期日程 数学（2024年度）",
+      "url": "https://www.uec.ac.jp/education/undergraduate/admission/pdf/2024kou-a.pdf"
+    },
+    "uec-2025-zen": {
+      "name": "電気通信大学 一般選抜 前期日程 数学（2025年度）",
+      "url": "https://www.uec.ac.jp/education/undergraduate/admission/pdf/2025zen-a.pdf"
+    },
+    "uec-2026-kou": {
+      "name": "電気通信大学 一般選抜 後期日程 数学（2026年度）",
+      "url": "https://www.uec.ac.jp/education/undergraduate/admission/pdf/2026kou-a.pdf"
+    },
+    "uec-2026-zen": {
+      "name": "電気通信大学 一般選抜 前期日程 数学（2026年度）",
+      "url": "https://www.uec.ac.jp/education/undergraduate/admission/pdf/2026zen-a.pdf"
+    },
+    "wakayama-h29": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（平成29年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00153624_d/fil/29sugaku_mondai.pdf"
+    },
+    "wakayama-r2": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和2年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00203604_d/fil/r02sugaku_mondai.pdf"
+    },
+    "wakayama-r3": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和3年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00206803_d/fil/r03sugaku_mondai.pdf"
+    },
+    "wakayama-r4": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和4年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00209910_d/fil/07_R4suugaku_mon.pdf"
+    },
+    "wakayama-r7": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和7年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00219722_d/fil/R7_suugaku_mon.pdf"
+    },
+    "wakayama-r8": {
+      "name": "和歌山県公立高等学校入学者選抜 学力検査 数学（令和8年度）",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/500200/d00221870_d/fil/R8_suugaku_mon.pdf"
+    },
+    "yamanashi-r4": {
+      "name": "山梨大学 一般選抜 前期日程 数学Ⅰ・A・Ⅱ・B・Ⅲ（令和4年度）",
+      "url": "https://www.yamanashi.ac.jp/wp-content/uploads/2016/01/R04_ippana_Math3.pdf"
+    },
+    "yamanashi-r5": {
+      "name": "山梨大学 一般選抜 前期日程 数学Ⅰ・A・Ⅱ・B・Ⅲ（令和5年度）",
+      "url": "https://www.yamanashi.ac.jp/wp-content/uploads/2016/01/R05_ippana_Math3.pdf"
+    },
+    "yamanashi-r6": {
+      "name": "山梨大学 一般選抜 前期日程 数学Ⅰ・A・Ⅱ・B・Ⅲ（令和6年度）",
+      "url": "https://www.yamanashi.ac.jp/wp-content/uploads/2016/01/R06_ippana_Math3.pdf"
+    },
+    "yamanashi-r7": {
+      "name": "山梨大学 一般選抜 前期日程 数学Ⅰ・A・Ⅱ・B・Ⅲ（令和7年度）",
+      "url": "https://www.yamanashi.ac.jp/wp-content/uploads/2016/01/R07_ippana_Math3.pdf"
+    }
+  },
+  "problems": {
+    "mx-pn-09": {
+      "exam": "kyoto-r5-zen",
+      "part": "1(1)"
+    },
+    "mx-pn-10": {
+      "exam": "kyoto-r6-zen",
+      "part": "1(1)"
+    },
+    "mx-pn-11": {
+      "exam": "akita-r6",
+      "part": "１(3)・(10)"
+    },
+    "mx-pn-12": {
+      "exam": "kyoto-r3-zen",
+      "part": "２（5日間の記録の訂正）"
+    },
+    "mx-pn-13": {
+      "exam": "wakayama-r8",
+      "part": "〔問1〕（数の性質）"
+    },
+    "mx-expr1-09": {
+      "exam": "kyoto-r8-chu",
+      "part": "1(2)"
+    },
+    "mx-expr1-10": {
+      "exam": "nagano-r8",
+      "part": "1(3)"
+    },
+    "mx-expr1-11": {
+      "exam": "kyoto-r4-zen",
+      "part": "１（割合の文字式）"
+    },
+    "mx-expr1-12": {
+      "exam": "aomori-r7",
+      "part": "１(2)"
+    },
+    "mx-expr1-13": {
+      "exam": "aomori-r8",
+      "part": "２(2)",
+      "also": [
+        {
+          "exam": "akita-r6",
+          "part": "４(1)"
+        }
+      ]
+    },
+    "mx-eq1-09": {
+      "exam": "tokyo-r7",
+      "part": "〔問4〕"
+    },
+    "mx-eq1-10": {
+      "exam": "nagano-r6",
+      "part": "1(6)"
+    },
+    "mx-eq1-11": {
+      "exam": "mie-r7-ko",
+      "part": "1(4)"
+    },
+    "mx-eq1-12": {
+      "exam": "mie-r7-zen",
+      "part": "1(8)"
+    },
+    "mx-prop-09": {
+      "exam": "nagano-r7",
+      "part": "1(8)"
+    },
+    "mx-prop-10": {
+      "exam": "aomori-r8",
+      "part": "１(5)"
+    },
+    "mx-prop-11": {
+      "exam": "kyoto-r5-chu",
+      "part": "１(6)"
+    },
+    "mx-prop-12": {
+      "exam": "mie-r7-zen",
+      "part": "1（紙の重さの比例）"
+    },
+    "mx-plane1-09": {
+      "exam": "kanagawa-r6t",
+      "part": "問1・問2(オ)"
+    },
+    "mx-plane1-10": {
+      "exam": "akita-r5",
+      "part": "１(11)"
+    },
+    "mx-plane1-11": {
+      "exam": "nagano-r5",
+      "part": "1(10)"
+    },
+    "mx-plane1-12": {
+      "exam": "tokyo-r5",
+      "part": "２（90°回転した図形の面積）"
+    },
+    "mx-space1-09": {
+      "exam": "kyoto-r5-chu",
+      "part": "２"
+    },
+    "mx-space1-10": {
+      "exam": "nagano-r5",
+      "part": "1(12)",
+      "also": [
+        {
+          "exam": "wakayama-r7",
+          "part": "２〔問3〕"
+        }
+      ]
+    },
+    "mx-space1-11": {
+      "exam": "tokyo-r3",
+      "part": "５〔問1〕",
+      "also": [
+        {
+          "exam": "wakayama-r3",
+          "part": "１"
+        }
+      ]
+    },
+    "mx-space1-12": {
+      "exam": "aomori-r6",
+      "part": "１（円錐の展開図）"
+    },
+    "mx-space1-13": {
+      "exam": "kanagawa-r8",
+      "part": "問2(カ)"
+    },
+    "mx-data1-09": {
+      "exam": "kyoto-r3-zen",
+      "part": "２（5日間の記録）"
+    },
+    "mx-data1-10": {
+      "exam": "akita-r6",
+      "part": "２(3)"
+    },
+    "mx-data1-11": {
+      "exam": "aomori-r7",
+      "part": "１(7)"
+    },
+    "mx-data1-12": {
+      "exam": "mie-r7-zen",
+      "part": "２"
+    },
+    "mx-calc2-09": {
+      "exam": "kyoto-r6-zen",
+      "part": "1(3)"
+    },
+    "mx-calc2-10": {
+      "exam": "fukuoka-r7",
+      "part": "1(3)"
+    },
+    "mx-calc2-11": {
+      "exam": "mie-r7-zen",
+      "part": "1(3)"
+    },
+    "mx-calc2-12": {
+      "exam": "nagano-r7",
+      "part": "２Ⅱ"
+    },
+    "mx-simul-09": {
+      "exam": "kyoto-r3-zen",
+      "part": "1(5)"
+    },
+    "mx-simul-10": {
+      "exam": "nagano-r5",
+      "part": "1(9)"
+    },
+    "mx-simul-11": {
+      "exam": "akita-r6",
+      "part": "２(1)"
+    },
+    "mx-lin-09": {
+      "exam": "aomori-r6",
+      "part": "１（一次関数のグラフ）"
+    },
+    "mx-lin-10": {
+      "exam": "tokyo-r7",
+      "part": "３（一次関数の変域）"
+    },
+    "mx-lin-11": {
+      "exam": "wakayama-r2",
+      "part": "〔問1〕（傾きの範囲）"
+    },
+    "mx-lin-12": {
+      "exam": "tokyo-r7",
+      "part": "３〔問3〕"
+    },
+    "mx-lin-13": {
+      "exam": "nagano-r7",
+      "part": "３Ⅰ"
+    },
+    "mx-angle-09": {
+      "exam": "kyoto-r8-chu",
+      "part": "1(7)"
+    },
+    "mx-angle-10": {
+      "exam": "kyoto-r5-zen",
+      "part": "５"
+    },
+    "mx-angle-11": {
+      "exam": "aomori-r8",
+      "part": "１(2)"
+    },
+    "mx-angle-12": {
+      "exam": "akita-r7",
+      "part": "１(11)"
+    },
+    "mx-congr-09": {
+      "exam": "aomori-r8",
+      "part": "２(1)（直角二等辺三角形の合同）"
+    },
+    "mx-congr-10": {
+      "exam": "akita-r7",
+      "part": "１(11)",
+      "also": [
+        {
+          "exam": "kyoto-r4-zen",
+          "part": "４（正三角形）"
+        }
+      ]
+    },
+    "mx-congr-11": {
+      "exam": "aomori-r7",
+      "part": "１(6)"
+    },
+    "mx-congr-12": {
+      "exam": "nagano-r7",
+      "part": "２Ⅲ",
+      "also": [
+        {
+          "exam": "aomori-r8",
+          "part": "３(1)"
+        }
+      ]
+    },
+    "mx-prob-09": {
+      "exam": "nagano-r7",
+      "part": "1(11)"
+    },
+    "mx-prob-10": {
+      "exam": "kyoto-r6-zen",
+      "part": "２"
+    },
+    "mx-prob-11": {
+      "exam": "nagano-r5",
+      "part": "1(8)"
+    },
+    "mx-prob-12": {
+      "exam": "aomori-r8",
+      "part": "１(7)"
+    },
+    "mx-prob-13": {
+      "exam": "akita-r7",
+      "part": "４(1)"
+    },
+    "mx-data2-09": {
+      "exam": "akita-r6",
+      "part": "１(9)"
+    },
+    "mx-data2-10": {
+      "exam": "kyoto-r3-zen",
+      "part": "２",
+      "also": [
+        {
+          "exam": "kyoto-r5-zen",
+          "part": "２"
+        }
+      ]
+    },
+    "mx-data2-11": {
+      "exam": "kanagawa-r7",
+      "part": "問3(イ)"
+    },
+    "mx-data2-12": {
+      "exam": "akita-r7",
+      "part": "４(2)",
+      "also": [
+        {
+          "exam": "nagano-r5",
+          "part": "２Ⅰ"
+        }
+      ]
+    },
+    "mx-expand-09": {
+      "exam": "aomori-r6",
+      "part": "１(4)"
+    },
+    "mx-expand-10": {
+      "exam": "kyoto-r3-zen",
+      "part": "1(3)"
+    },
+    "mx-expand-11": {
+      "exam": "kyoto-r5-zen",
+      "part": "1(6)"
+    },
+    "mx-expand-12": {
+      "exam": "shizuoka-r6",
+      "part": "１(2)"
+    },
+    "mx-factor-09": {
+      "exam": "fukuoka-r7",
+      "part": "１(5)"
+    },
+    "mx-factor-10": {
+      "exam": "kyoto-r5-chu",
+      "part": "１(5)",
+      "also": [
+        {
+          "exam": "wakayama-h29",
+          "part": "〔問2〕"
+        }
+      ]
+    },
+    "mx-factor-11": {
+      "exam": "kyoto-r8-chu",
+      "part": "１(5)",
+      "near": "共通因数でくくる因数分解の小問をもとに、2段階で分解する形に作りかえた"
+    },
+    "mx-factor-12": {
+      "exam": "kanagawa-r7",
+      "part": "問2(ア)"
+    },
+    "mx-factor-13": {
+      "exam": "akita-r6",
+      "part": "１(10)"
+    },
+    "mx-sqrt-09": {
+      "exam": "kanagawa-r7",
+      "part": "問1(オ)"
+    },
+    "mx-sqrt-10": {
+      "exam": "kanagawa-r6",
+      "part": "問1(エ)"
+    },
+    "mx-sqrt-11": {
+      "exam": "kyoto-r8-zen",
+      "part": "１(6)"
+    },
+    "mx-sqrt-12": {
+      "exam": "kanagawa-r7",
+      "part": "問2(オ)"
+    },
+    "mx-eq2-09": {
+      "exam": "shizuoka-r6",
+      "part": "１(3)"
+    },
+    "mx-eq2-10": {
+      "exam": "kyoto-r5-zen",
+      "part": "１(7)"
+    },
+    "mx-eq2-11": {
+      "exam": "tokyo-r3",
+      "part": "１〔問6〕"
+    },
+    "mx-eq2-12": {
+      "exam": "kanagawa-r6",
+      "part": "問2（解と係数）"
+    },
+    "mx-eq2-13": {
+      "exam": "wakayama-r8",
+      "part": "２（通路の幅）"
+    },
+    "mx-qfn0-09": {
+      "exam": "aomori-r8",
+      "part": "４（関数 y=ax²）"
+    },
+    "mx-qfn0-10": {
+      "exam": "nagano-r7",
+      "part": "１(7)"
+    },
+    "mx-qfn0-11": {
+      "exam": "kanagawa-r8",
+      "part": "問2(ウ)"
+    },
+    "mx-qfn0-12": {
+      "exam": "aomori-r7",
+      "part": "４"
+    },
+    "mx-qfn0-13": {
+      "exam": "kyoto-r5-chu",
+      "part": "４",
+      "also": [
+        {
+          "exam": "kyoto-r4-zen",
+          "part": "４"
+        }
+      ]
+    },
+    "mx-simil-09": {
+      "exam": "akita-r6",
+      "part": "１(13)"
+    },
+    "mx-simil-10": {
+      "exam": "kyoto-r5-chu",
+      "part": "１(7)"
+    },
+    "mx-simil-11": {
+      "exam": "akita-r7",
+      "part": "１(13)"
+    },
+    "mx-simil-12": {
+      "exam": "kyoto-r6-chu",
+      "part": "３（円錐の3等分）"
+    },
+    "mx-circ-09": {
+      "exam": "aomori-r8",
+      "part": "１(6)"
+    },
+    "mx-circ-10": {
+      "exam": "akita-r6",
+      "part": "１(12)"
+    },
+    "mx-circ-11": {
+      "exam": "wakayama-r2",
+      "part": "５（半円）"
+    },
+    "mx-circ-12": {
+      "exam": "wakayama-r8",
+      "part": "４〔問1〕"
+    },
+    "mx-circ-13": {
+      "exam": "tokyo2-r5",
+      "part": "１〔問9〕",
+      "also": [
+        {
+          "exam": "akita-r5",
+          "part": "２(3)"
+        }
+      ]
+    },
+    "mx-tri-09": {
+      "exam": "aomori-r7",
+      "part": "５"
+    },
+    "mx-tri-10": {
+      "exam": "kyoto-r6-zen",
+      "part": "３"
+    },
+    "mx-tri-11": {
+      "exam": "nagano-r7",
+      "part": "４"
+    },
+    "mx-tri-12": {
+      "exam": "kanagawa-r7",
+      "part": "問6"
+    },
+    "mx-tri-13": {
+      "exam": "akita-r6",
+      "part": "１(15)"
+    },
+    "mx-sample-09": {
+      "exam": "wakayama-r4",
+      "part": "１（アンケートの標本調査）"
+    },
+    "mx-sample-10": {
+      "exam": "wakayama-r7",
+      "part": "１〔問6〕"
+    },
+    "mx-sample-11": {
+      "exam": "akita-r7",
+      "part": "１(9)"
+    },
+    "mx-realexpr-09": {
+      "exam": "nu-a2-25",
+      "part": "1.問1"
+    },
+    "mx-realexpr-10": {
+      "exam": "kyotsu-r8-tui-1A",
+      "part": "第1問〔1〕"
+    },
+    "mx-realexpr-11": {
+      "exam": "nu-a1-26",
+      "part": "1.問1"
+    },
+    "mx-realexpr-12": {
+      "exam": "kyotsu-r7-tui-1A-old",
+      "part": "第1問〔1〕"
+    },
+    "mx-setlogic-09": {
+      "exam": "kyotsu-r8-hon-1A",
+      "part": "第1問〔1〕"
+    },
+    "mx-setlogic-10": {
+      "exam": "kyotsu-r7-hon-1A",
+      "part": "第1問〔1〕"
+    },
+    "mx-setlogic-11": {
+      "exam": "center-2017t-1A",
+      "part": "第1問〔2〕"
+    },
+    "mx-setlogic-12": {
+      "exam": "kyotsu-2023-2B",
+      "part": "第1問〔2〕（無理数の証明）"
+    },
+    "mx-qfn-09": {
+      "exam": "nu-a2-25",
+      "part": "1.問3"
+    },
+    "mx-qfn-10": {
+      "exam": "kyotsu-r8-tui-1A",
+      "part": "第2問〔1〕"
+    },
+    "mx-qfn-11": {
+      "exam": "cit-25-01-2",
+      "part": "[1](1)"
+    },
+    "mx-qfn-12": {
+      "exam": "nu-a2-25",
+      "part": "1.問4"
+    },
+    "mx-qfn-13": {
+      "exam": "cit-26-01-2",
+      "part": "[1](2)"
+    },
+    "mx-trig-09": {
+      "exam": "nu-a2-26",
+      "part": "1.問3"
+    },
+    "mx-trig-10": {
+      "exam": "nu-a2-25",
+      "part": "1.問5"
+    },
+    "mx-trig-11": {
+      "exam": "kyotsu-r8-tui-1A",
+      "part": "第1問〔2〕"
+    },
+    "mx-trig-12": {
+      "exam": "kyotsu-r8-hon-1A",
+      "part": "第1問〔2〕"
+    },
+    "mx-trig-13": {
+      "exam": "kyotsu-r7-tui-1A-old",
+      "part": "第1問〔2〕（飛行機の高さ）"
+    },
+    "mx-dataI-09": {
+      "exam": "nu-a1-26",
+      "part": "1.問5"
+    },
+    "mx-dataI-10": {
+      "exam": "kyotsu-r7-hon-1A",
+      "part": "第2問〔2〕"
+    },
+    "mx-dataI-11": {
+      "exam": "kyotsu-r8-hon-1A",
+      "part": "第2問〔2〕"
+    },
+    "mx-dataI-12": {
+      "exam": "kyotsu-r8-hon-1A",
+      "part": "第2問〔2〕（外れ値）"
+    },
+    "mx-dataI-13": {
+      "exam": "kyotsu-r7-hon-1A",
+      "part": "第2問〔2〕（仮説検定）"
+    },
+    "mx-count-09": {
+      "exam": "kyotsu-r6-hon-1A",
+      "part": "第3問（取り出し方の数）",
+      "near": "くり返し取り出す取り出し方の数え上げを、重複順列と同じものをふくむ順列の問題にした"
+    },
+    "mx-count-10": {
+      "exam": "kyotsu-r7-tui-1A-old",
+      "part": "第3問"
+    },
+    "mx-count-11": {
+      "exam": "kyotsu-r8-hon-1A",
+      "part": "第4問"
+    },
+    "mx-count-12": {
+      "exam": "chibau-r2",
+      "part": "問4"
+    },
+    "mx-count-13": {
+      "exam": "yamanashi-r6",
+      "part": "[1](3)"
+    },
+    "mx-geomA-09": {
+      "exam": "kyotsu-r8-hon-1A",
+      "part": "第3問"
+    },
+    "mx-geomA-10": {
+      "exam": "kyotsu-r8-tui-1A",
+      "part": "第3問"
+    },
+    "mx-geomA-11": {
+      "exam": "kyotsu-r6-tui-1A",
+      "part": "第5問",
+      "also": [
+        {
+          "exam": "kyotsu-r6-hon-1A",
+          "part": "第5問"
+        }
+      ]
+    },
+    "mx-geomA-12": {
+      "exam": "kyotsu-r6-hon-1A",
+      "part": "第5問"
+    },
+    "mx-geomA-13": {
+      "exam": "kyotsu-2021t-1A",
+      "part": "第5問"
+    },
+    "mx-intA-09": {
+      "exam": "cit-26-01-1",
+      "part": "(2)"
+    },
+    "mx-intA-10": {
+      "exam": "kyotsu-r7-tui-1A-old",
+      "part": "第4問"
+    },
+    "mx-intA-11": {
+      "exam": "kyotsu-r6-hon-1A",
+      "part": "第4問"
+    },
+    "mx-intA-12": {
+      "exam": "kyotsu-r7-tui-1A-old",
+      "part": "第4問"
+    },
+    "mx-intA-13": {
+      "exam": "kyotsu-r6-hon-1A",
+      "part": "第4問"
+    },
+    "mx-proof-09": {
+      "exam": "kyotsu-r7-tui-2BC",
+      "part": "第1問〔2〕"
+    },
+    "mx-proof-10": {
+      "exam": "nu-a2-25",
+      "part": "2.問1"
+    },
+    "mx-proof-11": {
+      "exam": "nu-a1-26",
+      "part": "2.問1"
+    },
+    "mx-proof-12": {
+      "exam": "kyotsu-2021-2B",
+      "part": "第1問〔2〕"
+    },
+    "mx-complex-09": {
+      "exam": "cit-25-02-2",
+      "part": "[2](3)"
+    },
+    "mx-complex-10": {
+      "exam": "yamanashi-r7",
+      "part": "[1](2)"
+    },
+    "mx-complex-11": {
+      "exam": "nu-a1-25",
+      "part": "2.問1"
+    },
+    "mx-complex-12": {
+      "exam": "cit-25-01-2",
+      "part": "[2](3)"
+    },
+    "mx-complex-13": {
+      "exam": "uec-2024-kou",
+      "part": "[5](iv)(v)"
+    },
+    "mx-coordII-09": {
+      "exam": "nu-a1-25",
+      "part": "2.問3",
+      "also": [
+        {
+          "exam": "cit-26-02-2",
+          "part": "[3](1)"
+        }
+      ]
+    },
+    "mx-coordII-10": {
+      "exam": "nu-a1-26",
+      "part": "2.問2"
+    },
+    "mx-coordII-11": {
+      "exam": "kyotsu-r7-tui-2BC",
+      "part": "第2問"
+    },
+    "mx-coordII-12": {
+      "exam": "nu-a2-25",
+      "part": "2.問3"
+    },
+    "mx-coordII-13": {
+      "exam": "kyotsu-r8-hon-2BC",
+      "part": "第1問〔1〕"
+    },
+    "mx-trigfn-09": {
+      "exam": "nu-a1-26",
+      "part": "2.問3"
+    },
+    "mx-trigfn-10": {
+      "exam": "chibau-r8",
+      "part": "問1(2)"
+    },
+    "mx-trigfn-11": {
+      "exam": "chibau-r2",
+      "part": "問1(3)"
+    },
+    "mx-trigfn-12": {
+      "exam": "chibau-r7",
+      "part": "問1(2)"
+    },
+    "mx-trigfn-13": {
+      "exam": "cit-25-01-2",
+      "part": "[3](1)"
+    },
+    "mx-explog-09": {
+      "exam": "cit-25-02-2",
+      "part": "[2](4)"
+    },
+    "mx-explog-10": {
+      "exam": "nu-a2-26",
+      "part": "2.問5"
+    },
+    "mx-explog-11": {
+      "exam": "chibau-r8",
+      "part": "問1(3)"
+    },
+    "mx-explog-12": {
+      "exam": "kyotsu-r6-tui-2B",
+      "part": "第1問〔1〕"
+    },
+    "mx-explog-13": {
+      "exam": "kyotsu-r7-hon-2BC",
+      "part": "第2問",
+      "also": [
+        {
+          "exam": "yamanashi-r5",
+          "part": "[1](1)"
+        }
+      ]
+    },
+    "mx-explog-14": {
+      "exam": "cit-25-01-2",
+      "part": "[2](4)"
+    },
+    "mx-diff-09": {
+      "exam": "kyotsu-r6-hon-2B",
+      "part": "第2問(1)"
+    },
+    "mx-diff-10": {
+      "exam": "nu-a1-25",
+      "part": "4.問1"
+    },
+    "mx-diff-11": {
+      "exam": "cit-26-01-2",
+      "part": "[5](1)"
+    },
+    "mx-diff-12": {
+      "exam": "kyotsu-r6-tui-2B",
+      "part": "第2問(1)(2)"
+    },
+    "mx-diff-13": {
+      "exam": "chibau-r7",
+      "part": "問6(2)"
+    },
+    "mx-integ-09": {
+      "exam": "kyotsu-r7-hon-2BC",
+      "part": "第3問(1)"
+    },
+    "mx-integ-10": {
+      "exam": "kyotsu-r7-tui-2BC",
+      "part": "第3問(2)"
+    },
+    "mx-integ-11": {
+      "exam": "cit-26-02-2",
+      "part": "[5]"
+    },
+    "mx-integ-12": {
+      "exam": "chibau-r7",
+      "part": "問6(1)"
+    },
+    "mx-seq-09": {
+      "exam": "cit-26-01-2",
+      "part": "[3](3)"
+    },
+    "mx-seq-10": {
+      "exam": "kyotsu-r7-tui-2BC",
+      "part": "第4問(1)"
+    },
+    "mx-seq-11": {
+      "exam": "kyotsu-r8-hon-2BC",
+      "part": "第4問"
+    },
+    "mx-seq-12": {
+      "exam": "cit-25-01-2",
+      "part": "[3](2)"
+    },
+    "mx-seq-13": {
+      "exam": "kyotsu-r7-hon-2BC",
+      "part": "第4問(1)",
+      "near": "格子点の個数の数列をもとに、群に分けた数列の問題にした"
+    },
+    "mx-statB-09": {
+      "exam": "kyotsu-r6-tui-2B",
+      "part": "第3問"
+    },
+    "mx-statB-10": {
+      "exam": "kyotsu-r8-tui-2BC",
+      "part": "第5問"
+    },
+    "mx-statB-11": {
+      "exam": "kyotsu-r7-hon-2BC",
+      "part": "第5問",
+      "also": [
+        {
+          "exam": "kyotsu-r8-hon-2BC",
+          "part": "第5問"
+        }
+      ]
+    },
+    "mx-statB-12": {
+      "exam": "kyotsu-r7-hon-2BC",
+      "part": "第5問"
+    },
+    "mx-statB-13": {
+      "exam": "kyotsu-r8-hon-2BC",
+      "part": "第5問"
+    },
+    "mx-vector-09": {
+      "exam": "kyotsu-r7-hon-2BC",
+      "part": "第6問"
+    },
+    "mx-vector-10": {
+      "exam": "chibau-r2",
+      "part": "問3(1)"
+    },
+    "mx-vector-11": {
+      "exam": "kyotsu-r8-hon-2BC",
+      "part": "第6問"
+    },
+    "mx-vector-12": {
+      "exam": "chibau-r2",
+      "part": "問3(2)"
+    },
+    "mx-vector-13": {
+      "exam": "kyotsu-r6-hon-2B",
+      "part": "第5問"
+    },
+    "mx-curveC-09": {
+      "exam": "hirosaki-r7-zen-2",
+      "part": "数学② 6"
+    },
+    "mx-curveC-10": {
+      "exam": "kyotsu-r7-tui-2BC",
+      "part": "第7問"
+    },
+    "mx-curveC-11": {
+      "exam": "kyotsu-r8-tui-2BC",
+      "part": "第7問"
+    },
+    "mx-curveC-12": {
+      "exam": "saga-2025",
+      "part": "[4]"
+    },
+    "mx-curveC-13": {
+      "exam": "kyotsu-r7-hon-2BC",
+      "part": "第7問"
+    },
+    "mx-limit-09": {
+      "exam": "uec-2026-kou",
+      "part": "[5](ii)"
+    },
+    "mx-limit-10": {
+      "exam": "uec-2025-zen",
+      "part": "[4](v)"
+    },
+    "mx-limit-11": {
+      "exam": "uec-2026-kou",
+      "part": "[5](i)"
+    },
+    "mx-limit-12": {
+      "exam": "uec-2024-kou",
+      "part": "[5](i)",
+      "near": "極限の小問をもとに、連続になる条件を求める形に作りかえた"
+    },
+    "mx-diff3-09": {
+      "exam": "cit-26-01-1",
+      "part": "[5](1)"
+    },
+    "mx-diff3-10": {
+      "exam": "chibau-r7",
+      "part": "問7"
+    },
+    "mx-diff3-11": {
+      "exam": "yamanashi-r4",
+      "part": "[3](1)"
+    },
+    "mx-diff3-12": {
+      "exam": "chibau-r2",
+      "part": "問2"
+    },
+    "mx-diff3-13": {
+      "exam": "cit-25-02-1",
+      "part": "[5](1)"
+    },
+    "mx-integ3-09": {
+      "exam": "uec-2024-kou",
+      "part": "[5](ii)"
+    },
+    "mx-integ3-10": {
+      "exam": "yamanashi-r7",
+      "part": "[1](3)",
+      "also": [
+        {
+          "exam": "uec-2026-kou",
+          "part": "[1](iii)"
+        }
+      ]
+    },
+    "mx-integ3-11": {
+      "exam": "yamanashi-r6",
+      "part": "[1](2)",
+      "also": [
+        {
+          "exam": "uec-2026-zen",
+          "part": "[1](iv)"
+        }
+      ]
+    },
+    "mx-integ3-12": {
+      "exam": "cit-25-01-1",
+      "part": "[5](2)"
+    },
+    "mx-integ3-13": {
+      "exam": "saga-2025",
+      "part": "[3](3)"
+    }
+  }
+}

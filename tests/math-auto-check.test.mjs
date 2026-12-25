@@ -1,5 +1,5 @@
 // 数学の入試演習と例題は、「答え合わせ」のボタンを押さなくても、タイルを入れるだけで次々進む
-// （requests/2026-12-25-math-auto-check.json）。全634問の空所のある全行をデータで確かめる。
+// （requests/2026-12-25-math-auto-check.json）。全840問の空所のある全行をデータで確かめる。
 // 画面での進み方・二度押しは tests/math-choices-bottom.test.mjs が代表2問で確かめる。
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -17,8 +17,8 @@ const PROBLEMS = [
 ]
 const rightTile = (line, slot) => line.tiles.findIndex((tile) => tile.blank === slot)
 
-test('全634問の全行で、最後の空所にタイルを入れたときに答え合わせをし、合っていれば次の行へ進む', () => {
-  assert.equal(PROBLEMS.length, 634)
+test('全840問の全行で、最後の空所にタイルを入れたときに答え合わせをし、合っていれば次の行へ進む', () => {
+  assert.equal(PROBLEMS.length, 634 + 206) // 2026-12-26、入試演習に206問（requests/2026-12-25-math-exam-expand.json）
   const failures = []
   for (const { id, lines } of PROBLEMS) {
     let state = {}

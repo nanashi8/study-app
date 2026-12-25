@@ -1,6 +1,8 @@
 // 入試演習（高校入試）：中3の単元。問題の形は src/lib/mathExam.js の冒頭を参照。
 // 円の図は、問題の角の大きさから円周上の点の位置を決めて描く（図の角・長さは問題の条件どおり）。
-import { lerp, mid, polar } from './figure-helpers.js'
+import {
+  lerp, lineMeet, mid, polar,
+} from './figure-helpers.js'
 
 const R = 3 // 円の図の半径
 const on = (deg) => polar(0, 0, R, deg)
@@ -20,6 +22,20 @@ const twelve = Object.fromEntries(TWELVE.map((name, index) => [name, on(90 - 30 
 const TANGENT_P = [R / Math.sin((25 * Math.PI) / 180), 0]
 // 三平方：折り返し。
 const FOLD_E = [10, 6 - 10 / 3]
+
+// 正三角形の中の相似：1辺9、BD=3、CE=2（∠ADE=60°）。
+const TRI9_A = [4.5, (9 * Math.sqrt(3)) / 2]
+const TRI9_E = lerp([9, 0], TRI9_A, 2 / 9)
+// 平行線と線分の比：AB=6、CD=12、BD=9。交点Pから下ろした平行線PQ=4。
+const PAR_P = [3, 4]
+// 3等分点と中点。
+const THIRD_A = [1.5, 6]
+const THIRD_D = lerp(THIRD_A, [0, 0], 1 / 3)
+const THIRD_E = lerp(THIRD_A, [0, 0], 2 / 3)
+const THIRD_F = mid(THIRD_A, [8, 0])
+const THIRD_G = lerp([8, 0], THIRD_E, 3 / 4)
+// ブーメラン形：∠ABO=25°、∠ACO=40°。
+const BOOM = { A: on(90), B: on(220), C: on(350), O: [0, 0] }
 
 export const MATH_EXAM_JUNIOR3 = {
   patterns: {
@@ -1245,6 +1261,793 @@ export const MATH_EXAM_JUNIOR3 = {
       ],
       point: 'あとから加えたものを目印にする推定では、目印をふくむ全体をまず求め、最後に目印の分を引く。',
       pitfall: '$8500$ 粒を答えにしない。その中には、あとから入れた赤い米粒300粒がふくまれている。',
+    },
+
+    // ── 入試をもとにした問題（出どころは docs/audits/math-exam-basis.json） ──
+    {
+      id: 'mx-expand-09', unit: 'expand', level: 'basic', pattern: 'formula',
+      text: '次の式を展開しなさい。',
+      math: '\\left(\\dfrac{1}{2}x-4\\right)^2',
+      parts: [
+        { answer: '\\dfrac{1}{[ア]}x^2-[イ]x+[ウ]' },
+      ],
+      boxes: { ア: 4, イ: 4, ウ: 16 },
+      solution: [
+        { text: '$(a-b)^2=a^2-2ab+b^2$ にあてはめる。', math: '\\left(\\dfrac{1}{2}x\\right)^2-2\\times\\dfrac{1}{2}x\\times4+4^2' },
+        { text: '計算する。', math: '\\dfrac{1}{4}x^2-4x+16' },
+      ],
+      point: '係数が分数でも、公式の $a$ を $\\dfrac{1}{2}x$ とみれば同じように展開できる。',
+      pitfall: '$\\left(\\dfrac{1}{2}x\\right)^2$ を $\\dfrac{1}{2}x^2$ としない。分母も2乗する。',
+    },
+    {
+      id: 'mx-expand-10', unit: 'expand', level: 'basic', pattern: 'combined',
+      text: '次の計算をしなさい。',
+      math: '(a+6)(a-2)-(a+3)(a-3)',
+      parts: [
+        { answer: '[ア]a-[イ]' },
+      ],
+      boxes: { ア: 4, イ: 3 },
+      solution: [
+        { text: 'それぞれを展開する。', math: '(a^2+4a-12)-(a^2-9)' },
+        { text: 'かっこを外してまとめる。', math: 'a^2+4a-12-a^2+9=4a-3' },
+      ],
+      point: 'ひく方の展開は、かっこをつけたまま書いてから符号を変える。',
+      pitfall: '$-(a^2-9)$ を $-a^2-9$ としない。',
+    },
+    {
+      id: 'mx-expand-11', unit: 'expand', level: 'standard', pattern: 'substitute',
+      text: '次の式を展開しなさい。',
+      math: '(3x-y+2)(3x-y-2)',
+      parts: [
+        { answer: '[ア]x^2-[イ]xy+y^2-[ウ]' },
+      ],
+      boxes: { ア: 9, イ: 6, ウ: 4 },
+      solution: [
+        { text: '$3x-y=A$ とおく。', math: '(A+2)(A-2)=A^2-4' },
+        { text: '$A$ をもどして展開する。', math: '(3x-y)^2-4=9x^2-6xy+y^2-4' },
+      ],
+      point: '2つのかっこに共通な部分を1つの文字におくと、公式が使える。',
+      pitfall: '$A^2$ を $9x^2-y^2$ としない。$(3x-y)^2$ には真ん中の項がある。',
+    },
+    {
+      id: 'mx-expand-12', unit: 'expand', level: 'standard', pattern: 'value',
+      text: '$a=\\dfrac{3}{4}$ のとき、$(2a-3)^2-4a(a-5)$ の値を求めなさい。',
+      parts: [
+        { answer: '[ア]' },
+      ],
+      boxes: { ア: 15 },
+      solution: [
+        { text: '展開して簡単にする。', math: '4a^2-12a+9-4a^2+20a=8a+9' },
+        { text: '$a=\\dfrac{3}{4}$ を代入する。', math: '8\\times\\dfrac{3}{4}+9=15' },
+      ],
+      point: '分数をそのまま代入せず、先に式を簡単にする。$a^2$ が消えて計算が楽になる。',
+      pitfall: '$-4a(a-5)$ の展開で、$-4a\\times(-5)$ は $+20a$ になる。',
+    },
+    {
+      id: 'mx-factor-09', unit: 'factor', level: 'basic', pattern: 'formula',
+      text: '次の式を因数分解しなさい。',
+      math: '16a^2-49b^2',
+      parts: [
+        { answer: '([ア]a+[イ]b)(4a-7b)' },
+      ],
+      boxes: { ア: 4, イ: 7 },
+      solution: [
+        { text: 'それぞれを2乗の形にする。', math: '(4a)^2-(7b)^2' },
+        { text: '和と差の積にする。', math: '(4a+7b)(4a-7b)' },
+      ],
+      point: '2乗どうしのひき算 $x^2-y^2=(x+y)(x-y)$ の形を見つける。',
+      pitfall: '$16$ や $49$ をそのままかっこに入れない。何の2乗かを考える。',
+    },
+    {
+      id: 'mx-factor-10', unit: 'factor', level: 'basic', pattern: 'common',
+      text: '次の式を因数分解しなさい。',
+      math: '8a^2b-12ab^2+4ab',
+      parts: [
+        { answer: '[ア]ab([イ]a-[ウ]b+1)' },
+      ],
+      boxes: { ア: 4, イ: 2, ウ: 3 },
+      solution: [
+        { text: '3つの項に共通な因数は $4ab$ である。' },
+        { text: 'それぞれの項を $4ab$ でわって、かっこの中に入れる。', math: '4ab(2a-3b+1)' },
+      ],
+      point: '共通因数は、数の最大公約数と、すべての項にふくまれる文字の積。',
+      pitfall: '$4ab\\div4ab=1$ なので、かっこの中の $1$ を書き忘れない。',
+    },
+    {
+      id: 'mx-factor-11', unit: 'factor', level: 'standard', pattern: 'twostep',
+      text: '次の式を因数分解しなさい。',
+      math: 'x^2(y-3)-4y+12',
+      parts: [
+        { answer: '(y-[ア])(x+[イ])(x-[ウ])' },
+      ],
+      boxes: { ア: 3, イ: 2, ウ: 2 },
+      solution: [
+        { text: 'うしろの2つの項を $-4$ でくくると、同じかっこが出る。', math: 'x^2(y-3)-4(y-3)' },
+        { text: '$y-3$ でくくる。', math: '(y-3)(x^2-4)' },
+        { text: '$x^2-4$ は、さらに因数分解できる。', math: '(y-3)(x+2)(x-2)' },
+      ],
+      point: '共通なかっこをつくってくくり、残った式がまだ因数分解できないか確かめる。',
+      pitfall: '$(y-3)(x^2-4)$ で終わりにしない。',
+    },
+    {
+      id: 'mx-factor-12', unit: 'factor', level: 'standard', pattern: 'substitute',
+      text: '次の式を因数分解しなさい。',
+      math: '(x-2)^2-3(x-2)-28',
+      parts: [
+        { answer: '(x+[ア])(x-[イ])' },
+      ],
+      boxes: { ア: 2, イ: 9 },
+      solution: [
+        { text: '$x-2=A$ とおく。', math: 'A^2-3A-28=(A+4)(A-7)' },
+        { text: '$A$ をもどして、かっこの中をまとめる。', math: '(x-2+4)(x-2-7)=(x+2)(x-9)' },
+      ],
+      point: '同じかっこが2回出てきたら、1つの文字におきかえる。最後に必ずもとにもどす。',
+      pitfall: '$A$ のままや、$(x+4)(x-7)$ で終わらない。$x-2$ を入れて計算する。',
+    },
+    {
+      id: 'mx-factor-13', unit: 'factor', level: 'standard', pattern: 'apply',
+      text: '$n$ は自然数とする。$n^2-16n+55$ の値が素数となるような $n$ の値は2つある。その値を求めなさい。',
+      parts: [
+        { answer: 'n=[ア],\\ [イ]\\quad\\text{（小さい順）}' },
+      ],
+      boxes: { ア: 4, イ: 12 },
+      solution: [
+        { text: '因数分解する。', math: 'n^2-16n+55=(n-5)(n-11)' },
+        { text: '素数は $1$ とその数自身の積でしか表せないので、大きい方の $n-5$ か小さい方の $n-11$ が $1$ か $-1$ になる。' },
+        { text: '$n-11=1$ のとき $n=12$ で、値は $7$。$n-5=-1$ のとき $n=4$ で、値は $(-1)\\times(-7)=7$。どちらも素数。' },
+      ],
+      point: '式の値が素数になる問題は、積の形に直して「片方が $1$ か $-1$」と考える。',
+      pitfall: '負の数どうしの積も正になる。$n-5=-1$ の場合を忘れない。',
+    },
+    {
+      id: 'mx-sqrt-09', unit: 'sqrt', level: 'basic', pattern: 'simplify',
+      text: '次の計算をしなさい。',
+      math: '(5+\\sqrt{6})(5-\\sqrt{6})-3(2-\\sqrt{6})',
+      parts: [
+        { answer: '[ア]+[イ]\\sqrt{6}' },
+      ],
+      boxes: { ア: 13, イ: 3 },
+      solution: [
+        { text: '和と差の積の公式を使う。', math: '(5+\\sqrt{6})(5-\\sqrt{6})=25-6=19' },
+        { text: 'かっこを外してまとめる。', math: '19-6+3\\sqrt{6}=13+3\\sqrt{6}' },
+      ],
+      point: '根号のある式も、文字と同じように乗法公式が使える。$(\\sqrt{6})^2=6$。',
+      pitfall: '$13+3\\sqrt{6}$ を $16\\sqrt{6}$ とまとめない。',
+    },
+    {
+      id: 'mx-sqrt-10', unit: 'sqrt', level: 'basic', pattern: 'rationalize',
+      text: '次の計算をしなさい。',
+      math: '\\dfrac{12}{\\sqrt{6}}+\\sqrt{54}',
+      parts: [
+        { answer: '[ア]\\sqrt{6}' },
+      ],
+      boxes: { ア: 5 },
+      solution: [
+        { text: '分母を有理化する。', math: '\\dfrac{12}{\\sqrt{6}}=\\dfrac{12\\sqrt{6}}{6}=2\\sqrt{6}' },
+        { text: '$\\sqrt{54}=3\\sqrt{6}$ としてまとめる。', math: '2\\sqrt{6}+3\\sqrt{6}=5\\sqrt{6}' },
+      ],
+      point: '分母に根号があるときは、分母と分子に同じ根号をかける。',
+      pitfall: '有理化したあと、$12$ と分母の $6$ の約分を忘れない。',
+    },
+    {
+      id: 'mx-sqrt-11', unit: 'sqrt', level: 'standard', pattern: 'value',
+      text: '$x=\\sqrt{13}+3$ のとき、$x^2-6x+5$ の値を求めなさい。',
+      parts: [
+        { answer: '[ア]' },
+      ],
+      boxes: { ア: 9 },
+      solution: [
+        { text: '$x-3=\\sqrt{13}$ なので、$x-3$ の形をつくる。', math: 'x^2-6x+5=(x-3)^2-4' },
+        { text: '代入する。', math: '(\\sqrt{13})^2-4=9' },
+      ],
+      point: '$x=\\sqrt{a}+b$ のときは、$(x-b)^2$ の形をつくると根号が消える。',
+      pitfall: '$x^2=13+9$ としない。$(\\sqrt{13}+3)^2$ には $6\\sqrt{13}$ の項がある。',
+    },
+    {
+      id: 'mx-sqrt-12', unit: 'sqrt', level: 'standard', pattern: 'integer',
+      text: '$n$ は自然数で、$5<\\sqrt{n}<6$ を満たす。',
+      parts: [
+        { q: 'このような $n$ は全部で何個あるか。', answer: '[ア]\\ \\text{個}' },
+        { q: 'このうち、$\\sqrt{3n}$ が整数になる $n$ の値を求めなさい。', answer: 'n=[イ]' },
+      ],
+      boxes: { ア: 10, イ: 27 },
+      solution: [
+        { text: 'それぞれを2乗する。', math: '25<n<36' },
+        { text: '$n$ は $26$ から $35$ までの整数である。', math: '35-26+1=10' },
+        { text: '$\\sqrt{3n}$ が整数になるのは、$n=3\\times$（自然数の2乗）のとき。$3\\times9=27$ だけが範囲に入る。' },
+      ],
+      point: '正の数の大小は、2乗しても変わらない。根号をはずして考える。',
+      pitfall: '$25$ と $36$ はふくまない。$\\sqrt{n}=5,\\ 6$ になってしまう。',
+    },
+    {
+      id: 'mx-eq2-09', unit: 'eq2', level: 'basic', pattern: 'factor',
+      text: '二次方程式 $(x-6)(x-1)=2x-8$ を解きなさい。',
+      parts: [
+        { answer: 'x=[ア],\\ [イ]\\quad\\text{（小さい順）}' },
+      ],
+      boxes: { ア: 2, イ: 7 },
+      solution: [
+        { text: '左辺を展開して、すべて左辺に集める。', math: 'x^2-7x+6-2x+8=0,\\quad x^2-9x+14=0' },
+        { text: '因数分解する。', math: '(x-2)(x-7)=0,\\quad x=2,\\ 7' },
+      ],
+      point: '右辺が $0$ でないときは、展開・移項して $x^2+px+q=0$ の形にしてから因数分解する。',
+      pitfall: '右辺が $0$ でないのに、$x=6,\\ 1$ と答えない。',
+    },
+    {
+      id: 'mx-eq2-10', unit: 'eq2', level: 'basic', pattern: 'formula',
+      text: '二次方程式 $5x^2+4x-2=0$ を解きなさい。',
+      parts: [
+        { answer: 'x=\\dfrac{-[ア]\\pm\\sqrt{[イ]}}{5}' },
+      ],
+      boxes: { ア: 2, イ: 14 },
+      solution: [
+        { text: '解の公式に $a=5,\\ b=4,\\ c=-2$ を代入する。', math: 'x=\\dfrac{-4\\pm\\sqrt{16+40}}{10}=\\dfrac{-4\\pm2\\sqrt{14}}{10}' },
+        { text: '分母と分子を $2$ で約分する。', math: 'x=\\dfrac{-2\\pm\\sqrt{14}}{5}' },
+      ],
+      point: '$x$ の係数が偶数のときは、最後に必ず約分できる。',
+      pitfall: '約分は、$-4$、$2\\sqrt{14}$ の係数、分母の $10$ の3つをそろえてわる。',
+    },
+    {
+      id: 'mx-eq2-11', unit: 'eq2', level: 'basic', pattern: 'square',
+      text: '二次方程式 $3(x-2)^2=54$ を解きなさい。',
+      parts: [
+        { answer: 'x=[ア]\\pm[イ]\\sqrt{2}' },
+      ],
+      boxes: { ア: 2, イ: 3 },
+      solution: [
+        { text: '両辺を $3$ でわる。', math: '(x-2)^2=18' },
+        { text: '平方根を求める。', math: 'x-2=\\pm3\\sqrt{2},\\quad x=2\\pm3\\sqrt{2}' },
+      ],
+      point: '$(x-m)^2=n$ の形なら、展開せずに平方根を考えると早い。',
+      pitfall: '平方根は正と負の2つある。$\\pm$ を忘れない。',
+    },
+    {
+      id: 'mx-eq2-12', unit: 'eq2', level: 'standard', pattern: 'param',
+      text: '$x$ についての二次方程式 $x^2+ax+b=0$ の2つの解が $-2$ と $5$ である。',
+      parts: [
+        { q: '$a,\\ b$ の値を求めなさい。', answer: 'a=[ア],\\quad b=[イ]' },
+        { q: '二次方程式 $x^2+bx-a+13=0$ の解を求めなさい。', answer: 'x=[ウ],\\ [エ]\\quad\\text{（小さい順）}' },
+      ],
+      boxes: { ア: -3, イ: -10, ウ: 2, エ: 8 },
+      solution: [
+        { text: '解が $-2$ と $5$ なので、左辺は $(x+2)(x-5)$ と因数分解できる。', math: '(x+2)(x-5)=x^2-3x-10' },
+        { text: '$a=-3,\\ b=-10$ を代入する。', math: 'x^2-10x+16=0,\\quad(x-2)(x-8)=0' },
+      ],
+      point: '解が $p,\\ q$ の二次方程式は $(x-p)(x-q)=0$。展開して係数をくらべる。',
+      pitfall: '$-a$ は $-(-3)=3$ になる。符号に気をつけて代入する。',
+    },
+    {
+      id: 'mx-eq2-13', unit: 'eq2', level: 'standard', pattern: 'word',
+      text: '縦 $8$ m、横 $12$ m の長方形の花だんがある。この花だんのまわりに、同じ幅の通路をつけたところ、通路の面積が花だんの面積と等しくなった。通路の幅を求めなさい。',
+      figure: {
+        label: '縦8m、横12mの長方形の花だんのまわりに、同じ幅の通路をつけた図',
+        size: [300, 230],
+        view: [-1, 17.6, -1.2, 13.2],
+        points: {},
+        polygons: [{ pts: [[0, 0], [16, 0], [16, 12], [0, 12]], fill: true }, { pts: [[2, 2], [14, 2], [14, 10], [2, 10]] }],
+        texts: [{ at: [8, 9], text: '12 m' }, { at: [3.4, 6], text: '8 m' }, { at: [8, 6], text: '花だん' }, { at: [8, 1], text: '通路' }],
+      },
+      parts: [
+        { answer: '[ア]\\ \\text{m}' },
+      ],
+      boxes: { ア: 2 },
+      solution: [
+        { text: '通路の幅を $x$ m とすると、全体の縦は $8+2x$、横は $12+2x$。' },
+        { text: '全体の面積は花だんの2倍になる。', math: '(8+2x)(12+2x)=192' },
+        { text: '整理して解く。', math: 'x^2+10x-24=0,\\quad(x+12)(x-2)=0' },
+        { text: '$x>0$ なので $x=2$。' },
+      ],
+      point: 'まわりにつける通路は、上下・左右の両側にあるので、長さは $2x$ ずつ長くなる。',
+      pitfall: '全体の縦と横を $8+x$、$12+x$ としない。',
+    },
+    {
+      id: 'mx-qfn0-09', unit: 'qfn0', level: 'basic', pattern: 'formula',
+      text: '関数 $y=ax^2$ のグラフが、2点A$(-4,\\ 8)$、B$(6,\\ b)$ を通る。',
+      parts: [
+        { q: '$a$ の値を求めなさい。', answer: 'a=\\dfrac{1}{[ア]}' },
+        { q: '$b$ の値を求めなさい。', answer: 'b=[イ]' },
+      ],
+      boxes: { ア: 2, イ: 18 },
+      solution: [
+        { text: '点Aの座標を代入する。', math: '8=a\\times(-4)^2,\\quad a=\\dfrac{8}{16}=\\dfrac{1}{2}' },
+        { text: '$x=6$ を代入する。', math: 'b=\\dfrac{1}{2}\\times6^2=18' },
+      ],
+      point: 'グラフが通る点の座標は、関数の式を満たす。わかっている点から $a$ を求める。',
+      pitfall: '$(-4)^2$ を $-16$ としない。',
+    },
+    {
+      id: 'mx-qfn0-10', unit: 'qfn0', level: 'standard', pattern: 'domain',
+      text: '関数 $y=ax^2$ について答えなさい。',
+      parts: [
+        { q: '$a=-\\dfrac{1}{2}$ で、$x$ の変域が $-4\\leqq x\\leqq2$ のとき、$y$ の変域を求めなさい。', answer: '[ア]\\leqq y\\leqq[イ]' },
+        { q: '$x$ の変域が $-2\\leqq x\\leqq3$ のとき、$y$ の変域は $-18\\leqq y\\leqq0$ である。$a$ の値を求めなさい。', answer: 'a=[ウ]' },
+      ],
+      boxes: { ア: -8, イ: 0, ウ: -2 },
+      solution: [
+        { text: '$a<0$ で、変域に $0$ をふくむので、最大値は $0$。最小値は $0$ から遠い $x=-4$ のとき。', math: '-\\dfrac{1}{2}\\times16=-8' },
+        { text: '最小値 $-18$ は、$0$ から遠い $x=3$ のとき。', math: '9a=-18,\\quad a=-2' },
+      ],
+      point: '$x$ の変域に $0$ をふくむとき、$y$ の最大値か最小値は $0$。もう一方は、$0$ からいちばん遠い $x$ で決まる。',
+      pitfall: '両はしの $x=-4,\\ 2$ だけを代入して、$-8\\leqq y\\leqq-2$ としない。',
+    },
+    {
+      id: 'mx-qfn0-11', unit: 'qfn0', level: 'standard', pattern: 'rate',
+      text: '関数 $y=ax^2$ で、$x$ の値が $2$ から $6$ まで増加するときの変化の割合が、一次関数 $y=-4x+3$ の変化の割合と等しい。$a$ の値を求めなさい。',
+      parts: [
+        { answer: 'a=-\\dfrac{[ア]}{[イ]}' },
+      ],
+      boxes: { ア: 1, イ: 2 },
+      solution: [
+        { text: '一次関数の変化の割合は、いつも傾きの $-4$。' },
+        { text: '$y=ax^2$ の変化の割合を求める。', math: '\\dfrac{36a-4a}{6-2}=\\dfrac{32a}{4}=8a' },
+        { text: '等しいとおく。', math: '8a=-4,\\quad a=-\\dfrac{1}{2}' },
+      ],
+      point: '変化の割合は（$y$ の増加量）÷（$x$ の増加量）。一次関数では一定で、傾きに等しい。',
+      pitfall: '$y=ax^2$ の変化の割合を $a$ としない。$x$ の値によって変わる。',
+    },
+    {
+      id: 'mx-qfn0-12', unit: 'qfn0', level: 'standard', pattern: 'graph',
+      text: '図のように、関数 $y=\\dfrac{1}{4}x^2$ のグラフ上に2点A、Bがある。Aの $x$ 座標は $-4$、Bの $x$ 座標は $8$ で、原点をOとする。',
+      figure: {
+        label: '放物線y=1/4x²上の点A(-4,4)と点B(8,16)を通る直線と、三角形OAB',
+        size: [260, 300],
+        view: [-7, 10, -1.6, 18],
+        axes: true,
+        points: { O: [0, 0], A: [-4, 4], B: [8, 16] },
+        labels: { O: 'se', A: 'w', B: 'e' },
+        curves: [{ fn: (x) => (x * x) / 4, from: -6.6, to: 8.4 }],
+        segments: [['O', 'A'], ['O', 'B']],
+        lines: [{ through: ['A', 'B'] }],
+      },
+      parts: [
+        { q: '直線ABの式を求めなさい。', answer: 'y=x+[ア]' },
+        { q: '$\\triangle$OAB の面積を求めなさい。', answer: '[イ]' },
+        { q: '原点Oを通り、$\\triangle$OAB の面積を2等分する直線の式を求めなさい。', answer: 'y=[ウ]x' },
+      ],
+      boxes: { ア: 8, イ: 48, ウ: 5 },
+      solution: [
+        { text: 'A$(-4,\\ 4)$、B$(8,\\ 16)$ から直線の式を求める。', math: '\\dfrac{16-4}{8-(-4)}=1,\\quad y=x+8' },
+        { text: '$y$ 軸で2つの三角形に分ける。', math: '\\dfrac{1}{2}\\times8\\times4+\\dfrac{1}{2}\\times8\\times8=48' },
+        { text: '頂点Oを通って面積を2等分する直線は、辺ABの中点 $(2,\\ 10)$ を通る。', math: 'y=5x' },
+      ],
+      point: '三角形の1つの頂点を通って面積を2等分する直線は、向かい合う辺の中点を通る。',
+      pitfall: '中点の座標は、$x$ 座標どうし、$y$ 座標どうしの平均。',
+    },
+    {
+      id: 'mx-qfn0-13', unit: 'qfn0', level: 'standard', pattern: 'apply',
+      text: '1辺 $8$ cm の正方形ABCDがある。点Pは頂点Aを出発して、辺AB上を毎秒 $1$ cm の速さでBまで動く。点Qは点Pと同時に頂点Aを出発して、辺AD、DC上を毎秒 $2$ cm の速さで、Dを通ってCまで動く。出発してから $x$ 秒後の $\\triangle$APQ の面積を $y$ cm$^2$ とする。',
+      figure: {
+        label: '1辺8cmの正方形ABCD。点PはAからBへ、点QはAからDを通ってCへ動く',
+        size: [240, 230],
+        view: [-1.2, 9.4, -1.2, 9.2],
+        points: { A: [0, 0], B: [8, 0], C: [8, 8], D: [0, 8], P: [3, 0], Q: [0, 6] },
+        labels: { A: 'sw', B: 'se', C: 'ne', D: 'nw', P: 's', Q: 'w' },
+        polygons: [{ pts: ['A', 'B', 'C', 'D'] }, { pts: ['A', 'P', 'Q'], fill: true }],
+      },
+      parts: [
+        { q: '$0\\leqq x\\leqq4$ のとき、$y$ を $x$ の式で表しなさい。', answer: 'y=x^{[ア]}' },
+        { q: '$4\\leqq x\\leqq8$ のとき、$y$ を $x$ の式で表しなさい。', answer: 'y=[イ]x' },
+        { q: '$y=24$ となるのは何秒後か。', answer: '[ウ]\\ \\text{秒後}' },
+      ],
+      boxes: { ア: 2, イ: 4, ウ: 6 },
+      solution: [
+        { text: '$0\\leqq x\\leqq4$ では、QはAD上にある。AP$=x$、AQ$=2x$。', math: 'y=\\dfrac{1}{2}\\times x\\times2x=x^2' },
+        { text: '$4\\leqq x\\leqq8$ では、QはDC上にある。底辺AP$=x$、高さは $8$。', math: 'y=\\dfrac{1}{2}\\times x\\times8=4x' },
+        { text: '$x=4$ のとき $y=16$ なので、$y=24$ になるのは $4\\leqq x\\leqq8$ のとき。', math: '4x=24,\\quad x=6' },
+      ],
+      point: '点が角を曲がる時刻で場合を分ける。QがDに着くのは $8\\div2=4$ 秒後。',
+      pitfall: '$x^2=24$ としない。QがAD上にある間、面積は $16$ cm$^2$ までしかふえない。',
+    },
+    {
+      id: 'mx-simil-09', unit: 'simil', level: 'standard', pattern: 'ratio',
+      text: '図のように、1辺が $9$ cm の正三角形ABCの辺BC上に、BD$=3$ cm となる点Dをとる。辺AC上に、$\\angle$ADE$=60^\\circ$ となる点Eをとるとき、CEの長さを求めなさい。',
+      figure: {
+        label: '1辺9cmの正三角形ABC。辺BC上にBD=3cmの点D、辺AC上に角ADE=60度の点Eがある',
+        size: [280, 250],
+        view: [-1, 10, -1.2, 8.8],
+        points: { A: TRI9_A, B: [0, 0], C: [9, 0], D: [3, 0], E: TRI9_E },
+        labels: { A: 'n', B: 'sw', C: 'se', D: 's', E: 'e' },
+        polygons: [{ pts: ['A', 'B', 'C'] }],
+        segments: [['A', 'D'], ['D', 'E']],
+        angles: [{ at: 'D', from: 'E', to: 'A', label: '60°' }],
+        texts: [{ at: [1.5, -0.6], text: '3' }],
+      },
+      parts: [
+        { answer: '\\text{CE}=[ア]\\ \\text{cm}' },
+      ],
+      boxes: { ア: 2 },
+      solution: [
+        { text: '$\\angle$B$=\\angle$C$=60^\\circ$。$\\angle$ADC$=60^\\circ+\\angle$BAD であり、$\\angle$ADC$=60^\\circ+\\angle$CDE でもあるので、$\\angle$BAD$=\\angle$CDE。' },
+        { text: '$\\triangle$ABD$\\backsim\\triangle$DCE となる。', math: '\\text{AB}:\\text{DC}=\\text{BD}:\\text{CE}' },
+        { text: 'DC$=6$ を使って求める。', math: '9:6=3:\\text{CE},\\quad\\text{CE}=2' },
+      ],
+      point: '一直線上に同じ大きさの角が3つ並ぶと、両側の三角形が相似になる。',
+      pitfall: '対応する頂点の順をそろえる。A→D、B→C、D→E。',
+    },
+    {
+      id: 'mx-simil-10', unit: 'simil', level: 'basic', pattern: 'parallel',
+      text: '図で、AB、PQ、CDはどれもBDに垂直で、点Pは線分ADとBCの交点、点QはBD上にある。AB$=6$ cm、CD$=12$ cm、BD$=9$ cm のとき、次の長さを求めなさい。',
+      figure: {
+        label: 'ABとCDが線分BDに垂直に立ち、ADとBCの交点Pから、BDに垂線PQをひいた図',
+        size: [260, 290],
+        view: [-1.4, 10.4, -1.2, 13],
+        points: { A: [0, 6], B: [0, 0], C: [9, 12], D: [9, 0], P: PAR_P, Q: [3, 0] },
+        labels: { A: 'w', B: 'sw', C: 'n', D: 'se', P: 'n', Q: 's' },
+        segments: [['A', 'B'], ['C', 'D'], ['B', 'D'], ['A', 'D'], ['B', 'C'], ['P', 'Q']],
+        texts: [{ at: [-0.6, 3], text: '6' }, { at: [9.7, 6], text: '12' }],
+      },
+      parts: [
+        { q: 'BQの長さを求めなさい。', answer: '[ア]\\ \\text{cm}' },
+        { q: 'PQの長さを求めなさい。', answer: '[イ]\\ \\text{cm}' },
+      ],
+      boxes: { ア: 3, イ: 4 },
+      solution: [
+        { text: 'AB$\\parallel$CD より $\\triangle$PAB$\\backsim\\triangle$PDC。', math: '\\text{BP}:\\text{PC}=6:12=1:2' },
+        { text: 'PQ$\\parallel$CD より', math: '\\text{BQ}:\\text{BD}=1:3,\\quad\\text{BQ}=3' },
+        { text: '同じ比で', math: '\\text{PQ}:\\text{CD}=1:3,\\quad\\text{PQ}=4' },
+      ],
+      point: '平行線が3本ある図では、まずABとCDの三角形の比を求め、それを使ってPQを求める。',
+      pitfall: 'PQ：CDは BP：PC の $1:2$ ではなく、BP：BC の $1:3$。',
+    },
+    {
+      id: 'mx-simil-11', unit: 'simil', level: 'standard', pattern: 'midpoint',
+      text: '図の $\\triangle$ABC で、点D、Eは辺ABを3等分する点、点Fは辺ACの中点である。線分BFとCEの交点をGとする。DF$=6$ cm のとき、次の長さを求めなさい。',
+      figure: {
+        label: '三角形ABCの辺ABを3等分する点D、Eと、辺ACの中点F。BFとCEの交点がG。DとFを結ぶ',
+        size: [290, 230],
+        view: [-1, 9.2, -1, 7],
+        points: { A: THIRD_A, B: [0, 0], C: [8, 0], D: THIRD_D, E: THIRD_E, F: THIRD_F, G: THIRD_G },
+        labels: { A: 'n', B: 'sw', C: 'se', D: 'w', E: 'w', F: 'ne', G: 's' },
+        polygons: [{ pts: ['A', 'B', 'C'] }],
+        segments: [['D', 'F'], ['E', 'C'], ['B', 'F']],
+      },
+      parts: [
+        { q: 'EC', answer: '[ア]\\ \\text{cm}' },
+        { q: 'GC', answer: '[イ]\\ \\text{cm}' },
+      ],
+      boxes: { ア: 12, イ: 9 },
+      solution: [
+        { text: '$\\triangle$AEC で、D、Fは辺AE、ACの中点。', math: '\\text{EC}=2\\text{DF}=12' },
+        { text: '$\\triangle$BDF で、EはBDの中点、EG$\\parallel$DF なので', math: '\\text{EG}=\\dfrac{1}{2}\\text{DF}=3' },
+        { text: 'ひき算で求める。', math: '\\text{GC}=12-3=9' },
+      ],
+      point: '中点連結定理が使える三角形を2つ見つける。$\\triangle$AEC と $\\triangle$BDF。',
+      pitfall: '$\\triangle$ABC で中点連結定理を使わない。DもEも辺ABの中点ではない。',
+    },
+    {
+      id: 'mx-simil-12', unit: 'simil', level: 'standard', pattern: 'area',
+      text: '図のように、円錐を、母線を3等分する点を通り、底面に平行な2つの平面で切って、上から順に立体P、Q、Rに分ける。',
+      figure: {
+        label: '円錐を底面に平行な2つの平面で、母線が3等分されるように切った図。上から立体P、Q、R',
+        size: [230, 260],
+        view: [-4.2, 4.2, -1.3, 9.9],
+        segments: [[[-3, 0], [0, 9]], [[3, 0], [0, 9]]],
+        ellipses: [{ c: [0, 0], rx: 3, ry: 0.8 }, { c: [0, 3], rx: 2, ry: 0.55 }, { c: [0, 6], rx: 1, ry: 0.3 }],
+        texts: [{ at: [0, 7], text: 'P' }, { at: [0, 4.4], text: 'Q' }, { at: [0, 1.5], text: 'R' }],
+      },
+      parts: [
+        { q: '立体P、Q、Rの体積の比を、もっとも簡単な整数の比で表しなさい。', answer: '1:[ア]:[イ]' },
+        { q: 'もとの円錐の体積が $162\\pi$ cm$^3$ のとき、立体Qの体積を求めなさい。', answer: '[ウ]\\pi\\ \\text{cm}^3' },
+      ],
+      boxes: { ア: 7, イ: 19, ウ: 42 },
+      solution: [
+        { text: 'Pと、P＋Qと、全体は、どれも相似な円錐で、相似比は $1:2:3$。', math: '\\text{体積の比}\\ 1^3:2^3:3^3=1:8:27' },
+        { text: 'ひき算で、QとRにあたる分を求める。', math: '8-1=7,\\quad27-8=19' },
+        { text: '全体の $\\dfrac{7}{27}$ を求める。', math: '162\\pi\\times\\dfrac{7}{27}=42\\pi' },
+      ],
+      point: '相似な立体の体積比は、相似比の3乗の比。途中の部分は、大きい円錐から小さい円錐をひく。',
+      pitfall: '高さを3等分しても、体積は3等分にならない。',
+    },
+    {
+      id: 'mx-circ-09', unit: 'circ', level: 'standard', pattern: 'inscribed',
+      text: '図で、点A、B、Cは円Oの周上にある。$\\angle$ABO$=25^\\circ$、$\\angle$ACO$=40^\\circ$ のとき、$\\angle x=\\angle$BOC の大きさを求めなさい。',
+      figure: {
+        label: '円Oの周上に点A、B、Cがある。角ABOが25度、角ACOが40度',
+        size: [230, 230],
+        view: [-3.9, 3.9, -3.9, 3.9],
+        points: BOOM,
+        labels: { A: 'n', B: 'sw', C: 'e', O: 'n' },
+        circles: [{ c: [0, 0], r: R }],
+        segments: [['A', 'B'], ['A', 'C'], ['O', 'B'], ['O', 'C']],
+        angles: [{ at: 'B', from: 'O', to: 'A', label: '25°', r: 30 }, { at: 'C', from: 'A', to: 'O', label: '40°', r: 26 }, { at: 'O', from: 'B', to: 'C', label: 'x' }],
+      },
+      parts: [
+        { answer: '\\angle x=[ア]^\\circ' },
+      ],
+      boxes: { ア: 130 },
+      solution: [
+        { text: 'OA＝OB、OA＝OC なので、$\\triangle$OAB と $\\triangle$OAC は二等辺三角形。', math: '\\angle\\text{OAB}=25^\\circ,\\quad\\angle\\text{OAC}=40^\\circ' },
+        { text: '$\\angle$BAC は合わせて $65^\\circ$。中心角はその2倍。', math: '\\angle x=65^\\circ\\times2=130^\\circ' },
+      ],
+      point: '中心Oと円周上の点Aを結ぶと、半径を2辺とする二等辺三角形ができる。',
+      pitfall: '$25^\\circ$ と $40^\\circ$ の和をそのまま答えない。それは円周角の大きさ。',
+    },
+    {
+      id: 'mx-circ-10', unit: 'circ', level: 'standard', pattern: 'diameter',
+      text: '図で、4点A、B、C、Dは円Oの周上にあり、BDは直径である。$\\angle$ACB$=48^\\circ$、$\\angle$CBD$=32^\\circ$ のとき、$\\angle x=\\angle$ABC の大きさを求めなさい。',
+      figure: {
+        label: 'BDを直径とする円Oの周上に、BDをはさんで反対側にAとCがある。角ACBが48度、角CBDが32度',
+        size: [250, 230],
+        view: [-4.2, 4.2, -3.9, 3.9],
+        points: { A: on(84), B: on(180), C: on(-64), D: on(0), O: [0, 0] },
+        labels: { A: 'n', B: 'w', C: 's', D: 'e', O: 'n' },
+        circles: [{ c: [0, 0], r: R }],
+        segments: [['A', 'B'], ['B', 'C'], ['A', 'C'], ['B', 'D'], ['A', 'D']],
+        angles: [{ at: 'C', from: 'A', to: 'B', label: '48°', r: 30 }, { at: 'B', from: 'C', to: 'D', label: '32°', r: 34 }],
+      },
+      parts: [
+        { answer: '\\angle x=[ア]^\\circ' },
+      ],
+      boxes: { ア: 74 },
+      solution: [
+        { text: '弧ABに対する円周角は等しい。', math: '\\angle\\text{ADB}=\\angle\\text{ACB}=48^\\circ' },
+        { text: 'BDは直径なので $\\angle$BAD$=90^\\circ$。', math: '\\angle\\text{ABD}=180^\\circ-90^\\circ-48^\\circ=42^\\circ' },
+        { text: '2つの角をたす。', math: '\\angle x=42^\\circ+32^\\circ=74^\\circ' },
+      ],
+      point: '直径があれば、半円の弧に対する円周角が $90^\\circ$ の三角形をさがす。',
+      pitfall: '$\\angle$ACB と $\\angle$ABC は、同じ弧に対する角ではない。',
+    },
+    {
+      id: 'mx-circ-11', unit: 'circ', level: 'standard', pattern: 'arc',
+      text: '図のように、線分ABを直径とする半径 $6$ cm の半円Oがある。弧AB上に2点D、Cを、A、D、C、Bの順に並ぶようにとると、弧CDの長さは $2\\pi$ cm だった。線分ACとBDの交点をEとする。',
+      figure: {
+        label: '線分ABを直径とする半円Oの弧の上に、A、D、C、Bの順に点があり、ACとBDの交点がE',
+        size: [290, 180],
+        view: [-3.9, 3.9, -0.7, 3.7],
+        points: { A: on(180), B: on(0), C: on(65), D: on(125), O: [0, 0], E: lineMeet(on(180), on(65), on(0), on(125)) },
+        labels: { A: 'sw', B: 'se', C: 'ne', D: 'nw', O: 's', E: 's' },
+        arcs: [{ c: [0, 0], r: R, from: 0, to: 180 }],
+        segments: [['A', 'B'], ['A', 'C'], ['B', 'D'], ['O', 'C', { dash: true }], ['O', 'D', { dash: true }]],
+      },
+      parts: [
+        { q: '$\\angle$COD の大きさを求めなさい。', answer: '[ア]^\\circ' },
+        { q: '$\\angle$CAD の大きさを求めなさい。', answer: '[イ]^\\circ' },
+        { q: '$\\angle$AEB の大きさを求めなさい。', answer: '[ウ]^\\circ' },
+      ],
+      boxes: { ア: 60, イ: 30, ウ: 120 },
+      solution: [
+        { text: '弧CDは円周 $12\\pi$ の $\\dfrac{1}{6}$。', math: '360^\\circ\\times\\dfrac{2\\pi}{12\\pi}=60^\\circ' },
+        { text: '円周角は中心角の半分。', math: '\\angle\\text{CAD}=30^\\circ' },
+        { text: 'ABは直径なので $\\angle$ADB$=90^\\circ$。$\\triangle$AED の外角を考える。', math: '\\angle\\text{AEB}=90^\\circ+30^\\circ=120^\\circ' },
+      ],
+      point: '弧の長さから中心角を求め、円周角に直す。直径があるので直角も使える。',
+      pitfall: '半円の弧の長さ $6\\pi$ を円周としない。中心角は円全体の円周とくらべる。',
+    },
+    {
+      id: 'mx-circ-12', unit: 'circ', level: 'standard', pattern: 'converse',
+      text: '図の四角形ABCDは、AB＝AC で、$\\angle$BAC$=\\angle$BDC$=50^\\circ$ である。2点A、Dは直線BCについて同じ側にある。$\\angle$CBD$=25^\\circ$ のとき、$\\angle x=\\angle$ACD の大きさを求めなさい。',
+      figure: {
+        label: '四角形ABCDの対角線をひいた図。AB=AC、角BACと角BDCがどちらも50度、角CBDが25度',
+        size: [310, 260],
+        view: [-3.9, 4.1, -2.9, 3.8],
+        points: { A: on(90), B: on(220), C: on(320), D: on(10) },
+        labels: { A: 'n', B: 'sw', C: 'se', D: 'e' },
+        polygons: [{ pts: ['A', 'B', 'C', 'D'] }],
+        segments: [['A', 'C'], ['B', 'D']],
+        angles: [{ at: 'A', from: 'B', to: 'C', label: '50°' }, { at: 'D', from: 'B', to: 'C', label: '50°', r: 18 }, { at: 'B', from: 'C', to: 'D', label: '25°', r: 36 }, { at: 'C', from: 'D', to: 'A', label: 'x', r: 22 }],
+      },
+      parts: [
+        { answer: '\\angle x=[ア]^\\circ' },
+      ],
+      boxes: { ア: 40 },
+      solution: [
+        { text: 'A、Dは直線BCの同じ側にあり $\\angle$BAC$=\\angle$BDC なので、4点A、B、C、Dは1つの円周上にある。' },
+        { text: 'AB＝AC より $\\angle$ABC を求める。', math: '(180^\\circ-50^\\circ)\\div2=65^\\circ' },
+        { text: '弧ADに対する円周角は等しい。', math: '\\angle x=\\angle\\text{ABD}=65^\\circ-25^\\circ=40^\\circ' },
+      ],
+      point: '同じ側から見こむ角が等しければ、4点は同じ円周上にある。そのあと円周角の定理が使える。',
+      pitfall: '円がかかれていなくても、角が等しいことから円を見つける。',
+    },
+    {
+      id: 'mx-circ-13', unit: 'circ', level: 'standard', pattern: 'tangent',
+      text: '図で、直線PAは点Aで円Oに接している。線分POと円Oの交点をB、POを延長した直線と円Oのもう1つの交点をCとする。$\\angle$APO$=36^\\circ$ のとき、次の角の大きさを求めなさい。',
+      figure: {
+        label: '円Oに点Aで接する直線PA。直線POが円と点B、Cで交わる。角APOが36度',
+        size: [310, 220],
+        view: [-3.8, 6, -3.7, 3.7],
+        points: { O: [0, 0], A: on(54), B: on(0), C: on(180), P: [R / Math.cos((54 * Math.PI) / 180), 0] },
+        labels: { O: 's', A: 'n', B: 'se', C: 'w', P: 'e' },
+        circles: [{ c: [0, 0], r: R }],
+        segments: [['P', 'A'], ['P', 'C'], ['O', 'A'], ['A', 'C']],
+        angles: [{ at: 'P', from: 'A', to: 'O', label: '36°', r: 28 }],
+      },
+      parts: [
+        { q: '$\\angle$AOP', answer: '[ア]^\\circ' },
+        { q: '$\\angle$ACP', answer: '[イ]^\\circ' },
+      ],
+      boxes: { ア: 54, イ: 27 },
+      solution: [
+        { text: '接線は、接点を通る半径に垂直。', math: '\\angle\\text{OAP}=90^\\circ' },
+        { text: '三角形の内角の和から求める。', math: '\\angle\\text{AOP}=180^\\circ-90^\\circ-36^\\circ=54^\\circ' },
+        { text: '$\\angle$ACB は弧ABに対する円周角なので、中心角の半分。', math: '54^\\circ\\div2=27^\\circ' },
+      ],
+      point: '円の接線があれば、まず接点と中心を結んで直角をつくる。',
+      pitfall: '$\\angle$APO と $\\angle$ACP を等しいと決めつけない。',
+    },
+    {
+      id: 'mx-tri-09', unit: 'tri', level: 'standard', pattern: 'basic',
+      text: '図のような、AB$=13$ cm、BC$=14$ cm、CA$=15$ cm の $\\triangle$ABC がある。頂点Aから辺BCに垂線AHをひく。',
+      figure: {
+        label: 'AB=13、BC=14、CA=15の三角形ABCと、頂点Aから辺BCへの垂線AH',
+        size: [280, 240],
+        view: [-1.4, 15.4, -1.8, 13.4],
+        points: { A: [5, 12], B: [0, 0], C: [14, 0], H: [5, 0] },
+        labels: { A: 'n', B: 'sw', C: 'se', H: 's' },
+        polygons: [{ pts: ['A', 'B', 'C'] }],
+        segments: [['A', 'H']],
+        rights: [{ at: 'H', from: 'A', to: 'C' }],
+        texts: [{ at: [1.6, 6.6], text: '13' }, { at: [10.6, 6.6], text: '15' }, { at: [9.6, -0.9], text: '14' }],
+      },
+      parts: [
+        { q: 'BHの長さを求めなさい。', answer: '[ア]\\ \\text{cm}' },
+        { q: '$\\triangle$ABC の面積を求めなさい。', answer: '[イ]\\ \\text{cm}^2' },
+      ],
+      boxes: { ア: 5, イ: 84 },
+      solution: [
+        { text: 'BH$=x$ とすると、CH$=14-x$。AH$^2$ を2通りに表す。', math: '13^2-x^2=15^2-(14-x)^2' },
+        { text: '方程式を解く。', math: '169=225-196+28x,\\quad28x=140,\\quad x=5' },
+        { text: '高さと面積を求める。', math: '\\text{AH}=\\sqrt{169-25}=12,\\quad\\dfrac{1}{2}\\times14\\times12=84' },
+      ],
+      point: '3辺がわかっている三角形の高さは、垂線で2つの直角三角形に分け、共通な辺を2通りに表して求める。',
+      pitfall: 'HをBCの中点と決めつけない。ABとACの長さがちがう。',
+    },
+    {
+      id: 'mx-tri-10', unit: 'tri', level: 'standard', pattern: 'special',
+      text: '図の $\\triangle$ABC で、AB$=13$ cm、BC$=17$ cm、$\\angle$C$=45^\\circ$ である。頂点Aから辺BCにひいた垂線をADとすると、BD＜CD となった。',
+      figure: {
+        label: 'AB=13、BC=17、角Cが45度の三角形ABCと、頂点Aから辺BCへの垂線AD',
+        size: [290, 230],
+        view: [-1.4, 18.4, -1.8, 13.6],
+        points: { A: [5, 12], B: [0, 0], C: [17, 0], D: [5, 0] },
+        labels: { A: 'n', B: 'sw', C: 'se', D: 's' },
+        polygons: [{ pts: ['A', 'B', 'C'] }],
+        segments: [['A', 'D']],
+        rights: [{ at: 'D', from: 'A', to: 'C' }],
+        angles: [{ at: 'C', from: 'A', to: 'B', label: '45°', r: 30 }],
+        texts: [{ at: [1.5, 6.6], text: '13' }],
+      },
+      parts: [
+        { q: 'ADの長さを求めなさい。', answer: '[ア]\\ \\text{cm}' },
+        { q: 'ACの長さを求めなさい。', answer: '[イ]\\sqrt{2}\\ \\text{cm}' },
+      ],
+      boxes: { ア: 12, イ: 12 },
+      solution: [
+        { text: '$\\angle$C$=45^\\circ$ なので AD＝CD。これを $x$ とすると BD$=17-x$。', math: 'x^2+(17-x)^2=13^2' },
+        { text: '整理して解く。', math: 'x^2-17x+60=0,\\quad(x-5)(x-12)=0' },
+        { text: 'BD＜CD なので $x=12$。', math: '\\text{AC}=12\\sqrt{2}' },
+      ],
+      point: '$45^\\circ$ の直角三角形は、直角をはさむ2辺が等しく、斜辺はその $\\sqrt{2}$ 倍。',
+      pitfall: '解が2つ出たら、問題の条件 BD＜CD で選ぶ。',
+    },
+    {
+      id: 'mx-tri-11', unit: 'tri', level: 'standard', pattern: 'plane',
+      text: '図のように、幅が $3$ cm の2本のリボンを、$60^\\circ$ の角度で重ねる。重なった部分の四角形ABCDについて答えなさい。',
+      figure: {
+        label: '幅3cmの2本のリボンが60度で重なり、重なった部分がひし形ABCDになっている図',
+        size: [320, 210],
+        view: [-3, 8.4, -1.6, 5.2],
+        points: { A: [Math.sqrt(3), 3], B: [0, 0], C: [2 * Math.sqrt(3), 0], D: [3 * Math.sqrt(3), 3] },
+        labels: { A: 'nw', B: 'sw', C: 'se', D: 'ne' },
+        polygons: [{ pts: ['A', 'B', 'C', 'D'], fill: true }],
+        segments: [[[-2.6, 0], [8, 0]], [[-2.6, 3], [8, 3]], [[-0.8, -0.8 * Math.sqrt(3)], [2.7, 2.7 * Math.sqrt(3)]], [[2 * Math.sqrt(3) - 0.8, -0.8 * Math.sqrt(3)], [2 * Math.sqrt(3) + 2.7, 2.7 * Math.sqrt(3)]]],
+        angles: [{ at: 'B', from: 'C', to: 'A', label: '60°' }],
+        texts: [{ at: [-2, 1.5], text: '3' }],
+      },
+      parts: [
+        { q: '辺ABの長さを求めなさい。', answer: '[ア]\\sqrt{[イ]}\\ \\text{cm}' },
+        { q: '重なった部分の面積を求めなさい。', answer: '[ウ]\\sqrt{[エ]}\\ \\text{cm}^2' },
+      ],
+      boxes: { ア: 2, イ: 3, ウ: 6, エ: 3 },
+      solution: [
+        { text: '点Aから辺BCに垂線をひくと、その長さはリボンの幅 $3$ cm。$60^\\circ$ の直角三角形ができる。', math: '\\text{AB}=3\\times\\dfrac{2}{\\sqrt{3}}=2\\sqrt{3}' },
+        { text: 'どちらの辺を底辺にしても高さが $3$ なので、BC＝AB（ひし形）。', math: '2\\sqrt{3}\\times3=6\\sqrt{3}' },
+      ],
+      point: 'リボンの幅は、平行な2直線の間の距離。辺の長さではなく、垂線の長さになる。',
+      pitfall: '辺ABを $3$ cm としない。重ねる角が $90^\\circ$ のときだけ、幅と辺の長さが等しい。',
+    },
+    {
+      id: 'mx-tri-12', unit: 'tri', level: 'standard', pattern: 'space',
+      text: '1辺が $6$ cm の立方体ABCD-EFGHがある。頂点A、B、D、Eを頂点とする三角錐A-BDEについて答えなさい。',
+      figure: {
+        label: '1辺6cmの立方体ABCD-EFGHと、三角形BDEで切り取られる三角錐A-BDE',
+        size: [260, 260],
+        view: [-1.2, 9.6, -1.2, 9.4],
+        points: { A: [0, 6], B: [6, 6], C: [8.4, 8.2], D: [2.4, 8.2], E: [0, 0], F: [6, 0], G: [8.4, 2.2], H: [2.4, 2.2] },
+        labels: { A: 'w', B: 'se', C: 'ne', D: 'nw', E: 'sw', F: 's', G: 'e', H: 'e' },
+        polygons: [{ pts: ['B', 'D', 'E'], fill: true }],
+        segments: [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['A', 'E'], ['B', 'F'], ['C', 'G'], ['E', 'F'], ['F', 'G'], ['D', 'H', { dash: true }], ['H', 'G', { dash: true }], ['H', 'E', { dash: true }]],
+      },
+      parts: [
+        { q: '三角錐A-BDEの体積を求めなさい。', answer: '[ア]\\ \\text{cm}^3' },
+        { q: '$\\triangle$BDE の面積を求めなさい。', answer: '[イ]\\sqrt{3}\\ \\text{cm}^2' },
+        { q: '頂点Aから面BDEにひいた垂線の長さを求めなさい。', answer: '[ウ]\\sqrt{3}\\ \\text{cm}' },
+      ],
+      boxes: { ア: 36, イ: 18, ウ: 2 },
+      solution: [
+        { text: '底面を $\\triangle$ABD、高さをAEとする。', math: '\\dfrac{1}{3}\\times\\left(\\dfrac{1}{2}\\times6\\times6\\right)\\times6=36' },
+        { text: 'BD、DE、EBはどれも正方形の対角線で $6\\sqrt{2}$。正三角形の面積は', math: '\\dfrac{\\sqrt{3}}{4}\\times(6\\sqrt{2})^2=18\\sqrt{3}' },
+        { text: '垂線の長さを $h$ とすると', math: '\\dfrac{1}{3}\\times18\\sqrt{3}\\times h=36,\\quad h=\\dfrac{6}{\\sqrt{3}}=2\\sqrt{3}' },
+      ],
+      point: '点と面の距離は、同じ立体の体積を2通りに表して求める。',
+      pitfall: '垂線の長さを、立方体の辺の長さ $6$ cm と考えない。',
+    },
+    {
+      id: 'mx-tri-13', unit: 'tri', level: 'standard', pattern: 'fold',
+      text: '図のような、AB$=4$ cm、BC$=8$ cm、BF$=9$ cm の直方体ABCD-EFGHがある。頂点Eから、辺BF上の点Pを通って頂点Cまで、側面にそって糸をかける。糸の長さがもっとも短くなるとき、次の問いに答えなさい。',
+      figure: {
+        label: 'AB=4、BC=8、BF=9の直方体ABCD-EFGHで、EからBF上の点Pを通ってCまで糸をかけた図',
+        size: [270, 260],
+        view: [-1.4, 11, -1.4, 13],
+        points: { A: [0, 9], B: [4, 9], C: [9.6, 11.6], D: [5.6, 11.6], E: [0, 0], F: [4, 0], G: [9.6, 2.6], H: [5.6, 2.6], P: [4, 3] },
+        labels: { A: 'w', B: 'n', C: 'ne', D: 'n', E: 'sw', F: 's', G: 'e', H: 'n', P: 'e' },
+        segments: [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['A', 'E'], ['B', 'F'], ['C', 'G'], ['E', 'F'], ['F', 'G'], ['D', 'H', { dash: true }], ['H', 'G', { dash: true }], ['H', 'E', { dash: true }], ['E', 'P'], ['P', 'C']],
+        texts: [{ at: [2, 9.5], text: '4' }, { at: [7, 10], text: '8' }, { at: [-0.5, 4.5], text: '9' }],
+      },
+      parts: [
+        { q: '糸の長さを求めなさい。', answer: '[ア]\\ \\text{cm}' },
+        { q: 'FPの長さを求めなさい。', answer: '[イ]\\ \\text{cm}' },
+      ],
+      boxes: { ア: 15, イ: 3 },
+      solution: [
+        { text: '2つの側面を横に並べた展開図は、横 $4+8=12$ cm、縦 $9$ cm の長方形になる。糸はその対角線。', math: '\\sqrt{12^2+9^2}=15' },
+        { text: '展開図でFP$\\parallel$GCなので、EF：EGとFP：GCの比が等しい。', math: '\\text{FP}:9=4:12,\\quad\\text{FP}=3' },
+      ],
+      point: '立体の表面にかけた最短の糸は、展開図でまっすぐな線分になる。',
+      pitfall: '頂点Eと頂点Cを直接結ぶ対角線 $\\sqrt{4^2+8^2+9^2}$ は、立体の中を通る線。糸の長さではない。',
+    },
+    {
+      id: 'mx-sample-09', unit: 'sample', level: 'basic', pattern: 'terms',
+      text: '全校生徒 $450$ 人の中学校で、生徒が1か月に読む本の冊数を標本調査で調べる。標本の選び方として適切なものを、⓪〜③から1つ選びなさい。',
+      parts: [
+        { answer: '[ア]' },
+      ],
+      boxes: { ア: 2 },
+      choices: {
+        ア: {
+          options: ['3年生の生徒全員を選ぶ', '図書室に来た生徒の中から50人を選ぶ', '全校生徒に番号をつけ、乱数で50人を選ぶ', '希望した生徒を先着順で50人選ぶ'],
+          notes: [
+            '1つの学年だけでは、ほかの学年のようすがわからない。標本がかたよる。',
+            '本をよく読む生徒が多くなるので、標本がかたよる。',
+            'どの生徒も同じように選ばれる機会がある。無作為に選んでいる。',
+            '関心の高い生徒が集まりやすいので、標本がかたよる。',
+          ],
+        },
+      },
+      solution: [
+        { text: '標本調査では、母集団の全体のようすを表すように、かたよりなく選ぶことが大切。' },
+        { text: '番号と乱数を使えば、どの生徒も同じ確からしさで選ばれる。' },
+      ],
+      point: '無作為に抽出するとは、母集団のどの1つも、同じ確からしさで選ばれるようにすること。',
+      pitfall: '人数が多ければよい、というものではない。選び方がかたよっていると、正しく推定できない。',
+    },
+    {
+      id: 'mx-sample-10', unit: 'sample', level: 'basic', pattern: 'estimate',
+      text: 'ある町の住民 $3000$ 人の中から、無作為に $150$ 人を選んで調べたところ、週に1回以上運動する人が $42$ 人いた。',
+      parts: [
+        { q: '選んだ人のうち、週に1回以上運動する人の割合は何％か。', answer: '[ア]\\ \\%' },
+        { q: 'この町の住民のうち、週に1回以上運動する人は、およそ何人と考えられるか。', answer: '\\text{およそ}\\ [イ]\\ \\text{人}' },
+      ],
+      boxes: { ア: 28, イ: 840 },
+      solution: [
+        { text: '標本での割合を求める。', math: '\\dfrac{42}{150}=0.28' },
+        { text: '母集団でも同じ割合と考える。', math: '3000\\times0.28=840' },
+      ],
+      point: '標本での割合と、母集団での割合は、ほぼ等しいと考えて推定する。',
+      pitfall: '$42$ 人をそのまま町全体の人数と考えない。',
+    },
+    {
+      id: 'mx-sample-11', unit: 'sample', level: 'standard', pattern: 'capture',
+      text: '袋の中に、白い碁石だけがたくさん入っている。この袋に、同じ大きさの黒い碁石を $60$ 個入れて、よくかき混ぜた。そこから $40$ 個を無作為に取り出すと、黒い碁石が $5$ 個ふくまれていた。はじめに袋の中に入っていた白い碁石は、およそ何個と考えられるか。',
+      parts: [
+        { answer: '\\text{およそ}\\ [ア]\\ \\text{個}' },
+      ],
+      boxes: { ア: 420 },
+      solution: [
+        { text: '取り出した中の白と黒の比を求める。', math: '(40-5):5=35:5=7:1' },
+        { text: '袋の中でも、白と黒の比は同じと考える。', math: 'x:60=7:1,\\quad x=420' },
+      ],
+      point: '色のちがうものを決まった数だけ加えて混ぜると、取り出した中の比から、もとの数を推定できる。',
+      pitfall: '$40:5$ と比をつくると、白と黒を合わせた数を求めることになる。そのときは最後に $60$ をひく。',
     },
   ],
 }
