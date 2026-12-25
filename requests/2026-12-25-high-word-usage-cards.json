@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-25-high-word-usage-cards",
+  "title": "準2級と2級の語の単語カードに、その語だけの語法（使う形・決まり・正しい例・まちがえやすい例）を入れる",
+  "asked": [
+    "（提案：次は準2級と2級の語に、同じ形で入れていくのがよいと思います。続けて進めてよいですか？）",
+    "準2級と2級の語も続けて進めなさい。"
+  ],
+  "sessions": [
+    "ec98a14a-e61b-45da-8106-a8c9974a7ff9"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "high-usage-decided",
+      "text": "準2級と2級の全見出し語を1語ずつ見て、語法のある語にはその語だけの決まりを書き、ない語は意味だけの語として記録する",
+      "population": "アプリの準2級・2級の全見出し語（別の意味だけがこの級の語も含む。中学の語として済んでいるものは中学の記録を使う）",
+      "check": "node --test tests/word-usage-high.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "usage-shown",
+      "text": "単語カード（暗記・辞書・一覧の詳細）の使い方の欄に、決まり・正しい例・まちがえやすい例が出る",
+      "population": "準2級・2級の語法のある全語（部品 WordStudyCard を使う画面）",
+      "check": "node --test tests/word-usage-junior-screen.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

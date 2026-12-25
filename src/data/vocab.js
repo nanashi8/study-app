@@ -173,6 +173,7 @@ import { HOMOGRAPH_WORDS } from './homograph-words.js'
 import { EXAM_WORDS } from './exam-lexicon.js'
 import { USAGE_GUIDES_BY_WORD } from './usage-guides.js'
 import { WORD_USAGE_JUNIOR } from './word-usage-junior.js'
+import { WORD_USAGE_HIGH } from './word-usage-high.js'
 import { ETYMOLOGY_COMPLETION_WORDS } from './words-etymology-completion.js'
 import { CURRICULUM_1900_WORDS } from './words-curriculum-1900.js'
 import {
@@ -231,7 +232,7 @@ const normalize = (w) => {
     family: w.family ?? [],
     usage: w.usage ?? '',
     // 中学の語の語法（使う形・決まり・例）。
-    usageRule: WORD_USAGE_JUNIOR[w.id] ?? null,
+    usageRule: WORD_USAGE_JUNIOR[w.id] ?? WORD_USAGE_HIGH[w.id] ?? null,
     usageGuides: w.usageGuides ?? USAGE_GUIDES_BY_WORD[w.id] ?? [],
     // 代表義以外の意味。表示専用で、出題は代表義だけを見る。
     otherSenses: [...(WORD_SENSES[w.id] ?? []), ...grammarRoles.filter((item) => !item.main)],

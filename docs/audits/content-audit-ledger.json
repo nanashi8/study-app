@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-25T06:09:53.151Z",
+  "auditedAt": "2026-12-25T06:12:19.386Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 44682,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "90ae9ec28f224c051b779b9b1d4f2106ad77d8e62a85ae6ff452e9fbabea3cd2"
+    "overallContentSha256": "24af6bf0d2bfe6d28d1ddeccd32ab2b286213570bc1c91b22c4353c4d75443da"
   },
   "completionCriteria": [
     "全33教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "ee5108196c9ff34ca1e254cfc959f9770f6d449e1ef4695b42ba3b63ca845f3a",
+    "sha256": "eac64bf824568b50774662d0a79a8a2c1eb468aef3fee56c48f7cfe9b0fda6ff",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -694,6 +694,7 @@
       "tests/word-relations.test.mjs",
       "tests/word-requests.test.mjs",
       "tests/word-sentence-questions.test.mjs",
+      "tests/word-usage-high.test.mjs",
       "tests/word-usage-junior-screen.test.mjs",
       "tests/word-usage-junior.test.mjs",
       "tests/workflow-timeouts.test.mjs",
@@ -721,7 +722,7 @@
       "quizItemCount": 9501,
       "learningIdOrderSha256": "4c65b9121dcaf2123af799544506c85977524b7009de129e4336fb20f68c070d",
       "quizIdOrderSha256": "4c65b9121dcaf2123af799544506c85977524b7009de129e4336fb20f68c070d",
-      "contentSha256": "a5af90b959e54d8784ee957c6653afb1223482196d3a6650ebe9e3bfcfba04a3",
+      "contentSha256": "a9e24e2907176175602702d910dab9ff7b1df5d919b2ef4735e159cd8b84e797",
       "auditGateIds": [
         "inventory",
         "coreData",
