@@ -8,7 +8,7 @@
   "sessions": [
     "9b190d07-38da-4a1c-b0cc-5e7992593223"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "answer-area-fixed",
@@ -31,8 +31,8 @@
       "text": "全教材監査を通して main に push し、公開版で確かめる",
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "検証用の clone での全教材監査と公開"
+      "status": "done",
+      "progress": "cd33f7c0 で公開。公開版の会話で、回答欄が答える前後で同じ場所・高さのまま、相手が話している間は押せない状態になり、押す前の和訳は0件、和訳ボタンがないことを確認"
     }
   ]
 }
