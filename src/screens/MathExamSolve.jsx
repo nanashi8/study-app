@@ -20,7 +20,7 @@ import { answeredQuizIndexes, growDeck, restartSessionCount } from '../lib/sessi
 import { readableMathAccent } from '../lib/mathVisualColors.js'
 import { MathExamFigure } from '../components/MathExamFigure.jsx'
 import { mathPracticeStage } from '../lib/mathUnitSteps.js'
-import { MathExamQuestionParts, MathWorkControls, MathWorkSteps } from '../components/MathWork.jsx'
+import { MathExamQuestionParts, MathUnknownButton, MathWorkControls, MathWorkSteps } from '../components/MathWork.jsx'
 import { MathBlock, MathText } from '../components/MathText.jsx'
 import { Button, Chip } from '../components/ui.jsx'
 import { ArrowRight, BookOpen, Refresh } from '../components/Icons.jsx'
@@ -355,11 +355,7 @@ export function MathExamSolveScreen() {
             onRemove={(lineIndex, slot) => changeWork((current) => removeTile(current, lineIndex, slot))}
             onClear={(lineIndex) => changeWork((current) => clearTiles(current, lineIndex))}
             onHint={(lineIndex) => changeWork((current) => openWorkHint(current, lineIndex))}
-            unknown={(
-              <Button variant="secondary" onClick={() => finish(true)} data-math-exam-unknown>
-                わからない
-              </Button>
-            )}
+            unknown={<MathUnknownButton onClick={() => finish(true)} data-math-exam-unknown />}
           />
         )}
       </div>

@@ -142,6 +142,20 @@ function CurrentLine({ line, lineIndex, lineState, first }) {
   )
 }
 
+// 選択肢と同じ並びの右端に置く「わからない」。数学の解く画面3つで同じ形（正解の候補と見分けられるよう、点線の枠にする）。
+export function MathUnknownButton({ onClick, ...rest }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="ml-auto inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border-2 border-dashed border-ink/25 px-3 text-sm font-extrabold text-ink/65 active:bg-ink/5"
+      {...rest}
+    >
+      わからない
+    </button>
+  )
+}
+
 // 画面下部の動かない欄に出す、いまの行の選択肢：空所①②…・ヒント・タイル。unknown は画面の「わからない」ボタン。
 // 最後の空所にタイルを入れると行が進み、同じ場所に次の行のタイルが出る。二度押しの2回目で次の行を答えないよう、進んだ直後のひと押しは受けない。
 const ADVANCE_GUARD_MS = 300
@@ -161,7 +175,6 @@ export function MathWorkControls({ problemId, lines, state = {}, onPlace, onRemo
   const marks = lineMarks(lineState)
   const order = tileOrder(problemId, lineIndex, line.tiles.length)
   const locked = lockedTiles(lineState)
-  const left = line.blanks.filter((_, slot) => placed[slot] == null).length
 
   return (
     <div className="space-y-2" role="group" aria-label="いまの行の選択肢" data-math-work-controls={lineIndex}>
@@ -214,8 +227,8 @@ export function MathWorkControls({ problemId, lines, state = {}, onPlace, onRemo
         </button>
       </div>
 
-      {/* タイル。多いとき・長いときは、この欄の中だけを送る。 */}
-      <div className="flex max-h-[30dvh] flex-wrap items-center gap-2 overflow-y-auto p-0.5" data-math-work-tiles>
+      {/* タイルと「わからない」を同じ並びに置き、段を増やさない（2026-12-25）。多いとき・長いときは、この欄の中だけを送る。 */}
+      <div className="flex max-h-[36dvh] flex-wrap items-center gap-2 overflow-y-auto p-0.5" data-math-work-tiles>
         {order.map((tileIndex) => (
           <button
             key={tileIndex}
@@ -233,13 +246,7 @@ export function MathWorkControls({ problemId, lines, state = {}, onPlace, onRemo
             <MathInline tex={line.tiles[tileIndex].label} />
           </button>
         ))}
-      </div>
-
-      <div className="flex items-center gap-2">
         {unknown}
-        <p className="min-w-0 flex-1 text-center text-[11px] font-bold text-ink/60" data-math-work-left>
-          {marks.length ? '×の所に入れるタイルを選び直そう' : `あと${left}つ入れると次へ進む`}
-        </p>
       </div>
     </div>
   )

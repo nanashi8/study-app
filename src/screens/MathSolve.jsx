@@ -5,9 +5,8 @@ import { mathGuidedWork } from '../data/math-guided-work.js'
 import { mathUnitTermsForProblem } from '../data/math-unit-guide.js'
 import { answerTile, clearTiles, fillLineIndexes, openWorkHint, removeTile, workLineScore, workLinesDone } from '../lib/mathWork.js'
 import { MathBlock, MathText } from '../components/MathText.jsx'
-import { MathWorkControls, MathWorkSteps } from '../components/MathWork.jsx'
+import { MathUnknownButton, MathWorkControls, MathWorkSteps } from '../components/MathWork.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettingsButton.jsx'
-import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, ProgressBar, IconButton, cx } from '../components/ui.jsx'
 import { Close, ArrowRight, Lightbulb, Target } from '../components/Icons.jsx'
 import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
@@ -179,11 +178,7 @@ export function MathSolveScreen() {
             onClear={(lineIndex) => setWork((current) => clearTiles(current, lineIndex))}
             onHint={(lineIndex) => setWork((current) => openWorkHint(current, lineIndex))}
             // 全教材共通の「わからない」。押すと、正しい経過と全行の考え方を見る。
-            unknown={(
-              <div className="shrink-0" data-math-guided-unknown>
-                <UnknownChoiceButton label="わからない" onClick={() => finishProblem(true)} />
-              </div>
-            )}
+            unknown={<MathUnknownButton onClick={() => finishProblem(true)} data-math-guided-unknown />}
           />
         )}
       </div>

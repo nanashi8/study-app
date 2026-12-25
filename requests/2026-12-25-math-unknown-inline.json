@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-25-math-unknown-inline",
+  "title": "数学の解く画面で、「わからない」を選択肢と並べて、下の欄の場所を節約する",
+  "asked": [
+    "わからないは選択肢と並べて、スペースを節約したらどうだ。"
+  ],
+  "sessions": [
+    "76d08d31-f142-4515-8254-62ab45da5fd2"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "unknown-with-choices",
+      "text": "「わからない」を選択肢と同じ並びに入れ、「わからない」だけの段をなくす（タイルで行がいっぱいのときだけ折り返す）。横にはみ出さず、全部押せる",
+      "population": "数学で選んで解く画面3つ（入試演習360問・例題274問・入試の計算420問）の全段",
+      "check": "node --test tests/math-choices-bottom.test.mjs",
+      "status": "done",
+      "progress": "1,054問の全2,593段を375pxで測り、2,551段で「わからない」が選択肢の横に並んだ（タイルの行 1,412のうち1,370・次の一手の段 1,181のうち1,181）。残る42行はタイルで行がいっぱいで、横に置く幅がない。はみ出し0・高さ44px以上"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/math-choices-bottom.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

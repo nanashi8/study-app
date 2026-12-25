@@ -54,7 +54,8 @@ const inlineMath = (text) => [...String(text ?? '').matchAll(/\$([^$]+)\$/g)].ma
 let vite
 let MathExamFigure
 before(async () => {
-  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true } })
+  // 部品を読むだけなので、依存の事前まとめ（rolldown）は始めない。裏で動いている間に閉じて Node ごと落ちることがあった（2026-12-25 に2回）。
+  vite = await createServer({ configFile: false, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } })
   MathExamFigure = (await vite.ssrLoadModule('/src/components/MathExamFigure.jsx')).MathExamFigure
 })
 after(async () => {

@@ -1518,12 +1518,12 @@
    "text": "<span className=\"mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-100 text-[11px]\">{index + 1}</span>"
   },
   {
-   "id": "89e44f44dc86",
+   "id": "f45d6a8e2ed1",
    "file": "src/components/MathCalcMoves.jsx",
    "line": 83,
    "kind": "figure",
    "verdict": "ok",
-   "text": "<p className=\"text-[12px] font-extrabold text-violet-700\">{`${index + 1}手め：次の一手は？`}</p>"
+   "text": "<p className=\"text-[12px] font-extrabold text-violet-700\">{`${index + 1}手め：次の一手は？（残りの一手 あと${problem.steps.length - index}手）`}</p>"
   },
   {
    "id": "9b29f8ccd1a7",
@@ -1544,10 +1544,18 @@
   {
    "id": "a3891de665a8",
    "file": "src/components/MathCalcMoves.jsx",
-   "line": 116,
+   "line": 117,
    "kind": "figure",
    "verdict": "ok",
    "text": "<span className=\"min-w-0 flex-1\"><MathText>{choice === 'ok' ? item.move : item.wrong[choice].label}</MathText></span>"
+  },
+  {
+   "id": "4713aa0c76ad",
+   "file": "src/components/MathCalcMoves.jsx",
+   "line": 121,
+   "kind": "figure",
+   "verdict": "ok",
+   "text": "{at === order.length - 1 && unknown}"
   },
   {
    "id": "031e6659a2cb",
@@ -1654,17 +1662,9 @@
    "text": "{reviewed ? '計算の経過' : `計算の経過（空所のある行 ${Math.min(done + 1, fills.length)}/${fills.length}）`}"
   },
   {
-   "id": "a34d7978988b",
-   "file": "src/components/MathWork.jsx",
-   "line": 241,
-   "kind": "figure",
-   "verdict": "ok",
-   "text": "{marks.length ? '×の所に入れるタイルを選び直そう' : `あと${left}つ入れると次へ進む`}"
-  },
-  {
    "id": "67770cc79113",
    "file": "src/components/MathWork.jsx",
-   "line": 259,
+   "line": 266,
    "kind": "figure",
    "verdict": "ok",
    "text": "title={`タイルの説明（${line.tiles.length}枚すべて）`}"
@@ -7162,7 +7162,7 @@
   {
    "id": "288e88338cfc",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 156,
+   "line": 157,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"text-6xl\">{tally.solved === total ? '🏆' : tally.solved * 2 >= total ? '✨' : '📚'}</div>"
@@ -7170,7 +7170,7 @@
   {
    "id": "bbee4fa2eefd",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 159,
+   "line": 160,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"mt-1 font-display text-2xl font-extrabold text-ink\">{`一手もまちがえずに ${tally.solved} / ${total}問`}</p>"
@@ -7178,7 +7178,7 @@
   {
    "id": "f6e25db2be66",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 160,
+   "line": 161,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"mt-1 text-sm font-bold text-ink/55\">{`考えた時間 ${formatSeconds(tally.seconds)}（${answered}問）`}</p>"
@@ -7186,7 +7186,7 @@
   {
    "id": "9c96e667c5be",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 167,
+   "line": 168,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"font-display text-xl font-extrabold text-ink\">{`${count}問`}</p>"
@@ -7194,7 +7194,7 @@
   {
    "id": "7e2602d85355",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 195,
+   "line": 196,
    "kind": "result",
    "verdict": "ok",
    "text": "<Refresh size={17} /> {missedIds.length ? `解き直す（${missedIds.length}問）` : '解き直しなし'}"
@@ -7658,7 +7658,7 @@
   {
    "id": "89c68a66a583",
    "file": "src/screens/MathSolve.jsx",
-   "line": 77,
+   "line": 76,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"mt-1 font-bold text-ink/55\">{`${params.title ?? unit?.title} 全${problems.length}問クリア`}</p>"
@@ -7666,7 +7666,7 @@
   {
    "id": "3d06f3fc8b16",
    "file": "src/screens/MathSolve.jsx",
-   "line": 81,
+   "line": 80,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"font-display text-lg font-extrabold text-ink\">{`自力で埋めた行 ${score.correct} / ${score.total}`}</span>"
@@ -7674,7 +7674,7 @@
   {
    "id": "cd96de2ef774",
    "file": "src/screens/MathSolve.jsx",
-   "line": 118,
+   "line": 117,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<div className=\"flex-1\"><ProgressBar value={pIndex / problems.length} color=\"#8b5cf6\" /></div>"
@@ -7682,7 +7682,7 @@
   {
    "id": "ac4f1ae1e5dd",
    "file": "src/screens/MathSolve.jsx",
-   "line": 120,
+   "line": 119,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"w-12 text-right text-sm font-extrabold text-ink/50\">{`${pIndex + 1}/${problems.length}`}</span>"
@@ -7690,7 +7690,7 @@
   {
    "id": "f064b240322e",
    "file": "src/screens/MathSolve.jsx",
-   "line": 163,
+   "line": 162,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{pIndex + 1 >= problems.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />"

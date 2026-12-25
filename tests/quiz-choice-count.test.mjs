@@ -91,10 +91,13 @@ test('選択式の全画面は3択に絞ったうえで「わからない」を�
     '../src/screens/KanbunQuiz.jsx',
     '../src/screens/ListeningQuiz.jsx',
     '../src/screens/Diagnostic.jsx',
-    '../src/screens/MathSolve.jsx',
   ]
   for (const relative of generatedScreens) {
     const source = await read(relative)
     assert.match(source, /UnknownChoiceButton/, `${relative}: わからないがない`)
+  }
+  // 数学の解く画面は、選択肢と同じ並びに置く小さいボタン（requests/2026-12-25-math-unknown-inline.json）。
+  for (const name of ['MathSolve', 'MathExamSolve', 'MathCalcSolve']) {
+    assert.match(await read(`../src/screens/${name}.jsx`), /<MathUnknownButton/, `${name}: わからないがない`)
   }
 })

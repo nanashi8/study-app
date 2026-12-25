@@ -13,7 +13,6 @@ const MULTIPLE_CHOICE_SCREENS = [
   'KotenInterpretationQuiz.jsx',
   'KotenQuiz.jsx',
   'ListeningQuiz.jsx',
-  'MathSolve.jsx',
   'PhraseQuiz.jsx',
   'VocabQuiz.jsx',
 ]
@@ -25,6 +24,10 @@ test('すべての正誤付き選択問題に「わからない」回答があ�
       'utf8',
     )
     assert.match(source, /<UnknownChoiceButton\b/, filename)
+  }
+  // 数学の解く画面3つは、選択肢と同じ並びに置く小さいボタン（requests/2026-12-25-math-unknown-inline.json）。
+  for (const filename of ['MathCalcSolve.jsx', 'MathExamSolve.jsx', 'MathSolve.jsx']) {
+    assert.match(readFileSync(new URL(`../src/screens/${filename}`, import.meta.url), 'utf8'), /<MathUnknownButton\b/, filename)
   }
   const readingCheck = readFileSync(
     new URL('../src/components/ReadingComprehensionCheck.jsx', import.meta.url),

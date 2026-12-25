@@ -80,7 +80,7 @@ function CurrentStep({ problem, index, misses }) {
   const item = problem.steps[index]
   return (
     <div className="rounded-2xl border-2 border-violet-200 bg-violet-50/60 p-3.5" data-math-calc-current={index}>
-      <p className="text-[12px] font-extrabold text-violet-700">{`${index + 1}手め：次の一手は？`}</p>
+      <p className="text-[12px] font-extrabold text-violet-700">{`${index + 1}手め：次の一手は？（残りの一手 あと${problem.steps.length - index}手）`}</p>
       {misses.map((choice) => (
         <p key={choice} className="mt-2 rounded-xl bg-rose-50 px-3 py-2 text-[12px] font-bold leading-relaxed text-rose-900/85" data-math-calc-miss-note={`${index}-${choice}`}>
           <span className="block font-extrabold text-rose-700"><MathText>{`× ${item.wrong[choice].label}`}</MathText></span>
@@ -92,30 +92,34 @@ function CurrentStep({ problem, index, misses }) {
 }
 
 // 画面下部の動かない欄に出す、次の一手の候補。長いときは、この欄の中だけを送る。
-export function MathCalcChoices({ problem, state, onPick }) {
+export function MathCalcChoices({ problem, state, onPick, unknown = null }) {
   const index = state?.step ?? 0
   const item = problem.steps[index]
   if (!item) return null
   const misses = state?.misses?.[index] ?? []
+  const order = moveOrder(problem.id, index, item.wrong.length)
   return (
-    <div className="mb-2 max-h-[38dvh] space-y-2 overflow-y-auto p-0.5" role="group" aria-label="次の一手の選択肢" data-math-calc-choices={index}>
-      {moveOrder(problem.id, index, item.wrong.length).map((choice) => {
+    <div className="max-h-[44dvh] space-y-2 overflow-y-auto p-0.5" role="group" aria-label="次の一手の選択肢" data-math-calc-choices={index}>
+      {order.map((choice, at) => {
         const missed = choice !== 'ok' && misses.includes(choice)
         return (
-          <button
-            key={String(choice)}
-            type="button"
-            disabled={missed}
-            onClick={() => onPick(choice)}
-            data-math-calc-choice={choice === 'ok' ? 'ok' : `wrong-${choice}`}
-            className={cx(
-              'flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-[14px] font-bold leading-snug transition-transform',
-              missed ? 'bg-rose-50 text-rose-800/70 line-through decoration-rose-300' : 'bg-white text-ink shadow-card ring-1 ring-violet-200 active:scale-[0.98]',
-            )}
-          >
-            <span className="min-w-0 flex-1"><MathText>{choice === 'ok' ? item.move : item.wrong[choice].label}</MathText></span>
-            {!missed && <Check size={16} className="shrink-0 text-violet-300" />}
-          </button>
+          <div key={String(choice)} className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={missed}
+              onClick={() => onPick(choice)}
+              data-math-calc-choice={choice === 'ok' ? 'ok' : `wrong-${choice}`}
+              className={cx(
+                'flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl px-3 py-2 text-left text-[14px] font-bold leading-snug transition-transform',
+                missed ? 'bg-rose-50 text-rose-800/70 line-through decoration-rose-300' : 'bg-white text-ink shadow-card ring-1 ring-violet-200 active:scale-[0.98]',
+              )}
+            >
+              <span className="min-w-0 flex-1"><MathText>{choice === 'ok' ? item.move : item.wrong[choice].label}</MathText></span>
+              {!missed && <Check size={16} className="shrink-0 text-violet-300" />}
+            </button>
+            {/* 「わからない」は最後の候補の右に並べ、段を増やさない（2026-12-25）。 */}
+            {at === order.length - 1 && unknown}
+          </div>
         )
       })}
     </div>

@@ -216,6 +216,56 @@ test('タイルを二度押ししても、進んだ先の行には答えが入�
   assert.equal(await page.locator(`[data-math-work-controls="${second}"] [data-math-work-tile="${right}"]:not([disabled])`).count(), 0)
 })
 
+// ── unknown-with-choices（requests/2026-12-25-math-unknown-inline.json）──
+test('全1,054問の全段で、「わからない」は選択肢と同じ並びにあり、だけの段を作るのはタイルで行がいっぱいのときだけ', async () => {
+  // 3つの画面とも、選択肢の部品に「わからない」を渡す（下に別の段を作らない）。
+  for (const file of ['MathExamSolve', 'MathSolve', 'MathCalcSolve']) assert.match(read(`src/screens/${file}.jsx`), /unknown=\{\(?\s*<MathUnknownButton/, file)
+  const unknown = React.createElement(Work.MathUnknownButton, { 'data-unknown': true })
+  const panels = []
+  for (const { id, lines } of [...GUIDED, ...EXAM]) {
+    const state = {}
+    for (const index of fillLineIndexes(lines)) {
+      panels.push({ id: `${id} 行${index + 1}`, kind: 'work', html: markup(Work.MathWorkControls, { problemId: id, lines, state, unknown }) })
+      state[index] = { solved: true }
+    }
+  }
+  for (const problem of MATH_CALC_PROBLEMS) problem.steps.forEach((_, step) => panels.push({ id: `${problem.id} 段${step + 1}`, kind: 'calc', html: markup(Moves.MathCalcChoices, { problem, state: { step, misses: {}, gaveUp: false }, unknown }) }))
+  await openWork('exam', EXAM[0])
+  const totals = { work: 0, workBeside: 0, calc: 0, calcBeside: 0 }
+  const failures = []
+  for (let at = 0; at < panels.length; at += 200) {
+    const rows = await page.evaluate((list) => {
+      const host = document.createElement('div')
+      // 画面の下の欄と同じ幅（左右の余白 12px ずつ）。
+      host.style.cssText = 'position:fixed;left:0;top:0;width:375px;visibility:hidden'
+      host.innerHTML = list.map((item) => `<div style="padding:0 12px">${item.html}</div>`).join('')
+      document.body.append(host)
+      const result = [...host.children].map((panel) => {
+        const choices = [...panel.querySelectorAll('[data-math-work-tile],[data-math-calc-choice]')].map((element) => element.getBoundingClientRect())
+        const own = panel.querySelector('[data-unknown]').getBoundingClientRect()
+        const last = choices.at(-1)
+        const middle = (own.top + own.bottom) / 2
+        const beside = last.top <= middle && last.bottom >= middle
+        // 横に置ける幅（すき間 8px）が残っているのに折り返していたら失敗。
+        const area = panel.querySelector('[data-unknown]').parentElement.getBoundingClientRect()
+        return { beside, room: area.right - 2 - last.right - 8 >= own.width, right: Math.max(own.right, ...choices.map((box) => box.right)), height: own.height }
+      })
+      host.remove()
+      return result
+    }, panels.slice(at, at + 200))
+    rows.forEach((row, offset) => {
+      const { id, kind } = panels[at + offset]
+      totals[kind] += 1
+      if (row.beside) totals[`${kind}Beside`] += 1
+      if (!row.beside && (kind === 'calc' || row.room)) failures.push(`${id}: 「わからない」だけの段がある`)
+      if (row.right > 363.5) failures.push(`${id}: 右へはみ出し ${row.right}`)
+      if (row.height < 44) failures.push(`${id}: 「わからない」が ${row.height}px しかない`)
+    })
+  }
+  console.log(`「わからない」が選択肢の横に並ぶ：タイルの行 ${totals.workBeside}/${totals.work}・次の一手の段 ${totals.calcBeside}/${totals.calc}`)
+  assert.deepEqual(failures, [])
+})
+
 // ── choices-fit ──
 test('選択肢がいちばん場所をとる問題でも、横にはみ出さず、本文が200px以上残り、全部の選択肢を押せる', async () => {
   const plain = (text) => String(text).replace(/\\(text|dfrac|frac|sqrt|times|quad|triangle|angle)/g, '').length
