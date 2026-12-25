@@ -349,6 +349,7 @@ export const GRAMMAR_UNIT_FORMATS_4 = unitFormats('4', [
       ['one は同じ種類の別の1つ', 'My cup is broken, so I need a new one.', '私のカップは割れているので、新しいのが必要です。', 'すでに出た名詞と同じ種類の別の1つは one で受ける。前に形容詞を置いて a new one とする。'],
       ['2つのうち残りは the other', 'One is white, and the other is black.', '1匹は白くて、もう1匹は黒いです。', '2つのうち1つを one、残りの1つを the other で表す。残りが決まっているので the を付ける。'],
       ['主語と同じ人が目的語なら再帰代名詞', 'The children enjoyed themselves at the zoo.', '子どもたちは動物園で楽しく過ごしました。', 'enjoy oneself で「楽しく過ごす」。主語 The children と同じ人を指すので themselves にする。'],
+      ['own は「〜の」を表す語の後ろ', 'She made this cake with her own hands.', '彼女は自分の手でこのケーキを作りました。', 'own は her のような「〜の」を表す語のすぐ後ろに置き、「自分自身の」と強める。後ろには名詞を続ける。'],
     ],
     usage: [
       ['setPhrase', '自由に取っては help yourself to', 'Please help ___ to the cookies.', ['yourself', 'you', 'your', 'yours'], 'yourself', 'クッキーを自由に取って食べてください。', 'help oneself to 〜 で「〜を自由に取って食べる」という決まった言い方になる。相手1人には yourself を使う。', [
@@ -368,6 +369,18 @@ export const GRAMMAR_UNIT_FORMATS_4 = unitFormats('4', [
         'it はなくした消しゴムそのものを指すので、新しく買った物を表せない。',
         'a new thing では「新しい物」と漠然とした言い方になり、消しゴムを指さない。',
         'some は「いくつか」を表す語で、a new のあとには置けない。',
+      ]],
+      ['confusable', 'own の前には my などを置く', 'I share a room with my sister, but I want ___ own room.', ['my', 'an', 'the', 'me'], 'my', '私は妹と部屋をいっしょに使っていますが、自分の部屋がほしいです。', 'own は my・your などの「〜の」を表す語のすぐ後ろに置き、「自分自身の」と強める。a・an・the のすぐ後ろには置かない。', [
+        'my own room で「自分の部屋」。own の前には「〜の」を表す語を置く。',
+        'an own room という形はない。a を使うなら a room of my own とする。',
+        'the own room という形はない。own の前にはだれのものかを表す語が必要。',
+        'me は動詞や前置詞の後ろに置く形で、名詞の前で「私の」を表すことはできない。',
+      ]],
+      ['setPhrase', '自分の〜を1つは a 〜 of my own', 'My brother has a computer of his ___.', ['own', 'self', 'him', 'one'], 'own', '兄は自分のコンピューターを持っています。', 'a と own はいっしょに名詞の前に置けないので、a ＋ 名詞 ＋ of his own の形で「自分の〜」と表す。', [
+        'a computer of his own で「自分のコンピューター」。own は of his の後ろに置く。',
+        'self は himself のように1語にして使う語で、of his の後ろには置かない。',
+        'him は目的語の形で、of his の後ろに重ねて置くことはできない。',
+        'one は同じ種類の別の1つを指す語で、of his one という形は「自分の」を表さない。',
       ]],
     ],
     choice: [

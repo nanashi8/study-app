@@ -9,6 +9,7 @@ import { PronunciationNote } from './PronunciationNote.jsx'
 import { MeaningText } from './MeaningText.jsx'
 import { ExplainedText, ExplanationScope } from './ExplainedText.jsx'
 import { UsageGuideSection } from './UsageGuideCards.jsx'
+import { WordUsageRule } from './WordUsageRule.jsx'
 import { UsageGuideProvider } from './UsageGuideLink.jsx'
 import {
   AntonymSection,
@@ -192,13 +193,16 @@ export function WordStudyCard({
           )}
 
           {/* 使い方・使い分け（辞書ページと同じ中身）。 */}
-          {word.usage && (
+          {(word.usage || word.usageRule) && (
             <div className="rounded-2xl bg-amber-50 px-4 py-3 ring-1 ring-amber-100" data-word-usage>
               <div className="mb-1 flex items-center gap-1.5 text-amber-600">
                 <Lightbulb size={14} />
                 <span className="text-xs font-extrabold">使い方・使い分け</span>
               </div>
-              <p className="text-sm font-bold leading-relaxed text-amber-900/90"><ExplainedText>{word.usage}</ExplainedText></p>
+              {word.usageRule && <WordUsageRule rule={word.usageRule} />}
+              {word.usage && (
+                <p className={`text-sm font-bold leading-relaxed text-amber-900/90 ${word.usageRule ? 'mt-3 border-t border-amber-200 pt-2' : ''}`}><ExplainedText>{word.usage}</ExplainedText></p>
+              )}
             </div>
           )}
           {/* 使い分けカードと、カードで比べる相手の語。下の関連語の行の相手が同じカードに入っていれば、行のボタンからこのカードへ移る。 */}

@@ -44,17 +44,17 @@ test('語を並べる問題は全件、台帳で同じ文のまま判定され�
   const exam = examSentences()
   const theme = themeSentences()
   const live = [...exam, ...theme]
-  assert.equal(exam.length, 591)
+  assert.equal(exam.length, 592)
   assert.equal(theme.length, 1008)
   assert.equal(new Set(live.map(([id]) => id)).size, live.length, '並べる問題の鍵が重なっている')
   const unread = live.filter(([id, sentence]) => byId.get(id)?.sentence !== sentence)
   assert.deepEqual(unread, [], '台帳にない、または文が変わった問題（読み直して台帳を直す）')
   const liveIds = new Set(live.map(([id]) => id))
   assert.deepEqual(ledger.items.filter((item) => !liveIds.has(item.id)).map((item) => item.id), [])
-  assert.equal(ledger.items.length, 1599)
+  assert.equal(ledger.items.length, 1600)
   assert.deepEqual(ledger.counts, {
-    all: 1599,
-    span: 591,
+    all: 1600,
+    span: 592,
     cards: 1008,
     alternatives: ledger.items.filter((item) => item.verdict === 'alternatives').length,
   })

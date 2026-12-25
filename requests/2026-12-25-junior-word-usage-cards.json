@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-25-junior-word-usage-cards",
+  "title": "中学の語の単語カードに、その語だけの語法（決まりとまちがえやすい例）を入れ、参考書に own の説明を足す",
+  "asked": [
+    "語法として実装した方がよいのか？",
+    "（提案：単語カードの使い方の欄・参考書の own の説明を、中学の語から）",
+    "中学の語から始めなさい。"
+  ],
+  "sessions": [
+    "ec98a14a-e61b-45da-8106-a8c9974a7ff9"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "junior-usage-decided",
+      "text": "中学の全見出し語を1語ずつ見て、語法のある語にはその語だけの決まりを書き、ない語は意味だけの語として記録する",
+      "population": "アプリの5級・4級・3級の全見出し語（別の意味だけがこの級の語も含む）2,379項目（最新の main）",
+      "check": "node --test tests/word-usage-junior.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "usage-shown",
+      "text": "単語カード（暗記・辞書・一覧の詳細）の使い方の欄に、決まり・正しい例・まちがえやすい例が出る",
+      "population": "単語の詳細を出す全画面（部品 WordStudyCard を使う画面）",
+      "check": "node --test tests/word-usage-junior-screen.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "own-in-reference",
+      "text": "文法の参考書の4級の代名詞のページに own の決まりを項目として載せ、2級の強調のページの表にも足し、own を答える問題を足す",
+      "population": "own に関わる参考書の2ページと文法の問題",
+      "check": "node --test tests/word-usage-junior.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

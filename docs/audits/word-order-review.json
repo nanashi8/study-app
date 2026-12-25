@@ -3,8 +3,8 @@
   "request": "requests/2026-12-08-word-order-unique-answer.json",
   "method": "試験の形（文法・長文の練習・英作文（文法別）の591問）は入試の整序と同じく文の一部だけを並べる。文頭の語と文末の記号はカードの外。並べる部分を1問ずつ読んで決め、その部分で同じ意味の正しい並びが1つに決まるかを判定した。テーマ別英作文は 2026-12-12 に構成・書き出し・内容を選ぶ形へ作り直し（requests/2026-12-12-writing-compose-choices.json）、内容 × 書き出し・表現ごとの区切り1008文を語句カードの並びで読んで判定した（form: cards）。前の台帳で読んだ文と同じ並べる部分（497文）は判定を引き継ぎ、新しい文は1文ずつ読み直した。先頭のカードは選んだ書き出しで置いた状態から始まり、文を終える区切りは最後のカードに「.」が付く。",
   "counts": {
-    "all": 1599,
-    "span": 591,
+    "all": 1600,
+    "span": 592,
     "cards": 1008,
     "alternatives": 87
   },
@@ -1142,6 +1142,18 @@
       "verdict": "unique",
       "alternatives": [],
       "note": "9語以下の文なので、文頭の語と文末の記号を除いた残り全部を並べる。この部分で同じ意味の正しい並びは1つに決まる。"
+    },
+    {
+      "id": "gr_unit_wo_4_pronoun_04",
+      "source": "文法の並び替え",
+      "sentence": "She made this cake with her own hands.",
+      "form": "span",
+      "before": "She",
+      "target": "made this cake with her own hands",
+      "after": ".",
+      "verdict": "unique",
+      "alternatives": [],
+      "note": "9語以下の文なので、文頭の語と文末の記号を除いた残り全部を並べる。own は her の後ろにだけ置けて、this は cake、her own は hands に付く（with this cake では意味が通らない）ので、並びは1つに決まる。"
     },
     {
       "id": "gr_unit_wo_4_prep_01",

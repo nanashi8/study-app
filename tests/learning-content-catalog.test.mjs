@@ -38,7 +38,7 @@ const EXPECTED_COUNTS = Object.freeze({
   // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
   vocab: 8929 + ADDED_HEADWORDS,
   usage: 2348,
-  grammar: 4484,
+  grammar: 4487,
   listening: 160,
   dictation: 140,
   etymology: 340,
@@ -135,7 +135,7 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全33教材・44,460項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全33教材・44,463項目を一覧行へ重複も欠落もなく変換する', () => {
   // 2026-12-11、数学の入試の計算の教材を足して32教材（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-23、会話表現の教材（349表現）を足して33教材（requests/2026-12-23-conversation-story.json）。
   assert.equal(LEARNING_CONTENTS.length, 33)
@@ -153,7 +153,9 @@ test('全33教材・44,460項目を一覧行へ重複も欠落もなく変換す
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
     + 1 + ADDED_HEADWORDS + 349
     // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学52、requests/2026-12-24-conversation-real-turns.json）。
-    + 44 + 52)
+    + 44 + 52
+    // 2026-12-25、own の問題を4級の代名詞に3問（並び替え1・語法2）足した（requests/2026-12-25-junior-word-usage-cards.json）。
+    + 3)
   // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),

@@ -38,14 +38,14 @@ test('参考書の全127単元が、並び替えも語法も3問以上持つ', (
   }
 })
 
-test('追加した929問は、単元の学習内容と結び付き、狙いが単元の中で重ならない', () => {
-  assert.equal(GRAMMAR_UNIT_FORMATS.length, 929)
+test('追加した932問は、単元の学習内容と結び付き、狙いが単元の中で重ならない', () => {
+  assert.equal(GRAMMAR_UNIT_FORMATS.length, 932)
   assert.deepEqual(
     Object.fromEntries(['word-order', 'usage', 'choice'].map((type) => [
       type,
       GRAMMAR_UNIT_FORMATS.filter((item) => item.questionType === type).length,
     ])),
-    { 'word-order': 346, usage: 350, choice: 233 },
+    { 'word-order': 347, usage: 352, choice: 233 },
   )
 
   const focuses = new Map()
@@ -107,6 +107,6 @@ test('語法問題は4つの選択肢すべてに、この問題に当てはめ�
       noteCount += 1
     }
   }
-  assert.equal(usage.length, 350)
-  assert.equal(noteCount, 1_400)
+  assert.equal(usage.length, 352)
+  assert.equal(noteCount, 1_408)
 })

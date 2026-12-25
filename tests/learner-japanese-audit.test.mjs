@@ -258,7 +258,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1 + 5 + 2
     // 2026-12-23、会話表現の画面3つ（src/screens/Conversation.jsx・ConversationPlay.jsx・ConversationExpressions.jsx）と、進み方・記録の形（src/lib/conversationStory.js・conversationStoryState.js）で 5 増えた（requests/2026-12-23-conversation-story.json）。
     // 2026-12-24、英文を見分けて長文の本文と同じ大きさの指定を返す src/lib/englishText.js で +1（requests/2026-12-24-english-text-size.json）。
-    + 5 + 1)
+    + 5 + 1
+    // 2026-12-25、中学の語の語法（src/data/word-usage-junior.js・src/lib/wordUsageRule.js・src/components/WordUsageRule.jsx）と
+    // own の参考書の項目・問題3問（requests/2026-12-25-junior-word-usage-cards.json）。
+    + 2)
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -476,7 +479,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     - 5
     // 2026-12-24、会話表現の選択肢511件を書き直し、進むボタンをなくしたので 1 減った（requests/2026-12-24-conversation-chat-flow.json）。
     - 1
-    + 6)
+    + 6
+    // 2026-12-25、中学の語の語法（src/data/word-usage-junior.js・src/lib/wordUsageRule.js・src/components/WordUsageRule.jsx）と
+    // own の参考書の項目・問題3問（requests/2026-12-25-junior-word-usage-cards.json）。
+    + 9)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -608,6 +614,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     - 9
     // 2026-12-24、会話表現の選択肢511件を書き直し、進むボタンをなくしたので 1 減った（requests/2026-12-24-conversation-chat-flow.json）。
     - 1
+    + 4
+    // 2026-12-25、中学の語の語法（src/data/word-usage-junior.js・src/lib/wordUsageRule.js・src/components/WordUsageRule.jsx）と
+    // own の参考書の項目・問題3問（requests/2026-12-25-junior-word-usage-cards.json）。
     + 4)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
@@ -811,7 +820,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-24、会話表現の2つ目の留学に、大学入試に出る6場面を足したので 3 増えた（requests/2026-12-24-conversation-real-turns.json）。
     + 3
     // 2026-12-24、会話表現の滞在日をなくし、話題の会話40とつなぎ・範囲選び・続けた会話の結果を足した変更で 7 増えた（requests/2026-12-24-conversation-endless-routes.json）。
-    + 7)
+    + 7
+    // 2026-12-25、中学の語の語法（src/data/word-usage-junior.js・src/lib/wordUsageRule.js・src/components/WordUsageRule.jsx）と
+    // own の参考書の項目・問題3問（requests/2026-12-25-junior-word-usage-cards.json）。
+    + 3)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -1136,7 +1148,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 3833
     // 2026-12-24、会話表現の選択肢511件を書き直し、進むボタンをなくしたので 1 減った（requests/2026-12-24-conversation-chat-flow.json）。
     - 1
-    + 6)
+    + 6
+    // 2026-12-25、中学の語の語法（src/data/word-usage-junior.js・src/lib/wordUsageRule.js・src/components/WordUsageRule.jsx）と
+    // own の参考書の項目・問題3問（requests/2026-12-25-junior-word-usage-cards.json）。
+    + 3650)
   assert.equal(result.issues.length, 0)
 })
 

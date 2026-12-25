@@ -32,7 +32,7 @@ import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const result = surveyContentOverlaps()
 
-test('段の作り：25教材43,067件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
+test('段の作り：25教材43,070件が、どの軸でもちょうど1つの決まった値を持ち、id の重なりがない', () => {
   assert.deepEqual(result.problems, [])
   // 2026-12-04、高校の地理総合・歴史総合を共通テストの範囲を網羅するように広げ、語句240語・問題263問を足した（requests/2026-12-04-high-school-common-test-expand.json）。
   // 2026-12-11、国語の語彙の漢字の書き（1,006語）・漢字の読み（997語）・四字熟語（962語）・ことわざ・慣用句（985語）・抽象語句（987語）を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
@@ -49,7 +49,9 @@ test('段の作り：25教材43,067件が、どの軸でもちょうど1つの�
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
     + 1 + ADDED_HEADWORDS + 349
     // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学52、requests/2026-12-24-conversation-real-turns.json）。
-    + 44 + 52)
+    + 44 + 52
+    // 2026-12-25、own の問題を4級の代名詞に3問（並び替え1・語法2）足した（requests/2026-12-25-junior-word-usage-cards.json）。
+    + 3)
   for (const content of result.structure) {
     assert.deepEqual(content.duplicateIds, [], `${content.label}: id の重なり`)
     for (const axis of content.axes) assert.deepEqual(axis.bad, [], `${content.label}: ${axis.name}`)

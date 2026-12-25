@@ -47,7 +47,7 @@ import {
 } from '../src/lib/learningContentPlan.js'
 import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
-test('マイ学習ノートは英語・古典・漢文・国語の語彙・社会・理科の19教材・全42,169項目と自作カードを安定IDで解決する', () => {
+test('マイ学習ノートは英語・古典・漢文・国語の語彙・社会・理科の19教材・全42,172項目と自作カードを安定IDで解決する', () => {
   assert.deepEqual(NOTEBOOK_DOMAIN_IDS, [
     'vocab',
     'phrases',
@@ -74,7 +74,7 @@ test('マイ学習ノートは英語・古典・漢文・国語の語彙・社�
     // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
     vocab: 8929 + ADDED_HEADWORDS,
     phrases: 2348,
-    grammar: 4484,
+    grammar: 4487,
     listening: 160,
     dictation: 140,
     etymology: 340,
@@ -111,7 +111,7 @@ test('マイ学習ノートは英語・古典・漢文・国語の語彙・社�
   // 同じ日、高校の社会4冊に資料を読む問題1,112問を足して 34019。同じ日、地理総合・歴史総合を共通テストの範囲を網羅するように広げ、語句240語・問題263問を足して 34522。同じ日、地理探究・日本史探究も広げ、語句250語・問題261問を足して 35033。物理に問題143問を足して 35176、化学に問題147問を足して 35323（requests/2026-12-04-high-school-common-test-expand.json）。
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(NOTEBOOK_TOTAL_ITEMS, 23426 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 240 + 263 + 250 + 261 + 143 + 147 + 35 + 57 + 65 + 89 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + ADDED_HEADWORDS)
+  assert.equal(NOTEBOOK_TOTAL_ITEMS, 23426 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 240 + 263 + 250 + 261 + 143 + 147 + 35 + 57 + 65 + 89 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + ADDED_HEADWORDS + 3)
 
   for (const [domain, count] of Object.entries(NOTEBOOK_CATALOG_COUNTS)) {
     if (domain === 'customCards') continue

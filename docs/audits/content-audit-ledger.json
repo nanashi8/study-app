@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-25T03:47:21.358Z",
+  "auditedAt": "2026-12-25T03:49:25.358Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 33,
-    "learningItemCount": 44460,
-    "quizItemCount": 44679,
+    "learningItemCount": 44463,
+    "quizItemCount": 44682,
     "storedAndGeneratedQuestionPathCount": 27327,
     "storedAndGeneratedChoicePathCount": 107989,
-    "overallContentSha256": "84fed0f63f65d77303708aa4362d4421bfa30d79057634e2d88abf3531b9a792"
+    "overallContentSha256": "50b2bd23799a75cdb672667c6fd2c1d5c18282a2cdbd0d16852973df78e62e49"
   },
   "completionCriteria": [
     "全33教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "132d341e828cda69aa1cea94a6080ebd842c125ef0b0064172405497b438f7bc",
+    "sha256": "dda0ec8a090e5e5d303c451d7967eaa2e8ec1d90859304943d94357095f349f2",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -693,6 +693,8 @@
       "tests/word-relations.test.mjs",
       "tests/word-requests.test.mjs",
       "tests/word-sentence-questions.test.mjs",
+      "tests/word-usage-junior-screen.test.mjs",
+      "tests/word-usage-junior.test.mjs",
       "tests/workflow-timeouts.test.mjs",
       "tests/writing-compose-choices.test.mjs",
       "tests/writing-exam-layers.test.mjs",
@@ -718,7 +720,7 @@
       "quizItemCount": 9501,
       "learningIdOrderSha256": "4c65b9121dcaf2123af799544506c85977524b7009de129e4336fb20f68c070d",
       "quizIdOrderSha256": "4c65b9121dcaf2123af799544506c85977524b7009de129e4336fb20f68c070d",
-      "contentSha256": "6633722ca89b612a10adcdfa92d9a31d2d4fc5baa0fcfa5d1cfe481d72c546fc",
+      "contentSha256": "a5af90b959e54d8784ee957c6653afb1223482196d3a6650ebe9e3bfcfba04a3",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -765,11 +767,11 @@
       "label": "英文法",
       "learningUnit": "問",
       "quizUnit": "問",
-      "learningItemCount": 4484,
-      "quizItemCount": 4484,
-      "learningIdOrderSha256": "adc6668ff7227dca3e15ccbae655f7118397eb7c8ebc62853580ab15750f3ae9",
-      "quizIdOrderSha256": "adc6668ff7227dca3e15ccbae655f7118397eb7c8ebc62853580ab15750f3ae9",
-      "contentSha256": "f77de7b04ab6cf38b3c479f510c4c881de17b4c0460b65acac3d2cff381d7cd0",
+      "learningItemCount": 4487,
+      "quizItemCount": 4487,
+      "learningIdOrderSha256": "e620616afb8b753db38997305db7c03d9926fd74ca2eb3bf944ce7302519bb5c",
+      "quizIdOrderSha256": "e620616afb8b753db38997305db7c03d9926fd74ca2eb3bf944ce7302519bb5c",
+      "contentSha256": "e50ccbbf75eb64252ed835062046453e65019b51b459b84a3e3f4c5964108f6c",
       "auditGateIds": [
         "inventory",
         "coreData",

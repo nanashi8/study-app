@@ -1141,6 +1141,7 @@ export const GRAMMAR_REFERENCE_2 = [
           ['the very ＋ 名詞', 'まさにその〜'],
           ['名詞 ＋ itself', '〜そのもの'],
           ['主語 ＋ 再帰代名詞', '〜自身が'],
+          ['my・your など ＋ own ＋ 名詞', '自分自身の〜'],
           ['not 〜 at all', 'まったく〜ない'],
           ['疑問詞 ＋ on earth / in the world', 'いったい〜'],
         ],

@@ -7,7 +7,7 @@
 // docs/audits/grammar-reference-translations.json にあり、ここで次を守る。
 //   読んだ記録     … 全152ページ（127単元＋25系統）の組・地の文・結び付く問題が、読んだときの指紋のまま
 //   直したもの     … 直した和訳・本文・狙い・解説が、直す前に戻っていない
-//   語法問題       … 385問すべてが、参考書の「語と語の決まった結び付き」の例文と英文・和訳とも同じ
+//   語法問題       … 387問すべてが、参考書の「語と語の決まった結び付き」の例文と英文・和訳とも同じ
 //   手がかり       … 数・人名・時・天気・物の名前・彼と彼女と、語法の狙いの語で拾う候補は、直したか理由がある
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -50,10 +50,10 @@ test('全152ページの英文と和訳・地の文・結び付く問題を読�
   assert.equal(GRAMMAR_REFERENCE_UNITS.length + GRAMMAR_STRAND_REFERENCES.length, 152)
   assert.deepEqual(ledger.counts, {
     pages: 152,
-    pairs: 1_552,
-    texts: 2_442,
-    quizSentences: 1_577,
-    usageFocus: 385,
+    pairs: 1_557,
+    texts: 2_447,
+    quizSentences: 1_580,
+    usageFocus: 387,
   })
   assert.deepEqual(
     {
@@ -96,9 +96,9 @@ test('直した和訳・本文・狙い・解説は、直す前に戻ってい�
   }
 })
 
-test('語法問題385問は、参考書の「語と語の決まった結び付き」の例文と英文・和訳とも同じ', () => {
+test('語法問題387問は、参考書の「語と語の決まった結び付き」の例文と英文・和訳とも同じ', () => {
   const usage = GRAMMAR_PRACTICE.filter((item) => grammarQuestionType(item) === 'usage')
-  assert.equal(usage.length, 385)
+  assert.equal(usage.length, 387)
   for (const item of usage) {
     const unit = grammarReferenceFor(item.level, item.topic)
     const point = unit?.points.find((candidate) => candidate.title === '語と語の決まった結び付き')

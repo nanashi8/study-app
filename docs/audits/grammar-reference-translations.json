@@ -4,10 +4,10 @@
   "how": "文法の参考書の英文と和訳の組・英語をふくむ地の文と、参考書に結び付く文法の問題（語法問題すべて・単元別の並び替え／選択問題・参考書と同じ英文を使う問題）の英文と和訳・語法の狙いを、1件ずつ読んだ。食いちがいは直して fixes に書いた。pages はページ（単元・系統）ごとの読んだ記録の指紋で、組・地の文・結び付く問題のどれかを変えると変わる。変えたら、そのページを読み直してから node scripts/checks/grammar-reference-translations.mjs --stamp で書き直す。exceptions（和訳）・focusExceptions（狙い）は、手がかりで拾っても食いちがいではないものと理由。",
   "counts": {
     "pages": 152,
-    "pairs": 1552,
-    "texts": 2442,
-    "quizSentences": 1577,
-    "usageFocus": 385
+    "pairs": 1557,
+    "texts": 2447,
+    "quizSentences": 1580,
+    "usageFocus": 387
   },
   "fixes": {
     "pairs": [
@@ -636,7 +636,7 @@
     "gref_2_comparison": "91ab8751ddea49a5",
     "gref_2_conj": "3b5360c1e762041b",
     "gref_2_connadv": "e709b41dfe78c4f5",
-    "gref_2_emphasis": "f1197473d6cabe30",
+    "gref_2_emphasis": "9d7e1b5313c7fe5d",
     "gref_2_formalobj": "97f06017b5f59135",
     "gref_2_gerundidiom": "abd1def35d23d7c1",
     "gref_2_inanimate": "d94bb65390e87fb4",
@@ -682,7 +682,7 @@
     "gref_4_past": "036a30da98a2dbea",
     "gref_4_pastprog": "267f0fbb9231149b",
     "gref_4_prep": "2bc84d865a6c4cfe",
-    "gref_4_pronoun": "ed643b80d7a0729c",
+    "gref_4_pronoun": "f73782a4969d1fda",
     "gref_4_tag": "4ef71b831d8ebd4a",
     "gref_4_there": "1269b62035fd2abc",
     "gref_4_usedto": "824d3025b25aa260",

@@ -46,7 +46,9 @@ test('全教材監査台帳は33カテゴリの母数・ゲート・ハッシュ
     // 2026-12-23、会話表現の349表現（requests/2026-12-23-conversation-story.json）。
     + 349
     // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学52、requests/2026-12-24-conversation-real-turns.json）。
-    + 44 + 52)
+    + 44 + 52
+    // 2026-12-25、own の問題を4級の代名詞に3問足した（requests/2026-12-25-junior-word-usage-cards.json）。
+    + 3)
   // 2026-10-25、数学の歴史のテスト252問を削除した。2026-10-28、基礎長文のルールの問題150問を足した。
   // 2026-11-04、社会の語句（1,417）と演習（1,146）を足して 21,851 から 24,414 問になった。
   // 2026-12-01、中学の社会の文で書く問題580問と語句テスト2,255問を足した。
@@ -65,7 +67,9 @@ test('全教材監査台帳は33カテゴリの母数・ゲート・ハッシュ
     // 2026-12-23、会話表現の三択269問（requests/2026-12-23-conversation-story.json）。
     + 269
     // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学52、requests/2026-12-24-conversation-real-turns.json）。
-    + 44 + 52)
+    + 44 + 52
+    // 2026-12-25、own の問題を4級の代名詞に3問足した（requests/2026-12-25-junior-word-usage-cards.json）。
+    + 3)
   assert.ok(ledger.scope.overallContentSha256)
   assert.ok(ledger.auditImplementation.sha256)
   for (const category of ledger.categories) {

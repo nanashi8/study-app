@@ -38,17 +38,18 @@ test('文法追加105問は7級の選択・並び替え・語法に35問ずつ�
   const audit = auditEnglishQuestionFormats()
   assert.equal(audit.legacyGrammarQuestionCount, 3450)
   assert.equal(audit.grammarFormatQuestionCount, 105)
-  assert.equal(audit.grammarUnitFormatQuestionCount, 929)
-  assert.equal(audit.grammarPracticeQuestionCount, 4484)
+  // 2026-12-25、own の問題を4級の代名詞に3問（並び替え1・語法2）足した（requests/2026-12-25-junior-word-usage-cards.json）。
+  assert.equal(audit.grammarUnitFormatQuestionCount, 932)
+  assert.equal(audit.grammarPracticeQuestionCount, 4487)
   assert.deepEqual(audit.grammarFormatTypeCounts, {
     choice: 35,
     usage: 35,
     'word-order': 35,
   })
   assert.ok(Object.values(audit.grammarFormatLevelCounts).every((count) => count === 15))
-  // 形式拡充105問と単元別929問のうち、選択肢を出す653問×4択（2026-11-13、前置詞の3単元に選択問題54問を足して 599 から 653）。
-  assert.equal(audit.grammarChoicePathCount, 2612)
-  assert.equal(audit.grammarWrongChoicePathCount, 1959)
+  // 形式拡充105問と単元別932問のうち、選択肢を出す655問×4択（2026-11-13、前置詞の3単元に選択問題54問を足して 599 から 653）。
+  assert.equal(audit.grammarChoicePathCount, 2620)
+  assert.equal(audit.grammarWrongChoicePathCount, 1965)
 })
 
 test('並び替えは完成文選択ではなく、全問で直接押せる単語カードを使う', async () => {
@@ -57,7 +58,7 @@ test('並び替えは完成文選択ではなく、全問で直接押せる単�
     ...GRAMMAR_FORMAT_EXPANSION.filter((item) => grammarQuestionType(item) === 'word-order'),
     ...GRAMMAR_UNIT_FORMATS.filter((item) => grammarQuestionType(item) === 'word-order'),
   ]
-  assert.equal(orderItems.length, 419)
+  assert.equal(orderItems.length, 420)
   for (const item of orderItems) {
     const tokens = writingWordTokens(item.answer)
     const shuffled = shuffledWritingTokens(item.answer, item.id)

@@ -1,7 +1,7 @@
 // 語法問題が「英検で実際に問われる語法」になっているか、そして語法を学習でも学べるかを守るテスト。
 //
 // 2026-09-24、利用者の「語法問題の品質は英検で実際に問われる語法となっているか。
-// また、語法について学習で学べるようになっているか」への答えとして、語法385問を1問ずつ読み直した。
+// また、語法について学習で学べるようになっているか」への答えとして、語法387問を1問ずつ読み直した。
 // 文法の規則だけで答えが決まる問題（時制・相の形、一致、語順・倒置、付加疑問、感嘆文、
 // 関係詞や接続詞の選択、仮定法の形、冠詞の a / an、代名詞の格）は語法ではないので選択問題へ移し、
 // 残る語法には英検で問われる型を1つずつ付け、参考書の全単元でその結び付きを学べるようにした。
@@ -17,8 +17,8 @@ const LEVELS = Object.freeze(['5', '4', '3', 'pre2', '2', 'pre1', '1'])
 const USAGE = GRAMMAR_PRACTICE.filter((item) => grammarQuestionType(item) === 'usage')
 const USAGE_POINT_TITLE = '語と語の決まった結び付き'
 
-test('語法385問すべてが、英検で問われる語法の型と、問う結び付きを持つ', () => {
-  assert.equal(USAGE.length, 385)
+test('語法387問すべてが、英検で問われる語法の型と、問う結び付きを持つ', () => {
+  assert.equal(USAGE.length, 387)
   assert.equal(USAGE_KIND_IDS.length, 8)
   for (const item of USAGE) {
     assert.ok(USAGE_KINDS[item.usageKind], `${item.id}: 語法の型がない（${item.usageKind}）`)

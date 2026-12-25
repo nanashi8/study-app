@@ -859,7 +859,7 @@ export const GRAMMAR_REFERENCE_4 = [
     key: 'pronoun',
     level: '4',
     topic: '代名詞',
-    title: '代名詞（one・another・something・myself など）',
+    title: '代名詞（one・another・something・myself・own など）',
     lead: '5級の I・my・me・mine に続いて、「同じ種類の1つ」を表す one、「もう1つの」の another、だれか・何かを表す someone・something、「自分自身」を表す myself などを学ぶ。',
     forms: [
       ['同じ種類の別の1つ', 'a ＋ 形容詞 ＋ one', 'I lost my pen, so I bought a new one.', 'ペンをなくしたので、新しいのを買いました。'],
@@ -923,6 +923,18 @@ export const GRAMMAR_REFERENCE_4 = [
         ],
       },
       {
+        title: 'own（自分自身の）で「〜の」を強める',
+        text: [
+          'own は my・your・his や Ken’s のような「〜の」を表す語のすぐ後ろに置き、「自分自身の」と強める。a や the のすぐ後ろには置かない。',
+          '「自分の部屋を1つ」のように a を使いたいときは、a room of my own とする。own は「〜を所有する」という動詞にもなる。',
+        ],
+        examples: [
+          ['He washed his own shoes.', '彼は自分のくつを洗いました。'],
+          ['She made this cake with her own hands.', '彼女は自分の手でこのケーキを作りました。'],
+          ['I want a room of my own.', '私は自分の部屋がほしいです。'],
+        ],
+      },
+      {
         title: 'both・each・all と、天気などの it',
         text: [
           'both（2つ・2人とも）は複数、each（それぞれ）は単数として扱う。',
@@ -938,16 +950,19 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '自由に取っては help yourself to／each のあとは単数の名詞／同じ種類の別の1つは one。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '自由に取っては help yourself to／each のあとは単数の名詞／同じ種類の別の1つは one／own の前には my などを置く／自分の〜を1つは a 〜 of my own。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Please help yourself to the cookies.', 'クッキーを自由に取って食べてください。'],
           ['Each student has a tablet.', '生徒はそれぞれタブレットを持っています。'],
           ['I lost my eraser, so I bought a new one.', '消しゴムをなくしたので、新しいのを買いました。'],
+          ['I share a room with my sister, but I want my own room.', '私は妹と部屋をいっしょに使っていますが、自分の部屋がほしいです。'],
+          ['My brother has a computer of his own.', '兄は自分のコンピューターを持っています。'],
         ],
       },
     ],
     mistakes: [
+      ['I want an own room.', 'I want my own room.', 'own の前には my・your などを置く。a・an は置かない。'],
       ['Everyone like him.', 'Everyone likes him.', 'everyone は単数として扱う。'],
       ['Each students has a tablet.', 'Each student has a tablet.', 'each の後ろは単数名詞。'],
       ['I have two dogs. One is white, and another is black.', 'I have two dogs. One is white, and the other is black.', '2つのうち残りの1つは the other。'],
