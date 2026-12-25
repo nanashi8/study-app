@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useContentSettings, useStore } from '../store/useStore.js'
 import { conversationEpisode, conversationStay, conversationTopic } from '../data/conversation/index.js'
 import { CONVERSATION_PEOPLE, CONVERSATION_PLACES } from '../data/conversation/people.js'
@@ -35,13 +35,15 @@ import { CompletionSound } from '../components/CompletionSound.jsx'
 import { SpeakButton } from '../components/SpeakButton.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, ProgressBar, cx } from '../components/ui.jsx'
-import { ArrowRight, ChevronDown, Eye, EyeOff } from '../components/Icons.jsx'
+import { ArrowRight, ChevronDown } from '../components/Icons.jsx'
 import { conversationPersonLabel, conversationSessionTitle } from './Conversation.jsx'
 
 // 会話表現の会話の画面。せりふが上から積み上がり、下で3〜5つの言い方から選ぶ。
 // 選んだ言い方で相手の返事が変わり、惜しい・ちがう言い方でも、相手が会話を続けてくれる（lib/conversationStory.js）。
 // まずい答え（惜しい・意味がちがう）は自分の吹き出しの色を変え、押すと解説を開く。解説を常には出さない。場面の終わりには、どれも正しい3つの言い方から気持ちで選ぶ。
 // 答えると、進むボタンを押さなくても、相手の返事と次のせりふが間をおいて1つずつ出る。会話が変わっても、前の会話は上に残る。
+// 選ぶ欄は、いつも画面の下の同じ高さの所にある。相手が話している間は、次の選択肢を薄く見せて、話し終わると押せる。入りきらない選択肢は、欄の中を送って見る。
+// 和訳は、せりふの吹き出しを押したときだけ、そのせりふに出る。
 // 会話が終わると、相手が「このあと、どうするの？」とたずねる。選んだ答えのとおりに次の会話が始まり、「終わる」を押すまで続く。
 // 結果は、終わったときに、それまでの会話の全部をまとめて見せる。
 
@@ -80,7 +82,8 @@ const talkTitle = (session) => (session.kind === 'scene' ? sceneTitle(conversati
   : session.kind === 'side' ? sceneTitle(conversationSide(session.side))
     : conversationSessionTitle(session))
 
-function Bubble({ block, showName, showJa, slow, fault, open, onToggle }) {
+/** せりふの吹き出し。押すと和訳が開く。まずい答えの吹き出しは、解説もいっしょに開く。 */
+function Bubble({ block, showName, slow, fault, open, onToggle }) {
   if (block.type === 'scene') {
     return <p className="mx-auto max-w-[92%] py-1 text-center text-xs font-bold leading-relaxed text-ink/60" data-conversation-narration>{block.ja}</p>
   }
@@ -94,27 +97,22 @@ function Bubble({ block, showName, showJa, slow, fault, open, onToggle }) {
         </p>
       )}
       <div className={cx('flex max-w-[92%] items-end gap-1.5', mine && 'flex-row-reverse')} data-speech-group>
-        {fault ? (
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-expanded={open}
-            className="flex min-h-11 min-w-0 items-center gap-2 rounded-2xl rounded-tr-md px-3.5 py-2.5 text-left text-white active:opacity-85"
-            style={{ backgroundColor: FAULT_LABELS[fault.grade].color }}
-            data-conversation-fault={fault.grade}
-          >
-            <span className="min-w-0">
-              <span className="block text-english font-bold leading-relaxed" lang="en">{block.en}</span>
-              {showJa && <span className="mt-1 block text-xs font-bold leading-relaxed" data-conversation-ja>{block.ja}</span>}
-            </span>
-            <ChevronDown size={16} className={cx('shrink-0 transition-transform', open && 'rotate-180')} />
-          </button>
-        ) : (
-          <div className={cx('min-w-0 rounded-2xl px-3.5 py-2.5', mine ? 'rounded-tr-md bg-brand-600 text-white' : 'rounded-tl-md bg-white text-ink shadow-sm')}>
-            <p className="text-english font-bold leading-relaxed" lang="en">{block.en}</p>
-            {showJa && <p className={cx('mt-1 text-xs font-bold leading-relaxed', mine ? 'text-white/85' : 'text-ink/60')} data-conversation-ja>{block.ja}</p>}
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          className={cx('flex min-h-11 min-w-0 items-center gap-2 rounded-2xl px-3.5 py-2.5 text-left active:opacity-85',
+            mine ? 'rounded-tr-md text-white' : 'rounded-tl-md bg-white text-ink shadow-sm', mine && !fault && 'bg-brand-600')}
+          style={fault ? { backgroundColor: FAULT_LABELS[fault.grade].color } : undefined}
+          data-conversation-bubble
+          {...(fault ? { 'data-conversation-fault': fault.grade } : {})}
+        >
+          <span className="min-w-0">
+            <span className="block text-english font-bold leading-relaxed" lang="en">{block.en}</span>
+            {open && <span className={cx('mt-1 block text-xs font-bold leading-relaxed', mine ? 'text-white' : 'text-ink/60')} data-conversation-ja>{block.ja}</span>}
+          </span>
+          <ChevronDown size={16} className={cx('shrink-0 transition-transform', !mine && 'text-ink/40', open && 'rotate-180')} />
+        </button>
         <SpeakButton text={block.en} size="sm" title="会話の読み上げ" />
       </div>
       {slow && !mine && (
@@ -220,6 +218,41 @@ function SkillButton({ children, onClick, ...props }) {
   )
 }
 
+/**
+ * 選ぶ欄。会話が進んでも、出たり消えたり、高さが変わったりしない。入りきらない分は、欄の中を送って見る。
+ * 中身（content）が変わったら、欄の始まりから見せる。下に続きがある間は、下のふちに印を出す。
+ */
+function AnswerPanel({ content, ready, children }) {
+  const box = useRef(null)
+  const [more, setMore] = useState(false)
+  const measure = () => {
+    const { scrollTop, scrollHeight, clientHeight } = box.current
+    setMore(scrollHeight - clientHeight - scrollTop > 8)
+  }
+  useLayoutEffect(() => { box.current.scrollTop = 0 }, [content])
+  useLayoutEffect(() => {
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(box.current)
+    observer.observe(box.current.firstElementChild)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <div className="relative h-[42%] shrink-0 border-t border-slate-200 bg-white" data-conversation-panel={ready ? 'ready' : 'waiting'}>
+      <div ref={box} onScroll={measure} className="h-full overflow-y-auto overscroll-contain" data-conversation-answers>
+        <fieldset disabled={!ready} className={cx('m-0 min-w-0 space-y-2 border-0 px-3 py-2.5 transition-opacity', !ready && 'opacity-45')}>
+          {children}
+        </fieldset>
+      </div>
+      {more && (
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex h-9 items-end justify-center bg-gradient-to-t from-white to-transparent pb-0.5" data-conversation-more>
+          <ChevronDown size={18} className="text-brand-700" />
+        </span>
+      )}
+    </div>
+  )
+}
+
 const RETRY_LIMIT = 20 // 一度に言い直す問いの数
 const PAGE = 20
 const OPEN_ROWS = 10 // これより長い一覧は、閉じておく
@@ -310,7 +343,7 @@ export function ConversationPlayScreen() {
   // 一覧で選んだ表現の練習は、途中の会話を消さないように、この画面だけで持つ。
   const [practice, setPractice] = useState(() => (Array.isArray(params.ids) && params.ids.length ? startPractice(params.ids, { seed: newSeed() }) : null))
   const [finished, setFinished] = useState(null) // { report, practice }
-  const [openReviews, setOpenReviews] = useState({})
+  const [openRows, setOpenRows] = useState({}) // 押して開いた吹き出し（和訳・解説）と、ほかの言い方の欄
   const [meaning, setMeaning] = useState(null)
   const [thinking, setThinking] = useState(null)
   const [past, setPast] = useState([]) // 続けて話した前の会話。上へ送ると読み返せる
@@ -320,7 +353,6 @@ export function ConversationPlayScreen() {
   const reading = useRef(false) // 上へ送ったり解説を開いたりして、読んでいる間は、勝手に送らない
   const saved = story.session && sessionPlayable(story.session) ? story.session : null
   const session = practice ?? saved
-  const showJa = story.showJa
 
   const leave = () => returnTo(params.returnTo?.screen ?? 'conversation', params.returnTo?.params ?? {})
 
@@ -361,7 +393,7 @@ export function ConversationPlayScreen() {
           onLeave={leave}
           onRetry={(ids) => {
             setPractice(startPractice(ids, { seed: newSeed() }))
-            setOpenReviews({})
+            setOpenRows({})
             setPast([])
             setShown(2)
             setFinished(null)
@@ -417,11 +449,13 @@ export function ConversationPlayScreen() {
     go(answerSession(session, value))
   }
 
-  const toggle = (id) => (event) => {
+  // 吹き出しや欄を開け閉めする。いまの問いのせりふの和訳なら、続きが出たら下へ送る。前のせりふや解説を読んでいる間は、勝手に送らない。
+  const toggle = (id, open, { now = false, block = 'start' } = {}) => (event) => {
+    event.stopPropagation()
     const row = event.currentTarget.closest('[data-conversation-row]')
-    reading.current = true
-    if (!openReviews[id]) requestAnimationFrame(() => row.scrollIntoView({ block: 'start' }))
-    setOpenReviews((state) => ({ ...state, [id]: state[id] !== true }))
+    if (!now) reading.current = true
+    if (!open) requestAnimationFrame(() => row.scrollIntoView({ block }))
+    setOpenRows((state) => ({ ...state, [id]: !open }))
   }
 
   // 「終わる」：いまの会話までを記録に入れ、それまでに続けた会話の全部をまとめて見せる。
@@ -436,7 +470,7 @@ export function ConversationPlayScreen() {
     else leave()
   }
 
-  // いまの問いの始まり。ここから下のせりふに「ゆっくり」と「意味を聞く」が効く。
+  // いまの問いの始まり（now は問いの目印で、選ぶ欄の中身が変わったことも、これで分かる）。ここから下のせりふに「ゆっくり」と「意味を聞く」が効く。
   const now = linking ? 'l' : picking < 0 ? `q${session.cursor}` : `m${picking}`
   const questionStart = lines.findIndex(({ number, block }) => number === talkNumber && (block.key.startsWith(`${now}-`) || block.key === `s${session.cursor}`))
 
@@ -450,15 +484,6 @@ export function ConversationPlayScreen() {
               {session.kind === 'practice' ? conversationStay(session.stay).range : `${session.person ? `${conversationPersonLabel(session.person)}と・` : ''}${counter}`}
             </p>
           </div>
-          <button
-            type="button"
-            aria-pressed={showJa}
-            onClick={() => setStory((state) => ({ showJa: !state.showJa }))}
-            className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-slate-100 px-3 text-xs font-extrabold text-ink/70 active:bg-slate-200"
-            data-conversation-show-ja
-          >
-            {showJa ? <Eye size={15} /> : <EyeOff size={15} />} 和訳
-          </button>
           <button
             type="button"
             onClick={stop}
@@ -489,21 +514,22 @@ export function ConversationPlayScreen() {
           if (block.type === 'picked') {
             return (
               <div key={id} {...newest} className="scroll-mt-2" data-conversation-row>
-                <PickReview session={from} index={block.index} open={openReviews[id] === true} onToggle={toggle(id)} />
+                <PickReview session={from} index={block.index} open={openRows[id] === true} onToggle={toggle(id, openRows[id] === true)} />
               </div>
             )
           }
           const previous = lines[index - 1]?.block
           const current = !answered && questionStart >= 0 && index >= questionStart
+          const fault = block.fault === undefined ? null : reviewOf(from, block.fault)
+          const open = openRows[id] ?? (meaning === session.cursor && current && !fault)
           return (
             <div key={id} {...newest} className="scroll-mt-2" data-conversation-row data-talk={number}>
               <Bubble
                 block={block}
                 showName={previous?.who !== block.who || previous?.type !== block.type}
-                showJa={showJa || (meaning === session.cursor && current)}
-                fault={block.fault === undefined ? null : reviewOf(from, block.fault)}
-                open={openReviews[id] === true}
-                onToggle={toggle(id)}
+                fault={fault}
+                open={open}
+                onToggle={toggle(id, open, { now: !fault && (current || index === visible - 1), block: fault ? 'start' : 'nearest' })}
                 slow={current && settings.ttsRate > SLOW_RATE}
               />
             </div>
@@ -516,9 +542,8 @@ export function ConversationPlayScreen() {
         )}
       </div>
 
-      {ready && (!answered || complete) && (
-      <div className={cx('shrink-0 space-y-2 overflow-y-auto border-t border-slate-200 bg-white px-3 py-2.5', picking >= 0 || linking ? 'max-h-[72%]' : 'max-h-[62%]')} data-conversation-panel>
-        {answered ? (
+      <AnswerPanel content={[talkNumber, now, thinking === session.cursor].join(':')} ready={ready}>
+        {answered ? complete && (
           <Button full size="lg" onClick={stop} data-conversation-result>
             結果を見る <ArrowRight size={18} />
           </Button>
@@ -535,11 +560,14 @@ export function ConversationPlayScreen() {
                   data-conversation-link-answer={row.by}
                 >
                   <span className="block text-english font-bold leading-snug text-ink" lang="en">{row.en}</span>
-                  {showJa && <span className="mt-0.5 block text-xs font-bold leading-snug text-ink/60">{row.ja}</span>}
+                  {meaning === session.cursor && <span className="mt-0.5 block text-xs font-bold leading-snug text-ink/60">{row.ja}</span>}
                   <span className="mt-0.5 block text-xs font-extrabold leading-snug text-brand-700">{`→ ${linkLabel(row)}`}</span>
                 </button>
               ))}
             </div>
+            {meaning !== session.cursor && (
+              <SkillButton onClick={() => setMeaning(session.cursor)} data-conversation-meaning>意味を聞く</SkillButton>
+            )}
           </>
         ) : picking >= 0 ? (
           <>
@@ -554,11 +582,11 @@ export function ConversationPlayScreen() {
                   data-conversation-pick={index}
                 >
                   <span className="block text-english font-bold leading-snug text-ink" lang="en">{row.en}</span>
-                  {(showJa || meaning === session.cursor) && <span className="mt-0.5 block text-xs font-bold leading-snug text-ink/60">{row.ja}</span>}
+                  {meaning === session.cursor && <span className="mt-0.5 block text-xs font-bold leading-snug text-ink/60">{row.ja}</span>}
                 </button>
               ))}
             </div>
-            {!showJa && meaning !== session.cursor && (
+            {meaning !== session.cursor && (
               <SkillButton onClick={() => setMeaning(session.cursor)} data-conversation-meaning>意味を聞く</SkillButton>
             )}
           </>
@@ -587,14 +615,13 @@ export function ConversationPlayScreen() {
               {thinking !== session.cursor && (
                 <SkillButton onClick={() => setThinking(session.cursor)} data-conversation-think>考える時間をもらう</SkillButton>
               )}
-              {!showJa && meaning !== session.cursor && (
+              {meaning !== session.cursor && (
                 <SkillButton onClick={() => setMeaning(session.cursor)} data-conversation-meaning>意味を聞く</SkillButton>
               )}
             </div>
           </>
         )}
-      </div>
-      )}
+      </AnswerPanel>
     </div>
   )
 }

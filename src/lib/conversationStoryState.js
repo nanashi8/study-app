@@ -1,6 +1,6 @@
 // 会話表現の教材の記録の形（端末の保存と進捗コードで共通）。教材のデータは読まない。
 //
-//   { level: 'junior'|'senior'|'both'|null（つなぐ会話の範囲。null は、まだ選んでいない）, showJa: 会話の和訳を出すか,
+//   { level: 'junior'|'senior'|'both'|null（つなぐ会話の範囲。null は、まだ選んでいない）,
 //     stays: { first: 高校受験の記録, second: 大学受験の記録 }, session: 途中の会話 または null,
 //     recent: 近ごろした会話の id（新しい順。つなぎの選択肢に続けて出さない）, trail: 「ここで終わる」までに続けた会話 }
 //
@@ -68,7 +68,6 @@ export const emptyConversationStay = () => ({ done: {}, order: [], seen: {}, que
 
 export const emptyConversationStory = () => ({
   level: null,
-  showJa: true,
   stays: { first: emptyConversationStay(), second: emptyConversationStay() },
   session: null,
   recent: [],
@@ -178,7 +177,6 @@ export function normalizeConversationStory(value) {
   const stays = { first: normalizeStay(story.stays?.first), second: normalizeStay(story.stays?.second) }
   return {
     level: normalizeLevel(story.level, stays),
-    showJa: story.showJa !== false,
     stays,
     session: normalizeSession(story.session),
     recent: [...new Set(list(story.recent).filter((id) => typeof id === 'string' && SEEN.test(id)))].slice(0, CONVERSATION_RECENT),

@@ -53,7 +53,7 @@
   "selection": 44,
   "list-count": 57,
   "figure": 167,
-  "not-shown": 59
+  "not-shown": 60
  },
  "sites": [
   {
@@ -4149,7 +4149,7 @@
   {
    "id": "4b7ee264971c",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 184,
+   "line": 182,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4159,7 +4159,7 @@
   {
    "id": "11f98689b79d",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 202,
+   "line": 200,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4169,7 +4169,7 @@
   {
    "id": "049a880796e1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 206,
+   "line": 204,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4179,7 +4179,7 @@
   {
    "id": "c2daf60b806e",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 245,
+   "line": 278,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4189,7 +4189,7 @@
   {
    "id": "63d1375255b1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 250,
+   "line": 283,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4199,7 +4199,7 @@
   {
    "id": "5d338d1a4852",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 295,
+   "line": 328,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4209,7 +4209,7 @@
   {
    "id": "b146eb6f7e46",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 387,
+   "line": 419,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
@@ -4219,7 +4219,7 @@
   {
    "id": "cd2de559cac7",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 471,
+   "line": 496,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
@@ -4229,12 +4229,22 @@
   {
    "id": "736603c16df8",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 480,
+   "line": 505,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
    "note": "会話の欄を押したとき、まだ出していないせりふを全部出すための番号で、画面に出ない",
    "text": "onClick={() => { if (!ready) setShown(lines.length) }}"
+  },
+  {
+   "id": "c8b0c7a2468d",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 545,
+   "kind": "not-shown",
+   "kindOverride": "not-shown",
+   "verdict": "ok",
+   "note": "選ぶ欄の中身が変わったことを見分ける目印で、画面には出ない",
+   "text": "<AnswerPanel content={[talkNumber, now, thinking === session.cursor].join(':')} ready={ready}>"
   },
   {
    "id": "dee177717559",

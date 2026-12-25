@@ -2,7 +2,8 @@
 // 中身（全問・全場面・全話題・つなぎ・復習・相手の気持ち・仲）は tests/conversation-story-*.test.mjs がデータで全件を確かめる。
 // 画面は 375px の Chromium で、英語アプリのホームから入り、範囲選び・答え・解説・気持ちの選択・つなぎ3つ・続きから・終わる・結果・
 // 町を歩く・会いに行く・話題・表現の一覧・読み上げを順に使う。前の版で保存した記録も続きから使う。
-// 長い文は代表（いちばん長い問題・気持ちの選択・つなぎ）だけを開き、横にはみ出さず、選ぶ言い方が全部見えることを見る。
+// 長い文は代表（いちばん長い問題・気持ちの選択・つなぎ）だけを開き、横にはみ出さず、選ぶ言い方が、欄の中を送れば全部見えることを見る。
+// 選ぶ欄は、どの状態でも同じ場所・同じ高さのまま残る。せりふの和訳は、押したせりふにだけ出る（requests/2026-12-25-conversation-fixed-answer-tap-ja.json）。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import net from 'node:net'
@@ -50,7 +51,7 @@ const settle = () => page.evaluate(() => new Promise((resolve) => requestAnimati
 /** せりふが1つずつ出るのを待たずに、会話の欄を押して、続きを全部出す（待って出る所は、専用のテストで見る）。 */
 async function flow() {
   for (let tries = 0; tries < 20; tries += 1) {
-    if (await page.locator('[data-conversation-panel], [data-conversation-report]').count()) return
+    if (await page.locator('[data-conversation-panel="ready"], [data-conversation-report]').count()) return
     if (await page.locator('[data-conversation-chat]').count()) await page.locator('[data-conversation-chat]').dispatchEvent('click')
     await settle()
   }
@@ -86,6 +87,36 @@ const overflowX = () => page.evaluate((width) => [...document.querySelectorAll('
   .map((element) => `${element.tagName}.${String(element.getAttribute('class')).slice(0, 40)}`)
   .slice(0, 5), WIDTH)
 
+/** 選ぶ欄は、いつも画面の下の同じ所に、同じ高さである。高さは、画面を開くたびに同じ。 */
+let panelBox = null
+async function checkPanel(label) {
+  const box = await page.locator('[data-conversation-panel]').boundingBox()
+  assert.ok(box, `${label}: 選ぶ欄が消えている`)
+  const now = [box.y, box.height].map(Math.round)
+  panelBox ??= now
+  assert.deepEqual(now, panelBox, `${label}: 選ぶ欄の場所か高さが変わっている`)
+  assert.ok(box.y + box.height <= 741 && (await page.locator('[data-conversation-chat]').boundingBox()).height > box.height, `${label}: 会話の欄がせまい`)
+}
+
+/** 欄の中を送ると、選ぶ言い方が1つずつ全部、欄の中に見える。 */
+async function checkReach(selector, count, label) {
+  await checkPanel(label)
+  assert.equal(await page.locator('[data-conversation-answers]').evaluate((element) => element.scrollTop), 0, `${label}: 欄が始まりから出ていない`)
+  const result = await page.locator('[data-conversation-answers]').evaluate((box, name) => {
+    const seen = [...box.querySelectorAll(name)].map((row) => {
+      row.scrollIntoView({ block: 'nearest' })
+      const [inner, outer] = [row.getBoundingClientRect(), box.getBoundingClientRect()]
+      return inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1
+    })
+    const longer = box.scrollHeight > box.clientHeight + 8
+    box.scrollTop = 0
+    return { seen, longer }
+  }, selector)
+  assert.deepEqual(result.seen, Array(count).fill(true), `${label}: 送っても見えない言い方がある`)
+  await settle()
+  assert.equal(await page.locator('[data-conversation-more]').count(), result.longer ? 1 : 0, `${label}: 続きがある印`)
+}
+
 /** 絵を使わない（アイコンの svg だけ）。横にもはみ出さない。 */
 async function checkLayout(label) {
   assert.deepEqual(await overflowX(), [], `${label}: 横にはみ出している`)
@@ -100,6 +131,7 @@ const answerRow = () => page.evaluate(() => {
 /** 気持ちの選択で、index 番目の言い方を選ぶ。 */
 async function pick(index) {
   assert.ok(await visibleInChat('[data-conversation-line] [lang="en"]'), '返事をする相手のせりふが見えていない')
+  await checkPanel('気持ちの選択')
   await page.locator(`[data-conversation-pick="${index}"]`).click()
   await settle()
   await flow()
@@ -107,6 +139,7 @@ async function pick(index) {
 
 /** いまの問題に、指定した出来の言い方で答える。 */
 async function answer(grade, route = 0) {
+  await checkPanel('問題')
   if (grade === 'unknown') await page.getByRole('button', { name: /わからない/u }).click()
   else {
     // 分かれ道の「ぴったり」は、どの道を選んでもよい（ここでは route 番目の道）
@@ -129,6 +162,7 @@ async function checkFault(grade, choices) {
   assert.ok((await bubble.innerText()).includes(said.en))
   await bubble.click()
   const text = await page.locator('[data-conversation-review]').innerText()
+  assert.ok((await bubble.innerText()).includes(said.ja), '開いた吹き出しに和訳がない')
   for (const part of [said.why, said.thought, best.en, best.ja, best.why]) assert.ok(text.includes(part), `解説に「${part}」がない`)
   await checkLayout(`${grade} の解説`)
   await bubble.click()
@@ -156,6 +190,7 @@ async function untilLink(grade = 'best') {
 
 /** つなぎの返事を選んで、次の会話へ進む。 */
 async function follow(by) {
+  await checkPanel('つなぎ')
   await page.locator(`[data-conversation-link-answer="${by}"]`).click()
   await settle()
   await flow()
@@ -464,9 +499,9 @@ test('前の版で保存した記録（気持ちも会いに行った回数も�
 })
 
 test('聞き返す・意味を聞く・考える時間をもらう は、最初から全部使える', async () => {
-  await openTown({ showJa: false, session: startScene(emptyConversationStory(), 's1-return') })
+  await openTown({ session: startScene(emptyConversationStory(), 's1-return') })
   await go('conversationPlay')
-  assert.equal(await page.locator('[data-conversation-ja]').count(), 0, '和訳を消しているのに出ている')
+  assert.equal(await page.locator('[data-conversation-ja]').count(), 0, '押す前に和訳が出ている')
   await page.locator('[data-conversation-meaning]').click()
   assert.ok(await page.locator('[data-conversation-ja]').count() > 0, '意味を聞いても和訳が出ない')
   await page.locator('[data-conversation-think]').click()
@@ -484,12 +519,41 @@ test('聞き返す・意味を聞く・考える時間をもらう は、最初�
     assert.equal(spoken.map((item) => item.text.trim()).join(' '), en)
     return spoken[0].rate
   }
-  const usual = await listen('[data-conversation-line] button')
+  const usual = await listen('[data-conversation-line] button:not([data-conversation-bubble])')
   const slow = await listen('[data-conversation-slow] button')
   assert.ok(slow < usual * 0.8, `ゆっくりの速さになっていない（ふつう ${usual}・ゆっくり ${slow}）`)
-  await page.locator('[data-conversation-show-ja]').click()
-  assert.ok(await page.locator('[data-conversation-ja]').count() > 0)
-  assert.equal((await story()).showJa, true)
+})
+
+test('せりふの和訳は、押したせりふにだけ出て、もう一度押すと閉じる。選ぶ言い方の和訳は「意味を聞く」で出る', async () => {
+  await openTown({ level: 'junior', session: startTopic('jt-pets', 'leo') })
+  await go('conversationPlay')
+  const ja = page.locator('[data-conversation-ja]')
+  const bubbles = page.locator('[data-conversation-bubble]')
+  let checked = 0
+  const each = async (label) => {
+    assert.equal(await ja.count(), 0, `${label}: 押す前に和訳が出ている`)
+    for (let index = 0; index < await bubbles.count(); index += 1) {
+      await bubbles.nth(index).click()
+      assert.equal(await ja.count(), 1, `${label}: 押したせりふのほかにも和訳が出ている`)
+      assert.equal(await bubbles.nth(index).locator('[data-conversation-ja]').count(), 1, `${label}: 押したせりふに和訳が出ない`)
+      assert.match(await ja.innerText(), /[ぁ-んァ-ヶ一-龠]/u)
+      await bubbles.nth(index).click()
+      assert.equal(await ja.count(), 0, `${label}: もう一度押しても和訳が閉じない`)
+      checked += 1
+    }
+  }
+  await each('始まり')
+  await answer('best')
+  await answer('miss')
+  await each('まずい答えのあと')
+  assert.ok(checked >= 8, `押したせりふ ${checked}`)
+  await untilLink()
+  const panel = page.locator('[data-conversation-panel]')
+  const { answers } = linkOf((await story()).session, await story())
+  for (const row of answers) assert.ok(!(await panel.innerText()).includes(row.ja), 'つなぎの返事に、聞く前から和訳が出ている')
+  await page.locator('[data-conversation-meaning]').click()
+  for (const row of answers) assert.ok((await panel.innerText()).includes(row.ja), '意味を聞いても、つなぎの返事に和訳が出ない')
+  assert.equal(await page.locator('[data-conversation-show-ja]').count(), 0)
 })
 
 test('会話を重ねた入口は、した会話・行った場所・会った人が並び、範囲を変えると選べる会話が入れかわる', async () => {
@@ -548,7 +612,7 @@ test('表現の一覧は、働きごとに全部の表現が並び、押した�
   assert.equal(await page.locator('[data-conversation-stage="senior"]').getAttribute('aria-selected'), 'true')
 })
 
-test('長い問題でも375pxからはみ出さず、選ぶ言い方が全部見える所にある', async () => {
+test('長い問題でも375pxからはみ出さず、選ぶ欄の中を送ると、選ぶ言い方が全部見える', async () => {
   const size = (turn) => turn.choices.reduce((sum, choice) => sum + choice.en.length, 0)
   const cue = (turn) => turn.cue.reduce((sum, line) => sum + (line.en?.length ?? 0) + line.ja.length, 0)
   const longest = (measure) => [...CONVERSATION_TURNS].sort((a, b) => measure(b) - measure(a))[0]
@@ -557,10 +621,7 @@ test('長い問題でも375pxからはみ出さず、選ぶ言い方が全部見
     await go('home')
     await go('conversationPlay', { ids: [turn.id] })
     await checkLayout(`${turn.id} の問題`)
-    const boxes = await page.locator('[data-conversation-choice]').evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().bottom))
-    assert.equal(boxes.length, turn.choices.length)
-    const goal = await page.locator('[data-conversation-goal]').evaluate((element) => element.getBoundingClientRect().top)
-    assert.ok(goal > 0 && Math.max(...boxes) <= 740, `${turn.id}: 選ぶ言い方が画面の外にある`)
+    await checkReach('[data-conversation-choice]', turn.choices.length, turn.id)
     await page.locator('[data-conversation-choice]').first().click()
     await settle()
     await flow()
@@ -568,7 +629,7 @@ test('長い問題でも375pxからはみ出さず、選ぶ言い方が全部見
   }
 })
 
-test('気持ちの選択は、いちばん長いものでも、3つの言い方が和訳つきで全部見える所にある', async () => {
+test('気持ちの選択は、いちばん長いものでも、選ぶ欄の中を送ると、3つの言い方が和訳つきで全部見える', async () => {
   const size = (step) => step.says.reduce((sum, row) => sum + row.en.length + row.ja.length * 2, 0)
   const longest = (rows) => [...rows].sort((a, b) => b[1] - a[1])[0][0]
   const episode = longest(CONVERSATION_EPISODES.map((row) => [row, size(row.moment)]))
@@ -583,9 +644,9 @@ test('気持ちの選択は、いちばん長いものでも、3つの言い方�
     await openTown({ session })
     await go('conversationPlay')
     await checkLayout(`${name} の気持ちの選択`)
-    const boxes = await page.locator('[data-conversation-pick]').evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect()).map(({ top, bottom }) => ({ top, bottom })))
-    assert.equal(boxes.length, 3)
-    assert.ok(boxes[0].top > 0 && Math.max(...boxes.map((box) => box.bottom)) <= 740, `${name}: 選ぶ言い方が画面の外にある`)
+    await page.locator('[data-conversation-meaning]').click()
+    await page.locator('[data-conversation-answers]').evaluate((element) => { element.scrollTop = 0 })
+    await checkReach('[data-conversation-pick]', 3, name)
     await page.locator('[data-conversation-pick="2"]').click()
     await settle()
     await flow()
@@ -594,7 +655,7 @@ test('気持ちの選択は、いちばん長いものでも、3つの言い方�
   }
 })
 
-test('つなぎは、いちばん長いものでも、3つの返事が和訳つきで全部見える所にあり、相手の質問も見えている', async () => {
+test('つなぎは、いちばん長いものでも、選ぶ欄の中を送ると、3つの返事が和訳つきで全部見え、相手の質問も見えている', async () => {
   const empty = { ...emptyConversationStory(), level: 'both' }
   const talks = [
     ...levelScenes('both').filter(({ id }) => CONVERSATION_ASKS[id] && CONVERSATION_ENTERS[id]),
@@ -610,9 +671,9 @@ test('つなぎは、いちばん長いものでも、3つの返事が和訳つ�
     await openTown({ session })
     await go('conversationPlay')
     await checkLayout(`${talk.id} のつなぎ`)
-    const boxes = await page.locator('[data-conversation-link-answer]').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().bottom))
-    assert.equal(boxes.length, 3)
-    assert.ok(Math.max(...boxes) <= 740, `${talk.id}: 返事が画面の外にある ${boxes}`)
+    await page.locator('[data-conversation-meaning]').click()
+    await page.locator('[data-conversation-answers]').evaluate((element) => { element.scrollTop = 0 })
+    await checkReach('[data-conversation-link-answer]', 3, talk.id)
     assert.ok(await visibleInChat('[data-conversation-line] [lang="en"]'), `${talk.id}: 質問が見えていない`)
   }
 })
@@ -624,16 +685,20 @@ test('答えを選ぶだけで、相手の返事・次の問い・次の会話�
   let changed = 0
   let id = await sessionId()
   for (let step = 0; step < 14 && changed < 2; step += 1) {
-    await page.waitForSelector('[data-conversation-panel]', { timeout: 20_000 })
+    await page.waitForSelector('[data-conversation-panel="ready"]', { timeout: 20_000 })
     await page.waitForTimeout(100)
     assert.equal(await page.locator('[data-conversation-panel] button').filter({ hasText: /続ける|次へ|進む|結果/u }).count(), 0, '進むボタンがある')
     assert.ok(await visibleInChat('[data-conversation-line] [lang="en"]'), '新しい問いが見えていない')
     const before = await lines()
     await page.locator('[data-conversation-link-answer="topic"], [data-conversation-choice], [data-conversation-pick]').first().click()
     await settle()
-    // 自分のせりふはすぐ出て、選ぶ欄は、相手が話し終えるまで出ない
+    // 自分のせりふはすぐ出る。選ぶ欄は同じ所に残り、次の選択肢が薄く出て、相手が話し終えるまで押せない
     assert.equal(await lines(), before + 1)
-    assert.equal(await page.locator('[data-conversation-panel]').count(), 0)
+    assert.equal(await page.locator('[data-conversation-panel="waiting"]').count(), 1)
+    await checkPanel('相手が話している間')
+    const choices = page.locator('[data-conversation-answers] button')
+    assert.ok(await choices.count() >= 3, '次の選択肢が先に出ていない')
+    assert.equal(await page.locator('[data-conversation-answers] button:enabled').count(), 0, '話し終わる前に押せる')
     const next = await sessionId()
     if (next !== id) changed += 1
     id = next
