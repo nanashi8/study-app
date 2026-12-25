@@ -1,7 +1,7 @@
 import { MeaningText } from './MeaningText.jsx'
 import { splitUsageWrong } from '../lib/wordUsageRule.js'
 
-/** 語の語法（data/word-usage-junior.js・word-usage-high.js）。使う形・決まり・正しい例・まちがえやすい例を1まとまりで出す。 */
+/** 語の語法（data/word-usage-junior.js・word-usage-high.js・word-usage-top.js）。使う形・決まり・正しい例・まちがえやすい例を1まとまりで出す。 */
 export function WordUsageRule({ rule }) {
   const [pattern, text, example, ja, wrongText] = rule
   const wrong = splitUsageWrong(wrongText)

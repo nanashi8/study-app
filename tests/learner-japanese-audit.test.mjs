@@ -842,6 +842,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // own の参考書の項目・問題3問（requests/2026-12-25-junior-word-usage-cards.json）。
     + 3
     // 2026-12-25、準2級・2級の語の語法（src/data/word-usage-high.js）（requests/2026-12-25-high-word-usage-cards.json）。
+    + 1
+    // 2026-12-25、準1級・1級の語の語法（src/data/word-usage-top.js）（requests/2026-12-25-top-word-usage-cards.json）。
     + 1)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
@@ -1180,7 +1182,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-25、数学の解く画面の選択肢を画面下部の欄に移した文言（requests/2026-12-25-math-choices-bottom.json）。
     + 3
     // 2026-12-25、数学の「わからない」を1つの部品にまとめて選択肢と並べ、残りの空所の数の文をなくした（requests/2026-12-25-math-unknown-inline.json）。
-    - 4)
+    - 4
+    // 2026-12-25、準1級・1級の語の語法（src/data/word-usage-top.js）（requests/2026-12-25-top-word-usage-cards.json）。
+    + 3031)
   assert.equal(result.issues.length, 0)
 })
 
