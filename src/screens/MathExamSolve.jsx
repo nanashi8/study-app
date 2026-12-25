@@ -20,7 +20,7 @@ import { answeredQuizIndexes, growDeck, restartSessionCount } from '../lib/sessi
 import { readableMathAccent } from '../lib/mathVisualColors.js'
 import { MathExamFigure } from '../components/MathExamFigure.jsx'
 import { mathPracticeStage } from '../lib/mathUnitSteps.js'
-import { MathWorkSteps } from '../components/MathWork.jsx'
+import { MathExamQuestionParts, MathWorkSteps } from '../components/MathWork.jsx'
 import { MathBlock, MathText } from '../components/MathText.jsx'
 import { Button, Chip } from '../components/ui.jsx'
 import { ArrowRight, BookOpen, Refresh } from '../components/Icons.jsx'
@@ -301,6 +301,7 @@ export function MathExamSolveScreen() {
               <MathExamFigure figure={problem.figure} />
             </div>
           )}
+          <MathExamQuestionParts problem={problem} />
           {!record && (
             <p className="mt-3 text-[11px] font-bold text-ink/50">{'紙に計算はしなくてよい。下の経過の空所に、タイルを入れて1行ずつ進もう。'}</p>
           )}

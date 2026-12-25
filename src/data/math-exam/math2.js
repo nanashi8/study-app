@@ -387,7 +387,7 @@ export const MATH_EXAM_MATH2 = {
     },
     {
       id: 'mx-trigfn-02', unit: 'trigfn', level: 'basic', pattern: 'addition',
-      text: '$\\sin75^\\circ$ の値を求めなさい。ただし、ア＞イとする。',
+      text: '$\\sin75^\\circ$ の値を求めなさい。ただし、根号の中の数が大きい項を先に書く。',
       parts: [{ answer: '\\dfrac{\\sqrt{[ア]}+\\sqrt{[イ]}}{[ウ]}' }],
       boxes: { ア: 6, イ: 2, ウ: 4 },
       solution: [

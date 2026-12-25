@@ -1,8 +1,39 @@
 import { fillLineIndexes, fillTex, judgeLine, solvedTex, tileOrder, workLinesDone } from '../lib/mathWork.js'
+import { examQuestionParts } from '../lib/mathExam.js'
 import { ChoiceExplanations } from './ChoiceExplanations.jsx'
 import { MathBlock, MathInline, MathText } from './MathText.jsx'
 import { Check, Lightbulb, Refresh } from './Icons.jsx'
 import { cx } from './ui.jsx'
+
+// 入試演習の問題の欄に出す小問の問いと選択肢。これがないと、問題文の「次の式」「⓪〜②から選びなさい」が何を指すか分からない。
+export function MathExamQuestionParts({ problem }) {
+  const parts = examQuestionParts(problem)
+  if (!parts.length) return null
+  return (
+    <ol className="mt-3 space-y-3 text-[15px] font-bold leading-relaxed text-ink" data-math-exam-parts>
+      {parts.map((part, index) => (
+        <li key={index} data-math-exam-part={index}>
+          {part.q && (
+            <div className="flex gap-2">
+              {part.number && <span className="shrink-0 text-violet-700">{part.number}</span>}
+              <span className="min-w-0 flex-1 overflow-x-auto overflow-y-hidden py-0.5"><MathText>{part.q}</MathText></span>
+            </div>
+          )}
+          {part.options.length > 0 && (
+            <ul className="mt-1.5 space-y-1 rounded-xl bg-paper px-3 py-2 text-sm" data-math-exam-options>
+              {part.options.map((option) => (
+                <li key={option.mark} className="flex gap-2">
+                  <span className="shrink-0 text-ink/60">{option.mark}</span>
+                  <span className="min-w-0 flex-1"><MathText>{option.text}</MathText></span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  )
+}
 
 // 計算の経過の穴埋め（lib/mathWork.js）。誘導問題と入試演習で同じ部品を使う。
 //   解いた行は消えずに上へ積み上がり、式の経過を続けて読める。いまの行だけ空所①②…とタイルを出す。

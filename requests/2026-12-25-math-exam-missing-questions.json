@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-25-math-exam-missing-questions",
+  "title": "数学の入試演習で、問題文が「次の式」と言っているのに式（小問の問い・選択肢）が画面に出ていない不具合を、全問で直す",
+  "asked": [
+    "（入試演習 mx-realexpr-05 の画面の写し）前回：わからない x=1/(√5−2), y=1/(√5+2) のとき、次の式の値を求めなさい。紙に計算はしなくてよい。下の経過の空所に、タイルを入れて1行ずつ進もう。計算の経過（空所のある行 1/3）(1) x=√5+2, y=√5−2 x+y=2√5, xy=5−4=1　次の式はどこ？"
+  ],
+  "sessions": [
+    "76d08d31-f142-4515-8254-62ab45da5fd2"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "all-questions-shown",
+      "text": "解く画面の問題の欄に、小問の問いの文と、「⓪〜③から選びなさい」の選択肢を全部出す（図の中に選択肢がある問題は図で見せる）",
+      "population": "入試演習の全360問（小問の問いの文があるのは94問・191個、選択肢は20問台）",
+      "check": "node --test tests/math-exam-question-shown.test.mjs",
+      "status": "done",
+      "progress": "360問中360問を描いて確認。小問の問い94問・191個と選択肢がすべて出る。箱ひげ図を選ぶ1問（mx-data2-05）は図の⓪〜②で見せる。375pxの実画面で小問・選択肢のある全問にはみ出しなし"
+    },
+    {
+      "id": "no-hidden-box-names",
+      "text": "問題文が、画面に出ていない解答欄の名前（ア・イ）を指さない",
+      "population": "入試演習の全360問の問題文",
+      "check": "node --test tests/math-exam-question-shown.test.mjs",
+      "status": "done",
+      "progress": "360問中360問を確認。ア＜イなどと書いていた3問（mx-factor-01・mx-factor-06・mx-trigfn-02）を、書く順の言葉に直した"
+    },
+    {
+      "id": "lists-show-expression",
+      "text": "問題を選ぶ一覧（単元ページの③問題演習・型別の一覧）でも、「次の式」の式や小問の問いを問題文に続けて出す",
+      "population": "一覧2画面・全360問",
+      "check": "node --test tests/math-exam-question-shown.test.mjs",
+      "status": "done",
+      "progress": "一覧2画面・360問中360問で、式と小問の問いを問題文に続けた。長い文は4行で切る。度数分布表などの表は一覧に入らないので解く画面だけで見せる"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

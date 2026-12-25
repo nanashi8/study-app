@@ -7,7 +7,7 @@ import {
   mathExamProblemsForUnit,
 } from '../data/math-exam.js'
 import { unitById } from '../data/math.js'
-import { MATH_EXAM_RESULTS, formatSeconds } from '../lib/mathExam.js'
+import { MATH_EXAM_RESULTS, examProblemPreview, formatSeconds } from '../lib/mathExam.js'
 import { bestSolvedSeconds, latestMathExamAttempt, mathExamStatusCounts } from '../lib/mathExamLog.js'
 import { readableMathAccent } from '../lib/mathVisualColors.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
@@ -115,8 +115,8 @@ export function MathExamUnitScreen() {
                               <span className="text-[11px] font-extrabold text-emerald-700">{`最短 ${formatSeconds(best)}`}</span>
                             )}
                           </span>
-                          <span className="mt-1 line-clamp-2 block text-sm font-bold leading-relaxed text-ink/80">
-                            <MathText>{problem.text}</MathText>
+                          <span className="mt-1 line-clamp-4 block text-sm font-bold leading-relaxed text-ink/80">
+                            <MathText>{examProblemPreview(problem)}</MathText>
                           </span>
                         </span>
                         <span className="shrink-0" style={{ color: accent }}><ArrowRight size={18} /></span>

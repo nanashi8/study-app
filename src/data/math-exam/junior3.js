@@ -193,7 +193,7 @@ export const MATH_EXAM_JUNIOR3 = {
     // ── 因数分解 ──
     {
       id: 'mx-factor-01', unit: 'factor', level: 'basic', pattern: 'formula',
-      text: '次の式を因数分解しなさい。ただし、ア＜イとする。',
+      text: '次の式を因数分解しなさい。ただし、ひく数が小さいかっこを先に書く。',
       math: 'x^2-7x+12',
       parts: [{ answer: '(x-[ア])(x-[イ])' }],
       boxes: { ア: 3, イ: 4 },
@@ -258,7 +258,7 @@ export const MATH_EXAM_JUNIOR3 = {
     },
     {
       id: 'mx-factor-06', unit: 'factor', level: 'standard', pattern: 'substitute',
-      text: '次の式を因数分解しなさい。ただし、ア＜イとする。',
+      text: '次の式を因数分解しなさい。ただし、ひく数が小さいかっこを先に書く。',
       math: '(x+1)^2-5(x+1)+6',
       parts: [{ answer: '(x-[ア])(x-[イ])' }],
       boxes: { ア: 1, イ: 2 },

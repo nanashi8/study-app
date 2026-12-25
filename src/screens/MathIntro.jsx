@@ -10,7 +10,7 @@ import { mathUnitArticle } from '../data/math-unit-articles.js'
 import { toolboxForUnit } from '../data/math-unit-tools.js'
 import { latestStudyLog } from '../lib/studyLog.js'
 import { latestMathExamAttempt } from '../lib/mathExamLog.js'
-import { MATH_EXAM_RESULTS } from '../lib/mathExam.js'
+import { MATH_EXAM_RESULTS, examProblemPreview } from '../lib/mathExam.js'
 import { MATH_CALC_PER_UNIT, isMathCalcUnit, mathCalcSolvedCount } from '../lib/mathCalc.js'
 import {
   MATH_UNIT_STEPS, MATH_UNIT_STEP_IDS, mathPracticeProblems, mathUnitStepProgress, nextMathUnitStep,
@@ -522,7 +522,7 @@ function PracticeStep({ unit, practice, mathExamLog, accent, navigate, returnHer
                   >
                     <span className="mt-0.5 shrink-0 text-xs font-extrabold" style={{ color: level.color }}>{`${level.label}${index + 1}`}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="line-clamp-3 block text-sm font-bold leading-relaxed text-ink/85"><MathText>{problem.text}</MathText></span>
+                      <span className="line-clamp-4 block text-sm font-bold leading-relaxed text-ink/85"><MathText>{examProblemPreview(problem)}</MathText></span>
                       {result && (
                         <span className="mt-1 block text-[11px] font-extrabold" style={{ color: result.color }}>{`前回：${result.short ?? result.label}`}</span>
                       )}

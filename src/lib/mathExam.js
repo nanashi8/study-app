@@ -35,6 +35,31 @@ export function problemBoxes(problem) {
   return (problem?.parts ?? []).flatMap((part) => templateBoxes(part.answer))
 }
 
+const CHOICE_MARKS = '⓪①②③④⑤⑥⑦⑧⑨'
+
+/**
+ * 画面の問題の欄に出す小問：番号・問いの文・選択肢（⓪①…の印つき）。問いも選択肢もない小問は返さない。
+ * 選択肢が「⓪の箱ひげ図」のように図の中のものを指すだけのときは、図で見せているので返さない。
+ */
+export function examQuestionParts(problem) {
+  const parts = problem?.parts ?? []
+  return parts.map((part, index) => ({
+    // 問いの文が［ア］のような欄の名前なら、番号は重ねない。
+    number: parts.length > 1 && !part.q?.startsWith('［') ? `(${index + 1})` : '',
+    q: part.q ?? '',
+    options: templateBoxes(part.answer)
+      .flatMap((box) => problem.choices?.[box]?.options ?? [])
+      .map((text, at) => ({ mark: CHOICE_MARKS[at], text }))
+      .filter((option) => !option.text.startsWith(option.mark)),
+  })).filter((part) => part.q || part.options.length)
+}
+
+/** 問題を選ぶ一覧の1行：問題文に、「次の式」の式（表は除く）と小問の問いを続ける。 */
+export function examProblemPreview(problem) {
+  const math = problem.math && !problem.math.includes('\\begin{array}') ? `$${problem.math}$` : ''
+  return [problem.text, math, ...examQuestionParts(problem).map((part) => `${part.number}${part.q}`)].filter(Boolean).join(' ')
+}
+
 // 演習1回の結果。自力で正解のときだけ「正解」として記録し、ほかは解き直しに回す。
 export const MATH_EXAM_RESULTS = Object.freeze({
   solved: Object.freeze({ label: '自力で正解', short: '正解', color: '#047857' }),
