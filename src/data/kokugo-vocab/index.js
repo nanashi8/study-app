@@ -182,10 +182,25 @@ export function kokugoVocabWrongChoices(item) {
     const other = kokugoVocabByTitle(item.domain, title)
     return {
       text: other?.meaning ?? '',
-      note: other ? `「${other.title}${other.yomi ? `（${other.yomi}）` : ''}」の意味。` : '',
+      note: other ? `「${other.title}${other.yomi && other.yomi !== other.title ? `（${other.yomi}）` : ''}」の意味。` : '',
       sourceId: other?.id ?? null,
     }
   })
+}
+
+// 誤りの説明を、それだけ読んで分かる文にする。どの語の意味・読みかだけでなく、この問題の語の正しい書き方・読み方・意味とのちがいまで書く。
+function fullWrongNote(item, choice) {
+  const note = String(choice.note ?? '').replace(/。$/u, '')
+  if (!note) return ''
+  if (item.domain === 'kanjiWrite') {
+    if (note.includes(`「${item.title}」と書く`)) return `${note}。`
+    if (/[はが]誤り|字の順番が逆/u.test(note) && !/と書く$/u.test(note)) return `${note}。正しくは「${item.title}」と書く。`
+    // 意味ではなく、字の読みや使い方のちがいを書いた説明。
+    if (/と書く$|書かない$|別の語|この語ではない|ここは|^「[^」]*」は/u.test(note)) return `${note}。この文では「${item.title}」と書く。`
+    return `「${choice.text}」の意味は「${note}」で、この文には合わない。`
+  }
+  if (item.domain === 'kanjiRead') return note.includes(`「${item.title}」は「${item.yomi}」`) ? `${note}。` : `${note}。「${item.title}」は「${item.yomi}」と読む。`
+  return /の意味$/u.test(note) ? `${note}で、「${item.title}」の意味ではない。` : `${note}。`
 }
 
 // 1項目に1問。正解の文字と、選択肢ごとの説明を持つ（書いている途中の分野の検査にも使う）。
@@ -199,9 +214,9 @@ export function kokugoVocabQuestionOf(item) {
     ? `「${item.title}（${katakanaToHiragana(item.yomi)}）」は「${item.meaning}」という意味。`
     : item.domain === 'kanjiRead'
       ? `「${item.title}」は「${item.yomi}」と読み、「${item.meaning}」という意味。`
-      : `「${item.title}」の意味。`
+      : `「${item.title}${item.yomi && item.yomi !== item.title ? `（${item.yomi}）` : ''}」は「${item.meaning}」という意味。`
   const wrong = kokugoVocabWrongChoices(item)
-  const notes = Object.fromEntries([[answer, answerNote], ...wrong.map((choice) => [choice.text, choice.note])])
+  const notes = Object.fromEntries([[answer, answerNote], ...wrong.map((choice) => [choice.text, fullWrongNote(item, choice)])])
   return {
     id: `${item.id}-q`,
     itemId: item.id,

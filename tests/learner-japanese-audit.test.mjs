@@ -727,7 +727,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-18、英和辞書の抜けの見出し語のデータ words141.js・words142.js・words143.js で +3（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-22、上と同じ5ファイルで +5（requests/2026-12-22-catalog-response-regression.json）。
   // 2026-12-25、まちがえた語が戻る基本の語の台帳（src/data/base-words.js）と、答え合わせの欄の文言で +1（requests/2026-12-25-base-word-for-every-word.json）。
-  assert.equal(result.sourceFiles, 1051 + 1 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
+  // 2026-12-27、選択肢の短い説明を書き足した表（src/data/subjects/noteExpansions.js）で +1（requests/2026-12-27-all-content-truth-and-explanations.json）。
+  assert.equal(result.sourceFiles, 1 + 1051 + 1 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
     // 2026-12-25、上の3ファイルと、見出し・読みの台帳（src/data/waei-heads.js・waei-readings.js）と、使い分けの台帳（waei-choice-notes.js）で +6（requests/2026-12-25-waei-dictionary.json）。
     + 6
     // 2026-12-09、一覧から開く暗記の部品2ファイルで +2（requests/2026-12-09-catalog-detail-to-study.json）。
@@ -981,7 +982,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-25、会話表現の自分の応答を色分けして解説を全部に付けた文言と、回答欄の固定で +6（requests/2026-12-25-conversation-answer-colors.json）。
   // 2026-12-25、会話表現の題・進み具合・終わるを画面下部の枠の「会話」の欄へ移し、欄の名前と読み上げ名で +3（requests/2026-12-25-conversation-dock.json）。
   // 2026-12-25、まちがえた語が戻る基本の語の台帳（src/data/base-words.js）と、答え合わせの欄の文言で +386（requests/2026-12-25-base-word-for-every-word.json）。
-  assert.equal(result.sourceJapaneseEntries, 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
+  // 2026-12-27、選択肢の短い説明を書き足した表（3,317件の選択肢・元の説明・新しい説明）と、読みがな11語の行で +9923（requests/2026-12-27-all-content-truth-and-explanations.json）。
+  assert.equal(result.sourceJapaneseEntries, 9923 + 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
     // 2026-12-25、和英辞書の見出しと読みの台帳（src/data/waei-heads.js・waei-readings.js）、使い分けの台帳（waei-choice-notes.js）と画面の文言で +41879（requests/2026-12-25-waei-dictionary.json）。
     + 41879
     // 2026-12-26、数学の入試演習に、実際の入試をもとにした206問（問題文・解き方・計算の経過のタイルの説明）を足して +5418（requests/2026-12-25-math-exam-expand.json）。

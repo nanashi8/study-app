@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-27-all-content-truth-and-explanations",
+  "title": "全コンテンツに誤りがないか、解説が丁寧かを確認し、直す",
+  "asked": [
+    "すべてのコンテンツに誤りがないか。解説が丁寧か確認改定しなさい。"
+  ],
+  "sessions": [
+    "efa8dacf-3d5f-47d5-bd69-f77acdc734cf"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "all-choice-notes-explained",
+      "text": "全教材の選ぶ問題で、選択肢の説明が短すぎて理由の分からないもの（10字未満）をなくす。書き直す問題は、問い・選択肢・答え・解説を全部読み、事実の誤りも直す",
+      "population": "全教材の選ぶ問題 30,169問の説明 118,816件（文法・長文・リスニング・古典・名作・社会理科・語句・数学・診断・現代文・基礎長文・国語の語彙。並べかえは選択肢がないので入らない）と、社会・理科の語句の意味 7,024語",
+      "check": "node --test tests/thin-choice-notes.test.mjs",
+      "status": "done",
+      "progress": "10字未満の説明を0件にした。社会・理科は2,114問・3,317件を、問い・選択肢・答え・解説を読んで1件ずつ書き直した（読んだ文は約41.5万字）。語句の意味は66語、古典は49件を書き直した。国語の語彙6,600問は、もとの短い説明に「この問題の語の正しい書き方・読み方・意味とのちがい」を種類ごとの決まった文で足した（1件ずつの書き下ろしではない。型から外れる278件は全部読んで3件を直した）。直した事実の誤りは、歴史の元号の問題1問（his-01-q43 の正解と説明）。10〜14字の短い説明はまだ11,442件ある。"
+    },
+    {
+      "id": "new-content-read",
+      "text": "10-13 の全件検査と個別の監査のあとに増えた問題（入試をもとにした文法 1,270問）を全件読み、答え・和訳・解説の誤りを直す",
+      "population": "入試をもとにした文法 1,270問",
+      "check": "node --test tests/thin-choice-notes.test.mjs tests/grammar-exam-questions.test.mjs",
+      "status": "done",
+      "progress": "1,270問中1,270問（5級120・4級150・3級160・準2級260・2級260・準1級と1級320）を全文読み、18か所を直した。答えが2つ成り立つおそれのある選択肢は5問（Each of my parents、become friends、got the wrong bus、Except for your help など）で入れかえ、説明も合わせた。和訳4か所・説明の言い方の誤りも直した。"
+    },
+    {
+      "id": "existing-audits-green",
+      "text": "全教材の既存の検査が全部通る",
+      "population": "npm run check:content の全検査と全教材の監査台帳",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo",
+      "progress": "check:content の27の検査は全部通過。全教材監査は公開の道具で流す。"
+    },
+    {
+      "id": "rest-of-content-read",
+      "text": "残りの全コンテンツ（学習者に見える日本語 約1,033万字のうち、上の2つで読む分を除いたもの）を全文読み直して、誤りと足りない解説を直す",
+      "population": "src/ の data にある全教材の文 約1,033万字",
+      "check": "node --test tests/thin-choice-notes.test.mjs",
+      "status": "needs-user",
+      "progress": "この依頼で全文読んだのは、社会・理科の書き直した2,114問（約41.5万字）と、入試をもとにした文法1,270問（約14.8万字）の合わせて約56万字で、母集団の約5％。残り約95％は、この依頼では1字ずつ読み直していない（機械の検査と、これまでの監査の記録との一致だけを確かめた）。",
+      "question": "残り約980万字の全文の読み直しは、1回の作業では読み切れません。どの教材から読み進めますか（例：英単語・熟語の例文と解説、社会・理科の残りの問題と要点、長文の解説、古典・現代文、数学）。"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更 全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

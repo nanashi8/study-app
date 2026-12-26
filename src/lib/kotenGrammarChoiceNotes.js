@@ -15,12 +15,15 @@ const FOUNDATION_ASPECT = Object.freeze({
   forms: '活用・形',
 })
 
+const firstSentence = (text) => String(text ?? '').match(/^(?:「[^」]*」|（[^）]*）|[^。「（])*。/)?.[0] ?? ''
+
 function foundationChoiceNote(question, choice) {
   const key = FOUNDATION_KEY_BY_FORMAT[question.format]
   const own = KOTEN_GRAMMAR_BY_ID[question.grammarIds?.[0]]
   if (!key || !own) return ''
   const aspect = FOUNDATION_ASPECT[key]
-  if (choice === question.answer) return `${own.title}の${aspect}。`
+  // 正解には、その項目の要点の1文目を添えて、どう覚えるかまで分かるようにする。
+  if (choice === question.answer) return `${own.title}の${aspect}。${firstSentence(own.summary)}`
   const owners = KOTEN_GRAMMAR.filter((item) => item.id !== own.id && item[key] === choice)
   if (!owners.length) return ''
   const names = owners.slice(0, 2).map((item) => item.title).join('、')

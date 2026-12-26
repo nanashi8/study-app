@@ -497,7 +497,7 @@ c@ue8-6 ___ is your new school? — It’s near the station.
 
 c@ke8-1 ___ do you go to the gym? — Twice a week.
 > How long / How many / How far / *How often
-= どのくらいの回数でジムに行きますか。— 週に2回です。
+= どれくらいの頻度でジムに行きますか。— 週に2回です。
 ~ 回数をたずねる How often
 ! 答えの Twice a week は「週に2回」という頻度です。頻度をたずねるときは How often を使います。
 - 時間や物の長さをたずねる言い方 / うしろに複数の名詞が必要になる / きょりをたずねる言い方で、回数の答えに合わない / 「週に2回」という頻度の答えに合う
@@ -624,7 +624,7 @@ c@ue8-6 Be quiet. The baby ___ now.
 = 静かにして。赤ちゃんが今ねています。
 ~ now と今の動作
 ! now があり、今ねているところなので現在進行形にします。主語 The baby は単数なので is sleeping です。
-- いつもの習慣を表す形で、今の動作に合わない / 主語が単数なので s もなく、形が合わない / 今している動作を is＋ing 形で表している / be動詞がないので、進行形にならない
+- いつもの習慣を表す形で、今の動作に合わない / 主語が単数なのに s がなく、今の動作も表せない / 今している動作を is＋ing 形で表している / be動詞がないので、進行形にならない
 
 c@ke8-1 What are you ___ for? — My train ticket.
 > look / *looking / looks / looked

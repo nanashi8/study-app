@@ -830,7 +830,7 @@
   "gr_nyushi_5_wh_03": {
    "exam": "ke8-1",
    "format": "choice",
-   "read": "1b9d96b0fd64"
+   "read": "ca45f7de5aa1"
   },
   "gr_nyushi_5_wh_04": {
    "exam": "ue7-6",
@@ -920,7 +920,7 @@
   "gr_nyushi_5_progressive_01": {
    "exam": "ue8-6",
    "format": "choice",
-   "read": "fc3692c1c62d"
+   "read": "d08ae4cdc797"
   },
   "gr_nyushi_5_progressive_02": {
    "exam": "ke8-1",
@@ -1600,7 +1600,7 @@
   "gr_nyushi_4_pronoun_07": {
    "exam": "ue8-2",
    "format": "rewrite",
-   "read": "777636ca755a"
+   "read": "ba93a151ca5a"
   },
   "gr_nyushi_4_pronoun_08": {
    "exam": "hk8-3",
@@ -2115,7 +2115,7 @@
   "gr_nyushi_3_bareinf_10": {
    "exam": "c5-3",
    "format": "error",
-   "read": "3b124c7428b2"
+   "read": "345f53b207be"
   },
   "gr_nyushi_3_verbforms_01": {
    "exam": "ke8-1",
@@ -2580,7 +2580,7 @@
   "gr_nyushi_3_subjunctive_03": {
    "exam": "tg26-2",
    "format": "usage",
-   "read": "4cf78ecf8ed5"
+   "read": "16191d5f3345"
   },
   "gr_nyushi_3_subjunctive_04": {
    "exam": "ue7-3",
@@ -2605,7 +2605,7 @@
   "gr_nyushi_3_subjunctive_08": {
    "exam": "ue8-4",
    "format": "dialogue",
-   "read": "7b7d5a402e96"
+   "read": "4dd2e1405e75"
   },
   "gr_nyushi_3_subjunctive_09": {
    "exam": "na8-1",
@@ -2960,7 +2960,7 @@
   "gr_nyushi_pre2_itfor_09": {
    "exam": "ka-2",
    "format": "dialogue",
-   "read": "924d710794d5"
+   "read": "e56777107465"
   },
   "gr_nyushi_pre2_itfor_10": {
    "exam": "ai-4",
@@ -4080,7 +4080,7 @@
   "gr_nyushi_2_modalperf_03": {
    "exam": "ri-4",
    "format": "usage",
-   "read": "fe37f8dcf577"
+   "read": "19aa95872c6c"
   },
   "gr_nyushi_2_modalperf_04": {
    "exam": "ka-3",
@@ -4530,7 +4530,7 @@
   "gr_nyushi_2_subjunctive_03": {
    "exam": "ri-4",
    "format": "usage",
-   "read": "ae0dee205126"
+   "read": "bf34dce2d432"
   },
   "gr_nyushi_2_subjunctive_04": {
    "exam": "ch-4",
@@ -5270,7 +5270,7 @@
   "gr_nyushi_pre1_subjunctive_01": {
    "exam": "c5-1",
    "format": "choice",
-   "read": "a000748f4c3e"
+   "read": "2933af497c9b"
   },
   "gr_nyushi_pre1_subjunctive_02": {
    "exam": "cr-2",
@@ -5625,7 +5625,7 @@
   "gr_nyushi_pre1_compound_02": {
    "exam": "se-2",
    "format": "choice",
-   "read": "f8407463e908"
+   "read": "9031123950f1"
   },
   "gr_nyushi_pre1_compound_03": {
    "exam": "ri-4",
@@ -6120,7 +6120,7 @@
   "gr_nyushi_pre1_whale_01": {
    "exam": "c5-1",
    "format": "choice",
-   "read": "5e6ed12efcb9"
+   "read": "239f63fdff26"
   },
   "gr_nyushi_pre1_whale_02": {
    "exam": "ch-5",

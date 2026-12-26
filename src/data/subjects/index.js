@@ -3,6 +3,7 @@
 import { pointNotesFor } from './pointNotes.js'
 import { CHOICE_REWRITES } from './choiceRewrites.js'
 import { NOTE_REWRITES } from './noteRewrites.js'
+import { NOTE_EXPANSIONS } from './noteExpansions.js'
 import { GEOGRAPHY_UNITS } from './geography.js'
 import { HISTORY_UNITS } from './history.js'
 import { CIVICS_UNITS } from './civics.js'
@@ -191,7 +192,8 @@ function rewriteChoices(id, choices) {
   const noteRewrites = NOTE_REWRITES[id] ?? []
   const kindFixes = CHOICE_KIND_FIXES[id] ?? []
   const leakFixes = CHOICE_LEAK_FIXES[id] ?? []
-  if (!rewrites.length && !noteRewrites.length && !kindFixes.length && !leakFixes.length) return choices
+  const noteExpansions = NOTE_EXPANSIONS[id] ?? []
+  if (!rewrites.length && !noteRewrites.length && !kindFixes.length && !leakFixes.length && !noteExpansions.length) return choices
   const next = choices.map((choice) => [...choice])
   for (const [from, to, note] of rewrites) {
     const at = next.findIndex(([text]) => text === from)
@@ -220,6 +222,13 @@ function rewriteChoices(id, choices) {
     if (at === 0) throw new Error(`${id}: 正解「${from}」は入れかえない（answerLeakFixes.js）`)
     if (next.some(([text]) => text === to)) throw new Error(`${id}: 入れかえた選択肢「${to}」がほかの選択肢と同じ（answerLeakFixes.js）`)
     next[at] = [to, note]
+  }
+  // 短くて理由の分からなかった説明を、理由の分かる文にする（noteExpansions.js）。ほかの書き直しを全部当てたあとの説明と照らす。
+  for (const [choice, from, to] of noteExpansions) {
+    const at = next.findIndex(([text]) => text === choice)
+    if (at < 0) throw new Error(`${id}: 説明を書き直す選択肢「${choice}」がない（noteExpansions.js）`)
+    if (next[at][1] !== from) throw new Error(`${id}: 「${choice}」の説明が「${from}」ではない（noteExpansions.js）`)
+    next[at] = [choice, to]
   }
   return next
 }

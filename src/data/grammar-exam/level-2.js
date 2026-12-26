@@ -213,11 +213,11 @@ c@se-2 I’m so sleepy. I ___ up so late last night.
 - 「起きていたにちがいない」となり、後悔にならない / これからの助言になり、last night に合わない / してしまったことへの後悔を表している / これからの話になり、last night に合わない
 
 u@ri-4 She may have ___ the wrong bus.
-> ridden to / *taken / got / caught up
+> ridden to / *taken / driven / caught up
 = 彼女はちがうバスに乗ったのかもしれません。
 ~ verbNoun:ちがうバスに乗るは take the wrong bus
-! 「バスに乗る（利用する）」は take a bus です。get なら get on が必要です。may have のうしろなので taken とします。
-- to が余分で、bus につながらない / take the wrong bus で「ちがうバスに乗る」になる / 「乗る」の意味では get on と on が必要になる / 「追いついた」の意味で、内容に合わない
+! 「バスに乗る（利用する）」は take a bus です。may have のうしろは過去分詞なので taken とします。
+- to が余分で、bus につながらない / take the wrong bus で「ちがうバスに乗る」になる / 「運転した」の意味で、客として乗ったことを表せない / 「追いついた」の意味で、内容に合わない
 
 o@ka-3 He can’t have said such a rude thing.
 = 彼がそんな失礼なことを言ったはずがありません。
@@ -799,11 +799,11 @@ c@se-2 If you ___ see Tom, tell him to call me.
 - 「万一〜したら」の意味で would は使わない / 「万一会ったら」と低い可能性を表している / うしろの see と形が合わない / うしろの see と形が合わず、to も足りない
 
 u@ri-4 ___ for your help, I would be in trouble now.
-> Without / *But / Except / Unless
+> Without / *But / Instead / Unless
 = あなたの助けがなければ、私は今ごろ困っているでしょう。
 ~ setPhrase:〜がなければは but for
 ! but for 〜 は「〜がなければ」で、without 〜 と同じ意味です。空所のうしろに for があるので But を選びます。
-- without は for を付けずに使う / but for で「〜がなければ」という意味になる / except for は「〜を除いて」で、仮定にならない / うしろに主語と動詞が必要な接続詞になる
+- without は for を付けずに使う / but for で「〜がなければ」という意味になる / instead は of を続けて「〜の代わりに」となり、for は続かない / うしろに主語と動詞が必要な接続詞になる
 
 o@ch-4 He spends money as if he were rich.
 = 彼はまるで金持ちであるかのようにお金を使います。

@@ -448,7 +448,7 @@ r@cr-4 It was foolish of him to believe the story.
 
 d@ka-2 A: I brought you some soup because you were sick. / B: Oh, ___
 > it’s kind for me to eat it. / *it’s so nice of you to do that. / it’s impossible of you. / it takes you to be nice.
-= A: 具合が悪いと聞いてスープを持ってきました。 B: まあ、なんて親切なんでしょう。
+= A: 具合が悪かったので、スープを持ってきました。 B: まあ、なんて親切なんでしょう。
 ~ It’s nice of you to でお礼を言う
 ! 相手の親切にお礼を言う場面です。It’s nice of you to 〜 で「〜してくれて親切ですね」と相手をほめます。
 - 自分が食べることが親切となり、意味が通らない / 相手の親切をほめて、お礼の気持ちを伝えている / 「不可能だ」となり、お礼の場面に合わない / 形も意味も通らず、お礼にならない

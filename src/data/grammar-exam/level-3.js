@@ -399,7 +399,7 @@ f@na8-1 What made you ___ to learn Japanese? (decide)
 - made you のうしろに過去形は置けない / made you のうしろに to は付けない / made you のうしろなので原形のまま使う / made you のうしろに ing 形は置けない
 
 e@c5-3 {My mother} {made} my brother {*to clean=>clean} his room {before} he went out.
-= 母は、弟が出かける前に部屋をそうじさせました。
+= 母は弟に、出かける前に部屋をそうじさせました。
 ~ make のうしろに to を付けない
 ! make＋人のうしろは to のない原形です。my brother のうしろの to clean を clean に直します。
 - 主語として正しく使われている / 「〜させた」という過去の動詞で正しい / make 人のうしろなので clean にする必要がある / うしろに主語と動詞が続く接続詞として正しい
@@ -1023,11 +1023,11 @@ c@ke8-1 If I had more money, I ___ a new computer.
 - If の中が過去形なので will は合わない / 事実とちがう仮定の結果を表せない / would がないと「〜するのに」の意味にならない / 事実とちがう仮定の結果を表している
 
 u@tg26-2 I wish I could ___ friends easily.
-> do / *make / take / become
+> do / *make / take / get
 = 簡単に友だちを作ることができたらなあ。
 ~ verbNoun:友だちを作るは make friends
 ! 「友だちになる・友だちを作る」は make friends です。1人と友だちになるときも friends と複数形にします。
-- do friends という言い方は使わない / make friends で「友だちを作る」になる / take friends では「友だちを連れて行く」になる / 「自分が友だちになる」で easily の内容に合わない
+- do friends という言い方は使わない / make friends で「友だちを作る」になる / take friends では「友だちを連れて行く」になる / 「友だちを作る」の意味で get friends とはふつう言わない
 
 o@ue7-3 I wish I could speak English like you.
 = あなたのように英語を話せたらなあ。
@@ -1056,7 +1056,7 @@ r@tg25-2 I don’t have wings, so I can’t fly. => If I ___ wings, I could fly.
 
 d@ue8-4 A: I have to take care of my little brother, so I can’t come. / B: ___
 > I’m glad you can come. / *I wish you could come. / I hope you came. / Let’s go together.
-= A: 弟の世話をしなければならないので、行けません。 B: あなたが来られたらよかったのになあ。
+= A: 弟の世話をしなければならないので、行けません。 B: あなたが来られたらいいのになあ。
 ~ 来られない相手への I wish you could
 ! 相手は来られないので、かなわない願いを言います。事実とちがう願いは I wish＋過去形で表します。
 - 来られてうれしいとなり、来られない話に合わない / 来られない相手に「来られたらなあ」と言っている / hope のうしろの形が合わず、意味も通らない / いっしょに行こうとなり、来られない話に合わない

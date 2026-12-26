@@ -7,7 +7,7 @@ import { KOTEN_CULTURE_CHOICE_NOTES } from '../data/koten-culture-choice-notes.j
 function foundationChoiceNote(question, choice) {
   const own = KOTEN_CULTURE.find((item) => item.id === question.cultureIds?.[0])
   if (!own) return ''
-  if (choice === question.answer) return `「${own.title}」の説明。`
+  if (choice === question.answer) return `「${own.title}」（${own.keyword}）の説明。`
   const owners = KOTEN_CULTURE.filter((item) => item.id !== own.id && item.core === choice)
   if (!owners.length) return ''
   return `${owners.map((item) => `「${item.title}」`).join('・')}の説明で、「${own.title}」の説明ではない。`

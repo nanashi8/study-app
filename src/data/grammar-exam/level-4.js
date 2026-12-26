@@ -725,11 +725,11 @@ o@tg25-3 Would you like another cup of tea?
 ! 「もう1杯の紅茶」は another cup of tea です。other は「1つの」の意味をふくまないので、ここでは使いません。
 
 r@ue8-2 My father and mother can speak French. => ___ of my parents can speak French.
-> All / Each / *Both / One
+> All / Neither / *Both / One
 = 父も母もフランス語を話すことができます。
 ~ 「父も母も」を Both of に言いかえる
 ! 父と母の2人ともが話せるので、「両方」を表す Both を使います。3人以上なら All になります。
-- 3人以上の「全員」に使う語 / 「それぞれ」の意味で、2人ともを言うには Both を使う / 2人とも話せることを表している / 1人だけが話せるという意味になってしまう
+- 3人以上の「全員」に使う語 / 「どちらも〜ない」の意味で、反対の内容になる / 2人とも話せることを表している / 1人だけが話せるという意味になってしまう
 
 r@hk8-3 I didn’t eat anything this morning. => I ate ___ this morning.
 > something / anything / everything / *nothing

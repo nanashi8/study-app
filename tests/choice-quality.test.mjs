@@ -13,6 +13,7 @@ import {
   stemEchoes,
 } from '../scripts/checks/choice-quality.mjs'
 import { CHOICE_REWRITES } from '../src/data/subjects/choiceRewrites.js'
+import { NOTE_EXPANSIONS } from '../src/data/subjects/noteExpansions.js'
 
 test('正解だけが目立って長い問題がなく、正解がいちばん長い問題は32%以下で、問題文の言葉が正解にだけ入る問題はすべて読んである', () => {
   const report = choiceQualityReport()
@@ -60,7 +61,10 @@ test('書き直した誤りの選択肢は、どれも説明があり、正解�
       assert.notEqual(from, to, `${id}: 「${from}」が同じ文に書き直されている`)
       assert.ok(question.choices.includes(to), `${id}: 書き直した「${to}」が選択肢にない`)
       assert.notEqual(to, question.answer, `${id}: 正解を書き直している`)
-      assert.equal(question.notes[to], note, `${id}: 「${to}」の説明が書き直しと合わない`)
+      // 2026-12-27、短すぎる説明は noteExpansions.js で書き足した（requests/2026-12-27-all-content-truth-and-explanations.json）。
+      const expanded = NOTE_EXPANSIONS[id]?.find(([choice]) => choice === to)
+      if (expanded) assert.equal(expanded[1], note, `${id}: 「${to}」の書き足す前の説明が書き直しと合わない`)
+      assert.equal(question.notes[to], expanded?.[2] ?? note, `${id}: 「${to}」の説明が書き直しと合わない`)
       assert.ok(note.trim().length > 0, `${id}: 「${to}」の説明がない`)
       assert.doesNotMatch(note, /^(正しい|正解)/, `${id}: 誤りの説明が「正しい・正解」で始まる`)
     }

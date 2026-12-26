@@ -120,22 +120,22 @@ export const PROFILES = {
     notes: ['全段を計算し直す検算（tests/math-calc-verify）。出どころは math-calc-basis、中身を変えたら math-calc-review を --stamp'],
   },
   'social-terms': {
-    data: /^data\/subjects\/(civics|geo|his|history|geography|jhs|maps|climate|projection|readings|socialTerm|termKinds|choiceRewrites|noteRewrites|meta|index|pointNotes\.js|pointNotes(Civics|Geo|His|Jhs))/,
+    data: /^data\/subjects\/(civics|geo|his|history|geography|jhs|maps|climate|projection|readings|socialTerm|termKinds|choiceRewrites|noteRewrites|noteExpansions|meta|index|pointNotes\.js|pointNotes(Civics|Geo|His|Jhs))/,
     screens: /^(social|subject)/,
     notes: ['語句を変えたら termKinds・social-term-furigana を --stamp', '中身を変えたら subject-content-audit ほか押し直す台帳がある'],
   },
   'social-practice': {
-    data: /^data\/subjects\/(civics|geo|his|history|geography|jhs|maps|climate|projection|readings|choiceRewrites|noteRewrites|materialAdded|meta|index|figure)/,
+    data: /^data\/subjects\/(civics|geo|his|history|geography|jhs|maps|climate|projection|readings|choiceRewrites|noteRewrites|noteExpansions|materialAdded|meta|index|figure)/,
     screens: /^(social|subject)/,
     notes: ['答えの確認台帳（junior-social-science-answers）・選択肢の組み合わせ（subject-choice-match）を --stamp'],
   },
   'science-terms': {
-    data: /^data\/subjects\/(science|physics|chemistry|termKinds|choiceRewrites|noteRewrites|meta|index|pointNotes\.js|pointNotes(Science|Physics|Chemistry))/,
+    data: /^data\/subjects\/(science|physics|chemistry|termKinds|choiceRewrites|noteRewrites|noteExpansions|meta|index|pointNotes\.js|pointNotes(Science|Physics|Chemistry))/,
     screens: /^(science|subject)/,
     notes: ['語句を変えたら termKinds を --stamp'],
   },
   'science-practice': {
-    data: /^data\/subjects\/(science|physics|chemistry|choiceRewrites|noteRewrites|meta|index|figure)/,
+    data: /^data\/subjects\/(science|physics|chemistry|choiceRewrites|noteRewrites|noteExpansions|meta|index|figure)/,
     screens: /^(science|subject)/,
     notes: ['問いと答えの組み合わせ（science-question-answer-match）を --stamp'],
   },

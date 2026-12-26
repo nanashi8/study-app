@@ -70,11 +70,11 @@ f@ai-4 It is essential that every member ___ present at the meeting. (be)
 
 # subjunctive|仮定法応用
 c@c5-1 A true friend ___ have told you the truth.
-> will / *would / must to / had
+> can / *would / must to / had
 = 本当の友だちなら、あなたに真実を話したでしょう。
 ~ 主語にかくれた if
 ! 主語の A true friend に「本当の友だちなら」という仮定がふくまれています。過去のことなので would have told です。
-- 仮定を表す文なので will の形は合わない / 主語に条件をふくむ仮定の結果を表している / must のうしろに to は付けない / had のうしろに have は置けない
+- 「〜できる」の意味で、仮定の結果を表せない / 主語に条件をふくむ仮定の結果を表している / must のうしろに to は付けない / had のうしろに have は置けない
 
 c@cr-2 ___ you should need any help, please let me know.
 > Unless / Had / *If / Were
@@ -542,7 +542,7 @@ c@se-2 You may sit ___ you like.
 = どこでも好きな所に座っていいですよ。
 ~ 場所の「どこでも」は wherever
 ! sit のうしろに「場所」が必要です。wherever you like は「どこでも好きな所に」となります。
-- 物や事を表し、sit のうしろに合わない / 人を表し、sit のうしろに合わない / 「どこでも」と座る場所を表している / 「どんなに〜でも」の意味で、場所を表せない
+- 物や事を表し、sit のうしろに合わない / 人を表し、sit のうしろに合わない / 「どこでも」と座る場所を表している / 「どのようにでも」と方法を表し、場所を表せない
 
 u@ri-4 Feel free to call me ___ you need help.
 > whatever / *whenever / no matter / however
@@ -1195,7 +1195,7 @@ c@c5-1 A mushroom is ___ more a plant than a cat is.
 = キノコが植物でないのは、ネコが植物でないのと同じです。
 ~ no more A than B は両方を否定
 ! no more 〜 than … は「…でないのと同様に〜でない」です。than のうしろにも否定の意味がふくまれます。
-- any を使うなら、前に not が必要になる / 両方を否定する決まった形を作っている / not more 〜 than では「より以上ではない」の意味になる / 「ネコよりずっと植物だ」となり、意味が通らない
+- any を使うなら、前に not が必要になる / 両方を否定する決まった形を作っている / not more 〜 than では「より以上ではない」の意味になる / 「ネコよりずっと植物に近い」となり、内容がちがう
 
 c@ch-5 He has no ___ than 100 yen in his pocket.
 > less / many / *more / most
