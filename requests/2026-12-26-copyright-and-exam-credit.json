@@ -11,7 +11,7 @@
   "sessions": [
     "85e59e2b-b71d-45b2-b339-d0a8824f7f24"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "copyright-survey",
@@ -46,7 +46,7 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "変更した全ファイルと全教材監査の全工程",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }
