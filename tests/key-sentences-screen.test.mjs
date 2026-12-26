@@ -57,7 +57,7 @@ test('screen: ④と現代文の本文で、キーセンテンスの背景が薄
       const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
         .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
       const { useStore } = await import(moduleUrl)
-      useStore.getState().navigate(name, name === 'reader' ? { passageId: id, readingView: 'svoc' } : { passageId: id })
+      useStore.getState().navigate(name, name === 'reader' || name === 'gendaiLesson' ? { passageId: id, readingView: 'svoc' } : { passageId: id })
     }, [screen, passageId])
     const positions = (selector) => page.evaluate((sel) => [...document.querySelectorAll(sel)].map((node) => {
       const rect = node.getBoundingClientRect()

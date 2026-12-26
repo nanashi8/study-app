@@ -52,10 +52,10 @@ test('全23本・全990文：押せる語は、数え直した全出現と同じ
   assert.ok(total >= 250, `押せる語 ${total}`)
 })
 
-test('②本文の画面に、押せる語を全部描く（全23本）', () => {
+test('③構造の本文の画面に、押せる語を全部描く（全23本）', () => {
   for (const passage of GENDAI_PASSAGES) {
     const expected = passage.sentences.reduce((sum, _, index) => sum + gendaiWordRanges(passage, index).length, 0)
-    const html = renderLesson(passage.id, 'words')
+    const html = renderLesson(passage.id, 'svoc')
     // 語が記号の語や傍線部で分かれると、押せる部品は2つ以上になる。どの語も1つ以上の部品で押せる。
     const ids = new Set([...html.matchAll(/data-gendai-word="([^"]+)"/gu)].map((match) => match[1]))
     const want = new Set(passage.sentences.flatMap((_, index) => gendaiWordRanges(passage, index).map((range) => range.id)))

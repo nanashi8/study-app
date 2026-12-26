@@ -64,8 +64,8 @@ async function newPage(width) {
 }
 
 // 本文の欄の幅と、段落ごとの行の右端の空きを測る。
-const measure = () => {
-  const box = document.querySelector('[data-gendai-passage-text]')
+const measure = (selector) => {
+  const box = document.querySelector(selector)
   const frame = document.querySelector('.study-app-content').getBoundingClientRect()
   const boxRect = box.getBoundingClientRect()
   const paragraphs = [...box.querySelectorAll('[data-reading-paragraph]')].map((paragraph) => {
@@ -107,22 +107,25 @@ const measure = () => {
   }
 }
 
+// ②本文（何も書きこんでいない問題文）と③構造（マークを書きこんだ本文）の両方を測る（requests/2026-12-26-gendai-plain-text-structure.json）。
+const VIEWS = [['words', '[data-gendai-plain-text]'], ['svoc', '[data-gendai-passage-text]']]
+
 for (const width of WIDTHS) {
   test(`${width}px：現代文の全${GENDAI_PASSAGES.length}本で、本文が画面の幅の88%以上に並び、行の右端がそろい、はみ出さない`, async () => {
     const page = await newPage(width)
     const problems = []
-    for (const passage of GENDAI_PASSAGES) {
-      await page.evaluate((passageId) => window.__widthTest.getState().navigate('gendaiLesson', { passageId }), passage.id)
-      await page.waitForSelector(`[data-gendai-lesson="${passage.id}"] [data-gendai-passage-text]`, { timeout: 30_000 })
+    for (const [passage, view, selector] of GENDAI_PASSAGES.flatMap((item) => VIEWS.map((entry) => [item, ...entry]))) {
+      await page.evaluate(([passageId, readingView]) => window.__widthTest.getState().navigate('gendaiLesson', { passageId, readingView }), [passage.id, view])
+      await page.waitForSelector(`[data-gendai-lesson="${passage.id}"] ${selector}`, { timeout: 30_000 })
       await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-      const result = await page.evaluate(measure)
-      if (result.box.left < result.frame.left - 0.5 || result.box.right > result.frame.right + 0.5) problems.push(`${passage.id}: 本文の欄がはみ出す`)
-      if (result.numbersOut) problems.push(`${passage.id}: 文の番号${result.numbersOut}個がはみ出す`)
+      const result = await page.evaluate(measure, selector)
+      if (result.box.left < result.frame.left - 0.5 || result.box.right > result.frame.right + 0.5) problems.push(`${passage.id} ${view}: 本文の欄がはみ出す`)
+      if (result.numbersOut) problems.push(`${passage.id} ${view}: 文の番号${result.numbersOut}個がはみ出す`)
       for (const [index, paragraph] of result.paragraphs.entries()) {
         const ratio = paragraph.width / result.frame.width
-        if (ratio < 0.88) problems.push(`${passage.id} 段落${index + 1}: 文字の幅が画面の${Math.round(ratio * 100)}%`)
+        if (ratio < 0.88) problems.push(`${passage.id} ${view} 段落${index + 1}: 文字の幅が画面の${Math.round(ratio * 100)}%`)
         const gap = Math.max(0, ...paragraph.gaps)
-        if (gap > 2) problems.push(`${passage.id} 段落${index + 1}: 行の右端に${gap}px の空き`)
+        if (gap > 2) problems.push(`${passage.id} ${view} 段落${index + 1}: 行の右端に${gap}px の空き`)
       }
     }
     await page.context().close()

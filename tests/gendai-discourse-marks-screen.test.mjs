@@ -67,7 +67,7 @@ async function openPassage(passageId) {
   await page.evaluate((id) => {
     const state = window.__dmTest.getState()
     state.closeSpeechSettings?.()
-    state.navigate('gendaiLesson', { passageId: id })
+    state.navigate('gendaiLesson', { passageId: id, readingView: 'svoc' })
   }, passageId)
   await page.waitForSelector(`[data-gendai-lesson="${passageId}"] [data-gendai-passage-text]`, { timeout: 30_000 })
   // 下部の枠は「段」が前に出るので、記号の出し入れは左の切り替えで「記号」を選んでから押す（requests/2026-12-18-gendai-reading-structure.json）。

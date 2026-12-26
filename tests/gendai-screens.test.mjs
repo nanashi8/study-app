@@ -290,7 +290,7 @@ test('全23本で、本文・本文の前の説明・文章の見出し・資料
   for (const passage of GENDAI_PASSAGES) {
     await open('gendaiLesson', { passageId: passage.id })
     // 論理の印の札（A・B・＝ など。requests/2026-12-18-gendai-reading-structure.json）は本文の字ではないので除いて比べる。
-    const text = await page.locator('[data-gendai-passage-text]').evaluate((box) => {
+    const text = await page.locator('[data-gendai-plain-text]').evaluate((box) => {
       const copy = box.cloneNode(true)
       copy.querySelectorAll('[data-gendai-logic-badge]').forEach((badge) => badge.remove())
       return copy.textContent

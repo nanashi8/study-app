@@ -5,7 +5,7 @@ import { GENDAI_FIGURE_MARKS, GENDAI_RULE_FIGURES } from '../data/gendai/rule-fi
 
 // 現代文の記号と論理の印の見本・札と、読解ルールを図形でどう使うかの図（requests/2026-12-18-gendai-reading-structure.json）。
 
-// 論理の印の札の色（②本文の下線と同じ色）。
+// 論理の印の札の色（③構造の本文の下線と同じ色）。
 export const LOGIC_TONES = Object.freeze({
   A: 'bg-sky-100 text-sky-800 ring-sky-300',
   B: 'bg-orange-100 text-orange-800 ring-orange-300',

@@ -166,7 +166,8 @@ test('gendai-dm: 画面は台帳から描き、図形の形・大きさは英語
   // 2026-12-18 から、②本文では論理の印と押せる語の層も同じ区切りで渡す（requests/2026-12-18-gendai-reading-structure.json）。
   assert.match(screen, /splitWithDiscourseMarks\(parts, gendaiDiscourseMarks\(passage\)\[index\], /)
   assert.match(screen, /drawDiscourseMarks\(box\)/)
-  assert.match(screen, /data-dm-overlay=""/)
+  // 2026-12-26 から、マークを書きこんだ本文は③構造にあり、図形の層も③の部品が置く（requests/2026-12-26-gendai-plain-text-structure.json）。
+  assert.match(readFileSync(new URL('../src/components/GendaiReadingParts.jsx', import.meta.url), 'utf8'), /data-dm-overlay=""/)
   const draw = readFileSync(new URL('../src/lib/discourseMarkDraw.js', import.meta.url), 'utf8')
   const nested = readFileSync(new URL('../src/components/NestedRoleSentence.jsx', import.meta.url), 'utf8')
   for (const kind of ['forward', 'contrast', 'reason', 'summary', 'add']) {

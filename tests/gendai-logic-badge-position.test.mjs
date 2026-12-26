@@ -116,7 +116,7 @@ for (const width of WIDTHS) {
     const problems = []
     let count = 0
     for (const passage of GENDAI_PASSAGES) {
-      await page.evaluate((passageId) => window.__badgeTest.getState().navigate('gendaiLesson', { passageId }), passage.id)
+      await page.evaluate((passageId) => window.__badgeTest.getState().navigate('gendaiLesson', { passageId, readingView: 'svoc' }), passage.id)
       await page.waitForSelector(`[data-gendai-lesson="${passage.id}"] [data-gendai-passage-text]`, { timeout: 30_000 })
       await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       const result = await page.evaluate(measure)

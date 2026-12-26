@@ -5,9 +5,10 @@ import { GENDAI_FIGURE_MARKS } from '../data/gendai/rule-figures.js'
 import { GENDAI_BEFORE_READING, GENDAI_BLOCK_GUIDES, GENDAI_TYPE_GUIDES } from '../data/gendai/key-points.js'
 import { GENDAI_KINDS, GENDAI_RULES_BY_ID } from '../data/gendai/index.js'
 import { gendaiGistOf, gendaiLogicFor } from '../lib/gendaiLogic.js'
+import { GENDAI_STRUCTURE_READINGS } from '../data/gendai/structure-readings.js'
 import { GendaiRuleCard } from './GendaiRuleCard.jsx'
 
-// 現代文の読解の要点・①準備・③構造の部品（requests/2026-12-18-gendai-reading-structure.json）。
+// 現代文の読解の要点・①準備・③構造の部品（requests/2026-12-18-gendai-reading-structure.json、2026-12-26-gendai-plain-text-structure.json）。
 // 利用者「現代文についても、読解のルールと図形を駆使した読解方法を、英語長文のコンテンツのような構成で作りなさい」。
 
 /** 記号と論理の印の見方（全13種類）。ids を渡すとその印だけ。 */
@@ -16,7 +17,7 @@ export function GendaiMarkGuide({ ids = Object.keys(GENDAI_FIGURE_MARKS), title 
     <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-mark-guide={ids.length}>
       <h2 className="font-display text-base font-extrabold text-ink">{title}</h2>
       <p className="mt-1 text-xs font-bold leading-relaxed text-ink/55">
-        {'接続語のマークは②本文に、論理のマークは②本文の語句の下線と③構造の図に出ます。どの文にも同じマークが付くので、マークだけを追っても文章の骨組みがたどれます。'}
+        {'どのマークも③構造の本文に書きこんであり、論理のマークは③構造の図にも出ます。どの文にも同じマークが付くので、マークだけを追っても文章の骨組みがたどれます。'}
       </p>
       <dl className="mt-3 space-y-2.5">
         {ids.map((id) => {
@@ -70,7 +71,7 @@ export function GendaiPrepGuide({ passage, onOpenRules }) {
         <h2 className="text-xs font-extrabold text-indigo-700">{'読む前に決めること'}</h2>
         <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink"><MarkText>{GENDAI_BEFORE_READING[passage.id]}</MarkText></p>
         <p className="mt-2 text-xs font-bold leading-relaxed text-ink/55">
-          {'段落ごとの中心文・対比・言い換えの図は③構造、答えの根拠は④問題で答えたあとに確かめます。'}
+          {'マークを書きこんだ本文と読み取り方は③構造、答えの根拠は④問題で答えたあとに確かめます。'}
         </p>
       </section>
       <GendaiTypeGuide kind={passage.kind} />
@@ -167,9 +168,38 @@ function maskedSentence(passage, number) {
 const LINK_KIND_ORDER = Object.freeze(['contrast', 'restate', 'abstract', 'cause', 'evidence'])
 const LINK_KIND_TITLES = Object.freeze({ contrast: '対比', restate: '言い換え', abstract: '具体 → 抽象', cause: '原因 → 結果', evidence: '気持ちの根拠（本文の表現）' })
 
-/** ③構造：段落のまとまりごとの構造図と、最後に要旨。 */
-export function GendaiStructure({ passage }) {
+// 最後に、まとまりをつないで主張（小説は変化）にたどり着く順の見出し。
+const CLAIM_TITLES = Object.freeze({
+  criticism: '筆者の主張の捉え方',
+  practical: '目的と求めていることの捉え方',
+  essay: '体験から筆者の考えを捉える',
+  novel: '登場人物の変化の捉え方',
+})
+
+// まとまりの読み取り方：使うルール、本文のどこを見てどう読むか、そこから読み取れること
+// （src/data/gendai/structure-readings.js。requests/2026-12-26-gendai-plain-text-structure.json）。
+function BlockReading({ reading }) {
+  return (
+    <div className="space-y-2 rounded-xl bg-indigo-50 px-3 py-2.5 ring-1 ring-indigo-100" data-gendai-block-reading={reading.rule}>
+      <p className="text-xs font-extrabold leading-relaxed text-indigo-700">{`ルール：${GENDAI_RULES_BY_ID[reading.rule].title}`}</p>
+      <p className="text-sm font-bold leading-relaxed text-ink/75"><MarkText>{reading.how}</MarkText></p>
+      <p className="rounded-lg bg-white px-2.5 py-2 text-sm font-bold leading-relaxed text-ink" data-gendai-block-reading-get>
+        <span className="mr-1 text-[11px] font-black text-indigo-700">{'読み取れること'}</span>
+        <MarkText>{reading.get}</MarkText>
+      </p>
+    </div>
+  )
+}
+
+/**
+ * ③構造：段落のまとまりごとに、マークを書きこんだ本文・読み取り方・図を並べ、最後に主張のつかみ方と要旨。
+ * renderText(from, to) … 第from〜to段落の、マークを書きこんだ本文（GendaiLesson が描く）
+ * boxRef … 接続語の図形を重ねる箱（全部の本文を1つの箱に入れ、図形の層を最後に置く）
+ * textClassName … マークを隠すクラス。本文と図形の層だけに付け、読み取り方と図の中の見本は隠さない
+ */
+export function GendaiStructure({ passage, renderText, boxRef, textClassName }) {
   const logic = gendaiLogicFor(passage)
+  const readings = GENDAI_STRUCTURE_READINGS[passage.id]
   const gist = gendaiGistOf(passage)
   if (!logic) return null
   const literary = passage.kind === 'novel' || passage.kind === 'essay'
@@ -177,9 +207,10 @@ export function GendaiStructure({ passage }) {
     <div className="space-y-3" data-gendai-structure={passage.id}>
       <p className="px-1 text-xs font-bold leading-relaxed text-ink/55">
         {literary
-          ? '場面・まとまりごとに、本文の表現（動・言・景・情）と、比べられている表現（A ⇔ B）、きっかけ（因 → 果）を並べました。図の言葉はすべて本文のままです。気持ちは、この表現から言えることだけを考えます。'
-          : '段落のまとまりごとに、役割・中心文と、対比・言い換え・具体と抽象・因果の図を並べました。図の言葉はすべて本文のままです。'}
+          ? '場面・まとまりごとに、マークを書きこんだ本文、読み取り方、図の順に並べました。気持ちは、動・言・景・情の表現から言えることだけを読み取ります。'
+          : '段落のまとまりごとに、マークを書きこんだ本文、読み取り方、図の順に並べました。最後に、まとまりをつないで主張を捉えます。'}
       </p>
+      <div ref={boxRef} className="relative space-y-3" data-gendai-passage-text>
       {logic.blocks.map((block, blockIndex) => {
         const [from, to] = block.range
         const byKind = LINK_KIND_ORDER.flatMap((kind) => block.links.filter((link) => link.kind === kind))
@@ -191,7 +222,12 @@ export function GendaiStructure({ passage }) {
               </span>
               <h3 className="font-display text-base font-extrabold text-ink">{block.label}</h3>
             </div>
-            <p className="mt-1 text-xs font-bold leading-relaxed text-ink/55"><MarkText>{block.how}</MarkText></p>
+            {/* 本文は画面の幅いっぱいに近く並べる（カードの内側の余白から張り出す。requests/2026-12-10-gendai-passage-width.json）。 */}
+            <div className={cx('gd-passage-lines -mx-2 mt-2 space-y-5 text-justify text-base text-ink', textClassName)} data-gendai-marked-text>
+              {renderText(from, to)}
+            </div>
+            <div className="mt-3" data-gendai-structure-notes>
+              <BlockReading reading={readings.blocks[blockIndex]} />
             {block.centers.length > 0 && (
               <div className="mt-2 space-y-1" data-gendai-structure-centers={block.centers.length}>
                 {block.centers.map((number) => (
@@ -224,9 +260,27 @@ export function GendaiStructure({ passage }) {
                 {Object.entries(logic.plain).filter(([number]) => Number(number) >= from && Number(number) <= to).map(([, reason]) => reason).join(' ')}
               </p>
             )}
+            </div>
           </section>
         )
       })}
+        {/* 図形を重ねる層（最後に置き、space-y の間かくを先頭のまとまりに入れない） */}
+        <span className={cx('pointer-events-none absolute inset-0', textClassName)} aria-hidden="true" data-dm-overlay="" />
+      </div>
+      <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-claim-steps={readings.claim.length}>
+        <h3 className="font-display text-base font-extrabold text-ink">{CLAIM_TITLES[passage.kind]}</h3>
+        <ol className="mt-2 space-y-2.5">
+          {readings.claim.map((step, index) => (
+            <li key={step.text} className="flex gap-2">
+              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-indigo-700 text-[11px] font-black text-white">{index + 1}</span>
+              <span className="min-w-0">
+                <span className="block text-xs font-extrabold leading-relaxed text-indigo-700">{GENDAI_RULES_BY_ID[step.rule].title}</span>
+                <span className="block text-sm font-bold leading-relaxed text-ink/80"><MarkText>{step.text}</MarkText></span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
       {gist && (
         <section className="rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200" data-gendai-gist={passage.id}>
           <h3 className="font-display text-base font-extrabold text-amber-900">{gist.label}</h3>

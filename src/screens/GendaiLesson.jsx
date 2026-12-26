@@ -92,7 +92,7 @@ function SentenceNumber({ number }) {
 // 論理の印の札の名前 → 下線の色の CSS の名前（src/index.css の .gd-logic-*）。
 const LOGIC_CLASS = Object.freeze({ A: 'a', B: 'b', '＝': 'eq', 具: 'gu', 抽: 'chu', 因: 'in', 果: 'ka', 動: 'ev', 言: 'ev', 景: 'ev', 情: 'ev' })
 
-// ②本文の論理の印（下線と、語句の頭の札）と、押すと意味が出る語（requests/2026-12-18-gendai-reading-structure.json）。
+// ③構造の本文の論理の印（下線と、語句の頭の札）と、押すと意味が出る語（requests/2026-12-18-gendai-reading-structure.json）。
 // layers が null の所（答え合わせの根拠の文）は、記号と波線だけを描く。
 function LayeredPiece({ piece, layers, children }) {
   let node = children
@@ -166,6 +166,24 @@ function PieceText({ piece, sentence }) {
       ? <span className="gd-wavy" data-gendai-wavy="">{piece.text}</span>
       : <span>{piece.text}</span>
   }
+}
+
+// ②本文の1文：入試の問題文に印刷されるもの（傍線部と空欄）だけを描く。マーク・波線・押せる語は付けない。
+function PlainSentence({ passage, index }) {
+  return gendaiSentenceParts(passage, index).map((part, partIndex) => {
+    if (part.mark) {
+      return (
+        <span key={partIndex} className="gd-sideline" data-gendai-mark={part.mark}>
+          {part.text}
+          <sup className="ml-0.5 text-[10px] font-black">{part.mark}</sup>
+        </span>
+      )
+    }
+    if (part.blank) {
+      return <span key={partIndex} className="mx-0.5 rounded border border-ink/60 px-1.5 font-black" data-gendai-blank={part.blank}>{`【 ${part.blank} 】`}</span>
+    }
+    return <span key={partIndex}>{part.text}</span>
+  })
 }
 
 // 1文を、傍線部（下線と記号）・空欄（【X】）・つなぎの語の記号・波線の印をつけて描く。
@@ -494,7 +512,7 @@ function paragraphNumbers(passage, paragraphs) {
 }
 
 // 本文を読む画面の4段（requests/2026-12-18-gendai-reading-structure.json。利用者の確認で「4段にまとめる」）。
-// 英語の長文の①〜⑥と同じ部品で、①準備（読む前の道具）②本文（語句と記号・論理の印を重ねた本文）③構造（段落の構造図と要旨）
+// 英語の長文の①〜⑥と同じ部品で、①準備（読む前の道具）②本文（何も書きこんでいない問題文）③構造（マークを書きこんだ本文と、読み取り方・図・要旨）
 // ④問題（答え合わせと図解）。画面下部の枠の「段」と、本文を左右に払う操作で切り替える。
 export const GENDAI_STEP_IDS = Object.freeze(['prep', 'words', 'svoc', 'check'])
 export const GENDAI_STEP_LABELS = Object.freeze({ prep: '準備', words: '本文', svoc: '構造', check: '問題' })
@@ -551,7 +569,8 @@ function GendaiLesson({ passageId }) {
   }
   // 記号・括弧・波線の出し入れは、画面下部の枠の「記号」の欄へ描く。枠のないサーバー描画（テスト）では、凡例の下にそのまま描く。
   const dock = useStudyDock()
-  useLayoutEffect(() => registerGendaiMarks(), [])
+  // マークを書きこんだ本文は③構造だけなので、出し入れの欄も③構造のあいだだけ出す（requests/2026-12-26-gendai-plain-text-structure.json）。
+  useLayoutEffect(() => (step === 'svoc' ? registerGendaiMarks() : undefined), [step])
   const markTools = <DiscourseMarkDockTools shown={shownMarks} onChange={setShownMarks} />
   const dockedMarkTools = dock.gendaiMarksSlot
     ? createPortal(markTools, dock.gendaiMarksSlot)
@@ -630,64 +649,58 @@ function GendaiLesson({ passageId }) {
     questionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
+  // 段落の並び。②本文は書きこみなし、③構造はマークを書きこんだ本文（段落のまとまりごとに呼ぶ）。
+  const renderParagraphs = (from, to, marked) => paragraphs.slice(from - 1, to).map((paragraph, offset) => {
+    const paragraphIndex = from - 1 + offset
+    const first = passage.sentences[paragraph[0].index]
+    return (
+      <div key={paragraphIndex} className="space-y-2">
+        {first.section && (
+          <p className={cx('pt-1 text-sm font-black', marked ? 'text-sky-800' : 'text-ink')} data-gendai-section={first.section}>
+            {`【${first.section}】`}
+            {first.sectionNote && <span className="ml-1 text-xs font-bold text-ink/50">{first.sectionNote}</span>}
+          </p>
+        )}
+        <p className="indent-[1em]" data-reading-paragraph>
+          {passage.numbered && (
+            <span className={cx('mr-1 font-black', marked && 'text-sky-700')} data-gendai-paragraph-number>{PARAGRAPH_NUMBERS[numbers[paragraphIndex] - 1]}</span>
+          )}
+          {paragraph.map(({ index }) => (marked ? (
+            <span
+              key={index}
+              className={cx('relative', discourse[index].key && 'gd-key')}
+              data-gendai-sentence={index + 1}
+              data-reading-sentence={index + 1}
+              data-gendai-key={discourse[index].key ? '' : undefined}
+            >
+              <SentenceNumber number={index + 1} />
+              {discourse[index].example && <ExampleParen side="open" />}
+              <SentenceText passage={passage} index={index} checked={checked} onWord={setTappedWord} />
+              {discourse[index].example && <ExampleParen side="close" />}
+            </span>
+          ) : (
+            <span key={index} data-gendai-sentence={index + 1} data-reading-sentence={index + 1}>
+              <PlainSentence passage={passage} index={index} />
+            </span>
+          )))}
+        </p>
+      </div>
+    )
+  })
+
+  // ②本文：何も書きこんでいない問題文（requests/2026-12-26-gendai-plain-text-structure.json。
+  // 利用者「何も書いていないまっさらな問題文を本文としなさい」）。
   const passageView = (
     <section className="space-y-2 pt-1" data-gendai-step-words>
       {passage.lead && (
         <p className="px-1 text-sm font-bold leading-relaxed text-ink/70" data-gendai-lead>{passage.lead}</p>
       )}
-      <p className="px-1 text-xs font-bold text-ink/45">
-        {'文の左上の小さな数字は、解説で使う文の番号です。点線の語は、押すと意味が出ます。'}
-      </p>
-      {/* 本文は画面の幅いっぱいに近く並べ、行の右端をそろえる（右側に空きを残さない。requests/2026-12-10-gendai-passage-width.json）。
-          外の欄の左右の余白から -mx-1 で張り出し、枠の内側の余白も左右 12px にする。 */}
-      <DiscourseMarkLegend />
-      {dockedMarkTools}
+      {/* 本文は画面の幅いっぱいに近く並べ、行の右端をそろえる（requests/2026-12-10-gendai-passage-width.json）。 */}
       <div
-        ref={passageBoxRef}
-        className={cx(
-          'gd-passage-lines relative -mx-1 space-y-5 rounded-2xl bg-white px-3 py-5 text-justify text-base text-ink shadow-card',
-          !shownMarks.mark && 'dm-hide-mark',
-          !shownMarks.wavy && 'gd-hide-wavy',
-          !shownMarks.paren && 'gd-hide-paren',
-          !shownMarks.key && 'gd-hide-key',
-          !shownMarks.logic && 'gd-hide-logic',
-        )}
-        data-gendai-passage-text
+        className="gd-plain-lines -mx-1 space-y-5 rounded-2xl bg-white px-3 py-5 text-justify text-base text-ink shadow-card"
+        data-gendai-plain-text
       >
-        {paragraphs.map((paragraph, paragraphIndex) => {
-          const first = passage.sentences[paragraph[0].index]
-          return (
-            <div key={paragraphIndex} className="space-y-2">
-              {first.section && (
-                <p className="pt-1 text-sm font-black text-sky-800" data-gendai-section={first.section}>
-                  {`【${first.section}】`}
-                  {first.sectionNote && <span className="ml-1 text-xs font-bold text-ink/50">{first.sectionNote}</span>}
-                </p>
-              )}
-              <p className="indent-[1em]" data-reading-paragraph>
-                {passage.numbered && (
-                  <span className="mr-1 font-black text-sky-700" data-gendai-paragraph-number>{PARAGRAPH_NUMBERS[numbers[paragraphIndex] - 1]}</span>
-                )}
-                {paragraph.map(({ index }) => (
-                  <span
-                    key={index}
-                    className={cx('relative', discourse[index].key && 'gd-key')}
-                    data-gendai-sentence={index + 1}
-                    data-reading-sentence={index + 1}
-                    data-gendai-key={discourse[index].key ? '' : undefined}
-                  >
-                    <SentenceNumber number={index + 1} />
-                    {discourse[index].example && <ExampleParen side="open" />}
-                    <SentenceText passage={passage} index={index} checked={checked} onWord={setTappedWord} />
-                    {discourse[index].example && <ExampleParen side="close" />}
-                  </span>
-                ))}
-              </p>
-            </div>
-          )
-        })}
-        {/* 図形を重ねる層（最後に置き、space-y の間かくを先頭の段落に入れない） */}
-        <span className="pointer-events-none absolute inset-0" aria-hidden="true" data-dm-overlay="" />
+        {renderParagraphs(1, paragraphs.length, false)}
       </div>
       {(passage.materials ?? []).length > 0 && (
         <div className="space-y-3" data-gendai-materials>
@@ -695,8 +708,31 @@ function GendaiLesson({ passageId }) {
         </div>
       )}
       <Button full variant="secondary" className="mt-2 min-h-12" onClick={() => setStep('svoc')} data-gendai-go-structure>
-        {'③構造で、段落の組み立てを確かめる'} <ArrowRight size={16} />
+        {'③構造で、読み取り方を確かめる'} <ArrowRight size={16} />
       </Button>
+    </section>
+  )
+
+  // ③構造：マークを書きこんだ本文を段落のまとまりごとに出し、そのすぐ下に読み取り方と図を置く。
+  const structureView = (
+    <section className="space-y-2 pt-1" data-gendai-step-structure>
+      <p className="px-1 text-xs font-bold text-ink/45">
+        {'文の左上の小さな数字は、図と解説で使う文の番号です。点線の語は、押すと意味が出ます。'}
+      </p>
+      <DiscourseMarkLegend />
+      {dockedMarkTools}
+      <GendaiStructure
+        passage={passage}
+        boxRef={passageBoxRef}
+        textClassName={cx(
+          !shownMarks.mark && 'dm-hide-mark',
+          !shownMarks.wavy && 'gd-hide-wavy',
+          !shownMarks.paren && 'gd-hide-paren',
+          !shownMarks.key && 'gd-hide-key',
+          !shownMarks.logic && 'gd-hide-logic',
+        )}
+        renderText={(from, to) => renderParagraphs(from, to, true)}
+      />
       {tappedWord && <WordCard id={tappedWord} onClose={() => setTappedWord(null)} />}
     </section>
   )
@@ -705,7 +741,7 @@ function GendaiLesson({ passageId }) {
     <section className="space-y-2 pt-1" ref={questionsRef} data-gendai-step-check>
       <StepTitle step="④">ルールを使って解く</StepTitle>
       <p className="px-1 text-xs font-bold text-ink/45">
-        {'選ぶと（抜き出しは「答える」を押すと）、その問題をすぐ答え合わせします。本文は②本文で読み返せます。'}
+        {'選ぶと（抜き出しは「答える」を押すと）、その問題をすぐ答え合わせします。本文は②本文で読み返せます。文の番号は③構造の本文に付いています。'}
       </p>
       <div className="space-y-3">
         {lessons.map((lesson, index) => (
@@ -793,7 +829,7 @@ function GendaiLesson({ passageId }) {
         discourseTools={false}
         scrollKey="gendaiLesson"
         prep={prepView}
-        renderText={(view) => (view === 'svoc' ? <div className="pt-1" data-gendai-step-structure><GendaiStructure passage={passage} /></div> : passageView)}
+        renderText={(view) => (view === 'svoc' ? structureView : passageView)}
         check={questionsView}
       />
     </div>

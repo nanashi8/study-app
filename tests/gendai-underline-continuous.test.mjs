@@ -104,21 +104,24 @@ const measure = () => [...document.querySelectorAll('[data-gendai-mark]')].map((
   }
 })
 
+// ②本文（何も書きこんでいない問題文）と③構造（マークを書きこんだ本文）の両方を測る（requests/2026-12-26-gendai-plain-text-structure.json）。
+const VIEWS = [['words', '[data-gendai-plain-text]'], ['svoc', '[data-gendai-passage-text]']]
+
 for (const width of WIDTHS) {
   test(`現代文の全傍線部の下線が切れず同じ高さで引かれる（${width}px）`, { timeout: 600_000 }, async () => {
     const page = await newPage(width)
     const problems = []
     let seen = 0
-    for (const passage of GENDAI_PASSAGES) {
+    for (const [passage, view, selector] of GENDAI_PASSAGES.flatMap((item) => VIEWS.map((entry) => [item, ...entry]))) {
       const expected = passage.sentences.reduce((sum, _sentence, index) => sum + gendaiSentenceParts(passage, index).filter((part) => part.mark).length, 0)
-      await page.evaluate((id) => window.__ulTest.getState().navigate('gendaiLesson', { passageId: id }), passage.id)
-      await page.waitForSelector(`[data-gendai-lesson="${passage.id}"] [data-gendai-passage-text]`, { timeout: 30_000 })
+      await page.evaluate(([id, readingView]) => window.__ulTest.getState().navigate('gendaiLesson', { passageId: id, readingView }), [passage.id, view])
+      await page.waitForSelector(`[data-gendai-lesson="${passage.id}"] ${selector}`, { timeout: 30_000 })
       await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       const marks = await page.evaluate(measure)
       if (marks.length !== expected) problems.push(`${passage.id}: 傍線部が ${marks.length} か所（データは ${expected}）`)
       seen += marks.length
       for (const mark of marks) {
-        const where = `${passage.id} ${mark.mark}「${mark.text}」`
+        const where = `${passage.id} ${view} ${mark.mark}「${mark.text}」`
         if (mark.underlined) problems.push(`${where}: text-decoration の下線が ${mark.underlined} か所に残る`)
         if (!mark.className.split(' ').includes('gd-sideline') || !mark.backgroundImage.includes('linear-gradient')) problems.push(`${where}: 背景の線がない（${mark.backgroundImage}）`)
         if (mark.boxDecorationBreak !== 'clone') problems.push(`${where}: 行ごとに切った箱で線を引いていない（${mark.boxDecorationBreak}）`)
@@ -152,6 +155,6 @@ for (const width of WIDTHS) {
     }
     await page.context().close()
     assert.deepEqual(problems, [])
-    assert.equal(seen, SIDELINE_COUNT, `全23本の傍線部は ${SIDELINE_COUNT} か所`)
+    assert.equal(seen, SIDELINE_COUNT * VIEWS.length, `全23本の傍線部は ②本文と③構造に ${SIDELINE_COUNT} か所ずつ`)
   })
 }

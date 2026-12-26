@@ -2,25 +2,25 @@
 // 利用者「現代文についても、読解のルールと図形を駆使した読解方法を、英語長文のコンテンツのような構成で作りなさい」。
 // 英語の長文のルールのカード（図で確認・使う言葉）にならい、全35ルールに、使う印・図での読み方・手順の図を置く。
 //
-//   marks … そのルールで使う印（GENDAI_FIGURE_MARKS の id）。②本文・③構造で同じ印が見える
+//   marks … そのルールで使う印（GENDAI_FIGURE_MARKS の id）。③構造の本文と図で同じ印が見える
 //   how   … 図形の使い方（1〜2文）。記号（▷◁ など）は画面で図形として描く
 //   flow  … 図で確認する手順（→ でつなぐ短い言葉）
 
 // 本文の印の一覧（つなぎの語の記号と、論理の印）。symbol は画面の見本、label は名前、where はどの段で見えるか。
 export const GENDAI_FIGURE_MARKS = Object.freeze({
-  gyaku: Object.freeze({ symbol: '▷◁', label: '逆接', where: '②本文', note: '話の流れが変わる「しかし」「ところが」など。後ろの文を重く読む。' }),
-  jun: Object.freeze({ symbol: '▷', label: '順接', where: '②本文', note: '「だから」「そのため」など。前が原因・理由、後ろが結果。' }),
-  riyu: Object.freeze({ symbol: '◁', label: '理由', where: '②本文', note: '「〜からだ」「なぜなら」など。前の文の理由を後ろから説明する。' }),
-  setsumei: Object.freeze({ symbol: '⬜︎', label: '説明・要約', where: '②本文', note: '「つまり」「このように」など。前の内容を言い換えたり、まとめたりする。' }),
-  heiretsu: Object.freeze({ symbol: '◯', label: '並列・追加', where: '②本文', note: '「また」「さらに」など。同じ重さのことを並べる・付け足す。' }),
-  rei: Object.freeze({ symbol: '（ ）', label: '例示', where: '②本文', note: '「たとえば」の文を括弧でくくる。括弧の中は例なので、答えの中心にしない。' }),
-  wavy: Object.freeze({ symbol: '〰', label: '強調・筆者の主張', where: '②本文', note: '「〜のである」「〜べきだ」など、筆者が強く言う所。' }),
-  key: Object.freeze({ symbol: '中心文', label: '段落の中心文', where: '②本文・③構造', note: '評論で、段落の主張を述べる文（薄い赤）。' }),
-  contrast: Object.freeze({ symbol: 'A ⇔ B', label: '対比', where: '②本文・③構造', note: '比べられている二つ。③構造では A と B を左右の表に分ける。' }),
-  restate: Object.freeze({ symbol: '＝', label: '言い換え', where: '②本文・③構造', note: '同じことを別の言葉で言っている所。＝の語句を重ねると主張がはっきりする。' }),
-  abstract: Object.freeze({ symbol: '具 → 抽', label: '具体と抽象', where: '②本文・③構造', note: '具は例・体験、抽はそれをまとめた考え。答えに使うのは抽の側。' }),
-  cause: Object.freeze({ symbol: '因 → 果', label: '因果', where: '②本文・③構造', note: '原因・きっかけ（因）と、結果・反応（果）。理由を問う設問の根拠になる。' }),
-  evidence: Object.freeze({ symbol: '動・言・景・情', label: '気持ちの根拠', where: '②本文・③構造', note: '小説・随筆で、行動（動）・せりふ（言）・情景（景）・気持ちを直接書いた言葉（情）。気持ちはこの表現からだけ読む。' }),
+  gyaku: Object.freeze({ symbol: '▷◁', label: '逆接', where: '③構造', note: '話の流れが変わる「しかし」「ところが」など。後ろの文を重く読む。' }),
+  jun: Object.freeze({ symbol: '▷', label: '順接', where: '③構造', note: '「だから」「そのため」など。前が原因・理由、後ろが結果。' }),
+  riyu: Object.freeze({ symbol: '◁', label: '理由', where: '③構造', note: '「〜からだ」「なぜなら」など。前の文の理由を後ろから説明する。' }),
+  setsumei: Object.freeze({ symbol: '⬜︎', label: '説明・要約', where: '③構造', note: '「つまり」「このように」など。前の内容を言い換えたり、まとめたりする。' }),
+  heiretsu: Object.freeze({ symbol: '◯', label: '並列・追加', where: '③構造', note: '「また」「さらに」など。同じ重さのことを並べる・付け足す。' }),
+  rei: Object.freeze({ symbol: '（ ）', label: '例示', where: '③構造', note: '「たとえば」の文を括弧でくくる。括弧の中は例なので、答えの中心にしない。' }),
+  wavy: Object.freeze({ symbol: '〰', label: '強調・筆者の主張', where: '③構造', note: '「〜のである」「〜べきだ」など、筆者が強く言う所。' }),
+  key: Object.freeze({ symbol: '中心文', label: '段落の中心文', where: '③構造', note: '評論で、段落の主張を述べる文（薄い赤）。' }),
+  contrast: Object.freeze({ symbol: 'A ⇔ B', label: '対比', where: '③構造', note: '比べられている二つ。③構造では A と B を左右の表に分ける。' }),
+  restate: Object.freeze({ symbol: '＝', label: '言い換え', where: '③構造', note: '同じことを別の言葉で言っている所。＝の語句を重ねると主張がはっきりする。' }),
+  abstract: Object.freeze({ symbol: '具 → 抽', label: '具体と抽象', where: '③構造', note: '具は例・体験、抽はそれをまとめた考え。答えに使うのは抽の側。' }),
+  cause: Object.freeze({ symbol: '因 → 果', label: '因果', where: '③構造', note: '原因・きっかけ（因）と、結果・反応（果）。理由を問う設問の根拠になる。' }),
+  evidence: Object.freeze({ symbol: '動・言・景・情', label: '気持ちの根拠', where: '③構造', note: '小説・随筆で、行動（動）・せりふ（言）・情景（景）・気持ちを直接書いた言葉（情）。気持ちはこの表現からだけ読む。' }),
 })
 
 const figure = (marks, how, flow) => Object.freeze({ marks: Object.freeze(marks), how, flow: Object.freeze(flow) })
@@ -28,7 +28,7 @@ const figure = (marks, how, flow) => Object.freeze({ marks: Object.freeze(marks)
 export const GENDAI_RULE_FIGURES = Object.freeze({
   'basis-in-text': figure(
     ['restate', 'evidence'],
-    '答えの候補ごとに、②本文で同じことを言う語句（＝のマークや、動・言・景・情のマーク）を探す。マークの付いた語句と結べない候補は外す。',
+    '答えの候補ごとに、③構造の本文で同じことを言う語句（＝のマークや、動・言・景・情のマーク）を探す。マークの付いた語句と結べない候補は外す。',
     ['答えの候補', '本文のマークの語句を探す', '結べたら残す・結べなければ外す'],
   ),
   'set-aside-impressions': figure(
@@ -98,7 +98,7 @@ export const GENDAI_RULE_FIGURES = Object.freeze({
   ),
   connectives: figure(
     ['gyaku', 'jun', 'riyu', 'setsumei', 'heiretsu'],
-    '②本文のマークで前後の関係を決める：▷◁ は後ろが重い、▷ と ◁ は理由と結果、⬜︎ は言い換え・まとめ、◯ は並べる。',
+    '③構造の本文のマークで前後の関係を決める：▷◁ は後ろが重い、▷ と ◁ は理由と結果、⬜︎ は言い換え・まとめ、◯ は並べる。',
     ['マークを見る', '前後の関係を決める', '重い側の文を主張の候補にする'],
   ),
   demonstratives: figure(

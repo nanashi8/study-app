@@ -134,7 +134,7 @@ export function gendaiLogicMarksOf(passage, sentenceIndex) {
   return gendaiLogicFor(passage)?.marks[sentenceIndex] ?? []
 }
 
-// ②本文で押すと意味が出る語：国語アプリの語彙のうち、評論に出る抽象語句・四字熟語・ことわざと慣用句の見出し語。
+// ③構造の本文で押すと意味が出る語：国語アプリの語彙のうち、評論に出る抽象語句・四字熟語・ことわざと慣用句の見出し語。
 // 長い語から当て、重なる所は先に当てた語を残す。空欄の答えの中の語は押せない（答えが分かる）。
 export const GENDAI_WORD_DOMAINS = Object.freeze(['abstract', 'yoji', 'kotowaza'])
 // ひらがなだけの見出し語（さび など）は、本文の別の語（さびの浮いたハンドル）に当たりやすいので外す。

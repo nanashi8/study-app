@@ -159,7 +159,7 @@ export function gendaiDiscourseMarks(passage) {
 // 1文の文字列を、図形の語・波線の範囲・ほかの印（傍線部・空欄）で切った部品にする。
 //   parts … gendaiSentenceParts の部品（{ text, mark?, blank? }）
 //   戻り値は部品ごとに [{ text, kind?, wavy, group }]（group は図形のまとまりの番号）
-// layers … 記号のほかに、文の中の位置で区切る層（{ 名前: [{ start, end }] }）。②本文の論理の印（logic）と、押すと意味が出る語（word）
+// layers … 記号のほかに、文の中の位置で区切る層（{ 名前: [{ start, end }] }）。③構造の本文の論理の印（logic）と、押すと意味が出る語（word）
 // （requests/2026-12-18-gendai-reading-structure.json）。区切った部品には、層ごとにその範囲の番号（なければ -1）を入れる。
 export function splitWithDiscourseMarks(parts, sentenceMarks, layers = {}) {
   const cuts = new Set()

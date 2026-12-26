@@ -1,6 +1,7 @@
 // 現代文の本文の画面の4段（requests/2026-12-18-gendai-reading-structure.json）。
 // 利用者「現代文についても、読解のルールと図形を駆使した読解方法を、英語長文のコンテンツのような構成で作りなさい」、
 // 確認への答え「4段にまとめる」（①準備 ②本文（語句と記号を重ねる）③構造（図解と要旨）④問題）。
+// 2026-12-26 に、②本文は何も書きこんでいない問題文、記号を書きこんだ本文は③構造に移した（requests/2026-12-26-gendai-plain-text-structure.json）。
 // 全23本×4段をサーバー描画で描き、段ごとの中身がそろうかを確かめる（画面の崩れは gendai-screens・gendai-marks-dock がブラウザで見る）。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
@@ -31,7 +32,7 @@ test('全23本×4段：段の切り替えは ①準備 ②本文 ③構造 ④�
       assert.equal(count(html, 'data-discourse-mark-toggle='), 0, `${where}: 英語の目印の切り替え`)
       const shown = {
         prep: count(html, 'data-gendai-prep-guide='),
-        words: count(html, 'data-gendai-passage-text'),
+        words: count(html, 'data-gendai-plain-text'),
         svoc: count(html, 'data-gendai-structure='),
         check: count(html, 'data-gendai-step-check'),
       }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-25T15:56:49.258Z",
+  "auditedAt": "2026-12-26T02:15:38.603Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "45eb5b8ecc0b6893e05af2eea18dacf608f9543c0b879ee6ba128638b7b8bb53",
+    "sha256": "6e6b7b761bed7ce5acb93bbf4ef67c215f7b557140f97a9f82df0094b5f8eddf",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -354,11 +354,13 @@
       "tests/gendai-logic-figures.test.mjs",
       "tests/gendai-marks-dock.test.mjs",
       "tests/gendai-passage-width.test.mjs",
+      "tests/gendai-plain-text.test.mjs",
       "tests/gendai-rules-figures.test.mjs",
       "tests/gendai-rules.test.mjs",
       "tests/gendai-screens.test.mjs",
       "tests/gendai-steps.test.mjs",
       "tests/gendai-structure-diagrams.test.mjs",
+      "tests/gendai-structure-readings.test.mjs",
       "tests/gendai-underline-continuous.test.mjs",
       "tests/gendai-word-taps.test.mjs",
       "tests/grammar-choice-notes.test.mjs",

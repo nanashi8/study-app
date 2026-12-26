@@ -63,7 +63,7 @@ after(async () => {
 const settle = () => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 
 async function openPassage(passageId) {
-  await page.evaluate((id) => window.__marksDockTest.getState().navigate('gendaiLesson', { passageId: id }), passageId)
+  await page.evaluate((id) => window.__marksDockTest.getState().navigate('gendaiLesson', { passageId: id, readingView: 'svoc' }), passageId)
   await page.waitForSelector(`[data-gendai-lesson="${passageId}"] [data-gendai-passage-text]`, { timeout: 30_000 })
   // 2026-12-18 から本文の画面は ①準備 ②本文 ③構造 ④問題 の4段で、下部の枠は「段」が前に出る。左の切り替えで「記号」を選ぶ
   // （requests/2026-12-18-gendai-reading-structure.json）。
@@ -92,7 +92,7 @@ const measure = () => {
   const visibleKeys = [...box.querySelectorAll('[data-gendai-key]')].filter((node) => getComputedStyle(node).backgroundColor !== 'rgba(0, 0, 0, 0)').length
   // 論理の印の下線と札（2026-12-18 requests/2026-12-18-gendai-reading-structure.json）
   const visibleLogic = [...box.querySelectorAll('.gd-logic')].filter((node) => getComputedStyle(node).borderBottomColor !== 'rgba(0, 0, 0, 0)').length
-    + [...box.querySelectorAll('[data-gendai-logic-badge]')].filter((node) => getComputedStyle(node).visibility !== 'hidden').length
+    + [...box.querySelectorAll('[data-gendai-marked-text] [data-gendai-logic-badge]')].filter((node) => getComputedStyle(node).visibility !== 'hidden').length
   const dock = document.querySelector('[data-gendai-marks-slot] [data-gendai-marks-dock]')
   const toggles = Object.fromEntries([...(dock?.querySelectorAll('[data-gendai-dm-toggle]') ?? [])]
     .map((button) => [button.dataset.gendaiDmToggle, button.getAttribute('aria-pressed')]))
@@ -101,7 +101,7 @@ const measure = () => {
     const legend = document.querySelector('[data-gendai-dm-legend]')
     return Boolean(legend) && legend.getBoundingClientRect().bottom <= origin.top
   })()
-  return { positions, visibleShapes, visibleParens, visibleWaves, visibleKeys, visibleLogic, toggles, contentToggles, legendAbovePassage, all: { shapes: box.querySelectorAll('[data-dm-overlay] svg').length, parens: box.querySelectorAll('[data-gendai-example-paren]').length, waves: box.querySelectorAll('.gd-wavy').length, keys: box.querySelectorAll('[data-gendai-key]').length, logic: box.querySelectorAll('.gd-logic').length + box.querySelectorAll('[data-gendai-logic-badge]').length } }
+  return { positions, visibleShapes, visibleParens, visibleWaves, visibleKeys, visibleLogic, toggles, contentToggles, legendAbovePassage, all: { shapes: box.querySelectorAll('[data-dm-overlay] svg').length, parens: box.querySelectorAll('[data-gendai-example-paren]').length, waves: box.querySelectorAll('.gd-wavy').length, keys: box.querySelectorAll('[data-gendai-key]').length, logic: box.querySelectorAll('.gd-logic').length + box.querySelectorAll('[data-gendai-marked-text] [data-gendai-logic-badge]').length } }
 }
 
 const click = async (key) => {

@@ -21,6 +21,7 @@ import {
   gendaiTotalCharCount,
   materialTexts,
 } from '../../src/data/gendai/index.js'
+import { GENDAI_STRUCTURE_READINGS } from '../../src/data/gendai/structure-readings.js'
 
 export const SHEET_MAP_PATH = fileURLToPath(new URL('../../docs/audits/gendai-sheet-map.json', import.meta.url))
 
@@ -53,6 +54,10 @@ export function gendaiTexts() {
     rule.steps.forEach((step, index) => texts.push([`ルール ${rule.id} steps[${index}]`, step]))
     texts.push([`ルール ${rule.id} example`, `${rule.example.text}${rule.example.reading}`])
     texts.push([`ルール ${rule.id} caution`, rule.caution])
+  }
+  for (const [id, readings] of Object.entries(GENDAI_STRUCTURE_READINGS)) {
+    readings.blocks.forEach((block, index) => texts.push([`構造 ${id} まとまり${index + 1}`, `${block.how}\n${block.get}`]))
+    readings.claim.forEach((step, index) => texts.push([`構造 ${id} たどり方${index + 1}`, step.text]))
   }
   for (const passage of GENDAI_PASSAGES) {
     texts.push([`本文 ${passage.id} title`, passage.title])
