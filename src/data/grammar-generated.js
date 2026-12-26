@@ -244,11 +244,11 @@ const TIME_PREPOSITIONS = [
     in: 'in は月・季節に使う。曜日の前には on。',
     by: 'by Monday は「月曜日までに」で、「月曜日に集まる」の意味にならない。',
   }],
-  ['The game is scheduled ___ Tuesday.', 'on', ['on', 'in', 'at', 'to'], 'その試合は火曜日に予定されています。', {
+  ['The game will be played ___ Tuesday.', 'on', ['on', 'in', 'at', 'to'], 'その試合は火曜日に行われます。', {
     on: '曜日（Tuesday）の前には on を置く。',
     in: 'in は月・季節に使う。曜日の前には on。',
     at: 'at は時刻に使う。曜日の前には on。',
-    to: 'scheduled to Tuesday とは言わない。「火曜日に」は on Tuesday。',
+    to: 'to は向かう先を表し、試合をする日を示せない。「火曜日に」は on Tuesday。',
   }],
   ['The library is closed ___ Sunday.', 'on', ['on', 'at', 'in', 'from'], 'その図書館は日曜日に休館です。', {
     on: '曜日（Sunday）の前には on を置く。',
@@ -274,7 +274,7 @@ const TIME_PREPOSITIONS = [
     in: 'in は月だけ（in August）のときに使う。日付まで言うときは on。',
     by: 'by August 3 は「8月3日までに」で、「8月3日に開かれる」の意味にならない。',
   }],
-  ['The exam is scheduled ___ May 15.', 'on', ['on', 'in', 'at', 'during'], 'その試験は5月15日に予定されています。', {
+  ['The exam will be held ___ May 15.', 'on', ['on', 'in', 'at', 'during'], 'その試験は5月15日に行われます。', {
     on: '日付（May 15）の前には on を置く。',
     in: 'in は月だけ（in May）のときに使う。日付まで言うときは on。',
     at: 'at は時刻に使う。日付の前には on。',
@@ -538,7 +538,7 @@ const WH_CASES = [
 const WH_CONTEXTS = Object.freeze({
   Where: [['after school', '放課後'], ['on weekends', '週末は'], ['with your team', 'チームと一緒のとき'], ['during vacation', '休暇中は']],
   When: [['this week', '今週'], ['on school days', '登校日には'], ['during summer', '夏の間は'], ['after the holidays', '休暇後は']],
-  Who: [['right now', '今'], ['in your family', '家族の中で'], ['among these artists', 'この芸術家たちの中で'], ['this year', '今年']],
+  Who: [['right now', '今'], ['in Japan', '日本で'], ['these days', '最近'], ['this year', '今年']],
   Why: [['right now', '今'], ['in this photograph', 'この写真で'], ['during the lesson', '授業中に'], ['today', '今日']],
   Which: [['this year', '今年'], ['at school', '学校で'], ['for next term', '来学期に向けて'], ['among these three', 'この3教科の中で']],
   Whose: [['near the door', 'ドアの近く'], ['under the desk', '机の下'], ['in the hallway', '廊下'], ['on the bus', 'バス']],
@@ -1413,6 +1413,14 @@ const DURATION_STATES = [
   ['teach', 'taught', 'at our school', '私たちの学校で教えて', 'eight years'],
 ]
 
+// can の文は「利用されることができます」と訳すと日本語にならないので、自然な言い方を1文ずつ書く。
+const PASSIVE_CAN_JA = Object.freeze({
+  1: '利用できます',
+  3: '栽培できます',
+  4: '訪れることができます',
+  16: '販売できます',
+})
+
 const PASSIVE_EVENTS = [
   ['The classroom', 'その教室', 'is', 'cleaned', 'the students', '生徒たち', 'every Friday', '毎週金曜日に', '掃除されます'],
   ['This bridge', 'この橋', 'is', 'used', 'many commuters', '多くの通勤者', 'every day', '毎日', '利用されます'],
@@ -1562,7 +1570,7 @@ const AS_COMPARISON_CASES = [
   ['This suitcase is three times as ___ as my backpack.', 'heavy', ['heavy', 'heavier', 'heaviest', 'more heavy'], 'このスーツケースは私のリュックの3倍の重さです。'],
   ['The main hall is twice as ___ as this classroom.', 'wide', ['wide', 'wider', 'widest', 'more wide'], '大広間はこの教室の2倍の幅があります。'],
   ['The new pool is twice as ___ as the old one.', 'deep', ['deep', 'deeper', 'deepest', 'more deep'], '新しいプールは古いプールの2倍の深さです。'],
-  ['Mount A is three times as ___ as that hill.', 'high', ['high', 'higher', 'highest', 'more high'], 'エー山はあの丘の3倍の高さです。'],
+  ['This mountain is three times as ___ as that hill.', 'high', ['high', 'higher', 'highest', 'more high'], 'この山はあの丘の3倍の高さです。'],
   ['This textbook is twice as ___ as the workbook.', 'thick', ['thick', 'thicker', 'thickest', 'more thick'], 'この教科書は問題集の2倍の厚さです。'],
   ['The new bridge is twice as ___ as the old bridge.', 'strong', ['strong', 'stronger', 'strongest', 'more strong'], '新しい橋は古い橋の2倍の強度があります。'],
   ['The conference room is three times as ___ as this room.', 'large', ['large', 'larger', 'largest', 'more large'], '会議室はこの部屋の3倍の広さです。'],
@@ -1571,7 +1579,7 @@ const AS_COMPARISON_CASES = [
   ['This screen is twice as ___ as my phone screen.', 'wide', ['wide', 'wider', 'widest', 'more wide'], 'この画面は携帯電話の画面の2倍の幅があります。'],
   ['The winter coat is twice as ___ as this jacket.', 'heavy', ['heavy', 'heavier', 'heaviest', 'more heavy'], 'その冬用コートはこの上着の2倍の重さです。'],
   ['The city park is three times as ___ as our schoolyard.', 'large', ['large', 'larger', 'largest', 'more large'], '市立公園は校庭の3倍の広さです。'],
-  ['This candle burns twice as ___ as the small one.', 'bright', ['bright', 'brighter', 'brightest', 'more bright'], 'このろうそくは小さいものの2倍明るく燃えます。'],
+  ['This candle is twice as ___ as the small one.', 'bright', ['bright', 'brighter', 'brightest', 'more bright'], 'このろうそくは小さいものの2倍の明るさです。'],
   ['The new elevator moves twice as ___ as the old one.', 'fast', ['fast', 'faster', 'fastest', 'more fast'], '新しいエレベーターは古いものの2倍の速さで動きます。'],
   ['The science building is four times as ___ as the old lab.', 'large', ['large', 'larger', 'largest', 'more large'], '理科棟は古い実験室の4倍の広さです。'],
 ]
@@ -1685,7 +1693,7 @@ const THREE_FAMILIES = [
         q: `${objectEn} ${modal} ___ ${pp} ${timeEn}.`,
         choices: ['be', 'been', 'being', 'is'],
         answer: 'be',
-        ja: `${objectJa}は${timeJa}${modal === 'must' ? `${jaCore}なければなりません` : modal === 'should' ? `${jaCore}るべきです` : modal === 'can' ? `${jaCore}ることができます` : modal === 'may' ? `${jaCore}るかもしれません` : jaPassive}。`,
+        ja: `${objectJa}は${timeJa}${modal === 'must' ? `${jaCore}なければなりません` : modal === 'should' ? `${jaCore}るべきです` : modal === 'can' ? PASSIVE_CAN_JA[index] : modal === 'may' ? `${jaCore}るかもしれません` : jaPassive}。`,
         notes: {
           be: `${modal} の後ろは原形なので、be＋過去分詞（be ${pp}）の受け身にする。`,
           been: `${modal} の後ろに過去分詞の been を直接置くことはできない。`,
@@ -2455,7 +2463,9 @@ const PRE2_FAMILIES = [
     build: ([[placeEn, placeJa, clauseEn, clauseJa], lead]) => ({
       q: `${lead} ${placeEn} in ___ ${clauseEn}.`,
       choices: ['which', 'that', 'what', 'where'], answer: 'which',
-      ja: `${lead === 'We visited' ? '私たちが訪れたのは' : lead === 'That is' ? 'あちらが' : 'こちらが'}${clauseJa}${placeJa}です。`,
+      ja: lead === 'We visited'
+        ? `私たちは、${clauseJa.replace(/^私たちが/, '')}${placeJa.replace(/^その/, '')}を訪れました。`
+        : `${lead === 'That is' ? 'あそこ' : 'ここ'}は${clauseJa}${placeJa.replace(/^その/, '')}です。`,
       notes: {
         which: `前置詞 in の直後で、物（${placeEn}）を指すので which。`,
         that: '前置詞の直後に that は置けない。',

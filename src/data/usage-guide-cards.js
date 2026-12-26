@@ -56,7 +56,7 @@ export const USAGE_GUIDE_CARDS = [
       { term: 'large', rule: '数・量・面積・服のサイズ（a large number of / a large population）', example: 'The city has a large population.', ja: 'その市は人口が多い。' },
       { term: 'loud', rule: '音・声が大きい', example: 'Please don’t speak in a loud voice.', ja: '大きな声で話さないでください。' },
     ],
-    preferred: { avoid: 'a big voice / a big population', use: 'a loud voice / a large population', reason: '声の大きさは loud、人口や数量の多さは large で言う。' },
+    preferred: { avoid: 'Don’t speak in a big voice.', use: 'Don’t speak in a loud voice.', reason: '声や音の大きさは loud で言う。人口や数量の多さは、ふつう large を使い、a large population（多くの人口）のように言う。' },
   },
   {
     id: 'dark-thick-strong',
@@ -364,7 +364,7 @@ export const USAGE_GUIDE_CARDS = [
       { term: 'memorize', rule: '言葉・数字などを暗記する', example: 'I memorized ten new words today.', ja: '今日は新しい単語を10個暗記した。' },
       { term: 'remember', rule: '覚えている・思い出す（remember doing／remember to do）', example: 'I remember meeting her before.', ja: '以前に彼女に会ったことを覚えている。' },
     ],
-    preferred: { avoid: 'Please remember these words by tomorrow.', use: 'Please memorize these words by tomorrow.', reason: '「(これから)覚える・暗記する」は memorize か learn。remember は「覚えている」状態や「思い出す」。' },
+    preferred: { avoid: 'I remembered twenty words for the test last night.（ゆうべ20語を暗記した）', use: 'I memorized twenty words for the test last night.', reason: '新しく「暗記する」は memorize か learn。remember は「覚えている」「思い出す」なので、この文では「20語を思い出した」の意味になる。' },
   },
   {
     id: 'loud-noisy',
@@ -1182,7 +1182,7 @@ export const USAGE_GUIDE_CARDS = [
       { term: 'persuade', rule: 'persuade＋人＋to do（説得して〜させる）', example: 'She persuaded her father to buy a new car.', ja: '彼女は父を説得して新しい車を買わせた。' },
       { term: 'convince', rule: 'convince＋人＋that 〜／of 〜（〜だと納得させる）', example: 'He convinced me that he was telling the truth.', ja: '彼は本当のことを言っていると私を納得させた。' },
     ],
-    preferred: { avoid: 'I persuaded him that I was right.', use: 'I convinced him that I was right.', reason: '「正しいと納得させる」のは convince。persuade は「〜するよう説得する」が中心。' },
+    preferred: { avoid: 'I persuaded him to go, but he didn’t go.', use: 'I tried to persuade him to go, but he didn’t go.', reason: 'persuade は「説得して、実際にそうさせる」まで表す。説得したが動かなかったときは try to persuade（説得しようとする）と言う。「〜だと納得させる」は convince がふつうで、あとに人と that（〜ということ）の文を続ける（persuade もこの形で使われる）。' },
   },
   {
     id: 'stare-gaze-glare-glance',
@@ -1314,7 +1314,7 @@ export const USAGE_GUIDE_CARDS = [
       { term: 'in time', rule: '間に合って（in time for 〜）', example: 'We arrived in time for the movie.', ja: '私たちは映画に間に合った。' },
       { term: 'on time', rule: '予定の時刻どおりに', example: 'The train left on time.', ja: '電車は定刻に出発した。' },
     ],
-    preferred: { avoid: 'Hurry up, or you won’t be on time for school.', use: 'Hurry up, or you won’t be in time for school.', reason: '「間に合う」は in time (for 〜)。on time は予定の時刻ちょうどであること。' },
+    preferred: { avoid: 'The train left in time.（定刻に出発した）', use: 'The train left on time.', reason: '「定刻に」は on time。in time は「（〜に）間に合って」で、in time for the movie のように使う。' },
   },
   {
     id: 'catch-have-a-cold',

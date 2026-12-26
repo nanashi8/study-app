@@ -229,7 +229,7 @@ export const GRAMMAR_UNIT_FORMATS_PRE2 = unitFormats('pre2', [
     unit: 'gref_pre2_tooenough',
     order: [
       ['enough は形容詞の後ろ', 'The soup is cool enough for the baby to eat.', 'スープは赤ちゃんが食べられるほどさめています。', 'enough は形容詞の後ろに置く。だれにとってかは for 人 で to の前に示す。'],
-      ['too 〜 to … で打ち消す', 'The music was too loud to enjoy.', 'その音楽は大きすぎて楽しめませんでした。', 'too＋形容詞＋to＋原形で「〜すぎて…できない」。主語が drink の目的語なので、最後に it は置かない。'],
+      ['too 〜 to … で打ち消す', 'The music was too loud to enjoy.', 'その音楽は大きすぎて楽しめませんでした。', 'too＋形容詞＋to＋原形で「〜すぎて…できない」。主語 The music が enjoy の目的語にあたるので、最後に it は置かない。'],
     ],
     usage: [
       ['confusable', '熱すぎて食べられないは too hot', 'This soup is too ___ to eat right now.', ['hot', 'warm', 'high', 'strong'], 'hot', 'このスープは熱すぎて今は食べられません。', '食べ物や飲み物の温度が高いことは hot で表す。ほどよく温かいことを表す warm と使い分ける。', [
@@ -280,16 +280,16 @@ export const GRAMMAR_UNIT_FORMATS_PRE2 = unitFormats('pre2', [
       ['so that＋主語＋can', 'Write clearly so that everyone can read it.', 'みんなが読めるように、はっきり書いてください。', '目的の主語が文の主語とちがうときは so that＋主語＋can / will の形にする。'],
     ],
     usage: [
-      ['setPhrase', 'so as not to の語順', 'We left early so as ___ to miss the bus.', ['not', 'don’t', 'no', 'never'], 'not', '私たちはバスに乗り遅れないように早く出ました。', 'so as to＋原形 を打ち消すときは、not を to の直前に置いて so as not to＋原形 にする。', [
+      ['setPhrase', 'so as not to の語順', 'We left early so as ___ to miss the bus.', ['not', 'don’t', 'no', 'without'], 'not', '私たちはバスに乗り遅れないように早く出ました。', 'so as to＋原形 を打ち消すときは、not を to の直前に置いて so as not to＋原形 にする。', [
         'so as not to＋原形で「〜しないように」を表す。not は to の直前に置く。',
         'don’t は命令文や一般動詞の否定に使う語で、so as のあとには置けない。',
         'no は名詞の前に置く語で、to＋原形を打ち消す働きはない。',
-        'so as never to も使えなくはないが、ここでは決まった形の so as not to を使う。',
+        'without は後ろに名詞や動名詞を置く前置詞で、to＋原形の前には置けない。',
       ]],
-      ['setPhrase', '目的をつなぐのは so that', 'Speak slowly ___ that everyone can follow you.', ['so', 'such', 'in order', 'as'], 'so', 'みんながついていけるように、ゆっくり話してください。', '目的を表すまとまりは so that＋主語＋can の形にする。such that や in order that とは言いかえない。', [
+      ['setPhrase', '目的をつなぐのは so that', 'Speak slowly ___ that everyone can follow you.', ['so', 'such', 'in order to', 'as'], 'so', 'みんながついていけるように、ゆっくり話してください。', '目的を表すまとまりは so that＋主語＋can の形にする。in order that＋主語＋can も同じ意味のかたい言い方だが、such that では目的を表せない。', [
         'so that＋主語＋can で「〜できるように」と目的を表す。',
         'such that は「そのような〜」を表す別の言い方で、目的を表す形ではない。',
-        'in order that も使えるが、in order の後ろに that を続けるときは形が変わる。ここでは so that にする。',
+        'in order to のあとには動詞の原形が続く。that＋主語＋動詞は続けられない。',
         'as that という結び付きはない。',
       ]],
       ['confusable', '目をさまさせるは wake', 'She moved quietly in order not to ___ the baby.', ['wake', 'rise', 'stand', 'grow'], 'wake', '彼女は赤ちゃんを起こさないように静かに動きました。', 'wake＋人 で「人を起こす」。自分が起きることを表す get up や rise と使い分ける。', [
@@ -338,7 +338,7 @@ export const GRAMMAR_UNIT_FORMATS_PRE2 = unitFormats('pre2', [
       ['名詞を後ろから説明する過去分詞', 'The letters written in pencil were hard to read.', 'えんぴつで書かれた手紙は読みにくかったです。', '手紙は「書かれる」側なので過去分詞 written を使い、2語以上なので The letters の後ろに置く。'],
     ],
     usage: [
-      ['verbForm', '目的語が「される」側なら過去分詞', 'He left the window ___ all night.', ['open', 'opening', 'to open', 'opens'], 'open', '彼は一晩中、窓を開けたままにしておきました。', 'leave＋目的語＋補語で「〜を…のままにする」。窓の状態を表す open を補語に置く。', [
+      ['verbForm', 'leave＋目的語＋状態を表す形容詞', 'He left the window ___ all night.', ['open', 'opening', 'to open', 'opens'], 'open', '彼は一晩中、窓を開けたままにしておきました。', 'leave＋目的語＋補語で「〜を…のままにする」。窓の状態を表す open を補語に置く。', [
         'the window＝open の関係になるので、状態を表す open を置く。',
         'opening では窓が自分で開けていることになり、意味が通らない。',
         'to open では「開けるために」となり、状態を表す形にならない。',
@@ -460,11 +460,11 @@ export const GRAMMAR_UNIT_FORMATS_PRE2 = unitFormats('pre2', [
       ['自分の持ち物に説明を足す', 'My bicycle, which I bought in May, was stolen yesterday.', '私の自転車は5月に買ったのですが、昨日ぬすまれました。', 'どれかが決まっている物に説明を足す形。継続用法の which は省略できない。'],
     ],
     usage: [
-      ['verbNoun', '開館するは open', 'This shop, which ___ last year, is very popular.', ['opened', 'wore', 'washed', 'wrote'], 'opened', 'この店は去年開店したのですが、とても人気があります。', 'open は店や施設が「開く・開店する」ことを表す。身に着ける wear などとは使う場面がちがう。過去の文なので opened にする。', [
+      ['verbNoun', '開店するは open', 'This shop, which ___ last year, is very popular.', ['opened', 'wore', 'washed', 'wrote'], 'opened', 'この店は去年開店したのですが、とても人気があります。', 'open は店や施設が「開く・開店する」ことを表す。身に着ける wear などとは使う場面がちがう。過去の文なので opened にする。', [
         'open は店が営業を始めることを表す。The shop opened last year. のように使う。',
-        'wear は身に着けることを表し、施設には使わない。',
-        'wash は「洗う」で、開館する意味にならない。',
-        'write は「書く」で、開館する意味にならない。',
+        'wear は「身に着けている」で、開店する意味にならない。',
+        'wash は「洗う」で、開店する意味にならない。',
+        'write は「書く」で、開店する意味にならない。',
       ]],
       ['adjPrep', '〜で有名だは be famous for', 'This town, which is famous ___ its old temples, attracts many visitors.', ['for', 'to', 'with', 'at'], 'for', 'この町は古い寺で有名なのですが、多くの観光客を引きつけています。', 'be famous for 〜 で「〜で有名だ」。有名になった理由を for で示す。', [
         'be famous for 〜 で「〜で有名だ」。有名さの理由は for で示す。',
@@ -472,7 +472,7 @@ export const GRAMMAR_UNIT_FORMATS_PRE2 = unitFormats('pre2', [
         'famous with 〜 という結び付きはない。',
         'famous at 〜 という結び付きもない。',
       ]],
-      ['phrasal', 'こわれるは break down', 'My laptop, which I bought last year, has already ___ down.', ['broken', 'fallen', 'taken', 'put'], 'broken', '私のノートパソコンは去年買ったのですが、もう故障しました。', 'break down で「（機械が）こわれる・故障する」という決まった結び付きになる。過去の文なので broken にする。', [
+      ['phrasal', 'こわれるは break down', 'My laptop, which I bought last year, has already ___ down.', ['broken', 'fallen', 'taken', 'put'], 'broken', '私のノートパソコンは去年買ったのですが、もう故障しました。', 'break down で「（機械が）こわれる・故障する」という決まった結び付きになる。has のあとの完了形なので過去分詞 broken にする。', [
         'break down で「故障する」。機械が動かなくなることを表す。',
         'fall down は「倒れる・転ぶ」で、機械の故障を表さない。',
         'take down は「取りはずす・書きとめる」で、故障の意味にならない。',
@@ -540,8 +540,8 @@ export const GRAMMAR_UNIT_FORMATS_PRE2 = unitFormats('pre2', [
         'whose は後ろに名詞を続けて持ち主を表す語で、ここでは合わない。',
         'where は場所を説明する語で、本の説明には使えない。',
       ]],
-      ['What で始まる主語は単数扱い', 'What he said ___ everyone in the room.', ['surprised', 'surprise', 'were surprising', 'have surprised'], 'surprised', '彼が言ったことは、部屋にいたみんなを驚かせました。', 'What 〜 のまとまりは1つの事がらを表すので、動詞は単数に合わせて surprised にする。', [
-        'What he said は1つの事がらなので、動詞は単数に合わせて surprised とする。',
+      ['What で始まる主語は単数扱い', 'What he said ___ everyone in the room.', ['surprised', 'surprise', 'were surprising', 'have surprised'], 'surprised', '彼が言ったことは、部屋にいたみんなを驚かせました。', 'What 〜 のまとまりは1つの事がらを表すので、動詞は単数に合わせる。surprise・were・have は複数の主語に使う形なので、過去形の surprised を選ぶ。', [
+        '過去形 surprised は、1つの事がらを表す What he said のあとにそのまま置ける。',
         'surprise は主語が複数のときの形で、What 〜 の主語には合わない。',
         'were は複数の主語に使う形で、What 〜 のまとまりには合わない。',
         'have surprised は主語が複数のときの形で、この主語には has を使う。',
@@ -652,7 +652,7 @@ export const GRAMMAR_UNIT_FORMATS_PRE2 = unitFormats('pre2', [
         'drive は車を運転することを表す。',
         'ride は自転車や馬にまたがって乗ることを表す。',
       ]],
-      ['verbNoun', '時間があるは have time', 'If I ___ more time, I would help you.', ['had', 'made', 'took', 'did'], 'had', 'もっと時間があれば、あなたを手伝えるのに。', 'have time で「時間がある」という決まった結び付きになる。事実とちがう想像なので過去形 had にする。', [
+      ['verbNoun', '時間があるは have time', 'If I ___ more time, I would help you.', ['had', 'made', 'took', 'did'], 'had', 'もっと時間があれば、あなたを手伝うのに。', 'have time で「時間がある」という決まった結び付きになる。事実とちがう想像なので過去形 had にする。', [
         'have time で「時間がある」。事実とちがう想像なので過去形 had にする。',
         'make time は「時間をつくる」で、時間がある状態を表さない。',
         'take time は「時間がかかる」で、意味がちがう。',
@@ -676,7 +676,7 @@ export const GRAMMAR_UNIT_FORMATS_PRE2 = unitFormats('pre2', [
         '条件を表す if の中は、未来のことでも現在形 rains にする。',
         'if の中では will を使わない。',
         'rained と過去形にすると、事実とちがう想像を表す形になり will とつり合わない。',
-        'would rain も想像を表す形で、will stay とつり合わない。',
+        'would rain も想像を表す形で、will cancel とつり合わない。',
       ]],
       ['帰結は would・could＋原形', 'If I had more time, I ___ help you.', ['could', 'can', 'will', 'am'], 'could', 'もっと時間があれば、あなたを手伝えるのに。', '事実とちがう想像の帰結は would / could＋動詞の原形にする。can・will は使わない。', [
         '事実とちがう想像の帰結なので、could＋原形にする。',

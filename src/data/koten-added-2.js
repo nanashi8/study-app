@@ -276,7 +276,7 @@ export const KOTEN_ADDED_2 = [
     background: null },
   { word: 'なじかは', kana: 'なじかは', kanji: '', pos: '副', category: 'teido', level: 'advanced',
     meanings: ['どうして', 'どうして…か、いや…ない'],
-    note: '「なにしにかは」がつまった語。反語で使うことが多い。',
+    note: '「なにしかは」が変化した語。反語で使うことが多い。',
     example: { ja: 'なじかは疑ふべき', gendai: 'どうして疑うことがあろうか、いや疑うはずがない' },
     background: null },
   { word: 'いかでか', kana: 'いかでか', kanji: '如何でか', pos: '副', category: 'teido', level: 'standard',

@@ -22,7 +22,7 @@ export const GRAMMAR_UNIT_FORMATS_2 = unitFormats('2', [
         'be clear of 〜 は「〜がない状態だ」という別の意味になる。',
         'be sure of 〜 は「〜を確信している」で、気づいているという意味にならない。',
       ]],
-      ['verbNoun', '決定を下すは make a decision', 'They have already ___ a decision about the plan.', ['made', 'done', 'given', 'kept'], 'made', '彼らはその計画についてすでに決定を下しました。', 'make a decision で「決定を下す」という決まった結び付きになる。過去の文なので made にする。', [
+      ['verbNoun', '決定を下すは make a decision', 'They have already ___ a decision about the plan.', ['made', 'done', 'given', 'kept'], 'made', '彼らはその計画についてすでに決定を下しました。', 'make a decision で「決定を下す」という決まった結び付きになる。have のあとの完了形なので過去分詞 made にする。', [
         'make a decision で「決定を下す」。決めることは make で表す。',
         'do a decision という結び付きはない。',
         'give a decision という結び付きはふつう使わない。',
@@ -166,7 +166,7 @@ export const GRAMMAR_UNIT_FORMATS_2 = unitFormats('2', [
     unit: 'gref_2_perfinf',
     order: [
       ['seem to have＋過去分詞', 'She seems to have lost her train ticket.', '彼女は電車の切符をなくしてしまったようです。', '文の動詞 seems より前に起きたことを表すので、to have＋過去分詞にする。'],
-      ['be said to have＋過去分詞', 'She is believed to have written that letter.', '彼女がその手紙を書いたと信じられています。', '信じられている内容が前のことなので、to have＋過去分詞にする。'],
+      ['be believed to have＋過去分詞', 'She is believed to have written that letter.', '彼女がその手紙を書いたと信じられています。', '信じられている内容が前のことなので、to have＋過去分詞にする。'],
       ['I am sorry to have＋過去分詞', 'I am sorry to have troubled you so much.', 'たいへんご迷惑をおかけして申し訳ありません。', '謝っている今より前のことなので、to have＋過去分詞にして時の前後をはっきりさせる。'],
     ],
     usage: [
@@ -327,7 +327,7 @@ export const GRAMMAR_UNIT_FORMATS_2 = unitFormats('2', [
         'make silent では「静かにさせる」となり、目的語が必要になる。',
         'take silent という結び付きはない。',
       ]],
-      ['phrasal', '書きとめるは write down', 'Having ___ down the address, he left the office.', ['written', 'spoken', 'said', 'told'], 'written', '住所を書きとめてから、彼は事務所を出ました。', 'write down 〜 で「〜を書きとめる」という決まった結び付きになる。過去の文なので written にする。', [
+      ['phrasal', '書きとめるは write down', 'Having ___ down the address, he left the office.', ['written', 'spoken', 'said', 'told'], 'written', '住所を書きとめてから、彼は事務所を出ました。', 'write down 〜 で「〜を書きとめる」という決まった結び付きになる。Having のあとなので過去分詞 written にする。', [
         'write down で「書きとめる」。紙に記すことを表す。',
         'speak down という結び付きはない。',
         'say down という結び付きもない。',
@@ -485,11 +485,11 @@ export const GRAMMAR_UNIT_FORMATS_2 = unitFormats('2', [
         'whom は人を受ける語で、books には使えない。',
         'what は先行詞をふくむ語なので、この形には入らない。',
       ]],
-      ['none of which は単数扱い', 'We reviewed three plans, none of which ___ realistic.', ['was', 'were', 'are', 'have been'], 'was', '私たちは3つの計画を検討しましたが、どれも現実的ではありませんでした。', 'none of 〜 は「どれも〜ない」を表し、かたい書き言葉では単数として扱うので was にする。', [
-        'none of which は単数として扱うので、was を使う。',
-        'were は複数の主語に使う形で、かたい書き言葉の none には合わない。',
-        'are は今のことを表す形で、過去の場面には合わない。',
-        'have been も今までのつながりを表す形で、過去の場面には合わない。',
+      ['none of which は単数扱い', 'We reviewed three plans, none of which ___ realistic.', ['was', 'being', 'be', 'to be'], 'was', '私たちは3つの計画を検討しましたが、どれも現実的ではありませんでした。', 'none of 〜 は「どれも〜ない」を表し、かたい書き言葉では単数として扱うので was にする。会話では were と複数で受けることもある。', [
+        'none of which が主語なので、時制のある動詞 was を続ける。かたい書き言葉では単数として扱う。',
+        'being は ing 形で、主語 none of which を受ける動詞にならない。',
+        'be は原形のままでは、主語 none of which を受ける動詞にならない。',
+        'to be は to＋原形で、主語 none of which を受ける動詞にならない。',
       ]],
     ],
   },
@@ -558,7 +558,7 @@ export const GRAMMAR_UNIT_FORMATS_2 = unitFormats('2', [
     choice: [
       ['過去の想像は had＋過去分詞', 'If I ___ the schedule, I would have arrived on time.', ['had known', 'knew', 'have known', 'would know'], 'had known', '予定を知っていたら、私は時間どおりに着いたのに。', '過去の事実とちがう想像では、If の中を had known と had＋過去分詞にする。', [
         '過去の事実とちがう想像なので、If の中は had known にする。',
-        'knew は今の事実とちがう想像に使う形で、would have acted とつり合わない。',
+        'knew は今の事実とちがう想像に使う形で、would have arrived とつり合わない。',
         'have known は今までのつながりを表す形で、この想像には合わない。',
         'If の中に would は置かない。',
       ]],
@@ -778,10 +778,10 @@ export const GRAMMAR_UNIT_FORMATS_2 = unitFormats('2', [
     unit: 'gref_2_inversion',
     order: [
       ['So＋助動詞＋主語', 'My sister enjoys classical music, and so does my father.', '姉はクラシック音楽を楽しんでおり、父もそうです。', 'So＋助動詞＋主語 で「〜もそうだ」を表す。前の文が一般動詞なので does を使う。'],
-      ['Only then＋助動詞＋主語', 'Only later did the team notice the mistake.', 'あとになって初めて、チームはその誤りに気づきました。', 'only をふくむ語句を前に出すと、後ろが〈助動詞＋主語＋動詞〉の順になる。'],
+      ['Only later＋助動詞＋主語', 'Only later did the team notice the mistake.', 'あとになって初めて、チームはその誤りに気づきました。', 'only をふくむ語句を前に出すと、後ろが〈助動詞＋主語＋動詞〉の順になる。'],
     ],
     usage: [
-      ['confusable', '変化を目にするは see', 'Never have I ___ such a sudden change.', ['seen', 'looked', 'watched', 'heard'], 'seen', 'こんなに急な変化を目にしたことはありません。', '変化や出来事を目にすることは see で表す。look・watch と使い分ける。過去の文なので seen にする。', [
+      ['confusable', '変化を目にするは see', 'Never have I ___ such a sudden change.', ['seen', 'looked', 'watched', 'heard'], 'seen', 'こんなに急な変化を目にしたことはありません。', '変化や出来事を目にすることは see で表す。look・watch と使い分ける。have のあとの完了形なので過去分詞 seen にする。', [
         'see は目に入ることを表す。see such a sudden change で「そんな変化を目にする」となる。',
         'look は「目を向ける」で、look at 〜 の形にする。',
         'watch は動いている物をじっと見ることを表し、変化そのものには使わない。',

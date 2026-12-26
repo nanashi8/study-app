@@ -88,7 +88,7 @@ const CHOICE_ROWS = [
   // 準2級
   ['gr_format_choice_pre2_01', 'pre2', '仮定法(基礎)', 'If I ___ you, I would ask the teacher.', ['were', 'am', 'was being', 'will be'], 'were', '私があなたなら先生に尋ねます。', '現在の事実に反する仮定なので If I were you の定型を使う。'],
   ['gr_format_choice_pre2_02', 'pre2', '分詞', 'The photos ___ at the event were shared online.', ['taken', 'taking', 'took', 'take'], 'taken', '行事で撮られた写真はオンラインで共有されました。', 'photos は「撮られる」側なので、過去分詞 taken が後ろから修飾する。'],
-  ['gr_format_choice_pre2_03', 'pre2', '関係副詞', 'This is the park ___ the festival is held.', ['where', 'which', 'when', 'who'], 'where', 'ここがその祭りの開かれる公園です。', '先行詞が場所で、後ろの文に場所を表す要素が欠けるため where を使う。'],
+  ['gr_format_choice_pre2_03', 'pre2', '関係副詞', 'This is the park ___ the festival is held.', ['where', 'which', 'when', 'who'], 'where', 'ここがその祭りの開かれる公園です。', '先行詞が場所で、後ろが主語も動詞もそろった文なので where を使う。'],
   ['gr_format_choice_pre2_04', 'pre2', 'too/enough', 'The box was light enough for Mina ___ alone.', ['to carry', 'carrying', 'carried', 'carry'], 'to carry', 'その箱はミナが一人で運べるほど軽かったです。', '形容詞 + enough + for 人 + to do の形なので to carry が入る。'],
   ['gr_format_choice_pre2_05', 'pre2', '使役・知覚', 'The coach made us ___ the plan again.', ['check', 'to check', 'checking', 'checked'], 'check', 'コーチは私たちに計画をもう一度確認させました。', 'make + 人 + 動詞原形で「人に〜させる」となるため check を使う。'],
 

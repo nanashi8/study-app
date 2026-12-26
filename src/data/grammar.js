@@ -140,7 +140,7 @@ export const GRAMMAR = [
 
   // ───────── 5級 追加 ─────────
   { id: 'gr_5_be_4', level: '5', topic: 'be動詞', q: '___ you a teacher? — Yes, I am.', choices: ['Are', 'Is', 'Am', 'Do'], answer: 'Are', explain: '主語 you の be動詞疑問文は Are で始める。', sentence: { en: 'Are you a teacher?', ja: 'あなたは先生ですか。' } },
-  { id: 'gr_5_art_1', level: '5', topic: '冠詞', q: 'I have ___ apple.', choices: ['an', 'a', 'the', 'any'], answer: 'an', explain: '母音で始まる語の前は a でなく an。', sentence: { en: 'I have an apple.', ja: '私はリンゴを1個持っています。' } },
+  { id: 'gr_5_art_1', level: '5', topic: '冠詞', q: 'I have ___ apple.', choices: ['an', 'a', 'the', 'any'], answer: 'an', explain: '母音の音で始まる語の前は a でなく an。', sentence: { en: 'I have an apple.', ja: '私はリンゴを1個持っています。' } },
   { id: 'gr_5_this_1', level: '5', topic: '指示語', q: '___ are my books.', choices: ['These', 'This', 'That', 'It'], answer: 'These', explain: '複数(books)を指すので These。', sentence: { en: 'These are my books.', ja: 'これらは私の本です。' } },
   { id: 'gr_5_wh_3', level: '5', topic: '疑問詞', q: '___ is that man? — He is my uncle.', choices: ['Who', 'What', 'Whose', 'Where'], answer: 'Who', explain: '人が誰かをたずねるときは Who。', sentence: { en: 'Who is that man?', ja: 'あの男性は誰ですか。' } },
   { id: 'gr_5_how_1', level: '5', topic: '疑問詞', q: '___ many pens do you have?', choices: ['How', 'What', 'How much', 'Which'], answer: 'How', explain: '数をたずねる how many。後ろは複数名詞。', sentence: { en: 'How many pens do you have?', ja: 'ペンを何本持っていますか。' } },
@@ -371,7 +371,7 @@ export const GRAMMAR = [
   // ── 5級 ──
   { id: 'gr_5_be_x1', level: '5', topic: 'be動詞', q: 'This ___ not my bag.', choices: ['is', 'are', 'am', 'do'], answer: 'is', explain: 'be動詞の否定は be動詞＋not。単数は is。', sentence: { en: 'This is not my bag.', ja: 'これは私のかばんではない。' } },
   { id: 'gr_5_verb_x1', level: '5', topic: '否定文・疑問文', q: 'He ___ not like fish.', choices: ['does', 'do', 'is', 'are'], answer: 'does', explain: '3単現の否定は does not＋原形。', sentence: { en: 'He does not like fish.', ja: '彼は魚が好きではない。' } },
-  { id: 'gr_5_pl_x1', level: '5', topic: '名詞の複数形', q: 'I have two ___.', choices: ['knives', 'knifes', 'knife', 'knifies'], answer: 'knives', explain: 'fで終わる語の複数は ves（knife→knives）。', sentence: { en: 'I have two knives.', ja: '私はナイフを2本持っている。' } },
+  { id: 'gr_5_pl_x1', level: '5', topic: '名詞の複数形', q: 'I have two ___.', choices: ['knives', 'knifes', 'knife', 'knifies'], answer: 'knives', explain: 'f・fe で終わる語の複数は、多くが ves になる（knife→knives）。', sentence: { en: 'I have two knives.', ja: '私はナイフを2本持っている。' } },
   { id: 'gr_5_pron_x1', level: '5', topic: '代名詞', q: 'Whose pen is this? — It’s ___.', choices: ['hers', 'her', 'she', 'his’'], answer: 'hers', explain: '「彼女のもの」は所有代名詞 hers。', sentence: { en: 'It’s hers.', ja: 'それは彼女のものです。' } },
   { id: 'gr_5_wh_x1', level: '5', topic: '疑問詞', q: '___ do you like, tea or coffee?', choices: ['Which', 'How', 'Who', 'Where'], answer: 'Which', explain: '限られた中から選ぶときは Which。', sentence: { en: 'Which do you like, tea or coffee?', ja: '紅茶とコーヒー、どちらが好きですか。' } },
   { id: 'gr_5_can_x1', level: '5', topic: '助動詞 can', q: 'I ___ swim at all.', choices: ['cannot', 'don’t', 'am not', 'isn’t'], answer: 'cannot', explain: 'can の否定は cannot（can’t）。', sentence: { en: 'I cannot swim at all.', ja: '私は全く泳げない。' } },

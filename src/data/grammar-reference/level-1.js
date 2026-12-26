@@ -122,7 +122,7 @@ export const GRAMMAR_REFERENCE_1 = [
         examples: [
           ['The letter need not have been so long; a note would have sufficed.', 'その手紙はあれほど長くする必要はなかったのに。短いメモで十分でした。'],
           ['The findings suggest that the policy may reduce inequality.', 'その調査結果は、その政策が不平等を減らす可能性を示唆しています。'],
-          ['Given the noise, he may well have misunderstood the question.', 'さわがしかったことを考えると、彼が質問を誤解したのももっともです。'],
+          ['Given the noise, he may well have misunderstood the question.', 'さわがしかったことを考えると、彼が質問を誤解した可能性は十分にあります。'],
           ['The rumor is unlikely to be true.', 'そのうわさは本当ではなさそうです。'],
         ],
       },
@@ -517,7 +517,7 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'superior は than ではなく to／all the＋比較級／打ち消しをそろえる no more A than B／BよりAが好きは prefer A to B。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'superior は than ではなく to／all the＋比較級／前後をそろって打ち消す no more 〜 than／BよりAが好きは prefer A to B。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This approach is superior to the previous one in accuracy.', 'この方法は正確さで前の方法より優れています。'],

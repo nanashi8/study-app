@@ -1417,7 +1417,7 @@ export const GRAMMAR_CHOICE_NOTES = freezeNotes({
     "in": "in Friday とは言わない。曜日には on を使う。",
   },
   "gr_pre2_prep_3": {
-    "until": "私が戻る「までずっと」待つので until。",
+    "until": "私が戻る「までずっと」待つので until。後ろに I come back という文が続くので、この until は接続詞。",
     "by": "by は「〜までに」と期限を表す。戻るまで待ち続けるので until。",
     "for": "for の後ろに主語と動詞のある文（I come back）は置けない。",
     "in": "in の後ろに主語と動詞のある文は置けない。",
@@ -2443,7 +2443,7 @@ export const GRAMMAR_CHOICE_NOTES = freezeNotes({
     "much as": "much as は「〜だけれども」を表す語句で、all the の後ろに置いても比較級にならない。「いっそう深刻」は all the more serious。",
   },
   "gr_more_1_compare_02": {
-    "less": "none the less＋形容詞＋for〜 で「〜だからといって少しも…でないわけではない」。",
+    "less": "none the less＋形容詞＋for〜 で「〜だからといって、…でなくなるわけではない」。",
     "more": "none the more convincing は「少しも説得力が増さない」となり、「劣るわけではない」の意味にならない。",
     "least": "none the の後ろは比較級（less・more など）。least は最上級で、この形には入らない。",
     "little": "none the の後ろは比較級。little はもとの形で、比較級の less にする必要がある。",
@@ -3429,7 +3429,7 @@ export const GRAMMAR_CHOICE_NOTES = freezeNotes({
   "gr_exam_eiken_pre2_difficulty_gerund_001": {
     "difficulty": "had の後ろに名詞 difficulty を置き、had difficulty＋-ing 形で「〜するのに苦労した」。",
     "difficult": "difficult は形容詞で、had の目的語にならない。",
-    "difficultly": "difficultly という語はない。",
+    "difficultly": "difficultly は副詞で（ふつうは使わず with difficulty と言う）、had の目的語にならない。",
     "difficulties to": "had difficulties to hearing とは言わない。difficulty の後ろに to は置かない。",
   },
   "gr_exam_eiken_pre2_difficulty_gerund_002": {
@@ -4333,13 +4333,13 @@ export const GRAMMAR_CHOICE_NOTES = freezeNotes({
     "since": "since は「〜以来」で過去の時点に使い、next Monday（これからの日）と合わない。",
   },
   "gr_exam_eiken_3_preposition_1_002": {
-    "until": "電車が来るまでずっと待ち続けたので、「〜までずっと」の until。",
+    "until": "電車が来るまでずっと待ち続けたので、「〜までずっと」の until。後ろに文が続くので、この until は接続詞。",
     "by": "by は「〜までに」という期限を表し、後ろに主語と動詞のある文は置かない（by the time なら使える）。",
     "during": "during は前置詞で、後ろに主語と動詞のある文は置かない。",
     "after": "after は「〜した後で」で、「電車が来るまで待った」の意味にならない。",
   },
   "gr_exam_eiken_3_preposition_1_003": {
-    "since": "has lived（現在完了）で、「5歳のときから」と始まりの時点を言うので since。",
+    "since": "has lived（現在完了）で、「5歳のときから」と始まりの時点を言うので since。後ろに文が続くので、この since は接続詞。",
     "for": "for は for ten years のように期間の長さに使い、後ろに文は置かない。",
     "until": "until は「〜までずっと」で、始まりの時点を表さない。",
     "during": "during は前置詞で、後ろに主語と動詞のある文は置かない。",
@@ -5211,7 +5211,7 @@ export const GRAMMAR_CHOICE_NOTES = freezeNotes({
   "gr_exam_eiken_2_comparison_advanced_1_008": {
     "most famous": "one of the＋最上級＋複数名詞で「最も〜なものの1つ」。famous は長い語なので most famous。",
     "more famous": "one of the の後ろは最上級。more famous は比較級。",
-    "famous": "one of the famous landmarks は「有名なランドマークの1つ」で、「最も有名な」の意味にならない。",
+    "famous": "one of the famous landmarks は「有名な名所の1つ」で、「最も有名な」の意味にならない。",
     "famousest": "famous に est は付けない。",
   },
   "gr_exam_eiken_2_comparison_advanced_1_009": {

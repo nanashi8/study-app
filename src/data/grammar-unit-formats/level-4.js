@@ -255,7 +255,7 @@ export const GRAMMAR_UNIT_FORMATS_4 = unitFormats('4', [
       ]],
       ['verbForm', 'finish のあとは動名詞', 'I finished ___ the book last night.', ['reading', 'to read', 'read', 'reads'], 'reading', '私は昨夜その本を読み終えました。', 'finish のあとに「〜すること」を置くときは動詞ing にして finish reading とする。to＋原形は続けられない。', [
         'finish のあとは動名詞。finish reading で「読み終える」となる。',
-        'finish のあとに to＋原形は置けない。to read を続ける動詞は want などにかぎられる。',
+        'finish のあとに to＋原形は置けない。to＋原形を続けるのは want（〜したい）や hope（〜を望む）など。',
         'finished read と過去形と原形を並べることはできない。',
         'reads は3人称単数のときの現在形で、finished のあとに続けることはできない。',
       ]],
@@ -586,7 +586,7 @@ export const GRAMMAR_UNIT_FORMATS_4 = unitFormats('4', [
         'voice は「声」で、目に見える景色を表さない。',
         'sound は「音」で、目に見える景色を表さない。',
       ]],
-      ['confusable', '速さは fast', 'How ___ that boy runs!', ['fast', 'tall', 'long', 'high'], 'fast', 'あの男の子はなんて速く走るのでしょう。', '走る速さは fast で表す。fast は形も副詞も同じ形で使う。', [
+      ['confusable', '速さは fast', 'How ___ that boy runs!', ['fast', 'tall', 'long', 'high'], 'fast', 'あの男の子はなんて速く走るのでしょう。', '走る速さは fast で表す。fast は形容詞も副詞も同じ形で使う。', [
         'run fast で「速く走る」。速さを表す語は fast。',
         'tall は背の高さを表す語で、走る速さを表さない。',
         'long は長さを表す語で、走る速さを表さない。',

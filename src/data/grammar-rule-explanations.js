@@ -53,7 +53,7 @@ export const GRAMMAR_RULE_EXPLANATIONS = Object.freeze({
   "代名詞は文中の働きで形が変わる。主語には主格、動詞・前置詞の後ろには目的格、名詞の前には所有格、名詞を省いて「〜のもの」と表すときは所有代名詞を使う。":
     "代名詞は、空所が文の中で何の働きをしているかを見て形を選ぶ。主語なら主格（he・they）、動詞や前置詞の後ろなら目的格（him・it・them）、後ろに名詞が続くなら所有格（his・their）、名詞を省いて「〜のもの」なら所有代名詞（his・theirs）。前に出た名詞が人か物か、単数か複数かで he・she・it・they を決める。",
   // 5級 冠詞
-  "母音で始まる語の前は a でなく an。":
+  "母音の音で始まる語の前は a でなく an。":
     "数えられる名詞が1つのときは a・an を付け、apple のように母音の音で始まる語の前では an を使う。「1個のりんご」なので an apple となる。",
   "太陽のように通常1つと考えるものには定冠詞 the を使う。":
     "sun（太陽）や moon（月）のように、1つしかないと分かっているものには the を付ける。「太陽は東から昇る」なので The sun となる。",
@@ -100,8 +100,8 @@ export const GRAMMAR_RULE_EXPLANATIONS = Object.freeze({
     "child（子ども）の複数形は、s を付けずに children という特別な形になる。three（3人の）の後ろなので複数形 children を使う。",
   "fish は単複同形（複数でも fish）。":
     "fish（魚）は、1匹でも複数でも同じ fish の形を使うのがふつう。many の後ろでも fish のままになる。",
-  "fで終わる語の複数は ves（knife→knives）。":
-    "knife（ナイフ）のように f・fe で終わる名詞の多くは、f・fe を v に変えて es を付け、knives とする（leaf → leaves も同じ）。",
+  "f・fe で終わる語の複数は、多くが ves になる（knife→knives）。":
+    "knife（ナイフ）のように f・fe で終わる名詞の多くは、f・fe を v に変えて es を付け、knives とする（leaf → leaves も同じ）。roof → roofs のように s を付けるだけの語もある。",
   "mouse の複数形は不規則に mice となる。":
     "mouse（ネズミ）の複数形は、s を付けずに mice という特別な形になる。Two（2匹の）の後ろなので mice を使う。",
   "2つ以上を表す数の後ろでは、数えられる名詞を複数形にする。":
@@ -1095,11 +1095,11 @@ export const GRAMMAR_RULE_EXPLANATIONS = Object.freeze({
   "if省略の倒置：Had＋S＋過分（=If S had done）。":
     "If I had known の if を省くと、Had を主語の前に出して Had I known〜 の語順になる。後半の would have told（教えただろうに）から、過去の事実とちがう仮定だとわかる。",
   "Were it not for 〜（〜がなければ）＝if省略倒置。":
-    "If it were not for〜（もし〜がなければ）の if を省くと、Were を主語の前に出して Were it not for〜 の語順になる。後半の could live（生きられるだろうに）と組み合わせて、今の事実とちがう仮定を表す。",
+    "If it were not for〜（もし〜がなければ）の if を省くと、Were を主語の前に出して Were it not for〜 の語順になる。後半の nothing could live（何も生きられないだろう）と組み合わせて、今の事実とちがう仮定を表す。",
   "would rather＋S＋仮定法過去（むしろ〜してほしい）。":
     "would rather＋主語＋過去形で「（むしろ）〜してほしい」と、相手にしてほしいことを遠回しに表す。今のことでも過去形を使うので、leave を left にする。",
   "But for 〜（〜がなければ）＝仮定法。帰結は could/would。":
-    "But for〜 は「〜がなければ」と、事実とちがう仮定を表す。空気がなければという仮定に対する結果なので、can の過去形 could を使って could survive（生きられないだろう）とする。",
+    "But for〜 は「〜がなければ」と、事実とちがう仮定を表す。空気がなければという仮定に対する結果なので、can の過去形 could を使う。no living thing could survive で「どんな生物も生きられないだろう」となる。",
   "If it were not for 〜 は「もし〜がなければ」という現在の反実仮想。":
     "If it were not for〜 で「もし（今）〜がなければ」を表す。今の事実とちがう仮定なので、主語 it でも be動詞は were を使い、後半は would be lost（道に迷っているだろう）となる。",
   "otherwise が「もしそうでなければ」という仮定の条件を含み、would have＋過去分詞を使う。":
@@ -1384,8 +1384,8 @@ export const GRAMMAR_RULE_EXPLANATIONS = Object.freeze({
     "not so much A as B で「A というよりむしろ B」を表す。前に not so much があるので、B の前には as を置く。",
   "all the more＋形容詞＋because ... で「…なのでなおさら〜」を表す。":
     "all the＋比較級＋because〜 で「〜なのでなおさら…」を表す。the の後ろには比較級を置くので、more important・more urgent のような形にする。",
-  "none the less＋形容詞＋for ... で「…だからといって少しも〜でないことはない」を表す。":
-    "none the less＋形容詞＋for〜 で「〜だからといって少しも…でないわけではない」を表す。簡潔だからといって説得力が劣るわけではない、となるので less を使う。",
+  "none the less＋形容詞＋for ... で「…だからといって〜でなくなるわけではない」を表す。":
+    "none the less＋形容詞＋for〜 で「〜だからといって、…でなくなるわけではない」を表す。簡潔だからといって説得力が劣るわけではない、となるので less を使う。",
   "superior はラテン語系の比較語で、比較対象の前に than ではなく to を使う。":
     "superior（〜より優れた）は、比べる相手の前に than ではなく to を置く。superior to the old one で「古い方法より優れている」となる。",
   "no more A than B の対応で「Bと同様にAでもない」という比較を作る。":
@@ -1471,7 +1471,7 @@ export const GRAMMAR_RULE_EXPLANATIONS = Object.freeze({
     "If I were you（もし私があなたなら）は、今の事実とちがう仮定を表す決まった言い方。仮定法過去では主語が I でも be動詞はふつう were を使い、後半は would＋動詞の原形になる。",
   "photos は「撮られる」側なので、過去分詞 taken が後ろから修飾する。":
     "過去分詞は、名詞の後ろに置いて「〜された」と説明できる。写真は「撮られる」側なので、take の過去分詞 taken を使う。The photos taken at the event までが主語で、文の動詞は were shared になる。",
-  "先行詞が場所で、後ろの文に場所を表す要素が欠けるため where を使う。":
+  "先行詞が場所で、後ろが主語も動詞もそろった文なので where を使う。":
     "関係副詞 where は、場所を表す先行詞の後ろに置き、「〜する（場所）」と説明する。the festival is held は欠けている語のない文で、「その公園で」祭りが開かれるという場所の関係なので where を使う。",
   "形容詞 + enough + for 人 + to do の形なので to carry が入る。":
     "形容詞＋enough＋for＋人＋to＋動詞の原形で「人が〜できるほど…だ」を表す。運ぶのは Mina なので、for Mina の後ろに to carry を置く。",

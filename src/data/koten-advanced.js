@@ -389,7 +389,7 @@ export const KOTEN_ADVANCED = [
   { word: 'まし', kana: 'まし', pos: '助動', category: 'kotoba',
     meanings: ['…ただろう', '…うかしら', '…すればよいのに'],
     note: '反実仮想・ためらいの意志・実現しにくい願望を表す。',
-    example: { ja: '翼あらば飛びまし', gendai: '翼があったなら飛んだだろうに' } },
+    example: { ja: '翼あらば飛ばまし', gendai: '翼があったなら飛んだだろうに' } },
   { word: 'じ', kana: 'じ', pos: '助動', category: 'kotoba',
     meanings: ['…ないだろう', '…まい'],
     note: '打消推量と打消意志。「む」の打消に当たる。',

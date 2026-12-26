@@ -280,7 +280,7 @@ export const GRAMMAR_UNIT_FORMATS_3 = unitFormats('3', [
         '先行詞 an uncle は人で、後ろの文の主語になるので who を使う。',
         'which は物を説明するときに使う。人を先行詞にすることはできない。',
         'whose は「〜の」と持ち主を表し、後ろに名詞を続ける。ここでは動詞が続くので合わない。',
-        'what は先行詞を含む語で、前に a friend のような名詞を置くことはできない。',
+        'what は先行詞を含む語で、前に an uncle のような名詞を置くことはできない。',
       ]],
       ['持ち主を表すのは whose', 'I met a boy ___ father is a pilot.', ['whose', 'who', 'which', 'that'], 'whose', '私は父親がパイロットである男の子に会いました。', 'whose＋名詞で「その〜が…である」と持ち主を表す。後ろに名詞が続く点でほかの関係代名詞とちがう。', [
         'whose＋名詞で持ち主を表す。whose father で「その男の子の父親」となる。',
@@ -324,7 +324,7 @@ export const GRAMMAR_UNIT_FORMATS_3 = unitFormats('3', [
       ]],
     ],
     choice: [
-      ['「〜している」は現在分詞', 'The girl ___ the piano is my cousin.', ['playing', 'played', 'plays', 'to play'], 'playing', 'ピアノをひいている女の子は私のいとこです。', '生徒は自分でテニスをしている側なので現在分詞 playing を使い、2語以上なので名詞の後ろに置く。', [
+      ['「〜している」は現在分詞', 'The girl ___ the piano is my cousin.', ['playing', 'played', 'plays', 'to play'], 'playing', 'ピアノをひいている女の子は私のいとこです。', '女の子は自分でピアノをひいている側なので現在分詞 playing を使い、2語以上なので名詞の後ろに置く。', [
         '女の子がピアノをひいている側なので、現在分詞 playing で後ろから説明する。',
         'played では「ひかれた」と受け身の関係になり、女の子の動作を表せない。',
         'plays を置くと文の動詞が2つになり、主語を説明するまとまりにならない。',
@@ -383,7 +383,7 @@ export const GRAMMAR_UNIT_FORMATS_3 = unitFormats('3', [
     usage: [
       ['adjPrep', '気持ちのあとは that＋文', 'I’m ___ that many people will use robots.', ['sure', 'surely', 'sureness', 'surer'], 'sure', '多くの人がロボットを使うようになると私は確信しています。', 'be sure that 〜 で「〜だと確信している」。that のあとには〈主語＋動詞〉の文を置く。', [
         'be sure that 〜 で「〜だと確信している」。sure は be動詞のあとに置く形容詞。',
-        'surely は「確かに」と文全体をやわらげる副詞で、be動詞のあとに置いて that 節を続ける形にはならない。',
+        'surely は「きっと・確かに」と文全体にかかる副詞で、be動詞のあとに置いて that 節を続ける形にはならない。',
         'sureness は名詞で、I’m sureness that 〜 という言い方はしない。',
         'surer は比較級で、比べる相手のないこの文には合わない。',
       ]],
@@ -573,7 +573,7 @@ export const GRAMMAR_UNIT_FORMATS_3 = unitFormats('3', [
         'am のあとに動詞の原形 ask を続けることはできない。',
         'did は過去の一般動詞を表す語で、ここでは「〜するのに」という想像を表せない。',
       ]],
-      ['I wish のあとの can は could に', 'I wish it ___ sunny today.', ['were', 'is', 'will be', 'be'], 'were', '今日が晴れだったらいいのに。', 'I wish のあとは今の事実とちがう想像なので、be動詞は主語に関係なく were にする。', [
+      ['I wish のあとの be動詞は were に', 'I wish it ___ sunny today.', ['were', 'is', 'will be', 'be'], 'were', '今日が晴れだったらいいのに。', 'I wish のあとは今の事実とちがう想像なので、be動詞は主語に関係なく were にする。', [
         'I wish のあとは事実とちがう想像なので、be動詞は were にする。',
         'is と現在形にすると、事実とちがう想像を表す形にならない。',
         'will be はこれから先のことを表す形で、I wish のあとには置かない。',

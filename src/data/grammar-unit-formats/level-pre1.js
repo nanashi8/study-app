@@ -143,10 +143,10 @@ export const GRAMMAR_UNIT_FORMATS_PRE1 = unitFormats('pre1', [
       ]],
     ],
     choice: [
-      ['受け身で前のことは Having been', '___ warned of the danger, the crew left the site.', ['Having been', 'Having', 'Being', 'Have been'], 'Having been', '危険を知らされていたので、作業員たちは現場を離れました。', '作業員は「知らされる」側で、しかも現場を離れるより前のことなので Having been＋過去分詞にする。', [
+      ['受け身で前のことは Having been', '___ warned of the danger, the crew left the site.', ['Having been', 'Having', 'To be', 'Have been'], 'Having been', '危険を知らされていたので、作業員たちは現場を離れました。', '作業員は「知らされる」側で、しかも現場を離れるより前のことなので Having been＋過去分詞にする。', [
         '受け身で、しかも文の動詞より前のことなので Having been warned とする。前に終わったことをはっきり示せる。',
         'Having warned では「作業員が警告した」という意味になってしまう。',
-        'Being warned でも意味は通るが、前に終わったことをはっきり示すのは Having been。',
+        'To be warned では「知らされるために」という目的になり、現場を離れた理由を表せない。',
         'Have been と原形で始めると命令文の形になってしまう。',
       ]],
     ],
@@ -212,15 +212,15 @@ export const GRAMMAR_UNIT_FORMATS_PRE1 = unitFormats('pre1', [
         'on は接している場所を表す語で、この形には合わない。',
         'for は目的や相手を表す語で、同時の様子を表せない。',
       ]],
-      ['verbNoun', '腕を組むは fold one’s arms', 'She stood there with her arms ___ across her chest.', ['folded', 'bent', 'closed', 'tied'], 'folded', '彼女は胸の前で腕を組んで立っていました。', 'fold one’s arms で「腕を組む」という決まった結び付きになる。過去の文なので folded にする。', [
+      ['verbNoun', '腕を組むは fold one’s arms', 'She stood there with her arms ___ across her chest.', ['folded', 'bent', 'closed', 'tied'], 'folded', '彼女は胸の前で腕を組んで立っていました。', 'fold one’s arms で「腕を組む」という決まった結び付きになる。腕は組まれる側なので過去分詞 folded にする。', [
         'fold one’s arms で「腕を組む」。腕を折り重ねることを fold で表す。',
         'bend は「曲げる」で、腕を組む決まった言い方にならない。',
         'close は「閉じる」で、腕には使わない。',
         'tie は「しばる」で、腕を組む意味にならない。',
       ]],
-      ['setPhrase', '手に持っては in one’s hand', 'She walked in with a letter in her ___.', ['hand', 'hands', 'arm', 'finger'], 'hand', '彼女は手紙を手に持って入ってきました。', 'in one’s hand で「手に持って」。1つの物を持つときは単数形 hand にする。', [
-        'in her hand で「手に持って」。1つの物を持つときは単数形にする。',
-        'in her hands は両手でかかえるときの言い方で、手紙1通にはふつう使わない。',
+      ['setPhrase', '手に持っては in one’s hand', 'She walked in with a letter in her ___.', ['hand', 'head', 'arm', 'finger'], 'hand', '彼女は手紙を手に持って入ってきました。', 'in one’s hand で「手に持って」。片手に持つときは単数形 hand、両手で持つときは in one’s hands になる。', [
+        'in her hand で「手に持って」。片手に持つときは単数形にする。',
+        'in her head では「頭の中に」となり、手に持つ意味にならない。',
         'in her arm では「うでの中に」となり、手に持つ意味にならない。',
         'in her finger では「指の中に」となり、意味が通らない。',
       ]],
@@ -244,7 +244,7 @@ export const GRAMMAR_UNIT_FORMATS_PRE1 = unitFormats('pre1', [
     unit: 'gref_pre1_chainrel',
     order: [
       ['who＋I think＋動詞', 'The man who I thought was honest lied to me.', '正直だと私が思っていた男性は、私にうそをつきました。', 'I thought を取りのぞくと who was honest となり、who が主語なので主格にする。'],
-      ['whom＋I believe＋主語＋動詞', 'That is the writer whom I believe the judges will choose.', 'あれは審査員が選ぶだろうと私が思う作家です。', 'I believe を取りのぞくと the committee will select 〜 となり、目的語が欠けるので目的格 whom にする。'],
+      ['whom＋I believe＋主語＋動詞', 'That is the writer whom I believe the judges will choose.', 'あれは審査員が選ぶだろうと私が思う作家です。', 'I believe を取りのぞくと the judges will choose 〜 となり、目的語が欠けるので目的格 whom にする。'],
       ['that＋experts say＋動詞', 'This is the method that experts say is most reliable.', 'これは専門家が最も信頼できると言う方法です。', 'experts say を取りのぞくと that is most reliable となり、主語が欠けるので主格でつなぐ。'],
     ],
     usage: [
@@ -274,7 +274,7 @@ export const GRAMMAR_UNIT_FORMATS_PRE1 = unitFormats('pre1', [
         'whose は後ろに名詞を続けて持ち主を表す語で、ここでは合わない。',
         'what は先行詞をふくむ語なので、the person のあとには置けない。',
       ]],
-      ['目的語が欠けるなら目的格', 'He is the writer ___ I believe the committee will support.', ['whom', 'who', 'whose', 'which'], 'whom', '彼は委員会が支持するだろうと私が思う作家です。', 'I believe を取りのぞくと honor の目的語が欠けるので、目的格の whom を使う。', [
+      ['目的語が欠けるなら目的格', 'He is the writer ___ I believe the committee will support.', ['whom', 'who', 'whose', 'which'], 'whom', '彼は委員会が支持するだろうと私が思う作家です。', 'I believe を取りのぞくと support の目的語が欠けるので、目的格の whom を使う。', [
         'support の目的語が欠けるので、目的格の whom を使う。',
         'who は主格で、目的語が欠けるこの文には合わない。',
         'whose は後ろに名詞を続ける語で、ここでは合わない。',
@@ -504,7 +504,7 @@ export const GRAMMAR_UNIT_FORMATS_PRE1 = unitFormats('pre1', [
         'take to light という結び付きもない。',
         'put to light という結び付きもない。',
       ]],
-      ['verbForm', 'experience は前置詞を置かない', 'Never before had the city ___ such a severe storm.', ['experienced', 'happened', 'occurred', 'arisen'], 'experienced', 'その市はそれほど激しい嵐を経験したことがありませんでした。', 'experience は目的語を直接置く動詞。happen・occur・arise は目的語を取らない。過去の文なので experienced にする。', [
+      ['verbForm', 'experience は前置詞を置かない', 'Never before had the city ___ such a severe storm.', ['experienced', 'happened', 'occurred', 'arisen'], 'experienced', 'その市はそれほど激しい嵐を経験したことがありませんでした。', 'experience は目的語を直接置く動詞。happen・occur・arise は目的語を取らない。had のあとの過去完了なので過去分詞 experienced にする。', [
         'experience such a storm で「そのような嵐を経験する」。目的語を直接置く。',
         'happen は「起こる」で、目的語を取らない。',
         'occur も「起こる」で、目的語を取らない。',
@@ -572,7 +572,7 @@ export const GRAMMAR_UNIT_FORMATS_PRE1 = unitFormats('pre1', [
         'since that という並べ方はしない。',
         'the reason を置くと that の前後のつながりが変わってしまう。',
       ]],
-      ['does＋原形で強める', 'The committee indeed ___ revise the proposal last month.', ['did', 'does', 'was', 'had'], 'did', '委員会は先月、確かに提案を見直しました。', 'did＋動詞の原形で動詞を強める。last month があるので過去形の did を使う。', [
+      ['did＋原形で強める', 'The committee indeed ___ revise the proposal last month.', ['did', 'does', 'was', 'had'], 'did', '委員会は先月、確かに提案を見直しました。', 'did＋動詞の原形で動詞を強める。last month があるので過去形の did を使う。', [
         '過去のことなので did を置き、そのあとを原形 revise にする。',
         'does は現在のことを表す形で、last month とは合わない。',
         'was のあとに動詞の原形 revise は続けられない。',
@@ -664,10 +664,10 @@ export const GRAMMAR_UNIT_FORMATS_PRE1 = unitFormats('pre1', [
       ['The＋比較級, the better', 'The earlier we start, the better.', '早く始めれば始めるほどよいです。', 'The＋比較級 〜, the better. は後半を省いた言い方で、「〜するほどよい」を表す。'],
     ],
     usage: [
-      ['confusable', '数えられる名詞には fewer', 'No ___ than fifty people attended the ceremony.', ['fewer', 'less', 'little', 'few'], 'fewer', '50人もの人がその式典に出席しました。', '数えられる名詞 people には fewer を使う。数えられない名詞には less を使う。', [
+      ['confusable', '数えられる名詞には fewer', 'No ___ than fifty people attended the ceremony.', ['fewer', 'fewest', 'little', 'few'], 'fewer', '50人もの人がその式典に出席しました。', '数えられる名詞 people には fewer を使う。no less than も数や量の多さを表すが、数えられない名詞の量には fewer を使えない。', [
         'people は数えられる名詞なので、no fewer than を使う。',
-        'less は数えられない名詞の量に使う語で、people には合わない。',
-        'little も数えられない名詞に使う語で、than と組にもならない。',
+        'fewest は最上級で、than とは組にならない。',
+        'little は数えられない名詞に使う語で、than と組にもならない。',
         'few は原級で、than と組にして比べる形にはならない。',
       ]],
       ['setPhrase', 'AというよりむしろB', 'The issue is not so much cost ___ fairness.', ['as', 'than', 'but', 'like'], 'as', 'その問題は費用というよりむしろ公平さです。', 'not so much A as B で「AというよりむしろB」を表す。than とは組にならない。', [
@@ -689,9 +689,9 @@ export const GRAMMAR_UNIT_FORMATS_PRE1 = unitFormats('pre1', [
         'no more 〜 than … で「…でないのと同様、〜でもない」を強く打ち消す。',
         'no less 〜 than … は「…に劣らず〜だ」と、どちらもそうであることを表す。',
         'no better than 〜 は「〜も同然だ」という別の意味になる。',
-        'no worse than 〜 は「〜ほど悪くない」という別の意味になる。',
+        'no worse than 〜 は「〜より悪いわけではない」という別の意味になる。',
       ]],
-      ['setPhrase', 'no less＋名詞＋than', 'Her contribution is no ___ important than his.', ['less', 'more', 'fewer', 'little'], 'less', '彼女の貢献は彼の貢献に劣らず重要です。', 'no less 〜 than … で「…に劣らず〜だ」を表す。どちらも重要だという意味になる。', [
+      ['setPhrase', 'no less＋形容詞＋than', 'Her contribution is no ___ important than his.', ['less', 'more', 'fewer', 'little'], 'less', '彼女の貢献は彼の貢献に劣らず重要です。', 'no less 〜 than … で「…に劣らず〜だ」を表す。どちらも重要だという意味になる。', [
         'no less important than 〜 で「〜に劣らず重要だ」を表す。',
         'no more important than 〜 では「重要でないのは同じだ」と反対の意味になる。',
         'fewer は数えられる名詞に使う語で、形容詞 important の前には置かない。',

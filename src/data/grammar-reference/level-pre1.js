@@ -1160,7 +1160,7 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '打ち消すのは no more／no less＋名詞＋than／〜に基づくは be based on／まして〜ないは much less。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '打ち消すのは no more／no less＋形容詞＋than／〜に基づくは be based on／まして〜ないは much less。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['A feeling is no more an argument than a wish is.', '感情が論証でないのは、願望が論証でないのと同じです。'],

@@ -54,7 +54,7 @@ export const GRAMMAR_UNIT_FORMATS_1 = unitFormats('1', [
     usage: [
       ['setPhrase', 'need not have＋過去分詞', 'The letter ___ have been so long; a note would have sufficed.', ['need not', 'must not', 'cannot', 'should'], 'need not', 'その手紙はあれほど長くする必要はなかったのに。短いメモで十分でした。', 'need not have＋過去分詞で「〜する必要はなかったのに（してしまった）」を表す。', [
         'need not have＋過去分詞で「〜する必要はなかったのに」を表す。',
-        'must not have been という言い方はふつうしない。禁止は must not＋原形で表す。',
+        'must not have been は「〜ではなかったにちがいない」という推量になり、後ろの文と合わない。',
         'cannot have been so long は「長かったはずがない」となり、後ろの文と合わない。',
         'should have been so long では「長くすべきだった」となり、意味が逆になる。',
       ]],
@@ -64,15 +64,15 @@ export const GRAMMAR_UNIT_FORMATS_1 = unitFormats('1', [
         'insist は人が強く主張することを表し、調査結果を主語にするには合わない。',
         'declare も人が公に宣言することを表し、調査結果には合わない。',
       ]],
-      ['confusable', '誤解するは misunderstand', 'Given the noise, he may well have ___ the question.', ['misunderstood', 'mistaken', 'misled', 'missed'], 'misunderstood', 'さわがしかったことを考えると、彼が質問を誤解したのももっともです。', 'misunderstand は「意味を取りちがえる」。人をあざむく mislead と使い分ける。完了形・受け身の形なので過去分詞 misunderstood にする。', [
+      ['confusable', '誤解するは misunderstand', 'Given the noise, he may well have ___ the question.', ['misunderstood', 'misused', 'misled', 'missed'], 'misunderstood', 'さわがしかったことを考えると、彼が質問を誤解した可能性は十分にあります。', 'misunderstand は「意味を取りちがえる」。人をあざむく mislead と使い分ける。完了形・受け身の形なので過去分詞 misunderstood にする。', [
         'misunderstand the question で「質問を誤解する」。意味を取りちがえることを表す。',
-        'mistake は mistake A for B の形で「AをBと取りちがえる」を表す。',
+        'misuse は「使い方をまちがえる」で、質問の意味を取りちがえることを表さない。',
         'mislead は「人を誤った方へ導く」で、自分が誤解する意味にならない。',
         'miss the question は「質問を聞きのがす」で、誤解した意味にならない。',
       ]],
     ],
     choice: [
-      ['may well have＋過去分詞', 'Given the noise, he may well ___ missed the announcement.', ['have', 'has', 'had', 'having'], 'have', 'さわがしかったことを考えると、彼が知らせを聞き逃したのももっともです。', 'may well have＋過去分詞で「〜したのももっともだ」を表す。助動詞のあとは原形 have にする。', [
+      ['may well have＋過去分詞', 'Given the noise, he may well ___ missed the announcement.', ['have', 'has', 'had', 'having'], 'have', 'さわがしかったことを考えると、彼が知らせを聞き逃した可能性は十分にあります。', 'may well have＋過去分詞で「〜した可能性は十分にある・おそらく〜したのだろう」を表す。助動詞のあとは原形 have にする。', [
         '助動詞 may のあとは原形 have を置き、may well have＋過去分詞とする。',
         'may has という形はない。助動詞のあとは原形にする。',
         'may had という形もない。助動詞のあとは原形にする。',
@@ -94,8 +94,8 @@ export const GRAMMAR_UNIT_FORMATS_1 = unitFormats('1', [
         'being では that 節の動詞にならない。',
       ]],
       ['setPhrase', 'Were I to do の倒置', '___ I to start over, I would choose another field.', ['Were', 'Was', 'If', 'Had'], 'Were', '一からやり直すとしたら、私は別の分野を選ぶでしょう。', 'If I were to do 〜 の if を省くと Were を先頭に出した語順になる。Was にはしない。', [
-        'If I were to start 〜 の if を省くと、Were を先頭に出す。',
-        'Was は仮定法では使わない。主語が何でも were にする。',
+        'If I were to start over の if を省くと、Were を先頭に出す。',
+        'if を省いて前に出せるのは were だけ。主語が I でも Was にはしない。',
         'If を置くなら If I were to start 〜 と were が必要になる。',
         'Had I to start という形ではこの仮定を表せない。',
       ]],
@@ -150,9 +150,9 @@ export const GRAMMAR_UNIT_FORMATS_1 = unitFormats('1', [
       ]],
       ['confusable', '規模は scale', 'Only when the audit ended did the ___ of the damage become clear.', ['scale', 'speed', 'length', 'weight'], 'scale', '監査が終わって初めて、被害の規模がはっきりしました。', 'scale は「規模・大きさ」。損失や被害の大きさを表すときに使う。', [
         'the scale of the damage で「被害の規模」。どれほど大きいかを表す。',
-        'speed は「速さ」で、損失の大きさを表さない。',
-        'length は「長さ」で、損失の大きさを表さない。',
-        'weight は「重さ」で、損失の大きさを表さない。',
+        'speed は「速さ」で、被害の大きさを表さない。',
+        'length は「長さ」で、被害の大きさを表さない。',
+        'weight は「重さ」で、被害の大きさを表さない。',
       ]],
       ['confusable', '公表するは disclose', 'On no account should such records be ___.', ['disclosed', 'discovered', 'discussed', 'dismissed'], 'disclosed', 'そのような記録を決して公表してはいけません。', 'disclose は「（秘密を）公表する・明かす」。見つける discover と使い分ける。完了形・受け身の形なので過去分詞 disclosed にする。', [
         'disclose は隠されていた情報を明かすことを表す。',
@@ -269,7 +269,7 @@ export const GRAMMAR_UNIT_FORMATS_1 = unitFormats('1', [
     unit: 'gref_1_comparison',
     order: [
       ['all the＋比較級＋because 〜', 'The delay is all the more serious because patients are waiting.', '患者が待っているので、その遅れはなおさら深刻です。', 'all the＋比較級＋because 〜 で「〜なのでなおさら…」を表す。'],
-      ['none the less＋形容詞＋for 〜', 'Her report was none the less valuable for being short.', '彼女の報告は短かったからといって、少しも価値が劣りませんでした。', 'none the less＋形容詞＋for 〜 で「〜だからといって少しも…でないわけではない」を表す。'],
+      ['none the less＋形容詞＋for 〜', 'Her report was none the less valuable for being short.', '彼女の報告は短かったからといって、少しも価値が劣りませんでした。', 'none the less＋形容詞＋for 〜 で「〜だからといって、…でなくなるわけではない」を表す。短くても価値がある、という意味になる。'],
       ['「〜より優れている」は superior to', 'This engine is superior to the previous model in speed.', 'このエンジンは速さで前の型より優れています。', 'superior は比べる相手を than ではなく to で示す。この形の語には inferior・senior・prior などがある。'],
     ],
     usage: [
@@ -285,10 +285,10 @@ export const GRAMMAR_UNIT_FORMATS_1 = unitFormats('1', [
         'all the much painful という言い方もない。',
         'all the very painful という言い方もない。',
       ]],
-      ['setPhrase', '打ち消しをそろえる no more A than B', 'There is no ___ reason to trust this source than that one.', ['more', 'less', 'better', 'further'], 'more', 'あの情報源を信じる理由がないのと同じで、この情報源を信じる理由もありません。', 'no more A than B で「BがAでないのと同じく、AもそうではないB」と強く打ち消す。', [
+      ['setPhrase', '前後をそろって打ち消す no more 〜 than', 'There is no ___ reason to trust this source than that one.', ['more', 'less', 'better', 'further'], 'more', 'あの情報源を信じる理由がないのと同じで、この情報源を信じる理由もありません。', 'no more 〜 than … で「…でないのと同じで、〜でもない」と、than の前と後ろの両方を強く打ち消す。', [
         'no more 〜 than … で、than の後ろと同じように打ち消す。',
         'no less 〜 than … は「…に劣らず〜だ」と、どちらもそうであることを表す。',
-        'no better than 〜 は「〜も同然だ」という別の意味になる。',
+        'no better reason では「よりよい理由はない」となり、理由そのものがないとは言っていない。',
         'no further than 〜 は距離や範囲を表し、この形には合わない。',
       ]],
     ],
@@ -369,10 +369,10 @@ export const GRAMMAR_UNIT_FORMATS_1 = unitFormats('1', [
       ]],
     ],
     choice: [
-      ['all the＋名詞の語順', '___ the students agreed with the new schedule.', ['All', 'The all', 'All of', 'Every'], 'All', 'すべての生徒が新しい予定に賛成しました。', 'all は the の前に置いて all the＋名詞の語順にする。the all という語順にはしない。', [
+      ['all the＋名詞の語順', '___ the students agreed with the new schedule.', ['All', 'The all', 'Almost', 'Every'], 'All', 'すべての生徒が新しい予定に賛成しました。', 'all は the の前に置いて all the＋名詞の語順にする。the all という語順にはしない。all of the＋名詞とも言える。', [
         'all は the の前に置くので、All the students という語順になる。',
         'The all students という語順にはしない。',
-        'All of のあとは the students と続けるので、of だけでは形が整わない。',
+        'almost は副詞で、the students の前に直接は置けない。almost all the students とする。',
         'Every のあとは単数名詞なので、複数の students には合わない。',
       ]],
       ['each of のあとは単数動詞', 'Each of the options ___ a serious drawback.', ['has', 'have', 'are having', 'were'], 'has', 'どの選択肢にも深刻な欠点があります。', 'each of＋複数名詞は1つずつを指すので、動詞は単数に合わせて has にする。', [
@@ -397,7 +397,7 @@ export const GRAMMAR_UNIT_FORMATS_1 = unitFormats('1', [
     ],
     usage: [
       ['confusable', '比べる名詞は that / those', 'The population of this city is larger than ___ of the capital.', ['that', 'it', 'one', 'those'], 'that', 'この都市の人口は首都の人口より多いです。', '比べる相手の名詞をくり返すかわりに that を置く。population は単数なので that を使う。', [
-        'population は数えられない名詞として単数で受けるので that を使う。',
+        'population は単数なので、くり返しを避けて that で受ける。',
         'it は前に出た物そのものを指し、比べる相手を表せない。',
         'one は数えられる名詞を受ける語で、population には使わない。',
         'those は複数の名詞を受ける形で、単数の population には合わない。',
@@ -416,7 +416,7 @@ export const GRAMMAR_UNIT_FORMATS_1 = unitFormats('1', [
       ]],
     ],
     choice: [
-      ['副詞節の主語＋be動詞を省く', 'If ___, the new rule will take effect in April.', ['accepted', 'accept', 'accepting', 'it accept'], 'accepted', '受け入れられれば、その新しい規則は4月に実施されます。', 'If it is accepted の〈主語＋be動詞〉を省いた形。修正案は「受け入れられる」側なので過去分詞にする。', [
+      ['副詞節の主語＋be動詞を省く', 'If ___, the new rule will take effect in April.', ['accepted', 'accept', 'accepting', 'it accept'], 'accepted', '受け入れられれば、その新しい規則は4月に実施されます。', 'If it is accepted の〈主語＋be動詞〉を省いた形。規則は「受け入れられる」側なので過去分詞にする。', [
         'If it is accepted の〈主語＋be動詞〉を省くので、過去分詞 accepted を置く。規則は受け入れられる側。',
         'accept と原形にすると、省略した形として成り立たない。',
         'accepting では規則が受け入れる側になってしまう。',

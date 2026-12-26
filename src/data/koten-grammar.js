@@ -628,7 +628,7 @@ const BASE_GRAMMAR = [
     id: 'kg_honorific_tamau',
     title: '「給ふ」の四段・下二段識別',
     category: 'honorific',
-    forms: '四段：は／ひ／ふ／ふ／へ／へ　下二段：へ／へ／ふ／ふる／ふれ／へよ',
+    forms: '四段：は／ひ／ふ／ふ／へ／へ　下二段：へ／へ／ふ／ふる／ふれ／○',
     connection: '四段は尊敬、下二段は会話文で謙譲',
     meaning: 'お…になる／…させていただく',
     summary: '四段は主語を高め、下二段は話し手自身の動作をへりくだる。活用形と主語を合わせて判定する。',

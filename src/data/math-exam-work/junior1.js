@@ -783,7 +783,7 @@ export const MATH_EXAM_WORK_JUNIOR1 = {
       '\\pi\\times9^2\\times\\dfrac{1}{3}=\\square',
       [['27\\pi', '半径 $9$ の円 $81\\pi$ の $\\dfrac{1}{3}$ で $27\\pi$。']],
       [['81\\pi', '割合をかけ忘れた値。'],
-        ['9\\pi', '$\\pi\\times9\\times\\dfrac{1}{3}\\times3$ のまちがい。']]],
+        ['9\\pi', '底面の円の面積。ここは側面のおうぎ形の面積。']]],
     ['底面の円 $\\pi\\times3^2=9\\pi$ をたす。円錐の底面は1つ。',
       '27\\pi+9\\pi=\\square\\ \\text{cm}^2',
       [['36\\pi', '側面と底面をたして、$27\\pi+9\\pi=36\\pi$。']],

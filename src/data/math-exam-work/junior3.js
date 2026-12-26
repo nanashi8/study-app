@@ -596,7 +596,7 @@ export const MATH_EXAM_WORK_JUNIOR3 = {
       '8:\\text{EF}=2:3\\quad\\text{EF}=3\\times4=\\square\\ \\text{cm}',
       [['12', '$2$ が $8$ なら4倍なので、$3\\times4=12$。']],
       [['16', '$8\\times2$ の値。4倍するのは比の $3$。'],
-        ['6', '$8\\times\\dfrac{3}{4}$ のまちがい。']]],
+        ['6', '$2\\times3$ の値。$8$ は $2$ の4倍なので、$3$ も4倍する。']]],
   ],
   'mx-simil-02': [
     '\\text{(1)}\\ DE\\parallel BC',
@@ -1008,7 +1008,7 @@ export const MATH_EXAM_WORK_JUNIOR3 = {
       '400\\times\\dfrac{3}{5}=\\square\\ \\text{個}',
       [['240', '$400\\div5=80$ を3倍して、$240$。']],
       [['160', '白玉の数（$\\dfrac{2}{5}$）。'],
-        ['180', '$400\\times\\dfrac{18}{40}$ のまちがい。']]],
+        ['180', '$\\dfrac{18}{40}$ をかけた値。取り出した玉は30個なので、分母は30。']]],
   ],
   'mx-sample-07': [
     '\\text{標本の選び方}',

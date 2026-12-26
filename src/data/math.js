@@ -1383,7 +1383,7 @@ export const MATH_PROBLEMS = {
   simil: [
     {
       id: 'simil-1',
-      text: '$\\triangle ABC\\sim\\triangle DEF$ で相似比が $2:3$。$AB=4$ のとき $DE$ を求めよう。',
+      text: '$\\triangle ABC\\backsim\\triangle DEF$ で相似比が $2:3$。$AB=4$ のとき $DE$ を求めよう。',
       recall: {
         points: [
           '相似な図形は対応する辺の比が一定（＝相似比）',

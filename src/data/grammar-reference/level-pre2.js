@@ -680,7 +680,7 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '目的語が「される」側なら過去分詞／look＋分詞で主語の様子／見えている動作は現在分詞／物事がわくわくさせるは exciting。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'leave＋目的語＋状態を表す形容詞／look＋分詞で主語の様子／見えている動作は現在分詞／物事がわくわくさせるは exciting。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['He left the window open all night.', '彼は一晩中、窓を開けたままにしておきました。'],
@@ -869,7 +869,7 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '開館するは open／〜で有名だは be famous for／こわれるは break down／おどろきであるは come as a surprise。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '開店するは open／〜で有名だは be famous for／こわれるは break down／おどろきであるは come as a surprise。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This shop, which opened last year, is very popular.', 'この店は去年開店したのですが、とても人気があります。'],
@@ -1114,7 +1114,7 @@ export const GRAMMAR_REFERENCE_PRE2 = [
         ],
         examples: [
           ['If I had wings, I could fly over the sea.', 'もし翼があれば、海の上を飛べるのに。'],
-          ['If I had more time, I would help you.', 'もっと時間があれば、あなたを手伝えるのに。'],
+          ['If I had more time, I would help you.', 'もっと時間があれば、あなたを手伝うのに。'],
           ['If Ken were free today, he would join us for lunch.', 'もしケンが今日ひまなら、昼食に加わるのに。'],
           ['If I were in your shoes, I would accept the offer.', 'もし私があなたの立場なら、その申し出を受けるでしょう。', { shoes: '（in your shoes で）あなたの立場', offer: '申し出' }],
         ],
