@@ -12490,17 +12490,17 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "d6b5518103c5376d": {
+  "e4dfb42ca37da969": {
    "where": "gso-18-p1.1",
    "type": "table",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "3ae71bbe804f7e6d": {
    "where": "gso-18-p1.2",
    "type": "chain",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "f087b9fbace8ee23": {
    "where": "gso-18-p2.1",

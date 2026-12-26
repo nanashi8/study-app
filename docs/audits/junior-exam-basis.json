@@ -1297,7 +1297,7 @@
       "exam": "kanagawa-r8t-sha",
       "part": "大問2 ウ",
       "pattern": "高知県馬路村の村の中心部を含む地形図について述べた文から正しいものを選ぶ問題で、河川ぞいの施設や、住居が集まっている地域の標高を読み取る。",
-      "sha256": "96db3a3d315a1428b56a8cf620e6d5e79b0daf3a98bd23222f0af7b3323a645b"
+      "sha256": "d62872bda373acd1a4384a6c6b13b92d97fd697b36ae3e9d33059196cf58ab18"
     },
     "geo-10-q24": {
       "exam": "kanagawa-r6-sha",
@@ -2263,7 +2263,7 @@
       "exam": "nagano-r6-sha",
       "part": "大問1 ⑵",
       "pattern": "都を移した年の略年表（藤原京・平城京・長岡京など）の空欄に当てはまる都の名前を答える問題をもとに、年表の二つのできごとの間の年数を求める形にした。",
-      "sha256": "bb0037f26fc2f71d8120f47ee5f681ba445badd8c3872f59df51a967da80c911"
+      "sha256": "2797e6acf59f909485dc2d9009d098bba519f1612ed49843d1e88ca2bf357ba6"
     },
     "his-01-q15": {
       "exam": "nagano-r6-sha",
@@ -3337,7 +3337,7 @@
       "exam": "tokyo-r3-sha",
       "part": "大問6 問1",
       "pattern": "それぞれの時代に設立された企業について述べた文を時期の古い順に並べる問題をもとに、できごとから現在までの年数を求める形にした。",
-      "sha256": "56f996bb392c94e24d7a0579a2dfda8b30e636d79aca8c3f4e359a52652ef568"
+      "sha256": "54b0aaf9fd003990dcc7487b92fb2b6199ecf0be289e3f6dc9097023b766ff5f"
     },
     "his-11-q24": {
       "exam": "tokyo-r3-sha",

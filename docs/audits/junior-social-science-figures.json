@@ -1,6 +1,6 @@
 {
   "readMe": "社会・理科の全要点と全演習を1件ずつ読み、図表（表・グラフ・地図・年表・流れ図・図解・雨温図）で詳しく説明できるかを判断した記録。figure＝図と図の読み方（要点）・図の読み取り方（演習）を付けた、none＝付けない（要点は理由を noFigure に書く）。sha256 は判断したときの中身の指紋。確認は node scripts/checks/junior-social-science-figures.mjs、押し直しは --stamp <単元ID>。",
-  "reviewedOn": "2026-12-18",
+  "reviewedOn": "2026-12-26",
   "points": {
     "chm-01#1": {
       "decision": "figure",
@@ -1932,7 +1932,7 @@
     },
     "gso-18#1": {
       "decision": "figure",
-      "sha256": "a49a9f87e0b01857afa1ed202c124ccaa44bd7b97d6212636b3acb7ad6071926"
+      "sha256": "d4cbf2df8df9c74cf8880b6b760c79fcd58d91d9cd56a72878e4d882cbdd59d2"
     },
     "gso-18#2": {
       "decision": "figure",
@@ -2112,7 +2112,7 @@
     },
     "gtk-06#1": {
       "decision": "figure",
-      "sha256": "8ce651baa81dd50b93bf79e4d9ef29f010f88f2b879e03936ee1bafc3e0040ae"
+      "sha256": "b035499696fb42324e76deadca87682ec577b7ed3886b3954d7f34fc191ce52f"
     },
     "gtk-06#2": {
       "decision": "figure",
@@ -12562,7 +12562,7 @@
     },
     "civ-12-q29": {
       "decision": "none",
-      "sha256": "0a1c4d7f67c14c3e5704cc83de4e3617159b6be388e7a879b88fb9a52e85e5fa"
+      "sha256": "765b3038a61b3456c62d3796f1ee59d714229624788a7c73a8497de902d79b8f"
     },
     "civ-12-q30": {
       "decision": "none",
@@ -13382,7 +13382,7 @@
     },
     "civ-15-q33": {
       "decision": "none",
-      "sha256": "01e2dee8a549d917f7b3e4c49aea67a1a8332fdac85b342a640651f8aa30acd5"
+      "sha256": "8801e8bad442fac0c354a655f99e9deeb29b6a3b1b89f27c84177ddae674a088"
     },
     "civ-15-q34": {
       "decision": "none",
@@ -14446,7 +14446,7 @@
     },
     "geo-01-q36": {
       "decision": "none",
-      "sha256": "b871d4bca7fd5eac60156060ab5f31d4401042cf234e9d99e098728dba0176cd"
+      "sha256": "332dfa179e1e7d45a07ccb699c1a63ebc78f5edbe5fa535baa44da040b4c1973"
     },
     "geo-01-q37": {
       "decision": "figure",
@@ -14898,7 +14898,7 @@
     },
     "geo-02-q73": {
       "decision": "figure",
-      "sha256": "80d9191085d151b72e86728ad74c62832441d4b3ad59a7146bd5c5fff8fb4f69"
+      "sha256": "da99c7d236ab68db4e0ce38f22b2b989b0381102fb3b6d47b0378efc99876d80"
     },
     "geo-02-q74": {
       "decision": "figure",
@@ -15194,7 +15194,7 @@
     },
     "geo-03-q71": {
       "decision": "figure",
-      "sha256": "ba54ef7ba0cc68d810c84ad1016db043dc82c6d100142b70260ba0e76e64da9c"
+      "sha256": "92927e39a48bb5c4bb959bb6984b6223906fc832d9759388d886c577982ed598"
     },
     "geo-03-q72": {
       "decision": "figure",
@@ -15582,7 +15582,7 @@
     },
     "geo-04-q87": {
       "decision": "figure",
-      "sha256": "0b469a0444bbeb7ba6cc56eb41d96df70605e7eb3a0bef21a59bed518af7640b"
+      "sha256": "f42851a9fc8bac7dfa057e2ff1f140bf637d7dff51adfcc5d3f0e74b9c6aab57"
     },
     "geo-05-q01": {
       "decision": "none",
@@ -17310,7 +17310,7 @@
     },
     "geo-10-q23": {
       "decision": "none",
-      "sha256": "3f5ac51efbfb68b4c5f50a670e6694902885768add37867d0d563d34335e0718"
+      "sha256": "7ed7b8ee88aa533d7e4f06edcced1f0c2b6f419a7a60b472dcfb35ef82d5f257"
     },
     "geo-10-q24": {
       "decision": "none",
@@ -22970,7 +22970,7 @@
     },
     "gtk-06-q24": {
       "decision": "none",
-      "sha256": "7ea1b5b8c43536e1ac235b487431ddf3fb0c7b1e447fdcebfec61e7af64c383a"
+      "sha256": "d3c060b8ccee9b1a952a1b608df5778ef897fba25bc417fd98d8cbb09aecaed4"
     },
     "gtk-06-q25": {
       "decision": "figure",
@@ -25246,7 +25246,7 @@
     },
     "his-01-q14": {
       "decision": "none",
-      "sha256": "03dbbcf4ad2a79fe5fb9c42fac9fae19ee7764321ffeca0637bce29269361bbc"
+      "sha256": "c08044f27fe6f7159408114a148383eb6b0e1b42af30f836b4253b2d765008c7"
     },
     "his-01-q15": {
       "decision": "none",
@@ -28186,7 +28186,7 @@
     },
     "his-11-q23": {
       "decision": "none",
-      "sha256": "7e710b5a5ffaaaada5b01c921958528fc925f7d5a8cffd07c770b63582da83a1"
+      "sha256": "7b800032f3b8b6b26acb348c84f84db2eef598665d554538eb67f2bc71013f31"
     },
     "his-11-q24": {
       "decision": "none",
@@ -30986,7 +30986,7 @@
     },
     "his-21-q33": {
       "decision": "none",
-      "sha256": "2b6e9642475613b3c00a152429da6fe56703e2bb380fbaed3fdc57b65b9a86e0"
+      "sha256": "6670c25f8b53c8de2749366c2edfbcd63e9583c3988b094568ba7f790e317ef1"
     },
     "his-21-q34": {
       "decision": "none",
@@ -41042,7 +41042,7 @@
     },
     "phy-17-q13": {
       "decision": "none",
-      "sha256": "9b778bc4f72524d25275b71c7e1a87b38bc60a18dbe93c542df71c41ba3e7c72"
+      "sha256": "1a73347c10bb5a8b5f28a1d7198d6c446759d8f9ea213fd45ba98840b18caf8a"
     },
     "phy-17-q14": {
       "decision": "none",

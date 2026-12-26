@@ -2453,7 +2453,7 @@
     "gso-18#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "d0a3b442b92d86991a275b64cfbdc08923d9b72b609508d13e17888833391444"
+      "sha256": "713e9cb94b6967700557eb82d07ed36e2df491ecc3c3e76d136fb638605ee829"
     },
     "gso-18#2": {
       "decision": "text",
@@ -2647,7 +2647,7 @@
     },
     "gtk-06#1": {
       "decision": "visual",
-      "sha256": "3603fa5ebba02a8fe10e789c21924d85f6443d95de1452246496d11983f91d2d"
+      "sha256": "79f7f2382d4c1f5d2586c73371cfa38cdc0f5d80ca8e0c6199ca482f405a4c2b"
     },
     "gtk-06#2": {
       "decision": "visual",
@@ -10187,7 +10187,7 @@
       "sha256": "a65837c76202709b81034239c9ca83502054ce08b7d52112aaf6f6de5750ffd4"
     },
     "geo-03-q71": {
-      "sha256": "0837c6e0cabfa2fb82f5b68c08814bc440108dbf8f6083f0f6f3efc7c2eb7429"
+      "sha256": "5485ca6264fc966ab70751c0bbc2cde558a79b5031894549adfd8f52c92c8d10"
     },
     "geo-03-q72": {
       "sha256": "51d7747474fc1da38d7dc4e0b2751ad52889dcfbe9531c9114809620a4ad02be"

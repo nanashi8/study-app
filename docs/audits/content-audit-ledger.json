@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-26T17:00:48.088Z",
+  "auditedAt": "2026-12-26T19:38:56.113Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 46158,
     "storedAndGeneratedQuestionPathCount": 28063,
     "storedAndGeneratedChoicePathCount": 110273,
-    "overallContentSha256": "3526fbf70ffbd118f73df18909f4a89541d23237eb14a6b0b3a553ea9ea36059"
+    "overallContentSha256": "c2f139238230293fb88a9d539865f1c8e728960f30c4b4079fa6347677cb498b"
   },
   "completionCriteria": [
     "全33教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -1420,7 +1420,7 @@
       "quizItemCount": 5470,
       "learningIdOrderSha256": "73971af62746e6f128c07a32ad93a22ba6d922beb5c40c0d5abe1e6fe50f6b28",
       "quizIdOrderSha256": "73971af62746e6f128c07a32ad93a22ba6d922beb5c40c0d5abe1e6fe50f6b28",
-      "contentSha256": "e88b49da4765f9c5be02a440aa761ff924ff7c1afb19169deda248587ebef98b",
+      "contentSha256": "26c1be6ea66614674f69495d9e84565138c557135effd71277bed457c2bdbf7c",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1443,7 +1443,7 @@
       "quizItemCount": 7577,
       "learningIdOrderSha256": "1d3076b818bc12e8ff5276723e6324a4bb8291deb469187e18416ca2e03ccd90",
       "quizIdOrderSha256": "1d3076b818bc12e8ff5276723e6324a4bb8291deb469187e18416ca2e03ccd90",
-      "contentSha256": "b71d746fcee911128f286b38cdff87904770231c75c89881f16e8ba0f6c4de29",
+      "contentSha256": "b17957dd9b4d4df2479395c8aa803ea93d0fe91e55b51a9d7865fbfd09867c27",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1489,7 +1489,7 @@
       "quizItemCount": 3174,
       "learningIdOrderSha256": "6335d4ee590f4a7a209198b88223e7a7ec77be7cf739250ef0d58fab7df7383d",
       "quizIdOrderSha256": "6335d4ee590f4a7a209198b88223e7a7ec77be7cf739250ef0d58fab7df7383d",
-      "contentSha256": "79627138da811021ad86ea49ca3dc6bb720ea25feabec27bb746b188e0079511",
+      "contentSha256": "1d6010d6f05c9aa0f8892a764d612dd0ee3c2d8328859daf736ed01d57a5b75a",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1667,7 +1667,7 @@
       "choiceCount": 31812,
       "generalRationaleCount": 7953,
       "choiceSpecificRationaleCount": 31812,
-      "questionSetSha256": "3eaa84811d76219369911e7c9156b7fbd9e7f4f19c60894dcd1f35d9ef936770",
+      "questionSetSha256": "1809f07d73ecdade4e49c8b0d8e9a98c7a90cc5aca645b94727ff94673f9b2e2",
       "result": "pass",
       "failureCount": 0,
       "failures": []
@@ -1679,7 +1679,7 @@
       "choiceCount": 28096,
       "generalRationaleCount": 7024,
       "choiceSpecificRationaleCount": 28096,
-      "questionSetSha256": "36edb7ba7d92295b969f7ca80be687967d3d51ce874575795cb870e6ae6c0df4",
+      "questionSetSha256": "a15105b3218ed91749a20b2ac19f23c4d578ba55248cebba3f1ed2d14db2aa8d",
       "result": "pass",
       "failureCount": 0,
       "failures": []

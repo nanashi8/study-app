@@ -3929,7 +3929,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "この名前の市はない。"
         ]
       ],
-      "explanation": "県名と県庁所在地名がちがう県は、全部で18ある。",
+      "explanation": "道県の名前と道県庁所在地の名前がちがうのは、北海道と17の県である。",
       "added": true,
       "set": "geo-02-m15"
     },
@@ -5771,7 +5771,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       },
       "read": [
         "3つの雨温図の、最も寒い月の気温をくらべる。",
-        "Ⅱは冬の気温が−10℃近くまで下がる。"
+        "Ⅱは冬の気温が−6℃ほどまで下がる。"
       ],
       "choices": [
         [
@@ -9014,7 +9014,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "インドネシアの輸出量。"
         ]
       ],
-      "explanation": "タイは、生産した米の多くを外国へ売る、世界有数の米の輸出国である。",
+      "explanation": "タイは、生産した米の4分の1ほどを外国へ売る、世界有数の米の輸出国である。",
       "added": true,
       "set": "geo-04-m25"
     }
@@ -20181,8 +20181,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
           "資料では、牛の数の数字。"
         ],
         [
-          "約2600万人のオーストラリアの人口",
-          "オーストラリアの人口。"
+          "約51万人",
+          "表の人口は約510万人で、51万人はその10分の1である。"
         ]
       ],
       "explanation": "ニュージーランドでは、人口より羊のほうがずっと多い。",
