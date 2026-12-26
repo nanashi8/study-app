@@ -36,7 +36,7 @@
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "evidence": "4efd4db3 を main へ push し、GitHub Pages の公開の処理が成功。公開版のファイルに新しい3級・4級の文と意味の表があることを確かめた。"
+      "evidence": "cbb9c110 を main へ push し、GitHub Pages の公開の処理が成功。公開版のファイルに新しい3級・4級の文と意味の表があることを確かめた。"
     }
   ]
 }

@@ -48,7 +48,7 @@
       "population": "メニューの変更のコミット",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査（テスト23ファイルを流し合格・check:content 合格。origin が進んだので社会の修正の上でもう一度通過）を通し、9700d3df を main へ push、公開の処理の終わりまで確認"
+      "progress": "全教材監査（テスト23ファイルを流し合格・check:content 合格。origin が進んだので社会の修正の上でもう一度通過）を通し、e159d14c を main へ push、公開の処理の終わりまで確認"
     }
   ]
 }

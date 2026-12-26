@@ -31,7 +31,7 @@
       "population": "main",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "801b5454 で公開。全教材監査は合格（全部のテストを流し直した回）、公開の処理も完了"
+      "progress": "f641a5f0 で公開。全教材監査は合格（全部のテストを流し直した回）、公開の処理も完了"
     }
   ]
 }

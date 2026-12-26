@@ -73,7 +73,7 @@
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "5分野すべてを公開し、どれも公開の処理まで通った：漢字の書き（a9b6dee4）・漢字の読み（cf1de781）・四字熟語（31eb4457）・ことわざ・慣用句と抽象語句（25cc5ca1）。"
+      "progress": "5分野すべてを公開し、どれも公開の処理まで通った：漢字の書き（4ba2017a）・漢字の読み（12b415c7）・四字熟語（98d4319b）・ことわざ・慣用句と抽象語句（eb26634c）。"
     }
   ]
 }

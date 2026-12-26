@@ -40,7 +40,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "7aecfe7f で全教材監査を通して main に push した。GitHub Pages の公開は、ビルドが外部の読み取りモデル（bcebos.com）を取り込めず（ETIMEDOUT）1回落ちたので失敗したジョブを流し直し、成功した。公開版の部品に「下の級の土台の語」と印の「土台の語」があるのを確かめた"
+      "progress": "3f0a7fb2 で全教材監査を通して main に push した。GitHub Pages の公開は、ビルドが外部の読み取りモデル（bcebos.com）を取り込めず（ETIMEDOUT）1回落ちたので失敗したジョブを流し直し、成功した。公開版の部品に「下の級の土台の語」と印の「土台の語」があるのを確かめた"
     }
   ]
 }

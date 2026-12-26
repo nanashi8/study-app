@@ -39,10 +39,10 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "検証用の clone で全教材監査を通して 888afe1a を main に push し、公開の処理の終わりまで確かめた"
+      "progress": "検証用の clone で全教材監査を通して 84146273 を main に push し、公開の処理の終わりまで確かめた"
     }
   ],
   "shipped": [
-    "888afe1a（公開の処理まで確かめた）"
+    "84146273（公開の処理まで確かめた）"
   ]
 }

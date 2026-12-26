@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-26-writing-history-removal",
+  "title": "公開の履歴に残っている、書き直す前の英作文テーマ別の問題文と公表の正答例を消す",
+  "asked": [
+    "履歴に残っている書き直す前の英作文の文も消しなさい。",
+    "それが適当であれば進めなさい。（main の履歴を書き換えて強制的に置き換えてよいかの確認への答え）"
+  ],
+  "sessions": [
+    "85e59e2b-b71d-45b2-b339-d0a8824f7f24"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "history-clean",
+      "text": "main の履歴のどの版・どのコミットの文にも、書き直す前の英作文テーマ別21題の問い・指示・問題文・公表の正答例が残っていない。今の版の中身は変えない",
+      "population": "main から届く全コミットの、全ファイルの全版と全コミットの文",
+      "check": "node --test tests/external-source-history.test.mjs tests/history-authors.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "published",
+      "text": "書き換えた履歴と、古い番号を新しい番号に直した版を GitHub に送り、公開の処理と公開版が動くことを確かめる",
+      "population": "GitHub の main と、番号を名指ししている全ファイル・全記憶",
+      "check": "node --test tests/external-source-history.test.mjs tests/history-authors.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

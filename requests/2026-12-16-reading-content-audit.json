@@ -15,7 +15,7 @@
       "population": "tests/ の長文・名作・基礎長文・読解ルール・文型・直訳・目印・中心文・指示語・通し解説にかかわる全テストと、scripts/checks の長文の検査（basic-reading・basic-reading-structures・reading-prep-alignment）と check:content",
       "check": "node --test tests/reading-content-audit.test.mjs",
       "status": "done",
-      "progress": "origin の最新（3777b527）を clone し、長文にかかわるテスト78ファイル・344件を控えなしで流した（通過343・落ち0・飛ばし1：外の Excel を読むテストで長文と関係なし）。長文の検査3本（basic-reading・basic-reading-structures・reading-prep-alignment）と check:content もすべて通った"
+      "progress": "origin の最新（2e0500a8）を clone し、長文にかかわるテスト78ファイル・344件を控えなしで流した（通過343・落ち0・飛ばし1：外の Excel を読むテストで長文と関係なし）。長文の検査3本（basic-reading・basic-reading-structures・reading-prep-alignment）と check:content もすべて通った"
     },
     {
       "id": "wide-checks",
@@ -31,7 +31,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "検証用の clone で全教材監査を通して e74727f2 を main に push し、公開の処理の終わりまで確かめた（1回目は学習者の日本語の件数の固定値が4減ったので理由を書いて合わせた）"
+      "progress": "検証用の clone で全教材監査を通して e018cd17 を main に push し、公開の処理の終わりまで確かめた（1回目は学習者の日本語の件数の固定値が4減ったので理由を書いて合わせた）"
     }
   ]
 }

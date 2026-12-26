@@ -39,7 +39,7 @@
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "c13e540a を main に push し、公開の処理が成功。公開版（375px）で会話を始め、答えを選ぶだけで次の会話まで進み、進むボタンは0、画面の誤りも0を確かめた"
+      "progress": "37a4843a を main に push し、公開の処理が成功。公開版（375px）で会話を始め、答えを選ぶだけで次の会話まで進み、進むボタンは0、画面の誤りも0を確かめた"
     }
   ]
 }

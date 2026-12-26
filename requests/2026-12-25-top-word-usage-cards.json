@@ -29,7 +29,7 @@
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "note": "11f94a36 で公開。公開版の全 JS に、語法のある1,371語の決まりと例が全部あることを確かめた。"
+      "note": "be898954 で公開。公開版の全 JS に、語法のある1,371語の決まりと例が全部あることを確かめた。"
     }
   ]
 }

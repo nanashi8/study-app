@@ -47,7 +47,7 @@
       "population": "この依頼の変更の全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査（audit exit 0）を通して dc3bbcdf を main に push し、公開の処理が通った"
+      "progress": "全教材監査（audit exit 0）を通して b0a212b3 を main に push し、公開の処理が通った"
     }
   ]
 }

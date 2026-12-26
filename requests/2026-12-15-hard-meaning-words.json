@@ -32,7 +32,7 @@
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査を通して 2a0dd900 を main に push し、公開の処理の終わりまで確かめた（✅ 公開まで通った）。監査は3回目で通った（1回目・2回目は上の連動する台帳で落ちた）"
+      "progress": "全教材監査を通して 7b741d1d を main に push し、公開の処理の終わりまで確かめた（✅ 公開まで通った）。監査は3回目で通った（1回目・2回目は上の連動する台帳で落ちた）"
     }
   ]
 }

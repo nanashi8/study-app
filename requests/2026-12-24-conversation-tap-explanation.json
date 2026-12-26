@@ -32,7 +32,7 @@
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "659388e1 で公開。公開の処理は成功し、公開版の会話の画面に、色の変わる吹き出しと押すと開く解説が入っているのを確認"
+      "progress": "adb81430 で公開。公開の処理は成功し、公開版の会話の画面に、色の変わる吹き出しと押すと開く解説が入っているのを確認"
     }
   ]
 }

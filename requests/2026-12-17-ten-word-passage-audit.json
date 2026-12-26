@@ -31,7 +31,7 @@
       "population": "この依頼の変更全部",
       "check": "node --test tests/word-sentence-questions.test.mjs",
       "status": "done",
-      "progress": "a130ae58 で全教材監査を通して main に push し、公開の処理まで通った。各条件の check は tests/word-sentence-questions.test.mjs（全見出し語8,929語・全897本の形・題材・長さ・新しい印の読んだ記録）が npm test で守る"
+      "progress": "7bdfc046 で全教材監査を通して main に push し、公開の処理まで通った。各条件の check は tests/word-sentence-questions.test.mjs（全見出し語8,929語・全897本の形・題材・長さ・新しい印の読んだ記録）が npm test で守る"
     }
   ]
 }

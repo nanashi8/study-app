@@ -73,7 +73,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査を通して a9727a13 で main に push し、公開の処理の終わりと、公開版で妨げるの17語の使い分けが出ることを確かめた"
+      "progress": "全教材監査を通して 8dbdb34c で main に push し、公開の処理の終わりと、公開版で妨げるの17語の使い分けが出ることを確かめた"
     }
   ]
 }

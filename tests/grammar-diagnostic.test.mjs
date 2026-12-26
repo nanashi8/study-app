@@ -391,7 +391,7 @@ test('アプリの記録の消去のあとに始め直すと、問題の組が�
   useStore.getState().resetProgress()
 })
 
-// 直す前の版（bfae00fa）が、高校入試の第1回の最初の区切りに出した10問。
+// 直す前の版（de4fe88c）が、高校入試の第1回の最初の区切りに出した10問。
 const OLD_FIRST_ROUND = [
   'gr_auto_5_be_plural_006',
   'gr_auto_5_third_present_018',

@@ -15,7 +15,7 @@
       "population": "名作・長文の6段・目印・波線・キーセンテンス・文脈の意味・働きの印・不定詞・直訳の見直し・日本語の見直し・データ検証・監査台帳の検査と道具",
       "check": "node --test tests/literature.test.mjs tests/literature-sentence-structures.test.mjs tests/reading-passage-completeness.test.mjs tests/reading-literal-fine.test.mjs",
       "status": "done",
-      "progress": "公開版（9d566e37）で関係するテスト104件がすべて通り、熟語・文脈の意味・働きの印・目印・直訳の見直し・理由と原因・日本語の見直し・データ検証・監査台帳の道具8つもすべて通った"
+      "progress": "公開版（38eb6c31）で関係するテスト104件がすべて通り、熟語・文脈の意味・働きの印・目印・直訳の見直し・理由と原因・日本語の見直し・データ検証・監査台帳の道具8つもすべて通った"
     },
     {
       "id": "translations-reread",
@@ -31,7 +31,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "312cf0d1 で main に push し、全教材監査と公開の処理まで通った"
+      "progress": "40d712c9 で main に push し、全教材監査と公開の処理まで通った"
     }
   ]
 }

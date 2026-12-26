@@ -63,7 +63,7 @@
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "検証用の clone で全教材監査を通し、a7853c4b を main に push して公開の処理の終わりまで確認（1回目は固定値2つで落ち、理由を書いて直した）"
+      "progress": "検証用の clone で全教材監査を通し、0ca1498f を main に push して公開の処理の終わりまで確認（1回目は固定値2つで落ち、理由を書いて直した）"
     }
   ]
 }

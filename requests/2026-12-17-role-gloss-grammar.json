@@ -40,7 +40,7 @@
       "population": "この依頼で変えたファイル全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "6ab3d403 で全教材監査を通して main に push し、公開の処理まで通った"
+      "progress": "d092188c で全教材監査を通して main に push し、公開の処理まで通った"
     }
   ]
 }

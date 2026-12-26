@@ -5,6 +5,7 @@
 //   node scripts/checks/external-source-history.mjs --messages  … 全コミットの文
 //   引数なし … 両方
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -189,6 +190,10 @@ export const REMOVED_MESSAGE_LINES = new Set([
   'ff2713c99091ba20',
 ])
 
+// 英作文のテーマ別を自分の文に書き直す前の、入試の問い・指示・正答例の行（2026-12-26 に履歴から消した。
+// requests/2026-12-26-writing-history-removal.json）。行の値だけを持つ。
+export const REMOVED_WRITING_LINES = new Set(readFileSync(resolve(ROOT, 'scripts/data/removed-writing-line-hashes.txt'), 'utf8').trim().split('\n'))
+
 /** 全コミットの全ファイルの全版から、消した行を探す。 */
 export function fileHits() {
   const objects = git('rev-list', '--objects', 'HEAD').trim().split('\n').map((line) => line.split(' ')).filter((parts) => parts.length >= 2)
@@ -208,7 +213,9 @@ export function fileHits() {
       if (!content.includes(0)) {
         blobs += 1
         for (const line of content.toString('utf8').split('\n')) {
-          if (line.trim().length >= 8 && REMOVED_FILE_LINES.has(lineHash(line))) hits.push(`${pathOf.get(sha)}（${sha.slice(0, 8)}）`)
+          if (line.trim().length < 8) continue
+          const hash = lineHash(line)
+          if (REMOVED_FILE_LINES.has(hash) || REMOVED_WRITING_LINES.has(hash)) hits.push(`${pathOf.get(sha)}（${sha.slice(0, 8)}）`)
         }
       }
     }

@@ -23,7 +23,7 @@
       "population": "この依頼の変更の全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査を通して c52525a2 を main に push し、公開の処理まで通った"
+      "progress": "全教材監査を通して f26232b9 を main に push し、公開の処理まで通った"
     }
   ]
 }

@@ -23,7 +23,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/math-auto-check.test.mjs tests/math-work.test.mjs tests/math-choices-bottom.test.mjs",
       "status": "done",
-      "progress": "全教材監査に通して acedd387 で main に push し、公開の処理の成功と、公開版の入試演習（mx-realexpr-05）と例題（realexpr-1）がボタンなしで最後まで進むことを確かめた"
+      "progress": "全教材監査に通して 4e888d86 で main に push し、公開の処理の成功と、公開版の入試演習（mx-realexpr-05）と例題（realexpr-1）がボタンなしで最後まで進むことを確かめた"
     }
   ]
 }

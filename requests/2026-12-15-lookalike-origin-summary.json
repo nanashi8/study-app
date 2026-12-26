@@ -109,7 +109,7 @@
     },
     {
       "id": "published",
-      "text": "検証用の clone で全教材監査を通して main に push し、公開の処理が通ったことを確かめる（b1814520 で公開し、公開の処理 Deploy to GitHub Pages・Deploy Firebase DB rules が成功）",
+      "text": "検証用の clone で全教材監査を通して main に push し、公開の処理が通ったことを確かめる（38743749 で公開し、公開の処理 Deploy to GitHub Pages・Deploy Firebase DB rules が成功）",
       "population": "この依頼の変更の全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done"

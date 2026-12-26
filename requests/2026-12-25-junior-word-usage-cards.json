@@ -41,7 +41,7 @@
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "05c18c72 を push し、公開版の JS に1,514語の決まりの文がすべてあることを確かめた"
+      "progress": "028d91ca を push し、公開版の JS に1,514語の決まりの文がすべてあることを確かめた"
     }
   ]
 }

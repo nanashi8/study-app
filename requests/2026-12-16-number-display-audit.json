@@ -41,7 +41,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "8f2dc08a で全教材監査を通して main へ push し、公開の処理まで通った（ship-from-clone.sh の ✅）"
+      "progress": "eef76990 で全教材監査を通して main へ push し、公開の処理まで通った（ship-from-clone.sh の ✅）"
     }
   ]
 }

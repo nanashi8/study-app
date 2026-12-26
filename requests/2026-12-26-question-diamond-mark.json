@@ -40,7 +40,7 @@
       "population": "全教材監査の全工程と公開のワークフロー",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "2026-12-26、24662ffe を全教材監査に通して main へ push し、公開の処理（Deploy to GitHub Pages）の成功を確かめた"
+      "progress": "2026-12-26、64039ccd を全教材監査に通して main へ push し、公開の処理（Deploy to GitHub Pages）の成功を確かめた"
     }
   ]
 }

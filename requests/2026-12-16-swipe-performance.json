@@ -40,7 +40,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "defe8de8 で全教材監査（audit exit 0）を通して main に push し、公開の処理まで通った"
+      "progress": "3303872c で全教材監査（audit exit 0）を通して main に push し、公開の処理まで通った"
     }
   ]
 }

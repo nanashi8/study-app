@@ -82,7 +82,7 @@
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "段を2つにしてふりがなを付けた変更を 875e171a、高校の段を広げた変更を 1938ecac で、検証用の clone の全教材監査（教材43,022件）を通して main に push した。GitHub Pages の公開の処理は成功し、公開版の分割ファイルに足した語（後添え・得手に帆を揚げる）が入っていることを確かめた。"
+      "progress": "段を2つにしてふりがなを付けた変更を 8b20f36b、高校の段を広げた変更を b19c4919 で、検証用の clone の全教材監査（教材43,022件）を通して main に push した。GitHub Pages の公開の処理は成功し、公開版の分割ファイルに足した語（後添え・得手に帆を揚げる）が入っていることを確かめた。"
     }
   ]
 }

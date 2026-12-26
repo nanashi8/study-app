@@ -29,7 +29,7 @@
       "population": "準2級〜1級の718本と、その7,180の手がかり",
       "check": "node --test tests/word-sentence-questions.test.mjs",
       "status": "done",
-      "progress": "718本中718本が fad5b5fe と同じ。手がかり7,180件を全件検査、読んだ記録と合わない文章0"
+      "progress": "718本中718本が 9a420aea と同じ。手がかり7,180件を全件検査、読んだ記録と合わない文章0"
     },
     {
       "id": "shipped",
@@ -37,7 +37,7 @@
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査に合格し 7813d9d0 で main へ push、公開の自動処理 success"
+      "progress": "全教材監査に合格し 2cf6df42 で main へ push、公開の自動処理 success"
     }
   ]
 }

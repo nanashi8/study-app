@@ -32,7 +32,7 @@
       "population": "この依頼の変更 全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "76e57692 で全教材監査を通して push し、公開の処理まで確かめた。1回目は画面の欄の説明文を固定で確かめるテスト（reading-terms）が落ち、新しい文に合わせた。2回目は関係のない画面テスト（scroll-back-from-bottom）が、ほかの重いテストと同時に流れたときだけ落ちた（単独では2回とも通る）"
+      "progress": "35789445 で全教材監査を通して push し、公開の処理まで確かめた。1回目は画面の欄の説明文を固定で確かめるテスト（reading-terms）が落ち、新しい文に合わせた。2回目は関係のない画面テスト（scroll-back-from-bottom）が、ほかの重いテストと同時に流れたときだけ落ちた（単独では2回とも通る）"
     }
   ]
 }

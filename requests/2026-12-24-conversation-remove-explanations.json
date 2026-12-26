@@ -23,7 +23,7 @@
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "801b5454 で公開。全教材監査は合格、公開の処理も完了。公開版を375pxで開き、答え合わせ3問とも2行だけ・ボタン0・例外0"
+      "progress": "f641a5f0 で公開。全教材監査は合格、公開の処理も完了。公開版を375pxで開き、答え合わせ3問とも2行だけ・ボタン0・例外0"
     }
   ]
 }

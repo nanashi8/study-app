@@ -47,7 +47,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査を通して b61feaff を main に push し、公開の処理（Deploy to GitHub Pages run 48482379594）が成功した。監査で見つかった連動する台帳（用語集の解説・図の判断・要点の黒塗り・年の食いちがい・ふりがな・漢字のかたまり・漢字語・図の見直し・中身の検査・見込み点・日本語の固定値）も押し直した"
+      "progress": "全教材監査を通して dc17fc44 を main に push し、公開の処理（Deploy to GitHub Pages run 48482379594）が成功した。監査で見つかった連動する台帳（用語集の解説・図の判断・要点の黒塗り・年の食いちがい・ふりがな・漢字のかたまり・漢字語・図の見直し・中身の検査・見込み点・日本語の固定値）も押し直した"
     }
   ]
 }

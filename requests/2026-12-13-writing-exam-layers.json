@@ -50,7 +50,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "043d62c8 で全教材監査を通して main に push し、公開の処理が通った（2026-12-13）。公開の道具の不具合2つ（消したファイルを渡せない・消したファイルがまざると新しいファイルが commit に入らない）も直した"
+      "progress": "a7ce750e で全教材監査を通して main に push し、公開の処理が通った（2026-12-13）。公開の道具の不具合2つ（消したファイルを渡せない・消したファイルがまざると新しいファイルが commit に入らない）も直した"
     }
   ]
 }

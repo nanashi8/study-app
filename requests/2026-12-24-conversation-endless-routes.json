@@ -79,7 +79,7 @@
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査を通して abee3c8e で main に push。公開版を375pxで開き、範囲選び→会話3つ（話題・場所・別れのつなぎ）→結果まで動き、ページのエラー0"
+      "progress": "全教材監査を通して b19cb275 で main に push。公開版を375pxで開き、範囲選び→会話3つ（話題・場所・別れのつなぎ）→結果まで動き、ページのエラー0"
     }
   ]
 }

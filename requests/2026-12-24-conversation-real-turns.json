@@ -77,7 +77,7 @@
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "最後の公開は 0e99ea3e（全教材監査 exit 0・公開の処理 success）。公開版の数は91場面・445表現。"
+      "progress": "最後の公開は 6894eea9（全教材監査 exit 0・公開の処理 success）。公開版の数は91場面・445表現。"
     }
   ]
 }

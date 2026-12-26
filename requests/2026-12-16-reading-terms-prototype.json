@@ -60,7 +60,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "検証用の clone で全教材監査（527秒）を通して 418f7c04 を main に push し、公開の処理の終わりまで確かめた（1回目は日本語の件数と漢字語の台帳で落ちたので直した）"
+      "progress": "検証用の clone で全教材監査（527秒）を通して 5dd53ae7 を main に push し、公開の処理の終わりまで確かめた（1回目は日本語の件数と漢字語の台帳で落ちたので直した）"
     }
   ]
 }

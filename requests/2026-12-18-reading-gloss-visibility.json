@@ -24,7 +24,7 @@
       "population": "この依頼で変えたファイル全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "5d355df9 で全教材監査（テスト28ファイルを流し直し・check:content・ビルド・dist の監査）を検証用の clone で通して main に push し、公開の処理まで通った"
+      "progress": "09c0b00a で全教材監査（テスト28ファイルを流し直し・check:content・ビルド・dist の監査）を検証用の clone で通して main に push し、公開の処理まで通った"
     }
   ]
 }

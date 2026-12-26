@@ -31,7 +31,7 @@
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "8653f7e6 で公開。公開版の会話で、赤と緑の応答8つを押し、色と解説を確認。黄は公開版では出なかったので、画面テストで確かめた"
+      "progress": "32f34684 で公開。公開版の会話で、赤と緑の応答8つを押し、色と解説を確認。黄は公開版では出なかったので、画面テストで確かめた"
     }
   ]
 }

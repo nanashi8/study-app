@@ -40,7 +40,7 @@
       "population": "試作の1ページとテスト",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "64cb385e で全教材監査を通して push し、公開の処理まで確かめた"
+      "progress": "4fc4a1d5 で全教材監査を通して push し、公開の処理まで確かめた"
     }
   ]
 }

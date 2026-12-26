@@ -55,7 +55,7 @@
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査に合格し fad5b5fe で main へ push、公開の自動処理 success。公開版のファイルに新しい文章と思い出す画面が入っていることを確かめた"
+      "progress": "全教材監査に合格し 9a420aea で main へ push、公開の自動処理 success。公開版のファイルに新しい文章と思い出す画面が入っていることを確かめた"
     }
   ]
 }

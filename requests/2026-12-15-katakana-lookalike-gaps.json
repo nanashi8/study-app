@@ -39,7 +39,7 @@
       "population": "この依頼の変更全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "ab06d0fe で全教材監査（全工程 663秒・audit exit 0）を通して main に push し、公開の処理まで通った"
+      "progress": "cfd3e645 で全教材監査（全工程 663秒・audit exit 0）を通して main に push し、公開の処理まで通った"
     }
   ]
 }

@@ -36,7 +36,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "784a0718 で全教材監査を通して main に push し、公開の処理まで通った（1/1）"
+      "progress": "f8a453eb で全教材監査を通して main に push し、公開の処理まで通った（1/1）"
     }
   ]
 }

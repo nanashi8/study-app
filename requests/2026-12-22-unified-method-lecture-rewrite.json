@@ -23,7 +23,7 @@
       "population": "試作の1ページとテスト",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "aec7f8a4 で全教材監査を通して push し、公開の処理まで確かめた"
+      "progress": "36f92000 で全教材監査を通して push し、公開の処理まで確かめた"
     }
   ]
 }

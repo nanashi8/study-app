@@ -31,7 +31,7 @@
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "note": "2026-12-25、5405ea4e で公開。公開版のファイルに、語法を書いた1,659語の決まりと例が全部あることを確かめた。"
+      "note": "2026-12-25、fb2a93e0 で公開。公開版のファイルに、語法を書いた1,659語の決まりと例が全部あることを確かめた。"
     }
   ]
 }

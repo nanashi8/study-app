@@ -31,10 +31,10 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "検証用の clone で全教材監査（テスト402ファイル・check:content など）を通して 89a70cdd を main に push し、公開の処理の終わりまで確かめた"
+      "progress": "検証用の clone で全教材監査（テスト402ファイル・check:content など）を通して 37c6e0e0 を main に push し、公開の処理の終わりまで確かめた"
     }
   ],
   "shipped": [
-    "89a70cdd（公開の処理まで確かめた）"
+    "37c6e0e0（公開の処理まで確かめた）"
   ]
 }

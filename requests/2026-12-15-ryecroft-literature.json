@@ -57,7 +57,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "032832e8 で main に push し、全教材監査（全テスト・check:content・ビルド・監査台帳 32カテゴリ・教材43,443件）と公開の処理まで通った"
+      "progress": "eddca1b5 で main に push し、全教材監査（全テスト・check:content・ビルド・監査台帳 32カテゴリ・教材43,443件）と公開の処理まで通った"
     }
   ]
 }

@@ -32,7 +32,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "17ファイルを全教材監査に通して 4f13832e で main に push し、公開の処理が終わるところまで確かめた。1回目の監査は tests/vocab-repeat-study.test.mjs の枚数の数え方（足した土台の語まで数えていた）で落ち、範囲の語だけを数えるように直した。"
+      "progress": "17ファイルを全教材監査に通して ef3d5474 で main に push し、公開の処理が終わるところまで確かめた。1回目の監査は tests/vocab-repeat-study.test.mjs の枚数の数え方（足した土台の語まで数えていた）で落ち、範囲の語だけを数えるように直した。"
     }
   ]
 }

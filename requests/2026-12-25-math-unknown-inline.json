@@ -23,7 +23,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/math-choices-bottom.test.mjs",
       "status": "done",
-      "progress": "全教材監査に通して 648c845a で main に push し、公開の処理の成功を確かめた"
+      "progress": "全教材監査に通して c38d3c5c で main に push し、公開の処理の成功を確かめた"
     }
   ]
 }

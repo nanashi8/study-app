@@ -31,7 +31,7 @@
       "population": "変えたファイル全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "4ファイル。3fd9fece で全教材監査（520ファイル中22ファイルを流して合格・残りは前回の合格のまま）→ push → 公開の処理まで成功"
+      "progress": "4ファイル。f1410976 で全教材監査（520ファイル中22ファイルを流して合格・残りは前回の合格のまま）→ push → 公開の処理まで成功"
     }
   ]
 }

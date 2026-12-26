@@ -23,7 +23,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/vite-ssr-no-prebundle.test.mjs",
       "status": "done",
-      "progress": "全教材監査に通して 735b27a5 で main に push し、公開の処理の成功を確かめた"
+      "progress": "全教材監査に通して b58070ba で main に push し、公開の処理の成功を確かめた"
     }
   ]
 }

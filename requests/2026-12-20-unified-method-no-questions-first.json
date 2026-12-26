@@ -40,7 +40,7 @@
       "population": "試作・現3の書き直し・テスト",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "27f0facb で全教材監査を通して push し、公開の処理まで確かめた（試作の最初の直しは 798425f8）"
+      "progress": "a0a4fc30 で全教材監査を通して push し、公開の処理まで確かめた（試作の最初の直しは 3ce1397e）"
     }
   ]
 }

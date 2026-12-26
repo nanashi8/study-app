@@ -31,7 +31,7 @@
       "population": "この変更のコミット",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査（失敗0件）を通して 5f0d437a を main に push し、公開の処理の終わりまで確かめた"
+      "progress": "全教材監査（失敗0件）を通して e9d9cd06 を main に push し、公開の処理の終わりまで確かめた"
     }
   ]
 }

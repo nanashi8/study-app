@@ -31,7 +31,7 @@
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査を通して 60343d45 で公開。公開版の会話のデータに書き直した文があることを確かめた"
+      "progress": "全教材監査を通して 715b8db2 で公開。公開版の会話のデータに書き直した文があることを確かめた"
     }
   ]
 }

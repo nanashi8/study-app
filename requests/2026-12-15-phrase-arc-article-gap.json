@@ -11,7 +11,7 @@
   "decisions": [
     "原因：熟語の表を作る道具 scripts/reading-phrase-taps.mjs が、見出しの置き場所の語（stop A from doing の A、on one's own の one's）を外す一覧に、小文字の冠詞 a と数の one も入れていた。そのため for a long time の a、a lot of の a、one of の one が熟語の語から抜け、a に下線も曲線も付かなかった（For の下線から long へ曲線が a の下をくぐる、a few・one of は1語だけの下線）。",
     "直し方：見出しの大文字の A・B など（中身が入る置き場所）は今までどおり外す。小文字の a（an も当てる）・one は熟語の語として当てる。one's・oneself は本文の所有の語（their・his など）・-self の語に当て、熟語の語にする。do・doing・someone・something などの中身の置き場所は、本文に同じつづりの語があるときだけ当てる（something of a の something）。",
-    "2026-12-15 公開（84371464）。同じ語が2度ある語句（scores on scores of、as you are as handsome as any）を前の語に当てていた誤り、the の変化形に thing が入る誤り、照合の語句が見出しの最後の語の手前で切れる something of a も直した。a few・such a・What a などの a は熟語の曲線の側にし、熟語と重なる冠詞の印の台帳23行を外した（a few students は a few＝少数の の曲線と students の意味になる）。a little の前の本動詞 does に付いた「強」は台帳で外した。be proud of の be のように、照合の当たりの語句の外にある be 動詞は、今までどおり熟語の語に入れていない。"
+    "2026-12-15 公開（3bf3f9c5）。同じ語が2度ある語句（scores on scores of、as you are as handsome as any）を前の語に当てていた誤り、the の変化形に thing が入る誤り、照合の語句が見出しの最後の語の手前で切れる something of a も直した。a few・such a・What a などの a は熟語の曲線の側にし、熟語と重なる冠詞の印の台帳23行を外した（a few students は a few＝少数の の曲線と students の意味になる）。a little の前の本動詞 does に付いた「強」は台帳で外した。be proud of の be のように、照合の当たりの語句の外にある be 動詞は、今までどおり熟語の語に入れていない。"
   ],
   "criteria": [
     {
@@ -39,5 +39,5 @@
       "progress": "for a long time の当たり2件とも for・a・long・time の4語（2/2。washi は for a very long time）。画面で br2_renewable_energy の1文目の a を押し、For・a・long・time の4語に下線4本・曲線3本、意味「長い間」を確認（画面テストと実機の画面で確認）"
     }
   ],
-  "shipped": "84371464"
+  "shipped": "3bf3f9c5"
 }

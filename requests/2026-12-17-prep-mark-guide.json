@@ -63,7 +63,7 @@
       "population": "この変更のコミット",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "検証用の clone で全教材監査を通し、a79242e8 を main に push して公開の処理の終わりまで確かめた（1コミット中1コミット）"
+      "progress": "検証用の clone で全教材監査を通し、060e7a23 を main に push して公開の処理の終わりまで確かめた（1コミット中1コミット）"
     }
   ]
 }

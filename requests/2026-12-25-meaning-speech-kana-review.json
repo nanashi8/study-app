@@ -32,7 +32,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査を通して dd1b8188 で main に push し、公開の処理の終わりを確かめた。公開サイトのファイルで、直した44語中44語の読みを確かめた"
+      "progress": "全教材監査を通して a99c4eb6 で main に push し、公開の処理の終わりを確かめた。公開サイトのファイルで、直した44語中44語の読みを確かめた"
     }
   ]
 }

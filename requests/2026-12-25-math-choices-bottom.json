@@ -32,7 +32,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "全教材監査に通して 6feab49a で main に push し、公開の処理の成功と、公開版の同じ問題（数と式の標準1）で小問の式が出て選択肢が下の欄にあり、本文を送っても動かないことを確かめた。途中で1回、Node の中の rolldown の作業スレッドが napi_delete_reference で落ちて（SIGBUS、node-2026-12-25-151920.ips）監査が失敗になり、流し直した。落ちる根本の理由は Node か rolldown の中にあり、直していない"
+      "progress": "全教材監査に通して 9af7e4be で main に push し、公開の処理の成功と、公開版の同じ問題（数と式の標準1）で小問の式が出て選択肢が下の欄にあり、本文を送っても動かないことを確かめた。途中で1回、Node の中の rolldown の作業スレッドが napi_delete_reference で落ちて（SIGBUS、node-2026-12-25-151920.ips）監査が失敗になり、流し直した。落ちる根本の理由は Node か rolldown の中にあり、直していない"
     }
   ]
 }

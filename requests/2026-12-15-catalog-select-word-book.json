@@ -82,7 +82,7 @@
       "population": "この依頼の変更の全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "検証用の clone で全教材監査（1,239秒）を通して c5eb3867 を main へ push し、公開の処理まで通った"
+      "progress": "検証用の clone で全教材監査（1,239秒）を通して edcc4837 を main へ push し、公開の処理まで通った"
     }
   ]
 }

@@ -73,7 +73,7 @@
       "population": "この依頼の変更すべて",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "baa7ef82（仕組み・5級・4級）・9638ea1d（3級〜1級）・85030187（わからないを語ごとに）を全教材監査を通して main に push し、公開の処理が終わったことを確かめた"
+      "progress": "979f8747（仕組み・5級・4級）・9f9122ca（3級〜1級）・78837eec（わからないを語ごとに）を全教材監査を通して main に push し、公開の処理が終わったことを確かめた"
     }
   ]
 }

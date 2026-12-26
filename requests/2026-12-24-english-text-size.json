@@ -32,7 +32,7 @@
       "population": "この依頼で変えた全ファイル",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "2bb0891d で全教材監査を通して main に push し、公開の処理が終わったことを確かめた"
+      "progress": "22fe660c で全教材監査を通して main に push し、公開の処理が終わったことを確かめた"
     }
   ]
 }

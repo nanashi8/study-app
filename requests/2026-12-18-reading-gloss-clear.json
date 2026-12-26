@@ -25,7 +25,7 @@
       "population": "この依頼で変えたファイル全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
       "status": "done",
-      "progress": "e1fad5eb で全教材監査を検証用の clone で通して main に push し、公開の処理まで通った"
+      "progress": "7b90a737 で全教材監査を検証用の clone で通して main に push し、公開の処理まで通った"
     }
   ]
 }
