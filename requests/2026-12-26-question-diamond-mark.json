@@ -8,7 +8,7 @@
   "sessions": [
     "875f03c9-8dbf-474a-bb99-1d63bc08b5f7"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "gendai-question-marks",
@@ -39,7 +39,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "全教材監査の全工程と公開のワークフロー",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "2026-12-26、24662ffe を全教材監査に通して main へ push し、公開の処理（Deploy to GitHub Pages）の成功を確かめた"
     }
   ]
 }
