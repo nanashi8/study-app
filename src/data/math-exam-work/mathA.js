@@ -161,7 +161,7 @@ export const MATH_EXAM_WORK_MATHA = {
       '\\dfrac{1}{2}\\times3\\times\\dfrac{CE}{EA}=1\\quad\\dfrac{CE}{EA}=\\dfrac{\\square}{3}',
       [['2', '$1\\div\\dfrac{3}{2}=\\dfrac{2}{3}$。']],
       [['3', '$\\dfrac{3}{2}$ の逆数にしていない値。'],
-        ['1', '分子をまちがえた値。']]],
+        ['1', 'AF:FB $=1:2$ の1の値。$\\dfrac{3}{2}\\times\\dfrac{CE}{EA}=1$ を解く。']]],
     ['分数の分子と分母を、そのまま比の形に書く。',
       '\\text{CE}:\\text{EA}=\\square:\\square',
       [['2', '$\\dfrac{2}{3}$ の分子が、CE の方。'], ['3', '$\\dfrac{2}{3}$ の分母が、EA の方。']],

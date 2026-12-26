@@ -36,7 +36,7 @@ export const MATH_CALC_TRIGFN = [
     id: 'mc-trigfn-03', kind: 'check', type: '弧の長さは rθ', q: 'r=4,\\ \\theta=\\dfrac{5}{12}\\pi', text: '半径 $4$、中心角 $\\dfrac{5}{12}\\pi$ の扇形の弧の長さを求めなさい。', answer: '\\dfrac{5}{3}\\pi',
     steps: [
       ['弧度法の弧の長さの公式 $l=r\\theta$ を使う', '弧度法では、半径 $r$、中心角 $\\theta$ の弧の長さは $r\\theta$。', 'l=4\\times\\dfrac{5}{12}\\pi',
-        [['$l=2\\pi r\\times\\dfrac{5}{12}\\pi$ にする', '弧度法の角はすでに円周全体 $2\\pi$ に対する割合。$\\pi$ を2回かけている。'],
+        [['$l=2\\pi r\\times\\dfrac{5}{12}\\pi$ にする', '弧度法の角は「弧の長さ÷半径」のこと。半径に角をかければ弧の長さになる。$2\\pi$ をさらにかけない。'],
           ['$l=\\dfrac12r^2\\theta$ にする', 'それは扇形の面積の公式。弧の長さは $r\\theta$。']], 'Math.abs(2*Math.PI*4*(5*Math.PI/12)/(2*Math.PI)-4*5*Math.PI/12)<1e-12'],
       ['約分する', '$\\dfrac{20}{12}\\pi=\\dfrac53\\pi$。', '\\dfrac{5}{3}\\pi',
         [['$\\dfrac{20}{12}\\pi$ のまま答える', '$20$ と $12$ は $4$ で約分できる。'],
@@ -221,7 +221,7 @@ export const MATH_CALC_TRIGFN = [
     id: 'mc-trigfn-19', kind: 'check', type: '分母をはらって sin の2次方程式に', q: '4\\cos x-\\dfrac{3(\\sin x+1)}{\\cos x}=0', text: '$0<x<\\dfrac{\\pi}{2}$ の範囲で $4\\cos x-\\dfrac{3(\\sin x+1)}{\\cos x}=0$ となる $x$ を $\\alpha$ とする。$\\sin\\alpha$ の値を求めなさい。', answer: '\\sin\\alpha=\\dfrac{1}{4}',
     steps: [
       ['両辺に $\\cos x$ をかけて、$\\cos^2x=1-\\sin^2x$ でおきかえる', '$4\\cos^2x=3(\\sin x+1)$。$\\sin x$ だけの式にする。', '4(1-\\sin^2x)=3\\sin x+3',
-        [['$\\cos x$ をかけるのを左辺だけにする', '両辺に同じものをかける。分母がはらえるのは右辺の分数。'],
+        [['$\\cos x$ を分数の項だけにかけて $4\\cos x=3(\\sin x+1)$ にする', 'すべての項にかける。$4\\cos x$ にもかけて $4\\cos^2x$。'],
           ['$\\cos^2x=\\sin^2x-1$ にする', '$\\cos^2x=1-\\sin^2x$。']], '(()=>{const x=Math.asin(0.25);return Math.abs(4*(1-0.0625)-3*(0.25+1))<1e-12 && Math.abs(4*Math.cos(x)-3*(Math.sin(x)+1)/Math.cos(x))<1e-12})()'],
       ['$\\sin x=s$ とおいて因数分解する', '$4s^2+3s-1=0$、$(4s-1)(s+1)=0$。', '(4\\sin x-1)(\\sin x+1)=0',
         [['$(4s+1)(s-1)=0$ にする', '展開すると $4s^2-3s-1$。$s$ の係数が合わない。'],

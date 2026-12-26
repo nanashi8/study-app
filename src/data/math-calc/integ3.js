@@ -191,7 +191,7 @@ export const MATH_CALC_INTEG3 = [
     id: 'mc-integ3-15', kind: 'check', type: '部分積分で log x ÷ x³', q: '\\int\\dfrac{\\log x}{x^3}\\,dx', text: '不定積分 $I=\\int\\dfrac{\\log x}{x^3}\\,dx$ を求めなさい（積分定数は省略してよい）。', answer: '-\\dfrac{\\log x}{2x^2}-\\dfrac{1}{4x^2}',
     steps: [
       ['部分積分をする', PARTS + '$f=\\log x$、$g\'=x^{-3}$、$g=-\\dfrac{1}{2x^2}$。$I=-\\dfrac{\\log x}{2x^2}+\\int\\dfrac{1}{2x^3}dx$。', '-\\dfrac{\\log x}{2x^2}+\\int\\dfrac{1}{2x^3}\\,dx',
-        [['$g=-\\dfrac{1}{3x^4}$ にする', 'それは $x^{-3}$ をさらに微分したようなもの。$x^{-3}$ の原始関数は $\\dfrac{x^{-2}}{-2}$。'],
+        [['$g=-\\dfrac{1}{3x^4}$ にする', '積分では指数に $1$ をたす。$-3+1=-2$ なので、$x^{-3}$ の原始関数は $\\dfrac{x^{-2}}{-2}$。'],
           ['$f=x^{-3}$、$g\'=\\log x$ にする', '$\\log x$ は積分しにくい。微分するほうにする。']], '[0.7,2.2].every(x=>near(D(t=>-Math.log(t)/(2*t*t),x)+1/(2*x**3),Math.log(x)/x**3))'],
       ['残りを積分する', '$\\int\\dfrac{1}{2x^3}dx=-\\dfrac{1}{4x^2}$。', '-\\dfrac{\\log x}{2x^2}-\\dfrac{1}{4x^2}',
         [['$+\\dfrac{1}{4x^2}$ にする', '$x^{-3}$ の原始関数は $-\\dfrac12x^{-2}$。符号は負。'],
