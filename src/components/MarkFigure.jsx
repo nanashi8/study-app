@@ -12,7 +12,7 @@ function Word({ word }) {
   return /^[\x20-\x7e]+$/.test(word) ? <span lang="en">{word}</span> : <span>{word}</span>
 }
 
-/** つなぎの語の図形（▷◁・▷・◁・⬜︎・◯）を語に重ねた1まとまり。 */
+/** つなぎの語の図形（▷◁・▷・◁・⬜︎・◯・◇）を語に重ねた1まとまり。 */
 function ShapeFigure({ kind, word }) {
   // 図形の高さ（1.5文字）を自分の箱で取り、前後の行に重ならないようにする（行の高さが図形のぶんだけ広がる）。
   return (
@@ -34,9 +34,9 @@ function ShapeFigure({ kind, word }) {
   )
 }
 
-const SHAPE_KINDS = new Set(['forward', 'contrast', 'reason', 'summary', 'add'])
+const SHAPE_KINDS = new Set(['forward', 'contrast', 'reason', 'summary', 'add', 'question'])
 
-/** 記号1つ。kind は記号の見方の種類（key・wavy・contrast・forward・reason・summary・add・example・ref）。word は図形を付ける語。 */
+/** 記号1つ。kind は記号の見方の種類（key・wavy・contrast・forward・reason・summary・add・question・example・ref）。word は図形を付ける語。 */
 export function MarkFigure({ kind, word = '', className }) {
   if (SHAPE_KINDS.has(kind)) return <ShapeFigure kind={kind} word={word} />
   if (kind === 'example') {
@@ -75,7 +75,7 @@ export function MarkFigure({ kind, word = '', className }) {
   return null
 }
 
-/** 文の中の記号の文字（▷◁・▷・◁・⬜︎・◯）を、④文型と同じ図形に置きかえて出す（分け方は src/lib/markTextParts.js）。 */
+/** 文の中の記号の文字（▷◁・▷・◁・⬜︎・◯・◇）を、④文型と同じ図形に置きかえて出す（分け方は src/lib/markTextParts.js）。 */
 export function MarkText({ children }) {
   if (typeof children !== 'string') return children ?? null
   const parts = markTextParts(children)
@@ -92,6 +92,7 @@ export const MARK_SAMPLE_WORDS = Object.freeze({
   reason: 'because',
   summary: 'in short',
   add: 'also',
+  question: '?',
   example: 'for example',
   ref: 'this',
 })

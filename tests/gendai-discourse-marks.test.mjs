@@ -156,7 +156,8 @@ test('gendai-dm: 全990文で、記号・波線で切った部品をつなぐと
     })
   }
   assert.deepEqual(problems, [])
-  assert.equal(marks, 153)
+  // 2026-12-26、問いの「か」の◇ 24か所を足した（requests/2026-12-26-question-diamond-mark.json）
+  assert.equal(marks, 153 + 24)
   // 2026-12-13、評論のキーセンテンス106文にも波線を引くことにして、波線の文が 113 から 159 になった（requests/2026-12-13-key-sentence-red.json）
   assert.equal(wavy, 159)
 })
@@ -170,7 +171,7 @@ test('gendai-dm: 画面は台帳から描き、図形の形・大きさは英語
   assert.match(readFileSync(new URL('../src/components/GendaiReadingParts.jsx', import.meta.url), 'utf8'), /data-dm-overlay=""/)
   const draw = readFileSync(new URL('../src/lib/discourseMarkDraw.js', import.meta.url), 'utf8')
   const nested = readFileSync(new URL('../src/components/NestedRoleSentence.jsx', import.meta.url), 'utf8')
-  for (const kind of ['forward', 'contrast', 'reason', 'summary', 'add']) {
+  for (const kind of ['forward', 'contrast', 'reason', 'summary', 'add', 'question']) {
     const line = draw.split('\n').find((item) => item.trim().startsWith(`${kind}:`))
     assert.ok(line && nested.includes(line.trim()), `${kind} の形が英語の長文と違う`)
   }

@@ -10,6 +10,7 @@
 //
 // 出し方：▷[語] 順接・▷◁[語] 逆接（話の流れが変わる表現だけ）・◁[語] 理由・⬜︎[語] 要約説明・◯[語] 並列追加、
 //         ＿語＿ 二重下線（指示語・並べる語）、（ … ） such as の例、【 … 】 for example などの文（例示には図形を付けない）、
+//         ◇[?]・◇[whether] 問題提起・問いかけ（どこに付けるかは scripts/english-question-marks.mjs の台帳）、
 //         〰{ … } 強調表現・筆者の主張の波線（どこに引くかは scripts/english-emphasis-wavy.mjs の台帳で、1か所ずつ読んで決める）。
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -17,7 +18,7 @@ import { discourseMarks } from '../src/lib/discourse-markers.js'
 import { englishReadingTextsWithAnalyses } from './lib/english-reading-sentences.mjs'
 
 const LEDGER = new URL('../docs/audits/discourse-marker-review.json', import.meta.url)
-const SHAPE = { forward: '▷', contrast: '▷◁', reason: '◁', summary: '⬜︎', add: '◯' }
+const SHAPE = { forward: '▷', contrast: '▷◁', reason: '◁', summary: '⬜︎', add: '◯', question: '◇' }
 
 // 1文の目印を、読める1行にする。
 export function markedLine(markup) {
@@ -27,6 +28,7 @@ export function markedLine(markup) {
     if (word.ref) text = `＿${text}＿`
     if (word.kind && word.groupFirst) text = `${SHAPE[word.kind]}[${text}`
     if (word.kind && word.groupLast) text = `${text}]`
+    if (word.questionEnd) text = text.includes('?') ? text.replace('?', ' ◇[?]') : `${text} ◇[?]`
     text = '（'.repeat(word.parenOpen) + text + '）'.repeat(word.parenClose)
     if (word.sentenceOpen) text = `【${text}`
     if (word.sentenceClose) text = `${text}】`

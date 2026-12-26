@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-26-question-diamond-mark",
+  "title": "問題提起の「〜だろうか」「〜ないか」などの「か」を◇で囲み、英語の長文の同じ表現にも同じマークを付け、ルール・解説・説明を合わせて改める",
+  "asked": [
+    "現代文で問題提起の〜だろうか。〜ないか。等も、「か」を◇図形で囲うようにしなさい。また、英語長文の同様の表現も同じようにマークするようにしなさい。\n現代文・英語長文のルールと整合性を確認して有効に使えるように解説や説明を改定しなさい。\n不明点は私に確認しなさい。",
+    "（確認への答え 2026-12-26）英語で◇を付ける所は「文末の「?」だけ」。受験長文などの文の中に入った問いは「問題提起のものに付ける」（筆者が問いを立てている文だけ、whether・how・who などの問いの語を◇で囲む。1文ずつ読んで決め、「先生に尋ねた」「〜かどうかを調べる」などには付けない）。会話やお知らせの中のふつうの質問には「付けない」（筆者・語り手が読み手に投げる問いだけに付ける）。"
+  ],
+  "sessions": [
+    "875f03c9-8dbf-474a-bb99-1d63bc08b5f7"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "gendai-question-marks",
+      "text": "現代文の本文で、問題提起の「〜だろうか」「〜ないか」などの「か」を◇で囲む。付けない「か」は理由を台帳に書く",
+      "population": "現代文の全23本・990文の、「か」で問う文の全部",
+      "check": "node --test tests/gendai-question-marks.test.mjs tests/gendai-discourse-marks.test.mjs",
+      "status": "done",
+      "progress": "23本・990文の「か」の候補を全部仕分け、24か所に◇（問題提起12・問いの形の主張7・答えを書かない問い5）。残りは付けない理由を台帳に書いた"
+    },
+    {
+      "id": "english-question-marks",
+      "text": "英語の長文の同じ表現（問いの形）に同じ◇を付ける。付けない問いは理由を台帳に書く",
+      "population": "英語の長文の全119本・3,244文（受験長文・ロングリーディング42本、基礎長文50本、名作7本、英作文の問題文20本）の問いの表現の全部",
+      "check": "node --test tests/english-question-marks.test.mjs tests/discourse-markers.test.mjs",
+      "status": "done",
+      "progress": "119本・3,244文の候補188文を1文ずつ判断し、70文に◇（「?」48・文の中の問いの語34）。118文は付けない理由を台帳に書いた"
+    },
+    {
+      "id": "rules-explanations-aligned",
+      "text": "◇の意味と使い方を、現代文・英語の読解ルール、マークの見方、凡例、解説と食いちがいなく書き、同じ文の波線・赤・▷◁との使い分けも説明する",
+      "population": "マークを説明する全部の画面・ルール・解説（現代文35ルール、英語30ルール、マークの見方の全種類、現代文の問題提起のまとまり、問いの文を扱う解説の全部、仕様書9章、スキル reading-passage）",
+      "check": "node --test tests/reading-mark-explanations.test.mjs tests/prep-mark-guide.test.mjs tests/gendai-rules-figures.test.mjs tests/gendai-structure-readings.test.mjs tests/gendai-key-points.test.mjs",
+      "status": "done",
+      "progress": "英語のマークの見方・手順・講師のひとこと・ルールの図4件、現代文のマークの一覧・ルールの図5件・読む前に決めること・読み方の型・読み取り方・問題の解説4問、仕様書9章とスキルに◇を書いた"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "全教材監査の全工程と公開のワークフロー",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

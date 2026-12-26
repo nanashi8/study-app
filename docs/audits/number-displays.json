@@ -1690,7 +1690,7 @@
   {
    "id": "b95cac4b95b5",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 71,
+   "line": 73,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "line.style.width = `${Math.max(0, row.right - row.left)}px`"
@@ -1698,7 +1698,7 @@
   {
    "id": "80eaef14cbfd",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 146,
+   "line": 148,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "band.style.width = `${Math.max(0, Math.min(row.right - row.left + 6, origin.width - left))}px`"
@@ -1706,7 +1706,7 @@
   {
    "id": "9e86651c0c42",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 148,
+   "line": 150,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "band.style.height = `${Math.max(0, row.bottom - row.top + 2)}px`"
@@ -1714,7 +1714,7 @@
   {
    "id": "fe9abbb1690f",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 187,
+   "line": 189,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "top: `${row.middle - origin.top - row.size * 0.75}px`,"
@@ -1722,7 +1722,7 @@
   {
    "id": "0cf012c1c114",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 189,
+   "line": 191,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "height: `${row.size * 1.5}px`,"
@@ -1730,23 +1730,23 @@
   {
    "id": "9203c787fc54",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 341,
+   "line": 356,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "if (over > 0) label.style.transform = `translateX(-${Math.ceil(over)}px)`"
   },
   {
-   "id": "b3dcc727ccc7",
+   "id": "648f71d25b91",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 502,
+   "line": 517,
    "kind": "data-count",
    "verdict": "ok",
-   "text": "{mark?.parenClose ? column.post.slice(closingBrackets(column.post).length) : null}"
+   "text": "{mark?.parenClose ? <PostText text={column.post.slice(closingBrackets(column.post).length)} question={mark.questionEnd} word={piece.word} /> : null}"
   },
   {
    "id": "0581caab46a4",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 592,
+   "line": 607,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "for (const cell of phraseCells(run)) children.push(renderCell(cell, `${path}.${children.length}`))"
@@ -1754,7 +1754,7 @@
   {
    "id": "89e09ca56413",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 598,
+   "line": 613,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "const key = `${path}.${children.length}`"
@@ -1762,7 +1762,7 @@
   {
    "id": "89e09ca56413-1",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 608,
+   "line": 623,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "const key = `${path}.${children.length}`"
@@ -1770,7 +1770,7 @@
   {
    "id": "baa5417f7539",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 626,
+   "line": 641,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "children.push(<span key={`${path}.${children.length}`} className=\"basis-full\" aria-hidden=\"true\" />)"
@@ -1778,7 +1778,7 @@
   {
    "id": "62c92bf183c6",
    "file": "src/components/NestedRoleSentence.jsx",
-   "line": 654,
+   "line": 669,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{renderRow(row, 'n')}"

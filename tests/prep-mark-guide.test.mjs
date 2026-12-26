@@ -48,7 +48,7 @@ test('①準備を描く3つの部品と名作の英語の①が、記号の見�
   assert.match(read('src/screens/LiteratureReader.jsx'), /onOpenSvoc=\{\(\) => setStep\('svoc'\)\}/)
 })
 
-test('記号の全9種類に、意味・見分ける語・判断のしかた・④での見え方・読解ルールがある', () => {
+test('記号の全10種類に、意味・見分ける語・判断のしかた・④での見え方・読解ルールがある', () => {
   const ids = MARK_GUIDE_KINDS.map((kind) => kind.id)
   assert.deepEqual([...ids].sort(), [...DISCOURSE_MARK_KINDS, 'ref', 'example', 'wavy', 'key'].sort())
   for (const kind of MARK_GUIDE_KINDS) {
@@ -62,7 +62,7 @@ test('記号の全9種類に、意味・見分ける語・判断のしかた・�
   }
 })
 
-test('記号とルールで読む手順：全段に読解ルールがあり、記号の全9種類を手順か中心文の解説で使う', () => {
+test('記号とルールで読む手順：全段に読解ルールがあり、記号の全10種類を手順か中心文の解説で使う', () => {
   assert.ok(MARK_READING_STEPS.length >= 5)
   const text = [...MARK_READING_STEPS.map((step) => `${step.title}${step.text}`), TOPIC_SENTENCE_GUIDE.text, ...TOPIC_SENTENCE_GUIDE.clues].join('')
   for (const step of MARK_READING_STEPS) {

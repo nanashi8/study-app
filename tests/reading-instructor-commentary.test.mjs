@@ -92,7 +92,7 @@ test('パラグラフリーディングは論説文・説明文の要点のペ�
   assert.match(read('src/screens/ReadingKeyPoints.jsx'), /<ParagraphReading genre=\{item\.genre\} \/>/)
 })
 
-test('共通の説明（読解ルール30件・記号9種類・読む手順6つ）に講師のひとことを添え、カードと記号の見方に出す', () => {
+test('共通の説明（読解ルール30件・記号10種類・読む手順7つ）に講師のひとことを添え、カードと記号の見方に出す', () => {
   assert.deepEqual(Object.keys(RULE_INSTRUCTOR_NOTES).sort(), READING_RULES.map((rule) => rule.id).sort())
   assert.equal(READING_RULES.length, 30)
   for (const [id, text] of Object.entries(RULE_INSTRUCTOR_NOTES)) japanese(text, `ルール ${id}`, [40, 160])

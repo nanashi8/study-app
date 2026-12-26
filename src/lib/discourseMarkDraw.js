@@ -9,6 +9,7 @@ export const MARK_SHAPES = Object.freeze({
   reason: [['polygon', { points: '100,0 0,50 100,100' }]],
   summary: [['rect', { x: 0, y: 0, width: 100, height: 100 }]],
   add: [['ellipse', { cx: 50, cy: 50, rx: 50, ry: 50 }]],
+  question: [['polygon', { points: '50,0 100,50 50,100 0,50' }]],
 })
 
 // 図形を、まとまりの語（data-dm-group）の場所に重ねて描く。行をまたぐまとまりは行ごとに描く。

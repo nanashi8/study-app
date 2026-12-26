@@ -1,7 +1,7 @@
 // 英語の長文の①準備に出す「④文型の記号の見方」の解説（2026-12-17 requests/2026-12-17-prep-mark-guide.json）。
 // 依頼の原文は台帳にある。トピックセンテンス（topic sentence）の呼び方は読解ルールの用語の表（READING_TERMS）に合わせる。
 //
-// MARK_GUIDE_KINDS … ④文型の記号の全9種類。記号の付け方は src/lib/discourse-markers.js と docs/reading-passage-spec.md の9章。
+// MARK_GUIDE_KINDS … ④文型の記号の全10種類。記号の付け方は src/lib/discourse-markers.js と docs/reading-passage-spec.md の9章。
 //   symbol  … 画面に出す記号
 //   name    … 記号の名前
 //   words   … 記号の付く語（見分ける手がかり）
@@ -110,6 +110,21 @@ export const MARK_GUIDE_KINDS = Object.freeze([
     rules: Object.freeze(['parallel-shape', 'logic-connectors']),
   }),
   Object.freeze({
+    id: 'question',
+    symbol: '◇',
+    name: '問題提起・問いかけ',
+    words: '文末の「?」（Why 〜?・How 〜?・Do you 〜? など）。The question is not whether 〜・It is more useful to ask who 〜 のように文の中に入った問いは、whether・who・what などの問いの語。会話・お知らせの中のふつうの質問や、人に尋ねたことを伝える文には付かない',
+    means: '筆者が問いを投げるところ。これから論じることを示す「問題提起」と、答えを書かずに考えさせる「答えを求めない問い」（反語など）の2つの働きがある。',
+    judge: Object.freeze([
+      '◇が出たら、何を問うているかを日本語で一言にする。その問いが、文章や段落の話題になる。',
+      '問題提起は、答えを後ろの文や段落で探す。答えの文が、筆者の伝えたいことになりやすい。',
+      '後ろに答えがない問いは、答えを求めない問い。Who would not 〜?（〜しない人がいるだろうか）のような反語は、「だれでも〜する」と反対の意味の言い切りに直して読む。',
+      'The question is not whether A の型では、A は筆者が退ける問い。後ろの文で、筆者が立て直した問いを確かめる。',
+    ]),
+    svoc: '文末の「?」か、文の中の問いの語を◇で囲む。疑問文は、助動詞や be動詞が S の前に出るので、V が2つに分かれることがある。文の中の問いは名詞節で、主節の O や C になる。',
+    rules: Object.freeze(['paragraph-map', 'wh-clause']),
+  }),
+  Object.freeze({
     id: 'example',
     symbol: '（ ）',
     name: '具体例',
@@ -147,6 +162,11 @@ export const MARK_READING_STEPS = Object.freeze([
     rules: Object.freeze(['paragraph-map', 'main-clause-skeleton']),
   }),
   Object.freeze({
+    title: '◇で、何を問うているかを決めて、答えを後ろで探す',
+    text: '文末の「?」や、文の中の whether・who などに◇が付いたら、その問いが話題。答えの文は後ろの文や段落にあることが多い。答えがなければ、反語など、答えを求めない問いとして読む。',
+    rules: Object.freeze(['paragraph-map', 'wh-clause']),
+  }),
+  Object.freeze({
     title: '▷◁で止まり、逆接・譲歩・対比のどれかを決める',
     text: '逆接（but・however）は後ろの節、譲歩（although・It is true that … but）は主節が伝えたいこと。譲歩の節が文の後ろに来ても、重く読むのは主節。対比（on the other hand）は2つを並べるだけなので、どちらが重いかは段落の結論で決める。',
     rules: Object.freeze(['contrast-concession', 'reading-mode']),
@@ -180,6 +200,7 @@ export const TOPIC_SENTENCE_GUIDE = Object.freeze({
     '段落の最初の文か、最後の文',
     'but・however（▷◁）で向きが変わった先の主節の文（対比の on the other hand は2つを並べるだけなので注意）',
     'so・therefore（▷）や in short（⬜︎）で始まる文',
+    '問題提起（◇）に答えている文',
     'for example（括弧）の直前の、抽象的な文',
     '段落の中で繰り返し出てくる語を使った文',
   ]),

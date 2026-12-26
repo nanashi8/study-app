@@ -26,7 +26,7 @@ test('全35ルールに、使う印・図での読み方・手順の図がある
     // 心情の根拠の印は、小説・随筆で使うルールだけ。
     if (figure.marks.includes('evidence')) assert.ok(rule.kinds.includes('novel') || rule.kinds.includes('essay'), `${rule.id}: 心情の根拠`)
   }
-  // 13種類の印のどれも、どこかのルールで使い方を示す。
+  // 14種類の印のどれも、どこかのルールで使い方を示す。
   assert.deepEqual([...used].sort(), Object.keys(GENDAI_FIGURE_MARKS).sort())
 })
 

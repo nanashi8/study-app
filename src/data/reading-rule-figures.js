@@ -16,6 +16,7 @@ export const READING_FIGURE_MARKS = Object.freeze({
   reason: Object.freeze({ label: '理由', word: 'because' }),
   summary: Object.freeze({ label: '説明・要約', word: 'in short' }),
   add: Object.freeze({ label: '並列・追加', word: 'also' }),
+  question: Object.freeze({ label: '問題提起・問いかけ', word: '?' }),
   example: Object.freeze({ label: '例示', word: 'for example' }),
   ref: Object.freeze({ label: '指示語', word: 'this' }),
   wavy: Object.freeze({ label: '強調・筆者の主張', word: 'should' }),
@@ -26,9 +27,9 @@ const figure = (marks, how, flow, example = '') => Object.freeze({ marks: Object
 
 export const READING_RULE_FIGURES = Object.freeze({
   'paragraph-map': figure(
-    ['key', 'contrast', 'summary'],
-    '④文型では、段落のトピックセンテンスに薄い赤の背景が付く。▷◁ の後ろの文や、⬜︎ の後ろの文がトピックセンテンスになりやすい。残りの文は、それを支える理由や例として読む。',
-    ['トピックセンテンスを見つける', '▷◁・⬜︎ の後ろと比べる', '残りは支える文として読む'],
+    ['key', 'contrast', 'summary', 'question'],
+    '④文型では、段落のトピックセンテンスに薄い赤の背景が付く。▷◁ の後ろの文や、⬜︎ の後ろの文、◇ の問いに答える文がトピックセンテンスになりやすい。残りの文は、それを支える理由や例として読む。',
+    ['トピックセンテンスを見つける', '▷◁・⬜︎ の後ろ、◇ の答えと比べる', '残りは支える文として読む'],
   ),
   'logic-connectors': figure(
     ['add', 'contrast', 'reason', 'forward', 'summary'],
@@ -59,8 +60,8 @@ export const READING_RULE_FIGURES = Object.freeze({
     ['二重下線の語', '前の文で中身を探す', '置きかえて読む'],
   ),
   'author-stance': figure(
-    ['wavy', 'contrast'],
-    '〰 は筆者が強く言う所。Some say … のあとに ▷◁ が来たら、前がほかの人の意見、後ろが筆者の考え。結論を聞く設問は、最後の段落の ▷◁ の後ろと 〰 を見る。',
+    ['wavy', 'contrast', 'question'],
+    '〰 は筆者が強く言う所。Some say … のあとに ▷◁ が来たら、前がほかの人の意見、後ろが筆者の考え。◇ の問いは筆者の考えそのものではないので、答えの文を探す。結論を聞く設問は、最後の段落の ▷◁ の後ろと 〰 を見る。',
     ['ほかの人の意見の合図', '▷◁ の後ろ＝筆者の考え', '〰 で言い切りの強さを見る'],
   ),
   'distractor-strength': figure(
@@ -79,8 +80,8 @@ export const READING_RULE_FIGURES = Object.freeze({
     ['（ ）＝速く', '▷◁・▷・⬜︎＝ゆっくり', '設問の語がある文＝じっくり'],
   ),
   'genre-prediction': figure(
-    ['contrast', 'forward', 'key'],
-    '論説文は「紹介 → ▷◁ で問題や限界 → ▷ で対策や結論」と進むことが多い。▷◁ が出たら「ここから筆者の言いたい向き」、▷ が出たら「ここから結果・結論」と先を予想して読む。',
+    ['contrast', 'forward', 'key', 'question'],
+    '論説文は「紹介 → ▷◁ で問題や限界 → ▷ で対策や結論」と進むことが多い。▷◁ が出たら「ここから筆者の言いたい向き」、▷ が出たら「ここから結果・結論」、◇ が出たら「この後に答えが来る」と先を予想して読む。',
     ['文章の種類', '次に来る図形を予想する', '出た図形で予想を確かめる'],
   ),
   'finite-verb-check': figure(
@@ -125,8 +126,8 @@ export const READING_RULE_FIGURES = Object.freeze({
     ['二重下線があるか', '（ ）の頭か', '（ ）の札（O・M）を見る'],
   ),
   'wh-clause': figure(
-    [],
-    'what・how・why・whether で始まる（ ）に、S・O・C の札が付いていれば、（ ）全体が一つの名詞として働いている。（ ）の中は、ふつうの「主語＋動詞」の順に読む。',
+    ['question'],
+    'what・how・why・whether で始まる（ ）に、S・O・C の札が付いていれば、（ ）全体が一つの名詞として働いている。（ ）の中は、ふつうの「主語＋動詞」の順に読む。頭の語に ◇ が付いていれば、筆者が問いを立てている所なので、答えを後ろで探す。',
     ['wh の（ ）を見つける', '（ ）の札を見る', '中は S・V の順に読む'],
   ),
   'relative-clause': figure(

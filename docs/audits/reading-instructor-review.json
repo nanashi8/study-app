@@ -1,7 +1,7 @@
 {
   "request": "requests/2026-12-18-reading-key-points-guides.json",
   "note": "英語の長文99本を、本文と設問を読んで講師の解説と文の役割を書いた。共通の講師のひとことは読解ルール30件・記号9種類・読む手順6つ。指紋は解説と、解説が引く文の英文から作る",
-  "common": "6a49fcd73038600e",
+  "common": "1ae2062797b39b61",
   "passages": {
     "p_5_lost_notebook": "e5ef0ab9d3abf569",
     "p_5_school_open_day": "7eceb24e57ea83ad",

@@ -77,7 +77,9 @@ test('app-lib: 98本・2,753文で、判定の語が④の入れ子の表示の�
   // 同じ日、数の one・from one … to another・一般の人の one を並べる語から外した（requests/2026-12-15-ryecroft-literature.json）。
   // 2026-12-17、講師の目の監査で as well as she could（できる限り）・just as well（同じくらい）・shrink any further（これ以上）の並列追加 -3
   // （requests/2026-12-17-prep-mark-guide-instructor-audit.json）。
-  assert.deepEqual(counts, { forward: 218 + 1, contrast: 279 + 9, reason: 145 + 3, summary: 2, add: 1481 + 37 - 3 })
+  assert.deepEqual(counts, { forward: 218 + 1, contrast: 279 + 9, reason: 145 + 3, summary: 2, add: 1481 + 37 - 3,
+    // 2026-12-26、文の中に入った問いの語（whether・who など）の◇（requests/2026-12-26-question-diamond-mark.json）
+    question: 34 })
   // 2026-12-15、ライクロフトの私記で +47、数の one などを外したほかの6本で -6。
   // 2026-12-17、講師の目の監査で、人が「何も指さない」と決めた指示語（関係詞の that・天気の it・this year の this・those who など）-87 と、
   // at first・in the first place・for the first time の first -13（requests/2026-12-17-prep-mark-guide-instructor-audit.json）。
@@ -157,7 +159,7 @@ test('app-svoc-marks: ④の部品が目印を描き、図形の形・1色・出
   const nested = read('src/components/NestedRoleSentence.jsx')
   assert.match(nested, /discourseMarksForWords\(structure\.markup, wordPieces\.map/)
   assert.match(nested, /drawDiscourseMarks\(box\)/)
-  for (const shape of ["forward: [['polygon', { points: '0,0 100,50 0,100' }]]", "reason: [['polygon', { points: '100,0 0,50 100,100' }]]", "add: [['ellipse'"]) {
+  for (const shape of ["forward: [['polygon', { points: '0,0 100,50 0,100' }]]", "reason: [['polygon', { points: '100,0 0,50 100,100' }]]", "add: [['ellipse'", "question: [['polygon', { points: '50,0 100,50 50,100 0,50' }]]"]) {
     assert.ok(nested.includes(shape), shape)
   }
   assert.match(nested, /row\.size \* 1\.5/)

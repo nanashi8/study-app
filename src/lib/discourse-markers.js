@@ -7,7 +7,10 @@
 // 画面は src/components/NestedRoleSentence.jsx、試作の道具は scripts/prototype-discourse-markers.mjs（同じ判定を使う）。
 // 強調表現・筆者の主張の波線は、人が1か所ずつ読んだ台帳から書き出した src/data/english-emphasis-wavy.js で決める
 // （2026-12-13「英語の強調表現にも、国語のように波線を付しなさい。」requests/2026-12-13-english-emphasis-wavy.json）。
+// 問題提起・問いかけの◇は、文末の「?」と、筆者が問いを立てている文の問いの語（whether・who など）に付ける。どこに付けるかは
+// 人が1文ずつ読んだ台帳から書き出した src/data/english-question-marks.js で決める（2026-12-26 requests/2026-12-26-question-diamond-mark.json）。
 import { READING_REFERENCE_SKIPS } from '../data/reading-references.js'
+import { ENGLISH_QUESTION_MARKS } from '../data/english-question-marks.js'
 import { ENGLISH_EMPHASIS_WAVY } from '../data/english-emphasis-wavy.js'
 // 評論文のキーセンテンス（2026-12-13「キーセンテンスの背景を赤塗りつぶしにしてみなさい」requests/2026-12-13-key-sentence-red.json）
 import { ENGLISH_KEY_SENTENCES } from '../data/key-sentences.js'
@@ -315,10 +318,10 @@ function innermostContainer(w, m, root) {
   return root
 }
 
-// 目印の種類（図形）：順接 ▷・逆接 ▷◁・理由 ◁・要約説明 ⬜︎・並列追加 ◯。
+// 目印の種類（図形）：順接 ▷・逆接 ▷◁・理由 ◁・要約説明 ⬜︎・並列追加 ◯・問題提起・問いかけ ◇。
 // 例示（example）は判定の中だけの種類で、図形は描かない（2026-12-11「for exampleは例示の接続詞なので、⬜︎を付けないてください。
 // 例示の表現は（）で括るだけにしなさい」requests/2026-12-11-example-paren-contrast-flow.json）。
-export const DISCOURSE_MARK_KINDS = Object.freeze(['forward', 'contrast', 'reason', 'summary', 'add'])
+export const DISCOURSE_MARK_KINDS = Object.freeze(['forward', 'contrast', 'reason', 'summary', 'add', 'question'])
 
 /**
  * 1文の目印を、構造台帳の語の並び（空白で区切った語。句読点は前の語に付く）ごとに返す。
@@ -329,6 +332,8 @@ export const DISCOURSE_MARK_KINDS = Object.freeze(['forward', 'contrast', 'reaso
  *     parenOpen / parenClose … such as の内容の ( ) をこの語の前・後ろに付ける数
  *     sentenceOpen / sentenceClose … for example などの文を囲む大きい括弧を、この語の前（文頭）・後ろ（文末）に付ける
  *     wavy / wavyFirst / wavyLast … 強調表現・筆者の主張の波線を引く語と、その始まり・終わりの語
+ *     questionEnd … この語の後ろの「?」を◇で囲む（文末の「?」。語は囲まない）
+ *   questions … [{ slot, word }]（◇を付けた語の番号と、'?' か問いの語）
  *   marks … [{ a, b, kind, sentence, example }]（a〜b は語の番号）
  *   wavy  … [始まり, 終わり] | null（波線の語の範囲）。options.wavy を false にすると台帳を読まない（台帳を書き出す道具が使う）
  *   key   … 評論文のキーセンテンスか（文の背景を薄い赤で塗る）
@@ -359,6 +364,7 @@ export function discourseMarks(markup = '', options = {}) {
     wavy: false,
     wavyFirst: false,
     wavyLast: false,
+    questionEnd: false,
   }))
   const wavy = options.wavy === false ? null : ENGLISH_EMPHASIS_WAVY[letterKey(words.map((word) => word.t).join(''))] ?? null
   if (wavy) {
@@ -386,8 +392,15 @@ export function discourseMarks(markup = '', options = {}) {
       Object.assign(out[i], { kind: mark.kind, group, groupFirst: i === mark.a, groupLast: i === mark.b })
     }
   })
-  const key = ENGLISH_KEY_SENTENCES.has(letterKey(words.map((word) => word.t).join('')))
-  return { balanced, words: out, marks, wavy, key }
+  const sentenceKey = letterKey(words.map((word) => word.t).join(''))
+  const questions = (ENGLISH_QUESTION_MARKS[sentenceKey] ?? []).map(([slot, word]) => ({ slot, word }))
+  questions.forEach(({ slot, word }, index) => {
+    if (!out[slot]) return
+    if (word === '?') out[slot].questionEnd = true
+    else Object.assign(out[slot], { kind: 'question', group: marks.length + index, groupFirst: true, groupLast: true })
+  })
+  const key = ENGLISH_KEY_SENTENCES.has(sentenceKey)
+  return { balanced, words: out, marks, questions, wavy, key }
 }
 
 const letterKey = (text) => `${text}`.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -430,6 +443,7 @@ export function discourseMarksForWords(markup, wordTexts = []) {
       wavy: word.wavy,
       wavyFirst: word.wavyFirst && first,
       wavyLast: word.wavyLast && last,
+      questionEnd: word.questionEnd && last,
     }
   })
 }

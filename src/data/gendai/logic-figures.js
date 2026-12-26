@@ -29,7 +29,7 @@ export const GENDAI_LOGIC_KINDS = Object.freeze({
 // 段落のまとまりの役割。label は画面の名前、how はその役割のまとまりの読み方（どの印を見るか）。
 export const GENDAI_BLOCK_ROLES = Object.freeze({
   topic: Object.freeze({ label: '話題の提示', how: '何について述べる文章かをつかむ。ここで出た言葉が、後でどう言い換えられるかを追う。' }),
-  problem: Object.freeze({ label: '問題提起', how: '問いの形の文を見つけ、その答えを後の段落から探す。' }),
+  problem: Object.freeze({ label: '問題提起', how: '◇ の付く問いの文を見つけ、その答えを後の段落から探す。' }),
   definition: Object.freeze({ label: '言葉の定義', how: '筆者が自分の意味で使う言葉を、＝の印でどう説明しているかを確かめる。' }),
   citation: Object.freeze({ label: '引用', how: '引いた文と、その言いかえ（＝）を組にし、筆者がどの点を取り上げたかを見る。' }),
   example: Object.freeze({ label: '具体例', how: '具の印の例を読み、それがどの抽の考えを支えるかを結ぶ。例の細かい所は答えの中心にしない。' }),

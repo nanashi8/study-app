@@ -14,6 +14,8 @@ import { GENDAI_DISCOURSE_LEDGER } from './discourse-marks-ledger.js'
 // 評論文のキーセンテンス（2026-12-13「評論文でキーセンテンスならば、キーセンテンスの背景を赤塗りつぶしにしてみなさい」
 // requests/2026-12-13-key-sentence-red.json）。キーセンテンスは文の背景を薄い赤で塗り、文全体に波線も引く。
 import { GENDAI_KEY_SENTENCES } from '../key-sentences.js'
+// 問いの「か」の◇（2026-12-26 requests/2026-12-26-question-diamond-mark.json）。どの「か」に付けるかは人が読んだ台帳で決める。
+import { GENDAI_QUESTION_MARKS, gendaiQuestionAt } from './question-marks.js'
 
 // 台帳の記号 → 図形の種類（英語の長文と同じ名前）。波は波線。
 export const GENDAI_MARK_SYMBOLS = Object.freeze({
@@ -139,6 +141,10 @@ export function gendaiDiscourseMarks(passage) {
       target.marks.push({ start, end: start + row.word.length, kind: row.kind })
     }
   }
+  for (const [number, phrase] of GENDAI_QUESTION_MARKS[passage.id] ?? []) {
+    const at = gendaiQuestionAt(passage.sentences[number - 1]?.text ?? '', phrase)
+    if (at >= 0) sentences[number - 1].marks.push({ start: at, end: at + 1, kind: 'question' })
+  }
   for (const [index, target] of sentences.entries()) {
     target.marks.sort((a, b) => a.start - b.start)
     if (target.key) target.wavy = { start: -1, end: passage.sentences[index].text.replace(/[。！？」]+$/u, '').length }
@@ -203,6 +209,7 @@ export const GENDAI_MARK_LEGEND = Object.freeze([
   ['◁', '理由'],
   ['⬜︎', '説明・要約'],
   ['◯', '並列・追加'],
+  ['◇', '問題提起・問いかけ'],
   ['（ ）', '例示'],
   ['〰', '強調・筆者の主張'],
 ])

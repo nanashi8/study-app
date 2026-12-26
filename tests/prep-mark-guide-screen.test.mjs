@@ -57,7 +57,7 @@ test('screen: ①準備に記号の見方が出て、記号の欄が開き、④
       }, item)
       const guide = page.locator(`[data-prep-mark-guide="${item.id}"]`)
       await guide.waitFor({ timeout: 30_000 })
-      assert.equal(await guide.locator('[data-mark-guide-kind]').count(), 9, item.name)
+      assert.equal(await guide.locator('[data-mark-guide-kind]').count(), 10, item.name)
       assert.ok(await guide.locator('[data-mark-guide-step]').count() >= 5, item.name)
       if (item.whole) {
         assert.equal(await guide.locator('[data-mark-guide-whole]').count(), 1, item.name)

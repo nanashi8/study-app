@@ -106,7 +106,7 @@ test('screen: 3つの一覧の代表のカードから要点のページを開�
       assert.ok(await view.locator('[data-instructor-note]').count() >= 1, `${item.id}：講師のひとこと`)
       // 記号は文字ではなく、④文型と同じ図形で描く（requests/2026-12-18-key-points-mark-figures.json）。
       assert.equal(text.match(/[▷◁⬜◯]/u), null, `${item.id}：記号の文字`)
-      assert.equal(await view.locator('[data-mark-guide-symbol] [data-mark-figure]').count(), 9, `${item.id}：記号の札の図形`)
+      assert.equal(await view.locator('[data-mark-guide-symbol] [data-mark-figure]').count(), 10, `${item.id}：記号の札の図形`)
       assert.ok(await view.locator('[data-mark-figure] svg[data-dm-shape]').count() >= 5, `${item.id}：図形の線`)
       // 上から：読む前に決めること → 読み方の型 → （パラグラフリーディング）→ 読解ルール → 記号の見方 → 本文を読む。
       const order = ['[data-reading-before-lead]', '[data-reading-type-guide]', ...(essay ? ['[data-reading-paragraph-reading]'] : []),

@@ -7,7 +7,7 @@ import { MARK_GUIDE_KINDS, WHOLE_TEXT_ADVICE } from '../data/mark-guide.js'
 import { ENGLISH_KEY_PARAGRAPHS, KEY_SKIP_REASONS, KEY_SKIP_WHOLE } from '../data/key-sentences.js'
 import { READING_REFERENCES } from '../data/reading-references.js'
 
-const SHAPE_KINDS = new Set(['contrast', 'forward', 'reason', 'summary', 'add'])
+const SHAPE_KINDS = new Set(['contrast', 'forward', 'reason', 'summary', 'add', 'question'])
 const norm = (text) => `${text}`.toLowerCase().replace(/[^a-z.]/g, '').replace(/\.$/, '')
 const letters = (text) => `${text}`.toLowerCase().replace(/[^a-z0-9]/g, '')
 // 英文の断片：語をつなぎ、両端のコンマ・ダッシュを外す（文末の . ? ! は残す）
@@ -119,6 +119,14 @@ function shapeCandidate(kind, mark, row, tree, story = false) {
   return { score: 1, note: '' }
 }
 
+// ◇（問題提起・問いかけ）の実例の候補。「?」は文全体、文の中の問いは問いの語を示す。問いの語のほうが見分けにくいので先に選ぶ。
+function questionCandidates(row) {
+  const { words, questions } = row.marks
+  return questions.map(({ slot, word }) => (word === '?'
+    ? { score: 2, words: highlight(words, slot, slot), note: '' }
+    : { score: 3, words: highlight(words, slot, slot), note: '' }))
+}
+
 // 指示語の指す中身（人が1語ずつ決めた台帳 READING_REFERENCES）。本文の空白で区切った語の番号で引く。
 function referentAt(id, row, at) {
   const table = READING_REFERENCES[id]?.[row.index + 1]
@@ -167,6 +175,7 @@ function candidatesIn(kind, row, id, story = false) {
     })
     return out
   }
+  if (kind === 'question') return questionCandidates(row)
   if (!SHAPE_KINDS.has(kind)) return []
   const tree = flattenWords(parseMarkup(row.markup).root).map((word) => ({ path: word.path }))
   return marks.marks.filter((mark) => mark.kind === kind).map((mark) => {
@@ -181,6 +190,7 @@ function countIn(kind, marks) {
   if (kind === 'wavy') return marks.wavy ? 1 : 0
   if (kind === 'ref') return marks.words.filter((word) => word.ref).length
   if (kind === 'example') return marks.marks.filter((mark) => mark.kind === 'example' && (mark.sentence || mark.example)).length
+  if (kind === 'question') return marks.questions.length
   return marks.marks.filter((mark) => mark.kind === kind).length
 }
 
@@ -261,6 +271,7 @@ export function markGuideForText(id, sentences = []) {
     kinds: row.marks
       ? [...new Set([
         ...row.marks.marks.map((mark) => mark.kind),
+        ...(row.marks.questions.length ? ['question'] : []),
         ...(row.marks.key ? ['key'] : []),
         ...(row.marks.wavy ? ['wavy'] : []),
       ])]

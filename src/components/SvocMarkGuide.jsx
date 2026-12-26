@@ -10,7 +10,7 @@ import { ArrowRight } from './Icons.jsx'
 // guide … markGuideForText の返り値。onOpenSvoc … ④文型へ進む（なければボタンを出さない）。
 // 記号の付く語は、④と同じ見た目の手がかり（図形は記号の札、指示語は二重下線、主張は波線、トピックセンテンスは薄い赤）で示す。
 
-const SHAPE_IDS = new Set(['contrast', 'forward', 'reason', 'summary', 'add'])
+const SHAPE_IDS = new Set(['contrast', 'forward', 'reason', 'summary', 'add', 'question'])
 
 function RuleNames({ ids }) {
   const titles = ids.map((id) => READING_RULES_BY_ID[id]?.title).filter(Boolean)
@@ -79,7 +79,7 @@ export function SvocMarkGuide({ guide, onOpenSvoc, className, contextId }) {
       <div className="text-xs font-extrabold text-ink/45">{'④文型で使う'}</div>
       <h2 className="mt-0.5 font-display text-lg font-extrabold text-ink">{'マークの見方と読み方'}</h2>
       <p className="mt-1 text-xs font-bold leading-relaxed text-ink/55">
-        {'④文型では、接続語にマーク、指示語に二重下線、筆者の主張に波線、段落のトピックセンテンス（中心文）に赤を付けます。'}
+        {'④文型では、接続語と問いにマーク、指示語に二重下線、筆者の主張に波線、段落のトピックセンテンス（中心文）に赤を付けます。'}
         {'マークを手がかりに、どこを速く読み、どこで止まるかを決めます。'}
       </p>
 

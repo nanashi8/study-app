@@ -33,9 +33,9 @@ export function LogicBadge({ mark, label = mark, className }) {
 }
 
 // 印の見本（つなぎの語の記号は本文と同じ図形、論理の印は札）。
-const SHAPE_OF = Object.freeze({ gyaku: 'contrast', jun: 'forward', riyu: 'reason', setsumei: 'summary', heiretsu: 'add', rei: 'example', wavy: 'wavy', key: 'key' })
+const SHAPE_OF = Object.freeze({ gyaku: 'contrast', jun: 'forward', riyu: 'reason', setsumei: 'summary', heiretsu: 'add', toi: 'question', rei: 'example', wavy: 'wavy', key: 'key' })
 const LOGIC_SAMPLE = Object.freeze({ contrast: ['A', 'B'], restate: ['＝'], abstract: ['具', '抽'], cause: ['因', '果'], evidence: ['動', '言', '景', '情'] })
-const SAMPLE_WORDS = Object.freeze({ gyaku: 'しかし', jun: 'だから', riyu: 'からだ', setsumei: 'つまり', heiretsu: 'また', rei: '', wavy: 'のである', key: '中心文' })
+const SAMPLE_WORDS = Object.freeze({ gyaku: 'しかし', jun: 'だから', riyu: 'からだ', setsumei: 'つまり', heiretsu: 'また', toi: 'か', rei: '', wavy: 'のである', key: '中心文' })
 
 export function FigureMarkSample({ id }) {
   if (SHAPE_OF[id]) return <span lang="ja"><MarkFigure kind={SHAPE_OF[id]} word={SAMPLE_WORDS[id]} /></span>

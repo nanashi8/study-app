@@ -51,8 +51,10 @@ test('逆接の説明：逆接・譲歩・対比の3つの働きと品詞を分�
   assert.match(judge, /位置ではない/)
   assert.match(judge, /B, although A\./)
   assert.match(judge, /どちらが正しいとは限らない/)
-  assert.match(MARK_READING_STEPS[1].title, /逆接・譲歩・対比/)
-  assert.match(MARK_READING_STEPS[1].text, /主節/)
+  // 2026-12-26、◇（問題提起・問いかけ）の手順を2番目に足したので、番号ではなく記号で引く（requests/2026-12-26-question-diamond-mark.json）
+  const contrastStep = MARK_READING_STEPS.find((step) => step.title.includes('▷◁'))
+  assert.match(contrastStep.title, /逆接・譲歩・対比/)
+  assert.match(contrastStep.text, /主節/)
   assert.match(MARK_INSTRUCTOR_NOTES.contrast, /位置だけで決めると/)
   assert.match(RULE_INSTRUCTOR_NOTES['contrast-concession'], /主節/)
   assert.match(READING_RULES_BY_ID['contrast-concession'].caution, /位置ではなく主節/)

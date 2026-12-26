@@ -8,6 +8,7 @@ import { READING_RULES } from '../src/data/reading-rules.js'
 import { READING_FIGURE_MARKS, READING_RULE_EXAMPLE_MARKS, READING_RULE_FIGURES } from '../src/data/reading-rule-figures.js'
 import { GENDAI_PASSAGES, GENDAI_RULES_BY_ID } from '../src/data/gendai/index.js'
 import { GENDAI_DISCOURSE_LEDGER } from '../src/data/gendai/discourse-marks-ledger.js'
+import { GENDAI_QUESTION_MARKS } from '../src/data/gendai/question-marks.js'
 import { GENDAI_RULE_EXAMPLE_MARKS } from '../src/data/gendai/rule-figures.js'
 import { analyzeReadingSentence } from '../src/lib/reading-grammar.js'
 import { discourseMarks } from '../src/lib/discourse-markers.js'
@@ -19,7 +20,7 @@ import { markTextParts } from '../src/lib/markTextParts.js'
 //   ・言い換えを追う図解の語句は、その文・設問・正解に実際にある語句だけ
 
 const norm = (text) => `${text}`.replace(/[\s,.;:!?、。]/g, '').toLowerCase()
-const GLYPH = { contrast: '▷◁', forward: '▷', reason: '◁', summary: '⬜︎', add: '◯', ref: '〓', wavy: '〰' }
+const GLYPH = { contrast: '▷◁', forward: '▷', reason: '◁', summary: '⬜︎', add: '◯', question: '◇', ref: '〓', wavy: '〰' }
 const marksIn = (text) => markTextParts(text).filter((part) => part.kind && part.word != null)
 
 // 英語の本文に出る図形（④文型の判定と同じ）：「記号{語}」の集まりと、例の括弧があるか。
@@ -33,6 +34,7 @@ function englishMarks(passage) {
     words.forEach((word) => {
       if (word.ref) found.add(norm(`〓{${word.text}}`))
       if (word.kind && word.groupLast) found.add(norm(`${GLYPH[word.kind]}{${words.filter((item) => item.group === word.group).map((item) => item.text).join(' ')}}`))
+      if (word.questionEnd) found.add(norm('◇{?}'))
       if (word.sentenceOpen || word.parenOpen) example = true
     })
   }
@@ -48,6 +50,7 @@ function gendaiMarks(passage) {
     if (mark === '（）') { example = true; continue }
     found.add(norm(`${mark === '波' ? '〰' : mark}{${word.replace(/\(#\d+\)/, '')}}`))
   }
+  if (GENDAI_QUESTION_MARKS[passage.id]?.length) found.add(norm('◇{か}'))
   return { found, example }
 }
 

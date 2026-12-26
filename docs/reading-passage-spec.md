@@ -274,7 +274,20 @@ push の前に、クリーンな複製で次を全部通す。
 
 ### ④の目印の見た目（利用者が決めた形。変えるときは利用者に聞く）
 
-- 1色（墨色）で、図形は語の上に重ねて描く。順接 ▷、逆接 ▷◁、理由 ◁、要約説明 ⬜︎、並列追加 ◯（and・or は全部囲む）。
+- 1色（墨色）で、図形は語の上に重ねて描く。順接 ▷、逆接 ▷◁、理由 ◁、要約説明 ⬜︎、並列追加 ◯（and・or は全部囲む）、
+  問題提起・問いかけ ◇。
+- 問題提起・問いかけの ◇（2026-12-26「現代文で問題提起の〜だろうか。〜ないか。等も、「か」を◇図形で囲うようにしなさい。また、英語長文の
+  同様の表現も同じようにマークするようにしなさい。」`requests/2026-12-26-question-diamond-mark.json`）は、人が1か所ずつ読んで決める。
+  - 英語は文末の「?」の1字だけを囲む。文の中に入った問い（The question is not whether … など）は、筆者が問いを立てている文だけ、
+    問いの語（whether・who・what・how など）を囲む。会話・お知らせ・手紙・試験の設問のふつうの質問、人が人に尋ねた・調べたことを
+    伝える文、決める・分かるなどの中身を言う文には付けない。
+  - 判断は `scripts/english-question-marks.mjs`（MARKS・SKIPS）に書き、`node scripts/english-question-marks.mjs` で台帳
+    `docs/audits/english-question-marks-ledger.json` と画面のデータ `src/data/english-question-marks.js` を書き直す。候補（「?」のある文と、
+    問い・尋ねる・決めるなどの語の後ろに疑問詞が続く文）に判断がないと道具と `tests/english-question-marks.test.mjs` が止める。
+  - 現代文は「〜だろうか」「〜のか」「〜ないか」の「か」の1字だけを囲む。台帳は `src/data/gendai/question-marks.js`（付ける所と、付けない「か」の
+    理由）。働きは、問題提起（答えが後ろにある）・問いの形の主張（〜ないか。波線と重なる）・答えを書かない問いの3つ。
+    小説の会話・お知らせの質問・「〜かどうか」・「〜か、〜か」と並べる言い方には付けない。
+  - 英語の問いの文に波線は引かない（下の波線の決まりのまま）。現代文の「〜ではないか」は筆者の主張なので、波線と ◇ の両方を付ける。
 - 逆接 ▷◁ は、主張や話の流れが変わる表現にだけ付ける（2026-12-11）。付けるのは but・yet・and yet・however（コンマで区切る文の副詞）・
   nevertheless・nonetheless・even so・on the contrary・on the other hand・by contrast・in contrast・though・although・even though。
   付けないのは instead・instead of（代わりに）、対比の while・whereas（2つを並べて比べる）、譲歩の条件の even if・even when・whether・
@@ -321,7 +334,7 @@ push の前に、クリーンな複製で次を全部通す。
 （`requests/2026-12-17-prep-mark-guide.json`）。①準備に「記号の見方と読み方」の欄（`src/components/SvocMarkGuide.jsx`）を出す。
 
 - 記号とルールで読む手順（`MARK_READING_STEPS`）、トピックセンテンス（中心文）の見つけ方と、その長文の段落ごとの中心文か付けない理由、
-  記号の全9種類（▷ ▷◁ ◁ ⬜︎ ◯・二重下線・例の括弧・波線・赤）ごとの意味・見分ける語・判断のしかた・④での見え方・読解ルール・その長文の実例。
+  記号の全10種類（▷ ▷◁ ◁ ⬜︎ ◯ ◇・二重下線・例の括弧・波線・赤）ごとの意味・見分ける語・判断のしかた・④での見え方・読解ルール・その長文の実例。
 - 実例と中心文は④と同じ判定（`discourseMarks`）とキーセンテンスの段落の判断（`ENGLISH_KEY_PARAGRAPHS`。`node scripts/key-sentences.mjs` が書き出す）から作る。
   長文を足すと自動で出る。記号の種類を足したら `MARK_GUIDE_KINDS` に解説を書く（書かないと `tests/prep-mark-guide.test.mjs` が落ちる）。
 

@@ -44,6 +44,10 @@ node scripts/discourse-marker-review.mjs --sheet <長文の id>
   引く・引かないの決まりは仕様書 9章（物語・問い・お知らせ・事実の must・ほかの人の考えなどには引かない）。
   候補の数の固定値（tests/english-emphasis-wavy.test.mjs）は、新しい候補を全部読んでから直す。
   波線は筆者の主張とキーセンテンスだけで、whether・疑問詞の節を並べるだけの部分と会話の発言には引かない（範囲は RANGES）。
+- 問題提起・問いかけの ◇（`◇[?]`・`◇[whether]` で出る）も自動では決まらない。`node scripts/english-question-marks.mjs` を流すと、判断のない候補で止まる
+  （`--list` で候補と今の判断が出る）。前後の文を読んで、scripts/english-question-marks.mjs の MARKS（文末の「?」か、筆者が立てた問いの語）か
+  SKIPS（付けない理由）に書き、もう一度流す。会話・お知らせ・設問のふつうの質問には付けない。決まりは仕様書 9章。
+  現代文の本文を足したときは src/data/gendai/question-marks.js に「か」の判断を書く（tests/gendai-question-marks.test.mjs が止める）。
 - 評論文なら、全段落を読んでキーセンテンス（段落の要旨・筆者の主張の1文）を決め、scripts/key-sentences.mjs の ENGLISH に段落ごとの文番号か
   理由の記号を書き、`node scripts/key-sentences.mjs` → `node scripts/english-emphasis-wavy.mjs` の順に流す（④で英文の行だけの薄い赤の帯と波線になる）。
   物語・お知らせ・手紙などは長文ごと理由を書く。現代文の評論は GENDAI に同じように書く（仕様書 9章）。

@@ -207,6 +207,26 @@ test('screen: ④で図形が語＋約1文字×1.5文字の大きさで重なら
     await page.click('[data-reading-step-tab="literal"]')
     await page.waitForTimeout(300)
     assert.equal(await page.locator('[data-discourse-mark-toggle]').count(), 0)
+
+    // 問題提起・問いかけの◇（requests/2026-12-26-question-diamond-mark.json）：文末の「?」の1字と、文の中の問いの語を囲み、
+    // ほかの図形と同じ大きさで、隣の字に重ならない。
+    for (const [screen, params, expected] of [
+      ['basicReadingLesson', { passageId: 'br3_smartphones' }, ['?']],
+      ['reader', { passageId: 'p_pre1_dark_sky_policy' }, ['whether', 'where', 'how', 'what', 'when']],
+    ]) {
+      await page.evaluate(async ([target, options]) => {
+        const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
+          .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
+        const { useStore } = await import(moduleUrl)
+        useStore.getState().navigate(target, { ...options, readingView: 'svoc' })
+      }, [screen, params])
+      await page.waitForSelector('[data-nested-role-sentence] [data-dm-shape="question"]', { timeout: 30_000 })
+      await page.waitForTimeout(500)
+      const diamonds = (await page.evaluate(measure)).filter((item) => item.kind === 'question')
+      assert.deepEqual(diamonds.map((item) => item.word), expected)
+      const wrong = diamonds.filter((item) => item.extraEm < 0.5 || item.extraEm > 0.75 || Math.abs(item.heightEm - 1.5) > 0.02 || item.hits)
+      assert.deepEqual(wrong, [], JSON.stringify(wrong, null, 1))
+    }
   } finally {
     await browser.close()
     await server.close()

@@ -11,7 +11,7 @@ import { GendaiRuleCard } from './GendaiRuleCard.jsx'
 // 現代文の読解の要点・①準備・③構造の部品（requests/2026-12-18-gendai-reading-structure.json、2026-12-26-gendai-plain-text-structure.json）。
 // 利用者「現代文についても、読解のルールと図形を駆使した読解方法を、英語長文のコンテンツのような構成で作りなさい」。
 
-/** 記号と論理の印の見方（全13種類）。ids を渡すとその印だけ。 */
+/** 記号と論理の印の見方（全14種類）。ids を渡すとその印だけ。 */
 export function GendaiMarkGuide({ ids = Object.keys(GENDAI_FIGURE_MARKS), title = 'マークの見方' }) {
   return (
     <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-mark-guide={ids.length}>

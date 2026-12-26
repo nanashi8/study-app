@@ -23,7 +23,8 @@ import { cx } from './ui.jsx'
 // 語句の区切りは③直訳と同じ（直訳の台帳）。and・or・but の並びは前と同じく改行して縦にそろえる。
 // 語ごとの入れ子の段は src/lib/nested-role-layout.js。
 // つなぎの語の目印（2026-12-11 本採用。requests/2026-12-10-discourse-marker-prototype.json、判定は src/lib/discourse-markers.js）：
-//   順接 ▷・逆接 ▷◁（主張や話の流れが変わる表現だけ）・理由 ◁・要約説明 ⬜︎・並列追加 ◯ の図形を語の上に1色（墨色）で重ねて描く。
+//   順接 ▷・逆接 ▷◁（主張や話の流れが変わる表現だけ）・理由 ◁・要約説明 ⬜︎・並列追加 ◯・問題提起 ◇ の図形を語の上に1色（墨色）で重ねて描く。
+//   ◇は文末の「?」の1字か、筆者が問いを立てている文の問いの語（whether・who など）を囲む（12-26 requests/2026-12-26-question-diamond-mark.json）。
 //   図形は横が語＋約1文字（語の左右に .3em の余白）、縦は1.5文字の高さで、隣の語や , . に重ならない。2語以上のまとまり
 //   （on the other hand など）は1つの図形。指示語と並べる語（this・it・one・first・another など）は二重下線。例示の表現は図形を
 //   付けず括弧だけ（such as は such as から例の終わりまで （ ）、for example・for instance・e.g. の文は文頭から文末まで大きい括弧。12-11）。出し入れは画面下部の「段」の欄（ReadingSteps の記号・二重下線・（ ）・全て）で、
@@ -39,6 +40,7 @@ const MARK_SHAPES = Object.freeze({
   summary: [['rect', { x: 0, y: 0, width: 100, height: 100 }]],
   example: [['rect', { x: 0, y: 0, width: 100, height: 100 }]],
   add: [['ellipse', { cx: 50, cy: 50, rx: 50, ry: 50 }]],
+  question: [['polygon', { points: '50,0 100,50 50,100 0,50' }]],
 })
 
 // 強調表現・筆者の主張の波線（requests/2026-12-13-english-emphasis-wavy.json）を、波線の語（data-dm-wavy）の行ごとに、
@@ -202,6 +204,19 @@ function drawDiscourseMarks(box) {
 // such as の （ ） は、句・節の括弧の外に置く（2026-12-11「such asは例示で（）で括りなさい」）：（ は語の前の < などより前、
 // ） は閉じる句・節の括弧（> ) ]）のあと、文末の , . の前。語の後ろの記号のうち、閉じる句・節の括弧だけを返す。
 const closingBrackets = (post = '') => post.match(/^[>)\]]*/)[0]
+
+// 語の後ろの記号。問題提起の文の「?」だけを、語とは別の1つの図形のまとまり（◇）として包む。
+function PostText({ text, question, word }) {
+  const at = question ? text.indexOf('?') : -1
+  if (at < 0) return text || null
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="dm-word dm-first dm-last" data-dm-group={`q${word}`} data-dm-kind="question">{'?'}</span>
+      {text.slice(at + 1)}
+    </>
+  )
+}
 
 // for example などの文を囲む大きい括弧（（ ）より高く、文頭と文末に描く）。
 function BigParen({ side }) {
@@ -497,9 +512,9 @@ export function NestedRoleSentence({ structure, literal = [], sentenceEn = '', i
               {piece.text}
             </span>
           ))}
-          {mark?.parenClose ? closingBrackets(column.post) : column.post}
+          {mark?.parenClose ? closingBrackets(column.post) : <PostText text={column.post} question={mark?.questionEnd} word={piece.word} />}
           {Array.from({ length: mark?.parenClose ?? 0 }, (_, index) => <span key={`pc${index}`} className="dm-paren" aria-hidden="true" data-dm-paren="close">）</span>)}
-          {mark?.parenClose ? column.post.slice(closingBrackets(column.post).length) : null}
+          {mark?.parenClose ? <PostText text={column.post.slice(closingBrackets(column.post).length)} question={mark.questionEnd} word={piece.word} /> : null}
           {mark?.sentenceClose && <BigParen side="close" />}
           {/* 語の間は余白で空けるので、読み上げ・文字のコピー用の空白は見えないように置く。 */}
           {gap && <span className="sr-only"> </span>}
