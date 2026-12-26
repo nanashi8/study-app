@@ -9,7 +9,7 @@ import {
   wordProgress,
   wordsForSource,
 } from '../src/lib/session.js'
-import { countRangeCards, isFamilyFollower } from '../src/lib/wordFamilyFollow.js'
+import { countRangeCards } from '../src/lib/wordFamilyFollow.js'
 import { vocabularySessionContinuation } from '../src/lib/vocabSessionProgress.js'
 import { todayIndex, useStore } from '../src/store/useStore.js'
 
@@ -32,12 +32,53 @@ function smallChapter() {
   throw new Error('監査に使う14〜30語の級別分野が見つからない')
 }
 
+// 種を決めた乱数。出題の並びは Math.random で変わるので、種を並べて同じ並びを毎回確かめる。
+function seededRandom(seed) {
+  let state = seed >>> 0
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0
+    let value = Math.imul(state ^ (state >>> 15), state | 1)
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61)
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+// 「まだ」と答えた語が全部、ほかの語より先に出ているか。「まだ」の語のすぐ前に出す土台の語
+// （sadness が「まだ」なら、「覚えた」sad）は、範囲から移したものも足したものも、ほかの語に数えない。
+function forgottenComeFirst(deck, forgotIds) {
+  const isBaseOfForgotten = (word) => Boolean(word.familyOf?.before) && forgotIds.has(word.familyOf.id)
+  const firstOther = deck.findIndex((word) => !forgotIds.has(word.id) && !isBaseOfForgotten(word))
+  const lastForgotten = deck.findLastIndex((word) => forgotIds.has(word.id))
+  return deck.filter((word) => forgotIds.has(word.id)).length === forgotIds.size
+    && (firstOther < 0 || lastForgotten < firstOther)
+}
+
+// 2026-12-26、sad が sadness の前へ移る正しい並びを誤りと数え、約11回に1回落ちていた
+// （requests/2026-12-26-vocab-repeat-test-flaky.json）。1つの並びだけでなく、200通りの並びで確かめる。
+const SEEDS = 200
+
 test('今日の候補を学び終えても、暗記は「次回待ち」で止まらず同じ教材をくり返せる', () => {
+  const originalRandom = Math.random
+  let movedBase = 0
+  try {
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      Math.random = seededRandom(seed)
+      if (repeatSameChapter(`種${seed}`)) movedBase += 1
+    }
+  } finally {
+    Math.random = originalRandom
+  }
+  assert.ok(movedBase > 0, '「覚えた」土台の語が「まだ」の語の前へ移る並びも確かめている')
+})
+
+// 1つの並びで学び終えるまで確かめ、「覚えた」土台の語が「まだ」の語の前へ移ったかを返す。
+function repeatSameChapter(seedLabel) {
   const original = useStore.getState()
   const originalNow = Date.now
   const now = new Date(2026, 8, 10, 9, 0, 0, 0).getTime()
   const day = todayIndex(now)
-  const { source, count, label } = smallChapter()
+  const { source, count, label: chapterLabel } = smallChapter()
+  const label = `${chapterLabel}・${seedLabel}`
   const words = wordsForSource(source)
 
   try {
@@ -82,16 +123,18 @@ test('今日の候補を学び終えても、暗記は「次回待ち」で止�
       .map((word) => word.id))
     assert.ok(forgotToday.size > 0)
     const next = buildDeck(source, { srs, size: 10, purpose: 'study', now, day })
-    assert.equal(
-      next.filter((word) => !isFamilyFollower(word)).slice(0, Math.min(10, forgotToday.size)).every((word) => forgotToday.has(word.id)),
-      true,
-      '「まだ」と答えた語から続けて出す',
-    )
+    const order = next.map((word) => word.word).join('・')
+    assert.ok(forgottenComeFirst(next, forgotToday), `${label}・「まだ」と答えた語から続けて出す：${order}`)
+    // 「覚えた」語が先頭に出る並びは、上の確認で止まる。
+    const remembered = words.find((word) => !forgotToday.has(word.id))
+    const broken = [remembered, ...next.filter((word) => word.id !== remembered.id)]
+    assert.equal(forgottenComeFirst(broken, forgotToday), false, `${label}・崩れた並びを見つける`)
+    return next.some((word) => word.familyOf?.moved && !forgotToday.has(word.id))
   } finally {
     Date.now = originalNow
     useStore.setState(original, true)
   }
-})
+}
 
 test('今日の候補がない日も、結果画面の「次へ進む」は同じ教材を一巡するまで続く', (t) => {
   const now = new Date(2026, 8, 10, 9, 0, 0, 0).getTime()

@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-26-vocab-repeat-test-flaky",
+  "title": "「暗記のくり返し」のテストが、同じ中身でも約11回に1回落ちるのを直す",
+  "asked": [
+    "調べなさい",
+    "テストを直して、公開まで終わらせなさい。"
+  ],
+  "sessions": ["76d08d31-f142-4515-8254-62ab45da5fd2"],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "no-false-failure",
+      "text": "「まだ」の語のすぐ前に土台の語（sad → sadness）が出る正しい並びで落ちず、「覚えた」語が「まだ」の語より先に出る並びは止める",
+      "population": "乱数の種を固定した200通りの学習の流れ（土台の語が前へ移る並びを含む）。各通りで、わざと崩した並びも確かめる",
+      "check": "node --test tests/vocab-repeat-study.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて（テスト1ファイルと台帳）",
+      "check": "node --test tests/vocab-repeat-study.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
