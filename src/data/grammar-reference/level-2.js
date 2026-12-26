@@ -49,12 +49,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'やり遂げるは carry out／気づいているは be aware of／決定を下すは make a decision。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'やり遂げるは carry out／気づいているは be aware of／決定を下すは make a decision／見分けがつかないほどは beyond recognition。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The committee has carried out a detailed review.', '委員会は詳しい見直しをやり遂げました。'],
           ['We have been aware of the problem since last year.', '私たちは昨年からその問題に気づいています。'],
           ['They have already made a decision about the plan.', '彼らはその計画についてすでに決定を下しました。'],
+          ['The town has changed beyond recognition since I left.', '私が去ってから、その町は見分けがつかないほど変わりました。', { beyond: 'beyond recognition で「見分けがつかないほど」', recognition: '見分けがつくこと', changed: '変わった' }],
         ],
       },
     ],
@@ -102,12 +103,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '状態を表す動詞は過去完了／停電するは go out／研究をするは do research。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '状態を表す動詞は過去完了／停電するは go out／研究をするは do research／終わりなくずっとは without end。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I had known him for years before we became partners.', '私たちが組む前、私は彼を何年も前から知っていました。'],
           ['The power had gone out before we finished the work.', '私たちが仕事を終える前に停電していました。'],
           ['She had been doing research on the topic for years.', '彼女は何年もそのテーマの研究をし続けていました。'],
+          ['He had been working on the report without end.', '彼は休みなくずっと報告書に取り組んでいました。', { end: '終わり（without end で「絶え間なく」）', report: '報告書' }],
         ],
       },
     ],
@@ -160,12 +162,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'supposed のあとに to を落とさない／許されていないは be not allowed to／will のあとは be able to。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'supposed のあとに to を落とさない／許されていないは be not allowed to／will のあとは be able to／〜するよう求められるは be required to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Visitors are supposed to show their passes.', '訪問者は通行証を見せることになっています。'],
           ['You are not allowed to take photos in this hall.', 'このホールでは写真をとることは許されていません。'],
           ['You will be able to swim across the river next year.', '来年にはその川を泳いで渡れるようになるでしょう。'],
+          ['All visitors are required to sign their names here.', '訪問者は全員、ここに名前を書くことが求められています。', { sign: '署名する', names: '名前' }],
         ],
       },
     ],
@@ -222,12 +225,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '〜する必要はなかったのには need not have＋過去分詞／忘れるは forget／見落とすは overlook。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '〜する必要はなかったのには need not have＋過去分詞／忘れるは forget／見落とすは overlook／ちがうバスに乗るは take the wrong bus。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['You need not have hurried; we had plenty of time.', '急ぐ必要はなかったのに。時間はたっぷりありました。'],
           ['He must have forgotten our appointment.', '彼は私たちの約束を忘れたにちがいありません。'],
           ['He cannot have overlooked such a serious error.', '彼がそんな重大な誤りを見落としたはずがありません。'],
+          ['She may have taken the wrong bus.', '彼女はちがうバスに乗ったのかもしれません。', { wrong: 'ちがう・まちがった', taken: '（乗り物に）乗った' }],
         ],
       },
     ],
@@ -280,12 +284,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'be said to have＋過去分詞／姿を消すは disappear／お待たせしてすみませんは keep 人 waiting。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'be said to have＋過去分詞／姿を消すは disappear／お待たせしてすみませんは keep 人 waiting／〜だったと言われているは be said to have。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['He is said to have written the book in his twenties.', '彼は20代でその本を書いたと言われています。'],
           ['The species appears to have disappeared from the island.', 'その種はその島から姿を消したようです。'],
           ['I am sorry to have kept you waiting so long.', 'たいへんお待たせして申し訳ありません。'],
+          ['She is said to have been a singer when she was young.', '彼女は若いころ歌手だったと言われています。', { when: '（接続詞）〜のとき' }],
         ],
       },
     ],
@@ -341,12 +346,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '式典を行うは hold a ceremony／visit は前置詞を置かない／許可は permission。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '式典を行うは hold a ceremony／visit は前置詞を置かない／許可は permission／約束を守るは keep a promise。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The ceremony is to be held on Friday afternoon.', '式典は金曜日の午後に行われることになっています。'],
           ['The minister is to visit the factory next week.', '大臣は来週その工場を訪れることになっています。'],
           ['No one is to enter the office without permission.', '許可なくだれも事務所に入ってはいけません。'],
+          ['You are to keep your promise whatever happens.', '何があっても約束を守らなければなりません。', { keep: '（約束を）守る' }],
         ],
       },
     ],
@@ -410,12 +416,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'have＋人のあとは原形／get＋人のあとは to＋原形／被害を表す have＋物＋過去分詞。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'have＋人のあとは原形／get＋人のあとは to＋原形／被害を表す have＋物＋過去分詞／〜する原因になるは cause A to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I had him check the report before the meeting.', '私は会議の前に彼に報告書を確認してもらいました。'],
           ['We got Ken to revise the proposal again.', '私たちはケンに提案をもう一度見直してもらいました。'],
           ['I had my bag stolen on the train yesterday.', '私は昨日、電車でかばんをぬすまれました。'],
+          ['The heavy rain caused the river to overflow.', '大雨のために川があふれました。', { heavy: '激しい' }],
         ],
       },
     ],
@@ -472,12 +479,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'There is no＋動詞ing／動名詞の意味上の主語／worth のあとは動名詞。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'There is no＋動詞ing／動名詞の意味上の主語／worth のあとは動名詞／言うまでもないは It goes without saying。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['There is no denying that the plan has many risks.', 'その計画に多くの危険があることは否定できません。'],
           ['Do you mind my opening the window?', '私が窓を開けてもかまいませんか。'],
           ['This museum is worth visiting at least once.', 'この博物館は少なくとも一度は訪れる価値があります。'],
+          ['It goes without saying that health is precious.', '健康が大切だということは言うまでもありません。', { goes: 'It goes without saying that で「〜は言うまでもない」', saying: '言うこと' }],
         ],
       },
     ],
@@ -538,12 +546,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'いっぱいだは be filled with／黙っているは keep silent／書きとめるは write down。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'いっぱいだは be filled with／黙っているは keep silent／書きとめるは write down／〜から判断するとは judging from。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The hall was filled with people waiting for the concert.', 'ホールはコンサートを待つ人でいっぱいでした。'],
           ['Not knowing what to answer, he kept silent.', '何と答えればよいか分からず、彼は黙っていました。'],
           ['Having written down the address, he left the office.', '住所を書きとめてから、彼は事務所を出ました。'],
+          ['Judging from the look on his face, he is angry.', '顔つきから判断すると、彼は怒っています。', { look: '表情・様子' }],
         ],
       },
     ],
@@ -596,12 +605,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'AとBの関係は A is to B what C is to D／解決策は solution／いわゆるは what is called。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'AとBの関係は A is to B what C is to D／解決策は solution／いわゆるは what is called／さらに悪いことには what is worse。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Exercise is to the body what study is to the mind.', '運動と体の関係は、勉強と心の関係と同じです。'],
           ['What this team needs now is a practical solution.', 'このチームが今必要としているのは、実際に使える解決策です。'],
           ['She is what is called a born teacher.', '彼女はいわゆる生まれながらの教師です。'],
+          ['The room was small, and what was worse, it had no window.', '部屋はせまく、さらに悪いことに窓がありませんでした。', { worse: 'もっと悪い（what was worse で「さらに悪いことに」）' }],
         ],
       },
     ],
@@ -650,12 +660,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '物をぬすむは steal／コンテストで優勝するは win the contest／本が読まれるは be read。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '物をぬすむは steal／コンテストで優勝するは win the contest／本が読まれるは be read／〜をよく知っているは be familiar with。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I met a woman whose bicycle was stolen last week.', '私は先週、自転車をぬすまれた女性に会いました。'],
           ['We met a student whose essay won the contest.', '私たちは、作文がそのコンテストで優勝した生徒に会いました。'],
           ['She is a writer whose novels are read all over the world.', '彼女は小説が世界中で読まれている作家です。'],
+          ['She is an artist whose work I am familiar with.', '彼女は、私が作品をよく知っている芸術家です。', { familiar: 'be familiar with で「〜をよく知っている」', work: '作品' }],
         ],
       },
     ],
@@ -712,12 +723,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '論文を発表するは publish a paper／attend は前置詞を置かない／discuss は about を置かない。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '論文を発表するは publish a paper／attend は前置詞を置かない／discuss は about を置かない／2人の全部は both、3人以上の全部は all。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['He has published six papers, two of which won awards.', '彼は6本の論文を発表し、そのうち2本は賞をとりました。'],
           ['Ten researchers attended the meeting, three of whom came from abroad.', '10人の研究者が会議に出席し、そのうち3人は海外から来ていました。'],
           ['We discussed four plans, none of which was practical.', '私たちは4つの計画を話し合いましたが、どれも実際的ではありませんでした。'],
+          ['I have two sisters, both of whom live in Tokyo.', '私には姉が2人いて、2人とも東京に住んでいます。'],
         ],
       },
     ],
@@ -777,12 +789,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '〜がなければは Without／万一のときは should／まるで〜かのようには as if。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '〜がなければは Without／万一のときは should／まるで〜かのようには as if／〜がなければは but for。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Without water, we could not live even a week.', '水がなければ、私たちは1週間も生きられないでしょう。'],
           ['If you should change your mind, please let me know.', '万一考えが変わったら、知らせてください。'],
           ['She acts as if she were the owner here.', '彼女はまるでここの持ち主であるかのようにふるまいます。'],
+          ['But for your help, I would be in trouble now.', 'あなたの助けがなければ、私は今ごろ困っているでしょう。', { but: 'but for で「〜がなければ」', for: 'but for で「〜がなければ」', help: '助け' }],
         ],
       },
     ],
@@ -841,12 +854,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'バスに間に合うは catch the bus／〜について知っているは know about／試験に失敗するは fail。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'バスに間に合うは catch the bus／〜について知っているは know about／試験に失敗するは fail／助言に従うは take advice。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['If he had left earlier, he would have caught the bus.', 'もっと早く出ていたら、彼はバスに間に合ったのに。'],
           ['Had I known about the change, I would have waited.', '変更を知っていたら、私は待っていたのに。'],
           ['If I had not studied hard, I would have failed the exam.', '一生けんめい勉強していなかったら、私は試験に落ちていたでしょう。'],
+          ['If you had taken my advice, you would have succeeded.', '私の助言に従っていたら、あなたは成功していたでしょう。', { taken: 'take advice で「助言に従う」' }],
         ],
       },
     ],
@@ -905,12 +919,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '主語の位置は whether／前置詞のあとも whether／成功の度合いを測るは measure success。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '主語の位置は whether／前置詞のあとも whether／成功の度合いを測るは measure success／当然だと思うは take it for granted that。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Whether the project will continue remains undecided.', 'その事業が続くかどうかは、まだ決まっていません。'],
           ['We talked about whether we should postpone the event.', '私たちはその行事を延期すべきかどうか話し合いました。'],
           ['The question is how we should measure success.', '問題は、成功をどう測るかということです。'],
+          ['I took it for granted that you would agree.', '私はあなたが当然賛成してくれると思っていました。', { granted: 'take it for granted that で「〜を当然だと思う」', took: 'take it for granted that で「〜を当然だと思う」' }],
         ],
       },
     ],
@@ -963,12 +978,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '形式目的語の it を落とさない／〜しやすくするは make it easy to／当然と思うは take it for granted that。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '形式目的語の it を落とさない／〜しやすくするは make it easy to／当然と思うは take it for granted that／〜することにしているは make it a rule to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I found it hard to follow his explanation.', '彼の説明はついていきにくいと思いました。'],
           ['The new map made it easy to find the entrance.', '新しい地図のおかげで、入口を見つけるのが簡単になりました。'],
           ['We took it for granted that the train would be on time.', '私たちは電車が時間どおりだと当然のように思っていました。'],
+          ['I make it a rule to read before going to bed.', '私は寝る前に読書をすることにしています。', { make: 'make it a rule to で「〜することにしている」', rule: 'make it a rule to で「〜することにしている」', before: '〜の前に', going: 'go to bed で「寝る」' }],
         ],
       },
     ],
@@ -1024,12 +1040,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '引き起こすは give rise to／抵抗に出あうは meet resistance／enable のあとは to＋原形。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '引き起こすは give rise to／抵抗に出あうは meet resistance／enable のあとは to＋原形／天気が登山をさまたげるは prevent A from。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The policy gave rise to public concern.', 'その政策は市民の懸念を生みました。'],
           ['The plan is likely to meet resistance.', 'その計画は反対に遭う可能性が高いです。'],
           ['The new system will enable the staff to check the data quickly.', '新しい仕組みのおかげで、職員はすばやくデータを確認できるようになります。'],
+          ['The bad weather prevented us from climbing the mountain.', '悪天候のため、私たちは山に登れませんでした。', { prevented: '（prevent 人 from 〜ing で）人が〜するのをさまたげた' }],
         ],
       },
     ],
@@ -1092,12 +1109,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '人を続けるのは tell／たずねた内容は if でつなぐ／warn＋人＋not to＋原形。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '人を続けるのは tell／たずねた内容は if でつなぐ／warn＋人＋not to＋原形／言う相手に to が要るのは say。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['He told me that he was tired.', '彼は疲れていると私に言いました。'],
           ['She asked me if I was free on Sunday.', '彼女は私に日曜日はひまかどうかたずねました。'],
           ['The guard warned us not to enter the room.', '警備員は私たちにその部屋へ入らないよう警告しました。'],
+          ['He said to me that he was leaving.', '彼は出発すると私に言いました。'],
         ],
       },
     ],
@@ -1154,12 +1172,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '名詞を強めるのは the very／主語を強める再帰代名詞／いったいは on earth。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '名詞を強めるのは the very／主語を強める再帰代名詞／いったいは on earth／疑問詞を強める「いったい」は on earth。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This is the very book I have been looking for.', 'これこそ私がずっと探していた本です。'],
           ['The president himself answered the letter.', '社長自身がその手紙に返事を書きました。'],
           ['What on earth are you doing here?', 'あなたはいったいここで何をしているのですか。'],
+          ['I have no idea what on earth he is talking about.', 'いったい彼が何のことを話しているのか、まったく分かりません。', { earth: 'on earth で「いったい」（疑問の語を強める）' }],
         ],
       },
     ],
@@ -1219,12 +1238,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '怒りを招くは provoke anger／計画を変えるは change／原因となるは cause。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '怒りを招くは provoke anger／計画を変えるは change／原因となるは cause／重要であるの count。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['It was the sudden decision that provoked public anger.', '人々の怒りを招いたのは、その突然の決定でした。'],
           ['It was the short message that changed their plan.', '彼らの計画を変えたのは、その短いメッセージでした。'],
           ['What was it that caused the trouble?', 'その問題を引き起こしたのはいったい何ですか。'],
+          ['It is not what you say but how you say it that counts.', '大切なのは、何を言うかではなく、どう言うかです。', { counts: '大切である', but: '（not A but B で）AではなくB' }],
         ],
       },
     ],
@@ -1273,12 +1293,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '変化を目にするは see／（物価が）上がるは rise／横たわるは lie。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '変化を目にするは see／（物価が）上がるは rise／横たわるは lie／否定に「私も」は Neither do I。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Never have I seen such a sudden change.', 'こんなに急な変化を目にしたことはありません。'],
           ['Only after the war did prices rise sharply.', '戦後になって初めて、物価は急に上がりました。'],
           ['Little did he know that danger lay ahead.', '危険が前に待ち構えていることを、彼は少しも知りませんでした。'],
+          ['“I don’t like horror movies.” “Neither do I.”', '「ホラー映画は好きではありません。」「私もです。」'],
         ],
       },
     ],
@@ -1341,12 +1362,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '全部ではないは not all／全員が〜ないは None／必ずしも〜ないは not necessarily。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '全部ではないは not all／全員が〜ないは None／必ずしも〜ないは not necessarily／動詞を強める副詞は entirely。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Not all of them agreed with the plan.', '彼ら全員がその計画に賛成したわけではありません。'],
           ['None of them agreed with the plan.', '彼らのだれもその計画に賛成しませんでした。'],
           ['A high score does not necessarily mean deep understanding.', '高い点数が必ずしも深い理解を意味するとは限りません。'],
+          ['I can’t entirely agree with your opinion.', 'あなたの意見に全面的に賛成することはできません。'],
         ],
       },
     ],
@@ -1411,12 +1433,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'AとBを区別するは distinguish A from B／説明するは account for／たとえ〜でもは even if。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'AとBを区別するは distinguish A from B／説明するは account for／たとえ〜でもは even if／今や〜なのだからは now that。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['We should distinguish facts from opinions.', '私たちは事実と意見を区別すべきです。'],
           ['His explanation accounts for the difference.', '彼の説明によってその違いを説明できます。'],
           ['Even if it rains tomorrow, the game will be held.', 'たとえ明日雨が降っても、試合は行われます。'],
+          ['Now that the exams are over, we can relax.', '試験が終わったのだから、私たちはくつろげます。', { now: 'now that で「（今はもう）〜だから」', over: '終わって' }],
         ],
       },
     ],
@@ -1470,12 +1493,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'したがっては therefore／そうしないとは otherwise／結果としては as a result。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'したがっては therefore／そうしないとは otherwise／結果としては as a result／さもないとは otherwise。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The report was clear; therefore, the board approved the budget.', '報告書は明快だった。したがって、理事会は予算を承認しました。'],
           ['Leave now; otherwise, you will miss the last bus.', 'もう出発しなさい。そうしないと最終バスに乗り遅れますよ。'],
           ['The road was closed; as a result, we took another route.', '道路が閉鎖されていた。その結果、私たちは別の道を通りました。'],
+          ['You must hurry; otherwise, you will be late.', '急がなければなりません。さもないと遅れます。'],
         ],
       },
     ],
@@ -1533,12 +1557,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '…ほど〜でないは less than／〜に劣るは be inferior to／〜に匹敵するは be equal to。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '…ほど〜でないは less than／〜に劣るは be inferior to／〜に匹敵するは be equal to／AというよりBは not so much A as B。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This problem is less difficult than it looks.', 'この問題は見かけほど難しくありません。'],
           ['This method is not inferior to the old one in accuracy.', 'この方法は正確さで古い方法に劣りません。'],
           ['No other student in this class is equal to Ken in speed.', 'このクラスでケンに速さで匹敵する生徒はほかにいません。'],
+          ['He is not so much a teacher as a friend.', '彼は先生というよりむしろ友だちです。', { much: 'not so much A as B で「AというよりむしろB」', so: 'not so much A as B で「AというよりむしろB」', as: 'not so much A as B で「AというよりむしろB」' }],
         ],
       },
     ],
@@ -1606,12 +1631,13 @@ export const GRAMMAR_REFERENCE_2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '負担をかけるは place a burden on／区別するは distinguish A from B／名詞化した動詞は of でつなぐ。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '負担をかけるは place a burden on／区別するは distinguish A from B／名詞化した動詞は of でつなぐ／〜の才能は a talent for。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The new system places a burden on small schools.', '新しい制度は小規模校に負担をかけます。'],
           ['We must distinguish rumors from facts.', '私たちはうわさと事実を区別しなければなりません。'],
           ['The cancellation of the concert disappointed many fans.', 'コンサートの中止は多くのファンを落胆させました。'],
+          ['She has a talent for languages.', '彼女には語学の才能があります。'],
         ],
       },
     ],

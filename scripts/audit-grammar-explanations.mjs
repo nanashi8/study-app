@@ -102,8 +102,10 @@ for (const item of GRAMMAR_PRACTICE) {
   const ruleExplanation = grammarRuleExplanationFor(item)
   assert.ok(ruleExplanation.length >= 30, `${label}: 規則の解説がないか短すぎます`)
   assert.doesNotMatch(ruleExplanation, TEMPLATE_PHRASES, `${label}: 解説に決まり文句の枠が残っています`)
-  if (ruleUseCount.get(item.explain) === 1 && item.questionType !== 'word-order') {
-    assert.ok(contains(ruleExplanation, item.answer), `${label}: 1問だけの規則の解説に正解「${item.answer}」がありません`)
+  // 文を選ぶ形（対話文・同じ内容の文・同じ用法）は選択肢が1文なので、文の丸ごとは求めない。
+  const picksSentence = ['dialogue', 'same-usage'].includes(item.questionType) || item.sameSentence
+  if (ruleUseCount.get(item.explain) === 1 && item.questionType !== 'word-order' && !picksSentence) {
+    assert.ok([item.answer, item.correction].filter(Boolean).some((text) => contains(ruleExplanation, text)), `${label}: 1問だけの規則の解説に正解「${item.answer}」がありません`)
   }
   ruleExplanationCount += 1
 }

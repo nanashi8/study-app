@@ -30,7 +30,8 @@ test('全127単元が24問以上・選択問題18問以上・型10以上を持�
 
 test('前置詞の4級・2級・準1級は、各24問（選択18・並び替え3・語法3）で、足した選択問題の狙いは重ならない', () => {
   for (const level of ['4', '2', 'pre1']) {
-    const items = grammarPracticeByTopic(level, '前置詞')
+    // 入試をもとにした問題（全単元に10問ずつ）は tests/grammar-exam-questions.test.mjs が数える。
+    const items = grammarPracticeByTopic(level, '前置詞').filter((item) => item.formatSource !== 'grammar-exam')
     const types = {}
     for (const item of items) types[grammarQuestionType(item)] = (types[grammarQuestionType(item)] ?? 0) + 1
     assert.deepEqual(types, { choice: 18, 'word-order': 3, usage: 3 }, level)

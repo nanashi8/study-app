@@ -17,8 +17,9 @@ const LEVELS = Object.freeze(['5', '4', '3', 'pre2', '2', 'pre1', '1'])
 const USAGE = GRAMMAR_PRACTICE.filter((item) => grammarQuestionType(item) === 'usage')
 const USAGE_POINT_TITLE = '語と語の決まった結び付き'
 
-test('語法387問すべてが、英検で問われる語法の型と、問う結び付きを持つ', () => {
-  assert.equal(USAGE.length, 387)
+test('語法514問すべてが、英検で問われる語法の型と、問う結び付きを持つ', () => {
+  // 2026-12-26、入試をもとにした語法を1単元1問ずつ127問足した（requests/2026-12-26-grammar-exam-questions.json）。
+  assert.equal(USAGE.length, 514)
   assert.equal(USAGE_KIND_IDS.length, 8)
   for (const item of USAGE) {
     assert.ok(USAGE_KINDS[item.usageKind], `${item.id}: 語法の型がない（${item.usageKind}）`)

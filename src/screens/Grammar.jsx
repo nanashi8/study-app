@@ -7,6 +7,7 @@ import {
   grammarPracticeByTopic,
 } from '../data/grammar.js'
 import {
+  ALL_GRAMMAR_QUESTION_TYPES,
   GRAMMAR_QUESTION_TYPE_META,
   GRAMMAR_QUESTION_TYPES,
 } from '../data/grammar-format-expansion.js'
@@ -15,6 +16,7 @@ import {
   grammarReferenceFor,
   nextGrammarReferenceUnit,
 } from '../data/grammar-reference/index.js'
+import { GRAMMAR_EXAM_TRACKS, getGrammarExamTrack, grammarExamQuestions } from '../data/grammar-exam/index.js'
 import { GRAMMAR_STRANDS, getGrammarStrand, grammarStrandQuestions } from '../data/grammar-strands.js'
 import { strandOverview } from '../lib/grammarStrand.js'
 import { todayIndex } from '../store/useStore.js'
@@ -53,6 +55,7 @@ const ACTIVE_LEVELS = LEVELS.filter((l) => grammarPracticeByLevel(l.id).length >
 const DIVISIONS = Object.freeze([
   { id: 'level', label: '級別', note: '級ごとに、学ぶ順で単元を並べる' },
   { id: 'strand', label: '単元別', note: '同じ単元を、級をまたいで下から順に並べる' },
+  { id: 'exam', label: '入試', note: '高校入試・大学入試に出る形の問題を、1単元10問ずつ解く' },
 ])
 const readDivision = (value) => (DIVISIONS.some((d) => d.id === value) ? value : 'level')
 // 「語形変化」のタブ（forms）は、級別では5級の前、単元別では「文の基本と文型」の前に置く。
@@ -60,6 +63,7 @@ const readLevel = (value) => (
   value === INFLECTION_TAB.id || ACTIVE_LEVELS.some((l) => l.id === value) ? value : ACTIVE_LEVELS[0]?.id ?? '5'
 )
 const readStrand = (value) => (value === INFLECTION_TAB.id || getGrammarStrand(value) ? value : GRAMMAR_STRANDS[0].id)
+const readTrack = (value) => (getGrammarExamTrack(value) ? value : GRAMMAR_EXAM_TRACKS[0].id)
 const readQuestionType = (value) => (value && GRAMMAR_QUESTION_TYPE_META[value] ? value : 'mixed')
 const QUESTION_UNITS = { learning: '問', quiz: '問' }
 const GROUP_UNITS = { learning: '単元', quiz: '問' }
@@ -69,11 +73,11 @@ const percent = (value) => `${Math.round(value * 100)}%`
 // 今日の復習には、答えたことのある語形変化の問題も入れる（1万を超える問題すべては並べない）。
 const answeredInflections = (srs) => inflectionQuestions().filter((item) => srs?.[item.id])
 
-/** 区分の切り替え。級別と単元別は、同じ並び・同じ部品で出す。 */
+/** 区分の切り替え。級別・単元別・入試は、同じ並び・同じ部品で出す。 */
 function DivisionSwitch({ value, onChange }) {
   return (
     <section className="mt-1" data-grammar-division-switch>
-      <div className="grid grid-cols-2 gap-1 rounded-2xl bg-brand-50 p-1" role="group" aria-label="文法の区分">
+      <div className="grid grid-cols-3 gap-1 rounded-2xl bg-brand-50 p-1" role="group" aria-label="文法の区分">
         {DIVISIONS.map((division) => {
           const on = value === division.id
           return (
@@ -101,7 +105,7 @@ function DivisionSwitch({ value, onChange }) {
   )
 }
 
-/** 区分の中のタブ。級別は級、単元別は系統を横に並べる。 */
+/** 区分の中のタブ。級別は級、単元別は系統、入試は高校入試と大学入試を横に並べる。 */
 function DivisionTabs({ tabs, value, onChange, label }) {
   return (
     <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label={label} data-grammar-tabs>
@@ -135,12 +139,12 @@ function DivisionTabs({ tabs, value, onChange, label }) {
 }
 
 /** テストの問題の種類。どちらの区分でも同じ位置に置く。 */
-function QuestionTypePicker({ counts, value, onChange }) {
+function QuestionTypePicker({ types, counts, value, onChange }) {
   return (
     <section className="mt-3" data-grammar-question-type-selector>
       <h3 className="mb-1.5 px-1 text-xs font-extrabold text-ink/60">テストの問題の種類</h3>
-      <div className="grid grid-cols-4 gap-1 rounded-xl bg-brand-50 p-1" role="group" aria-label="テストの問題の種類">
-        {['mixed', ...GRAMMAR_QUESTION_TYPES].map((type) => {
+      <div className={cx('grid gap-1 rounded-xl bg-brand-50 p-1', types.length > 4 ? 'grid-cols-5' : 'grid-cols-4')} role="group" aria-label="テストの問題の種類">
+        {types.map((type) => {
           const typeMeta = GRAMMAR_QUESTION_TYPE_META[type]
           const count = counts[type] ?? 0
           const on = value === type
@@ -379,6 +383,60 @@ function StrandDivision({ overview, questionType, srs, log, onRead, onLearnStran
   )
 }
 
+/** 入試：高校入試・大学入試のまとめカードと、級ごとに分けた単元の目次。どの単元も10問ずつ。 */
+function ExamDivision({ track, questionType, srs, log, onRead, onTestTrack, onTestUnit }) {
+  const typeMeta = GRAMMAR_QUESTION_TYPE_META[questionType]
+  const groups = track.levels.map((level) => ({ meta: getLevel(level), units: grammarReferenceByLevel(level) }))
+  const units = groups.flatMap((group) => group.units)
+  const referenceCounts = grammarReferenceStatusCounts(log, units.map((unit) => unit.id))
+  const nextToRead = units.find((unit) => !log?.[unit.id]?.length)
+    ?? units.find((unit) => log?.[unit.id]?.at(-1)?.result === 'notYet')
+    ?? units[0]
+  const items = grammarExamQuestions(track.id, { questionType })
+  return (
+    <>
+      <LearningEntryCard
+        className="mt-4"
+        data-grammar-exam-track={track.id}
+        emoji={track.emoji}
+        accentColor={track.color}
+        title={`${track.label}の文法・語法`}
+        subtitle={track.summary}
+        status={{ learning: referenceCounts, quiz: summarizeSrsItems(items, srs).quiz }}
+        learningStatusKind="reference"
+        units={GROUP_UNITS}
+        studyLabel="学習"
+        studyIcon={<BookOpen size={16} />}
+        studyAriaLabel={`${track.label}の範囲を学習。「${nextToRead.topic}」から`}
+        onStudy={() => onRead(nextToRead.id)}
+        quizAriaLabel={`${track.label}を${typeMeta.label}でテスト（${items.length}問）`}
+        quizDisabled={!items.length}
+        onQuiz={onTestTrack}
+      />
+
+      <h2 className="mb-2 mt-5 px-1 font-display text-base font-extrabold text-ink/80">目次</h2>
+      <ol className="space-y-3" data-grammar-contents={track.id}>
+        {groups.flatMap(({ meta, units: levelUnits }) => levelUnits.map((unit, index) => (
+          <li key={unit.id} data-return-row={unit.id}>
+            <UnitRow
+              unit={unit}
+              index={index}
+              badge={meta.label}
+              accentColor={meta.color}
+              items={grammarExamQuestions(track.id, { level: unit.level, topic: unit.topic, questionType })}
+              typeMeta={typeMeta}
+              srs={srs}
+              log={log}
+              onRead={onRead}
+              onTest={() => onTestUnit(unit)}
+            />
+          </li>
+        )))}
+      </ol>
+    </>
+  )
+}
+
 export function GrammarScreen() {
   const navigate = useStore((s) => s.navigate)
   const srs = useStore((s) => s.srs)
@@ -389,14 +447,20 @@ export function GrammarScreen() {
   const [division, setDivision] = useScreenParam('view', readDivision)
   const [level, setLevel] = useScreenParam('level', readLevel)
   const [strandId, setStrandId] = useScreenParam('strand', readStrand)
-  const [questionType, setQuestionType] = useScreenParam('questionType', readQuestionType)
+  const [track, setTrack] = useScreenParam('track', readTrack)
+  const [chosenType, setQuestionType] = useScreenParam('questionType', readQuestionType)
 
-  const formsTab = division === 'level' ? level === INFLECTION_TAB.id : strandId === INFLECTION_TAB.id
+  const formsTab = division === 'level'
+    ? level === INFLECTION_TAB.id
+    : division === 'strand' && strandId === INFLECTION_TAB.id
+  // 語形変化は表の問題だけなので、入試に出る形は並べない。
+  const shownTypes = ['mixed', ...(formsTab ? GRAMMAR_QUESTION_TYPES : ALL_GRAMMAR_QUESTION_TYPES)]
+  const questionType = shownTypes.includes(chosenType) ? chosenType : 'mixed'
   const meta = getLevel(level === INFLECTION_TAB.id ? '5' : level)
   const reviewPool = useMemo(() => [...GRAMMAR_PRACTICE, ...answeredInflections(srs)], [srs])
   const review = contentReviewSummary(reviewPool, srs, todayIndex())
   const questionTypeMeta = GRAMMAR_QUESTION_TYPE_META[questionType]
-  const returnTo = { screen: 'grammar', params: { view: division, level, strand: strandId, questionType } }
+  const returnTo = { screen: 'grammar', params: { view: division, level, strand: strandId, track, questionType: chosenType } }
   const nextUnit = nextGrammarReferenceUnit(grammarReferenceLog)
   // 実力診断の入口：受けている診断があれば、解いた単元の数と弱点の数を出す。
   const diagnostic = summarizeGrammarDiagnostic(grammarDiagnostic)
@@ -429,13 +493,15 @@ export function GrammarScreen() {
     ariaLabel: `${item.strand.name}${item.weakest ? '（苦手が残っています）' : ''}`,
   }))]
 
-  const typeCounts = Object.fromEntries(['mixed', ...GRAMMAR_QUESTION_TYPES].map((type) => [
+  const typeCounts = Object.fromEntries(shownTypes.map((type) => [
     type,
     formsTab
       ? inflectionTypeCount(type)
       : division === 'level'
         ? grammarPracticeByLevel(level, type).length
-        : grammarStrandQuestions(overview.strand, null, type).length,
+        : division === 'exam'
+          ? grammarExamQuestions(track, { questionType: type }).length
+          : grammarStrandQuestions(overview.strand, null, type).length,
   ]))
 
   const openUnit = (unitId) => navigate('grammarReference', { unitId })
@@ -474,6 +540,13 @@ export function GrammarScreen() {
       returnTo,
     })
   }
+  const examTrack = getGrammarExamTrack(track)
+  const quizExam = (unit = null) => navigate('grammarQuiz', {
+    source: { type: 'grammarExam', track, ...(unit ? { level: unit.level, topic: unit.topic } : {}), questionType },
+    title: `${unit ? unit.topic : examTrack.label}・${unit ? examTrack.label : questionTypeMeta.short}`,
+    levelColor: unit ? getLevel(unit.level).color : examTrack.color,
+    returnTo,
+  })
   // 今日の復習があれば復習どきの問題を、なければ解いた問題を復習日が近い順に出す。
   const startReview = () => (review.state === 'due'
     ? navigate('grammarQuiz', {
@@ -491,7 +564,7 @@ export function GrammarScreen() {
 
   return (
     <div className="pb-6">
-      <ScreenHeader title="文法" subtitle="級別・単元別を切り替えて、参考書で学習するか、すぐテストするかを選ぶ" />
+      <ScreenHeader title="文法" subtitle="級別・単元別・入試を切り替えて、参考書で学習するか、すぐテストするかを選ぶ" />
 
       <div className="px-4">
         <div className="mb-5 space-y-3 pt-3">
@@ -539,12 +612,14 @@ export function GrammarScreen() {
         <div className="mt-3">
           {division === 'level' ? (
             <DivisionTabs tabs={levelTabs} value={level} onChange={setLevel} label="級" />
+          ) : division === 'exam' ? (
+            <DivisionTabs tabs={GRAMMAR_EXAM_TRACKS} value={track} onChange={setTrack} label="入試" />
           ) : (
             <DivisionTabs tabs={strandTabs} value={strandId} onChange={setStrandId} label="単元（系統）" />
           )}
         </div>
 
-        <QuestionTypePicker counts={typeCounts} value={questionType} onChange={setQuestionType} />
+        <QuestionTypePicker types={shownTypes} counts={typeCounts} value={questionType} onChange={setQuestionType} />
 
         {formsTab ? (
           <GrammarInflectionDivision
@@ -563,6 +638,16 @@ export function GrammarScreen() {
             onRead={openUnit}
             onTestLevel={quizLevel}
             onTestUnit={quizTopic}
+          />
+        ) : division === 'exam' ? (
+          <ExamDivision
+            track={examTrack}
+            questionType={questionType}
+            srs={srs}
+            log={grammarReferenceLog}
+            onRead={openUnit}
+            onTestTrack={() => quizExam()}
+            onTestUnit={quizExam}
           />
         ) : (
           <StrandDivision

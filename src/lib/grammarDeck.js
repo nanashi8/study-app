@@ -9,9 +9,10 @@ import {
   grammarPracticeByTopic,
 } from '../data/grammar.js'
 import {
-  GRAMMAR_QUESTION_TYPES,
+  ALL_GRAMMAR_QUESTION_TYPES,
   grammarQuestionType,
 } from '../data/grammar-format-expansion.js'
+import { grammarExamQuestions } from '../data/grammar-exam/index.js'
 import { getGrammarStrand, grammarStrandQuestions } from '../data/grammar-strands.js'
 import { shuffle } from '../data/vocab.js'
 import { inflectionCandidates, inflectionQuestions, inflectionRound } from './inflectionQuiz.js'
@@ -61,6 +62,8 @@ export function grammarCandidates(source = {}, srs = {}) {
     if (!strand) return []
     return grammarStrandQuestions(strand, source.level ?? null, source.questionType ?? 'mixed')
   }
+  // 入試（高校入試・大学入試）をもとにした問題だけ。単元を選ぶとその10問。
+  if (source.type === 'grammarExam') return grammarExamQuestions(source.track, source)
   if (source.questionType) {
     if (source.topic) {
       return grammarPracticeByTopic(source.level, source.topic, source.questionType)
@@ -81,17 +84,17 @@ function balanceQuestionTypes(items, stageOf) {
   for (const stage of Object.values(STUDY_ORDER_STAGE)) {
     const stageItems = items.filter((item) => (
       stageOf.get(item.id) === stage
-      && GRAMMAR_QUESTION_TYPES.includes(grammarQuestionType(item))
+      && ALL_GRAMMAR_QUESTION_TYPES.includes(grammarQuestionType(item))
     ))
     if (IN_ORDER_STAGES.has(stage)) {
       result.push(...stageItems)
       continue
     }
-    const groups = Object.fromEntries(GRAMMAR_QUESTION_TYPES.map((type) => [type, []]))
+    const groups = Object.fromEntries(ALL_GRAMMAR_QUESTION_TYPES.map((type) => [type, []]))
     for (const item of stageItems) groups[grammarQuestionType(item)].push(item)
     let remaining = Object.values(groups).reduce((total, group) => total + group.length, 0)
     while (remaining > 0) {
-      for (const type of GRAMMAR_QUESTION_TYPES) {
+      for (const type of ALL_GRAMMAR_QUESTION_TYPES) {
         const next = groups[type].shift()
         if (!next) continue
         result.push(next)

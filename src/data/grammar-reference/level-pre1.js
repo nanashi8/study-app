@@ -45,12 +45,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'ought のあとに to を落とさない／おそらく〜は may well／いくら〜してもしすぎないは cannot be too 〜。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'ought のあとに to を落とさない／おそらく〜は may well／いくら〜してもしすぎないは cannot be too 〜／…するより〜したいは would rather 〜 than。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['You ought to have consulted us first.', 'あなたはまず私たちに相談すべきでした。'],
           ['You may well be right about the cause.', '原因についてはあなたの言うとおりかもしれません。'],
           ['You cannot be too careful when you handle chemicals.', '薬品をあつかうときは、いくら注意してもしすぎることはありません。'],
+          ['I would rather stay home than go out in this rain.', 'この雨の中を出かけるより、家にいるほうがいいです。', { rather: 'would rather 〜 than … で「…するより〜したい」' }],
         ],
       },
     ],
@@ -121,12 +122,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '万一を表す were to／提案の that 節は原形／It is vital that の中も原形。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '万一を表す were to／提案の that 節は原形／It is vital that の中も原形／決して〜しない人は the last person to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['If the project were to fail, we would need a backup plan.', '万一その事業が失敗したら、私たちは予備の計画が必要になるでしょう。'],
           ['The doctor suggested that he take a complete rest.', '医者は彼が完全に休養をとるよう提案しました。'],
           ['It is vital that every document be kept safely.', 'すべての書類が安全に保管されることが極めて重要です。'],
+          ['He would be the last person to tell a lie.', '彼は決してうそをつくような人ではないでしょう。', { last: '（the last 〜 to … で）決して…しそうにない', tell: '（うそを）つく', lie: 'うそ' }],
         ],
       },
     ],
@@ -181,12 +183,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '〜を受けるは be subject to／変更されることがあるは be subject to change／責任があるは be responsible for。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '〜を受けるは be subject to／変更されることがあるは be subject to change／責任があるは be responsible for／責任を〜に負わせるは place blame on。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The rule is subject to review every year.', 'その規則は毎年見直しの対象となります。'],
           ['The contract is subject to change without notice.', 'その契約は予告なく変更されることがあります。'],
           ['Each member is to be responsible for one section of the report.', '各委員は報告書の1章ずつを担当することになっています。'],
+          ['The blame is to be placed on the whole system.', 'その責任は制度全体にあるとされるべきです。', { blame: '責任・責め', placed: '（責任が）負わせられる' }],
         ],
       },
     ],
@@ -241,12 +244,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'tell＋人＋to＋原形／deny のあとは動名詞／be believed to have＋過去分詞。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'tell＋人＋to＋原形／deny のあとは動名詞／be believed to have＋過去分詞／人の〜を祝うは congratulate 人 on。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['He told me to be careful on the icy road.', '彼は私に凍った道では気をつけるように言いました。'],
           ['She denied copying the file without permission.', '彼女は許可なくそのファイルをコピーしたことを否定しました。'],
           ['The policy is believed to have reduced waste in the city.', 'その政策は市のごみを減らしたと考えられています。'],
+          ['He congratulated me on my promotion.', '彼は私の昇進を祝ってくれました。'],
         ],
       },
     ],
@@ -303,12 +307,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'speaking は形を変えない／「天気が許せば」は weather permitting／急いでは in haste。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'speaking は形を変えない／「天気が許せば」は weather permitting／急いでは in haste／〜を考えに入れると は taking into consideration。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Strictly speaking, this is not a new idea.', '厳密に言えば、これは新しい考えではありません。'],
           ['Weather permitting, the concert will take place in the park.', '天気がよければ、そのコンサートは公園で行われます。'],
           ['Having been written in haste, the letter contained errors.', '急いで書かれたので、その手紙には誤りがありました。'],
+          ['Taking into consideration his age, he did a good job.', '年れいを考えに入れると、彼はよくやりました。', { taking: 'take 〜 into consideration で「〜を考えに入れる」', into: 'take 〜 into consideration で「〜を考えに入れる」' }],
         ],
       },
     ],
@@ -356,12 +361,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '結論に達するは reach a decision／取りかかるは set about／その場を去るは leave。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '結論に達するは reach a decision／取りかかるは set about／その場を去るは leave／すべてを考え合わせると は all things considered。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['There being no objections, the committee reached a decision quickly.', '反対がなかったので、委員会はすばやく結論に達しました。'],
           ['The data collected, the team set about its analysis.', 'データが集まったので、チームは分析に取りかかりました。'],
           ['The meeting being over, the audience left the hall quietly.', '会議が終わったので、聴衆は静かにホールを出ました。'],
+          ['All things considered, this is the best choice.', 'すべてを考え合わせると、これが最もよい選択です。', { considered: '考え合わせると（all things considered で「すべてを考え合わせると」）' }],
         ],
       },
     ],
@@ -417,12 +423,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '付帯状況を表すのは with／腕を組むは fold one’s arms／手に持っては in one’s hand。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '付帯状況を表すのは with／腕を組むは fold one’s arms／手に持っては in one’s hand／人が〜している状態では with 人 〜ing。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['He walked in with a book in his hand.', '彼は本を手に持って入ってきました。'],
           ['She stood there with her arms folded across her chest.', '彼女は胸の前で腕を組んで立っていました。'],
           ['She walked in with a letter in her hand.', '彼女は手紙を手に持って入ってきました。'],
+          ['I can’t work with you looking over my shoulder.', 'あなたに肩ごしに見られていては、仕事ができません。', { over: '〜ごしに', looking: '見ている' }],
         ],
       },
     ],
@@ -471,12 +478,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '「だれが〜と思うか」は Who do you think／難問を解決するは solve a puzzle／選び出すは select。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '「だれが〜と思うか」は Who do you think／難問を解決するは solve a puzzle／選び出すは select／〜する価値があるは be worth 〜ing。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Who do you think will win the final game?', 'だれが決勝戦に勝つと思いますか。'],
           ['He is the person who I think can solve this puzzle.', '彼はこの難問を解決できると私が思う人です。'],
           ['This is the applicant whom I believe the committee will select.', 'これは委員会が選ぶだろうと私が思う応募者です。'],
+          ['She has a skill which I think is worth developing.', '彼女には、のばす価値があると私が思う技能があります。', { developing: 'のばすこと' }],
         ],
       },
     ],
@@ -529,12 +537,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'no matter＋疑問詞に言いかえる／利用できるは have access to／少なくともは at least。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'no matter＋疑問詞に言いかえる／利用できるは have access to／少なくともは at least／いつでもは whenever。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['No matter how hard it rains, the train will run.', 'どんなに激しく雨が降っても、電車は運行します。'],
           ['Whoever needs the data may have access to it.', 'そのデータを必要とする人はだれでも、それを利用できます。'],
           ['Whichever plan you choose, allow at least three days.', 'どちらの計画を選ぶにしても、少なくとも3日は見ておきなさい。'],
+          ['Feel free to call me whenever you need help.', '助けが必要なときは、いつでも気軽に電話してください。', { free: 'feel free to で「気軽に〜する」', feel: 'feel free to で「気軽に〜する」', help: '助け' }],
         ],
       },
     ],
@@ -585,12 +594,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '時なら whenever／自由に〜してくださいは feel free to／support は前置詞を置かない。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '時なら whenever／自由に〜してくださいは feel free to／support は前置詞を置かない／どんなことをしてでもは whatever it takes。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['You can come whenever you like.', 'あなたは好きなときにいつでも来てよいです。'],
           ['Feel free to take whatever you like today.', '今日は何でも好きなものを自由に取ってください。'],
           ['Whatever happens, I will support your choice.', '何が起ころうとも、私はあなたの選択を支えます。'],
+          ['Whatever it takes, I will finish this work.', 'どんなことをしてでも、この仕事を終えます。', { takes: '必要とする' }],
         ],
       },
     ],
@@ -648,12 +658,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'to 不定詞と組むのは whether／〜次第だは depend on／衝撃を与えるは shock。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'to 不定詞と組むのは whether／〜次第だは depend on／衝撃を与えるは shock／〜を覚えておくは keep in mind that。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I cannot decide whether to go or not.', '私は行くべきかどうか決められません。'],
           ['It depends on whether we have enough money.', 'それは私たちに十分なお金があるかどうかによります。'],
           ['The fact that he lied shocked the whole class.', '彼がうそをついたという事実は、クラス全体に衝撃を与えました。'],
+          ['Keep in mind that the deadline is Friday.', '締め切りは金曜日だということを覚えておいてください。', { keep: 'keep in mind that で「〜を覚えておく」', mind: 'keep in mind that で「〜を覚えておく」' }],
         ],
       },
     ],
@@ -718,12 +729,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '同格の that をとる名詞／疑いの余地がないは there is no doubt／deserve は前置詞を置かない。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '同格の that をとる名詞／疑いの余地がないは there is no doubt／deserve は前置詞を置かない／何を〜するか分からないは no idea what to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The assumption that longer hours improve results is now questioned.', '長時間働けば成果が上がるという想定は、今では疑問視されています。'],
           ['There is no doubt that she is right.', '彼女が正しいことは疑いありません。'],
           ['Her belief that everyone deserves a second chance guided her decision.', 'だれもがやり直す機会に値するという信念が、彼女の決定を導きました。'],
+          ['I had no idea what to do next.', '次に何をすればよいのか、まったく分かりませんでした。', { next: '次に' }],
         ],
       },
     ],
@@ -778,12 +790,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'no matter how に言いかえる／much as で譲歩を表す／respect は前置詞を置かない。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'no matter how に言いかえる／much as で譲歩を表す／respect は前置詞を置かない／〜にもかかわらずは for all。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['No matter how carefully you check, mistakes may remain.', 'どんなに注意深く確かめても、誤りは残りえます。'],
           ['Much as I admire his work, I cannot agree here.', '彼の仕事を大いに賞賛してはいますが、ここでは賛成できません。'],
           ['Much as I respect him, I cannot accept this plan.', '彼を大いに尊敬してはいますが、この計画は受け入れられません。'],
+          ['For all his faults, I still like him.', 'いろいろ欠点はあっても、私はやはり彼が好きです。', { for: 'for all で「〜にもかかわらず」', all: 'for all で「〜にもかかわらず」', like: '好む', still: 'それでも' }],
         ],
       },
     ],
@@ -853,12 +866,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '危険を冒すは take a risk／明るみに出るは come to light／experience は前置詞を置かない。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '危険を冒すは take a risk／明るみに出るは come to light／experience は前置詞を置かない／hardly と組むのは when、no sooner と組むのは than。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Under no circumstances should you take such a risk.', 'どんな事情があっても、そのような危険を冒してはいけません。'],
           ['Only later did the truth come to light.', 'あとになって初めて、真実が明るみに出ました。'],
           ['Never before had the city experienced such a severe storm.', 'その市はそれほど激しい嵐を経験したことがありませんでした。'],
+          ['Hardly had he sat down when the phone rang.', '彼が座るとすぐに電話が鳴りました。', { hardly: 'hardly 〜 when … で「〜するとすぐに…」', when: 'hardly 〜 when … で「〜するとすぐに…」', sat: 'sit down で「座る」' }],
         ],
       },
     ],
@@ -909,12 +923,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'appreciate は物事を目的語に取る／〜のおかげでは thanks to／見直すは revise。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'appreciate は物事を目的語に取る／〜のおかげでは thanks to／見直すは revise／決して〜ないは by no means。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I do appreciate your help in this matter.', 'この件でのご助力に、本当に感謝しています。'],
           ['It was thanks to her advice that we finished on time.', '時間どおりに終えられたのは、彼女の助言のおかげでした。'],
           ['The committee did revise the proposal last month.', '委員会は先月、確かに提案を見直しました。'],
+          ['This plan is by no means perfect.', 'この計画は決して完ぺきではありません。', { by: 'by no means で「決して〜ない」', no: 'by no means で「決して〜ない」', means: 'by no means で「決して〜ない」', plan: '計画' }],
         ],
       },
     ],
@@ -967,12 +982,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'if のあとの主語と be動詞を省く／もしあってもは if any／めったにないは seldom, if ever。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'if のあとの主語と be動詞を省く／もしあってもは if any／めったにないは seldom, if ever／たとえあるとしてもは if any。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Call me later if necessary.', '必要ならあとで電話してください。'],
           ['There are few errors, if any, in this report.', 'この報告書には、あるとしてもほとんど誤りはありません。'],
           ['He seldom, if ever, goes out on weekdays.', '彼は平日に外出することは、あるとしてもめったにありません。'],
+          ['There is little, if any, hope of success.', '成功の見込みは、たとえあるとしても、ほとんどありません。', { little: 'ほとんど〜ない', any: 'if any で「たとえあるとしても」', if: 'if any で「たとえあるとしても」', hope: '見込み・望み' }],
         ],
       },
     ],
@@ -1023,12 +1039,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '質は quality、量は quantity／express an opinion で意見を述べる／〜とともには along with。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '質は quality、量は quantity／express an opinion で意見を述べる／〜とともには along with／a number of 〜 は複数、the number of 〜 は単数。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The quality of the evidence is more important than the number.', '証拠の質は、その数よりも重要です。'],
           ['Each member expressed a different opinion at the meeting.', '委員はそれぞれ会議で異なる意見を述べました。'],
           ['The manager, along with the staff, was interviewed.', '支配人は職員とともに取材を受けました。'],
+          ['A number of students were absent yesterday.', '昨日、何人もの生徒が欠席しました。', { number: 'a number of で「いくつもの・何人もの」' }],
         ],
       },
     ],
@@ -1090,12 +1107,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '達しないは fall short of／数えられる名詞には fewer／AというよりむしろB。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '達しないは fall short of／数えられる名詞には fewer／AというよりむしろB／〜するほどおろかではないは know better than to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The proposal falls short of the required standard.', 'その提案は必要な基準に達していません。'],
           ['No fewer than fifty people attended the ceremony.', '50人もの人がその式典に出席しました。'],
           ['The issue is not so much cost as fairness.', 'その問題は費用というよりむしろ公平さです。'],
+          ['I know better than to believe such a story.', '私はそんな話を信じるほどおろかではありません。', { better: 'know better than to で「〜するほどおろかではない」', know: 'know better than to で「〜するほどおろかではない」' }],
         ],
       },
     ],
@@ -1142,12 +1160,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '打ち消すのは no more／no less＋名詞＋than／〜に基づくは be based on。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '打ち消すのは no more／no less＋名詞＋than／〜に基づくは be based on／まして〜ないは much less。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['A feeling is no more an argument than a wish is.', '感情が論証でないのは、願望が論証でないのと同じです。'],
           ['Her contribution is no less important than his.', '彼女の貢献は彼の貢献に劣らず重要です。'],
           ['A claim is no more reliable than the evidence it is based on.', '主張は、それが基づく証拠以上に信頼できるものにはなりません。'],
+          ['She can’t drive a car, much less a truck.', '彼女は車を運転できません。ましてトラックはなおさらです。', { much: 'much less で「まして〜ない」', less: 'much less で「まして〜ない」' }],
         ],
       },
     ],
@@ -1201,12 +1220,13 @@ export const GRAMMAR_REFERENCE_PRE1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '疑問を投げかけるは cast doubt on／〜のせいだは be attributable to／食いちがうは be at odds with。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '疑問を投げかけるは cast doubt on／〜のせいだは be attributable to／食いちがうは be at odds with／〜のためには on account of。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The report casts doubt on the original claim.', 'その報告は当初の主張に疑いを投げかけます。'],
           ['The result is attributable to several factors.', 'その結果はいくつかの要因によるものです。'],
           ['The two accounts are at odds with each other.', '二つの説明は互いに食い違っています。'],
+          ['He was absent on account of illness.', '彼は病気のために欠席しました。', { account: 'on account of で「〜のために」' }],
         ],
       },
     ],

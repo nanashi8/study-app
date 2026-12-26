@@ -241,7 +241,8 @@ export function auditEnglishQuestionFormats() {
   if (GRAMMAR_UNIT_FORMATS.length !== 932) {
     addIssue('grammar-unit-format-total', 'grammar', GRAMMAR_UNIT_FORMATS.length)
   }
-  if (GRAMMAR_PRACTICE.length !== 4487) addIssue('grammar-practice-total', 'grammar', GRAMMAR_PRACTICE.length)
+  // 2026-12-26、入試をもとにした問題を1単元10問ずつ1,270問足して 4487 から 5757（requests/2026-12-26-grammar-exam-questions.json）。
+  if (GRAMMAR_PRACTICE.length !== 5757) addIssue('grammar-practice-total', 'grammar', GRAMMAR_PRACTICE.length)
   if (new Set(expansionIds).size !== expansionIds.length) addIssue('duplicate-format-expansion-id', 'grammar')
   if (new Set(allGrammarIds).size !== allGrammarIds.length) addIssue('duplicate-grammar-practice-id', 'grammar')
   if (new Set(GRAMMAR_PRACTICE.map((item) => item.sentence.en)).size !== GRAMMAR_PRACTICE.length) {

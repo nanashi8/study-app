@@ -69,7 +69,7 @@ export function GrammarReferenceScreen() {
   const startTest = () => {
     navigate('grammarQuiz', {
       source: { type: 'grammar', level: unit.level, topic: unit.topic, questionType: 'mixed' },
-      title: `${unit.topic}・3種類`,
+      title: `${unit.topic}・すべての形`,
       levelColor: level.color,
       returnTo: { screen: 'grammarReference', params: { unitId: unit.id } },
     })

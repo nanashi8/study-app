@@ -1,0 +1,6821 @@
+{
+ "request": "requests/2026-12-26-grammar-exam-questions.json",
+ "method": "各校・各都道府県が公開している入試問題を開いて、文法・語法の大問の形と問う点だけを調べた。問題の文・選択肢は写さず、アプリの問題は全部自分で書いた。もとの文もここには残していない。各問は exam の大問の形（と問う点）にならっている。",
+ "formats": {
+  "choice": "空所に入る語句を選ぶ",
+  "usage": "空所に入る語句を選ぶ（語と語の結び付き）",
+  "word-order": "語句を並べかえる（使わない語が1つあるものを含む）",
+  "form": "語を適切な形にする",
+  "dialogue": "対話の空所を選ぶ",
+  "rewrite": "同じ意味に書き換える・同じ内容の文を選ぶ",
+  "error": "下線部から誤りを選ぶ",
+  "same-usage": "同じ使い方の語を選ぶ",
+  "common-word": "2つの空所に共通する1語"
+ },
+ "notAdopted": [
+  {
+   "format": "近い意味の語句を選ぶ",
+   "why": "文法・語法ではなく語彙の問題なので、文法の問題には入れない"
+  },
+  {
+   "format": "和文英訳・英作文",
+   "why": "英作文の教材（テーマ別・文法別）で扱う"
+  },
+  {
+   "format": "誤りの指摘を5級・4級に置く",
+   "why": "調べた高校入試にこの形がなかった。3級と大学入試の範囲に置いた"
+  },
+  {
+   "format": "足りない1語を補う並べかえ（中央大・文）",
+   "why": "カードで解く形にするため、使わない語が1つ入る並べかえに変えた"
+  }
+ ],
+ "exams": {
+  "kn6-2": {
+   "name": "神奈川県公立高等学校入学者選抜 共通選抜 学力検査 英語",
+   "year": "令和6年度",
+   "part": "問2",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.pref.kanagawa.jp/documents/107635/r6eigo_zen_mon.pdf"
+  },
+  "kn6-3": {
+   "name": "神奈川県公立高等学校入学者選抜 共通選抜 学力検査 英語",
+   "year": "令和6年度",
+   "part": "問3",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.pref.kanagawa.jp/documents/107635/r6eigo_zen_mon.pdf"
+  },
+  "kn6-4": {
+   "name": "神奈川県公立高等学校入学者選抜 共通選抜 学力検査 英語",
+   "year": "令和6年度",
+   "part": "問4",
+   "format": "語句を並べかえる（使わない語が1つ）",
+   "url": "https://www.pref.kanagawa.jp/documents/107635/r6eigo_zen_mon.pdf"
+  },
+  "sg4-3": {
+   "name": "滋賀県立高等学校入学者選抜 学力検査 英語",
+   "year": "令和4年度",
+   "part": "大問3",
+   "format": "語句を並べかえる",
+   "url": "https://www.pref.shiga.lg.jp/documents/16948/5315347_1.pdf"
+  },
+  "ao7-2": {
+   "name": "青森県立高等学校入学者選抜 学力検査 英語",
+   "year": "令和7年度",
+   "part": "大問2",
+   "format": "語句を並べかえる・適する語を選ぶ",
+   "url": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R7eigo-mondai.pdf"
+  },
+  "ao8-2": {
+   "name": "青森県立高等学校入学者選抜 学力検査 英語",
+   "year": "令和8年度",
+   "part": "大問2",
+   "format": "語句を並べかえる・適する語を選ぶ",
+   "url": "https://www.pref.aomori.lg.jp/soshiki/kyoiku/e-gakyo/files/R8eigo-mondai.pdf"
+  },
+  "na8-1": {
+   "name": "長野県公立高等学校入学者選抜 学力検査 英語",
+   "year": "令和8年度",
+   "part": "問2 Ⅰ(1)",
+   "format": "対話の空所を選ぶ",
+   "url": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/r8eigo.pdf"
+  },
+  "na8-2": {
+   "name": "長野県公立高等学校入学者選抜 学力検査 英語",
+   "year": "令和8年度",
+   "part": "問2 Ⅰ(2)",
+   "format": "語を適切な形にする",
+   "url": "https://www.pref.nagano.lg.jp/kyoiku/kyogaku/saiyo-nyuushi/shiken/ko/documents/r8eigo.pdf"
+  },
+  "kt7-1": {
+   "name": "京都府公立高等学校入学者選抜 前期選抜 学力検査 英語",
+   "year": "令和7年度",
+   "part": "本文中の語の形の問い",
+   "format": "語を適切な形にする",
+   "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2022/12/%E5%89%8D%E6%9C%9F%E3%80%80%E8%8B%B1%E8%AA%9E%EF%BC%88%E7%AD%86%E8%A8%98%EF%BC%89.pdf"
+  },
+  "kt7-2": {
+   "name": "京都府公立高等学校入学者選抜 前期選抜 学力検査 英語",
+   "year": "令和7年度",
+   "part": "本文中の並べかえの問い",
+   "format": "語句を並べかえる",
+   "url": "https://www.kyoto-be.ne.jp/koukyou/cms/wp-content/uploads/2022/12/%E5%89%8D%E6%9C%9F%E3%80%80%E8%8B%B1%E8%AA%9E%EF%BC%88%E7%AD%86%E8%A8%98%EF%BC%89.pdf"
+  },
+  "tg25-2": {
+   "name": "東北学院高等学校 一般入試A 英語",
+   "year": "2025年度",
+   "part": "Ⅱ",
+   "format": "同じ意味に書き換える",
+   "url": "https://www.jhs.tohoku-gakuin.ac.jp/admission/hs/files/past/2025/english_q01.pdf"
+  },
+  "tg25-3": {
+   "name": "東北学院高等学校 一般入試A 英語",
+   "year": "2025年度",
+   "part": "Ⅲ",
+   "format": "語句を並べかえる（使わない語が1つ）",
+   "url": "https://www.jhs.tohoku-gakuin.ac.jp/admission/hs/files/past/2025/english_q01.pdf"
+  },
+  "tg25-4": {
+   "name": "東北学院高等学校 一般入試A 英語",
+   "year": "2025年度",
+   "part": "Ⅳ",
+   "format": "対話の空所を選ぶ",
+   "url": "https://www.jhs.tohoku-gakuin.ac.jp/admission/hs/files/past/2025/english_q01.pdf"
+  },
+  "tg26-2": {
+   "name": "東北学院高等学校 一般入試A 英語",
+   "year": "2026年度",
+   "part": "Ⅱ",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.jhs.tohoku-gakuin.ac.jp/admission/hs/files/past/2026/english_q01.pdf"
+  },
+  "tg26-3": {
+   "name": "東北学院高等学校 一般入試A 英語",
+   "year": "2026年度",
+   "part": "Ⅲ",
+   "format": "語句を並べかえる（使わない語が1つ）",
+   "url": "https://www.jhs.tohoku-gakuin.ac.jp/admission/hs/files/past/2026/english_q01.pdf"
+  },
+  "ue8-2": {
+   "name": "上宮太子高等学校 入学試験 英語",
+   "year": "令和8年度",
+   "part": "大問2",
+   "format": "同じ意味に書き換える",
+   "url": "https://uenomiya-taishi.ed.jp/wp2021/wp-content/themes/uenomiya-taishi_2025-1st-dev/assets/pdf/examinfo/s_q/r08/en/r08_sn_en01.pdf"
+  },
+  "ue8-3": {
+   "name": "上宮太子高等学校 入学試験 英語",
+   "year": "令和8年度",
+   "part": "大問3",
+   "format": "語句を並べかえる",
+   "url": "https://uenomiya-taishi.ed.jp/wp2021/wp-content/themes/uenomiya-taishi_2025-1st-dev/assets/pdf/examinfo/s_q/r08/en/r08_sn_en01.pdf"
+  },
+  "ue8-4": {
+   "name": "上宮太子高等学校 入学試験 英語",
+   "year": "令和8年度",
+   "part": "大問4",
+   "format": "対話の空所を選ぶ",
+   "url": "https://uenomiya-taishi.ed.jp/wp2021/wp-content/themes/uenomiya-taishi_2025-1st-dev/assets/pdf/examinfo/s_q/r08/en/r08_sn_en01.pdf"
+  },
+  "ue8-6": {
+   "name": "上宮太子高等学校 入学試験 英語",
+   "year": "令和8年度",
+   "part": "大問6",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://uenomiya-taishi.ed.jp/wp2021/wp-content/themes/uenomiya-taishi_2025-1st-dev/assets/pdf/examinfo/s_q/r08/en/r08_sn_en01.pdf"
+  },
+  "ue7-2": {
+   "name": "上宮太子高等学校 入学試験 英語",
+   "year": "令和7年度",
+   "part": "大問2",
+   "format": "同じ意味に書き換える",
+   "url": "https://uenomiya-taishi.ed.jp/wp2021/wp-content/themes/uenomiya-taishi_2025-1st-dev/assets/pdf/examinfo/s_q/r07/en/r07_sn_en01.pdf"
+  },
+  "ue7-3": {
+   "name": "上宮太子高等学校 入学試験 英語",
+   "year": "令和7年度",
+   "part": "大問3",
+   "format": "語句を並べかえる",
+   "url": "https://uenomiya-taishi.ed.jp/wp2021/wp-content/themes/uenomiya-taishi_2025-1st-dev/assets/pdf/examinfo/s_q/r07/en/r07_sn_en01.pdf"
+  },
+  "ue7-6": {
+   "name": "上宮太子高等学校 入学試験 英語",
+   "year": "令和7年度",
+   "part": "大問6",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://uenomiya-taishi.ed.jp/wp2021/wp-content/themes/uenomiya-taishi_2025-1st-dev/assets/pdf/examinfo/s_q/r07/en/r07_sn_en01.pdf"
+  },
+  "hk8-1": {
+   "name": "函館白百合学園高等学校 入学試験 英語",
+   "year": "令和8年度",
+   "part": "空所補充の大問",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.hakodate-shirayuri.ed.jp/shirayuri/wp-content/themes/official/img/admission-q-high/hsq2026_eigo.pdf"
+  },
+  "hk8-2": {
+   "name": "函館白百合学園高等学校 入学試験 英語",
+   "year": "令和8年度",
+   "part": "並べかえの大問",
+   "format": "語句を並べかえる",
+   "url": "https://www.hakodate-shirayuri.ed.jp/shirayuri/wp-content/themes/official/img/admission-q-high/hsq2026_eigo.pdf"
+  },
+  "hk8-3": {
+   "name": "函館白百合学園高等学校 入学試験 英語",
+   "year": "令和8年度",
+   "part": "書き換えの大問",
+   "format": "同じ意味に書き換える",
+   "url": "https://www.hakodate-shirayuri.ed.jp/shirayuri/wp-content/themes/official/img/admission-q-high/hsq2026_eigo.pdf"
+  },
+  "ke8-1": {
+   "name": "享栄高等学校 入学試験 英語",
+   "year": "令和8年度",
+   "part": "Ⅰ",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.kyoei-h.ed.jp/media-download/435/f49bcdd1fbaa67a0/PDF/"
+  },
+  "ke8-2": {
+   "name": "享栄高等学校 入学試験 英語",
+   "year": "令和8年度",
+   "part": "Ⅱ",
+   "format": "対話の空所を選ぶ",
+   "url": "https://www.kyoei-h.ed.jp/media-download/435/f49bcdd1fbaa67a0/PDF/"
+  },
+  "mi7-1": {
+   "name": "三重県立高等学校前期選抜 学力検査 英語",
+   "year": "令和7年度",
+   "part": "対話の応答の問い",
+   "format": "対話の空所を選ぶ",
+   "url": "https://www.pref.mie.lg.jp/common/content/001177889.pdf"
+  },
+  "c5-1": {
+   "name": "中央大学 一般選抜 英語（5学部共通）",
+   "year": "2026年度",
+   "part": "Ⅰ",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/3.pdf"
+  },
+  "c5-2": {
+   "name": "中央大学 一般選抜 英語（5学部共通）",
+   "year": "2026年度",
+   "part": "Ⅱ",
+   "format": "対話の空所を選ぶ",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/3.pdf"
+  },
+  "c5-3": {
+   "name": "中央大学 一般選抜 英語（5学部共通）",
+   "year": "2026年度",
+   "part": "Ⅲ",
+   "format": "下線部から誤りを選ぶ",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/3.pdf"
+  },
+  "ch-3": {
+   "name": "中央大学 一般選抜 英語（法学部）",
+   "year": "2026年度",
+   "part": "Ⅲ",
+   "format": "2つの空所に共通する1語を答える",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/24.pdf"
+  },
+  "ch-4": {
+   "name": "中央大学 一般選抜 英語（法学部）",
+   "year": "2026年度",
+   "part": "Ⅳ",
+   "format": "語句を並べかえる",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/24.pdf"
+  },
+  "ch-5": {
+   "name": "中央大学 一般選抜 英語（法学部）",
+   "year": "2026年度",
+   "part": "Ⅴ",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/24.pdf"
+  },
+  "ch-6": {
+   "name": "中央大学 一般選抜 英語（法学部）",
+   "year": "2026年度",
+   "part": "Ⅵ",
+   "format": "下線部から誤りを選ぶ",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/24.pdf"
+  },
+  "ck-2": {
+   "name": "中央大学 一般選抜 英語（経済学部Ⅰ）",
+   "year": "2026年度",
+   "part": "Ⅱ",
+   "format": "空所に入る語句を選ぶ（日本文つき）",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/36.pdf"
+  },
+  "ck-3": {
+   "name": "中央大学 一般選抜 英語（経済学部Ⅰ）",
+   "year": "2026年度",
+   "part": "Ⅲ",
+   "format": "語句を並べかえる",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/36.pdf"
+  },
+  "ck-5": {
+   "name": "中央大学 一般選抜 英語（経済学部Ⅰ）",
+   "year": "2026年度",
+   "part": "Ⅴ",
+   "format": "対話の空所を選ぶ",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/36.pdf"
+  },
+  "cs-4": {
+   "name": "中央大学 一般選抜 英語（商学部A）",
+   "year": "2026年度",
+   "part": "Ⅳ",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/16.pdf"
+  },
+  "cb-1": {
+   "name": "中央大学 一般選抜 英語（文学部）",
+   "year": "2026年度",
+   "part": "Ⅰ",
+   "format": "対話の空所を選ぶ",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/9.pdf"
+  },
+  "cb-2": {
+   "name": "中央大学 一般選抜 英語（文学部）",
+   "year": "2026年度",
+   "part": "Ⅱ",
+   "format": "語句を並べかえる（足りない1語を補う）",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/9.pdf"
+  },
+  "cb-3": {
+   "name": "中央大学 一般選抜 英語（文学部）",
+   "year": "2026年度",
+   "part": "Ⅲ",
+   "format": "下線部から誤りを選ぶ",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/9.pdf"
+  },
+  "cr-2": {
+   "name": "中央大学 一般選抜 英語（理工学部）",
+   "year": "2026年度",
+   "part": "Ⅱ",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/48.pdf"
+  },
+  "cr-4": {
+   "name": "中央大学 一般選抜 英語（理工学部）",
+   "year": "2026年度",
+   "part": "Ⅳ",
+   "format": "同じ内容の文を選ぶ",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/48.pdf"
+  },
+  "se-2": {
+   "name": "摂南大学 一般選抜 前期A 英語",
+   "year": "2026年度",
+   "part": "Ⅱ",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.setsunan.ac.jp/admission/faculty/past/2026/files/2026ippan_27.pdf"
+  },
+  "se-3": {
+   "name": "摂南大学 一般選抜 前期A 英語",
+   "year": "2026年度",
+   "part": "Ⅲ",
+   "format": "語句を並べかえる（日本文つき）",
+   "url": "https://www.setsunan.ac.jp/admission/faculty/past/2026/files/2026ippan_27.pdf"
+  },
+  "se-4": {
+   "name": "摂南大学 一般選抜 前期A 英語",
+   "year": "2026年度",
+   "part": "Ⅳ",
+   "format": "対話の空所を選ぶ",
+   "url": "https://www.setsunan.ac.jp/admission/faculty/past/2026/files/2026ippan_27.pdf"
+  },
+  "sb-2": {
+   "name": "摂南大学 一般選抜 前期B 英語",
+   "year": "2026年度",
+   "part": "Ⅱ",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.setsunan.ac.jp/admission/faculty/past/2026/files/2026ippan_50.pdf"
+  },
+  "ai-2": {
+   "name": "愛知大学 一般選抜 前期 英語",
+   "year": "2026年度",
+   "part": "Ⅱ",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://adm.aichi-u.ac.jp/assets/pdf/admission/entrance_exam_questions/20260201/260201_e_q.pdf"
+  },
+  "ai-4": {
+   "name": "愛知大学 一般選抜 前期 英語",
+   "year": "2026年度",
+   "part": "Ⅳ・Ⅴの中の問い",
+   "format": "語を適切な形にする",
+   "url": "https://adm.aichi-u.ac.jp/assets/pdf/admission/entrance_exam_questions/20260201/260201_e_q.pdf"
+  },
+  "ai-5": {
+   "name": "愛知大学 一般選抜 前期 英語",
+   "year": "2026年度",
+   "part": "Ⅳ・Ⅴの中の問い",
+   "format": "同じ使い方の語を選ぶ",
+   "url": "https://adm.aichi-u.ac.jp/assets/pdf/admission/entrance_exam_questions/20260201/260201_e_q.pdf"
+  },
+  "ri-3": {
+   "name": "立命館大学 一般選抜 英語（2月7日）",
+   "year": "2026年度",
+   "part": "Ⅲ",
+   "format": "対話の空所を選ぶ",
+   "url": "https://admission.ritsumei.ac.jp/assets/file/2027/admission/general/archive/question03.pdf"
+  },
+  "ri-4": {
+   "name": "立命館大学 一般選抜 英語（2月7日）",
+   "year": "2026年度",
+   "part": "Ⅳ",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://admission.ritsumei.ac.jp/assets/file/2027/admission/general/archive/question03.pdf"
+  },
+  "ka-1": {
+   "name": "開志専門職大学 一般選抜 英語",
+   "year": "2026年度",
+   "part": "空所補充の大問",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://kaishi-pu.ac.jp/wp/wp-content/themes/kaishi/assets/pdf/admissions/past_exam_2026.pdf"
+  },
+  "ka-2": {
+   "name": "開志専門職大学 一般選抜 英語",
+   "year": "2026年度",
+   "part": "会話の大問",
+   "format": "対話の空所を選ぶ",
+   "url": "https://kaishi-pu.ac.jp/wp/wp-content/themes/kaishi/assets/pdf/admissions/past_exam_2026.pdf"
+  },
+  "ka-3": {
+   "name": "開志専門職大学 一般選抜 英語",
+   "year": "2026年度",
+   "part": "並べかえの大問",
+   "format": "語句を並べかえる",
+   "url": "https://kaishi-pu.ac.jp/wp/wp-content/themes/kaishi/assets/pdf/admissions/past_exam_2026.pdf"
+  },
+  "tk-2": {
+   "name": "高千穂大学 一般選抜 英語",
+   "year": "2026年度",
+   "part": "第2問",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.takachiho.jp/wp-content/uploads/2026/09/2026nyuushimondai.pdf"
+  },
+  "tk-4": {
+   "name": "高千穂大学 一般選抜 英語",
+   "year": "2026年度",
+   "part": "第4問",
+   "format": "対話の空所を選ぶ",
+   "url": "https://www.takachiho.jp/wp-content/uploads/2026/09/2026nyuushimondai.pdf"
+  },
+  "cg-1": {
+   "name": "中部学院大学 一般選抜A 英語（2月2日）",
+   "year": "2026年度",
+   "part": "Ⅰ",
+   "format": "空所に入る語句を選ぶ",
+   "url": "https://www.chubu-gu.ac.jp/nyushi/exam/mgij3a0000002qhk-att/2026_A_0202_q.pdf"
+  },
+  "cg-2": {
+   "name": "中部学院大学 一般選抜A 英語（2月2日）",
+   "year": "2026年度",
+   "part": "Ⅱ",
+   "format": "語句を並べかえる",
+   "url": "https://www.chubu-gu.ac.jp/nyushi/exam/mgij3a0000002qhk-att/2026_A_0202_q.pdf"
+  },
+  "cg-3": {
+   "name": "中部学院大学 一般選抜A 英語（2月2日）",
+   "year": "2026年度",
+   "part": "Ⅲ",
+   "format": "対話の空所を選ぶ",
+   "url": "https://www.chubu-gu.ac.jp/nyushi/exam/mgij3a0000002qhk-att/2026_A_0202_q.pdf"
+  },
+  "gk-5": {
+   "name": "学習院大学 一般選抜 英語（大学が公表した出題のポイント）",
+   "year": "2026年度",
+   "part": "Ⅴ",
+   "format": "下線部から誤りを選ぶ",
+   "url": "https://www.univ.gakushuin.ac.jp/admissions/docs/2026_Point_E.pdf"
+  }
+ },
+ "problems": {
+  "gr_nyushi_5_be_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "45d79da6995f"
+  },
+  "gr_nyushi_5_be_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "cef94aa3f3f6"
+  },
+  "gr_nyushi_5_be_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "5461f32d43c8"
+  },
+  "gr_nyushi_5_be_04": {
+   "exam": "ue7-6",
+   "format": "usage",
+   "read": "514a16793fec"
+  },
+  "gr_nyushi_5_be_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "9814dc95186d"
+  },
+  "gr_nyushi_5_be_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "2a1b82bd10f6"
+  },
+  "gr_nyushi_5_be_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "6aca84083cbd"
+  },
+  "gr_nyushi_5_be_08": {
+   "exam": "ue7-2",
+   "format": "rewrite",
+   "read": "15338450b7de"
+  },
+  "gr_nyushi_5_be_09": {
+   "exam": "tg25-4",
+   "format": "dialogue",
+   "read": "546e7390c941"
+  },
+  "gr_nyushi_5_be_10": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "b1f89a7adda1"
+  },
+  "gr_nyushi_5_verb_01": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "7e08f58c6746"
+  },
+  "gr_nyushi_5_verb_02": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "2c78df4a5fd2"
+  },
+  "gr_nyushi_5_verb_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "3b76a1d39cfa"
+  },
+  "gr_nyushi_5_verb_04": {
+   "exam": "kn6-2",
+   "format": "usage",
+   "read": "67f98e32743d"
+  },
+  "gr_nyushi_5_verb_05": {
+   "exam": "ue7-3",
+   "format": "word-order",
+   "read": "bda0ffe6cb95"
+  },
+  "gr_nyushi_5_verb_06": {
+   "exam": "tg26-3",
+   "format": "word-order",
+   "read": "2aab60ebd70d"
+  },
+  "gr_nyushi_5_verb_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "a178c570aa1c"
+  },
+  "gr_nyushi_5_verb_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "7b0f63f0675e"
+  },
+  "gr_nyushi_5_verb_09": {
+   "exam": "ke8-2",
+   "format": "dialogue",
+   "read": "27a23c6b56cc"
+  },
+  "gr_nyushi_5_verb_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "46257d56b67a"
+  },
+  "gr_nyushi_5_negq_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "ffa63392eaee"
+  },
+  "gr_nyushi_5_negq_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "333b222f45cd"
+  },
+  "gr_nyushi_5_negq_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "01ab9b7fc00e"
+  },
+  "gr_nyushi_5_negq_04": {
+   "exam": "ue7-6",
+   "format": "usage",
+   "read": "24e21cd1075c"
+  },
+  "gr_nyushi_5_negq_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "2f04676fbca6"
+  },
+  "gr_nyushi_5_negq_06": {
+   "exam": "kn6-4",
+   "format": "word-order",
+   "read": "256737ad4745"
+  },
+  "gr_nyushi_5_negq_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "441a9810c01e"
+  },
+  "gr_nyushi_5_negq_08": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "c3a3f6b7f53f"
+  },
+  "gr_nyushi_5_negq_09": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "4c2ec16f5bde"
+  },
+  "gr_nyushi_5_negq_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "56c922a796e4"
+  },
+  "gr_nyushi_5_plural_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "a9d430565060"
+  },
+  "gr_nyushi_5_plural_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "2fb982cdf931"
+  },
+  "gr_nyushi_5_plural_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "0081d40ad875"
+  },
+  "gr_nyushi_5_plural_04": {
+   "exam": "kn6-2",
+   "format": "usage",
+   "read": "32a85759c5c6"
+  },
+  "gr_nyushi_5_plural_05": {
+   "exam": "ue7-3",
+   "format": "word-order",
+   "read": "7fe33d6ddc83"
+  },
+  "gr_nyushi_5_plural_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "8b4cc4e52640"
+  },
+  "gr_nyushi_5_plural_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "f718504045a8"
+  },
+  "gr_nyushi_5_plural_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "e27d83db7db9"
+  },
+  "gr_nyushi_5_plural_09": {
+   "exam": "ke8-2",
+   "format": "dialogue",
+   "read": "8d1a0a99d76e"
+  },
+  "gr_nyushi_5_plural_10": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "ab527a19d7f1"
+  },
+  "gr_nyushi_5_article_01": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "d1634bf0850d"
+  },
+  "gr_nyushi_5_article_02": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "3d9362e69a0e"
+  },
+  "gr_nyushi_5_article_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "99ee98cd9935"
+  },
+  "gr_nyushi_5_article_04": {
+   "exam": "ue7-6",
+   "format": "usage",
+   "read": "a7f73b498ac1"
+  },
+  "gr_nyushi_5_article_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "78eb9635493c"
+  },
+  "gr_nyushi_5_article_06": {
+   "exam": "tg26-3",
+   "format": "word-order",
+   "read": "dcd9d229a5ac"
+  },
+  "gr_nyushi_5_article_07": {
+   "exam": "ue7-2",
+   "format": "rewrite",
+   "read": "74cb94170acf"
+  },
+  "gr_nyushi_5_article_08": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "fd49dd88249a"
+  },
+  "gr_nyushi_5_article_09": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "a06635348628"
+  },
+  "gr_nyushi_5_article_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "273f0e89fb24"
+  },
+  "gr_nyushi_5_pronoun_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "8d6059d0f1e3"
+  },
+  "gr_nyushi_5_pronoun_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "554952fd8e48"
+  },
+  "gr_nyushi_5_pronoun_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "c1f6b7cee130"
+  },
+  "gr_nyushi_5_pronoun_04": {
+   "exam": "kn6-2",
+   "format": "usage",
+   "read": "4b2566074585"
+  },
+  "gr_nyushi_5_pronoun_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "6b31e8a8c882"
+  },
+  "gr_nyushi_5_pronoun_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "15d5a7ca0f8b"
+  },
+  "gr_nyushi_5_pronoun_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "1b849351f93b"
+  },
+  "gr_nyushi_5_pronoun_08": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "7612bb419378"
+  },
+  "gr_nyushi_5_pronoun_09": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "db500188f5eb"
+  },
+  "gr_nyushi_5_pronoun_10": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "3efbb07daa25"
+  },
+  "gr_nyushi_5_demonstrative_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "aa140019d198"
+  },
+  "gr_nyushi_5_demonstrative_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "3a2efeca5fdc"
+  },
+  "gr_nyushi_5_demonstrative_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "b7da5ea0933b"
+  },
+  "gr_nyushi_5_demonstrative_04": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "6e3658eeb59e"
+  },
+  "gr_nyushi_5_demonstrative_05": {
+   "exam": "ue7-3",
+   "format": "word-order",
+   "read": "9a2d599e7547"
+  },
+  "gr_nyushi_5_demonstrative_06": {
+   "exam": "kn6-4",
+   "format": "word-order",
+   "read": "366aa29923c9"
+  },
+  "gr_nyushi_5_demonstrative_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "4c47d88e4401"
+  },
+  "gr_nyushi_5_demonstrative_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "c55e7b90781f"
+  },
+  "gr_nyushi_5_demonstrative_09": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "5bc9705e53b9"
+  },
+  "gr_nyushi_5_demonstrative_10": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "364bbfd81164"
+  },
+  "gr_nyushi_5_wh_01": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "f5333a01e55e"
+  },
+  "gr_nyushi_5_wh_02": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "30ce41f9996b"
+  },
+  "gr_nyushi_5_wh_03": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "1b9d96b0fd64"
+  },
+  "gr_nyushi_5_wh_04": {
+   "exam": "ue7-6",
+   "format": "usage",
+   "read": "fc53190d04cc"
+  },
+  "gr_nyushi_5_wh_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "7c4c93e51139"
+  },
+  "gr_nyushi_5_wh_06": {
+   "exam": "kn6-4",
+   "format": "word-order",
+   "read": "63ad7fdb905b"
+  },
+  "gr_nyushi_5_wh_07": {
+   "exam": "ue7-2",
+   "format": "rewrite",
+   "read": "55d85c1c152e"
+  },
+  "gr_nyushi_5_wh_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "81214c086178"
+  },
+  "gr_nyushi_5_wh_09": {
+   "exam": "tg25-4",
+   "format": "dialogue",
+   "read": "96dda65e1af8"
+  },
+  "gr_nyushi_5_wh_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "13c32acd427c"
+  },
+  "gr_nyushi_5_prep_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "54aef7d18378"
+  },
+  "gr_nyushi_5_prep_02": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "8db07e82c4f9"
+  },
+  "gr_nyushi_5_prep_03": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "80757f42304a"
+  },
+  "gr_nyushi_5_prep_04": {
+   "exam": "ue8-6",
+   "format": "usage",
+   "read": "9d43513b7887"
+  },
+  "gr_nyushi_5_prep_05": {
+   "exam": "ue7-3",
+   "format": "word-order",
+   "read": "29885f6d3877"
+  },
+  "gr_nyushi_5_prep_06": {
+   "exam": "tg26-3",
+   "format": "word-order",
+   "read": "13099acd89db"
+  },
+  "gr_nyushi_5_prep_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "4106db128a7d"
+  },
+  "gr_nyushi_5_prep_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "24a00b3e558a"
+  },
+  "gr_nyushi_5_prep_09": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "836c8d500500"
+  },
+  "gr_nyushi_5_prep_10": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "d33cf26ee82d"
+  },
+  "gr_nyushi_5_progressive_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "fc3692c1c62d"
+  },
+  "gr_nyushi_5_progressive_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "310bf7e6901d"
+  },
+  "gr_nyushi_5_progressive_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "9ab0a473e429"
+  },
+  "gr_nyushi_5_progressive_04": {
+   "exam": "ue7-6",
+   "format": "usage",
+   "read": "df37ccecd7ab"
+  },
+  "gr_nyushi_5_progressive_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "d2e439e0afc9"
+  },
+  "gr_nyushi_5_progressive_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "966e3b21151f"
+  },
+  "gr_nyushi_5_progressive_07": {
+   "exam": "ue7-2",
+   "format": "rewrite",
+   "read": "caf3dc0e5436"
+  },
+  "gr_nyushi_5_progressive_08": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "f3e39ec8aead"
+  },
+  "gr_nyushi_5_progressive_09": {
+   "exam": "ke8-2",
+   "format": "dialogue",
+   "read": "174c6efc6d69"
+  },
+  "gr_nyushi_5_progressive_10": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "9611e7313469"
+  },
+  "gr_nyushi_5_can_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "be229cb0fdc1"
+  },
+  "gr_nyushi_5_can_02": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "689d7ed1198f"
+  },
+  "gr_nyushi_5_can_03": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "bae4a56ba435"
+  },
+  "gr_nyushi_5_can_04": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "72ec96e09af7"
+  },
+  "gr_nyushi_5_can_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "e6d6e7c3702b"
+  },
+  "gr_nyushi_5_can_06": {
+   "exam": "tg26-3",
+   "format": "word-order",
+   "read": "5e6d99e0aa2f"
+  },
+  "gr_nyushi_5_can_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "88c1a7070dcd"
+  },
+  "gr_nyushi_5_can_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "691082f16907"
+  },
+  "gr_nyushi_5_can_09": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "a87741e86d2f"
+  },
+  "gr_nyushi_5_can_10": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "7bb3d719cd03"
+  },
+  "gr_nyushi_5_imperative_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "49ebbeb9fb69"
+  },
+  "gr_nyushi_5_imperative_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "e051a2bc2f7f"
+  },
+  "gr_nyushi_5_imperative_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "4e07adbdca87"
+  },
+  "gr_nyushi_5_imperative_04": {
+   "exam": "ue7-6",
+   "format": "usage",
+   "read": "8b99223150a3"
+  },
+  "gr_nyushi_5_imperative_05": {
+   "exam": "ue7-3",
+   "format": "word-order",
+   "read": "9bb7fc0d5090"
+  },
+  "gr_nyushi_5_imperative_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "9d5e690253bb"
+  },
+  "gr_nyushi_5_imperative_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "b880c25b41a0"
+  },
+  "gr_nyushi_5_imperative_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "06c772c775d3"
+  },
+  "gr_nyushi_5_imperative_09": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "bb7ab5236466"
+  },
+  "gr_nyushi_5_imperative_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "feac5354dcea"
+  },
+  "gr_nyushi_4_past_01": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "c89d12f20dfe"
+  },
+  "gr_nyushi_4_past_02": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "113c051aa07d"
+  },
+  "gr_nyushi_4_past_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "55febdfd1029"
+  },
+  "gr_nyushi_4_past_04": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "b2e64cdd7aac"
+  },
+  "gr_nyushi_4_past_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "bc4d6db640b2"
+  },
+  "gr_nyushi_4_past_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "2c6e222c15ae"
+  },
+  "gr_nyushi_4_past_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "072ec5f7478f"
+  },
+  "gr_nyushi_4_past_08": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "46e784db138f"
+  },
+  "gr_nyushi_4_past_09": {
+   "exam": "ke8-2",
+   "format": "dialogue",
+   "read": "30ba5bf9d288"
+  },
+  "gr_nyushi_4_past_10": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "e409223a562e"
+  },
+  "gr_nyushi_4_pastprog_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "4c7c9fed34ae"
+  },
+  "gr_nyushi_4_pastprog_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "275f7c8b03a9"
+  },
+  "gr_nyushi_4_pastprog_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "bb37785a77d5"
+  },
+  "gr_nyushi_4_pastprog_04": {
+   "exam": "kn6-2",
+   "format": "usage",
+   "read": "f09aadeb63b7"
+  },
+  "gr_nyushi_4_pastprog_05": {
+   "exam": "ue7-3",
+   "format": "word-order",
+   "read": "027d517250b2"
+  },
+  "gr_nyushi_4_pastprog_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "657d2344232e"
+  },
+  "gr_nyushi_4_pastprog_07": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "a14b0a338b32"
+  },
+  "gr_nyushi_4_pastprog_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "7037182bd4b1"
+  },
+  "gr_nyushi_4_pastprog_09": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "fa609191f924"
+  },
+  "gr_nyushi_4_pastprog_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "b4fe73683d7f"
+  },
+  "gr_nyushi_4_future_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "991ee8859a2e"
+  },
+  "gr_nyushi_4_future_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "4289e81b418e"
+  },
+  "gr_nyushi_4_future_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "c2e1d9e3536e"
+  },
+  "gr_nyushi_4_future_04": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "f42385cd911a"
+  },
+  "gr_nyushi_4_future_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "eab2543d7a98"
+  },
+  "gr_nyushi_4_future_06": {
+   "exam": "tg26-3",
+   "format": "word-order",
+   "read": "fc354763c03c"
+  },
+  "gr_nyushi_4_future_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "bdd51a6c831b"
+  },
+  "gr_nyushi_4_future_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "f9d9bfc4895d"
+  },
+  "gr_nyushi_4_future_09": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "e22a3dccea43"
+  },
+  "gr_nyushi_4_future_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "11ca0e4afee5"
+  },
+  "gr_nyushi_4_modal_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "12da3615a2bc"
+  },
+  "gr_nyushi_4_modal_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "cd020b4fdcdc"
+  },
+  "gr_nyushi_4_modal_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "5ef8b6d6d2b8"
+  },
+  "gr_nyushi_4_modal_04": {
+   "exam": "ue7-6",
+   "format": "usage",
+   "read": "623e23ffb426"
+  },
+  "gr_nyushi_4_modal_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "2f8656e08f53"
+  },
+  "gr_nyushi_4_modal_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "678b9d650e20"
+  },
+  "gr_nyushi_4_modal_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "ae2bb8a09818"
+  },
+  "gr_nyushi_4_modal_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "4da185295f04"
+  },
+  "gr_nyushi_4_modal_09": {
+   "exam": "ke8-2",
+   "format": "dialogue",
+   "read": "ab676db0a570"
+  },
+  "gr_nyushi_4_modal_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "21dc8163110a"
+  },
+  "gr_nyushi_4_conj_01": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "55066c9605f2"
+  },
+  "gr_nyushi_4_conj_02": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "994fcc072a2b"
+  },
+  "gr_nyushi_4_conj_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "f49ed5ebfe30"
+  },
+  "gr_nyushi_4_conj_04": {
+   "exam": "ue7-6",
+   "format": "usage",
+   "read": "7a046136fca0"
+  },
+  "gr_nyushi_4_conj_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "aee361d87378"
+  },
+  "gr_nyushi_4_conj_06": {
+   "exam": "kn6-4",
+   "format": "word-order",
+   "read": "b5cbe3f12e80"
+  },
+  "gr_nyushi_4_conj_07": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "475137c40687"
+  },
+  "gr_nyushi_4_conj_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "d10d0382e994"
+  },
+  "gr_nyushi_4_conj_09": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "151ab0d68593"
+  },
+  "gr_nyushi_4_conj_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "5a98534a2e47"
+  },
+  "gr_nyushi_4_there_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "e7f84715a3f3"
+  },
+  "gr_nyushi_4_there_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "a0c873999488"
+  },
+  "gr_nyushi_4_there_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "ac4eff37896a"
+  },
+  "gr_nyushi_4_there_04": {
+   "exam": "kn6-2",
+   "format": "usage",
+   "read": "b0579a59204a"
+  },
+  "gr_nyushi_4_there_05": {
+   "exam": "ue7-3",
+   "format": "word-order",
+   "read": "ed3b0a993740"
+  },
+  "gr_nyushi_4_there_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "caa132f52af1"
+  },
+  "gr_nyushi_4_there_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "bba029e95006"
+  },
+  "gr_nyushi_4_there_08": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "eb6b2fd40f57"
+  },
+  "gr_nyushi_4_there_09": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "72b7869e49b0"
+  },
+  "gr_nyushi_4_there_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "4ccf1c7f45b7"
+  },
+  "gr_nyushi_4_inf_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "73e56d1abaab"
+  },
+  "gr_nyushi_4_inf_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "778bba4fe159"
+  },
+  "gr_nyushi_4_inf_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "53b07c07a761"
+  },
+  "gr_nyushi_4_inf_04": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "deeab972ad8e"
+  },
+  "gr_nyushi_4_inf_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "4436e0960ad2"
+  },
+  "gr_nyushi_4_inf_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "a906d1df6912"
+  },
+  "gr_nyushi_4_inf_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "8102738bc04b"
+  },
+  "gr_nyushi_4_inf_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "a1a70a49b567"
+  },
+  "gr_nyushi_4_inf_09": {
+   "exam": "ke8-2",
+   "format": "dialogue",
+   "read": "95cb111d7da0"
+  },
+  "gr_nyushi_4_inf_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "26141caa8666"
+  },
+  "gr_nyushi_4_ger_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "5926bb9a4d60"
+  },
+  "gr_nyushi_4_ger_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "78d6ca5656af"
+  },
+  "gr_nyushi_4_ger_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "9343caf274ab"
+  },
+  "gr_nyushi_4_ger_04": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "2db4e4942abd"
+  },
+  "gr_nyushi_4_ger_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "3a72194070ba"
+  },
+  "gr_nyushi_4_ger_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "85be7b654119"
+  },
+  "gr_nyushi_4_ger_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "28c1304e307c"
+  },
+  "gr_nyushi_4_ger_08": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "4aabd2c131cb"
+  },
+  "gr_nyushi_4_ger_09": {
+   "exam": "ke8-2",
+   "format": "dialogue",
+   "read": "f5c1c4a9af4f"
+  },
+  "gr_nyushi_4_ger_10": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "18628dad47e1"
+  },
+  "gr_nyushi_4_whto_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "e36e0500aefa"
+  },
+  "gr_nyushi_4_whto_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "87f011a5cff6"
+  },
+  "gr_nyushi_4_whto_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "27e6edce8d93"
+  },
+  "gr_nyushi_4_whto_04": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "2df7489b11bd"
+  },
+  "gr_nyushi_4_whto_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "da73005e1517"
+  },
+  "gr_nyushi_4_whto_06": {
+   "exam": "kn6-4",
+   "format": "word-order",
+   "read": "866c5de268a6"
+  },
+  "gr_nyushi_4_whto_07": {
+   "exam": "ue7-2",
+   "format": "rewrite",
+   "read": "4b4b49b4ac6a"
+  },
+  "gr_nyushi_4_whto_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "15d1f1463601"
+  },
+  "gr_nyushi_4_whto_09": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "1bbdce0dee94"
+  },
+  "gr_nyushi_4_whto_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "7d8399c96293"
+  },
+  "gr_nyushi_4_comparison_01": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "4c7bd160e2f2"
+  },
+  "gr_nyushi_4_comparison_02": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "5c1c317bfb40"
+  },
+  "gr_nyushi_4_comparison_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "1ef6dce34e45"
+  },
+  "gr_nyushi_4_comparison_04": {
+   "exam": "ue7-6",
+   "format": "usage",
+   "read": "b6a92ecdee7a"
+  },
+  "gr_nyushi_4_comparison_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "d68dd6721836"
+  },
+  "gr_nyushi_4_comparison_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "57c47d22611c"
+  },
+  "gr_nyushi_4_comparison_07": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "5548854f5d21"
+  },
+  "gr_nyushi_4_comparison_08": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "c87812eb18f2"
+  },
+  "gr_nyushi_4_comparison_09": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "5f4b7ad0b7d7"
+  },
+  "gr_nyushi_4_comparison_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "a193b401fee9"
+  },
+  "gr_nyushi_4_pronoun_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "0b2d560ee3aa"
+  },
+  "gr_nyushi_4_pronoun_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "862efcbfe36b"
+  },
+  "gr_nyushi_4_pronoun_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "8c6d7bb1438c"
+  },
+  "gr_nyushi_4_pronoun_04": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "158fd4cba2a1"
+  },
+  "gr_nyushi_4_pronoun_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "4b3fe79a54d4"
+  },
+  "gr_nyushi_4_pronoun_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "7801e0c8cd54"
+  },
+  "gr_nyushi_4_pronoun_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "777636ca755a"
+  },
+  "gr_nyushi_4_pronoun_08": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "c5273e570e5e"
+  },
+  "gr_nyushi_4_pronoun_09": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "75b84fb04c6f"
+  },
+  "gr_nyushi_4_pronoun_10": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "46a76f392eb0"
+  },
+  "gr_nyushi_4_prep_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "987da62069db"
+  },
+  "gr_nyushi_4_prep_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "1f40b4409347"
+  },
+  "gr_nyushi_4_prep_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "6ffed69ec87e"
+  },
+  "gr_nyushi_4_prep_04": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "456d5115e73e"
+  },
+  "gr_nyushi_4_prep_05": {
+   "exam": "ue7-3",
+   "format": "word-order",
+   "read": "930b303ca13b"
+  },
+  "gr_nyushi_4_prep_06": {
+   "exam": "tg26-3",
+   "format": "word-order",
+   "read": "b887b6270bde"
+  },
+  "gr_nyushi_4_prep_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "03f915bcc9ae"
+  },
+  "gr_nyushi_4_prep_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "bbfe6d192e0e"
+  },
+  "gr_nyushi_4_prep_09": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "b304c10ac819"
+  },
+  "gr_nyushi_4_prep_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "91bfadde7b38"
+  },
+  "gr_nyushi_4_tag_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "f82462433e60"
+  },
+  "gr_nyushi_4_tag_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "01030b047186"
+  },
+  "gr_nyushi_4_tag_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "5c216f39ec13"
+  },
+  "gr_nyushi_4_tag_04": {
+   "exam": "ue7-6",
+   "format": "usage",
+   "read": "666df03a48c7"
+  },
+  "gr_nyushi_4_tag_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "aa217dc39f26"
+  },
+  "gr_nyushi_4_tag_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "503cd34339ea"
+  },
+  "gr_nyushi_4_tag_07": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "1e305b411343"
+  },
+  "gr_nyushi_4_tag_08": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "808d66d6d59f"
+  },
+  "gr_nyushi_4_tag_09": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "1998b3d8e209"
+  },
+  "gr_nyushi_4_tag_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "e88105a66f27"
+  },
+  "gr_nyushi_4_exclamation_01": {
+   "exam": "hk8-1",
+   "format": "choice",
+   "read": "b9e94ff91ce7"
+  },
+  "gr_nyushi_4_exclamation_02": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "447ed16fe88f"
+  },
+  "gr_nyushi_4_exclamation_03": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "9a04b0c9af21"
+  },
+  "gr_nyushi_4_exclamation_04": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "a4c8563f79cc"
+  },
+  "gr_nyushi_4_exclamation_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "bf45a221255f"
+  },
+  "gr_nyushi_4_exclamation_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "cfc5ac5501b5"
+  },
+  "gr_nyushi_4_exclamation_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "7c2053c20141"
+  },
+  "gr_nyushi_4_exclamation_08": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "acde6ec8be31"
+  },
+  "gr_nyushi_4_exclamation_09": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "a60ec8692bfe"
+  },
+  "gr_nyushi_4_exclamation_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "782ee1f37e1a"
+  },
+  "gr_nyushi_4_usedto_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "849099bdb179"
+  },
+  "gr_nyushi_4_usedto_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "073b6ce5d703"
+  },
+  "gr_nyushi_4_usedto_03": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "95d3fd14ec6c"
+  },
+  "gr_nyushi_4_usedto_04": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "49a11efeeaca"
+  },
+  "gr_nyushi_4_usedto_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "1a6a218c799c"
+  },
+  "gr_nyushi_4_usedto_06": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "92d4bb40222b"
+  },
+  "gr_nyushi_4_usedto_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "2cb12b0204f3"
+  },
+  "gr_nyushi_4_usedto_08": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "5edcfe10fe11"
+  },
+  "gr_nyushi_4_usedto_09": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "36496b3e23c6"
+  },
+  "gr_nyushi_4_usedto_10": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "a7f224d7f198"
+  },
+  "gr_nyushi_3_perfect_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "6367f54ae67c"
+  },
+  "gr_nyushi_3_perfect_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "393eacb0e9a7"
+  },
+  "gr_nyushi_3_perfect_03": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "f8609335802c"
+  },
+  "gr_nyushi_3_perfect_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "88bcc080226f"
+  },
+  "gr_nyushi_3_perfect_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "85e43fb7e361"
+  },
+  "gr_nyushi_3_perfect_06": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "f408b352e9bb"
+  },
+  "gr_nyushi_3_perfect_07": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "b7381811587d"
+  },
+  "gr_nyushi_3_perfect_08": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "4747afebce69"
+  },
+  "gr_nyushi_3_perfect_09": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "586d2937916a"
+  },
+  "gr_nyushi_3_perfect_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "13b916adc398"
+  },
+  "gr_nyushi_3_perfprog_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "be5f0a53e8de"
+  },
+  "gr_nyushi_3_perfprog_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "0f9b74e6b391"
+  },
+  "gr_nyushi_3_perfprog_03": {
+   "exam": "kn6-2",
+   "format": "usage",
+   "read": "e1bf41464430"
+  },
+  "gr_nyushi_3_perfprog_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "448a650f5aac"
+  },
+  "gr_nyushi_3_perfprog_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "2d7a0f1fae68"
+  },
+  "gr_nyushi_3_perfprog_06": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "7afb63ac0f38"
+  },
+  "gr_nyushi_3_perfprog_07": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "8aef8913bbda"
+  },
+  "gr_nyushi_3_perfprog_08": {
+   "exam": "ke8-2",
+   "format": "dialogue",
+   "read": "8dec26fadf7b"
+  },
+  "gr_nyushi_3_perfprog_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "e2c5cdebc2d4"
+  },
+  "gr_nyushi_3_perfprog_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "268cbce6439b"
+  },
+  "gr_nyushi_3_passive_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "b82985f4592a"
+  },
+  "gr_nyushi_3_passive_02": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "8e2e2a347bbc"
+  },
+  "gr_nyushi_3_passive_03": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "c1bfc1567226"
+  },
+  "gr_nyushi_3_passive_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "277655fd58ec"
+  },
+  "gr_nyushi_3_passive_05": {
+   "exam": "tg26-3",
+   "format": "word-order",
+   "read": "636391975779"
+  },
+  "gr_nyushi_3_passive_06": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "05452fc16cc6"
+  },
+  "gr_nyushi_3_passive_07": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "bab374bae022"
+  },
+  "gr_nyushi_3_passive_08": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "4ac6e286b4fd"
+  },
+  "gr_nyushi_3_passive_09": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "9ad1d07f1aff"
+  },
+  "gr_nyushi_3_passive_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "3cbdb77bcc94"
+  },
+  "gr_nyushi_3_patterns_01": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "d02c9d334382"
+  },
+  "gr_nyushi_3_patterns_02": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "9193886a0c35"
+  },
+  "gr_nyushi_3_patterns_03": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "b000e9ac6879"
+  },
+  "gr_nyushi_3_patterns_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "32c6127c88c4"
+  },
+  "gr_nyushi_3_patterns_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "4949a9492e9d"
+  },
+  "gr_nyushi_3_patterns_06": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "11511bf24c4d"
+  },
+  "gr_nyushi_3_patterns_07": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "a05807e817d7"
+  },
+  "gr_nyushi_3_patterns_08": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "1697811d179c"
+  },
+  "gr_nyushi_3_patterns_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "8ba89cbd562b"
+  },
+  "gr_nyushi_3_patterns_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "b7c0dfff73f7"
+  },
+  "gr_nyushi_3_inf2_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "5b342a5be8c5"
+  },
+  "gr_nyushi_3_inf2_02": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "e14f6bf16e69"
+  },
+  "gr_nyushi_3_inf2_03": {
+   "exam": "ue8-6",
+   "format": "usage",
+   "read": "d1d2c828e84c"
+  },
+  "gr_nyushi_3_inf2_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "c986ce4e06ec"
+  },
+  "gr_nyushi_3_inf2_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "df9803a7a3cd"
+  },
+  "gr_nyushi_3_inf2_06": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "2ce3fe3cbbbf"
+  },
+  "gr_nyushi_3_inf2_07": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "59bf7953659d"
+  },
+  "gr_nyushi_3_inf2_08": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "3cd23bbb3dd0"
+  },
+  "gr_nyushi_3_inf2_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "721109bb6252"
+  },
+  "gr_nyushi_3_inf2_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "c614035fe2fa"
+  },
+  "gr_nyushi_3_bareinf_01": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "647b15ef435c"
+  },
+  "gr_nyushi_3_bareinf_02": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "e4f4c082b3ee"
+  },
+  "gr_nyushi_3_bareinf_03": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "c08af0e1b8b4"
+  },
+  "gr_nyushi_3_bareinf_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "8aa467e5a597"
+  },
+  "gr_nyushi_3_bareinf_05": {
+   "exam": "kn6-4",
+   "format": "word-order",
+   "read": "fbc6c01f2138"
+  },
+  "gr_nyushi_3_bareinf_06": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "bc8b35bb4190"
+  },
+  "gr_nyushi_3_bareinf_07": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "764bf3167f3c"
+  },
+  "gr_nyushi_3_bareinf_08": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "360fea960f18"
+  },
+  "gr_nyushi_3_bareinf_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "e11156bc10a5"
+  },
+  "gr_nyushi_3_bareinf_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "3b124c7428b2"
+  },
+  "gr_nyushi_3_verbforms_01": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "68715ce580be"
+  },
+  "gr_nyushi_3_verbforms_02": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "8e460ec9e87d"
+  },
+  "gr_nyushi_3_verbforms_03": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "4c9c63b5728d"
+  },
+  "gr_nyushi_3_verbforms_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "ace368ea726e"
+  },
+  "gr_nyushi_3_verbforms_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "57e435dd0c13"
+  },
+  "gr_nyushi_3_verbforms_06": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "848c47c96610"
+  },
+  "gr_nyushi_3_verbforms_07": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "9259b6ae6603"
+  },
+  "gr_nyushi_3_verbforms_08": {
+   "exam": "ke8-2",
+   "format": "dialogue",
+   "read": "89d8dab8b617"
+  },
+  "gr_nyushi_3_verbforms_09": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "6d89d1db28ab"
+  },
+  "gr_nyushi_3_verbforms_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "5b64e441187a"
+  },
+  "gr_nyushi_3_indirect_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "c5f497ce1f56"
+  },
+  "gr_nyushi_3_indirect_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "f37aa62bd5af"
+  },
+  "gr_nyushi_3_indirect_03": {
+   "exam": "kn6-2",
+   "format": "usage",
+   "read": "b0098fb241de"
+  },
+  "gr_nyushi_3_indirect_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "9d090e68c14b"
+  },
+  "gr_nyushi_3_indirect_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "0e4da16c5c17"
+  },
+  "gr_nyushi_3_indirect_06": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "b221c1425fdf"
+  },
+  "gr_nyushi_3_indirect_07": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "c981da7c8587"
+  },
+  "gr_nyushi_3_indirect_08": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "f27d184a5404"
+  },
+  "gr_nyushi_3_indirect_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "1d0d0e5e040a"
+  },
+  "gr_nyushi_3_indirect_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "db8970b20f4d"
+  },
+  "gr_nyushi_3_relative_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "60d2a7779f8d"
+  },
+  "gr_nyushi_3_relative_02": {
+   "exam": "kn6-3",
+   "format": "choice",
+   "read": "7eab1c9ff89c"
+  },
+  "gr_nyushi_3_relative_03": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "3a4ab809ea39"
+  },
+  "gr_nyushi_3_relative_04": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "01898427c435"
+  },
+  "gr_nyushi_3_relative_05": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "ca6c2eec331f"
+  },
+  "gr_nyushi_3_relative_06": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "a29d3176b3f8"
+  },
+  "gr_nyushi_3_relative_07": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "b07920cf5d1e"
+  },
+  "gr_nyushi_3_relative_08": {
+   "exam": "ke8-2",
+   "format": "dialogue",
+   "read": "e8271f94a0d3"
+  },
+  "gr_nyushi_3_relative_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "4134e5e0431d"
+  },
+  "gr_nyushi_3_relative_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "650c109fbc2b"
+  },
+  "gr_nyushi_3_participle_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "f79dbbe6c123"
+  },
+  "gr_nyushi_3_participle_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "170ba7cf65cc"
+  },
+  "gr_nyushi_3_participle_03": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "b0439f1201e7"
+  },
+  "gr_nyushi_3_participle_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "a51297169343"
+  },
+  "gr_nyushi_3_participle_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "c1f6d754ee4a"
+  },
+  "gr_nyushi_3_participle_06": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "e23d13adb457"
+  },
+  "gr_nyushi_3_participle_07": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "a0f40ce40826"
+  },
+  "gr_nyushi_3_participle_08": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "254798e55669"
+  },
+  "gr_nyushi_3_participle_09": {
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "ad2d8c36bf4b"
+  },
+  "gr_nyushi_3_participle_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "0032af7c278b"
+  },
+  "gr_nyushi_3_comparison_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "b19c2e55fbbf"
+  },
+  "gr_nyushi_3_comparison_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "f799c3638642"
+  },
+  "gr_nyushi_3_comparison_03": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "f1964c94b31f"
+  },
+  "gr_nyushi_3_comparison_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "e640ee523e7a"
+  },
+  "gr_nyushi_3_comparison_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "81da6814209c"
+  },
+  "gr_nyushi_3_comparison_06": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "d874ecf0592a"
+  },
+  "gr_nyushi_3_comparison_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "1449877c92ca"
+  },
+  "gr_nyushi_3_comparison_08": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "7fe95a873fff"
+  },
+  "gr_nyushi_3_comparison_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "c76589c831c0"
+  },
+  "gr_nyushi_3_comparison_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "5e78da33b6a1"
+  },
+  "gr_nyushi_3_conj_01": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "c75915887389"
+  },
+  "gr_nyushi_3_conj_02": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "263704894b25"
+  },
+  "gr_nyushi_3_conj_03": {
+   "exam": "kn6-2",
+   "format": "usage",
+   "read": "719823363e99"
+  },
+  "gr_nyushi_3_conj_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "af31ed3513e0"
+  },
+  "gr_nyushi_3_conj_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "5caefe556ffd"
+  },
+  "gr_nyushi_3_conj_06": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "35da0328e596"
+  },
+  "gr_nyushi_3_conj_07": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "3ecb5b3196a7"
+  },
+  "gr_nyushi_3_conj_08": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "1a7295fee250"
+  },
+  "gr_nyushi_3_conj_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "25b265c5ef19"
+  },
+  "gr_nyushi_3_conj_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "f36040e617b6"
+  },
+  "gr_nyushi_3_sothat_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "b566f59a5b12"
+  },
+  "gr_nyushi_3_sothat_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "48b87595c606"
+  },
+  "gr_nyushi_3_sothat_03": {
+   "exam": "kn6-2",
+   "format": "usage",
+   "read": "b3a1c8170cb6"
+  },
+  "gr_nyushi_3_sothat_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "d7b897b39e0e"
+  },
+  "gr_nyushi_3_sothat_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "e54d328907c2"
+  },
+  "gr_nyushi_3_sothat_06": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "f6749d3203b9"
+  },
+  "gr_nyushi_3_sothat_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "7eaf0dc4a35f"
+  },
+  "gr_nyushi_3_sothat_08": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "3cd9886f887d"
+  },
+  "gr_nyushi_3_sothat_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "d797e2af2746"
+  },
+  "gr_nyushi_3_sothat_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "033b058a3a16"
+  },
+  "gr_nyushi_3_prep_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "30bb16da3525"
+  },
+  "gr_nyushi_3_prep_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "90e073943c7c"
+  },
+  "gr_nyushi_3_prep_03": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "4b2587b7643d"
+  },
+  "gr_nyushi_3_prep_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "fc0f7010e6a4"
+  },
+  "gr_nyushi_3_prep_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "4f41a35f8b05"
+  },
+  "gr_nyushi_3_prep_06": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "337ff4373aa7"
+  },
+  "gr_nyushi_3_prep_07": {
+   "exam": "ue8-2",
+   "format": "rewrite",
+   "read": "d2fbd10d38f0"
+  },
+  "gr_nyushi_3_prep_08": {
+   "exam": "ke8-2",
+   "format": "dialogue",
+   "read": "d4a504f69043"
+  },
+  "gr_nyushi_3_prep_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "a8e22b930593"
+  },
+  "gr_nyushi_3_prep_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "4c59aa9af1f3"
+  },
+  "gr_nyushi_3_tag_01": {
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "0fefe4c2f89d"
+  },
+  "gr_nyushi_3_tag_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "bf004f73d006"
+  },
+  "gr_nyushi_3_tag_03": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "0e93e5abe2bc"
+  },
+  "gr_nyushi_3_tag_04": {
+   "exam": "ue8-3",
+   "format": "word-order",
+   "read": "648ae7a35918"
+  },
+  "gr_nyushi_3_tag_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "30d8bfe45294"
+  },
+  "gr_nyushi_3_tag_06": {
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "94464086cb4d"
+  },
+  "gr_nyushi_3_tag_07": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "33a5ff6d8723"
+  },
+  "gr_nyushi_3_tag_08": {
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "aa09b6554cba"
+  },
+  "gr_nyushi_3_tag_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "5063410cd569"
+  },
+  "gr_nyushi_3_tag_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "c5fd2211fd56"
+  },
+  "gr_nyushi_3_subjunctive_01": {
+   "exam": "hk8-1",
+   "format": "choice",
+   "read": "0936903315df"
+  },
+  "gr_nyushi_3_subjunctive_02": {
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "9a9e4d4589a1"
+  },
+  "gr_nyushi_3_subjunctive_03": {
+   "exam": "tg26-2",
+   "format": "usage",
+   "read": "4cf78ecf8ed5"
+  },
+  "gr_nyushi_3_subjunctive_04": {
+   "exam": "ue7-3",
+   "format": "word-order",
+   "read": "75bd7e61ee07"
+  },
+  "gr_nyushi_3_subjunctive_05": {
+   "exam": "tg25-3",
+   "format": "word-order",
+   "read": "d88741065150"
+  },
+  "gr_nyushi_3_subjunctive_06": {
+   "exam": "ue7-2",
+   "format": "rewrite",
+   "read": "b62b127a4775"
+  },
+  "gr_nyushi_3_subjunctive_07": {
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "cc6bfee5d4ea"
+  },
+  "gr_nyushi_3_subjunctive_08": {
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "7b7d5a402e96"
+  },
+  "gr_nyushi_3_subjunctive_09": {
+   "exam": "na8-1",
+   "format": "form",
+   "read": "edb398f5bf95"
+  },
+  "gr_nyushi_3_subjunctive_10": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "baba0dea64bb"
+  },
+  "gr_nyushi_pre2_pastperf_01": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "f3af6cf8e24a"
+  },
+  "gr_nyushi_pre2_pastperf_02": {
+   "exam": "ri-4",
+   "format": "choice",
+   "read": "c43274ccbe82"
+  },
+  "gr_nyushi_pre2_pastperf_03": {
+   "exam": "se-2",
+   "format": "usage",
+   "read": "45b6caea10ff"
+  },
+  "gr_nyushi_pre2_pastperf_04": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "1ab0736995cb"
+  },
+  "gr_nyushi_pre2_pastperf_05": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "dc77e56e96a6"
+  },
+  "gr_nyushi_pre2_pastperf_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "2e415d2651e9"
+  },
+  "gr_nyushi_pre2_pastperf_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "2455b90aadb7"
+  },
+  "gr_nyushi_pre2_pastperf_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "a5e416570ce7"
+  },
+  "gr_nyushi_pre2_pastperf_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "6601c11ffa0e"
+  },
+  "gr_nyushi_pre2_pastperf_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "bb6afa005fed"
+  },
+  "gr_nyushi_pre2_perfprog_01": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "0fbf93cba18c"
+  },
+  "gr_nyushi_pre2_perfprog_02": {
+   "exam": "ck-2",
+   "format": "choice",
+   "read": "06ab07715f3f"
+  },
+  "gr_nyushi_pre2_perfprog_03": {
+   "exam": "se-2",
+   "format": "usage",
+   "read": "9d2e991593c4"
+  },
+  "gr_nyushi_pre2_perfprog_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "ad56bd4a1706"
+  },
+  "gr_nyushi_pre2_perfprog_05": {
+   "exam": "cg-2",
+   "format": "word-order",
+   "read": "a3e752103663"
+  },
+  "gr_nyushi_pre2_perfprog_06": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "7a44361ff389"
+  },
+  "gr_nyushi_pre2_perfprog_07": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "1ff292c8e20c"
+  },
+  "gr_nyushi_pre2_perfprog_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "885e4c6f0f96"
+  },
+  "gr_nyushi_pre2_perfprog_09": {
+   "exam": "c5-2",
+   "format": "dialogue",
+   "read": "a2f0ecc3ebc2"
+  },
+  "gr_nyushi_pre2_perfprog_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "b667d72d9fc5"
+  },
+  "gr_nyushi_pre2_habit_01": {
+   "exam": "tk-2",
+   "format": "choice",
+   "read": "ad88bf7444d4"
+  },
+  "gr_nyushi_pre2_habit_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "ba3732b30c27"
+  },
+  "gr_nyushi_pre2_habit_03": {
+   "exam": "cs-4",
+   "format": "usage",
+   "read": "dfe5399da50e"
+  },
+  "gr_nyushi_pre2_habit_04": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "18ef4f1b4134"
+  },
+  "gr_nyushi_pre2_habit_05": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "b3c6c5f08711"
+  },
+  "gr_nyushi_pre2_habit_06": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "9d4a21554169"
+  },
+  "gr_nyushi_pre2_habit_07": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "5664da43a506"
+  },
+  "gr_nyushi_pre2_habit_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "bfb477979b74"
+  },
+  "gr_nyushi_pre2_habit_09": {
+   "exam": "ri-3",
+   "format": "dialogue",
+   "read": "25af8f9ac9bf"
+  },
+  "gr_nyushi_pre2_habit_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "06e44bf024ac"
+  },
+  "gr_nyushi_pre2_usedto_01": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "59abdba36a78"
+  },
+  "gr_nyushi_pre2_usedto_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "fe1628804074"
+  },
+  "gr_nyushi_pre2_usedto_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "13548caca1cd"
+  },
+  "gr_nyushi_pre2_usedto_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "80a337445294"
+  },
+  "gr_nyushi_pre2_usedto_05": {
+   "exam": "cg-2",
+   "format": "word-order",
+   "read": "4604a20f36ff"
+  },
+  "gr_nyushi_pre2_usedto_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "11cb17fe8cd5"
+  },
+  "gr_nyushi_pre2_usedto_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "14399410d9fb"
+  },
+  "gr_nyushi_pre2_usedto_08": {
+   "exam": "ai-5",
+   "format": "same-usage",
+   "read": "1aaf1a65cbc1"
+  },
+  "gr_nyushi_pre2_usedto_09": {
+   "exam": "tk-4",
+   "format": "dialogue",
+   "read": "c64fc801f652"
+  },
+  "gr_nyushi_pre2_usedto_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "0679a381e946"
+  },
+  "gr_nyushi_pre2_hadbetter_01": {
+   "exam": "tk-2",
+   "format": "choice",
+   "read": "e0c363e23d45"
+  },
+  "gr_nyushi_pre2_hadbetter_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "37c1fbf8b725"
+  },
+  "gr_nyushi_pre2_hadbetter_03": {
+   "exam": "ck-2",
+   "format": "usage",
+   "read": "f8f072f62548"
+  },
+  "gr_nyushi_pre2_hadbetter_04": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "eb4850e5d6af"
+  },
+  "gr_nyushi_pre2_hadbetter_05": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "67fd8fd7c0d7"
+  },
+  "gr_nyushi_pre2_hadbetter_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "a478ce34a159"
+  },
+  "gr_nyushi_pre2_hadbetter_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "ce538cbdc46f"
+  },
+  "gr_nyushi_pre2_hadbetter_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "c44eb7c11b6a"
+  },
+  "gr_nyushi_pre2_hadbetter_09": {
+   "exam": "c5-2",
+   "format": "dialogue",
+   "read": "503ed74f39df"
+  },
+  "gr_nyushi_pre2_hadbetter_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "48716fd83ae5"
+  },
+  "gr_nyushi_pre2_causative_01": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "3b339bac8a15"
+  },
+  "gr_nyushi_pre2_causative_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "8e4ca025df6f"
+  },
+  "gr_nyushi_pre2_causative_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "244d05584918"
+  },
+  "gr_nyushi_pre2_causative_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "58acbded8bab"
+  },
+  "gr_nyushi_pre2_causative_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "bdee9feaa727"
+  },
+  "gr_nyushi_pre2_causative_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "5aa463022660"
+  },
+  "gr_nyushi_pre2_causative_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "3e3f6ae69804"
+  },
+  "gr_nyushi_pre2_causative_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "9df5de90e79c"
+  },
+  "gr_nyushi_pre2_causative_09": {
+   "exam": "cg-3",
+   "format": "dialogue",
+   "read": "7ec6bdb2d013"
+  },
+  "gr_nyushi_pre2_causative_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "dac51dbd1f40"
+  },
+  "gr_nyushi_pre2_itfor_01": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "b0c2d130a1c8"
+  },
+  "gr_nyushi_pre2_itfor_02": {
+   "exam": "tk-2",
+   "format": "choice",
+   "read": "905bc92ec9e4"
+  },
+  "gr_nyushi_pre2_itfor_03": {
+   "exam": "se-2",
+   "format": "usage",
+   "read": "c2d8a916b7f3"
+  },
+  "gr_nyushi_pre2_itfor_04": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "747e36899dc8"
+  },
+  "gr_nyushi_pre2_itfor_05": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "f67de1bbe104"
+  },
+  "gr_nyushi_pre2_itfor_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "726ffdaa6230"
+  },
+  "gr_nyushi_pre2_itfor_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "781c6442c42a"
+  },
+  "gr_nyushi_pre2_itfor_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "9b3368b39ed0"
+  },
+  "gr_nyushi_pre2_itfor_09": {
+   "exam": "ka-2",
+   "format": "dialogue",
+   "read": "924d710794d5"
+  },
+  "gr_nyushi_pre2_itfor_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "f5610e76943d"
+  },
+  "gr_nyushi_pre2_tooenough_01": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "a461d059f6f1"
+  },
+  "gr_nyushi_pre2_tooenough_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "183ee3f20e7a"
+  },
+  "gr_nyushi_pre2_tooenough_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "3af28ce9e198"
+  },
+  "gr_nyushi_pre2_tooenough_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "8a17ae011730"
+  },
+  "gr_nyushi_pre2_tooenough_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "452b61e7febf"
+  },
+  "gr_nyushi_pre2_tooenough_06": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "f0e411a21f50"
+  },
+  "gr_nyushi_pre2_tooenough_07": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "481c6493e6d4"
+  },
+  "gr_nyushi_pre2_tooenough_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "f39be16b4611"
+  },
+  "gr_nyushi_pre2_tooenough_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "73c2f9a2e0d6"
+  },
+  "gr_nyushi_pre2_tooenough_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "8e5928b3fa44"
+  },
+  "gr_nyushi_pre2_purpose_01": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "2af88f3a3c5e"
+  },
+  "gr_nyushi_pre2_purpose_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "5681277593df"
+  },
+  "gr_nyushi_pre2_purpose_03": {
+   "exam": "cs-4",
+   "format": "usage",
+   "read": "3ae9b20fbf8b"
+  },
+  "gr_nyushi_pre2_purpose_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "f438d1efbd0e"
+  },
+  "gr_nyushi_pre2_purpose_05": {
+   "exam": "cg-2",
+   "format": "word-order",
+   "read": "347c7b20896a"
+  },
+  "gr_nyushi_pre2_purpose_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "ba9bd132583d"
+  },
+  "gr_nyushi_pre2_purpose_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "3af1bd929928"
+  },
+  "gr_nyushi_pre2_purpose_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "f374a604ca75"
+  },
+  "gr_nyushi_pre2_purpose_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "b0e741ae741b"
+  },
+  "gr_nyushi_pre2_purpose_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "b7e86b1594ce"
+  },
+  "gr_nyushi_pre2_gerundidiom_01": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "9cfcdf4d6daa"
+  },
+  "gr_nyushi_pre2_gerundidiom_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "05ba2b876bfc"
+  },
+  "gr_nyushi_pre2_gerundidiom_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "1cc79a73ce7d"
+  },
+  "gr_nyushi_pre2_gerundidiom_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "5c9547648aba"
+  },
+  "gr_nyushi_pre2_gerundidiom_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "1ef7838e4df6"
+  },
+  "gr_nyushi_pre2_gerundidiom_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "d5ce27c44372"
+  },
+  "gr_nyushi_pre2_gerundidiom_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "d284b880fe6c"
+  },
+  "gr_nyushi_pre2_gerundidiom_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "87773b1438c6"
+  },
+  "gr_nyushi_pre2_gerundidiom_09": {
+   "exam": "ri-3",
+   "format": "dialogue",
+   "read": "56066443ac85"
+  },
+  "gr_nyushi_pre2_gerundidiom_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "e2bfd4e72a50"
+  },
+  "gr_nyushi_pre2_participle_01": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "4c2e0066f92c"
+  },
+  "gr_nyushi_pre2_participle_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "391a165cb792"
+  },
+  "gr_nyushi_pre2_participle_03": {
+   "exam": "tk-2",
+   "format": "usage",
+   "read": "80bbe4fd9a6d"
+  },
+  "gr_nyushi_pre2_participle_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "0beab91bd748"
+  },
+  "gr_nyushi_pre2_participle_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "ccd92fedfa40"
+  },
+  "gr_nyushi_pre2_participle_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "cc6fec0ce5b4"
+  },
+  "gr_nyushi_pre2_participle_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "fa11b0383d7e"
+  },
+  "gr_nyushi_pre2_participle_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "572c5e065780"
+  },
+  "gr_nyushi_pre2_participle_09": {
+   "exam": "cg-3",
+   "format": "dialogue",
+   "read": "af585774b3d9"
+  },
+  "gr_nyushi_pre2_participle_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "cb400ad50e17"
+  },
+  "gr_nyushi_pre2_partconst_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "a0c89692e08d"
+  },
+  "gr_nyushi_pre2_partconst_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "5a809c2d7550"
+  },
+  "gr_nyushi_pre2_partconst_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "2980f65470a4"
+  },
+  "gr_nyushi_pre2_partconst_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "c05e6d3ff55c"
+  },
+  "gr_nyushi_pre2_partconst_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "4be6b77349c2"
+  },
+  "gr_nyushi_pre2_partconst_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "4daeb08259d5"
+  },
+  "gr_nyushi_pre2_partconst_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "02f6480f402f"
+  },
+  "gr_nyushi_pre2_partconst_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "0db640da2280"
+  },
+  "gr_nyushi_pre2_partconst_09": {
+   "exam": "tk-4",
+   "format": "dialogue",
+   "read": "6b6a4280e4c0"
+  },
+  "gr_nyushi_pre2_partconst_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "f01711777e47"
+  },
+  "gr_nyushi_pre2_reladv_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "55fe012ad299"
+  },
+  "gr_nyushi_pre2_reladv_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "96f3da62526c"
+  },
+  "gr_nyushi_pre2_reladv_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "7a5a522a3cf6"
+  },
+  "gr_nyushi_pre2_reladv_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "8033dec68e1c"
+  },
+  "gr_nyushi_pre2_reladv_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "bf298bfa5dc2"
+  },
+  "gr_nyushi_pre2_reladv_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "6a62d9e62c3c"
+  },
+  "gr_nyushi_pre2_reladv_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "37971da41f3b"
+  },
+  "gr_nyushi_pre2_reladv_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "bd4e49f21f0c"
+  },
+  "gr_nyushi_pre2_reladv_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "42b94f28b0b4"
+  },
+  "gr_nyushi_pre2_reladv_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "c64b4c8b41c9"
+  },
+  "gr_nyushi_pre2_nonrestrictive_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "765e149a05a4"
+  },
+  "gr_nyushi_pre2_nonrestrictive_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "fed4f5dfb287"
+  },
+  "gr_nyushi_pre2_nonrestrictive_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "ba777fc1af93"
+  },
+  "gr_nyushi_pre2_nonrestrictive_04": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "ce9d63379857"
+  },
+  "gr_nyushi_pre2_nonrestrictive_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "42abf52df717"
+  },
+  "gr_nyushi_pre2_nonrestrictive_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "caa5ed6440cc"
+  },
+  "gr_nyushi_pre2_nonrestrictive_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "e14461dcdaaf"
+  },
+  "gr_nyushi_pre2_nonrestrictive_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "b56927dbeefa"
+  },
+  "gr_nyushi_pre2_nonrestrictive_09": {
+   "exam": "cb-1",
+   "format": "dialogue",
+   "read": "94349a84fd3e"
+  },
+  "gr_nyushi_pre2_nonrestrictive_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "1ca0b6193b94"
+  },
+  "gr_nyushi_pre2_what_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "66f40cf8a3ff"
+  },
+  "gr_nyushi_pre2_what_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "fa8851c1e14e"
+  },
+  "gr_nyushi_pre2_what_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "1925a54c6f8e"
+  },
+  "gr_nyushi_pre2_what_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "e73c8c634979"
+  },
+  "gr_nyushi_pre2_what_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "9e7a99f9d550"
+  },
+  "gr_nyushi_pre2_what_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "da02458ffc74"
+  },
+  "gr_nyushi_pre2_what_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "01047e412ada"
+  },
+  "gr_nyushi_pre2_what_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "16663755c77c"
+  },
+  "gr_nyushi_pre2_what_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "ba83c801dd71"
+  },
+  "gr_nyushi_pre2_what_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "daa79f905965"
+  },
+  "gr_nyushi_pre2_preprel_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "9fa994846a5e"
+  },
+  "gr_nyushi_pre2_preprel_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "079d195692b0"
+  },
+  "gr_nyushi_pre2_preprel_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "d6e4382db4b5"
+  },
+  "gr_nyushi_pre2_preprel_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "2fc94770ad6a"
+  },
+  "gr_nyushi_pre2_preprel_05": {
+   "exam": "cg-2",
+   "format": "word-order",
+   "read": "33f25338ebf5"
+  },
+  "gr_nyushi_pre2_preprel_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "bfc0a28d7434"
+  },
+  "gr_nyushi_pre2_preprel_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "e3c39ac2f428"
+  },
+  "gr_nyushi_pre2_preprel_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "1f4fc69bb556"
+  },
+  "gr_nyushi_pre2_preprel_09": {
+   "exam": "ka-2",
+   "format": "dialogue",
+   "read": "89daad69643e"
+  },
+  "gr_nyushi_pre2_preprel_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "6b3f8ee68e77"
+  },
+  "gr_nyushi_pre2_indirect_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "418c87fc8028"
+  },
+  "gr_nyushi_pre2_indirect_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "0c59ecda471a"
+  },
+  "gr_nyushi_pre2_indirect_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "ee95fec2426b"
+  },
+  "gr_nyushi_pre2_indirect_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "d80d158ce1f0"
+  },
+  "gr_nyushi_pre2_indirect_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "ce17c638d6a7"
+  },
+  "gr_nyushi_pre2_indirect_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "1fbdd6affc48"
+  },
+  "gr_nyushi_pre2_indirect_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "a50e03b7ab7e"
+  },
+  "gr_nyushi_pre2_indirect_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "f3cbf898068a"
+  },
+  "gr_nyushi_pre2_indirect_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "ae1c052b69b7"
+  },
+  "gr_nyushi_pre2_indirect_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "d13c041bab88"
+  },
+  "gr_nyushi_pre2_subjunctive_01": {
+   "exam": "tk-2",
+   "format": "choice",
+   "read": "43cbdccd085b"
+  },
+  "gr_nyushi_pre2_subjunctive_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "2fe663218b76"
+  },
+  "gr_nyushi_pre2_subjunctive_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "7853a93e75ec"
+  },
+  "gr_nyushi_pre2_subjunctive_04": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "3771a2dd643c"
+  },
+  "gr_nyushi_pre2_subjunctive_05": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "ad5fc3868b45"
+  },
+  "gr_nyushi_pre2_subjunctive_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "e9266f87dc00"
+  },
+  "gr_nyushi_pre2_subjunctive_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "df46055deaea"
+  },
+  "gr_nyushi_pre2_subjunctive_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "a77f3a8fec73"
+  },
+  "gr_nyushi_pre2_subjunctive_09": {
+   "exam": "c5-2",
+   "format": "dialogue",
+   "read": "6c0d9a726a9c"
+  },
+  "gr_nyushi_pre2_subjunctive_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "dd571a348b38"
+  },
+  "gr_nyushi_pre2_comparison_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "05a6192c6ab6"
+  },
+  "gr_nyushi_pre2_comparison_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "d27d7fa3b1f4"
+  },
+  "gr_nyushi_pre2_comparison_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "153433977604"
+  },
+  "gr_nyushi_pre2_comparison_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "4d150f348acb"
+  },
+  "gr_nyushi_pre2_comparison_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "d26cc4437ec3"
+  },
+  "gr_nyushi_pre2_comparison_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "5f63425ffe2b"
+  },
+  "gr_nyushi_pre2_comparison_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "ec9243643a8b"
+  },
+  "gr_nyushi_pre2_comparison_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "33af452dc9ed"
+  },
+  "gr_nyushi_pre2_comparison_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "15011e4bdb29"
+  },
+  "gr_nyushi_pre2_comparison_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "703977578e9a"
+  },
+  "gr_nyushi_pre2_conj_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "fda39459a834"
+  },
+  "gr_nyushi_pre2_conj_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "72c3cb13347e"
+  },
+  "gr_nyushi_pre2_conj_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "0482950ea73e"
+  },
+  "gr_nyushi_pre2_conj_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "4465ef72558c"
+  },
+  "gr_nyushi_pre2_conj_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "82124cd74989"
+  },
+  "gr_nyushi_pre2_conj_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "f3b27c3e3974"
+  },
+  "gr_nyushi_pre2_conj_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "b6915c4b61f7"
+  },
+  "gr_nyushi_pre2_conj_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "daf42db9b665"
+  },
+  "gr_nyushi_pre2_conj_09": {
+   "exam": "cg-3",
+   "format": "dialogue",
+   "read": "deed5fa553e2"
+  },
+  "gr_nyushi_pre2_conj_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "bd8e2e64ab72"
+  },
+  "gr_nyushi_pre2_correlative_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "07cf9a2abc46"
+  },
+  "gr_nyushi_pre2_correlative_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "55dfafdb8b4d"
+  },
+  "gr_nyushi_pre2_correlative_03": {
+   "exam": "se-2",
+   "format": "usage",
+   "read": "42c1fb237aed"
+  },
+  "gr_nyushi_pre2_correlative_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "33ea926db596"
+  },
+  "gr_nyushi_pre2_correlative_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "c40dbdb0a325"
+  },
+  "gr_nyushi_pre2_correlative_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "e336bcf7a143"
+  },
+  "gr_nyushi_pre2_correlative_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "4d4a60faf4cf"
+  },
+  "gr_nyushi_pre2_correlative_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "dfe5a2714358"
+  },
+  "gr_nyushi_pre2_correlative_09": {
+   "exam": "ri-3",
+   "format": "dialogue",
+   "read": "214aca42c54f"
+  },
+  "gr_nyushi_pre2_correlative_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "8002e9f724cc"
+  },
+  "gr_nyushi_pre2_suchthat_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "56a3e291cb46"
+  },
+  "gr_nyushi_pre2_suchthat_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "62ce77210450"
+  },
+  "gr_nyushi_pre2_suchthat_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "06cf8faaaf80"
+  },
+  "gr_nyushi_pre2_suchthat_04": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "d582080abda1"
+  },
+  "gr_nyushi_pre2_suchthat_05": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "4498fca14fef"
+  },
+  "gr_nyushi_pre2_suchthat_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "e1b5a574c6ce"
+  },
+  "gr_nyushi_pre2_suchthat_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "32ba1316e6f8"
+  },
+  "gr_nyushi_pre2_suchthat_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "382da0d7df42"
+  },
+  "gr_nyushi_pre2_suchthat_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "e55409d6ebb2"
+  },
+  "gr_nyushi_pre2_suchthat_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "1d0fe1b6b898"
+  },
+  "gr_nyushi_pre2_quantity_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "fbc2771e374e"
+  },
+  "gr_nyushi_pre2_quantity_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "9af0f22179d7"
+  },
+  "gr_nyushi_pre2_quantity_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "7445dd8990a0"
+  },
+  "gr_nyushi_pre2_quantity_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "7d0846f00ddd"
+  },
+  "gr_nyushi_pre2_quantity_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "3cdfd1dc2bc9"
+  },
+  "gr_nyushi_pre2_quantity_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "e1916ec7a5ea"
+  },
+  "gr_nyushi_pre2_quantity_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "92ca848e6c3f"
+  },
+  "gr_nyushi_pre2_quantity_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "91d103289103"
+  },
+  "gr_nyushi_pre2_quantity_09": {
+   "exam": "tk-4",
+   "format": "dialogue",
+   "read": "660b1fe61cdd"
+  },
+  "gr_nyushi_pre2_quantity_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "5c8fe007ebe8"
+  },
+  "gr_nyushi_pre2_pronoun_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "41c736a01e3f"
+  },
+  "gr_nyushi_pre2_pronoun_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "4c96400028e8"
+  },
+  "gr_nyushi_pre2_pronoun_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "0c4e4113aa6e"
+  },
+  "gr_nyushi_pre2_pronoun_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "f69cc3ca86cf"
+  },
+  "gr_nyushi_pre2_pronoun_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "765a66c7ff80"
+  },
+  "gr_nyushi_pre2_pronoun_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "b5eb472764cf"
+  },
+  "gr_nyushi_pre2_pronoun_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "7fbbccfa93f4"
+  },
+  "gr_nyushi_pre2_pronoun_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "9288d52fc678"
+  },
+  "gr_nyushi_pre2_pronoun_09": {
+   "exam": "cg-3",
+   "format": "dialogue",
+   "read": "a4555956aad4"
+  },
+  "gr_nyushi_pre2_pronoun_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "ece9e896383e"
+  },
+  "gr_nyushi_pre2_reflexive_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "9014da4b31f5"
+  },
+  "gr_nyushi_pre2_reflexive_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "78297c1b1f37"
+  },
+  "gr_nyushi_pre2_reflexive_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "01e2a0ddbe35"
+  },
+  "gr_nyushi_pre2_reflexive_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "d27e1d1e122c"
+  },
+  "gr_nyushi_pre2_reflexive_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "84bac0b79b3a"
+  },
+  "gr_nyushi_pre2_reflexive_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "2c14bb4059c9"
+  },
+  "gr_nyushi_pre2_reflexive_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "b5900ad1ff04"
+  },
+  "gr_nyushi_pre2_reflexive_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "84b47a81c645"
+  },
+  "gr_nyushi_pre2_reflexive_09": {
+   "exam": "ka-2",
+   "format": "dialogue",
+   "read": "8e87f26dfbaa"
+  },
+  "gr_nyushi_pre2_reflexive_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "83454d0b4903"
+  },
+  "gr_nyushi_pre2_prep_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "a1d82cf48adb"
+  },
+  "gr_nyushi_pre2_prep_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "5adffbd81152"
+  },
+  "gr_nyushi_pre2_prep_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "c0847cff9a9f"
+  },
+  "gr_nyushi_pre2_prep_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "958448db2e7a"
+  },
+  "gr_nyushi_pre2_prep_05": {
+   "exam": "cg-2",
+   "format": "word-order",
+   "read": "bbe9f9af7219"
+  },
+  "gr_nyushi_pre2_prep_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "2a3ab4c7dc26"
+  },
+  "gr_nyushi_pre2_prep_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "4594419d1f25"
+  },
+  "gr_nyushi_pre2_prep_08": {
+   "exam": "ch-3",
+   "format": "common-word",
+   "read": "1409d89088c1"
+  },
+  "gr_nyushi_pre2_prep_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "0c0f64168958"
+  },
+  "gr_nyushi_pre2_prep_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "22bfe9fae393"
+  },
+  "gr_nyushi_2_perfect_01": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "1efb5969c490"
+  },
+  "gr_nyushi_2_perfect_02": {
+   "exam": "ri-4",
+   "format": "choice",
+   "read": "08e3582e03e9"
+  },
+  "gr_nyushi_2_perfect_03": {
+   "exam": "cs-4",
+   "format": "usage",
+   "read": "e36f5c0062a3"
+  },
+  "gr_nyushi_2_perfect_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "537309c2988c"
+  },
+  "gr_nyushi_2_perfect_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "6bb62460f9bf"
+  },
+  "gr_nyushi_2_perfect_06": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "63e1a7e88896"
+  },
+  "gr_nyushi_2_perfect_07": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "5f4af3c5b691"
+  },
+  "gr_nyushi_2_perfect_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "4172d57dc8c8"
+  },
+  "gr_nyushi_2_perfect_09": {
+   "exam": "cb-1",
+   "format": "dialogue",
+   "read": "3964957c4586"
+  },
+  "gr_nyushi_2_perfect_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "e0bc6103b4b6"
+  },
+  "gr_nyushi_2_pastperfprog_01": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "898362efaf3e"
+  },
+  "gr_nyushi_2_pastperfprog_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "e36708bf8ec8"
+  },
+  "gr_nyushi_2_pastperfprog_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "ba267c2db257"
+  },
+  "gr_nyushi_2_pastperfprog_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "46e218e1b0c9"
+  },
+  "gr_nyushi_2_pastperfprog_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "d0520c6bb0c8"
+  },
+  "gr_nyushi_2_pastperfprog_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "29d9fd52c7c8"
+  },
+  "gr_nyushi_2_pastperfprog_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "06259965d2f7"
+  },
+  "gr_nyushi_2_pastperfprog_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "cf482cef8c7e"
+  },
+  "gr_nyushi_2_pastperfprog_09": {
+   "exam": "ka-2",
+   "format": "dialogue",
+   "read": "2d014e4edf99"
+  },
+  "gr_nyushi_2_pastperfprog_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "d378dc3b7dcc"
+  },
+  "gr_nyushi_2_obligation_01": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "7e4188bd2121"
+  },
+  "gr_nyushi_2_obligation_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "653c7b9c2054"
+  },
+  "gr_nyushi_2_obligation_03": {
+   "exam": "cs-4",
+   "format": "usage",
+   "read": "fb70b3b08bd9"
+  },
+  "gr_nyushi_2_obligation_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "48be5b8c8755"
+  },
+  "gr_nyushi_2_obligation_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "de25bb78784e"
+  },
+  "gr_nyushi_2_obligation_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "02c861157afb"
+  },
+  "gr_nyushi_2_obligation_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "7172b520f563"
+  },
+  "gr_nyushi_2_obligation_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "d935ac2e9db7"
+  },
+  "gr_nyushi_2_obligation_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "77ce5c9de346"
+  },
+  "gr_nyushi_2_obligation_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "8c3fae3643ef"
+  },
+  "gr_nyushi_2_modalperf_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "d7c2e4a3e385"
+  },
+  "gr_nyushi_2_modalperf_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "1b3cd2079d92"
+  },
+  "gr_nyushi_2_modalperf_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "fe37f8dcf577"
+  },
+  "gr_nyushi_2_modalperf_04": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "37d577bf1437"
+  },
+  "gr_nyushi_2_modalperf_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "baba131d99fb"
+  },
+  "gr_nyushi_2_modalperf_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "9f04f726a19a"
+  },
+  "gr_nyushi_2_modalperf_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "1ac278a2a054"
+  },
+  "gr_nyushi_2_modalperf_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "cb7e52207801"
+  },
+  "gr_nyushi_2_modalperf_09": {
+   "exam": "ri-3",
+   "format": "dialogue",
+   "read": "aea61836902f"
+  },
+  "gr_nyushi_2_modalperf_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "a493d0dd2c3b"
+  },
+  "gr_nyushi_2_perfinf_01": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "f36e846856df"
+  },
+  "gr_nyushi_2_perfinf_02": {
+   "exam": "ri-4",
+   "format": "choice",
+   "read": "4dd92fdee9dc"
+  },
+  "gr_nyushi_2_perfinf_03": {
+   "exam": "cs-4",
+   "format": "usage",
+   "read": "f4d343a433dc"
+  },
+  "gr_nyushi_2_perfinf_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "0b222516bfd2"
+  },
+  "gr_nyushi_2_perfinf_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "6ef86ea7326b"
+  },
+  "gr_nyushi_2_perfinf_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "d1c16a8a5347"
+  },
+  "gr_nyushi_2_perfinf_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "c023b681e182"
+  },
+  "gr_nyushi_2_perfinf_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "7cd2664f5828"
+  },
+  "gr_nyushi_2_perfinf_09": {
+   "exam": "tk-4",
+   "format": "dialogue",
+   "read": "831f78878cd1"
+  },
+  "gr_nyushi_2_perfinf_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "cfbf5fc13131"
+  },
+  "gr_nyushi_2_beto_01": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "93eb27a7b1af"
+  },
+  "gr_nyushi_2_beto_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "61116be50477"
+  },
+  "gr_nyushi_2_beto_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "7d910e254d40"
+  },
+  "gr_nyushi_2_beto_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "111f489b1789"
+  },
+  "gr_nyushi_2_beto_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "2acadf29a12a"
+  },
+  "gr_nyushi_2_beto_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "0390f660539b"
+  },
+  "gr_nyushi_2_beto_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "45f3431bc07a"
+  },
+  "gr_nyushi_2_beto_08": {
+   "exam": "ai-5",
+   "format": "same-usage",
+   "read": "fe15486958e8"
+  },
+  "gr_nyushi_2_beto_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "bd4161867dd6"
+  },
+  "gr_nyushi_2_beto_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "e38626a0989e"
+  },
+  "gr_nyushi_2_causative_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "be6f6baa56c0"
+  },
+  "gr_nyushi_2_causative_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "70cf11aaef76"
+  },
+  "gr_nyushi_2_causative_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "7ee07441d8a4"
+  },
+  "gr_nyushi_2_causative_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "5d5be759dec0"
+  },
+  "gr_nyushi_2_causative_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "107b33f27876"
+  },
+  "gr_nyushi_2_causative_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "26f6922f3139"
+  },
+  "gr_nyushi_2_causative_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "34656987a0e0"
+  },
+  "gr_nyushi_2_causative_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "75ad2b53420f"
+  },
+  "gr_nyushi_2_causative_09": {
+   "exam": "cb-1",
+   "format": "dialogue",
+   "read": "f2922f04016d"
+  },
+  "gr_nyushi_2_causative_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "320cf8a330b4"
+  },
+  "gr_nyushi_2_gerundidiom_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "b1fca0f80fe3"
+  },
+  "gr_nyushi_2_gerundidiom_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "b601faa286d7"
+  },
+  "gr_nyushi_2_gerundidiom_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "0b4797756bb3"
+  },
+  "gr_nyushi_2_gerundidiom_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "690b29961c1d"
+  },
+  "gr_nyushi_2_gerundidiom_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "33799ef19bd7"
+  },
+  "gr_nyushi_2_gerundidiom_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "346c02b3baa5"
+  },
+  "gr_nyushi_2_gerundidiom_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "1335fede3bcd"
+  },
+  "gr_nyushi_2_gerundidiom_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "a782d2de7576"
+  },
+  "gr_nyushi_2_gerundidiom_09": {
+   "exam": "c5-2",
+   "format": "dialogue",
+   "read": "70cc965a5897"
+  },
+  "gr_nyushi_2_gerundidiom_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "6c05cfd9f257"
+  },
+  "gr_nyushi_2_partconst_01": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "82023381caa0"
+  },
+  "gr_nyushi_2_partconst_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "1d9c6b35c106"
+  },
+  "gr_nyushi_2_partconst_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "cd457df412ba"
+  },
+  "gr_nyushi_2_partconst_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "d1ae004e700f"
+  },
+  "gr_nyushi_2_partconst_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "c30e189ce2f3"
+  },
+  "gr_nyushi_2_partconst_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "204e55b93402"
+  },
+  "gr_nyushi_2_partconst_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "abb7c7e1bfae"
+  },
+  "gr_nyushi_2_partconst_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "aa6c18b724db"
+  },
+  "gr_nyushi_2_partconst_09": {
+   "exam": "cg-3",
+   "format": "dialogue",
+   "read": "2bff7913b5d0"
+  },
+  "gr_nyushi_2_partconst_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "234a24aea4d1"
+  },
+  "gr_nyushi_2_what_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "02fbf0b9e3e5"
+  },
+  "gr_nyushi_2_what_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "ffcbca84459b"
+  },
+  "gr_nyushi_2_what_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "17597bab3d1d"
+  },
+  "gr_nyushi_2_what_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "9d1aad8b1f90"
+  },
+  "gr_nyushi_2_what_05": {
+   "exam": "se-3",
+   "format": "word-order",
+   "read": "45447a2caace"
+  },
+  "gr_nyushi_2_what_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "d26e60c16c03"
+  },
+  "gr_nyushi_2_what_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "ff0c972ed832"
+  },
+  "gr_nyushi_2_what_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "7929533a4cae"
+  },
+  "gr_nyushi_2_what_09": {
+   "exam": "ri-3",
+   "format": "dialogue",
+   "read": "c593769ad5c1"
+  },
+  "gr_nyushi_2_what_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "256f0b933293"
+  },
+  "gr_nyushi_2_whose_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "22ba1af03c81"
+  },
+  "gr_nyushi_2_whose_02": {
+   "exam": "ck-2",
+   "format": "choice",
+   "read": "d829ee510c1d"
+  },
+  "gr_nyushi_2_whose_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "33679182c65c"
+  },
+  "gr_nyushi_2_whose_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "677fa2e97eda"
+  },
+  "gr_nyushi_2_whose_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "1c944b7e2df0"
+  },
+  "gr_nyushi_2_whose_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "9a23ac7491d2"
+  },
+  "gr_nyushi_2_whose_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "38b7e6b21d6b"
+  },
+  "gr_nyushi_2_whose_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "39a4ef02827b"
+  },
+  "gr_nyushi_2_whose_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "a6f87811af84"
+  },
+  "gr_nyushi_2_whose_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "608d3b20b6a9"
+  },
+  "gr_nyushi_2_relapp_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "48bb54470c4c"
+  },
+  "gr_nyushi_2_relapp_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "6de467a170ac"
+  },
+  "gr_nyushi_2_relapp_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "514e4188d285"
+  },
+  "gr_nyushi_2_relapp_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "519e40474f6c"
+  },
+  "gr_nyushi_2_relapp_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "78907c8e2253"
+  },
+  "gr_nyushi_2_relapp_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "409232fd4046"
+  },
+  "gr_nyushi_2_relapp_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "d310b3080bf7"
+  },
+  "gr_nyushi_2_relapp_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "2e15fa831d03"
+  },
+  "gr_nyushi_2_relapp_09": {
+   "exam": "cb-1",
+   "format": "dialogue",
+   "read": "c4d11f59a5ad"
+  },
+  "gr_nyushi_2_relapp_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "f85abfe1a82c"
+  },
+  "gr_nyushi_2_subjunctive_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "2783b68d69e8"
+  },
+  "gr_nyushi_2_subjunctive_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "e2bb85564dee"
+  },
+  "gr_nyushi_2_subjunctive_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "ae0dee205126"
+  },
+  "gr_nyushi_2_subjunctive_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "56f7e17b84a7"
+  },
+  "gr_nyushi_2_subjunctive_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "9e1e5f51014a"
+  },
+  "gr_nyushi_2_subjunctive_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "9cf6f9f18928"
+  },
+  "gr_nyushi_2_subjunctive_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "71b4a99cdf61"
+  },
+  "gr_nyushi_2_subjunctive_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "adff1e860c12"
+  },
+  "gr_nyushi_2_subjunctive_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "213a046152f1"
+  },
+  "gr_nyushi_2_subjunctive_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "03f08de49715"
+  },
+  "gr_nyushi_2_subjpastperf_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "ec448c753244"
+  },
+  "gr_nyushi_2_subjpastperf_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "3fee7c8a72ec"
+  },
+  "gr_nyushi_2_subjpastperf_03": {
+   "exam": "cs-4",
+   "format": "usage",
+   "read": "0b18322a841d"
+  },
+  "gr_nyushi_2_subjpastperf_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "000c1b102b62"
+  },
+  "gr_nyushi_2_subjpastperf_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "7e6f532f2d08"
+  },
+  "gr_nyushi_2_subjpastperf_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "8f7884445d5e"
+  },
+  "gr_nyushi_2_subjpastperf_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "82dddf7db1f5"
+  },
+  "gr_nyushi_2_subjpastperf_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "a8233af65558"
+  },
+  "gr_nyushi_2_subjpastperf_09": {
+   "exam": "c5-2",
+   "format": "dialogue",
+   "read": "f613dcd09e1d"
+  },
+  "gr_nyushi_2_subjpastperf_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "353b1d791550"
+  },
+  "gr_nyushi_2_nounclause_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "812726d2b84f"
+  },
+  "gr_nyushi_2_nounclause_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "b0cae22d68eb"
+  },
+  "gr_nyushi_2_nounclause_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "0c3497252352"
+  },
+  "gr_nyushi_2_nounclause_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "dfa83ab506e4"
+  },
+  "gr_nyushi_2_nounclause_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "b7c3d2c518d6"
+  },
+  "gr_nyushi_2_nounclause_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "4fa0ac106b01"
+  },
+  "gr_nyushi_2_nounclause_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "627ef89f3095"
+  },
+  "gr_nyushi_2_nounclause_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "9d66d04a26d5"
+  },
+  "gr_nyushi_2_nounclause_09": {
+   "exam": "cg-3",
+   "format": "dialogue",
+   "read": "994973021031"
+  },
+  "gr_nyushi_2_nounclause_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "405ce1e3d207"
+  },
+  "gr_nyushi_2_formalobj_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "43668283f15f"
+  },
+  "gr_nyushi_2_formalobj_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "879de91dcfbf"
+  },
+  "gr_nyushi_2_formalobj_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "f230fa2b8781"
+  },
+  "gr_nyushi_2_formalobj_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "45968b39b3b5"
+  },
+  "gr_nyushi_2_formalobj_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "711be8f49965"
+  },
+  "gr_nyushi_2_formalobj_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "ae6621577169"
+  },
+  "gr_nyushi_2_formalobj_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "77491c9edddd"
+  },
+  "gr_nyushi_2_formalobj_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "55780c6ad8c8"
+  },
+  "gr_nyushi_2_formalobj_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "2953d0aaaced"
+  },
+  "gr_nyushi_2_formalobj_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "91b430023009"
+  },
+  "gr_nyushi_2_inanimate_01": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "66a4de54897e"
+  },
+  "gr_nyushi_2_inanimate_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "bf6a1d614bff"
+  },
+  "gr_nyushi_2_inanimate_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "1d146256e6bb"
+  },
+  "gr_nyushi_2_inanimate_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "52f6af25a1d0"
+  },
+  "gr_nyushi_2_inanimate_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "e7094dab0210"
+  },
+  "gr_nyushi_2_inanimate_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "f33146398559"
+  },
+  "gr_nyushi_2_inanimate_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "bed7db706bc5"
+  },
+  "gr_nyushi_2_inanimate_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "f1153637993e"
+  },
+  "gr_nyushi_2_inanimate_09": {
+   "exam": "ka-2",
+   "format": "dialogue",
+   "read": "fc840aa30b63"
+  },
+  "gr_nyushi_2_inanimate_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "269364a6be94"
+  },
+  "gr_nyushi_2_speech_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "ab0dc5ea2e15"
+  },
+  "gr_nyushi_2_speech_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "b7fecc4564c4"
+  },
+  "gr_nyushi_2_speech_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "7ff625fd9998"
+  },
+  "gr_nyushi_2_speech_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "3ee3e7184592"
+  },
+  "gr_nyushi_2_speech_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "cdc0bb1abca6"
+  },
+  "gr_nyushi_2_speech_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "9757d720b8f0"
+  },
+  "gr_nyushi_2_speech_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "930fb0a932fb"
+  },
+  "gr_nyushi_2_speech_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "cb8845412aaf"
+  },
+  "gr_nyushi_2_speech_09": {
+   "exam": "cb-1",
+   "format": "dialogue",
+   "read": "9d7bd8a11020"
+  },
+  "gr_nyushi_2_speech_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "cd6a38640ceb"
+  },
+  "gr_nyushi_2_emphasis_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "2875bf6272c6"
+  },
+  "gr_nyushi_2_emphasis_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "8a83ce7858d0"
+  },
+  "gr_nyushi_2_emphasis_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "81987bf13749"
+  },
+  "gr_nyushi_2_emphasis_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "739c672101b1"
+  },
+  "gr_nyushi_2_emphasis_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "3f84e252b56e"
+  },
+  "gr_nyushi_2_emphasis_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "dffa5f965c44"
+  },
+  "gr_nyushi_2_emphasis_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "d66f897ab369"
+  },
+  "gr_nyushi_2_emphasis_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "2072119e7097"
+  },
+  "gr_nyushi_2_emphasis_09": {
+   "exam": "ri-3",
+   "format": "dialogue",
+   "read": "4d7c41cd37b2"
+  },
+  "gr_nyushi_2_emphasis_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "aa70a9fe951b"
+  },
+  "gr_nyushi_2_cleft_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "a5fcef79a657"
+  },
+  "gr_nyushi_2_cleft_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "246cfb76668d"
+  },
+  "gr_nyushi_2_cleft_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "4efce8a5fc88"
+  },
+  "gr_nyushi_2_cleft_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "7f621a3f66c2"
+  },
+  "gr_nyushi_2_cleft_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "e5144f969986"
+  },
+  "gr_nyushi_2_cleft_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "aa1b751022bc"
+  },
+  "gr_nyushi_2_cleft_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "2715223f79b0"
+  },
+  "gr_nyushi_2_cleft_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "f4e5c0620b80"
+  },
+  "gr_nyushi_2_cleft_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "bc1505a8f106"
+  },
+  "gr_nyushi_2_cleft_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "81a7f4166d82"
+  },
+  "gr_nyushi_2_inversion_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "196d2042ff6e"
+  },
+  "gr_nyushi_2_inversion_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "acde06c061df"
+  },
+  "gr_nyushi_2_inversion_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "3f294ed2d533"
+  },
+  "gr_nyushi_2_inversion_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "a49f7bed87c9"
+  },
+  "gr_nyushi_2_inversion_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "78685f041c88"
+  },
+  "gr_nyushi_2_inversion_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "6ff718acaa07"
+  },
+  "gr_nyushi_2_inversion_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "6bd2a7973b89"
+  },
+  "gr_nyushi_2_inversion_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "b006cf106f76"
+  },
+  "gr_nyushi_2_inversion_09": {
+   "exam": "ka-2",
+   "format": "dialogue",
+   "read": "215fb9f9b419"
+  },
+  "gr_nyushi_2_inversion_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "cbaf9efd9cc4"
+  },
+  "gr_nyushi_2_partialneg_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "8f5bab599ac4"
+  },
+  "gr_nyushi_2_partialneg_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "c6b1f464841e"
+  },
+  "gr_nyushi_2_partialneg_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "d84a542fd05b"
+  },
+  "gr_nyushi_2_partialneg_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "f6451df8ebc2"
+  },
+  "gr_nyushi_2_partialneg_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "a630c9a5097e"
+  },
+  "gr_nyushi_2_partialneg_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "a4c7c0f6aaa7"
+  },
+  "gr_nyushi_2_partialneg_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "8949e8a75211"
+  },
+  "gr_nyushi_2_partialneg_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "af5af2d92aab"
+  },
+  "gr_nyushi_2_partialneg_09": {
+   "exam": "tk-4",
+   "format": "dialogue",
+   "read": "caed52994d7a"
+  },
+  "gr_nyushi_2_partialneg_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "573fd76b73a1"
+  },
+  "gr_nyushi_2_conj_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "d05702f53c3f"
+  },
+  "gr_nyushi_2_conj_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "b43acf41419f"
+  },
+  "gr_nyushi_2_conj_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "368155200c70"
+  },
+  "gr_nyushi_2_conj_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "66893f7f2a8d"
+  },
+  "gr_nyushi_2_conj_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "7396705f2027"
+  },
+  "gr_nyushi_2_conj_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "543616923c57"
+  },
+  "gr_nyushi_2_conj_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "bdd57f4cddc8"
+  },
+  "gr_nyushi_2_conj_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "e82558385a4a"
+  },
+  "gr_nyushi_2_conj_09": {
+   "exam": "cg-3",
+   "format": "dialogue",
+   "read": "a867606124a2"
+  },
+  "gr_nyushi_2_conj_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "643032f074ce"
+  },
+  "gr_nyushi_2_connadv_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "340aa472e848"
+  },
+  "gr_nyushi_2_connadv_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "a890c6db2b97"
+  },
+  "gr_nyushi_2_connadv_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "360093bc7e17"
+  },
+  "gr_nyushi_2_connadv_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "6c7a67a700c0"
+  },
+  "gr_nyushi_2_connadv_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "341aa8850589"
+  },
+  "gr_nyushi_2_connadv_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "d9321c323a9e"
+  },
+  "gr_nyushi_2_connadv_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "6ed868e51384"
+  },
+  "gr_nyushi_2_connadv_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "e41609d75af8"
+  },
+  "gr_nyushi_2_connadv_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "50595ec784c1"
+  },
+  "gr_nyushi_2_connadv_10": {
+   "exam": "ch-3",
+   "format": "common-word",
+   "read": "73c4ff789914"
+  },
+  "gr_nyushi_2_comparison_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "3f3113e3fca5"
+  },
+  "gr_nyushi_2_comparison_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "8e32f2ec2fd4"
+  },
+  "gr_nyushi_2_comparison_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "a035146966e3"
+  },
+  "gr_nyushi_2_comparison_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "36c8649b3878"
+  },
+  "gr_nyushi_2_comparison_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "4299cc8d84fe"
+  },
+  "gr_nyushi_2_comparison_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "7e98592e1a29"
+  },
+  "gr_nyushi_2_comparison_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "67b0f2820dee"
+  },
+  "gr_nyushi_2_comparison_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "fabbc29e27cd"
+  },
+  "gr_nyushi_2_comparison_09": {
+   "exam": "c5-2",
+   "format": "dialogue",
+   "read": "fddfe42ecaf8"
+  },
+  "gr_nyushi_2_comparison_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "6c7d5c3891c2"
+  },
+  "gr_nyushi_2_prep_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "984144c57eb4"
+  },
+  "gr_nyushi_2_prep_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "c66811e0619e"
+  },
+  "gr_nyushi_2_prep_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "face4a154503"
+  },
+  "gr_nyushi_2_prep_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "330a6662859e"
+  },
+  "gr_nyushi_2_prep_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "939ce4f4b75c"
+  },
+  "gr_nyushi_2_prep_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "eb7b89f6abd1"
+  },
+  "gr_nyushi_2_prep_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "fb0b7de3fedf"
+  },
+  "gr_nyushi_2_prep_08": {
+   "exam": "ch-3",
+   "format": "common-word",
+   "read": "16d5ab8e20ef"
+  },
+  "gr_nyushi_2_prep_09": {
+   "exam": "ka-2",
+   "format": "dialogue",
+   "read": "8af8195611cb"
+  },
+  "gr_nyushi_2_prep_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "46d0330abcf1"
+  },
+  "gr_nyushi_pre1_modal_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "7337b40e06f0"
+  },
+  "gr_nyushi_pre1_modal_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "bad051686c29"
+  },
+  "gr_nyushi_pre1_modal_03": {
+   "exam": "cs-4",
+   "format": "usage",
+   "read": "a66216c85d75"
+  },
+  "gr_nyushi_pre1_modal_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "00fa359aa1b3"
+  },
+  "gr_nyushi_pre1_modal_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "8a8de11f30cf"
+  },
+  "gr_nyushi_pre1_modal_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "239d1518878d"
+  },
+  "gr_nyushi_pre1_modal_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "30345ac64813"
+  },
+  "gr_nyushi_pre1_modal_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "1628818edb4f"
+  },
+  "gr_nyushi_pre1_modal_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "e6faef35ad0f"
+  },
+  "gr_nyushi_pre1_modal_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "bf224d62b144"
+  },
+  "gr_nyushi_pre1_subjunctive_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "a000748f4c3e"
+  },
+  "gr_nyushi_pre1_subjunctive_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "287a3ac7747e"
+  },
+  "gr_nyushi_pre1_subjunctive_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "1c3605697799"
+  },
+  "gr_nyushi_pre1_subjunctive_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "aef91aa01c71"
+  },
+  "gr_nyushi_pre1_subjunctive_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "61bfb966cb73"
+  },
+  "gr_nyushi_pre1_subjunctive_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "e6f860df6608"
+  },
+  "gr_nyushi_pre1_subjunctive_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "6eab94ea9c54"
+  },
+  "gr_nyushi_pre1_subjunctive_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "7926bb7ee22d"
+  },
+  "gr_nyushi_pre1_subjunctive_09": {
+   "exam": "ka-2",
+   "format": "dialogue",
+   "read": "11c7f976936d"
+  },
+  "gr_nyushi_pre1_subjunctive_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "ffb4d33b489e"
+  },
+  "gr_nyushi_pre1_beto_01": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "450234d62d89"
+  },
+  "gr_nyushi_pre1_beto_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "9ad47b940bc7"
+  },
+  "gr_nyushi_pre1_beto_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "78bb3a21a987"
+  },
+  "gr_nyushi_pre1_beto_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "85d6f2175494"
+  },
+  "gr_nyushi_pre1_beto_05": {
+   "exam": "ka-3",
+   "format": "word-order",
+   "read": "8f494f1d4380"
+  },
+  "gr_nyushi_pre1_beto_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "1340fdd4a976"
+  },
+  "gr_nyushi_pre1_beto_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "23cd45954ce3"
+  },
+  "gr_nyushi_pre1_beto_08": {
+   "exam": "ai-5",
+   "format": "same-usage",
+   "read": "f7860a73de1d"
+  },
+  "gr_nyushi_pre1_beto_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "48e455832e4c"
+  },
+  "gr_nyushi_pre1_beto_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "8fcccd77f1f6"
+  },
+  "gr_nyushi_pre1_speech_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "e0c05ad05c9d"
+  },
+  "gr_nyushi_pre1_speech_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "8e20d8f2b74b"
+  },
+  "gr_nyushi_pre1_speech_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "e527fc1a8333"
+  },
+  "gr_nyushi_pre1_speech_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "8a14b456e2c0"
+  },
+  "gr_nyushi_pre1_speech_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "b1924276e091"
+  },
+  "gr_nyushi_pre1_speech_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "0b83bae671d1"
+  },
+  "gr_nyushi_pre1_speech_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "fc3312246f00"
+  },
+  "gr_nyushi_pre1_speech_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "7472083bf28a"
+  },
+  "gr_nyushi_pre1_speech_09": {
+   "exam": "cb-1",
+   "format": "dialogue",
+   "read": "e8d84836fdd6"
+  },
+  "gr_nyushi_pre1_speech_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "c735c786289b"
+  },
+  "gr_nyushi_pre1_partconst_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "4bb47165407b"
+  },
+  "gr_nyushi_pre1_partconst_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "4a27e113ab60"
+  },
+  "gr_nyushi_pre1_partconst_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "e374bb24bf19"
+  },
+  "gr_nyushi_pre1_partconst_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "447a2519afc1"
+  },
+  "gr_nyushi_pre1_partconst_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "088441cc50cd"
+  },
+  "gr_nyushi_pre1_partconst_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "8ed10c4856f8"
+  },
+  "gr_nyushi_pre1_partconst_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "ce390a643573"
+  },
+  "gr_nyushi_pre1_partconst_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "1303823c1e2d"
+  },
+  "gr_nyushi_pre1_partconst_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "155399ef67b9"
+  },
+  "gr_nyushi_pre1_partconst_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "5ea4cff92550"
+  },
+  "gr_nyushi_pre1_absolute_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "1df675b1daf6"
+  },
+  "gr_nyushi_pre1_absolute_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "8dc8cea6c58d"
+  },
+  "gr_nyushi_pre1_absolute_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "1506b143c211"
+  },
+  "gr_nyushi_pre1_absolute_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "720c86d84f5b"
+  },
+  "gr_nyushi_pre1_absolute_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "2f1a84719c07"
+  },
+  "gr_nyushi_pre1_absolute_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "ada7bb8839de"
+  },
+  "gr_nyushi_pre1_absolute_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "ef4b245ef570"
+  },
+  "gr_nyushi_pre1_absolute_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "9f9d1a56c6f7"
+  },
+  "gr_nyushi_pre1_absolute_09": {
+   "exam": "ri-3",
+   "format": "dialogue",
+   "read": "26ee38087d7a"
+  },
+  "gr_nyushi_pre1_absolute_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "f12572434c91"
+  },
+  "gr_nyushi_pre1_with_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "7dfd71af45b4"
+  },
+  "gr_nyushi_pre1_with_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "0d76211c9979"
+  },
+  "gr_nyushi_pre1_with_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "46332075cbbf"
+  },
+  "gr_nyushi_pre1_with_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "828ac0c69995"
+  },
+  "gr_nyushi_pre1_with_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "00881f2831fc"
+  },
+  "gr_nyushi_pre1_with_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "99ffc09f3829"
+  },
+  "gr_nyushi_pre1_with_07": {
+   "exam": "gk-5",
+   "format": "error",
+   "read": "99afd012ed4c"
+  },
+  "gr_nyushi_pre1_with_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "d0f781703757"
+  },
+  "gr_nyushi_pre1_with_09": {
+   "exam": "tk-4",
+   "format": "dialogue",
+   "read": "09de959b911c"
+  },
+  "gr_nyushi_pre1_with_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "1c5966e0bb35"
+  },
+  "gr_nyushi_pre1_chainrel_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "705085789f8c"
+  },
+  "gr_nyushi_pre1_chainrel_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "9b70d56b125c"
+  },
+  "gr_nyushi_pre1_chainrel_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "154601ed1201"
+  },
+  "gr_nyushi_pre1_chainrel_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "2f9045c926a8"
+  },
+  "gr_nyushi_pre1_chainrel_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "498cb974520d"
+  },
+  "gr_nyushi_pre1_chainrel_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "8dbc28720dbe"
+  },
+  "gr_nyushi_pre1_chainrel_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "25a1c5f9ea3e"
+  },
+  "gr_nyushi_pre1_chainrel_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "99ddb5e4cdb9"
+  },
+  "gr_nyushi_pre1_chainrel_09": {
+   "exam": "cb-1",
+   "format": "dialogue",
+   "read": "7dec2dc39785"
+  },
+  "gr_nyushi_pre1_chainrel_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "9c4900fedc1f"
+  },
+  "gr_nyushi_pre1_compound_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "981b74061a3f"
+  },
+  "gr_nyushi_pre1_compound_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "f8407463e908"
+  },
+  "gr_nyushi_pre1_compound_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "f57f4b9ad309"
+  },
+  "gr_nyushi_pre1_compound_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "73f01970b6ea"
+  },
+  "gr_nyushi_pre1_compound_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "2d8102382f97"
+  },
+  "gr_nyushi_pre1_compound_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "9d0ae82536bd"
+  },
+  "gr_nyushi_pre1_compound_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "e626739ac8c8"
+  },
+  "gr_nyushi_pre1_compound_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "2730596d9008"
+  },
+  "gr_nyushi_pre1_compound_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "8fe5ea0b3fc6"
+  },
+  "gr_nyushi_pre1_compound_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "9bbdb065f785"
+  },
+  "gr_nyushi_pre1_whatever_01": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "f93fc9796c4c"
+  },
+  "gr_nyushi_pre1_whatever_02": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "866eca06d10e"
+  },
+  "gr_nyushi_pre1_whatever_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "c598dac01b73"
+  },
+  "gr_nyushi_pre1_whatever_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "50616c8401b5"
+  },
+  "gr_nyushi_pre1_whatever_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "ae453b3eab3d"
+  },
+  "gr_nyushi_pre1_whatever_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "09363b411cac"
+  },
+  "gr_nyushi_pre1_whatever_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "879e47f978fe"
+  },
+  "gr_nyushi_pre1_whatever_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "428429a0a1e9"
+  },
+  "gr_nyushi_pre1_whatever_09": {
+   "exam": "c5-2",
+   "format": "dialogue",
+   "read": "fcb6682d91de"
+  },
+  "gr_nyushi_pre1_whatever_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "d035b31ff8f2"
+  },
+  "gr_nyushi_pre1_nounclause_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "26467a023d8a"
+  },
+  "gr_nyushi_pre1_nounclause_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "7408690c3c5e"
+  },
+  "gr_nyushi_pre1_nounclause_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "42b40de0e8df"
+  },
+  "gr_nyushi_pre1_nounclause_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "d05f42162b26"
+  },
+  "gr_nyushi_pre1_nounclause_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "5f804c0605ec"
+  },
+  "gr_nyushi_pre1_nounclause_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "7f85d6447918"
+  },
+  "gr_nyushi_pre1_nounclause_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "ea744211c980"
+  },
+  "gr_nyushi_pre1_nounclause_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "2ae25277be51"
+  },
+  "gr_nyushi_pre1_nounclause_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "a5403e64cb9e"
+  },
+  "gr_nyushi_pre1_nounclause_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "5abc0df1e318"
+  },
+  "gr_nyushi_pre1_apposition_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "e20c5bdab025"
+  },
+  "gr_nyushi_pre1_apposition_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "a99b656ab86a"
+  },
+  "gr_nyushi_pre1_apposition_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "e151107a7d78"
+  },
+  "gr_nyushi_pre1_apposition_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "0a98d8f0e799"
+  },
+  "gr_nyushi_pre1_apposition_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "41ffd3156345"
+  },
+  "gr_nyushi_pre1_apposition_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "9d0ded42557b"
+  },
+  "gr_nyushi_pre1_apposition_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "a99dea541a00"
+  },
+  "gr_nyushi_pre1_apposition_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "dab0f1f5bc1d"
+  },
+  "gr_nyushi_pre1_apposition_09": {
+   "exam": "ka-2",
+   "format": "dialogue",
+   "read": "abb635388dec"
+  },
+  "gr_nyushi_pre1_apposition_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "e6bfba70decd"
+  },
+  "gr_nyushi_pre1_concession_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "ffd96a100f8b"
+  },
+  "gr_nyushi_pre1_concession_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "21c55c232772"
+  },
+  "gr_nyushi_pre1_concession_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "2209ee498d99"
+  },
+  "gr_nyushi_pre1_concession_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "f735607a3145"
+  },
+  "gr_nyushi_pre1_concession_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "d6271432d359"
+  },
+  "gr_nyushi_pre1_concession_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "f100e272767c"
+  },
+  "gr_nyushi_pre1_concession_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "716d7637912a"
+  },
+  "gr_nyushi_pre1_concession_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "2005a8b210cf"
+  },
+  "gr_nyushi_pre1_concession_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "edf737c1c057"
+  },
+  "gr_nyushi_pre1_concession_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "31213b6e4fb6"
+  },
+  "gr_nyushi_pre1_inversion_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "b8be6beaf483"
+  },
+  "gr_nyushi_pre1_inversion_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "086674f66a6c"
+  },
+  "gr_nyushi_pre1_inversion_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "bea133f34eb9"
+  },
+  "gr_nyushi_pre1_inversion_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "4e8164e98597"
+  },
+  "gr_nyushi_pre1_inversion_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "dd57ae59f437"
+  },
+  "gr_nyushi_pre1_inversion_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "03a0ec06a484"
+  },
+  "gr_nyushi_pre1_inversion_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "5eb549007ab2"
+  },
+  "gr_nyushi_pre1_inversion_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "5ab6669e9a61"
+  },
+  "gr_nyushi_pre1_inversion_09": {
+   "exam": "ri-3",
+   "format": "dialogue",
+   "read": "8c49b8fee154"
+  },
+  "gr_nyushi_pre1_inversion_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "92be5d69116f"
+  },
+  "gr_nyushi_pre1_emphasis_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "2f79ec42d779"
+  },
+  "gr_nyushi_pre1_emphasis_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "4444d841d4b8"
+  },
+  "gr_nyushi_pre1_emphasis_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "002c546cecf8"
+  },
+  "gr_nyushi_pre1_emphasis_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "a9328dcb0283"
+  },
+  "gr_nyushi_pre1_emphasis_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "5831ca8955a6"
+  },
+  "gr_nyushi_pre1_emphasis_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "5eb39470d079"
+  },
+  "gr_nyushi_pre1_emphasis_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "7358eaee076c"
+  },
+  "gr_nyushi_pre1_emphasis_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "4ba0b44abeae"
+  },
+  "gr_nyushi_pre1_emphasis_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "a3049a8d0fb0"
+  },
+  "gr_nyushi_pre1_emphasis_10": {
+   "exam": "ch-3",
+   "format": "common-word",
+   "read": "0a7a24b47782"
+  },
+  "gr_nyushi_pre1_ellipsis_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "2b1eb67272cb"
+  },
+  "gr_nyushi_pre1_ellipsis_02": {
+   "exam": "se-2",
+   "format": "choice",
+   "read": "4d10108b94fe"
+  },
+  "gr_nyushi_pre1_ellipsis_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "9272b1e60b07"
+  },
+  "gr_nyushi_pre1_ellipsis_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "39c2763ab29d"
+  },
+  "gr_nyushi_pre1_ellipsis_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "029f7b41dfe9"
+  },
+  "gr_nyushi_pre1_ellipsis_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "abe7447379fe"
+  },
+  "gr_nyushi_pre1_ellipsis_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "34bb87d3672b"
+  },
+  "gr_nyushi_pre1_ellipsis_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "d0640e03127e"
+  },
+  "gr_nyushi_pre1_ellipsis_09": {
+   "exam": "cg-3",
+   "format": "dialogue",
+   "read": "f69c263bfad5"
+  },
+  "gr_nyushi_pre1_ellipsis_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "c3a4d6cc347a"
+  },
+  "gr_nyushi_pre1_agreement_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "4653be4b7481"
+  },
+  "gr_nyushi_pre1_agreement_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "66139ce78d77"
+  },
+  "gr_nyushi_pre1_agreement_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "5ce49e6e749a"
+  },
+  "gr_nyushi_pre1_agreement_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "72ed16bae0aa"
+  },
+  "gr_nyushi_pre1_agreement_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "2a8b89f5a375"
+  },
+  "gr_nyushi_pre1_agreement_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "f65c35957a46"
+  },
+  "gr_nyushi_pre1_agreement_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "2f267aff04d8"
+  },
+  "gr_nyushi_pre1_agreement_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "8059b6e022b9"
+  },
+  "gr_nyushi_pre1_agreement_09": {
+   "exam": "tk-4",
+   "format": "dialogue",
+   "read": "87b5ab5bde1f"
+  },
+  "gr_nyushi_pre1_agreement_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "13217de34657"
+  },
+  "gr_nyushi_pre1_comparison_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "bec37de22752"
+  },
+  "gr_nyushi_pre1_comparison_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "7ffc8d0a0b97"
+  },
+  "gr_nyushi_pre1_comparison_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "5aca83d41a0f"
+  },
+  "gr_nyushi_pre1_comparison_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "14122531383a"
+  },
+  "gr_nyushi_pre1_comparison_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "db21f34e7609"
+  },
+  "gr_nyushi_pre1_comparison_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "3a3faf62633e"
+  },
+  "gr_nyushi_pre1_comparison_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "55e9e967e801"
+  },
+  "gr_nyushi_pre1_comparison_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "3a2f61969151"
+  },
+  "gr_nyushi_pre1_comparison_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "1d6ef5feed08"
+  },
+  "gr_nyushi_pre1_comparison_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "d719c5745697"
+  },
+  "gr_nyushi_pre1_whale_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "5e6ed12efcb9"
+  },
+  "gr_nyushi_pre1_whale_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "e8e497341f49"
+  },
+  "gr_nyushi_pre1_whale_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "968403ec4b44"
+  },
+  "gr_nyushi_pre1_whale_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "317ff81b22b5"
+  },
+  "gr_nyushi_pre1_whale_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "e02568e59eb6"
+  },
+  "gr_nyushi_pre1_whale_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "b949be7650f2"
+  },
+  "gr_nyushi_pre1_whale_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "889d8f865535"
+  },
+  "gr_nyushi_pre1_whale_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "d96add243236"
+  },
+  "gr_nyushi_pre1_whale_09": {
+   "exam": "c5-2",
+   "format": "dialogue",
+   "read": "73ac864b53f7"
+  },
+  "gr_nyushi_pre1_whale_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "b61dd53407bc"
+  },
+  "gr_nyushi_pre1_prep_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "63e9c27740ac"
+  },
+  "gr_nyushi_pre1_prep_02": {
+   "exam": "ch-5",
+   "format": "choice",
+   "read": "42f70cf79a73"
+  },
+  "gr_nyushi_pre1_prep_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "30028fe52a75"
+  },
+  "gr_nyushi_pre1_prep_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "2763cd7d23b6"
+  },
+  "gr_nyushi_pre1_prep_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "040ce46f8637"
+  },
+  "gr_nyushi_pre1_prep_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "3fc55f713ab2"
+  },
+  "gr_nyushi_pre1_prep_07": {
+   "exam": "ch-6",
+   "format": "error",
+   "read": "d1c77768d3e5"
+  },
+  "gr_nyushi_pre1_prep_08": {
+   "exam": "ch-3",
+   "format": "common-word",
+   "read": "c085c3b804c5"
+  },
+  "gr_nyushi_pre1_prep_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "7b866b3ae21e"
+  },
+  "gr_nyushi_pre1_prep_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "decee8c18606"
+  },
+  "gr_nyushi_1_tense_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "701623106572"
+  },
+  "gr_nyushi_1_tense_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "b78bedaf5553"
+  },
+  "gr_nyushi_1_tense_03": {
+   "exam": "cs-4",
+   "format": "usage",
+   "read": "f2ba3ea76a93"
+  },
+  "gr_nyushi_1_tense_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "b04d75d8d491"
+  },
+  "gr_nyushi_1_tense_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "5df9a2cb9a99"
+  },
+  "gr_nyushi_1_tense_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "215329b5576c"
+  },
+  "gr_nyushi_1_tense_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "35953a490109"
+  },
+  "gr_nyushi_1_tense_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "d2afdd9bad8f"
+  },
+  "gr_nyushi_1_tense_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "c6dbb3ea3046"
+  },
+  "gr_nyushi_1_tense_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "ea9af2691b48"
+  },
+  "gr_nyushi_1_hedging_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "fcd1d01caca6"
+  },
+  "gr_nyushi_1_hedging_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "6674d4b6bcca"
+  },
+  "gr_nyushi_1_hedging_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "c50af8474360"
+  },
+  "gr_nyushi_1_hedging_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "4da35f5bdac7"
+  },
+  "gr_nyushi_1_hedging_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "aac8f18f6af1"
+  },
+  "gr_nyushi_1_hedging_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "a94b04f17bf4"
+  },
+  "gr_nyushi_1_hedging_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "64ca083b4969"
+  },
+  "gr_nyushi_1_hedging_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "52df68cea0d5"
+  },
+  "gr_nyushi_1_hedging_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "902796ee2938"
+  },
+  "gr_nyushi_1_hedging_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "3c517f64abd3"
+  },
+  "gr_nyushi_1_subjunctive_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "d9fc7e564279"
+  },
+  "gr_nyushi_1_subjunctive_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "d7eb24d55445"
+  },
+  "gr_nyushi_1_subjunctive_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "a48d53fc89bc"
+  },
+  "gr_nyushi_1_subjunctive_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "6f52cb5b9eb2"
+  },
+  "gr_nyushi_1_subjunctive_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "e5c31a33ec37"
+  },
+  "gr_nyushi_1_subjunctive_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "bbc1ab868c3b"
+  },
+  "gr_nyushi_1_subjunctive_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "7bddf6b54f75"
+  },
+  "gr_nyushi_1_subjunctive_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "50fae23f0ca5"
+  },
+  "gr_nyushi_1_subjunctive_09": {
+   "exam": "ri-3",
+   "format": "dialogue",
+   "read": "87b22d7dde3e"
+  },
+  "gr_nyushi_1_subjunctive_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "0a0f18551e93"
+  },
+  "gr_nyushi_1_optative_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "c41ac26b9718"
+  },
+  "gr_nyushi_1_optative_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "de4617f7bdae"
+  },
+  "gr_nyushi_1_optative_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "bd552d49a0a5"
+  },
+  "gr_nyushi_1_optative_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "cc3567a38ea8"
+  },
+  "gr_nyushi_1_optative_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "5424a936fdc0"
+  },
+  "gr_nyushi_1_optative_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "068d4dcd0fe9"
+  },
+  "gr_nyushi_1_optative_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "0869c8f1d55d"
+  },
+  "gr_nyushi_1_optative_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "e65cc329c505"
+  },
+  "gr_nyushi_1_optative_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "1d32f44ced04"
+  },
+  "gr_nyushi_1_optative_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "8f055260f500"
+  },
+  "gr_nyushi_1_inversion_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "54beaac12480"
+  },
+  "gr_nyushi_1_inversion_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "716db2f7e3cf"
+  },
+  "gr_nyushi_1_inversion_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "35d49a3cc637"
+  },
+  "gr_nyushi_1_inversion_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "d91fa82b74ea"
+  },
+  "gr_nyushi_1_inversion_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "788a45164fd2"
+  },
+  "gr_nyushi_1_inversion_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "379386d319a0"
+  },
+  "gr_nyushi_1_inversion_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "deb70dc83529"
+  },
+  "gr_nyushi_1_inversion_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "79203f26fded"
+  },
+  "gr_nyushi_1_inversion_09": {
+   "exam": "cb-1",
+   "format": "dialogue",
+   "read": "61b4e30a0e37"
+  },
+  "gr_nyushi_1_inversion_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "081e79c661ad"
+  },
+  "gr_nyushi_1_emphasis_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "7f5daa0fc623"
+  },
+  "gr_nyushi_1_emphasis_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "4e32899fea27"
+  },
+  "gr_nyushi_1_emphasis_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "531200bc8c06"
+  },
+  "gr_nyushi_1_emphasis_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "4d3610e19bb4"
+  },
+  "gr_nyushi_1_emphasis_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "f596cc7b617f"
+  },
+  "gr_nyushi_1_emphasis_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "54d74214d3b1"
+  },
+  "gr_nyushi_1_emphasis_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "340364a48fba"
+  },
+  "gr_nyushi_1_emphasis_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "89250a10e585"
+  },
+  "gr_nyushi_1_emphasis_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "4ec8baf2c452"
+  },
+  "gr_nyushi_1_emphasis_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "8278ba4386b3"
+  },
+  "gr_nyushi_1_relapp_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "514aae27cea9"
+  },
+  "gr_nyushi_1_relapp_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "5ad9b66e2bea"
+  },
+  "gr_nyushi_1_relapp_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "c11dbb0a0710"
+  },
+  "gr_nyushi_1_relapp_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "a033a8815dad"
+  },
+  "gr_nyushi_1_relapp_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "fd5746964b71"
+  },
+  "gr_nyushi_1_relapp_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "35141ebf4576"
+  },
+  "gr_nyushi_1_relapp_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "268f697d3a4e"
+  },
+  "gr_nyushi_1_relapp_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "c0129a0c8da9"
+  },
+  "gr_nyushi_1_relapp_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "46045c84ca9d"
+  },
+  "gr_nyushi_1_relapp_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "a042365e44d3"
+  },
+  "gr_nyushi_1_comparison_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "902b0662f60f"
+  },
+  "gr_nyushi_1_comparison_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "ea97b00292b6"
+  },
+  "gr_nyushi_1_comparison_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "3314881a3c85"
+  },
+  "gr_nyushi_1_comparison_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "e6d7472ea550"
+  },
+  "gr_nyushi_1_comparison_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "0fc96ecd5fb8"
+  },
+  "gr_nyushi_1_comparison_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "6ab4520cd5ab"
+  },
+  "gr_nyushi_1_comparison_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "277c50918126"
+  },
+  "gr_nyushi_1_comparison_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "79ab89d55a80"
+  },
+  "gr_nyushi_1_comparison_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "e7f1c7933231"
+  },
+  "gr_nyushi_1_comparison_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "4e46dabf540f"
+  },
+  "gr_nyushi_1_agreement_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "2f7eb0a53584"
+  },
+  "gr_nyushi_1_agreement_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "9268dd2e5f26"
+  },
+  "gr_nyushi_1_agreement_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "2b41a7349ef5"
+  },
+  "gr_nyushi_1_agreement_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "11bcae7f380e"
+  },
+  "gr_nyushi_1_agreement_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "879136bbbd23"
+  },
+  "gr_nyushi_1_agreement_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "88e1ae52dc51"
+  },
+  "gr_nyushi_1_agreement_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "28e3f2b27de2"
+  },
+  "gr_nyushi_1_agreement_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "7f3f7880b47d"
+  },
+  "gr_nyushi_1_agreement_09": {
+   "exam": "tk-4",
+   "format": "dialogue",
+   "read": "5afc5da38022"
+  },
+  "gr_nyushi_1_agreement_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "d5561ea00414"
+  },
+  "gr_nyushi_1_determiners_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "7b0c4a4f8af7"
+  },
+  "gr_nyushi_1_determiners_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "fa3b3535ed4a"
+  },
+  "gr_nyushi_1_determiners_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "e2dabae871bd"
+  },
+  "gr_nyushi_1_determiners_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "2f484552a5d8"
+  },
+  "gr_nyushi_1_determiners_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "e8db39837e8f"
+  },
+  "gr_nyushi_1_determiners_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "787356ec0419"
+  },
+  "gr_nyushi_1_determiners_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "d7d02f877ab7"
+  },
+  "gr_nyushi_1_determiners_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "1c0ab36e6e16"
+  },
+  "gr_nyushi_1_determiners_09": {
+   "exam": "se-4",
+   "format": "dialogue",
+   "read": "5bca6d058b02"
+  },
+  "gr_nyushi_1_determiners_10": {
+   "exam": "ai-5",
+   "format": "form",
+   "read": "a1b2183e5b14"
+  },
+  "gr_nyushi_1_ellipsis_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "87a447b8d836"
+  },
+  "gr_nyushi_1_ellipsis_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "334890343d1f"
+  },
+  "gr_nyushi_1_ellipsis_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "06d02b687ef1"
+  },
+  "gr_nyushi_1_ellipsis_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "ec36217a381f"
+  },
+  "gr_nyushi_1_ellipsis_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "98e4a58df638"
+  },
+  "gr_nyushi_1_ellipsis_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "56912e729358"
+  },
+  "gr_nyushi_1_ellipsis_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "3ec49b26771b"
+  },
+  "gr_nyushi_1_ellipsis_08": {
+   "exam": "cr-4",
+   "format": "rewrite",
+   "read": "90c7cb8b8aa9"
+  },
+  "gr_nyushi_1_ellipsis_09": {
+   "exam": "ri-3",
+   "format": "dialogue",
+   "read": "a06cec248d08"
+  },
+  "gr_nyushi_1_ellipsis_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "1aa654e11d79"
+  },
+  "gr_nyushi_1_usage_01": {
+   "exam": "c5-1",
+   "format": "choice",
+   "read": "9d4d39bf98b8"
+  },
+  "gr_nyushi_1_usage_02": {
+   "exam": "cr-2",
+   "format": "choice",
+   "read": "c96987a3d780"
+  },
+  "gr_nyushi_1_usage_03": {
+   "exam": "ri-4",
+   "format": "usage",
+   "read": "13b6dbb70f97"
+  },
+  "gr_nyushi_1_usage_04": {
+   "exam": "ch-4",
+   "format": "word-order",
+   "read": "c2f63dc9e1cd"
+  },
+  "gr_nyushi_1_usage_05": {
+   "exam": "cb-2",
+   "format": "word-order",
+   "read": "a4dc9c57579a"
+  },
+  "gr_nyushi_1_usage_06": {
+   "exam": "c5-3",
+   "format": "error",
+   "read": "586d3631efc5"
+  },
+  "gr_nyushi_1_usage_07": {
+   "exam": "cb-3",
+   "format": "error",
+   "read": "103c343dead5"
+  },
+  "gr_nyushi_1_usage_08": {
+   "exam": "ch-3",
+   "format": "common-word",
+   "read": "35d7e1ba8ed1"
+  },
+  "gr_nyushi_1_usage_09": {
+   "exam": "ri-3",
+   "format": "dialogue",
+   "read": "276de1fdaf47"
+  },
+  "gr_nyushi_1_usage_10": {
+   "exam": "ai-4",
+   "format": "form",
+   "read": "20dc4ec65287"
+  }
+ }
+}

@@ -47,12 +47,13 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'This is the first time のあとは現在完了／研究を完了するは complete the study／意見の一致が生まれるは emerge。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'This is the first time のあとは現在完了／研究を完了するは complete the study／意見の一致が生まれるは emerge／まもなく〜するは It will not be long before。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This is the first time I have visited this city.', '私がこの都市を訪れたのは、これが初めてです。'],
           ['By next spring, the team will have completed the study.', '来年の春までに、チームは研究を完了しているでしょう。'],
           ['Experts have studied the problem for decades, but no consensus has emerged.', '専門家たちは何十年もその問題を研究してきましたが、意見の一致は生まれていません。'],
+          ['It will not be long before the snow melts.', 'まもなく雪がとけるでしょう。', { long: '長い時間（It will not be long before で「まもなく〜する」）' }],
         ],
       },
     ],
@@ -116,12 +117,13 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'need not have＋過去分詞／控えめに述べる suggest／誤解するは misunderstand。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'need not have＋過去分詞／控えめに述べる suggest／誤解するは misunderstand／〜しそうにないは be unlikely to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The letter need not have been so long; a note would have sufficed.', 'その手紙はあれほど長くする必要はなかったのに。短いメモで十分でした。'],
           ['The findings suggest that the policy may reduce inequality.', 'その調査結果は、その政策が不平等を減らす可能性を示唆しています。'],
           ['Given the noise, he may well have misunderstood the question.', 'さわがしかったことを考えると、彼が質問を誤解したのももっともです。'],
+          ['The rumor is unlikely to be true.', 'そのうわさは本当ではなさそうです。'],
         ],
       },
     ],
@@ -193,12 +195,13 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'It is essential that の中は原形／Were I to do の倒置／It is high time＋過去形。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'It is essential that の中は原形／Were I to do の倒置／It is high time＋過去形／まるで〜のようには as though。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['It is essential that every student be present at the ceremony.', 'すべての生徒が式典に出席していることが不可欠です。'],
           ['Were I to start over, I would choose another field.', '一からやり直すとしたら、私は別の分野を選ぶでしょう。'],
           ['It is high time the old rule was reconsidered.', 'その古い規則はそろそろ見直されてよいころです。'],
+          ['He treats me as though I were a child.', '彼は、まるで私が子どもであるかのように扱います。', { as: 'as though で「まるで〜のように」', though: 'as though で「まるで〜のように」' }],
         ],
       },
     ],
@@ -255,12 +258,13 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '祈願の May は文の先頭／Long live は原形のまま／God bless も原形。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '祈願の May は文の先頭／Long live は原形のまま／God bless も原形／願いを表す may 主語 のうしろは動詞の原形。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['May you both be happy together!', 'お二人がともに幸せでありますように。'],
           ['Long live the queen!', '女王万歳。'],
           ['God bless you and your family!', 'あなたとご家族に神の祝福がありますように。'],
+          ['May you succeed in all your efforts!', 'あなたの努力がすべて実りますように。', { may: '（願いを表して）〜しますように' }],
         ],
       },
     ],
@@ -329,12 +333,13 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '決して〜ないは on no account／規模は scale／公表するは disclose。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '決して〜ないは on no account／規模は scale／公表するは disclose／決して〜ないは in no case。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['On no account should visitors enter this area.', 'どんなことがあっても訪問者はこの区域に入ってはいけません。'],
           ['Only when the audit ended did the scale of the damage become clear.', '監査が終わって初めて、被害の規模がはっきりしました。'],
           ['On no account should such records be disclosed.', 'そのような記録を決して公表してはいけません。'],
+          ['In no case should this information be made public.', 'どんな場合でも、この情報を公にしてはいけません。', { case: '場合（in no case で「どんな場合でも〜ない」）', made: 'make public で「公にする」', no: '（in no case で）どんな場合でも〜ない' }],
         ],
       },
     ],
@@ -384,12 +389,13 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '名詞を強めるのは the very／欠けていることは the lack of／反対するは object to。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '名詞を強めるのは the very／欠けていることは the lack of／反対するは object to／決して〜ないは far from。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['That is the very thing I wanted to ask about.', 'それこそ、私が聞きたかったことです。'],
           ['It was the lack of evidence that weakened the report.', 'その報告書を弱めたのは、証拠の欠如でした。'],
           ['What the board objects to is not the cost but the timing.', '理事会が反対しているのは、費用ではなく時期です。'],
+          ['His explanation was far from satisfactory.', '彼の説明は、満足できるものからはほど遠いものでした。', { far: 'far from で「〜からほど遠い・決して〜ない」' }],
         ],
       },
     ],
@@ -445,12 +451,13 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'what little＋名詞／どの程度かは the extent to which／危険を挙げるは list risks。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'what little＋名詞／どの程度かは the extent to which／危険を挙げるは list risks／〜するような…は such … as。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['What little money remained was spent on repairs.', 'わずかに残っていたお金は、すべて修理に使われました。'],
           ['The extent to which the rules were ignored remains unclear.', '規則がどの程度無視されたのかは、はっきりしないままです。'],
           ['The paper lists twelve risks, several of which are avoidable.', 'その論文は12の危険を挙げており、そのうちいくつかは避けられます。'],
+          ['Such books as you need are in the library.', 'あなたが必要とするような本は、図書館にあります。', { as: '（関係代名詞）such 〜 as … で「…するような〜」' }],
         ],
       },
     ],
@@ -510,12 +517,13 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'superior は than ではなく to／all the＋比較級／打ち消しをそろえる no more A than B。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'superior は than ではなく to／all the＋比較級／打ち消しをそろえる no more A than B／BよりAが好きは prefer A to B。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This approach is superior to the previous one in accuracy.', 'この方法は正確さで前の方法より優れています。'],
           ['The loss is all the more painful because it was avoidable.', '避けられたことなので、その損失はなおさらつらいものです。'],
           ['There is no more reason to trust this source than that one.', 'あの情報源を信じる理由がないのと同じで、この情報源を信じる理由もありません。'],
+          ['I prefer reading to watching television.', '私はテレビを見るより本を読むほうが好きです。'],
         ],
       },
     ],
@@ -574,12 +582,13 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '質問が出されるは be raised／身を引くは withdraw from／計画が失敗するは fail。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '質問が出されるは be raised／身を引くは withdraw from／計画が失敗するは fail／多くの〜は many a＋単数名詞。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['A number of questions have been raised at the hearing.', '公聴会では多くの質問が出されました。'],
           ['More than one member has withdrawn from the committee.', '委員会から身を引いた委員は1人ではありません。'],
           ['Many a promising plan has failed without public support.', '有望な計画の多くが、人々の支持がないまま失敗してきました。'],
+          ['Many a student has made this mistake.', '多くの学生がこの間違いをしてきました。', { many: 'many a 〜 で「多くの〜」' }],
         ],
       },
     ],
@@ -633,12 +642,13 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '代案は alternative／利点があるは have advantages／anticipate は前置詞を置かない。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '代案は alternative／利点があるは have advantages／anticipate は前置詞を置かない／1週間おきには every other week。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Each of the alternatives carries a serious risk.', 'どの代案にも深刻な危険があります。'],
           ['Both methods have advantages, but neither is sufficient alone.', 'どちらのやり方にも利点がありますが、どちらも単独では十分ではありません。'],
           ['Few, if any, experts anticipated the sudden change.', '急な変化を予想した専門家は、いたとしてもごくわずかでした。'],
+          ['She visits her parents every other week.', '彼女は1週間おきに両親を訪ねます。', { other: 'every other で「1つおきの」', every: 'every other で「1つおきの」' }],
         ],
       },
     ],
@@ -700,12 +710,13 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '比べる名詞は that / those／提出するは submit／効力を持つは take effect。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '比べる名詞は that / those／提出するは submit／効力を持つは take effect／そのうえは what is more。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The population of this city is larger than that of the capital.', 'この都市の人口は首都の人口より多いです。'],
           ['She promised to submit the form but failed to do so.', '彼女はその書類を提出すると約束しましたが、できませんでした。'],
           ['If approved, the rule will take effect immediately.', '承認されれば、その規則はただちに効力を持ちます。'],
+          ['She is very kind and, what is more, very wise.', '彼女はとても親切で、そのうえとてもかしこいです。', { kind: '親切な', what: 'what is more で「そのうえ」', more: 'what is more で「そのうえ」' }],
         ],
       },
     ],
@@ -805,7 +816,7 @@ export const GRAMMAR_REFERENCE_1 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '持ちこたえるは withstand／〜次第だは be contingent on／光を当てるは shed light on／高めるは enhance／〜の余地があるは be open to。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '持ちこたえるは withstand／〜次第だは be contingent on／光を当てるは shed light on／高めるは enhance／〜の余地があるは be open to／〜を利用するは take advantage of。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The evidence does not withstand close examination.', 'その証拠は綿密な検討に耐えません。'],
@@ -813,6 +824,7 @@ export const GRAMMAR_REFERENCE_1 = [
           ['The article sheds light on a hidden cost.', 'その記事は隠れた費用を明らかにします。'],
           ['The measure is intended to enhance accountability.', 'その措置は説明責任を高めることを意図しています。'],
           ['The claim is open to challenge.', 'その主張には異議を唱える余地があります。'],
+          ['I must take advantage of this chance to study abroad.', '私は留学するこの機会を生かさなければなりません。', { take: 'take advantage of で「〜を利用する・生かす」', advantage: 'take advantage of で「〜を利用する・生かす」' }],
         ],
       },
     ],

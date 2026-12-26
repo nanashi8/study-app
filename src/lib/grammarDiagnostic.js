@@ -100,6 +100,8 @@ export function pickGrammarDiagnosticQuestion(unit, { attempt = 0, seed = null, 
   const score = (item) => [
     counts.get(item.id) ?? 0,
     patterns.has(grammarVariationKey(item)) ? 1 : 0,
+    // 種を持たない前の版の途中の回は、入試をもとにした問題を足す前と同じ問題で続ける。
+    seed == null && item.formatSource === 'grammar-exam' ? 1 : 0,
     grammarQuestionType(item) === 'choice' ? 0 : 1,
     srs[item.id] ? 1 : 0,
     seed == null ? mix(`${attempt}:${slot}:${item.id}`) : scatter(mix(`${seed}:${attempt}:${slot}:${item.id}`)),

@@ -69,12 +69,13 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '出身は be動詞＋from／遅れるは be動詞＋late for／準備ができているは be動詞＋ready for。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '出身は be動詞＋from／遅れるは be動詞＋late for／準備ができているは be動詞＋ready for／得意だは be good at。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['My parents are from Okinawa.', '両親は沖縄の出身です。'],
           ['My brother is always late for dinner.', '兄はいつも夕食に遅れます。'],
           ['We are ready for the school festival.', '私たちは学園祭の準備ができています。'],
+          ['Aya is good at playing the guitar.', 'アヤはギターをひくのが上手です。', { playing: '（楽器を）ひくこと' }],
         ],
       },
     ],
@@ -165,13 +166,14 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '宿題をするは do one’s homework／写真を撮るは take a picture／英語を勉強するは study English／歯をみがくは brush one’s teeth。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '宿題をするは do one’s homework／写真を撮るは take a picture／英語を勉強するは study English／歯をみがくは brush one’s teeth／行事があるは have。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I do my homework after dinner.', '私は夕食後に宿題をします。'],
           ['Please take a picture of our class.', '私たちのクラスの写真を撮ってください。'],
           ['We study English after lunch.', '私たちは昼食後に英語を勉強します。'],
           ['Tom brushes his teeth before bed.', 'トムは寝る前に歯を磨きます。'],
+          ['We have a school festival in October.', '私たちの学校では10月に文化祭があります。', { school: '学校の' }],
         ],
       },
     ],
@@ -243,12 +245,13 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'まったく〜ないは not ... at all／起きるは get up／シャワーを浴びるは take a shower。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'まったく〜ないは not ... at all／起きるは get up／シャワーを浴びるは take a shower／朝食を食べるは have breakfast。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I do not like natto at all.', '私は納豆がまったく好きではありません。'],
           ['My sister does not get up early on Sundays.', '姉は日曜日には早く起きません。'],
           ['Do you take a shower in the morning?', 'あなたは朝にシャワーを浴びますか。'],
+          ['Do you have breakfast every morning?', 'あなたは毎朝、朝食を食べますか。'],
         ],
       },
     ],
@@ -334,12 +337,13 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '数えられる名詞の数は How many／液体は a glass of で数える／2つで1組の物は a pair of。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '数えられる名詞の数は How many／液体は a glass of で数える／2つで1組の物は a pair of／牛乳は two glasses of で数える。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['How many eggs do we need for the cake?', 'そのケーキには卵がいくつ必要ですか。'],
           ['I drink a glass of milk every morning.', '私は毎朝コップ1杯の牛乳を飲みます。'],
           ['I need a pair of shoes for the trip.', '私は旅行のために靴が1足必要です。'],
+          ['I drink two glasses of milk every day.', '私は毎日牛乳をコップ2はい飲みます。', { glasses: 'コップ・（a glass of で）コップ1杯の' }],
         ],
       },
     ],
@@ -421,12 +425,13 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '楽器は play the ＋楽器／食事の名前に冠詞は付けない／go to school は冠詞を付けない。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '楽器は play the ＋楽器／食事の名前に冠詞は付けない／go to school は冠詞を付けない／寝るは go to bed。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Emi can play the piano very well.', 'エミはとても上手にピアノをひけます。'],
           ['We have breakfast at seven every morning.', '私たちは毎朝7時に朝食を食べます。'],
           ['My sister goes to school by bike.', '姉は自転車で学校へ通っています。'],
+          ['I usually go to bed at ten.', '私はふつう10時に寝ます。'],
         ],
       },
     ],
@@ -505,12 +510,13 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '教えるは teach／tell は人を直接置く／呼びかけは Excuse me。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '教えるは teach／tell は人を直接置く／呼びかけは Excuse me／私の友だちの1人は a friend of mine。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Our teacher teaches us science on Mondays.', '先生は月曜日に私たちに理科を教えます。'],
           ['Please tell me your phone number.', 'あなたの電話番号を私に教えてください。'],
           ['Excuse me. Is this your notebook?', 'すみません。これはあなたのノートですか。'],
+          ['Tom is a friend of mine.', 'トムは私の友だちの1人です。'],
         ],
       },
     ],
@@ -585,12 +591,13 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '電話で名乗るのは This is 〜／曜日をたずねるのは What day／すすめるときは How about。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '電話で名乗るのは This is 〜／曜日をたずねるのは What day／すすめるときは How about／電話で名乗るは This is 〜.。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Hello. This is Emi speaking.', 'もしもし。こちらはエミです。'],
           ['What day is it today? It is Tuesday.', '今日は何曜日ですか。火曜日です。'],
           ['How about this blue one?', 'この青いのはどうですか。'],
+          ['Hello. This is Ken. Can I speak to Mary?', 'もしもし。ケンです。メアリーと話せますか。', { this: '（電話で）こちらは' }],
         ],
       },
     ],
@@ -676,12 +683,13 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '値段は How much／年齢は How old／回数をたずねるのは How often。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '値段は How much／年齢は How old／回数をたずねるのは How often／どんな種類のは What kind of。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['How much is this cap?', 'この帽子はいくらですか。'],
           ['How old is your brother? He is twelve.', 'あなたの弟は何歳ですか。12歳です。'],
           ['How often do you go to the library? Twice a month.', 'あなたはどのくらいの回数で図書館へ行きますか。月に2回です。'],
+          ['What kind of music do you like?', 'どんな種類の音楽が好きですか。', { kind: '種類' }],
         ],
       },
     ],
@@ -773,12 +781,13 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '学校へ行くは go to school／月の前は in／〜の近くには near。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '学校へ行くは go to school／月の前は in／〜の近くには near／駅に着くは arrive at。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['She goes to school by bus.', '彼女はバスで学校へ行きます。'],
           ['Our school festival is in October.', '私たちの学園祭は10月にあります。'],
           ['My house is near the station.', '私の家は駅の近くにあります。'],
+          ['We arrived at the station at noon.', '私たちは正午に駅に着きました。'],
         ],
       },
     ],
@@ -856,12 +865,13 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'know は進行形にしない／have は「食べる」なら進行形にできる／夕食を作るは make dinner。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'know は進行形にしない／have は「食べる」なら進行形にできる／夕食を作るは make dinner／おふろに入るは take a bath。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I know his phone number.', '私は彼の電話番号を知っています。'],
           ['They are having lunch in the cafeteria now.', '彼らは今、食堂で昼食を食べています。'],
           ['My mother is making dinner in the kitchen now.', '母は今、台所で夕食を作っています。'],
+          ['My father is taking a bath now.', '父は今おふろに入っています。', { taking: '（ふろに）入っている' }],
         ],
       },
     ],
@@ -925,12 +935,13 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '許可を求める Can I 〜?／手伝うは help＋人＋with／自転車に乗るは ride a bike。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '許可を求める Can I 〜?／手伝うは help＋人＋with／自転車に乗るは ride a bike／聞こえるは hear。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Can I use your eraser? Sure.', 'あなたの消しゴムを使ってもいいですか。いいですよ。'],
           ['Can you help me with my homework?', '宿題を手伝ってくれませんか。'],
           ['My sister can ride a bike very well.', '姉はとても上手に自転車に乗れます。'],
+          ['I can’t hear you. Please speak louder.', 'あなたの声が聞こえません。もっと大きな声で話してください。'],
         ],
       },
     ],
@@ -1007,12 +1018,13 @@ export const GRAMMAR_REFERENCE_5 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '手を洗うは wash one’s hands／シートベルトを締めるは wear a seat belt／あきらめるは give up。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '手を洗うは wash one’s hands／シートベルトを締めるは wear a seat belt／あきらめるは give up／ぬぐは take off。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Wash your hands before lunch.', '昼食の前に手を洗いなさい。'],
           ['Always wear your seat belt in the car.', '車の中ではいつもシートベルトを締めなさい。'],
           ['Never give up on your goal.', '決して目標をあきらめないで。'],
+          ['Please take off your shoes here.', 'ここでくつをぬいでください。', { take: 'take off で「（くつなどを）ぬぐ」', off: 'take off で「（くつなどを）ぬぐ」' }],
         ],
       },
     ],

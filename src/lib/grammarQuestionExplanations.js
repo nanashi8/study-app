@@ -60,7 +60,13 @@ export function grammarRuleExplanationFor(item) {
 
 // 語形だけで4択を切れる問題では、解答前の和訳を答えのヒントにしない。
 // それ以外は意味も判断材料になるため、和訳を問題の一部として明示する。
+// 入試の形では、対話文は流れから、書き換えは上の文から答えが決まるので、和訳は答えたあとに出す。
+const CUE_BY_TYPE = Object.freeze({
+  dialogue: false, rewrite: false, form: true, error: true, 'same-usage': true, 'common-word': true,
+})
+
 export function grammarQuestionNeedsMeaningCue(item) {
+  if (item?.questionType in CUE_BY_TYPE) return CUE_BY_TYPE[item.questionType]
   if (typeof item?.meaningCueRequired === 'boolean') return item.meaningCueRequired
   return !choicesAreOneVisibleInflectionFamily(item?.choices ?? [])
 }

@@ -47,13 +47,13 @@
  ],
  "counts": {
   "record": 135,
-  "data-count": 391,
+  "data-count": 392,
   "session-position": 209,
   "result": 154,
   "selection": 44,
-  "list-count": 59,
+  "list-count": 58,
   "figure": 169,
-  "not-shown": 62
+  "not-shown": 63
  },
  "sites": [
   {
@@ -537,6 +537,15 @@
    "kind": "data-count",
    "verdict": "ok",
    "text": "title={`選択肢解説（${choices.length}択すべて）`}"
+  },
+  {
+   "id": "a74a160b3ca4",
+   "file": "src/components/GrammarExamQuestion.jsx",
+   "line": 21,
+   "kind": "not-shown",
+   "kindOverride": "not-shown",
+   "verdict": "ok",
+   "text": "{index < parts.length - 1 && <Blank />}"
   },
   {
    "id": "ad117817b095",
@@ -3324,7 +3333,7 @@
   {
    "id": "fd66d4d3fcf4",
    "file": "src/components/WordOrderExercise.jsx",
-   "line": 174,
+   "line": 177,
    "kind": "session-position",
    "verdict": "ok",
    "text": "aria-label={`${index + 1}番目の語 ${token.word}${"
@@ -3332,7 +3341,7 @@
   {
    "id": "4a64cdfe375c",
    "file": "src/components/WordOrderExercise.jsx",
-   "line": 203,
+   "line": 206,
    "kind": "session-position",
    "verdict": "ok",
    "text": "`${answerTokens.length}番目の${answerTokens.at(-1).word}は、${"
@@ -3420,7 +3429,7 @@
   {
    "id": "ec7937e34588",
    "file": "src/components/WritingExamLayered.jsx",
-   "line": 96,
+   "line": 98,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{item.numbered && <span className=\"pt-1 text-xs font-bold text-ink/55\">{index + 1}</span>}"
@@ -3428,7 +3437,7 @@
   {
    "id": "f915fe94c300",
    "file": "src/components/WritingExamLayered.jsx",
-   "line": 158,
+   "line": 160,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{!item.lead && <span>{index + 1}.</span>}"
@@ -4192,7 +4201,7 @@
   {
    "id": "6412b5f2d7f9",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 214,
+   "line": 216,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4202,7 +4211,7 @@
   {
    "id": "11f98689b79d",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 243,
+   "line": 245,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4212,7 +4221,7 @@
   {
    "id": "049a880796e1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 247,
+   "line": 249,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4222,7 +4231,7 @@
   {
    "id": "c2daf60b806e",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 351,
+   "line": 353,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4232,7 +4241,7 @@
   {
    "id": "63d1375255b1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 356,
+   "line": 358,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4242,7 +4251,7 @@
   {
    "id": "5d338d1a4852",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 401,
+   "line": 403,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4252,7 +4261,7 @@
   {
    "id": "b146eb6f7e46",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 492,
+   "line": 494,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
@@ -4262,7 +4271,7 @@
   {
    "id": "736603c16df8",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 558,
+   "line": 560,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4272,7 +4281,7 @@
   {
    "id": "c8b0c7a2468d",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 600,
+   "line": 607,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4282,7 +4291,7 @@
   {
    "id": "2cfec7a43626",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 684,
+   "line": 691,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
@@ -5180,7 +5189,7 @@
   {
    "id": "5d6f48806299",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 294,
+   "line": 296,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"text-[11px] font-extrabold text-ink/50\">{`本文から抜き出して書く（${lesson.length}字）`}</span>"
@@ -5188,7 +5197,7 @@
   {
    "id": "731bb9b9f613",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 305,
+   "line": 307,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"mt-1 block text-right text-[11px] font-bold text-ink/40\" data-gendai-extract-count>{`${[...typed.replace(/[\\s\\u3000]/gu, '')].length}字`}</span>"
@@ -5196,7 +5205,7 @@
   {
    "id": "ac866f29162c",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 366,
+   "line": 368,
    "kind": "data-count",
    "verdict": "ok",
    "text": "heading: `${GENDAI_CHOICE_LABELS[position]}　${text}`,"
@@ -5204,7 +5213,7 @@
   {
    "id": "09037731af83",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 376,
+   "line": 378,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<legend className=\"sr-only\">{`問${index + 1}`}</legend>"
@@ -5212,7 +5221,7 @@
   {
    "id": "c21d86da4d4e",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 378,
+   "line": 380,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"text-xs font-black text-ink/45\">問{index + 1}</span>"
@@ -5220,7 +5229,7 @@
   {
    "id": "8c711a939c20",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 409,
+   "line": 411,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"shrink-0 font-black\">{GENDAI_CHOICE_LABELS[position]}</span>"
@@ -5228,7 +5237,7 @@
   {
    "id": "005197014cfa",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 449,
+   "line": 451,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{!extract && <ChoiceExplanations title={`選択肢の説明（${rows.length}つすべて）`} name=\"gendai\" rows={rows} />}"
@@ -5236,7 +5245,7 @@
   {
    "id": "113be6ff7f5d",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 703,
+   "line": 705,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -5246,7 +5255,7 @@
   {
    "id": "4cb3bcfaf729",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 763,
+   "line": 765,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"rounded-2xl bg-sky-50 p-3 text-center\" data-gendai-score={`${correctCount}/${lessons.length}`}>"
@@ -5254,7 +5263,7 @@
   {
    "id": "40840d8397f8",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 764,
+   "line": 766,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"font-display text-lg font-extrabold text-sky-800\">{correctCount}/{lessons.length}問 正解</p>"
@@ -5262,7 +5271,7 @@
   {
    "id": "b91c99a9d21b",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 784,
+   "line": 786,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<Button full size=\"lg\" onClick={goToNextQuestion} data-gendai-progress={`${answeredCount}/${lessons.length}`}>"
@@ -5270,7 +5279,7 @@
   {
    "id": "e2ae906e320a",
    "file": "src/screens/GendaiLesson.jsx",
-   "line": 785,
+   "line": 787,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{`まだ答えていない問題へ（${answeredCount}/${lessons.length}問）`}"
@@ -5302,7 +5311,7 @@
   {
    "id": "83b3daae6d22",
    "file": "src/screens/Grammar.jsx",
-   "line": 68,
+   "line": 72,
    "kind": "result",
    "verdict": "ok",
    "text": "const percent = (value) => `${Math.round(value * 100)}%`"
@@ -5310,7 +5319,7 @@
   {
    "id": "d0dab60aee30",
    "file": "src/screens/Grammar.jsx",
-   "line": 153,
+   "line": 157,
    "kind": "data-count",
    "verdict": "ok",
    "text": "aria-label={`${typeMeta.label}・${count}問`}"
@@ -5318,7 +5327,7 @@
   {
    "id": "ac2c74a3b0d6",
    "file": "src/screens/Grammar.jsx",
-   "line": 161,
+   "line": 165,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"block text-[10px] font-bold opacity-60\">{count}問</span>"
@@ -5326,7 +5335,7 @@
   {
    "id": "0c616202eadf",
    "file": "src/screens/Grammar.jsx",
-   "line": 183,
+   "line": 187,
    "kind": "session-position",
    "verdict": "ok",
    "text": ": <span className=\"font-display text-base font-black\">{badge ?? index + 1}</span>}"
@@ -5334,7 +5343,7 @@
   {
    "id": "1770ec3ce68b",
    "file": "src/screens/Grammar.jsx",
-   "line": 193,
+   "line": 197,
    "kind": "record",
    "verdict": "ok",
    "text": "status={items.length ? summarizeSrsItems(items, srs) : null}"
@@ -5342,7 +5351,7 @@
   {
    "id": "022021ab90f1",
    "file": "src/screens/Grammar.jsx",
-   "line": 196,
+   "line": 200,
    "kind": "data-count",
    "verdict": "ok",
    "text": "note={items.length ? undefined : `${typeMeta.short}の問題はありません`}"
@@ -5350,7 +5359,7 @@
   {
    "id": "10def2bd0972",
    "file": "src/screens/Grammar.jsx",
-   "line": 201,
+   "line": 205,
    "kind": "data-count",
    "verdict": "ok",
    "text": "quizAriaLabel={`「${unit.topic}」を${typeMeta.label}でテスト（${items.length}問）`}"
@@ -5358,7 +5367,7 @@
   {
    "id": "e2956ef417ca",
    "file": "src/screens/Grammar.jsx",
-   "line": 228,
+   "line": 232,
    "kind": "data-count",
    "verdict": "ok",
    "text": "subtitle={`${meta.sub}・全${units.length}単元`}"
@@ -5366,7 +5375,7 @@
   {
    "id": "29c0e2b59999",
    "file": "src/screens/Grammar.jsx",
-   "line": 234,
+   "line": 238,
    "kind": "record",
    "verdict": "ok",
    "text": "studyAriaLabel={`英検${meta.label}の文法を${studiedCount === 0 ? 'はじめから' : '続きから'}学習`}"
@@ -5374,7 +5383,7 @@
   {
    "id": "822c57ceebbd",
    "file": "src/screens/Grammar.jsx",
-   "line": 237,
+   "line": 241,
    "kind": "data-count",
    "verdict": "ok",
    "text": "quizAriaLabel={`英検${meta.label}の文法を${typeMeta.label}でテスト（${levelItems.length}問）`}"
@@ -5382,7 +5391,7 @@
   {
    "id": "e757c25dbc20",
    "file": "src/screens/Grammar.jsx",
-   "line": 266,
+   "line": 270,
    "kind": "result",
    "verdict": "ok",
    "text": "const { strand, stats, currentLevel, weakest, untouched, accuracy } = overview"
@@ -5390,7 +5399,7 @@
   {
    "id": "bd70e0ece405",
    "file": "src/screens/Grammar.jsx",
-   "line": 325,
+   "line": 329,
    "kind": "result",
    "verdict": "ok",
    "text": "{stat.answered ? percent(stat.accuracy) : '—'}"
@@ -5398,7 +5407,7 @@
   {
    "id": "5af91a42ad7d",
    "file": "src/screens/Grammar.jsx",
-   "line": 342,
+   "line": 346,
    "kind": "result",
    "verdict": "ok",
    "text": "<>正答率が低い<b className=\"text-rose-700\">{currentMeta.label}（{percent(weakest.accuracy)}）</b>を練習します。</>"
@@ -5406,7 +5415,7 @@
   {
    "id": "7dcd8a05263d",
    "file": "src/screens/Grammar.jsx",
-   "line": 345,
+   "line": 349,
    "kind": "result",
    "verdict": "ok",
    "text": "<b className=\"text-rose-700\">{getLevel(weakest.level).label}（{percent(weakest.accuracy)}）</b>"
@@ -5414,15 +5423,23 @@
   {
    "id": "a4ed6b4a7886",
    "file": "src/screens/Grammar.jsx",
-   "line": 350,
+   "line": 354,
    "kind": "result",
    "verdict": "ok",
    "text": "<>これまでの正答率は<b className=\"text-ink\">{accuracy == null ? '—' : percent(accuracy)}</b>。<b className=\"text-ink\">{currentMeta.label}</b>を練習します。</>"
   },
   {
+   "id": "db03f348373e",
+   "file": "src/screens/Grammar.jsx",
+   "line": 412,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "quizAriaLabel={`${track.label}を${typeMeta.label}でテスト（${items.length}問）`}"
+  },
+  {
    "id": "f8f0fe24a4fc",
    "file": "src/screens/Grammar.jsx",
-   "line": 404,
+   "line": 468,
    "kind": "record",
    "verdict": "ok",
    "text": "? diagnostic.finished ? `弱点 ${diagnostic.counts.weak}単元` : `${diagnostic.answered}/${diagnostic.total}単元`"
@@ -5430,7 +5447,7 @@
   {
    "id": "558c22830d0e",
    "file": "src/screens/Grammar.jsx",
-   "line": 513,
+   "line": 586,
    "kind": "record",
    "verdict": "ok",
    "text": "due={review.dueItems.length}"
@@ -5524,17 +5541,9 @@
    "text": "{row.finished ? `${row.total}単元・正答率 ${Math.round((row.rate ?? 0) * 100)}%` : `途中 ${row.answered}/${row.total}単元`}"
   },
   {
-   "id": "010a7f2b7acc",
-   "file": "src/screens/GrammarQuiz.jsx",
-   "line": 51,
-   "kind": "list-count",
-   "verdict": "ok",
-   "text": "{i < parts.length - 1 && <span className=\"mx-1 inline-block min-w-[2.5em] border-b-2 border-brand-300 align-baseline\">&nbsp;</span>}"
-  },
-  {
    "id": "2a92d8d6732c",
    "file": "src/screens/GrammarQuiz.jsx",
-   "line": 228,
+   "line": 225,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -5542,7 +5551,7 @@
   {
    "id": "2a92d8d6732c-1",
    "file": "src/screens/GrammarQuiz.jsx",
-   "line": 238,
+   "line": 235,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -5550,7 +5559,7 @@
   {
    "id": "50189633be89",
    "file": "src/screens/GrammarQuiz.jsx",
-   "line": 395,
+   "line": 405,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -6102,7 +6111,7 @@
   {
    "id": "494a0af13d06",
    "file": "src/screens/KokugoVocabQuiz.jsx",
-   "line": 197,
+   "line": 196,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"text-6xl\">{percentage >= 80 ? '🏆' : percentage >= 50 ? domain.emoji : '📚'}</div>"
@@ -6110,7 +6119,7 @@
   {
    "id": "02c985148c0a",
    "file": "src/screens/KokugoVocabQuiz.jsx",
-   "line": 201,
+   "line": 200,
    "kind": "result",
    "verdict": "ok",
    "text": "{correctCount} / {total} 正解"
@@ -6118,7 +6127,7 @@
   {
    "id": "0d8a3580ea52",
    "file": "src/screens/KokugoVocabQuiz.jsx",
-   "line": 204,
+   "line": 203,
    "kind": "result",
    "verdict": "ok",
    "text": "正答率 {percentage}%{unknownCount > 0 && `・わからない ${unknownCount}問`}"
@@ -6126,7 +6135,7 @@
   {
    "id": "4c3873d23050",
    "file": "src/screens/KokugoVocabQuiz.jsx",
-   "line": 224,
+   "line": 223,
    "kind": "result",
    "verdict": "ok",
    "text": "<span className=\"block text-[11px] font-bold text-rose-700/65\">{weakIds.length}{domain.unit}</span>"
@@ -6134,7 +6143,7 @@
   {
    "id": "ba50370da3fd",
    "file": "src/screens/KokugoVocabQuiz.jsx",
-   "line": 250,
+   "line": 249,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -6142,7 +6151,7 @@
   {
    "id": "ba50370da3fd-1",
    "file": "src/screens/KokugoVocabQuiz.jsx",
-   "line": 260,
+   "line": 259,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -7199,7 +7208,7 @@
   {
    "id": "288e88338cfc",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 157,
+   "line": 162,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"text-6xl\">{tally.solved === total ? '🏆' : tally.solved * 2 >= total ? '✨' : '📚'}</div>"
@@ -7207,7 +7216,7 @@
   {
    "id": "bbee4fa2eefd",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 160,
+   "line": 165,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"mt-1 font-display text-2xl font-extrabold text-ink\">{`一手もまちがえずに ${tally.solved} / ${total}問`}</p>"
@@ -7215,7 +7224,7 @@
   {
    "id": "f6e25db2be66",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 161,
+   "line": 166,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"mt-1 text-sm font-bold text-ink/55\">{`考えた時間 ${formatSeconds(tally.seconds)}（${answered}問）`}</p>"
@@ -7223,7 +7232,7 @@
   {
    "id": "9c96e667c5be",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 168,
+   "line": 173,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"font-display text-xl font-extrabold text-ink\">{`${count}問`}</p>"
@@ -7231,7 +7240,7 @@
   {
    "id": "7e2602d85355",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 196,
+   "line": 201,
    "kind": "result",
    "verdict": "ok",
    "text": "<Refresh size={17} /> {missedIds.length ? `解き直す（${missedIds.length}問）` : '解き直しなし'}"
@@ -7239,7 +7248,7 @@
   {
    "id": "a14f39f1988c",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 214,
+   "line": 219,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -7247,7 +7256,7 @@
   {
    "id": "a14f39f1988c-1",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 222,
+   "line": 227,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -7255,7 +7264,7 @@
   {
    "id": "3daee2d5bde2",
    "file": "src/screens/MathCalcSolve.jsx",
-   "line": 287,
+   "line": 293,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />"
@@ -7335,7 +7344,7 @@
   {
    "id": "851439be7acb",
    "file": "src/screens/MathExamSolve.jsx",
-   "line": 182,
+   "line": 187,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"text-6xl\">{tally.solved === total ? '🏆' : tally.solved * 2 >= total ? '✨' : '📚'}</div>"
@@ -7343,7 +7352,7 @@
   {
    "id": "c831d36b7c42",
    "file": "src/screens/MathExamSolve.jsx",
-   "line": 185,
+   "line": 190,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"mt-1 font-display text-2xl font-extrabold text-ink\">{`自力で正解 ${tally.solved} / ${total}問`}</p>"
@@ -7351,7 +7360,7 @@
   {
    "id": "756be873b71b",
    "file": "src/screens/MathExamSolve.jsx",
-   "line": 186,
+   "line": 191,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"mt-1 text-sm font-bold text-ink/55\">{`考えた時間 ${formatSeconds(tally.seconds)}（${answered}問）`}</p>"
@@ -7359,7 +7368,7 @@
   {
    "id": "681dcb5d1e78",
    "file": "src/screens/MathExamSolve.jsx",
-   "line": 221,
+   "line": 226,
    "kind": "result",
    "verdict": "ok",
    "text": "<Refresh size={17} /> {missedIds.length ? `解き直す（${missedIds.length}問）` : '解き直しなし'}"
@@ -7367,7 +7376,7 @@
   {
    "id": "1963aeda4c4f",
    "file": "src/screens/MathExamSolve.jsx",
-   "line": 246,
+   "line": 251,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -7375,7 +7384,7 @@
   {
    "id": "1963aeda4c4f-1",
    "file": "src/screens/MathExamSolve.jsx",
-   "line": 254,
+   "line": 259,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -7383,7 +7392,7 @@
   {
    "id": "436fc7f4f5ac",
    "file": "src/screens/MathExamSolve.jsx",
-   "line": 280,
+   "line": 285,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span data-math-exam-stage>{revealIdentity && stage ? `${level.label} ${stage.index}/${stage.total}` : level.label}</span>"
@@ -7391,7 +7400,7 @@
   {
    "id": "764ad434a64e",
    "file": "src/screens/MathExamSolve.jsx",
-   "line": 340,
+   "line": 346,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />"
@@ -8916,7 +8925,7 @@
   {
    "id": "44d9bebff738",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 103,
+   "line": 108,
    "kind": "session-position",
    "verdict": "ok",
    "text": "aria-label={item ? `${position + 1}番目：${item}（押すと外す）` : `${position + 1}番目は空き`}"
@@ -8924,7 +8933,7 @@
   {
    "id": "85ced9d0ab13",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 107,
+   "line": 112,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{position + 1}"
@@ -8932,7 +8941,7 @@
   {
    "id": "9abec918cca0",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 156,
+   "line": 161,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"mt-0.5 block px-1 text-right text-[10px] font-bold text-ink/40\">{`${[...text].length}字`}</span>"
@@ -8940,7 +8949,7 @@
   {
    "id": "260d35182491",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 333,
+   "line": 338,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"text-6xl\">{tally.correct === total ? '🏆' : tally.correct * 2 >= total ? '✨' : '📚'}</div>"
@@ -8948,7 +8957,7 @@
   {
    "id": "2203311098d2",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 336,
+   "line": 341,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"mt-1 font-display text-2xl font-extrabold text-ink\">{`${tally.correct} / ${total}問 正解`}</p>"
@@ -8956,7 +8965,7 @@
   {
    "id": "5edc5f07a038",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 369,
+   "line": 374,
    "kind": "result",
    "verdict": "ok",
    "text": "<Refresh size={17} /> {missedIds.length ? `解き直す（${missedIds.length}問）` : '解き直しなし'}"
@@ -8964,7 +8973,7 @@
   {
    "id": "fff970552b35",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 396,
+   "line": 401,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -8972,7 +8981,7 @@
   {
    "id": "fff970552b35-1",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 404,
+   "line": 409,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -8980,7 +8989,7 @@
   {
    "id": "1b18f8366f52",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 432,
+   "line": 437,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<p className=\"text-[11px] font-extrabold text-ink/45\" data-subject-material-progress>{`資料　設問 ${index + 1}／${deck.length}`}</p>"
@@ -8988,7 +8997,7 @@
   {
    "id": "e15289af6303",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 558,
+   "line": 564,
    "kind": "data-count",
    "verdict": "ok",
    "text": ": `観点 ${question.rubric.length}つのうち ${(record.response?.checks ?? []).filter(Boolean).length}つを書けた。`}"
@@ -8996,7 +9005,7 @@
   {
    "id": "05627adf0f36",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 623,
+   "line": 629,
    "kind": "session-position",
    "verdict": "ok",
    "text": "heading: `${position + 1}. ${item}`,"
@@ -9004,7 +9013,7 @@
   {
    "id": "a71346282829",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 648,
+   "line": 654,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />"
@@ -9741,7 +9750,7 @@
   {
    "id": "dfc120c838c3",
    "file": "src/screens/WritingExam.jsx",
-   "line": 275,
+   "line": 277,
    "kind": "result",
    "verdict": "ok",
    "text": "{correctCount}／{total}問を、型どおりに並べられました"
@@ -9749,7 +9758,7 @@
   {
    "id": "0a17e6630b6d",
    "file": "src/screens/WritingExam.jsx",
-   "line": 296,
+   "line": 298,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{position + 1}"
@@ -9757,7 +9766,7 @@
   {
    "id": "4fbb4196d629",
    "file": "src/screens/WritingExam.jsx",
-   "line": 348,
+   "line": 350,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}/{total}"
@@ -9765,7 +9774,7 @@
   {
    "id": "7f3c46ed7437",
    "file": "src/screens/WritingExam.jsx",
-   "line": 353,
+   "line": 355,
    "kind": "data-count",
    "verdict": "ok",
    "text": "value={(index + (checked ? 1 : 0)) / total}"
@@ -9773,7 +9782,7 @@
   {
    "id": "9db14d31d3f8",
    "file": "src/screens/WritingExam.jsx",
-   "line": 441,
+   "line": 444,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1 >= total ? '結果を見る' : '次の問題へ'}"

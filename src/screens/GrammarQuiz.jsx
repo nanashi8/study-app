@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { shuffle } from '../data/vocab.js'
@@ -20,6 +20,9 @@ import { SpeakButton } from '../components/SpeakButton.jsx'
 import { LongSentenceTranslation } from '../components/LongSentenceTranslation.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { GrammarChoiceExplanations } from '../components/GrammarChoiceExplanations.jsx'
+import { ExamReference } from '../components/ExamReference.jsx'
+import { BlankText, CIRCLED, GrammarExamQuestion, isGrammarExamLayout } from '../components/GrammarExamQuestion.jsx'
+import { GRAMMAR_EXAM_REFERENCES } from '../data/exam-references/english.js'
 import { WordOrderExercise } from '../components/WordOrderExercise.jsx'
 import { isAcceptedAnswer, wordOrderExerciseProps } from '../data/word-order-alternatives.js'
 import { InflectionTableExercise, InflectionTableExplanations } from '../components/InflectionTableExercise.jsx'
@@ -41,17 +44,7 @@ import {
   useUnfinishedSessionRecord,
 } from '../components/QuestionSessionControls.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
-
-// 空所 ___ を下線つきの空欄として表示。
-function renderQuestion(q) {
-  const parts = q.split('___')
-  return parts.map((p, i) => (
-    <span key={i}>
-      {p}
-      {i < parts.length - 1 && <span className="mx-1 inline-block min-w-[2.5em] border-b-2 border-brand-300 align-baseline">&nbsp;</span>}
-    </span>
-  ))
-}
+import { scrollScreenToTop } from '../lib/screenScroll.js'
 
 const EMPTY_ORDER_DRAFT = Object.freeze({ text: '', complete: false })
 
@@ -120,13 +113,26 @@ export function GrammarQuizScreen() {
   const item = deck[i]
   // 教材は4択だが、出題は「3択＋わからない」にそろえる。
   const options = useMemo(
-    () => (item ? shuffle(limitQuizChoices(item.choices ?? [], item.answer, { seed: item.id })) : []),
+    () => {
+      if (!item) return []
+      // 誤りを見つける問題は、4つの下線部を文に出てくる順に全部並べる。
+      if (item.questionType === 'error') return item.choices
+      return shuffle(limitQuizChoices(item.choices ?? [], item.answer, { seed: item.id }))
+    },
     [item?.id], // eslint-disable-line react-hooks/exhaustive-deps
   )
   const patternExamples = useMemo(
     () => samePatternExamplesFor(item),
     [item?.id], // eslint-disable-line react-hooks/exhaustive-deps
   )
+  // 次の問題へ移ったら、問題文の頭から見せる（対話文・書き換え・下線の問題は問題文が長い）。
+  // 画面を開いたとき・戻ったときの位置は AppShell が置くので、問題が変わったときだけ動かす。
+  const shownIndex = useRef(i)
+  useLayoutEffect(() => {
+    if (shownIndex.current === i) return
+    shownIndex.current = i
+    scrollScreenToTop()
+  }, [i])
   // 前に答えてから戻ってきた問題は、答えを選び直せる（並べ替え問題は並べ直せる）。
   const reselectable = useRevisitedAnswer(i, selected !== null)
   // 並べ直しの途中で別の問題へ移ったら、並べ直しはやめて前の答えのまま残す。
@@ -265,9 +271,11 @@ export function GrammarQuizScreen() {
       <div className="flex-1 overflow-y-auto px-4 pb-4">
         <div className="mt-2 rounded-[2rem] bg-white p-6 text-center shadow-card">
           <Chip color={color} className="self-start">{item.topic}・{questionTypeMeta.short}</Chip>
-          <h2 className="mt-3 font-display text-2xl font-extrabold leading-relaxed text-ink">
-            {orderQuestion ? item.q : renderQuestion(item.q)}
-          </h2>
+          {isGrammarExamLayout(item) ? <GrammarExamQuestion item={item} className="mt-3" /> : (
+            <h2 className="mt-3 font-display text-2xl font-extrabold leading-relaxed text-ink">
+              {orderQuestion ? item.q : <BlankText text={item.q} />}
+            </h2>
+          )}
           {needsMeaningCue && (
             <div
               className="mt-3 rounded-xl bg-brand-50 px-3 py-2.5 text-left"
@@ -289,6 +297,7 @@ export function GrammarQuizScreen() {
                   ? '英文と意味の両方に合うのは？'
                   : '空所に入る正しい形は？')}
           </p>
+          <ExamReference name={GRAMMAR_EXAM_REFERENCES[item.examRef]} />
         </div>
 
         {reselectable && !rearranging && !tableQuestion && <ReselectNote className="mt-3" />}
@@ -306,12 +315,13 @@ export function GrammarQuizScreen() {
               <WordOrderExercise
                 key={`${item.id}:${orderAttempt}`}
                 {...wordOrderExerciseProps(item.id, item.answer)}
+                extraWords={item.extraWords}
                 seed={`${item.id}:${orderAttempt}`}
                 initialText={rearranging ? '' : orderDraft.text}
                 checked={answered && !rearranging}
                 onChange={(text, status) => (rearranging
-                  ? setRearrangeDraft({ text, complete: status.complete })
-                  : setOrderDraft({ text, complete: status.complete }))}
+                  ? setRearrangeDraft({ text, complete: status.filled })
+                  : setOrderDraft({ text, complete: status.filled }))}
               />
               {reselectable && !rearranging && (
                 <Button full size="sm" variant="secondary" onClick={rearrange} data-word-order-rearrange>
@@ -338,6 +348,7 @@ export function GrammarQuizScreen() {
                   tone === 'dim' && 'border-transparent bg-paper text-ink/35',
                 )}
               >
+                {questionType === 'error' && <span className="text-brand-500">{CIRCLED[item.choices.indexOf(o)]}</span>}
                 <span className="flex-1 text-english">{o}</span>
                 {tone === 'correct' && <Check size={20} className="text-emerald-600" />}
                 {tone === 'wrong' && <Close size={18} className="text-rose-500" />}
@@ -356,6 +367,14 @@ export function GrammarQuizScreen() {
             <p className={cx('font-display text-lg font-extrabold', isCorrectPick ? 'text-emerald-600' : 'text-rose-500')}>
               {isCorrectPick ? '正解！🎉' : selected === UNKNOWN_CHOICE_ID ? '答えはこちら' : 'ざんねん…'}
             </p>
+            {questionType === 'error' && (
+              <p className="mt-1 text-sm font-bold text-ink/70" data-grammar-correction>
+                {`${CIRCLED[item.choices.indexOf(item.answer)]} `}
+                <span className="text-english line-through decoration-rose-400">{item.answer}</span>
+                {' → '}
+                <span className="text-english font-extrabold text-emerald-700">{item.correction}</span>
+              </p>
+            )}
             {item.sentence && (
               <div className="mt-2 flex items-start gap-2">
                 {item.speech !== false && <SpeakButton text={item.sentence.en} size="sm" />}

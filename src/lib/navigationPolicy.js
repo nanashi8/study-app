@@ -85,12 +85,14 @@ export function completedSessionDestination(params = {}) {
     return { screen: 'dictation', params: {} }
   }
   if (engine === 'grammar' || replayScreen === 'grammarQuiz') {
-    // 文法の入口は1つ。系統のテストからは「単元別」の区分へ戻す。
+    // 文法の入口は1つ。系統のテストからは「単元別」、入試のテストからは「入試」の区分へ戻す。
     return {
       screen: 'grammar',
       params: source.type === 'grammarStrand'
         ? { view: 'strand', strand: source.strandId }
-        : {},
+        : source.type === 'grammarExam'
+          ? { view: 'exam', track: source.track }
+          : {},
     }
   }
 

@@ -150,7 +150,7 @@ const CATALOG = Object.freeze({
   })),
   grammar: adapt('grammar', GRAMMAR_PRACTICE, (item) => ({
     title: item.sentence?.en ?? item.q,
-    subtitle: `${item.topic}｜答え：${item.answer}`,
+    subtitle: `${item.topic}｜答え：${item.correction ? `${item.answer} → ${item.correction}` : item.answer}`,
     detail: grammarRuleExplanationFor(item),
     category: item.topic,
     level: examLevel(item.level),

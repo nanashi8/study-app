@@ -15,6 +15,8 @@ export function shortExamName(name) {
   if (/大学入試センター試験/u.test(name)) return 'センター試験'
   const prefecture = /^(東京都|北海道|(?:京都|大阪)府|.{2,3}?県)(?=.*高等学校)/u.exec(name)
   if (prefecture) return prefecture[1]
+  const highSchool = /^(.+?高)等学校/u.exec(name)
+  if (highSchool) return highSchool[1]
   const university = /^(.+?大)学/u.exec(name)
   if (university) return university[1]
   throw new Error(`短い名前にできない試験：${name}`)
@@ -119,6 +121,13 @@ function writingOrderReferences() {
   return new Map(['guide', 'free'].map((mode) => [mode, joinNames(formats.filter((format) => [mode, 'both'].includes(format.mode)).map((format) => shortExamName(format.exam)))]))
 }
 
+/** 文法の問題がならった大問の鍵 → 入試の名前（問題は examRef に鍵を持つ）。 */
+function grammarReferences() {
+  const { exams, problems } = ledger('grammar-exam-basis')
+  const used = new Set(Object.values(problems).map((entry) => entry.exam))
+  return new Map(Object.entries(exams).filter(([key]) => used.has(key)).map(([key, exam]) => [key, shortExamName(exam.name)]))
+}
+
 /** 名前 → 「まとまり:番号」の並び。ID は「まとまり + 区切り + 番号」。 */
 function foldIds(map, pattern) {
   const groups = new Map()
@@ -150,12 +159,13 @@ export async function buildExamReferences() {
     conversation: conversationReferences(),
     writing: writingReferences(),
     writingOrder: writingOrderReferences(),
+    grammar: grammarReferences(),
   }
   const files = {
     'subjects.js': `${HEAD}// 参考にした入試の名前 → 「単元:問題の番号」の並び。\nexport const SUBJECT_REFERENCE_RANGES = ${table(foldIds(subjects, /^(.+)-q(\d+)$/u))}\n`,
     'math.js': `${HEAD}// 参考にした入試の名前 → 「単元:問題の番号」の並び（mc は入試の計算、mx は入試演習）。\nexport const MATH_REFERENCE_RANGES = ${table(foldIds(new Map([...maps.mathCalc, ...maps.mathExam]), /^(.+)-(\d+)$/u))}\n`,
     'kokugo.js': `${HEAD}// 参考にした入試の名前 → 国語の語彙の ID の並び。\nexport const KOKUGO_REFERENCE_IDS = ${table(groupIds(maps.kokugo))}\n`,
-    'english.js': `${HEAD}// 会話表現の場面・英作文のテーマ・英作文の並べかえの形 → 参考にした入試の名前。\nexport const CONVERSATION_REFERENCES = ${table(Object.fromEntries(maps.conversation))}\nexport const WRITING_THEME_REFERENCES = ${table(Object.fromEntries(maps.writing))}\nexport const WRITING_ORDER_REFERENCES = ${table(Object.fromEntries(maps.writingOrder))}\n`,
+    'english.js': `${HEAD}// 会話表現の場面・英作文のテーマ・英作文の並べかえの形・文法の問題がならった大問 → 参考にした入試の名前。\nexport const CONVERSATION_REFERENCES = ${table(Object.fromEntries(maps.conversation))}\nexport const WRITING_THEME_REFERENCES = ${table(Object.fromEntries(maps.writing))}\nexport const WRITING_ORDER_REFERENCES = ${table(Object.fromEntries(maps.writingOrder))}\nexport const GRAMMAR_EXAM_REFERENCES = ${table(Object.fromEntries(maps.grammar))}\n`,
   }
   return { maps, files, uncredited }
 }

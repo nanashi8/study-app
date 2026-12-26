@@ -1,0 +1,60 @@
+{
+  "id": "2026-12-26-grammar-exam-questions",
+  "title": "英語の文法・語法問題に、入試問題を参考にした問題を十分に拡充する",
+  "asked": [
+    "英語の文法・語法問題に入試問題を参考にしたものを十分に拡充しなさい。不明点は私に確認しなさい。",
+    "（確認への答え）参考にする入試＝高校入試と大学入試の両方",
+    "（確認への答え）足す形式＝足りないものを全て",
+    "（確認への答え）1単元あたりの問題数＝10問ずつ",
+    "（確認への答え）置き場所＝「入試」の区分と各単元の両方"
+  ],
+  "sessions": [
+    "0c3b5624-898e-49cd-8c6d-7d2ecd36dc52"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "exam-basis",
+      "text": "高校入試と大学入試の公開された問題を実際に開いて、文法・語法の問われ方（形式・問う点・学校・年度・大問・URL）を台帳に残し、足りない形式を洗い出す",
+      "population": "足す全問の参考元。全問が台帳の入試に結び付く",
+      "check": "node --test tests/grammar-exam-questions.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "ten-per-unit",
+      "text": "全単元に、入試を参考にした自作の問題を10問以上ずつ足す（文は写さない）",
+      "population": "文法の全127単元・1,270問以上",
+      "check": "node --test tests/grammar-exam-questions.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "all-missing-formats",
+      "text": "今ある3形式（空所の4択・並べかえ・語法）に加え、誤りの指摘・同じ意味への書き換え・対話文の空所と、調べて見つかった足りない形式を全部解けるようにする",
+      "population": "入試の調べで台帳に載せた全形式",
+      "check": "node --test tests/grammar-exam-questions.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "every-question-read",
+      "text": "全問の正解が1つに決まり、誤りの選択肢が成り立たないことを1問ずつ読んで確かめ、全選択肢に説明を付ける",
+      "population": "足した全問と全選択肢",
+      "check": "node --test tests/grammar-exam-questions.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "exam-division-and-units",
+      "text": "文法の画面に「入試」の区分を足して高校入試・大学入試を選んで解け、同じ問題が各単元のテストと実力診断にも出る。参考にした入試の名前を〔参考：◯◯〕で出す",
+      "population": "文法の入口・テスト・答え合わせ・結果・実力診断・学習の一覧・ノートの全画面",
+      "check": "node --test tests/grammar-entry-divisions.test.mjs tests/grammar-exam-screen.test.mjs tests/grammar-diagnostic.test.mjs tests/learning-content-catalog.test.mjs tests/learning-notebook.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "audit-and-publish",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "変更した全ファイルと全教材監査の全工程",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "公開の道具（全教材監査 → push → 公開の処理）の終わり"
+    }
+  ]
+}

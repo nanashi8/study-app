@@ -50,10 +50,11 @@ test('全152ページの英文と和訳・地の文・結び付く問題を読�
   assert.equal(GRAMMAR_REFERENCE_UNITS.length + GRAMMAR_STRAND_REFERENCES.length, 152)
   assert.deepEqual(ledger.counts, {
     pages: 152,
-    pairs: 1_557,
+    // 2026-12-26、入試をもとにした語法127問の例文を足した（requests/2026-12-26-grammar-exam-questions.json）。
+    pairs: 1_557 + 127,
     texts: 2_447,
-    quizSentences: 1_580,
-    usageFocus: 387,
+    quizSentences: 1_580 + 127,
+    usageFocus: 387 + 127,
   })
   assert.deepEqual(
     {
@@ -96,9 +97,9 @@ test('直した和訳・本文・狙い・解説は、直す前に戻ってい�
   }
 })
 
-test('語法問題387問は、参考書の「語と語の決まった結び付き」の例文と英文・和訳とも同じ', () => {
+test('語法問題514問は、参考書の「語と語の決まった結び付き」の例文と英文・和訳とも同じ', () => {
   const usage = GRAMMAR_PRACTICE.filter((item) => grammarQuestionType(item) === 'usage')
-  assert.equal(usage.length, 387)
+  assert.equal(usage.length, 514)
   for (const item of usage) {
     const unit = grammarReferenceFor(item.level, item.topic)
     const point = unit?.points.find((candidate) => candidate.title === '語と語の決まった結び付き')

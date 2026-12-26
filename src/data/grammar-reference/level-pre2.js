@@ -49,12 +49,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '基準より前の経験は had never／食べ終えるは finish／引っ越すは move。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '基準より前の経験は had never／食べ終えるは finish／引っ越すは move／〜を使い切るは run out of。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['She had never seen snow before she came to Japan.', '彼女は日本に来る前、雪を見たことがありませんでした。'],
           ['She had finished lunch before the guests arrived.', '客が着く前に、彼女は昼食を終えていました。'],
           ['He had lived in Osaka for ten years before he moved to Tokyo.', '彼は東京へ引っ越す前、10年間大阪に住んでいました。'],
+          ['By the time we arrived, they had run out of food.', '私たちが着くころには、食べ物はもうなくなっていました。', { run: 'run out of で「〜を使い切る」', out: 'run out of で「〜を使い切る」', by: '〜までに（By the time で「〜するときまでに」）' }],
         ],
       },
     ],
@@ -104,12 +105,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '状態を表す動詞は現在完了／取り組むは work on／始まりの時点は since。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '状態を表す動詞は現在完了／取り組むは work on／始まりの時点は since／損を出すは make a loss。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This bag has belonged to my family for fifty years.', 'このかばんは50年間、私の家族のものです。'],
           ['She has been working on the report since April.', '彼女は4月からずっとその報告書に取り組んでいます。'],
           ['My parents have been waiting since this morning.', '両親は今朝からずっと待ち続けています。'],
+          ['The company has been making a loss for three years.', 'その会社は3年間ずっと赤字を出しています。', { making: 'make a loss で「赤字を出す」', loss: '損失・赤字' }],
         ],
       },
     ],
@@ -160,12 +162,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '過去の状態には used to／よく〜したものだは would often／used to のあとは原形。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '過去の状態には used to／よく〜したものだは would often／used to のあとは原形／〜する習慣があるは be in the habit of 〜ing。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['There used to be a small park here.', '以前はここに小さな公園がありました。'],
           ['When he was a boy, he would often swim in this river.', '彼は少年のころ、よくこの川で泳いだものでした。'],
           ['I used to visit my cousins every winter.', '私は毎年冬にいとこを訪ねたものでした。'],
+          ['My grandfather was in the habit of getting up at five.', '祖父は5時に起きる習慣がありました。', { getting: 'get up で「起きる」', up: 'get up で「起きる」' }],
         ],
       },
     ],
@@ -221,12 +224,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'be used to のあとは動名詞／used to のあとは原形／be used to＋原形は受け身。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'be used to のあとは動名詞／used to のあとは原形／be used to＋原形は受け身／〜に慣れているは be accustomed to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['My father is used to getting up before dawn.', '父は夜明け前に起きることに慣れています。'],
           ['My family used to live near the lake.', '私の家族は以前、湖の近くに住んでいました。'],
           ['This knife is used to cut bread.', 'このナイフはパンを切るために使われます。'],
+          ['I am accustomed to speaking in front of many people.', '私は大勢の前で話すことに慣れています。', { front: 'in front of で「〜の前で」' }],
         ],
       },
     ],
@@ -277,12 +281,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'had better のあとに to は付けない／not は better の後ろ／should より強い忠告。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'had better のあとに to は付けない／not は better の後ろ／should より強い忠告／医者にみてもらうは see a doctor。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['You had better see a doctor today.', '今日は医者にみてもらったほうがいいですよ。'],
           ['You had better not go out alone at night.', '夜に一人で出歩かないほうがいいですよ。'],
           ['You had better study for the test tonight.', '今夜はテストの勉強をしたほうがいいですよ。'],
+          ['You had better see a doctor about that cough.', 'そのせきは医者にみてもらったほうがいいです。', { better: 'had better で「〜したほうがよい」', see: '（医者に）みてもらう' }],
         ],
       },
     ],
@@ -349,12 +354,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'let のあとは原形／物は過去分詞で受ける／知覚動詞＋人＋原形。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'let のあとは原形／物は過去分詞で受ける／知覚動詞＋人＋原形／人に〜させるは get 人 to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Please let me carry your heavy bag.', 'あなたの重いかばんを運ばせてください。'],
           ['I must get this report done by Friday.', '私は金曜日までにこの報告書を仕上げてもらわなければなりません。'],
           ['I heard someone call my name.', 'だれかが私の名前を呼ぶのが聞こえました。'],
+          ['I couldn’t get my son to eat his vegetables.', '息子に野菜を食べさせることができませんでした。', { get: '（get 人 to 〜 で）人に〜させる' }],
         ],
       },
     ],
@@ -422,12 +428,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'ふつうの形容詞には for／人の性質には of／時間がかかるは It takes。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'ふつうの形容詞には for／人の性質には of／時間がかかるは It takes／人が〜するのに時間がかかるは It takes 人 時間 to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['It is hard for me to get up at five.', '私にとって5時に起きるのはつらいです。'],
           ['It was kind of you to help my mother.', '母を助けてくださって親切にどうも。'],
           ['It takes me thirty minutes to finish the report.', '私がその報告書を仕上げるには30分かかります。'],
+          ['It took me two hours to finish the puzzle.', 'そのパズルを終えるのに2時間かかりました。', { took: '（時間が）かかった', puzzle: 'パズル' }],
         ],
       },
     ],
@@ -476,12 +483,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '熱すぎて食べられないは too hot／重すぎて運べないは too heavy／手が届くは reach。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '熱すぎて食べられないは too hot／重すぎて運べないは too heavy／手が届くは reach／〜に足りるお金は enough money for。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This soup is too hot to eat right now.', 'このスープは熱すぎて今は食べられません。'],
           ['The wooden box was too heavy for me to carry.', 'その木の箱は重すぎて、私には運べませんでした。'],
           ['She is tall enough to reach the top shelf.', '彼女はいちばん上のたなに手が届くほど背が高いです。'],
+          ['We don’t have enough money for the trip.', '私たちにはその旅行に足りるお金がありません。', { enough: '十分な' }],
         ],
       },
     ],
@@ -534,12 +542,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'so as not to の語順／目的をつなぐのは so that／目をさまさせるは wake。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'so as not to の語順／目的をつなぐのは so that／目をさまさせるは wake／〜する目的では for the purpose of 〜ing。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['We left early so as not to miss the bus.', '私たちはバスに乗り遅れないように早く出ました。'],
           ['Speak slowly so that everyone can follow you.', 'みんながついていけるように、ゆっくり話してください。'],
           ['She moved quietly in order not to wake the baby.', '彼女は赤ちゃんを起こさないように静かに動きました。'],
+          ['He came to Japan for the purpose of studying music.', '彼は音楽を学ぶ目的で日本に来ました。'],
         ],
       },
     ],
@@ -602,12 +611,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '〜できるは be capable of／〜せずにはいられない／when it comes to＋動名詞。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '〜できるは be capable of／〜せずにはいられない／when it comes to＋動名詞／〜してもむだだは It is no use 〜ing。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['She is capable of solving the problem alone.', '彼女は一人でその問題を解く力があります。'],
           ['I could not help laughing at his joke.', '私は彼の冗談に笑わずにはいられませんでした。'],
           ['When it comes to cooking, Ken is the best in our class.', '料理のこととなると、ケンは私たちのクラスでいちばんです。'],
+          ['It is no use asking him, because he knows nothing about it.', '彼はそのことを何も知らないので、彼に聞いてもむだです。', { use: '役に立つこと（no use 〜ing で「〜してもむだ」）' }],
         ],
       },
     ],
@@ -670,12 +680,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '目的語が「される」側なら過去分詞／look＋分詞で主語の様子／見えている動作は現在分詞。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '目的語が「される」側なら過去分詞／look＋分詞で主語の様子／見えている動作は現在分詞／物事がわくわくさせるは exciting。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['He left the window open all night.', '彼は一晩中、窓を開けたままにしておきました。'],
           ['Naomi looked surprised to see me at the station.', 'ナオミは駅で私に会って驚いた様子でした。'],
           ['I saw two men carrying a piano into the hall.', '私は2人の男性がピアノをホールへ運んでいるのを見ました。'],
+          ['The game was so exciting that no one left early.', 'その試合はとてもわくわくするものだったので、だれも早く帰りませんでした。', { no: '（no one で）だれも〜ない', game: '試合', left: '帰った・去った', one: '（no one で）だれも〜ない' }],
         ],
       },
     ],
@@ -730,12 +741,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '道を歩いていくは walk down the road／風呂に入るは take a bath／寝るは go to bed。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '道を歩いていくは walk down the road／風呂に入るは take a bath／寝るは go to bed／一般的に言えばは generally speaking。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Walking down the road, I found a small shop.', '道を歩いていると、私は小さな店を見つけました。'],
           ['Arriving home, she took a hot bath.', '家に着くと、彼女は熱いふろに入りました。'],
           ['Feeling sleepy, he went straight to bed.', '眠かったので、彼はまっすぐ寝ました。'],
+          ['Generally speaking, Japanese people read fewer newspapers than before.', '一般的に言えば、日本人は以前ほど新聞を読みません。', { speaking: 'generally speaking で「一般的に言えば」', fewer: 'より少ない', before: '以前' }],
         ],
       },
     ],
@@ -801,12 +813,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '生まれるは be born／覚えているは remember／人に伝えるは tell。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '生まれるは be born／覚えているは remember／人に伝えるは tell／その日には on the day。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This is the town where I was born.', 'ここは私が生まれた町です。'],
           ['I still remember the summer when we first met.', '私は今でも、私たちが初めて会った夏を覚えています。'],
           ['Please tell me the reason why you were absent.', 'あなたが欠席した理由を私に教えてください。'],
+          ['I still remember the day on which we first met.', '私たちが初めて会った日を今でも覚えています。'],
         ],
       },
     ],
@@ -856,12 +869,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '開館するは open／〜で有名だは be famous for／こわれるは break down。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '開館するは open／〜で有名だは be famous for／こわれるは break down／おどろきであるは come as a surprise。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This shop, which opened last year, is very popular.', 'この店は去年開店したのですが、とても人気があります。'],
           ['This town, which is famous for its old temples, attracts many visitors.', 'この町は古い寺で有名なのですが、多くの観光客を引きつけています。'],
           ['My laptop, which I bought last year, has already broken down.', '私のノートパソコンは去年買ったのですが、もう故障しました。'],
+          ['He failed the test, which came as a surprise to us.', '彼は試験に落ちましたが、それは私たちにはおどろきでした。', { test: '試験', as: '〜として', surprise: 'おどろき' }],
         ],
       },
     ],
@@ -929,12 +943,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '大切であるは matter／全力を尽くすは do one’s best／〜とちがうは be different from。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '大切であるは matter／全力を尽くすは do one’s best／〜とちがうは be different from／AとBの関係はCとDの関係と同じはA is to B what C is to D。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['What matters most is that you tried your best.', 'いちばん大切なのは、あなたが全力を尽くしたということです。'],
           ['What matters is that you did your best.', '大切なのは、あなたが全力を尽くしたということです。'],
           ['The city is very different from what it was twenty years ago.', 'その都市は20年前とはすっかりちがいます。'],
+          ['Reading is to the mind what exercise is to the body.', '読書と心の関係は、運動と体の関係と同じです。', { reading: '読書', what: '（関係代名詞）A is to B what C is to D で「AとBの関係は、CとDの関係と同じ」' }],
         ],
       },
     ],
@@ -983,12 +998,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '修理するは repair／頼るは depend on／遊ぶは play。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '修理するは repair／頼るは depend on／遊ぶは play／〜に興味があるは be interested in。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This is the tool with which the engine is repaired.', 'これはそのエンジンを修理するのに使う道具です。'],
           ['This is the person on whom we depend in an emergency.', 'これは緊急時に私たちが頼る人です。'],
           ['This is the garden in which children play safely.', 'ここは子どもたちが安全に遊べる庭です。'],
+          ['The topic in which we are interested is space travel.', '私たちが興味を持っている話題は宇宙旅行です。', { space: '宇宙', travel: '旅行' }],
         ],
       },
     ],
@@ -1036,12 +1052,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '〜かどうかは if／〜だろうかと思うは wonder／行き方は the way to。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '〜かどうかは if／〜だろうかと思うは wonder／行き方は the way to／理由を思いめぐらすときは wonder why。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I asked her if she was free on Sunday.', '私は彼女に日曜日はひまかどうかたずねました。'],
           ['I wonder whether it will snow this evening.', '今晩、雪が降るだろうか。'],
           ['Could you tell me the way to the station?', '駅への行き方を教えていただけますか。'],
+          ['I wonder why it takes so long to repair a phone.', 'スマートフォンの修理に、なぜそんなに時間がかかるのだろうと思います。', { takes: '（時間が）かかる', long: '長い時間' }],
         ],
       },
     ],
@@ -1093,12 +1110,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '空を飛ぶは fly／時間があるは have time／仲間に加わるは join。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '空を飛ぶは fly／時間があるは have time／仲間に加わるは join／あなたの立場ならは in your shoes。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['If I had wings, I could fly over the sea.', 'もし翼があれば、海の上を飛べるのに。'],
           ['If I had more time, I would help you.', 'もっと時間があれば、あなたを手伝えるのに。'],
           ['If Ken were free today, he would join us for lunch.', 'もしケンが今日ひまなら、昼食に加わるのに。'],
+          ['If I were in your shoes, I would accept the offer.', 'もし私があなたの立場なら、その申し出を受けるでしょう。', { shoes: '（in your shoes で）あなたの立場', offer: '申し出' }],
         ],
       },
     ],
@@ -1157,12 +1175,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '比較級を強めるのは much・far／だんだん〜は比較級 and 比較級／人口が多いは large。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '比較級を強めるのは much・far／だんだん〜は比較級 and 比較級／人口が多いは large／〜より年上は senior to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This method is far more reliable than the old one.', 'この方法は古い方法よりずっと信頼できます。'],
           ['She felt less and less confident before the speech.', '彼女はスピーチの前、だんだん自信がなくなっていきました。'],
           ['The population of this town is larger than that of the village.', 'この町の人口はその村の人口より多いです。'],
+          ['He is senior to me by two years.', '彼は私より2歳年上です。', { by: '（差を表して）〜だけ' }],
         ],
       },
     ],
@@ -1233,12 +1252,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'unless の中は否定にしない／万一に備えるのは in case／かさを持っていくは take an umbrella。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'unless の中は否定にしない／万一に備えるのは in case／かさを持っていくは take an umbrella／〜するといけないからは in case。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Unless you hurry, you will miss the train.', '急がないと電車に乗り遅れますよ。'],
           ['Take an umbrella in case it rains this evening.', '今晩雨が降るといけないので、かさを持って行きなさい。'],
           ['Please take an umbrella with you today.', '今日はかさを持っていってください。'],
+          ['Take a map with you in case you get lost.', '道に迷うといけないから、地図を持って行きなさい。', { case: 'in case で「〜するといけないから」', get: 'get lost で「道に迷う」', lost: 'get lost で「道に迷う」' }],
         ],
       },
     ],
@@ -1300,12 +1320,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'AだけでなくBもは not only A but also B／グループを率いるは lead the group／言語の名前に冠詞は付けない。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'AだけでなくBもは not only A but also B／グループを率いるは lead the group／言語の名前に冠詞は付けない／AかBのどちらかは either A or B。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['She can play not only the piano but also the violin.', '彼女はピアノだけでなくバイオリンもひけます。'],
           ['Either you or Ken must lead the group.', 'あなたかケンのどちらかがそのグループを率いなければなりません。'],
           ['My uncle can speak not only English but also French.', 'おじは英語だけでなくフランス語も話せます。'],
+          ['Either you or your brother has to go shopping.', 'あなたか弟さんのどちらかが買い物に行かなければなりません。', { go: 'go shopping で「買い物に行く」' }],
         ],
       },
     ],
@@ -1361,12 +1382,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '名詞をふくむなら such／中にいるは stay inside／話についていくは follow。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '名詞をふくむなら such／中にいるは stay inside／話についていくは follow／〜に集中するは concentrate on。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['It was such an exciting game that nobody left early.', 'とてもわくわくする試合だったので、だれも早くは帰りませんでした。'],
           ['It was such a hot afternoon that we stayed inside.', 'とても暑い午後だったので、私たちは中にいました。'],
           ['She spoke so quickly that I could not follow her.', '彼女はとても速く話したので、私はついていけませんでした。'],
+          ['The noise was such that I couldn’t concentrate on my work.', 'その騒音はひどくて、仕事に集中できませんでした。'],
         ],
       },
     ],
@@ -1430,12 +1452,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '数えられない名詞には little／a があれば「少しはある」／助言は a piece of で数える。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '数えられない名詞には little／a があれば「少しはある」／助言は a piece of で数える／助言1つは a piece of advice。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I have little money, so I cannot join the trip.', '私はお金がほとんどないので、その旅行に参加できません。'],
           ['There is still a little water in the bottle.', 'びんの中にはまだ少し水があります。'],
           ['She gave me a piece of advice.', '彼女は私に1つ助言をくれました。'],
+          ['She gave me a useful piece of advice.', '彼女は役に立つ助言を1つくれました。', { piece: '（a piece of で）1つの' }],
         ],
       },
     ],
@@ -1492,12 +1515,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '同じ種類の別の1つは one／2つのうち残りは the other／each other は複数形にしない。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '同じ種類の別の1つは one／2つのうち残りは the other／each other は複数形にしない／お互いは each other。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Emi’s cap is too small. She wants a bigger one.', 'エミの帽子は小さすぎます。彼女はもっと大きいのをほしがっています。'],
           ['I have two cats. One is white and the other is black.', 'ネコを2匹飼っています。1匹は白で、もう1匹は黒です。'],
           ['They talked to each other in English.', '彼らは英語でお互いに話しました。'],
+          ['They looked at each other and smiled.', '2人は顔を見合わせてほほえみました。', { looked: 'look at で「〜を見る」', other: 'each other で「おたがい」', each: 'each other で「おたがい」' }],
         ],
       },
     ],
@@ -1551,12 +1575,13 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '楽しく過ごすは enjoy oneself／けがをするは hurt oneself／自由に取っては help oneself to。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '楽しく過ごすは enjoy oneself／けがをするは hurt oneself／自由に取っては help oneself to／ひとりでには by itself。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['We enjoyed ourselves at the summer festival.', '私たちは夏祭りで楽しく過ごしました。'],
           ['Be careful not to hurt yourself with the knife.', 'ナイフでけがをしないように気をつけて。'],
           ['Please help yourself to the fruit on the table.', 'テーブルの上の果物を自由に取ってください。'],
+          ['The door opened by itself, and we were scared.', 'ドアがひとりでに開き、私たちはこわくなりました。', { by: 'by itself で「ひとりでに」', itself: 'by itself で「ひとりでに」', opened: '開いた' }],
         ],
       },
     ],
@@ -1616,13 +1641,14 @@ export const GRAMMAR_REFERENCE_PRE2 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '注意を向けるは pay attention to／効力を持つは come into effect／〜と一致するは be consistent with／考えに入れるは take 〜 into account。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '注意を向けるは pay attention to／効力を持つは come into effect／〜と一致するは be consistent with／考えに入れるは take 〜 into account／〜によい・効くは be good for。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Please pay attention to the final paragraph.', '最後の段落に注意を払ってください。'],
           ['The new rule will come into effect next month.', '新しい規則は来月発効します。'],
           ['Our results were consistent with the earlier study.', '私たちの結果は先の研究と一致していました。'],
           ['The committee took the evidence into account.', '委員会はその証拠を考慮に入れました。'],
+          ['This medicine will be good for your cold.', 'この薬はあなたの風邪に効くでしょう。', { good: '（good for で）〜に効く', cold: 'かぜ' }],
         ],
       },
     ],

@@ -40,7 +40,8 @@ test('文法追加105問は7級の選択・並び替え・語法に35問ずつ�
   assert.equal(audit.grammarFormatQuestionCount, 105)
   // 2026-12-25、own の問題を4級の代名詞に3問（並び替え1・語法2）足した（requests/2026-12-25-junior-word-usage-cards.json）。
   assert.equal(audit.grammarUnitFormatQuestionCount, 932)
-  assert.equal(audit.grammarPracticeQuestionCount, 4487)
+  // 2026-12-26、入試をもとにした問題1,270問を足した（requests/2026-12-26-grammar-exam-questions.json）。
+  assert.equal(audit.grammarPracticeQuestionCount, 5757)
   assert.deepEqual(audit.grammarFormatTypeCounts, {
     choice: 35,
     usage: 35,
@@ -74,13 +75,13 @@ test('並び替えは完成文選択ではなく、全問で直接押せる単�
   assert.match(componentSource, /initialText/)
 })
 
-test('文法画面は3形式と混合を選べ、長文は追加形式を実際の採点対象にする', async () => {
+test('文法画面は基本の3形式・入試の形式・混合を選べ、長文は追加形式を実際の採点対象にする', async () => {
   const [grammarSource, grammarQuizSource, readingSource] = await Promise.all([
     readFile(new URL('src/screens/Grammar.jsx', ROOT), 'utf8'),
     readFile(new URL('src/screens/GrammarQuiz.jsx', ROOT), 'utf8'),
     readFile(new URL('src/components/ReadingComprehensionCheck.jsx', ROOT), 'utf8'),
   ])
-  assert.match(grammarSource, /\{\['mixed', \.\.\.GRAMMAR_QUESTION_TYPES\]\.map/)
+  assert.match(grammarSource, /\['mixed', \.\.\.\(formsTab \? GRAMMAR_QUESTION_TYPES : ALL_GRAMMAR_QUESTION_TYPES\)\]/)
   assert.match(grammarSource, /data-grammar-question-type=\{type\}/)
   assert.match(grammarQuizSource, /<WordOrderExercise/)
   assert.match(grammarQuizSource, /data-grammar-target-meaning/)

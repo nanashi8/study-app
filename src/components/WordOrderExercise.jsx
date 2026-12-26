@@ -44,7 +44,9 @@ const initialWordOrderState = (targetText, seed, initialText, extraWords = []) =
     }
   }
 
-  const remaining = [...targetTokens]
+  const bank = shuffledBank(targetText, seed, extraWords)
+  // 使わない語を置いたまま前へ戻ってきたときも、置いたとおりに見せる。
+  const remaining = [...targetTokens, ...bank.filter((token) => token.extra)]
   const answerTokens = writingWordTokens(initialText).flatMap(({ word }) => {
     const matchIndex = remaining.findIndex((token) => token.word === word)
     if (matchIndex < 0) return []
@@ -52,8 +54,7 @@ const initialWordOrderState = (targetText, seed, initialText, extraWords = []) =
   })
   const remainingIds = new Set(remaining.map((token) => token.id))
   return {
-    wordBank: shuffledBank(targetText, seed, extraWords)
-      .filter((token) => token.extra || remainingIds.has(token.id)),
+    wordBank: bank.filter((token) => remainingIds.has(token.id)),
     answerTokens,
   }
 }
@@ -103,6 +104,8 @@ export function WordOrderExercise({
     const rest = bank.filter((token) => !token.extra).length
     onChange?.(text, {
       complete: rest === 0 && tokens.length === targetCount,
+      // 並べる数だけ置いた（使わない語がまじっていても、答え合わせはできる）。
+      filled: tokens.length === targetCount,
       correct: tokens.length === targetCount && isWritingTokenOrderCorrect(tokens, targetText, alternatives),
       wrongPosition: writingTokenPositionResults(tokens, targetText, alternatives).some(
         (correct) => !correct,

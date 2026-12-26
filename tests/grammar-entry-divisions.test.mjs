@@ -1,4 +1,4 @@
-// 文法の入口は1つ。「級別」と「単元別」の2区分を、同じ並び・同じ部品で出し、
+// 文法の入口は1つ。「級別」「単元別」「入試」の3区分（入試は 2026-12-26 に追加）を、同じ並び・同じ部品で出し、
 // 画面遷移なしで切り替える。どちらの区分からも参考書の全単元に入れる。
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -11,12 +11,12 @@ import { completedSessionDestination } from '../src/lib/navigationPolicy.js'
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const grammar = read('src/screens/Grammar.jsx')
 
-test('文法の入口は「級別」「単元別」の2区分で、画面遷移なしに切り替わる', () => {
+test('文法の入口は「級別」「単元別」「入試」の3区分で、画面遷移なしに切り替わる', () => {
   // 区分は params に置くので、参考書やテストから戻っても同じ区分に戻る。
   assert.match(grammar, /const \[division, setDivision\] = useScreenParam\('view', readDivision\)/)
   assert.match(grammar, /data-grammar-division-switch/)
-  for (const id of ['level', 'strand']) {
-    assert.match(grammar, new RegExp(`\\{ id: '${id}', label: '(級別|単元別)'`))
+  for (const id of ['level', 'strand', 'exam']) {
+    assert.match(grammar, new RegExp(`\\{ id: '${id}', label: '(級別|単元別|入試)'`))
   }
   assert.match(grammar, /data-grammar-division=\{division\.id\}/)
   // 切り替えは状態の更新だけ。別画面へ飛ばさない。
@@ -36,7 +36,7 @@ test('どちらの区分も「タブ→まとめのカード→単元の行」�
   assert.equal(GRAMMAR_STRANDS.length, 25)
 
   // まとめのカードも単元の行も LearningEntryCard。行は共通の UnitRow。
-  for (const division of ['LevelDivision', 'StrandDivision']) {
+  for (const division of ['LevelDivision', 'StrandDivision', 'ExamDivision']) {
     const block = grammar.slice(grammar.indexOf(`function ${division}(`))
     assert.match(block, /<LearningEntryCard/, division)
     assert.match(block, /<UnitRow/, division)
@@ -48,7 +48,7 @@ test('どちらの区分も「タブ→まとめのカード→単元の行」�
 
   // テストの問題の種類は区分をまたいで持ち越し、どちらの区分でも同じ位置に置く。
   assert.equal([...grammar.matchAll(/<QuestionTypePicker/g)].length, 1)
-  assert.match(grammar, /const \[questionType, setQuestionType\] = useScreenParam\('questionType', readQuestionType\)/)
+  assert.match(grammar, /const \[chosenType, setQuestionType\] = useScreenParam\('questionType', readQuestionType\)/)
   assert.match(grammar, /division === 'level'\n\s*\? grammarPracticeByLevel\(level, type\)\.length/)
 })
 
@@ -74,7 +74,7 @@ test('参考書の全127単元が、級別からも単元別からも入口を�
   assert.deepEqual([...reachable].sort(), [...grammarTopicPairs()].sort())
 })
 
-test('系統のテストを終えると、別画面ではなく単元別の区分へ戻る', () => {
+test('系統・入試のテストを終えると、別画面ではなく単元別・入試の区分へ戻る', () => {
   assert.deepEqual(
     completedSessionDestination({
       engine: 'grammar',
@@ -82,6 +82,10 @@ test('系統のテストを終えると、別画面ではなく単元別の区�
       source: { type: 'grammarStrand', strandId: 'comparison' },
     }),
     { screen: 'grammar', params: { view: 'strand', strand: 'comparison' } },
+  )
+  assert.deepEqual(
+    completedSessionDestination({ engine: 'grammar', replayScreen: 'grammarQuiz', source: { type: 'grammarExam', track: 'university', questionType: 'error' } }),
+    { screen: 'grammar', params: { view: 'exam', track: 'university' } },
   )
   assert.deepEqual(
     completedSessionDestination({ engine: 'grammar', replayScreen: 'grammarQuiz', source: { type: 'grammar' } }),

@@ -2,13 +2,23 @@
 // 既存3,450問のIDと順序は変えず、この別コーパスだけを新しい出題形式として接続する。
 
 export const GRAMMAR_QUESTION_TYPE_META = Object.freeze({
-  mixed: Object.freeze({ label: '3種類', short: '3種類', description: '選択・並び替え・語法を同じくらいずつ出題' }),
+  mixed: Object.freeze({ label: 'すべての形', short: 'すべて', description: '選択・並び替え・語法と、入試に出るほかの形を同じくらいずつ出題' }),
   choice: Object.freeze({ label: '選択問題', short: '選択', description: '文の形と意味に合う答えを3つから選ぶ' }),
   'word-order': Object.freeze({ label: '並び替え問題', short: '並び替え', description: '文の空いた所に単語カードを正しい順に並べる' }),
   usage: Object.freeze({ label: '語法問題', short: '語法', description: '語と語の自然な結び付きを選ぶ' }),
+  form: Object.freeze({ label: '語形の問題', short: '語形', description: '（　）の語を、文に合う形にする' }),
+  dialogue: Object.freeze({ label: '対話文の問題', short: '対話文', description: '対話の流れに合う答えを選ぶ' }),
+  rewrite: Object.freeze({ label: '書き換え問題', short: '書き換え', description: '上の文とほぼ同じ意味の文を作る' }),
+  error: Object.freeze({ label: '誤りを見つける問題', short: '誤り', description: '4つの下線部から、誤りのある所を見つける' }),
+  'same-usage': Object.freeze({ label: '同じ使い方の問題', short: '同じ用法', description: '下線の語と同じ使い方の文を選ぶ' }),
+  'common-word': Object.freeze({ label: '共通の1語の問題', short: '共通語', description: '2つの文の空所に共通して入る1語を選ぶ' }),
 })
 
+// どの級にもそろう基本の3つの形。
 export const GRAMMAR_QUESTION_TYPES = Object.freeze(['choice', 'word-order', 'usage'])
+// 入試をもとにした問題で加わる形（src/data/grammar-exam）。
+export const GRAMMAR_EXAM_QUESTION_TYPES = Object.freeze(['form', 'dialogue', 'rewrite', 'error', 'same-usage', 'common-word'])
+export const ALL_GRAMMAR_QUESTION_TYPES = Object.freeze([...GRAMMAR_QUESTION_TYPES, ...GRAMMAR_EXAM_QUESTION_TYPES])
 
 const choiceItem = (questionType, [
   id,

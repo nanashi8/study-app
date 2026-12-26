@@ -86,9 +86,9 @@ test('根拠の台帳に名前がある問題・場面・語は全部、〔参�
   const named = GENDAI_PASSAGES.filter((passage) => GENDAI_TRACKS[passage.track].reference)
   assert.deepEqual(Object.entries(Object.groupBy(named, (passage) => GENDAI_TRACKS[passage.track].reference)).map(([name, list]) => [name, list.length]), [['茨城県', 4], ['共通テスト', 6]])
 
-  // 名前は都道府県・◯◯大・試験の名前だけ。年度や大問は出さない。
+  // 名前は都道府県・◯◯大・◯◯高・試験の名前だけ。年度や大問は出さない。
   const names = new Set([...Object.values(maps)].flatMap((map) => [...map.values()]).flatMap((name) => name.split('・')))
-  for (const name of names) assert.match(name, /^(?:共通テスト|センター試験|東京都|大阪府|京都府|\p{L}{2,3}県|[\p{L}]+大)$/u)
+  for (const name of names) assert.match(name, /^(?:共通テスト|センター試験|東京都|大阪府|京都府|\p{L}{2,3}県|[\p{L}]+(?:大|高))$/u)
   assert.equal(shortExamName('北海道大学 一般選抜 前期日程 数学（理系）'), '北海道大')
   assert.equal(shortExamName('三重県県立高等学校入学者選抜 学力検査 数学'), '三重県')
 })
@@ -104,6 +104,7 @@ test('参考にした入試のある教材の画面は、どれも〔参考：�
     'src/screens/ConversationPlay.jsx': '<ExamReference name={CONVERSATION_REFERENCES[from.episode]}',
     'src/components/WritingExamLayered.jsx': '<ExamReference name={WRITING_THEME_REFERENCES[exerciseId]}',
     'src/screens/WritingExam.jsx': '<ExamReference name={WRITING_ORDER_REFERENCES[mode]}',
+    'src/screens/GrammarQuiz.jsx': '<ExamReference name={GRAMMAR_EXAM_REFERENCES[item.examRef]}',
     'src/screens/GendaiLesson.jsx': '<ExamReference name={GENDAI_TRACKS[passage.track].reference}',
   }
   for (const [file, use] of Object.entries(uses)) assert.ok(read(file).includes(use), file)

@@ -76,12 +76,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '風邪をひいているは have a cold／期間の長さは for、始まりは since／経験をたずねる ever。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '風邪をひいているは have a cold／期間の長さは for、始まりは since／経験をたずねる ever／〜から連絡があるは hear from。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['She has had a cold since Monday.', '彼女は月曜日からずっと風邪をひいています。'],
           ['I have known Ms. Sato for three years.', '私は佐藤さんと3年間の知り合いです。'],
           ['Have you ever visited that castle before?', 'あなたは以前にあの城を訪れたことがありますか。'],
+          ['I haven’t heard from my cousin since last year.', '去年からいとこから連絡がありません。', { last: 'この前の（last year で「去年」）' }],
         ],
       },
     ],
@@ -138,12 +139,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'know は現在完了進行形にしない／〜を待つは wait for／ピアノの練習をするは practice the piano。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'know は現在完了進行形にしない／〜を待つは wait for／ピアノの練習をするは practice the piano／電話で話すは talk on the phone。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I have known her for years.', '私は彼女を何年も前から知っています。'],
           ['I have been waiting for the train for thirty minutes.', '私は30分間ずっと電車を待っています。'],
           ['She has been practicing the piano since noon.', '彼女は正午からずっとピアノの練習をしています。'],
+          ['They have been talking on the phone for an hour.', '2人は1時間ずっと電話で話しています。', { on: '（on the phone で）電話で' }],
         ],
       },
     ],
@@ -222,12 +224,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '〜に使われるは be used for／おおわれているは be covered with／材料が変わるなら be made from。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '〜に使われるは be used for／おおわれているは be covered with／材料が変わるなら be made from／見て分かる材料は be made of。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This tool is used for cutting paper.', 'この道具は紙を切るために使われます。'],
           ['The garden is covered with fallen leaves.', 'その庭は落ち葉でおおわれています。'],
           ['Cheese is made from milk.', 'チーズは牛乳から作られます。'],
+          ['The old bridge in our town is made of stone.', '私たちの町の古い橋は石でできています。'],
         ],
       },
     ],
@@ -332,12 +335,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '〜に見えるは look＋形容詞／buy は物を先に言うと for＋人／〜に聞こえるは sound。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '〜に見えるは look＋形容詞／buy は物を先に言うと for＋人／〜に聞こえるは sound／願いを聞くは do 人 a favor。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['You look happy today.', 'あなたは今日うれしそうに見えます。'],
           ['My mother bought a bag for me.', '母は私にかばんを買ってくれました。'],
           ['That sounds interesting to me.', 'それは私にはおもしろそうに聞こえます。'],
+          ['Would you do me a favor?', 'お願いを聞いていただけますか。', { favor: 'do me a favor で「お願いを聞く」' }],
         ],
       },
     ],
@@ -413,12 +417,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '人に助言するは advise＋人＋to／知らせを聞くは hear the news／ask＋人＋to＋原形。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '人に助言するは advise＋人＋to／知らせを聞くは hear the news／ask＋人＋to＋原形／〜するよう助言するは advise 人 to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['My teacher advised me to check the source.', '先生は私に出典を確認するよう助言しました。'],
           ['We were glad to hear the news.', '私たちはその知らせを聞いてうれしかったです。'],
           ['My mother asked me to clean my room.', '母は私に部屋をそうじするように頼みました。'],
+          ['My teacher advised me to read this book.', '先生は私にこの本を読むように助言しました。'],
         ],
       },
     ],
@@ -476,12 +481,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'let のあとに to は付けない／物が主語の make＋O＋原形／手伝うは help＋人＋原形。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'let のあとに to は付けない／物が主語の make＋O＋原形／手伝うは help＋人＋原形／人の〜を手伝うは help 人 with。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Will you let me try this camera?', '私にこのカメラを試させてくれませんか。'],
           ['This story makes me feel sad.', 'この物語は私を悲しい気持ちにさせます。'],
           ['She helped her brother finish his homework.', '彼女は弟が宿題を終えるのを手伝いました。'],
+          ['My brother often helps me with my science report.', '兄はよく理科のレポートを手伝ってくれます。', { report: 'レポート', with: '（help 人 with で）人の〜を' }],
         ],
       },
     ],
@@ -576,12 +582,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '楽しみにするは look forward to＋動名詞／keep のあとは動名詞／promise のあとは to＋原形。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '楽しみにするは look forward to＋動名詞／keep のあとは動名詞／promise のあとは to＋原形／会うのを楽しみにするは look forward to seeing。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['We look forward to hearing from you.', 'ご連絡を楽しみにしています。'],
           ['He kept talking for an hour.', '彼は1時間話し続けました。'],
           ['She promised to clean her room every day.', '彼女は毎日部屋をそうじすると約束しました。'],
+          ['I’m looking forward to seeing you next week.', '来週あなたに会えるのを楽しみにしています。', { looking: 'look forward to で「〜を楽しみに待つ」', forward: 'look forward to で「〜を楽しみに待つ」', seeing: '会うこと' }],
         ],
       },
     ],
@@ -674,12 +681,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '「〜かどうか」は if で表す／花びんを割るは break the vase／バスが出発するは leave。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '「〜かどうか」は if で表す／花びんを割るは break the vase／バスが出発するは leave／どうしたのかは what’s wrong with。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I don’t know if he will come today.', '私は彼が今日来るかどうか分かりません。'],
           ['I know who broke the vase.', '私はだれが花びんを割ったか知っています。'],
           ['Do you know when the bus leaves?', 'あなたはそのバスがいつ出発するか知っていますか。'],
+          ['I wonder what’s wrong with him. He looks sad.', '彼はどうしたのでしょう。悲しそうです。', { wrong: '具合が悪い', with: '〜について・〜の', looks: '〜に見える' }],
         ],
       },
     ],
@@ -765,12 +773,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'スープを作るは make soup／バスに乗って行くは take a bus／住んでいるは live。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'スープを作るは make soup／バスに乗って行くは take a bus／住んでいるは live／人に〜のことを話すは tell 人 about。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The soup that she made was delicious.', '彼女が作ったスープはおいしかったです。'],
           ['I took a bus which goes to the airport.', '私は空港へ行くバスに乗りました。'],
           ['I have a cousin who lives in Canada.', '私にはカナダに住んでいるいとこがいます。'],
+          ['This is the book that I told you about.', 'これが、私があなたに話した本です。'],
         ],
       },
     ],
@@ -845,12 +854,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '人の気持ちは過去分詞／物事の性質は現在分詞／退屈しているは bored。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '人の気持ちは過去分詞／物事の性質は現在分詞／退屈しているは bored／人がおどろいているは surprised。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['We were surprised at the sudden news.', '私たちはその突然の知らせに驚きました。'],
           ['That movie was very exciting.', 'その映画はとてもわくわくするものでした。'],
           ['The students were bored during the long speech.', 'その長い演説の間、生徒たちは退屈していました。'],
+          ['I was surprised to hear that he won first prize.', '彼が1位をとったと聞いて、私はおどろきました。'],
         ],
       },
     ],
@@ -915,12 +925,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '比較級を強めるのは much／できるだけ早くは as soon as possible／時間がかかるは take time。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '比較級を強めるのは much／できるだけ早くは as soon as possible／時間がかかるは take time／〜と同じ…は the same 〜 as。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['This book is much easier than that one.', 'この本はあの本よりずっとやさしいです。'],
           ['Please come back as soon as possible.', 'できるだけ早く戻ってきてください。'],
           ['This work will take much more time than that one.', 'この仕事はあの仕事よりずっと多くの時間がかかります。'],
+          ['My hair is the same color as my mother’s.', '私のかみは母のかみと同じ色です。', { as: '（the same 〜 as で）…と同じ〜' }],
         ],
       },
     ],
@@ -989,12 +1000,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '気持ちのあとは that＋文／家に着くは get home／〜するとすぐには as soon as。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '気持ちのあとは that＋文／家に着くは get home／〜するとすぐには as soon as／うしろが文なら because、名詞なら because of。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I’m sure that many people will use robots.', '多くの人がロボットを使うようになると私は確信しています。'],
           ['I will call you when I get home tonight.', '今夜家に着いたら電話します。'],
           ['Let’s begin as soon as she arrives.', '彼女が着いたらすぐに始めましょう。'],
+          ['He was late because the traffic was heavy.', '道が混んでいたので、彼はおくれました。', { late: '遅刻した', heavy: '（交通量が）多い' }],
         ],
       },
     ],
@@ -1043,12 +1055,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '眠り込むは fall asleep／持ち上げるは lift／ほとんど〜ないは hardly。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '眠り込むは fall asleep／持ち上げるは lift／ほとんど〜ないは hardly／〜する時間がないは have no time to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['He was so tired that he fell asleep on the sofa.', '彼はとても疲れていたので、ソファで眠ってしまいました。'],
           ['The bag was so heavy that I could not lift it.', 'そのかばんはとても重かったので、私は持ち上げられませんでした。'],
           ['He spoke so quietly that I could hardly hear him.', '彼はとても静かに話したので、私はほとんど聞き取れませんでした。'],
+          ['I was so busy that I had no time to eat lunch.', 'とてもいそがしくて、昼食を食べる時間がありませんでした。', { so: '（so 〜 that … で）とても' }],
         ],
       },
     ],
@@ -1135,12 +1148,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '〜できないようにするは prevent＋人＋from／while のあとは〈主語＋動詞〉／prevent＋人＋from＋動名詞。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '〜できないようにするは prevent＋人＋from／while のあとは〈主語＋動詞〉／prevent＋人＋from＋動名詞／〜とちがうは be different from。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['The rain prevented us from playing outside.', '雨のため私たちは外で遊べませんでした。'],
           ['Nobody spoke while the movie was playing.', '映画が上映されている間、だれも話しませんでした。'],
           ['The snow prevented them from going out.', '雪のせいで彼らは外出できませんでした。'],
+          ['This town is different from the one I remember.', 'この町は私が覚えている町とはちがいます。'],
         ],
       },
     ],
@@ -1198,12 +1212,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '休憩するは take a break／番組を見たは have seen／買い物に行くは go shopping。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '休憩するは take a break／番組を見たは have seen／買い物に行くは go shopping／〜をこわがるは be afraid of。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Let’s take a short break, shall we?', '少し休憩しましょうよ。'],
           ['You have seen this show before, haven’t you?', 'あなたは以前この番組を見たことがありますよね。'],
           ['You went shopping yesterday, didn’t you?', 'あなたは昨日、買い物に行きましたよね。'],
+          ['You’re not afraid of dogs, are you?', 'あなたは犬がこわくないですよね。'],
         ],
       },
     ],
@@ -1274,12 +1289,13 @@ export const GRAMMAR_REFERENCE_3 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '電話をかけるは call／〜を旅して回るは travel across／夢がかなうは come true。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '電話をかけるは call／〜を旅して回るは travel across／夢がかなうは come true／友だちを作るは make friends。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['If I knew his number, I would call him.', 'もし彼の番号を知っていたら、電話するのに。'],
           ['If I were rich, I would travel across the country.', 'もしお金持ちなら、その国を旅して回るのに。'],
           ['I wish my dream would come true.', '私の夢がかなえばいいのに。'],
+          ['I wish I could make friends easily.', '簡単に友だちを作ることができたらなあ。', { make: 'make friends で「友だちを作る」' }],
         ],
       },
     ],

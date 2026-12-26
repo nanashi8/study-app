@@ -101,12 +101,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '人に物をあげるは give／到着するは arrive／参加するは take part in。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '人に物をあげるは give／到着するは arrive／参加するは take part in／かぜをひくは catch a cold。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['My aunt gave me a useful book.', '叔母は私に役立つ本をくれました。'],
           ['The train arrived at nine yesterday.', 'その電車は昨日9時に到着しました。'],
           ['We took part in the school festival last year.', '私たちは昨年、学校の祭りに参加しました。'],
+          ['My sister caught a cold and stayed in bed yesterday.', '姉はかぜをひいて、昨日はねていました。', { caught: '（かぜを）ひいた', cold: 'かぜ' }],
         ],
       },
     ],
@@ -171,12 +172,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'そのときは at that time／know は過去進行形にしない／〜している間には while＋主語＋動詞。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'そのときは at that time／know は過去進行形にしない／〜している間には while＋主語＋動詞／はげしく降るは rain hard。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Ken was studying at that time.', 'ケンはそのとき勉強していました。'],
           ['I knew his name then.', '私はそのとき彼の名前を知っていました。'],
           ['While I was cooking, the phone rang.', '私が料理をしている間に、電話が鳴りました。'],
+          ['It was raining hard when we left the house.', '私たちが家を出たとき、雨がはげしく降っていました。', { hard: '激しく' }],
         ],
       },
     ],
@@ -250,12 +252,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'ピクニックをするは have a picnic／出かけるは go out／家にいるは stay home。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'ピクニックをするは have a picnic／出かけるは go out／家にいるは stay home／車でむかえに行くは pick up。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['We will have a picnic if it is sunny.', '晴れたら私たちはピクニックをします。'],
           ['We will go out for dinner tonight.', '私たちは今夜、夕食に出かけます。'],
           ['If it snows tomorrow, I will stay home.', '明日雪が降ったら、私は家にいます。'],
+          ['I will pick you up at the airport tomorrow.', '明日、空港まであなたを車でむかえに行きます。', { pick: 'pick up で「車でむかえに行く」', up: 'pick up で「車でむかえに行く」' }],
         ],
       },
     ],
@@ -343,12 +346,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '許可を求める May I 〜?／申し出る Shall I 〜?／医者にみてもらうは see a doctor。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '許可を求める May I 〜?／申し出る Shall I 〜?／医者にみてもらうは see a doctor／電話で「〜をお願いします」は speak to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['May I use your pen? Sure.', 'あなたのペンを使ってもよいですか。いいですよ。'],
           ['Shall I carry your bag? Yes, please.', 'かばんをお持ちしましょうか。はい、お願いします。'],
           ['You should see a doctor about that cough.', 'そのせきについては医者にみてもらったほうがいいですよ。'],
+          ['May I speak to Mr. Green, please?', 'グリーンさんをお願いできますか。'],
         ],
       },
     ],
@@ -445,12 +449,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '乗り遅れるは miss the bus／風邪をひくは catch a cold／道路をわたるは cross the street。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '乗り遅れるは miss the bus／風邪をひくは catch a cold／道路をわたるは cross the street／〜に人気があるは popular with。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Hurry up, or you will miss the bus.', '急がないとバスに乗り遅れますよ。'],
           ['Wear a coat, or you will catch a cold.', 'コートを着ないと風邪をひきますよ。'],
           ['Look both ways when you cross the street.', '道路をわたるときは左右をよく見なさい。'],
+          ['This singer is popular with both young people and old people.', 'この歌手は若い人にもお年寄りにも人気があります。', { with: '〜に（popular with で「〜に人気がある」）' }],
         ],
       },
     ],
@@ -513,12 +518,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'この近くには near here／パンは a loaf of で数える／席につくは take a seat。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'この近くには near here／パンは a loaf of で数える／席につくは take a seat／どこかおかしいは something wrong with。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Is there a bank near here?', 'この近くに銀行はありますか。'],
           ['There is a loaf of bread on the table.', 'テーブルの上にパンが1かたまりあります。'],
           ['There are many seats. Please take a seat.', '席はたくさんあります。どうぞおかけください。'],
+          ['There is something wrong with this computer.', 'このコンピューターはどこかおかしいです。', { wrong: '具合が悪い', with: '〜について・〜の' }],
         ],
       },
     ],
@@ -584,12 +590,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '世話をするは take care of／〜してうれしいは be glad to／「何か飲む物」は something to drink。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '世話をするは take care of／〜してうれしいは be glad to／「何か飲む物」は something to drink／〜したいと願うは hope to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Please take care of this plant.', 'この植物の世話をしてください。'],
           ['I am glad to see you again.', 'また会えてうれしいです。'],
           ['I need something to drink in this heat.', 'この暑さの中で、私は何か飲む物が必要です。'],
+          ['I hope to see you again soon.', '近いうちにまたお会いできることを願っています。'],
         ],
       },
     ],
@@ -665,12 +672,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '得意だは be good at＋動名詞／How about のあとは動名詞／finish のあとは動名詞。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '得意だは be good at＋動名詞／How about のあとは動名詞／finish のあとは動名詞／〜してはどうかは How about 〜ing。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['My sister is good at making sweets.', '姉はお菓子を作るのが得意です。'],
           ['How about going to the zoo tomorrow?', '明日、動物園へ行くのはどうですか。'],
           ['I finished reading the book last night.', '私は昨夜その本を読み終えました。'],
+          ['How about taking a break? You look tired.', 'ひと休みしてはどうですか。つかれているようですよ。', { break: '休憩', taking: 'take a break で「休憩する」', look: '〜に見える' }],
         ],
       },
     ],
@@ -730,12 +738,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'tell のあとは〈人＋内容〉の順／切符を買うは buy a ticket／機械を使うは use。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'tell のあとは〈人＋内容〉の順／切符を買うは buy a ticket／機械を使うは use／〜へ行く（着く）は get to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Please tell me how to use it.', 'それの使い方を私に教えてください。'],
           ['He told me where to buy the ticket.', '彼はどこで切符を買えばよいか教えてくれました。'],
           ['My grandfather knows how to use this camera.', '祖父はこのカメラの使い方を知っています。'],
+          ['Can you tell me how to get to the museum?', '美術館への行き方を教えてくれませんか。', { get: 'get to で「〜に着く」', tell: '教える' }],
         ],
       },
     ],
@@ -829,12 +838,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '好みを比べるのは like A better than B／値段が高いは expensive／年上は older。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '好みを比べるのは like A better than B／値段が高いは expensive／年上は older／BよりAが好きは like A better than B。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I like tea better than coffee.', '私はコーヒーより紅茶のほうが好きです。'],
           ['This bag is more expensive than that one.', 'このかばんはあのかばんより値段が高いです。'],
           ['My brother is two years older than I am.', '兄は私より2歳年上です。'],
+          ['My sister likes summer better than winter.', '妹は冬より夏のほうが好きです。', { better: '（like 〜 better で）より好き' }],
         ],
       },
     ],
@@ -950,7 +960,7 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '自由に取っては help yourself to／each のあとは単数の名詞／同じ種類の別の1つは one／own の前には my などを置く／自分の〜を1つは a 〜 of my own。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '自由に取っては help yourself to／each のあとは単数の名詞／同じ種類の別の1つは one／own の前には my などを置く／自分の〜を1つは a 〜 of my own／自由に取って食べるは help yourself to。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Please help yourself to the cookies.', 'クッキーを自由に取って食べてください。'],
@@ -958,6 +968,7 @@ export const GRAMMAR_REFERENCE_4 = [
           ['I lost my eraser, so I bought a new one.', '消しゴムをなくしたので、新しいのを買いました。'],
           ['I share a room with my sister, but I want my own room.', '私は妹と部屋をいっしょに使っていますが、自分の部屋がほしいです。'],
           ['My brother has a computer of his own.', '兄は自分のコンピューターを持っています。'],
+          ['Please help yourself to some cookies.', 'クッキーを自由に取って食べてください。', { help: 'help yourself to で「〜を自由に取って食べる」' }],
         ],
       },
     ],
@@ -1043,12 +1054,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '探すは look for／到着するは arrive at／音楽を聞くは listen to。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '探すは look for／到着するは arrive at／音楽を聞くは listen to／明かりを消すは turn off。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['I am looking for my lost key.', '私はなくした鍵を探しています。'],
           ['We arrived at the airport early.', '私たちは早く空港に着きました。'],
           ['We listen to music every night.', '私たちは毎晩音楽を聞きます。'],
+          ['Please turn off the light when you leave the room.', '部屋を出るときは明かりを消してください。', { turn: 'turn off で「（明かりなどを）消す」', off: 'turn off で「（明かりなどを）消す」', leave: '（部屋を）出る', light: '明かり' }],
         ],
       },
     ],
@@ -1115,12 +1127,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'テニスをするは play tennis／家に帰るは go home／ドアを開けるは open the door。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'テニスをするは play tennis／家に帰るは go home／ドアを開けるは open the door／〜にあきているは be tired of。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Ken plays tennis every Sunday, doesn’t he?', 'ケンは毎週日曜日にテニスをしますよね。'],
           ['Let’s go home early, shall we?', '早めに家に帰りましょうよ。'],
           ['Please open the door, will you?', 'ドアを開けてくれませんか。'],
+          ['You are tired of waiting, aren’t you?', '待つのにあきましたよね。', { tired: 'be tired of で「〜にあきている」' }],
         ],
       },
     ],
@@ -1176,12 +1189,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          '景色は view／速さは fast／よい天気の日は a nice day。文の形といっしょに、この結び付きをまとまりで覚える。',
+          '景色は view／速さは fast／よい天気の日は a nice day／残念だは What a shame!。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['What a wonderful view this is!', 'これはなんてすばらしい景色なのでしょう。'],
           ['How fast that boy runs!', 'あの男の子はなんて速く走るのでしょう。'],
           ['What a nice day we are having today!', '今日はなんてよい天気なのでしょう。'],
+          ['What a shame! I missed the last bus.', 'なんて残念なんだ。最終バスに乗りおくれた。', { shame: '残念なこと', missed: '乗り遅れた', last: '最後の' }],
         ],
       },
     ],
@@ -1240,12 +1254,13 @@ export const GRAMMAR_REFERENCE_4 = [
       {
         title: '語と語の決まった結び付き',
         text: [
-          'used to のあとは動詞の原形／以前あった物は There used to be／歩いて通うは walk to。文の形といっしょに、この結び付きをまとまりで覚える。',
+          'used to のあとは動詞の原形／以前あった物は There used to be／歩いて通うは walk to／子どものころは as a child。文の形といっしょに、この結び付きをまとまりで覚える。',
         ],
         examples: [
           ['Ken used to play tennis every weekend.', 'ケンは以前、毎週末にテニスをしていました。'],
           ['There used to be a big tree here.', '以前はここに大きな木がありました。'],
           ['My grandfather used to walk to school every day.', '祖父は毎日歩いて学校へ通っていました。'],
+          ['I used to go fishing with my father as a child.', '子どものころ、私はよく父とつりに行きました。', { as: '〜のとき', used: 'used to で「よく〜したものだ」' }],
         ],
       },
     ],

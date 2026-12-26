@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-26T11:52:50.755Z",
+  "auditedAt": "2026-12-26T13:38:28.811Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 33,
-    "learningItemCount": 44669,
-    "quizItemCount": 44888,
+    "learningItemCount": 45939,
+    "quizItemCount": 46158,
     "storedAndGeneratedQuestionPathCount": 28063,
     "storedAndGeneratedChoicePathCount": 110273,
-    "overallContentSha256": "09b8e7af432a9ea6f94d532f9d32bc4b657ea1047f77adc58776e3296e06acf6"
+    "overallContentSha256": "8c1298b005ce3539074d1d12e5559f0e0a278aa00b970e23936250f6eed3d4fc"
   },
   "completionCriteria": [
     "全33教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "eed5c005e6a085a931fd3757e6eaabd4923c623d1eb40ffce4b9dfded1e3be34",
+    "sha256": "6a5724f50cd689629f974868716b8ec3e2aa0e4348a3656e52bcc0e9a1df2025",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -374,6 +374,8 @@
       "tests/grammar-diagnostic.test.mjs",
       "tests/grammar-entry-divisions.test.mjs",
       "tests/grammar-exam-patterns.test.mjs",
+      "tests/grammar-exam-questions.test.mjs",
+      "tests/grammar-exam-screen.test.mjs",
       "tests/grammar-explanation-completeness.test.mjs",
       "tests/grammar-quiz-translations.test.mjs",
       "tests/grammar-reference-translations.test.mjs",
@@ -787,11 +789,11 @@
       "label": "英文法",
       "learningUnit": "問",
       "quizUnit": "問",
-      "learningItemCount": 4487,
-      "quizItemCount": 4487,
-      "learningIdOrderSha256": "e620616afb8b753db38997305db7c03d9926fd74ca2eb3bf944ce7302519bb5c",
-      "quizIdOrderSha256": "e620616afb8b753db38997305db7c03d9926fd74ca2eb3bf944ce7302519bb5c",
-      "contentSha256": "e50ccbbf75eb64252ed835062046453e65019b51b459b84a3e3f4c5964108f6c",
+      "learningItemCount": 5757,
+      "quizItemCount": 5757,
+      "learningIdOrderSha256": "b72cf2bcede9eb6e7760b4af2b6a630650c3d9968729f28764895125eb30dacc",
+      "quizIdOrderSha256": "b72cf2bcede9eb6e7760b4af2b6a630650c3d9968729f28764895125eb30dacc",
+      "contentSha256": "819e50c2e201f6e11d57b71308f1a5d34c3042720a5a6e53c887e8e218cc7c4e",
       "auditGateIds": [
         "inventory",
         "coreData",
