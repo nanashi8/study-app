@@ -7,7 +7,7 @@
   "sessions": [
     "875f03c9-8dbf-474a-bb99-1d63bc08b5f7"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "prep-question-guide",
@@ -22,7 +22,8 @@
       "text": "全教材監査を通して main に push し、公開の処理と公開版を確かめる",
       "population": "全教材監査の全工程と公開のワークフロー",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "2026-12-26、8df5a9ae を全教材監査に通して push し、公開の処理の成功と、公開版の①準備・読解の要点に3種類が出ることを確かめた"
     }
   ]
 }
