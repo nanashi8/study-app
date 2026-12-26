@@ -8,7 +8,7 @@
   "sessions": [
     "85e59e2b-b71d-45b2-b339-d0a8824f7f24"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "history-clean",
@@ -22,7 +22,7 @@
       "text": "書き換えた履歴と、古い番号を新しい番号に直した版を GitHub に送り、公開の処理と公開版が動くことを確かめる",
       "population": "GitHub の main と、番号を名指ししている全ファイル・全記憶",
       "check": "node --test tests/external-source-history.test.mjs tests/history-authors.test.mjs",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }
