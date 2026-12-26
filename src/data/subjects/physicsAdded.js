@@ -4157,7 +4157,7 @@ export const PHYSICS_ADDED_QUESTIONS = Object.freeze({
     {
       "level": "exam",
       "text": "熱力学第1法則について述べた次の文a・bの正誤の組み合わせとして正しいものを、一つ選べ。\na　気体に加えた熱量は、内部エネルギーの増加と、気体が外にした仕事の和に等しい。\nb　断熱変化では、気体と外の間で熱のやりとりがない。",
-      "explanation": "熱力学第1法則：Q＝ΔU＋W。",
+      "explanation": "熱力学第1法則：Q＝ΔU＋W′（吸収した熱量＝内部エネルギーの増加＋外にした仕事）。",
       "choices": [
         [
           "a 正　b 正",
@@ -4264,7 +4264,7 @@ export const PHYSICS_ADDED_QUESTIONS = Object.freeze({
     {
       "level": "exam",
       "text": "図は、一定量の気体を、温度を一定に保ったまま膨張させたときの、圧力 p と体積 V の関係である。正しいものを、一つ選べ。",
-      "explanation": "等温変化では ΔU＝0、熱力学第1法則から Q＝W。",
+      "explanation": "等温変化では ΔU＝0、熱力学第1法則から Q＝W′（W′ は気体が外にした仕事）。",
       "figure": {
         "type": "lines",
         "caption": "等温変化の圧力と体積",
@@ -4314,7 +4314,7 @@ export const PHYSICS_ADDED_QUESTIONS = Object.freeze({
       "choices": [
         [
           "等温膨張では、吸収した熱量が外にした仕事に等しい。",
-          "温度が一定で ΔU＝0 なので、Q＝W になる。"
+          "温度が一定で ΔU＝0 なので、Q＝W′ になる。"
         ],
         [
           "体積を2倍にすると、圧力も2倍になる。",

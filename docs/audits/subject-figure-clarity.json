@@ -2992,11 +2992,11 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "4b97ffde3d979a83": {
+  "ed0385d68f800abb": {
    "where": "chm-16-q19",
    "type": "table",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "c654ba1e9bdb23d6": {
    "where": "chm-16-q20",
@@ -9520,11 +9520,11 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "eed4278d14cdeb43": {
+  "f6981726d35b59f0": {
    "where": "geo-12-q63",
    "type": "table",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "1ad99d93fd2dd1aa": {
    "where": "geo-13-p1.1",
@@ -11062,11 +11062,11 @@
    "verdict": "ok",
    "how": "eye"
   },
-  "1275b0b4e653b0ac": {
+  "0e546a6047025cd4": {
    "where": "gso-01-p4",
    "type": "chain",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "161fa9db9286332d": {
    "where": "gso-01-p5",
@@ -13330,11 +13330,11 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "0159f75ebc9f74af": {
+  "d886296130fe62ff": {
    "where": "gtk-07-p5.1",
    "type": "chain",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "039abbe0a80a51bc": {
    "where": "gtk-07-p5.2",
@@ -20398,17 +20398,17 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "a3368ad55348114f": {
+  "62bcef2249d0416d": {
    "where": "hso-09-p3.1",
    "type": "timeline",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
-  "0cdc8fc036e7f118": {
+  "5a751f4b048c45f1": {
    "where": "hso-09-p3.2",
    "type": "table",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "379a0581e662daec": {
    "where": "hso-09-p4.1",
@@ -23032,11 +23032,11 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "72919cb81174aae6": {
+  "9d11aa38fb030538": {
    "where": "hso-37-q15",
    "type": "table",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "5f8f7b319349ee4b": {
    "where": "hso-37-q17",

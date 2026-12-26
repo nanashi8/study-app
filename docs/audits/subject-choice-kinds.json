@@ -349,7 +349,7 @@
    "verdict": "ok"
   },
   "chm-22-q04": {
-   "fp": "2c00557653c70d39411414b1d5d5751b780d42eeac1e5295e3c6320bc99d5692",
+   "fp": "e7b4f84a3bac365e8aec39040f6b7c4215ccff5d68adb9768d459653cc286e1f",
    "verdict": "fixed"
   },
   "chm-22-q09": {
@@ -1637,7 +1637,7 @@
    "verdict": "ok"
   },
   "civ-15-q53": {
-   "fp": "9a9d028eb0996d2ff88034e0bae6b32061e5ed08cf535ec1d892fd5359170d95",
+   "fp": "fcc35379008ab78bc10c035c2efc51c4ead225e0a021a081f2909fe4714433bb",
    "verdict": "ok"
   },
   "civ-16-q01": {
@@ -2685,7 +2685,7 @@
    "verdict": "ok"
   },
   "geo-12-q82": {
-   "fp": "38e6ba0ad7f6ae0b069a8bb3d914bb8fbcc0b7d27284e48c6f0f42b02bfc6498",
+   "fp": "a14e6275429eb3c65b0aaacc5f064c5c63d938d29211d0d88c82ed9d12beb2d2",
    "verdict": "ok"
   },
   "geo-13-q01": {
@@ -3821,7 +3821,7 @@
    "verdict": "ok"
   },
   "gso-14-q21": {
-   "fp": "6953e1fcb642c5a72ee8752fb1b60d21fec04c4d111d1216e1524bc53bdef441",
+   "fp": "9e89b9c704e058e33f4826cd8eabca52c9a6c03e86db842ed5caac005cd628af",
    "verdict": "ok"
   },
   "gso-14-q22": {

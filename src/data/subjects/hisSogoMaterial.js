@@ -14430,7 +14430,7 @@ export const HIS_SOGO_MATERIAL_QUESTIONS = Object.freeze({
           "所得倍増計画の首相。"
         ],
         [
-          "細川護煕",
+          "細川護熙",
           "1993年の首相。"
         ]
       ],
@@ -15638,7 +15638,7 @@ export const HIS_SOGO_MATERIAL_QUESTIONS = Object.freeze({
         "rows": [
           [
             "1993年",
-            "細川護煕を首相とする非自民の連立内閣が成立する"
+            "細川護熙を首相とする非自民の連立内閣が成立する"
           ],
           [
             "1994年",
@@ -15692,7 +15692,7 @@ export const HIS_SOGO_MATERIAL_QUESTIONS = Object.freeze({
         "rows": [
           [
             "1993年",
-            "細川護煕を首相とする非自民の連立内閣が成立する"
+            "細川護熙を首相とする非自民の連立内閣が成立する"
           ],
           [
             "1994年",

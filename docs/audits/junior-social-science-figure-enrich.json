@@ -723,7 +723,7 @@
     "chm-16#1": {
       "decision": "text",
       "reason": "「結晶格子と単位格子」は、粒子の位置・共有している単位格子・1つの単位格子に入る分を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "6bb263b9c024c36b4b0918caa7a5feaebcdb85682fab1da9c4c56fc02d95983e"
+      "sha256": "8365f074f3f5169b3eb28fbe294f9867266d9e46056380fc2e937b626db4ae49"
     },
     "chm-16#2": {
       "decision": "text",
@@ -1995,7 +1995,7 @@
     "gso-01#4": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "32722b925a765d102bb90a7e52a3aad8baabbbded2b5007a33ed4b84cd701346"
+      "sha256": "6dec350d3ea5167611459dd67a6c0a186c5992c5a0c67d88c3f8893f292539ed"
     },
     "gso-01#5": {
       "decision": "text",
@@ -2359,7 +2359,7 @@
     },
     "gso-14#5": {
       "decision": "visual",
-      "sha256": "c7306a7d6f218a05e7ec1ae1f9425b168b0a686cc92c5e27c74871829b120387"
+      "sha256": "18ab8d2c14306e2d4aa725d0ecefed13b91154c90a125aa6bb2a720f8ea9ef7a"
     },
     "gso-14#6": {
       "decision": "text",
@@ -2690,7 +2690,7 @@
     "gtk-07#5": {
       "decision": "text",
       "reason": "「日本のエネルギーの流れ」を順にたどる流れ図と、考える点・内容を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "0fb41bcb2134bd74faa6f5719db76c5eb976c778d04c10f2dee41cde1c87caf7"
+      "sha256": "c0faf4d153ca9d7655e09b2118d2c1c1f539dd2b7300b0b1342cd63248bd30f4"
     },
     "gtk-08#1": {
       "decision": "text",
@@ -3869,7 +3869,7 @@
     "hso-09#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "b709bf5fa5172603488cfd9964067fdce58238e5efb3cf8a0e38147b8bda0692"
+      "sha256": "6254d42c581f7f5567113b439fa4250c8cf0727a451af7b438ccf7fce8e62a91"
     },
     "hso-09#4": {
       "decision": "text",
@@ -4678,7 +4678,7 @@
     "hso-37#2": {
       "decision": "text",
       "reason": "手順やしくみを順につなぐ内容なので、矢印でつなぐ流れ図がいちばんわかりやすい。位置や量を表す図には置きかえられない。",
-      "sha256": "8b6c98ceb756900abbd90de82c4cbba8ee47ee0c2e370844e319828ce608fe6a"
+      "sha256": "d758049ceb50b38260fe27119fb1057919341137b0dd11a8bc67ea88af10f659"
     },
     "hso-37#3": {
       "decision": "text",
@@ -7883,7 +7883,7 @@
       "sha256": "f62eec9bc4c83264b3cfc29d1306ff2b73520dd4a35bf9747c1804d37b057393"
     },
     "chm-16-q19": {
-      "sha256": "d9918e44e261fb7ffb80bf6e1fd99c27b90de45cb04c5b5064aa6a3d7fc89aa4"
+      "sha256": "98f18055a8bd17e329dd772000ccdad16f821ee3f491b7daafcab2f177d1ad10"
     },
     "chm-16-q20": {
       "sha256": "287ea53ececbf2603396e264008e98adb23d5cebcd50f9ef890e6d77ad36248a"
@@ -8009,7 +8009,7 @@
       "sha256": "8511c65ee665e39e2dc687af0483757852c44208aa2497a3bd690416adc2329f"
     },
     "chm-29-q20": {
-      "sha256": "7f82ba75f42fd2dc0e19cc0d1bfbafe0ab97238afb218749dbf555312fca79b4"
+      "sha256": "712332af4b5f6a96e42f94722d785968862fd52477746adb2898e632028014c9"
     },
     "chm-29-q21": {
       "sha256": "17c3e13d5c657ddbefa508443a01f07a0c70f2a4282ada290b4f48656afdaa39"
@@ -9488,7 +9488,7 @@
       "sha256": "f7f35ac6f91b97aca6ccf32838009f92b4678c9538a737a45ff77c0af9cf45a9"
     },
     "civ-15-q53": {
-      "sha256": "925d270ff505cd821267c567fdb6688a13a5df638fa1311b401edc4e171d136b"
+      "sha256": "975b6d2948c91ad2ca2b8463beedf70bb795d6ba68001ab07ede786862b4aaa6"
     },
     "civ-15-q54": {
       "sha256": "30c14ddf94dda6afd54b7065a22ba4816afb0398a153c071a3fd494e81d1b5e5"
@@ -11420,7 +11420,7 @@
       "sha256": "9829481a9fb8ec35a235825433ca433bee09e00a4055a5a0cd8e4b4755fddd81"
     },
     "geo-12-q63": {
-      "sha256": "94ac8d376a1cfdba1ed3f7ea2fe0155f43da71b1d7229891b1b09dcf451407bf"
+      "sha256": "4a773cb7fb277bdf894fcf4d9c3c3b11455b3a138ddff85f0fb4935075656b0d"
     },
     "geo-12-q64": {
       "sha256": "17becb884c0b1ed4f3ed200276607526df202f051247d9b637ce3cdbf7633009"
@@ -11477,7 +11477,7 @@
       "sha256": "3852f472b649a458461a6476b6d3108a5781de9fb95dc0d0f27338837d0722e6"
     },
     "geo-12-q82": {
-      "sha256": "23fe5904b377ce4237044a7c8b74caafd796c1cea387ff008276acad760f7520"
+      "sha256": "b9613e04767383ed1ac9b55764deeba896c5edc13ed03eb29d5318cc11344cd9"
     },
     "geo-13-q04": {
       "sha256": "e220cf897a123387450dfc60e385d639823ea7ea69377636aca5a1b373303163"
@@ -12098,7 +12098,7 @@
       "sha256": "9890841ca28e5a1d9eb10bf788b984bdd6e62549de4f83656f7e0d711f56e272"
     },
     "geo-17-q53": {
-      "sha256": "619b6cfa18fe8c079b8d53d35a03929a61f706c85ae14f833346bb334086f568"
+      "sha256": "22759d1d7c967d70c7652b5ee63d2bd06a85aea1ad82ef1dda0bca332d2c665e"
     },
     "geo-17-q54": {
       "sha256": "cdddbdbf5873cd1836818cd890e9f004fec29cbc6e18a764be6f1b4074f365ed"
@@ -17192,10 +17192,10 @@
       "sha256": "ddc44505439086e7078fef000d7e7749803389bfa178f10ba23b6f9242174449"
     },
     "hso-37-q15": {
-      "sha256": "d749814efd2e9ae9fe045e71c70f75df82c72f9b2e2413c7e8634e5bb4b08825"
+      "sha256": "f849a1227c60ddca7910a04696cfab6d6fd21232ae5ae3461587edae6f0b8fba"
     },
     "hso-37-q16": {
-      "sha256": "b30159164b3f4f99626663a7928bd93f772bcb63183693f6b461221541bc9ce2"
+      "sha256": "59a0007d88361840515f344ecdca73524204de1f7ee088616da026f6e0e2901d"
     },
     "hso-37-q17": {
       "sha256": "32481075785b3954510a24d3af3b96015e86a23032c65abd26444ea355c02cd0"

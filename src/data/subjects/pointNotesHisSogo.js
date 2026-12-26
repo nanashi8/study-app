@@ -1337,7 +1337,7 @@ export const POINT_NOTES_HIS_SOGO = Object.freeze({
     },
     {
       "mark": [
-        "細川護煕",
+        "細川護熙",
         "55年体制",
         "小選挙区比例代表並立制",
         "歩んだ"

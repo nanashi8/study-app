@@ -11450,7 +11450,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "衆議院の議員の数は、参議院より少ない。",
-          "表では、表では、多い。"
+          "表では、衆議院が465人、参議院が248人で、衆議院のほうが多い。"
         ]
       ],
       "explanation": "国会が二院制をとるのは、慎重に審議するためである。",
@@ -13617,7 +13617,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "借入金はない。",
-          "表では、表では、ある。"
+          "表では、2020年に約190兆円の借入金がある。"
         ]
       ],
       "explanation": "地方債は、地方公共団体の借金で、将来返さなければならない。",
@@ -14580,7 +14580,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "買ったときに現金ではらう。",
-          "表では、表では、現金。"
+          "表では、買ったときにはらうのは現金である。"
         ],
         [
           "代金をはらう必要がない。",
@@ -24939,7 +24939,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "消えそうな言語はない。",
-          "表では、表では、ある。"
+          "表の「課題」の行に、消えそうな言語があると書かれている。"
         ],
         [
           "世界の宗教は1つだけである。",
@@ -26329,7 +26329,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "地域の活動は、社会参画にならない。",
-          "表では、表では、なる。"
+          "表では、清掃や防災訓練への参加も、社会参画の例になっている。"
         ]
       ],
       "explanation": "社会参画とは、社会の一員として、社会をより良くするために関わることである。",

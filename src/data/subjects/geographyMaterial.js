@@ -40583,7 +40583,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "rows": [
           [
             "交通",
-            "福岡と韓国のプサンを結ぶ高速船がある"
+            "福岡と韓国のプサンを結ぶフェリーがある"
           ],
           [
             "観光",
@@ -41541,7 +41541,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "rows": [
           [
             "交通",
-            "福岡と韓国のプサンを結ぶ高速船がある"
+            "福岡と韓国のプサンを結ぶフェリーがある"
           ],
           [
             "観光",
@@ -41551,12 +41551,12 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       },
       "read": [
         "表の「交通」の行を見る。",
-        "福岡と韓国のプサンを結ぶ高速船があると書かれている。"
+        "福岡と韓国のプサンを結ぶフェリーがあると書かれている。"
       ],
       "choices": [
         [
-          "福岡とプサンを結ぶ高速船がある",
-          "数時間で行き来できる。"
+          "福岡とプサンを結ぶフェリーがある",
+          "表の「交通」の行に書かれている。海をはさんで近いので、船でも行き来できる。"
         ],
         [
           "韓国や中国から観光客が訪れる",
@@ -43606,7 +43606,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       "choices": [
         [
           "愛媛県",
-          "吉野川は、愛媛県の中心部は流れていない。"
+          "吉野川の本流は、高知県から徳島県へ流れ、愛媛県は通らない。"
         ],
         [
           "徳島県",
@@ -51992,7 +51992,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
     },
     {
       "level": "exam",
-      "text": "次のグラフは、山形県の庄内平野の米づくりを表している。グラフから読み取れることとして、最も適切なものはどれか。",
+      "text": "次のグラフは、東北地方の県の米の収穫量を表している。グラフから読み取れることとして、最も適切なものはどれか。",
       "figure": {
         "type": "bars",
         "unit": "万t",
