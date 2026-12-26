@@ -672,7 +672,7 @@
     },
     "chm-14#2": {
       "decision": "visual",
-      "sha256": "7ae7f0ad8ee8b15764f3e238eedb755c0545489f9b06707531bc8765444ef8bb"
+      "sha256": "eae3cf6767df772b1b0263e955224256bb424da91ad6c11d5d6f37da57f11afb"
     },
     "chm-14#3": {
       "decision": "text",
@@ -728,7 +728,7 @@
     "chm-16#2": {
       "decision": "text",
       "reason": "「体心立方格子」は、結晶格子・原子の数・配位数を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "c8d808de8c82cdf75678a9cfc6f265276e329003e170ed962defcddeca31af53"
+      "sha256": "8eba18f5dfad89c4fba2209041097e47d6c647acf74fe0c13eabf89138680185"
     },
     "chm-16#3": {
       "decision": "visual",
@@ -854,7 +854,7 @@
     "chm-20#5": {
       "decision": "text",
       "reason": "「身のまわりの電池」は、電池・種類・主な用途を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "addb13dd5bc967f82d405278d6afa4e0dd7c3d4be68ce9f36139fa3d60743584"
+      "sha256": "733e06ff4425a3f8f38a63d7cda48bee7aefbc7a0da74e17fb39f3958037fe16"
     },
     "chm-20#6": {
       "decision": "text",
@@ -1062,7 +1062,7 @@
     "chm-27#6": {
       "decision": "text",
       "reason": "「金属イオンの系統分離」は、操作の手順や物質の変わり方の順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "d411d7ff03663a8035659813897971f68614cd38a1c5931a241b58579ddcfb0a"
+      "sha256": "6a2550778f54b59cc3fd88972497bdf3a4a2df2cd28f0a2d2719429b0ebab957"
     },
     "chm-28#1": {
       "decision": "text",
@@ -1141,7 +1141,7 @@
     "chm-30#4": {
       "decision": "text",
       "reason": "「芳香族カルボン酸とサリチル酸」は、物質・つくり方・FeCl₃を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "2d49f8bc43fb021bd4dbc7d434985d990d03bdc6ef00e30f989db786aa200ec3"
+      "sha256": "4f7bdf3816747ce59fb2062b7fd04ac03f82a10650487327b77a49a987716eee"
     },
     "chm-30#5": {
       "decision": "text",
@@ -1166,7 +1166,7 @@
     "chm-31#3": {
       "decision": "text",
       "reason": "「縮合重合でできる合成繊維」は、合成繊維・原料（単量体）・結合を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "a0adbac957f426d1b11419d8e8ab8031ed27f946d22453707b4dfd09ef292a22"
+      "sha256": "3cd9c7c692f655eeef0a237d7b6c6fddf2a9d20611c591921c42407fa8d93ab0"
     },
     "chm-31#4": {
       "decision": "text",
@@ -1691,7 +1691,7 @@
     },
     "geo-05#5": {
       "decision": "visual",
-      "sha256": "c4a8e323655ca9e32bf3f8d9cb4c12965f969ca749206934fe81ed63c7bd0379"
+      "sha256": "7aeec09377d14ae787c8493cce1bd70443f03ade599fcdf15b88845213208e1a"
     },
     "geo-06#1": {
       "decision": "visual",
@@ -4923,7 +4923,7 @@
     },
     "jtk-09#3": {
       "decision": "visual",
-      "sha256": "3a9a484c0dd50b038db36480aa540aaae36d0c6e8f2841490615af182a2c4940"
+      "sha256": "f6341d3262b87941a3c0c1fb6b8efbd14832861438c6b2c1b50ead2d9f2c25e5"
     },
     "jtk-09#4": {
       "decision": "visual",
@@ -4932,7 +4932,7 @@
     "jtk-09#5": {
       "decision": "text",
       "reason": "「10世紀前後の東アジアの変化」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "8f6d826d27548663aba9aace8517c7c88d79b930f715e440656e42ace19cc9f1"
+      "sha256": "7f1abea05dc3fc599b1d5e95873670f6a4b466164311c6d15d4482992cb35e67"
     },
     "jtk-10#1": {
       "decision": "visual",
@@ -5011,7 +5011,7 @@
     },
     "jtk-13#3": {
       "decision": "visual",
-      "sha256": "eb9adafefe7037d4296315ac6452c015db7d4ef794d1d9a64f1158365b1aec61"
+      "sha256": "0346bc5f30dbaeb5166ec8929ab88b64d8a64eaca6daac3d77468150930b4648"
     },
     "jtk-13#4": {
       "decision": "visual",
@@ -5023,7 +5023,7 @@
     },
     "jtk-14#1": {
       "decision": "visual",
-      "sha256": "073df99133408f92fe79ac8958eeca3067f82e13a18d17e2fd8468c40ecda306"
+      "sha256": "83cf2c4681aecb1f4df00135d4c059684a28075abf7c022d60bf935f0c6dd528"
     },
     "jtk-14#2": {
       "decision": "visual",
@@ -5259,7 +5259,7 @@
     "jtk-24#2": {
       "decision": "text",
       "reason": "大名の種類・内容・配置を行ごとに見比べる表と、「大名を統制する法」を順にたどる流れ図が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "4b1b7f805789f65a631b53f8a841dc7537cb1334c2cab67c1da7138a836df919"
+      "sha256": "dea48dfd064941f16afef3eb40eef8bd9acecc3c3842e2a607f4830dfe1f40d6"
     },
     "jtk-24#3": {
       "decision": "visual",
@@ -5437,7 +5437,7 @@
     "jtk-31#5": {
       "decision": "text",
       "reason": "藩・人物・おもな改革を行ごとに見比べる表と、「工業の生産のしくみの変化」を順にたどる流れ図が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "6e0cbbaa2c8e2e5296c06d888f4bc670618cac5ddbe57b9c0191edae5f318baa"
+      "sha256": "c5bb0375fe2813a6e7d8b707b1d14e2a9ef3249eca05f2239957614e5213887e"
     },
     "jtk-32#1": {
       "decision": "text",
@@ -5557,7 +5557,7 @@
     },
     "jtk-36#5": {
       "decision": "visual",
-      "sha256": "81f2da006fca6e06c6378cbea5b464fd9e5c61ae3e98d3367e19fcf9173933dc"
+      "sha256": "a34a8703dd519a8106681d7af5d466a84bc418728bd360530befa4ba1f37a6e6"
     },
     "jtk-37#1": {
       "decision": "text",
@@ -5629,7 +5629,7 @@
     "jtk-39#4": {
       "decision": "text",
       "reason": "「第二次護憲運動と政党内閣」を順にたどる流れ図と、選挙法の改正・選挙権をもつ人・人口にしめる割合（およそ）を行ごとに見比べる表が中身で、2つを並べて読むのがいちばん伝わる",
-      "sha256": "5253886bbeb3eb1ac93c66904496443293aa015758f0f6881441d7066dc69681"
+      "sha256": "2e2f69121a5703e0adb4c736eb0be28afe6223c09492332c1c19b7de218bdc8c"
     },
     "jtk-39#5": {
       "decision": "text",
@@ -5746,7 +5746,7 @@
     "jtk-44#3": {
       "decision": "text",
       "reason": "「政党政治の終わり」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "e9ccf17e0c2d9804be12494b49c7bf1275af223ef66713d7daa6414855223c5d"
+      "sha256": "230c03b3f85ff9f9d0077fb5e887039c90f506eb5a6969516113a475dee73839"
     },
     "jtk-44#4": {
       "decision": "text",
@@ -5833,12 +5833,12 @@
     "jtk-47#5": {
       "decision": "text",
       "reason": "「独立後の外交と返還」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "bb73b05a0b8565976b69e84e1574ddc03a152eb6b9a54489aa5a758c8cd65217"
+      "sha256": "17c76505d70a3e372e9b529c334a97f674111412ac057c2795482194b5a81a93"
     },
     "jtk-48#1": {
       "decision": "text",
       "reason": "「55年体制の成立」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "b81a9e2e5a19afa05b205ba151f9ff827bc52134dd6d018ff9e2d817ab910ede"
+      "sha256": "830733c12be3bdea0d8f10e44a9fd2bf5dcd99549e59c7ae22fff3ece6c47669"
     },
     "jtk-48#2": {
       "decision": "visual",
@@ -5930,7 +5930,7 @@
     "jtk-51#5": {
       "decision": "text",
       "reason": "「国際社会の中の日本」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "19e089076f34d24b2ad62863ac8df39645bdbf713ba829d9a76cf5218d562e7f"
+      "sha256": "3dfca188b077e9d889e0ed9a80ae569122b9ba144eed509fa622112c22e25a71"
     },
     "jtk-52#1": {
       "decision": "text",
@@ -5945,7 +5945,7 @@
     "jtk-52#3": {
       "decision": "text",
       "reason": "年・日本の人口（およそ）・ようすを行ごとに見比べる表が中身で、表で見比べるのがいちばん伝わる",
-      "sha256": "7f7bb1402bc0b6a93d091701ee1256212ccee18dbcc147ab3ad3c9ef1c65949f"
+      "sha256": "068ff4a6245b0f703b6eaf51ff0ea6c837477347957413286d3cb1b62f521ad1"
     },
     "jtk-52#4": {
       "decision": "text",
@@ -5997,7 +5997,7 @@
     },
     "phy-02#4": {
       "decision": "visual",
-      "sha256": "b21c31ce9429e5b7ba8f13f3d0dc9315de3812258206152af08d74544da19a0b"
+      "sha256": "4f15ca760fdd2a6ed27fc96557afe75667d597a37e7ae2780429c14e402de806"
     },
     "phy-02#5": {
       "decision": "visual",
@@ -6255,7 +6255,7 @@
     },
     "phy-12#5": {
       "decision": "visual",
-      "sha256": "73d64add3e3275d36c2302c371a81f110eb6ee69c32c5c674a0d38ffc10c13fe"
+      "sha256": "8ded58ffc25630574b70cc73c9045309932a748fb28c074e95ee5693604234d8"
     },
     "phy-12#6": {
       "decision": "text",
@@ -6677,7 +6677,7 @@
     },
     "phy-29#1": {
       "decision": "visual",
-      "sha256": "38ae25fdfcfd5009d049d24b9fd418030ed11ddbf5de75ca021a8d0e3a0df0ee"
+      "sha256": "6cb53ebef64647b4acd0f9c6f339a5ec8757b00b6014f3cbc55ff2647e9cdfce"
     },
     "phy-29#2": {
       "decision": "text",
@@ -6770,7 +6770,7 @@
     },
     "phy-32#4": {
       "decision": "visual",
-      "sha256": "ec5836fffee064ffc31f05a6c390f761b3cdaeed69f27baea572a82693af0863"
+      "sha256": "9017802c4e784da35883c9cefc97c77fb5fad851c604b2892746e9db89b96d53"
     },
     "phy-32#5": {
       "decision": "text",
