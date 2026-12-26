@@ -9,16 +9,15 @@
     "outside": "つながない：間の語が同じ節の要素に入らない（別の節）",
     "two-subjects": "つながない：主語が2つある（別の節）"
   },
-  "sentences": 3201,
-  "total": 1588,
-  "linked": 399,
+  "sentences": 3196,
+  "total": 1596,
+  "linked": 402,
   "counts": {
-    "between": 1061,
-    "main-verb": 50,
-    "split": 398,
-    "outside": 71,
-    "two-subjects": 7,
-    "split-reviewed": 1
+    "between": 1069,
+    "main-verb": 49,
+    "split": 402,
+    "outside": 69,
+    "two-subjects": 7
   },
   "pairs": [
     {
@@ -11534,26 +11533,42 @@
       "link": false
     },
     {
+      "sentence": "wt_5_best_season#2",
+      "from": "should",
+      "between": "they",
+      "to": "choose",
+      "reason": "split",
+      "link": true
+    },
+    {
       "sentence": "wt_4_movies#1",
-      "from": "like",
-      "between": "watching movies at home but my friend",
-      "to": "likes",
+      "from": "watch",
+      "between": "movies at home but my sister always",
+      "to": "goes",
       "reason": "between",
       "link": false
     },
     {
-      "sentence": "wt_4_photo_place#2",
-      "from": "want",
-      "between": "（書き直す前の文は消した）",
-      "to": "don’t know",
+      "sentence": "wt_4_movies#2",
+      "from": "do",
+      "between": "you",
+      "to": "like",
+      "reason": "split",
+      "link": true
+    },
+    {
+      "sentence": "wt_4_photo_place#1",
+      "from": "takes",
+      "between": "photos for her job and she",
+      "to": "is coming",
       "reason": "between",
       "link": false
     },
     {
       "sentence": "wt_4_photo_place#3",
-      "from": "Could",
-      "between": "you",
-      "to": "give",
+      "from": "should",
+      "between": "we",
+      "to": "go",
       "reason": "split",
       "link": true
     },
@@ -11694,6 +11709,14 @@
       "link": false
     },
     {
+      "sentence": "wt_5_local_food#54",
+      "from": "is",
+      "between": "a good idea and it",
+      "to": "helps",
+      "reason": "between",
+      "link": false
+    },
+    {
       "sentence": "wt_4_festival_ad#1",
       "from": "Have",
       "between": "you ever",
@@ -11750,26 +11773,10 @@
       "link": false
     },
     {
-      "sentence": "wt_4_festival_ad#17",
-      "from": "to do",
-      "between": "so",
-      "to": "drawing",
-      "reason": "main-verb",
-      "link": false
-    },
-    {
-      "sentence": "wt_4_festival_ad#17",
-      "from": "drawing",
-      "between": "paper posters or",
-      "to": "making",
-      "reason": "outside",
-      "link": false
-    },
-    {
       "sentence": "wt_4_festival_ad#19",
-      "from": "Can",
+      "from": "do",
       "between": "you",
-      "to": "tell",
+      "to": "like",
       "reason": "split",
       "link": true
     },
@@ -11878,6 +11885,14 @@
       "link": false
     },
     {
+      "sentence": "wt_3_tour_choice#40",
+      "from": "should",
+      "between": "we",
+      "to": "choose",
+      "reason": "split",
+      "link": true
+    },
+    {
       "sentence": "wt_3_washi#1",
       "from": "Have",
       "between": "You Ever",
@@ -11980,6 +11995,14 @@
       "to": "likes",
       "reason": "between",
       "link": false
+    },
+    {
+      "sentence": "wt_3_washi#42",
+      "from": "should",
+      "between": "we",
+      "to": "choose",
+      "reason": "split",
+      "link": true
     },
     {
       "sentence": "wt_3_packages#1",
@@ -12134,6 +12157,14 @@
       "link": false
     },
     {
+      "sentence": "wt_3_packages#51",
+      "from": "should",
+      "between": "we",
+      "to": "receive",
+      "reason": "split",
+      "link": true
+    },
+    {
       "sentence": "wt_pre2_sustainable_travel#2",
       "from": "is",
       "between": "one of the great joys of life but it",
@@ -12262,14 +12293,6 @@
       "link": false
     },
     {
-      "sentence": "wt_pre2_sustainable_travel#37",
-      "from": "to think",
-      "between": "and",
-      "to": "express",
-      "reason": "between",
-      "link": false
-    },
-    {
       "sentence": "wt_pre2_alcohol_guideline#4",
       "from": "raises",
       "between": "the risk of several serious diseases including some kinds of cancer liver disease and high blood pressure and the risk",
@@ -12342,25 +12365,9 @@
       "link": false
     },
     {
-      "sentence": "wt_pre2_alcohol_guideline#22",
-      "from": "to think",
-      "between": "and",
-      "to": "express",
-      "reason": "between",
-      "link": false
-    },
-    {
-      "sentence": "wt_pre2_alcohol_guideline#23",
-      "from": "would",
-      "between": "you",
-      "to": "propose",
-      "reason": "split",
-      "link": true
-    },
-    {
       "sentence": "wt_pre2_alcohol_guideline#24",
-      "from": "Propose",
-      "between": "one or more idea s and",
+      "from": "Give",
+      "between": "at least one idea and",
       "to": "explain",
       "reason": "between",
       "link": false
@@ -12403,30 +12410,6 @@
       "between": "investing in people research and new ideas and they",
       "to": "must find",
       "reason": "between",
-      "link": false
-    },
-    {
-      "sentence": "wt_pre2_technology_japan#18",
-      "from": "to think",
-      "between": "and",
-      "to": "express",
-      "reason": "between",
-      "link": false
-    },
-    {
-      "sentence": "wt_pre2_technology_japan#19",
-      "from": "do",
-      "between": "you",
-      "to": "think",
-      "reason": "split-reviewed",
-      "link": true
-    },
-    {
-      "sentence": "wt_pre2_technology_japan#19",
-      "from": "think",
-      "between": "",
-      "to": "can help",
-      "reason": "main-verb",
       "link": false
     },
     {
@@ -12527,19 +12510,11 @@
     },
     {
       "sentence": "wt_2_slurping_noodles#21",
-      "from": "may use",
-      "between": "（書き直す前の文は消した）",
-      "to": "must not copy",
+      "from": "may help",
+      "between": "you but",
+      "to": "do not copy",
       "reason": "between",
       "link": false
-    },
-    {
-      "sentence": "wt_2_slurping_noodles#23",
-      "from": "do",
-      "between": "you",
-      "to": "think",
-      "reason": "split",
-      "link": true
     },
     {
       "sentence": "wt_2_inbound_tourism#3",
@@ -12631,9 +12606,9 @@
     },
     {
       "sentence": "wt_2_inbound_tourism#23",
-      "from": "may use",
-      "between": "（書き直す前の文は消した）",
-      "to": "must not copy",
+      "from": "may help",
+      "between": "you but",
+      "to": "do not copy",
       "reason": "between",
       "link": false
     },
@@ -12641,89 +12616,177 @@
       "sentence": "wt_2_inbound_tourism#25",
       "from": "Do",
       "between": "you",
-      "to": "agree or disagree",
+      "to": "support",
       "reason": "split",
       "link": true
     },
     {
-      "sentence": "wt_2_better_world#2",
-      "from": "Begin",
-      "between": "（書き直す前の文は消した）",
-      "to": "conclude",
+      "sentence": "wt_2_inbound_tourism#26",
+      "from": "Write",
+      "between": "your opinion in 70-100 words and",
+      "to": "give",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "wt_2_better_world#3",
+      "from": "Start",
+      "between": "with your main idea",
+      "to": "support",
+      "reason": "main-verb",
+      "link": false
+    },
+    {
+      "sentence": "wt_2_better_world#3",
+      "from": "support",
+      "between": "it with reasons or examples and",
+      "to": "end",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "wt_pre1_politeness_rule#1",
+      "from": "Read",
+      "between": "the topic and",
+      "to": "write",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "wt_pre1_politeness_rule#3",
+      "from": "looked",
+      "between": "at the person and",
+      "to": "smiled",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "wt_pre1_politeness_rule#7",
+      "from": "Choose",
+      "between": "one or more rules and",
+      "to": "explain",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "wt_pre1_interesting_lesson#1",
+      "from": "Read",
+      "between": "the topic and",
+      "to": "write",
       "reason": "between",
       "link": false
     },
     {
       "sentence": "wt_pre1_interesting_lesson#4",
-      "from": "is",
-      "between": "you learned and why it",
-      "to": "is",
+      "from": "learned",
+      "between": "and why it",
+      "to": "interested",
       "reason": "outside",
       "link": false
     },
     {
-      "sentence": "wt_pre1_interesting_lesson#6",
-      "from": "is",
-      "between": "clear for your reader and",
-      "to": "can be understood",
+      "sentence": "wt_1_challenge_person#1",
+      "from": "Read",
+      "between": "the topic and",
+      "to": "write",
       "reason": "between",
       "link": false
     },
     {
-      "sentence": "wt_1_challenge_person#7",
-      "from": "experienced",
-      "between": "and how they",
-      "to": "overcame",
-      "reason": "outside",
+      "sentence": "wt_1_challenge_person#2",
+      "from": "Choose",
+      "between": "a person who faced a great difficulty in life and",
+      "to": "write",
+      "reason": "between",
       "link": false
     },
     {
-      "sentence": "wt_1_young_politics#4",
+      "sentence": "wt_1_young_politics#1",
+      "from": "Read",
+      "between": "the topic and",
+      "to": "write",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "wt_1_young_politics#3",
       "from": "is",
-      "between": "closely",
-      "to": "related",
+      "between": "the work of politics so it",
+      "to": "touches",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "wt_1_young_politics#5",
+      "from": "find",
+      "between": "it dull and others",
+      "to": "do not trust",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "wt_1_young_politics#6",
+      "from": "do",
+      "between": "so many young people",
+      "to": "feel",
       "reason": "split",
       "link": true
     },
     {
       "sentence": "wt_1_young_politics#6",
-      "from": "think",
-      "between": "politics is boring and heavy some",
-      "to": "believe",
+      "from": "feel",
+      "between": "this way and how",
+      "to": "could",
       "reason": "between",
       "link": false
     },
     {
       "sentence": "wt_1_young_politics#6",
-      "from": "believe",
-      "between": "it is essential but they",
-      "to": "lack",
+      "from": "could",
+      "between": "we",
+      "to": "change",
+      "reason": "split",
+      "link": true
+    },
+    {
+      "sentence": "wt_1_business_npo#1",
+      "from": "Read",
+      "between": "the topic and",
+      "to": "write",
       "reason": "between",
       "link": false
     },
     {
-      "sentence": "wt_1_young_politics#9",
-      "from": "is",
-      "between": "one major reason for this and what",
-      "to": "can be done",
+      "sentence": "wt_1_business_npo#2",
+      "from": "would",
+      "between": "you",
+      "to": "start",
+      "reason": "split",
+      "link": true
+    },
+    {
+      "sentence": "wt_1_business_npo#2",
+      "from": "start",
+      "between": "and what",
+      "to": "would",
       "reason": "between",
       "link": false
+    },
+    {
+      "sentence": "wt_1_business_npo#2",
+      "from": "would",
+      "between": "it",
+      "to": "do",
+      "reason": "split",
+      "link": true
     },
     {
       "sentence": "wt_1_business_npo#4",
-      "from": "do",
-      "between": "you",
-      "to": "want to start",
-      "reason": "split",
-      "link": true
-    },
-    {
-      "sentence": "wt_1_business_npo#5",
-      "from": "do",
-      "between": "you",
-      "to": "think",
-      "reason": "split",
-      "link": true
+      "from": "Choose",
+      "between": "only one of the two a business or an NPO and",
+      "to": "do not write",
+      "reason": "between",
+      "link": false
     }
   ]
 }

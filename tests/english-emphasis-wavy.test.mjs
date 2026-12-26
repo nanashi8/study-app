@@ -20,12 +20,13 @@ test('ledger: 候補の全か所が台帳の行になり、書き出した台帳
   // 2026-12-13 の時点：構造を持つ3,118文（118本）で候補 526か所（物語 112・問い 5・読んで決めた 409）、波 163
   // （会話の発言の3か所を外した。requests/2026-12-13-key-sentence-red.json）。波線の文は、主張の文とキーセンテンス 492文を合わせて 559
   // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』（83文）を足し、候補 24か所をどれも物語の文として外した（requests/2026-12-15-ryecroft-literature.json）。
-  assert.equal(built.candidates, 526 + 24)
+  // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
+  assert.equal(built.candidates, 526 + 24 - 2)
   const rows = Object.values(built.ledger).flat()
   assert.equal(rows.length, built.candidates)
   assert.equal(rows.filter((row) => row.split(':')[2] === '波').length, 163)
   assert.equal(built.keyWaves, 492)
-  assert.equal(Object.keys(built.wavy).length, 559)
+  assert.equal(Object.keys(built.wavy).length, 560)
   // 行はどれも 波 か、付けない理由のある 外
   for (const row of rows) assert.match(row, /^\d+:[^:]+:(?:波(?::[^:]+)?|外:.{8,})$/, row)
 })
@@ -45,7 +46,7 @@ test('candidates: 台帳の行は、その文の候補とちょうど同じ（�
     })
     assert.deepEqual(rows.map((row) => row.split(':').slice(0, 2).join(':')), expected, text.id)
   }
-  assert.equal(sentences, 3118 + 83) // 118本・3,161文のうち、構造を持つ文（英作文の見出し・時刻などのまとまりを除く）
+  assert.equal(sentences, 3118 + 83 - 5) // 118本・3,161文のうち、構造を持つ文（英作文の見出し・時刻などのまとまりを除く）
 })
 
 test('story: 物語（名作・物語の長文）の文には波線を引かない（現代文の小説と同じ）', () => {
@@ -86,7 +87,7 @@ test('range: 波線は文頭のつなぎの語の記号の後ろ（または台�
       assert.deepEqual(screen.map((word) => word.wavy), words.map((word) => word.wavy))
     })
   }
-  assert.equal(shown, 559)
+  assert.equal(shown, 560)
   assert.ok(Object.values(ENGLISH_EMPHASIS_WAVY).every(([a, b]) => a <= b))
 })
 

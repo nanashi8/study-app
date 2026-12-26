@@ -6,6 +6,7 @@ import {
   GENDAI_QUIZ_DOMAIN,
   GENDAI_RULES_BY_ID,
   getGendaiPassage,
+  GENDAI_TRACKS,
   getGendaiRulePhase,
   gendaiChoiceOrder,
   gendaiIsCorrect,
@@ -36,6 +37,7 @@ import { getKokugoVocab } from '../data/kokugo-vocab/index.js'
 import { useStudyDock } from '../components/WordBookSlot.jsx'
 import { GENDAI_COLOR } from './GendaiHome.jsx'
 import { playAnswerSound, playCompleteSoon } from '../lib/soundEffects.js'
+import { ExamReference } from '../components/ExamReference.jsx'
 
 const PARAGRAPH_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳']
 const draftKey = (passageId) => `study-app:gendai:v2:${passageId}`
@@ -811,6 +813,7 @@ function GendaiLesson({ passageId }) {
         <div className="min-w-0 flex-1">
           <h1 className="truncate font-display text-base font-extrabold text-ink">{passage.title}</h1>
           <p className="truncate text-xs font-bold text-ink/50">{passage.subkind}</p>
+          <ExamReference name={GENDAI_TRACKS[passage.track].reference} className="" />
         </div>
         <button
           type="button"

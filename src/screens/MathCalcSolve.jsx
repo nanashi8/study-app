@@ -24,6 +24,11 @@ import { StudyMixEmptyNotice, currentStudyMixShare, useStudyMixRebuild } from '.
 import { QuestionSessionControls, useIndexedSessionState } from '../components/QuestionSessionControls.jsx'
 import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { ExamReference } from '../components/ExamReference.jsx'
+import { MATH_REFERENCE_RANGES } from '../data/exam-references/math.js'
+import { expandReferenceRanges } from '../lib/examReferences.js'
+
+const REFERENCES = expandReferenceRanges(MATH_REFERENCE_RANGES, '-')
 
 // 数学の入試の計算。紙と鉛筆を使わずに、一手ずつ選んで考え方を復習する（lib/mathCalc.js）。
 // 段ごとに次の一手を選ぶと、考え方とその一手を当てた式が下に積み上がる。誤りの一手は、なぜ違うかを出して選び直させる。
@@ -247,6 +252,7 @@ export function MathCalcSolveScreen() {
             <Chip color="#6d28d9">入試の計算</Chip>
           </div>
           <p className="mt-2 text-[11px] font-extrabold text-ink/50" data-math-calc-type>{`型：${problem.type}`}</p>
+          <ExamReference name={REFERENCES.get(problem.id)} className="mt-1" />
           {shownPrevious && (
             <p className="mt-1 text-[11px] font-bold text-ink/45" data-math-calc-previous>
               {`前回：${CALC_RESULT_LABELS[shownPrevious.result] ?? MATH_EXAM_RESULTS[shownPrevious.result].label}`}

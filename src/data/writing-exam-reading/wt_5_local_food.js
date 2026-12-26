@@ -229,9 +229,9 @@ export default [
     lit: 'When I know=私が知っているとき / who grows=だれが育てているかを / my food,=私の食べ物を / I feel safe=私は安心します / about it.=それについて',
     st: '[M {副詞節:時| [接 When] [S I] [V know] [O {疑問詞節| [S who] [V grows] [O my food]}]}], [S I] [V feel] [C safe] [M {前| about it}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '地元でつくられた食べ物を買うことは、環境のためだけでなく、私たちのためにもよいと思います。',
-    lit: '（書き直す前の文は消した）',
-    st: '（書き直す前の文は消した）',
+  wr('Buying food from our own town is a good idea, and it helps us as well as the environment.', {
+    ja: '自分たちの町の食べ物を買うのはよい考えで、環境だけでなく私たちの助けにもなります。',
+    lit: 'Buying food=食べ物を買うことは / from our own town=自分たちの町の / is a good idea,=よい考えです / and it helps=そしてそれは助けます / us=私たちを / as well as the environment.=環境と同じように',
+    st: '[S {動名詞| [V Buying] [O food {前| from our own town}]}] [V is] [C a good idea], [接 and] [S it] [V helps] [O {並列| us | as well as the environment}].',
   }),
 ]

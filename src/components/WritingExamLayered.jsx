@@ -4,6 +4,8 @@ import { writingExamReading, writingExamWordMeaning } from '../lib/writingExamLa
 import { writingTextPieces } from '../lib/writingExamText.js'
 import { readingPhraseAt } from '../data/reading-phrase-taps.js'
 import { cx } from './ui.jsx'
+import { WRITING_THEME_REFERENCES } from '../data/exam-references/english.js'
+import { ExamReference } from './ExamReference.jsx'
 
 // 英作文のテーマ別の問題文を、長文読解と同じ段（①語句 ②直訳 ③文型 ④和訳）で描く
 // （requests/2026-12-13-writing-exam-layers.json）。並びは問題冊子のとおりで、
@@ -180,7 +182,7 @@ export function WritingExamLayered({ exerciseId, exam, view, blocks = null }) {
   })
   return (
     <div className="space-y-3" data-writing-exam data-writing-exam-layered={view}>
-      <p className="text-xs font-extrabold text-ink/55">{exam.part}</p>
+      <ExamReference name={WRITING_THEME_REFERENCES[exerciseId]} className="" />
       {out}
     </div>
   )

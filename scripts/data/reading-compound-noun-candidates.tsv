@@ -1,5 +1,5 @@
 # 英語の長文の②語句の段で、2語以上で1つの名詞になる語の並びの候補を全件読んだ記録（requests/2026-12-17-compound-noun-gloss.json）。
-# 1回目：熟語の当たりの外の隣り合う名詞・形容詞の並び（名詞を含む2語以上）のうち、どれかの語の下線の意味が⑤和訳に出ないもの（2,081件）。
+# 1回目：熟語の当たりの外の隣り合う名詞・形容詞の並び（名詞を含む2語以上）のうち、どれかの語の下線の意味が⑤和訳に出ないもの（2,081件。2026-12-26 に英作文の問題文を書き直し、変わった文の行を入れかえた）。
 # 2回目：同じ並びを和訳に出るかどうかに関係なく全部（1回目で決めた語を含むものを除く、3,787件）。3回目にまとまりにした全件を和訳と並べて読み直し、まとまりにした並びがほかの文でまとまりになっていない所（37件）を足した。和訳の側からも、施設・組織・学校の名詞（〜校・〜部・〜場・〜店など）を拾って英語の並びを見直し、11件を足した。
 # 列：回、長文・作品の id、文の番号、語の番号、英語、判断（keep＝まとまりにした／drop）、まとまりの意味または外した理由
 1	p_5_lost_notebook	1	3,4,5,6	junior high school student	keep	junior high school＝中学校
@@ -1861,8 +1861,6 @@
 1	writing:wt_5_important_thing	10	12,13	tool ghosts	keep	tool ghosts＝道具のおばけ
 1	writing:wt_5_important_thing	14	3,4	story interesting	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_5_important_thing	14	8,9	younger children	keep	younger children＝年下の子どもたち
-1	writing:wt_5_important_thing	18	3,4	important thing	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_5_best_season	2	3,4	best season	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_5_local_food	9	6,7	miso soup	keep	miso soup＝みそ汁
 1	writing:wt_5_local_food	10	5,6	Japanese farm	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_5_local_food	12	3,4,5	traditional Japanese food	keep	traditional Japanese food＝昔ながらの和食
@@ -1876,9 +1874,6 @@
 1	writing:wt_5_local_food	46	5,6	good points	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_5_local_food	47	0,1	Last weekend	keep	Last weekend＝先週末
 1	writing:wt_5_local_food	51	11,12	good way	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_5_local_food	54	12,13	local area	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_4_photo_place	2	7,8	nice place	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_4_photo_place	3	4,5	good advice	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_4_festival_ad	1	6,7,8,9	Shirone Giant Kite Battle	keep	Shirone Giant Kite Battle＝白根大凧合戦
 1	writing:wt_4_festival_ad	2	8,9	Shirone area	keep	Shirone area＝白根地区
 1	writing:wt_4_festival_ad	3	14,15	long time	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -1957,7 +1952,6 @@
 1	writing:wt_3_packages	43	1,2	delivery driver	keep	delivery driver＝宅配ドライバー
 1	writing:wt_3_packages	47	8,9	delivery drivers	keep	delivery drivers＝宅配ドライバー
 1	writing:wt_3_packages	49	8,9	delivery drivers	keep	delivery drivers＝宅配ドライバー
-1	writing:wt_3_packages	51	9,10	re-delivery system	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_pre2_sustainable_travel	2	5,6	great joys	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_pre2_sustainable_travel	3	14,15,16	greenhouse gas emissions	keep	greenhouse gas＝温室効果ガス
 1	writing:wt_pre2_sustainable_travel	3	19,20	hotels food	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -1985,7 +1979,6 @@
 1	writing:wt_pre2_sustainable_travel	31	6,7	trash home	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_pre2_sustainable_travel	32	19,20	fragile ecosystem	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_pre2_sustainable_travel	34	1,2	good news	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_pre2_sustainable_travel	38	8,9,10,11	implementing sustainable tourism principles	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_pre2_alcohol_guideline	1	4,5	Alcohol Good	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_pre2_alcohol_guideline	2	2,3	years people	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_pre2_alcohol_guideline	4	7,8	serious diseases	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -1997,7 +1990,6 @@
 1	writing:wt_pre2_alcohol_guideline	16	2,3	United States	keep	United States＝アメリカ
 1	writing:wt_pre2_alcohol_guideline	17	14,15	tiny glass	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_pre2_alcohol_guideline	19	4,5	simple message	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_pre2_alcohol_guideline	23	18,19	alcohol intake	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_pre2_technology_japan	2	1,2	decades people	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_pre2_technology_japan	2	9,10	United States	keep	United States＝アメリカ
 1	writing:wt_pre2_technology_japan	2	17,18	high technology	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -2009,8 +2001,6 @@
 1	writing:wt_pre2_technology_japan	10	9,10	growing number	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_pre2_technology_japan	13	8,9	United States	keep	United States＝アメリカ
 1	writing:wt_pre2_technology_japan	14	4,5	technological leadership	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_pre2_technology_japan	19	14,15	Japan recover	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_pre2_technology_japan	19	18,19,20	leading global competitor	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_2_slurping_noodles	2	1,2,3,4	word noodle harassment describes	keep	noodle harassment＝ヌードルハラスメント
 1	writing:wt_2_slurping_noodles	2	8,9	noisy slurping	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_2_slurping_noodles	2	18,19	people nearby	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -2031,10 +2021,6 @@
 1	writing:wt_2_slurping_noodles	18	12,13,14	famous sightseeing spots	keep	sightseeing spots＝観光地
 1	writing:wt_2_slurping_noodles	18	23,24	Japanese people	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_2_slurping_noodles	19	11,12	slurping noodles	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_2_slurping_noodles	20	2,3	question below	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_2_slurping_noodles	21	14,15	complete sentences	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_2_slurping_noodles	23	7,8	noodle restaurants	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_2_slurping_noodles	23	10,11,12,13	Japan e g ramen	keep	ramen shops＝ラーメン店
 1	writing:wt_2_inbound_tourism	2	4,5	international tourism	keep	international tourism＝海外旅行
 1	writing:wt_2_inbound_tourism	3	10,11	recovering people	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_2_inbound_tourism	4	0,1	Popular destinations	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -2061,28 +2047,6 @@
 1	writing:wt_2_inbound_tourism	18	19,20	local people	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_2_inbound_tourism	19	5,6	economy recover	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	writing:wt_2_inbound_tourism	20	18,19	local people	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_2_inbound_tourism	22	2,3	question below	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_2_inbound_tourism	23	14,15	complete sentences	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_2_better_world	2	6,7	main argument	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_pre1_politeness_rule	1	2,3	topic below	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_pre1_politeness_rule	3	4,5	former director	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_pre1_politeness_rule	3	7,8,9	Ochsner Health System	keep	Ochsner Health System＝オクスナー ヘルス システム
-1	writing:wt_pre1_politeness_rule	3	18,19	successful rules	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_pre1_politeness_rule	4	3,4	eye contact	keep	eye contact＝目を合わせること
-1	writing:wt_pre1_politeness_rule	6	4,5	simple rules	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_pre1_interesting_lesson	3	5,6	interesting thing	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_pre1_interesting_lesson	3	12,13,14	high school lessons	keep	high school＝高校
-1	writing:wt_1_challenge_person	3	6,7	significant challenge	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_1_challenge_person	3	10,11	life someone	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_1_challenge_person	4	6,7	dead Japanese	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_1_young_politics	3	0,1	Politics refers	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_1_young_politics	3	10,11,12,13	communities schools companies governments	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	writing:wt_1_young_politics	5	6,7	young people	keep	young people＝若者
-1	writing:wt_1_young_politics	7	1,2	young people	keep	young people＝若者
-1	writing:wt_1_young_politics	8	5,6	young people	keep	young people＝若者
-1	writing:wt_1_young_politics	11	7,8,9	young Japanese people	keep	young Japanese people＝日本の若者
-1	writing:wt_1_young_politics	12	14,15	young people	keep	young people＝若者
-1	writing:wt_1_business_npo	3	9,10,11	NPO non-profit organization	keep	non-profit organization＝非営利団体
 2	lit_en_happy_prince_statue	11	8,9	little Swallow	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_happy_prince_statue	40	10,11	little Swallow	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_happy_prince_statue	59	2,3	little Swallow	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -2259,18 +2223,6 @@
 2	writing:wt_3_tour_choice	1	12,13	Australian students	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_3_tour_choice	34	20,21	Australian students	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_3_tour_choice	37	22,23	Australian students	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_sustainable_travel	35	5,6	following question	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_alcohol_guideline	20	5,6	following question	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_technology_japan	16	5,6	following question	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_sustainable_travel	37	11,12	ideas using	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_alcohol_guideline	22	11,12	ideas using	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_technology_japan	18	11,12	ideas using	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_sustainable_travel	37	11,12,13	ideas using English	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_alcohol_guideline	22	11,12,13	ideas using English	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_technology_japan	18	11,12,13	ideas using English	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_sustainable_travel	37	12,13	using English	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_alcohol_guideline	22	12,13	using English	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_technology_japan	18	12,13	using English	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	p_4_library_event	1	5,6	special event	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	br4_autumn_event	2	5,6	special event	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	p_4_library_event	3	5,6	local history	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -2480,7 +2432,6 @@
 2	br4_birthday_cake	4	7,8	eggs sugar	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	br4_birthday_cake	5	5,6	eggs sugar	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	br3_river_clean_up	15	14,15	local area	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_5_local_food	54	12,13	local area	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	br3_homestay	4	2,3	Mr Miller	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	br3_homestay	11	0,1	Mr Miller	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	br3_helen_keller	7	7,8	cold water	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -2488,7 +2439,6 @@
 2	br3_breakfast	6	2,3	young people	keep	young people＝若い人
 2	writing:wt_2_inbound_tourism	11	24,25	young people	keep	young people＝若い人
 2	br3_smartphones	5	4,5	important thing	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_5_important_thing	18	3,4	important thing	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	brp2_work_experience	5	10,11	city library	keep	city library＝市立図書館
 2	br2_community_bus	5	10,11	city library	keep	city library＝市立図書館
 2	brp2_robots	12	8,9	medical care	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -2536,11 +2486,9 @@
 2	lit_en_alice_rabbit_hole	54	5,6	out-of-the-way things	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_alice_rabbit_hole	78	23,24	out-of-the-way things	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_alice_rabbit_hole	59	31,32	simple rules	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre1_politeness_rule	6	4,5	simple rules	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_alice_rabbit_hole	70	10,11	poor little	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_happy_prince_statue	178	1,2	poor little	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_alice_rabbit_hole	72	5,6	good advice	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_4_photo_place	3	4,5	good advice	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_happy_prince_statue	1	6,7	tall column	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_happy_prince_statue	29	7,8	tall column	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_happy_prince_statue	52	19,20	poor house	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -2561,16 +2509,10 @@
 2	lit_en_gift_of_magi_opening	47	9,10	old brown	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_gift_of_magi_opening	144	6,7	wise men	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	lit_en_gift_of_magi_opening	144	9,10	wise men	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_4_movies	1	2,3	watching movies	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_4_movies	1	10,11	watching movies	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_3_tour_choice	7	0,1	City Bus	keep	City Bus Tour＝市内バスツアー
-2	writing:wt_3_tour_choice	40	7,8	City Bus	keep	City Bus Tour＝市内バスツアー
 2	writing:wt_3_tour_choice	7	0,1,2	City Bus Tour	keep	City Bus Tour＝市内バスツアー
-2	writing:wt_3_tour_choice	40	7,8,9	City Bus Tour	keep	City Bus Tour＝市内バスツアー
 2	writing:wt_3_tour_choice	7	1,2	Bus Tour	keep	City Bus Tour＝市内バスツアー
-2	writing:wt_3_tour_choice	40	8,9	Bus Tour	keep	City Bus Tour＝市内バスツアー
 2	writing:wt_3_tour_choice	11	2,3	Farm Tour	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_3_tour_choice	40	12,13	Farm Tour	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_3_tour_choice	23	6,7	small towns	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_3_tour_choice	33	10,11	small towns	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_3_washi	4	0,1	Washi clothes	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -2578,17 +2520,8 @@
 2	writing:wt_3_washi	37	0,1	Good idea	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_3_packages	7	9,10	good idea	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_3_packages	4	9,10	re-delivery system	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_3_packages	51	9,10	re-delivery system	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_slurping_noodles	1	2,3	following passage	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_inbound_tourism	1	2,3	following passage	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_slurping_noodles	3	4,5	eating noodles	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_slurping_noodles	10	6,7	eating noodles	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_slurping_noodles	20	2,3	question below	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_inbound_tourism	22	2,3	question below	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_slurping_noodles	21	14,15	complete sentences	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_inbound_tourism	23	14,15	complete sentences	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_young_politics	9	3,4	major reason	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_young_politics	11	2,3	major reason	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	p_5_lost_notebook	3	4,5	English music	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	p_5_lost_notebook	3	7,8	science classes	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	p_5_lost_notebook	5	1,2	lunch Rina	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -5582,7 +5515,6 @@
 2	writing:wt_5_important_thing	14	12,13	using old	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_5_important_thing	14	12,13,14	using old things	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_5_important_thing	14	13,14	old things	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_5_best_season	2	3,4	best season	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_5_local_food	10	5,6	Japanese farm	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_5_local_food	13	0,1	Next look	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_5_local_food	16	21,22	faraway countries	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -5596,8 +5528,6 @@
 2	writing:wt_5_local_food	44	3,4	great presentation	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_5_local_food	45	4,5	buying food	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_5_local_food	48	1,2	vegetables grown	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_4_photo_place	1	1,2	American friend	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_4_photo_place	2	7,8	nice place	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_4_festival_ad	2	11,12	Niigata City	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_4_festival_ad	5	4,5	opposite banks	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_4_festival_ad	6	2,3	huge kite	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -5609,12 +5539,6 @@
 2	writing:wt_4_festival_ad	12	5,6,7	time getting ready	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_4_festival_ad	12	6,7	getting ready	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_4_festival_ad	15	11,12	big team	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_4_festival_ad	17	7,8	drawing paper	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_4_festival_ad	17	7,8,9	drawing paper posters	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_4_festival_ad	17	8,9	paper posters	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_4_festival_ad	17	11,12	making festival	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_4_festival_ad	17	11,12,13	making festival videos	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_4_festival_ad	17	12,13	festival videos	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_3_tour_choice	2	0,1	Good question	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_3_tour_choice	8	2,3	old temple	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_3_tour_choice	12	0,1	Pick fruit	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -5708,11 +5632,6 @@
 2	writing:wt_pre2_sustainable_travel	32	14,15	small actions	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_sustainable_travel	32	19,20	fragile ecosystem	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_sustainable_travel	34	1,2	good news	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_sustainable_travel	38	8,9	implementing sustainable	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_sustainable_travel	38	8,9,10	implementing sustainable tourism	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_sustainable_travel	38	9,10	sustainable tourism	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_sustainable_travel	38	9,10,11	sustainable tourism principles	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_sustainable_travel	38	10,11	tourism principles	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_alcohol_guideline	1	4,5	Alcohol Good	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_alcohol_guideline	2	2,3	years people	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_alcohol_guideline	4	0,1	Drinking alcohol	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -5732,10 +5651,6 @@
 2	writing:wt_pre2_alcohol_guideline	17	14,15	tiny glass	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_alcohol_guideline	17	17,18	hard alcohol	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_alcohol_guideline	19	4,5	simple message	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_alcohol_guideline	23	7,8	alcohol advisory	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_alcohol_guideline	23	7,8,9	alcohol advisory committee	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_alcohol_guideline	23	8,9	advisory committee	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_alcohol_guideline	23	18,19	alcohol intake	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_technology_japan	2	1,2	decades people	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_technology_japan	2	17,18	high technology	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_technology_japan	3	3,4	Japanese companies	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -5763,12 +5678,6 @@
 2	writing:wt_pre2_technology_japan	10	14,15	new fields	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_technology_japan	14	4,5	technological leadership	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_pre2_technology_japan	15	15,16	new ideas	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_technology_japan	19	2,3	young person	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_technology_japan	19	5,6	technological product	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_technology_japan	19	14,15	Japan recover	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_technology_japan	19	18,19	leading global	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_technology_japan	19	18,19,20	leading global competitor	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre2_technology_japan	19	19,20	global competitor	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_slurping_noodles	2	8,9	noisy slurping	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_slurping_noodles	2	18,19	people nearby	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_slurping_noodles	3	10,11	bad manners	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -5806,13 +5715,6 @@
 2	writing:wt_2_slurping_noodles	18	23,24	Japanese people	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_slurping_noodles	19	6,7	worth thinking	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_slurping_noodles	19	11,12	slurping noodles	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_slurping_noodles	23	7,8	noodle restaurants	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_slurping_noodles	23	10,11	Japan e	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_slurping_noodles	23	10,11,12	Japan e g	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_slurping_noodles	23	11,12	e g	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_slurping_noodles	23	11,12,13	e g ramen	keep	ramen shops＝ラーメン店
-2	writing:wt_2_slurping_noodles	23	12,13	g ramen	keep	ramen shops＝ラーメン店
-2	writing:wt_2_slurping_noodles	24	3,4	word paragraph	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_inbound_tourism	3	10,11	recovering people	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_inbound_tourism	4	0,1	Popular destinations	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_inbound_tourism	5	3,4	time rapid	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
@@ -5843,30 +5745,41 @@
 2	writing:wt_2_inbound_tourism	19	5,6	economy recover	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_inbound_tourism	20	9,10	developing tourism	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 2	writing:wt_2_inbound_tourism	21	6,7	society culture	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_inbound_tourism	25	12,13	inbound tourism	keep	inbound tourism＝外国人観光客
-2	writing:wt_2_better_world	1	4,5	paragraph explaining	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_better_world	1	17,18	better place	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_better_world	2	3,4	statement summarizing	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_better_world	2	6,7	main argument	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_better_world	2	10,11	supporting points	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_2_better_world	2	16,17	final sentence	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre1_politeness_rule	1	2,3	topic below	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre1_politeness_rule	3	0,1	Doctor Patrick	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre1_politeness_rule	3	0,1,2	Doctor Patrick Quinlan	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre1_politeness_rule	3	1,2	Patrick Quinlan	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre1_politeness_rule	3	4,5	former director	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre1_politeness_rule	3	11,12	Louisiana USA	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre1_politeness_rule	3	18,19	successful rules	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre1_politeness_rule	3	22,23	patient satisfaction	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_pre1_interesting_lesson	3	5,6	interesting thing	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_challenge_person	3	6,7	significant challenge	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_challenge_person	3	10,11	life someone	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_challenge_person	4	6,7	dead Japanese	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_young_politics	3	0,1	Politics refers	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_young_politics	3	10,11	communities schools	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_young_politics	3	10,11,12	communities schools companies	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_young_politics	3	11,12	schools companies	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_young_politics	3	11,12,13	schools companies governments	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_young_politics	3	12,13	companies governments	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_young_politics	7	11,12	political topics	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-2	writing:wt_1_young_politics	10	4,5	short paragraphs	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_pre1_interesting_lesson	2	8,9	high school	keep	high school＝高校
+1	writing:wt_1_young_politics	4	3,4	young people	keep	young people＝若者
+1	writing:wt_1_young_politics	6	4,5	young people	keep	young people＝若者
+1	writing:wt_1_young_politics	8	11,12	young people	keep	young people＝若者
+1	writing:wt_1_young_politics	9	10,11	young people	keep	young people＝若者
+1	writing:wt_1_business_npo	2	9,10	non-profit organization	keep	non-profit organization＝非営利団体
+1	writing:wt_2_slurping_noodles	22	15,16	soba shop	keep	soba shop＝そば店
+1	writing:wt_pre2_technology_japan	18	4,5,6	point of view	keep	point of view＝立場
+1	writing:wt_3_tour_choice	40	6,7,8	City Bus Tour	keep	City Bus Tour＝市内バスツアー
+1	writing:wt_pre1_politeness_rule	2	4,5	United States	keep	United States＝アメリカ
+1	lit_en_moby_dick_water_gazers	74	49,50,51	point of view	keep	point of view＝面
+1	writing:wt_5_local_food	54	8,9	good idea	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_4_photo_place	2	7,8	beautiful place	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_4_festival_ad	17	5,6	festival videos	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_3_tour_choice	40	11,12	Farm Tour	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_pre2_sustainable_travel	36	2,3	own words	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_pre2_sustainable_travel	37	13,14	sustainable tourism	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_pre2_alcohol_guideline	21	2,3	own words	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_pre2_alcohol_guideline	23	6,7	less alcohol	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_pre2_technology_japan	17	2,3	own words	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_2_slurping_noodles	21	14,15	whole sentences	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_2_slurping_noodles	22	13,14,15,16	ramen or soba shop	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_2_inbound_tourism	23	14,15	whole sentences	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_2_inbound_tourism	24	1,2	Japanese government	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_2_inbound_tourism	24	4,5	more tourists	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_2_better_world	1	2,3	one thing	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_2_better_world	3	3,4	main idea	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_2_better_world	3	15,16	closing sentence	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_pre1_politeness_rule	2	13,14	easy rules	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_pre1_politeness_rule	6	12,13	better place	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_1_challenge_person	2	6,7	great difficulty	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_1_challenge_person	4	4,5	famous person	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_1_challenge_person	5	6,7	few words	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_1_young_politics	2	14,15	many things	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_1_young_politics	4	8,9	little interest	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_1_young_politics	7	4,5	short paragraphs	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_1_young_politics	8	2,3	main reason	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
+1	writing:wt_1_young_politics	8	6,7	low interest	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）

@@ -49,15 +49,12 @@ lit_en_alice_rabbit_hole	78	28	it	形主
 lit_en_happy_prince_statue	125	0	it	形主
 lit_en_happy_prince_statue	184	0	it	強構
 lit_en_gift_of_magi_opening	148	12	it	形主
-writing:wt_5_local_food	54	2	it	形主
 writing:wt_4_festival_ad	11	16	it	形主
 writing:wt_3_tour_choice	4	0	it	形主
 writing:wt_3_packages	44	2	it	形主
 writing:wt_pre2_technology_japan	13	12	it	形目
 writing:wt_2_slurping_noodles	19	4	it	形主
-writing:wt_2_slurping_noodles	23	22	it	形主
 writing:wt_2_inbound_tourism	18	16	it	形目
-writing:wt_1_young_politics	5	1	it	形主
 p_5_weather_field_trip	8	1	it	非人
 br5_picnic_day	9	1	it	非人
 br4_himeji_trip	3	4	it	非人
@@ -613,8 +610,6 @@ lit_en_gift_of_magi_opening	133	0	the	定冠	くすんだ色の貴金属	0,1,2,3
 lit_en_gift_of_magi_opening	147	8	the	定冠	平凡な物語	8,9,10
 lit_en_gift_of_magi_opening	147	25	the	定冠	いちばん大切な宝物	25,26,27
 lit_en_gift_of_magi_opening	148	2	a	不冠	最後のことば	2,3,4
-writing:wt_5_important_thing	18	2	an	不冠	大切なこと	2,3,4
-writing:wt_5_best_season	2	2	the	定冠	いちばんよい季節	2,3,4
 writing:wt_5_local_food	10	4	a	不冠	日本の農家	4,5,6
 writing:wt_5_local_food	51	10	a	不冠	よいやり方	10,11,12
 writing:wt_4_festival_ad	1	5	the	定冠	白根大凧合戦	5,6,7,8
@@ -644,7 +639,6 @@ writing:wt_3_packages	3	7	a	不冠	不在連絡票	7,8,9
 writing:wt_3_packages	7	8	a	不冠	よい考え	8,9,10
 writing:wt_3_packages	17	0	the	定冠	割合	0,1
 writing:wt_3_packages	30	3	the	定冠	いちばん便利なロッカー	3,4,5,6
-writing:wt_3_packages	51	8	the	定冠	再配達のしくみ	8,9,10
 writing:wt_pre2_sustainable_travel	2	4	the	定冠	大きな楽しみ	4,5,6
 writing:wt_pre2_sustainable_travel	5	0	the	定冠	次の8つの原則	0,1,2,3
 writing:wt_pre2_sustainable_travel	9	5	a	不冠	本当のちがい	5,6,7
@@ -668,11 +662,9 @@ writing:wt_pre2_technology_japan	6	12	the	定冠	アメリカ	12,13,14
 writing:wt_pre2_technology_japan	9	1	the	定冠	国	1,2
 writing:wt_pre2_technology_japan	10	8	a	不冠	増えていく数	8,9,10
 writing:wt_pre2_technology_japan	13	7	the	定冠	アメリカ	7,8,9
-writing:wt_pre2_technology_japan	19	17	a	不冠	世界の一流の競争相手	17,18,19,20
 writing:wt_2_slurping_noodles	4	10	a	不冠	ソーシャルメディアの利用者	10,11,12,13
 writing:wt_2_slurping_noodles	9	30	the	定冠	いちばん本物らしいすする音	30,31,32,33,34
 writing:wt_2_slurping_noodles	18	3	an	不冠	とても多くの数	3,4,5
-writing:wt_2_slurping_noodles	20	1	the	定冠	問い	1,2
 writing:wt_2_inbound_tourism	2	0	the	定冠	新型コロナウイルスの流行	0,1,2
 writing:wt_2_inbound_tourism	5	29	a	不冠	持続可能なやり方	29,30,31
 writing:wt_2_inbound_tourism	6	6	an	不冠	大切な方法	6,7,8
@@ -680,12 +672,6 @@ writing:wt_2_inbound_tourism	7	11	a	不冠	1か月	11,12,13
 writing:wt_2_inbound_tourism	7	15	the	定冠	前の記録	15,16,17
 writing:wt_2_inbound_tourism	12	12	the	定冠	これからの数年	12,13,14
 writing:wt_2_inbound_tourism	18	8	a	不冠	踏切	8,9,10
-writing:wt_2_inbound_tourism	22	1	the	定冠	問い	1,2
-writing:wt_2_better_world	1	16	a	不冠	よりよい場所	16,17,18
-writing:wt_pre1_politeness_rule	3	3	the	定冠	元院長	3,4,5
-writing:wt_pre1_interesting_lesson	3	2	the	定冠	いちばんおもしろいこと	2,3,4,5,6
-writing:wt_1_young_politics	1	1	the	定冠	次のもの	1,2
-writing:wt_1_business_npo	1	1	the	定冠	次のもの	1,2
 p_pre2plus_repair_cafes	3	13	the	定冠	古いもの	13,14,15
 p_pre2plus_repair_cafes	6	0	a	不冠	修理カフェ	0,1
 p_2_quiet_technology	15	5	the	定冠	最新のシステム	5,6,7
@@ -753,13 +739,11 @@ lit_en_tale_two_cities_times	26	25	the	定冠	美しい顔	25,26,27
 lit_en_gift_of_magi_opening	71	16	the	定冠	古い革のひも	16,17,18,19
 lit_en_gift_of_magi_opening	82	11	the	定冠	最初の階段	11,12,13
 lit_en_gift_of_magi_opening	105	9	an	不冠	様子	9,10
-writing:wt_3_tour_choice	40	11	the	定冠	農場ツアー	11,12,13
 writing:wt_3_washi	32	4	a	不冠	毛筆	4,5,6
 writing:wt_3_packages	10	2	the	定冠	問題	2,3
 writing:wt_pre2_technology_japan	3	19	the	定冠	次の日本	19,20,21
 writing:wt_2_slurping_noodles	2	0	the	定冠	麺ハラという言葉	0,1,2,3
 writing:wt_2_slurping_noodles	12	19	the	定冠	食べ物	19,20
-writing:wt_2_inbound_tourism	25	6	the	定冠	日本政府	6,7,8
 p_pre1_resilient_cities	24	9	the	定冠	最初のもの	9,10
 p_pre2plus_rural_bus_future	15	13	a	不冠	3分の1	13,14
 p_ext_1000_civic_decisions	12	12	a	不冠	代表するもの	12,13,14
@@ -825,18 +809,15 @@ lit_en_gift_of_magi_opening	148	6	the	定冠	賢い人々	6,7
 lit_en_gift_of_magi_opening	148	24	the	定冠	いちばん賢い人	24,25
 writing:wt_4_festival_ad	3	2	a	不冠	たくさん	2,3
 writing:wt_4_festival_ad	12	2	a	不冠	たくさん	2,3
-writing:wt_3_packages	51	2	a	不冠	たくさん	2,3
 lit_en_gift_of_magi_opening	72	8	a	不冠	少し	8,9
 writing:wt_pre2_technology_japan	11	10	a	不冠	少し	10,11
 writing:wt_2_slurping_noodles	9	17	a	不冠	扇子	17,18,19
-writing:wt_2_slurping_noodles	23	36	a	不冠	外国人	36,37
 writing:wt_2_inbound_tourism	8	14	the	定冠	消費額	14,15
 p_ext_3000_shared_watershed	120	9	an	不冠	ふつう	9,10
 p_ext_4000_generational_city	51	7	a	不冠	少し	7,8
 br2_homework	1	4	a	不冠	ふつう	4,5
 br2_silk_mill	1	13	a	不冠	近代	13,14
 lit_en_moby_dick_water_gazers	74	45	a	不冠	体	45,46
-writing:wt_1_young_politics	10	8	the	定冠	次のもの	8,9
 p_pre2_museum_volunteers	5	13	are	否	慣れている
 p_ext_2000_customs_across_borders	96	12	has	否現完	見る
 p_ext_2000_customs_across_borders	104	14	has	否現完	見る
@@ -860,3 +841,4 @@ lit_en_ryecroft_spring	75	10	the	定冠	賢い人	10,11,12
 lit_en_ryecroft_spring	80	2	the	定冠	場所と住み方	2,3,4,5
 lit_en_ryecroft_spring	80	19	an	不冠	終わり	19,20
 lit_en_ryecroft_spring	72	6	the	定冠	れんとう	6,7
+writing:wt_4_festival_ad	18	0	it	形主

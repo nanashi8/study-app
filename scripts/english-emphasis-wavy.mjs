@@ -357,8 +357,6 @@ const DECISIONS = {
   'wt_5_local_food 8:it is important': '外:it is true（それは本当だった）と事実を確かめる言い方で、強調・主張ではない',
   'wt_5_local_food 23:have to': FACT,
   'wt_5_local_food 25:only': LIMIT,
-  'wt_5_local_food 54:not … but': NOT_ONLY,
-  'wt_5_local_food 54:only': NOT_ONLY,
   'wt_4_festival_ad 2:it is … that': NOT_CLEFT,
   'wt_4_festival_ad 6:really': WORD_INTENSIFIER,
   'wt_4_festival_ad 13:really': WORD_INTENSIFIER,
@@ -380,15 +378,12 @@ const DECISIONS = {
   'wt_pre2_alcohol_guideline 12:should': OTHERS,
   'wt_pre2_alcohol_guideline 15:the point is': EXPLAIN,
   'wt_pre2_alcohol_guideline 18:really': WORD_INTENSIFIER,
+  'wt_pre1_interesting_lesson 6:certainly': INSTRUCTION,
+  'wt_pre1_interesting_lesson 6:never': FACT_NEVER,
+  'wt_1_young_politics 2:have to': FACT,
+  'wt_1_business_npo 4:only': INSTRUCTION,
   'wt_pre2_technology_japan 11:only': LIMIT,
   'wt_pre2_technology_japan 12:certainly': MANNER,
-  'wt_2_slurping_noodles 21:must': INSTRUCTION,
-  'wt_2_inbound_tourism 15:have to': FACT,
-  'wt_2_inbound_tourism 23:must': INSTRUCTION,
-  'wt_pre1_interesting_lesson 4:certainly': INSTRUCTION,
-  'wt_1_young_politics 6:it is important': OTHERS,
-  'wt_1_young_politics 13:certainly': INSTRUCTION,
-  'wt_1_business_npo 6:only': INSTRUCTION,
 }
 
 // 波線の範囲を、文を読んで縮めたもの（「長文id 文番号」→「始まりの語~終わりの語」。空ならふつうの始まり・文末）。

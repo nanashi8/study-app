@@ -1,49 +1,44 @@
-// 英作文のテーマ別（高校入試の9題）の問題文を、もとにした入試の問題冊子のとおりの並びで持つ
-// （requests/2026-12-12-writing-real-exam.json）。
-// - 指示・条件・問いの文は冊子のとおり。設問の番号と下線の番号も冊子のまま残す（ほかの小問は省いた）。
-// - 会話・発表・広告・記事などの資料は使う権利がないので、答えに使う事実・長さ・難しさをそろえた書き下ろし（adapted: true）。
-//   省いた小問の空所は、正しい語句を入れた文にした。出典の行は画面に出さない。
-// - 書き方：[[③|英文]] は番号つきの下線、[[~|英文]] は波線、*語 は注のある語。
-// 冊子の読んだ記録は docs/audits/writing-theme-exam-basis.json の items[].exam。
+// 英作文のテーマ別（高校入試を参考にした9題）の問題文（requests/2026-12-12-writing-real-exam.json）。
+// - 2026-12-26 から、指示・条件・問いの文も全部このアプリの書き下ろし（requests/2026-12-26-copyright-and-exam-credit.json）。
+//   入試から参考にしたのは、テーマ・問う内容・語数の条件だけ。参考にした入試は画面に〔参考：◯◯〕で出す（src/data/exam-references.js）。
+// - 会話・発表・広告・記事などの資料は、はじめから書き下ろし（adapted: true）。
+// - 書き方：[[①|英文]] は番号つきの下線、[[~|英文]] は波線、*語 は注のある語。
+// 読んだ記録は docs/audits/writing-theme-exam-basis.json の items[].examSheet。
 
-const NAGANO_RULE = '（書き直す前の文は消した）'
-const NAGANO_RULE_NEW = '（書き直す前の文は消した）'
+// 語数の数え方（4題に共通）。
+const COUNT_RULE = '20語以上の英語で書くこと。文はいくつに分けてもよい。コンマやピリオドは語数に入れず、don’t のような短縮形は1語と数える。'
 
 export const HIGH_SCHOOL_THEME_EXAMS = {
   wt_5_important_thing: {
-    part: '【問 4】',
     adapted: true,
     blocks: [
-      { t: 'text', text: '各問いに答えなさい。' },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '悠真（Yuma）のクラスは、英語の授業で「物を長く使うこと」について調べ、海外の学校の生徒に発表した。次は悠真の発表である。' },
       {
         t: 'passage',
         paras: [
-          '（書き直す前の文は消した）',
-          '（書き直す前の文は消した）',
-          '（書き直す前の文は消した）',
-          '（書き直す前の文は消した）',
+          'Have you ever heard of *tsukumogami? When I was a little boy, I was afraid of them. Now I know that they can teach us a lot, and so can my grandfather.',
+          'My grandfather works as a *toy doctor. Toy doctors are *volunteers who fix broken toys for children. He never says, “This one can’t be fixed,” and I am proud of him. Thanks to him, children learn to *value their toys. On my birthday, he gave me a bike and showed me how to look after it. Now I can fix it by myself, and it means more to me every year.',
+          'My grandfather often says to me, “Take care of your things, or *tool ghosts will come and play tricks on you.” An old Japanese story tells us that things get *spirits after people use them for many years. They are called tsukumogami, and they get angry when people waste things. Some adults have told children this story to teach them not to waste things. I find the story interesting, and I want younger children to keep using old things, too.',
+          'Please look at this slide. It shows the points of my speech. Let me finish my speech with a question. [[①|Which of your things is the most important to you?]] Thank you for listening.',
         ],
       },
       { t: 'notes', items: [['tsukumogami', '付喪神（長く使われた道具に宿るとされる魂）'], ['toy', 'おもちゃ'], ['volunteer(s)', 'ボランティア'], ['value', '大切にする'], ['tool ghost(s)', '道具のおばけ'], ['spirit(s)', '魂']] },
-      { t: 'ask', text: `（書き直す前の文は消した）` },
+      { t: 'ask', text: `下線部①の質問に、理由をつけて答えなさい。${COUNT_RULE}` },
     ],
   },
 
   wt_5_best_season: {
-    part: '2 (6)',
-    adapted: false,
+    adapted: true,
     blocks: [
-      { t: 'ask', text: '（書き直す前の文は消した）' },
-      { t: 'chat', lines: [['（書き直す前の文は消した）', '（書き直す前の文は消した）'], ['Riko', 'All right. ［　　　　　　　　　　］']] },
+      { t: 'ask', text: 'ルーシー（Lucy）が、家族の旅行について理子（Riko）に相談している。理子になったつもりで、［　　］に入る返事を15語以上の英語で書きなさい。文は2つ以上でもよい。' },
+      { t: 'chat', lines: [['Lucy', 'My family in Australia is planning a trip to Japan to see me. Which season should they choose? Please tell me your idea and why you think so.'], ['Riko', 'Sure. ［　　　　　　　　　　］']] },
     ],
   },
 
   wt_5_local_food: {
-    part: '3',
     adapted: true,
     blocks: [
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '知美（Tomomi）さんは、英語の授業で食べ物と環境の問題について発表し、健太（Kenta）さんがその感想を話しました。発表・資料・感想を読んで、最後の問いに答えなさい。' },
       {
         t: 'passage',
         title: '【知美さんの発表】',
@@ -69,40 +64,35 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         t: 'passage',
         title: '【健太さんの感想】',
         paras: [
-          '（書き直す前の文は消した）',
+          'Thank you, Tomomi. That was a great presentation. You showed us how buying food from our area helps the environment. I think there are more good points. Last weekend, I went to a market near my house. Many vegetables grown in our town are sold there. They are fresh, and we can buy them in season. Some of the farmers come to the market to sell their vegetables themselves. I talked with one of them, and he showed me a good way to cook his vegetables. We had those vegetables at dinner that night, and everyone in my family loved them. When I know who grows my food, I feel safe about it. [[①|Buying food from our own town is a good idea]], and it helps us as well as the environment.',
         ],
       },
-      { t: 'ask', text: '（書き直す前の文は消した）' },
+      { t: 'ask', text: '下線部①の健太さんの意見に、賛成か反対かを決め、理由をつけて10語以上の英語で書きなさい。文は2つ以上でもよい。理由には、知美さんが発表で話していないことを書くこと。書き出しは次のどちらかを使い、その語句も語数に入れる。' },
       { t: 'starters', items: ['I agree', 'I disagree'] },
     ],
   },
 
   wt_4_movies: {
-    part: '4',
-    adapted: false,
+    adapted: true,
     blocks: [
-      { t: 'text', text: '次の問いに答えなさい。' },
-      { t: 'ask', text: '（書き直す前の文は消した）' },
-      { t: 'passage', title: '【ジョーンズ先生の問いかけ】', paras: ['（書き直す前の文は消した）'] },
+      { t: 'ask', text: '英語の授業で、ジョーンズ先生（Mr. Jones）が次のように話しました。先生の質問に、理由をつけて20語以上35語以内の英語で答えなさい。文は2つ以上でもよい。' },
+      { t: 'passage', title: '【ジョーンズ先生の問いかけ】', paras: ['I usually watch movies at home, but my sister always goes to a theater. Which way do you like better?'] },
     ],
   },
 
   wt_4_photo_place: {
-    part: '4',
-    adapted: false,
+    adapted: true,
     blocks: [
-      { t: 'text', text: '次の問いに答えなさい。' },
-      { t: 'ask', text: '（書き直す前の文は消した）' },
-      { t: 'passage', title: '【グリーン先生の問いかけ】', paras: ['（書き直す前の文は消した）'] },
+      { t: 'ask', text: 'グリーン先生（Mr. Green）が、授業で次のような相談をしました。先生にすすめる場所とその理由を、15語以上35語以内の英語で書きなさい。文は2つ以上でもよい。' },
+      { t: 'passage', title: '【グリーン先生の問いかけ】', paras: ['A friend of mine from America takes photos for her job, and she is coming to Shiga this spring. I would like to show her a beautiful place for her photos. Where should we go?'] },
     ],
   },
 
   wt_4_festival_ad: {
-    part: '【問 3】',
     adapted: true,
     blocks: [
-      { t: 'text', text: '（書き直す前の文は消した）' },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '鈴（Suzu）は、海外から来た学生と、自分の町の祭りを紹介し合っている。' },
+      { t: 'text', text: '次は、鈴が白根大凧合戦（the Shirone Giant Kite Battle）について話した発表である。' },
       {
         t: 'passage',
         numbered: true,
@@ -114,18 +104,17 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['opposite', '反対側の'], ['bank(s)', '岸'], ['tangle', '絡ませる'], ['rope(s)', 'ロープ'], ['tug-of-war', '綱引き']] },
-      { t: 'text', text: '（書き直す前の文は消した）' },
-      { t: 'passage', paras: ['（書き直す前の文は消した）'] },
-      { t: 'ask', text: `（書き直す前の文は消した）` },
+      { t: 'text', text: '発表のあと、鈴は聞いていた人に相談した。' },
+      { t: 'passage', paras: ['I hope more people will learn about our festival. We could make posters or festival videos. It is hard for me to choose one of them. [[①|Which idea do you like better?]]'] },
+      { t: 'ask', text: `下線部①の質問に答えなさい。鈴の2つのアイデアから1つを選び、選んだ理由も書くこと。${COUNT_RULE}` },
     ],
   },
 
   wt_3_tour_choice: {
-    part: '【問 3】',
     adapted: true,
     blocks: [
-      { t: 'text', text: '（書き直す前の文は消した）' },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '結衣（Yui）、舞（Mai）、陸（Riku）は、オーストラリアから来る生徒と半日の観光に出かける計画を立てている。' },
+      { t: 'text', text: '結衣は、観光で大切にしたいことを ALT のブラウン先生（Mr. Brown）にチャットで相談した。そのあと、相談の内容と、見つけた2つの広告を、舞と陸に送った。' },
       {
         t: 'chat',
         lines: [
@@ -143,7 +132,7 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['Farm', '農場']] },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '舞は、日本の町を旅した外国人が新聞に書いた記事を見つけた。' },
       {
         t: 'passage',
         paras: [
@@ -153,7 +142,7 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['building', '建物'], ['information board', '案内板']] },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '陸は、旅行会社の社長が雑誌に書いた記事を見つけた。' },
       {
         t: 'passage',
         paras: [
@@ -164,25 +153,24 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['attraction(s)', '魅力'], ['chance', '機会'], ['folk song(s)', '民謡'], ['guide(s)', '案内人']] },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '3人は、広告と記事を読んだあと、チャットで話し合っている。' },
       {
         t: 'chat',
         lines: [
           ['Yui', 'Mr. Brown said that having the chance to learn about our city’s history and our lives was good for the Australian students. How do you like the two tours I found?'],
           ['Mai', 'They both look good. There may be no English sign at our city’s temple, so we need to practice English to explain the temple to the Australian students ourselves.'],
-          ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
+          ['Riku', 'The jam experience at Nagano Fruit Farm also looks fun. Let’s think about what we can do for them. [[~|Which one should we choose, the City Bus Tour or the Farm Tour?]]'],
         ],
       },
-      { t: 'ask', text: `（書き直す前の文は消した）` },
+      { t: 'ask', text: `〰〰線部の質問に答えなさい。どちらかのツアーを選び、選んだ理由も書くこと。${COUNT_RULE}` },
     ],
   },
 
   wt_3_washi: {
-    part: '【問 3】',
     adapted: true,
     blocks: [
-      { t: 'text', text: '（書き直す前の文は消した）' },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '亜希（Aki）、俊（Shun）、沙絵（Sae）は、フランスから来る生徒に和紙を紹介する授業の準備をしている。' },
+      { t: 'text', text: '亜希は、和紙の製品を作る会社の広告を読んだ。' },
       {
         t: 'passage',
         title: 'Have You Ever Worn Washi?',
@@ -193,7 +181,7 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['sock(s)', '靴下'], ['space', '宇宙']] },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '俊は、古い芸術作品を直す専門家が雑誌に書いた記事を読んだ。' },
       {
         t: 'passage',
         paras: [
@@ -204,7 +192,7 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['document(s)', '文書'], ['restored ← restore', '修復する'], ['thin', '薄い'], ['letter(s)', '文字']] },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '沙絵は、日本で和紙を使って暮らすジェームズ（James）とアレックス（Alex）に話を聞いた、ウェブサイトの記事を読んだ。' },
       {
         t: 'passage',
         title: 'Living with Washi',
@@ -217,26 +205,24 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['fiber(s)', '繊維'], ['texture', '質感'], ['book jacket(s)', 'ブックカバー'], ['writing brush', '筆']] },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '沙絵が記事（article）を2人に送ったあと、3人はメッセージで話し合っている。' },
       {
         t: 'chat',
         lines: [
           ['Sae', 'The main message of this article is that using washi is the best way to discover what is good about it. I want to use washi together with the students from France.'],
           ['Aki', 'Good idea, Sae. How about making book jackets out of washi with them?'],
           ['Shun', 'Using washi can be a good experience. How about trying shodo on washi?'],
-          ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
+          ['Sae', 'Your ideas are good. [[①|Which activity should we choose?]] Let’s ask our classmates, too.'],
         ],
       },
-      { t: 'ask', text: `（書き直す前の文は消した）` },
+      { t: 'ask', text: `下線部①の質問に答えなさい。亜希と俊のアイデアのどちらかを選び、選んだ理由も書くこと。${COUNT_RULE}` },
     ],
   },
 
   wt_3_packages: {
-    part: '【問 4】',
     adapted: true,
     blocks: [
-      { t: 'text', text: '各問いに答えなさい。' },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: 'ALT のリー先生（Ms. Lee）が、英語の授業で新聞の投書（newspaper letter）を配った。海（Kai）はそれを読んで、先生の質問に答えた。' },
       {
         t: 'passage',
         title: '〔投書〕',
@@ -255,7 +241,7 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['package(s)', '荷物'], ['delivery driver(s)', '宅配ドライバー'], ['delivery notice', '不在連絡票'], ['re-delivery（re-deliveries）', '再配達']] },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '海、知恵（Chie）、メイ（May）は、宅配便の再配達について調べ、ウェブサイト1を見ながら話した。' },
       {
         t: 'passage',
         title: '〔ウェブサイト 1 〕',
@@ -278,7 +264,7 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['government', '政府'], ['rate', '比率'], ['increase', '増加する'], ['slowly', '徐々に'], ['customer(s)', '客'], ['waste(s)', '無駄にする']] },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '次に3人は、宅配ロッカー（delivery lockers）についてのウェブサイト2を見ながら話した。途中でリー先生も加わった。' },
       {
         t: 'passage',
         title: '〔ウェブサイト 2 〕 Get Your Packages at Delivery Lockers *for Free!',
@@ -297,7 +283,7 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['for Free', '無料で'], ['drug store(s)', 'ドラッグストア'], ['password', 'パスワード'], ['within', '〜以内で']] },
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: '次の日、3人は調べたことをクラスで発表し、リー先生と話した。' },
       {
         t: 'chat',
         lines: [
@@ -305,10 +291,10 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
           ['Ms. Lee', 'Thank you, Chie. Do you remember Kumi’s newspaper letter? One delivery driver read her idea and wrote a letter to her. He said, “It is hard to work when I don’t know about the re-delivery.” If we could tell him when we will be at home, he could bring our packages easily.'],
           ['Kai', 'Without that information, he must go back to the same house again and again, and the rate will stay high. So we should tell our re-delivery plan to delivery drivers. I didn’t do that before. Now I know what I should do for delivery drivers.'],
           ['May', 'Now I know several ways to receive packages, and I’ll pick the one that fits each time.'],
-          ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
+          ['Ms. Lee', '[[①|How should we receive our packages from now on?]]'],
         ],
       },
-      { t: 'ask', text: `（書き直す前の文は消した）` },
+      { t: 'ask', text: `下線部①の質問に、理由をつけて答えなさい。${COUNT_RULE}` },
     ],
   },
 }

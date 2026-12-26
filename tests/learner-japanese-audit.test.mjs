@@ -265,7 +265,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // own の参考書の項目・問題3問（requests/2026-12-25-junior-word-usage-cards.json）。
     + 2
     // 2026-12-25、学習の記録をファイルに保存する・開く src/lib/progressFile.js で +1（requests/2026-12-25-progress-save-file.json）。
-    + 1)
+    + 1
+    // 2026-12-26、参考にした入試の表示〔参考：◯◯〕（ExamReference.jsx・examReferences.js・表のデータ4ファイル）と、英作文のテーマ別21題の書き直しなど（requests/2026-12-26-copyright-and-exam-credit.json）。
+    + 2
+  )
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
   // （接尾辞カード -al を2枚に分けた見出し・意味・由来の3件をふくむ。requests/2026-10-14-content-observations-fix.json）。
@@ -504,7 +507,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-26、問題提起・問いかけの◇の台帳・説明で +1（requests/2026-12-26-question-diamond-mark.json）。
     + 1
     // 2026-12-26、現代文の①準備の、◇の付く問いの読み方で +3（requests/2026-12-26-gendai-question-guide.json）。
-    + 3)
+    + 3
+    // 2026-12-26、参考にした入試の表示〔参考：◯◯〕（ExamReference.jsx・examReferences.js・表のデータ4ファイル）と、英作文のテーマ別21題の書き直しなど（requests/2026-12-26-copyright-and-exam-credit.json）。
+    + 1
+  )
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -652,7 +658,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-26、現代文の③構造の読み取り方の欄の「ルール：」「読み取れること」と、主張の捉え方の見出し4つを足して +6（requests/2026-12-26-gendai-plain-text-structure.json）。
     + 6
     // 2026-12-26、現代文の①準備の、◇の付く問いの読み方で +1（requests/2026-12-26-gendai-question-guide.json）。
-    + 1)
+    + 1
+    // 2026-12-26、参考にした入試の表示〔参考：◯◯〕（ExamReference.jsx・examReferences.js・表のデータ4ファイル）と、英作文のテーマ別21題の書き直しなど（requests/2026-12-26-copyright-and-exam-credit.json）。
+    + 1
+  )
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -871,7 +880,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-26、現代文の本文ごとの読み取り方の台帳（src/data/gendai/structure-readings.js）で +1（requests/2026-12-26-gendai-plain-text-structure.json）。
     + 1
     // 2026-12-26、問題提起・問いかけの◇の台帳・説明で +2（requests/2026-12-26-question-diamond-mark.json）。
-    + 2)
+    + 2
+    // 2026-12-26、参考にした入試の表示〔参考：◯◯〕（ExamReference.jsx・examReferences.js・表のデータ4ファイル）と、英作文のテーマ別21題の書き直しなど（requests/2026-12-26-copyright-and-exam-credit.json）。
+    + 6
+  )
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -1222,7 +1234,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-26、問題提起・問いかけの◇の台帳・説明で +121（requests/2026-12-26-question-diamond-mark.json）。
     + 121
     // 2026-12-26、現代文の①準備の、◇の付く問いの読み方で +16（requests/2026-12-26-gendai-question-guide.json）。
-    + 16)
+    + 16
+    // 2026-12-26、参考にした入試の表示〔参考：◯◯〕（ExamReference.jsx・examReferences.js・表のデータ4ファイル）と、英作文のテーマ別21題の書き直しなど（requests/2026-12-26-copyright-and-exam-credit.json）。
+    - 5
+  )
   assert.equal(result.issues.length, 0)
 })
 

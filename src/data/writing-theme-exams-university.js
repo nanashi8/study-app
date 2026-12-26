@@ -1,22 +1,16 @@
-// 英作文のテーマ別（大学入試の12題）の問題文を、もとにした入試の問題冊子のとおりの並びで持つ
-// （requests/2026-12-12-writing-real-exam.json）。書き方は writing-theme-exams-high-school.js と同じ。
-// - 問いと条件の文は冊子のとおり。
-// - 読む本文は使う権利がないので書き下ろし（adapted: true）。名古屋市立大学の問題1は、公開の冊子でも本文が
-//   載っていない（著作権の関係で非掲載）ので、出典の題と小問・注から分かる事実だけをもとに一から書いた。
-//   北海道大学の本文は、答えに使う事実（数字・例）をそろえて書き直した。
-// - 小問 A・B や読解の設問は省き、英作文の設問だけを残した。前置きの「questions A to C」はそれに合わせた。
+// 英作文のテーマ別（大学入試を参考にした12題）の問題文。作りと書き方は writing-theme-exams-high-school.js と同じで、
+// 読む本文・指示・条件・問いの英文は全部このアプリの書き下ろし。入試から参考にしたのは、テーマ・問う内容・語数の条件だけ。
 
-const NCU_LEAD = '（書き直す前の文は消した）'
-const NCU_TAIL = '（書き直す前の文は消した）'
-const HOKUDAI_ANSWER = '（書き直す前の文は消した）'
-const KYOTO_COUNT = '（書き直す前の文は消した）'
+const PASSAGE_LEAD = '次の英文を読んで、最後の問いに英語で答えなさい。＊のついた語の意味は、英文のあとの注にある。'
+const OWN_WORDS = 'Use your own words instead of copying the text.'
+const ARTICLE_ANSWER = 'Answer the question in English. The words and ideas in the text may help you, but do not copy whole sentences.'
+const COUNT_RULE = 'コンマなどの符号は語数に入れず、don’t のような短縮形は1語と数える。'
 
 export const UNIVERSITY_THEME_EXAMS = {
   wt_pre2_sustainable_travel: {
-    part: '問題 1',
     adapted: true,
     blocks: [
-      { t: 'text', text: NCU_LEAD },
+      { t: 'text', text: PASSAGE_LEAD },
       {
         t: 'passage',
         title: 'Eight Ways to Travel More Sustainably',
@@ -34,16 +28,15 @@ export const UNIVERSITY_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['offset', '埋め合わせる'], ['throwaway', '使い捨てのもの'], ['certified', '公認の'], ['greenwashing', 'うわべだけ環境に配慮しているように見せること'], ['artisans', '職人'], ['mass-market', '大量販売向けの'], ['endangered', '絶滅危惧種の'], ['snorkel', 'シュノーケルで泳ぐ'], ['ecosystem', '生態系']] },
-      { t: 'ask', text: `（書き直す前の文は消した）` },
-      { t: 'question', text: '（書き直す前の文は消した）' },
+      { t: 'ask', text: `Answer the question in 60 words or less. ${OWN_WORDS}` },
+      { t: 'question', text: 'What could be difficult for travelers who try to follow the principles of sustainable tourism?' },
     ],
   },
 
   wt_pre2_alcohol_guideline: {
-    part: '問題 1',
     adapted: true,
     blocks: [
-      { t: 'text', text: NCU_LEAD },
+      { t: 'text', text: PASSAGE_LEAD },
       {
         t: 'passage',
         title: 'Is Any Amount of Alcohol Good for Us?',
@@ -56,16 +49,15 @@ export const UNIVERSITY_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['flawed', '欠陥のある'], ['hard alcohol', '蒸留酒（ウイスキーなど）']] },
-      { t: 'ask', text: `（書き直す前の文は消した）` },
-      { t: 'question', text: '（書き直す前の文は消した）' },
+      { t: 'ask', text: `Answer the question in 50 words or less. ${OWN_WORDS}` },
+      { t: 'question', text: 'Imagine that you are on a committee that makes rules about drinking. What rule would help people drink less alcohol? Give at least one idea and explain it.' },
     ],
   },
 
   wt_pre2_technology_japan: {
-    part: '問題 1',
     adapted: true,
     blocks: [
-      { t: 'text', text: NCU_LEAD },
+      { t: 'text', text: PASSAGE_LEAD },
       {
         t: 'passage',
         title: 'Who Leads the World in Technology?',
@@ -78,16 +70,15 @@ export const UNIVERSITY_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['infrastructure', '基盤']] },
-      { t: 'ask', text: `（書き直す前の文は消した）` },
-      { t: 'question', text: '（書き直す前の文は消した）' },
+      { t: 'ask', text: `Answer the question in 60 words or less. ${OWN_WORDS}` },
+      { t: 'question', text: 'From a young person’s point of view, what product or service could make Japan a leader in technology again?' },
     ],
   },
 
   wt_2_slurping_noodles: {
-    part: '読解問題',
     adapted: true,
     blocks: [
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: 'Read this article first.' },
       {
         t: 'passage',
         paras: [
@@ -98,16 +89,15 @@ export const UNIVERSITY_THEME_EXAMS = {
         ],
       },
       { t: 'notes', items: [['slurping', '（麺類などを）すすること']] },
-      { t: 'ask', text: HOKUDAI_ANSWER },
-      { t: 'question', label: 'Question C', text: '（書き直す前の文は消した）' },
+      { t: 'ask', text: ARTICLE_ANSWER },
+      { t: 'question', text: 'Imagine that a visitor from abroad is sitting next to you at a ramen or soba shop in Japan. Is it a problem if you slurp your noodles? Explain your idea in one paragraph of 70-100 words.' },
     ],
   },
 
   wt_2_inbound_tourism: {
-    part: '読解問題',
     adapted: true,
     blocks: [
-      { t: 'text', text: '（書き直す前の文は消した）' },
+      { t: 'text', text: 'Read this article first.' },
       {
         t: 'passage',
         paras: [
@@ -117,80 +107,72 @@ export const UNIVERSITY_THEME_EXAMS = {
           'Tourism can help a country’s economy recover after the pandemic. Even so, the government must find a balance between developing tourism and protecting the quality of life of local people. Tourism should grow without harming the society, culture, and environment of the country.',
         ],
       },
-      { t: 'ask', text: HOKUDAI_ANSWER },
-      { t: 'question', label: 'Question C', text: '（書き直す前の文は消した）' },
+      { t: 'ask', text: ARTICLE_ANSWER },
+      { t: 'question', text: 'The Japanese government wants more tourists to come from abroad. Do you support this plan? Write your opinion in 70-100 words, and give reasons or examples.' },
     ],
   },
 
   wt_2_better_world: {
-    part: 'Ⅳ',
-    adapted: false,
+    adapted: true,
     blocks: [
-      { t: 'question', text: '（書き直す前の文は消した）' },
-      { t: 'conditions', items: ['語数は 80 語以上 100 語以内とすること。', KYOTO_COUNT] },
+      { t: 'question', text: 'What is one thing that would make the world better for everyone? Write one paragraph in English. Start with your main idea, support it with reasons or examples, and end with a closing sentence.' },
+      { t: 'conditions', items: ['80語以上100語以内で書くこと。', COUNT_RULE] },
     ],
   },
 
   wt_pre1_ai_imagination: {
-    part: 'Ⅳ',
-    adapted: false,
+    adapted: true,
     blocks: [
-      { t: 'ask', text: '（書き直す前の文は消した）' },
-      { t: 'conditions', items: ['（書き直す前の文は消した）', '語数は 80 語以上 100 語以内とすること。', KYOTO_COUNT] },
+      { t: 'ask', text: 'AI（人工知能）を使う人が増えると、人間の想像力は豊かになるだろうか、それとも貧しくなるだろうか。[[|どちらかの立場を選び]]、読む人が納得できるように、理由をつけて英語で書きなさい。次の条件を守ること。' },
+      { t: 'conditions', items: ['はじめに自分の立場を示し、次に理由や例で支え、最後に全体をまとめること。', '80語以上100語以内で書くこと。', COUNT_RULE] },
     ],
   },
 
   wt_pre1_politeness_rule: {
-    part: '自由英作文',
-    adapted: false,
+    adapted: true,
     blocks: [
-      { t: 'ask', text: '（書き直す前の文は消した）' },
+      { t: 'ask', text: 'Read the topic and write 120-150 words in English.' },
       {
         t: 'question',
-        text: '（書き直す前の文は消した）',
+        text: 'A hospital in the United States once asked its staff to follow two easy rules about greeting people. When someone was about three meters away, the staff looked at the person and smiled. When the person came closer, they said “hello.” After that, the patients felt happier with the hospital.\nWhat rule about being polite would make your school or club a better place? Choose one or more rules and explain them in detail.',
       },
     ],
   },
 
   wt_pre1_interesting_lesson: {
-    part: '自由英作文',
-    adapted: false,
+    adapted: true,
     blocks: [
-      { t: 'ask', text: '（書き直す前の文は消した）' },
-      { t: 'question', text: '（書き直す前の文は消した）' },
+      { t: 'ask', text: 'Read the topic and write 120-150 words in English.' },
+      { t: 'question', text: 'Think about the subjects you have studied in high school. Which lesson taught you something really interesting? Explain what you learned and why it interested you. Choose something from your classes, not from your club. Write clearly so that people who have never studied the subject can understand you.' },
     ],
   },
 
   wt_1_challenge_person: {
-    part: '自由英作文',
-    adapted: false,
+    adapted: true,
     blocks: [
-      { t: 'ask', text: '（書き直す前の文は消した）' },
-      { t: 'question', text: '（書き直す前の文は消した）' },
+      { t: 'ask', text: 'Read the topic and write 120-150 words in English.' },
+      { t: 'question', text: 'Choose a person who faced a great difficulty in life, and write about that person. Do not write about yourself. You can choose a famous person or someone around you, from any country and any time.\nFirst, introduce the person in a few words. Then, explain the difficulty in detail and how the person got over it.' },
     ],
   },
 
   wt_1_young_politics: {
-    part: '4',
-    adapted: false,
+    adapted: true,
     blocks: [
-      { t: 'ask', text: '（書き直す前の文は消した）' },
+      { t: 'ask', text: 'Read the topic and write 120-150 words in English.' },
       {
         t: 'question',
-        text: '（書き直す前の文は消した）',
+        text: 'When people live together in a town or a country, they have to decide many things as a group. That is the work of politics, so it touches everyone’s life. Even so, many young people in Japan show little interest in it. Some find it dull, and others do not trust politicians.\nWhy do so many young people feel this way, and how could we change the situation?',
       },
-      { t: 'conditions', lead: '（書き直す前の文は消した）', items: ['（書き直す前の文は消した）', '（書き直す前の文は消した）'] },
-      { t: 'text', text: '（書き直す前の文は消した）' },
-      { t: 'notes', items: [['（書き直す前の文は消した）', '（書き直す前の文は消した）'], ['（書き直す前の文は消した）', '（書き直す前の文は消した）']] },
+      { t: 'conditions', lead: 'Write one or two short paragraphs with these two points:', items: ['(1) one main reason for the low interest in politics among young people', '(2) one way to solve that problem and bring more young people into politics'] },
+      { t: 'text', text: 'Support your opinion with details or examples.' },
     ],
   },
 
   wt_1_business_npo: {
-    part: '4',
-    adapted: false,
+    adapted: true,
     blocks: [
-      { t: 'ask', text: '（書き直す前の文は消した）' },
-      { t: 'question', text: '（書き直す前の文は消した）' },
+      { t: 'ask', text: 'Read the topic and write 120-150 words in English.' },
+      { t: 'question', text: 'If you could start a business or an NPO (non-profit organization), which would you start, and what would it do? Explain why people need it.\nChoose only one of the two, a business or an NPO, and do not write about both.' },
     ],
   },
 }

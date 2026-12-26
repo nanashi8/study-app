@@ -21,8 +21,9 @@ import {
   writingWordCountOf,
 } from '../src/lib/writingBranch.js'
 
-// テーマ別英作文を、実際の高校入試・大学入試の自由英作文から一から作り直した（2026-12-10、
-// requests/2026-12-10-writing-reorder-exam.json）。もとにした入試と公表された正答例は台帳にある。
+// テーマ別英作文は、実際の高校入試・大学入試の自由英作文のテーマと条件を参考にした（2026-12-10、
+// requests/2026-12-10-writing-reorder-exam.json）。2026-12-26 に、問い・指示・模範解答を全部自分の文に書き直した
+// （requests/2026-12-26-copyright-and-exam-credit.json）。参考にした入試は台帳にあり、画面に〔参考：◯◯〕で出す。
 const ledger = JSON.parse(readFileSync(new URL('../docs/audits/writing-theme-exam-basis.json', import.meta.url), 'utf8'))
 const basis = new Map(ledger.items.map((item) => [item.id, item]))
 const HIGH_SCHOOL_LEVELS = new Set(['5', '4', '3'])
@@ -30,15 +31,14 @@ const MAX_CARDS = 12
 
 const cardSignature = (seg) => writingSegmentCards(seg).map((card) => card.word).sort().join('\u0000')
 
-test('テーマ別の課題はすべて実際の入試の自由英作文から出題し、もとにした入試が台帳にある', () => {
+test('テーマ別の課題はすべて、参考にした入試が台帳にあり、台帳に入試の原文を残していない', () => {
   assert.equal(WRITING_EXERCISES.length, 21)
   assert.equal(ledger.items.length, WRITING_EXERCISES.length)
   assert.deepEqual(ledger.counts, {
     exercises: 21,
     highSchool: 9,
     university: 12,
-    withOfficialModels: 9,
-    officialModels: 14,
+    publishedModels: 14,
   })
   for (const exercise of WRITING_EXERCISES) {
     const item = basis.get(exercise.id)
@@ -49,11 +49,9 @@ test('テーマ別の課題はすべて実際の入試の自由英作文から�
     assert.match(item.answerUrl, /^https:\/\//, exercise.id)
     assert.equal(item.question, exercise.question, `${exercise.id}: 台帳の問いが古い`)
     assert.deepEqual(item.models, exercise.models, `${exercise.id}: 台帳の模範解答が古い`)
-    assert.ok(['official', 'own'].includes(item.modelSource), exercise.id)
-    assert.equal(item.modelSource === 'official', item.officialModels.length > 0, exercise.id)
-    if (item.modelSource === 'own') assert.ok(item.note?.length > 20, `${exercise.id}: 公表された例がない理由がない`)
-    // 公表された正答例・解答例は、どれも模範解答に入っている（＝経路の文章と一字一句同じ）。
-    for (const text of item.officialModels) assert.ok(exercise.models.includes(text), `${exercise.id}: 公表例が模範解答にない ${text.slice(0, 40)}`)
+    assert.equal(item.modelSource, 'own', exercise.id)
+    assert.equal(item.officialModels, undefined, `${exercise.id}: 公表された例の文を台帳に残さない`)
+    assert.ok(item.note?.length > 20, exercise.id)
   }
   // 旧テーマ別の14課題は残っていない。
   const ids = new Set(WRITING_EXERCISES.map((item) => item.id))
@@ -63,11 +61,7 @@ test('テーマ別の課題はすべて実際の入試の自由英作文から�
   assert.doesNotMatch(source, /wr_(5|4|3|pre2|2|pre1|1)_/)
 })
 
-test('画面にはもとにした入試の名前や出典を出さない', () => {
-  for (const file of ['../src/screens/WritingPlay.jsx', '../src/screens/Writing.jsx']) {
-    const source = readFileSync(new URL(file, import.meta.url), 'utf8')
-    assert.doesNotMatch(source, /writing-theme-exam-basis|出典|教育委員会|大学入試センター/, file)
-  }
+test('問題文そのものには入試の名前・年度を混ぜない（参考にした入試は〔参考：◯◯〕の欄だけに出す）', () => {
   for (const exercise of WRITING_EXERCISES) {
     const shown = [exercise.title, exercise.scene, exercise.question, exercise.task, ...exercise.rubric].join(' ')
     // 場面の地名（滋賀県など）はお題の中身なので止めない。止めるのは入試の名前・年度。

@@ -637,18 +637,18 @@
     ],
     "wt_5_best_season": "外:会話と問いだけで、評論の本文がない",
     "wt_5_local_food": [
-      "（書き直す前の文は消した）",
-      "（書き直す前の文は消した）",
-      "（書き直す前の文は消した）",
-      "（書き直す前の文は消した）",
-      "（書き直す前の文は消した）",
-      "（書き直す前の文は消した）",
-      "（書き直す前の文は消した）",
-      "（書き直す前の文は消した）",
-      "（書き直す前の文は消した）",
-      "（書き直す前の文は消した）",
-      "（書き直す前の文は消した）",
-      "（書き直す前の文は消した）"
+      "¶1:4:I believe that food is closely connected to the environment.",
+      "¶2:7:This means that more than 60% of our food comes from other countries.",
+      "¶3:19:I think that is one good way to protect the environment.",
+      "¶4:25:Let’s buy only the food we are going to eat.",
+      "¶5:27:When we pay attention to what we eat each day, we may find ways to solve environmental problems.",
+      "¶6:外:図表の題・行で、文の段落ではない",
+      "¶7:外:図表の題・行で、文の段落ではない",
+      "¶8:外:図表の題・行で、文の段落ではない",
+      "¶9:外:図表の題・行で、文の段落ではない",
+      "¶10:外:図表の題・行で、文の段落ではない",
+      "¶11:外:図表の題・行で、文の段落ではない",
+      "¶12:54:Buying food from our own town is a good idea, and it helps us as well as the environment."
     ],
     "wt_4_movies": "外:問題の指示と問いだけで、評論の本文がない",
     "wt_4_photo_place": "外:問題の指示と問いだけで、評論の本文がない",
@@ -763,8 +763,7 @@
       "¶4:11:Slurping also has practical advantages.",
       "¶5:19:In places like these, it is worth thinking again about what slurping noodles means.",
       "¶6:外:問題の指示・問いで、評論の段落ではない",
-      "¶7:外:問題の指示・問いで、評論の段落ではない",
-      "¶8:外:問題の指示・問いで、評論の段落ではない"
+      "¶7:外:問題の指示・問いで、評論の段落ではない"
     ],
     "wt_2_inbound_tourism": [
       "¶1:外:問題の指示・問いで、評論の段落ではない",
@@ -773,8 +772,7 @@
       "¶4:13:However, not everyone welcomes this push.",
       "¶5:20:Even so, the government must find a balance between developing tourism and protecting the quality of life of local people.",
       "¶6:外:問題の指示・問いで、評論の段落ではない",
-      "¶7:外:問題の指示・問いで、評論の段落ではない",
-      "¶8:外:問題の指示・問いで、評論の段落ではない"
+      "¶7:外:問題の指示・問いで、評論の段落ではない"
     ],
     "wt_2_better_world": "外:問題の指示と問いだけで、評論の本文がない",
     "wt_pre1_politeness_rule": "外:問題の指示と問いだけで、評論の本文がない",

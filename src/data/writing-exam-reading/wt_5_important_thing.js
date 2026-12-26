@@ -87,10 +87,10 @@ export default [
     lit: 'Let me=ぼくにさせてください / finish=終えることを / my speech=ぼくのスピーチを / with a question.=質問で',
     st: '[V Let] [O me] [C {原形| [V finish] [O my speech] [M {前| with a question}]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'あなたにとって大切なものは何ですか。',
-    lit: '（書き直す前の文は消した）',
-    st: '[C What] [V is] [S an important thing {前| to you}]?',
+  wr('Which of your things is the most important to you?', {
+    ja: 'あなたの物の中で、あなたにとっていちばん大切なのはどれですか。',
+    lit: 'Which=どれが / of your things=あなたの物の中で / is the most important=いちばん大切ですか / to you?=あなたにとって',
+    st: '[S Which {前| of your things}] [V is] [C the most important] [M {前| to you}]?',
   }),
   wr('Thank you for listening.', {
     ja: '聞いてくれてありがとうございました。',

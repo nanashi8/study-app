@@ -596,124 +596,104 @@
       "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
     },
     "wt_1_business_npo": {
-      "sentences": 6,
-      "hash": "93b7f99406f945c3",
-      "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "sentences": 4,
+      "hash": "d7eca4b0d714f98c",
+      "reviewed": "2026-12-26"
     },
     "wt_1_challenge_person": {
-      "sentences": 7,
-      "hash": "912d5e36684443cc",
-      "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "sentences": 6,
+      "hash": "d8d9e7d80e1efadb",
+      "reviewed": "2026-12-26"
     },
     "wt_1_young_politics": {
-      "sentences": 13,
-      "hash": "ed6713cb4bf11cb7",
-      "reviewed": "2026-12-15",
-      "note": "2026-12-15 判定の直し（数の one・from one … to another・一般の人の one から二重下線を外す）で変わった文を読み直した"
+      "sentences": 10,
+      "hash": "909a27667e128214",
+      "reviewed": "2026-12-26"
     },
     "wt_2_better_world": {
-      "sentences": 2,
-      "hash": "5b2f222e85e67a13",
-      "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "sentences": 3,
+      "hash": "bb6a1c0224762444",
+      "reviewed": "2026-12-26"
     },
     "wt_2_inbound_tourism": {
-      "sentences": 27,
-      "hash": "eada82c25aa83a0e",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
+      "sentences": 26,
+      "hash": "757b5df3ec27302b",
+      "reviewed": "2026-12-26"
     },
     "wt_2_slurping_noodles": {
       "sentences": 24,
-      "hash": "9331087fa55010d8",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
+      "hash": "bb59f20e2097b847",
+      "reviewed": "2026-12-26"
     },
     "wt_3_packages": {
       "sentences": 51,
-      "hash": "d3c3104dcbad77b7",
-      "reviewed": "2026-12-26",
-      "note": "2026-12-26 問題提起・問いかけの◇を足した。◇のほかの目印は前の記録と同じことを指紋で確かめ、◇の文を読んだ"
+      "hash": "30fa27cb8a119142",
+      "reviewed": "2026-12-26"
     },
     "wt_3_tour_choice": {
       "sentences": 40,
-      "hash": "41771f092f0a271c",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
+      "hash": "4c3513c8e3ebe3dd",
+      "reviewed": "2026-12-26"
     },
     "wt_3_washi": {
       "sentences": 43,
-      "hash": "aeeea9370a453408",
-      "reviewed": "2026-12-26",
-      "note": "2026-12-26 問題提起・問いかけの◇を足した。◇のほかの目印は前の記録と同じことを指紋で確かめ、◇の文を読んだ"
+      "hash": "aa6ab881954d8951",
+      "reviewed": "2026-12-26"
     },
     "wt_4_festival_ad": {
       "sentences": 19,
-      "hash": "bd2eaa28835bbc8d",
-      "reviewed": "2026-12-26",
-      "note": "2026-12-26 問題提起・問いかけの◇を足した。◇のほかの目印は前の記録と同じことを指紋で確かめ、◇の文を読んだ"
+      "hash": "3ef48c3768c3b75f",
+      "reviewed": "2026-12-26"
     },
     "wt_4_movies": {
       "sentences": 2,
-      "hash": "fa03fad2820bfb17",
-      "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "hash": "fb0847734fd73382",
+      "reviewed": "2026-12-26"
     },
     "wt_4_photo_place": {
       "sentences": 3,
-      "hash": "04594569275f606f",
-      "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "hash": "39d0bd18c082402a",
+      "reviewed": "2026-12-26"
     },
     "wt_5_best_season": {
       "sentences": 4,
-      "hash": "f58a77e2f8c7d859",
-      "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "hash": "35a9fe18e027ef5d",
+      "reviewed": "2026-12-26"
     },
     "wt_5_important_thing": {
       "sentences": 19,
-      "hash": "d0fc39e3a453ef4b",
-      "reviewed": "2026-12-26",
-      "note": "2026-12-26 問題提起・問いかけの◇を足した。◇のほかの目印は前の記録と同じことを指紋で確かめ、◇の文を読んだ"
+      "hash": "30b4489692697c75",
+      "reviewed": "2026-12-26"
     },
     "wt_5_local_food": {
       "sentences": 54,
-      "hash": "10cbfca39efaa1ee",
-      "reviewed": "2026-12-26",
-      "note": "2026-12-26 問題提起・問いかけの◇を足した。◇のほかの目印は前の記録と同じことを指紋で確かめ、◇の文を読んだ"
+      "hash": "ac8ad4c962d6127a",
+      "reviewed": "2026-12-26"
     },
     "wt_pre1_interesting_lesson": {
       "sentences": 6,
-      "hash": "db80ac8808f072ac",
-      "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "hash": "d2b46be61c1b0f40",
+      "reviewed": "2026-12-26"
     },
     "wt_pre1_politeness_rule": {
       "sentences": 7,
-      "hash": "c2b5006d47e3d08a",
-      "reviewed": "2026-12-13",
-      "note": "英作文の問題文（requests/2026-12-13-writing-exam-layers.json）。全408まとまりを読んだ。逆接は but・however・yet・though・on the other hand・even so、例示の括弧は for example・e.g. の文。見出し・時刻などの文でないまとまりは構造がなく目印もない"
+      "hash": "c525899aefe8d874",
+      "reviewed": "2026-12-26"
     },
     "wt_pre2_alcohol_guideline": {
       "sentences": 24,
-      "hash": "b1e5e8f2fa3db6ef",
-      "reviewed": "2026-12-26",
-      "note": "2026-12-26 問題提起・問いかけの◇を足した。◇のほかの目印は前の記録と同じことを指紋で確かめ、◇の文を読んだ"
+      "hash": "4a3871331ac46621",
+      "reviewed": "2026-12-26"
     },
     "wt_pre2_sustainable_travel": {
-      "sentences": 38,
-      "hash": "b8a41de43f673c28",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧の判定は変えていない"
+      "sentences": 37,
+      "hash": "d8befa0078ac99c4",
+      "reviewed": "2026-12-26"
     },
     "wt_pre2_technology_japan": {
-      "sentences": 19,
-      "hash": "2b7545b41eaae658",
-      "reviewed": "2026-12-26",
-      "note": "2026-12-26 問題提起・問いかけの◇を足した。◇のほかの目印は前の記録と同じことを指紋で確かめ、◇の文を読んだ"
+      "sentences": 18,
+      "hash": "bd58ed442fcf0966",
+      "reviewed": "2026-12-26"
     }
   }
 }

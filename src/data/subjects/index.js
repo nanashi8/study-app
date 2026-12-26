@@ -141,6 +141,9 @@ const SCIENCE_ADDED_SOURCES = Object.freeze({
 /** 単元の、入試の形で広げた理科の問題の並び（図解を読む問題、前の評価用の入試9回の穴を埋めた問題 scienceGapFill.js の順に続く）。 */
 export const scienceAddedQuestions = (unitId) => [...(SCIENCE_ADDED_SOURCES[unitId] ?? []), ...(SCIENCE_DIAGRAM_QUESTIONS[unitId] ?? []), ...(SCIENCE_GAP_QUESTIONS[unitId] ?? [])]
 
+/** 単元の、scienceGapFill.js の問題の並び（scienceAddedQuestions のいちばん後ろの部分）。 */
+export const scienceGapQuestions = (unitId) => SCIENCE_GAP_QUESTIONS[unitId] ?? []
+
 // 高校の6冊を、共通テストの範囲を網羅するように広げた問題（単元ID → 問題。正誤の組み合わせ・4つの文から選ぶ・並べる・図を読む・数を求める）。
 // 単元の問題のいちばん後ろに続く（requests/2026-12-04-high-school-common-test-expand.json）。
 const HIGH_ADDED_SOURCES = Object.freeze({

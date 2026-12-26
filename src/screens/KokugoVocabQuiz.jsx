@@ -15,8 +15,7 @@ import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
 import {
   KokugoMarkedSentence,
   KokugoVocabChips,
-  KokugoVocabHeadword,
-} from '../components/KokugoVocabParts.jsx'
+  KokugoVocabHeadword, KokugoVocabReference } from '../components/KokugoVocabParts.jsx'
 import { Button, cx } from '../components/ui.jsx'
 import { answeredQuizIndexes, growDeck, restartSessionCount } from '../lib/session.js'
 import {
@@ -389,6 +388,7 @@ export function KokugoVocabQuizScreen() {
                 className="text-sm"
               />
               {primary.note && <p className="text-[11px] font-bold leading-relaxed text-ink/50">{primary.note}</p>}
+              <KokugoVocabReference item={primary} className="" />
             </div>
           </section>
         )}

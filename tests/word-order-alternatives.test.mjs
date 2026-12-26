@@ -90,7 +90,7 @@ test('挙げられた問題：then はカードの外に出し、compare A with 
   assert.equal(isWritingTokenOrderCorrect(wrong, frame.target, frame.alternatives), false)
 })
 
-test('並べる部分の別解28問と、テーマ別英作文の別解67文が、途中の色分け・ヒント・答え合わせのどれでも正解になる', () => {
+test('並べる部分の別解28問と、テーマ別英作文の別解53文が、途中の色分け・ヒント・答え合わせのどれでも正解になる', () => {
   let count = 0
   for (const [key, alternatives] of Object.entries(WORD_ORDER_SPAN_ALTERNATIVES)) {
     const answer = examAnswer(key)
@@ -117,7 +117,8 @@ test('並べる部分の別解28問と、テーマ別英作文の別解67文が�
     }
   }
   assert.deepEqual(WORD_ORDER_ALTERNATIVES, {})
-  assert.equal(themeCount, 67)
+  // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
+  assert.equal(themeCount, 53)
   assert.equal(count, Object.values(WORD_ORDER_SPAN_ALTERNATIVES).flat().length)
 })
 

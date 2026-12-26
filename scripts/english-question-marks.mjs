@@ -79,11 +79,12 @@ export const SKIPS = Object.freeze(Object.fromEntries([
   ...skip('notice', { br5_big_sale: [6], br4_email_emma: [7], br4_reading_club: [2], p_5_school_open_day: [9] }),
   ...skip('talk', {
     wt_5_best_season: [2], wt_4_movies: [2], wt_4_photo_place: [3], wt_4_festival_ad: [19], wt_3_tour_choice: [1, 35, 40],
-    wt_3_washi: [38, 40, 42], wt_3_packages: [10, 20, 23, 36, 42], lit_en_alice_rabbit_hole: [25, 27], lit_en_happy_prince_statue: [79],
+    wt_3_washi: [38, 40, 42], wt_3_packages: [10, 20, 23, 36, 42, 51], lit_en_alice_rabbit_hole: [25, 27], lit_en_happy_prince_statue: [79],
   }),
   ...skip('task', {
-    wt_pre2_sustainable_travel: [19, 38], wt_pre2_alcohol_guideline: [23], wt_pre2_technology_japan: [19], wt_2_slurping_noodles: [23],
-    wt_2_inbound_tourism: [25], wt_pre1_interesting_lesson: [3], wt_1_challenge_person: [7], wt_1_young_politics: [9, 12], wt_1_business_npo: [4, 5],
+    wt_pre2_sustainable_travel: [19, 37], wt_pre2_alcohol_guideline: [23], wt_pre2_technology_japan: [18], wt_2_slurping_noodles: [23],
+    wt_2_inbound_tourism: [25], wt_pre1_interesting_lesson: [3], wt_1_young_politics: [6], wt_1_business_npo: [2],
+    wt_2_better_world: [1], wt_pre1_politeness_rule: [6],
   }),
   ...skip('asks', {
     p_pre2_museum_volunteers: [18], p_1_collective_memory: [19], p_3_multilingual_town_guide: [7], p_pre2plus_clothing_second_life: [18],

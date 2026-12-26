@@ -6,6 +6,14 @@ import {
   kokugoVocabWrongChoices,
   splitMarkedSentence,
 } from '../data/kokugo-vocab/index.js'
+import { ExamReference } from './ExamReference.jsx'
+import { KOKUGO_REFERENCE_IDS } from '../data/exam-references/kokugo.js'
+import { expandReferenceIds } from '../lib/examReferences.js'
+
+const REFERENCES = expandReferenceIds(KOKUGO_REFERENCE_IDS)
+
+/** 語を選ぶときに参考にした入試〔参考：◯◯〕。 */
+export const KokugoVocabReference = ({ item, className }) => <ExamReference name={REFERENCES.get(item.id)} className={className} />
 
 // 国語の語彙の暗記カード・一覧・テストの答え合わせが同じ見せ方を使う部品。
 
@@ -115,6 +123,7 @@ export function KokugoVocabDetail({ item }) {
           </ul>
         </Box>
       )}
+      <KokugoVocabReference item={item} className="px-1" />
     </div>
   )
 }

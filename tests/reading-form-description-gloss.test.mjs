@@ -13,7 +13,8 @@ const FORM_DESCRIPTION = /(?:の|が)(?:三人称|3人称|過去|複数|比較�
 
 test('働きの印の出ない語の下線の下に、変化形の説明が1件もない（全件）', () => {
   const targets = contextGlossTargets()
-  assert.equal(targets.length, 46591)
+  // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
+  assert.equal(targets.length, 46392)
   const bad = []
   let checked = 0
   for (const target of targets) {

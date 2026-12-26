@@ -195,10 +195,10 @@ export default [
     lit: 'Your ideas=あなたたちのアイデアは / are good.=いいです',
     st: '[S Your ideas] [V are] [C good].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'どちらをするのがいいかな。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S Which] [V is] [C better] [M {to:副詞(程度)| [V to do]}]?',
+  wr('Which activity should we choose?', {
+    ja: 'どちらの活動を選べばよいでしょうか。',
+    lit: 'Which activity=どちらの活動を / should we choose?=私たちは選ぶべきですか',
+    st: '[O Which activity] [V should] [S we] [V choose]?',
   }),
   wr('Let’s ask our classmates, too.', {
     ja: 'クラスのみんなにも聞いてみよう。',

@@ -2,39 +2,34 @@
 import { wr } from './entry.js'
 
 export default [
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '（書き直す前の文は消した）',
+  wr('Read the topic and write 120-150 words in English.', {
+    ja: '課題を読んで、120〜150語の英語を書きなさい。',
+    lit: 'Read=読みなさい / the topic=課題を / and write=そして書きなさい / 120-150 words=120〜150語を / in English.=英語で',
+    st: '[V Read] [O the topic] [接 and] [V write] [O 120-150 words] [M {前| in English}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '英語で、120〜150語で答えなさい。',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Answer] [M {前| in English}] [M {前| in 120-150 words}].',
+  wr('Choose a person who faced a great difficulty in life, and write about that person.', {
+    ja: '人生で大きな困難にぶつかった人を選び、その人について書きなさい。',
+    lit: 'Choose=選びなさい / a person=人を / who faced=ぶつかった / a great difficulty=大きな困難に / in life,=人生で / and write=そして書きなさい / about that person.=その人について',
+    st: '[V Choose] [O a person {関係>a person| [S who] [V faced] [O a great difficulty] [M {前| in life}]}], [接 and] [V write] [M {前| about that person}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Write] [M {前| about a person {関係>a person| [S who] [V experienced] [O significant challenge] [M {前| in their life}]} — {同格>a person| someone {形容詞>someone| other {前| than yourself}}}}].',
+  wr('Do not write about yourself.', {
+    ja: '自分のことは書いてはいけません。',
+    lit: 'Do not write=書いてはいけません / about yourself.=あなた自身について',
+    st: '[V Do not write] [M {前| about yourself}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[S This person] [V can be] [C {並列| living | or dead}], [C {並列| Japanese | or foreign}].',
+  wr('You can choose a famous person or someone around you, from any country and any time.', {
+    ja: '有名な人でも身近な人でもよく、どの国の、いつの時代の人でもかまいません。',
+    lit: 'You can choose=あなたは選んでかまいません / a famous person=有名な人を / or someone=またはだれかを / around you,=あなたのまわりの / from any country=どの国からでも / and any time.=そしてどの時代からでも',
+    st: '[S You] [V can choose] [O {並列| a famous person | or someone {前| around you}}], [M {前| from {並列| any country | and any time}}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[S They] [V can be] [C {並列| famous | or somebody {関係省略:目的格>somebody| [S you] [V know] [M personally]}}].',
+  wr('First, introduce the person in a few words.', {
+    ja: 'まず、その人を短く紹介しなさい。',
+    lit: 'First,=まず / introduce=紹介しなさい / the person=その人を / in a few words.=短い言葉で',
+    st: '[M First], [V introduce] [O the person] [M {前| in a few words}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[M Briefly] [V describe] [O the background {前| of this person’s life}], [M {前| for example}], [独 age, {疑問詞節| [M where] [S they] [V live]}, etc].',
-  }),
-  wr('（書き直す前の文は消した）', {
-    ja: '次に、その人がどんな困難を経験し、どのように乗りこえたかをくわしく説明しなさい。',
-    lit: '（書き直す前の文は消した）',
-    st: '[M Next], [V explain] [M {前| in detail}] [O {並列| {疑問詞節| [O what challenge] [S they] [V experienced]} | and {疑問詞節| [M how] [S they] [V overcame] [O it]}}].',
+  wr('Then, explain the difficulty in detail and how the person got over it.', {
+    ja: '次に、その困難をくわしく説明し、その人がどう乗りこえたかも説明しなさい。',
+    lit: 'Then,=次に / explain=説明しなさい / the difficulty=その困難を / in detail=くわしく / and how the person got over it.=そしてその人がどのようにそれを乗りこえたかを',
+    st: '[M Then], [V explain] [O the difficulty] [M {前| in detail}] [接 and] [O {疑問詞節| [M how] [S the person] [V got over] [O it]}].',
   }),
 ]

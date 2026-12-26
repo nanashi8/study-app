@@ -17,7 +17,7 @@ const { glosses } = buildContextGlosses()
 const wordsOf = (text) => tokenize(text).filter((token) => token.word).map((token) => token.word.toLowerCase().replace(/’/g, "'"))
 
 test('台帳のまとまりは全件、熟語の表で曲線につながり、下線の下に台帳の意味が1つだけ出る', () => {
-  assert.ok(compounds.length >= 749, `まとまりが ${compounds.length} 件しかない`)
+  assert.ok(compounds.length >= 746, `まとまりが ${compounds.length} 件しかない`)
   const problems = []
   for (const { id, number, indices, phrase, meaning } of compounds) {
     if (!meaning || /[・／;；。]/u.test(meaning)) problems.push(`${id}#${number} ${phrase}：意味「${meaning}」が1つの言い方でない`)
@@ -72,7 +72,7 @@ test('まとまりにした英語の並びは、ほかの文でも全部まと�
   assert.deepEqual(problems, [])
 })
 
-test('候補の台帳は、読んだ全件（1回目 2,081・2回目 3,787）に判断と理由がある', () => {
+test('候補の台帳は、読んだ全件（1回目 2,083・2回目 3,698）に判断と理由がある', () => {
   const rows = readFileSync(`${root}scripts/data/reading-compound-noun-candidates.tsv`, 'utf8').split('\n').filter((line) => line && !line.startsWith('#')).map((line) => line.split('\t'))
   const byPass = { 1: 0, 2: 0 }
   const problems = []
@@ -85,7 +85,8 @@ test('候補の台帳は、読んだ全件（1回目 2,081・2回目 3,787）に
       problems.push(`${id}#${number} ${words}：keep なのにまとまりがない`)
     }
   }
-  assert.deepEqual(byPass, { 1: 2081, 2: 3787 })
+  // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
+  assert.deepEqual(byPass, { 1: 2083, 2: 3698 })
   assert.deepEqual(problems, [])
 })
 

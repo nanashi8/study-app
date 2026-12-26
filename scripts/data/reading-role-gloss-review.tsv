@@ -5078,44 +5078,6 @@ p_pre2plus_rural_bus_future	24	0,1	the prefecture	定冠	県	b4e808c2fa
 p_pre2plus_rural_bus_future	24	2,4	has begun	現完	始めている	b4e808c2fa
 p_pre2plus_rural_bus_future	24	8,9	the cost	定冠	費用	b4e808c2fa
 p_pre2plus_rural_bus_future	25	12,13,14,15	the next few years	定冠	これから数年	bee7baad78
-writing:wt_1_business_npo	1	1,2	the following	定冠	次のこと	7d5a0658a4
-writing:wt_1_business_npo	3	3,4	to start	不補	始める（ことになっている）	1fdff11dfc
-writing:wt_1_business_npo	3	5,6	a business	不冠	事業	1fdff11dfc
-writing:wt_1_business_npo	3	8,9,10,11	an npo non-profit organization	不冠	NPO（非営利団体）	1fdff11dfc
-writing:wt_1_business_npo	4	1,3	do want	疑	〜したいか	b8bb7d21ae
-writing:wt_1_business_npo	5	1,3	do think	疑	思うか	5bb669c99d
-writing:wt_1_business_npo	5	6,7	a need	不冠	必要	5bb669c99d
-writing:wt_1_business_npo	5	8,9	to start	不形	始める	5bb669c99d
-writing:wt_1_business_npo	6	8,9	a business	不冠	事業	f9210363e3
-writing:wt_1_business_npo	6	11,12	an npo	不冠	NPO	f9210363e3
-writing:wt_1_challenge_person	1	1,2	the topic	定冠	課題	fcb9cadd47
-writing:wt_1_challenge_person	3	2,3	a person	不冠	人	5af1500b76
-writing:wt_1_challenge_person	4	3,4	be living	-		aa7ed6230c
-writing:wt_1_challenge_person	6	2,3	the background	定冠	背景	adde4df48f
-writing:wt_1_young_politics	1	1,2	the following	定冠	次のこと	7d5a0658a4
-writing:wt_1_young_politics	4	2,4	is related	受	関わっている	7c71edc2d5
-writing:wt_1_young_politics	5	2,3	is said	受	言われている	50de9b1267
-writing:wt_1_young_politics	5	10,11,12	are not interested	否受	〜に興味を持っていない	50de9b1267
-writing:wt_1_young_politics	6	17,18	the government	定冠	政府	951b9a60f0
-writing:wt_1_young_politics	8	8,9	to be	不名	〜であること	698fcf56d4
-writing:wt_1_young_politics	9	10,11	be done	受	される	9816d6ffde
-writing:wt_1_young_politics	9	12,13	to improve	不副	よくするために	9816d6ffde
-writing:wt_1_young_politics	10	8,9	the following	定冠	次のもの	eed6ecb9c6
-writing:wt_1_young_politics	11	13,14	be interested	受	興味を持っている	2bfa91d200
-writing:wt_1_young_politics	12	9,10	be done	受	される	fb98b167fd
-writing:wt_1_young_politics	12	11,12	to attract	不副	引きつけるために	fb98b167fd
-writing:wt_1_young_politics	12	16,17	to participate	不補	参加するように	fb98b167fd
-writing:wt_1_young_politics	13	2,3	to use	不副	使うように	8d307c245e
-writing:wt_1_young_politics	13	7,8	to explain	不副	説明するために	8d307c245e
-writing:wt_2_better_world	1	3,4	a paragraph	不冠	段落	204498dd9c
-writing:wt_2_better_world	1	10,11	be done	受	される	204498dd9c
-writing:wt_2_better_world	1	12,13	to make	不副	するために	204498dd9c
-writing:wt_2_better_world	1	14,15	the world	定冠	世界	204498dd9c
-writing:wt_2_better_world	1	16,17,18	a better place	不冠	よりよい場所	204498dd9c
-writing:wt_2_better_world	1	19,20,21	to live in	不形	〜に住む	204498dd9c
-writing:wt_2_better_world	2	2,3	a statement	不冠	文	459dcd480a
-writing:wt_2_better_world	2	15,16,17	a final sentence	不冠	最後の文	459dcd480a
-writing:wt_2_inbound_tourism	1	1,2,3	the following passage	定冠	次の文章	8fad7e6889
 writing:wt_2_inbound_tourism	2	0,1,2	the covid-19 pandemic	定冠	新型コロナウイルスの世界的な流行	86deb37b74
 writing:wt_2_inbound_tourism	3	2,3	the pandemic	定冠	流行	c18aeb1ff7
 writing:wt_2_inbound_tourism	3	7,8	the industry	定冠	観光業	c18aeb1ff7
@@ -5165,12 +5127,6 @@ writing:wt_2_inbound_tourism	20	6,7	a balance	不冠	つりあい	b352ea655a
 writing:wt_2_inbound_tourism	20	13,14	the quality	定冠	質	b352ea655a
 writing:wt_2_inbound_tourism	21	5,6	the society	定冠	社会	b42e7164f8
 writing:wt_2_inbound_tourism	21	11,12	the country	定冠	国	b42e7164f8
-writing:wt_2_inbound_tourism	22	1,2	the question	定冠	問い	4e897eefa3
-writing:wt_2_inbound_tourism	23	7,8	the text	定冠	本文	bdfe92efbe
-writing:wt_2_inbound_tourism	25	0,2	do agree	疑	賛成するか	a25c0e25ff
-writing:wt_2_inbound_tourism	25	6,7,8	the japanese government's	定冠	日本政府の後押し	a25c0e25ff	6,7,8,9
-writing:wt_2_inbound_tourism	27	4,5	to support	不形	支える	175b1bd804
-writing:wt_2_slurping_noodles	1	1,2,3	the following passage	定冠	次の文章	8fad7e6889
 writing:wt_2_slurping_noodles	2	0,1,2,3	the word noodle harassment	定冠	「ヌーハラ」という言葉	2e54b7455d
 writing:wt_2_slurping_noodles	2	5,6	the feeling	定冠	感じ方	2e54b7455d
 writing:wt_2_slurping_noodles	3	7,8	is seen	受	見なされる	ad6907ae17
@@ -5209,14 +5165,6 @@ writing:wt_2_slurping_noodles	15	10,11,12	a little heat	不冠	少しの熱	fb47
 writing:wt_2_slurping_noodles	15	18,19	to burn	不副	やけどする	fb47e6c492
 writing:wt_2_slurping_noodles	17	1,2	the rhythm	定冠	リズム	ebe2d610cf
 writing:wt_2_slurping_noodles	18	3,4,5	an enormous number	不冠	とても多くの数	986156ee30
-writing:wt_2_slurping_noodles	20	1,2	the question	定冠	問い	4e897eefa3
-writing:wt_2_slurping_noodles	21	7,8	the text	定冠	本文	bdfe92efbe
-writing:wt_2_slurping_noodles	23	1,2	the article	定冠	記事	3517e7c517
-writing:wt_2_slurping_noodles	23	4,5	have read	現完	読んできた	3517e7c517
-writing:wt_2_slurping_noodles	23	27,28	to slurp	不名	すすること	3517e7c517
-writing:wt_2_slurping_noodles	23	36,37	a foreigner	不冠	外国人	3517e7c517
-writing:wt_2_slurping_noodles	24	1,2,3,4	a 70-100 word paragraph	不冠	70〜100語の段落	d3ebac03ff
-writing:wt_2_slurping_noodles	24	5,6	to explain	不副	説明するための	d3ebac03ff
 writing:wt_3_packages	1	1,3	do get	疑	受け取るか	b70048ab0b
 writing:wt_3_packages	3	7,8,9	a delivery notice	不冠	不在連絡票	d8e1223f1a
 writing:wt_3_packages	3	14,15,16	to ask for	不副	〜を頼むために	d8e1223f1a
@@ -5265,8 +5213,6 @@ writing:wt_3_packages	46	15,16	the rate	定冠	割合	233072c184
 writing:wt_3_packages	48	1,2	didn't do	否	しなかった	938ef111c1
 writing:wt_3_packages	50	5,6	to receive	不形	受け取る	392f690ea7
 writing:wt_3_packages	50	11,12	the one	定冠	もの	392f690ea7
-writing:wt_3_packages	51	2,3	a lot	不冠	たくさん	31156eecb1
-writing:wt_3_packages	51	8,9,10	the re-delivery system	定冠	再配達のしくみ	31156eecb1
 writing:wt_3_tour_choice	1	4,5	to make	不副	するために	10c7d515df
 writing:wt_3_tour_choice	1	6,7	the tour	定冠	ツアー	10c7d515df
 writing:wt_3_tour_choice	1	11,12,13	the australian students	定冠	オーストラリアの生徒たち	10c7d515df
@@ -5324,9 +5270,6 @@ writing:wt_3_tour_choice	37	16,17	to explain	不副	説明するために	b8dd11
 writing:wt_3_tour_choice	37	18,19	the temple	定冠	お寺	b8dd11ef6e
 writing:wt_3_tour_choice	37	21,22,23	the australian students	定冠	オーストラリアの生徒たち	b8dd11ef6e
 writing:wt_3_tour_choice	38	0,1,2	the jam experience	定冠	ジャム作りの体験	b6ddd02483
-writing:wt_3_tour_choice	40	4,5	to join	不副	参加するのに	7c5868e472
-writing:wt_3_tour_choice	40	6,7,8,9	the city bus tour	定冠	市内バスツアー	7c5868e472
-writing:wt_3_tour_choice	40	11,12,13	the farm tour	定冠	農場ツアー	7c5868e472
 writing:wt_3_washi	2	7,8	have used	現完	（長い間）使ってきた	c0f2c64355
 writing:wt_3_washi	2	14,15,16	a long time	不冠	長い間	c0f2c64355
 writing:wt_3_washi	4	2,3	are getting	進	〜になってきている	0163516336
@@ -5360,7 +5303,6 @@ writing:wt_3_washi	35	14,15	to discover	不形	見つける	a4a51aa4d6
 writing:wt_3_washi	36	2,3	to use	不名	使うこと	4496154342
 writing:wt_3_washi	36	7,8	the students	定冠	生徒たち	4496154342
 writing:wt_3_washi	39	4,5,6	a good experience	不冠	よい体験	9d70c97332
-writing:wt_3_washi	42	3,4	to do	不副	するのに	3524c7cafa
 writing:wt_4_festival_ad	1	5,6,7,8	the shirone giant kite	定冠	白根大凧合戦	283438e444	5,6,7,8,9
 writing:wt_4_festival_ad	2	2,3	a festival	不冠	祭り	239e899b9e
 writing:wt_4_festival_ad	2	7,8,9	the shirone area	定冠	白根地区	239e899b9e
@@ -5387,21 +5329,6 @@ writing:wt_4_festival_ad	13	9,10	the festival	定冠	祭り	e0e97946d5
 writing:wt_4_festival_ad	14	4,5	the kites	定冠	凧	5174b44ece
 writing:wt_4_festival_ad	14	8,9	the ropes	定冠	ロープ	5174b44ece
 writing:wt_4_festival_ad	15	3,4	the festival	定冠	祭り	a69f580477
-writing:wt_4_festival_ad	16	2,3	to introduce	不名	紹介すること	19a30602e6
-writing:wt_4_festival_ad	17	4,5	to do	不形	するための	66d8c16c09
-writing:wt_4_festival_ad	18	1,2	don't know	否	知らない	bd67fa7136
-writing:wt_4_movies	1	13,14	a theater	不冠	映画館	ab6c725665
-writing:wt_4_photo_place	1	5,6	a photographer	不冠	写真家	df677af56c
-writing:wt_4_photo_place	2	2,3	to take	不名	連れて行くこと	73bfc88e20
-writing:wt_4_photo_place	2	6,7,8	a nice place	不冠	すてきな場所	73bfc88e20
-writing:wt_4_photo_place	2	11,12	to take	不副	写真をとるために	73bfc88e20
-writing:wt_4_photo_place	2	16,17	don't know	否	知らない	73bfc88e20
-writing:wt_4_photo_place	2	19,20	to go	不名	行く（べきか）	73bfc88e20
-writing:wt_5_best_season	1	5,6	to visit	不名	訪ねること	0b085e7502
-writing:wt_5_best_season	2	2,3,4	the best season	定冠	いちばんよい季節	66a3511c77
-writing:wt_5_best_season	2	5,6	to come	不形	来るのに	66a3511c77
-writing:wt_5_best_season	3	2,3	to know	不名	知ること	67a869b1ad
-writing:wt_5_best_season	3	7,8	the reason	定冠	理由	67a869b1ad
 writing:wt_5_important_thing	2	3,4,5	a little boy	不冠	小さな男の子	963bfa1050
 writing:wt_5_important_thing	3	8,9	a lot	不冠	たくさん	f827cc7b14
 writing:wt_5_important_thing	4	4,5,6	a toy doctor	不冠	おもちゃのドクター	afae4ed56d
@@ -5418,7 +5345,6 @@ writing:wt_5_important_thing	14	2,3	the story	定冠	話	98e273aec9
 writing:wt_5_important_thing	14	10,11	to keep	不補	使い続けることを	98e273aec9
 writing:wt_5_important_thing	16	2,3	the points	定冠	要点	fb56ff15bf
 writing:wt_5_important_thing	17	6,7	a question	不冠	質問	bc1c9541ea
-writing:wt_5_important_thing	18	2,3,4	an important thing	不冠	大切なもの	08d545d3d5
 writing:wt_5_local_food	2	0,3	do think	疑	考えるか	03b6f4fe32
 writing:wt_5_local_food	2	5,6	the food	定冠	食べ物	03b6f4fe32
 writing:wt_5_local_food	3	6,8	did get	疑	届いたのか	fa8bb81b30
@@ -5466,21 +5392,6 @@ writing:wt_5_local_food	50	6,7	the market	定冠	市場	3c8f1f55d3
 writing:wt_5_local_food	50	8,9	to sell	不副	売るために	3c8f1f55d3
 writing:wt_5_local_food	51	10,11,12	a good way	不冠	よいやり方	16c2851b73
 writing:wt_5_local_food	51	13,14	to cook	不形	料理する	16c2851b73
-writing:wt_5_local_food	54	5,6	to buy	不名	買うこと	0d0eabda5a
-writing:wt_5_local_food	54	7,8	the food	定冠	食べ物	0d0eabda5a
-writing:wt_5_local_food	54	17,18	the environment	定冠	環境	0d0eabda5a
-writing:wt_pre1_interesting_lesson	1	1,2	the topic	定冠	課題	fcb9cadd47
-writing:wt_pre1_interesting_lesson	3	2,3,4,5,6	the single most interesting thing	定冠	いちばんおもしろいこと	bc650ff314
-writing:wt_pre1_interesting_lesson	3	8,9	have learned	現完	（これまでに）学んできた	bc650ff314
-writing:wt_pre1_interesting_lesson	6	12,13	be understood	受	理解される	cc420f009f
-writing:wt_pre1_interesting_lesson	6	18,19,20	has not studied	否現完	学んだことがない	cc420f009f
-writing:wt_pre1_politeness_rule	1	1,2	the topic	定冠	課題	79c3e938b1
-writing:wt_pre1_politeness_rule	3	3,4,5	the former director	定冠	元院長	8d8550a771
-writing:wt_pre1_politeness_rule	3	20,21	to improve	不副	上げるために	8d8550a771
-writing:wt_pre1_politeness_rule	6	0,1	the success	定冠	成功	11d6d68bb8
-writing:wt_pre1_politeness_rule	6	9,10	the impact	定冠	影響	11d6d68bb8
-writing:wt_pre1_politeness_rule	6	16,17	an organization's	不冠	組織の成果	11d6d68bb8	16,17,18
-writing:wt_pre1_politeness_rule	7	24,25	to improve	不副	よくするために	75fbd5e2cb
 writing:wt_pre2_alcohol_guideline	2	6,7	a glass	不冠	グラス	7f6995cf27
 writing:wt_pre2_alcohol_guideline	2	10,11	a day	不冠	1日	7f6995cf27
 writing:wt_pre2_alcohol_guideline	2	16,17	the heart	定冠	心臓	7f6995cf27
@@ -5517,15 +5428,6 @@ writing:wt_pre2_alcohol_guideline	16	1,2,3	the united states	定冠	アメリカ
 writing:wt_pre2_alcohol_guideline	17	2,3	a small	不冠	小さな缶	2b3fd6eac5	2,3,4
 writing:wt_pre2_alcohol_guideline	17	7,8,9	a small glass	不冠	小さなグラス	2b3fd6eac5
 writing:wt_pre2_alcohol_guideline	17	13,14,15	a tiny glass	不冠	ごく小さなグラス	2b3fd6eac5
-writing:wt_pre2_alcohol_guideline	20	1,2	a response	不冠	答え	a1d3d17d44
-writing:wt_pre2_alcohol_guideline	20	4,5,6	the following question	定冠	次の問い	a1d3d17d44
-writing:wt_pre2_alcohol_guideline	21	3,4	to copy	不副	写さないように	2f2050a66e	2,3,4
-writing:wt_pre2_alcohol_guideline	21	7,8	the text	定冠	本文	2f2050a66e
-writing:wt_pre2_alcohol_guideline	22	2,3	is testing	進	試している	5bd318f069
-writing:wt_pre2_alcohol_guideline	22	6,7	to think	不形	考える	5bd318f069
-writing:wt_pre2_alcohol_guideline	23	3,4	a member	不冠	一員	2154fee04d
-writing:wt_pre2_alcohol_guideline	23	6,7	the alcohol	定冠	お酒についての助言をする委員会	2154fee04d	6,7,8,9
-writing:wt_pre2_alcohol_guideline	23	16,17	to limit	不副	制限するために	2154fee04d
 writing:wt_pre2_sustainable_travel	1	2,3	to travel	不形	旅をする	bd09314f33
 writing:wt_pre2_sustainable_travel	2	4,5,6	the great joys	定冠	大きな楽しみ	bf0a7d4a62
 writing:wt_pre2_sustainable_travel	2	12,13	a cost	不冠	負担	bf0a7d4a62
@@ -5565,12 +5467,6 @@ writing:wt_pre2_sustainable_travel	32	10,11	the fish	定冠	魚	87e59bf5f7
 writing:wt_pre2_sustainable_travel	32	18,19,20	a fragile ecosystem	不冠	こわれやすい生態系	87e59bf5f7
 writing:wt_pre2_sustainable_travel	34	0,1,2	the good news	定冠	うれしいこと	9ad23ebb91
 writing:wt_pre2_sustainable_travel	34	5,6	a trip	不冠	旅	9ad23ebb91
-writing:wt_pre2_sustainable_travel	35	1,2	a response	不冠	答え	789c505511
-writing:wt_pre2_sustainable_travel	35	4,5,6	the following question	定冠	次の問い	789c505511
-writing:wt_pre2_sustainable_travel	36	3,4	to copy	不副	写さないように	2f2050a66e	2,3,4
-writing:wt_pre2_sustainable_travel	36	7,8	the text	定冠	本文	2f2050a66e
-writing:wt_pre2_sustainable_travel	37	2,3	is testing	進	試している	5bd318f069
-writing:wt_pre2_sustainable_travel	37	6,7	to think	不形	考える	5bd318f069
 writing:wt_pre2_technology_japan	1	2,3	the world	定冠	世界	f7954c6e9c
 writing:wt_pre2_technology_japan	2	4,5	the world	定冠	世界	83b21016a0
 writing:wt_pre2_technology_japan	2	8,9,10	the united states	定冠	アメリカ	83b21016a0
@@ -5608,11 +5504,85 @@ writing:wt_pre2_technology_japan	15	3,4	to stay	不名	とどまること	2447e5
 writing:wt_pre2_technology_japan	15	6,7	the top	定冠	上位	2447e553e5
 writing:wt_pre2_technology_japan	15	25,26	the rest	定冠	ほかの国々	2447e553e5
 writing:wt_pre2_technology_japan	15	28,29	the world	定冠	世界	2447e553e5
-writing:wt_pre2_technology_japan	16	1,2	a response	不冠	答え	789c505511
-writing:wt_pre2_technology_japan	16	4,5,6	the following question	定冠	次の問い	789c505511
-writing:wt_pre2_technology_japan	17	3,4	to copy	不副	写さないように	2f2050a66e	2,3,4
-writing:wt_pre2_technology_japan	17	7,8	the text	定冠	本文	2f2050a66e
-writing:wt_pre2_technology_japan	18	2,3	is testing	進	試している	5bd318f069
-writing:wt_pre2_technology_japan	18	6,7	to think	不形	考える	5bd318f069
-writing:wt_pre2_technology_japan	19	1,2,3	a young person	不冠	若い人	065bcde9dc
-writing:wt_pre2_technology_japan	19	17,18,19,20	a leading global competitor	不冠	世界の一流の競争相手	065bcde9dc
+writing:wt_5_important_thing	18	5,6,7	the most important	定冠	いちばん大切な	60b514d2cc
+writing:wt_5_best_season	1	4,5	is planning	進	計画している	c12e881f9c
+writing:wt_5_best_season	1	10,11	to see	不副	会うために	c12e881f9c
+writing:wt_5_best_season	1	6,7	a trip	不冠	旅行	c12e881f9c
+writing:wt_5_local_food	54	7,8,9	a good idea	不冠	よい考え	dd26dd60e6
+writing:wt_5_local_food	54	17,18	the environment	定冠	環境	dd26dd60e6
+writing:wt_4_movies	1	12,13	a theater	不冠	映画館	dde1ce8b48
+writing:wt_4_photo_place	1	13,14	is coming	進	来ることになっている	f2c169a34a
+writing:wt_4_photo_place	1	0,1	a friend	不冠	友達	f2c169a34a
+writing:wt_4_photo_place	2	3,4	to show	不名	見せること	a4a6826401
+writing:wt_4_photo_place	2	6,7,8	a beautiful place	不冠	美しい場所	a4a6826401
+writing:wt_4_festival_ad	18	5,6	to choose	不名	選ぶことは	c443888cd1
+writing:wt_3_tour_choice	40	5,6,7,8	the city bus tour	定冠	市内バスツアー	11dbd8ed37
+writing:wt_3_tour_choice	40	10,11,12	the farm tour	定冠	農場ツアー	11dbd8ed37
+writing:wt_pre2_sustainable_travel	35	1,2	the question	定冠	問い	0302d41812
+writing:wt_pre2_sustainable_travel	36	7,8	the text	定冠	本文	5931f0b4e0
+writing:wt_pre2_sustainable_travel	37	8,9	to follow	不名	守ること	9689a8a4e1
+writing:wt_pre2_sustainable_travel	37	10,11	the principles	定冠	原則	9689a8a4e1
+writing:wt_pre2_alcohol_guideline	20	1,2	the question	定冠	問い	a09474b73b
+writing:wt_pre2_alcohol_guideline	21	7,8	the text	定冠	本文	5931f0b4e0
+writing:wt_pre2_alcohol_guideline	22	5,6	a committee	不冠	委員会	b0216f5aa3
+writing:wt_pre2_technology_japan	16	1,2	the question	定冠	問い	0302d41812
+writing:wt_pre2_technology_japan	17	7,8	the text	定冠	本文	5931f0b4e0
+writing:wt_pre2_technology_japan	18	1,2,3	a young person's	不冠	若い人	9a1e7cc03b
+writing:wt_pre2_technology_japan	18	14,15	a leader	不冠	先頭に立つ国	9a1e7cc03b
+writing:wt_2_slurping_noodles	20	1,2	the question	定冠	問い	2e41193da0
+writing:wt_2_slurping_noodles	21	11,12,13	do not copy	否	写してはいけない	ffc642953f
+writing:wt_2_slurping_noodles	21	0,1	the words	定冠	語句	ffc642953f
+writing:wt_2_slurping_noodles	21	5,6	the text	定冠	本文	ffc642953f
+writing:wt_2_slurping_noodles	22	6,7	is sitting	進	座っている	e654511cbd
+writing:wt_2_slurping_noodles	22	2,3	a visitor	不冠	訪れた人	e654511cbd
+writing:wt_2_slurping_noodles	22	12,13	a ramen	不冠	ラーメン店	e654511cbd
+writing:wt_2_slurping_noodles	23	2,3	a problem	不冠	問題	460f10ff65
+writing:wt_2_inbound_tourism	22	1,2	the question	定冠	問い	2e41193da0
+writing:wt_2_inbound_tourism	23	11,12,13	do not copy	否	写してはいけない	ffc642953f
+writing:wt_2_inbound_tourism	23	0,1	the words	定冠	語句	ffc642953f
+writing:wt_2_inbound_tourism	23	5,6	the text	定冠	本文	ffc642953f
+writing:wt_2_inbound_tourism	24	6,7	to come	不補	来ること	a3a96eaabc
+writing:wt_2_inbound_tourism	24	0,1,2	the japanese government	定冠	日本政府	a3a96eaabc
+writing:wt_2_inbound_tourism	25	0,2	do support	疑	支持しますか	efa2744919
+writing:wt_2_better_world	1	7,8	the world	定冠	世界	ded29abe27
+writing:wt_2_better_world	3	14,15,16	a closing sentence	不冠	しめくくりの文	12fc3c00e9
+writing:wt_pre1_politeness_rule	1	1,2	the topic	定冠	課題	30368b7336
+writing:wt_pre1_politeness_rule	2	10,11	to follow	不補	守るように	22b11c15f8
+writing:wt_pre1_politeness_rule	2	0,1	a hospital	不冠	病院	22b11c15f8
+writing:wt_pre1_politeness_rule	2	3,4,5	the united states	定冠	アメリカ	22b11c15f8
+writing:wt_pre1_politeness_rule	3	7,8	the staff	定冠	職員	def837a1cc
+writing:wt_pre1_politeness_rule	3	11,12	the person	定冠	その人	def837a1cc
+writing:wt_pre1_politeness_rule	4	1,2	the person	定冠	その人	419672c7dc
+writing:wt_pre1_politeness_rule	5	2,3	the patients	定冠	患者	7339db4525
+writing:wt_pre1_politeness_rule	5	7,8	the hospital	定冠	病院	7339db4525
+writing:wt_pre1_politeness_rule	6	11,12,13	a better place	不冠	もっとよい場所	1467a1afa7
+writing:wt_pre1_interesting_lesson	1	1,2	the topic	定冠	課題	30368b7336
+writing:wt_pre1_interesting_lesson	2	5,6	have studied	現完	学んできた	123ab4f7f0
+writing:wt_pre1_interesting_lesson	2	2,3	the subjects	定冠	教科	123ab4f7f0
+writing:wt_pre1_interesting_lesson	6	6,7,8	have never studied	否現完	学んだことがない	04c6341fb9
+writing:wt_pre1_interesting_lesson	6	9,10	the subject	定冠	教科	04c6341fb9
+writing:wt_1_challenge_person	1	1,2	the topic	定冠	課題	30368b7336
+writing:wt_1_challenge_person	2	1,2	a person	不冠	人	7f7961a97f
+writing:wt_1_challenge_person	2	5,6,7	a great difficulty	不冠	大きな困難	7f7961a97f
+writing:wt_1_challenge_person	3	0,1,2	do not write	否	書いてはいけない	4e80f0d724
+writing:wt_1_challenge_person	4	3,4,5	a famous person	不冠	有名な人	29cbbaa9a1
+writing:wt_1_challenge_person	5	2,3	the person	定冠	その人	1f984e254a
+writing:wt_1_challenge_person	5	5,6,7	a few words	不冠	短い言葉	1f984e254a
+writing:wt_1_challenge_person	6	2,3	the difficulty	定冠	困難	6e5ccec0e2
+writing:wt_1_challenge_person	6	8,9	the person	定冠	その人	6e5ccec0e2
+writing:wt_1_young_politics	1	1,2	the topic	定冠	課題	30368b7336
+writing:wt_1_young_politics	2	5,6	a town	不冠	町	23c9829206
+writing:wt_1_young_politics	2	8,9	a country	不冠	国	23c9829206
+writing:wt_1_young_politics	2	17,18	a group	不冠	集団	23c9829206
+writing:wt_1_young_politics	3	2,3	the work	定冠	仕事	d0665a0c6c
+writing:wt_1_young_politics	5	6,7,8	do not trust	否	信頼していない	246c977d70
+writing:wt_1_young_politics	6	14,15	the situation	定冠	状況	341c0d94c0
+writing:wt_1_young_politics	8	5,6,7	the low interest	定冠	低い関心	8e34e85c7b
+writing:wt_1_young_politics	9	3,4	to solve	不形	解決するための	ac41adee6f
+writing:wt_1_business_npo	1	1,2	the topic	定冠	課題	30368b7336
+writing:wt_1_business_npo	2	4,5	a business	不冠	事業	c75c4d1503
+writing:wt_1_business_npo	2	7,8,9,10	an npo non-profit organization	不冠	NPO	c75c4d1503	7,8
+writing:wt_1_business_npo	4	12,13,14	do not write	否	書いてはいけない	ff98ac5711
+writing:wt_1_business_npo	4	4,5	the two	定冠	2つ	ff98ac5711
+writing:wt_1_business_npo	4	6,7	a business	不冠	事業	ff98ac5711
+writing:wt_1_business_npo	4	9,10	an npo	不冠	NPO	ff98ac5711

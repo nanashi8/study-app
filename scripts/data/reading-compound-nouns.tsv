@@ -656,12 +656,6 @@ p_pre2plus_rural_bus_future	19	8,9	mobile signal	携帯の電波
 p_pre2plus_rural_bus_future	21	1,2	neighboring town	隣町
 p_pre2plus_rural_bus_future	21	9,10	taxi companies	タクシー会社
 p_pre2plus_rural_bus_future	24	11,12	driver training	運転手の養成
-writing:wt_1_business_npo	3	10,11	non-profit organization	非営利団体
-writing:wt_1_young_politics	5	6,7	young people	若者
-writing:wt_1_young_politics	7	1,2	young people	若者
-writing:wt_1_young_politics	8	5,6	young people	若者
-writing:wt_1_young_politics	11	7,8,9	young Japanese people	日本の若者
-writing:wt_1_young_politics	12	14,15	young people	若者
 writing:wt_2_inbound_tourism	2	4,5	international tourism	海外旅行
 writing:wt_2_inbound_tourism	7	8,9	foreign visitors	外国人
 writing:wt_2_inbound_tourism	11	8,9	food tourism	フードツーリズム
@@ -671,7 +665,6 @@ writing:wt_2_inbound_tourism	15	21,22	cultural heritage	文化遺産
 writing:wt_2_inbound_tourism	16	16,17	tourist spots	観光地
 writing:wt_2_inbound_tourism	17	6,7	private streets	私道
 writing:wt_2_inbound_tourism	18	9,10	railroad crossing	踏切
-writing:wt_2_inbound_tourism	25	12,13	inbound tourism	外国人観光客
 writing:wt_2_slurping_noodles	2	2,3	noodle harassment	ヌードルハラスメント
 writing:wt_2_slurping_noodles	3	2,3	Western countries	西洋の国
 writing:wt_2_slurping_noodles	4	11,12	social media	SNS
@@ -681,9 +674,6 @@ writing:wt_2_slurping_noodles	8	15,16	Edo period	江戸時代
 writing:wt_2_slurping_noodles	9	14,15	soba noodles	そば
 writing:wt_2_slurping_noodles	9	18,19	folding fan	扇子
 writing:wt_2_slurping_noodles	18	13,14	sightseeing spots	観光地
-writing:wt_2_slurping_noodles	23	13,14	ramen shops	ラーメン店
-writing:wt_2_slurping_noodles	23	15,16	soba shops	そば店
-writing:wt_2_slurping_noodles	23	17,18	udon shops	うどん店
 writing:wt_3_packages	3	4,5	delivery drivers	宅配ドライバー
 writing:wt_3_packages	3	8,9	delivery notice	不在連絡票
 writing:wt_3_packages	5	5,6	delivery drivers	宅配ドライバー
@@ -715,7 +705,6 @@ writing:wt_3_tour_choice	25	10,11	folk songs	民謡
 writing:wt_3_tour_choice	31	9,10	foreign languages	外国語
 writing:wt_3_tour_choice	34	0,1	Mr Brown	ブラウン先生
 writing:wt_3_tour_choice	38	4,5,6	Nagano Fruit Farm	長野フルーツ農園
-writing:wt_3_tour_choice	40	7,8,9	City Bus Tour	市内バスツアー
 writing:wt_3_washi	30	9,10	book jacket	ブックカバー
 writing:wt_3_washi	38	3,4	book jackets	ブックカバー
 writing:wt_4_festival_ad	1	6,7,8,9	Shirone Giant Kite Battle	白根大凧合戦
@@ -737,9 +726,6 @@ writing:wt_5_local_food	33	2,3	Food Mileage	フードマイレージ
 writing:wt_5_local_food	33	4,5	Food mileage	フードマイレージ
 writing:wt_5_local_food	40	2,3	food waste	食べ物のごみ
 writing:wt_5_local_food	47	0,1	Last weekend	先週末
-writing:wt_pre1_interesting_lesson	3	12,13	high school	高校
-writing:wt_pre1_politeness_rule	3	7,8,9	Ochsner Health System	オクスナー ヘルス システム
-writing:wt_pre1_politeness_rule	4	3,4	eye contact	目を合わせること
 writing:wt_pre2_alcohol_guideline	4	17,18,19	high blood pressure	高血圧
 writing:wt_pre2_alcohol_guideline	9	4,5	older people	お年寄り
 writing:wt_pre2_alcohol_guideline	12	2,3	United States	アメリカ
@@ -752,3 +738,14 @@ writing:wt_pre2_technology_japan	2	9,10	United States	アメリカ
 writing:wt_pre2_technology_japan	4	6,7,8,9	Georgia Institute of Technology	ジョージア工科大学
 writing:wt_pre2_technology_japan	6	13,14	United States	アメリカ
 writing:wt_pre2_technology_japan	13	8,9	United States	アメリカ
+writing:wt_pre1_interesting_lesson	2	8,9	high school	高校
+writing:wt_1_young_politics	4	3,4	young people	若者
+writing:wt_1_young_politics	6	4,5	young people	若者
+writing:wt_1_young_politics	8	11,12	young people	若者
+writing:wt_1_young_politics	9	10,11	young people	若者
+writing:wt_1_business_npo	2	9,10	non-profit organization	非営利団体
+writing:wt_2_slurping_noodles	22	15,16	soba shop	そば店
+writing:wt_pre2_technology_japan	18	4,5,6	point of view	立場
+writing:wt_3_tour_choice	40	6,7,8	City Bus Tour	市内バスツアー
+writing:wt_pre1_politeness_rule	2	4,5	United States	アメリカ
+lit_en_moby_dick_water_gazers	74	49,50,51	point of view	面

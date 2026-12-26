@@ -1,5 +1,5 @@
 {
- "readMe": "会話表現の場面を、調べた入試の会話文の場面と照らした一覧（requests/2026-12-24-conversation-real-turns.json の exam-scenes-covered）。cover は same＝同じ場面がある、near＝場所や話題の近い場面だけがある、none＝当たる場面がない。none は隠さず残す。added は、この依頼で足した24場面。入試の文は写さない。学習者の画面には出さない。",
+ "readMe": "会話表現の場面を、調べた入試の会話文の場面と照らした一覧（requests/2026-12-24-conversation-real-turns.json の exam-scenes-covered）。cover は same＝同じ場面がある、near＝場所や話題の近い場面だけがある、none＝当たる場面がない。none は隠さず残す。added は、この依頼で足した24場面。入試の文は写さない。added のうち学校・都道府県の名前があるものは、画面に〔参考：◯◯〕で出す（2026-12-26、scripts/exam-references.mjs）。",
  "added": [
   "j5-trip",
   "j5-survey",

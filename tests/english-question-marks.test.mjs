@@ -1,7 +1,7 @@
 // 英語の長文の④文型の、問題提起・問いかけの◇（requests/2026-12-26-question-diamond-mark.json の english-question-marks）。
 // 2026-12-26 利用者「英語長文の同様の表現も同じようにマークするようにしなさい。」
 // 確認への答え：文末の「?」だけ／文の中の問いは問題提起のものに付ける／会話・お知らせのふつうの質問には付けない。
-// 全119本・3,244文の候補に判断があることと、④文型を描いた HTML で◇が「?」の1字か問いの語だけを囲むことを全件で確かめる。
+// 全119本・3,236文の候補に判断があることと、④文型を描いた HTML で◇が「?」の1字か問いの語だけを囲むことを全件で確かめる。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import React from 'react'
@@ -23,9 +23,9 @@ before(async () => {
 })
 after(async () => { await vite?.close() })
 
-test('全119本・3,244文の候補の1文ずつに、◇か付けない理由があり、台帳と画面のデータは道具の書き出しと同じ', async () => {
+test('全119本・3,236文の候補の1文ずつに、◇か付けない理由があり、台帳と画面のデータは道具の書き出しと同じ', async () => {
   assert.equal(texts.length, 119)
-  assert.equal(texts.reduce((sum, text) => sum + text.sentences.length, 0), 3244)
+  assert.equal(texts.reduce((sum, text) => sum + text.sentences.length, 0), 3236)
   const { ledger, data, candidates } = await buildQuestionLedger()
   assert.equal(readQuestionLedger(), questionLedgerJson(ledger))
   assert.equal(readQuestionModule(), questionModule(data))

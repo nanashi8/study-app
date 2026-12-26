@@ -49,8 +49,9 @@ test('全21題の問題文の英文のまとまりすべてに、台帳の和訳
   }
   assert.deepEqual(problems, [])
   // 2026-12-13：英文のまとまり408（文365・見出し・時刻・表の行・名前などの文でないまとまり43）。京都大学の令和7年度は問いが日本語だけで0。
-  assert.equal(units, 408)
-  assert.equal(fragments, 43)
+  // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
+  assert.equal(units, 400)
+  assert.equal(fragments, 40)
 })
 
 test('問題文のすべての語に、押すと意味が出る。辞書で引けない語の台帳は、使わない語を持たず、行き先の見出し語がある', () => {

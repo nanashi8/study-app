@@ -139,24 +139,19 @@ export default [
     lit: 'The good news is=よい知らせは〜です / that a trip=旅が / planned with care=注意して計画された / is often more relaxing=よりくつろげることが多い / and more memorable, too.=そしてもっと思い出にも残る',
     st: '[S The good news] [V is] [C {that節| [接 that] [S a trip {過去分詞>a trip| [V planned] [M {前| with care}]}] [V is] [M often] [C {並列| more relaxing | and more memorable}], [M too]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '次の問いに対する答えを60語以内で書きなさい。',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Write] [O a response {前| to the following question}] [M {前| within 60 words}].',
+  wr('Answer the question in 60 words or less.', {
+    ja: 'その問いに、60語以内で答えなさい。',
+    lit: 'Answer=答えなさい / the question=その問いに / in 60 words or less.=60語以内で',
+    st: '[V Answer] [O the question] [M {前| in {並列| 60 words | or less}}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Be] [C sure] [M {to:副詞(形容詞)| [M not] [V to copy] [M directly] [M {前| from the text}]}].',
+  wr('Use your own words instead of copying the text.', {
+    ja: '本文を写さずに、自分の言葉を使いなさい。',
+    lit: 'Use=使いなさい / your own words=自分の言葉を / instead of copying=写す代わりに / the text.=本文を',
+    st: '[V Use] [O your own words] [M {前| instead of {動名詞| [V copying] [O the text]}}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'この問いは、英語を使って考え、自分の考えを表す力を試すものです。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S This question] [V is testing] [O your skills {to:形容詞>your skills| [V to think] [接 and] [V express] [O your ideas] [M {分詞構文:付帯状況| [V using] [O English]}]}].',
-  }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'あなたの考えでは、旅行するときに持続可能な観光の原則を実行することについて、何が難しいと思われますか。',
-    lit: '（書き直す前の文は消した）',
-    st: '[M {前| In your opinion}], [S what] [V might be] [C challenging] [M {前| about {動名詞| [V implementing] [O sustainable tourism principles] [M {副詞節:時| [接 when] [S you] [V travel]}]}}]?',
+  wr('What could be difficult for travelers who try to follow the principles of sustainable tourism?', {
+    ja: '持続可能な観光の原則を守ろうとする旅行者にとって、何がむずかしいでしょうか。',
+    lit: 'What could be difficult=何がむずかしいでしょうか / for travelers=旅行者にとって / who try=しようとする / to follow=守ることを / the principles=原則を / of sustainable tourism?=持続可能な観光の',
+    st: '[S What] [V could be] [C difficult] [M {前| for travelers {関係>travelers| [S who] [V try] [O {to:名詞| [V to follow] [O the principles {前| of sustainable tourism}]}]}}]?',
   }),
 ]

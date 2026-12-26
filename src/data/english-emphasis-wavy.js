@@ -511,7 +511,7 @@ export const ENGLISH_EMPHASIS_WAVY = Object.freeze({
   "letsbuyonlythefoodwearegoingtoeat": [0, 9],
   "whenwepayattentiontowhatweeateachdaywemayfindwaystosolveenvironmentalproblems": [0, 17],
   "ithinktherearemoregoodpoints": [0, 6],
-  "ithinkitisgoodtobuythefoodproducedinourlocalareanotonlyfortheenvironmentbutalsoforus": [0, 22],
+  "buyingfoodfromourowntownisagoodideaandithelpsusaswellastheenvironment": [0, 18],
   "itmeansalottomeandiwantittocontinueforalongtime": [0, 15],
   "allthekitesatthisfestivalaremadebyhand": [0, 9],
   "ibelievethatthefestivalcanmakeallofusonebigteam": [0, 12],
@@ -559,6 +559,7 @@ export const ENGLISH_EMPHASIS_WAVY = Object.freeze({
   "atthesametimerapidgrowthcanbringtoomanyvisitorstofamousplacesaproblemknownasovertourismanditcanmakethoseplacesdifficulttomanageinasustainableway": [0, 31],
   "forjapantouristsfromabroadareanimportantwaytobringnewlifetotheeconomy": [0, 15],
   "howevernoteveryonewelcomesthispush": [1, 5],
+  "localgovernmentsandbusinesseshavehadtofindwaystolimitthenumberoftouristsinordertoprotectnatureandculturalheritage": [0, 22],
   "evensothegovernmentmustfindabalancebetweendevelopingtourismandprotectingthequalityoflifeoflocalpeople": [2, 19],
   "tourismshouldgrowwithoutharmingthesocietycultureandenvironmentofthecountry": [0, 12],
 })

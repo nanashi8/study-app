@@ -27,6 +27,8 @@ import {
   Refresh,
 } from '../components/Icons.jsx'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { ExamReference } from '../components/ExamReference.jsx'
+import { WRITING_ORDER_REFERENCES } from '../data/exam-references/english.js'
 
 // 単語カードは1問ごとに置き直す。問題を切り替えるたび、この空の並びへ戻す。
 const EMPTY_ARRANGEMENT = {
@@ -363,6 +365,7 @@ export function WritingExamScreen() {
           <p className="px-1 text-[11px] font-extrabold text-ink/45">
             日本語に合うように、語句を並べかえよう
           </p>
+          <ExamReference name={WRITING_ORDER_REFERENCES[mode]} className="mt-0.5 px-1" />
           <div
             className="mt-2 rounded-2xl border-l-4 bg-white px-4 py-3.5 shadow-sm"
             style={{ borderColor: level.color }}

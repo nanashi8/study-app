@@ -1,0 +1,114 @@
+// 〔参考：◯◯〕が、参考にした入試のある教材の画面に出ることの確認（requests/2026-12-26-copyright-and-exam-credit.json）。
+// 名前の中身は tests/copyright-and-exam-credit.test.mjs がデータで全件確かめる。ここでは375pxの幅で画面ごとの代表を開き、
+// 名前が見えて横にはみ出さないことと、記録のない問題では何も出ないことを確かめる。
+import test, { after, before } from 'node:test'
+import assert from 'node:assert/strict'
+import net from 'node:net'
+import { fileURLToPath } from 'node:url'
+import { createServer } from 'vite'
+import { chromium } from 'playwright'
+import { startTalk } from '../src/lib/conversationStory.js'
+import { SUBJECT_REFERENCE_RANGES } from '../src/data/exam-references/subjects.js'
+import { expandReferenceRanges } from '../src/lib/examReferences.js'
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url))
+let vite
+let browser
+let page
+let base
+const errors = []
+
+const freePort = () => new Promise((resolve, reject) => {
+  const server = net.createServer()
+  server.on('error', reject)
+  server.listen(0, '127.0.0.1', () => {
+    const { port } = server.address()
+    server.close(() => resolve(port))
+  })
+})
+
+before(async () => {
+  const port = await freePort()
+  vite = await createServer({ root: ROOT, server: { port, strictPort: true, host: '127.0.0.1', hmr: false, watch: null }, logLevel: 'silent', cacheDir: 'node_modules/.vite-exam-reference-test', optimizeDeps: { entries: ['index.html', 'src/**/*.{js,jsx}'] } })
+  await vite.listen()
+  base = `http://127.0.0.1:${port}/`
+  browser = await chromium.launch()
+  page = await browser.newPage({ viewport: { width: 375, height: 740 } })
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto(base)
+  await page.waitForSelector('.study-app-content', { timeout: 60_000 })
+  await page.evaluate(async () => {
+    const url = performance.getEntriesByType('resource').map((entry) => entry.name).find((name) => new URL(name).pathname === '/src/store/useStore.js')
+    window.__store = (await import(url)).useStore
+    window.__store.getState().setContentSetting(null, 'autoAdvanceCorrect', false)
+  })
+})
+
+after(async () => {
+  await browser?.close()
+  await vite?.close()
+})
+
+async function open(screen, params, ready) {
+  // 同じ画面を続けて開くと前の問題が残るので、いったん別の画面へ移る。
+  await page.evaluate(() => window.__store.getState().navigate('portal', {}))
+  await page.waitForFunction(() => !document.querySelector('[data-subject-practice-question], [data-math-exam-question], [data-kokugo-question]'))
+  await page.evaluate(([name, value]) => window.__store.getState().navigate(name, value), [screen, params])
+  await page.waitForSelector(ready, { timeout: 12_000 })
+}
+
+async function shown(name, label) {
+  const mark = page.locator('[data-exam-reference]').first()
+  await mark.waitFor({ timeout: 10_000 })
+  await mark.scrollIntoViewIfNeeded()
+  assert.equal(await mark.innerText(), `〔参考：${name}〕`, label)
+  const box = await mark.boundingBox()
+  assert.ok(box.x >= 0 && box.x + box.width <= 375, `${label}: 横にはみ出す`)
+}
+
+test('社会・理科の演習は、参考にした都道府県・共通テストを出し、記録のない問題では何も出さない', async () => {
+  for (const [screen, id, name] of [['socialPractice', 'geo-01-q10', '神奈川県'], ['socialPractice', 'gso-01-q20', '共通テスト'], ['sciencePractice', 'sc1-01-q10', null]]) {
+    const expected = name ?? expandReferenceRanges(SUBJECT_REFERENCE_RANGES, '-q').get(id)
+    await open(screen, { ids: [id], preserveOrder: true }, `[data-subject-practice-question="${id}"]`)
+    await shown(expected, id)
+  }
+  await open('socialPractice', { ids: ['geo-01-q01'], preserveOrder: true }, '[data-subject-practice-question="geo-01-q01"]')
+  assert.equal(await page.locator('[data-exam-reference]').count(), 0)
+})
+
+test('数学の入試の計算・入試演習に出る。もとからの自作の問題には出ない', async () => {
+  await open('mathCalcSolve', { ids: ['mc-seq-16'] }, '[data-math-calc-question="mc-seq-16"]')
+  await shown('佐賀大', 'mc-seq-16')
+  await open('mathExamSolve', { ids: ['mx-expr1-13'] }, '[data-math-exam-question="mx-expr1-13"]')
+  await shown('青森県・秋田県', 'mx-expr1-13')
+  await open('mathExamSolve', { ids: ['mx-expr1-01'] }, '[data-math-exam-question="mx-expr1-01"]')
+  assert.equal(await page.locator('[data-exam-reference]').count(), 0)
+})
+
+test('英作文のテーマ別・文法別と会話表現に出る', async () => {
+  await open('writingPlay', { exerciseId: 'wt_5_important_thing' }, '[data-writing-exam]')
+  await shown('長野県', 'テーマ別')
+  await open('writingExam', { unitId: 'wx_5_be', mode: 'free' }, '[data-exam-reference]')
+  await shown('神奈川県・名古屋市立大', '文法別')
+  const story = startTalk({ ...await page.evaluate(() => JSON.parse(JSON.stringify(window.__store.getState().conversationStory ?? {}))), level: 'senior' }, { kind: 'scene', id: 's6-movie' }, { seed: 7 })
+  await page.evaluate((session) => {
+    window.__store.setState((state) => ({ conversationStory: { ...state.conversationStory, level: 'senior', session } }))
+    window.__store.getState().navigate('conversationPlay')
+  }, story)
+  await page.waitForSelector('[data-conversation-title]', { timeout: 12_000 })
+  await shown('同志社大', '会話表現')
+})
+
+test('国語の語彙は答えの面と答え合わせに、現代文は題の下に出る', async () => {
+  await open('kokugoVocabStudy', { ids: ['kw-偉大'], domain: 'kanjiWrite', preserveOrder: true }, 'text=思い出してからタップ')
+  assert.equal(await page.locator('[data-exam-reference]').count(), 0, '答えを見る前は出さない')
+  await page.locator('text=思い出してからタップ').click()
+  await shown('共通テスト・南山大・日本経済大', '暗記')
+  await open('kokugoVocabQuiz', { ids: ['kw-偉大'], domain: 'kanjiWrite', preserveOrder: true }, '[data-kokugo-question]')
+  await page.locator('.mt-4.space-y-2\\.5 button').first().click()
+  await page.waitForSelector('[data-kokugo-answer-detail]', { timeout: 10_000 })
+  await shown('共通テスト・南山大・日本経済大', 'テスト')
+  await open('gendaiLesson', { passageId: 'gd_ct_mitate' }, '[data-gendai-step-words], [data-exam-reference]')
+  await shown('共通テスト', '現代文')
+  assert.deepEqual(errors, [])
+})

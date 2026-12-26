@@ -117,13 +117,15 @@ const ALLOWED_EMAIL_DOMAINS = new Set([
 
 // 第三者の権利表示のファイルは、単語表（SCOWL）の Copyright の全文をそのまま載せる（利用条件）。
 // 全文に書かれた作者・資料の提供者の連絡先は、元の配布物で公開されている文なので、このファイルの中で、
-// 単語表のパッケージの Copyright にあるアドレスだけを許す。
+// 単語表のパッケージの Copyright と、部品 idb の LICENSE（2026-12-26、公開版に入る部品の権利表示をそろえた。
+// requests/2026-12-26-copyright-and-exam-credit.json）にあるアドレスだけを許す。
+const NOTICE_LICENSE_FILES = ['wordlist-english/Copyright', 'idb/LICENSE']
 const THIRD_PARTY_NOTICE_FILES = new Set(['public/third-party-notices.txt', 'dist/third-party-notices.txt'])
 let thirdPartyNoticeEmails = null
 function isThirdPartyNoticeEmail(address) {
   if (!thirdPartyNoticeEmails) {
-    const copyright = new URL('../node_modules/wordlist-english/Copyright', import.meta.url)
-    const text = existsSync(copyright) ? readFileSync(copyright, 'utf8') : ''
+    const text = NOTICE_LICENSE_FILES.map((file) => new URL(`../node_modules/${file}`, import.meta.url))
+      .map((file) => (existsSync(file) ? readFileSync(file, 'utf8') : '')).join('\n')
     thirdPartyNoticeEmails = new Set([...text.matchAll(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g)].map((match) => match[0].toLowerCase()))
   }
   return thirdPartyNoticeEmails.has(address)

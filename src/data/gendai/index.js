@@ -18,11 +18,12 @@ export const GENDAI_COURSES = Object.freeze([
 ])
 export const GENDAI_COURSES_BY_ID = Object.freeze(Object.fromEntries(GENDAI_COURSES.map((course) => [course.id, course])))
 
+// reference は、作りを参考にした入試の名前（画面の〔参考：◯◯〕）。難関私大型は学校の記録がなく、基礎は入試をもとにしていない。
 // 入試の型ごとのまとまり。minChars・minLessons は書き足す本文の決まり（検査で確かめる）。
 export const GENDAI_TRACKS = Object.freeze({
-  ibaraki: Object.freeze({ id: 'ibaraki', course: 'high', label: '茨城県立入試型', description: '小説と論説文を読み、記号選択と抜き出しで答える。論説文は、ノートや話し合いと組み合わせて読む。', minChars: 1500, minLessons: 6 }),
+  ibaraki: Object.freeze({ id: 'ibaraki', course: 'high', label: '茨城県立入試型', reference: '茨城県', description: '小説と論説文を読み、記号選択と抜き出しで答える。論説文は、ノートや話し合いと組み合わせて読む。', minChars: 1500, minLessons: 6 }),
   basic: Object.freeze({ id: 'basic', course: 'high', label: '基礎', description: '短い本文で、読み方のルールを3つずつ確かめる。', minChars: 150, minLessons: 3 }),
-  common: Object.freeze({ id: 'common', course: 'univ', label: '共通テスト型', description: '論理的な文章（複数の文章）・文学的な文章・実用的な文章（図表）を読み、5つの選択肢から選ぶ。', minChars: 2500, minLessons: 5 }),
+  common: Object.freeze({ id: 'common', course: 'univ', label: '共通テスト型', reference: '共通テスト', description: '論理的な文章（複数の文章）・文学的な文章・実用的な文章（図表）を読み、5つの選択肢から選ぶ。', minChars: 2500, minLessons: 5 }),
   private: Object.freeze({ id: 'private', course: 'univ', label: '難関私大型', description: '長い評論を読み、5つの選択肢・抜き出し・内容合致で答える。', minChars: 3500, minLessons: 6 }),
 })
 

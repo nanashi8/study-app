@@ -4,7 +4,8 @@
 // 書き出し・文法表現（exprs）→ 内容（options）を選んで、先頭のカードのあとの語句を並べる。
 // 5級・4級は表現を2つ、3級は2〜3つ出す。模範解答（models）はどれも、ある構成・選び方の文章と
 // 一字一句同じになる（tests/writing-theme-exam.test.mjs が確かめる）。
-// もとにした入試と公表された正答例は docs/audits/writing-theme-exam-basis.json（管理用。画面には出さない）。
+// テーマと問う内容は入試を参考にし、問い・指示・模範解答の英文は全部このアプリの書き下ろし（2026-12-26、
+// requests/2026-12-26-copyright-and-exam-credit.json）。参考にした入試は docs/audits/writing-theme-exam-basis.json。
 
 import { expr, node, option, plan, theme } from './writingThemeBuild.js'
 
@@ -24,20 +25,20 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     title: 'あなたにとって大切なものは？',
     emoji: '🎒',
     scene: '中学生が「物を大切に使う」ことについて英語で発表し、最後に聞き手へ質問しました。',
-    question: '（書き直す前の文は消した）',
+    question: 'Which of your things is the most important to you?',
     task: '質問に対するあなたの答えと、その理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['大切なものを1つ答えた', '理由を書いた', 'その物とのこれからを書いた'],
     plans: [
       plan('答え→理由→これから', '大切な理由を言い、最後にこれからのことを書く', ['answer', 'reason', 'future'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'My pencil case is really important to me because I got it as a birthday present from my uncle. I want to keep using it in high school.',
+        'I have a very important pencil case. This is because my mother bought it for me. I will take it to school every day.',
+        'My bike is really important to me because I ride it to school every day. I want to go to many places with it.',
       ]),
       plan('答え→理由→様子→これから', '理由のあとに、その物の様子を足してくわしく書く', ['answer', 'reason', 'detail', 'future'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'My pencil case is really important to me because I got it as a birthday present from my uncle. It has a picture of a flower on it. I want to keep using it in high school.',
+        'I have a very important pencil case. This is because my mother bought it for me. There is a picture of a cat on it. I will take it to school every day.',
+        'My bike is really important to me because I ride it to school every day. It has a big basket on it. I want to go to many places with it.',
       ]),
     ],
     start: 'thing',
@@ -46,22 +47,22 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('is', 'My', 'My 〈物〉 is important to me', '自分の物を主語にして、大切だと言い切る', 'wg_important_to'),
         expr('have', 'I have', 'I have a very important 〈物〉', '「とても大切な〜を持っている」と、持ち物として紹介する', 'wg_simple_present'),
       ], [
-        option('[pencil case]', '筆箱', '筆箱は pencil case。important は「大切な」で、very で強める。', {
-          is: '（書き直す前の文は消した）',
+        option('[pencil case]', '筆箱', '筆箱は pencil case。important は「大切な」で、very や really で強める。', {
+          is: '[pencil case] is really important to me',
           have: 'a very important [pencil case]',
         }, 'whyCase'),
-        option('[bike]', '自転車', 'bike は bicycle の話し言葉。important は「大切な」で、very で強める。', {
-          is: '（書き直す前の文は消した）',
+        option('[bike]', '自転車', 'bike は bicycle の話し言葉。important は「大切な」で、very や really で強める。', {
+          is: '[bike] is really important to me',
           have: 'a very important [bike]',
         }, 'whyBike'),
-        option('[dictionary]', '辞書', 'dictionary は「辞書」。important は「大切な」で、very で強める。', {
-          is: '（書き直す前の文は消した）',
+        option('[dictionary]', '辞書', 'dictionary は「辞書」。important は「大切な」で、very や really で強める。', {
+          is: '[dictionary] is really important to me',
           have: 'a very important [dictionary]',
         }, 'whyDictionary'),
       ]),
       whyCase: node('reason', '理由', '理由をどう書き出す？', 'なぜ大切なのか、理由を選ぼう', [BECAUSE, THIS_IS_BECAUSE], [
-        option('[a present]', '（書き直す前の文は消した）', 'present は「プレゼント」。from my friends は「友達からの」、for my birthday は「誕生日に」。',
-          { because: '（書き直す前の文は消した）', thisIs: '（書き直す前の文は消した）' },
+        option('[a birthday present]', 'おじからの誕生日プレゼントだから', 'birthday present は「誕生日プレゼント」。as A で「Aとして」、from my uncle は「おじから」。',
+          { because: 'I got it as [a birthday present] from my uncle', thisIs: 'I got it as [a birthday present] from my uncle' },
           { detail: 'caseLook', future: 'wishCase' }),
         option('[my mother]', '母が買ってくれたから', 'buy A for 人 で「人にAを買う」。buy の過去形は bought。',
           { because: '[my mother] bought it for me', thisIs: '[my mother] bought it for me' },
@@ -78,7 +79,7 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('want', 'I want to', 'I want to ＋動詞', '「〜したい」と、これからの希望を言う', 'wg_to_purpose'),
         expr('will', 'I will', 'I will ＋動詞', '「〜するつもりだ」と、決めていることを言う', 'wg_future_plan'),
       ], [
-        option('[for a long time]', '長く使う', 'for a long time は「長い間」。it は筆箱を指す。', { want: '（書き直す前の文は消した）', will: '（書き直す前の文は消した）' }),
+        option('[keep using]', '高校でも使い続ける', 'keep -ing で「〜し続ける」。in high school は「高校で」。', { want: '[keep using] it in high school', will: '[keep using] it in high school' }),
         option('[every day]', '毎日学校へ持っていく', 'take A to B で「AをBへ持っていく」。every day は「毎日」。', { want: 'take it to school [every day]', will: 'take it to school [every day]' }),
       ]),
       whyBike: node('reason', '理由', '理由をどう書き出す？', 'なぜ大切なのか、理由を選ぼう', [BECAUSE, THIS_IS_BECAUSE], [
@@ -122,7 +123,7 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('want', 'I want to', 'I want to ＋動詞', '「〜したい」と、これからの希望を言う', 'wg_to_purpose'),
         expr('will', 'I will', 'I will ＋動詞', '「〜するつもりだ」と、決めていることを言う', 'wg_future_plan'),
       ], [
-        option('[for a long time]', '長く使う', 'for a long time は「長い間」。it は辞書を指す。', { want: '（書き直す前の文は消した）', will: '（書き直す前の文は消した）' }),
+        option('[for many years]', '何年も使う', 'for many years は「何年も」。it は辞書を指す。', { want: 'use it [for many years]', will: 'use it [for many years]' }),
         option('[new words]', 'それで新しい単語を学ぶ', 'learn は「学んで身につける」。with it で「それを使って」。', { want: 'learn [new words] with it', will: 'learn [new words] with it' }),
       ]),
     },
@@ -135,7 +136,7 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     title: '日本に来るならどの季節？',
     emoji: '🌸',
     scene: 'オーストラリアの家族が日本へ遊びに来ます。友達のルーシーに、日本に来るならいちばんよい季節を聞かれました。',
-    question: '（書き直す前の文は消した）',
+    question: 'Which season should they choose? Please tell me your idea and why you think so.',
     task: 'あなたの考えと理由を15語以上の英語で書く。',
     wordRange: [15, 35],
     rubric: ['いちばんよい季節を答えた', 'その季節にできることを書いた', '天気のことをそえた'],
@@ -234,20 +235,20 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     title: '地元の食べ物を買うのはよいこと？',
     emoji: '🥬',
     scene: '知美（ともみ）さんが「地元でつくられた食べ物を買うと、運ぶ燃料が少なくて環境によい」と発表しました。健太さんは「地元の食べ物を買うのは、環境のためだけでなく私たちのためにもよい」と感想を言いました。',
-    question: '（書き直す前の文は消した）',
+    question: 'Buying food from our own town is a good idea, and it helps us as well as the environment.',
     task: '健太さんの意見について、あなたの考えとその理由を10語以上の英語で書く。知美さんが話したこと（燃料・環境）とは違う内容にする。',
     wordRange: [10, 30],
     rubric: ['賛成か反対かを書いた', '知美さんと違う理由を書いた'],
     plans: [
       plan('立場→理由', '賛成か反対かと、その理由だけを短く書く', ['stance', 'reason'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'I agree with Kenta because fresh vegetables are sold near our homes.',
+        'I agree with this idea. This is because we can talk with the farmers who grow the food.',
+        'I disagree with Kenta because local food is sometimes more expensive.',
       ]),
       plan('立場→理由→もう一言', '理由のあとに、もう1つ言いたいことを足す', ['stance', 'reason', 'more'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'I agree with Kenta because fresh vegetables are sold near our homes. Also, shopping at the market is fun.',
+        'I agree with this idea. This is because we can talk with the farmers who grow the food. Also, local food is delicious.',
+        'I disagree with Kenta because local food is sometimes more expensive. Also, we need food from other countries.',
       ]),
     ],
     start: 'stance',
@@ -260,7 +261,7 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         option('[disagree]', '反対', '反対は disagree with 人・考え。dis- が「〜しない」の意味を足す。', { agree: '[disagree] with Kenta', idea: '[disagree] with this idea' }, { reason: 'disagreeWhy' }),
       ]),
       agreeWhy: node('reason', '理由', '理由をどう書き出す？', '賛成の理由を選ぼう', [BECAUSE, THIS_IS_BECAUSE], [
-        option('[fresh vegetables]', '（書き直す前の文は消した）', 'in season は「旬の」。get は「手に入れる」。', { because: '（書き直す前の文は消した）', thisIs: '（書き直す前の文は消した）' }, 'agreeMore'),
+        option('[fresh vegetables]', '新鮮な野菜が家の近くで買える', 'be sold は「売られている」。near our homes は「家の近くで」。', { because: '[fresh vegetables] are sold near our homes', thisIs: '[fresh vegetables] are sold near our homes' }, 'agreeMore'),
         option('[the farmers]', '育てた農家の人と話せる', 'who grow the food が the farmers を後ろから説明する。', { because: 'we can talk with [the farmers] who grow the food', thisIs: 'we can talk with [the farmers] who grow the food' }, 'agreeMore'),
         option('[safe]', 'だれが作ったか分かり安心', 'feel safe で「安心する」。who grows it は know の目的語。', { because: 'we feel [safe] when we know who grows it', thisIs: 'we feel [safe] when we know who grows it' }, 'agreeMore'),
       ]),
@@ -286,20 +287,20 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     title: '映画は家で見る？映画館で見る？',
     emoji: '🎬',
     scene: '英語のジョーンズ先生が、映画の見方についてクラスに問いかけました。',
-    question: '（書き直す前の文は消した）',
+    question: 'I usually watch movies at home, but my sister always goes to a theater. Which way do you like better?',
     task: 'あなた自身の考えとその理由を20語以上35語以内の英語で書く。',
     wordRange: [20, 35],
     rubric: ['どちらが好きかを書いた', '理由を書いた'],
     plans: [
       plan('答え→理由1→理由2', 'よいところを2つ書いて、好きな理由を重ねる', ['answer', 'reason1', 'reason2'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'I like watching movies in a theater. When I watch movies there, I can forget about everything else. Also, the sound there is loud and clear.',
+        'I like watching movies at home. I can watch a movie at any time of the day. Also, it is cheaper than going out.',
+        'Watching movies in a theater is more fun for me. When I watch movies there, the big screen makes movies more exciting. Also, I can share the exciting time with my friends.',
       ]),
       plan('答え→理由→まとめ', 'よいところを1つ書き、最後に「だから〜」とまとめる', ['answer', 'reason1', 'close'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'I like watching movies in a theater. When I watch movies there, I can forget about everything else. So I go to the theater every month.',
+        'Watching movies in a theater is more fun for me. When I watch movies there, the big screen makes movies more exciting. That is why I often go to the theater with my family.',
+        'I like watching movies at home. I can watch a movie at any time of the day. So I watch movies at home every weekend.',
       ]),
     ],
     start: 'place',
@@ -312,12 +313,12 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         option('[at home]', '家で見るのが好き', 'at home は「家で」。', { like: 'watching movies [at home]', gerund: '[at home] is more fun for me' }, { reason1: 'home1' }),
       ]),
       theater1: node('reason1', '理由1', 'よいところをどう書き出す？', '映画館のよいところを選ぼう', [
-        expr('when', '（書き直す前の文は消した）', '（書き直す前の文は消した）', '（書き直す前の文は消した）', 'wg_when_clause'),
+        expr('when', 'When I watch movies there,', 'When I watch movies there, ＋文', '「そこで（映画館で）映画を見ると」と、場面を先に言ってから文を続ける', 'wg_when_clause'),
         expr('first', 'First,', 'First, ＋文', '「まず」と、1つ目のよいところを示す', 'wg_signpost'),
       ], [
-        option('[the latest movie]', '（書き直す前の文は消した）', 'latest は「最新の」。enjoy は「楽しむ」。', {
-          when: '（書き直す前の文は消した）',
-          first: '（書き直す前の文は消した）',
+        option('[everything else]', 'ほかのことを忘れて集中できる', 'forget about A で「Aのことを忘れる」。everything else は「ほかのすべてのこと」。', {
+          when: 'I can forget about [everything else]',
+          first: 'I can forget about [everything else] there',
         }, { reason2: 'theater2', close: 'theaterClose' }),
         option('[big screen]', '大きな画面でわくわくする', 'make A B で「AをBにする」。more exciting は exciting の比較級。', {
           when: 'the [big screen] makes movies more exciting',
@@ -328,9 +329,9 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         ALSO,
         expr('canAlso', 'I can also', 'I can also ＋動詞', 'also を can と動詞の間に置いて、「〜もできる」と足す', 'wg_can'),
       ], [
-        option('[the powerful sound]', '（書き直す前の文は消した）', 'powerful は「力強い」。there は「そこで（映画館で）」。', {
-          also: '（書き直す前の文は消した）',
-          canAlso: '（書き直す前の文は消した）',
+        option('[loud and clear]', '音が大きくてはっきりしている', 'loud は「（音が）大きい」、clear は「はっきりした」。どちらも sound（音）を説明する。', {
+          also: 'the sound there is [loud and clear]',
+          canAlso: 'enjoy the [loud and clear] sound there',
         }),
         option('[my friends]', '友達と同じ時間を楽しめる', 'share A with B で「AをBと分かち合う」。', {
           also: 'I can share the exciting time with [my friends]',
@@ -348,9 +349,9 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('can', 'I can', 'I can ＋動詞', '「〜できる」と、家で見るよいところを言う', 'wg_can'),
         expr('first', 'First,', 'First, ＋文', '「まず」と、1つ目のよいところを示す', 'wg_signpost'),
       ], [
-        option('[on the internet]', '（書き直す前の文は消した）', 'on the internet で「インターネットで」。in my free time は「空いた時間に」。', {
-          can: '（書き直す前の文は消した）',
-          first: '（書き直す前の文は消した）',
+        option('[at any time]', '1日のいつでも見られる', 'at any time で「いつでも」。of the day をつけると「1日のうちのいつでも」。', {
+          can: 'watch a movie [at any time] of the day',
+          first: 'I can watch a movie [at any time] of the day',
         }, { reason2: 'home2', close: 'homeClose' }),
         option('[stop]', '見たいときに止められる', 'when I want to の後ろの stop は言わなくてよい（to で止める）。', {
           can: '[stop] the movie when I want to',
@@ -361,9 +362,9 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         ALSO,
         expr('second', 'Second,', 'Second, ＋文', '「2つ目に」と、よいところをもう1つ足す', 'wg_signpost'),
       ], [
-        option('[cheaper]', '家で見るほうが安い', '（書き直す前の文は消した）', {
-          also: '（書き直す前の文は消した）',
-          second: '（書き直す前の文は消した）',
+        option('[cheaper]', '出かけるより安い', 'cheaper は cheap の比較級。than going out は「出かけることより」。', {
+          also: 'it is [cheaper] than going out',
+          second: 'it is [cheaper] than going out',
         }),
         option('[my own snacks]', '自分のお菓子を食べられる', 'my own で「自分自身の」。there は「そこで（家で）」。', {
           also: 'I can eat [my own snacks] there',
@@ -387,20 +388,20 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     title: '写真家の友達をどこへ案内する？',
     emoji: '📷',
     scene: '英語のグリーン先生の友達（アメリカの写真家）が春に滋賀県へ来ます。写真をとるのによい場所を先生に聞かれました。',
-    question: '（書き直す前の文は消した）',
+    question: 'I would like to show her a beautiful place for her photos. Where should we go?',
     task: 'あなた自身の考えとその理由を15語以上35語以内の英語で書く。',
     wordRange: [15, 35],
     rubric: ['連れて行く場所を勧めた', 'そこで見られるものを書いた', '一言をそえた'],
     plans: [
       plan('勧める場所→見られるもの→結び', '見られるものを書き、最後に相手への一言で結ぶ', ['place', 'see', 'end'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'You should visit Omihachiman with your friend. You can walk along a canal with old houses on both sides. I am sure that she will love the view.',
+        'I think Omihachiman is a good place to take pictures. She can take pictures of the boats on the old canal. I hope she will enjoy her visit to Shiga.',
+        'You should visit Hikone Castle with your friend. You can see cherry blossoms around the castle in spring. I am sure that she will enjoy her visit to Shiga.',
       ]),
       plan('勧める場所→見られるもの→アドバイス', '見られるものを書き、最後にいつ行くとよいかを助言する', ['place', 'see', 'tip'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'You should visit Omihachiman with your friend. You can walk along a canal with old houses on both sides. She should go there early in the morning.',
+        'I think Omihachiman is a good place to take pictures. She can take pictures of the boats on the old canal. It is a good idea to go there on a sunny day.',
+        'You should visit Hikone Castle with your friend. You can see cherry blossoms around the castle in spring. She should go there on a sunny day.',
       ]),
     ],
     start: 'place',
@@ -409,16 +410,16 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('should', 'You should', 'You should ＋動詞', 'should で「〜するとよい」と相手に勧める', 'wg_should_advice'),
         I_THINK,
       ], [
-        option('[Omihachiman]', '近江八幡（おうみはちまん）', '（書き直す前の文は消した）', {
-          should: '（書き直す前の文は消した）',
+        option('[Omihachiman]', '近江八幡（おうみはちまん）', 'visit A with 人 で「人とAを訪れる」。a good place to take pictures で「写真をとるのによい場所」。', {
+          should: 'visit [Omihachiman] with your friend',
           think: '[Omihachiman] is a good place to take pictures',
         }, 'omi'),
-        option('[Hikone Castle]', '彦根城（ひこねじょう）', '（書き直す前の文は消した）', {
-          should: '（書き直す前の文は消した）',
+        option('[Hikone Castle]', '彦根城（ひこねじょう）', '城の名前は大文字で書き始める。visit A with 人 で「人とAを訪れる」。', {
+          should: 'visit [Hikone Castle] with your friend',
           think: '[Hikone Castle] is a good place to take pictures',
         }, 'hikone'),
         option('[Lake Biwa]', '琵琶湖（びわこ）', '湖の名前は Lake のあとに名前を続ける。', {
-          should: '（書き直す前の文は消した）',
+          should: 'visit [Lake Biwa] with your friend',
           think: '[Lake Biwa] is a good place to take pictures',
         }, 'biwa'),
       ]),
@@ -426,9 +427,9 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('you', 'You can', 'You can ＋動詞', '相手（先生）を主語にして、そこでできることを言う', 'wg_can'),
         expr('she', 'She can', 'She can ＋動詞', '写真家の友達を主語にして、そこでできることを言う', 'wg_can'),
       ], [
-        option('[old houses]', '（書き直す前の文は消した）', 'along the streets で「通りに沿って」。and で see と enjoy を並べる。', {
-          you: '（書き直す前の文は消した）',
-          she: '（書き直す前の文は消した）',
+        option('[old houses]', '両側に古い家が並ぶ水路ぞいを歩ける', 'walk along A で「Aにそって歩く」。canal は「水路」、on both sides は「両側に」。', {
+          you: 'walk along a canal with [old houses] on both sides',
+          she: 'walk along a canal with [old houses] on both sides',
         }, { end: 'end', tip: 'tip' }),
         option('[the boats]', '古い運河の舟の写真がとれる', 'take pictures of A で「Aの写真をとる」。canal は「運河」。', {
           you: 'take pictures of [the boats] on the old canal',
@@ -465,7 +466,7 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('sure', 'I am sure that', 'I am sure that ＋文', '「きっと〜だと思う」と、自信をもって言う', 'wg_im_sure'),
         expr('hope', 'I hope', 'I hope ＋文', '「〜だといいな」と、相手への願いを言う', 'wg_email_closing'),
       ], [
-        option('[nice pictures]', 'よい写真がとれる', 'take pictures で「写真をとる」。nice は「すてきな」。', { sure: '（書き直す前の文は消した）', hope: '（書き直す前の文は消した）' }),
+        option('[the view]', '景色を気に入る', 'love は「とても気に入る」。view は「ながめ・景色」。', { sure: 'she will love [the view]', hope: 'she will love [the view]' }),
         option('[her visit]', '滞在を楽しむ', 'her visit to Shiga で「滋賀への訪問」。enjoy は「楽しむ」。', { sure: 'she will enjoy [her visit] to Shiga', hope: 'she will enjoy [her visit] to Shiga' }),
       ]),
       tip: node('tip', 'アドバイス', 'アドバイスをどう書き出す？', 'いつ行くとよいか選ぼう', [
@@ -485,20 +486,20 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     title: 'お祭りを知らせるならポスター？動画？',
     emoji: '🪁',
     scene: '鈴さんが地元の大凧（おおだこ）合戦を発表し、「多くの人にお祭りを紹介したい。紙のポスターを描くか、お祭りの動画を作るか、どちらがよいと思う？」と問いかけました。',
-    question: '（書き直す前の文は消した）',
+    question: 'Which idea do you like better?',
     task: '2つのアイデアのどちらかを選び、あなたの考えとその理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['どちらのアイデアかを書いた', 'それで人に伝わる理由を書いた'],
     plans: [
       plan('答え→理由→見る人', 'よいところを書き、見る人がどうなるかで結ぶ', ['idea', 'reason1', 'reason2'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'I think making posters is better. We can put them up at stations and schools. People who are busy can notice them, too.',
+        'We should make posters for the festival. It is easy to draw the big kites on the posters. So people who cannot read Japanese can understand them, too.',
+        'I think making festival videos is better. We can show the big kites moving in the videos. People who watch them will want to visit the festival.',
       ]),
       plan('答え→理由→見る人→結び', '見る人のことのあとに、お祭りへの願いを足す', ['idea', 'reason1', 'reason2', 'close'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'I think making posters is better. We can put them up at stations and schools. People who are busy can notice them, too. I hope many people will come to the festival.',
+        'We should make posters for the festival. It is easy to draw the big kites on the posters. So people who cannot read Japanese can understand them, too. Then more people will know about it.',
+        'I think making festival videos is better. We can show the big kites moving in the videos. People who watch them will want to visit the festival. I hope more people will know about it.',
       ]),
     ],
     start: 'idea',
@@ -507,9 +508,9 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         I_THINK,
         expr('should', 'We should', 'We should ＋動詞', 'should で「〜するとよい」と、自分たちの行動として勧める', 'wg_should_advice'),
       ], [
-        option('[drawing paper posters]', '（書き直す前の文は消した）', '（書き直す前の文は消した）', {
-          think: '（書き直す前の文は消した）',
-          should: '（書き直す前の文は消した）',
+        option('[making posters]', 'ポスターを作るのがよい', 'making posters（ポスターを作ること）は1つのことなので is。better は good の比較級。', {
+          think: '[making posters] is better',
+          should: '[make posters] for the festival',
         }, 'poster1'),
         option('[making festival videos]', 'お祭りの動画を作るのがよい', 'making festival videos（動画を作ること）は1つのことなので is。better は good の比較級。', {
           think: '[making festival videos] is better',
@@ -520,9 +521,9 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('can', 'We can', 'We can ＋動詞', '「〜できる」と、自分たちにできることを言う', 'wg_can'),
         expr('easy', 'It is easy to', 'It is easy to ＋動詞', 'It is ... to ～ で「～するのは簡単だ」と言う', 'wg_it_to'),
       ], [
-        option('[stations]', '駅や店に貼れる', 'put A in B で「AをBに置く・貼る」。', {
-          can: ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
-          easy: ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
+        option('[stations]', '駅や学校に貼れる', 'put A up で「Aを貼る」。them は posters を指す。', {
+          can: ['put them up at [stations] and schools', 'put them up at schools and [stations]'],
+          easy: ['put them up at [stations] and schools', 'put them up at schools and [stations]'],
         }, 'poster2'),
         option('[the big kites]', '大きな凧（たこ）の絵をかける', 'draw は「絵をかく」。on the posters で「ポスターに」。', {
           can: 'draw [the big kites] on the posters',
@@ -533,9 +534,9 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('people', 'People', 'People ＋動詞', '見る人を主語にして、どうなるかを言う', 'wg_relative_clause'),
         expr('so', 'So', 'So ＋文', '前の文を受けて、「だから〜」と結果を言う', 'wg_reason_result'),
       ], [
-        option('[easily]', '（書き直す前の文は消した）', 'who visit there が人を後ろから説明する。easily は「簡単に」。', {
-          people: '（書き直す前の文は消した）',
-          so: '（書き直す前の文は消した）',
+        option('[notice]', 'いそがしい人も気づく', 'who are busy が人を後ろから説明する。notice は「気づく」。', {
+          people: 'who are busy can [notice] them, too',
+          so: 'people who are busy can [notice] them, too',
         }, { close: 'close' }),
         option('[every day]', '毎日たくさんの人が通る', 'walk past で「そばを通り過ぎる」。毎日のことなので現在形。', {
           people: 'walk past them [every day]',
@@ -612,20 +613,20 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     title: '留学生と参加するならどちらのツアー？',
     emoji: '🚌',
     scene: 'オーストラリアの生徒が町に来ます。案内に英語の説明がないお寺をめぐる「市内バスツアー」と、農家の人とジャム作りをする「農場ツアー」のどちらにいっしょに参加するか、話し合っています。',
-    question: '（書き直す前の文は消した）',
+    question: 'Which one should we choose, the City Bus Tour or the Farm Tour?',
     task: '2つのツアーからどちらか1つを選び、選んだツアーとその理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['どちらのツアーかを書いた', '留学生にとってのよさを理由にした'],
     plans: [
       plan('答え→理由→くわしく', '理由のあとに、留学生がどう楽しめるかをくわしく足す', ['claim', 'reason', 'more'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'The City Bus Tour is better. If we tell them about the temple in English, they will feel closer to our city.',
+        'The Farm Tour sounds like more fun because the students can learn to make jam from local fruit by asking the farmers questions in easy Japanese.',
+        'I think the City Bus Tour is better than the Farm Tour. This is because we can show them our city from the bus. So they will make good memories here.',
       ]),
       plan('答え→理由→呼びかけ', '理由のあとに、「いっしょに〜しよう」と呼びかけて結ぶ', ['claim', 'reason', 'close'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'The City Bus Tour is better because we can tell them about the temple in English. Let\'s be a good guide for them.',
+        'I want to join the City Bus Tour with them. If we show them our city from the bus, we will have a great time together.',
+        'I think the Farm Tour is better than the City Bus Tour. This is because the students can learn to make jam from local fruit. Let\'s make delicious jam with them.',
       ]),
     ],
     start: 'tour',
@@ -640,8 +641,8 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
           think: 'the [City Bus Tour] is better than the Farm Tour',
           want: 'join the [City Bus Tour] with them',
         }, 'bus1'),
-        option('[Farm Tour]', '（書き直す前の文は消した）', 'look ＋形容詞で「〜に見える」。exciting の比較級は more exciting。', {
-          the: '（書き直す前の文は消した）',
+        option('[Farm Tour]', '農場ツアーのほうが楽しそう', 'sound like A で「Aのように聞こえる・Aのようだ」。more fun で「もっと楽しいこと」。', {
+          the: '[Farm Tour] sounds like more fun',
           think: 'the [Farm Tour] is better than the City Bus Tour',
           want: 'join the [Farm Tour] with them',
         }, 'farm1'),
@@ -651,10 +652,10 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         THIS_IS_BECAUSE,
         expr('if', 'If', 'If ＋文, ＋文', '「もし〜すれば、…」と、条件と結果を1文で言う', 'wg_condition'),
       ], [
-        option('[the temple\'s history]', '（書き直す前の文は消した）', '（書き直す前の文は消した）', {
-          because: ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
-          thisIs: ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
-          if: ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
+        option('[the temple]', 'お寺のことを英語で話せる', 'tell 人 about A で「人にAのことを話す」。If の文の中は未来のことでも現在形。', {
+          because: 'we can tell them about [the temple] {in English}',
+          thisIs: 'we can tell them about [the temple] {in English}',
+          if: ['we tell them about [the temple] {in English}', 'we tell them {in English} about [the temple]'],
         }, { more: 'busHistory', close: 'busClose' }),
         option('[our city]', '自分たちの町を見せられる', 'show 人 物 で「人に物を見せる」。from the bus は「バスから」。', {
           because: 'we can show them [our city] from the bus',
@@ -662,17 +663,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
           if: 'we show them [our city] from the bus',
         }, { more: 'busCity', close: 'busClose' }),
       ]),
-      busHistory: node('more', 'くわしく', 'くわしくをどう書き出す？', '（書き直す前の文は消した）', [
+      busHistory: node('more', 'くわしく', 'くわしくをどう書き出す？', '話すと留学生がどうなるかを選ぼう', [
         expr('willIf', 'they will', ', they will ＋動詞（If の文に続ける）', 'If ～ の文にコンマで続けて、「そうすれば〜するだろう」と結果を言う', 'wg_condition', ', ', ['if']),
         expr('canIf', 'they can', ', they can ＋動詞（If の文に続ける）', 'If ～ の文にコンマで続けて、「そうすれば〜できる」と結果を言う', 'wg_condition', ', ', ['if']),
         expr('so', 'So', 'So ＋文', '前に書いた理由から、「だから〜」と結果を言う', 'wg_reason_result', '', ['because', 'thisIs']),
         expr('hope', 'I hope', 'I hope ＋文', '「〜だといいな」と、留学生への願いを足す', 'wg_email_closing', '', ['because', 'thisIs']),
       ], [
-        option('[feel happy]', '（書き直す前の文は消した）', 'will の後ろに understand と feel の2つの原形を and で並べる。', {
-          willIf: '（書き直す前の文は消した）',
-          canIf: '（書き直す前の文は消した）',
-          so: '（書き直す前の文は消した）',
-          hope: '（書き直す前の文は消した）',
+        option('[feel closer]', '町を身近に感じる', 'feel ＋形容詞で「〜と感じる」。closer は close（近い・身近な）の比較級。', {
+          willIf: '[feel closer] to our city',
+          canIf: '[feel closer] to our city',
+          so: 'they will [feel closer] to our city',
+          hope: 'they will [feel closer] to our city',
         }),
         option('[Japanese culture]', '日本の文化をもっと知る', 'learn about A で「Aについて学ぶ」。more は「もっと」。', {
           willIf: 'learn more about [Japanese culture]',
@@ -710,10 +711,10 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         option('[together]', 'いっしょに楽しい時間を過ごす', 'have a great time で「とても楽しく過ごす」。together は「いっしょに」。', { lets: 'have a great time [together]', want: 'have a great time [together]', weCan: 'have a great time [together]', weWill: 'have a great time [together]' }),
       ]),
       farm1: node('reason', '理由', '理由をどう書き出す？', '農場ツアーを選ぶ理由を選ぼう', [BECAUSE, THIS_IS_BECAUSE, REASON_IS], [
-        option('[learning]', '（書き直す前の文は消した）', 'enjoy の後ろは動名詞 learning。how to cook で「作り方」。', {
-          because: '（書き直す前の文は消した）',
-          thisIs: '（書き直す前の文は消した）',
-          reasonIs: '（書き直す前の文は消した）',
+        option('[learn]', '地元のくだものでジャムを作れるようになる', 'learn to do で「〜できるようになる」。from local fruit は「地元のくだものから」。', {
+          because: 'the students can [learn] to make jam from local fruit',
+          thisIs: 'the students can [learn] to make jam from local fruit',
+          reasonIs: 'the students can [learn] to make jam from local fruit',
         }, { more: 'farmHow', close: 'farmClose' }),
         option('[fresh fruit]', '新鮮な果物を食べられる', 'at the farm は「農場で」。fresh は「新鮮な」。', {
           because: ['they can eat [fresh fruit] at the farm', 'at the farm they can eat [fresh fruit]'],
@@ -725,9 +726,9 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('by', 'by', 'by ＋ -ing（前の文に続ける）', '前の文に続けて、「〜することで」とやり方を言う', 'wg_by_ing', ' '),
         expr('can', 'They can', 'They can ＋動詞', '文を分けて、留学生にできることを言う', 'wg_can'),
       ], [
-        option('[communicating]', '（書き直す前の文は消した）', 'communicate with A で「Aと話をする・やりとりする」。', {
-          by: ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
-          can: ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
+        option('[asking]', '農家の人にやさしい日本語で質問して', 'ask 人 questions で「人に質問する」。in easy Japanese は「やさしい日本語で」。', {
+          by: '[asking] the farmers questions in easy Japanese',
+          can: 'learn it by [asking] the farmers questions in easy Japanese',
         }),
         option('[together]', '私たちといっしょに作りながら', 'together with us は「私たちといっしょに」。it はジャムを指す。', {
           by: 'making it [together] with us',
@@ -764,20 +765,20 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     title: '和紙の体験はどちらにする？',
     emoji: '📜',
     scene: 'フランスから来る生徒と和紙を使う体験をします。亜希（あき）さんは「和紙のブックカバー作り」、俊（しゅん）さんは「和紙に書道」を提案しました。',
-    question: '（書き直す前の文は消した）',
+    question: 'Which activity should we choose?',
     task: '2つのアイデアからどちらか1つを選び、選んだアイデアとその理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['どちらのアイデアかを書いた', '和紙のよさに結びつく理由を書いた'],
     plans: [
       plan('答え→理由→くわしく', '理由のあとに、そのよさをくわしく足す', ['claim', 'reason', 'more'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'Making washi book jackets is better because we can protect our books with them at school and choose beautiful colors of washi for them.',
+        'I think trying shodo on washi is more fun. We can learn how washi is different from other paper by moving a writing brush slowly across it.',
+        'I think making washi book jackets is better. This is because the students can take home what they make and remember Japan when they see them.',
       ]),
       plan('答え→理由→結び', '理由のあとに、フランスの生徒にとってどうなるかで結ぶ', ['claim', 'reason', 'close'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'Making washi book jackets is better because we can protect our books with them at school. I am sure that the students from France will enjoy it.',
+        'We should make washi book jackets with them. The reason is that the students can take home what they make. So it will be a good memory for them.',
+        'I think trying shodo on washi is more fun because we can learn how washi is different from other paper. I hope the students from France will enjoy it.',
       ]),
     ],
     start: 'idea',
@@ -792,17 +793,17 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
           think: '[making washi book jackets] is better',
           should: '[make washi book jackets] with them',
         }, 'jacket1'),
-        option('[trying shodo on washi]', '和紙に書道がよい', '動名詞の trying shodo on washi（和紙に書道をすること）は1つの活動なので is。', {
-          subject: '（書き直す前の文は消した）',
-          think: '（書き直す前の文は消した）',
+        option('[trying shodo on washi]', '和紙に書道がよい', '動名詞の trying shodo on washi（和紙に書道をすること）は1つの活動なので is。more fun は「もっと楽しい」。', {
+          subject: '[Trying shodo on washi] is more fun',
+          think: '[trying shodo on washi] is more fun',
           should: '[try shodo on washi] with them',
         }, 'shodo1'),
       ]),
       jacket1: node('reason', '理由', '理由をどう書き出す？', 'ブックカバーを選ぶ理由を選ぼう', [BECAUSE, THIS_IS_BECAUSE, REASON_IS], [
-        option('[for a long time]', '長く使える', 'them は book jackets。for a long time で「長い間」。', {
-          because: '（書き直す前の文は消した）',
-          thisIs: '（書き直す前の文は消した）',
-          reasonIs: '（書き直す前の文は消した）',
+        option('[our books]', '学校で本を守れる', 'protect A with B で「BでAを守る」。them は book jackets。', {
+          because: 'we can protect [our books] with them at school',
+          thisIs: 'we can protect [our books] with them at school',
+          reasonIs: 'we can protect [our books] with them at school',
         }, { more: 'jacket2', close: 'close' }),
         option('[take home]', '作ったものを持って帰れる', 'what they make で「彼らが作るもの」。take home は「持ち帰る」。', {
           because: 'the students can [take home] what they make',
@@ -814,9 +815,9 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('and', 'and', 'and ＋動詞（前の文に続ける）', '前の文の can に続けて、もう1つできることを並べる', 'wg_and_but', ' '),
         ALSO,
       ], [
-        option('[our favorite color]', '（書き直す前の文は消した）', 'with A で「Aを使って」。favorite は「いちばん好きな」。', {
-          and: '（書き直す前の文は消した）',
-          also: '（書き直す前の文は消した）',
+        option('[beautiful colors]', 'きれいな色の和紙を選べる', 'choose A for B で「BのためにAを選ぶ」。them は book jackets。', {
+          and: 'choose [beautiful colors] of washi for them',
+          also: 'we can choose [beautiful colors] of washi for them',
         }),
         option('[every day]', '本を読むときに毎日使える', 'when they read books で「本を読むとき」。every day は「毎日」。', {
           and: 'use them [every day] when we read books',
@@ -841,10 +842,10 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         BECAUSE,
         THIS_IS_BECAUSE,
       ], [
-        option('[the unique texture]', '（書き直す前の文は消した）', 'texture は「手ざわり・質感」。unique は「独特の」。', {
-          weCan: '（書き直す前の文は消した）',
-          because: '（書き直す前の文は消した）',
-          thisIs: '（書き直す前の文は消した）',
+        option('[different]', '和紙がほかの紙とどうちがうかを学べる', 'be different from A で「Aとちがう」。how の後ろは「主語＋動詞」の順。', {
+          weCan: 'learn how washi is [different] from other paper',
+          because: 'we can learn how washi is [different] from other paper',
+          thisIs: 'we can learn how washi is [different] from other paper',
         }, { more: 'shodo2', close: 'close' }),
         option('[kanji]', '好きな漢字を書ける', 'kanji we like で「好きな漢字」。we like が前の名詞を説明する。', {
           weCan: 'write [kanji] we like',
@@ -856,9 +857,9 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('by', 'by', 'by ＋ -ing（前の文に続ける）', '前の文に続けて、「〜することで」とやり方を言う', 'wg_by_ing', ' '),
         ALSO,
       ], [
-        option('[a writing brush]', '筆で文字を書いて', 'with a writing brush は「筆で」。on it は「それ（和紙）に」。', {
-          by: '（書き直す前の文は消した）',
-          also: '（書き直す前の文は消した）',
+        option('[a writing brush]', '筆をゆっくり動かして', 'move は「動かす」。slowly は「ゆっくり」、across it は「その上を（はしからはしへ）」。', {
+          by: ['moving [a writing brush] slowly across it', 'slowly moving [a writing brush] across it'],
+          also: ['we can move [a writing brush] slowly across it', 'we can slowly move [a writing brush] across it'],
         }),
         option('[ink]', '墨がにじむのを見て', 'watch A spread で「Aが広がるのを見る」。', {
           by: 'watching the [ink] spread on it',
@@ -904,20 +905,20 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
     title: '宅配便を受け取るよい方法は？',
     emoji: '📦',
     scene: '授業で、宅配便の再配達が多くて運転手の仕事が大変なことを学びました。再配達の予定を運転手に伝える方法や、駅やスーパーの宅配ロッカーで受け取る方法があります。',
-    question: '（書き直す前の文は消した）',
+    question: 'How should we receive our packages from now on?',
     task: '荷物の受け取り方についてのあなたの考えと、その理由を20語以上の英語で書く。',
     wordRange: [20, 40],
     rubric: ['よいと思う受け取り方を書いた', 'その方法で何がよくなるかを書いた'],
     plans: [
       plan('考え→やり方→結果', 'やり方を書き、それで何がよくなるかで結ぶ', ['claim', 'reason', 'result'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'I think we can use the re-delivery system much better than now. If we let drivers know our plans early, we can cut the number of wasted trips.',
+        'We should use the re-delivery system in a better way. When we choose the time when we are at home, we can let drivers come only once.',
+        'I think using delivery lockers is the easiest way to receive packages. We can go there when we are free and we don\'t have to wait at home.',
       ]),
       plan('考え→やり方→結果→まとめ', '結果のあとに、だれのためになるかをまとめる', ['claim', 'reason', 'result', 'close'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'I think we can use the re-delivery system much better than now. If we let drivers know our plans early, we can cut the number of wasted trips. This will help both drivers and us.',
+        'We should use the re-delivery system in a better way. When we choose the time when we are at home, we can let drivers come only once. I hope this will be good for the environment, too.',
+        'I think using delivery lockers is the easiest way to receive packages. We can go there when we are free and we don\'t have to wait at home. This will be good for the environment, too.',
       ]),
     ],
     start: 'way',
@@ -926,12 +927,12 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         I_THINK,
         expr('should', 'We should', 'We should ＋動詞', 'should で「〜するとよい」と、みんなの行動として勧める', 'wg_should_advice'),
       ], [
-        option('[the re-delivery system]', '再配達の仕組みを使う', '（書き直す前の文は消した）', {
-          think: '（書き直す前の文は消した）',
+        option('[the re-delivery system]', '再配達の仕組みを使う', 'much better は「ずっとよく」（much が比較級を強める）。than now は「今より」。', {
+          think: 'we can use [the re-delivery system] much better than now',
           should: 'use [the re-delivery system] in a better way',
         }, 'redelivery'),
-        option('[delivery lockers]', '宅配ロッカーを使う', '（書き直す前の文は消した）', {
-          think: '（書き直す前の文は消した）',
+        option('[delivery lockers]', '宅配ロッカーを使う', 'using delivery lockers（宅配ロッカーを使うこと）が主語。the easiest は easy の最上級。', {
+          think: 'using [delivery lockers] is the easiest way to receive packages',
           should: 'use [delivery lockers] to get packages',
         }, 'locker'),
       ]),
@@ -939,9 +940,9 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('if', 'If', 'If ＋文,（もし〜すれば）', '「もし〜すれば」と、条件を先に言う。次に結果を続ける', 'wg_condition'),
         expr('when', 'When', 'When ＋文,（〜するとき）', '「〜するとき」と、場面を先に言う。次に結果を続ける', 'wg_when_clause'),
       ], [
-        option('[our re-delivery plan]', '再配達の予定を運転手に伝える', 'tell A to 人 で「人にAを伝える」。If や When の文の中は現在形。', {
-          if: '（書き直す前の文は消した）',
-          when: '（書き直す前の文は消した）',
+        option('[our plans]', '家にいる予定を運転手に早めに知らせる', 'let 人 know A で「人にAを知らせる」。If や When の文の中は現在形。', {
+          if: 'we let drivers know [our plans] early',
+          when: 'we let drivers know [our plans] early',
         }, 'redeliveryResult'),
         option('[the time]', '家にいる時間を選ぶ', 'the time when ... で「〜する時間」。If や When の文の中は現在形。', {
           if: 'we choose [the time] when we are at home',
@@ -952,7 +953,7 @@ export const HIGH_SCHOOL_WRITING_THEMES = [
         expr('weCan', 'we can', ', we can ＋動詞', '前の If・When の文にコンマで続けて、「〜できる」と結果を言う', 'wg_condition', ', '),
         expr('itWill', 'it will', ', it will ＋動詞', '前の文のことを it で受けて、「それが〜する」と結果を言う', 'wg_condition', ', '),
       ], [
-        option('[less]', '再配達を減らせる', 'make A less で「Aを少なくする」。', { weCan: '（書き直す前の文は消した）', itWill: '（書き直す前の文は消した）' }, { close: 'close' }),
+        option('[wasted trips]', 'むだな配達を減らせる', 'cut は「減らす」。the number of A で「Aの数」、wasted は「むだになった」。', { weCan: 'cut the number of [wasted trips]', itWill: 'cut the number of [wasted trips]' }, { close: 'close' }),
         option('[only once]', '運転手は1回来るだけでよい', 'let 人 動詞の原形 で「人に〜させてあげる」。only once は「一度だけ」。', {
           weCan: 'let drivers come [only once]',
           itWill: 'let drivers come [only once]',

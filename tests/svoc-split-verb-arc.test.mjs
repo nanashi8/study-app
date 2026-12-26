@@ -21,9 +21,10 @@ test('pairs-all-decided: 構造台帳の全文の、同じ節で続く V の組�
   assert.deepEqual(ledger, JSON.parse(JSON.stringify(ledgerFromSurvey(survey))),
     '構造台帳か決め方が変わった。変わった組を読んで node scripts/svoc-split-verb-arcs.mjs で書き直す')
   // 2026-12-16 着手時：3,201文・1,588組・つなぐ399組。
-  assert.equal(survey.sentences, 3201)
-  assert.equal(survey.pairs.length, 1588)
-  assert.equal(survey.pairs.filter((pair) => pair.link).length, 399)
+  // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
+  assert.equal(survey.sentences, 3201 - 5)
+  assert.equal(survey.pairs.length, 1588 + 8)
+  assert.equal(survey.pairs.filter((pair) => pair.link).length, 399 + 3)
   for (const pair of survey.pairs) assert.ok(ledger.reasons[pair.reason], `${pair.sentence}：理由 ${pair.reason} の説明がない`)
 })
 
@@ -42,7 +43,7 @@ test('pairs-all-decided: 分かれた V はつなぎ、別の動詞・別の節�
     ['lit_en_moby_dick_water_gazers#45', 'did', 'deliberate'],
     ['lit_en_ryecroft_spring#79', 'will', 'serve'],
     ['lit_en_ryecroft_spring#66', 'did', 'say'],
-    ['wt_pre2_technology_japan#19', 'do', 'think'],
+    ['wt_4_festival_ad#19', 'do', 'like'],
   ]) assert.equal(find(sentence, from, to).link, true, `${sentence} ${from} … ${to}`)
   // つながない：and でつないだ別の動詞・意味の終わった V・別の節
   for (const [sentence, from, to, reason] of [
@@ -50,7 +51,7 @@ test('pairs-all-decided: 分かれた V はつなぎ、別の動詞・別の節�
     ['p_4_library_event#2', 'can listen', 'make', 'main-verb'],
     ['lit_en_alice_rabbit_hole#63', 'was', 'was', 'two-subjects'],
     ['lit_en_tale_two_cities_times#3', 'were', 'were', 'two-subjects'],
-    ['wt_4_festival_ad#17', 'to do', 'drawing', 'main-verb'],
+    ['p_1_collective_memory#20', 'to collect', 'to describe', 'main-verb'],
   ]) {
     const pair = find(sentence, from, to)
     assert.equal(pair.link, false, `${sentence} ${from} … ${to}`)

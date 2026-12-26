@@ -243,9 +243,9 @@ export default [
     lit: 'Now I know=今は私は知っています / several ways=いくつかの方法を / to receive=受け取る / packages,=荷物を / and I’ll pick=そして私は選びます / the one=もの（方法）を / that fits=合う / each time.=そのたびに',
     st: '[M Now] [S I] [V know] [O several ways {to:形容詞>several ways| [V to receive] [O packages]}], [接 and] [S I] [V ’ll pick] [O the one {関係>the one| [S that] [V fits]}] [M each time].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[S We] [V learned] [O a lot of things {前| about {動名詞| [V using] [O the re-delivery system]}}] [M {前| through these classes}].',
+  wr('How should we receive our packages from now on?', {
+    ja: 'これから、私たちは荷物をどうやって受け取ればよいでしょうか。',
+    lit: 'How=どうやって / should we receive=私たちは受け取るべきですか / our packages=荷物を / from now on?=これから',
+    st: '[M How] [V should] [S we] [V receive] [O our packages] [M from now on]?',
   }),
 ]

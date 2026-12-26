@@ -61,7 +61,7 @@ export const ENGLISH_QUESTION_MARKS = Object.freeze({
   "ifitcomefromonhighwithwhatdecencydoyoufretandfumebecauseitisnotpaidforinheavycash": [[22, "?"]],
   "whatwillitservemetopretendavirtueofwhichiamincapable": [[13, "?"]],
   "haveyoueverheardoftsukumogami": [[5, "?"]],
-  "whatisanimportantthingtoyou": [[6, "?"]],
+  "whichofyourthingsisthemostimportanttoyou": [[9, "?"]],
   "doyoueverthinkaboutthefoodonyourtable": [[9, "?"]],
   "wherewasitgrownandhowdiditgettoyou": [[10, "?"]],
   "whatdoyouthink": [[3, "?"]],

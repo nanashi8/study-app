@@ -77,24 +77,19 @@ export default [
     lit: 'Countries=国は / that want=望む / to stay at the top=上位にいつづけることを / must keep investing=投資しつづけなければなりません / in people, research, and new ideas,=人、研究、新しいアイデアに / and they must find=そして見つけなければなりません / products and services=製品やサービスを / that the rest of the world=世界のほかの国々が / needs.=必要とする',
     st: '[S Countries {関係>Countries| [S that] [V want] [O {to:名詞| [V to stay] [M {前| at the top}]}]}] [V must keep] [O {動名詞| [V investing] [M {前| in {並列| people, | research, | and new ideas}}]}], [接 and] [S they] [V must find] [O {並列| products | and services} {関係>services| [O that] [S the rest {前| of the world}] [V needs]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '次の問いに対する答えを60語以内で書きなさい。',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Write] [O a response {前| to the following question}] [M {前| within 60 words}].',
+  wr('Answer the question in 60 words or less.', {
+    ja: 'その問いに、60語以内で答えなさい。',
+    lit: 'Answer=答えなさい / the question=その問いに / in 60 words or less.=60語以内で',
+    st: '[V Answer] [O the question] [M {前| in {並列| 60 words | or less}}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Be] [C sure] [M {to:副詞(形容詞)| [M not] [V to copy] [M directly] [M {前| from the text}]}].',
+  wr('Use your own words instead of copying the text.', {
+    ja: '本文を写さずに、自分の言葉を使いなさい。',
+    lit: 'Use=使いなさい / your own words=自分の言葉を / instead of copying=写す代わりに / the text.=本文を',
+    st: '[V Use] [O your own words] [M {前| instead of {動名詞| [V copying] [O the text]}}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'この問いは、英語を使って考え、自分の考えを表す力を試すものです。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S This question] [V is testing] [O your skills {to:形容詞>your skills| [V to think] [接 and] [V express] [O your ideas] [M {分詞構文:付帯状況| [V using] [O English]}]}].',
-  }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[M {前| As a young person}], [S which technological {並列| product | or service}] [V do] [S you] [V think] [V can help] [O Japan] [C {原形| [V recover] [M {前| as a leading global competitor}]}]?',
+  wr('From a young person’s point of view, what product or service could make Japan a leader in technology again?', {
+    ja: '若い人の立場から見て、どんな製品やサービスが、日本をもう一度技術の先頭に立たせることができるでしょうか。',
+    lit: 'From a young person’s point of view,=若い人の立場から見て / what product or service=どんな製品やサービスが / could make=することができるでしょうか / Japan=日本を / a leader=先頭に立つ国に / in technology=技術で / again?=もう一度',
+    st: '[M {前| From a young person’s point of view}], [S what {並列| product | or service}] [V could make] [O Japan] [C a leader {前| in technology}] [M again]?',
   }),
 ]

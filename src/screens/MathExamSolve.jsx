@@ -29,6 +29,11 @@ import { StudyMixEmptyNotice, currentStudyMixShare, useStudyMixRebuild } from '.
 import { QuestionSessionControls, useIndexedSessionState } from '../components/QuestionSessionControls.jsx'
 import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { ExamReference } from '../components/ExamReference.jsx'
+import { MATH_REFERENCE_RANGES } from '../data/exam-references/math.js'
+import { expandReferenceRanges } from '../lib/examReferences.js'
+
+const REFERENCES = expandReferenceRanges(MATH_REFERENCE_RANGES, '-')
 
 // 数学の入試演習。手で計算せずに、計算の経過を1行ずつ穴埋めして解く（lib/mathWork.js）。
 // 行ごとの考え方（なぜその操作をするのか）は、ヒントボタンを押したときだけ開く。最後の行が解答欄の答えになる。
@@ -284,6 +289,7 @@ export function MathExamSolveScreen() {
           {revealIdentity && pattern && (
             <p className="mt-2 text-[11px] font-extrabold text-ink/50" data-math-exam-pattern>{`型：${pattern.title}`}</p>
           )}
+          <ExamReference name={REFERENCES.get(problem.id)} className="mt-1" />
           {shownPrevious && (
             <p className="mt-1 text-[11px] font-bold text-ink/45" data-math-exam-previous>
               {`前回：${MATH_EXAM_RESULTS[shownPrevious.result].label}`}

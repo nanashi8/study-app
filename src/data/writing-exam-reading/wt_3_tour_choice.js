@@ -188,9 +188,9 @@ export default [
     lit: 'Let’s think=考えましょう / about what we can do=私たちが何をできるかについて / for them.=彼らのために',
     st: '[V Let’s think] [M {前| about {疑問詞節| [O what] [S we] [V can do] [M {前| for them}]}}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '市内バスツアーと農場ツアーでは、どちらに参加するのがよいでしょうか。',
-    lit: '（書き直す前の文は消した）',
-    st: '（書き直す前の文は消した）',
+  wr('Which one should we choose, the City Bus Tour or the Farm Tour?', {
+    ja: '市内バスツアーと農場ツアーの、どちらを選べばよいでしょうか。',
+    lit: 'Which one=どちらを / should we choose,=私たちは選ぶべきですか / the City Bus Tour=市内バスツアー / or the Farm Tour?=または農場ツアー',
+    st: '[O Which one] [V should] [S we] [V choose], [独 {並列| the City Bus Tour | or the Farm Tour}]?',
   }),
 ]

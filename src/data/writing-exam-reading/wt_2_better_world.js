@@ -2,14 +2,19 @@
 import { wr } from './entry.js'
 
 export default [
-  wr('（書き直す前の文は消した）', {
-    ja: '世界をもっと住みよい場所にするためにできることを1つ説明する段落を、英語で書きなさい。',
-    lit: '（書き直す前の文は消した）',
-    st: '[M {前| In English}], [V write] [O a paragraph {現在分詞>a paragraph| [V explaining] [O one thing {関係>one thing| [S that] [V could be done] [M {to:副詞(目的)| [V to make] [O the world] [C a better place {to:形容詞>a better place| [V to live in]}]}]}]}].',
+  wr('What is one thing that would make the world better for everyone?', {
+    ja: '世界をみんなにとってもっとよくすることを1つ挙げるなら、それは何ですか。',
+    lit: 'What is one thing=1つのことは何ですか / that would make=するだろう / the world=世界を / better=もっとよく / for everyone?=みんなにとって',
+    st: '[C What] [V is] [S one thing {関係>one thing| [S that] [V would make] [O the world] [C better] [M {前| for everyone}]}]?',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '自分の主張をまとめた文で始め、そのあとに裏づけとなる点を続け、最後の文で締めくくりなさい。',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Begin] [M {前| with a statement {現在分詞>a statement| [V summarizing] [O your main argument]}}], [M {分詞構文:付帯状況| [V followed] [M {前| by supporting points}]}], [接 and] [V conclude] [M {前| with a final sentence}].',
+  wr('Write one paragraph in English.', {
+    ja: '英語で1つの段落を書きなさい。',
+    lit: 'Write=書きなさい / one paragraph=1つの段落を / in English.=英語で',
+    st: '[V Write] [O one paragraph] [M {前| in English}].',
+  }),
+  wr('Start with your main idea, support it with reasons or examples, and end with a closing sentence.', {
+    ja: 'いちばん言いたいことから始め、理由や例でそれを支え、しめくくりの文で終えなさい。',
+    lit: 'Start=始めなさい / with your main idea,=いちばん言いたいことから / support it=それを支えなさい / with reasons or examples,=理由や例で / and end=そして終えなさい / with a closing sentence.=しめくくりの文で',
+    st: '[V Start] [M {前| with your main idea}], [V support] [O it] [M {前| with {並列| reasons | or examples}}], [接 and] [V end] [M {前| with a closing sentence}].',
   }),
 ]

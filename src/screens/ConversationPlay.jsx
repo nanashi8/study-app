@@ -40,6 +40,8 @@ import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { Button, ProgressBar, cx } from '../components/ui.jsx'
 import { ArrowRight, ChevronDown } from '../components/Icons.jsx'
 import { conversationPersonLabel, conversationSessionTitle } from './Conversation.jsx'
+import { ExamReference } from '../components/ExamReference.jsx'
+import { CONVERSATION_REFERENCES } from '../data/exam-references/english.js'
 
 // 会話表現の会話の画面。せりふが上から積み上がり、下で3〜5つの言い方から選ぶ。
 // 選んだ言い方で相手の返事が変わり、惜しい・ちがう言い方でも、相手が会話を続けてくれる（lib/conversationStory.js）。
@@ -562,7 +564,12 @@ export function ConversationPlayScreen() {
         {lines.slice(0, visible).map(({ id, number, session: from, block }, index) => {
           const newest = index === visible - 1 ? { 'data-conversation-newest': true } : {}
           if (block.type === 'title') {
-            return <p key={id} {...newest} className="py-1 text-center text-xs font-extrabold text-brand-700" data-conversation-title>{block.ja}</p>
+            return (
+              <div key={id} {...newest} className="py-1 text-center">
+                <p className="text-xs font-extrabold text-brand-700" data-conversation-title>{block.ja}</p>
+                <ExamReference name={CONVERSATION_REFERENCES[from.episode]} className="mt-0.5" />
+              </div>
+            )
           }
           if (block.type === 'picked') {
             return (

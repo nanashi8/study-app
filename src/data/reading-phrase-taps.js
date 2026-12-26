@@ -816,7 +816,7 @@ export const READING_PHRASE_TAPS = Object.freeze({
     69: [[null,"old hunks","気むずかしい老人",[5,6]]],
     70: [["exam_idm_amount_to","amount to","結局〜に等しい・総額〜になる",[4,5]],[null,"New Testament","新約聖書",[14,15]]],
     71: [[null,"old hunks","気むずかしい老人",[19,20]]],
-    74: [["curr1900_idm_4_all_right","All right.","わかりました・大丈夫です",[27,28]],["curr_idm_3_either_a_or_b","either A or B","AかBのどちらか",[43,47]],["curr_idm_4_each_other","each other","お互いに",[67,68]]],
+    74: [["curr1900_idm_4_all_right","All right.","わかりました・大丈夫です",[27,28]],["curr_idm_3_either_a_or_b","either A or B","AかBのどちらか",[43,47]],["curr_idm_4_each_other","each other","お互いに",[67,68]],[null,"point of view","面",[49,50,51]]],
     75: [["curr1900_idm_2_make_a_point_of_doing","make a point of doing","必ず〜するようにする",[11,12,13,14]],["exam_idm_pay_for","pay for","〜の代金を払う",[15,17]],["curr_idm_3_hear_of","hear of","〜のことを聞く・存在を知る",[31,32]]],
     76: [["curr_idm_pre2_on_the_contrary","on the contrary","それどころか・反対に",[0,1,2]]],
     77: [["syn_there_is","there is / are ~","〜がある／いる",[1,2]],["curr_idm_4_between_a_and_b","between A and B","AとBの間に",[9,11]]],
@@ -1873,14 +1873,13 @@ export const READING_PHRASE_TAPS = Object.freeze({
     25: [["curr_idm_4_in_time","in time","間に合って",[4,5]],["idm_depend_on","depend on","〜に頼る・〜による",[7,8]]],
   },
   "writing:wt_1_business_npo": {
-    3: [[null,"non-profit organization","非営利団体",[10,11]]],
+    2: [[null,"non-profit organization","非営利団体",[9,10]]],
   },
   "writing:wt_1_young_politics": {
-    5: [[null,"young people","若者",[6,7]]],
-    7: [[null,"young people","若者",[1,2]]],
-    8: [[null,"young people","若者",[5,6]]],
-    11: [[null,"young Japanese people","日本の若者",[7,8,9]]],
-    12: [[null,"young people","若者",[14,15]]],
+    4: [[null,"young people","若者",[3,4]]],
+    6: [[null,"young people","若者",[4,5]]],
+    8: [[null,"young people","若者",[11,12]]],
+    9: [[null,"young people","若者",[10,11]]],
   },
   "writing:wt_2_inbound_tourism": {
     2: [[null,"international tourism","海外旅行",[4,5]]],
@@ -1890,7 +1889,6 @@ export const READING_PHRASE_TAPS = Object.freeze({
     16: [[null,"tourist spots","観光地",[16,17]]],
     17: [[null,"private streets","私道",[6,7]]],
     18: [[null,"railroad crossing","踏切",[9,10]]],
-    25: [[null,"inbound tourism","外国人観光客",[12,13]]],
   },
   "writing:wt_2_slurping_noodles": {
     2: [[null,"noodle harassment","ヌードルハラスメント",[2,3]]],
@@ -1900,7 +1898,7 @@ export const READING_PHRASE_TAPS = Object.freeze({
     8: [[null,"Edo period","江戸時代",[15,16]]],
     9: [[null,"soba noodles","そば",[14,15]],[null,"folding fan","扇子",[18,19]]],
     18: [[null,"sightseeing spots","観光地",[13,14]]],
-    23: [[null,"ramen shops","ラーメン店",[13,14]],[null,"soba shops","そば店",[15,16]],[null,"udon shops","うどん店",[17,18]]],
+    22: [[null,"soba shop","そば店",[15,16]]],
   },
   "writing:wt_3_packages": {
     3: [[null,"delivery drivers","宅配ドライバー",[4,5]],[null,"delivery notice","不在連絡票",[8,9]]],
@@ -1934,7 +1932,7 @@ export const READING_PHRASE_TAPS = Object.freeze({
     31: [[null,"foreign languages","外国語",[9,10]]],
     34: [[null,"Mr Brown","ブラウン先生",[0,1]]],
     38: [[null,"Nagano Fruit Farm","長野フルーツ農園",[4,5,6]]],
-    40: [[null,"City Bus Tour","市内バスツアー",[7,8,9]]],
+    40: [[null,"City Bus Tour","市内バスツアー",[6,7,8]]],
   },
   "writing:wt_3_washi": {
     30: [[null,"book jacket","ブックカバー",[9,10]]],
@@ -1965,11 +1963,10 @@ export const READING_PHRASE_TAPS = Object.freeze({
     47: [[null,"Last weekend","先週末",[0,1]]],
   },
   "writing:wt_pre1_interesting_lesson": {
-    3: [[null,"high school","高校",[12,13]]],
+    2: [[null,"high school","高校",[8,9]]],
   },
   "writing:wt_pre1_politeness_rule": {
-    3: [[null,"Ochsner Health System","オクスナー ヘルス システム",[7,8,9]]],
-    4: [[null,"eye contact","目を合わせること",[3,4]]],
+    2: [[null,"United States","アメリカ",[4,5]]],
   },
   "writing:wt_pre2_alcohol_guideline": {
     4: [[null,"high blood pressure","高血圧",[17,18,19]]],
@@ -1988,6 +1985,7 @@ export const READING_PHRASE_TAPS = Object.freeze({
     4: [[null,"Georgia Institute of Technology","ジョージア工科大学",[6,7,8,9]]],
     6: [[null,"United States","アメリカ",[13,14]]],
     13: [[null,"United States","アメリカ",[8,9]]],
+    18: [[null,"point of view","立場",[4,5,6]]],
   },
 })
 

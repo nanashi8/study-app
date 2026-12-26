@@ -2,10 +2,10 @@
 import { wr } from './entry.js'
 
 export default [
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '（書き直す前の文は消した）',
+  wr('Read this article first.', {
+    ja: 'まず、この記事を読みなさい。',
+    lit: 'Read=読みなさい / this article=この記事を / first.=まず',
+    st: '[V Read] [O this article] [M first].',
   }),
   wr('The word “noodle harassment” describes the feeling that noisy slurping of noodles is unpleasant or even stressful for people nearby.', {
     ja: '「ヌーハラ（ヌードル・ハラスメント）」という言葉は、麺を音を立ててすするのが、近くの人にとって不快で、ストレスにさえなるという感じ方を表しています。',
@@ -97,25 +97,29 @@ export default [
     lit: 'In places=場所では / like these,=このような / it is worth=価値があります / thinking again=考え直すことは / about what slurping noodles=麺をすすることが何を / means.=意味するのかについて',
     st: '[M {前| In places {前| like these}}], [仮S it] [V is] [C worth] [真S {動名詞| [V thinking] [M again] [M {前| about {疑問詞節| [O what] [S {動名詞| [V slurping] [O noodles]}] [V means]}}]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Answer] [O the question {形容詞>the question| below}] [M {前| in English}].',
+  wr('Answer the question in English.', {
+    ja: 'その問いに英語で答えなさい。',
+    lit: 'Answer=答えなさい / the question=その問いに / in English.=英語で',
+    st: '[V Answer] [O the question] [M {前| in English}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '本文の語句や考えは使ってかまいませんが、文をまるごと写してはいけません。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S You] [V may use] [O {並列| words | and ideas} {前| from the text}], [接 but] [S you] [V must not copy] [O complete sentences].',
+  wr('The words and ideas in the text may help you, but do not copy whole sentences.', {
+    ja: '本文の語句や考えは参考にしてよいですが、文をまるごと写してはいけません。',
+    lit: 'The words and ideas=語句や考えは / in the text=本文の / may help you,=あなたを助けるかもしれません / but do not copy=しかし写してはいけません / whole sentences.=文をまるごと',
+    st: '[S {並列| The words | and ideas} {前| in the text}] [V may help] [O you], [接 but] [V do not copy] [O whole sentences].',
   }),
-  wr('Question C', { ja: '問い C', lit: 'Question C=問いC' }),
-  wr('（書き直す前の文は消した）', {
-    ja: '読んだ記事をふまえて、日本の麺の店（ラーメン店・そば店・うどん店など）で、外国人のとなりで食べるときに麺をすするのは問題だと思いますか、思いませんか。',
-    lit: '（書き直す前の文は消した）',
-    st: '（書き直す前の文は消した）',
+  wr('Imagine that a visitor from abroad is sitting next to you at a ramen or soba shop in Japan.', {
+    ja: '日本のラーメン店かそば店で、外国から来た人があなたのとなりに座っていると想像しなさい。',
+    lit: 'Imagine=想像しなさい / that a visitor=訪れた人が / from abroad=外国から / is sitting=座っていると / next to you=あなたのとなりに / at a ramen or soba shop=ラーメン店かそば店で / in Japan.=日本の',
+    st: '[V Imagine] [O {that節| [接 that] [S a visitor {前| from abroad}] [V is sitting] [M {前| next to you}] [M {前| at a {並列| ramen | or soba} shop {前| in Japan}}]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '自分の考えを説明する70〜100語の段落を書きなさい。',
-    lit: 'Write=書きなさい / a 70-100 word paragraph=70〜100語の段落を / to explain=説明するための / your thoughts.=自分の考えを',
-    st: '[V Write] [O a 70-100 word paragraph] [M {to:副詞(目的)| [V to explain] [O your thoughts]}].',
+  wr('Is it a problem if you slurp your noodles?', {
+    ja: 'あなたが麺をすすったら、それは問題でしょうか。',
+    lit: 'Is it a problem=それは問題ですか / if you slurp=もしあなたがすすったら / your noodles?=自分の麺を',
+    st: '[V Is] [S it] [C a problem] [M {副詞節:条件| [接 if] [S you] [V slurp] [O your noodles]}]?',
+  }),
+  wr('Explain your idea in one paragraph of 70-100 words.', {
+    ja: '自分の考えを、70〜100語の1つの段落で説明しなさい。',
+    lit: 'Explain=説明しなさい / your idea=自分の考えを / in one paragraph=1つの段落で / of 70-100 words.=70〜100語の',
+    st: '[V Explain] [O your idea] [M {前| in one paragraph {前| of 70-100 words}}].',
   }),
 ]

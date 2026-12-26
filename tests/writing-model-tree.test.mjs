@@ -15,10 +15,7 @@ import {
   writingWordCountOf,
 } from '../src/lib/writingBranch.js'
 
-const basis = JSON.parse(readFileSync(new URL('../docs/audits/writing-theme-exam-basis.json', import.meta.url), 'utf8'))
-const officialById = new Map(basis.items.map((item) => [item.id, item.officialModels]))
-
-test('全43構成に模範解答を3本ずつ置き、公表された正答例はその構成の模範解答に入っている', () => {
+test('全43構成に模範解答を3本ずつ置く', () => {
   let plans = 0
   let models = 0
   for (const exercise of WRITING_EXERCISES) {
@@ -33,9 +30,6 @@ test('全43構成に模範解答を3本ずつ置き、公表された正答例�
         const words = writingWordCountOf(text)
         assert.ok(words >= exercise.wordRange[0] && words <= exercise.wordRange[1], `${exercise.id}/${plan.id}: ${words}語`)
       }
-    }
-    for (const text of officialById.get(exercise.id) ?? []) {
-      assert.ok(exercise.plans.some((plan) => plan.models.includes(text)), `${exercise.id}: 公表された正答例が構成の模範解答にない`)
     }
   }
   assert.equal(plans, 43)

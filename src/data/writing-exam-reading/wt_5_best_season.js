@@ -2,23 +2,23 @@
 import { wr } from './entry.js'
 
 export default [
-  wr('（書き直す前の文は消した）', {
-    ja: 'オーストラリアにいる私の家族が、私に会いに来たがっています。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S My family {前| from Australia}] [V wants] [O {to:名詞| [V to visit] [O me]}].',
+  wr('My family in Australia is planning a trip to Japan to see me.', {
+    ja: 'オーストラリアにいる私の家族が、私に会いに日本へ来る旅行を計画しています。',
+    lit: 'My family=私の家族が / in Australia=オーストラリアにいる / is planning=計画しています / a trip to Japan=日本への旅行を / to see me.=私に会うために',
+    st: '[S My family {前| in Australia}] [V is planning] [O a trip {前| to Japan}] [M {to:副詞(目的)| [V to see] [O me]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '日本に来るには、どの季節がいちばんよいですか。',
-    lit: '（書き直す前の文は消した）',
-    st: '[C Which] [V is] [S the best season {to:形容詞>the best season| [V to come] [M {前| to Japan}]}]?',
+  wr('Which season should they choose?', {
+    ja: 'どの季節を選べばよいでしょうか。',
+    lit: 'Which season=どの季節を / should they choose?=彼らは選ぶべきですか',
+    st: '[O Which season] [V should] [S they] [V choose]?',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[S I] [V want] [O {to:名詞| [V to know] [O {並列| your opinion | and the reason}]}].',
+  wr('Please tell me your idea and why you think so.', {
+    ja: 'あなたの考えと、そう考える理由を教えてください。',
+    lit: 'Please tell=教えてください / me=私に / your idea=あなたの考えを / and why you think so.=そしてなぜあなたがそう思うのかを',
+    st: '[M Please] [V tell] [O1 me] [O2 {並列| your idea | and {疑問詞節| [M why] [S you] [V think] [M so]}}].',
   }),
-  wr('All right. ［　　　　　　　　　　］', {
-    ja: 'わかりました。［　　　　　　］',
-    lit: 'All right.=わかりました',
+  wr('Sure. ［　　　　　　　　　　］', {
+    ja: 'もちろんです。［　　　　　　］',
+    lit: 'Sure.=もちろん',
   }),
 ]

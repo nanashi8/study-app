@@ -2,34 +2,24 @@
 import { wr } from './entry.js'
 
 export default [
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '（書き直す前の文は消した）',
+  wr('Read the topic and write 120-150 words in English.', {
+    ja: '課題を読んで、120〜150語の英語を書きなさい。',
+    lit: 'Read=読みなさい / the topic=課題を / and write=そして書きなさい / 120-150 words=120〜150語を / in English.=英語で',
+    st: '[V Read] [O the topic] [接 and] [V write] [O 120-150 words] [M {前| in English}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '答えを英語で、120〜150語で書きなさい。',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Write] [O your answer] [M {前| in English}] [M {前| in 120-150 words}].',
+  wr('If you could start a business or an NPO (non-profit organization), which would you start, and what would it do?', {
+    ja: 'もし事業かNPO（非営利団体）を始められるとしたら、どちらを始め、それは何をしますか。',
+    lit: 'If you could start=もしあなたが始められるなら / a business or an NPO=事業かNPOを / (non-profit organization),=（非営利団体） / which=どちらを / would you start,=あなたは始めますか / and what=そして何を / would it do?=それはしますか',
+    st: '[M {副詞節:条件| [接 If] [S you] [V could start] [O {並列| a business | or an NPO {同格>an NPO| (non-profit organization)}}]}], [O which] [V would] [S you] [V start], [接 and] [O what] [V would] [S it] [V do]?',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'あなたが事業かNPO（非営利団体）を始めることになったと想像してください。',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Imagine] [O {that省略| [S you] [V are to start] [O {並列| a business | or an NPO {同格>an NPO| (non-profit organization)}}]}].',
+  wr('Explain why people need it.', {
+    ja: 'なぜ人々がそれを必要としているのかを説明しなさい。',
+    lit: 'Explain=説明しなさい / why people need it.=なぜ人々がそれを必要としているのかを',
+    st: '[V Explain] [O {疑問詞節| [M why] [S people] [V need] [O it]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '何を始めたいですか。',
-    lit: '（書き直す前の文は消した）',
-    st: '[O What] [V do] [S you] [V want to start]?',
-  }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'なぜその事業やNPOを始める必要があると思いますか。',
-    lit: '（書き直す前の文は消した）',
-    st: '[M Why] [V do] [S you] [V think] [O {that省略| [M there] [V is] [S a need {to:形容詞>a need| [V to start] [O this {並列| business | or NPO}]}]}]?',
-  }),
-  wr('（書き直す前の文は消した）', {
-    ja: '事業かNPOのどちらか一方だけについて書き、両方は書かないようにしてください。',
-    lit: '（書き直す前の文は消した）',
-    st: '[M Please] [V make] [C sure] [M {that節| [接 that] [S you] [M only] [V talk] [M {前| about {並列| a business | or an NPO}}], [M not both]}].',
+  wr('Choose only one of the two, a business or an NPO, and do not write about both.', {
+    ja: '事業かNPOのどちらか1つだけを選び、両方について書いてはいけません。',
+    lit: 'Choose=選びなさい / only one=1つだけを / of the two,=2つのうちの / a business or an NPO,=事業かNPO / and do not write=そして書いてはいけません / about both.=両方について',
+    st: '[V Choose] [O only one {前| of the two}, {同格>only one| {並列| a business | or an NPO}}], [接 and] [V do not write] [M {前| about both}].',
   }),
 ]

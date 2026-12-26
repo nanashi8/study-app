@@ -21,10 +21,6 @@ writing:wt_3_packages	15	6	to	-
 writing:wt_pre2_sustainable_travel	1	2	to	adjective	旅をする
 writing:wt_pre2_sustainable_travel	8	13	to	-	
 writing:wt_2_inbound_tourism	15	6	to	-	
-writing:wt_pre1_politeness_rule	7	15	to	-	
-writing:wt_1_young_politics	11	12	to	-	
-writing:wt_1_business_npo	3	3	to	beTo	始める
-writing:wt_1_business_npo	4	4	to	-	
 p_pre2plus_repair_cafes	9	4	to		身につける
 p_2_quiet_technology	2	13	to		目立たない
 p_pre1_resilient_cities	29	8	to		改める
@@ -124,10 +120,7 @@ writing:wt_pre2_technology_japan	13	28	to		遅れをとるの
 writing:wt_pre2_technology_japan	15	3	to		上位にいつづける
 writing:wt_2_slurping_noodles	7	22	to		遠慮する
 writing:wt_2_slurping_noodles	13	25	to		引き出すために
-writing:wt_2_slurping_noodles	23	27	to		すするの
 writing:wt_2_inbound_tourism	6	9	to		もたらす
-writing:wt_pre1_politeness_rule	3	20	to		上げるために
-writing:wt_1_young_politics	8	8	to		無関心である
 brp2_sleep	9	19	to	-	
 br2_antibiotics	11	13	to	complement	（抗生物質を）飲むように
 p_pre1_dark_sky_policy	2	13	to		活用できる
@@ -146,3 +139,5 @@ lit_en_gift_of_magi_opening	8	4	to		する
 lit_en_ryecroft_spring	19	14	to	noun	生きること
 lit_en_ryecroft_spring	70	19	to	adjective	払うための
 writing:wt_pre2_sustainable_travel	4	5	to	noun	送ること
+writing:wt_1_young_politics	2	12	to	-
+writing:wt_1_young_politics	9	3	to	adjective	解決するための

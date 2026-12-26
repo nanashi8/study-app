@@ -2,10 +2,10 @@
 import { wr } from './entry.js'
 
 export default [
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '（書き直す前の文は消した）',
+  wr('Read this article first.', {
+    ja: 'まず、この記事を読みなさい。',
+    lit: 'Read=読みなさい / this article=この記事を / first.=まず',
+    st: '[V Read] [O this article] [M first].',
   }),
   wr('The COVID-19 pandemic stopped international tourism almost everywhere.', {
     ja: '新型コロナウイルスの世界的な流行で、海外旅行はほとんどどこでも止まってしまいました。',
@@ -107,30 +107,29 @@ export default [
     lit: 'Tourism should grow=観光は成長するべきです / without harming=そこなわずに / the society, culture, and environment=社会、文化、環境を / of the country.=その国の',
     st: '[S Tourism] [V should grow] [M {前| without {動名詞| [V harming] [O the {並列| society, | culture, | and environment} {前| of the country}]}}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Answer] [O the question {形容詞>the question| below}] [M {前| in English}].',
+  wr('Answer the question in English.', {
+    ja: 'その問いに英語で答えなさい。',
+    lit: 'Answer=答えなさい / the question=その問いに / in English.=英語で',
+    st: '[V Answer] [O the question] [M {前| in English}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '本文の語句や考えは使ってかまいませんが、文をまるごと写してはいけません。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S You] [V may use] [O {並列| words | and ideas} {前| from the text}], [接 but] [S you] [V must not copy] [O complete sentences].',
+  wr('The words and ideas in the text may help you, but do not copy whole sentences.', {
+    ja: '本文の語句や考えは参考にしてよいですが、文をまるごと写してはいけません。',
+    lit: 'The words and ideas=語句や考えは / in the text=本文の / may help you,=あなたを助けるかもしれません / but do not copy=しかし写してはいけません / whole sentences.=文をまるごと',
+    st: '[S {並列| The words | and ideas} {前| in the text}] [V may help] [O you], [接 but] [V do not copy] [O whole sentences].',
   }),
-  wr('Question C', { ja: '問い C', lit: 'Question C=問いC' }),
-  wr('（書き直す前の文は消した）', {
-    ja: '外国人観光客をもっと増やそうとする日本政府の後押しに、あなたは賛成ですか、反対ですか。',
-    lit: '（書き直す前の文は消した）',
-    st: '（書き直す前の文は消した）',
+  wr('The Japanese government wants more tourists to come from abroad.', {
+    ja: '日本政府は、もっと多くの観光客に外国から来てほしいと考えています。',
+    lit: 'The Japanese government wants=日本政府は望んでいます / more tourists=もっと多くの観光客が / to come=来ることを / from abroad.=外国から',
+    st: '[S The Japanese government] [V wants] [O more tourists] [C {to:補語| [V to come] [M {前| from abroad}]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '70〜100語で、あなたの意見を述べなさい。',
-    lit: 'In 70-100 words,=70〜100語で / state=述べなさい / your opinion.=あなたの意見を',
-    st: '[M {前| In 70-100 words}], [V state] [O your opinion].',
+  wr('Do you support this plan?', {
+    ja: 'あなたはこの計画を支持しますか。',
+    lit: 'Do you support=あなたは支持しますか / this plan?=この計画を',
+    st: '[V Do] [S you] [V support] [O this plan]?',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Give] [O {並列| examples | or reasons} {to:形容詞>reasons| [V to support] [O your position]}].',
+  wr('Write your opinion in 70-100 words, and give reasons or examples.', {
+    ja: '自分の意見を70〜100語で書き、理由や例を挙げなさい。',
+    lit: 'Write=書きなさい / your opinion=自分の意見を / in 70-100 words,=70〜100語で / and give=そして挙げなさい / reasons or examples.=理由や例を',
+    st: '[V Write] [O your opinion] [M {前| in 70-100 words}], [接 and] [V give] [O {並列| reasons | or examples}].',
   }),
 ]

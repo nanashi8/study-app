@@ -146,12 +146,12 @@ test('英作文の入口は、テーマ別に入試のお題を級ごとに3題�
 
 test('高校入試の課題（ヒントあり）：構成を選び、書き出しの語と内容を1回で選んで並べるをくり返すと答案が完成し、先頭のカードの頭文字は出さない', async () => {
   await open('writingPlay', { exerciseId: 'wt_3_tour_choice', mode: 'guide' })
-  // はじめの画面の問題文は冊子のとおりの並び（チャット・広告・記事・設問の指示）で、問いには波線を引く
+  // はじめの画面の問題文は、参考にした入試と同じ並び（チャット・広告・記事・設問の指示）で、問いには波線を引く
   // （requests/2026-12-12-writing-real-exam.json）。
   const sheet = page.locator('[data-writing-exam]')
-  assert.match(await sheet.locator('[data-writing-exam-mark="~"]').innerText(), /Which tour is better to join/)
+  assert.match(await sheet.locator('[data-writing-exam-mark="~"]').innerText(), /Which one should we choose/)
   assert.equal(await sheet.locator('[data-writing-exam-ads]').count(), 1)
-  assert.match(await sheet.locator('[data-writing-exam-ask]').innerText(), /〰〰線部の質問に対して/)
+  assert.match(await sheet.locator('[data-writing-exam-ask]').innerText(), /〰〰線部の質問に答えなさい/)
   // 問題文は長文と同じ段で読む（requests/2026-12-13-writing-exam-layers.json）。下部の枠の段は①語句〜⑤問題の5つで、
   // ③文型では英文ごとに入れ子の文型の線、⑤問題に設問の指示と構成の選択がある。
   assert.deepEqual(await page.locator('[data-reading-step-tab]').evaluateAll((tabs) => tabs.map((tab) => tab.dataset.readingStepTab)), ['words', 'literal', 'svoc', 'japanese', 'check'])
@@ -160,7 +160,7 @@ test('高校入試の課題（ヒントあり）：構成を選び、書き出�
   assert.ok(await page.locator('[data-writing-exam-layered="svoc"] [data-reading-svoc]').count() >= 30)
   await page.locator('[data-reading-step-tab="check"]').click()
   await settle()
-  assert.match(await page.locator('[data-writing-exam-check] [data-writing-exam-ask]').innerText(), /〰〰線部の質問に対して/)
+  assert.match(await page.locator('[data-writing-exam-check] [data-writing-exam-ask]').innerText(), /〰〰線部の質問に答えなさい/)
   assert.equal(await page.locator('[data-writing-plans] [data-writing-plan]').count(), 2)
   await page.locator('[data-writing-plan="p1"]').click()
   await settle()
@@ -174,7 +174,7 @@ test('高校入試の課題（ヒントあり）：構成を選び、書き出�
   assert.deepEqual(await page.locator('[data-writing-start]').evaluateAll((items) => items.map((item) => item.dataset.writingStart)), ['the:tour.a', 'think:tour.a', 'the:tour.b'])
   assert.equal(await page.locator('[data-writing-translation]').count(), 3)
   await chooseAndArrange('p1', 0, 'the', 'tour.b')
-  assert.match(await page.locator('[data-writing-arrange-translation]').innerText(), /（書き直す前の文は消した）/)
+  assert.match(await page.locator('[data-writing-arrange-translation]').innerText(), /農場ツアーのほうが楽しそう/)
   const text = await page.locator('.study-app-content').innerText()
   assert.doesNotMatch(text, /先頭のカード/)
   await clickButton('次の区切りへ')
@@ -200,7 +200,7 @@ test('高校入試の課題（ヒントあり）：構成を選び、書き出�
   assert.equal(await overflow(), null)
   await clickButton('答案を完成する')
   const essay = await page.locator('[data-writing-essay]').innerText()
-  assert.equal(essay, '（書き直す前の文は消した）')
+  assert.equal(essay, 'The Farm Tour sounds like more fun because the students can learn to make jam from local fruit by asking the farmers questions in easy Japanese.')
   // 結果には、選んだ構成の模範解答3本を出す。
   assert.equal(await page.locator('[data-writing-model]').count(), 3)
   const record = await page.evaluate(() => window.__writingTest.store.getState().writingProgress.wt_3_tour_choice)

@@ -77,24 +77,24 @@ export default [
     lit: 'I believe=私は信じています / that the festival can make=お祭りがすることができると / all of us=私たちみんなを / one big team.=1つの大きなチームに',
     st: '[S I] [V believe] [O {that節| [接 that] [S the festival] [V can make] [O all {前| of us}] [C one big team]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '私たちのお祭りを多くの人に紹介したいです。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S I] [V want] [O {to:名詞| [V to introduce] [O our festival] [M {前| to many people}]}].',
+  wr('I hope more people will learn about our festival.', {
+    ja: 'もっと多くの人に、私たちのお祭りを知ってもらいたいです。',
+    lit: 'I hope=私は願っています / more people=もっと多くの人が / will learn=知ることを / about our festival.=私たちのお祭りについて',
+    st: '[S I] [V hope] [O {that省略| [S more people] [V will learn] [M {前| about our festival}]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'そのためのアイデアが2つあります。紙のポスターを描くことと、お祭りの動画を作ることです。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S I] [V have] [O two ideas {to:形容詞>two ideas| [V to do] [M so]} – {同格>two ideas| {並列| {動名詞| [V drawing] [O paper posters]} | or {動名詞| [V making] [O festival videos]}}}].',
+  wr('We could make posters or festival videos.', {
+    ja: 'ポスターか、お祭りの動画を作ることができます。',
+    lit: 'We could make=私たちは作ることができます / posters=ポスターを / or festival videos.=またはお祭りの動画を',
+    st: '[S We] [V could make] [O {並列| posters | or festival videos}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[S I] [V don’t know] [O {疑問詞節| [S which idea] [V is] [C better]}].',
+  wr('It is hard for me to choose one of them.', {
+    ja: 'そのうちの1つを選ぶのは、私にはむずかしいです。',
+    lit: 'It is hard=むずかしいです / for me=私にとって / to choose=選ぶことは / one of them.=そのうちの1つを',
+    st: '[仮S It] [V is] [C hard] [M {前| for me}] [真S {to:名詞| [V to choose] [O one {前| of them}]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Can] [S you] [V tell] [O1 me] [O2 your opinion]?',
+  wr('Which idea do you like better?', {
+    ja: 'どちらのアイデアのほうが好きですか。',
+    lit: 'Which idea=どちらのアイデアが / do you like=あなたは好きですか / better?=もっと',
+    st: '[O Which idea] [V do] [S you] [V like] [M better]?',
   }),
 ]

@@ -97,29 +97,29 @@ export default [
     lit: 'Experts agree=専門家は一致しています / on one simple message:=1つの単純な考えで / when it comes to alcohol,=お酒のことになると / less is better,=少ないほうがよく / and none is best=そしてまったくないのがいちばんよい / for health.=健康にとって',
     st: '[S Experts] [V agree] [M {前| on one simple message}]: [M {副詞節:時| [接 when] [S it] [V comes] [M {前| to alcohol}]}], [S less] [V is] [C better], [接 and] [S none] [V is] [C best] [M {前| for health}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '次の問いに対する答えを50語以内で書きなさい。',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Write] [O a response {前| to the following question}] [M {前| within 50 words}].',
+  wr('Answer the question in 50 words or less.', {
+    ja: 'その問いに、50語以内で答えなさい。',
+    lit: 'Answer=答えなさい / the question=その問いに / in 50 words or less.=50語以内で',
+    st: '[V Answer] [O the question] [M {前| in {並列| 50 words | or less}}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Be] [C sure] [M {to:副詞(形容詞)| [M not] [V to copy] [M directly] [M {前| from the text}]}].',
+  wr('Use your own words instead of copying the text.', {
+    ja: '本文を写さずに、自分の言葉を使いなさい。',
+    lit: 'Use=使いなさい / your own words=自分の言葉を / instead of copying=写す代わりに / the text.=本文を',
+    st: '[V Use] [O your own words] [M {前| instead of {動名詞| [V copying] [O the text]}}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'この問いは、英語を使って考え、自分の考えを表す力を試すものです。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S This question] [V is testing] [O your skills {to:形容詞>your skills| [V to think] [接 and] [V express] [O your ideas] [M {分詞構文:付帯状況| [V using] [O English]}]}].',
+  wr('Imagine that you are on a committee that makes rules about drinking.', {
+    ja: 'お酒の飲み方の決まりを作る委員会に、あなたが入っていると想像しなさい。',
+    lit: 'Imagine=想像しなさい / that you are=あなたがいると / on a committee=委員会に / that makes rules=決まりを作る / about drinking.=お酒を飲むことについて',
+    st: '[V Imagine] [O {that節| [接 that] [S you] [V are] [M {前| on a committee {関係>a committee| [S that] [V makes] [O rules {前| about drinking}]}}]}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'もしあなたがお酒についての助言をする委員会の一員なら、お酒を飲む量を制限するために、どんな指針を提案しますか。',
-    lit: '（書き直す前の文は消した）',
-    st: '[M {副詞節:条件| [接 If] [S you] [V were] [C a member {前| of the alcohol advisory committee}]}], [O what guideline(s)] [V would] [S you] [V propose] [M {to:副詞(目的)| [V to limit] [O alcohol intake]}]?',
+  wr('What rule would help people drink less alcohol?', {
+    ja: 'どんな決まりがあれば、人々がお酒を飲む量を減らせるでしょうか。',
+    lit: 'What rule=どんな決まりが / would help=助けるでしょうか / people=人々が / drink=飲むのを / less alcohol?=もっと少ないお酒を',
+    st: '[S What rule] [V would help] [O people] [C {原形| [V drink] [O less alcohol]}]?',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '1つ以上の考えを提案し、説明しなさい。',
-    lit: 'Propose=提案しなさい / one or more idea(s)=1つ以上の考えを / and explain.=そして説明しなさい',
-    st: '[V Propose] [O {並列| one | or more} idea(s)] [接 and] [V explain].',
+  wr('Give at least one idea and explain it.', {
+    ja: '少なくとも1つ考えを挙げ、それを説明しなさい。',
+    lit: 'Give=挙げなさい / at least one idea=少なくとも1つの考えを / and explain it.=そしてそれを説明しなさい',
+    st: '[V Give] [O at least one idea] [接 and] [V explain] [O it].',
   }),
 ]

@@ -1,0 +1,33 @@
+// scripts/exam-references.mjs が、参考にした入試の台帳から作る（手で直さない。台帳を変えたら --write）。
+// 参考にした入試の名前 → 「単元:問題の番号」の並び（mc は入試の計算、mx は入試演習）。
+export const MATH_REFERENCE_RANGES = Object.freeze({
+  "センター試験": "mx-setlogic:11",
+  "京都府": "mc-pn:16-18 mc-expr1:8-10 mc-eq1:17 mc-calc2:10-12 mc-simul:18-20 mc-expand:3-4 mc-factor:7-11 mc-sqrt:20 mc-eq2:17 mx-pn:9-10,12 mx-expr1:9,11 mx-prop:11 mx-space1:9 mx-data1:9 mx-calc2:9 mx-simul:9 mx-angle:9-10 mx-prob:10 mx-data2:10 mx-expand:10-11 mx-factor:11 mx-sqrt:11 mx-eq2:10 mx-qfn0:13 mx-simil:10,12 mx-tri:10",
+  "京都府・和歌山県": "mx-factor:10",
+  "共通テスト": "mc-realexpr:11-20 mc-qfn:14-19 mc-trig:18-20 mc-explog:17-20 mc-diff:1-12 mc-integ:1-9,20 mc-seq:1-6 mx-realexpr:10,12 mx-setlogic:9-10,12 mx-qfn:10 mx-trig:11-13 mx-dataI:10-13 mx-count:9-11 mx-geomA:9-13 mx-intA:10-13 mx-proof:9,12 mx-coordII:11,13 mx-explog:12 mx-diff:9,12 mx-integ:9-10 mx-seq:10-11,13 mx-statB:9-13 mx-vector:9,11,13 mx-curveC:10-11,13",
+  "共通テスト・山梨大": "mx-explog:13",
+  "弘前大": "mx-curveC:9",
+  "佐賀大": "mc-seq:16 mc-diff3:8 mc-integ3:5 mx-curveC:12 mx-integ3:13",
+  "三重県": "mc-pn:19 mc-expr1:11-15 mc-eq1:18,20 mc-calc2:16 mc-factor:17-19 mc-eq2:19 mx-eq1:11-12 mx-prop:12 mx-data1:12 mx-calc2:11",
+  "山梨大": "mc-qfn:20 mc-explog:15-16 mc-seq:17-18 mc-limit:1-2,19 mc-diff3:18-20 mc-integ3:19-20 mx-count:13 mx-complex:10 mx-diff3:11",
+  "山梨大・電気通信大": "mx-integ3:10-11",
+  "秋田県": "mc-expr1:17 mc-eq1:15-16 mc-calc2:15,18 mc-factor:6,20 mx-pn:11 mx-plane1:10 mx-data1:10 mx-simul:11 mx-angle:12 mx-prob:13 mx-data2:9 mx-factor:13 mx-simil:9,11 mx-circ:10 mx-tri:13 mx-sample:11",
+  "秋田県・京都府": "mx-congr:10",
+  "秋田県・長野県": "mx-data2:12",
+  "神奈川県": "mc-pn:15 mc-expr1:18 mc-calc2:7-9 mc-simul:15-17 mc-expand:1-2 mc-factor:1-2 mc-sqrt:15-19 mc-eq2:15-16 mx-plane1:9 mx-space1:13 mx-data2:11 mx-factor:12 mx-sqrt:9-10,12 mx-eq2:12 mx-qfn0:11 mx-tri:12",
+  "青森県": "mc-expr1:5,20 mc-calc2:19-20 mc-expand:7 mc-eq2:20 mx-expr1:12 mx-prop:10 mx-space1:12 mx-data1:11 mx-lin:9 mx-angle:11 mx-congr:9,11 mx-prob:12 mx-expand:9 mx-qfn0:9,12 mx-circ:9 mx-tri:9",
+  "青森県・秋田県": "mx-expr1:13",
+  "静岡県": "mc-calc2:13-14 mc-expand:5-6 mc-factor:12 mc-eq2:18 mx-expand:12 mx-eq2:9",
+  "千葉大": "mc-complex:15-17 mc-trigfn:13-17 mc-explog:12-14 mc-diff:20 mc-integ:18-19 mc-seq:13-15 mc-diff3:5-7 mx-count:12 mx-trigfn:10-12 mx-explog:11 mx-diff:13 mx-integ:12 mx-vector:10,12 mx-diff3:10,12",
+  "長野県": "mc-expr1:1-4,19 mc-eq1:19 mc-factor:4-5 mx-expr1:10 mx-eq1:10 mx-prop:9 mx-plane1:11 mx-calc2:12 mx-simul:10 mx-lin:13 mx-prob:9,11 mx-qfn0:10 mx-tri:11",
+  "長野県・青森県": "mx-congr:12",
+  "長野県・和歌山県": "mx-space1:10",
+  "電気通信大": "mc-complex:18-19 mc-trigfn:18-19 mc-seq:19-20 mc-limit:3-15,17-18 mc-diff3:9-17 mc-integ3:6-18 mx-complex:13 mx-limit:9-12 mx-integ3:9",
+  "東京都": "mc-pn:1-14 mc-expr1:6-7 mc-eq1:1-14 mc-calc2:1-6 mc-simul:1-14 mc-sqrt:1-14 mc-eq2:1-14 mx-eq1:9 mx-plane1:12 mx-lin:10,12 mx-eq2:11",
+  "東京都・秋田県": "mx-circ:13",
+  "東京都・和歌山県": "mx-space1:11",
+  "日本大": "mc-realexpr:1-10 mc-qfn:1-13 mc-trig:1-17 mc-complex:1-14,20 mc-trigfn:1-12,20 mc-explog:1-11 mc-diff:13-19 mc-integ:10-17 mc-seq:7-12 mc-limit:16 mc-diff3:1-4 mc-integ3:1-4 mx-realexpr:9,11 mx-qfn:9,11-13 mx-trig:9-10 mx-dataI:9 mx-intA:9 mx-proof:10-11 mx-complex:9,11-12 mx-coordII:9-10,12 mx-trigfn:9,13 mx-explog:9-10,14 mx-diff:10-11 mx-integ:11 mx-seq:9,12 mx-diff3:9,13 mx-integ3:12",
+  "福岡県": "mc-calc2:17 mc-factor:3 mx-calc2:10 mx-factor:9",
+  "北海道大": "mc-limit:20",
+  "和歌山県": "mc-pn:20 mc-expr1:16 mc-expand:8-20 mc-factor:13-16 mx-pn:13 mx-lin:11 mx-eq2:13 mx-circ:11-12 mx-sample:9-10"
+})

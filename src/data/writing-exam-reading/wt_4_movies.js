@@ -2,14 +2,14 @@
 import { wr } from './entry.js'
 
 export default [
-  wr('（書き直す前の文は消した）', {
-    ja: '私は家で映画を見るのが好きですが、私の友達は映画館で映画を見るのが好きです。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S I] [V like] [O {動名詞| [V watching] [O movies] [M {前| at home}]}], [接 but] [S my friend] [V likes] [O {動名詞| [V watching] [O movies] [M {前| in a theater}]}].',
+  wr('I usually watch movies at home, but my sister always goes to a theater.', {
+    ja: '私はたいてい家で映画を見ますが、私の姉はいつも映画館へ行きます。',
+    lit: 'I usually watch=私はたいてい見ます / movies=映画を / at home,=家で / but my sister always goes=しかし私の姉はいつも行きます / to a theater.=映画館へ',
+    st: '[S I] [M usually] [V watch] [O movies] [M {前| at home}], [接 but] [S my sister] [M always] [V goes] [M {前| to a theater}].',
   }),
-  wr('How about you?', {
-    ja: 'あなたはどうですか。',
-    lit: 'How about you?=あなたはどうですか',
-    st: '[M How] [M {前| about you}]?',
+  wr('Which way do you like better?', {
+    ja: 'あなたはどちらの見方のほうが好きですか。',
+    lit: 'Which way=どちらのやり方が / do you like=あなたは好きですか / better?=もっと',
+    st: '[O Which way] [V do] [S you] [V like] [M better]?',
   }),
 ]

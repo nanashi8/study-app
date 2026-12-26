@@ -27,7 +27,8 @@ test('押せる語と熟語の全件で、下線の下の意味が決まって�
   // まとまりの語の1語ずつの意味がまとまりの意味に畳まれて 802件減った（まとまりは意味が1つ +237・直訳 −524・読んだ −515。
   // at a high school・Each region of の熟語の当たりの取り違え2件を外し、audits「監査」を読んで決めた意味に移した。
   // requests/2026-12-17-compound-noun-gloss.json）。
-  assert.equal(glosses.size, 46007 + 1386 - 802)
+  // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
+  assert.equal(glosses.size, 46007 + 1386 - 802 - 199)
   // 2026-12-17、下線の意味の全件を⑤和訳と照らして1文ずつ読み、和訳と合わない意味を人が決めた意味に直した
   // （First, の「最初の」→「まず」、助動詞 may の「5月」→「〜かもしれない」、関係詞 that の「その」など。
   // 意味が1つの語も台帳の行で直せるようにした。意味が1つ −1,853・直訳 −1,947・読んだ +3,800。
@@ -37,7 +38,7 @@ test('押せる語と熟語の全件で、下線の下の意味が決まって�
   // （requests/2026-12-17-form-description-glosses.json）。
   // 2026-12-18、英和辞書の抜けを見出し語にして辞書の意味が変わり、意味が1つ −23・直訳で決まる +9・読んだ +14（合計は同じ）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼の d〜h で、意味が1つ −64・直訳で決まる +13・読んだ +51（合計は同じ）。
-  assert.deepEqual(counts, { one: 15732 + 606 + 237 - 1853 - 78 - 23 - 64, auto: 13414 + 353 - 24 - 524 - 1947 + 9 + 13, read: 16861 + 427 + 24 - 515 + 3800 + 78 + 14 + 51 })
+  assert.deepEqual(counts, { one: 15732 + 606 + 237 - 1853 - 78 - 23 - 64 - 9, auto: 13414 + 353 - 24 - 524 - 1947 + 9 + 13 - 62, read: 16861 + 427 + 24 - 515 + 3800 + 78 + 14 + 51 - 128 })
 })
 
 test('下線の下の意味は1つで、品詞名・別の意味の並び・説明の文を含まない', () => {
@@ -90,6 +91,7 @@ test('下線の下の意味は⑤和訳の言い方にそろう（improve は「
   // （requests/2026-12-17-all-gloss-translation-check.json）。
   // 2026-12-19、英和辞書の抜け（d〜h）で辞書の意味が増え、和訳にそろえる処理から台帳の決定に移った5件が減って 762件
   // （requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(aligned.length, 819 + 6 - 31 - 27 - 5)
+  // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
+  assert.equal(aligned.length, 819 + 6 - 31 - 27 - 5 + 2)
   assert.equal(readingContextGloss('p_2_quiet_technology', 19, 6, ''), '改善する')
 })

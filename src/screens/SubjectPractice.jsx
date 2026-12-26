@@ -32,6 +32,11 @@ import { StudyMixEmptyNotice, currentStudyMixShare, useStudyMixRebuild } from '.
 import { QuestionSessionControls, useIndexedSessionState } from '../components/QuestionSessionControls.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { ExamReference } from '../components/ExamReference.jsx'
+import { SUBJECT_REFERENCE_RANGES } from '../data/exam-references/subjects.js'
+import { expandReferenceRanges } from '../lib/examReferences.js'
+
+const REFERENCES = expandReferenceRanges(SUBJECT_REFERENCE_RANGES, '-q')
 
 // 社会・理科の演習。選ぶ（3択＋わからない）・数を入れる（数字キー）・並べる（順に押す）・文で書く（書いてから模範解答と
 // 採点の観点を見て、観点ごとに自分で採点する）の4つの形。
@@ -450,6 +455,7 @@ function SubjectPracticeScreen({ subject }) {
               {`前回：${SUBJECT_PRACTICE_RESULTS[previous.result].label}`}
             </p>
           )}
+          <ExamReference name={REFERENCES.get(question.id)} />
           <p className="mt-3 text-[15px] font-bold leading-relaxed text-ink"><SubjectText>{question.text}</SubjectText></p>
           {question.figure && !materialFigure && (
             <div className="mt-3 rounded-2xl bg-paper p-2">

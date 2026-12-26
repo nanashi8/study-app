@@ -19,7 +19,8 @@ test('訳を持つまとまりは全件、人が和訳と照らして読んだ�
   // 2026-12-17 の数：読んだまとまり5,609件と、to be burdened の中に重なっていた受け身の be を外す1行。
   // 2026-12-17、2語以上で1つの名詞になる語の並び（中学校・初夏など）を熟語の表に入れ、冠詞のまとまりが名詞のまとまりまで伸びた10行を
   // 新しい語の番号に移し、新しくできた the early summer（初夏）の1行を足した（requests/2026-12-17-compound-noun-gloss.json）。
-  assert.equal(rows.length, 5610 + 1)
+  // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
+  assert.equal(rows.length, 5610 + 1 - 30)
 })
 
 // 印と訳の形：完了・受け身・進行・否定・疑問・仮定の完了の印なら、その形が訳に出ていること。
@@ -85,9 +86,6 @@ const ALLOWED = new Map([
   ['writing:wt_5_local_food\t4\t4,6', 'つながっている'],
   ['writing:wt_5_local_food\t8\t1,2', '驚いた'],
   ['writing:wt_pre2_alcohol_guideline\t6\t9,10', '欠陥があった'],
-  ['writing:wt_1_young_politics\t4\t2,4', '関わっている'],
-  ['writing:wt_1_young_politics\t5\t10,11,12', '〜に興味を持っていない'],
-  ['writing:wt_1_young_politics\t11\t13,14', '興味を持っている'],
   ['lit_en_alice_rabbit_hole\t57\t14,15,16,17', '〜するつもりはなかった'],
   ['writing:wt_5_local_food\t25\t6,7', '〜するつもりだ'],
 ])

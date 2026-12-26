@@ -2,68 +2,52 @@
 import { wr } from './entry.js'
 
 export default [
-  wr('（書き直す前の文は消した）', {
-    ja: '（書き直す前の文は消した）',
-    lit: '（書き直す前の文は消した）',
-    st: '（書き直す前の文は消した）',
+  wr('Read the topic and write 120-150 words in English.', {
+    ja: '課題を読んで、120〜150語の英語を書きなさい。',
+    lit: 'Read=読みなさい / the topic=課題を / and write=そして書きなさい / 120-150 words=120〜150語を / in English.=英語で',
+    st: '[V Read] [O the topic] [接 and] [V write] [O 120-150 words] [M {前| in English}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '答えを英語で、120〜150語で書きなさい。',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Write] [O your answer] [M {前| in English}] [M {前| in 120-150 words}].',
+  wr('When people live together in a town or a country, they have to decide many things as a group.', {
+    ja: '人が町や国でいっしょに暮らすときには、集団として多くのことを決めなければなりません。',
+    lit: 'When people live=人々が暮らすとき / together=いっしょに / in a town or a country,=町や国で / they have to decide=彼らは決めなければなりません / many things=多くのことを / as a group.=集団として',
+    st: '[M {副詞節:時| [接 When] [S people] [V live] [M together] [M {前| in {並列| a town | or a country}}]}], [S they] [V have to decide] [O many things] [M {前| as a group}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '政治とは、地域・学校・会社・政府などの集団で物事を決める活動のことです。',
-    lit: '（書き直す前の文は消した）',
-    st: '（書き直す前の文は消した）',
+  wr('That is the work of politics, so it touches everyone’s life.', {
+    ja: 'それが政治の仕事なので、政治はすべての人の暮らしに関わります。',
+    lit: 'That is the work=それが仕事です / of politics,=政治の / so it touches=だからそれは関わります / everyone’s life.=すべての人の暮らしに',
+    st: '[S That] [V is] [C the work {前| of politics}], [接 so] [S it] [V touches] [O everyone’s life].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'だから、政治は私たちの暮らしと深く関わっています。',
-    lit: '（書き直す前の文は消した）',
-    st: '[M Therefore], [S politics] [V is] [M closely] [V related] [M {前| to our lives}].',
+  wr('Even so, many young people in Japan show little interest in it.', {
+    ja: 'それでも、日本の若者の多くは政治にほとんど関心を示しません。',
+    lit: 'Even so,=それでも / many young people=多くの若者は / in Japan=日本の / show=示します / little interest=ほとんど〜ない関心を / in it.=それに',
+    st: '[M Even so], [S many young people {前| in Japan}] [V show] [O little interest {前| in it}].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'しかし、日本の若者の多くは政治に関心がないと言われています。',
-    lit: '（書き直す前の文は消した）',
-    st: '[M However], [仮S it] [V is said] [真S {that節| [接 that] [S many young people {前| in Japan}] [V are not] [C interested] [M {前| in politics}]}].',
+  wr('Some find it dull, and others do not trust politicians.', {
+    ja: '政治をつまらないと感じる人もいれば、政治家を信頼していない人もいます。',
+    lit: 'Some find=〜と感じる人もいます / it=それを / dull,=つまらない / and others do not trust=そして信頼しない人もいます / politicians.=政治家を',
+    st: '[S Some] [V find] [O it] [C dull], [接 and] [S others] [V do not trust] [O politicians].',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '政治は退屈で重いと思う人もいれば、大切だと信じてはいても政府を信頼していない人もいます。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S Some] [V think] [O {that省略| [S politics] [V is] [C {並列| boring | and heavy}]}]; [S some] [V believe] [O {that省略| [S it] [V is] [C essential]}], [接 but] [S they] [V lack] [O trust {前| in the government}].',
+  wr('Why do so many young people feel this way, and how could we change the situation?', {
+    ja: 'なぜそんなに多くの若者がこのように感じるのでしょうか。また、どうすればこの状況を変えられるでしょうか。',
+    lit: 'Why=なぜ / do so many young people feel=そんなに多くの若者が感じるのですか / this way,=このように / and how=そしてどうすれば / could we change=私たちは変えられるでしょうか / the situation?=この状況を',
+    st: '[M Why] [V do] [S so many young people] [V feel] [M this way], [接 and] [M how] [V could] [S we] [V change] [O the situation]?',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '政治の話題になると、多くの若者は悲観的で受け身のままです。',
-    lit: '（書き直す前の文は消した）',
-    st: '[S Many young people] [V stay] [C {並列| pessimistic | and passive}] [M {副詞節:時| [接 when] [S it] [V comes] [M {前| to political topics}]}].',
+  wr('Write one or two short paragraphs with these two points:', {
+    ja: '次の2つの点を入れて、1つか2つの短い段落を書きなさい。',
+    lit: 'Write=書きなさい / one or two short paragraphs=1つか2つの短い段落を / with these two points:=次の2つの点を入れて',
+    st: '[V Write] [O {並列| one | or two} short paragraphs {前| with these two points}]:',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '若者が政治に対して気が進まず、無関心になりがちな理由はたくさんあります。',
-    lit: '（書き直す前の文は消した）',
-    st: '[M There] [V are] [S many reasons {関係>many reasons| [M why] [S young people] [V tend] [O {to:名詞| [V to be] [C {並列| reluctant | and indifferent}] [M {前| about politics}]}]}].',
+  wr('(1) one main reason for the low interest in politics among young people', {
+    ja: '（1）若者の政治への関心が低い、おもな理由を1つ',
+    lit: '1=（1） / one main reason=1つのおもな理由 / for the low interest=低い関心の / in politics=政治への / among young people=若者の間の',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: 'その大きな理由の1つは何ですか。また、この状況をよくするために何ができますか。',
-    lit: '（書き直す前の文は消した）',
-    st: '[C What] [V is] [S one major reason {前| for this}], [接 and] [S what] [V can be done] [M {to:副詞(目的)| [V to improve] [O this situation]}]?',
+  wr('(2) one way to solve that problem and bring more young people into politics', {
+    ja: '（2）その問題を解決し、もっと多くの若者に政治に加わってもらう方法を1つ',
+    lit: '2=（2） / one way=1つの方法 / to solve=解決するための / that problem=その問題を / and bring=そして連れてくるための / more young people=もっと多くの若者を / into politics=政治の中へ',
   }),
-  wr('（書き直す前の文は消した）', {
-    ja: '1つか2つの短い段落で、次のことを入れてください。',
-    lit: 'In one or two short paragraphs,=1つか2つの短い段落で / please include=入れてください / the following:=次のことを',
-    st: '[M {前| In {並列| one | or two} short paragraphs}], [M please] [V include] [O the following]:',
-  }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（1）日本の若者が政治に関心を持たない傾向がある、とあなたが考える大きな理由を1つ。',
-    lit: '（書き直す前の文は消した）',
-  }),
-  wr('（書き直す前の文は消した）', {
-    ja: '（2）（1）の答えをふまえて、もっと多くの若者が政治に参加するように引きつけるには、何ができますか。',
-    lit: '（書き直す前の文は消した）',
-    st: '[独 (2)] [M {過去分詞>前の内容| [V Based] [M {前| on your answer {前| to (1)}}]}], [S what] [V can be done] [M {to:副詞(目的)| [V to attract] [O more young people] [C {to:補語| [V to participate] [M {前| in politics}]}]}]?',
-  }),
-  wr('（書き直す前の文は消した）', {
-    ja: '自分の意見をはっきり説明するために、くわしいことや例を必ず使いなさい。',
-    lit: '（書き直す前の文は消した）',
-    st: '[V Make] [C sure] [M {to:副詞(形容詞)| [V to use] [O {並列| details | or examples}] [M {to:副詞(目的)| [V to explain] [O your opinions] [M clearly]}]}].',
+  wr('Support your opinion with details or examples.', {
+    ja: 'くわしい説明や例で、自分の意見を支えなさい。',
+    lit: 'Support=支えなさい / your opinion=自分の意見を / with details or examples.=くわしい説明や例で',
+    st: '[V Support] [O your opinion] [M {前| with {並列| details | or examples}}].',
   }),
 ]

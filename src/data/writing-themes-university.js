@@ -3,7 +3,8 @@
 // 課題の作りは src/data/writingThemeBuild.js の説明のとおり。お題の最初に構成（plans）を選び、区切りごとに
 // 書き出し・文法表現（exprs）→ 内容（options）を選んで、先頭のカードのあとの語句を並べる。表現は2〜3つ出す。
 // 模範解答（models）はどれも、ある構成・選び方の文章と一字一句同じになる（tests/writing-theme-exam.test.mjs が確かめる）。
-// もとにした入試と公表された解答例は docs/audits/writing-theme-exam-basis.json（管理用。画面には出さない）。
+// テーマと問う内容は入試を参考にし、問い・指示・模範解答の英文は全部このアプリの書き下ろし（2026-12-26、
+// requests/2026-12-26-copyright-and-exam-credit.json）。参考にした入試は docs/audits/writing-theme-exam-basis.json。
 
 import { expr, node, option, plan, theme } from './writingThemeBuild.js'
 
@@ -65,44 +66,44 @@ export const UNIVERSITY_WRITING_THEMES = [
     title: '環境にやさしい旅行のむずかしさ',
     emoji: '🧳',
     scene: '環境への負担を減らす旅行の原則（ゆっくり旅する・荷物を軽くする・ごみを分ける・環境に配慮した宿に泊まる など）を紹介する記事を読みました。',
-    question: '（書き直す前の文は消した）',
+    question: 'What could be difficult for travelers who try to follow the principles of sustainable tourism?',
     task: '本文をそのまま写さずに、旅行で原則を実行するときのむずかしさについて、あなたの考えを60語以内の英語で書く。',
     wordRange: [35, 60],
     rubric: ['むずかしい点を1つ示した', 'なぜむずかしいかを具体的に書いた'],
     plans: [
       plan('主張→事情→もう1つの事情', 'むずかしい原則を1つ挙げ、旅行者の事情を2つ重ねる', ['claim', 'point1', 'point2'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'In my opinion, traveling slow is difficult for people with busy jobs and little money. Most of them can leave home only on weekends, so they have to visit places quickly. Also, slower trains and ships take extra days, which means paying for more nights at hotels.',
+        'I think traveling slow is difficult for people with busy jobs and little money. This is because many people can take only a few days off at a time. Moreover, using trains and buses instead of planes often takes too much time.',
+        'I believe sustainable travel brings several challenges to ordinary people. For example, packing light is not easy for families with small children. In addition, sorting trash takes time because travelers do not know where to throw it away in a new town.',
       ]),
       plan('主張→例→例→例', 'いくつもの課題があると言い、例を3つ並べる', ['claim', 'point1', 'point2', 'point3'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'I believe sustainable travel brings several challenges to ordinary people. Packing light is not easy for families with small children. Sorting trash takes time because travelers do not know where to throw it away in a new town. Also, people with health problems may not be able to walk or bike far.',
+        'I think sustainable travel brings several challenges to ordinary people. First, eating only local food can be hard for people with allergies. Second, recycling can be difficult because the rules for sorting trash are different in each country. Finally, walking everywhere may be tiring for older people.',
+        'I believe it is hard to follow the “Stay Green” principle. This is because we cannot easily tell real eco-friendly hotels from fake ones. For example, officially certified hotels are rare. Moreover, small lodges are also less private than big hotels, so some travelers avoid them.',
       ]),
       plan('主張→理由→例→例→結び', '理由と例2つのあとに、「それでも大切だ」と結ぶ', ['claim', 'point1', 'point2', 'point3', 'close'], [
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
-        '（書き直す前の文は消した）',
+        'I think it is hard to follow the “Stay Green” principle because we cannot easily tell real eco-friendly hotels from fake ones. Officially certified hotels are rare. Small lodges are also less private than big hotels, so some travelers avoid them. Despite these challenges, we should keep trying sustainable travel.',
+        'In my opinion, it is hard to follow the “Stay Green” principle. The problem is that eco-friendly hotels are often more expensive than ordinary hotels. In fact, there are few such places in small towns. Besides, homestays are sometimes less comfortable than hotels, especially for families with children. Even so, we should start with small steps.',
+        'I believe recycling is the hardest principle to follow. This is because the rules for sorting trash are different in each city. For example, some cities ask people to wash bottles before recycling them. Moreover, travelers have to carry their trash for a long time. Despite these challenges, we should start with small steps.',
       ]),
     ],
     start: 'claim',
     nodes: {
       claim: node('claim', '主張', '主張をどう書き出す？', 'どのむずかしさを書く？', [IN_MY_OPINION, I_BELIEVE, I_THINK], [
-        option('[traveling slow]', 'ゆっくり旅するのは時間とお金の点でむずかしい', '（書き直す前の文は消した）', {
-          opinion: '（書き直す前の文は消した）',
-          believe: '（書き直す前の文は消した）',
-          think: '（書き直す前の文は消した）',
+        option('[traveling slow]', 'ゆっくり旅するのは時間とお金の点でむずかしい', 'with A は「Aを持つ・Aのある」。for people を後ろから説明する。little は「ほとんど〜ない」。', {
+          opinion: '[traveling slow] {is difficult} {for people} {with busy jobs} {and little money}',
+          believe: '[traveling slow] {is difficult} {for people} {with busy jobs} {and little money}',
+          think: '[traveling slow] {is difficult} {for people} {with busy jobs} {and little money}',
         }, 'slow1', [1]),
-        option('[several challenges]', '普通の旅行者にはいくつも課題がある', 'pose a challenge で「課題を生む」。sustainable travel は単数なので poses。', {
-          opinion: '（書き直す前の文は消した）',
-          believe: '（書き直す前の文は消した）',
-          think: '（書き直す前の文は消した）',
+        option('[several challenges]', '普通の旅行者にはいくつも課題がある', 'bring A to 人 で「人にAをもたらす」。sustainable travel は単数なので brings。', {
+          opinion: 'sustainable travel brings [several challenges] to ordinary people',
+          believe: 'sustainable travel brings [several challenges] to ordinary people',
+          think: 'sustainable travel brings [several challenges] to ordinary people',
         }, 'light1', [1, 2]),
-        option('[“Stay Green”]', '環境に配慮した宿を選ぶのがむずかしい', 'the principle of A で「Aという原則」。主語は principle なので poses。', {
-          opinion: '（書き直す前の文は消した）',
-          believe: '（書き直す前の文は消した）',
-          think: '（書き直す前の文は消した）',
+        option('[“Stay Green”]', '環境に配慮した宿を選ぶのがむずかしい', 'it is hard to do で「〜するのはむずかしい」。the “Stay Green” principle は「“Stay Green” という原則」。', {
+          opinion: 'it is hard to follow the [“Stay Green”] principle',
+          believe: 'it is hard to follow the [“Stay Green”] principle',
+          think: 'it is hard to follow the [“Stay Green”] principle',
         }, 'green1', [2, 3]),
         option('[recycling]', 'ごみを分けるのがいちばんむずかしい', 'the hardest は hard の最上級。to follow が principle を後ろから説明する。', {
           opinion: '[recycling] is the hardest principle to follow',
@@ -115,10 +116,10 @@ export const UNIVERSITY_WRITING_THEMES = [
         FOR_EXAMPLE,
         THIS_IS_BECAUSE,
       ], [
-        option('[on weekends]', '（書き直す前の文は消した）', 'only は「〜しか」。and で might ... と cannot ... の2つの述語を並べる。', {
-          subject: '（書き直す前の文は消した）',
-          example: '（書き直す前の文は消した）',
-          thisIs: '（書き直す前の文は消した）',
+        option('[on weekends]', '週末しか家を空けられず急いで回ることになる', 'only は「〜しか」。so の後ろに、その結果どうなるかを続ける。', {
+          subject: '{Most of them} {can leave home} only [on weekends], so {they have to} {visit places} {quickly}',
+          example: '{most of them} {can leave home} only [on weekends], so {they have to} {visit places} {quickly}',
+          thisIs: '{most of them} {can leave home} only [on weekends], so {they have to} {visit places} {quickly}',
         }, 'slow2'),
         option('[a few days]', '休みは数日しかない人が多い', 'take A off で「Aの休みを取る」。at a time は「一度に」。', {
           subject: ['Many people can take only [a few days] off at a time', 'Many people can only take [a few days] off at a time'],
@@ -127,10 +128,10 @@ export const UNIVERSITY_WRITING_THEMES = [
         }, 'slow2'),
       ]),
       slow2: node('point2', 'もう1つの事情', 'もう1つの事情をどう書き出す？', 'もう1つの事情を選ぼう', [ALSO, IN_ADDITION, MOREOVER], [
-        option('[direct flights]', '（書き直す前の文は消した）', '（書き直す前の文は消した）', {
-          also: '（書き直す前の文は消した）',
-          addition: '（書き直す前の文は消した）',
-          moreover: '（書き直す前の文は消した）',
+        option('[slower trains]', '遅い乗り物は日数がかかり宿代もかさむ', ', which が前の内容全体を受けて説明を足す。mean -ing で「〜することになる」。', {
+          also: '[slower trains] {and ships} {take extra days,} {which means} {paying for} {more nights} {at hotels}',
+          addition: '[slower trains] {and ships} {take extra days,} {which means} {paying for} {more nights} {at hotels}',
+          moreover: '[slower trains] {and ships} {take extra days,} {which means} {paying for} {more nights} {at hotels}',
         }, null, null, 'wg_not_always'),
         option('[trains and buses]', '鉄道やバスでは時間がかかりすぎる', 'using ... instead of planes が主語の動名詞。instead of A で「Aの代わりに」。', {
           also: 'using [trains and buses] instead of planes often takes too much time',
@@ -143,10 +144,10 @@ export const UNIVERSITY_WRITING_THEMES = [
         FOR_EXAMPLE,
         FIRST,
       ], [
-        option('[packing light]', '（書き直す前の文は消した）', '（書き直す前の文は消した）', {
-          subject: ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
-          example: ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
-          first: ['（書き直す前の文は消した）', '（書き直す前の文は消した）'],
+        option('[packing light]', '荷物を軽くするのは小さい子のいる家族にはむずかしい', 'packing light（荷物を軽くすること）が主語の動名詞。1つのことなので is。', {
+          subject: '[Packing light] {is not easy} {for families} {with small children}',
+          example: '[packing light] {is not easy} {for families} {with small children}',
+          first: '[packing light] {is not easy} {for families} {with small children}',
         }, 'light2'),
         option('[local food]', '地元の食べ物だけ食べるのはむずかしい', 'eating only local food が主語。can be で「〜なこともある」。', {
           subject: 'Eating only [local food] can be hard for people with allergies',
@@ -159,10 +160,10 @@ export const UNIVERSITY_WRITING_THEMES = [
         IN_ADDITION,
         SECOND,
       ], [
-        option('[proper disposal methods]', '（書き直す前の文は消した）', '（書き直す前の文は消した）', {
-          subject: '（書き直す前の文は消した）',
-          addition: '（書き直す前の文は消した）',
-          second: '（書き直す前の文は消した）',
+        option('[do not know]', '慣れない町ではごみの捨て場所が分からない', 'sorting trash（ごみを分けること）が主語。where to do で「どこに〜すればよいか」。', {
+          subject: '{Sorting trash} {takes time} because {travelers} [do not know] {where to throw it away} {in a new town}',
+          addition: '{sorting trash} {takes time} because {travelers} [do not know] {where to throw it away} {in a new town}',
+          second: '{sorting trash} {takes time} because {travelers} [do not know] {where to throw it away} {in a new town}',
         }, 'light3'),
         option('[rules]', 'ごみの分け方の決まりが国ごとに違う', 'because の後ろに主語と動詞。in each country は「国ごとに」。', {
           subject: 'Recycling {can be difficult} because the [rules] {for sorting trash} {are different} {in each country}',
@@ -171,10 +172,10 @@ export const UNIVERSITY_WRITING_THEMES = [
         }, 'light3'),
       ]),
       light3: node('point3', '例3', '最後の例をどう書き出す？', '最後の例を選ぼう', [ALSO, MOREOVER, FINALLY], [
-        option('[health conditions]', '（書き直す前の文は消した）', 'make A B で「AをBにする」。impractical は「現実的でない」。', {
-          also: ['（書き直す前の文は消した）', '（書き直す前の文は消した）', '（書き直す前の文は消した）', '（書き直す前の文は消した）'],
-          moreover: ['（書き直す前の文は消した）', '（書き直す前の文は消した）', '（書き直す前の文は消した）', '（書き直す前の文は消した）'],
-          finally: ['（書き直す前の文は消した）', '（書き直す前の文は消した）', '（書き直す前の文は消した）', '（書き直す前の文は消した）'],
+        option('[health problems]', '体の具合で長く歩いたり自転車に乗ったりできない人もいる', 'may not be able to do で「〜できないかもしれない」。with A が people を説明する。', {
+          also: '{people} with [health problems] {may not} {be able to} {walk or bike} far',
+          moreover: '{people} with [health problems] {may not} {be able to} {walk or bike} far',
+          finally: '{people} with [health problems] {may not} {be able to} {walk or bike} far',
         }),
         option('[older people]', 'お年寄りには歩いて回るのはむずかしい', 'may be で「〜かもしれない」。walking everywhere が主語。', {
           also: 'walking everywhere may be tiring for [older people]',
@@ -187,10 +188,10 @@ export const UNIVERSITY_WRITING_THEMES = [
         THIS_IS_BECAUSE,
         expr('problem', 'The problem is that', 'The problem is that ＋文', '「問題は〜ということだ」と、むずかしさの中身を示す', 'wg_reason_is_that'),
       ], [
-        option('[greenwashing]', '（書き直す前の文は消した）', 'make it 形容詞 to do で「〜するのを…にする」。it は to identify ... を指す。', {
-          because: '（書き直す前の文は消した）',
-          thisIs: '（書き直す前の文は消した）',
-          problem: '（書き直す前の文は消した）',
+        option('[real]', '本当に環境によい宿と見せかけの宿を見分けにくい', 'tell A from B で「AとBを見分ける」。fake ones は「見せかけのもの（宿）」。', {
+          because: '{we cannot} easily tell [real] {eco-friendly hotels} {from fake ones}',
+          thisIs: '{we cannot} easily tell [real] {eco-friendly hotels} {from fake ones}',
+          problem: '{we cannot} easily tell [real] {eco-friendly hotels} {from fake ones}',
         }, 'green2'),
         option('[more expensive]', '環境に配慮した宿は高いことが多い', 'often は be動詞の後ろ。more expensive は比較級。', {
           because: 'eco-friendly hotels are often [more expensive] than ordinary hotels',
@@ -203,10 +204,10 @@ export const UNIVERSITY_WRITING_THEMES = [
         FOR_EXAMPLE,
         IN_FACT,
       ], [
-        option('[scarce]', '認証を受けた宿が少ない', 'scarce は「少ない・不足している」。may be で可能性を表す。', {
-          subject: '（書き直す前の文は消した）',
-          example: '（書き直す前の文は消した）',
-          inFact: '（書き直す前の文は消した）',
+        option('[certified]', '認証を受けた宿が少ない', 'certified は「認証を受けた」。rare は「めずらしい・少ない」。', {
+          subject: 'Officially [certified] hotels are rare',
+          example: 'officially [certified] hotels are rare',
+          inFact: 'officially [certified] hotels are rare',
         }, 'green3'),
         option('[few]', '小さな町にはそうした宿がほとんどない', 'few は「ほとんどない」。a few（少しある）と区別する。', {
           subject: 'There are [few] such places in small towns',
@@ -219,10 +220,10 @@ export const UNIVERSITY_WRITING_THEMES = [
         MOREOVER,
         BESIDES,
       ], [
-        option('[conventional hotels]', '（書き直す前の文は消した）', 'Staying in ... が主語の動名詞。compete with A で「Aと張り合う」。', {
-          subject: '（書き直す前の文は消した）',
-          moreover: '（書き直す前の文は消した）',
-          besides: '（書き直す前の文は消した）',
+        option('[big hotels]', '小さな宿は大きなホテルほど人目を気にせず過ごせない', 'less private than A で「Aほど人目から守られていない」。so の後ろに結果を続ける。', {
+          subject: '{Small lodges} {are also} {less private} than [big hotels], so {some travelers} {avoid them}',
+          moreover: '{small lodges} {are also} {less private} than [big hotels], so {some travelers} {avoid them}',
+          besides: '{small lodges} {are also} {less private} than [big hotels], so {some travelers} {avoid them}',
         }, 'close'),
         option('[less comfortable]', '民泊は快適さで劣る', 'less + 形容詞 + than で「〜ほど…でない」。', {
           subject: 'Homestays are sometimes [less comfortable] than hotels, especially for families with children',
@@ -278,9 +279,9 @@ export const UNIVERSITY_WRITING_THEMES = [
         expr('despite', 'Despite these challenges,', 'Despite these challenges, ＋文', 'despite ＋名詞で「〜にもかかわらず」と、それでも大事なことを言う', 'wg_despite'),
         expr('evenSo', 'Even so,', 'Even so, ＋文', '「それでも」と、むずかしさを認めたうえで結ぶ', 'wg_concession'),
       ], [
-        option('[sustainable principles]', '（書き直す前の文は消した）', '（書き直す前の文は消した）', {
-          despite: '（書き直す前の文は消した）',
-          evenSo: '（書き直す前の文は消した）',
+        option('[sustainable travel]', 'それでも続けていくべき', 'keep -ing で「〜し続ける」。should は「〜すべきだ」。', {
+          despite: 'we should keep trying [sustainable travel]',
+          evenSo: 'we should keep trying [sustainable travel]',
         }),
         option('[small steps]', 'できることから始めればよい', 'start with A で「Aから始める」。should は「〜すべきだ」。', {
           despite: 'we should start with [small steps]',
@@ -297,7 +298,7 @@ export const UNIVERSITY_WRITING_THEMES = [
     title: 'お酒の飲みすぎを防ぐ指針を提案する',
     emoji: '🍶',
     scene: 'お酒を飲む量と健康の関係を調べた研究の記事を読みました。あなたが、お酒の飲み方の指針を決める委員だとします。',
-    question: '（書き直す前の文は消した）',
+    question: 'What rule would help people drink less alcohol? Give at least one idea and explain it.',
     task: '本文をそのまま写さずに、50語以内の英語で提案と説明を書く。',
     wordRange: [30, 50],
     rubric: ['提案を示した', 'その提案が必要な理由を書いた', 'その提案で何が変わるかを説明した'],
@@ -390,7 +391,7 @@ export const UNIVERSITY_WRITING_THEMES = [
     title: '日本の力を取り戻す技術は？',
     emoji: '🤖',
     scene: 'かつて世界をリードした日本の技術が、ほかの国に追いつかれているという記事を読みました。',
-    question: '（書き直す前の文は消した）',
+    question: 'From a young person’s point of view, what product or service could make Japan a leader in technology again?',
     task: '本文をそのまま写さずに、日本の力を取り戻せる技術・サービスについて、あなたの考えを60語以内の英語で書く。',
     wordRange: [35, 60],
     rubric: ['技術・サービスを1つ挙げた', 'それが日本に向いている理由を書いた', 'それで何が起きるかを書いた'],
@@ -515,7 +516,7 @@ export const UNIVERSITY_WRITING_THEMES = [
     title: '外国人の隣で麺をすするのは問題？',
     emoji: '🍜',
     scene: '「ヌーハラ（麺をすする音が人を不快にさせる）」という言葉についての記事を読みました。記事には、すするのは日本の食文化で、香りを感じやすくなり熱い麺を冷ませるといった利点もあると書かれています。',
-    question: '（書き直す前の文は消した）',
+    question: 'Is it a problem if you slurp your noodles?',
     task: '本文の語句は使ってよいが文をそのまま写さずに、あなたの考えを70〜100語の英語の段落で書く。',
     wordRange: [70, 100],
     rubric: ['問題かどうかの立場を示した', '理由を2つ書いた', '立場をもう一度まとめた'],
@@ -740,7 +741,7 @@ export const UNIVERSITY_WRITING_THEMES = [
     title: '外国人観光客を増やす政策に賛成？',
     emoji: '✈️',
     scene: '日本政府が外国人観光客を増やそうとしているという記事を読みました。観光は経済を元気にする一方で、混雑など地元の暮らしへの影響も指摘されています。',
-    question: '（書き直す前の文は消した）',
+    question: 'The Japanese government wants more tourists to come from abroad. Do you support this plan?',
     task: '本文の語句は使ってよいが文をそのまま写さずに、70〜100語の英語で意見と理由・例を書く。',
     wordRange: [70, 100],
     rubric: ['賛成か反対かを示した', '理由と例を書いた', '条件や提案で結んだ'],
@@ -1005,7 +1006,7 @@ export const UNIVERSITY_WRITING_THEMES = [
     title: '世界をよりよい場所にするためにできること',
     emoji: '🌏',
     scene: '世界を住みよい場所にするためにできることを1つ挙げ、主張をまとめた文で始め、裏づけを述べ、最後の一文で締める段落を書きます。',
-    question: '（書き直す前の文は消した）',
+    question: 'What is one thing that would make the world better for everyone?',
     task: '主張をまとめた文で始め、裏づけを述べ、最後の文で締める。80語以上100語以内の英語で書く。',
     wordRange: [80, 100],
     rubric: ['主張をまとめた文で始めた', '裏づけを2つ書いた', '最後の文で締めた'],
@@ -1456,7 +1457,7 @@ export const UNIVERSITY_WRITING_THEMES = [
     title: '学校や部活の雰囲気をよくする礼儀のルール',
     emoji: '🤝',
     scene: 'アメリカの病院で「3メートル手前で目を合わせて笑顔」「1.5メートル手前であいさつ」という2つの簡単なルールを始めたら、患者の満足度が上がりました。礼儀と敬意が組織をよくするという研究とも合います。',
-    question: '（書き直す前の文は消した）',
+    question: 'What rule about being polite would make your school or club a better place?',
     task: '学校か部活に取り入れたい礼儀・敬意のルールを、120〜150語の英語でくわしく説明する。',
     wordRange: [120, 150],
     rubric: ['取り入れたいルールを示した', 'なぜ必要かを書いた', '具体的なやり方と効果を書いた', 'まとめた'],
@@ -1643,7 +1644,7 @@ export const UNIVERSITY_WRITING_THEMES = [
     title: '高校の授業で学んだいちばんおもしろいこと',
     emoji: '🔬',
     scene: '高校の授業（部活ではなく教科）で学んだことのうち、いちばんおもしろいことを、その分野を学んだことのない人にも分かるように説明します。',
-    question: '（書き直す前の文は消した）',
+    question: 'Which lesson taught you something really interesting? Explain what you learned and why it interested you.',
     task: '何を学んだか、なぜおもしろいかを、学んだことのない人にも分かるように120〜150語の英語で書く。',
     wordRange: [120, 150],
     rubric: ['学んだことを1つ挙げた', '知らない人にも分かるように説明した', 'なぜおもしろいかを書いた'],
@@ -1867,7 +1868,7 @@ export const UNIVERSITY_WRITING_THEMES = [
     title: '大きな困難を乗りこえた人',
     emoji: '🧗',
     scene: '自分以外で、人生で大きな困難を経験した人について書きます。今も生きている人か亡くなった人か、日本人か外国人か、有名か身近な人かは問いません。',
-    question: '（書き直す前の文は消した）',
+    question: 'Choose a person who faced a great difficulty in life, and write about that person.',
     task: 'まずその人の背景（年齢・住む所など）を簡単に書き、次にどんな困難をどう乗りこえたかをくわしく、120〜150語の英語で書く。',
     wordRange: [120, 150],
     rubric: ['その人の背景を書いた', 'どんな困難だったかを書いた', 'どう乗りこえたかをくわしく書いた', 'その人から学んだことで結んだ'],
@@ -2090,7 +2091,7 @@ export const UNIVERSITY_WRITING_THEMES = [
     title: '若者が政治に関心を持たない理由と対策',
     emoji: '🗳️',
     scene: '政治は地域・学校・会社・政府などでの集団の意思決定で、暮らしに深く関わります。それでも日本の若者の多くは、政治を退屈で重いと感じたり、政府を信頼できなかったりして、関心を持たないと言われます。',
-    question: '（書き直す前の文は消した）',
+    question: 'Why do so many young people feel this way, and how could we change the situation?',
     task: '(1) 若者が政治に関心を持たない大きな理由を1つ、(2) それをふまえて若者が政治に参加するためにできることを、具体例を入れて120〜150語の英語で書く。',
     wordRange: [120, 150],
     rubric: ['大きな理由を1つ示した', '理由を具体例で説明した', '理由に合う対策を書いた', '対策の効果を書いた'],
@@ -2326,7 +2327,7 @@ export const UNIVERSITY_WRITING_THEMES = [
     title: '始めたい事業かNPO',
     emoji: '🌱',
     scene: '事業かNPO（非営利団体）を始めるとしたら、何を始めたいか、なぜそれが必要だと思うかを書きます。事業かNPOのどちらか一方だけについて書きます。',
-    question: '（書き直す前の文は消した）',
+    question: 'If you could start a business or an NPO (non-profit organization), which would you start, and what would it do? Explain why people need it.',
     task: '事業かNPOのどちらか一方だけについて、何を始めたいか、なぜ必要かを、導入・本論・結論のある120〜150語の英語で書く。',
     wordRange: [120, 150],
     rubric: ['事業かNPOかと中身を示した', 'なぜ必要かを説明した', '具体的な活動と例を書いた', '結論でまとめた'],

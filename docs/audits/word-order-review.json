@@ -6,7 +6,7 @@
     "all": 1600,
     "span": 592,
     "cards": 1008,
-    "alternatives": 87
+    "alternatives": 79
   },
   "items": [
     {
@@ -7176,15 +7176,15 @@
     {
       "id": "wt_5_important_thing:thing.a~is",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "My pencil case is really important to me",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "My",
+        "pencil case",
+        "is",
+        "really",
+        "important",
+        "to",
+        "me"
       ],
       "form": "cards",
       "alternatives": [],
@@ -7210,15 +7210,15 @@
     {
       "id": "wt_5_important_thing:thing.b~is",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "My bike is really important to me",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "My",
+        "bike",
+        "is",
+        "really",
+        "important",
+        "to",
+        "me"
       ],
       "form": "cards",
       "alternatives": [],
@@ -7244,15 +7244,15 @@
     {
       "id": "wt_5_important_thing:thing.c~is",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "My dictionary is really important to me",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "My",
+        "dictionary",
+        "is",
+        "really",
+        "important",
+        "to",
+        "me"
       ],
       "form": "cards",
       "alternatives": [],
@@ -7278,18 +7278,17 @@
     {
       "id": "wt_5_important_thing:whyCase.a~because",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "because I got it as a birthday present from my uncle",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "because",
+        "I",
+        "got",
+        "it",
+        "as",
+        "a birthday present",
+        "from",
+        "my",
+        "uncle"
       ],
       "form": "cards",
       "alternatives": [],
@@ -7299,18 +7298,17 @@
     {
       "id": "wt_5_important_thing:whyCase.a~thisIs",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "This is because I got it as a birthday present from my uncle",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "This is because",
+        "I",
+        "got",
+        "it",
+        "as",
+        "a birthday present",
+        "from",
+        "my",
+        "uncle"
       ],
       "form": "cards",
       "alternatives": [],
@@ -7426,12 +7424,14 @@
     {
       "id": "wt_5_important_thing:wishCase.a~want",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I want to keep using it in high school",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I want to",
+        "keep using",
+        "it",
+        "in",
+        "high",
+        "school"
       ],
       "form": "cards",
       "alternatives": [],
@@ -7441,12 +7441,14 @@
     {
       "id": "wt_5_important_thing:wishCase.a~will",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I will keep using it in high school",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I will",
+        "keep using",
+        "it",
+        "in",
+        "high",
+        "school"
       ],
       "form": "cards",
       "alternatives": [],
@@ -7828,12 +7830,12 @@
     {
       "id": "wt_5_important_thing:wishDictionary.a~want",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I want to use it for many years",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I want to",
+        "use",
+        "it",
+        "for many years"
       ],
       "form": "cards",
       "alternatives": [],
@@ -7843,12 +7845,12 @@
     {
       "id": "wt_5_important_thing:wishDictionary.a~will",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I will use it for many years",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I will",
+        "use",
+        "it",
+        "for many years"
       ],
       "form": "cards",
       "alternatives": [],
@@ -8654,15 +8656,15 @@
     {
       "id": "wt_5_local_food:agreeWhy.a~because",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "because fresh vegetables are sold near our homes",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "because",
+        "fresh vegetables",
+        "are",
+        "sold",
+        "near",
+        "our",
+        "homes"
       ],
       "form": "cards",
       "alternatives": [],
@@ -8672,15 +8674,15 @@
     {
       "id": "wt_5_local_food:agreeWhy.a~thisIs",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "This is because fresh vegetables are sold near our homes",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "This is because",
+        "fresh vegetables",
+        "are",
+        "sold",
+        "near",
+        "our",
+        "homes"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9048,13 +9050,14 @@
     {
       "id": "wt_4_movies:theater1.a~when",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "When I watch movies there, I can forget about everything else",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "When I watch movies there,",
+        "I",
+        "can",
+        "forget",
+        "about",
+        "everything else"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9064,14 +9067,15 @@
     {
       "id": "wt_4_movies:theater1.a~first",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "First, I can forget about everything else there",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "First,",
+        "I",
+        "can",
+        "forget",
+        "about",
+        "everything else",
+        "there"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9081,15 +9085,15 @@
     {
       "id": "wt_4_movies:theater1.b~when",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "When I watch movies there, the big screen makes movies more exciting",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "When I watch movies there,",
+        "the",
+        "big screen",
+        "makes",
+        "movies",
+        "more",
+        "exciting"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9117,14 +9121,14 @@
     {
       "id": "wt_4_movies:theater2.a~also",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Also, the sound there is loud and clear",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Also,",
+        "the",
+        "sound",
+        "there",
+        "is",
+        "loud and clear"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9134,12 +9138,14 @@
     {
       "id": "wt_4_movies:theater2.a~canAlso",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I can also enjoy the loud and clear sound there",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I can also",
+        "enjoy",
+        "the",
+        "loud and clear",
+        "sound",
+        "there"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9263,18 +9269,16 @@
     {
       "id": "wt_4_movies:home1.a~can",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I can watch a movie at any time of the day",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I can",
+        "watch",
+        "a",
+        "movie",
+        "at any time",
+        "of",
+        "the",
+        "day"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9284,20 +9288,18 @@
     {
       "id": "wt_4_movies:home1.a~first",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "First, I can watch a movie at any time of the day",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "First,",
+        "I",
+        "can",
+        "watch",
+        "a",
+        "movie",
+        "at any time",
+        "of",
+        "the",
+        "day"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9347,15 +9349,15 @@
     {
       "id": "wt_4_movies:home2.a~also",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Also, it is cheaper than going out",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Also,",
+        "it",
+        "is",
+        "cheaper",
+        "than",
+        "going",
+        "out"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9365,15 +9367,15 @@
     {
       "id": "wt_4_movies:home2.a~second",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Second, it is cheaper than going out",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Second,",
+        "it",
+        "is",
+        "cheaper",
+        "than",
+        "going",
+        "out"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9489,14 +9491,14 @@
     {
       "id": "wt_4_photo_place:place.a~should",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "You should visit Omihachiman with your friend",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "You should",
+        "visit",
+        "Omihachiman",
+        "with",
+        "your",
+        "friend"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9526,14 +9528,14 @@
     {
       "id": "wt_4_photo_place:place.b~should",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "You should visit Hikone Castle with your friend",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "You should",
+        "visit",
+        "Hikone Castle",
+        "with",
+        "your",
+        "friend"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9563,14 +9565,14 @@
     {
       "id": "wt_4_photo_place:place.c~should",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "You should visit Lake Biwa with your friend",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "You should",
+        "visit",
+        "Lake Biwa",
+        "with",
+        "your",
+        "friend"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9600,19 +9602,18 @@
     {
       "id": "wt_4_photo_place:omi.a~you",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "You can walk along a canal with old houses on both sides",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "You can",
+        "walk",
+        "along",
+        "a",
+        "canal",
+        "with",
+        "old houses",
+        "on",
+        "both",
+        "sides"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9622,19 +9623,18 @@
     {
       "id": "wt_4_photo_place:omi.a~she",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "She can walk along a canal with old houses on both sides",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "She can",
+        "walk",
+        "along",
+        "a",
+        "canal",
+        "with",
+        "old houses",
+        "on",
+        "both",
+        "sides"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9828,13 +9828,13 @@
     {
       "id": "wt_4_photo_place:end.a~sure",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I am sure that she will love the view",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I am sure that",
+        "she",
+        "will",
+        "love",
+        "the view"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9844,13 +9844,13 @@
     {
       "id": "wt_4_photo_place:end.a~hope",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I hope she will love the view",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I hope",
+        "she",
+        "will",
+        "love",
+        "the view"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9958,12 +9958,12 @@
     {
       "id": "wt_4_festival_ad:idea.a~think",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I think making posters is better",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I think",
+        "making posters",
+        "is",
+        "better"
       ],
       "form": "cards",
       "alternatives": [],
@@ -9973,13 +9973,13 @@
     {
       "id": "wt_4_festival_ad:idea.a~should",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "We should make posters for the festival",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "We should",
+        "make posters",
+        "for",
+        "the",
+        "festival"
       ],
       "form": "cards",
       "alternatives": [],
@@ -10020,44 +10020,44 @@
     {
       "id": "wt_4_festival_ad:poster1.a~can",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "We can put them up at stations and schools",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "We can",
+        "put",
+        "them",
+        "up",
+        "at",
+        "stations",
+        "and",
+        "schools"
       ],
       "form": "cards",
       "alternatives": [
-        "（書き直す前の文は消した）"
+        "{We can} put them up at schools and [stations]"
       ],
       "verdict": "alternatives",
-      "note": "and や or で並ぶ語句は、入れかえても同じ意味の正しい英文になる（文を終える区切りでは「.」の付いた最後のカードが決まるので、最後のカードが変わる並びは出さない）。"
+      "note": "語句カードの並びを読み、別解の並びも同じ意味の正しい英文になるので、どちらも正解にする。"
     },
     {
       "id": "wt_4_festival_ad:poster1.a~easy",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "It is easy to put them up at stations and schools",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "It is easy to",
+        "put",
+        "them",
+        "up",
+        "at",
+        "stations",
+        "and",
+        "schools"
       ],
       "form": "cards",
       "alternatives": [
-        "（書き直す前の文は消した）"
+        "{It is easy to} put them up at schools and [stations]"
       ],
       "verdict": "alternatives",
-      "note": "and や or で並ぶ語句は、入れかえても同じ意味の正しい英文になる（文を終える区切りでは「.」の付いた最後のカードが決まるので、最後のカードが変わる並びは出さない）。"
+      "note": "語句カードの並びを読み、別解の並びも同じ意味の正しい英文になるので、どちらも正解にする。"
     },
     {
       "id": "wt_4_festival_ad:poster1.b~can",
@@ -10096,16 +10096,16 @@
     {
       "id": "wt_4_festival_ad:poster2.a~people",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "People who are busy can notice them, too",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "People",
+        "who",
+        "are",
+        "busy",
+        "can",
+        "notice",
+        "them,",
+        "too"
       ],
       "form": "cards",
       "alternatives": [],
@@ -10115,17 +10115,17 @@
     {
       "id": "wt_4_festival_ad:poster2.a~so",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "So people who are busy can notice them, too",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "So",
+        "people",
+        "who",
+        "are",
+        "busy",
+        "can",
+        "notice",
+        "them,",
+        "too"
       ],
       "form": "cards",
       "alternatives": [],
@@ -10609,13 +10609,14 @@
     {
       "id": "wt_3_tour_choice:tour.b~the",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "The Farm Tour sounds like more fun",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "The",
+        "Farm Tour",
+        "sounds",
+        "like",
+        "more",
+        "fun"
       ],
       "form": "cards",
       "alternatives": [],
@@ -10663,56 +10664,60 @@
     {
       "id": "wt_3_tour_choice:bus1.a~because",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "because we can tell them about the temple in English",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "because",
+        "we",
+        "can",
+        "tell",
+        "them",
+        "about",
+        "the temple",
+        "in English"
       ],
       "form": "cards",
-      "alternatives": [
-        "（書き直す前の文は消した）"
-      ],
-      "verdict": "alternatives",
-      "note": "and や or で並ぶ語句は、入れかえても同じ意味の正しい英文になる（文を終える区切りでは「.」の付いた最後のカードが決まるので、最後のカードが変わる並びは出さない）。"
+      "alternatives": [],
+      "verdict": "unique",
+      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
       "id": "wt_3_tour_choice:bus1.a~thisIs",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "This is because we can tell them about the temple in English",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "This is because",
+        "we",
+        "can",
+        "tell",
+        "them",
+        "about",
+        "the temple",
+        "in English"
       ],
       "form": "cards",
-      "alternatives": [
-        "（書き直す前の文は消した）"
-      ],
-      "verdict": "alternatives",
-      "note": "and や or で並ぶ語句は、入れかえても同じ意味の正しい英文になる（文を終える区切りでは「.」の付いた最後のカードが決まるので、最後のカードが変わる並びは出さない）。"
+      "alternatives": [],
+      "verdict": "unique",
+      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
       "id": "wt_3_tour_choice:bus1.a~if",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "If we tell them about the temple in English",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "If",
+        "we",
+        "tell",
+        "them",
+        "about",
+        "the temple",
+        "in English"
       ],
       "form": "cards",
       "alternatives": [
-        "（書き直す前の文は消した）"
+        "{If} we tell them {in English} about [the temple]"
       ],
       "verdict": "alternatives",
-      "note": "and や or で並ぶ語句は、入れかえても同じ意味の正しい英文になる（文を終える区切りでは「.」の付いた最後のカードが決まるので、最後のカードが変わる並びは出さない）。"
+      "note": "語句カードの並びを読み、別解の並びも同じ意味の正しい英文になるので、どちらも正解にする。"
     },
     {
       "id": "wt_3_tour_choice:bus1.b~because",
@@ -10776,13 +10781,13 @@
     {
       "id": "wt_3_tour_choice:busHistory.a~willIf",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "they will feel closer to our city",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "they will",
+        "feel closer",
+        "to",
+        "our",
+        "city"
       ],
       "form": "cards",
       "alternatives": [],
@@ -10792,13 +10797,13 @@
     {
       "id": "wt_3_tour_choice:busHistory.a~canIf",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "they can feel closer to our city",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "they can",
+        "feel closer",
+        "to",
+        "our",
+        "city"
       ],
       "form": "cards",
       "alternatives": [],
@@ -10808,15 +10813,15 @@
     {
       "id": "wt_3_tour_choice:busHistory.a~so",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "So they will feel closer to our city",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "So",
+        "they",
+        "will",
+        "feel closer",
+        "to",
+        "our",
+        "city"
       ],
       "form": "cards",
       "alternatives": [],
@@ -10826,15 +10831,15 @@
     {
       "id": "wt_3_tour_choice:busHistory.a~hope",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I hope they will feel closer to our city",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I hope",
+        "they",
+        "will",
+        "feel closer",
+        "to",
+        "our",
+        "city"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11180,19 +11185,19 @@
     {
       "id": "wt_3_tour_choice:farm1.a~because",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "because the students can learn to make jam from local fruit",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "because",
+        "the",
+        "students",
+        "can",
+        "learn",
+        "to",
+        "make",
+        "jam",
+        "from",
+        "local",
+        "fruit"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11202,19 +11207,19 @@
     {
       "id": "wt_3_tour_choice:farm1.a~thisIs",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "This is because the students can learn to make jam from local fruit",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "This is because",
+        "the",
+        "students",
+        "can",
+        "learn",
+        "to",
+        "make",
+        "jam",
+        "from",
+        "local",
+        "fruit"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11224,19 +11229,19 @@
     {
       "id": "wt_3_tour_choice:farm1.a~reasonIs",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "The reason is that the students can learn to make jam from local fruit",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "The reason is that",
+        "the",
+        "students",
+        "can",
+        "learn",
+        "to",
+        "make",
+        "jam",
+        "from",
+        "local",
+        "fruit"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11309,45 +11314,43 @@
     {
       "id": "wt_3_tour_choice:farmHow.a~by",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "by asking the farmers questions in easy Japanese",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "by",
+        "asking",
+        "the",
+        "farmers",
+        "questions",
+        "in",
+        "easy",
+        "Japanese"
       ],
       "form": "cards",
-      "alternatives": [
-        "（書き直す前の文は消した）"
-      ],
-      "verdict": "alternatives",
-      "note": "and や or で並ぶ語句は、入れかえても同じ意味の正しい英文になる（文を終える区切りでは「.」の付いた最後のカードが決まるので、最後のカードが変わる並びは出さない）。"
+      "alternatives": [],
+      "verdict": "unique",
+      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
       "id": "wt_3_tour_choice:farmHow.a~can",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "They can learn it by asking the farmers questions in easy Japanese",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "They can",
+        "learn",
+        "it",
+        "by",
+        "asking",
+        "the",
+        "farmers",
+        "questions",
+        "in",
+        "easy",
+        "Japanese"
       ],
       "form": "cards",
-      "alternatives": [
-        "（書き直す前の文は消した）"
-      ],
-      "verdict": "alternatives",
-      "note": "and や or で並ぶ語句は、入れかえても同じ意味の正しい英文になる（文を終える区切りでは「.」の付いた最後のカードが決まるので、最後のカードが変わる並びは出さない）。"
+      "alternatives": [],
+      "verdict": "unique",
+      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
       "id": "wt_3_tour_choice:farmHow.b~by",
@@ -11576,11 +11579,12 @@
     {
       "id": "wt_3_washi:idea.b~subject",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Trying shodo on washi is more fun",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Trying shodo on washi",
+        "is",
+        "more",
+        "fun"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11590,12 +11594,13 @@
     {
       "id": "wt_3_washi:idea.b~think",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I think trying shodo on washi is more fun",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I think",
+        "trying shodo on washi",
+        "is",
+        "more",
+        "fun"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11620,14 +11625,17 @@
     {
       "id": "wt_3_washi:jacket1.a~because",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "because we can protect our books with them at school",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "because",
+        "we",
+        "can",
+        "protect",
+        "our books",
+        "with",
+        "them",
+        "at",
+        "school"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11637,14 +11645,17 @@
     {
       "id": "wt_3_washi:jacket1.a~thisIs",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "This is because we can protect our books with them at school",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "This is because",
+        "we",
+        "can",
+        "protect",
+        "our books",
+        "with",
+        "them",
+        "at",
+        "school"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11654,14 +11665,17 @@
     {
       "id": "wt_3_washi:jacket1.a~reasonIs",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "The reason is that we can protect our books with them at school",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "The reason is that",
+        "we",
+        "can",
+        "protect",
+        "our books",
+        "with",
+        "them",
+        "at",
+        "school"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11728,15 +11742,15 @@
     {
       "id": "wt_3_washi:jacket2.a~and",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "and choose beautiful colors of washi for them",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "and",
+        "choose",
+        "beautiful colors",
+        "of",
+        "washi",
+        "for",
+        "them"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11746,17 +11760,17 @@
     {
       "id": "wt_3_washi:jacket2.a~also",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Also, we can choose beautiful colors of washi for them",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Also,",
+        "we",
+        "can",
+        "choose",
+        "beautiful colors",
+        "of",
+        "washi",
+        "for",
+        "them"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11884,13 +11898,17 @@
     {
       "id": "wt_3_washi:shodo1.a~weCan",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "We can learn how washi is different from other paper",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "We can",
+        "learn",
+        "how",
+        "washi",
+        "is",
+        "different",
+        "from",
+        "other",
+        "paper"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11900,15 +11918,19 @@
     {
       "id": "wt_3_washi:shodo1.a~because",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "because we can learn how washi is different from other paper",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "because",
+        "we",
+        "can",
+        "learn",
+        "how",
+        "washi",
+        "is",
+        "different",
+        "from",
+        "other",
+        "paper"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11918,15 +11940,19 @@
     {
       "id": "wt_3_washi:shodo1.a~thisIs",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "This is because we can learn how washi is different from other paper",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "This is because",
+        "we",
+        "can",
+        "learn",
+        "how",
+        "washi",
+        "is",
+        "different",
+        "from",
+        "other",
+        "paper"
       ],
       "form": "cards",
       "alternatives": [],
@@ -11988,40 +12014,42 @@
     {
       "id": "wt_3_washi:shodo2.a~by",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "by moving a writing brush slowly across it",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "by",
+        "moving",
+        "a writing brush",
+        "slowly",
+        "across",
+        "it"
       ],
       "form": "cards",
-      "alternatives": [],
-      "verdict": "unique",
-      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
+      "alternatives": [
+        "{by} slowly moving [a writing brush] across it"
+      ],
+      "verdict": "alternatives",
+      "note": "語句カードの並びを読み、別解の並びも同じ意味の正しい英文になるので、どちらも正解にする。"
     },
     {
       "id": "wt_3_washi:shodo2.a~also",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Also, we can move a writing brush slowly across it",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Also,",
+        "we",
+        "can",
+        "move",
+        "a writing brush",
+        "slowly",
+        "across",
+        "it"
       ],
       "form": "cards",
-      "alternatives": [],
-      "verdict": "unique",
-      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
+      "alternatives": [
+        "{Also,} we can slowly move [a writing brush] across it"
+      ],
+      "verdict": "alternatives",
+      "note": "語句カードの並びを読み、別解の並びも同じ意味の正しい英文になるので、どちらも正解にする。"
     },
     {
       "id": "wt_3_washi:shodo2.b~by",
@@ -12261,18 +12289,17 @@
     {
       "id": "wt_3_packages:way.a~think",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I think we can use the re-delivery system much better than now",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I think",
+        "we",
+        "can",
+        "use",
+        "the re-delivery system",
+        "much",
+        "better",
+        "than",
+        "now"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12300,18 +12327,18 @@
     {
       "id": "wt_3_packages:way.b~think",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I think using delivery lockers is the easiest way to receive packages",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I think",
+        "using",
+        "delivery lockers",
+        "is",
+        "the",
+        "easiest",
+        "way",
+        "to",
+        "receive",
+        "packages"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12338,15 +12365,15 @@
     {
       "id": "wt_3_packages:redelivery.a~if",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "If we let drivers know our plans early",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "If",
+        "we",
+        "let",
+        "drivers",
+        "know",
+        "our plans",
+        "early"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12356,15 +12383,15 @@
     {
       "id": "wt_3_packages:redelivery.a~when",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "When we let drivers know our plans early",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "When",
+        "we",
+        "let",
+        "drivers",
+        "know",
+        "our plans",
+        "early"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12414,12 +12441,14 @@
     {
       "id": "wt_3_packages:redeliveryResult.a~weCan",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "we can cut the number of wasted trips",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "we can",
+        "cut",
+        "the",
+        "number",
+        "of",
+        "wasted trips"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12429,12 +12458,14 @@
     {
       "id": "wt_3_packages:redeliveryResult.a~itWill",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "it will cut the number of wasted trips",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "it will",
+        "cut",
+        "the",
+        "number",
+        "of",
+        "wasted trips"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12694,17 +12725,14 @@
     {
       "id": "wt_pre2_sustainable_travel:claim.a~opinion",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "In my opinion, traveling slow is difficult for people with busy jobs and little money",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "In my opinion,",
+        "traveling slow",
+        "is difficult",
+        "for people",
+        "with busy jobs",
+        "and little money"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12714,17 +12742,14 @@
     {
       "id": "wt_pre2_sustainable_travel:claim.a~believe",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I believe traveling slow is difficult for people with busy jobs and little money",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I believe",
+        "traveling slow",
+        "is difficult",
+        "for people",
+        "with busy jobs",
+        "and little money"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12734,17 +12759,14 @@
     {
       "id": "wt_pre2_sustainable_travel:claim.a~think",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I think traveling slow is difficult for people with busy jobs and little money",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I think",
+        "traveling slow",
+        "is difficult",
+        "for people",
+        "with busy jobs",
+        "and little money"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12754,16 +12776,16 @@
     {
       "id": "wt_pre2_sustainable_travel:claim.b~opinion",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "In my opinion, sustainable travel brings several challenges to ordinary people",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "In my opinion,",
+        "sustainable",
+        "travel",
+        "brings",
+        "several challenges",
+        "to",
+        "ordinary",
+        "people"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12773,16 +12795,16 @@
     {
       "id": "wt_pre2_sustainable_travel:claim.b~believe",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I believe sustainable travel brings several challenges to ordinary people",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I believe",
+        "sustainable",
+        "travel",
+        "brings",
+        "several challenges",
+        "to",
+        "ordinary",
+        "people"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12792,16 +12814,16 @@
     {
       "id": "wt_pre2_sustainable_travel:claim.b~think",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I think sustainable travel brings several challenges to ordinary people",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I think",
+        "sustainable",
+        "travel",
+        "brings",
+        "several challenges",
+        "to",
+        "ordinary",
+        "people"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12811,16 +12833,17 @@
     {
       "id": "wt_pre2_sustainable_travel:claim.c~opinion",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "In my opinion, it is hard to follow the “Stay Green” principle",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "In my opinion,",
+        "it",
+        "is",
+        "hard",
+        "to",
+        "follow",
+        "the",
+        "“Stay Green”",
+        "principle"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12830,16 +12853,17 @@
     {
       "id": "wt_pre2_sustainable_travel:claim.c~believe",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I believe it is hard to follow the “Stay Green” principle",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I believe",
+        "it",
+        "is",
+        "hard",
+        "to",
+        "follow",
+        "the",
+        "“Stay Green”",
+        "principle"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12849,16 +12873,17 @@
     {
       "id": "wt_pre2_sustainable_travel:claim.c~think",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "I think it is hard to follow the “Stay Green” principle",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "I think",
+        "it",
+        "is",
+        "hard",
+        "to",
+        "follow",
+        "the",
+        "“Stay Green”",
+        "principle"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12925,18 +12950,16 @@
     {
       "id": "wt_pre2_sustainable_travel:slow1.a~subject",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Most of them can leave home only on weekends, so they have to visit places quickly",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Most of them",
+        "can leave home",
+        "only",
+        "on weekends,",
+        "so",
+        "they have to",
+        "visit places",
+        "quickly"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12946,19 +12969,17 @@
     {
       "id": "wt_pre2_sustainable_travel:slow1.a~example",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "For example, most of them can leave home only on weekends, so they have to visit places quickly",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "For example,",
+        "most of them",
+        "can leave home",
+        "only",
+        "on weekends,",
+        "so",
+        "they have to",
+        "visit places",
+        "quickly"
       ],
       "form": "cards",
       "alternatives": [],
@@ -12968,19 +12989,17 @@
     {
       "id": "wt_pre2_sustainable_travel:slow1.a~thisIs",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "This is because most of them can leave home only on weekends, so they have to visit places quickly",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "This is because",
+        "most of them",
+        "can leave home",
+        "only",
+        "on weekends,",
+        "so",
+        "they have to",
+        "visit places",
+        "quickly"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13061,19 +13080,16 @@
     {
       "id": "wt_pre2_sustainable_travel:slow2.a~also",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Also, slower trains and ships take extra days, which means paying for more nights at hotels",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Also,",
+        "slower trains",
+        "and ships",
+        "take extra days,",
+        "which means",
+        "paying for",
+        "more nights",
+        "at hotels"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13083,19 +13099,16 @@
     {
       "id": "wt_pre2_sustainable_travel:slow2.a~addition",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "In addition, slower trains and ships take extra days, which means paying for more nights at hotels",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "In addition,",
+        "slower trains",
+        "and ships",
+        "take extra days,",
+        "which means",
+        "paying for",
+        "more nights",
+        "at hotels"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13105,19 +13118,16 @@
     {
       "id": "wt_pre2_sustainable_travel:slow2.a~moreover",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Moreover, slower trains and ships take extra days, which means paying for more nights at hotels",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Moreover,",
+        "slower trains",
+        "and ships",
+        "take extra days,",
+        "which means",
+        "paying for",
+        "more nights",
+        "at hotels"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13193,76 +13203,49 @@
     {
       "id": "wt_pre2_sustainable_travel:light1.a~subject",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Packing light is not easy for families with small children",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Packing light",
+        "is not easy",
+        "for families",
+        "with small children"
       ],
       "form": "cards",
-      "alternatives": [
-        "（書き直す前の文は消した）"
-      ],
-      "verdict": "alternatives",
-      "note": "and や or で並ぶ語句は、入れかえても同じ意味の正しい英文になる（文を終える区切りでは「.」の付いた最後のカードが決まるので、最後のカードが変わる並びは出さない）。"
+      "alternatives": [],
+      "verdict": "unique",
+      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
       "id": "wt_pre2_sustainable_travel:light1.a~example",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "For example, packing light is not easy for families with small children",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "For example,",
+        "packing light",
+        "is not easy",
+        "for families",
+        "with small children"
       ],
       "form": "cards",
-      "alternatives": [
-        "（書き直す前の文は消した）"
-      ],
-      "verdict": "alternatives",
-      "note": "and や or で並ぶ語句は、入れかえても同じ意味の正しい英文になる（文を終える区切りでは「.」の付いた最後のカードが決まるので、最後のカードが変わる並びは出さない）。"
+      "alternatives": [],
+      "verdict": "unique",
+      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
       "id": "wt_pre2_sustainable_travel:light1.a~first",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "First, packing light is not easy for families with small children",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "First,",
+        "packing light",
+        "is not easy",
+        "for families",
+        "with small children"
       ],
       "form": "cards",
-      "alternatives": [
-        "（書き直す前の文は消した）"
-      ],
-      "verdict": "alternatives",
-      "note": "and や or で並ぶ語句は、入れかえても同じ意味の正しい英文になる（文を終える区切りでは「.」の付いた最後のカードが決まるので、最後のカードが変わる並びは出さない）。"
+      "alternatives": [],
+      "verdict": "unique",
+      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
       "id": "wt_pre2_sustainable_travel:light1.b~subject",
@@ -13332,17 +13315,15 @@
     {
       "id": "wt_pre2_sustainable_travel:light2.a~subject",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Sorting trash takes time because travelers do not know where to throw it away in a new town",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Sorting trash",
+        "takes time",
+        "because",
+        "travelers",
+        "do not know",
+        "where to throw it away",
+        "in a new town"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13352,18 +13333,16 @@
     {
       "id": "wt_pre2_sustainable_travel:light2.a~addition",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "In addition, sorting trash takes time because travelers do not know where to throw it away in a new town",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "In addition,",
+        "sorting trash",
+        "takes time",
+        "because",
+        "travelers",
+        "do not know",
+        "where to throw it away",
+        "in a new town"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13373,18 +13352,16 @@
     {
       "id": "wt_pre2_sustainable_travel:light2.a~second",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Second, sorting trash takes time because travelers do not know where to throw it away in a new town",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Second,",
+        "sorting trash",
+        "takes time",
+        "because",
+        "travelers",
+        "do not know",
+        "where to throw it away",
+        "in a new town"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13453,80 +13430,59 @@
     {
       "id": "wt_pre2_sustainable_travel:light3.a~also",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Also, people with health problems may not be able to walk or bike far",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Also,",
+        "people",
+        "with",
+        "health problems",
+        "may not",
+        "be able to",
+        "walk or bike",
+        "far"
       ],
       "form": "cards",
-      "alternatives": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
-      ],
-      "verdict": "alternatives",
-      "note": "disabilities と health conditions、walking と biking はそれぞれ or で並ぶので、どちらを先にしても正しい（4通り）。"
+      "alternatives": [],
+      "verdict": "unique",
+      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
       "id": "wt_pre2_sustainable_travel:light3.a~moreover",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Moreover, people with health problems may not be able to walk or bike far",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Moreover,",
+        "people",
+        "with",
+        "health problems",
+        "may not",
+        "be able to",
+        "walk or bike",
+        "far"
       ],
       "form": "cards",
-      "alternatives": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
-      ],
-      "verdict": "alternatives",
-      "note": "disabilities と health conditions、walking と biking はそれぞれ or で並ぶので、どちらを先にしても正しい（4通り）。"
+      "alternatives": [],
+      "verdict": "unique",
+      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
       "id": "wt_pre2_sustainable_travel:light3.a~finally",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Finally, people with health problems may not be able to walk or bike far",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Finally,",
+        "people",
+        "with",
+        "health problems",
+        "may not",
+        "be able to",
+        "walk or bike",
+        "far"
       ],
       "form": "cards",
-      "alternatives": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
-      ],
-      "verdict": "alternatives",
-      "note": "disabilities と health conditions、walking と biking はそれぞれ or で並ぶので、どちらを先にしても正しい（4通り）。"
+      "alternatives": [],
+      "verdict": "unique",
+      "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     },
     {
       "id": "wt_pre2_sustainable_travel:light3.b~also",
@@ -13588,18 +13544,15 @@
     {
       "id": "wt_pre2_sustainable_travel:green1.a~because",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "because we cannot easily tell real eco-friendly hotels from fake ones",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "because",
+        "we cannot",
+        "easily",
+        "tell",
+        "real",
+        "eco-friendly hotels",
+        "from fake ones"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13609,18 +13562,15 @@
     {
       "id": "wt_pre2_sustainable_travel:green1.a~thisIs",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "This is because we cannot easily tell real eco-friendly hotels from fake ones",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "This is because",
+        "we cannot",
+        "easily",
+        "tell",
+        "real",
+        "eco-friendly hotels",
+        "from fake ones"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13630,18 +13580,15 @@
     {
       "id": "wt_pre2_sustainable_travel:green1.a~problem",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "The problem is that we cannot easily tell real eco-friendly hotels from fake ones",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "The problem is that",
+        "we cannot",
+        "easily",
+        "tell",
+        "real",
+        "eco-friendly hotels",
+        "from fake ones"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13711,13 +13658,13 @@
     {
       "id": "wt_pre2_sustainable_travel:green2.a~subject",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Officially certified hotels are rare",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Officially",
+        "certified",
+        "hotels",
+        "are",
+        "rare"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13727,14 +13674,14 @@
     {
       "id": "wt_pre2_sustainable_travel:green2.a~example",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "For example, officially certified hotels are rare",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "For example,",
+        "officially",
+        "certified",
+        "hotels",
+        "are",
+        "rare"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13744,14 +13691,14 @@
     {
       "id": "wt_pre2_sustainable_travel:green2.a~inFact",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "In fact, officially certified hotels are rare",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "In fact,",
+        "officially",
+        "certified",
+        "hotels",
+        "are",
+        "rare"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13820,17 +13767,16 @@
     {
       "id": "wt_pre2_sustainable_travel:green3.a~subject",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Small lodges are also less private than big hotels, so some travelers avoid them",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Small lodges",
+        "are also",
+        "less private",
+        "than",
+        "big hotels,",
+        "so",
+        "some travelers",
+        "avoid them"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13840,18 +13786,17 @@
     {
       "id": "wt_pre2_sustainable_travel:green3.a~moreover",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Moreover, small lodges are also less private than big hotels, so some travelers avoid them",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Moreover,",
+        "small lodges",
+        "are also",
+        "less private",
+        "than",
+        "big hotels,",
+        "so",
+        "some travelers",
+        "avoid them"
       ],
       "form": "cards",
       "alternatives": [],
@@ -13861,18 +13806,17 @@
     {
       "id": "wt_pre2_sustainable_travel:green3.a~besides",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Besides, small lodges are also less private than big hotels, so some travelers avoid them",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Besides,",
+        "small lodges",
+        "are also",
+        "less private",
+        "than",
+        "big hotels,",
+        "so",
+        "some travelers",
+        "avoid them"
       ],
       "form": "cards",
       "alternatives": [],
@@ -14341,15 +14285,14 @@
     {
       "id": "wt_pre2_sustainable_travel:close.a~despite",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Despite these challenges, we should keep trying sustainable travel",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Despite these challenges,",
+        "we",
+        "should",
+        "keep",
+        "trying",
+        "sustainable travel"
       ],
       "form": "cards",
       "alternatives": [],
@@ -14359,15 +14302,14 @@
     {
       "id": "wt_pre2_sustainable_travel:close.a~evenSo",
       "source": "テーマ別英作文の区切り",
-      "sentence": "（書き直す前の文は消した）",
+      "sentence": "Even so, we should keep trying sustainable travel",
       "cards": [
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）",
-        "（書き直す前の文は消した）"
+        "Even so,",
+        "we",
+        "should",
+        "keep",
+        "trying",
+        "sustainable travel"
       ],
       "form": "cards",
       "alternatives": [],
@@ -27256,5 +27198,6 @@
       "verdict": "unique",
       "note": "語句カードの並びを読み、同じ意味の正しい並びはこれ1つに決まる（先頭のカードは選んだ書き出しで置いてあり、文を終える区切りは最後のカードに「.」が付いて位置が決まる。ほかの入れかえは意味が変わるか英文にならない）。"
     }
-  ]
+  ],
+  "rewritten": "2026-12-26：テーマ別英作文の部品を自分の文に書き直し（requests/2026-12-26-copyright-and-exam-credit.json）、変わった99文を語句カードの並びで読み直した。"
 }

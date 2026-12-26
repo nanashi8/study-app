@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-26-copyright-and-exam-credit",
+  "title": "全コンテンツが著作権を侵害していないかを確かめ、作りなどを参考にした過去問が具体的にある問題に〔参考：◯大〕などを載せる",
+  "asked": [
+    "コンテンツが著作権を侵害していないか確認しなさい。また、著作権を侵害しないが作り等を参考にした過去問が具体的にあるならば、参考校を〔参考：◯大〕〔参考：◯高〕〔参考：共通一次〕〔参考：茨城県〕等と載せなさい。疑問点は私に確認しなさい。",
+    "（確認への答え）英作文のテーマ別21題（指示文・問いが原文のまま、うち9題は公表の正答例も原文のまま）＝書き直す",
+    "（確認への答え）公開版に残る旧ゲームの画像＝自分で作ったので残す",
+    "（確認への答え）1問ごとの記録がないゆるい参考（現代文の入試型・会話表現の場面・国語の語彙）＝参考にした関係があるのならば載せなさい。",
+    "（確認への答え）試験の名前＝〔参考：共通テスト〕"
+  ],
+  "sessions": [
+    "85e59e2b-b71d-45b2-b339-d0a8824f7f24"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "copyright-survey",
+      "text": "全コンテンツの著作権を確かめ、教材ごとに、もとにしたもの・写しの有無・判断を記録する",
+      "population": "公開しているアプリの全教材（scripts/content-profiles.mjs の全教材）と、教材に使う画像・音・データの素材",
+      "check": "node --test tests/copyright-and-exam-credit.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "writing-rewritten",
+      "text": "英作文のテーマ別の指示文・問い・模範解答を、入試の原文を写さずに書き直す（テーマと問う内容は残す）",
+      "population": "テーマ別の全21題（公表の正答例14本をふくむ）",
+      "check": "node --test tests/copyright-and-exam-credit.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "library-notices",
+      "text": "公開版に入る部品・字体・発音データの著作権表示と許諾の文を public/third-party-notices.txt に全件載せる",
+      "population": "公開版のビルドに入る npm の全パッケージ（間接の依存をふくむ）と、発音記号の生成元",
+      "check": "node --test tests/copyright-and-exam-credit.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "exam-credit-shown",
+      "text": "過去問を参考にした関係がある問題・場面・語・本文の全部に、参考校を〔参考：◯◯〕の形で画面に載せる。試験の名前は実際の名前（共通テスト・センター試験）で書く",
+      "population": "参考にした入試の名前が台帳にある全件：中学と高校の社会・理科4,409問、数学の計算420問、数学の入試演習206問、国語の語彙1,120語、会話表現22場面、英作文テーマ別21題と文法別の2つの形、現代文10本。名前の記録がないものは docs/audits/copyright-survey.json の notCredited に理由つきで残す",
+      "check": "node --test tests/copyright-and-exam-credit.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "audit-and-publish",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "変更した全ファイルと全教材監査の全工程",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

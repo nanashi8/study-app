@@ -47,7 +47,8 @@ test('english: 段落ごとに1文まで、評論でない長文（物語・お�
     }
   }
   // 英語の評論の段落 585（受験長文・ロングリーディング・基礎長文の説明と意見・英作文の問題文のまとまり）
-  assert.equal(paragraphs, 585)
+  // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
+  assert.equal(paragraphs, 583)
   for (const text of ['lit_en_alice_rabbit_hole', 'p_4_library_event', 'br5_family', 'br4_email_emma']) {
     assert.match(built.ledger.english[text], /^外:/, text)
   }
