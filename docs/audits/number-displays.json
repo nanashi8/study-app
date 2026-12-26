@@ -48,7 +48,7 @@
  "counts": {
   "record": 135,
   "data-count": 391,
-  "session-position": 208,
+  "session-position": 209,
   "result": 154,
   "selection": 44,
   "list-count": 59,
@@ -481,9 +481,17 @@
    "text": "節 {sectionIndex + 1}/{passage.sections.length}"
   },
   {
+   "id": "5b250ffdc4ea",
+   "file": "src/components/GendaiReadingParts.jsx",
+   "line": 51,
+   "kind": "session-position",
+   "verdict": "ok",
+   "text": "<h3 className=\"text-sm font-extrabold text-indigo-700\">{`${index + 1}. ${GENDAI_QUESTION_USES[kind.id]}`}</h3>"
+  },
+  {
    "id": "88b132159f29",
    "file": "src/components/GendaiReadingParts.jsx",
-   "line": 50,
+   "line": 78,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sky-700 text-[11px] font-black text-white\">{index + 1}</span>"
@@ -491,7 +499,7 @@
   {
    "id": "8f8bde2f94c9",
    "file": "src/components/GendaiReadingParts.jsx",
-   "line": 82,
+   "line": 110,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<h2 className=\"mt-0.5 font-display text-lg font-extrabold text-ink\">{`読解ルール ${ruleIds.length}件`}</h2>"
@@ -499,7 +507,7 @@
   {
    "id": "0ac0731a66c9",
    "file": "src/components/GendaiReadingParts.jsx",
-   "line": 125,
+   "line": 154,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{a.length > 0 && b.length > 0 && <p className=\"text-center text-[10px] font-black text-ink/40\">{'A ⇔ B（比べられている二つ）'}</p>}"
@@ -507,7 +515,7 @@
   {
    "id": "13392b862cc5",
    "file": "src/components/GendaiReadingParts.jsx",
-   "line": 275,
+   "line": 304,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",

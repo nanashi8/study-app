@@ -2,7 +2,8 @@ import { cx } from './ui.jsx'
 import { MarkText } from './MarkFigure.jsx'
 import { FigureMarkSample, LogicBadge } from './GendaiFigureMarks.jsx'
 import { GENDAI_FIGURE_MARKS } from '../data/gendai/rule-figures.js'
-import { GENDAI_BEFORE_READING, GENDAI_BLOCK_GUIDES, GENDAI_TYPE_GUIDES } from '../data/gendai/key-points.js'
+import { GENDAI_BEFORE_READING, GENDAI_BLOCK_GUIDES, GENDAI_QUESTION_GUIDE, GENDAI_TYPE_GUIDES } from '../data/gendai/key-points.js'
+import { GENDAI_QUESTION_USES } from '../data/gendai/question-marks.js'
 import { GENDAI_KINDS, GENDAI_RULES_BY_ID } from '../data/gendai/index.js'
 import { gendaiGistOf, gendaiLogicFor } from '../lib/gendaiLogic.js'
 import { GENDAI_STRUCTURE_READINGS } from '../data/gendai/structure-readings.js'
@@ -33,6 +34,33 @@ export function GendaiMarkGuide({ ids = Object.keys(GENDAI_FIGURE_MARKS), title 
           )
         })}
       </dl>
+    </section>
+  )
+}
+
+/** ◇の付く問いの読み方：3種類の見分け方と読み方、設問での使い方、◇の付かない「か」。 */
+export function GendaiQuestionGuide() {
+  const guide = GENDAI_QUESTION_GUIDE
+  return (
+    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200" data-gendai-question-guide={guide.kinds.length}>
+      <h2 className="font-display text-base font-extrabold text-ink"><MarkText>{guide.title}</MarkText></h2>
+      <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink/75"><MarkText>{guide.lead}</MarkText></p>
+      <ol className="mt-3 space-y-2.5">
+        {guide.kinds.map((kind, index) => (
+          <li key={kind.id} className="rounded-xl bg-indigo-50 px-3 py-2.5 ring-1 ring-indigo-100" data-gendai-question-guide-kind={kind.id}>
+            <h3 className="text-sm font-extrabold text-indigo-700">{`${index + 1}. ${GENDAI_QUESTION_USES[kind.id]}`}</h3>
+            <p className="mt-1.5 rounded-lg bg-white px-2.5 py-2 text-sm font-bold leading-relaxed text-ink"><MarkText>{kind.example}</MarkText></p>
+            <dl className="mt-2 space-y-1.5 text-sm font-bold leading-relaxed text-ink/75">
+              <div><dt className="text-[11px] font-black text-indigo-700">{'見分け方'}</dt><dd>{kind.find}</dd></div>
+              <div><dt className="text-[11px] font-black text-indigo-700">{'読み方'}</dt><dd>{kind.read}</dd></div>
+            </dl>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 rounded-xl bg-sky-50 px-3 py-2 text-xs font-bold leading-relaxed text-sky-900">
+        <span className="font-black">{'設問では：'}</span>{guide.question}
+      </p>
+      <p className="mt-2 text-xs font-bold leading-relaxed text-ink/55"><MarkText>{guide.except}</MarkText></p>
     </section>
   )
 }
@@ -94,6 +122,7 @@ export function GendaiPrepGuide({ passage, onOpenRules }) {
         </div>
       </section>
       <GendaiMarkGuide />
+      <GendaiQuestionGuide />
     </div>
   )
 }

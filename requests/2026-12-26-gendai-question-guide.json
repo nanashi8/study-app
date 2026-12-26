@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-26-gendai-question-guide",
+  "title": "国語（現代文）の①準備に、◇（問題提起・問いかけ）の3種類の見分け方と読み方をまとめた説明を足す",
+  "asked": [
+    "（前の回答「国語の①準備にも、上の3種類の見分け方と読み方をまとめた◇の説明を足しましょうか？」への返事）足しなさい"
+  ],
+  "sessions": [
+    "875f03c9-8dbf-474a-bb99-1d63bc08b5f7"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "prep-question-guide",
+      "text": "①準備（と読解の要点のページ）に、◇の意味、問題提起・問いの形の主張・答えを書かない問いの3種類の見分け方と読み方、設問での使い方、◇の付かない「か」を出す。例文は書き下ろし（①準備は読む前の画面なので、本文の文は出さない決まり）",
+      "population": "現代文の全23本の①準備と読解の要点のページ。種類は◇の台帳の3つ全部",
+      "check": "node --test tests/gendai-question-guide.test.mjs",
+      "status": "done",
+      "progress": "全23本の①準備と読解の要点のページに、3種類の見分け方・読み方・設問での使い方・◇の付かない「か」を出した。375pxで横にはみ出さないことを画像で確かめた"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理と公開版を確かめる",
+      "population": "全教材監査の全工程と公開のワークフロー",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}
