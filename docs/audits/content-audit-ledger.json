@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-27T10:14:40.885Z",
+  "auditedAt": "2026-12-27T13:49:40.308Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 46952,
     "storedAndGeneratedQuestionPathCount": 28412,
     "storedAndGeneratedChoicePathCount": 111666,
-    "overallContentSha256": "46dc8e0e5416c165e33b42425cdbcd38cf7869c34bb0cfcb653e6dcecc3107ff"
+    "overallContentSha256": "6da49f5f67d3a98eed296faf04d6e63a4aa1e2c5df6884a646bc4f13c90c3586"
   },
   "completionCriteria": [
     "全34教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "f244d547d8c0d9de992856cc6f9f4945230ed8dc5c6d56b7c07732b0bca46f3f",
+    "sha256": "6afb444149275184dba0e06ad277da0b88dc74b037f41e36c7000022f00776b1",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -190,6 +190,7 @@
       "src/screens/PhraseQuiz.jsx",
       "src/screens/Diagnostic.jsx",
       "tests/after-school-story.test.mjs",
+      "tests/answer-position.test.mjs",
       "tests/answer-reselect.test.mjs",
       "tests/app-navigation.test.mjs",
       "tests/app-recovery.test.mjs",
@@ -804,7 +805,7 @@
       "quizItemCount": 6177,
       "learningIdOrderSha256": "dd3577ba4d60f9243ba92d2374d89a1f36a0641741006a861082a56c6c8f1eb0",
       "quizIdOrderSha256": "dd3577ba4d60f9243ba92d2374d89a1f36a0641741006a861082a56c6c8f1eb0",
-      "contentSha256": "478d45b72697317d151abf2fc385716c59f3f79643e1027894c12f5409284d5c",
+      "contentSha256": "fa07cf132bfdf46e7680079c37f8193c8156af6aa5225ae84bdd07f481c04361",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1652,7 +1653,7 @@
       "choiceCount": 252,
       "generalRationaleCount": 84,
       "choiceSpecificRationaleCount": 252,
-      "questionSetSha256": "bcc6c83a053fbadd7ce02c325ff2453976bbf4ee44eeac46b671c761f48d9f63",
+      "questionSetSha256": "7955e9433e658c239ea82f959684573de768e3ba22bf159996445764f8dbf6ae",
       "result": "pass",
       "failureCount": 0,
       "failures": []

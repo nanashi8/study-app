@@ -34,11 +34,11 @@ o@ch-4 He had never been abroad until he entered university.
 ~ never の位置と until
 ! never は had と been の間に置きます。基準になる過去の時を until he entered university で続けます。
 
-e@c5-3 {When} the police arrived {at the bank}, the thief {*has already run=>had already run} {away}.
+e@c5-3 {When} the police {arrived} {at the bank}, the thief {*has already run=>had already run} away.
 = 警察が銀行に着いたとき、どろぼうはもう逃げていました。
 ~ 過去の時点より前なら has でなく had
 ! 警察が着いたのは過去で、逃げたのはそれより前です。has already run を had already run に直します。
-- 過去の時を示す接続詞として正しい / 着いた場所を表す語句として正しい / 着くより前の動作なので had already run にする必要がある / run away で「逃げる」となり正しい
+- 過去の時を示す接続詞として正しい / 過去の動作を表す動詞として正しい / 着いた場所を表す語句として正しい / 着くより前の動作なので had already run にする必要がある
 
 e@cb-3 I {*had met=>met} her {for the first time} {three years ago} at a party {held by} my uncle.
 = 私はおじが開いたパーティーで、3年前に彼女と初めて会いました。
@@ -99,17 +99,17 @@ o@cg-2 How long have you been learning to drive?
 ~ How long のあとの完了進行形の順
 ! How long のうしろは have you been learning と疑問文の順です。「運転を習う」は learn to drive で続けます。
 
-e@ch-6 {My brother} {*has been knowing=>has known} Mr. Smith {since} he {was} a high school student.
+e@ch-6 My brother {*has been knowing=>has known} Mr. Smith {since} he {was} {a high school student}.
 = 兄は高校生のころからスミスさんを知っています。
 ~ 状態の動詞は進行形にしない
 ! know は状態を表すので進行形にしません。続いている状態は has known だけで表せます。
-- 単数の主語として正しく使われている / 状態を表す know なので has known にする必要がある / 始まりの時を表す接続詞として正しい / 過去の時を表す動詞として正しい
+- 状態を表す know なので has known にする必要がある / 始まりの時を表す接続詞として正しい / 過去の時を表す動詞として正しい / 1人の高校生を表す補語として正しい
 
-e@c5-3 They {have been} {*discuss=>discussing} the plan {for hours}, but nothing {has been decided}.
+e@c5-3 {They} {have been} {*discuss=>discussing} the plan for hours, but nothing {has been decided}.
 = 彼らは何時間もその計画を話し合っていますが、何も決まっていません。
 ~ have been のうしろは ing 形
 ! 何時間も話し合いが続いています。have been のうしろの discuss を discussing に直して、続く動作を表します。
-- 主語 They に合う完了の形として正しい / have been のうしろなので discussing にする必要がある / 「何時間も」という長さとして正しい / 「決められた」という受け身の完了形で正しい
+- 話し合っている人たちを表す主語として正しい / 主語 They に合う完了の形として正しい / have been のうしろなので discussing にする必要がある / 「決められた」という受け身の完了形で正しい
 
 r@cr-4 He has been writing the report since this morning.
 > He wrote the report this morning and finished it. / *He started writing the report this morning and is still writing it. / He will write the report this morning. / He has written several reports this morning.
@@ -236,11 +236,11 @@ e@c5-3 I {*used to getting=>am used to getting} up {early} because I {have to} t
 ! うしろが getting なので「〜に慣れている」の形です。be動詞を補って am used to getting とします。
 - 慣れていることを表すので am が必要になる / 「早く」を表す副詞として正しい / 「〜しなければならない」の形として正しい / 「始発電車」を表す語句として正しい
 
-e@ch-6 Wood {was} {used to} {*making=>make} paper {in this factory}.
+e@ch-6 {Wood} {was} {used to} {*making=>make} paper in this factory.
 = この工場では紙を作るために木材が使われていました。
 ~ 「〜するために使われる」のうしろは原形
 ! 木材が「紙を作るために使われた」という受け身の文です。目的を表す to のうしろは原形なので make にします。
-- 数えられない名詞に合う過去の形で正しい / 「使われる」と目的の to で正しい / 目的を表す to のうしろなので make にする必要がある / 場所を表す語句として正しい
+- 材料を表す、冠詞の付かない名詞として正しい / 数えられない名詞に合う過去の形で正しい / 「使われる」と目的の to で正しい / 目的を表す to のうしろなので make にする必要がある
 
 s@ai-5 My father {used} to work at a bank in Kobe.
 > *There used to be a pond behind the school. / I am used to the noise of the city. / This knife is used to cut bread. / She has used this bag for ten years.
@@ -362,17 +362,17 @@ o@se-3 She made her children clean up the room.
 ! make＋人のうしろは to のない原形です。clean up で「片づける」というまとまりにします。
 & made her children clean the room up
 
-e@c5-3 {I had} my bicycle {*to repair=>repaired} {at the shop} {near} the station.
+e@c5-3 {I had} {my bicycle} {*to repair=>repaired} {at the shop} near the station.
 = 私は駅の近くの店で自転車を修理してもらいました。
 ~ 物が「される」側なら過去分詞
 ! 自転車は「修理される」側です。have＋物のうしろは to repair ではなく過去分詞 repaired にします。
-- 「〜してもらった」の過去形として正しい / 自転車が修理されるので repaired にする必要がある / 修理してもらった場所として正しい / 「〜の近くの」を表す前置詞として正しい
+- 「〜してもらった」の過去形として正しい / 修理してもらう物を表す目的語として正しい / 自転車が修理されるので repaired にする必要がある / 修理してもらった場所として正しい
 
-e@ch-6 The teacher {let} the students {*to use=>use} {their dictionaries} {during} the test.
+e@ch-6 The teacher {let} {the students} {*to use=>use} {their dictionaries} during the test.
 = 先生は生徒たちにテスト中に辞書を使わせました。
 ~ let のうしろに to を入れない
 ! let＋人のうしろは to のない原形です。to use の to を取って use とします。
-- 「〜させた」の過去形で、let は形が変わらず正しい / let 人のうしろなので use にする必要がある / 複数の生徒に合う語句として正しい / 名詞の前で「〜の間に」を表して正しい
+- 「〜させた」の過去形で、let は形が変わらず正しい / let のうしろで「〜に」にあたる人を表して正しい / let 人のうしろなので use にする必要がある / 複数の生徒に合う語句として正しい
 
 r@cr-4 My mother had me wash the car.
 > My mother washed the car for me. / I had my mother wash the car. / *I washed the car because my mother told me to. / My mother let nobody wash the car.
@@ -427,17 +427,17 @@ o@ch-4 It was very thoughtful of her to call me.
 ~ It was＋性質の形容詞＋of 人 to
 ! thoughtful「思いやりのある」は人の性質なので of her を続けます。そのうしろに to call me を置きます。
 
-e@c5-3 {It} was {very kind} {*for you=>of you} {to help} me with my heavy bags.
+e@c5-3 {It} {was} {very kind} {*for you=>of you} to help me with my heavy bags.
 = 重いかばんを運ぶのを手伝ってくれて、本当に親切にありがとう。
 ~ kind のうしろは for でなく of
 ! kind は相手の性質をほめる形容詞です。for you ではなく of you とします。
-- うしろの to 以下を受ける主語として正しい / 相手の性質を表す語句として正しい / 性質をほめているので of you にする必要がある / 本当の主語になる to＋原形として正しい
+- うしろの to 以下を受ける主語として正しい / 過去のことを表す be動詞として正しい / 相手の性質を表す語句として正しい / 性質をほめているので of you にする必要がある
 
-e@gk-5 {It is} dangerous {for children} {*play=>to play} {near the river} after heavy rain.
+e@gk-5 {It is} {dangerous} {for children} {*play=>to play} near the river after heavy rain.
 = 大雨のあとに子どもが川の近くで遊ぶのは危険です。
 ~ for 人のうしろの to を落とさない
 ! It is 〜 for 人のうしろは to＋原形です。play を to play に直すと、本当の主語になります。
-- 形式主語の It で始まる形として正しい / 動作をする人を表して正しい / 本当の主語になるので to play にする必要がある / 場所を表す語句として正しい
+- 形式主語の It で始まる形として正しい / be動詞のうしろで様子を表す形容詞として正しい / 動作をする人を表して正しい / 本当の主語になるので to play にする必要がある
 
 r@cr-4 It was foolish of him to believe the story.
 > The story was foolish, so he didn’t believe it. / It was hard for him to believe the story. / *He was foolish because he believed the story. / He believed that he was foolish.
@@ -498,11 +498,11 @@ e@ch-6 This box is {light} {enough} {for my little sister} {*carry=>to carry}.
 ! 「人が〜できるほど」は enough for 人 to＋原形です。carry を to carry に直します。
 - enough の前に置く形容詞として正しい / 形容詞のうしろにあり正しい位置になっている / 動作をする人を表して正しい / for 人のうしろなので to carry にする必要がある
 
-e@c5-3 The jacket was {too expensive} {for me} {*to buy it=>to buy}, so I {looked for} another one.
+e@c5-3 {The jacket} was {too expensive} {for me} {*to buy it=>to buy}, so I looked for another one.
 = その上着は高すぎて買えなかったので、別のを探しました。
 ~ too 〜 to のうしろに it を重ねない
 ! 買う物は主語の The jacket です。too 〜 to buy のうしろに it を付けると、同じ物が2回になってしまいます。
-- 「高すぎる」を表す語句として正しい / 動作をする人を表して正しい / 主語と同じ物を指す it を取る必要がある / 「〜を探した」の形として正しい
+- 1つに決まった上着を表す主語として正しい / 「高すぎる」を表す語句として正しい / 動作をする人を表して正しい / 主語と同じ物を指す it を取る必要がある
 
 r@cr-4 The box was too heavy for me to lift.
 > The box was heavy, but I could lift it. / *The box was so heavy that I couldn’t lift it. / The box was not heavy enough to lift. / I lifted the box because it was heavy.
@@ -557,17 +557,17 @@ o@cg-2 I wrote it down so that I wouldn’t forget.
 ~ so that＋主語＋wouldn’t
 ! 「〜しないように」は so that＋主語＋wouldn’t です。write down の目的語 it は、write と down の間に置きます。
 
-e@c5-3 {We left} home {early} {*so that to=>so as to} {get} good seats.
+e@c5-3 {We left} {home} {early} {*so that to=>so as to} get good seats.
 = よい席を取るために、私たちは早く家を出ました。
 ~ so that のうしろに to は置けない
 ! so that のうしろには文が必要です。うしろが get なので so as to（または in order to）に直します。
-- 主語と過去の動詞として正しい / 「早く」を表す副詞として正しい / うしろが原形なので so as to にする必要がある / to のうしろの原形として正しい
+- 主語と過去の動詞として正しい / 「家を」を表す leave の目的語として正しい / 「早く」を表す副詞として正しい / うしろが原形なので so as to にする必要がある
 
-e@gk-5 He {is saving} money {so that} he {*can to buy=>can buy} a car {next year}.
+e@gk-5 He {is saving} {money} {so that} he {*can to buy=>can buy} a car next year.
 = 来年車を買えるように、彼はお金をためています。
 ~ so that の中の can のうしろ
 ! so that の中は〈主語＋can＋原形〉です。can のうしろに to は付けず can buy とします。
-- 今続けている動作を表して正しい / 目的の文をつなぐ語句として正しい / can のうしろは原形なので can buy にする必要がある / 未来の時を表す語句として正しい
+- 今続けている動作を表して正しい / 冠詞の付かない、数えられない名詞として正しい / 目的の文をつなぐ語句として正しい / can のうしろは原形なので can buy にする必要がある
 
 r@cr-4 She spoke slowly so that we could understand her.
 > We spoke slowly to understand her. / *She spoke slowly in order to help us understand her. / She spoke so slowly that we got bored. / We could understand her because she was quiet.
@@ -628,11 +628,11 @@ e@c5-3 {She} is {busy} {*to prepare=>preparing} for {the school festival} this w
 ! 「〜するのに忙しい」は be busy 〜ing です。to prepare を preparing に直します。
 - 単数の主語として正しく使われている / be busy の形容詞として正しい / busy のうしろなので preparing にする必要がある / 準備する行事を表して正しい
 
-e@ch-6 I {spent} the whole weekend {*to clean=>cleaning} {the house} {with} my family.
+e@ch-6 I {spent} {the whole} {weekend} {*to clean=>cleaning} the house with my family.
 = 私は週末ずっと、家族と家の掃除をして過ごしました。
 ~ spend＋時間＋〜ing
 ! 「〜して時間を過ごす」は spend＋時間＋〜ing です。to clean ではなく cleaning にします。
-- 「過ごした」の過去形として正しい / spend＋時間のうしろなので cleaning にする必要がある / 掃除する場所を表して正しい / いっしょにした人を表して正しい
+- 「過ごした」の過去形として正しい / 「〜全体」を表し、名詞の前に置く語句として正しい / 「週末」を表し、spend の目的語として正しい / spend＋時間のうしろなので cleaning にする必要がある
 
 r@cr-4 On seeing the dog, the child began to cry.
 > The child cried before he saw the dog. / The dog began to cry when it saw the child. / The child saw the dog and stopped crying. / *As soon as the child saw the dog, he began to cry.
@@ -687,11 +687,11 @@ o@se-3 She sat on the bench surrounded by her children.
 ~ 主語のようすを表す過去分詞
 ! sat on the bench のうしろに、そのときのようすを surrounded by her children「囲まれて」と続けます。
 
-e@c5-3 {The languages} {*speaking=>spoken} in {this region} {are} different from standard Japanese.
+e@c5-3 The languages {*speaking=>spoken} in {this region} {are} {different from} standard Japanese.
 = この地域で話されている言葉は標準語とは異なります。
 ~ 言語は「話される」側
 ! 言語は「話される」側なので speaking ではなく過去分詞 spoken で説明します。
-- 複数の主語の中心として正しい / 言語は話される側なので spoken にする必要がある / 場所を表す語句として正しい / 主語 The languages に合う動詞で正しい
+- 言語は話される側なので spoken にする必要がある / 場所を表す語句として正しい / 主語 The languages に合う動詞で正しい / 「〜とちがう」を表す形容詞と前置詞として正しい
 
 e@cb-3 There was {nothing} {*leaving=>left} in {the refrigerator} {except} a bottle of milk.
 = 冷蔵庫には牛乳1本のほか、何も残っていませんでした。
@@ -817,11 +817,11 @@ o@ka-3 Spring is the season when many people travel abroad.
 ~ 時の名詞＋when＋文
 ! 先行詞 the season のすぐうしろに when を置き、many people travel abroad の文を続けます。
 
-e@c5-3 {The hotel} {*where=>which} we {stayed at} last summer {was} built in 1920.
+e@c5-3 The hotel {*where=>which} we {stayed at} {last summer} {was} built in 1920.
 = 去年の夏に私たちが泊まったホテルは1920年に建てられました。
 ~ うしろに at が残っていれば which
 ! stayed at の at のうしろに名詞が足りません。where ではなく which（または that）を使います。
-- 主語の中心になる名詞として正しい / at のうしろが欠けているので which にする必要がある / 「〜に泊まった」の形として正しい / 主語 The hotel に合う受け身の形で正しい
+- at のうしろが欠けているので which にする必要がある / 「〜に泊まった」の形として正しい / 過去の時を表す語句として正しい / 主語 The hotel に合う受け身の形で正しい
 
 e@gk-5 {Do you know} {*the way how=>how} {she} {solved} the problem?
 = 彼女がどうやってその問題を解いたか知っていますか。
@@ -882,11 +882,11 @@ o@ka-3 I met Mr. Hall, who taught me English before.
 ~ 人名のうしろの , who
 ! 人の名前のあとにコンマと who を置きます。taught のうしろは「人」me、「物」English の順です。
 
-e@c5-3 {This museum}, {*that=>which} {was opened} in 1990, {attracts} many tourists.
+e@c5-3 This museum, {*that=>which} {was opened} in 1990, {attracts} {many tourists}.
 = この美術館は1990年に開館し、多くの観光客を集めています。
 ~ コンマのあとは that でなく which
 ! コンマではさんで説明を付け足すとき、that は使えません。物を受けるので which にします。
-- 1つに決まった主語として正しい / コンマのあとの付け足しなので which にする必要がある / 「開かれた」という受け身の形で正しい / 単数の主語に合う動詞で正しい
+- コンマのあとの付け足しなので which にする必要がある / 「開かれた」という受け身の形で正しい / 単数の主語に合う動詞で正しい / many のうしろを複数形にしていて正しい
 
 e@ch-6 He {has} {two daughters}, {*which=>who} {both} became doctors.
 = 彼には娘が2人いて、2人とも医者になりました。
@@ -1077,11 +1077,11 @@ o@ka-3 I asked him if he had finished his homework.
 ~ ask 人 if＋主語＋動詞
 ! 「〜かどうかたずねる」は ask 人 if です。たずねる前に終えたかどうかなので had finished とします。
 
-e@c5-3 {I don’t} remember {where} {*did I put=>I put} {my glasses}.
+e@c5-3 {I don’t} {remember} {where} {*did I put=>I put} my glasses.
 = めがねをどこに置いたか覚えていません。
 ~ 間接疑問の中で did を使わない
 ! 文の中の疑問文は〈主語＋動詞〉の順です。did I put を I put に直します。put は過去形も同じ形です。
-- 主語 I に合う否定の形として正しい / 場所を表す疑問詞として正しい / 主語＋動詞の順の I put にする必要がある / 置いた物を表す語句として正しい
+- 主語 I に合う否定の形として正しい / don’t のうしろの原形として正しい / 場所を表す疑問詞として正しい / 主語＋動詞の順の I put にする必要がある
 
 e@ch-6 {Please let me} know {*that=>whether} {you can} come {or not} by Friday.
 = 来られるかどうか、金曜日までに知らせてください。
@@ -1338,11 +1338,11 @@ o@se-3 This book is both interesting and easy to read.
 ~ both＋形容詞＋and＋形容詞
 ! both A and B の A と B に形容詞をそろえて置きます。easy のうしろに to read を続けます。
 
-e@c5-3 {Neither} my father {nor} my mother {*drink=>drinks} {coffee} at night.
+e@c5-3 {Neither} {my father} {nor} my mother {*drink=>drinks} coffee at night.
 = 父も母も夜はコーヒーを飲みません。
 ~ neither A nor B も B に合わせる
 ! neither A nor B が主語のとき、動詞は近い B に合わせます。my mother は単数なので drinks です。
-- nor と組む語として正しい / neither と組む語として正しい / my mother に合わせて drinks にする必要がある / 冠詞の付かない飲み物の名前で正しい
+- nor と組む語として正しい / 「父」を表す1つ目の主語として正しい / neither と組む語として正しい / my mother に合わせて drinks にする必要がある
 
 e@cb-3 He is {interested} not only {in reading} books {but also} {*write=>in writing} them.
 = 彼は本を読むことだけでなく、書くことにも興味があります。
@@ -1468,11 +1468,11 @@ o@se-3 How much time do we have before the concert?
 ~ How much＋数えられない名詞
 ! time は「時間」の意味では数えられないので How much time とします。そのあとは do we have の順です。
 
-e@c5-3 {There were} {*much=>many} {mistakes} in {the report} he wrote yesterday.
+e@c5-3 There were {*much=>many} {mistakes} in {the report} {he wrote} yesterday.
 = 彼が昨日書いた報告書には間違いがたくさんありました。
 ~ 複数名詞の前に much は使わない
 ! mistakes は数えられる名詞の複数形です。much ではなく many を使います。
-- 複数の名詞に合う形として正しい / 数えられる名詞の前なので many にする必要がある / 数えられる名詞の複数形で正しい / 1つに決まった報告書を表して正しい
+- 数えられる名詞の前なので many にする必要がある / 数えられる名詞の複数形で正しい / 1つに決まった報告書を表して正しい / report を説明する主語と過去の動詞として正しい
 
 e@ch-6 I need {some} {*informations=>information} {about} the trains {to} Nagoya.
 = 名古屋行きの電車について情報が必要です。
@@ -1533,11 +1533,11 @@ o@se-3 I have two dogs; [one is white and the other] is black.
 ~ 2つの物は one と the other
 ! 2ひきなので、1ぴきを one、残りの1ぴきを the other で表します。残りが1つに決まるので the が必要です。
 
-e@c5-3 {There are} three rooms: {one} is mine, and {*the another=>the other} two {are} for guests.
+e@c5-3 {There are} three rooms: {one} is {mine}, and {*the another=>the other} two are for guests.
 = 部屋は3つあります。1つは私の部屋で、残りの2つは客用です。
 ~ 残り全部は the other＋名詞
 ! 残りの2部屋を指すので the other two とします。another は an＋other なので the another とは言えません。
-- 複数の部屋に合う形として正しい / 3つのうちの1つを表して正しい / 残り全部なので the other にする必要がある / 主語の「残りの2つ」に合う動詞で正しい
+- 複数の部屋に合う形として正しい / 3つのうちの1つを表して正しい / 「私のもの（部屋）」を1語で表して正しい / 残り全部なので the other にする必要がある
 
 e@ch-6 {Each of} the {members} {*have=>has} {their own} locker.
 = メンバーのそれぞれが自分のロッカーを持っています。
@@ -1663,11 +1663,11 @@ o@cg-2 Thanks to your advice, I passed the exam.
 ~ Thanks to＋名詞
 ! 「〜のおかげで」は Thanks to 〜 です。your advice までをまとめ、コンマのあとに文を続けます。
 
-e@c5-3 {According} {*with=>to} the weather forecast, {it will} rain {this evening}.
+e@c5-3 According {*with=>to} {the weather forecast}, {it will} rain {this evening}.
 = 天気予報によると、今晩は雨が降るでしょう。
 ~ according to のまとまり
 ! 「〜によると」は according to 〜 です。with ではなく to を使います。
-- 「〜によると」を作る語として正しい / 決まった組み合わせなので to にする必要がある / 天気を表す主語と助動詞で正しい / 「今晩」を表す語句として正しい
+- 決まった組み合わせなので to にする必要がある / 「天気予報」を表す名詞の語句として正しい / 天気を表す主語と助動詞で正しい / 「今晩」を表す語句として正しい
 
 e@ch-6 I {*reached to=>reached} {the top} of the mountain {after} walking {for five hours}.
 = 5時間歩いて、私は山の頂上に着きました。

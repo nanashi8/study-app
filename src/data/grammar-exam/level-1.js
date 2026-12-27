@@ -41,11 +41,11 @@ e@c5-3 {Hardly a day} {*passed=>passes} without {my thinking} of {my hometown} t
 ! these days「このごろ」のことなので現在形にします。passed を passes に直します。
 - 「ほとんど一日も〜ない」の主語で正しい / 「このごろ」のことなので passes にする必要がある / 意味上の主語が付いた動名詞で正しい / 「ふるさと」を表す語句で正しい
 
-e@cb-3 By the end of this year, {the company} {*has existed=>will have existed} {for} {a century}.
+e@cb-3 {By} {the end of} this year, {the company} {*has existed=>will have existed} for a century.
 = 今年の終わりで、その会社はちょうど100年続いたことになります。
 ~ 未来の期限までの継続
 ! 「今年の終わりまでに」という未来の基準があります。has existed を will have existed に直します。
-- 単数の主語として正しく使われている / 未来の基準までの継続なので will have existed にする必要がある / 時間の長さを表す前置詞で正しい / 「100年」を表す語句で正しい
+- 「〜までには」と期限を表す前置詞で正しい / 「〜の終わり」を表す語句で正しい / 単数の主語として正しく使われている / 未来の基準までの継続なので will have existed にする必要がある
 
 r@cr-4 I was to have met her at the airport.
 > I met her at the airport as planned. / *I planned to meet her at the airport, but I didn’t. / I happened to meet her at the airport. / I must meet her at the airport.
@@ -101,11 +101,11 @@ o@cb-2 She might possibly have misunderstood what I said.
 ~ might possibly have の並び
 ! 副詞 possibly は助動詞 might と have の間に置きます。助動詞のうしろなので had は使いません。
 
-e@c5-3 {It is} {*probable for=>probable that} the price of oil {will rise} {again}.
+e@c5-3 It is {*probable for=>probable that} {the price of oil} {will rise} {again}.
 = 石油の価格は、おそらくまた上がるでしょう。
 ~ probable のうしろは that＋文
 ! probable は It is probable that＋文の形で推量を表します。for を that に直します。
-- うしろの内容を受ける主語と動詞で正しい / うしろに文が続くので probable that にする必要がある / これからのことを表す動詞で正しい / 「また」を表す副詞で正しい
+- うしろに文が続くので probable that にする必要がある / 「石油の値段」を表す主語で正しい / これからのことを表す動詞で正しい / 「また」を表す副詞で正しい
 
 e@cb-3 He {*must be left=>must have left} already, {for} {his coat} is {not here}.
 = コートがここにないので、彼はもう帰ったにちがいありません。
@@ -167,11 +167,11 @@ o@cb-2 Should you change your mind, let us know immediately.
 ~ if を省いた Should you
 ! If you should change の if を省くと、should が前に出ます。Should you change の順なので if は使いません。
 
-e@c5-3 {The judge} ordered that {the money} {*to be returned=>be returned} {immediately}.
+e@c5-3 {The judge} {ordered} that {the money} {*to be returned=>be returned} immediately.
 = 裁判官は、その金を直ちに返すよう命じました。
 ~ order that の中は to のない原形
 ! order「命じる」の that の中は〈主語＋原形〉です。to be returned の to を取ります。
-- 命じた人を表す主語で正しい / that の中の主語になる名詞で正しい / that の中なので be returned にする必要がある / 「直ちに」を表す副詞で正しい
+- 命じた人を表す主語で正しい / 過去に命じたことを表す動詞で正しい / that の中の主語になる名詞で正しい / that の中なので be returned にする必要がある
 
 e@cb-3 {Had we} known {the truth}, we {*will not have signed=>would not have signed} {the contract}.
 = 真実を知っていたら、私たちはその契約書に署名しなかったでしょう。
@@ -437,11 +437,11 @@ e@c5-3 {The research}, {the results} {*of that=>of which} {were published} yeste
 ! 前置詞のうしろやコンマのあとに、関係代名詞の that は置けません。of which に直します。
 - 主語の中心になる名詞で正しい / 「その結果」を表す語句で正しい / 前置詞のうしろなので of which にする必要がある / 結果が「発表された」受け身の形で正しい
 
-e@cb-3 There was {no one} in the village {*but didn’t know=>but knew} {his} {name}.
+e@cb-3 {There was} {no one} {in the village} {*but didn’t know=>but knew} his name.
 = その村で、彼の名前を知らない人はいませんでした。
 ~ 否定をふくむ関係代名詞の but
 ! no one 〜 but は「…しない人はいない」です。but が否定をふくむので didn’t は重ねず but knew とします。
-- 否定の意味を持つ主語で正しい / but が否定をふくむので knew にする必要がある / 「彼の」を表す語で正しい / 知っている物を表す名詞で正しい
+- 「〜がいた」を表す形で正しい / 否定の意味を持つ主語で正しい / 場所を表す語句で使われていて正しい / but が否定をふくむので knew にする必要がある
 
 r@cr-4 There is no rule that does not have exceptions.
 > *Every rule has exceptions. / No rule has exceptions. / Some rules have no exceptions. / Exceptions are not rules.
@@ -503,11 +503,11 @@ e@c5-3 His salary is {much} {higher than} {*his colleagues=>those of his colleag
 ! 比べるのは「給料」と「給料」です。同僚は複数なので those of his colleagues（同僚たちの給料）とします。
 - 比較級を強める語で正しい / 給料の高さを比べる形で正しい / 給料どうしを比べるので those of を補う必要がある / 前の内容全体を受ける語で正しい
 
-e@cb-3 The project {took} {twice} {*longer as=>as long as} {we} had planned.
+e@cb-3 {The project} {took} {twice} {*longer as=>as long as} we had planned.
 = その計画は、予定の2倍の時間がかかりました。
 ~ 倍数のうしろの as 〜 as
 ! 「〜の2倍の長さ」は twice as long as です。longer と as を組み合わせることはできません。
-- 時間がかかったことを表す過去形で正しい / 「2倍」を表す語で正しい / 倍数のうしろなので as long as にする必要がある / うしろの文の主語で正しい
+- 「計画」を表す主語の名詞で正しい / 時間がかかったことを表す過去形で正しい / 「2倍」を表す語で正しい / 倍数のうしろなので as long as にする必要がある
 
 r@cr-4 He is second to none in mathematics.
 > He is the second best student in mathematics. / There are two students better than him. / *No one is better than he is at mathematics. / He is not good at mathematics.
@@ -563,17 +563,17 @@ o@cb-2 Slow and steady wins the race every time.
 ~ and で結んだ1つの考え
 ! Slow and steady は「着実に進むこと」という1つの考えです。単数で受けるので win ではなく wins とします。
 
-e@c5-3 {A series} of accidents {*have=>has} {delayed} {the opening} of the bridge.
+e@c5-3 A series of accidents {*have=>has} {delayed} {the opening} {of the bridge}.
 = 一連の事故のために、橋の開通が遅れています。
 ~ a series of は単数で受ける
 ! 主語の中心は A series「一連のもの」で単数です。accidents に合わせず has とします。
-- 主語の中心になる単数の語で正しい / 中心の A series に合わせて has にする必要がある / 「遅らせた」の過去分詞で正しい / 「開通」を表す名詞で正しい
+- 中心の A series に合わせて has にする必要がある / 「遅らせた」の過去分詞で正しい / 「開通」を表す名詞で正しい / 「橋の」と説明する語句で正しい
 
-e@cb-3 {Not only} the players but also the coach {*were=>was} {disappointed} {with} the result.
+e@cb-3 {Not only} {the players} {but also} the coach {*were=>was} disappointed with the result.
 = 選手たちだけでなく監督も、結果にがっかりしました。
 ~ but also のうしろに合わせる
 ! not only A but also B では動詞を B に合わせます。the coach は単数なので was とします。
-- but also と組む語句で正しい / B の the coach に合わせて was にする必要がある / 人の気持ちを表す過去分詞で正しい / 気持ちの原因を表す前置詞で正しい
+- but also と組む語句で正しい / 1つ目の主語になる複数の名詞で正しい / not only と組む語句で正しい / B の the coach に合わせて was にする必要がある
 
 r@cr-4 More than one person has complained about the noise.
 > Only one person has complained about the noise. / *At least two people have complained about the noise. / No one has complained about the noise. / One more person will complain about the noise.
@@ -629,17 +629,17 @@ o@cb-2 Quite a lot of the money was wasted.
 ~ quite a lot of を数えられない名詞に
 ! quite a lot of は「かなり多くの」で、数えられない money にも使えます。many は使えません。
 
-e@c5-3 {Most of} {*furniture=>the furniture} in this room {was made} {by} my grandfather.
+e@c5-3 Most of {*furniture=>the furniture} {in this room} {was made} {by} my grandfather.
 = この部屋の家具のほとんどは祖父が作りました。
 ~ most of のうしろの the
 ! most of のうしろには the や my の付いた名詞を置きます。furniture を the furniture に直します。
-- 「〜のほとんど」を表す語句で正しい / most of のうしろなので the を補う必要がある / 家具が「作られた」受け身の形で正しい / 作った人を表す前置詞で正しい
+- most of のうしろなので the を補う必要がある / 「この部屋の中の」を表す語句で正しい / 家具が「作られた」受け身の形で正しい / 作った人を表す前置詞で正しい
 
-e@cb-3 {The} committee gave us {*many=>a lot of} {useful} {advice}.
+e@cb-3 {The} committee {gave us} {*many=>a lot of} useful {advice}.
 = 委員会は私たちに役に立つ助言をたくさんくれました。
 ~ advice に many は使わない
 ! advice は数えられない名詞なので many は使えません。数えられない名詞にも使える a lot of に直します。
-- 1つに決まった委員会を表して正しい / 数えられない名詞なので a lot of にする必要がある / 「役に立つ」を表す形容詞で正しい / 数えられないので s の付かない形で正しい
+- 1つに決まった委員会を表して正しい / 「私たちに与えた」を表す過去形と目的語で正しい / 数えられない名詞なので a lot of にする必要がある / 数えられないので s の付かない形で正しい
 
 r@cr-4 Hardly any of the seats were empty.
 > Most of the seats were empty. / All of the seats were empty. / *Almost all of the seats were taken. / Some seats were hard to sit on.
@@ -695,17 +695,17 @@ o@cb-2 I can go tomorrow if you want me to.
 ~ want 人 to で止める省略
 ! if you want me to (go) の go を省き、to で終わります。前の動作を受けるのは to なので it は使いません。
 
-e@c5-3 {My opinion} is different from {*her=>hers}, but {I respect} {it}.
+e@c5-3 {My opinion} {is different} {from} {*her=>hers}, but I respect it.
 = 私の意見は彼女の意見とちがいますが、尊重しています。
 ~ her opinion の代わりの hers
 ! 比べているのは意見どうしです。her opinion の代わりになる hers「彼女のもの」に直します。
-- 主語になる名詞の語句で正しい / 「彼女の意見」を1語で表す hers にする必要がある / 「私は尊重する」という主語と動詞で正しい / 彼女の意見を受ける語で正しい
+- 主語になる名詞の語句で正しい / 主語 My opinion に合う「ちがう」の形で正しい / different と組む前置詞で正しい / 「彼女の意見」を1語で表す hers にする必要がある
 
-e@cb-3 {If} {*treating=>treated} early, {the disease} can {be cured}.
+e@cb-3 If {*treating=>treated} {early}, {the disease} can {be cured}.
 = 早く治療されれば、その病気は治すことができます。
 ~ if のうしろに残る過去分詞
 ! If it is treated の it is を省いた形です。病気は「治療される」側なので treated とします。
-- 条件を表す接続詞で正しい / 病気は治療される側なので treated にする必要がある / 主語になる名詞で正しく使われている / 「治される」という受け身の形で正しい
+- 病気は治療される側なので treated にする必要がある / 「早く」を表す副詞で使われていて正しい / 主語になる名詞で正しく使われている / 「治される」という受け身の形で正しい
 
 r@cr-4 “Are you going to accept the offer?” “I’m afraid not.”
 > The speaker is afraid of the offer. / The speaker will be happy to accept the offer. / *The speaker is sorry to say that he or she will not accept the offer. / The speaker has not heard about the offer.
@@ -761,17 +761,17 @@ o@cb-2 Please bear in mind that smoking is prohibited here.
 ~ bear in mind that＋文
 ! bear in mind that 〜 は「〜を覚えておく」です。that のうしろは smoking is prohibited here の順に並べます。
 
-e@c5-3 The new system {allows} users {*accessing=>to access} {the data} {from} anywhere.
+e@c5-3 The new system {allows} {users} {*accessing=>to access} {the data} from anywhere.
 = 新しい仕組みのおかげで、利用者はどこからでもデータを使えます。
 ~ allow 人 のうしろの形
 ! allow 人 to 〜 は「人が〜するのを可能にする」です。accessing を to access に直します。
-- 単数の主語に合う動詞で正しい / allow 人のうしろなので to access にする必要がある / 使う物を表す語句で正しい / 「どこからでも」を作る前置詞で正しい
+- 単数の主語に合う動詞で正しい / allow のうしろで「〜に」にあたる人を表して正しい / allow 人のうしろなので to access にする必要がある / 使う物を表す語句で正しい
 
-e@cb-3 The company {is} {*consisted of=>made up of} five {departments} {located} in different cities.
+e@cb-3 {The company} {is} {*consisted of=>made up of} five {departments} located in different cities.
 = その会社は、ちがう都市にある5つの部門から成り立っています。
 ~ consist of は受け身にしない
 ! consist of 〜「〜から成る」は受け身にしません。is があるので made up of に直します。
-- 単数の主語に合う be動詞で正しい / consist は受け身にしないので made up of にする必要がある / 「部門」を表す複数の名詞で正しい / 「〜にある」と説明する過去分詞で正しい
+- 単数の主語として正しく使われている / 単数の主語に合う be動詞で正しい / consist は受け身にしないので made up of にする必要がある / 「部門」を表す複数の名詞で正しい
 
 w@ch-3 Can you ___ me a favor? / A little rest will ___ you good.
 > make / give / *do / take

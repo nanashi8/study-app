@@ -1,4 +1,4 @@
-import { Card } from './ui.jsx'
+import { Card, cx } from './ui.jsx'
 import { SpeakButton } from './SpeakButton.jsx'
 import { Check, Lightbulb } from './Icons.jsx'
 import { ExplainedText } from './ExplainedText.jsx'
@@ -6,6 +6,7 @@ import { PhraseCardList, RelatedWordList } from './WordRelations.jsx'
 import { UsageGuideProvider } from './UsageGuideLink.jsx'
 import { useStore } from '../store/useStore.js'
 import { usageGuideMembers } from '../lib/usageGuides.js'
+import { isEnglishSentence, sentenceSize } from '../lib/englishText.js'
 
 /**
  * 使い分けカード（data/usage-guides.js）。単語カードの裏・辞書ページ・熟語の詳細とカードの裏で、
@@ -77,8 +78,9 @@ function UsageGuideCard({ guide, footer = null }) {
       <div className="divide-y divide-brand-50 px-4">
         {guide.choices.map((choice) => (
           <div key={`${guide.id}-${choice.term}`} className="py-3">
-            <div className="flex items-start gap-2">
-              <span className="shrink-0 rounded-lg bg-brand-50 px-2 py-1 font-display text-sm font-extrabold text-brand-700">
+            {/* 「Would you like ~?」のような文の見出しは英文の大きさにし、説明は下の行に置く。 */}
+            <div className={cx('flex items-start gap-2', isEnglishSentence(choice.term) && 'flex-wrap')}>
+              <span className={cx('shrink-0 rounded-lg bg-brand-50 px-2 py-1 font-display font-extrabold text-brand-700', sentenceSize(choice.term, 'text-sm'))}>
                 {choice.term}
               </span>
               <p className="pt-0.5 text-sm font-bold leading-relaxed text-ink/75">

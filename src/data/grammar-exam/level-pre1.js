@@ -35,11 +35,11 @@ o@cb-2 He may well be proud of his daughter’s success.
 ~ may well は「〜するのももっともだ」
 ! may well＋原形は「〜するのももっともだ」です。be proud of のうしろに his daughter’s success を続けます。
 
-e@c5-3 {It is} strange that she {*should has=>should have} {refused} {such} a good offer.
+e@c5-3 {It is} {strange} that she {*should has=>should have} {refused} such a good offer.
 = 彼女がそんなによい申し出を断ったとは不思議です。
 ~ 感情を表す should have＋過去分詞
 ! strange のうしろの should は「〜するとは」というおどろきを表します。助動詞のうしろなので should have とします。
-- うしろの that を受ける主語と動詞で正しい / 助動詞のうしろなので should have にする必要がある / have のうしろの過去分詞で正しい / a＋形容詞＋名詞の前に置く語で正しい
+- うしろの that を受ける主語と動詞で正しい / 「ふしぎだ」を表す補語の形容詞で正しい / 助動詞のうしろなので should have にする必要がある / have のうしろの過去分詞で正しい
 
 e@cb-3 The doctor insisted that my father {*to stop=>stop} {smoking} {at once} {for} his health.
 = 医者は、父が健康のためすぐに禁煙するよう強く求めました。
@@ -107,11 +107,11 @@ e@c5-3 {To hear} him {talk}, you {*will think=>would think} {he were} an expert.
 ! To hear him talk が「聞けば」という仮定を表します。will think を would think に直します。
 - 「聞けば」と仮定を表す形で正しい / hear＋人のうしろの原形で正しい / 仮定の結果なので would think にする必要がある / 事実とちがうことを表す形で正しい
 
-e@cb-3 I was busy; {otherwise} I {*will have gone=>would have gone} {to} the party {with you}.
+e@cb-3 I {was} {busy}; {otherwise} I {*will have gone=>would have gone} to the party with you.
 = 忙しかったのです。そうでなければ、いっしょにパーティーへ行ったでしょう。
 ~ otherwise が表す過去の仮定
 ! otherwise は「忙しくなかったら」という過去の仮定です。would have gone に直します。
-- 「そうでなければ」を表す副詞で正しい / 過去の仮定の結果なので would have gone にする必要がある / 行き先を表す前置詞で正しい / 「あなたといっしょに」を表して正しい
+- 過去の状態を表す be動詞で正しい / 「忙しい」という状態を表す形容詞で正しい / 「そうでなければ」を表す副詞で正しい / 過去の仮定の結果なので would have gone にする必要がある
 
 r@cr-4 With a little more care, you could have avoided the mistake.
 > You were careful, so you avoided the mistake. / You will avoid the mistake if you are careful. / *You made the mistake because you were not careful enough. / You made the mistake though you were careful enough.
@@ -172,11 +172,11 @@ e@c5-3 {These medicines} {are} {*to keep=>to be kept} {out of} the reach of chil
 ! 薬は「置かれる」側です。義務を表す be to のうしろを受け身にして to be kept とします。
 - 複数の主語として正しく使われている / 複数の主語に合う be動詞で正しい / 薬は置かれる側なので to be kept にする必要がある / 「〜の外に」を表す語句で正しい
 
-e@gk-5 The minister {was} {*to visiting=>to have visited} Africa last month, but the trip {was canceled} {due to} illness.
+e@gk-5 {The minister} {was} {*to visiting=>to have visited} Africa last month, but the trip {was canceled} due to illness.
 = 大臣は先月アフリカを訪れるはずでしたが、病気のため中止になりました。
 ~ 実現しなかった予定の was to have
 ! 予定されていたのに実現しなかったことは was to have＋過去分詞で表します。to have visited に直します。
-- 過去の予定を表す be動詞で正しい / 実現しなかった予定なので to have visited にする必要がある / 旅行が「中止された」受け身の形で正しい / 「〜のために」を表す語句で正しい
+- 1人の大臣を表す主語で正しい / 過去の予定を表す be動詞で正しい / 実現しなかった予定なので to have visited にする必要がある / 旅行が「中止された」受け身の形で正しい
 
 s@ai-5 You {are to} report to the office by nine.
 > The couple are to marry in June. / Not a star was to be seen that night. / *All passengers are to remain seated. / He was never to return to his country.
@@ -232,11 +232,11 @@ o@cb-2 She begged me not to tell anyone the secret.
 ~ beg 人 not to＋原形
 ! “Please don’t tell anyone.” を beg で伝えます。don’t は使わず、not to tell の形にします。
 
-e@c5-3 He asked me {what} {*was I doing=>I was doing} {there} {at that hour}.
+e@c5-3 He {asked} {me} {what} {*was I doing=>I was doing} there at that hour.
 = 彼は私に、そんな時間にそこで何をしていたのかとたずねました。
 ~ 伝える疑問文の語順
 ! 質問を伝えるときは what のうしろを〈主語＋動詞〉の順にします。was I doing を I was doing に直します。
-- 質問の内容を始める疑問詞で正しい / 主語＋動詞の順の I was doing にする必要がある / 場所を表す副詞で使われていて正しい / 「そんな時間に」を表す語句で正しい
+- 「たずねた」の過去形で正しい / たずねた相手を表す語で正しい / 質問の内容を始める疑問詞で正しい / 主語＋動詞の順の I was doing にする必要がある
 
 e@cb-3 The guide {*explained us=>explained to us} {that} the temple {had been} {rebuilt} twice.
 = 案内の人は、その寺は2回建て直されたと私たちに説明しました。
@@ -364,11 +364,11 @@ o@cb-2 The work done, we went out for dinner.
 ~ 名詞＋過去分詞の独立分詞構文
 ! 仕事は「される」側なので The work done とします。doing は使いません。コンマのあとに we went out を続けます。
 
-e@c5-3 {The sun} {*have set=>having set}, we {started} looking for {a place} to camp.
+e@c5-3 The sun {*have set=>having set}, we {started} {looking for} {a place} to camp.
 = 日が沈んだので、私たちは野営する場所を探し始めました。
 ~ 接続詞のない文のつなぎ方
 ! 接続詞がないので、前の部分は分詞の形にします。have set を having set に直します。
-- 分詞構文の主語として正しく使われている / 接続詞がないので having set にする必要がある / 文の動詞になる過去形で正しい / 「野営する場所」を表す語句で正しい
+- 接続詞がないので having set にする必要がある / 文の動詞になる過去形で正しい / start のうしろで「〜を探し始めた」となり正しい / 「野営する場所」を表す語句で正しい
 
 e@ch-6 {Such} {*was=>being} the case, {we have} no choice {but} to wait.
 = そういう事情なので、私たちは待つしかありません。
@@ -436,11 +436,11 @@ e@c5-3 {With} {the deadline} {*approached=>approaching}, everyone {is working} l
 ! 締め切りは自分から近づく側で、今その途中です。approached を approaching に直します。
 - 状態や理由を表す前置詞で正しい / with のうしろの「物」にあたる名詞で正しい / 近づいてくる側なので approaching にする必要がある / 今続いている動作を表して正しい
 
-e@gk-5 She {sat} on the sofa {with} her legs {*crossing=>crossed} and {her eyes} shut.
+e@gk-5 She {sat} {on the sofa} {with} her legs {*crossing=>crossed} and her eyes shut.
 = 彼女は足を組み、目を閉じてソファに座っていました。
 ~ 並んだ2つの状態をそろえる
 ! 足は「組まれる」側です。うしろの her eyes shut と同じく、過去分詞の crossed にそろえます。
-- 過去の動作を表す動詞で正しい / 状態を足す前置詞で正しい / 足は組まれる側なので crossed にする必要がある / 2つ目の「物」にあたる語句で正しい
+- 過去の動作を表す動詞で正しい / すわる場所を表す語句で正しい / 状態を足す前置詞で正しい / 足は組まれる側なので crossed にする必要がある
 
 r@cr-4 With so many people watching, he became nervous.
 > Although no one was watching, he became nervous. / He watched many people nervously. / *He became nervous because many people were watching. / Many people became nervous watching him.
@@ -502,11 +502,11 @@ e@c5-3 {The student} {*whom=>who} {everyone said} would win {came in} last.
 ! everyone said を取り除くと would win の主語が必要です。whom を who に直します。
 - 主語の中心になる名詞で正しい / would win の主語になるので who にする必要がある / 関係代名詞のうしろにはさまる形で正しい / 「〜の順位になった」の過去形で正しい
 
-e@ch-6 She recommended a restaurant {that} {she said} {*it was=>was} {popular} with local people.
+e@ch-6 She {recommended} a restaurant {that} {she said} {*it was=>was} popular with local people.
 = 彼女は、地元の人に人気だという店をすすめてくれました。
 ~ 関係代名詞と it を重ねない
 ! that が was の主語になっているので、同じ物を指す it は要りません。it was を was に直します。
-- 店を受けて was の主語になる語で正しい / 関係代名詞のうしろにはさまる形で正しい / that が主語なので it を取って was にする必要がある / 「人気のある」を表す補語で正しい
+- 「すすめた」の過去形で使われていて正しい / 店を受けて was の主語になる語で正しい / 関係代名詞のうしろにはさまる形で正しい / that が主語なので it を取って was にする必要がある
 
 r@cr-4 He bought a painting which he thought was valuable.
 > *He bought a painting because he believed it had great value. / He bought a valuable painting without thinking. / He thought about buying a painting. / He sold a painting which was valuable.
@@ -568,11 +568,11 @@ e@c5-3 {*No matter how=>No matter what} {happens}, I {will} always {be on} your 
 ! happens の主語が必要なので how は使えません。No matter what（＝Whatever）に直します。
 - happens の主語になるので what にする必要がある / 主語に合う現在形で正しい / これからの気持ちを表して正しい / 「〜の味方である」の形で正しい
 
-e@ch-6 The prize will {be given} to {*whomever=>whoever} {finishes} the race {first}.
+e@ch-6 {The prize} will {be given} {to} {*whomever=>whoever} finishes the race first.
 = 賞は、最初にレースを走り終えた人に、だれであっても与えられます。
 ~ 前置詞につられない主格の形
 ! 前置詞 to につられず、うしろの finishes の主語を考えます。主語の働きをする whoever に直します。
-- 賞が「与えられる」受け身の形で正しい / finishes の主語になるので whoever にする必要がある / 「だれでも」を単数で受ける動詞で正しい / 「最初に」を表す副詞で正しい
+- 与えられる物を表す主語で正しい / 賞が「与えられる」受け身の形で正しい / 賞を受け取る相手の前に置く前置詞で正しい / finishes の主語になるので whoever にする必要がある
 
 r@cr-4 Whichever road you take, you will get to the station.
 > You must choose the right road to the station. / Neither road goes to the station. / *It doesn’t matter which road you take; both go to the station. / Which road did you take to the station?
@@ -694,17 +694,17 @@ o@cb-2 What worries me is that she looks pale.
 ~ What〜 is that… の組み立て
 ! What worries me「私を心配させること」が主語、that she looks pale がその内容です。which は使いません。
 
-e@c5-3 {It is} not clear {*that=>how} {the fire} {started}.
+e@c5-3 {It is} not {clear} {*that=>how} the fire {started}.
 = その火事がどのように始まったのかは、はっきりしていません。
 ~ 不明な内容を続ける疑問詞
 ! 「はっきりしない」のうしろには分からない内容が来ます。事実を表す that ではなく how に直します。
-- うしろの名詞節を受ける主語と動詞で正しい / 分からない内容なので how にする必要がある / 名詞節の中の主語で正しい / 「始まった」の過去形で正しい
+- うしろの名詞節を受ける主語と動詞で正しい / 「はっきりした」を表す補語の形容詞で正しい / 分からない内容なので how にする必要がある / 「始まった」の過去形で正しい
 
-e@cb-3 I have {no doubt} {*what=>that} {she} will {succeed}.
+e@cb-3 I {have} {no doubt} {*what=>that} she will {succeed}.
 = 彼女が成功することを、私は少しも疑っていません。
 ~ no doubt のうしろの that
 ! she will succeed は足りない物のない文です。what ではなく「〜ということ」の that を使います。
-- 「疑いがない」を表す語句で正しい / うしろが完全な文なので that にする必要がある / 名詞節の中の主語で正しい / 助動詞のうしろの原形で正しい
+- 主語 I に合う現在形の動詞で正しい / 「疑いがない」を表す語句で正しい / うしろが完全な文なので that にする必要がある / 助動詞のうしろの原形で正しい
 
 r@cr-4 I doubt whether he will keep his word.
 > I am sure that he will keep his word. / *I don’t think it is certain that he will keep his word. / I don’t know what he said. / I believe every word he says.
@@ -760,11 +760,11 @@ o@cb-2 There is no doubt that he is innocent.
 ~ no doubt のうしろの同格の that
 ! doubt の内容を that he is innocent で説明します。うしろが完全な文なので which は使いません。
 
-e@c5-3 {The rumor} {*which=>that} the singer {is getting} married {spread} quickly.
+e@c5-3 The rumor {*which=>that} the singer {is getting} married {spread} {quickly}.
 = その歌手が結婚するといううわさはすぐに広まりました。
 ~ うしろが完全な文なら同格の that
 ! the singer is getting married に足りない物はありません。which を同格の that に直します。
-- 主語の中心になる名詞で正しい / うわさの内容を説明するので that にする必要がある / 近い予定を表す形で正しい / 「広まった」の過去形で正しい
+- うわさの内容を説明するので that にする必要がある / 近い予定を表す形で正しい / 「広まった」の過去形で正しい / 「すぐに」を表し、動詞を説明する副詞で正しい
 
 e@ch-6 {In spite of} {the fact} {*of=>that} it was raining, {they} went on playing.
 = 雨が降っているにもかかわらず、彼らは試合を続けました。
@@ -832,11 +832,11 @@ e@c5-3 {*Despite=>Although} the restaurant {is} {rather} expensive, it is always
 ! the restaurant is 〜 と文が続いています。前置詞の Despite を接続詞の Although に直します。
 - うしろに文が続くので Although にする必要がある / 単数の主語に合う動詞で正しい / 「かなり」を表す副詞で正しい / 「いっぱいの」を表す補語で正しい
 
-e@ch-6 {Try} {*what=>as} he {might}, he could not {move} the rock.
+e@ch-6 Try {*what=>as} he {might}, he {could not} {move} the rock.
 = どんなにやってみても、彼はその岩を動かせませんでした。
 ~ 動詞の原形＋as＋主語＋助動詞
 ! Try as he might は「どんなにやってみても」です。動詞の原形を前に出し、as でつなぎます。
-- 前に出した動詞の原形で正しい / 譲歩の決まった形なので as にする必要がある / 主語に続く助動詞で正しい / could not のうしろの原形で正しい
+- 譲歩の決まった形なので as にする必要がある / 主語に続く助動詞で正しい / 過去に「できなかった」ことを表す形で正しい / could not のうしろの原形で正しい
 
 r@cr-4 Granted that he was tired, he should have called us.
 > He called us because he was tired. / He didn’t have to call us because he was tired. / *Even if he was tired, he was wrong not to call us. / He was not tired, so he should have called us.
@@ -964,11 +964,11 @@ e@c5-3 {It was} {in 1969} {*which=>that} {humans} first landed on the moon.
 ! in 1969 という時の語句を強めています。うしろの文に足りない物はないので which ではなく that を使います。
 - 強調構文の始まりとして正しい / 強める時の語句で使われていて正しい / 時の語句を強めているので that にする必要がある / うしろの文の主語で正しい
 
-e@ch-6 The exam {was} {*very=>much} {more difficult} {than} I had expected.
+e@ch-6 {The exam} {was} {*very=>much} {more difficult} than I had expected.
 = 試験は予想していたよりずっと難しかったです。
 ~ 比較級を very で強めない
 ! more difficult は比較級です。比較級を強めるのは much や far で、very は使えません。
-- 過去の話に合う be動詞で正しい / 比較級を強めるので much にする必要がある / 長い形容詞の比較級で正しい / 比べる相手を続ける語で正しい
+- 1つに決まった試験を表す主語で正しい / 過去の話に合う be動詞で正しい / 比較級を強めるので much にする必要がある / 長い形容詞の比較級で正しい
 
 r@cr-4 He is anything but a gentleman.
 > He is nothing but a gentleman. / *He is not a gentleman at all. / He is almost a gentleman. / He is a gentleman in every way.
@@ -1096,11 +1096,11 @@ e@c5-3 {The quality} of these apples {*are=>is} {not as good} {as} last year’s
 ! 主語の中心は The quality で単数です。近くの apples に合わせず、is に直します。
 - 主語の中心になる単数の名詞で正しい / 中心の The quality に合わせて is にする必要がある / 「〜ほどよくない」の前半で正しい / not as と組む語で正しい
 
-e@cb-3 The teacher, {together with} his students, {*are=>is} {planning} {a trip} to Nara.
+e@cb-3 {The teacher}, {together with} {his students}, {*are=>is} planning a trip to Nara.
 = 先生は、生徒たちといっしょに、奈良への旅行を計画しています。
 ~ together with は主語に数えない
 ! 主語は The teacher だけで、together with 〜 は付け足しです。単数なので is とします。
-- 「〜といっしょに」を表す語句で正しい / 主語は The teacher だけなので is にする必要がある / 進行形を作る ing 形で正しい / 計画する物を表す語句で正しい
+- 1人を表す、文の主語で正しい / 「〜といっしょに」を表す語句で正しい / 「彼の生徒たち」を表す複数の名詞で正しい / 主語は The teacher だけなので is にする必要がある
 
 r@cr-4 Every boy and girl has a locker.
 > Some boys and girls have lockers. / *All the boys and girls have their own lockers. / The boys and girls share one locker. / Either the boys or the girls have lockers.
@@ -1228,11 +1228,11 @@ e@c5-3 {You} {are} {*not more=>no more} a genius {than} I am.
 ! 「…でないのと同様に〜でない」は no more A than B です。not more を no more に直します。
 - 主語として正しく使われている / 主語に合う be動詞で正しい / 両方を否定する形なので no more にする必要がある / no more と組む語で正しい
 
-e@ch-6 Sleep is {no} {less} necessary to health {*as=>than} {good food} is.
+e@ch-6 Sleep is {no} {less} necessary {to health} {*as=>than} good food is.
 = 睡眠は、よい食べ物と同じように健康に必要です。
 ~ no less のうしろは than
 ! no less A than B は「Bと同様にA」です。less は比較級なので as ではなく than を使います。
-- less と組んで決まった形を作り正しい / necessary の程度を表す比較級で正しい / less は比較級なので than にする必要がある / 比べる2つ目の物で正しい
+- less と組んで決まった形を作り正しい / necessary の程度を表す比較級で正しい / 「健康にとって」を表す語句で正しい / less は比較級なので than にする必要がある
 
 r@cr-4 I can no more swim than a stone can.
 > I can swim better than a stone. / *I can’t swim at all, just like a stone. / A stone can swim more than I can. / I can swim, but not very well.
@@ -1294,11 +1294,11 @@ e@c5-3 {We} must {*comply to=>comply with} {the rules} {of} the dormitory.
 ! 「規則に従う」は comply with 〜 です。日本語の「に」につられて to を使わないようにします。
 - 主語として正しく使われている / 従う物は with で表すので comply with にする必要がある / 従う内容を表す名詞で正しい / 「〜の」を表す前置詞で正しい
 
-e@ch-6 She {accused} him {*for=>of} {stealing} {her} purse.
+e@ch-6 She {accused} {him} {*for=>of} {stealing} her purse.
 = 彼女は、財布を盗んだと彼を責めました。
 ~ accuse 人 of と blame 人 for
 ! 「人を〜で責める・訴える」は accuse 人 of 〜 です。for を使うのは blame です。
-- 「責めた」の過去形で正しい / accuse と組む前置詞なので of にする必要がある / 前置詞のうしろの ing 形で正しい / 「彼女の」を表す語で正しい
+- 「責めた」の過去形で正しい / 責めた相手を表す目的語で正しい / accuse と組む前置詞なので of にする必要がある / 前置詞のうしろの ing 形で正しい
 
 w@ch-3 The rumor turned ___ to be true. / We have run ___ of milk.
 > on / up / *out / off

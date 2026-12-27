@@ -34,17 +34,17 @@ o@ka-3 The bridge will have been completed by next spring.
 ~ will have been＋過去分詞
 ! 橋は「完成させられる」側なので受動態です。未来完了と合わせて will have been completed の順にします。
 
-e@ch-6 {By this time} next year, my sister {*graduates=>will have graduated} {from} {medical school}.
+e@ch-6 {By this time} {next year}, my sister {*graduates=>will have graduated} from {medical school}.
 = 来年の今ごろには、姉は医学部を卒業しているでしょう。
 ~ by this time next year は未来完了
 ! 「来年の今ごろまでには」という未来の基準があります。その時までの完了なので will have graduated とします。
-- 「〜までには」という期限の語句で正しい / 未来の基準までの完了なので will have graduated にする必要がある / graduate に続く前置詞として正しい / 卒業する学校を表す語句で正しい
+- 「〜までには」という期限の語句で正しい / 「来年の」を表し、期限の一部になる語句で正しい / 未来の基準までの完了なので will have graduated にする必要がある / 卒業する学校を表す語句で正しい
 
-e@c5-3 She {told me} that she {*has never eaten=>had never eaten} {such} spicy food {before that day}.
+e@c5-3 {She} {told me} {that} she {*has never eaten=>had never eaten} such spicy food before that day.
 = 彼女はその日までそんなに辛い物を食べたことがなかったと私に言いました。
 ~ 過去の基準までの経験は had
 ! told が過去で、食べたことがないのはそれより前のことです。has を had にして had never eaten とします。
-- 「私に言った」の過去形として正しい / 過去の基準までの経験なので had never eaten にする必要がある / 「そんなに〜な」を表す語として正しい / 過去の基準を表す語句として正しい
+- 話した人を表す主語として正しい / 「私に言った」の過去形として正しい / 話の内容を続ける接続詞として正しい / 過去の基準までの経験なので had never eaten にする必要がある
 
 r@cr-4 When he arrives, we will have finished the meeting.
 > We will finish the meeting after he arrives. / *The meeting will be over before he arrives. / He will arrive in the middle of the meeting. / We finished the meeting when he arrived.
@@ -99,17 +99,17 @@ o@se-3 I had been looking for this book for months.
 ~ look for を過去完了進行形にする
 ! 「さがし続けていた」は had been looking for です。さがす物を続け、最後に for months で長さを表します。
 
-e@c5-3 When {I got} home, my children {*have been playing=>had been playing} games {for} three hours {without a break}.
+e@c5-3 When {I got} {home}, {my children} {*have been playing=>had been playing} games for three hours without a break.
 = 私が帰宅したとき、子どもたちは休みなく3時間ゲームをしていました。
 ~ got に合わせて had been
 ! 帰宅した過去の時まで3時間続いていました。have been playing を had been playing に直します。
-- 過去の時を表す文の主語と動詞で正しい / 過去の基準まで続いた動作なので had been playing にする必要がある / 時間の長さを表す前置詞で正しい / 「休みなく」を表す語句で正しい
+- 過去の時を表す文の主語と動詞で正しい / 「家に」を表す副詞として正しい / 複数の主語として正しく使われている / 過去の基準まで続いた動作なので had been playing にする必要がある
 
-e@ch-6 She {was tired} because she {had been} {*stand=>standing} {all day}.
+e@ch-6 She {was tired} {because} she {had been} {*stand=>standing} all day.
 = 一日中立ちっぱなしだったので、彼女は疲れていました。
 ~ had been のうしろは ing 形
 ! had been のうしろを ing 形にして、続いていた動作を表します。stand を standing に直します。
-- 過去の状態を表す形として正しい / 主語に続く過去完了の形で正しい / had been のうしろなので standing にする必要がある / 「一日中」を表す語句で正しい
+- 過去の状態を表す形として正しい / 理由の文をつなぐ接続詞で正しい / 主語に続く過去完了の形で正しい / had been のうしろなので standing にする必要がある
 
 r@cr-4 They had been arguing before I entered the room.
 > *They were arguing for some time until I came in. / They started arguing after I came in. / They have never argued with me. / They will argue when I enter the room.
@@ -229,11 +229,11 @@ o@se-3 You should have told me about it sooner.
 ~ should have＋tell 人 about
 ! 「〜すべきだったのに」は should have told です。「人」me、「話の内容」about it、sooner の順に続けます。
 
-e@c5-3 I can’t find my umbrella. {I must} {*leave=>have left} it {on the train} {this morning}.
+e@c5-3 I {can’t find} {my umbrella}. {I must} {*leave=>have left} it on the train this morning.
 = かさが見つかりません。今朝、電車に忘れてきたにちがいありません。
 ~ this morning があれば must have
 ! 今朝のこと（過去）を推量しています。must のうしろを have left にします。
-- 主語と推量の助動詞として正しい / 過去の推量なので have left にする必要がある / 忘れた場所を表す語句で正しい / 過去の時を表す語句で正しい
+- 「見つけられない」を表す助動詞と原形で正しい / 見つからない物を表す目的語で正しい / 主語と推量の助動詞として正しい / 過去の推量なので have left にする必要がある
 
 e@cb-3 You {*needn’t bring=>needn’t have brought} {an umbrella} yesterday; {it was} sunny {all day}.
 = 昨日はかさを持ってくる必要はなかったのに。一日中晴れていましたから。
@@ -301,11 +301,11 @@ e@c5-3 He {appears} {*to lose=>to have lost} {a lot of} weight {since} last mont
 ! やせたのは先月から今までのことです。文の動詞 appears より前からのことなので to have lost にします。
 - 「〜のようだ」を表す動詞として正しい / 前からのことなので to have lost にする必要がある / 数えられない名詞にも使えて正しい / 始まりの時を表す語として正しい
 
-e@ch-6 {She} {was} proud {*to win=>to have won} the prize {the year before}.
+e@ch-6 {She} {was} {proud} {*to win=>to have won} the prize the year before.
 = 彼女は前の年に賞をとったことを誇りに思っていました。
 ~ 文の動詞より前の出来事
 ! 誇りに思っていた時より、賞をとったのは前の年です。順番のちがいを to have won で表します。
-- 主語として正しく使われている / 過去の状態を表す動詞で正しい / 前の年のことなので to have won にする必要がある / 「その前の年」を表す語句で正しい
+- 主語として正しく使われている / 過去の状態を表す動詞で正しい / be動詞のうしろで気持ちを表す形容詞で正しい / 前の年のことなので to have won にする必要がある
 
 r@cr-4 He is said to have lived in Paris.
 > People say that he lives in Paris. / He said that he lived in Paris. / *People say that he lived in Paris before. / He was told to live in Paris.
@@ -360,11 +360,11 @@ o@se-3 The keys were nowhere to be found.
 ~ be nowhere to be found の形
 ! 「どこにも見つからない」は be nowhere to be found です。かぎは「見つけられる」側なので to be found とします。
 
-e@c5-3 {The opening ceremony} is {*to holding=>to be held} {in} the main hall {at ten}.
+e@c5-3 {The opening ceremony} {is} {*to holding=>to be held} in the main hall {at ten}.
 = 開会式は10時に大ホールで行われる予定です。
 ~ be to のうしろを受け身にする
 ! 式は「行われる」側です。be to のうしろを受け身の原形にして to be held とします。
-- 単数の主語として正しく使われている / 行われる側なので to be held にする必要がある / 場所を表す前置詞で正しい / 時刻を表す語句で使われていて正しい
+- 単数の主語として正しく使われている / 単数の主語に合う be動詞で正しい / 行われる側なので to be held にする必要がある / 時刻を表す語句で使われていて正しい
 
 e@ch-6 You {*are finishing=>are to finish} your homework before you {watch} TV. {Those} are {your mother’s} orders.
 = テレビを見る前に宿題を終えなければなりません。それがお母さんの命令です。
@@ -431,11 +431,11 @@ e@c5-3 My parents {*made me to study=>made me study} {every night} {until} I {pa
 ! make＋人のうしろは to のない原形です。made me to study の to を取って made me study とします。
 - make 人のうしろなので to を取る必要がある / 「毎晩」を表す語句で正しい / 「〜するまで」を表す接続詞で正しい / 過去の時を表す動詞で正しい
 
-e@gk-5 I was {made} {*wait=>to wait} {in the hall} {for} an hour.
+e@gk-5 I {was} {made} {*wait=>to wait} {in the hall} for an hour.
 = 私はホールで1時間待たされました。
 ~ make を受け身にすると to が出る
 ! make＋人＋原形を受け身にすると be made to＋原形になります。wait を to wait に直します。
-- 「〜させられた」の過去分詞で正しい / 受け身では to が必要なので to wait にする必要がある / 待った場所を表す語句で正しい / 時間の長さを表す前置詞で正しい
+- 過去の受け身を作る be動詞で正しい / 「〜させられた」の過去分詞で正しい / 受け身では to が必要なので to wait にする必要がある / 待った場所を表す語句で正しい
 
 r@cr-4 I had my watch repaired.
 > I repaired my watch myself. / *Someone repaired my watch at my request. / My watch was already repaired when I bought it. / I had to repair my watch.
@@ -691,11 +691,11 @@ e@c5-3 The company {*which=>whose} products {are sold} {worldwide} {is} based in
 ! 「その会社の製品」なので which ではなく whose にします。products の前に冠詞がないことも手がかりです。
 - 会社の製品を表すので whose にする必要がある / 製品が「売られている」受け身の形で正しい / 「世界中で」を表す副詞で正しい / 主語 The company に合う単数の動詞で正しい
 
-e@gk-5 Children {whose} {*the parents=>parents} work late {can stay} at school {until six}.
+e@gk-5 {Children} {whose} {*the parents=>parents} work late can stay at school {until six}.
 = 親が遅くまで働いている子どもは、6時まで学校にいられます。
 ~ whose のうしろに冠詞は置かない
 ! whose は「その人の」という意味なので、うしろの名詞に the は付けません。the を取って parents とします。
-- 子どもたちの親を表す語として正しい / whose のうしろなので the を取る必要がある / 助動詞と原形の形で正しい / 「6時まで」を表す語句で正しい
+- うしろから説明される複数の名詞で正しい / 子どもたちの親を表す語として正しい / whose のうしろなので the を取る必要がある / 「6時まで」を表す語句で正しい
 
 r@cr-4 I know a boy whose brother plays professional soccer.
 > I know a boy who plays professional soccer. / I know a professional soccer player’s father. / *I know a boy, and his brother is a professional soccer player. / I know a boy and a professional soccer player.
@@ -750,17 +750,17 @@ o@ka-3 He said nothing, which made her even more angry.
 ~ 前の文全体を受ける which made
 ! 「何も言わなかったこと」を which で受けます。make A B の形で made her even more angry と続けます。
 
-e@c5-3 {There are} thirty students in {the class}, half of {*them=>whom} {are} from abroad.
+e@c5-3 {There are} thirty students in {the class}, {half of} {*them=>whom} are from abroad.
 = そのクラスには30人の生徒がいて、半数は外国の出身です。
 ~ コンマだけで文はつなげない
 ! コンマだけでは2つの文をつなげません。them を whom に直すと、文をつなぐ働きが加わります。
-- 複数の生徒に合う形で正しい / 1つに決まったクラスを表して正しい / 文をつなぐ働きが必要なので whom にする必要がある / 「半数」が複数の人なので正しい
+- 複数の生徒に合う形で正しい / 1つに決まったクラスを表して正しい / 「〜の半分」を表す語句で正しい / 文をつなぐ働きが必要なので whom にする必要がある
 
-e@ch-6 The hotel {has} 200 rooms, {many} {*of whom=>of which} {overlook} the ocean.
+e@ch-6 {The hotel} {has} 200 rooms, {many} {*of whom=>of which} overlook the ocean.
 = そのホテルには200の部屋があり、その多くから海が見えます。
 ~ 物を受けるなら of which
 ! 先行詞は rooms で物です。of whom を of which に直します。
-- 単数の主語に合う動詞で正しい / 「その多く」を表す語で正しい / 部屋は物なので of which にする必要がある / 複数の部屋に合う動詞で正しい
+- 単数の主語として正しく使われている / 単数の主語に合う動詞で正しい / 「その多く」を表す語で正しい / 部屋は物なので of which にする必要がある
 
 r@cr-4 She invited fifty people, only a few of whom came.
 > She invited only a few people to come. / *She invited fifty people, but most of them didn’t come. / All the people she invited came. / Fifty people came, though she invited a few.
@@ -815,11 +815,11 @@ o@ka-3 If I had taken the medicine, [I would be fine] now.
 ~ 過去の仮定と今の結果
 ! 飲まなかったのは過去、元気でないのは今です。うしろは would have ではなく would be にし、now を付けます。
 
-e@c5-3 {If} the sun {*is to=>were to} rise {in the west}, {I would} not change my mind.
+e@c5-3 {If} {the sun} {*is to=>were to} rise {in the west}, I would not change my mind.
 = たとえ太陽が西から昇っても、私は気が変わらないでしょう。
 ~ ありえない仮定は were to
 ! 太陽が西から昇ることはありえません。ありえない仮定は were to で表すので is to を直します。
-- 仮定を始める接続詞で正しい / ありえない仮定なので were to にする必要がある / 方角を表す語句で使われていて正しい / 仮定法のうしろの形で正しい
+- 仮定を始める接続詞で正しい / 1つしかない物を表す主語で正しい / ありえない仮定なので were to にする必要がある / 方角を表す語句で使われていて正しい
 
 e@ch-6 {I wish} {I} {*am=>were} {as tall as} my brother.
 = 兄と同じくらい背が高ければなあ。
@@ -880,11 +880,11 @@ o@ka-3 What would you have done in my place?
 ~ would have＋過去分詞の疑問文
 ! 過去のことを仮定してたずねるので would you have done とします。「私の立場で」は in my place です。
 
-e@c5-3 If he {had not} {been} injured, he {*would play=>would have played} in {yesterday’s game}.
+e@c5-3 If he {had not} {been} {injured}, he {*would play=>would have played} in yesterday’s game.
 = けがをしていなければ、彼は昨日の試合に出ていたでしょう。
 ~ 昨日の結果は would have
 ! yesterday’s game という過去の結果です。would play を would have played に直します。
-- 過去の事実とちがう仮定の否定で正しい / 受け身を作る過去分詞で正しい / 過去の結果なので would have played にする必要がある / 「昨日の試合」を表す語句で正しい
+- 過去の事実とちがう仮定の否定で正しい / 受け身を作る過去分詞で正しい / 「けがをした」を表す過去分詞で正しい / 過去の結果なので would have played にする必要がある
 
 e@ch-6 {*Have I had=>Had I had} {enough} time, I {would have} {visited} the museum.
 = 十分な時間があったら、その美術館を訪れていたでしょう。
@@ -951,11 +951,11 @@ e@c5-3 {*If=>Whether} the plan {will succeed} {is} still {uncertain}.
 ! 「計画が成功するかどうか」が主語です。主語の位置では If ではなく Whether を使います。
 - 主語になるまとまりなので Whether にする必要がある / 計画の未来を表す動詞で正しい / 主語のまとまりに合う単数の動詞で正しい / 「はっきりしない」を表す補語で正しい
 
-e@gk-5 {The fact} {*what=>that} he {lied} to us {is} undeniable.
+e@gk-5 The fact {*what=>that} he {lied} to us {is} {undeniable}.
 = 彼が私たちにうそをついたという事実は否定できません。
 ~ the fact のうしろの that
 ! 「〜という事実」は the fact that 〜 です。うしろの文に足りない物がないので what は使えません。
-- 主語の中心になる名詞で正しい / うしろが完全な文なので that にする必要がある / 「うそをついた」の過去形で正しい / 主語 The fact に合う動詞で正しい
+- うしろが完全な文なので that にする必要がある / 「うそをついた」の過去形で正しい / 主語 The fact に合う動詞で正しい / 「否定できない」を表す補語で正しい
 
 r@cr-4 It is certain that he will win the election.
 > He is certain that he wants to win. / *There is no doubt that he will win the election. / It is not certain whether he will win. / He has certainly won the election.
@@ -1010,11 +1010,11 @@ o@ka-3 I think it important to keep a diary.
 ~ think it＋形容詞＋to
 ! think のうしろに it important と置き、本当の目的語 to keep a diary をうしろに回します。
 
-e@c5-3 {I believe} {*that necessary=>it necessary} {to discuss} the matter {again}.
+e@c5-3 I believe {*that necessary=>it necessary} {to discuss} {the matter} {again}.
 = そのことをもう一度話し合うことが必要だと思います。
 ~ to 以下を受けるのは it だけ
 ! うしろの to discuss 〜 を受ける形式目的語が必要です。that necessary を it necessary に直します。
-- 主語と「思う」の動詞で正しい / to 以下を受けるので it necessary にする必要がある / 本当の目的語になる to＋原形で正しい / 「もう一度」を表す副詞で正しい
+- to 以下を受けるので it necessary にする必要がある / 本当の目的語になる to＋原形で正しい / 話し合う内容を表す名詞で正しい / 「もう一度」を表す副詞で正しい
 
 e@gk-5 He {*made clear it=>made it clear} {that} he {would not} {change} his decision.
 = 彼は決定を変えないことをはっきりさせました。
@@ -1075,17 +1075,17 @@ o@ka-3 This picture always reminds me of my childhood.
 ~ remind 人 of 物
 ! remind A of B は「AにBを思い出させる」です。always は動詞の前に置きます。
 
-e@c5-3 {The scholarship} {enabled} her {*study=>to study} {abroad} for two years.
+e@c5-3 {The scholarship} {enabled} {her} {*study=>to study} abroad for two years.
 = 奨学金のおかげで、彼女は2年間留学することができました。
 ~ enable A のうしろは to
 ! enable A to 〜 は「Aが〜するのを可能にする」です。study を to study に直します。
-- 単数の主語として正しく使われている / 「可能にした」の過去形で正しい / enable A のうしろなので to study にする必要がある / 「外国で」を表す副詞で正しい
+- 単数の主語として正しく使われている / 「可能にした」の過去形で正しい / enable の目的語になる人を表す語で正しい / enable A のうしろなので to study にする必要がある
 
-e@ch-6 {The noise} {kept} me {*to sleep=>from sleeping} {last night}.
+e@ch-6 {The noise} {kept} {me} {*to sleep=>from sleeping} last night.
 = 昨夜は騒音で眠れませんでした。
 ~ keep A from 〜ing の形
 ! keep A from 〜ing は「Aに〜させない」です。to sleep を from sleeping に直します。
-- 眠れない原因になる主語で正しい / keep の過去形で正しい / keep A のうしろなので from sleeping にする必要がある / 過去の時を表す語句で正しい
+- 眠れない原因になる主語で正しい / keep の過去形で正しい / keep の目的語になる人を表す語で正しい / keep A のうしろなので from sleeping にする必要がある
 
 r@cr-4 A few minutes’ walk brought us to the lake.
 > We walked away from the lake for a few minutes. / *We reached the lake after walking for a few minutes. / We walked around the lake for a few minutes. / It took us a long time to reach the lake.
@@ -1270,11 +1270,11 @@ o@ka-3 What was it that made him so angry?
 ~ 疑問詞を強める What was it that
 ! 疑問詞を強めるときは What を前に出し、was it that と疑問文の順にします。残りは made him so angry です。
 
-e@c5-3 It was {the heavy snow} {*who=>that} {caused} the trains {to stop}.
+e@c5-3 {It was} {the heavy snow} {*who=>that} {caused} the trains to stop.
 = 電車が止まる原因になったのは大雪でした。
 ~ 物を強めるときに who は使わない
 ! 強めているのは the heavy snow という物です。who ではなく that（または which）を使います。
-- 強めている名詞の語句で正しい / 物を強めているので that にする必要がある / 「〜の原因になった」の過去形で正しい / cause A に続く to＋原形で正しい
+- 強める文の始まりとして正しい / 強めている名詞の語句で正しい / 物を強めているので that にする必要がある / 「〜の原因になった」の過去形で正しい
 
 e@ch-6 {It was} {*because of he was sick=>because he was sick} {that} he {didn’t come}.
 = 彼が来なかったのは、病気だったからです。
@@ -1341,11 +1341,11 @@ e@c5-3 Not only {*she is=>is she} {a great singer}, but {she also} {writes} her 
 ! Not only が文の始めに出ると、うしろは is she と倒置になります。but のうしろはふつうの順です。
 - Not only が前にあるので is she にする必要がある / 補語になる名詞の語句で正しい / but のうしろのふつうの語順で正しい / 単数の主語に合う動詞で正しい
 
-e@ch-6 {Rarely} {*he eats=>does he eat} {out} {because} he loves cooking.
+e@ch-6 Rarely {*he eats=>does he eat} {out} {because} he {loves cooking}.
 = 彼は料理が大好きなので、めったに外食しません。
 ~ Rarely のうしろも倒置
 ! Rarely「めったに〜ない」も否定の意味です。文の始めに出ると does he eat と倒置になります。
-- 否定の意味を持つ副詞で正しい / Rarely が前にあるので does he eat にする必要がある / eat out で「外食する」となり正しい / 理由を表す接続詞で正しい
+- Rarely が前にあるので does he eat にする必要がある / eat out で「外食する」となり正しい / 理由を表す接続詞で正しい / 「料理が大好きだ」を表す動詞と動名詞で正しい
 
 r@cr-4 Not until I got home did I notice my wallet was gone.
 > I noticed my wallet was gone before I got home. / I got home without losing my wallet. / I didn’t notice my wallet even at home. / *I first noticed my wallet was gone when I got home.
@@ -1400,17 +1400,17 @@ o@ka-3 I don’t know both of his parents.
 ~ not 〜 both は片方だけの否定
 ! not と both で「両方とも〜というわけではない」です。both of のうしろに his parents を続けます。
 
-e@c5-3 {Not all of} the information {on the Internet} {*are=>is} {reliable}.
+e@c5-3 {Not all of} {the information} {on the Internet} {*are=>is} reliable.
 = インターネット上の情報がすべて信頼できるわけではありません。
 ~ all of の動詞はうしろの名詞に合わせる
 ! information は数えられない名詞です。Not all of が付いても単数として受けるので is にします。
-- 「すべてが〜というわけではない」の形で正しい / 「インターネット上の」を表す語句で正しい / information は数えられないので is にする必要がある / 「信頼できる」を表す補語で正しい
+- 「すべてが〜というわけではない」の形で正しい / 「情報」を表す、s の付かない名詞で正しい / 「インターネット上の」を表す語句で正しい / information は数えられないので is にする必要がある
 
-e@cb-3 I haven’t {read} {*neither=>either} {of} the two {books} yet.
+e@cb-3 I {haven’t} {read} {*neither=>either} of the two {books} yet.
 = 私はその2冊のどちらもまだ読んでいません。
 ~ not と neither を重ねない
 ! neither には否定の意味があるので haven’t と重ねません。not 〜 either で「どちらも〜ない」とします。
-- have のうしろの過去分詞で正しい / haven’t と否定が重なるので either にする必要がある / either に続く前置詞で正しい / two に合う複数形で正しい
+- 主語 I に合う現在完了の否定で正しい / have のうしろの過去分詞で正しい / haven’t と否定が重なるので either にする必要がある / two に合う複数形で正しい
 
 r@cr-4 Not everyone was satisfied with the result.
 > *Some people were not satisfied with the result. / No one was satisfied with the result. / Everyone was satisfied with the result. / Few people heard about the result.
@@ -1465,11 +1465,11 @@ o@ka-3 The moment she saw me, she burst into tears.
 ~ The moment を接続詞として使う
 ! the moment は「〜したとたんに」と接続詞の働きをします。she saw me と文を続け、コンマのあとに結果を置きます。
 
-e@c5-3 {You may} go out {*provided for=>provided that} {you} come back {before dark}.
+e@c5-3 {You may} {go out} {*provided for=>provided that} you come back {before dark}.
 = 暗くなる前に帰ってくるなら、外出してもいいです。
 ~ 条件を表す provided that
 ! provided that 〜 は「〜という条件で」です。うしろに文が続くので for ではなく that にします。
-- 「〜してもよい」を表す形で正しい / うしろに文が続くので provided that にする必要がある / 条件の文の主語で使われていて正しい / 「暗くなる前に」を表す語句で正しい
+- 「〜してもよい」を表す形で正しい / may のうしろの原形で「出かける」となり正しい / うしろに文が続くので provided that にする必要がある / 「暗くなる前に」を表す語句で正しい
 
 e@ch-6 {*Suppose if=>Suppose} you {missed} the last train, {what} would {you do}?
 = もし終電に乗り遅れたとしたら、どうしますか。
@@ -1536,11 +1536,11 @@ e@c5-3 {He was} {ill}, {*however=>but} he {went} to work.
 ! however は副詞なので、コンマだけで2つの文をつなげません。接続詞の but に直します。
 - 主語と過去の動詞で正しい / 状態を表す補語で使われていて正しい / コンマで文をつなぐので but にする必要がある / 過去のことなので go の過去形で正しい
 
-e@ch-6 The task {seemed} easy {at first}. {*Besides=>However}, it turned {out} to be difficult.
+e@ch-6 The task {seemed} {easy} {at first}. {*Besides=>However}, it turned out to be difficult.
 = その仕事は最初は簡単に思えました。しかし、難しいと分かりました。
 ~ つなぐ内容の向きを確かめる
 ! easy から difficult へと、反対の内容が続いています。「そのうえ」の Besides ではなく However にします。
-- 「〜のように思えた」の過去形で正しい / 「最初は」を表す語句で正しい / 反対の内容が続くので However にする必要がある / turn out の一部で「〜と分かる」となり正しい
+- 「〜のように思えた」の過去形で正しい / seem のうしろで様子を表す形容詞で正しい / 「最初は」を表す語句で正しい / 反対の内容が続くので However にする必要がある
 
 r@cr-4 It was late; still, we decided to walk home.
 > We walked home because it was late. / It was not late, so we walked home. / *Although it was late, we decided to walk home. / We decided not to walk home since it was late.
@@ -1666,11 +1666,11 @@ e@c5-3 {We discussed} {*about the problem=>the problem} {for} {two hours}.
 ! discuss は「〜について話し合う」で、about の意味をもうふくんでいます。すぐうしろに the problem を置きます。
 - 主語と過去の動詞で正しい / discuss のうしろなので about を取る必要がある / 時間の長さを表す前置詞で正しい / 時間の長さを表す語句で正しい
 
-e@ch-6 {She} {*married with=>married} a doctor {she met} {in college}.
+e@ch-6 She {*married with=>married} {a doctor} {she met} {in college}.
 = 彼女は大学で出会った医者と結婚しました。
 ~ marry に with は付けない
 ! marry は「〜と結婚する」で、すぐうしろに相手を置きます。married のうしろに with は付けません。
-- 主語として正しく使われている / marry は前置詞なしで使うので with を取る必要がある / 医者を説明する文で正しい / 「大学で」を表す語句で正しい
+- marry は前置詞なしで使うので with を取る必要がある / 初めて話に出る1人の医者を表して正しい / 医者を説明する文で正しい / 「大学で」を表す語句で正しい
 
 w@ch-3 Please hand ___ your report by Friday. / She is dressed ___ white.
 > on / out / *in / with

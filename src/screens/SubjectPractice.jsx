@@ -9,7 +9,6 @@ import {
   getSubjectUnit,
   pickSubjectPractice,
   practicePool,
-  seededShuffle,
 } from '../data/subjects/index.js'
 import {
   SUBJECT_PRACTICE_RESULTS,
@@ -19,7 +18,7 @@ import {
   pressNumberKey,
 } from '../lib/subjectPractice.js'
 import { SUBJECT_DIAGNOSTIC_VERDICTS, summarizeSubjectDiagnosticRound } from '../lib/subjectDiagnostic.js'
-import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
+import { limitQuizChoices, shuffledOrderItems, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { answeredQuizIndexes, growDeck, restartSessionCount } from '../lib/session.js'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
@@ -89,7 +88,7 @@ function NumberPad({ value, onChange, unit }) {
 }
 
 function OrderBoard({ question, order, onChange, disabled }) {
-  const shuffled = useMemo(() => seededShuffle(question.items, question.id), [question])
+  const shuffled = useMemo(() => shuffledOrderItems(question.items, question.id), [question])
   const remaining = shuffled.filter((item) => !order.includes(item))
   return (
     <div className="space-y-3" data-subject-order-board>

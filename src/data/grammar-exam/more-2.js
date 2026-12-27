@@ -636,11 +636,11 @@ o@sk-3 What [in the world are you doing here] at midnight?
 ~ What in the world＋疑問文の順
 ! in the world は疑問詞のすぐうしろに置いて「一体」と強めます。そのうしろは疑問文の順です。
 
-e@cb-3 {My brother} is {*very=>much} {taller} {than} my father.
+e@cb-3 My brother is {*very=>much} {taller} {than} {my father}.
 = 兄は父よりずっと背が高い。
 ~ 比較級の前の very を much にする
 ! taller は比較級です。very は比較級を強められないので、much（または far）に直します。
-- この文の主語として正しく置かれている / 比較級を強めるので much にする必要がある / 2人を比べる比較級として正しい / 比べる相手を示す語として正しい
+- 比較級を強めるので much にする必要がある / 2人を比べる比較級として正しい / 比べる相手を示す語として正しい / 比べる相手を表す語句として正しい
 
 # cleft|強調構文
 c@kd-2 It was not the price ___ the design that made me buy this watch.

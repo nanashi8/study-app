@@ -30,11 +30,11 @@ o@sk-3 She [had no sooner sat down than the] phone rang.
 ~ had no sooner＋過去分詞＋than の並び
 ! had no sooner 〜 than … で「〜するとすぐに…」です。no sooner は had と過去分詞の間に置きます。
 
-e@cb-3 {I’ll let} you know {as soon as} I {*will hear=>hear} {from} her.
+e@cb-3 {I’ll let} you {know} {as soon as} I {*will hear=>hear} from her.
 = 彼女から連絡があったら、すぐにお知らせします。
 ~ as soon as の中は先のことも現在形
 ! 時を表す as soon as の中では、先のことも現在形で言います。will hear を hear に直します。
-- 「〜に知らせる」の let を先のことの形にしていて正しい / 「〜したらすぐに」を表す語句として正しい / 時を表す文の中なので hear にする必要がある / 連絡をくれる人の前に置く前置詞として正しい
+- 「〜に知らせる」の let を先のことの形にしていて正しい / let＋人のうしろの原形として正しい / 「〜したらすぐに」を表す語句として正しい / 時を表す文の中なので hear にする必要がある
 
 # hedging|助動詞・推量
 c@kd-2 He is ___ to have been the best player of his time.

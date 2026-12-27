@@ -18,12 +18,10 @@ test('出題の選択肢は正解を含む3択で、問題ごとにいつも同�
   const limited = limitQuizChoices(choices, 'am', { seed: 'gr_5_be_1' })
   assert.equal(limited.length, 3)
   assert.ok(limited.includes('am'))
-  // 元の並び順は保つので、添字で正解を持つ教材でも表示と食い違わない。
-  assert.deepEqual(limited, choices.filter((choice) => limited.includes(choice)))
   assert.deepEqual(limited, limitQuizChoices(choices, 'am', { seed: 'gr_5_be_1' }))
 
-  // 3件以下の教材はそのまま出す。
-  assert.deepEqual(limitQuizChoices(['a', 'b', 'c'], 'a', { seed: 'x' }), ['a', 'b', 'c'])
+  // 3件以下の教材は減らさない。並びは混ぜる（tests/answer-position.test.mjs）。
+  assert.deepEqual(limitQuizChoices(['a', 'b', 'c'], 'a', { seed: 'x' }).sort(), ['a', 'b', 'c'])
   assert.deepEqual(limitQuizChoices([], 'a', { seed: 'x' }), [])
 
   // 正解の判定は値でも関数でも渡せる。

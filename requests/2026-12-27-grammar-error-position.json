@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-27-grammar-error-position",
+  "title": "文法の「誤りを見つける」230問の、正解の下線の位置の偏りを直す",
+  "asked": [
+    "文法の誤り探し230問の正解の偏りも直しなさい"
+  ],
+  "sessions": [
+    "7a7c0f71-a0ef-47ee-a628-b5a3b5883a17"
+  ],
+  "status": "open",
+  "note": "直す前の正解の位置は 1番目38・2番目112・3番目67・4番目13。下線は文に出てくる順に並べる形のまま、下線の引き方か文を変えて散らす。 81問の下線を引き直し（文・誤り・和訳・解説は変えない）、57・61・57・55 にした。全教材監査で見つかった、使い分けカードの文の見出し（Would you like ~? など）の字が英文の大きさに足りない不具合も直した。",
+  "criteria": [
+    {
+      "id": "error-position-spread",
+      "text": "誤りを見つける問題の正解の下線が、①〜④のどこかに寄らない。下線は文に出てくる順のまま、正解の下線に誤りがあり、ほかの3つは正しい",
+      "population": "文法の誤りを見つける問題 230問",
+      "check": "node --test tests/answer-position.test.mjs",
+      "status": "done",
+      "progress": "230問の正解の位置：直す前 38・112・67・13、直した後 57・61・57・55。"
+    },
+    {
+      "id": "changed-questions-read",
+      "text": "下線や文を変えた問題は、文・下線・選択肢の説明・解説・和訳を全部読んで、食い違いがない",
+      "population": "下線を引き直した81問",
+      "check": "node --test tests/grammar-exam-questions.test.mjs",
+      "status": "done",
+      "progress": "引き直した81問中81問の文・下線・選択肢の説明を読んだ。文・和訳・解説は1字も変えていない。"
+    },
+    {
+      "id": "published",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "変更した全ファイル",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

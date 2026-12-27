@@ -204,11 +204,11 @@ f@ai-4 I was so tired that I felt my eyes ___. (close)
 ! feel＋物＋〜ing で「〜していくのを感じる」です。目がだんだん閉じていくようすなので closing とします。
 - feel＋物のうしろに to は入れない / 閉じていく途中のようすを表している / feel＋物のうしろに s の付いた形は置けない / 感じたのはようすで、be のまま置くことはできない
 
-e@cb-3 {My parents} {wouldn’t let} me {*went=>go} {to the concert} alone.
+e@cb-3 {My parents} {wouldn’t let} {me} {*went=>go} to the concert alone.
 = 両親は私を1人でコンサートに行かせてくれませんでした。
 ~ wouldn’t let＋人のうしろの原形
 ! let＋人＋原形で「〜させてあげる」です。過去の話でも let のうしろの動詞は原形なので、went を go に直します。
-- この文の主語として正しく置かれている / 「させてくれなかった」という否定の形として正しい / let＋人のうしろなので原形の go にする必要がある / 行き先を表す語句として正しい
+- この文の主語として正しく置かれている / 「させてくれなかった」という否定の形として正しい / let のうしろで「〜に」にあたる人を表して正しい / let＋人のうしろなので原形の go にする必要がある
 
 # itfor|it...to/for
 c@kd-2 It is natural ___ parents to worry about their children.
@@ -573,11 +573,11 @@ d@sk-4 A: What time does the last bus leave? / B: Sorry, ___
 ! Sorry と謝っているので、「分からない」と続けます。have no idea のうしろは when it leaves の順です。
 - what では時をたずねられず、語順も疑問文のままになっている / 知っているとなり、Sorry に合わない / 分からないと答え、語順も正しい / 疑問文の順のままで、I ask ともつながらない
 
-e@c5-3 {Could you} tell me {how long} {*does it take=>it takes} {to get} to the airport?
+e@c5-3 {Could you} tell {me} {how long} {*does it take=>it takes} to get to the airport?
 = 空港までどのくらいかかるか教えていただけますか。
 ~ tell me のあとの how long の語順
 ! tell me のうしろの間接疑問は「疑問詞＋主語＋動詞」の順です。does を使わず、it takes に直します。
-- ていねいに頼む言い方として正しい / かかる時間をたずねる疑問詞として正しい / 間接疑問の中なので it takes にする必要がある / take のうしろで「〜するのに」を表して正しい
+- ていねいに頼む言い方として正しい / tell のうしろで、教える相手を表して正しい / かかる時間をたずねる疑問詞として正しい / 間接疑問の中なので it takes にする必要がある
 
 o@sk-3 Tell me what kind of music you listen to.
 = どんな種類の音楽を聞くのか教えてください。
@@ -682,11 +682,11 @@ s@ai-5 {As} it was getting dark, we decided to go back.
 ! 下線の As は「〜なので」と理由を表します。お金がなかったので歩いたという文の As が同じ使い方です。
 - 「〜するとおりに」というやり方を表す as / 「〜として」を表す前置詞の as / 「〜と同じくらい」と比べるときの as / 「〜なので」と理由を表す as で、同じ使い方
 
-e@cb-3 {My aunt} has lived {alone} {*during=>since} {she retired} five years ago.
+e@cb-3 {My aunt} {has lived} {alone} {*during=>since} she retired five years ago.
 = おばは5年前に退職してからずっと1人で暮らしています。
 ~ うしろが文で has lived と組むのは since
 ! うしろに she retired という文があり、has lived と組んで「〜してからずっと」なので since に直します。during は名詞の前に置きます。
-- この文の主語として正しく置かれている / 「1人で」を表す語として正しい / 退職してから今までなので since にする必要がある / 始まりの時を表す文として正しい
+- この文の主語として正しく置かれている / 今まで続いていることを表す現在完了として正しい / 「1人で」を表す語として正しい / 退職してから今までなので since にする必要がある
 
 # correlative|相関接続詞
 c@kd-2 You can pay ___ in cash or by card.

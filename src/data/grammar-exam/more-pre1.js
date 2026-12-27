@@ -267,11 +267,11 @@ o@sk-3 He is [the person who I think will win] the race.
 ~ who＋I think＋will の並び
 ! the person who will win に I think をはさみます。who のすぐうしろに I think を置きます。
 
-e@cb-3 The answer {that} {she said} {*were=>was} correct {turned out} to be wrong.
+e@cb-3 {The answer} {that} {she said} {*were=>was} correct turned out to be wrong.
 = 彼女が正しいと言った答えは、まちがいだと分かりました。
 ~ はさまった she said を除いて動詞を合わせる
 ! were の主語は that が受ける The answer で、単数です。she said を除いて考え、was に直します。
-- The answer を受ける関係代名詞として正しい / that のうしろにはさまる主語と動詞として正しい / 主語にあたる The answer が単数なので was にする必要がある / 「〜だと分かった」を表す語句として正しい
+- この文の主語の中心になる名詞として正しい / The answer を受ける関係代名詞として正しい / that のうしろにはさまる主語と動詞として正しい / 主語にあたる The answer が単数なので was にする必要がある
 
 # compound|複合関係詞
 c@kd-2 ___ team wins, I will be happy with the result.
@@ -564,11 +564,11 @@ o@sk-3 The rest of the money was given to charity.
 ~ the rest of＋数えられない名詞＋was
 ! the rest of 〜 は of のうしろの名詞に動詞を合わせます。money は数えられないので was です。
 
-e@cb-3 {Physics} {*are=>is} {my favorite} subject, but I {get} poor grades in it.
+e@cb-3 Physics {*are=>is} {my favorite} subject, but I {get} {poor grades} in it.
 = 物理は私の好きな科目ですが、成績はよくありません。
 ~ 最後に s が付く科目の名前の数
 ! physics は s で終わりますが、1つの科目の名前です。単数で受けるので is に直します。
-- 科目の名前で、文の主語として正しい / 1つの科目なので is にする必要がある / 「私の好きな」を表す語句として正しい / 主語 I に合う現在形として正しい
+- 1つの科目なので is にする必要がある / 「私の好きな」を表す語句として正しい / 主語 I に合う現在形として正しい / 「悪い成績」を表す複数の名詞として正しい
 
 # comparison|比較構文
 c@kd-2 This is by ___ the best restaurant in town.
@@ -663,9 +663,9 @@ o@sk-3 She went out in spite of the heavy rain.
 ~ in spite of＋名詞の並び
 ! in spite of 〜 で「〜にもかかわらず」です。うしろには the heavy rain と名詞の語句を置きます。
 
-e@cb-3 Many people {are} {opposed} {*for=>to} the plan {to build} a new road.
+e@cb-3 {Many people} {are} {opposed} {*for=>to} the plan to build a new road.
 = 多くの人が、新しい道路を造る計画に反対しています。
 ~ opposed と組む前置詞
 ! 「〜に反対している」は be opposed to 〜 です。for は賛成を表す前置詞なので to に直します。
-- 複数の主語に合う be動詞として正しい / 「反対している」を表す語として正しい / opposed と組むので to にする必要がある / 計画の中身を説明する形として正しい
+- 「多くの人々」を表す複数の主語として正しい / 複数の主語に合う be動詞として正しい / 「反対している」を表す語として正しい / opposed と組むので to にする必要がある
 `, 10)

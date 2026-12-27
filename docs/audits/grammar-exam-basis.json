@@ -2680,7 +2680,7 @@
   "gr_nyushi_pre2_pastperf_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "2e415d2651e9"
+   "read": "71ad8d0a2b47"
   },
   "gr_nyushi_pre2_pastperf_07": {
    "exam": "cb-3",
@@ -2730,12 +2730,12 @@
   "gr_nyushi_pre2_perfprog_06": {
    "exam": "ch-6",
    "format": "error",
-   "read": "7a44361ff389"
+   "read": "0fda5af896f3"
   },
   "gr_nyushi_pre2_perfprog_07": {
    "exam": "c5-3",
    "format": "error",
-   "read": "1ff292c8e20c"
+   "read": "ba3b68181f00"
   },
   "gr_nyushi_pre2_perfprog_08": {
    "exam": "cr-4",
@@ -2835,7 +2835,7 @@
   "gr_nyushi_pre2_usedto_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "14399410d9fb"
+   "read": "925839e297a2"
   },
   "gr_nyushi_pre2_usedto_08": {
    "exam": "ai-5",
@@ -2930,12 +2930,12 @@
   "gr_nyushi_pre2_causative_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "5aa463022660"
+   "read": "e9e4fab07976"
   },
   "gr_nyushi_pre2_causative_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "3e3f6ae69804"
+   "read": "eea3e58dc1f3"
   },
   "gr_nyushi_pre2_causative_08": {
    "exam": "cr-4",
@@ -2980,12 +2980,12 @@
   "gr_nyushi_pre2_itfor_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "726ffdaa6230"
+   "read": "f25bcb1a58e4"
   },
   "gr_nyushi_pre2_itfor_07": {
    "exam": "gk-5",
    "format": "error",
-   "read": "781c6442c42a"
+   "read": "ee6f526307d4"
   },
   "gr_nyushi_pre2_itfor_08": {
    "exam": "cr-4",
@@ -3035,7 +3035,7 @@
   "gr_nyushi_pre2_tooenough_07": {
    "exam": "c5-3",
    "format": "error",
-   "read": "481c6493e6d4"
+   "read": "fbd58f1b7a3a"
   },
   "gr_nyushi_pre2_tooenough_08": {
    "exam": "cr-4",
@@ -3080,12 +3080,12 @@
   "gr_nyushi_pre2_purpose_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "ba9bd132583d"
+   "read": "245e35961696"
   },
   "gr_nyushi_pre2_purpose_07": {
    "exam": "gk-5",
    "format": "error",
-   "read": "3af1bd929928"
+   "read": "6e015904e77f"
   },
   "gr_nyushi_pre2_purpose_08": {
    "exam": "cr-4",
@@ -3135,7 +3135,7 @@
   "gr_nyushi_pre2_gerundidiom_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "d284b880fe6c"
+   "read": "d3a6bccc7214"
   },
   "gr_nyushi_pre2_gerundidiom_08": {
    "exam": "cr-4",
@@ -3180,7 +3180,7 @@
   "gr_nyushi_pre2_participle_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "cc6fec0ce5b4"
+   "read": "3e44a7ebefb6"
   },
   "gr_nyushi_pre2_participle_07": {
    "exam": "cb-3",
@@ -3280,7 +3280,7 @@
   "gr_nyushi_pre2_reladv_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "6a62d9e62c3c"
+   "read": "ee1249d43e2a"
   },
   "gr_nyushi_pre2_reladv_07": {
    "exam": "gk-5",
@@ -3330,7 +3330,7 @@
   "gr_nyushi_pre2_nonrestrictive_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "caa5ed6440cc"
+   "read": "4bead62a883c"
   },
   "gr_nyushi_pre2_nonrestrictive_07": {
    "exam": "ch-6",
@@ -3480,7 +3480,7 @@
   "gr_nyushi_pre2_indirect_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "1fbdd6affc48"
+   "read": "ad165443b0ab"
   },
   "gr_nyushi_pre2_indirect_07": {
    "exam": "ch-6",
@@ -3680,7 +3680,7 @@
   "gr_nyushi_pre2_correlative_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "e336bcf7a143"
+   "read": "76e341fc8196"
   },
   "gr_nyushi_pre2_correlative_07": {
    "exam": "cb-3",
@@ -3780,7 +3780,7 @@
   "gr_nyushi_pre2_quantity_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "e1916ec7a5ea"
+   "read": "4aafd81635b7"
   },
   "gr_nyushi_pre2_quantity_07": {
    "exam": "ch-6",
@@ -3830,7 +3830,7 @@
   "gr_nyushi_pre2_pronoun_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "b5eb472764cf"
+   "read": "967f4e5c6d29"
   },
   "gr_nyushi_pre2_pronoun_07": {
    "exam": "ch-6",
@@ -3930,7 +3930,7 @@
   "gr_nyushi_pre2_prep_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "2a3ab4c7dc26"
+   "read": "8a1f861b15f8"
   },
   "gr_nyushi_pre2_prep_07": {
    "exam": "ch-6",
@@ -3980,12 +3980,12 @@
   "gr_nyushi_2_perfect_06": {
    "exam": "ch-6",
    "format": "error",
-   "read": "63e1a7e88896"
+   "read": "af6fce734852"
   },
   "gr_nyushi_2_perfect_07": {
    "exam": "c5-3",
    "format": "error",
-   "read": "5f4af3c5b691"
+   "read": "0ac7c37e1e71"
   },
   "gr_nyushi_2_perfect_08": {
    "exam": "cr-4",
@@ -4030,12 +4030,12 @@
   "gr_nyushi_2_pastperfprog_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "29d9fd52c7c8"
+   "read": "2edfee8cc96f"
   },
   "gr_nyushi_2_pastperfprog_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "06259965d2f7"
+   "read": "457fe6a23d93"
   },
   "gr_nyushi_2_pastperfprog_08": {
    "exam": "cr-4",
@@ -4130,7 +4130,7 @@
   "gr_nyushi_2_modalperf_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "9f04f726a19a"
+   "read": "d09036f5535f"
   },
   "gr_nyushi_2_modalperf_07": {
    "exam": "cb-3",
@@ -4185,7 +4185,7 @@
   "gr_nyushi_2_perfinf_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "c023b681e182"
+   "read": "fba6c69b1359"
   },
   "gr_nyushi_2_perfinf_08": {
    "exam": "cr-4",
@@ -4230,7 +4230,7 @@
   "gr_nyushi_2_beto_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "0390f660539b"
+   "read": "e3e7701b26da"
   },
   "gr_nyushi_2_beto_07": {
    "exam": "ch-6",
@@ -4285,7 +4285,7 @@
   "gr_nyushi_2_causative_07": {
    "exam": "gk-5",
    "format": "error",
-   "read": "34656987a0e0"
+   "read": "b1f366f3b52e"
   },
   "gr_nyushi_2_causative_08": {
    "exam": "cr-4",
@@ -4485,7 +4485,7 @@
   "gr_nyushi_2_whose_07": {
    "exam": "gk-5",
    "format": "error",
-   "read": "38b7e6b21d6b"
+   "read": "aaa663fe22e1"
   },
   "gr_nyushi_2_whose_08": {
    "exam": "cr-4",
@@ -4530,12 +4530,12 @@
   "gr_nyushi_2_relapp_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "409232fd4046"
+   "read": "3adabb8fb39f"
   },
   "gr_nyushi_2_relapp_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "d310b3080bf7"
+   "read": "a9c09300536a"
   },
   "gr_nyushi_2_relapp_08": {
    "exam": "cr-4",
@@ -4580,7 +4580,7 @@
   "gr_nyushi_2_subjunctive_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "9cf6f9f18928"
+   "read": "20f1acf02b52"
   },
   "gr_nyushi_2_subjunctive_07": {
    "exam": "ch-6",
@@ -4630,7 +4630,7 @@
   "gr_nyushi_2_subjpastperf_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "8f7884445d5e"
+   "read": "e7d306a791ef"
   },
   "gr_nyushi_2_subjpastperf_07": {
    "exam": "ch-6",
@@ -4685,7 +4685,7 @@
   "gr_nyushi_2_nounclause_07": {
    "exam": "gk-5",
    "format": "error",
-   "read": "627ef89f3095"
+   "read": "4c2d46a15081"
   },
   "gr_nyushi_2_nounclause_08": {
    "exam": "cr-4",
@@ -4730,7 +4730,7 @@
   "gr_nyushi_2_formalobj_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "ae6621577169"
+   "read": "8f169b723795"
   },
   "gr_nyushi_2_formalobj_07": {
    "exam": "gk-5",
@@ -4780,12 +4780,12 @@
   "gr_nyushi_2_inanimate_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "f33146398559"
+   "read": "9fe52833f315"
   },
   "gr_nyushi_2_inanimate_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "bed7db706bc5"
+   "read": "6a1ae02ca190"
   },
   "gr_nyushi_2_inanimate_08": {
    "exam": "cr-4",
@@ -4930,7 +4930,7 @@
   "gr_nyushi_2_cleft_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "aa1b751022bc"
+   "read": "40c88efddbe4"
   },
   "gr_nyushi_2_cleft_07": {
    "exam": "ch-6",
@@ -4985,7 +4985,7 @@
   "gr_nyushi_2_inversion_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "6bd2a7973b89"
+   "read": "695b6a28ab11"
   },
   "gr_nyushi_2_inversion_08": {
    "exam": "cr-4",
@@ -5030,12 +5030,12 @@
   "gr_nyushi_2_partialneg_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "a4c7c0f6aaa7"
+   "read": "c086007cd5fc"
   },
   "gr_nyushi_2_partialneg_07": {
    "exam": "cb-3",
    "format": "error",
-   "read": "8949e8a75211"
+   "read": "55e9681db5e7"
   },
   "gr_nyushi_2_partialneg_08": {
    "exam": "cr-4",
@@ -5080,7 +5080,7 @@
   "gr_nyushi_2_conj_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "543616923c57"
+   "read": "53bbc2d7bd88"
   },
   "gr_nyushi_2_conj_07": {
    "exam": "ch-6",
@@ -5135,7 +5135,7 @@
   "gr_nyushi_2_connadv_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "6ed868e51384"
+   "read": "6d7a301779be"
   },
   "gr_nyushi_2_connadv_08": {
    "exam": "cr-4",
@@ -5235,7 +5235,7 @@
   "gr_nyushi_2_prep_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "fb0b7de3fedf"
+   "read": "b81562a5995c"
   },
   "gr_nyushi_2_prep_08": {
    "exam": "ch-3",
@@ -5280,7 +5280,7 @@
   "gr_nyushi_pre1_modal_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "239d1518878d"
+   "read": "01dd4217f852"
   },
   "gr_nyushi_pre1_modal_07": {
    "exam": "cb-3",
@@ -5335,7 +5335,7 @@
   "gr_nyushi_pre1_subjunctive_07": {
    "exam": "cb-3",
    "format": "error",
-   "read": "6eab94ea9c54"
+   "read": "55cd9dc61318"
   },
   "gr_nyushi_pre1_subjunctive_08": {
    "exam": "cr-4",
@@ -5385,7 +5385,7 @@
   "gr_nyushi_pre1_beto_07": {
    "exam": "gk-5",
    "format": "error",
-   "read": "23cd45954ce3"
+   "read": "568ff6591cf8"
   },
   "gr_nyushi_pre1_beto_08": {
    "exam": "ai-5",
@@ -5430,7 +5430,7 @@
   "gr_nyushi_pre1_speech_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "0b83bae671d1"
+   "read": "c6fda18ccdcb"
   },
   "gr_nyushi_pre1_speech_07": {
    "exam": "cb-3",
@@ -5530,7 +5530,7 @@
   "gr_nyushi_pre1_absolute_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "ada7bb8839de"
+   "read": "ac182e888ad8"
   },
   "gr_nyushi_pre1_absolute_07": {
    "exam": "ch-6",
@@ -5585,7 +5585,7 @@
   "gr_nyushi_pre1_with_07": {
    "exam": "gk-5",
    "format": "error",
-   "read": "99afd012ed4c"
+   "read": "e9554902b061"
   },
   "gr_nyushi_pre1_with_08": {
    "exam": "cr-4",
@@ -5635,7 +5635,7 @@
   "gr_nyushi_pre1_chainrel_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "25a1c5f9ea3e"
+   "read": "d818ee5a8884"
   },
   "gr_nyushi_pre1_chainrel_08": {
    "exam": "cr-4",
@@ -5685,7 +5685,7 @@
   "gr_nyushi_pre1_compound_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "e626739ac8c8"
+   "read": "9247d0031dab"
   },
   "gr_nyushi_pre1_compound_08": {
    "exam": "cr-4",
@@ -5780,12 +5780,12 @@
   "gr_nyushi_pre1_nounclause_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "7f85d6447918"
+   "read": "2e23dffe3933"
   },
   "gr_nyushi_pre1_nounclause_07": {
    "exam": "cb-3",
    "format": "error",
-   "read": "ea744211c980"
+   "read": "1d3ae21af3de"
   },
   "gr_nyushi_pre1_nounclause_08": {
    "exam": "cr-4",
@@ -5830,7 +5830,7 @@
   "gr_nyushi_pre1_apposition_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "9d0ded42557b"
+   "read": "e6a7e4dc98bc"
   },
   "gr_nyushi_pre1_apposition_07": {
    "exam": "ch-6",
@@ -5885,7 +5885,7 @@
   "gr_nyushi_pre1_concession_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "716d7637912a"
+   "read": "08f111aed321"
   },
   "gr_nyushi_pre1_concession_08": {
    "exam": "cr-4",
@@ -5985,7 +5985,7 @@
   "gr_nyushi_pre1_emphasis_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "7358eaee076c"
+   "read": "575a576dfee9"
   },
   "gr_nyushi_pre1_emphasis_08": {
    "exam": "cr-4",
@@ -6085,7 +6085,7 @@
   "gr_nyushi_pre1_agreement_07": {
    "exam": "cb-3",
    "format": "error",
-   "read": "2f267aff04d8"
+   "read": "34ddf018f4cc"
   },
   "gr_nyushi_pre1_agreement_08": {
    "exam": "cr-4",
@@ -6185,7 +6185,7 @@
   "gr_nyushi_pre1_whale_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "889d8f865535"
+   "read": "20a77325a2af"
   },
   "gr_nyushi_pre1_whale_08": {
    "exam": "cr-4",
@@ -6235,7 +6235,7 @@
   "gr_nyushi_pre1_prep_07": {
    "exam": "ch-6",
    "format": "error",
-   "read": "d1c77768d3e5"
+   "read": "c423183423df"
   },
   "gr_nyushi_pre1_prep_08": {
    "exam": "ch-3",
@@ -6285,7 +6285,7 @@
   "gr_nyushi_1_tense_07": {
    "exam": "cb-3",
    "format": "error",
-   "read": "35953a490109"
+   "read": "f74b1686b38c"
   },
   "gr_nyushi_1_tense_08": {
    "exam": "cr-4",
@@ -6330,7 +6330,7 @@
   "gr_nyushi_1_hedging_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "a94b04f17bf4"
+   "read": "6238d8807ace"
   },
   "gr_nyushi_1_hedging_07": {
    "exam": "cb-3",
@@ -6380,7 +6380,7 @@
   "gr_nyushi_1_subjunctive_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "bbc1ab868c3b"
+   "read": "6b424421703b"
   },
   "gr_nyushi_1_subjunctive_07": {
    "exam": "cb-3",
@@ -6585,7 +6585,7 @@
   "gr_nyushi_1_relapp_07": {
    "exam": "cb-3",
    "format": "error",
-   "read": "268f697d3a4e"
+   "read": "557e3e5d5304"
   },
   "gr_nyushi_1_relapp_08": {
    "exam": "cr-4",
@@ -6635,7 +6635,7 @@
   "gr_nyushi_1_comparison_07": {
    "exam": "cb-3",
    "format": "error",
-   "read": "277c50918126"
+   "read": "8eba34887f56"
   },
   "gr_nyushi_1_comparison_08": {
    "exam": "cr-4",
@@ -6680,12 +6680,12 @@
   "gr_nyushi_1_agreement_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "88e1ae52dc51"
+   "read": "aa2bf37e5423"
   },
   "gr_nyushi_1_agreement_07": {
    "exam": "cb-3",
    "format": "error",
-   "read": "28e3f2b27de2"
+   "read": "3c898b653a3f"
   },
   "gr_nyushi_1_agreement_08": {
    "exam": "cr-4",
@@ -6730,12 +6730,12 @@
   "gr_nyushi_1_determiners_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "787356ec0419"
+   "read": "ab40d5077842"
   },
   "gr_nyushi_1_determiners_07": {
    "exam": "cb-3",
    "format": "error",
-   "read": "d7d02f877ab7"
+   "read": "6b2bada8a664"
   },
   "gr_nyushi_1_determiners_08": {
    "exam": "cr-4",
@@ -6780,12 +6780,12 @@
   "gr_nyushi_1_ellipsis_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "56912e729358"
+   "read": "93bd53f85620"
   },
   "gr_nyushi_1_ellipsis_07": {
    "exam": "cb-3",
    "format": "error",
-   "read": "3ec49b26771b"
+   "read": "1dc02e18c816"
   },
   "gr_nyushi_1_ellipsis_08": {
    "exam": "cr-4",
@@ -6830,12 +6830,12 @@
   "gr_nyushi_1_usage_06": {
    "exam": "c5-3",
    "format": "error",
-   "read": "586d3631efc5"
+   "read": "c7952724c5b4"
   },
   "gr_nyushi_1_usage_07": {
    "exam": "cb-3",
    "format": "error",
-   "read": "103c343dead5"
+   "read": "e2d2a266816c"
   },
   "gr_nyushi_1_usage_08": {
    "exam": "ch-3",
@@ -7000,7 +7000,7 @@
   "gr_nyushi_pre2_causative_15": {
    "exam": "cb-3",
    "format": "error",
-   "read": "3165dd9c3e88"
+   "read": "b631dc148111"
   },
   "gr_nyushi_pre2_itfor_11": {
    "exam": "kd-2",
@@ -7270,7 +7270,7 @@
   "gr_nyushi_pre2_indirect_14": {
    "exam": "c5-3",
    "format": "error",
-   "read": "3a03c09e3883"
+   "read": "a3515ace9548"
   },
   "gr_nyushi_pre2_indirect_15": {
    "exam": "sk-3",
@@ -7350,7 +7350,7 @@
   "gr_nyushi_pre2_conj_15": {
    "exam": "cb-3",
    "format": "error",
-   "read": "d6afb6e6cffe"
+   "read": "a7a1d6b3d54e"
   },
   "gr_nyushi_pre2_correlative_11": {
    "exam": "kd-2",
@@ -7975,7 +7975,7 @@
   "gr_nyushi_2_emphasis_15": {
    "exam": "cb-3",
    "format": "error",
-   "read": "878ef7d1315f"
+   "read": "3895b791afaf"
   },
   "gr_nyushi_2_cleft_11": {
    "exam": "kd-2",
@@ -8350,7 +8350,7 @@
   "gr_nyushi_pre1_chainrel_15": {
    "exam": "cb-3",
    "format": "error",
-   "read": "826e5a1f5cc3"
+   "read": "0178652f0708"
   },
   "gr_nyushi_pre1_compound_11": {
    "exam": "kd-2",
@@ -8575,7 +8575,7 @@
   "gr_nyushi_pre1_agreement_15": {
    "exam": "cb-3",
    "format": "error",
-   "read": "29279164101a"
+   "read": "15c7e08a75f0"
   },
   "gr_nyushi_pre1_comparison_11": {
    "exam": "kd-2",
@@ -8650,7 +8650,7 @@
   "gr_nyushi_pre1_prep_15": {
    "exam": "cb-3",
    "format": "error",
-   "read": "989f7ec76816"
+   "read": "e0f3951c08b1"
   },
   "gr_nyushi_1_tense_11": {
    "exam": "kd-2",
@@ -8675,7 +8675,7 @@
   "gr_nyushi_1_tense_15": {
    "exam": "cb-3",
    "format": "error",
-   "read": "8fc09d9ad0b3"
+   "read": "f61f9d6d9e02"
   },
   "gr_nyushi_1_hedging_11": {
    "exam": "kd-2",
