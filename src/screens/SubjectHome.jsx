@@ -56,7 +56,7 @@ export function subjectStatus({ terms, questions, srs, quizResults, practiceDoma
 // 冊の切り替えの1段目（中学の冊と「すべて」）の幅。12列のうち、1段に並ぶ数で等分する。
 const FIRST_ROW_SPAN = Object.freeze({ 1: 'col-span-12', 2: 'col-span-6', 3: 'col-span-4', 4: 'col-span-3' })
 
-/** 冊（地理・歴史・公民と高校の4冊、1年・2年・3年）の切り替え。 */
+/** 冊（中学の3冊と高校の冊）の切り替え。 */
 export function BookSwitch({ subject, value, onChange, label = '冊を選ぶ', allLabel = null }) {
   const books = SUBJECTS[subject].books
   const items = allLabel ? [{ id: 'all', label: allLabel }, ...books] : books
@@ -84,7 +84,8 @@ export function BookSwitch({ subject, value, onChange, label = '冊を選ぶ', a
             )}
             data-subject-book-option={item.id}
           >
-            {item.emoji ? `${item.emoji} ${item.label}` : item.label}
+            {/* 「すべて」も並ぶ一覧では1段が4つになり、絵文字を付けると「中学地理」が2行に折れるので、名前だけにする。 */}
+            {item.emoji && !allLabel ? `${item.emoji} ${item.label}` : item.label}
           </button>
         )
       })}

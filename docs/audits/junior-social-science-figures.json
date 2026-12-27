@@ -1,6 +1,6 @@
 {
   "readMe": "社会・理科の全要点と全演習を1件ずつ読み、図表（表・グラフ・地図・年表・流れ図・図解・雨温図）で詳しく説明できるかを判断した記録。figure＝図と図の読み方（要点）・図の読み取り方（演習）を付けた、none＝付けない（要点は理由を noFigure に書く）。sha256 は判断したときの中身の指紋。確認は node scripts/checks/junior-social-science-figures.mjs、押し直しは --stamp <単元ID>。",
-  "reviewedOn": "2026-12-26",
+  "reviewedOn": "2026-12-27",
   "points": {
     "chm-01#1": {
       "decision": "figure",
@@ -42538,7 +42538,7 @@
     },
     "sc1-02-q13": {
       "decision": "none",
-      "sha256": "3ab47f47101dcb07b78e837964ba13e4cf6c5e4cbd7fed88d7af31011e39b503"
+      "sha256": "65d410beb780df48afad152922c2b605a0c182a0c6019c2b58d736885e700b3d"
     },
     "sc1-02-q14": {
       "decision": "none",
@@ -42878,7 +42878,7 @@
     },
     "sc1-04-q18": {
       "decision": "none",
-      "sha256": "b11483aaf6975d4f0bde8c956cda0bd78a1c19c72195e54d5758f467a2229bc3"
+      "sha256": "fdac2af93782e99c0ca02dd551169f60505eaac9051aa137d44b817b19f08149"
     },
     "sc1-04-q19": {
       "decision": "none",
@@ -44026,7 +44026,7 @@
     },
     "sc1-11-q13": {
       "decision": "none",
-      "sha256": "a071727f166a19e72716f8186ca8ddde586bd01edbd0d231900f537c4a0d0ca3"
+      "sha256": "950fb549ef10c097c835b7349a4247082a768eefcd73225e29c47b011b0e062e"
     },
     "sc1-11-q14": {
       "decision": "none",
@@ -45218,7 +45218,7 @@
     },
     "sc2-05-q09": {
       "decision": "none",
-      "sha256": "dbb0895a48c779864778aee800b4095736732a34d8465bee5a340b63acb0c485"
+      "sha256": "3ae308612ba381d7a9b29611161b7b579bf472315e2fed6f588d9c22253c4c30"
     },
     "sc2-05-q10": {
       "decision": "figure",

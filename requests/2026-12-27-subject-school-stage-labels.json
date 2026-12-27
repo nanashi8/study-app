@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-27-subject-school-stage-labels",
+  "title": "社会・理科の冊の名前を、中学か高校か分かるようにする",
+  "asked": [
+    "1年2年3年は中1中2等、高校物理、高校化学等、中学か高校か分かるようにしなさい。社会も同様に。"
+  ],
+  "sessions": [
+    "3ffb1a05-7d23-4b05-b9a9-79e15e43c041"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "all-books-show-stage",
+      "text": "冊の名前を見るだけで中学か高校か分かる（理科は中1・中2・中3・高校物理・高校化学、社会は中学地理・中学歴史・中学公民・高校地理総合・高校歴史総合・高校地理探究・高校日本史探究）",
+      "population": "社会7冊・理科5冊の全12冊",
+      "check": "node --test tests/subject-stage-labels.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "every-place-uses-new-names",
+      "text": "冊の名前を出す全部の場所が新しい名前になり、375pxで横にはみ出さず、名前が切れない。前の名前で保存した絞り込みが壊れない",
+      "population": "冊の名前を出す画面・一覧・単語帳・学習分析の全か所と、教材の本文・問題に書いた学年の呼び方の全件",
+      "check": "node --test tests/subject-stage-labels.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "全教材監査の全段と、公開の全ワークフロー",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

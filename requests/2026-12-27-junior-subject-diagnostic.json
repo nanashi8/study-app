@@ -8,7 +8,7 @@
   "sessions": [
     "3ffb1a05-7d23-4b05-b9a9-79e15e43c041"
   ],
-  "status": "open",
+  "status": "done",
   "note": "2問とも正解＝できた。1問でもまちがえたら確かめの1問を出し、3問中2問正解＝あやふや、1問以下＝弱点。文で書く問題は診断に出さない。",
   "criteria": [
     {
@@ -44,7 +44,7 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "全教材監査の全段と、公開の全ワークフロー",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }

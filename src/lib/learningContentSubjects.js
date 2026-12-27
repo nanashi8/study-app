@@ -3,7 +3,7 @@ import { latestSubjectPractice } from './subjectPractice.js'
 import { completionContent, srsContent } from './learningContentBuilders.js'
 import { addLearningContents } from './learningContentCore.js'
 
-// 一覧の行の見出し・説明（learningContentCatalog.js が使う）。分野は冊（地理・1年など）、級の欄は単元名（演習は段階も）。
+// 一覧の行の見出し・説明（learningContentCatalog.js が使う）。分野は冊（中学地理・中1など）、級の欄は単元名（演習は段階も）。
 const presentTerm = (item) => ({
   title: item.term,
   subtitle: item.meaning,
