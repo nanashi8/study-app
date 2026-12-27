@@ -7,7 +7,7 @@
   "sessions": [
     "3ffb1a05-7d23-4b05-b9a9-79e15e43c041"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "all-books-show-stage",
@@ -28,7 +28,7 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "全教材監査の全段と、公開の全ワークフロー",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }
