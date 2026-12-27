@@ -7,7 +7,7 @@
   "sessions": [
     "c9851841-84bf-47e4-b0a1-64f2f234ee89"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "place-all-reloads",
@@ -35,8 +35,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "公開物の全体",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "検証用の clone の全教材監査と、main への push・公開の処理。1回目（19:53〜20:51）は、20:39 に Mac がログアウトされて（last の記録）テスト用のブラウザが動けず、画面テストが35分の時間切れで止まった。22:08 のログイン後に流し直している"
+      "status": "done"
     }
-  ]
+  ],
+  "note": "44e9c1fc で公開した。監査は4回流した。1回目は 20:39 に Mac がログアウトされてテスト用のブラウザが動けず、2回目はメモリ不足で図の画面が30秒以内に開かず、3回目はメモリ不足の間に控えた時間のせいで見込み時間の検査（1,289秒）が落ちた。どれも中身を変えずに、控えを測り直した4回目で通った"
 }
