@@ -238,7 +238,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
     "Race results can improve without longer practice.": "第28文と一致する。だれも練習時間を増やしていないのに、レースの成績が上がった。",
     "Keeping records can prevent every injury.": "第33文と合わない。記録ですべての事故を予測することはできない。2年目にも1人がけがをした（第26文）。",
     "The number of injured members stayed the same.": "第26・27文と合わない。1年目の9人から、2年目は1人に減った。",
-    "The method is useful only for a track club.": "第29・31文と合わない。生徒会がほかの部にも教えるよう頼み、よい効果は陸上部の外にも届いた。",
+    "The method is useful only for a track club.": "第29・31文と合わない。学校の評議会がほかのチームにも方法を伝えるよう頼み、よい効果は陸上部の外にも届いた。",
   },
   "p_2_factory_museum#6": {
     "Workers asked for time, a company made an offer, and a museum opened.": "第6文（1年待ってほしいと頼んだ）、第14文（会社が土地を買うと申し出た）、第24文（博物館が開いた）の順と一致する。",

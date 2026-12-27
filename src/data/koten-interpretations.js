@@ -385,7 +385,7 @@ const BASE_INTERPRETATIONS = [
     ],
     answer: 'どのようであろう。',
     translation: '少納言よ、香炉峰の雪はどのようであろう。',
-    wordIds: ['k120'],
+    wordIds: ['k418'],
     grammarIds: ['kg_adjectival_nari', 'kg_conjecture_mu'],
     vocabTip: '「いかなり」は「どのようだ」。目の前にない香炉峰の雪の様子を想像して「どのようであろう」と尋ねている。',
     grammarTip: '「いかなら」は形容動詞「いかなり」の未然形で、推量の「む」が付く。「いかならむ」の「ら」は「いかなり」の活用語尾で、現在推量の「らむ」ではない。',

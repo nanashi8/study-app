@@ -74,7 +74,7 @@ export const GRAMMAR_UNIT_FORMATS_3 = unitFormats('3', [
     usage: [
       ['adjPrep', 'おおわれているは be covered with', 'The garden is covered ___ fallen leaves.', ['with', 'by', 'of', 'from'], 'with', 'その庭は落ち葉でおおわれています。', 'be covered with 〜 で「〜でおおわれている」。動作をした人を言う by とは使い分ける。', [
         'be covered with 〜 で「〜でおおわれている」。おおっている物には with を使う。',
-        'by は「だれによって」を表す。落ち葉は行為者ではないので、この形には合わない。',
+        'by は「だれによって」と、した人を言うときに使う語。「〜でおおわれている」という様子を言う決まった形は be covered with。',
         'covered of 〜 という結び付きはない。',
         'covered from 〜 という結び付きはなく、おおわれている状態を表せない。',
       ]],

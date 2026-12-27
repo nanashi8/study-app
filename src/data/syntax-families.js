@@ -470,7 +470,7 @@ export const SYNTAX_FAMILY_GUIDES = Object.freeze([
     summary: '長い主語では、直前の複数名詞に引かれず、主語の核が単数か複数かを見抜いて動詞を一致させます。',
     decision: 'of 以下や挿入句をいったん外し、文の中心となる名詞を特定します。either A or B などは動詞に近い主語も確認します。',
     patterns: [
-      { form: 'each/every/neither of + 複数名詞 + 単数動詞', meaning: '一つ一つを単数扱い', example: 'Each of the answers is useful.', ja: 'どの答えも役に立ちます。' },
+      { form: 'each of / neither of + 複数名詞 + 単数動詞（every は every + 単数名詞）', meaning: '一つ一つを単数扱い', example: 'Each of the answers is useful.', ja: 'どの答えも役に立ちます。' },
       { form: 'a number of + 複数名詞 + 複数動詞', meaning: '多くの〜', example: 'A number of students are absent.', ja: '多くの生徒が欠席しています。' },
       { form: 'the number of + 複数名詞 + 単数動詞', meaning: '〜の数', example: 'The number of students is increasing.', ja: '生徒数は増えています。' },
       { form: 'either A or B / neither A nor B', meaning: '原則、近い主語に一致', example: 'Neither the teacher nor the students were ready.', ja: '先生も生徒も準備ができていませんでした。' },

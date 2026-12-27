@@ -105,8 +105,9 @@ test('用例：当たる項目の数（2026-12-12 に現代文の当たり全671
     kanbunVocab: 43,
     kanjiRead: 47,
     kanjiWrite: 99,
-    kotenGrammar: 68,
-    kotenWord: 143,
+    // 2026-12-27、短文解釈の結び付きを直して2つ当たった（「もぞ」の問題→係助詞「は・も」、「いかならむ」の問題→「いかに」。どちらも読み、意味ちがいなし。requests/2026-12-27-explanation-reread.json）。
+    kotenGrammar: 69,
+    kotenWord: 144,
     kotowaza: 12,
     yoji: 1,
   })

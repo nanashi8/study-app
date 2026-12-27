@@ -855,7 +855,7 @@ export const GRAMMAR_CHOICE_NOTES = freezeNotes({
   "gr_3_perf_6": {
     "ever": "「今までに〜したことがありますか」は Have you ever＋過去分詞?。",
     "yet": "yet は疑問文では文の終わりに置き、「もう〜したか」と完了をたずねる。",
-    "already": "Have you already been〜? は「もう行ってしまったの」と驚く言い方で、「今までに行ったことがあるか」をたずねない。",
+    "already": "Have you already been〜? は「もう行ってきたの」と驚く言い方で、「今までに行ったことがあるか」をたずねない。",
     "just": "just は「ちょうど〜したところ」で、経験をたずねる語ではない。",
   },
   "gr_3_perf_7": {

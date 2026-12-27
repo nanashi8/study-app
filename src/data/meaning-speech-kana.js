@@ -1198,7 +1198,7 @@ export const MEANING_SPEECH_KANA = Object.freeze({
   "cart": "荷車=にぐるま,運=はこ",
   "cartridge": "弾薬筒=だんやくとう",
   "carve": "彫=ほ,切=き,分=わ",
-  "carver": "彫=ほ,師=し,彫刻=ちょうこく",
+  "carver": "彫=ほ,師=し,彫刻家=ちょうこくか",
   "case": "場合=ばあい,事例=じれい,訴訟=そしょう",
   "cash": "現金=げんきん",
   "cashless": "現金=げんきん,使=つか",

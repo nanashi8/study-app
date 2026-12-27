@@ -200,8 +200,10 @@ test('端末の声が読み違えやすい語は、台帳の読みをかなで�
   // 852 → 839語、985 → 970組（requests/2026-12-15-hard-meaning-words.json）。
   // 2026-12-27、英単語の例文を読み直して短い文に書き直し、合わなくなった17組を外して（語は14語減る）
   // 839 → 825語、970 → 953組（requests/2026-12-27-rest-of-content-read.json）。
-  assert.equal(Object.keys(JAPANESE_SPEECH_READINGS).length, 825)
-  assert.equal(pairs, 953)
+  // 2026-12-28、carver の意味の「彫刻刀」を「肉切りナイフ」に直し、「刀（とう）」の1組を外した
+  // 825 → 824語、953 → 952組（requests/2026-12-27-explanation-reread.json）。
+  assert.equal(Object.keys(JAPANESE_SPEECH_READINGS).length, 824)
+  assert.equal(pairs, 952)
 
   const japanese = (items) => items.map((item) => item.segments.filter((segment) => segment.lang === 'ja-JP').map((segment) => segment.text))
   // 後＝あと、間＝あいだ、数と助数詞は数字も含めて読む。

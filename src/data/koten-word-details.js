@@ -437,7 +437,7 @@ export const KOTEN_WORD_DETAILS = {
   k290: { kanji: '', conj: 'aux:ず', level: 'middle', background: null },
   k291: { kanji: '', conj: ['aux:る', 'aux:らる'], level: 'basic', background: null },
   k292: { kanji: '', conj: ['aux:す', 'aux:さす', 'aux:しむ'], level: 'basic',
-    background: '「せ給ふ」「させ給ふ」の形で尊敬の意味になるのは、天皇・中宮など特に身分の高い人に限られる（最高敬語・二重敬語）。平安時代の中ごろまでは、人に命じて何かをさせるのが高貴な人の行動のふつうの形だったことが背景にある。' },
+    background: '「せ給ふ」「させ給ふ」の形で尊敬の意味になるのは、天皇・中宮など特に身分の高い人に限られる（最高敬語・二重敬語）。人に命じて何かをさせるのが高貴な人のふるまいだったことが背景にある。' },
   k293: { kanji: '', conj: 'aux:む', level: 'middle', background: null },
   k294: { kanji: '', conj: 'aux:まし', level: 'basic', background: null },
   k295: { kanji: '', conj: 'aux:じ', level: 'basic', background: null },

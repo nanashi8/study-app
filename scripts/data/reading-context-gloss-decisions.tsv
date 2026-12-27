@@ -10590,7 +10590,7 @@ lit_en_moby_dick_water_gazers	40	34	a	1つの・ある（不定冠詞）	眠た�
 lit_en_moby_dick_water_gazers	41	4	winds	曲がりくねって続く	曲がりくねっていく	くねくねと続く
 lit_en_moby_dick_water_gazers	41	5	a	1つの・ある（不定冠詞）	迷路のような道が	1つの
 lit_en_moby_dick_water_gazers	41	8	reaching	到達する・手を伸ばす	届きながら	延びる
-lit_en_moby_dick_water_gazers	41	11	spurs	拍車をかける・駆り立てる・拍車(名)	重なり合う山の尾根に	尾根
+lit_en_moby_dick_water_gazers	41	11	spurs	（山の）張り出した尾根	重なり合う山の尾根に	尾根
 lit_en_moby_dick_water_gazers	42	5	thus	こうして・従って	このようにうっとりと横たわる（けれども）	こうして
 lit_en_moby_dick_water_gazers	42	11	shakes	振る・震える	そのため息をふり落とす（けれども）	振り落とす
 lit_en_moby_dick_water_gazers	42	12	down	下へ・下がって	そのため息をふり落とす（けれども）	落として
@@ -10654,7 +10654,7 @@ lit_en_moby_dick_water_gazers	47	30	land	陸地	もう陸の見えないとこ�
 lit_en_moby_dick_water_gazers	48	5	hold	持つ・つかむ・開催する	考えたのか	みなす
 lit_en_moby_dick_water_gazers	49	5	it	それは・それを	それに与えたのか	それに
 lit_en_moby_dick_water_gazers	49	6	a	1つの・ある（不定冠詞）	別の神を	1つの
-lit_en_moby_dick_water_gazers	49	7	separate	分ける・分かれる	別の神を	別の
+lit_en_moby_dick_water_gazers	49	7	separate	別の・独立した	別の神を	別の
 lit_en_moby_dick_water_gazers	49	9	and	〜と・そして	しかもジュピターの実の兄弟を	しかも
 lit_en_moby_dick_water_gazers	49	10	own	実の（own brother＝実の兄弟）	しかもジュピターの実の兄弟を	実の
 lit_en_moby_dick_water_gazers	49	11	brother	兄・弟	しかもジュピターの実の兄弟を	兄弟
@@ -10784,7 +10784,7 @@ lit_en_moby_dick_water_gazers	62	9	a	1つの・ある（不定冠詞）	ただ�
 lit_en_moby_dick_water_gazers	62	12	right	ちょうど・まさに	マストのすぐ前に	ちょうど
 lit_en_moby_dick_water_gazers	62	13	before	〜の前で（before the mast＝平の船員として）	マストのすぐ前に	〜の前に
 lit_en_moby_dick_water_gazers	62	21	aloft	高い所に・上方に	上のそこへ	高い所に
-lit_en_moby_dick_water_gazers	62	25	royal	王室の・王の	ロイヤルマストの先に	王室の
+lit_en_moby_dick_water_gazers	62	25	royal	（royal mast で）いちばん上のマストの	ロイヤルマストの先に	ロイヤルマストの
 lit_en_moby_dick_water_gazers	63	0	True	本当の・真実の	たしかに	たしかに
 lit_en_moby_dick_water_gazers	63	1	they	彼ら(彼女ら・それら)は	彼らは	彼らは
 lit_en_moby_dick_water_gazers	63	3	order	命令する（order 〜 about＝あれこれこき使う）	かなりわたしをこき使い	こき使う
@@ -10871,7 +10871,7 @@ lit_en_moby_dick_water_gazers	71	9	less	（think the less of で）〜を低く�
 lit_en_moby_dick_water_gazers	71	11	me	私を・私に	わたしを少しでも低く見ると	わたしを
 lit_en_moby_dick_water_gazers	71	14	promptly	即座に・きっかり	わたしがすぐにうやうやしく従うから	すぐに
 lit_en_moby_dick_water_gazers	71	15	and	〜と・そして	わたしがすぐにうやうやしく従うから	〜と
-lit_en_moby_dick_water_gazers	71	16	respectfully	礼儀正しい・敬意を払う	わたしがすぐにうやうやしく従うから	うやうやしく
+lit_en_moby_dick_water_gazers	71	16	respectfully	敬意を払って	わたしがすぐにうやうやしく従うから	うやうやしく
 lit_en_moby_dick_water_gazers	72	0	Who	（疑問詞）誰が・誰／（関係代名詞）〜する(人)／（関係代名詞・継続用法）そしてその人は〜	だれが〜ではないのか	だれ
 lit_en_moby_dick_water_gazers	72	2	a	1つの・ある（不定冠詞）	奴隷	1つの
 lit_en_moby_dick_water_gazers	73	1	me	私を・私に	教えてくれ	私を
@@ -10957,7 +10957,7 @@ lit_en_moby_dick_water_gazers	80	28	that	（指示語）あれ・その／（接
 lit_en_moby_dick_water_gazers	80	33	a	1つの・ある（不定冠詞）	金持ちが〜できる	1つの
 lit_en_moby_dick_water_gazers	80	37	heaven	天国・（heavens で）空	天国に入ることが	天
 lit_en_moby_dick_water_gazers	81	1	how	（疑問詞）どのように・どれくらい／（関係副詞）〜する方法・〜するやり方／（感嘆文）なんて〜だろう	なんと楽しげに	なんて
-lit_en_moby_dick_water_gazers	81	2	cheerfully	明るい・陽気な	なんと楽しげに	嬉々として
+lit_en_moby_dick_water_gazers	81	2	cheerfully	陽気に・喜んで	なんと楽しげに	嬉々として
 lit_en_moby_dick_water_gazers	81	4	consign	委ねる・発送する	自分をゆだねることか	送りこむ
 lit_en_moby_dick_water_gazers	82	6	as	〜のように・〜なので	水夫として	〜として
 lit_en_moby_dick_water_gazers	82	7	a	1つの・ある（不定冠詞）	水夫として	1つの
@@ -10991,8 +10991,8 @@ lit_en_moby_dick_water_gazers	85	5	do	する・（疑問・否定の助動詞）
 lit_en_moby_dick_water_gazers	85	11	in	〜の中に・〜に	ほかの多くのことで	〜で
 lit_en_moby_dick_water_gazers	85	14	things	物・事	ほかの多くのことで	こと
 lit_en_moby_dick_water_gazers	85	19	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	指導者たちは	（〜する）とき
-lit_en_moby_dick_water_gazers	85	22	little	ほとんど〜ない（little suspect＝思いもしない）	それをほとんど疑わない	ほとんど〜ない
-lit_en_moby_dick_water_gazers	85	24	it	それは・それを	それをほとんど疑わない	それを
+lit_en_moby_dick_water_gazers	85	22	little	ほとんど〜ない（little suspect＝思いもしない）	それにほとんど気づいていない	ほとんど〜ない
+lit_en_moby_dick_water_gazers	85	24	it	それは・それを	それにほとんど気づいていない	それに
 lit_en_moby_dick_water_gazers	86	2	it	それは・それを	〜なのか	それ
 lit_en_moby_dick_water_gazers	86	4	that	（指示語）あれ・その／（接続詞）〜ということ／（関係代名詞）〜する(人・物)	何度もかいだあとで	〜のは
 lit_en_moby_dick_water_gazers	86	5	after	〜の後に・〜の後で	何度もかいだあとで	〜の後で
@@ -11637,7 +11637,7 @@ lit_en_tale_two_cities_times	10	10	than	〜よりも・〜に比べて	その姉
 lit_en_tale_two_cities_times	10	11	her	彼女を・彼女の	その姉妹ほどには	彼女の
 lit_en_tale_two_cities_times	10	12	sister	姉・妹	その姉妹ほどには	姉
 lit_en_tale_two_cities_times	10	19	with	〜と一緒に・〜で	このうえなくなめらかに	〜で
-lit_en_tale_two_cities_times	10	20	exceeding	超える・上回る	このうえなくなめらかに	実に
+lit_en_tale_two_cities_times	10	20	exceeding	非常な・並はずれた	このうえなくなめらかに	実に
 lit_en_tale_two_cities_times	10	29	it	それは・それを	そしてそれを使いながら	それを
 lit_en_tale_two_cities_times	11	0	Under	〜の下に・〜の下で	導きのもとで	〜で
 lit_en_tale_two_cities_times	11	2	guidance	指導・案内・助言	導きのもとで	指導
@@ -11734,7 +11734,7 @@ lit_en_tale_two_cities_times	18	20	whom	（疑問詞）だれを・だれに／�
 lit_en_tale_two_cities_times	18	23	in	〜の中に・〜に	「隊長」という役で	〜で
 lit_en_tale_two_cities_times	18	25	character	役柄・役どころ	「隊長」という役で	役柄
 lit_en_tale_two_cities_times	18	28	Captain	船長・機長・主将	「隊長」という役で	隊長
-lit_en_tale_two_cities_times	18	29	gallantly	勇敢な・(女性に)礼儀正しい	いさましく	勇ましくも
+lit_en_tale_two_cities_times	18	29	gallantly	勇敢に	いさましく	勇ましくも
 lit_en_tale_two_cities_times	18	31	him	彼を・彼に	その人をうった	彼を
 lit_en_tale_two_cities_times	19	4	by	〜のそばに・〜によって	7人の強盗に	〜によって
 lit_en_tale_two_cities_times	19	9	guard	警備員・見張り・守る・見張る	そして護衛は	護衛
@@ -18146,7 +18146,7 @@ lit_en_moby_dick_water_gazers	1	2	Ishmael	イシュマエル	イシュメール�
 lit_en_moby_dick_water_gazers	2	4	mind	心・考え・精神・気にする・いやだと思う	正確にどれくらい前かは気にしないでくれ——	気にする
 lit_en_moby_dick_water_gazers	2	12	money	お金	お金をほとんど、あるいはまったく持たず	金
 lit_en_moby_dick_water_gazers	2	33	see	見える・会う	そして見てみようと	見る
-lit_en_moby_dick_water_gazers	3	7	driving	運転する	ゆううつを追いはらい	追い払う
+lit_en_moby_dick_water_gazers	3	7	driving	（drive off で）追い払う	ゆううつを追いはらい	追い払う
 lit_en_moby_dick_water_gazers	4	21	find	（自分が〜だと）気づく	気づくと自分が〜ときはいつでも	気づく
 lit_en_moby_dick_water_gazers	4	23	involuntarily	無意識に	思わず立ち止まっている	思わず
 lit_en_moby_dick_water_gazers	4	29	bringing	持ってくる	そして最後尾につく	ついて歩く
@@ -18220,7 +18220,7 @@ lit_en_moby_dick_water_gazers	60	12	glory	栄光・名誉・荘厳	かなりの�
 lit_en_moby_dick_water_gazers	60	29	broiling	（直火で）焼くこと	鳥を焼くのを	あぶり焼きにすること
 lit_en_moby_dick_water_gazers	60	30	fowls	家禽たち	鳥を焼くのを	鶏
 lit_en_moby_dick_water_gazers	60	34	judiciously	思慮深く	ほどよくバターをぬられ	ほどよく
-lit_en_moby_dick_water_gazers	60	37	judgmatically	独断的に味を判定して（作者の造語）	そしてよく考えて塩とこしょうをふられれば	見事に
+lit_en_moby_dick_water_gazers	60	37	judgmatically	うまく見はからって（おどけた語）	そしてよく考えて塩とこしょうをふられれば	見事に
 lit_en_moby_dick_water_gazers	60	40	peppered	胡椒をまぶした	そしてよく考えて塩とこしょうをふられれば	胡椒を振られた
 lit_en_moby_dick_water_gazers	60	47	speak	話す	（その人は）もっと敬意をこめて語る	語る
 lit_en_moby_dick_water_gazers	60	49	respectfully	敬意をこめて	（その人は）もっと敬意をこめて語る	うやうやしく
@@ -18263,7 +18263,7 @@ lit_en_moby_dick_water_gazers	83	34	gets	得る・〜になる	自分の空気�
 lit_en_moby_dick_water_gazers	84	3	breathes	呼吸する	自分が最初にそれを吸うと	吸う
 lit_en_moby_dick_water_gazers	84	5	first	最初の・第一の	自分が最初にそれを吸うと	真っ先に
 lit_en_moby_dick_water_gazers	85	p:curr_idm_pre1_at_the_same_time:15,16,17,18	at the same time	同時に・その一方で	同時に	まったく同じように
-lit_en_moby_dick_water_gazers	85	23	suspect	うすうす感づく	それをほとんど疑わない	気づく
+lit_en_moby_dick_water_gazers	85	23	suspect	うすうす感づく	それにほとんど気づいていない	気づく
 lit_en_moby_dick_water_gazers	86	8	smelt	においをかいだ（smellの過去形）	何度もかいだあとで	かいだ
 lit_en_moby_dick_water_gazers	86	22	head	頭・（〜へ）向かう・先頭に立つ	頭に	頭
 lit_en_moby_dick_water_gazers	86	46	dogs	あとをつけ回す	そしてこっそりあとをつけ	つけ回す
@@ -18694,7 +18694,7 @@ lit_en_happy_prince_statue	112	8	lips	唇	そしてくちびるは	くちびる
 lit_en_happy_prince_statue	114	8	hunger	空腹・飢え・渇望	そして空腹が	空腹
 lit_en_happy_prince_statue	115	2	wait	待つ	「待ちます	いる
 lit_en_happy_prince_statue	115	12	really	本当に	（そのツバメは）本当にやさしい心を持っていた	本当は
-lit_en_happy_prince_statue	124	3	plucked	むしられた	ほじり出し	つつき出した
+lit_en_happy_prince_statue	124	3	plucked	（pluck out で）引き抜いた	ほじり出し	つつき出した
 lit_en_happy_prince_statue	124	9	flew	飛んだ	そして飛んでいった	飛んでいった
 lit_en_happy_prince_statue	125	2	easy	簡単な	十分簡単だった	わけもない
 lit_en_happy_prince_statue	126	3	darted	矢のように飛んだ	彼はさっと飛びこみ	さっと飛びこんだ
@@ -18725,7 +18725,7 @@ lit_en_happy_prince_statue	144	11	bare	むき出しの	むき出しだ	何もか
 lit_en_happy_prince_statue	145	6	give	与える	そしてそれをあげておくれ	やる
 lit_en_happy_prince_statue	147	3	quite	かなり・まったく	まったく目が見えなく	すっかり
 lit_en_happy_prince_statue	147	4	blind	目の見えない	まったく目が見えなく	目が見えない
-lit_en_happy_prince_statue	149	2	plucked	むしられた	ほじり出し	つつき出した
+lit_en_happy_prince_statue	149	2	plucked	（pluck out で）引き抜いた	ほじり出し	つつき出した
 lit_en_happy_prince_statue	149	9	darted	矢のように飛んだ	そしてさっと下りた	さっと舞いおりた
 lit_en_happy_prince_statue	150	1	swooped	急降下した	さっとかすめ	かすめて飛んだ
 lit_en_happy_prince_statue	151	12	ran	走った（runの過去形）	そしてその子は家へ走って帰った	かけていった
@@ -18789,7 +18789,7 @@ lit_en_happy_prince_statue	183	p:curr_idm_3_at_last:9,10	at last	ついに・よ
 lit_en_happy_prince_statue	187	2	kissed	キスした	キスし	キスをした
 lit_en_happy_prince_statue	187	12	dead	死んでいる・機能していない	そして死んで落ちた	死んで
 lit_en_happy_prince_statue	188	7	inside	内側・内部・中に	像の中で	中で
-lit_en_happy_prince_statue	191	11	below	〜の下に	下の広場を	下の
+lit_en_happy_prince_statue	191	11	below	下のほうの	下の広場を	下の
 lit_en_happy_prince_statue	194	15	golden	金色の・金の・すばらしい	金色では	金色の
 lit_en_happy_prince_statue	196	3	actually	実際に・実は	実に死んだ鳥がいる	しかも
 lit_en_happy_prince_statue	197	2	really	本当に	本当に出さなければならない	ぜひとも

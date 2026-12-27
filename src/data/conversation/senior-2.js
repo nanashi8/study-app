@@ -495,7 +495,7 @@ export default scenes({
           g: '自分も初めてだと伝えて、いっしょに探そうと言う',
           b: ['I’m new here, too. Let’s look for it together.', '私もここは初めてなんです。いっしょに探しましょう。', 'I’m new here. も「不案内だ」という言い方。'],
           o: ['There are more than twenty halls here.', 'ここには20以上の建物があります。', '難しさは分かるが、助けにならない。'],
-          m: ['Yes, I was in Hall B yesterday.', 'はい、昨日B棟にいました。', '昨日いた場所の答え。初めて来たことと反対の意味になる。'],
+          m: ['Yes, I was in Hall B yesterday.', 'はい、昨日B館にいました。', '昨日いた場所の答え。初めて来たことと反対の意味になる。'],
         }),
         t('s2-22', ['where-to'], [
           ['scene', '', '開演まであと20分。歩いては間に合わない。タクシーが止まってくれた。'],

@@ -47,7 +47,7 @@ export default Object.freeze({
   intoxication: '興奮・夢中になった気分',
   jade: 'ひすい',
   jove: 'ユピテル（ローマ神話の大神）',
-  judgmatically: '独断的に味を判定して（作者の造語）',
+  judgmatically: 'うまく見はからって（おどけた語）',
   lookout: '見張ること・待ち構えること',
   longitudinal: '縦長の・長手方向の',
   mammoth: 'とてつもなく大きな',

@@ -32,7 +32,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
   p_5_weather_field_trip: Object.freeze({
     lead: '3段落の案内文です。予定を伝える文章では、ふつうの予定と、条件で変わる予定を分けて読むのが大切です。If で始まる文が出てきたら止まり、どの予定の話なのかを確かめましょう。',
     points: Object.freeze([
-      Object.freeze([3, '持ち物が and でならんでいます（a hat, a notebook, and some water）。and が結ぶものは同じ形、ここでは名詞が3つです。最後の and の前まで全部が持ち物です。']),
+      Object.freeze([3, '持ち物が and でならんでいます（a hat, a notebook, and some water）。and が結ぶものは同じ形、ここでは名詞が3つです。and の後ろの some water まで、3つとも持ち物です。']),
       Object.freeze([8, 'If it rains と instead が出たら、予定が入れかわる目印です。ここから先は「雨の日の予定」なので、前の動物園の予定とまぜないことが大切です。']),
       Object.freeze([10, '最後の文に、いつ最終の予定が出るかが書いてあります。案内文は最後に「問い合わせ・最終のお知らせ」を置くことが多いので、最後の文は必ず読みましょう。']),
     ]),
@@ -149,7 +149,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     lead: '6段落の論説文です。トピックセンテンスは段落の最初の文とは限りません。However や as well のような目印で話の向きが変わる所を探し、「だれにとって、どんな点が書かれているか」を段落ごとに整理します。',
     points: Object.freeze([
       Object.freeze([7, 'so（▷）の後ろが、答えが分からないときの対応です。「分からないと認め、職員に聞く」。次の8文目は、その対応がなぜよいかの理由づけです。']),
-      Object.freeze([9, 'However（▷◁）の前は「仕事は楽ではない」、後ろが「責任感が身につく」です。苦労を認めたうえで、本当に言いたいよい点を後ろに置く形で、筆者の評価はいつも However の後ろにあります。']),
+      Object.freeze([9, 'However（▷◁）の前は「仕事は楽ではない」、後ろが「責任感が身につく」です。苦労を認めたうえで、本当に言いたいよい点を後ろに置く形で、この段落では、筆者の評価は However の後ろにあります。']),
       Object.freeze([13, 'For the museum で、利点の話が生徒から博物館へ移ります。as well は「〜もまた」なので、ここから2つ目の利点が始まると分かります。段落の切れ目を読む大事な目印です。']),
     ]),
     exam: '「博物館は生徒の見方をどう使っているか」は、16〜18文目のラベルの書き方と質問の記録が根拠です。13文目のトピックセンテンスで段落の話題を捉え、具体的な文に戻って答えを決めます。',
@@ -369,7 +369,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     exam: '「筆者が支持する役割」は24文目（土地が少ない所などで特定の作物を届ける）が根拠です。「ふつうの農業の代わりになる」は23文目が打ち消した考えなので、ひっかけです。',
     roles: Object.freeze([[1, 'thesis'], [7, 'transition'], [13, 'supporting'], [26, 'concluding']]),
     restates: Object.freeze([
-      Object.freeze([26, 18, '第18文の「わくわくする映像ではなく、はっきりした証拠にもとづくべき」を、第26文で「限界を、約束と同じくらい注意深く測るとき」と言い換えています。']),
+      Object.freeze([26, 18, '第18文の「わくわくする映像だけではなく、はっきりした証拠にもとづくべき」を、第26文で「限界を、約束と同じくらい注意深く測るとき」と言い換えています。']),
     ]),
   }),
   p_2_space_debris: Object.freeze({
@@ -1207,7 +1207,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
       Object.freeze([115, 'who really had a good heart（本当はやさしい心を持っていた）で、エジプトへ行きたがっていたツバメの本当の性質が示されます。繰り返しのお願いに、ツバメが少しずつ応えていく転機です。']),
       Object.freeze([209, 'Bring me the two most precious things in the city で、神が選んだのは割れた鉛の心臓と死んだ鳥でした。町の人が見た目で価値を決めたこと（194文目）との対比が、物語の主題です。']),
     ]),
-    exam: '最後の設問（町の人々の見方）は、市長たちが見た目だけで像をみすぼらしいと判断した場面（192・194文目）が根拠です。神の選んだ「いちばん大切な物」と、組にして答えます。',
+    exam: '最後の設問（話の初めの人々に共通すること）は、第2〜7段落で、議員や母親たちが、王子の内面を知らずに、像の見た目や自分の都合で「幸福」「役に立たない」と決めていることが根拠です。結末の市長たちも見た目だけで像をみすぼらしいと決めます（192・194文目）。神の選んだ「いちばん尊い物」と、組にして読みます。',
     roles: Object.freeze([[1, 'setting'], [39, 'problem'], [188, 'climax'], [210, 'resolution']]),
   }),
   lit_en_gift_of_magi_opening: Object.freeze({

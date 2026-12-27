@@ -86,7 +86,7 @@ export const READING_RULE_FIGURES = Object.freeze({
   ),
   'finite-verb-check': figure(
     [],
-    '④文型で V の札が付いた語を数える。V が二つ以上あれば、節の（ ）がその数より一つ少なくあるはず。（ ）の頭の語（that・when・because など）が、二つの V をつないでいる。',
+    '④文型で V の札が付いた語を数える。and・but・or で並ぶ V は、まとめて一つと数える。それでも V が二つ以上あれば、節の（ ）がその数より一つ少なくあるはず。（ ）の頭の語（that・when・because など）が、二つの V をつないでいる。',
     ['V の札を数える', '（ ）の数と比べる', '（ ）の頭のつなぐ語を確かめる'],
   ),
   'main-clause-skeleton': figure(

@@ -1306,7 +1306,7 @@ p_ext_4000_generational_city	98	8	they	市場	They cannot choose those rules for
 p_ext_4000_generational_city	98	13	that	外:関係詞の that（前の any cost を説明する節を始める語）	They cannot choose those rules for themselves, and they cannot notice any cost that nobody has yet put a price on.
 p_ext_4000_generational_city	100	12	that	外:関係詞の that（前の outcomes を説明する節を始める語）	The useful question is always which particular set of rules produces outcomes that a city is prepared to live with.
 p_ext_4000_generational_city	101	6	that	外:関係詞の that（前の a promise を説明する節を始める語）	An institution is essentially a promise that keeps its force even after the people who first made it have left it behind.
-p_ext_4000_generational_city	101	8	its	組織（制度）	An institution is essentially a promise that keeps its force even after the people who first made it have left it behind.
+p_ext_4000_generational_city	101	8	its	その約束（前の a promise）	An institution is essentially a promise that keeps its force even after the people who first made it have left it behind.
 p_ext_4000_generational_city	101	17	it	その約束	An institution is essentially a promise that keeps its force even after the people who first made it have left it behind.
 p_ext_4000_generational_city	101	20	it	その組織	An institution is essentially a promise that keeps its force even after the people who first made it have left it behind.
 p_ext_4000_generational_city	102	0	Its	組織（制度）	Its value comes from being consistently predictable rather than from being clever in any one particular case.
@@ -2123,7 +2123,7 @@ lit_en_moby_dick_water_gazers	96	9	his	大きなくじら	Then the wild and dist
 lit_en_moby_dick_water_gazers	96	19	these	遠い海や名もない危険など、くじらにまつわること	Then the wild and distant seas where he rolled his island bulk; the undeliverable, nameless perils of the whale; these, with all the attending marvels of a thousand Patagonian sights and sounds, helped to sway me to my wish.
 lit_en_moby_dick_water_gazers	97	4	such	遠い海や名もない危険のようなもの	With other men, perhaps, such things would not have been inducements; but as for me, I am tormented with an everlasting itch for things remote.
 lit_en_moby_dick_water_gazers	99	18	it	おそろしいもの	Not ignoring what is good, I am quick to perceive a horror, and could still be social with it — would they let me — since it is but well to be on friendly terms with all the inmates of the place one lodges in.
-lit_en_moby_dick_water_gazers	99	20	they	その土地の住人たち	Not ignoring what is good, I am quick to perceive a horror, and could still be social with it — would they let me — since it is but well to be on friendly terms with all the inmates of the place one lodges in.
+lit_en_moby_dick_water_gazers	99	20	they	おそろしいものたち（その場所の住人たち）	Not ignoring what is good, I am quick to perceive a horror, and could still be social with it — would they let me — since it is but well to be on friendly terms with all the inmates of the place one lodges in.
 lit_en_moby_dick_water_gazers	99	24	it	外:形式主語の it（中身は後ろの to be on friendly terms …）	Not ignoring what is good, I am quick to perceive a horror, and could still be social with it — would they let me — since it is but well to be on friendly terms with all the inmates of the place one lodges in.
 lit_en_moby_dick_water_gazers	99	40	one	外:総称の one（「人は」と一般の人を表す）	Not ignoring what is good, I am quick to perceive a horror, and could still be social with it — would they let me — since it is but well to be on friendly terms with all the inmates of the place one lodges in.
 lit_en_moby_dick_water_gazers	100	3	these	くじらにまつわる遠い海・危険・ふしぎ	By reason of these things, then, the whaling voyage was welcome; the great flood-gates of the wonder-world swung open, and in the wild conceits that swayed me to my purpose, two and two there floated into my inmost soul, endless processions of the whale, and, mid most of them all, one grand hooded phantom, like a snow hill in the air.
@@ -2568,7 +2568,7 @@ lit_en_happy_prince_statue	8	11	they	慈善学校の子どもたち	“He looks 
 lit_en_happy_prince_statue	8	18	their	慈善学校の子どもたち	“He looks just like an angel,” said the Charity Children as they came out of the cathedral in their bright scarlet cloaks and their clean white pinafores.
 lit_en_happy_prince_statue	8	23	their	慈善学校の子どもたち	“He looks just like an angel,” said the Charity Children as they came out of the cathedral in their bright scarlet cloaks and their clean white pinafores.
 lit_en_happy_prince_statue	9	12	one	天使（前の angel のくり返しを避けた語）	“How do you know?” said the Mathematical Master, “you have never seen one.”
-lit_en_happy_prince_statue	10	20	he	算数の先生	“Ah! but we have, in our dreams,” answered the children; and the Mathematical Master frowned and looked very severe, for he did not approve of children dreaming.
+lit_en_happy_prince_statue	10	20	he	数学の先生	“Ah! but we have, in our dreams,” answered the children; and the Mathematical Master frowned and looked very severe, for he did not approve of children dreaming.
 lit_en_happy_prince_statue	11	0	One	外:One night の one（「ある夜」と時を表す）	One night there flew over the city a little Swallow.
 lit_en_happy_prince_statue	12	0	His	小さなツバメ	His friends had gone away to Egypt six weeks before, but he had stayed behind, for he was in love with the most beautiful Reed.
 lit_en_happy_prince_statue	12	11	he	小さなツバメ	His friends had gone away to Egypt six weeks before, but he had stayed behind, for he was in love with the most beautiful Reed.

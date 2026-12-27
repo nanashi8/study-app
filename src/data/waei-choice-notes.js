@@ -1794,6 +1794,7 @@ export const WAEI_CHOICE_NOTES = Object.freeze({
   '形式|けいしき': { 'word:format': '本やデータ、番組のならべ方', 'word:form': '種類や型・書類の決まった書き方' },
   '彫る|ほる': { 'word:carve': '木や石で形を作る。いちばんふつう', 'word:engrave': '金属や指輪に文字や絵を' },
   '彫刻|ちょうこく': { 'word:sculpture': '石や木、金属で作った像', 'word:engraving': '金属や木の面にほった絵や文字' },
+  '彫刻家|ちょうこくか': { 'word:sculptor': '石や金属などで像を作る芸術家。いちばんふつう', 'word:carver': '木や石を刃物で彫る人。a wood carver' },
   '影響|えいきょう': { 'word:influence': '人や考え方を少しずつ変える力', 'word:impact': '強くて直接のえいきょう', 'word:implication': 'この先に起こりうること。複数形が多い', 'word:repercussion': '長く続く、悪いえいきょう。複数形が多い', 'word:effect': '原因から生まれた変化', 'word:consequence': 'あとに起こる、多くは悪い結果' },
   '影響する|えいきょうする': { 'word:affect': 'いちばんふつう。effect は名詞', 'phrase:curr_idm_pre1_bear_on': '関係がある。かたい', 'phrase:curr_idm_1_impinge_on': '権利や自由、生活に悪く。かたい' },
   '影響を与える|えいきょうをあたえる': { 'word:influence': 'influence＋人や考え。少しずつ変える', 'phrase:curr1900_idm_2_have_an_influence_on': 'have an influence on＋相手', 'word:impact': 'impact on の形も。強くえいきょうする' },

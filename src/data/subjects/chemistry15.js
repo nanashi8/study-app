@@ -244,7 +244,7 @@ export const CHEMISTRY_15 = {
       answer: 60,
       unit: '',
       steps: ['n ＝ pV ÷ (RT) ＝ 1.0 × 10⁵ × 2.0 ÷ (8.3 × 10³ × 300) ≒ 0.0803mol。', 'M ＝ 4.8 ÷ 0.0803 ≒ 59.8 ≒ 60。'],
-      explanation: '分子量60 は、酢酸 CH₃COOH などにあたる。',
+      explanation: '液体が全部蒸発して気体になれば、その質量・圧力・体積・温度から、状態方程式で分子量が求められる。',
     },
     {
       level: 'exam',

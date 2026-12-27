@@ -3092,7 +3092,7 @@ export const GEO_TANKYU_ADDED_QUESTIONS = Object.freeze({
     },
     {
       "level": "exam",
-      "text": "国際連合をめぐる次のできごとを、起こった順に並べなさい。",
+      "text": "国際社会の協力をめぐる次のできごとを、起こった順に並べなさい。",
       "explanation": "国際連合は、世界の平和と安全を守ることを目的につくられた。",
       "kind": "order",
       "items": [

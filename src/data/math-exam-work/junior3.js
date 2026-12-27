@@ -837,7 +837,7 @@ export const MATH_EXAM_WORK_JUNIOR3 = {
       '\\dfrac{1}{2}\\times6\\times3\\sqrt{3}=\\square\\sqrt{3}\\ \\text{cm}^2',
       [['9', '$\\dfrac{1}{2}\\times6=3$ に $3$ をかけて、$9$。']],
       [['18', '$\\dfrac{1}{2}$ をかけ忘れた値。'],
-        ['6', '$\\dfrac{1}{2}\\times6\\times3\\div3$ のように、余分に3でわった値。']]],
+        ['6', '$3+3$ とたした値。$\\dfrac{1}{2}\\times6=3$ に、高さの $3$ をかける。']]],
   ],
   'mx-tri-03': [
     'AB^2=(\\text{横の差})^2+(\\text{縦の差})^2',

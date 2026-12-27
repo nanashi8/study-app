@@ -417,6 +417,13 @@ export const LITERATURE_ENGLISH_CONTEXT_GLOSS = Object.freeze({
     's100:snow': contextGloss('雪（の）'),
     's100:swayed': contextGloss('（心を）動かした'),
     's100:like': contextGloss('〜のような'),
+    's3:driving': contextGloss('（drive off で）追い払う'),
+    's41:spurs': contextGloss('（山の）張り出した尾根'),
+    's49:separate': contextGloss('別の・独立した'),
+    's60:judgmatically': contextGloss('うまく見はからって（おどけた語）'),
+    's62:royal': contextGloss('（royal mast で）いちばん上のマストの'),
+    's71:respectfully': contextGloss('敬意を払って'),
+    's81:cheerfully': contextGloss('陽気に・喜んで'),
   }),
   lit_en_pride_prejudice_netherfield: Object.freeze({
     taken: contextGloss('借りられた・入居者が決まった'),
@@ -616,6 +623,10 @@ export const LITERATURE_ENGLISH_CONTEXT_GLOSS = Object.freeze({
     's27:conduct': contextGloss('導く'),
     's27:lay': contextGloss('横たわっていた・続いていた（lieの過去形）'),
     's27:rest': contextGloss('残り・その他'),
+    's9:crown': contextGloss('王室・国王'),
+    's10:exceeding': contextGloss('非常な・並はずれた'),
+    's18:city': contextGloss('シティ（ロンドンの商業の中心地）'),
+    's18:gallantly': contextGloss('勇敢に'),
   }),
   lit_en_alice_rabbit_hole: Object.freeze({
     's1:get': contextGloss('〜になる'),
@@ -999,6 +1010,12 @@ export const LITERATURE_ENGLISH_CONTEXT_GLOSS = Object.freeze({
     's208:lying': contextGloss('横たわっている'),
     's210:rightly': contextGloss('正しく'),
     's210:for': contextGloss('というのは〜だから／〜の間（for evermore＝いつまでも）'),
+    's106:bulrushes': contextGloss('ガマ（水辺の草、複数）'),
+    's124:plucked': contextGloss('（pluck out で）引き抜いた'),
+    's149:plucked': contextGloss('（pluck out で）引き抜いた'),
+    's189:leaden': contextGloss('鉛でできた'),
+    's191:below': contextGloss('下のほうの'),
+    's209:leaden': contextGloss('鉛でできた'),
   }),
   lit_en_gift_of_magi_opening: Object.freeze({
     // a little singed cat の singed は singe（こがす）の過去分詞（共通辞書の sing「歌う」ではない）。

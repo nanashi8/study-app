@@ -101,7 +101,7 @@ export const GRAMMAR_UNIT_FORMATS_PRE2 = unitFormats('pre2', [
       ]],
       ['confusable', 'よく〜したものだは would often', 'When he was a boy, he ___ often swim in this river.', ['would', 'used', 'was', 'did'], 'would', '彼は少年のころ、よくこの川で泳いだものでした。', 'would often＋動詞の原形で、過去にくり返した動作を思い出として語る。', [
         'would often＋原形で「よく〜したものだ」と過去のくり返しを表す。',
-        'used often swim という形はない。used to＋原形にするなら often は to のあとに置く。',
+        'used often swim という形はない。used を使うなら to が必要で、used to often swim か often used to swim とする。',
         'was often swim という形はない。be動詞のあとに動詞の原形は続かない。',
         'did often swim は動作を強める言い方で、昔のくり返しを語る形にはならない。',
       ]],

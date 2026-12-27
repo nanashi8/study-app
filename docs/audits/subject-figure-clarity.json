@@ -2218,7 +2218,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "c5e6b8fb01e5971b": {
+  "3b2c0130fb58406b": {
    "where": "chm-02-p4",
    "type": "lines",
    "verdict": "ok",
@@ -2236,7 +2236,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "65e7f64ee7e39432": {
+  "8e7bc35f801118a8": {
    "where": "chm-02-q09",
    "type": "lines",
    "verdict": "ok",
@@ -2260,11 +2260,11 @@
    "verdict": "ok",
    "how": "eye"
   },
-  "ece744cf23d5be39": {
+  "a27710cd788958d8": {
    "where": "chm-03-p2",
    "type": "table",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "3a8fc8c66f692e07": {
    "where": "chm-03-p3",
@@ -2482,7 +2482,7 @@
    "verdict": "ok",
    "how": "eye"
   },
-  "4afdc12888276ff5": {
+  "8646ed7b9b68c5f9": {
    "where": "chm-07-p3",
    "type": "lines",
    "verdict": "ok",
@@ -3712,11 +3712,11 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "58980a05edbd1696": {
+  "14999ea53ac5bd6e": {
    "where": "chm-29-q20",
    "type": "table",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "22451ee9e37f05ba": {
    "where": "chm-29-q21",
@@ -7648,7 +7648,7 @@
    "verdict": "ok",
    "how": "eye"
   },
-  "d0928324bd0a0325": {
+  "8a586921eefaf7b1": {
    "where": "geo-04-p5",
    "type": "worldMap",
    "verdict": "ok",
@@ -8272,7 +8272,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "1693f3f36447dc36": {
+  "d183b1dc932d07ea": {
    "where": "geo-06-q63",
    "type": "worldMap",
    "verdict": "ok",
@@ -8488,7 +8488,7 @@
    "verdict": "ok",
    "how": "eye"
   },
-  "71d781601a32e2ad": {
+  "20909fc203d807c3": {
    "where": "geo-08-p1.3",
    "type": "climate",
    "verdict": "ok",
@@ -11392,11 +11392,11 @@
    "verdict": "ok",
    "how": "eye"
   },
-  "ca68b585b2b45ee7": {
+  "9af3a9d2f5b7f6e3": {
    "where": "gso-05-p2.2",
    "type": "table",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "8e69d812d4d25834": {
    "where": "gso-05-p3",
@@ -11494,7 +11494,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "ae35fb0f097f8c07": {
+  "f669b7120d0d8fe2": {
    "where": "gso-06-p5.1",
    "type": "climate",
    "verdict": "ok",
@@ -13270,11 +13270,11 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "2dbb141d5b8d9701": {
+  "9c1cf039fe1351e8": {
    "where": "gtk-06-q17",
    "type": "table",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "01bf94d5f669dc51": {
    "where": "gtk-06-q19",
@@ -14530,7 +14530,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "2291e9a9e713935b": {
+  "70ff9879db3b1896": {
    "where": "gtk-22-p2",
    "type": "worldMap",
    "verdict": "ok",
@@ -14566,7 +14566,7 @@
    "verdict": "ok",
    "how": "eye"
   },
-  "29c06e2135639688": {
+  "b78ff87c6daefd2e": {
    "where": "gtk-22-q10",
    "type": "worldMap",
    "verdict": "ok",
@@ -22150,11 +22150,11 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "210a2068348b0159": {
+  "c9bd07905a9c3225": {
    "where": "hso-28-p3.1",
    "type": "table",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "be6df0888e990496": {
    "where": "hso-28-p3.2",
@@ -23722,7 +23722,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "c652350b6a0793cc": {
+  "e59d4d605a2359bd": {
    "where": "jtk-09-p3",
    "type": "relation",
    "verdict": "ok",
@@ -23740,7 +23740,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "11104e1755e1b9d1": {
+  "7c692d168ded237a": {
    "where": "jtk-09-q10",
    "type": "relation",
    "verdict": "ok",
@@ -24238,11 +24238,11 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "52706410ce041c89": {
+  "5df32f7ee0aa412d": {
    "where": "jtk-16-p3",
    "type": "chain",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "6f92e640de88208f": {
    "where": "jtk-16-p4",
@@ -27310,7 +27310,7 @@
    "verdict": "ok",
    "how": "eye"
   },
-  "f289ab66fd94ca4a": {
+  "9af7e75c16cea5b1": {
    "where": "phy-07-p4",
    "type": "lines",
    "verdict": "ok",
@@ -27328,7 +27328,7 @@
    "verdict": "ok",
    "how": "eye"
   },
-  "43beaf7a3e5521ec": {
+  "7efcf6f4cc4d07eb": {
    "where": "phy-07-q10",
    "type": "lines",
    "verdict": "ok",
@@ -27592,11 +27592,11 @@
    "verdict": "ok",
    "how": "eye"
   },
-  "6be0fd01d848a86a": {
+  "ae8ad4c9f7862646": {
    "where": "phy-12-p3",
    "type": "chain",
    "verdict": "ok",
-   "how": "machine"
+   "how": "eye"
   },
   "cf2e7b4b77643b64": {
    "where": "phy-12-p4",

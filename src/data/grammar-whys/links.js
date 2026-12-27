@@ -1888,7 +1888,7 @@ export const GRAMMAR_WHY_LINKS = {
     "2520xdq34uq": "2_beto.why 2_beto.meaning",
     "29vb0dm9qo2": "2_beto.why 2_beto.meaning",
     "1jpxpasacdl": "2_beto.meaning",
-    "2doakldve11": "2_beto.meaning",
+    "1jlcvqqgeel": "2_beto.meaning",
     "1oxmiuapyw8": "2_beto.meaning",
     "1alyv8bifmu": "2_beto.meaning 2_beto.permission",
     "lqo0vdh8p3": "2_beto.meaning",

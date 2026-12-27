@@ -338,7 +338,7 @@
     },
     "chm-02#4": {
       "decision": "visual",
-      "sha256": "9dda615f027a4e43b2d446af50eb73577fce4ba68c2255c7a8ff8422a67685b8"
+      "sha256": "e62eefe37afd886b0ec84275a19791b2d632600379afc398ccbbc7309347f10f"
     },
     "chm-02#5": {
       "decision": "text",
@@ -357,7 +357,7 @@
     "chm-03#2": {
       "decision": "text",
       "reason": "「原子の大きさと粒子の質量」は、粒子・電荷・質量（陽子を1とする）を行ごとに比べる内容なので、表に並べるとちがいが一目でわかり、絵の図より物質名・化学式・条件を正確に読める",
-      "sha256": "aa680646fbee15761e81d1891c70b15f6e898e0ed704b85aa0c41acbc43cf82b"
+      "sha256": "9e76847fe3e66d66bc1cb74f5e3889a4edb3e71c7e2baa5dbb1965197c39c35c"
     },
     "chm-03#3": {
       "decision": "text",
@@ -473,7 +473,7 @@
     },
     "chm-07#3": {
       "decision": "visual",
-      "sha256": "09f51f55353d3fe9bdbeabbd21950292ce9779234283d19b8fab604b9c9b3c5f"
+      "sha256": "d4db8ed0b749eedcb5876a13089e5f7975b04a66ec9becdacd556f84b20dc925"
     },
     "chm-07#4": {
       "decision": "visual",
@@ -1647,7 +1647,7 @@
     },
     "geo-03#5": {
       "decision": "visual",
-      "sha256": "db0c6b56823711bef92c92bf5de9b19c7d5ed8568fc6c7b614f3d16df303f56e"
+      "sha256": "750930973c9840e6c26e8d7c82e6fa12470cb474693c19c0d2321848e73804fc"
     },
     "geo-03#6": {
       "decision": "visual",
@@ -1671,7 +1671,7 @@
     },
     "geo-04#5": {
       "decision": "visual",
-      "sha256": "215b0ca60eaf184840d8ee82a4e770fc25740fa51e470bf9f59da833cccd9162"
+      "sha256": "c5c488c3ef517be34ab0f232baa6d858fbc2a1539cef3e09143d8ece57fb8f31"
     },
     "geo-05#1": {
       "decision": "visual",
@@ -1735,7 +1735,7 @@
     },
     "geo-08#1": {
       "decision": "visual",
-      "sha256": "113c0324a6a80227f4cbddc587a422d00d16942b59c54847272a6d54de1ddd8d"
+      "sha256": "fc15ad83355e971033a426d430c7111ce7ee5c769a69ed7d5ee15ac5146f6616"
     },
     "geo-08#2": {
       "decision": "visual",
@@ -2098,7 +2098,7 @@
     },
     "gso-05#2": {
       "decision": "visual",
-      "sha256": "645a7de734b5d7da2f2f64c6b32babd652fe9e653fccab30f1d01d36ddff9dc8"
+      "sha256": "f74ef9b4c4b541d13721fff5663eb81c163ff0a692649e78af1642835d3e758f"
     },
     "gso-05#3": {
       "decision": "text",
@@ -2139,7 +2139,7 @@
     },
     "gso-06#5": {
       "decision": "visual",
-      "sha256": "1d6640839138186ee7c43f946e976e77fd124b07dc9411a3424af4b069356e1c"
+      "sha256": "eca17c9b876414c56a07a93ec3bb47da275815f4379f8890938505820b6c042e"
     },
     "gso-06#6": {
       "decision": "visual",
@@ -2157,7 +2157,7 @@
     },
     "gso-07#3": {
       "decision": "visual",
-      "sha256": "1a9cc57e7b58f9dba482734b9c9b24bad4529baf353bb9a7e9b480b31f0c5327"
+      "sha256": "238e4b2936852f1ae0c85b966a07a098e8a9cb4fcd0c50946c6de161eba2a5c4"
     },
     "gso-07#4": {
       "decision": "text",
@@ -2176,7 +2176,7 @@
     },
     "gso-08#1": {
       "decision": "visual",
-      "sha256": "fa7d71cb33d84a6a2e57755dd41c9d9448215373b9b013bd7a8e5c619965f37e"
+      "sha256": "bb70cb52d2b277daa8f3e826e1940a54210e71136d248a4b5c287836b8bce30c"
     },
     "gso-08#2": {
       "decision": "text",
@@ -3016,7 +3016,7 @@
     },
     "gtk-22#2": {
       "decision": "visual",
-      "sha256": "ddcdd2ba1e4086b6e64492b0b78ba25f40a01aa06ba52492ca1b8e191bcdd351"
+      "sha256": "b19378b9e82fafbe766dc790912934098632afd8ed0aa4656cccd343d09d43d4"
     },
     "gtk-22#3": {
       "decision": "visual",
@@ -3035,7 +3035,7 @@
     "gtk-23#1": {
       "decision": "text",
       "reason": "「ヨーロッパ統合の歩み」を年代の順に並べた年表が中身で、前後関係を追うのがいちばん伝わる",
-      "sha256": "cf248f8cae733bae943c1c3ac7f527b1160682e1fb23dc9445898992f45dd190"
+      "sha256": "292a43bbae42a878a5b22251061d4911de4ebfe9b43148a713cb633611269433"
     },
     "gtk-23#2": {
       "decision": "visual",
@@ -3108,7 +3108,7 @@
     },
     "gtk-26#3": {
       "decision": "visual",
-      "sha256": "d1ac7255f9379f183ae02e030b2ba064d2accb224a2fe4b2f69cd383be87ca54"
+      "sha256": "f4403bc4bf9021a2baf05a17d38b849fff7b972338c423581d6323b3bcbc8753"
     },
     "gtk-26#4": {
       "decision": "visual",
@@ -3869,7 +3869,7 @@
     "hso-09#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "6254d42c581f7f5567113b439fa4250c8cf0727a451af7b438ccf7fce8e62a91"
+      "sha256": "4c155173117eaa0090e9283115f48ea0477cb57ba21cfd1a71f27a592ef62b1b"
     },
     "hso-09#4": {
       "decision": "text",
@@ -4417,7 +4417,7 @@
     "hso-28#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "7717f85bffa9a3963ac0bbd724197a127b6fb7594f93e59339914ddda43006cf"
+      "sha256": "d21d1ef46cd8fc77e6c83288f5ffafd08b15914b42565b87e98d810a88d697b6"
     },
     "hso-28#4": {
       "decision": "text",
@@ -4465,7 +4465,7 @@
     "hso-30#1": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "2e6dc04633d5f24e50afa55505bbae3555b3edf4681199656fc61e68b19ab3bc"
+      "sha256": "05facbd59d9a0395ab6f0d91a902ee7c48fb7d5840c105890b9d76b15522a3be"
     },
     "hso-30#2": {
       "decision": "text",
@@ -4564,7 +4564,7 @@
     "hso-33#3": {
       "decision": "text",
       "reason": "数値や特徴を項目ごとに並べて見くらべる内容なので、表がいちばん読みやすい。地図やグラフにすると項目の関係が見えなくなる。",
-      "sha256": "66380e62b0363de668367a401684e616ee716e172a6673fc319f525c380bf751"
+      "sha256": "f85b2cf3616aab0d47dcf9ba01a9197f86aa09eb9ddac501c9e610eebfcae811"
     },
     "hso-33#4": {
       "decision": "text",
@@ -4923,7 +4923,7 @@
     },
     "jtk-09#3": {
       "decision": "visual",
-      "sha256": "f6341d3262b87941a3c0c1fb6b8efbd14832861438c6b2c1b50ead2d9f2c25e5"
+      "sha256": "fb745f26c223fae68f74a3b0ef25fb2df6a9cdf8c94e25b687d38ef237d2a527"
     },
     "jtk-09#4": {
       "decision": "visual",
@@ -5078,7 +5078,7 @@
     "jtk-16#3": {
       "decision": "text",
       "reason": "「モンゴル襲来後の幕府の政治」を順にたどる流れ図が中身で、順を追って読むのがいちばん伝わる",
-      "sha256": "c6adaa1cf8fe437419d9f5d48f59d47544b6f48b24dd144e27db5cffafa2695a"
+      "sha256": "cebb02aff2a431ea0cc4a1223ea57d115daba8fa9a45d3106bb15e98b5d4c84e"
     },
     "jtk-16#4": {
       "decision": "visual",
@@ -5648,7 +5648,7 @@
     },
     "jtk-40#3": {
       "decision": "visual",
-      "sha256": "7211952bd8806230de1fafe76d51a945467bf19cb1592bc8ebe49a1580bad1df"
+      "sha256": "8241fb5eca3deda97c2067018daafdcaa6696347aac3a063214d62783002e3cb"
     },
     "jtk-40#4": {
       "decision": "text",
@@ -6122,7 +6122,7 @@
     },
     "phy-07#4": {
       "decision": "visual",
-      "sha256": "4227d142bfb72004a1251c3fcae87c4e1d81b4b721f10110665d2716f4f868d7"
+      "sha256": "670f0954329fd3fb269be7cf91c0e2ca1ae34057f20ea025754aa5462064ccbb"
     },
     "phy-07#5": {
       "decision": "visual",
@@ -6246,7 +6246,7 @@
     "phy-12#3": {
       "decision": "text",
       "reason": "「原子核と核分裂・原子力発電」は、問題を解く手順や移り変わりの順番を示す内容なので、流れ図で1段ずつ順に追うほうがわかりやすい",
-      "sha256": "31e0d31ad112eea13e5975d49244eb8d4c1922e1c315ccc53e37ac576e27a859"
+      "sha256": "be7cee1904bdb2c93d77c5ec964bf2e974f4352985ab91ced28d2517bd9e92e9"
     },
     "phy-12#4": {
       "decision": "text",
@@ -6911,7 +6911,7 @@
     },
     "sc1-07#2": {
       "decision": "visual",
-      "sha256": "35aa098f2af55882f4e6b37666e89467340a2d5a6aaff4f7c87f2d280e8d8561"
+      "sha256": "96dfad8db3509fcd2bc10fc18e03de4e193aa47ba9814dcda481db20dc21d380"
     },
     "sc1-07#3": {
       "decision": "visual",
@@ -7757,7 +7757,7 @@
       "sha256": "9c693a1f25e9705e87853b5726e92e2493e7e481a0864b45fce6d1c3bdafca05"
     },
     "chm-02-q09": {
-      "sha256": "3187fd2f7f764ff2e3fe7e272f3e2dbe96e530a485423ac2b9c39969c6973d9e"
+      "sha256": "39d8abd72b3784d93017128bb9c70b13d86eaa41dc20e0b7e45bb10bffb680e1"
     },
     "chm-02-q19": {
       "sha256": "976536eea1d2f60030a72b74a91cfd12f9da2b1faa2db4d705716ec6d83aed26"
@@ -7802,7 +7802,7 @@
       "sha256": "8214679f383971cae74f017d5125c6b08698986d41f4b4af90cca3e4b0a48d51"
     },
     "chm-07-q09": {
-      "sha256": "ce8edba433c2725903f26bb28e9a82bd38ae3cd1d759cac857a6dbdad89ed037"
+      "sha256": "d498ec68c97e56198724855f8ff156608ea200f4a45ce72afc905cc381073fc3"
     },
     "chm-07-q19": {
       "sha256": "874ba03418ad713c124011a582b68cd877f1330dee04903d6afe56d4fb9fcd4f"
@@ -8009,7 +8009,7 @@
       "sha256": "8511c65ee665e39e2dc687af0483757852c44208aa2497a3bd690416adc2329f"
     },
     "chm-29-q20": {
-      "sha256": "712332af4b5f6a96e42f94722d785968862fd52477746adb2898e632028014c9"
+      "sha256": "4ba1c6651ca7bd7607b6691b3751669a59eaaf46b69586e12238dbc72e0353ef"
     },
     "chm-29-q21": {
       "sha256": "17c3e13d5c657ddbefa508443a01f07a0c70f2a4282ada290b4f48656afdaa39"
@@ -8282,7 +8282,7 @@
       "sha256": "a9dd86d34fdd4c94189e45948feb236bafa052353e258673b9006328672f1dcd"
     },
     "civ-03-q47": {
-      "sha256": "d447e6930742488b0fa7769c9aacb0f6153fc01def04f2c0a3bd6723541dbb7f"
+      "sha256": "ec5d2df2259ce61b7db278b5059ab17b0de81ecce844bfad811323586181415a"
     },
     "civ-03-q48": {
       "sha256": "8921410d9bf32fc6041a837f9b24e90cba476023248b63c97806077baedee59e"
@@ -10088,7 +10088,7 @@
       "sha256": "ee37d25e659100a84814c3efa4cf82db69bb866658f40f2ee7d79431f2b23674"
     },
     "geo-03-q38": {
-      "sha256": "f076aab95e94b15f7f5fbcfe2f5cd9dc242ab42899a091cf98cb74d54d3265e7"
+      "sha256": "c99029f619880abb72c81fabcfc906b6395ad09d4e2444865a9f0dc8a87aaf17"
     },
     "geo-03-q39": {
       "sha256": "976f59d23a8d824d271a8f99452cbb3fb831a87b60b129f3d70fbd653d578de2"
@@ -10163,7 +10163,7 @@
       "sha256": "fe1df47b7e54d129cbf7954270d7382fda8a4fdab3da8f1e20f35bb3ee44cbee"
     },
     "geo-03-q63": {
-      "sha256": "0633a638fbd9ef3ea065b72ecbd1ddbb344d4700cedd1f8fb494a088a0f32698"
+      "sha256": "f978473859362c557ae2103f8695d7b323e6c246acc09b48b20ef6b5c591c04f"
     },
     "geo-03-q64": {
       "sha256": "3858e576447ab4f070fdb40fb78e04bb838f35e6cbc67b83fdf3d196c3ed0d2f"
@@ -10421,7 +10421,7 @@
       "sha256": "b0f21621d11460cee8d80e0712d1cc5c2a4328ef4d43d0d873d18ea7c2bb4e74"
     },
     "geo-05-q50": {
-      "sha256": "e45ba5e66141e15507946730c14b4ea543105d29961b15ce17499d7cdc8be76b"
+      "sha256": "9bb4f55cf94c38e0cf8cd79d5c6daf279bbb76e906e3d9d6e0036536eed30dc5"
     },
     "geo-05-q51": {
       "sha256": "5da27fa87bd6a3862f46b6da550bbfd31dfae01fe2fcaf378922b87edc0f87a1"
@@ -10535,7 +10535,7 @@
       "sha256": "c2101ce530e0b8e4792a785579794c2a7fa4ccbdf0e0e4502d88e72022dd5f36"
     },
     "geo-06-q19": {
-      "sha256": "d15cc4d413c53de89c80839eb9574b5730133b0c08858456697b458b8d2a18d8"
+      "sha256": "8ce49eb7d74a18be470188f94091726ca648a656cba3dac8f6ba0a791a191916"
     },
     "geo-06-q37": {
       "sha256": "fa46a6f12ed51c52a6aa1875087b1a9c7f7110f7d913ad39443e6e91fc21a323"
@@ -10601,7 +10601,7 @@
       "sha256": "3b8a7a0b48d1ad9f3ef1cfcaeebf3a79160abf827e7577948693d92cb470b421"
     },
     "geo-06-q58": {
-      "sha256": "150ca1181cb0071ee2b7ed47074b79169c580b805c4749ad56f259acff6fc4f5"
+      "sha256": "2f414c7b543ec125cf1b1a1e0b5a29604b2d72f2d0e5ba60e4df81471785cb0e"
     },
     "geo-06-q59": {
       "sha256": "5d028b00c8cd30d8c2eebe7567fc53f0a252a81e86033bcbe10ac42643f6aea4"
@@ -10616,7 +10616,7 @@
       "sha256": "86d90b5c277c5bedba3369bda96a468d6fb6707ede6ac115acd91a92ba69b3d4"
     },
     "geo-06-q63": {
-      "sha256": "dd39a8294e7d4b5db24b938e01f0b9d8ebe882d26b89d2dd79e4e6d8bc208fe2"
+      "sha256": "705475e3050b6747e65c9a875479b116fa2d2746cafcef9fb4b5d75ad94c5fd1"
     },
     "geo-06-q64": {
       "sha256": "a519ca5cbaf7dbe556defa1b3a96f6dd4235923ffa3592c59a1d1b4dd97374c4"
@@ -10679,7 +10679,7 @@
       "sha256": "918cc49f29261d7e12115724fc7981ba4e106780857f8ffce562eac173db7175"
     },
     "geo-06-q84": {
-      "sha256": "b76efeca521530b130e57f1b99ec3e3f3d2a45d3a31e91a06496d9431bd066d4"
+      "sha256": "e6d5706e1acb0172ee5937cfde40bad535ad990fb8b538a8ed395b533575f48e"
     },
     "geo-07-q15": {
       "sha256": "2f215789a1d45ced4924f5ab1baed9aa820ddc410ddeea27e44a7ad7ed2b3b05"
@@ -13190,10 +13190,10 @@
       "sha256": "0ae6bd961c2737b2190ab7592d1b574e0d61a3e58ee9d90b03f1314bd4fd6772"
     },
     "gtk-06-q17": {
-      "sha256": "d7dcdd02747ed414f38d93daf60b935cd61f3adef76b7bc121a76ba41267c048"
+      "sha256": "6928cf0a3c6ae572b7d4ff1a4135dbe5ff56685d7a9d3d5ddd06763488c103ea"
     },
     "gtk-06-q18": {
-      "sha256": "98a6a2e0db8d51a72aa3f40f6a290475cd48d1df29c1daf5e07e31b78ebfa9fd"
+      "sha256": "7765a08feb88131d74065daa7a562c2f0616648feb28abc6e1631788246f468b"
     },
     "gtk-06-q19": {
       "sha256": "956963aed7c9e820407a4613ac7e02e98de41e73bb516d99654b4a540e73d096"
@@ -13691,7 +13691,7 @@
       "sha256": "1b756e8a0ea4572b690ec322e10dec87d8fb74c17165ee028040f71a71e06008"
     },
     "gtk-22-q10": {
-      "sha256": "4565723a13c0e2b6b11bf929a74143895f77eb557d837b8bcb363e07cc6e931e"
+      "sha256": "5736ab63d9b0e35702964912973161d8827f6e3bb540cb90de577de857f4e7d0"
     },
     "gtk-22-q12": {
       "sha256": "4da2595f976c2849ffaed8d0b02c216c928e3c0e880189506c4532d19a4f1b10"
@@ -14471,7 +14471,7 @@
       "sha256": "a5adfb47e56faa120756a1354abe989e0310344113449e73b769a91ab65f03ee"
     },
     "his-05-q49": {
-      "sha256": "93c107130593419b9f6035a05cef99d3b36a2dcd740cb8ff5333c0e5f4ddb76c"
+      "sha256": "21446feb73e861ab0234516acd16aefbcdc664a09a760de4da95b16b52761b85"
     },
     "his-05-q50": {
       "sha256": "115d2608ad802205020ed35dde5c1dadc45d697fe0dc711ab32d45606ef55742"
@@ -14486,16 +14486,16 @@
       "sha256": "14eacd24074df3f615131793228b4cc99b89fb94096fca1e8785e7d46b82b1a3"
     },
     "his-05-q54": {
-      "sha256": "c6c1819bd6dc924ae29759c8e746a1d14d95ec85be2b320120b53d8fca932335"
+      "sha256": "a545378b4e0a5313a54c572cb2119cc4cdb94ccd38a6fb48d067ba8b00187d4b"
     },
     "his-05-q55": {
       "sha256": "29dfdb745542bbe766c34def33753861d816df35ae473ea69ca833722e000f90"
     },
     "his-05-q56": {
-      "sha256": "12d77fae2dd3add88792ce134c3912415e0ce6707241e1c3745e649adb2b30d1"
+      "sha256": "01f01d166914ae9fbc7f3ecffe1ccf1a401f99f69e9403fcb1d263569c43bcf2"
     },
     "his-05-q57": {
-      "sha256": "3a17873169072ed059108de50b36f67d8057e9d2e21e9c92dcb5d50c13556a37"
+      "sha256": "b1f051e9992c53def6a2c20a442ab4023f6e8d0d321cb216f92e81cf4fbe1802"
     },
     "his-05-q58": {
       "sha256": "8f11e25c3b9f5477d07d3cec91e64dd416ff8a548f0499384a8109f019f169ff"
@@ -14600,13 +14600,13 @@
       "sha256": "99dbabad2fc903378ae157492bdcfc40e010ac8bb2f80737659f88c5b9e9d833"
     },
     "his-06-q56": {
-      "sha256": "ea9b33bf4f04f31ad179c52acc722d278d26cb7b98e7cd7327ca68aa8307d5a4"
+      "sha256": "4c275f42c2f52636012456574cf5507c4d14f1f307dde4670fb36d23d9844de7"
     },
     "his-06-q57": {
       "sha256": "99557376a6b2f500e5cb8af31e4775fa298741e863aa750994a73a675b1d1b68"
     },
     "his-06-q58": {
-      "sha256": "fb55b217f28a2510dbee86e9184c43b5c358b7469d3d0f2060085f8d916debff"
+      "sha256": "34aedf30c58e63b726e82ba276e6d639146b1a19698633992448398f5e671b00"
     },
     "his-06-q59": {
       "sha256": "26ef2ab6d645c2beae34d4fcc04c1513da3e10adc87e3b4570250433640f8e0c"
@@ -14621,7 +14621,7 @@
       "sha256": "825f3095cbce94ea3daf60deeb1fae8ec9d0e228468f88d80c8bed06fa01ed8d"
     },
     "his-06-q63": {
-      "sha256": "2f1e4326c62bc5eda981066e51144f3e7a75bd0d71fdb5a039ff44ead7ed13d4"
+      "sha256": "4f98d48eb7ea0cc3f37b7b76033d396147c305734cc8c810ff89f311aec3fe83"
     },
     "his-06-q64": {
       "sha256": "fe2070082f3bccadded8a04f1399c054d3a0b09696794701a48f9cc80974a7bd"
@@ -14693,7 +14693,7 @@
       "sha256": "cb36fd4708c69a5bcfa1ccf1b3ac84db1d60ce7af70d04c6223e99f2cd4e02c0"
     },
     "his-07-q54": {
-      "sha256": "24c66822fc88d9baf0868c7b0446fb70c202c632da0f412494c006fe1f486216"
+      "sha256": "15b077f84425ae20a64992cf6bab50373ce88f28c626cdc8ffcbda9e3dca84a8"
     },
     "his-07-q55": {
       "sha256": "a863a5e5332e94b157fc36db56e3b8acf8b625ba56d4e2e7c483de7a53088c1b"
@@ -14702,7 +14702,7 @@
       "sha256": "e7d380d52fdfabe16ad6e2201c8219dacd09dcd4e63ad6fadf9aa877c78128a3"
     },
     "his-07-q57": {
-      "sha256": "88e8f6cfa543f3cf76690b73521686611969c126b837e7d416613386b4a98611"
+      "sha256": "593d88b963081d44422960be1862bc94afe635a5ab605349ec3a3579bf3de465"
     },
     "his-07-q58": {
       "sha256": "2ee3675934a14bb4b1b794dc61a3a55331b943710d392104b9107f59b7e9b2bc"
@@ -14711,7 +14711,7 @@
       "sha256": "cb1be957f45b2b090d57bc316958f7a60f33e18ba9c642121c945ee15ef9c6f8"
     },
     "his-07-q60": {
-      "sha256": "695ba92a3cd0d91f8b1d780a8b667c08113cb0bf4e41199f39d4df40b4efb846"
+      "sha256": "b8fa8c359cad58edf8de239aaac2a42328dd63a46572cb1d1c4ac1f36eb96244"
     },
     "his-07-q61": {
       "sha256": "527d715541a3649863a2e6ab5ef126ab201db184ff53b11f9ce708febf7f753b"
@@ -15104,7 +15104,7 @@
       "sha256": "89c0ac33b94e4a0e9bcbd74d7882731388afab8be38e8e13692299acd84b234f"
     },
     "his-11-q57": {
-      "sha256": "d1851a4f93ed590f80f4d4da2ca7ecb268cd3867bf7824d48d8d640020a3f7c1"
+      "sha256": "6206ffe2649cdf1f7e0cfa887d1acf74ebc494733a21ace8ee512f3416d0d6ee"
     },
     "his-11-q58": {
       "sha256": "3a14e6f399737cf979493f296ce6b7ea0c927bc504dd6d86540bdb0ce5106af4"
@@ -15119,7 +15119,7 @@
       "sha256": "4a031e9308c5bdec8bdebc1668e74596b8215bb0ed2fc86ac9569f32ec300cc4"
     },
     "his-11-q62": {
-      "sha256": "73fcc12a5ec4495a84791fac7121cfc01b73ee32934c29b29bba711e017d538c"
+      "sha256": "85a52275b8e6e07112d34ed1122c076aae447d56114f4efdcf42e20f651e4e36"
     },
     "his-11-q63": {
       "sha256": "3f94bc56d74203e9d9abfc51bb44e38b69a320412a06286166acc056bdeebb98"
@@ -15194,7 +15194,7 @@
       "sha256": "7212157fbd5fb2817ece40aed4c8c5799c4234a51b4a5ef5278aa8d505eb1af7"
     },
     "his-12-q55": {
-      "sha256": "e35507eee90f2c7b08602747f57e56eced8ff61a8010ef5e1ea067fb08d5a6a3"
+      "sha256": "dad7036b87f9e036dced44ed36925f7aa73312dc9d67d4473ab6d5970df874dd"
     },
     "his-12-q56": {
       "sha256": "9c5ddb021c6d494befb6f184dc0ae717698cfe1183af61cad83ec16d9b60eb35"
@@ -15302,7 +15302,7 @@
       "sha256": "d3d29e9975077455edb5f434d3d795ef649323317fe291009e123e99f7e770e1"
     },
     "his-13-q57": {
-      "sha256": "f2e7b3d7a7ea6b24207bc046e811d4bcff52fa4b2990845bbd68f1c8f4baf5ec"
+      "sha256": "9530535da02c1b0cde3f671a203c0aef1f10f88ba8f3a71e4099cc880c89a276"
     },
     "his-13-q58": {
       "sha256": "a47decd2c838cb37f7ff6d909e143e794e1b1786ccee76089bba25b758e7539e"
@@ -15311,16 +15311,16 @@
       "sha256": "b262d22ea04bde5f85ea5630ce97f516f2d4781d36dfe768bceb0e94200222c2"
     },
     "his-13-q60": {
-      "sha256": "4f38069d3a67687cc6fee504a79d0a2d4ed3d1688ceab3b56ed703e2fdeee263"
+      "sha256": "00e46c7464ef770023fb3a215455d6fb31a7fb7b132aecfd1e2d5d8fe17b6e0f"
     },
     "his-13-q61": {
-      "sha256": "56f1948117c4f0c4f63a36f7d84b1083402063d655c71144074eb451b7abd4a2"
+      "sha256": "20e17fbd0262464c757aad1e061abd7e5cdeae4d390e57bfb640acfe5846f069"
     },
     "his-13-q62": {
-      "sha256": "a398c805e12fa4d8e5534f7f8ac9897fd8b8566d5f1bc495bccc7ec91670469a"
+      "sha256": "df16303042270d19e748c09a9fa400cc5eb8395b4994a87244ab3f0cc919d52f"
     },
     "his-13-q63": {
-      "sha256": "ce2a4afcf88c4835a902a6485648c69ad10751b925b37462063bf6d796967489"
+      "sha256": "ed5e459874af45a306bb1813a460e9943a37b5b0164da731c91c323508950e8c"
     },
     "his-13-q64": {
       "sha256": "77d478342f704e3cc15b49f29b16b3c0658cc8b3deb22d9da85cc65fae4b5c37"
@@ -15476,7 +15476,7 @@
       "sha256": "6a39a556a045e860392ceae21355358732bbae7a8dcbde7606554a9df28cd156"
     },
     "his-15-q48": {
-      "sha256": "eb10dbe09d1c0cefc6addff7ebd5c8a2c9585f0659670b4b39a35204d989417f"
+      "sha256": "623f881e386f680e4a7bb85fcb3a85db1e262c52ff0a61fc99ea2e78a861881f"
     },
     "his-15-q49": {
       "sha256": "18358476a58f4a469b94ac964c1efe951829803a8b0da1e707d19cf40fadf067"
@@ -15500,13 +15500,13 @@
       "sha256": "61212747cbe82e7b6e80295a45cd288d9a7d16dfd7edfbfef57d66430d271c44"
     },
     "his-15-q56": {
-      "sha256": "6c19b711fdbe473d1845ae8c28829272afeb1995a7913f0f8a5a4967e16c6f7b"
+      "sha256": "930d82ad2ce86d71d246791177581aded0c76f7242676f9cdf9e3e10abd1552a"
     },
     "his-15-q57": {
       "sha256": "bc62e08a25c22202bb9e445b5e73f591d191e5b1256a1a0fc7afce06d8c535b0"
     },
     "his-15-q58": {
-      "sha256": "ccff9535d5151cf67be1ab6fdcb53e3047df53ab53ac9fb55fa8342c091b3e95"
+      "sha256": "879e0a225d51473d672f6660f394bc84cb6b0e36cf43f47a6fafef7f27ca2c42"
     },
     "his-15-q59": {
       "sha256": "d2a91b829a3efd1e2c8240487115ad38268e4ca3d40fdfe42591771fbf5d6130"
@@ -15605,13 +15605,13 @@
       "sha256": "c9902f5b2830cb1fdb5939a0269fb844b268e9d7f1fd28aed653ee01471ab97b"
     },
     "his-16-q59": {
-      "sha256": "8e27544e285d79fbd067c93c653723c63c29e5f78ad1bf4a18224f206af5bb92"
+      "sha256": "229fdad3cfd4780682b0ae8da057b441cba08cca51cf920f17d4fca9dffb5487"
     },
     "his-16-q60": {
-      "sha256": "9e8a9e013ebbc81cf3f247bacc3267034dfcb9805759540ddfbe97e6e70f135b"
+      "sha256": "c6056b29861931bb53083dda838aca00498db5ef331e382f0abe81e0d195e753"
     },
     "his-16-q61": {
-      "sha256": "2187266233567e953ecce5cf088eb3121acc758397409b51bd77f3c8ea70b276"
+      "sha256": "216884668c0bd377c014a5d162bcedca5a42febf1ce3fa5d53e565d9ebccc139"
     },
     "his-16-q62": {
       "sha256": "5c188181ab2698c93dcff0ca01b106cc68c57ca13c3beaf431e680737b8e6841"
@@ -15713,10 +15713,10 @@
       "sha256": "d07ab1f9862d7181e7f1a0e85f08899c8166c68472412d6c806875993b9d5c6f"
     },
     "his-17-q62": {
-      "sha256": "b49bb1f5986a78fc18650cf2820cdd558f952aefb5ed08cce38fb55524def923"
+      "sha256": "ad094709b30b998215a1e533c74028ab6eb31aca1187d338ed1054e261ccf036"
     },
     "his-17-q63": {
-      "sha256": "c7d709c7a3e752096985e8a2b31448c6536a062293cd0dc3fa8ca50427850e20"
+      "sha256": "a432ae7621f7a53f68cfd3fc237b48868099f66920d840255ea5ca88f61fdbea"
     },
     "his-17-q64": {
       "sha256": "750cd75cf4659b7287356f688851cdeb278b24b66fd76b0c38d0c4b2cb488a7d"
@@ -15896,13 +15896,13 @@
       "sha256": "4ff9cff0272bebb93b445e4467b7775942660232e39fb3b2c34509cc22dee4bb"
     },
     "his-19-q57": {
-      "sha256": "ca0fbb18f2da63890c72c5133fa5ecc5d351a21d35d6660b22c15685924a85ed"
+      "sha256": "09379004a620be52c881f823d266b5de73bb869e8f74370dea9c737bb190293a"
     },
     "his-19-q58": {
       "sha256": "2f341b19ed3077ca28b03b81a5401b6e70faef1b2d5039fd3f5cf41bc265a29f"
     },
     "his-19-q59": {
-      "sha256": "8a969973a7b576ac4797c5f7d8ed6ccac9f7f6d555423e982c515930f1db4aa0"
+      "sha256": "1a90fe082bb12a605b176621b280b6738d3bb3ed5114f72f24db6fd16dfc7ae5"
     },
     "his-19-q60": {
       "sha256": "a05fb836bb08f0e92c1b666fe17348d0277da9001adfc50e1f95899737018726"
@@ -15992,7 +15992,7 @@
       "sha256": "75cc7cd0e069d232cdae55d3d13ca3fa4d7165a96fc328cb1f092230640bbc43"
     },
     "his-20-q56": {
-      "sha256": "2c1b4666dafa29c3990f83a2caa4001ff6ad96ea1ef3feb16dbb8e0f2b830083"
+      "sha256": "9f3c285c30c0499321b3d7c819386ef038187aa469c73706a4021d12e98c365f"
     },
     "his-20-q57": {
       "sha256": "f381e3fe09da5d5b1cd7ff263a9d5290e275f9c9d09b8a1fc6c569c3c3d00c87"
@@ -16004,7 +16004,7 @@
       "sha256": "cf35f0bb7983c17a15dfaf3794c51ad36a0fd8fa3cf86094426e2f5c5a63099a"
     },
     "his-20-q60": {
-      "sha256": "607e7e6c3ae47313f517c569f25270e97f51c3be066a0f6bcb267808678b533d"
+      "sha256": "01ce34f40b6b116a83036943deb191fe5a288363fda9e858914e2f9193311319"
     },
     "his-20-q61": {
       "sha256": "de77d1ca64f1356f0c9954c8c822e10eb9c8e0b01da1baf7a4170b215fce8bb5"
@@ -16013,7 +16013,7 @@
       "sha256": "04024ec2801364a4138d6723075c59cca0695040447f8acff1f79416ac35b01e"
     },
     "his-20-q63": {
-      "sha256": "727d84524aa1fd1d7050a8db4608599615924f73d69e8c2b115150d31adb5fd8"
+      "sha256": "cedbe3a324deb43083793eb28d9c25e23006e41c42e4e117fada3d9d2b060035"
     },
     "his-20-q64": {
       "sha256": "90cfa8cbc1b533cf886c408407b1c5cfd3812220ef4840b216ac4a57d5682de3"
@@ -16952,7 +16952,7 @@
       "sha256": "4f9e76883fc321ae560a9c21c2f306ae71f2353735da439984fcde0d652355ab"
     },
     "hso-29-q07": {
-      "sha256": "0a669f7d065f6151bddb07f4653b313bca42e8624dd2e882379ac586dd64c9c8"
+      "sha256": "3f5422c0a24361518ea4467411a7034e307154b41fc73bc074def9456eb68376"
     },
     "hso-29-q13": {
       "sha256": "344e2b0962f5bd85cc3a4d6e73648fa1d950e50c680ac9799f20c1cc8723a561"
@@ -17468,7 +17468,7 @@
       "sha256": "4c72b7e1abaac38dbcd07902d619079f8e18dfedac87abd09c6f866cc17d75a4"
     },
     "jtk-09-q10": {
-      "sha256": "bad1780dbc338167a36d18c615241ee2bbce98675653b94be853cf3146a8079a"
+      "sha256": "caff2a661fc431d07321dfc3346f13cda8ed3673b2ba46df76c73a38f20db5a6"
     },
     "jtk-09-q13": {
       "sha256": "cc5bbf6eec7fac84acba03e137d9ef01b7e3103c2c8f40216a264cfee2f283f4"
@@ -18806,7 +18806,7 @@
       "sha256": "40dfccab65823b6d606b93aabe6db3ca2b2920a3bf874648dac38d1fa16b6e3b"
     },
     "phy-07-q10": {
-      "sha256": "9b4846e4bdd1f41f39a68d70028c868b505b6cd90bd92471b88192ce1e9be7d5"
+      "sha256": "6492d0e8fb55e54f5ccf3a5a22101f4744a57622f60a96ac3d9c74785005a998"
     },
     "phy-07-q19": {
       "sha256": "16a7462cc5b155eb4ead1e17006d0668bc0674985a82a647ca36189dff03223d"
@@ -20814,8 +20814,9 @@
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "chm-02#4 図 −20℃の氷を一定の割合で加熱したときの温度（1気圧・例の時間）": {
-      "sha256": "cdcca95f9fde7501bf59d5af7ef032af1a62444d66728f9a28839cb32087cb84",
-      "illustrative": "物理・化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）。氷の比熱（約2.1J/(g·K)）は水（4.2J/(g·K)）の約半分なので、一定の割合で加熱すると氷の区間のほうが水の区間より温度が速く上がるように時刻を決めた（2026-12-05 に直した）"
+      "sha256": "b8970bc82d482eab9f01074b5d6b5a71ed6be5abc183e51c9156bfcd739de9a7",
+      "checked": "1gあたり、氷の比熱2.1J/(g·K)で42J・融解熱334J・水420J・蒸発熱2257J・水蒸気の約40J の熱量の比（およそ1：8：10：54：1）と、時間の区切り（1・9・19・73・74分）が合うことを確かめた",
+      "illustrative": "一定の割合で加熱したときの熱量の比に合わせて作った例の時間（実際の測定や統計ではない）。氷の融解より水の蒸発に多くの熱が要ることが、平らな区間の長さで分かるようにした（2026-12-27 に直した）"
     },
     "chm-03#6 図 塩素の同位体の存在比": {
       "sha256": "df08453ecf7d3b18905ca4747b44e58a7aa8cfe7607723465d91f963d8201a93",
@@ -20862,8 +20863,9 @@
       "illustrative": "結合エネルギーの代表値（H−H 436、Cl−Cl 243、H−Cl 432、O＝O 498、O−H 463、N≡N 945 kJ/mol など）を丸めた値の図"
     },
     "chm-02-q09 加熱した時間と温度（1気圧）": {
-      "sha256": "65e7f64ee7e39432776e366f755c4b75e22ddb25e1726b4657b17154c8a7b86c",
-      "illustrative": "物理・化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）。氷の比熱（約2.1J/(g·K)）は水（4.2J/(g·K)）の約半分なので、一定の割合で加熱すると氷の区間のほうが水の区間より温度が速く上がるように時刻を決めた（2026-12-05 に直した）"
+      "sha256": "8e7bc35f801118a82cb3ce72e20a7f2c6e06a60a12b0ff2c9284f64b52d60e00",
+      "checked": "1gあたり、氷の比熱2.1J/(g·K)で42J・融解熱334J・水420J・蒸発熱2257J・水蒸気の約40J の熱量の比（およそ1：8：10：54：1）と、時間の区切り（1・9・19・73・74分）が合うことを確かめた",
+      "illustrative": "一定の割合で加熱したときの熱量の比に合わせて作った例の時間（実際の測定や統計ではない）。氷の融解より水の蒸発に多くの熱が要ることが、平らな区間の長さで分かるようにした（2026-12-27 に直した）"
     },
     "chm-04-q09 イオン化エネルギーと原子番号": {
       "sha256": "6ff882e2edd96dde40e855e9cc2d82e1a6513a4f06986a9f5bf89921da6e2bcf",
@@ -21310,8 +21312,9 @@
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-07#4 図 −20℃の氷を一定の割合で加熱したときの温度（1気圧・例の時間）": {
-      "sha256": "5a927ebd1d0a99cabcb9d82b6b33bce64725205051a8fe04b98e9906d4f66e8c",
-      "illustrative": "物理・化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）。氷の比熱（約2.1J/(g·K)）は水（4.2J/(g·K)）の約半分なので、一定の割合で加熱すると氷の区間のほうが水の区間より温度が速く上がるように時刻を決めた（2026-12-05 に直した）"
+      "sha256": "ef53f62d566eef6fec06afa0162bff2448d9f5a744bd891dc4652b103cf5e9ef",
+      "checked": "1gあたり、氷の比熱2.1J/(g·K)で42J・融解熱334J・水420J・蒸発熱2257J・水蒸気の約40J の熱量の比（およそ1：8：10：54：1）と、時間の区切り（1・9・19・73・74分）が合うことを確かめた",
+      "illustrative": "一定の割合で加熱したときの熱量の比に合わせて作った例の時間（実際の測定や統計ではない）。氷の融解より水の蒸発に多くの熱が要ることが、平らな区間の長さで分かるようにした（2026-12-27 に直した）"
     },
     "phy-08#2 図1 y-xグラフ（ある時刻の波形）": {
       "sha256": "b18fc9014fc53013a0a12cd97724fa294fe3c41fa2064d2dcd4d35062d96744c",
@@ -21567,8 +21570,9 @@
       "illustrative": "物理の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）で、グラフの形と読み方を示すための図"
     },
     "phy-07-q10 加熱した時間と温度（1気圧）": {
-      "sha256": "43beaf7a3e5521ec061b386fe00289285836b90cbaa493098d6b3d3276471ebf",
-      "illustrative": "物理・化学の式や本文の説明に合うように作った例の数値（実際の測定や統計ではない）。氷の比熱（約2.1J/(g·K)）は水（4.2J/(g·K)）の約半分なので、一定の割合で加熱すると氷の区間のほうが水の区間より温度が速く上がるように時刻を決めた（2026-12-05 に直した）"
+      "sha256": "7efcf6f4cc4d07eba8b64c84ec49b96dd8d8d1f57be0faaf6fb333c3e18f3cf8",
+      "checked": "1gあたり、氷の比熱2.1J/(g·K)で42J・融解熱334J・水420J・蒸発熱2257J・水蒸気の約40J の熱量の比（およそ1：8：10：54：1）と、時間の区切り（1・9・19・73・74分）が合うことを確かめた",
+      "illustrative": "一定の割合で加熱したときの熱量の比に合わせて作った例の時間（実際の測定や統計ではない）。氷の融解より水の蒸発に多くの熱が要ることが、平らな区間の長さで分かるようにした（2026-12-27 に直した）"
     },
     "phy-07-q20 湯と水の温度の変化（模式図）": {
       "sha256": "a23d60f09b3821d3a789c5db555e224a6b7bdd2576dc8d9b319ae4e72a488a1c",

@@ -238,7 +238,7 @@ export const CLARITY_FIX_TABLE = Object.freeze({
   // 蘇我氏と物部氏：はみ出す文字を2行に
   'jtk-04-p2': { from: '1af1bc42256f2', fix: (figure) => ({ ...figure, nodes: figure.nodes.map((node) => (node.id === 'soga' ? { ...node, sub: '仏教を受け入れる。\n渡来人と結ぶ', h: 64 } : node.id === 'mononobe' ? { ...node, sub: '伝統的な神の\n祭りを重んじる', h: 64 } : node)) }) },
   // 外戚として権力をにぎる：箱を離して「后にする」の矢印を見えるように
-  ...Object.fromEntries([['jtk-09-p3', '18504b81f3408e'], ['jtk-09-q10', '7fdfb6b9f3c03']].map(([where, from]) => [where, { from, fix: (figure) => ({ ...figure, height: 230, nodes: figure.nodes.map((node) => ({ michinaga: { ...node, x: 55, w: 96 }, daughter: { ...node, x: 245, w: 96 }, emperor: { ...node, x: 245, y: 180, w: 100 }, power: { ...node, x: 55, y: 180, w: 100 } })[node.id]), edges: figure.edges.map((edge) => (edge.text === '后にする' ? { ...edge, shift: -12 } : edge.text === '子が即位' ? { ...edge, anchor: 'start', shift: 8 } : edge)) }) }])),
+  ...Object.fromEntries([['jtk-09-p3', '1850d0f876d5b2'], ['jtk-09-q10', 'c0debc1251956']].map(([where, from]) => [where, { from, fix: (figure) => ({ ...figure, height: 230, nodes: figure.nodes.map((node) => ({ michinaga: { ...node, x: 55, w: 96 }, daughter: { ...node, x: 245, w: 96 }, emperor: { ...node, x: 245, y: 180, w: 100 }, power: { ...node, x: 55, y: 180, w: 100 } })[node.id]), edges: figure.edges.map((edge) => (edge.text === '后にする' ? { ...edge, shift: -12 } : edge.text === '子が即位' ? { ...edge, anchor: 'start', shift: 8 } : edge)) }) }])),
   // 本地垂迹説：箱を離して「姿を変えて現れる」の矢印を見えるように
   'jtk-10-p5': { from: '11c479929f57bc', fix: (figure) => ({ ...figure, height: 210, nodes: figure.nodes.map((node) => ({ buddha: { ...node, x: 55, w: 96 }, kami: { ...node, x: 245, w: 96 }, people: { ...node, x: 245, y: 170, w: 110 } })[node.id]), edges: [{ from: 'buddha', to: 'kami', text: '姿を変えて現れる', shift: -12, size: 9 }, { from: 'kami', to: 'people' }] }) },
   // 院政：「院宣・下文」の文字を矢印の横へ
@@ -640,8 +640,8 @@ export const CLARITY_FIX_TABLE = Object.freeze({
   // 気温と湿度：湿度を右の縦軸で読む
   'sc2-10-q08': { from: '1e6f1ab994de25', fix: (figure) => ({ ...rightAxis('気温（℃）', { label: '湿度（％）', min: 0, max: 100, step: 20 })(figure), y: { label: '気温（℃）', min: 0, max: 25, step: 5 } }) },
   // 氷の加熱：重なって「01」と読めた目もり「0」「1」を分け、1分の所は点線と文字で示す
-  'phy-07-p4': { from: '16fcac70f823d0', fix: (figure) => ({ ...figure, x: { ...figure.x, ticks: [0, 9, 19, 49] }, marks: [...(figure.marks ?? []), { x: 1, text: '1分' }] }) },
-  'phy-07-q10': { from: '7d9e7ecd74b5a', fix: (figure) => ({ ...figure, x: { ...figure.x, ticks: [0, 9, 19, 49] }, marks: [...(figure.marks ?? []), { x: 1, text: '1分' }] }) },
+  'phy-07-p4': { from: '15c59054596bc6', fix: (figure) => ({ ...figure, x: { ...figure.x, ticks: [0, 9, 19, 73] }, marks: [...(figure.marks ?? []), { x: 1, text: '1分' }] }) },
+  'phy-07-q10': { from: '164697700e700a', fix: (figure) => ({ ...figure, x: { ...figure.x, ticks: [0, 9, 19, 73] }, marks: [...(figure.marks ?? []), { x: 1, text: '1分' }] }) },
   // 斜方投射の軌道：5点の三角形を、y ＝ x − x²/40 の放物線に（最高点 x＝20m・高さ10m、到達距離40m は同じ）
   'phy-13-q19': { from: '7bf5886ff17fe', fix: (figure) => ({ ...figure, series: [{ ...figure.series[0], points: range(0, 40, 1).map((x) => [x, round3(x - (x * x) / 40)]) }], notes: [{ x: 20, y: 11, text: '最高点' }] }) },
   // p-V グラフ：題の「色の部分の面積が仕事」の色の部分（長方形）をぬる

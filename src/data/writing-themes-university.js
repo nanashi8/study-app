@@ -571,7 +571,7 @@ export const UNIVERSITY_WRITING_THEMES = [
           second: 'slurping has [practical benefits] that people from abroad may not know about',
           addition: 'slurping has [practical benefits] that people from abroad may not know about',
         }, 'notDetail', null, 'wg_signpost'),
-        option('[most foreigners]', '多くの外国人は気にしない', 'who choose a ramen shop が foreigners を説明する。this custom は「この習慣」。', {
+        option('[most foreigners]', 'ラーメン店に来る外国人の多くはこの習慣を知っている', 'who choose a ramen shop が foreigners を説明する。this custom は「この習慣」。', {
           second: '[most foreigners] who choose a ramen shop already know this custom',
           addition: '[most foreigners] who choose a ramen shop already know this custom',
         }, 'notDetail2', null, 'wg_relative_clause'),
@@ -1998,7 +1998,7 @@ export const UNIVERSITY_WRITING_THEMES = [
           subject: 'When she was sixty, she lost [her husband] {to a sudden illness} and {had to} {live alone}',
           sadly: 'when she was sixty, she lost [her husband] {to a sudden illness} and {had to} {live alone}',
         }, 'grand3', null, 'wg_have_to'),
-        option('[her house]', '台風で家を失った', 'the things she owned で「彼女が持っていた物」。she owned が things を説明する。', {
+        option('[her house]', '台風で家を失った', 'the things she had owned で「彼女が持っていた物」。she had owned が things を説明する。', {
           subject: 'When she was sixty, {a typhoon destroyed} [her house] and {most of the things} {she had owned} {for decades}',
           sadly: 'when she was sixty, {a typhoon destroyed} [her house] and {most of the things} {she had owned} {for decades}',
         }, 'grand3', null, 'wg_contact_clause'),
@@ -2243,7 +2243,7 @@ export const UNIVERSITY_WRITING_THEMES = [
         FOR_EXAMPLE,
         FOR_INSTANCE,
       ], [
-        option('[turnout]', '若者の投票率は高齢者の半分ほどのこともある', 'that of A は前の名詞（turnout）のくり返しを避ける形。far は比較級を強める。', {
+        option('[turnout]', '20代の投票率は60代よりずっと低いことが多い', 'that of A は前の名詞（turnout）のくり返しを避ける形。far は比較級を強める。', {
           example: '{the voter} [turnout] {of people} {in their twenties} is often {far lower than} {that of people} {in their sixties}',
           instance: '{the voter} [turnout] {of people} {in their twenties} is often {far lower than} {that of people} {in their sixties}',
         }, { summary: 'v3', explain: 'v1' }, null, 'wg_that_of'),
@@ -2334,12 +2334,12 @@ export const UNIVERSITY_WRITING_THEMES = [
     plans: [
       plan('始めるもの→必要な理由1→必要な理由2→活動→くふう→よさ→結論', '必要な理由と活動を書き、問題を防ぐくふうのあとによさを示して結ぶ', ['kind', 'need1', 'need2', 'activity', 'idea', 'merit', 'close'], [
         'If I could start an NPO, I would create one that matches elderly people living alone with university students who need cheap housing. In many Japanese cities, the number of older people living by themselves is increasing, and some of them rarely talk to anyone for days. At the same time, students who move to cities often struggle with high rents and living costs. My NPO would connect these two groups. A student would live in a spare room for a low rent and, in return, spend time with the owner by eating dinner together. The NPO would carefully interview both sides and visit regularly to prevent problems. This idea solves two problems at once without large costs for local governments. In conclusion, I believe this NPO is needed because it turns loneliness and high rents into a chance for mutual support.',
-        'Suppose I could start an NPO, I would create one that matches elderly people living alone with university students who need cheap housing. First, many older people who live alone feel lonely and find it hard to ask for help. Meanwhile, many students work at part-time jobs to pay their rent and have little time to study. Specifically, my NPO would connect these two groups. Students would visit older people once a week as talk partners and receive help with their rent from the NPO in return. Also, before they start, both sides would sign a contract that lists clear rules. It makes good use of empty rooms that already exist. In short, an NPO that brings different generations together is needed in our aging society.',
+        'Suppose I could start an NPO, I would create one that matches elderly people living alone with university students who need cheap housing. First, many older people who live alone feel lonely and find it hard to ask for help. Meanwhile, many students work at part-time jobs to pay their rent and have little time to study. Specifically, my NPO would connect these two groups. Students would visit older people once a week as talk partners and receive help with their rent from the NPO in return. Also, before they start, both sides would sign a contract that lists clear rules. It makes good use of local resources that already exist. In short, an NPO that brings different generations together is needed in our aging society.',
         'If I could start a business, I would create a service that delivers vegetables from local farms to school kitchens. Many farmers cannot sell vegetables that are slightly damaged or the wrong shape, so a lot of good food is thrown away. At the same time, many children do not know where their food comes from or who grows it. My company would buy these vegetables at a fair price from nearby farms and deliver them to schools every morning. Farmers would also visit classrooms to talk about how they grow the vegetables in each season. This business would solve several problems at once while keeping costs low for schools and families. In conclusion, I believe this business is needed because it supports the community as a whole, from farms to classrooms.',
       ]),
       plan('始めるもの→必要な理由1→必要な理由2→活動→よさ→くふう→結論', '活動のよさを先に示し、最後に問題を防ぐくふうを書いてから結ぶ', ['kind', 'need1', 'need2', 'activity', 'merit', 'idea', 'close'], [
         'If I could start an NPO, I would create one that matches elderly people living alone with university students who need cheap housing. In many Japanese cities, the number of older people living by themselves is increasing, and some of them rarely talk to anyone for days. At the same time, students who move to cities often struggle with high rents and living costs. My NPO would connect these two groups. A student would live in a spare room for a low rent and, in return, spend time with the owner by eating dinner together. This idea solves two problems at once without large costs for local governments. The NPO would carefully interview both sides and visit regularly to prevent problems. In conclusion, I believe this NPO is needed because it turns loneliness and high rents into a chance for mutual support.',
-        'Suppose I could start an NPO, I would create one that matches elderly people living alone with university students who need cheap housing. First, many older people who live alone feel lonely and find it hard to ask for help. Meanwhile, many students work at part-time jobs to pay their rent and have little time to study. Specifically, my NPO would connect these two groups. Students would visit older people once a week as talk partners and receive help with their rent from the NPO in return. Also, it makes good use of empty rooms that already exist. Before they start, both sides would sign a contract that lists clear rules. In short, an NPO that brings different generations together is needed in our aging society.',
+        'Suppose I could start an NPO, I would create one that matches elderly people living alone with university students who need cheap housing. First, many older people who live alone feel lonely and find it hard to ask for help. Meanwhile, many students work at part-time jobs to pay their rent and have little time to study. Specifically, my NPO would connect these two groups. Students would visit older people once a week as talk partners and receive help with their rent from the NPO in return. Also, it makes good use of local resources that already exist. Before they start, both sides would sign a contract that lists clear rules. In short, an NPO that brings different generations together is needed in our aging society.',
         'If I could start a business, I would create a service that delivers vegetables from local farms to school kitchens. Many farmers cannot sell vegetables that are slightly damaged or the wrong shape, so a lot of good food is thrown away. At the same time, many children do not know where their food comes from or who grows it. My company would buy these vegetables at a fair price from nearby farms and deliver them to schools every morning. This business would solve several problems at once while keeping costs low for schools and families. Farmers would also visit classrooms to talk about how they grow the vegetables in each season. In conclusion, I believe this business is needed because it supports the community as a whole, from farms to classrooms.',
       ]),
     ],
@@ -2388,7 +2388,7 @@ export const UNIVERSITY_WRITING_THEMES = [
         SUBJECT('My NPO would ...（主語から書き出す）', '自分の団体を主語にして、would で活動を言う', 'wg_would'),
         expr('specifically', 'Specifically,', 'Specifically, ＋文', '「具体的には」と、活動の中身を示す', 'wg_would'),
       ], [
-        option('[a spare room]', '学生が空き部屋に安く住み、代わりに家主と時間を過ごす', 'in return は「お返しに」。by eating ... or helping ... で「〜することによって」。', {
+        option('[a spare room]', '学生が空き部屋に安く住み、代わりに家主と時間を過ごす', 'in return は「お返しに」。by eating ... で「〜することによって」。', {
           subject: '{My NPO would connect these two groups.} {A student would live} {in} [a spare room] {for a low rent} and, {in return,} {spend time} {with the owner} {by eating dinner together}',
           specifically: '{my NPO would connect these two groups.} {A student would live} {in} [a spare room] {for a low rent} and, {in return,} {spend time} {with the owner} {by eating dinner together}',
         }, { idea: 'npo4', merit: 'npo5' }, null, 'wg_by_ing'),
@@ -2418,9 +2418,9 @@ export const UNIVERSITY_WRITING_THEMES = [
           subject: 'This idea solves [two problems] at once without large costs {for local governments}',
           also: 'this idea solves [two problems] at once without large costs {for local governments}',
         }, { close: 'npoEnd', idea: 'npo4' }, null, 'wg_simple_present'),
-        option('[empty rooms]', 'すでにある空き部屋を使える', 'make good use of A で「Aをうまく使う」。that already exist が rooms を説明する。', {
-          subject: 'It makes {good use} of [empty rooms] that {already exist}',
-          also: 'it makes {good use} of [empty rooms] that {already exist}',
+        option('[local resources]', '地域にすでにあるものを生かせる', 'make good use of A で「Aをうまく使う」。resources は「使える人・場所・物」。that already exist が resources を説明する。', {
+          subject: 'It makes {good use} of [local resources] that {already exist}',
+          also: 'it makes {good use} of [local resources] that {already exist}',
         }, { close: 'npoEnd', idea: 'npo4' }, null, 'wg_relative_clause'),
       ]),
       npoEnd: node('close', '結論', '結論をどう書き出す？', '結論でまとめよう', [

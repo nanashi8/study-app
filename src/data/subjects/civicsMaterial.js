@@ -542,15 +542,15 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "節分",
-          "表では、2月の行事。"
+          "豆をまいて邪気をはらう、2月の行事。"
         ],
         [
           "端午の節句",
-          "表では、5月の行事。"
+          "男の子の成長を願う、5月の行事。"
         ],
         [
           "大みそか",
-          "表では、12月の行事。"
+          "1年の最後の日で、12月の行事。"
         ]
       ],
       "explanation": "年中行事は、地域や家族の中で受けつがれてきた伝統文化である。",
@@ -3680,7 +3680,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
     {
       "level": "exam",
       "kind": "number",
-      "text": "次の表は、ある学級の投票の結果である。案Aに投票した人は、全体の何％か。",
+      "text": "次のグラフは、ある学級の投票の結果である。案Aに投票した人は、全体の何％か。",
       "figure": {
         "type": "bars",
         "unit": "人",
@@ -6051,7 +6051,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "すべての人が法の下に平等である",
-          "資料では、平等権の内容。"
+          "平等権の内容で、第9条の内容ではない。"
         ]
       ],
       "explanation": "憲法第9条は、前文とともに平和主義を表している。",
@@ -6145,11 +6145,11 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "建国記念の日",
-          "資料では、2月11日。"
+          "2月11日で、日本の建国をしのぶ日。"
         ],
         [
           "昭和の日",
-          "資料では、4月29日。"
+          "4月29日で、昭和天皇の誕生日だった日。"
         ]
       ],
       "explanation": "公布の日の11月3日は文化の日、施行の日の5月3日は憲法記念日である。",
@@ -11149,7 +11149,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "法律が憲法に違反していないか判断する",
-          "資料では、裁判所の役割。"
+          "裁判所の役割で、表にはない。"
         ],
         [
           "選挙を管理する",
@@ -11332,7 +11332,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "18歳以上",
-          "表では、選挙権の年齢。"
+          "選挙で投票できる年齢（選挙権）で、立候補できる年齢ではない。"
         ],
         [
           "20歳以上",
@@ -13663,7 +13663,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "18",
-          "表では、選挙権の年齢。"
+          "選挙で投票できる年齢（選挙権）で、立候補できる年齢ではない。"
         ],
         [
           "20",
@@ -14192,7 +14192,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "監査委員",
-          "資料では、監査の請求先。"
+          "お金の使い方などの監査を求めるときの請求先。"
         ]
       ],
       "explanation": "条例をつくるかどうかは、最後は議会が決める。",
@@ -14417,7 +14417,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
           "グラフでは、5％である。"
         ]
       ],
-      "explanation": "支出にしめる食料費の割合を、エンゲル係数という。",
+      "explanation": "消費支出にしめる食料費の割合を、エンゲル係数という。",
       "set": "civ-10-m02"
     },
     {
@@ -14743,11 +14743,11 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "団結権",
-          "表では、労働者の権利。"
+          "労働者の権利で、消費者の4つの権利ではない。"
         ],
         [
           "生存権",
-          "表では、社会権の1つ。"
+          "社会権の1つで、消費者の4つの権利ではない。"
         ]
       ],
       "explanation": "消費者が自分の意思で商品を選び、生産に影響をあたえることを、消費者主権という。",
@@ -17131,7 +17131,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "法律をつくる",
-          "資料では、国会の仕事。"
+          "国会の仕事で、企業の目的ではない。"
         ]
       ],
       "explanation": "私企業の例には、株式会社や個人商店がある。",
@@ -17759,7 +17759,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "為替",
-          "表では、通貨の交換。"
+          "異なる国の通貨を交換するしくみで、企業がお金を集める方法ではない。"
         ]
       ],
       "explanation": "お金に余裕のある人から、足りない人へお金を融通することを金融という。",
@@ -22278,7 +22278,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "憲法",
-          "資料では、国の最高法規。"
+          "1つの国の最高法規で、国どうしの約束ではない。"
         ],
         [
           "条例",
@@ -23582,11 +23582,11 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "シベリア",
-          "地図では、ロシアの地域。"
+          "ロシアの東部に広がる寒い地域で、地図のAとは場所がちがう。"
         ],
         [
           "ヒマラヤ山脈",
-          "地図では、アジアの山脈。"
+          "アジアの山脈で、地図のAとは場所がちがう。"
         ]
       ],
       "explanation": "サヘルでは、人口の増加で木の切りすぎや放牧のしすぎが起きている。",
@@ -24425,7 +24425,7 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "国連が平和を守る活動をすること",
-          "資料では、PKOのこと。"
+          "PKO（平和維持活動）などの説明で、テロリズムとはちがう。"
         ],
         [
           "選挙で代表者を選ぶこと",
@@ -25239,11 +25239,11 @@ export const CIVICS_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "日韓基本条約",
-          "表では、韓国との条約。"
+          "1965年に韓国と結び、国交を正常化した条約。"
         ],
         [
           "日中平和友好条約",
-          "表では、中国との条約。"
+          "1978年に中国と結んだ、平和と友好のための条約。"
         ]
       ],
       "explanation": "沖縄県には、アメリカ軍の基地が多く集まっている。",

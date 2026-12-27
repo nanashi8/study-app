@@ -5,7 +5,7 @@ import { literatureSentences } from './literature-sentences.js'
 const LITERATURE_QUESTION_PROMPT_JA = Object.freeze({
   'moby-q1': 'マンハトー（マンハッタン）の通りは、人々をどの方向へ連れて行くように思えますか。',
   'moby-q2': '水辺のまわりにいるさまざまな大勢の人々に共通していることは何ですか。',
-  'moby-q3': '最後の問いかけは、海についてどんなことを示していますか。',
+  'moby-q3': '羅針盤の針についての問いかけは、海についてどんなことを示していますか。',
   'pride-q1': '冒頭で「真理」として示されているのは、だれの思い込みですか。',
   'pride-q2': 'ベネット夫人が新しい借り主のことをこれほどよく知っているのはなぜですか。',
   'pride-q3': 'ベネット夫人がその知らせに関心を持っていることを、いちばんはっきり表しているのは何ですか。',
@@ -51,7 +51,7 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
       'They are landsmen whose attention is fixed on the sea.',
       'They are searching for green fields.',
     ], 2, '姿勢や仕事は違っても、all landsmen が ocean reveries に心を奪われています。'),
-    question('moby-q3', 'What does the final question suggest about the sea?', [
+    question('moby-q3', 'What does the question about the needles of the compasses suggest about the sea?', [
       'It attracts people with a force compared to magnetism.',
       'It is dangerous because every compass is broken.',
       'It separates people arriving from different directions.',
@@ -76,7 +76,7 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
       'She repeats that Bingley came from northern England.',
       'She calls his arrival a fine thing for their girls.',
       'She objects to hearing any more details.',
-    ], 2, '最後の What a fine thing for our girls! が、娘たちの結婚を期待する夫人の狙いを直接示します。'),
+    ], 2, '夫人の言葉 What a fine thing for our girls! が、娘たちの結婚を期待する夫人の狙いを直接示します。'),
   ]),
   lit_en_tale_two_cities_times: Object.freeze([
     question('cities-q1', 'How does the narrator first describe the period?', [
@@ -116,7 +116,7 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
       'Whether the Rabbit could speak.',
       'Where her sister had gone.',
       'How late it had become.',
-    ], 0, '最後の never once considering 以下が、出口を考えなかったことを明示します。'),
+    ], 0, '穴に飛びこむ場面の never once considering 以下が、出口を考えなかったことを明示します。'),
   ]),
   lit_en_happy_prince_statue: Object.freeze([
     question('prince-q1', 'Where did the statue of the Happy Prince stand?', [

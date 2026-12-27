@@ -633,7 +633,8 @@ test('語の成り立ちは全語を確認記録つきで出す', () => {
   }), {})
   // prize は 2026-09-26、price と同じ古フランス語 pris「値打ち・ほうび」から来たことを書き直して、書き起こした本文に移した。
   // 2026-12-18、英和辞書の抜けの見出し語の本文を固定台帳に、同じつづりの別の語2つの本文を書き起こした本文に足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.deepEqual(kinds, { 'reviewed-text': 8607 + 2, 'sealed-note': 322 + ADDED_HEADWORDS - 2 })
+  // 2026-12-28、maternal の「mater＋-nal」を、ラテン語 māternus「母の」からと書き直して、書き起こした本文に移した（requests/2026-12-27-explanation-reread.json）。
+  assert.deepEqual(kinds, { 'reviewed-text': 8607 + 2 + 1, 'sealed-note': 322 + ADDED_HEADWORDS - 2 - 1 })
   for (const story of ETYMOLOGY_WORD_STORIES) {
     // 同じつづりの別の語は見出し語が元の語と同じなので、つづりではなく id で引く。
     // January / Ms. のように大文字で始まる見出し語もあるため、つづりは小文字にそろえて比べる。

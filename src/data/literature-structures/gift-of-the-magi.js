@@ -480,7 +480,7 @@ export default Object.freeze([
     ],
     notes: {
       'One was Jim’s gold watch that had been his father’s': 'that は Jim’s gold watch を説明する関係代名詞。his father’s は「父親のもの」。',
-      'and his grandfather’s.': '父から祖父へ、代々受けつがれてきた時計だということです。',
+      'and his grandfather’s.': '祖父から父へ、父からジムへと、代々受けつがれてきた時計だということです。',
     },
   }),
   // 40

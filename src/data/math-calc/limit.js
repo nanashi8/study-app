@@ -95,7 +95,7 @@ export const MATH_CALC_LIMIT = [
       ['$p(n)\\le-n+1$ で上からおさえる', '$(-1)^n\\le1$ なので $p(n)\\le1-n$。$\\dfrac32>1$ なので指数が大きいほど大きい。', '0<a_n\\le\\dfrac{3}{2}n\\left(\\dfrac{2}{3}\\right)^{n}',
         [['$\\left(\\dfrac32\\right)^{p(n)}\\le\\left(\\dfrac32\\right)^{-n-1}$ とする', '$(-1)^n$ は $+1$ にもなる。上からおさえるには大きいほうの $-n+1$ を使う。'],
           ['$\\left(\\dfrac32\\right)^{1-n}=\\dfrac32\\left(\\dfrac32\\right)^n$ にする', '指数の $-n$ は逆数。$\\left(\\dfrac32\\right)^{-n}=\\left(\\dfrac23\\right)^n$。']], '[1,2,5,8].every(n=>{const a=n*1.5**(-n+(-1)**n);return a>0&&a<=1.5*n*(2/3)**n+1e-12})'],
-      ['$n\\left(\\dfrac23\\right)^n\\to0$ を使う', '$x^2r^{-x}$（$r>1$）には最大値 $M$ があるので、$n\\left(\\dfrac23\\right)^n=\\dfrac1n\\cdot n^2\\left(\\dfrac32\\right)^{-n}\\le\\dfrac Mn\\to0$。はさみうちで $a_n\\to0$。', '0',
+      ['$n\\left(\\dfrac23\\right)^n\\to0$ を使う', '$x>0$ で $x^2r^{-x}$（$r>1$）には最大値 $M$ があるので、$n\\left(\\dfrac23\\right)^n=\\dfrac1n\\cdot n^2\\left(\\dfrac32\\right)^{-n}\\le\\dfrac Mn\\to0$。はさみうちで $a_n\\to0$。', '0',
         [['$\\infty$ にする', '$n$ は大きくなるが、$\\left(\\dfrac23\\right)^n$ のほうが速く $0$ に近づく。'],
           ['$\\dfrac32$ にする', '右辺の $\\dfrac32n\\left(\\dfrac23\\right)^n$ は $0$ に近づく。']], '[50,100,200].every(n=>n*1.5**(-n+(-1)**n)<1e-6)'],
     ],

@@ -1,6 +1,6 @@
 {
   "note": "和英辞書の全見出しの形と読みを人が読んだ記録。押し直しは node scripts/checks/waei-dictionary.mjs --stamp",
-  "heads": 15309,
+  "heads": 15308,
   "kana": {
     "あ": {
       "heads": 463,
@@ -67,8 +67,8 @@
       "hash": "4c38dee5399b864c"
     },
     "ち": {
-      "heads": 367,
-      "hash": "8004109b5816aa33"
+      "heads": 366,
+      "hash": "a704e3b96e492c57"
     },
     "つ": {
       "heads": 235,

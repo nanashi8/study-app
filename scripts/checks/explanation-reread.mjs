@@ -11,6 +11,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { READ_GROUPS } from './content-full-read.mjs'
 import { ALL_SUBJECT_QUESTIONS, ALL_SUBJECT_TERMS, ALL_SUBJECT_UNITS } from '../../src/data/subjects/index.js'
+import { ORIGIN_BUNDLES } from '../../src/data/etymology-origins.js'
 import { GRAMMAR_PRACTICE } from '../../src/data/grammar.js'
 import { GRAMMAR_WHYS } from '../../src/data/grammar-whys/index.js'
 import { GRAMMAR_STRANDS } from '../../src/data/grammar-strands.js'
@@ -102,6 +103,7 @@ export const REREAD_GROUPS = {
   'word-usage': { items: entries(WORD_USAGE_JUNIOR) },
   'word-usage-high': { items: entries(WORD_USAGE_HIGH) },
   'word-usage-top': { items: entries(WORD_USAGE_TOP) },
+  'origin-bundles': { items: entries(ORIGIN_BUNDLES) },
   'mark-guide': { items: list(MARK_GUIDE_KINDS) },
   'conversation-episodes': { items: list(CONVERSATION_EPISODES) },
   'conversation-expressions': { items: list(CONVERSATION_EXPRESSIONS) },

@@ -130,7 +130,7 @@ export const GRAMMAR_UNIT_FORMATS_2 = unitFormats('2', [
     usage: [
       ['setPhrase', 'する必要はなかったのに', 'You ___ have hurried; we had plenty of time.', ['need not', 'must not', 'cannot', 'should'], 'need not', '急ぐ必要はなかったのに。時間はたっぷりありました。', 'need not have＋過去分詞で「〜する必要はなかったのに（してしまった）」を表す。', [
         'need not have＋過去分詞で「〜する必要はなかったのに」を表す。',
-        'must not have done という言い方はふつうしない。禁止は must not＋原形で表す。',
+        'must not have hurried は「急がなかったにちがいない」という推量になり、「必要はなかったのに」を表せない。',
         'cannot have hurried は「急いだはずがない」となり、後ろの文と合わない。',
         'should have hurried は「急ぐべきだったのに」となり、時間があったという内容と合わない。',
       ]],
@@ -209,7 +209,7 @@ export const GRAMMAR_UNIT_FORMATS_2 = unitFormats('2', [
     order: [
       ['be to で公式の予定を表す', 'The mayor is to open the new library in May.', '市長は5月に新しい図書館を開くことになっています。', 'be動詞＋to＋動詞の原形で、決まっている公式の予定を表す。ニュースでよく使う言い方。'],
       ['be to で義務を表す', 'You are to finish this work by noon.', 'あなたは正午までにこの仕事を終えなければなりません。', 'be to＋原形は「〜しなければならない」という義務・命令も表す。'],
-      ['be not to は禁止', 'No one is to enter this room without a pass.', '通行証なしにだれもこの部屋に入ってはいけません。', 'be to の否定は be動詞のあとに not を置き、「〜してはならない」という禁止を表す。'],
+      ['be not to は禁止', 'No one is to enter this room without a pass.', '通行証なしにだれもこの部屋に入ってはいけません。', 'be to を打ち消すと「〜してはならない」という禁止を表す。この文は主語の No one が打ち消している。be動詞のあとに not を置く形もある。'],
     ],
     usage: [
       ['verbNoun', '式典を行うは hold a ceremony', 'The ceremony is to be ___ on Friday afternoon.', ['held', 'taken', 'made', 'done'], 'held', '式典は金曜日の午後に行われることになっています。', 'hold a ceremony で「式典を行う」という決まった結び付きになる。受け身では be held になる。', [

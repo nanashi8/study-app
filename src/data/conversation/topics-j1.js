@@ -94,7 +94,7 @@ export default [
       ['m', 'I have a lot of friends at my school in Japan, too. I miss them.', '{わたしにも、日本の学校に友だちがたくさんいます。会いたいです。|日本の学校に、友だちがたくさんいるよ。会いたいな。}', 'I’m glad. And their BREAKFAST? ... They can’t think well before lunch? You’re right.', 'それはよかった{です|ね}。では「朝ご飯」のことは？…昼まで、頭がよく働かない？そのとおり{です|だね}。', '友だちの数の話になっている。朝ご飯を食べないことが話の中心。', '友だちが多いのは、いいことだけど。'],
       ['m', 'They should eat dinner earlier. Eight is too late for dinner.', '夕食をもっと早く食べるべき{です|だよ}。8時の夕食は、おそすぎ{ます|るよ}。', 'Dinner? We’re talking about the MORNING. ... They can’t think well before lunch? You’re right.', '夕食？「朝」の話{ですよ|だよ}。…昼まで、頭がよく働かない？そのとおり{です|だね}。', '夕食の時刻の話になっている。朝に食べないことが問題。', '夕食の話は、まだ早いよ。'],
     ),
-    talk([['p', 'What’s an easy breakfast for busy people?', '{いそがしい人には、どんな朝ご飯がかんたんですか。|いそがしい人には、どんな朝ご飯がかんたん？}']], 'バナナなら、歩きながらでも食べられるとすすめる',
+    talk([['p', 'What’s an easy breakfast for busy people?', '{いそがしい人には、どんな朝ご飯がかんたんですか。|いそがしい人には、どんな朝ご飯がかんたん？}']], 'バナナなら、1分で食べられるとすすめる',
       ['b', 'How about a banana? It takes only one minute.', 'バナナは{どうですか。|どう？}1分しかかか{りません|らないよ}。', 'A banana! No cooking, no washing. I like it!', 'バナナ！作るのも洗うのもいら{ない。いいですね|ない。いいね}！', 'How about ~? で、軽く提案する。It takes ~ は「（時間が）かかる」。'],
       ['o', 'Banana.', 'バナナ。', 'A banana? Why? ... It takes only one minute? I like it!', 'バナナ？なぜ？…1分しかかからない？いい{ですね|ね}！', '1語だけだと、すすめているのかどうか分かりにくい。', '好きな果物の話かと思った。'],
       ['m', 'They are easy to talk to. They always smile at me.', '話しやすい人たち{です|だよ}。いつも笑いかけて{くれます|くれるよ}。', 'My friends? Yes, but an easy BREAKFAST? ... A banana? I like it!', '友だちが？そう{ですね|だね}。でも、かんたんな「朝ご飯」は？…バナナ？いい{ですね|ね}！', 'easy to talk to は「話しやすい」。かんたんな朝ご飯を聞かれている。', 'ほめてくれてうれしいけど、おなかはふくれないな。'],

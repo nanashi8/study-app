@@ -152,7 +152,7 @@ export const HIGH_SCHOOL_THEME_EXAMS = {
           'We hope that foreign tourists will learn about life in small towns and make good memories by talking with local people.',
         ],
       },
-      { t: 'notes', items: [['attraction(s)', '魅力'], ['chance', '機会'], ['folk song(s)', '民謡'], ['guide(s)', '案内人']] },
+      { t: 'notes', items: [['chance', '機会'], ['folk song(s)', '民謡'], ['guide(s)', '案内人']] },
       { t: 'text', text: '3人は、広告と記事を読んだあと、チャットで話し合っている。' },
       {
         t: 'chat',

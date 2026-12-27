@@ -552,7 +552,7 @@ export default scenes({
         ['I respectfully disagree with your evaluation.', '失礼ながら、あなたの評価には賛成しかねます。', 'LOL, are you writing an essay? Tell me one good thing about it.', '笑、作文でも書いてるの？良かったとこを1つ教えて。', '意見は伝わるが、チャットにはかたすぎる。'],
         [
           ['Yeah, he was very kind to me.', 'うん、すごく親切にしてくれたよ。', 'Kind? Who? I said "KINDA," like "a little"! Did you like the movie or not?', '親切？だれが？「kinda（ちょっと）」って言ったんだよ！映画、好きだった？どう？', 'kinda（ちょっと、なんか）を kind（親切な）と取りちがえている。'],
-          ['I’ll see it with you tomorrow.', '明日、いっしょに見るよ。', 'But we saw it LAST week! Did you forget already? What did you think of it?', '「先週」見たじゃん！もう忘れたの？どう思った？', 'これからの予定の答え。Leoは、見た映画の感想を言っている。', 'つまらなくて、記憶から消えたのかな。'],
+          ['I’ll see it with you tomorrow.', '明日、いっしょに見るよ。', 'But you’ve already SEEN it! Did you forget? What did you think of it?', 'もう「見た」じゃん！忘れたの？どう思った？', 'これからの予定の答え。Leoは、見た映画の感想を言っている。', 'つまらなくて、記憶から消えたのかな。'],
         ],
         {
           s: 'Emmaが、新しい帽子の写真を送ってきた。',

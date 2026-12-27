@@ -95,7 +95,6 @@ export const JAPANESE_SPEECH_READINGS = Object.freeze({
   captivity: { example: [['後', 'あと']] },
   care: { example: [['間', 'あいだ']] },
   caretaker: { meaning: [['理人', '理にん']], example: [['間', 'あいだ'], ['人', 'にん']] },
-  carver: { meaning: [['刀', 'とう']] },
   castaway: { example: [['一人', 'ひとり']] },
   catharsis: { example: [['後', 'あと']] },
   celebration: { example: [['8月', 'はちがつ']] },

@@ -262,7 +262,7 @@ export default scenes({
           ['scene', '', '発表の番が来た。二人は、グラフを黒板にはった。'],
           ['reed', 'Grace, Sora, please begin.', 'Grace、Sora、始めてください。'],
         ], 'グラフを見せながら、家にいる人がいちばん多いと説明し始める',
-        ['As you can see, most people stay home on Sundays.', 'ごらんのとおり、日曜日は、ほとんどの人が家にいます。', 'Good. I looked at the graph right away. Please go on.', 'いいですね。すぐにグラフを見ましたよ。続けてください。', 'As you can see, ~. は、図を見てもらいながら話す発表の決まった言い方。'],
+        ['As you can see, most people stay home on Sundays.', 'ごらんのとおり、日曜日は、半分より多くの人が家にいます。', 'Good. I looked at the graph right away. Please go on.', 'いいですね。すぐにグラフを見ましたよ。続けてください。', 'As you can see, ~. は、図を見てもらいながら話す発表の決まった言い方。'],
         ['Look at this.', 'これを見て。', 'We’re looking. What does it tell us? ... People stay home? Good. Please go on.', '見ていますよ。何が分かりますか。…みんな家にいる？いいですね。続けてください。', '見てほしいことは伝わるが、何が分かるのかを続けて言わないと、発表にならない。', 'どこを見ればよいのでしょう。'],
         [
           ['I’ll see you on Sunday.', '日曜日に会いましょう。', 'On Sunday? There’s no school! What does your graph show?', '日曜日に？学校はありませんよ！グラフは何を表していますか。', 'see は「会う」と「見て分かる」の両方の意味で使う。'],
@@ -380,7 +380,7 @@ export default scenes({
         ['Good morning! Can I join you?', 'おはようございます！仲間に入ってもいいですか。', 'Of course! We need young hands.', 'もちろん！若い人の手が必要なんだ。', 'いっしょにやりたいときは Can I join you? と声をかける。'],
         ['That’s nice.', 'いいことですね。', 'Thank you. Would you like to try? ... Yes? Come on! We need young hands.', 'ありがとう。やってみるかい？…やる？おいで！若い人の手が必要なんだ。', 'ほめているだけで、自分もやりたいことは伝わらない。', '見ているだけかな。手伝ってくれたらうれしいんだが。'],
         [
-          ['Did you join the soccer club?', 'サッカー部に入ったんですか。', 'Me? At seventy-five? Haha! Do you want to clean with us?', 'わたしが？75歳で？ははは！いっしょに掃除をするかい？', 'join は「（クラブに）入る」にも使うが、ここでは掃除の仲間に入る場面。'],
+          ['Did you join the soccer club?', 'サッカー部に入ったんですか。', 'Me? At seventy-eight? Haha! Do you want to clean with us?', 'わたしが？78歳で？ははは！いっしょに掃除をするかい？', 'join は「（クラブに）入る」にも使うが、ここでは掃除の仲間に入る場面。'],
           ['You can join us anytime you like.', 'いつでも好きなときに、仲間に入ってくださいね。', 'Us? It’s OUR group, Sora! Do YOU want to join?', '「わたしたち」？「こちらの」集まりだよ、Sora！「きみが」入りたいのかい？', 'さそう側の言葉になっていて、立場が逆。', 'さそわれてしまった。声をかけたのはこちらなんだが。'],
         ],
         {

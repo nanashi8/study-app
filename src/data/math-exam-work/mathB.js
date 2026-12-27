@@ -37,7 +37,7 @@ export const MATH_EXAM_WORK_MATHB = {
   ],
   'mx-seq-03': [
     '\\sum_{k=1}^{10}(k^2+k)',
-    ['$k(k+1)=k^2+k$ と分けて、公式 $\\sum k^2=\\dfrac{n(n+1)(2n+1)}{6}$、$\\sum k=\\dfrac{n(n+1)}{2}$ を使う。$\\dfrac{10\\cdot11\\cdot21}{6}$ は $\\dfrac{10\\cdot11\\cdot21}{6}=5\\cdot11\\cdot7$。',
+    ['$k(k+1)=k^2+k$ と分けて、公式 $\\sum k^2=\\dfrac{n(n+1)(2n+1)}{6}$、$\\sum k=\\dfrac{n(n+1)}{2}$ を使う。$\\dfrac{10\\cdot11\\cdot21}{6}$ を約分すると $5\\cdot11\\cdot7$。',
       '\\sum k^2=5\\times11\\times7=\\square',
       [['385', '$5\\times11\\times7=55\\times7=385$。']],
       [['770', 'さらに2をかけた値。6で約分すると $5\\cdot11\\cdot7$。'],

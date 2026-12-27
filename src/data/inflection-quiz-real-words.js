@@ -120,6 +120,7 @@ export const INFLECTION_REAL_WORD_MISTAKES = new Set([
   "patientest",
   "payed",
   "peoples",
+  "percents",
   "persons",
   "pined",
   "pines",

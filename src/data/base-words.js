@@ -1924,7 +1924,7 @@ export const BASE_ORIGINS = {"picture":["paint","ラテン語 pingere「描く�
 "demagogue":["democracy","ギリシャ語 dēmos「人々」"],
 "dissonance":["resonance","ラテン語 sonāre「鳴る」"],
 "elucidate":["lucid","ラテン語 lūcidus「光る・澄んだ」"],
-"inscrutable":["scrutiny","ラテン語 scrutari「くず屋が探る」"],
+"inscrutable":["scrutiny","ラテン語 scrutari「くまなく調べる」"],
 "juxtapose":["pose","古フランス語 poser「置く」"],
 "poignant":["point","ラテン語 pungere「刺す・点」"],
 "solace":["console","ラテン語 solari「慰める」"],

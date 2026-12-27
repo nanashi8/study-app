@@ -259,8 +259,7 @@ export const POINT_NOTES_GEO_SOGO = Object.freeze({
     {
       "mark": [
         "第一次産業",
-        "下がって",
-        "B国"
+        "下がって"
       ]
     },
     null,
@@ -286,7 +285,7 @@ export const POINT_NOTES_GEO_SOGO = Object.freeze({
         "仏教",
         "東ヨーロッパやロシア",
         "シーア派",
-        "A（サウジアラビア）",
+        "サウジアラビア",
         "ヒンドゥー教"
       ]
     },

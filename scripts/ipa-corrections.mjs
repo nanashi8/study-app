@@ -243,6 +243,8 @@ deliciously dɪˈlɪʃəsli
 deserter dɪˈzɝtɚ
 destitution ˌdɛstəˈtuʃən
 doer ˈduɚ
+ensuing ɪnˈsuɪŋ
+excellency ˈɛksələnsi
 excoriation ɛkˌskɔɹiˈeɪʃən
 extremism ɪkˈstɹimɪzəm
 illicitly ɪˈlɪsɪtli
@@ -250,12 +252,17 @@ inconclusively ˌɪnkənˈklusɪvli
 indecisiveness ˌɪndɪˈsaɪsɪvnəs
 inhalation ˌɪnhəˈleɪʃən
 intrigued ɪnˈtɹiɡd
+judgmental ˌdʒʌdʒˈmɛntəl
 liberalism ˈlɪbɚəˌlɪzəm
 liberalize ˈlɪbɚəˌlaɪz
 maliciously məˈlɪʃəsli
+minutely maɪˈnutli
 monetarily ˌmɑnəˈtɛɹəli
 mortification ˌmɔɹtəfəˈkeɪʃən
+nobly ˈnoʊbli
+overeat ˌoʊvɚˈit
 plaintively ˈpleɪntɪvli
+presenter pɹɪˈzɛntɚ
 privatize ˈpɹaɪvəˌtaɪz
 quantifiable ˈkwɑntəˌfaɪəbəl
 seasonality ˌsizəˈnæləti

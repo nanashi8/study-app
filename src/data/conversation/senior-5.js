@@ -201,7 +201,7 @@ export default scenes({
           g: '興味を示して、もっと話してもらう',
           b: ['Really? Could you tell me more about it?', '本当ですか。もう少し聞かせていただけますか。', '相手の思い出話を広げる、いちばん簡単な方法。'],
           o: ['Twenty years is a very long time to be at sea.', '20年も海にいるのは、とても長いですね。', '相づちにはなるが、話が広がりにくい。'],
-          m: ['Did you enjoy your trip to Japan?', '日本への旅行は楽しかったですか。', 'ヒルさんが話した国とは合わない質問。船で世界を回った話を、もっと聞く。'],
+          m: ['Did you enjoy your trip to Japan?', '日本への旅行は楽しかったですか。', '日本へ行った話は、まだ出ていない。船で世界を回った話を、もっと聞く。'],
         }),
       ],
       end: {

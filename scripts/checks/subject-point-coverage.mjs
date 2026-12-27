@@ -66,7 +66,8 @@ const shortAnswer = (question) => {
   if (/^a[正誤]b[正誤]$/.test(answer)) return null
   // 組み合わせ（「：」「＝」）や、文の言い切り（〜した・〜する・〜い）は、語句の答えとして見ない。
   // 図の記号だけの答え（ウ・F、並べた「イ→エ→ア→ウ」・「AとB」など）は、要点のページに図がないので、記号でなく中身を書いた文に結ぶ。
-  const symbol = '(?:[A-Za-zア-オ①-⑨]|I{1,3}|IV|V)'
+  // 「B国」のような、図の中だけの仮の国の名前も同じ（2026-12-27、要点の本文に、図のない「B国」が書かれていた）。
+  const symbol = '(?:[A-Za-zア-オ①-⑨]国?|I{1,3}|IV|V)'
   if (new RegExp(`^${symbol}(?:[→・と]${symbol})*$`).test(answer.replace(/\([^)]*\)/g, ''))) return null
   return answer && [...answer].length <= 16 && !/[、。:=]/.test(answer) && !/[たるいすだ]$/.test(answer) ? answer : null
 }

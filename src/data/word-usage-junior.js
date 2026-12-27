@@ -443,7 +443,7 @@ export const WORD_USAGE_JUNIOR = {
   build: ['build + 物 + for + 人', '「建てる」。過去形も過去分詞も built。', 'This house was built in 1950.', 'この家は1950年に建てられた。', 'This house was builded in 1950.'],
   break: ['break + 物／物 + break', '「こわす」にも「こわれる」にも使う。過去形は broke。', 'Who broke the window?', 'だれが窓を割ったの。', 'Who breaked the window?'],
   cut: ['cut A into B', '「AをBに切る」。過去形も同じ形。', 'I cut the apple into four pieces.', '私はりんごを4つに切った。', 'I cutted the apple into four pieces.'],
-  throw: ['throw + 物 + to + 人', '方向は受け取る相手なら方向、ぶつける相手なら点を表す前置詞で言う。', 'He threw the ball to me.', '彼は私にボールを投げた。', 'He throwed the ball to me.'],
+  throw: ['throw + 物 + to + 人', '受け取ってもらう相手には方向を表す前置詞を、ぶつける相手には点を表す前置詞を使う。', 'He threw the ball to me.', '彼は私にボールを投げた。', 'He throwed the ball to me.'],
   catch: ['catch + 人 + by the arm／catch a cold', '人を先に言い、体の部分に冠詞を付ける。過去形は caught。', 'He caught me by the arm.', '彼は私のうでをつかんだ。', 'He catched me by the arm.'],
   win: ['win + 試合・賞', '目的語は試合や賞。相手の人は置けない。過去形は won。', 'We won the game.', '私たちは試合に勝った。', 'We won their team.'],
   lose: ['lose + 試合・物／lose to + 相手', '「負ける・なくす」。相手には前置詞が要る。過去形は lost。', 'We lost to their team.', '私たちは彼らのチームに負けた。', 'We lost their team.'],

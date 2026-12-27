@@ -219,7 +219,7 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
     ["contrast-concession","商店や店が変化を歓迎した、However の後ろで住民が気づいた問題（混雑・私有地への立ち入り・ごみ）へ転じる"],
     ["cause-result","観光を止めたくない、so 現実的な答えを探した。数えて分かった混む時間帯が、住民専用バスの手立てにつながる"],
     ["comparison-pairs","more pressure … than private cars do で、比べるのは大型バスと自家用車。do は put pressure on narrow roads の繰り返しを避けた語"],
-    ["contrast-concession","苦情は減った、but 昼はまだ混む。However の後ろで、若い住民の別の求め（夜の催し）が出る。結論は市長の言葉"],
+    ["contrast-concession","苦情は減った、but 昼はまだ混む。However の後ろで、若い住民の別の求め（夜の催し）が出る。結論は町長の言葉"],
   ],
   "p_pre2plus_rural_bus_future": [
     ["contrast-concession","バスは病院へのただ一つの手段、Yet 乗客は減り続けた、と大切さと問題を対にする"],

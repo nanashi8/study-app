@@ -7920,7 +7920,6 @@ export const ETYMOLOGY_NOTE_LEDGER = Object.freeze([
   'mainstream ab10396f0da5acb0',
   'makeup 312928892351b1d3',
   'masculine 701c441751dbeb1b',
-  'maternal 943e23df18442bc3',
   'medium ac48ef8d6237dbe8',
   'melon 560514d20b96af9d',
   'metabolism 9526bcc1918c93a0',

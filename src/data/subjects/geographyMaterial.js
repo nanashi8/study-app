@@ -4179,7 +4179,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       },
       "read": [
         "棒（降水量）がほとんど見えず、1年を通して雨がとても少ない。",
-        "折れ線（気温）は夏に35℃近くまで上がる。"
+        "折れ線（気温）は夏に37℃ほどまで上がる。"
       ],
       "choices": [
         [
@@ -5388,7 +5388,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ]
       },
       "read": [
-        "1月の気温を見ると、Ⅰの東京は約5℃、Ⅱのロンドンも約5℃で、ほとんど変わらない。",
+        "1月の気温を見ると、Ⅰの東京は約5℃、Ⅱのロンドンは約6℃で、ほとんど変わらない。",
         "ロンドンは東京より北にあるが、近くを暖流の北大西洋海流が流れている。"
       ],
       "model": "暖流の北大西洋海流の上をわたってくる暖かい偏西風がふくため、高緯度でも冬があまり寒くならないから。",
@@ -8279,7 +8279,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "およそ5倍",
-          "インドネシアと日本の差に近い。"
+          "インドがインドネシアの何倍かに近い（14÷2.8＝5）。日本とくらべると、約12倍になる。"
         ],
         [
           "およそ100倍",
@@ -9766,7 +9766,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
     },
     {
       "level": "exam",
-      "text": "地図中のGの国の北部の海岸に多く見られる、氷河にけずられた谷に海水が入りこんでできた地形を何というか。",
+      "text": "地図中のGの国の西部の海岸に多く見られる、氷河にけずられた谷に海水が入りこんでできた地形を何というか。",
       "figure": {
         "type": "worldMap",
         "caption": "ヨーロッパ",
@@ -12722,7 +12722,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
       },
       "read": [
         "折れ線（気温）は1年中20℃前後で、赤道の近くとしては低い。",
-        "ナイロビは標高約1700mの高原にある。"
+        "ナイロビは標高約1800mの高原にある。"
       ],
       "model": "ナイロビは標高の高い高原にあり、標高が高いほど気温が下がるので、赤道の近くでも1年中すずしいから。",
       "rubric": [
@@ -12958,8 +12958,9 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "fills": {
           "SEN": "#bfdbfe",
           "CIV": "#bfdbfe",
-          "MLI": "#bfdbfe",
-          "NER": "#bfdbfe",
+          "GIN": "#bfdbfe",
+          "GAB": "#bfdbfe",
+          "COG": "#bfdbfe",
           "TCD": "#bfdbfe",
           "CMR": "#bfdbfe",
           "NGA": "#fecaca",
@@ -14093,8 +14094,9 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         "fills": {
           "SEN": "#bfdbfe",
           "CIV": "#bfdbfe",
-          "MLI": "#bfdbfe",
-          "NER": "#bfdbfe",
+          "GIN": "#bfdbfe",
+          "GAB": "#bfdbfe",
+          "COG": "#bfdbfe",
           "TCD": "#bfdbfe",
           "CMR": "#bfdbfe",
           "NGA": "#fecaca",

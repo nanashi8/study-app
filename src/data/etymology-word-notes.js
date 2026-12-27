@@ -130,7 +130,7 @@ const HAND_WRITTEN_WORD_NOTES = Object.freeze({
   clothing: renote('cloth（布）＋ -ing から。cloth は古英語 clāþ「布」から。', 'bf1e65519346ea26d014f2746806a4bcd9148b9abf3e5e98483104c0cd8424ca'),
   conditioner: renote('condition（状態を整える）＋ -er（〜するもの）から。condition はラテン語 condiciō「取り決め・状況」（condīcere「話し合って決める」、com-「共に」＋ dīcere「言う」）から。', '5ea8a965eb50c7133cd3ba2c289f1bd1295f78ad7592fc2ca6e1b2e8a933c4f4'),
   count: split('ラテン語 computāre「数え合わせる」から、古フランス語 conter を経た語→「数える・数に入れる」。computer と同じ語源。「伯爵」の count はラテン語 comes「お供」から来た別の語。', 'f67a1220d620715c4d04664681a20a3487969ebfe038afe38bdbe2acf440e7fd'),
-  counter: split('ラテン語 computāre「数える」から、古フランス語 conteor「勘定をする所」を経た語。お金を数える台→「受付台・カウンター」。「反論する・対抗する」の counter はラテン語 contrā「反対に」から来た別の語。', 'd4ce8d890533c2f4c59e1685ee38f3aa3853ed13797f0a753582b86a8cf262d6'),
+  counter: split('ラテン語 computāre「数える」から、古フランス語 comptoir「勘定をする台・所」を経た語。お金を数える台→「受付台・カウンター」。「反論する・対抗する」の counter はラテン語 contrā「反対に」から来た別の語。', 'bcd2ec5dc680918d0ed0e602726564668ed261af4f738d3c60e7a3ee11955e87'),
   cross: relink('ラテン語 crux「十字（形）・十字架」から。十字の形のように線が交わる→「交差する」、道を十字に横切る→「横切る・渡る」。', '7802336f2138a3d54ac0417900533ff7e2490309064a953a85e50af49a4fc5ae'),
   crossing: renote('cross（横切る）＋ -ing から。cross はラテン語 crux「十字架」から。', 'ab90d324d718f78dd2bae32e3074db26b6c2b0050dd4f6200f15395b0e4d2759'),
   cucumber: note('ラテン語 cucumis「きゅうり」から。', '0abebec6f9cdb97331a855ee0ade31b06f9306481170bab5cc18382a4a8a0919'),
