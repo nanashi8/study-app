@@ -472,4 +472,12 @@ test('2026-12-27 の実測：見込みを実測に合わせたあとの全教材
   const { heavy } = testGroups()
   assert.ok(after.overEstimate.length >= 1)
   for (const [file, mb] of after.overEstimate) assert.ok(testMemoryMb(file, read(file), heavy.includes(file)) >= mb, `${file} の見込みが実測 ${mb}MB より小さい`)
+  // 3回目（表を89本にしたあと。2026-12-28 01:04〜01:51）とそのやり直し（〜02:27）：枠をこえた回数は0回。見込みをこえた2本も表に足してある。
+  const { final } = ledger.measured
+  assert.ok(final.samples >= 12 && final.seconds >= final.samples * 5)
+  assert.deepEqual([final.capacityMb, final.overCapacitySamples, final.redo.overCapacitySamples], [after.capacityMb, 0, 0])
+  assert.ok(final.peakTestMemoryMb <= final.capacityMb && final.redo.peakTestMemoryMb <= final.capacityMb && final.peakHeldMb <= final.capacityMb)
+  for (const [file, mb] of final.overEstimate) assert.ok(testMemoryMb(file, read(file), heavy.includes(file)) >= mb, `${file} の見込みが実測 ${mb}MB より小さい`)
+  // 公開した道具の版（main に入ったコミット）を記録してある。
+  assert.match(ledger.measured.shipped, /^[0-9a-f]{8,40}$/)
 })
