@@ -15,6 +15,8 @@ import {
   dismissSpeechPlayer,
   playSpeechItems,
 } from '../lib/speech-player.js'
+import { grammarWhysForDictation } from '../data/grammar-whys/index.js'
+import { GrammarWhys } from '../components/GrammarWhys.jsx'
 import { dictationExplanationFor } from '../data/dictation-explanations.js'
 import {
   answeredQuizIndexes,
@@ -545,6 +547,7 @@ export function DictationPlayScreen() {
               <p className="text-[10px] font-extrabold text-teal-700">解説</p>
               <p className="mt-0.5 text-sm font-bold leading-relaxed text-ink/75">{dictationExplanationFor(item)}</p>
             </div>
+            <GrammarWhys whys={grammarWhysForDictation(item.id)} className="mt-3" />
           </div>
         )}
       </div>

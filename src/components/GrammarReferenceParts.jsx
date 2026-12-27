@@ -57,7 +57,7 @@ export function RefExample({ example, onPick, active, className = '' }) {
   if (!example) return null
   return (
     <div className={cx('flex items-start gap-2 rounded-xl bg-white p-2.5 ring-1 ring-brand-100', className)}>
-      <SpeakButton text={example.en} size="sm" />
+      {example.speech !== false && <SpeakButton text={example.en} size="sm" />}
       <div className="min-w-0 flex-1">
         <p lang="en" className="text-english font-bold leading-relaxed text-ink">
           <RefParts parts={example.parts} onPick={onPick} active={active} tone="example" />

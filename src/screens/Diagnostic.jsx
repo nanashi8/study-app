@@ -13,6 +13,8 @@ import {
   scoreDiagnostic,
   UNKNOWN_DIAGNOSTIC_ANSWER,
 } from '../lib/diagnostic.js'
+import { grammarWhysForQuestion } from '../data/grammar-whys/index.js'
+import { GrammarWhys } from '../components/GrammarWhys.jsx'
 import { buildDiagnosticQuestions, diagnosticChoiceNoteFor } from '../lib/diagnosticQuestions.js'
 import { analyzeLearning } from '../lib/learningAnalytics.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
@@ -775,6 +777,7 @@ function AnswerReview({ questions, answers }) {
                 {/* 単語・熟語は語の説明、文法は形がどう決まるか、読解は本文のどこが根拠かを出す（4段の解説は置かない）。 */}
                 <p className="mt-2 text-xs font-bold leading-relaxed text-ink/65">{question.explain}</p>
               </div>
+              {grammarItem && <GrammarWhys whys={grammarWhysForQuestion(grammarItem)} className="mt-2" />}
               {grammarItem ? (
                 <GrammarChoiceExplanations
                   item={grammarItem}

@@ -1,6 +1,8 @@
 import { useStore, isDue } from '../store/useStore.js'
 import { getLevel } from '../data/levels.js'
 import { getWritingGrammar } from '../data/writing.js'
+import { grammarWhysForWriting } from '../data/grammar-whys/index.js'
+import { GrammarWhys } from '../components/GrammarWhys.jsx'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { SpeakButton } from '../components/SpeakButton.jsx'
 import { Button, Card, Chip, EmptyState } from '../components/ui.jsx'
@@ -116,6 +118,7 @@ export function MyGrammarScreen() {
                       <p className="mt-3 text-sm font-bold leading-relaxed text-ink/65">
                         {item.explanation}
                       </p>
+                      <GrammarWhys whys={grammarWhysForWriting(item.id)} className="mt-3" />
                       <div className="mt-3 flex items-start gap-2 rounded-2xl bg-slate-50 p-3">
                         <SpeakButton text={item.example.en} size="sm" />
                         <div>

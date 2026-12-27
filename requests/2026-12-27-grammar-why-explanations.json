@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-27-grammar-why-explanations",
+  "title": "文法の解説に、学習者が「なぜ？」と思う所（語順・形・語の選び方の理由）の説明を漏れなく足す",
+  "asked": [
+    "前の文が否定なので、「私も〜ない」は Neither do I. です。肯定の文に「私も」なら So do I. を使います。\nなんでこの語順なのかの説明がない。このような学習者が疑問に持つだろう箇所の解説を漏れなく充実させなさい。質に必要であれば手動で進めなさい。"
+  ],
+  "sessions": [
+    "8a830bd8-634e-417a-8eb2-788daa5807a5"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "questions-why",
+      "text": "文法の全問題の解説を1つずつ読み、学習者が「なぜ？」と思う所に理由の説明を付ける。解説だけで理由まで分かるものは、そう判断した記録を残す",
+      "population": "文法の全問題 5,757問（解説の文 2,956通り。級別・単元別・入試・並べかえ・語法を全部ふくむ）",
+      "check": "node --test tests/grammar-whys.test.mjs",
+      "status": "done",
+      "progress": "文法の全5,757問・解説の文2,956通りのうち2,956通りに「なぜ」の説明を1〜3つ付けた（説明1,165件、付けない解説は0）。1つの解説の文をいくつもの語の問題で使う組は、代表の1問で決めると別の語の説明が出るため、403問を1問ずつ決め直した。"
+    },
+    {
+      "id": "reference-why",
+      "text": "文法の参考書の全ページを読み、そのページの決まりについて学習者が「なぜ？」と思う所の説明を載せる",
+      "population": "参考書の級別・単元別 127ページと系統 25ページの計152ページ",
+      "check": "node --test tests/grammar-whys.test.mjs",
+      "status": "done",
+      "progress": "参考書の152ページ（127単元＋25系統）のうち152ページに「なぜ、そうなる？」の欄を置き、どの説明にも例文を付けた。"
+    },
+    {
+      "id": "other-grammar-notes-why",
+      "text": "文法問題のほかで英語の決まりを説明している解説（英作文の文法、ディクテーション）も読み、同じように理由の説明を付ける",
+      "population": "英作文の文法の説明の全件と、ディクテーションの解説 140件",
+      "check": "node --test tests/grammar-whys.test.mjs",
+      "status": "done",
+      "progress": "英作文の文法88件のうち88件、ディクテーション140文のうち140文に付けた。"
+    },
+    {
+      "id": "shown-on-screens",
+      "text": "足した説明が、テストの答え合わせと参考書のページの両方で読める",
+      "population": "文法のテストの答え合わせ（全形式）・参考書の単元のページ・系統のページ",
+      "check": "node --test tests/grammar-whys-screen.test.mjs",
+      "status": "done",
+      "progress": "文法のテスト・参考書の単元と系統・英作文（組み立て・マイ文法・復習）・ディクテーション・実力診断の8画面に出し、375px の画面テスト5本で確かめた。"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更 全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

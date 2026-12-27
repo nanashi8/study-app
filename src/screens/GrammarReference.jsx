@@ -2,17 +2,19 @@ import { useEffect, useMemo, useState } from 'react'
 import { todayIndex, useStore } from '../store/useStore.js'
 import { getLevel } from '../data/levels.js'
 import { grammarPracticeByTopic } from '../data/grammar.js'
+import { grammarWhysForUnit } from '../data/grammar-whys/index.js'
 import { grammarStrandForTopic } from '../data/grammar-strands.js'
 import {
   grammarReferenceById,
   grammarReferenceByLevel,
   grammarReferenceNeighbors,
 } from '../data/grammar-reference/index.js'
-import { prepareReferenceUnit } from '../lib/grammarReferenceText.js'
+import { prepareReferenceUnit, prepareReferenceWhys } from '../lib/grammarReferenceText.js'
 import { GRAMMAR_REFERENCE_RESULTS, formatStudyDay, latestGrammarReference } from '../lib/grammarReferenceLog.js'
 import { scrollScreenToTop } from '../lib/screenScroll.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { RefExample, RefParts, RefPeek, RefTable } from '../components/GrammarReferenceParts.jsx'
+import { ReferenceWhys } from '../components/GrammarWhys.jsx'
 import { StudySelfCheck } from '../components/GrammarStudyRecord.jsx'
 import { Button, Chip, cx } from '../components/ui.jsx'
 import { ArrowRight, BookOpen, Cards, Check, ChevronLeft, ChevronRight, Lightbulb, Target } from '../components/Icons.jsx'
@@ -40,6 +42,11 @@ export function GrammarReferenceScreen() {
   const unitId = params.unitId
   const unit = grammarReferenceById(unitId)
   const page = useMemo(() => (unit ? prepareReferenceUnit(unit) : null), [unit])
+  const whys = useMemo(() => {
+    if (!unit) return []
+    const sentences = new Map(grammarPracticeByTopic(unit.level, unit.topic, 'mixed').map((item) => [item.id, item.sentence]))
+    return prepareReferenceWhys(grammarWhysForUnit(unit.id), (id) => sentences.get(id))
+  }, [unit])
   const [peek, setPeek] = useState(null)
 
   // 別の単元へ移ったら、意味の窓は閉じる。
@@ -210,6 +217,8 @@ export function GrammarReferenceScreen() {
             </div>
           </section>
         )}
+
+        <ReferenceWhys whys={whys} onPick={pick} active={peek} />
 
         {/* 発展 */}
         {page.advanced && (

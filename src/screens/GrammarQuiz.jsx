@@ -19,6 +19,8 @@ import { todayIndex } from '../store/useStore.js'
 import { SpeakButton } from '../components/SpeakButton.jsx'
 import { LongSentenceTranslation } from '../components/LongSentenceTranslation.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
+import { grammarWhysForQuestion } from '../data/grammar-whys/index.js'
+import { GrammarWhys } from '../components/GrammarWhys.jsx'
 import { GrammarChoiceExplanations } from '../components/GrammarChoiceExplanations.jsx'
 import { ExamReference } from '../components/ExamReference.jsx'
 import { BlankText, CIRCLED, GrammarExamQuestion, isGrammarExamLayout } from '../components/GrammarExamQuestion.jsx'
@@ -397,6 +399,7 @@ export function GrammarQuizScreen() {
               </div>
             )}
             {tableQuestion && <InflectionTableExplanations item={item} value={selected === UNKNOWN_CHOICE_ID ? '' : selected} className="mt-3" />}
+            <GrammarWhys whys={grammarWhysForQuestion(item)} className="mt-3" />
             {!orderQuestion && !tableQuestion && (
               <GrammarChoiceExplanations
                 item={item}

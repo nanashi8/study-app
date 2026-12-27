@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react'
 import { todayIndex, useStore } from '../store/useStore.js'
 import { getLevel } from '../data/levels.js'
+import { GRAMMAR_PRACTICE } from '../data/grammar.js'
+import { grammarWhysForStrand } from '../data/grammar-whys/index.js'
 import { getGrammarStrand } from '../data/grammar-strands.js'
 import {
   grammarReferenceFor,
   grammarStrandReferenceFor,
 } from '../data/grammar-reference/index.js'
 import { strandOverview } from '../lib/grammarStrand.js'
-import { exampleParts, explanationParts } from '../lib/grammarReferenceText.js'
+import { exampleParts, explanationParts, prepareReferenceWhys } from '../lib/grammarReferenceText.js'
 import {
   GRAMMAR_REFERENCE_RESULTS,
   formatStudyDay,
@@ -16,6 +18,7 @@ import {
 } from '../lib/grammarReferenceLog.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { RefExample, RefParts, RefPeek } from '../components/GrammarReferenceParts.jsx'
+import { ReferenceWhys } from '../components/GrammarWhys.jsx'
 import { StudySelfCheck } from '../components/GrammarStudyRecord.jsx'
 import { Button, Chip } from '../components/ui.jsx'
 import { ArrowRight, BookOpen, Check, Lightbulb, Target } from '../components/Icons.jsx'
@@ -52,6 +55,10 @@ export function GrammarStrandReferenceScreen() {
   const strand = getGrammarStrand(params.strandId)
   const reference = grammarStrandReferenceFor(params.strandId)
   const page = useMemo(() => (reference ? prepareStrandPage(reference) : null), [reference])
+  const whys = useMemo(() => prepareReferenceWhys(
+    grammarWhysForStrand(params.strandId),
+    (id) => GRAMMAR_PRACTICE.find((item) => item.id === id)?.sentence,
+  ), [params.strandId])
   const [peek, setPeek] = useState(null)
 
   if (!strand || !page) {
@@ -177,6 +184,8 @@ export function GrammarStrandReferenceScreen() {
             </ul>
           </section>
         )}
+
+        <ReferenceWhys whys={whys} onPick={pick} active={peek} />
 
         {related.length > 0 && (
           <section data-grammar-strand-related>

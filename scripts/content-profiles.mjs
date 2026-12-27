@@ -37,7 +37,7 @@ export const PROFILES = {
   grammar: {
     data: /^data\/(grammar|diagnostic|word-order-alternatives)/,
     screens: /^grammar/,
-    notes: ['全選択肢に問題ごとの説明が必須', '例文・和訳を変えたら grammar-reference-translations・grammar-quiz-translations を --stamp'],
+    notes: ['全選択肢に問題ごとの説明が必須', '例文・和訳を変えたら grammar-reference-translations・grammar-quiz-translations を --stamp', '解説の文・問題を足したら「なぜ」の説明を scripts/data/grammar-why-links.tsv で結び付け、node scripts/grammar-whys.mjs --write --stamp'],
   },
   listening: { data: /^data\/listening/, screens: /^listening/, notes: ['話す人の性別は listening-speaker-roles.js'] },
   dictation: { data: /^data\/dictation/, screens: /^dictation/, notes: [] },

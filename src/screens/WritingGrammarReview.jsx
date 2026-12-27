@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { useStore, isDue } from '../store/useStore.js'
 import { getLevel } from '../data/levels.js'
 import { getWritingGrammar } from '../data/writing.js'
+import { grammarWhysForWriting } from '../data/grammar-whys/index.js'
+import { GrammarWhys } from '../components/GrammarWhys.jsx'
 import { SpeakButton } from '../components/SpeakButton.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettingsButton.jsx'
 import { Button, Chip } from '../components/ui.jsx'
@@ -259,6 +261,7 @@ export function WritingGrammarReviewScreen() {
                   {item.explanation}
                 </p>
               </div>
+              <GrammarWhys whys={grammarWhysForWriting(item.id)} className="mt-3" />
               <div className="mt-3 flex items-start gap-3 rounded-2xl bg-slate-50 p-4">
                 <SpeakButton text={item.example.en} size="sm" />
                 <div>

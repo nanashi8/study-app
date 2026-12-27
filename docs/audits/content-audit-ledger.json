@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-27T02:21:57.665Z",
+  "auditedAt": "2026-12-27T04:03:25.021Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "9266ac8d21fdbba4ff1580582a430833dae78967d19e75c9382c4bbd29ba0bec",
+    "sha256": "59e9dc918666cfc49b9b41a8678bdccbdaf1b51e63316e086b4e3ceaee82fcd0",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -384,6 +384,8 @@
       "tests/grammar-unit-balance.test.mjs",
       "tests/grammar-unit-formats.test.mjs",
       "tests/grammar-usage-quality.test.mjs",
+      "tests/grammar-whys-screen.test.mjs",
+      "tests/grammar-whys.test.mjs",
       "tests/hard-meaning-words.test.mjs",
       "tests/heteronyms.test.mjs",
       "tests/hide-login-save.test.mjs",

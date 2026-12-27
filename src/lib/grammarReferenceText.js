@@ -225,3 +225,24 @@ export function prepareReferenceUnit(unit) {
     checkParts: unit.check.map((item) => explanationParts(item, checkSeen)),
   }
 }
+
+// 「なぜ、そうなる？」の欄。説明に例がなければ、その説明が付いた問題の文を例にする。
+// 矢印や × で形を見比べる例は、続けて読むと1つの文に聞こえるので読み上げない。
+const COMPARED_FORMS = /[→×＝=+…]| \/ /
+export function prepareReferenceWhys(rows, sentenceOf) {
+  return rows.map(({ why, sampleId }) => {
+    const seen = new Set()
+    const sample = why.ex?.length ? null : sentenceOf(sampleId)
+    const examples = why.ex?.length ? why.ex : sample ? [{ en: sample.en, ja: sample.ja }] : []
+    return {
+      id: why.id,
+      qParts: explanationParts(why.q, seen),
+      aParts: [why.a].flat().map((paragraph) => explanationParts(paragraph, seen)),
+      examples: examples.map((example) => ({
+        ...example,
+        parts: exampleParts(example.en),
+        speech: !COMPARED_FORMS.test(example.en),
+      })),
+    }
+  })
+}

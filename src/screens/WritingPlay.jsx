@@ -7,6 +7,8 @@ import {
   getWritingStepTranslation,
   getWritingThemeExam,
 } from '../data/writing.js'
+import { grammarWhysForWriting } from '../data/grammar-whys/index.js'
+import { GrammarWhys } from '../components/GrammarWhys.jsx'
 import { getLevel } from '../data/levels.js'
 import { ALL_WORDS } from '../data/vocab.js'
 import {
@@ -783,6 +785,7 @@ function WritingPlayBody() {
                 )}
               </div>
             )}
+            {segmentComplete && grammar && <GrammarWhys whys={grammarWhysForWriting(grammar.id)} className="mt-3" />}
           </section>
         )}
       </main>
