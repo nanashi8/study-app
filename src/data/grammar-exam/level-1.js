@@ -391,7 +391,7 @@ d@se-4 A: Who told you that story? / B: ___
 ! none other than 〜 は「ほかでもない〜」と、意外な人や有名な人を強める言い方です。himself でさらに強めています。
 - 人を強めているので which は使えない / 「ほかでもない本人だ」と正しい形で強めている / but と than が重なり、形が正しくない / 語順が正しくなく、意味が通らない
 
-f@ai-5 Among the documents ___ a letter written by the king himself. (be)
+f@ai-4 Among the documents ___ a letter written by the king himself. (be)
 > were / *was / being / been
 = その書類の中に、国王自身が書いた手紙が1通ありました。
 ~ 前に出した語句でなく主語に合わせる
@@ -457,7 +457,7 @@ d@se-4 A: Did the meeting go well? / B: No. We’ve reached a point ___
 ! point「段階・点」を場所のように考え、where で受けます。うしろは足りない物のない文です。
 - うしろの文に足りない物がないので使えない / 前に a point があるので、先行詞をふくむ語は使えない / 「だれも賛成できない段階」と正しく説明している / that と it が重なり、文がつながらない
 
-f@ai-5 She is the only one of the students who ___ fluent Arabic. (speak)
+f@ai-4 She is the only one of the students who ___ fluent Arabic. (speak)
 > speak / *speaks / speaking / to speak
 = 彼女は、その学生たちの中でアラビア語を流ちょうに話すただ1人の人です。
 ~ the only one of 〜 who のうしろの動詞
@@ -589,7 +589,7 @@ d@tk-4 A: How is the committee’s work going? / B: ___
 ! Each of the members は1人ずつ考えるので has で受けます。every のうしろは単数、the work は数えられない名詞です。
 - 語順が正しくなく、意味が通らない / each を単数で受けた正しい形で、ようすを伝えている / every のうしろは単数の名詞にする必要がある / work は数えられないので are では受けない
 
-f@ai-5 The police ___ now looking for the missing child. (be)
+f@ai-4 The police ___ now looking for the missing child. (be)
 > is / be / *are / being
 = 警察は今、行方の分からない子どもを探しています。
 ~ the police は複数で受ける
@@ -655,7 +655,7 @@ d@se-4 A: How often does the bus come? / B: ___
 ! 「10分おきに」は every ten minutes です。数が付くと名詞は複数になります。or so は「〜くらい」です。
 - each に数は付けず、名詞の形も正しくない / 数が付くので minutes と複数にする必要がある / 「10分おきくらい」と間隔を正しく答えている / 語の組み合わせが正しくなく、意味が通らない
 
-f@ai-5 Three quarters of the students in this school ___ by train. (come)
+f@ai-4 Three quarters of the students in this school ___ by train. (come)
 > comes / *come / coming / to come
 = この学校の生徒の4分の3は電車で通っています。
 ~ 分数のうしろの名詞に合わせる

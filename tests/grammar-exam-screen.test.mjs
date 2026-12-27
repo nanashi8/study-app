@@ -75,6 +75,8 @@ before(async () => {
     const { useStore } = await import(moduleUrl('/src/store/useStore.js'))
     // 文法のデータは、まだ読み込まれていない（画面を開くときに読む）ので、同じ道で読む。
     const grammar = await import(moduleUrl('/src/data/grammar.js') ?? '/src/data/grammar.js')
+    // 正解で自動で次へ進む設定のままだと、機械が混んだときに解説を見る前に次の問題へ移って落ちる（2026-12-27）。
+    useStore.getState().setContentSetting(null, 'autoAdvanceCorrect', false)
     window.__grammarExamTest = { store: useStore, grammar }
   })
 })

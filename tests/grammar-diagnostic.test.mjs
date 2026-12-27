@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { GRAMMAR_STRANDS } from '../src/data/grammar-strands.js'
 import { GRAMMAR_PRACTICE, getGrammar, grammarPracticeByTopic } from '../src/data/grammar.js'
+import { GRAMMAR_EXAM_REFS } from '../src/data/grammar-exam/refs.js'
 import { grammarVariationKey } from '../src/lib/grammarDeck.js'
 import { grammarReferenceFor } from '../src/data/grammar-reference/index.js'
 import {
@@ -361,15 +362,45 @@ for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
       }
       assert.equal(byUnit.size, EXPECTED_UNITS[scope.id])
       for (const [key, ids] of byUnit) assert.ok(ids.size >= 8, `${key} の${slot}が30回で${ids.size}通りしかない`)
-      // 続けて2回始め直したときに同じ問題になる単元は、平均で1割まで（単元に選択問題が18問ある）。
+      // 続けて2回始め直したときに同じ問題になる単元は、平均で1割ほど（入試をもとにした問題が単元に10問あり、そこから選ぶ）。
       let same = 0
       for (let index = 1; index < runs.length; index += 1) {
         const before = new Set(runs[index - 1][slot])
         same += runs[index][slot].filter((id) => before.has(id)).length
       }
       const rate = same / ((runs.length - 1) * EXPECTED_UNITS[scope.id])
-      assert.ok(rate <= 0.1, `${scope.id} の${slot}で同じ問題が${(rate * 100).toFixed(1)}%`)
+      assert.ok(rate <= 0.13, `${scope.id} の${slot}で同じ問題が${(rate * 100).toFixed(1)}%`)
     }
+  })
+}
+
+// 入試をもとにした問題を先に出す（requests/2026-12-27-grammar-exam-track-mix.json）。前は選択問題の中から同じ重みで選び、約8%しか出なかった。
+for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
+  test(`${scope.label}：全${EXPECTED_UNITS[scope.id]}単元の1問目も2問目も、単元の10問を出し切るまで入試をもとにした問題だけを出す`, () => {
+    let record = null
+    const types = new Set()
+    // 全部まちがえる受け方で1回に2問ずつ。5回で各単元の10問を出し切り、6回目からほかの問題を出す。
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      record = startGrammarDiagnostic(record, scope.id, attempt, (attempt + 1) * 7919)
+      let asked = 0
+      for (let guard = 0; guard < 40; guard += 1) {
+        const ids = nextGrammarDiagnosticRound(record)
+        if (!ids.length) break
+        for (const id of ids) {
+          const item = getGrammar(id)
+          assert.equal(item.formatSource === 'grammar-exam', attempt < 5, `第${attempt + 1}回 ${id}`)
+          if (attempt < 5) {
+            types.add(item.questionType)
+            assert.equal(item.examTrack, ['5', '4', '3'].includes(item.level) ? 'high' : 'university', id)
+            if (scope.id === 'high') assert.equal(GRAMMAR_EXAM_REFS[item.examRef], 'high', id)
+          }
+          asked += 1
+          record = recordGrammarDiagnosticAnswer(record, id, false, attempt)
+        }
+      }
+      assert.equal(asked, EXPECTED_UNITS[scope.id] * 2)
+    }
+    for (const type of ['choice', 'usage', 'word-order', 'form', 'dialogue', 'rewrite']) assert.ok(types.has(type), type)
   })
 }
 

@@ -55,7 +55,7 @@ export const GRAMMAR_EXAM_REFERENCES = Object.freeze({
   "kn6-2": "神奈川県",
   "kn6-3": "神奈川県",
   "kn6-4": "神奈川県",
-  "na8-1": "長野県",
+  "na8-2": "長野県",
   "kt7-1": "京都府",
   "tg25-2": "東北学院高",
   "tg25-3": "東北学院高",

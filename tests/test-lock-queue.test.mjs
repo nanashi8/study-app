@@ -27,13 +27,15 @@ const cleanEnv = (extra) => {
   return { ...env, STUDY_APP_TEST_LOCK_POLL_MS: '100', ...extra }
 }
 
-// 順番を取って holdMs 持つ処理。取った時刻と手放した時刻を出す。
-const holder = (lockDir, label, holdMs) => new Promise((resolve) => {
+// 順番を取って holdMs 持つ処理。取った時刻と手放した時刻を出す。until を渡すと、そのファイルができるまでは手放さない。
+const holder = (lockDir, label, holdMs, until = '') => new Promise((resolve) => {
   const child = spawn(process.execPath, ['--input-type=module', '-e', `
+import { existsSync } from 'node:fs'
 import { acquireTestLock } from ${JSON.stringify(LOCK)}
 const release = acquireTestLock(${JSON.stringify(label)}, { log: (line) => console.error(line) })
 console.log('start', Date.now())
 await new Promise((done) => setTimeout(done, ${holdMs}))
+while (${JSON.stringify(until)} && !existsSync(${JSON.stringify(until)})) await new Promise((done) => setTimeout(done, 20))
 console.log('end', Date.now())
 release()
 `], { env: cleanEnv({ STUDY_APP_TEST_LOCK_DIR: lockDir }) })
@@ -44,16 +46,28 @@ release()
   child.on('close', () => resolve({ label, ...Object.fromEntries(out.trim().split('\n').map((line) => line.split(' ')).map(([kind, at]) => [kind, Number(at)])), err }))
 })
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+const waitFor = async (what, ready) => {
+  const limit = Date.now() + 60_000
+  while (!ready()) {
+    assert.ok(Date.now() < limit, `${what}を60秒待っても、ならなかった`)
+    await wait(20)
+  }
+}
 
 test('B：順番は並んだ順に渡る（後から並んだ処理が追い越さない）', async () => {
   const lockDir = join(temp(), 'lock')
-  const first = holder(lockDir, '先に持つ', 1200)
-  await wait(400)
+  // 起動にかかる時間は機械の負荷で変わる。前の処理が並んだのを見てから次を起動し、並ぶ順を確かに決める
+  // （2026-12-27、120ミリ秒おきに起動するだけだったので、負荷で「三つ目」が「二つ目」より先に並んで落ちた）。
+  const allQueued = join(temp(), 'all-queued')
+  const first = holder(lockDir, '先に持つ', 1200, allQueued)
+  await waitFor('先に持つ処理が順番を取るの', () => existsSync(join(lockDir, 'owner.json')) && liveTickets(lockDir).length === 0)
   const waiting = []
   for (const label of ['一つ目', '二つ目', '三つ目', '四つ目']) {
     waiting.push(holder(lockDir, label, 80))
-    await wait(120)
+    await waitFor(`${label}が並ぶの`, () => liveTickets(lockDir).some((ticket) => ticket.label === label))
   }
+  await wait(300) // 並んだ処理が、待ちの1行を出すまで。
+  writeFileSync(allQueued, '')
   const results = [await first, ...(await Promise.all(waiting))]
   for (let index = 1; index < results.length; index++) {
     assert.ok(results[index].start >= results[index - 1].end, `${results[index].label} が ${results[index - 1].label} より先に始まった：${JSON.stringify(results)}`)

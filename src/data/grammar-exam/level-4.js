@@ -132,7 +132,7 @@ d@ue8-4 A: You didn’t answer the phone last night. / B: Sorry. ___
 ! 昨夜電話に出られなかった理由を言う場面です。そのときしていたことを表す過去進行形が合います。
 - 今していることで、昨夜の理由にならない / これからすることで、昨夜の理由にならない / 毎日の習慣で、昨夜の理由として合わない / 昨夜その時にしていたことで、理由になる
 
-f@na8-1 The boys were ___ on the grass when I saw them. (lie)
+f@na8-2 The boys were ___ on the grass when I saw them. (lie)
 > lieing / lied / *lying / lie
 = 私が見たとき、男の子たちは草の上でねころんでいました。
 ~ ie で終わる動詞の ing 形
@@ -200,7 +200,7 @@ d@mi7-1 A: The phone is ringing. / B: ___
 ! 電話が鳴っていると聞いて、その場で出ると決めた返事です。その場で引き受けることは I’ll で言います。
 - 昨日手に入れた話で、今の場面に合わない / 自分がかけているという話で、場面に合わない / その場で「私が出る」と引き受けている / 電話がないという話で、鳴っている場面に合わない
 
-f@na8-1 There ___ a big concert in this hall next Sunday. (be)
+f@na8-2 There ___ a big concert in this hall next Sunday. (be)
 > is being / was / *will be / be
 = 次の日曜日にこのホールで大きなコンサートがあります。
 ~ There の文の未来の形
@@ -268,7 +268,7 @@ d@ke8-2 A: Must I finish this report today? / B: ___ You can do it tomorrow.
 ! 明日でもよいと言っているので、今日する必要はありません。「その必要はない」は don’t have to で答えます。
 - 今日しなければならず、明日でよい話と合わない / 「してはいけない」の意味で、話に合わない / 「する必要はない」と答えて、あとの文に合う / Must I の質問の答えとして合わない
 
-f@na8-1 Ken had to ___ home alone because the last bus was gone. (go)
+f@na8-2 Ken had to ___ home alone because the last bus was gone. (go)
 > went / goes / going / *go
 = 最終バスが行ってしまったので、ケンは1人で家に帰らなければなりませんでした。
 ~ had to のうしろは原形
@@ -336,7 +336,7 @@ d@ue8-4 A: Do you think it will snow tonight? / B: ___ It’s very cold and clou
 ! 寒くてくもっているので、降ると思っています。前の内容を受けて「そう思う」と言うときは I think so. です。
 - Do you の質問に I’m not では答えない / 「そう思う」と答えて、あとの理由に合う / Do you の質問に it is では答えない / 好みを言っていて、質問の答えにならない
 
-f@na8-1 Please give this letter to Jim when he ___ back. (come)
+f@na8-2 Please give this letter to Jim when he ___ back. (come)
 > will come / came / coming / *comes
 = ジムがもどってきたら、この手紙をわたしてください。
 ~ when の中は未来でも現在形
@@ -404,7 +404,7 @@ d@mi7-1 A: Excuse me. Is there a bank around here? / B: ___ It’s next to the s
 ! Is there 〜? には there を使って答えます。あとに場所を教えているので、あるという答えの Yes, there is. です。
 - Is there の質問に it is では答えない / ないという答えで、場所を教える話に合わない / there で答えていて、あとの場所にも合う / Is there の質問に they are では答えない
 
-f@na8-1 There ___ two big trees in front of my house when I was a child. (be)
+f@na8-2 There ___ two big trees in front of my house when I was a child. (be)
 > are / *were / was / been
 = 私が子どものころ、家の前に大きな木が2本ありました。
 ~ when から時を決める There の文
@@ -472,7 +472,7 @@ d@ke8-2 A: Why did you go to the park so early? / B: ___
 ! Why は理由や目的をたずねます。To take pictures と「〜するために」で答えると、行った目的を伝えられます。
 - 行き方の答えで、How の質問に合う / 「〜するために」と目的を答えている / 期間の答えで、How long の質問に合う / いっしょに行った人の答えで、理由ではない
 
-f@na8-1 It started ___ just after we left school. (rain)
+f@na8-2 It started ___ just after we left school. (rain)
 > rains / rained / *to rain / rain
 = 私たちが学校を出たすぐあとに、雨が降り始めました。
 ~ start のうしろの動詞の形
@@ -609,7 +609,7 @@ d@ue8-4 A: Where should I get off the bus? / B: Don’t worry. ___
 ! Don’t worry と安心させているので、助けになることを言います。「いつ降りるか教える」が場面に合います。
 - 知らないと言っていて、安心させる流れに合わない / 降りる時を教えると言って、相手を助けている / 自分が降りた話で、質問の答えにならない / 電車に乗る話で、降りる場所の答えにならない
 
-f@na8-1 I’m thinking about which bus ___. (take)
+f@na8-2 I’m thinking about which bus ___. (take)
 > take / taking / *to take / took
 = どのバスに乗ればよいか考えています。
 ~ which＋名詞のうしろの動詞
@@ -677,7 +677,7 @@ d@mi7-1 A: Which subject do you like the best? / B: ___
 ! Which subject 〜 the best? は「いちばん好きな教科」をたずねています。教科の名前を the best で答えます。
 - Which の質問に Yes では答えない / いちばん好きな教科を答えていて、質問に合う / やさしさを比べていて、好きな教科の答えではない / いちばん好きなものを1つに決めて答えていない
 
-f@na8-1 This is the ___ day of this summer. (hot)
+f@na8-2 This is the ___ day of this summer. (hot)
 > hoter / hotest / hotter / *hottest
 = 今日は今年の夏でいちばん暑い日です。
 ~ t を重ねる最上級
@@ -813,7 +813,7 @@ d@mi7-1 A: What are you looking for? / B: ___
 ! look for 〜 は「〜をさがす」です。さがしている物を答えた My glasses が合います。look at や look after と区別します。
 - look at「見る」の質問に合う答え / look after「世話をする」の質問に合う答え / さがしている物を答えていて、質問に合う / look like「似ている」の質問に合う答え
 
-f@na8-1 My brother is good at ___ stories. (write)
+f@na8-2 My brother is good at ___ stories. (write)
 > write / wrote / to write / *writing
 = 兄は物語を書くのが得意です。
 ~ be good at のうしろの動詞
@@ -881,7 +881,7 @@ d@mi7-1 A: You aren’t from Canada, are you? / B: ___ I’m from Australia.
 ! カナダの出身ではないので、英語では No, I’m not. と答えます。日本語の「はい」につられて Yes にしません。
 - 内容が否定なので No で答えるのが正しい / カナダの出身だという意味になり、あとと合わない / No のうしろに肯定の形は続けない / Yes のうしろに否定の形は続けない
 
-f@na8-1 Your parents enjoyed the party, ___ they? (do)
+f@na8-2 Your parents enjoyed the party, ___ they? (do)
 > don’t / did / *didn’t / weren’t
 = ご両親はパーティーを楽しみましたよね。
 ~ 過去の一般動詞の付加疑問
@@ -949,7 +949,7 @@ d@ue8-4 A: Look! I made this cake for you. / B: ___ Thank you so much.
 ! お礼を言っているので、相手の親切に感動する言葉が合います。How nice of you! は「なんて親切なの」です。
 - 時刻をたずねていて、お礼につながらない / 作り方をたずねていて、すぐあとのお礼に合わない / 「お気の毒に」という言葉で、場面に合わない / 相手の親切に感動した言葉で、お礼につながる
 
-f@na8-1 What big ___ this elephant has! (ear)
+f@na8-2 What big ___ this elephant has! (ear)
 > ear / *ears / an ear / earing
 = このゾウはなんて大きな耳をしているのでしょう。
 ~ What に a がなければ複数形
@@ -1018,7 +1018,7 @@ d@ue8-4 A: Do you play the piano? / B: ___ But I stopped five years ago.
 ! 5年前にやめたので、以前はひいていたと分かります。I used to. のうしろには play the piano が省かれています。
 - 今もひくという意味で、やめた話に合わない / 以前はひいていたと答えて、あとの文に合う / これからひく予定の話で、やめた話に合わない / 一度もひいていない意味で、やめた話に合わない
 
-f@na8-1 There used to ___ many fireflies along this river. (be)
+f@na8-2 There used to ___ many fireflies along this river. (be)
 > are / were / been / *be
 = この川ぞいには昔、ホタルがたくさんいました。
 ~ There used to のうしろの be

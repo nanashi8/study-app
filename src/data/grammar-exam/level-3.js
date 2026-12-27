@@ -63,11 +63,12 @@ f@kt7-1 I have never ___ such a beautiful sunset. (see)
 ! have のうしろは過去分詞です。間に never が入っても形は変わりません。see の過去分詞 seen を選びます。
 - see の過去形なので have のうしろに置けない / have never のうしろに置く正しい過去分詞 / have のうしろに原形は置けない / have のうしろにこのまま ing 形は置けない
 
-e@c5-3 {My uncle} {*has moved=>moved} to Osaka {ten years ago} and {has lived} there since then.
-= おじは10年前に大阪に引っこし、それからずっとそこに住んでいます。
-~ ago と現在完了はいっしょに使えない
-! ten years ago は過去の決まった時なので、has moved を過去形の moved にします。後半は今も続くので has lived で正しい形です。
-- 主語として正しく、動詞の has にも合う / ago があるので、過去形の moved にする必要がある / 過去の時を表す語句として正しい / since then があり、今まで続くので正しい
+c@ue7-6 My uncle ___ to Osaka ten years ago, and he still lives there.
+> has moved / *moved / moves / has been moving
+= おじは10年前に大阪に引っこし、今もそこに住んでいます。
+~ ago があれば現在完了ではなく過去形
+! ten years ago は過去の決まった時を表します。この語句があるときは現在完了を使わず、過去形の moved にします。
+- 現在完了は、ago のような過去の決まった時といっしょに使えない / 10年前という過去の決まった時に合う過去形 / ふだんの習慣を表す形で、10年前のことに合わない / 今まで続く動作を表す形で、ago とはいっしょに使えない
 
 # perfprog|現在完了進行形
 c@ue8-6 He ___ the piano since noon, and he is still playing.
@@ -123,18 +124,19 @@ d@ke8-2 A: Your eyes are red. Are you OK? / B: ___
 ! 目が赤い原因は、今まで続いていた動作です。朝からずっと読んでいるという完了進行形の文が理由になります。
 - これからの予定で、今の目の赤さの理由にならない / 好みの話で、今の目の赤さの理由にならない / 去年の話で、今の目の赤さの理由にならない / 今まで続く動作で、目が赤い理由になる
 
-f@na8-1 The dog has been ___ behind the door since noon. (sit)
+f@na8-2 The dog has been ___ behind the door since noon. (sit)
 > sat / siting / *sitting / sit
 = その犬は正午からずっとドアのうしろにすわっています。
 ~ has been のうしろの ing 形のつづり
 ! has been のうしろを ing 形にして、今まで続くことを表します。sit は t を重ねて sitting とつづります。
 - been のうしろで「すわり続ける」動作を表せない / t を1つしか書いていない誤ったつづり / t を重ねて ing を付けた正しい形 / been のうしろに原形は置けない
 
-e@c5-3 {We} {*are waiting=>have been waiting} for the bus {for thirty minutes}, but it {hasn’t come} yet.
-= 私たちは30分バスを待っていますが、まだ来ません。
-~ 期間の for があれば完了進行形
-! for thirty minutes は「30分間ずっと」です。are waiting を have been waiting にして、30分前から続くことを表します。
-- 主語として正しく使われている / 期間の for があるので完了進行形にする必要がある / 続いている時間の長さとして正しい / yet があり「まだ来ていない」を表して正しい
+d@ue8-4 A: Is Ken still playing the game? / B: Yes. ___ He should stop now.
+> He played it yesterday. / He will play it tomorrow. / *He has been playing it for three hours. / He has never played it.
+= A: ケンはまだゲームをしているの？ B: うん。3時間ずっとしているよ。もうやめるべきだね。
+~ 今も続く動作の長さを for で伝える
+! still と Yes. から、ケンは今もゲームをしています。3時間前から今まで続く動作は has been playing 〜 for three hours で表します。
+- 昨日のことを言う文で、今もしているという流れに合わない / 明日のことを言う文で、「もうやめるべき」につながらない / 3時間前から今まで続いていることを表し、流れに合う / 「一度もしたことがない」の意味で、Yes. と食いちがう
 
 # passive|受動態
 c@ue8-6 This temple ___ about 500 years ago.
@@ -197,11 +199,12 @@ f@kt7-1 The window was ___ by the strong wind last night. (break)
 ! 窓は「こわされた」ので was＋過去分詞にします。break は break – broke – broken と変わるので broken です。
 - broke は過去形なので was のうしろに置けない / 窓が何かをこわしている意味になってしまう / was のうしろで「こわされた」を表す過去分詞 / was のうしろに原形は置けない
 
-e@c5-3 The new library {*was opened=>will be opened} {next month}, and {many books} for children {will be put} on the first floor.
-= 新しい図書館は来月開館し、1階には子ども向けの本がたくさん置かれます。
+f@na8-2 A new bridge will be ___ over this river next year. (build)
+> build / building / builds / *built
+= 来年、この川に新しい橋がかけられます。
 ~ 未来の受動態は will be＋過去分詞
-! next month とあるので未来のことです。was opened を will be opened にします。うしろの will be put と時もそろいます。
-- 来月のことなので will be opened にする必要がある / 未来の時を表す語句として正しい / 主語になる複数の名詞として正しい / 未来の受動態で、put は過去分詞も同じ形
+! 橋は「建てられる」側で、next year から未来の話です。未来の受動態は will be＋過去分詞なので、build を built にします。
+- be のうしろに動詞の原形は続けられない / 橋が何かを建てるという意味になってしまう / be のうしろに3単現の形は続けられない / will be のうしろで「建てられる」を表す過去分詞
 
 # patterns|文型(SVOO/SVOC)
 c@kn6-3 This song always ___ me happy.
@@ -257,18 +260,19 @@ d@ue8-4 A: Hello. My name is Robert Smith. / B: Nice to meet you, Robert. / A: _
 ! Everyone does. は「みんなそう呼ぶ」という意味です。呼び方を伝える Please call me Bob. が合います。
 - 呼び方を伝えていて、うしろの文につながる / 電話をかける意味の call で、呼び方の話ではない / 電話をしてほしいという意味で、話に合わない / 別の人の呼び方で、自分の名前の話に合わない
 
-f@na8-1 My uncle ___ me an interesting story when I visited him. (tell)
+f@na8-2 My uncle ___ me an interesting story when I visited him. (tell)
 > telled / tells / telling / *told
 = 訪ねたとき、おじはおもしろい話をしてくれました。
 ~ tell＋人＋物の過去形
 ! when I visited him から過去の話です。tell の過去形は told で、うしろに「人＋物」を続けます。
 - tell に ed を付けた形は使われない / 訪ねたときの話なので現在形は合わない / be動詞がないので文の動詞にならない / tell の過去形で、訪ねた時と合う
 
-e@c5-3 {My grandmother} {gave} {*to me an old watch=>me an old watch}, and I {use it} every day.
-= 祖母は私に古いうで時計をくれ、私はそれを毎日使っています。
-~ give のうしろの人と物の順
-! give のうしろは「人＋物」か「物＋to＋人」です。to me an old watch は me an old watch に直します。
-- 主語として正しく使われている / 過去にもらった話なので過去形で正しい / 「人＋物」の順のときに to は要らない / 今も毎日使うので現在形で正しい
+r@ue7-2 My grandmother gave an old watch to me. => My grandmother gave ___.
+> to me an old watch / an old watch me / *me an old watch / me to an old watch
+= 祖母は私に古いうで時計をくれました。
+~ give＋物＋to＋人を give＋人＋物に
+! give のうしろは「物＋to＋人」か「人＋物」です。人を先に置くときは to を付けず、me an old watch とします。
+- 人を先に置くときは to を付けない / 物を先に置くなら、人の前に to が必要になる / 「人＋物」の順で、to を付けない正しい形 / to は物の前ではなく、うしろに置いた人の前に付ける
 
 # inf2|不定詞応用
 c@ue8-6 It is important ___ us to protect nature.
@@ -324,18 +328,19 @@ d@ue8-4 A: Do you need any help? / B: Yes. ___
 ! Yes と答えているので、続けて頼みごとを言います。ask Ken to come で「ケンに来るよう頼む」となります。
 - 自分が手伝うという話で、Yes に合わない / 頼みごとをしていて、Yes にうまくつながる / 手伝ってほしくない意味で、Yes に合わない / もう終わった話で、Yes に合わない
 
-f@na8-1 He was kind enough ___ me the way to the station. (show)
+f@na8-2 He was kind enough ___ me the way to the station. (show)
 > show / showing / *to show / showed
 = 彼は親切にも駅への道を教えてくれました。
 ~ enough のうしろは to＋原形
 ! 「〜するほど十分に…」は 形容詞＋enough to＋原形です。enough のうしろなので show を to show にします。
 - enough のうしろに原形はそのまま置けない / enough のうしろに ing 形は続かない / enough to で「〜するほど」という意味になる / 文の動詞は was なので、過去形は続かない
 
-e@c5-3 It is {very difficult} {for} young children {*sitting=>to sit} still {for a long time}.
-= 小さな子どもが長い間じっとすわっているのはとても難しいです。
-~ It is 〜 for 人のうしろは to
-! It is 〜 for 人のうしろは to＋原形です。It は to 以下を受けるので、sitting を to sit にします。
-- It is のうしろの形容詞として正しい / 動作をする人を表す語として正しい / for 人のうしろなので to sit にする必要がある / 時間の長さを表す語句として正しい
+f@kt7-1 It is difficult for young children ___ still for a long time. (sit)
+> sit / *to sit / sat / sits
+= 小さな子どもが長い間じっとすわっているのは難しいです。
+~ It is 〜 for 人のうしろは to＋原形
+! It は to 以下を受けています。It is＋形容詞＋for＋人のうしろは to＋原形なので、sit を to sit にします。
+- for 人のうしろに、to のない原形は続けられない / for 人 to で「人が〜すること」になる / 文の動詞 is がもうあるので、過去形は続けられない / 文の動詞 is がもうあるので、現在形は続けられない
 
 # bareinf|原形不定詞
 c@kn6-3 Please let me ___ your idea.
@@ -391,18 +396,19 @@ d@ue8-4 A: This box is too heavy for me. / B: ___
 ! 重すぎて困っている相手への返事です。Let me help you carry it. は「運ぶのを手伝わせて」という申し出になります。
 - 家に帰らせてという意味で、場面に合わない / 重い箱を運ぶ手伝いを申し出ている / 自分がつかれた話で、相手への返事にならない / 自分が助けを頼んでいて、場面に合わない
 
-f@na8-1 What made you ___ to learn Japanese? (decide)
+f@na8-2 What made you ___ to learn Japanese? (decide)
 > decided / to decide / *decide / deciding
 = どうして日本語を学ぼうと決めたのですか。
 ~ What made you＋原形で理由をたずねる
 ! What made you 〜? は「何があなたに〜させたか」で、理由をたずねる言い方です。you のうしろは原形の decide です。
 - made you のうしろに過去形は置けない / made you のうしろに to は付けない / made you のうしろなので原形のまま使う / made you のうしろに ing 形は置けない
 
-e@c5-3 {My mother} {made} my brother {*to clean=>clean} his room {before} he went out.
+c@hk8-1 My mother ___ my brother clean his room before he went out.
+> told / wanted / *made / asked
 = 母は弟に、出かける前に部屋をそうじさせました。
-~ make のうしろに to を付けない
-! make＋人のうしろは to のない原形です。my brother のうしろの to clean を clean に直します。
-- 主語として正しく使われている / 「〜させた」という過去の動詞で正しい / make 人のうしろなので clean にする必要がある / うしろに主語と動詞が続く接続詞として正しい
+~ 人＋原形が続くのは make
+! my brother のうしろが、to のない原形の clean です。〈動詞＋人＋原形〉で「人に〜させる」となるのは、この中では made だけです。
+- tell は人のうしろに to＋原形が必要になる / want は人のうしろに to＋原形が必要になる / make＋人＋原形で「人に〜させる」になる / ask は人のうしろに to＋原形が必要になる
 
 # verbforms|動詞と不定詞・動名詞
 c@ke8-1 We enjoyed ___ about our future.
@@ -465,11 +471,12 @@ f@kt7-1 I remember ___ this movie when I was ten. (watch)
 ! when I was ten から、もう見た映画だと分かります。「〜したことを覚えている」は remember 〜ing なので watching です。
 - remember のうしろに原形はそのまま置けない / 「忘れずに見る」の意味で、過去の話に合わない / remember のうしろに過去形は置けない / もうしたことを「覚えている」という意味になる
 
-e@c5-3 I {would like} {*visiting=>to visit} Italy {someday} because I want {to see} old churches there.
-= そこで古い教会を見たいので、いつかイタリアを訪れたいです。
-~ would like のうしろは to＋原形
-! would like は「〜したい」で、うしろは to＋原形です。visiting を to visit に直します。
-- 「〜したい」のていねいな言い方として正しい / would like のうしろなので to visit にする必要がある / 「いつか」という未来を表して正しい / want のうしろの to＋原形として正しい
+d@tg25-4 A: Where do you want to go this summer? / B: ___ I want to see the old churches there.
+> I enjoyed visiting Italy. / *I’d like to visit Italy. / I finished visiting Italy. / I stopped visiting Italy.
+= A: この夏はどこへ行きたい？ B: イタリアを訪れたいな。そこの古い教会を見たいんだ。
+~ したいことを答える would like to
+! 「どこへ行きたいか」と聞かれているので、したいことを答えます。I’d like to＋原形で「〜したい」となり、I’d like to visit Italy. が合います。
+- 「訪れて楽しかった」と、終わったことを言う文になる / would like to＋原形で「〜したい」と答えている / 「訪れ終えた」の意味で、これからの希望の答えにならない / 「訪れるのをやめた」の意味で、うしろの希望と食いちがう
 
 # indirect|間接疑問
 c@ue8-6 I don’t know what time ___.
@@ -525,18 +532,19 @@ d@mi7-1 A: ___ / B: Sure. It’s half past two.
 ! 答えは今の時刻です。Could you tell me のうしろに what time it is と〈主語＋動詞〉の順で続けたていねいな質問が合います。
 - 起きる時刻の質問で、Sure. という返事に合わない / ていねいに今の時刻をたずね、答えにも合う / 彼が来た時の質問で、今の時刻の答えに合わない / 帰る時間かの質問で、Sure. のあとと合わない
 
-f@na8-1 I asked her what she ___ for dinner the day before. (eat)
+f@na8-2 I asked her what she ___ for dinner the day before. (eat)
 > eats / eat / eating / *ate
 = 私は彼女に、前の日の夕食に何を食べたかたずねました。
 ~ 間接疑問の中の時をそろえる
 ! the day before「前の日」のことなので過去の形にします。did を使わず、eat を ate に変えて主語のうしろに置きます。
 - 前の日の話なので現在形は合わない / 主語が she で、前の日の話なので合わない / be動詞がないので文の動詞にならない / 前の日のことを過去形で表している
 
-e@c5-3 {Can you} tell me {why} {*did he leave=>he left} {so early} yesterday?
+r@tg25-2 Why did he leave so early yesterday? Can you tell me? => Can you tell me ___ so early yesterday?
+> why did he leave / why he leaves / why left he / *why he left
 = 彼が昨日なぜそんなに早く帰ったのか教えてくれますか。
-~ 文の中の疑問文に did を残さない
-! 文の中に入った疑問文は〈主語＋動詞〉の順です。did he leave を he left に直します。
-- 人に頼む言い方として正しい / 理由を表す疑問詞として正しい / 主語＋動詞の順の he left にする必要がある / 「そんなに早く」を表す語句として正しい
+~ why の疑問文を文の中に入れる
+! 文の中に入った疑問文は〈疑問詞＋主語＋動詞〉の順です。did を使わないので、leave を過去形にして why he left とします。
+- ふつうの疑問文の順のままで、did が残っている / 昨日のことなので、現在形の leaves は合わない / 動詞が主語より前に来てしまっている / 疑問詞＋主語＋動詞の順で、時も過去になっている
 
 # relative|関係代名詞
 c@ue8-6 The man ___ is talking with my father is a famous writer.
@@ -592,18 +600,19 @@ d@ke8-2 A: Which is your sister in this picture? / B: ___
 ! どの人かをたずねられています。who is wearing glasses と特徴を付けると、どの女の子かが分かります。
 - どの人が妹なのかを見分けられない / めがねをかけている子だと、特徴で答えている / 写真をとった人の話で、質問の答えにならない / 好きなものの話で、質問の答えにならない
 
-f@na8-1 The people who ___ in this building are very friendly. (work)
+f@na8-2 The people who ___ in this building are very friendly. (work)
 > works / *work / working / is working
 = この建物で働く人たちはとても親しみやすいです。
 ~ who のうしろの動詞は先行詞に合わせる
 ! who の前の先行詞は The people で複数です。who のうしろの動詞もこれに合わせ、s を付けず work とします。
 - 先行詞 The people が複数なので s は付けない / 先行詞が複数なので s のない形になる / be動詞がないので who のうしろの動詞にならない / 先行詞が複数なので is は合わない
 
-e@c5-3 The letter {*who=>which} {arrived} this morning {was} from a friend {I met} in Australia.
-= 今朝届いた手紙は、オーストラリアで会った友だちからでした。
-~ 物の先行詞に who は使わない
-! 先行詞 The letter は物なので、who ではなく which（または that）を使います。うしろの a friend I met は正しい形です。
-- 先行詞が物なので which にする必要がある / 今朝届いたという過去の動詞で正しい / 主語 The letter に合う動詞として正しい / 目的格の関係代名詞を省いた形で正しい
+c@hk8-1 The letter ___ arrived this morning was from my friend in Australia.
+> who / it / whose / *which
+= 今朝届いた手紙は、オーストラリアにいる友だちからでした。
+~ 物を説明する主格の which
+! 先行詞 The letter は物で、うしろの arrived の主語が足りません。物を受けて主語の働きをする which を選びます。
+- 人を受ける語で、手紙のような物には使わない / 2つの文をつなぐ働きがない / うしろに持ち物を表す名詞が必要になる / 物を受けて、arrived の主語になる
 
 # participle|分詞
 c@ue8-6 The language ___ in that country is Spanish.
@@ -666,11 +675,12 @@ f@kt7-1 My sister ___ in Paris often sends me pictures. (live)
 ! 文の動詞はうしろの sends です。live は姉を説明する部分なので、現在分詞の living に変えます。
 - 文の動詞 sends と動詞が2つ並んでしまう / 姉が「住まれた」となり、説明にならない / 「住んでいる姉」とうしろから説明している / 名詞のうしろに原形は続けられない
 
-e@c5-3 {There were} a lot of {people} {*waited=>waiting} for the famous singer {in front of} the hotel.
-= ホテルの前には、その有名な歌手を待つ人がたくさんいました。
-~ 「〜している人」は現在分詞
-! 人々は「待っている」側なので、waited を waiting にします。people waiting for 〜 で「〜を待つ人々」です。
-- 「〜がいた」を表す形として正しい / a lot of のうしろの複数の名詞として正しい / 「待っている人」なので waiting にする必要がある / 「〜の前に」という場所の語句として正しい
+f@na8-2 There were a lot of people ___ for the singer in front of the hotel. (wait)
+> waited / wait / *waiting / waits
+= ホテルの前には、その歌手を待っている人がたくさんいました。
+~ 「〜している人」は現在分詞で説明
+! 人々は「待っている」側なので、wait を waiting にします。people waiting for 〜 で「〜を待っている人々」です。
+- 文の動詞 were がもうあるので、過去形は続けられない / 文の動詞 were がもうあるので、原形は続けられない / 「待っている人々」と、うしろから名詞を説明する / 文の動詞 were がもうあるので、現在形は続けられない
 
 # comparison|比較応用
 c@ue8-6 Mt. Fuji is higher than ___ mountain in Japan.
@@ -726,18 +736,19 @@ d@ue8-4 A: How was the math test? / B: ___ I couldn’t finish it.
 ! 終わらなかったので、難しかったという内容になります。much は比較級 harder を「ずっと」と強めています。
 - いちばんやさしかった意味で、終わらない話に合わない / 前よりやさしかった意味で、終わらない話に合わない / 思ったよりずっと難しく、終わらない理由になる / 英語と同じくらいやさしい意味で、話に合わない
 
-f@na8-1 Health is ___ than money for me. (good)
+f@na8-2 Health is ___ than money for me. (good)
 > gooder / best / *better / well
 = 私にとって、健康はお金よりよいものです。
 ~ good の比較級は better
 ! than があるので比較級にします。good は er を付けず、good – better – best と形が変わるので better です。
 - good に er を付けた形は使われない / 最上級なので than とは使えない / good の比較級で than に続く / もとの形なので than とは使えない
 
-e@c5-3 {The population} of Tokyo is {*very larger=>much larger} than {that} of {any other city} in Japan.
-= 東京の人口は日本のほかのどの都市よりもずっと多いです。
+c@ue7-6 The population of Tokyo is ___ larger than that of my city.
+> very / *much / more / most
+= 東京の人口は私の市の人口よりずっと多いです。
 ~ 比較級を強めるのは very ではなく much
-! 比較級を「ずっと」と強めるのは much です。very は比較級の前に置けないので、very larger を much larger に直します。
-- 「人口」を表す単数の主語として正しい / 比較級を強めるので much larger にする必要がある / the population をくり返さないための語で正しい / any other のうしろの単数形として正しい
+! larger という比較級を「ずっと」と強めるのは much です。very は比較級の前に置けません。
+- もとの形の形容詞を強める語で、比較級の前には置けない / 比較級の前に置いて「ずっと」と強める / larger がもう比較級なので、more は重ねられない / 最上級を作る語で、larger や than とは使えない
 
 # conj|接続詞
 c@ke8-1 ___ he was tired, he kept running until the goal.
@@ -793,18 +804,19 @@ d@mi7-1 A: Why don’t we go hiking tomorrow? / B: That’s nice, ___ I have to 
 ! 「いいですね」と言ったあとに、すぐには行けない事情を続けています。反対の内容をつなぐ but が合います。
 - 宿題が「よい」理由になってしまい合わない / 「だから」となり、流れに合わない / 条件を表し、流れに合わない / よいと言ったあとに、反対の事情をつないでいる
 
-f@na8-1 We’ll start the party as soon as Emma ___. (arrive)
+f@na8-2 We’ll start the party as soon as Emma ___. (arrive)
 > will arrive / *arrives / arrived / arriving
 = エマが着いたらすぐにパーティーを始めます。
 ~ as soon as の中の動詞
 ! エマが着くのは未来のことですが、as soon as のまとまりの中では現在形を使います。主語に合わせて arrives とします。
 - 時を表すまとまりの中では will を使わない / 未来のことでも現在形にする、正しい形 / これからのことなので過去形は合わない / be動詞がないので文の動詞にならない
 
-e@c5-3 {Although} the test {was difficult}, {*but most=>most} of the students {passed} it.
+c@ue8-6 Although the test was difficult, ___ passed it.
+> but most of the students / *most of the students / so most of the students / and most of the students
 = テストは難しかったのですが、ほとんどの生徒が合格しました。
-~ Although と but を重ねない
-! Although がもう「〜だけれども」を表しているので、but は要りません。but most の but を取って most of the students と続けます。
-- 「〜だけれども」を表す接続詞として正しい / 過去のテストの話で、正しい形になっている / Although と重なる but を取る必要がある / 過去の結果を表す動詞の形として正しい
+~ Although の文に but を重ねない
+! Although がもう「〜だけれども」と2つの文をつないでいます。ほかの接続詞は重ねず、most of the students と続けます。
+- Although と but を1つの文で重ねて使うことはできない / Although だけで2つの文がつながり、正しい文になる / 「だから」の意味で、Although と重ねることもできない / Although がもう文をつないでいるので、and は要らない
 
 # sothat|so...that
 c@ue8-6 The movie was ___ interesting that I watched it twice.
@@ -860,18 +872,19 @@ d@ue8-4 A: Why didn’t you buy that jacket? / B: ___
 ! 買わなかった理由をたずねています。「とても高くて買えなかった」の so expensive that I couldn’t が理由になります。
 - 買ったと言っていて、質問の内容と合わない / 値段が高くて買えなかった理由を答えている / 買えるほど安かったとなり、理由にならない / 毎日着ているとなり、買わなかった話と合わない
 
-f@na8-1 The bag was so heavy that nobody could ___ it. (lift)
+f@na8-2 The bag was so heavy that nobody could ___ it. (lift)
 > lifted / lifts / *lift / lifting
 = そのかばんはとても重くて、だれも持ち上げられませんでした。
 ~ that の中の could のうしろ
 ! that の中にも助動詞の決まりは同じようにあてはまります。could のうしろなので原形の lift のままです。
 - could のうしろに過去形は置けない / could のうしろの動詞に s は付けない / could のうしろなので原形にする / could のうしろに ing 形は置けない
 
-e@c5-3 It was {*such=>so} {cold} yesterday that {nobody} {went out} after dark.
-= 昨日はとても寒かったので、暗くなってからはだれも外出しませんでした。
-~ 形容詞だけなら such ではなく so
-! うしろが cold という形容詞だけなので so を使います。such は such a cold day のように名詞があるときに使います。
-- 形容詞だけが続くので so にする必要がある / 天気を表す形容詞として正しい / 「だれも〜ない」を表す主語として正しい / 過去の話なので過去形で正しい
+r@hk8-3 He was very tired, so he couldn’t walk any more. => He was so tired ___ he couldn’t walk any more.
+> than / to / which / *that
+= 彼はとてもつかれていたので、もう歩けませんでした。
+~ 「, so＋結果」を so 〜 that に
+! 「とても〜なので…」は so＋形容詞＋that＋主語＋動詞で表します。結果の he couldn’t walk の前に that を置きます。
+- 比較級といっしょに使う語で、so tired には続かない / to のうしろは動詞の原形で、主語は続けられない / 前の名詞を説明する語で、結果をつなぐ働きはない / so tired と組んで、「とてもつかれていたので」の結果をつなぐ
 
 # prep|前置詞
 c@ue8-6 I fell asleep ___ the movie because I was tired.
@@ -927,18 +940,19 @@ d@ke8-2 A: How long will you stay in Kyoto? / B: ___
 ! これからいる期間をたずねています。「次の金曜日までずっと」と終わりの時を until で答えられます。
 - 行き方の答えで、How の質問に合う / 「先週から」の意味で、これからの話に合わない / 「昨日まで」の意味で、これからの話に合わない / いる期間の終わりを答えていて合う
 
-f@na8-1 He left the room without ___ a word. (say)
+f@na8-2 He left the room without ___ a word. (say)
 > say / said / to say / *saying
 = 彼は一言も言わずに部屋を出ました。
 ~ without のうしろの動詞の形
 ! without は前置詞なので、うしろの動詞は ing 形にします。without saying a word で「一言も言わずに」です。
 - 前置詞のうしろに原形は置けない / 前置詞のうしろに過去形は置けない / 前置詞のうしろに to＋原形は置けない / 前置詞のうしろなので ing 形にする
 
-e@c5-3 {We have} {been friends} {*since=>for} more than ten years, {although} we live far away from each other.
-= 遠く離れて住んでいますが、私たちは10年以上友だちです。
+c@ke8-1 We have been friends ___ more than ten years.
+> since / while / *for / from
+= 私たちは10年以上ずっと友だちです。
 ~ 期間の長さは since ではなく for
-! more than ten years は期間の長さなので、since を for に直します。since のうしろは始まった時です。
-- 今まで続くことを表す現在完了で正しい / 現在完了の過去分詞と補語として正しい / 期間の長さの前なので for にする必要がある / 「〜だけれども」を表す接続詞として正しい
+! more than ten years は期間の長さです。「〜の間ずっと」は for で表し、since は始まった時の前に置きます。
+- うしろには、期間の長さではなく始まった時が来る / うしろに主語と動詞が必要な接続詞 / 期間の長さの前に置いて「〜の間」を表す / 始まる時や場所を表す語で、期間の長さには使わない
 
 # tag|付加疑問
 c@ue8-6 You have been to Nara, ___?
@@ -994,18 +1008,19 @@ d@mi7-1 A: You haven’t had lunch yet, have you? / B: ___ I’m so hungry.
 ! おなかがすいているので、食べていません。英語では内容が否定なら No, I haven’t. と答えます。
 - もう食べたという意味で、空腹の話に合わない / 食べていないことを No で正しく答えている / No のうしろに肯定の形は続けない / Yes のうしろに否定の形は続けない
 
-f@na8-1 Your sister won’t be late, ___ she? (will)
+f@na8-2 Your sister won’t be late, ___ she? (will)
 > won’t / *will / does / would
 = 妹さんはおくれませんよね。
 ~ won’t の文の付加疑問
 ! won’t は will not を短くした形なので、前は否定文です。付加疑問は肯定の will にします。
 - 前が否定文なので、うしろも否定にはできない / 否定文に合う、肯定の形になっている / 前の文の助動詞は will なので合わない / 前の文と時が合わず、助動詞もちがう
 
-e@c5-3 {Your parents} {were} at the concert {last night}, {*didn’t they=>weren’t they}?
+c@hk8-1 Your parents were at the concert last night, ___?
+> didn’t they / weren’t you / aren’t they / *weren’t they
 = ご両親は昨夜コンサートにいましたよね。
-~ be動詞の過去の付加疑問
-! 前の文の動詞は be動詞の were です。didn’t they ではなく weren’t they とします。
-- 付加疑問の they に合う複数の主語で正しい / 主語が複数の過去の文で正しい / 過去の時を表す語句として正しい / be動詞の文なので weren’t they にする必要がある
+~ were の文に付ける付加疑問
+! 前の文は be動詞の過去の肯定文で、主語は Your parents です。否定の weren’t と代名詞の they で weren’t they? とします。
+- 一般動詞の文ではないので、did は使わない / 主語は Your parents なので、you ではなく they で受ける / 昨夜のことなので、現在形の aren’t は合わない / be動詞の過去の肯定文に合う否定の形になる
 
 # subjunctive|仮定法(基礎)
 c@hk8-1 If I ___ a bird, I could fly to you.
@@ -1061,16 +1076,17 @@ d@ue8-4 A: I have to take care of my little brother, so I can’t come. / B: ___
 ! 相手は来られないので、かなわない願いを言います。事実とちがう願いは I wish＋過去形で表します。
 - 来られてうれしいとなり、来られない話に合わない / 来られない相手に「来られたらなあ」と言っている / hope のうしろの形が合わず、意味も通らない / いっしょに行こうとなり、来られない話に合わない
 
-f@na8-1 If I ___ his phone number, I would call him. (know)
+f@na8-2 If I ___ his phone number, I would call him. (know)
 > know / will know / known / *knew
 = 彼の電話番号を知っていれば、電話するのに。
 ~ If の中の動詞を過去形にする
 ! うしろに would call があるので仮定法です。今は知らないという事実とちがう仮定なので knew にします。
 - うしろに would があるので現在形は合わない / If の中に will は使わない / 過去分詞だけでは If の中の動詞にならない / 今の事実とちがう仮定を表す過去形
 
-e@c5-3 {If I} {were you}, {I} {*will tell=>would tell} the truth to your parents.
-= もし私があなたなら、ご両親に本当のことを話すでしょう。
-~ If I were you のうしろは would
-! If I were you は事実とちがう仮定です。うしろの文は will tell ではなく would tell にします。
-- 仮定を始める接続詞と主語として正しい / 事実とちがう仮定なので were で正しい / うしろの文の主語として正しい / 仮定法のうしろなので would tell にする必要がある
+d@mi7-1 A: I broke my father’s watch. What should I do? / B: ___
+> I wish I had a watch like his. / If I had a watch, I would lend it to you. / *If I were you, I would tell him the truth. / I wish I could come with you.
+= A: 父のうで時計をこわしちゃった。どうすればいいかな。 B: ぼくがきみなら、お父さんに本当のことを話すよ。
+~ 助言の If I were you
+! What should I do? と助言を求めています。If I were you, I would 〜 は「私があなたなら〜する」と助言する言い方です。
+- 「同じような時計があればなあ」と、自分の望みを言っている / 時計を貸す話で、「どうすればいいか」の答えにならない / 「私があなたなら〜する」と助言していて、流れに合う / いっしょに行けたらという望みで、時計の話に合わない
 `)

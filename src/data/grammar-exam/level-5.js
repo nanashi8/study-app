@@ -132,7 +132,7 @@ d@ke8-2 A: What does your brother do? / B: ___
 ! What does your brother do? は、ふだん何をしている人かという仕事の質問です。働く場所を答えた文が合います。
 - 今いる場所の答えで、Where の質問に合う / 仕事をたずねる質問に働く場所で答えている / 何をするのか分からず、質問の答えにならない / 年れいの答えで、How old の質問に合う
 
-f@na8-1 My mother ___ English every morning on the train. (study)
+f@na8-2 My mother ___ English every morning on the train. (study)
 > studys / *studies / studying / study
 = 母は毎朝、電車で英語を勉強します。
 ~ y で終わる動詞の3単現
@@ -200,7 +200,7 @@ d@mi7-1 A: Does Mike speak Japanese? / B: ___ He is learning it now.
 ! Does でたずねられたときは is では答えません。「少し話す」という意味の Yes, a little. なら、習っているという話ともつながります。
 - Does の質問に is で答えることはできない / Does の質問に isn’t で答えることはできない / 「少し話す」と答えていて、あとの文に合う / たずねられているのはマイクなので I では答えない
 
-f@na8-1 Does your aunt ___ in Kyoto? (live)
+f@na8-2 Does your aunt ___ in Kyoto? (live)
 > lives / *live / living / lived
 = おばさんは京都に住んでいますか。
 ~ Does のある文の動詞は原形
@@ -336,7 +336,7 @@ d@ue8-4 A: I’d like something to eat. / B: How about ___? It’s from my garde
 ! orange は母音の音で始まる数えられる名詞です。1つをすすめて It’s と受けているので、an orange とします。
 - 母音の音で始まる orange に a は付けない / an は1つを表すので、複数形とは使えない / 1つのオレンジを正しい冠詞ですすめている / 冠詞は名詞のうしろに置けない
 
-f@na8-1 It is ___ interesting story about space. (a)
+f@na8-2 It is ___ interesting story about space. (a)
 > a / *an / the / any
 = それは宇宙についてのおもしろい話です。
 ~ 次の語の音で a を an に変える
@@ -541,7 +541,7 @@ d@tg25-4 A: How do you come to school? / B: ___
 ! How do you come 〜? は交通の手段をたずねています。I walk. は「歩いて来る」という手段の答えになります。
 - 時刻の答えで、What time の質問に合う / 「歩いて」という手段を答えていて合う / How are you? への答えで、手段ではない / 曜日の答えで、When の質問に合う
 
-f@na8-1 Who ___ breakfast in your family? (make)
+f@na8-2 Who ___ breakfast in your family? (make)
 > make / *makes / making / does make
 = あなたの家ではだれが朝食を作りますか。
 ~ Who が主語なら動詞に s
@@ -816,7 +816,7 @@ d@ue8-4 A: Let’s play tennis after school. / B: ___ I have to go to the dentis
 ! あとに歯医者に行くという理由があるので、さそいを断ったと分かります。I’m sorry, I can’t. が断るときの言い方です。
 - さそいを受ける答えで、あとの理由に合わない / 断る言葉で、歯医者に行くという理由に合う / 賛成する言葉で、あとの理由に合わない / お礼への返事で、さそいの答えにならない
 
-f@na8-1 Never ___ up. You can do it! (give)
+f@na8-2 Never ___ up. You can do it! (give)
 > gives / giving / *give / gave
 = 決してあきらめないで。あなたならできます。
 ~ Never のうしろの動詞の形

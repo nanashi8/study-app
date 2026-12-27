@@ -140,6 +140,7 @@ function DiagnosticStart({ current, nextAttempt, onBegin, onBack }) {
         <Card className="space-y-2 p-4 text-sm font-bold text-ink/70">
           <h2 className="font-display text-base font-extrabold text-ink">{'すすめ方'}</h2>
           <p>{`1単元1問ずつ、易しい級から出します。${GRAMMAR_DIAGNOSTIC_ROUND}単元ずつの区切りで、${rounds}区切りに分けて解けます。`}</p>
+          <p>{'問題は、入試に出る形の問題から先に出します。中学の単元は高校入試、高校の単元は大学入試の形です。'}</p>
           <p>{'まちがえた単元は、次の区切りの初めにもう1問出します。2問ともまちがえたら「弱点」、2問目が合えば「あやふや」です。'}</p>
           <p>{'受け直すたびに、前の回と別の問題を出します。回ごとの成績は、結果の画面の「これまでの回」で見られます。'}</p>
           <p>{'途中でやめても続きから解けます。わからない問題は「わからない」を押すと、結果が正確になります。'}</p>

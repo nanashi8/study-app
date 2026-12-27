@@ -22,8 +22,8 @@
    "why": "英作文の教材（テーマ別・文法別）で扱う"
   },
   {
-   "format": "誤りの指摘を5級・4級に置く",
-   "why": "調べた高校入試にこの形がなかった。3級と大学入試の範囲に置いた"
+   "format": "誤りの指摘を高校入試の区分（5〜3級）に置く",
+   "why": "調べた高校入試にこの形がなかった。大学入試の区分だけに置く"
   },
   {
    "format": "足りない1語を補う並べかえ（中央大・文）",
@@ -563,7 +563,7 @@
    "read": "27a23c6b56cc"
   },
   "gr_nyushi_5_verb_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "46257d56b67a"
   },
@@ -613,7 +613,7 @@
    "read": "4c2ec16f5bde"
   },
   "gr_nyushi_5_negq_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "56c922a796e4"
   },
@@ -713,7 +713,7 @@
    "read": "a06635348628"
   },
   "gr_nyushi_5_article_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "273f0e89fb24"
   },
@@ -863,7 +863,7 @@
    "read": "96dda65e1af8"
   },
   "gr_nyushi_5_wh_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "13c32acd427c"
   },
@@ -1063,7 +1063,7 @@
    "read": "bb7ab5236466"
   },
   "gr_nyushi_5_imperative_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "feac5354dcea"
   },
@@ -1163,7 +1163,7 @@
    "read": "fa609191f924"
   },
   "gr_nyushi_4_pastprog_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "b4fe73683d7f"
   },
@@ -1213,7 +1213,7 @@
    "read": "e22a3dccea43"
   },
   "gr_nyushi_4_future_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "11ca0e4afee5"
   },
@@ -1263,7 +1263,7 @@
    "read": "ab676db0a570"
   },
   "gr_nyushi_4_modal_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "21dc8163110a"
   },
@@ -1313,7 +1313,7 @@
    "read": "151ab0d68593"
   },
   "gr_nyushi_4_conj_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "5a98534a2e47"
   },
@@ -1363,7 +1363,7 @@
    "read": "72b7869e49b0"
   },
   "gr_nyushi_4_there_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "4ccf1c7f45b7"
   },
@@ -1413,7 +1413,7 @@
    "read": "95cb111d7da0"
   },
   "gr_nyushi_4_inf_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "26141caa8666"
   },
@@ -1513,7 +1513,7 @@
    "read": "1bbdce0dee94"
   },
   "gr_nyushi_4_whto_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "7d8399c96293"
   },
@@ -1563,7 +1563,7 @@
    "read": "5f4b7ad0b7d7"
   },
   "gr_nyushi_4_comparison_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "a193b401fee9"
   },
@@ -1663,7 +1663,7 @@
    "read": "b304c10ac819"
   },
   "gr_nyushi_4_prep_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "91bfadde7b38"
   },
@@ -1713,7 +1713,7 @@
    "read": "1998b3d8e209"
   },
   "gr_nyushi_4_tag_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "e88105a66f27"
   },
@@ -1763,7 +1763,7 @@
    "read": "a60ec8692bfe"
   },
   "gr_nyushi_4_exclamation_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "782ee1f37e1a"
   },
@@ -1813,7 +1813,7 @@
    "read": "36496b3e23c6"
   },
   "gr_nyushi_4_usedto_10": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "a7f224d7f198"
   },
@@ -1863,9 +1863,9 @@
    "read": "586d2937916a"
   },
   "gr_nyushi_3_perfect_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "13b916adc398"
+   "exam": "ue7-6",
+   "format": "choice",
+   "read": "100bcfb89ae3"
   },
   "gr_nyushi_3_perfprog_01": {
    "exam": "ue8-6",
@@ -1908,14 +1908,14 @@
    "read": "8dec26fadf7b"
   },
   "gr_nyushi_3_perfprog_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "e2c5cdebc2d4"
   },
   "gr_nyushi_3_perfprog_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "268cbce6439b"
+   "exam": "ue8-4",
+   "format": "dialogue",
+   "read": "b19baee92ddd"
   },
   "gr_nyushi_3_passive_01": {
    "exam": "ue8-6",
@@ -1963,9 +1963,9 @@
    "read": "9ad1d07f1aff"
   },
   "gr_nyushi_3_passive_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "3cbdb77bcc94"
+   "exam": "na8-2",
+   "format": "form",
+   "read": "a9bc8b31c4e8"
   },
   "gr_nyushi_3_patterns_01": {
    "exam": "kn6-3",
@@ -2008,14 +2008,14 @@
    "read": "1697811d179c"
   },
   "gr_nyushi_3_patterns_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "8ba89cbd562b"
   },
   "gr_nyushi_3_patterns_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "b7c0dfff73f7"
+   "exam": "ue7-2",
+   "format": "rewrite",
+   "read": "ed7d592ddcda"
   },
   "gr_nyushi_3_inf2_01": {
    "exam": "ue8-6",
@@ -2058,14 +2058,14 @@
    "read": "3cd23bbb3dd0"
   },
   "gr_nyushi_3_inf2_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "721109bb6252"
   },
   "gr_nyushi_3_inf2_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "c614035fe2fa"
+   "exam": "kt7-1",
+   "format": "form",
+   "read": "df7aff81c595"
   },
   "gr_nyushi_3_bareinf_01": {
    "exam": "kn6-3",
@@ -2108,14 +2108,14 @@
    "read": "360fea960f18"
   },
   "gr_nyushi_3_bareinf_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "e11156bc10a5"
   },
   "gr_nyushi_3_bareinf_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "345f53b207be"
+   "exam": "hk8-1",
+   "format": "choice",
+   "read": "9cbdc6da4d20"
   },
   "gr_nyushi_3_verbforms_01": {
    "exam": "ke8-1",
@@ -2163,9 +2163,9 @@
    "read": "6d89d1db28ab"
   },
   "gr_nyushi_3_verbforms_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "5b64e441187a"
+   "exam": "tg25-4",
+   "format": "dialogue",
+   "read": "90eda61aa714"
   },
   "gr_nyushi_3_indirect_01": {
    "exam": "ue8-6",
@@ -2208,14 +2208,14 @@
    "read": "f27d184a5404"
   },
   "gr_nyushi_3_indirect_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "1d0d0e5e040a"
   },
   "gr_nyushi_3_indirect_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "db8970b20f4d"
+   "exam": "tg25-2",
+   "format": "rewrite",
+   "read": "7079d0fb3a59"
   },
   "gr_nyushi_3_relative_01": {
    "exam": "ue8-6",
@@ -2258,14 +2258,14 @@
    "read": "e8271f94a0d3"
   },
   "gr_nyushi_3_relative_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "4134e5e0431d"
   },
   "gr_nyushi_3_relative_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "650c109fbc2b"
+   "exam": "hk8-1",
+   "format": "choice",
+   "read": "d303bfd83c89"
   },
   "gr_nyushi_3_participle_01": {
    "exam": "ue8-6",
@@ -2313,9 +2313,9 @@
    "read": "ad2d8c36bf4b"
   },
   "gr_nyushi_3_participle_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "0032af7c278b"
+   "exam": "na8-2",
+   "format": "form",
+   "read": "6b1edced7f4d"
   },
   "gr_nyushi_3_comparison_01": {
    "exam": "ue8-6",
@@ -2358,14 +2358,14 @@
    "read": "7fe95a873fff"
   },
   "gr_nyushi_3_comparison_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "c76589c831c0"
   },
   "gr_nyushi_3_comparison_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "5e78da33b6a1"
+   "exam": "ue7-6",
+   "format": "choice",
+   "read": "db1d7d6a31c1"
   },
   "gr_nyushi_3_conj_01": {
    "exam": "ke8-1",
@@ -2408,14 +2408,14 @@
    "read": "1a7295fee250"
   },
   "gr_nyushi_3_conj_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "25b265c5ef19"
   },
   "gr_nyushi_3_conj_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "f36040e617b6"
+   "exam": "ue8-6",
+   "format": "choice",
+   "read": "fb5c79823d71"
   },
   "gr_nyushi_3_sothat_01": {
    "exam": "ue8-6",
@@ -2458,14 +2458,14 @@
    "read": "3cd9886f887d"
   },
   "gr_nyushi_3_sothat_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "d797e2af2746"
   },
   "gr_nyushi_3_sothat_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "033b058a3a16"
+   "exam": "hk8-3",
+   "format": "rewrite",
+   "read": "03e964f03617"
   },
   "gr_nyushi_3_prep_01": {
    "exam": "ue8-6",
@@ -2508,14 +2508,14 @@
    "read": "d4a504f69043"
   },
   "gr_nyushi_3_prep_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "a8e22b930593"
   },
   "gr_nyushi_3_prep_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "4c59aa9af1f3"
+   "exam": "ke8-1",
+   "format": "choice",
+   "read": "9f205baf6865"
   },
   "gr_nyushi_3_tag_01": {
    "exam": "ue8-6",
@@ -2558,14 +2558,14 @@
    "read": "aa09b6554cba"
   },
   "gr_nyushi_3_tag_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "5063410cd569"
   },
   "gr_nyushi_3_tag_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "c5fd2211fd56"
+   "exam": "hk8-1",
+   "format": "choice",
+   "read": "e594d436d774"
   },
   "gr_nyushi_3_subjunctive_01": {
    "exam": "hk8-1",
@@ -2608,14 +2608,14 @@
    "read": "4dd2e1405e75"
   },
   "gr_nyushi_3_subjunctive_09": {
-   "exam": "na8-1",
+   "exam": "na8-2",
    "format": "form",
    "read": "edb398f5bf95"
   },
   "gr_nyushi_3_subjunctive_10": {
-   "exam": "c5-3",
-   "format": "error",
-   "read": "baba0dea64bb"
+   "exam": "mi7-1",
+   "format": "dialogue",
+   "read": "9153ac6f9bc1"
   },
   "gr_nyushi_pre2_pastperf_01": {
    "exam": "ch-5",
@@ -3263,7 +3263,7 @@
    "read": "42b94f28b0b4"
   },
   "gr_nyushi_pre2_reladv_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "c64b4c8b41c9"
   },
@@ -3313,7 +3313,7 @@
    "read": "94349a84fd3e"
   },
   "gr_nyushi_pre2_nonrestrictive_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "1ca0b6193b94"
   },
@@ -3363,7 +3363,7 @@
    "read": "ba83c801dd71"
   },
   "gr_nyushi_pre2_what_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "daa79f905965"
   },
@@ -3413,7 +3413,7 @@
    "read": "89daad69643e"
   },
   "gr_nyushi_pre2_preprel_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "6b3f8ee68e77"
   },
@@ -3463,7 +3463,7 @@
    "read": "ae1c052b69b7"
   },
   "gr_nyushi_pre2_indirect_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "d13c041bab88"
   },
@@ -3513,7 +3513,7 @@
    "read": "6c0d9a726a9c"
   },
   "gr_nyushi_pre2_subjunctive_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "dd571a348b38"
   },
@@ -3563,7 +3563,7 @@
    "read": "15011e4bdb29"
   },
   "gr_nyushi_pre2_comparison_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "703977578e9a"
   },
@@ -3613,7 +3613,7 @@
    "read": "deed5fa553e2"
   },
   "gr_nyushi_pre2_conj_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "bd8e2e64ab72"
   },
@@ -3663,7 +3663,7 @@
    "read": "214aca42c54f"
   },
   "gr_nyushi_pre2_correlative_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "8002e9f724cc"
   },
@@ -3713,7 +3713,7 @@
    "read": "e55409d6ebb2"
   },
   "gr_nyushi_pre2_suchthat_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "1d0fe1b6b898"
   },
@@ -3763,7 +3763,7 @@
    "read": "660b1fe61cdd"
   },
   "gr_nyushi_pre2_quantity_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "5c8fe007ebe8"
   },
@@ -3813,7 +3813,7 @@
    "read": "a4555956aad4"
   },
   "gr_nyushi_pre2_pronoun_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "ece9e896383e"
   },
@@ -3863,7 +3863,7 @@
    "read": "8e87f26dfbaa"
   },
   "gr_nyushi_pre2_reflexive_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "83454d0b4903"
   },
@@ -3913,7 +3913,7 @@
    "read": "0c0f64168958"
   },
   "gr_nyushi_pre2_prep_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "22bfe9fae393"
   },
@@ -4413,7 +4413,7 @@
    "read": "c593769ad5c1"
   },
   "gr_nyushi_2_what_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "256f0b933293"
   },
@@ -4463,7 +4463,7 @@
    "read": "a6f87811af84"
   },
   "gr_nyushi_2_whose_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "608d3b20b6a9"
   },
@@ -4513,7 +4513,7 @@
    "read": "c4d11f59a5ad"
   },
   "gr_nyushi_2_relapp_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "f85abfe1a82c"
   },
@@ -4563,7 +4563,7 @@
    "read": "213a046152f1"
   },
   "gr_nyushi_2_subjunctive_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "03f08de49715"
   },
@@ -4613,7 +4613,7 @@
    "read": "f613dcd09e1d"
   },
   "gr_nyushi_2_subjpastperf_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "353b1d791550"
   },
@@ -4663,7 +4663,7 @@
    "read": "994973021031"
   },
   "gr_nyushi_2_nounclause_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "405ce1e3d207"
   },
@@ -4713,7 +4713,7 @@
    "read": "2953d0aaaced"
   },
   "gr_nyushi_2_formalobj_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "91b430023009"
   },
@@ -4763,7 +4763,7 @@
    "read": "fc840aa30b63"
   },
   "gr_nyushi_2_inanimate_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "269364a6be94"
   },
@@ -4813,7 +4813,7 @@
    "read": "9d7bd8a11020"
   },
   "gr_nyushi_2_speech_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "cd6a38640ceb"
   },
@@ -4863,7 +4863,7 @@
    "read": "4d7c41cd37b2"
   },
   "gr_nyushi_2_emphasis_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "aa70a9fe951b"
   },
@@ -4913,7 +4913,7 @@
    "read": "bc1505a8f106"
   },
   "gr_nyushi_2_cleft_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "81a7f4166d82"
   },
@@ -4963,7 +4963,7 @@
    "read": "215fb9f9b419"
   },
   "gr_nyushi_2_inversion_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "cbaf9efd9cc4"
   },
@@ -5013,7 +5013,7 @@
    "read": "caed52994d7a"
   },
   "gr_nyushi_2_partialneg_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "573fd76b73a1"
   },
@@ -5063,7 +5063,7 @@
    "read": "a867606124a2"
   },
   "gr_nyushi_2_conj_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "643032f074ce"
   },
@@ -5163,7 +5163,7 @@
    "read": "fddfe42ecaf8"
   },
   "gr_nyushi_2_comparison_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "6c7d5c3891c2"
   },
@@ -5313,7 +5313,7 @@
    "read": "11c7f976936d"
   },
   "gr_nyushi_pre1_subjunctive_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "ffb4d33b489e"
   },
@@ -5613,7 +5613,7 @@
    "read": "7dec2dc39785"
   },
   "gr_nyushi_pre1_chainrel_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "9c4900fedc1f"
   },
@@ -5663,7 +5663,7 @@
    "read": "8fe5ea0b3fc6"
   },
   "gr_nyushi_pre1_compound_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "9bbdb065f785"
   },
@@ -5713,7 +5713,7 @@
    "read": "fcb6682d91de"
   },
   "gr_nyushi_pre1_whatever_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "d035b31ff8f2"
   },
@@ -5763,7 +5763,7 @@
    "read": "a5403e64cb9e"
   },
   "gr_nyushi_pre1_nounclause_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "5abc0df1e318"
   },
@@ -5813,7 +5813,7 @@
    "read": "abb635388dec"
   },
   "gr_nyushi_pre1_apposition_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "e6bfba70decd"
   },
@@ -5863,7 +5863,7 @@
    "read": "edf737c1c057"
   },
   "gr_nyushi_pre1_concession_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "31213b6e4fb6"
   },
@@ -5913,7 +5913,7 @@
    "read": "8c49b8fee154"
   },
   "gr_nyushi_pre1_inversion_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "92be5d69116f"
   },
@@ -6063,7 +6063,7 @@
    "read": "87b5ab5bde1f"
   },
   "gr_nyushi_pre1_agreement_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "13217de34657"
   },
@@ -6113,7 +6113,7 @@
    "read": "1d6ef5feed08"
   },
   "gr_nyushi_pre1_comparison_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "d719c5745697"
   },
@@ -6163,7 +6163,7 @@
    "read": "73ac864b53f7"
   },
   "gr_nyushi_pre1_whale_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "b61dd53407bc"
   },
@@ -6513,7 +6513,7 @@
    "read": "4ec8baf2c452"
   },
   "gr_nyushi_1_emphasis_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "8278ba4386b3"
   },
@@ -6563,7 +6563,7 @@
    "read": "46045c84ca9d"
   },
   "gr_nyushi_1_relapp_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "a042365e44d3"
   },
@@ -6663,7 +6663,7 @@
    "read": "5afc5da38022"
   },
   "gr_nyushi_1_agreement_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "d5561ea00414"
   },
@@ -6713,7 +6713,7 @@
    "read": "5bca6d058b02"
   },
   "gr_nyushi_1_determiners_10": {
-   "exam": "ai-5",
+   "exam": "ai-4",
    "format": "form",
    "read": "a1b2183e5b14"
   },

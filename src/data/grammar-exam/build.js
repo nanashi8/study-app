@@ -58,6 +58,9 @@ function buildItem(unit, order, lines) {
   if (!head) fail(where, `1行目を読めない: ${lines[0]}`)
   const [, code, ref, body] = head
   if (!GRAMMAR_EXAM_REFS[ref]) fail(where, `参考にした入試がない: ${ref}`)
+  // 入試の区分は単元の級で決める（5〜3級は高校入試、準2級から上は大学入試）。区分とちがう入試にはならわない。
+  const examTrack = ['5', '4', '3'].includes(unit.level) ? 'high' : 'university'
+  if (GRAMMAR_EXAM_REFS[ref] !== examTrack) fail(where, `区分とちがう入試にならっている: ${ref}`)
   const row = {}
   for (const line of lines.slice(1)) row[line[0]] = (row[line[0]] ? `${row[line[0]]}\n` : '') + line.slice(2).trim()
   const questionType = TYPES[code]
@@ -152,8 +155,7 @@ function buildItem(unit, order, lines) {
     unitId: unit.id,
     focus,
     questionType,
-    // 入試の区分は単元の級で決める（5〜3級は高校入試、準2級から上は大学入試）。
-    examTrack: ['5', '4', '3'].includes(unit.level) ? 'high' : 'university',
+    examTrack,
     examRef: ref,
     q,
     choices: Object.freeze(choices),

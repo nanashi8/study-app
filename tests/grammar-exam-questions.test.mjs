@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { GRAMMAR_PRACTICE } from '../src/data/grammar.js'
 import { GRAMMAR_EXAM, GRAMMAR_EXAM_TRACKS, grammarExamQuestions } from '../src/data/grammar-exam/index.js'
+import { GRAMMAR_EXAM_REFS } from '../src/data/grammar-exam/refs.js'
 import { GRAMMAR_REFERENCE_UNITS } from '../src/data/grammar-reference/index.js'
 import { GRAMMAR_EXAM_REFERENCES } from '../src/data/exam-references/english.js'
 import { buildGrammarDeck } from '../src/lib/grammarDeck.js'
@@ -24,6 +25,31 @@ test('全1,270問が、実際に見た入試の大問と形式に結び付く', 
   }
 })
 
+// 2026-12-27、3級の16問が大学入試の誤りの指摘にならっていて、「高校入試」の中に〔参考：中央大〕の問題が出ていた
+// （requests/2026-12-27-grammar-exam-track-mix.json）。
+test('高校入試の430問は高校入試だけ、大学入試の840問は大学入試だけにならい、形式も参考にした大問と合う', () => {
+  const formatOf = {
+    choice: /空所に入る語句を選ぶ/u,
+    usage: /空所に入る語句を選ぶ/u,
+    'word-order': /語句を並べかえる/u,
+    form: /語を適切な形にする/u,
+    dialogue: /対話の空所を選ぶ/u,
+    rewrite: /同じ意味に書き換える|同じ内容の文を選ぶ/u,
+    error: /下線部から誤りを選ぶ/u,
+    'same-usage': /同じ使い方の語を選ぶ/u,
+    'common-word': /2つの空所に共通する1語/u,
+  }
+  const counts = { high: 0, university: 0 }
+  for (const item of GRAMMAR_EXAM) {
+    const exam = basis.exams[item.examRef]
+    assert.equal(/高等学校/u.test(exam.name) ? 'high' : 'university', item.examTrack, `${item.id}: ${exam.name}`)
+    assert.equal(GRAMMAR_EXAM_REFS[item.examRef], item.examTrack, item.id)
+    assert.match(exam.format, formatOf[item.questionType], `${item.id}: ${item.examRef}`)
+    counts[item.examTrack] += 1
+  }
+  assert.deepEqual(counts, { high: 430, university: 840 })
+})
+
 test('全127単元に10問ずつあり、1単元に6つ以上の形式がある', () => {
   assert.equal(GRAMMAR_REFERENCE_UNITS.length, 127)
   for (const unit of GRAMMAR_REFERENCE_UNITS) {
@@ -36,13 +62,14 @@ test('全127単元に10問ずつあり、1単元に6つ以上の形式がある'
 
 test('足りなかった形式が、高校入試・大学入試の両方にそろう', () => {
   const types = (track) => new Set(GRAMMAR_EXAM.filter((item) => item.examTrack === track).map((item) => item.questionType))
-  // 誤りの指摘は、調べた高校入試になかった。3級の16問は大学入試の形にならう（〔参考：〕に大学の名前を出す）。
+  // 誤りの指摘は、調べた高校入試になかったので、大学入試の区分だけに置く。
   const high = types('high')
   const university = types('university')
-  for (const type of ['choice', 'usage', 'form', 'dialogue', 'rewrite', 'word-order', 'error']) {
+  for (const type of ['choice', 'usage', 'form', 'dialogue', 'rewrite', 'word-order']) {
     assert.ok(high.has(type), `高校入試 ${type}`)
     assert.ok(university.has(type), `大学入試 ${type}`)
   }
+  assert.ok(university.has('error') && !high.has('error'))
   assert.ok(university.has('same-usage') && university.has('common-word'))
   assert.ok(GRAMMAR_EXAM.some((item) => item.extraWords))
 })

@@ -646,7 +646,7 @@ d@ri-3 A: Shall we order pizza? / B: ___
 ! That’s just what I was going to say. は「まさにそう言おうとしていた」と賛成する言い方です。
 - 前に先行詞がないので which は使えない / 語順が正しくなく、返事にならない / be動詞が足りず、意味も通らない / 相手の考えに賛成していて、形も正しい
 
-f@ai-5 What the scientists discovered in the caves ___ later reported in the news. (be)
+f@ai-4 What the scientists discovered in the caves ___ later reported in the news. (be)
 > were / *was / being / are
 = 科学者たちが洞くつで発見したことは、のちにニュースで報じられました。
 ~ 直前の複数名詞にまどわされない what
@@ -711,7 +711,7 @@ d@se-4 A: Which student won the speech contest? / B: The one ___
 ! 「その人の髪が長い」という特徴で説明します。the one whose hair is long の形になります。
 - who は hair の持ち主を表せない / which は人を受けず、持ち主も表せない / 2つの文をつなぐ働きがない / 「髪の長い人」と特徴を正しく説明している
 
-f@ai-5 There are many languages whose speakers ___ in number. (decrease)
+f@ai-4 There are many languages whose speakers ___ in number. (decrease)
 > decreases / *are decreasing / is decreasing / decreasing
 = 話す人の数が減っている言語がたくさんあります。
 ~ whose＋名詞に動詞を合わせる
@@ -776,7 +776,7 @@ d@cb-1 A: How are your classmates? / B: They’re nice! ___
 ! 人数を言ったあと、コンマと most of whom で説明を足しています。人を受けるので whom です。
 - of のうしろに they は置けない / 人を受ける whom で、説明を正しく足している / 2つの文をつなぐ語が足りない / which が people の前にあり、形が正しくない
 
-f@ai-5 The team has several stars, one of whom ___ only sixteen. (be)
+f@ai-4 The team has several stars, one of whom ___ only sixteen. (be)
 > are / being / *is / were
 = そのチームには何人かのスター選手がいて、そのうちの1人はまだ16歳です。
 ~ one of whom は単数
@@ -841,7 +841,7 @@ d@se-4 A: Are you coming to the beach with us? / B: ___ I have to work.
 ! 仕事で行けないので、さそいを断っています。I wish I could. は「できたらいいのですが」とやわらかく断る言い方です。
 - hope のうしろの形が合わず、意味も通らない / I wish のうしろに can は使わない / 行けない残念な気持ちを表して断っている / 「できないなら行く」となり、意味が通らない
 
-f@ai-5 It’s time you ___ your own decisions. (make)
+f@ai-4 It’s time you ___ your own decisions. (make)
 > make / will make / *made / making
 = あなたはもう自分で決める時期です。
 ~ It’s time のうしろの過去形
@@ -906,7 +906,7 @@ d@c5-2 A: I got lost on the way here. / B: Really? ___
 ! 道に迷ったのはもう過去のことです。過去の事実とちがう仮定なので If you had called, I would have picked とします。
 - 今かこれからの話になり、過去の出来事に合わない / if の中とうしろの形がそろっていない / 未来の形と yesterday の時が合わない / 過去の仮定と結果の形がそろっている
 
-f@ai-5 But for the accident, we would have ___ on time. (arrive)
+f@ai-4 But for the accident, we would have ___ on time. (arrive)
 > arrive / arriving / *arrived / been arrived
 = その事故がなければ、私たちは時間どおりに着いていたでしょう。
 ~ would have のうしろの過去分詞
@@ -971,7 +971,7 @@ d@cg-3 A: Will the concert be held tomorrow? / B: ___
 ! 「〜かどうかによる」は depend on whether 〜 です。前置詞 on のうしろでは if ではなく whether を使います。
 - on がなく、that では「かどうか」を表せない / or のうしろがなく、形が正しくない / 前置詞のうしろに whether を正しく置いている / depend を受け身にはしない言い方になる
 
-f@ai-5 That he knows the truth ___ obvious from his face. (be)
+f@ai-4 That he knows the truth ___ obvious from his face. (be)
 > are / *is / being / be
 = 彼が真実を知っていることは、顔を見れば明らかです。
 ~ that 節が主語なら単数
@@ -1036,7 +1036,7 @@ d@se-4 A: Do you like living in the countryside? / B: Yes, but ___
 ! find のうしろは it＋形容詞＋to の順です。「車なしで動き回ること」を it が受けています。
 - it が必要な所に that があり、to も足りない / it が必要な位置になく、文がつながらない / it＋形容詞＋to の正しい順になっている / 本当の目的語が前にあり、順番が正しくない
 
-f@ai-5 She considered it rude ___ without saying goodbye. (leave)
+f@ai-4 She considered it rude ___ without saying goodbye. (leave)
 > leave / left / leaving to / *to leave
 = 彼女は、さよならを言わずに帰るのは失礼だと考えました。
 ~ it の内容を to＋原形で表す
@@ -1101,7 +1101,7 @@ d@ka-2 A: ___ / B: I want to learn about Japanese gardens.
 ! What brings you to 〜? は「何があなたを〜へ連れてきたのか」で、来た理由をやわらかくたずねます。
 - 持ってくる物の質問で、理由の答えに合わない / Why では brought の主語が足りない / 来た理由をたずねていて、答えに合う / make 人のうしろに to は付けない
 
-f@ai-5 The news of his success ___ us all very happy yesterday. (make)
+f@ai-4 The news of his success ___ us all very happy yesterday. (make)
 > makes / *made / making / was made
 = 彼の成功の知らせは、昨日私たちみんなをとても喜ばせました。
 ~ 無生物主語の make の時
@@ -1166,7 +1166,7 @@ d@cb-1 A: What did the teacher say? / B: ___
 ! 指示の内容を伝えるので tell 人 to＋原形を使います。told us to hand in が正しい形です。
 - say のうしろに人をすぐ置けず、to も続けない / tell 人 to で先生の指示を正しく伝えている / tell のうしろに to は要らず、that の中も正しくない / that のうしろに主語が足りない
 
-f@ai-5 She told me that she ___ the book the week before. (read)
+f@ai-4 She told me that she ___ the book the week before. (read)
 > reads / *had read / has read / will read
 = 彼女は、その前の週にその本を読んだと私に言いました。
 ~ the week before なら had＋過去分詞
@@ -1231,7 +1231,7 @@ d@ri-3 A: You didn’t lock the door, did you? / B: ___ I remember it clearly.
 ! 相手の考えとちがい「確かにかけた」と言い返す場面です。did lock と動詞を強めます。
 - 明日の話になり、覚えているという話に合わない / かけなかったとなり、言い返す流れに合わない / 「確かにかけた」と強く言い返している / 自分が閉じ込められたことになり合わない
 
-f@ai-5 Please do ___ to visit us when you come to Tokyo. (try)
+f@ai-4 Please do ___ to visit us when you come to Tokyo. (try)
 > tries / to try / trying / *try
 = 東京に来たときは、ぜひ私たちを訪ねるようにしてください。
 ~ 命令文を強める Do のうしろ
@@ -1296,7 +1296,7 @@ d@se-4 A: Did Mari call me this morning? / B: No, ___
 ! No のあとで、正しい人の名前を強めて伝えます。it was Yumi who called you が合います。
 - マリだと言っていて、No に合わない / 文の終わりが足りず、答えにならない / 電話をかけたのはユミだと正しく直している / 語順が正しくなく、意味が通らない
 
-f@ai-5 It is my parents who ___ me the most. (support)
+f@ai-4 It is my parents who ___ me the most. (support)
 > supports / *support / supporting / is supporting
 = 私をいちばん支えてくれているのは両親です。
 ~ who のうしろを強めた語の数に合わせる
@@ -1361,7 +1361,7 @@ d@ka-2 A: I really enjoyed the concert last night. / B: ___
 ! 前の文は enjoyed と過去の肯定文です。「私も」は So did I. と、did を主語の前に出します。
 - 「確かに私はそうした」という意味になってしまう / 過去の肯定文に「私も」と答えている / 否定の文に「私も」と言うときに使う / 時が合わず、余分な動詞も付いている
 
-f@ai-5 Seldom ___ he make mistakes in those days. (do)
+f@ai-4 Seldom ___ he make mistakes in those days. (do)
 > does / do / *did / done
 = 当時、彼はめったに間違えませんでした。
 ~ in those days から倒置の時を決める
@@ -1426,7 +1426,7 @@ d@tk-4 A: Do you work on Saturdays? / B: ___ Only when we are very busy.
 ! 忙しいときだけ働くので「いつもではない」です。Not always. は部分否定の短い答えになります。
 - いつも働くとなり、あとの文に合わない / まったく働かないとなり、あとの文に合わない / 「いつもではない」と答えて、あとの文に合う / 知り合いの話になり、質問の答えにならない
 
-f@ai-5 Money does not always ___ happiness. (bring)
+f@ai-4 Money does not always ___ happiness. (bring)
 > brings / *bring / bringing / brought
 = お金がいつも幸せをもたらすとは限りません。
 ~ does not always のうしろの動詞
@@ -1491,7 +1491,7 @@ d@cg-3 A: May I take a day off tomorrow? / B: ___
 ! 許可に条件を付けています。「〜するのであれば」は as long as＋文で表します。
 - 終えないなら休んでよいとなり、意味が通らない / 主語がなく、条件も表していない / 報告書を終えるという条件を正しく足している / 条件を表しておらず、形も正しくない
 
-f@ai-5 Once you ___ the rules, the game is easy. (learn)
+f@ai-4 Once you ___ the rules, the game is easy. (learn)
 > will learn / learning / to learn / *learn
 = いったん規則を覚えれば、そのゲームは簡単です。
 ~ once の中は現在形
@@ -1621,7 +1621,7 @@ d@c5-2 A: Is Tom taller than you? / B: ___
 ! No のあとに「だいたい同じ高さ」と答えています。as と as の間は、もとの形の tall を置きます。
 - 最上級と than を組み合わせることはできない / 「だいたい同じ高さ」と正しい形で答えている / as と as の間に比較級は置けない / tall の比較級は taller で、more は付けない
 
-f@ai-5 This problem is far ___ than I expected. (complicated)
+f@ai-4 This problem is far ___ than I expected. (complicated)
 > complicated / complicateder / *more complicated / most complicated
 = この問題は、予想していたよりはるかに複雑です。
 ~ 長い形容詞の比較級と far

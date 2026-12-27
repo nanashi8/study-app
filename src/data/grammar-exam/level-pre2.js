@@ -843,7 +843,7 @@ d@se-4 A: Why did you choose this town? / B: ___
 ! 「ゆっくりできる場所」は a place where I can relax です。うしろが完全な文なので where を使います。
 - うしろの文に足りない名詞がなく、which は使えない / 「そこでゆっくりできる場所」と町の説明になる / 時を表していて、町の説明にならない / 形が正しくなく、意味も通らない
 
-f@ai-5 The day will soon come when robots ___ care of old people. (take)
+f@ai-4 The day will soon come when robots ___ care of old people. (take)
 > took / taking / *will take / taken
 = ロボットがお年寄りの世話をする日が近く来るでしょう。
 ~ the day を説明する when の中の時
@@ -908,7 +908,7 @@ d@cb-1 A: How was your trip? / B: Great! We stayed at Hotel Sunrise, ___
 ! 名前のあとのコンマなので付け足しの関係代名詞です。has の主語になり、物を受ける which が合います。
 - コンマのうしろの付け足しには使えない / has の主語が足りないので where は使えない / ホテルを受けて、has の主語になる / 人を受ける語で、ホテルには使わない
 
-f@ai-5 Mt. Fuji, which ___ 3,776 meters high, is covered with snow in winter. (be)
+f@ai-4 Mt. Fuji, which ___ 3,776 meters high, is covered with snow in winter. (be)
 > are / *is / being / to be
 = 富士山は、高さ3,776メートルで、冬は雪におおわれています。
 ~ which のうしろの動詞は先行詞に合わせる
@@ -973,7 +973,7 @@ d@se-4 A: I’m going to study abroad next year. / B: Wow! ___
 ! That は留学を指します。「あなたがずっとしたかったこと」は what you have always wanted to do です。
 - 「だから欲しかったのだ」となり、流れに合わない / 留学がずっとしたかったことだと受けている / 前に先行詞がないので which は使えない / 疑問文の形が正しくなく、返事にならない
 
-f@ai-5 What made me happy ___ the letter from my old friend. (be)
+f@ai-4 What made me happy ___ the letter from my old friend. (be)
 > were / being / to be / *was
 = 私をうれしくさせたのは、昔の友だちからの手紙でした。
 ~ what のまとまりが主語なら単数
@@ -1038,7 +1038,7 @@ d@ka-2 A: Who is that woman? / B: ___
 ! 「先生から数学を習った」は learned math from the teacher です。from を whom の前に置きます。
 - from が抜けていて、文がつながらない / from the teacher の from を前に出した正しい形 / 主語が足りず、who も from のうしろに置けない / which は物を受ける語で、先生には使わない
 
-f@ai-5 The speed at which he ___ surprised us all. (run)
+f@ai-4 The speed at which he ___ surprised us all. (run)
 > running / *ran / run to / to run
 = 彼が走る速さは、私たち全員をおどろかせました。
 ~ at which の中の動詞の時
@@ -1103,7 +1103,7 @@ d@se-4 A: Do you know ___? / B: I think it’s in Building C.
 ! Do you know がもう疑問文の形なので、where のうしろは the student center is と〈主語＋動詞〉にします。
 - ふつうの疑問文の順のままになっている / 主語＋動詞の順で、答えの場所にも合う / does が残り、動詞も足りない / 疑問詞が前になく、文がつながらない
 
-f@ai-5 No one could explain how the accident ___. (happen)
+f@ai-4 No one could explain how the accident ___. (happen)
 > happening / was happened / *had happened / to happen
 = その事故がどのように起きたのか、だれも説明できませんでした。
 ~ 間接疑問の中の時と自動詞
@@ -1168,7 +1168,7 @@ d@c5-2 A: What would you do if you won a million yen? / B: ___
 ! 仮の話をたずねているので、答えも would を使って「〜するでしょう」と仮の話で答えます。
 - 本当に当たった話になり、仮の話に合わない / 自分が100万円になるとなり、意味が通らない / 仮の話として、することを would で答えている / 過去にした買い物の話で、仮の話に合わない
 
-f@ai-5 If she ___ here with us now, she would be happy too. (be)
+f@ai-4 If she ___ here with us now, she would be happy too. (be)
 > is / will be / *were / being
 = もし彼女が今ここにいっしょにいたら、彼女も喜ぶでしょうに。
 ~ If の中の be を would に合わせる
@@ -1233,7 +1233,7 @@ d@se-4 A: Which bag should I buy, the red one or the blue one? / B: ___ It has m
 ! ポケットが多いという理由が続くので、「より便利そうだ」と比較級で1つを選んだ答えが合います。
 - 最上級で、2つから選ぶ答えに合わない / 同じくらいよいと言うだけで、理由とつながらない / 2つのうち便利そうな方を選び、理由にも合う / かばんが好きという話で、選んでいない
 
-f@ai-5 This is the ___ earthquake that has ever hit this area. (bad)
+f@ai-4 This is the ___ earthquake that has ever hit this area. (bad)
 > worse / baddest / *worst / badly
 = これは今までにこの地域をおそった最もひどい地震です。
 ~ bad の最上級と that has ever
@@ -1298,7 +1298,7 @@ d@cg-3 A: Can I use your computer? / B: Sure, ___
 ! Sure と許可したあとに条件を付けています。「大切に使う限りは」という as long as が合います。
 - 「注意しないなら」よいことになり、合わない / 「注意するけれども」となり、流れに合わない / 「こわしたから」よいことになり、合わない / 大切に使うなら、と許可に条件を付けている
 
-f@ai-5 We will have dinner after everyone ___ home. (come)
+f@ai-4 We will have dinner after everyone ___ home. (come)
 > will come / coming / came / *comes
 = みんなが帰ってきてから夕食にします。
 ~ after の中で everyone に合わせる
@@ -1364,7 +1364,7 @@ d@ri-3 A: Would you like tea or coffee? / B: ___ I’ll just have water.
 ! 水だけでよいと言っているので、2つとも断っています。「どちらも〜ない」は Neither です。
 - 両方ほしいことになり、水だけの話に合わない / どちらでもよいことになり、水だけの話に合わない / 2つとも断っていて、水だけの話に合う / どちらか選ぶ質問に Yes では答えない
 
-f@ai-5 Both Ken and his sister ___ in the school band now. (be)
+f@ai-4 Both Ken and his sister ___ in the school band now. (be)
 > is / was / being / *are
 = ケンも妹も、今学校のバンドに入っています。
 ~ both A and B は複数
@@ -1429,7 +1429,7 @@ d@se-4 A: Did you finish reading that novel already? / B: Yes. ___
 ! もう読み終えた理由を答えます。so good that I couldn’t stop で「とてもおもしろくて止められなかった」です。
 - 長すぎて終えられないとなり、Yes に合わない / 止まらないほどおもしろく、早く終えた理由になる / such のうしろに名詞がなく、形が正しくない / so のうしろの順が正しくない形になっている
 
-f@ai-5 He was so shocked that he ___ not say a word. (can)
+f@ai-4 He was so shocked that he ___ not say a word. (can)
 > can / *could / will / may
 = 彼はとてもショックを受けて、一言も言えませんでした。
 ~ that の中の can を過去にする
@@ -1494,7 +1494,7 @@ d@tk-4 A: Is there any milk left? / B: Yes, ___ Is that enough for you?
 ! Yes と答えて、足りるかを聞いているので「少しはある」です。牛乳は数えられないので a little を使います。
 - 「ほとんどない」の意味で、Yes に合わない / 数えられる名詞に使うので、牛乳に合わない / 「少しはある」と答えて、あとの質問に合う / 「まったくない」となり、Yes に合わない
 
-f@ai-5 The number of cars on this road ___ increasing every year. (be)
+f@ai-4 The number of cars on this road ___ increasing every year. (be)
 > are / *is / were / being
 = この道路の車の数は毎年増えています。
 ~ The number of 〜 は単数
@@ -1559,7 +1559,7 @@ d@cg-3 A: Which of these two seats do you want? / B: ___ They’re both fine.
 ! 両方ともよいと言っているので「どちらでもよい」です。2つのうちどちらでも、は Either で表します。
 - 「どちらもいやだ」となり、あとと合わない / 「どちらでもよい」と答えて、あとに合う / 「どれもいやだ」となり、あとと合わない / 別の席を頼んでいて、あとと合わない
 
-f@ai-5 Almost everyone in my class ___ a smartphone. (have)
+f@ai-4 Almost everyone in my class ___ a smartphone. (have)
 > have / *has / having / are having
 = クラスのほとんど全員がスマートフォンを持っています。
 ~ everyone は単数で受ける
@@ -1624,7 +1624,7 @@ d@ka-2 A: These cookies look delicious! / B: Thank you. Please ___
 ! 食べ物をすすめる決まった言い方は Help yourself. です。「自分で取って食べて」という意味になります。
 - 相手自身のことなので yourself の形が要る / 「自由に取って食べて」とすすめている / 食べるのを手伝ってと頼むことになってしまう / 「自分らしくいて」の意味で、場面に合わない
 
-f@ai-5 We should be proud of ___ for finishing the race. (we)
+f@ai-4 We should be proud of ___ for finishing the race. (we)
 > us / our / *ourselves / ours
 = レースを走り終えたことを、私たちは誇りに思うべきです。
 ~ be proud of oneself の形
@@ -1689,7 +1689,7 @@ d@se-4 A: What’s wrong? You don’t look well. / B: ___
 ! 具合の悪さの理由を答えます。病気や痛みに「苦しむ」は suffer from 〜 です。
 - 母といっしょに苦しむとなり、理由が分からない / 頭痛に苦しんでいると、理由を答えている / 頭痛が得意だとなり、意味が通らない / 病院でいっぱいだとなり、意味が通らない
 
-f@ai-5 He was praised for ___ the little girl. (save)
+f@ai-4 He was praised for ___ the little girl. (save)
 > save / saved / to save / *saving
 = 彼は小さな女の子を助けたことでほめられました。
 ~ praise 人 for のうしろの動詞

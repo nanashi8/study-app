@@ -137,7 +137,16 @@ export async function startCustomCardBrowser({ cacheDir, plugins = [], exclude =
     await vite?.close()
   }
 
-  await boot()
+  // 開く途中で落ちると、呼んだ側は close を受け取れない。ここで閉じないと、開発サーバーとブラウザが残ってテストが終わらない
+  // （2026-12-27、機械が混んで page.goto が時間切れになり、全教材監査が24分止まった）。
+  try {
+    await boot()
+  } catch (error) {
+    // 依存の下調べの途中で閉じると Node ごと落ちて（SIGBUS）、失敗の理由が消えるので、済むのを待つ。
+    await vite.environments.client.depsOptimizer?.scanProcessing
+    await close()
+    throw error
+  }
   return { page, base, boot, open, waitScreen, current, act, state, mainText, topBarLabel, checkWidth, overflow, settle, close }
 }
 

@@ -75,6 +75,9 @@ before(async () => {
     // 文法のデータと診断の部品は、まだ読み込まれていない（画面を開くときに読む）ので、同じ道で読む。
     const grammar = await import(moduleUrl('/src/data/grammar.js') ?? '/src/data/grammar.js')
     const diagnostic = await import(moduleUrl('/src/lib/grammarDiagnostic.js') ?? '/src/lib/grammarDiagnostic.js')
+    // 正解で自動で次へ進む設定のままだと、機械が混んだときに「次へ」を押す前に次の問題へ移り、答える前の「次へ」を待って落ちる
+    // （2026-12-27、全教材監査で1回）。解く流れは自分で「次へ」を押して進める。
+    useStore.getState().setContentSetting(null, 'autoAdvanceCorrect', false)
     window.__diagnosticTest = { store: useStore, grammar, diagnostic }
   })
 })

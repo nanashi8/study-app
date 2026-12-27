@@ -127,7 +127,7 @@ d@ka-2 A: Thank you for helping me move yesterday. / B: Don’t mention it. ___
 ! 「立場が反対だったら」という仮定がかくれています。昨日のことなので would have done とします。
 - 前に実際にしたという意味になり、仮定にならない / 立場が反対ならしてくれたはずだと伝えている / 未来の形と yesterday の時が合わない / if の中とうしろの形が合わない
 
-f@ai-5 It is time the government ___ action on this issue. (take)
+f@ai-4 It is time the government ___ action on this issue. (take)
 > takes / will take / taking / *took
 = 政府がこの問題に対して行動を起こすべき時です。
 ~ It is time＋主語のうしろ
@@ -522,7 +522,7 @@ d@cb-1 A: Who’s going to be the next captain? / B: ___
 ! the person のうしろに who (I think) works hardest を続けます。works の主語になるので who です。
 - 疑問文の順が入り、文がつながらない / I think をはさんだ正しい関係詞の形になる / works の主語に合わず、最後の is も余分になる / 語順が正しくなく、意味が通らない
 
-f@ai-5 There are some problems that I think ___ to be solved soon. (need)
+f@ai-4 There are some problems that I think ___ to be solved soon. (need)
 > needs / *need / needing / to need
 = すぐに解決される必要があると私が思う問題がいくつかあります。
 ~ はさまった I think を除いて数を合わせる
@@ -588,7 +588,7 @@ d@se-4 A: What time should I visit you? / B: ___ I’ll be home all day.
 ! 何時かをたずねられ、一日中家にいると言っています。「いつでも都合のよいとき」の Whenever が合います。
 - 語順が正しくなく、時の答えにもならない / 人の話になり、時の答えにならない / いつでもよいと答えて、あとの文に合う / 場所の話になり、時の答えにならない
 
-f@ai-5 Whatever she ___, she does it with all her heart. (do)
+f@ai-4 Whatever she ___, she does it with all her heart. (do)
 > do / doing / *does / done
 = 何をするにしても、彼女は心をこめてします。
 ~ whatever の中の動詞も主語に合わせる
@@ -654,7 +654,7 @@ d@c5-2 A: What would you like for dinner? / B: ___ I’m not picky.
 ! 好ききらいがないので「何でもよい」です。Whatever you make が主語になり、is fine と続きます。
 - 人を作ることになり、意味が通らない / no matter のうしろに疑問詞が足りない / however は is の主語になることができない / 「作る物は何でも」を主語にして正しく答えている
 
-f@ai-5 No matter how hard it ___, the match will not be canceled. (rain)
+f@ai-4 No matter how hard it ___, the match will not be canceled. (rain)
 > rain / *rains / raining / will rain
 = どんなに激しく雨が降っても、試合は中止されません。
 ~ no matter how の中は現在形
@@ -720,7 +720,7 @@ d@se-4 A: Why don’t you trust that website? / B: ___
 ! The trouble is that 〜 は「困ったことに〜だ」です。say のうしろに who wrote it という名詞節も入っています。
 - うしろが完全な文なので what は使えない / 信用しない理由を that 以下で正しく述べている / 文の動詞の位置が正しくなく、つながらない / 文が終わっておらず、答えにならない
 
-f@ai-5 Whether the project will succeed ___ on your support. (depend)
+f@ai-4 Whether the project will succeed ___ on your support. (depend)
 > depend / depending / *depends / to depend
 = その計画が成功するかどうかは、あなたの支えにかかっています。
 ~ whether 節を単数で受ける
@@ -786,7 +786,7 @@ d@ka-2 A: Is there any chance ___ / B: I’m afraid not. It’s fully booked.
 ! chance の内容を that we can get 〜 で説明します。「〜という見込みはありますか」とていねいにたずねる形です。
 - to のうしろに主語 we は置けない / うしろの文に足りない物がないので使えない / 見込みの内容を同格の that で説明している / 名詞 chance のうしろに what は続けない
 
-f@ai-5 The fact that many young people don’t vote ___ a serious problem. (be)
+f@ai-4 The fact that many young people don’t vote ___ a serious problem. (be)
 > are / being / to be / *is
 = 多くの若者が投票しないという事実は、深刻な問題です。
 ~ 同格の that 節をはさんだ主語と動詞
@@ -852,7 +852,7 @@ d@se-4 A: This coat is too expensive, isn’t it? / B: ___
 ! 「高いけれども」と認めてから自分の考えを続けます。Expensive as it is が正しい順です。
 - although の位置と主語の形が正しくない / 高いことを認めて、反対の考えを続けている / as の位置が正しくなく、意味が通らない / despite のうしろに文は続けられない
 
-f@ai-5 Be it ever so humble, there ___ no place like home. (be)
+f@ai-4 Be it ever so humble, there ___ no place like home. (be)
 > are / be / being / *is
 = どんなに粗末でも、わが家にまさる所はありません。
 ~ Be it ever so 〜 のうしろの文の動詞
@@ -918,7 +918,7 @@ d@ri-3 A: I can’t stand this heat. / B: ___
 ! 前の文が can’t と否定なので「私も〜ない」です。Neither can I. と助動詞 can を主語の前に出します。
 - 肯定の文に「私も」と言うときの形になる / neither が前にあるので倒置が必要になる / 否定の文に「私も」と正しい順で答えている / 否定の文に「〜もない」と言うときは too を使わない
 
-f@ai-5 Only when you lose your health ___ you realize its value. (do)
+f@ai-4 Only when you lose your health ___ you realize its value. (do)
 > did / does / *do / doing
 = 健康を失って初めて、その価値に気づくのです。
 ~ Only when のうしろの倒置と時
@@ -1116,7 +1116,7 @@ d@tk-4 A: How much is the tour? / B: ___
 ! Fifty dollars は1つの金額と考えるので is で受けます。「必要なのは50ドルだけ」という答えです。
 - 語順が正しくなく、動詞も金額に合わない / 1つの金額として単数で受け、質問に答えている / 金額がツアーを持つとなり、意味が通らない / 主語の The tour は単数なので are は合わない
 
-f@ai-5 Either my parents or my sister ___ going to meet you. (be)
+f@ai-4 Either my parents or my sister ___ going to meet you. (be)
 > are / be / being / *is
 = 両親か姉のどちらかが、あなたを迎えに行きます。
 ~ either A or B の近い方に合わせる
@@ -1182,7 +1182,7 @@ d@se-4 A: How was the exam? / B: ___
 ! 「思っていたよりずっと簡単」は much easier than I had expected です。予想したのは試験の前なので had を使います。
 - 比較級と as を組み合わせることはできない / 語順が正しくなく、easy も比較級になっていない / 最上級と than を組み合わせることはできない / 比較級を much で強め、予想と正しく比べている
 
-f@ai-5 The more carefully you read the text, the ___ you will understand it. (well)
+f@ai-4 The more carefully you read the text, the ___ you will understand it. (well)
 > best / good / *better / well
 = 注意して読めば読むほど、文章がよく理解できるでしょう。
 ~ the 比較級の2つ目に合う形
@@ -1248,7 +1248,7 @@ d@c5-2 A: How long will the repair take? / B: ___ You can wait here.
 ! ここで待てるので短い時間です。no more than ten minutes は「ほんの10分」と短さを強めます。
 - 2週間もかかるとなり、ここで待つ話に合わない / 短い時間だと伝えて、待てる話に合う / than の位置が正しくなく、意味が通らない / as とは組まず、than が必要になる
 
-f@ai-5 He is not so much a scholar as he ___ a journalist. (be)
+f@ai-4 He is not so much a scholar as he ___ a journalist. (be)
 > are / being / be / *is
 = 彼は学者というよりジャーナリストです。
 ~ not so much A as B の動詞

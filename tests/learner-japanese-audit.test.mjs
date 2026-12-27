@@ -514,6 +514,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-26、入試をもとにした文法・語法の問題1,270問（src/data/grammar-exam/）と、解く部品 src/components/GrammarExamQuestion.jsx・文法の入口の「入試」の区分で +15（requests/2026-12-26-grammar-exam-questions.json）。
     + 15
+    // 2026-12-27、実力診断の「すすめ方」に、入試に出る形の問題から先に出す説明を1文足した（requests/2026-12-27-grammar-exam-track-mix.json）。
+    + 1
   )
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
@@ -667,6 +669,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-26、入試をもとにした文法・語法の問題1,270問（src/data/grammar-exam/）と、解く部品 src/components/GrammarExamQuestion.jsx・文法の入口の「入試」の区分で +6（requests/2026-12-26-grammar-exam-questions.json）。
     + 6
+    // 2026-12-27、実力診断の「すすめ方」に、入試に出る形の問題から先に出す説明を1文足した（requests/2026-12-27-grammar-exam-track-mix.json）。
+    + 1
   )
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
@@ -1255,6 +1259,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     - 5
     // 2026-12-26、入試をもとにした文法・語法の問題1,270問（src/data/grammar-exam/）と、解く部品 src/components/GrammarExamQuestion.jsx・文法の入口の「入試」の区分で +433（requests/2026-12-26-grammar-exam-questions.json）。
     + 433
+    // 2026-12-27、実力診断の説明の1文と、入試の区分とちがう入試にならった問題を止める文、書き直した16問の文（requests/2026-12-27-grammar-exam-track-mix.json）。
+    + 2
   )
   assert.equal(result.issues.length, 0)
 })
