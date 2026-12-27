@@ -371,6 +371,42 @@
         "No plan survives an entire generation"
       ],
       "fixed": "あらすじとテーマの「文化」に当たる節が本文に無いので、10節の題に合わせて書き直した"
+    },
+    "p_pre2_green_umbrella": {
+      "fp": "a663ab14d52f",
+      "cues": [
+        "a large green umbrella",
+        "too embarrassed to visit the shop",
+        "about the feelings of the owner",
+        "lend it to someone who needed it"
+      ]
+    },
+    "p_2_river_day_messages": {
+      "fp": "123b429dc0ca",
+      "cues": [
+        "at least twelve years old",
+        "anyone can join it",
+        "too young for Group A",
+        "will begin one hour earlier"
+      ]
+    },
+    "p_pre2plus_library_draft": {
+      "fp": "dbf2327add05",
+      "cues": [
+        "should stay open longer on weekends",
+        "first reason moves from crowded homes",
+        "describes a fact but does not give a reason",
+        "leaves out the three reasons"
+      ]
+    },
+    "p_pre2plus_homework_views": {
+      "fp": "b1db3895d4dd",
+      "cues": [
+        "whether homework should be optional",
+        "sixty percent of the students",
+        "matters less than its timing",
+        "None of them defends long homework"
+      ]
     }
   }
 }

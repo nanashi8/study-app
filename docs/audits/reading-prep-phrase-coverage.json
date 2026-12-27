@@ -357,6 +357,41 @@
       "decision": "not-idiom",
       "reason": "on spring weekends の weekends が -ing ではないのに語の並びで拾われた。「〜するとすぐに」の on doing ではない",
       "fp": "58f4a0ae085c"
+    },
+    "p_pre2_green_umbrella|curr_idm_2_stand_by": {
+      "phrase": "stand by",
+      "sentence": 9,
+      "decision": "not-idiom",
+      "reason": "stood by her front door は「玄関のそばに立っていた」で、by は場所を表す。「味方をする・待機する」の stand by ではない",
+      "fp": "9617b6429d45"
+    },
+    "p_pre2_green_umbrella|curr1900_idm_pre1_something_of_a": {
+      "phrase": "something of a",
+      "sentence": 2,
+      "decision": "not-idiom",
+      "reason": "under the roof of a small shoe shop の of a で、something of a（ちょっとした〜）ではない",
+      "fp": "95bf0bd2ac27"
+    },
+    "p_2_river_day_messages|curr1900_idm_2_blank_to_come": {
+      "phrase": "... to come",
+      "sentence": 10,
+      "decision": "not-idiom",
+      "reason": "hopes to come は「来たいと思っている」で、「これから来る…」の ... to come ではない",
+      "fp": "c5e30990a3bb"
+    },
+    "p_pre2plus_homework_views|curr1900_idm_2_fall_on": {
+      "phrase": "fall on",
+      "sentence": 19,
+      "decision": "not-idiom",
+      "reason": "falling on the same night は「（重い課題が）同じ夜に当たる」で、下線の意味で読める。「（責任などが）〜にかかる」ではない",
+      "fp": "14ee3b0ca027"
+    },
+    "p_pre2plus_homework_views|curr1900_idm_1_scores_of": {
+      "phrase": "scores of",
+      "sentence": 26,
+      "decision": "not-idiom",
+      "reason": "test scores of the students は「生徒のテストの点数」で、「多数の」の scores of ではない",
+      "fp": "ed4cfa4ebd9d"
     }
   }
 }

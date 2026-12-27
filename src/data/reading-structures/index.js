@@ -35,6 +35,10 @@ import p_2_space_debris from './p_2_space_debris.js'
 import p_pre1_ai_and_work from './p_pre1_ai_and_work.js'
 import p_1_synthetic_media_trust from './p_1_synthetic_media_trust.js'
 import p_pre2_pond_comeback from './p_pre2_pond_comeback.js'
+import p_pre2_green_umbrella from './p_pre2_green_umbrella.js'
+import p_2_river_day_messages from './p_2_river_day_messages.js'
+import p_pre2plus_library_draft from './p_pre2plus_library_draft.js'
+import p_pre2plus_homework_views from './p_pre2plus_homework_views.js'
 import p_pre2_morning_market from './p_pre2_morning_market.js'
 import p_2_injury_free_practice from './p_2_injury_free_practice.js'
 import p_2_factory_museum from './p_2_factory_museum.js'
@@ -79,6 +83,10 @@ const PASSAGE_STRUCTURES = Object.freeze({
   p_pre1_ai_and_work,
   p_1_synthetic_media_trust,
   p_pre2_pond_comeback,
+  p_pre2_green_umbrella,
+  p_2_river_day_messages,
+  p_pre2plus_library_draft,
+  p_pre2plus_homework_views,
   p_pre2_morning_market,
   p_2_injury_free_practice,
   p_2_factory_museum,

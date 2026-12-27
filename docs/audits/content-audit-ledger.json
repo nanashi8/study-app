@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-27T07:04:21.024Z",
+  "auditedAt": "2026-12-27T07:53:15.976Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,16 +8,16 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 34,
-    "learningItemCount": 46554,
-    "quizItemCount": 46948,
-    "storedAndGeneratedQuestionPathCount": 28385,
-    "storedAndGeneratedChoicePathCount": 111558,
-    "overallContentSha256": "b3663fa20510aa1dc148a348f7f30c328911627dc8af9d9aa0347dac6813aec7"
+    "learningItemCount": 46558,
+    "quizItemCount": 46952,
+    "storedAndGeneratedQuestionPathCount": 28412,
+    "storedAndGeneratedChoicePathCount": 111666,
+    "overallContentSha256": "5acdc81aced6d3e4451fa4a3fdbbebd9c831c2e4b32a18cea43c18a52fbd8659"
   },
   "completionCriteria": [
     "全34教材カテゴリのID・母数・重複・内容ハッシュが一致する",
     "全問題バンクで選択肢が重複せず、正答が一つだけ存在し、問題別解説がある",
-    "英語長文と学習診断の読解の正解・全誤答・わからない1,334経路で、本文の根拠を示す解説と出題した選択肢すべての説明を表示する",
+    "英語長文と学習診断の読解の正解・全誤答・わからない1,469経路で、本文の根拠を示す解説と出題した選択肢すべての説明を表示する",
     "英文法は全3,450問・全13,800選択肢に問題文固有の根拠を持つ",
     "数学の穴埋めは全440か所に段ごとの解説があり、全1,745タイルに空所に入る理由または合わない理由を書いた説明がある",
     "長文32本・794文・140問・560選択肢の和訳と選択肢別解説が原文順に対応する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "313d3f5ed09d6c3dbfd5b8782213eb1ca6d3e97d652de28fba6c57467a8fa59d",
+    "sha256": "e33adbcfeb56cd4708379dff0da180556aebf5c1dd1b5679db73936045fd5226",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -893,11 +893,11 @@
       "label": "英語長文",
       "learningUnit": "本",
       "quizUnit": "本",
-      "learningItemCount": 42,
-      "quizItemCount": 42,
-      "learningIdOrderSha256": "5a73640787e6fb7d0e952cc3e4b513903f10cee089c479e8f91d9a8d8bf0215b",
-      "quizIdOrderSha256": "5a73640787e6fb7d0e952cc3e4b513903f10cee089c479e8f91d9a8d8bf0215b",
-      "contentSha256": "f4749358198cf8a7668fe2d4e13daa23a61e282d16a9e79c4c53a907749cc0c5",
+      "learningItemCount": 46,
+      "quizItemCount": 46,
+      "learningIdOrderSha256": "11ed95ffe400f471691437b246a17d2b5e196be774835a1b07de80a1d0315c3b",
+      "quizIdOrderSha256": "11ed95ffe400f471691437b246a17d2b5e196be774835a1b07de80a1d0315c3b",
+      "contentSha256": "aeff82f783d5ab9e44c4741fe8c443814180a325feb4a9c21a7cb7709630ca8b",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1015,7 +1015,7 @@
       "quizItemCount": 360,
       "learningIdOrderSha256": "92432a12754de9ff6f59befec73b8dbf10c7344d19b8e2e27f4830cd6b0dc9a8",
       "quizIdOrderSha256": "2f978131e57fa03174599cdd60dbf758f0fc2276925c8122e079085612e46414",
-      "contentSha256": "e21a3115f5f251c24ddab4556749b56c410a6680b2f916636e091226f6d70e99",
+      "contentSha256": "3b16e3220587fa73f3d404a704da87ec9379552a75cb8ff809213ff57d2d7e21",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1551,11 +1551,11 @@
     {
       "id": "reading",
       "label": "英語長文内容理解",
-      "questionCount": 227,
-      "choiceCount": 908,
-      "generalRationaleCount": 227,
-      "choiceSpecificRationaleCount": 908,
-      "questionSetSha256": "00f7d015e7f417daf55e85b5f5098f8f559f77abf5ff27b7446bb6f8a1794fcb",
+      "questionCount": 254,
+      "choiceCount": 1016,
+      "generalRationaleCount": 254,
+      "choiceSpecificRationaleCount": 1016,
+      "questionSetSha256": "712208779f827cfd07fec452715ce0d20f48b1efeaab7ab95849d33ea60996e6",
       "result": "pass",
       "failureCount": 0,
       "failures": []
@@ -1591,7 +1591,7 @@
       "choiceCount": 1440,
       "generalRationaleCount": 360,
       "choiceSpecificRationaleCount": 1440,
-      "questionSetSha256": "9ccc189f91c2f4197049cf0f01c26b25361579c36083c9a17a80ccfddacb2ea1",
+      "questionSetSha256": "1161ad38960427609d3dac3156e735c9c8fa5c7c9e3dd6fcf5f14e92bc0ef527",
       "result": "pass",
       "failureCount": 0,
       "failures": []
@@ -1720,23 +1720,23 @@
   "readingAnswerPaths": {
     "coverageTest": "tests/reading-question-translations.test.mjs",
     "requirement": "英語長文と学習診断の読解は、正解・全誤答・わからないのどれでも、本文の根拠を示す解説と、出題した選択肢すべての説明を表示する",
-    "questionCount": 271,
-    "displayedChoiceCount": 1063,
-    "choiceNoteCount": 1063,
-    "unknownPathCount": 271,
-    "answerPathCount": 1334,
+    "questionCount": 298,
+    "displayedChoiceCount": 1171,
+    "choiceNoteCount": 1171,
+    "unknownPathCount": 298,
+    "answerPathCount": 1469,
     "result": "pass",
     "failureCount": 0,
     "families": [
       {
         "id": "reading",
         "label": "英語長文内容理解",
-        "questionCount": 243,
-        "explanationCount": 243,
-        "displayedChoiceCount": 972,
-        "choiceNoteCount": 972,
-        "unknownPathCount": 243,
-        "answerPathCount": 1215
+        "questionCount": 270,
+        "explanationCount": 270,
+        "displayedChoiceCount": 1080,
+        "choiceNoteCount": 1080,
+        "unknownPathCount": 270,
+        "answerPathCount": 1350
       },
       {
         "id": "diagnostic",
@@ -1753,7 +1753,7 @@
   },
   "extendedReadingDetail": {
     "passageCount": 4,
-    "catalogPassageCount": 42,
+    "catalogPassageCount": 46,
     "targetWords": [
       1000,
       2000,

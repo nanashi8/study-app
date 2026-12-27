@@ -1,6 +1,6 @@
 {
  "request": "requests/2026-12-27-university-exam-expand.json",
- "method": "学校・大学入試センターが公開している入試問題を開いて、古文・漢文の大問の問い方だけを調べた。問題の文・選択肢は写さず、設問・選択肢・解説は全部自分で書いた。古文の本文は古典の作品（著作権のない古い作品）から選び直した。確かめた入試に同じ問い方がない問題（和歌の修辞・古典常識・訓読の並べ替えなど）には、参考の入試名を付けていない。",
+ "method": "学校・大学入試センターが公開している入試問題を開いて、古文・漢文の大問の問い方だけを調べた。問題の文・選択肢は写さず、設問・選択肢・解説は全部自分で書いた。古文の本文は古典の作品（著作権のない古い作品）から選び直した。参考の入試名は、その入試の問い方に合わせて作った（書き直した）問題だけに付ける。先に作った問題をあとから入試と照らして似ていただけのものには付けない（権利の台帳 copyright-survey.json と同じ決まり）。付けていない問題は、理由を decisions に全件書いた。",
  "exams": {
   "ct": {
    "name": "共通テスト",
@@ -13,7 +13,7 @@
    "name": "大妻女子大",
    "year": "2026年度 一般選抜A方式Ⅰ期（2月1日）国語",
    "parts": "古文・漢文",
-   "format": "傍線部の意味／副詞の意味／現代語訳／呼応の空欄／助動詞・助詞の文法的説明／内容合致／漢文の返り点と訓読・語の指すもの",
+   "format": "傍線部の意味／副詞の意味／現代語訳／呼応の空欄／助動詞の文法的説明／内容合致／漢文の返り点と訓読・語の指すもの",
    "url": "https://www.otsuma.ac.jp/wp-content/uploads/2026/03/m-kokugo-0201-2026.pdf"
   },
   "chuo": {
@@ -22,6 +22,20 @@
    "parts": "三 漢詩",
    "format": "文意／同じ意味の疑問詞／押韻の空欄／書き下し文／内容の説明（五択）",
    "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/10.pdf"
+  },
+  "chuo-joint": {
+   "name": "中央大",
+   "year": "2026年度 一般選抜 5学部共通選抜 国語",
+   "parts": "古文",
+   "format": "傍線の「に」と同じ品詞の「に」をふくむ文を選ぶ（五択）",
+   "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/4.pdf"
+  },
+  "bunkyo": {
+   "name": "文教大",
+   "year": "2025年度 全国入試・A日程 言語文化（古典）",
+   "parts": "古文",
+   "format": "本文の中の助詞「の」のうち、一つだけ用法の異なるものを選ぶ",
+   "url": "https://www.bunkyo.ac.jp/admission/download/file/file_zenkoku_a_kakomon_oldjapanese2025.pdf"
   }
  },
  "added": {
@@ -32,8 +46,236 @@
  },
  "referenced": {
   "kotenInterpretation": 60,
-  "kotenGrammar": 63,
+  "kotenGrammar": 64,
   "kotenCulture": 0,
   "kanbunKundoku": 0
+ },
+ "decisions": {
+  "request": "requests/2026-12-27-university-exam-gaps.json",
+  "rewritten": {
+   "ids": [
+    "kgq_exam_151",
+    "kgq_exam_152"
+   ],
+   "why": "助詞の用法と品詞の識別を、文教大・中央大の問い方に合わせて書き直した"
+  },
+  "opened": [
+   {
+    "exam": "共通テスト 2024・2025・2026年度 本試験 国語",
+    "url": "https://www.dnc.ac.jp/kyotsu/kakomondai/",
+    "found": "2024年度の古文は、和歌の「ゆき」の掛詞を選択肢の中の説明で問う。漢文の返り点は、書き下し文との組み合わせを選ぶ"
+   },
+   {
+    "exam": "中央大 2026年度 文学部・法学部・商学部・経済学部・5学部共通 国語",
+    "url": "https://www.chuo-u.ac.jp/common_d/connect/admission/exam/answer_example/2026/q/",
+    "found": "主語・理由・説明・解釈・品詞・内容合致。和歌の修辞の名前や暦・方角は問わない"
+   },
+   {
+    "exam": "文教大 2024・2025年度 A日程 古典、2026年度 C日程 国語",
+    "url": "https://www.bunkyo.ac.jp/admission/download/file/",
+    "found": "動作の主体・助詞の用法・理由・当時の考え方をふまえた説明・作品名と作者"
+   },
+   {
+    "exam": "佛教大 2026年度 B日程 国語",
+    "url": "https://www.bukkyo-u.ac.jp/admission/design/file/exam/result/kakomon/2026-type-exam_b_q01.pdf",
+    "found": "主語・理由・助動詞の文法的説明・同じ時代の作品"
+   },
+   {
+    "exam": "大妻女子大 2026年度 A方式 国語",
+    "url": "https://www.otsuma.ac.jp/wp-content/uploads/2026/03/m-kokugo-0201-2026.pdf",
+    "found": "意味・助動詞の文法的説明・内容合致"
+   },
+   {
+    "exam": "学習院大 2026年度 出題の意図 国語",
+    "url": "https://www.univ.gakushuin.ac.jp/admissions/docs/2026_Point_K.pdf",
+    "found": "文学史の知識を問うと書いてあるが、問題の文は確かめていない"
+   },
+   {
+    "exam": "京都産業大・同志社大・東北文教大・岐阜聖徳学園大の公開資料",
+    "url": "https://www.kyoto-su.ac.jp/admissions/assets/pdf/general_japanese_lecture_2026_ksu.pdf",
+    "found": "講評と一部の設問だけで、和歌の修辞・暦・方角の選択問題は見つからない"
+   },
+   {
+    "exam": "神田外語大 2026年度 英語（聞き取りの台本）",
+    "url": "https://www.kandagaigo.ac.jp/kuis/admissions/guide/past/",
+    "found": "会話のあとに質問があり、内容に合うものを選ぶ。応答を選ぶ形はない"
+   },
+   {
+    "exam": "中央大学高校 2025年度 英語（聞き取りの台本）",
+    "url": "https://www.cu-hs.chuo-u.ac.jp/",
+    "found": "会話の質問に答える形と書き取り。応答を選ぶ形はない"
+   },
+   {
+    "exam": "立命館守山中学校 2025年度 英語（聞き取りの台本）",
+    "url": "https://www.mrc.ritsumei.ac.jp/wp-content/uploads/2026/04/exam2025-J_pES.pdf",
+    "found": "最後の発言への応答を選ぶ形があるが、中学入試で、準2級の問題の参考には合わない"
+   }
+  ],
+  "notCredited": [
+   {
+    "what": "古典常識：身分・習わし・信仰の説明と理由",
+    "ids": [
+     "kcq_exam_057",
+     "kcq_exam_058",
+     "kcq_exam_059",
+     "kcq_exam_060",
+     "kcq_exam_061",
+     "kcq_exam_062",
+     "kcq_exam_063",
+     "kcq_exam_064",
+     "kcq_exam_065",
+     "kcq_exam_066",
+     "kcq_exam_067",
+     "kcq_exam_068",
+     "kcq_exam_069",
+     "kcq_exam_070",
+     "kcq_exam_071",
+     "kcq_exam_072",
+     "kcq_exam_079",
+     "kcq_exam_080",
+     "kcq_exam_081",
+     "kcq_exam_082",
+     "kcq_exam_083",
+     "kcq_exam_084",
+     "kcq_exam_085",
+     "kcq_exam_086",
+     "kcq_exam_087",
+     "kcq_exam_088",
+     "kcq_exam_089",
+     "kcq_exam_090",
+     "kcq_exam_091",
+     "kcq_exam_092",
+     "kcq_exam_093",
+     "kcq_exam_094",
+     "kcq_exam_095",
+     "kcq_exam_096",
+     "kcq_exam_104",
+     "kcq_exam_106",
+     "kcq_exam_107",
+     "kcq_exam_108",
+     "kcq_exam_109",
+     "kcq_exam_110",
+     "kcq_exam_112"
+    ],
+    "why": "問題を先に作った。同じ種類の問い方は入試にあるが、あとから照らしただけで、その入試に合わせて作ったものではない（文教大の「死人を忌む」理由の説明、中央大の主語、佛教大の理由）"
+   },
+   {
+    "what": "古典常識：暦・時刻・方角",
+    "ids": [
+     "kcq_exam_073",
+     "kcq_exam_074",
+     "kcq_exam_075",
+     "kcq_exam_076",
+     "kcq_exam_077",
+     "kcq_exam_078",
+     "kcq_exam_111"
+    ],
+    "why": "開いた入試に、暦・時刻・方角の知識だけを選ばせる問いがない"
+   },
+   {
+    "what": "古典常識：作品と文学史",
+    "ids": [
+     "kcq_exam_097",
+     "kcq_exam_098",
+     "kcq_exam_099",
+     "kcq_exam_100",
+     "kcq_exam_101",
+     "kcq_exam_102",
+     "kcq_exam_103",
+     "kcq_exam_105"
+    ],
+    "why": "問題を先に作った。同じ種類の問い方は入試にあるが、あとから照らしただけで、その入試に合わせて作ったものではない（文教大の作品名、佛教大の同じ時代の作品）"
+   },
+   {
+    "what": "返り点の並べかえ",
+    "ids": [
+     "kk041",
+     "kk042",
+     "kk043",
+     "kk044",
+     "kk045",
+     "kk046",
+     "kk047",
+     "kk048",
+     "kk049",
+     "kk050",
+     "kk051",
+     "kk052",
+     "kk053",
+     "kk054",
+     "kk055",
+     "kk056",
+     "kk057",
+     "kk058",
+     "kk059",
+     "kk060"
+    ],
+    "why": "読む順に語を押す練習で、入試は返り点の付け方と書き下し文の組み合わせを選ぶ。入試の形の訓読は、漢文の読解の12問で練習する"
+   },
+   {
+    "what": "古典文法：和歌の修辞",
+    "ids": [
+     "kgq_exam_218",
+     "kgq_exam_219",
+     "kgq_exam_220",
+     "kgq_exam_221",
+     "kgq_exam_222",
+     "kgq_exam_223",
+     "kgq_exam_224",
+     "kgq_exam_225",
+     "kgq_exam_226",
+     "kgq_exam_227",
+     "kgq_exam_228",
+     "kgq_exam_229",
+     "kgq_exam_230"
+    ],
+    "why": "修辞の名前や働きだけを選ばせる問いが、開いた入試にない（共通テスト2024年度は、和歌の説明の中で掛詞を問う）"
+   },
+   {
+    "what": "古典文法：助詞の意味・係り結び・文の読み方",
+    "ids": [
+     "kgq_exam_140",
+     "kgq_exam_146",
+     "kgq_exam_149",
+     "kgq_exam_150",
+     "kgq_exam_153",
+     "kgq_exam_157",
+     "kgq_exam_159",
+     "kgq_exam_160",
+     "kgq_exam_161",
+     "kgq_exam_163",
+     "kgq_exam_164",
+     "kgq_exam_165",
+     "kgq_exam_167",
+     "kgq_exam_173",
+     "kgq_exam_201",
+     "kgq_exam_205",
+     "kgq_exam_206",
+     "kgq_exam_207",
+     "kgq_exam_208"
+    ],
+    "why": "問題を先に作った。同じ種類の問い方は入試にあるが、あとから照らしただけで、その入試に合わせて作ったものではない。または、開いた入試に同じ問い方がない"
+   },
+   {
+    "what": "リスニング：応答を選ぶ形",
+    "ids": [
+     "listen_pre2_21",
+     "listen_pre2_22",
+     "listen_pre2_23"
+    ],
+    "why": "開いた大学入試に、最後の発言への応答を選ぶ聞き取りの問いがない"
+   },
+   {
+    "what": "現代文：難関私大型の本文",
+    "ids": [
+     "gd_pv_jikan",
+     "gd_pv_monogatari",
+     "gd_pv_wakaru",
+     "gd_pv_dougu",
+     "gd_pv_kuji"
+    ],
+    "why": "どの大学に合わせて作ったかの記録がない。五択・理由・空欄・内容合致という形は中央大の評論と同じだが、あとから照らしただけ"
+   }
+  ]
  }
 }

@@ -54,10 +54,10 @@ test('古文・漢文は684問（452問から）で、足した232問の参考�
 
 test('大学入試の段の長文26本の設問は175問（115問から）で、足した60問は全部に答え・和訳・選択肢の説明・言い換え・参考がある', () => {
   const passages = PASSAGES.filter((passage) => UNIVERSITY_LEVELS.includes(passage.level))
-  assert.equal(passages.length, 26)
-  assert.equal(passages.reduce((sum, passage) => sum + getReadingQuestions(passage.id).length, 0), 175)
+  assert.equal(passages.length, 26 + 4)
+  assert.equal(passages.reduce((sum, passage) => sum + getReadingQuestions(passage.id).length, 0), 175 + 27)
   const references = expandReferenceRanges(COMPREHENSION_REFERENCE_RANGES, '#')
-  assert.equal(Object.keys(added.reading).length, 60)
+  assert.equal(Object.keys(added.reading).length, 60 + 8)
   for (const [key, question] of Object.entries(added.reading)) {
     const [passageId, number] = key.split('#')
     assert.equal(question.choices.filter((choice) => choice === question.answer).length, 1, key)

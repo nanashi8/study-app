@@ -217,11 +217,11 @@ export function auditEnglishQuestionFormats() {
   }
   if (corePassages.length !== 24) addIssue('core-reading-passage-total', 'core', corePassages.length)
 
-  if (practiceIds.length !== 114) addIssue('reading-practice-total', 'current-affairs', practiceIds.length)
+  if (practiceIds.length !== 126) addIssue('reading-practice-total', 'current-affairs', practiceIds.length)
   if (new Set(practiceIds).size !== practiceIds.length) addIssue('duplicate-reading-practice-id', 'current-affairs')
   const readingTypeCounts = countBy(ALL_READING_PRACTICE_QUESTIONS, (question) => question.questionType)
   for (const type of READING_PRACTICE_TYPES) {
-    if (readingTypeCounts[type] !== 38) {
+    if (readingTypeCounts[type] !== 42) {
       addIssue('unbalanced-reading-practice-type', type, readingTypeCounts[type] ?? 0)
     }
   }

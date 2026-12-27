@@ -9,13 +9,13 @@
     "outside": "つながない：間の語が同じ節の要素に入らない（別の節）",
     "two-subjects": "つながない：主語が2つある（別の節）"
   },
-  "sentences": 3196,
-  "total": 1595,
-  "linked": 401,
+  "sentences": 3305,
+  "total": 1633,
+  "linked": 403,
   "counts": {
-    "between": 1069,
+    "between": 1105,
     "main-verb": 49,
-    "split": 401,
+    "split": 403,
     "outside": 69,
     "two-subjects": 7
   },
@@ -3057,6 +3057,310 @@
       "from": "provides",
       "between": "tools and a nearby company",
       "to": "pays",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2_green_umbrella#2",
+      "from": "was falling",
+      "between": "and she",
+      "to": "had",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2_green_umbrella#3",
+      "from": "stood",
+      "between": "under the roof of a small shoe shop and",
+      "to": "waited",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2_green_umbrella#4",
+      "from": "opened",
+      "between": "the door and",
+      "to": "handed",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2_green_umbrella#6",
+      "from": "was",
+      "between": "bright but Mina",
+      "to": "left",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2_green_umbrella#10",
+      "from": "stood",
+      "between": "by her front door and",
+      "to": "seemed",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2_green_umbrella#12",
+      "from": "told",
+      "between": "him the whole story and he",
+      "to": "looked",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2_green_umbrella#14",
+      "from": "had",
+      "between": "never",
+      "to": "thought",
+      "reason": "split",
+      "link": true
+    },
+    {
+      "sentence": "p_pre2_green_umbrella#18",
+      "from": "sank",
+      "between": "but the lights inside",
+      "to": "were",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2_green_umbrella#21",
+      "from": "apologized",
+      "between": "to him and",
+      "to": "offered",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2_green_umbrella#27",
+      "from": "opened",
+      "between": "the green umbrella and",
+      "to": "walked",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#3",
+      "from": "can choose",
+      "between": "one of three activities and each group",
+      "to": "has",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#4",
+      "from": "collects",
+      "between": "trash along the bank and its members",
+      "to": "must be",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#5",
+      "from": "counts",
+      "between": "fish and insects in shallow water so its members",
+      "to": "need",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#6",
+      "from": "prepares",
+      "between": "lunch at the community center and anyone",
+      "to": "can join",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#9",
+      "from": "had joined",
+      "between": "Group A last year and",
+      "to": "had enjoyed",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#11",
+      "from": "hopes",
+      "between": "to come but he",
+      "to": "is",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#16",
+      "from": "thanked",
+      "between": "her for the invitation and",
+      "to": "said",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#17",
+      "from": "had read",
+      "between": "the notice carefully and",
+      "to": "had found",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#18",
+      "from": "is",
+      "between": "too young for Group A and the smallest boots at the house",
+      "to": "are",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#20",
+      "from": "requires",
+      "between": "many hands and children",
+      "to": "can wash",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#24",
+      "from": "had raised",
+      "between": "the level of the river so the plan",
+      "to": "had changed",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#25",
+      "from": "will work",
+      "between": "in the park instead of the bank and Group B",
+      "to": "will not meet",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_2_river_day_messages#26",
+      "from": "can move",
+      "between": "to another group or",
+      "to": "wait",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_library_draft#1",
+      "from": "wrote",
+      "between": "this draft for his English class and his teacher",
+      "to": "added",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_library_draft#2",
+      "from": "close",
+      "between": "at five and",
+      "to": "do not open",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_library_draft#8",
+      "from": "cannot concentrate",
+      "between": "at home and cafes",
+      "to": "are",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_library_draft#9",
+      "from": "has",
+      "between": "wide desks and fast internet and nobody",
+      "to": "has to buy",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_library_draft#11",
+      "from": "lives",
+      "between": "alone and she",
+      "to": "talks",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_library_draft#20",
+      "from": "praised",
+      "between": "the clear order of the reasons and then she",
+      "to": "gave",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_library_draft#22",
+      "from": "describes",
+      "between": "a fact but",
+      "to": "does not give",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_library_draft#24",
+      "from": "repeats",
+      "between": "the opinion but",
+      "to": "leaves out",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_library_draft#25",
+      "from": "have",
+      "between": "just",
+      "to": "read",
+      "reason": "split",
+      "link": true
+    },
+    {
+      "sentence": "p_pre2plus_library_draft#26",
+      "from": "to correct",
+      "between": "the draft and",
+      "to": "send",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_homework_views#4",
+      "from": "practices",
+      "between": "the piano for two hours a day and she often",
+      "to": "finishes",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_homework_views#10",
+      "from": "admits",
+      "between": "that too much homework is harmful but he",
+      "to": "doubts",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_homework_views#18",
+      "from": "slept",
+      "between": "longer and",
+      "to": "made",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_homework_views#21",
+      "from": "seem",
+      "between": "divided yet they",
+      "to": "share",
+      "reason": "between",
+      "link": false
+    },
+    {
+      "sentence": "p_pre2plus_homework_views#25",
+      "from": "costs",
+      "between": "nothing and teachers",
+      "to": "can begin",
       "reason": "between",
       "link": false
     },

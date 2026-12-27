@@ -71,8 +71,8 @@ test('曲線でつながる2語以上のまとまりは全件、どの語を押�
   // （at a high school・Each region of）を外し、the early summer の冠詞のまとまりが1件増えて 8,202・押せる語 18,920
   // （requests/2026-12-17-compound-noun-gloss.json）。
   // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
-  assert.equal(groups.length, 7447 + 7 + 749 - 2 + 1 - 32, '働きの印と熟語の2語以上のまとまり')
-  assert.equal(taps, 17168 + 195 + 1557 - 79, 'まとまりに入る押せる語')
+  assert.equal(groups.length, 7447 + 7 + 749 - 2 + 1 - 32 + 262, '働きの印と熟語の2語以上のまとまり')
+  assert.equal(taps, 17168 + 195 + 1557 - 79 + 584, 'まとまりに入る押せる語')
 })
 
 test('②の部品は押し直しで閉じず、開くまとまりと読み上げを同じ関数で決める', () => {

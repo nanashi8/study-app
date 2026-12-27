@@ -35,6 +35,7 @@ const SPLIT_FORM_SENSES = {
     'p_3_school_garden#8': 'leaf',
     'p_3_school_garden#11': 'leaf',
     'p_pre1_cashless_inclusion#9': 'leave',
+    'p_pre2plus_library_draft#24': 'leave',
     'p_5_weather_field_trip#7': 'leave',
     'p_5_hot_summer_school#5': 'leaf',
     'p_1_synthetic_media_trust#21': 'leave',
@@ -45,19 +46,22 @@ const SPLIT_FORM_SENSES = {
     'p_ext_3000_shared_watershed#53': 'leave',
     'p_ext_4000_generational_city#198': 'leave',
   },
-  saw: { 'p_1_synthetic_media_trust#32': 'see', 'p_ext_2000_customs_across_borders#92': 'see' },
+  saw: { 'p_1_synthetic_media_trust#32': 'see', 'p_ext_2000_customs_across_borders#92': 'see', 'p_pre2_green_umbrella#19': 'see' },
   left: {
     'p_2_quiet_technology#16': 'leave',
     'p_3_lunch_food_waste#1': 'left_2',
     'p_3_lunch_food_waste#6': 'left_2',
     'p_1_choice_architecture#21': 'leave',
     'p_pre2_crowded_town_tourism#4': 'leave',
+    'p_pre2_green_umbrella#6': 'leave',
+    'p_pre2_green_umbrella#23': 'leave',
     'p_2_disaster_translators#28': 'leave',
     'p_ext_2000_customs_across_borders#54': 'leave',
     'p_ext_4000_generational_city#101': 'leave',
   },
   found: {
     'p_2_quiet_technology#7': 'found',
+    'p_2_river_day_messages#17': 'find',
     'p_2_online_health_claims#7': 'find',
     'p_4_emergency_map#9': 'find',
     'p_3_multilingual_town_guide#15': 'find',
@@ -80,6 +84,7 @@ const SPLIT_FORM_SENSES = {
   bear: { 'p_ext_4000_generational_city#23': 'bear' },
   bears: { 'p_1_metric_fixation#37': 'bear' },
   felt: {
+    'p_pre2_green_umbrella#8': 'feel',
     'p_pre2_phone_free_focus#15': 'feel',
     'p_2_injury_free_practice#20': 'feel',
     'p_pre2_school_radio#8': 'feel',
@@ -162,8 +167,8 @@ test('語義台帳の英文はすべて本文にあり、本文のタップが�
     }
   }
   // 2026-10-09：decreased・increased を動詞の decrease・increase と決めた文を足した（requests/2026-10-09-reading-prep-alignment.json）。
-  assert.equal(Object.keys(PASSAGE_SENSE_GLOSSES).length, 820)
-  assert.equal(words, 1306)
+  assert.equal(Object.keys(PASSAGE_SENSE_GLOSSES).length, 820 + 91)
+  assert.equal(words, 1306 + 203)
 })
 
 test('語尾を落とすと別の語（ad・rid・suite・us）に当たる活用形は、元の語へつなぐ', () => {

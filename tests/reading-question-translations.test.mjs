@@ -8,26 +8,27 @@ import { getReadingQuestions } from '../src/data/reading-questions.js'
 import { readingChoiceNoteFor, readingQuestionKey } from '../src/lib/readingChoiceNotes.js'
 import { auditReadingTranslations } from '../src/lib/reading-translation-audit.js'
 
-test('全38長文・990文・227問・908選択肢の和訳解説に欠落と対応ずれがない', () => {
+test('全42長文・1,099文・254問・1,016選択肢の和訳解説に欠落と対応ずれがない', () => {
   const audit = auditReadingTranslations()
 
-  assert.equal(audit.passageCount, 38)
-  assert.equal(audit.sentenceCount, 990)
-  assert.equal(audit.sentenceTranslationCount, 990)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(audit.passageCount, 42)
+  assert.equal(audit.sentenceCount, 1099)
+  assert.equal(audit.sentenceTranslationCount, 1099)
   // 2026-12-27、大学入試の段（準2級〜1級）に、入試の問われ方をもとにした長文の設問60問（選択肢240件）を足した（requests/2026-12-27-university-exam-expand.json）。
-  assert.equal(audit.questionCount, 227)
-  assert.equal(audit.questionTranslationCount, 227)
-  assert.equal(audit.evidenceExplanationCount, 227)
-  assert.equal(audit.choiceCount, 908)
-  assert.equal(audit.choiceTranslationCount, 908)
-  assert.equal(audit.choiceExplanationCount, 908)
+  assert.equal(audit.questionCount, 254)
+  assert.equal(audit.questionTranslationCount, 254)
+  assert.equal(audit.evidenceExplanationCount, 254)
+  assert.equal(audit.choiceCount, 1016)
+  assert.equal(audit.choiceTranslationCount, 1016)
+  assert.equal(audit.choiceExplanationCount, 1016)
   assert.deepEqual(audit.issues, [])
   assert.equal(audit.complete, true)
 })
 
 // 答え合わせでは、正解・誤答・わからないのどれを選んでも、根拠の解説と出題した選択肢すべての説明を出す。
 // 説明はその設問のために書いたもので、本文の何文目と合う（合わない）かを示す。
-test('長文42本・243問の972選択肢すべてに、選択肢ごとにちがう、本文の箇所を示した説明がある', () => {
+test('長文46本・270問の1,080選択肢すべてに、選択肢ごとにちがう、本文の箇所を示した説明がある', () => {
   let questions = 0
   let choices = 0
   const keys = new Set()
@@ -64,8 +65,8 @@ test('長文42本・243問の972選択肢すべてに、選択肢ごとにちが
     }
   }
 
-  assert.equal(questions, 243)
-  assert.equal(choices, 972)
+  assert.equal(questions, 270)
+  assert.equal(choices, 1080)
 })
 
 test('正解の説明は本文と合う理由を、誤答の説明は合わない理由を書き、取り違えやすい設問は決め手を示す', () => {

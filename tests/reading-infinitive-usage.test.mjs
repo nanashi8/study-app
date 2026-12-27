@@ -31,7 +31,7 @@ test('不定詞の to は全件、用法の印と訳のまとまりになり、�
   assert.equal(bare, 0)
   // 2026-12-15、名作にライクロフトの私記を足して12か所（用法はどれも構造台帳から、訳は2か所を台帳で直した。requests/2026-12-15-ryecroft-literature.json）。
   // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
-  assert.equal(infinitives.length, 454 + 12 - 26)
+  assert.equal(infinitives.length, 454 + 12 - 26 + 4)
   const problems = []
   for (const item of infinitives) {
     const words = wordsOf(item.id, item.n)

@@ -20,7 +20,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 const flatRules = (guides) => guides.ruleGroups.flatMap((group) => group.uses.map((use) => use.rule.id))
 
 test('英語の長文99本すべての要点に、読解ルールのカードと記号（図形）の見方がある', () => {
-  assert.equal(READING_KEY_POINT_ITEMS.length, 99)
+  assert.equal(READING_KEY_POINT_ITEMS.length, 99 + 4)
   const counts = { passage: 0, basic: 0, literature: 0 }
   for (const item of READING_KEY_POINT_ITEMS) {
     const guides = readingKeyPointGuidesFor(item.id)
@@ -47,7 +47,7 @@ test('英語の長文99本すべての要点に、読解ルールのカードと
     }
     counts[item.group] += 1
   }
-  assert.deepEqual(counts, { passage: 42, basic: 50, literature: 7 })
+  assert.deepEqual(counts, { passage: 46, basic: 50, literature: 7 })
 })
 
 test('要点のページの読み方は、①準備の段と同じ関数から作り、中身が同じ', () => {

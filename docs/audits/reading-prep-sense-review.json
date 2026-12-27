@@ -2941,6 +2941,329 @@
       "fp": "cc818ad970b3",
       "verdict": "same",
       "note": "来歴の仕組み＝出所を示す仕組み"
+    },
+    "p_pre2_green_umbrella#3|owner": {
+      "fp": "9211e0b07243",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#5|bright": {
+      "fp": "2c55aac59442",
+      "verdict": "same",
+      "note": "晴れて明るい朝"
+    },
+    "p_pre2_green_umbrella#6|again": {
+      "fp": "bd8b852d33be",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#7|embarrassed": {
+      "fp": "7f206b48ab5c",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#9|seem": {
+      "fp": "9617b6429d45",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#11|whole": {
+      "fp": "9d1af1e0cc9a",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#13|feeling": {
+      "fp": "f42999c419d0",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#13|owner": {
+      "fp": "f42999c419d0",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#15|carry": {
+      "fp": "804b894db09a",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#16|notice": {
+      "fp": "37d188529511",
+      "verdict": "same",
+      "note": "名詞の掲示。店のドアの張り紙"
+    },
+    "p_pre2_green_umbrella#17|heart": {
+      "fp": "af992249d127",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#18|owner": {
+      "fp": "fb4be02e5099",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#18|relief": {
+      "fp": "fb4be02e5099",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#19|reach": {
+      "fp": "d94a55d7f1bb",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#22|owner": {
+      "fp": "bac0b2e089b4",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#23|someone": {
+      "fp": "bd68f27fb61b",
+      "verdict": "same"
+    },
+    "p_pre2_green_umbrella#26|toward": {
+      "fp": "1e3cf5c0d195",
+      "verdict": "same"
+    },
+    "p_2_river_day_messages#0|notice": {
+      "fp": "878b45bf46c8",
+      "verdict": "same"
+    },
+    "p_2_river_day_messages#3|bank": {
+      "fp": "fc928d180d99",
+      "verdict": "other",
+      "note": "ほかの意味「土手・川岸」"
+    },
+    "p_2_river_day_messages#3|least": {
+      "fp": "fc928d180d99",
+      "verdict": "phrase",
+      "note": "at least（少なくとも）の一部"
+    },
+    "p_2_river_day_messages#5|community": {
+      "fp": "8ffdb5669c93",
+      "verdict": "phrase",
+      "note": "community center（公民館）の一部"
+    },
+    "p_2_river_day_messages#5|center": {
+      "fp": "8ffdb5669c93",
+      "verdict": "phrase",
+      "note": "community center（公民館）の一部"
+    },
+    "p_2_river_day_messages#5|anyone": {
+      "fp": "8ffdb5669c93",
+      "verdict": "same"
+    },
+    "p_2_river_day_messages#6|form": {
+      "fp": "c11dcea4f469",
+      "verdict": "same"
+    },
+    "p_2_river_day_messages#12|choice": {
+      "fp": "2fb0457fbec0",
+      "verdict": "same"
+    },
+    "p_2_river_day_messages#15|invitation": {
+      "fp": "481c49bef9a4",
+      "verdict": "same"
+    },
+    "p_2_river_day_messages#16|notice": {
+      "fp": "5091214ea34b",
+      "verdict": "same"
+    },
+    "p_2_river_day_messages#18|therefore": {
+      "fp": "948050e71691",
+      "verdict": "same"
+    },
+    "p_2_river_day_messages#22|message": {
+      "fp": "592aa5b04102",
+      "verdict": "same"
+    },
+    "p_2_river_day_messages#23|raise": {
+      "fp": "db785b0ce443",
+      "verdict": "same"
+    },
+    "p_2_river_day_messages#23|level": {
+      "fp": "db785b0ce443",
+      "verdict": "same",
+      "note": "川の水の高さ＝水準"
+    },
+    "p_2_river_day_messages#24|instead": {
+      "fp": "855e12b09fad",
+      "verdict": "phrase",
+      "note": "instead of（〜ではなく）の一部"
+    },
+    "p_2_river_day_messages#24|bank": {
+      "fp": "855e12b09fad",
+      "verdict": "other",
+      "note": "ほかの意味「土手・川岸」"
+    },
+    "p_2_river_day_messages#26|earlier": {
+      "fp": "8a0f294c9fbf",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#0|comment": {
+      "fp": "4ea1eb19db08",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#1|public": {
+      "fp": "e40e74bf38d0",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#8|nobody": {
+      "fp": "07796a4146ff",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#9|elderly": {
+      "fp": "6cbca262a50f",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#9|regular": {
+      "fp": "6cbca262a50f",
+      "verdict": "same",
+      "note": "定期的に来る＝いつも来る"
+    },
+    "p_pre2plus_library_draft#9|visitor": {
+      "fp": "6cbca262a50f",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#12|company": {
+      "fp": "b37b0231054c",
+      "verdict": "same",
+      "note": "「仲間」の意味。いっしょに過ごす相手"
+    },
+    "p_pre2plus_library_draft#14|manage": {
+      "fp": "7609455e61f6",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#15|nobody": {
+      "fp": "236321968f11",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#19|praise": {
+      "fp": "d01963b10944",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#19|order": {
+      "fp": "d01963b10944",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#20|comment": {
+      "fp": "40463065df5f",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#20|crowded": {
+      "fp": "40463065df5f",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#21|comment": {
+      "fp": "03e13660a6ba",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#21|opening": {
+      "fp": "03e13660a6ba",
+      "verdict": "pos",
+      "note": "名詞の開始・冒頭→形容詞の opening（最初の）"
+    },
+    "p_pre2plus_library_draft#21|elderly": {
+      "fp": "03e13660a6ba",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#21|describe": {
+      "fp": "03e13660a6ba",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#22|comment": {
+      "fp": "102caf2394d0",
+      "verdict": "same"
+    },
+    "p_pre2plus_library_draft#22|request": {
+      "fp": "102caf2394d0",
+      "verdict": "pos",
+      "note": "動詞の要請する→名詞の request（求めること）"
+    },
+    "p_pre2plus_library_draft#22|expression": {
+      "fp": "102caf2394d0",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#0|optional": {
+      "fp": "6082fda3f4ee",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#2|support": {
+      "fp": "219a758bee8c",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#3|midnight": {
+      "fp": "25a429b30b00",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#6|council": {
+      "fp": "ae7d01ca247c",
+      "verdict": "phrase",
+      "note": "student council（生徒会）の一部"
+    },
+    "p_pre2plus_homework_views#6|report": {
+      "fp": "ae7d01ca247c",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#7|optional": {
+      "fp": "c5dfeba639ef",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#9|harmful": {
+      "fp": "5d5320952a30",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#9|doubt": {
+      "fp": "5d5320952a30",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#10|optional": {
+      "fp": "31891403a9e0",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#13|therefore": {
+      "fp": "d4496a1d5097",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#15|matter": {
+      "fp": "44d17383ef56",
+      "verdict": "pos",
+      "note": "名詞の事柄・問題→動詞の matter（重要である）"
+    },
+    "p_pre2plus_homework_views#19|recommend": {
+      "fp": "14ee3b0ca027",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#19|calendar": {
+      "fp": "14ee3b0ca027",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#20|seem": {
+      "fp": "e7381f38cb34",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#20|yet": {
+      "fp": "e7381f38cb34",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#21|none": {
+      "fp": "9f9c8eb09111",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#21|defend": {
+      "fp": "9f9c8eb09111",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#21|awake": {
+      "fp": "9f9c8eb09111",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#22|disagree": {
+      "fp": "a6f380949bd9",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#23|satisfy": {
+      "fp": "8f4ba5e33676",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#24|calendar": {
+      "fp": "1c46bfff8400",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#25|calendar": {
+      "fp": "414f992d3aab",
+      "verdict": "same"
+    },
+    "p_pre2plus_homework_views#26|compare": {
+      "fp": "ed4cfa4ebd9d",
+      "verdict": "same"
     }
   }
 }

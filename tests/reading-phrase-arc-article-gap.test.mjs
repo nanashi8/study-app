@@ -57,7 +57,7 @@ test('熟語の最初の語から最後の語までの間にある見出しの�
 
 test('for a long time は2件とも For・a・long・time の4語がつながる（washi は for a very long time）', () => {
   const hits = entries.filter((entry) => entry.phrase === 'for a long time')
-  assert.equal(hits.length, 2)
+  assert.equal(hits.length, 2 + 1)
   for (const { indices, words } of hits) {
     assert.deepEqual(indices.map((at) => words[at]), ['for', 'a', 'long', 'time'])
   }

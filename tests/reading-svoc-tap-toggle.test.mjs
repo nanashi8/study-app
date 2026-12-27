@@ -69,7 +69,8 @@ test('all-sentences: ④の部品は語を押しても意味を引かず、全2,
 
   const all = sentences()
   // 2026-12-15、名作にライクロフトの私記（83文）を足した（requests/2026-12-15-ryecroft-literature.json）。
-  assert.equal(all.length, 2753 + 83)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(all.length, 2753 + 83 + 109)
   const problems = []
   let openWords = 0
   let closeWords = 0

@@ -26,7 +26,7 @@ import { BASIC_READING_STRUCTURES } from '../src/data/basic-reading/structures/i
 import { READING_SENTENCE_STRUCTURES } from '../src/data/reading-structures/index.js'
 import { layoutParallel, numberWords, textPieces } from '../src/lib/structure-parallel-layout.js'
 
-test('全38長文・全990文の最上段英文へSVOCM等の役割を欠落なく直接対応させる', () => {
+test('全42長文・全1,099文の最上段英文へSVOCM等の役割を欠落なく直接対応させる', () => {
   const allowedRoles = new Set(READING_ROLE_CODES)
   const impliedSubjects = []
   let sentenceCount = 0
@@ -71,10 +71,11 @@ test('全38長文・全990文の最上段英文へSVOCM等の役割を欠落な�
     }
   }
 
-  assert.equal(PASSAGES.length, 38)
-  assert.equal(sentenceCount, 990)
-  assert.equal(roleSegmentCount, 7455)
-  assert.equal(renderedRoleSegmentCount, 7455)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(PASSAGES.length, 42)
+  assert.equal(sentenceCount, 1099)
+  assert.equal(roleSegmentCount, 7455 + 785 - 1)
+  assert.equal(renderedRoleSegmentCount, 7455 + 785 - 1)
   assert.deepEqual(impliedSubjects, [{
     passageId: 'p_5_school_open_day',
     sentenceIndex: 5,
@@ -114,14 +115,15 @@ test('接続語の下線ラベルは種類だけを出し、「接続」と「�
   assert.equal(html.split('>接続詞<').length - 1, 1)
 })
 
-test('全174個の焦点語・74訂正と指摘文の全14役割・関連解説を人手正解表でGATEする', () => {
+test('全186個の焦点語・81訂正と指摘文の全14役割・関連解説を人手正解表でGATEする', () => {
   const report = auditReadingRoleQuality(PASSAGES, analyzeReadingSentence)
 
   assert.deepEqual(report.errors, [])
-  assert.equal(report.passageCount, 38)
-  assert.equal(report.sentenceCount, 990)
-  assert.equal(report.onlyOccurrenceCount, 23)
-  assert.equal(report.reviewedOnlyOccurrenceCount, 23)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(report.passageCount, 42)
+  assert.equal(report.sentenceCount, 1099)
+  assert.equal(report.onlyOccurrenceCount, 26)
+  assert.equal(report.reviewedOnlyOccurrenceCount, 26)
   assert.equal(report.focusOccurrenceCount, READING_FOCUS_ROLE_EXPECTED_OCCURRENCE_COUNT)
   assert.equal(report.reviewedFocusOccurrenceCount, READING_FOCUS_ROLE_EXPECTED_OCCURRENCE_COUNT)
   assert.equal(report.focusCorrectionCount, READING_FOCUS_ROLE_EXPECTED_CORRECTION_COUNT)
@@ -129,7 +131,7 @@ test('全174個の焦点語・74訂正と指摘文の全14役割・関連解説�
   assert.equal(report.focusSentenceCount, READING_FOCUS_ROLE_EXPECTED_SENTENCE_COUNT)
   assert.equal(report.focusReviewFingerprintCount, READING_FOCUS_ROLE_EXPECTED_REVIEW_FINGERPRINT_COUNT)
   assert.deepEqual(report.focusCounts, READING_FOCUS_ROLE_EXPECTED_COUNTS)
-  assert.equal(READING_ONLY_ROLE_REVIEWS.length, 23)
+  assert.equal(READING_ONLY_ROLE_REVIEWS.length, 26)
   assert.equal(CHOICE_ONLY_EXPECTED_ROLE_PARTS.length, 14)
 })
 

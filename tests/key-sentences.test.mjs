@@ -20,7 +20,7 @@ test('ledger: 英語の全長文・現代文の評論の全段落に判断があ
   assert.equal(read('src/data/key-sentences.js'), keyModule(built.englishKeys, built.gendaiKeys, built.englishParagraphKeys), 'node scripts/key-sentences.mjs で書き直す')
   // 2026-12-13 の時点：英語の評論の段落からキーセンテンス 492文、現代文の評論15本・109段落から 106文
   // 2026-12-27、大学入試の評論3本を足して 18本・135文（requests/2026-12-27-university-exam-expand.json）
-  assert.equal(ENGLISH_KEY_SENTENCES.size, 492)
+  assert.equal(ENGLISH_KEY_SENTENCES.size, 492 + 6)
   assert.equal(Object.keys(GENDAI_KEY_SENTENCES).length, 18)
   assert.equal(Object.values(GENDAI_KEY_SENTENCES).flat().length, 135)
   // 付けない段落・長文には、どれも理由がある
@@ -49,7 +49,7 @@ test('english: 段落ごとに1文まで、評論でない長文（物語・お�
   }
   // 英語の評論の段落 585（受験長文・ロングリーディング・基礎長文の説明と意見・英作文の問題文のまとまり）
   // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
-  assert.equal(paragraphs, 583)
+  assert.equal(paragraphs, 583 + 12)
   for (const text of ['lit_en_alice_rabbit_hole', 'p_4_library_event', 'br5_family', 'br4_email_emma']) {
     assert.match(built.ledger.english[text], /^外:/, text)
   }

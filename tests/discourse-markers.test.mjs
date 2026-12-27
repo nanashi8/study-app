@@ -38,8 +38,9 @@ const norm = (text) => text.toLowerCase().replace(/[^a-z.]/g, '').replace(/\.$/,
 
 test('app-lib: 98本・2,753文で、判定の語が④の入れ子の表示の語へ文字の位置で1語ずつ移り、図形と二重下線が1つも欠けない', () => {
   // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』（83文）を足して 99本・2,836文（requests/2026-12-15-ryecroft-literature.json）。
-  assert.equal(new Set(SENTENCES.map((item) => item.id)).size, 98 + 1)
-  assert.equal(SENTENCES.length, 2753 + 83)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(new Set(SENTENCES.map((item) => item.id)).size, 98 + 1 + 4)
+  assert.equal(SENTENCES.length, 2753 + 83 + 109)
   const problems = []
   const counts = Object.fromEntries(DISCOURSE_MARK_KINDS.map((kind) => [kind, 0]))
   let refs = 0
@@ -77,13 +78,13 @@ test('app-lib: 98本・2,753文で、判定の語が④の入れ子の表示の�
   // 同じ日、数の one・from one … to another・一般の人の one を並べる語から外した（requests/2026-12-15-ryecroft-literature.json）。
   // 2026-12-17、講師の目の監査で as well as she could（できる限り）・just as well（同じくらい）・shrink any further（これ以上）の並列追加 -3
   // （requests/2026-12-17-prep-mark-guide-instructor-audit.json）。
-  assert.deepEqual(counts, { forward: 218 + 1, contrast: 279 + 9, reason: 145 + 3, summary: 2, add: 1481 + 37 - 3,
+  assert.deepEqual(counts, { forward: 218 + 1 + 5, contrast: 279 + 9 + 8, reason: 145 + 3 + 2, summary: 2 + 1, add: 1481 + 37 - 3 + 38,
     // 2026-12-26、文の中に入った問いの語（whether・who など）の◇（requests/2026-12-26-question-diamond-mark.json）
     question: 34 })
   // 2026-12-15、ライクロフトの私記で +47、数の one などを外したほかの6本で -6。
   // 2026-12-17、講師の目の監査で、人が「何も指さない」と決めた指示語（関係詞の that・天気の it・this year の this・those who など）-87 と、
   // at first・in the first place・for the first time の first -13（requests/2026-12-17-prep-mark-guide-instructor-audit.json）。
-  assert.equal(refs, 1853 + 47 - 6 - 87 - 13)
+  assert.equal(refs, 1853 + 47 - 6 - 87 - 13 + 30)
 })
 
 test('app-svoc-marks: for example・for instance・e.g. の17文は文ごとの大きい括弧、such as の11か所は such as から例の終わりまで （ ）', () => {
@@ -139,7 +140,7 @@ test('app-svoc-marks: 逆接 ▷◁ は主張や話の流れが変わる表現�
   }
   assert.deepEqual(problems, [])
   // 2026-12-15、ライクロフトの私記の but 6・yet 3（requests/2026-12-15-ryecroft-literature.json）。
-  assert.deepEqual(found, { but: 177 + 6, however: 40, yet: 21 + 3, though: 16, although: 11, 'and yet': 6, 'even though': 3,
+  assert.deepEqual(found, { but: 177 + 6 + 6, however: 40 + 1, yet: 21 + 3 + 1, though: 16, although: 11, 'and yet': 6, 'even though': 3,
     nevertheless: 1, 'by contrast': 1, 'on the other hand': 1, 'even so': 1, 'on the contrary': 1 })
   const sample = (markup) => discourseMarks(markup).words.filter((word) => word.kind === 'contrast').map((word) => norm(word.text))
   assert.deepEqual(sample('[S It] [V rained]. [M Instead], [S we] [V stayed] [M home].'), [])

@@ -570,6 +570,63 @@ const REVIEWS = freeze([
     'explains という reads に追加される動作',
     'explains をMへ吸収せず、主語 A hospital doctor を共有するVとします。',
   ),
+  // 2026-12-27 に足した長文4本
+  review(
+    'She even began to take a longer road to school.',
+    'She even',
+    [S('She', '彼女は'), M('even', '〜までも')],
+    'even',
+    'began to take a longer road to school という、思いがけない行動',
+    'even を主語に入れず、「道を変えることさえした」と意外さを強調する副詞Mとします。',
+  ),
+  review(
+    'Mina had never thought about the feelings of the owner.',
+    'had never thought',
+    [V('had', '〜したことが'), M('never', '一度も〜ない'), V('thought', '考えた')],
+    'never',
+    'had thought という、過去のある時までの経験',
+    'never をVへ入れず、一度もなかったことを示す頻度の副詞Mとします。',
+  ),
+  review(
+    'Her younger brother Sota also hopes to come, but he is only ten.',
+    'Her younger brother Sota also',
+    [S('Her younger brother Sota', '彼女の弟のソウタは'), M('also', '〜もまた')],
+    'also',
+    'hopes to come という、エミと同じ希望',
+    'also を主語に入れず、エミに加えてソウタもという追加を示すMとします。',
+  ),
+  review(
+    'Her younger brother Sota also hopes to come, but he is only ten.',
+    'is only ten',
+    [V('is', '〜です'), M('only', 'まだ'), C('ten', '10歳')],
+    'only',
+    'ten という年齢',
+    'only は ten だけを限定し、10歳にすぎないことを示すMとします。',
+  ),
+  review(
+    'A page on the website also says that Group B will meet again in August.',
+    'on the website also',
+    [M('on the website', 'ウェブサイトの'), M('also', 'さらに')],
+    'also',
+    'says という、前の内容に追加される知らせ',
+    'also を場所の句に入れず、says に内容を加える副詞Mとします。',
+  ),
+  review(
+    'It also turns off the lights in rooms that nobody is using.',
+    'It also',
+    [S('It', 'それは'), M('also', 'さらに')],
+    'also',
+    'turns off the lights という、ボランティアに加えたもう一つの工夫',
+    'also を主語に入れず、前の文の工夫に追加することを示すMとします。',
+  ),
+  review(
+    'Its total costs rose by only three percent.',
+    'only',
+    [M('only', 'わずか')],
+    'only',
+    'three percent という増えた量',
+    'only は three percent だけを限定し、増え方が小さいことを示すMとします。',
+  ),
 ])
 
 export const READING_FOCUS_ROLE_CORRECTIONS = freeze(Object.fromEntries(

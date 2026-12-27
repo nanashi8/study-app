@@ -11,6 +11,11 @@ import { resolvePassageWord } from '../data/passage-gloss.js'
 import { passageWordCount } from '../data/reading-study.js'
 import { ALL_WORDS, getWord } from '../data/vocab.js'
 
+// 語彙強化長文の重点語は、語彙強化長文を足す前からある本文に出ていない語を選んである。あとから足した長文は「追加前の本文」に数えない
+// （2026-12-27、requests/2026-12-27-university-exam-gaps.json）。
+const ADDED_AFTER_EXTENDED = new Set([
+  'p_pre2_green_umbrella', 'p_2_river_day_messages', 'p_pre2plus_library_draft', 'p_pre2plus_homework_views',
+])
 const WORD_PATTERN = /[A-Za-z]+(?:['’][A-Za-z]+)*/g
 const JAPANESE_PATTERN = /[ぁ-んァ-ヶ一-鿿]/
 const EXPECTED_TARGETS = Object.freeze([1000, 2000, 3000, 4000])
@@ -294,7 +299,7 @@ export function auditExtendedReadings() {
     }
   }
 
-  const baseline = vocabularyCoverage(PASSAGES)
+  const baseline = vocabularyCoverage(PASSAGES.filter((passage) => !ADDED_AFTER_EXTENDED.has(passage.id)))
   const extended = vocabularyCoverage(EXTENDED_PASSAGES)
   const combinedIds = new Set([...baseline.coveredIds, ...extended.coveredIds])
   const coverageGain = combinedIds.size - baseline.coveredIds.size

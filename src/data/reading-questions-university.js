@@ -133,6 +133,110 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       paraphrase: [[[21,"provides tools"],["選","provides tools"]],[[21,"The city office"],["選","The city"]]],
     },
   ],
+  p_pre2_green_umbrella: [
+    {
+      q: 'Which list shows the events in the correct order?',
+      choices: [
+        'Mina avoided the shop, talked with her brother, and returned the umbrella.',
+        'Mina talked with her brother, avoided the shop, and returned the umbrella.',
+        'Mina returned the umbrella, talked with her brother, and avoided the shop.',
+        'Mina avoided the shop, returned the umbrella, and talked with her brother.',
+      ],
+      answer: 'Mina avoided the shop, talked with her brother, and returned the umbrella.',
+      explain: '時を表す語で並べます。第2段落の After a week で店に行けなくなり、第3段落の One evening に弟と話し、第4段落の On Saturday に傘を返しました。段落の順がそのままできごとの順です。',
+      paraphrase: [[[9,"take a longer road to school"],["選","avoided the shop"]],[[16,"carried the umbrella to the shop"],["選","returned the umbrella"]]],
+    },
+    {
+      q: 'How did Mina change by the end of the story?',
+      choices: [
+        'She learned to prepare for bad weather by herself.',
+        'She moved from worrying about herself to helping others.',
+        'She became too busy at the shop to meet her friends.',
+        'She stopped lending things after her own mistake.',
+      ],
+      answer: 'She moved from worrying about herself to helping others.',
+      explain: '変化を聞く設問は、始めと終わりをくらべます。第15文では自分の恥ずかしさのことだけを考えていました。第26〜28文では、一人で立つ新入生に気づき、自分から傘を貸して、いつ返してもいいと伝えています。',
+      paraphrase: [[[15,"thought only about her own shame"],["選","worrying about herself"]],[[27,"opened the green umbrella and walked toward him"],["選","helping others"]]],
+    },
+  ],
+  p_2_river_day_messages: [
+    {
+      q: 'After reading the second notice, what should the three family members do in May?',
+      choices: [
+        'Keep their choice but arrive earlier than planned',
+        'Move to Group A because it will work in the park',
+        'Wait until August because Group C is canceled',
+        'Borrow boots from the city office for Group B',
+      ],
+      answer: 'Keep their choice but arrive earlier than planned',
+      explain: 'ダニエルの返事と、市の二つ目のお知らせを突き合わせます。3人が選ぶのはグループC（第19文）で、グループCは行われますが、1時間早く始まります（第27文）。変えるのは着く時間だけです。',
+      paraphrase: [[[27,"will begin one hour earlier"],["選","arrive earlier than planned"]]],
+    },
+    {
+      q: 'What must the family do before Sota can join Group B in August?',
+      choices: [
+        'Wait for his twelfth birthday',
+        'Ask Daniel to lend him some boots',
+        'Find boots that are small enough for him',
+        'Move to another group before Friday',
+      ],
+      answer: 'Find boots that are small enough for him',
+      explain: 'グループBに必要なのは長靴です（第5文）。家にある長靴はソウタには大きすぎました（第18文）。第22文で、8月までに小さい長靴を買えると書いてあるので、これが8月に参加するための準備です。',
+      paraphrase: [[[22,"buy a smaller pair of boots"],["選","Find boots that are small enough for him"]]],
+    },
+  ],
+  p_pre2plus_library_draft: [
+    {
+      q: 'Based on Comment 3, which expression should Kenta add at the beginning of "The number of visitors increased by thirty percent"?',
+      choices: [
+        'For example,',
+        'Meanwhile,',
+        'Otherwise,',
+        'In other words,',
+      ],
+      answer: 'Meanwhile,',
+      explain: '第17文は「費用は3パーセント増えただけ」、第18文は「来館者は30パーセント増えた」です。同じ時に起きた二つの変化をくらべる関係なので、「その一方で」を表す言葉が合います。例・条件・言い換えの関係ではありません。',
+      paraphrase: [[[23,"a connecting expression between the two sentences about costs and visitors"],["設","which expression should Kenta add"]]],
+    },
+    {
+      q: 'Based on Comment 4, what should Kenta add to the last paragraph?',
+      choices: [
+        'It would help students and older people without costing much.',
+        'The next town also has a larger library with many rooms.',
+        'I hope that more students will become volunteers there.',
+        'Libraries in small towns usually close at five in the evening.',
+      ],
+      answer: 'It would help students and older people without costing much.',
+      explain: '助言4（第24文）は、結びが意見を繰り返しているだけで、三つの理由が抜けていると言っています。第一の理由（学生）、第二の理由（お年寄り）、第三の理由（費用）を、一文で全部思い出させるものを選びます。',
+      paraphrase: [[[14,"need not cost much money"],["選","without costing much"]],[[24,"leaves out the three reasons"],["設","what should Kenta add to the last paragraph"]]],
+    },
+  ],
+  p_pre2plus_homework_views: [
+    {
+      q: 'On which point do all three people agree?',
+      choices: [
+        'Students should choose their own homework.',
+        'Everyone must do some short homework every day.',
+        'Homework should not take away sleep.',
+        'The amount of homework is the most important point.',
+      ],
+      answer: 'Homework should not take away sleep.',
+      explain: '第21文の yet they share some ideas で「同じ考えもある」と示し、第22文でその中身を述べています。None of them defends は「だれも賛成していない」という意味で、3人とも、睡眠をうばう宿題には反対です。',
+      paraphrase: [[[22,"None of them defends long homework that keeps students awake"],["選","Homework should not take away sleep"]]],
+    },
+    {
+      q: 'You will write an essay with this opinion: "All students need some homework, but teachers should plan its timing together." Whose ideas support your essay?',
+      choices: [
+        'Haruka and Mr. Okada',
+        'Haruka and Dr. Lee',
+        'Only Haruka',
+        'Mr. Okada and Dr. Lee',
+      ],
+      answer: 'Mr. Okada and Dr. Lee',
+      explain: '書きたい意見を二つに分けます。「全員に宿題が必要」はオカダ先生の第14文、「出す時期をいっしょに計画する」はリー博士の第16文と第20文が支えます。ハルカは、宿題を自由に選べるようにしたいので、一つ目と合いません。',
+      paraphrase: [[[14,"short homework that everyone must do"],["設","All students need some homework"]],[[20,"recommends a shared calendar"],["設","teachers should plan its timing together"]]],
+    },
+  ],
   p_pre2_morning_market: [
     {
       q: 'Which statement is correct about how the market has changed?',

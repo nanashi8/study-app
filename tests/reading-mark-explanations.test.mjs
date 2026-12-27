@@ -87,8 +87,8 @@ test('英語の長文の内容の設問227問：解説の図形は本文の④�
   }
   assert.deepEqual(problems, [])
   // 2026-12-27、大学入試の段に設問60問を足した（requests/2026-12-27-university-exam-expand.json）。
-  assert.equal(count, 227)
-  assert.equal(trails, 227, '英語の内容の設問は全部、言い換えを追う図解を持つ')
+  assert.equal(count, 227 + 27)
+  assert.equal(trails, 227 + 27, '英語の内容の設問は全部、言い換えを追う図解を持つ')
 })
 
 test('現代文の131問：解説の図形は記号の台帳にある図形で、言い換えの語句は本文・設問・正解にある', () => {

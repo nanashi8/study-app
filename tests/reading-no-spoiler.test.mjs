@@ -40,7 +40,7 @@ test('要点のページは読む前の道具だけ：読む前に決めるこ�
 })
 
 test('読む前に決めることは99本すべて、話の中身（本文の文・文番号・主張・結末）に触れない', () => {
-  assert.equal(READING_KEY_POINT_ITEMS.length, 99)
+  assert.equal(READING_KEY_POINT_ITEMS.length, 99 + 4)
   for (const item of READING_KEY_POINT_ITEMS) {
     const lead = READING_INSTRUCTOR_NOTES[item.id].lead
     assert.ok(lead.length >= 60 && lead.length <= 240, `${item.id}：${lead.length}字`)
@@ -104,13 +104,13 @@ test('④文型の文ごとの講師の一言：止まる文297文と文の役�
       roles += 1
     }
   }
-  assert.equal(points, 297)
+  assert.equal(points, 297 + 12)
   assert.ok(roles >= 300, `役割 ${roles}`)
 })
 
 test('言い換え：論説文・説明文・随筆の68本すべてで人が読んで決め（ない長文は空と記録）、④文型の言い換えた文に出す', () => {
   const essays = READING_KEY_POINT_ITEMS.filter((item) => ESSAY.has(item.genre))
-  assert.equal(essays.length, 68)
+  assert.equal(essays.length, 68 + 2)
   let pairs = 0
   for (const item of READING_KEY_POINT_ITEMS) {
     const note = READING_INSTRUCTOR_NOTES[item.id]
@@ -170,7 +170,7 @@ test('①準備：記号の実例とトピックセンテンスの一覧を出�
     ...ALL_PASSAGES.map((passage) => [passage.id, readingApproachForPassage(passage)]),
     ...BASIC_READING_PASSAGES.map((passage) => [passage.id, basicReadingApproach(passage)]),
   ]
-  assert.equal(approaches.length, 92)
+  assert.equal(approaches.length, 92 + 4)
   for (const [id, approach] of approaches) {
     const text = [approach.title, approach.summary, ...approach.steps].join('\n')
     assert.doesNotMatch(text, SPOILERS, id)

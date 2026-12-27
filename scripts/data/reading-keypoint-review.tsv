@@ -989,6 +989,115 @@ p_2_disaster_translators	35		読み違えやすい形なし
 p_2_disaster_translators	36		読み違えやすい形なし
 p_2_disaster_translators	37		読み違えやすい形なし
 p_2_disaster_translators	38		読み違えやすい形なし
+p_pre2_green_umbrella	1		読み違えやすい形なし
+p_pre2_green_umbrella	2		読み違えやすい形なし
+p_pre2_green_umbrella	3		読み違えやすい形なし
+p_pre2_green_umbrella	4		読み違えやすい形なし
+p_pre2_green_umbrella	5		読み違えやすい形なし
+p_pre2_green_umbrella	6		読み違えやすい形なし
+p_pre2_green_umbrella	7		読み違えやすい形なし
+p_pre2_green_umbrella	8	構文	載せる
+p_pre2_green_umbrella	9		読み違えやすい形なし
+p_pre2_green_umbrella	10		読み違えやすい形なし
+p_pre2_green_umbrella	11		読み違えやすい形なし
+p_pre2_green_umbrella	12		読み違えやすい形なし
+p_pre2_green_umbrella	13	並列	その本のより読み違えやすい文を選んだ
+p_pre2_green_umbrella	14		読み違えやすい形なし
+p_pre2_green_umbrella	15		読み違えやすい形なし
+p_pre2_green_umbrella	16		読み違えやすい形なし
+p_pre2_green_umbrella	17		読み違えやすい形なし
+p_pre2_green_umbrella	18		読み違えやすい形なし
+p_pre2_green_umbrella	19		読み違えやすい形なし
+p_pre2_green_umbrella	20		読み違えやすい形なし
+p_pre2_green_umbrella	21		読み違えやすい形なし
+p_pre2_green_umbrella	22		読み違えやすい形なし
+p_pre2_green_umbrella	23		読み違えやすい形なし
+p_pre2_green_umbrella	24	関係代名詞の節	載せる
+p_pre2_green_umbrella	25		読み違えやすい形なし
+p_pre2_green_umbrella	26		読み違えやすい形なし
+p_pre2_green_umbrella	27		読み違えやすい形なし
+p_pre2_green_umbrella	28		読み違えやすい形なし
+p_2_river_day_messages	1		読み違えやすい形なし
+p_2_river_day_messages	2		読み違えやすい形なし
+p_2_river_day_messages	3		読み違えやすい形なし
+p_2_river_day_messages	4		読み違えやすい形なし
+p_2_river_day_messages	5	並列	その本のより読み違えやすい文を選んだ
+p_2_river_day_messages	6		読み違えやすい形なし
+p_2_river_day_messages	7	長い主語6	その本のより読み違えやすい文を選んだ
+p_2_river_day_messages	8		読み違えやすい形なし
+p_2_river_day_messages	9		読み違えやすい形なし
+p_2_river_day_messages	10		読み違えやすい形なし
+p_2_river_day_messages	11		読み違えやすい形なし
+p_2_river_day_messages	12		読み違えやすい形なし
+p_2_river_day_messages	13		読み違えやすい形なし
+p_2_river_day_messages	14		読み違えやすい形なし
+p_2_river_day_messages	15		読み違えやすい形なし
+p_2_river_day_messages	16		読み違えやすい形なし
+p_2_river_day_messages	17		読み違えやすい形なし
+p_2_river_day_messages	18	並列,長い主語6	載せる
+p_2_river_day_messages	19		読み違えやすい形なし
+p_2_river_day_messages	20		読み違えやすい形なし
+p_2_river_day_messages	21		読み違えやすい形なし
+p_2_river_day_messages	22		読み違えやすい形なし
+p_2_river_day_messages	23		読み違えやすい形なし
+p_2_river_day_messages	24		読み違えやすい形なし
+p_2_river_day_messages	25		読み違えやすい形なし
+p_2_river_day_messages	26		読み違えやすい形なし
+p_2_river_day_messages	27	理由を表す節	載せる
+p_2_river_day_messages	28		読み違えやすい形なし
+p_pre2plus_library_draft	1		読み違えやすい形なし
+p_pre2plus_library_draft	2	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre2plus_library_draft	3	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_library_draft	4		読み違えやすい形なし
+p_pre2plus_library_draft	5		読み違えやすい形なし
+p_pre2plus_library_draft	6		読み違えやすい形なし
+p_pre2plus_library_draft	7	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_library_draft	8		読み違えやすい形なし
+p_pre2plus_library_draft	9	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_library_draft	10		読み違えやすい形なし
+p_pre2plus_library_draft	11		読み違えやすい形なし
+p_pre2plus_library_draft	12		読み違えやすい形なし
+p_pre2plus_library_draft	13		読み違えやすい形なし
+p_pre2plus_library_draft	14		読み違えやすい形なし
+p_pre2plus_library_draft	15		読み違えやすい形なし
+p_pre2plus_library_draft	16		読み違えやすい形なし
+p_pre2plus_library_draft	17		読み違えやすい形なし
+p_pre2plus_library_draft	18		読み違えやすい形なし
+p_pre2plus_library_draft	19		読み違えやすい形なし
+p_pre2plus_library_draft	20		読み違えやすい形なし
+p_pre2plus_library_draft	21		読み違えやすい形なし
+p_pre2plus_library_draft	22	文頭の長い修飾,長い主語6,逆接	載せる
+p_pre2plus_library_draft	23	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_library_draft	24		読み違えやすい形なし
+p_pre2plus_library_draft	25	構文,目的格の関係代名詞が省略された節	載せる
+p_pre2plus_library_draft	26		読み違えやすい形なし
+p_pre2plus_homework_views	1	whether で始まる名詞節	その本のより読み違えやすい文を選んだ
+p_pre2plus_homework_views	2		読み違えやすい形なし
+p_pre2plus_homework_views	3	同格の名詞句	その本のより読み違えやすい文を選んだ
+p_pre2plus_homework_views	4		読み違えやすい形なし
+p_pre2plus_homework_views	5		読み違えやすい形なし
+p_pre2plus_homework_views	6	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_homework_views	7		読み違えやすい形なし
+p_pre2plus_homework_views	8		読み違えやすい形なし
+p_pre2plus_homework_views	9	非制限用法の関係代名詞の節	その本のより読み違えやすい文を選んだ
+p_pre2plus_homework_views	10		読み違えやすい形なし
+p_pre2plus_homework_views	11		読み違えやすい形なし
+p_pre2plus_homework_views	12	対比を表す副詞節	載せる
+p_pre2plus_homework_views	13	長い主語6	その本のより読み違えやすい文を選んだ
+p_pre2plus_homework_views	14		読み違えやすい形なし
+p_pre2plus_homework_views	15	同格の名詞句	その本のより読み違えやすい文を選んだ
+p_pre2plus_homework_views	16		読み違えやすい形なし
+p_pre2plus_homework_views	17		読み違えやすい形なし
+p_pre2plus_homework_views	18	長い主語8	その本のより読み違えやすい文を選んだ
+p_pre2plus_homework_views	19		読み違えやすい形なし
+p_pre2plus_homework_views	20	構文	載せる
+p_pre2plus_homework_views	21		読み違えやすい形なし
+p_pre2plus_homework_views	22		読み違えやすい形なし
+p_pre2plus_homework_views	23	並列	その本のより読み違えやすい文を選んだ
+p_pre2plus_homework_views	24		読み違えやすい形なし
+p_pre2plus_homework_views	25		読み違えやすい形なし
+p_pre2plus_homework_views	26		読み違えやすい形なし
+p_pre2plus_homework_views	27	並列	その本のより読み違えやすい文を選んだ
 p_ext_1000_civic_decisions	1	関係副詞の節	載せる
 p_ext_1000_civic_decisions	2	並列	その本のより読み違えやすい文を選んだ
 p_ext_1000_civic_decisions	3	構文	その本のより読み違えやすい文を選んだ

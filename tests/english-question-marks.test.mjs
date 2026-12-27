@@ -24,12 +24,13 @@ before(async () => {
 after(async () => { await vite?.close() })
 
 test('全119本・3,236文の候補の1文ずつに、◇か付けない理由があり、台帳と画面のデータは道具の書き出しと同じ', async () => {
-  assert.equal(texts.length, 119)
-  assert.equal(texts.reduce((sum, text) => sum + text.sentences.length, 0), 3236)
+  assert.equal(texts.length, 119 + 4)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(texts.reduce((sum, text) => sum + text.sentences.length, 0), 3236 + 109)
   const { ledger, data, candidates } = await buildQuestionLedger()
   assert.equal(readQuestionLedger(), questionLedgerJson(ledger))
   assert.equal(readQuestionModule(), questionModule(data))
-  assert.equal(candidates, 188)
+  assert.equal(candidates, 188 + 5)
   for (const text of texts) {
     const rows = new Set((ledger[text.id] ?? []).map((row) => Number(row.split(':')[0])))
     text.sentences.forEach((sentence, index) => {

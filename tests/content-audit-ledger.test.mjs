@@ -37,7 +37,7 @@ test('全教材監査台帳は34カテゴリの母数・ゲート・ハッシュ
   // 2026-12-05、現代文を2コースに分け入試の型の本文13本・問題73問を足し（requests/2026-12-05-gendai-exam-courses.json）、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-10、英作文のテーマ別を実際の入試の自由英作文21題で作り直し、14題から21題（7題ふえた）になった（requests/2026-12-10-writing-reorder-exam.json）。
-  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354
+  assert.equal(ledger.scope.learningItemCount, 24_249 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 4
     // 2026-12-11、数学の入試の計算420問（requests/2026-12-11-math-calc-from-exams.json）。
     + 420
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
@@ -72,7 +72,7 @@ test('全教材監査台帳は34カテゴリの母数・ゲート・ハッシュ
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-10、英作文のテーマ別が14題から21題になった（requests/2026-12-10-writing-reorder-exam.json）。
   // 2026-12-11、国語の語彙の高校の段を広げ、漢字の書き346・読み386・四字熟語219・ことわざ358・抽象語句354を足した（requests/2026-12-11-kokugo-vocab-high-expand.json。学習の項目も同じ数）。
-  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 30 + 240 + 263 + 250 + 261 + 143 + 147 + 73 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354
+  assert.equal(ledger.scope.quizItemCount, 24_468 + 1998 + 580 + 2_255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 30 + 240 + 263 + 250 + 261 + 143 + 147 + 73 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 4
     // 2026-12-11、数学の入試の計算420問（1問を一手ずつ解いて1問と数える）（requests/2026-12-11-math-calc-from-exams.json）。
     + 420
     // 2026-12-15、名作にライクロフトの私記を足した（読解チェックの作品として1つ。requests/2026-12-15-ryecroft-literature.json）。
@@ -163,7 +163,7 @@ test('問題別解説と選択肢別根拠を混同せず、記録済み台帳�
   assert.equal(grammar.choiceCount, 13_800)
   assert.equal(grammar.generalRationaleCount, 3_450)
   assert.equal(grammar.choiceSpecificRationaleCount, 13_800)
-  assert.equal(reading.generalRationaleCount, 167 + 60)
+  assert.equal(reading.generalRationaleCount, 167 + 60 + 27)
   assert.equal(extendedReading.questionCount, 16)
   assert.equal(extendedReading.choiceCount, 64)
   assert.equal(extendedReading.generalRationaleCount, 16)
@@ -215,11 +215,12 @@ test('長文と診断の読解の正解・全誤答・わからない経路数�
   assert.equal(paths.failureCount, 0)
   // 長文42本の243問と、学習診断の読解28問。どの経路でも根拠の解説と出題した選択肢すべての説明を出す。
   // 2026-12-27、大学入試の段の長文に設問60問（選択肢240）を足した（requests/2026-12-27-university-exam-expand.json）。
-  assert.equal(paths.questionCount, 211 + 60)
-  assert.equal(paths.displayedChoiceCount, 823 + 240)
-  assert.equal(paths.choiceNoteCount, 823 + 240)
-  assert.equal(paths.unknownPathCount, 211 + 60)
-  assert.equal(paths.answerPathCount, 1_034 + 300)
+  // 2026-12-27、共通テストの形の長文4本の設問27問（選択肢108）を足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(paths.questionCount, 211 + 60 + 27)
+  assert.equal(paths.displayedChoiceCount, 823 + 240 + 108)
+  assert.equal(paths.choiceNoteCount, 823 + 240 + 108)
+  assert.equal(paths.unknownPathCount, 211 + 60 + 27)
+  assert.equal(paths.answerPathCount, 1_034 + 300 + 135)
   assert.deepEqual(
     paths.families.map(({ id }) => id),
     [

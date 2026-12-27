@@ -25,10 +25,10 @@ import { isAmbiguousSpeechText } from '../src/lib/speechGuard.js'
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const source = readFileSync(new URL('../src/screens/ReadingSummary.jsx', import.meta.url), 'utf8')
 // 長文の数と、単語まとめに出る語（長文×語の組）の数。長文や語を足したら確かめてから直す。
-const PASSAGE_COUNT = 42
-const SUMMARY_PAIR_COUNT = 2_431
+const PASSAGE_COUNT = 46
+const SUMMARY_PAIR_COUNT = 2_431 + 119
 
-test('summary-rows-swipe: 全42本の単語まとめの語がすべて共通スワイプ一覧に載り、左右のスワイプで単語の記録へ書ける', () => {
+test('summary-rows-swipe: 全46本の単語まとめの語がすべて共通スワイプ一覧に載り、左右のスワイプで単語の記録へ書ける', () => {
   assert.equal(ALL_PASSAGES.length, PASSAGE_COUNT)
   const vocab = LEARNING_CONTENTS.find((content) => content.id === 'vocab')
   const vocabIds = new Set(vocab.items.map((item) => item.id))

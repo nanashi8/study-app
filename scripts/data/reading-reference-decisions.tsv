@@ -3151,3 +3151,147 @@ lit_en_ryecroft_spring	50	8	one’s	外:any one’s の one（「だれかの」
 lit_en_ryecroft_spring	57	27	one’s	外:総称の one’s（「人の」と一般の人を表す）	Just large enough to allow the grace of order in domestic circumstance; just that superfluity of intramural space, to lack which is to be less than at one’s ease.
 lit_en_ryecroft_spring	61	4	one’s	外:総称の one’s（「人の」と一般の人を表す）	The first thing in one’s home is comfort; let beauty of detail be added if one has the means, the patience, the eye.
 lit_en_ryecroft_spring	74	12	one’s	外:総称の one’s（「人の」と一般の人を表す）	I know that it is folly to fret about the spot of one’s abode on this little earth.
+p_pre2_green_umbrella	1	6	she	ミナ	Mina missed the last bus because she had stayed late in the music room.
+p_pre2_green_umbrella	2	5	she	ミナ	Heavy rain was falling, and she had no umbrella.
+p_pre2_green_umbrella	3	0	She	ミナ	She stood under the roof of a small shoe shop and waited for a long time.
+p_pre2_green_umbrella	4	11	her	ミナ	The old owner of the shop opened the door and handed her a large green umbrella.
+p_pre2_green_umbrella	5	0	He	店の主人	He told her to return it on a sunny day.
+p_pre2_green_umbrella	5	2	her	ミナ	He told her to return it on a sunny day.
+p_pre2_green_umbrella	5	5	it	緑の傘	He told her to return it on a sunny day.
+p_pre2_green_umbrella	7	0	She	ミナ	She forgot it again the following day.
+p_pre2_green_umbrella	7	2	it	緑の傘	She forgot it again the following day.
+p_pre2_green_umbrella	8	3	she	ミナ	After a week, she felt too embarrassed to visit the shop.
+p_pre2_green_umbrella	9	0	She	ミナ	She even began to take a longer road to school.
+p_pre2_green_umbrella	10	5	her	ミナ	The green umbrella stood by her front door and seemed to watch her every morning.
+p_pre2_green_umbrella	10	12	her	ミナ	The green umbrella stood by her front door and seemed to watch her every morning.
+p_pre2_green_umbrella	11	0	One	外:One evening の one（「ある晩」と時を表す）	One evening, her little brother asked whose umbrella it was.
+p_pre2_green_umbrella	11	2	her	ミナ	One evening, her little brother asked whose umbrella it was.
+p_pre2_green_umbrella	11	8	it	緑の傘	One evening, her little brother asked whose umbrella it was.
+p_pre2_green_umbrella	12	2	him	ミナの弟	Mina told him the whole story, and he looked puzzled.
+p_pre2_green_umbrella	12	7	he	ミナの弟	Mina told him the whole story, and he looked puzzled.
+p_pre2_green_umbrella	13	0	He	ミナの弟	He said that the old man was probably not angry but worried about her.
+p_pre2_green_umbrella	13	2	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	He said that the old man was probably not angry but worried about her.
+p_pre2_green_umbrella	13	13	her	ミナ	He said that the old man was probably not angry but worried about her.
+p_pre2_green_umbrella	15	0	She	ミナ	She had thought only about her own shame.
+p_pre2_green_umbrella	15	5	her	ミナ	She had thought only about her own shame.
+p_pre2_green_umbrella	16	2	she	ミナ	On Saturday, she carried the umbrella to the shop.
+p_pre2_green_umbrella	17	6	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	A notice on the door said that the shop would close at the end of the month.
+p_pre2_green_umbrella	18	0	Her	ミナ	Her heart sank, but the lights inside were still on.
+p_pre2_green_umbrella	19	6	he	店の主人	The owner smiled with relief when he saw her.
+p_pre2_green_umbrella	19	8	her	ミナ	The owner smiled with relief when he saw her.
+p_pre2_green_umbrella	20	0	He	店の主人	He had hoped that she had reached home safely that night.
+p_pre2_green_umbrella	20	3	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	He had hoped that she had reached home safely that night.
+p_pre2_green_umbrella	20	4	she	ミナ	He had hoped that she had reached home safely that night.
+p_pre2_green_umbrella	20	9	that	ミナが店の屋根の下で雨宿りをした夜	He had hoped that she had reached home safely that night.
+p_pre2_green_umbrella	21	3	him	店の主人	Mina apologized to him and offered to carry the heavy boxes in the back room.
+p_pre2_green_umbrella	22	0	They	ミナと店の主人	They worked together until the sun went down.
+p_pre2_green_umbrella	23	1	she	ミナ	Before she left, the owner gave the umbrella back to her.
+p_pre2_green_umbrella	23	10	her	ミナ	Before she left, the owner gave the umbrella back to her.
+p_pre2_green_umbrella	24	0	He	店の主人	He asked her to lend it to someone who needed it.
+p_pre2_green_umbrella	24	2	her	ミナ	He asked her to lend it to someone who needed it.
+p_pre2_green_umbrella	24	5	it	緑の傘	He asked her to lend it to someone who needed it.
+p_pre2_green_umbrella	24	10	it	緑の傘	He asked her to lend it to someone who needed it.
+p_pre2_green_umbrella	25	3	it	外:天気の it（「雨が降る」の主語で、何かを指してはいない）	Two months later, it rained hard after school.
+p_pre2_green_umbrella	27	0	She	ミナ	She opened the green umbrella and walked toward him.
+p_pre2_green_umbrella	27	8	him	校門に立っている新入生	She opened the green umbrella and walked toward him.
+p_pre2_green_umbrella	28	0	This	外:this time の this（「今度は」と時を表す）	This time, she told him that he could return it on any day, even on a rainy one.
+p_pre2_green_umbrella	28	2	she	ミナ	This time, she told him that he could return it on any day, even on a rainy one.
+p_pre2_green_umbrella	28	4	him	校門に立っている新入生	This time, she told him that he could return it on any day, even on a rainy one.
+p_pre2_green_umbrella	28	5	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	This time, she told him that he could return it on any day, even on a rainy one.
+p_pre2_green_umbrella	28	6	he	校門に立っている新入生	This time, she told him that he could return it on any day, even on a rainy one.
+p_pre2_green_umbrella	28	9	it	緑の傘	This time, she told him that he could return it on any day, even on a rainy one.
+p_pre2_green_umbrella	28	17	one	日（どんな日でもよいうちの、雨の日）	This time, she told him that he could return it on any day, even on a rainy one.
+p_2_river_day_messages	1	0	This	ひので市の「川の日」の案内（この文章）	This notice appeared on the website of Hinode City in April.
+p_2_river_day_messages	3	3	one	外:one of 〜 の one（「〜のうちの一つ」と数を表す）	Volunteers can choose one of three activities, and each group has a leader.
+p_2_river_day_messages	4	8	its	グループA	Group A collects trash along the bank, and its members must be at least twelve years old.
+p_2_river_day_messages	5	10	its	グループB	Group B counts fish and insects in shallow water, so its members need long boots.
+p_2_river_day_messages	6	12	it	グループC（の活動）	Group C prepares lunch at the community center, and anyone can join it.
+p_2_river_day_messages	8	5	her	エミ	Emi sent an email to her cousin Daniel on the same day.
+p_2_river_day_messages	9	0	She	エミ	She explained that she had joined Group A last year and had enjoyed the work.
+p_2_river_day_messages	9	2	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	She explained that she had joined Group A last year and had enjoyed the work.
+p_2_river_day_messages	9	3	she	エミ	She explained that she had joined Group A last year and had enjoyed the work.
+p_2_river_day_messages	10	0	This	外:this year の this（「今年」と時を表す）	This year, however, she wants to learn about the animals that live in the river.
+p_2_river_day_messages	10	3	she	エミ	This year, however, she wants to learn about the animals that live in the river.
+p_2_river_day_messages	10	10	that	外:関係詞の that（前の the animals を説明する節を始める語）	This year, however, she wants to learn about the animals that live in the river.
+p_2_river_day_messages	11	0	Her	エミ	Her younger brother Sota also hopes to come, but he is only ten.
+p_2_river_day_messages	11	9	he	ソウタ（エミの弟）	Her younger brother Sota also hopes to come, but he is only ten.
+p_2_river_day_messages	12	0	Their	エミとソウタ	Their mother has said that he must stay with a family member all morning.
+p_2_river_day_messages	12	4	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	Their mother has said that he must stay with a family member all morning.
+p_2_river_day_messages	12	5	he	ソウタ（エミの弟）	Their mother has said that he must stay with a family member all morning.
+p_2_river_day_messages	13	14	them	エミ・ソウタ・ダニエルの3人	Emi asked Daniel which group would be the best choice for the three of them.
+p_2_river_day_messages	14	0	She	エミ	She added that her parents could lend him boots if he needed them.
+p_2_river_day_messages	14	2	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	She added that her parents could lend him boots if he needed them.
+p_2_river_day_messages	14	3	her	エミ	She added that her parents could lend him boots if he needed them.
+p_2_river_day_messages	14	7	him	ダニエル	She added that her parents could lend him boots if he needed them.
+p_2_river_day_messages	14	10	he	ダニエル	She added that her parents could lend him boots if he needed them.
+p_2_river_day_messages	14	12	them	長靴	She added that her parents could lend him boots if he needed them.
+p_2_river_day_messages	15	2	her	エミ	Daniel answered her email two days later.
+p_2_river_day_messages	16	0	He	ダニエル	He thanked her for the invitation and said that he would arrive on Saturday night.
+p_2_river_day_messages	16	2	her	エミ	He thanked her for the invitation and said that he would arrive on Saturday night.
+p_2_river_day_messages	16	8	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	He thanked her for the invitation and said that he would arrive on Saturday night.
+p_2_river_day_messages	16	9	he	ダニエル	He thanked her for the invitation and said that he would arrive on Saturday night.
+p_2_river_day_messages	17	0	He	ダニエル	He had read the notice carefully and had found one problem.
+p_2_river_day_messages	17	9	one	外:one problem の one（「1つの」と数を表す）	He had read the notice carefully and had found one problem.
+p_2_river_day_messages	18	18	him	ソウタ（エミの弟）	Sota is too young for Group A, and the smallest boots at the house are too big for him.
+p_2_river_day_messages	19	3	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	Daniel therefore suggested that all of them should join Group C in May.
+p_2_river_day_messages	19	6	them	エミ・ソウタ・ダニエルの3人	Daniel therefore suggested that all of them should join Group C in May.
+p_2_river_day_messages	21	7	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	A page on the website also says that Group B will meet again in August.
+p_2_river_day_messages	23	8	one	外:one week の one（「1週間」と数を表す）	The city posted another message on the website one week before the event.
+p_2_river_day_messages	27	4	one	外:one hour の one（「1時間」と数を表す）	Group C will begin one hour earlier because more people will need lunch.
+p_pre2plus_library_draft	1	2	this	このあとに続く、図書館の開館時間についての下書き	Kenta wrote this draft for his English class, and his teacher added four comments at the end.
+p_pre2plus_library_draft	1	5	his	ケンタ	Kenta wrote this draft for his English class, and his teacher added four comments at the end.
+p_pre2plus_library_draft	1	9	his	ケンタ	Kenta wrote this draft for his English class, and his teacher added four comments at the end.
+p_pre2plus_library_draft	3	0	This	5時に閉まり、日曜日は開かない予定	This schedule is inconvenient for students and for adults who work during the week.
+p_pre2plus_library_draft	5	2	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	I believe that our town library should stay open longer on weekends for three reasons.
+p_pre2plus_library_draft	8	0	They	小さな部屋をきょうだいと使っている同級生	They cannot concentrate at home, and cafes are too expensive for them.
+p_pre2plus_library_draft	8	11	them	小さな部屋をきょうだいと使っている同級生	They cannot concentrate at home, and cafes are too expensive for them.
+p_pre2plus_library_draft	11	5	she	ケンタの祖母	My grandmother lives alone, and she talks with her friends there on Saturdays.
+p_pre2plus_library_draft	11	8	her	ケンタの祖母	My grandmother lives alone, and she talks with her friends there on Saturdays.
+p_pre2plus_library_draft	12	0	She	ケンタの祖母	She says that a day without conversation feels very long.
+p_pre2plus_library_draft	12	2	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	She says that a day without conversation feels very long.
+p_pre2plus_library_draft	13	8	her	ケンタの祖母	If the building closed later, more people like her would find company.
+p_pre2plus_library_draft	16	0	It	隣の町の図書館	It also turns off the lights in rooms that nobody is using.
+p_pre2plus_library_draft	16	8	that	外:関係詞の that（前の rooms を説明する節を始める語）	It also turns off the lights in rooms that nobody is using.
+p_pre2plus_library_draft	17	0	Its	隣の町の図書館	Its total costs rose by only three percent.
+p_pre2plus_library_draft	19	7	its	町の図書館	In conclusion, our town library should change its weekend hours.
+p_pre2plus_library_draft	20	11	she	先生	The teacher praised the clear order of the reasons, and then she gave her advice.
+p_pre2plus_library_draft	20	13	her	先生	The teacher praised the clear order of the reasons, and then she gave her advice.
+p_pre2plus_library_draft	21	3	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	Comment 1 says that the first reason moves from crowded homes to the library too quickly.
+p_pre2plus_library_draft	24	4	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	Comment 4 points out that the last paragraph repeats the opinion but leaves out the three reasons.
+p_pre2plus_library_draft	25	8	they	読み手	A strong ending helps readers remember the evidence they have just read.
+p_pre2plus_library_draft	26	8	it	下書き	Kenta plans to correct the draft and send it to the town newspaper.
+p_pre2plus_homework_views	2	0	Their	意見を聞かれた3人	Their answers appeared in the school newspaper last month.
+p_pre2plus_homework_views	4	0	She	ハルカ	She practices the piano for two hours a day, and she often finishes her homework after midnight.
+p_pre2plus_homework_views	4	10	she	ハルカ	She practices the piano for two hours a day, and she often finishes her homework after midnight.
+p_pre2plus_homework_views	4	13	her	ハルカ	She practices the piano for two hours a day, and she often finishes her homework after midnight.
+p_pre2plus_homework_views	5	0	She	ハルカ	She argues that tired students copy answers instead of thinking.
+p_pre2plus_homework_views	5	2	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	She argues that tired students copy answers instead of thinking.
+p_pre2plus_homework_views	6	7	their	生徒たち	Club activities and music lessons already fill their evenings.
+p_pre2plus_homework_views	8	9	that	外:関係詞の that（前の the tasks を説明する節を始める語）	If homework were optional, students could choose the tasks that they really need.
+p_pre2plus_homework_views	8	10	they	生徒たち	If homework were optional, students could choose the tasks that they really need.
+p_pre2plus_homework_views	9	7	her	ハルカ	Mr. Okada, who teaches mathematics, disagrees with her.
+p_pre2plus_homework_views	10	0	He	オカダ先生	He admits that too much homework is harmful, but he doubts that students always know their own weak points.
+p_pre2plus_homework_views	10	2	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	He admits that too much homework is harmful, but he doubts that students always know their own weak points.
+p_pre2plus_homework_views	10	9	he	オカダ先生	He admits that too much homework is harmful, but he doubts that students always know their own weak points.
+p_pre2plus_homework_views	10	11	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	He admits that too much homework is harmful, but he doubts that students always know their own weak points.
+p_pre2plus_homework_views	10	15	their	生徒たち	He admits that too much homework is harmful, but he doubts that students always know their own weak points.
+p_pre2plus_homework_views	11	2	he	オカダ先生	Last spring, he made half of his homework optional as a test.
+p_pre2plus_homework_views	11	6	his	オカダ先生	Last spring, he made half of his homework optional as a test.
+p_pre2plus_homework_views	12	5	it	自由に選べるようにした宿題	Strong students continued to do it, while many of those who needed practice stopped.
+p_pre2plus_homework_views	12	9	those	生徒	Strong students continued to do it, while many of those who needed practice stopped.
+p_pre2plus_homework_views	14	0	He	オカダ先生	He therefore wants to keep short homework that everyone must do.
+p_pre2plus_homework_views	14	7	that	外:関係詞の that（前の short homework を説明する節を始める語）	He therefore wants to keep short homework that everyone must do.
+p_pre2plus_homework_views	16	0	She	リー博士	She points out that the amount of homework matters less than its timing.
+p_pre2plus_homework_views	16	3	that	外:接続詞の that（後ろの文を一つにまとめる語で、何かを指してはいない）	She points out that the amount of homework matters less than its timing.
+p_pre2plus_homework_views	16	11	its	宿題	She points out that the amount of homework matters less than its timing.
+p_pre2plus_homework_views	17	0	Her	リー博士	Her team followed three hundred students at four schools for a year.
+p_pre2plus_homework_views	20	0	She	リー博士	She recommends a shared calendar that prevents heavy tasks from falling on the same night.
+p_pre2plus_homework_views	20	5	that	外:関係詞の that（前の a shared calendar を説明する節を始める語）	She recommends a shared calendar that prevents heavy tasks from falling on the same night.
+p_pre2plus_homework_views	21	6	they	意見を聞かれた3人	The three writers seem divided, yet they share some ideas.
+p_pre2plus_homework_views	22	2	them	意見を聞かれた3人（ハルカ・オカダ先生・リー博士）	None of them defends long homework that keeps students awake.
+p_pre2plus_homework_views	22	6	that	外:関係詞の that（前の long homework を説明する節を始める語）	None of them defends long homework that keeps students awake.
+p_pre2plus_homework_views	24	5	that	外:関係詞の that（前の a plan を説明する節を始める語）	Dr. Lee offers a plan that could satisfy both of them.
+p_pre2plus_homework_views	24	10	them	ハルカとオカダ先生	Dr. Lee offers a plan that could satisfy both of them.
+p_pre2plus_homework_views	25	10	it	共有の予定表	The calendar costs nothing, and teachers can begin to use it at once.
+p_pre2plus_homework_views	27	0	It	学校	It will compare the sleep and test scores of the students before it makes a final rule.
+p_pre2plus_homework_views	27	12	it	学校	It will compare the sleep and test scores of the students before it makes a final rule.

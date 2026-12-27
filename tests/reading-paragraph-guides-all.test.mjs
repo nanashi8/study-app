@@ -32,7 +32,8 @@ function paragraphCounts() {
 test('英語の長文98本の全段落に、役割・要旨・前後関係・読み方の段落解説がある', () => {
   const counts = paragraphCounts()
   // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』（83文）を足して 99本・2,836文（requests/2026-12-15-ryecroft-literature.json）。
-  assert.equal(Object.keys(counts).length, 98 + 1)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(Object.keys(counts).length, 98 + 1 + 4)
   const problems = []
   let paragraphs = 0
   for (const [id, count] of Object.entries(counts)) {

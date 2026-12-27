@@ -425,6 +425,17 @@ export const PASSAGES = [
 ].map(passageWithExamMeta)
 
 const PROPER_NAME_GLOSSES = [
+  { test: /\bMina\b/, words: { mina: 'ミナ（人名）' } },
+  { test: /\bHinode City\b/, words: { hinode: 'ひので（市の名前）' } },
+  { test: /\bGroup B\b/, words: { b: 'B（グループの名前）' } },
+  { test: /\bGroup C\b/, words: { c: 'C（グループの名前）' } },
+  { test: /\bEmi\b/, words: { emi: 'エミ（人名）' } },
+  { test: /\bDaniel\b/, words: { daniel: 'ダニエル（人名）' } },
+  { test: /\bSota\b/, words: { sota: 'ソウタ（人名）' } },
+  { test: /\bKenta\b/, words: { kenta: 'ケンタ（人名）' } },
+  { test: /\bHaruka\b/, words: { haruka: 'ハルカ（人名）' } },
+  { test: /\bMr\. Okada\b/, words: { okada: 'オカダ（人名）' } },
+  { test: /\bDr\. Lee\b/, words: { lee: 'リー（人名）' } },
   { test: /\bRina\b/, words: { rina: 'リナ（人名）' } },
   { test: /\bKen\b/, words: { ken: 'ケン（人名）' } },
   {

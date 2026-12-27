@@ -705,6 +705,103 @@ p_2_disaster_translators	28	curr_idm_4_on_time	on time	keep
 p_2_disaster_translators	34	curr1900_idm_pre2_at_all	at all	keep
 p_2_disaster_translators	37	curr_idm_pre2_rely_on	relies on	keep
 p_2_disaster_translators	37	curr_idm_pre2_in_the_end	in the end	keep
+p_pre2_green_umbrella	1	jr_idm_stay_in	stayed late in	drop
+p_pre2_green_umbrella	3	idm_wait_for	waited for	drop
+p_pre2_green_umbrella	3	curr_idm_4_for_a_long_time	for a long time	keep
+p_pre2_green_umbrella	5	jr_idm_tell_a_to_do	told her to return	keep
+p_pre2_green_umbrella	6	jr_idm_leave_home	left the umbrella at home	drop
+p_pre2_green_umbrella	6	curr_idm_5_at_home	at home	keep
+p_pre2_green_umbrella	8	syn_too_to	too embarrassed to visit	keep
+p_pre2_green_umbrella	9	jr_idm_begin_to_do	began to take	keep
+p_pre2_green_umbrella	9	curr_idm_2_take_to	take a longer road to	drop
+p_pre2_green_umbrella	9	jr_idm_take_a_to_b	take a longer road to	drop
+p_pre2_green_umbrella	10	curr_idm_2_stand_by	stood by	drop
+p_pre2_green_umbrella	10	jr_idm_seem_to_do	seemed to watch	keep
+p_pre2_green_umbrella	10	curr_idm_5_every_morning	every morning	keep
+p_pre2_green_umbrella	13	jr_idm_not_a_but_b	not angry but	keep
+p_pre2_green_umbrella	13	exam_idm_be_worried_about	worried about	keep
+p_pre2_green_umbrella	13	curr_idm_3_worry_about	worried about	drop
+p_pre2_green_umbrella	14	exam_idm_think_about	thought about	keep
+p_pre2_green_umbrella	14	curr_idm_3_think_of	thought about the feelings of	drop
+p_pre2_green_umbrella	15	exam_idm_think_about	thought only about	keep
+p_pre2_green_umbrella	17	curr1900_idm_2_will_do	would close	drop
+p_pre2_green_umbrella	17	jr_idm_at_the_end_of	at the end of	keep
+p_pre2_green_umbrella	20	jr_idm_hope_that_blank	hoped that	keep
+p_pre2_green_umbrella	21	exam_idm_apologize_to	apologized to	keep
+p_pre2_green_umbrella	22	jr_idm_go_down	went down	keep
+p_pre2_green_umbrella	23	curr1900_idm_2_leave_a_to_b	left, the owner gave the umbrella back to	drop
+p_pre2_green_umbrella	23	exam_idm_give_back	gave the umbrella back	keep
+p_pre2_green_umbrella	24	jr_idm_ask_a_to_do	asked her to lend	keep
+p_pre2_green_umbrella	24	curr_idm_3_lend_a_to_b	lend it to	keep
+p_pre2_green_umbrella	25	curr_idm_5_after_school	after school	keep
+p_pre2_green_umbrella	28	jr_idm_this_time	This time	keep
+p_2_river_day_messages	2	curr1900_idm_2_will_do	will take	drop
+p_2_river_day_messages	2	idm_take_place	take place	keep
+p_2_river_day_messages	2	curr_idm_2_take_on	take place on	drop
+p_2_river_day_messages	3	curr_idm_4_one_of	one of	keep
+p_2_river_day_messages	4	exam_idm_at_least	at least	keep
+p_2_river_day_messages	4	jr_idm_blank_years_old	years old	keep
+p_2_river_day_messages	7	curr1900_idm_3_want_to	want to	keep
+p_2_river_day_messages	9	jr_idm_last_year	last year	keep
+p_2_river_day_messages	10	curr1900_idm_3_want_to	wants to	keep
+p_2_river_day_messages	10	exam_idm_learn_about	learn about	keep
+p_2_river_day_messages	10	jr_idm_live_in	live in	keep
+p_2_river_day_messages	11	jr_idm_hope_to_do	hopes to come	keep
+p_2_river_day_messages	11	curr1900_idm_2_blank_to_come	to come	drop
+p_2_river_day_messages	12	curr1900_idm_pre2_have_a_say	has said	drop
+p_2_river_day_messages	12	curr1900_idm_pre2_having_said_that	has said that	drop
+p_2_river_day_messages	12	jr_idm_stay_with	stay with	drop
+p_2_river_day_messages	13	curr1900_idm_2_will_do	would be	drop
+p_2_river_day_messages	16	curr_idm_3_thank_a_for_b	thanked her for	keep
+p_2_river_day_messages	16	curr1900_idm_4_thanks_for_blank	thanked her for	drop
+p_2_river_day_messages	16	curr1900_idm_2_will_do	would arrive	drop
+p_2_river_day_messages	19	curr_idm_4_all_of	all of	keep
+p_2_river_day_messages	21	curr1900_idm_2_will_do	will meet	drop
+p_2_river_day_messages	25	curr1900_idm_2_will_do	will work|will not	drop
+p_2_river_day_messages	25	curr_idm_3_instead_of	instead of	keep
+p_2_river_day_messages	26	jr_idm_move_to	move to	drop
+p_2_river_day_messages	27	curr1900_idm_2_will_do	will begin|will need	drop
+p_2_river_day_messages	28	curr_idm_4_have_a_question	have questions	keep
+p_pre2plus_library_draft	5	curr_idm_3_on_weekends	on weekends	keep
+p_pre2plus_library_draft	6	curr1900_idm_2_will_do	would give	drop
+p_pre2plus_library_draft	7	curr_idm_4_some_of	Some of	keep
+p_pre2plus_library_draft	7	jr_idm_share_a_with_b	share a small room with	keep
+p_pre2plus_library_draft	8	curr_idm_5_at_home	at home	keep
+p_pre2plus_library_draft	9	curr1900_idm_3_have_to	has to	keep
+p_pre2plus_library_draft	11	curr_idm_3_talk_with	talks with	keep
+p_pre2plus_library_draft	13	curr1900_idm_2_will_do	would find	drop
+p_pre2plus_library_draft	15	jr_idm_ask_a_to_do	asks trained volunteers to manage	keep
+p_pre2plus_library_draft	16	exam_idm_turn_off	turns off	keep
+p_pre2plus_library_draft	16	curr1900_idm_2_turn_in	turns off the lights in	drop
+p_pre2plus_library_draft	18	curr_idm_3_the_number_of	The number of	keep
+p_pre2plus_library_draft	19	exc_idm_in_conclusion	In conclusion	keep
+p_pre2plus_library_draft	20	syn_the_the	The teacher praised the clear order	drop
+p_pre2plus_library_draft	20	jr_idm_and_then	and then	keep
+p_pre2plus_library_draft	21	jr_idm_move_to	moves from crowded homes to	drop
+p_pre2plus_library_draft	21	curr_idm_4_from_a_to_b	from crowded homes to	keep
+p_pre2plus_library_draft	22	exam_idm_according_to	According to	keep
+p_pre2plus_library_draft	23	curr_idm_4_between_a_and_b	between the two sentences about costs and	drop
+p_pre2plus_library_draft	24	curr_idm_pre2_point_out	points out	keep
+p_pre2plus_library_draft	24	curr_idm_pre2_leave_out	leaves out	keep
+p_pre2plus_homework_views	5	curr_idm_3_instead_of	instead of	keep
+p_pre2plus_homework_views	7	curr_idm_4_less_than	less than	keep
+p_pre2plus_homework_views	11	exam_idm_be_made_of	made half of	drop
+p_pre2plus_homework_views	11	jr_idm_half_of	half of	keep
+p_pre2plus_homework_views	12	jr_idm_continue_to_do	continued to do	keep
+p_pre2plus_homework_views	14	curr1900_idm_3_want_to	wants to	keep
+p_pre2plus_homework_views	15	idm_look_at	looks at	keep
+p_pre2plus_homework_views	16	curr_idm_pre2_point_out	points out	keep
+p_pre2plus_homework_views	16	curr_idm_4_less_than	less than	drop
+p_pre2plus_homework_views	18	curr_idm_4_make_a_mistake	made fewer mistakes	keep
+p_pre2plus_homework_views	20	exam_syn_prevent_a_from_doing	prevents heavy tasks from falling	keep
+p_pre2plus_homework_views	20	curr1900_idm_2_from_blank_on	from falling on	drop
+p_pre2plus_homework_views	20	curr1900_idm_2_fall_on	falling on	keep
+p_pre2plus_homework_views	24	curr_idm_3_both_of	both of	keep
+p_pre2plus_homework_views	25	jr_idm_begin_to_do	begin to use	keep
+p_pre2plus_homework_views	25	curr_idm_3_at_once	at once	keep
+p_pre2plus_homework_views	26	curr1900_idm_4_decide_to	decided to	keep
+p_pre2plus_homework_views	27	curr1900_idm_2_will_do	will compare	drop
+p_pre2plus_homework_views	27	curr1900_idm_1_scores_of	scores of	drop
 p_ext_1000_civic_decisions	3	curr_idm_pre2_rather_than	rather than	keep
 p_ext_1000_civic_decisions	5	jr_idm_ask_a_to_do	ask a committee to study	keep
 p_ext_1000_civic_decisions	6	curr_idm_3_explain_a_to_b	explain the decision to	keep

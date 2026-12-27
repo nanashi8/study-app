@@ -46,17 +46,18 @@ test('語を並べる問題は全件、台帳で同じ文のまま判定され�
   const live = [...exam, ...theme]
   // 2026-12-26、入試をもとにした文法の並び替え254問を足して 592 から 846（requests/2026-12-26-grammar-exam-questions.json）。
   // 2026-12-27、大学入試の並び替え71問を足して 917（requests/2026-12-27-university-exam-expand.json）。
-  assert.equal(exam.length, 917)
+  // 2026-12-27、共通テストの形の長文4本の並び替え4問を足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(exam.length, 917 + 4)
   assert.equal(theme.length, 1008)
   assert.equal(new Set(live.map(([id]) => id)).size, live.length, '並べる問題の鍵が重なっている')
   const unread = live.filter(([id, sentence]) => byId.get(id)?.sentence !== sentence)
   assert.deepEqual(unread, [], '台帳にない、または文が変わった問題（読み直して台帳を直す）')
   const liveIds = new Set(live.map(([id]) => id))
   assert.deepEqual(ledger.items.filter((item) => !liveIds.has(item.id)).map((item) => item.id), [])
-  assert.equal(ledger.items.length, 1925)
+  assert.equal(ledger.items.length, 1925 + 4)
   assert.deepEqual(ledger.counts, {
-    all: 1925,
-    span: 917,
+    all: 1925 + 4,
+    span: 917 + 4,
     cards: 1008,
     alternatives: ledger.items.filter((item) => item.verdict === 'alternatives').length,
   })

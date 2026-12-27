@@ -692,6 +692,30 @@ export const PASSAGE_READING_APPROACHES = Object.freeze({
     ['調べた項目と結果を対にする', '除外された原因の根拠を確かめる', '対策が効いた証拠を、数値で確かめる'],
     ['purpose-first', 'main-clause-skeleton', 'that-diagnosis', 'cause-result', 'evidence-backtrack', 'reference-chain'],
   ),
+  p_pre2_green_umbrella: makePassageApproach(
+    '気持ちが変わったきっかけを、行動と結んで読む',
+    '物語では、気持ちを表す語（embarrassed・shame・relief）と、その前後の行動を結び、何がきっかけで変わったかを追う。',
+    ['気持ちを表す語と、その理由を対にする', 'できごとを起きた順に並べる', '最初の場面と最後の場面をくらべ、立場の変化を捉える'],
+    ['genre-prediction', 'main-clause-skeleton', 'that-diagnosis', 'cause-result', 'reference-chain', 'evidence-backtrack'],
+  ),
+  p_2_river_day_messages: makePassageApproach(
+    '文書ごとの情報を、同じ表に並べて突き合わせる',
+    'お知らせとメールがいくつも並ぶ文章では、だれが・いつ・何の条件を書いたかを分け、あとの文書で変わったところを書きかえていく。',
+    ['三つのグループの条件を並べる', 'エミの家族の事情を、条件と一つずつ照らす', '最後のお知らせで変わったところだけを書きかえる'],
+    ['reading-mode', 'relative-clause', 'main-clause-skeleton', 'cause-result', 'reference-chain', 'evidence-backtrack'],
+  ),
+  p_pre2plus_library_draft: makePassageApproach(
+    '下書きの骨組みと、助言が指す場所を結んで読む',
+    '下書きと助言がある論説文では、まず主張と理由の数を捉え、助言の一つ一つが下書きのどの文を指すかを決めてから、直し方を考える。',
+    ['主張と三つの理由を、段落ごとに一言で書く', '助言1〜4が指す文に番号を付ける', '直した文を入れて、前後のつながりを確かめる'],
+    ['genre-prediction', 'main-clause-skeleton', 'that-diagnosis', 'logic-connectors', 'reference-chain', 'evidence-backtrack'],
+  ),
+  p_pre2plus_homework_views: makePassageApproach(
+    '意見・根拠・提案を、人ごとに同じ表で並べる',
+    '意見を読み比べる論説文では、一人ずつ「賛成か反対か」「根拠」「どうしたいか」を書き出し、重なるところとちがうところを探す。',
+    ['三人の立場を、一言ずつで書き出す', 'それぞれの根拠（調査・授業での試し・研究）を対にする', '最後の段落で、同じ考えとちがう考えを確かめる'],
+    ['paragraph-map', 'main-clause-skeleton', 'that-diagnosis', 'comparison-pairs', 'author-stance', 'evidence-backtrack'],
+  ),
   p_pre2_morning_market: makePassageApproach(
     '見えている良さと、見えない負担を並べて読む',
     '地域の産業を扱う説明文では、うまくいっている面と、誰かが負っている手間や費用を同じ表に並べる。',

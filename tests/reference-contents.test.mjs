@@ -12,8 +12,8 @@ test('英語の長文99本の指示語・代名詞すべてに、指す中身か
   const { problems, targets, decisions, table } = referenceProblems()
   assert.deepEqual(problems, [])
   // 2026-12-16 に数えた候補。本文を足す・変えると動く（scripts/reading-references.mjs --left で読む語を書き出す）。
-  assert.equal(targets.length, 3151)
-  assert.equal(new Set(targets.map((target) => target.id)).size, 96, '候補のある長文（99本のうち3本は候補なし）')
+  assert.equal(targets.length, 3151 + 144)
+  assert.equal(new Set(targets.map((target) => target.id)).size, 96 + 4, '候補のある長文（99本のうち3本は候補なし）')
   let referred = 0
   let excluded = 0
   for (const { decision } of decisions.values()) {
@@ -25,7 +25,7 @@ test('英語の長文99本の指示語・代名詞すべてに、指す中身か
       assert.ok(decision.length <= 60, `中身が長すぎる：${decision}`)
     }
   }
-  assert.equal(referred + excluded, 3151)
+  assert.equal(referred + excluded, 3151 + 144)
   assert.equal(Object.values(table).reduce((sum, rows) => sum + Object.values(rows).reduce((n, row) => n + Object.keys(row).length, 0), 0), referred)
 })
 

@@ -89,18 +89,18 @@ export const SKIPS = Object.freeze(Object.fromEntries([
   ...skip('asks', {
     p_pre2_museum_volunteers: [18], p_1_collective_memory: [19], p_3_multilingual_town_guide: [7], p_pre2plus_clothing_second_life: [18],
     p_1_synthetic_media_trust: [26], p_2_factory_museum: [37], p_ext_1000_civic_decisions: [40], wt_3_washi: [24], wt_pre2_alcohol_guideline: [7],
-    brp2_community_cafe: [6],
+    brp2_community_cafe: [6], p_pre2_green_umbrella: [11], p_2_river_day_messages: [13], p_pre2plus_homework_views: [1],
   }),
   ...skip('decides', {
     p_2_quiet_technology: [21], p_pre1_resilient_cities: [16], p_1_collective_memory: [20], p_pre2_later_school_start: [19],
     p_pre2plus_clothing_second_life: [25], p_1_choice_architecture: [20], p_pre1_ai_and_work: [29], p_ext_1000_civic_decisions: [45],
     p_ext_2000_customs_across_borders: [6], p_ext_3000_shared_watershed: [93], p_ext_4000_generational_city: [5], br3_smartphones: [8],
-    br2_false_news: [6], br2_four_day_week: [13], wt_3_tour_choice: [32], wt_pre2_alcohol_guideline: [15],
+    br2_false_news: [6], br2_four_day_week: [13], p_pre2plus_homework_views: [23], wt_3_tour_choice: [32], wt_pre2_alcohol_guideline: [15],
     lit_en_alice_rabbit_hole: [9, 47], lit_en_happy_prince_statue: [46, 201],
   }),
   ...skip('relative', {
     p_1_collective_memory: [17, 23], p_pre2plus_city_bird_count: [14], p_2_online_health_claims: [24], p_ext_4000_generational_city: [23, 156],
-    br3_helen_keller: [12], br2_aging_society: [14], lit_en_gift_of_magi_opening: [144],
+    br3_helen_keller: [12], br2_aging_society: [14], p_pre2_green_umbrella: [24], lit_en_gift_of_magi_opening: [144],
   }),
 ]))
 // 「?」が全部、人物の会話・心の中の言葉の作品（MARKS の文のほか）。全文を読んで確かめた（2026-12-26）。

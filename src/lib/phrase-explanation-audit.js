@@ -2174,8 +2174,8 @@ export function auditPhraseExplanations() {
   const confirmedRuleCount = READING_PHRASE_RULES
     .filter((item) => item.status === 'confirmed').length
   const complete =
-    PASSAGES.length === 38 &&
-    readingSentences.length === 990 &&
+    PASSAGES.length === 42 &&
+    readingSentences.length === 1099 &&
     longTargets.length === 33 &&
     // 2026-12-15 Ryecroft: +1 work, +12 scenes, +204 segments (requests/2026-12-15-ryecroft-literature.json)
     PUBLIC_DOMAIN_LITERATURE.length === 13 &&

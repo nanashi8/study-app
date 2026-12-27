@@ -90,6 +90,10 @@ import L_p_pre1_dark_sky_policy from './p_pre1_dark_sky_policy.js'
 import L_p_pre1_resilient_cities from './p_pre1_resilient_cities.js'
 import L_p_pre2_crowded_town_tourism from './p_pre2_crowded_town_tourism.js'
 import L_p_pre2_later_school_start from './p_pre2_later_school_start.js'
+import L_p_pre2_green_umbrella from './p_pre2_green_umbrella.js'
+import L_p_2_river_day_messages from './p_2_river_day_messages.js'
+import L_p_pre2plus_library_draft from './p_pre2plus_library_draft.js'
+import L_p_pre2plus_homework_views from './p_pre2plus_homework_views.js'
 import L_p_pre2_morning_market from './p_pre2_morning_market.js'
 import L_p_pre2_museum_volunteers from './p_pre2_museum_volunteers.js'
 import L_p_pre2_phone_free_focus from './p_pre2_phone_free_focus.js'
@@ -191,6 +195,10 @@ export const READING_LITERAL = Object.freeze({
   "p_pre1_resilient_cities": L_p_pre1_resilient_cities,
   "p_pre2_crowded_town_tourism": L_p_pre2_crowded_town_tourism,
   "p_pre2_later_school_start": L_p_pre2_later_school_start,
+  "p_pre2_green_umbrella": L_p_pre2_green_umbrella,
+  "p_2_river_day_messages": L_p_2_river_day_messages,
+  "p_pre2plus_library_draft": L_p_pre2plus_library_draft,
+  "p_pre2plus_homework_views": L_p_pre2plus_homework_views,
   "p_pre2_morning_market": L_p_pre2_morning_market,
   "p_pre2_museum_volunteers": L_p_pre2_museum_volunteers,
   "p_pre2_phone_free_focus": L_p_pre2_phone_free_focus,

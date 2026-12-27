@@ -81,9 +81,8 @@
     },
     "br3_helen_keller": {
       "sentences": 15,
-      "hash": "76ceadd37b6a67a7",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "hash": "93bc07fffb6cd407",
+      "reviewed": "2026-12-27"
     },
     "br3_homestay": {
       "sentences": 17,
@@ -99,9 +98,8 @@
     },
     "br3_letter_in_bag": {
       "sentences": 14,
-      "hash": "e52933494243f776",
-      "reviewed": "2026-12-11",
-      "note": "2026-12-11 の本採用（requests/2026-12-10-discourse-marker-prototype.json）の時点の目印を基準として押した。この記録のために1文ずつ読み直してはいない"
+      "hash": "d9329bbb6e9d1f0d",
+      "reviewed": "2026-12-27"
     },
     "br3_recycling": {
       "sentences": 12,
@@ -165,9 +163,8 @@
     },
     "br4_new_captain": {
       "sentences": 9,
-      "hash": "75ddb687c319a1cf",
-      "reviewed": "2026-12-17",
-      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
+      "hash": "62521b55c31da99d",
+      "reviewed": "2026-12-27"
     },
     "br4_piano": {
       "sentences": 10,
@@ -279,9 +276,8 @@
     },
     "brp2_sleep": {
       "sentences": 14,
-      "hash": "f88fc6d66c29d37a",
-      "reviewed": "2026-12-17",
-      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
+      "hash": "dea266367c9ea192",
+      "reviewed": "2026-12-27"
     },
     "brp2_tourism": {
       "sentences": 14,
@@ -315,9 +311,8 @@
     },
     "lit_en_happy_prince_statue": {
       "sentences": 210,
-      "hash": "4b22b9608d81b3f3",
-      "reviewed": "2026-12-26",
-      "note": "2026-12-26 問題提起・問いかけの◇を足した。◇のほかの目印は前の記録と同じことを指紋で確かめ、◇の文を読んだ"
+      "hash": "df4675f69e6309c6",
+      "reviewed": "2026-12-27"
     },
     "lit_en_moby_dick_water_gazers": {
       "sentences": 100,
@@ -327,9 +322,8 @@
     },
     "lit_en_pride_prejudice_netherfield": {
       "sentences": 57,
-      "hash": "7111bb5d15a5a4e4",
-      "reviewed": "2026-12-17",
-      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
+      "hash": "1a43a987a2e5eed1",
+      "reviewed": "2026-12-27"
     },
     "lit_en_ryecroft_spring": {
       "sentences": 83,
@@ -375,9 +369,8 @@
     },
     "p_2_factory_museum": {
       "sentences": 37,
-      "hash": "99268d8a066cf1f5",
-      "reviewed": "2026-12-17",
-      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
+      "hash": "49ffb16a78fb5caa",
+      "reviewed": "2026-12-27"
     },
     "p_2_injury_free_practice": {
       "sentences": 36,
@@ -396,6 +389,12 @@
       "hash": "62b0451a66c0bf16",
       "reviewed": "2026-12-26",
       "note": "2026-12-26 問題提起・問いかけの◇を足した。◇のほかの目印は前の記録と同じことを指紋で確かめ、◇の文を読んだ"
+    },
+    "p_2_river_day_messages": {
+      "sentences": 28,
+      "hash": "7f95702663668c37",
+      "reviewed": "2026-12-27",
+      "note": "2026-12-27：足した4本の全文の目印を1文ずつ読んだ"
     },
     "p_2_space_debris": {
       "sentences": 30,
@@ -417,9 +416,8 @@
     },
     "p_3_lunch_food_waste": {
       "sentences": 17,
-      "hash": "8b0fb5d985d176ea",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "hash": "c60e62676331a57a",
+      "reviewed": "2026-12-27"
     },
     "p_3_multilingual_town_guide": {
       "sentences": 21,
@@ -447,15 +445,13 @@
     },
     "p_4_library_event": {
       "sentences": 13,
-      "hash": "9d32b820e2b0c6dd",
-      "reviewed": "2026-12-17",
-      "note": "2026-12-17 講師の目の監査：人が何も指さないと決めた指示語87語と at first などの first 13語の二重下線、as well as she could・just as well・any further の◯を外した差分を1件ずつ確かめた（requests/2026-12-17-prep-mark-guide-instructor-audit.json）"
+      "hash": "f3dd1f35b97ef985",
+      "reviewed": "2026-12-27"
     },
     "p_4_school_solar_roof": {
       "sentences": 15,
-      "hash": "c38cfe01ec572944",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "hash": "c06c71f6e964326e",
+      "reviewed": "2026-12-27"
     },
     "p_5_hot_summer_school": {
       "sentences": 10,
@@ -501,9 +497,8 @@
     },
     "p_ext_4000_generational_city": {
       "sentences": 200,
-      "hash": "92e7d742d2e4bff0",
-      "reviewed": "2026-12-26",
-      "note": "2026-12-26 問題提起・問いかけの◇を足した。◇のほかの目印は前の記録と同じことを指紋で確かめ、◇の文を読んだ"
+      "hash": "a45ee7ec56f73ce9",
+      "reviewed": "2026-12-27"
     },
     "p_pre1_ai_and_work": {
       "sentences": 42,
@@ -531,9 +526,14 @@
     },
     "p_pre2_crowded_town_tourism": {
       "sentences": 24,
-      "hash": "ec26bdcac11fc496",
-      "reviewed": "2026-12-13",
-      "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+      "hash": "d9d3ded04a5eb5d8",
+      "reviewed": "2026-12-27"
+    },
+    "p_pre2_green_umbrella": {
+      "sentences": 28,
+      "hash": "75567ffb88850f5f",
+      "reviewed": "2026-12-27",
+      "note": "2026-12-27：足した4本の全文の目印を1文ずつ読んだ"
     },
     "p_pre2_later_school_start": {
       "sentences": 20,
@@ -582,6 +582,18 @@
       "hash": "1249e9b6e5433160",
       "reviewed": "2026-12-13",
       "note": "2026-12-13 キーセンテンスにも波線を引き、筆者の主張・キーセンテンスでない並び（whether・疑問詞の節）と会話の発言から波線を外した（requests/2026-12-13-key-sentence-red.json）。全段落を読んでキーセンテンスを決め、波線の範囲を読んで押した。図形・二重下線・括弧は前の記録から変わっていない"
+    },
+    "p_pre2plus_homework_views": {
+      "sentences": 27,
+      "hash": "14099a2a12b415f8",
+      "reviewed": "2026-12-27",
+      "note": "2026-12-27：足した4本の全文の目印を1文ずつ読んだ"
+    },
+    "p_pre2plus_library_draft": {
+      "sentences": 26,
+      "hash": "8af008ec074acc31",
+      "reviewed": "2026-12-27",
+      "note": "2026-12-27：足した4本の全文の目印を1文ずつ読んだ"
     },
     "p_pre2plus_repair_cafes": {
       "sentences": 23,

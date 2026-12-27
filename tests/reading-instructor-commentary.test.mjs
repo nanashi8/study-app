@@ -33,7 +33,7 @@ const japanese = (text, label, [min, max]) => {
 }
 
 test('英語の長文99本すべてに、本文の文を引いた講師の解説（読む前に決めること・止まる文・設問の解き方）がある', () => {
-  assert.equal(READING_KEY_POINT_ITEMS.length, 99)
+  assert.equal(READING_KEY_POINT_ITEMS.length, 99 + 4)
   assert.deepEqual(Object.keys(READING_INSTRUCTOR_NOTES).sort(), READING_KEY_POINT_ITEMS.map((item) => item.id).sort())
   for (const item of READING_KEY_POINT_ITEMS) {
     const note = READING_INSTRUCTOR_NOTES[item.id]
@@ -70,7 +70,7 @@ test('英米の英語教育の文の役割を、長文ごとに人が決めた�
     if (setId === 'essay') assert.ok(used.has('thesis') || used.has('concluding'), `${item.id}：主張かまとめ`)
     sets[setId] += 1
   }
-  assert.equal(sets.essay + sets.story + sets.notice, 99)
+  assert.equal(sets.essay + sets.story + sets.notice, 99 + 4)
   // 役割の名前・英語の名前・講師の説明がそろう。
   for (const [id, role] of Object.entries(SENTENCE_ROLES)) {
     assert.ok(role.name && role.en && role.short, id)
@@ -125,7 +125,7 @@ test('講師の解説と文の役割は、本文と設問を読んで書いた�
   const ledger = readLedger()
   const state = reviewState()
   assert.equal(ledger.common, state.common, '共通の講師のひとこと')
-  assert.equal(Object.keys(ledger.passages).length, 99)
+  assert.equal(Object.keys(ledger.passages).length, 99 + 4)
   const stale = Object.keys(state.passages).filter((id) => ledger.passages[id] !== state.passages[id])
   assert.deepEqual(stale, [])
 })

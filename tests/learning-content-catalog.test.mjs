@@ -43,7 +43,7 @@ const EXPECTED_COUNTS = Object.freeze({
   listening: 160 + 50,
   dictation: 140,
   etymology: 340,
-  reading: 42,
+  reading: 46,
   'basic-reading': 50,
   // 2026-12-23、会話表現を足した（requests/2026-12-23-conversation-story.json）。
   conversation: 445,
@@ -138,7 +138,7 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全34教材・46,554項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全34教材・46,558項目を一覧行へ重複も欠落もなく変換する', () => {
   // 2026-12-11、数学の入試の計算の教材を足して32教材（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-23、会話表現の教材（349表現）を足して33教材（requests/2026-12-23-conversation-story.json）。
   assert.equal(LEARNING_CONTENTS.length, 34) // 2026-12-27、漢文の読解（60問）（requests/2026-12-27-university-exam-gaps.json）
@@ -152,7 +152,7 @@ test('全34教材・46,554項目を一覧行へ重複も欠落もなく変換す
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-10、英作文のテーマ別を入試の自由英作文の21題に作り直した（旧14題から +7、requests/2026-12-10-writing-reorder-exam.json）。
   // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 420
+  assert.equal(learningContentCatalogTotal(LEARNING_CONTENTS), 24_249 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 10 + 240 + 263 + 250 + 261 + 143 + 147 + 13 + 35 + 57 + 65 + 89 + 7 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + 420 + 4
     // 2026-12-15、名作にライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）。
     + 1 + ADDED_HEADWORDS + 349
     // 2026-12-24、会話表現に高校入試・大学入試に出る場面の表現を足した（高校44・大学52、requests/2026-12-24-conversation-real-turns.json）。

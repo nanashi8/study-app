@@ -7,7 +7,11 @@ import { KANBUN_READING_FOCUS, KANBUN_READING_PASSAGES, KANBUN_READINGS, kanbunR
 import { KOTEN_INTERPRETATION_EXAM } from '../src/data/koten-interpretations-exam.js'
 import { kanbunKakikudashiMatch, kanbunNotationIssues, kanbunPlainText } from '../src/lib/kanbun-marks.js'
 import { fullReadReport } from '../scripts/checks/content-full-read.mjs'
-import { readUniversityExamReview, universityExamFingerprints } from '../scripts/checks/university-exam-review.mjs'
+import { PASSAGES } from '../src/data/passages.js'
+import { readingGenreFor } from '../src/data/reading-genres.js'
+import { getReadingQuestions } from '../src/data/reading-questions.js'
+import { GENDAI_PASSAGES } from '../src/data/gendai/index.js'
+import { addedUniversityQuestions, readUniversityExamReview, universityExamFingerprints } from '../scripts/checks/university-exam-review.mjs'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const ledger = (name) => JSON.parse(read(`docs/audits/${name}.json`))
@@ -70,4 +74,58 @@ test('足した分は、全部読み直した中身のまま', () => {
     const group = fullReadReport().find((entry) => entry.name === name)
     assert.deepEqual([group.read, group.changed, group.unread], [group.total, [], []], name)
   }
+})
+
+test('〔参考：◯◯〕のない問題は、1件ずつ、開いた入試と付けない理由が台帳にある', () => {
+  const { exams, decisions } = ledger('classics-exam-basis')
+  const added = addedUniversityQuestions()
+  const { ids: listening } = ledger('comprehension-exam-basis').notCredited
+  // 前の依頼で参考のなかった117件のうち、1件（格助詞の「に」）を入試の問い方に書き直した。
+  const expected = [
+    ...['kotenGrammar', 'kotenCulture', 'kanbunKundoku'].flatMap((content) => Object.entries(added[content]).filter(([, item]) => !item.reference).map(([id]) => id)),
+    ...listening,
+    ...GENDAI_PASSAGES.filter((passage) => passage.track === 'private').map((passage) => passage.id),
+  ]
+  const decided = decisions.notCredited.flatMap((group) => group.ids)
+  assert.equal(decided.length, 116)
+  assert.deepEqual([...decided].sort(), [...expected].sort())
+  for (const group of decisions.notCredited) assert.ok(group.why.length >= 25, group.what)
+  for (const exam of decisions.opened) {
+    assert.match(exam.url, /^https:\/\//u, exam.exam)
+    assert.ok(exam.found.length >= 15, exam.exam)
+  }
+  const names = new Set(Object.values(exams).map((exam) => exam.name))
+  assert.equal(decisions.rewritten.ids.length, 2)
+  for (const id of decisions.rewritten.ids) assert.ok(names.has(added.kotenGrammar[id].reference), id)
+})
+
+// 共通テストにあって、前の準2級以上の26本になかった4つの形。1つの形に1本。
+const NEW_FORMS = {
+  p_pre2_green_umbrella: { form: '物語', genre: '物語文', formats: ['できごとの順', '考えの変化'] },
+  p_2_river_day_messages: { form: '複数の文書', genre: '案内文', formats: ['文書を突き合わせる', '文書を突き合わせる'] },
+  p_pre2plus_library_draft: { form: '下書きの直し', genre: '論説文', formats: ['下書きに文を入れる', '下書きの文を直す', '接続語を入れる', '結びを直す'] },
+  p_pre2plus_homework_views: { form: '意見の読み比べ', genre: '論説文', formats: ['意見の一致点', '意見を支える人を選ぶ'] },
+}
+
+test('英語の長文：共通テストの4つの形（物語・複数の文書・下書きの直し・意見の読み比べ）が1本ずつあり、その形の問いに参考がある', () => {
+  const basis = ledger('comprehension-exam-basis')
+  let total = 0
+  for (const [id, { form, genre, formats }] of Object.entries(NEW_FORMS)) {
+    const passage = PASSAGES.find((item) => item.id === id)
+    assert.ok(passage && passage.examTypes.includes('大学受験'), `${form}：${id}`)
+    assert.equal(readingGenreFor(id, passage), genre, form)
+    const questions = getReadingQuestions(id)
+    total += questions.length
+    for (const question of questions) {
+      assert.equal(new Set(question.choices).size, 4, `${id}: ${question.question}`)
+      assert.equal(question.choices.filter((choice) => choice === question.answer).length, 1, `${id}: ${question.question}`)
+    }
+    const credited = Object.entries(basis.problems).filter(([key]) => key.startsWith(`${id}#`))
+    assert.deepEqual(credited.map(([, item]) => item.format), formats, form)
+    for (const [key, item] of credited) {
+      assert.ok(basis.exams[item.exam], key)
+      assert.ok(Number(key.split('#')[1]) <= questions.length, key)
+    }
+  }
+  assert.equal(total, 27)
 })

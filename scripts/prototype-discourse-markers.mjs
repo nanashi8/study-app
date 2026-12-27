@@ -594,8 +594,9 @@ export async function prototypeChecks({ only = null, layout = false, out = null 
   if (only) passages = passages.filter((p) => p.id === only)
   const problems = []
   if (!passages.length) problems.push(`長文が見つからない：${only}`)
+  // 2026-12-27、級別の長文を4本足して103本（requests/2026-12-27-university-exam-gaps.json）。
   // 2026-12-15、名作にライクロフトの私記を足して99本（requests/2026-12-15-ryecroft-literature.json）。
-  if (!only && passages.length !== 99) problems.push(`④文型の画面を使う長文は99本のはずが ${passages.length} 本`)
+  if (!only && passages.length !== 103) problems.push(`④文型の画面を使う長文は103本のはずが ${passages.length} 本`)
   const built = []
   for (const p of passages) {
     const r = buildPassage(p)
@@ -684,6 +685,10 @@ export async function prototypeChecks({ only = null, layout = false, out = null 
           (n === 'one' && prev === 'from' && s.words.slice(k + 1, k + 6).some((x, j, list) => norm(x.t) === 'to' && /^another/.test(norm(list[j + 1]?.t ?? '')))) ||
           (n === 'another' && prev === 'to' && s.words.slice(Math.max(0, k - 6), k).some((x, j, list) => norm(x.t) === 'from' && norm(list[j + 1]?.t ?? '') === 'one')) ||
           (n === 'one' && ['if', 'when'].includes(prev)) ||
+          // 2026-12-27 に足した例外：天候の it（it rained）・時の数の one（one evening・one hour）・日付の序数（the third Sunday）
+          (n === 'it' && /^(?:rain|snow)(?:s|ed)?$/.test(next)) ||
+          (n === 'one' && /^(?:second|minute|hour|day|morning|afternoon|evening|night|week|month|year)$/.test(next)) ||
+          (/^(?:first|second|third)$/.test(n) && /^(?:mon|tues|wednes|thurs|fri|satur|sun)day$/.test(next)) ||
           (n === 'first' && prev === 'the' && next === 'freshness') ||
           // 2026-12-17 講師の目の監査で足した例外：at first（最初は）・in the first place（そもそも）・for the first time（初めて）
           (n === 'first' && prev === 'at') ||

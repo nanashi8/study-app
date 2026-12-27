@@ -29,7 +29,7 @@ test('英語の長文99本・775段落すべてに、当てはめたルールと
       used.add(rule)
     })
   }
-  assert.equal(paragraphs, 775)
+  assert.equal(paragraphs, 775 + 21)
   // 当てはめに使ったルールは21種類（2026-12-16）。文の中の形を読むルール（主節の骨組み・名詞のかたまり・受け身など）は、
   // 段落の流れではなく一文の読み方なので、③の段のキーポイント（src/data/reading-keypoints.js）とルールのカードの「本文で使うと」が受け持つ。
   assert.ok(used.size >= 21, `使ったルールが少ない（${used.size}）`)

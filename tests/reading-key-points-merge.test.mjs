@@ -56,6 +56,6 @@ test('英語の長文99本すべての要点が、その長文が並ぶ一覧の
   assert.deepEqual(groups.literature.map((item) => item.id).sort(), englishWorks)
   assert.deepEqual(groups.passage.map((item) => item.id).sort(), ALL_PASSAGES.map((passage) => passage.id).sort())
   assert.deepEqual(groups.basic.map((item) => item.id).sort(), BASIC_READING_PASSAGES.map((passage) => passage.id).sort())
-  assert.equal(READING_KEY_POINT_ITEMS.length, 99)
-  assert.deepEqual([groups.passage.length, groups.basic.length, groups.literature.length], [42, 50, 7])
+  assert.equal(READING_KEY_POINT_ITEMS.length, 99 + 4)
+  assert.deepEqual([groups.passage.length, groups.basic.length, groups.literature.length], [46, 50, 7])
 })

@@ -157,7 +157,8 @@ test('基礎長文50本の全611文：④の段で英文と和訳が一文ごと
 })
 
 test('長文読解42本の全文：④の段で英文と和訳が一文ごとに交互に並び（語彙強化長文は全節）、段落ごとにまとめた和訳は出ない。②③の段もはみ出さない', async () => {
-  assert.equal(ALL_PASSAGES.length, 42)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(ALL_PASSAGES.length, 46)
   let checked = 0
   for (const passage of ALL_PASSAGES) {
     if (passage.extended) {

@@ -116,6 +116,10 @@ export const ENGLISH = {
   p_2_factory_museum: [5, 6, 11, 16, 21, 31, 32],
   p_pre2_school_radio: [1, 4, 10, 15, 22, 27],
   p_2_disaster_translators: [4, 9, 17, 18, 23, 32, 38],
+  p_pre2_green_umbrella: STORY,
+  p_2_river_day_messages: NOTICE,
+  p_pre2plus_library_draft: ['I', 5, 6, 13, 14, 19, 'L'],
+  p_pre2plus_homework_views: ['I', 'O', 'O', 'O', 21],
   // ---- ロングリーディング
   p_ext_1000_civic_decisions: [3, 6, 7, 12, 13, 19, 21, 23, 27, 30, 32, 36, 38, 42, 45, 48, 49, 54, 55, 60],
   p_ext_2000_customs_across_borders: [1, 6, 10, 11, 18, 20, 25, 29, 33, 34, 37, 42, 43, 46, 49, 54, 55, 58, 63, 64, 68, 70, 74, 76, 81, 82, 87, 90, 91, 94, 99, 101, 104, 107],

@@ -209,6 +209,52 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
       Object.freeze([24, 18, '第18文の「傷ついた住みかが落ち着くには何季節もかかる」を、第24文で「守ることは壊すことよりずっと難しい」と、比べる形に言い換えています。']),
     ]),
   }),
+  p_pre2_green_umbrella: Object.freeze({
+    lead: '5段落・28文の物語です。気持ちを表す語（embarrassed・shame・relief）で止まり、「なぜその気持ちになったか」を前後の文から見つけながら読みましょう。',
+    points: Object.freeze([
+      Object.freeze([8, 'too embarrassed to visit は「気まずすぎて行けない」です。not はありませんが、店に行っていないことを読み取ります。次の文の遠回りも、この気持ちから出た行動です。']),
+      Object.freeze([13, 'not angry but worried は「怒っているのではなく、心配している」です。but の後ろが弟の伝えたいことで、ミナの考えが変わるきっかけになります。']),
+      Object.freeze([20, 'had hoped は過去完了で、店で会う前からずっと願っていたことを表します。19文目の「ほっとした」の理由がここにあります。']),
+    ]),
+    exam: 'できごとの順を聞く設問は、The next morning・After a week・On Saturday・Two months later と時の語に印を付けて並べます。気持ちの変化を聞く設問は、15文目までと16文目からを分けて答えます。',
+    roles: Object.freeze([[1, 'setting'], [8, 'problem'], [15, 'climax'], [28, 'resolution']]),
+  }),
+  p_2_river_day_messages: Object.freeze({
+    lead: '4段落・28文で、お知らせ・メール・返事・変更のお知らせの四つの文書が並びます。段落ごとに「だれが書いたか」を確かめ、グループA・B・Cの条件を表にしながら読みましょう。',
+    points: Object.freeze([
+      Object.freeze([4, 'must be at least twelve years old が条件です。at least は「少なくとも」なので、12歳はふくみ、10歳のソウタは入れません。11文目を読んだら、ここへ戻ります。']),
+      Object.freeze([19, 'therefore（▷）の前の18文目が理由、後ろが提案です。ダニエルがグループCをすすめたのは、ソウタの年齢と長靴の大きさのためです。']),
+      Object.freeze([25, '初めのお知らせからの変更です。instead of の後ろの the bank が、もとの場所です。グループBが5月に集まらないことも、ここで分かります。']),
+    ]),
+    exam: '複数の文書を使う設問は、一つの段落だけでは答えが出ません。選択肢ごとに、条件は第1段落、家族の事情は第2・3段落、変更は第4段落、と戻る場所を決めて確かめます。',
+    roles: Object.freeze([[1, 'purpose'], [7, 'request'], [19, 'supporting'], [24, 'transition']]),
+  }),
+  p_pre2plus_library_draft: Object.freeze({
+    lead: '7段落・26文の文章で、意見文の下書きと、先生の四つの助言からできています。First・Second・Third で理由を数え、助言を読んだら、下書きの何番目の文のことかを必ず戻って確かめましょう。',
+    points: Object.freeze([
+      Object.freeze([5, 'I believe that … が、この下書きの主張です。for three reasons と数を予告しているので、First・Second・Third を目印に三つの理由を拾います。']),
+      Object.freeze([13, 'If … closed は、今の事実とちがう仮定です。「もっと遅くまで開いていれば、相手が見つかるだろう」という、この段落の本当の理由がここにあります。']),
+      Object.freeze([22, 'describes a fact but does not give a reason は「事実を述べているだけで、理由を示していない」。10文目を、開館時間を延ばすとよい理由が分かる文に直せばよいと読み取ります。']),
+    ]),
+    exam: '文を入れる設問は、入れる場所の前の文と後ろの文を両方読み、it や they が指すものと話の向きが合うかで選びます。トピックセンテンスを直す設問は、その段落の全部の文をまとめているかで決めます。',
+    roles: Object.freeze([[5, 'thesis'], [6, 'supporting'], [19, 'concluding'], [20, 'transition']]),
+    restates: Object.freeze([
+      Object.freeze([19, 5, '第5文の「週末にもっと長く開いているべきだ」という主張を、第19文で「週末の開館時間を変えるべきだ」と、結びで言い換えています。']),
+    ]),
+  }),
+  p_pre2plus_homework_views: Object.freeze({
+    lead: '5段落・27文で、3人の意見をくらべる文章です。段落ごとに「賛成・反対」「根拠」「どうしたいか」の三つを書き出し、最後の段落で同じ点とちがう点を確かめましょう。',
+    points: Object.freeze([
+      Object.freeze([10, 'admits that … で一部を認め、but の後ろの doubts that … で反対の理由を述べています。先生が宿題の量は多いほうがよいと考えている、と読まないように注意します。']),
+      Object.freeze([16, 'matters less than は「…ほど大切ではない」です。量より出す時期のほうが大切だ、という順に読みます。リー博士の意見の中心はここです。']),
+      Object.freeze([22, 'None of them … は「3人のうちのだれも〜ない」です。3人が同じ考えを持つのはこの点で、「3人とも賛成していること」を聞く設問の根拠になります。']),
+    ]),
+    exam: '「だれの意見か」を聞く設問は、選択肢の内容が本当でも、別の人の意見なら不正解です。選択肢ごとに、ハルカ・オカダ先生・リー博士のどの段落にあるかを確かめてから選びます。',
+    roles: Object.freeze([[3, 'supporting'], [10, 'supporting'], [16, 'supporting'], [21, 'concluding']]),
+    restates: Object.freeze([
+      Object.freeze([22, 10, '第10文の「宿題が多すぎるのは害になる」というオカダ先生の考えを、第22文で「生徒を眠らせないほど長い宿題に賛成する人は、1人もいない」と、3人に共通する考えとして言い換えています。']),
+    ]),
+  }),
   p_pre2_morning_market: Object.freeze({
     lead: '5段落・29文の説明文で、短い文が多い文章です。段落ごとのトピックセンテンスが話題の切りかわりを予告しているので、まずそこを読み、明るい面と苦労の面のどちらの段落かを分けながら進みます。',
     points: Object.freeze([

@@ -355,6 +355,7 @@ const QUANTITY_LEAD_MEANINGS = Object.freeze({
   'more than': '〜を超える',
   'less than': '〜に満たない',
   'fewer than': '〜より少ない',
+  'at least': '少なくとも〜',
 })
 
 function parseUnitType(spec) {
@@ -1261,7 +1262,7 @@ function validateUnit(unit, errors) {
   if (unit.base === '数量') {
     const lead = structureWords(rawText(unit.children)).slice(0, 2).join(' ').toLowerCase()
     if (!QUANTITY_LEAD_MEANINGS[lead]) {
-      errors.push(`数量の句「${unitText(unit)}」は more than・less than・fewer than で始めます`)
+      errors.push(`数量の句「${unitText(unit)}」は more than・less than・fewer than・at least で始めます`)
     }
   }
   if (unit.base === '前') {

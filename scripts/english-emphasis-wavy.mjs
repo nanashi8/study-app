@@ -133,6 +133,23 @@ const CHAT = '外:会話の発言で、文章の筆者の主張ではない'
 
 // 文を読んで、ふつうの判断から変えたもの。「長文id 文番号:言い方(#何個目)」→ 波（:波線の始まりの語）・外:理由
 const DECISIONS = {
+  // 2026-12-27 に足した級別の長文4本（requests/2026-12-27-university-exam-gaps.json）
+  'p_pre2_green_umbrella 13:not … but': STORY,
+  'p_pre2_green_umbrella 14:never': STORY,
+  'p_pre2_green_umbrella 15:only': STORY,
+  'p_2_river_day_messages 4:must': NOTICE,
+  'p_2_river_day_messages 7:must': NOTICE,
+  'p_2_river_day_messages 11:only': LIMIT,
+  'p_2_river_day_messages 12:must': OTHERS,
+  'p_2_river_day_messages 19:should': OTHERS,
+  'p_2_river_day_messages 28:should': NOTICE,
+  'p_pre2plus_library_draft 9:have to': FACT,
+  'p_pre2plus_library_draft 17:only': LIMIT,
+  'p_pre2plus_homework_views 1:should': IN_QUESTION,
+  'p_pre2plus_homework_views 8:really': WORD_INTENSIFIER,
+  'p_pre2plus_homework_views 14:must': OTHERS,
+  'p_pre2plus_homework_views 16:matters': OTHERS,
+  'p_pre2plus_homework_views 23:should': IN_QUESTION,
   'wt_3_tour_choice 4:it is important': CHAT,
   'wt_3_packages 47:should': CHAT,
   'p_4_library_event 7:need to': NOTICE,

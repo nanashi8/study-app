@@ -206,7 +206,8 @@ test('基礎長文50本の全段落：和訳OFF・ONとも、段落の間が空�
 })
 
 test('長文読解42本（語彙強化長文は全節）の全段落：和訳OFF・ONとも、段落の間が空き、段落の第1文が字下げされ、OFFは文が続けて流れる', async () => {
-  assert.equal(ALL_PASSAGES.length, 42)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(ALL_PASSAGES.length, 46)
   const before = problems.length
   let screens = 0
   for (const passage of ALL_PASSAGES) {

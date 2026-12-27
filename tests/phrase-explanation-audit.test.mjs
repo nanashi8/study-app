@@ -57,14 +57,15 @@ const substantiveLongIssueNames = [
 
 test('全長文・長い一文・文学の意味フレーズと内部SVOCMを監査する', () => {
   const audit = auditPhraseExplanations()
-  assert.equal(audit.reading.passageCount, 38)
-  assert.equal(audit.reading.sentenceCount, 990)
-  assert.equal(audit.reading.phraseCount, 6882)
-  assert.equal(audit.reading.meaningPhraseCount, 3122)
-  assert.equal(audit.reading.meaningMultiRoleCount, 2076)
-  assert.equal(audit.reading.grammarBlockCount, 2420)
-  assert.equal(audit.reading.correctionDecisionCount, 939)
-  assert.equal(audit.reading.appliedCorrectionCount, 939)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(audit.reading.passageCount, 42)
+  assert.equal(audit.reading.sentenceCount, 1099)
+  assert.equal(audit.reading.phraseCount, 7543 + 6)
+  assert.equal(audit.reading.meaningPhraseCount, 3393)
+  assert.equal(audit.reading.meaningMultiRoleCount, 2284 + 2)
+  assert.equal(audit.reading.grammarBlockCount, 2683)
+  assert.equal(audit.reading.correctionDecisionCount, 970 + 11)
+  assert.equal(audit.reading.appliedCorrectionCount, 970 + 11)
   assert.deepEqual(audit.reading.connectorClosureReview, {
     candidateCount: 147,
     backReferenceCount: 63,
@@ -99,11 +100,11 @@ test('全規則と全文を監査確認済みにし、台帳外変更は別状�
   assert.equal(audit.rules.total, 17)
   assert.equal(audit.rules.confirmed, 17)
   assert.equal(audit.rules.reviewNeeded, 0)
-  assert.equal(audit.reading.manuallyReviewedSentenceCount, 990)
+  assert.equal(audit.reading.manuallyReviewedSentenceCount, 1099)
   assert.equal(audit.longSentences.manuallyReviewedSentenceCount, 33)
-  assert.equal(audit.reading.confirmedSentenceCount, 990)
+  assert.equal(audit.reading.confirmedSentenceCount, 1099)
   assert.equal(audit.longSentences.confirmedSentenceCount, 33)
-  assert.equal(audit.reading.confirmedPhraseCount, 6882)
+  assert.equal(audit.reading.confirmedPhraseCount, 7543 + 6)
   assert.equal(audit.longSentences.confirmedPhraseCount, 236)
   assert.equal(audit.reading.issues.unreviewedSentences.length, 0)
   assert.equal(audit.longSentences.issues.unreviewedGuides.length, 0)
@@ -120,11 +121,11 @@ test('全規則と全文を監査確認済みにし、台帳外変更は別状�
 })
 
 test('明示台帳外の新規文と、既存文のJA・role・文法ブロック変更はreview-neededへ戻る', () => {
-  assert.equal(Object.keys(READING_MANUAL_REVIEW_LEDGER).length, 990)
+  assert.equal(Object.keys(READING_MANUAL_REVIEW_LEDGER).length, 1099)
   assert.equal(
     Object.values(READING_MANUAL_BLOCK_FINGERPRINTS)
       .reduce((total, fingerprints) => total + fingerprints.length, 0),
-    990,
+    1099,
   )
   assert.ok(Object.values(READING_MANUAL_REVIEW_LEDGER)
     .every((evidence) => evidence.blockFingerprint))

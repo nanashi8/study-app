@@ -39,7 +39,7 @@ const freePort = () => new Promise((resolve, reject) => {
   })
 })
 
-test('entry-title-tap: 全92本のカードの上を押すと、その長文が②語句の段で開く。カードにジャンル名・語数と2つのボタンがある', { timeout: 300_000 }, async () => {
+test('entry-title-tap: 全96本のカードの上を押すと、その長文が②語句の段で開く。カードにジャンル名・語数と2つのボタンがある', { timeout: 300_000 }, async () => {
   const { createServer } = await import('vite')
   const { chromium } = await import('playwright')
   const { ALL_PASSAGES } = await import('../src/data/passages.js')
@@ -107,7 +107,7 @@ test('entry-title-tap: 全92本のカードの上を押すと、その長文が�
       }
     }
     assert.deepEqual(problems, [])
-    assert.equal(opened, 92)
+    assert.equal(opened, 92 + 4)
   } finally {
     await browser.close()
     await vite.close()

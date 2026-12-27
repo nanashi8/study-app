@@ -33,7 +33,7 @@ const guides = texts.map((text) => ({ text, guide: guideOf(text) }))
 test('①準備のある英語の長文は 受験長文・ロングリーディング42本・基礎長文50本・名作の英語7作品の99本', () => {
   const kinds = {}
   for (const text of texts) kinds[text.kind] = (kinds[text.kind] ?? 0) + 1
-  assert.deepEqual(kinds, { passage: 42, basic: 50, literature: 7 })
+  assert.deepEqual(kinds, { passage: 46, basic: 50, literature: 7 })
 })
 
 test('①準備を描く3つの部品と名作の英語の①が、記号の見方を出して④文型へ進める', () => {

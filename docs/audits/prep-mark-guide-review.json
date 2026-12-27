@@ -23,14 +23,14 @@
     "物語風の説明文（p_2_factory_museum・p_2_injury_free_practice・p_pre2_school_radio など）の出来事の文は、段落の出来事の要約として残す"
   ],
   "explanations": "385c6b5db99386e1",
-  "examples": "9a9adad18f90ae76",
-  "keySentences": "3f8900cdf985df6c",
+  "examples": "51671195e346bb5d",
+  "keySentences": "8bfe04505804f853",
   "counts": {
     "kinds": 10,
     "steps": 7,
-    "examples": 571,
-    "notes": 285,
-    "paragraphs": 463,
-    "keySentences": 438
+    "examples": 593,
+    "notes": 298,
+    "paragraphs": 475,
+    "keySentences": 444
   }
 }

@@ -28,7 +28,7 @@ const examQuestions = () => [
 
 test('試験の形の917問は、文頭の語と文末の記号をカードの外に出し、3〜8語だけを並べる', () => {
   const questions = examQuestions()
-  assert.equal(questions.length, 917)
+  assert.equal(questions.length, 917 + 4)
   const tooLong = []
   for (const question of questions) {
     const words = writingWordTokens(question.answer).map((token) => token.word)

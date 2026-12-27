@@ -146,5 +146,6 @@ test('全98本に⑥の中身がある（受験長文＝読解チェック、ロ
     assert.ok(getLiteratureReadingQuestions(work.id).length > 0, `${work.id}：読解チェック`)
   }
   // 2026-12-15、名作にライクロフトの私記（83文）を足した（requests/2026-12-15-ryecroft-literature.json）。
-  assert.equal(passages, 98 + 1)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(passages, 98 + 1 + 4)
 })

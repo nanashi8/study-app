@@ -19,7 +19,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 const TEXTS = (await englishReadingTextsWithAnalyses()).filter((text) => text.kind !== 'writing')
 
 test('英語の長文の全部（99本）に、文章の種類のジャンル名が1つある', () => {
-  assert.equal(TEXTS.length, 99)
+  assert.equal(TEXTS.length, 99 + 4)
   const counts = {}
   for (const text of TEXTS) {
     const genre = readingGenreFor(text.id, text.passage)
@@ -32,11 +32,11 @@ test('英語の長文の全部（99本）に、文章の種類のジャンル名
     assert.ok(BASIC_READING_KINDS[text.passage.kind], `${text.id}：種類 ${text.passage.kind}`)
     assert.equal(PASSAGE_GENRES[text.id], undefined, `${text.id}：表と種類の二重`)
   }
-  assert.equal(Object.values(counts).reduce((sum, count) => sum + count, 0), 99)
+  assert.equal(Object.values(counts).reduce((sum, count) => sum + count, 0), 103)
 })
 
 test('読解の要点の項目の99本は、ジャンル名と、本文の数え方どおりの語数を持つ', () => {
-  assert.equal(READING_KEY_POINT_ITEMS.length, 99)
+  assert.equal(READING_KEY_POINT_ITEMS.length, 99 + 4)
   for (const item of READING_KEY_POINT_ITEMS) {
     const text = TEXTS.find((entry) => entry.id === item.id)
     assert.equal(item.genre, readingGenreFor(item.id, text.passage), item.id)

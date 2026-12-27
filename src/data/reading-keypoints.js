@@ -67,6 +67,18 @@ export const READING_KEYPOINTS = Object.freeze({
   // 受験長文 p_pre2_pond_comeback
   "Their teacher explained that a damaged habitat needs several seasons to become stable.": point("infinitive-role", "to become stable は needs several seasons につながり、「落ち着くまでに」いくつもの季節がいる、という目的・程度を表しています。"),
   "The students say that it is much harder to protect a habitat than to damage one.": point("comparison-pairs", "it は形式主語で、中身は to protect a habitat です。比べている相手は than の後ろの to damage one で、one は habitat の繰り返しを避けた語です。"),
+  // 受験長文 p_pre2_green_umbrella
+  "After a week, she felt too embarrassed to visit the shop.": point("infinitive-role", "too … to visit は「…すぎて訪ねられない」です。to visit は embarrassed の程度を表し、店に行かなかったことが分かります。"),
+  "He asked her to lend it to someone who needed it.": point("relative-clause", "someone who needed it の who の節は、どんな人かを説明しています。it は傘で、「傘を必要としている人」と読みます。"),
+  // 受験長文 p_2_river_day_messages
+  "Sota is too young for Group A, and the smallest boots at the house are too big for him.": point("main-clause-skeleton", "and が二つの文を結んでいます。後ろの文の主語は the smallest boots at the house までで、動詞は are です。too big for him は「彼には大きすぎる」です。"),
+  "Group C will begin one hour earlier because more people will need lunch.": point("cause-result", "because の後ろが、1時間早く始める理由です。need は動詞で、「より多くの人が昼食を必要とする」と読みます。"),
+  // 受験長文 p_pre2plus_library_draft
+  "According to comment 2, the opening sentence about elderly people describes a fact but does not give a reason.": point("contrast-concession", "but は describes と does not give を結んでいます。「事実を述べている、しかし理由は示していない」と、足りないものは but の後ろにあります。"),
+  "A strong ending helps readers remember the evidence they have just read.": point("infinitive-role", "help readers remember は help＋人＋動詞の原形で「読み手が思い出すのを助ける」です。the evidence の後ろの they have just read は「読んだばかりの」です。"),
+  // 受験長文 p_pre2plus_homework_views
+  "Strong students continued to do it, while many of those who needed practice stopped.": point("relative-clause", "many of those who needed practice は「練習が必要な生徒の多く」で、ここまでが while の後ろの主語です。動詞は stopped です。"),
+  "She recommends a shared calendar that prevents heavy tasks from falling on the same night.": point("infinitive-role", "that の節は calendar を説明しています。prevents A from falling は「A が重なるのを防ぐ」で、A は heavy tasks です。"),
   // 受験長文 p_pre2_morning_market
   "A survey last year showed that a high percentage of visitors welcomed this contact.": point("that-diagnosis", "showed that … は、調査がわかったことを言う that の節です。節の主語は a high percentage of visitors までで、動詞は welcomed です。"),
   "They explain that a market brings people together, and goods come second.": point("parallel-shape", "and は that の節の中の二つの文を結んでいます。「市場は人々を集める」と「品物は二の次だ」の両方が、彼らの説明の中身です。"),

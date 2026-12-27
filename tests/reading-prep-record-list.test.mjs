@@ -13,7 +13,8 @@ const contentById = new Map(LEARNING_CONTENTS.map((content) => [content.id, cont
 const prepSource = readFileSync(new URL('../src/screens/ReadingPrep.jsx', import.meta.url), 'utf8')
 
 test('長文42本の準備は、必須語彙も熟語・表現も既存SRSへ記録できる', () => {
-  assert.equal(ALL_PASSAGES.length, 42)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(ALL_PASSAGES.length, 46)
 
   let words = 0
   let caseWords = 0
@@ -43,9 +44,9 @@ test('長文42本の準備は、必須語彙も熟語・表現も既存SRSへ記
   // 本文に出る熟語47件を足し、本文の形と合わない熟語を入れ替えた（requests/2026-10-09-reading-prep-alignment.json）。
   // 2026-12-18、英和辞書の抜けを見出し語にして、cannot が準備の語に入った（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼で d〜h を足し、distortion・diagnostic が準備の語に入った。
-  assert.equal(words, 1_725 + 2)
+  assert.equal(words, 1_725 + 2 + 126)
   assert.equal(caseWords, 1_484)
-  assert.equal(phrases, 251)
+  assert.equal(phrases, 251 + 16)
 })
 
 test('長文ごとの固有表現も、教材母集団になくても一覧の行になる', () => {

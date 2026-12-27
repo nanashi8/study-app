@@ -57,7 +57,7 @@ test('prep-phrases-match: 準備の熟語・表現はすべて本文の文で使
   const result = prepPhraseGap()
   assert.deepEqual(result.problems, [])
   assert.deepEqual(result.stale, [])
-  assert.equal(result.count, 251)
+  assert.equal(result.count, 267)
 })
 
 test('passage-phrases-covered: 本文に出る熟語・構文（長文の級以上）は準備で学べる', () => {
@@ -78,5 +78,6 @@ test('prep-overview-matches-text: あらすじ・テーマ・読解ポイント�
   const result = overviewGap()
   assert.deepEqual(result.problems, [])
   assert.deepEqual(result.stale, [])
-  assert.equal(result.passages, 42)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(result.passages, 46)
 })

@@ -16,6 +16,13 @@
    "format": "理由を選ぶ・できごとを起きた順に並べる",
    "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017558.pdf&n=2026_ol_10_reading.pdf"
   },
+  "ct-r4": {
+   "name": "大学入学共通テスト 本試験 英語（リーディング）",
+   "year": "2026年度",
+   "part": "第4問",
+   "format": "先生の助言に合わせて、下書きに足す語句や文・置きかえる文を選ぶ",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017558.pdf&n=2026_ol_10_reading.pdf"
+  },
   "ct-r5": {
    "name": "大学入学共通テスト 本試験 英語（リーディング）",
    "year": "2026年度",
@@ -536,6 +543,46 @@
   "listen_pre1_30": {
    "exam": "ct-l4a",
    "format": "手順の聞き取り"
+  },
+  "p_pre2_green_umbrella#5": {
+   "exam": "ct-r3",
+   "format": "できごとの順"
+  },
+  "p_pre2_green_umbrella#6": {
+   "exam": "ct-r8",
+   "format": "考えの変化"
+  },
+  "p_2_river_day_messages#6": {
+   "exam": "ct-r2",
+   "format": "文書を突き合わせる"
+  },
+  "p_2_river_day_messages#7": {
+   "exam": "ct-r2",
+   "format": "文書を突き合わせる"
+  },
+  "p_pre2plus_library_draft#4": {
+   "exam": "ct-r4",
+   "format": "下書きに文を入れる"
+  },
+  "p_pre2plus_library_draft#5": {
+   "exam": "ct-r4",
+   "format": "下書きの文を直す"
+  },
+  "p_pre2plus_library_draft#6": {
+   "exam": "ct-r4",
+   "format": "接続語を入れる"
+  },
+  "p_pre2plus_library_draft#7": {
+   "exam": "ct-r4",
+   "format": "結びを直す"
+  },
+  "p_pre2plus_homework_views#6": {
+   "exam": "ct-r8",
+   "format": "意見の一致点"
+  },
+  "p_pre2plus_homework_views#7": {
+   "exam": "ct-r8",
+   "format": "意見を支える人を選ぶ"
   }
  },
  "notCredited": {
@@ -544,6 +591,6 @@
    "listen_pre2_22",
    "listen_pre2_23"
   ],
-  "why": "応答を選ぶ形は、調べた入試になかった。段の作り（応答選択）に合わせて書いたので、参考の名前を付けない"
+  "why": "応答を選ぶ形は、調べた大学入試になかった（2026-12-27 に神田外語大・中央大学高校の台本も開いた。立命館守山中学校の中学入試にはあるが、段が合わない）。段の作り（応答選択）に合わせて書いたので、参考の名前を付けない"
  }
 }

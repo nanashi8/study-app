@@ -24,6 +24,10 @@ export const READING_QUESTION_TRANSLATIONS = Object.freeze(Object.fromEntries(
 // 設問・選択肢の英語原文を人手で和訳確認した時点の fingerprint。
 // 原文追加・順序変更・文言変更時に、和訳を再確認せず古い対応を流用させない。
 export const READING_QUESTION_TRANSLATION_REVIEW_LEDGER = Object.freeze({
+  p_pre2_green_umbrella: '4bd479c3',
+  p_2_river_day_messages: '4a3565d4',
+  p_pre2plus_library_draft: '4dc7b07e',
+  p_pre2plus_homework_views: 'fdd9e70d',
   p_pre2_pond_comeback: 'a4cec214',
   p_pre2_morning_market: 'be0e4d32',
   p_2_injury_free_practice: '53d3525e',

@@ -3,8 +3,8 @@
   "request": "requests/2026-12-08-word-order-unique-answer.json",
   "method": "試験の形（文法・長文の練習・英作文（文法別）の591問）は入試の整序と同じく文の一部だけを並べる。文頭の語と文末の記号はカードの外。並べる部分を1問ずつ読んで決め、その部分で同じ意味の正しい並びが1つに決まるかを判定した。テーマ別英作文は 2026-12-12 に構成・書き出し・内容を選ぶ形へ作り直し（requests/2026-12-12-writing-compose-choices.json）、内容 × 書き出し・表現ごとの区切り1008文を語句カードの並びで読んで判定した（form: cards）。前の台帳で読んだ文と同じ並べる部分（497文）は判定を引き継ぎ、新しい文は1文ずつ読み直した。先頭のカードは選んだ書き出しで置いた状態から始まり、文を終える区切りは最後のカードに「.」が付く。",
   "counts": {
-    "all": 1925,
-    "span": 917,
+    "all": 1929,
+    "span": 921,
     "cards": 1008,
     "alternatives": 101
   },
@@ -9086,6 +9086,54 @@
       "before": "A road",
       "target": "that is built this year will be repaired,",
       "after": "widened, and eventually replaced by people who have not yet been born.",
+      "verdict": "unique",
+      "alternatives": [],
+      "note": "10語以上の文なので、文法の要点を含む部分を1問ずつ選んで並べる。この部分で同じ意味の正しい並びは1つに決まる。"
+    },
+    {
+      "id": "rp_green_order_01",
+      "source": "長文の練習の並び替え",
+      "sentence": "Her heart sank, but the lights inside were still on.",
+      "form": "span",
+      "before": "Her heart",
+      "target": "sank, but the lights inside were",
+      "after": "still on.",
+      "verdict": "unique",
+      "alternatives": [],
+      "note": "10語以上の文なので、文法の要点を含む部分を1問ずつ選んで並べる。この部分で同じ意味の正しい並びは1つに決まる。"
+    },
+    {
+      "id": "rp_river_order_01",
+      "source": "長文の練習の並び替え",
+      "sentence": "Heavy rain had raised the level of the river, so the plan had changed.",
+      "form": "span",
+      "before": "Heavy rain had",
+      "target": "raised the level of the river, so",
+      "after": "the plan had changed.",
+      "verdict": "unique",
+      "alternatives": [],
+      "note": "10語以上の文なので、文法の要点を含む部分を1問ずつ選んで並べる。この部分で同じ意味の正しい並びは1つに決まる。"
+    },
+    {
+      "id": "rp_draft_order_01",
+      "source": "長文の練習の並び替え",
+      "sentence": "I believe that our town library should stay open longer on weekends for three reasons.",
+      "form": "span",
+      "before": "I believe that",
+      "target": "our town library should stay open longer",
+      "after": "on weekends for three reasons.",
+      "verdict": "unique",
+      "alternatives": [],
+      "note": "10語以上の文なので、文法の要点を含む部分を1問ずつ選んで並べる。この部分で同じ意味の正しい並びは1つに決まる。"
+    },
+    {
+      "id": "rp_views_order_01",
+      "source": "長文の練習の並び替え",
+      "sentence": "She points out that the amount of homework matters less than its timing.",
+      "form": "span",
+      "before": "She points out that",
+      "target": "the amount of homework matters less than",
+      "after": "its timing.",
       "verdict": "unique",
       "alternatives": [],
       "note": "10語以上の文なので、文法の要点を含む部分を1問ずつ選んで並べる。この部分で同じ意味の正しい並びは1つに決まる。"
@@ -31145,5 +31193,5 @@
     }
   ],
   "rewritten": "2026-12-26：テーマ別英作文の部品を自分の文に書き直し（requests/2026-12-26-copyright-and-exam-credit.json）、変わった99文を語句カードの並びで読み直した。",
-  "added": "2026-12-26：入試をもとにした文法の並び替え254問を1問ずつ読んで足した（requests/2026-12-26-grammar-exam-questions.json）。 2026-12-27：大学入試をもとにした文法の並び替え71問を1問ずつ読んで足した（requests/2026-12-27-university-exam-expand.json）。"
+  "added": "2026-12-26：入試をもとにした文法の並び替え254問を1問ずつ読んで足した（requests/2026-12-26-grammar-exam-questions.json）。 2026-12-27：大学入試をもとにした文法の並び替え71問を1問ずつ読んで足した（requests/2026-12-27-university-exam-expand.json）。 2026-12-27：大学入試の新しい形の長文4本の並び替え4問を読んで足した（requests/2026-12-27-university-exam-gaps.json）。"
 }

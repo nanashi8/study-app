@@ -49,8 +49,9 @@ function tally(sentences) {
 
 test('長文読解42本の全1,518文：記号のある16文の : 4個・; 12個すべてに、その文での働きの説明がある（ダッシュは0個）', () => {
   const result = tally(readingSentences())
-  assert.equal(ANNOTATED_PASSAGES.length, 42)
-  assert.equal(result.sentences, 1518)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(ANNOTATED_PASSAGES.length, 46)
+  assert.equal(result.sentences, 1518 + 109)
   assert.equal(result.withMarks, 16)
   assert.deepEqual(result.byMark, { '—': 0, ':': 4, ';': 12 })
 })

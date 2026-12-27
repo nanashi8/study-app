@@ -25,11 +25,11 @@ test('長文38本と技能練習114問は、分野・3形式・読解ルール�
   assert.equal(audit.currentAffairsPassageCount, 8)
   assert.deepEqual(Object.values(audit.currentAffairsDomainCounts), [2, 2, 2, 2])
   assert.ok(audit.existingReadingVocabOccurrenceCount / audit.readingVocabOccurrenceCount >= 0.9)
-  assert.equal(audit.readingPracticeQuestionCount, 114)
+  assert.equal(audit.readingPracticeQuestionCount, 114 + 12)
   assert.deepEqual(audit.readingPracticeTypeCounts, {
-    grammar: 38,
-    usage: 38,
-    'word-order': 38,
+    grammar: 42,
+    usage: 42,
+    'word-order': 42,
   })
   assert.ok(audit.readingRuleCount >= 10)
 })
@@ -59,7 +59,7 @@ test('並び替えは完成文選択ではなく、全問で直接押せる単�
     ...GRAMMAR_FORMAT_EXPANSION.filter((item) => grammarQuestionType(item) === 'word-order'),
     ...GRAMMAR_UNIT_FORMATS.filter((item) => grammarQuestionType(item) === 'word-order'),
   ]
-  assert.equal(orderItems.length, 420)
+  assert.equal(orderItems.length, 420 + 4)
   for (const item of orderItems) {
     const tokens = writingWordTokens(item.answer)
     const shuffled = shuffledWritingTokens(item.answer, item.id)

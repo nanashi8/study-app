@@ -282,6 +282,24 @@
       "¶6:32:Simple language is not a service for foreign residents alone.",
       "¶7:38:They argue that real safety grows from contact between people in ordinary times."
     ],
+    "p_pre2_green_umbrella": "外:物語の文章で、評論ではない",
+    "p_2_river_day_messages": "外:お知らせ・案内の文章で、評論ではない",
+    "p_pre2plus_library_draft": [
+      "¶1:外:話題を出す導入（問いかけ・背景）で、要旨の文がない",
+      "¶2:5:I believe that our town library should stay open longer on weekends for three reasons.",
+      "¶3:6:First, longer hours would give students a quiet place to study.",
+      "¶4:13:If the building closed later, more people like her would find company.",
+      "¶5:14:Third, longer hours need not cost much money.",
+      "¶6:19:In conclusion, our town library should change its weekend hours.",
+      "¶7:外:事柄を並べる段落で、まとめる文がない"
+    ],
+    "p_pre2plus_homework_views": [
+      "¶1:外:話題を出す導入（問いかけ・背景）で、要旨の文がない",
+      "¶2:外:ほかの人の考えを紹介する段落で、筆者の主張・要旨の文がない",
+      "¶3:外:ほかの人の考えを紹介する段落で、筆者の主張・要旨の文がない",
+      "¶4:外:ほかの人の考えを紹介する段落で、筆者の主張・要旨の文がない",
+      "¶5:21:The three writers seem divided, yet they share some ideas."
+    ],
     "p_ext_1000_civic_decisions": [
       "¶1:3:Representation is therefore a practice rather than a title.",
       "¶2:6:None of these steps replaces the duty to explain the decision to the constituency that granted the power.",

@@ -21,9 +21,9 @@ const TEXTS = (await englishReadingTextsWithAnalyses()).filter((text) => text.ki
 const SENTENCES = englishReadingSentences()
 
 test('英語の長文の全部（99本）に読解の要点の項目があり、種類ごとの数が合う', () => {
-  assert.equal(TEXTS.length, 99)
+  assert.equal(TEXTS.length, 99 + 4)
   const byKind = Object.groupBy(TEXTS, (text) => text.kind)
-  assert.deepEqual(Object.fromEntries(Object.entries(byKind).map(([kind, list]) => [kind, list.length])), { passage: 42, basic: 50, literature: 7 })
+  assert.deepEqual(Object.fromEntries(Object.entries(byKind).map(([kind, list]) => [kind, list.length])), { passage: 46, basic: 50, literature: 7 })
   assert.deepEqual(READING_KEY_POINT_ITEMS.map((item) => item.id).sort(), TEXTS.map((text) => text.id).sort())
   for (const text of TEXTS) {
     const item = READING_KEY_POINT_ITEMS.find((entry) => entry.id === text.id)

@@ -82,7 +82,8 @@ test('「答え合わせ」のボタンを置かず、選んだ問題をその�
 })
 
 test('受験長文38本・ロングリーディング4本の読解チェック：1問選ぶたびにその問題だけ答え合わせし、全問で記録する', { timeout: 900_000 }, async () => {
-  assert.equal(ALL_PASSAGES.length, 42)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(ALL_PASSAGES.length, 46)
   let questions = 0
   for (const passage of ALL_PASSAGES) {
     // ロングリーディングの読解チェックは最後の節の⑥。

@@ -25,8 +25,9 @@ test('全98本・全2,753文に、キーポイントを載せるかの判断が�
   const all = englishReadingSentences()
   const rows = reviewRows()
   // 2026-12-15、名作に『ヘンリー・ライクロフトの私記』（83文）を足して 99本・2,836文（requests/2026-12-15-ryecroft-literature.json）。
-  assert.equal(Object.keys(all).length, 98 + 1)
-  assert.equal(rows.length, 2753 + 83)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(Object.keys(all).length, 98 + 1 + 4)
+  assert.equal(rows.length, 2753 + 83 + 109)
   const expected = Object.entries(all).flatMap(([id, list]) => list.map((_, index) => `${id}#${index + 1}`))
   assert.deepEqual(rows.map((row) => `${row.id}#${row.number}`), expected)
   for (const row of rows) {
@@ -65,5 +66,5 @@ test('1本につき特に読み違えやすい数文（10文に1〜2文、5級�
   assert.deepEqual(problems, [])
   // 2026-12-15、ライクロフトの私記の83文のうち読み違えやすい14文に載せた（requests/2026-12-15-ryecroft-literature.json）。
   // 2026-12-18、読解の要点のため、キーポイントが1つもなかった5級・4級の21本に1文ずつ足した（requests/2026-12-18-reading-key-points.json）。
-  assert.equal(Object.keys(READING_KEYPOINTS).length, 291 + 14 + 21)
+  assert.equal(Object.keys(READING_KEYPOINTS).length, 291 + 14 + 21 + 8)
 })

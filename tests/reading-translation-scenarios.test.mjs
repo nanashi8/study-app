@@ -171,12 +171,13 @@ test('全長文・全文・全ブロックに講師監修の語順訳シナリ�
     phrasePairCount,
   )
   assert.ok(explicitSequenceCount > blockCount / 2, '大半のブロックで前へ進む意味単位が明示されていない')
-  assert.equal(PASSAGES.length, 38, '全38長文を対象にする')
-  assert.equal(sentenceCount, 990, '全990文を対象にする')
-  assert.equal(blockCount, 2420, '全2,415文法ブロックを対象にする')
-  assert.equal(phrasePairCount, 6882, '全6,869ブロック内役割単位を英語フレーズと直訳の組にする')
-  assert.equal(meaningPhraseCount, 3122, '全3,122件の学習者向け意味フレーズを対象にする')
-  assert.equal(meaningMultiRoleCount, 2076, 'SVOCMを内部に複数含む2,081件も一つの意味フレーズとして保つ')
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(PASSAGES.length, 42, '全42長文を対象にする')
+  assert.equal(sentenceCount, 1099, '全1,099文を対象にする')
+  assert.equal(blockCount, 2683, '全2,683文法ブロックを対象にする')
+  assert.equal(phrasePairCount, 7543 + 6, '全7,543ブロック内役割単位を英語フレーズと直訳の組にする')
+  assert.equal(meaningPhraseCount, 3122 + 271, '全3,122件の学習者向け意味フレーズを対象にする')
+  assert.equal(meaningMultiRoleCount, 2076 + 210, 'SVOCMを内部に複数含む2,081件も一つの意味フレーズとして保つ')
 })
 
 test('基準例は英語の語順どおり、動作・行き先・手段・時を丁寧に読める', () => {
@@ -310,7 +311,7 @@ test('長文画面は語句ごとの直訳を英語の真下に出し、講師�
   assert.doesNotMatch(source, /前から読むフレーズ解説/)
 })
 
-test('長文990文は上段と文法解説で同一説明を二重表示しない', () => {
+test('長文1,099文は上段と文法解説で同一説明を二重表示しない', () => {
   let sentenceCount = 0
   let phraseCount = 0
   for (const passage of PASSAGES) {
@@ -330,11 +331,11 @@ test('長文990文は上段と文法解説で同一説明を二重表示しな�
       )
     }
   }
-  assert.equal(sentenceCount, 990)
-  assert.equal(phraseCount, 3122)
+  assert.equal(sentenceCount, 1099)
+  assert.equal(phraseCount, 3122 + 271)
 })
 
-test('長文2420ブロックは読解手順と文法説明を役割分担し、意味の重複も抑える', () => {
+test('長文2,683ブロックは読解手順と文法説明を役割分担し、意味の重複も抑える', () => {
   const bigrams = (value) => {
     const normalized = String(value ?? '')
       .replace(/[\s、。・「」（）()／→：:=A-Za-z0-9＋+\-]/g, '')
@@ -367,5 +368,5 @@ test('長文2420ブロックは読解手順と文法説明を役割分担し、�
       }
     }
   }
-  assert.equal(blockCount, 2420)
+  assert.equal(blockCount, 2683)
 })

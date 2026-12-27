@@ -12,7 +12,7 @@ export const CHOICE_ONLY_REVIEW_SENTENCE =
   'People often describe choice as if it begins only when a person consciously compares several options.'
 
 // only は置かれた場所によって、焦点を示すM、not onlyの接続、
-// または名詞句内部の「唯一の」になります。現在の本文全23出現を
+// または名詞句内部の「唯一の」になります。現在の本文全26出現を
 // 一文ずつ確認した正解表に固定し、新規出現は未監査のまま通さない。
 export const READING_ONLY_ROLE_REVIEWS = Object.freeze([
   ['Sometimes a product is badly damaged, but in other cases only a small part has stopped working.', 'M'],
@@ -38,6 +38,9 @@ export const READING_ONLY_ROLE_REVIEWS = Object.freeze([
   ['The village then tested a small bus that comes only when someone books it.', 'M'],
   ['Most jobs consist of many tasks, and only some of them can be automated well.', 'M'],
   ['Students who only learn to produce text that a machine can also produce are poorly prepared.', 'M'],
+  ['She had thought only about her own shame.', 'M'],
+  ['Her younger brother Sota also hopes to come, but he is only ten.', 'M'],
+  ['Its total costs rose by only three percent.', 'M'],
 ].map(([sentence, role]) => Object.freeze({ sentence, role })))
 
 export const CHOICE_ONLY_EXPECTED_ROLE_PARTS = Object.freeze([
@@ -63,20 +66,20 @@ const FOCUS_EXPLANATION = /(?:限定|だけ|のみ|唯一|一つ目|対照|呼�
 // only と同じ誤分類を起こしやすい焦点・頻度・様態副詞について、
 // 本文全件を手で確認した時点の語別母数と許容される下線境界を固定する。
 export const READING_FOCUS_ROLE_EXPECTED_COUNTS = Object.freeze({
-  also: 79,
-  always: 5,
+  also: 82,
+  always: 6,
   consciously: 1,
-  even: 16,
+  even: 19,
   merely: 7,
-  never: 4,
-  often: 27,
-  only: 23,
+  never: 5,
+  often: 28,
+  only: 26,
   simply: 12,
 })
 
-export const READING_FOCUS_ROLE_EXPECTED_OCCURRENCE_COUNT = 174
-export const READING_FOCUS_ROLE_EXPECTED_CORRECTION_COUNT = 74
-export const READING_FOCUS_ROLE_EXPECTED_SENTENCE_COUNT = 158
+export const READING_FOCUS_ROLE_EXPECTED_OCCURRENCE_COUNT = 186
+export const READING_FOCUS_ROLE_EXPECTED_CORRECTION_COUNT = 81
+export const READING_FOCUS_ROLE_EXPECTED_SENTENCE_COUNT = 169
 export const READING_FOCUS_ROLE_EXPECTED_REVIEW_FINGERPRINT_COUNT = 134
 
 const FOCUS_CARRIER_REVIEWS = Object.freeze({

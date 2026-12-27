@@ -125,6 +125,8 @@ const PHRASES = [
 export const REF_WORDS = new Set(['this', 'that', 'these', 'those', 'such', 'it', 'its', 'they', 'them', 'their', 'former', 'latter'])
 export const SEQ_WORDS = new Set(['first', 'firstly', 'second', 'secondly', 'third', 'thirdly', 'finally', 'lastly', 'one', 'another', 'others'])
 
+const TIME_UNITS = /^(?:second|minute|hour|day|morning|afternoon|evening|night|week|month|year)$/
+const WEEKDAYS = /^(?:mon|tues|wednes|thurs|fri|satur|sun)day$/
 // 指示語と並べる語を探す。返すのは語の番号 → 'ref'
 export function findReferenceWords(words) {
   const found = new Map()
@@ -143,6 +145,8 @@ export function findReferenceWords(words) {
       }
       if ((n === 'it' || n === 'its') && rn && /^仮/.test(rn.role)) continue // 形式主語・形式目的語の it
       if (n === 'such' && next === 'as') continue // such as は例のつなぎの語
+      // it rained hard（天候の it）は、前の何かを指さない（2026-12-27）
+      if (n === 'it' && /^(?:rain|snow)(?:s|ed)?$/.test(next)) continue
       if ((n === 'former' || n === 'latter') && prev !== 'the') continue
       found.set(k, 'ref')
     } else if (SEQ_WORDS.has(n)) {
@@ -157,6 +161,9 @@ export function findReferenceWords(words) {
       if (n === 'one' && prev === 'from' && words.slice(k + 1, k + 6).some((x, i, list) => norm(x.t) === 'to' && /^another/.test(norm(list[i + 1]?.t ?? '')))) continue
       if (n === 'another' && prev === 'to' && words.slice(Math.max(0, k - 6), k).some((x, i, list) => norm(x.t) === 'from' && norm(list[i + 1]?.t ?? '') === 'one')) continue
       if (n === 'one' && ['if', 'when'].includes(prev)) continue
+      // One evening（ある晩）・one hour earlier（1時間）・the third Sunday in May（第3日曜日）は時の数・日付で、並べる語ではない（2026-12-27）
+      if (n === 'one' && TIME_UNITS.test(next)) continue
+      if (/^(?:first|second|third)$/.test(n) && WEEKDAYS.test(next)) continue
       if (n === 'first' && prev === 'the' && next === 'freshness') continue
       // at first（最初は）・in the first place（そもそも）・for the first time（初めて）は熟語で、並べる語ではない（2026-12-17 講師の目の監査）
       if (n === 'first' && prev === 'at') continue

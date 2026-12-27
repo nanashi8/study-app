@@ -1,5 +1,5 @@
 // 読解チェックの英文の質問には、答える前から真下に和訳を出す（2026-12-17 の依頼）。
-// 母集団：英語の長文 全42本・243問、英語の名作 全7作品・21問。
+// 母集団：英語の長文 全46本・270問、英語の名作 全7作品・21問。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -11,7 +11,7 @@ import { LITERATURE_READING_QUESTIONS, LITERATURE_QUESTION_PROMPT_JA } from '../
 const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const japanese = /[ぁ-んァ-ヶ一-龠]/u
 
-test('英語の長文42本・243問の英文の質問すべてに和訳がある', () => {
+test('英語の長文46本・270問の英文の質問すべてに和訳がある', () => {
   let count = 0
   for (const passage of ALL_PASSAGES) {
     getReadingQuestions(passage.id).forEach((question, index) => {
@@ -22,9 +22,10 @@ test('英語の長文42本・243問の英文の質問すべてに和訳がある
       count += 1
     })
   }
-  assert.equal(ALL_PASSAGES.length, 42)
+  // 2026-12-27、級別の長文を4本・109文足した（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(ALL_PASSAGES.length, 46)
   // 2026-12-27、大学入試の段（準2級〜1級）に、入試の問われ方をもとにした長文の設問60問を足した（requests/2026-12-27-university-exam-expand.json）。
-  assert.equal(count, 243)
+  assert.equal(count, 270)
 })
 
 test('英語の名作7作品・21問の英文の質問すべてに和訳がある', () => {

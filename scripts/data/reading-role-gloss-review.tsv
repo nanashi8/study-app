@@ -5586,3 +5586,155 @@ writing:wt_1_business_npo	4	12,13,14	do not write	否	書いてはいけない	f
 writing:wt_1_business_npo	4	4,5	the two	定冠	2つ	ff98ac5711
 writing:wt_1_business_npo	4	6,7	a business	不冠	事業	ff98ac5711
 writing:wt_1_business_npo	4	9,10	an npo	不冠	NPO	ff98ac5711
+p_pre2_green_umbrella	1	2,3,4	the last bus	定冠	最終バス	1cd5353f31
+p_pre2_green_umbrella	1	7,8	had stayed	過完	（それより前から）残っていた	1cd5353f31
+p_pre2_green_umbrella	1	11,12,13	the music room	定冠	音楽室	1cd5353f31
+p_pre2_green_umbrella	2	2,3	was falling	進	降っていた	c18bb2cbb2
+p_pre2_green_umbrella	3	3,4	the roof	定冠	屋根	a66f06a32d
+p_pre2_green_umbrella	3	6,7,8,9	a small shoe shop	不冠	小さな靴屋	a66f06a32d
+p_pre2_green_umbrella	4	0,1,2	the old owner	定冠	年を取った主人	f1975c0732
+p_pre2_green_umbrella	4	4,5	the shop	定冠	店	f1975c0732
+p_pre2_green_umbrella	4	7,8	the door	定冠	ドア	f1975c0732
+p_pre2_green_umbrella	4	12,13,14,15	a large green umbrella	不冠	大きな緑の傘	f1975c0732
+p_pre2_green_umbrella	5	7,8,9	a sunny day	不冠	晴れた日	97fc9f2d99
+p_pre2_green_umbrella	6	0,1,2	the next morning	定冠	次の朝	9828d11db0
+p_pre2_green_umbrella	6	8,9	the umbrella	定冠	傘	9828d11db0
+p_pre2_green_umbrella	7	4,5,6	the following day	定冠	その次の日	2bf1df95fc
+p_pre2_green_umbrella	8	1,2	a week	不冠	1週間	fb45a9760c
+p_pre2_green_umbrella	8	9,10	the shop	定冠	店	fb45a9760c
+p_pre2_green_umbrella	9	5,6,7	a longer road	不冠	遠回りの道	f6c6f4a75b
+p_pre2_green_umbrella	10	0,1,2	the green umbrella	定冠	緑の傘	5fb567ac2f
+p_pre2_green_umbrella	12	3,4,5	the whole story	定冠	話の全部	79176f66c4
+p_pre2_green_umbrella	13	3,4,5	the old man	定冠	おじいさん	c6029fee2e
+p_pre2_green_umbrella	14	5,6	the feelings	定冠	気持ち	2a3ef74984
+p_pre2_green_umbrella	14	8,9	the owner	定冠	主人	2a3ef74984
+p_pre2_green_umbrella	16	4,5	the umbrella	定冠	傘	4919c1300c
+p_pre2_green_umbrella	16	7,8	the shop	定冠	店	4919c1300c
+p_pre2_green_umbrella	17	0,1	a notice	不冠	張り紙	42db194ebb
+p_pre2_green_umbrella	17	3,4	the door	定冠	ドア	42db194ebb
+p_pre2_green_umbrella	17	7,8	the shop	定冠	店	42db194ebb
+p_pre2_green_umbrella	17	15,16	the month	定冠	月	42db194ebb
+p_pre2_green_umbrella	18	4,5	the lights	定冠	明かり	71297ed9e1
+p_pre2_green_umbrella	20	5,6	had reached	過完	（それより前に）着いた	cd03627888
+p_pre2_green_umbrella	21	6,7	to carry	不名	運ぶこと	6942551fd1
+p_pre2_green_umbrella	21	8,9,10	the heavy boxes	定冠	重い箱	6942551fd1
+p_pre2_green_umbrella	22	4,5	the sun	定冠	日（太陽）	f862ed1cd4
+p_pre2_green_umbrella	23	3,4	the owner	定冠	主人	99bd7a5ae3
+p_pre2_green_umbrella	23	6,7	the umbrella	定冠	傘	99bd7a5ae3
+p_pre2_green_umbrella	26	2,3,4	a new student	不冠	新入生	8fdeab43ea
+p_pre2_green_umbrella	26	6,7	was standing	進	立っていた	8fdeab43ea
+p_pre2_green_umbrella	26	10,11	the gate	定冠	校門	8fdeab43ea
+p_pre2_green_umbrella	27	2,3,4	the green umbrella	定冠	緑の傘	50a17d215f
+p_pre2_green_umbrella	28	15,16,17	a rainy one	不冠	雨の日	a93fe5a610
+p_2_river_day_messages	1	4,5	the website	定冠	ウェブサイト	8c041de8d1
+p_2_river_day_messages	2	6,7,8	the third sunday	定冠	第3日曜日	4747e6a143
+p_2_river_day_messages	3	11,12	a leader	不冠	班長	f311533242
+p_2_river_day_messages	4	5,6	the bank	定冠	岸	f239a72fde
+p_2_river_day_messages	6	5,6,7	the community center	定冠	公民館	c621aa1157
+p_2_river_day_messages	7	7,8	a form	不冠	申込書	01c0132524
+p_2_river_day_messages	7	10,11	the end	定冠	終わり	01c0132524
+p_2_river_day_messages	8	2,3	an email	不冠	メール	117d135fb0
+p_2_river_day_messages	8	9,10,11	the same day	定冠	同じ日	117d135fb0
+p_2_river_day_messages	9	4,5	had joined	過完	（それより前に）参加した	a8c184b1eb
+p_2_river_day_messages	9	11,12	had enjoyed	過完	（それより前に）楽しんだ	a8c184b1eb
+p_2_river_day_messages	9	13,14	the work	定冠	作業	a8c184b1eb
+p_2_river_day_messages	10	8,9	the animals	定冠	生きもの	35f5e9faea
+p_2_river_day_messages	10	13,14	the river	定冠	川	35f5e9faea
+p_2_river_day_messages	12	2,3	has said	現完	言っている	41cdfc3cfa
+p_2_river_day_messages	13	7,8,9	the best choice	定冠	いちばんよい選択	cb7ecbd011
+p_2_river_day_messages	13	11,12	the three	定冠	3人	cb7ecbd011
+p_2_river_day_messages	16	4,5	the invitation	定冠	誘い	23a85e3101
+p_2_river_day_messages	17	1,2	had read	過完	（それより前に）読んでいた	af12ecec7d
+p_2_river_day_messages	17	3,4	the notice	定冠	案内	af12ecec7d
+p_2_river_day_messages	17	7,8	had found	過完	（それより前に）見つけていた	af12ecec7d
+p_2_river_day_messages	18	8,9,10	the smallest boots	定冠	いちばん小さい長靴	7cd89d2ea9
+p_2_river_day_messages	18	12,13	the house	定冠	家	7cd89d2ea9
+p_2_river_day_messages	20	12,13	the vegetables	定冠	野菜	71a05a07af
+p_2_river_day_messages	21	0,1	a page	不冠	あるページ	094b12bb5c
+p_2_river_day_messages	21	3,4	the website	定冠	ウェブサイト	094b12bb5c
+p_2_river_day_messages	22	2,3	the family	定冠	家族	0889ea04b7
+p_2_river_day_messages	22	6,7,8	a smaller pair	不冠	もっと小さい一足	0889ea04b7
+p_2_river_day_messages	23	0,1	the city	定冠	市	62de6dcb54
+p_2_river_day_messages	23	6,7	the website	定冠	ウェブサイト	62de6dcb54
+p_2_river_day_messages	23	11,12	the event	定冠	行事	62de6dcb54
+p_2_river_day_messages	24	2,3	had raised	過完	（それより前に）上げていた	29e1419f35
+p_2_river_day_messages	24	4,5	the level	定冠	水位	29e1419f35
+p_2_river_day_messages	24	7,8	the river	定冠	川	29e1419f35
+p_2_river_day_messages	24	10,11	the plan	定冠	計画	29e1419f35
+p_2_river_day_messages	24	12,13	had changed	過完	（それより前に）変わっていた	29e1419f35
+p_2_river_day_messages	25	5,6	the park	定冠	公園	edfbbf80fc
+p_2_river_day_messages	25	9,10	the bank	定冠	岸	edfbbf80fc
+p_2_river_day_messages	28	6,7,8	the city office	定冠	市役所	751d1b816f
+p_pre2plus_library_draft	1	15,16	the end	定冠	終わり	d8f25731eb
+p_pre2plus_library_draft	2	10,11,12	do not open	否	開かない	395bf2f0b3
+p_pre2plus_library_draft	3	12,13	the week	定冠	平日	9324494e9f
+p_pre2plus_library_draft	4	6,7	to read	不形	本を読むための	d5ccc7307f
+p_pre2plus_library_draft	6	6,7,8	a quiet place	不冠	静かな場所	bb3e64dc89
+p_pre2plus_library_draft	6	9,10	to study	不形	勉強するための	bb3e64dc89
+p_pre2plus_library_draft	7	5,6,7	a small room	不冠	小さな部屋	10c45b32d1
+p_pre2plus_library_draft	9	0,1	the library	定冠	図書館	48a948fd66
+p_pre2plus_library_draft	9	13,14	a drink	不冠	飲み物	48a948fd66
+p_pre2plus_library_draft	10	8,9	the library	定冠	図書館	a4977bf320
+p_pre2plus_library_draft	12	3,4	a day	不冠	一日	4e23dc3f3b
+p_pre2plus_library_draft	13	1,2	the building	定冠	建物	2ae0fb6a82
+p_pre2plus_library_draft	15	0,1	the library	定冠	図書館	5f682be82b
+p_pre2plus_library_draft	15	3,4,5	the next town	定冠	隣の町	5f682be82b
+p_pre2plus_library_draft	15	11,12,13	the evening desk	定冠	夜の受付	5f682be82b
+p_pre2plus_library_draft	16	4,5	the lights	定冠	明かり	bb55510f46
+p_pre2plus_library_draft	16	10,11	is using	進	使っている	bb55510f46
+p_pre2plus_library_draft	20	0,1	the teacher	定冠	先生	4d984b720b
+p_pre2plus_library_draft	20	3,4,5	the clear order	定冠	分かりやすい順番	4d984b720b
+p_pre2plus_library_draft	20	7,8	the reasons	定冠	理由	4d984b720b
+p_pre2plus_library_draft	21	4,5,6	the first reason	定冠	第一の理由	73e5d63367
+p_pre2plus_library_draft	21	12,13	the library	定冠	図書館	73e5d63367
+p_pre2plus_library_draft	22	4,5,6	the opening sentence	定冠	最初の文	9d87afacdf
+p_pre2plus_library_draft	22	11,12	a fact	不冠	事実	9d87afacdf
+p_pre2plus_library_draft	22	14,15,16	does not give	否	示していない	9d87afacdf
+p_pre2plus_library_draft	22	17,18	a reason	不冠	理由	9d87afacdf
+p_pre2plus_library_draft	23	3,4	a request	不冠	求め	5a70baa64f
+p_pre2plus_library_draft	23	6,7,8	a connecting expression	不冠	つなぐ言葉	5a70baa64f
+p_pre2plus_library_draft	23	10,11,12	the two sentences	定冠	2つの文	5a70baa64f
+p_pre2plus_library_draft	24	5,6,7	the last paragraph	定冠	最後の段落	e29c4bad05
+p_pre2plus_library_draft	24	9,10	the opinion	定冠	意見	e29c4bad05
+p_pre2plus_library_draft	24	14,15,16	the three reasons	定冠	3つの理由	e29c4bad05
+p_pre2plus_library_draft	25	0,1,2,3	a strong ending helps	不冠	よい結び	09cee1f6c3	0,1,2
+p_pre2plus_library_draft	25	6,7	the evidence	定冠	根拠	09cee1f6c3
+p_pre2plus_library_draft	25	9,11	have read	現完	読んだところだ	09cee1f6c3	9,10,11
+p_pre2plus_library_draft	26	2,3	to correct	不名	直すこと	20aaf76017
+p_pre2plus_library_draft	26	4,5	the draft	定冠	下書き	20aaf76017
+p_pre2plus_library_draft	26	10,11,12	the town newspaper	定冠	町の新聞	20aaf76017
+p_pre2plus_homework_views	1	0,1,2	a high school	不冠	ある高校	5c02613b70
+p_pre2plus_homework_views	2	4,5,6,7,8	the school newspaper last month	定冠	学校新聞	1ea707ba23	4,5,6
+p_pre2plus_homework_views	3	1,2,3	a second-year student	不冠	2年生	40859a3427
+p_pre2plus_homework_views	3	5,6	the change	定冠	変更	40859a3427
+p_pre2plus_homework_views	4	2,3	the piano	定冠	ピアノ	79aaa3720a
+p_pre2plus_homework_views	4	7,8	a day	不冠	1日に	79aaa3720a
+p_pre2plus_homework_views	7	1,2	a survey	不冠	調査	5b4ea4d428
+p_pre2plus_homework_views	7	4,5,6	the student council	定冠	生徒会	5b4ea4d428
+p_pre2plus_homework_views	7	10,11	the students	定冠	生徒	5b4ea4d428
+p_pre2plus_homework_views	8	7,8	the tasks	定冠	課題	97ac2aa38d
+p_pre2plus_homework_views	11	10,11	a test	不冠	試し	a2b82e7edd
+p_pre2plus_homework_views	13	0,1	the gap	定冠	差	92ae1af43e
+p_pre2plus_homework_views	13	3,4,5	the two groups	定冠	2つの集まり	92ae1af43e
+p_pre2plus_homework_views	13	6,7	had grown	過完	（それまでに）大きくなっていた	92ae1af43e
+p_pre2plus_homework_views	13	9,10	the summer	定冠	夏	92ae1af43e
+p_pre2plus_homework_views	15	2,3	a researcher	不冠	研究者	92b0d5166d
+p_pre2plus_homework_views	15	9,10	the question	定冠	問題	92b0d5166d
+p_pre2plus_homework_views	16	4,5	the amount	定冠	量	bc4dc8b7ed
+p_pre2plus_homework_views	17	10,11	a year	不冠	1年	a9395f42f0
+p_pre2plus_homework_views	20	2,3,4	a shared calendar	不冠	共有の予定表	78423bf32d
+p_pre2plus_homework_views	20	12,13,14	the same night	定冠	同じ夜	78423bf32d
+p_pre2plus_homework_views	21	0,1,2	the three writers	定冠	3人の書き手	0074a0755f
+p_pre2plus_homework_views	23	9,10	the tasks	定冠	課題	fa012dad8a
+p_pre2plus_homework_views	24	3,4	a plan	不冠	案	80c6ab134c
+p_pre2plus_homework_views	25	0,1	the calendar	定冠	予定表	48fe9be9fe
+p_pre2plus_homework_views	26	0,1	the school	定冠	学校	9a1831fd26
+p_pre2plus_homework_views	26	6,7,8,9	the calendar next term	定冠	予定表	9a1831fd26	6,7
+p_pre2plus_homework_views	27	3,4	the sleep	定冠	睡眠	b054718430
+p_pre2plus_homework_views	27	9,10	the students	定冠	生徒	b054718430
+p_pre2plus_homework_views	27	14,15,16	a final rule	不冠	最終の決まり	b054718430
+p_pre2_green_umbrella	20	1,2,3	had hoped that	過完	（それまで）〜だといいと願っていた	cd03627888
+p_pre2plus_homework_views	26	2,3,4	has decided to	現完	〜することに決めた	9a1831fd26
+p_pre2_green_umbrella	14	1,2,3,4	had never thought about	否過完	（それまでに）一度も〜について考えたことがなかった	2a3ef74984
+p_pre2_green_umbrella	15	1,2,4	had thought about	過完	（それまで）〜について考えていた	bf59f2cd4d
+p_pre2_green_umbrella	19	0,1	the owner	定冠	主人	b08e1f815e

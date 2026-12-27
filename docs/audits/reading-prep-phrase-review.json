@@ -1522,6 +1522,105 @@
       "sentence": 175,
       "fp": "b75bd23aa9db",
       "en": "Testing at full scale before any wide deployment is therefore not simple caution but a matter of ordinary arithmetic."
+    },
+    "p_pre2_green_umbrella|rdf_green_too_to": {
+      "phrase": "too ... to ~",
+      "sentence": 7,
+      "fp": "7f206b48ab5c",
+      "en": "After a week, she felt too embarrassed to visit the shop."
+    },
+    "p_pre2_green_umbrella|rdf_green_tell_to": {
+      "phrase": "tell A to do",
+      "sentence": 4,
+      "fp": "3e30c0bb4f92",
+      "en": "He told her to return it on a sunny day."
+    },
+    "p_pre2_green_umbrella|rdf_green_go_down": {
+      "phrase": "go down",
+      "sentence": 21,
+      "fp": "d36ee936dee8",
+      "en": "They worked together until the sun went down."
+    },
+    "p_pre2_green_umbrella|rdf_green_give_back": {
+      "phrase": "give ... back to ~",
+      "sentence": 22,
+      "fp": "bac0b2e089b4",
+      "en": "Before she left, the owner gave the umbrella back to her."
+    },
+    "p_2_river_day_messages|rdf_river_take_place": {
+      "phrase": "take place",
+      "sentence": 1,
+      "fp": "42e3af89458a",
+      "en": "River Day will take place on the third Sunday in May."
+    },
+    "p_2_river_day_messages|rdf_river_at_least": {
+      "phrase": "at least",
+      "sentence": 3,
+      "fp": "fc928d180d99",
+      "en": "Group A collects trash along the bank, and its members must be at least twelve years old."
+    },
+    "p_2_river_day_messages|rdf_river_suggest_should": {
+      "phrase": "suggest that S should do",
+      "match": "suggest that",
+      "sentence": 18,
+      "fp": "948050e71691",
+      "en": "Daniel therefore suggested that all of them should join Group C in May."
+    },
+    "p_2_river_day_messages|rdf_river_instead_of": {
+      "phrase": "instead of ...",
+      "sentence": 24,
+      "fp": "855e12b09fad",
+      "en": "Group A will work in the park instead of the bank, and Group B will not meet in May."
+    },
+    "p_pre2plus_library_draft|rdf_draft_need_not": {
+      "phrase": "need not do",
+      "match": "need not",
+      "sentence": 13,
+      "fp": "1dd0edb18f9c",
+      "en": "Third, longer hours need not cost much money."
+    },
+    "p_pre2plus_library_draft|rdf_draft_ask_to": {
+      "phrase": "ask A to do",
+      "sentence": 14,
+      "fp": "7609455e61f6",
+      "en": "The library in the next town asks trained volunteers to manage the evening desk."
+    },
+    "p_pre2plus_library_draft|rdf_draft_leave_out": {
+      "phrase": "leave out ...",
+      "sentence": 23,
+      "fp": "a83372efc74b",
+      "en": "Comment 4 points out that the last paragraph repeats the opinion but leaves out the three reasons."
+    },
+    "p_pre2plus_library_draft|rdf_draft_if_past": {
+      "phrase": "If S + 過去形, S would do",
+      "match": "if the building",
+      "sentence": 12,
+      "fp": "b37b0231054c",
+      "en": "If the building closed later, more people like her would find company."
+    },
+    "p_pre2plus_homework_views|rdf_views_instead_of_ing": {
+      "phrase": "instead of doing",
+      "sentence": 4,
+      "fp": "6b1de823e47d",
+      "en": "She argues that tired students copy answers instead of thinking."
+    },
+    "p_pre2plus_homework_views|rdf_views_point_out": {
+      "phrase": "point out that ...",
+      "sentence": 15,
+      "fp": "44d17383ef56",
+      "en": "She points out that the amount of homework matters less than its timing."
+    },
+    "p_pre2plus_homework_views|rdf_views_prevent_from": {
+      "phrase": "prevent A from doing",
+      "sentence": 19,
+      "fp": "14ee3b0ca027",
+      "en": "She recommends a shared calendar that prevents heavy tasks from falling on the same night."
+    },
+    "p_pre2plus_homework_views|rdf_views_none_of": {
+      "phrase": "none of ...",
+      "sentence": 21,
+      "fp": "9f9c8eb09111",
+      "en": "None of them defends long homework that keeps students awake."
     }
   }
 }

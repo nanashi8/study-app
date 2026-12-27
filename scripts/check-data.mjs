@@ -1601,32 +1601,32 @@ for (const error of readingRoleQualityReport.errors) {
   errors.push(`長文の下線役割・only品質GATE: ${error}`)
 }
 if (
-  PASSAGES.length !== 38 ||
-  readingTranslationSentenceCount !== 990 ||
-  readingTranslationBlockCount !== 2420 ||
-  readingPhrasePairCount !== 6882 ||
-  readingPhraseSequenceCount !== 6882 ||
-  readingMeaningPhraseCount !== 3122 ||
-  readingMeaningMultiRoleCount !== 2076
+  PASSAGES.length !== 42 ||
+  readingTranslationSentenceCount !== 1099 ||
+  readingTranslationBlockCount !== 2683 ||
+  readingPhrasePairCount !== 7549 ||
+  readingPhraseSequenceCount !== 7549 ||
+  readingMeaningPhraseCount !== 3393 ||
+  readingMeaningMultiRoleCount !== 2286
 ) {
   errors.push(
     `長文フレーズ監査: ${PASSAGES.length}長文・${readingTranslationSentenceCount}文・` +
     `${readingTranslationBlockCount}ブロック・${readingMeaningPhraseCount}意味フレーズ` +
     `（複数役割${readingMeaningMultiRoleCount}件）・${readingPhrasePairCount}ブロック内内部SVOCM単位・` +
     `${readingPhraseSequenceCount}文全体内部SVOCM単位` +
-    '（現行全件は38長文・990文・2,420ブロック・4,177意味フレーズ・6,881内部SVOCM単位）',
+    '（現行全件は42長文・1,099文・2,683ブロック・3,393意味フレーズ・7,549内部SVOCM単位）',
   )
 }
 if (
-  Object.keys(READING_MANUAL_REVIEW_LEDGER).length !== 990 ||
-  readingManualReviewSentenceCount !== 990 ||
+  Object.keys(READING_MANUAL_REVIEW_LEDGER).length !== 1099 ||
+  readingManualReviewSentenceCount !== 1099 ||
   PASSAGES.some((passage) =>
     READING_MANUAL_BLOCK_FINGERPRINTS[passage.id]?.length !== passage.sentences.length)
 ) {
   errors.push(
-    `長文の手動レビュー台帳: ${readingManualReviewSentenceCount}/990文照合、` +
-    `${Object.keys(READING_MANUAL_REVIEW_LEDGER).length}/990 ID登録、` +
-    `${Object.values(READING_MANUAL_BLOCK_FINGERPRINTS).reduce((sum, items) => sum + items.length, 0)}/990 ブロック構造fingerprint`,
+    `長文の手動レビュー台帳: ${readingManualReviewSentenceCount}/1099文照合、` +
+    `${Object.keys(READING_MANUAL_REVIEW_LEDGER).length}/1099 ID登録、` +
+    `${Object.values(READING_MANUAL_BLOCK_FINGERPRINTS).reduce((sum, items) => sum + items.length, 0)}/1099 ブロック構造fingerprint`,
   )
 }
 if (readingReviewedPhraseSentenceCount !== READING_PHRASE_EXPLANATIONS.length) {

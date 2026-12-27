@@ -5,8 +5,8 @@
     "理由": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
   },
   "counts": {
-    "原因": 41,
-    "理由": 84
+    "原因": 42,
+    "理由": 85
   },
   "items": [
     {
@@ -883,6 +883,20 @@
       "clause": "because they are full of visitors",
       "kind": "原因",
       "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_pre2_green_umbrella.js",
+      "sentence": "Mina missed the last bus because she had stayed late in the music room.",
+      "clause": "because she had stayed late in the music room",
+      "kind": "原因",
+      "basis": "節の内容が、主節の出来事・状態・気持ちを引き起こしている"
+    },
+    {
+      "file": "src/data/reading-structures/p_2_river_day_messages.js",
+      "sentence": "Group C will begin one hour earlier because more people will need lunch.",
+      "clause": "because more people will need lunch",
+      "kind": "理由",
+      "basis": "節の内容が、人や生き物の行動・決定の理由、または書き手の判断・主張の根拠になっている"
     }
   ]
 }
